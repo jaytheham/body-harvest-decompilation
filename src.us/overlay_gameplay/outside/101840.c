@@ -1865,260 +1865,211 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 #ifdef NON_MATCHING
 void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 {
-  Vec3fComponents direction;
-  f32 sp120[3];
-  f32 sp11C;
-  s32 trigResult;
-  s32 phase;
-  s32 xTri = 0;
+  Vec3f direction;
+  f32 sinAngle;
+  f32 rawCosine;
+  f32 width;
+  f32 radius;
   s32 angle;
-  s32 cosTerm;
-  s16 savedR;
+  s16 sideX;
+  s16 sideZ;
   s16 xStep;
-  s16 zStep;
   s16 yStep;
-  f32 sinTerm;
-  f32 spF8;
-  f32 spF4;
-  s16 pad;
-  f32 pad2;
-  s16 spEA;
-  s16 value;
-  s16 spE6;
-  s16 spE4;
-  s16 spE2;
-  s16 spE0;
-  s32 zTri = 0;
-  s16 halfCos;
-  s16 cR;
-  s16 cG; s16 savedG;
-  s16 spD2;
-  s16 spD0;
-  s16 spCE;
-  s16 cB; s16 savedB;
+  s16 zStep;
+  s16 endR;
+  s16 endG;
+  s16 endB;
+  s16 darkR;
+  s16 darkG;
+  s16 darkB;
+  s16 tipR;
+  s16 tipG;
+  s16 tipB;
+  s16 baseR;
+  s16 baseG;
+  s16 baseB;
 
-  if (&arg0) {}
-  spF4 = (f32) D_801601F0[arg3].unk8;
-  spF8 = (spF4 * 3.0f) / 4;
+  radius = D_801601F0[arg3].unk8;
+  width = (radius * 3.0f) / 4;
   if (D_8013FCD0_14EC80 != 0)
   {
-	spF8 *= 4;
-	spF4 *= 2;
+    width *= 4;
+    radius *= 2;
   }
-  direction.vector.x = (f32) (arg1[0] - arg0[0]);
-  direction.vector.y = (f32) (arg1[1] - arg0[1]);
-  direction.vector.z = (f32) (arg1[2] - arg0[2]);
-  func_800F54AC_10445C(&direction.vector, &direction.vector);
-  trigResult = func_80003824_4424((f32)(arg0[2 + ((s32)arg0) * 0] - arg2[2]), (f32)(arg0[((s32)arg0) * 0] - arg2[0]));
-  angle = trigResult;
-  phase = trigResult + 0x4000;
-  sp11C = ((f32) sins((u16) phase) / 32768.0);
-  phase = angle + 0x4000;
-  pad2 = coss((u16) phase);
-  gDPPipeSync(D_8005BB2C++);
-  {
-	s32 i;
-	for (i = 0; i < 3; i++)
-	{
-	  sp120[i] = direction.components[i] * 127.0f;
-	}
-  }
-  sinTerm = (spF8 * sp11C);
-  cosTerm = (spF8 * ((f32) (((f32) pad2) / 32768.0)));
-  spEA = D_8013FCD4_14EC84[currentLevel - 1][0].r;
-  value = D_8013FCD4_14EC84[currentLevel - 1][0].g;
-  spE6 = D_8013FCD4_14EC84[currentLevel - 1][0].b;
-  phase = spEA - 0xB4;
-  spE4 = (phase < 0) ? (0) : (phase);
-  phase = value - 0xB4;
-  spE2 = (phase < 0) ? (0) : (phase);
-  phase = spE6 - 0xB4;
-  spE0 = (phase < 0) ? (0) : (phase);
-  spD2 = D_8013FCD4_14EC84[currentLevel - 1][2].r;
-  spD0 = D_8013FCD4_14EC84[currentLevel - 1][2].g;
-  spCE = D_8013FCD4_14EC84[currentLevel - 1][2].b;
-  cR = D_8013FCD4_14EC84[currentLevel - 1][1].r;
-  cG = D_8013FCD4_14EC84[currentLevel - 1][1].g;
+  direction.x = arg1[0] - arg0[0];
+  direction.y = arg1[1] - arg0[1];
+  direction.z = arg1[2] - arg0[2];
+  func_800F54AC_10445C(&direction, &direction);
 
-  cB = D_8013FCD4_14EC84[currentLevel - 1][1].b;
+  angle = func_80003824_4424(arg0[2] - arg2[2], arg0[0] - arg2[0]);
+  sinAngle = (f32) sins(angle + 0x4000) / 32768.0;
+  rawCosine = coss(angle + 0x4000);
+  gDPPipeSync(D_8005BB2C++);
+
+  endR = D_8013FCD4_14EC84[currentLevel - 1][0].r;
+  endG = D_8013FCD4_14EC84[currentLevel - 1][0].g;
+  endB = D_8013FCD4_14EC84[currentLevel - 1][0].b;
+  darkR = (endR < 0xB4) ? 0 : endR - 0xB4;
+  darkG = (endG < 0xB4) ? 0 : endG - 0xB4;
+  darkB = (endB < 0xB4) ? 0 : endB - 0xB4;
+  tipR = D_8013FCD4_14EC84[currentLevel - 1][2].r;
+  tipG = D_8013FCD4_14EC84[currentLevel - 1][2].g;
+  tipB = D_8013FCD4_14EC84[currentLevel - 1][2].b;
+  baseR = D_8013FCD4_14EC84[currentLevel - 1][1].r;
+  baseG = D_8013FCD4_14EC84[currentLevel - 1][1].g;
+  baseB = D_8013FCD4_14EC84[currentLevel - 1][1].b;
+
   D_8005BB34->v.ob[0] = arg0[0];
   D_8005BB34->v.ob[1] = arg0[1];
   D_8005BB34->v.ob[2] = arg0[2];
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0;
   D_8005BB34->v.tc[1] = 0;
-  D_8005BB34->v.cn[0] = cR;
-  D_8005BB34->v.cn[1] = cG;
-  D_8005BB34->v.cn[2] = cB;
+  D_8005BB34->v.cn[0] = baseR;
+  D_8005BB34->v.cn[1] = baseG;
+  D_8005BB34->v.cn[2] = baseB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  pad = (s32) sinTerm;
-  halfCos = (s16) cosTerm;
-  xStep = (s16) ((s32) (direction.components[0] * spF4));
-  yStep = (s16) ((s32) (direction.vector.y * spF4));
-  zStep = (s16) ((s32) (direction.vector.z * spF4));
-	
-  D_8005BB34->v.ob[0] = (arg1[0] + (s16)pad) + (xStep * 3);
+
+  sideX = width * sinAngle;
+  sideZ = width * (f32) (rawCosine / 32768.0);
+  xStep = direction.x * radius;
+  yStep = direction.y * radius;
+  zStep = direction.z * radius;
+
+  D_8005BB34->v.ob[0] = (arg1[0] + sideX) + (xStep * 3);
   D_8005BB34->v.ob[1] = arg1[1] + yStep;
-  zTri = zStep * 3;
-  D_8005BB34->v.ob[2] = (arg1[2] + halfCos) + zTri;
+  D_8005BB34->v.ob[2] = (arg1[2] + sideZ) + (zStep * 3);
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
-  D_8005BB34->v.cn[0] = cR;
-  D_8005BB34->v.cn[1] = cG;
-  D_8005BB34->v.cn[2] = cB;
+  D_8005BB34->v.cn[0] = baseR;
+  D_8005BB34->v.cn[1] = baseG;
+  D_8005BB34->v.cn[2] = baseB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  D_8005BB34->v.ob[0] = (arg1[0] - (s16)pad) + (xStep * 3);
+
+  D_8005BB34->v.ob[0] = (arg1[0] - sideX) + (xStep * 3);
   D_8005BB34->v.ob[1] = arg1[1] + yStep;
-  D_8005BB34->v.ob[2] = (arg1[2] - halfCos) + zTri;
+  D_8005BB34->v.ob[2] = (arg1[2] - sideZ) + (zStep * 3);
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
-  D_8005BB34->v.cn[0] = cR;
-  D_8005BB34->v.cn[1] = cG;
-  D_8005BB34->v.cn[2] = cB;
+  D_8005BB34->v.cn[0] = baseR;
+  D_8005BB34->v.cn[1] = baseG;
+  D_8005BB34->v.cn[2] = baseB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
+
   D_8005BB34->v.ob[0] = arg1[0] + (xStep * 4);
   D_8005BB34->v.ob[1] = (arg1[1] + (yStep * 4)) + 5;
   D_8005BB34->v.ob[2] = arg1[2] + (zStep * 4);
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0;
-  D_8005BB34->v.cn[0] = spD2;
-  D_8005BB34->v.cn[1] = spD0;
-  D_8005BB34->v.cn[2] = spCE;
+  D_8005BB34->v.cn[0] = tipR;
+  D_8005BB34->v.cn[1] = tipG;
+  D_8005BB34->v.cn[2] = tipB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  xTri = arg1[0];
-  phase = xTri - arg2[0];
-  angle = -phase; if (angle + angle) {}
-  phase = arg1[2] - arg2[2]; if (phase) {}
 
-  pad /= 2;
-  halfCos /= 2;
+  sideX /= 2;
+  sideZ /= 2;
 
-  D_8005BB34->v.ob[0] = xTri;
+  D_8005BB34->v.ob[0] = arg1[0];
   D_8005BB34->v.ob[1] = arg1[1];
   D_8005BB34->v.ob[2] = arg1[2];
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0;
-  D_8005BB34->v.cn[0] = spE4;
-  D_8005BB34->v.cn[1] = spE2;
-  D_8005BB34->v.cn[2] = spE0;
+  D_8005BB34->v.cn[0] = darkR;
+  D_8005BB34->v.cn[1] = darkG;
+  D_8005BB34->v.cn[2] = darkB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  D_8005BB34->v.ob[0] = arg1[0] + pad;
-  D_8005BB34->v.ob[1] = (s16) ((s32) (((f32) arg1[1]) - spF4));
-  D_8005BB34->v.ob[2] = arg1[2] + halfCos;
+
+  D_8005BB34->v.ob[0] = arg1[0] + sideX;
+  D_8005BB34->v.ob[1] = arg1[1] - radius;
+  D_8005BB34->v.ob[2] = arg1[2] + sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
-  D_8005BB34->v.cn[0] = spE4;
-  D_8005BB34->v.cn[1] = spE2;
-  D_8005BB34->v.cn[2] = spE0;
+  D_8005BB34->v.cn[0] = darkR;
+  D_8005BB34->v.cn[1] = darkG;
+  D_8005BB34->v.cn[2] = darkB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  D_8005BB34->v.ob[0] = arg1[0] - pad;
-  D_8005BB34->v.ob[1] = (s16) ((s32) (((f32) arg1[1]) - spF4));
-  D_8005BB34->v.ob[2] = arg1[2] - halfCos;
+
+  D_8005BB34->v.ob[0] = arg1[0] - sideX;
+  D_8005BB34->v.ob[1] = arg1[1] - radius;
+  D_8005BB34->v.ob[2] = arg1[2] - sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
-  D_8005BB34->v.cn[0] = spE4;
-  D_8005BB34->v.cn[1] = spE2;
-  D_8005BB34->v.cn[2] = spE0;
+  D_8005BB34->v.cn[0] = darkR;
+  D_8005BB34->v.cn[1] = darkG;
+  D_8005BB34->v.cn[2] = darkB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
+
   D_8005BB34->v.ob[0] = arg2[0];
   D_8005BB34->v.ob[1] = arg2[1];
   D_8005BB34->v.ob[2] = arg2[2];
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0;
   D_8005BB34->v.tc[1] = 0;
-  D_8005BB34->v.cn[0] = (savedR = spEA);
-  D_8005BB34->v.cn[1] = (savedG = value);
-  if (((&direction) != NULL) & ((&D_8005BB2C) != NULL)) {}
-  D_8005BB34->v.cn[2] = (savedB = spE6);
+  D_8005BB34->v.cn[0] = endR;
+  D_8005BB34->v.cn[1] = endG;
+  D_8005BB34->v.cn[2] = endB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  D_8005BB34->v.ob[0] = arg2[0] + pad;
-  D_8005BB34->v.ob[1] = (s16) ((s32) (((f32) arg2[1]) - spF4));
-  D_8005BB34->v.ob[2] = arg2[2] + halfCos;
+
+  D_8005BB34->v.ob[0] = arg2[0] + sideX;
+  D_8005BB34->v.ob[1] = arg2[1] - radius;
+  D_8005BB34->v.ob[2] = arg2[2] + sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0;
   D_8005BB34->v.tc[1] = 0x200;
-  D_8005BB34->v.cn[0] = savedR;
-  D_8005BB34->v.cn[1] = savedG;
-  D_8005BB34->v.cn[2] = savedB;
+  D_8005BB34->v.cn[0] = endR;
+  D_8005BB34->v.cn[1] = endG;
+  D_8005BB34->v.cn[2] = endB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-	
-  D_8005BB34->v.ob[0] = arg2[0] - pad;
-  D_8005BB34->v.ob[1] = (s16) ((s32) (((f32) arg2[1]) - spF4));
-  D_8005BB34->v.ob[2] = arg2[2] - halfCos;
+
+  D_8005BB34->v.ob[0] = arg2[0] - sideX;
+  D_8005BB34->v.ob[1] = arg2[1] - radius;
+  D_8005BB34->v.ob[2] = arg2[2] - sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0;
   D_8005BB34->v.tc[1] = 0x200;
-  D_8005BB34->v.cn[0] = savedR;
-  D_8005BB34->v.cn[1] = savedG;
-  D_8005BB34->v.cn[2] = savedB;
+  D_8005BB34->v.cn[0] = endR;
+  D_8005BB34->v.cn[1] = endG;
+  D_8005BB34->v.cn[2] = endB;
   D_8005BB34->v.cn[3] = 0xFF;
 
-  phase = (s32)0xE7000000;
   D_8005BB34++;
   gDPPipeSync(D_8005BB2C++);
   gSPSetGeometryMode(D_8005BB2C++, G_FOG);
   gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
-  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, 0, 1);
+  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
   gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_PASS2);
   gDPPipeSync(D_8005BB2C++);
-  gDPLoadTextureBlock(D_8005BB2C++, D_1014480, 0, G_IM_SIZ_16b, 16, 16, 0, 0x2, 0x2, 0, 0, 0, 0);
-  gSPVertex(D_8005BB2C++, ((u32) (&D_8005BB34[-10])) & 0x1FFFFFFF, 10, 0);
+  gDPLoadTextureBlock(D_8005BB2C++, D_1014480, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
+                      G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+  gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-10]), 10, 0);
   gSP1Triangle(D_8005BB2C++, 0, 1, 3, 0);
   gSP1Triangle(D_8005BB2C++, 0, 3, 2, 0);
   gSP1Triangle(D_8005BB2C++, 0, 2, 1, 0);
   gSP1Triangle(D_8005BB2C++, 1, 2, 3, 0);
-  gDPSetTextureImage(D_8005BB2C++, 0, G_IM_SIZ_16b_LOAD_BLOCK, 1, D_1014680);
-  gDPSetTile(D_8005BB2C++, 0, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, 0x2, 0, 0, 0x2, 0, 0);
-  gDPLoadSync(D_8005BB2C++);
-  {
-    Gfx *loadPacket = (Gfx*)(s32)(s64)(s32)D_8005BB2C++;
-    loadPacket->words.w0 = (loadPacket->words.w1 = 0x070FF200, ((u32)G_LOADBLOCK << 24));
-  }
-  {
-    Gfx *syncPacket = D_8005BB2C++;
-    syncPacket->words.w1 = 0;
-    syncPacket->words.w0 = (u32)(s64)phase;
-  }
-  gDPSetTile(D_8005BB2C++, 0, G_IM_SIZ_16b, ((16 * G_IM_SIZ_16b_LINE_BYTES) + 7) >> 3, 0, 0, 0, 0x2, 0, 0, 0x2, 0, 0);
-  gDPSetTileSize(D_8005BB2C++, 0, 0, 0, (16 - 1) << 2, (16 - 1) << 2);
-  {
-    Gfx *syncPacket = D_8005BB2C++;
-    syncPacket->words.w1 = 0;
-    syncPacket->words.w0 = (u32)(s64)phase;
-  }
+  gDPLoadTextureBlock(D_8005BB2C++, D_1014680, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
+                      G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+  gDPPipeSync(D_8005BB2C++);
   gSP1Triangle(D_8005BB2C++, 6, 9, 7, 0);
   gSP1Triangle(D_8005BB2C++, 6, 7, 4, 0);
   gSP1Triangle(D_8005BB2C++, 4, 7, 8, 0);
   gSP1Triangle(D_8005BB2C++, 4, 8, 5, 0);
-  {
-    Gfx *syncPacket = D_8005BB2C++;
-    syncPacket->words.w1 = 0;
-    syncPacket->words.w0 = (u32)(s64)phase;
-  }
-  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, 0, 0);
+  gDPPipeSync(D_8005BB2C++);
+  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F7790_106740.s")
