@@ -1931,11 +1931,12 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
 
-  sideX = width * sinAngle;
-  sideZ = width * (f32) (rawCosine / 32768.0);
-  xStep = direction.x * radius;
-  yStep = direction.y * radius;
-  zStep = direction.z * radius;
+  /* Truncate through a word before narrowing the offsets to halfwords. */
+  sideX = (s32) (width * sinAngle);
+  sideZ = (s32) (width * (f32) (rawCosine / 32768.0));
+  xStep = (s32) (direction.x * radius);
+  yStep = (s32) (direction.y * radius);
+  zStep = (s32) (direction.z * radius);
 
   D_8005BB34->v.ob[0] = (arg1[0] + sideX) + (xStep * 3);
   D_8005BB34->v.ob[1] = arg1[1] + yStep;
@@ -1989,7 +1990,7 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34++;
 
   D_8005BB34->v.ob[0] = arg1[0] + sideX;
-  D_8005BB34->v.ob[1] = arg1[1] - radius;
+  D_8005BB34->v.ob[1] = (s32) (arg1[1] - radius);
   D_8005BB34->v.ob[2] = arg1[2] + sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
@@ -2001,7 +2002,7 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34++;
 
   D_8005BB34->v.ob[0] = arg1[0] - sideX;
-  D_8005BB34->v.ob[1] = arg1[1] - radius;
+  D_8005BB34->v.ob[1] = (s32) (arg1[1] - radius);
   D_8005BB34->v.ob[2] = arg1[2] - sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
@@ -2025,7 +2026,7 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34++;
 
   D_8005BB34->v.ob[0] = arg2[0] + sideX;
-  D_8005BB34->v.ob[1] = arg2[1] - radius;
+  D_8005BB34->v.ob[1] = (s32) (arg2[1] - radius);
   D_8005BB34->v.ob[2] = arg2[2] + sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0;
@@ -2037,7 +2038,7 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34++;
 
   D_8005BB34->v.ob[0] = arg2[0] - sideX;
-  D_8005BB34->v.ob[1] = arg2[1] - radius;
+  D_8005BB34->v.ob[1] = (s32) (arg2[1] - radius);
   D_8005BB34->v.ob[2] = arg2[2] - sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0;
