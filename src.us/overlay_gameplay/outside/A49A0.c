@@ -612,9 +612,15 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 			v2 = D_8005BB34++;
 			v3 = D_8005BB34++;
 
-			v0->v.ob[0] = v1->v.ob[0] = left->x * 8;
-			v0->v.ob[1] = v1->v.ob[1] = -left->z * 8;
-			v2->v.ob[0] = v3->v.ob[0] = right->x * 8;
+			coord = left->x * 8;
+			v1->v.ob[0] = coord;
+			v0->v.ob[0] = coord;
+			coord = -left->z * 8;
+			v1->v.ob[1] = coord;
+			v0->v.ob[1] = coord;
+			coord = right->x * 8;
+			v3->v.ob[0] = coord;
+			v2->v.ob[0] = coord;
 			coord = -right->z * 8;
 			v3->v.ob[1] = coord;
 			v2->v.ob[2] = 0;
