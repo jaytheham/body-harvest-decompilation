@@ -580,6 +580,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	Vtx *v3;
 	s16 selectedGroup;
 	s32 remaining;
+	s32 tileCount;
 	s32 phase;
 	s16 redPhase;
 	s16 bluePhase;
@@ -605,11 +606,12 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 	gDPPipeSync(D_8005BB2C++);
 
-	// Scale the wall height to vertex units.
-	height *= 8;
+	tileCount = remaining--;
 	// Keep the green limit in a register and the blue divisor immediate.
 	--maxChannel;
-	if (remaining--) {
+	// Scale the wall height to vertex units.
+	height *= 8;
+	if (tileCount) {
 		--period;
 		do {
 			const ShieldWallLink *link = tile;
