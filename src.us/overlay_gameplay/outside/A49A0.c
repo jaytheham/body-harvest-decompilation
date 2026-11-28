@@ -584,9 +584,10 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s16 redPhase;
 	s16 bluePhase;
 	s16 alpha;
-	u8 green;
+	s16 green;
 	s16 coord;
-	u16 period = 0x200;
+	s32 period = 0x200;
+	s32 maxChannel = 0x100;
 
 	tile = D_801479B0_156960[currentLevel - 1];
 	selectedGroup = func_800B0F20_BFED0(arg0, -arg1);
@@ -603,12 +604,15 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 	gDPPipeSync(D_8005BB2C++);
 
-	// Decrement separately so IDO keeps the blue divisor immediate.
+	// Separate decrements keep the blue divisor immediate and the green limit in a register.
 	--period;
+	--maxChannel;
 	while (remaining--) {
-		if (tile->startIdx != -1) {
-			left = &D_801475F0_1565A0[currentLevel - 1][tile->startIdx];
-			right = &D_801475F0_1565A0[currentLevel - 1][tile->endIdx];
+		const ShieldWallLink *link = tile;
+
+		if (link->startIdx != -1) {
+			left = &D_801475F0_1565A0[currentLevel - 1][link->startIdx];
+			right = &D_801475F0_1565A0[currentLevel - 1][link->endIdx];
 			v0 = D_8005BB34++;
 			v1 = D_8005BB34++;
 			v2 = D_8005BB34++;
@@ -631,14 +635,14 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 			v3->v.ob[2] = 0x40;
 			v1->v.ob[2] = v3->v.ob[2];
 
-			if (((tile - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
+			if (((link - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
 				phase = D_8013D510_14C4C0 * 16;
 				redPhase = phase % period;
 				bluePhase = (phase + 0x200) % 0x1FF;
 
 				redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
 				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
-				green = 0xFF - redPhase;
+				green = maxChannel - redPhase;
 				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = green;
 
 				bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
