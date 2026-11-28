@@ -582,12 +582,14 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s32 remaining;
 	s32 tileCount;
 	s32 phase;
-	s16 channel;
+	s16 redPhase;
 	s32 reflectRed;
 	s16 bluePhase;
 	s16 alpha;
 	s16 coord;
 	s32 period = 0x200;
+	s32 invalidIndex = 0;
+	const ShieldWallPoint (*wallPoints)[48] = &D_801475F0_1565A0[1];
 	s16 height = 8;
 	s32 maxChannel = 0x100;
 
@@ -612,13 +614,12 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	// Scale the wall height to vertex units.
 	height *= 8;
 	if (tileCount) {
-		--period;
-		do {
+		--wallPoints; --invalidIndex; --period; do {
 			const ShieldWallLink *link = tile;
 
-			if (link->startIdx != -1) {
-				left = &D_801475F0_1565A0[currentLevel - 1][link->startIdx];
-				right = &D_801475F0_1565A0[currentLevel - 1][link->endIdx];
+			if (link->startIdx != invalidIndex) {
+				left = &wallPoints[currentLevel - 1][link->startIdx];
+				right = &wallPoints[currentLevel - 1][link->endIdx];
 				v0 = D_8005BB34++;
 				v1 = D_8005BB34++;
 				v2 = D_8005BB34++;
@@ -643,14 +644,13 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 
 				if (((link - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
 					phase = D_8013D510_14C4C0 * 16;
-					channel = phase % period;
-					reflectRed = channel >= 0x100;
+					redPhase = phase % period;
+					reflectRed = redPhase >= 0x100;
 					bluePhase = (phase + 0x200) % 0x1FF;
-
-					channel = reflectRed ? period - channel : channel;
-					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = channel;
-					channel = maxChannel - channel;
-					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = channel;
+					redPhase = reflectRed ? period - redPhase : redPhase;
+					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
+					redPhase = maxChannel - redPhase;
+					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = redPhase;
 
 					bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
 					v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
