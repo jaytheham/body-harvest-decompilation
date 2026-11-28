@@ -586,7 +586,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s16 alpha;
 	u8 green;
 	s16 coord;
-	s32 period = 0x1FF;
+	u16 period = 0x200;
 
 	tile = D_801479B0_156960[currentLevel - 1];
 	selectedGroup = func_800B0F20_BFED0(arg0, -arg1);
@@ -603,6 +603,8 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 	gDPPipeSync(D_8005BB2C++);
 
+	// Decrement separately so IDO keeps the blue divisor immediate.
+	--period;
 	while (remaining--) {
 		if (tile->startIdx != -1) {
 			left = &D_801475F0_1565A0[currentLevel - 1][tile->startIdx];
@@ -632,7 +634,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 			if (((tile - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
 				phase = D_8013D510_14C4C0 * 16;
 				redPhase = phase % period;
-				bluePhase = (phase + 0x200) % period;
+				bluePhase = (phase + 0x200) % 0x1FF;
 
 				redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
 				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
