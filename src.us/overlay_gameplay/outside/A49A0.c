@@ -582,10 +582,10 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s32 remaining;
 	s32 tileCount;
 	s32 phase;
-	s16 redPhase;
+	s16 channel;
+	s32 reflectRed;
 	s16 bluePhase;
 	s16 alpha;
-	s16 green;
 	s16 coord;
 	s32 period = 0x200;
 	s16 height = 8;
@@ -643,13 +643,14 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 
 				if (((link - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
 					phase = D_8013D510_14C4C0 * 16;
-					redPhase = phase % period;
+					channel = phase % period;
+					reflectRed = channel >= 0x100;
 					bluePhase = (phase + 0x200) % 0x1FF;
 
-					redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
-					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
-					green = maxChannel - redPhase;
-					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = green;
+					channel = reflectRed ? period - channel : channel;
+					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = channel;
+					channel = maxChannel - channel;
+					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = channel;
 
 					bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
 					v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
