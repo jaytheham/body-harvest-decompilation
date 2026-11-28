@@ -584,6 +584,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s16 redPhase;
 	s16 bluePhase;
 	s16 alpha;
+	u8 green;
 	s16 coord;
 	s32 period = 0x1FF;
 
@@ -629,7 +630,8 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 
 				redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
 				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
-				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = 0xFF - redPhase;
+				green = 0xFF - redPhase;
+				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = green;
 
 				bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
 				v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
