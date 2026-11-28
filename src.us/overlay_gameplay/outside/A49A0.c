@@ -578,12 +578,11 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	Vtx *v1;
 	Vtx *v2;
 	Vtx *v3;
-	s32 selectedGroup;
+	s16 selectedGroup;
 	s32 remaining;
 	s32 phase;
 	s16 redPhase;
 	s16 bluePhase;
-	s16 color;
 	s16 alpha;
 	s16 coord;
 	s32 period = 0x1FF;
@@ -594,7 +593,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 
 	gDPPipeSync(D_8005BB2C++);
 	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH | G_LIGHTING | G_TEXTURE_GEN);
+	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH | G_FOG | G_LIGHTING);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
 	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
 	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
@@ -623,23 +622,17 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 			v3->v.ob[2] = 0x40;
 			v1->v.ob[2] = v3->v.ob[2];
 
-			if (((tile - D_801479B0_156960[currentLevel - 1]) >> 3) == (s16)selectedGroup) {
+			if (((tile - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
 				phase = D_8013D510_14C4C0 * 16;
 				redPhase = phase % period;
-				bluePhase = (phase + 0x200) % 0x1FF;
+				bluePhase = (phase + 0x200) % period;
 
-				color = redPhase;
-				if (redPhase >= 0x100) {
-					color = period - redPhase;
-				}
-				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = color;
-				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = 0xFF - color;
+				redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
+				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
+				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = 0xFF - redPhase;
 
-				color = bluePhase;
-				if (bluePhase >= 0x100) {
-					color = period - bluePhase;
-				}
-				v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = color;
+				bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
+				v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
 				alpha = 0xFF;
 			} else {
 				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = 0x8C;
@@ -657,11 +650,9 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 
 	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK);
-	D_8013D510_14C4C0++;
+	D_8013D510 = D_8013D510_14C4C0 + 1;
 	gDPPipeSync(D_8005BB2C++);
 }
-
-
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/A49A0/func_80096BC4_A5B74.s")
 #endif
