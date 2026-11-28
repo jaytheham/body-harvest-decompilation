@@ -1040,7 +1040,6 @@ void func_8009811C_A70CC(void) {
 	s32 var_t3;
 	s8 zoneCount;
 	u8 markerBrightness;
-	s8 previousY;
 	VehicleInstance *vehicle;
 	s32 cameraIndex;
 	s32 stripIndex;
@@ -1178,7 +1177,6 @@ void func_8009811C_A70CC(void) {
 					D_8014ED2E = temp_a2_2;
 					if (D_8014ED2C == 1) {
 						temp_a1 = (s32) ((1.0 - ((f32) temp_a2_2 / 16384)) * 500.0);
-						D_8014ED2E_Write = temp_a2_2;
 						func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
 					}
 				}
@@ -1195,7 +1193,7 @@ void func_8009811C_A70CC(void) {
 					interpolatedCamera.targetZ = activeCamera->targetZ;
 					D_8014ED34 = 0;
 					D_8014ED2D = D_8014ED2C;
-					D_8014ED30 = D_8014ED30_Select + 1;
+					D_8014ED30 = D_8014ED30 + 1;
 					transition.source = activeCamera;
 					activeCamera = &interpolatedCamera;
 					selectedZone = NULL;
@@ -1208,7 +1206,7 @@ void func_8009811C_A70CC(void) {
 						transition.destination = &overviewCamera;
 						D_8014ED2C = 0;
 					} else {
-						transition.destination = &stageCameras[D_8014ED30_Select];
+						transition.destination = &stageCameras[D_8014ED30];
 						D_8014ED2C = 2;
 					}
 				}
@@ -1380,21 +1378,32 @@ void func_8009811C_A70CC(void) {
 			func_800970C0_A6070();
 		}
 		if ((revealFrame >= 0x20) && (revealFrame < 0x61)) {
-			u16 (*tiles)[32][32] = (u16 (*)[32][32]) D_8006AA6C;
-			s32 revealTile = (revealFrame - 0x20) / 8;
-			s32 revealPixel = ((revealFrame - 0x20) % 8) * 4;
-			s32 pixel;
+			s32 revealStep = revealFrame - 0x20;
+			s32 tileIndex = revealStep >> 3;
+			s32 pixelIndex = (revealStep & 7) * 4;
+			u16 (*tiles)[32][32];
+			u16 *row;
+			u16 (*tile)[32];
 
-			for (stripIndex = 7; stripIndex >= 0; stripIndex--) {
-				for (pixel = 0; pixel < 4; pixel++) {
-					tiles[stripIndex * 8 + revealTile][0][revealPixel + pixel] |= 0x7800;
-				}
-			}
-			for (stripIndex = 7; stripIndex >= 0; stripIndex--) {
-				for (pixel = 0; pixel < 4; pixel++) {
-					tiles[revealTile * 8 + stripIndex][revealPixel + pixel][0] |= 0x7800;
-				}
-			}
+			stripIndex = 7;
+			do {
+				tiles = (u16 (*)[32][32]) D_8006AA6C;
+				row = &tiles[stripIndex * 8 + tileIndex][0][pixelIndex];
+				row[0] |= 0x7800;
+				row[1] |= 0x7800;
+				row[2] |= 0x7800;
+				row[3] |= 0x7800;
+			} while (stripIndex--);
+
+			stripIndex = 7;
+			do {
+				tiles = (u16 (*)[32][32]) D_8006AA6C;
+				tile = &tiles[tileIndex * 8 + stripIndex][pixelIndex];
+				tile[0][0] |= 0x7800;
+				tile[1][0] |= 0x7800;
+				tile[2][0] |= 0x7800;
+				tile[3][0] |= 0x7800;
+			} while (stripIndex--);
 		}
 		if ((transition.framesRemaining == 0) && (activeCamera == &overviewCamera) && (mapLocked == 0)) {
 			var_t3 = 0x40;
@@ -1442,7 +1451,7 @@ void func_8009811C_A70CC(void) {
 				if (D_8014ED30 == -1) {
 					drawText(D_801423F4_1513A4, 0x80, 8, D_801423FC_1513AC);
 				} else if (D_8014ED34 == 1) {
-					var_t3 = D_8014ED30_Select;
+					var_t3 = D_8014ED30;
 					if ((var_t3 == 4) || (D_8013D2D0_14C280.entries[(currentLevel - 1) * 5 + (var_t3 + 1)].unk8 == 0)) {
 						drawText(D_8014240C_1513BC, 0x80, 8, D_80142414_1513C4);
 					} else {
@@ -1519,7 +1528,7 @@ void func_8009811C_A70CC(void) {
 			if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C > 0.0f)) {
 				temp_f0_3 = D_8014ED1C;
 				D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : 0.0;
-				switch (D_8013D528_14C4D8_Color->unk3) {
+				switch (D_8013D528_14C4D8->unk3) {
 				case 0:
 					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0x00, 0x96);
 					break;
@@ -1649,8 +1658,8 @@ void func_8009811C_A70CC(void) {
 			gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
 			gDPSetFogColor(D_8005BB2C++, 0, 0, 0, 0xFF);
 			gSPFogFactor(D_8005BB2C++, 0x1900, 0xE800);
-			gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_aLIGHT_1, -1U);
-			gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_bLIGHT_1, (D_8013D530_14C4E0 = var_t0, -1U));
+			gSPLightColor(D_8005BB2C++, LIGHT_1, -1U);
+			D_8013D530_14C4E0 = var_t0;
 			gSPLightColor(D_8005BB2C++, LIGHT_2, 0x808080FF);
 			gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
 			gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
