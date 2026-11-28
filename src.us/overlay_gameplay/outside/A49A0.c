@@ -587,6 +587,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s16 green;
 	s16 coord;
 	s32 period = 0x200;
+	s16 height = 8;
 	s32 maxChannel = 0x100;
 
 	tile = D_801479B0_156960[currentLevel - 1];
@@ -604,62 +605,66 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 	gDPPipeSync(D_8005BB2C++);
 
-	// Separate decrements keep the blue divisor immediate and the green limit in a register.
-	--period;
+	// Scale the wall height to vertex units.
+	height *= 8;
+	// Keep the green limit in a register and the blue divisor immediate.
 	--maxChannel;
-	while (remaining--) {
-		const ShieldWallLink *link = tile;
+	if (remaining--) {
+		--period;
+		do {
+			const ShieldWallLink *link = tile;
 
-		if (link->startIdx != -1) {
-			left = &D_801475F0_1565A0[currentLevel - 1][link->startIdx];
-			right = &D_801475F0_1565A0[currentLevel - 1][link->endIdx];
-			v0 = D_8005BB34++;
-			v1 = D_8005BB34++;
-			v2 = D_8005BB34++;
-			v3 = D_8005BB34++;
+			if (link->startIdx != -1) {
+				left = &D_801475F0_1565A0[currentLevel - 1][link->startIdx];
+				right = &D_801475F0_1565A0[currentLevel - 1][link->endIdx];
+				v0 = D_8005BB34++;
+				v1 = D_8005BB34++;
+				v2 = D_8005BB34++;
+				v3 = D_8005BB34++;
 
-			coord = left->x * 8;
-			v1->v.ob[0] = coord;
-			v0->v.ob[0] = coord;
-			coord = -left->z * 8;
-			v1->v.ob[1] = coord;
-			v0->v.ob[1] = coord;
-			coord = right->x * 8;
-			v3->v.ob[0] = coord;
-			v2->v.ob[0] = coord;
-			coord = -right->z * 8;
-			v3->v.ob[1] = coord;
-			v2->v.ob[2] = 0;
-			v2->v.ob[1] = coord;
-			v0->v.ob[2] = v2->v.ob[2];
-			v3->v.ob[2] = 0x40;
-			v1->v.ob[2] = v3->v.ob[2];
+				coord = left->x * 8;
+				v1->v.ob[0] = coord;
+				v0->v.ob[0] = coord;
+				coord = -left->z * 8;
+				v1->v.ob[1] = coord;
+				v0->v.ob[1] = coord;
+				coord = right->x * 8;
+				v3->v.ob[0] = coord;
+				v2->v.ob[0] = coord;
+				coord = -right->z * 8;
+				v3->v.ob[1] = coord;
+				v2->v.ob[2] = 0;
+				v2->v.ob[1] = coord;
+				v0->v.ob[2] = v2->v.ob[2];
+				v3->v.ob[2] = height;
+				v1->v.ob[2] = v3->v.ob[2];
 
-			if (((link - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
-				phase = D_8013D510_14C4C0 * 16;
-				redPhase = phase % period;
-				bluePhase = (phase + 0x200) % 0x1FF;
+				if (((link - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
+					phase = D_8013D510_14C4C0 * 16;
+					redPhase = phase % period;
+					bluePhase = (phase + 0x200) % 0x1FF;
 
-				redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
-				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
-				green = maxChannel - redPhase;
-				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = green;
+					redPhase = redPhase >= 0x100 ? period - redPhase : redPhase;
+					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
+					green = maxChannel - redPhase;
+					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = green;
 
-				bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
-				v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
-				alpha = 0xFF;
-			} else {
-				v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = 0x8C;
-				v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = 0xBE;
-				v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = 0xFF;
-				alpha = 0x46;
+					bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
+					v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
+					alpha = 0xFF;
+				} else {
+					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = 0x8C;
+					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = 0xBE;
+					v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = 0xFF;
+					alpha = 0x46;
+				}
+				v0->v.cn[3] = v2->v.cn[3] = alpha;
+				v1->v.cn[3] = v3->v.cn[3] = 0;
+				gSPVertex(D_8005BB2C++, K0_TO_PHYS(v0), 4, 0);
+				gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 3, 1, 2, 0);
 			}
-			v0->v.cn[3] = v2->v.cn[3] = alpha;
-			v1->v.cn[3] = v3->v.cn[3] = 0;
-			gSPVertex(D_8005BB2C++, K0_TO_PHYS(v0), 4, 0);
-			gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 3, 1, 2, 0);
-		}
-		tile++;
+			tile++;
+		} while (remaining--);
 	}
 
 	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
