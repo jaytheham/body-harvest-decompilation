@@ -2088,47 +2088,19 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   gDPPipeSync(D_8005BB2C++);
   gDPLoadTextureBlock(D_8005BB2C++, D_1014480, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                       G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-  { Gfx *packet = D_8005BB2C++; gSPVertex(packet, K0_TO_PHYS(&D_8005BB34[-10]), 10, 0); }
+  gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-10]), 10, 0);
   gSP1Triangle(D_8005BB2C++, 0, 1, 3, 0);
   gSP1Triangle(D_8005BB2C++, 0, 3, 2, 0);
   gSP1Triangle(D_8005BB2C++, 0, 2, 1, 0);
-  if (arg2 != NULL) {}
   gSP1Triangle(D_8005BB2C++, 1, 2, 3, 0);
-  angle = (s32)_SHIFTL(G_RDPPIPESYNC, 24, 8);
-  gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, D_1014680);
-  gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
-             G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-  gDPLoadSync(D_8005BB2C++);
-  {
-    Gfx *loadPacket = D_8005BB2C++;
-    loadPacket->words.w0 = _SHIFTL(G_LOADBLOCK, 24, 8); loadPacket->words.w1 = _SHIFTL(G_TX_LOADTILE, 24, 3) | _SHIFTL(255, 12, 12) | CALC_DXT(16, G_IM_SIZ_16b_BYTES);
-  }
-  {
-    Gfx *syncPacket = D_8005BB2C++;
-    syncPacket->words.w1 = 0;
-    syncPacket->words.w0 = (u32)(s64)angle;
-  }
-  gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, ((16 * G_IM_SIZ_16b_LINE_BYTES) + 7) >> 3,
-             0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
-             G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-  gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0,
-                 (16 - 1) << G_TEXTURE_IMAGE_FRAC, (16 - 1) << G_TEXTURE_IMAGE_FRAC);
-  {
-    Gfx *syncPacket = D_8005BB2C++;
-    syncPacket->words.w1 = 0;
-    syncPacket->words.w0 = (u32)(s64)angle;
-  }
+  gDPLoadTextureBlock(D_8005BB2C++, D_1014680, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
+                      G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+  gDPPipeSync(D_8005BB2C++);
   gSP1Triangle(D_8005BB2C++, 6, 9, 7, 0);
   gSP1Triangle(D_8005BB2C++, 6, 7, 4, 0);
   gSP1Triangle(D_8005BB2C++, 4, 7, 8, 0);
   gSP1Triangle(D_8005BB2C++, 4, 8, 5, 0);
-  if ((u8)baseB) {} /* Keep the endpoint blue byte live through the final packets. */
-  {
-    Gfx *syncPacket = D_8005BB2C++;
-    if ((u8)baseB) {}
-    syncPacket->words.w1 = 0;
-    syncPacket->words.w0 = (u32)(s64)angle;
-  }
+  gDPPipeSync(D_8005BB2C++);
   gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 }
 #else
