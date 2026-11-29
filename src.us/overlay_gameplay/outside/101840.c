@@ -1504,6 +1504,8 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   gSP1Triangle(D_8005BB2C++, 11, 10, 7, 0);
   gSP1Triangle(D_8005BB2C++, 11, 10, 13, 0);
 }
+
+#ifdef NON_MATCHING
 void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	Vec3fComponents direction;
 	f32 temp_f14;
@@ -1532,7 +1534,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	s16 tailColors[4];
 	s32 temp_v0;
 	s16 temp_f6_3;
-	volatile s32 observedWidthZ;
+	static s32 observedWidthZ;
 	s16 initialProjectionX;
 	s32 rawWidth;
 	s16 widthX;
@@ -1574,9 +1576,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	tailColors[0] = D_8013FCD4_14EC84[currentLevel + 9][2].b;
 	temp_ra = D_8013FCD4_14EC84[currentLevel + 9][1].r;
 
-	D_8005BB34->v.ob[0] = (s32)((f32)arg0[0] - direction.vector.x * 4.0f);
+	D_8005BB34->v.ob[0] = ((f32)arg0[0] - direction.vector.x * 4.0f);
 	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = (s32)((f32)arg0[2] - direction.vector.z * 4.0f);
+	D_8005BB34->v.ob[2] = ((f32)arg0[2] - direction.vector.z * 4.0f);
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
@@ -1586,9 +1588,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg0[0] + (wideX = (s16)(s32)((f32)((f64)var_f16 * 1.2) * temp_f14)) + initialProjectionX;
+	D_8005BB34->v.ob[0] = arg0[0] + (wideX = (s16)((f32)(var_f16 * 1.2) * temp_f14)) + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + temp_f10;
+	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = ((f32)(var_f16 * 1.2) * (f32)((f32)temp_v0_2 / 32768.0))) + temp_f10;
 	observedWidthZ = temp_f6_3;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
@@ -1638,12 +1640,11 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
 	D_8005BB34->v.ob[0] = arg1[0] - wideX + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg1[1];
-	D_8005BB34->v.ob[2] = arg1[2] - (s32)(temp_f0 * (f32)((f64)(f32)temp_v0_2 / 32768.0)) + temp_f10;
+	D_8005BB34->v.ob[2] = arg1[2] - (s32)(temp_f0 * (f32)((f32)temp_v0_2 / 32768.0)) + temp_f10;
 	rawWidth = (s32)(var_f16 * temp_f14);
 	D_8005BB34->v.flag = 0;
 	vertex = D_8005BB34;
 	vertex->v.tc[0] = 0;
-	if ((s16)(s64)rawWidth < 0) {}
 	D_8005BB34->v.tc[1] = 0x480;
 	D_8005BB34->v.cn[0] = temp_ra;
 	D_8005BB34->v.cn[1] = angle;
@@ -1697,7 +1698,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
 	temp_v0 = (wideX = arg1[0]) - arg2[0];
 	delta = -temp_v0 < temp_v0 ? temp_v0 : -temp_v0;
-	if (1) {
+
 		temp_v0 = arg1[2] - arg2[2];
 		temp_f6 = (s16)(s64)(s32)((f64)direction.vector.x * ((f64)delta * 0.5));
 		absDistanceZ = -temp_v0 < temp_v0 ? temp_v0 : -temp_v0;
@@ -1798,8 +1799,6 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.cn[3] = 0xFF;
 		D_8005BB34++;
 
-	}
-
 	D_8005BB34->v.ob[0] = arg2[0] + temp_f6;
 	D_8005BB34->v.ob[1] = (s32)((f32)arg2[1] - var_f2);
 	D_8005BB34->v.ob[2] = arg2[2] + temp_f10;
@@ -1849,26 +1848,8 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	gSP1Triangle(D_8005BB2C++, 0, 4, 3, 0);
 	gSP1Triangle(D_8005BB2C++, 0, 3, 5, 0);
 	gSP1Triangle(D_8005BB2C++, 0, 5, 2, 0);
-	gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_1014080);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE,
-		0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-	{
-		Gfx *pkt;
-		Gfx cmd;
-		u32 opcode;
-		s32 texels = 16 * 16 - 1;
-
-		gDPLoadSync(D_8005BB2C++);
-		pkt = D_8005BB2C++;
-		gDPLoadBlock(&cmd, G_TX_LOADTILE, 0, 0, texels, CALC_DXT(16, G_IM_SIZ_16b_BYTES));
-		opcode = cmd.words.w0;
-		pkt->words.w1 = cmd.words.w1;
-		pkt->words.w0 = opcode;
-	}
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 4, 0, G_TX_RENDERTILE,
-		0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-	gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 15 << G_TEXTURE_IMAGE_FRAC, 15 << G_TEXTURE_IMAGE_FRAC);
+	gDPLoadTextureBlock(D_8005BB2C++, D_1014080, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16,
+		0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPPipeSync(D_8005BB2C++);
 	gSP1Triangle(D_8005BB2C++, 18, 6, 8, 0);
 	gSP1Triangle(D_8005BB2C++, 18, 8, 7, 0);
@@ -1883,6 +1864,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	gSP1Triangle(D_8005BB2C++, 14, 17, 15, 0);
 	gSP1Triangle(D_8005BB2C++, 13, 15, 16, 0);
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F63D0_105380.s")
+#endif
 
 #ifdef NON_MATCHING
 void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
