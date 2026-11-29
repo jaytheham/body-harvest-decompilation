@@ -4414,10 +4414,8 @@ typedef struct {
 	s16 unk8;     // 0x08
 } Unk14C280Entry; // 0x0A bytes
 
-typedef union {
+typedef struct {
 	Unk14C280Entry entries[25];
-	s16 halfwords[125];
-	s16 rows[5][25];
 } MapCameraStages;
 
 

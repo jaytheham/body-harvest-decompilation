@@ -1004,6 +1004,7 @@ void func_8009811C_A70CC(void) {
 	OrbitCam interpolatedCamera;
 	const Unk14C280Entry *cameraBounds;
 	MapCameraTransition transition;
+	MapCameraTransition *cameraTransition = &transition;
 	AlienInstance *var_s0_4;
 	Unk80146688 *var_t2;
 	Unk80146688 *selectedZone;
@@ -1040,15 +1041,8 @@ void func_8009811C_A70CC(void) {
 	s32 var_t3;
 	s8 zoneCount;
 	u8 markerBrightness;
-	VehicleInstance *vehicle;
-	s32 cameraIndex;
-	s32 stripIndex;
-	s32 alienIndex;
-	s32 labelWidth;
-	MapStage *stage;
-	Mtx *matrix;
 
-	transition.framesRemaining = 110;
+	cameraTransition->framesRemaining = 110;
 	selectedZone = NULL;
 	markerPulse = 0;
 	sp2B0 = D_8013D514_14C4C4;
@@ -1067,20 +1061,18 @@ void func_8009811C_A70CC(void) {
 	if (D_8014ED04 != 0x186A0) {
 		mapFlags = 0x20;
 	}
-	var_t4 = cameraBounds->unk4;
 	if ((cameraBounds->unk4 > 0) || (cameraBounds->unk6 > 0)) {
 		if (cameraBounds->unk4 > 0) {
-			var_t4 = cameraBounds->unk0;
-			sp2A0 = (D_80052B34->unk0 >> 7) - var_t4;
-			temp_v1 = MAX(0, MIN(sp2A0, cameraBounds->unk4));
-			overviewCamera.targetX = temp_v1 + var_t4;
+			var_t3 = cameraBounds->unk0;
+			sp2A0 = (D_80052B34->unk0 >> 7) - var_t3;
+			temp_t3 = MIN(sp2A0, cameraBounds->unk4);
+			overviewCamera.targetX = ((temp_t3 < 0) ? 0 : MIN(sp2A0, cameraBounds->unk4)) + var_t3;
 			overviewCamera.targetY = cameraBounds->unk2;
 		} else {
 			sp2A0 = (-D_80052B34->unk4 >> 7) - cameraBounds->unk2;
 			overviewCamera.targetX = cameraBounds->unk0;
-			var_t4 = cameraBounds->unk6;
-			temp_t3 = MAX(0, MIN(sp2A0, cameraBounds->unk6));
-			overviewCamera.targetY = temp_t3 + cameraBounds->unk2;
+			temp_t3 = MIN(sp2A0, cameraBounds->unk6);
+			overviewCamera.targetY = ((temp_t3 < 0) ? 0 : MIN(sp2A0, cameraBounds->unk6)) + cameraBounds->unk2;
 		}
 	} else {
 		overviewCamera.targetX = cameraBounds->unk0;
@@ -1096,14 +1088,14 @@ void func_8009811C_A70CC(void) {
 	stageMarkerCamera = overviewCamera;
 	stageMarkerCamera.distance = 0x154;
 
-	for (cameraIndex = 0; cameraIndex < 5; cameraIndex++) {
-		cameraBounds = &D_8013D2D0_14C280.entries[currentLevel * 5 + cameraIndex - 5];
-		stageCameras[cameraIndex].distance = cameraBounds->unk8;
-		stageCameras[cameraIndex].pitch = 0x384;
-		stageCameras[cameraIndex].yaw = -0x4000;
-		stageCameras[cameraIndex].targetX = cameraBounds->unk0;
-		stageCameras[cameraIndex].targetY = cameraBounds->unk2;
-		stageCameras[cameraIndex].targetZ = 0.0f;
+	for (temp_v1 = 0; temp_v1 < 5; temp_v1++) {
+		cameraBounds = &D_8013D2D0_14C280.entries[currentLevel * 5 + temp_v1 - 5];
+		stageCameras[temp_v1].distance = cameraBounds->unk8;
+		stageCameras[temp_v1].pitch = 0x384;
+		stageCameras[temp_v1].yaw = -0x4000;
+		stageCameras[temp_v1].targetX = cameraBounds->unk0;
+		stageCameras[temp_v1].targetY = cameraBounds->unk2;
+		stageCameras[temp_v1].targetZ = 0.0f;
 	}
 	D_8014ED0C = 0.0f;
 	temp_f0 = overviewCamera.distance;
@@ -1130,53 +1122,59 @@ void func_8009811C_A70CC(void) {
 	func_8000E4C4_F0C4(0);
 	mapLocked = 1;
 	func_8000AFDC_BBDC();
-	if (D_8014ED00 != 0x18) {
+	temp_a1 = D_8014ED00;
+	if (temp_a1 != 0x18) {
 		mapFlags |= 1;
 	}
 	temp_f22 = 0.1;
 
 	while (1) {
-		var_a1 = transition.framesRemaining;
+		var_a1 = cameraTransition->framesRemaining;
 		if (var_a1 == 1) {
 			D_80052ACC = 1;
 			D_8014ED2C = 3;
 			interpolatedCamera.distance = playerCamera.distance;
 			interpolatedCamera.yaw = playerCamera.yaw;
 			interpolatedCamera.pitch = playerCamera.pitch;
-			transition.source = &playerCamera;
-			transition.destination = &stageMarkerCamera;
+			cameraTransition->source = &playerCamera;
+			cameraTransition->destination = &stageMarkerCamera;
 			D_8004802C = 1;
 			activeCamera = &interpolatedCamera;
 			interpolatedCamera.targetX = playerCamera.targetX;
 			interpolatedCamera.targetY = playerCamera.targetY;
 			interpolatedCamera.targetZ = playerCamera.targetZ;
 			sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
-			stage = &D_8013D3D4_14C384[sp2A0];
-			D_8014ED2E = 0;
-			func_80018D7C_1997C(stage->music);
+			func_80018D7C_1997C((D_8014ED2E = 0, D_8013D3D4_14C384[sp2A0].music));
 		}
 		if (var_a1 == 0) {
 			func_8000AFDC_BBDC();
 			if (activeCamera == &interpolatedCamera) {
-				temp_f0 = (f32) sins(D_8014ED2E & 0xFFFF);
-				nextCamera = transition.destination;
-				func_80097CB4_A6C64(transition.source, nextCamera, &interpolatedCamera, temp_f0 / 32768.0);
-				temp_a2_2 = D_8014ED2E + 0x200;
-				temp_a2_2 = (u16) temp_a2_2;
-				if (temp_a2_2 >= 0x3FFF) {
+				s16 sine;
+
+				temp_a2_2 = D_8014ED2E;
+				sine = sins(temp_a2_2);
+
+				nextCamera = cameraTransition->destination;
+				func_80097CB4_A6C64(cameraTransition->source, nextCamera, &interpolatedCamera, (f32) sine / 32768.0);
+				temp_a2_2 = D_8014ED2E;
+				if ((temp_a2_2 += 0x200) >= 0x3FFF) {
 					activeCamera = nextCamera;
 					if (nextCamera == &overviewCamera) {
 						mapLocked = 0;
 					}
 				}
-				if (D_8014ED2C == 3) {
-					temp_a1 = (s32) (((f32) temp_a2_2 / 16384) * 500.0);
+				temp_v0 = D_8014ED2C;
+				if (temp_v0 == 3) {
+					temp_a1 = ((f32) temp_a2_2 / 16384) * 500.0;
+					if (temp_a1 < 0) {} /* Keep the volume conversion before the angle store in IDO. */
 					D_8014ED2E = temp_a2_2;
 					func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
 				} else {
 					D_8014ED2E = temp_a2_2;
-					if (D_8014ED2C == 1) {
-						temp_a1 = (s32) ((1.0 - ((f32) temp_a2_2 / 16384)) * 500.0);
+					if (temp_v0 == 1) {
+						temp_a1 = (1.0 - ((f32) temp_a2_2 / 16384)) * 500.0;
+						if (temp_a1 < 0) {} /* Keep the volume conversion before the angle store in IDO. */
+						D_8014ED2E_Write = temp_a2_2;
 						func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
 					}
 				}
@@ -1192,21 +1190,21 @@ void func_8009811C_A70CC(void) {
 					interpolatedCamera.targetY = activeCamera->targetY;
 					interpolatedCamera.targetZ = activeCamera->targetZ;
 					D_8014ED34 = 0;
+					var_t3 = D_8014ED30_Select + 1;
 					D_8014ED2D = D_8014ED2C;
-					D_8014ED30 = D_8014ED30 + 1;
-					transition.source = activeCamera;
+					D_8014ED30 = var_t3;
+					cameraTransition->source = activeCamera;
 					activeCamera = &interpolatedCamera;
 					selectedZone = NULL;
 					mapLocked = 1;
 					D_8014ED2E = 0;
 					func_800153D8_15FD8(0x3C);
-					var_t3 = D_8014ED30;
-					if ((var_t3 == 5) || (D_8013D2D0_14C280.entries[(currentLevel - 1) * 5 + var_t3].unk8 == 0)) {
+					if ((D_8014ED30 == 5) || (D_8013D2D0_14C280.entries[D_8014ED30 + currentLevel * 5 - 5].unk8 == 0)) {
 						D_8014ED30 = -1;
-						transition.destination = &overviewCamera;
+						cameraTransition->destination = &overviewCamera;
 						D_8014ED2C = 0;
 					} else {
-						transition.destination = &stageCameras[D_8014ED30];
+						cameraTransition->destination = &stageCameras[D_8014ED30_Label];
 						D_8014ED2C = 2;
 					}
 				}
@@ -1237,22 +1235,22 @@ void func_8009811C_A70CC(void) {
 							sp2C8 = proposed.y;
 							cameraBounds = &D_8013D2D0_14C280.entries[currentLevel * 5 + (D_8014ED30) - 5];
 							temp_t3 = cameraBounds->unk0;
-							var_t4 = cameraBounds->unk4;
-							var_t4 += temp_t3;
-							temp_v0 = ((MIN(var_t4, temp_t3) <= temp_f2) && (temp_f2 <= MAX(var_t4, temp_t3))) ? 1 : 0;
+							var_t3 = cameraBounds->unk4;
+							var_t3 += temp_t3;
+							temp_v0 = ((MIN(var_t3, temp_t3) <= temp_f2) && (temp_f2 <= MAX(var_t3, temp_t3))) ? 1 : 0;
 							if (temp_v0) {
-								temp_a1 = cameraBounds->unk2;
-								var_t0 = temp_a1 + cameraBounds->unk6;
-								temp_v0 = ((MIN(temp_a1, var_t0) <= oldY) && (oldY <= MAX(temp_a1, var_t0))) ? 1 : 0;
+								var_t4 = cameraBounds->unk2;
+								var_t0 = var_t4 + cameraBounds->unk6;
+								temp_v0 = ((MIN(var_t4, var_t0) <= oldY) && (oldY <= MAX(var_t4, var_t0))) ? 1 : 0;
 								if (temp_v0) {
-									temp_v0 = ((MIN(var_t4, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t4, temp_t3))) ? 1 : 0;
+									temp_v0 = ((MIN(var_t3, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t3, temp_t3))) ? 1 : 0;
 									if (temp_v0) {
 										activeCamera->targetX = proposed.x;
 										var_t0 = cameraBounds->unk6;
-										temp_a1 = cameraBounds->unk2;
-										var_t0 = temp_a1 + var_t0;
+										var_t4 = cameraBounds->unk2;
+										var_t0 = var_t4 + var_t0;
 									}
-									temp_v0 = ((MIN(temp_a1, var_t0) <= sp2C8) && (sp2C8 <= MAX(temp_a1, var_t0))) ? 1 : 0;
+									temp_v0 = ((MIN(var_t4, var_t0) <= sp2C8) && (sp2C8 <= MAX(var_t4, var_t0))) ? 1 : 0;
 									if (temp_v0) {
 										activeCamera->targetY = sp2C8;
 									}
@@ -1300,37 +1298,37 @@ void func_8009811C_A70CC(void) {
 					}
 					func_800153D8_15FD8(0xC3);
 					interpolatedCamera.distance = activeCamera->distance;
-					var_a1 = D_8014ED2C;
+					temp_v0 = D_8014ED2C;
 					interpolatedCamera.yaw = activeCamera->yaw;
 					interpolatedCamera.pitch = activeCamera->pitch;
 					interpolatedCamera.targetX = activeCamera->targetX;
 					interpolatedCamera.targetY = activeCamera->targetY;
 					interpolatedCamera.targetZ = activeCamera->targetZ;
-					transition.source = activeCamera;
+					cameraTransition->source = activeCamera;
 					activeCamera = &interpolatedCamera;
 					D_8014ED2E = 0;
-					if (var_a1 == 0) {
-						selectedZone = NULL;
+					if (temp_v0 == 0) {
+						cameraTransition->destination = &overviewCamera;
 						mapLocked = 1;
-						transition.destination = &overviewCamera;
+						selectedZone = NULL;
 						func_80018D14_19914();
-						D_8014ED34 = 1;
+						D_8014ED34 = mapLocked;
 						D_8013D528_14C4D8 = 0;
 						D_8004802C = 0;
-					} else if (var_a1 == 1) {
-						transition.destination = &playerCamera;
+					} else if (temp_v0 == 1) {
+						cameraTransition->destination = &playerCamera;
 						func_80018D14_19914();
 						D_8014ED34 = 0;
 						D_8013D528_14C4D8 = selectedZone;
 						selectedZone = NULL;
-						D_8014ED1C = D_8014ED18;
+						D_8014ED1C = D_8014ED18_Marker;
 						D_8014ED18 = 0.0f;
 						D_8004802C = 0;
 					} else {
-						transition.destination = &stageMarkerCamera;
+						cameraTransition->destination = &stageMarkerCamera;
 						D_8014ED34 = 0;
 						D_8013D528_14C4D8 = selectedZone;
-						D_8014ED1C = D_8014ED18;
+						D_8014ED1C = D_8014ED18_Marker;
 						selectedZone = NULL;
 						D_8014ED18 = 0.0f;
 						func_80018D7C_1997C(D_8013D3D4_14C384[(D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF].music);
@@ -1352,7 +1350,7 @@ void func_8009811C_A70CC(void) {
 			func_800153D8_15FD8(0x14F);
 		}
 		func_800050C4_5CC4();
-		if (transition.framesRemaining < 0x32) {
+		if (cameraTransition->framesRemaining < 0x32) {
 			gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_800311A8));
 			gDPPipeSync(D_8005BB2C++);
 			gDPSetCycleType(D_8005BB2C++, G_CYC_FILL);
@@ -1365,9 +1363,10 @@ void func_8009811C_A70CC(void) {
 		}
 		func_80095BD4_A4B84(D_8005BB48[D_80031B84_32784], 0x28U, 0xFU, 0x1AU);
 		func_80097E1C_A6DCC(activeCamera);
-		if (revealFrame >= 0x10) {
-			if (revealFrame < 0x20) {
-				var_s1 = revealFrame - 0x10;
+		var_s1 = revealFrame;
+		if (var_s1 >= 0x10) {
+			if (var_s1 < 0x20) {
+				var_s1 -= 0x10;
 				temp_v1 = var_s1 << 4;
 				D_80052B50.unk0 = temp_v1;
 				D_80052B50.unk2 = temp_v1;
@@ -1378,68 +1377,69 @@ void func_8009811C_A70CC(void) {
 			func_800970C0_A6070();
 		}
 		if ((revealFrame >= 0x20) && (revealFrame < 0x61)) {
-			s32 revealStep = revealFrame - 0x20;
-			s32 tileIndex = revealStep >> 3;
-			s32 pixelIndex = (revealStep & 7) * 4;
-			u16 (*tiles)[32][32];
 			u16 *row;
-			u16 (*tile)[32];
 
-			stripIndex = 7;
-			do {
-				tiles = (u16 (*)[32][32]) D_8006AA6C;
-				row = &tiles[stripIndex * 8 + tileIndex][0][pixelIndex];
+			var_s1 = revealFrame - 0x20;
+			var_t0 = var_s1 >> 3;
+			temp_v1 = var_s1 & 7;
+			var_a1 = 8;
+			while (var_a1--) {
+				row = &((u16 *) &((u8 *) D_8006AA6C)[var_a1 << 14])[var_t0 * 1024];
+				row = &row[temp_v1 * 4];
 				row[0] |= 0x7800;
 				row[1] |= 0x7800;
-				row[2] |= 0x7800;
-				row[3] |= 0x7800;
-			} while (stripIndex--);
+				row = &row[3];
+				row[-1] |= 0x7800;
+				row[0] |= 0x7800;
+			}
 
-			stripIndex = 7;
-			do {
-				tiles = (u16 (*)[32][32]) D_8006AA6C;
-				tile = &tiles[tileIndex * 8 + stripIndex][pixelIndex];
-				tile[0][0] |= 0x7800;
-				tile[1][0] |= 0x7800;
-				tile[2][0] |= 0x7800;
-				tile[3][0] |= 0x7800;
-			} while (stripIndex--);
+			var_a1 = 8;
+			while (var_a1--) {
+				row = &((u16 *) &((u8 *) D_8006AA6C)[var_a1 << 11])[var_t0 * 8192];
+				row = &row[temp_v1 * (4 * 32)];
+				row[0] |= 0x7800;
+				row[32] |= 0x7800;
+				row = &row[3 * 32];
+				row[-32] |= 0x7800;
+				row[0] |= 0x7800;
+			}
 		}
-		if ((transition.framesRemaining == 0) && (activeCamera == &overviewCamera) && (mapLocked == 0)) {
+		if ((cameraTransition->framesRemaining == 0) && (activeCamera == &overviewCamera) && (mapLocked == 0)) {
 			var_t3 = 0x40;
 			zoneCount = D_8014667F_15562F[currentLevel];
 			if (zoneCount > 0) {
 				var_t2 = &D_80146688_155638[currentLevel - 1][0];
 				var_t0 = 0;
 				do {
+					Unk80146688 *candidate = var_t2;
 					temp_t3 = (s32) (var_t2->unk0 - (activeCamera->targetX / 2));
 					var_t4 = (s32) (var_t2->unk1 + (activeCamera->targetY / 2));
 					temp_v1 = MAX(MAX(temp_t3, -temp_t3), MAX(var_t4, -var_t4));
 					if (temp_v1 < var_t3) {
 						var_t3 = temp_v1;
-						selectedZone = var_t2;
+						selectedZone = candidate;
 					}
 					var_t0 += 0x10;
-					var_t2++;
+					var_t2 = &candidate[1];
 				} while (var_t0 < zoneCount * 0x10);
 			}
 			if (selectedZone != D_8013D524_14C4D4) {
 				D_8013D528_14C4D8 = D_8013D524_14C4D4;
-				D_8014ED1C = D_8014ED18;
+				D_8014ED1C = D_8014ED18_Marker;
 				D_8014ED18 = 0.0f;
 			}
 			D_8013D524_14C4D4 = selectedZone;
 		}
-		if (transition.framesRemaining == 0) {
-			if (D_8014ED34 == 1) {
+		if (cameraTransition->framesRemaining == 0) {
+			if (*(s32 *)&D_8014ED34 == 1) {
 				temp_a1 = MAX(0, D_8014ED32 - 4);
 			} else {
 				temp_a1 = MIN(0x3C, D_8014ED32 + 4);
 			}
 			if ((D_8014ED34 == 0) && (temp_a1 == 0x3C) && ((D_8014ED2C == 2) || (D_8014ED2D == 2))) {
-				D_8014ED34 = 1;
+				*(s32 *)&D_8014ED34 = 1;
 			}
-			if (D_8014ED34 == 0) {
+			if (*(s32 *)&D_8014ED34 == 0) {
 				D_8014ED32 = temp_a1;
 				drawText(D_801423E4_151394, temp_a1 * 4);
 			} else {
@@ -1450,18 +1450,18 @@ void func_8009811C_A70CC(void) {
 				drawText(D_801423EC_15139C, 0, 0xFF, 0xE1, 0xFF);
 				if (D_8014ED30 == -1) {
 					drawText(D_801423F4_1513A4, 0x80, 8, D_801423FC_1513AC);
-				} else if (D_8014ED34 == 1) {
-					var_t3 = D_8014ED30;
-					if ((var_t3 == 4) || (D_8013D2D0_14C280.entries[(currentLevel - 1) * 5 + (var_t3 + 1)].unk8 == 0)) {
+				} else if ((s32) D_8014ED34 == 1) {
+					var_t3 = D_8014ED30_Select;
+					if ((var_t3 == 4) || (D_8013D2A6_14C256[(temp_v0 = ((currentLevel << 2) + currentLevel), (s32) (((u32) temp_v0 << 2) + (u32) temp_v0)) + var_t3 * 5 + 5] == 0)) {
 						drawText(D_8014240C_1513BC, 0x80, 8, D_80142414_1513C4);
 					} else {
-						drawText(D_80142424_1513D4, 0x80, 8, D_8014242C_1513DC, D_8014ED30 + 1);
+						drawText(D_80142424_1513D4, 0x80, 8, D_8014242C_1513DC, D_8014ED30_Label + 1);
 					}
 				} else {
-					drawText(D_80142434_1513E4, 0x80, 8, D_8014243C_1513EC, D_8014ED30);
+					drawText(D_80142434_1513E4, 0x80, 8, D_8014243C_1513EC, D_8014ED30_Label);
 				}
 			} else if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (D_8014ED2C == 1))) {
-				switch (D_8013D528_14C4D8->unk3) {
+				switch (D_8013D528_14C4D8_Color->unk3) {
 				case 0:
 					drawText(D_80142444_1513F4, 0xFF, 0xFF, 0);
 					break;
@@ -1494,62 +1494,59 @@ void func_8009811C_A70CC(void) {
 				drawText(D_80142470_151420, 0x80, 8, selectedZone->name);
 			}
 		}
-		if (transition.framesRemaining < 0x32) {
+		var_a1 = cameraTransition->framesRemaining;
+		if (var_a1 < 0x32) {
 			func_80097444_A63F4(activeCamera->yaw, activeCamera->pitch);
 		}
-		if (transition.framesRemaining == 0) {
+		if (var_a1 == 0) {
 			mapFlags |= 4;
-		}
-		if ((transition.framesRemaining == 0) && ((selectedZone != NULL) || (D_8013D528_14C4D8 != NULL))) {
-			gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_1010A80, G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-			gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
-			gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
-			if (selectedZone != NULL) {
-				if (0.0f == D_8014ED1C) {
-					temp_f0_3 = D_8014ED18 + temp_f22;
-					D_8014ED18 = (temp_f0_3 < 1.0) ? temp_f0_3 : 1.0;
+			if ((selectedZone != NULL) || (D_8013D528_14C4D8 != NULL)) {
+				gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_1010A80, G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+				gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
+				gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+				if (selectedZone != NULL) {
+					if (0.0f == D_8014ED1C) {
+						temp_f0_3 = D_8014ED18 + temp_f22;
+						D_8014ED18 = (temp_f0_3 < 1.0) ? temp_f0_3 : 1.0;
+					}
+					if (D_8014ED18 == 0.5) {
+						func_800153D8_15FD8(0x91);
+					}
+					switch (selectedZone->unk3) {
+					case 0:
+						gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0x00, 0x96);
+						break;
+					case 1:
+						gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0x96);
+						break;
+					case 2:
+						gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0x00, 0x00, 0x96);
+						break;
+					}
+					func_800966EC_A569C(NULL, (selectedZone->unk0 * 256), (selectedZone->unk1 * 256), selectedZone->unk2 * D_8014ED18_Marker, 1);
 				}
-				if (D_8014ED18 == 0.5) {
-					func_800153D8_15FD8(0x91);
+				if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C > 0.0f)) {
+					temp_f0_3 = D_8014ED1C;
+					D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : 0.0;
+					switch (D_8013D528_14C4D8_Color->unk3) {
+					case 0:
+						gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0x00, 0x96);
+						break;
+					case 1:
+						gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0x96);
+						break;
+					case 2:
+						gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0x00, 0x00, 0x96);
+						break;
+					}
+					var_t3 = D_8013D528_14C4D8_Label->unk0 * 256;
+					func_800966EC_A569C(NULL, var_t3, (s16) (D_8013D528_14C4D8_Label->unk1 * 256), D_8013D528_14C4D8_Label->unk2 * D_8014ED1C, 1);
 				}
-				switch (selectedZone->unk3) {
-				case 0:
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0x00, 0x96);
-					break;
-				case 1:
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0x96);
-					break;
-				case 2:
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0x00, 0x00, 0x96);
-					break;
-				}
-				func_800966EC_A569C(NULL, (selectedZone->unk0 * 256), (selectedZone->unk1 * 256), selectedZone->unk2 * D_8014ED18, 1);
-			}
-			if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C > 0.0f)) {
-				temp_f0_3 = D_8014ED1C;
-				D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : 0.0;
-				switch (D_8013D528_14C4D8->unk3) {
-				case 0:
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0x00, 0x96);
-					break;
-				case 1:
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0x96);
-					break;
-				case 2:
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0x00, 0x00, 0x96);
-					break;
-				}
-				vec2CC.unk0 = D_8013D528_14C4D8->unk0 * 256;
-				vec2CC.unk2 = D_8013D528_14C4D8->unk1 * 256;
-				vec2CC.unk4 = D_8013D528_14C4D8->unk2;
-				func_800966EC_A569C(NULL, vec2CC.unk0, vec2CC.unk2, vec2CC.unk4 * D_8014ED1C, 1);
 			}
 		}
 		{
-			s32 spA0;
 			gDPPipeSync(D_8005BB2C++);
 			gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-			spA0 = mapFlags & 0x20;
 			var_s1 = 0xFF;
 			while (var_s1--) {
 				var_s0_4 = &alienInstances[var_s1];
@@ -1561,6 +1558,8 @@ void func_8009811C_A70CC(void) {
 			var_s1 = D_80158FD8;
 			if (var_s1--) {
 				do {
+					const VehicleInstance *vehicle;
+
 					temp_t3 = D_80158E80[var_s1];
 					temp_t3 &= 0xFF;
 					vehicle = &vehicleInstances[temp_t3];
@@ -1570,7 +1569,7 @@ void func_8009811C_A70CC(void) {
 
 				} while (var_s1--);
 			}
-			if (transition.framesRemaining < 0x32) {
+			if (cameraTransition->framesRemaining < 0x32) {
 				temp_f0 = (((f32) coss(D_8013D534_14C4E4) / 32768.0) + 1.0) * 128.0;
 				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, temp_f0, temp_f0, 0xFF);
 				gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
@@ -1579,43 +1578,43 @@ void func_8009811C_A70CC(void) {
 					gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 				} while (0);
 				gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
-				var_t0 = D_8014D50A;
-				alienIndex = D_8014D509;
-				D_8013D534_14C4E4 += 0x800;
-				if (alienIndex < var_t0) {
+				temp_t3 = D_8014D50A;
+				var_t4 = D_8014D509;
+				D_8013D534_14C4E4_Update = D_8013D534_14C4E4 + 0x800;
+				if (var_t4 < temp_t3) {
 					do {
-						temp_t3 = D_8014D408[alienIndex];
-						if (!(alienInstances[temp_t3].unk20 & ALIEN_FLAG_UNKL)) {
-							switch (alienInstances[temp_t3].typeIndex) {
+						temp_v0 = D_8014D408[var_t4];
+						if (!(alienInstances[temp_v0].unk20 & ALIEN_FLAG_UNKL)) {
+							switch (alienInstances[temp_v0].typeIndex) {
 							case 25:
 								gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50323B0, G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-								func_800966EC_A569C(NULL, alienInstances[temp_t3].unk0, alienInstances[temp_t3].unk4, 4.0f, 1);
-								var_t0 = D_8014D50A;
+								func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
+								temp_t3 = D_8014D50A;
 								break;
 							case 26:
 								gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50323B0, G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-								func_800966EC_A569C(NULL, alienInstances[temp_t3].unk0, alienInstances[temp_t3].unk4, 4.0f, 1);
-								var_t0 = D_8014D50A;
+								func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
+								temp_t3 = D_8014D50A;
 								break;
 							case 24:
 								gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50325B0, G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-								func_800966EC_A569C(NULL, alienInstances[temp_t3].unk0, alienInstances[temp_t3].unk4, 4.0f, 1);
-								var_t0 = D_8014D50A;
+								func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
+								temp_t3 = D_8014D50A;
 								break;
 							}
 						}
-						alienIndex += 1;
-					} while (alienIndex < var_t0);
+						var_t4 += 1;
+					} while (var_t4 < temp_t3);
 				}
 			}
 			gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
 			markerBrightness = markerPulse / 40;
 			func_80095D4C_A4CFC(D_80052B34->unk0, D_80052B34->unk4, markerBrightness, markerBrightness, markerBrightness);
-			if (spA0) {
+			if (mapFlags & 0x20) {
 				func_80095D4C_A4CFC(D_8014ED06, D_8014ED0A, markerBrightness, 0, markerBrightness);
 			}
 		}
-		if (transition.framesRemaining < 0x32) {
+		if (cameraTransition->framesRemaining < 0x32) {
 			var_s1 = D_80158FD8;
 			var_t3 = 0x7FFFFFFF;
 			var_t0 = -1;
@@ -1628,7 +1627,11 @@ void func_8009811C_A70CC(void) {
 					if (D_8021EA30[((((temp_a2_2 >> 8) + 0x80) >> 2) << 6) + (((temp_a1 >> 8) + 0x80) >> 2)] & 0xF0) {
 						temp_f0 = (temp_a2_2 >> 7) + activeCamera->targetY;
 						temp_f2 = (temp_a1 >> 7) - activeCamera->targetX;
-						temp_v1 = (s32) ((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
+						temp_f0 *= temp_f0;
+						temp_f2 *= temp_f2;
+						temp_f0 += temp_f2;
+						temp_v1 = (s32) temp_f0;
+						if (temp_v1 < 0) {} /* Keep the distance conversion before the player-vehicle check in IDO. */
 						if ((D_80052B34 != &vehicleInstances[temp_v0]) && (temp_v1 < var_t3) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[temp_v0].unk1A != 0x12))) {
 							var_t3 = temp_v1;
 							var_t0 = temp_v0;
@@ -1638,7 +1641,7 @@ void func_8009811C_A70CC(void) {
 			}
 			temp_v0 = activeCamera->distance;
 			if (var_t0 != D_8013D530_14C4E0) {
-				var_f12 = D_8014ED20;
+				var_f12 = D_8014ED20_Transition;
 				D_8013D52C_14C4DC = D_8013D530_14C4E0;
 				D_8014ED20 = 0.0f;
 				D_8014ED24 = var_f12;
@@ -1658,8 +1661,8 @@ void func_8009811C_A70CC(void) {
 			gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
 			gDPSetFogColor(D_8005BB2C++, 0, 0, 0, 0xFF);
 			gSPFogFactor(D_8005BB2C++, 0x1900, 0xE800);
-			gSPLightColor(D_8005BB2C++, LIGHT_1, -1U);
-			D_8013D530_14C4E0 = var_t0;
+			gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_aLIGHT_1, -1U);
+			gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_bLIGHT_1, (D_8013D530_14C4E0 = var_t0, -1U));
 			gSPLightColor(D_8005BB2C++, LIGHT_2, 0x808080FF);
 			gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
 			gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
@@ -1673,15 +1676,11 @@ void func_8009811C_A70CC(void) {
 				vec2DC.unk4 = temp_v1;
 				vec2DC.unk2 = temp_v1;
 				vec2DC.unk0 = temp_v1;
-				matrix = D_8005BB38;
-				D_8014ED20 = temp_f2;
-
-				func_800039D0_45D0(NULL, NULL, &vec2DC, matrix);
+				D_8014ED20 = temp_f2, func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
 				temp_f2 = D_8014ED20;
 				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 				if (temp_f22 <= temp_f2) {
-					D_8014ED20 = temp_f2;
-					func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].unk0 >> 5) / temp_f2), (s32) (-(vehicleInstances[sp2A0].unk4 >> 5) / temp_f2), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
+					D_8014ED20 = temp_f2, func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].unk0 >> 5) / temp_f2), (s32) (-(vehicleInstances[sp2A0].unk4 >> 5) / temp_f2), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
 				}
 				func_80097E1C_A6DCC(activeCamera);
 			}
@@ -1699,13 +1698,12 @@ void func_8009811C_A70CC(void) {
 					func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
 					var_f12 = D_8014ED24;
 					gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
-					vehicle = &vehicleInstances[D_8013D52C_14C4DC];
-					func_80097B74_A6B24(D_8013D52E_14C4DE, (s32) ((vehicle->unk0 >> 5) / var_f12), (s32) (-(vehicle->unk4 >> 5) / var_f12), 0, 0x4000 - vehicle->unk6);
+					func_80097B74_A6B24(D_8013D52E_14C4DE, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / var_f12), (s32) (-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5) / var_f12), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
 					func_80097E1C_A6DCC(activeCamera);
 				}
 			}
 			temp_v0 = activeCamera->distance;
-			var_a1 = D_8014ED2C;
+			temp_t3 = D_8014ED2C;
 			if (temp_v0 >= 0x12C) {
 				temp_f0_3 = D_8014ED28;
 				D_8014ED28 = (temp_f0_3 < temp_f22) ? 0.0 : (temp_f0_3 - temp_f22);
@@ -1713,22 +1711,21 @@ void func_8009811C_A70CC(void) {
 			if (temp_v0 < 0x12C) {
 				D_8014ED28 = MIN(1, D_8014ED28 + temp_f22);
 			}
-			if ((var_a1 == 1) || (D_8014ED2D == 1)) {
+			if ((temp_t3 == 1) || (D_8014ED2D == 1)) {
 				if (activeCamera == &playerCamera) {
 					sp2B8 = 1.0f;
 				} else if (activeCamera == &interpolatedCamera) {
-					if (var_a1 == 1) {
-						if (D_8014ED2E >= 0x2001) {
-							temp_f2 = D_8014ED2E - 0x2000;
-							sp2B8 = temp_f2 / 8192;
-							D_8014ED2E = D_8014ED2E;
+					if (temp_t3 == 1) {
+						temp_a2_2 = D_8014ED2E;
+						if (temp_a2_2 >= 0x2001) {
+							sp2B8 = (f32) (temp_a2_2 - 0x2000) / 8192;
+							D_8014ED2E = temp_a2_2;
 						} else {
 							sp2B8 = 0.0f;
 						}
-					} else if (D_8014ED2E < 0x2000) {
-						temp_f2 = 0x2000 - D_8014ED2E;
-						sp2B8 = temp_f2 / 8192;
-						D_8014ED2E = D_8014ED2E;
+					} else if ((temp_a2_2 = D_8014ED2E) < 0x2000) {
+						sp2B8 = (f32) (0x2000 - temp_a2_2) / 8192;
+						D_8014ED2E = temp_a2_2;
 					} else {
 						sp2B8 = 0.0f;
 					}
@@ -1765,7 +1762,7 @@ void func_8009811C_A70CC(void) {
 				}
 			}
 		}
-		if (transition.framesRemaining < 0x32) {
+		if (cameraTransition->framesRemaining < 0x32) {
 			func_80097E1C_A6DCC(activeCamera);
 			func_80096BC4_A5B74((s16) (s32) activeCamera->targetX * 128, (s16) (s32) activeCamera->targetY * 128);
 
@@ -1787,59 +1784,62 @@ void func_8009811C_A70CC(void) {
 			gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
 			gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x80, 0xFF, 0xFF, 0xC8);
 			sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
-			stage = &D_8013D3D4_14C384[sp2A0];
-			func_800966EC_A569C(activeCamera, stage->x * 256, stage->z * 256, stage->size, 1);
-			temp_f0 = stage->x * 2;
-			temp_f2 = (-stage->z * 2) - 0x2E;
+			func_800966EC_A569C(activeCamera, D_8013D3D4_14C384[sp2A0].x * 256, D_8013D3D4_14C384[sp2A0].z * 256, D_8013D3D4_14C384[sp2A0].size, 1);
+			temp_f0 = D_8013D3D4_14C384[sp2A0].x * 2;
+			temp_f2 = (-D_8013D3D4_14C384[sp2A0].z * 2) - 0x2E;
 			stageMarkerCamera.targetX = temp_f0;
 			stageMarkerCamera.targetY = temp_f2;
 		}
-		if (transition.framesRemaining == 0) {
+		if (cameraTransition->framesRemaining == 0) {
 			gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xA0, 0x00, 0xA0, 0xAA);
 			if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0)))) {
 				if (D_8014ED30 == -1) {
-					labelWidth = func_8000A2B8_AEB8(D_80142478_151428, 0) + 0x20;
-				} else if (D_8014ED34 == 1) {
-					var_t3 = D_8014ED30;
-					if ((var_t3 == 4) || ((temp_v0 = currentLevel, D_8013D2D0_14C280.entries[(temp_v0 - 1) * 5 + (var_t3 + 1)].unk8) == 0)) {
-						labelWidth = func_8000A2B8_AEB8(D_80142488_151438, 0) + 0x20;
+					temp_v1 = func_8000A2B8_AEB8(D_80142478_151428, 0) + 0x20;
+				} else if ((s32) D_8014ED34 == 1) {
+					var_t3 = D_8014ED30_Label;
+					if ((var_t3 == 4) || (D_8013D2A6_14C256[(temp_v0 = ((currentLevel << 2) + currentLevel), (s32) (((u32) temp_v0 << 2) + (u32) temp_v0)) + var_t3 * 5 + 5] == 0)) {
+						temp_v1 = func_8000A2B8_AEB8(D_80142488_151438, 0) + 0x20;
 					} else {
-						labelWidth = func_8000A2B8_AEB8(D_80142498_151448, 0) + 0x20;
+						temp_v1 = func_8000A2B8_AEB8(D_80142498_151448, 0) + 0x20;
 					}
 				} else {
-					labelWidth = func_8000A2B8_AEB8(D_801424A0_151450, 0) + 0x20;
+					temp_v1 = func_8000A2B8_AEB8(D_801424A0_151450, 0) + 0x20;
 				}
-				var_a1 = labelWidth >> 1;
-				func_800092B8_9EB8((((s32) D_80068084 / 2) - var_a1) << 2, (D_8014ED32 + 0xAE) << 2, (((s32) D_80068084 / 2) + var_a1) << 2, (D_8014ED32 + 0xD4) << 2, 2U);
+				var_a1 = temp_v1 >> 1;
+				var_t0 = D_8014ED32;
+				func_800092B8_9EB8((((s32) D_80068084 / 2) - var_a1) << 2, (var_t0 + 0xAE) << 2, (((s32) D_80068084 / 2) + var_a1) << 2, (var_t0 + 0xD4) << 2, 2U);
 			} else {
 				if (D_8013D528_14C4D8 != 0) {
-					labelWidth = func_8000A2B8_AEB8(D_8013D528_14C4D8->name, 0) + 0x20;
+					temp_v1 = func_8000A2B8_AEB8(D_8013D528_14C4D8->name, 0) + 0x20;
 				} else {
-					labelWidth = 0;
+					temp_v1 = 0;
 				}
 				if (selectedZone != NULL) {
 					var_s1 = func_8000A2B8_AEB8(selectedZone->name, 0) + 0x20;
 				} else {
 					var_s1 = 0;
 				}
+				temp_t3 = var_s1;
 				if (D_8014ED2C == 1) {
-					var_s1 = labelWidth;
+					temp_t3 = temp_v1;
 				}
 				if ((D_8014ED1C > 0.0f) || (D_8014ED2C == 1)) {
-					if ((labelWidth < var_s1) || (var_s1 == 0)) {
-						labelWidth = (s32) ((1.0 - D_8014ED1C) * (f32) (var_s1 - labelWidth)) + labelWidth;
+					if ((temp_v1 < temp_t3) || (temp_t3 == 0)) {
+						temp_v1 = (s32) ((1.0 - D_8014ED1C_Label) * (f32) (temp_t3 - temp_v1)) + temp_v1;
 					}
-					if ((D_8013D528_14C4D8 != 0) && (labelWidth > 0)) {
-						var_a1 = labelWidth >> 1;
-						func_800092B8_9EB8(((((s32) D_80068084 / 2) - var_a1) - 5) << 2, (D_8014ED32 + 0xAE) << 2, (((s32) D_80068084 / 2) + var_a1) << 2, (D_8014ED32 + 0xD4) << 2, 2U);
+					if ((D_8013D528_14C4D8_Label != 0) && (temp_v1 > 0)) {
+						var_a1 = temp_v1 >> 1;
+						var_t0 = D_8014ED32;
+						func_800092B8_9EB8(((((s32) D_80068084 / 2) - var_a1) - 5) << 2, (var_t0 + 0xAE) << 2, (((s32) D_80068084 / 2) + var_a1) << 2, (var_t0 + 0xD4) << 2, 2U);
 					}
 				} else {
-					if (var_s1 < labelWidth) {
-						var_s1 += (s32) ((1.0 - D_8014ED18) * (f32) (labelWidth - var_s1));
+					if (temp_t3 < temp_v1) {
+						temp_t3 = (s32) ((1.0 - D_8014ED18) * (f32) (temp_v1 - temp_t3)) + temp_t3;
 					}
-					if ((selectedZone != NULL) && (var_s1 > 0)) {
-						var_a1 = var_s1 >> 1;
-						func_800092B8_9EB8(((((s32) D_80068084 / 2) - var_a1) - 5) << 2, (D_8014ED32 + 0xAE) << 2, (((s32) D_80068084 / 2) + var_a1) << 2, (D_8014ED32 + 0xD4) << 2, 2U);
+					if ((selectedZone != NULL) && (temp_t3 > 0)) {
+						var_a1 = temp_t3 >> 1;
+						var_t0 = D_8014ED32;
+						func_800092B8_9EB8(((((s32) D_80068084 / 2) - var_a1) - 5) << 2, (var_t0 + 0xAE) << 2, (((s32) D_80068084 / 2) + var_a1) << 2, (var_t0 + 0xD4) << 2, 2U);
 					}
 				}
 			}
@@ -1867,7 +1867,7 @@ void func_8009811C_A70CC(void) {
 		}
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
-		var_a1 = transition.framesRemaining;
+		var_a1 = cameraTransition->framesRemaining;
 		if (var_a1 != 0) {
 			var_a1 -= 1;
 		}
@@ -1880,7 +1880,7 @@ void func_8009811C_A70CC(void) {
 			D_8014ED56 = 0;
 			break;
 		}
-		transition.framesRemaining = var_a1;
+		cameraTransition->framesRemaining = var_a1;
 	}
 	func_8000AFDC_BBDC();
 	func_800056A8_62A8();

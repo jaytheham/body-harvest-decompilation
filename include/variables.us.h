@@ -2192,7 +2192,7 @@ extern u8 D_8014ED2D;
 extern s16 D_8014ED2E;
 extern s16 D_8014ED30;
 extern s16 D_8014ED32;
-extern s32 D_8014ED34;
+extern u32 D_8014ED34;
 extern s16 D_8014ED38;
 extern s16 D_8014ED40;
 extern s16 D_8014ED42;
