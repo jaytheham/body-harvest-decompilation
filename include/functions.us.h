@@ -543,7 +543,7 @@ void func_800F4748_1036F8(UnkF9230ShadowWalker *arg0, u8 arg1, u8 arg2);
 void func_800F49A4_103954(UnkF9230ShadowWalker *arg0);
 void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3);
 void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3);
-void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3);
+void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3);
 void func_800F842C_1073DC(s32 arg0);
 s32 func_800F41E0_103190(s32 arg0, s32 arg1, s16 arg2, s16 arg3);
 void DrawLegsShadows(void);

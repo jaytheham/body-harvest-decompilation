@@ -1862,8 +1862,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F63D0_105380.s", "src.us/overlay_gameplay/outside/101840_width_constant.s", "src.us/overlay_gameplay/outside/101840_animation_late_rodata.s")
 #endif
 
-#ifdef NON_MATCHING
-void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
+void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 {
   Vec3fComponents direction;
   f32 scaledDirection[3];
@@ -1896,6 +1895,10 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   s16 tipR;
   s16 tipG;
   s16 tipB;
+  union {
+    s32 index;
+    Gfx *packet;
+  } work;
   s16 baseB;
 
   radius = D_801601F0[arg3].unk8;
@@ -1905,9 +1908,9 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
     width *= 4;
     radius *= 2;
   }
-  direction.vector.x = arg1[0] - arg0[0];
-  direction.vector.y = arg1[1] - arg0[1];
-  direction.vector.z = arg1[2] - arg0[2];
+  direction.vector.x = ((s32 *)arg1)[0] - arg0[0];
+  direction.vector.y = ((s32 *)arg1)[1] - arg0[1];
+  direction.vector.z = ((s32 *)arg1)[2] - arg0[2];
   func_800F54AC_10445C(&direction.vector, &direction.vector);
   trigResult = func_80003824_4424(arg0[2] - arg2[2], arg0[0] - arg2[0]);
   angle = trigResult;
@@ -1915,23 +1918,17 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   sinAngle = (f32) sins(phase) / 32768.0;
   rawCosine = coss(angle + 0x4000);
   gDPPipeSync(D_8005BB2C++);
+  for (work.index = 0; work.index != 3; work.index++)
   {
-    s32 i;
-    for (i = 0; i < 3; i++)
-    {
-      scaledDirection[i] = direction.components[i] * 127.0f;
-    }
+    scaledDirection[work.index] = direction.components[work.index] * 127.0f;
   }
   cosTerm = (f32) width * (f32) (rawCosine / 32768.0);
   endR = D_8013FCD4_14EC84[currentLevel - 1][0].r;
   endG = D_8013FCD4_14EC84[currentLevel - 1][0].g;
   endB = D_8013FCD4_14EC84[currentLevel - 1][0].b;
-  phase = endR - 0xB4;
-  darkR = (phase < 0) ? (0) : (phase);
-  phase = endG - 0xB4;
-  darkG = (phase < 0) ? (0) : (phase);
-  phase = endB - 0xB4;
-  darkB = (phase < 0) ? (0) : (phase);
+  darkR = ((endR - 0xB4) < 0) ? 0 : (endR - 0xB4);
+  darkG = ((endG - 0xB4) < 0) ? 0 : (endG - 0xB4);
+  darkB = ((endB - 0xB4) < 0) ? 0 : (endB - 0xB4);
   sinTerm = width * sinAngle;
   integerWidth = (s32) sinTerm;
   tipR = D_8013FCD4_14EC84[currentLevel - 1][2].r;
@@ -1957,21 +1954,21 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   yStep = (s32) (direction.vector.y * radius);
   zStep = (s32) (direction.components[2] * radius);
 
-  D_8005BB34->v.ob[0] = (arg1[0] + sideX) + (xStep * 3);
-  D_8005BB34->v.ob[1] = arg1[1] + yStep;
+  D_8005BB34->v.ob[0] = (((s32 *)arg1)[0] + sideX) + (xStep * 3);
+  D_8005BB34->v.ob[1] = ((s32 *)arg1)[1] + yStep;
   zTri = zStep * 3;
-  D_8005BB34->v.ob[2] = (arg1[2] + sideZ) + zTri;
+  D_8005BB34->v.ob[2] = (((s32 *)arg1)[2] + sideZ) + zTri;
   D_8005BB34->v.flag = 0;
-  D_8005BB34->v.tc[1] = 0x200;
   D_8005BB34->v.tc[0] = 0x400;
+  D_8005BB34->v.tc[1] = 0x200;
   D_8005BB34->v.cn[0] = baseR, D_8005BB34->v.cn[1] = baseG;
   D_8005BB34->v.cn[2] = baseB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
 
-  D_8005BB34->v.ob[0] = (arg1[0] - sideX) + (xStep * 3);
-  D_8005BB34->v.ob[1] = arg1[1] + yStep;
-  D_8005BB34->v.ob[2] = (arg1[2] - sideZ) + zTri;
+  D_8005BB34->v.ob[0] = (((s32 *)arg1)[0] - sideX) + (xStep * 3);
+  D_8005BB34->v.ob[1] = ((s32 *)arg1)[1] + yStep;
+  D_8005BB34->v.ob[2] = (((s32 *)arg1)[2] - sideZ) + zTri;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
@@ -1982,9 +1979,9 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34++;
   if ((u8)baseR) {} /* Keep the narrowed red value live during allocation. */
 
-  D_8005BB34->v.ob[0] = arg1[0] + (xStep * 4);
-  D_8005BB34->v.ob[1] = (arg1[1] + (yStep * 4)) + 5;
-  D_8005BB34->v.ob[2] = arg1[2] + (zStep * 4);
+  D_8005BB34->v.ob[0] = ((s32 *)arg1)[0] + (xStep * 4);
+  D_8005BB34->v.ob[1] = (((s32 *)arg1)[1] + (yStep * 4)) + 5;
+  D_8005BB34->v.ob[2] = ((s32 *)arg1)[2] + (zStep * 4);
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0;
@@ -1994,17 +1991,17 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
 
-  xTri = arg1[0];
+  xTri = ((s32 *)arg1)[0];
   phase = xTri - arg2[0];
-  angle = -phase; if (angle < 0 || angle > 0) {}
-  phase = arg1[2] - arg2[2]; if (phase) {}
+  trigResult = -phase; if (trigResult < 0 || trigResult > 0) {}
+  phase = ((s32 *)arg1)[2] - arg2[2]; if (phase) {}
 
   sideX /= 2;
   sideZ /= 2;
 
   D_8005BB34->v.ob[0] = xTri;
-  D_8005BB34->v.ob[1] = arg1[1];
-  D_8005BB34->v.ob[2] = arg1[2];
+  D_8005BB34->v.ob[1] = ((s32 *)arg1)[1];
+  D_8005BB34->v.ob[2] = ((s32 *)arg1)[2];
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0;
@@ -2014,9 +2011,9 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
 
-  D_8005BB34->v.ob[0] = arg1[0] + sideX;
-  D_8005BB34->v.ob[1] = (s32) (arg1[1] - radius);
-  D_8005BB34->v.ob[2] = arg1[2] + sideZ;
+  D_8005BB34->v.ob[0] = ((s32 *)arg1)[0] + sideX;
+  D_8005BB34->v.ob[1] = (s32) (((s32 *)arg1)[1] - radius);
+  D_8005BB34->v.ob[2] = ((s32 *)arg1)[2] + sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
@@ -2026,9 +2023,9 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
 
-  D_8005BB34->v.ob[0] = arg1[0] - sideX;
-  D_8005BB34->v.ob[1] = (s32) (arg1[1] - radius);
-  D_8005BB34->v.ob[2] = arg1[2] - sideZ;
+  D_8005BB34->v.ob[0] = ((s32 *)arg1)[0] - sideX;
+  D_8005BB34->v.ob[1] = (s32) (((s32 *)arg1)[1] - radius);
+  D_8005BB34->v.ob[2] = ((s32 *)arg1)[2] - sideZ;
   D_8005BB34->v.flag = 0;
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
@@ -2048,9 +2045,9 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.cn[0] = darkR;
   D_8005BB34->v.cn[1] = endG;
   do {
-    baseB = endB;
+    arg1 = endB;
     D_8005BB34->v.cn[2] =
-      baseB;
+      arg1;
     D_8005BB34->v.cn[3] = 0xFF;
     D_8005BB34++;
 
@@ -2062,7 +2059,7 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
     D_8005BB34->v.tc[1] = 0x200;
     D_8005BB34->v.cn[0] = endR;
     D_8005BB34->v.cn[1] = endG;
-    D_8005BB34->v.cn[2] = baseB;
+    D_8005BB34->v.cn[2] = arg1;
     D_8005BB34->v.cn[3] = 0xFF;
     D_8005BB34++;
 
@@ -2074,7 +2071,7 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
     D_8005BB34->v.tc[1] = 0x200;
     D_8005BB34->v.cn[0] = endR;
     D_8005BB34->v.cn[1] = endG;
-    D_8005BB34->v.cn[2] = baseB;
+    D_8005BB34->v.cn[2] = arg1;
     D_8005BB34->v.cn[3] = 0xFF;
 
   } while (0);
@@ -2093,19 +2090,18 @@ void func_800F7790_106740(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   gSP1Triangle(D_8005BB2C++, 0, 3, 2, 0);
   gSP1Triangle(D_8005BB2C++, 0, 2, 1, 0);
   gSP1Triangle(D_8005BB2C++, 1, 2, 3, 0);
+  if (arg2) {}
   gDPLoadTextureBlock(D_8005BB2C++, D_1014680, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                       G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
   gDPPipeSync(D_8005BB2C++);
   gSP1Triangle(D_8005BB2C++, 6, 9, 7, 0);
   gSP1Triangle(D_8005BB2C++, 6, 7, 4, 0);
   gSP1Triangle(D_8005BB2C++, 4, 7, 8, 0);
-  gSP1Triangle(D_8005BB2C++, 4, 8, 5, 0);
-  gDPPipeSync(D_8005BB2C++);
-  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+  work.packet = D_8005BB2C++; gSP1Triangle(work.packet, 4, 8, 5, 0);
+  work.packet = D_8005BB2C++; gDPPipeSync(work.packet);
+  work.packet = D_8005BB2C++; gSPTexture(work.packet, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+  if (arg1) {}
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F7790_106740.s")
-#endif
 
 // AI - Renders six limbs of D_80158000[arg0] when D_80157FF0[arg0] is -1
 void func_800F842C_1073DC(s32 arg0) {
@@ -2188,7 +2184,7 @@ void func_800F842C_1073DC(s32 arg0) {
 
 			switch (D_801601F0[walker->limbs[0].unk23].unk14) {
 				case 0:
-					func_800F7790_106740(spB8, spC4, spAC, walker->limbs[0].unk23);
+					func_800F7790_106740(spB8, (u32)spC4, spAC, walker->limbs[0].unk23);
 					break;
 				case 1:
 					func_800F554C_1044FC(spB8, spC4, spAC, walker->limbs[0].unk23);
@@ -2335,7 +2331,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 				renderType = walker->limbs[0].unk23;
 				switch (D_801601F0[renderType].unk14) {
 				case 0:
-					func_800F7790_106740(sp100, spE8, spF4, renderType);
+					func_800F7790_106740(sp100, (u32)spE8, spF4, renderType);
 					break;
 				case 1:
 					func_800F554C_1044FC(sp100, spE8, spF4, renderType);
