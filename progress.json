@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-28T10:02:01Z",
-  "commit": "bf176195",
-  "commit_timestamp": "2026-11-28T08:02:32+13:00",
+  "generated": "2026-11-29T09:49:42Z",
+  "commit": "ab1bfb7a",
+  "commit_timestamp": "2026-11-29T22:48:26+13:00",
   "overall": {
     "total_functions": 3056,
-    "matched": 3052,
-    "non_matching": 4,
+    "matched": 3053,
+    "non_matching": 3,
     "asm_stubs": 0,
-    "matched_pct": 99.87,
+    "matched_pct": 99.9,
     "decompiled_pct": 100.0
   },
   "segments": {
@@ -31,11 +31,11 @@
     },
     "overlay_gameplay/outside": {
       "display_name": "Gameplay / Outside",
-      "matched": 1445,
-      "non_matching": 4,
+      "matched": 1446,
+      "non_matching": 3,
       "asm_stubs": 0,
       "total": 1449,
-      "matched_pct": 99.7,
+      "matched_pct": 99.8,
       "decompiled_pct": 100.0
     },
     "overlay_gameplay/inside": {
@@ -2256,11 +2256,11 @@
     {
       "path": "overlay_gameplay/outside/A49A0.c",
       "segment": "overlay_gameplay/outside",
-      "matched": 12,
-      "non_matching": 2,
+      "matched": 13,
+      "non_matching": 1,
       "asm_stubs": 0,
       "total": 14,
-      "matched_pct": 85.7,
+      "matched_pct": 92.9,
       "contributor": "jaytheham"
     },
     {
@@ -2568,8 +2568,8 @@
     {
       "name": "jaytheham",
       "files": 93,
-      "matched": 2568,
-      "non_matching": 4,
+      "matched": 2569,
+      "non_matching": 3,
       "asm_stubs": 0
     },
     {
@@ -2891,9 +2891,16 @@
     },
     {
       "date": "2026-11-22",
-      "commit": "bf17619",
+      "commit": "e26826e",
       "matched": 3052,
       "non_matching": 4,
+      "total": 3056
+    },
+    {
+      "date": "2026-11-29",
+      "commit": "4c0676c",
+      "matched": 3053,
+      "non_matching": 3,
       "total": 3056
     }
   ]
