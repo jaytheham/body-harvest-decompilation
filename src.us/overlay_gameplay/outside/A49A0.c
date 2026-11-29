@@ -955,29 +955,30 @@ void func_80097E1C_A6DCC(OrbitCam *cam) {
 	model1 = D_8005BB30++; model1->words.w0 = 0x01020040; model1->words.w1 = K0_TO_PHYS(&D_80031160);
 }
 
-#ifdef NON_MATCHING
 void func_8009811C_A70CC(void) {
 	f32 temp_f0;
 	f32 temp_f2;
-	OrbitCam overviewCamera;
-	OrbitCam playerCamera;
-	OrbitCam stageMarkerCamera;
-	OrbitCam stageCameras[5];
-	OrbitCam interpolatedCamera;
-	const Unk14C280Entry *cameraBounds;
-	MapCameraTransition transitionState;
-	MapCameraTransition *transition = &transitionState;
+	OrbitCam cam3CC;
+	OrbitCam cam3B8;
+	OrbitCam cam3A4;
+	OrbitCam cams340[5];
+	OrbitCam cam32C;
+	const Unk14C280Entry *stageTable;
+	OrbitCam *sp324;
+	OrbitCam *sp320[1];
+	volatile s32 frameCount;
+	const Unk14C280Entry *stage;
 	AlienInstance *var_s0_4;
 	Unk80146688 *var_t2;
-	Unk80146688 *selectedZone;
-	OrbitCam *activeCamera;
+	Unk80146688 *sp30C;
+	OrbitCam *var_s3;
 	OrbitCam *nextCamera;
 	f32 var_f12;
 	f64 temp_f0_3;
 	f64 temp_f22;
 	s32 temp_v0;
-	u32 mapFlags;
-	s32 markerPulse;
+	u32 sp2E8;
+	s32 sp2E4;
 	Unk80052B40 vec2DC;
 	Unk80052B40 vec2D4;
 	Unk80052B40 vec2CC;
@@ -987,10 +988,10 @@ void func_8009811C_A70CC(void) {
 	f32 sp2BC;
 	f32 sp2B8;
 	Unk80052B40 sp2B0;
-	s32 revealFrame;
+	volatile s32 mapStep;
 	Unk80052B40 sp2A4;
+	u32 sp2A0;
 	s32 var_t0;
-	s32 sp2A0;
 	s32 var_t4;
 	s32 var_a1;
 	struct { f32 y; f32 x; } proposed;
@@ -1004,27 +1005,27 @@ void func_8009811C_A70CC(void) {
 	s8 zoneCount;
 	u8 markerBrightness;
 	s8 previousY;
-	union { u16 *pixels; VehicleInstance *vehicle; const s32 *frame; } scratch;
+	union { u16 *pixels; VehicleInstance *vehicle; } scratch;
 	union { s32 value; MapStage *stage; Mtx *matrix; Unk80146688 *zone; } drawItem;
 
-	transition->framesRemaining = 110;
-	selectedZone = NULL;
-	markerPulse = 0;
+	frameCount = 0x6E;
+	sp30C = 0;
+	sp2E4 = 0;
 	sp2B0 = D_8013D514_14C4C4;
-	revealFrame = 0;
+	mapStep = 0;
 	sp2A4 = D_8013D51C_14C4CC;
-	mapFlags = 0;
+	sp2E8 = 0;
 	D_8004D14C = 0;
 	D_8014ED00 = -1;
-	cameraBounds = &D_8013D2D0_14C280.entries[currentLevel * 5 + D_80047F94 - 5];
+	stageTable = &D_8013D2D0_14C280.entries[currentLevel * 5 + D_80047F94 - 5];
 
 	sp27C = 0;
-	overviewCamera.distance = cameraBounds->unk8;
-	overviewCamera.pitch = 0x384;
-	overviewCamera.yaw = -0x4000;
-	overviewCamera.targetZ = 0.0f;
-	if (D_8014ED04 != 0x186A0) {
-		mapFlags = 0x20;
+	cam3CC.distance = stageTable->unk8;
+	cam3CC.pitch = 0x384;
+	cam3CC.yaw = -0x4000;
+	cam3CC.targetZ = 0.0f;
+	if (0x186A0 != D_8014ED04) {
+		sp2E8 = 0x20;
 	}
 	var_t4 = cameraBounds->unk4;
 	if ((cameraBounds->unk4 > 0) || (cameraBounds->unk6 > 0)) {
