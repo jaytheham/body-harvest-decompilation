@@ -568,7 +568,6 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 }
 
 // Draw the shield wall around each linked group of points.
-#ifdef NON_MATCHING
 void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 {
 	const ShieldWallLink *tile;
@@ -583,7 +582,6 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	s32 tileCount;
 	s32 phase;
 	s16 redPhase;
-	s32 reflectRed;
 	s16 bluePhase;
 	s16 alpha;
 	s16 coord;
@@ -644,16 +642,21 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 
 				if (((link - D_801479B0_156960[currentLevel - 1]) >> 3) == selectedGroup) {
 					phase = D_8013D510_14C4C0 * 16;
-					redPhase = phase % period;
-					reflectRed = redPhase >= 0x100;
+					redPhase = coord = phase % period;
 					bluePhase = (phase + 0x200) % 0x1FF;
-					redPhase = reflectRed ? period - redPhase : redPhase;
-					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = redPhase;
-					redPhase = maxChannel - redPhase;
-					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = redPhase;
+					/* The zero terms and single-pass block preserve IDO phase lifetimes. */
+					coord = ((redPhase >= 0x100) + bluePhase * 0) ? period - redPhase : coord;
+					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = coord;
+					coord = maxChannel - coord + redPhase * 0;
+					v0->v.cn[1] = v1->v.cn[1] = v2->v.cn[1] = v3->v.cn[1] = coord;
 
-					bluePhase = bluePhase >= 0x100 ? period - bluePhase : bluePhase;
-					v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = bluePhase;
+					coord = (phase + 0x200) % 0x1FF;
+					do {
+						if (bluePhase >= 0x100) {
+							coord = period - bluePhase;
+						}
+					} while (0);
+					v0->v.cn[2] = v1->v.cn[2] = v2->v.cn[2] = v3->v.cn[2] = coord;
 					alpha = 0xFF;
 				} else {
 					v0->v.cn[0] = v1->v.cn[0] = v2->v.cn[0] = v3->v.cn[0] = 0x8C;
@@ -675,9 +678,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1)
 	D_8013D510 = D_8013D510_14C4C0 + 1;
 	gDPPipeSync(D_8005BB2C++);
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/A49A0/func_80096BC4_A5B74.s")
-#endif
+
 
 void func_800970C0_A6070(void)
 {
