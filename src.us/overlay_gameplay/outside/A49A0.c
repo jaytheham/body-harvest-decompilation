@@ -199,13 +199,6 @@ const f64 D_801424D0_151480[1] = { 162144 };
 const f64 D_801424D8_151488[1] = { 32767 };
 const f32 D_801424E0_151490[1] = { 850.0f };
 
-#ifndef NON_MATCHING
-const f64 D_801424E8_151498[1] = { 0.1 };
-const f64 D_801424F0_1514A0[1] = { 500 };
-const f64 D_801424F8_1514A8[1] = { 500 };
-const f64 D_80142500_1514B0[1] = { 4000 };
-const f64 D_80142508_1514B8[1] = { 0.02 };
-#endif
 
 s32 func_800959F0_A49A0(u16 red, u16 green, u16 blue) {
 	red = red < 0x1F ? red : 0x1F;
@@ -993,7 +986,6 @@ void func_80097E1C_A6DCC(OrbitCam *cam) {
 	model1 = D_8005BB30++; model1->words.w0 = 0x01020040; model1->words.w1 = K0_TO_PHYS(&D_80031160);
 }
 
-#ifdef NON_MATCHING
 void func_8009811C_A70CC(void)
 {
   f32 temp_f0;
@@ -1038,7 +1030,10 @@ void func_8009811C_A70CC(void)
     f32 x;
   } proposed;
   s32 temp_v1;
-  s32 mapLocked;
+  union {
+    s32 state;
+    u32 bits;
+  } mapLock;
   s32 var_s1;
   s32 sp27C;
   s16 temp_a1;
@@ -1109,6 +1104,8 @@ void func_8009811C_A70CC(void)
   }
 
   D_8014ED0C = 0.0f;
+  if (0x3FFF == D_8014ED38) {}
+  if (D_8014ED38) {}
   temp_f0 = overviewCamera.distance;
   D_8014ED10 = overviewCamera.targetY - temp_f0;
   D_8014ED14 = temp_f0 + overviewCamera.targetZ;
@@ -1118,7 +1115,7 @@ void func_8009811C_A70CC(void)
   D_8014ED30 = -1;
   D_8014ED1C = 0.0f;
   D_8014ED18 = 0.0f;
-  D_8014ED34 = 1;
+  *(u32 *)&D_8014ED34 = 1;
   D_8014ED2E = 0x3FFF;
   D_8014ED32 = 0;
   func_8000505C_5C5C();
@@ -1131,10 +1128,9 @@ void func_8009811C_A70CC(void)
   osSetTime(D_80068084, D_80068088);
   setGameplayResolution();
   func_8000E4C4_F0C4(0);
-  mapLocked = 1;
+  mapLock.state = 1;
   func_8000AFDC_BBDC();
-  temp_a1 = D_8014ED00;
-  if (temp_a1 != 0x18)
+  if (D_8014ED00 != 0x18)
   {
     mapFlags |= 1;
   }
@@ -1142,6 +1138,7 @@ void func_8009811C_A70CC(void)
   while (1)
   {
     var_a1 = cameraTransition->framesRemaining;
+    if (_SHIFTL(G_RDPPIPESYNC, 24, 8) & var_a1) {}
     if (var_a1 == 1)
     {
       D_80052ACC = 1;
@@ -1175,9 +1172,10 @@ void func_8009811C_A70CC(void)
           activeCamera = nextCamera;
           if (nextCamera == (&overviewCamera))
           {
-            mapLocked = 0;
+            mapLock.state = 0;
           }
         }
+        if (3 == D_8014ED2C) {}
         temp_v0 = D_8014ED2C;
         if (temp_v0 == 3)
         {
@@ -1221,10 +1219,11 @@ void func_8009811C_A70CC(void)
           cameraTransition->source = activeCamera;
           activeCamera = &interpolatedCamera;
           selectedZone = NULL;
-          mapLocked = 1;
+          mapLock.state = 1;
           D_8014ED2E = 0;
           func_800153D8_15FD8(0x3C);
-          if ((D_8014ED30 == 5) || (D_8013D2D0_14C280.entries[(D_8014ED30 + (currentLevel * 5)) - 5].unk8 == 0))
+          temp_a2_2 = D_8014ED30;
+          if ((temp_a2_2 == 5) || (D_8013D2A6_14C256[(temp_v0 = (currentLevel << 2) + currentLevel, (s32) (((u32) temp_v0 << 2) + (u32) temp_v0)) + (s32)((u32)temp_a2_2 * 5U)] == 0))
           {
             D_8014ED30 = -1;
             cameraTransition->destination = &overviewCamera;
@@ -1261,9 +1260,9 @@ void func_8009811C_A70CC(void)
               sp2C8 = proposed.y;
               activeCamera->targetX = proposed.x;
               activeCamera->targetY = sp2C8;
-              if ((mapLocked == 1) && ((((currentControllerStates[0].stick_x < (-1)) || (currentControllerStates[0].stick_x >= 2)) || (currentControllerStates[0].stick_y < (-1))) || (currentControllerStates[0].stick_y >= 2)))
+              if ((mapLock.state == 1) && ((((currentControllerStates[0].stick_x < (-1)) || (currentControllerStates[0].stick_x >= 2)) || (currentControllerStates[0].stick_y < (-1))) || (currentControllerStates[0].stick_y >= 2)))
               {
-                mapLocked = 0;
+                mapLock.state = 0;
               }
             }
             else
@@ -1365,11 +1364,11 @@ void func_8009811C_A70CC(void)
           D_8014ED2E = 0;
           if (temp_v0 == 0)
           {
+            mapLock.bits = 1U;
             cameraTransition->destination = &overviewCamera;
-            mapLocked = 1;
             selectedZone = NULL;
             func_80018D14_19914();
-            D_8014ED34 = mapLocked;
+            D_8014ED34 = 1;
             D_8013D528_14C4D8 = 0;
             D_8004802C = 0;
           }
@@ -1420,11 +1419,11 @@ void func_8009811C_A70CC(void)
     {
       gSPDisplayList(D_8005BB2C++, ((u32) D_800311A8) & 0x1FFFFFFF);
       gDPPipeSync(D_8005BB2C++);
-      gDPSetCycleType(D_8005BB2C++, 3 << 20);
+      gDPSetCycleType(D_8005BB2C++, G_CYC_FILL);
       gDPSetColorImage(D_8005BB2C++, 0, G_IM_SIZ_16b, 320, (u32) (&D_3DA800));
       gDPSetFillColor(D_8005BB2C++, 0xFFFCFFFC);
       gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084 - 1, D_80068088 - 1);
-      gDPSetCycleType(D_8005BB2C++, 0 << 20);
+      gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
       gDPPipeSync(D_8005BB2C++);
       gDPSetDepthImage(D_8005BB2C++, (u32) (&D_3DA800));
     }
@@ -1454,7 +1453,7 @@ void func_8009811C_A70CC(void)
       var_a1 = 8;
       while (var_a1--)
       {
-        row = &((u16 *) (&((u8 *) D_8006AA6C)[var_a1 << 14]))[var_t0 * 1024];
+        row = &((u16 (*)[8192])D_8006AA6C)[var_a1][var_t0 * 1024];
         row = &row[temp_v1 * 4];
         row[0] |= 0x7800;
         row[1] |= 0x7800;
@@ -1466,7 +1465,7 @@ void func_8009811C_A70CC(void)
       var_a1 = 8;
       while (var_a1--)
       {
-        row = &((u16 *) (&((u8 *) D_8006AA6C)[var_a1 << 11]))[var_t0 * 8192];
+        row = &((u16 (*)[1024])D_8006AA6C)[var_a1][var_t0 * 8192];
         row = &row[temp_v1 * (4 * 32)];
         row[0] |= 0x7800;
         row[32] |= 0x7800;
@@ -1476,7 +1475,7 @@ void func_8009811C_A70CC(void)
       }
 
     }
-    if (((cameraTransition->framesRemaining == 0) && (activeCamera == (&overviewCamera))) && (mapLocked == 0))
+    if (((cameraTransition->framesRemaining == 0) && (activeCamera == (&overviewCamera))) && (mapLock.state == 0))
     {
       var_t3 = 0x40;
       zoneCount = D_8014667F_15562F[currentLevel];
@@ -1510,7 +1509,7 @@ void func_8009811C_A70CC(void)
     }
     if (cameraTransition->framesRemaining == 0)
     {
-      if ((*((s32 *) (&D_8014ED34))) == 1)
+      if (D_8014ED34 == 1)
       {
         temp_a1 = MAX(0, D_8014ED32 - 4);
       }
@@ -1518,11 +1517,11 @@ void func_8009811C_A70CC(void)
       {
         temp_a1 = MIN(0x3C, D_8014ED32 + 4);
       }
-      if (((D_8014ED34 == 0) && (temp_a1 == 0x3C)) && ((D_8014ED2C == 2) || (D_8014ED2D == 2)))
+      if (((*(u32 *)&D_8014ED34 == 0) && (temp_a1 == 0x3C)) && ((D_8014ED2C == 2) || (D_8014ED2D == 2)))
       {
-        *((s32 *) (&D_8014ED34)) = 1;
+        D_8014ED34 = 1;
       }
-      if ((*((s32 *) (&D_8014ED34))) == 0)
+      if (D_8014ED34 == 0)
       {
         D_8014ED32 = temp_a1;
         drawText(D_801423E4_151394, temp_a1 * 4);
@@ -1540,7 +1539,7 @@ void func_8009811C_A70CC(void)
           drawText(D_801423F4_1513A4, 0x80, 8, D_801423FC_1513AC);
         }
         else
-          if (((s32) D_8014ED34) == 1)
+          if (D_8014ED34 == 1)
         {
           var_t3 = D_8014ED30_Select;
           if ((var_t3 == 4) || (D_8013D2A6_14C256[(((temp_v0 = (currentLevel << 2) + currentLevel, (s32) ((((u32) temp_v0) << 2) + ((u32) temp_v0)))) + (var_t3 * 5)) + 5] == 0))
@@ -1621,7 +1620,7 @@ void func_8009811C_A70CC(void)
       {
         gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_1010A80, 4, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
         gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
-        gDPSetRenderMode(D_8005BB2C++, ((((((((0x8 | 0x40) | 0x100) | 0x80) | 0x4000) | 0) | (0 << 30)) | (0 << 26)) | (1 << 22)) | (0 << 18), ((((((((0x8 | 0x40) | 0x100) | 0x80) | 0x4000) | 0) | (0 << 28)) | (0 << 24)) | (1 << 20)) | (0 << 16));
+        gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
         if (selectedZone != NULL)
         {
           if (0.0f == D_8014ED1C)
@@ -1709,13 +1708,9 @@ void func_8009811C_A70CC(void)
       {
         temp_f0 = ((((f32) coss(D_8013D534_14C4E4)) / 32768.0) + 1.0) * 128.0;
         gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, temp_f0, temp_f0, 0xFF);
-        gDPSetTextureLUT(D_8005BB2C++, 0 << 14);
+        gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
         gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-        do
-        {
-          gDPSetRenderMode(D_8005BB2C++, (((((((0x8 | 0x40) | 0) | 0) | 0x2000) | (0 << 30)) | (0 << 26)) | (1 << 22)) | (1 << 18), (((((((0x8 | 0x40) | 0) | 0) | 0x2000) | (0 << 28)) | (0 << 24)) | (1 << 20)) | (1 << 16));
-        }
-        while (0);
+        gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
         gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
         temp_t3 = D_8014D50A;
         var_t4 = D_8014D509;
@@ -1773,12 +1768,12 @@ void func_8009811C_A70CC(void)
         do
         {
           temp_v0 = D_80158E80[var_s1 - 1];
-          temp_a2_2 = vehicleInstances[temp_v0].unk4;
+          temp_t3 = vehicleInstances[temp_v0].unk4;
           temp_a1 = vehicleInstances[temp_v0].unk0;
           var_s1 -= 1;
-          if (D_8021EA30[((((temp_a2_2 >> 8) + 0x80) >> 2) << 6) + (((temp_a1 >> 8) + 0x80) >> 2)] & 0xF0)
+          if (D_8021EA30[((((temp_t3 >> 8) + 0x80) >> 2) << 6) + (((temp_a1 >> 8) + 0x80) >> 2)] & 0xF0)
           {
-            temp_f0 = (temp_a2_2 >> 7) + activeCamera->targetY;
+            temp_f0 = (temp_t3 >> 7) + activeCamera->targetY;
             temp_f2 = (temp_a1 >> 7) - activeCamera->targetX;
             temp_f0 *= temp_f0;
             temp_f2 *= temp_f2;
@@ -1813,27 +1808,18 @@ void func_8009811C_A70CC(void)
         var_t0 = -1;
       }
       gDPPipeSync(D_8005BB2C++);
-      gSPSetGeometryMode(D_8005BB2C++, ((0x00000001 | 0x00000004) | 0x00010000) | 0x00000200);
-      gSPClearGeometryMode(D_8005BB2C++, 0x00003000 | 0x00020000);
-      gDPSetCycleType(D_8005BB2C++, 1 << 20);
-      gDPSetRenderMode(D_8005BB2C++, (((3 << 30) | (2 << 26)) | (0 << 22)) | (0 << 18), (((((((((0x8 | 0x10) | 0x20) | 0x40) | 0) | 0) | 0x2000) | (0 << 28)) | (0 << 24)) | (1 << 20)) | (1 << 16));
-      gDPSetTexturePersp(D_8005BB2C++, 1 << 19);
+      gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH);
+      gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH | G_LIGHTING);
+      gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
+      gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+      gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
       gDPSetFogColor(D_8005BB2C++, 0, 0, 0, 0xFF);
       gSPFogFactor(D_8005BB2C++, 0x1900, 0xE800);
-      {
-        Gfx *_g = (Gfx *) (D_8005BB2C++);
-        _g->words.w0 = (((unsigned int) ((((unsigned int) ((-65) - 3)) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) G_MWO_aLIGHT_1) & ((0x01 << 16) - 1)) << 8))) | ((unsigned int) ((((unsigned int) 0x0a) & ((0x01 << 8) - 1)) << 0));
-        _g->words.w1 = (unsigned int) (-1U);
-      }
-      ;
-      {
-        Gfx *_g = (Gfx *) (D_8005BB2C++);
-        _g->words.w0 = (((unsigned int) ((((unsigned int) ((-65) - 3)) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) G_MWO_bLIGHT_1) & ((0x01 << 16) - 1)) << 8))) | ((unsigned int) ((((unsigned int) 0x0a) & ((0x01 << 8) - 1)) << 0));
-        _g->words.w1 = (unsigned int) ((D_8013D530_14C4E0 = var_t0, -1U));
-      }
-      ;
+      gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_aLIGHT_1, -1U);
+      gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_bLIGHT_1,
+          (D_8013D530_14C4E0 = var_t0, -1U));
       gSPLightColor(D_8005BB2C++, LIGHT_2, 0x808080FF);
-      gDPSetTextureLUT(D_8005BB2C++, 2 << 14);
+      gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
       gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
       gDPPipeSync(D_8005BB2C++);
       D_8014ED20 = temp_f2;
@@ -1935,7 +1921,7 @@ void func_8009811C_A70CC(void)
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
           func_800039D0_45D0(NULL, &vec2CC, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
-          gSPSetGeometryMode(D_8005BB2C++, 0x00020000);
+          gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
           if ((sp2B8 > 0.0f) && ((activeCamera == (&playerCamera)) || (activeCamera == (&interpolatedCamera))))
           {
             func_80097994_A6944();
@@ -1961,22 +1947,22 @@ void func_8009811C_A70CC(void)
       func_80096BC4_A5B74(((s16) ((s32) activeCamera->targetX)) * 128, ((s16) ((s32) activeCamera->targetY)) * 128);
       gDPLoadTLUT_pal16(D_8005BB2C++, 0, (u32) D_5032390);
       gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_5032190, 2, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-      gDPSetTextureLUT(D_8005BB2C++, 2 << 14);
-      gDPSetTexturePersp(D_8005BB2C++, 1 << 19);
+      gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+      gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
       gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
       gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-      gDPSetRenderMode(D_8005BB2C++, (((((((0x8 | 0x40) | 0) | 0) | 0x2000) | (0 << 30)) | (0 << 26)) | (1 << 22)) | (1 << 18), (((((((0x8 | 0x40) | 0) | 0) | 0x2000) | (0 << 28)) | (0 << 24)) | (1 << 20)) | (1 << 16));
+      gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
       if (D_8014ED2C != 3)
       {
         func_800966EC_A569C(activeCamera, D_80052B34->unk0, D_80052B34->unk4, activeCamera->distance * 0.02, 4);
       }
-      gDPSetTextureLUT(D_8005BB2C++, 0 << 14);
+      gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
     }
     if (D_8014ED2C == 3)
     {
       gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_1010A80, 4, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
       gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
-      gDPSetRenderMode(D_8005BB2C++, ((((((((0x8 | 0x40) | 0x100) | 0x80) | 0x4000) | 0) | (0 << 30)) | (0 << 26)) | (1 << 22)) | (0 << 18), ((((((((0x8 | 0x40) | 0x100) | 0x80) | 0x4000) | 0) | (0 << 28)) | (0 << 24)) | (1 << 20)) | (0 << 16));
+      gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
       gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x80, 0xFF, 0xFF, 0xC8);
       sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
       func_800966EC_A569C(activeCamera, D_8013D3D4_14C384[sp2A0].x * 256, D_8013D3D4_14C384[sp2A0].z * 256, D_8013D3D4_14C384[sp2A0].size, 1);
@@ -1995,7 +1981,7 @@ void func_8009811C_A70CC(void)
           temp_v1 = func_8000A2B8_AEB8(D_80142478_151428, 0) + 0x20;
         }
         else
-          if (((s32) D_8014ED34) == 1)
+          if (D_8014ED34 == 1)
         {
           var_t3 = D_8014ED30_Label;
           if ((var_t3 == 4) || (D_8013D2A6_14C256[(((temp_v0 = (currentLevel << 2) + currentLevel, (s32) ((((u32) temp_v0) << 2) + ((u32) temp_v0)))) + (var_t3 * 5)) + 5] == 0))
@@ -2027,13 +2013,13 @@ void func_8009811C_A70CC(void)
         }
         if (selectedZone != NULL)
         {
-          var_s1 = func_8000A2B8_AEB8(selectedZone->name, 0) + 0x20;
+          var_s1 = activeCamera->distance;
+          temp_t3 = func_8000A2B8_AEB8(selectedZone->name, 0) + 0x20 + var_s1 * 0;
         }
         else
         {
-          var_s1 = 0;
+          temp_t3 = 0;
         }
-        temp_t3 = var_s1;
         if (D_8014ED2C == 1)
         {
           temp_t3 = temp_v1;
@@ -2068,8 +2054,8 @@ void func_8009811C_A70CC(void)
     }
     markerPulse += 0x190;
     gDPPipeSync(D_8005BB2C++);
-    gDPSetTextureLUT(D_8005BB2C++, 0 << 14);
-    gDPSetCycleType(D_8005BB2C++, 0 << 20);
+    gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
+    gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
     if (sp27C == 0)
     {
       gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
@@ -2126,6 +2112,3 @@ void func_8009811C_A70CC(void)
   gameplayMode = GAMEPLAY_MODE_NORMAL;
   func_80013324_13F24();
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/A49A0/func_8009811C_A70CC.s")
-#endif
