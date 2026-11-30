@@ -1862,7 +1862,6 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F63D0_105380.s", "src.us/overlay_gameplay/outside/101840_width_constant.s", "src.us/overlay_gameplay/outside/101840_animation_late_rodata.s")
 #endif
 
-#ifdef NON_MATCHING
 void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 {
   Vec3fComponents direction;
@@ -1963,6 +1962,7 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
   D_8005BB34->v.cn[0] = baseR, D_8005BB34->v.cn[1] = baseG;
+  if (arg2[0]) {}
   D_8005BB34->v.cn[2] = baseB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
@@ -1974,8 +1974,10 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.tc[0] = 0x400;
   D_8005BB34->v.tc[1] = 0x200;
   D_8005BB34->v.cn[0] = baseR;
+  if (arg2[0]) {}
   D_8005BB34->v.cn[1] = baseG;
   D_8005BB34->v.cn[2] = baseB;
+  if (arg2[0]) {}
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
 
@@ -2102,9 +2104,6 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   work.packet = D_8005BB2C++; gSPTexture(work.packet, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
   if (arg1) {}
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F7790_106740.s")
-#endif
 
 // AI - Renders six limbs of D_80158000[arg0] when D_80157FF0[arg0] is -1
 void func_800F842C_1073DC(s32 arg0) {
