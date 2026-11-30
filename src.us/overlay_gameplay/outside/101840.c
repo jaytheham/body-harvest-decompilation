@@ -1510,87 +1510,92 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   gSP1Triangle(D_8005BB2C++, 11, 10, 7, 0);
   gSP1Triangle(D_8005BB2C++, 11, 10, 13, 0);
 }
-#ifdef NON_MATCHING
-void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
+void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	Vec3fComponents direction;
-	f32 temp_f14;
-	s32 wideX;
-	s32 angle;
-	s32 absDistanceZ;
-	f32 temp_f12;
-	s32 temp_f6;
-	s32 temp_f8;
-	f32 temp_f0;
-	s16 temp_f10;
-	f32 var_f16;
-	f32 var_f2;
-	s32 temp_v0_2;
-	volatile Vec3i midpoint;
+	f32 sinAngle;
+	s32 x;
+	s32 phase;
+	s32 distance;
+	f32 projectionScale;
+	s32 stepX;
+	s16 stepY;
+	f32 wideWidth;
+	s16 stepZ;
+	f32 width;
+	f32 radius;
+	f32 rawCosine;
+	s32 midpoint[3];
 	s32 delta;
-	s16 sp11A;
-	s16 sp118;
-	s16 sp116;
-	s16 sp114;
-	s16 sp112;
-	s16 sp110;
-	u8 temp_ra;
-	union { s16 value; volatile s16 ordered; } middleG;
-	union { s16 values[4]; struct { s16 pad[3]; volatile s16 b; } ordered; } tailColors;
-	s32 temp_v0;
-	s16 temp_f6_3;
-	s16 initialProjectionX;
-	s32 rawWidth;
+	s16 endR;
+	s16 endG;
+	s16 endB;
+	s16 darkColorR;
+	s16 darkColorG;
+	s16 darkColorB;
+	s16 baseR;
+	s16 baseG;
+	s16 baseB;
+	s16 tipR;
+	s16 tipG;
+	s16 tipB;
+	s16 widthX;
+	s16 widthZ;
+	s16 wideZ;
+	u16 savedBaseR;
+	s32 divisor;
 
-	var_f2 = (f32)D_801601F0[arg3].unk8;
-	var_f16 = (var_f2 * 3) / 4;
+
+	radius = D_801601F0[effectType].unk8;
+	width = (radius * 3) / 4;
 	if (D_8013FCD0_14EC80 != 0) {
-		var_f16 *= 2;
-		var_f2 *= 2;
+		width *= 2;
+		radius *= 2;
 	}
 
-	temp_f0 = (f32)((f64)var_f16 * 1.2);
-	direction.vector.x = (f32)(arg1[0] - arg0[0]);
-	direction.vector.y = (f32)(arg1[1] - arg0[1]);
-	direction.vector.z = (f32)(arg1[2] - arg0[2]);
+	wideWidth = width * 1.2;
+	direction.vector.x = joint[0] - start[0];
+	direction.vector.y = joint[1] - start[1];
+	direction.vector.z = joint[2] - start[2];
 	func_800F54AC_10445C(&direction.vector, &direction.vector);
-	angle = func_80003824_4424((f32)(arg0[2] - arg2[2]), (f32)(arg0[0] - arg2[0]));
-	temp_f14 = (f32)((f64)(f32)sins(angle + 0x4000) / 32768.0);
-	temp_v0_2 = (s32)(u32)coss(angle + 0x4000);
+	phase = func_80003824_4424(start[2] - end[2], start[0] - end[0]);
+	sinAngle = (f32) sins(phase + 0x4000) / 32768.0;
+	rawCosine = coss(phase + 0x4000);
 	gDPPipeSync(D_8005BB2C++);
-	temp_f12 = var_f2 * 2;
-	initialProjectionX = (s16)(s32)(direction.vector.x * temp_f12);
-	temp_f8 = (s16)(s32)(direction.vector.y * temp_f12);
-	temp_f10 = (s32)(direction.vector.z * temp_f12);
-	sp11A = D_8013FCD4_14EC84[2][currentLevel - 1][0].r;
-	sp118 = D_8013FCD4_14EC84[2][currentLevel - 1][0].g;
-	sp116 = D_8013FCD4_14EC84[2][currentLevel - 1][0].b;
-	sp114 = (sp11A - 0x82 < 0) ? 0 : sp11A - 0x82;
-	delta = sp118 - 0x82;
-	sp112 = (delta < 0) ? 0 : delta;
-	delta = sp116 - 0x82;
-	sp110 = (delta < 0) ? 0 : delta;
-	middleG.value = D_8013FCD4_14EC84[2][currentLevel - 1][1].g;
-	tailColors.values[3] = D_8013FCD4_14EC84[2][currentLevel - 1][1].b;
-	tailColors.values[2] = D_8013FCD4_14EC84[2][currentLevel - 1][2].r;
-	tailColors.values[1] = D_8013FCD4_14EC84[2][currentLevel - 1][2].g;
-	tailColors.values[0] = D_8013FCD4_14EC84[2][currentLevel - 1][2].b;
-	temp_ra = D_8013FCD4_14EC84[2][currentLevel - 1][1].r;
 
-	D_8005BB34->v.ob[0] = (s32)((f32)arg0[0] - direction.vector.x * 4.0f);
-	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = (s32)((f32)arg0[2] - direction.vector.z * 4.0f);
+	projectionScale = radius * 2;
+	stepX = (s16)(direction.vector.x * projectionScale);
+	stepY = direction.vector.y * projectionScale;
+	stepZ = direction.vector.z * projectionScale;
+
+	endR = D_8013FCD4_14EC84[2][currentLevel - 1][0].r;
+	endG = D_8013FCD4_14EC84[2][currentLevel - 1][0].g;
+	endB = D_8013FCD4_14EC84[2][currentLevel - 1][0].b;
+	darkColorR = (endR - 0x82) < 0 ? 0 : endR - 0x82;
+	darkColorG = (endG - 0x82) < 0 ? 0 : endG - 0x82;
+	darkColorB = (endB - 0x82) < 0 ? 0 : endB - 0x82;
+	baseR = D_8013FCD4_14EC84[2][currentLevel - 1][1].r;
+	baseG = D_8013FCD4_14EC84[2][currentLevel - 1][1].g;
+	baseB = D_8013FCD4_14EC84[2][currentLevel - 1][1].b;
+	tipR = D_8013FCD4_14EC84[2][currentLevel - 1][2].r;
+	tipG = D_8013FCD4_14EC84[2][currentLevel - 1][2].g;
+	tipB = D_8013FCD4_14EC84[2][currentLevel - 1][2].b;
+
+	D_8005BB34->v.ob[0] = start[0] - direction.vector.x * 4.0f;
+	D_8005BB34->v.ob[1] = start[1];
+	D_8005BB34->v.ob[2] = start[2] - direction.vector.z * 4.0f;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[0] = 0;
 	D_8005BB34->v.cn[1] = 0;
 	D_8005BB34->v.cn[2] = 0;
+	savedBaseR = (u8)baseR;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg0[0] + (wideX = (s16)(rawWidth = (s32)((f32)((f64)var_f16 * 1.2) * temp_f14))) + initialProjectionX;
-	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + temp_f10;
+	D_8005BB34->v.ob[0] = start[0] + (x = (s16)((f32)(width * 1.2) * sinAngle)) + stepX;
+	D_8005BB34->v.ob[1] = start[1];
+	D_8005BB34->v.ob[2] = start[2] + (wideZ = (f32)(width * 1.2) * (f32)(rawCosine / 32768.0)) + stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0;
@@ -1600,9 +1605,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg0[0] - wideX + initialProjectionX;
-	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = arg0[2] - temp_f6_3 + temp_f10;
+	D_8005BB34->v.ob[0] = start[0] - x + stepX;
+	D_8005BB34->v.ob[1] = start[1];
+	D_8005BB34->v.ob[2] = start[2] - wideZ + stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0;
@@ -1612,221 +1617,210 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	temp_v0 = 3;
-	D_8005BB34->v.ob[0] = arg1[0] - initialProjectionX / (s32)(s64)temp_v0;
-	D_8005BB34->v.ob[1] = arg1[1] + temp_f8 / (s32)(s64)temp_v0;
-	D_8005BB34->v.ob[2] = arg1[2] - temp_f10;
+	divisor = 3;
+	D_8005BB34->v.ob[0] = joint[0] - stepX / divisor;
+	D_8005BB34->v.ob[1] = joint[1] + stepY / divisor;
+	D_8005BB34->v.ob[2] = joint[2] - stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0x480;
-	D_8005BB34->v.cn[0] = (s32)((s64)tailColors.values[2] & 0xFF);
-	D_8005BB34->v.cn[1] = tailColors.values[1];
-	D_8005BB34->v.cn[2] = tailColors.values[0];
+	D_8005BB34->v.cn[0] = tipR;
+	D_8005BB34->v.cn[1] = tipG;
+	D_8005BB34->v.cn[2] = tipB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg1[0] + wideX + initialProjectionX;
-	D_8005BB34->v.ob[1] = arg1[1];
-	D_8005BB34->v.ob[2] = arg1[2] + temp_f6_3 + temp_f10;
+	D_8005BB34->v.ob[0] = joint[0] + x + stepX;
+	D_8005BB34->v.ob[1] = joint[1];
+	D_8005BB34->v.ob[2] = joint[2] + wideZ + stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x480;
-	D_8005BB34->v.cn[0] = temp_ra;
-	D_8005BB34->v.cn[1] = (angle = middleG.ordered);
-	D_8005BB34->v.cn[2] = (absDistanceZ = tailColors.ordered.b);
+	D_8005BB34->v.cn[0] = baseR;
+	D_8005BB34->v.cn[1] = baseG;
+	D_8005BB34->v.cn[2] = baseB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg1[0] - wideX + initialProjectionX;
-	D_8005BB34->v.ob[1] = arg1[1];
-	D_8005BB34->v.ob[2] = arg1[2] - (s32)(temp_f0 * (f32)((f64)(f32)temp_v0_2 / 32768.0)) + temp_f10;
-	rawWidth = (s32)(var_f16 * temp_f14);
-	if ((u32)rawWidth + (s16)rawWidth + (s16)rawWidth) {}
+	D_8005BB34->v.ob[0] = joint[0] - x + stepX;
+	D_8005BB34->v.ob[1] = joint[1];
+	D_8005BB34->v.ob[2] = joint[2] - (s32)(wideWidth * (f32)(rawCosine / 32768.0)) + stepZ;
+	widthX = width * sinAngle;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x480;
-	D_8005BB34->v.cn[0] = temp_ra;
-	D_8005BB34->v.cn[1] = angle;
-	D_8005BB34->v.cn[2] = absDistanceZ;
-
+	D_8005BB34->v.cn[0] = savedBaseR;
+	D_8005BB34->v.cn[1] = baseG;
+	D_8005BB34->v.cn[2] = baseB;
 	D_8005BB34->v.cn[3] = 0xFF;
-
-	temp_f6_3 = (s16)rawWidth;
 	D_8005BB34++;
-	temp_f6 = (s32)(direction.components[0] * var_f2);
-	temp_v0 = (s16)temp_f6;
-	temp_f6 = (s16)(s64)temp_v0;
-	temp_f8 = (s32)(direction.vector.y * var_f16);
-	temp_f10 = (s32)(direction.vector.z * var_f2);
-	D_8005BB34->v.ob[0] = arg1[0] + (initialProjectionX = (s16)(s64)rawWidth) + (temp_v0 * 3);
-	D_8005BB34->v.ob[1] = arg1[1] + temp_f8;
-	D_8005BB34->v.ob[2] = arg1[2] + (temp_f6_3 = (s16)(s32)(var_f16 * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + (s32)((u32)temp_f10 * 3);
+
+	stepX = (s16)(direction.components[0] * radius);
+	stepY = direction.vector.y * width;
+	stepZ = direction.vector.z * radius;
+	D_8005BB34->v.ob[0] = joint[0] + widthX + stepX * 3;
+	D_8005BB34->v.ob[1] = joint[1] + stepY;
+	D_8005BB34->v.ob[2] = joint[2] + (widthZ = width * (f32)(rawCosine / 32768.0)) + (s32)((u32)stepZ * 3);
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x240;
 	D_8005BB34->v.tc[1] = 0x258;
-	D_8005BB34->v.cn[0] = sp114;
-	D_8005BB34->v.cn[1] = sp112;
-	D_8005BB34->v.cn[2] = sp110;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg1[0] - initialProjectionX + (temp_v0 * 3);
-	D_8005BB34->v.ob[1] = arg1[1] + temp_f8;
-	D_8005BB34->v.ob[2] = arg1[2] - temp_f6_3 + (s32)((u32)temp_f10 * 3);
+	D_8005BB34->v.ob[0] = joint[0] - widthX + stepX * 3;
+	D_8005BB34->v.ob[1] = joint[1] + stepY;
+	D_8005BB34->v.ob[2] = joint[2] - widthZ + (s32)((u32)stepZ * 3);
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x258;
-	D_8005BB34->v.cn[0] = sp114;
-	D_8005BB34->v.cn[1] = sp112;
-	D_8005BB34->v.cn[2] = sp110;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg1[0] + temp_f6 * 4;
-	D_8005BB34->v.ob[1] = arg1[1] + temp_f8 * 4 + 5;
-	D_8005BB34->v.ob[2] = arg1[2] + temp_f10 * 4;
+	D_8005BB34->v.ob[0] = joint[0] + stepX * 4;
+	D_8005BB34->v.ob[1] = joint[1] + stepY * 4 + 5;
+	D_8005BB34->v.ob[2] = joint[2] + stepZ * 4;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x240;
 	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = sp11A;
-	D_8005BB34->v.cn[1] = (angle = (s32)(s64)sp118);
-	D_8005BB34->v.cn[2] = (temp_f8 = (s32)(s64)sp116);
+	D_8005BB34->v.cn[0] = endR;
+	D_8005BB34->v.cn[1] = endG;
+	D_8005BB34->v.cn[2] = endB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	temp_v0 = (wideX = arg1[0]) - arg2[0];
-	delta = -temp_v0 < temp_v0 ? temp_v0 : -temp_v0;
-	if (1) {
-		temp_v0 = arg1[2] - arg2[2];
-		temp_f6 = (s16)(s64)(s32)((f64)direction.vector.x * ((f64)delta * 0.5));
-		absDistanceZ = -temp_v0 < temp_v0 ? temp_v0 : -temp_v0;
-		delta = wideX;
-		delta += temp_f6;
-		midpoint.x = delta;
-		absDistanceZ = (s16)(s32)((f64)direction.vector.z * ((f64)absDistanceZ * 0.5));
-		midpoint.y = arg1[1] - (s16)(s64)(s32)(direction.vector.y * (var_f16 * 3.0f));
-		midpoint.z = arg1[2] + absDistanceZ;
-		temp_f6 = (s16)(initialProjectionX / 2);
-		temp_f10 = temp_f6_3 / 2;
-		delta = arg1[1];
-		if (temp_f6) {}
-		if (temp_f10) {}
-		D_8005BB34->v.ob[0] = arg1[0];
-		D_8005BB34->v.ob[1] = delta;
-		D_8005BB34->v.ob[2] = arg1[2];
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x240;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = sp114;
-		D_8005BB34->v.cn[1] = sp112;
-		D_8005BB34->v.cn[2] = sp110;
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
+	delta = joint[0] - end[0];
+	distance = -delta < delta ? delta : -delta;
+	delta = joint[2] - end[2];
+	stepX = (s16)(direction.vector.x * (distance * 0.5));
+	distance = -delta < delta ? delta : -delta;
+	midpoint[0] = joint[0] + stepX;
+	stepX = 0x258;
+	distance = (s16)(direction.vector.z * (distance * 0.5));
+	midpoint[1] = joint[1] - (s16)(direction.vector.y * (width * 3.0f));
+	midpoint[2] = joint[2] + distance;
+	widthX /= 2;
+	widthZ /= 2;
 
-		D_8005BB34->v.ob[0] = arg1[0] + temp_f6;
-		D_8005BB34->v.ob[1] = (s32)((f32)arg1[1] - temp_f12);
-		D_8005BB34->v.ob[2] = arg1[2] + temp_f10;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = sp114;
-		D_8005BB34->v.cn[1] = sp112;
-		D_8005BB34->v.cn[2] = sp110;
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
+	D_8005BB34->v.ob[0] = joint[0];
+	D_8005BB34->v.ob[1] = joint[1];
+	D_8005BB34->v.ob[2] = joint[2];
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0x240;
+	D_8005BB34->v.tc[1] = 0;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	D_8005BB34++;
 
-		D_8005BB34->v.ob[0] = arg1[0] - temp_f6;
-		D_8005BB34->v.ob[1] = (s32)((f32)arg1[1] - temp_f12);
-		D_8005BB34->v.ob[2] = arg1[2] - temp_f10;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = sp114;
-		D_8005BB34->v.cn[1] = sp112;
-		D_8005BB34->v.cn[2] = sp110;
-		D_8005BB34->v.cn[3] = 0xFF;
-		delta = midpoint.x;
-		D_8005BB34++;
-
-		D_8005BB34->v.ob[0] = delta;
-		D_8005BB34->v.ob[1] = midpoint.y;
-		D_8005BB34->v.ob[2] = midpoint.z;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x240;
-		D_8005BB34->v.tc[1] = 0x258;
-		D_8005BB34->v.cn[0] = sp114;
-		D_8005BB34->v.cn[1] = sp112;
-		D_8005BB34->v.cn[2] = sp110;
-		D_8005BB34->v.cn[3] = 0xFF;
-		wideX = midpoint.x + temp_f6;
-		D_8005BB34++;
-
-		D_8005BB34->v.ob[0] = wideX;
-		D_8005BB34->v.ob[1] = (s32)((f32)midpoint.y - var_f2);
-		D_8005BB34->v.ob[2] = midpoint.z + temp_f10;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0x258;
-		D_8005BB34->v.cn[0] = sp114;
-		D_8005BB34->v.cn[1] = sp112;
-		D_8005BB34->v.cn[2] = sp110;
-		D_8005BB34->v.cn[3] = 0xFF;
-		delta = midpoint.x - temp_f6;
-		D_8005BB34++;
-
-		D_8005BB34->v.ob[0] = delta;
-		D_8005BB34->v.ob[1] = (s32)((f32)midpoint.y - var_f2);
-		D_8005BB34->v.ob[2] = midpoint.z - temp_f10;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0x258;
-		D_8005BB34->v.cn[0] = sp114;
-		D_8005BB34->v.cn[1] = sp112;
-		D_8005BB34->v.cn[2] = sp110;
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-
-		D_8005BB34->v.ob[0] = arg2[0];
-		D_8005BB34->v.ob[1] = arg2[1];
-		D_8005BB34->v.ob[2] = arg2[2];
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x240;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = sp11A;
-		D_8005BB34->v.cn[1] = angle;
-		D_8005BB34->v.cn[2] = temp_f8;
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-
-	}
-
-	D_8005BB34->v.ob[0] = arg2[0] + temp_f6;
-	D_8005BB34->v.ob[1] = (s32)((f32)arg2[1] - var_f2);
-	D_8005BB34->v.ob[2] = arg2[2] + temp_f10;
+	D_8005BB34->v.ob[0] = joint[0] + widthX;
+	D_8005BB34->v.ob[1] = joint[1] - projectionScale;
+	D_8005BB34->v.ob[2] = joint[2] + widthZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = sp11A;
-	D_8005BB34->v.cn[1] = angle;
-	D_8005BB34->v.cn[2] = (s32)((s64)(temp_f8) & 0xFF);
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg2[0] - temp_f6;
-	D_8005BB34->v.ob[1] = (s32)((f32)arg2[1] - var_f2);
-	D_8005BB34->v.ob[2] = arg2[2] - temp_f10;
+	D_8005BB34->v.ob[0] = joint[0] - widthX;
+	D_8005BB34->v.ob[1] = joint[1] - projectionScale;
+	D_8005BB34->v.ob[2] = joint[2] - widthZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = sp11A;
-	D_8005BB34->v.cn[1] = angle;
-	D_8005BB34->v.cn[2] = temp_f8;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	x = midpoint[0];
+	D_8005BB34++;
+
+	D_8005BB34->v.ob[0] = x;
+	D_8005BB34->v.ob[1] = midpoint[1];
+	D_8005BB34->v.ob[2] = midpoint[2];
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0x240;
+	D_8005BB34->v.tc[1] = stepX;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	x = midpoint[0] + widthX;
+	D_8005BB34++;
+
+	D_8005BB34->v.ob[0] = x;
+	D_8005BB34->v.ob[1] = midpoint[1] - radius;
+	D_8005BB34->v.ob[2] = midpoint[2] + widthZ;
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0;
+	D_8005BB34->v.tc[1] = stepX;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	x = midpoint[0] - widthX;
+	D_8005BB34++;
+
+	D_8005BB34->v.ob[0] = x;
+	D_8005BB34->v.ob[1] = midpoint[1] - radius;
+	D_8005BB34->v.ob[2] = midpoint[2] - widthZ;
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0;
+	D_8005BB34->v.tc[1] = stepX;
+	D_8005BB34->v.cn[0] = darkColorR;
+	D_8005BB34->v.cn[1] = darkColorG;
+	D_8005BB34->v.cn[2] = darkColorB;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = (s32)(direction.vector.x * 4.0f + (f32)arg0[0]);
-	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = (s32)(direction.vector.z * 4.0f + (f32)arg0[2]);
+	D_8005BB34->v.ob[0] = end[0];
+	D_8005BB34->v.ob[1] = end[1];
+	D_8005BB34->v.ob[2] = end[2];
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0x240;
+	D_8005BB34->v.tc[1] = 0;
+	D_8005BB34->v.cn[0] = endR;
+	D_8005BB34->v.cn[1] = endG;
+	D_8005BB34->v.cn[2] = endB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	D_8005BB34++;
+
+	D_8005BB34->v.ob[0] = end[0] + widthX;
+	D_8005BB34->v.ob[1] = end[1] - radius;
+	D_8005BB34->v.ob[2] = end[2] + widthZ;
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0;
+	D_8005BB34->v.tc[1] = 0;
+	D_8005BB34->v.cn[0] = endR;
+	D_8005BB34->v.cn[1] = endG;
+	D_8005BB34->v.cn[2] = endB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	D_8005BB34++;
+
+	D_8005BB34->v.ob[0] = end[0] - widthX;
+	D_8005BB34->v.ob[1] = end[1] - radius;
+	D_8005BB34->v.ob[2] = end[2] - widthZ;
+	D_8005BB34->v.flag = 0;
+	D_8005BB34->v.tc[0] = 0;
+	D_8005BB34->v.tc[1] = 0;
+	D_8005BB34->v.cn[0] = endR;
+	D_8005BB34->v.cn[1] = endG;
+	D_8005BB34->v.cn[2] = endB;
+	D_8005BB34->v.cn[3] = 0xFF;
+	D_8005BB34++;
+
+	D_8005BB34->v.ob[0] = direction.vector.x * 4.0f + start[0];
+	D_8005BB34->v.ob[1] = start[1];
+	D_8005BB34->v.ob[2] = direction.vector.z * 4.0f + start[2];
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
@@ -1849,7 +1843,8 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	gSP1Triangle(D_8005BB2C++, 0, 4, 3, 0);
 	gSP1Triangle(D_8005BB2C++, 0, 3, 5, 0);
 	gSP1Triangle(D_8005BB2C++, 0, 5, 2, 0);
-	gDPLoadTextureBlock(D_8005BB2C++, D_1014080, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPLoadTextureBlock(D_8005BB2C++, D_1014080, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16,
+		0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPPipeSync(D_8005BB2C++);
 	gSP1Triangle(D_8005BB2C++, 18, 6, 8, 0);
 	gSP1Triangle(D_8005BB2C++, 18, 8, 7, 0);
@@ -1864,9 +1859,6 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	gSP1Triangle(D_8005BB2C++, 14, 17, 15, 0);
 	gSP1Triangle(D_8005BB2C++, 13, 15, 16, 0);
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F63D0_105380.s", "src.us/overlay_gameplay/outside/101840_width_constant.s", "src.us/overlay_gameplay/outside/101840_animation_late_rodata.s")
-#endif
 
 void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 {
@@ -3329,7 +3321,7 @@ void func_800FB504_10A4B4(void)
 
 		if (work.value < 0x4000)
 		{
-			cosVal = (s16)(((f64)(f32)coss(steerClamp) / 32768.0) * D_80144A58_153A08.value);
+			cosVal = (s16)(((f64)(f32)coss(steerClamp) / 32768.0) * 2608.0);
 			if (yaw < cosVal)
 			{
 				yaw = cosVal;
@@ -3363,10 +3355,10 @@ void func_800FB504_10A4B4(void)
 
 	D_8015F9F0 = 0x2C;
 	diff = work.player->unk6 - D_80052B2C->unk36;
-	trigValue = coss(diff & 0xFFFF); nextX = (s32)((((f64)(f32)(coss((u16)D_80159318)) / 32768.0) * ((f64)(f32)trigValue / 32768.0) * D_80144A60_153A10.value) + (f64)worldX);
-	work.value = (s32)((((f64)(f32)sins((u16)D_80159318) / 32768.0) * D_80144A68_153A18.value) + (f64)worldY);
+	trigValue = coss(diff & 0xFFFF); nextX = (s32)((((f64)(f32)(coss((u16)D_80159318)) / 32768.0) * ((f64)(f32)trigValue / 32768.0) * 2000.0) + (f64)worldX);
+	work.value = (s32)((((f64)(f32)sins((u16)D_80159318) / 32768.0) * 2000.0) + (f64)worldY);
 	diff = D_80052B34->unk6 - D_80052B2C->unk36;
-	trigValue = sins(diff & 0xFFFF); nextZ = scanIndex = (s32)((((f64)(f32)(coss((u16)D_80159318)) / 32768.0) * ((f64)(f32)trigValue / 32768.0) * D_80144A70_153A20.value) + (f64)worldZ);
+	trigValue = sins(diff & 0xFFFF); nextZ = scanIndex = (s32)((((f64)(f32)(coss((u16)D_80159318)) / 32768.0) * ((f64)(f32)trigValue / 32768.0) * 2000.0) + (f64)worldZ);
 
 	work.value = nextX ? work.value : work.value;
 	bestScore = D_801493A0 << 8;
@@ -11390,7 +11382,7 @@ void func_80113CEC_122C9C(void) {
 						value = type->unk4C;
 						if ((value & 0x20000000) && !(value & 0x20000) && (vehicle->unk20 & VEHICLE_FLAG_AIRBORNE)) {
 							if ((vehicle->unk0 == (s32) D_80159194) && (vehicle->unk2 == (s32) D_8015919C) && (vehicle->unk4 == (s32) D_80159198)) {
-								osSyncPrintf(D_80144A40_1539F0, D_80159306);
+								osSyncPrintf("Max static count %d\n", D_80159306);
 								if (++D_80159306 > 20) {
 									D_80159306 = 0;
 									func_80123AC4_132A74(vehicle);
