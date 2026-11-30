@@ -1862,6 +1862,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F63D0_105380.s", "src.us/overlay_gameplay/outside/101840_width_constant.s", "src.us/overlay_gameplay/outside/101840_animation_late_rodata.s")
 #endif
 
+#ifdef NON_MATCHING
 void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 {
   Vec3fComponents direction;
@@ -1934,9 +1935,9 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   tipR = D_8013FCD4_14EC84[currentLevel - 1][2].r;
   tipG = D_8013FCD4_14EC84[currentLevel - 1][2].g;
   tipB = D_8013FCD4_14EC84[currentLevel - 1][2].b;
-  baseB = D_8013FCD4_14EC84[currentLevel - 1][1].b;
-  baseG = D_8013FCD4_14EC84[currentLevel - 1][1].g;
   baseR = D_8013FCD4_14EC84[currentLevel - 1][1].r;
+  baseG = D_8013FCD4_14EC84[currentLevel - 1][1].g;
+  baseB = D_8013FCD4_14EC84[currentLevel - 1][1].b;
 
   D_8005BB34->v.ob[0] = arg0[0];
   D_8005BB34->v.ob[1] = arg0[1];
@@ -1977,7 +1978,6 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.cn[2] = baseB;
   D_8005BB34->v.cn[3] = 0xFF;
   D_8005BB34++;
-  if ((u8)baseR) {} /* Keep the narrowed red value live during allocation. */
 
   D_8005BB34->v.ob[0] = ((s32 *)arg1)[0] + (xStep * 4);
   D_8005BB34->v.ob[1] = (((s32 *)arg1)[1] + (yStep * 4)) + 5;
@@ -2102,6 +2102,9 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   work.packet = D_8005BB2C++; gSPTexture(work.packet, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
   if (arg1) {}
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F7790_106740.s")
+#endif
 
 // AI - Renders six limbs of D_80158000[arg0] when D_80157FF0[arg0] is -1
 void func_800F842C_1073DC(s32 arg0) {
