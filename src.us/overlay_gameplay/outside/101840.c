@@ -61,22 +61,28 @@ const ShadowGeometryConstant D_80144A18_1539C8 = {180};
 
 s32 D_8013FCD0_14EC80 = 0;
 /* Five level palettes per effect variant, three RGB colors per level. */
-EffectRgb D_8013FCD4_14EC84[15][3] = {
-	{{0x8C, 0x00, 0x00}, {0x46, 0xFF, 0x28}, {0xFF, 0xFF, 0x00}},
-	{{0xD2, 0x23, 0x00}, {0xFF, 0x62, 0x00}, {0xFA, 0x78, 0x00}},
-	{{0xC3, 0x96, 0x00}, {0x82, 0x5A, 0xD7}, {0x14, 0x14, 0x5A}},
-	{{0xAF, 0x8C, 0x05}, {0x50, 0xA0, 0x82}, {0x50, 0xDC, 0xE6}},
-	{{0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}},
-	{{0xC8, 0x00, 0x00}, {0x46, 0xFF, 0x28}, {0xFF, 0x6E, 0x00}},
-	{{0xFF, 0x55, 0x7D}, {0xFF, 0xC3, 0x00}, {0xFF, 0xFF, 0x00}},
-	{{0xF0, 0xB4, 0x00}, {0x78, 0xFA, 0xD2}, {0xFF, 0xD2, 0xFF}},
-	{{0x00, 0xA0, 0xAA}, {0x1E, 0x6E, 0x3C}, {0xA5, 0xFF, 0x82}},
-	{{0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}},
-	{{0xC8, 0x00, 0x00}, {0x3C, 0x96, 0x14}, {0xFF, 0xFF, 0x00}},
-	{{0xEB, 0x6E, 0x00}, {0xFF, 0xA0, 0x37}, {0xFF, 0xFF, 0x00}},
-	{{0xA0, 0x00, 0x78}, {0x5A, 0x41, 0x85}, {0xC3, 0xE6, 0x78}},
-	{{0x41, 0x55, 0x69}, {0x28, 0x69, 0x5F}, {0x73, 0xE1, 0x78}},
-	{{0x37, 0x37, 0x37}, {0x6E, 0x4B, 0x69}, {0xA0, 0x82, 0x7D}},
+EffectRgb D_8013FCD4_14EC84[3][5][3] = {
+	{
+		{{0x8C, 0x00, 0x00}, {0x46, 0xFF, 0x28}, {0xFF, 0xFF, 0x00}},
+		{{0xD2, 0x23, 0x00}, {0xFF, 0x62, 0x00}, {0xFA, 0x78, 0x00}},
+		{{0xC3, 0x96, 0x00}, {0x82, 0x5A, 0xD7}, {0x14, 0x14, 0x5A}},
+		{{0xAF, 0x8C, 0x05}, {0x50, 0xA0, 0x82}, {0x50, 0xDC, 0xE6}},
+		{{0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}},
+	},
+	{
+		{{0xC8, 0x00, 0x00}, {0x46, 0xFF, 0x28}, {0xFF, 0x6E, 0x00}},
+		{{0xFF, 0x55, 0x7D}, {0xFF, 0xC3, 0x00}, {0xFF, 0xFF, 0x00}},
+		{{0xF0, 0xB4, 0x00}, {0x78, 0xFA, 0xD2}, {0xFF, 0xD2, 0xFF}},
+		{{0x00, 0xA0, 0xAA}, {0x1E, 0x6E, 0x3C}, {0xA5, 0xFF, 0x82}},
+		{{0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}, {0x00, 0x00, 0x00}},
+	},
+	{
+		{{0xC8, 0x00, 0x00}, {0x3C, 0x96, 0x14}, {0xFF, 0xFF, 0x00}},
+		{{0xEB, 0x6E, 0x00}, {0xFF, 0xA0, 0x37}, {0xFF, 0xFF, 0x00}},
+		{{0xA0, 0x00, 0x78}, {0x5A, 0x41, 0x85}, {0xC3, 0xE6, 0x78}},
+		{{0x41, 0x55, 0x69}, {0x28, 0x69, 0x5F}, {0x73, 0xE1, 0x78}},
+		{{0x37, 0x37, 0x37}, {0x6E, 0x4B, 0x69}, {0xA0, 0x82, 0x7D}},
+	},
 };
 s32 D_8013FD5C_14ED0C[5] = {220, 255, 180, 100, 0};
 s32 D_8013FD70_14ED20 = 0x20;
@@ -1281,18 +1287,18 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   cosA = ((f32) coss(angleA + 0x4000)) / 32768.0;
   sinB = ((f32) sins(angleA)) / 32768.0;
   rawCosine = (f32) coss(angleA);
-  colorA = D_8013FCD4_14EC84[currentLevel + 4][0].r;
-  colorB = D_8013FCD4_14EC84[currentLevel + 4][0].g;
-  colorC = D_8013FCD4_14EC84[currentLevel + 4][0].b;
+  colorA = D_8013FCD4_14EC84[1][currentLevel - 1][0].r;
+  colorB = D_8013FCD4_14EC84[1][currentLevel - 1][0].g;
+  colorC = D_8013FCD4_14EC84[1][currentLevel - 1][0].b;
   colorAClamped = ((colorA - 0xB4) < 0) ? (0) : (colorA - 0xB4);
   colorBClamped = ((colorB - 0xB4) < 0) ? (0) : (colorB - 0xB4);
   colorCClamped = ((colorC - 0xB4) < 0) ? (0) : (colorC - 0xB4);
-  cR = D_8013FCD4_14EC84[currentLevel + 4][1].r;
-  cG = D_8013FCD4_14EC84[currentLevel + 4][1].g;
-  cB = D_8013FCD4_14EC84[currentLevel + 4][1].b;
-  colorTopA = D_8013FCD4_14EC84[currentLevel + 4][2].r;
-  colorTopB = D_8013FCD4_14EC84[currentLevel + 4][2].g;
-  colorTopC = D_8013FCD4_14EC84[currentLevel + 4][2].b;
+  cR = D_8013FCD4_14EC84[1][currentLevel - 1][1].r;
+  cG = D_8013FCD4_14EC84[1][currentLevel - 1][1].g;
+  cB = D_8013FCD4_14EC84[1][currentLevel - 1][1].b;
+  colorTopA = D_8013FCD4_14EC84[1][currentLevel - 1][2].r;
+  colorTopB = D_8013FCD4_14EC84[1][currentLevel - 1][2].g;
+  colorTopC = D_8013FCD4_14EC84[1][currentLevel - 1][2].b;
   textureS = 0x400;
   textureT = 0x80;
   radiusThird = radius / 3.0f;
@@ -1555,20 +1561,20 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	initialProjectionX = (s16)(s32)(direction.vector.x * temp_f12);
 	temp_f8 = (s16)(s32)(direction.vector.y * temp_f12);
 	temp_f10 = (s32)(direction.vector.z * temp_f12);
-	sp11A = D_8013FCD4_14EC84[currentLevel + 9][0].r;
-	sp118 = D_8013FCD4_14EC84[currentLevel + 9][0].g;
-	sp116 = D_8013FCD4_14EC84[currentLevel + 9][0].b;
+	sp11A = D_8013FCD4_14EC84[2][currentLevel - 1][0].r;
+	sp118 = D_8013FCD4_14EC84[2][currentLevel - 1][0].g;
+	sp116 = D_8013FCD4_14EC84[2][currentLevel - 1][0].b;
 	sp114 = (sp11A - 0x82 < 0) ? 0 : sp11A - 0x82;
 	delta = sp118 - 0x82;
 	sp112 = (delta < 0) ? 0 : delta;
 	delta = sp116 - 0x82;
 	sp110 = (delta < 0) ? 0 : delta;
-	middleG.value = D_8013FCD4_14EC84[currentLevel + 9][1].g;
-	tailColors.values[3] = D_8013FCD4_14EC84[currentLevel + 9][1].b;
-	tailColors.values[2] = D_8013FCD4_14EC84[currentLevel + 9][2].r;
-	tailColors.values[1] = D_8013FCD4_14EC84[currentLevel + 9][2].g;
-	tailColors.values[0] = D_8013FCD4_14EC84[currentLevel + 9][2].b;
-	temp_ra = D_8013FCD4_14EC84[currentLevel + 9][1].r;
+	middleG.value = D_8013FCD4_14EC84[2][currentLevel - 1][1].g;
+	tailColors.values[3] = D_8013FCD4_14EC84[2][currentLevel - 1][1].b;
+	tailColors.values[2] = D_8013FCD4_14EC84[2][currentLevel - 1][2].r;
+	tailColors.values[1] = D_8013FCD4_14EC84[2][currentLevel - 1][2].g;
+	tailColors.values[0] = D_8013FCD4_14EC84[2][currentLevel - 1][2].b;
+	temp_ra = D_8013FCD4_14EC84[2][currentLevel - 1][1].r;
 
 	D_8005BB34->v.ob[0] = (s32)((f32)arg0[0] - direction.vector.x * 4.0f);
 	D_8005BB34->v.ob[1] = arg0[1];
@@ -1923,20 +1929,20 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
     scaledDirection[work.index] = direction.components[work.index] * 127.0f;
   }
   cosTerm = (f32) width * (f32) (rawCosine / 32768.0);
-  endR = D_8013FCD4_14EC84[currentLevel - 1][0].r;
-  endG = D_8013FCD4_14EC84[currentLevel - 1][0].g;
-  endB = D_8013FCD4_14EC84[currentLevel - 1][0].b;
+  endR = D_8013FCD4_14EC84[0][currentLevel - 1][0].r;
+  endG = D_8013FCD4_14EC84[0][currentLevel - 1][0].g;
+  endB = D_8013FCD4_14EC84[0][currentLevel - 1][0].b;
   darkR = ((endR - 0xB4) < 0) ? 0 : (endR - 0xB4);
   darkG = ((endG - 0xB4) < 0) ? 0 : (endG - 0xB4);
   darkB = ((endB - 0xB4) < 0) ? 0 : (endB - 0xB4);
   sinTerm = width * sinAngle;
   integerWidth = (s32) sinTerm;
-  tipR = D_8013FCD4_14EC84[currentLevel - 1][2].r;
-  tipG = D_8013FCD4_14EC84[currentLevel - 1][2].g;
-  tipB = D_8013FCD4_14EC84[currentLevel - 1][2].b;
-  baseR = D_8013FCD4_14EC84[currentLevel - 1][1].r;
-  baseG = D_8013FCD4_14EC84[currentLevel - 1][1].g;
-  baseB = D_8013FCD4_14EC84[currentLevel - 1][1].b;
+  tipR = D_8013FCD4_14EC84[0][currentLevel - 1][2].r;
+  tipG = D_8013FCD4_14EC84[0][currentLevel - 1][2].g;
+  tipB = D_8013FCD4_14EC84[0][currentLevel - 1][2].b;
+  baseR = D_8013FCD4_14EC84[0][currentLevel - 1][1].r;
+  baseG = D_8013FCD4_14EC84[0][currentLevel - 1][1].g;
+  baseB = D_8013FCD4_14EC84[0][currentLevel - 1][1].b;
 
   D_8005BB34->v.ob[0] = arg0[0];
   D_8005BB34->v.ob[1] = arg0[1];
