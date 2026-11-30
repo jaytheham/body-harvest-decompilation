@@ -1034,8 +1034,7 @@ void func_8009811C_A70CC(void)
   } mapLock;
   s32 var_s1;
   s32 sp27C;
-  s16 temp_a1;
-  s16 temp_a2_2;
+  s32 temp_a1;
   s32 var_t3;
   s8 zoneCount;
   u8 markerBrightness;
@@ -1204,8 +1203,7 @@ void func_8009811C_A70CC(void)
           mapLock.state = 1;
           D_8014ED2E = 0;
           func_800153D8_15FD8(0x3C);
-          temp_a2_2 = D_8014ED30;
-          if ((temp_a2_2 == 5) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + temp_a2_2) - 5].unk8 == 0))
+          if ((D_8014ED30 == 5) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5].unk8 == 0))
           {
             D_8014ED30 = -1;
             cameraTransition->destination = &overviewCamera;
@@ -1255,9 +1253,9 @@ void func_8009811C_A70CC(void)
               temp_v0 = ((MIN(temp_t3, var_t3) <= temp_f2) && (temp_f2 <= MAX(temp_t3, var_t3))) ? (1) : (0);
               if (temp_v0)
               {
-                temp_a2_2 = cameraBounds->unk2;
-                var_t0 = temp_a2_2 + cameraBounds->unk6;
-                sp2A0 = ((MIN(temp_a2_2, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(temp_a2_2, var_t0))) ? (1) : (0);
+                temp_v1 = cameraBounds->unk2;
+                var_t0 = temp_v1 + cameraBounds->unk6;
+                sp2A0 = ((MIN(temp_v1, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(temp_v1, var_t0))) ? (1) : (0);
                 if (sp2A0)
                 {
                   temp_v0 = ((MIN(temp_t3, var_t3) <= proposed.x) && (proposed.x <= MAX(temp_t3, var_t3))) ? (1) : (0);
@@ -1265,10 +1263,10 @@ void func_8009811C_A70CC(void)
                   {
                     activeCamera->targetX = proposed.x;
                     var_t0 = cameraBounds->unk6;
-                    temp_a2_2 = cameraBounds->unk2;
-                    var_t0 = temp_a2_2 + var_t0;
+                    temp_v1 = cameraBounds->unk2;
+                    var_t0 = temp_v1 + var_t0;
                   }
-                  temp_v0 = ((MIN(temp_a2_2, var_t0) <= sp2C8) && (sp2C8 <= MAX(temp_a2_2, var_t0))) ? (1) : (0);
+                  temp_v0 = ((MIN(temp_v1, var_t0) <= sp2C8) && (sp2C8 <= MAX(temp_v1, var_t0))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
@@ -1669,9 +1667,9 @@ void func_8009811C_A70CC(void)
       {
         do
         {
-          temp_t3 = D_80158E80[var_s1];
-          temp_t3 &= 0xFF;
-          var_s0_4 = (AlienInstance *) &vehicleInstances[temp_t3];
+          temp_a1 = D_80158E80[var_s1];
+          temp_a1 &= 0xFF;
+          var_s0_4 = (AlienInstance *) &vehicleInstances[temp_a1];
           if ((D_80052B34 != ((VehicleInstance *) var_s0_4)) && ((currentLevel != LEVEL_GREECE) || (((VehicleInstance *) var_s0_4)->unk1A != 0x12)))
           {
             func_80095D4C_A4CFC(((VehicleInstance *) var_s0_4)->unk0, ((VehicleInstance *) var_s0_4)->unk4, 0xF, 0xE6, 0xF);
@@ -1687,10 +1685,10 @@ void func_8009811C_A70CC(void)
         gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
         gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
         gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
-        temp_t3 = D_8014D50A;
+        temp_a1 = D_8014D50A;
         var_t4 = D_8014D509;
         D_8013D534_14C4E4 = D_8013D534_14C4E4 + 0x800;
-        if (var_t4 < temp_t3)
+        if (var_t4 < temp_a1)
         {
           do
           {
@@ -1702,19 +1700,19 @@ void func_8009811C_A70CC(void)
                 case 25:
                   gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
                   func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
-                  temp_t3 = D_8014D50A;
+                  temp_a1 = D_8014D50A;
                   break;
 
                 case 26:
                   gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
                   func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
-                  temp_t3 = D_8014D50A;
+                  temp_a1 = D_8014D50A;
                   break;
 
                 case 24:
                   gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50325B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
                   func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
-                  temp_t3 = D_8014D50A;
+                  temp_a1 = D_8014D50A;
                   break;
 
               }
@@ -1722,7 +1720,7 @@ void func_8009811C_A70CC(void)
             }
             var_t4 += 1;
           }
-          while (var_t4 < temp_t3);
+          while (var_t4 < temp_a1);
         }
       }
       gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
