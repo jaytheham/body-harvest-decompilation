@@ -1169,15 +1169,15 @@ void func_8009811C_A70CC(void)
             mapLock.state = 0;
           }
         }
-        temp_v0 = D_8014ED2C[0];
-        if (temp_v0 == 3)
+        var_t0 = D_8014ED2C[0];
+        if (var_t0 == 3)
         {
           temp_a1 = (((f32) D_8014ED2E) / 16384) * 500.0;
           func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
         }
         else
         {
-          if (temp_v0 == 1)
+          if (var_t0 == 1)
           {
             temp_a1 = (1.0 - (((f32) D_8014ED2E) / 16384)) * 500.0;
             func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
