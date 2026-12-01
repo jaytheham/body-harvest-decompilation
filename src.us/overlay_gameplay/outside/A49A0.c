@@ -963,7 +963,7 @@ static f32 P_ED14;
 
 void func_8009811C_A70CC(void)
 {
-  s32 ySum;
+  s32 var_a2;
   f32 temp_f2;
   static f32 P_ED18;
   static f32 P_ED1C;
@@ -1257,18 +1257,18 @@ void func_8009811C_A70CC(void)
               if (temp_t3)
               {
                 boundsY = cameraBounds->unk2;
-                ySum = boundsY + cameraBounds->unk6;
-                sp2A0 = MIN(boundsY, ySum);
-                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(boundsY, ySum))) ? (1) : (0);
+                var_a2 = boundsY + cameraBounds->unk6;
+                sp2A0 = MIN(boundsY, var_a2);
+                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(boundsY, var_a2))) ? (1) : (0);
                 if (sp2A0)
                 {
                   temp_v0 = ((MIN(boundsX, var_t3) <= proposed.x) && (proposed.x <= MAX(boundsX, var_t3))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
-                    ySum = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
+                    var_a2 = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
                   }
-                  temp_v0 = ((MIN(boundsY, ySum) <= sp2C8) && (sp2C8 <= MAX(boundsY, ySum))) ? (1) : (0);
+                  temp_v0 = ((MIN(boundsY, var_a2) <= sp2C8) && (sp2C8 <= MAX(boundsY, var_a2))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
@@ -1473,7 +1473,7 @@ void func_8009811C_A70CC(void)
       if (zoneCount > 0)
       {
         zoneEntry = &D_80146688_155638[currentLevel - 1][0];
-        ySum = 0;
+        var_a2 = 0;
         do
         {
           Unk80146688 *candidate = zoneEntry;
@@ -1488,10 +1488,10 @@ void func_8009811C_A70CC(void)
             var_t3 = temp_v1;
             selectedZone = candidate;
           }
-          ySum += 0x10;
+          var_a2 += 0x10;
           zoneEntry = &candidate[1];
         }
-        while (ySum < (zoneCount * 0x10));
+        while (var_a2 < (zoneCount * 0x10));
       }
       if (selectedZone != D_8013D524_14C4D4)
       {
