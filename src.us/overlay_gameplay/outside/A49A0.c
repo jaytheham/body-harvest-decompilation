@@ -1597,6 +1597,7 @@ void func_8009811C_A70CC(void)
 
         }
 
+        if ((s16)framesRemaining) {}
         drawText(D_8014246C_15141C, (s32) (D_8014ED18 * 255.0f));
         drawText(D_80142470_151420, 0x80, 8, selectedZone->name);
       }
