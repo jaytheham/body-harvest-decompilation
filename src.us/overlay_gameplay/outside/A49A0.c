@@ -1827,10 +1827,7 @@ void func_8009811C_A70CC(void)
         D_8014ED24 = (D_8014ED24 < temp_f22) ? (0.0) : (D_8014ED24 - temp_f22);
         if (temp_f22 <= D_8014ED24)
         {
-          temp_v1 = (s32) (D_8014ED24 * 256.0);
-          vec2DC.unk4 = temp_v1;
-          vec2DC.unk2 = temp_v1;
-          vec2DC.unk0 = temp_v1;
+          vec2DC.unk4 = vec2DC.unk2 = vec2DC.unk0 = (s32) (D_8014ED24 * 256.0);
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
           func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
@@ -1902,7 +1899,7 @@ void func_8009811C_A70CC(void)
         else
         {
           
-          vec2DC.unk0 = vec2DC.unk2 = vec2DC.unk4 = (s32) (sp2B8 * 256.0);
+          vec2DC.unk0 = vec2DC.unk4 = vec2DC.unk2 = (s32) (sp2B8 * 256.0);
                     
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
