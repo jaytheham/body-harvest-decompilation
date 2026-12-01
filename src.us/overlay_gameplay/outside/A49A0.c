@@ -1032,8 +1032,8 @@ void func_8009811C_A70CC(void)
     s32 state;
     u32 bits;
   } mapLock;
-  s16 h1;
-  s16 h0;
+  s16 boundsY;
+  s16 boundsX;
   s32 sp27C;
   s32 temp_a1;
   s32 var_t3;
@@ -1249,24 +1249,24 @@ void func_8009811C_A70CC(void)
             {
               sp2C8 = proposed.y;
               cameraBounds = &D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5];
-              h0 = cameraBounds->unk0;
-              var_t3 = h0 + cameraBounds->unk4;
-              temp_v0 = ((MIN(h0, var_t3) <= temp_f2) && (temp_f2 <= MAX(h0, var_t3))) ? (1) : (0);
+              boundsX = cameraBounds->unk0;
+              var_t3 = boundsX + cameraBounds->unk4;
+              temp_v0 = ((MIN(boundsX, var_t3) <= temp_f2) && (temp_f2 <= MAX(boundsX, var_t3))) ? (1) : (0);
               if (temp_v0)
               {
-                h1 = cameraBounds->unk2;
-                var_t0 = h1 + cameraBounds->unk6;
-                sp2A0 = MIN(h1, var_t0);
-                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(h1, var_t0))) ? (1) : (0);
+                boundsY = cameraBounds->unk2;
+                var_t0 = boundsY + cameraBounds->unk6;
+                sp2A0 = MIN(boundsY, var_t0);
+                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(boundsY, var_t0))) ? (1) : (0);
                 if (sp2A0)
                 {
-                  temp_v0 = ((MIN(h0, var_t3) <= proposed.x) && (proposed.x <= MAX(h0, var_t3))) ? (1) : (0);
+                  temp_v0 = ((MIN(boundsX, var_t3) <= proposed.x) && (proposed.x <= MAX(boundsX, var_t3))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
-                    var_t0 = cameraBounds->unk6 + (h1 = cameraBounds->unk2);
+                    var_t0 = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
                   }
-                  temp_v0 = ((MIN(h1, var_t0) <= sp2C8) && (sp2C8 <= MAX(h1, var_t0))) ? (1) : (0);
+                  temp_v0 = ((MIN(boundsY, var_t0) <= sp2C8) && (sp2C8 <= MAX(boundsY, var_t0))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
