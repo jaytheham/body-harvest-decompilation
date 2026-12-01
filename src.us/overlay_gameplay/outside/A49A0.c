@@ -1015,7 +1015,7 @@ void func_8009811C_A70CC(void)
   s32 temp_t3;
   f32 panX;
   f32 panY;
-  f32 sp2B8;
+  f32 blend;
   Unk80052B40 sp2B0;
   s32 revealFrame;
   Unk80052B40 sp2A4;
@@ -1852,7 +1852,7 @@ void func_8009811C_A70CC(void)
       {
         if (activeCamera == (&playerCamera))
         {
-          sp2B8 = 1.0f;
+          blend = 1.0f;
         }
         else
           if (activeCamera == (&interpolatedCamera))
@@ -1861,29 +1861,29 @@ void func_8009811C_A70CC(void)
           {
             if (D_8014ED2E >= 0x2001)
             {
-              sp2B8 = ((f32) (D_8014ED2E - 0x2000)) / 8192;
+              blend = ((f32) (D_8014ED2E - 0x2000)) / 8192;
             }
             else
             {
-              sp2B8 = 0.0f;
+              blend = 0.0f;
             }
           }
           else
             if (D_8014ED2E < 0x2000)
           {
-            sp2B8 = ((f32) (0x2000 - D_8014ED2E)) / 8192;
+            blend = ((f32) (0x2000 - D_8014ED2E)) / 8192;
           }
           else
           {
-            sp2B8 = 0.0f;
+            blend = 0.0f;
           }
         }
         if (D_80052B34->unk1A == 0)
         {
           vec2D4.unk0 = D_80052B34->unk0 >> 7;
           vec2D4.unk2 = (-D_80052B34->unk4) >> 7;
-          temp_v1 = (s32) (12.0f * sp2B8);
-          vec2D4.unk4 = (s32) (7.0f * sp2B8);
+          temp_v1 = (s32) (12.0f * blend);
+          vec2D4.unk4 = (s32) (7.0f * blend);
           vec2CC.unk0 = 0x4000 - D_80052B34->unk6;
           vec2CC.unk2 = 0;
           vec2CC.unk4 = 0;
@@ -1895,7 +1895,7 @@ void func_8009811C_A70CC(void)
           func_800039D0_45D0(NULL, &vec2CC, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
           gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
-          if ((sp2B8 > 0.0f) && ((activeCamera == (&playerCamera)) || (activeCamera == (&interpolatedCamera))))
+          if ((blend > 0.0f) && ((activeCamera == (&playerCamera)) || (activeCamera == (&interpolatedCamera))))
           {
             func_80097994_A6944();
           }
@@ -1903,14 +1903,14 @@ void func_8009811C_A70CC(void)
         else
         {
           
-          temp_v1 = (s32) (sp2B8 * 256.0);
+          temp_v1 = (s32) (blend * 256.0);
           vec2DC.unk0 = vec2DC.unk2 = vec2DC.unk4 = temp_v1;
                     
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-          if (sp2B8 > 0.0f)
+          if (blend > 0.0f)
           {
-            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->unk0 >> 5) / sp2B8), (s32) (((-D_80052B34->unk4) >> 5) / sp2B8), 0, 0x4000 - D_80052B34->unk6);
+            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->unk0 >> 5) / blend), (s32) (((-D_80052B34->unk4) >> 5) / blend), 0, 0x4000 - D_80052B34->unk6);
           }
         }
       }
