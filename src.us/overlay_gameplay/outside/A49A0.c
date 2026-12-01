@@ -1429,10 +1429,10 @@ void func_8009811C_A70CC(void)
       if (var_a1 < 0x20)
       {
         var_a1 -= 0x10;
-        temp_v1 = var_a1 << 4;
-        D_80052B50.unk0 = temp_v1;
-        D_80052B50.unk2 = temp_v1;
-        D_80052B50.unk4 = temp_v1;
+        var_a1 = var_a1 << 4;
+        D_80052B50.unk0 = var_a1;
+        D_80052B50.unk2 = var_a1;
+        D_80052B50.unk4 = var_a1;
         func_800039D0_45D0(NULL, NULL, &D_80052B50, D_8005BB38);
         gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
       }
