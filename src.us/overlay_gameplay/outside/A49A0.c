@@ -997,7 +997,7 @@ void func_8009811C_A70CC(void)
   s32 framesRemaining;
   struct MapCameraPair *cameraTransition = &transition;
   AlienInstance *var_s0_4;
-  Unk80146688 *var_t2;
+  Unk80146688 *zoneEntry;
   Unk80146688 *selectedZone;
   OrbitCam *activeCamera;
   OrbitCam *nextCamera;
@@ -1013,8 +1013,8 @@ void func_8009811C_A70CC(void)
   Unk80052B40 vec2CC;
   f32 sp2C8;
   s32 temp_t3;
-  f32 sp2C0;
-  f32 sp2BC;
+  f32 panX;
+  f32 panY;
   f32 sp2B8;
   Unk80052B40 sp2B0;
   s32 revealFrame;
@@ -1228,14 +1228,14 @@ void func_8009811C_A70CC(void)
           if ((temp_a1 == 0) || (temp_a1 == 2))
           {
             sp2A0 = activeCamera->distance * 2;
-            sp2C0 = (currentControllerStates->stick_x * sp2A0) / 4000.0;
-            sp2BC = (currentControllerStates->stick_y * sp2A0) / 4000.0;
+            panX = (currentControllerStates->stick_x * sp2A0) / 4000.0;
+            panY = (currentControllerStates->stick_y * sp2A0) / 4000.0;
             sp2C8 = ((f32) coss(activeCamera->yaw)) / 32768.0;
             var_f12 = ((f32) sins(activeCamera->yaw)) / 32768.0;
             temp_f2 = activeCamera->targetX;
             temp_a1 = D_8014ED2C[0];
-            proposed.x = temp_f2 - ((var_f12 * sp2C0) - (sp2C8 * sp2BC));
-            var_f12 = (sp2C8 * sp2C0) - (var_f12 * sp2BC);
+            proposed.x = temp_f2 - ((var_f12 * panX) - (sp2C8 * panY));
+            var_f12 = (sp2C8 * panX) - (var_f12 * panY);
             proposed.y = activeCamera->targetY + var_f12;
             if (temp_a1 == 0)
             {
@@ -1472,16 +1472,16 @@ void func_8009811C_A70CC(void)
       zoneCount = D_8014667F_15562F[currentLevel];
       if (zoneCount > 0)
       {
-        var_t2 = &D_80146688_155638[currentLevel - 1][0];
+        zoneEntry = &D_80146688_155638[currentLevel - 1][0];
         var_a1 = 0;
         do
         {
-          Unk80146688 *candidate = var_t2;
+          Unk80146688 *candidate = zoneEntry;
           sp2A0 = !activeCamera->distance;
           sp2A0 = !activeCamera->yaw;
           sp2A0 = !D_80052B34->unk0;
-          temp_t3 = (s32) (var_t2->unk0 - (activeCamera->targetX / 2));
-          var_t4 = (s32) (var_t2->unk1 + (activeCamera->targetY / 2));
+          temp_t3 = (s32) (zoneEntry->unk0 - (activeCamera->targetX / 2));
+          var_t4 = (s32) (zoneEntry->unk1 + (activeCamera->targetY / 2));
           temp_v1 = MAX(MAX(temp_t3, -temp_t3), MAX(var_t4, -var_t4));
           if (temp_v1 < var_t3)
           {
@@ -1489,7 +1489,7 @@ void func_8009811C_A70CC(void)
             selectedZone = candidate;
           }
           var_a1 += 0x10;
-          var_t2 = &candidate[1];
+          zoneEntry = &candidate[1];
         }
         while (var_a1 < (zoneCount * 0x10));
       }
