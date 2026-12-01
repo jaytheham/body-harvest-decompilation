@@ -1001,9 +1001,12 @@ void func_8009811C_A70CC(void)
   Unk80146688 *selectedZone;
   OrbitCam *activeCamera;
   OrbitCam *nextCamera;
-  f32 var_f12;
-  f64 temp_f0_3;
-  f64 temp_f22;
+  s32 var_fr;
+  /* var_fa..var_fd are unused; they hold the retail frame layout */
+  s32 var_fa;
+  s32 var_fb;
+  s32 var_fc;
+  s32 var_fd;
   s32 temp_v0;
   u32 mapFlags;
   s32 markerPulse;
@@ -1129,7 +1132,6 @@ void func_8009811C_A70CC(void)
   {
     mapFlags |= 1;
   }
-  temp_f22 = 0.1;
   while (1)
   {
     var_a1 = framesRemaining;
@@ -1232,8 +1234,7 @@ void func_8009811C_A70CC(void)
             temp_f2 = activeCamera->targetX;
             temp_a1 = D_8014ED2C[0];
             proposed.x = temp_f2 - ((temp_f0 * sp2C0) - (sp2C8 * sp2BC));
-            var_f12 = (sp2C8 * sp2C0) - (temp_f0 * sp2BC);
-            proposed.y = activeCamera->targetY + var_f12;
+            proposed.y = activeCamera->targetY + ((sp2C8 * sp2C0) - (temp_f0 * sp2BC));
             if (temp_a1 == 0)
             {
               sp2C8 = proposed.y;
@@ -1248,25 +1249,19 @@ void func_8009811C_A70CC(void)
             {
               sp2C8 = proposed.y;
               cameraBounds = &D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5];
-              var_t3 = cameraBounds->unk0;
-              temp_t3 = var_t3 + cameraBounds->unk4;
-              temp_v0 = ((MIN(var_t3, temp_t3) <= temp_f2) && (temp_f2 <= MAX(var_t3, temp_t3))) ? (1) : (0);
+              temp_v0 = ((MIN(cameraBounds->unk0, (cameraBounds->unk0 + cameraBounds->unk4)) <= temp_f2) && (temp_f2 <= MAX(cameraBounds->unk0, (cameraBounds->unk0 + cameraBounds->unk4)))) ? (1) : (0);
               if (temp_v0)
               {
-                temp_v1 = cameraBounds->unk2;
-                var_t0 = temp_v1 + cameraBounds->unk6;
-                sp2A0 = ((MIN(temp_v1, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(temp_v1, var_t0))) ? (1) : (0);
+                var_fr = MIN(cameraBounds->unk2, (cameraBounds->unk2 + cameraBounds->unk6));
+                sp2A0 = ((var_fr <= activeCamera->targetY) && (activeCamera->targetY <= MAX(cameraBounds->unk2, (cameraBounds->unk2 + cameraBounds->unk6)))) ? (1) : (0);
                 if (sp2A0)
                 {
-                  temp_v0 = ((MIN(var_t3, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t3, temp_t3))) ? (1) : (0);
+                  temp_v0 = ((MIN(cameraBounds->unk0, (cameraBounds->unk0 + cameraBounds->unk4)) <= proposed.x) && (proposed.x <= MAX(cameraBounds->unk0, (cameraBounds->unk0 + cameraBounds->unk4)))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
-                    var_t0 = cameraBounds->unk6;
-                    temp_v1 = cameraBounds->unk2;
-                    var_t0 = temp_v1 + var_t0;
                   }
-                  temp_v0 = ((MIN(temp_v1, var_t0) <= sp2C8) && (sp2C8 <= MAX(temp_v1, var_t0))) ? (1) : (0);
+                  temp_v0 = ((MIN(cameraBounds->unk2, (cameraBounds->unk2 + cameraBounds->unk6)) <= sp2C8) && (sp2C8 <= MAX(cameraBounds->unk2, (cameraBounds->unk2 + cameraBounds->unk6)))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
@@ -1427,10 +1422,10 @@ void func_8009811C_A70CC(void)
       if (var_a1 < 0x20)
       {
         var_a1 -= 0x10;
-        temp_v1 = var_a1 << 4;
-        D_80052B50.unk0 = temp_v1;
-        D_80052B50.unk2 = temp_v1;
-        D_80052B50.unk4 = temp_v1;
+        var_a1 = var_a1 << 4;
+        D_80052B50.unk0 = var_a1;
+        D_80052B50.unk2 = var_a1;
+        D_80052B50.unk4 = var_a1;
         func_800039D0_45D0(NULL, NULL, &D_80052B50, D_8005BB38);
         gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
       }
@@ -1616,8 +1611,7 @@ void func_8009811C_A70CC(void)
         {
           if (0.0f == D_8014ED1C)
           {
-            temp_f0_3 = D_8014ED18 + temp_f22;
-            D_8014ED18 = (temp_f0_3 < 1.0) ? (temp_f0_3) : (1.0);
+            D_8014ED18 = ((D_8014ED18 + 0.1) < 1.0) ? (D_8014ED18 + 0.1) : (1.0);
           }
           if (D_8014ED18 == 0.5)
           {
@@ -1643,8 +1637,7 @@ void func_8009811C_A70CC(void)
         }
         if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C_Label > 0.0f))
         {
-          temp_f0_3 = D_8014ED1C_Label;
-          D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : (0.0);
+          D_8014ED1C = (0.1 < D_8014ED1C_Label) ? (D_8014ED1C_Label - 0.1) : (0.0);
           switch (D_8013D528_14C4D8->unk3)
           {
             case 0:
@@ -1764,10 +1757,7 @@ void func_8009811C_A70CC(void)
           {
             temp_f0 = (temp_a1 >> 7) + activeCamera->targetY;
             temp_f2 = (temp_t3 >> 7) - activeCamera->targetX;
-            temp_f0 *= temp_f0;
-            temp_f2 *= temp_f2;
-            temp_f0 += temp_f2;
-            temp_v1 = (s32) temp_f0;
+            temp_v1 = (s32) ((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
             if (temp_v1 < 0)
             {
             }
@@ -1811,7 +1801,7 @@ void func_8009811C_A70CC(void)
       gDPPipeSync(D_8005BB2C++);
       if (var_t0 != (-1))
       {
-        D_8014ED20 = MIN(1, D_8014ED20 + temp_f22);
+        D_8014ED20 = MIN(1, D_8014ED20 + 0.1);
         sp2A0 = var_t0;
         temp_v1 = (s32) (D_8014ED20 * 256.0);
         vec2DC.unk4 = temp_v1;
@@ -1819,7 +1809,7 @@ void func_8009811C_A70CC(void)
         vec2DC.unk0 = temp_v1;
         func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
         gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-        if (temp_f22 <= D_8014ED20)
+        if (0.1 <= D_8014ED20)
         {
           func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].unk0 >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].unk4 >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
         }
@@ -1827,8 +1817,8 @@ void func_8009811C_A70CC(void)
       }
       if (D_8013D52C_14C4DC != (-1U))
       {
-        D_8014ED24 = (D_8014ED24 < temp_f22) ? (0.0) : (D_8014ED24 - temp_f22);
-        if (temp_f22 <= D_8014ED24)
+        D_8014ED24 = (D_8014ED24 < 0.1) ? (0.0) : (D_8014ED24 - 0.1);
+        if (0.1 <= D_8014ED24)
         {
           temp_v1 = (s32) (D_8014ED24 * 256.0);
           vec2DC.unk4 = temp_v1;
@@ -1844,11 +1834,11 @@ void func_8009811C_A70CC(void)
       temp_a1 = D_8014ED2C[0];
       if (sp2A0 >= 0x12C)
       {
-        D_8014ED28[0] = (D_8014ED28[0] < temp_f22) ? (0.0) : (D_8014ED28[0] - temp_f22);
+        D_8014ED28[0] = (D_8014ED28[0] < 0.1) ? (0.0) : (D_8014ED28[0] - 0.1);
       }
       if (sp2A0 < 0x12C)
       {
-        D_8014ED28[0] = MIN(1, D_8014ED28[0] + temp_f22);
+        D_8014ED28[0] = MIN(1, D_8014ED28[0] + 0.1);
       }
       if ((temp_a1 == 1) || (D_8014ED2D == 1))
       {
@@ -1905,7 +1895,10 @@ void func_8009811C_A70CC(void)
         else
         {
           
-          vec2DC.unk0 = vec2DC.unk2 = vec2DC.unk4 = (s32) (sp2B8 * 256.0);
+          temp_v1 = (s32) (sp2B8 * 256.0);
+          vec2DC.unk4 = temp_v1;
+          vec2DC.unk2 = temp_v1;
+          vec2DC.unk0 = temp_v1;
                     
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
