@@ -1253,8 +1253,8 @@ void func_8009811C_A70CC(void)
               cameraBounds = &D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5];
               boundsX = cameraBounds->unk0;
               var_t3 = boundsX + cameraBounds->unk4;
-              temp_v0 = ((MIN(boundsX, var_t3) <= temp_f2) && (temp_f2 <= MAX(boundsX, var_t3))) ? (1) : (0);
-              if (temp_v0)
+              temp_t3 = ((MIN(boundsX, var_t3) <= temp_f2) && (temp_f2 <= MAX(boundsX, var_t3))) ? (1) : (0);
+              if (temp_t3)
               {
                 boundsY = cameraBounds->unk2;
                 ySum = boundsY + cameraBounds->unk6;
