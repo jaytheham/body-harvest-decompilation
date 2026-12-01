@@ -1133,7 +1133,7 @@ void func_8009811C_A70CC(void)
   while (1)
   {
     var_a1 = framesRemaining;
-    if (var_a1 == _SHIFTL(G_RDPPIPESYNC, 24, 8)) {}
+    if (var_a1 == 0) {}
     if (var_a1 == 1)
     {
       D_80052ACC = 1;
@@ -1168,15 +1168,15 @@ void func_8009811C_A70CC(void)
             mapLock.state = 0;
           }
         }
-        var_t0 = D_8014ED2C[0];
-        if (var_t0 == 3)
+        temp_a1 = D_8014ED2C[0];
+        if (temp_a1 == 3)
         {
           temp_a1 = (((f32) D_8014ED2E) / 16384) * 500.0;
           func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
         }
         else
         {
-          if (var_t0 == 1)
+          if (temp_a1 == 1)
           {
             temp_a1 = (1.0 - (((f32) D_8014ED2E) / 16384)) * 500.0;
             func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
@@ -1313,7 +1313,7 @@ void func_8009811C_A70CC(void)
           sp2A0 = activeCamera->distance;
           activeCamera->distance = MAX(0x50, MIN(0x12C, sp2A0));
         }
-        if ((isButtonNewlyPressed(0, 0x8000U) != 0) && (D_8014ED2C[0] != 2))
+        if ((isButtonNewlyPressed(0, 0x8000U) != 0) && ((temp_a1 = D_8014ED2C[0]) != 2))
         {
           D_8014ED2D = D_8014ED2C[0];
           if (D_8014ED2C[0] == 1)
@@ -1321,7 +1321,7 @@ void func_8009811C_A70CC(void)
             D_8014ED2C[0] = 3;
           }
           else
-            if (D_8014ED2C[0] == 0)
+            if (temp_a1 == 0)
           {
             D_8014ED2C[0] = 1;
           }
