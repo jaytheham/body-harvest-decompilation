@@ -1813,10 +1813,7 @@ void func_8009811C_A70CC(void)
       {
         D_8014ED20 = MIN(1, D_8014ED20 + temp_f22);
         sp2A0 = var_t0;
-        temp_v1 = (s32) (D_8014ED20 * 256.0);
-        vec2DC.unk4 = temp_v1;
-        vec2DC.unk2 = temp_v1;
-        vec2DC.unk0 = temp_v1;
+        vec2DC.unk0 = vec2DC.unk2 = vec2DC.unk4 = (s32) (D_8014ED20 * 256.0);
         func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
         gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
         if (temp_f22 <= D_8014ED20)
