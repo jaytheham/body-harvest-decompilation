@@ -1007,6 +1007,7 @@ void func_8009811C_A70CC(void)
   s32 temp_v0;
   u32 mapFlags;
   s32 markerPulse;
+  s16 one;
   Unk80052B40 vec2DC;
   Unk80052B40 vec2D4;
   Unk80052B40 vec2CC;
@@ -1040,6 +1041,7 @@ void func_8009811C_A70CC(void)
   s8 zoneCount;
   u8 markerBrightness;
   framesRemaining = 110;
+  one = 1;
   selectedZone = NULL;
   markerPulse = 0;
   sp2B0 = D_8013D514_14C4C4;
@@ -1177,7 +1179,7 @@ void func_8009811C_A70CC(void)
         }
         else
         {
-          if (temp_a1 == 1)
+          if (one == temp_a1)
           {
             temp_a1 = (1.0 - (((f32) D_8014ED2E) / 16384)) * 500.0;
             func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
@@ -1332,7 +1334,7 @@ void func_8009811C_A70CC(void)
         if ((isButtonNewlyPressed(0, 0x8000U) != 0) && ((temp_a1 = D_8014ED2C[0]) != 2))
         {
           D_8014ED2D = D_8014ED2C[0];
-          if (D_8014ED2C[0] == 1)
+          if (one == D_8014ED2C[0])
           {
             D_8014ED2C[0] = 3;
           }
@@ -1366,7 +1368,7 @@ void func_8009811C_A70CC(void)
             D_8004802C = 0;
           }
           else
-            if (temp_a1 == 1)
+            if (one == temp_a1)
           {
             cameraTransition->destination = &playerCamera;
             func_80018D14_19914();
@@ -1547,7 +1549,7 @@ void func_8009811C_A70CC(void)
         }
       }
       else
-        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || ((temp_a1 = D_8014ED2C[0]) == 1)))
+        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (one == (temp_a1 = D_8014ED2C[0]))))
       {
         switch (D_8013D528_14C4D8->unk3)
         {
@@ -1566,7 +1568,7 @@ void func_8009811C_A70CC(void)
         }
 
         temp_a1 = D_8014ED2C[0];
-        if (temp_a1 == 1)
+        if (one == temp_a1)
         {
           drawText(D_80142450_151400, 0xFF);
         }
@@ -1846,7 +1848,7 @@ void func_8009811C_A70CC(void)
       {
         D_8014ED28[0] = MIN(1, D_8014ED28[0] + temp_f22);
       }
-      if ((temp_a1 == 1) || (D_8014ED2D == 1))
+      if ((one == temp_a1) || (D_8014ED2D == 1))
       {
         if (activeCamera == (&playerCamera))
         {
@@ -1855,7 +1857,7 @@ void func_8009811C_A70CC(void)
         else
           if (activeCamera == (&interpolatedCamera))
         {
-          if (temp_a1 == 1)
+          if (one == temp_a1)
           {
             if (D_8014ED2E >= 0x2001)
             {
@@ -1995,11 +1997,11 @@ void func_8009811C_A70CC(void)
           temp_a1 = D_8014ED2C[0];
           temp_t3 = 0;
         }
-        if (temp_a1 == 1)
+        if (one == temp_a1)
         {
           temp_t3 = temp_v1;
         }
-        if ((D_8014ED1C > 0.0f) || (temp_a1 == 1))
+        if ((D_8014ED1C > 0.0f) || (one == temp_a1))
         {
           if ((temp_v1 < temp_t3) || (temp_t3 == 0))
           {
