@@ -1455,7 +1455,7 @@ void func_8009811C_A70CC(void)
       if (zoneCount > 0)
       {
         var_t2 = &D_80146688_155638[currentLevel - 1][0];
-        var_t0 = 0;
+        var_a1 = 0;
         do
         {
           Unk80146688 *candidate = var_t2;
@@ -1470,10 +1470,10 @@ void func_8009811C_A70CC(void)
             var_t3 = temp_v1;
             selectedZone = candidate;
           }
-          var_t0 += 0x10;
+          var_a1 += 0x10;
           var_t2 = &candidate[1];
         }
-        while (var_t0 < (zoneCount * 0x10));
+        while (var_a1 < (zoneCount * 0x10));
       }
       if (selectedZone != D_8013D524_14C4D4)
       {
