@@ -1306,12 +1306,28 @@ void func_8009811C_A70CC(void)
         if (activeCamera == (&overviewCamera))
         {
           sp2A0 = activeCamera->distance;
-          activeCamera->distance = MAX(0x78, MIN(0x352, sp2A0));
+          if (MIN(0x352, sp2A0) < 0x78)
+          {
+            activeCamera->distance = 0x78;
+          }
+          else
+          {
+            temp_t3 = MIN(0x352, sp2A0);
+            activeCamera->distance = temp_t3;
+          }
         }
         if (activeCamera == (&playerCamera))
         {
           sp2A0 = activeCamera->distance;
-          activeCamera->distance = MAX(0x50, MIN(0x12C, sp2A0));
+          if (MIN(0x12C, sp2A0) < 0x50)
+          {
+            activeCamera->distance = 0x50;
+          }
+          else
+          {
+            temp_t3 = MIN(0x12C, sp2A0);
+            activeCamera->distance = temp_t3;
+          }
         }
         if ((isButtonNewlyPressed(0, 0x8000U) != 0) && ((temp_a1 = D_8014ED2C[0]) != 2))
         {
@@ -1741,13 +1757,13 @@ void func_8009811C_A70CC(void)
         do
         {
           temp_v0 = D_80158E80[var_s1 - 1];
-          temp_t3 = vehicleInstances[temp_v0].unk4;
-          temp_a1 = vehicleInstances[temp_v0].unk0;
+          temp_a1 = vehicleInstances[temp_v0].unk4;
+          temp_t3 = vehicleInstances[temp_v0].unk0;
           var_s1 -= 1;
-          if (D_8021EA30[((((temp_t3 >> 8) + 0x80) >> 2) << 6) + (((temp_a1 >> 8) + 0x80) >> 2)] & 0xF0)
+          if (D_8021EA30[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((temp_t3 >> 8) + 0x80) >> 2)] & 0xF0)
           {
-            temp_f0 = (temp_t3 >> 7) + activeCamera->targetY;
-            temp_f2 = (temp_a1 >> 7) - activeCamera->targetX;
+            temp_f0 = (temp_a1 >> 7) + activeCamera->targetY;
+            temp_f2 = (temp_t3 >> 7) - activeCamera->targetX;
             temp_f0 *= temp_f0;
             temp_f2 *= temp_f2;
             temp_f0 += temp_f2;
