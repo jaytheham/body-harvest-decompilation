@@ -1255,7 +1255,8 @@ void func_8009811C_A70CC(void)
               {
                 h1 = cameraBounds->unk2;
                 var_t0 = h1 + cameraBounds->unk6;
-                sp2A0 = ((MIN(h1, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(h1, var_t0))) ? (1) : (0);
+                sp2A0 = MIN(h1, var_t0);
+                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(h1, var_t0))) ? (1) : (0);
                 if (sp2A0)
                 {
                   temp_v0 = ((MIN(var_t3, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t3, temp_t3))) ? (1) : (0);
