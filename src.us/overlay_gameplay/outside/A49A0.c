@@ -1973,17 +1973,20 @@ void func_8009811C_A70CC(void)
         if (selectedZone != NULL)
         {
           var_s1 = activeCamera->distance;
-          temp_t3 = func_8000A2B8_AEB8(selectedZone->name, 0) + 0x20 + var_s1 * 0;
+          temp_t3 = func_8000A2B8_AEB8(selectedZone->name, 0);
+          temp_a1 = D_8014ED2C[0];
+          temp_t3 = temp_t3 + 0x20 + var_s1 * 0;
         }
         else
         {
+          temp_a1 = D_8014ED2C[0];
           temp_t3 = 0;
         }
-        if (D_8014ED2C[0] == 1)
+        if (temp_a1 == 1)
         {
           temp_t3 = temp_v1;
         }
-        if ((D_8014ED1C > 0.0f) || (D_8014ED2C[0] == 1))
+        if ((D_8014ED1C > 0.0f) || (temp_a1 == 1))
         {
           if ((temp_v1 < temp_t3) || (temp_t3 == 0))
           {
