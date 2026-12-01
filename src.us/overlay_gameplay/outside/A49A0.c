@@ -1264,9 +1264,7 @@ void func_8009811C_A70CC(void)
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
-                    var_t0 = cameraBounds->unk6;
-                    h1 = cameraBounds->unk2;
-                    var_t0 = h1 + var_t0;
+                    var_t0 = cameraBounds->unk6 + (h1 = cameraBounds->unk2);
                   }
                   temp_v0 = ((MIN(h1, var_t0) <= sp2C8) && (sp2C8 <= MAX(h1, var_t0))) ? (1) : (0);
                   if (temp_v0)
