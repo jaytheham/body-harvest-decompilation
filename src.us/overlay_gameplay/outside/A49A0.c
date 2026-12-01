@@ -1250,8 +1250,8 @@ void func_8009811C_A70CC(void)
               sp2C8 = proposed.y;
               cameraBounds = &D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5];
               h0 = cameraBounds->unk0;
-              temp_t3 = h0 + cameraBounds->unk4;
-              temp_v0 = ((MIN(h0, temp_t3) <= temp_f2) && (temp_f2 <= MAX(h0, temp_t3))) ? (1) : (0);
+              var_t3 = h0 + cameraBounds->unk4;
+              temp_v0 = ((MIN(h0, var_t3) <= temp_f2) && (temp_f2 <= MAX(h0, var_t3))) ? (1) : (0);
               if (temp_v0)
               {
                 h1 = cameraBounds->unk2;
@@ -1260,7 +1260,7 @@ void func_8009811C_A70CC(void)
                 sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(h1, var_t0))) ? (1) : (0);
                 if (sp2A0)
                 {
-                  temp_v0 = ((MIN(h0, temp_t3) <= proposed.x) && (proposed.x <= MAX(h0, temp_t3))) ? (1) : (0);
+                  temp_v0 = ((MIN(h0, var_t3) <= proposed.x) && (proposed.x <= MAX(h0, var_t3))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
