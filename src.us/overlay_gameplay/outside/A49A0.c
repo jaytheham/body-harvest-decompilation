@@ -963,7 +963,7 @@ static f32 P_ED14;
 
 void func_8009811C_A70CC(void)
 {
-  f32 temp_f0;
+  s32 ySum;
   f32 temp_f2;
   static f32 P_ED18;
   static f32 P_ED1C;
@@ -1104,9 +1104,9 @@ void func_8009811C_A70CC(void)
   }
 
   D_8014ED0C = 0.0f;
-  temp_f0 = overviewCamera.distance;
-  D_8014ED10 = overviewCamera.targetY - temp_f0;
-  D_8014ED14 = temp_f0 + overviewCamera.targetZ;
+  var_f12 = overviewCamera.distance;
+  D_8014ED10 = overviewCamera.targetY - var_f12;
+  D_8014ED14 = var_f12 + overviewCamera.targetZ;
   D_8014ED2D = 1;
   D_8014ED2C[0] = 1;
   D_8014ED28[0] = 0.0f;
@@ -1231,11 +1231,11 @@ void func_8009811C_A70CC(void)
             sp2C0 = (currentControllerStates->stick_x * sp2A0) / 4000.0;
             sp2BC = (currentControllerStates->stick_y * sp2A0) / 4000.0;
             sp2C8 = ((f32) coss(activeCamera->yaw)) / 32768.0;
-            temp_f0 = ((f32) sins(activeCamera->yaw)) / 32768.0;
+            var_f12 = ((f32) sins(activeCamera->yaw)) / 32768.0;
             temp_f2 = activeCamera->targetX;
             temp_a1 = D_8014ED2C[0];
-            proposed.x = temp_f2 - ((temp_f0 * sp2C0) - (sp2C8 * sp2BC));
-            var_f12 = (sp2C8 * sp2C0) - (temp_f0 * sp2BC);
+            proposed.x = temp_f2 - ((var_f12 * sp2C0) - (sp2C8 * sp2BC));
+            var_f12 = (sp2C8 * sp2C0) - (var_f12 * sp2BC);
             proposed.y = activeCamera->targetY + var_f12;
             if (temp_a1 == 0)
             {
@@ -1257,18 +1257,18 @@ void func_8009811C_A70CC(void)
               if (temp_v0)
               {
                 boundsY = cameraBounds->unk2;
-                var_t0 = boundsY + cameraBounds->unk6;
-                sp2A0 = MIN(boundsY, var_t0);
-                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(boundsY, var_t0))) ? (1) : (0);
+                ySum = boundsY + cameraBounds->unk6;
+                sp2A0 = MIN(boundsY, ySum);
+                sp2A0 = ((sp2A0 <= activeCamera->targetY) && (activeCamera->targetY <= MAX(boundsY, ySum))) ? (1) : (0);
                 if (sp2A0)
                 {
                   temp_v0 = ((MIN(boundsX, var_t3) <= proposed.x) && (proposed.x <= MAX(boundsX, var_t3))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
-                    var_t0 = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
+                    ySum = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
                   }
-                  temp_v0 = ((MIN(boundsY, var_t0) <= sp2C8) && (sp2C8 <= MAX(boundsY, var_t0))) ? (1) : (0);
+                  temp_v0 = ((MIN(boundsY, ySum) <= sp2C8) && (sp2C8 <= MAX(boundsY, ySum))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
@@ -1697,8 +1697,8 @@ void func_8009811C_A70CC(void)
       }
       if (framesRemaining < 0x32)
       {
-        temp_f0 = ((((f32) coss(D_8013D534_14C4E4)) / 32768.0) + 1.0) * 128.0;
-        gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, temp_f0, temp_f0, 0xFF);
+        var_f12 = ((((f32) coss(D_8013D534_14C4E4)) / 32768.0) + 1.0) * 128.0;
+        gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, var_f12, var_f12, 0xFF);
         gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
         gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
         gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
@@ -1764,12 +1764,12 @@ void func_8009811C_A70CC(void)
           var_a1 -= 1;
           if (D_8021EA30[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((temp_t3 >> 8) + 0x80) >> 2)] & 0xF0)
           {
-            temp_f0 = (temp_a1 >> 7) + activeCamera->targetY;
+            var_f12 = (temp_a1 >> 7) + activeCamera->targetY;
             temp_f2 = (temp_t3 >> 7) - activeCamera->targetX;
-            temp_f0 *= temp_f0;
+            var_f12 *= var_f12;
             temp_f2 *= temp_f2;
-            temp_f0 += temp_f2;
-            temp_v1 = (s32) temp_f0;
+            var_f12 += temp_f2;
+            temp_v1 = (s32) var_f12;
             if (temp_v1 < 0)
             {
             }
@@ -1940,9 +1940,9 @@ void func_8009811C_A70CC(void)
       gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x80, 0xFF, 0xFF, 0xC8);
       sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
       func_800966EC_A569C(activeCamera, D_8013D3D4_14C384[sp2A0].x * 256, D_8013D3D4_14C384[sp2A0].z * 256, D_8013D3D4_14C384[sp2A0].size, 1);
-      temp_f0 = D_8013D3D4_14C384[sp2A0].x * 2;
+      var_f12 = D_8013D3D4_14C384[sp2A0].x * 2;
       temp_f2 = ((-D_8013D3D4_14C384[sp2A0].z) * 2) - 0x2E;
-      stageMarkerCamera.targetX = temp_f0;
+      stageMarkerCamera.targetX = var_f12;
       stageMarkerCamera.targetY = temp_f2;
     }
     if (framesRemaining == 0)
