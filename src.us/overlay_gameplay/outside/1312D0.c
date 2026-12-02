@@ -8,7 +8,6 @@
 #include "core/loader.h"
 #include "core/53F0.h"
 #include "core/1050.h"
-#include "version_shift.h"
 
 
 const char D_80145020_153FD0[] = "Couldn't create a bullet of type %d\n"; // "Couldn't create a bullet of type %d\n"

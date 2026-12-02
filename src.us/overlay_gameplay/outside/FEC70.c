@@ -7,7 +7,6 @@
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "overlay_gameplay/outside/trigger.h"
-#include "version_shift.h"
 
 const char D_801444F0_1534A0[] = "**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n"; // "**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n"
 const char D_80144534_1534E4[] = "**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n"; // "**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n"

@@ -13,7 +13,6 @@
 #include "core/1B100.h"
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
-#include "version_shift.h"
 
 const char D_80144DC0_153D70[] = "**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n"; // "**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n"
 const char D_80144E20_153DD0[] = "Yaw != -1"; // "Yaw != -1"
