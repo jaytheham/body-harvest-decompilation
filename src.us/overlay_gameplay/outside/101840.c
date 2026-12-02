@@ -1706,11 +1706,10 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		midpoint.z = arg1[2] + absDistanceZ;
 		temp_f6 = (s16)(initialProjectionX / 2);
 		temp_f10 = temp_f6_3 / 2;
-		delta = arg1[1];
 		if (temp_f6) {}
 		if (temp_f10) {}
 		D_8005BB34->v.ob[0] = arg1[0];
-		D_8005BB34->v.ob[1] = delta;
+		D_8005BB34->v.ob[1] = arg1[1];
 		D_8005BB34->v.ob[2] = arg1[2];
 		D_8005BB34->v.flag = 0;
 		D_8005BB34->v.tc[0] = 0x240;
