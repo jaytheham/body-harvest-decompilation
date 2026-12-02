@@ -1622,7 +1622,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.ob[2] = start[2] - wideZ + stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
-	D_8005BB34->v.tc[1] = 0;
+	
 	D_8005BB34->v.cn[0] = 0;
 	D_8005BB34->v.cn[1] = 0;
 	D_8005BB34->v.cn[2] = 0;
@@ -1662,6 +1662,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.cn[0] = baseR;
 	D_8005BB34->v.cn[1] = baseG;
 	D_8005BB34->v.cn[2] = baseB;
+	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
@@ -1736,7 +1737,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 
 	D_8005BB34->v.ob[0] = joint[0] + widthX;
 	D_8005BB34->v.ob[1] = joint[1] - projectionScale;
-	D_8005BB34->v.ob[2] = joint[2] + widthZ;
+	D_8005BB34->v.ob[2] = ((((joint[2] + widthZ) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
