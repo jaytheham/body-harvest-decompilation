@@ -1256,17 +1256,17 @@ void func_8009811C_A70CC(void)
               if ((((temp_t3 = MIN(boundsX, var_t3)), (temp_t3 <= temp_f2)) && (temp_f2 <= MAX(boundsX, var_t3))) ? (1) : (0))
               {
                 boundsY = cameraBounds->unk2;
-                var_a2 = boundsY + cameraBounds->unk6;
-                sp2A0 = MIN(boundsY, var_a2);
-                sp2A0 = ((sp2A0 <= activeCamera->targetY) && ((sp2A0 = MAX(boundsY, var_a2)), (activeCamera->targetY <= sp2A0))) ? (1) : (0);
+                var_a1 = boundsY + cameraBounds->unk6;
+                sp2A0 = MIN(boundsY, var_a1);
+                sp2A0 = ((sp2A0 <= activeCamera->targetY) && ((sp2A0 = MAX(boundsY, var_a1)), (activeCamera->targetY <= sp2A0))) ? (1) : (0);
                 if (sp2A0)
                 {
                   if ((((temp_t3 = MIN(boundsX, var_t3)), (temp_t3 <= proposed.x)) && (proposed.x <= MAX(boundsX, var_t3))) ? (1) : (0))
                   {
                     activeCamera->targetX = proposed.x;
-                    var_a2 = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
+                    var_a1 = cameraBounds->unk6 + (boundsY = cameraBounds->unk2);
                   }
-                  if ((((temp_t3 = MIN(boundsY, var_a2)), (temp_t3 <= sp2C8)) && (sp2C8 <= MAX(boundsY, var_a2))) ? (1) : (0))
+                  if ((((temp_t3 = MIN(boundsY, var_a1)), (temp_t3 <= sp2C8)) && (sp2C8 <= MAX(boundsY, var_a1))) ? (1) : (0))
                   {
                     activeCamera->targetY = sp2C8;
                   }
@@ -1472,7 +1472,7 @@ void func_8009811C_A70CC(void)
       if (zoneCount > 0)
       {
         zoneEntry = &D_80146688_155638[currentLevel - 1][0];
-        var_a2 = 0;
+        var_a1 = 0;
         do
         {
           Unk80146688 *candidate = zoneEntry;
@@ -1487,10 +1487,10 @@ void func_8009811C_A70CC(void)
             var_t3 = temp_v1;
             selectedZone = candidate;
           }
-          var_a2 += 0x10;
+          var_a1 += 0x10;
           zoneEntry = &candidate[1];
         }
-        while (var_a2 < (zoneCount * 0x10));
+        while (var_a1 < (zoneCount * 0x10));
       }
       if (selectedZone != D_8013D524_14C4D4)
       {
@@ -1554,19 +1554,25 @@ void func_8009811C_A70CC(void)
         {
           case 0:
             drawText(D_80142444_1513F4, 0xFF, 0xFF, 0);
+            temp_a1 = D_8014ED2C[0];
             break;
 
           case 1:
             drawText(D_80142448_1513F8, 0xFF, 0xFF, 0xFF);
+            temp_a1 = D_8014ED2C[0];
             break;
 
           case 2:
             drawText(D_8014244C_1513FC, 0xFF, 0, 0);
+            temp_a1 = D_8014ED2C[0];
+            break;
+
+          default:
+            temp_a1 = D_8014ED2C[0];
             break;
 
         }
 
-        temp_a1 = D_8014ED2C[0];
         if (one == temp_a1)
         {
           drawText(D_80142450_151400, 0xFF);
