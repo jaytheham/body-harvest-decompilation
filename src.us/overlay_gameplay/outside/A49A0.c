@@ -1328,7 +1328,8 @@ void func_8009811C_A70CC(void)
             activeCamera->distance = temp_t3;
           }
         }
-        if ((isButtonNewlyPressed(0, 0x8000U) != 0) && ((temp_a1 = D_8014ED2C[0]) != 2))
+        zoneEntry = (Unk80146688 *) D_8014ED2C;
+        if ((isButtonNewlyPressed(0, 0x8000U) != 0) && ((temp_a1 = ((u8 *) zoneEntry)[0]) != 2))
         {
           D_8014ED2D = D_8014ED2C[0];
           if (one == D_8014ED2C[0])
