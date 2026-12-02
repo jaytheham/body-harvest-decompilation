@@ -1585,7 +1585,8 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = arg0[0] + (wideX = (s16)(rawWidth = (s32)((f32)((f64)var_f16 * 1.2) * temp_f14))) + initialProjectionX;
+	delta = (wideX = (s16)(rawWidth = (s32)((f32)((f64)var_f16 * 1.2) * temp_f14)));
+	D_8005BB34->v.ob[0] = arg0[0] + delta + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg0[1];
 	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + offsetZ;
 	D_8005BB34->v.flag = 0;
@@ -1649,8 +1650,8 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 
 	temp_f6_3 = (s16)rawWidth;
-	D_8005BB34++;
 	temp_f6 = (s32)(direction.components[0] * var_f2);
+	D_8005BB34++;
 	temp_v0 = (s16)temp_f6;
 	temp_f6 = (s16)(s64)temp_v0;
 	temp_f8 = (s32)(direction.vector.y * var_f16);
@@ -1761,7 +1762,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
 		D_8005BB34->v.ob[0] = wideX;
 		D_8005BB34->v.ob[1] = (s32)((f32)midpoint.y - var_f2);
-		D_8005BB34->v.ob[2] = midpoint.z + temp_f10;
+		D_8005BB34->v.ob[2] = ((0, midpoint.z)) + temp_f10;
 		D_8005BB34->v.flag = 0;
 		D_8005BB34->v.tc[0] = 0;
 		D_8005BB34->v.tc[1] = 0x258;
