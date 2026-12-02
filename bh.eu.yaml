@@ -439,6 +439,7 @@ segments:
       - [0x155540, .rodata, ../src.us/overlay_gameplay/outside/148000]
       - [0x1556F0, .rodata, ../src.us/overlay_gameplay/outside/constData]
       - [0x157A50, .rodata, ../src.us/overlay_gameplay/outside/constData2]
+      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
       - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
       - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/B49C0, vram: 0x8014F830}
