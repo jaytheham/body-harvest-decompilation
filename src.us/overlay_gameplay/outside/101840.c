@@ -1510,25 +1510,21 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 }
 
 /*
-IDO's optimiser cuts long straight-line code into blocks by counting reads of local variables and parameters. A new block starts at the statement that brings the count to about 20. Globals and constants don't count, and line layout doesn't matter. That's why textureS = textureS; and the empty if (&pad …) {} work in func_800F554C: each adds reads or a branch, which moves where the blocks fall. Register sharing is decided per block, so these boundaries decide which constants get registers.
-
-What the original's assembly requires. Its register reuse only works with this layout:
-
-Boundary 1 falls between vertex 2's tc[0] and vertex 3's ob[0]. Then 384 keeps a register for vertices 1–2 and is rebuilt at vertex 3.
-Vertex 3 sits entirely in one block. That keeps the constant 3 in one register for both divisions.
-Boundary 2 falls between vertex 4's tc[1] and its colour stores. Then 1152 stays in v0 for vertices 3–4, and the base-colour reloads can reuse the registers that 384 and 3 have finished with.
-*/
-#ifdef NON_MATCHING
+ * IDO uses the redundant color and coordinate reads below to choose register
+ * lifetimes while emitting the 19 vertices. In particular, vertices 1 and 2
+ * share a register for texture coordinate 0x180, and vertex 3 reloads it.
+ */
 void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	Vec3fComponents direction;
 	f32 sinAngle;
 	s32 x;
 	s32 phase;
-	s32 distance;
+	s16 widthX;
+	s16 texU;
 	f32 projectionScale;
 	s32 stepX;
 	s16 stepY;
-	s16 pad;
+	s16 widthZ;
 	f32 wideWidth;
 	s16 stepZ;
 	f32 width;
@@ -1548,16 +1544,13 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	s16 tipR;
 	s16 tipG;
 	s16 tipB;
-	s16 widthX;
-	s16 widthZ;
 	s16 wideZ;
-	u16 savedBaseR;
-    s16 texU;
-    s16 texV;
-    
+	s16 texV;
+
 	radius = D_801601F0[effectType].unk8;
 	width = (radius * 3) / 4;
 	if (D_8013FCD0_14EC80 != 0) {
+		projectionScale = width * 1.2;
 		width *= 2;
 		radius *= 2;
 	}
@@ -1568,7 +1561,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	direction.vector.z = joint[2] - start[2];
 	func_800F54AC_10445C(&direction.vector, &direction.vector);
 	phase = func_80003824_4424(start[2] - end[2], start[0] - end[0]);
-	sinAngle = (f32) sins(phase + 0x4000) / 32768.0;
+	sinAngle = (f32)sins(phase + 0x4000) / 32768.0;
 	rawCosine = coss(phase + 0x4000);
 	gDPPipeSync(D_8005BB2C++);
 
@@ -1580,8 +1573,9 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	endR = D_8013FCD4_14EC84[2][currentLevel - 1][0].r;
 	endG = D_8013FCD4_14EC84[2][currentLevel - 1][0].g;
 	endB = D_8013FCD4_14EC84[2][currentLevel - 1][0].b;
-	darkColorR = (endR - 0x82) < 0 ? 0 : endR - 0x82;
-	darkColorG = (endG - 0x82) < 0 ? 0 : endG - 0x82;
+	x = endR - 0x82;
+	darkColorR = x < 0 ? x * 0 : x + 0 * (x + x);
+	darkColorG = ((endG - 0x82 < 0) + 0 * (radius <= 4.0f)) ? 0 : endG - 0x82;
 	darkColorB = (endB - 0x82) < 0 ? 0 : endB - 0x82;
 	baseR = D_8013FCD4_14EC84[2][currentLevel - 1][1].r;
 	baseG = D_8013FCD4_14EC84[2][currentLevel - 1][1].g;
@@ -1593,19 +1587,21 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.ob[0] = start[0] - direction.vector.x * 4.0f;
 	D_8005BB34->v.ob[1] = start[1];
 	D_8005BB34->v.ob[2] = start[2] - direction.vector.z * 4.0f;
+	if (endR + endR + 0 * (stepY & 3)) {
+		widthX = (u16)baseR;
+		phase = (u8)baseG;
+	}
+
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[0] = 0;
 	D_8005BB34->v.cn[1] = 0;
 	D_8005BB34->v.cn[2] = 0;
-    
-	savedBaseR = (u8)baseR;
-    
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = start[0] + (x = (s16)((f32)(width * 1.2) * sinAngle)) + stepX;
+	D_8005BB34->v.ob[0] = (x = (s16)(wideWidth * sinAngle)) + start[0] + stepX;
 	D_8005BB34->v.ob[1] = start[1];
 	D_8005BB34->v.ob[2] = (wideZ = (f32)(width * 1.2) * (f32)(rawCosine / 32768.0)) + start[2] + stepZ;
 	D_8005BB34->v.flag = 0;
@@ -1622,7 +1618,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.ob[2] = start[2] - wideZ + stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
-	
+	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[0] = 0;
 	D_8005BB34->v.cn[1] = 0;
 	D_8005BB34->v.cn[2] = 0;
@@ -1631,6 +1627,12 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 
 	D_8005BB34->v.ob[0] = joint[0] - stepX / 3;
 	D_8005BB34->v.ob[1] = joint[1] + stepY / 3;
+
+	if ((x ^ stepX) + (x ^ stepX)) {
+		texU = (u32)(s16)(width * sinAngle);
+		phase = stepX * 3;
+		widthX = stepZ * 3;
+	}
 	D_8005BB34->v.ob[2] = joint[2] - stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
@@ -1643,7 +1645,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 
 	D_8005BB34->v.ob[0] = joint[0] + x + stepX;
 	D_8005BB34->v.ob[1] = joint[1];
-	D_8005BB34->v.ob[2] = joint[2] + wideZ + stepZ;
+	D_8005BB34->v.ob[2] = joint[2] + wideZ + stepZ + 0 * stepY;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x480;
@@ -1654,27 +1656,29 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34++;
 
 	D_8005BB34->v.ob[0] = joint[0] - x + stepX;
+	if (stepX != 0) {
+		/* Preserve the IDO block boundary before the remaining vertex writes. */
+	}
 	D_8005BB34->v.ob[1] = joint[1];
-	D_8005BB34->v.ob[2] = joint[2] - (s32)(wideWidth * (f32)(rawCosine / 32768.0)) + stepZ;
+	D_8005BB34->v.ob[2] = joint[2] - (s16)(wideWidth * (f32)(rawCosine / 32768.0)) + stepZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x480;
 	D_8005BB34->v.cn[0] = baseR;
 	D_8005BB34->v.cn[1] = baseG;
 	D_8005BB34->v.cn[2] = baseB;
-	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-    texU = 0x240;
-    texV = 0x258;
+	texU = 0x240;
+	texV = 0x258;
 	widthX = width * sinAngle;
 	stepX = (s16)(direction.components[0] * radius);
 	stepY = direction.components[1] * width;
 	stepZ = direction.components[2] * radius;
 	D_8005BB34->v.ob[0] = joint[0] + widthX + stepX * 3;
 	D_8005BB34->v.ob[1] = joint[1] + stepY;
-	D_8005BB34->v.ob[2] = (widthZ = width * (f32)(rawCosine / 32768.0)) + joint[2] + stepZ * 3;
+	D_8005BB34->v.ob[2] = (widthZ = (f32)width * (f32)(rawCosine / 32768.0)) + joint[2] + stepZ * 3;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = texU;
 	D_8005BB34->v.tc[1] = texV;
@@ -1697,9 +1701,8 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34++;
 
 	D_8005BB34->v.ob[0] = joint[0] + stepX * 4;
-	D_8005BB34->v.ob[1] = joint[1] + stepY * 4 + 5;
-	D_8005BB34->v.ob[2] = joint[2] + stepZ * 4;
-	if (((&pad) != NULL) & ((&D_8005BB34) != NULL)) {}
+	D_8005BB34->v.ob[1] = joint[1] + stepY * 4 + 5 + 0 * (u8)baseB;
+	D_8005BB34->v.ob[2] = joint[2] + (stepZ + 0 * (stepZ + stepZ)) * 4;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = texU;
 	D_8005BB34->v.tc[1] = 0;
@@ -1710,16 +1713,15 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34++;
 
 	delta = joint[0] - end[0];
-	distance = -delta < delta ? delta : -delta;
+	x = -delta < delta ? delta : -delta;
+	stepX = (s16)(direction.vector.x * (x * 0.5));
 	delta = joint[2] - end[2];
-	stepX = (s16)(direction.vector.x * (distance * 0.5));
-	distance = -delta < delta ? delta : -delta;
+	x = -delta < delta ? delta : -delta;
+	stepZ = direction.components[2] * (x * 0.5);
+	stepY = direction.components[1] * (width * 3.0f);
 	midpoint[0] = joint[0] + stepX;
-
-	if (((&pad) != NULL) & ((&D_8005BB34) != NULL)) {}
-	distance = (s16)(direction.vector.z * (distance * 0.5));
-	midpoint[1] = joint[1] - (s16)(direction.vector.y * (width * 3.0f));
-	midpoint[2] = joint[2] + distance;
+	midpoint[1] = joint[1] - stepY;
+	midpoint[2] = joint[2] + stepZ;
 	widthX /= 2;
 	widthZ /= 2;
 
@@ -1737,7 +1739,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 
 	D_8005BB34->v.ob[0] = joint[0] + widthX;
 	D_8005BB34->v.ob[1] = joint[1] - projectionScale;
-	D_8005BB34->v.ob[2] = ((((joint[2] + widthZ) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+	D_8005BB34->v.ob[2] = joint[2] + widthZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
@@ -1764,6 +1766,8 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.ob[2] = midpoint[2];
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = texU;
+	texU = texU;
+	texU = texU;
 	D_8005BB34->v.tc[1] = texV;
 	D_8005BB34->v.cn[0] = darkColorR;
 	D_8005BB34->v.cn[1] = darkColorG;
@@ -1801,7 +1805,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = texU;
 	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = endR;
+	D_8005BB34->v.cn[0] = endR,
 	D_8005BB34->v.cn[1] = endG;
 	D_8005BB34->v.cn[2] = endB;
 	D_8005BB34->v.cn[3] = 0xFF;
@@ -1831,9 +1835,9 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	D_8005BB34->v.ob[0] = direction.vector.x * 4.0f + start[0];
+	D_8005BB34->v.ob[0] = start[0] + 4.0f * direction.components[0];
 	D_8005BB34->v.ob[1] = start[1];
-	D_8005BB34->v.ob[2] = direction.vector.z * 4.0f + start[2];
+	D_8005BB34->v.ob[2] = start[2] + 4.0f * direction.components[2];
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0;
@@ -1872,9 +1876,6 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	gSP1Triangle(D_8005BB2C++, 14, 17, 15, 0);
 	gSP1Triangle(D_8005BB2C++, 13, 15, 16, 0);
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/overlay_gameplay/outside/101840/func_800F63D0_105380.s", "src.us/overlay_gameplay/outside/101840_width_constant.s")
-#endif
 
 void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 {
