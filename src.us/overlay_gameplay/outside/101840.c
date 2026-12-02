@@ -1520,7 +1520,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	f32 var_f16;
 	f32 var_f2;
 	s32 temp_v0_2;
-	volatile Vec3i midpoint;
+	s32 midpoint[3];
 	s32 delta;
 	s16 sp11A;
 	s16 sp118;
@@ -1562,10 +1562,8 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	sp118 = D_8013FCD4_14EC84[currentLevel + 9][0].g;
 	sp116 = D_8013FCD4_14EC84[currentLevel + 9][0].b;
 	sp114 = (sp11A - 0x82 < 0) ? 0 : sp11A - 0x82;
-	delta = sp118 - 0x82;
-	sp112 = (delta < 0) ? 0 : delta;
-	delta = sp116 - 0x82;
-	sp110 = (delta < 0) ? 0 : delta;
+	sp112 = (sp118 - 0x82 < 0) ? 0 : sp118 - 0x82;
+	sp110 = (sp116 - 0x82 < 0) ? 0 : sp116 - 0x82;
 	middleG.value = D_8013FCD4_14EC84[currentLevel + 9][1].g;
 	tailColors.values[3] = D_8013FCD4_14EC84[currentLevel + 9][1].b;
 	tailColors.values[2] = D_8013FCD4_14EC84[currentLevel + 9][2].r;
@@ -1585,7 +1583,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	delta = (wideX = (s16)(rawWidth = (s32)((f32)((f64)var_f16 * 1.2) * temp_f14)));
+	delta = (wideX = (s16)(s32)((f32)((f64)var_f16 * 1.2) * temp_f14));
 	D_8005BB34->v.ob[0] = arg0[0] + delta + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg0[1];
 	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + offsetZ;
@@ -1701,10 +1699,10 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		absDistanceZ = -temp_v0 < temp_v0 ? temp_v0 : -temp_v0;
 		delta = wideX;
 		delta += temp_f6;
-		midpoint.x = delta;
+		midpoint[0] = delta;
 		absDistanceZ = (s16)(s32)((f64)direction.vector.z * ((f64)absDistanceZ * 0.5));
-		midpoint.y = arg1[1] - (s16)(s64)(s32)(direction.vector.y * (var_f16 * 3.0f));
-		midpoint.z = arg1[2] + absDistanceZ;
+		midpoint[1] = arg1[1] - (s16)(s64)(s32)(direction.vector.y * (var_f16 * 3.0f));
+		midpoint[2] = arg1[2] + absDistanceZ;
 		temp_f6 = (s16)(initialProjectionX / 2);
 		temp_f10 = temp_f6_3 / 2;
 		if (temp_f6) {}
@@ -1743,12 +1741,12 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.cn[1] = sp112;
 		D_8005BB34->v.cn[2] = sp110;
 		D_8005BB34->v.cn[3] = 0xFF;
-		delta = midpoint.x;
+		delta = midpoint[0];
 		D_8005BB34++;
 
 		D_8005BB34->v.ob[0] = delta;
-		D_8005BB34->v.ob[1] = midpoint.y;
-		D_8005BB34->v.ob[2] = midpoint.z;
+		D_8005BB34->v.ob[1] = midpoint[1];
+		D_8005BB34->v.ob[2] = midpoint[2];
 		D_8005BB34->v.flag = 0;
 		D_8005BB34->v.tc[0] = 0x240;
 		D_8005BB34->v.tc[1] = 0x258;
@@ -1757,12 +1755,12 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.cn[1] = sp112;
 		D_8005BB34->v.cn[2] = sp110;
 		D_8005BB34->v.cn[3] = 0xFF;
-		wideX = midpoint.x + temp_f6;
+		wideX = midpoint[0] + temp_f6;
 		D_8005BB34++;
 
 		D_8005BB34->v.ob[0] = wideX;
-		D_8005BB34->v.ob[1] = (s32)((f32)midpoint.y - var_f2);
-		D_8005BB34->v.ob[2] = ((0, midpoint.z)) + temp_f10;
+		D_8005BB34->v.ob[1] = (s32)((f32)midpoint[1] - var_f2);
+		D_8005BB34->v.ob[2] = ((0, midpoint[2])) + temp_f10;
 		D_8005BB34->v.flag = 0;
 		D_8005BB34->v.tc[0] = 0;
 		D_8005BB34->v.tc[1] = 0x258;
@@ -1770,12 +1768,12 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.cn[1] = sp112;
 		D_8005BB34->v.cn[2] = sp110;
 		D_8005BB34->v.cn[3] = 0xFF;
-		delta = midpoint.x - temp_f6;
+		delta = midpoint[0] - temp_f6;
 		D_8005BB34++;
 
 		D_8005BB34->v.ob[0] = delta;
-		D_8005BB34->v.ob[1] = (s32)((f32)midpoint.y - var_f2);
-		D_8005BB34->v.ob[2] = midpoint.z - temp_f10;
+		D_8005BB34->v.ob[1] = (s32)((f32)midpoint[1] - var_f2);
+		D_8005BB34->v.ob[2] = midpoint[2] - temp_f10;
 		D_8005BB34->v.flag = 0;
 		D_8005BB34->v.tc[0] = 0;
 		D_8005BB34->v.tc[1] = 0x258;
