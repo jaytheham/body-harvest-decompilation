@@ -1762,7 +1762,7 @@ void func_8009811C_A70CC(void)
           temp_a1 = vehicleInstances[temp_v0].unk4;
           temp_t3 = vehicleInstances[temp_v0].unk0;
           var_a1 -= 1;
-          if (D_8021EA30[(((((temp_a1 >> 8) + 0x80) >> 2) << 5) << 1) +(((temp_t3 >> 8) + 0x80) >> 2)] & 0xF0)
+          if (D_8021EA30[(((((temp_a1 >> 8) + 0x80) >> 2) << 5) << 1) + (((temp_t3 >> 8) + 0x80) >> 2)] & 0xF0)
           {
             var_f12 = (temp_a1 >> 7) + activeCamera->targetY;
             temp_f2 = (temp_t3 >> 7) - activeCamera->targetX;
