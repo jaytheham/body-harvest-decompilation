@@ -28,18 +28,27 @@ print("missing", [f for f in listed if not (root / "src.us" / f).is_file()])
 print("duplicates", sorted({f for f in listed if listed.count(f) > 1}))
 
 eu = yaml.safe_load((root / "bh.eu.yaml").read_text(encoding="utf-8"))
+
+def subsegments():
+    # Yields every subsegment as [start, type, name]: splat accepts both the list form and the dict form
+    # ({start:, type:, name:, ...}, used where an entry needs options such as linker_section_order).
+    for seg in eu["segments"]:
+        for sub in (seg.get("subsegments") or []) if isinstance(seg, dict) else []:
+            if isinstance(sub, dict):
+                yield [sub.get("start"), sub.get("type"), sub.get("name")]
+            elif isinstance(sub, list):
+                yield sub
+
 named = set()
-for seg in eu["segments"]:
-    for sub in (seg.get("subsegments") or []) if isinstance(seg, dict) else []:
-        if isinstance(sub, list) and len(sub) > 2 and isinstance(sub[2], str) and sub[2].startswith("../src.us/"):
-            path = sub[2][len("../src.us/"):]
-            if not path.startswith("core/"):
-                named.add(path + ".c")
+for sub in subsegments():
+    if len(sub) > 2 and isinstance(sub[2], str) and sub[2].startswith("../src.us/"):
+        path = sub[2][len("../src.us/"):]
+        if not path.startswith("core/"):
+            named.add(path + ".c")
 print("yaml_only", sorted(named - set(listed)))
 print("list_only", sorted(set(listed) - named))
 for f in listed:
-    kinds = {sub[1] for seg in eu["segments"] if isinstance(seg, dict) for sub in (seg.get("subsegments") or [])
-             if isinstance(sub, list) and len(sub) > 2 and sub[2] == "../src.us/" + f[:-2]}
+    kinds = {sub[1] for sub in subsegments() if len(sub) > 2 and sub[2] == "../src.us/" + f[:-2]}
     # A file is code (a c entry) or data only (constData.c: .data and .rodata entries and no c entry).
     if not kinds & {"c", ".data", ".rodata", "data", "rodata"}:
         print("no_entry", f)
@@ -48,10 +57,9 @@ for f in listed:
 # built from the assembly. The native build walks the tree, but the Makefile builds only the directories of its EU ASM_DIRS,
 # so a directory that is missing there passes the native build and fails `make VERSION=eu` at the link (cannot find ...s.o).
 needed = set()
-for seg in eu["segments"]:
-    for sub in (seg.get("subsegments") or []) if isinstance(seg, dict) else []:
-        if isinstance(sub, list) and len(sub) > 2 and sub[1] in ("data", "rodata") and isinstance(sub[2], str) and not sub[2].startswith("../"):
-            needed.add(("asm.eu/data/" + sub[2].rsplit("/", 1)[0]) if "/" in sub[2] else "asm.eu/data")
+for sub in subsegments():
+    if len(sub) > 2 and sub[1] in ("data", "rodata") and isinstance(sub[2], str) and not sub[2].startswith("../"):
+        needed.add(("asm.eu/data/" + sub[2].rsplit("/", 1)[0]) if "/" in sub[2] else "asm.eu/data")
 makefile = (root / "Makefile").read_text(encoding="utf-8")
 eu_block = makefile.split("ifeq ($(VERSION),eu)", 1)[1].split("else", 1)[0]
 have = set(re.findall(r"asm\.eu(?:/[A-Za-z0-9_]+)*", eu_block))
