@@ -965,8 +965,8 @@ void func_8009811C_A70CC(void)
 {
   s32 var_a2;
   f32 temp_f2;
-  static f32 P_ED18;
-  static f32 P_ED1C;
+  static f32 D_8014ED18;
+  static f32 D_8014ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
   static f32 D_8014ED28[1];
@@ -1373,7 +1373,7 @@ void func_8009811C_A70CC(void)
             D_8014ED34 = 0;
             D_8013D528_14C4D8 = selectedZone;
             selectedZone = NULL;
-            D_8014ED1C = D_8014ED18_Marker;
+            D_8014ED1C = D_8014ED18;
             D_8014ED18 = 0.0f;
             D_8004802C = 0;
           }
@@ -1382,7 +1382,7 @@ void func_8009811C_A70CC(void)
             cameraTransition->destination = &stageMarkerCamera;
             D_8014ED34 = 0;
             D_8013D528_14C4D8 = selectedZone;
-            D_8014ED1C = D_8014ED18_Marker;
+            D_8014ED1C = D_8014ED18;
             selectedZone = NULL;
             D_8014ED18 = 0.0f;
             sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
@@ -1495,7 +1495,7 @@ void func_8009811C_A70CC(void)
       if (selectedZone != D_8013D524_14C4D4)
       {
         D_8013D528_14C4D8 = D_8013D524_14C4D4;
-        D_8014ED1C = D_8014ED18_Marker;
+        D_8014ED1C = D_8014ED18;
         D_8014ED18 = 0.0f;
       }
       D_8013D524_14C4D4 = selectedZone;
@@ -1641,11 +1641,11 @@ void func_8009811C_A70CC(void)
 
           }
 
-          func_800966EC_A569C(NULL, selectedZone->unk0 * 256, selectedZone->unk1 * 256, selectedZone->unk2 * D_8014ED18_Marker, 1);
+          func_800966EC_A569C(NULL, selectedZone->unk0 * 256, selectedZone->unk1 * 256, selectedZone->unk2 * D_8014ED18, 1);
         }
-        if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C_Label > 0.0f))
+        if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C > 0.0f))
         {
-          temp_f0_3 = D_8014ED1C_Label;
+          temp_f0_3 = D_8014ED1C;
           D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : (0.0);
           switch (D_8013D528_14C4D8->unk3)
           {
@@ -1766,10 +1766,7 @@ void func_8009811C_A70CC(void)
           {
             var_f12 = (temp_a1 >> 7) + activeCamera->targetY;
             temp_f2 = (temp_t3 >> 7) - activeCamera->targetX;
-            var_f12 *= var_f12;
-            temp_f2 *= temp_f2;
-            var_f12 += temp_f2;
-            temp_v1 = (s32) var_f12;
+            temp_v1 = (s32) ((var_f12 * var_f12) + (temp_f2 * temp_f2));
             if (temp_v1 < 0)
             {
             }
@@ -2003,7 +2000,7 @@ void func_8009811C_A70CC(void)
         {
           if ((temp_v1 < temp_t3) || (temp_t3 == 0))
           {
-            temp_v1 = ((s32) ((1.0 - D_8014ED1C_Label) * ((f32) (temp_t3 - temp_v1)))) + temp_v1;
+            temp_v1 = ((s32) ((1.0 - D_8014ED1C) * ((f32) (temp_t3 - temp_v1)))) + temp_v1;
           }
           if ((D_8013D528_14C4D8 != 0) && (temp_v1 > 0))
           {
