@@ -35,6 +35,7 @@ overlay_gameplay/outside/F7870.c
 overlay_gameplay/outside/F9230.c
 overlay_gameplay/outside/FEC70.c
 overlay_gameplay/outside/101840.c
+overlay_gameplay/outside/108BF0.c
 overlay_gameplay/outside/buildings.c
 overlay_gameplay/outside/1312D0.c
 overlay_gameplay/outside/13DA70.c
