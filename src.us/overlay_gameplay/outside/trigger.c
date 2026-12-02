@@ -9,7 +9,6 @@
 #include "core/12C80.h"
 #include "overlay_gameplay/outside/trigger.h"
 #include "overlay_level/greece/18D7E0.h"
-#include "version_shift.h"
 
 void func_800AE2C0_BD270(void) {
 	u8 i;
