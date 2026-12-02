@@ -1764,17 +1764,17 @@ void func_8009811C_A70CC(void)
       {
         do
         {
-          temp_v0 = D_80158E80[var_a1 - 1];
-          temp_a1 = vehicleInstances[temp_v0].unk4;
-          temp_t3 = vehicleInstances[temp_v0].unk0;
+          markerBrightness = D_80158E80[var_a1 - 1];
+          temp_a1 = vehicleInstances[markerBrightness].unk4;
+          temp_t3 = vehicleInstances[markerBrightness].unk0;
           var_a1 -= 1;
           if (D_8021EA30[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((temp_t3 >> 8) + 0x80) >> 2)] & 0xF0)
           {
             var_a2 = (s32) (SQ((temp_a1 >> 7) + activeCamera->targetY) + SQ((temp_t3 >> 7) - activeCamera->targetX));
-            if (((D_80052B34 != (&vehicleInstances[temp_v0])) && (var_a2 < var_t3)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[temp_v0].unk1A != 0x12)))
+            if (((D_80052B34 != (&vehicleInstances[markerBrightness])) && (var_a2 < var_t3)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[markerBrightness].unk1A != 0x12)))
             {
               var_t3 = var_a2;
-              var_t0 = temp_v0;
+              var_t0 = markerBrightness;
             }
           }
         }
