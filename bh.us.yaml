@@ -437,8 +437,12 @@ segments:
       - [0x154600, .rodata, overlay_gameplay/outside/1416E0]
       - [0x1546C0, .rodata, overlay_gameplay/outside/145D70]
       - [0x1549E0, .rodata, overlay_gameplay/outside/148000]
-      - [0x154B90, .rodata, overlay_gameplay/outside/constData]
+      # weaponData and buildingPropertyData hold tables that IDO emits as .data; the ROM has them in .rodata.
+      - {start: 0x154B90, type: .data, name: overlay_gameplay/outside/weaponData, linker_section_order: .rodata}
+      - [0x156030, .rodata, overlay_gameplay/outside/constData]
       - [0x156EF0, .rodata, overlay_gameplay/outside/constData2]
+      - {start: 0x157340, type: .data, name: overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
+      - [0x1578A0, .rodata, overlay_gameplay/outside/mapPlaceNames]
 
       # Shadow state includes the private StripModelToBones pointers and count.
       - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6A0}

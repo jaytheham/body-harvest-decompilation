@@ -6,7 +6,6 @@
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "core/1050.h"
-#include "version_shift.h"
 #include "constData.h"
 
 const char D_80142D10_151CC0[] = "ERROR in ClipLineToShieldWalls\n"; // "ERROR in ClipLineToShieldWalls\n"

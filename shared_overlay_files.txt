@@ -43,8 +43,11 @@ overlay_gameplay/outside/145D70.c
 overlay_gameplay/outside/148000.c
 overlay_gameplay/outside/101840_rodata.c
 overlay_gameplay/outside/1312D0_rodata.c
+overlay_gameplay/outside/weaponData.c
 overlay_gameplay/outside/constData.c
 overlay_gameplay/outside/constData2.c
+overlay_gameplay/outside/buildingPropertyData.c
+overlay_gameplay/outside/mapPlaceNames.c
 overlay_gameplay/outside/mutableData.c
 overlay_gameplay/frontend/40720.c
 overlay_gameplay/frontend/4DC90.c

@@ -1,6 +1,5 @@
 #include <ultra64.h>
 #include "common.h"
-#include "version_shift.h"
 
 const ShadowGeometryConstant D_80144D50_153D00 = {0.33};
 
