@@ -1940,9 +1940,8 @@ void func_8009811C_A70CC(void)
       gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x80, 0xFF, 0xFF, 0xC8);
       sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
       func_800966EC_A569C(activeCamera, D_8013D3D4_14C384[sp2A0].x * 256, D_8013D3D4_14C384[sp2A0].z * 256, D_8013D3D4_14C384[sp2A0].size, 1);
-      var_f12 = D_8013D3D4_14C384[sp2A0].x * 2;
+      var_f12 = (stageMarkerCamera.targetX = D_8013D3D4_14C384[sp2A0].x * 2);
       temp_f2 = ((-D_8013D3D4_14C384[sp2A0].z) * 2) - 0x2E;
-      stageMarkerCamera.targetX = var_f12;
       stageMarkerCamera.targetY = temp_f2;
     }
     if (framesRemaining == 0)
