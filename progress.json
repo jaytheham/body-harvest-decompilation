@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-01T18:58:08Z",
-  "commit": "a1f8ceac",
-  "commit_timestamp": "2026-11-30T14:56:10+13:00",
+  "generated": "2026-12-02T04:23:46Z",
+  "commit": "1f092489",
+  "commit_timestamp": "2026-12-02T17:22:45+13:00",
   "overall": {
     "total_functions": 3056,
     "matched": 3054,
@@ -2221,7 +2221,7 @@
       "asm_stubs": 0,
       "total": 23,
       "matched_pct": 100.0,
-      "contributor": "TheGh0stShip"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/884C0.c",
@@ -2394,6 +2394,16 @@
       "contributor": "jaytheham"
     },
     {
+      "path": "overlay_gameplay/outside/buildingPropertyData.c",
+      "segment": "overlay_gameplay/outside",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "jaytheham"
+    },
+    {
       "path": "overlay_gameplay/outside/buildings.c",
       "segment": "overlay_gameplay/outside",
       "matched": 106,
@@ -2431,7 +2441,17 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "lunarlaurus"
+      "contributor": "jaytheham"
+    },
+    {
+      "path": "overlay_gameplay/outside/mapPlaceNames.c",
+      "segment": "overlay_gameplay/outside",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/missions.c",
@@ -2451,7 +2471,7 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "lunarlaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/trigger.c",
@@ -2461,6 +2481,16 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
+      "contributor": "jaytheham"
+    },
+    {
+      "path": "overlay_gameplay/outside/weaponData.c",
+      "segment": "overlay_gameplay/outside",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
       "contributor": "jaytheham"
     },
     {
@@ -2567,8 +2597,8 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 92,
-      "matched": 2352,
+      "files": 98,
+      "matched": 2375,
       "non_matching": 1,
       "asm_stubs": 0
     },
@@ -2588,14 +2618,14 @@
     },
     {
       "name": "TheGh0stShip",
-      "files": 2,
-      "matched": 145,
+      "files": 1,
+      "matched": 122,
       "non_matching": 0,
       "asm_stubs": 0
     },
     {
       "name": "lunarlaurus",
-      "files": 3,
+      "files": 1,
       "matched": 4,
       "non_matching": 0,
       "asm_stubs": 0
@@ -2905,7 +2935,7 @@
     },
     {
       "date": "2026-11-29",
-      "commit": "a1f8cea",
+      "commit": "f3d5adc",
       "matched": 3054,
       "non_matching": 2,
       "total": 3056
