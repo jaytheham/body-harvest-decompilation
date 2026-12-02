@@ -969,7 +969,7 @@ void func_8009811C_A70CC(void)
   static f32 D_8014ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
-  static f32 D_8014ED28[1];
+  static f32 D_8014ED28;
   static u8 D_8014ED2C[1];
   static u8 D_8014ED2D;
   static s16 D_8014ED2E;
@@ -1109,7 +1109,7 @@ void func_8009811C_A70CC(void)
   D_8014ED14 = var_f12 + overviewCamera.targetZ;
   D_8014ED2D = 1;
   D_8014ED2C[0] = 1;
-  D_8014ED28[0] = 0.0f;
+  D_8014ED28 = 0.0f;
   D_8014ED30 = -1;
   D_8014ED1C = 0.0f;
   D_8014ED18 = 0.0f;
@@ -1445,7 +1445,7 @@ void func_8009811C_A70CC(void)
       var_t4 = 8;
       while (var_t4--)
       {
-        var_s0_4 = (AlienInstance *) &((u16 *) &((u16 (*)[8192])D_8006AA6C)[var_t4][var_t0 * 1024])[temp_v1 * 4];
+        var_s0_4 = (AlienInstance *) &(&(&((u16 *) D_8006AA6C)[var_t4 << 13])[var_t0 * 1024])[temp_v1 * 4];
         ((u16 *) var_s0_4)[0] |= 0x7800;
         ((u16 *) var_s0_4)[1] |= 0x7800;
         var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[3];
@@ -1456,7 +1456,7 @@ void func_8009811C_A70CC(void)
       var_t4 = 8;
       while (var_t4--)
       {
-        var_s0_4 = (AlienInstance *) &((u16 *) &((u16 (*)[1024])D_8006AA6C)[var_t4][var_t0 * 8192])[temp_v1 * (4 * 32)];
+        var_s0_4 = (AlienInstance *) &(&(&((u16 *) D_8006AA6C)[var_t4 << 10])[var_t0 * 8192])[temp_v1 * (4 * 32)];
         ((u16 *) var_s0_4)[0] |= 0x7800;
         ((u16 *) var_s0_4)[32] |= 0x7800;
         var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[3 * 32];
@@ -1548,7 +1548,7 @@ void func_8009811C_A70CC(void)
         }
       }
       else
-        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (one == (temp_a1 = D_8014ED2C[0]))))
+        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (one == D_8014ED2C[0])))
       {
         switch (D_8013D528_14C4D8->unk3)
         {
@@ -1839,11 +1839,11 @@ void func_8009811C_A70CC(void)
       temp_a1 = D_8014ED2C[0];
       if (sp2A0 >= 0x12C)
       {
-        D_8014ED28[0] = (D_8014ED28[0] < temp_f22) ? (0.0) : (D_8014ED28[0] - temp_f22);
+        D_8014ED28 = (D_8014ED28 < temp_f22) ? (0.0) : (D_8014ED28 - temp_f22);
       }
       if (sp2A0 < 0x12C)
       {
-        D_8014ED28[0] = MIN(1, D_8014ED28[0] + temp_f22);
+        D_8014ED28 = MIN(1, D_8014ED28 + temp_f22);
       }
       if ((one == temp_a1) || (D_8014ED2D == 1))
       {
