@@ -1515,6 +1515,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	s32 temp_f6;
 	s32 temp_f8;
 	f32 temp_f0;
+  s16 offsetZ;
 	s16 temp_f10;
 	f32 var_f16;
 	f32 var_f2;
@@ -1535,6 +1536,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	s16 initialProjectionX;
 	s32 rawWidth;
 
+	if ((s16)offsetZ) {}
 	var_f2 = (f32)D_801601F0[arg3].unk8;
 	var_f16 = (var_f2 * 3) / 4;
 	if (D_8013FCD0_14EC80 != 0) {
@@ -1550,11 +1552,12 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	angle = func_80003824_4424((f32)(arg0[2] - arg2[2]), (f32)(arg0[0] - arg2[0]));
 	temp_f14 = (f32)((f64)(f32)sins(angle + 0x4000) / 32768.0);
 	temp_v0_2 = (s32)(u32)coss(angle + 0x4000);
+	if ((s16)angle) {}
 	gDPPipeSync(D_8005BB2C++);
 	temp_f12 = var_f2 * 2;
 	initialProjectionX = (s16)(s32)(direction.vector.x * temp_f12);
 	temp_f8 = (s16)(s32)(direction.vector.y * temp_f12);
-	temp_f10 = (s32)(direction.vector.z * temp_f12);
+	offsetZ = (s32)(direction.vector.z * temp_f12);
 	sp11A = D_8013FCD4_14EC84[currentLevel + 9][0].r;
 	sp118 = D_8013FCD4_14EC84[currentLevel + 9][0].g;
 	sp116 = D_8013FCD4_14EC84[currentLevel + 9][0].b;
@@ -1584,7 +1587,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
 	D_8005BB34->v.ob[0] = arg0[0] + (wideX = (s16)(rawWidth = (s32)((f32)((f64)var_f16 * 1.2) * temp_f14))) + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + temp_f10;
+	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + offsetZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0;
@@ -1596,7 +1599,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
 	D_8005BB34->v.ob[0] = arg0[0] - wideX + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg0[1];
-	D_8005BB34->v.ob[2] = arg0[2] - temp_f6_3 + temp_f10;
+	D_8005BB34->v.ob[2] = arg0[2] - temp_f6_3 + offsetZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0;
@@ -1609,7 +1612,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	temp_v0 = 3;
 	D_8005BB34->v.ob[0] = arg1[0] - initialProjectionX / (s32)(s64)temp_v0;
 	D_8005BB34->v.ob[1] = arg1[1] + temp_f8 / (s32)(s64)temp_v0;
-	D_8005BB34->v.ob[2] = arg1[2] - temp_f10;
+	D_8005BB34->v.ob[2] = arg1[2] - offsetZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0x480;
@@ -1621,26 +1624,26 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
 	D_8005BB34->v.ob[0] = arg1[0] + wideX + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg1[1];
-	D_8005BB34->v.ob[2] = arg1[2] + temp_f6_3 + temp_f10;
+	D_8005BB34->v.ob[2] = arg1[2] + temp_f6_3 + offsetZ;
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x480;
 	D_8005BB34->v.cn[0] = temp_ra;
-	D_8005BB34->v.cn[1] = (angle = middleG.ordered);
+	D_8005BB34->v.cn[1] = (delta = middleG.ordered);
 	D_8005BB34->v.cn[2] = (absDistanceZ = tailColors.ordered.b);
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
 	D_8005BB34->v.ob[0] = arg1[0] - wideX + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg1[1];
-	D_8005BB34->v.ob[2] = arg1[2] - (s32)(temp_f0 * (f32)((f64)(f32)temp_v0_2 / 32768.0)) + temp_f10;
+	D_8005BB34->v.ob[2] = arg1[2] - (s32)(temp_f0 * (f32)((f64)(f32)temp_v0_2 / 32768.0)) + offsetZ;
 	rawWidth = (s32)(var_f16 * temp_f14);
-	if ((u32)rawWidth + (s16)rawWidth + (s16)rawWidth) {}
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0;
 	D_8005BB34->v.tc[1] = 0x480;
+	if ((u32)rawWidth + (s16)rawWidth + (s16)rawWidth) {}
 	D_8005BB34->v.cn[0] = temp_ra;
-	D_8005BB34->v.cn[1] = angle;
+	D_8005BB34->v.cn[1] = delta;
 	D_8005BB34->v.cn[2] = absDistanceZ;
 
 	D_8005BB34->v.cn[3] = 0xFF;
@@ -1680,6 +1683,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.ob[1] = arg1[1] + temp_f8 * 4 + 5;
 	D_8005BB34->v.ob[2] = arg1[2] + temp_f10 * 4;
 	D_8005BB34->v.flag = 0;
+	angle = (s32)(s64)sp118;
 	D_8005BB34->v.tc[0] = 0x240;
 	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[0] = sp11A;
@@ -1749,6 +1753,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.tc[0] = 0x240;
 		D_8005BB34->v.tc[1] = 0x258;
 		D_8005BB34->v.cn[0] = sp114;
+		if (0) {}
 		D_8005BB34->v.cn[1] = sp112;
 		D_8005BB34->v.cn[2] = sp110;
 		D_8005BB34->v.cn[3] = 0xFF;
@@ -1844,6 +1849,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	gSP1Triangle(D_8005BB2C++, 0, 3, 5, 0);
 	gSP1Triangle(D_8005BB2C++, 0, 5, 2, 0);
 	gDPLoadTextureBlock(D_8005BB2C++, D_1014080, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	if (!direction.vector.x && !direction.vector.x) {}
 	gDPPipeSync(D_8005BB2C++);
 	gSP1Triangle(D_8005BB2C++, 18, 6, 8, 0);
 	gSP1Triangle(D_8005BB2C++, 18, 8, 7, 0);
