@@ -437,8 +437,12 @@ segments:
       - [0x155160, .rodata, ../src.us/overlay_gameplay/outside/1416E0]
       - [0x155220, .rodata, ../src.us/overlay_gameplay/outside/145D70]
       - [0x155540, .rodata, ../src.us/overlay_gameplay/outside/148000]
-      - [0x1556F0, .rodata, ../src.us/overlay_gameplay/outside/constData]
+      # weaponData and buildingPropertyData hold tables that IDO emits as .data; the ROM has them in .rodata.
+      - {start: 0x1556F0, type: .data, name: ../src.us/overlay_gameplay/outside/weaponData, linker_section_order: .rodata}
+      - [0x156B90, .rodata, ../src.us/overlay_gameplay/outside/constData]
       - [0x157A50, .rodata, ../src.us/overlay_gameplay/outside/constData2]
+      - {start: 0x157EA0, type: .data, name: ../src.us/overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
+      - [0x158400, .rodata, ../src.us/overlay_gameplay/outside/mapPlaceNames]
       - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
       - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/B49C0, vram: 0x8014F830}

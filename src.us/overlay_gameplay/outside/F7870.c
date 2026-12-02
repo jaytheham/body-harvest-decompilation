@@ -5,7 +5,6 @@
 #include "overlay_gameplay/outside/7F220.h"
 #include "core/loader.h"
 #include "core/1050.h"
-#include "version_shift.h"
 
 // StripModelToBones
 Gfx* func_800E88C0_F7870(s32 arg0, s32 arg1) {
