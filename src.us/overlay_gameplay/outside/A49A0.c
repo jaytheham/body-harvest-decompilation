@@ -1716,26 +1716,26 @@ void func_8009811C_A70CC(void)
         {
           do
           {
-            temp_v0 = D_8014D408[var_t4];
-            if (!(alienInstances[temp_v0].unk20 & ALIEN_FLAG_UNKL))
+            markerBrightness = D_8014D408[var_t4];
+            if (!(alienInstances[markerBrightness].unk20 & ALIEN_FLAG_UNKL))
             {
-              switch (alienInstances[temp_v0].typeIndex)
+              switch (alienInstances[markerBrightness].typeIndex)
               {
                 case 25:
                   gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-                  func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
+                  func_800966EC_A569C(NULL, alienInstances[markerBrightness].unk0, alienInstances[markerBrightness].unk4, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
                 case 26:
                   gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-                  func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
+                  func_800966EC_A569C(NULL, alienInstances[markerBrightness].unk0, alienInstances[markerBrightness].unk4, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
                 case 24:
                   gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_50325B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-                  func_800966EC_A569C(NULL, alienInstances[temp_v0].unk0, alienInstances[temp_v0].unk4, 4.0f, 1);
+                  func_800966EC_A569C(NULL, alienInstances[markerBrightness].unk0, alienInstances[markerBrightness].unk4, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
