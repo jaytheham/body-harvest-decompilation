@@ -21,7 +21,7 @@ s32 func_80011AC8_126C8();
 s32 func_80011B14_12714();
 s32 func_80011B60_12760(u8 arg0, s32 arg1);
 s32 func_80011BE8_127E8();
-void func_80011D24_12924(void);
+void LoadFrontendModels(void);
 s32 func_80011D6C_1296C(s32 arg0);
 s32 func_80011DBC_129BC();
 void func_80011E14_12A14(u8 arg0);

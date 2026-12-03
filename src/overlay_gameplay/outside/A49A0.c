@@ -1077,17 +1077,17 @@ void func_8009811C_A70CC(void)
   D_8014ED2E = 0x3FFF;
   D_8014ED32 = 0;
   EndAndSubmitDisplayList();
-  func_800050C4_5CC4();
+  BeginDisplayList();
   func_80095F08_A4EB8();
   EndAndSubmitDisplayList();
-  func_800050C4_5CC4();
-  func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[1 - D_80031B84_32784]);
+  BeginDisplayList();
+  CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[1 - D_80031B84_32784]);
   EndAndSubmitDisplayList();
   setProjectionDimensions(D_80068084, D_80068088);
   setGameplayResolution();
   func_8000E4C4_F0C4(0);
   mapLock.state = 1;
-  func_8000AFDC_BBDC();
+  ClearTextBuffer();
   if (D_8014ED00 != 0x18)
   {
     mapFlags |= 1;
@@ -1116,7 +1116,7 @@ void func_8009811C_A70CC(void)
     }
     if (var_a1 == 0)
     {
-      func_8000AFDC_BBDC();
+      ClearTextBuffer();
       if (activeCamera == (&interpolatedCamera))
       {
         boundsY = sins(D_8014ED2E);
@@ -1365,7 +1365,7 @@ void func_8009811C_A70CC(void)
       }
       func_800153D8_15FD8(0x14F);
     }
-    func_800050C4_5CC4();
+    BeginDisplayList();
     if (framesRemaining < 0x32)
     {
       gSPDisplayList(D_8005BB2C++, ((u32) D_800311A8) & 0x1FFFFFFF);
@@ -2031,7 +2031,7 @@ void func_8009811C_A70CC(void)
     }
   }
 
-  func_8000AFDC_BBDC();
+  ClearTextBuffer();
   func_800056A8_62A8();
   func_800056A8_62A8();
   if ((D_80052ACA == 2) && (currentLevel != LEVEL_COMET))
@@ -2042,7 +2042,7 @@ void func_8009811C_A70CC(void)
   {
     func_80011D6C_1296C(D_80047F93);
   }
-  func_800050C4_5CC4();
+  BeginDisplayList();
   D_80052ACC = 0;
   gameplayMode = GAMEPLAY_MODE_NORMAL;
   func_80013324_13F24();

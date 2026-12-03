@@ -617,7 +617,9 @@ s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1)
 	return 1;
 }
 
-void func_800016D8_22D8(void) {
+// US func_800016D8_22D8 (src: GUESS, medium)
+// EU func_800016D8_22D8
+void WriteHighScoresToSaveBuffer(void) {
 	u16 i;
 	u16 j, writeIdx;
 
@@ -641,7 +643,9 @@ void func_800016D8_22D8(void) {
 	func_800015B4_21B4(4, 0x47);
 }
 
-void func_80001830_2430(void) {
+// US func_80001830_2430 (src: GUESS, medium)
+// EU func_80001830_2430
+void WriteDefaultHighScoresToSaveBuffer(void) {
 	u16 i;
 	u16 j, writeIdx;
 
@@ -689,7 +693,7 @@ void func_80001984_2584(void) {
     }
     return;
     } else {
-        func_80001830_2430();
+        WriteDefaultHighScoresToSaveBuffer();
     }
     }
 }
@@ -1084,7 +1088,9 @@ void getSaveFileName(s32 arg0, u8 *arg1)
 }
 
 // AI - Sum the six area scores stored as little-endian bytes in a save slot.
-s32 func_80002B20_3720(s32 arg0) {
+// US func_80002B20_3720 (src: GUESS, high)
+// EU func_80002B20_3720
+s32 GetSaveFileTotalScore(s32 arg0) {
 	s32 idx;
 	s32 total;
 	s32 stride;
@@ -1116,7 +1122,7 @@ s32 func_80002C58_3858(s32 arg0)
 }
 
 void func_80002CA4_38A4(void) {
-	func_800016D8_22D8();
+	WriteHighScoresToSaveBuffer();
 	guess_prepareToSaveGame(currentSaveFileIndex);
 	func_800015B4_21B4(0, 0x1B9);
 	if (D_80047608 != 0) {
@@ -1125,7 +1131,7 @@ void func_80002CA4_38A4(void) {
 }
 
 void guess_saveHighScores(void) {
-	func_800016D8_22D8();
+	WriteHighScoresToSaveBuffer();
 	func_800015B4_21B4(0, 0x1B9);
 	if (D_80047608 != 0) {
 		osEepromLongWrite(&D_80043388, 0, &D_800431C0, 0x1BD);
@@ -1149,7 +1155,7 @@ void guess_deleteSavedData(void)
 		osSyncPrintf("SCRUB GAMENOTE\n");
 		var_v0 = &D_800431C0; new_var = 0; var_v1 = &D_8004337D;
 		do { var_v0++; *(var_v0 - 1) = new_var; } while (((u32) var_v0) < ((u32) var_v1));
-		func_80001830_2430();
+		WriteDefaultHighScoresToSaveBuffer();
 		func_800021CC_2DCC(new_var);
 		func_800021CC_2DCC(1);
 		func_800021CC_2DCC(2);
@@ -1333,7 +1339,9 @@ void func_80003064_3C64(void)
 	}
 }
 
-void func_800033D4_3FD4(u16 arg0, s32 controllerNum)
+// US func_800033D4_3FD4 (src: GUESS, medium)
+// EU func_800033D4_3FD4
+void ClearHeldButtons(u16 arg0, s32 controllerNum)
 {
 	int new_var2;
 	int new_var;

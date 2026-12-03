@@ -13,7 +13,7 @@
 3. Thread 1 clears the framebuffer, creates the libultra VI manager, selects a
    TV-system-dependent video mode, and sets the initial framebuffer. It creates
    three application threads, initializes their message queues through
-   [func_8000F218_FE18](src/core/FD80.c), and creates the PI manager for ROM DMA.
+   [CreateMessageQueues](src/core/FD80.c), and creates the PI manager for ROM DMA.
 4. Thread 1 starts thread 6, whose entry point is
    [func_8000F6B0_102B0](src/core/FD80.c), then threads 7 and 3. Finally it lowers
    its own priority to zero and spins forever as the idle thread. Since it was
@@ -112,7 +112,7 @@ sequenceDiagram
 2. **Wake gameplay:** Thread 6 sends to `D_8006A8D0`, then blocks waiting on
    `D_8006A8B0`. The active frontend/gameplay loop consumes the begin-frame
    message. Common frontend rendering uses
-   [func_800050C4_5CC4](src/core/53F0.c) to wait and initialize drawing state;
+   [BeginDisplayList](src/core/53F0.c) to wait and initialize drawing state;
    the outdoor loop waits directly on the same queue.
 3. **Update and draw:** In outdoor gameplay,
    [doOutsideGameplayLoop](src/overlay_gameplay/outside/7F220.c) processes input

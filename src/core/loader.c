@@ -770,7 +770,9 @@ s32 debug_printModelSegmentEnd(void *arg0) {
 	osSyncPrintf("------------------------------\n");
 }
 
-void func_80011D24_12924(void) {
+// US func_80011D24_12924 (src: GUESS, medium)
+// EU func_80011D54_12954
+void LoadFrontendModels(void) {
 	s32 temp_v0;
 
 	debug_printModelSegmentStart(__printfunc);

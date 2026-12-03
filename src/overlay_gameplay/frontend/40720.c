@@ -2557,7 +2557,7 @@ s16 ShowSelectSlotScreen(void) {
 	if (saveFile--) {
 		do {
 			D_800D6D90[saveFile] = GetSaveFileLevel(saveFile);
-			D_800D6D98[saveFile] = func_80002B20_3720(saveFile);
+			D_800D6D98[saveFile] = GetSaveFileTotalScore(saveFile);
 			getSaveFileName(saveFile, D_800D6DA8[saveFile]);
 			if (D_800D6DA8[saveFile][1] != 'm') {
 				hasCorruptSave = 1;
@@ -2634,7 +2634,7 @@ s16 ShowSelectSlotScreen(void) {
 				D_800D74AA = 0;
 				func_800709F0_40EA0();
 			}
-			func_8000AFDC_BBDC();
+			ClearTextBuffer();
 		}
 	}
 	return result;
@@ -2674,7 +2674,7 @@ s32 ShowLanguageSelectScreen(void) {
 		func_800791A0_49650(0);
 		DrawInterfaceItems();
 		func_8000B044_BC44();
-		func_80005B84_6784();
+		DrawScreenFade();
 		EndAndSubmitDisplayList();
 		if (frames < 0x3E8U) {
 			frames += 1;
@@ -2796,7 +2796,7 @@ s32 ShowStartScreen(void) {
 		func_80076FE0_47490(D_8005BB48[D_80031B84_32784 ^ 1], D_800AED88);
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800709F0_40EA0();
 	D_800D6D8C = 1;
 
@@ -2852,7 +2852,7 @@ s32 ShowAreYouSureScreen(void)
 		}
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800153D8_15FD8(0xC8);
 	func_800709F0_40EA0();
 	return state;
@@ -2901,7 +2901,7 @@ s32 ShowSelectDifficultyScreen(void) {
 		}
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800153D8_15FD8(0xC8);
 	func_800709F0_40EA0();
 
@@ -2998,7 +2998,7 @@ s32 ShowDeleteSaveSlotScreen(void)
 		D_800476A0 = 3;
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800709F0_40EA0();
 	func_800764B4_46964();
 
@@ -3091,7 +3091,7 @@ s32 ShowCopySaveSlotScreen(void)
 
 		if (state == 0)
 		{
-			func_8000AFDC_BBDC();
+			ClearTextBuffer();
 			func_800709F0_40EA0();
 		}
 	}
@@ -3151,7 +3151,7 @@ s32 ShowCopySaveSlotScreen(void)
 			D_800476A0 = 5;
 		}
 
-		func_8000AFDC_BBDC();
+		ClearTextBuffer();
 		if (state == 2)
 		{
 			func_800764B4_46964();
@@ -3196,7 +3196,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	D_800D74A4 = D_800D74A6;
 	temp = GetSaveFileLevel(D_80047F84);
 	D_800D6D90[D_80047F84] = temp;
-	temp = func_80002B20_3720(D_80047F84);
+	temp = GetSaveFileTotalScore(D_80047F84);
 	D_800D6D98[D_80047F84] = temp;
 	getSaveFileName(D_80047F84, D_800D6DA8[D_80047F84]);
 
@@ -3248,7 +3248,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	}
 
 	func_800153D8_15FD8(0xC8);
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800708B8_40D68(0x3A);
 	func_800708B8_40D68(0x3B);
 	func_800708B8_40D68(0x3C);
@@ -3306,7 +3306,7 @@ s32 ShowOptionsScreen(s32 arg0) {
 		}
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 
 	switch (state) {
 	case 3: // View Scores
@@ -3418,7 +3418,7 @@ s32 ShowReplayLevelScreen(void) {
 		func_800153D8_15FD8(0xC8);
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800709F0_40EA0();
 	return state;
 }
@@ -3525,7 +3525,7 @@ s32 func_80078110_485C0(void) {
 	}
 
 	func_800153D8_15FD8(0xC8);
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800709F0_40EA0();
 
 	return state;
@@ -3694,7 +3694,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 		}
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800709F0_40EA0();
 	func_800764B4_46964();
 
@@ -3703,33 +3703,33 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 }
 
 // startFile (unused?)
-// AI - Starts a new file at level 1 and enters the gameplay/frontend transition loop (func_80006DDC_79DC).
+// AI - Starts a new file at level 1 and enters the gameplay/frontend transition loop (LoadAndPlayLevels).
 // US func_800788E4_48D94 (src: GUESS, medium)
 // EU func_80078AD8_48F88
 void RunGameplayFromFirstLevel(void) {
 	currentLevel = 1;
-	func_800050C4_5CC4();
-	func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
+	BeginDisplayList();
+	CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
 	EndAndSubmitDisplayList();
 	showDemoText = 0;
 	D_800313C8_31FC8 = 1;
-	func_80006DDC_79DC();
+	LoadAndPlayLevels();
 	D_800313C8_31FC8 = 0;
-	func_80011D24_12924();
+	LoadFrontendModels();
 }
 
 // Start saved game
-// AI - Continues the saved game and enters the gameplay/frontend transition loop (func_80006DDC_79DC).
+// AI - Continues the saved game and enters the gameplay/frontend transition loop (LoadAndPlayLevels).
 // US func_80078968_48E18 (src: GUESS, medium)
 // EU func_80078B5C_4900C
 void RunGameplay(void) {
-	func_800050C4_5CC4();
-	func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
+	BeginDisplayList();
+	CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
 	EndAndSubmitDisplayList();
 	D_800313C8 = 1;
-	func_80006DDC_79DC();
+	LoadAndPlayLevels();
 	D_800313C8 = 0;
-	func_80011D24_12924();
+	LoadFrontendModels();
 	RemoveAllInterfaceItems();
 }
 
@@ -3747,11 +3747,11 @@ void DoBootToStartMenuSequence(void) {
 	D_800D6D88 = 0x30;
 	D_800D6D89 = 0xB9;
 	D_800D6D8A = 0x20;
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	D_800D74A4 = -1;
 	D_800D74A6 = -1;
 	currentSaveFileIndex = 0;
-	func_80011D24_12924();
+	LoadFrontendModels();
 	func_800118F8_124F8();
 
 	gDPSetAlphaDither(D_8005BB2C++, G_AD_NOISE);
@@ -4209,7 +4209,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 		}
 
 		func_800791A0_49650(0);
-		func_8000AFDC_BBDC();
+		ClearTextBuffer();
 
 		drawText("%C", 0xFF, 0, 0);
 		drawText("%a", 0xFF);
@@ -4255,7 +4255,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 
 			if (fade >= 0x10) {
 				if (i == 4) {
-					func_8000577C_637C();
+					SetRainbowTextColor();
 				} else {
 					drawText("%C", 0, 0xFF, 0);
 				}
@@ -4403,8 +4403,8 @@ void ShowGameOverScreen(void) {
 		return;
 	}
 
-	func_800050C4_5CC4();
-	func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
+	BeginDisplayList();
+	CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
 	setProjectionDimensions(0x140, 0xF0);
 	func_8000DC30_E830((s32)D_80267080, (s32)&D_802B2080);
 	EndAndSubmitDisplayList();
@@ -4789,7 +4789,7 @@ void ShowClearSaveScreen(void) {
 
 			timer = (timer - 1) & 0xFFFF;
 			func_8000B044_BC44();
-			func_80005B84_6784();
+			DrawScreenFade();
 			gDPFullSync(D_8005BB2C++);
 			gSPEndDisplayList(D_8005BB2C++);
 			EndAndSubmitDisplayList();
@@ -4837,7 +4837,7 @@ void ShowCopyrightScreen(void) {
 
 		counter = (counter - 1) & 0xFFFF;
 		func_8000B044_BC44();
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 		EndAndSubmitDisplayList();
@@ -4872,7 +4872,7 @@ void ShowPublisherLogoScreen(void) {
 
 		counter = (counter - 1) & 0xFFFF;
 		func_8000B044_BC44();
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 		EndAndSubmitDisplayList();
@@ -4892,7 +4892,7 @@ void ShowNoControllerScreen(void) {
 		drawText("%C", 250, 200, 200);
 		drawText("%@Controller is not connected.", 128, 5);
 		func_8000B044_BC44();
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 
@@ -4922,7 +4922,7 @@ void ShowWrongConsoleRegionScreen(void) {
 		drawText("%@for the NTSC and MPAL markets.", 128, 5);
 #endif
 		func_8000B044_BC44();
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 
@@ -4950,7 +4950,7 @@ void ShowDmaLogoScreen(void)
 			}
 		}
 		counter--;
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 		EndAndSubmitDisplayList();
@@ -5016,7 +5016,7 @@ void ShowIntroTextCrawl(void) {
 
 	do {
 		func_800791A0_49650(0);
-		func_8000AFDC_BBDC();
+		ClearTextBuffer();
 
 		if (startIndex >= 0x23) {
 			holdCounter++;
@@ -5084,7 +5084,7 @@ void ShowIntroTextCrawl(void) {
 		}
 
 		fadeCounter--;
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 		EndAndSubmitDisplayList();
@@ -5107,7 +5107,7 @@ void ShowGameCredits(void) {
 
 	do {
 		func_800791A0_49650(0);
-		func_8000AFDC_BBDC();
+		ClearTextBuffer();
 
 		ch = D_800944E8_64998[startIndex + D_80047710][0];
 		if (ch == 0x23) {
@@ -5163,7 +5163,7 @@ void ShowGameCredits(void) {
 			fadeCounter--;
 		}
 
-		func_80005B84_6784();
+		DrawScreenFade();
 		gDPFullSync(D_8005BB2C++);
 		gSPEndDisplayList(D_8005BB2C++);
 		EndAndSubmitDisplayList();
@@ -5230,9 +5230,9 @@ void ShowMissionSuccessScreen(void) {
 			DrawFrontendDimOverlay(0xAA);
 		}
 
-		func_8000AFDC_BBDC();
+		ClearTextBuffer();
 		SetTextFadeInAlpha(0x19, fadeTimer);
-		func_8000577C_637C();
+		SetRainbowTextColor();
 
 		switch (D_800313D0_31FD0) {
 			case 0:
@@ -5445,7 +5445,7 @@ void ShowMissionSuccessScreen(void) {
 			StartScreenFadeOut(0, 0, 0, 0x40);
 		}
 
-		func_80005B84_6784();
+		DrawScreenFade();
 	} while (UpdateScreenFadeOut() == 0);
 }
 
@@ -5458,14 +5458,14 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 	selection = 0;
 	timer = -1;
 	gameplayMode = GAMEPLAY_MODE_UNK4;
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	RemoveAllInterfaceItems();
 	D_800D74A6 = 0x44;
 	D_800D74A4 = D_800D74A6;
 	frameCounter = 0;
 
 	while (timer != 0) {
-		func_800050C4_5CC4();
+		BeginDisplayList();
 		func_80011E14_12A14(0);
 		func_80004DDC_59DC(0, 0, 0, 0, 0xEF);
 		func_80008CA8_98A8(0);
@@ -5542,7 +5542,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 		EndAndSubmitDisplayList();
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	if (selection == 1) {
 		return 1;
 	}
@@ -5606,7 +5606,7 @@ s32 ShowInventoryScreen(void) {
 	}
 
 	while (timer != 0) {
-		func_800050C4_5CC4();
+		BeginDisplayList();
 		func_80011E14_12A14(0);
 		func_80004DDC_59DC(0, 0, 0, 0, 0xEF);
 		func_80008CA8_98A8(0);
@@ -5718,7 +5718,7 @@ s32 ShowInventoryScreen(void) {
 		EndAndSubmitDisplayList();
 	}
 
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	D_80047948 = D_800D74AE;
 	osSyncPrintf("INV>>>>WeaponSelect=%d\n", D_80047948);
 	return 0;

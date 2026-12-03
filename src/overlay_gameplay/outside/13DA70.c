@@ -679,7 +679,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 
 		DrawStretchyWord(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, 0, 0, 0x20);
 	}
-	func_800033D4_3FD4(0xD000, 0);
+	ClearHeldButtons(0xD000, 0);
 	temp = 1;
 	if (((currentControllerStates[0].button & 0xD000) != 0) && (D_80140C88_14FC38 == 0))
 	{
@@ -807,7 +807,7 @@ void DrawEndOfLevelPeopleBonus(void)
 
 	if (D_80160058 > 0) {
 		if (D_80160058 == 1) {
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			stageScore = D_80160060;
 			D_80160070 = stageScore;
 			baseScore = D_8016006D;
@@ -839,7 +839,7 @@ void DrawEndOfLevelPeopleBonus(void)
 
 	if (D_80160058 >= 2) {
 		if (D_80160058 == 2) {
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			D_80160070 = secondBonusScore;
 			baseScore = D_8016006D;
 			if (baseScore < 0x15) {

@@ -1202,7 +1202,7 @@ void func_801358E8_144898(Unk80160080 *arg0, s16 arg1, s16 arg2) {
 		return;
 	}
 
-	func_800033D4_3FD4(8, 0);
+	ClearHeldButtons(8, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & 8) {
 		if (arg0->unk6C != 0) {
 			if (arg0->unk6C == 1) {

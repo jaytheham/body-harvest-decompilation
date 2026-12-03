@@ -229,7 +229,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 	D_80052ACA = 4;
 
 	PlayLevelTransitionMusic();
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	func_800823C0_52870();
 
 	varV0_4 = (spFC + sp100 + 1) / 2;
@@ -310,7 +310,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		varV0 = spD8 + 1;
 		if (spD0 != 0) {
 			spD8 = varV0;
-			func_8000AFDC_BBDC();
+			ClearTextBuffer();
 			varV0_3 = D_800313D0_31FD0;
 
 			switch (varV0_3) {
@@ -385,7 +385,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 			StartScreenFadeOut(0xFF, 0xFF, 0xFF, 0x20);
 		}
 
-		func_80005B84_6784();
+		DrawScreenFade();
 		EndAndSubmitDisplayList();
 	} while (UpdateScreenFadeOut() == 0);
 
@@ -4312,32 +4312,32 @@ void func_8008FA60_5FF10(void) {
 
 // US func_8008FAAC_5FF5C
 void MoveIntroCutsceneDebugBillboard(void) {
-	func_800033D4_3FD4(0x800, 0);
+	ClearHeldButtons(0x800, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_D_UP) {
 		D_800DE0B0.unk2 += 0x28;
 	}
 
-	func_800033D4_3FD4(0x400, 0);
+	ClearHeldButtons(0x400, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_D_DOWN) {
 		D_800DE0B0.unk2 -= 0x28;
 	}
 
-	func_800033D4_3FD4(0x200, 0);
+	ClearHeldButtons(0x200, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_D_LEFT) {
 		D_800DE0B0.unk0 -= 0x28;
 	}
 
-	func_800033D4_3FD4(0x100, 0);
+	ClearHeldButtons(0x100, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_D_RIGHT) {
 		D_800DE0B0.unk0 += 0x28;
 	}
 
-	func_800033D4_3FD4(8, 0);
+	ClearHeldButtons(8, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_UP) {
 		D_800DE0B0.unk4 += 0x28;
 	}
 
-	func_800033D4_3FD4(4, 0);
+	ClearHeldButtons(4, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_DOWN) {
 		D_800DE0B0.unk4 -= 0x28;
 	}

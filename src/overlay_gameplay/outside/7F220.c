@@ -860,7 +860,7 @@ void doOutsideGameplayLoop(void)
 
 	D_80052AC8 = -1;
 	func_80070440_7F3F0();
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	D_80052AD4 = 60;
 	D_8014ECF0 = 8;
 	func_800E8190_F7140();
@@ -880,14 +880,14 @@ void doOutsideGameplayLoop(void)
 			currentControllerStates[0].stick_x = 0;
 			currentControllerStates[0].stick_y = 0;
 		}
-		func_800033D4_3FD4(0x1000, 0);
+		ClearHeldButtons(0x1000, 0);
 		if (D_80157590 == 2)
 		{
-			func_800033D4_3FD4(0xDF03, 1);
+			ClearHeldButtons(0xDF03, 1);
 		}
 		else
 		{
-			func_800033D4_3FD4(0xDF3F, 1);
+			ClearHeldButtons(0xDF3F, 1);
 		}
 		func_80070BFC_7FBAC();
 		func_800BC2F8_CB2A8(D_80052B34->unk0, D_80052B34->unk4);
@@ -905,7 +905,7 @@ void doOutsideGameplayLoop(void)
 		}
 		if (showDemoText == 1)
 		{
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("%Y", -12);
 			drawText("%@Demo", 15, 0);
 		}
@@ -1025,7 +1025,7 @@ void doOutsideGameplayLoop(void)
 		case 6:
 			func_80008C18_9818();
 			func_800EA5B8_F9568();
-			func_800071D8_7DD8();
+			RunInsideGameplay();
 			func_800BED0C_CDCBC();
 			func_800EA434_F93E4();
 			func_80116784_125734();
