@@ -667,19 +667,6 @@ u16 *func_800785B4_87564(s16 arg0, s16 arg1, s32 *arg2) {
 	return &D_8021FA30[v1][(t1 & 3) * 4 + (t4 & 3)];
 }
 
-s16 func_80078678_87628(u16 *arg0, s32 arg1, s32 arg2)
-{
-	s16 temp_t7;
-	arg1 = arg1 * 4;
-	temp_t7 = (*arg0 >> arg1) & 0xF;
-	if (((temp_t7 - 1) % 3) == 0)
-	{
-		*arg0 = *arg0 + (arg2 << arg1);
-		return temp_t7 + arg2;
-	}
-	return -1;
-}
-
 void func_800786CC_8767C(u16* arg0, s32 arg1) {
 	*arg0 &= ~(0xF << (arg1 * 4));
 }
@@ -871,21 +858,6 @@ s32 func_80078D64_87D14(s16 arg0, s16 arg1, s32 arg2)
 		}
 	}
 	return -1;
-}
-
-void func_80078F5C_87F0C(s16 arg0, s16 arg1, u16 arg2) {
-	u16 temp_v1;
-	s32 temp_v0;
-
-	temp_v0 = func_80078BC8_87B78(arg0, arg1);
-	temp_v1 = arg2;
-	if (temp_v0 != -1) {
-		if (temp_v1 == 0) {
-			func_80076868_85818(temp_v0);
-			return;
-		}
-		D_80259D90[temp_v0].unk8 = (void *)D_80222A30[temp_v1];
-	}
 }
 
 s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {

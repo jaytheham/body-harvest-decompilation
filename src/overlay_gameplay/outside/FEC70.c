@@ -22,18 +22,6 @@
 
 u32 D_8013FCC4_14EC70[1] = {(u32)&vehicleInstances[63]};
 
-s32 func_800EFCC0_FEC70(CutsceneEntry *arg0) {
-	s32 count;
-	s32 i;
-
-	count = 5;
-
-	for (i = 0; i != count; i++) {
-		*arg0++ = D_80157E90[i];
-	}
-	return count;
-}
-
 void func_800EFE50_FEE00(u8 arg0) {
 	func_800101F0_10DF0((s32)D_80157E90,
 		((u32)cutsceneCameraRecordsSegAddr & 0xFFFFFF) + ((arg0 * 0x78) & 0xFFFF) + (s32)animationDataRomStart,
@@ -195,19 +183,6 @@ void func_800F0234_FF1E4(void) {
 	D_80157F70 = 0;
 	D_80157F96 = 0;
 	D_80047968 = 1;
-}
-
-s32 func_800F026C_FF21C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-	int temp_v0;
-	s32 temp_v1;
-
-	temp_v0 = arg0 - arg2;
-	temp_v1 = arg1 - arg3;
-	return (s32) sqrtf((f32) ((temp_v0 * temp_v0) + (temp_v1 * temp_v1)));
-}
-
-s32 func_800F02E4_FF294(void) {
-	return 0;
 }
 
 void func_800F02EC_FF29C(s16 arg0)

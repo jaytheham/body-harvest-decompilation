@@ -973,17 +973,6 @@ void func_800B316C_C211C(s8 arg0, s8 arg1, u16 arg2, u8 arg3) {
 }
 
 /* Mark tile as having a terrain object (set flag bits in the heightmap) */
-void func_800B31FC_C21AC(s8 arg0, s8 arg1)
-{
-	TerrainObjectCell *tile;
-
-	tile = &D_80052A94[arg1].objects[arg0];
-	tile->terrainObject = 1;
-	tile->flag11 = 0;
-	tile->flag10 = 1;
-	tile->terrainType = 12;
-}
-
 #pragma weak func_800B325C_C220C_U16 = func_800B325C_C220C
 
 /* Test bits in the world tile map at (arg0, arg1) */
@@ -2320,33 +2309,6 @@ s32 func_800B85CC_C757C(s16 arg0, s16 arg1) {
 }
 
 /* Get minimum terrain height of the 4 corners of a tile */
-s16 func_800B8688_C7638(s8 arg0, s8 arg1) {
-	s16 (*map)[256];
-	s32 result;
-	s16 tileX;
-	s16 tileZ;
-	s16 height0;
-	s16 height1;
-	s16 firstMinimum;
-
-	map = D_8014F8A0;
-	tileX = arg0 + 0x80; tileZ = arg1 + 0x80;
-	height0 = (u16)map[tileZ][tileX] & 0x3F;
-	height1 = (u16)map[tileZ][tileX + 1] & 0x3F;
-	if (height0 < height1) {
-		firstMinimum = height0;
-	} else {
-		firstMinimum = height1;
-	}
-	height0 = (u16)map[tileZ + 1][tileX] & 0x3F;
-	height1 = (u16)map[tileZ + 1][tileX + 1] & 0x3F;
-	if (height0 >= height1) {
-		height0 = height1;
-	}
-	result = firstMinimum < height0 ? firstMinimum : height0;
-	return result;
-}
-
 /* Animate crater expansion (destroyed ground tiles with expanding bright ring) */
 void func_800B879C_C774C(void) {
 	s16 radiusLimit;
@@ -2809,34 +2771,6 @@ void func_800B9AC8_C8A78(void) {
 }
 
 /* render 5 colored effect rings at the camera position? */
-void func_800B9C28_C8BD8(void) {
-	Vec2_S16 pos;
-	EffectRgb color0;
-	EffectRgb color1;
-	EffectRgb color2;
-	EffectRgb color3;
-	EffectRgb color4;
-
-	color0 = D_8013DAE8_14CA98;
-
-	color1 = D_8013DAEC_14CA9C;
-
-	color2 = D_8013DAF0_14CAA0;
-
-	color3 = D_8013DAF4_14CAA4;
-
-	color4 = D_8013DAF8_14CAA8;
-
-	pos.x = D_80052B34->unk0;
-	pos.z = D_80052B34->unk4;
-
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color2.r, 65, 7, 30);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color3.r, 65, 7, 45);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color4.r, 65, 7, 60);
-}
-
 // US 800B9DB8_C8D68 - Draw the visible ground tile grid: 5×5 macro-tiles centered on the player
 void DrawTileBuffer(u8 arg0)
 {
@@ -2958,16 +2892,6 @@ void DrawTileBuffer(u8 arg0)
 }
 
 /* Clamps arg0 to the range [arg1, arg2] */
-s16 func_800BA4DC_C948C(s16 arg0, s16 arg1, s16 arg2) {
-	if (arg0 < arg1) {
-		return arg1;
-	}
-	if (arg2 < arg0) {
-		return arg2;
-	}
-	return arg0;
-}
-
 /* Compute water opacity based on distance from camera */
 s32 func_800BA52C_C94DC(s16 arg0, s16 arg1, u8 arg2, u8 arg3)
 {
@@ -4141,16 +4065,6 @@ void openCurrentStageGate(void) {
 		func_800DEE5C_EDE0C(x, y, z, 0x64, 3);
 		func_800DEE5C_EDE0C(x, y, z, 0x32, 3);
 		func_800D05A8_DF558(x, y, z, 0x1F4, 0xC8, 0xC8, 0xFA);
-	}
-}
-
-void func_800BDD24_CCCD4(u8 arg0)
-{
-	if ((D_8003E0FC_3ECFC[currentLevel - 1][arg0].openness > 0) && (D_80048188 == 0))
-	{
-		D_8003E0FC_3ECFC[currentLevel - 1][arg0].openness = (s8) - (-D_8003E0FC_3ECFC[currentLevel - 1][arg0].openness < D_8003E0FC_3ECFC[currentLevel - 1][arg0].openness
-																		? D_8003E0FC_3ECFC[currentLevel - 1][arg0].openness
-																		: -D_8003E0FC_3ECFC[currentLevel - 1][arg0].openness);
 	}
 }
 

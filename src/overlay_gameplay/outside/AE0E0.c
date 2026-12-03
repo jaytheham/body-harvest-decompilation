@@ -233,11 +233,6 @@ s16 D_8013D738_14C6E8[6] = { 0, 0, 0, 0, 0, 0 };
 Unk80052B40 D_8013D744_14C6F4 = { 0, 0, 0 };
 Unk80052B40 D_8013D74C_14C6FC = { 0, 0, 0 };
 
-void func_8009FB1C_AEACC(s16 arg0, s16 arg1) {
-	D_8014F1EC = (f32) arg0;
-	D_8014F1F0 = (f32) arg1;
-}
-
 void func_8009FB58_AEB08(void) {
 	AlienInstance *alien;
 	VehicleInstance *player;
@@ -600,22 +595,6 @@ s32 D_8013D760_14C710 = 0;
 s32 D_8013D764_14C714 = 0;
 u8 D_8013D768_14C718 = 0;
 
-void func_800A1364_B0314(void)
-{
-	D_8013D758_14C708 = D_8013D75C_14C70C;
-	D_8013D75C_14C70C = osGetCount();
-	D_8014F210[D_8014F20C][D_8014F610] = D_8013D75C_14C70C - D_8013D758_14C708;
-	D_8014F20C++;
-	if (D_8014F20C >= 0x20)
-	{
-		D_8014F20C = 0;
-	}
-}
-
-void func_800A13E8_B0398(void) {
-	D_8013D75C_14C70C = osGetCount();
-}
-
 // drawDebugTimingGraphs
 void func_800A140C_B03BC(void) {
 	s32 i;
@@ -861,79 +840,6 @@ void func_800A1A18_B09C8(void) {
 	}
 
 	D_8013D768_14C718 = var_v1;
-}
-
-void func_800A1DD8_B0D88(u8 arg0) {
-	f32 tempF0;
-	f32 tempF2;
-	f32 tempF12;
-	f32 tempF10;
-	f32 tempF14;
-	f32 tempF16;
-	f32 tempF18;
-
-	tempF0 = (f32)((u32)D_8014F618.unk60 * 0.03125);
-	tempF2 = tempF0 * D_80153AB8.up.x;
-	tempF12 = tempF0 * D_80153AB8.up.y;
-	tempF14 = tempF0 * D_80153AB8.up.z;
-	tempF16 = tempF0 * D_80153AB8.right.x;
-	tempF18 = tempF0 * D_80153AB8.right.y;
-	tempF10 = tempF0 * D_80153AB8.right.z;
-
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(&D_1009C70[D_8014F618.textureIndices[arg0] << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
-
-	D_8005BB34->v.ob[0] = (D_8014F618.positions[arg0].x + tempF2);
-	D_8005BB34->v.ob[1] = (D_8014F618.positions[arg0].y + tempF12);
-	D_8005BB34->v.ob[2] = (D_8014F618.positions[arg0].z + tempF14);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0;
-	D_8005BB34++;
-
-	D_8005BB34->v.ob[0] = (D_8014F618.positions[arg0].x + tempF16);
-	D_8005BB34->v.ob[1] = (D_8014F618.positions[arg0].y + tempF18);
-	D_8005BB34->v.ob[2] = (D_8014F618.positions[arg0].z + tempF10);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x400;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0;
-	D_8005BB34++;
-
-	D_8005BB34->v.ob[0] = (D_8014F618.positions[arg0].x - tempF2);
-	D_8005BB34->v.ob[1] = (D_8014F618.positions[arg0].y - tempF12);
-	D_8005BB34->v.ob[2] = (D_8014F618.positions[arg0].z - tempF14);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x400;
-	D_8005BB34->v.tc[1] = 0x400;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0;
-	D_8005BB34++;
-
-	D_8005BB34->v.ob[0] = (D_8014F618.positions[arg0].x - tempF16);
-	D_8005BB34->v.ob[1] = (D_8014F618.positions[arg0].y - tempF18);
-	D_8005BB34->v.ob[2] = (D_8014F618.positions[arg0].z - tempF10);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0x400;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0;
-	D_8005BB34++;
-
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-	gSP1Quadrangle(D_8005BB2C++, 0, 1, 2, 3, 0);
-	gDPPipeSync(D_8005BB2C++);
 }
 
 void func_800A2260_B1210(void)

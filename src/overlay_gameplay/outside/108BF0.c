@@ -80,26 +80,6 @@ s16 func_800F9D60_108D10(s16 arg0, s16 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
 	return (s16)var_v1;
 }
 
-s16 func_800F9E0C_108DBC(s16 arg0, s16 arg1, s16 *arg2, s16 *arg3, s16 *arg4, s16 *arg5, s16 *arg6) {
-	s16 pad1;
-	s16 pad2;
-	s16 sp2A;
-	s32 temp_v0;
-	s16 temp_v1;
-
-	*arg2 = (s16)(func_800B85CC_C757C(arg0, arg1) >> 8);
-	temp_v0 = func_8011E788_12D738(arg0, arg1, &sp2A, arg5, arg6);
-	if (temp_v0 != -1) {
-		*arg3 = buildingInstances[temp_v0].yCoord;
-		*arg4 = sp2A;
-	} else {
-		temp_v1 = *arg2;
-		*arg3 = temp_v1;
-		*arg4 = temp_v1;
-	}
-	return temp_v0;
-}
-
 s16 func_800F9EC4_108E74(s16 arg0, s16 arg1) {
 	return (s16)(func_800B85CC_C757C(arg0, arg1) >> 8);
 }
@@ -309,28 +289,6 @@ s16 func_800FAA08_1099B8(s16 arg0, s16 arg1) {
 	return ret;
 }
 
-s16 func_800FAB9C_109B4C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-	s32 sp1C;
-	s32 sp18;
-	f32 temp_f2;
-	f32 var_f0;
-	s32 temp_v1;
-	s32 temp_a0;
-	f32 sp30;
-
-	sp1C = func_800B84D0_C7480(arg0, arg1) >> 8;
-	temp_v1 = arg2 - arg0;
-	temp_a0 = arg3 - arg1;
-	sp18 = func_800B84D0_C7480(arg2, arg3) >> 8;
-	temp_f2 = (f32)(sp18 - sp1C) / (f32)(s32)sqrtf((f32)(temp_v1 * temp_v1 + temp_a0 * temp_a0)) * 8.0f;
-	if (temp_f2 >= 0.0f) {
-		var_f0 = temp_f2;
-	} else {
-		var_f0 = -temp_f2;
-	}
-	return (s16)(s32)var_f0;
-}
-
 void func_800FAC90_109C40(void) {
 	VehicleInstance *var_s0;
 	VehicleInstance *end;
@@ -411,12 +369,6 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->unk54 = 0.0f;
 	arg0->unk58 = 0.0f;
 	D_80158C58[func_800FAE60_109E10(arg0)] = 0.0f;
-}
-
-f32 func_800FAF74_109F24(VehicleInstance *arg0, VehicleInstance *arg1) {
-	f32 temp_f0 = arg0->unk4C - arg1->unk4C;
-	f32 temp_f2 = arg0->unk54 - arg1->unk54;
-	return sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
 }
 
 void *func_800FAFB8_109F68(VehicleInstance *arg0) {
@@ -522,19 +474,6 @@ void func_800FB44C_10A3FC(VehicleInstance *arg0, f32 arg1) { arg0->unk4C = arg1;
 void func_800FB468_10A418(VehicleInstance *arg0, f32 arg1) { arg0->unk50 = arg1; arg0->unk2 = (s16)(s32)arg1; }
 
 void func_800FB484_10A434(VehicleInstance *arg0, f32 arg1) { arg0->unk54 = arg1; arg0->unk4 = (s16)(s32)arg1; }
-
-void func_800FB4A0_10A450(s16 arg0, s16 arg1, s16 arg2) {
-	s32 index;
-
-	index = D_801593E8;
-	D_80159328[index] = arg0;
-	D_80159368[index] = arg1;
-	D_801593A8[index] = arg2;
-	D_801593E8 = index + 1;
-	if (D_801593E8 >= 0x20) {
-		D_801593E8 = 0;
-	}
-}
 
 void func_800FB504_10A4B4(void)
 {
@@ -978,34 +917,6 @@ s32 func_800FC1CC_10B17C(void) {
 	return 1;
 }
 
-void func_800FC434_10B3E4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
-	Vtx *vtx0;
-	Vtx *vtx1;
-	Vtx *vtx2;
-
-	vtx0 = D_8005BB34++;
-	vtx1 = D_8005BB34++;
-	vtx2 = D_8005BB34++;
-
-	vtx0->v.cn[0] = vtx1->v.cn[0] = vtx2->v.cn[0] = arg6;
-	vtx0->v.cn[1] = vtx1->v.cn[1] = vtx2->v.cn[1] = arg7;
-	vtx0->v.cn[2] = vtx1->v.cn[2] = vtx2->v.cn[2] = arg8;
-	vtx0->v.cn[3] = vtx1->v.cn[3] = vtx2->v.cn[3] = arg9;
-
-	vtx0->v.ob[0] = arg0;
-	vtx0->v.ob[1] = arg1;
-	vtx0->v.ob[2] = arg2;
-	vtx1->v.ob[0] = arg3 - 50;
-	vtx1->v.ob[1] = arg4;
-	vtx1->v.ob[2] = arg5;
-	vtx2->v.ob[0] = arg3 + 50;
-	vtx2->v.ob[1] = arg4;
-	vtx2->v.ob[2] = arg5;
-
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 3), 3, 0);
-	gSP1Triangle(D_8005BB2C++, 0, 1, 2, 0);
-}
-
 void func_800FC568_10B518(void) {
 	s16 counter;
 	UnkF9230Func80102FA4Point *point;
@@ -1270,13 +1181,6 @@ void func_800FD168_10C118(void) {
 		D_8015920C = 0;
 	}
 	if (D_80052B34->unk3C == 0) {
-		D_8015930E = 0;
-		D_8015920C = 0;
-	}
-}
-
-void func_800FD1E4_10C194(void) {
-	if (D_80159310++ >= 0x10) {
 		D_8015930E = 0;
 		D_8015920C = 0;
 	}
@@ -1968,14 +1872,6 @@ void func_800FF164_10E114(s32 arg0) {
 	D_80052B48.unk2 = 0;
 	D_80052B48.unk4 = -D_80158C50;
 	func_800039D0_45D0(&D_8013FDA8_14ED58[arg0].unk8, &D_80052B48, 0, D_8005BB38);
-}
-
-void func_800FF1C4_10E174(s32 arg0) {
-	D_80052B48.unk0 = 0;
-	D_80052B48.unk2 = 0;
-	D_80052B48.unk4 = func_800065A4_71A4(0, -0xA28, (u16)(D_80159274 << 11));
-	func_800039D0_45D0(&D_8013FDA8_14ED58[arg0].unk8, &D_80052B48, 0, D_8005BB38);
-	guMtxCatL(D_8005BB38, &D_801592C0, &D_801592C0);
 }
 
 void func_800FF258_10E208(s32 arg0) {
@@ -2980,36 +2876,6 @@ void func_801022F4_1112A4(VehicleInstance *arg0, s16 arg1, s16 arg2) {
 			arg0->unk12 = -arg0->unk12;
 		}
 	}
-}
-
-void func_80102600_1115B0(VehicleInstance *arg0, s16 arg1, f32 arg2) {
-	f32 temp_f20;
-	f32 temp_f22;
-	s16 diff;
-	s16 temp;
-
-	temp = coss((u16)arg0->unkE);
-	temp_f22 = (f32)((((f32)coss((u16)arg1) / 32768.0) * (f64)arg2) + (((f32)temp / 32768.0) * (f64)arg0->unk58));
-	temp = sins((u16)arg0->unkE);
-	temp_f20 = (f32)((((f32)sins((u16)arg1) / 32768.0) * (f64)arg2) + (((f32)temp / 32768.0) * (f64)arg0->unk58));
-
-	func_800FB430_10A3E0(arg0, sqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20)));
-	arg0->unkE = func_80003824_4424(temp_f22, temp_f20);
-
-	arg0->unk30 += (f32)(((s16)(s32)temp_f22) >> 1);
-	arg0->unk38 += (f32)(((s16)(s32)temp_f20) >> 1);
-
-	diff = func_800F9C50_108C00(arg0->unkE, arg0->unk6);
-	if ((diff >= 0x4001) || (diff < -0x4000)) {
-		arg0->unkE += 0x8000;
-		func_800FB430_10A3E0(arg0, -arg0->unk58);
-	}
-
-	if (arg0 == D_80052B34) {
-		D_80157A2C = arg1;
-	}
-
-	arg0->unk20 |= VEHICLE_FLAG_UNK1;
 }
 
 void func_801027E8_111798(VehicleInstance *arg0, f32 arg1, f32 arg2, f32 arg3)
@@ -5295,12 +5161,6 @@ void func_8010999C_11894C(VehicleInstance *vehicle)
 	}
 }
 
-void func_80109B34_118AE4(VehicleInstance *arg0, f32 arg1, f32 arg2) {
-	func_800FB430_10A3E0(arg0, 0.0f);
-	arg0->unk30 = arg1;
-	arg0->unk38 = arg2;
-}
-
 void func_80109B74_118B24(VehicleInstance *arg0) {
 	if ((gameplayMode != 0xB) && (D_8015922C->unk8 == 0x1F5) && !(arg0->unk20 & VEHICLE_FLAG_AIRBORNE)) {
 		if (!(D_80052A8C & 3) && (arg0->unk1A == 0)) {
@@ -6719,36 +6579,6 @@ s32 func_8010EA54_11DA04(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 *arg4) {
 	return 0;
 }
 
-void func_8010ED84_11DD34(f32 *arg0, f32 *arg1, s32 arg2) {
-	f32 dist;
-	f32 mag;
-	f32 scale;
-
-	dist = D_80159D68->unkC;
-	if (arg2 != 0) {
-		mag = sqrtf((D_80159D34 * D_80159D34) + (D_80159D38 * D_80159D38));
-		if (mag < 1.0) {
-			*arg0 = 0.0f;
-			*arg1 = 0.0f;
-			return;
-		}
-		scale = dist / mag;
-		*arg0 = D_80159D60->unk0 + (D_80159D34 * scale);
-		*arg1 = D_80159D60->unk4 + (D_80159D38 * scale);
-		return;
-	}
-
-	mag = sqrtf((D_80159D3C * D_80159D3C) + (D_80159D40 * D_80159D40));
-	if (mag < 1.0) {
-		*arg0 = 0.0f;
-		*arg1 = 0.0f;
-		return;
-	}
-	scale = dist / mag;
-	*arg0 = D_80159D60->unk0 + (D_80159D3C * scale);
-	*arg1 = D_80159D60->unk4 + (D_80159D40 * scale);
-}
-
 int func_8010EF40_11DEF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 *arg8, f32 *arg9) {
 	f32 slope;
 	f32 hit;
@@ -6899,37 +6729,6 @@ void func_8010F218_11E1C8(void) {
 			D_8013FD84_14ED34 = 0x28;
 		}
 	}
-}
-
-void func_8010F5D8_11E588(VehicleInstance *arg0) {
-	u8 temp_v0;
-	s32 speed;
-	s32 neg;
-	s32 val;
-
-	temp_v0 = vehicleTypes[arg0->unk1A].unk55;
-	if (temp_v0 != 0 && D_80140768_14F718[temp_v0].unk2 > 0) {
-		speed = arg0->unk12;
-		neg = -speed;
-		if (neg < speed) {
-			val = speed;
-		} else {
-			val = neg;
-		}
-		func_80123E90_132E40(arg0, (s16)(s32)(sqrtf((f32)(val + 1)) * 40.0f));
-	} else {
-		speed = arg0->unk12;
-		neg = -speed;
-		if (neg < speed) {
-			val = speed;
-		} else {
-			val = neg;
-		}
-		func_80123E90_132E40(arg0, (s16)(s32)(sqrtf((f32)(val + 1)) * 25.0f));
-	}
-	arg0->unk22 += func_800038E0_44E0() & 0x400;
-	arg0->unk26 += func_800038E0_44E0() & 0x400;
-	arg0->unk24 += func_800038E0_44E0() & 0x400;
 }
 
 int func_8010F72C_11E6DC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -8896,21 +8695,6 @@ void func_80115604_1245B4(VehicleInstance *arg0)
 		}
 		base[i] = height;
 	} while (i--);
-}
-
-s32 func_80115730_1246E0(VehicleInstance *arg0, s32 arg1)
-{
-	s32 var_a1;
-	s32 temp_v1;
-	s32 temp_a3;
-	temp_a3 = arg1 * 4;
-	temp_v1 = 8;
-	var_a1 = temp_v1 = func_800B84D0_C7480((s16)((s32)(D_80159D78[arg1] + arg0->unk4C)), (s16)((s32)(D_80159D98[arg1] + arg0->unk54))) >> temp_v1;
-	if ((!(vehicleTypes[arg0->unk1A].unk4C & 0x100)) && (temp_v1 < D_80222A70))
-	{
-		var_a1 = D_80222A70;
-	}
-	return var_a1 - (*((s32 *)((((u8 *)D_80159510) + (func_800FAE60_109E10(arg0) * 0x10)) + temp_a3)));
 }
 
 s32 func_80115824_1247D4(VehicleInstance *arg0, s32 arg1) {

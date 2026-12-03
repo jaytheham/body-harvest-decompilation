@@ -19,26 +19,6 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
-s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
-	AlienInstance *ptr;
-	s32 dx;
-	s32 dz;
-	ptr = &alienInstances[arg0];
-	if (ptr->unk20 & ALIEN_FLAG_PLAYER)
-	{
-		return 1;
-	}
-	ptr = &alienInstances[arg0];
-	dx = D_80052B34->unk0 - ptr->unk0;
-	dz = D_80052B34->unk4 - ptr->unk4;
-	if (((s32) sqrtf((f32) ((dx * dx) + (dz * dz)))) < arg1)
-	{
-		ptr->unk20 |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
-		return 1;
-	}
-	return 0;
-}
-
 // human behavior case 28
 void func_800AB32C_BA2DC(u8 arg0) {
 	if (D_80222A70 >= alienInstances[arg0].unk2) { // if human is in water
@@ -143,15 +123,7 @@ void func_800AB570_BA520(u8 arg0)
 }
 
 // AI - Gradual yaw rotation
-void func_800AB6D0_BA680(u8 arg0) {
-	alienInstances[arg0].unkE += 0x100;
-}
-
 // AI - Fast yaw rotation
-void func_800AB700_BA6B0(u8 arg0) {
-	alienInstances[arg0].unkE += 0x400;
-}
-
 // AI - Evade player proximity
 // Human behavior - called for case 6, 8, 10, 14
 void func_800AB730_BA6E0(u8 arg0) {
@@ -453,24 +425,6 @@ void func_800AC064_BB014(u8 arg0) {
 }
 
 // AI - Vehicle passenger AI
-void func_800AC0E4_BB094(u8 arg0)
-{
-	AlienInstance *alien;
-	alienInstances[arg0].unk48 = 0;
-	alien = &alienInstances[arg0];
-	if (((alienInstances[alien->unk38].unk20) << 11) < 0)
-	{
-		alien->unk20 &= ~ALIEN_FLAG_TARGET_OBJ;
-		alien->unk48 = 0x40;
-		return;
-	}
-	if (alien->unk36 == 0x10)
-	{
-		alien->unk1E = 0;
-	}
-	func_8012B110_13A0C0((s32)alien, 0, (Vec3s *)&alienInstances[alien->unk38]);
-}
-
 // AI - Enforce zone boundary
 void func_800AC198_BB148(u8 arg0)
 {
@@ -1041,22 +995,6 @@ u8 func_800AD554_BC504(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 // AI - Compute vehicle offset
-void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
-{
-	s16 sp3E;
-	s16 sp3C;
-	s16 angle;
-	sp3E = vehicleTypes[arg0->unk1A].unk36;
-	sp3C = vehicleTypes[arg0->unk1A].unk34;
-	sp3E >>= 1;
-	sp3C >>= 1;
-	sp3E += 0x24;
-	sp3C += 0x24;
-	angle = (arg0->unk6 + 0x4000);
-	*arg1 = ((arg0->unk0 + ((((f32)coss(angle)) / 32768.0) * sp3E)) - ((((f32)sins(angle)) / 32768.0) * sp3C));
-	*arg2 = ((arg0->unk4 + ((((f32)sins(angle)) / 32768.0) * sp3E)) + ((((f32)coss(angle)) / 32768.0) * sp3C));
-}
-
 // AI - Set behavior state
 void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	AlienInstance *ptr;
@@ -1160,20 +1098,6 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 // AI - Spawn and transition state
-u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-	u8 idx;
-	AlienInstance *ptr;
-
-	idx = (u8) func_8007956C_8851C(1);
-	if (idx != 0xFF) {
-		ptr = &alienInstances[idx];
-		ptr->unk0 = arg0;
-		ptr->unk4 = arg1;
-		func_800AD814_BC7C4(idx, arg2, arg3, arg4);
-	}
-	return idx;
-}
-
 // AI - Cleanup alien
 void func_800ADAF8_BCAA8(u8 arg0) {
 	func_800873A8_96358(arg0);
@@ -1352,58 +1276,6 @@ void func_800ADFE8_BCF98(u8 arg0) {
 }
 
 // AI - Escalate player proximity
-void func_800AE010_BCFC0(u8 arg0) {
-	s16 dx;
-	s16 dz;
-	s32 neg_dx;
-	s32 lateral;
-	s32 absDx;
-
-	dx = alienInstances[arg0].unk0 - D_80052B34->unk0;
-	dz = alienInstances[arg0].unk4 - D_80052B34->unk4;
-	neg_dx = -dx;
-
-	if (neg_dx < dx) {
-		absDx = dx;
-	} else {
-		absDx = neg_dx;
-	}
-
-	if (-dz < dz) {
-		lateral = dz;
-	} else {
-		lateral = -dz;
-	}
-
-	func_800808F0_8F8A0(arg0, &alienInstances[arg0].unkE);
-
-	if ((s16)(lateral + absDx) < 0x190) {
-		alienInstances[arg0].unk14 = D_80052B34->unk0;
-		alienInstances[arg0].unk18 = D_80052B34->unk4;
-		if (alienInstances[arg0].unk12 < 0x140) {
-			alienInstances[arg0].unk12 += 0x20;
-		}
-		alienInstances[arg0].unk20 |= (ALIEN_FLAG_TARGET_OBJ | ALIEN_FLAG_AWAY);
-		if ((s16)(lateral + absDx) < 0x96) {
-			alienInstances[arg0].unk12 = 0x1C0;
-			if ((s16)(lateral + absDx) < 0x28) {
-				if (!(D_80052B34->unk0 & 1)) {
-					alienInstances[arg0].unkE += 0x222;
-				} else {
-					alienInstances[arg0].unkE -= 0x222;
-				}
-				alienInstances[arg0].unk12 = 0x280;
-			}
-		}
-		return;
-	}
-	if (alienInstances[arg0].unk12 > 0) {
-		alienInstances[arg0].unk12 -= 8;
-		return;
-	}
-	alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_TARGET_OBJ | ALIEN_FLAG_AWAY);
-}
-
 // US func_800AE190_BD140
 void AddToHumanKilledCount(s16 arg0) {
 	D_8004816A += arg0; // increase human meter

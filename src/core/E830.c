@@ -199,10 +199,6 @@ void func_8000E4C4_F0C4(s32 arg0) {
 	func_8000DC9C_E89C((s32)&D_80267080, (s32)&D_803DA800);
 }
 
-s32 func_8000E52C_F12C(s32 arg0) {
-	return arg0 * arg0;
-}
-
 // AI - Builds 12x16 tiled textured background DL from D_803DA800, scrolling via D_80059CD0; returns 1 when done.
 // US func_8000E53C_F13C (src: GUESS, medium)
 // EU func_8000E56C_F16C

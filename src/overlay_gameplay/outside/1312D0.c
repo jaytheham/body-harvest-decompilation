@@ -1747,52 +1747,6 @@ void func_80127D88_136D38(BuildingInstance *arg0, VehicleInstance *arg1, s16 arg
 	func_80126B80_135B30(arg1, arg2, arg3, arg4, &arg5, &arg6, &arg7);
 }
 
-void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
-{
-	s32 count;
-	VehicleInstance *vehicle;
-	AlienInstance *alien;
-	VehicleType *type;
-	s32 bldg;
-	s16 y;
-	u8 *activeList;
-
-	for (count = D_80158FD8; count--;)
-	{
-		activeList = &D_80158E80[count];
-
-		vehicle = &vehicleInstances[*activeList];
-		type = &vehicleTypes[vehicle->unk1A];
-		if ((func_800047FC_53FC(vehicle->unk0 - arg0) + func_800047FC_53FC(vehicle->unk4 - arg1)) < type->unk8)
-		{
-			func_80124C40_133BF0(vehicle, D_80145BE0_154B90[arg2].unk2, arg0, arg1);
-		}
-	}
-
-	for (count = 0xFF; count--;)
-	{
-		alien = &alienInstances[count];
-		if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0)
-		{
-			type = &alienTypes[alien->typeIndex];
-			if ((func_800047FC_53FC(alien->unk0 - arg0) + func_800047FC_53FC(alien->unk4 - arg1)) < type->unk8)
-			{
-				func_80124C40_133BF0((EntityInstance *)alien, D_80145BE0_154B90[arg2].unk2, arg0, arg1);
-			}
-		}
-	}
-	bldg = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
-	if ((bldg != (-1)) && (D_80158FE8 == (&buildingInstances[bldg])))
-	{
-		if (func_8011BEA0_12AE50(bldg, D_80145BE0_154B90[arg2].unk2 >> 7) != 0)
-		{
-			D_8014ED48 = 8;
-		}
-	}
-	y = func_800F9F00_108EB0(arg0, arg1);
-	func_80124170_133120(arg0, y, arg1, D_80145BE0_154B90[arg2].unk2, D_80145BE0_154B90[arg2].unk4, NULL);
-}
-
 void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	s16 value;
@@ -2666,23 +2620,6 @@ void func_8012B150_13A100(s32 arg0, s32 arg1, Vec3s *arg2, s32 arg3) {
 	result = func_80129354_138304(arg0, arg1, arg2->x, arg2->y, arg2->z);
 	if (result != NULL) {
 		result->unk18 = arg3;
-	}
-}
-
-void func_8012B194_13A144(s32 arg0, s32 arg1, u8 arg2) {
-	s16 index;
-	Vec3s *input;
-	Projectile *result;
-
-	index = D_8015904C - arg2;
-	if (index < 0) {
-		index += 50;
-	}
-
-	input = &D_80159050[index];
-	result = func_80129354_138304(arg0, arg1, input->x, input->y, input->z);
-	if (result != NULL) {
-		result->unk18 = (s32) D_80052B2C->unk38;
 	}
 }
 
@@ -3651,38 +3588,6 @@ s32 func_8012DF90_13CF40(Unk8015FAD0 *arg0, void *arg1, s32 arg2) {
 	}
 
 	return var_v1;
-}
-
-s32 func_8012E03C_13CFEC(s16 arg0, s16 arg1, s16 arg2)
-{
-	s32 a0;
-	s32 a1;
-	s32 a2;
-	s32 i;
-	a0 = arg0;
-	a1 = arg1;
-	a2 = arg2;
-	i = 0x19;
-	while (i--)
-	{
-		if (D_8015FAD0[i].unk2C == 0)
-			continue;
-		if (a0 < ((D_8015FAD0[i].unk0 >> 16) - D_8015FAD0[i].unk18))
-			continue;
-		if ((D_8015FAD0[i].unk18 + (D_8015FAD0[i].unk0 >> 16)) < a0)
-			continue;
-		if (a1 < ((D_8015FAD0[i].unk4 >> 16) - D_8015FAD0[i].unk1C))
-			continue;
-		if ((D_8015FAD0[i].unk1C + (D_8015FAD0[i].unk4 >> 16)) < a1)
-			continue;
-		if (a2 < ((D_8015FAD0[i].unk8 >> 16) - D_8015FAD0[i].unk1A))
-			continue;
-		if ((D_8015FAD0[i].unk1A + (D_8015FAD0[i].unk8 >> 16)) < a2)
-			continue;
-		return i;
-	}
-
-	return -1;
 }
 
 s32 func_8012E114_13D0C4(s16 arg0, s16 arg1, s16 arg2) {

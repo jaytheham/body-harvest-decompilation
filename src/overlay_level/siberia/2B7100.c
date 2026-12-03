@@ -4426,10 +4426,6 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 	}
 }
 
-void func_802E0298_2C26C8(u8 arg0) {
-	func_800A93A4_B8354(arg0, -11, 182, -299);
-}
-
 void func_802E02CC_2C26FC(u8 arg0) {
 	s32 tempValue;
 	s16 sp7A;
@@ -4507,17 +4503,9 @@ void func_802E07B4_2C2BE4(u8 arg0) {
 	func_802E02CC_2C26FC(arg0);
 }
 
-void func_802E07EC_2C2C1C(u8 arg0) {
-	func_800A93A4_B8354(arg0, -289, -26, 324);
-}
-
 void func_802E0820_2C2C50(u8 arg0) {
 	func_800A93A4_B8354(arg0, 282, -29, 334);
 	func_802E02CC_2C26FC(arg0);
-}
-
-void func_802E0858_2C2C88(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0x11A, -0x1D, 0x14E);
 }
 
 void func_802E088C_2C2CBC(u8 arg0) {

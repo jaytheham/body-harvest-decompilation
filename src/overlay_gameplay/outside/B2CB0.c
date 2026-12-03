@@ -532,32 +532,6 @@ void func_800A4C28_B3BD8(u8 arg0) {
 	}
 }
 
-s32 func_800A52F8_B42A8(u8 arg0, s32 arg1, s32 arg2, s32 arg3) {
-	s32 temp_a0;
-	s32 var_v0;
-	s32 var_v1;
-
-	var_v1 = 0;
-	if (alienInstances[arg0].unk10 < -arg2) {
-		var_v1 = arg1;
-	} else {
-		if (alienInstances[arg0].unk10 < arg2) {
-			var_v0 = arg3 - alienInstances[arg0].unk2;
-			temp_a0 = arg1 * 4;
-			if (alienInstances[arg0].unk10 < 0) {
-				var_v0 -= alienInstances[arg0].unk10;
-			}
-			if (temp_a0 < var_v0) {
-				var_v1 = arg1;
-			} else if (var_v0 >= 0) {
-				var_v1 = (f32) (((temp_a0 - var_v0) * 0x70) + (arg1 * var_v0)) / temp_a0;
-			}
-		}
-	}
-	alienInstances[arg0].unk10 += var_v1;
-	return var_v1;
-}
-
 void func_800A53C0_B4370(u8 arg0, s16 arg1, s16 arg2) {
 	s32 sp_idx;
 	s32 abs_arg1;

@@ -388,15 +388,7 @@ void func_8008BB14_173BD4(void) {
 }
 
 // AI - Set horizontal scroll delta to +8
-void func_8008BB2C_173BEC(void) {
-	D_800FCF24 = 8;
-}
-
 // AI - Set horizontal scroll delta to -8
-void func_8008BB3C_173BFC(void) {
-	D_800FCF24 = -8;
-}
-
 // AI - Set vertical scroll delta to +8
 void func_8008BB4C_173C0C(void) {
 	D_800FCF28 = 8;
@@ -408,12 +400,6 @@ void func_8008BB5C_173C1C(void) {
 }
 
 // AI - Load and draw a 16x16 grayscale texture tile from the font/icon atlas
-void func_8008BB6C_173C2C(u8 arg0, u8 arg1) {
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_1009C70 + (arg1 << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(D_8005BB2C++, (s32)arg0 * 4, 0x318, (arg0 + 0xB) << 2, 0x344, G_TX_RENDERTILE, 0, 0, 0x0600, 0x0600);
-	gDPPipeSync(D_8005BB2C++);
-}
-
 // Render a HUD bar with an optional icon overlay
 void func_8008BD18_173DD8(s16 arg0, s16 arg1, f32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s16 arg8) {
 	s16 scrollOffset;

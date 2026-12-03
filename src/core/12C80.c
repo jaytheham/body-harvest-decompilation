@@ -641,38 +641,6 @@ Unk8006AA80Node *func_80012508_13108(u16 arg0) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_80012568_13168(void) {
-	Unk8006AA80Node *var_v1;
-
-	if (D_8006AB88 == 0) {
-		return NULL;
-	}
-	var_v1 = D_8006AA80;
-	while (var_v1 != NULL) {
-		if (var_v1->unk0 >= 0x82 && var_v1->unk0 < 0x86 && var_v1->unk6 != -1) {
-			return var_v1;
-		}
-		var_v1 = var_v1->unk34;
-	}
-	return NULL;
-}
-
-Unk8006AA80Node *func_800125D8_131D8(void) {
-	Unk8006AA80Node *var_v1;
-
-	if (D_8006AB88 == 0) {
-		return NULL;
-	}
-	var_v1 = D_8006AA80;
-	while (var_v1 != NULL) {
-		if (var_v1->unk0 >= 0xA && var_v1->unk0 < 0x33) {
-			return var_v1;
-		}
-		var_v1 = var_v1->unk34;
-	}
-	return NULL;
-}
-
 Unk8006AA80Node *func_80012638_13238(u16 arg0, s32 arg1) {
 	Unk8006AA80Node *var_v1;
 	s32 temp;
@@ -693,22 +661,6 @@ Unk8006AA80Node *func_80012638_13238(u16 arg0, s32 arg1) {
 		} while (var_v1 != NULL);
 	}
 	return NULL;
-}
-
-s32 func_800126B0_132B0(void) {
-	Unk8006AA80Node *var_v0;
-
-	if (D_8006AB88 == 0) {
-		return 0;
-	}
-	var_v0 = D_8006AA80;
-	while (var_v0 != NULL) {
-		if (var_v0->unk0 >= 0xFA && var_v0->unk0 < 0x109 && var_v0->unk6 != -1) {
-			return 1;
-		}
-		var_v0 = var_v0->unk34;
-	}
-	return 0;
 }
 
 Unk8006AA80Node *func_80012720_13320(void) {
@@ -772,43 +724,6 @@ void *func_80012834_13434(void *arg0) {
 
 // US func_8001286C_1346C (src: GUESS, high)
 // EU func_8001289C_1349C
-void PrintActiveSounds(void) {
-	Unk8006AA80Node *node;
-
-	osSyncPrintf("Sounds playing");
-	node = D_8006AA80;
-	if (node != NULL) {
-		do {
-			if (node->unk6 >= 0) {
-				alSndpSetSound(D_8006AB10, node->unk6);
-				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->unk0, node->unk2C, node->unk6, alSndpGetState(D_8006AB10), (s32) node->unk20, node->unk28, (s32) node->unk0E);
-			}
-			node = node->unk34;
-		} while (node != NULL);
-		node = D_8006AA80;
-	}
-	osSyncPrintf("\nSounds pending\n");
-	if (node != NULL) {
-		do {
-			if (node->unk6 == -1) {
-				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->unk0, node->unk2C, node->unk6, alSndpGetState(D_8006AB10), (s32) node->unk20);
-			}
-			node = node->unk34;
-		} while (node != NULL);
-	}
-	node = D_8006AA80;
-	osSyncPrintf("\nSounds to be deleted\n");
-	if (node != NULL) {
-		do {
-			if (node->unk6 == -2) {
-				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->unk0, node->unk2C, node->unk6, alSndpGetState(D_8006AB10), (s32) node->unk20);
-			}
-			node = node->unk34;
-		} while (node != NULL);
-	}
-	osSyncPrintf("\n");
-}
-
 void func_800129FC_135FC(s8 arg0, s8 arg1) {
 	s32 devAddr;
 	s16 var_a2;
@@ -962,10 +877,6 @@ void func_80012EC4_13AC4(s8 arg0, s8 arg1)
 		alSeqpPlay((ALSeqPlayer *) D_8006AB18[arg1]);
 		D_80031CE4_328E4[arg1] = 1;
 	}
-}
-
-void func_80013178_13D78(s8 arg0) {
-	func_80015C94_16894(arg0, 0x2);
 }
 
 void func_800131A4_13DA4(s16 arg0) {
@@ -1461,10 +1372,6 @@ void func_80014180_14D80(s8 arg0)
 	}
 }
 
-s32 osBbUsbDevGetHandle(void) {
-	return -1;
-}
-
 void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2) {
 	s32 pad1;
 	s32 pad2;
@@ -1474,34 +1381,6 @@ void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2) {
 		func_80014A3C_1563C((s32) &sp24, 0xC4, 0, 0,
 			sp24 = D_80032A78_33678[0xC4] + ((f32) arg1 / 1100.0f));
 	}
-}
-
-s32 func_80014278_14E78(void)
-{
-	Unk8006AA80Node sp50;
-	s16 soundId;
-	u16 soundIdU;
-
-	if (D_8006AB88 == 0)
-	{
-		return -1;
-	}
-	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->unk1A].unk2;
-	if (soundId == -1)
-	{
-		return -1;
-	}
-	soundIdU = (sp50.unk0 = soundId);
-	sp50.unk2 = D_80032228_32E28[soundIdU];
-	sp50.unk24 = D_80032A78_33678[soundIdU];
-	sp50.unk6 = -1;
-	sp50.unk20 = D_80031F04_32B04[soundId];
-	sp50.unk0C = 0;
-	sp50.unk8 = 0;
-	sp50.unk0E = -1;
-	sp50.unk22 = 0x40;
-	sp50.unk0F = -1;
-	return func_800121B4_12DB4(sp50, &D_8006AA80, &D_8006AA84);
 }
 
 s32 func_800143C4_14FC4(s16 arg0)
@@ -1846,26 +1725,6 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 	}
 }
 
-void func_80015210_15E10(s16 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
-{
-	Unk8006AA80Node sp50;
-	if (D_8006AB88 != 0)
-	{
-		sp50.unk2 = D_80032228_32E28[arg0 & 0xFFFF];
-		sp50.unk24 = D_80032A78_33678[arg0 & 0xFFFF];
-		sp50.unk6 = -1;
-		sp50.unk0C = 0;
-		sp50.unk8 = 0;
-		sp50.unk20 = D_80031F04_32B04[arg0] * (arg4 / 200.0f);
-
-		sp50.unk0 = arg0 & 0xFFFF;
-		sp50.unk20 = sp50.unk20 < 0x2FFF ? sp50.unk20 + 0x2FFF : 0x7FFF;
-		sp50.unk0E = -1;
-		sp50.unk22 = 0x40;
-		func_800121B4_12DB4(sp50, &D_8006AA80, &D_8006AA84);
-	}
-}
-
 void func_80015380_15F80(u8 arg0) {
 }
 
@@ -1904,38 +1763,10 @@ void func_800153D8_15FD8(s16 arg0)
 
 // US func_80015500_16100 (src: GUESS, high)
 // EU func_80015530_16130
-void SetSoundVolume(s16 arg0, s16 arg1) {
-	s16 sp1E;
-
-	if ((D_8006AB88 != 0) && (arg0 >= 0) && (D_80031D4C_3294C == 0)) {
-		sp1E = (s16) ((f32) arg1 * D_80031D60_32960);
-		alSndpSetSound(D_8006AB10, arg0);
-		if (alSndpGetState(D_8006AB10) == 1) {
-			alSndpSetVol(D_8006AB10, sp1E);
-		}
-	}
-}
-
 // US func_800155B0_161B0 (src: GUESS, high)
 // EU func_800155E0_161E0
-void SetSoundPitch(s16 arg0, f32 arg1) {
-	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
-		alSndpSetSound(D_8006AB10, arg0);
-		alSndpSetPitch(D_8006AB10, arg1);
-	}
-}
-
 // US func_80015600_16200 (src: GUESS, high)
 // EU func_80015630_16230
-void SetSoundPan(s16 arg0, u8 arg1) {
-	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
-		alSndpSetSound(D_8006AB10, arg0);
-		if (alSndpGetState(D_8006AB10) == 1) {
-			alSndpSetPan(D_8006AB10, arg1);
-		}
-	}
-}
-
 void func_80015674_16274(s16 arg0) {
 	if ((D_8006AB88 != 0) && (arg0 != -1) && (arg0 < 0x74)) {
 		func_800153D8_15FD8(D_80033A74_34674[arg0]);
@@ -2016,12 +1847,6 @@ void func_800158C8_164C8(s16 arg0) {
 void func_8001593C_1653C(void *arg0) {
 }
 
-void func_80015944_16544(s8 arg0, s16 arg1) {
-	if ((D_8006AB88 != 0) && (func_80012E88_13A88(arg0) == 1)) {
-		alSeqpSetVol((ALSeqPlayer *)D_8006AB18[arg0], arg1);
-	}
-}
-
 void func_8001599C_1659C(void)
 {
 	Unk8006AA80Node *temp_v0;
@@ -2086,12 +1911,6 @@ void func_80015BCC_167CC(s32 arg0) {
 			return;
 		}
 		D_80031CD4_328D4 = 0xFA;
-	}
-}
-
-void func_80015C58_16858(u8 arg0) {
-	if (D_8006AB88 != 0) {
-		alSeqpSetChlVol((ALSeqPlayer *)D_8006AB18[0], arg0, 0);
 	}
 }
 
@@ -2487,14 +2306,6 @@ void func_80016C14_17814(s8 arg0, f32 arg1, f32 arg2, f32 arg3) {
 	D_80031D3C_3293C[arg0] = arg3 / 20.0f;
 	D_80031D44_32944[arg0] = (arg2 - arg3) / 20.0f;
 	D_80031D28_32928[arg0] = 1;
-}
-
-void func_80016C8C_1788C(f32 arg0, f32 arg1, f32 arg2) {
-	D_80031D50_32950 = arg0;
-	D_80031D54_32954 = arg0;
-	D_80031D58_32958 = arg2 / 20.0f;
-	D_80031D5C_3295C = (arg1 - arg2) / 20.0f;
-	D_80031D4C_3294C = 1;
 }
 
 void func_80016CD8_178D8(s8 arg0) {

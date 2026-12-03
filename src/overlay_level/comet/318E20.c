@@ -3471,63 +3471,6 @@ void func_802DC8F4_320A44(u8 arg0) {
 	if (temp_s0->unk26 != 0) { temp_s0->unk26--; }
 }
 
-void func_802DD554_3216A4(u8 arg0) {
-	s16 child;
-	u8 typeIndex;
-	s16 joint;
-	s16 lower;
-
-	joint = D_8014DD50[alienInstances[arg0].unkC].unkC;
-	typeIndex = alienInstances[arg0].typeIndex;
-	child = D_8014DD50[joint].unkD;
-
-	if (alienInstances[arg0].unk20 & 0x400000) {
-		RemoveAlien(arg0);
-		return;
-	}
-	if (alienInstances[arg0].unk20 & 0x1000) {
-		alienInstances[arg0].unk12 -= alienTypes[typeIndex].unk3E / 2;
-		if (alienInstances[arg0].unk12 < 0) {
-			alienInstances[arg0].unk12 = 0;
-		}
-		if (alienInstances[arg0].unk26 >= 0x6E) {
-			lower = (u16)D_8014DD50[child].unk8 - 100;
-			if (lower < -0x1194) {
-				D_8014DD50[child].unk8 = -0x1194;
-			} else {
-				D_8014DD50[child].unk8 = lower;
-			}
-			if ((u16)D_8014DD50[joint].unk8 + 100 > 0x1194) {
-				D_8014DD50[joint].unk8 = 0x1194;
-			} else {
-				D_8014DD50[joint].unk8 = (u16)D_8014DD50[joint].unk8 + 100;
-			}
-		}
-		if (alienInstances[arg0].unk26 < 0x6E) {
-			alienInstances[arg0].unk48 += 0x2EE0;
-			if (func_80086D70_95D20(arg0, 1, alienInstances[arg0].unk48)) {
-				alienInstances[arg0].unk1E = 0;
-			}
-		}
-		if (alienInstances[arg0].unk26 == 0) {
-			alienInstances[arg0].unk3C = 0;
-			alienInstances[arg0].unk20 &= ~ALIEN_FLAG_UNKD;
-			alienInstances[arg0].unkE += 0x8000;
-			alienInstances[arg0].unk26 = (func_800038E0_44E0() % 80) + 0x3C;
-			alienInstances[arg0].unk1E = 0x14;
-			alienInstances[arg0].unk48 = 0;
-		}
-		if (alienInstances[arg0].unk1E != 0) {
-			alienInstances[arg0].unk1E--;
-		}
-		if (alienInstances[arg0].unk26 != 0) {
-			alienInstances[arg0].unk26--;
-		}
-	} else {
-		func_8008735C_9630C(arg0);
-	}
-}
-
 void func_802DD748_321898(s32 arg0) { }
 
 void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
@@ -3888,8 +3831,6 @@ void func_802DE0F4_322244(u8 arg0) {
 		temp_s0->unk1E = temp - 1;
 	}
 }
-void func_802DE7BC_32290C(s32 arg0) { }
-
 void func_802DE7C4_322914(u8 arg0) {
 	CometJointChain chain;
 	SignedWord animationResult;
@@ -5147,10 +5088,6 @@ void func_802E33B0_327500(u8 arg0) {
 	alienInstances[arg0].unk6 = alienInstances[arg0].unk6 - D_8014DD50[temp_v0].unk6Unsigned - D_8014DD50[temp_v1].unk6Unsigned;
 }
 
-void func_802E3550_3276A0(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0x3B, 0x117, 0xA9);
-}
-
 void func_802E3584_3276D4(u8 arg0, s16 arg1, s16 arg2, Unk802E71B8 *arg3) {
 	s16 pad;
 	s16 sp34;
@@ -5197,10 +5134,6 @@ void func_802E3744_327894(u8 arg0) {
 	func_802E3584_3276D4(arg0, temp_v0, temp, &sp20);
 }
 
-void func_802E37D4_327924(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0x96, -0x25, 0xD4);
-}
-
 void func_802E3808_327958(u8 arg0) {
 	Unk802E71B8 sp20;
 	s32 temp_v0;
@@ -5215,10 +5148,6 @@ void func_802E3808_327958(u8 arg0) {
 	temp = D_8014DD50[temp].unkD;
 
 	func_802E3584_3276D4(arg0, temp_v0, temp, &sp20);
-}
-
-void func_802E38A4_3279F4(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0x91, -0x25, 0xBB);
 }
 
 void func_802E38D8_327A28(u8 arg0) {
@@ -5245,10 +5174,6 @@ void func_802E38D8_327A28(u8 arg0) {
 
 	temp_v0 = func_80011F90_12B90(D_D040F50);
 	func_80004214_4E14(D_802E7C54, temp_v0);
-}
-
-void func_802E3A18_327B68(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0x96, -0x25, 0xD4);
 }
 
 void func_802E3A4C_327B9C(u8 arg0) {
@@ -5317,10 +5242,6 @@ void func_802E3A4C_327B9C(u8 arg0) {
 
 	rnd = func_80011F90_12B90(&D_D040F10);
 	func_80004214_4E14(D_802E7C52, rnd);
-}
-
-void func_802E3E30_327F80(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0x91, -0x25, 0xBB);
 }
 
 void func_802E3E64_327FB4(u8 arg0) {

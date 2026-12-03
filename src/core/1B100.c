@@ -411,22 +411,6 @@ void QueueMessage(s16 arg0) {
 	}
 }
 
-s32 func_8001A7A0_1B3A0(s16 arg0) {
-	if (arg0 < 0x19) {
-		switch (D_800313D0_31FD0) {
-		case 0:
-		default:
-			return D_800344B0_350B0[arg0].name;
-		case 1:
-			return D_80034C40_35840[arg0].name;
-		case 2:
-			return D_80034D08_35908[arg0].name;
-		}
-	} else {
-		return D_800344B0_350B0[arg0].name;
-	}
-}
-
 // US func_8001A828_1B428 (src: GUESS, high)
 // EU func_8001A858_1B458
 void DrawMessages(void)

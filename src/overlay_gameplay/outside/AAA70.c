@@ -250,30 +250,7 @@ void ShowVehicleHudPanel(void) {
 	}
 }
 
-void func_8009C4D8_AB488(void) {
-	D_8014F1F8 = 0x10;
-}
-
-void func_8009C4E8_AB498(void) {
-	D_8014F1F8 = -0x10;
-}
-
 // AI - Draws a 16x16 I4 tile (D_1009C70 + arg1<<7) as a screen-relative rectangle at arg0 via gSPTextureRectangle.
-void func_8009C4F8_AB4A8(u8 arg0, u8 arg1) {
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_1009C70 + (arg1 << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(D_8005BB2C++,
-		(s32)arg0 * 4,
-		(D_80068088 - 0x24) << 2,
-		(arg0 + 0xB) << 2,
-		(D_80068088 - 0x19) << 2,
-		G_TX_RENDERTILE,
-		0,
-		0,
-		0x0600,
-		0x0600);
-	gDPPipeSync(D_8005BB2C++);
-}
-
 // Additional params
 // sp10 Pointer to icon
 // sp14 Type, 2=Vertical, 3=Horizontal ...
@@ -994,58 +971,3 @@ void func_8009EC90_ADC40(s16 arg0, f32 *arg1, f32 *arg2) {
 }
 
 // AI - Draws a 10-vertex arc sized by vehicleTypes[D_80052B34->unk1A].arcOfFire via func_8009EC90_ADC40 and four gSP1Quadrangle.
-void func_8009EE30_ADDE0(void)
-{
-	s32 var_s0;
-	s32 var_s2;
-	f32 sp7C;
-	f32 sp78;
-	s32 var_s1;
-	s32 var_v1;
-	s16 var_s4;
-
-	var_s4 = vehicleTypes[D_80052B34->unk1A].arcOfFire;
-	if (var_s4 == 0) {
-		return;
-	}
-
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, SHADE, 0, TEXEL0, 0, 0, 0, 0, SHADE, SHADE, 0, TEXEL0, 0);
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34), 10, 0);
-
-	D_8005BB34->v.ob[0] = 0;
-	D_8005BB34->v.ob[1] = 0;
-	D_8005BB34->v.ob[2] = 0;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x400;
-	D_8005BB34->v.tc[1] = 0x400;
-	D_8005BB34->v.cn[0] = 0xFF;
-	D_8005BB34->v.cn[1] = 0xA0;
-	D_8005BB34->v.cn[2] = 0xA0;
-	D_8005BB34->v.cn[3] = 0x80;
-	D_8005BB34++;
-
-	for (var_s1 = 0, var_s2 = 0; var_s1 != 9; var_s1++, var_s2 += var_s4) {
-		var_s0 = var_s2 / 4;
-
-		func_8009EC90_ADC40((s16)(var_s0 - var_s4), &sp7C, &sp78);
-		var_s0 = (s32)(sp7C * 32.0f);
-		var_v1 = (s32)(sp78 * 32.0f);
-
-		D_8005BB34->v.ob[0] = (s16)((f64)var_s0 * 0.75);
-		D_8005BB34->v.ob[1] = (s16)((f64)var_v1 * 0.75);
-		D_8005BB34->v.ob[2] = 0;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = (s16)((var_s0 + 0x20) << 5);
-		D_8005BB34->v.tc[1] = (s16)((0x20 - var_v1) << 5);
-		D_8005BB34->v.cn[0] = 0xFF;
-		D_8005BB34->v.cn[1] = 0xFF;
-		D_8005BB34->v.cn[2] = 0xFF;
-		D_8005BB34->v.cn[3] = 0x80;
-		D_8005BB34++;
-	}
-
-	gSP1Quadrangle(D_8005BB2C++, 0, 1, 2, 3, 0);
-	gSP1Quadrangle(D_8005BB2C++, 0, 3, 4, 5, 0);
-	gSP1Quadrangle(D_8005BB2C++, 0, 5, 6, 7, 0);
-	gSP1Quadrangle(D_8005BB2C++, 0, 7, 8, 9, 0);
-}

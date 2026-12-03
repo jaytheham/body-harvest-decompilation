@@ -2766,10 +2766,6 @@ void func_802DBA00_194510(u8 arg0) {
 }
 
 // AI - Alien type 1 setup
-void func_802DBB88_194698(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0xBB, 0x22, 0x147);
-}
-
 // AI - Alien type 2 behavior with formation logic
 void func_802DBBBC_1946CC(u8 arg0) {
 	s32 pad0;
@@ -2810,10 +2806,6 @@ void func_802DBBBC_1946CC(u8 arg0) {
 }
 
 // AI - Alien type 2 setup
-void func_802DBDA8_1948B8(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0x88, 0x32, 0xD4);
-}
-
 // AI - Alien type 3 behavior
 void func_802DBDDC_1948EC(u8 arg0) {
 	u8 otherIndex;
@@ -2838,10 +2830,6 @@ void func_802DBDDC_1948EC(u8 arg0) {
 }
 
 // AI - Alien type 3 setup
-void func_802DBF64_194A74(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0xBB, 0x24, 0x145);
-}
-
 // AI - Alien type 4 behavior
 void func_802DBF98_194AA8(u8 arg0)
 {
@@ -2887,29 +2875,7 @@ void func_802DBF98_194AA8(u8 arg0)
 }
 
 // AI - Alien type 4 setup
-void func_802DC184_194C94(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0x99, 0x32, 0xD4);
-}
-
 // AI - Alien death explosion effect
-void func_802DC1B8_194CC8(u8 arg0, s32 arg1) {
-	s32 nodeId;
-	s32 sp40;
-	s32 sp3C;
-	s32 sp38;
-
-	if (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
-		nodeId = D_8014DD50[alienInstances[arg0].unkC].unkC;
-		func_80128428_1373D8(&alienInstances[arg0],
-			D_8014DD50[nodeId].unk0 / 2,
-			D_8014DD50[nodeId].unk2 / 2,
-			D_8014DD50[nodeId].unk4 / 2,
-			&sp40, &sp3C, &sp38);
-		func_800DF038_EDFE8((s16)sp40, (s16)sp3C, (s16)sp38,
-			alienTypes[alienInstances[arg0].typeIndex].unkC, arg1, 0);
-	}
-}
-
 // AI - Alien death sequence with particles
 void func_802DC2E4_194DF4(u8 arg0)
 {

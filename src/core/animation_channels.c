@@ -271,10 +271,6 @@ void func_8000CF4C_DB4C(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2,
 	}
 }
 
-void func_8000D26C_DE6C(Unk8007F878_404 *arg0, void *arg1) {
-	arg0->unkE50 = 0;
-}
-
 void func_8000D278_DE78(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2, s32 arg3)
 {
 	int new_var;
@@ -459,53 +455,5 @@ void func_8000D8DC_E4DC(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChanne
 			var_s0++;
 			var_s0 &= 0xFF;
 		} while (arg3 != var_s0);
-	}
-}
-
-void func_8000DAFC_E6FC(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChannelState *arg2, s32 arg3, s32 arg4, f32 arg5)
-{
-	s32 var_s1;
-	s32 var_s4;
-	AnimChannelState *temp_s0;
-	var_s4 = 0;
-	if (arg3 != 0)
-	{
-		do
-		{
-			var_s1 = arg4;
-			if (arg4 != 0)
-			{
-				temp_s0 = arg2 + var_s4;
-				if (arg0->unkE50 != 0)
-				{
-					loop_4:
-					if (((f32) var_s1) < temp_s0->unk20)
-					{
-						temp_s0->unk20 = temp_s0->unk20 - ((f32) var_s1);
-						var_s1 = 0;
-					}
-					else
-					{
-						var_s1 = (s32) (((f32) var_s1) - temp_s0->unk20), temp_s0->unk18 = temp_s0->unk18 + 1;
-						if (temp_s0->unk14 == temp_s0->unk18)
-						{
-							arg1->unkE50 = 0;
-							arg0->unkE50 = 0;
-						}
-						else
-						{
-							func_8000D588_E188(arg0, arg1, temp_s0, var_s4, arg5);
-						}
-					}
-
-					if ((var_s1 != 0) && (arg0->unkE50 != 0))
-					{
-						goto loop_4;
-					}
-				}
-			}
-			var_s4 = (var_s4 + 1) & 0xFF;
-		}
-		while (arg3 != var_s4);
 	}
 }

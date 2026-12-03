@@ -37,62 +37,6 @@ static s16 read16(ALSeq *s);
 static s32 read32(ALSeq *s);
 
 
-void alSeqNew(ALSeq *seq, u8 *ptr, s32 len)
-{
-    /*
-     * load the seqence pointed to by ptr
-     */
-    seq->base           = ptr;
-    seq->len            = len;
-    seq->lastStatus     = 0;
-    seq->lastTicks      = 0;
-    seq->curPtr         = ptr;
-    
-    if (read32(seq) != IFF_FILE_HDR) {
-#ifdef _DEBUG
-        __osError(ERR_ALSEQNOTMIDI, 1, ptr);
-#endif        
-        return;
-    }
-
-    read32(seq);        /* skip the length field */
-
-    if (read16(seq) != 0) {
-#ifdef _DEBUG        
-        __osError(ERR_ALSEQNOTMIDI0, 1, ptr);
-#endif        
-        return;
-    }
-
-    if (read16(seq) != 1) {
-#ifdef _DEBUG        
-        __osError(ERR_ALSEQNUMTRACKS, 1, ptr);
-#endif        
-        return;
-    }
-
-    seq->division = read16(seq);
-    if (seq->division & 0x8000) {
-#ifdef _DEBUG        
-        __osError(ERR_ALSEQTIME, 1, ptr);
-#endif        
-        return;
-    }
-    
-    seq->qnpt = 1.0/(f32)seq->division;
-
-    if (read32(seq) != IFF_TRACK_HDR) {
-#ifdef _DEBUG        
-        __osError(ERR_ALSEQTRACKHDR, 1, ptr);
-#endif        
-        return;
-    }
-
-    read32(seq);                /* skip the length field */
-
-    seq->trackStart = seq->curPtr;
-}
-
 
 void alSeqNextEvent(ALSeq *seq, ALEvent *event)
 {
@@ -208,70 +152,6 @@ char __alSeqNextDelta (ALSeq *seq, s32 *pDeltaTicks)
 }  
 
 
-f32 alSeqTicksToSec(ALSeq *seq, s32 ticks, u32 tempo)
-{
-    return ((f32) (((f32)(ticks) * (f32)(tempo)) /
-                     ((f32)(seq->division) * 1000000.0)));
-}
-
-u32 alSeqSecToTicks(ALSeq *seq, f32 sec, u32 tempo)
-{
-    return (u32)(((sec * 1000000.0) * seq->division) / tempo);
-}
-
-void alSeqNewMarker(ALSeq *seq, ALSeqMarker *m, u32 ticks)
-{
-    ALEvent     evt;
-    u8          *savePtr, *lastPtr;
-    s32         saveTicks, lastTicks;
-    s16         saveStatus, lastStatus;
-    
-    /* does not check that ticks is within bounds */
-    
-    if (ticks == 0) { /* common case */
-        m->curPtr     = seq->trackStart;
-        m->lastStatus = 0;
-        m->lastTicks  = 0;
-	m->curTicks = 0;
-        return;
-    } else {
-        savePtr     = seq->curPtr;
-        saveStatus  = seq->lastStatus;
-        saveTicks   = seq->lastTicks;
-
-        seq->curPtr     = seq->trackStart;
-        seq->lastStatus = 0;
-        seq->lastTicks  = 0;
-
-        do {
-            lastPtr    = seq->curPtr;
-            lastStatus = seq->lastStatus;
-            lastTicks  = seq->lastTicks;
-        
-            alSeqNextEvent(seq, &evt);
-            
-            if (evt.type == AL_SEQ_END_EVT)
-	    {
-		lastPtr    = seq->curPtr;
-		lastStatus = seq->lastStatus;
-		lastTicks  = seq->lastTicks;
-                break;
-	    }
-            
-        } while (seq->lastTicks < ticks);
-
-        m->curPtr     = lastPtr;
-        m->lastStatus = lastStatus;
-        m->lastTicks  = lastTicks;
-	m->curTicks = seq->lastTicks;	/* Used by test loop condition. */
-    
-        seq->curPtr     = savePtr;
-        seq->lastStatus = saveStatus;
-        seq->lastTicks  = saveTicks;
-
-    }    
-}
-
 s32 alSeqGetTicks(ALSeq *seq)
 {
     return seq->lastTicks;
@@ -282,13 +162,6 @@ void alSeqSetLoc(ALSeq *seq, ALSeqMarker *m)
     seq->curPtr     = m->curPtr;
     seq->lastStatus = m->lastStatus;
     seq->lastTicks  = m->lastTicks;
-}
-
-void alSeqGetLoc(ALSeq *seq, ALSeqMarker *m)
-{
-    m->curPtr = seq->curPtr;
-    m->lastStatus = seq->lastStatus;
-    m->lastTicks = seq->lastTicks;
 }
 
 /* non-aligned byte reading routines */

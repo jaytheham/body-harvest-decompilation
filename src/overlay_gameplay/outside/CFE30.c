@@ -4006,15 +4006,6 @@ s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 ar
 	return unitId;
 }
 
-void func_800CCAD4_DBA84(s16 arg0, s16 arg1, s16 arg2) {
-	s32 temp_v0;
-
-	temp_v0 = func_800CC7B0_DB760(0xF, 0x14, (func_800038E0_44E0() % 5 + 5) & 0xFF, arg0, (s32)arg1, (s32)arg2);
-	if (temp_v0 != -3) {
-		D_80154318[temp_v0].unk12 |= 0x80;
-	}
-}
-
 void func_800CCB60_DBB10(void) {
 	s16 unitId;
 	s16 nextUnitId;
@@ -5487,17 +5478,6 @@ void func_800D19DC_E098C(u8 arg0, u8 arg1) {
 // Kill lightning effect?
 // US func_800D1A1C_E09CC (src: GUESS, high)
 // EU func_800D1A4C_E152C
-void KillLightningEffect(u8 arg0) {
-	if (arg0 != 0xFB) {
-		if (D_80154088[arg0].unk0 == 8) {
-			FreeAllEffectUnits(arg0, 0);
-			FreeEffect(arg0);
-			return;
-		}
-	}
-	osSyncPrintf("EFFECTS WARNING : You have tried to kill a lightning effect which doesn't exist.\n");
-}
-
 // effect type 7
 void func_800D1A94_E0A44(u8 arg0) {
 	s32 lastIndex;
@@ -9266,28 +9246,6 @@ void func_800DDF18_ECEC8(u8 arg0) {
 	}
 }
 
-void func_800DDF78_ECF28(s16 arg0)
-{
-	u8 *entry;
-	osSyncPrintf("CheckNum: %d\n", arg0);
-	entry = &D_80157608;
-	D_80157560 = entry;
-	;
-	osSyncPrintf("further info: %d,%d,%d,%d,%d,%d,%d,%d\n", D_80157560[0xC], D_80157560[0xD], D_80157560[0xE], D_80157560[0xF], D_80157560[0x10], D_80157560[0x11], D_80157560[0x12], D_80157560[0x13]);
-	;
-	osSyncPrintf("further info: %d,%d,%d,%d,%d,%d,%d,%d\n", D_80157560[0x14], D_80157560[0x15], D_80157560[0x16], D_80157560[0x17], D_80157560[0x18], D_80157560[0x19], D_80157560[0x1A], D_80157560[0x1B]);
-	entry = D_80157560;
-	osSyncPrintf("further info: %d,%d,%d,%d,%d,%d,%d,%d\n", entry[0x1C], entry[0x1D], entry[0x1E], entry[0x1F], entry[0x20], entry[0x21], entry[0x22], entry[0x23]);
-	entry = D_80157560;
-	osSyncPrintf("trans[X] = %d,%d,%d,%d : %f\n", entry[0], entry[1], entry[2], entry[3], (f64)(*((f32 *)(&D_80157608))));
-	entry = D_80157560;
-	osSyncPrintf("trans[Y] = %d,%d,%d,%d : %f\n", entry[4], entry[5], entry[6], entry[7], (f64)D_8015760C);
-	entry = D_80157560;
-	osSyncPrintf("trans[Z] = %d,%d,%d,%d : ", entry[8], entry[9], entry[0xA], entry[0xB]);
-	osSyncPrintf(" %f\n", (f64)D_80157610);
-	osSyncPrintf("---------------------------\n");
-}
-
 void func_800DE150_ED100(void) {
 	s32 i;
 	s16 activeCount;
@@ -9788,17 +9746,6 @@ void func_800E0134_EF0E4(void) {
 // Debug - Print Special Effects Info
 // US func_800E03FC_EF3AC (src: GUESS, high)
 // EU func_800E042C_EFF0C
-void DumpSpecialEffectsInfo(void) {
-	u8 i;
-
-	osSyncPrintf("\n\nDUMP SPECIAL EFFECTS INFO\n\n");
-	for (i = 0; i < 0x1E; i++) {
-		if (D_80154088[i].unk0 != 0xFA) {
-			osSyncPrintf("Effect %d :  Type %d  numUints %d\n", i, D_80154088[i].unk0, D_80154088[i].unk4);
-		}
-	}
-}
-
 void func_800E049C_EF44C(s16 arg0, s16 arg1, s16 arg2) {
 	s32 pad;
 	u16 sp42;
@@ -9899,10 +9846,6 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 			*(s16 *)&D_80154318[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
 		}
 	}
-}
-
-void func_800E0C8C_EFC3C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5) {
-	CreateSpurtEffect(arg0, arg1, arg2, arg3, arg4, arg5, 0x37, 7, (func_800038E0_44E0() % 9) + 0xA, 0x64, 0xDC, 0xBE, 0x2D, 0xFF);
 }
 
 void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
@@ -10199,12 +10142,6 @@ void func_800E2668_F1618(void) {
 	D_80154308 = 0x34;
 }
 
-void func_800E26FC_F16AC(s8 arg0, s8 arg1, s8 arg2) {
-	D_80154082.r = arg0;
-	D_80154082.g = arg1;
-	D_80154082.b = arg2;
-}
-
 void func_800E2720_F16D0(s32 arg0) {
 	D_80154308 = arg0 / 6;
 	if (D_80154308 >= 0xC9) {
@@ -10431,44 +10368,6 @@ void DrawScreenFlash(void) {
 	gDPPipeSync(D_8005BB2C++);
 	gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084, D_80068088);
 	D_8013E344_14D2F4 = 0;
-}
-
-void func_800E3738_F26E8(u16 arg0, u8 arg1) {
-	s32 timer;
-	u16 phase;
-	s32 phaseMod;
-
-	timer = D_80052A8C;
-	phase = (timer * 24) + timer + arg0;
-	phaseMod = phase % 300;
-	if (phaseMod < 100) {
-		u8 red;
-		u8 green;
-
-		green = 0xFA - phase;
-		red = phase + 0x96;
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, (green << 24) | (red << 16) | 0x9600 | (arg1 & 0xFF));
-		gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, (red << 24) | 0x960000 | (green << 8) | (arg1 & 0xFF));
-		return;
-	}
-	if (phaseMod < 200) {
-		u8 red;
-		u8 green;
-
-		red = 0x15E - phase;
-		green = phase + 0x32;
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, 0x96000000 | (red << 16) | (green << 8) | (arg1 & 0xFF));
-		gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, (red << 24) | (green << 16) | 0x9600 | (arg1 & 0xFF));
-		return;
-	} else {
-		u8 red;
-		u8 green;
-
-		red = phase - 0x32;
-		green = 0x1C2 - phase;
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, (red << 24) | 0x960000 | (green << 8) | (arg1 & 0xFF));
-		gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, 0x96000000 | (green << 16) | (red << 8) | (arg1 & 0xFF));
-	}
 }
 
 void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s32 arg6, s16 arg7, u8 arg8) {
@@ -10859,9 +10758,6 @@ void func_800E5450_F4400(AlienInstance *arg0, s32 arg1) {
 	entry->type = 2;
 }
 
-void func_800E5520_F44D0(s32 arg0, s32 arg1) {
-}
-
 void func_800E552C_F44DC(void) {
 	D_80152C96 = 0;
 }
@@ -11053,18 +10949,6 @@ void func_800E5E3C_F4DEC(u8 arg0, u8 arg1) {
 				D_80152CA0[j + 1].unk1 = 0;
 				osSyncPrintf("shield remove\n"), count = D_80152C96;
 			}
-		}
-	}
-}
-
-void func_800E6028_F4FD8(u8 arg0, u8 arg1) {
-	s16 i;
-
-	osSyncPrintf("removing shield : %d\n", (s32) arg1);
-	for (i = 0; i < D_80152C96; i++) {
-		if ((arg0 == D_80152CA0[i].unk1) && (arg1 == D_80152CA0[i].unk0)) {
-			D_80152CA0[i].unk2 = 0x64;
-			break;
 		}
 	}
 }
@@ -11476,43 +11360,6 @@ void func_800E72A0_F6250(void)
 	func_800E520C_F41BC();
 }
 
-void func_800E7338_F62E8(void)
-{
-	s16 new_var;
-	u16 sp2C;
-	s32 sp28;
-	u16 sp26;
-	if (((s32)D_80157532) > 0)
-	{
-		if (D_8015753C == 1)
-		{
-			D_80157536 = D_80052B34->unk0;
-			D_80157538 = D_80052B34->unk4;
-		}
-		if (!(--D_80157534))
-		{
-			sp28 = (sp26 = func_800038E0_44E0(), func_800B84D0_C7480(D_80157536, D_80157538));
-			sp2C = func_800038E0_44E0();
-			func_800DF038_EDFE8((s16)((((sp26 % (D_8015753A * 2)) & 0xFFFFFFFF) + D_80157536) - D_8015753A), new_var = (s16)((sp28 >> 8) + 0x28), (s16)(((sp2C % (D_8015753A * 2)) + D_80157538) - D_8015753A), (u16)((func_800038E0_44E0() % 50) + 0x32), 0, 0);
-			D_80157534 = *((u8 *)(&D_80157533));
-			D_80157532--;
-		}
-	}
-}
-
-void func_800E74DC_F648C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
-	D_80157532 = arg3;
-	if (arg4 < arg3) {
-		arg3 = arg4;
-	}
-	D_80157533 = arg4 / arg3;
-	D_80157534 = D_80157533;
-	D_80157536 = arg0;
-	D_80157538 = arg1;
-	D_8015753A = arg2;
-	D_8015753C = arg5;
-}
-
 void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2) {
 	if (currentLevel == LEVEL_GREECE || currentLevel == LEVEL_AMERICA) {
 		func_800DEADC_EDA8C(arg0, (s16)(func_800B84D0_C7480(arg0, arg1) >> 8), arg1, arg2);
@@ -11545,21 +11392,4 @@ void func_800E77B4_F6764(void) {
 	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
 	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK | G_FOG | G_LIGHTING);
 	gDPPipeSync(D_8005BB2C++);
-}
-
-void func_800E7894_F6844(s16 arg0, s16 arg1, s16 arg2) {
-	func_800E7660_F6610();
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(((func_800038E0_44E0() % 8) << 9) + (s32)&D_100C700), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
-	D_80153BCD = 0x20;
-	D_80153BCE = 0x20;
-	D_80153BB8.x = (f32)arg0;
-	D_80153BB8.y = (f32)arg1;
-	D_80153BB8.z = (f32)arg2;
-	D_80153BC4 = &D_80153B80;
-	D_80153BC8 = 100.0f;
-	D_80153BCC = 0xFF;
-	func_800DB350_EA300();
-	func_800E77B4_F6764();
 }

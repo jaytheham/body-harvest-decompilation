@@ -2763,18 +2763,6 @@ void func_802DA878_259FB8(u8 arg0) {
 }
 
 // probably handled Burrower transition, but seems unreferenced? case 1 above handles type 9 to 8 transition
-void func_802DAA98_25A1D8(u8 arg0) {
-	AlienInstance *alien = &alienInstances[arg0];
-
-	alien->unk12 = 0;
-	alien->unk26 = 1;
-	alien->unk48 = -500;
-	alien->unk2C = 60;
-	if (alien->typeIndex == 9) {
-		alien->typeIndex = 8;
-	}
-}
-
 void func_802DAAF0_25A230(u8 arg0) {
 	s16 sp9E;
 	s16 sp9C;
@@ -2955,22 +2943,6 @@ void func_802DAEDC_25A61C(u8 arg0) {
 		if (alienInstances[arg0].unk1E != 0) {
 			alienInstances[arg0].unk1E--;
 		}
-	}
-}
-
-void func_802DB644_25AD84(u8 arg0)
-{
-	if (alienInstances[arg0].unk20 & ALIEN_FLAG_UNKD)
-	{
-		if (alienInstances[arg0].unk2C != 0)
-		{
-			alienInstances[arg0].unk2C--;
-		}
-	}
-	else
-	{
-		alienInstances[arg0].unk20 |= ALIEN_FLAG_INVINCIBLE;
-		func_800800DC_8F08C(arg0);
 	}
 }
 
@@ -3721,19 +3693,11 @@ void func_802DD9C8_25D108(u8 arg0) {
 	func_802DD104_25C844(arg0, -0x25, 9, 0x4C, 1);
 }
 
-void func_802DDA64_25D1A4(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0x7C, 0x12, 0x15);
-}
-
 void func_802DDA98_25D1D8(u8 arg0) {
 	f32 scale = D_802DF3A4_25EAE4;
 
 	func_800A93A4_B8354(arg0, (s16)(s32)(124.0f * scale), (s16)(s32)(18.0f * scale), (s16)(s32)(21.0f * scale));
 	func_802DD104_25C844(arg0, 0x22, 7, 0x4D, -1);
-}
-
-void func_802DDB34_25D274(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0x7C, 0x12, 0x15);
 }
 
 void func_802DDB68_25D2A8(u8 arg0) {
@@ -3831,11 +3795,6 @@ void func_802DDC88_25D3C8(u8 arg0) {
 	if (alienInstances[arg0].unk3A != 0) {
 		alienInstances[arg0].unk3A--;
 	}
-}
-
-void func_802DDF04_25D644(u8 arg0) {
-	func_800A93A4_B8354(arg0, -6, -115, 19);
-	alienInstances[arg0].unk2C = 0x100;
 }
 
 void func_802DDF50_25D690(u8 arg0) {

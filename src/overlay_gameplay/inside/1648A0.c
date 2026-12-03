@@ -1070,30 +1070,6 @@ void DrawPlayerAndShadow(void) {
 }
 
 // AI - Normalize analog stick input to speed scalar (0.0-1.0)
-f32 func_8007C96C_164A2C(OSContPad *arg0) {
-	f32 temp_f0;
-	f32 var_f12;
-	f32 var_f2;
-	f64 temp_f0_2;
-	s16 temp_v0;
-	s16 temp_v1;
-
-	temp_v0 = (s16) (s32) ((f64) arg0->stick_x / 5.0);
-	temp_v1 = (s16) (s32) -((f64) arg0->stick_y / 5.0);
-	temp_f0 = sqrtf((f32) ((temp_v0 * temp_v0) + (temp_v1 * temp_v1)));
-	var_f12 = (temp_f0 <= 0.0f) ? 0.0f : ((temp_f0 >= 8.0f) ? 8.0f : temp_f0);
-	temp_f0_2 = (f64) var_f12 / 13.0;
-	if (temp_f0_2 >= 0.0) {
-		var_f2 = (f32) temp_f0_2;
-	} else {
-		var_f2 = (f32) -temp_f0_2;
-	}
-	if ((f64) var_f2 > 1.0) {
-		var_f2 = 1.0f;
-	}
-	return var_f2;
-}
-
 /* Keep the conversion in the trig expressions so IDO can reuse its spill slot. */
 #define PLAYER_ANGLE_TO_RADIANS(angle) ((f32)((f64)(f32)(angle) * 3.141592654 / 32768.0))
 

@@ -530,14 +530,6 @@ void osViExtendVStart(s32 arg0) {
 	__additional_scanline = arg0;
 }
 
-void func_8000140C_200C(OSThread *arg0) {
-	__osActiveQueue2 = arg0;
-}
-
-OSThread *__osGetActiveQueue(void) {
-	return __osActiveQueue2;
-}
-
 void func_80001424_2024(void) {
 	OSContStatus contStatus[4];
 	u8 bitpattern;
@@ -1106,15 +1098,6 @@ s32 func_80002B20_3720(s32 arg0) {
 	return total;
 }
 
-s32 func_80002C58_3858(s32 arg0)
-{
-  u8 *ptr = ((u8 *) (&D_800431C0)) + (arg0 * 0x7A);
-  s32 v1 = ptr[0x9C];
-  v1 += ptr[0x9D] << 8;
-  ptr = ptr;  
-  return (ptr[0x9F] << 24) + (v1 += ptr[0x9E] << 16);
-}
-
 void func_80002CA4_38A4(void) {
 	func_800016D8_22D8();
 	guess_prepareToSaveGame(currentSaveFileIndex);
@@ -1169,8 +1152,6 @@ void guess_restoreSavedData(void) {
 		guess_deleteSavedData();
 	}
 }
-
-void func_80002EB0_3AB0(void) { osContStartReadData(&D_80043388); }
 
 void func_80002ED4_3AD4(void) { osContGetReadData(&D_800475B8); }
 
@@ -1482,36 +1463,6 @@ f32 func_80003910_4510(f32 arg0, s32 arg1)
 	return result;
 }
 
-f32 func_8000393C_453C(f32 arg0, s32 arg1)
-{
-	f32 var_f20;
-	s32 var_s2;
-	s32 var_s1;
-	s32 var_s0;
-	s32 var_v0;
-	var_s2 = arg1;
-	var_s0 = 0x8000;
-	var_f20 = func_80003910_4510(arg0, arg1 >> 16);
-	var_s1 = 0x10;
-	if (var_s1 != 0)
-	{
-		while (var_s1--)
-		{
-			arg0 = sqrtf(arg0);
-			if (1)
-			{
-				if (var_s2 & var_s0)
-				{
-					var_f20 *= arg0;
-				}
-				var_v0 = var_s1;
-				var_s0 >>= 1;
-			}
-		}
-	}
-	return var_f20;
-}
-
 void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2, Mtx *arg3) {
 	s32 cosX;
 	s32 sinX;
@@ -1609,104 +1560,6 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 		((s32 *)arg0)[7] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
 		src = &src[8];
 	} while (src != (s32 *)&D_80047708);
-}
-
-void func_80003DE8_49E8(TransformRow *arg0, s16 *arg1, s16 *arg2, Mtx *arg3) {
-	s32 sp3C;
-	s32 sp38[1];
-	s32 sp34;
-	s32 sp30;
-	s32 sp2C;
-	s32 temp1, temp2;
-	u32 mask;
-	s32 *src;
-	s32 temp3;
-
-	D_800476C8[0].unkC = 0;
-	D_800476C8[0].unk1C = 0;
-	D_800476C8[1].unkC = 0;
-	D_800476C8[1].unk1C = 0x10000;
-
-	if (arg0 != NULL) {
-		D_800476C8[1].unk10 = arg0->position.unk0 << 16;
-		D_800476C8[1].unk14 = arg0->position.unk2 << 16;
-		D_800476C8[1].unk18 = arg0->position.unk4 << 16;
-	} else {
-		D_800476C8[1].unk10 = 0;
-		D_800476C8[1].unk14 = 0;
-		D_800476C8[1].unk18 = 0;
-	}
-
-	if (arg1 != NULL) {
-		sp3C = coss(arg1[0]);
-		sp38[0] = sins(arg1[0]);
-		sp34 = coss(arg1[2]);
-		sp30 = sins(arg1[2]);
-		sp2C = coss(arg1[1]);
-		temp1 = sins(arg1[1]);
-		D_800476C8[0].unk0 = ((sp3C * sp2C) >> 15) * 2;
-		D_800476C8[0].unk4 = ((sp3C * temp1) >> 15) * 2;
-		D_800476C8[0].unk8 = (-sp38[0]) * 2;
-		temp2 = (sp38[0] * sp30) >> 15;
-
-		D_800476C8[0].unk10 = (((-sp34 * temp1) >> 15) + ((temp2 * sp2C) >> 15)) * 2;
-
-		D_800476C8[0].unk14 = (((sp34 * sp2C) >> 15) + ((temp2 * temp1) >> 15)) * 2;
-		D_800476C8[0].unk18 = ((sp30 * sp3C) >> 15) * 2;
-		temp3 = (sp38[0] * sp34) >> 15;
-		D_800476C8[1].unk0 = (((sp30 * temp1) >> 15) + ((temp3 * sp2C) >> 15)) * 2;
-
-		D_800476C8[1].unk4 = (((-sp30 * sp2C) >> 15) + ((temp3 * temp1) >> 15)) * 2;
-
-		D_800476C8[1].unk8 = ((sp3C * sp34) >> 15) * 2;
-		if (((u32)arg2 + sp38[0] + (sp38[0] >> 1)) * 0) {}
-	} else {
-		D_800476C8[0].unk0 = 0x10000;
-
-		D_800476C8[0].unk10 = 0;
-		D_800476C8[1].unk0 = 0;
-		D_800476C8[0].unk4 = 0;
-		D_800476C8[0].unk14 = 0x10000;
-
-		D_800476C8[1].unk4 = 0;
-		D_800476C8[0].unk8 = 0;
-		D_800476C8[0].unk18 = 0;
-		D_800476C8[1].unk8 = 0x10000;
-	}
-
-	if (arg2 != NULL) {
-		D_800476C8[0].unk0 *= arg2[0];
-		D_800476C8[0].unk4 *= arg2[0];
-		D_800476C8[0].unk8 *= arg2[0];
-		D_800476C8[0].unk0 >>= 8;
-		D_800476C8[0].unk4 >>= 8;
-		D_800476C8[0].unk8 >>= 8;
-		D_800476C8[0].unk10 *= arg2[1];
-		D_800476C8[0].unk14 *= arg2[1];
-		D_800476C8[0].unk18 *= arg2[1];
-		D_800476C8[0].unk10 >>= 8;
-		D_800476C8[0].unk14 >>= 8;
-		D_800476C8[0].unk18 >>= 8;
-		D_800476C8[1].unk0 *= arg2[2];
-		D_800476C8[1].unk4 *= arg2[2];
-		D_800476C8[1].unk8 *= arg2[2];
-		D_800476C8[1].unk0 >>= 8;
-		D_800476C8[1].unk4 >>= 8;
-		D_800476C8[1].unk8 >>= 8;
-	}
-
-	/* Keep this setup together to preserve the address scheduling. */
-	mask = 0xFFFF0000; arg0 = (TransformRow *)arg3; src = D_800476C8_words; do { arg0[0].words[0] = (src[0] & mask) + ((src[1] & mask) >> 0x10);
-		arg0++;
-		arg0[1].words[0] = (src[0] << 8 << 8) + (src[1] & 0xFFFFU);
-		arg0[-1].words[1] = (src[2] & mask) + ((src[3] & mask) >> 0x10);
-		arg0[1].words[1] = (src[2] << 8 << 8) + (src[3] & 0xFFFFU);
-		arg0[-1].words[2] = (src[4] & mask) + ((src[5] & mask) >> 0x10);
-		arg0[1].words[2] = (src[4] << 8 << 8) + (src[5] & 0xFFFFU);
-		arg0[-1].words[3] = (src[6] & mask) + ((src[7] & mask) >> 0x10);
-		arg0[1].words[3] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
-		src = &src[8];
-	} while (src != &D_80047708.unk0);
 }
 
 void func_80004214_4E14(s16 arg0, s32 arg1) {

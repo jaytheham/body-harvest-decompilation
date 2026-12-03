@@ -436,18 +436,6 @@ _frexpf(f64 value, s32 *eptr)
     return (value > 0.0 ? absvalue : -absvalue);
 }
 
-f64
-_ldexpf(f64 in, s32 ex)
-{
-    s32 exp;
-    
-    if ( ex ) {
-	exp = 1 << ex;
-	in *= (f64)exp;
-    }
-
-    return ( in );
-}
 
 /*
     _getRate()  --  This function determines how to go from the
@@ -526,11 +514,11 @@ s16 _getRate(f64 vol, f64 tgt, s32 count, u16* ratel)
 	f64 logtab[] = { -0.912537, -0.752072, -0.607683, -0.476438,
                          -0.356144, -0.245112, -0.142019, -0.045804  };
 
-	i_invn = (s32) _ldexpf( invn, NFRACBITS );
+	i_invn = (s32) (invn * (1 << NFRACBITS));
 	mant = _frexpf( tgt/vol, &ex );
-	indx = (s32) (_ldexpf( mant, NBITS+1 ) ); /* NPOS <= indx < 2*NPOS */
+	indx = (s32) ((mant * (1 << (NBITS+1))) ); /* NPOS <= indx < 2*NPOS */
 	eps = (logtab[indx - NPOS] + ex) * M_LN2;
-	eps /= _ldexpf( 1, NFRACBITS ); /* eps / 2^NFRACBITS */
+	eps /= (1 << NFRACBITS); /* eps / 2^NFRACBITS */
 	fs = (1.0 + eps);
 	a = 1.0;
 	while( i_invn ) {

@@ -961,7 +961,3 @@ s32 ParseKeyNumber(char *arg0) {
 	}
 	return var_s0;
 }
-
-void myfree(void) {
-	gzip_data_0000 = 0;
-}

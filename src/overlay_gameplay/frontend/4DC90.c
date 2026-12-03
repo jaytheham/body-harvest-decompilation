@@ -1072,25 +1072,6 @@ void func_80080530_509E0(Unk80080530_Src* arg0) {
 // ambient light ?
 // US func_80080588_50A38 (src: GUESS, high)
 // EU func_80080D48_511F8
-void SetFrontendLighting(u8 arg0) {
-	Unk80080588Entry5 *selection;
-	u8 color;
-	u8 i;
-
-	selection = &D_800D7A28[arg0];
-	color = selection->unk0;
-	if (color != 0xFF) {
-		D_800D7A86 = D_800D7A38[color];
-		osSyncPrintf("newAmbientLight r: %d g: %d b: %d\n", D_800D7A86.r, D_800D7A86.g, D_800D7A86.b);
-	}
-	for (i = 0; i < 3; i++) {
-		color = selection->lights[i];
-		if (color != 0xFF) {
-			D_800D7A34[color].unk18 = 1;
-		}
-	}
-}
-
 // AI - Iterates over arg3 AnimChannelState entries in arg1, interpolating rotation/position fields toward target fields by fraction arg2/(unk20-unk1C)
 void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 arg2, u8 arg3) {
 	f32 z;
@@ -1370,82 +1351,6 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 
 		} while (arg2 != temp_t0);
 	}
-}
-
-void func_80081058_51508(void) {
-	Vtx *vtx;
-
-	vtx = D_8005BB34;
-	vtx[0].v.ob[0] = 0;
-	vtx[0].v.ob[1] = 0;
-	vtx[0].v.ob[2] = 0;
-	vtx[0].v.flag = 0;
-	vtx[0].v.tc[0] = 0;
-	vtx[0].v.tc[1] = 0;
-	vtx[0].v.cn[0] = 0;
-	vtx[0].v.cn[1] = 0;
-	vtx[0].v.cn[2] = 0xFF;
-	vtx[0].v.cn[3] = 0xFF;
-	vtx[1].v.ob[0] = 0x12C;
-	vtx[1].v.ob[1] = 0;
-	vtx[1].v.ob[2] = 0;
-	vtx[1].v.flag = 0;
-	vtx[1].v.tc[0] = 0;
-	vtx[1].v.tc[1] = 0;
-	vtx[1].v.cn[0] = 0;
-	vtx[1].v.cn[1] = 0;
-	vtx[1].v.cn[2] = 0xFF;
-	vtx[1].v.cn[3] = 0xFF;
-	vtx[2].v.ob[0] = 0;
-	vtx[2].v.ob[1] = 0;
-	vtx[2].v.ob[2] = 0;
-	vtx[2].v.flag = 0;
-	vtx[2].v.tc[0] = 0;
-	vtx[2].v.tc[1] = 0;
-	vtx[2].v.cn[0] = 0xFF;
-	vtx[2].v.cn[1] = 0;
-	vtx[2].v.cn[2] = 0;
-	vtx[2].v.cn[3] = 0xFF;
-	vtx[3].v.ob[1] = 0x12C;
-	vtx[3].v.ob[0] = 0;
-	vtx[3].v.ob[2] = 0;
-	vtx[3].v.flag = 0;
-	vtx[3].v.tc[0] = 0;
-	vtx[3].v.tc[1] = 0;
-	vtx[3].v.cn[0] = 0xFF;
-	vtx[3].v.cn[1] = 0;
-	vtx[3].v.cn[2] = 0;
-	vtx[3].v.cn[3] = 0xFF;
-	vtx[4].v.ob[0] = 0;
-	vtx[4].v.ob[1] = 0;
-	vtx[4].v.ob[2] = 0;
-	vtx[4].v.flag = 0;
-	vtx[4].v.tc[0] = 0;
-	vtx[4].v.tc[1] = 0;
-	vtx[4].v.cn[0] = 0;
-	vtx[4].v.cn[1] = 0xFF;
-	vtx[4].v.cn[2] = 0;
-	vtx[4].v.cn[3] = 0xFF;
-	vtx[5].v.ob[2] = 0x12C;
-	vtx[5].v.ob[0] = 0;
-	vtx[5].v.ob[1] = 0;
-	vtx[5].v.flag = 0;
-	vtx[5].v.tc[0] = 0;
-	vtx[5].v.tc[1] = 0;
-	vtx[5].v.cn[0] = 0;
-	vtx[5].v.cn[1] = 0xFF;
-	vtx[5].v.cn[2] = 0;
-	vtx[5].v.cn[3] = 0xFF;
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, -1);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_LINE, G_RM_AA_ZB_XLU_LINE2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-	gSPVertex(D_8005BB2C++, OS_PHYSICAL_TO_K0(D_8005BB34), 10, 0);
-	D_8005BB34 += 6;
-	gSPLineW3D(D_8005BB2C++, 0, 1, 10, 0);
-	gSPLineW3D(D_8005BB2C++, 2, 3, 10, 0);
-	gSPLineW3D(D_8005BB2C++, 4, 5, 10, 0);
 }
 
 void func_80081290_51740(void) {

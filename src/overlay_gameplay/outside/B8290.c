@@ -140,21 +140,6 @@ void func_800A9820_B87D0(u8 arg0, s32 arg1)
 }
 
 // AI - Navigate zone hierarchy
-void func_800A9908_B88B8(u8 arg0, s32 arg1) {
-	s16 sp38[4];
-	s32 sp30;
-	s32 sp34;
-	s32 sp3C;
-
-	sp38[0] = D_8014DD50[alienInstances[arg0].unkC].unkC;
-	sp38[1] = D_8014DD50[sp38[0]].unkC;
-	sp38[2] = D_8014DD50[sp38[0]].unkD;
-	sp38[3] = D_8014DD50[sp38[2]].unkC;
-	if (func_80081F18_90EC8(arg0, 4, 3, sp38, arg1) == 3) {
-		alienInstances[arg0].unk36 = 0;
-	}
-}
-
 // AI - Rotate to face player
 void func_800A99B8_B8968(u8 arg0)
 {
@@ -173,39 +158,6 @@ void func_800A99B8_B8968(u8 arg0)
 	{
 		alienInstances[arg0].unk6 += step;
 	}
-}
-
-s32 func_800A9A90_B8A40(u8 arg0, s32 arg1, f32 arg2) {
-	u8 typeIndex;
-	s32 hpDelta;
-	s32 i;
-	AlienInstance *parent;
-
-	typeIndex = alienInstances[arg0].typeIndex;
-	parent = &alienInstances[alienInstances[arg0].unk25];
-
-	if ((u32)D_80052A8C % 100 == 0) {
-		hpDelta = D_8013D8D8_14C888[0] - alienInstances[arg0].hitPoints;
-
-		for (i = 1; i < arg1; i++) {
-			if (parent->alienIds[i - 1] != 0xFF) {
-				hpDelta = (hpDelta + D_8013D8D8_14C888[i]) - alienInstances[parent->alienIds[i - 1]].hitPoints;
-			}
-		}
-
-		D_8013D8D8_14C888[0] = alienInstances[arg0].hitPoints;
-
-		for (i = 1; i < arg1; i++) {
-			if (parent->alienIds[i - 1] != 0xFF) {
-				D_8013D8D8_14C888[i] = alienInstances[parent->alienIds[i - 1]].hitPoints;
-			}
-		}
-
-		if (((f32)alienTypes[typeIndex].unk3A * arg2) < (f32)hpDelta) {
-			return 1;
-		}
-	}
-	return 0;
 }
 
 // AI - Clear teleport flags callback

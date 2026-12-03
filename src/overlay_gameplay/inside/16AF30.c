@@ -93,24 +93,8 @@ void ieNormVecF3(Vec3f *arg0, Vec3f *arg1) {
 }
 
 // AI - Dot product of two 3D vectors
-f32 func_80083090_16B150(Vec3f *arg0, Vec3f *arg1) {
-	return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
-}
-
 // AI - Subtract two 3D vectors (arg0 - arg1)
-void func_800830C0_16B180(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
-	arg2->x = arg0->x - arg1->x;
-	arg2->y = arg0->y - arg1->y;
-	arg2->z = arg0->z - arg1->z;
-}
-
 // AI - Multiply vector by scalar
-void func_800830F4_16B1B4(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
-	arg2->x = arg1->x * arg0;
-	arg2->y = arg1->y * arg0;
-	arg2->z = arg1->z * arg0;
-}
-
 // AI - Initialize effect billboard orientation matrix
 void func_8008311C_16B1DC(void) {
 	f32 sp34[3][3];
@@ -233,25 +217,6 @@ s16 func_80083390_16B450(u8 arg0) {
 }
 
 // AI - Allocate two visual effects for a slot
-s16 func_800834CC_16B58C(u8 arg0) {
-	s16 var_a2;
-	s16 sp24;
-
-	var_a2 = func_80083390_16B450(arg0);
-	if (var_a2 != -3) {
-		sp24 = func_80083390_16B450(arg0);
-		if (sp24 == -3) {
-			FreeInsideEffectUnit(var_a2, arg0);
-			var_a2 = -3;
-		} else if (func_80083390_16B450(arg0) == -3) {
-			FreeInsideEffectUnit(var_a2, arg0);
-			FreeInsideEffectUnit(sp24, arg0);
-			var_a2 = -3;
-		}
-	}
-	return var_a2;
-}
-
 // AI - Allocate a single visual effect for a slot
 s16 func_80083584_16B644(u8 arg0) {
 	s16 sp1E;
@@ -329,31 +294,6 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 // AI - Remove three specific effects from a slot
 // US func_80083814_16B8D4 (src: GUESS, high)
 // EU func_80083844_16C434
-void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
-{
-	s16 sp1E;
-	EffectSlot *new_var2;
-	u8 new_var;
-	new_var2 = D_800FB6F8;
-	if ((arg0 < 0) ||
-		(arg0 >= 0xC8) ||
-		(arg1 >= 0xF) ||
-		(((*(D_800FB6F8 + arg1)).unk0 != 0xB) && (new_var2[arg1].unk0 != 0xC)))
-	{
-	}
-	else
-	{
-		sp1E = D_800FB7B0[arg0].unk4;
-		FreeInsideEffectUnit((s32)arg0, arg1);
-		new_var = arg1;
-		arg0 = D_800FB7B0[sp1E].unk4;
-		FreeInsideEffectUnit(sp1E, arg1);
-		FreeInsideEffectUnit(arg0, new_var);
-		return;
-	}
-	osSyncPrintf("EFFECTS WARNING : Call to free up invalid triple effect unit.\n");
-}
-
 // AI - Remove two specific effects from a slot
 // US func_80083924_16B9E4 (src: GUESS, high)
 // EU func_80083954_16C544
@@ -495,56 +435,6 @@ void func_80083F08_16BFC8(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg
 }
 
 // AI - Create a particle burst with specified parameters
-void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
-	u8 slot;
-	s32 effect;
-	Unk84EECEffect *entry;
-	s32 i;
-	s32 count;
-
-	slot = AllocateInsideEffect(2);
-	effect = slot;
-	if (effect != 0xFB) {
-		effect = func_80083390_16B450(slot);
-		if (effect == -3) {
-			osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
-			func_80083300_16B3C0(slot);
-			return;
-		}
-
-		D_800FB6F8[slot].unkA = effect;
-		entry = &D_800FB7B0[effect];
-		count = arg5;
-		arg5 += 0;
-
-		entry->unk2 = arg6;
-		entry->unk8 = arg0 * 4;
-		entry->unkA = arg1 * 4;
-		entry->unkC = arg2 * 4;
-		entry->unkE = 0xFF;
-		entry->unkF = 0xFF;
-		entry->unk10 = 0xFF;
-		*(s16 *)&entry->unk14 = arg3;
-		entry->unk12 = 2;
-		entry->unk11 = arg4;
-
-		if (count >= 0x33) {
-			count = 0x32;
-		} else if (count == 0) {
-			osSyncPrintf("SPECIAL FX WARNING : Call to create particle system with no sparks : 1 created\n");
-			count = 1;
-		}
-
-		i = 0;
-		if (count > 0) {
-			do {
-				func_80083A20_16BAE0(slot, 0, 0, 0);
-				i = (i + 1) & 0xFF;
-			} while (i < count);
-		}
-	}
-}
-
 // AI - Update effect state: movement, aging, and spawning sub-effects
 void func_80084258_16C318(u8 arg0) {
 	EffectSlot *owner;
@@ -1079,15 +969,6 @@ s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg
 }
 
 // AI - Create a scatter effect with a specific flag set
-void func_80085CB4_16DD74(s16 arg0, s16 arg1, s16 arg2) {
-	s32 temp_v0;
-
-	temp_v0 = func_80085984_16DA44(0x28, 0x50, (func_800038E0_44E0() % 5) + 5, arg0, arg1, arg2);
-	if (temp_v0 != -3) {
-		D_800FB7B0[temp_v0].unk14 = 1;
-	}
-}
-
 // AI - Update effect slot type 1: animation and aging
 void func_80085D40_16DE00(u8 arg0) {
 	EffectSlot *temp_s4;
@@ -2117,17 +1998,6 @@ u8 func_80089648_171708(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,
 }
 
 // AI - Update an effect's position data
-void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
-	s16 temp_v0;
-	s8 *temp_v1;
-
-	temp_v0 = D_800FB6FE[arg3][0];
-	temp_v1 = (s8 *)&D_800FB7B0[temp_v0];
-	*(s16 *)(temp_v1 + 0x8) = arg0 * 4;
-	*(s16 *)(temp_v1 + 0xA) = arg1 * 4;
-	*(s16 *)(temp_v1 + 0xC) = arg2 * 4;
-}
-
 // AI - Handle cleanup for slot type 8 effects
 void func_80089794_171854(u8 arg0) {
 	if ((arg0 < 0xF) && (D_800FB6F8[arg0].unk0 == 8)) {
@@ -2468,80 +2338,11 @@ void func_8008A704_1727C4(void) {
 }
 
 // AI - Allocate a new animated sprite slot in UnkFC8E8Entry table
-s32 func_8008AD40_172E00(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
-	u8 slot;
-	u8 i;
-
-	if (D_800FCA78 >= 0x14) {
-		return 0xFF;
-	}
-
-	D_800FC8E8[D_800FCA79].unk0 = arg0 * 4;
-	D_800FC8E8[D_800FCA79].unk2 = arg1 * 4;
-	D_800FC8E8[D_800FCA79].unk4 = arg2 * 4;
-	D_800FC8E8[D_800FCA79].unkC = arg3;
-	D_800FC8E8[D_800FCA79].unkF = 0;
-	D_800FC8E8[D_800FCA79].unkA = arg4;
-	D_800FC8E8[D_800FCA79].unk10 = D_800A2690_18A750[arg3].sizeStep;
-	D_800FC8E8[D_800FCA79].unk11 = D_800A2690_18A750[arg3].heightStep;
-	D_800FC8E8[D_800FCA79].unk12 = D_800A2690_18A750[arg3].fadeStep;
-	arg4 = func_800038E0_44E0_U16();
-	D_800FC8E8[D_800FCA79].unkE = arg4 % D_800A2690_18A750[arg3].phaseCount;
-
-	slot = D_800FCA79;
-	D_800FC8E8[D_800FCA79].unkD = D_800A2698_18A758[arg3].alpha;
-	D_800FC8E8[D_800FCA79].unk6 = D_800A2698_18A758[arg3].r;
-	D_800FC8E8[D_800FCA79].unk7 = D_800A2698_18A758[arg3].g;
-	D_800FC8E8[D_800FCA79].unk8 = D_800A2698_18A758[arg3].b;
-
-	for (i = slot; i < 0x14; i++) {
-		if (D_800FC8E8[i].unkA == 0) {
-			D_800FCA79 = i;
-			i = 0x14;
-		}
-	}
-	D_800FCA78++;
-	return slot;
-}
-
 // AI - Set sprite entry color values
-void func_8008AF08_172FC8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
-	if (arg0 != 0xFF) {
-		D_800FC8E8[arg0].unk6 = arg1;
-		D_800FC8E8[arg0].unk7 = arg2;
-		D_800FC8E8[arg0].unk8 = arg3;
-	}
-}
-
 // AI - Set sprite entry unkF field
-void func_8008AF5C_17301C(u8 arg0, u8 arg1) {
-	if (arg0 != 0xFF) {
-		D_800FC8E8[arg0].unkD = arg1;
-	}
-}
-
 // AI - Set sprite entry unk10 field
-void func_8008AF94_173054(u8 arg0, s8 arg1) {
-	if (arg0 != 0xFF) {
-		D_800FC8E8[arg0].unk12 = arg1;
-	}
-}
-
 // AI - Set sprite entry velocity values
-void func_8008AFD0_173090(u8 arg0, s8 arg1, s8 arg2) {
-	if (arg0 != 0xFF) {
-		D_800FC8E8[arg0].unk10 = arg1;
-		D_800FC8E8[arg0].unk11 = arg2;
-	}
-}
-
 // AI - Set sprite entry unkD field
-void func_8008B020_1730E0(u8 arg0, u8 arg1) {
-	if (arg0 != 0xFF) {
-		D_800FC8E8[arg0].unkF = arg1;
-	}
-}
-
 // AI - Free a sprite entry in the UnkFC8E8Entry table
 void func_8008B058_173118(u8 arg0) {
 	D_800FC8E8[arg0].unkA = 0;

@@ -611,29 +611,6 @@ void func_800F34AC_10245C(u8 arg0) {
 	walker->unk16A = alienInstances[walker->alienIdx].unk2 + D_8014DD50[alienInstances[walker->alienIdx].unkC].unk2;
 }
 
-void func_800F3580_102530(u8 arg0) {
-	UnkF9230ShadowWalker *walker = &D_80158000[arg0];
-	walker->limbs[0].unk22 = 0;
-}
-
-void func_800F35AC_10255C(u8 arg0, s16 arg1) {
-	s32 temp_v1;
-	
-	temp_v1 = arg0;
-	
-	if (arg0 >= 9) {
-		osSyncPrintf("Error in walker index");
-	}
-	
-	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf("Attempt to move unallocated walker ID");
-	}
-	
-	if (temp_v1 < 8 && D_80157FF0[arg0] == -1) {
-		D_80158000[arg0].limbs[0].unk20 = arg1;
-	}
-}
-
 void func_800F3670_102620(void) {
 	u8 i;
 	s32 j;
@@ -842,30 +819,6 @@ s16 func_800F3EE4_102E94(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, u8 arg
 	return (s32)(new_var + arg2) ^ 0;
 }
 
-s16 func_800F4028_102FD8(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 arg5) {
-	f32 temp_f0;
-	f32 var_f2;
-	s16 temp_a1;
-	s16 temp_a2;
-	s32 temp_t0;
-	s32 temp_t6;
-
-	temp_t6 = arg0;
-	temp_a2 = arg2;
-	temp_a1 = arg1;
-	temp_t0 = temp_t6;
-	if ((s32)arg5 >= temp_t0) {
-		temp_f0 = (f32)((s32)(arg4 * (arg5 - temp_t0)) / (s32)arg5);
-		var_f2 = (f32)temp_a1;
-		var_f2 += (((f32)(arg3 - temp_a1) * sqrtf((f32)(arg4 * arg4) - (temp_f0 * temp_f0))) / (f32)arg4);
-	} else {
-		temp_f0 = (f32)((s32)(arg4 * ((temp_t0 - arg5) + 1)) / (s32)arg5);
-		var_f2 = (f32)temp_a2;
-		var_f2 += (((f32)(arg3 - temp_a2) * sqrtf((f32)(arg4 * arg4) - (temp_f0 * temp_f0))) / (f32)arg4);
-	}
-	return (s16)(s32)var_f2;
-}
-
 s32 func_800F41E0_103190(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
 	return (s32) (((arg3 - arg2) * arg0) + (arg1 * arg2)) / arg3;
 }
@@ -904,34 +857,6 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 	angle[1] = dx;
 	*arg5 = (cosf(((((f32)(s16)dx) + angleOffset) * 3.14) / 180.0) * baseX) + arg1;
 	*arg6 = (sinf(((((f32)angle[1]) + angleOffset) * 3.14) / 180.0) * baseX) + arg2;
-}
-
-s32 func_800F450C_1034BC(u8 arg0, u8 arg1) {
-	u32 angle;
-
-	osSyncPrintf("-----------------------------\n");
-	osSyncPrintf("\t%d,%d\n", arg0, arg1);
-	angle = ((u32)arg0 << 0xF) / arg1;
-	angle = (u16)angle;
-	osSyncPrintf("\t%d\n", (s32)angle, angle);
-	{
-		f32 cos_val;
-	cos_val = (f32)coss(angle) / 32768.0;
-	osSyncPrintf("\t%f\n", cos_val);
-
-	if ((s32)arg0 < (s32)arg1 / 2) {
-		cos_val = 1.0 - cos_val;
-	} else {
-		cos_val = (cos_val >= 0.0f ? cos_val : -cos_val) + 1.0;
-	}
-
-	cos_val /= 2;
-	osSyncPrintf("\t%f\n", cos_val);
-	angle = (u32)((f32)(u32)arg1 * cos_val);
-	angle = (u8)angle;
-	osSyncPrintf("\t%d\n", (s32)angle);
-	}
-	return angle;
 }
 
 void func_800F4748_1036F8(UnkF9230ShadowWalker *arg0, u8 arg1, u8 arg2)

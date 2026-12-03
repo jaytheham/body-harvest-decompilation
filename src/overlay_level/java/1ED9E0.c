@@ -732,20 +732,6 @@ void func_802D5DE4_1EEAF4(void) {
 }
 
 // AI - Maps arg0 tile coords to world space, samples the floor via func_800B84D0_C7480, then func_80124B5C_133B0C and func_800DF038_EDFE8.
-void func_802D5DFC_1EEB0C(Unk8004773C *arg0) {
-	s32 sp24;
-	s32 sp30;
-	s32 sp28;
-
-	sp28 = ((s16)arg0->unk1 << 8) + 0x80;
-	sp24 = ((s16)arg0->unk2 << 8) + 0x80;
-
-	sp30 = func_800B84D0_C7480((s16)sp28, (s16)sp24) >> 8;
-
-	func_80124B5C_133B0C((s16)sp28, (s16)sp30, (s16)sp24, 1000, 150);
-	func_800DF038_EDFE8((s16)sp28, (s16)sp30, (s16)sp24, 200, 0, 0);
-}
-
 // AI - Proximity test of vehicleInstances[49] and the player against buildingInstances[147], gating func_800072CC_7ECC(0xD); self-reschedules.
 void func_802D5E98_1EEBA8(void) {
 	s32 v0;
@@ -807,14 +793,6 @@ void func_802D60DC_1EEDEC(void) {
 }
 
 static void func_802D60FC_stub(void) {
-}
-
-void func_802D6104_1EEE14(void) {
-	EnqueueCallback((void *)func_802D60FC_stub);
-}
-
-void func_802D6128_1EEE38(void) {
-	DequeueCallback((void *)func_802D60FC_stub);
 }
 
 void func_802D614C_1EEE5C(void)
@@ -3562,10 +3540,6 @@ void func_802DE9B8_1F76C8(u8 arg0) {
 	}
 }
 
-void func_802DEE18_1F7B28(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0, -1, 0xC6);
-}
-
 void func_802DEE4C_1F7B5C(u8 arg0) {
 	AlienInstance *alien;
 	s32 var_a3;
@@ -3595,11 +3569,6 @@ void func_802DEE4C_1F7B5C(u8 arg0) {
 	} else if (var_a3 < alien->unk2C) {
 		alien->unk2C -= 0x190;
 	}
-}
-
-void func_802DEF70_1F7C80(u8 arg0) {
-	alienInstances[arg0].unk3A = 0x7D0;
-	func_800A93A4_B8354(arg0, 0, -0x45, 0x2B3);
 }
 
 void func_802DEFC0_1F7CD0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -3769,10 +3738,6 @@ void func_802DF69C_1F83AC(u8 arg0) {
 	func_802DF3C0_1F80D0(arg0, &sp28.x, &sp20.x);
 }
 
-void func_802DF788_1F8498(u8 arg0) {
-	func_800A93A4_B8354(arg0, -0xAE, 0x7E, 0x183);
-}
-
 void func_802DF7BC_1F84CC(u8 arg0) {
 	Vec3s sp28;
 	Vec3s sp20;
@@ -3787,10 +3752,6 @@ void func_802DF7BC_1F84CC(u8 arg0) {
 		return;
 	}
 	func_802DF3C0_1F80D0(arg0, &sp28.x, &sp20.x);
-}
-
-void func_802DF8A8_1F85B8(u8 arg0) {
-	func_800A93A4_B8354(arg0, 0xAE, 0x7E, 0x183);
 }
 
 // AI - Copies template type data into an alien's type entry and initializes its instance fields

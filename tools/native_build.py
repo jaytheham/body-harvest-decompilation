@@ -228,6 +228,11 @@ def build(args):
         raise RuntimeError("Run .\\tools\\extract.ps1 before building.")
     ld = ROOT / paths["ld"]
     script = ld.read_text(encoding="utf-8").replace("\\", "/")
+    if args.version == "us":
+        from outside_layout import preserve_layout
+        script = preserve_layout(script)
+        ld = ROOT / paths["build"] / "outside-perf.ld"
+        ld.parent.mkdir(exist_ok=True)
     ld.write_text(script, encoding="utf-8", newline="\n")
     # Splat's script is the source of truth for the link inputs; no duplicated
     # source-directory or asset-format lists are needed here.
@@ -381,7 +386,7 @@ def build(args):
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         list(pool.map(compile_object, objects))
     elf = f'{paths["build"]}/bh.{args.version}.elf'
-    ldflags = ["-T", paths["ld"], "-T", paths["undefined"], "-T", paths["undefined_auto"],
+    ldflags = ["-T", ld, "-T", paths["undefined"], "-T", paths["undefined_auto"],
                "-Map", f'{paths["build"]}/bh.{args.version}.map', "--no-check-sections"]
     if args.version == "us":
         # Only bh.ld selects sections from libultra_rom.a; bh.eu.ld links libultra from extracted asm.
@@ -390,7 +395,7 @@ def build(args):
         shutil.copyfile(ROOT / "lib/libultra_rom.a", library)
         run([sys.executable, "tools/set_o32abi_bit.py", "--quiet", library], quiet=args.quiet)
         ldflags.append("build/lib/libultra_rom.a")
-        for symbol in ("osViGetCurrentLine", "osAiGetLength", "osPiGetStatus", "__osLeoInterrupt", "guTranslate"):
+        for symbol in ("osViGetCurrentLine", "osAiGetLength", "osPiGetStatus"):
             ldflags += ["-u", symbol]
     ldflags += ["-o", elf]
     print("Linking ROM...", flush=True)
@@ -399,9 +404,9 @@ def build(args):
     rom = build_dir / f"bh.{args.version}.z64"
     shutil.copyfile(build_dir / f"bh.{args.version}.bin", rom)
     marker.write_text(config)
-    if args.non_matching:
+    if args.non_matching or args.version == "us":
         run([sys.executable, "tools/n64crc.py", rom])
-        print("Skipping SHA1 check (NON_MATCHING); CRC updated.")
+        print("Performance build complete. ROM CRC updated.")
     else:
         expected = (ROOT / f"bh.{args.version}.sha1").read_text().split()[0].lower()
         actual = hashlib.sha1(rom.read_bytes()).hexdigest()

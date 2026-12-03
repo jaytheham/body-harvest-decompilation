@@ -981,10 +981,6 @@ void func_80118418_1273C8(void* arg0, s16 arg1) {
 	}
 }
 
-void func_80118454_127404(s32 arg0, s32 arg1) {
-
-}
-
 s32 func_80118460_127410(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s32 temp2;
 	s32 temp1;
@@ -2234,68 +2230,6 @@ void func_8011C080_12B030(u8 arg0)
 	func_8011BB94_12AB44(arg0, 1);
 }
 
-s32 func_8011C0CC_12B07C(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
-	s32 halfX;
-	s32 halfZ;
-	s32 x;
-	s32 points[8];
-	s32 z;
-	s32 dz;
-	s32 index;
-	s32 count;
-	s32 dx;
-
-
-	if (buildingInstances[arg0].buildingType) {}
-	if ((buildingInstances[arg0].unk8 & 0xFFFF) & 1) {
-		halfX = buildingTypes[buildingInstances[arg0].buildingType].unk12;
-		halfZ = buildingTypes[buildingInstances[arg0].buildingType].unk10;
-	} else {
-		halfX = buildingTypes[buildingInstances[arg0].buildingType].unk10;
-		halfZ = buildingTypes[buildingInstances[arg0].buildingType].unk12;
-	}
-
-	x = buildingInstances[arg0].xCoord;
-	z = buildingInstances[arg0].zCoord;
-
-	points[0] = x + halfX;
-	points[1] = z + halfZ;
-	points[2] = ((&count)[0] = x - halfX);
-	points[3] = z + halfZ;
-	points[4] = x + halfX;
-	points[5] = ((&dx)[0] = z - halfZ);
-	points[6] = count;
-	points[7] = dx;
-
-	count = 4;
-	if (count) {
-		index = 3;
-		for (; count--; index--) {
-			dx = ((s32)(s64)(s32)(s64)(s32)(s64)(s32)(s64)(s32)(s64)points[index * 2] - arg1) >> 2; /* Five round trips are required for the IDO match. */
-			dz = (points[index * 2 + 1] - arg2) >> 2;
-
-			if (((dx * dx) + (dz * dz)) < ((arg3 * arg3) >> 4)) {
-				return 1;
-			}
-
-		}
-	}
-
-	if ((x - arg1) < halfX) {
-		if ((z - arg2) < (halfZ + arg3)) {
-			return 1;
-		}
-	}
-
-	if ((z - arg2) < halfZ) {
-		if ((x - arg1) < (halfX + arg3)) {
-			return 1;
-		}
-	}
-
-	return 0;
-}
-
 s32 func_8011C25C_12B20C(s8 *arg0, s32 arg1) {
 	s16 centerX;
 	s16 centerZ;
@@ -2458,98 +2392,6 @@ void func_8011C6A8_12B658(u8 arg0) {
 				D_8015EA1C--;
 			}
 		}
-	}
-}
-
-void func_8011C770_12B720(s32 arg0, s32 arg1) {
-	Unk80146688 *zone;
-	s32 entityIndex;
-	s32 alienIndex;
-
-	zone = &D_80146688_155638[currentLevel - 1][arg0];
-	{
-		BuildingInstance *building;
-		s32 count;
-
-		count = 0;
-		entityIndex = func_8011C25C_12B20C((s8 *) zone, 0);
-		if (entityIndex != -1) {
-			do {
-				building = &buildingInstances[entityIndex];
-				building->unkE = arg1;
-				building->statusFlags |= 0x20;
-				count++;
-			} while ((entityIndex = func_8011C25C_12B20C((s8 *) zone, count)) != -1);
-		}
-	}
-
-	for (alienIndex = 0; alienIndex < D_8014D507; alienIndex++) {
-		entityIndex = D_8014D408[alienIndex];
-		if (arg0 == alienInstances[entityIndex].unk3D) {
-			alienInstances[entityIndex].unk12 = 0xA0;
-			alienInstances[entityIndex].unk38 = arg1;
-			alienInstances[entityIndex].unk20 &= ~(ALIEN_FLAG_UNKF | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
-			alienInstances[entityIndex].unk20 |= ALIEN_FLAG_TARGET_VEHICLE;
-		}
-	}
-
-	D_8015EA20 = zone->unk0A;
-	D_8015EA24 = zone->unk0A;
-}
-
-void func_8011C8E8_12B898(s32 arg0, s32 arg1) {
-	s32 i;
-	s32 alienId;
-	AlienInstance *alien;
-	u8 *alienIds;
-
-	i = 0;
-	if ((s32)D_8014D507 > 0) {
-		alienIds = D_8014D408; do {
-			alienId = *alienIds;
-			alien = &alienInstances[alienId];
-			if (arg0 == alien->unk3D) {
-				alien->unk38 = arg1;
-				func_8011B3F0_12A3A0(alien->unk38, &alien->unk14, &alien->unk16, &alien->unk18);
-				alien->unk20 &= ~0x1E0;
-				alien->unk12 = 0xA0;
-				alien->unk20 |= 0x1100;
-			}
-			i += 1;
-			alienIds += 1;
-		} while (i < (s32)D_8014D507);
-	}
-}
-
-void func_8011C9D8_12B988(s32 arg0, s32 arg1, ...) {
-	s32 i;
-	s32 alienId;
-	va_list args;
-	s32 assignedTargets[4];
-	AlienInstance *alien;
-	u8 *alienIdPtr;
-
-	va_start(args, arg1);
-	for (i = 0; i < arg1; i++) {
-		assignedTargets[i] = va_arg(args, s32);
-	}
-	i = 0;
-
-	if ((s32) D_8014D507 > 0) {
-		alienIdPtr = D_8014D408;
-		do {
-			alienId = *alienIdPtr;
-			alien = &alienInstances[alienId];
-			if (arg0 == alien->unk3D) {
-				alien->unk38 = assignedTargets[i % arg1];
-				func_8011B3F0_12A3A0(alien->unk38, &alien->unk14, &alien->unk16, &alien->unk18);
-				alien->unk20 &= ~0x1E0;
-				alien->unk20 |= 0x1100;
-				alien->unk12 = 0xA0;
-			}
-			i++;
-			alienIdPtr++;
-		} while (i < (s32) D_8014D507);
 	}
 }
 
@@ -3958,13 +3800,6 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 			arg0->xCoord - doorOffset - 0x60, arg0->yCoord + 0x8C, arg0->zCoord - 0x1A1,
 			0, 0, 0, 0x60, 0x26, 0x8C, 0, func_8012101C_12FFCC);
 	}
-}
-
-void func_801219A4_130954(VehicleInstance *arg0, s16 arg1) {
-	func_8011D260_12C210(0x45, 0x12);
-	func_80102D00_111CB0(arg0, -50.0f, 30.0f, 0.0f);
-	func_8012D808_13C7B8(arg1);
-	D_80048178 = -10;
 }
 
 void func_801219F4_1309A4(void* arg0, s16 arg1) {

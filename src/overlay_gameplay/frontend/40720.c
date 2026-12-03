@@ -3331,10 +3331,6 @@ s32 ShowOptionsScreen(s32 arg0) {
 	return state;
 }
 
-s32 func_80077E78_48328(s32 arg0, s32 arg1) {
-	return 0;
-}
-
 // US func_80077E88_48338
 s32 ShowReplayLevelScreen(void) {
 	s32 selectedSlot;
@@ -4373,17 +4369,6 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 	drawText("%C", 0xFF, 0xFF, 0xFE);
 }
 
-void func_80079F30_4A3E0(u8 arg0) {
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_FOG);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, arg0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPFillRectangle(D_8005BB2C++, 0, 0, 320, 240);
-}
-
 // US func_8007A038_4A4E8
 void ShowGameOverScreen(void) {
 	s32 timer;
@@ -4499,10 +4484,6 @@ void ShowGameOverScreen(void) {
 	D_80052ACC = 0;
 	func_800056A8_62A8();
 	func_800056A8_62A8();
-}
-
-void func_8007A754_4AC04(void) {
-	ShowMissionSuccessScreen();
 }
 
 // US func_8007A774_4AC24

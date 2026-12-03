@@ -136,29 +136,6 @@ void osScAddClient(OSSched *sc, OSScClient *c, OSMesgQueue *msgQ)
     osSetIntMask(mask);
 }
 
-void osScRemoveClient(OSSched *sc, OSScClient *c)
-{
-    OSScClient *client = sc->clientList; 
-    OSScClient *prev   = 0;
-    OSIntMask  mask;
-
-    mask = osSetIntMask(OS_IM_NONE);
-    
-    while (client != 0) {
-        if (client == c) {
-	    if(prev)
-		prev->next = c->next;
-	    else
-		sc->clientList = c->next;
-            break;
-        }
-        prev   = client;
-        client = client->next;
-    }
-
-    osSetIntMask(mask);
-}
-
 OSMesgQueue *osScGetCmdQ(OSSched *sc)
 {
     return &sc->cmdQ;

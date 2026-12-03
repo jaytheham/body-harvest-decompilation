@@ -806,17 +806,6 @@ s32 IsTextFadeSkipped(void) {
 	return D_80053C98;
 }
 
-void func_8000C6D0_D2D0(s32 arg0) {
-	s32 var_v0 = 0;
-	s32 temp_t6;
-
-	do {
-		do {
-			temp_t6 = (var_v0 = (var_v0 + 1) & 0xFF) ^ 0;
-		} while (temp_t6 != 0x10);
-	} while (0);
-}
-
 void *func_8000C6F4_D2F4(void)
 {
 	s32 i;

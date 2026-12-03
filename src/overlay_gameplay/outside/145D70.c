@@ -590,22 +590,6 @@ case 0x1FB:
 
 u8 D_80140D30_14FCE0[16] = {0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void func_80139018_147FC8(s32 arg0) {
-
-}
-
 void func_80139020_147FD0(s16 arg0) {
-
-}
-
-void func_80139028_147FD8(s32 arg0, s32 arg1) {
-
-}
-
-void func_80139034_147FE4(s32 arg0) {
-
-}
-
-void func_8013903C_147FEC(void) {
 
 }

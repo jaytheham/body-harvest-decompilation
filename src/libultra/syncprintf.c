@@ -105,19 +105,6 @@ void osSyncPrintf(const char* fmt, ...) {
 #endif
 }
 
-void rmonPrintf(const char* fmt, ...) {
-    int ans;
-    va_list ap;
-
-#ifndef _FINALROM
-    va_start(ap, fmt);
-    if (__kmc_pt_mode) {
-        ans = _Printf(kmc_proutSyncPrintf, NULL, fmt, ap);
-    }
-    va_end(ap);
-#endif
-}
-
 #else
 
 void __osSyncVPrintf(const char* fmt, va_list ap) {
@@ -137,19 +124,6 @@ void osSyncPrintf(const char* fmt, ...) {
 #ifndef _FINALROM
     va_start(ap, fmt);
     __osSyncVPrintf(fmt, ap);
-    va_end(ap);
-#endif
-}
-
-void rmonPrintf(const char* fmt, ...) {
-    int ans;
-    va_list ap;
-
-#ifndef _FINALROM
-    va_start(ap, fmt);
-    if (__printfunc != NULL) {
-        ans = _Printf(__printfunc, NULL, fmt, ap);
-    }
     va_end(ap);
 #endif
 }
