@@ -697,12 +697,12 @@ void func_800A7C6C_B6C1C(void) {
 			case 1:
 				if (D_8003154C[currentLevel - 1][i].timer == 0x19) {
 					if ((func_8000726C_7E6C(0x14) != 0) && (currentLevel == 4)) {
-						func_80018D7C_1997C(0xDE);
+						PlayDialogue(0xDE);
 					} else if ((currentLevel == 4) && (D_80047F94 == 2)) {
-						func_80018D7C_1997C(0xDD);
+						PlayDialogue(0xDD);
 						func_80013324_13F24();
 					} else {
-						func_80018D7C_1997C(0xD4);
+						PlayDialogue(0xD4);
 						func_80013324_13F24();
 					}
 				}
@@ -770,7 +770,7 @@ void func_800A7C6C_B6C1C(void) {
 					func_801371B8_146168(0, 0x181, tempX, terrainY, tempZ, 0.5f);
 					func_800A7B84_B6B34(tempX, tempZ);
 					if ((currentLevel == 1) && (D_80047F94 == 0)) {
-						func_80018D7C_1997C(0x101);
+						PlayDialogue(0x101);
 					}
 				}
 				break;
@@ -1221,7 +1221,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		{
 			result = func_801391DC_14818C(0xA, 0x32); // ...give 50 Special Weapon ammo and gun
 			func_800DA994_E9944();
-			func_8001A650_1B250(0x15);
+			ShowMessage(0x15);
 		}
 		break;
 
@@ -1265,7 +1265,8 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 }
 
 // guess_givePowerUp
-void func_800A9238_B81E8() {
+// US func_800A9238_B81E8
+void GiveDelayedPowerUps() {
 	s16* powerupTypePtr = &D_80047F7E + 1;
 	s16 powerupType;
 	s32 i = 0x10;

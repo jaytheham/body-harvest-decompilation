@@ -613,7 +613,7 @@ s32 func_8008D0E0_9C090(u8 arg0)
 		if (D_80031420 & 3)
 		{
 			randVal = func_800038E0_44E0();
-			func_800CA5EC_D959C(inst->unk0, inst->unk2, inst->unk4, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((func_800038E0_44E0() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
+			CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((func_800038E0_44E0() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
 		}
 		if (D_8014ECE0 >= 3)
 		{
@@ -862,7 +862,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 					if (other->unk20 & ALIEN_FLAG_UNKL)
 					{
 						alienInstances[idx].unk20 &= ~ALIEN_FLAG_UNKG;
-						func_80079910_888C0(humanType);
+						RemoveAlien(humanType);
 						if (alienInstances[idx].unk24 >= ((u8)D_80048168)) // check harvester's eaten count against the MutantSpawn value
 						{
 							target->unk20 |= ALIEN_FLAG_UNKG;
@@ -875,7 +875,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 							u16 random[2];
 							random[0] = func_800038E0_44E0();
 							random[1] = func_800038E0_44E0();
-							func_800CA5EC_D959C(other->unk0, other->unk2, other->unk4, (s8)((random[0] % 120) - 0x3C), 0x7F, (s8)((random[1] % 120) - 0x3C), 0x1E, 4, 0x14, (func_800038E0_44E0() % 90) + 0x28, 0, 0xFF, 0, 0xFF);
+							CreateSpurtEffect(other->unk0, other->unk2, other->unk4, (s8)((random[0] % 120) - 0x3C), 0x7F, (s8)((random[1] % 120) - 0x3C), 0x1E, 4, 0x14, (func_800038E0_44E0() % 90) + 0x28, 0, 0xFF, 0, 0xFF);
 						}
 						else
 						{
@@ -917,7 +917,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 			target->unk1EByte = 0xFF;
 			target->unk20 &= ~ALIEN_FLAG_UNKD;
 			alienInstances[idx].unk2C = 0x32;
-			func_80079910_888C0(arg0);
+			RemoveAlien(arg0);
 		}
 	}
 	alienInstances[arg0].unk0 = x;
@@ -1912,7 +1912,7 @@ void func_8009012C_9F0DC(u32 arg0)
 			if (!(alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) || (pathResult == 8))
 			{
 				alienInstances[arg0].unk20 &= ~ALIEN_FLAG_UNKG;
-				func_80079910_888C0(parent->unk1B);
+				RemoveAlien(parent->unk1B);
 				parent->unk1B = 0xFF;
 				if (alienInstances[arg0].unk24 >= (u8)D_80048168)
 				{
@@ -2119,7 +2119,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 
 		route = &D_8014DD50[typeSlot];
 		func_80128428_1373D8(&alienInstances[arg0], route->unk0, route->unk2 + 0xA, route->unk4 + 0x37, &pos2, &pos1, &pos0);
-		func_800C56A4_D4654((s16)pos2, (s16)pos1, (s16)pos0, 0x8C, 0xA, 0x10, 0x28);
+		CreateRadialSparksEffect((s16)pos2, (s16)pos1, (s16)pos0, 0x8C, 0xA, 0x10, 0x28);
 		return;
 	}
 
@@ -2237,7 +2237,7 @@ void func_80091220_A01D0(u8 arg0)
 
 			if ((currentLevel != LEVEL_SIBERIA) || (D_80047F94 != 0))
 			{
-				func_800CA5EC_D959C(
+				CreateSpurtEffect(
 					x.halves.low,
 					y.halves.low,
 					z.halves.low,
@@ -2510,7 +2510,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 					 &sp74.value, &sp70.value, &sp6C.value);
 			func_800DE9B8_ED968(sp74.half[1], sp70.half[1], sp6C.half[1], 0xFF);
 			func_800DEE5C_EDE0C(sp74.half[1], (func_800B84D0_C7480(sp74.half[1], sp6C.half[1]) >> 8) + 5, sp6C.half[1], 0x78, 0x10);
-			func_800C541C_D43CC(sp74.half[1], sp70.half[1], sp6C.half[1], (s8)(s32)(sp60 * 127.0f), 0x50,
+			CreateSparksEffect(sp74.half[1], sp70.half[1], sp6C.half[1], (s8)(s32)(sp60 * 127.0f), 0x50,
 								(s32)(sp5C * 127.0f), 0x3C, 0xFF, 0x50, 0x28, 0xFF, 0xFF, 0x80);
 			func_800DEA08_ED9B8(sp74.half[1], sp70.half[1], sp6C.half[1], 0x96, 8, 6, 0x28, 0xC8, 0x1E, 0x1E, 0x1E);
 			func_80135D44_144CF4(sp74.value, sp70.value, sp6C.value, 3.0f);
@@ -2666,7 +2666,7 @@ void func_800920C0_A1070(u8 arg0)
 
 				sp6C = (f32)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				fx = coss((u16)(alienInstances[arg0].unk6 + 0x4000));
-				func_800C541C_D43CC(
+				CreateSparksEffect(
 				D_80052B34->unk0,
 				D_80052B34->unk2,
 				D_80052B34->unk4,
@@ -2755,7 +2755,7 @@ void func_800920C0_A1070(u8 arg0)
 				{
 					sp6C = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 					fx = coss((u16)(alienInstances[arg0].unk6 + 0x4000));
-					func_800CA5EC_D959C(
+					CreateSpurtEffect(
 					(s16)sp78,
 					(s16)sp74,
 					(s16)sp70,
@@ -2777,7 +2777,7 @@ void func_800920C0_A1070(u8 arg0)
 
 	if (((u32)D_80052A8C % ((func_800038E0_44E0() % 20) + 0xA)) == 0)
 	{
-		func_800CA5EC_D959C((s16)sp78, (s16)sp74, (s16)sp70, 0, 0, 0, 0xA, 3, 6, 0xFF, 0xAA, 0xFF, 0, 0x8C);
+		CreateSpurtEffect((s16)sp78, (s16)sp74, (s16)sp70, 0, 0, 0, 0xA, 3, 6, 0xFF, 0xAA, 0xFF, 0, 0x8C);
 	}
 
 	if ((moveBlocked != 0) && (targetSpeed > 0))

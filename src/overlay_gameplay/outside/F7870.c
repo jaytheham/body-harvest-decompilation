@@ -61,7 +61,8 @@ Gfx* func_800E88C0_F7870(s32 arg0, s32 arg1) {
 }
 
 // Render cached vehicle shadow textures.
-void func_800E8A00_F79B0(void) {
+// US func_800E8A00_F79B0
+void GenerateVehicleShadow(void) {
 	VehicleType *vehicleType;
 	s32 value;
 	s32 remainingParts;

@@ -2,11 +2,11 @@
 #define OVERLAY_GAMEPLAY_INSIDE_16AF30_H
 
 /* Functions defined in 16AF30.c. */
-void func_80083014_16B0D4(Vec3f *arg0, Vec3f *arg1);
+void ieNormVecF3(Vec3f *arg0, Vec3f *arg1);
 void func_80083300_16B3C0(u8 arg0);
 s16 func_80083390_16B450(u8 arg0);
-void func_800835F0_16B6B0(s16 arg0, u8 arg1);
-void func_80083924_16B9E4(s16 arg0, u8 arg1);
+void FreeInsideEffectUnit(s16 arg0, u8 arg1);
+void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1);
 void func_800839B8_16BA78(u8 arg0);
 void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);
 void func_80083F08_16BFC8(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12);

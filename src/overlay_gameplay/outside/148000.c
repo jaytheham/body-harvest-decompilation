@@ -143,7 +143,7 @@ void func_801392FC_1482AC(s32 arg0)
 		weaponSlots[i - 1] = weaponSlots[i];
 	}
 	weaponSlots[6] = 0;
-	func_8013B5E4_14A594(0);
+	EnsureSelectedWeaponValid(0);
 	func_8013B004_149FB4();
 	func_80139050_148000();
 }
@@ -754,7 +754,8 @@ int func_8013B480_14A430(s16 arg0)
 	}
 }
 
-s32 func_8013B534_14A4E4(void) {
+// US func_8013B534_14A4E4
+s32 IsSelectedWeaponValid(void) {
 	s32 temp_v0;
 	u8 temp_v1;
 
@@ -770,8 +771,9 @@ s32 func_8013B534_14A4E4(void) {
 	return 0;
 }
 
-s32 func_8013B5E4_14A594(s32 arg0) {
-	if (func_8013B534_14A4E4() != 0) {
+// US func_8013B5E4_14A594
+s32 EnsureSelectedWeaponValid(s32 arg0) {
+	if (IsSelectedWeaponValid() != 0) {
 		return 1;
 	}
 
@@ -787,12 +789,13 @@ s32 func_8013B5E4_14A594(s32 arg0) {
 		func_8013B30C_14A2BC();
 	}
 
-	func_8013B5E4_14A594(arg0);
+	EnsureSelectedWeaponValid(arg0);
 	return 0;
 }
 
 // guess_doWeaponChange
-void func_8013B688_14A638(void) {
+// US func_8013B688_14A638
+void UpdateWeaponSelection(void) {
 	VehicleInstance* temp_v0;
 
 	temp_v0 = D_80052B34;
@@ -808,7 +811,7 @@ void func_8013B688_14A638(void) {
 	func_8013994C_1488FC(D_801601D3);
 	func_8013A1CC_14917C();
 
-	if (func_8013B5E4_14A594(0) == 0) {
+	if (EnsureSelectedWeaponValid(0) == 0) {
 		if ((D_801601DC == 0) || (D_801601DC == 1)) {
 			D_801601DC = 2;
 		}
@@ -816,7 +819,7 @@ void func_8013B688_14A638(void) {
 		if (isButtonNewlyPressed(0, 0x800) != 0) {
 			if (D_801601DC == 3) {
 				func_8013B298_14A248();
-				func_8013B5E4_14A594(0);
+				EnsureSelectedWeaponValid(0);
 				D_801601E0 = 0x23;
 			} else {
 				D_801601DC = 2;
@@ -827,7 +830,7 @@ void func_8013B688_14A638(void) {
 			if (D_801601DC == 3) {
 				osSyncPrintf("New weapon down\n");
 				func_8013B30C_14A2BC();
-				func_8013B5E4_14A594(1);
+				EnsureSelectedWeaponValid(1);
 				D_801601E0 = 0x23;
 			} else {
 				D_801601DC = 2;
@@ -852,7 +855,7 @@ void func_8013B688_14A638(void) {
 		if (D_801601E0 == 0) {
 			D_801601DC = 1;
 			if (D_801601D8 != -1) {
-				func_8001A650_1B250(D_801601D8);
+				ShowMessage(D_801601D8);
 				D_801601D8 = -1;
 			}
 		} else {

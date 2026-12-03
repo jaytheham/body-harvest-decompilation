@@ -257,7 +257,7 @@ void func_800AB8CC_BA87C(u8 arg0)
 				rand1 = func_800038E0_44E0();
 				rand2[0] = func_800038E0_44E0();
 				parentHeight = func_800038E0_44E0();
-				func_800CA5EC_D959C(inst->unk0, inst->unk2, inst->unk4, (parentIndex % 50) - 0x19, 0x50, (rand1 % 50) - 0x19, 0x19, 5, (rand2[0] % 8) + 0xC, (parentHeight % 0x23) + 0x69, 0, 0xFF, 0, 0xFF);
+				CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, (parentIndex % 50) - 0x19, 0x50, (rand1 % 50) - 0x19, 0x19, 5, (rand2[0] % 8) + 0xC, (parentHeight % 0x23) + 0x69, 0, 0xFF, 0, 0xFF);
 			}
 			else
 			{
@@ -1278,7 +1278,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	case 5:
 		if (((D_80052A8C & 3) == 0) && ((D_80031420 & 3) != 0))
 		{
-			func_800CA5EC_D959C(alienInstances[arg0].unk0, alienInstances[arg0].unk2 + 0x28, alienInstances[arg0].unk4, 0, -0x80, 0, 5, 6, 8, 0xFF, 0, 0xFF, 0, 0xFF);
+			CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2 + 0x28, alienInstances[arg0].unk4, 0, -0x80, 0, 5, 6, 8, 0xFF, 0, 0xFF, 0, 0xFF);
 		}
 
 		if (alienInstances[arg0].unk2C != 0)
@@ -1289,7 +1289,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		alienInstances[arg0].unk20 &= ~ALIEN_FLAG_UNKD;
 		if (alienInstances[arg0].unk2C == 0x1E0)
 		{
-			func_80018D7C_1997C(0xDE);
+			PlayDialogue(0xDE);
 		}
 
 		if (alienInstances[arg0].unk2C == 0x1CC)
@@ -1308,7 +1308,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 			{
 				if (D_8013D910_14C8C0[0] == 0)
 				{
-					func_80018D7C_1997C(0xDF);
+					PlayDialogue(0xDF);
 					D_8013D910_14C8C0[0] = 1;
 				}
 			}

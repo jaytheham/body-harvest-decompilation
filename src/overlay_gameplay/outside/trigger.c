@@ -51,7 +51,8 @@ void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 	D_80222A78[0] = *arg0;
 }
 
-s32 func_800AE454_BD404(Unk80222A78 *arg0) {
+// US func_800AE454_BD404
+s32 AddTrigger(Unk80222A78 *arg0) {
 	if (D_80223778 >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x8F);
 	}
@@ -293,7 +294,7 @@ void func_800AEC34_BDBE4(void *arg0)
 		sp28.unk8 = 0;sp28.unk4 = D_8014F820 + 0x12C;
 		sp28.unk9 = 0;
 		sp28.unkC = func_800AEBC4_BDB74;
-		func_800AE454_BD404(&sp28);
+		AddTrigger(&sp28);
 		openCurrentStageGate();
 	}
 	tmp = ((currentLevel * 10) + D_80047F94) - 10;
@@ -419,7 +420,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 				sp68.unk0 = 3;
 				sp68.unk8 = leaderId;
 				sp68.unkC = func_800AEC34_BDBE4;
-				func_800AE454_BD404(&sp68);
+				AddTrigger(&sp68);
 			}
 			if (alienInstances[leaderId].typeIndex == ALIEN_TYPE_HARVESTER) {
 				alienInstances[leaderId].unk26 = 4;
@@ -478,7 +479,7 @@ void func_800AF1F8_BE1A8(s16 arg0, s16 arg1, u8 arg2)
 	}
 }
 
-void func_800AF2BC_BE26C(void *arg0) { func_80017B08_18708(((u8 *)arg0)[8]); }
+void func_800AF2BC_BE26C(void *arg0) { SetTalkyIndex(((u8 *)arg0)[8]); }
 
 void func_800AF2DC_BE28C(s32 arg0, s32 arg1) {
 	Unk80222A78 tmp;
@@ -486,7 +487,7 @@ void func_800AF2DC_BE28C(s32 arg0, s32 arg1) {
 	tmp.unk0 = 2;
 	tmp.unk4 = arg1 + D_8014F820;
 	tmp.unkC = func_800AF2BC_BE26C;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AF324_BE2D4(s32 arg0) { func_80088000_96FB0(-1); }
@@ -498,13 +499,13 @@ void func_800AF348_BE2F8(s32 arg0) {
 	tmp.unk0 = 2;
 	tmp.unk4 = arg0 + D_8014F820;
 	tmp.unkC = func_800AF324_BE2D4;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AF390_BE340(Unk80222A78 *arg0) {
 	arg0->unk0 = 1;
 	arg0->unkC = 0;
-	func_800AE454_BD404(arg0);
+	AddTrigger(arg0);
 }
 
 void func_800AF3B8_BE368(Unk80222A78 *arg0) {
@@ -516,7 +517,7 @@ void func_800AF3B8_BE368(Unk80222A78 *arg0) {
 		arg0->unk0 = 2;
 		arg0->unk4 = sp1C + D_8014F820;
 		arg0->unkC = func_800AF390_BE340;
-		func_800AE454_BD404(arg0);
+		AddTrigger(arg0);
 		return;
 	}
 	osSyncPrintf("Do not regenerate %d\n", arg0->unk9); // Do not regenerate %d
@@ -538,7 +539,7 @@ void func_800AF4A4_BE454(s32 arg0, s32 arg1, s32 arg2) {
 	tmp.unk4 = arg1 + D_8014F820;
 	tmp.unkC = 0;
 	tmp.unk9 = arg0;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 	D_80223780[arg0].unk13 = arg2;
 }
 
@@ -595,7 +596,7 @@ void func_800AF764_BE714(s16 arg0) {
 	tmp.unk4 = D_80223780[idx].unk8 + D_8014F820 + 0xA;
 	tmp.unk0 = 2;
 	tmp.unkC = func_800AFD48_BECF8;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AF7D4_BE784(Unk80222A78 *arg0) {
@@ -612,7 +613,7 @@ void func_800AF7D4_BE784(Unk80222A78 *arg0) {
 		tmp.unk0 = 2;
 		tmp.unk4 = D_8014F820 + 0x32;
 	}
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AF870_BE820(Unk80222A78 *arg0) {
@@ -628,7 +629,7 @@ void func_800AF8C4_BE874(Unk80222A78 *arg0) {
 	tmp.unk4 = D_8014F820 + 0x12;
 	tmp.unk0 = 2;
 	tmp.unkC = func_800AF870_BE820;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AF95C_BE90C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
@@ -639,7 +640,7 @@ void func_800AF95C_BE90C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
 	tmp.unk4 = arg3 + D_8014F820;
 	tmp.unk0 = 2;
 	tmp.unkC = func_800AF8C4_BE874;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AF9C0_BE970(Unk80222A78 *arg0)
@@ -676,7 +677,7 @@ void func_800AFA98_BEA48(Unk80222A78 *arg0) {
 	tmp.unk4 = D_8014F820 + 0x12;
 	tmp.unk0 = 2;
 	tmp.unkC = func_800AF9C0_BE970;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -688,12 +689,12 @@ void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	tmp.unk4 = arg4 + D_8014F820;
 	tmp.unk0 = 2;
 	tmp.unkC = func_800AFA98_BEA48;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AFBA4_BEB54(s16 arg0, s16 arg1) {
 	func_800AFB38_BEAE8(arg0, arg1, 0x16, 0xFF, 0x96);
-	func_8001A650_1B250(0x18);
+	ShowMessage(0x18);
 	D_80031410 = 1;
 }
 
@@ -718,9 +719,9 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unkC = func_800B0390_BF340;
 		tmp.unk0 = 3;
 		tmp.unk8 = alienIdx;
-		if (func_800AE454_BD404(&tmp) == (-1))
+		if (AddTrigger(&tmp) == (-1))
 		{
-			func_8001A650_1B250(7);
+			ShowMessage(7);
 			func_800AE3AC_BD35C(&tmp);
 		}
 	}
@@ -730,14 +731,14 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unk8 = alienIdx;
 		tmp.unkC = func_800AF634_BE5E4;
 		tmp.unk0 = 3;
-		func_800AE454_BD404(&tmp);
+		AddTrigger(&tmp);
 		return;
 	}
 	if (arg0->pad3 != 0)
 	{
 		arg0->unkC = func_800AF3B8_BE368;
 		arg0->unk0 = 0xA;
-		func_800AE454_BD404(arg0);
+		AddTrigger(arg0);
 	}
 }
 
@@ -759,10 +760,10 @@ void func_800AFD48_BECF8(Unk80222A78 *arg0) {
 		tmp.pad3 = 0;
 	}
 	if (D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId == 0x19) {
-		func_8001A650_1B250(0x17);
+		ShowMessage(0x17);
 		func_800BECE0_CDC90();
 	}
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AFE68_BEE18(Unk80222A78 *arg0)
@@ -793,7 +794,7 @@ void func_800AFF9C_BEF4C(s32 arg0, s32 arg1, s32 arg2) {
 	tmp.unk9 = arg1;
 	tmp.unk4 = arg2 + D_8014F820;
 	tmp.unkC = func_800AFE68_BEE18;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800AFFE8_BEF98(s32 arg0) {}
@@ -812,7 +813,7 @@ void func_800B001C_BEFCC(u16 arg0) {
 	tmp.unk0 = 2;
 	tmp.unk4 = arg0 + D_8014F820;
 	tmp.unkC = func_800B0068_BF018;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800B0068_BF018(void *arg0) {
@@ -824,7 +825,7 @@ void func_800B0068_BF018(void *arg0) {
 	D_801493E2 = 0;
 	func_800CF80C_DE7BC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -0x64, 0xA0, 0xFF, 0, 1);
 	func_800FB430_10A3E0(D_80052B34, 0);
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800B0110_BF0C0(s32 arg0) {
@@ -833,7 +834,7 @@ void func_800B0110_BF0C0(s32 arg0) {
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
 	func_800CF80C_DE7BC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -0x64, 0xA0, 0xFF, 0, 0);
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800B018C_BF13C(s32 arg0) {
@@ -843,7 +844,7 @@ void func_800B018C_BF13C(s32 arg0) {
 	tmp.unk0 = 2;
 	tmp.unk4 = D_8014F820 + 0xC8;
 	tmp.unkC = func_800B0068_BF018;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 // AI - End-of-level trigger callback; on the final level (currentLevel==5) requests the end-game credits via func_80006DAC_79AC(0x50, 2).
@@ -858,7 +859,7 @@ void func_800B01E4_BF194(void *arg0) {
 		tmp.unk0 = 2;
 		tmp.unk4 = D_8014F820 + 0x3C;
 		tmp.unkC = func_800B018C_BF13C;
-		func_800AE454_BD404(&tmp);
+		AddTrigger(&tmp);
 		func_80006DAC_79AC(0x96, 2);
 		return;
 	}
@@ -878,7 +879,7 @@ void func_800B0288_BF238(s32 arg0) {
 		tmp.unk4 = D_8014F820 + 0x172;
 	}
 	tmp.unkC = func_800B01E4_BF194;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800B02FC_BF2AC(Unk80222A78 *arg0) {
@@ -893,7 +894,7 @@ void func_800B034C_BF2FC(void) {
 	tmp.unk0 = 2;
 	tmp.unk4 = D_8014F820 + 0x50;
 	tmp.unkC = func_800B01E4_BF194;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800B0390_BF340(Unk80222A78 *arg0) {
@@ -967,7 +968,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 			sp60.unk0 = 3;
 			sp60.unk8 = followerId;
 			sp60.unkC = func_800B02FC_BF2AC;
-			func_800AE454_BD404(&sp60);
+			AddTrigger(&sp60);
 			osSyncPrintf("Add boss component %d\n", followerId);
 			((u8 *)parentAlien)[i - 1] = followerId;
 			D_80140AB0_14FA60[i] = &alienInstances[followerId];
@@ -977,7 +978,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 	sp60.unk0 = 3;
 	sp60.unk8 = temp_v1;
 	sp60.unkC = func_800B0288_BF238;
-	func_800AE454_BD404(&sp60);
+	AddTrigger(&sp60);
 	D_8013D8C0_14C870[0] = 0;
 	D_8014F828 = 0;
 	D_801493E2 = 1;
@@ -1008,7 +1009,7 @@ void func_800B0710_BF6C0(s16 arg0, s16 arg1)
 	tmp.unk0 = 2;
 	tmp.unk4 = D_8014F820 + 0x12;
 	tmp.unkC = func_800B06C4_BF674;
-	func_800AE454_BD404(&tmp);
+	AddTrigger(&tmp);
 }
 
 void func_800B0830_BF7E0(s32 arg0)

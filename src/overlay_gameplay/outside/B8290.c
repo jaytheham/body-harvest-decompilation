@@ -244,7 +244,7 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	}
 	arg0->unk4 += 9;
 	arg0->unkC = func_800A9DC0_B8D70;
-	func_800AE454_BD404(arg0);
+	AddTrigger(arg0);
 	a1 = D_80052B34->unk0 - alien->unk0;
 	a2 = D_80052B34->unk4 - alien->unk4;
 	alien->unkE = func_80003824_4424(a1, a2);
@@ -307,7 +307,7 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 				callback.unk0 = 2;
 				callback.unk4 = D_8014F820 + 8;
 				callback.unkC = func_800A9E1C_B8DCC;
-				func_800AE454_BD404(&callback);
+				AddTrigger(&callback);
 			}
 
 			func_800CF80C_DE7BC(alien->unk0, alien->unk2, alien->unk4, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);

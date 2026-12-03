@@ -3707,7 +3707,7 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 		*tilePtr = (*tilePtr & 0xFC3F) | 0x380;
 		func_800DF038_EDFE8(sp36, (func_800B84D0_C7480(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
 		func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
-		func_80079910_888C0(arg0);
+		RemoveAlien(arg0);
 		return 1;
 	}
 
@@ -4220,7 +4220,7 @@ void func_800BDDCC_CCD7C(void) {
 	}
 
 	if ((D_80151DD0 == 3) && (D_8013D9AC_14C95C == 0x28) && (currentLevel != 5)) { // call pre-Game Over dialogue only if not on comet (Black Adam death jumps to state 3 for visual effects only)
-		func_80018D7C_1997C(0xE5);
+		PlayDialogue(0xE5);
 	}
 
 	if (D_8013D9AC_14C95C != 0) {
@@ -4232,7 +4232,7 @@ void func_800BDDCC_CCD7C(void) {
 		x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
 		z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
 		value = func_800B84D0_C7480(x, z);
-		func_800C541C_D43CC(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
+		CreateSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
 	}
 
@@ -4243,7 +4243,7 @@ void func_800BDDCC_CCD7C(void) {
 			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
 			value = func_800B84D0_C7480(x, z);
-			func_800C541C_D43CC(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
+			CreateSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
 			value = D_80052A8C;
 		}

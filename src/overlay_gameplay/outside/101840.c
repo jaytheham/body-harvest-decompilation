@@ -1122,7 +1122,7 @@ void func_800F4DB0_103D60(void) {
 								func_800DF848_EE7F8(alienInstances[walker->alienIdx].unk0, alienInstances[walker->alienIdx].unk2, alienInstances[walker->alienIdx].unk4, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
 								func_800F3038_101FE8(i);
 							} else {
-								func_80079910_888C0(walker->alienIdx);
+								RemoveAlien(walker->alienIdx);
 								func_800F375C_10270C(i);
 							}
 						}

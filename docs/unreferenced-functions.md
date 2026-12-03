@@ -38,7 +38,7 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_80006654_7254` | `0x007254` | `0x007254` | [53F0.c](../src/core/53F0.c) |
 | `func_80006710_7310` | `0x007310` | `0x007310` | [53F0.c](../src/core/53F0.c) |
 | `func_80006C4C_784C` | `0x00784C` | `0x00784C` | [53F0.c](../src/core/53F0.c) |
-| `func_80007C78_8878` | `0x008878` | `0x0088B0` | [53F0.c](../src/core/53F0.c) |
+| `PrintConditionReasons` | `0x008878` | `0x0088B0` | [53F0.c](../src/core/53F0.c) |
 | `func_8000C6D0_D2D0` | `0x00D2D0` | `0x00D300` | [AD60.c](../src/core/AD60.c) |
 | `func_8000D26C_DE6C` | `0x00DE6C` | `0x00DE9C` | [animation_channels.c](../src/core/animation_channels.c) |
 | `func_8000DAFC_E6FC` | `0x00E6FC` | `0x00E72C` | [animation_channels.c](../src/core/animation_channels.c) |
@@ -47,7 +47,7 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_80012568_13168` | `0x013168` | `0x013198` | [12C80.c](../src/core/12C80.c) |
 | `func_800125D8_131D8` | `0x0131D8` | `0x013208` | [12C80.c](../src/core/12C80.c) |
 | `func_800126B0_132B0` | `0x0132B0` | `0x0132E0` | [12C80.c](../src/core/12C80.c) |
-| `func_8001286C_1346C` | `0x01346C` | `0x01349C` | [12C80.c](../src/core/12C80.c) |
+| `PrintActiveSounds` | `0x01346C` | `0x01349C` | [12C80.c](../src/core/12C80.c) |
 | `func_80013178_13D78` | `0x013D78` | `0x013DA8` | [12C80.c](../src/core/12C80.c) |
 | `osBbUsbDevGetHandle` | `0x014E00` | `0x014E30` | [12C80.c](../src/core/12C80.c) |
 | `func_80014278_14E78` | `0x014E78` | `0x014EA8` | [12C80.c](../src/core/12C80.c) |
@@ -103,7 +103,7 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_80077E78_48328` | `0x048328` | `0x0484FC` | [40720.c](../src/overlay_gameplay/frontend/40720.c) |
 | `func_80079F30_4A3E0` | `0x04A3E0` | `0x04A5D0` | [40720.c](../src/overlay_gameplay/frontend/40720.c) |
 | `func_8007A754_4AC04` | `0x04AC04` | `0x04ADF4` | [40720.c](../src/overlay_gameplay/frontend/40720.c) |
-| `func_80080588_50A38` | `0x050A38` | `0x0511F8` | [4DC90.c](../src/overlay_gameplay/frontend/4DC90.c) |
+| `SetFrontendLighting` | `0x050A38` | `0x0511F8` | [4DC90.c](../src/overlay_gameplay/frontend/4DC90.c) |
 | `func_80081058_51508` | `0x051508` | `0x051CC8` | [4DC90.c](../src/overlay_gameplay/frontend/4DC90.c) |
 | `GetDotProductVec3f` | `0x053CD0` | `0x054490` | [52690.c](../src/overlay_gameplay/frontend/52690.c) |
 | `func_8008404C_544FC` | `0x0544FC` | `0x054CBC` | [52690.c](../src/overlay_gameplay/frontend/52690.c) |
@@ -192,7 +192,7 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_800CCAD4_DBA84` | `0x0DBA84` | `0x0DC5E4` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800D1A1C_E09CC` | `0x0E09CC` | `0x0E152C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800DDF78_ECF28` | `0x0ECF28` | `0x0EDA88` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
-| `func_800E03FC_EF3AC` | `0x0EF3AC` | `0x0EFF0C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
+| `DumpSpecialEffectsInfo` | `0x0EF3AC` | `0x0EFF0C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E0C8C_EFC3C` | `0x0EFC3C` | `0x0F079C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E26FC_F16AC` | `0x0F16AC` | `0x0F220C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E3738_F26E8` | `0x0F26E8` | `0x0F3248` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
@@ -252,12 +252,12 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_8007C96C_164A2C` | `0x164A2C` | `0x16558C` | [1648A0.c](../src/overlay_gameplay/inside/1648A0.c) |
 | `func_800808AC_16896C` | `0x16896C` | `0x1694CC` | [167C90.c](../src/overlay_gameplay/inside/167C90.c) |
 | `func_800808BC_16897C` | `0x16897C` | `0x1694DC` | [167C90.c](../src/overlay_gameplay/inside/167C90.c) |
-| `func_80081F98_16A058` | `0x16A058` | `0x16ABB8` | [167C90.c](../src/overlay_gameplay/inside/167C90.c) |
+| `PrintInsideDebugMap` | `0x16A058` | `0x16ABB8` | [167C90.c](../src/overlay_gameplay/inside/167C90.c) |
 | `func_80083090_16B150` | `0x16B150` | `0x16BCB0` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
 | `func_800830C0_16B180` | `0x16B180` | `0x16BCE0` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
 | `func_800830F4_16B1B4` | `0x16B1B4` | `0x16BD14` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
 | `func_800834CC_16B58C` | `0x16B58C` | `0x16C0EC` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
-| `func_80083814_16B8D4` | `0x16B8D4` | `0x16C434` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
+| `FreeInsideTripleEffectUnit` | `0x16B8D4` | `0x16C434` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
 | `func_800840F0_16C1B0` | `0x16C1B0` | `0x16CD10` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
 | `func_80085CB4_16DD74` | `0x16DD74` | `0x16E8D4` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |
 | `func_8008972C_1717EC` | `0x1717EC` | `0x17234C` | [16AF30.c](../src/overlay_gameplay/inside/16AF30.c) |

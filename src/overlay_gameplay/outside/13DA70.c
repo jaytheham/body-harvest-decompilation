@@ -194,7 +194,8 @@ void func_8012F2DC_13E28C(u8 *src, u8 *dst, s32 increment)
 	D_80140C78_14FC28 += increment;
 }
 
-s32 func_8012F4E0_13E490(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, u8 arg7)
+// US func_8012F4E0_13E490
+s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, u8 arg7)
 {
 	static s32 D_8015FF88;
 	static s32 D_8015FF90[48];
@@ -395,7 +396,8 @@ s32 func_8012FFB0_13EF60(void)
 }
 
 // End of level state manager
-void func_8013001C_13EFCC(void)
+// US func_8013001C_13EFCC
+void DrawEndOfLevelScreen(void)
 {
 	static s32 D_80160050;
 	static s32 D_80140C7C_14FC2C = 0;
@@ -497,20 +499,20 @@ void func_8013001C_13EFCC(void)
 		switch (language) {
 		case 0:
 		default:
-			func_801306C4_13F674("processor destroyed");
+			DrawEndOfLevelDestroyedBonus("processor destroyed");
 			break;
 		case 2:
-			func_801306C4_13F674("prozessor zerst\x3Art");
+			DrawEndOfLevelDestroyedBonus("prozessor zerst\x3Art");
 			break;
 		case 1:
-			func_801306C4_13F674("processeur d\xe9truit");
+			DrawEndOfLevelDestroyedBonus("processeur d\xe9truit");
 			break;
 		}
 		return;
 
 	case 2:
 		// Show the bonus/score tally screen
-		func_80130BA0_13FB50();
+		DrawEndOfLevelBonus();
 		return;
 
 	case 3:
@@ -542,7 +544,7 @@ void func_8013001C_13EFCC(void)
 		}
 		levelText[0x15] = '\0';
 		func_8012EBC0_13DB70(levelText, &levelText[0x14], levelText);
-		func_80131280_140230(levelText);
+		DrawEndOfLevelTotalScore(levelText);
 		return;
 
 	case 5:
@@ -550,13 +552,13 @@ void func_8013001C_13EFCC(void)
 		switch (language) {
 		case 0:
 		default:
-			func_801306C4_13F674("boss destroyed");
+			DrawEndOfLevelDestroyedBonus("boss destroyed");
 			break;
 		case 2:
-			func_801306C4_13F674("bo\x26 zerst\x3Art");
+			DrawEndOfLevelDestroyedBonus("bo\x26 zerst\x3Art");
 			break;
 		case 1:
-			func_801306C4_13F674("boss d\xe9truit");
+			DrawEndOfLevelDestroyedBonus("boss d\xe9truit");
 			break;
 		}
 		return;
@@ -578,7 +580,7 @@ void func_8013001C_13EFCC(void)
 			func_8012EBC0_13DB70(levelName, " termin\xe9", levelText);
 			break;
 		}
-		func_80131280_140230(levelText);
+		DrawEndOfLevelTotalScore(levelText);
 		break;
 
 	default:
@@ -594,7 +596,8 @@ u32 D_80140C94_14FC44 = 0;
 u32 D_80140C98_14FC48 = 0;
 u32 D_80140C9C_14FC4C = 0;
 u32 D_80140CA0_14FC50 = 0;
-void func_801306C4_13F674(u8 *arg0)
+// US func_801306C4_13F674
+void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 {
 	u8 scoreText[0x18];
 	u8 pad[8];
@@ -615,7 +618,7 @@ void func_801306C4_13F674(u8 *arg0)
 	func_8012EAC0_13DA70(0x2710, scoreText);
 	if (D_80140C88_14FC38 == 0)
 	{
-		temp = func_8012F4E0_13E490(arg0, 0xA, 0x14, 0x47, D_80140C70_14FC20, D_80140C98_14FC48 == 0, D_80140C8C_14FC3C == 0, 0x14);
+		temp = DrawStretchyWord(arg0, 0xA, 0x14, 0x47, D_80140C70_14FC20, D_80140C98_14FC48 == 0, D_80140C8C_14FC3C == 0, 0x14);
 		D_80140C98_14FC48 = temp;
 		D_80140C8C_14FC3C = 1;
 		if (temp != 0)
@@ -625,15 +628,15 @@ void func_801306C4_13F674(u8 *arg0)
 			case 0:
 
 			default:
-				D_80140C9C_14FC4C = func_8012F4E0_13E490("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, D_80140C9C_14FC4C == 0, D_80140C90_14FC40 == 0, 0xC);
+				D_80140C9C_14FC4C = DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, D_80140C9C_14FC4C == 0, D_80140C90_14FC40 == 0, 0xC);
 				break;
 
 			case 2:
-				D_80140C9C_14FC4C = func_8012F4E0_13E490("punkte", 0x12, 0x18, 0x82, D_80140C70_14FC20, D_80140C9C_14FC4C == 0, D_80140C90_14FC40 == 0, 0xC);
+				D_80140C9C_14FC4C = DrawStretchyWord("punkte", 0x12, 0x18, 0x82, D_80140C70_14FC20, D_80140C9C_14FC4C == 0, D_80140C90_14FC40 == 0, 0xC);
 				break;
 
 			case 1:
-				D_80140C9C_14FC4C = func_8012F4E0_13E490("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, D_80140C9C_14FC4C == 0, D_80140C90_14FC40 == 0, 0xC);
+				D_80140C9C_14FC4C = DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, D_80140C9C_14FC4C == 0, D_80140C90_14FC40 == 0, 0xC);
 				break;
 			}
 
@@ -641,33 +644,33 @@ void func_801306C4_13F674(u8 *arg0)
 		}
 		if (D_80140C9C_14FC4C != 0)
 		{
-			D_80140CA0_14FC50 = func_8012F4E0_13E490(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, D_80140CA0_14FC50 == 0, D_80140C94_14FC44 == 0, 0x34);
+			D_80140CA0_14FC50 = DrawStretchyWord(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, D_80140CA0_14FC50 == 0, D_80140C94_14FC44 == 0, 0x34);
 			D_80140C94_14FC44 = 1;
 		}
 	}
 	else
 	{
-		D_80140C98_14FC48 = func_8012F4E0_13E490(arg0, 0xA, 0x14, 0x47, D_80140C70_14FC20, D_80140C98_14FC48 == 0, D_80140C8C_14FC3C == 0, 8);
+		D_80140C98_14FC48 = DrawStretchyWord(arg0, 0xA, 0x14, 0x47, D_80140C70_14FC20, D_80140C98_14FC48 == 0, D_80140C8C_14FC3C == 0, 8);
 		D_80140C8C_14FC3C = 1;
 		switch (D_800313D0_31FD0)
 		{
 		case 0:
 
 		default:
-			func_8012F4E0_13E490("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
+			DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
 			break;
 
 		case 2:
 			new_var = "punkte";
-			func_8012F4E0_13E490(new_var, 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
+			DrawStretchyWord(new_var, 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
 			break;
 
 		case 1:
-			func_8012F4E0_13E490("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
+			DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
 			break;
 		}
 
-		func_8012F4E0_13E490(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, 0, 0, 0x20);
+		DrawStretchyWord(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, 0, 0, 0x20);
 	}
 	func_800033D4_3FD4(0xD000, 0);
 	temp = 1;
@@ -705,7 +708,8 @@ void func_801306C4_13F674(u8 *arg0)
 	}
 }
 
-void func_80130BA0_13FB50(void)
+// US func_80130BA0_13FB50
+void DrawEndOfLevelBonus(void)
 {
 	static u32 D_80140CA4_14FC54 = 1;
 	static u32 D_80140CA8_14FC58 = 0;
@@ -857,11 +861,11 @@ void func_80130BA0_13FB50(void)
 	}
 
 	if (D_80140CA8_14FC58 == 0) {
-		D_80140CB0_14FC60 = func_8012F4E0_13E490("bonus", 0xA, 0x14, 0x26, D_80140C70_14FC20,
+		D_80140CB0_14FC60 = DrawStretchyWord("bonus", 0xA, 0x14, 0x26, D_80140C70_14FC20,
 			D_80140CB0_14FC60 == 0, D_80140CAC_14FC5C == 0, 0x14);
 		D_80140CAC_14FC5C = 1;
 	} else {
-		D_80140CB0_14FC60 = func_8012F4E0_13E490("bonus", 0xA, 0x14, 0x26, D_80140C70_14FC20,
+		D_80140CB0_14FC60 = DrawStretchyWord("bonus", 0xA, 0x14, 0x26, D_80140C70_14FC20,
 			D_80140CB0_14FC60 == 0, D_80140CAC_14FC5C == 0, 8);
 		D_80140CAC_14FC5C = 1;
 	}
@@ -871,17 +875,17 @@ void func_80130BA0_13FB50(void)
 	bonusScore = D_800313D0_31FD0; switch (bonusScore) {
 	case 0:
 	default:
-		func_8012F4E0_13E490("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
+		DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
 		break;
 	case 2:
-		func_8012F4E0_13E490("punkte", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
+		DrawStretchyWord("punkte", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
 		break;
 	case 1:
-		func_8012F4E0_13E490("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
+		DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
 		break;
 	}
 
-	func_8012F4E0_13E490(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, 0, 0, 0x20);
+	DrawStretchyWord(scoreText, 0x14, 0x1E, 0xA2, D_80140C74_14FC24, 0, 0, 0x20);
 
 	if (isButtonNewlyPressed(0, 0xD000) != 0) {
 		if ((D_80140CB0_14FC60 == 0) || (D_80160058 < 3)) {
@@ -904,7 +908,8 @@ void func_80130BA0_13FB50(void)
 	}
 }
 
-void func_80131280_140230(u8 *arg0)
+// US func_80131280_140230
+void DrawEndOfLevelTotalScore(u8 *arg0)
 {
 	static u32 D_80140CB4_14FC64 = 1;
 	static u32 D_80140CB8_14FC68 = 0;
@@ -944,20 +949,20 @@ void func_80131280_140230(u8 *arg0)
 	func_8012EAC0_13DA70(func_8012FFB0_13EF60(), scoreText);
 
 	if (D_80140CB8_14FC68 == 0) {
-		temp = func_8012F4E0_13E490(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, D_80140CC0_14FC70 == 0, D_80140CBC_14FC6C == 0, 0x14);
+		temp = DrawStretchyWord(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, D_80140CC0_14FC70 == 0, D_80140CBC_14FC6C == 0, 0x14);
 		D_80140CC0_14FC70 = temp;
 		D_80140CBC_14FC6C = 1;
 		if (temp != 0) {
 			switch (D_800313D0_31FD0) {
 			case 0:
 			default:
-				D_80140CC8_14FC78 = func_8012F4E0_13E490("total", 0x12, 0x18, 0x50, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
+				D_80140CC8_14FC78 = DrawStretchyWord("total", 0x12, 0x18, 0x50, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
 				break;
 			case 2:
-				D_80140CC8_14FC78 = func_8012F4E0_13E490("gesamtpunkte", 0xF, 0x18, 0x6E, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
+				D_80140CC8_14FC78 = DrawStretchyWord("gesamtpunkte", 0xF, 0x18, 0x6E, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
 				break;
 			case 1:
-				D_80140CC8_14FC78 = func_8012F4E0_13E490("score", 0x12, 0x18, 0x6E, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
+				D_80140CC8_14FC78 = DrawStretchyWord("score", 0x12, 0x18, 0x6E, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
 				break;
 			}
 
@@ -967,7 +972,7 @@ void func_80131280_140230(u8 *arg0)
 		switch (D_800313D0_31FD0) {
 		case 0:
 		default:
-			func_8012F4E0_13E490("score", 0x12, 0x18, D_80140CDC_14FC8C, D_80140C70_14FC20, 0, 0, 0);
+			DrawStretchyWord("score", 0x12, 0x18, D_80140CDC_14FC8C, D_80140C70_14FC20, 0, 0, 0);
 			break;
 		case 1:
 			break;
@@ -981,25 +986,25 @@ void func_80131280_140230(u8 *arg0)
 		u32 *textDone = &D_80140CC0_14FC70;
 
 		if (!*textDone) {
-			D_80140CC0_14FC70 = func_8012F4E0_13E490(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, *textDone == 0, D_80140CBC_14FC6C == 0, 8);
+			D_80140CC0_14FC70 = DrawStretchyWord(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, *textDone == 0, D_80140CBC_14FC6C == 0, 8);
 			D_80140CBC_14FC6C = 1;
 
 			switch (D_800313D0_31FD0) {
 			case 0:
 			default:
-				func_8012F4E0_13E490("total", 0x12, 0x18, 0x50, D_80140C70_14FC20, 1, 0, 8);
-				func_8012F4E0_13E490("score", 0x12, 0x18, 0x6E, D_80140C70_14FC20, 1, 0, 8);
+				DrawStretchyWord("total", 0x12, 0x18, 0x50, D_80140C70_14FC20, 1, 0, 8);
+				DrawStretchyWord("score", 0x12, 0x18, 0x6E, D_80140C70_14FC20, 1, 0, 8);
 				break;
 			case 2:
-				func_8012F4E0_13E490("gesamtpunkte", 0xF, 0x18, 0x6E, D_80140C70_14FC20, 1, 0, 8);
+				DrawStretchyWord("gesamtpunkte", 0xF, 0x18, 0x6E, D_80140C70_14FC20, 1, 0, 8);
 				break;
 			case 1:
-				func_8012F4E0_13E490("score", 0x12, 0x18, 0x50, D_80140C70_14FC20, 1, 0, 8);
-				func_8012F4E0_13E490("total", 0x12, 0x18, 0x6E, D_80140C70_14FC20, 1, 0, 8);
+				DrawStretchyWord("score", 0x12, 0x18, 0x50, D_80140C70_14FC20, 1, 0, 8);
+				DrawStretchyWord("total", 0x12, 0x18, 0x6E, D_80140C70_14FC20, 1, 0, 8);
 				break;
 			}
 
-			func_8012F4E0_13E490(scoreText, 0x14, 0x1E, 0x91, D_80140C74_14FC24, 1, 0, 0x28);
+			DrawStretchyWord(scoreText, 0x14, 0x1E, 0x91, D_80140C74_14FC24, 1, 0, 0x28);
 		}
 	}
 

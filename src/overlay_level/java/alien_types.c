@@ -96,7 +96,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		func_80089574_98524, /* unk5C */
+		OnDeathHandlerHuman, /* unk5C */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x02] */
@@ -1221,7 +1221,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x0, /* unk58 */
 		0x0, /* unk5A */
 		0x00, /* pad5B */
-		func_8008B8E4_9A894, /* unk5C */
+		OnDeathHandlerProcessor, /* unk5C */
 		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1B] */

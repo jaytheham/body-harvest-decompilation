@@ -293,7 +293,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 
 				func_800DEA08_ED9B8(sp70, sp6E, sp6C, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
 				func_800DE9B8_ED968(sp70, sp6E, sp6C, 0x64);
-				func_800C541C_D43CC(sp70, sp6E, sp6C, (s8)(s32)(((-arg5) / 2)), -0x28, (s32)(negArg7 / 2), 0x1E, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
+				CreateSparksEffect(sp70, sp6E, sp6C, (s8)(s32)(((-arg5) / 2)), -0x28, (s32)(negArg7 / 2), 0x1E, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 
 				sp70 = (s16)(s32)(entry->unk0 + (arg5 / 2));
 				sp6E = (s16)(s32)(entry->unk4 + (arg6 / 2));
@@ -309,13 +309,13 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 				
 				negArg7 = -arg7;
 				func_800DEA08_ED9B8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
-				func_800C541C_D43CC((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
+				CreateSparksEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 				func_800DE9B8_ED968((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x64);
 			} else if (entry->unk20 == 0x28) {
 			}
 		}
 	} else if (((s32)arg1->unk8 >> 8) & 0x1000) {
-		entry->unk2E = func_800C2D50_D1D00((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
+		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
 		if (entry->unk20 == 0x5C) {
 			entry->unk2C = func_800D49CC_E397C((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
@@ -415,11 +415,11 @@ void func_801238DC_13288C(s16 arg0) {
 
 		switch (buildingIndex - 0x5C) {
 			case 5:
-				func_800D76A8_E6658(D_8015EB90[arg0].unk2C);
+				KillMiniPhotonEffect(D_8015EB90[arg0].unk2C);
 				break;
 			case 4:
 			case 7:
-				func_800D7FB4_E6F64(D_8015EB90[arg0].unk2C);
+				KillFireBallEffect(D_8015EB90[arg0].unk2C);
 				break;
 			case 0:
 				func_800D4A78_E3A28(D_8015EB90[arg0].unk2C);
@@ -493,7 +493,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			// Play sound effect at vehicle position
 			func_801371B8_146168(0, 0x185, arg0->unk0, arg0->unk2, arg0->unk4, x + ((f32)(func_800038E0_44E0() % 100) / div));
 			// Spawn particle effect at vehicle position
-			func_800C7924_D68D4(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, sp44, vehicleTypes[arg0->unk1A].unk36 * 2, slot, 1);
+			CreateExplosionChunk(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, sp44, vehicleTypes[arg0->unk1A].unk36 * 2, slot, 1);
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
@@ -501,7 +501,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	{
 		osSyncPrintf(D_80145088_154038);
 		// Create nuke
-		func_800D6ADC_E5A8C(arg0->unk0, arg0->unk2, arg0->unk4, 5);
+		CreateNukeEffect(arg0->unk0, arg0->unk2, arg0->unk4, 5);
 		// If player is in a vehicle
 		if (D_80052B34->unk1A != 0)
 		{
@@ -2428,13 +2428,13 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				}
 
 				if ((spE6 == 0xD) || (spE6 == 0xE)) {
-					func_800C541C_D43CC((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
+					CreateSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0x73, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xC8, 0x50, 0x64);
 				}
 
 				if ((spE6 == 0xF) || (spE6 == 0x10)) {
-					func_800C541C_D43CC((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
+					CreateSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0xFF, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xFF, 0xFF, 0x96);
 				}
@@ -3132,7 +3132,7 @@ void func_8012B26C_13A21C(void)
               height = func_800038E0_44E0() & 0xFFFF;
               data.random = func_800038E0_44E0() & 0xFFFF;
               randG = func_800038E0_44E0();
-              func_800CA5EC_D959C((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0, (u8) ((height % 0x10) + 0xB6), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
+              CreateSpurtEffect((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0, (u8) ((height % 0x10) + 0xB6), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
             }
               func_800DEA08_ED9B8((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x12C, -8, 1, 0x10, 0xC0, 0, 0xBE, 0x1E);
               func_80137130_1460E0(0, 0xF4, (s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8);
@@ -3288,7 +3288,7 @@ void func_8012B26C_13A21C(void)
               height = func_800038E0_44E0() & 0xFFFF;
               data.random = func_800038E0_44E0() & 0xFFFF;
               randG = func_800038E0_44E0();
-              func_800CA5EC_D959C((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0xA0, (u8) ((height % 0x10) + 0xA0), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
+              CreateSpurtEffect((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0xA0, (u8) ((height % 0x10) + 0xA0), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
               func_800DEA08_ED9B8((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, 0x12C, -8, 1, 0x10, 0xC0, 0xA0, 0xA0, 0x1E);
               func_80137130_1460E0(0, 0xF4, (s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8);
               func_80137130_1460E0(0, 0xAD, (s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8);

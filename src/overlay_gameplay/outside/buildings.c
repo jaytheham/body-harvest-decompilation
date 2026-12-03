@@ -768,7 +768,7 @@ Unk80148620 *func_801176B0_126660(void)
   return NULL;
 }
 
-// AI - Bounds vehicleInstances[arg2] via func_801165FC_1255AC; func_80079910_888C0 on overlapping alienInstances.
+// AI - Bounds vehicleInstances[arg2] via func_801165FC_1255AC; RemoveAlien on overlapping alienInstances.
 void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 	s16 centerX;
 	s16 centerY;
@@ -825,7 +825,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 			alienInstances[alienId].unk4 < maxZ + radius &&
 			minZ - radius < alienInstances[alienId].unk4 &&
 			!(alienInstances[alienId].unk20 & ALIEN_FLAG_UNKL)) {
-			func_80079910_888C0(alienId);
+			RemoveAlien(alienId);
 		}
 	}
 }
@@ -974,7 +974,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 		if (D_8015EB78 == 0) {
 			if (currentLevel != 1 || building->keyId != 0x2E ||
 				func_8000726C_7E6C(0xA) == 0) {
-				func_8001A650_1B250(0);
+				ShowMessage(0);
 			}
 			D_8015EB78 = 0xC8;
 			osSyncPrintf(D_80144E68_153E18, building->keyId);
@@ -1828,8 +1828,8 @@ void func_8011A604_1295B4(void) {
 				}
 				if (!(D_80052A8C & 1)) {
 					y = yTerrain;
-					func_800C541C_D43CC(xPos, yTerrain, zPos, 0, 0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0x6A, 0x53, 0);
-					func_800C541C_D43CC(xPos, y, zPos, 0, -0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0xFF, 0xFF, 0);
+					CreateSparksEffect(xPos, yTerrain, zPos, 0, 0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0x6A, 0x53, 0);
+					CreateSparksEffect(xPos, y, zPos, 0, -0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0xFF, 0xFF, 0);
 				}
 			}
 		} else {
@@ -2011,11 +2011,11 @@ s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 	}
 	if (alienInstances[arg1].unk24 == 1) {
 		func_800765C4_85574(alienInstances[arg1].unk3F);
-		func_80079910_888C0(arg1);
+		RemoveAlien(arg1);
 		return 0;
 	}
 	if (buildingInstances[arg0].unk7 < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
-		func_80079910_888C0(arg1);
+		RemoveAlien(arg1);
 		buildingInstances[arg0].unk7++;
 		if (buildingInstances[arg0].unk11 == -1) {
 			D_8015EA18++;

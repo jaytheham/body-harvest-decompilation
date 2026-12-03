@@ -149,7 +149,8 @@ s16 func_80017394_17F94(u8 *arg0, s16 arg1)
 	return width;
 }
 
-void func_80017490_18090(u8 *text) {
+// US func_80017490_18090
+void DrawDialogueText(u8 *text) {
 	u8 wordBuffer[32];
 	s32 offset;
 	s32 wordLength = 0;
@@ -294,7 +295,8 @@ void func_80017AE0_186E0(void) {
 	D_80034484_35084 = 0;
 }
 
-void func_80017B08_18708(s32 arg0) {
+// US func_80017B08_18708
+void SetTalkyIndex(s32 arg0) {
 	D_8006C55C = 0;
 	D_8006C558 = arg0;
 	osSyncPrintf("--------talkyIndex=%d\n", D_8006C558);
@@ -323,7 +325,8 @@ void func_80017BF8_187F8(short arg0)
 	func_800101F0_10DF0(&D_80266E80, (((s32)&dialoguePortraitsSegAddr[0x1400] & 0xFFFFFF) + offset) + animationDataRomStart, 0x200);
 }
 
-s16 func_80017CA4_188A4(void) {
+// US func_80017CA4_188A4
+s16 UpdateDialogue(void) {
 	static s32 arrowPhase = 0;
 	static u16 mouthShape;
 	static u16 animationTick;
@@ -381,10 +384,10 @@ s16 func_80017CA4_188A4(void) {
 			D_8003447C_3507C = 0;
 			if (D_8004771C == -1) {
 				osSyncPrintf("Playing dialogue for testing\n");
-				func_80018D7C_1997C(D_8004771A);
+				PlayDialogue(D_8004771A);
 				D_80034480_35080 = 0xFFFF;
 			} else if (D_80034480_35080 != 0xFFFF) {
-				func_80018D7C_1997C(D_80034480_35080);
+				PlayDialogue(D_80034480_35080);
 			} else {
 				func_8001A024_1AC24();
 				D_80034484_35084 = 0;
@@ -398,31 +401,31 @@ s16 func_80017CA4_188A4(void) {
 			switch (D_800313D0_31FD0) {
 			default:
 			case 0:
-				func_80017490_18090(D_80033CC0_348C0[0]);
+				DrawDialogueText(D_80033CC0_348C0[0]);
 				break;
 			case 2:
-				func_80017490_18090(D_80033CC0_348C0[4]);
+				DrawDialogueText(D_80033CC0_348C0[4]);
 				break;
 			case 1:
-				func_80017490_18090(D_80033CC0_348C0[2]);
+				DrawDialogueText(D_80033CC0_348C0[2]);
 				break;
 			}
 		} else {
 			switch (D_800313D0_31FD0) {
 			default:
 			case 0:
-				func_80017490_18090(D_80033CC0_348C0[1]);
+				DrawDialogueText(D_80033CC0_348C0[1]);
 				break;
 			case 2:
-				func_80017490_18090(D_80033CC0_348C0[5]);
+				DrawDialogueText(D_80033CC0_348C0[5]);
 				break;
 			case 1:
-				func_80017490_18090(D_80033CC0_348C0[3]);
+				DrawDialogueText(D_80033CC0_348C0[3]);
 				break;
 			}
 		}
 	} else {
-		func_80017490_18090(D_80034460_35060);
+		DrawDialogueText(D_80034460_35060);
 	}
 
 	if (D_8006C55E == 1) {
@@ -445,7 +448,7 @@ s16 func_80017CA4_188A4(void) {
 				D_80053C8C = D_80052AD8;
 				animationTick = 0;
 			} else {
-				func_8001A160_1AD60();
+				DrawYesNoPrompt();
 			}
 		} else if ((isButtonNewlyPressed(0, 0xC000) != 0) && (D_8003449C_3509C == 0x18)) {
 			if ((func_8000C670_D270(D_8006C55A) != 0) || (func_8000C6C4_D2C4() != 0)) {
@@ -615,7 +618,8 @@ void func_80018D58_19958(void) {
 }
 
 // Play dialogue with index arg0
-void func_80018D7C_1997C(u16 arg0) {
+// US func_80018D7C_1997C
+void PlayDialogue(u16 arg0) {
 	u8 dialogueIndex;
 	s32 character;
 
@@ -623,14 +627,14 @@ void func_80018D7C_1997C(u16 arg0) {
 	osSyncPrintf("PlayDialogue: %d\n", arg0);
 	if (!(D_800313C8 & 8) && !(D_80052ACD & 0x10)) {
 		if (arg0 >= 0xCD) {
-			func_80019F80_1AB80();
+			InitCommsMessages();
 			dialogueIndex = arg0 - 0xCD;
 			character = D_80034460_35060[D_8006C550[dialogueIndex]];
 			switch (character) {
 			case 0x26:
 				D_80034484_35084 = 1;
 				D_8003447C_3507C = 0;
-				func_80017B08_18708(dialogueIndex);
+				SetTalkyIndex(dialogueIndex);
 				func_80015380_15F80(dialogueIndex);
 				if (dialogueIndex < 0x26) {
 					D_80034480_35080 = dialogueIndex;
@@ -638,7 +642,7 @@ void func_80018D7C_1997C(u16 arg0) {
 				D_80034478_35078 = 0;
 				break;
 			case 0x25:
-				func_80019EA8_1AAA8(dialogueIndex);
+				SetMailMessageIndex(dialogueIndex);
 				func_8001A024_1AC24();
 				return;
 			}
@@ -648,11 +652,11 @@ void func_80018D7C_1997C(u16 arg0) {
 					D_80034460_35060[D_8006C550[dialogueIndex]],
 					D_80034460_35060[D_8006C550[dialogueIndex] + 1],
 					D_80034460_35060[D_8006C550[dialogueIndex] + 2]);
-				D_8006C570 = func_8001A37C_1AF7C(&D_80034460_35060[D_8006C550[dialogueIndex]]);
+				D_8006C570 = ParseKeyNumber(&D_80034460_35060[D_8006C550[dialogueIndex]]);
 				D_80034494_35094 = 1;
 				D_80034490_35090 = 1;
 				D_80034498_35098 = 0;
-				func_80017B08_18708(dialogueIndex);
+				SetTalkyIndex(dialogueIndex);
 				return;
 			}
 			if (D_80034460_35060[D_8006C550[dialogueIndex] + 1] == 0x24) {
@@ -666,7 +670,7 @@ void func_80018D7C_1997C(u16 arg0) {
 			osSyncPrintf("Index:%d\n", arg0);
 			osSyncPrintf("Offset:%d\n", D_8006C550[arg0]);
 			if (D_80034460_35060[D_8006C550[arg0]] == 0x5E) {
-				D_8006C570 = func_8001A37C_1AF7C(&D_80034460_35060[D_8006C550[arg0]]);
+				D_8006C570 = ParseKeyNumber(&D_80034460_35060[D_8006C550[arg0]]);
 				osSyncPrintf("keyNumber =%d\n", D_8006C570, &D_8006C570);
 				D_80034498_35098 = 0;
 				D_80034494_35094 = 1;
@@ -678,7 +682,7 @@ void func_80018D7C_1997C(u16 arg0) {
 				osSyncPrintf("\n");
 				osSyncPrintf("wayPoint x: %d z: %d\n", D_8006C56D, D_8006C56E);
 			}
-			func_80017B08_18708(arg0);
+			SetTalkyIndex(arg0);
 		}
 	}
 }
@@ -798,7 +802,8 @@ s32 arg1;
 	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
 }
 
-void func_80019EA8_1AAA8(u8 arg0) {
+// US func_80019EA8_1AAA8
+void SetMailMessageIndex(u8 arg0) {
 	D_80034478_35078 = 1;
 	D_80034480_35080 = arg0;
 	osSyncPrintf("3)Changing mailMessageIndex=%d\n", D_80034480_35080, arg0);
@@ -808,7 +813,7 @@ void func_80019EA8_1AAA8(u8 arg0) {
 }
 
 void func_80019F08_1AB08(void) {
-	func_80019F80_1AB80();
+	InitCommsMessages();
 	D_80034484_35084 = 1;
 	D_8003447C_3507C = 1;
 	D_8006C55C = 0;
@@ -821,7 +826,8 @@ void func_80019F08_1AB08(void) {
 	func_8000C6B8_D2B8(0);
 }
 
-void func_80019F80_1AB80(void) {
+// US func_80019F80_1AB80
+void InitCommsMessages(void) {
 	D_80034464_35064 = D_80034460_35060;
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
@@ -843,9 +849,9 @@ void func_8001A024_1AC24(void) {
 void func_8001A068_1AC68(void) {
 	if ((func_80017B78_18778() == 0xFFFF) && ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_INSIDE)) && (func_80017B78_18778() != 1)) {
 		if (D_80034478_35078 != 0) {
-			func_80019F80_1AB80();
+			InitCommsMessages();
 			D_80034484_35084 = 1;
-			func_80018D7C_1997C(D_80034480_35080);
+			PlayDialogue(D_80034480_35080);
 			D_80034478_35078 = 0;
 			return;
 		}
@@ -865,7 +871,8 @@ void func_8001A130_1AD30() {
 	}
 }
 
-void func_8001A160_1AD60(void) {
+// US func_8001A160_1AD60
+void DrawYesNoPrompt(void) {
 	drawText("\n");
 	D_80034498_35098 = 0;
 	if (currentControllerStates[CONTROLLER_ONE].stick_x >= 0x1F) {
@@ -920,7 +927,8 @@ void func_8001A160_1AD60(void) {
 	}
 }
 
-s32 func_8001A37C_1AF7C(char *arg0) {
+// US func_8001A37C_1AF7C
+s32 ParseKeyNumber(char *arg0) {
 	s32 var_s0;
 	s32 sp20;
 

@@ -7029,7 +7029,7 @@ void func_8007290C_15A9CC(void)
 	}
 
 	func_8008BAA0_173B60();
-	func_80013720_14320();
+	PlayHouseMusic();
 	func_80011858_12458(currentLevel, D_800A5720);
 	D_800EAE90 = func_800105F0_111F0(D_800D6460, &D_800E7490, &D_800EAD90, &D_800EAE98, currentLevel, &D_800EAC90);
 	D_800E65A8 = 1;
@@ -9291,7 +9291,7 @@ void func_800787E8_1608A8(u8 arg0, u8 arg1) {
 				D_800E65A8 &= ~0x20;
 				if (D_800E65BC[arg0].unk40 & 0x02000000) {
 					osSyncPrintf(&D_800A4470_18C530, D_800EAE90);
-					func_80018D7C_1997C(((D_800E66A8[arg1].unk2C & 0xFC) >> 2) + D_800EAE90 - 2);
+					PlayDialogue(((D_800E66A8[arg1].unk2C & 0xFC) >> 2) + D_800EAE90 - 2);
 					D_800E65A8 |= 0x400;
 				} else {
 					func_8007A8AC_16296C(1);
@@ -10257,7 +10257,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 								D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
 							}
 						} else {
-							func_80008C44_9844(eventId);
+							QueueDelayedPowerUp(eventId);
 							osSyncPrintf(D_800A49A0_18CA60, eventId);
 						}
 
@@ -10283,7 +10283,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 					if (!((currentLevel == 1) && (eventId == 9))) {
 						func_8008DCF4_175DB4(eventId);
 					}
-				} else if (func_80008478_9078() != 0) {
+				} else if (CheckForCutscenes() != 0) {
 					D_800E65A8 |= 0x100;
 					D_800E65B8 = 1;
 				}
@@ -10316,7 +10316,7 @@ void func_8007AE40_162F00(void)
 		return;
 	}
 
-	if (func_80008478_9078() != 0)
+	if (CheckForCutscenes() != 0)
 	{
 		osSyncPrintf(D_800A49D4_18CA94);
 		D_800E65A8 |= 0x100;
@@ -10377,7 +10377,7 @@ void func_8007B124_1631E4(s32 arg0) {
 		D_800E65D8 = 1;
 		func_80080168_168228(D_800E66A8[arg0].unk2, D_800E66A8[arg0].unk6, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
-		func_80018D7C_1997C((u16)func_8000851C_911C(D_800E6632));
+		PlayDialogue((u16)GetCharacterDialogueResponse(D_800E6632));
 		return;
 	}
 	func_8007AE40_162F00();
