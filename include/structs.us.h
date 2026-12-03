@@ -1286,7 +1286,9 @@ typedef struct {
 	/* 0x04 */ u8 pad04[0x4];
 	/* 0x08 */ s32 unk8;
 	/* 0x0C */ s16 unkC;
-	/* 0x0E */ u8 pad0E[0x6];
+	/* 0x0E */ s16 frontalArmour;
+	/* 0x10 */ s16 sideArmour;
+	/* 0x12 */ s16 rearArmour;
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
@@ -1523,7 +1525,9 @@ typedef struct {
 	/* 0x04 */ u8 pad4[0x4];
 	/* 0x08 */ s32 unk8;
 	/* 0x0C */ s16 unkC;
-	/* 0x0E */ u8 pad0E[0x6];
+	/* 0x0E */ s16 frontalArmour;
+	/* 0x10 */ s16 sideArmour;
+	/* 0x12 */ s16 rearArmour;
 	/* 0x14 */ u16 unk14;
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
@@ -1566,7 +1570,8 @@ typedef struct {
 	/* 0x53 */ u8 detailProp;
 	/* 0x54 */ u8 unk54;
 	/* 0x55 */ u8 unk55;
-	/* 0x56 */ u8 pad56[2];
+	/* 0x56 */ u8 sideGrip;
+	/* 0x57 */ u8 grip;
 	/* 0x58 */ u8 unk58;
 	/* 0x59 */ u8 unk59;
 	/* 0x5A */ u8 pad5A[0x2];
