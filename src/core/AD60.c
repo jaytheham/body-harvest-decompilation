@@ -84,7 +84,9 @@ s8 D_80031720_32320[] = {
 	0, 10, 4, 8, 0, 10, -2, 14, -2, 12, -1, 16, -1, 16, -1, 16,
 };
 
-void func_8000A160_AD60(void) {
+// US func_8000A160_AD60 (src: GUESS, medium)
+// EU func_8000A190_AD90
+void InitTextRenderer(void) {
 	D_80053C98 = 0;
 	guOrtho(&D_80052B60, 0.0f, 320.0f, 240.0f, 0.0f, 0.0f, 1000.0f, 1.0f);
 	guLookAt(&D_80052BA0, (f32)D_80053C84, (f32)D_80053C86, 1.0f, (f32)D_80053C84, (f32)D_80053C86, 0.0f, 0.0f, 1.0f, 0.0f);
@@ -105,7 +107,7 @@ void func_8000A160_AD60(void) {
 	D_80053C86 = 0;
 	D_80053C94 = 0x1E;
 	D_80053C96 = 0x122;
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 }
 
 s32 func_8000A2B8_AEB8(u8 *arg0, s16 arg1) {
@@ -158,7 +160,9 @@ s32 func_8000A2B8_AEB8(u8 *arg0, s16 arg1) {
 	return result;
 }
 
-void func_8000A3DC_AFDC(s16 arg0, s8 *arg1)
+// US func_8000A3DC_AFDC (src: GUESS, medium)
+// EU func_8000A40C_B00C
+void EncodeTextCodeValue(s16 arg0, s8 *arg1)
 {
 	u8 low;
 	s8 high;
@@ -423,25 +427,25 @@ void drawText(char *arg0, ...) {
 		}
 		case 'X': {
 			*out++ = 0x19;
-			func_8000A3DC_AFDC((s16)(va_arg(args, s32) >> 2), out);
+			EncodeTextCodeValue((s16)(va_arg(args, s32) >> 2), out);
 			out += 2;
 			break;
 		}
 		case 'Y': {
 			*out++ = 0x17;
-			func_8000A3DC_AFDC((s16)(va_arg(args, s32) >> 2), out);
+			EncodeTextCodeValue((s16)(va_arg(args, s32) >> 2), out);
 			out += 2;
 			break;
 		}
 		case 'H': {
 			*out++ = 0x1B;
-			func_8000A3DC_AFDC(va_arg(args, s32), out);
+			EncodeTextCodeValue(va_arg(args, s32), out);
 			out += 2;
 			break;
 		}
 		case 'V': {
 			*out++ = 0x1C;
-			func_8000A3DC_AFDC(va_arg(args, s32), out);
+			EncodeTextCodeValue(va_arg(args, s32), out);
 			out += 2;
 			break;
 		}
@@ -460,7 +464,9 @@ void drawText(char *arg0, ...) {
 }
 
 
-void func_8000AFDC_BBDC(void)
+// US func_8000AFDC_BBDC (src: GUESS, high)
+// EU func_8000B00C_BC0C
+void ClearTextBuffer(void)
 {
 	s32 i;
 	D_80053BE2 = 0;

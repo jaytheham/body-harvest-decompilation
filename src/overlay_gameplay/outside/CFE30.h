@@ -81,7 +81,7 @@ void func_800DDE1C_ECDCC(u8 arg0, u8 arg1);
 /* Word argument view for an already normalized particle ID. */
 void func_800DDE1C_ECDCC_S32(s32 arg0, u8 arg1);
 void func_800DDEE0_ECE90(u8 arg0, u8 arg1);
-s32 func_800D99F4_E89A4(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s32 CreateGroupEffect(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_800D9A8C_E8A3C(s16 arg0, s32 arg1, s16 arg2);
 void func_800D9C60_E8C10(s16 arg0);
 void func_800D9754_E8704(s16 arg0);
@@ -132,7 +132,7 @@ void DrawZBufferedEffects(void);
 void DrawScreenFlash(void);
 void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800E6A38_F59E8(void);
-void func_800E7660_F6610(void);
+void SetZBufferedEffectRenderState(void);
 void func_800C927C_D822C(u8 arg0);
 void func_800CF174_DE124(Vec3f *arg0, u8 arg1);
 void func_800C10C0_D0070(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2);
@@ -186,7 +186,7 @@ u8 CreateSpurtEffect(s16, s16, s16, s8, s8, s8, u8, u16, u8, u8, u8, u8, u8, u8)
 void func_800CA1B0_D9160(u8 arg0);
 void func_800CA848_D97F8(u8 arg0);
 s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, Gfx *arg6, u8 arg7);
-void func_800C7E18_D6DC8(void);
+void CreateBridgeExplosionChunks(void);
 void func_800C80F0_D70A0(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
 void func_800C8184_D7134(s8 arg0, s8 arg1, s8 arg2, s16 arg3);
 void func_800C820C_D71BC(s8 arg0, s8 arg1, s8 arg2, s16 arg3);

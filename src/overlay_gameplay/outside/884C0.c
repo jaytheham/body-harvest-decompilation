@@ -509,7 +509,9 @@ void RemoveAlien(s32 arg0)
 	}
 }
 
-s16 func_80079B74_88B24(Unk8014DD50 *arg0) {
+// US func_80079B74_88B24 (src: GUESS, medium)
+// EU func_80079BA4_89684
+s16 AllocateActiveObjectComponentTree(Unk8014DD50 *arg0) {
 	s16 idx;
 
 	if (D_8014ECD0 == 0x78) {
@@ -523,10 +525,10 @@ s16 func_80079B74_88B24(Unk8014DD50 *arg0) {
 	D_8014DD50[idx] = *arg0;
 
 	if (arg0->unkC != -1) {
-		D_8014DD50[idx].unkC = func_80079B74_88B24(arg0 + 1);
+		D_8014DD50[idx].unkC = AllocateActiveObjectComponentTree(arg0 + 1);
 	}
 	if (arg0->unkD != -1) {
-		D_8014DD50[idx].unkD = func_80079B74_88B24(arg0 + D_8014DD50[idx].unkD);
+		D_8014DD50[idx].unkD = AllocateActiveObjectComponentTree(arg0 + D_8014DD50[idx].unkD);
 	}
 	return idx;
 }
@@ -557,14 +559,14 @@ s32 AddActiveObjectComponent(s32 arg0) {
 	D_8014DD50[idx].unkD = -1;
 
 	if (alienTypes[type].unk44 != 0) {
-		D_8014DD50[idx].unkC = func_80079B74_88B24((Unk8014DD50 *)alienTypes[type].unk44);
+		D_8014DD50[idx].unkC = AllocateActiveObjectComponentTree((Unk8014DD50 *)alienTypes[type].unk44);
 	} else {
 		D_8014DD50[idx].unkC = -1;
 	}
 
 	if (D_8014D300 != 0) {
 		alienInstances[arg0].unkC = -1;
-		func_80079DC0_88D70(idx);
+		FreeActiveObjectComponentTree(idx);
 		return 0;
 	}
 
@@ -572,7 +574,9 @@ s32 AddActiveObjectComponent(s32 arg0) {
 	return 1;
 }
 
-void func_80079DC0_88D70(s32 arg0)
+// US func_80079DC0_88D70 (src: GUESS, medium)
+// EU func_80079DF0_898D0
+void FreeActiveObjectComponentTree(s32 arg0)
 {
 	s32 idx;
 	while (arg0 != (-1))
@@ -580,7 +584,7 @@ void func_80079DC0_88D70(s32 arg0)
 		idx = -1;
 		if (D_8014DD50[arg0].unkC != idx)
 		{
-			func_80079DC0_88D70(D_8014DD50[arg0].unkC);
+			FreeActiveObjectComponentTree(D_8014DD50[arg0].unkC);
 		}
 		idx = --D_8014ECD0;
 		D_8014EC50[D_8014ECD0] = arg0;
@@ -588,7 +592,9 @@ void func_80079DC0_88D70(s32 arg0)
 	}
 }
 
-void func_80079E64_88E14(s32 arg0) {
+// US func_80079E64_88E14 (src: GUESS, medium)
+// EU func_80079E94_89974
+void InitActiveHuman(s32 arg0) {
 	u8 state = alienInstances[arg0].typeIndex;
 	AlienInstance *ai = &alienInstances[arg0];
 	if (state == 1) {
@@ -669,7 +675,9 @@ s32 SetActiveObjectYPos(s32 arg0) {
 	return 0;
 }
 
-s32 func_8007A198_89148(s32 arg0)
+// US func_8007A198_89148 (src: GUESS, medium)
+// EU func_8007A1C8_89CA8
+s32 ForceAddActiveObject(s32 arg0)
 {
 	u8 sp2C;
 	u8 sp2E;
@@ -684,7 +692,7 @@ s32 func_8007A198_89148(s32 arg0)
 		alienInstances[arg0].flags |= (u32)(slot | 0x80000);
 	}
 	AddActiveObjectComponent(arg0);
-	func_80079E64_88E14(arg0);
+	InitActiveHuman(arg0);
 	alienInstances[arg0].flags |= (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
 	alienInstances[arg0].flags &= ~ALIEN_FLAG_ACTIVATION_PENDING;
 	D_8014D510[D_8014ECCC] = arg0;
@@ -740,7 +748,7 @@ s32 AddActiveObject(s32 arg0)
 		if (slot == (-1))
 		{
 			osSyncPrintf("Too many walkers on screen\n");
-			func_80079DC0_88D70(alienInstances[arg0].unkC);
+			FreeActiveObjectComponentTree(alienInstances[arg0].unkC);
 			return -1;
 		}
 		new_var = slot | 0x80000;
@@ -752,7 +760,7 @@ s32 AddActiveObject(s32 arg0)
 		alienInstances[arg0].unk3C = CreateJetStreamEffect(0, 0, 0, 0, -0x3C, 0);
 		alienInstances[arg0].unk3D = CreateJetStreamEffect(0, 0, 0, 0, -0x3C, 0);
 	}
-	func_80079E64_88E14(arg0);
+	InitActiveHuman(arg0);
 	alienInstances[arg0].flags |= (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
 	D_8014D510[D_8014ECCC] = arg0;
 	D_8014ECCC++;
@@ -801,7 +809,7 @@ s32 func_8007A4F8_894A8(s32 arg0)
 			D_80048194--;
 		}
 	}
-	func_80079DC0_88D70(alienInstances[alienIdx].unkC);
+	FreeActiveObjectComponentTree(alienInstances[alienIdx].unkC);
 	D_8014ECCC--;
 	D_8014D510[arg0] = D_8014D510[D_8014ECCC];
 	return 1;
@@ -881,7 +889,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 	alienInstances[arg0].previousZ = z;
 	if (currentShieldWallIndex == alienInstances[arg0].unk1B)
 	{
-		while (i < 10 && (IsPositionOutsideCurrentStageShieldWall(alienInstances[arg0].unk0, alienInstances[arg0].unk4, alienTypes[alienInstances[arg0].typeIndex].unkC) != 0 || func_8007F9C8_8E978(arg0, alienInstances[arg0].typeIndex) != 0))
+		while (i < 10 && (IsPositionOutsideCurrentStageShieldWall(alienInstances[arg0].unk0, alienInstances[arg0].unk4, alienTypes[alienInstances[arg0].typeIndex].unkC) != 0 || IsAlienOnInvalidTile(arg0, alienInstances[arg0].typeIndex) != 0))
 		{
 			alienInstances[arg0].unk0 -= stepX;
 			alienInstances[arg0].unk4 -= stepZ;
@@ -891,7 +899,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 	}
 	else if (alienInstances[arg0].unk1B == 0xFF)
 	{
-		while (i < 10 && func_8007F9C8_8E978(arg0, alienInstances[arg0].typeIndex) != 0)
+		while (i < 10 && IsAlienOnInvalidTile(arg0, alienInstances[arg0].typeIndex) != 0)
 		{
 			alienInstances[arg0].unk0 -= stepX;
 			alienInstances[arg0].unk4 -= stepZ;
@@ -2712,7 +2720,9 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 }
 
 
-s32 func_8007F9C8_8E978(u8 arg0, u8 arg1) {
+// US func_8007F9C8_8E978 (src: GUESS, medium)
+// EU func_8007F9F8_8F4D8
+s32 IsAlienOnInvalidTile(u8 arg0, u8 arg1) {
 	s16 var_v1 = -1;
 
 	if (alienTypes[arg1].flags & 1) {
@@ -5758,7 +5768,9 @@ void func_80088000_96FB0(s16 arg0)
 }
 
 // Is any Harvester within 2 meals of spawning a mutant?
-s32 func_800880B8_97068(void)
+// US func_800880B8_97068 (src: GUESS, high)
+// EU func_800880E8_97BC8
+s32 IsAnyHarvesterAboutToMutate(void)
 {
 	s16 i;
 	u8 new_var;
@@ -6819,7 +6831,9 @@ void func_8008B190_9A140(u8 arg0) {
 }
 
 // called only thru Processor on-death function
-void func_8008B870_9A820(u8 arg0) {
+// US func_8008B870_9A820 (src: GUESS, medium)
+// EU func_8008B8A0_9B380
+void StartProcessorDeath(u8 arg0) {
 	AlienInstance *inst;
 	s32 unk20;
 	s32 idx;
@@ -6855,7 +6869,7 @@ void OnDeathHandlerProcessor(u8 arg0)
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
 		osSyncPrintf("PROCESSOR DYING:\n");
-		func_8008B870_9A820(arg0);
+		StartProcessorDeath(arg0);
 		return;
 	}
 	osSyncPrintf("doing processor death\n");
@@ -6916,7 +6930,7 @@ void OnDeathHandlerProcessor(u8 arg0)
 		osSyncPrintf("**change to skeleton model**\n");
 		new_var = alienInstances[arg0].unkC;
 		route = &D_8014DD50[new_var];
-		func_80079DC0_88D70(route->unkC);
+		FreeActiveObjectComponentTree(route->unkC);
 		route->unkC = -1;
 		alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 	}

@@ -100,11 +100,11 @@ measurements behind it so they are not lost. Measured on 2026-10-12 unless a
 file is named.
 
 - The NTSC to PAL shift is piecewise constant in core: 0 up to
-  `func_80006DDC_79DC`, then +0x38, then +0x30 (`docs/pal-vs-na.md`,
+  `LoadAndPlayLevels`, then +0x38, then +0x30 (`docs/pal-vs-na.md`,
   `tools/pal_us_diff.py`).
 - Core has 682 functions: 139 byte-identical, 542 with the same opcode in every
   word and different immediates (mostly relocations; relocation-only was not
-  checked for these) and 1 genuinely different (`func_80006DDC_79DC`). Source:
+  checked for these) and 1 genuinely different (`LoadAndPlayLevels`). Source:
   `tools/pal_us_diff.py` (its `EXACT`, `SHAPE` and `DIFF` classes), as written to
   `docs/pal-na-diff.txt` and summarised in `docs/pal-vs-na.md`.
 - All 38 unmatched shared core functions have the same instruction stream in the
@@ -226,7 +226,7 @@ NTSC recompiles identically for the EU shape.
   Six files hold unmatched functions (38 pragmas, each named once). `AD60.c`
   and `53F0.c` hold hand-written jump tables of NA code addresses, so each table
   has a `VERSION_US` / `VERSION_EU` initialiser (EU is NA + 0x30 in `AD60.c`,
-  + 0x38 in `53F0.c`). `53F0.c` also holds `func_80006DDC_79DC`, the one
+  + 0x38 in `53F0.c`). `53F0.c` also holds `LoadAndPlayLevels`, the one
   function that really differs in PAL: the NA C under `VERSION_US`, the EU
   assembly under `VERSION_EU` (a 39th pragma, also named `asm/...`). The
   pairing and the conversion were done by two tools, `eu_symbol_pairs.py` and
@@ -249,7 +249,7 @@ NTSC recompiles identically for the EU shape.
   `VERSION_EU` and `NON_MATCHING` conditions evaluated, `NON_MATCHING` off).
   Result, the same at `32aaef7ad` and with the version-neutral pragma: 318 of
   2257 functions matched (14.09 percent). Core is 316 of 355 (38
-  `NON_MATCHING` in both versions, and `func_80006DDC_79DC`, which is C in NTSC
+  `NON_MATCHING` in both versions, and `LoadAndPlayLevels`, which is C in NTSC
   and assembly in PAL); the three gameplay overlays are 2 of 1898 (two empty
   functions, the rest `GLOBAL_ASM` stubs because the overlays are not shared
   with NTSC); `src.eu/libultra` adds 4 stubs. The level overlays and most of
@@ -362,7 +362,7 @@ NTSC recompiles identically for the EU shape.
   `../src.us/libultra/sl` for its code at 0x1B970 and data at 0x35A00, and `shared_overlay_files.txt` lists it); one pin,
   `D_80034E00_35A00 = alGlobals;`, keeps the EU label that the other libultra assembly still uses. `src.eu` is now empty
   (kept by a `.gitkeep`). The last three PAL-only bodies are C beside their NTSC ones: `ShowLanguageSelectScreen` and
-  `func_80077E88_48338` in `40720.c`, and `func_80006DDC_79DC` in `core/53F0.c` (#457 had matched
+  `func_80077E88_48338` in `40720.c`, and `LoadAndPlayLevels` in `core/53F0.c` (#457 had matched
   `func_8007B900_4BDB0` for both versions). They use the shared NTSC names of every variable and function. The
   `53F0.c` match needed `Unk80052B2C.unk40` typed `s32`, not `u8*`: every write
   stores 3, and PAL keeps that 3 in one register with the level checks. The boot entry moved into `src.us/core/entry.s`,

@@ -90,7 +90,7 @@ void func_8000EFB8_FBB8(void *arg0) {
 	D_80067898.next = NULL;
 	D_80067898.queue = NULL;
 	osCreateThread(&D_80067898, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
-	func_8000F218_FE18();
+	CreateMessageQueues();
 	osCreatePiManager(0x96, &D_80068060, D_80068040, 8);
 	func_800047D0_53D0(9, 5);
 	osStartThread(&D_80067538);
@@ -116,7 +116,9 @@ void StopLoadingThread(void) {
 	osDestroyThread(&D_80067A48);
 }
 
-void func_8000F218_FE18(void) {
+// US func_8000F218_FE18 (src: GUESS, high)
+// EU func_8000F248_FE48
+void CreateMessageQueues(void) {
 	osCreateMesgQueue(&D_80067F58, D_8006A7E0, 0x32);
 	osCreateMesgQueue(&D_80067F70, D_80067FF0, 0x10);
 	osCreateMesgQueue(&D_80067F88, &D_80068030, 1);
@@ -190,7 +192,7 @@ void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2) {
 
 void func_8000F618_10218()
 {
-	func_8000A160_AD60();
+	InitTextRenderer();
 	osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
 	osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
 }

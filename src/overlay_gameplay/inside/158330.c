@@ -6949,7 +6949,7 @@ void func_8007290C_15A9CC(void)
 		func_80082B50_16AC10();
 		func_8008D900_1759C0();
 		func_8000B044_BC44();
-		func_80005B84_6784();
+		DrawScreenFade();
 		EndAndSubmitDisplayList();
 
 		if (!(interiorStateFlags & 2)) {
@@ -7021,11 +7021,11 @@ void func_8007290C_15A9CC(void)
 		func_800056A8_62A8();
 		func_800056A8_62A8();
 	} else {
-		func_800050C4_5CC4();
+		BeginDisplayList();
 		EndAndSubmitDisplayList();
-		func_800050C4_5CC4();
+		BeginDisplayList();
 		EndAndSubmitDisplayList();
-		func_800050C4_5CC4();
+		BeginDisplayList();
 		EndAndSubmitDisplayList();
 	}
 

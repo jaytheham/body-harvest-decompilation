@@ -264,7 +264,7 @@ void func_800AEBC4_BDB74(s32 arg0) {
 		gameplayMode = GAMEPLAY_MODE_END_OF_LEVEL;
 		return;
 	}
-	func_800A6FD4_B5F84();
+	LaunchNextBeacon();
 }
 
 void func_800AEC34_BDBE4(void *arg0)
@@ -509,7 +509,9 @@ void func_800AF390_BE340(Unk80222A78 *arg0) {
 	AddTrigger(arg0);
 }
 
-void func_800AF3B8_BE368(Unk80222A78 *arg0) {
+// US func_800AF3B8_BE368 (src: GUESS, medium)
+// EU func_800AF3E8_BEEC8
+void QueuePositionalWaveRegeneration(Unk80222A78 *arg0) {
 	s32 sp1C;
 
 	sp1C = alienWaves[arg0->unk9].unkE * 200;
@@ -567,7 +569,9 @@ void func_800AF5B0_BE560(s32 arg0) {
 }
 
 
-void func_800AF634_BE5E4(Unk80222A78 *arg0) {
+// US func_800AF634_BE5E4 (src: GUESS, medium)
+// EU func_800AF664_BF144
+void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 	u8 alienIdx = arg0->unk8;
 	AlienInstance *parent;
 	s32 waveIndex;
@@ -734,14 +738,14 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 	{
 		tmp.unk9 = waveIdx;
 		tmp.unk8 = alienIdx;
-		tmp.unkC = func_800AF634_BE5E4;
+		tmp.unkC = OnHarvesterWaveKilled;
 		tmp.triggerType = 3;
 		AddTrigger(&tmp);
 		return;
 	}
 	if (arg0->pad3 != 0)
 	{
-		arg0->unkC = func_800AF3B8_BE368;
+		arg0->unkC = QueuePositionalWaveRegeneration;
 		arg0->triggerType = 0xA;
 		AddTrigger(arg0);
 	}

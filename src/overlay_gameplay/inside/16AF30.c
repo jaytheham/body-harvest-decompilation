@@ -61,7 +61,9 @@ void DivideInsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 }
 
 // AI - Squared magnitude of a 3D vector
-f32 func_80082F9C_16B05C(Vec3f *arg0) {
+// US func_80082F9C_16B05C (src: GUESS, high)
+// EU func_80082FCC_16BBBC
+f32 GetInsideVec3fSquaredMagnitude(Vec3f *arg0) {
 	return (arg0->x * arg0->x) + (arg0->y * arg0->y) + (arg0->z * arg0->z);
 }
 
@@ -71,7 +73,7 @@ f32 func_80082F9C_16B05C(Vec3f *arg0) {
 f32 GetInsideVec3fMagnitude(Vec3f *arg0) {
 	f32 var_f12;
 
-	var_f12 = func_80082F9C_16B05C(arg0);
+	var_f12 = GetInsideVec3fSquaredMagnitude(arg0);
 	if ((f64) var_f12 != 0.0) {
 		var_f12 = sqrtf(var_f12);
 	}

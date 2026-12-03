@@ -772,7 +772,7 @@ void ExecuteAmbulanceOnBridge(void) {
 // Ambulance/bridge attack event -called thru table D_802DDBF4 offset 2
 // US func_802D562C_18E13C
 void StartAmbulanceOnBridge(void) {
-	func_80092ADC_A1A8C(); // spawns the 5 Doodlebugs that target the bridge
+	SpawnBridgeDoodlebugs(); // spawns the 5 Doodlebugs that target the bridge
 	greeceAmbulanceBridgeTimer = 0;
 	EnqueueCallback(ExecuteAmbulanceOnBridge);
 }
@@ -980,7 +980,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		alienInstances[alienId].unk4 = buildingInstances[0x61].zCoord;
 		alienInstances[alienId].targetZ = buildingInstances[0x61].zCoord;
 
-		func_8007A198_89148(alienId);
+		ForceAddActiveObject(alienId);
 		D_80157F94 = alienId;
 		break;
 
@@ -1011,7 +1011,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		func_800CDD7C_DCD2C(greeceTntExplosionA); // explosions at the TNT coords
 		func_800CDD7C_DCD2C(greeceTntExplosionB);
 		func_800DFBA8_EEB58(0x4AFC, 0x3A2, -0x680, 0xB4, 6);
-		func_800C7E18_D6DC8();
+		CreateBridgeExplosionChunks();
 
 		// the bridge pieces falling symmetrically down into the water?
 		CreateSpurtEffect(0x4AFC, 0x3A2, -0x680, 0x28, 0x32, 0x28, 0x32, 0xA, 0x19, 0xB4, 0x5A, 0x50, 0x2D, 0xFF);
@@ -1098,7 +1098,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 			alienInstances[alienId].unk24 = 2; // running state
 			alienInstances[alienId].direction = 0x4000;
 			alienInstances[alienId].desiredDirection = 0x4000;
-			func_8007A198_89148(alienId);
+			ForceAddActiveObject(alienId);
 			D_80157F94 = alienId;
 		}
 

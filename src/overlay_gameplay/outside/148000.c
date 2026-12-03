@@ -553,7 +553,9 @@ void func_8013A764_149714(u8 arg0)
 	func_8013A4C8_149478(ammo, yPos);
 }
 
-void func_8013AF58_149F08(void) {
+// US func_8013AF58_149F08 (src: GUESS, medium)
+// EU func_8013AF88_14AA68
+void DrawHudWeapons(void) {
 	u8 i;
 
 	if (cullDisabled != 3) {
@@ -666,7 +668,9 @@ void func_8013B054_14A004(void) {
 	}
 }
 
-void func_8013B298_14A248(void) {
+// US func_8013B298_14A248 (src: GUESS, high)
+// EU func_8013B2C8_14ADA8
+void SelectPreviousWeapon(void) {
 	s32 old_value;
 
 	old_value = D_801601D0;
@@ -683,7 +687,9 @@ void func_8013B298_14A248(void) {
 	}
 }
 
-void func_8013B30C_14A2BC(void) {
+// US func_8013B30C_14A2BC (src: GUESS, high)
+// EU func_8013B33C_14AE1C
+void SelectNextWeapon(void) {
 	s32 old_value;
 
 	old_value = D_801601D0;
@@ -730,7 +736,9 @@ void func_8013B384_14A334(void) {
 	}
 }
 
-int func_8013B480_14A430(s16 arg0)
+// US func_8013B480_14A430 (src: GUESS, medium)
+// EU func_8013B4B0_14AF90
+int CanCurrentVehicleUseWeapon(s16 arg0)
 {
 	u8 type;
 	if (arg0 == 1)
@@ -766,7 +774,7 @@ s32 IsSelectedWeaponValid(void) {
 	D_8004794A = hudWeaponItems[D_801601D0].weaponSlot;
 	if (D_801601D0 < D_801601CC) {
 		temp_v1 = weaponSlots[D_8004794A];
-		if ((temp_v1 != 0) && (temp_v0 != 0) && (func_8013B480_14A430((s16) temp_v1) != 0)) {
+		if ((temp_v1 != 0) && (temp_v0 != 0) && (CanCurrentVehicleUseWeapon((s16) temp_v1) != 0)) {
 			return 1;
 		}
 	}
@@ -788,9 +796,9 @@ s32 EnsureSelectedWeaponValid(s32 arg0) {
 
 	osSyncPrintf("Weapon %d not valid\n", D_801601D0);
 	if (arg0 == 0) {
-		func_8013B298_14A248();
+		SelectPreviousWeapon();
 	} else {
-		func_8013B30C_14A2BC();
+		SelectNextWeapon();
 	}
 
 	EnsureSelectedWeaponValid(arg0);
@@ -823,7 +831,7 @@ void UpdateWeaponSelection(void) {
 	} else {
 		if (isButtonNewlyPressed(0, 0x800) != 0) {
 			if (D_801601DC == 3) {
-				func_8013B298_14A248();
+				SelectPreviousWeapon();
 				EnsureSelectedWeaponValid(0);
 				D_801601E0 = 0x23;
 			} else {
@@ -834,7 +842,7 @@ void UpdateWeaponSelection(void) {
 		if (isButtonNewlyPressed(0, 0x400) != 0) {
 			if (D_801601DC == 3) {
 				osSyncPrintf("New weapon down\n");
-				func_8013B30C_14A2BC();
+				SelectNextWeapon();
 				EnsureSelectedWeaponValid(1);
 				D_801601E0 = 0x23;
 			} else {

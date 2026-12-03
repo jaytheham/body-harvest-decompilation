@@ -362,7 +362,9 @@ void func_80071148_800F8(u8 arg0, u8 arg1) {
 	D_8014944B = arg1;
 }
 
-void func_80071178_80128(void) {
+// US func_80071178_80128 (src: GUESS, medium)
+// EU func_800711A8_80C88
+void ApplyPlayerHurtFlash(void) {
 	if ((s32) D_80149449 > 0) {
 		if ((s32) D_8014944A > 0) {
 			if (D_80149448 == 1) {
@@ -647,7 +649,7 @@ void DrawScene(void)
 		gDPPipeSync(displayListCursor++);
 		gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BACK | G_LIGHTING);
 
-		func_80071178_80128();
+		ApplyPlayerHurtFlash();
 		DisplayVehicles(1);
 		SetWorldFog();
 
@@ -815,7 +817,7 @@ void func_80071F28_80ED8(void)
 		func_8007AAEC_89A9C();
 	}
 	func_800FB504_10A4B4();
-	func_800A1924_B08D4();
+	OpenPauseMenuIfStartPressed();
 	func_800A1A18_B09C8();
 	func_8012E258_13D208();
 	func_8011A604_1295B4();
@@ -860,7 +862,7 @@ void doOutsideGameplayLoop(void)
 
 	transitionRequest = -1;
 	func_80070440_7F3F0();
-	func_8000AFDC_BBDC();
+	ClearTextBuffer();
 	D_80052AD4 = 60;
 	D_8014ECF0 = 8;
 	func_800E8190_F7140();
@@ -880,14 +882,14 @@ void doOutsideGameplayLoop(void)
 			currentControllerStates[0].stick_x = 0;
 			currentControllerStates[0].stick_y = 0;
 		}
-		func_800033D4_3FD4(0x1000, 0);
+		ClearHeldButtons(0x1000, 0);
 		if (cullDisabled == 2)
 		{
-			func_800033D4_3FD4(0xDF03, 1);
+			ClearHeldButtons(0xDF03, 1);
 		}
 		else
 		{
-			func_800033D4_3FD4(0xDF3F, 1);
+			ClearHeldButtons(0xDF3F, 1);
 		}
 		func_80070BFC_7FBAC();
 		func_800BC2F8_CB2A8(D_80052B34->unk0, D_80052B34->unk4);
@@ -905,7 +907,7 @@ void doOutsideGameplayLoop(void)
 		}
 		if (showDemoText == 1)
 		{
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("%Y", -12);
 			drawText("%@Demo", 15, 0);
 		}
@@ -952,7 +954,7 @@ void doOutsideGameplayLoop(void)
 			func_800F0094_FF044();
 			func_800E72A0_F6250();
 			func_800BD8B8_CC868();
-			func_800A1924_B08D4();
+			OpenPauseMenuIfStartPressed();
 			func_80070CC0_7FC70();
 			func_800E87C8_F7778();
 			D_80052B34 = D_80052B2C->vehicle;
@@ -1025,11 +1027,11 @@ void doOutsideGameplayLoop(void)
 		case 6:
 			func_80008C18_9818();
 			func_800EA5B8_F9568();
-			func_800071D8_7DD8();
+			RunInsideGameplay();
 			func_800BED0C_CDCBC();
 			func_800EA434_F93E4();
 			func_80116784_125734();
-			func_80116724_1256D4();
+			FindBuildingDoorForInterior();
 			func_80117F34_126EE4();
 			func_800EC330_FB2E0();
 			if (D_80047968 != 0)

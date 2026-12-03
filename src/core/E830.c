@@ -58,7 +58,9 @@ void func_8000DC30_E830(s32 arg0, s32 arg1) {
 	} while (arg0 != 0);
 }
 
-void func_8000DC9C_E89C(s32 arg0, s32 arg1)
+// US func_8000DC9C_E89C (src: GUESS, high)
+// EU func_8000DCCC_E8CC
+void CopyFramebuffer(s32 arg0, s32 arg1)
 {
 	s32 *src = (s32 *) arg0;
 	s32 *dst = (s32 *) arg1;
@@ -196,7 +198,7 @@ void func_8000E4C4_F0C4(s32 arg0) {
 	D_80059CD0 = D_80059CDC->unk4;
 	D_80059CE0 = D_80059CDC->unk8;
 	D_80059CD8 = 0;
-	func_8000DC9C_E89C((s32)&D_80267080, (s32)&D_803DA800);
+	CopyFramebuffer((s32)&D_80267080, (s32)&D_803DA800);
 }
 
 s32 func_8000E52C_F12C(s32 arg0) {

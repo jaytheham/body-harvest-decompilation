@@ -229,7 +229,9 @@ void EndAndSubmitDisplayList(void) {
 	osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 }
 
-void func_800050C4_5CC4(void) {
+// US func_800050C4_5CC4 (src: GUESS, medium)
+// EU func_800050C4_5CC4
+void BeginDisplayList(void) {
 	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14(D_80047F93);
 	func_80004CC8_58C8();
@@ -310,7 +312,7 @@ void func_800053A0_5FA0(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u8 arg4) {
 }
 
 void func_80005654_6254(u8 arg0, u8 arg1, u8 arg2) {
-	func_800050C4_5CC4();
+	BeginDisplayList();
 	func_80004DDC_59DC(arg0, arg1, arg2, 0, screenHeight - 1);
 	EndAndSubmitDisplayList();
 }
@@ -396,7 +398,9 @@ BeaconEntry beaconTable[5][6] = {
 Unk80052B40 D_800315C4_321C4 = { 0, 0, 0 };
 Unk80052B40 D_800315CC_321CC = { 0, 0, 0x100 };
 
-void func_8000577C_637C(void) {
+// US func_8000577C_637C (src: GUESS, medium)
+// EU func_8000577C_637C
+void SetRainbowTextColor(void) {
 	static s32 textColorPhase = 0;
 	s32 phase;
 
@@ -482,7 +486,9 @@ s32 UpdateScreenFadeOut(void) {
 	return 0;
 }
 
-void func_80005B84_6784(void) {
+// US func_80005B84_6784 (src: GUESS, medium)
+// EU func_80005B84_6784
+void DrawScreenFade(void) {
 	if (D_80047734 != 0) {
 		DrawFullScreenColorQuad(D_80047738, D_80047739, D_8004773A, (u8)D_8004772C);
 		func_8001593C_1653C((void *)((0xFF - D_8004772C) << 7));
@@ -709,7 +715,9 @@ void func_80006DAC_79AC(s32 arg0, s32 arg1) {
 }
 
 // AI - Gameplay→frontend transition driver
-void func_80006DDC_79DC(void) {
+// US func_80006DDC_79DC (src: GUESS, medium)
+// EU func_80006DDC_79DC
+void LoadAndPlayLevels(void) {
 	s32 pad0;
 	s32 pad1;
 	s32 pad2;
@@ -725,7 +733,7 @@ void func_80006DDC_79DC(void) {
 	func_800056A8_62A8();
 	StartLoadingThread(loadLevelCallback);
 	while (destroyThreadIfMessageInQueue() == 0) {
-		func_800050C4_5CC4();
+		BeginDisplayList();
 		EndAndSubmitDisplayList();
 	}
 	// PAL needs a while loop to keep loop-invariant addresses out of saved registers.
@@ -757,7 +765,7 @@ void func_80006DDC_79DC(void) {
 			var_s3 = 1;
 			func_800056A8_62A8();
 			func_800056A8_62A8();
-			func_80011D24_12924();
+			LoadFrontendModels();
 			loadFrontendData();
 			setFullResolution();
 			D_80052AE8.unk30 = 0;
@@ -777,7 +785,7 @@ void func_80006DDC_79DC(void) {
 				func_80005654_6254(0xFF, 0xFF, 0xFF);
 				func_80005654_6254(0xFF, 0xFF, 0xFF);
 			}
-			func_80011D24_12924();
+			LoadFrontendModels();
 			loadFrontendData();
 			setGameplayResolution();
 			D_80052A98[currentLevel - 1].score = D_80052B2C->unk30;
@@ -808,18 +816,18 @@ void func_80006DDC_79DC(void) {
 				func_80005654_6254(0xFF, 0xFF, 0xFF);
 				StartLoadingThread(loadLevelCallback);
 				while (destroyThreadIfMessageInQueue() == 0) {
-					func_800050C4_5CC4();
+					BeginDisplayList();
 					EndAndSubmitDisplayList();
 				}
 			}
 			break;
 		case 0:
 			var_s3 = 1;
-			func_800050C4_5CC4();
+			BeginDisplayList();
 			EndAndSubmitDisplayList();
-			func_800050C4_5CC4();
+			BeginDisplayList();
 			EndAndSubmitDisplayList();
-			func_80011D24_12924();
+			LoadFrontendModels();
 			loadFrontendData();
 			if (showDemoText != 1) {
 				func_80070270(3);
@@ -839,7 +847,9 @@ void func_80006DDC_79DC(void) {
 	D_80068080 = 4;
 }
 
-void func_800071D8_7DD8(void) {
+// US func_800071D8_7DD8 (src: GUESS, medium)
+// EU func_80007210_7E10
+void RunInsideGameplay(void) {
 	EndAndSubmitDisplayList();
 	func_800056A8_62A8();
 	func_800056A8_62A8();
@@ -852,7 +862,7 @@ void func_800071D8_7DD8(void) {
 	}
 	LoadOutsideGameplayOverlay();
 	func_80011D6C_1296C(D_80047F93);
-	func_800050C4_5CC4();
+	BeginDisplayList();
 }
 
 // Test if "key" is set in the bitfield
@@ -1672,15 +1682,15 @@ s32 func_80009F18_AB18(s32 arg0) {
 	s32 sp1C;
 
 	EndAndSubmitDisplayList();
-	func_800050C4_5CC4();
-	func_8000DC9C_E89C(*(s32*)((u8*)D_8005BB48 + D_80031B84_32784 * 4), *(s32*)((u8*)D_8005BB4C + (-(D_80031B84_32784 * 4))));
+	BeginDisplayList();
+	CopyFramebuffer(*(s32*)((u8*)D_8005BB48 + D_80031B84_32784 * 4), *(s32*)((u8*)D_8005BB4C + (-(D_80031B84_32784 * 4))));
 	EndAndSubmitDisplayList();
-	func_800050C4_5CC4();
+	BeginDisplayList();
 	setProjectionDimensions(displayWidth, screenHeight);
 	func_8000E4C4_F0C4(1);
 	EndAndSubmitDisplayList();
 	setFullResolution();
-	func_80011D24_12924();
+	LoadFrontendModels();
 	loadFrontendData();
 	if (arg0 != 0) {
 		sp1C = func_80070270(9);
@@ -1693,7 +1703,7 @@ s32 func_80009F18_AB18(s32 arg0) {
 	LoadOutsideGameplayOverlay();
 	func_80011D6C_1296C(D_80047F93);
 	gameplayMode = GAMEPLAY_MODE_NORMAL;
-	func_800050C4_5CC4();
+	BeginDisplayList();
 	return sp1C;
 }
 
@@ -1701,15 +1711,15 @@ s32 guess_displayInventory(void) {
 	s32 sp1C;
 
 	EndAndSubmitDisplayList();
-	func_800050C4_5CC4();
-	func_8000DC9C_E89C(*(s32*)((u8*)D_8005BB48 + D_80031B84_32784 * 4), *(s32*)((u8*)D_8005BB4C + (-(D_80031B84_32784 * 4))));
-	func_8000AFDC_BBDC();
+	BeginDisplayList();
+	CopyFramebuffer(*(s32*)((u8*)D_8005BB48 + D_80031B84_32784 * 4), *(s32*)((u8*)D_8005BB4C + (-(D_80031B84_32784 * 4))));
+	ClearTextBuffer();
 	EndAndSubmitDisplayList();
-	func_800050C4_5CC4();
+	BeginDisplayList();
 	setProjectionDimensions(displayWidth, screenHeight);
 	func_8000E4C4_F0C4(1);
 	EndAndSubmitDisplayList();
-	func_80011D24_12924();
+	LoadFrontendModels();
 	loadFrontendData();
 	setFullResolution();
 	sp1C = func_80070270(0xB);
@@ -1723,7 +1733,7 @@ s32 guess_displayInventory(void) {
 		func_80011D6C_1296C(D_80047F93);
 	}
 	gameplayMode = GAMEPLAY_MODE_NORMAL;
-	func_800050C4_5CC4();
+	BeginDisplayList();
 	func_80013324_13F24();
 	return sp1C;
 }

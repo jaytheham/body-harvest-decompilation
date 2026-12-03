@@ -48,7 +48,9 @@ s32 func_80076830_857E0(void) {
 	return value;
 }
 
-void func_80076868_85818(s32 arg0) {
+// US func_80076868_85818 (src: GUESS, medium)
+// EU func_80076898_86378
+void FreeTreeInstance(s32 arg0) {
 	s32 i;
 	s32* ptr_count;
 	s8 neg_one;
@@ -398,7 +400,7 @@ void DisplayTrees(void) {
 				continue;
 			}
 			if ((group == 4) || (group == 9) || (group == 0xE) || (group == 0x13) || (group == 0x18)) {
-				func_80076868_85818(value);
+				FreeTreeInstance(value);
 			} else {
 				obj->chunkIndex++;
 			}
@@ -423,7 +425,7 @@ void DisplayTrees(void) {
 				continue;
 			}
 			if ((group == 0) || (group == 5) || (group == 0xA) || (group == 0xF) || (group == 0x14)) {
-				func_80076868_85818(value);
+				FreeTreeInstance(value);
 			} else {
 				obj->chunkIndex--;
 			}
@@ -448,7 +450,7 @@ void DisplayTrees(void) {
 				continue;
 			}
 			if (group >= 0x14) {
-				func_80076868_85818(value);
+				FreeTreeInstance(value);
 			} else {
 				obj->chunkIndex += 5;
 			}
@@ -473,7 +475,7 @@ void DisplayTrees(void) {
 				continue;
 			}
 			if (group < 5) {
-				func_80076868_85818(value);
+				FreeTreeInstance(value);
 			} else {
 				obj->chunkIndex -= 5;
 			}
@@ -881,7 +883,7 @@ void func_80078F5C_87F0C(s16 arg0, s16 arg1, u16 arg2) {
 	temp_v1 = arg2;
 	if (temp_v0 != -1) {
 		if (temp_v1 == 0) {
-			func_80076868_85818(temp_v0);
+			FreeTreeInstance(temp_v0);
 			return;
 		}
 		D_80259D90[temp_v0].unk8 = (void *)D_80222A30[temp_v1];

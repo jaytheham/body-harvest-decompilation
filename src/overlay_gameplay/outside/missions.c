@@ -282,7 +282,9 @@ u8 PeekMissionByte(void) {
 
 // readMissionObject
 // AI - Read a mission object entry from stream
-void func_80074578_83528(u8 *arg0) {
+// US func_80074578_83528 (src: GUESS, medium)
+// EU func_800745A8_84088
+void ReadMissionObject(u8 *arg0) {
 	arg0[0] = ReadMissionByte();
 
 	switch (arg0[0]) {
@@ -303,12 +305,14 @@ void func_80074578_83528(u8 *arg0) {
 
 // AI - Read random object entry, return its index
 s32 func_800745F0_835A0(void) {
-	func_80074578_83528(&D_80149AF8[D_80149B40 * 3]);
+	ReadMissionObject(&D_80149AF8[D_80149B40 * 3]);
 	return D_80149B40++ & 0xFF;
 }
 
 // AI - Write a parsed mission command to command buffer
-void func_8007463C_835EC(void) {
+// US func_8007463C_835EC (src: GUESS, high)
+// EU func_8007466C_8414C
+void ParseMissionCommand(void) {
 	u8 *entry;
 
 	entry = &D_801497C8[D_80149B30].opcode;
@@ -367,7 +371,7 @@ void ParseRandomObject(void)
 			osSyncPrintf("ERROR: SCRATCH SPACE OVERFLOW\n");
 		}
 		D_80149B50[selectedIndex] = randomValue;
-		func_80074578_83528(&D_80149AC8[selectedIndex++].opcode);
+		ReadMissionObject(&D_80149AC8[selectedIndex++].opcode);
 	}
 
 	randomValue = func_800038E0_44E0() % sum;
@@ -455,7 +459,7 @@ void ParseMissionInfo(void) {
 		}
 
 		entry->flags = (D_80149B48 & 0xFF & 0x7F) | (entry->flags & 0xFF80);
-		func_80074578_83528(entry->command);
+		ReadMissionObject(entry->command);
 		cmd = PeekMissionByte();
 	}
 }
@@ -484,7 +488,7 @@ void ParseGameConditions(void) {
 		}
 
 		if (func_8007447C_8342C(PeekMissionByte()) != 0) {
-			func_80074578_83528(*D_801497C4);
+			ReadMissionObject(*D_801497C4);
 			(*D_801497C4)[8] = ReadMissionByte();
 
 			if (((*D_801497C4)[8] == 0x89) || ((*D_801497C4)[8] == 0x8A)) {
@@ -493,9 +497,9 @@ void ParseGameConditions(void) {
 					osSyncPrintf("**** ERROR: TILES_FROM EXPECTED ****\n");
 				}
 
-				func_80074578_83528(&(*D_801497C4)[3]);
+				ReadMissionObject(&(*D_801497C4)[3]);
 			} else if (((*D_801497C4)[8] == 0x91) || ((*D_801497C4)[8] == 0x92)) {
-				func_80074578_83528(&(*D_801497C4)[3]);
+				ReadMissionObject(&(*D_801497C4)[3]);
 			}
 		} else if ((D_801494BC == 0xB3) || (D_801494BC == 0xB2)) {
 			(*D_801497C4)[8] = ReadMissionByte();
@@ -599,7 +603,7 @@ void func_80075148_840F8(void)
 	}
 	while (func_800744E0_83490(PeekMissionByte()))
 	{
-		func_8007463C_835EC();
+		ParseMissionCommand();
 	}
 
 	func_800746F8_836A8();
@@ -625,7 +629,7 @@ void func_80075210_841C0(void)
 	}
 	while (func_800744E0_83490(PeekMissionByte()))
 	{
-		func_8007463C_835EC();
+		ParseMissionCommand();
 	}
 
 	func_800746F8_836A8();
@@ -651,7 +655,7 @@ void func_800752D8_84288(void)
 	}
 	while (func_800744E0_83490(PeekMissionByte()))
 	{
-		func_8007463C_835EC();
+		ParseMissionCommand();
 	}
 
 	func_800746F8_836A8();
@@ -719,8 +723,11 @@ void ParseDialogueConditions(void)
 	}
 }
 
-// AI - Read random object weight table from stream
-void func_80075574_84524(void) {
+// AI - Reads one byte pair per wave into D_8014CFF0: the wave to start when this wave fails, then when it succeeds
+// (0x93 = none; used by trigger.c "Wave failed %d" / "Wave successful %d")
+// US func_80075574_84524 (src: GUESS, medium)
+// EU func_800755A4_85084
+void ParseFollowUpWaves(void) {
 	s32 sp24[1];
 	u8 *var_s0;
 
@@ -842,7 +849,7 @@ void ParseMissionFile(void) {
 	ReadMissionByte();
 	ParseDialogueConditions();
 	ReadMissionByte();
-	func_80075574_84524();
+	ParseFollowUpWaves();
 
 	if (D_80149B4A != 0) {
 		osSyncPrintf("\n");
@@ -1131,7 +1138,9 @@ s32 func_80076208_851B8(s32 arg0)
 }
 
 // AI - Register a mission callback function
-void func_8007622C_851DC(s32 arg0)
+// US func_8007622C_851DC (src: GUESS, high)
+// EU func_8007625C_85D3C
+void AddMissionCallback(s32 arg0)
 {
 	s32 v1;
 

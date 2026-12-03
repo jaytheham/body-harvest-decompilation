@@ -715,7 +715,7 @@ void UpdateInsideDebugCamera(void)
 		D_800E73E8--;
 	}
 
-	func_800033D4_3FD4(0x20, 1);
+	ClearHeldButtons(0x20, 1);
 
 	if (currentControllerStates[CONTROLLER_TWO].button & 0x20)
 	{

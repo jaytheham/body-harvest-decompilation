@@ -431,11 +431,11 @@ void DisplayScanner(void) {
 				}
 
 				if (!(alien->flags & ALIEN_FLAG_DEAD) && (alien->typeIndex != 1)) {
-					func_8009BCC0_AAC70(mapX, mapZ, 2);
-					func_8009BCC0_AAC70(mapX, mapZ - 1, 4);
-					func_8009BCC0_AAC70(mapX - 1, mapZ, 4);
-					func_8009BCC0_AAC70(mapX + 1, mapZ, 4);
-					func_8009BCC0_AAC70(mapX, mapZ + 1, 4);
+					SetScannerPixel(mapX, mapZ, 2);
+					SetScannerPixel(mapX, mapZ - 1, 4);
+					SetScannerPixel(mapX - 1, mapZ, 4);
+					SetScannerPixel(mapX + 1, mapZ, 4);
+					SetScannerPixel(mapX, mapZ + 1, 4);
 				}
 			}
 
@@ -456,11 +456,11 @@ void DisplayScanner(void) {
 				mapX = (mapX + 0x1000) >> 8;
 				mapZ = (mapZ + 0x1000) >> 8;
 
-				func_8009BCC0_AAC70(mapX, mapZ, 1);
-				func_8009BCC0_AAC70(mapX, mapZ + 1, 3);
-				func_8009BCC0_AAC70(mapX - 1, mapZ, 3);
-				func_8009BCC0_AAC70(mapX + 1, mapZ, 3);
-				func_8009BCC0_AAC70(mapX, mapZ + 1, 3);
+				SetScannerPixel(mapX, mapZ, 1);
+				SetScannerPixel(mapX, mapZ + 1, 3);
+				SetScannerPixel(mapX - 1, mapZ, 3);
+				SetScannerPixel(mapX + 1, mapZ, 3);
+				SetScannerPixel(mapX, mapZ + 1, 3);
 			}
 
 			i = i + 1;
@@ -584,7 +584,7 @@ void DisplayScanner(void) {
 		}
 
 		DrawMessages();
-		func_8013AF58_149F08();
+		DrawHudWeapons();
 		func_8009FB58_AEB08();
 
 		gDPPipeSync(displayListCursor++);
@@ -731,7 +731,9 @@ s32 func_800A18CC_B087C(void) {
 }
 
 // checkIfShouldOpenPauseMenu
-void func_800A1924_B08D4(void) {
+// US func_800A1924_B08D4 (src: GUESS, high)
+// EU func_800A1954_B1434
+void OpenPauseMenuIfStartPressed(void) {
 	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_START) &&
 		(gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE) &&
 		(gameplayMode != GAMEPLAY_MODE_UNKB) &&

@@ -74,7 +74,7 @@ void func_801184E4_127494(s8 arg0);
 void func_8011BF7C_12AF2C(u8 arg0);
 void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1);
 void func_8011DBA0_12CB50(void);
-void func_80116724_1256D4(void);
+void FindBuildingDoorForInterior(void);
 void func_80117F34_126EE4(void);
 void func_8011DE60_12CE10(s32 arg0);
 s32 func_8011B3F0_12A3A0(s16, s16*, s16*, s16*);

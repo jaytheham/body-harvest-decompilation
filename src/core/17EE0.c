@@ -123,7 +123,9 @@ s16 func_800172E0_17EE0(u8 *arg0)
 	return count;
 }
 
-s16 func_80017394_17F94(u8 *arg0, s16 arg1)
+// US func_80017394_17F94 (src: GUESS, medium)
+// EU func_800173C4_17FC4
+s16 MeasureDialogueTextWidth(u8 *arg0, s16 arg1)
 {
 	s32 width;
 	u8 *ptr;
@@ -181,9 +183,9 @@ void DrawDialogueText(u8 *text) {
 	}
 
 	if (D_8003447C_3507C != 0) {
-		width = func_80017394_17F94(&text[offset], 0);
+		width = MeasureDialogueTextWidth(&text[offset], 0);
 	} else {
-		width = func_80017394_17F94(&text[offset], (s16)(D_8006C550[D_8006C558 + 1] - offset));
+		width = MeasureDialogueTextWidth(&text[offset], (s16)(D_8006C550[D_8006C558 + 1] - offset));
 	}
 
 	character = text[offset];
@@ -221,9 +223,9 @@ void DrawDialogueText(u8 *text) {
 			nextText = &text[offset + 1]; wordLength = 0; drawText(" %r%s", word);
 			drawText("%@", 0, line++);
 			if (D_8003447C_3507C != 0) {
-				nextWidth = func_80017394_17F94(nextText, 0);
+				nextWidth = MeasureDialogueTextWidth(nextText, 0);
 			} else {
-				nextWidth = func_80017394_17F94(nextText, (s16)(D_8006C550[D_8006C558 + 1] - offset));
+				nextWidth = MeasureDialogueTextWidth(nextText, (s16)(D_8006C550[D_8006C558 + 1] - offset));
 			}
 			if (D_80034488_35088 != 0 || D_8006C558[D_80034468_35068] == 0xFF || D_8003447C_3507C == 1) {
 				x = (-(nextWidth / 2) << 2) + 0x1C8;
@@ -898,17 +900,17 @@ void DrawYesNoPrompt(void) {
 		switch (D_800313D0_31FD0) {
 		default:
 		case 0:
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("       Yes      ");
 			drawText("%CNo\n", 0x32, 0x5A, 0x32);
 			break;
 		case 2:
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("       Ja      ");
 			drawText("%CNein\n", 0x32, 0x5A, 0x32);
 			break;
 		case 1:
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("       Oui      ");
 			drawText("%CNon\n", 0x32, 0x5A, 0x32);
 			break;
@@ -918,17 +920,17 @@ void DrawYesNoPrompt(void) {
 		default:
 		case 0:
 			drawText("       %CYes      ", 0x32, 0x5A, 0x32);
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("No\n");
 			break;
 		case 2:
 			drawText("       %CJa      ", 0x32, 0x5A, 0x32);
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("Nein\n");
 			break;
 		case 1:
 			drawText("       %COui      ", 0x32, 0x5A, 0x32);
-			func_8000577C_637C();
+			SetRainbowTextColor();
 			drawText("Non\n");
 			break;
 		}

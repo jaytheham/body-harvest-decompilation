@@ -891,7 +891,9 @@ void func_80097CB4_A6C64(OrbitCam *arg0, OrbitCam *arg1, OrbitCam *arg2, f32 arg
 static f32 mapEyeY;
 static f32 mapEyeZ;
 
-void func_80097E1C_A6DCC(OrbitCam *cam) {
+// US func_80097E1C_A6DCC (src: GUESS, medium)
+// EU func_80097E4C_A792C
+void SetupMapCameraMatrices(OrbitCam *cam) {
 	u16 perspNorm;
 	Gfx *normalize, *projection0, *projection1, *view0, *view1, *model0, *model1;
 	s16 temp;
@@ -1077,17 +1079,17 @@ void func_8009811C_A70CC(void)
   D_8014ED2E = 0x3FFF;
   D_8014ED32 = 0;
   EndAndSubmitDisplayList();
-  func_800050C4_5CC4();
+  BeginDisplayList();
   func_80095F08_A4EB8();
   EndAndSubmitDisplayList();
-  func_800050C4_5CC4();
-  func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[1 - D_80031B84_32784]);
+  BeginDisplayList();
+  CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[1 - D_80031B84_32784]);
   EndAndSubmitDisplayList();
   setProjectionDimensions(displayWidth, screenHeight);
   setGameplayResolution();
   func_8000E4C4_F0C4(0);
   mapLock.state = 1;
-  func_8000AFDC_BBDC();
+  ClearTextBuffer();
   if (D_8014ED00 != 0x18)
   {
     mapFlags |= 1;
@@ -1116,7 +1118,7 @@ void func_8009811C_A70CC(void)
     }
     if (var_a1 == 0)
     {
-      func_8000AFDC_BBDC();
+      ClearTextBuffer();
       if (activeCamera == (&interpolatedCamera))
       {
         boundsY = sins(D_8014ED2E);
@@ -1365,7 +1367,7 @@ void func_8009811C_A70CC(void)
       }
       func_800153D8_15FD8(0x14F);
     }
-    func_800050C4_5CC4();
+    BeginDisplayList();
     if (framesRemaining < 0x32)
     {
       gSPDisplayList(displayListCursor++, ((u32) D_800311A8) & 0x1FFFFFFF);
@@ -1379,7 +1381,7 @@ void func_8009811C_A70CC(void)
       gDPSetDepthImage(displayListCursor++, (u32) (&zBufferPhysical));
     }
     func_80095BD4_A4B84(D_8005BB48[D_80031B84_32784], 0x28U, 0xFU, 0x1AU);
-    func_80097E1C_A6DCC(activeCamera);
+    SetupMapCameraMatrices(activeCamera);
     sp2A0 = revealFrame;
     if (sp2A0 >= 0x10)
     {
@@ -1785,7 +1787,7 @@ void func_8009811C_A70CC(void)
         {
           func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].unk0 >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].unk4 >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
         }
-        func_80097E1C_A6DCC(activeCamera);
+        SetupMapCameraMatrices(activeCamera);
       }
       if (D_8013D52C_14C4DC != (-1U))
       {
@@ -1797,7 +1799,7 @@ void func_8009811C_A70CC(void)
           func_800039D0_45D0(NULL, NULL, &vec2DC, matrixCursor);
           gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
           func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
-          func_80097E1C_A6DCC(activeCamera);
+          SetupMapCameraMatrices(activeCamera);
         }
       }
       sp2A0 = activeCamera->distance;
@@ -1879,7 +1881,7 @@ void func_8009811C_A70CC(void)
     }
     if (framesRemaining < 0x32)
     {
-      func_80097E1C_A6DCC(activeCamera);
+      SetupMapCameraMatrices(activeCamera);
       func_80096BC4_A5B74(((s16) ((s32) activeCamera->targetX)) * 128, ((s16) ((s32) activeCamera->targetY)) * 128);
       gDPLoadTLUT_pal16(displayListCursor++, 0, (u32) D_5032390);
       gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_5032190, 2, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
@@ -2031,7 +2033,7 @@ void func_8009811C_A70CC(void)
     }
   }
 
-  func_8000AFDC_BBDC();
+  ClearTextBuffer();
   func_800056A8_62A8();
   func_800056A8_62A8();
   if ((D_80052ACA == 2) && (currentLevel != LEVEL_COMET))
@@ -2042,7 +2044,7 @@ void func_8009811C_A70CC(void)
   {
     func_80011D6C_1296C(D_80047F93);
   }
-  func_800050C4_5CC4();
+  BeginDisplayList();
   D_80052ACC = 0;
   gameplayMode = GAMEPLAY_MODE_NORMAL;
   func_80013324_13F24();

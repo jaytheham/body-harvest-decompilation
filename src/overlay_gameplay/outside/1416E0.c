@@ -221,7 +221,9 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	D_80160180 = D_8016017C;
 }
 
-void func_801330E4_142094(CameraState *arg0) {
+// US func_801330E4_142094 (src: GUESS, medium)
+// EU func_80133114_142BF4
+void SetupCameraMatrices(CameraState *arg0) {
 	u16 sp46;
 
 	if (cullDisabled != 0) {
@@ -1202,7 +1204,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 		return;
 	}
 
-	func_800033D4_3FD4(8, 0);
+	ClearHeldButtons(8, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & 8) {
 		if (arg0->nearFarMode != 0) {
 			if (arg0->nearFarMode == 1) {
