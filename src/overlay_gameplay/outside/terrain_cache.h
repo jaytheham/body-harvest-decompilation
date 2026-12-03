@@ -2,6 +2,7 @@
 #define OUTSIDE_TERRAIN_CACHE_H
 
 #include <ultra64.h>
+#include "common.h"
 
 typedef struct TerrainPointTest {
     s32 dx;
@@ -22,5 +23,23 @@ typedef struct TerrainVisibilityGrid {
 } TerrainVisibilityGrid;
 
 extern TerrainVisibilityGrid terrainVisibilityGrid;
+
+typedef struct TerrainBaseColors {
+	u8 valid;
+	u8 x, z;
+	u8 indices[11][11];
+	TerrainPaletteColor palette[256];
+	u8 rgb[19][19][3];
+} TerrainBaseColors;
+
+extern TerrainBaseColors terrainBaseColors;
+
+typedef struct WaterVisibilityGrid {
+	s16 originX, originZ, eyeX, eyeZ, yaw;
+	u16 cone;
+	u8 points[9][9];
+} WaterVisibilityGrid;
+
+extern WaterVisibilityGrid waterVisibilityGrid;
 
 #endif

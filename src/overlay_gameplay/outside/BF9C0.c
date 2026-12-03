@@ -590,16 +590,7 @@ void func_800B1814_C07C4(u8 arg0, u8 arg1, u8* arg2) {
 
 // US 800B19F8_C09A8 - Clear the dynamic lighting buffer (19x19 grid of RGB values)
 void ClearDynamicLightBuffer(void) {
-	s32 i = 0;
-	s32 j;
-	do {
-		for (j = 0; j < 0x13; j = (j + 1) & 0xFF) {
-			D_80152740[i * 0x39 + j * 3] = 0;
-			D_80152740[i * 0x39 + j * 3 + 1] = 0;
-			D_80152740[i * 0x39 + j * 3 + 2] = 0;
-		}
-		i = (i + 1) & 0xFF;
-	} while (i < 0x13);
+	bzero(D_80152740, 19 * 19 * 3);
 }
 
 void func_800B1A68_C0A18(Vec2_S16 *arg0, Vec2_S16 *arg1, EffectRgb *arg2) {
@@ -1035,6 +1026,56 @@ void func_800B33BC_C236C(s32 arg0) {
 	}
 }
 
+static s32 terrainBytesEqual(const void *a, const void *b, s32 count) {
+	const u8 *left = a;
+	const u8 *right = b;
+	s32 i;
+	for (i = 0; i < count; i++) {
+		if (left[i] != right[i]) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* Snapshot the inputs as well as the decoded colors. A level reload or
+ * palette edit at the same address invalidates the cached window. */
+static s32 prepareTerrainBaseColors(s32 x, s32 z) {
+	TerrainBaseColors *cache = &terrainBaseColors;
+	s32 left = x >> 1;
+	s32 top = (z >> 1) - 1;
+	s32 row, col;
+
+	/* At the map edge retail samples wrapped byte coordinates. */
+	if (x > 235 || z < 2 || z > 237) {
+		return 0;
+	}
+	if (cache->valid && cache->x == x && cache->z == z &&
+	    terrainBytesEqual(cache->palette, D_80264700, sizeof(cache->palette))) {
+		for (row = 0; row < 11; row++) {
+			if (!terrainBytesEqual(cache->indices[row], &D_80260700[top + row][left], 11)) {
+				break;
+			}
+		}
+		if (row == 11) {
+			return 1;
+		}
+	}
+	bcopy(D_80264700, cache->palette, sizeof(cache->palette));
+	for (row = 0; row < 11; row++) {
+		bcopy(&D_80260700[top + row][left], cache->indices[row], 11);
+	}
+	for (row = 0; row < 19; row++) {
+		for (col = 0; col < 19; col++) {
+			func_800B1814_C07C4(z + row, x + col, cache->rgb[row][col]);
+		}
+	}
+	cache->x = x;
+	cache->z = z;
+	cache->valid = 1;
+	return 1;
+}
+
 /* Compute terrain vertex colors with dynamic lighting and per-level tints into the 19x19 ring buffer */
 /* The word return value is intentionally unspecified; every caller discards it. */
 s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
@@ -1052,7 +1093,10 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 col;
 	u8 spAC[5];
 	s32 i;
-	u8 spA0[3];
+	u8 sampled[3];
+	u8 *color;
+	u8 tint[256];
+	s32 cachedColors;
 	u16 mapIndex;
 	u16 ringY;
 	f32 f0;
@@ -1078,6 +1122,26 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		}
 	}
 
+	cachedColors = prepareTerrainBaseColors(sp94, baseY);
+	for (i = 0; i < 256; i++) {
+		u8 value = i;
+		if (D_80151DD0 == 2) {
+			value = (((64 - D_8013D9AC_14C95C) * (i / 2)) + i * D_8013D9AC_14C95C) / 64;
+		} else if (D_80151DD0 == 3) {
+			value = (i / 2) * D_8013D9AC_14C95C / 150;
+		} else if (D_80151DD0 == 4) {
+			value = 0;
+		}
+		if (D_8013D9B0_14C960 != 0) {
+			if (D_8013D9B4_14C964 != 0) {
+				value = (value >> 1) + (value * f0) / 2;
+			} else {
+				value = (value >> 2) + (value * f0) * 0.75;
+			}
+		}
+		tint[i] = D_8013D9C8_14C978 ? 255 : value;
+	}
+
 	for (row = 0; row < 0x13; row++) {
 
 		for (col = 0; col < 0x13; col++) {
@@ -1089,44 +1153,12 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 			spAC[3] = ((u16 *)arg2)[mapIndex + 1] & 0x3F;
 			spAC[4] = ((u16 *)arg2)[mapIndex + 0x100] & 0x3F;
 
-			func_800B1814_C07C4(baseY + row, (sp94 + col), spA0);
-
-			if (D_80151DD0 == 2) {
-				spA0[0] = func_800B0A10_BF9C0(spA0[0] / 2, spA0[0], D_8013D9AC_14C95C, 0x40);
-				spA0[1] = func_800B0A10_BF9C0(spA0[1] / 2, spA0[1], D_8013D9AC_14C95C, 0x40);
-				spA0[2] = func_800B0A10_BF9C0(spA0[2] / 2, spA0[2], D_8013D9AC_14C95C, 0x40);
-
+			if (cachedColors) {
+				color = terrainBaseColors.rgb[row][col];
+			} else {
+				func_800B1814_C07C4(baseY + row, sp94 + col, sampled);
+				color = sampled;
 			}
-
-			if (D_80151DD0 == 3) {
-				spA0[0] = func_800B0A10_BF9C0(0, spA0[0] / 2, D_8013D9AC_14C95C, 0x96);
-				spA0[1] = func_800B0A10_BF9C0(0, spA0[1] / 2, D_8013D9AC_14C95C, 0x96);
-				spA0[2] = func_800B0A10_BF9C0(0, spA0[2] / 2, D_8013D9AC_14C95C, 0x96);
-
-			}
-
-			if (D_80151DD0 == 4) {
-				spA0[0] = spA0[1] = spA0[2] = 0;
-			}
-
-			if (D_8013D9B0_14C960 != 0) {
-				if (D_8013D9B4_14C964 != 0) {
-					spA0[0] = (spA0[0] >> 1) + (((f32)(u32)spA0[0] * f0) / 2);
-					spA0[1] = (spA0[1] >> 1) + (((f32)(u32)spA0[1] * f0) / 2);
-					spA0[2] = (spA0[2] >> 1) + (((f32)(u32)spA0[2] * f0) / 2);
-				} else {
-					spA0[0] = (spA0[0] >> 2) + (((f32)(u32)spA0[0] * f0) * 0.75);
-					spA0[1] = (spA0[1] >> 2) + (((f32)(u32)spA0[1] * f0) * 0.75);
-					spA0[2] = (spA0[2] >> 2) + (((f32)(u32)spA0[2] * f0) * 0.75);
-				}
-			}
-
-			if (D_8013D9C8_14C978 != 0) {
-				spA0[0] = 0xFF;
-				spA0[1] = 0xFF;
-				spA0[2] = 0xFF;
-			}
-
 			dx = spAC[3] - spAC[1];
 			dz = spAC[4] - spAC[0];
 			underwater = (spAC[2] * 32 < D_80222A70);
@@ -1140,9 +1172,9 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 			mapIndex = (D_80151DD8.ringX + col) % 19;
 			ringY = (D_80151DD8.ringY + row) % 19;
 			entry = &D_80151DD8.tiles[ringY][mapIndex];
-			entry->r = (u32)(spA0[0] * scale[0]);
-			entry->g = (u32)(spA0[1] * scale[1]);
-			entry->b = (u32)(spA0[2] * scale[2]);
+			entry->r = (u32)(tint[color[0]] * scale[0]);
+			entry->g = (u32)(tint[color[1]] * scale[1]);
+			entry->b = (u32)(tint[color[2]] * scale[2]);
 		}
 	}
 
@@ -2752,6 +2784,10 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	s16 waterZ;
 	s16 waveY;
 	s16 waveDepth;
+	s32 terrainHeight;
+	s16 eyeX, eyeZ, yaw;
+	u8 *visibility;
+	Vtx *vertex;
 	s32 rowZ;
 	s32 maxAlpha;
 	s32 rowTexZ;
@@ -2865,6 +2901,21 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	tileScratch = waterZ % 0x1000;
 	texZBase = tileScratch * 4;
 
+	eyeX = (s16)(s32)D_80052B2C->unk0;
+	eyeZ = (s16)(s32)D_80052B2C->unk8;
+	yaw = 0x4000 - D_80047950;
+	if (waterVisibilityGrid.originX != waterX || waterVisibilityGrid.originZ != waterZ ||
+	    waterVisibilityGrid.eyeX != eyeX || waterVisibilityGrid.eyeZ != eyeZ ||
+	    waterVisibilityGrid.yaw != yaw || waterVisibilityGrid.cone != D_8014FD2A) {
+		bzero(waterVisibilityGrid.points, sizeof(waterVisibilityGrid.points));
+		waterVisibilityGrid.originX = waterX;
+		waterVisibilityGrid.originZ = waterZ;
+		waterVisibilityGrid.eyeX = eyeX;
+		waterVisibilityGrid.eyeZ = eyeZ;
+		waterVisibilityGrid.yaw = yaw;
+		waterVisibilityGrid.cone = D_8014FD2A;
+	}
+	vertex = D_8005BB34;
 	for (row = 0; row < 9; row++) {
 		rowFlags = flags[row];
 
@@ -2876,7 +2927,9 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			rowZ = (0 & (u32)rowFlags) + (waterZ - (s16)(row << 9) + 0x700);
 			flag = &rowFlags[scratch.column];
 			*flag = 4;
-			waveDepth = D_80222A70 - (func_800B84D0_C7480(worldX, rowZ) >> 8);
+			/* Water samples land exactly on 256-unit terrain corners. */
+			terrainHeight = (D_80052A94[(s16)rowZ >> 8].col[(s16)worldX >> 8] & 63) * 32;
+			waveDepth = D_80222A70 - terrainHeight;
 			if (waveDepth > 0) {
 				waveY = (s16)(((f32)coss((u16)(wavePhase[0] +
 					((((waterX / 0x200) + scratch.column) % 2) * 0x58AC) +
@@ -2899,17 +2952,17 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				maxAlpha = func_800BA52C_C94DC((s16)(s32)(worldXf - D_80052B2C->unk0), (s16)(s32)(worldZf - D_80052B2C->unk8), 0, maxAlpha);
 			}
 
-			D_8005BB34->v.ob[0] = worldX;
-			D_8005BB34->v.ob[1] = waveY + D_80222A70;
-			D_8005BB34->v.ob[2] = rowZ;
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = texXBase - (scratch.column << 0xB);
-			D_8005BB34->v.tc[1] = rowTexZ;
-			D_8005BB34->v.cn[0] = 0;
-			D_8005BB34->v.cn[1] = 0;
-			D_8005BB34->v.cn[2] = 0;
-			D_8005BB34->v.cn[3] = maxAlpha;
-			D_8005BB34++;
+			vertex->v.ob[0] = worldX;
+			vertex->v.ob[1] = waveY + D_80222A70;
+			vertex->v.ob[2] = rowZ;
+			vertex->v.flag = 0;
+			vertex->v.tc[0] = texXBase - (scratch.column << 0xB);
+			vertex->v.tc[1] = rowTexZ;
+			vertex->v.cn[0] = 0;
+			vertex->v.cn[1] = 0;
+			vertex->v.cn[2] = 0;
+			vertex->v.cn[3] = maxAlpha;
+			vertex++;
 
 			if (worldXf <= D_80052B2C->unk0) {
 				delta = D_80052B2C->unk0 - worldXf;
@@ -2947,10 +3000,14 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				}
 			}
 
-			if ((D_80222A70 + 0x20) < (func_800B84D0_C7480(worldX, rowZ) >> 8)) {
+			if ((D_80222A70 + 0x20) < terrainHeight) {
 				*flag |= 2;
 			}
-			if (func_800B9228_C81D8(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - D_80047950) != 0) {
+			visibility = &waterVisibilityGrid.points[row][scratch.column];
+			if (D_80157590 == 0 && !*visibility) {
+				*visibility = 1 + func_800B9228_C81D8(worldX, rowZ, eyeX, eyeZ, yaw);
+			}
+			if (D_80157590 != 0 || *visibility == 2) {
 				hiddenCount++;
 				*flag &= ~4;
 				*flag |= 1;
@@ -2958,6 +3015,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 		}
 	}
 
+	D_8005BB34 = vertex;
 	n_alSynFreeFX(hiddenCount);
 
 	for (batch = 3; batch >= 0; batch--) {
@@ -2976,11 +3034,11 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 				tileBase = (s16)(row * 9);
 				if (((scratch.column % 2) + ((waterX / 0x200) % 2)) % 2) {
-					gSP1Triangle(D_8005BB2C++, (scratch.column + tileBase), (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 9, 0);
-					gSP1Triangle(D_8005BB2C++, (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 10, (scratch.column + tileBase) + 9, 0);
+					gSP2Triangles(D_8005BB2C++, (scratch.column + tileBase), (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 9, 0,
+					              (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 10, (scratch.column + tileBase) + 9, 0);
 				} else {
-					gSP1Triangle(D_8005BB2C++, (scratch.column + tileBase), (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 10, 0);
-					gSP1Triangle(D_8005BB2C++, (scratch.column + tileBase), (scratch.column + tileBase) + 10, (scratch.column + tileBase) + 9, 0);
+					gSP2Triangles(D_8005BB2C++, (scratch.column + tileBase), (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 10, 0,
+					              (scratch.column + tileBase), (scratch.column + tileBase) + 10, (scratch.column + tileBase) + 9, 0);
 				}
 			} while ((scratch.column = (s16)(scratch.column + 1)) < 8);
 
