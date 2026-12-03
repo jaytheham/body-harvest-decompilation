@@ -17,7 +17,7 @@
 #include "core/1050.h"
 #include <stddef.h>
 
-u8 D_800E6468[0x132];
+u8 roomGridFlags[0x132];
 
 // AI - Interior lighting constants
 f32 D_8008DE00_175EC0 = 180.0f;
@@ -156,7 +156,7 @@ Gfx *D_8008DFA0_176060[6][11] = {
 };
 
 // AI - Room object catalog: 25 rooms x 32 room-object types (geometry, dimensions, spawns, flags)
-RoomObjectType D_8008E0A8_176168[25][32] = {
+RoomObjectType interiorObjectCatalogue[25][32] = {
 	{	// ---- level 0 ----
 		{
 			{{0x09,0x02,0xC1,0x80,0x00,0x00,0x00,0x00}}, 0x0000, 0x0000, 0x0001,
@@ -5967,49 +5967,49 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	{
 		return;
 	}
-	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) == 0) && (D_800E65C8->unk0 != 4))
+	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) == 0) && (currentRoomConfig->unk0 != 4))
 	{
 		return;
 	}
-	room = D_800E65C8;
+	room = currentRoomConfig;
 	temp_v1 = room->unk28 + D_800E65CC;
 	x = D_800E6A78.unk4C - 96.0f;
 	xx = D_800E6A78.unk54 - 96.0f;
 	halfWidth = room->unk2A / 2;
-	room = D_800E65C8;
+	room = currentRoomConfig;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
 	{
 		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A86 & 0xFFFF) * 180.0 / 32768.0)) != 0)
 		{
-			D_800E65A8 |= 0x800;
+			interiorStateFlags |= 0x800;
 		}
 	}
 }
 
 // AI - Returns the center position offset of the current interior
 s32 func_800703D0_158490(void) {
-	return D_800E65C8->unk28 + D_800E65CC;
+	return currentRoomConfig->unk28 + D_800E65CC;
 }
 
 // AI - Returns the room type ID of the current interior
 u8 func_800703EC_1584AC(void) {
-	return D_800E65C8->unk0;
+	return currentRoomConfig->unk0;
 }
 
 // AI - Gets the spawn coordinates from the interior config
 void func_800703FC_1584BC(s32 *arg0, s32 *arg1) {
-	*arg0 = D_800E65C8->unk4 + D_800E65CC;
-	*arg1 = D_800E65C8->unk8;
+	*arg0 = currentRoomConfig->unk4 + D_800E65CC;
+	*arg1 = currentRoomConfig->unk8;
 }
 
 // AI - Returns fade/scroll animation progress ratio
 f32 func_8007042C_1584EC(void) {
-	return D_800E65E0 / D_800E65C8->unk10;
+	return D_800E65E0 / currentRoomConfig->unk10;
 }
 
 // AI - Returns secondary fade/scroll animation progress
 f32 func_80070448_158508(void) {
-	return D_800E65E0 / D_800E65C8->unk14;
+	return D_800E65E0 / currentRoomConfig->unk14;
 }
 
 // AI - Adjusts room coordinates based on orientation direction
@@ -6062,12 +6062,12 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 	D_800E66A4 = arg0->roomSetIndex;
 
 	levelIndex = D_8009C4C8_184588[currentLevel - 1] + D_800E66A4;
-	D_800E65BC = &D_8008E0A8_176168[levelIndex][0];
+	D_800E65BC = &interiorObjectCatalogue[levelIndex][0];
 	D_800E65C0 = &((Gfx **)D_8009C1A8_184268.bytes)[levelIndex * ARRAY_COUNT(D_8009C1A8_184268.rows[0])];
 	D_800E65C4 = &((s32 *)D_8009C4E4_1845A4.bytes)[levelIndex * ARRAY_COUNT(D_8009C4E4_1845A4.rows[0])];
-	D_800E65C8 = &D_8009C804_1848C4[levelIndex];
+	currentRoomConfig = &D_8009C804_1848C4[levelIndex];
 
-	D_800E6460 = arg0->gridWidth;
+	roomGridWidth = arg0->gridWidth;
 	D_800E6464 = arg0->gridHeight;
 	i = 0;
 	copyCursor = (u8 *)arg0;
@@ -6666,7 +6666,7 @@ void func_80071F08_159FC8(void) {
 		}
 	}
 
-	if (!(D_800E65A8 & 0x200)) {
+	if (!(interiorStateFlags & 0x200)) {
 		func_800717B4_159874();
 	}
 
@@ -6678,10 +6678,10 @@ void func_80071F08_159FC8(void) {
 	func_8007FBD0_167C90();
 	func_8007C7E0_1648A0();
 	func_80072300_15A3C0();
-	if (D_800E65A8 & 0x200) {
+	if (interiorStateFlags & 0x200) {
 		s32 value;
 
-		D_800E65A8 = 1;
+		interiorStateFlags = 1;
 		value = D_800E66A8[D_800E65EC].typeIndex;
 
 		switch (D_800E66A8[D_800E65EC].unk8) {
@@ -6715,15 +6715,15 @@ void func_80071F08_159FC8(void) {
 		}
 	} else {
 		if (D_80047B70.unk0 == 0) {
-			D_800E65A8 = 0x40;
-			musicId = D_800E65C8->musicId;
+			interiorStateFlags = 0x40;
+			musicId = currentRoomConfig->musicId;
 			if (musicId != -1) {
 				func_800153D8_15FD8(musicId);
 			}
-			D_800E65DC = -(D_800E65C8->unk20 * D_800E65C8->unk10);
+			D_800E65DC = -(currentRoomConfig->unk20 * currentRoomConfig->unk10);
 			D_800A0964_188A24 = 1;
 		} else {
-			D_800E65A8 = 1;
+			interiorStateFlags = 1;
 			func_8007343C_15B4FC();
 			D_80047B70.unk0 = 0;
 		}
@@ -6741,67 +6741,67 @@ void func_80072300_15A3C0(void)
 
 	D_800E65D0 = 0;
 	for (v0 = 0; v0 < 0x132; v0++) {
-		D_800E6468[v0] = 0xFF;
+		roomGridFlags[v0] = 0xFF;
 	}
 
 	fp = 0x60;
 	for (y = 0; y < D_800E6464; y++) {
-		for (x = 0; x < D_800E6460; x++) {
-			a1 = D_800E69A8[(D_800E6460 * y) + x];
+		for (x = 0; x < roomGridWidth; x++) {
+			a1 = D_800E69A8[(roomGridWidth * y) + x];
 			if (a1 != 0xFF) {
 				switch (a1 %= 0x20U) {
 					case 20:
 					case 22:
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 21:
 					case 23:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
 						break;
 
 					case 0:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 1:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 2:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 3:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 24:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 25:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 26:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 27:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 16:
 						v0 = x * fp;
-						D_800E6A78.worldPosition[x * fp * 0] = (f32)((v0 + fp) + D_800E65C8->unk28);
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						D_800E6A78.worldPosition[x * fp * 0] = (f32)((v0 + fp) + currentRoomConfig->unk28);
+						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
 						D_800E65CC = v0;
 						D_800E65D0 = 1;
 						break;
@@ -6809,25 +6809,25 @@ void func_80072300_15A3C0(void)
 					case 4:
 					case 8:
 					case 28:
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 5:
 					case 9:
 					case 29:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
 						break;
 
 					case 6:
 					case 10:
 					case 30:
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 7:
 					case 11:
 					case 31:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
+						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
 						break;
 
 					case 17:
@@ -6848,50 +6848,50 @@ void func_80072300_15A3C0(void)
 	}
 
 	for (y = 0; y < D_800E6464 + 2; y++) {
-		for (x = 0; x < D_800E6460 + 2; x++) {}
+		for (x = 0; x < roomGridWidth + 2; x++) {}
 	}
 	for (y = 0; y < D_800E6464; y++) {
-		for (x = 0; x < D_800E6460; x++) {}
+		for (x = 0; x < roomGridWidth; x++) {}
 	}
 	for (y = 0; y < D_800E6464; y++) {
-		for (x = 0; x < D_800E6460; x++) {}
+		for (x = 0; x < roomGridWidth; x++) {}
 	}
 }
 
 // AI - Handles fade-in/fade-out transitions when entering/exiting buildings
 void func_8007279C_15A85C(void)
 {
-	if (D_800E65A8 & 0x40)
+	if (interiorStateFlags & 0x40)
 	{
-		if (D_800E65E0 == D_800E65C8->unk10)
+		if (D_800E65E0 == currentRoomConfig->unk10)
 		{
-			D_800E65A8 = 1;
-			if (D_800E65C8->musicId != (-1))
+			interiorStateFlags = 1;
+			if (currentRoomConfig->musicId != (-1))
 			{
-				func_800153D8_15FD8(D_800E65C8->unk36);
+				func_800153D8_15FD8(currentRoomConfig->unk36);
 			}
 			D_800E65E0 = 0.0f;
 			osSyncPrintf("Enter Finished\n", &D_800E65E0);
 			return;
 		}
-		D_800E65DC += D_800E65C8->unk20;
+		D_800E65DC += currentRoomConfig->unk20;
 		D_800E65E0 += 1.0f;
 		do { } while (0);
 	}
-	else if (D_800E65A8 & 0x80)
+	else if (interiorStateFlags & 0x80)
 	{
-		if (D_800E65E0 == D_800E65C8->unk14)
+		if (D_800E65E0 == currentRoomConfig->unk14)
 		{
-			D_800E65A8 = 0x100;
+			interiorStateFlags = 0x100;
 			osSyncPrintf("Exit Finished\n", &D_800E65E0);
 			D_80068080 = 7;
 			return;
 		}
 		if (D_800E65E0 == 0.0f)
 		{
-			func_800153D8_15FD8(D_800E65C8->unk32);
+			func_800153D8_15FD8(currentRoomConfig->unk32);
 		}
-		D_800E65DC += D_800E65C8->unk24;
+		D_800E65DC += currentRoomConfig->unk24;
 		D_800E65E0 += 1.0f;
 	}
 }
@@ -6912,7 +6912,7 @@ void func_8007290C_15A9CC(void)
 	PlayHouseMusic();
 	func_80011858_12458(currentLevel, D_800A5720);
 	D_800EAE90 = func_800105F0_111F0(D_800D6460, &D_800E7490, &D_800EAD90, &D_800EAE98, currentLevel, &D_800EAC90);
-	D_800E65A8 = 1;
+	interiorStateFlags = 1;
 	func_80071F08_159FC8();
 	func_80011DBC_129BC(D_80047F93);
 
@@ -6929,11 +6929,11 @@ void func_8007290C_15A9CC(void)
 		D_800E669C = 0;
 		func_80071854_159914();
 
-		if (!(D_800E65A8 & 0x4002)) {
+		if (!(interiorStateFlags & 0x4002)) {
 			func_80072FB4_15B074();
 		}
 
-		if (D_800E65A8 & 0x4000) {
+		if (interiorStateFlags & 0x4000) {
 			func_8007C8FC_1649BC();
 			func_80077B94_15FC54();
 			func_800784B8_160578();
@@ -6952,11 +6952,11 @@ void func_8007290C_15A9CC(void)
 		func_80005B84_6784();
 		EndAndSubmitDisplayList();
 
-		if (!(D_800E65A8 & 2)) {
+		if (!(interiorStateFlags & 2)) {
 			D_800E65AC++;
 		}
 
-		if ((D_800E65A8 == 1) && (D_800E66A4 == 5)) {
+		if ((interiorStateFlags == 1) && (D_800E66A4 == 5)) {
 			D_80052B34->hitPoints += 2;
 			maxHitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 			if (maxHitPoints < D_80052B34->hitPoints) {
@@ -6965,7 +6965,7 @@ void func_8007290C_15A9CC(void)
 		}
 
 		selectionActive = D_800E6690;
-		if ((selectionActive == 0) && (D_800E65A8 & 0x300)) {
+		if ((selectionActive == 0) && (interiorStateFlags & 0x300)) {
 			StartScreenFadeOut(0, 0, 0, 0xC8);
 			D_800E6690 = 1;
 			selectionActive = 1;
@@ -6975,7 +6975,7 @@ void func_8007290C_15A9CC(void)
 			D_800E6694 = UpdateScreenFadeOut();
 		}
 
-		if ((D_800E6694 != 0) && (D_800E65A8 & 0x200)) {
+		if ((D_800E6694 != 0) && (interiorStateFlags & 0x200)) {
 			index = D_800E65D4;
 			bitWord = &D_80047F40[index / 32];
 			*bitWord |= 1 << (index % 32);
@@ -6994,11 +6994,11 @@ void func_8007290C_15A9CC(void)
 			if (D_80052AD4 != 0) {
 				D_80052AD4--;
 			} else {
-				D_800E65A8 |= 0x20000;
+				interiorStateFlags |= 0x20000;
 			}
 		}
 
-		if ((D_800E6694 != 0) || (D_800E65A8 & 0xA2000)) {
+		if ((D_800E6694 != 0) || (interiorStateFlags & 0xA2000)) {
 			break;
 		}
 	}
@@ -7015,7 +7015,7 @@ void func_8007290C_15A9CC(void)
 		D_80052550 = 1;
 	}
 
-	if (!(D_800E65A8 & 0xA2000)) {
+	if (!(interiorStateFlags & 0xA2000)) {
 		func_800056A8_62A8();
 		func_800056A8_62A8();
 		func_800056A8_62A8();
@@ -7033,24 +7033,24 @@ void func_8007290C_15A9CC(void)
 	func_8007F724_1677E4();
 	func_800136F0_142F0();
 
-	if (D_800E65A8 & 0x2000) {
+	if (interiorStateFlags & 0x2000) {
 		D_80052550 = 1;
 		gameplayMode = 0;
 		return;
 	}
 
-	if (D_800E65A8 & 0x80000) {
+	if (interiorStateFlags & 0x80000) {
 		D_80052550 = 1;
 		gameplayMode = 0x10;
 		return;
 	}
 
-	if (D_800E65A8 & 0x4000) {
+	if (interiorStateFlags & 0x4000) {
 		gameplayMode = 0xC;
 		return;
 	}
 
-	if (D_800E65A8 & 0x20000) {
+	if (interiorStateFlags & 0x20000) {
 		gameplayMode = 0xC;
 		return;
 	}
@@ -7114,7 +7114,7 @@ void func_80072FB4_15B074(void) {
 	guess_checkMissions();
 	func_8007279C_15A85C();
 	func_8007C8FC_1649BC();
-	if ((D_800E65A8 & 8) || (func_80072E88_15AF48() != 0)) {
+	if ((interiorStateFlags & 8) || (func_80072E88_15AF48() != 0)) {
 		func_8007F778_167838();
 	} else {
 		func_8007F878_167938();
@@ -7164,36 +7164,36 @@ void func_8007313C_15B1FC(void) {
 
 // AI - Handles special building exit teleports to different map locations
 void func_80073200_15B2C0(void) {
-	if ((D_800E65D8 != 0) && !(D_800E65A8 & 8) && !(D_800E65A8 & 0x10)) {
+	if ((D_800E65D8 != 0) && !(interiorStateFlags & 8) && !(interiorStateFlags & 0x10)) {
 		D_800E65D8 = 0;
 		if (currentLevel == LEVEL_GREECE) {
 			// Fire station
 			if ((D_800E6630 == 3) && (func_8000726C_7E6C((u64)9) != 0) && (buildingInteriorToLoadId == 6)) {
 				buildingInteriorToLoadId = 0xFD;
-				D_800E65A8 |= 0x100; // This value makes you exit the building immediately?
+				interiorStateFlags |= 0x100; // This value makes you exit the building immediately?
 				return;
 			}
 			// Airfield hanger
 			if ((D_800E6630 == 0xB) && (func_8000726C_7E6C((u64)0xF) != 0) && (buildingInteriorToLoadId == 0x33)) {
 				buildingInteriorToLoadId = 0xFC;
-				D_800E65A8 |= 0x100;
+				interiorStateFlags |= 0x100;
 				return;
 			}
 			// Boatshed
 			if ((D_800E6630 == 0xA) && (func_8000726C_7E6C((u64)0x11) != 0) && (buildingInteriorToLoadId == 0x51)) {
 				buildingInteriorToLoadId = 0xFB;
-				D_800E65A8 |= 0x100;
+				interiorStateFlags |= 0x100;
 				return;
 			}
 		} else if (currentLevel == LEVEL_AMERICA) {
 			if ((D_800E6630 == 6) && (func_8000726C_7E6C((u64)0x2B) != 0) && (buildingInteriorToLoadId == 0x28)) {
 				buildingInteriorToLoadId = 0xFD;
-				D_800E65A8 |= 0x100;
+				interiorStateFlags |= 0x100;
 				return;
 			}
 		} else if ((currentLevel == LEVEL_SIBERIA) && (D_800E6630 == 7) && (func_8000726C_7E6C((u64)0xD) != 0) && (buildingInteriorToLoadId == 0x3C)) {
 			buildingInteriorToLoadId = 0x45;
-			D_800E65A8 |= 0x100;
+			interiorStateFlags |= 0x100;
 		}
 	}
 }
@@ -7621,7 +7621,7 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 	s32 variant;
 	s16 sp5C[6];
 
-	cellType = D_800E69A8[(D_800E6460 * arg1) + arg0];
+	cellType = D_800E69A8[(roomGridWidth * arg1) + arg0];
 	if (cellType != 0xFF) {
 
 		xBase = arg0 * 0x60;
@@ -7646,7 +7646,7 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 		gSPSegment(displayListCursor++, 6, &D_800A5720[textureOffset * 2]);
 
 		variant = (cellType & 0x1C) >> 2;
-		if ((variant == 4) && (D_800E65C8->unkC != 0xFF)) {
+		if ((variant == 4) && (currentRoomConfig->unkC != 0xFF)) {
 			rotation = (cellType & 3) << 0xE;
 			sp94[0] = rotation;
 			sp94[1] = 0;
@@ -7656,31 +7656,31 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 
 			sp5C[0] = 0x40; sp5C[1] = 0x40; sp5C[2] = 0x40;
 
-			switch (D_800E65C8->unkC) {
+			switch (currentRoomConfig->unkC) {
 				case 0x400:
 					sp94[3] = (s16)(s32)(((f64)((f32)D_800E65DC * 32768.0f)) / 180.0);
 					sp94[4] = 0;
 					sp94[5] = 0;
-					sp70[3] = D_800E65C8->unk18 << 0x10;
+					sp70[3] = currentRoomConfig->unk18 << 0x10;
 					sp70[4] = 0;
-					sp70[5] = D_800E65C8->unk1C << 0x10;
+					sp70[5] = currentRoomConfig->unk1C << 0x10;
 					break;
 
 				case 0x1000:
 					sp94[3] = 0;
 					sp94[4] = 0;
 					sp94[5] = 0;
-					sp70[3] = (D_800E65C8->unk18 + D_800E65DC) << 0x10;
+					sp70[3] = (currentRoomConfig->unk18 + D_800E65DC) << 0x10;
 					sp70[4] = 0;
-					sp70[5] = D_800E65C8->unk1C << 0x10;
+					sp70[5] = currentRoomConfig->unk1C << 0x10;
 					break;
 
 				case 0x2000:
 					sp94[3] = 0;
 					sp94[4] = 0;
 					sp94[5] = 0;
-					sp70[3] = D_800E65C8->unk18 << 0x10; sp70[4] = D_800E65DC << 0x10;
-					sp70[5] = D_800E65C8->unk1C << 0x10;
+					sp70[3] = currentRoomConfig->unk18 << 0x10; sp70[4] = D_800E65DC << 0x10;
+					sp70[5] = currentRoomConfig->unk1C << 0x10;
 					break;
 
 				default:
@@ -7693,11 +7693,11 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 			sp5C[5] = 0x100;
 			func_80076A58_15EB18(1, sp94, sp70, sp5C, D_800E65C0[variant]);
 
-			if (D_800E65C8->unk2C != 0) {
+			if (currentRoomConfig->unk2C != 0) {
 				gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
 				func_800773F4_15F4B4(
-					D_800E65C8->unk2C,
+					currentRoomConfig->unk2C,
 					worldX << 0x10,
 					0,
 					(zBase - 0x30) << 0x10,
@@ -7734,7 +7734,7 @@ void func_80074998_15CA58(void) {
 	s32 var_s0;
 	s32 var_s1;
 
-	var_s1 = D_800E6460 - 1;
+	var_s1 = roomGridWidth - 1;
 	if (var_s1 >= 0) {
 		do {
 			var_s0 = D_800E6464 - 1;
@@ -7754,7 +7754,7 @@ void func_80074A0C_15CACC(void) {
 	s32 var_s0;
 	s32 var_s1;
 
-	var_s1 = D_800E6460 - 1;
+	var_s1 = roomGridWidth - 1;
 	if (var_s1 >= 0) {
 		do {
 			if (D_800E6464 > 0) {
@@ -7775,7 +7775,7 @@ void func_80074A8C_15CB4C(void) {
 	s32 var_s1;
 
 	var_s1 = 0;
-	if (var_s1 < D_800E6460) {
+	if (var_s1 < roomGridWidth) {
 		do {
 			var_s0 = D_800E6464 - 1;
 			if (var_s0 >= 0) {
@@ -7785,7 +7785,7 @@ void func_80074A8C_15CB4C(void) {
 				} while (var_s0 >= 0);
 			}
 			var_s1 += 1;
-		} while (var_s1 < D_800E6460);
+		} while (var_s1 < roomGridWidth);
 	}
 }
 
@@ -7795,7 +7795,7 @@ void func_80074B0C_15CBCC(void) {
 	s32 var_s1;
 
 	var_s1 = 0;
-	if (var_s1 < D_800E6460) {
+	if (var_s1 < roomGridWidth) {
 		do {
 			if (D_800E6464 > 0) {
 				var_s0 = 0;
@@ -7805,7 +7805,7 @@ void func_80074B0C_15CBCC(void) {
 				} while (var_s0 < D_800E6464);
 			}
 			var_s1 += 1;
-		} while (var_s1 < D_800E6460);
+		} while (var_s1 < roomGridWidth);
 	}
 }
 
@@ -7817,12 +7817,12 @@ void func_80074B98_15CC58(void) {
 	var_s1 = D_800E6464 - 1;
 	if (var_s1 >= 0) {
 		do {
-			if (D_800E6460 > 0) {
+			if (roomGridWidth > 0) {
 				var_s0 = 0;
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
 					var_s0 += 1;
-				} while (var_s0 < D_800E6460);
+				} while (var_s0 < roomGridWidth);
 			}
 			var_s1 -= 1;
 		} while (var_s1 >= 0);
@@ -7837,7 +7837,7 @@ void func_80074C18_15CCD8(void) {
 	var_s1 = D_800E6464 - 1;
 	if (var_s1 >= 0) {
 		do {
-			var_s0 = D_800E6460 - 1;
+			var_s0 = roomGridWidth - 1;
 			if (var_s0 >= 0) {
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
@@ -7857,12 +7857,12 @@ void func_80074C8C_15CD4C(void) {
 	var_s1 = 0;
 	if (var_s1 < D_800E6464) {
 		do {
-			if (D_800E6460 > 0) {
+			if (roomGridWidth > 0) {
 				var_s0 = 0;
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
 					var_s0 += 1;
-				} while (var_s0 < D_800E6460);
+				} while (var_s0 < roomGridWidth);
 			}
 			var_s1 += 1;
 		} while (var_s1 < D_800E6464);
@@ -7877,7 +7877,7 @@ void func_80074D18_15CDD8(void) {
 	var_s1 = 0;
 	if (var_s1 < D_800E6464) {
 		do {
-			var_s0 = D_800E6460 - 1;
+			var_s0 = roomGridWidth - 1;
 			if (var_s0 >= 0) {
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
@@ -8182,10 +8182,10 @@ void func_8007568C_15D74C(void) {
 	}
 
 	if (D_800E65F0 == 5) {
-		func_80073714_15B7D4(5, 5, D_800E65C8->unk4 + D_800E65CC, 2, D_800E65C8->unk8, 0xFA, 0xFA, 0);
+		func_80073714_15B7D4(5, 5, currentRoomConfig->unk4 + D_800E65CC, 2, currentRoomConfig->unk8, 0xFA, 0xFA, 0);
 	}
 
-	if (D_800E65A8 & 0x10) {
+	if (interiorStateFlags & 0x10) {
 		effectIndex = (D_800E664E & 0xFC) >> 2;
 		effectKind = D_800E664E & 3;
 		if (effectKind == 2) {
@@ -8805,17 +8805,17 @@ void func_80077B94_15FC54(void) {
 	s32 entryOffset;
 	s32 typeId;
 
-	if (D_800E65A8 & 0x10) {
+	if (interiorStateFlags & 0x10) {
 		if (D_800E6638 != 0) {
 			D_800E6634 = (D_800E6634 + 0xE38) & 0xFFFF;
 			D_800E664C--;
 			if (D_800E664C == 0) {
 
-				D_800E65A8 &= ~0x10;
-				D_800E65A8 &= ~8;
-				D_800E65A8 &= ~4;
+				interiorStateFlags &= ~0x10;
+				interiorStateFlags &= ~8;
+				interiorStateFlags &= ~4;
 				D_800E6638 = 0;
-				D_800E65A8 &= ~0x20;
+				interiorStateFlags &= ~0x20;
 				func_8007D52C_1655EC();
 			}
 		} else {
@@ -9152,7 +9152,7 @@ void func_800784B8_160578(void) {
 	}
 
 	if (func_8000726C_7E6C(0x27) != 0) {
-		D_800E65A8 |= 0x100;
+		interiorStateFlags |= 0x100;
 	}
 }
 
@@ -9160,29 +9160,29 @@ void func_800784B8_160578(void) {
 void func_800787E8_1608A8(u8 arg0, u8 arg1) {
 	s32 type;
 
-	if (D_800E65A8 & 0x20) {
+	if (interiorStateFlags & 0x20) {
 		if (D_800E662C == arg1) {
 			osSyncPrintf("Give Obj Contents\n");
 			if (D_800E65BC[arg0].unk40 & 0x10000) {
-				D_800E65A8 &= ~0x20;
-				D_800E65A8 |= 0x200;
+				interiorStateFlags &= ~0x20;
+				interiorStateFlags |= 0x200;
 				type = (D_800E66A8[arg1].unk2C & 0xFC) >> 2;
 				if (type != 3) {
 					D_800E65EC = D_800E65E8->exitTable[type].objectIndex;
 					D_800E65ED = D_800E65E8->exitTable[type].interiorId;
 				}
 			} else {
-				D_800E65A8 &= ~0x20;
+				interiorStateFlags &= ~0x20;
 				if (D_800E65BC[arg0].unk40 & 0x02000000) {
 					osSyncPrintf("startBookIndex = %d\n", D_800EAE90);
 					PlayDialogue(((D_800E66A8[arg1].unk2C & 0xFC) >> 2) + D_800EAE90 - 2);
-					D_800E65A8 |= 0x400;
+					interiorStateFlags |= 0x400;
 				} else {
 					func_8007A8AC_16296C(1);
 				}
 			}
 		} else if (D_800E662C == 0) {
-			D_800E65A8 &= ~0x20;
+			interiorStateFlags &= ~0x20;
 		}
 	}
 }
@@ -9347,7 +9347,7 @@ void func_80078D68_160E28(void) {
 	temp_f20 = 180.0;
 	do {
 		temp_s6 = D_800E66A8[var_s3].typeIndex;
-		if ((((D_800E65BC[temp_s6].unk44 & 4) != 0) || (isButtonNewlyPressed(0, 0x8000) != 0)) && (D_800E65A8 == 1)) {
+		if ((((D_800E65BC[temp_s6].unk44 & 4) != 0) || (isButtonNewlyPressed(0, 0x8000) != 0)) && (interiorStateFlags == 1)) {
 			if (D_800E66A8[var_s3].typeIndex == 0x1F) {
 				func_80078AD4_160B94(temp_s6);
 			}
@@ -9396,7 +9396,7 @@ void func_80078D68_160E28(void) {
 				var_v0 = D_800E66A8[var_s3].unk2D;
 				if (func_8000726C_7E6C(var_v0 & 0x3F) != 0) {
 					D_800E662C = var_s3;
-					D_800E65A8 |= 4;
+					interiorStateFlags |= 4;
 					switch (currentLevel) {
 						case 1:
 							var_v0 = D_800E66A4;
@@ -9404,20 +9404,20 @@ void func_80078D68_160E28(void) {
 								switch (temp_s6) {
 									case 9:
 										D_800E65B4 = 2;
-										D_800E65A8 |= 0x8000;
-										D_800E65A8 &= ~4;
+										interiorStateFlags |= 0x8000;
+										interiorStateFlags &= ~4;
 										break;
 
 									case 3:
 										D_800E65B4 = 1;
-										D_800E65A8 |= 0x8000;
-										D_800E65A8 &= ~4;
+										interiorStateFlags |= 0x8000;
+										interiorStateFlags &= ~4;
 										break;
 
 									case 0xC:
-										D_800E65A8 |= 0x8000;
+										interiorStateFlags |= 0x8000;
 										D_800E65B4 = 0;
-										D_800E65A8 &= ~4;
+										interiorStateFlags &= ~4;
 										break;
 								}
 							}
@@ -9427,27 +9427,27 @@ void func_80078D68_160E28(void) {
 							var_v0 = D_800E66A4;
 							temp_v0 = 3;
 							if ((var_v0 == 0) && (temp_s6 == 0x1B)) {
-								D_800E65A8 |= 0x8000;
+								interiorStateFlags |= 0x8000;
 								D_800E65B4 = 3;
-								D_800E65A8 &= ~4;
+								interiorStateFlags &= ~4;
 							}
 							if ((temp_v0 == var_v0) && (temp_s6 == 0x19)) {
 								D_800E65B4 = 4;
-								D_800E65A8 |= 0x8000;
-								D_800E65A8 &= ~4;
+								interiorStateFlags |= 0x8000;
+								interiorStateFlags &= ~4;
 							}
 							if ((temp_v0 == var_v0) && (temp_s6 == 0x15)) {
 								D_800E65B4 = 5;
-								D_800E65A8 |= 0x8000;
-								D_800E65A8 &= ~4;
+								interiorStateFlags |= 0x8000;
+								interiorStateFlags &= ~4;
 							}
 							break;
 
 						case 5:
 							if (temp_s6 == 4) {
 								D_800E65B4 = 7;
-								D_800E65A8 |= 0x8000;
-								D_800E65A8 &= ~4;
+								interiorStateFlags |= 0x8000;
+								interiorStateFlags &= ~4;
 							}
 							var_v0 = D_800E66A4;
 							break;
@@ -9461,7 +9461,7 @@ void func_80078D68_160E28(void) {
 				}
 				if ((D_800E65BC[temp_s6].unk44 & 4) == 0) {
 					D_800E662C = var_s3;
-					D_800E65A8 |= 4;
+					interiorStateFlags |= 4;
 					func_8007D548_165608(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ, temp_s6, D_800E66A4);
 				}
 				return;
@@ -9479,7 +9479,7 @@ s32 func_80079304_1613C4(void) {
 
 // AI - Clears the building exit flag
 void func_80079310_1613D0(void) {
-	D_800E65A8 &= ~0x8000;
+	interiorStateFlags &= ~0x8000;
 }
 
 // AI - Debug room selection tool (controller 2 input)
@@ -9599,26 +9599,26 @@ void func_80079658_161718(void) {
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	if (temp_v0 & 0x200) {
-		D_800E65C8->unk4 -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk4 -= 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x100) {
-		D_800E65C8->unk4 += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk4 += 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x800) {
-		D_800E65C8->unk8 -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk8 -= 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x400) {
-		D_800E65C8->unk8 += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk8 += 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 	}
 }
 
@@ -9993,7 +9993,7 @@ s32 func_8007A414_1624D4(s32 arg0, s32 arg1, s32 arg2) {
 
 // AI - Clears the room selection active flag
 void func_8007A618_1626D8(void) {
-	D_800E65A8 &= ~4;
+	interiorStateFlags &= ~4;
 }
 
 // AI - Checks if a specific event building has been visited
@@ -10121,7 +10121,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 						func_8007A818_1628D8(eventId);
 
 						if ((currentLevel != 2) || (D_8008DED0_175F90[eventId].unk0 != (Gfx*)D_F019540)) {
-							D_800E65A8 |= 0x10;
+							interiorStateFlags |= 0x10;
 							func_8007B1E0_1632A0(D_800E662C);
 						}
 
@@ -10160,7 +10160,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 				if (eventId < 0xB) {
 					if (D_8008DFA0_176060[currentLevel][eventId] != NULL) {
 						changed = 1;
-						D_800E65A8 |= 0x10;
+						interiorStateFlags |= 0x10;
 						func_8007B1E0_1632A0(D_800E662C);
 					}
 
@@ -10168,7 +10168,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 						func_8008DCF4_175DB4(eventId);
 					}
 				} else if (IsCutsceneDue() != 0) {
-					D_800E65A8 |= 0x100;
+					interiorStateFlags |= 0x100;
 					D_800E65B8 = 1;
 				}
 			}
@@ -10194,16 +10194,16 @@ void func_8007AE40_162F00(void)
 	s32 six;
 
 	osSyncPrintf("Get Contents\n");
-	if (D_800E65A8 & 0x400)
+	if (interiorStateFlags & 0x400)
 	{
-		D_800E65A8 &= ~0x400;
+		interiorStateFlags &= ~0x400;
 		return;
 	}
 
 	if (IsCutsceneDue() != 0)
 	{
 		osSyncPrintf("Going Into Cutscene\n");
-		D_800E65A8 |= 0x100;
+		interiorStateFlags |= 0x100;
 		D_800E65B8 = 1;
 	}
 
@@ -10211,14 +10211,14 @@ void func_8007AE40_162F00(void)
 	roomId = D_800E66A8[D_800E662C].typeIndex;
 	if (func_8000726C_7E6C(six) != 0)
 	{
-		if (!(D_800E65A8 & 0x10000))
+		if (!(interiorStateFlags & 0x10000))
 		{
 			if ((currentLevel == 5) && (roomId == 0x1F) && (D_800E6630 == 1))
 			{
 				D_800E65B4 = (six = 6);
-				D_800E65A8 |= 0x8000;
-				D_800E65A8 |= 0x10000;
-				D_800E65A8 &= ~4;
+				interiorStateFlags |= 0x8000;
+				interiorStateFlags |= 0x10000;
+				interiorStateFlags &= ~4;
 			}
 		}
 		else
@@ -10229,7 +10229,7 @@ void func_8007AE40_162F00(void)
 
 			func_80089648_171708(x + 0x14, (s16)(y + 0x3C), z, 0xA, 0, 0, 2);
 			func_80089648_171708(x - 0x14, (s16)(y + 0x3C), z, -0xA, 0, 0, 2);
-			D_800E65A8 &= 0xFFFEFFFF;
+			interiorStateFlags &= 0xFFFEFFFF;
 		}
 
 		if (D_800E65BC[roomId].unk40 & 0x8000)
@@ -10246,7 +10246,7 @@ void func_8007AE40_162F00(void)
 			D_800E66A8[D_800E662C].visitFlags |= 2;
 		}
 
-		D_800E65A8 |= 0x20;
+		interiorStateFlags |= 0x20;
 	}
 	else if (roomId != 0x1F)
 	{
@@ -10256,8 +10256,8 @@ void func_8007AE40_162F00(void)
 
 // AI - Handles room exit or triggers building exit logic
 void func_8007B124_1631E4(s32 arg0) {
-	if (D_800E66A8[D_800E662C].typeIndex == 0x1F && !(D_800E65A8 & 0x10000)) {
-		D_800E65A8 |= 8;
+	if (D_800E66A8[D_800E662C].typeIndex == 0x1F && !(interiorStateFlags & 0x10000)) {
+		interiorStateFlags |= 8;
 		D_800E65D8 = 1;
 		func_80080168_168228(D_800E66A8[arg0].positionX, D_800E66A8[arg0].positionZ, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
@@ -10412,8 +10412,8 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 	if (minGridX < 0) {
 		minGridX = 0;
 	}
-	if (var_a2 >= D_800E6460 + 2) {
-		var_a2 = D_800E6460 + 2;
+	if (var_a2 >= roomGridWidth + 2) {
+		var_a2 = roomGridWidth + 2;
 	}
 	if (minGridZ < 0) {
 		minGridZ = 0;
@@ -10429,7 +10429,7 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 	if (var_a2 >= x) {
 		do {
 			for (gridZ = minGridZ; gridZ <= maxGridZ; gridZ++) {
-				if (D_800E6468[gridZ * (D_800E6460 + 2) + x] != 0xFF) {
+				if (roomGridFlags[gridZ * (roomGridWidth + 2) + x] != 0xFF) {
 					minGridX = func_8007BEC8_163F88(arg0, arg1, arg2, 96, 96, x * 96, gridZ * 96, arg3);
 					if (minGridX != 0) {
 						D_800E6698 = 0;
@@ -10729,7 +10729,7 @@ s32 func_8007C698_164758(s32 arg0, s32 arg1)
 	cellX = arg0 / 96;
 	xMinus = cellX - 1;
 	cellY -= 1;
-	cellType = D_800E69A7[(D_800E6460 * cellY) + cellX];
+	cellType = D_800E69A7[(roomGridWidth * cellY) + cellX];
 	for (i = 0; i < D_800E668C; i++)
 	{
 		new_var = &D_800E66A8[i];
@@ -10745,7 +10745,7 @@ s32 func_8007C698_164758(s32 arg0, s32 arg1)
 		}
 	}
 
-	if (((((xMinus < 0) || (cellY < 0)) || (xMinus >= D_800E6460)) || (cellY >= D_800E6464)) || (cellType == 0xFF))
+	if (((((xMinus < 0) || (cellY < 0)) || (xMinus >= roomGridWidth)) || (cellY >= D_800E6464)) || (cellType == 0xFF))
 	{
 		return 1;
 	}

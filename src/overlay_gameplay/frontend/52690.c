@@ -556,16 +556,16 @@ s16 func_80083B7C_5402C(u8 arg0) {
 		idx = -3;
 	} else {
 		idx = D_800E197A;
-		D_800DE840[idx].unk0 = 1;
-		D_800DE840[idx].unk2 = 1;
-		D_800DE840[idx].unk4 = -5;
+		linkedEffectPool[idx].unk0 = 1;
+		linkedEffectPool[idx].unk2 = 1;
+		linkedEffectPool[idx].unk4 = -5;
 
 		if (D_800DE130[arg0].unk4 == 0) {
 			D_800DE130[arg0].unk6 = idx;
-			D_800DE840[idx].unk6 = -4;
+			linkedEffectPool[idx].unk6 = -4;
 		} else {
-			D_800DE840[idx].unk6 = D_800DE130[arg0].unk8;
-			D_800DE840[D_800DE130[arg0].unk8].unk4 = idx;
+			linkedEffectPool[idx].unk6 = D_800DE130[arg0].unk8;
+			linkedEffectPool[D_800DE130[arg0].unk8].unk4 = idx;
 		}
 
 		D_800DE130[arg0].unk8 = idx;
@@ -576,7 +576,7 @@ s16 func_80083B7C_5402C(u8 arg0) {
 		i = idx;
 		if (idx < 0x1C2) {
 			do {
-				if (D_800DE840[i].unk0 == 0) {
+				if (linkedEffectPool[i].unk0 == 0) {
 					D_800E197A = i;
 					i = 0x1C2;
 				}
@@ -630,7 +630,7 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 	u32 head;
 	u32 tail;
 
-	if (D_800DE840[arg0].unk0 == 0) {
+	if (linkedEffectPool[arg0].unk0 == 0) {
 		return;
 	}
 
@@ -652,17 +652,17 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 		case 2:
 			head = -4;
 			tail = -5;
-			temp_v1 = D_800DE840[arg0].unk6;
+			temp_v1 = linkedEffectPool[arg0].unk6;
 			if (temp_v1 == head) {
 				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
-				parent->unk6 = D_800DE840[arg0].unk4;
-				temp_a1 = &D_800DE840[parent->unk6];
+				parent->unk6 = linkedEffectPool[arg0].unk4;
+				temp_a1 = &linkedEffectPool[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
-			} else if (D_800DE840[arg0].unk4 == tail) {
+			} else if (linkedEffectPool[arg0].unk4 == tail) {
 				parent->unk8 = temp_v1;
 				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
-				temp_a1 = &D_800DE840[parent->unk6];
+				temp_a1 = &linkedEffectPool[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
 			}
@@ -671,27 +671,27 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 		default:
 			head = -4;
 			tail = -5;
-			temp_v1 = D_800DE840[arg0].unk6;
+			temp_v1 = linkedEffectPool[arg0].unk6;
 			if (temp_v1 == head) {
-				temp_idx = D_800DE840[arg0].unk4;
+				temp_idx = linkedEffectPool[arg0].unk4;
 				parent->unk6 = temp_idx;
-				D_800DE840[temp_idx].unk6 = head;
+				linkedEffectPool[temp_idx].unk6 = head;
 				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 			} else {
-				temp_idx = D_800DE840[arg0].unk4;
+				temp_idx = linkedEffectPool[arg0].unk4;
 				if (temp_idx == tail) {
 					parent->unk8 = temp_v1;
-					D_800DE840[temp_v1].unk4 = tail;
+					linkedEffectPool[temp_v1].unk4 = tail;
 					temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 				} else {
-					D_800DE840[temp_idx].unk6 = temp_v1;
-					D_800DE840[D_800DE840[arg0].unk6].unk4 = D_800DE840[arg0].unk4;
+					linkedEffectPool[temp_idx].unk6 = temp_v1;
+					linkedEffectPool[linkedEffectPool[arg0].unk6].unk4 = linkedEffectPool[arg0].unk4;
 				}
 			}
 			break;
 	}
 
-	D_800DE840[arg0].unk0 = 0;
+	linkedEffectPool[arg0].unk0 = 0;
 	parent->unk4 = temp_a3 - 1;
 	D_800E1978 = D_800E1978 - 1;
 	if (arg0 < D_800E197A) {
@@ -705,10 +705,10 @@ void func_80083F8C_5443C(s16 arg0, u8 arg1) {
 	u8 sp27;
 
 	if (arg0 >= 0 && arg0 < 450 && arg1 < 150) {
-		sp1E = D_800DE840[arg0].unk4;
+		sp1E = linkedEffectPool[arg0].unk4;
 		sp27 = arg1;
 		func_80083DBC_5426C(arg0 & 0xFFFFFFFFu, arg1);
-		arg0 = D_800DE840[sp1E].unk4;
+		arg0 = linkedEffectPool[sp1E].unk4;
 		func_80083DBC_5426C(sp1E, sp27);
 		func_80083DBC_5426C(arg0, sp27);
 	}
@@ -717,7 +717,7 @@ void func_80083F8C_5443C(s16 arg0, u8 arg1) {
 // AI - Frees two linked entries from the D_800DE840 pool
 void func_8008404C_544FC(s16 arg0, u8 arg1) {
 	if (arg0 >= 0 && arg0 < 0x1C2 && arg1 < 0x96) {
-		s16 val = D_800DE840[arg0].unk4;
+		s16 val = linkedEffectPool[arg0].unk4;
 		func_80083DBC_5426C(arg0, arg1);
 		func_80083DBC_5426C(val, arg1);
 	}
@@ -740,7 +740,7 @@ void func_8008412C_545DC(u8 arg0, u8 arg1) {
 	u8 *temp_s0;
 
 	if ((arg0 != 0xFB) && ((index = func_80083B7C_5402C(arg0)) != -3)) {
-		temp_s0 = (u8 *)&D_800DE840[index].unk8;
+		temp_s0 = (u8 *)&linkedEffectPool[index].unk8;
 		temp_s0[1] = (func_800038E0_44E0() % 4);
 		temp_s0[2] = (func_800038E0_44E0() % 10) + 1;
 		temp_s0[3] = (func_800038E0_44E0() % 8) + 8;
@@ -786,7 +786,7 @@ u8 func_80084324_547D4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 			func_80083B14_53FC4(temp_s2);
 		} else {
 			D_800DE130[temp_s2].unkA = temp_v0_2;
-			temp_v1 = (Frontend52690InterpolationParticle *)&D_800DE840[temp_v0_2];
+			temp_v1 = (Frontend52690InterpolationParticle *)&linkedEffectPool[temp_v0_2];
 			temp_v1->lifetime = arg7;
 			temp_v1->position[0] = arg0;
 
@@ -815,17 +815,17 @@ void func_80084508_549B8(u8 arg0) {
 	s8 delta;
 
 	cur = D_800DE130[arg0].unkA;
-	cur = D_800DE840[cur].unk4;
+	cur = linkedEffectPool[cur].unk4;
 	if ((cur == -5) || (cur == -6)) {
 		return;
 	}
 
 	do {
-		view = (s8 *)&D_800DE840[cur] + 8;
+		view = (s8 *)&linkedEffectPool[cur] + 8;
 
 		if (view[4] < 0) {
 			if (((u8 *)view)[0] < 0x19) {
-				s16 next = D_800DE840[cur].unk4;
+				s16 next = linkedEffectPool[cur].unk4;
 
 				func_80083DBC_5426C(cur, arg0);
 				func_8008412C_545DC(arg0, 0);
@@ -876,7 +876,7 @@ void func_80084508_549B8(u8 arg0) {
 			view[8] = -v1;
 		}
 
-		cur = D_800DE840[cur].unk4;
+		cur = linkedEffectPool[cur].unk4;
 	} while ((cur != -5) && (cur != -6));
 }
 
@@ -884,7 +884,7 @@ void func_80084508_549B8(u8 arg0) {
 void func_8008472C_54BDC(u8 arg0) {
 	s16 *ptr;
 
-	ptr = (s16 *)((u8 *)&D_800DE840[D_800DE130[arg0].unkA] + 8);
+	ptr = (s16 *)((u8 *)&linkedEffectPool[D_800DE130[arg0].unkA] + 8);
 	ptr[6]--;
 	if (ptr[6] == 0) {
 		func_800840C4_54574(arg0);
@@ -934,7 +934,7 @@ void func_800847E4_54C94(u8 arg0) {
 		color[2] = 0x16;
 	}
 
-	entry840 = &D_800DE840[headIndex]; headIndex = 0;
+	entry840 = &linkedEffectPool[headIndex]; headIndex = 0;
 	payload = (FrontendAuraPayload *)&entry840->unk8;
 	payload = (FrontendAuraPayload *)((u32)payload & -1);
 	origin.x = payload->position[0];
@@ -959,7 +959,7 @@ void func_800847E4_54C94(u8 arg0) {
 		do {
 
 			headIndex = entry840->unk4;
-			entry840 = &D_800DE840[headIndex]; headIndex = 0;
+			entry840 = &linkedEffectPool[headIndex]; headIndex = 0;
 			point0.z = (f32)(distBias * ((f64)(f32)((FrontendAuraPayload *)&entry840->unk8)->segment.radius * 0.00390625));
 
 			MultiplyVec3fByScalar(point0.z, &D_800DE0C0.up, &vecA);
@@ -1091,7 +1091,7 @@ void func_800847E4_54C94(u8 arg0) {
 			   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
 	gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
 
-	func_800853A8_55858(&origin, color, D_800DE0E4, (u16)D_800DE840[entry130->unkA].unk2, D_800DE0BB);
+	func_800853A8_55858(&origin, color, D_800DE0E4, (u16)linkedEffectPool[entry130->unkA].unk2, D_800DE0BB);
 
 	gDPPipeSync(displayListCursor++);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
@@ -1184,14 +1184,14 @@ void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	s16 spreadY;
 	s16 spreadZ;
 
-	template = (Frontend52690Unk8Motion *)(s32)&D_800DE840[D_800DE130[arg0].unk6].unk8;
+	template = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[D_800DE130[arg0].unk6].unk8;
 	spawnIdx = func_80083B7C_5402C(arg0);
 	if (spawnIdx == -3) {
 		return;
 	}
 
 	if ((template->unkA == 1) || (template->unkA == 3) || (template->unkA == 4)) {
-		spawn = (Frontend52690Unk8Motion *)(s32)&D_800DE840[spawnIdx].unk8;
+		spawn = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[spawnIdx].unk8;
 		spawn->unk0 = template->unk0;
 		spawn->unk2 = template->unk2;
 		spawn->unk4 = template->unk4;
@@ -1227,7 +1227,7 @@ void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	spreadY = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
 	spreadZ = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
 
-	spawn = (Frontend52690Unk8Motion *)(s32)&D_800DE840[spawnIdx].unk8;
+	spawn = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[spawnIdx].unk8;
 	spawn->unk0 = template->unk0 + spreadX;
 	spawn->unk2 = template->unk2 + spreadY;
 	spawn->unk4 = template->unk4 + spreadZ;
@@ -1274,7 +1274,7 @@ void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 	}
 
 	D_800DE130[temp_s5].unkA = temp_v0;
-	state.node = &D_800DE840[temp_v0];
+	state.node = &linkedEffectPool[temp_v0];
 	state.node->unk8 = arg0;
 	state.node->unkA = arg1;
 	state.node->unkC = arg2;
@@ -1321,16 +1321,16 @@ void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 	}
 
 	D_800DE130[temp_s2].unkA = temp_v0;
-	D_800DE840[temp_v0].unk8 = arg0;
-	D_800DE840[temp_v0].unkA = arg1;
-	D_800DE840[temp_v0].unkE = 0xFF;
-	D_800DE840[temp_v0].unkF = 0xFF;
-	D_800DE840[temp_v0].unk10 = 0xFF;
-	D_800DE840[temp_v0].unk2 = arg6;
-	D_800DE840[temp_v0].unkC = arg2;
-	D_800DE840[temp_v0].unk14 = arg3;
-	*((u8*) &D_800DE840[temp_v0].unk12) = 2;
-	D_800DE840[temp_v0].unk11 = arg4;
+	linkedEffectPool[temp_v0].unk8 = arg0;
+	linkedEffectPool[temp_v0].unkA = arg1;
+	linkedEffectPool[temp_v0].unkE = 0xFF;
+	linkedEffectPool[temp_v0].unkF = 0xFF;
+	linkedEffectPool[temp_v0].unk10 = 0xFF;
+	linkedEffectPool[temp_v0].unk2 = arg6;
+	linkedEffectPool[temp_v0].unkC = arg2;
+	linkedEffectPool[temp_v0].unk14 = arg3;
+	*((u8*) &linkedEffectPool[temp_v0].unk12) = 2;
+	linkedEffectPool[temp_v0].unk11 = arg4;
 
 	temp_v0_2 = ClampBetween1And80(arg5);
 	temp_a0 = temp_v0_2 & 0xFF;
@@ -1352,8 +1352,8 @@ void func_80085FF0_564A0(u8 arg0) {
 	s16 next;
 
 	currentIdx = D_800DE130[arg0].unk6;
-	startUnk8 = (Frontend52690Unk8Motion *)(s32)&D_800DE840[currentIdx].unk8;
-	currentIdx = D_800DE840[currentIdx].unk4;
+	startUnk8 = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[currentIdx].unk8;
+	currentIdx = linkedEffectPool[currentIdx].unk4;
 
 	while ((currentIdx != -5) && (currentIdx != -6)) {
 		if (startUnk8->unkA == 2) {
@@ -1362,7 +1362,7 @@ void func_80085FF0_564A0(u8 arg0) {
 				func_80083B14_53FC4(arg0);
 				return;
 			}
-			particle = (Frontend52690Unk8Motion *)(s32)&D_800DE840[currentIdx].unk8;
+			particle = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[currentIdx].unk8;
 
 			particle->unk6 = (s8)((startUnk8->unk0 - particle->unk0) / startUnk8->unk9);
 			particle->unk7 = (s8)((startUnk8->unk2 - particle->unk2) / startUnk8->unk9);
@@ -1375,10 +1375,10 @@ void func_80085FF0_564A0(u8 arg0) {
 			if (particle->unk9 < 0xEB) {
 				particle->unk9 = (u8)(particle->unk9 + 0x14);
 			}
-			currentIdx = D_800DE840[currentIdx].unk4;
+			currentIdx = linkedEffectPool[currentIdx].unk4;
 			continue;
 		} else {
-			particle = (Frontend52690Unk8Motion *)(s32)&D_800DE840[currentIdx].unk8;
+			particle = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[currentIdx].unk8;
 
 			if (particle->unk9 < 0xF) {
 
@@ -1388,7 +1388,7 @@ void func_80085FF0_564A0(u8 arg0) {
 					return;
 				}
 
-				next = D_800DE840[currentIdx].unk4;
+				next = linkedEffectPool[currentIdx].unk4;
 				func_80083DBC_5426C(currentIdx, arg0);
 				currentIdx = next;
 				continue;
@@ -1435,7 +1435,7 @@ void func_80085FF0_564A0(u8 arg0) {
 			}
 		}
 
-		currentIdx = D_800DE840[currentIdx].unk4;
+		currentIdx = linkedEffectPool[currentIdx].unk4;
 	}
 
 	if (startUnk8->unkA == 2) {
@@ -1460,8 +1460,8 @@ void DrawCometTrailParticles(u8 arg0) {
 	u8 alpha;
 	u32 tailAlpha;
 
-	idx = D_800DE840[D_800DE130[arg0].unk6].unk4;
-	colors = (FrontendInterpolatedParticleState *)&D_800DE840[D_800DE130[arg0].unk6].unk8;
+	idx = linkedEffectPool[D_800DE130[arg0].unk6].unk4;
+	colors = (FrontendInterpolatedParticleState *)&linkedEffectPool[D_800DE130[arg0].unk6].unk8;
 	count = 0;
 	alpha = 0xFF - D_800D7971;
 	if (D_800D7970 == 0) {
@@ -1471,7 +1471,7 @@ void DrawCometTrailParticles(u8 arg0) {
 	while ((idx != -5) && (idx != -6)) {
 		tailAlpha = (((f32)(alpha * 0x14)) / 255.0f);
 		if (D_800DE0B7 == 1) {
-			work.address = (u32)&D_800DE840[idx].unk8;
+			work.address = (u32)&linkedEffectPool[idx].unk8;
 
 			vertexCursor->v.ob[0] = (f32)(D_800AA7B4_7AC64[D_800E1D6A] + work.particle->unk0);
 			vertexCursor->v.ob[1] = (f32)(D_800AA7B8_7AC68[D_800E1D6A] + work.particle->unk2);
@@ -1497,7 +1497,7 @@ void DrawCometTrailParticles(u8 arg0) {
 			vertexCursor->v.cn[3] = tailAlpha;
 			vertexCursor++;
 		} else {
-			work.address = (u32)&D_800DE840[idx].unk8;
+			work.address = (u32)&linkedEffectPool[idx].unk8;
 
 			vertexCursor->v.ob[0] = (f32)work.particle->unk0;
 			vertexCursor->v.ob[1] = (f32)work.particle->unk2;
@@ -1529,7 +1529,7 @@ void DrawCometTrailParticles(u8 arg0) {
 		gDPPipeSync(displayListCursor++);
 
 		count++;
-		idx = D_800DE840[idx].unk4;
+		idx = linkedEffectPool[idx].unk4;
 	}
 }
 
@@ -1548,13 +1548,13 @@ s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg
 
 	ret = func_80083C98_54148(0x95);
 	if (ret != -3) {
-		parentIndex = D_800DE840[ret].unk4;
-		parent.address = (u32)&D_800DE840[parentIndex];
+		parentIndex = linkedEffectPool[ret].unk4;
+		parent.address = (u32)&linkedEffectPool[parentIndex];
 		linkIdx = parent.node->unk4;
-		particle = (FrontendInterpolatedParticleState *)&D_800DE840[ret].unk8;
+		particle = (FrontendInterpolatedParticleState *)&linkedEffectPool[ret].unk8;
 		strength = arg3;
 		work.value = strength;
-		D_800DE840[ret].unk2 = work.value;
+		linkedEffectPool[ret].unk2 = work.value;
 
 		if (arg4 == NULL) {
 			func_8008EDB4_5F264(localColors);
@@ -1606,7 +1606,7 @@ s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg
 			work.motion->rate = 1;
 		}
 
-		parent.address = (u32)&D_800DE840[linkIdx].unk8;
+		parent.address = (u32)&linkedEffectPool[linkIdx].unk8;
 		parent.shape->size = 0;
 		if ((func_800038E0_44E0() % 3) == 1) {
 			parent.shape->scale[0] = func_800038E0_44E0() % 40;
@@ -1668,20 +1668,20 @@ void func_800870AC_5755C(void) {
 
 	idx = D_800DE832;
 	while ((idx != -5) && (idx != -6)) {
-		entryBytes = (EffectInterpolationState *)&D_800DE840[idx].unk8;
-		entryUnk4 = D_800DE840[idx].unk4;
-		linkedBytes = (EffectInterpolationState *)&D_800DE840[entryUnk4].unk8;
-		linkedIdx = D_800DE840[entryUnk4].unk4;
+		entryBytes = (EffectInterpolationState *)&linkedEffectPool[idx].unk8;
+		entryUnk4 = linkedEffectPool[idx].unk4;
+		linkedBytes = (EffectInterpolationState *)&linkedEffectPool[entryUnk4].unk8;
+		linkedIdx = linkedEffectPool[entryUnk4].unk4;
 
 		if (entryBytes->bytes[0xC] >= (0x23 / linkedBytes->bytes[0xB])) {
-			nextIdx = D_800DE840[linkedIdx].unk4;
+			nextIdx = linkedEffectPool[linkedIdx].unk4;
 			func_80083F8C_5443C(idx, 0x95);
 			idx = nextIdx;
 			continue;
 		}
 
 		age = entryBytes->bytes[0xC];
-		nextBytes = (EffectInterpolationState *)&D_800DE840[linkedIdx].unk8;
+		nextBytes = (EffectInterpolationState *)&linkedEffectPool[linkedIdx].unk8;
 
 		if (age == 0) {
 			nextBytes->size = (func_800038E0_44E0() % 11) + 0x3C;
@@ -1736,7 +1736,7 @@ void func_800870AC_5755C(void) {
 		}
 
 		entryBytes->bytes[0xC]++;
-		idx = D_800DE840[linkedIdx].unk4;
+		idx = linkedEffectPool[linkedIdx].unk4;
 	}
 }
 
@@ -1775,20 +1775,20 @@ void func_800878A4_57D54(void) {
 	gDPPipeSync(displayListCursor++);
 
 	while ((linkIdx != -6) && (linkIdx != -5)) {
-		parentIndex = D_800DE840[linkIdx].unk4;
-		childIndex = D_800DE840[parentIndex].unk4;
-		particle = (FrontendInterpolatedParticleState *)&D_800DE840[linkIdx].unk8;
-		motion = (FrontendInterpolatedParticleMotion *)&D_800DE840[parentIndex].unk8;
-		shape = (FrontendInterpolatedParticleShape *)&D_800DE840[childIndex].unk8;
+		parentIndex = linkedEffectPool[linkIdx].unk4;
+		childIndex = linkedEffectPool[parentIndex].unk4;
+		particle = (FrontendInterpolatedParticleState *)&linkedEffectPool[linkIdx].unk8;
+		motion = (FrontendInterpolatedParticleMotion *)&linkedEffectPool[parentIndex].unk8;
+		shape = (FrontendInterpolatedParticleShape *)&linkedEffectPool[childIndex].unk8;
 
-		scale.array[0] = scale.array[1] = scale.array[2] = (f32)D_800DE840[linkIdx].unk2 * (((f32)(u32)shape->size) * 0.03125) * 6.0;
+		scale.array[0] = scale.array[1] = scale.array[2] = (f32)linkedEffectPool[linkIdx].unk2 * (((f32)(u32)shape->size) * 0.03125) * 6.0;
 		scale.value.unk0 = (f32)((((f32)(u32)shape->scale[0]) / 255.0) + 1.0) * scale.value.unk0;
 		scale.value.unk2 = (f32)((((f32)(u32)shape->scale[1]) / 255.0) + 1.0) * scale.value.unk2;
 		scale.value.unk4 = (f32)((((f32)(u32)shape->scale[2]) / 255.0) + 1.0) * scale.value.unk4;
 
-		pos.unk0 = D_800DE840[linkIdx].unk8;
-		pos.unk2 = D_800DE840[linkIdx].unkA;
-		pos.unk4 = D_800DE840[linkIdx].unkC;
+		pos.unk0 = linkedEffectPool[linkIdx].unk8;
+		pos.unk2 = linkedEffectPool[linkIdx].unkA;
+		pos.unk4 = linkedEffectPool[linkIdx].unkC;
 
 		len = ((D_800DE100[0] * 4.0f) - particle->position[0]) * ((D_800DE100[0] * 4.0f) - particle->position[0]);
 		len += ((D_800DE100[2] * 4.0f) - particle->position[2]) * ((D_800DE100[2] * 4.0f) - particle->position[2]);
@@ -1803,7 +1803,7 @@ void func_800878A4_57D54(void) {
 		rot.unk4 = 0x4000 - func_80003824_4424((D_800DE100[1] * 4.0f) - particle->position[1], len);
 
 		if (shape->mode == 1) {
-			scale.array[1] = scale.array[2] = scale.array[0] = (f32)D_800DE840[linkIdx].unk2 * (((f32)(u32)shape->size) * 0.03125) * 6.0;
+			scale.array[1] = scale.array[2] = scale.array[0] = (f32)linkedEffectPool[linkIdx].unk2 * (((f32)(u32)shape->size) * 0.03125) * 6.0;
 			scale.array[0] = (s16)(f32)scale.array[0] + (particle->age * 0x1F4);
 			scale.array[1] = (f32)scale.array[1];
 			scale.array[2] = (f32)scale.array[2];
@@ -1891,7 +1891,7 @@ void func_800878A4_57D54(void) {
 
 		}
 
-		linkIdx = D_800DE840[childIndex].unk4;
+		linkIdx = linkedEffectPool[childIndex].unk4;
 	}
 }
 
@@ -1916,19 +1916,19 @@ s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 ar
 
 	ret = func_80083C98_54148(0x94);
 	if (ret != -3) {
-		parentIndex = D_800DE840[ret].unk4;
+		parentIndex = linkedEffectPool[ret].unk4;
 		parentIndex &= -1;
-		linkIdx = D_800DE840[parentIndex].unk4;
-		D_800DE840[ret].unk2 = arg3 * 4;
-		D_800DE840[ret].unk8 = arg0;
-		D_800DE840[ret].unkA = arg1;
-		D_800DE840[ret].unkC = arg2;
+		linkIdx = linkedEffectPool[parentIndex].unk4;
+		linkedEffectPool[ret].unk2 = arg3 * 4;
+		linkedEffectPool[ret].unk8 = arg0;
+		linkedEffectPool[ret].unkA = arg1;
+		linkedEffectPool[ret].unkC = arg2;
 
-		particle = (FrontendSolidParticleState *)&D_800DE840[ret].unk8;
+		particle = (FrontendSolidParticleState *)&linkedEffectPool[ret].unk8;
 		particle->color[0] = (u8)((func_800038E0_44E0() % 80) + 20);
 		particle->color[1] = (u8)((func_800038E0_44E0() % 80) + 20);
 		particle->color[2] = (u8)((func_800038E0_44E0() % 80) + 20);
-		((FrontendSolidParticleModel *)&D_800DE840[parentIndex].unk8)->displayList = arg6;
+		((FrontendSolidParticleModel *)&linkedEffectPool[parentIndex].unk8)->displayList = arg6;
 
 		arg5 = ((func_800038E0_44E0() % 6) + (arg5 / 7)) - 3;
 		direction.x = (f32)((func_800038E0_44E0() % 20) - 10);
@@ -1943,7 +1943,7 @@ s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 ar
 		direction.z = (f32)((func_800038E0_44E0() % 20) - 10);
 		NormalizeVec3f(&direction, &direction);
 
-		motion = (FrontendSolidParticleMotion *)(s32)&D_800DE840[linkIdx].unk8;
+		motion = (FrontendSolidParticleMotion *)(s32)&linkedEffectPool[linkIdx].unk8;
 		motion->velocity[0] = (u8)((s8)((f32)(u32)arg5 * direction.x));
 
 		motion->velocity[1] = (s16)((f32)(u32)arg5 * direction.y) >= 0 ? (s16)((f32)(u32)arg5 * direction.y) : -(s16)((f32)(u32)arg5 * direction.y);
@@ -1995,7 +1995,7 @@ void func_80088A38_58EE8(u16 arg0, u16 arg1, u16 arg2, s16 arg3) {
 	u8 *ptr;
 
 	if (arg3 != -3) {
-		ptr = (u8 *)&D_800DE840[D_800DE840[D_800DE840[arg3].unk4].unk4] + 8;
+		ptr = (u8 *)&linkedEffectPool[linkedEffectPool[linkedEffectPool[arg3].unk4].unk4] + 8;
 		ptr[3] = arg0 >> 8;
 		ptr[4] = arg1 >> 8;
 		ptr[5] = arg2 >> 8;
@@ -2007,7 +2007,7 @@ void func_80088ACC_58F7C(s8 arg0, s8 arg1, s8 arg2, s16 arg3) {
 	s8 *dst;
 
 	if (arg3 != -3) {
-		dst = (s8*)&D_800DE840[D_800DE840[D_800DE840[arg3].unk4].unk4] + 8;
+		dst = (s8*)&linkedEffectPool[linkedEffectPool[linkedEffectPool[arg3].unk4].unk4] + 8;
 		dst[0] = arg0;
 		dst[1] = arg1;
 		dst[2] = arg2;
@@ -2019,7 +2019,7 @@ void func_80088B54_59004(s8 arg0, s8 arg1, s8 arg2, s16 arg3) {
 	s8 *dst;
 
 	if (arg3 != -3) {
-		dst = (s8*)&D_800DE840[D_800DE840[D_800DE840[arg3].unk4].unk4] + 8;
+		dst = (s8*)&linkedEffectPool[linkedEffectPool[linkedEffectPool[arg3].unk4].unk4] + 8;
 		dst[6] = arg0;
 		dst[7] = arg1;
 		dst[8] = arg2;
@@ -2050,11 +2050,11 @@ void func_80088BDC_5908C(void) {
 		impactScaleDivisor = 6;
 		childFramePeriod = 3;
 		while (1) {
-			entry = &D_800DE840[index];
+			entry = &linkedEffectPool[index];
 			particle = (FrontendSolidParticleState *)&entry->unk8;
 			value = entry->unk4;
-			motionIndex = D_800DE840[value].unk4;
-			motionNode = &D_800DE840[motionIndex];
+			motionIndex = linkedEffectPool[value].unk4;
+			motionNode = &linkedEffectPool[motionIndex];
 			motion = (FrontendSolidParticleMotion *)&motionNode->unk8;
 
 			entry->unk8 += motion->velocity[0];
@@ -2119,11 +2119,11 @@ void func_80088E18_592C8(void) {
 
 	cur = D_800DE826;
 	while ((cur != -6) && (cur != -5)) {
-		entry = &D_800DE840[cur];
+		entry = &linkedEffectPool[cur];
 		parentIndex = entry->unk4;
-		parent = &D_800DE840[parentIndex];
+		parent = &linkedEffectPool[parentIndex];
 		motionIndex = parent->unk4;
-		nextLink = &D_800DE840[motionIndex];
+		nextLink = &linkedEffectPool[motionIndex];
 
 		spC4.unk4 = entry->unk2; spC4.unk2 = entry->unk2; spC4.unk0 = entry->unk2;
 
@@ -2199,27 +2199,27 @@ u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
 		{
 			if (arg4 == (-8))
 			{
-				((u8 *)(&D_800DE840[idx]))[0xE] = 0xC8;
-				((u8 *)(&D_800DE840[idx]))[0xF] = 0xC8;
-				((u8 *)(&D_800DE840[idx]))[0x10] = 0xC8;
-				((u8 *)(&D_800DE840[idx]))[0x11] = 0x64;
-				((u8 *)(&D_800DE840[idx]))[0x12] = 0x64;
-				((u8 *)(&D_800DE840[idx]))[0x13] = 0x64;
+				((u8 *)(&linkedEffectPool[idx]))[0xE] = 0xC8;
+				((u8 *)(&linkedEffectPool[idx]))[0xF] = 0xC8;
+				((u8 *)(&linkedEffectPool[idx]))[0x10] = 0xC8;
+				((u8 *)(&linkedEffectPool[idx]))[0x11] = 0x64;
+				((u8 *)(&linkedEffectPool[idx]))[0x12] = 0x64;
+				((u8 *)(&linkedEffectPool[idx]))[0x13] = 0x64;
 			}
 			else
 			{
-				src = &D_800DE840[arg4];
+				src = &linkedEffectPool[arg4];
 				srcBytes = (u8 *)src;
-				((u8 *)(&D_800DE840[idx]))[0xE] = srcBytes[0xE] ^ 0;
-				((u8 *)(&D_800DE840[idx]))[0xF] = srcBytes[0xF];
-				((u8 *)(&D_800DE840[idx]))[0x10] = srcBytes[0x10];
-				((u8 *)(&D_800DE840[idx]))[0x11] = ((u8 *)(&D_800DE840[src->unk4]))[8];
-				((u8 *)(&D_800DE840[idx]))[0x12] = ((u8 *)(&D_800DE840[src->unk4]))[9];
-				((u8 *)(&D_800DE840[idx]))[0x13] = ((u8 *)(&D_800DE840[src->unk4]))[0xA];
+				((u8 *)(&linkedEffectPool[idx]))[0xE] = srcBytes[0xE] ^ 0;
+				((u8 *)(&linkedEffectPool[idx]))[0xF] = srcBytes[0xF];
+				((u8 *)(&linkedEffectPool[idx]))[0x10] = srcBytes[0x10];
+				((u8 *)(&linkedEffectPool[idx]))[0x11] = ((u8 *)(&linkedEffectPool[src->unk4]))[8];
+				((u8 *)(&linkedEffectPool[idx]))[0x12] = ((u8 *)(&linkedEffectPool[src->unk4]))[9];
+				((u8 *)(&linkedEffectPool[idx]))[0x13] = ((u8 *)(&linkedEffectPool[src->unk4]))[0xA];
 			}
-			(&D_800DE840[idx])->unk8 = arg0;
-			(&D_800DE840[idx])->unkA = arg1;
-			(&D_800DE840[idx])->unkC = arg2;
+			(&linkedEffectPool[idx])->unk8 = arg0;
+			(&linkedEffectPool[idx])->unkA = arg1;
+			(&linkedEffectPool[idx])->unkC = arg2;
 			((s16 *)(&D_800DE130[allocId]))[1] = arg3;
 		}
 	}
@@ -2244,14 +2244,14 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 		return;
 	}
 
-	D_800DE840[idx].unk8 = arg0;
-	D_800DE840[idx].unkA = arg1;
-	D_800DE840[idx].unkC = arg2;
-	D_800DE840[idx].unk2 = (func_800038E0_44E0() % 0xF) + 0x1E;
-	D_800DE840[idx].unk11 = 0xFA;
-	D_800DE840[idx].unkE = D_800DE840[D_800DE130[arg3].unk6].unkE;
-	D_800DE840[idx].unkF = D_800DE840[D_800DE130[arg3].unk6].unkF;
-	D_800DE840[idx].unk10 = D_800DE840[D_800DE130[arg3].unk6].unk10;
+	linkedEffectPool[idx].unk8 = arg0;
+	linkedEffectPool[idx].unkA = arg1;
+	linkedEffectPool[idx].unkC = arg2;
+	linkedEffectPool[idx].unk2 = (func_800038E0_44E0() % 0xF) + 0x1E;
+	linkedEffectPool[idx].unk11 = 0xFA;
+	linkedEffectPool[idx].unkE = linkedEffectPool[D_800DE130[arg3].unk6].unkE;
+	linkedEffectPool[idx].unkF = linkedEffectPool[D_800DE130[arg3].unk6].unkF;
+	linkedEffectPool[idx].unk10 = linkedEffectPool[D_800DE130[arg3].unk6].unk10;
 }
 
 // Updates child colors, growth, and lifetime; removes expired particles.
@@ -2267,15 +2267,15 @@ void func_800894A0_59950(u8 arg0) {
 	{
 		Vec3s *srcPos;
 
-		srcPos = (Vec3s *)&D_800DE840[entry130->unk2].unk8;
+		srcPos = (Vec3s *)&linkedEffectPool[entry130->unk2].unk8;
 		idx = entry130->unk6;
 
-		D_800DE840[idx].unk8 = srcPos->x;
-		D_800DE840[idx].unkA = srcPos->y;
-		D_800DE840[idx].unkC = srcPos->z;
+		linkedEffectPool[idx].unk8 = srcPos->x;
+		linkedEffectPool[idx].unkA = srcPos->y;
+		linkedEffectPool[idx].unkC = srcPos->z;
 
-		headBytes = &D_800DE840[idx].unk11;
-		idx = D_800DE840[idx].unk4;
+		headBytes = &linkedEffectPool[idx].unk11;
+		idx = linkedEffectPool[idx].unk4;
 	}
 	if ((idx == -5) || (idx == -6)) {
 		return;
@@ -2284,12 +2284,12 @@ void func_800894A0_59950(u8 arg0) {
 	do {
 		s8 steps;
 
-		pos = (FrontendChildParticleState *)&D_800DE840[idx].unk8;
+		pos = (FrontendChildParticleState *)&linkedEffectPool[idx].unk8;
 
 		if (pos->alpha < 10) {
 			s16 next;
 
-			next = D_800DE840[idx].unk4;
+			next = linkedEffectPool[idx].unk4;
 			func_80083DBC_5426C(idx, slot);
 			if (entry130->unk4 == 1) {
 				func_80083DBC_5426C(entry130->unk6, slot);
@@ -2306,11 +2306,11 @@ void func_800894A0_59950(u8 arg0) {
 			}
 
 			pos->position[1] += (func_800038E0_44E0() % 2) + 1;
-			D_800DE840[idx].unk2 += (func_800038E0_44E0() % 3) + 2;
+			linkedEffectPool[idx].unk2 += (func_800038E0_44E0() % 3) + 2;
 			pos->age++;
 			pos->alpha -= 9;
 
-			idx = D_800DE840[idx].unk4;
+			idx = linkedEffectPool[idx].unk4;
 		}
 	} while ((idx != -5) && (idx != -6));
 }
@@ -2328,17 +2328,17 @@ void func_80089764_59C14(u8 arg0) {
 
 	D_800DE12D = 0x20;
 	D_800DE12E = 0x20;
-	index = D_800DE840[index].unk4;
+	index = linkedEffectPool[index].unk4;
 
 	while ((index != -5) && (index != -6)) {
-		D_800DE118.x = (f32)D_800DE840[index].unk8;
-		D_800DE118.y = (f32)D_800DE840[index].unkA;
-		D_800DE118.z = (f32)D_800DE840[index].unkC;
-		D_800DE124 = &D_800DE840[index].unkE;
-		D_800DE128 = (f32)D_800DE840[index].unk2;
-		D_800DE12C = D_800DE840[index].unk11;
+		D_800DE118.x = (f32)linkedEffectPool[index].unk8;
+		D_800DE118.y = (f32)linkedEffectPool[index].unkA;
+		D_800DE118.z = (f32)linkedEffectPool[index].unkC;
+		D_800DE124 = &linkedEffectPool[index].unkE;
+		D_800DE128 = (f32)linkedEffectPool[index].unk2;
+		D_800DE12C = linkedEffectPool[index].unk11;
 		func_8008D14C_5D5FC();
-		index = D_800DE840[index].unk4;
+		index = linkedEffectPool[index].unk4;
 	}
 }
 
@@ -2350,13 +2350,13 @@ void func_800899F0_59EA0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 	if (D_800DE818 < 0x41) {
 		idx = func_80083B7C_5402C(0x93);
 		if (idx != -3) {
-			D_800DE840[idx].unkA = 0;
-			D_800DE840[idx].unk11 = 0;
-			D_800DE840[idx].unk2 = arg2;
-			D_800DE840[idx].unk8 = arg0;
-			D_800DE840[idx].unkC = arg1;
+			linkedEffectPool[idx].unkA = 0;
+			linkedEffectPool[idx].unk11 = 0;
+			linkedEffectPool[idx].unk2 = arg2;
+			linkedEffectPool[idx].unk8 = arg0;
+			linkedEffectPool[idx].unkC = arg1;
 
-			ptr = (u8*)&D_800DE840[idx];
+			ptr = (u8*)&linkedEffectPool[idx];
 			ptr[0x12] = arg6;
 			ptr[0x0E] = arg3;
 			ptr[0x0F] = arg4;
@@ -2377,12 +2377,12 @@ void func_80089AB4_59F64(void) {
 
 	idx = D_800DE81A;
 	while (idx != -5 && idx != -6) {
-		ptr = (u8 *)&D_800DE840[idx] + 8;
-		if (D_800DE840[idx].unk11 < 4) {
-			D_800DE840[idx].unk2 += (u8)ptr[0xB];
+		ptr = (u8 *)&linkedEffectPool[idx] + 8;
+		if (linkedEffectPool[idx].unk11 < 4) {
+			linkedEffectPool[idx].unk2 += (u8)ptr[0xB];
 		}
 		ptr[9]++;
-		idx = D_800DE840[idx].unk4;
+		idx = linkedEffectPool[idx].unk4;
 	}
 }
 
@@ -2413,7 +2413,7 @@ void func_80089B38_59FE8(void) {
 		do {
 			gDPPipeSync(displayListCursor++);
 
-			entry = &D_800DE840[idx];
+			entry = &linkedEffectPool[idx];
 			x0 = entry->unk2 + entry->unk8;
 			z0 = entry->unk2 + entry->unkC;
 			x1 = entry->unk8 - entry->unk2;
@@ -2498,21 +2498,21 @@ void func_8008A094_5A544(u8 arg0) {
 
 	headIndex = D_800DE130[arg0].unk6;
 	headIndex &= -1;
-	templateIndex = D_800DE840[headIndex].unk4;
-	head[0] = &D_800DE840[headIndex];
+	templateIndex = linkedEffectPool[headIndex].unk4;
+	head[0] = &linkedEffectPool[headIndex];
 	index = func_80083B7C_5402C(arg0);
 	if (index == -3) {
 		return;
 	}
 
 	particle = (JetStreamParticleState *)&head[0]->unk8;
-	D_800DE840[index].unk8 = particle->position[0];
-	D_800DE840[index].unkA = particle->position[1];
-	D_800DE840[index].unkC = particle->position[2];
+	linkedEffectPool[index].unk8 = particle->position[0];
+	linkedEffectPool[index].unkA = particle->position[1];
+	linkedEffectPool[index].unkC = particle->position[2];
 
-	emitter = (FrontendSpurtEmitterState *)&D_800DE840[(&templateIndex)[0]].unk8;
-	D_800DE840[index].unk11 = emitter->alpha;
-	D_800DE840[index].unk2 = head[0]->unk2 + (func_800038E0_44E0() % (head[0]->unk2 * 2));
+	emitter = (FrontendSpurtEmitterState *)&linkedEffectPool[(&templateIndex)[0]].unk8;
+	linkedEffectPool[index].unk11 = emitter->alpha;
+	linkedEffectPool[index].unk2 = head[0]->unk2 + (func_800038E0_44E0() % (head[0]->unk2 * 2));
 
 	base.x = emitter->velocity[0];
 	base.y = emitter->velocity[1];
@@ -2537,7 +2537,7 @@ void func_8008A094_5A544(u8 arg0) {
 	}
 	random.z += base.z;
 
-	particle = (JetStreamParticleState *)&D_800DE840[index].unk8;
+	particle = (JetStreamParticleState *)&linkedEffectPool[index].unk8;
 	NormalizeVec3f(&random, &random);
 	particle->velocity[0] = (emitter->size / 4) * random.x;
 	particle->velocity[1] = (emitter->size / 4) * random.y;
@@ -2563,14 +2563,14 @@ u8 func_8008A460_5A910(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, 
 			return 0xFB;
 		}
 
-		entry = &D_800DE840[idx];
+		entry = &linkedEffectPool[idx];
 		entry->unk2 = arg7;
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
 		entry->unkC = arg2;
 
 		nextIdx = entry->unk4;
-		next = &D_800DE840[nextIdx];
+		next = &linkedEffectPool[nextIdx];
 		emitter = (FrontendSpurtEmitterState *)&next->unk8;
 		emitter->velocity[0] = arg3;
 		emitter->velocity[1] = arg4;
@@ -2631,18 +2631,18 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 
 	effectId = arg0;
 	headIdx = D_800DE130[effectId].unk6;
-	templateIdx = D_800DE840[headIdx].unk4;
-	idx = D_800DE840[templateIdx].unk4;
+	templateIdx = linkedEffectPool[headIdx].unk4;
+	idx = linkedEffectPool[templateIdx].unk4;
 
 	if ((idx != -5) && (idx != -6)) {
 		do {
-			((FrontendJetStreamNode *)&D_800DE840[idx])->particle.position[0] += ((FrontendJetStreamNode *)&D_800DE840[idx])->particle.velocity[0];
-			((FrontendJetStreamNode *)&D_800DE840[idx])->particle.position[2] += ((FrontendJetStreamNode *)&D_800DE840[idx])->particle.velocity[2];
-			((FrontendJetStreamNode *)&D_800DE840[idx])->particle.position[1] += ((FrontendJetStreamNode *)&D_800DE840[idx])->particle.velocity[1];
-			particle = &((FrontendJetStreamNode *)&D_800DE840[idx])->particle;
+			((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle.position[0] += ((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle.velocity[0];
+			((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle.position[2] += ((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle.velocity[2];
+			((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle.position[1] += ((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle.velocity[1];
+			particle = &((FrontendJetStreamNode *)&linkedEffectPool[idx])->particle;
 
 			if (D_800DE0B6 == 0) {
-				visual = (FrontendSpurtVisualState *)&D_800DE840[headIdx].unk8;
+				visual = (FrontendSpurtVisualState *)&linkedEffectPool[headIdx].unk8;
 				if (particle->velocity[1] >= -0x31) {
 					particle->velocity[1]--;
 				} else {
@@ -2650,34 +2650,34 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 				}
 
 				if ((visual->mode == 0) && (particle->position[1] <= 0)) {
-					func_800899F0_59EA0(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&D_800DE840[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
-					if ((D_800DE130[effectId].unk4 < 4) && (((FrontendSpurtEmitterState *)&D_800DE840[templateIdx].unk8)->remaining == 0)) {
+					func_800899F0_59EA0(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
+					if ((D_800DE130[effectId].unk4 < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						func_800840C4_54574(effectId);
 						func_80083B14_53FC4(effectId);
 						return;
 					}
-					nextIdx = D_800DE840[idx].unk4;
+					nextIdx = linkedEffectPool[idx].unk4;
 					func_80083DBC_5426C(idx, effectId);
 					idx = nextIdx;
 				} else if ((visual->mode == 1) && (particle->position[1] < -0x1F3)) {
-					if ((D_800DE130[effectId].unk4 < 4) && (((FrontendSpurtEmitterState *)&D_800DE840[templateIdx].unk8)->remaining == 0)) {
+					if ((D_800DE130[effectId].unk4 < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						func_800840C4_54574(effectId);
 						func_80083B14_53FC4(effectId);
 						return;
 					}
-					nextIdx = D_800DE840[idx].unk4;
+					nextIdx = linkedEffectPool[idx].unk4;
 					func_80083DBC_5426C(idx, effectId);
 					idx = nextIdx;
 				} else {
-					idx = D_800DE840[idx].unk4;
+					idx = linkedEffectPool[idx].unk4;
 				}
 			} else {
-				idx = D_800DE840[idx].unk4;
+				idx = linkedEffectPool[idx].unk4;
 			}
 		} while ((idx != -5) && (idx != -6));
 	}
 
-	emitter = (FrontendSpurtEmitterState *)&D_800DE840[templateIdx].unk8;
+	emitter = (FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8;
 	if (D_800DE0B6 == 1) {
 		if ((func_800038E0_44E0() % 8) == 1) {
 			func_8008A094_5A544(effectId);
@@ -2718,9 +2718,9 @@ void func_8008A928_5ADD8(u8 arg0) {
 	f32 dz1;
 
 	headerIdx = D_800DE130[arg0].unk6;
-	firstIdx = D_800DE840[headerIdx].unk4;
-	entry = &D_800DE840[headerIdx];
-	first = (FrontendBillboardParticle *)&D_800DE840[firstIdx];
+	firstIdx = linkedEffectPool[headerIdx].unk4;
+	entry = &linkedEffectPool[headerIdx];
+	first = (FrontendBillboardParticle *)&linkedEffectPool[firstIdx];
 	idx = first->next;
 
 	if (first->delay <= 0) {
@@ -2734,7 +2734,7 @@ void func_8008A928_5ADD8(u8 arg0) {
 		colors = (EffectEmitterColorState *)&entry->unk8;
 
 		while ((idx != -6) && (idx != -5)) {
-			FrontendBillboardParticle *cur = (FrontendBillboardParticle *)&D_800DE840[idx];
+			FrontendBillboardParticle *cur = (FrontendBillboardParticle *)&linkedEffectPool[idx];
 
 			{
 				gfx = displayListCursor++;
@@ -2754,9 +2754,9 @@ void func_8008A928_5ADD8(u8 arg0) {
 			}
 			gDPPipeSync(displayListCursor++);
 
-			x = D_800DE840[idx].unk8;
-			y = D_800DE840[idx].unkA;
-			z = D_800DE840[idx].unkC;
+			x = linkedEffectPool[idx].unk8;
+			y = linkedEffectPool[idx].unkA;
+			z = linkedEffectPool[idx].unkC;
 			dx0 = cur->scale * D_800DE0C0.up.x;
 			dy0 = cur->scale * D_800DE0C0.up.y;
 			dz0 = cur->scale * D_800DE0C0.up.z;
@@ -2804,7 +2804,7 @@ void func_8008A928_5ADD8(u8 arg0) {
 			gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 			gDPPipeSync(displayListCursor++);
 
-			idx = D_800DE840[idx].unk4;
+			idx = linkedEffectPool[idx].unk4;
 		}
 	}
 }
@@ -2819,9 +2819,9 @@ void func_8008AEC8_5B378(u8 arg0) {
 	srcIdx = D_800DE130[arg0].unk6;
 	dstIdx = func_80083B7C_5402C(arg0);
 	if (dstIdx != -3) {
-		destination = (Unk8008B264NodeSub *)(s32)&D_800DE840[dstIdx].unk8;
-		D_800DE840[dstIdx].unk2 = (func_800038E0_44E0() % 0x1C) + 0x1C;
-		source = (Frontend52690Unk8Motion *)(s32)&D_800DE840[srcIdx].unk8;
+		destination = (Unk8008B264NodeSub *)(s32)&linkedEffectPool[dstIdx].unk8;
+		linkedEffectPool[dstIdx].unk2 = (func_800038E0_44E0() % 0x1C) + 0x1C;
+		source = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[srcIdx].unk8;
 		destination->unk6 = D_800AA640[source->unkA * 3];
 		destination->unk7 = D_800AA640[source->unkA * 3 + 1];
 		destination->unk8 = D_800AA640[source->unkA * 3 + 2];
@@ -2848,14 +2848,14 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u
 			func_80083B14_53FC4(allocId);
 			return 0xFB;
 		}
-		D_800DE840[idx].unk8 = arg0;
-		D_800DE840[idx].unkA = arg1;
-		D_800DE840[idx].unkC = arg2;
-		D_800DE840[idx].unkE = arg3;
-		D_800DE840[idx].unkF = arg4;
-		D_800DE840[idx].unk10 = arg5;
-		D_800DE840[idx].unk11 = 1;
-		*((u8 *)(&D_800DE840[idx].unk12)) = arg6;
+		linkedEffectPool[idx].unk8 = arg0;
+		linkedEffectPool[idx].unkA = arg1;
+		linkedEffectPool[idx].unkC = arg2;
+		linkedEffectPool[idx].unkE = arg3;
+		linkedEffectPool[idx].unkF = arg4;
+		linkedEffectPool[idx].unk10 = arg5;
+		linkedEffectPool[idx].unk11 = 1;
+		*((u8 *)(&linkedEffectPool[idx].unk12)) = arg6;
 	}
 	return allocId;
 }
@@ -2863,9 +2863,9 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u
 // AI - Sets the 3D position of a type-7 particle
 void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 idx = D_800DE130[arg3].unk6;
-	D_800DE840[idx].unk8 = arg0;
-	D_800DE840[idx].unkA = arg1;
-	D_800DE840[idx].unkC = arg2;
+	linkedEffectPool[idx].unk8 = arg0;
+	linkedEffectPool[idx].unkA = arg1;
+	linkedEffectPool[idx].unkC = arg2;
 }
 
 // AI - Controls type-7 particle lifecycle: stop updates or free entirely
@@ -2881,7 +2881,7 @@ void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
 					func_80083B14_53FC4(arg0);
 					return;
 				}
-				D_800DE840[entry->unk6].unk11 = 0;
+				linkedEffectPool[entry->unk6].unk11 = 0;
 			} else if (arg1 == 1) {
 				func_800840C4_54574(arg0);
 				func_80083B14_53FC4(arg0);
@@ -2901,14 +2901,14 @@ void func_8008B264_5B714(u8 arg0) {
 	id = arg0;
 	entry = &D_800DE130[id];
 	idx = entry->unk6;
-	idx = D_800DE840[idx].unk4;
+	idx = linkedEffectPool[idx].unk4;
 
 	while ((idx != -5) && (idx != -6)) {
-		node = &D_800DE840[idx];
+		node = &linkedEffectPool[idx];
 		nodeSub = (Unk8008B264NodeSub *)&node->unk8;
 
 		if (node->unk11 < 0xB) {
-			if ((entry->unk4 < 3) && (D_800DE840[entry->unk6].unk11 == 0)) {
+			if ((entry->unk4 < 3) && (linkedEffectPool[entry->unk6].unk11 == 0)) {
 				func_800840C4_54574(id);
 				func_80083B14_53FC4(id);
 				return;
@@ -2932,11 +2932,11 @@ void func_8008B264_5B714(u8 arg0) {
 			nodeSub->unk6--;
 			nodeSub->unk7--;
 			nodeSub->unk8--;
-			idx = D_800DE840[idx].unk4;
+			idx = linkedEffectPool[idx].unk4;
 		}
 	}
 
-	if (D_800DE840[entry->unk6].unk11 == 1) {
+	if (linkedEffectPool[entry->unk6].unk11 == 1) {
 		func_8008AEC8_5B378(id);
 	}
 }
@@ -2946,7 +2946,7 @@ void func_8008B534_5B9E4(u8 arg0) {
 	s16 index;
 
 	index = D_800DE130[arg0].unk6;
-	index = D_800DE840[index].unk4;
+	index = linkedEffectPool[index].unk4;
 
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0);
@@ -2957,14 +2957,14 @@ void func_8008B534_5B9E4(u8 arg0) {
 	D_800DE12E = 0x20;
 
 	while ((index != -5) && (index != -6)) {
-		D_800DE118.x = (f32)D_800DE840[index].unk8;
-		D_800DE118.y = (f32)D_800DE840[index].unkA;
-		D_800DE118.z = (f32)D_800DE840[index].unkC;
-		D_800DE124 = &D_800DE840[index].unkE;
-		D_800DE128 = (f32)D_800DE840[index].unk2;
-		D_800DE12C = D_800DE840[index].unk11;
+		D_800DE118.x = (f32)linkedEffectPool[index].unk8;
+		D_800DE118.y = (f32)linkedEffectPool[index].unkA;
+		D_800DE118.z = (f32)linkedEffectPool[index].unkC;
+		D_800DE124 = &linkedEffectPool[index].unkE;
+		D_800DE128 = (f32)linkedEffectPool[index].unk2;
+		D_800DE12C = linkedEffectPool[index].unk11;
 		func_8008D14C_5D5FC();
-		index = D_800DE840[index].unk4;
+		index = linkedEffectPool[index].unk4;
 	}
 }
 
@@ -3011,8 +3011,8 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 				return 0xFB;
 			}
 
-			entry = (Frontend52690LineParticle *)&D_800DE840[idx];
-			if (D_800DE840[idx].unk0) {}
+			entry = (Frontend52690LineParticle *)&linkedEffectPool[idx];
+			if (linkedEffectPool[idx].unk0) {}
 			entry->duration = arg6;
 			entry->position[0] = arg0 + (step.x * i);
 			entry->position[1] = arg1 + (step.y * i);
@@ -3042,11 +3042,11 @@ void func_8008BB38_5BFE8(u8 arg0) {
 	if (idx == -6) return;
 
 	do {
-		ptrA0 = (s16 *)((u8 *)&D_800DE840[idx] + 8);
+		ptrA0 = (s16 *)((u8 *)&linkedEffectPool[idx] + 8);
 		ptrA1 = ptrA0;
 
-		if (*(s16 *)&D_800DE840[idx].unkE == -1) {
-			idx = D_800DE840[idx].unk4;
+		if (*(s16 *)&linkedEffectPool[idx].unkE == -1) {
+			idx = linkedEffectPool[idx].unk4;
 		} else {
 			if (ptrA1[3] == 0) {
 				func_800840C4_54574(arg0);
@@ -3054,7 +3054,7 @@ void func_8008BB38_5BFE8(u8 arg0) {
 				return;
 			}
 			ptrA0[3]--;
-			idx = D_800DE840[idx].unk4;
+			idx = linkedEffectPool[idx].unk4;
 		}
 		if (idx == -5) return;
 	} while (idx != -6);
@@ -3104,7 +3104,7 @@ void func_8008BC00_5C0B0(u8 arg0) {
 	}
 
 	if ((idx != -5) && (idx != -6)) {
-		entry = (Unk8008C7E4Sub *)&D_800DE840[idx].unk8;
+		entry = (Unk8008C7E4Sub *)&linkedEffectPool[idx].unk8;
 		if (D_800DE0B6 == 1) {
 			spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
 			curX = entry->unk0 + spread; curX2 = entry->unk0 - spread;
@@ -3141,7 +3141,7 @@ void func_8008BC00_5C0B0(u8 arg0) {
 
 	if ((idx != -5) && (idx != -6)) {
 		do {
-			nextIdx = D_800DE840[idx].unk4;
+			nextIdx = linkedEffectPool[idx].unk4;
 			if (nextIdx != -5) {
 				gDPPipeSync(displayListCursor++);
 
@@ -3180,7 +3180,7 @@ void func_8008BC00_5C0B0(u8 arg0) {
 
 				vertexCursor++;
 
-				entry = (Unk8008C7E4Sub *)&D_800DE840[nextIdx].unk8;
+				entry = (Unk8008C7E4Sub *)&linkedEffectPool[nextIdx].unk8;
 				if (D_800DE0B6 == 1) {
 					spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
 					nextX = entry->unk0 + spread;
@@ -3293,17 +3293,17 @@ void func_8008C73C_5CBEC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5
 
 	idx = func_80083B7C_5402C(0x92);
 	if (idx != -3) {
-		D_800DE840[idx].unk8 = arg0;
-		D_800DE840[idx].unkA = arg1;
-		D_800DE840[idx].unkC = arg2;
-		D_800DE840[idx].unk12 = arg6;
-		D_800DE840[idx].unk14 = arg7;
-		D_800DE840[idx].unk16 = arg8;
-		D_800DE840[idx].unk2 = 0xF;
-		D_800DE840[idx].unkE = arg3;
-		D_800DE840[idx].unkF = arg4;
-		D_800DE840[idx].unk10 = arg5;
-		D_800DE840[idx].unk18 = arg9;
+		linkedEffectPool[idx].unk8 = arg0;
+		linkedEffectPool[idx].unkA = arg1;
+		linkedEffectPool[idx].unkC = arg2;
+		linkedEffectPool[idx].unk12 = arg6;
+		linkedEffectPool[idx].unk14 = arg7;
+		linkedEffectPool[idx].unk16 = arg8;
+		linkedEffectPool[idx].unk2 = 0xF;
+		linkedEffectPool[idx].unkE = arg3;
+		linkedEffectPool[idx].unkF = arg4;
+		linkedEffectPool[idx].unk10 = arg5;
+		linkedEffectPool[idx].unk18 = arg9;
 	}
 }
 
@@ -3316,16 +3316,16 @@ void func_8008C7E4_5CC94(void) {
 	var_s0 = D_800DE80E;
 	if ((var_s0 != -5) && (var_s0 != -6)) {
 		do {
-			temp_v0 = (Unk8008C7E4Sub *)((u8 *)&D_800DE840[var_s0] + 8);
+			temp_v0 = (Unk8008C7E4Sub *)((u8 *)&linkedEffectPool[var_s0] + 8);
 
-			if ((s32) D_800DE840[var_s0].unk18 > 0) {
+			if ((s32) linkedEffectPool[var_s0].unk18 > 0) {
 				temp_v0->unk10--;
 				temp_v0->unk0 = temp_v0->unk0 + temp_v0->unkA;
 				temp_v0->unk2 = temp_v0->unk2 + temp_v0->unkC;
 				temp_v0->unk4 = temp_v0->unk4 + temp_v0->unkE;
-				var_s0 = D_800DE840[var_s0].unk4;
+				var_s0 = linkedEffectPool[var_s0].unk4;
 			} else {
-				var_s1 = D_800DE840[var_s0].unk4;
+				var_s1 = linkedEffectPool[var_s0].unk4;
 				func_80083DBC_5426C(var_s0, 0x92);
 				var_s0 = var_s1;
 			}
@@ -3350,10 +3350,10 @@ void func_8008C8E0_5CD90(void) {
 		do {
 			gDPPipeSync(displayListCursor++);
 
-			startX = D_800DE840[index].unk8;
-			startY = D_800DE840[index].unkA;
-			startZ = D_800DE840[index].unkC;
-			particle = (FrontendLineParticle *)&D_800DE840[index].unk8;
+			startX = linkedEffectPool[index].unk8;
+			startY = linkedEffectPool[index].unkA;
+			startZ = linkedEffectPool[index].unkC;
+			particle = (FrontendLineParticle *)&linkedEffectPool[index].unk8;
 			if (D_800DE0B6 == 1) {
 				x = (s16)particle->x - (particle->velocityX * 3);
 				y = (s16)particle->y - (particle->velocityY * 3);
@@ -3395,7 +3395,7 @@ void func_8008C8E0_5CD90(void) {
 				gSPLineW3D(displayListCursor++, 0, 1, 5, 0);
 			}
 
-			index = D_800DE840[index].unk4;
+			index = linkedEffectPool[index].unk4;
 		} while ((index != -6) && (index != -5));
 	}
 }
@@ -4216,7 +4216,7 @@ void func_8008F574_5FA24(void) {
 	}
 
 	for (j = 0; j < 0x1C2; j++) {
-		D_800DE840[j].unk0 = 0;
+		linkedEffectPool[j].unk0 = 0;
 	}
 
 	D_800E197A = 0;
@@ -4549,21 +4549,21 @@ void func_80090648_60AF8(void) {
 	func_80004CC8_58C8();
 	func_80004D38_5938();
 
-	guPerspective((Mtx*)matrixCursor, &perspNorm, (f32)((FrontendCamState*)D_800D7A18)->unk3A, D_800D7974, D_800D8510,
+	guPerspective((Mtx*)matrixCursor, &perspNorm, (f32)((FrontendCamState*)frontendCamState)->unk3A, D_800D7974, D_800D8510,
 				  2500.0f, 1.0f);
 	gSPPerspNormalize(displayListCursor++, perspNorm);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
 	guLookAt((Mtx*)matrixCursor,
-			 ((FrontendCamState*)D_800D7A18)->unk10.x,
-			 ((FrontendCamState*)D_800D7A18)->unk10.y,
-			 ((FrontendCamState*)D_800D7A18)->unk10.z,
-			 ((FrontendCamState*)D_800D7A18)->unk1C.x,
-			 ((FrontendCamState*)D_800D7A18)->unk1C.y,
-			 ((FrontendCamState*)D_800D7A18)->unk1C.z,
-			 ((FrontendCamState*)D_800D7A18)->unk28.x,
-			 ((FrontendCamState*)D_800D7A18)->unk28.y,
-			 ((FrontendCamState*)D_800D7A18)->unk28.z);
+			 ((FrontendCamState*)frontendCamState)->unk10.x,
+			 ((FrontendCamState*)frontendCamState)->unk10.y,
+			 ((FrontendCamState*)frontendCamState)->unk10.z,
+			 ((FrontendCamState*)frontendCamState)->unk1C.x,
+			 ((FrontendCamState*)frontendCamState)->unk1C.y,
+			 ((FrontendCamState*)frontendCamState)->unk1C.z,
+			 ((FrontendCamState*)frontendCamState)->unk28.x,
+			 ((FrontendCamState*)frontendCamState)->unk28.y,
+			 ((FrontendCamState*)frontendCamState)->unk28.z);
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 	gSPMatrix(displayListCursor++, (u32)&D_800AA648_7AAF8, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);

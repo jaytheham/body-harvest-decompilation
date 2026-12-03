@@ -154,7 +154,7 @@ extern s16 D_800DE826;
 extern s16 D_800DE832;
 extern u8 D_800DE838;
 extern u8 D_800DE839;
-extern Unk800DE840 D_800DE840[];
+extern Unk800DE840 linkedEffectPool[]; // was D_800DE840 (src: GUESS, medium)
 extern s16 D_800E1978;
 extern s16 D_800E197A;
 extern UnkFC8E8Entry D_800E1980[];

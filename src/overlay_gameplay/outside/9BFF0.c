@@ -620,11 +620,11 @@ s32 func_8008D0E0_9C090(u8 arg0)
 			func_80088760_97710(inst);
 			return 1;
 		}
-		D_80157A28 |= PLAYER_STATE_FLAG_STRUGGLING;
+		playerStateFlags |= PLAYER_STATE_FLAG_STRUGGLING;
 	}
 	else
 	{
-		D_80157A28 &= ~PLAYER_STATE_FLAG_STRUGGLING;
+		playerStateFlags &= ~PLAYER_STATE_FLAG_STRUGGLING;
 	}
 	if (D_80052A8C & 1)
 	{
@@ -2659,7 +2659,7 @@ void func_800920C0_A1070(u8 arg0)
 
 				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->typeIndex].unk32);
 				scale = ((f32)alienInstances[arg0].speed / (f32)0x200) * (f32)(1.0 - ((f32)cappedValue / (0, 12000.0f)));
-				fx = (s16)((f32)D_80145BE0_154B90[alienTypes[alienInstances[arg0].typeIndex].unk1C].unk2 * scale);
+				fx = (s16)((f32)weaponTable[alienTypes[alienInstances[arg0].typeIndex].unk1C].unk2 * scale);
 				func_80122524_1314D4(D_80052B34, fx, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
 
 				func_80128288_137238(D_80052B34, alienInstances[arg0].unk6, (s16)(scale * 1000.0), (s16)(scale * 1500.0));

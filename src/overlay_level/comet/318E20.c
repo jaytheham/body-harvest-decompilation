@@ -923,8 +923,8 @@ s16 func_802D4DA8_318EF8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 		temp_v0_2 = (arg4 / 3) * 2;
 		temp_v0_3 = func_800D249C_E144C(arg0, arg1, arg2, arg3, temp_v0_2, temp_v0_2, -0xB, 2);
 		if (temp_v0_3 != -3) {
-			D_80154318[temp_v0].radialRadius = temp_v0_3;
-			D_80154318[temp_v0_3].radialRadius = temp_v0;
+			effectUnits[temp_v0].radialRadius = temp_v0_3;
+			effectUnits[temp_v0_3].radialRadius = temp_v0;
 		} else {
 			FreeEffectUnit(temp_v0, 0xB, 1);
 			return -3;
@@ -938,7 +938,7 @@ void func_802D4EE4_319034(s16 arg0) {
 	s16 sp1E;
 
 	if (arg0 != -3) {
-		sp1E = *(s16 *)&D_80154318[arg0].unk14;
+		sp1E = *(s16 *)&effectUnits[arg0].unk14;
 		FreeDoubleEffectUnit(arg0, 0xB, 1);
 		FreeDoubleEffectUnit(sp1E, 0xB, 1);
 	}

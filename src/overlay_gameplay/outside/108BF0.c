@@ -881,11 +881,11 @@ void func_800FB504_10A4B4(void)
 		selectedInput = type->weapon1;
 	}
 
-	animBase = (WeaponType *)&D_80145BE0_154B90[selectedInput];
+	animBase = (WeaponType *)&weaponTable[selectedInput];
 	animFrame = (u16)animBase->unk0;
 	if (animFrame >= 0x1195)
 	{
-		((WeaponType *)D_80145BE0_154B90)[selectedInput].unk0 = 0x1194;
+		((WeaponType *)weaponTable)[selectedInput].unk0 = 0x1194;
 	}
 
 	D_801591A8 = 1;
@@ -893,7 +893,7 @@ void func_800FB504_10A4B4(void)
 	func_8012B150_13A100((s32)D_80052B34, nextX, (Vec3s *)D_80158FF4, work.value);
 
 	D_801591B4 = D_801591F8.hit.unk8;
-	((WeaponType *)D_80145BE0_154B90)[selectedInput].unk0 = animFrame;
+	((WeaponType *)weaponTable)[selectedInput].unk0 = animFrame;
 	D_80159028.x = D_801591F8.hit.unk0;
 	D_80159028.y = D_801591F8.hit.unk2;
 	D_80159028.z = D_801591F8.hit.unk4;
@@ -1149,7 +1149,7 @@ void func_800FCA5C_10BA0C(void) {
 	D_80050AD4 = D_80050AD0 = 0;
 	D_801591AC = 0;
 	D_80159320 = 0;
-	D_8015931A = 0;
+	drowningCounter = 0;
 	D_8015920C = 0;
 	D_80159260 = 0;
 	D_80158E78 = 0;
@@ -1218,7 +1218,7 @@ void func_800FCA5C_10BA0C(void) {
 		vehicle->unkE = 0x4000U - spawn->unk8;
 		vehicle->unk6 = 0x4000 - spawn->unk8;
 		vehicle->unk46 = ((u8)i & 0x3F) | (vehicle->unk46 & 0xFFC0);
-		D_80158BD0[i] = spawn->unkE;
+		vehicleLockCategory[i] = spawn->unkE;
 		if ((spawn->unk6 != 0) || (i == 0)) {
 			vehicle->flags |= 0x8000 | VEHICLE_FLAG_NEEDS_COLLISION;
 		}
@@ -1678,7 +1678,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 			}
 			halfTypeUnk34 = -halfTypeUnk34;
 		}
-		D_8015931A = 0;
+		drowningCounter = 0;
 		D_8013FD84_14ED34 = 0;
 		scanAngle.unsignedValue = 0;
 		hitAdjusted = 0;
@@ -1791,7 +1791,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 							}
 							else
 							{
-								D_80157A28 &= ~PLAYER_STATE_FLAG_SWIMMING;
+								playerStateFlags &= ~PLAYER_STATE_FLAG_SWIMMING;
 							}
 							break;
 						}
@@ -3968,7 +3968,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		} else if (!(D_80159320 & 0x200000)) {
 			func_800EC484_FB434(arg0->vehicle, arg1);
 		}
-		if (vehicle->typeIndex == 0 && waterLevel >= vehicle->unk2 && !(D_80157A28 & 8)) {
+		if (vehicle->typeIndex == 0 && waterLevel >= vehicle->unk2 && !(playerStateFlags & 8)) {
 			vehicle->flags |= VEHICLE_FLAG_AIRBORNE;
 			if (currentControllerStates[0].button & 0x4000) vehicle->unk2E += 10;
 			if (currentControllerStates[0].button & 0x8000) vehicle->unk2E -= 10;
@@ -4046,7 +4046,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 					D_80159320 |= 0x80000;
 					if (vehicle->unk1E == 0 && (currentControllerStates[0].button & 0x2000)) {
 						D_80159236 = type->weapon2;
-						recoil = D_80145BE0_154B90[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
+						recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->unk6 - D_80052B2C->heading - 0x8000), 0, recoil);
 						vehicle->unk26 += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 						vehicle->unk24 += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
@@ -4057,7 +4057,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			if (!(D_80159320 & 0x10000) && (arg1->button & 0x2000) && D_80050AD4 < 2 && D_80031414 == 0 && vehicle->unk1E == 0 && vehicle->typeIndex != 0) {
 				if (D_80050AD4 == 0) D_80159236 = type->weapon1;
 				else D_80159236 = type->weapon2;
-				recoil = D_80145BE0_154B90[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
+				recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
 				func_80102DDC_111D8C(vehicle, (s16)(vehicle->unk6 - D_80052B2C->heading - 0x8000), 0, recoil);
 				vehicle->unk26 += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 				vehicle->unk24 += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
@@ -4620,7 +4620,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 		arg0->flags &= ~VEHICLE_FLAG_AIRBORNE;
 		arg0->unk34 = 0.0f;
 		if (arg0->typeIndex == 0) {
-			D_80157A28 |= PLAYER_STATE_FLAG_JUST_LANDED;
+			playerStateFlags |= PLAYER_STATE_FLAG_JUST_LANDED;
 		}
 	}
 
@@ -5794,7 +5794,7 @@ void func_8010BA04_11A9B4(void) {
 	if ((D_8015930E == 0) && (currentLevel == 1) && (D_80052B34->typeIndex == 3)) {
 		if ((D_80052B34->unk0 < 0x3601) || (D_80052B34->unk4 >= -0x5400)) {
 			if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
-				D_80158BD0[D_80052B34 - vehicleInstances] = 0x20;
+				vehicleLockCategory[D_80052B34 - vehicleInstances] = 0x20;
 				func_800FDEA8_10CE58(D_80052B2C, 0);
 			} else {
 				D_8004DC58 = 3;
@@ -6818,29 +6818,29 @@ void func_8010F218_11E1C8(void) {
 	vehicle = D_80052B34;
 	if (!(vehicleTypes[vehicle->typeIndex].typeFlags & 0x10000000) || (vehicle->typeIndex == 0)) {
 		if ((gameplayMode != 0xB) && (gameplayMode != 3)) {
-			if ((currentLevel == 5) && (D_8015931A < 0xC8)) {
-				D_8015931A = 0xC8;
+			if ((currentLevel == 5) && (drowningCounter < 0xC8)) {
+				drowningCounter = 0xC8;
 			}
 
-			if (D_8015931A < 0) {
-				D_8015931A = 0;
+			if (drowningCounter < 0) {
+				drowningCounter = 0;
 			}
-			if (D_8015931A >= 0xC9) {
-				D_8015931A = 0xC8;
+			if (drowningCounter >= 0xC9) {
+				drowningCounter = 0xC8;
 			}
 
-			D_8015931A++;
+			drowningCounter++;
 
 			if (vehicle->typeIndex == 0) {
-				if (D_8015931A == 0xC8) {
+				if (drowningCounter == 0xC8) {
 					QueueMessage(5);
 					vehicle = D_80052B34;
 				}
-			} else if (D_8015931A < 0xC8) {
-				D_8015931A = 0xC8;
+			} else if (drowningCounter < 0xC8) {
+				drowningCounter = 0xC8;
 			}
 
-			if (D_8015931A >= 0xC9) {
+			if (drowningCounter >= 0xC9) {
 				if (currentLevel != 5) {
 					func_80123E90_132E40(vehicle, 8);
 					vehicle = D_80052B34;
@@ -6881,7 +6881,7 @@ void func_8010F218_11E1C8(void) {
 					vehicle = D_80052B34;
 				}
 
-				if (D_8015931A >= 0xC9) {
+				if (drowningCounter >= 0xC9) {
 					func_80123E90_132E40(vehicle, 8);
 					vehicle = D_80052B34;
 				}
@@ -7462,8 +7462,8 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 										return 7;
 									}
 									if (arg2 != 0) { return 7; }
-					if (func_80076088_85038(D_80158BD0[D_80158E80[temp_s7]]) == 0) {
-						if (D_80158BD0[D_80158E80[temp_s7]] == 3) { QueueMessage(0xD6); return 7; }
+					if (func_80076088_85038(vehicleLockCategory[D_80158E80[temp_s7]]) == 0) {
+						if (vehicleLockCategory[D_80158E80[temp_s7]] == 3) { QueueMessage(0xD6); return 7; }
 										if (((currentLevel != 1) || (var_s2->typeIndex != 0x12)) && ((currentLevel != 4) || (var_s2->typeIndex != 0x12)) && (var_s2->typeIndex != 0x13)) {
 											QueueMessage(0x12);
 										}
@@ -8521,8 +8521,8 @@ void func_80113CEC_122C9C(void) {
 		if ((playerType == 0) && (D_80159300 == 0)) {
 			if ((D_80159320 & 0x1000) || ((D_80052B34->unk2 < waterHeight) && (currentLevel == 5))) {
 				func_8010F218_11E1C8();
-			} else if (!(D_80157A28 & PLAYER_STATE_FLAG_SWIMMING)) {
-				D_8015931A = 0;
+			} else if (!(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
+				drowningCounter = 0;
 				if (D_8013FD84_14ED34 != 0) {
 					if (D_8013FD84_14ED34 == 0x1E) {
 						func_800E0E9C_EFE4C(D_80052B34->unk0, D_80052B34->unk4, vehicleTypes[D_80052B34->typeIndex].unkC);
@@ -8535,7 +8535,7 @@ void func_80113CEC_122C9C(void) {
 			}
 		} else if (D_80052B34->unk2 < (waterHeight - 0x28)) {
 			if (vehicleTypes[playerType].typeFlags & 0x10000000) {
-				D_8015931A = 0;
+				drowningCounter = 0;
 				D_8013FD84_14ED34 = 0;
 			} else {
 				func_8010F218_11E1C8();
@@ -8548,7 +8548,7 @@ void func_80113CEC_122C9C(void) {
 				}
 			}
 		} else if (vehicleTypes[playerType].typeFlags & 0x10000000) {
-			D_8015931A = 0;
+			drowningCounter = 0;
 			D_8013FD84_14ED34 = 0;
 		}
 	}
@@ -8667,8 +8667,8 @@ void func_80113CEC_122C9C(void) {
 				func_80113808_1227B8(vehicle);
 			} else {
 				if (vehicle->unk1E != 0) {
-					if (vehicle->unk1E-- == D_80145BE0_154B90[D_80159236].unk15) {
-						func_80015674_16274(D_80145BE0_154B90[D_80159236].unkC);
+					if (vehicle->unk1E-- == weaponTable[D_80159236].unk15) {
+						func_80015674_16274(weaponTable[D_80159236].unkC);
 					}
 				}
 				if ((currentLevel == 1) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->unk2)) {
@@ -8678,7 +8678,7 @@ void func_80113CEC_122C9C(void) {
 					shortValue = vehicle->typeIndex;
 					if ((currentLevel != 4) || (shortValue != 0xF)) {
 						if (shortValue == 0) {
-							if ((D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) && (((u32)D_80052A8C % 60U) < 0x1EU)) {
+							if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) && (((u32)D_80052A8C % 60U) < 0x1EU)) {
 								if (vehicle->unk2 < (waterLevel - 0xA)) {
 									func_800D8FA0_E7F50(vehicle->unk0, (s16)(vehicle->unk2 + 0xA), vehicle->unk4);
 									func_800D8FA0_E7F50(vehicle->unk0, (s16)(vehicle->unk2 + 0xA), vehicle->unk4);
@@ -8979,7 +8979,7 @@ void func_80115A74_124A24(void) {
 			vehicle->unkE = value;
 			vehicle->unk6 = value;
 			vehicle->unk46 |= 0x3F;
-			D_80158BD0[i] = 2;
+			vehicleLockCategory[i] = 2;
 			vehicle->flags = vehicle->flags | (0x8000 | VEHICLE_FLAG_INSIDE_PLAY_BOUNDS);
 			vehicle->flags = vehicle->flags & -2;
 		}

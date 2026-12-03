@@ -11,7 +11,7 @@ extern u8 *D_800AED70;
 extern u8 D_800D7970;
 extern u8 D_800D7971;
 extern f32 D_800D7974;
-extern s32* D_800D7A18;
+extern s32* frontendCamState; // was D_800D7A18 (src: GUESS, high)
 extern f32 D_800D8510;
 extern Unk800311A0 D_800DE0B0;
 

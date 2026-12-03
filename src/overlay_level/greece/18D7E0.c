@@ -583,7 +583,7 @@ void ExecuteAirportTraining(void) {
 		} else if ((D_80052B34->typeIndex != 3) && (D_802DE460 >= 0x1F5)) {
 			D_8004DC58 = 7;
 			D_802DE460 = 0;
-			D_80158BD0[D_802DE462] = 2;
+			vehicleLockCategory[D_802DE462] = 2;
 		}
 	}
 
@@ -636,7 +636,7 @@ void ExecuteAirportTraining(void) {
 
 	case 5:
 		if (D_802DE460 == 1) {
-			D_80158BD0[D_802DE462] = 2;
+			vehicleLockCategory[D_802DE462] = 2;
 		}
 		if (D_802DE460 == 0x14) {
 			PlayDialogue(0xEB);

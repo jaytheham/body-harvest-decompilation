@@ -25,7 +25,7 @@ void func_8007D7E0_4DC90(void) {
 	D_800D7A84 = 0;
 	D_80094934_64DE4 = 1;
 
-	D_800D7A18 = D_80095080_65530;
+	frontendCamState = D_80095080_65530;
 	D_800D7A1C = D_800950C0_65570;
 	D_800D7A20 = (FrontendMovieResource*)D_80095698_65B48;
 	D_800D7A24 = (Unk80080530_Src*)D_80095910_65DC0;
@@ -145,7 +145,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 			}
 
 			if ((flags & 4) != 0) {
-				guLookAtReflect((Mtx *)matrixCursor, &D_800D7978[lookAtIndex], ((FrontendCamState*)D_800D7A18)->unk10.x, ((FrontendCamState*)D_800D7A18)->unk10.y, ((FrontendCamState*)D_800D7A18)->unk10.z,
+				guLookAtReflect((Mtx *)matrixCursor, &D_800D7978[lookAtIndex], ((FrontendCamState*)frontendCamState)->unk10.x, ((FrontendCamState*)frontendCamState)->unk10.y, ((FrontendCamState*)frontendCamState)->unk10.z,
 						D_800D7A1C[i].unkC, D_800D7A1C[i].unkE, D_800D7A1C[i].unk10, 0.0f, 1.0f, 0.0f);
 				gSPLookAt(displayListCursor++, &D_800D7978[lookAtIndex]);
 				lookAtIndex = (lookAtIndex + 1) & 0xFF;
@@ -486,62 +486,62 @@ void SetupFrontendCamera(void) {
 
 	if (D_80094930_64DE0 != 0) {
 		func_8007EEE0_4F390();
-		func_8007F188_4F638((Vec3f*)&((FrontendCamState*)D_800D7A18)->unk10,
-							 (Vec3f*)&((FrontendCamState*)D_800D7A18)->unk1C,
-							 (Vec3f*)&((FrontendCamState*)D_800D7A18)->unk28,
-							 ((FrontendCamState*)D_800D7A18)->unk38,
-							 (u16)((FrontendCamState*)D_800D7A18)->unk36,
-							 (u16)((FrontendCamState*)D_800D7A18)->unk34,
-							 ((FrontendCamState*)D_800D7A18)->unk3C);
+		func_8007F188_4F638((Vec3f*)&((FrontendCamState*)frontendCamState)->unk10,
+							 (Vec3f*)&((FrontendCamState*)frontendCamState)->unk1C,
+							 (Vec3f*)&((FrontendCamState*)frontendCamState)->unk28,
+							 ((FrontendCamState*)frontendCamState)->unk38,
+							 (u16)((FrontendCamState*)frontendCamState)->unk36,
+							 (u16)((FrontendCamState*)frontendCamState)->unk34,
+							 ((FrontendCamState*)frontendCamState)->unk3C);
 	}
 
-	if ((((FrontendCamState*)D_800D7A18)->unk10.x == ((FrontendCamState*)D_800D7A18)->unk1C.x)
-		&& (((FrontendCamState*)D_800D7A18)->unk10.z == ((FrontendCamState*)D_800D7A18)->unk1C.z)) {
+	if ((((FrontendCamState*)frontendCamState)->unk10.x == ((FrontendCamState*)frontendCamState)->unk1C.x)
+		&& (((FrontendCamState*)frontendCamState)->unk10.z == ((FrontendCamState*)frontendCamState)->unk1C.z)) {
 		osSyncPrintf("ERROR: guLookAt is going to CRASH.\n");
 	}
 
-	guPerspective(matrixCursor, &perspNorm, (f32)((FrontendCamState*)D_800D7A18)->unk3A, D_800D7974, D_800D8510, 4000.0f, 1.0f);
+	guPerspective(matrixCursor, &perspNorm, (f32)((FrontendCamState*)frontendCamState)->unk3A, D_800D7974, D_800D8510, 4000.0f, 1.0f);
 	gSPPerspNormalize(displayListCursor++, perspNorm);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
 	guLookAt(matrixCursor,
-		((FrontendCamState*)D_800D7A18)->unk10.x,
-		((FrontendCamState*)D_800D7A18)->unk10.y,
-		((FrontendCamState*)D_800D7A18)->unk10.z,
-		((FrontendCamState*)D_800D7A18)->unk1C.x + D_800D8528,
-		((FrontendCamState*)D_800D7A18)->unk1C.y + D_800D8528,
-		((FrontendCamState*)D_800D7A18)->unk1C.z,
-		((FrontendCamState*)D_800D7A18)->unk28.x,
-		((FrontendCamState*)D_800D7A18)->unk28.y,
-		((FrontendCamState*)D_800D7A18)->unk28.z);
+		((FrontendCamState*)frontendCamState)->unk10.x,
+		((FrontendCamState*)frontendCamState)->unk10.y,
+		((FrontendCamState*)frontendCamState)->unk10.z,
+		((FrontendCamState*)frontendCamState)->unk1C.x + D_800D8528,
+		((FrontendCamState*)frontendCamState)->unk1C.y + D_800D8528,
+		((FrontendCamState*)frontendCamState)->unk1C.z,
+		((FrontendCamState*)frontendCamState)->unk28.x,
+		((FrontendCamState*)frontendCamState)->unk28.y,
+		((FrontendCamState*)frontendCamState)->unk28.z);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 	gSPMatrix(displayListCursor++, &D_80094958_64E08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 	ComputeBillboardAxes(matrixCursor - 1);
-	func_800839F0_53EA0(&((FrontendCamState*)D_800D7A18)->unk10.x, &((FrontendCamState*)D_800D7A18)->unk1C.x);
+	func_800839F0_53EA0(&((FrontendCamState*)frontendCamState)->unk10.x, &((FrontendCamState*)frontendCamState)->unk1C.x);
 }
 
 // AI - Copies a frontend camera entry's position/rotation into the active playback camera state
 void func_8007EE0C_4F2BC(FrontendCamEntry* arg0) {
 	if (!D_80094938) {
-		((FrontendCamState*)D_800D7A18)->unk10 = *(Vec3f*)&arg0->unk0;
-		((FrontendCamState*)D_800D7A18)->unk1C = *(Vec3f*)&arg0->unkC;
-		((FrontendCamState*)D_800D7A18)->unk34 = arg0->unk18;
-		((FrontendCamState*)D_800D7A18)->unk3A = arg0->unk1A - 10;
-		((FrontendCamState*)D_800D7A18)->unk3C = arg0->unk1C;
+		((FrontendCamState*)frontendCamState)->unk10 = *(Vec3f*)&arg0->unk0;
+		((FrontendCamState*)frontendCamState)->unk1C = *(Vec3f*)&arg0->unkC;
+		((FrontendCamState*)frontendCamState)->unk34 = arg0->unk18;
+		((FrontendCamState*)frontendCamState)->unk3A = arg0->unk1A - 10;
+		((FrontendCamState*)frontendCamState)->unk3C = arg0->unk1C;
 	}
 }
 
 // AI - Initializes the global frontend playback block (D_800D7A18) from a pointer-to-pointer source.
 void func_8007EE8C_4F33C(s32** arg0) {
-	D_800D7A18[2] = 0;
+	frontendCamState[2] = 0;
 	if (*arg0 != 0) {
-		D_800D7A18[3] = (s32)arg0;
-		D_800D7A18[0] = (s32)*arg0;
-		D_800D7A18[1] = (*arg0)[5];
+		frontendCamState[3] = (s32)arg0;
+		frontendCamState[0] = (s32)*arg0;
+		frontendCamState[1] = (*arg0)[5];
 		return;
 	}
-	D_800D7A18[3] = 0;
+	frontendCamState[3] = 0;
 }
 
 s32 func_8007EEE0_4F390(void) {
@@ -556,27 +556,27 @@ s32 func_8007EEE0_4F390(void) {
 	s32 fov;
 	f32 t;
 
-	if (((FrontendCamState*)D_800D7A18)->unkC != 0) {
-		data = (void*)((FrontendCamState*)D_800D7A18)->unk0;
+	if (((FrontendCamState*)frontendCamState)->unkC != 0) {
+		data = (void*)((FrontendCamState*)frontendCamState)->unk0;
 		keyframe = data;
-		remaining = ((FrontendCamState*)D_800D7A18)->unk4;
+		remaining = ((FrontendCamState*)frontendCamState)->unk4;
 		if (remaining <= 0) {
-			((FrontendCamState*)D_800D7A18)->unk36 = keyframe->unkA;
-			((FrontendCamState*)D_800D7A18)->unk38 = keyframe->unkC;
-			((FrontendCamState*)D_800D7A18)->unk34 = keyframe->unkE;
-			((FrontendCamState*)D_800D7A18)->unk1C.x = keyframe->unk4;
-			((FrontendCamState*)D_800D7A18)->unk1C.y = keyframe->unk6;
-			((FrontendCamState*)D_800D7A18)->unk1C.z = keyframe->unk8;
-			((FrontendCamState*)D_800D7A18)->unk3C = keyframe->unk10;
-			((FrontendCamState*)D_800D7A18)->unk8++;
+			((FrontendCamState*)frontendCamState)->unk36 = keyframe->unkA;
+			((FrontendCamState*)frontendCamState)->unk38 = keyframe->unkC;
+			((FrontendCamState*)frontendCamState)->unk34 = keyframe->unkE;
+			((FrontendCamState*)frontendCamState)->unk1C.x = keyframe->unk4;
+			((FrontendCamState*)frontendCamState)->unk1C.y = keyframe->unk6;
+			((FrontendCamState*)frontendCamState)->unk1C.z = keyframe->unk8;
+			((FrontendCamState*)frontendCamState)->unk3C = keyframe->unk10;
+			((FrontendCamState*)frontendCamState)->unk8++;
 
-			data = (void*)((FrontendCamState*)D_800D7A18)->unkC;
-			remaining = ((FrontendCamState*)D_800D7A18)->unk8;
+			data = (void*)((FrontendCamState*)frontendCamState)->unkC;
+			remaining = ((FrontendCamState*)frontendCamState)->unk8;
 			if (remaining == ((FrontendCamTrack*)data)->unk4) {
-				((FrontendCamState*)D_800D7A18)->unkC = 0;
+				((FrontendCamState*)frontendCamState)->unkC = 0;
 			} else {
-				((FrontendCamState*)D_800D7A18)->unk0 = (s32)(&((FrontendCamTrack*)data)->unk0[remaining]);
-				((FrontendCamState*)D_800D7A18)->unk4 = ((FrontendCamKeyframe*)((FrontendCamState*)D_800D7A18)->unk0)->unk14;
+				((FrontendCamState*)frontendCamState)->unk0 = (s32)(&((FrontendCamTrack*)data)->unk0[remaining]);
+				((FrontendCamState*)frontendCamState)->unk4 = ((FrontendCamKeyframe*)((FrontendCamState*)frontendCamState)->unk0)->unk14;
 			}
 		} else {
 			total = ((FrontendCamKeyframe*)data)->unk14;
@@ -585,22 +585,22 @@ s32 func_8007EEE0_4F390(void) {
 			data = &D_800D7974;
 			*((f32*)data) = *((f32*)data) + (keyframe->unk0 - *((f32*)data)) * t;
 
-			((FrontendCamState*)D_800D7A18)->unk1C.x = ((f32)keyframe->unk4 - ((FrontendCamState*)D_800D7A18)->unk1C.x) * t + ((FrontendCamState*)D_800D7A18)->unk1C.x;
-			((FrontendCamState*)D_800D7A18)->unk1C.y = ((f32)keyframe->unk6 - ((FrontendCamState*)D_800D7A18)->unk1C.y) * t + ((FrontendCamState*)D_800D7A18)->unk1C.y;
-			((FrontendCamState*)D_800D7A18)->unk1C.z = ((f32)keyframe->unk8 - ((FrontendCamState*)D_800D7A18)->unk1C.z) * t + ((FrontendCamState*)D_800D7A18)->unk1C.z;
-			angleX = ((FrontendCamState*)D_800D7A18)->unk36;
-			((FrontendCamState*)D_800D7A18)->unk36 = (s16)((f32)(keyframe->unkA - angleX) * t + (f32)angleX);
-			angleY = ((FrontendCamState*)D_800D7A18)->unk38;
-			((FrontendCamState*)D_800D7A18)->unk38 = (s16)((f32)(keyframe->unkC - angleY) * t + (f32)angleY);
-			angleZ = ((FrontendCamState*)D_800D7A18)->unk34;
-			((FrontendCamState*)D_800D7A18)->unk34 = (s16)((f32)(keyframe->unkE - angleZ) * t + (f32)angleZ);
-			fov = ((FrontendCamState*)D_800D7A18)->unk3C;
-			((FrontendCamState*)D_800D7A18)->unk3C = (s16)((f32)fov + (f32)(keyframe->unk10 - fov) * t);
+			((FrontendCamState*)frontendCamState)->unk1C.x = ((f32)keyframe->unk4 - ((FrontendCamState*)frontendCamState)->unk1C.x) * t + ((FrontendCamState*)frontendCamState)->unk1C.x;
+			((FrontendCamState*)frontendCamState)->unk1C.y = ((f32)keyframe->unk6 - ((FrontendCamState*)frontendCamState)->unk1C.y) * t + ((FrontendCamState*)frontendCamState)->unk1C.y;
+			((FrontendCamState*)frontendCamState)->unk1C.z = ((f32)keyframe->unk8 - ((FrontendCamState*)frontendCamState)->unk1C.z) * t + ((FrontendCamState*)frontendCamState)->unk1C.z;
+			angleX = ((FrontendCamState*)frontendCamState)->unk36;
+			((FrontendCamState*)frontendCamState)->unk36 = (s16)((f32)(keyframe->unkA - angleX) * t + (f32)angleX);
+			angleY = ((FrontendCamState*)frontendCamState)->unk38;
+			((FrontendCamState*)frontendCamState)->unk38 = (s16)((f32)(keyframe->unkC - angleY) * t + (f32)angleY);
+			angleZ = ((FrontendCamState*)frontendCamState)->unk34;
+			((FrontendCamState*)frontendCamState)->unk34 = (s16)((f32)(keyframe->unkE - angleZ) * t + (f32)angleZ);
+			fov = ((FrontendCamState*)frontendCamState)->unk3C;
+			((FrontendCamState*)frontendCamState)->unk3C = (s16)((f32)fov + (f32)(keyframe->unk10 - fov) * t);
 
 			if (elapsed) {}
 		}
 
-		((FrontendCamState*)D_800D7A18)->unk4--;
+		((FrontendCamState*)frontendCamState)->unk4--;
 		return 1;
 	}
 	return 0;
@@ -707,7 +707,7 @@ void func_8007F580_4FA30(s32 arg0) {
 	iter = 0;
 	if (D_800D7A8D > 0) {
 		buffer = D_800D7A90.slots;
-		for (sourceList = ((FrontendResourcePointers*)&D_800D7A18)->lightSources;;) {
+		for (sourceList = ((FrontendResourcePointers*)&frontendCamState)->lightSources;;) {
 			if (sourceList[iter].unk18 != 0) {
 				if (arg0 != 0) {
 					func_8007F830_4FCE0(&sourceList[iter]);

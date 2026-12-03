@@ -160,7 +160,7 @@ void func_800F0094_FF044(void) {
 		D_80047968 = 1;
 	} else {
 		gameplayMode = GAMEPLAY_MODE_NORMAL;
-		D_80157590 = 0;
+		cullDisabled = 0;
 		D_8004DC60 = 0;
 	}
 	func_80013324_13F24();
@@ -265,7 +265,7 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 		D_80157582 = entry->cameraY;
 		D_80157584 = entry->cameraZ;
 	}
-	D_80157590 = 3;
+	cullDisabled = 3;
 	D_8004DC60 = 0x25;
 	D_80157FB0 = 0;
 	D_80157FAE = D_80157FB0;

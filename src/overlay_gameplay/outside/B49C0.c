@@ -38,8 +38,8 @@ PowerupItem* func_800A5A10_B49C0() {
 
 	i = 16;
 	while (i--) {
-		if (D_8014F6D0[i].unkC == -1) {
-			return &D_8014F6D0[i];
+		if (powerupItems[i].unkC == -1) {
+			return &powerupItems[i];
 		}
 	}
 
@@ -104,7 +104,7 @@ void func_800A5D3C_B4CEC(void)
 	PowerupItem *entry;
 	entry = &D_8014F7DE;
 	j = 0xF; do {
-		D_8014F6D0[j].unkC = -1;
+		powerupItems[j].unkC = -1;
 	} while (j--);
 
 	D_8014F7F0 = 0;
@@ -554,7 +554,7 @@ void DisplayBeacons(void) {
 			D_80052B40.unk0 = D_8014F80A >> 2;
 			D_80052B40.unk4 = D_8014F80C >> 2;
 
-			if ((func_800B9228_C81D8(D_8014F80A, D_8014F80C, D_80052B2C->unk0, D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) && (D_80157590 == 0)) {
+			if ((func_800B9228_C81D8(D_8014F80A, D_8014F80C, D_80052B2C->unk0, D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) && (cullDisabled == 0)) {
 				beaconBaseDl = (u32)D_5046250;
 				beaconCoreDl = (u32)D_50468F0;
 				beaconRingDl = (u32)D_5046470;
@@ -861,13 +861,13 @@ void func_800A854C_B74FC(void)
 		if (i)
 		{
 		}
-		entry = &D_8014F6D0[i];
-		if (D_8014F6D0[i].unkC != -1)
+		entry = &powerupItems[i];
+		if (powerupItems[i].unkC != -1)
 		{
-			D_8014F6D0[i].unk0 += D_8014F6D0[i].unk6;
-			D_8014F6D0[i].unk2 += D_8014F6D0[i].unk8;
-			D_8014F6D0[i].unk4 += D_8014F6D0[i].unkA;
-			func_800F9D60_108D10(D_8014F6D0[i].unk0, D_8014F6D0[i].unk4, &sp8C, &sp8A, &sp88);
+			powerupItems[i].unk0 += powerupItems[i].unk6;
+			powerupItems[i].unk2 += powerupItems[i].unk8;
+			powerupItems[i].unk4 += powerupItems[i].unkA;
+			func_800F9D60_108D10(powerupItems[i].unk0, powerupItems[i].unk4, &sp8C, &sp8A, &sp88);
 			yLimit = (sp88 < sp8C) ? sp8C : sp88;
 
 			if ((currentLevel != 4 || currentShieldWallIndex != 2) && yLimit < waterLevel) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
@@ -883,30 +883,30 @@ void func_800A854C_B74FC(void)
 				{
 					if (sp8C < sp88)
 					{
-						D_8014F6D0[i].unk6 += (func_800038E0_44E0() & 0xF) - 8;
-						D_8014F6D0[i].unkA += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].unk6 += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].unkA += (func_800038E0_44E0() & 0xF) - 8;
 					}
 					else
 					{
-						D_8014F6D0[i].unk6 = ((D_8014F6D0[i].unk6 + yLimit) - func_800F9FAC_108F5C((D_8014F6D0[i].unk0 + 0x1E), D_8014F6D0[i].unk4));
-						D_8014F6D0[i].unkA = ((D_8014F6D0[i].unkA + yLimit) - func_800F9FAC_108F5C(D_8014F6D0[i].unk0, (D_8014F6D0[i].unk4 + 0x1E)));
+						powerupItems[i].unk6 = ((powerupItems[i].unk6 + yLimit) - func_800F9FAC_108F5C((powerupItems[i].unk0 + 0x1E), powerupItems[i].unk4));
+						powerupItems[i].unkA = ((powerupItems[i].unkA + yLimit) - func_800F9FAC_108F5C(powerupItems[i].unk0, (powerupItems[i].unk4 + 0x1E)));
 					}
 					// horizontal velocities capped between -30 and 30
-					if (D_8014F6D0[i].unk6 < (-0x1E))
+					if (powerupItems[i].unk6 < (-0x1E))
 					{
-						D_8014F6D0[i].unk6 = -0x1E;
+						powerupItems[i].unk6 = -0x1E;
 					}
-					if (D_8014F6D0[i].unk6 >= 0x1F)
+					if (powerupItems[i].unk6 >= 0x1F)
 					{
-						D_8014F6D0[i].unk6 = 0x1E;
+						powerupItems[i].unk6 = 0x1E;
 					}
-					if (D_8014F6D0[i].unkA < (-0x1E))
+					if (powerupItems[i].unkA < (-0x1E))
 					{
-						D_8014F6D0[i].unkA = -0x1E;
+						powerupItems[i].unkA = -0x1E;
 					}
-					if (D_8014F6D0[i].unkA >= 0x1F)
+					if (powerupItems[i].unkA >= 0x1F)
 					{
-						D_8014F6D0[i].unkA = 0x1E;
+						powerupItems[i].unkA = 0x1E;
 					}
 				}
 			}
@@ -914,41 +914,41 @@ void func_800A854C_B74FC(void)
 
 			// horizontal damping - bugged? positive velocities keep drifting, negative velocities reach 0 and pickup stops moving
 			{
-				D_8014F6D0[i].unk6 -= (D_8014F6D0[i].unk6 >> 2);
-				if (waterLevel < D_8014F6D0[i].unk2)
+				powerupItems[i].unk6 -= (powerupItems[i].unk6 >> 2);
+				if (waterLevel < powerupItems[i].unk2)
 				{
-					D_8014F6D0[i].unk8 -= 3;
+					powerupItems[i].unk8 -= 3;
 				}
-				D_8014F6D0[i].unkA -= (D_8014F6D0[i].unkA >> 2);
+				powerupItems[i].unkA -= (powerupItems[i].unkA >> 2);
 			}
 
 			// attract the pickup to player if close enough
-			deltaX = (D_80052B34->unk0 - D_8014F6D0[i].unk0);
-			deltaZ = (D_80052B34->unk4 - D_8014F6D0[i].unk4);
+			deltaX = (D_80052B34->unk0 - powerupItems[i].unk0);
+			deltaZ = (D_80052B34->unk4 - powerupItems[i].unk4);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
 			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
 
-			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == D_8014F6D0[i].unk2))
+			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].unk2))
 			{
 
 				if (D_80052B34->unk2 == (func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8))
 				{
 					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
-					D_8014F6D0[i].unk6 = (((f32)accel) * deltaX) / distCopy;
-					D_8014F6D0[i].unkA = (((f32)accel) * deltaZ) / distCopy;
+					powerupItems[i].unk6 = (((f32)accel) * deltaX) / distCopy;
+					powerupItems[i].unkA = (((f32)accel) * deltaZ) / distCopy;
 				}
 			}
 
-			alpha = (D_8014F6D0[i].unkE < 0x10) ? (D_8014F6D0[i].unkE * 4) : 0x40;
-			lod = (D_8014F6D0[i].unkE < 0x64) ? (D_8014F6D0[i].unkE / 0x32) + 1 : 0;
+			alpha = (powerupItems[i].unkE < 0x10) ? (powerupItems[i].unkE * 4) : 0x40;
+			lod = (powerupItems[i].unkE < 0x64) ? (powerupItems[i].unkE / 0x32) + 1 : 0;
 
-			func_800CB23C_DA1EC((s16)(D_8014F6D0[i].unk0 >> 2), (s16)(D_8014F6D0[i].unk2 >> 2), (s16)(D_8014F6D0[i].unk4 >> 2), alpha, D_8014F6D0[i].unk10, lod);
+			func_800CB23C_DA1EC((s16)(powerupItems[i].unk0 >> 2), (s16)(powerupItems[i].unk2 >> 2), (s16)(powerupItems[i].unk4 >> 2), alpha, powerupItems[i].unk10, lod);
 
-			if ((D_8014F6D0[i].unkC != 9) && ((u32)D_8014F6D0[i].unkE-- <= 0))
+			if ((powerupItems[i].unkC != 9) && ((u32)powerupItems[i].unkE-- <= 0))
 			{
-				func_800CBD1C_DACCC(D_8014F6D0[i].unk10);
-				D_8014F6D0[i].unkC = -1;
+				func_800CBD1C_DACCC(powerupItems[i].unk10);
+				powerupItems[i].unkC = -1;
 			}
 		}
 	}
@@ -988,7 +988,7 @@ void func_800A8A68_B7A18(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		if (arg3 != 9) {
 			return;
 		}
-		entry = &D_8014F6D0;
+		entry = &powerupItems;
 	}
 	if (arg3 != 9) {
 		entry->unk10 = func_800CB19C_DA14C((s16)(arg0 >> 2), (s16)(arg1 >> 2), (s16)(arg2 >> 2), (u8)arg3);
@@ -1288,6 +1288,6 @@ void func_800A92B0_B8260(void) {
 
 	i = 16;
 	while (i--) {
-		D_8014F6D0[i].unkC = -1;
+		powerupItems[i].unkC = -1;
 	} ;
 }

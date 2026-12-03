@@ -41,7 +41,7 @@ void func_8007FC74_167D34(void) {
 	f32 temp_f0;
 
 	D_80047F80 = 4;
-	if ((D_800E65A8 & 0x80) || (D_800E65A8 & 0x40)) {
+	if ((interiorStateFlags & 0x80) || (interiorStateFlags & 0x40)) {
 		if (func_800703EC_1584AC() != 4) {
 			D_800E73DF = 1;
 		}
@@ -65,7 +65,7 @@ void func_8007FC74_167D34(void) {
 			break;
 
 		case 3:
-			if (!(D_800E65A8 & 2)) {
+			if (!(interiorStateFlags & 2)) {
 				CameraTrackPlayer();
 			}
 			break;
@@ -349,7 +349,7 @@ void CameraTrackPlayer(void) {
 		D_800E73E8 = 96.0f;
 	}
 
-	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_C_UP)) && !(D_800E65A8 & 2)) {
+	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_C_UP)) && !(interiorStateFlags & 2)) {
 		if (D_800A0964_188A24 != 0) {
 			D_800A0964_188A24 = 0;
 		} else {
@@ -580,7 +580,7 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 		entry = &var_s2[var_a3];
 		x = entry->unk0 + temp_x;
 		x = (s16)x;
-		if (x <= 0 || D_800E6460 < x) {
+		if (x <= 0 || roomGridWidth < x) {
 			sp58 = 0;
 			break;
 		}
@@ -590,7 +590,7 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 			sp58 = 0;
 			break;
 		}
-		if (D_800E6468[(D_800E6460 + 2) * y + x] != 0xFF) {
+		if (roomGridFlags[(roomGridWidth + 2) * y + x] != 0xFF) {
 			sp58 = 0;
 			break;
 		}
@@ -608,7 +608,7 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 		entry = &var_s2[var_a3];
 		x = entry->unk0 + temp_x;
 		x = (s16)x;
-		if (x <= 0 || D_800E6460 < x) {
+		if (x <= 0 || roomGridWidth < x) {
 			sp54 = 0;
 			break;
 		}
@@ -618,7 +618,7 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 			sp54 = 0;
 			break;
 		}
-		if (D_800E6468[(D_800E6460 + 2) * y + x] != 0xFF) {
+		if (roomGridFlags[(roomGridWidth + 2) * y + x] != 0xFF) {
 			sp54 = 0;
 			break;
 		}
@@ -860,11 +860,11 @@ void PrintInsideDebugMap(void) {
 	row = 0;
 	if (height > 0) {
 	do {
-		width = D_800E6460 + 2;
+		width = roomGridWidth + 2;
 		col = 0;
 		if (width > 0) {
 			do {
-				cell = D_800E6468[width * row + col];
+				cell = roomGridFlags[width * row + col];
 				cell |= 0;
 				if (cell == 0xFF) {
 				((u8 (*)[0xC8]) sp58)[row][col] = 0x5F;
@@ -938,12 +938,12 @@ void PrintInsideDebugMap(void) {
 
 	osSyncPrintf("--MAP\n");
 	for (row = 0; row < (D_800E6464 + 2); row++) {
-		if ((D_800E6460 + 2) > 0) {
+		if ((roomGridWidth + 2) > 0) {
 			col = 0;
 			do {
-				osSyncPrintf("%d ", D_800E6468[(row * D_800E6464) + col]);
+				osSyncPrintf("%d ", roomGridFlags[(row * D_800E6464) + col]);
 				col++;
-			} while (col < (D_800E6460 + 2));
+			} while (col < (roomGridWidth + 2));
 		}
 		osSyncPrintf("\n");
 	}
@@ -1003,9 +1003,9 @@ void CameraAvoidWalls(void) {
 					D_800E7480 = 1;
 					
 					tempA0 = (s16) (sp6B + 1);
-					if (D_800E6468[((D_800E6460 + 2) * (s16) (sp6A + 1)) + tempA0] != 0xFF) {
+					if (roomGridFlags[((roomGridWidth + 2) * (s16) (sp6A + 1)) + tempA0] != 0xFF) {
 						D_800E7484 = 0;
-					} else if (D_800E6468[((D_800E6460 + 2) * (s16) (sp6A - 1)) + tempA0] != 0xFF) {
+					} else if (roomGridFlags[((roomGridWidth + 2) * (s16) (sp6A - 1)) + tempA0] != 0xFF) {
 						D_800E7484 = 0x7FFF;
 					} else if (D_800E73F0.z < D_800E7410.z) {
 						D_800E7484 = 0;
@@ -1019,9 +1019,9 @@ void CameraAvoidWalls(void) {
 					D_800E7480 = 1;
 					
 					tempA0 = (s16) (sp6B - 1);
-					if (D_800E6468[((D_800E6460 + 2) * (s16) (sp6A + 1)) + tempA0] != 0xFF) {
+					if (roomGridFlags[((roomGridWidth + 2) * (s16) (sp6A + 1)) + tempA0] != 0xFF) {
 						D_800E7484 = 0;
-					} else if (D_800E6468[((D_800E6460 + 2) * (s16) (sp6A - 1)) + tempA0] != 0xFF) {
+					} else if (roomGridFlags[((roomGridWidth + 2) * (s16) (sp6A - 1)) + tempA0] != 0xFF) {
 						D_800E7484 = 0x7FFF;
 					} else if (D_800E73F0.z < D_800E7410.z) {
 						D_800E7484 = 0x7FFF;
@@ -1036,9 +1036,9 @@ void CameraAvoidWalls(void) {
 					
 					tempA0 = (s16) (sp6A - 1);
 					tempA1 = tempA0;
-					if (D_800E6468[((D_800E6460 + 2) * tempA0) + (s16) (sp6B - 1)] != 0xFF) {
+					if (roomGridFlags[((roomGridWidth + 2) * tempA0) + (s16) (sp6B - 1)] != 0xFF) {
 						D_800E7484 = -0x4000;
-					} else if (D_800E6468[((D_800E6460 + 2) * tempA1) + (s16) (sp6B + 1)] != 0xFF) {
+					} else if (roomGridFlags[((roomGridWidth + 2) * tempA1) + (s16) (sp6B + 1)] != 0xFF) {
 						D_800E7484 = 0x4000;
 					} else if (D_800E73F0.x < D_800E7410.x) {
 						D_800E7484 = 0x4000;
@@ -1053,9 +1053,9 @@ void CameraAvoidWalls(void) {
 					
 					tempA0 = (s16) (sp6A + 1);
 					tempA1 = tempA0;
-					if (D_800E6468[((D_800E6460 + 2) * tempA0) + (s16) (sp6B - 1)] != 0xFF) {
+					if (roomGridFlags[((roomGridWidth + 2) * tempA0) + (s16) (sp6B - 1)] != 0xFF) {
 						D_800E7484 = -0x4000;
-					} else if (D_800E6468[((D_800E6460 + 2) * tempA1) + (s16) (sp6B + 1)] != 0xFF) {
+					} else if (roomGridFlags[((roomGridWidth + 2) * tempA1) + (s16) (sp6B + 1)] != 0xFF) {
 						D_800E7484 = 0x4000;
 					} else if (D_800E73F0.x < D_800E7410.x) {
 						D_800E7484 = -0x4000;
@@ -1101,15 +1101,15 @@ void func_80082B04_16ABC4(void) {
 void func_80082B50_16AC10(void)
 {
 	s32 temp;
-	if (D_800E65A8 & 1)
+	if (interiorStateFlags & 1)
 	{
 		if (func_80017B78_18778() == 1)
 		{
 			D_800A0A1C_188ADC = D_80034484_35084;
 			D_800E7398 = 1;
-			if (!(D_800E65A8 & 0x408))
+			if (!(interiorStateFlags & 0x408))
 			{
-				D_800E65A8 |= 2;
+				interiorStateFlags |= 2;
 			}
 		}
 		if (func_80018A58_19658() != 0)
@@ -1167,19 +1167,19 @@ void func_80082B50_16AC10(void)
 				if (func_80017B78_18778() == 0xFFFF)
 				{
 					D_800E7398 = 0;
-					D_800E65A8 &= ~2;
-					if (D_800E65A8 & 8)
+					interiorStateFlags &= ~2;
+					if (interiorStateFlags & 8)
 					{
 						func_8007AE40_162F00();
-						D_800E65A8 &= ~8;
+						interiorStateFlags &= ~8;
 					}
-					if (D_800E65A8 & 0x1000)
+					if (interiorStateFlags & 0x1000)
 					{
-						D_800E65A8 &= ~0x1000;
+						interiorStateFlags &= ~0x1000;
 					}
-					if (D_800E65A8 & 0x400)
+					if (interiorStateFlags & 0x400)
 					{
-						D_800E65A8 &= ~0x400;
+						interiorStateFlags &= ~0x400;
 					}
 				}
 				gDPPipeSync(displayListCursor++);

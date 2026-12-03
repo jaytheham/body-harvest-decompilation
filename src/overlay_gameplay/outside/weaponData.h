@@ -1,7 +1,7 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_WEAPONDATA_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_WEAPONDATA_H
 
-extern WeaponType D_80145BE0_154B90[];
+extern WeaponType weaponTable[]; // was D_80145BE0_154B90 (src: GUESS, medium)
 extern const WeaponType D_80145C10_154BC0;
 extern const WeaponType D_801465B8_155568;
 extern s32 D_80145BE8_154B98[][6];

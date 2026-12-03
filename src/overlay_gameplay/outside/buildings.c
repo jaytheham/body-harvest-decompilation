@@ -653,8 +653,8 @@ s32 func_80117464_126414(u8 arg0) {
 	s16 minX;
 	s16 minZ;
 
-	minX = (s16) ((D_80149434 - 0x780) >> 8);
-	minZ = (s16) ((D_80149436 - 0x780) >> 8);
+	minX = (s16) ((loadWindowCenterX - 0x780) >> 8);
+	minZ = (s16) ((loadWindowCenterZ - 0x780) >> 8);
 
 	if (((buildingInstances[arg0].xCoord >> 8) >= minX) && ((buildingInstances[arg0].xCoord >> 8) < (minX + 0x10))) {
 		if (((buildingInstances[arg0].zCoord >> 8) >= minZ) && ((buildingInstances[arg0].zCoord >> 8) < (minZ + 0x10))) {
@@ -833,7 +833,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	D_8015930E = 1;
 	D_80159262 = 0;
 	D_8005254C &= ~7;
-	D_80158BD0[entry->vehicleIndex] = 0;
+	vehicleLockCategory[entry->vehicleIndex] = 0;
 	if (currentLevel == 3) {
 		func_80112A98_121A48(300.0 * ((f32)coss(-0x4000 - yaw) / 32768.0) + x,
 			300.0 * ((f32)sins(-0x4000 - yaw) / 32768.0) + z, 0x258);
@@ -1127,8 +1127,8 @@ void func_80118774_127724(void) {
 	s32 triggerType;
 	s32 firstIndex;
 
-	minX = D_80149434 - 0x900;
-	minZ = D_80149436 - 0x900;
+	minX = loadWindowCenterX - 0x900;
+	minZ = loadWindowCenterZ - 0x900;
 	searchZ = minZ - 0x4B0;
 	firstIndex = func_80117508_1264B8(searchZ < -0x8000 ? -0x8000 : searchZ);
 	building = &buildingInstances[firstIndex];
@@ -3309,7 +3309,7 @@ void func_8011EFBC_12DF6C(void *arg0, s16 arg1) {
 	BuildingInstance *temp_v0;
 	s32 objIndex;
 
-	objIndex = (const WeaponType *)arg0 - D_80145BE0_154B90;
+	objIndex = (const WeaponType *)arg0 - weaponTable;
 	if ((temp_v0 = &buildingInstances[D_8015FAD0[arg1].unk1E >> 4],
 		 objIndex == 0x4F)) {
 		if (temp_v0->unkD != 2) {
@@ -3824,7 +3824,7 @@ void func_8012101C_12FFCC(BuildingInstance *arg0, s16 arg1) {
 
 	building = &buildingInstances[D_8015FAD0[arg1].unk1E >> 4];
 
-	if ((const WeaponType *)arg0 - D_80145BE0_154B90 == 0xA) {
+	if ((const WeaponType *)arg0 - weaponTable == 0xA) {
 		building->unkD |= (D_8015FAD0[arg1].unk1E & 0xF);
 		func_800DF038_EDFE8(
 			(s16)(D_8015FAD0[arg1].unk0 >> 0x10),
@@ -3969,7 +3969,7 @@ void func_801219A4_130954(VehicleInstance *arg0, s16 arg1) {
 
 void func_801219F4_1309A4(void* arg0, s16 arg1) {
 	func_8011D260_12C210(0x45, 0x12);
-	if (arg0 == &D_80145BE0_154B90[20]) {
+	if (arg0 == &weaponTable[20]) {
 		D_80048178 = 0x14;
 		func_8012D84C_13C7FC();
 		func_800072CC_7ECC(0xF);

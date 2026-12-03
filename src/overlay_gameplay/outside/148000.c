@@ -556,7 +556,7 @@ void func_8013A764_149714(u8 arg0)
 void func_8013AF58_149F08(void) {
 	u8 i;
 
-	if (D_80157590 != 3) {
+	if (cullDisabled != 3) {
 		func_8013A630_1495E0();
 		if ((D_801601DC == 0) && (D_801601CC > 0)) {
 			func_8013A764_149714(D_801601D3);

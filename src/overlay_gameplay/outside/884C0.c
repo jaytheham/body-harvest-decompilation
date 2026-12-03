@@ -835,7 +835,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 			return;
 		}
 	}
-	cameraX = D_80149434, startZ = alienInstances[arg0].unk4, diffX = alienInstances[arg0].unk0 - cameraX, diffZ = startZ - D_80149436;
+	cameraX = loadWindowCenterX, startZ = alienInstances[arg0].unk4, diffX = alienInstances[arg0].unk0 - cameraX, diffZ = startZ - loadWindowCenterZ;
 
 	absX = (-diffX) < diffX ? diffX : -diffX;
 	absZ = ((-diffZ) < diffZ) ? diffZ : -diffZ;
@@ -873,7 +873,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 	else if (stepZ != 0)
 	{
 		x = alienInstances[arg0].unk0;
-		z = D_80149436 + stepZ * 18 * 0.5;
+		z = loadWindowCenterZ + stepZ * 18 * 0.5;
 	}
 	alienInstances[arg0].unk0 = x;
 	alienInstances[arg0].previousX = x;
@@ -885,7 +885,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 		{
 			alienInstances[arg0].unk0 -= stepX;
 			alienInstances[arg0].unk4 -= stepZ;
-			osSyncPrintf("Is %d,%d in shield wall/on invalid tile, Screen centre %d,%d, offset %d,%d\n", alienInstances[arg0].unk0, alienInstances[arg0].unk4, D_80149434, D_80149436, stepX, stepZ);
+			osSyncPrintf("Is %d,%d in shield wall/on invalid tile, Screen centre %d,%d, offset %d,%d\n", alienInstances[arg0].unk0, alienInstances[arg0].unk4, loadWindowCenterX, loadWindowCenterZ, stepX, stepZ);
 			i++;
 		}
 	}
@@ -895,7 +895,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 		{
 			alienInstances[arg0].unk0 -= stepX;
 			alienInstances[arg0].unk4 -= stepZ;
-			osSyncPrintf("Is %d,%d on invalid tile, Screen centre %d,%d, offset %d,%d\n", alienInstances[arg0].unk0, alienInstances[arg0].unk4, D_80149434, D_80149436, stepX, stepZ);
+			osSyncPrintf("Is %d,%d on invalid tile, Screen centre %d,%d, offset %d,%d\n", alienInstances[arg0].unk0, alienInstances[arg0].unk4, loadWindowCenterX, loadWindowCenterZ, stepX, stepZ);
 			if (!stepX)
 			{
 			}
@@ -1704,8 +1704,8 @@ void ProcessAliens(void) {
 				if (tickCallback == NULL) osSyncPrintf("ERROR: trying to process alien type %d\n", typeIndex);
 				else tickCallback(idxU8);
 			}
-			dx = inst->unk0 - D_80149434;
-			dz = inst->unk4 - D_80149436;
+			dx = inst->unk0 - loadWindowCenterX;
+			dz = inst->unk4 - loadWindowCenterZ;
 			if ((dx < -0x8FF) || (dx >= 0x900) || (dz < -0x8FF) || (dz >= 0x900)) {
 				if ((D_80052ACA != 2) || (typeIndex < 0x1B)) {
 					if (!(alienTypes[typeIndex].flags & 0x08000000)) break;
@@ -1984,7 +1984,7 @@ void func_8007D690_8C640(void) {
 										alienInstances[alienIndex].unk48 = 0x14;
 									}
 									if (D_80052B34->typeIndex == 0) {
-										D_80157A28 |= PLAYER_STATE_FLAG_WALL_COLLISION;
+										playerStateFlags |= PLAYER_STATE_FLAG_WALL_COLLISION;
 									}
 								}
 
@@ -2056,8 +2056,8 @@ void func_8007D690_8C640(void) {
 							continue;
 						} else {
 
-							deltaX = alienInstances[alienIndex].unk0 - D_80149434;
-							deltaZ = alienInstances[alienIndex].unk4 - D_80149436;
+							deltaX = alienInstances[alienIndex].unk0 - loadWindowCenterX;
+							deltaZ = alienInstances[alienIndex].unk4 - loadWindowCenterZ;
 							if (alienTypes[typeIndex].flags & 0x08000000) {
 								workValue = D_8014ECCC;
 								continue;
@@ -3264,7 +3264,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 
 		if ((alienType == 1) && (alienInstances[arg0].unk24 == 1) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKF) && (target->typeIndex == 0) && (D_80052AD0 != 0) && !(D_80052A8C & 0xF)) {
 			func_80124118_1330C8(D_80052B34, 0x50);
-			D_80157A28 |= PLAYER_STATE_FLAG_HURT;
+			playerStateFlags |= PLAYER_STATE_FLAG_HURT;
 			if ((D_80031420 & 3) == 3) {
 				randVal = func_800038E0_44E0();
 				randVal2 = func_800038E0_44E0();
@@ -4885,7 +4885,7 @@ void func_80085690_94640(u8 arg0, s16 arg1)
 	{
 		alien = &alienInstances[arg0];
 		func_80122524_1314D4(D_80052B34,
-			D_80145BE0_154B90[alienTypes[(alien->typeIndex & 0xFF & 0xFF)].unk1C].unk2,
+			weaponTable[alienTypes[(alien->typeIndex & 0xFF & 0xFF)].unk1C].unk2,
 			alien->unk0, alien->unk4);
 		alien->unk1E = 0x1C;
 	}
@@ -5110,7 +5110,7 @@ void func_80086270_95220(Projectile *arg0) {
 	if (arg0 == NULL) {
 		return;
 	}
-	entry = (Unk80152B80 *)&D_80145BE0_154B90[arg0->unk20];
+	entry = (Unk80152B80 *)&weaponTable[arg0->unk20];
 	if (entry->unkE == 0) {
 		return;
 	}
@@ -6336,7 +6336,7 @@ void func_80089A2C_989DC(u8 arg0) {
 void func_80089C40_98BF0(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		if (alienInstances[arg0].collisionFlags & 8) {
-			func_80124118_1330C8(D_80052B34, D_80145BE0_154B90[66 + alienInstances[arg0].unk26].unk2);
+			func_80124118_1330C8(D_80052B34, weaponTable[66 + alienInstances[arg0].unk26].unk2);
 		}
 		func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0x28, 0);
 		alienInstances[arg0].unk2C = 1;

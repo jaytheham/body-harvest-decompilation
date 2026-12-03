@@ -107,7 +107,7 @@ s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 	if (((VehicleInstance *)arg0 == D_80052B34) && (D_80052B34->typeIndex == 0)) {
 		D_80157A2C = func_80003824_4424((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2));
-		D_80157A28 |= PLAYER_STATE_FLAG_HURT;
+		playerStateFlags |= PLAYER_STATE_FLAG_HURT;
 		func_800E0764_EF714(arg3);
 		D_8014ED42 = 8;
 	}
@@ -245,10 +245,10 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		}
 	}
 
-	entry->unk20 = ((u32)arg1 - (u32)&D_80145BE0_154B90[0]) / sizeof(D_80145BE0_154B90[0]);
+	entry->unk20 = ((u32)arg1 - (u32)&weaponTable[0]) / sizeof(weaponTable[0]);
 	entry->unk24 = (s32)arg0;
 	entry->unk28 = (s16)((u16)arg1->unk0 / (s32)arg1->unk13);
-	if ((D_80145BE0_154B90[entry->unk20].unk8 >> 8) & 0x100) {
+	if ((weaponTable[entry->unk20].unk8 >> 8) & 0x100) {
 		entry->unk2A = func_801225C4_131574(entry);
 	}
 
@@ -368,7 +368,7 @@ void func_801236F0_1326A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 	{
 		count = arg4 - 1;
 		halfSpan = arg3 >> 1;
-		building = &D_80145BE0_154B90[arg5];
+		building = &weaponTable[arg5];
 		do
 		{
 			randX = func_800038E0_44E0();
@@ -392,7 +392,7 @@ void func_801238DC_13288C(s16 arg0) {
 
 	buildingIndex = D_8015EB90[arg0].unk20;
 	if (D_801591A8 == 0) {
-		building = &D_80145BE0_154B90[buildingIndex];
+		building = &weaponTable[buildingIndex];
 
 		if (((building->unk8 >> 8) & 0x1000) || (buildingIndex == 0x5D)) {
 			KillPhotonEffect(D_8015EB90[arg0].unk2E);
@@ -559,12 +559,12 @@ void func_80123E90_132E40(VehicleInstance *arg0, s16 arg1) {
 		D_8014ED4A = 8;
 	}
 
-	if ((arg0 == D_80052B34) && (D_80052B34->typeIndex == 0) && (D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) && (D_8015931A < 0xC8)) {
-		D_8015931A = (s16) (s32) ((f32) D_8015931A + (((f32) arg1 / (f32) arg0->hitPoints) * 200.0f));
-		if (D_8015931A >= 0x190) {
+	if ((arg0 == D_80052B34) && (D_80052B34->typeIndex == 0) && (playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) && (drowningCounter < 0xC8)) {
+		drowningCounter = (s16) (s32) ((f32) drowningCounter + (((f32) arg1 / (f32) arg0->hitPoints) * 200.0f));
+		if (drowningCounter >= 0x190) {
 			arg0->hitPoints = 0;
-		} else if (D_8015931A >= 0xC9) {
-			arg0->hitPoints = (s16) (s32) (((f32) (D_8015931A - 0xC8) / 200.0f) * (f32) arg0->hitPoints);
+		} else if (drowningCounter >= 0xC9) {
+			arg0->hitPoints = (s16) (s32) (((f32) (drowningCounter - 0xC8) / 200.0f) * (f32) arg0->hitPoints);
 		}
 	} else {
 		arg0->hitPoints -= arg1;
@@ -809,13 +809,13 @@ void func_80124D60_133D10(void) {
 		i = D_8015F9E4;
 		while (i--) {
 			bullet = &D_8015EB90[i];
-			weaponEntry = &D_80145BE0_154B90[bullet->unk20];
+			weaponEntry = &weaponTable[bullet->unk20];
 			sparkType = weaponEntry->unk16;
 
 			if ((gameplayMode == 1) || (gameplayMode == 0xC) || (gameplayMode == 3) || (gameplayMode == 0xB)) {
-				if ((D_80145BE0_154B90[bullet->unk20].weaponFlags & 0x1000) || (bullet->unk20 == 0x5D)) {
+				if ((weaponTable[bullet->unk20].weaponFlags & 0x1000) || (bullet->unk20 == 0x5D)) {
 					func_800C31AC_D215C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E);
-				} else if ((D_80145BE0_154B90[bullet->unk20].weaponFlags << 9) < 0) {
+				} else if ((weaponTable[bullet->unk20].weaponFlags << 9) < 0) {
 					func_800D9B14_E8AC4((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
 				} else {
 					switch (bullet->unk20) {
@@ -932,7 +932,7 @@ void func_80124D60_133D10(void) {
 						D_80052B42 = (s16)bullet->unk4 >> 2;
 						D_80052B44 = (s16)bullet->unk8 >> 2;
 
-						if (D_80145BE0_154B90[bullet->unk20].unkE != 0) {
+						if (weaponTable[bullet->unk20].unkE != 0) {
 							D_80052B48.unk0 = 0x4000 - bullet->unk10S16;
 							D_80052B48.unk4 = -func_80003824_4424(bullet->unk14S16, bullet->unk12S16);
 							D_80052B48.unk2 = 0;
@@ -1589,7 +1589,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					CollisionHitRecord.unk8 = 7;
 					if ((scratch = data.alien->unk5A) != -1) {
 						Unk80147090Entry_8012B26C *entry;
-						entry = &D_80147090_156040[scratch];
+						entry = &armourTable[scratch];
 						func_80128428_1373D8(entity.alien, entry->x, entry->y, entry->z, &shadowX, &shadowY, &shadowZ);
 						data.radius = entry->radius * entry->radius;
 						objDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, shadowX, shadowZ);
@@ -1765,7 +1765,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 		type = &vehicleTypes[vehicle->typeIndex];
 		if ((func_800047FC_53FC(vehicle->unk0 - arg0) + func_800047FC_53FC(vehicle->unk4 - arg1)) < type->unk8)
 		{
-			func_80124C40_133BF0(vehicle, D_80145BE0_154B90[arg2].unk2, arg0, arg1);
+			func_80124C40_133BF0(vehicle, weaponTable[arg2].unk2, arg0, arg1);
 		}
 	}
 
@@ -1777,20 +1777,20 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 			type = &alienTypes[alien->typeIndex];
 			if ((func_800047FC_53FC(alien->unk0 - arg0) + func_800047FC_53FC(alien->unk4 - arg1)) < type->unk8)
 			{
-				func_80124C40_133BF0((EntityInstance *)alien, D_80145BE0_154B90[arg2].unk2, arg0, arg1);
+				func_80124C40_133BF0((EntityInstance *)alien, weaponTable[arg2].unk2, arg0, arg1);
 			}
 		}
 	}
 	bldg = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if ((bldg != (-1)) && (D_80158FE8 == (&buildingInstances[bldg])))
 	{
-		if (func_8011BEA0_12AE50(bldg, D_80145BE0_154B90[arg2].unk2 >> 7) != 0)
+		if (func_8011BEA0_12AE50(bldg, weaponTable[arg2].unk2 >> 7) != 0)
 		{
 			D_8014ED48 = 8;
 		}
 	}
 	y = func_800F9F00_108EB0(arg0, arg1);
-	func_80124170_133120(arg0, y, arg1, D_80145BE0_154B90[arg2].unk2, D_80145BE0_154B90[arg2].unk4, NULL);
+	func_80124170_133120(arg0, y, arg1, weaponTable[arg2].unk2, weaponTable[arg2].unk4, NULL);
 }
 
 void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
@@ -1876,7 +1876,7 @@ void func_80128650_137600(Projectile *arg0, s32 arg1) {
 	s32 y;
 	u8 *activeList;
 
-building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
+building = &weaponTable[arg0->unk20]; iteration = 0;
 
 	i = 0x17; do {
 		absX = i; D_8015FA40[i].x = 0x7FFF; i -= 1;
@@ -2134,7 +2134,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 	}
 
-	data.weapon = &D_80145BE0_154B90[weaponType];
+	data.weapon = &weaponTable[weaponType];
 	if (((weaponType == 2) || (weaponType == 0x6A)) && (D_801591A8 == 0)) {
 		power = data.weapon->unk2 * 4;
 
@@ -2151,7 +2151,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			i = 9;
 		}
 
-		((WeaponType *)D_80145BE0_154B90)[2].weaponFlags &= ~0x20000;
+		((WeaponType *)weaponTable)[2].weaponFlags &= ~0x20000;
 
 		while (i--) {
 			halfDistance = distance / 2;
@@ -2166,7 +2166,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		arg0->unk1E = 0;
-		((WeaponType *)D_80145BE0_154B90)[2].weaponFlags |= 0x20000;
+		((WeaponType *)weaponTable)[2].weaponFlags |= 0x20000;
 		value.projectile = func_80129864_138814(arg0, arg1, arg2, arg3, arg4);
 	} else {
 		power = data.weapon->unk2;
@@ -2245,12 +2245,12 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	}
 
 	if ((arg0 == (EntityInstance *)D_80052B34) && (D_8014F7F0 != 0)) {
-		entry = &D_80145BE0_154B90[16];
+		entry = &weaponTable[16];
 	} else {
-		entry = &D_80145BE0_154B90[spE6];
+		entry = &weaponTable[spE6];
 	}
 
-	if (entry == D_80145BE0_154B90) {
+	if (entry == weaponTable) {
 		return NULL;
 	}
 
@@ -2334,7 +2334,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		arg4 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
 	}
 
-	if ((arg0 == (EntityInstance *)D_80052B34) && (entry == &D_80145BE0_154B90[20])) {
+	if ((arg0 == (EntityInstance *)D_80052B34) && (entry == &weaponTable[20])) {
 		func_800EABE0_F9B90(((AlienInstance *)arg0));
 	}
 
@@ -2358,15 +2358,15 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			func_800D3C88_E2C38((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 			func_801372B4_146264((s16)x, (s16)y, (s16)z, 7);
 
-		} else if ((entry == &D_80145BE0_154B90[56]) || (entry == &D_80145BE0_154B90[112])) {
+		} else if ((entry == &weaponTable[56]) || (entry == &weaponTable[112])) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0x64);
 
-		} else if ((entry == &D_80145BE0_154B90[93]) || (entry == &D_80145BE0_154B90[32]) ||
-				   (entry == &D_80145BE0_154B90[33]) || (entry == &D_80145BE0_154B90[34]) ||
-				   (entry == &D_80145BE0_154B90[35])) {
+		} else if ((entry == &weaponTable[93]) || (entry == &weaponTable[32]) ||
+				   (entry == &weaponTable[33]) || (entry == &weaponTable[34]) ||
+				   (entry == &weaponTable[35])) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0xC8);
 
-		} else if ((entry == &D_80145BE0_154B90[104]) || (entry == &D_80145BE0_154B90[102])) {
+		} else if ((entry == &weaponTable[104]) || (entry == &weaponTable[102])) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0xFF);
 			func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x46, 0xA, 8, 0x1E, 0x64, 0xFF, 0xFF, 0xFF);
 
@@ -2503,7 +2503,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				break;
 			case 3:
 				spAC += 3;
-				if ((entry != &D_80145BE0_154B90[70]) || (D_80052B34 != ((volatile Unk8015F9D0 *)&D_8015F9D0)->vehicle)) {
+				if ((entry != &weaponTable[70]) || (D_80052B34 != ((volatile Unk8015F9D0 *)&D_8015F9D0)->vehicle)) {
 					func_80128288_137238(D_8015F9D0.vehicle, yaw, pitch, entry->unk6);
 					func_80124C40_133BF0(D_8015F9D0.entity, impactDamage, D_8015F9D0.unk0, D_8015F9D0.unk4);
 				}
@@ -2512,7 +2512,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				}
 				break;
 			case 6:
-				impactDamage *= D_80147090_156040[alienTypes[D_8015F9D0.alien->typeIndex].unk5A].damageScale;
+				impactDamage *= armourTable[alienTypes[D_8015F9D0.alien->typeIndex].unk5A].damageScale;
 				impactDamage >>= 8;
 				D_8015F9D0.alien->flags |= ALIEN_FLAG_W;
 				/* fall through */
@@ -2555,25 +2555,25 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		if (entry == &D_80145BE0_154B90[16]) {
+		if (entry == &weaponTable[16]) {
 			func_800C3BD8_D2B88(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x64, 0x28, 0xFF, 0xEE, 0);
 			spAC = 0x17;
 		}
 
-		if (entry == &D_80145BE0_154B90[15]) {
+		if (entry == &weaponTable[15]) {
 			spAC = 0x1F;
 			func_800DF9C8_EE978(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x64, 0, 0);
 		}
 
-		if (entry == &D_80145BE0_154B90[90]) {
+		if (entry == &weaponTable[90]) {
 			spAC = 0x1D;
 		}
 
-		if (entry == &D_80145BE0_154B90[43]) {
+		if (entry == &weaponTable[43]) {
 			spAC = 0xE;
 		}
 
-		if ((entry == &D_80145BE0_154B90[56]) || (entry == &D_80145BE0_154B90[112])) {
+		if ((entry == &weaponTable[56]) || (entry == &weaponTable[112])) {
 			spAC = 0x1E;
 		}
 
@@ -2604,7 +2604,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		normZ = finalZ * scale;
 
 		if (D_801591A8 != 0) {
-			spawned = func_801226F8_1316A8(((VehicleInstance *)arg0), (WeaponType *)&D_80145BE0_154B90[20], hitX, hitY, hitZ, len, normX, normZ);
+			spawned = func_801226F8_1316A8(((VehicleInstance *)arg0), (WeaponType *)&weaponTable[20], hitX, hitY, hitZ, len, normX, normZ);
 		} else {
 			spawned = func_801226F8_1316A8(((VehicleInstance *)arg0), entry, hitX, hitY, hitZ, len, normX, normZ);
 		}
@@ -2780,7 +2780,7 @@ void func_8012B26C_13A21C(void)
     {
       if (nextIndex) {} /* Retain the next loop index as a register value. */
       projectile = &D_8015EB90[i];
-      entry = &D_80145BE0_154B90[projectile->unk20];
+      entry = &weaponTable[projectile->unk20];
       data.ctrl = (UnkProjectileCtrl_8012B26C *) (&projectile->unkC);
       if (projectile->unk28 == 0)
       {
@@ -3022,8 +3022,8 @@ void func_8012B26C_13A21C(void)
             if (data.alien->unk5A != (-1))
             {
               height = data.alien->unk5A;
-              hitEntry = &D_80147090_156040[height];
-              func_80128428_1373D8(entity.alien, D_80147090_156040[height].x, D_80147090_156040[height].y, D_80147090_156040[height].z, &weakX, &weakY, &weakZ);
+              hitEntry = &armourTable[height];
+              func_80128428_1373D8(entity.alien, armourTable[height].x, armourTable[height].y, armourTable[height].z, &weakX, &weakY, &weakZ);
               currentX = projectile->unk0;
               threshold2 = hitEntry->radius * hitEntry->radius;
               currentY = projectile->unk4;
@@ -3058,7 +3058,7 @@ void func_8012B26C_13A21C(void)
                 }
                 if (lineDist < threshold2)
                 {
-                  impactDamage *= D_80147090_156040[alienTypes[entity.alien->typeIndex].unk5A].damageScale;
+                  impactDamage *= armourTable[alienTypes[entity.alien->typeIndex].unk5A].damageScale;
                   impactDamage >>= 8;
                   entity.alien->flags |= ALIEN_FLAG_W;
                 }

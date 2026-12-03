@@ -198,7 +198,7 @@ s32 func_800B0C4C_BFBFC(s32 arg0, s32 arg1) {
 
 // US func_800B0C80_BFC30
 void SetCurrentShieldWallBounds(void) {
-	D_8014FD30 = D_80147C30_156BE0[(currentLevel - 1)][currentShieldWallIndex];
+	currentShieldWall = D_80147C30_156BE0[(currentLevel - 1)][currentShieldWallIndex];
 }
 
 // Is target position outside the current stage shield wall bounds, or overlapping one of the 2 sub-regions?
@@ -215,17 +215,17 @@ s32 IsPositionOutsideCurrentStageShieldWall(s32 xPosition, s32 zPosition, s32 bu
 	{
 		return 0;
 	}
-	if (minX = xPosition - bufferRadius, (((minX < D_8014FD30.main.minX) || ((maxX = xPosition + bufferRadius, D_8014FD30.main.maxX < maxX))) || ((minZ = zPosition - bufferRadius, minZ < D_8014FD30.main.minZ))) || ((maxZ = zPosition + bufferRadius, D_8014FD30.main.maxZ < maxZ)))
+	if (minX = xPosition - bufferRadius, (((minX < currentShieldWall.main.minX) || ((maxX = xPosition + bufferRadius, currentShieldWall.main.maxX < maxX))) || ((minZ = zPosition - bufferRadius, minZ < currentShieldWall.main.minZ))) || ((maxZ = zPosition + bufferRadius, currentShieldWall.main.maxZ < maxZ)))
 	{
 		return 1;
 	}
 	for (index = 0; index != 2; index++)
 	{
-		if (D_8014FD30.sub[index].minX == D_8014FD30.sub[index].maxX)
+		if (currentShieldWall.sub[index].minX == currentShieldWall.sub[index].maxX)
 		{
 			break;
 		}
-		if ((((D_8014FD30.sub[index].minX < maxX) && (minX < D_8014FD30.sub[index].maxX)) && (D_8014FD30.sub[index].minZ < maxZ)) && (minZ < D_8014FD30.sub[index].maxZ))
+		if ((((currentShieldWall.sub[index].minX < maxX) && (minX < currentShieldWall.sub[index].maxX)) && (currentShieldWall.sub[index].minZ < maxZ)) && (minZ < currentShieldWall.sub[index].maxZ))
 		{
 			return index + 2;
 		}
@@ -241,30 +241,30 @@ s16 GetShieldWallPushbackAngle(s32 xPosition, s32 zPosition, s32 bufferRadius, s
 	s32 overlapX;
 
 	if (levelBoundsCheckResult == 1) {
-		if (xPosition - bufferRadius < D_8014FD30.main.minX) {
+		if (xPosition - bufferRadius < currentShieldWall.main.minX) {
 			return 0x4000;
 		}
-		if (D_8014FD30.main.maxX < xPosition + bufferRadius) {
+		if (currentShieldWall.main.maxX < xPosition + bufferRadius) {
 			return -0x4000;
 		}
-		if (zPosition - bufferRadius < D_8014FD30.main.minZ) {
+		if (zPosition - bufferRadius < currentShieldWall.main.minZ) {
 			return -0x8000;
 		}
-		if (D_8014FD30.main.maxZ < zPosition + bufferRadius) {
+		if (currentShieldWall.main.maxZ < zPosition + bufferRadius) {
 			return 0;
 		}
 	}
 
 	{
 		s32 subIdx = levelBoundsCheckResult - 2;
-		extW = D_8014FD30.sub[subIdx].maxX - D_8014FD30.sub[subIdx].minX;
-		extH = D_8014FD30.sub[subIdx].maxZ - D_8014FD30.sub[subIdx].minZ;
+		extW = currentShieldWall.sub[subIdx].maxX - currentShieldWall.sub[subIdx].minX;
+		extH = currentShieldWall.sub[subIdx].maxZ - currentShieldWall.sub[subIdx].minZ;
 		extW >>= 1;
 		extH >>= 1;
 		extW += bufferRadius;
 		extH += bufferRadius;
-		dx = (xPosition + bufferRadius) - D_8014FD30.sub[subIdx].minX - extW;
-		dz = (zPosition + bufferRadius) - D_8014FD30.sub[subIdx].minZ - extH;
+		dx = (xPosition + bufferRadius) - currentShieldWall.sub[subIdx].minX - extW;
+		dz = (zPosition + bufferRadius) - currentShieldWall.sub[subIdx].minZ - extH;
 	}
 
 	if (dx < 0) {
@@ -348,16 +348,16 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 	var_t2 = *arg4 - arg1;
 	var_t1 = *arg5 - arg2;
 	*arg6 = 0;
-	var_t3 = 0; if ((u32)&D_8014FD30 * 0) {}
+	var_t3 = 0; if ((u32)&currentShieldWall * 0) {}
 	do {
-		if (D_8014FD30.main.maxX < *arg3) {
+		if (currentShieldWall.main.maxX < *arg3) {
 			if (var_t0 == 0) {
 				break;
 			}
 			temp_f14 = var_t0;
 			var_t3 = 1;
-			outerScale = (D_8014FD30.main.maxX - arg0) / temp_f14; if ((s32)outerScale * 0) {}
-			*arg3 = D_8014FD30.main.maxX;
+			outerScale = (currentShieldWall.main.maxX - arg0) / temp_f14; if ((s32)outerScale * 0) {}
+			*arg3 = currentShieldWall.main.maxX;
 			temp_f0 = var_t2 * outerScale;
 			temp_f12 = var_t1 * outerScale;
 			*arg4 = arg1 + temp_f0;
@@ -366,14 +366,14 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 			var_t2 = temp_f0;
 			*arg6 = 1;
 			var_t1 = temp_f12;
-		} else if (*arg3 < D_8014FD30.main.minX) {
+		} else if (*arg3 < currentShieldWall.main.minX) {
 			if (var_t0 == 0) {
 				break;
 			}
 			temp_f14 = var_t0;
 			var_t3 = 1;
-			outerScale = (D_8014FD30.main.minX - arg0) / temp_f14; if ((s32)outerScale * 0) {}
-			*arg3 = D_8014FD30.main.minX;
+			outerScale = (currentShieldWall.main.minX - arg0) / temp_f14; if ((s32)outerScale * 0) {}
+			*arg3 = currentShieldWall.main.minX;
 			temp_f0 = var_t2 * outerScale;
 			temp_f12 = var_t1 * outerScale;
 			*arg4 = arg1 + temp_f0;
@@ -384,34 +384,34 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 			var_t1 = temp_f12;
 		}
 
-		if (D_8014FD30.main.maxZ < *arg5) {
+		if (currentShieldWall.main.maxZ < *arg5) {
 			if (var_t1 == 0) {
 				break;
 			}
 			temp_f14 = var_t1;
 			var_t3 = 1;
-			outerScale = (D_8014FD30.main.maxZ - arg2) / temp_f14;
+			outerScale = (currentShieldWall.main.maxZ - arg2) / temp_f14;
 			temp_f12 = var_t0 * outerScale;
 			temp_f0 = var_t2 * outerScale;
 			*arg3 = arg0 + temp_f12;
 			*arg4 = arg1 + temp_f0;
-			*arg5 = D_8014FD30.main.maxZ;
+			*arg5 = currentShieldWall.main.maxZ;
 			var_t0 = temp_f12;
 			var_t2 = temp_f0; if ((s32)outerScale * 0) {}
 			var_t1 = var_t1 * outerScale;
 			*arg6 = 0; if (var_t0 * 0) {}
-		} else if (*arg5 < D_8014FD30.main.minZ) {
+		} else if (*arg5 < currentShieldWall.main.minZ) {
 			if (var_t1 == 0) {
 				break;
 			}
 			temp_f14 = var_t1;
 			var_t3 = 1;
-			outerScale = (D_8014FD30.main.minZ - arg2) / temp_f14;
+			outerScale = (currentShieldWall.main.minZ - arg2) / temp_f14;
 			temp_f12 = var_t0 * outerScale;
 			temp_f0 = var_t2 * outerScale;
 			*arg3 = arg0 + temp_f12;
 			*arg4 = arg1 + temp_f0;
-			*arg5 = D_8014FD30.main.minZ;
+			*arg5 = currentShieldWall.main.minZ;
 			var_t0 = temp_f12;
 			var_t2 = temp_f0; if ((s32)outerScale * 0) {}
 			var_t1 = var_t1 * outerScale;
@@ -420,12 +420,12 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 		}
 
 		for (wallIndex = 0; wallIndex < 2; wallIndex++) {
-			temp_a0 = D_8014FD30.sub[wallIndex].minX;
-			temp_a1 = D_8014FD30.sub[wallIndex].maxX;
+			temp_a0 = currentShieldWall.sub[wallIndex].minX;
+			temp_a1 = currentShieldWall.sub[wallIndex].maxX;
 			if (temp_a0 == temp_a1) {
 				break;
 			}
-			if ((temp_a0 < arg0) && (arg0 < temp_a1) && (D_8014FD30.sub[wallIndex].minZ < arg2) && (arg2 < D_8014FD30.sub[wallIndex].maxZ)) {
+			if ((temp_a0 < arg0) && (arg0 < temp_a1) && (currentShieldWall.sub[wallIndex].minZ < arg2) && (arg2 < currentShieldWall.sub[wallIndex].maxZ)) {
 				*arg3 = arg0;
 				*arg4 = arg1;
 				*arg5 = arg2;
@@ -444,7 +444,7 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 				if ((temp_f2 > 0.0f) && (temp_f2 < 1.0)) {
 					temp_v0_4 = arg2 + var_t1 * temp_f2;
 					var_a3 = temp_v0_4;
-					if ((D_8014FD30.sub[wallIndex].minZ < temp_v0_4) && (temp_v0_4 < D_8014FD30.sub[wallIndex].maxZ)) {
+					if ((currentShieldWall.sub[wallIndex].minZ < temp_v0_4) && (temp_v0_4 < currentShieldWall.sub[wallIndex].maxZ)) {
 						*arg3 = var_a2;
 						var_t3 = 1;
 						temp_f0 = var_t2 * temp_f2;
@@ -461,15 +461,15 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 			if (var_t1 != 0) {
 					temp_f14 = var_t1;
 				if (arg2 < *arg5) {
-					var_a3 = D_8014FD30.sub[wallIndex].minZ;
+					var_a3 = currentShieldWall.sub[wallIndex].minZ;
 				} else if (*arg5 < arg2) {
-					var_a3 = D_8014FD30.sub[wallIndex].maxZ;
+					var_a3 = currentShieldWall.sub[wallIndex].maxZ;
 				}
 				temp_f2 = (var_a3 - arg2) / temp_f14;
 				if ((temp_f2 > 0.0f) && (temp_f2 < 1.0)) {
 					temp_v0_4 = arg0 + var_t0 * temp_f2;
 					var_a2 = temp_v0_4;
-					if ((D_8014FD30.sub[wallIndex].minX < temp_v0_4) && (temp_v0_4 < D_8014FD30.sub[wallIndex].maxX)) {
+					if ((currentShieldWall.sub[wallIndex].minX < temp_v0_4) && (temp_v0_4 < currentShieldWall.sub[wallIndex].maxX)) {
 						*arg3 = temp_v0_4;
 						var_t3 = 1;
 						temp_f0 = var_t2 * temp_f2;
@@ -1032,9 +1032,9 @@ void func_800B33BC_C236C(s32 arg0) {
 
 	sp1C = cosf(0.5759139f); sp20 = sinf(0.5759139f);
 	coss_val = coss(arg0);
-	D_8014FD2A = func_80003740_4340((f32)((f64)(sp20 / sp1C) / ((f64)(f32)coss_val / 32768.0))) * 2;
+	cullConeAngle = func_80003740_4340((f32)((f64)(sp20 / sp1C) / ((f64)(f32)coss_val / 32768.0))) * 2;
 	if ((s16)arg0 >= 0x2E39) {
-		D_8014FD2A = 0x8000;
+		cullConeAngle = 0x8000;
 	}
 }
 
@@ -1545,8 +1545,8 @@ void func_800B5090_C4040(Vtx **arg0, s32 scratch)
   EffectRgb *shade;
   u8 initialRow;
   D_8014F89A = 0;
-  scrollX = D_80149434;
-  scrollY = D_80149436;
+  scrollX = loadWindowCenterX;
+  scrollY = loadWindowCenterZ;
   scratch = -(scrollX + 1);
   col = (u8)(D_8014F899 = D_80151DD8.ringX + scrollY * 0);
   hueX = col;
@@ -1890,7 +1890,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 
 		gSPVertex(displayListCursor++, &vertexCursor[-0x19], 25, 4);
 
-		modeByte = D_8014F857;
+		modeByte = tileCullEnabled;
 
 		for (y = 0; y < 4; y++) {
 			for (x = 0; x < 4; x++) {
@@ -2418,7 +2418,7 @@ void func_800B879C_C774C(void) {
 		D_8014F830 += 1;
 
 		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
-		func_80076FCC_85F7C(D_80149434, D_80149436);
+		func_80076FCC_85F7C(loadWindowCenterX, loadWindowCenterZ);
 
 		if (D_8014F830 >= D_8014F832) {
 			func_800B32AC_C225C((u16 *)D_801FEA30);
@@ -2587,8 +2587,8 @@ s32 func_800B9228_C81D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s32 abs0;
 	s32 dx;
 
-	tempT0 = D_8014FD2A >> 1;
-	if ((D_80157590 != 0) || (D_8014FD2A == -0x8000U)) {
+	tempT0 = cullConeAngle >> 1;
+	if ((cullDisabled != 0) || (cullConeAngle == -0x8000U)) {
 		return 1;
 	}
 
@@ -2636,7 +2636,7 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	s32 absX;
 	s32 absZ;
 
-	if (D_80157590 != 0 || D_8014FD2A == -0x8000U) {
+	if (cullDisabled != 0 || cullConeAngle == -0x8000U) {
 		return 1;
 	}
 
@@ -2644,13 +2644,13 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	diffZ = arg1 - (s16)arg4;
 	dist = sqrtf((f32)(((s16)diffX * (s16)diffX) + ((s16)diffZ * (s16)diffZ)));
 	angle = func_80003824_4424((f32)(s16)diffX, (f32)(s16)diffZ) - arg5;
-	angle += D_8014FD2A / 2;
+	angle += cullConeAngle / 2;
 
 	if ((s16)((((f32)sins(angle) / 32768.0) * dist)) < -(u16)arg2) {
 		return 0;
 	}
 
-	angle -= D_8014FD2A;
+	angle -= cullConeAngle;
 	if ((s16)((((f32)sins(angle) / 32768.0) * dist)) > (u16)arg2) {
 		return 0;
 	}
@@ -2685,7 +2685,7 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 	s16 hit;
 	s16 i;
 
-	if (D_80157590 != 0 || D_8014FD2A == -0x8000U) {
+	if (cullDisabled != 0 || cullConeAngle == -0x8000U) {
 		return 1;
 	}
 
@@ -3405,8 +3405,8 @@ void DrawShieldWalls(void) {
 			endX = D_801475F0_1565A0[level - 1][p1Index].x << 8;
 			endZ = D_801475F0_1565A0[level - 1][p1Index].z << 8;
 
-			if (func_800BB3D0_CA380((s16)(D_80149434 - 0x800), (s16)(D_80149436 - 0x900), (s16)(D_80149434 + 0x700),
-									 (s16)(D_80149436 + 0x700), &startX, &startZ, &endX, &endZ) != 0) {
+			if (func_800BB3D0_CA380((s16)(loadWindowCenterX - 0x800), (s16)(loadWindowCenterZ - 0x900), (s16)(loadWindowCenterX + 0x700),
+									 (s16)(loadWindowCenterZ + 0x700), &startX, &startZ, &endX, &endZ) != 0) {
 
 				minY = 0x7D00;
 				segmentDx = (f32)((endX - startX) / 4);
@@ -3926,10 +3926,10 @@ void DisplayGates(void)
 		sp88[1] = D_8003E0FC_3ECFC[currentLevel - 1][i].xPosition << 8;
 		sp88[0] = D_8003E0FC_3ECFC[currentLevel - 1][i].zPosition << 8;
 		if (func_800BB3D0_CA380(
-			D_80149434 - 0x800,
-			D_80149436 - 0x900,
-			D_80149434 + 0x700,
-			D_80149436 + 0x700,
+			loadWindowCenterX - 0x800,
+			loadWindowCenterZ - 0x900,
+			loadWindowCenterX + 0x700,
+			loadWindowCenterZ + 0x700,
 			&sp88[1],
 			&sp88[0],
 			&sp88[1],

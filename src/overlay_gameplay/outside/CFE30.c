@@ -18,7 +18,7 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
-Vec3f D_80153BB8;
+Vec3f effectSpawnPosition;
 
 #pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
 
@@ -551,7 +551,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 	s16 i;
 
 	if ((arg2 >= 0) && (arg2 < 0x190)) {
-		unit = &D_80154318[arg2];
+		unit = &effectUnits[arg2];
 		unit->unk0 = 1;
 		if (arg3 != 0) {
 			unit->unk0 |= 2;
@@ -571,7 +571,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 					unit->unk6 = -4;
 		} else {
 					unit->unk6 = entry->unk8;
-			D_80154318[entry->unk8].unk4 = arg2;
+			effectUnits[entry->unk8].unk4 = arg2;
 		}
 
 		entry->unk8 = arg2;
@@ -580,7 +580,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 		D_80154310 = 0x190;
 
 		for (i = arg2 + 1; i < 0x190; i++) {
-			if (!(D_80154318[i].unk0 & 1)) {
+			if (!(effectUnits[i].unk0 & 1)) {
 				D_80154310 = i;
 				break;
 			}
@@ -618,7 +618,7 @@ s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 		}
 	} else {
 		var_a2 = D_80154310;
-		if (D_80154318[var_a2].unk0 & 1) {
+		if (effectUnits[var_a2].unk0 & 1) {
 			osSyncPrintf("*** Tried to allocate a unit that is already being used!! ***\n");
 		}
 		CreateEffectUnit(arg0, arg1, var_a2, 0);
@@ -693,7 +693,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 		return;
 	}
 
-	unit = &D_80154318[arg0];
+	unit = &effectUnits[arg0];
 	if ((unit->unk0 & 1) == 0) {
 		if (arg2 != 0) {
 			osSyncPrintf("UNIT POOL CRITICAL ERROR - Call to free unused unit %d from permanent effect %d\n", arg0, arg1);
@@ -724,12 +724,12 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 		case 2:
 			if (((Unk80154318Link*) unit)->unk6 == -4) {
 				effect->unk6 = unit->unk4;
-				((Unk80154318Link*) &D_80154318[effect->unk6])->unk6 = -4;
-				((Unk80154318Link*) &D_80154318[effect->unk6])->unk4 = -5;
+				((Unk80154318Link*) &effectUnits[effect->unk6])->unk6 = -4;
+				((Unk80154318Link*) &effectUnits[effect->unk6])->unk4 = -5;
 			} else if (unit->unk4 == -5) {
 				effect->unk8 = ((Unk80154318Link*) unit)->unk6;
-				((Unk80154318Link*) &D_80154318[effect->unk6])->unk6 = -4;
-				((Unk80154318Link*) &D_80154318[effect->unk6])->unk4 = -5;
+				((Unk80154318Link*) &effectUnits[effect->unk6])->unk6 = -4;
+				((Unk80154318Link*) &effectUnits[effect->unk6])->unk4 = -5;
 			} else {
 				osSyncPrintf("ERROR : Unit list inconsistency occurred with 2 units left.\n");
 			}
@@ -738,13 +738,13 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 		default:
 			if (((Unk80154318Link*) unit)->unk6 == -4) {
 				effect->unk6 = unit->unk4;
-				((Unk80154318Link*) &D_80154318[unit->unk4])->unk6 = -4;
+				((Unk80154318Link*) &effectUnits[unit->unk4])->unk6 = -4;
 			} else if (unit->unk4 == -5) {
 				effect->unk8 = ((Unk80154318Link*) unit)->unk6;
-				((Unk80154318Link*) &D_80154318[((Unk80154318Link*) unit)->unk6])->unk4 = -5;
+				((Unk80154318Link*) &effectUnits[((Unk80154318Link*) unit)->unk6])->unk4 = -5;
 			} else {
-				((Unk80154318Link*) &D_80154318[unit->unk4])->unk6 = ((Unk80154318Link*) unit)->unk6;
-				((Unk80154318Link*) &D_80154318[((Unk80154318Link*) unit)->unk6])->unk4 = unit->unk4;
+				((Unk80154318Link*) &effectUnits[unit->unk4])->unk6 = ((Unk80154318Link*) unit)->unk6;
+				((Unk80154318Link*) &effectUnits[((Unk80154318Link*) unit)->unk6])->unk4 = unit->unk4;
 			}
 			break;
 	}
@@ -763,11 +763,11 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 void FreeTripleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 {
 	s16 sp1E;
-	if ((arg0 >= 0) && (arg0 < 0x190) && (arg1 < 0x1E) && (D_80154318[arg0].unk0 & 1))
+	if ((arg0 >= 0) && (arg0 < 0x190) && (arg1 < 0x1E) && (effectUnits[arg0].unk0 & 1))
 	{
-		sp1E = D_80154318[arg0].unk4;
+		sp1E = effectUnits[arg0].unk4;
 		FreeEffectUnit(arg0 & 0xFFFFFFFFu, arg1, arg2);
-		arg0 = D_80154318[sp1E].unk4;
+		arg0 = effectUnits[sp1E].unk4;
 		if (1)
 		{
 		}
@@ -785,9 +785,9 @@ void FreeDoubleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 	s16 sp1E;
 	u8 sp27;
 
-	if ((arg0 >= 0) && (arg0 < 0x190) && (arg1 < 0x1E) && (D_80154318[arg0].unk0 & 1))
+	if ((arg0 >= 0) && (arg0 < 0x190) && (arg1 < 0x1E) && (effectUnits[arg0].unk0 & 1))
 	{
-		sp1E = D_80154318[arg0].unk4;
+		sp1E = effectUnits[arg0].unk4;
 		sp27 = arg1;
 		FreeEffectUnit(arg0, arg1, arg2);
 		FreeEffectUnit(sp1E, sp27, arg2);
@@ -806,10 +806,10 @@ void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 					sp42 = func_800C18D0_D0880(arg3);
 					
 					if (sp42 != -3) {
-						puff = &D_80154318[sp42].smokePuff;
+						puff = &effectUnits[sp42].smokePuff;
 						if ((arg4 == 0) || (arg4 == 2)) {
-							D_80154318[sp42].unk2 = (func_800038E0_44E0() % 12) + 0x10;
-							puff = &D_80154318[sp42].smokePuff;
+							effectUnits[sp42].unk2 = (func_800038E0_44E0() % 12) + 0x10;
+							puff = &effectUnits[sp42].smokePuff;
 							puff->position[0] = (func_800038E0_44E0() % 13) + arg0 - 6;
 							puff->position[1] = (func_800038E0_44E0() % 19) + arg1 - 9;
 							puff->position[2] = (func_800038E0_44E0() % 13) + arg2 - 6;
@@ -821,8 +821,8 @@ void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 								func_80137368_146318(puff->position[0], puff->position[1], puff->position[2], 4, arg3);
 							}
 						} else if (arg4 == 1) {
-							D_80154318[sp42].unk2 = (func_800038E0_44E0() % 20) + 0x14;
-							puff = &D_80154318[sp42].smokePuff;
+							effectUnits[sp42].unk2 = (func_800038E0_44E0() % 20) + 0x14;
+							puff = &effectUnits[sp42].smokePuff;
 							puff->position[0] = (func_800038E0_44E0() % 20) + arg0 - 0xA;
 							puff->position[1] = (func_800038E0_44E0() % 20) + arg1 - 0xA;
 							puff->position[2] = (func_800038E0_44E0() % 20) + arg2 - 0xA;
@@ -832,7 +832,7 @@ void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 							puff->opacity = 0xFF;
 							func_80137368_146318(puff->position[0], puff->position[1], puff->position[2], 5, arg3);
 						}
-						D_80154318[sp42].smokePuff.kind = arg4;
+						effectUnits[sp42].smokePuff.kind = arg4;
 						D_80154088[arg3].unkA = sp42;
 					}
 					
@@ -888,26 +888,26 @@ void func_800C22EC_D129C(u8 arg0) {
 	if (unitId != -5) {
 		if (D_80154088[arg0].unk4 > 0) {
 		do {
-			motion = (EffectParticlePayload*)&D_80154318[unitId].unk8;
-			if (D_80154318[unitId].unk11 < 0x14) {
-				nextUnit = D_80154318[unitId].unk4;
+			motion = (EffectParticlePayload*)&effectUnits[unitId].unk8;
+			if (effectUnits[unitId].unk11 < 0x14) {
+				nextUnit = effectUnits[unitId].unk4;
 				KillSmokePuffUnit(unitId, arg0);
 				unitId = nextUnit;
 			} else {
 				if (motion->unkA == 1) {
 					motion->unk2 -= (func_800038E0_44E0() % 3) + 3;
 					motion->unk9 -= 15;
-					D_80154318[unitId].unk2 -= (func_800038E0_44E0() % 2) + 2;
+					effectUnits[unitId].unk2 -= (func_800038E0_44E0() % 2) + 2;
 				} else {
 					motion->unk2 += 1;
 					motion->unk6 = ((u8)motion->unk6) - 6;
 					motion->unk7 = ((u8)motion->unk7) - 6;
 					motion->unk8 = ((u8)motion->unk8) - 6;
 					motion->unk9 -= 25;
-					D_80154318[unitId].unk2 += (func_800038E0_44E0() % 5) + 5;
+					effectUnits[unitId].unk2 += (func_800038E0_44E0() % 5) + 5;
 				}
 
-				unitId = D_80154318[unitId].unk4;
+				unitId = effectUnits[unitId].unk4;
 			}
 
 			if (unitId == -5) {
@@ -950,7 +950,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 
 	gDPPipeSync(displayListCursor++);
 
-	texType = ((SmokePuffState *)(s32)D_80154318[D_80154088[arg0].unk6].payload)->kind;
+	texType = ((SmokePuffState *)(s32)effectUnits[D_80154088[arg0].unk6].payload)->kind;
 	if ((texType == 0) || (texType == 2)) {
 		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_MODULATEIA);
 		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -963,11 +963,11 @@ void func_800C25F8_D15A8(u8 arg0) {
 
 	if (effect->unk4 >= 2) {
 		unitId = effect->unk8;
-		entry = &D_80154318[unitId];
+		entry = &effectUnits[unitId];
 		nextId = entry->unk6;
-		delta.x = D_80154318[unitId].unk8 - D_80154318[nextId].unk8;
-		delta.y = D_80154318[unitId].unkA - D_80154318[nextId].unkA;
-		delta.z = D_80154318[unitId].unkC - D_80154318[nextId].unkC;
+		delta.x = effectUnits[unitId].unk8 - effectUnits[nextId].unk8;
+		delta.y = effectUnits[unitId].unkA - effectUnits[nextId].unkA;
+		delta.z = effectUnits[unitId].unkC - effectUnits[nextId].unkC;
 		dot = func_800C1090_D0040(&D_80153AD0, &delta);
 	} else {
 		dot = 1.0f;
@@ -982,10 +982,10 @@ void func_800C25F8_D15A8(u8 arg0) {
 	i = 0;
 	if (D_80154088[arg0].unk4 > 0) {
 		do {
-			entry = &D_80154318[unitId];
-			D_80153BB8.x = entry->unk8;
-			D_80153BB8.y = entry->unkA;
-			D_80153BB8.z = entry->unkC;
+			entry = &effectUnits[unitId];
+			effectSpawnPosition.x = entry->unk8;
+			effectSpawnPosition.y = entry->unkA;
+			effectSpawnPosition.z = entry->unkC;
 			D_80153BC4 = &entry->unkE;
 			D_80153BC8 = entry->unk2;
 			D_80153BCC = entry->unk11;
@@ -994,15 +994,15 @@ void func_800C25F8_D15A8(u8 arg0) {
 
 			if ((D_80154088[arg0].unk1 & 2) && (i < (D_80154088[arg0].unk4 - 1))) {
 				if (dot < 0.0f) {
-					nextId = D_80154318[unitId].unk4;
+					nextId = effectUnits[unitId].unk4;
 				} else {
-					nextId = D_80154318[unitId].unk6;
+					nextId = effectUnits[unitId].unk6;
 				}
 
-				entry = &D_80154318[nextId];
-				D_80153BB8.x = (entry->unk8 + D_80153BB8.x) * 0.5;
-				D_80153BB8.y = (entry->unkA + D_80153BB8.y) * 0.5;
-				D_80153BB8.z = (entry->unkC + D_80153BB8.z) * 0.5;
+				entry = &effectUnits[nextId];
+				effectSpawnPosition.x = (entry->unk8 + effectSpawnPosition.x) * 0.5;
+				effectSpawnPosition.y = (entry->unkA + effectSpawnPosition.y) * 0.5;
+				effectSpawnPosition.z = (entry->unkC + effectSpawnPosition.z) * 0.5;
 				D_80153BC4 = &entry->unkE;
 				D_80153BC8 = entry->unk2;
 				D_80153BCC = entry->unk11;
@@ -1012,9 +1012,9 @@ void func_800C25F8_D15A8(u8 arg0) {
 
 			i++;
 			if (dot < 0.0f) {
-				unitId = D_80154318[unitId].unk4;
+				unitId = effectUnits[unitId].unk4;
 			} else {
-				unitId = D_80154318[unitId].unk6;
+				unitId = effectUnits[unitId].unk6;
 			}
 		} while (i < D_80154088[arg0].unk4);
 	}
@@ -1033,7 +1033,7 @@ void func_800C2B90_D1B40(u8 arg0, u8 arg1) {
 		return;
 	}
 
-	p = (s8 *)&D_80154318[slot].unk8;
+	p = (s8 *)&effectUnits[slot].unk8;
 	arg1Ptr = &arg1;
 	p[1] = func_800038E0_44E0() % 4;
 	p[2] = (func_800038E0_44E0() % 10) + 1;
@@ -1085,14 +1085,14 @@ s32 CreatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) 
 			D_80154088[effectId].unk1 |= 1;
 			color = &D_8013DFE4_14CF94[arg4 * 3];
 
-			D_80154318[unitId].unk2 = arg3;
-			D_80154318[unitId].unk8 = posX;
-			D_80154318[unitId].unkA = posY;
-			D_80154318[unitId].unkC = posZ;
-			D_80154318[unitId].unkE = color[0];
-			D_80154318[unitId].unkF = color[1];
-			D_80154318[unitId].unk10 = color[2];
-			D_80154318[unitId].unk11 = arg5;
+			effectUnits[unitId].unk2 = arg3;
+			effectUnits[unitId].unk8 = posX;
+			effectUnits[unitId].unkA = posY;
+			effectUnits[unitId].unkC = posZ;
+			effectUnits[unitId].unkE = color[0];
+			effectUnits[unitId].unkF = color[1];
+			effectUnits[unitId].unk10 = color[2];
+			effectUnits[unitId].unk11 = arg5;
 
 			for (i = 0; i < 8; i++) {
 				func_800C2B90_D1B40(effectId, func_800038E0_44E0() % 0xE6);
@@ -1116,8 +1116,8 @@ void func_800C2EE4_D1E94(u8 arg0) {
 		return;
 	}
 
-	root = (u8 *)&D_80154318[currentUnitId].unk8;
-	currentUnitId = D_80154318[currentUnitId].unk4;
+	root = (u8 *)&effectUnits[currentUnitId].unk8;
+	currentUnitId = effectUnits[currentUnitId].unk4;
 	if (currentUnitId == -5 || currentUnitId == -6) {
 		FreeAllEffectUnits(arg0, 0);
 		FreeEffect(arg0);
@@ -1125,11 +1125,11 @@ void func_800C2EE4_D1E94(u8 arg0) {
 	}
 
 	while (currentUnitId != -5 && currentUnitId != -6) {
-		p = (u8 *)&D_80154318[currentUnitId].unk8;
+		p = (u8 *)&effectUnits[currentUnitId].unk8;
 
 		if (((s8 *)p)[4] < 0 && p[0] < 0x19) {
 			if (root[9] == 2) {
-				nextUnitId = D_80154318[currentUnitId].unk4;
+				nextUnitId = effectUnits[currentUnitId].unk4;
 				if (D_80154088[arg0].unk4 < 3) {
 					FreeAllEffectUnits(arg0, 0);
 					FreeEffect(arg0);
@@ -1138,7 +1138,7 @@ void func_800C2EE4_D1E94(u8 arg0) {
 				FreeEffectUnit(currentUnitId, arg0, 0);
 				currentUnitId = nextUnitId;
 			} else {
-				nextUnitId = D_80154318[currentUnitId].unk4;
+				nextUnitId = effectUnits[currentUnitId].unk4;
 				FreeEffectUnit(currentUnitId, arg0, 0);
 				func_800C2B90_D1B40(arg0, 0);
 				currentUnitId = nextUnitId;
@@ -1178,7 +1178,7 @@ void func_800C2EE4_D1E94(u8 arg0) {
 				((s8 *)p)[6] = -((s8 *)p)[6];
 			}
 
-			currentUnitId = D_80154318[currentUnitId].unk4;
+			currentUnitId = effectUnits[currentUnitId].unk4;
 		}
 	}
 }
@@ -1188,11 +1188,11 @@ void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	EffectParticlePayload *sub;
 
 	if (arg3 >= 0x1E || D_80154088[arg3].unk0 != 1 || D_80154088[arg3].unk0 == 0xFA
-		|| !(D_80154318[D_80154088[arg3].unkA].unk0 & 1)) {
+		|| !(effectUnits[D_80154088[arg3].unkA].unk0 & 1)) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to update photon effect which does not exist!\n", arg1, arg2);
 		return;
 	}
-	sub = (EffectParticlePayload *)&D_80154318[D_80154088[arg3].unkA].unk8;
+	sub = (EffectParticlePayload *)&effectUnits[D_80154088[arg3].unkA].unk8;
 	sub->unk0 = arg0;
 	sub->unk2 = arg1;
 	sub->unk4 = arg2;
@@ -1235,7 +1235,7 @@ void func_800C3300_D22B0(u8 arg0) {
 
 	effect = &D_80154088[arg0];
 	headIndex = effect->unkA;
-	entry = &D_80154318[headIndex];
+	entry = &effectUnits[headIndex];
 	baseSub = &entry->photonEmitter;
 	count = effect->unk4 - 1;
 
@@ -1266,8 +1266,8 @@ void func_800C3300_D22B0(u8 arg0) {
 		if (count > 0) {
 
 			do {
-				headIndex = D_80154318[headIndex].unk4;
-				sub = &D_80154318[headIndex].photonRing;
+				headIndex = effectUnits[headIndex].unk4;
+				sub = &effectUnits[headIndex].photonRing;
 
 				distZ = distBias * ((f32)(u32)sub->extent * (1.0 / 256.0));
 
@@ -1350,7 +1350,7 @@ void func_800C3300_D22B0(u8 arg0) {
 
 		if (baseSub->mode != 2) {
 			func_800DC18C_EB13C(&basePos, baseSub->color, &D_80153B80,
-				(u16)D_80154318[effect->unkA].unk2, 0xFF);
+				(u16)effectUnits[effect->unkA].unk2, 0xFF);
 			D_80156EDA += 4;
 		}
 
@@ -1374,14 +1374,14 @@ s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg
 
 	slot = AllocateDoubleEffectUnit(0xC, 1);
 	if (slot != -3) {
-		entry = &D_80154318[slot];
+		entry = &effectUnits[slot];
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
 		entry->unkC = arg2;
 
 		channel = arg5;
 		linkedIndex = entry->unk4;
-		linkedEntry = &D_80154318[linkedIndex];
+		linkedEntry = &effectUnits[linkedIndex];
 		linkedEntry->firePayload.control.phase = 0;
 
 		entry->unkE = arg5;
@@ -1405,7 +1405,7 @@ s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg
 			entry->unk2 = (s32)size / 8;
 		}
 
-		entrySub = (EffectFirePayload *)(s32)D_80154318[linkedIndex].payload;
+		entrySub = (EffectFirePayload *)(s32)effectUnits[linkedIndex].payload;
 		entrySub->control.sizeDelta = size;
 		entrySub->control.life = arg4;
 		entrySub->control.growthFrames = 8;
@@ -1441,7 +1441,7 @@ s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg
 void func_800C3D88_D2D38(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 	if (arg3 != -3) {
-		entry = &D_80154318[arg3];
+		entry = &effectUnits[arg3];
 		if ((entry->unk0 & 1) && (entry->unk1 == 0xC)) {
 			entry->unk8 = arg0;
 			entry->unkA = arg1;
@@ -1474,10 +1474,10 @@ void func_800C3E2C_D2DDC(void) {
 
 	if ((idx != -5) && (idx != -6)) {
 		do {
-			entry = &D_80154318[idx];
+			entry = &effectUnits[idx];
 			entrySub = &entry->firePayload;
 			linkedIndex = entry->unk4;
-			linkedEntry = &D_80154318[linkedIndex];
+			linkedEntry = &effectUnits[linkedIndex];
 			linkedSub = &linkedEntry->firePayload;
 			linkedSub->control.phase++;
 			if (linkedSub->control.phase == 0x10) {
@@ -1488,12 +1488,12 @@ void func_800C3E2C_D2DDC(void) {
 				randA = func_800038E0_44E0() & 0xFFFF;
 				randB = func_800038E0_44E0() & 0xFFFF;
 				temp = func_800038E0_44E0();
-				sizeQuarter = D_80154318[idx].unk2 / 4;
+				sizeQuarter = effectUnits[idx].unk2 / 4;
 
 				color = func_800DDB60_ECB10(
-					(s16)(((randA % D_80154318[idx].unk2) / 2) + entrySub->visual.position[0] - sizeQuarter),
-					(s16)(entrySub->visual.position[1] + (randB % (D_80154318[idx].unk2 / 2))),
-					(s16)(((temp % D_80154318[idx].unk2) / 2) + entrySub->visual.position[2] - sizeQuarter),
+					(s16)(((randA % effectUnits[idx].unk2) / 2) + entrySub->visual.position[0] - sizeQuarter),
+					(s16)(entrySub->visual.position[1] + (randB % (effectUnits[idx].unk2 / 2))),
+					(s16)(((temp % effectUnits[idx].unk2) / 2) + entrySub->visual.position[2] - sizeQuarter),
 					0xC,
 					sizeQuarter);
 
@@ -1511,7 +1511,7 @@ void func_800C3E2C_D2DDC(void) {
 
 			if (linkedSub->control.life != 0xFFFF) {
 				if (linkedSub->control.growthFrames > 0) {
-					D_80154318[idx].unk2 += linkedSub->control.sizeDelta / 8;
+					effectUnits[idx].unk2 += linkedSub->control.sizeDelta / 8;
 					entrySub->visual.position[1] += linkedSub->control.sizeDelta / 16;
 					linkedSub->control.growthFrames--;
 					(linkedSub->control.life)--;
@@ -1524,7 +1524,7 @@ void func_800C3E2C_D2DDC(void) {
 					FreeDoubleEffectUnit(idx, 0xC, 1);
 					idx = next;
 				} else {
-					D_80154318[idx].unk2 -= linkedSub->control.sizeDelta / 8;
+					effectUnits[idx].unk2 -= linkedSub->control.sizeDelta / 8;
 					entrySub->visual.position[1] -= linkedSub->control.sizeDelta / 16;
 					(linkedSub->control.life)--;
 					idx = linkedEntry->unk4;
@@ -1551,13 +1551,13 @@ void func_800C4274_D3224(void) {
 
 	if ((unitId != -5) && (unitId != -6)) {
 		do {
-			entry = &D_80154318[unitId];
+			entry = &effectUnits[unitId];
 			nextUnit = entry->unk4;
 			sub = (EffectParticlePayload *)&entry->unk8;
 
 			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)entry->unk2, (s16)(f32)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 				gDPPipeSync(displayListCursor++);
-				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1007A70[((u8 *)&D_80154318[nextUnit].unkC)[0]]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1007A70[((u8 *)&effectUnits[nextUnit].unkC)[0]]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
 				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.up, &spAC);
@@ -1616,7 +1616,7 @@ void func_800C4274_D3224(void) {
 				D_80156EDA += 4;
 			}
 
-			unitId = D_80154318[nextUnit].unk4;
+			unitId = effectUnits[nextUnit].unk4;
 		} while ((unitId != -5) && (unitId != -6));
 	}
 }
@@ -1647,17 +1647,17 @@ void func_800C4938_D38E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	if (idx == -3) {
 		return;
 	}
-	D_80154318[idx].unk2 = 0xF;
-	D_80154318[idx].unk8 = arg0;
-	D_80154318[idx].unkA = arg1;
-	D_80154318[idx].unkC = arg2;
-	D_80154318[idx].payload[10] = arg4;
-	D_80154318[idx].payload[11] = arg3;
+	effectUnits[idx].unk2 = 0xF;
+	effectUnits[idx].unk8 = arg0;
+	effectUnits[idx].unkA = arg1;
+	effectUnits[idx].unkC = arg2;
+	effectUnits[idx].payload[10] = arg4;
+	effectUnits[idx].payload[11] = arg3;
 	mod = func_800038E0_44E0() % 3;
-	((u8 *)(s32)D_80154318[idx].payload)[6] = D_8013DFA8_14CF58[(u32)(mod & 0xFF)][0];
-	((u8 *)(s32)D_80154318[idx].payload)[7] = D_8013DFA8_14CF58[(u32)(mod & 0xFF)][1];
-	((u8 *)(s32)D_80154318[idx].payload)[8] = D_8013DFA8_14CF58[(u32)(mod & 0xFF)][2];
-	((u8 *)(s32)D_80154318[idx].payload)[9] = mod;
+	((u8 *)(s32)effectUnits[idx].payload)[6] = D_8013DFA8_14CF58[(u32)(mod & 0xFF)][0];
+	((u8 *)(s32)effectUnits[idx].payload)[7] = D_8013DFA8_14CF58[(u32)(mod & 0xFF)][1];
+	((u8 *)(s32)effectUnits[idx].payload)[8] = D_8013DFA8_14CF58[(u32)(mod & 0xFF)][2];
+	((u8 *)(s32)effectUnits[idx].payload)[9] = mod;
 	func_801372B4_146264(arg0, arg1, arg2, 2);
 }
 
@@ -1684,21 +1684,21 @@ void func_800C4AA0_D3A50(void) {
 
 	if ((idx != -5) && (idx != -6)) {
 		do {
-			sub = (u8 *)&D_80154318[idx].unk8;
-			if (((u8 *)&D_80154318[idx].unk12)[0] < 4) {
-				nextIdx = D_80154318[idx].unk4;
+			sub = (u8 *)&effectUnits[idx].unk8;
+			if (((u8 *)&effectUnits[idx].unk12)[0] < 4) {
+				nextIdx = effectUnits[idx].unk4;
 				FreeEffectUnit(idx, 0, 1);
 				idx = nextIdx;
 			} else {
 				sub[0xA] -= 3;
-				D_80154318[idx].unk2 += 8;
+				effectUnits[idx].unk2 += 8;
 				sub[6] += func_800C4A64_D3A14(sub[6], D_8013DFA8_14CF58[sub[9]][0]);
 				sub[7] += func_800C4A64_D3A14(sub[7], D_8013DFA8_14CF58[sub[9]][1]);
 				sub[8] = func_800C4A64_D3A14(sub[8], D_8013DFA8_14CF58[sub[9]][2]) + sub[8];
 				if ((sub[6] == D_8013DFA8_14CF58[sub[9]][0]) && (sub[7] == D_8013DFA8_14CF58[sub[9]][1]) && ((0, sub[8] & 0xFF) == D_8013DFA8_14CF58[sub[9]][2])) {
 					sub[9] = func_800038E0_44E0() % 3;
 				}
-				idx = D_80154318[idx].unk4;
+				idx = effectUnits[idx].unk4;
 			}
 		} while ((idx != -5) && (idx != -6));
 	}
@@ -1718,20 +1718,20 @@ void func_800C4CB8_D3C68(void) {
 	index = D_801541FE;
 	if ((index != -5) && (index != -6)) {
 		do {
-			D_80153BB8.x = (f32)D_80154318[index].unk8;
-			D_80153BB8.y = (f32)D_80154318[index].unkA;
-			D_80153BB8.z = (f32)D_80154318[index].unkC;
-			D_80153BC4 = &D_80154318[index].unkE;
-			D_80153BC8 = (f32)D_80154318[index].unk2;
-			D_80153BCC = D_80154318[index].payload[10];
+			effectSpawnPosition.x = (f32)effectUnits[index].unk8;
+			effectSpawnPosition.y = (f32)effectUnits[index].unkA;
+			effectSpawnPosition.z = (f32)effectUnits[index].unkC;
+			D_80153BC4 = &effectUnits[index].unkE;
+			D_80153BC8 = (f32)effectUnits[index].unk2;
+			D_80153BCC = effectUnits[index].payload[10];
 
-			if (D_80154318[index].payload[11] == 0) {
+			if (effectUnits[index].payload[11] == 0) {
 				func_800DB714_EA6C4();
 			} else {
 				func_800DBA9C_EAA4C();
 			}
 
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 			D_80156EDA += 4;
 		} while ((index != -5) && (index != -6));
 	}
@@ -1747,14 +1747,14 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	s16 offsetY;
 	s16 offsetZ;
 
-	effectUnit = (SparkEmitterState *)(s32)D_80154318[D_80154088[arg0].unk6].payload;
+	effectUnit = (SparkEmitterState *)(s32)effectUnits[D_80154088[arg0].unk6].payload;
 	unitId = AllocateEffectUnit(arg0, 0);
 	if (unitId == -3) {
 		return;
 	}
 
 	if (effectUnit->kind == 1) {
-		newUnit = (SparkParticleState *)(s32)D_80154318[unitId].payload;
+		newUnit = (SparkParticleState *)(s32)effectUnits[unitId].payload;
 		newUnit->position[0] = effectUnit->position[0];
 		newUnit->position[1] = effectUnit->position[1];
 		newUnit->position[2] = effectUnit->position[2];
@@ -1789,7 +1789,7 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	offsetX = (func_800038E0_44E0() % (effectUnit->radius * 2)) - effectUnit->radius;
 	offsetY = (func_800038E0_44E0() % (effectUnit->radius * 2)) - effectUnit->radius;
 	offsetZ = (func_800038E0_44E0() % (effectUnit->radius * 2)) - effectUnit->radius;
-	newUnit = (SparkParticleState *)(s32)D_80154318[unitId].payload;
+	newUnit = (SparkParticleState *)(s32)effectUnits[unitId].payload;
 	newUnit->position[0] = effectUnit->position[0] + offsetX;
 	newUnit->position[1] = effectUnit->position[1] + offsetY;
 	newUnit->position[2] = effectUnit->position[2] + offsetZ;
@@ -1838,7 +1838,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 		return;
 	}
 
-	entry = &D_80154318[idx];
+	entry = &effectUnits[idx];
 
 	D_80154088[effect].unk1 = D_80154088[effect].unk1;
 	entry->unk2 = arg9;
@@ -1911,18 +1911,18 @@ void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u
 	D_80154088[effect].unkA = unitId;
 	D_80154088[effect].unk1 = D_80154088[effect].unk1;
 
-	D_80154318[unitId].sparkEmitter.color[0] = 0xFF;
-	D_80154318[unitId].sparkEmitter.color[1] = 0xFF;
-	D_80154318[unitId].sparkEmitter.color[2] = 0xFF;
+	effectUnits[unitId].sparkEmitter.color[0] = 0xFF;
+	effectUnits[unitId].sparkEmitter.color[1] = 0xFF;
+	effectUnits[unitId].sparkEmitter.color[2] = 0xFF;
 
-	D_80154318[unitId].unk2 = arg6;
-	D_80154318[unitId].sparkEmitter.position[0] = arg0;
-	D_80154318[unitId].sparkEmitter.position[1] = arg1;
-	D_80154318[unitId].sparkEmitter.position[2] = arg2;
-	D_80154318[unitId].sparkEmitter.radius = arg3;
+	effectUnits[unitId].unk2 = arg6;
+	effectUnits[unitId].sparkEmitter.position[0] = arg0;
+	effectUnits[unitId].sparkEmitter.position[1] = arg1;
+	effectUnits[unitId].sparkEmitter.position[2] = arg2;
+	effectUnits[unitId].sparkEmitter.radius = arg3;
 
-	D_80154318[unitId].sparkEmitter.kind = (i = 0) + 2;
-	D_80154318[unitId].sparkEmitter.lifetime = arg4;
+	effectUnits[unitId].sparkEmitter.kind = (i = 0) + 2;
+	effectUnits[unitId].sparkEmitter.lifetime = arg4;
 	while (i < count) {
 		func_800C4F48_D3EF8(effect, 0, 0, 0);
 		i++;
@@ -1941,8 +1941,8 @@ void func_800C5894_D4844(u8 arg0) {
 
 	effectId = arg0;
 	unitId = D_80154088[arg0].unk6;
-	emitter = &D_80154318[unitId].ribbonState;
-	unitId = D_80154318[unitId].unk4;
+	emitter = &effectUnits[unitId].ribbonState;
+	unitId = effectUnits[unitId].unk4;
 	processed = 0;
 	if ((unitId == -5) || (unitId == -6)) {
 		FreeAllEffectUnits(effectId, 0);
@@ -1950,7 +1950,7 @@ void func_800C5894_D4844(u8 arg0) {
 		return;
 	}
 	if (1) {
-		for (particle = &D_80154318[unitId].ribbonState; (unitId != -5) && (unitId != -6); particle = &D_80154318[unitId].ribbonState) {
+		for (particle = &effectUnits[unitId].ribbonState; (unitId != -5) && (unitId != -6); particle = &effectUnits[unitId].ribbonState) {
 			processed++;
 			if (emitter->unkA == 2) {
 				if (emitter->unk9 == 0) {
@@ -1967,7 +1967,7 @@ void func_800C5894_D4844(u8 arg0) {
 				if (particle->unk9 < 0xEB) {
 					particle->unk9 += 0x14;
 				}
-				unitId = D_80154318[unitId].unk4;
+				unitId = effectUnits[unitId].unk4;
 				continue;
 			} else {
 				if ((particle->unk9 < 0xF) || !(waterLevel < particle->unk2)) {
@@ -1976,7 +1976,7 @@ void func_800C5894_D4844(u8 arg0) {
 						FreeEffect(effectId);
 						return;
 					}
-					nextOrGroundHeight = D_80154318[unitId].unk4;
+					nextOrGroundHeight = effectUnits[unitId].unk4;
 					FreeEffectUnit(unitId, effectId, 0);
 					unitId = nextOrGroundHeight;
 					processed--;
@@ -2005,7 +2005,7 @@ void func_800C5894_D4844(u8 arg0) {
 					}
 				}
 			}
-			unitId = D_80154318[unitId].unk4;
+			unitId = effectUnits[unitId].unk4;
 		}
 	}
 	if (emitter->unkA == 2) {
@@ -2026,8 +2026,8 @@ void func_800C5D14_D4CC4(u8 arg0) {
 	u8 red;
 	u8 green;
 
-	index = D_80154318[D_80154088[arg0].unk6].unk4;
-	sub = &D_80154318[D_80154088[arg0].unk6].trailParticle;
+	index = effectUnits[D_80154088[arg0].unk6].unk4;
+	sub = &effectUnits[D_80154088[arg0].unk6].trailParticle;
 
 	if ((D_80156EDA < 0x1F5) && (D_80156ED9 != 2) && (D_80153B88 < 0x79)) {
 		if (sub->color[0] == 0 && sub->color[1] == 0 && sub->color[2] == 0) {
@@ -2042,7 +2042,7 @@ void func_800C5D14_D4CC4(u8 arg0) {
 
 		if (index != -5 && index != -6) {
 			do {
-				entry = &D_80154318[index];
+				entry = &effectUnits[index];
 				vertexCursor->v.ob[0] = (s16)((f32)entry->unk8);
 				vertexCursor->v.ob[1] = (s16)((f32)entry->unkA);
 				vertexCursor->v.ob[2] = (s16)((f32)entry->unkC);
@@ -2089,14 +2089,14 @@ s16 func_800C613C_D50EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4) {
 
 	unitId = AllocateTripleEffectUnit(1, 1);
 	if (unitId != -3) {
-		linkIndex = D_80154318[unitId].unk4;
-		linkedAddress = (s32)&D_80154318[linkIndex];
+		linkIndex = effectUnits[unitId].unk4;
+		linkedAddress = (s32)&effectUnits[linkIndex];
 		shapeIndex = ((Unk80154318Entry *)linkedAddress)->unk4;
-		D_80154318[unitId].unk2 = arg3;
+		effectUnits[unitId].unk2 = arg3;
 
 		if (arg4 == NULL) {
 			func_800DFA98_EEA48((s8 (*)[3])colors);
-			state = (EffectInterpolationState *)(s32)&D_80154318[unitId].interpolation;
+			state = (EffectInterpolationState *)(s32)&effectUnits[unitId].interpolation;
 			motion = (EffectInterpolationState *)(s32)&((Unk80154318Entry *)linkedAddress)->interpolation;
 			// End the cached entry lifetime to preserve secondary-payload stores.
 			linkedAddress = (s32)motion;
@@ -2114,7 +2114,7 @@ s16 func_800C613C_D50EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4) {
 			MOTION_STATE->bytes[4] = colors[10];
 			MOTION_STATE->bytes[5] = colors[11];
 		} else {
-			state = (EffectInterpolationState *)(s32)&D_80154318[unitId].interpolation;
+			state = (EffectInterpolationState *)(s32)&effectUnits[unitId].interpolation;
 			motion = (EffectInterpolationState *)(s32)&((Unk80154318Entry *)linkedAddress)->interpolation; linkedAddress = (s32)motion;
 			if (MOTION_STATE) {}
 			state->bytes[6] = arg4[0];
@@ -2131,7 +2131,7 @@ s16 func_800C613C_D50EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4) {
 			MOTION_STATE->bytes[5] = arg4[11];
 		}
 
-		state = (EffectInterpolationState *)(s32)&D_80154318[unitId].interpolation;
+		state = (EffectInterpolationState *)(s32)&effectUnits[unitId].interpolation;
 		state->position[0] = arg0;
 		state->position[1] = arg1;
 		state->position[2] = arg2;
@@ -2150,7 +2150,7 @@ s16 func_800C613C_D50EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4) {
 			MOTION_STATE->bytes[11] = 1;
 		}
 
-		state = (EffectInterpolationState *)(s32)&D_80154318[shapeIndex].interpolation;
+		state = (EffectInterpolationState *)(s32)&effectUnits[shapeIndex].interpolation;
 		state->size = 0;
 
 		if ((func_800038E0_44E0() % 3) == 1) {
@@ -2216,20 +2216,20 @@ void func_800C6558_D5508(void) {
 		if (1) {
 			if (1) {
 				while ((idx != -5) && (idx != -6)) {
-					entryBytes = &D_80154318[idx].interpolation;
-					entryUnk4 = D_80154318[idx].unk4;
-					linkedBytes = &D_80154318[entryUnk4].interpolation;
-					linkedIdx = D_80154318[entryUnk4].unk4;
+					entryBytes = &effectUnits[idx].interpolation;
+					entryUnk4 = effectUnits[idx].unk4;
+					linkedBytes = &effectUnits[entryUnk4].interpolation;
+					linkedIdx = effectUnits[entryUnk4].unk4;
 
-					if (D_80154318[idx].unk14 >= (0x23 / D_80154318[entryUnk4].interpolation.bytes[0xB])) {
-						nextIdx = D_80154318[linkedIdx].unk4;
+					if (effectUnits[idx].unk14 >= (0x23 / effectUnits[entryUnk4].interpolation.bytes[0xB])) {
+						nextIdx = effectUnits[linkedIdx].unk4;
 						FreeTripleEffectUnit(idx, 1, 1);
 						idx = nextIdx;
 						continue;
 					}
 
 					age = entryBytes->bytes[0xC];
-					nextBytes = &D_80154318[linkedIdx].interpolation;
+					nextBytes = &effectUnits[linkedIdx].interpolation;
 
 					if (age == 0) {
 						nextBytes->size = (func_800038E0_44E0() % 11) + 0x3C;
@@ -2284,7 +2284,7 @@ void func_800C6558_D5508(void) {
 					}
 
 					entryBytes->bytes[0xC]++;
-					idx = D_80154318[linkedIdx].unk4;
+					idx = effectUnits[linkedIdx].unk4;
 				}
 			}
 		}
@@ -2336,15 +2336,15 @@ void func_800C6D80_D5D30(void) {
 	}
 
 	do {
-		motionIndex = D_80154318[effectIndex].unk4;
-		motionEntry = &D_80154318[motionIndex];
+		motionIndex = effectUnits[effectIndex].unk4;
+		motionEntry = &effectUnits[motionIndex];
 		shapeIndex = motionEntry->unk4;
-		shapeEntry = &D_80154318[shapeIndex];
+		shapeEntry = &effectUnits[shapeIndex];
 		shape = (FrontendInterpolatedParticleShape *)&shapeEntry->interpolation;
 
-		scale.array[0] = scale.array[1] = scale.array[2] = (s16)((f32)D_80154318[effectIndex].unk2 * ((f32)(u32)shapeEntry->interpolation.size * 0.03125) * 6.0);
+		scale.array[0] = scale.array[1] = scale.array[2] = (s16)((f32)effectUnits[effectIndex].unk2 * ((f32)(u32)shapeEntry->interpolation.size * 0.03125) * 6.0);
 
-		if (func_800B93AC_C835C(D_80154318[effectIndex].unk8, D_80154318[effectIndex].unkC, scale.value.unk0 & 0xFFFF, (s16)(s32)(D_80047954 * 4.0f),
+		if (func_800B93AC_C835C(effectUnits[effectIndex].unk8, effectUnits[effectIndex].unkC, scale.value.unk0 & 0xFFFF, (s16)(s32)(D_80047954 * 4.0f),
 								(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 
 			scale.value.unk0 = (s16)(s32)((f32)(((f64)(f32)shape->scale[0] / 255.0) + 1.0) * (f32)scale.value.unk0);
@@ -2352,12 +2352,12 @@ void func_800C6D80_D5D30(void) {
 
 			scale.value.unk4 = (s16)(s32)((f32)(((f64)(f32)shape->scale[2] / 255.0) + 1.0) * (f32)scale.value.unk4);
 
-			position.unk0 = ((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[0];
-			position.unk2 = ((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[1];
-			position.unk4 = ((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[2];
+			position.unk0 = ((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[0];
+			position.unk2 = ((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1];
+			position.unk4 = ((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[2];
 
-			distance = ((D_80153BA0.x * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[0]) * ((D_80153BA0.x * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[0]);
-			distance += (((D_80153BA0.z * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[2]) * ((D_80153BA0.z * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[2]));
+			distance = ((D_80153BA0.x * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[0]) * ((D_80153BA0.x * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[0]);
+			distance += (((D_80153BA0.z * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[2]) * ((D_80153BA0.z * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[2]));
 			distance = sqrtf(distance);
 
 			spin.unk0 = 0;
@@ -2365,14 +2365,14 @@ void func_800C6D80_D5D30(void) {
 			spin.unk4 = 0;
 			rotation.unk0 = func_80003824_4424(D_80153B90.z, D_80153B90.x) + 0x8000;
 			rotation.unk2Unsigned = 0x8000;
-			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA4 * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[1], distance);
+			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA4 * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
 
-			if (((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->age < 3) {
+			if (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age < 3) {
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
 				gDPSetEnvColor(displayListCursor++, 0xFF, 0xFF, 0xFF, 0xFF);
 			} else {
-				gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->alpha, 0, 8));
-				gDPSetColor(displayListCursor++, G_SETENVCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->environmentAlpha, 0, 8));
+				gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->primitiveB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->primitiveG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->primitiveR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->alpha, 0, 8));
+				gDPSetColor(displayListCursor++, G_SETENVCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->environmentB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->environmentG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->environmentR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->environmentAlpha, 0, 8));
 			}
 
 			gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1,
@@ -2413,29 +2413,29 @@ void func_800C6D80_D5D30(void) {
 			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
 			D_80156EDA += 0x15;
-			if (D_80154318[effectIndex].unk2 >= 0x4C) {
+			if (effectUnits[effectIndex].unk2 >= 0x4C) {
 				colors[0] = 0x7F;
 				colors[1] = 0x6B;
 				colors[2] = 0x5C;
-				shadowPosition[0] = ((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[0];
-				shadowPosition[1] = ((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[2];
+				shadowPosition[0] = ((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[0];
+				shadowPosition[1] = ((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[2];
 
-				shadowRadius = D_80154318[effectIndex].unk2;
+				shadowRadius = effectUnits[effectIndex].unk2;
 				if (shadowRadius >= 0x2E) {
 					shadowFade = 1.0f;
 					if (shadowRadius < 0x64) {
 						shadowFade = (f32)shadowRadius / 128;
-						shadowRadius = (((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->age * 5) + 0x80;
+						shadowRadius = (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age * 5) + 0x80;
 					} else {
-						shadowRadius = (((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->age * 8) + (shadowRadius >> 1) + 0x80;
+						shadowRadius = (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age * 8) + (shadowRadius >> 1) + 0x80;
 					}
 
-					shadowFade = ((f32)(0x24 - ((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->age) / 32) * shadowFade;
+					shadowFade = ((f32)(0x24 - ((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age) / 32) * shadowFade;
 					colors[0] = (s8)(u32)(colors[0] * shadowFade);
 					colors[1] = (s8)(u32)(colors[1] * shadowFade);
 					colors[2] = (s8)(u32)(colors[2] * shadowFade);
 
-					func_800B2354_C1304(&shadowPosition[0], &colors[0], shadowRadius, (((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->age * 0x12) + 0x80);
+					func_800B2354_C1304(&shadowPosition[0], &colors[0], shadowRadius, (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age * 0x12) + 0x80);
 				}
 			}
 		}
@@ -2471,21 +2471,21 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 	idx = AllocateTripleEffectUnit(2, 1);
 	if (idx != -3) {
 
-		parentIndex = D_80154318[idx].unk4;
-		linkedIdx = D_80154318[parentIndex].unk4;
+		parentIndex = effectUnits[idx].unk4;
+		linkedIdx = effectUnits[parentIndex].unk4;
 
-		D_80154318[idx].unk2 = arg3 * 4;
-		D_80154318[idx].unk8 = arg0;
-		D_80154318[idx].unkA = arg1;
-		D_80154318[idx].unkC = arg2;
+		effectUnits[idx].unk2 = arg3 * 4;
+		effectUnits[idx].unk8 = arg0;
+		effectUnits[idx].unkA = arg1;
+		effectUnits[idx].unkC = arg2;
 
-		chunk = &D_80154318[idx].chunkEffect;
+		chunk = &effectUnits[idx].chunkEffect;
 
 		chunk->color[0] = (func_800038E0_44E0() % 80) + 0x14;
 		chunk->color[1] = (func_800038E0_44E0() % 80) + 0x14;
 		chunk->color[2] = (func_800038E0_44E0() % 80) + 0x14;
 
-		D_80154318[parentIndex].displayList = arg6;
+		effectUnits[parentIndex].displayList = arg6;
 
 		arg5 = (func_800038E0_44E0() % 6) + (arg5 / 7) - 3;
 
@@ -2504,7 +2504,7 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 		}
 
 		func_800C1024_CFFD4(&sp40, &sp40);
-		motion = (ChunkMotionState *)(s32)&D_80154318[linkedIdx].chunkMotion;
+		motion = (ChunkMotionState *)(s32)&effectUnits[linkedIdx].chunkMotion;
 
 		motion->velocity[0] = (u8)((s8)((f32)(u32)arg5 * sp40.x));
 		motion->velocity[1] = (s16)((f32)(u32)arg5 * sp40.y) >= 0 ?
@@ -2577,7 +2577,7 @@ void func_800C80F0_D70A0(u16 arg0, u16 arg1, u16 arg2, s16 arg3) {
 	s8 *p;
 
 	if (arg3 != -3) {
-		p = (s8 *)&D_80154318[D_80154318[D_80154318[arg3].unk4].unk4].unk8;
+		p = (s8 *)&effectUnits[effectUnits[effectUnits[arg3].unk4].unk4].unk8;
 		p[3] = (s8)(arg0 >> 8);
 		p[4] = (s8)(arg1 >> 8);
 		p[5] = (s8)(arg2 >> 8);
@@ -2588,7 +2588,7 @@ void func_800C8184_D7134(s8 arg0, s8 arg1, s8 arg2, s16 arg3) {
 	s8 *p;
 
 	if (arg3 != -3) {
-		p = (s8 *)&D_80154318[D_80154318[D_80154318[arg3].unk4].unk4].unk8;
+		p = (s8 *)&effectUnits[effectUnits[effectUnits[arg3].unk4].unk4].unk8;
 		p[0] = arg0;
 		p[1] = arg1;
 		p[2] = arg2;
@@ -2599,7 +2599,7 @@ void func_800C820C_D71BC(s8 arg0, s8 arg1, s8 arg2, s16 arg3) {
 	s8 *p;
 
 	if (arg3 != -3) {
-		p = (s8 *)&D_80154318[D_80154318[D_80154318[arg3].unk4].unk4].unk8;
+		p = (s8 *)&effectUnits[effectUnits[effectUnits[arg3].unk4].unk4].unk8;
 		p[6] = arg0;
 		p[7] = arg1;
 		p[8] = arg2;
@@ -2626,18 +2626,18 @@ void func_800C8294_D7244(void) {
 	}
 
 	while ((effectIdx != -5) && (effectIdx != -6)) {
-		linkedIndex = D_80154318[effectIdx].unk4;
-		motionIndex = D_80154318[linkedIndex].unk4;
-		next = &D_80154318[motionIndex];
+		linkedIndex = effectUnits[effectIdx].unk4;
+		motionIndex = effectUnits[linkedIndex].unk4;
+		next = &effectUnits[motionIndex];
 
-		entrySub = &D_80154318[effectIdx].chunkEffect;
+		entrySub = &effectUnits[effectIdx].chunkEffect;
 		motion = &next->chunkMotion;
 
-		D_80154318[effectIdx].unk8 += motion->velocity[0];
-		D_80154318[effectIdx].unkC += motion->velocity[2];
-		D_80154318[effectIdx].unkA += motion->velocity[1];
+		effectUnits[effectIdx].unk8 += motion->velocity[0];
+		effectUnits[effectIdx].unkC += motion->velocity[2];
+		effectUnits[effectIdx].unkA += motion->velocity[1];
 
-		func_80137368_146318(D_80154318[effectIdx].unk8, D_80154318[effectIdx].unkA, D_80154318[effectIdx].unkC, 0xD, effectIdx);
+		func_80137368_146318(effectUnits[effectIdx].unk8, effectUnits[effectIdx].unkA, effectUnits[effectIdx].unkC, 0xD, effectIdx);
 
 		hitY = (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8);
 
@@ -2667,7 +2667,7 @@ void func_800C8294_D7244(void) {
 				func_801371B8_146168(0, 0x16D, entrySub->position[0], (s16)waterLevel, entrySub->position[2], -1.0f);
 			}
 
-			func_800E0E9C_EFE4C(entrySub->position[0], entrySub->position[2], (u16)(D_80154318[effectIdx].unk2 >> 2));
+			func_800E0E9C_EFE4C(entrySub->position[0], entrySub->position[2], (u16)(effectUnits[effectIdx].unk2 >> 2));
 			FreeTripleEffectUnit(effectIdx, 2, 1);
 			effectIdx = next->unk4;
 			continue;
@@ -2676,7 +2676,7 @@ void func_800C8294_D7244(void) {
 		if (hitY >= entrySub->position[1]) {
 			if (entrySub->flags & 1) {
 				if (entrySub->flags & 0x18) {
-					if (D_80154318[linkedIndex].displayList == (Gfx *)&D_502D390) {
+					if (effectUnits[linkedIndex].displayList == (Gfx *)&D_502D390) {
 						if ((D_80031420 & 3) == 3) {
 							if ((D_80031420 & 3) && (currentLevel == 4) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
@@ -2692,10 +2692,10 @@ void func_800C8294_D7244(void) {
 							func_80137130_1460E0((s32)entrySub, 0xAD, entrySub->position[0], entrySub->position[1], entrySub->position[2]);
 						}
 					} else {
-						func_800DF038_EDFE8(entrySub->position[0], entrySub->position[1], entrySub->position[2], (u16)(D_80154318[effectIdx].unk2 / 2), 0, 0);
+						func_800DF038_EDFE8(entrySub->position[0], entrySub->position[1], entrySub->position[2], (u16)(effectUnits[effectIdx].unk2 / 2), 0, 0);
 					}
 				} else {
-					func_800DF038_EDFE8(entrySub->position[0], entrySub->position[1], entrySub->position[2], (u16)(D_80154318[effectIdx].unk2 / 6), 0, 0);
+					func_800DF038_EDFE8(entrySub->position[0], entrySub->position[1], entrySub->position[2], (u16)(effectUnits[effectIdx].unk2 / 6), 0, 0);
 				}
 			}
 
@@ -2725,11 +2725,11 @@ void func_800C8814_D77C4(void) {
 	effectIdx = D_80154216;
 	if ((effectIdx != -6) && (effectIdx != -5)) {
 		do {
-			entry = &D_80154318[effectIdx];
+			entry = &effectUnits[effectIdx];
 			parentIndex = entry->unk4;
 
-			nextIdx = D_80154318[parentIndex].unk4;
-			linked = &D_80154318[parentIndex];
+			nextIdx = effectUnits[parentIndex].unk4;
+			linked = &effectUnits[parentIndex];
 			scale.array[2] = entry->unk2; scale.array[1] = entry->unk2; scale.array[0] = entry->unk2;
 			entryState = (ChunkEffectState *)(s32)entry->payload;
 
@@ -2742,7 +2742,7 @@ void func_800C8814_D77C4(void) {
 				position.unk2 = entryState->position[1];
 				position.unk4 = entryState->position[2];
 
-				motion = (ChunkMotionState *)(s32)D_80154318[nextIdx].payload;
+				motion = (ChunkMotionState *)(s32)effectUnits[nextIdx].payload;
 				rotation.unk0 = motion->rotation[0] << 8;
 				rotation.unk2 = motion->rotation[1] << 8;
 				rotation.unk4 = motion->rotation[2] << 8;
@@ -2778,7 +2778,7 @@ void func_800C8814_D77C4(void) {
 				gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 			}
 
-			effectIdx = D_80154318[nextIdx].unk4;
+			effectIdx = effectUnits[nextIdx].unk4;
 		} while ((effectIdx != -6) && (effectIdx != -5));
 	}
 }
@@ -2798,25 +2798,25 @@ u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 			effect = 0xFB;
 		} else {
 			if (arg4 == -8) {
-				D_80154318[idx].payload[6] = 0xC8;
-				D_80154318[idx].payload[7] = 0xC8;
-				D_80154318[idx].payload[8] = 0xC8;
-				D_80154318[idx].payload[9] = 0x64;
-				D_80154318[idx].payload[10] = 0x64;
-				D_80154318[idx].payload[11] = 0x64;
+				effectUnits[idx].payload[6] = 0xC8;
+				effectUnits[idx].payload[7] = 0xC8;
+				effectUnits[idx].payload[8] = 0xC8;
+				effectUnits[idx].payload[9] = 0x64;
+				effectUnits[idx].payload[10] = 0x64;
+				effectUnits[idx].payload[11] = 0x64;
 			} else {
-				source = &D_80154318[arg4];
-				D_80154318[idx].payload[6] = source->payload[6];
-				D_80154318[idx].payload[7] = source->payload[7];
-				D_80154318[idx].payload[8] = source->payload[8];
-				D_80154318[idx].payload[9] = D_80154318[source->unk4].payload[0];
-				D_80154318[idx].payload[10] = D_80154318[source->unk4].payload[1];
-				D_80154318[idx].payload[11] = D_80154318[source->unk4].payload[2];
+				source = &effectUnits[arg4];
+				effectUnits[idx].payload[6] = source->payload[6];
+				effectUnits[idx].payload[7] = source->payload[7];
+				effectUnits[idx].payload[8] = source->payload[8];
+				effectUnits[idx].payload[9] = effectUnits[source->unk4].payload[0];
+				effectUnits[idx].payload[10] = effectUnits[source->unk4].payload[1];
+				effectUnits[idx].payload[11] = effectUnits[source->unk4].payload[2];
 			}
 
-			D_80154318[idx].unk8 = arg0;
-			D_80154318[idx].unkA = arg1;
-			D_80154318[idx].unkC = arg2;
+			effectUnits[idx].unk8 = arg0;
+			effectUnits[idx].unkA = arg1;
+			effectUnits[idx].unkC = arg2;
 			D_80154088[effect].unk2 = arg3;
 		}
 	}
@@ -2852,14 +2852,14 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 	{
 		return;
 	}
-	D_80154318[idx].unk8 = arg0;
-	D_80154318[idx].unkA = arg1;
-	D_80154318[idx].unkC = arg2;
-	D_80154318[idx].unk2 = (func_800038E0_44E0() % 15) + 0x1E;
-	D_80154318[idx].unk11 = 0xFA;
-	D_80154318[idx].unkE = D_80154318[D_80154088[arg3].unk6].unkE;
-	D_80154318[idx].unkF = D_80154318[D_80154088[arg3].unk6].unkF;
-	D_80154318[idx].unk10 = D_80154318[D_80154088[arg3].unk6].unk10;
+	effectUnits[idx].unk8 = arg0;
+	effectUnits[idx].unkA = arg1;
+	effectUnits[idx].unkC = arg2;
+	effectUnits[idx].unk2 = (func_800038E0_44E0() % 15) + 0x1E;
+	effectUnits[idx].unk11 = 0xFA;
+	effectUnits[idx].unkE = effectUnits[D_80154088[arg3].unk6].unkE;
+	effectUnits[idx].unkF = effectUnits[D_80154088[arg3].unk6].unkF;
+	effectUnits[idx].unk10 = effectUnits[D_80154088[arg3].unk6].unk10;
 }
 
 // effect type 3
@@ -2875,9 +2875,9 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 	s8 step;
 
 	effect = &D_80154088[arg0];
-	source = &D_80154318[effect->unk2].spatialVectors[0];
+	source = &effectUnits[effect->unk2].spatialVectors[0];
 	index = effect->unk6;
-	entry = &D_80154318[index];
+	entry = &effectUnits[index];
 	entry->unk8 = source->unk0;
 	entry->unkA = source->unk2;
 	entry->unkC = source->unk4;
@@ -2891,12 +2891,12 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 	}
 
 	while ((index != -5) && (index != -6)) {
-		entry = &D_80154318[index];
+		entry = &effectUnits[index];
 		sub = &entry->trailParticle;
 		bytes = entry->payload;
 
-		if (D_80154318[index].unk11 < 10) {
-			nextIndex = D_80154318[index].unk4;
+		if (effectUnits[index].unk11 < 10) {
+			nextIndex = effectUnits[index].unk4;
 			FreeEffectUnit(index, arg0, 0);
 			if (effect->unk4 == 1) {
 				FreeEffectUnit(effect->unk6, arg0, 0);
@@ -2913,10 +2913,10 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 			}
 
 			sub->position[1] += (func_800038E0_44E0() % 2) + 1;
-			D_80154318[index].unk2 += (func_800038E0_44E0() % 3) + 2;
+			effectUnits[index].unk2 += (func_800038E0_44E0() % 3) + 2;
 			bytes[10]++;
 			bytes[9] -= 9;
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 		}
 	}
 }
@@ -2934,18 +2934,18 @@ void func_800C927C_D822C(u8 arg0) {
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
-	index = D_80154318[index].unk4;
+	index = effectUnits[index].unk4;
 
 	if ((index != -5) && (index != -6)) {
 		do {
-			D_80153BB8.x = (f32)D_80154318[index].unk8;
-			D_80153BB8.y = (f32)D_80154318[index].unkA;
-			D_80153BB8.z = (f32)D_80154318[index].unkC;
-			D_80153BC4 = &D_80154318[index].unkE;
-			D_80153BC8 = (f32)D_80154318[index].unk2;
-			D_80153BCC = D_80154318[index].unk11;
+			effectSpawnPosition.x = (f32)effectUnits[index].unk8;
+			effectSpawnPosition.y = (f32)effectUnits[index].unkA;
+			effectSpawnPosition.z = (f32)effectUnits[index].unkC;
+			D_80153BC4 = &effectUnits[index].unkE;
+			D_80153BC8 = (f32)effectUnits[index].unk2;
+			D_80153BCC = effectUnits[index].unk11;
 			func_800DB350_EA300();
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 		} while ((index != -5) && (index != -6));
 	}
 
@@ -2964,7 +2964,7 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 		sp1A = AllocateEffectUnit(3, 1);
 		if (sp1A != -3) {
 			temp_a2 = func_800B84D0_C7480(arg0, arg1) >> 8;
-			entry = &D_80154318[sp1A];
+			entry = &effectUnits[sp1A];
 			var_v0 = (EffectParticlePayload *)&entry->unk8;
 			if (waterLevel >= temp_a2) {
 				var_v0->unk2 = waterLevel + 1;
@@ -2976,7 +2976,7 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 			var_v0->unk0 = arg0;
 			var_v0->unk4 = arg1;
 			var_v0->unkA = arg6;
-			D_80154318[sp1A].unk2 = arg2;
+			effectUnits[sp1A].unk2 = arg2;
 			var_v0->unk6 = arg3;
 			var_v0->unk7 = arg4;
 			var_v0->unk8 = arg5;
@@ -3000,18 +3000,18 @@ void func_800C9668_D8618(void) {
 		return;
 	}
 	while (var_s0 != -5 && var_s0 != -6) {
-		p = (u8 *)&D_80154318[var_s0].unk8;
+		p = (u8 *)&effectUnits[var_s0].unk8;
 		if (p[10] < 9) {
-			temp_s1 = D_80154318[var_s0].unk4;
+			temp_s1 = effectUnits[var_s0].unk4;
 			FreeEffectUnit(var_s0, 3, 1);
 			var_s0 = temp_s1;
 		} else {
 			if (p[9] < 4) {
-				D_80154318[var_s0].unk2 += p[11];
+				effectUnits[var_s0].unk2 += p[11];
 			}
 			p[9] += 1;
 			p[10] -= 7;
-			var_s0 = D_80154318[var_s0].unk4;
+			var_s0 = effectUnits[var_s0].unk4;
 		}
 	}
 }
@@ -3019,7 +3019,7 @@ void func_800C9668_D8618(void) {
 // DrawNonZBufferedEffects?
 void func_800C978C_D873C(void) {
 #define WATER_SPLASH_PIPE_WORD ((u32)G_RDPPIPESYNC << 24)
-#define WATER_SPLASH_STATE(index) ((WaterSplashState *)(s32)(s64)(s32)&D_80154318[(index)].waterSplash)
+#define WATER_SPLASH_STATE(index) ((WaterSplashState *)(s32)(s64)(s32)&effectUnits[(index)].waterSplash)
 	s16 unitId;
 	s16 height2;
 	s16 height3;
@@ -3069,7 +3069,7 @@ void func_800C978C_D873C(void) {
 
 	if ((D_80156ED9 != 2) && (unitId != -6) && (unitId != -5)) {
 		do {
-			WaterSplashState *splash = (WaterSplashState *)(s32)(s64)(s32)&D_80154318[unitId].waterSplash;
+			WaterSplashState *splash = (WaterSplashState *)(s32)(s64)(s32)&effectUnits[unitId].waterSplash;
 
 			/* Keep IDO's loop region boundary. */
 			if (1) {}
@@ -3077,7 +3077,7 @@ void func_800C978C_D873C(void) {
 			if (((D_80156ED9 == 1) && (toggle == 0)) || (D_80156ED9 == 0)) {
 				if ((func_800703B0_7F360(WATER_SPLASH_STATE(unitId)->position[0], WATER_SPLASH_STATE(unitId)->position[2]) != 0) &&
 					(func_800B93AC_C835C(splash->position[0], splash->position[2],
-						(u16)(((u16)D_80154318[unitId].unk2) ^ 0),
+						(u16)(((u16)effectUnits[unitId].unk2) ^ 0),
 						(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0)) {
 					if (splash->onWater == 1) {
 						{ gfx = displayListCursor++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
@@ -3099,13 +3099,13 @@ void func_800C978C_D873C(void) {
 					{
 						s32 posX, negX, negZ;
 
-						corner1.unk0 = WATER_SPLASH_STATE(unitId)->position[0] + D_80154318[unitId].unk2;
-						posX = D_80154318[unitId].unk2 + WATER_SPLASH_STATE(unitId)->position[0];
-						corner1.unk4 = WATER_SPLASH_STATE(unitId)->position[2] + D_80154318[unitId].unk2;
-						corner2.unk0 = WATER_SPLASH_STATE(unitId)->position[0] - D_80154318[unitId].unk2;
-						negX = WATER_SPLASH_STATE(unitId)->position[0] - D_80154318[unitId].unk2;
-						corner2.unk4 = D_80154318[unitId].unk2 + WATER_SPLASH_STATE(unitId)->position[2];
-						negZ = WATER_SPLASH_STATE(unitId)->position[2] - D_80154318[unitId].unk2;
+						corner1.unk0 = WATER_SPLASH_STATE(unitId)->position[0] + effectUnits[unitId].unk2;
+						posX = effectUnits[unitId].unk2 + WATER_SPLASH_STATE(unitId)->position[0];
+						corner1.unk4 = WATER_SPLASH_STATE(unitId)->position[2] + effectUnits[unitId].unk2;
+						corner2.unk0 = WATER_SPLASH_STATE(unitId)->position[0] - effectUnits[unitId].unk2;
+						negX = WATER_SPLASH_STATE(unitId)->position[0] - effectUnits[unitId].unk2;
+						corner2.unk4 = effectUnits[unitId].unk2 + WATER_SPLASH_STATE(unitId)->position[2];
+						negZ = WATER_SPLASH_STATE(unitId)->position[2] - effectUnits[unitId].unk2;
 						corner3.unk0 = negX;
 						corner3.unk4 = negZ;
 						corner4.unk0 = posX;
@@ -3193,7 +3193,7 @@ void func_800C978C_D873C(void) {
 			}
 
 			toggle = 1 - toggle;
-			unitId = D_80154318[unitId].unk4;
+			unitId = effectUnits[unitId].unk4;
 		} while ((unitId != -6) && (unitId != -5));
 	}
 
@@ -3224,8 +3224,8 @@ void func_800CA1B0_D9160(u8 arg0) {
 
 	effect = arg0;
 	originalIndex = D_80154088[effect].unk6;
-	pointers.effectUnit = &D_80154318[originalIndex].positionVector;
-	parentIdx = D_80154318[originalIndex].unk4;
+	pointers.effectUnit = &effectUnits[originalIndex].positionVector;
+	parentIdx = effectUnits[originalIndex].unk4;
 
 	cache.value = D_80156ED8;
 	if (cache.value == 1) {
@@ -3247,8 +3247,8 @@ void func_800CA1B0_D9160(u8 arg0) {
 	if (newUnitIdx != -3) {
 		Unk80154318Entry *newUnit;
 
-		cache.parent = (SpurtEmitterState *)(s32)D_80154318[parentIdx].payload;
-		newUnit = &D_80154318[newUnitIdx];
+		cache.parent = (SpurtEmitterState *)(s32)effectUnits[parentIdx].payload;
+		newUnit = &effectUnits[newUnitIdx];
 		newUnit->unk8 = pointers.effectUnit->unk0;
 		newUnit->unkA = pointers.effectUnit->unk2;
 		newUnit->unkC = pointers.effectUnit->unk4;
@@ -3256,7 +3256,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 		pointers.parent = cache.parent;
 		newUnit->unk11 = pointers.parent->alpha;
 		cache.value = func_800038E0_44E0();
-		newUnit->unk2 = D_80154318[originalIndex].unk2 + (cache.value % (D_80154318[originalIndex].unk2 * 2));
+		newUnit->unk2 = effectUnits[originalIndex].unk2 + (cache.value % (effectUnits[originalIndex].unk2 * 2));
 
 		sp44.x = pointers.parent->velocity[0];
 		sp44.y = pointers.parent->velocity[1];
@@ -3289,9 +3289,9 @@ void func_800CA1B0_D9160(u8 arg0) {
 
 		func_800C1024_CFFD4(&sp38, &sp38);
 
-		((JetStreamParticleState *)(s32)D_80154318[newUnitIdx].payload)->velocity[0] = (s8)((f32)(pointers.parent->size / 4) * sp38.x);
-		((JetStreamParticleState *)(s32)D_80154318[newUnitIdx].payload)->velocity[1] = (s8)((f32)(pointers.parent->size / 4) * sp38.y);
-		((JetStreamParticleState *)(s32)D_80154318[newUnitIdx].payload)->velocity[2] = (s8)((f32)(pointers.parent->size / 4) * sp38.z);
+		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[0] = (s8)((f32)(pointers.parent->size / 4) * sp38.x);
+		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[1] = (s8)((f32)(pointers.parent->size / 4) * sp38.y);
+		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[2] = (s8)((f32)(pointers.parent->size / 4) * sp38.z);
 	}
 }
 
@@ -3329,7 +3329,7 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 			return 0xFB;
 		}
 
-		unit = &D_80154318[unitIdx];
+		unit = &effectUnits[unitIdx];
 		linkedIdx = unit->unk4;
 		D_80154088[effect].unk1 = D_80154088[effect].unk1;
 		unit->unk2 = arg7;
@@ -3337,7 +3337,7 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 		unit->unkA = arg1;
 		unit->unkC = arg2;
 
-		linked = &D_80154318[linkedIdx];
+		linked = &effectUnits[linkedIdx];
 		linked->spurtEmitter.velocity[0] = arg3;
 		linked->spurtEmitter.velocity[1] = arg4;
 		linked->spurtEmitter.velocity[2] = arg5;
@@ -3402,16 +3402,16 @@ void func_800CA848_D97F8(u8 arg0) {
 
 	effect = &D_80154088[arg0];
 	rootIndex = effect->unk6;
-	root = &D_80154318[rootIndex];
+	root = &effectUnits[rootIndex];
 	leaderIndex = root->unk4;
-	leader = &D_80154318[leaderIndex];
+	leader = &effectUnits[leaderIndex];
 	leaderBytes = (SpurtEmitterState *)&leader->unk8;
 	rootBytes = (EffectInterpolationState *)&root->unk8;
 	currentUnitId = leader->unk4;
 	if (currentUnitId != -5 && currentUnitId != -6) {
 		if (1) {
 			do {
-				current = &D_80154318[currentUnitId];
+				current = &effectUnits[currentUnitId];
 				currentBytes = (JetStreamParticleState *)&current->unk8;
 				if (waterLevel >= currentBytes->position[1]) { // if particle reaches current water height
 					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(waterLevel + 3), currentBytes->position[2], 0x32, 1);
@@ -3422,7 +3422,7 @@ void func_800CA848_D97F8(u8 arg0) {
 						FreeEffect(arg0);
 						return;
 					}
-					nextUnitId = D_80154318[currentUnitId].unk4;
+					nextUnitId = effectUnits[currentUnitId].unk4;
 					FreeEffectUnit(currentUnitId, arg0, 0);
 					currentUnitId = nextUnitId;
 				} else {
@@ -3436,7 +3436,7 @@ void func_800CA848_D97F8(u8 arg0) {
 					}
 					if ((s16)(func_800B84D0_C7480(currentBytes->position[0], currentBytes->position[2]) >> 8) >= currentBytes->position[1]) {
 						if (rootBytes->bytes[0xC] == 0) {
-							func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], D_80154318[currentUnitId].unk2, rootBytes->bytes[6],
+							func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
 								rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 						}
 						if (effect->unk4 < 4 && leaderBytes->intensity == 0) {
@@ -3444,11 +3444,11 @@ void func_800CA848_D97F8(u8 arg0) {
 							FreeEffect(arg0);
 							return;
 						}
-						nextUnitId = D_80154318[currentUnitId].unk4;
+						nextUnitId = effectUnits[currentUnitId].unk4;
 						FreeEffectUnit(currentUnitId, arg0, 0);
 						currentUnitId = nextUnitId;
 					} else {
-						currentUnitId = D_80154318[currentUnitId].unk4;
+						currentUnitId = effectUnits[currentUnitId].unk4;
 					}
 				}
 			} while (currentUnitId != -5 && currentUnitId != -6);
@@ -3491,9 +3491,9 @@ void func_800CABC8_D9B78(u8 arg0) {
 	Unk80154318Entry *leader;
 	Unk80154318Entry *emitter;
 	rootIndex = D_80154088[arg0].unk6;
-	emitter = &D_80154318[rootIndex];
+	emitter = &effectUnits[rootIndex];
 	leaderIndex = emitter->unk4;
-	leader = &D_80154318[leaderIndex];
+	leader = &effectUnits[leaderIndex];
 	index = leader->unk4;
 	if ((u16)leader->spurtEmitter.age <= 0 && D_80156EDA < 0x28B && D_80156ED9 != 2) {
 		gDPPipeSync(displayListCursor++);
@@ -3507,20 +3507,20 @@ void func_800CABC8_D9B78(u8 arg0) {
 			do {
 				Unk80154318Entry *child;
 
-				child = &D_80154318[index];
+				child = &effectUnits[index];
 				gDPSetPrimColor(displayListCursor++, 0, 0, colors->primitive.r, colors->primitive.g, colors->primitive.b, child->unk11);
 				gDPSetEnvColor(displayListCursor++, colors->environment.r, colors->environment.g, colors->environment.b, child->unk11);
 				gDPPipeSync(displayListCursor++);
 
-				x = D_80154318[index].unk8;
-				y = D_80154318[index].unkA;
-				z = D_80154318[index].unkC;
-				leftX = D_80154318[index].unk2 * D_80153AB8.up.x;
-				leftY = D_80154318[index].unk2 * D_80153AB8.up.y;
-				leftZ = D_80154318[index].unk2 * D_80153AB8.up.z;
-				rightX = D_80154318[index].unk2 * D_80153AB8.right.x;
-				rightY = D_80154318[index].unk2 * D_80153AB8.right.y;
-				rightZ = D_80154318[index].unk2 * D_80153AB8.right.z;
+				x = effectUnits[index].unk8;
+				y = effectUnits[index].unkA;
+				z = effectUnits[index].unkC;
+				leftX = effectUnits[index].unk2 * D_80153AB8.up.x;
+				leftY = effectUnits[index].unk2 * D_80153AB8.up.y;
+				leftZ = effectUnits[index].unk2 * D_80153AB8.up.z;
+				rightX = effectUnits[index].unk2 * D_80153AB8.right.x;
+				rightY = effectUnits[index].unk2 * D_80153AB8.right.y;
+				rightZ = effectUnits[index].unk2 * D_80153AB8.right.z;
 
 				vertexCursor->v.ob[0] = (x + leftX); vertexCursor->v.ob[1] = (y + leftY); vertexCursor->v.ob[2] = (z + leftZ);
 				vertexCursor->v.flag = 0;
@@ -3572,7 +3572,7 @@ void func_800CABC8_D9B78(u8 arg0) {
 				gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 				D_80156EDA += 4;
 				gDPPipeSync(displayListCursor++);
-				index = D_80154318[index].unk4;
+				index = effectUnits[index].unk4;
 			} while (index != -6 && index != -5);
 		}
 	}
@@ -3584,7 +3584,7 @@ s16 func_800CB19C_DA14C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 	temp_v0 = AllocateEffectUnit(4, 1);
 	if (temp_v0 != -3) {
-		entry = &D_80154318[temp_v0];
+		entry = &effectUnits[temp_v0];
 		*(u8 *)&entry->unkE = 0xFF;
 		*((u8 *)&entry->unkE + 1) = 0xFF;
 		*(u8 *)&entry->unk10 = 0xFF;
@@ -3604,11 +3604,11 @@ void func_800CB23C_DA1EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 ar
 	u8 *base;
 
 	if (arg4 != -3 && arg4 < 0x190) {
-		if (D_80154318[arg4].unk0 & 1) {
-			D_80154318[arg4].unk8 = arg0;
-			D_80154318[arg4].unkA = arg1;
-			D_80154318[arg4].unkC = arg2;
-			base = (u8 *)&D_80154318[arg4].unk8;
+		if (effectUnits[arg4].unk0 & 1) {
+			effectUnits[arg4].unk8 = arg0;
+			effectUnits[arg4].unkA = arg1;
+			effectUnits[arg4].unkC = arg2;
+			base = (u8 *)&effectUnits[arg4].unk8;
 			base[6] = (func_800038E0_44E0() % 60) + 0xC3;
 			base[7] = (func_800038E0_44E0() % 60) + 0xC3;
 			base[8] = (func_800038E0_44E0() % 60) + 0xC3;
@@ -3616,10 +3616,10 @@ void func_800CB23C_DA1EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 ar
 			if (arg3 == 0) {
 				arg3 = 1;
 			}
-			D_80154318[arg4].unk2 = arg3;
+			effectUnits[arg4].unk2 = arg3;
 
 			if (base[0xB] == 0x10 || (base[0xB] >= 0x15 && base[0xB] < 0x1B)) {
-				D_80154318[arg4].unk2 = D_80154318[arg4].unk2 * 2;
+				effectUnits[arg4].unk2 = effectUnits[arg4].unk2 * 2;
 				*(s16 *)(base + 2) = *(s16 *)(base + 2) + 5;
 			}
 			base[9] = (arg3 * 4) - 1;
@@ -3641,7 +3641,7 @@ void func_800CB394_DA344(void) {
 	}
 
 	while (var_s1 != -5 && var_s1 != -6) {
-		base = (u8 *)&D_80154318[var_s1].unk8;
+		base = (u8 *)&effectUnits[var_s1].unk8;
 		base[6] = (func_800038E0_44E0() % 50) + 0xCD;
 		base[7] = (func_800038E0_44E0() % 50) + 0xCD;
 		base[8] = 0xFF;
@@ -3649,7 +3649,7 @@ void func_800CB394_DA344(void) {
 		if (base[0xA] >= 5) {
 			base[0xA] = 0;
 		}
-		var_s1 = D_80154318[var_s1].unk4;
+		var_s1 = effectUnits[var_s1].unk4;
 	}
 }
 
@@ -3679,9 +3679,9 @@ void func_800CB4F8_DA4A8(void) {
 	}
 
 	while (1) {
-		entry = &D_80154318[unitId];
+		entry = &effectUnits[unitId];
 		bubble = (BubbleParticleState *)entry->payload;
-		if ((((volatile Unk80154318Entry *)&D_80154318[unitId])->unk14 == 0) || (((u32)D_80052A8C % (entry->unk14 * 2)) >= entry->unk14)) {
+		if ((((volatile Unk80154318Entry *)&effectUnits[unitId])->unk14 == 0) || (((u32)D_80052A8C % (entry->unk14 * 2)) >= entry->unk14)) {
 			if (func_800B93AC_C835C(
 					bubble->x * 4,
 					bubble->z * 4,
@@ -3696,9 +3696,9 @@ void func_800CB4F8_DA4A8(void) {
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100DA00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				D_80153BB8.x = bubble->x * 4;
-				D_80153BB8.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
-				D_80153BB8.z = bubble->z * 4;
+				effectSpawnPosition.x = bubble->x * 4;
+				effectSpawnPosition.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
+				effectSpawnPosition.z = bubble->z * 4;
 				D_80153BC4 = &D_80153B84;
 				D_80153BC8 = entry->unk2 >> 2;
 				D_80153BCC = 0x69;
@@ -3707,9 +3707,9 @@ void func_800CB4F8_DA4A8(void) {
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100BF00[bubble->frame << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				D_80153BB8.x = bubble->x * 4;
-				D_80153BB8.y = (bubble->y + (bubble->height / 50)) * 4;
-				D_80153BB8.z = bubble->z * 4;
+				effectSpawnPosition.x = bubble->x * 4;
+				effectSpawnPosition.y = (bubble->y + (bubble->height / 50)) * 4;
+				effectSpawnPosition.z = bubble->z * 4;
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, 0);
 				D_80153BC4 = &bubble->color[0];
 				D_80153BC8 = (f32)entry->unk2 * 0.6;
@@ -3731,9 +3731,9 @@ void func_800CB4F8_DA4A8(void) {
 				gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_8013DC80_14CC30[bubble->kind]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				D_80153BB8.x = bubble->x * 4;
-				D_80153BB8.y = (bubble->y + (bubble->height / 50)) * 4;
-				D_80153BB8.z = bubble->z * 4;
+				effectSpawnPosition.x = bubble->x * 4;
+				effectSpawnPosition.y = (bubble->y + (bubble->height / 50)) * 4;
+				effectSpawnPosition.z = bubble->z * 4;
 				D_80153BC4 = &D_80153B84;
 				D_80153BC8 = (f32)entry->unk2 * 0.5;
 				func_800DB350_EA300();
@@ -3744,7 +3744,7 @@ void func_800CB4F8_DA4A8(void) {
 			}
 		}
 
-		unitId = D_80154318[unitId].unk4;
+		unitId = effectUnits[unitId].unk4;
 		if (unitId == -5) {
 			break;
 		}
@@ -3759,7 +3759,7 @@ void func_800CBD1C_DACCC(s16 arg0) {
 	Unk80154318Entry *entry;
 
 	if (arg0 < 0x190 && arg0 != -3) {
-		entry = &D_80154318[arg0];
+		entry = &effectUnits[arg0];
 		CreateDirectionalSparksEffect(
 			(s16)(entry->unk8 * 4),
 			(s16)((entry->unkA * 4) + 0xF),
@@ -3777,7 +3777,7 @@ void func_800CBDE0_DAD90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 
 	temp_v0 = AllocateEffectUnit(5, 1);
 	if (temp_v0 != -3) {
-		entry = &D_80154318[temp_v0];
+		entry = &effectUnits[temp_v0];
 		*((u8 *)&entry->unk10 + 1) = 0;
 		*(u8 *)&entry->unk12 = 0;
 		entry->unk14 = arg7;
@@ -3814,7 +3814,7 @@ void func_800CBE98_DAE48(void) {
 
 	while (unitId != -5 && unitId != -6) {
 		deletedThisIter = 0;
-		entry = &D_80154318[unitId];
+		entry = &effectUnits[unitId];
 		base = (u8 *)&entry->unk8;
 
 		if (entry->unk14 == 0) {
@@ -3849,7 +3849,7 @@ void func_800CBE98_DAE48(void) {
 		}
 
 		if (deletedThisIter == 0) {
-			unitId = D_80154318[unitId].unk4;
+			unitId = effectUnits[unitId].unk4;
 		}
 	}
 }
@@ -3876,21 +3876,21 @@ void func_800CC090_DB040(void) {
 			EffectStripState *strip;
 
 			gDPPipeSync(displayListCursor++);
-			strip = (EffectStripState *)D_80154318[index].payload;
+			strip = (EffectStripState *)effectUnits[index].payload;
 
 			if (strip->phase < 0x14) {
-				if (D_80154318[index].unk2 >= 0) {
-					magnitude = D_80154318[index].unk2;
+				if (effectUnits[index].unk2 >= 0) {
+					magnitude = effectUnits[index].unk2;
 				} else {
-					magnitude = -D_80154318[index].unk2;
+					magnitude = -effectUnits[index].unk2;
 				}
 
 				scale = magnitude * (strip->phase / 20.0f) * 1.6666666f;
 			} else {
-				if (D_80154318[index].unk2 >= 0) {
-					magnitude = D_80154318[index].unk2;
+				if (effectUnits[index].unk2 >= 0) {
+					magnitude = effectUnits[index].unk2;
 				} else {
-					magnitude = -D_80154318[index].unk2;
+					magnitude = -effectUnits[index].unk2;
 				}
 				scale = magnitude - (((strip->phase - 0x14) / 25.0f) * 2.5f);
 			}
@@ -3927,7 +3927,7 @@ void func_800CC090_DB040(void) {
 			vertexCursor++;
 
 			vertexCursor->v.ob[0] = (strip->x - leftX);
-			vertexCursor->v.ob[1] = ((D_80154318[index].unk2 >> 1) + (strip->y - leftY));
+			vertexCursor->v.ob[1] = ((effectUnits[index].unk2 >> 1) + (strip->y - leftY));
 			vertexCursor->v.ob[2] = (strip->z - leftZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0x800;
@@ -3939,7 +3939,7 @@ void func_800CC090_DB040(void) {
 			vertexCursor++;
 
 			vertexCursor->v.ob[0] = (strip->x - rightX);
-			vertexCursor->v.ob[1] = ((D_80154318[index].unk2 >> 1) + (strip->y - rightY));
+			vertexCursor->v.ob[1] = ((effectUnits[index].unk2 >> 1) + (strip->y - rightY));
 			vertexCursor->v.ob[2] = (strip->z - rightZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
@@ -3959,7 +3959,7 @@ void func_800CC090_DB040(void) {
 				func_800B99A8_C8958(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.r, 80, 20, 0);
 			}
 
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 			if (index == -5 || index == -6) {
 				break;
 			}
@@ -3979,16 +3979,16 @@ s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 ar
 
 	unitId = AllocateEffectUnit(6, 1);
 	if (unitId != -3) {
-		D_80154318[unitId].unk2 = arg0;
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->x = (func_800038E0_44E0() % arg1) + arg3 - (arg1 / 2);
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->y = (func_800038E0_44E0() % arg1) + arg4 - (arg1 / 2);
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->z = (func_800038E0_44E0() % arg1) + arg5 - (arg1 / 2);
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->r = 0xFF;
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->g = 0xFF;
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->b = 0xFF;
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->width = arg1;
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->phase = func_800038E0_44E0() % 8;
-		((EffectSparkState *)(s32)D_80154318[unitId].payload)->lifetime = ((u8 *)&arg2)[3];
+		effectUnits[unitId].unk2 = arg0;
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->x = (func_800038E0_44E0() % arg1) + arg3 - (arg1 / 2);
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->y = (func_800038E0_44E0() % arg1) + arg4 - (arg1 / 2);
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->z = (func_800038E0_44E0() % arg1) + arg5 - (arg1 / 2);
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->r = 0xFF;
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->g = 0xFF;
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->b = 0xFF;
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->width = arg1;
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->phase = func_800038E0_44E0() % 8;
+		((EffectSparkState *)(s32)effectUnits[unitId].payload)->lifetime = ((u8 *)&arg2)[3];
 		xVelocity = (func_800038E0_44E0() % 0x46) + 0x37;
 		zVelocity.value = (func_800038E0_44E0() % 0x46) + 0x37;
 		if ((func_800038E0_44E0() % 0x14) < 0xA) {
@@ -4011,7 +4011,7 @@ void func_800CCAD4_DBA84(s16 arg0, s16 arg1, s16 arg2) {
 
 	temp_v0 = func_800CC7B0_DB760(0xF, 0x14, (func_800038E0_44E0() % 5 + 5) & 0xFF, arg0, (s32)arg1, (s32)arg2);
 	if (temp_v0 != -3) {
-		D_80154318[temp_v0].unk12 |= 0x80;
+		effectUnits[temp_v0].unk12 |= 0x80;
 	}
 }
 
@@ -4031,14 +4031,14 @@ void func_800CCB60_DBB10(void) {
 
 	if ((unitId != -5) && (unitId != -6)) {
 		do {
-			--D_80154318[unitId].unk15;
+			--effectUnits[unitId].unk15;
 
-			if (D_80154318[unitId].unk15 == 0) {
-				nextUnitId = D_80154318[unitId].unk4;
+			if (effectUnits[unitId].unk15 == 0) {
+				nextUnitId = effectUnits[unitId].unk4;
 				FreeEffectUnit(unitId, 6, 1);
 				unitId = nextUnitId;
 			} else {
-				sub = (EffectSparkState *)&D_80154318[unitId].unk8;
+				sub = (EffectSparkState *)&effectUnits[unitId].unk8;
 				if (1) {
 					if (1) {
 						if (1) {
@@ -4061,7 +4061,7 @@ void func_800CCB60_DBB10(void) {
 					sub->phase = 0;
 				}
 
-				unitId = D_80154318[unitId].unk4;
+				unitId = effectUnits[unitId].unk4;
 			}
 		} while ((unitId != -5) && (unitId != -6));
 	}
@@ -4081,7 +4081,7 @@ void func_800CCD54_DBD04(void) {
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 	if ((index != -5) && (index != -6)) {
 		do {
-			spark = (EffectSparkState *)D_80154318[index].payload;
+			spark = (EffectSparkState *)effectUnits[index].payload;
 
 			gDPPipeSync(displayListCursor++);
 			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100E880[spark->phase << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -4092,15 +4092,15 @@ void func_800CCD54_DBD04(void) {
 			dir.z = (D_80153BA0.z * 4.0f) - spark->z;
 			func_800C1024_CFFD4(&dir, &dir);
 
-			D_80153BB8.x = spark->x + (dir.x * spark->width);
-			D_80153BB8.y = spark->y + (dir.y * spark->width);
-			D_80153BB8.z = spark->z + (dir.z * spark->width);
+			effectSpawnPosition.x = spark->x + (dir.x * spark->width);
+			effectSpawnPosition.y = spark->y + (dir.y * spark->width);
+			effectSpawnPosition.z = spark->z + (dir.z * spark->width);
 			D_80153BCC = 0xFF;
-			D_80153BC8 = D_80154318[index].unk2;
+			D_80153BC8 = effectUnits[index].unk2;
 			D_80153BC4 = &spark->r;
 			func_800DB350_EA300();
 
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 		} while ((index != -5) && (index != -6));
 	}
 
@@ -4122,15 +4122,15 @@ void func_800CD0B0_DC060(u8 arg0) {
 	unitId = result;
 	if (result != -3) {
 		random = func_800038E0_44E0();
-		base = (Unk80154318Entry *)(s32)D_80154318;
+		base = (Unk80154318Entry *)(s32)effectUnits;
 		sub = (JetStreamParticleState *)(s32)base[unitId].payload;
-		D_80154318[unitId].unk2 = (random % 40) + 0x14;
+		effectUnits[unitId].unk2 = (random % 40) + 0x14;
 		sub->color[0] = 0xFF;
 		sub->color[1] = 0xFF;
 		sub->color[2] = 0xFF;
 		sub->opacity = 0xFF;
 
-		prevSub = (EffectParticlePayload *)(s32)D_80154318[prevUnitId].payload;
+		prevSub = (EffectParticlePayload *)(s32)effectUnits[prevUnitId].payload;
 		sub->position[0] = prevSub->unk0;
 		sub->position[1] = prevSub->unk2;
 		sub->position[2] = prevSub->unk4;
@@ -4158,7 +4158,7 @@ u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 			FreeEffect(sp1F);
 			return 0xFB;
 		}
-		entry = &D_80154318[temp_v0];
+		entry = &effectUnits[temp_v0];
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
 		entry->unkC = arg2;
@@ -4178,7 +4178,7 @@ void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	if (arg3 != 0xFB) {
 		if (D_80154088[arg3].unk0 != 0xFA) {
 			temp_v1 = D_80154088[arg3].unk6;
-			temp_v0 = &D_80154318[temp_v1];
+			temp_v0 = &effectUnits[temp_v1];
 			temp_v0->unkA = arg1;
 			temp_v0->unkC = arg2;
 			temp_v0->unk8 = arg0;
@@ -4214,9 +4214,9 @@ void func_800CD42C_DC3DC(u8 arg0) {
 
 	effect = &D_80154088[arg0];
 	index = effect->unk6;
-	index = D_80154318[index].unk4;
+	index = effectUnits[index].unk4;
 
-	if (((index == -5) || (index == -6)) && (D_80154318[effect->unk6].unk11 == 0)) {
+	if (((index == -5) || (index == -6)) && (effectUnits[effect->unk6].unk11 == 0)) {
 		FreeAllEffectUnits(arg0, 0);
 		FreeEffect(arg0);
 		return;
@@ -4225,25 +4225,25 @@ void func_800CD42C_DC3DC(u8 arg0) {
 	if ((index != -5) && (index != -6)) {
 		if (1) {
 			do {
-				entry = &D_80154318[index];
+				entry = &effectUnits[index];
 				sub = (JetStreamParticleState *)&entry->unk8;
 				if (entry->unk11 < 0xD) {
-					if ((effect->unk4 < 3) && (D_80154318[effect->unk6].unk11 == 0)) {
+					if ((effect->unk4 < 3) && (effectUnits[effect->unk6].unk11 == 0)) {
 						FreeAllEffectUnits(arg0, 0);
 						FreeEffect(arg0);
 						return;
 					}
 
-					nextIndex = D_80154318[index].unk4;
+					nextIndex = effectUnits[index].unk4;
 					FreeEffectUnit(index, arg0, 0);
 					index = nextIndex;
 				} else {
 					if (sub->bounced == 0) {
 						sub->opacity = sub->opacity - (func_800038E0_44E0() % 4) - 4;
-						D_80154318[index].unk2 = (func_800038E0_44E0() % 3) + D_80154318[index].unk2 + 3;
+						effectUnits[index].unk2 = (func_800038E0_44E0() % 3) + effectUnits[index].unk2 + 3;
 					} else {
 						sub->opacity = sub->opacity - (func_800038E0_44E0() % 6) - 6;
-						D_80154318[index].unk2 = (func_800038E0_44E0() % 6) + D_80154318[index].unk2 + 6;
+						effectUnits[index].unk2 = (func_800038E0_44E0() % 6) + effectUnits[index].unk2 + 6;
 					}
 
 					sub->position[0] += sub->velocity[0];
@@ -4263,14 +4263,14 @@ void func_800CD42C_DC3DC(u8 arg0) {
 						}
 					}
 
-					index = D_80154318[index].unk4;
+					index = effectUnits[index].unk4;
 				}
 
 			} while ((index != -5) && (index != -6));
 		}
 	}
 
-	if (D_80154318[effect->unk6].unk11 == 1) {
+	if (effectUnits[effect->unk6].unk11 == 1) {
 		func_800CD0B0_DC060(arg0);
 	}
 }
@@ -4279,7 +4279,7 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	s16 index;
 
 	index = D_8015408E[arg0].unk0;
-	index = D_80154318[index].unk4;
+	index = effectUnits[index].unk4;
 
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
@@ -4289,15 +4289,15 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	D_80153BCE = 0x20;
 
 	while ((index != -5) && (index != -6)) {
-		D_80153BB8.x = (f32)D_80154318[index].unk8;
-		D_80153BB8.y = (f32)D_80154318[index].unkA;
-		D_80153BB8.z = (f32)D_80154318[index].unkC;
-		D_80153BC4 = &D_80154318[index].unkE;
-		D_80153BC8 = (f32)D_80154318[index].unk2;
-		D_80153BCC = D_80154318[index].unk11;
+		effectSpawnPosition.x = (f32)effectUnits[index].unk8;
+		effectSpawnPosition.y = (f32)effectUnits[index].unkA;
+		effectSpawnPosition.z = (f32)effectUnits[index].unkC;
+		D_80153BC4 = &effectUnits[index].unkE;
+		D_80153BC8 = (f32)effectUnits[index].unk2;
+		D_80153BCC = effectUnits[index].unk11;
 		func_800DB350_EA300();
 		D_80156EDA += 4;
-		index = D_80154318[index].unk4;
+		index = effectUnits[index].unk4;
 	}
 }
 
@@ -4307,7 +4307,7 @@ void func_800CDA98_DCA48(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 	temp_v0 = AllocateEffectUnit(9, 1);
 	if (temp_v0 != -3) {
-		entry = &D_80154318[temp_v0];
+		entry = &effectUnits[temp_v0];
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
 		entry->unkC = arg2;
@@ -4323,7 +4323,7 @@ s16 func_800CDB40_DCAF0(s16 arg0, s16 arg1, s16 arg2) {
 
 	index = AllocateEffectUnit(9, 1);
 	if (index != -3) {
-		entry = &D_80154318[index];
+		entry = &effectUnits[index];
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
 		entry->unkC = arg2;
@@ -4352,17 +4352,17 @@ void func_800CDBF4_DCBA4(void)
 			s16 temp_t5;
 			s16 temp_a2;
 			EffectParticlePayload *temp_s0;
-			temp_s0 = (EffectParticlePayload *)(&D_80154318[var_s2].unk8);
-			if (D_80154318[var_s2].unk11 == 1)
+			temp_s0 = (EffectParticlePayload *)(&effectUnits[var_s2].unk8);
+			if (effectUnits[var_s2].unk11 == 1)
 			{
-				var_s2 = D_80154318[var_s2].unk4;
+				var_s2 = effectUnits[var_s2].unk4;
 			}
 			else if ((*((s16 *)(&temp_s0->unk6))) == 0)
 			{
 				func_80124170_133120(temp_s0->unk0, temp_s0->unk2, temp_s0->unk4, 0x2711, 0x300, NULL);
 				func_800DFBA8_EEB58(temp_s0->unk0, temp_s0->unk2, temp_s0->unk4, 0xB4, 6);
 				func_800DDF18_ECEC8(temp_s0->unk8);
-				temp_s0_2 = D_80154318[var_s2].unk4;
+				temp_s0_2 = effectUnits[var_s2].unk4;
 				FreeEffectUnit(var_s2, 9, 1);
 				var_s2 = temp_s0_2;
 			}
@@ -4371,7 +4371,7 @@ void func_800CDBF4_DCBA4(void)
 				temp_a2 = temp_s0->unk0;
 				temp_t5 = temp_s0->unk4;
 				*((s16 *)(&temp_s0->unk6)) -= 1;
-				var_s2 = D_80154318[var_s2].unk4;
+				var_s2 = effectUnits[var_s2].unk4;
 				func_801371B8_146168(temp_s0, 0xFE, temp_a2, temp_s0->unk2, temp_s0->unk4, -1.0f);
 			}
 		} while ((var_s2 != (-5)) && (var_s2 != (-6)));
@@ -4407,8 +4407,8 @@ void func_800CDDE4_DCD94(void) {
 		do {
 			gDPPipeSync(displayListCursor++);
 
-			position = &D_80154318[index].positionVector;
-			if (D_80154318[index].unk11 == 1) {
+			position = &effectUnits[index].positionVector;
+			if (effectUnits[index].unk11 == 1) {
 				rotation.components[0] = 0;
 				rotation.components[1] = 0;
 				rotation.unsignedComponents[2] = 0x8000;
@@ -4430,7 +4430,7 @@ void func_800CDDE4_DCD94(void) {
 			gSPDisplayList(displayListCursor++, D_5033E00);
 			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 			D_80156EDA += 0x1E;
 		} while ((index != -6) && (index != -5));
 	}
@@ -4453,12 +4453,12 @@ u8 func_800CE040_DCFF0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 			FreeEffect(sp1F);
 			return 0xFBU;
 		}
-		D_80154318[temp_v0].unk8 = arg0;
-		D_80154318[temp_v0].unkA = arg1;
-		D_80154318[temp_v0].unkC = arg2;
-		*((s16 *)(&D_80154318[temp_v0].unkE)) = arg3;
-		*((s16 *)(&D_80154318[temp_v0].unk10)) = arg4;
-		D_80154318[temp_v0].unk12 = arg5;
+		effectUnits[temp_v0].unk8 = arg0;
+		effectUnits[temp_v0].unkA = arg1;
+		effectUnits[temp_v0].unkC = arg2;
+		*((s16 *)(&effectUnits[temp_v0].unkE)) = arg3;
+		*((s16 *)(&effectUnits[temp_v0].unk10)) = arg4;
+		effectUnits[temp_v0].unk12 = arg5;
 	}
 	return sp1F;
 }
@@ -4470,7 +4470,7 @@ s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 9) {
 		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
-			temp_v1 = &D_80154318[temp_v0];
+			temp_v1 = &effectUnits[temp_v0];
 			temp_v1->unk8 = arg1;
 			temp_v1->unkA = arg2;
 			temp_v1->unkC = arg3;
@@ -4506,11 +4506,11 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 		return;
 	}
 
-	savedParticle = &D_80154318[D_80154088[groupIndex].unk8].fallingRibbon;
+	savedParticle = &effectUnits[D_80154088[groupIndex].unk8].fallingRibbon;
 	func_80137368_146318(savedParticle->position.x, savedParticle->position.y, savedParticle->position.z, 8, groupId);
 	if ((index != -5) && (index != -6)) {
 		while (1) {
-			particle = &D_80154318[index].fallingRibbon;
+			particle = &effectUnits[index].fallingRibbon;
 			savedParticle = particle;
 			particle->velocity.y -= 5;
 			if (particle->velocity.y < -20) {
@@ -4536,7 +4536,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					return;
 				}
 
-				scratch = D_80154318[index].unk4;
+				scratch = effectUnits[index].unk4;
 				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
 				if (((buildingInstances[buildingIndex].unk8 >> 0xC) & 0x10) && ((func_800038E0_44E0() % 3) == 0)) {
@@ -4565,7 +4565,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					return;
 				}
 
-				scratch = D_80154318[index].unk4;
+				scratch = effectUnits[index].unk4;
 				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
 			} else if (value <= heights[0]) {
@@ -4582,11 +4582,11 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					return;
 				}
 
-				scratch = D_80154318[index].unk4;
+				scratch = effectUnits[index].unk4;
 				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
 			} else {
-				index = D_80154318[index].unk4;
+				index = effectUnits[index].unk4;
 			}
 
 			if ((index == -5) || (index == -6)) {
@@ -4613,9 +4613,9 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 	gDPPipeSync(displayListCursor++);
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100BD00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-	entry = &D_80154318[index];
+	entry = &effectUnits[index];
 	nextIndex = entry->unk4;
-	nextEntry = &D_80154318[nextIndex];
+	nextEntry = &effectUnits[nextIndex];
 	if (nextEntry->unk8 < entry->unk8) {
 		zOffset = 0xF;
 		if (nextEntry->unkC < entry->unkC) {
@@ -4634,7 +4634,7 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 
 	if ((index != -5) && (index != -6)) {
 		do {
-			entry = &D_80154318[index];
+			entry = &effectUnits[index];
 			nextIndex = entry->unk4;
 			if (nextIndex != -5) {
 
@@ -4666,7 +4666,7 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 				vertexCursor->v.cn[3] = 0xB4;
 
 				vertexCursor++;
-				nextPosition = (Vec3s *)(s32)D_80154318[nextIndex].payload;
+				nextPosition = (Vec3s *)(s32)effectUnits[nextIndex].payload;
 				vertexCursor->v.ob[0] = nextPosition->x;
 				vertexCursor->v.ob[1] = nextPosition->y - (func_800038E0_44E0() % 5) - 0xF;
 				vertexCursor->v.ob[2] = nextPosition->z;
@@ -4768,7 +4768,7 @@ void func_800CEE00_DDDB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		return;
 	}
 
-	entry = &D_80154318[idx];
+	entry = &effectUnits[idx];
 	entry->unk2 = arg3 / 50 + 0x19;
 	entry->unk8 = arg0;
 	entry->unkA = arg1;
@@ -4808,15 +4808,15 @@ void func_800CF070_DE020(void) {
 		return;
 	}
 	while (var_s0 != -5 && var_s0 != -6) {
-		p = (u8 *)&D_80154318[var_s0].unk8;
-		if (D_80154318[var_s0].unk14 < 8) {
-			temp_s1 = D_80154318[var_s0].unk4;
+		p = (u8 *)&effectUnits[var_s0].unk8;
+		if (effectUnits[var_s0].unk14 < 8) {
+			temp_s1 = effectUnits[var_s0].unk4;
 			FreeEffectUnit(var_s0, 8, 1);
 			var_s0 = temp_s1;
 		} else {
 			p[0xC] = (u8)(p[0xC] - 4);
 			*(s16 *)&p[0x2] = (s16)(p[0xB] + *(s16 *)&p[0x2]);
-			var_s0 = D_80154318[var_s0].unk4;
+			var_s0 = effectUnits[var_s0].unk4;
 		}
 	}
 }
@@ -4825,9 +4825,9 @@ void func_800CF174_DE124(Vec3f *arg0, u8 arg1) {
 	gDPPipeSync(displayListCursor++);
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_8013DCF0_14CCA0[arg1]), G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPPipeSync(displayListCursor++);
-	D_80153BB8.x = arg0->x;
-	D_80153BB8.y = arg0->y;
-	D_80153BB8.z = arg0->z;
+	effectSpawnPosition.x = arg0->x;
+	effectSpawnPosition.y = arg0->y;
+	effectSpawnPosition.z = arg0->z;
 	func_800DB350_EA300();
 	D_80156EDA += 4;
 }
@@ -4859,7 +4859,7 @@ void func_800CF2E0_DE290(void) {
 	if ((index != -6) && (index != -5)) {
 		scale = 0.33333;
 		do {
-			entry = &D_80154318[index];
+			entry = &effectUnits[index];
 			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)entry->unk2, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f),
 			0x4000 - cameraViewYaw) != 0) {
 				gDPPipeSync(displayListCursor++);
@@ -4873,8 +4873,8 @@ void func_800CF2E0_DE290(void) {
 
 				gDPSetEnvColor(displayListCursor++, 0xFF, 0xFF, 0xFF, ribbon->unkC);
 
-				D_80153BC8 = (f32)D_80154318[index].unk2;
-				extent = D_80154318[index].unk2 * 3.0;
+				D_80153BC8 = (f32)effectUnits[index].unk2;
+				extent = effectUnits[index].unk2 * 3.0;
 				D_80153BCC = ribbon->unkC;
 				D_80153BC4 = &ribbon->unk6;
 				func_800C1128_D00D8(extent, &D_80153AB8.up, &left);
@@ -4923,7 +4923,7 @@ void func_800CF2E0_DE290(void) {
 				}
 			}
 
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 		} while ((index != -6) && (index != -5));
 	}
 }
@@ -4934,7 +4934,7 @@ void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 
 	idx = AllocateEffectUnit(0xA, 1);
 	if (idx != -3) {
-		entry = &D_80154318[idx];
+		entry = &effectUnits[idx];
 		entry->unk2 = arg3;
 		((u8 *)entry)[0x18] = arg7;
 		entry->unkA = arg1;
@@ -4971,7 +4971,7 @@ void func_800CF948_DE8F8(void) {
 	}
 
 	while (curr != -5 && curr != -6) {
-		Unk80154318Entry *entry = &D_80154318[curr];
+		Unk80154318Entry *entry = &effectUnits[curr];
 		AnimatedFlareState *flare = &entry->animatedFlare;
 		s16 temp_s1;
 
@@ -5046,7 +5046,7 @@ void func_800CF948_DE8F8(void) {
 			}
 		}
 
-		curr = D_80154318[curr].unk4;
+		curr = effectUnits[curr].unk4;
 	}
 }
 
@@ -5074,18 +5074,18 @@ void func_800CFD84_DED34(void) {
 
 	if (curr != -6 && curr != -5) {
 		do {
-			flare = &D_80154318[curr].animatedFlare;
+			flare = &effectUnits[curr].animatedFlare;
 
 			if (flare->age >= 9) {
 
 				if (flare->age < 20) {
-					scale.unk0 = (f32)(D_80154318[curr].unk2 >= 0 ? D_80154318[curr].unk2 : -D_80154318[curr].unk2) * (1.6666666f * (f32)(flare->age - 5));
-					scale.unk2 = (f32)(D_80154318[curr].unk2 >= 0 ? D_80154318[curr].unk2 : -D_80154318[curr].unk2) * (1.6666666f * (f32)(flare->age - 5));
-					scale.unk4 = (f32)(D_80154318[curr].unk2 >= 0 ? D_80154318[curr].unk2 : -D_80154318[curr].unk2) * (1.6666666f * (f32)(flare->age - 5));
+					scale.unk0 = (f32)(effectUnits[curr].unk2 >= 0 ? effectUnits[curr].unk2 : -effectUnits[curr].unk2) * (1.6666666f * (f32)(flare->age - 5));
+					scale.unk2 = (f32)(effectUnits[curr].unk2 >= 0 ? effectUnits[curr].unk2 : -effectUnits[curr].unk2) * (1.6666666f * (f32)(flare->age - 5));
+					scale.unk4 = (f32)(effectUnits[curr].unk2 >= 0 ? effectUnits[curr].unk2 : -effectUnits[curr].unk2) * (1.6666666f * (f32)(flare->age - 5));
 				} else {
-					scale.unk0 = (f32)(D_80154318[curr].unk2 >= 0 ? D_80154318[curr].unk2 : -D_80154318[curr].unk2) * (25.0f + 2.5f * (f32)(20 - flare->age));
-					scale.unk2 = (f32)(D_80154318[curr].unk2 >= 0 ? D_80154318[curr].unk2 : -D_80154318[curr].unk2) * (25.0f + 2.5f * (f32)(20 - flare->age));
-					scale.unk4 = (f32)(D_80154318[curr].unk2 >= 0 ? D_80154318[curr].unk2 : -D_80154318[curr].unk2) * (25.0f + 2.5f * (f32)(20 - flare->age));
+					scale.unk0 = (f32)(effectUnits[curr].unk2 >= 0 ? effectUnits[curr].unk2 : -effectUnits[curr].unk2) * (25.0f + 2.5f * (f32)(20 - flare->age));
+					scale.unk2 = (f32)(effectUnits[curr].unk2 >= 0 ? effectUnits[curr].unk2 : -effectUnits[curr].unk2) * (25.0f + 2.5f * (f32)(20 - flare->age));
+					scale.unk4 = (f32)(effectUnits[curr].unk2 >= 0 ? effectUnits[curr].unk2 : -effectUnits[curr].unk2) * (25.0f + 2.5f * (f32)(20 - flare->age));
 				}
 
 				if (func_800B93AC_C835C(flare->position[0], flare->position[2], (u16)scale.unk0,
@@ -5118,7 +5118,7 @@ void func_800CFD84_DED34(void) {
 				}
 			}
 
-			curr = D_80154318[curr].unk4;
+			curr = effectUnits[curr].unk4;
 		} while (curr != -6 && curr != -5);
 	}
 }
@@ -5137,19 +5137,19 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 		effectId = AllocateEffectUnit(7, 1);
 		if (effectId != -3) {
-			func_801371B8_146168((SmokePuffState *)(s32)D_80154318[effectId].payload, 0x188, arg0, arg1, arg2, 0.8f);
+			func_801371B8_146168((SmokePuffState *)(s32)effectUnits[effectId].payload, 0x188, arg0, arg1, arg2, 0.8f);
 
-			D_80154318[effectId].unk2 = arg3;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->position[0] = arg0;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->position[1] = arg1;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->position[2] = arg2;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->color[0] = arg4;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->color[1] = arg5;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->color[2] = arg6;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->kind = 0;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->opacity = 0xFF;
-			((SmokePuffState *)(s32)D_80154318[effectId].payload)->childEffect = func_800DDB60_ECB10(arg0, arg1, arg2, 9, arg3 / 6);
-			func_800DDE90_ECE40(((SmokePuffState *)(s32)D_80154318[effectId].payload)->childEffect, (s8)(arg3 / 30), 0);
+			effectUnits[effectId].unk2 = arg3;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->position[0] = arg0;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->position[1] = arg1;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->position[2] = arg2;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->color[0] = arg4;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->color[1] = arg5;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->color[2] = arg6;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->kind = 0;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->opacity = 0xFF;
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect = func_800DDB60_ECB10(arg0, arg1, arg2, 9, arg3 / 6);
+			func_800DDE90_ECE40(((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect, (s8)(arg3 / 30), 0);
 
 			if (D_80156ED8 == 1) {
 				burstCount = 2;
@@ -5209,7 +5209,7 @@ void func_800D0C00_DFBB0(void) {
 	}
 
 	while (index != -5 && index != -6) {
-		Unk80154318Entry *entry = &D_80154318[index];
+		Unk80154318Entry *entry = &effectUnits[index];
 		SmokePuffState *puff = &entry->smokePuff;
 		s32 age;
 		s32 checkedAge;
@@ -5217,7 +5217,7 @@ void func_800D0C00_DFBB0(void) {
 		s32 value;
 
 		if (entry->smokePuff.kind & 0x80) {
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 			continue;
 		}
 
@@ -5269,7 +5269,7 @@ void func_800D0C00_DFBB0(void) {
 			}
 		}
 
-		index = D_80154318[index].unk4;
+		index = effectUnits[index].unk4;
 	}
 }
 
@@ -5284,16 +5284,16 @@ s16 func_800D0DE4_DFD94(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 		sp2E = AllocateEffectUnit(7, 1);
 		if (sp2E != -3) {
-			D_80154318[sp2E].unk2 = arg3;
-			*(u8 *)&D_80154318[sp2E].unk12 = 0xFF;
-			D_80154318[sp2E].unk11 = 0xFF;
-			D_80154318[sp2E].unk8 = arg0;
-			D_80154318[sp2E].unkA = arg1;
-			D_80154318[sp2E].unkC = arg2;
-			D_80154318[sp2E].unkE = arg4;
-			D_80154318[sp2E].unkF = arg5;
-			D_80154318[sp2E].unk10 = arg6;
-			sp24 = (u8 *)&D_80154318[sp2E].unk8;
+			effectUnits[sp2E].unk2 = arg3;
+			*(u8 *)&effectUnits[sp2E].unk12 = 0xFF;
+			effectUnits[sp2E].unk11 = 0xFF;
+			effectUnits[sp2E].unk8 = arg0;
+			effectUnits[sp2E].unkA = arg1;
+			effectUnits[sp2E].unkC = arg2;
+			effectUnits[sp2E].unkE = arg4;
+			effectUnits[sp2E].unkF = arg5;
+			effectUnits[sp2E].unk10 = arg6;
+			sp24 = (u8 *)&effectUnits[sp2E].unk8;
 			sp24[0xB] = func_800DDB60_ECB10(arg0, arg1, arg2, 9, (s32)arg3 / 2);
 			func_800DDE90_ECE40(sp24[0xB], 0, 0);
 			func_800DDE54_ECE04(sp24[0xB], 0);
@@ -5305,7 +5305,7 @@ s16 func_800D0DE4_DFD94(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 
 void func_800D0F5C_DFF0C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (arg0 != -3) {
-		Unk80154318Entry *entry = &D_80154318[arg0];
+		Unk80154318Entry *entry = &effectUnits[arg0];
 		entry->unk8 = arg1;
 		entry->unkA = arg2;
 		entry->unkC = arg3;
@@ -5315,15 +5315,15 @@ void func_800D0F5C_DFF0C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 void func_800D0FE0_DFF90(s16 arg0, u16 arg1) {
 	if (arg0 != -3) {
-		D_80154318[arg0].unk2 = arg1;
-		func_800DDDE4_ECD94(*(u8 *)((u8 *)&D_80154318[arg0] + 0x13), (arg1 / 2));
+		effectUnits[arg0].unk2 = arg1;
+		func_800DDDE4_ECD94(*(u8 *)((u8 *)&effectUnits[arg0] + 0x13), (arg1 / 2));
 	}
 }
 
 void func_800D1054_E0004(s16 arg0) {
 	Unk80154318Entry *entry;
 	if (arg0 != -3) {
-		entry = &D_80154318[arg0];
+		entry = &effectUnits[arg0];
 		func_800DDE90_ECE40(*(u8 *)((u8 *)entry + 0x13), -0x1E, 0);
 		func_800DDE54_ECE04(*(u8 *)((u8 *)entry + 0x13), 0x28);
 		FreeEffectUnit(arg0, 7, 1);
@@ -5358,7 +5358,7 @@ void func_800D10D0_E0080(void) {
 	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM2);
 
 	while ((index != -6) && (index != -5)) {
-		entry = &D_80154318[index];
+		entry = &effectUnits[index];
 		puff = &entry->smokePuff;
 		if (entry->smokePuff.kind < 3) {
 			size = (entry->unk2 * puff->kind) / 2;
@@ -5418,7 +5418,7 @@ void func_800D10D0_E0080(void) {
 			func_800B2354_C1304(origin, color, size, 0x12C);
 		}
 
-		index = D_80154318[index].unk4;
+		index = effectUnits[index].unk4;
 	}
 }
 
@@ -5466,7 +5466,7 @@ s32 func_800D16BC_E066C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 					FreeEffect(effectIndex);
 					return 0xFB;
 				}
-				entry = &D_80154318[entryIndex];
+				entry = &effectUnits[entryIndex];
 				entry->unkE = arg6;
 				entry->unkF = 1;
 				entry->unk8 = arg0 + (stepX * segment);
@@ -5517,9 +5517,9 @@ void func_800D1A94_E0A44(u8 arg0) {
 
 	lastIndex = -1;
 	while (var_a1 != -5 && var_a1 != -6) {
-			sp34 = &D_80154318[var_a1].ringVisual;
-			if (D_80154318[var_a1].unkE == lastIndex) {
-				var_a1 = D_80154318[var_a1].unk4;
+			sp34 = &effectUnits[var_a1].ringVisual;
+			if (effectUnits[var_a1].unkE == lastIndex) {
+				var_a1 = effectUnits[var_a1].unk4;
 			} else {
 				if (sp34->opacity == 0) {
 					FreeAllEffectUnits(arg0, 0);
@@ -5527,19 +5527,19 @@ void func_800D1A94_E0A44(u8 arg0) {
 					return;
 				}
 				sp34->opacity--;
-				var_a1 = D_80154318[var_a1].unk4;
+				var_a1 = effectUnits[var_a1].unk4;
 			}
 	}
 
-	sp34 = &D_80154318[D_80154088[arg0].unk6].ringVisual;
+	sp34 = &effectUnits[D_80154088[arg0].unk6].ringVisual;
 	white = sp34->position[0] * 0 + 0xFF;
 	sp38.b = 0xFF;
 	sp38.g = white;
 	sp38.r = white;
 	sp40.x = sp34->position[0];
 	sp40.z = sp34->position[2];
-	sp3C.x = D_80154318[D_80154088[arg0].unk8].unk8;
-	sp3C.z = D_80154318[D_80154088[arg0].unk8].unkC;
+	sp3C.x = effectUnits[D_80154088[arg0].unk8].unk8;
+	sp3C.z = effectUnits[D_80154088[arg0].unk8].unkC;
 	func_800B1A68_C0A18(&sp40, &sp3C, &sp38);
 	func_80137368_146318(sp34->position[0], sp34->position[1], sp34->position[2], 7, arg0);
 }
@@ -5596,7 +5596,7 @@ void func_800D1C24_E0BD4(u8 arg0)
 	texCoord = 0x800;
 	if (index != -5 && index != -6)
 	{
-		repeats = D_80154318[index].unkF;
+		repeats = effectUnits[index].unkF;
 	}
 	while (repeats--)
 	{
@@ -5608,7 +5608,7 @@ void func_800D1C24_E0BD4(u8 arg0)
 			{
 				spread = 0.0f - spread;
 			}
-			position = (Unk80052B40 *)(s32)&D_80154318[index].positionVector;
+			position = (Unk80052B40 *)(s32)&effectUnits[index].positionVector;
 			curX = position->unk0 + spread;
 			curX2 = position->unk0 - spread;
 			spread = ((func_800038E0_44E0() % 5) * 4) + 0x14;
@@ -5633,7 +5633,7 @@ void func_800D1C24_E0BD4(u8 arg0)
 		{
 			do
 			{
-				nextIndex = D_80154318[index].unk4;
+				nextIndex = effectUnits[index].unk4;
 				if (nextIndex != -5)
 				{
 					gDPPipeSync(displayListCursor++);
@@ -5681,7 +5681,7 @@ void func_800D1C24_E0BD4(u8 arg0)
 					{
 						spread = 0.0f - spread;
 					}
-					position = (Unk80052B40 *)(s32)&D_80154318[nextIndex].positionVector;
+					position = (Unk80052B40 *)(s32)&effectUnits[nextIndex].positionVector;
 					nextX = position->unk0 + spread;
 					nextX2 = position->unk0 - spread;
 					spread = ((func_800038E0_44E0() % 5) * 4) + 0x14;
@@ -5760,9 +5760,9 @@ s16 func_800D249C_E144C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 
 	sp26 = AllocateDoubleEffectUnit(0xB, 1);
 	if (sp26 != -3) {
-		entry = &D_80154318[sp26];
+		entry = &effectUnits[sp26];
 		child_idx = entry->unk4;
-		child = &D_80154318[child_idx];
+		child = &effectUnits[child_idx];
 		entry->unk2 = arg3;
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
@@ -5822,7 +5822,7 @@ void func_800D25D0_E1580(void) {
 	}
 
 	do {
-		entry = &D_80154318[index];
+		entry = &effectUnits[index];
 		linkedIndex = entry->unk4;
 		visual = &entry->ringVisual;
 		if (entry->unkF != 0) {
@@ -5831,7 +5831,7 @@ void func_800D25D0_E1580(void) {
 			dz = (vehicle->unk4 - visual->positionVector.z) >> 2;
 			distance = (dx * dx) + (dz * dz);
 			cachedDistance = distance;
-			ring = (RingEmitterState *)(s32)D_80154318[linkedIndex].payload;
+			ring = (RingEmitterState *)(s32)effectUnits[linkedIndex].payload;
 
 			width = ring->width;
 			if ((f64)distance < ((f64)(width * width) / 12.0)) {
@@ -5853,7 +5853,7 @@ void func_800D25D0_E1580(void) {
 		}
 
 		opacity = visual->opacity;
-		linkedEntry = &D_80154318[linkedIndex];
+		linkedEntry = &effectUnits[linkedIndex];
 		ring = (RingEmitterState *)(s32)linkedEntry->payload;
 		if (opacity >= 3) {
 			visual->opacity = opacity - 3;
@@ -5895,7 +5895,7 @@ void func_800D25D0_E1580(void) {
 			linkedEntry->unk2 = entry->unk2;
 		}
 
-		index = D_80154318[linkedIndex].unk4;
+		index = effectUnits[linkedIndex].unk4;
 	} while (index != -5 && index != -6);
 }
 
@@ -5977,42 +5977,42 @@ void func_800D2ECC_E1E7C(void) {
 	}
 
 	do {
-		linkedIndex = D_80154318[index].unk4;
-		if (func_800B93AC_C835C(D_80154318[index].unk8, D_80154318[index].unkC, (D_80154318[linkedIndex].unkA + D_80154318[linkedIndex].unk8) & 0xFFFF, (D_80047954 * 4.0f),
+		linkedIndex = effectUnits[index].unk4;
+		if (func_800B93AC_C835C(effectUnits[index].unk8, effectUnits[index].unkC, (effectUnits[linkedIndex].unkA + effectUnits[linkedIndex].unk8) & 0xFFFF, (D_80047954 * 4.0f),
 			(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 			slice = 0;
-			ring = (RingEmitterState *)(s32)D_80154318[linkedIndex].payload;
-			visual = (RingVisualState *)(s32)D_80154318[index].payload;
+			ring = (RingEmitterState *)(s32)effectUnits[linkedIndex].payload;
+			visual = (RingVisualState *)(s32)effectUnits[index].payload;
 			func_800D2AB0_E1A60((visual->positionVector.x - (ring->width / 2)), (visual->positionVector.x + (ring->width / 2)), (visual->positionVector.z + ring->height),
-				(visual->positionVector.z + ring->height), visual->positionVector.y, D_80154318[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
+				(visual->positionVector.z + ring->height), visual->positionVector.y, effectUnits[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x + (ring->width / 2)), (visual->positionVector.x + ring->width),
 				(visual->positionVector.z + ring->height), (visual->positionVector.z + (ring->height / 2)), visual->positionVector.y,
-				D_80154318[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
+				effectUnits[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x + ring->width), (visual->positionVector.x + ring->width), (visual->positionVector.z + (ring->height / 2)),
-				(visual->positionVector.z - (ring->height / 2)), visual->positionVector.y, D_80154318[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice],
+				(visual->positionVector.z - (ring->height / 2)), visual->positionVector.y, effectUnits[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice],
 				visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x + ring->width), (visual->positionVector.x + (ring->width / 2)),
 				(visual->positionVector.z - (ring->height / 2)), (visual->positionVector.z - ring->height), visual->positionVector.y,
-				D_80154318[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
+				effectUnits[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x + (ring->width / 2)), (visual->positionVector.x - (ring->width / 2)), (visual->positionVector.z - ring->height),
-				(visual->positionVector.z - ring->height), visual->positionVector.y, D_80154318[linkedIndex].unk2 + visual->positionVector.y,
+				(visual->positionVector.z - ring->height), visual->positionVector.y, effectUnits[linkedIndex].unk2 + visual->positionVector.y,
 				ring->textureSlices[slice], visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x - (ring->width / 2)), (visual->positionVector.x - ring->width),
 				(visual->positionVector.z - ring->height), (visual->positionVector.z - (ring->height / 2)), visual->positionVector.y,
-				D_80154318[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
+				effectUnits[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x - ring->width), (visual->positionVector.x - ring->width), (visual->positionVector.z - (ring->height / 2)),
-				(visual->positionVector.z + (ring->height / 2)), visual->positionVector.y, D_80154318[linkedIndex].unk2 + visual->positionVector.y,
+				(visual->positionVector.z + (ring->height / 2)), visual->positionVector.y, effectUnits[linkedIndex].unk2 + visual->positionVector.y,
 				ring->textureSlices[slice], visual->paletteIndex);
 			slice++;
 			func_800D2AB0_E1A60((visual->positionVector.x - ring->width), (visual->positionVector.x - (ring->width / 2)),
 				(visual->positionVector.z + (ring->height / 2)), (visual->positionVector.z + ring->height), visual->positionVector.y,
-				D_80154318[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
+				effectUnits[linkedIndex].unk2 + visual->positionVector.y, ring->textureSlices[slice], visual->paletteIndex);
 			color[0] = D_8013E108_14D0B8.colors[visual->paletteIndex][0] - (func_800038E0_44E0() % 0x1E);
 			color[1] = D_8013E108_14D0B8.colors[visual->paletteIndex][1] - (func_800038E0_44E0() % 0x1E);
 			color[2] = D_8013E108_14D0B8.colors[visual->paletteIndex][2] - (func_800038E0_44E0() % 0x1E);
@@ -6020,7 +6020,7 @@ void func_800D2ECC_E1E7C(void) {
 			screenPosition[1] = visual->positionVector.z;
 			func_800B2354_C1304(screenPosition, color, ring->width, 0x200);
 		}
-		index = D_80154318[linkedIndex].unk4;
+		index = effectUnits[linkedIndex].unk4;
 	} while (index != -5 && index != -6);
 }
 
@@ -6032,7 +6032,7 @@ void func_800D3614_E25C4(u8 arg0) {
 	}
 
 	while (1) {
-		if (*(s16*)&D_80154318[index].unk10 == arg0) {
+		if (*(s16*)&effectUnits[index].unk10 == arg0) {
 			BuildingInstance *inst = &buildingInstances[arg0];
 			u32 shifted;
 			u32 value;
@@ -6044,8 +6044,8 @@ void func_800D3614_E25C4(u8 arg0) {
 			return;
 		}
 
-		index = D_80154318[index].unk4;
-		index = D_80154318[index].unk4;
+		index = effectUnits[index].unk4;
+		index = effectUnits[index].unk4;
 		if (index == -5 || index == -6) {
 			return;
 		}
@@ -6076,14 +6076,14 @@ void func_800D36EC_E269C(void) {
 		}
 		if ((var_v0 != -5) && (var_v0 != -6)) {
 			do {
-				temp_s3 = D_80154318[var_v0].unk2;
-				if (func_800B93AC_C835C(D_80154318[var_v0].unk8, D_80154318[var_v0].unkC, temp_s3 & 0xFFFF, (D_80047954 * 4.0f),
+				temp_s3 = effectUnits[var_v0].unk2;
+				if (func_800B93AC_C835C(effectUnits[var_v0].unk8, effectUnits[var_v0].unkC, temp_s3 & 0xFFFF, (D_80047954 * 4.0f),
 					(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 					if ((func_800038E0_44E0() % 20) < 4) {
 						temp_s2 = func_800038E0_44E0() & 0xFFFF;
 						temp_s1 = func_800038E0_44E0() & 0xFFFF;
 						lastRandom = func_800038E0_44E0();
-						position = (Unk80052B40 *)(s32)D_80154318[var_v0].payload;
+						position = (Unk80052B40 *)(s32)effectUnits[var_v0].payload;
 						temp_v1 = temp_s3 / 2;
 						temp_v0 = func_800DDB60_ECB10((((temp_s2 % temp_s3) + position->unk0) - temp_v1), (position->unk2 + 0xA),
 							(((temp_s1 % temp_s3) + position->unk4) - temp_v1), 3,
@@ -6097,7 +6097,7 @@ void func_800D36EC_E269C(void) {
 						}
 					}
 					if ((func_800038E0_44E0() % 60) < 5) {
-						position = (Unk80052B40 *)(s32)D_80154318[var_v0].payload;
+						position = (Unk80052B40 *)(s32)effectUnits[var_v0].payload;
 						temp_s7 = func_800038E0_44E0() & 0xFFFF;
 						temp_s4 = func_800038E0_44E0() & 0xFFFF;
 						temp_s5 = func_800038E0_44E0() & 0xFFFF;
@@ -6116,7 +6116,7 @@ void func_800D36EC_E269C(void) {
 						}
 					}
 				}
-				var_v0 = D_80154318[var_v0].unk4;
+				var_v0 = effectUnits[var_v0].unk4;
 			} while (var_v0 != -5 && var_v0 != -6);
 		}
 	}
@@ -6128,14 +6128,14 @@ s16 func_800D3C88_E2C38(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 
 	slot = AllocateEffectUnit(0xE, 1);
 	if (slot != -3) {
-		D_80154318[slot].unk2 = 6;
-		D_80154318[slot].unk8 = arg0;
-		D_80154318[slot].unkA = arg1;
-		D_80154318[slot].unkC = arg2;
-		D_80154318[slot].unk14 = 0;
-		*(s16*)&D_80154318[slot].unkE = arg3;
-		*(s16*)&D_80154318[slot].unk10 = arg4;
-		D_80154318[slot].unk12 = arg5;
+		effectUnits[slot].unk2 = 6;
+		effectUnits[slot].unk8 = arg0;
+		effectUnits[slot].unkA = arg1;
+		effectUnits[slot].unkC = arg2;
+		effectUnits[slot].unk14 = 0;
+		*(s16*)&effectUnits[slot].unkE = arg3;
+		*(s16*)&effectUnits[slot].unk10 = arg4;
+		effectUnits[slot].unk12 = arg5;
 		func_800DDB60_ECB10(arg0, arg1, arg2, 0xD, 0x19);
 	}
 	return slot;
@@ -6152,14 +6152,14 @@ void func_800D3D40_E2CF0(void) {
 		return;
 	}
 	while (var_s0 != -5 && var_s0 != -6) {
-		p = (u8 *)&D_80154318[var_s0].unk8;
-		if (D_80154318[var_s0].unk14 == 9) {
-			temp_s1 = D_80154318[var_s0].unk4;
+		p = (u8 *)&effectUnits[var_s0].unk8;
+		if (effectUnits[var_s0].unk14 == 9) {
+			temp_s1 = effectUnits[var_s0].unk4;
 			FreeEffectUnit(var_s0, 0xE, 1);
 			var_s0 = temp_s1;
 		} else {
 			p[0xC] = (u8)(p[0xC] + 1);
-			var_s0 = D_80154318[var_s0].unk4;
+			var_s0 = effectUnits[var_s0].unk4;
 		}
 	}
 }
@@ -6271,7 +6271,7 @@ void func_800D45B4_E3564(void) {
 		Unk80154318Entry *entry;
 		EffectPositionPair *points;
 
-		entry = &D_80154318[index];
+		entry = &effectUnits[index];
 		points = &entry->positionPair;
 
 		dx = (entry->previousPosition[0] - entry->unk8);
@@ -6307,7 +6307,7 @@ void func_800D45B4_E3564(void) {
 		func_800D3E3C_E2DEC(points->positionVector.x, points->positionVector.y, points->positionVector.z, scaleX + points->positionVector.x, quarterY + points->positionVector.y, scaleZ + points->positionVector.z, alpha);
 		func_800D3E3C_E2DEC(points->previousPositionVector.x, points->previousPositionVector.y, points->previousPositionVector.z, scaleX + points->positionVector.x, quarterY + points->positionVector.y, scaleZ + points->positionVector.z, alpha);
 
-		index = D_80154318[index].unk4;
+		index = effectUnits[index].unk4;
 	}
 }
 
@@ -6318,7 +6318,7 @@ s16 func_800D49CC_E397C(s16 arg0, s16 arg1, s16 arg2) {
 
 	slot = AllocateEffectUnit(0xF, 1);
 	if (slot != -3) {
-		entry = &D_80154318[slot];
+		entry = &effectUnits[slot];
 		entry->unk2 = 6;
 		entry->unk8 = arg0;
 		entry->unkA = arg1;
@@ -6341,7 +6341,7 @@ void func_800D4A78_E3A28(s16 arg0) {
 // Update ring weapon bullet?
 void func_800D4AB0_E3A60(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (arg0 != -3) {
-		Unk80154318Entry *entry = &D_80154318[arg0];
+		Unk80154318Entry *entry = &effectUnits[arg0];
 		if (entry->unk0 & 1) {
 			*(s16*)&entry->unkE = arg1;
 			*(s16*)&entry->unk10 = arg2;
@@ -6362,9 +6362,9 @@ void func_800D4B44_E3AF4(void) {
 	}
 	
 	while (index != -5 && index != -6) {
-		D_80154318[index].unk14++;
-		func_80137368_146318(D_80154318[index].unk8, D_80154318[index].unkA, D_80154318[index].unkC, 0xC, index);
-		index = D_80154318[index].unk4;
+		effectUnits[index].unk14++;
+		func_80137368_146318(effectUnits[index].unk8, effectUnits[index].unkA, effectUnits[index].unkC, 0xC, index);
+		index = effectUnits[index].unk4;
 	}
 }
 
@@ -6396,13 +6396,13 @@ void func_800D4C10_E3BC0(void) {
 		u8 alpha;
 		u8 mod;
 
-		spFC.x = (f32)(D_80154318[index].positionPair.previousPosition[0] - D_80154318[index].positionPair.position[0]);
-		spFC.y = (f32)(D_80154318[index].positionPair.previousPosition[1] - D_80154318[index].positionPair.position[1]);
-		spFC.z = (f32)(D_80154318[index].positionPair.previousPosition[2] - D_80154318[index].positionPair.position[2]);
+		spFC.x = (f32)(effectUnits[index].positionPair.previousPosition[0] - effectUnits[index].positionPair.position[0]);
+		spFC.y = (f32)(effectUnits[index].positionPair.previousPosition[1] - effectUnits[index].positionPair.position[1]);
+		spFC.z = (f32)(effectUnits[index].positionPair.previousPosition[2] - effectUnits[index].positionPair.position[2]);
 		len = sqrtf((spFC.x * spFC.x) + (spFC.y * spFC.y) + (spFC.z * spFC.z));
 
 		if (len == 0.0f) {
-			index = D_80154318[index].unk4;
+			index = effectUnits[index].unk4;
 			continue;
 		}
 
@@ -6419,9 +6419,9 @@ void func_800D4C10_E3BC0(void) {
 		func_800C1128_D00D8(40.0f, &spF0, &spF0);
 		segLen = sqrtf((spF0.x * spF0.x) + (spF0.y * spF0.y) + (spF0.z * spF0.z));
 
-		x = ((EffectPositionPair *)(s32)&D_80154318[index].positionPair)->previousPosition[0];
-		y = ((EffectPositionPair *)(s32)&D_80154318[index].positionPair)->previousPosition[1];
-		z = ((EffectPositionPair *)(s32)&D_80154318[index].positionPair)->previousPosition[2];
+		x = ((EffectPositionPair *)(s32)&effectUnits[index].positionPair)->previousPosition[0];
+		y = ((EffectPositionPair *)(s32)&effectUnits[index].positionPair)->previousPosition[1];
+		z = ((EffectPositionPair *)(s32)&effectUnits[index].positionPair)->previousPosition[2];
 		gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100DC00), G_IM_FMT_I, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 		gDPPipeSync(displayListCursor++);
@@ -6508,7 +6508,7 @@ void func_800D4C10_E3BC0(void) {
 		}
 
 
-		index = D_80154318[index].unk4;
+		index = effectUnits[index].unk4;
 	}
 }
 
@@ -6519,20 +6519,20 @@ s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5)
 	s16 sp2C;
 
 	sp2E = AllocateDoubleEffectUnit(0x10, 1);
-	sp2C = D_80154318[sp2E].unk4;
+	sp2C = effectUnits[sp2E].unk4;
 	if (sp2E != -3) {
-		D_80154318[sp2E].unk2 = 1;
-		D_80154318[sp2E].spinnerMotion.step[0] = 2;
-		D_80154318[sp2E].spinnerMotion.step[1] = 1;
-		D_80154318[sp2E].spinnerMotion.step[2] = 2;
-		D_80154318[sp2E].unk8 = arg0;
-		D_80154318[sp2E].unkA = arg1;
-		D_80154318[sp2E].unkC = arg2;
-		base = (u8 *)(s32)D_80154318[sp2E].payload;
+		effectUnits[sp2E].unk2 = 1;
+		effectUnits[sp2E].spinnerMotion.step[0] = 2;
+		effectUnits[sp2E].spinnerMotion.step[1] = 1;
+		effectUnits[sp2E].spinnerMotion.step[2] = 2;
+		effectUnits[sp2E].unk8 = arg0;
+		effectUnits[sp2E].unkA = arg1;
+		effectUnits[sp2E].unkC = arg2;
+		base = (u8 *)(s32)effectUnits[sp2E].payload;
 		base[9] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
 		base[10] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
 		base[11] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
-		base = (u8 *)(s32)&D_80154318[sp2C].spinnerState;
+		base = (u8 *)(s32)&effectUnits[sp2C].spinnerState;
 		((SpinnerParentState *)base)->angle = 0;
 		((SpinnerParentState *)base)->color[0] = arg3;
 		((SpinnerParentState *)base)->color[1] = arg4;
@@ -6552,7 +6552,7 @@ void func_800D55C0_E4570(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 
 	if (arg0 != -3) {
-		entry = &D_80154318[arg0];
+		entry = &effectUnits[arg0];
 		if (entry->unk0 & 1) {
 			entry->unkE = (u8)(arg1 - entry->unk8);
 			entry->unkF = (u8)(arg2 - entry->unkA);
@@ -6575,10 +6575,10 @@ void func_800D5684_E4634(void) {
 		return;
 	}
 	while (var_s1 != -5 && var_s1 != -6) {
-		var_s1 = D_80154318[var_s1].unk4;
-		D_80154318[var_s1].unk8 = (u16)D_80154318[var_s1].unk8 + 1;
-		func_80137368_146318(D_80154318[var_s1].unk8, D_80154318[var_s1].unkA, D_80154318[var_s1].unkC, 0xB, var_s1);
-		var_s1 = D_80154318[var_s1].unk4;
+		var_s1 = effectUnits[var_s1].unk4;
+		effectUnits[var_s1].unk8 = (u16)effectUnits[var_s1].unk8 + 1;
+		func_80137368_146318(effectUnits[var_s1].unk8, effectUnits[var_s1].unkA, effectUnits[var_s1].unkC, 0xB, var_s1);
+		var_s1 = effectUnits[var_s1].unk4;
 	}
 }
 
@@ -6599,10 +6599,10 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 	parentState = (SpinnerParentState *)(u16)arg3;
 	selector = arg4;
 	angleX = ((arg2 + (selector * 0x78)) << 0x10) / 360;
-	parent = D_80154318[arg0].unk4;
+	parent = effectUnits[arg0].unk4;
 	
 	dist = arg1;
-	scaleSin = (entry[0] = &D_80154318[arg0], (f32)(((f32)sins(angleX) / 32768.0) * dist));
+	scaleSin = (entry[0] = &effectUnits[arg0], (f32)(((f32)sins(angleX) / 32768.0) * dist));
 	scaleCos = (f32)(((f32)coss(angleX) / 32768.0) * dist);
 	angleX = ((f32)coss(arg3) / 32768.0) * scaleSin;
 	sine = (f32)sins(arg3);
@@ -6612,7 +6612,7 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 	z = (s32)((sine / 32768.0) * -scaleSin);
 	z += ((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->position[2];
 
-	parentState = &D_80154318[parent].spinnerState;
+	parentState = &effectUnits[parent].spinnerState;
 	if (selector == 0) {
 		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[0], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	} else if (selector == 1) {
@@ -6625,9 +6625,9 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 		D_80153BC4 = &D_80153B80;
 		D_80153BC8 = 55.0f;
 		D_80153BCC = 0xFF;
-		D_80153BB8.x = angleX;
-		D_80153BB8.y = y;
-		D_80153BB8.z = z;
+		effectSpawnPosition.x = angleX;
+		effectSpawnPosition.y = y;
+		effectSpawnPosition.z = z;
 		func_800DB350_EA300();
 	}
 }
@@ -6656,10 +6656,10 @@ void DrawTripleSpinnerEffects(void) {
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS((((func_800038E0_44E0() % 8) << 9) + (u32) &D_100C700)), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 	while (curr != -5 && curr != -6) {
-		entry = &D_80154318[curr];
+		entry = &effectUnits[curr];
 		state = &entry->spinnerMotion;
 		parentIndex = entry->unk4;
-		parent = &D_80154318[parentIndex];
+		parent = &effectUnits[parentIndex];
 
 		radius = parent->spinnerState.age;
 		radius <<= 2;
@@ -6727,7 +6727,7 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 6) {
 		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
-			temp_v1 = &D_80154318[temp_v0];
+			temp_v1 = &effectUnits[temp_v0];
 			temp_v1->unk8 = arg1;
 			temp_v1->unkA = arg2;
 			temp_v1->unkC = arg3;
@@ -6751,7 +6751,7 @@ void func_800D6140_E50F0(u8 arg0) {
 		return;
 	}
 	while (next != -5 && next != -6) {
-		entry = &D_80154318[next];
+		entry = &effectUnits[next];
 		entry->unkE -= 3;
 		entry->unkF -= 2;
 		entry->unk10 -= 5;
@@ -6785,9 +6785,9 @@ void func_800D6290_E5240(u8 arg0) {
 	gDPPipeSync(displayListCursor++);
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100BD00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-	entry = &D_80154318[index];
+	entry = &effectUnits[index];
 	nextIndex = entry->unk4;
-	nextEntry = &D_80154318[nextIndex];
+	nextEntry = &effectUnits[nextIndex];
 	if (nextEntry->unk8 < entry->unk8) {
 		deltaZ = 0xF;
 		if (nextEntry->unkC < entry->unkC) {
@@ -6807,14 +6807,14 @@ void func_800D6290_E5240(u8 arg0) {
 
 	if ((index != -5) && (index != -6)) {
 		do {
-			entry = &D_80154318[index];
+			entry = &effectUnits[index];
 			state = &entry->trailParticle;
 			nextIndex = entry->unk4;
 			if (nextIndex != -5) {
-				nextEntry = &D_80154318[nextIndex];
+				nextEntry = &effectUnits[nextIndex];
 				nextState = &nextEntry->trailParticle;
 
-				vertexCursor->v.ob[0] = D_80154318[index].trailParticle.position[0]; if (state) {}
+				vertexCursor->v.ob[0] = effectUnits[index].trailParticle.position[0]; if (state) {}
 				vertexCursor->v.ob[1] = state->position[1] + (func_800038E0_44E0() % 5) + 0xF;
 				vertexCursor->v.ob[2] = state->position[2];
 				vertexCursor->v.flag = 0;
@@ -6952,7 +6952,7 @@ void CreateNukeEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		return;
 	}
 	D_80153AB0 = 1;
-	entry = &D_80154318[temp_v0_2];
+	entry = &effectUnits[temp_v0_2];
 	entry->unkE = 0;
 	entry->unk2 = arg3;
 	entry->unk8 = arg0;
@@ -7028,7 +7028,7 @@ void func_800D6EAC_E5E5C(u8 arg0) {
 		return;
 	}
 
-	entry = &D_80154318[next];
+	entry = &effectUnits[next];
 	entryData = &entry->unk8;
 	if (((u8 *) entryData)[6] == 0x37) {
 		FreeEffectUnit(next, arg0, 0);
@@ -7061,7 +7061,7 @@ void func_800D702C_E5FDC(s16 arg0, u8 arg1) {
 
 	temp_t8 = arg1;
 	temp_t1 = &D_80153AE0[temp_t8];
-	temp_v1 = &D_80154318[arg0];
+	temp_v1 = &effectUnits[arg0];
 	modelScale = &temp_t1->modelScale;
 	transform.scale.unk0 = modelScale->unk0 * temp_v1->unk2;
 	transform.scale.unk2 = modelScale->unk2 * temp_v1->unk2;
@@ -7114,7 +7114,7 @@ void func_800D7284_E6234(u8 effectId) {
 	NukeEffectState *payload;
 
 	index = D_80154088[effectId].unk6;
-	entry = &D_80154318[index];
+	entry = &effectUnits[index];
 	if (func_800B93AC_C835C(entry->nukeEffect.position[0], entry->nukeEffect.position[2], (u16) entry->unk2, D_80047954 * 4.0f, D_8004795C * 4.0f, 0x4000 - cameraViewYaw) == 0) {
 		return;
 	}
@@ -7184,7 +7184,7 @@ s16 func_800D7624_E65D4(s16 arg0, s16 arg1, s16 arg2) {
 
 	temp_v0 = AllocateEffectUnit(0x11, 1);
 	if (temp_v0 != -3) {
-		entry = &D_80154318[temp_v0];
+		entry = &effectUnits[temp_v0];
 		entry->unk2 = 0x14;
 		((u8 *)entry)[0x0E] = 0;
 		entry->unk8 = arg0;
@@ -7210,7 +7210,7 @@ void func_800D76F4_E66A4(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u8 *temp_v1;
 	s16 *temp_v0;
 
-	if ((arg3 == -3) || (temp_v1 = (u8 *)&D_80154318[arg3], temp_v0 = (s16 *)(temp_v1 + 8), ((*temp_v1 & 1) == 0))) {
+	if ((arg3 == -3) || (temp_v1 = (u8 *)&effectUnits[arg3], temp_v0 = (s16 *)(temp_v1 + 8), ((*temp_v1 & 1) == 0))) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to update mini photon effect which does not exist!\n", arg1, arg2);
 		return;
 	}
@@ -7229,13 +7229,13 @@ void func_800D7790_E6740(void) {
 		return;
 	}
 	while (var_s1 != -5 && var_s1 != -6) {
-		D_80154318[var_s1].unkE++;
-		temp_v0 = (s16 *)((u8 *)&D_80154318[var_s1] + 8);
-		if (D_80154318[var_s1].unkE >= 4) {
-			D_80154318[var_s1].unkE = 0;
+		effectUnits[var_s1].unkE++;
+		temp_v0 = (s16 *)((u8 *)&effectUnits[var_s1] + 8);
+		if (effectUnits[var_s1].unkE >= 4) {
+			effectUnits[var_s1].unkE = 0;
 		}
 		func_80137368_146318(temp_v0[0], temp_v0[1], temp_v0[2], 9, var_s1);
-		var_s1 = D_80154318[var_s1].unk4;
+		var_s1 = effectUnits[var_s1].unk4;
 	}
 }
 
@@ -7262,7 +7262,7 @@ void func_800D7870_E6820(void) {
 	}
 
 	do {
-		entry = &D_80154318[idx];
+		entry = &effectUnits[idx];
 		copy = &entry->positionVector; sub = copy;
 		gDPPipeSync(displayListCursor++);
 
@@ -7343,7 +7343,7 @@ void func_800D7870_E6820(void) {
 		gSP2Triangles(displayListCursor++, 4, 2, 3, 0, 0, 3, 4, 0);
 
 		D_80156EDA += 5;
-		idx = D_80154318[idx].unk4;
+		idx = effectUnits[idx].unk4;
 	} while ((idx != -5) && (idx != -6));
 }
 
@@ -7355,14 +7355,14 @@ s16 func_800D7EF8_E6EA8(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 	temp_v0 = AllocateEffectUnit(0x12, 1);
 	if (temp_v0 != (-3))
 	{
-		D_80154318[temp_v0].unk8 = arg0;
-		D_80154318[temp_v0].unkA = arg1;
-		D_80154318[temp_v0].unk2 = arg3;
-		D_80154318[temp_v0].unkC = arg2;
-		*((s16 *)(&D_80154318[temp_v0].unkE)) = (s16)(arg0 + 5);
-		*((s16 *)(&D_80154318[temp_v0].unk10)) = (s16)(arg1 + 1);
-		D_80154318[temp_v0].unk12 = arg2 + 5;
-		D_80154318[temp_v0].unk14 = func_800C2274_D1224(arg0, arg1, arg2, 0);
+		effectUnits[temp_v0].unk8 = arg0;
+		effectUnits[temp_v0].unkA = arg1;
+		effectUnits[temp_v0].unk2 = arg3;
+		effectUnits[temp_v0].unkC = arg2;
+		*((s16 *)(&effectUnits[temp_v0].unkE)) = (s16)(arg0 + 5);
+		*((s16 *)(&effectUnits[temp_v0].unk10)) = (s16)(arg1 + 1);
+		effectUnits[temp_v0].unk12 = arg2 + 5;
+		effectUnits[temp_v0].unk14 = func_800C2274_D1224(arg0, arg1, arg2, 0);
 	}
 	return temp_v0;
 }
@@ -7383,7 +7383,7 @@ void func_800D8000_E6FB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 *temp_v0;
 	s16 *temp_v1;
 
-	if ((arg3 == -3) || (entry = &D_80154318[arg3], temp_v0 = (s16 *)(s32)entry->coordinates, ((entry->unk0 & 1) == 0))) {
+	if ((arg3 == -3) || (entry = &effectUnits[arg3], temp_v0 = (s16 *)(s32)entry->coordinates, ((entry->unk0 & 1) == 0))) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to update fire ball effect which does not exist!\n"); // DYNAMIC EFFECTS : Tried to update fire ball effect which does not exist!
 	} else {
 
@@ -7408,10 +7408,10 @@ void func_800D80B4_E7064(void) {
 		return;
 	}
 	while (s1 != -5 && s1 != -6) {
-		func_800C1ECC_D0E7C(D_80154318[s1].unk8, D_80154318[s1].unkA, D_80154318[s1].unkC, D_80154318[s1].unk14, 0);
-		coordinates = (s16 *)(s32)D_80154318[s1].coordinates;
+		func_800C1ECC_D0E7C(effectUnits[s1].unk8, effectUnits[s1].unkA, effectUnits[s1].unkC, effectUnits[s1].unk14, 0);
+		coordinates = (s16 *)(s32)effectUnits[s1].coordinates;
 		func_80137368_146318(coordinates[0], coordinates[1], coordinates[2], 0xA, s1);
-		s1 = D_80154318[s1].unk4;
+		s1 = effectUnits[s1].unk4;
 	}
 }
 
@@ -7455,14 +7455,14 @@ void func_800D8190_E7140(void) {
 	gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
 	gDPPipeSync(displayListCursor++);
 	while ((current != (-5)) && (current != (-6))) {
-		entry = &D_80154318[current];
+		entry = &effectUnits[current];
 		direction.x = entry->unk8 - entry->previousPosition[0];
 		direction.y = entry->unkA - entry->previousPosition[1];
 		direction.z = entry->unkC - entry->previousPosition[2];
 		position = &entry->positionPair.positionVector;
 		radius = entry->unk2;
 		if (((direction.x == 0.0f) && (direction.y == 0.0f)) && (direction.z == 0.0f)) {
-			current = D_80154318[current].unk4;
+			current = effectUnits[current].unk4;
 			continue;
 		}
 		func_800C1024_CFFD4(&direction, &direction);
@@ -7666,7 +7666,7 @@ void func_800D8190_E7140(void) {
 		z0 = vertexCursor[-1].v.ob[2];
 		x1 = vertexCursor[-1].v.tc[0];
 		D_80156EDA += 0xD;
-		current = D_80154318[current].unk4;
+		current = effectUnits[current].unk4;
 		/* Retain the corner temporaries through the vertex count and next-index load. */
 		if ((x0 & 1) + (y0 & 1) + (z0 & 1) + (x1 & 1)) {
 		}
@@ -7679,8 +7679,8 @@ void func_800D8FA0_E7F50(s16 arg0, s16 arg1, s16 arg2) {
 
 	temp_s0 = AllocateEffectUnit(0x13, 1);
 	if (temp_s0 != -3) {
-		D_80154318[temp_s0].unk2 = (func_800038E0_44E0() % 15) + 1;
-		temp_a0 = (u8 *)&D_80154318[temp_s0].unk8;
+		effectUnits[temp_s0].unk2 = (func_800038E0_44E0() % 15) + 1;
+		temp_a0 = (u8 *)&effectUnits[temp_s0].unk8;
 		*(s16 *)&temp_a0[0] = arg0;
 		*(s16 *)&temp_a0[2] = arg1;
 		*(s16 *)&temp_a0[4] = arg2;
@@ -7702,16 +7702,16 @@ void func_800D90A4_E8054(void) {
 		return;
 	}
 	while ((curr != -5) && (curr != -6)) {
-		entrySub = (EffectParticlePayload *)(s32)D_80154318[curr].coordinates;
+		entrySub = (EffectParticlePayload *)(s32)effectUnits[curr].coordinates;
 		entrySub->unk0 += entrySub->unk6 + (func_800038E0_44E0() % 5) - 2;
 		entrySub->unk2 += entrySub->unk7 + (func_800038E0_44E0() % 5) - 2;
 		entrySub->unk4 += entrySub->unk8 + (func_800038E0_44E0() % 5) - 2;
 		if (entrySub->unk2 >= waterLevel) {
-			next = D_80154318[curr].unk4;
+			next = effectUnits[curr].unk4;
 			FreeEffectUnit(curr, 0x13, 1);
 			curr = next;
 		} else {
-			curr = D_80154318[curr].unk4;
+			curr = effectUnits[curr].unk4;
 		}
 	}
 }
@@ -7730,13 +7730,13 @@ void func_800D9294_E8244(void) {
 	D_80153BC4 = &D_80153B80, D_80153BCD = 0x10, D_80153BCE = 0x10, D_80153BCC = 0xFF;
 
 	while ((var_s2 != -5) && (var_s2 != -6)) {
-		D_80153BB8.x = (f32)D_80154318[var_s2].unk8;
-		D_80153BB8.y = (f32)D_80154318[var_s2].unkA;
-		D_80153BB8.z = (f32)D_80154318[var_s2].unkC;
-		D_80153BC8 = (f32)D_80154318[var_s2].unk2;
+		effectSpawnPosition.x = (f32)effectUnits[var_s2].unk8;
+		effectSpawnPosition.y = (f32)effectUnits[var_s2].unkA;
+		effectSpawnPosition.z = (f32)effectUnits[var_s2].unkC;
+		D_80153BC8 = (f32)effectUnits[var_s2].unk2;
 		func_800DB350_EA300();
 		D_80156EDA += 4;
-		var_s2 = D_80154318[var_s2].unk4;
+		var_s2 = effectUnits[var_s2].unk4;
 	}
 }
 
@@ -7761,11 +7761,11 @@ s16 func_800D951C_E84CC(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 		temp_arg3 = arg3;
 		temp_arg4 = arg4;
 		temp_arg5 = arg5;
-		entry = &D_80154318[temp_v0];
+		entry = &effectUnits[temp_v0];
 		temp_a1 = entry->unk4;
 		*(void **)&entry->unk8 = arg0;
 		*(s32 *)&entry->unkC = temp_arg7;
-		linkedEntry = &D_80154318[temp_a1];
+		linkedEntry = &effectUnits[temp_a1];
 		temp_arg6 = arg6;
 		linkedEntry->unk8 = temp_arg1;
 		linkedEntry->unkA = temp_arg2;
@@ -7790,10 +7790,10 @@ void func_800D95D0_E8580(void) {
 	}
 	if ((idx != -5) && (idx != -6)) {
 		do {
-			entry = &D_80154318[idx];
+			entry = &effectUnits[idx];
 			counter = (s32*)&entry->unk8;
 			next = entry->unk4;
-			next = D_80154318[next].unk4;
+			next = effectUnits[next].unk4;
 			if (*(s32*)&entry->unkC != 0) {
 				counter[1] = counter[1] - 1;
 			} else {
@@ -7808,8 +7808,8 @@ void func_800D96B4_E8664(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	s16 new_var;
 	Unk80154318Entry *temp_v1;
-	new_var = D_80154318[arg0].unk4;
-	temp_v1 = &D_80154318[new_var];
+	new_var = effectUnits[arg0].unk4;
+	temp_v1 = &effectUnits[new_var];
 	temp_v1->unk8 = arg1;
 	temp_v1->unkA = arg2;
 	temp_v1->unkC = arg3;
@@ -7820,7 +7820,7 @@ void func_800D9704_E86B4(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 	s16 new_var;
 	s16 new_var2;
 	Unk80154318Entry *temp_v1;
-	temp_v1 = &D_80154318[new_var2 = D_80154318[arg0].unk4];
+	temp_v1 = &effectUnits[new_var2 = effectUnits[arg0].unk4];
 	new_var = arg2;
 	new_var2 = new_var;
 	*(s16 *)&temp_v1->unkE = arg1;
@@ -7852,9 +7852,9 @@ void func_800D978C_E873C(void) {
 		if (1) {
 			if ((var_v1 != -6) && (var_v1 != -5)) {
 				do {
-					entry = &D_80154318[var_v1];
+					entry = &effectUnits[var_v1];
 					linkedIndex = entry->unk4;
-					linkedEntry = &D_80154318[linkedIndex];
+					linkedEntry = &effectUnits[linkedIndex];
 					if (func_800B93AC_C835C(linkedEntry->unk8, linkedEntry->unkC, 0x100,
 											(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f),
 											0x4000 - cameraViewYaw) != 0) {
@@ -7885,7 +7885,7 @@ s32 func_800D99F4_E89A4(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	osSyncPrintf("Create group effect\n");
 	temp_v0 = AllocateDoubleEffectUnit(0x15, 1);
 	if (temp_v0 != -3) {
-		temp_v1 = &D_80154318[temp_v0];
+		temp_v1 = &effectUnits[temp_v0];
 		*(void **)&temp_v1->unk8 = arg0;
 		temp_v1->unkC = arg1;
 		*(s16*)&temp_v1->unkE = arg2;
@@ -7897,21 +7897,21 @@ s32 func_800D99F4_E89A4(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 void func_800D9A8C_E8A3C(s16 arg0, s32 arg1, s16 arg2) {
 	s16 new_var;
-	new_var = D_80154318[arg0].unk4;
-	*(s16 *)((u8 *)&D_80154318[new_var].unk8 + (arg1 * 2)) = arg2;
+	new_var = effectUnits[arg0].unk4;
+	*(s16 *)((u8 *)&effectUnits[new_var].unk8 + (arg1 * 2)) = arg2;
 }
 
 void func_800D9AD4_E8A84(s16 arg0, u8 arg1)
 {
 	s16 new_var;
-	new_var = D_80154318[arg0].unk4;
-	D_80154318[new_var].unk14 = arg1;
+	new_var = effectUnits[arg0].unk4;
+	effectUnits[new_var].unk14 = arg1;
 }
 
 void func_800D9B14_E8AC4(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *temp_v0;
 
-	temp_v0 = &D_80154318[arg3];
+	temp_v0 = &effectUnits[arg3];
 	*(s16*)&temp_v0->unkE = arg0;
 	*(s16*)&temp_v0->unk10 = arg1;
 	temp_v0->unk12 = arg2;
@@ -7930,9 +7930,9 @@ void func_800D9B54_E8B04(void) {
 	}
 	if (var_s1 != -5 && var_s1 != -6) {
 		do {
-			entry = &D_80154318[var_s1];
+			entry = &effectUnits[var_s1];
 			temp_a1 = entry->unk4;
-			temp_s2 = D_80154318[temp_a1].unk4;
+			temp_s2 = effectUnits[temp_a1].unk4;
 			entry->callbackState.callback(var_s1, temp_a1);
 			{
 				EffectCallbackState *data = (EffectCallbackState *)(s32)&entry->callbackState;
@@ -7959,7 +7959,7 @@ void func_800D9C60_E8C10(s16 arg0) {
 void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 {
 	s32 sp2C;
-	s16 *entryData = (s16 *)(&D_80154318[arg0].unk8);
+	s16 *entryData = (s16 *)(&effectUnits[arg0].unk8);
 	if (entryData[2] & 1)
 	{
 		s32 rnd;
@@ -7978,16 +7978,16 @@ void func_800D9DD8_E8D88(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 void func_800D9E38_E8DE8(s16 arg0, s16 arg1) {
-	s32 temp = D_80154318[arg1].unk8;
+	s32 temp = effectUnits[arg1].unk8;
 	VehicleInstance *vehicle;
 
 	vehicle = &vehicleInstances[temp];
 
-	D_80154318[arg0].previousPosition[0] = vehicle->unk0; D_80154318[arg0].previousPosition[1] = vehicle->unk2 + 0x3C; D_80154318[arg0].previousPosition[2] = vehicle->unk4;
+	effectUnits[arg0].previousPosition[0] = vehicle->unk0; effectUnits[arg0].previousPosition[1] = vehicle->unk2 + 0x3C; effectUnits[arg0].previousPosition[2] = vehicle->unk4;
 
-	if ((D_80154318[arg0].unkC % 3) == 0) {
+	if ((effectUnits[arg0].unkC % 3) == 0) {
 		s16 effectId;
-		s16 *entryData = (s16 *)(s32)D_80154318[arg0].coordinates;
+		s16 *entryData = (s16 *)(s32)effectUnits[arg0].coordinates;
 		effectId = func_800DEE5C_EDE0C(entryData[3], entryData[4], entryData[5], 0x32, 0x18 - entryData[2]);
 		temp = func_800038E0_44E0() & 0x7F;
 		temp += 0x80;
@@ -8022,16 +8022,16 @@ void func_800D9FF8_E8FA8(s16 arg0, s16 arg1) {
 
 	sp4C = *(Vec3i *)D_8013E324_14D2D4;
 
-	entry0 = &D_80154318[arg1];
+	entry0 = &effectUnits[arg1];
 	entryData0 = entry0->coordinates;
 
 	if (entryData0[0] != -3) {
-		entryData1 = (s16 *)(s32)D_80154318[arg0].coordinates;
+		entryData1 = (s16 *)(s32)effectUnits[arg0].coordinates;
 		func_800D9704_E86B4(entryData0[0], (s16)(entryData1[2] << 11), 0, 0);
 		func_800D96B4_E8664(entryData0[0], entryData1[3], entryData1[4], entryData1[5]);
 	}
 
-	entryData1 = (s16 *)(s32)D_80154318[arg0].coordinates;
+	entryData1 = (s16 *)(s32)effectUnits[arg0].coordinates;
 	if (entryData0[1] != -3) {
 		func_800D0F5C_DFF0C(entryData0[1], entryData1[3], entryData1[4] + 0x1E, entryData1[5]);
 		func_800D0FE0_DFF90(entryData0[1], (u16)((((f64)(f32)sins((u16)(entryData1[2] << 12)) / 32768.0) * 40.0) + 100.0));
@@ -8079,9 +8079,9 @@ void func_800DA3A8_E9358(s16 arg0, s16 arg1)
 	s16 *src;
 	s16 *dst;
 
-	func_800E52E8_F4298(D_80154318[arg0].coordinates[3], D_80154318[arg0].coordinates[4], D_80154318[arg0].coordinates[5], D_80154318[arg1].coordinates[0], D_80154318[arg1].coordinates[1], D_80154318[arg1].coordinates[2], D_80154318[arg1].unk14);
-	src = (s16 *)(s32)D_80154318[arg0].coordinates;
-	dst = (s16 *)(s32)D_80154318[arg1].coordinates;
+	func_800E52E8_F4298(effectUnits[arg0].coordinates[3], effectUnits[arg0].coordinates[4], effectUnits[arg0].coordinates[5], effectUnits[arg1].coordinates[0], effectUnits[arg1].coordinates[1], effectUnits[arg1].coordinates[2], effectUnits[arg1].unk14);
+	src = (s16 *)(s32)effectUnits[arg0].coordinates;
+	dst = (s16 *)(s32)effectUnits[arg1].coordinates;
 	dst[0] = src[3];
 	dst[1] = src[4];
 	dst[2] = src[5];
@@ -8110,8 +8110,8 @@ void func_800DA510_E94C0(s16 arg0, s16 arg1) {
 	s16 effect;
 	Vec3f dir;
 
-	srcPos = &D_80154318[arg0].positionPair;
-	dstPos = &D_80154318[arg1].lightningTrail;
+	srcPos = &effectUnits[arg0].positionPair;
+	dstPos = &effectUnits[arg1].lightningTrail;
 	dir.x = srcPos->previousPosition[0] - dstPos->position.unk0;
 	dir.y = srcPos->previousPosition[1] - dstPos->position.unk2;
 	dir.z = srcPos->previousPosition[2] - dstPos->position.unk4;
@@ -8153,13 +8153,13 @@ void func_800DA7CC_E977C(s16 arg0, s16 arg1) {
 	u8 *entryUnk8Bytes;
 	s32 value;
 
-	entryUnk8Bytes = D_80154318[arg1].payload;
-	if (D_80154318[arg1].unk8 != 0xFB) {
+	entryUnk8Bytes = effectUnits[arg1].payload;
+	if (effectUnits[arg1].unk8 != 0xFB) {
 		func_800DDD30_ECCE0(entryUnk8Bytes[1], D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x50), D_80052B34->unk4);
-		func_800DDDE4_ECD94(entryUnk8Bytes[1], (u8)(D_80154318[arg0].unkC * 3));
+		func_800DDDE4_ECD94(entryUnk8Bytes[1], (u8)(effectUnits[arg0].unkC * 3));
 	}
 
-	value = D_80154318[arg0].unkC;
+	value = effectUnits[arg0].unkC;
 	if ((value % 3) == 0) {
 		if (value < 0xA) {
 			CreateDirectionalSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x3C, 0xFF, 0x28,
@@ -8204,8 +8204,8 @@ void func_800DAA1C_E99CC(u8 arg0) {
 
 	if ((building->statusFlags & 0x10) != 0) {
 		while (effectId != -5 && effectId != -6) {
-			state = (EffectBuildingRecoveryState *)D_80154318[effectId].payload;
-			if (arg0 == D_80154318[effectId].coordinates[4]) {
+			state = (EffectBuildingRecoveryState *)effectUnits[effectId].payload;
+			if (arg0 == effectUnits[effectId].coordinates[4]) {
 				age = state->age;
 				if (age >= 0xF8) {
 					FreeDoubleEffectUnit(effectId, 0xB, 1);
@@ -8216,8 +8216,8 @@ void func_800DAA1C_E99CC(u8 arg0) {
 				}
 				effectId = -5;
 			} else {
-				effectId = D_80154318[effectId].unk4;
-				effectId = D_80154318[effectId].unk4;
+				effectId = effectUnits[effectId].unk4;
+				effectId = effectUnits[effectId].unk4;
 			}
 		}
 
@@ -8409,9 +8409,9 @@ void func_800DAF24_E9ED4(u8 arg0) {
 }
 
 void func_800DAFCC_E9F7C(void) {
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8421,9 +8421,9 @@ void func_800DAFCC_E9F7C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8433,9 +8433,9 @@ void func_800DAFCC_E9F7C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8445,9 +8445,9 @@ void func_800DAFCC_E9F7C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8479,9 +8479,9 @@ void func_800DB350_EA300(void) {
 	sp4 = D_80153BC8;
 	sp4 *= D_80153AB8.right.z;
 
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f0);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f12);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + temp_f14);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + temp_f14);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8491,9 +8491,9 @@ void func_800DB350_EA300(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f16);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f18);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + sp4);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + sp4);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8503,9 +8503,9 @@ void func_800DB350_EA300(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f0);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f12);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - temp_f14);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - temp_f14);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8515,9 +8515,9 @@ void func_800DB350_EA300(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f16);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f18);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - sp4);
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - sp4);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8532,9 +8532,9 @@ void func_800DB350_EA300(void) {
 }
 
 void func_800DB714_EA6C4(void) {
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8544,9 +8544,9 @@ void func_800DB714_EA6C4(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8556,9 +8556,9 @@ void func_800DB714_EA6C4(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8568,9 +8568,9 @@ void func_800DB714_EA6C4(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8585,9 +8585,9 @@ void func_800DB714_EA6C4(void) {
 }
 
 void func_800DBA9C_EAA4C(void) {
-	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8597,9 +8597,9 @@ void func_800DBA9C_EAA4C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (u8)D_80153BCD << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8609,9 +8609,9 @@ void func_800DBA9C_EAA4C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (u8)D_80153BCD << 6;
 	vertexCursor->v.tc[1] = (u8)D_80153BCE << 6;
@@ -8621,9 +8621,9 @@ void func_800DBA9C_EAA4C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (u8)D_80153BCE << 6;
@@ -8661,19 +8661,19 @@ void SortEffectsByDistance(void) {
 				switch (effect->unk0) {
 					case 0: {
 
-						position = D_80154318[effect->unkA].position;
+						position = effectUnits[effect->unkA].position;
 						distances[i] = sqrtf(SQ(position[2] - (D_80153BA0.z * four)) + SQ(position[0] - (D_80153BA0.x * four)));
 						break;
 					}
 					case 1: {
 
-						position = D_80154318[effect->unkA].position;
+						position = effectUnits[effect->unkA].position;
 						distances[i] = sqrtf(SQ(position[2] - (D_80153BA0.z * four)) + SQ(position[0] - (D_80153BA0.x * four)));
 						break;
 					}
 					case 5: {
 
-						position = D_80154318[effect->unk6].position;
+						position = effectUnits[effect->unk6].position;
 						distances[i] = sqrtf(SQ(position[2] - (D_80153BA0.z * four)) + SQ(position[0] - (D_80153BA0.x * four)));
 						break;
 					}
@@ -8922,9 +8922,9 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 			col.g = D_8013E330_14D2E0[i].g;
 			col.b = D_8013E330_14D2E0[i].b;
 
-			D_80153BB8.x = (f32)(arg0->x - (d * (beamVec.x / 4)));
-			D_80153BB8.y = (f32)(arg0->y - (d * (beamVec.y / 4)));
-			D_80153BB8.z = (f32)(arg0->z - (d * (beamVec.z / 4)));
+			effectSpawnPosition.x = (f32)(arg0->x - (d * (beamVec.x / 4)));
+			effectSpawnPosition.y = (f32)(arg0->y - (d * (beamVec.y / 4)));
+			effectSpawnPosition.z = (f32)(arg0->z - (d * (beamVec.z / 4)));
 			D_80153BC4 = &col;
 			D_80153BC8 = (f32)scale;
 			D_80153BCC = flicker;
@@ -8943,17 +8943,17 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
 		gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 124, 124);
 
-		D_80153BB8.x = (f32)((f64)arg0->x + ((f64)(beamVec.x / 3) * 0.8));
-		D_80153BB8.y = (f32)((f64)arg0->y + ((f64)(beamVec.y / 3) * 0.8));
-		D_80153BB8.z = (f32)((f64)arg0->z + ((f64)(beamVec.z / 3) * 0.8));
+		effectSpawnPosition.x = (f32)((f64)arg0->x + ((f64)(beamVec.x / 3) * 0.8));
+		effectSpawnPosition.y = (f32)((f64)arg0->y + ((f64)(beamVec.y / 3) * 0.8));
+		effectSpawnPosition.z = (f32)((f64)arg0->z + ((f64)(beamVec.z / 3) * 0.8));
 		D_80153BC4 = &D_80153B80;
 		D_80153BC8 = (f32)(u16)((f32)phase * 1);
 		D_80153BCC = flicker;
 		func_800DB350_EA300();
 
-		D_80153BB8.x = arg0->x + ((beamVec.x / 3) * 2);
-		D_80153BB8.y = arg0->y + ((beamVec.y / 3) * 2);
-		D_80153BB8.z = arg0->z + ((beamVec.z / 3) * 2);
+		effectSpawnPosition.x = arg0->x + ((beamVec.x / 3) * 2);
+		effectSpawnPosition.y = arg0->y + ((beamVec.y / 3) * 2);
+		effectSpawnPosition.z = arg0->z + ((beamVec.z / 3) * 2);
 		D_80153BC8 = (f32)(u16)((f32)phase * 3.0);
 		func_800DB350_EA300();
 	}
@@ -9366,7 +9366,7 @@ void DrawGenericFlatEffects(void) {
 				gDPPipeSync(displayListCursor++);
 			}
 
-			cfg = &D_8013DFF4_14CFA4[type]; D_80153BB8.x = D_80156EF0[i].unk0; D_80153BB8.y = D_80156EF0[i].unk2; D_80153BB8.z = D_80156EF0[i].unk4; D_80153BC4 = &entry->unk6; D_80153BC8 = (f32)entry->unkA; D_80153BCC = entry->unkD; switch (cfg->drawMode) {
+			cfg = &D_8013DFF4_14CFA4[type]; effectSpawnPosition.x = D_80156EF0[i].unk0; effectSpawnPosition.y = D_80156EF0[i].unk2; effectSpawnPosition.z = D_80156EF0[i].unk4; D_80153BC4 = &entry->unk6; D_80153BC8 = (f32)entry->unkA; D_80153BCC = entry->unkD; switch (cfg->drawMode) {
 				case 0:
 					func_800DB350_EA300();
 					break;
@@ -9739,8 +9739,8 @@ void func_800E0134_EF0E4(void) {
 	}
 
 	for (k = 0; k < 0x190; k++) {
-		D_80154318[k].unk0 = 0;
-		D_80154318[k].unk1 = 0xFF;
+		effectUnits[k].unk0 = 0;
+		effectUnits[k].unk1 = 0xFF;
 	}
 
 	entry = D_80152D00;
@@ -9876,7 +9876,7 @@ void func_800E093C_EF8EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 			(func_800038E0_44E0() % 0x37) + 0x23,
 			D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
 		if (effectIndex != 0xFB) {
-			*(s16 *)&D_80154318[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
+			*(s16 *)&effectUnits[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
 		}
 	}
 }
@@ -9896,7 +9896,7 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 			(func_800038E0_44E0() % 0x23) + 0x69,
 			D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
 		if (effectIndex != 0xFB) {
-			*(s16 *)&D_80154318[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
+			*(s16 *)&effectUnits[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
 		}
 	}
 }
@@ -9914,7 +9914,7 @@ void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
 	for (i = 0; i < 0x1E; i++) {
 		spEffect = &D_80154088[i];
 		if (spEffect->unk0 == 4) {
-			fxEntry = &D_80154318[spEffect->unk6];
+			fxEntry = &effectUnits[spEffect->unk6];
 			if ((fxEntry->unk14 == 1) && (arg0 == fxEntry->unk8) && (arg1 == fxEntry->unkA) && (arg2 == fxEntry->unkC)) {
 				func_800DAF24_E9ED4(i);
 				return;
@@ -9925,7 +9925,7 @@ void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
 	temp_v0 = CreateSpurtEffect(arg0, arg1, arg2, 1, 0x78, 1, 0x28, 3, 0, 0x5A, 0x96, 0xB4, 0xFF, 0x6E);
 	if (temp_v0 != 0xFB) {
 		spEffect = &D_80154088[temp_v0];
-		D_80154318[spEffect->unk6].unk14 = 1;
+		effectUnits[spEffect->unk6].unk14 = 1;
 	}
 }
 
@@ -11554,9 +11554,9 @@ void func_800E7894_F6844(s16 arg0, s16 arg1, s16 arg2) {
 	gDPPipeSync(displayListCursor++);
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
-	D_80153BB8.x = (f32)arg0;
-	D_80153BB8.y = (f32)arg1;
-	D_80153BB8.z = (f32)arg2;
+	effectSpawnPosition.x = (f32)arg0;
+	effectSpawnPosition.y = (f32)arg1;
+	effectSpawnPosition.z = (f32)arg2;
 	D_80153BC4 = &D_80153B80;
 	D_80153BC8 = 100.0f;
 	D_80153BCC = 0xFF;

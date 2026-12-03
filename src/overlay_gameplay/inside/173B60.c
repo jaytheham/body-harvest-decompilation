@@ -370,7 +370,7 @@ void func_8008BAA0_173B60(void) {
 	D_800FCF26 = 0x80;
 	D_800FCF28 = -1;
 	D_800FCA80 = 0;
-	D_800FCA84 = 0;
+	interiorMenuJustOpened = 0;
 	D_800FCF3C = (s32) D_8004816A;
 	D_800FCF40 = -1;
 }
@@ -789,12 +789,12 @@ void func_8008CF2C_174FEC(void) {
 		}
 	}
 
-	fade = D_800FCA92;
+	fade = interiorMenuPhase;
 	slotValue = slots[selectedIndex.word];
 	if (fade != 0xFF) {
 		shownItem = -1;
 		func_8001A54C_1B14C(" ");
-		fade = (D_800FCA92_W = D_800FCA92 - 0x20);
+		fade = (D_800FCA92_W = interiorMenuPhase - 0x20);
 	} else {
 		if (shownItem != (u32) slotValue) {
 			shownItem = slotValue;
@@ -834,13 +834,13 @@ void func_8008CF2C_174FEC(void) {
 		texIndex = D_800A427C_18C33C[slots[i]];
 
 		if (i == selectedIndex.word) {
-			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0xC8, 0xFF, D_800FCA92);
+			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0xC8, 0xFF, interiorMenuPhase);
 			if (selectedIndex.word != D_800FCB1E) {
 				func_80013810_14410(selectedIndex.signedBytes[3]);
 				D_800FCB1E = selectedIndex.word;
 			}
 		} else {
-			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0x64, 0x7F, D_800FCA92);
+			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0x64, 0x7F, interiorMenuPhase);
 		}
 
 		gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_8025CCC0 + (texIndex * 0x240)), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -848,7 +848,7 @@ void func_8008CF2C_174FEC(void) {
 		gSPTextureRectangle(displayListCursor++, x << 2, y << 2, (x + 24) << 2, (y + 24) << 2, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
 	} while (i--);
 
-	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START | BUTTON_A) != 0) && (D_800FCA92 == 0xFF) && (D_800FCA84 == 0)) {
+	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START | BUTTON_A) != 0) && (interiorMenuPhase == 0xFF) && (interiorMenuJustOpened == 0)) {
 		D_800FCA80 = 1;
 		if (D_800FCA90 == 0) {
 			func_800153D8_15FD8(0xC6);
@@ -857,36 +857,36 @@ void func_8008CF2C_174FEC(void) {
 		func_8001A54C_1B14C(" ");
 		switch (slots[selectedIndex.word]) {
 		case 6:
-			D_800E65A8 |= 0x100;
+			interiorStateFlags |= 0x100;
 			return;
 		case 0xE:
 			if (D_800FCA90 == 0) {
 				D_800FCA90 = 1;
 				return;
 			}
-			D_800E65A8 |= 0x4100;
+			interiorStateFlags |= 0x4100;
 			func_80006DAC_79AC(0, 1);
 			break;
 		case 3:
 			D_800E65B8 = 1;
-			D_800E65A8 |= 0x2000;
+			interiorStateFlags |= 0x2000;
 			return;
 		case 0xD:
 			D_800E65B8 = 1;
-			D_800E65A8 |= 0x80000;
+			interiorStateFlags |= 0x80000;
 			return;
 		default:
 			if (((D_80052B34->typeIndex != 0) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
 				D_80050AD4 = slots[selectedIndex.word];
 			}
-			D_800E65A8 &= ~2;
-			D_800FCA92_W = D_800FCA92 - 1;
+			interiorStateFlags &= ~2;
+			D_800FCA92_W = interiorMenuPhase - 1;
 			pendingSelection = selectedIndex.word;
 			break;
 		}
 	}
 
-	if (D_800FCA92 < 0x21) {
+	if (interiorMenuPhase < 0x21) {
 		selectedIndex.word = 4;
 	}
 	gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
@@ -920,7 +920,7 @@ void func_8008D900_1759C0(void) {
 	func_8001A130_1AD30(0x4A - D_800FCF26, screenHeight - 0x50);
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START) == 0) {
 		D_800FCA80 = 0;
-		D_800FCA84 = 0;
+		interiorMenuJustOpened = 0;
 	}
 	if (func_80017B78_18778() == 1) {
 		func_8008BAFC_173BBC();
@@ -945,19 +945,19 @@ void func_8008D900_1759C0(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 	func_8008C8A4_174964();
-	if (D_800FCA92 >= 0x21) {
+	if (interiorMenuPhase >= 0x21) {
 		func_8008CF2C_174FEC();
 	} else {
 		D_800FCA90 = 0;
 	}
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START)) {
 		if (D_800FCA80 == 0) {
-			if (D_800E65A8 == 1) {
-				if (D_800FCA92 != 0xFF) {
-					D_800FCA92 = 0xFF;
+			if (interiorStateFlags == 1) {
+				if (interiorMenuPhase != 0xFF) {
+					interiorMenuPhase = 0xFF;
 					D_800FCA90 = 0;
-					D_800FCA84 = 1;
-					D_800E65A8 |= 2;
+					interiorMenuJustOpened = 1;
+					interiorStateFlags |= 2;
 					func_800153D8_15FD8(0xC6);
 				}
 			}

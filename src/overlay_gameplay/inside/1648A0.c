@@ -1039,7 +1039,7 @@ void func_8007C7E0_1648A0(void) {
 	func_8000C790_D390(D_800E6F00, D_8003BAE0_3C6E0, 0x10);
 	func_8007DAA8_165B68(D_800E6F00, 0x11, 0x7, 0, 0x10);
 	D_800E7328 = 0;
-	if (!(D_800E65A8 & 0x200)) {
+	if (!(interiorStateFlags & 0x200)) {
 		D_800E6A70 = D_80047948;
 	}
 }
@@ -1113,7 +1113,7 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 
 	if (((s16)D_80052B34->hitPoints <= 0) && (D_80052AD0 != 0))
 	{
-		D_800E65A8 |= 0x4000;
+		interiorStateFlags |= 0x4000;
 		func_80006DAC_79AC(0x96, 0);
 	}
 
@@ -1237,9 +1237,9 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 			}
 		}
 
-		if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_L) != 0) && (func_80018A58_19658() == 0) && (D_800E65A8 == 1))
+		if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_L) != 0) && (func_80018A58_19658() == 0) && (interiorStateFlags == 1))
 		{
-			D_800E65A8 |= 0x40000;
+			interiorStateFlags |= 0x40000;
 		}
 	}
 }
@@ -1411,7 +1411,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			D_800E6A68 &= ~0x100;
 		}
 	}
-	if ((((Unk165E60AnimState *)D_800E6F00)->unk40C == 0x10) && (D_800E65A8 & 4)) {
+	if ((((Unk165E60AnimState *)D_800E6F00)->unk40C == 0x10) && (interiorStateFlags & 4)) {
 		func_8007A618_1626D8();
 	}
 }
@@ -1508,7 +1508,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 	s32 pad10;
 
 	speedScale = 1.0f;
-	flags = D_800E65A8;
+	flags = interiorStateFlags;
 
 	if (flags & 0x4000) {
 		hasSearchAnim = D_800E6A68 & 0x10;
@@ -1623,9 +1623,9 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			cutsceneFrame++;
 			if (cutsceneFrame == D_800A05FC_1886BC[D_800E6A34].unk0) {
 				if ((D_800E6A34 == 6) || (D_800E6A34 == 7)) {
-					D_800E65A8 |= 0x100;
+					interiorStateFlags |= 0x100;
 				} else {
-					D_800E65A8 &= ~0x8000;
+					interiorStateFlags &= ~0x8000;
 					func_80081AA8_169B68();
 					D_800E6A70 = 0;
 					if (D_800E730C != 0x11) {
@@ -1671,7 +1671,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			if (D_800E730C != 0x10) {
 				func_8007DAA8_165B68(D_800E6F00, 0x10, NULL, 0.0f, 0x10);
 			}
-			D_800E65A8 = 0x80;
+			interiorStateFlags = 0x80;
 		}
 	} else if (flags & 0x40000) {
 		if (D_800E730C != 0x16) {
@@ -1681,8 +1681,8 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		if (((Unk8007F878_404 *)D_800E7304)->unkE50 == 0) {
 			func_8007DAA8_165B68(D_800E6F00, 0x11, NULL, 0.0f, 0x10);
 			func_8001A068_1AC68();
-			D_800E65A8 |= 0x1000;
-			D_800E65A8 &= ~0x40000;
+			interiorStateFlags |= 0x1000;
+			interiorStateFlags &= ~0x40000;
 		}
 	} else if ((flags & ~0x4102) == 1) {
 		exitStarted = 0;
@@ -1744,7 +1744,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 	}
 
-	prevFlags = D_800E65A8;
+	prevFlags = interiorStateFlags;
 }
 
 // AI - Unnamed padding between route state scalars and fade tables
@@ -1914,7 +1914,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 		}
 		break;
 	default:
-		if (D_800E65A8 & 0x8000) {
+		if (interiorStateFlags & 0x8000) {
 			u16 fixedScale = (s32)(256.0f * D_800E6A38) & 0xFFFF;
 			scale.unk4 = fixedScale;
 			arg0 = (VehicleInstance *)matrixCursor;
@@ -2521,7 +2521,7 @@ void func_8007F778_167838(void) {
 		temp_v1 = D_800E6AD8.unk426;
 		temp_t0 = D_800E6AD8.unk425;
 		if (((Unk8007F878_404 *)D_800E6AD8.unk404)->unkE50 == 0) {
-			if (!((currentLevel == LEVEL_COMET) && (temp_v1 == 4) && (temp_t0 == 0) && (D_800E65A8 & 0x100))) {
+			if (!((currentLevel == LEVEL_COMET) && (temp_v1 == 4) && (temp_t0 == 0) && (interiorStateFlags & 0x100))) {
 				temp_v0 = &D_8009E4C8_186588[temp_v1][temp_t0];
 				func_8007DAA8_165B68(&D_800E6AD8, temp_v0->unk8, NULL, 0.0f, temp_v0->unkC);
 			}

@@ -367,8 +367,8 @@ void DisplayTrees(void) {
 	s32 typeWord;
 	Unk80259D90* obj;
 
-	camX = (D_80149434 - 0x880) >> 8;
-	camZ = (D_80149436 - 0x880) >> 8;
+	camX = (loadWindowCenterX - 0x880) >> 8;
+	camZ = (loadWindowCenterZ - 0x880) >> 8;
 	cellX = camX >> 2;
 	cellZ = camZ >> 2;
 

@@ -96,10 +96,10 @@ void UpdateLevelTimer(s16 arg0) {
 s32 func_800703B0_7F360(s16 arg0, s16 arg1) {
 	s32 var_v1;
 	var_v1 = 
-		arg0 >= (D_80149434 - 0x800) &&
-		arg1 >= (D_80149436 - 0x900) &&
-		(D_80149434 + 0x700) >= arg0 &&
-		(D_80149436 + 0x700) >= arg1;
+		arg0 >= (loadWindowCenterX - 0x800) &&
+		arg1 >= (loadWindowCenterZ - 0x900) &&
+		(loadWindowCenterX + 0x700) >= arg0 &&
+		(loadWindowCenterZ + 0x700) >= arg1;
 	return var_v1;
 }
 
@@ -278,7 +278,7 @@ void func_80070440_7F3F0(void)
 	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->unk2));
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk8 = ((((((f32)sins(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unk14);
-	D_80157590 = 0;
+	cullDisabled = 0;
 	D_8004DC60 = 0;
 	SetCurrentShieldWallBounds();
 	func_800FAC90_109C40();
@@ -318,7 +318,7 @@ void func_80070CC0_7FC70(void) {
 	func_80004F64_5B64();
 	func_800069FC_75FC();
 
-	if (D_80157590 != 3 && D_8004DC60 != 0) {
+	if (cullDisabled != 3 && D_8004DC60 != 0) {
 		D_8004DC60 -= 1;
 	}
 
@@ -516,7 +516,7 @@ void DrawScene(void)
 		osSyncPrintf("DisplayDeadVehicles OK\n");
 	}
 
-	if (D_80157590 != 0)
+	if (cullDisabled != 0)
 	{
 		DisplayVehicles(1);
 	}
@@ -628,7 +628,7 @@ void DrawScene(void)
 		return;
 	}
 
-	if (D_80157590 == 0)
+	if (cullDisabled == 0)
 	{
 		gSPDisplayList(displayListCursor++, D_80031230);
 
@@ -777,8 +777,8 @@ void DrawScene(void)
 void func_80071E88_80E38(Unk80052B2C* arg0) {
 	D_80149430 = (s16) arg0->unkC;
 	D_80149432 = (s16) arg0->unk14;
-	D_80149434 = arg0->unk3C;
-	D_80149436 = arg0->unk3E;
+	loadWindowCenterX = arg0->unk3C;
+	loadWindowCenterZ = arg0->unk3E;
 	D_80047954 = (f32) arg0->unk0 * 0.25;
 	D_80047958 = (f32) arg0->unk4 * 0.25;
 	D_8004795C = (f32) arg0->unk8 * 0.25;
@@ -881,7 +881,7 @@ void doOutsideGameplayLoop(void)
 			currentControllerStates[0].stick_y = 0;
 		}
 		func_800033D4_3FD4(0x1000, 0);
-		if (D_80157590 == 2)
+		if (cullDisabled == 2)
 		{
 			func_800033D4_3FD4(0xDF03, 1);
 		}
@@ -994,7 +994,7 @@ void doOutsideGameplayLoop(void)
 			{
 				if (D_80052B34->typeIndex == 0)
 				{
-					if ((D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) == 0)
+					if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)
 					{
 						if (D_80159300 == 0)
 						{
@@ -1034,7 +1034,7 @@ void doOutsideGameplayLoop(void)
 			func_800EC330_FB2E0();
 			if (D_80047968 != 0)
 			{
-				D_80157590 = 0;
+				cullDisabled = 0;
 				D_8004DC60 = 0;
 			}
 			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);

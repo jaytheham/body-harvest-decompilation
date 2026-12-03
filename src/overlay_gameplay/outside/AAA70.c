@@ -676,7 +676,7 @@ void DrawStatusBars(void)
 	D_8014F203 = D_8014F202;
 	if (D_8014F1FA != 0x80)
 	{
-		blinkPeriod = 5 - (D_8015931A / 200);
+		blinkPeriod = 5 - (drowningCounter / 200);
 		if (currentLevel == 5)
 		{
 			verticalOffset = 0;
@@ -692,14 +692,14 @@ void DrawStatusBars(void)
 			{
 				blinkFrame -= 4;
 			}
-			if (D_8015931A == 0)
+			if (drowningCounter == 0)
 			{
 				blinkFrame = 0;
 			}
-			if ((D_8015931A > 0) && (D_8015931A < 0xC9))
+			if ((drowningCounter > 0) && (drowningCounter < 0xC9))
 			{
 				D_8014ED4C = D_8014ED42;
-				func_8009C6CC_AB67C(0x50, (s16) ((screenHeight + verticalOffset) - 0x1E), ((f32) (0xC8 - D_8015931A)) / 200.0f, 0, &D_8025F540, 4, blinkFrame, D_8014ED4C, 0x30);
+				func_8009C6CC_AB67C(0x50, (s16) ((screenHeight + verticalOffset) - 0x1E), ((f32) (0xC8 - drowningCounter)) / 200.0f, 0, &D_8025F540, 4, blinkFrame, D_8014ED4C, 0x30);
 			}
 			else
 			{

@@ -83,7 +83,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unk40 = zero;
 	arg0->unk44 = zero;
 	D_80160146 = D_80052B34->unkE;
-	D_8016014A = 0;
+	vehicleCameraViewIndex = 0;
 	D_80160158 = 0;
 	D_8016015E = 0;
 	D_8016013C = 0;
@@ -115,7 +115,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			}
 		}
 
-		if ((D_80157F96 != 0) && (D_80157590 != 3)) {
+		if ((D_80157F96 != 0) && (cullDisabled != 3)) {
 			D_80157F96 = 0;
 			sp38 = (f32)D_80157586 - (f32)D_80157580;
 			sp34 = (f32)D_80157588 - (f32)D_80157582;
@@ -169,8 +169,8 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			D_80160130 = sp3C;
 			D_80160134.value = sp3C;
 			D_80160138.value = sp3C;
-			D_80160148 = 0;
-			D_8016014A = 0;
+			cameraRotationVelocity = 0;
+			vehicleCameraViewIndex = 0;
 			vehicleType = D_80052B34->typeIndex;
 		}
 
@@ -192,18 +192,18 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	func_8013493C_1438EC(arg0, arg1);
 	func_80134CCC_143C7C(arg0, arg1);
 
-	if (D_80157590 == 0) {
-		D_80160194 = (f32)((f64)arg0->unk0 * 0.25);
+	if (cullDisabled == 0) {
+		viewEyeQuarterUnits = (f32)((f64)arg0->unk0 * 0.25);
 		D_80160198 = (f32)((f64)arg0->unk4 * 0.25);
 		D_8016019C = (f32)((f64)arg0->unk8 * 0.25);
-		D_801601A0 = (f32)((f64)arg0->unkC * 0.25);
+		viewTargetQuarterUnits = (f32)((f64)arg0->unkC * 0.25);
 		D_801601A4 = (f32)((f64)arg0->unk10 * 0.25);
 		D_801601A8 = (f32)((f64)arg0->unk14 * 0.25);
-		D_80153BAC = (s16)D_801601A0;
+		D_80153BAC = (s16)viewTargetQuarterUnits;
 		D_80153BAE = (s16)D_801601A4;
 		D_80153BB0 = (s16)D_801601A8;
-		func_800C1268_D0218(D_80160194, D_80160198, D_8016019C);
-		D_80047964 = func_80003824_4424(D_801601A8 - D_8016019C, D_801601A0 - D_80160194);
+		func_800C1268_D0218(viewEyeQuarterUnits, D_80160198, D_8016019C);
+		D_80047964 = func_80003824_4424(D_801601A8 - D_8016019C, viewTargetQuarterUnits - viewEyeQuarterUnits);
 		D_80047960 = D_801601A4;
 		D_8004794E = -arg0->pitch;
 		if ((D_80160198 * 4.0f) < (f32)waterLevel) {
@@ -224,7 +224,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 void func_801330E4_142094(CameraState *arg0) {
 	u16 sp46;
 
-	if (D_80157590 != 0) {
+	if (cullDisabled != 0) {
 		return;
 	}
 	{
@@ -234,8 +234,8 @@ void func_801330E4_142094(CameraState *arg0) {
 	}
 	gSPPerspNormalize(displayListCursor++, sp46);
 	guLookAt((Mtx *)(D_8005BB20 + 0x200),
-			 D_80160194, D_80160198, D_8016019C,
-			 D_801601A0, D_801601A4, D_801601A8,
+			 viewEyeQuarterUnits, D_80160198, D_8016019C,
+			 viewTargetQuarterUnits, D_801601A4, D_801601A8,
 			 arg0->unk18, arg0->unk1C, arg0->unk20);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
@@ -562,7 +562,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 	sp1E = func_801361A4_145154(arg0);
 	temp_v0 = func_80132730_1416E0(sp1E, arg0->unk5E);
 	if (arg0->unk68 == 0) {
-		if ((currentControllerStates[0].button & 0x2000) && !(D_80157A28 & PLAYER_STATE_FLAG_SWIMMING)) {
+		if ((currentControllerStates[0].button & 0x2000) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 			if (D_8016014C == 0) {
 				D_80160146 = sp1E;
 				arg0->unk68 = 1;
@@ -598,7 +598,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 					arg0->unk66 = 0x64;
 				}
 			} else if ((currentControllerStates[0].stick_y == 0) && (currentControllerStates[0].stick_x == 0) &&
-						 (temp_v0 != 0) && (D_80160148 == 0)) {
+						 (temp_v0 != 0) && (cameraRotationVelocity == 0)) {
 				D_80160146 = sp1E;
 				arg0->unk68 = 1;
 				D_8016015F = 0;
@@ -673,23 +673,23 @@ void func_80133F28_142ED8(CameraState *arg0) {
 		}
 	}
 
-	if (D_80160148 != 0) {
+	if (cameraRotationVelocity != 0) {
 		temp_v0_2 = func_80132730_1416E0(D_80160146, arg0->unk5E);
 		arg0->unk64 = 0x64;
 		if (temp_v0_2 < 0) {
-			if (D_80160148 > 0) {
-				arg0->unk5E = arg0->unk5E + arg0->unk64 + D_80160148;
+			if (cameraRotationVelocity > 0) {
+				arg0->unk5E = arg0->unk5E + arg0->unk64 + cameraRotationVelocity;
 			} else {
-				arg0->unk5E = (arg0->unk5E + D_80160148) - arg0->unk64;
+				arg0->unk5E = (arg0->unk5E + cameraRotationVelocity) - arg0->unk64;
 			}
 		} else if (temp_v0_2 > 0) {
-			if (D_80160148 > 0) {
-				arg0->unk5E = arg0->unk5E + arg0->unk64 + D_80160148;
+			if (cameraRotationVelocity > 0) {
+				arg0->unk5E = arg0->unk5E + arg0->unk64 + cameraRotationVelocity;
 			} else {
-				arg0->unk5E = (arg0->unk5E + D_80160148) - arg0->unk64;
+				arg0->unk5E = (arg0->unk5E + cameraRotationVelocity) - arg0->unk64;
 			}
 		} else {
-			arg0->unk5E = arg0->unk5E + D_80160148;
+			arg0->unk5E = arg0->unk5E + cameraRotationVelocity;
 		}
 	}
 
@@ -996,40 +996,40 @@ void func_801351DC_14418C(CameraState *arg0)
 	s32 var_a0;
 	s32 zButtonState;
 	func_801358E8_144898(arg0, 0x12C, 0x4E2);
-	if (((D_80160148 >= 0) ? (D_80160148) : (-D_80160148)) < 2)
+	if (((cameraRotationVelocity >= 0) ? (cameraRotationVelocity) : (-cameraRotationVelocity)) < 2)
 	{
-		D_80160148 = 0;
+		cameraRotationVelocity = 0;
 	}
 	zButtonState = currentControllerStates[CONTROLLER_ONE].button & BUTTON_Z;
 	if (zButtonState == 0)
 	{
 		if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_LEFT)
 		{
-			if (D_80160148 < 0x100)
+			if (cameraRotationVelocity < 0x100)
 			{
-				D_80160148 = 0x100;
+				cameraRotationVelocity = 0x100;
 			}
-			else if (D_80160148 < 0x400)
+			else if (cameraRotationVelocity < 0x400)
 			{
-				D_80160148 += 0x40;
+				cameraRotationVelocity += 0x40;
 			}
 			D_8016018C = 1;
 		}
 		else if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_RIGHT)
 		{
-			if (D_80160148 >= (-0xFF))
+			if (cameraRotationVelocity >= (-0xFF))
 			{
-				D_80160148 = -0x100;
+				cameraRotationVelocity = -0x100;
 			}
-			else if (D_80160148 >= (-0x3FF))
+			else if (cameraRotationVelocity >= (-0x3FF))
 			{
-				D_80160148 -= 0x40;
+				cameraRotationVelocity -= 0x40;
 			}
 			D_8016018C = 1;
 		}
-		else if (D_80160148 != 0)
+		else if (cameraRotationVelocity != 0)
 		{
-			D_80160148 = (s16)(D_80160148 / 2);
+			cameraRotationVelocity = (s16)(cameraRotationVelocity / 2);
 		}
 	}
 	temp_t5 = currentControllerStates[CONTROLLER_ONE].stick_x >= 0xB;
@@ -1047,7 +1047,7 @@ void func_801351DC_14418C(CameraState *arg0)
 	}
 	D_8016018C = 0;
 skip_clear:
-	if (((zButtonState != 0) || (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_DOWN)) && (!(D_80157A28 & PLAYER_STATE_FLAG_SWIMMING)))
+	if (((zButtonState != 0) || (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_DOWN)) && (!(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)))
 	{
 		D_80160190 = 1;
 	}
@@ -1134,7 +1134,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 	s32 temp_v0;
 	s32 var_v1;
 
-	sp1E = D_80052B34->unk6 + D_80160148;
+	sp1E = D_80052B34->unk6 + cameraRotationVelocity;
 	temp_v0 = func_80132730_1416E0(sp1E, arg0->unk60);
 	if (temp_v0 >= 0) {
 		var_v1 = temp_v0;
@@ -1155,18 +1155,18 @@ void func_801356F4_1446A4(CameraState *arg0) {
 	func_801358E8_144898(arg0, (s16)(temp->unk5C * 0x10), (s16)(temp->unk5D * 0x10));
 	func_8000345C_405C(3);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_RIGHT) {
-		D_8016014A -= 1;
-		if (D_8016014A < 0) {
-			D_8016014A = 7;
+		vehicleCameraViewIndex -= 1;
+		if (vehicleCameraViewIndex < 0) {
+			vehicleCameraViewIndex = 7;
 		}
 	}
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_LEFT) {
-		D_8016014A += 1;
-		if (D_8016014A >= 8) {
-			D_8016014A = 0;
+		vehicleCameraViewIndex += 1;
+		if (vehicleCameraViewIndex >= 8) {
+			vehicleCameraViewIndex = 0;
 		}
 	}
-	D_80160148 = (s16)((D_8016014A * 0x2D0000) / 360);
+	cameraRotationVelocity = (s16)((vehicleCameraViewIndex * 0x2D0000) / 360);
 }
 
 // AI - Enter/exit vehicle camera transition
