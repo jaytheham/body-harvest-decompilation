@@ -40,7 +40,17 @@ Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
     aClearBuffer(ptr++, AL_AUX_R_OUT, outCount<<1);
 
     for (i = 0; i < m->sourceCount; i++) {
-        ptr = (sources[i]->handler)(sources[i], outp, outCount, sampleOffset,
+        ALFilter *source = sources[i];
+        if (source->handler == alEnvmixerPull) {
+            ALEnvMixer *voice = (ALEnvMixer *)source;
+            if (!voice->ctrlList && voice->motion != AL_PLAYING) {
+                if (voice->delta > voice->segEnd) {
+                    voice->delta = voice->segEnd;
+                }
+                continue;
+            }
+        }
+        ptr = (source->handler)(source, outp, outCount, sampleOffset,
                                     ptr);
     }
     

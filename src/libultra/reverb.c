@@ -300,7 +300,7 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
         ratio = (s32)(fratio * UNITY_PITCH);
         /* set the buffers, and do the resample */
         aSetBuffer(ptr++, 0, rbuff + (ramalign<<1), buff, incount<<1);
-        aResample(ptr++, d->rs->first, ratio, osVirtualToPhysical(d->rs->state));
+        aResample(ptr++, d->rs->first, ratio, AL_BUFFER_PHYSICAL(d->rs->state));
       
         d->rs->first = 0; /* turn off first time flag */
         d->rsdelta += count - incount; /* add the number of samples to d->rsdelta */
@@ -344,12 +344,12 @@ Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
         before_end = delay_end - curr_ptr;
         
         aSetBuffer(ptr++, 0, buff, 0, before_end<<1);
-        aLoadBuffer(ptr++, osVirtualToPhysical(curr_ptr));
+        aLoadBuffer(ptr++, AL_BUFFER_PHYSICAL(curr_ptr));
         aSetBuffer(ptr++, 0, buff+(before_end<<1), 0, after_end<<1);
-        aLoadBuffer(ptr++, osVirtualToPhysical(r->base));
+        aLoadBuffer(ptr++, AL_BUFFER_PHYSICAL(r->base));
     } else {
         aSetBuffer(ptr++, 0, buff, 0, count<<1);
-        aLoadBuffer(ptr++, osVirtualToPhysical(curr_ptr));
+        aLoadBuffer(ptr++, AL_BUFFER_PHYSICAL(curr_ptr));
     }
 
     aSetBuffer(ptr++, 0, 0, 0, count<<1);
@@ -387,13 +387,13 @@ Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
         before_end = delay_end - curr_ptr;
 
         aSetBuffer(ptr++, 0, 0, buff, before_end<<1);
-        aSaveBuffer(ptr++, osVirtualToPhysical(curr_ptr));
+        aSaveBuffer(ptr++, AL_BUFFER_PHYSICAL(curr_ptr));
         aSetBuffer(ptr++, 0, 0, buff+(before_end<<1), after_end<<1);
-        aSaveBuffer(ptr++, osVirtualToPhysical(r->base));
+        aSaveBuffer(ptr++, AL_BUFFER_PHYSICAL(r->base));
         aSetBuffer(ptr++, 0, 0, 0, count<<1);
     } else {
         aSetBuffer(ptr++, 0, 0, buff, count<<1);
-        aSaveBuffer(ptr++, osVirtualToPhysical(curr_ptr));
+        aSaveBuffer(ptr++, AL_BUFFER_PHYSICAL(curr_ptr));
     }
 
 #ifdef AUD_PROFILE
@@ -408,8 +408,8 @@ Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p)
     Acmd	*ptr = p;
 
     aSetBuffer(ptr++, 0, buff, buff, count<<1);
-    aLoadADPCM(ptr++, 32, osVirtualToPhysical(lp->fcvec.fccoef));
-    aPoleFilter(ptr++, lp->first, lp->fgain, osVirtualToPhysical(lp->fstate));
+    aLoadADPCM(ptr++, 32, AL_BUFFER_PHYSICAL(lp->fcvec.fccoef));
+    aPoleFilter(ptr++, lp->first, lp->fgain, AL_BUFFER_PHYSICAL(lp->fstate));
     lp->first = 0;
 
     return ptr;

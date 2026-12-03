@@ -67,18 +67,6 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
     } else {
 
 	/*
-	 * clip to maximum allowable pitch
-	 * FIXME: should we check for some minimum as well?
-	 */
-	if (f->ratio > MAX_RATIO) f->ratio = MAX_RATIO;
-
-	/*
-	 * quantize the pitch
-	 */
-	f->ratio = (s32)(f->ratio * UNITY_PITCH);
-	f->ratio = f->ratio / UNITY_PITCH;
-
-	/*
 	 * determine how many samples to generate
 	 */
 	finCount = f->delta + (f->ratio * (f32) outCnt);
@@ -96,7 +84,7 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 	 */
 	incr = (s32)(f->ratio * UNITY_PITCH);
 	aSetBuffer(ptr++, 0, inp, *outp, outCnt<<1);
-	aResample(ptr++, f->first, incr, osVirtualToPhysical(f->state));
+	aResample(ptr++, f->first, incr, AL_BUFFER_PHYSICAL(f->state));
 	f->first = 0;
     }
     
@@ -138,7 +126,10 @@ s32 alResampleParam(void *filter, s32 paramID, void *param)
             
         case (AL_FILTER_SET_PITCH):
             data.i = (s32) param;
-            r->ratio = data.f;
+            if (data.f > MAX_RATIO) {
+                data.f = MAX_RATIO;
+            }
+            r->ratio = (f32)(s32)(data.f * UNITY_PITCH) / UNITY_PITCH;
             break;
             
 	case (AL_FILTER_SET_UNITY_PITCH):
