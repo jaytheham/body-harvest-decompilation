@@ -480,7 +480,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 
 	switch (arg4) {
 	case 4:
-		wave = (((((f32) arg0->distance / D_801424E0_151490[0]) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
+		wave = (((((f32) arg0->distance / 850.0f) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
 		trig = coss(-D_80052B34->unk6);
 		if (wave >= 0) {
 			absWave = wave;
@@ -2055,4 +2055,3 @@ const f64 D_801424C0_151470[1] = { 2345 };
 const f64 D_801424C8_151478[1] = { 2145 };
 const f64 D_801424D0_151480[1] = { 162144 };
 const f64 D_801424D8_151488[1] = { 32767 };
-const f32 D_801424E0_151490[1] = { 850.0f };

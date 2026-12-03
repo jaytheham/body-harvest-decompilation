@@ -181,7 +181,6 @@ extern u8 D_800E69A7[];
 // AI - Tile map copied from the interior record (InteriorRoomData.tileMap)
 extern u8 D_800E69A8[100];
 extern s32 D_800EAE90;
-extern const InteriorAngleScale D_800A4A00_18CAC0;
 extern const f64 D_800A4AA0_18CB60[1];
 extern const f64 D_800A4AA8_18CB68[1];
 extern const f32 D_800A4AB8_18CB78[1];

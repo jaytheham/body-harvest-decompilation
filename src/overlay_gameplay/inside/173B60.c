@@ -716,14 +716,6 @@ char *D_800A4304_18C3C4[15] = {
 };
 // Pause menu label pointers (German)
 
-const u8 D_800A56EC_18D7AC[] = {
-	0x20, 0x00, 0x00, 0x00,
-};
-
-const u8 D_800A56F0_18D7B0[] = {
-	0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-
 // doPauseMenu ?
 // Render and handle the pause menu: 3x3 icon grid, analog stick navigation
 void func_8008CF2C_174FEC(void) {
@@ -801,7 +793,7 @@ void func_8008CF2C_174FEC(void) {
 	slotValue = slots[selectedIndex.word];
 	if (fade != 0xFF) {
 		shownItem = -1;
-		func_8001A54C_1B14C((u8 *) D_800A56EC_18D7AC);
+		func_8001A54C_1B14C(" ");
 		fade = (D_800FCA92_W = D_800FCA92 - 0x20);
 	} else {
 		if (shownItem != (u32) slotValue) {
@@ -862,7 +854,7 @@ void func_8008CF2C_174FEC(void) {
 			func_800153D8_15FD8(0xC6);
 		}
 
-		func_8001A54C_1B14C((u8 *)D_800A56F0_18D7B0);
+		func_8001A54C_1B14C(" ");
 		switch (slots[selectedIndex.word]) {
 		case 6:
 			D_800E65A8 |= 0x100;

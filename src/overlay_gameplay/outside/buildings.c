@@ -26,13 +26,6 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
-extern const f32 D_80144F10_153EC0[1];
-extern const f64 D_80144F18_153EC8[1];
-extern const f64 D_80144F20_153ED0[1];
-extern const f64 D_80144F28_153ED8[1];
-extern const f32 D_80144F30_153EE0[1];
-extern const f32 D_80144F34_153EE4[1];
-
 // .data
 s32 D_80140A00_14F9B0[5] = {
 	0, 0x0901D408, 0x0A001B00, 0, 0,
@@ -834,7 +827,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	vehicle->unk6 = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);
-	D_8015EA2C = D_80144F10_153EC0[0];
+	D_8015EA2C = 0.95f;
 	D_8015EA30 = 0.0f;
 	D_80159260 = 0x3E;
 	D_8015930E = 1;
@@ -842,8 +835,8 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	D_8005254C &= ~7;
 	D_80158BD0[entry->vehicleIndex] = 0;
 	if (currentLevel == 3) {
-		func_80112A98_121A48(D_80144F18_153EC8[0] * ((f32)coss(-0x4000 - yaw) / 32768.0) + x,
-			D_80144F18_153EC8[0] * ((f32)sins(-0x4000 - yaw) / 32768.0) + z, 0x258);
+		func_80112A98_121A48(300.0 * ((f32)coss(-0x4000 - yaw) / 32768.0) + x,
+			300.0 * ((f32)sins(-0x4000 - yaw) / 32768.0) + z, 0x258);
 	} else {
 		func_80112A98_121A48(((f32)coss(-0x4000 - yaw) / 32768.0) * 200.0 + x,
 			((f32)sins(-0x4000 - yaw) / 32768.0) * 200.0 + z, 0x190);
@@ -851,15 +844,15 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_801176F4_1266A4(D_80052543, 0, entry->vehicleIndex);
 	if (currentLevel == 1 && entry - D_80148620_1575D0 == 3) {
 		D_80159262 = 1;
-		func_800FB44C_10A3FC(vehicle, x - D_80144F20_153ED0[0] * ((f32)coss(-0x4000 - yaw) / 32768.0));
-		func_800FB484_10A434(vehicle, z - D_80144F28_153ED8[0] * ((f32)sins(-0x4000 - yaw) / 32768.0));
+		func_800FB44C_10A3FC(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
+		func_800FB484_10A434(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
 	}
 	func_800EFEB4_FEE64(0, 3, 0);
 }
 
 void func_80117F10_126EC0(void) {
-	D_8015EA30 = D_80144F30_153EE0[0];
-	D_8015EA2C = D_80144F34_153EE4[0];
+	D_8015EA30 = -0.05f;
+	D_8015EA2C = 0.95f;
 }
 
 void func_80117F34_126EE4(void) {
@@ -4148,14 +4141,3 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 }
 
 const ShadowGeometryConstant D_80144F08_153EB8 = {3.141592654};
-
-const f32 D_80144F10_153EC0[1] = {0.949999988079071};
-
-const f64 D_80144F18_153EC8[1] = {300.0};
-
-const f64 D_80144F20_153ED0[1] = {157.0};
-
-const f64 D_80144F28_153ED8[1] = {157.0};
-
-const f32 D_80144F30_153EE0[1] = {-0.05000000074505806};
-const f32 D_80144F34_153EE4[1] = {0.949999988079071};

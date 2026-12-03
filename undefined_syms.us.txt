@@ -913,9 +913,6 @@ __osActiveQueue = D_800363AC_36FAC;
 __osRunningThread = D_800363B0_36FB0;
 env_data_00FE = 0x8003666E;
 
-/* Scalar read aliases for single-element const arrays. */
-D_80036C88_37888_R = D_80036C88_37888;
-
 __osRcpImTable = D_80039C40_3A840;
 
 D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial;

@@ -5979,7 +5979,7 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	room = D_800E65C8;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
 	{
-		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A86 & 0xFFFF) * D_800A4A00_18CAC0.value / 32768.0)) != 0)
+		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A86 & 0xFFFF) * 180.0 / 32768.0)) != 0)
 		{
 			D_800E65A8 |= 0x800;
 		}
@@ -10751,5 +10751,3 @@ s32 func_8007C698_164758(s32 arg0, s32 arg1)
 	}
 	return 0;
 }
-
-const InteriorAngleScale D_800A4A00_18CAC0 = {180.0};

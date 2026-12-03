@@ -22,10 +22,6 @@
 
 #pragma weak func_800B345C_C240C_S16 = func_800B345C_C240C
 
-extern const f64 D_80142E18_151DC8[1];
-extern const f32 D_80142E20_151DD0[1];
-extern const f32 D_80142E24_151DD4[1];
-
 /* Water palette color bytes, each stored in an aligned data slot. */
 u8 D_8013D940_14C8F0 = 0;
 u8 D_8013D944_14C8F4 = 0;
@@ -935,7 +931,8 @@ void func_800B2CF0_C1CA0(u8 *arg0, u8 *arg1, u8 *arg2) {
 	sp28 = (f32)((arg0[4] - arg0[0]) << 5);
 	{
 		f32 temp_f2;
-		temp_f2 = (f32)(D_80142E18_151DC8[0] / sqrtf((sp2C * sp2C) + 262144.0f + (sp28 * sp28)));
+		/* Normalize the light direction to signed byte components. */
+		temp_f2 = (f32)(127.5 / sqrtf((sp2C * sp2C) + 262144.0f + (sp28 * sp28)));
 		normal[0] = (s8)(s32)(temp_f2 * sp2C);
 		normal[1] = (s8)(s32)(temp_f2 * 512.0f);
 		normal[2] = (s8)(s32)(temp_f2 * sp28);
@@ -948,7 +945,7 @@ void func_800B2CF0_C1CA0(u8 *arg0, u8 *arg1, u8 *arg2) {
 		temp_v0 = 0x7F;
 	}
 
-	factor = (f32)(temp_v0 / D_80142E18_151DC8[0]);
+	factor = (f32)(temp_v0 / 127.5);
 	if ((arg0[2] << 5) < D_80222A70) {
 		sp[0] = factor * (D_8013DA84_14CA34[currentLevel - 1].r - D_8013DA48_14C9F8[currentLevel - 1].r) + D_8013DA48_14C9F8[currentLevel - 1].r;
 		sp[1] = factor * (D_8013DA84_14CA34[currentLevel - 1].g - D_8013DA48_14C9F8[currentLevel - 1].g) + D_8013DA48_14C9F8[currentLevel - 1].g;
@@ -1033,7 +1030,7 @@ void func_800B33BC_C236C(s32 arg0) {
 	f32 sp20;
 	f32 sp1C;
 
-	sp1C = cosf(D_80142E20_151DD0[0]); sp20 = sinf(D_80142E24_151DD4[0]);
+	sp1C = cosf(0.5759139f); sp20 = sinf(0.5759139f);
 	coss_val = coss(arg0);
 	D_8014FD2A = func_80003740_4340((f32)((f64)(sp20 / sp1C) / ((f64)(f32)coss_val / 32768.0))) * 2;
 	if ((s16)arg0 >= 0x2E39) {
@@ -4624,9 +4621,3 @@ s32 func_800C0D1C_CFCCC(s16 arg0, s16 arg1, s32 arg2) {
 		return 0;
 	}
 }
-
-/* Constant 127.5 used for normalizing light factor */
-const f64 D_80142E18_151DC8[1] = {127.5};
-/* Cosine/sine of ~35.15° used in frustum check */
-const f32 D_80142E20_151DD0[1] = {0.5759139060974121f};
-const f32 D_80142E24_151DD4[1] = {0.5759139060974121f};

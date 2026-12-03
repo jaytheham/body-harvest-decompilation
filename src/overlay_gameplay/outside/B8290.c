@@ -15,8 +15,6 @@
 
 /* Keep the death-effect literal pool before the human AI pool in B8290_tail.c. */
 
-const ShadowGeometryConstant D_80142900_1518B0 = {0.9};
-
 s32 D_8013D8C0_14C870[6] = { 0x00000000, 0x00000258, 0x00000258, 0x00000320, 0x00000320, 0x00000258 };
 u32 D_8013D8D8_14C888[6] = { 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
 
@@ -402,7 +400,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			emitDebris = func_800DDB60_ECB10(((sampleX % width) + alien->unk0) - halfWidth, ((sampleY % height) + alien->unk2) - halfHeight, ((sampleZ % depth) + alien->unk4) - halfDepth, 7, (func_800038E0_44E0() % 300) + 200);
 			func_800DDE1C_ECDCC_S32(emitDebris, 255);
 			func_800DDEE0_ECE90(emitDebris, 1);
-			func_801371B8_146168(0, 232, alien->unk0, alien->unk2, alien->unk4, (f32) ((((f32) (func_800038E0_44E0() % 100)) / 500.0f) + D_80142900_1518B0.value));
+			func_801371B8_146168(0, 232, alien->unk0, alien->unk2, alien->unk4, (f32) ((((f32) (func_800038E0_44E0() % 100)) / 500.0f) + 0.9));
 			sampleX = (u16) func_800038E0_44E0();
 			sampleY = (u16) func_800038E0_44E0();
 			sampleZ = (u16) func_800038E0_44E0();

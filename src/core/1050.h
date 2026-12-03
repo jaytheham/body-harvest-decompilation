@@ -80,7 +80,6 @@ extern s16 D_800313C8;
 extern s16 D_800313C8_31FC8;
 extern s32 D_800313CC;
 extern s32 D_800313CC_31FCC;
-extern const f32 D_80036C88_37888[];
 extern OSMesgQueue D_8003FCE8;
 extern OSMesg D_8003FD00[8];
 extern OSMesgQueue D_8003FD20;
@@ -143,6 +142,5 @@ extern s16 D_80048160;
 extern s16 D_80048162;
 extern s32 __osActiveQueue2;
 /* Scalar reads preserve the original IDO access and register-allocation patterns. */
-extern const f32 D_80036C88_37888_R;
 
 #endif

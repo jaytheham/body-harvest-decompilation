@@ -24,15 +24,6 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
-extern const ShadowGeometryConstant D_801443D0_153380;
-extern const ShadowGeometryConstant D_801443D8_153388;
-extern const f64 D_801443E0_153390[1];
-extern const ShadowGeometryConstant D_801443E8_153398;
-extern const ShadowGeometryConstant D_801443F0_1533A0;
-extern const ShadowGeometryConstant D_801443F8_1533A8;
-extern const ShadowGeometryConstant D_80144400_1533B0;
-extern const ShadowGeometryConstant D_80144408_1533B8;
-
 s32 D_8013E450_14D400[3] = {
 	0x00000000, 0x00000000, 0x000000FF,
 };
@@ -283,9 +274,9 @@ f32 func_800EA604_F95B4(s16 *arg0, Vec3f *arg1) {
 	diffZ = arg1->z - arg0[2] / 4;
 	angle = func_80003824_4424(sqrtf(diffX * diffX + diffZ * diffZ), (diffY >= 0.0f) ? diffY : -diffY);
 	if (diffY < 0.0f) {
-		result = (f32)((f32)((f32)(((f32)(angle & 0xFFFF) * D_801443D0_153380.value) / 32768.0) / 40.0) * 0.5 + 0.5);
+		result = (f32)((f32)((f32)(((f32)(angle & 0xFFFF) * 180.0) / 32768.0) / 40.0) * 0.5 + 0.5);
 	} else {
-		result = (f32)(0.5 - (f32)((f32)(((f32)(angle & 0xFFFF) * D_801443D8_153388.value) / 32768.0) / 40.0) * 0.5);
+		result = (f32)(0.5 - (f32)((f32)(((f32)(angle & 0xFFFF) * 180.0) / 32768.0) / 40.0) * 0.5);
 	}
 	if (result < 0.0f) result = 0.0f;
 	if (result > 1.0f) result = 1.0f;
@@ -317,7 +308,7 @@ s32 func_800EA7DC_F978C(s16 arg0, Vec3f *arg1, Vec3f *arg2, s32 arg3, f32 arg4) 
 	} else {
 		var_v0_2 = -var_a0;
 	}
-	if (var_v0_2 < (s16) (s32) ((f64) ((arg4 / 2) * 32768.0f) / D_801443E0_153390[0])) {
+	if (var_v0_2 < (s16) (s32) ((f64) ((arg4 / 2) * 32768.0f) / 180.0)) {
 		return 0;
 	}
 	if (var_a0 >= 0) {
@@ -533,10 +524,10 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		xDiff /= 4;
 		zDiff /= 4;
 
-		temp = cosf((f32)(((f32)arg0->unkE * D_801443E8_153398.value) / 32768.0)); xStep = (temp * zDiff) - (sinf((f32)(((f32)arg0->unkE * D_801443F0_1533A0.value) / 32768.0)) * xDiff);
-		temp = sinf((f32)(((f32)arg0->unkE * D_801443F8_1533A8.value) / 32768.0)); zStep = (cosf((f32)(((f32)arg0->unkE * D_80144400_1533B0.value) / 32768.0)) * xDiff) + (temp * zDiff);
+		temp = cosf((f32)(((f32)arg0->unkE * 3.141592654) / 32768.0)); xStep = (temp * zDiff) - (sinf((f32)(((f32)arg0->unkE * 3.141592654) / 32768.0)) * xDiff);
+		temp = sinf((f32)(((f32)arg0->unkE * 3.141592654) / 32768.0)); zStep = (cosf((f32)(((f32)arg0->unkE * 3.141592654) / 32768.0)) * xDiff) + (temp * zDiff);
 
-		slopeDeg = (f32)(((f32)func_800FA690_109640(arg0->unk0, arg0->unk4, arg0->unkE) * D_80144408_1533B8.value) /
+		slopeDeg = (f32)(((f32)func_800FA690_109640(arg0->unk0, arg0->unk4, arg0->unkE) * 180.0) /
 				 32768.0);
 		if (slopeDeg < -10.0f) {
 			u16 flags = D_80052B34->unk20;
@@ -2083,12 +2074,3 @@ void func_800EFC28_FEBD8(u8 arg0) {
 		alien->unk24 = 0x10;
 	}
 }
-
-const ShadowGeometryConstant D_801443D0_153380 = {180.0};
-const ShadowGeometryConstant D_801443D8_153388 = {180.0};
-const f64 D_801443E0_153390[1] = {180.0};
-const ShadowGeometryConstant D_801443E8_153398 = {3.141592654};
-const ShadowGeometryConstant D_801443F0_1533A0 = {3.141592654};
-const ShadowGeometryConstant D_801443F8_1533A8 = {3.141592654};
-const ShadowGeometryConstant D_80144400_1533B0 = {3.141592654};
-const ShadowGeometryConstant D_80144408_1533B8 = {180.0};

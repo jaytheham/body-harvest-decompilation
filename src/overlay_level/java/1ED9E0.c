@@ -3166,14 +3166,13 @@ void func_802DD8E8_1F65F8(u8 arg0) {
 	s16 sine;
 	u8 thirdChild;
 	AlienInstance *alien;
-	const f64 radius = 70.0;
 
 	alien = &alienInstances[arg0];
 	flags = alien->unk20;
 	if (flags & 0x600) {
 		if (!(flags & 0x100000)) {
 			sine = sins(alien->unk6);
-			func_800DF848_EE7F8((alien->unk0 - (((f32)sine / 32768.0) * radius)), alien->unk2, ((((f32)coss(alien->unk6) / 32768.0) * radius) + alien->unk4), alienTypes[alien->typeIndex].unkC, 2);
+			func_800DF848_EE7F8((alien->unk0 - (((f32)sine / 32768.0) * 70.0)), alien->unk2, ((((f32)coss(alien->unk6) / 32768.0) * 70.0) + alien->unk4), alienTypes[alien->typeIndex].unkC, 2);
 			firstChild = D_8014DD50[alien->unkC].unkC;
 			secondChild = D_8014DD50[firstChild].unkC;
 			thirdChild = D_8014DD50[secondChild].unkD;

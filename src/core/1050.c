@@ -480,7 +480,7 @@ void func_80001190_1D90(void) {
 		if (D_80047678 == 1) {
 			D_800313CC_31FCC = D_8004767C;
 			if (D_8004768C >= 0x2711) {
-				temp_f0 = D_80036C88_37888_R / D_8004768C;
+				temp_f0 = 10000.0f / D_8004768C;
 				D_800313CC_31FCC = D_800313CC_31FCC * (temp_f0 * temp_f0 * temp_f0);
 				D_800313CC_31FCC /= 2;
 			}
@@ -1163,8 +1163,6 @@ void guess_restoreSavedData(void) {
 		guess_deleteSavedData();
 	}
 }
-
-const f32 D_80036C88_37888[] = {10000.0f};
 
 void func_80002EB0_3AB0(void) { osContStartReadData(&D_80043388); }
 

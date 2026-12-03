@@ -902,8 +902,8 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 	angleOffset = (((f32)((s16)(0x4000 - func_80003680_4280(distSq)))) * D_801449F0_1539A0.value) / 32768.0;
 	dx = ((((((f32)func_80003824_4424(dx, dz))) * D_801449F8_1539A8.value) / 32768.0));
 	angle[1] = dx;
-	*arg5 = (cosf(((((f32)(s16)dx) + angleOffset) * D_80144A00_1539B0.value) / D_80144A08_1539B8.value) * baseX) + arg1;
-	*arg6 = (sinf(((((f32)angle[1]) + angleOffset) * D_80144A10_1539C0.value) / D_80144A18_1539C8.value) * baseX) + arg2;
+	*arg5 = (cosf(((((f32)(s16)dx) + angleOffset) * 3.14) / 180.0) * baseX) + arg1;
+	*arg6 = (sinf(((((f32)angle[1]) + angleOffset) * 3.14) / 180.0) * baseX) + arg2;
 }
 
 s32 func_800F450C_1034BC(u8 arg0, u8 arg1) {
@@ -2555,11 +2555,3 @@ const f32 D_801449E8_153998[1] = {0.99};
 const ShadowGeometryConstant D_801449F0_1539A0 = {180};
 
 const ShadowGeometryConstant D_801449F8_1539A8 = {180};
-
-const ShadowGeometryConstant D_80144A00_1539B0 = {3.14};
-
-const ShadowGeometryConstant D_80144A08_1539B8 = {180};
-
-const ShadowGeometryConstant D_80144A10_1539C0 = {3.14};
-
-const ShadowGeometryConstant D_80144A18_1539C8 = {180};
