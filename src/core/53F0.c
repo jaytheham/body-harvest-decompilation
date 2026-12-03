@@ -977,6 +977,7 @@ void func_80007570_8170(void)
 }
 
 // US func_80007690_8290 (src: GUESS, high)
+// EU func_800076C8_82C8
 void IncrementObjective(void) {
 	D_80048030 = D_80048030 + 1;
 	osSyncPrintf("Increment objective %d\n", D_80048030);
@@ -1045,6 +1046,7 @@ void func_800078E4_84E4(s32 arg0, s32 *arg1) {
 }
 
 // US func_80007900_8500 (src: GUESS, high)
+// EU func_80007938_8538
 void PrintGameConditionObject(u8 *arg0) {
 	switch (arg0[0]) {
 		case 0x98:
@@ -1073,6 +1075,7 @@ void PrintGameConditionObject(u8 *arg0) {
 }
 
 // US func_80007A20_8620 (src: GUESS, high)
+// EU func_80007A58_8658
 void PrintGameCondition(u8 *arg0) {
 	switch (arg0[8]) {
 		case 0xB3:
@@ -1151,6 +1154,7 @@ void PrintGameCondition(u8 *arg0) {
 }
 
 // US func_80007C78_8878 (src: GUESS, high)
+// EU func_80007CB0_88B0
 void PrintConditionReasons(u8 *arg0) {
 	s32 i;
 	u8 *ptr;
@@ -1327,6 +1331,7 @@ int func_800081D4_8DD4(u8 *arg0) {
 }
 
 // US func_80008478_9078 (src: GUESS, high)
+// EU func_800084B0_90B0
 s32 CheckForCutscenes(void) {
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C(0xB) != 0) && (D_80052554 >= 0x401)) {
 		return 1;
@@ -1339,6 +1344,7 @@ s32 CheckForCutscenes(void) {
 }
 
 // US func_8000851C_911C (src: GUESS, high)
+// EU func_80008554_9154
 u8 GetCharacterDialogueResponse(s16 arg0) {
 	u8 *entry;
 	u8 *item;
@@ -1500,6 +1506,7 @@ void func_80008C18_9818(void)
 }
 
 // US func_80008C44_9844 (src: GUESS, high)
+// EU func_80008C7C_987C
 s32 QueueDelayedPowerUp(s32 arg0) {
 	s16 *v1 = &D_80047F7E;
 	s32 a1 = 0x10;

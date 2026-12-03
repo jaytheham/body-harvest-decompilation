@@ -1266,6 +1266,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 
 // guess_givePowerUp
 // US func_800A9238_B81E8 (src: GUESS, high)
+// EU func_800A9268_B8D48
 void GiveDelayedPowerUps() {
 	s16* powerupTypePtr = &D_80047F7E + 1;
 	s16 powerupType;

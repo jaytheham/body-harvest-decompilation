@@ -437,6 +437,7 @@ void func_800797A4_88754(s32 arg0, u8 arg1)
 
 // a lot of alien death bookkeeping/effects
 // US func_80079910_888C0 (src: GUESS, high)
+// EU func_80079940_89420
 void RemoveAlien(s32 arg0)
 {
 	u8 pad;
@@ -531,6 +532,7 @@ s16 func_80079B74_88B24(Unk8014DD50 *arg0) {
 }
 
 // US func_80079C8C_88C3C (src: EXE, high)
+// EU func_80079CBC_8979C
 s32 AddActiveObjectComponent(s32 arg0) {
 	u8 type;
 	s16 idx;
@@ -606,6 +608,7 @@ void func_80079E64_88E14(s32 arg0) {
 }
 
 // US func_80079F08_88EB8 (src: EXE, high)
+// EU func_80079F38_89A18
 s32 SetActiveObjectYPos(s32 arg0) {
 	u8 typeIndex;
 	s16 floorY;
@@ -691,6 +694,7 @@ s32 func_8007A198_89148(s32 arg0)
 
 // guess_addActiveObject Skipping seems to result in aliens with no physical presence
 // US func_8007A2A0_89250 (src: GUESS, high)
+// EU func_8007A2D0_89DB0
 s32 AddActiveObject(s32 arg0)
 {
 	s16 pad;
@@ -1652,6 +1656,7 @@ void DrawComplexObjects(void) {
 
 // Disable and aliens don't spawn visibly (show on radar tho)
 // US func_8007D424_8C3D4 (src: GUESS, high)
+// EU func_8007D454_8CF34
 void ProcessAliens(void) {
 	s32 idx;
 	AlienInstance *inst;
@@ -2485,6 +2490,7 @@ void func_8007EE98_8DE48(AlienInstance *arg0, AlienInstance *arg1) {
 
 // AI - Recursively processes an alien instance's collision/movement via func_800831A4_92154 and func_800836D0_92680
 // US func_8007F0E8_8E098 (src: EXE, high)
+// EU func_8007F118_8EBF8
 s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
 	u8 selfIndex;
 	u8 typeIndex;
@@ -6167,6 +6173,7 @@ void func_800893C8_98378(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 
 // human on-death function
 // US func_80089574_98524 (src: GUESS, high)
+// EU func_800895A4_99084
 void OnDeathHandlerHuman(u8 arg0) {
 	u16 random[3];
 	s32 temp_v0;
@@ -6826,6 +6833,7 @@ void func_8008B870_9A820(u8 arg0) {
 
 // Processor on-death function - does not explicitly win stage, open shield portal, or kill current stage enemies
 // US func_8008B8E4_9A894 (src: GUESS, high)
+// EU func_8008B914_9B3F4
 void OnDeathHandlerProcessor(u8 arg0)
 {
 	s32 pad[2];

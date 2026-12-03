@@ -313,6 +313,7 @@ void func_800704DC_4098C(void)
 }
 
 // US func_80070514_409C4 (src: GUESS, high)
+// EU func_80070544_409F4
 void AddInterfaceItem(s16 arg0)
 {
 	s32 var_v1 = 42;
@@ -1318,6 +1319,7 @@ void DrawSmallInventoryModels(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
 s32 D_80094854_64D04 = 0;
 
 // US func_800731A8_43658 (src: GUESS, high)
+// EU func_800731D8_43688
 void DrawInterfaceItems(void)
 {
 	static u8 D_80094858_64D08 = 0x28;

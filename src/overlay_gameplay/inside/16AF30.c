@@ -76,6 +76,7 @@ f32 func_80082FC4_16B084(Vec3f *arg0) {
 
 // AI - Normalize a 3D vector (divide by its magnitude)
 // US func_80083014_16B0D4 (src: EXE, high)
+// EU func_80083044_16BC34
 void ieNormVecF3(Vec3f *arg0, Vec3f *arg1) {
 	f32 temp_f0;
 	temp_f0 = func_80082FC4_16B084(arg0);
@@ -131,6 +132,7 @@ void func_8008311C_16B1DC(void) {
 
 // AI - Allocate an effect slot from the pool of 15
 // US func_80083224_16B2E4 (src: GUESS, high)
+// EU func_80083254_16BE44
 u8 AllocateInsideEffect(u8 arg0)
 {
 	u8 slot;
@@ -262,6 +264,7 @@ s16 func_80083584_16B644(u8 arg0) {
 
 // Remove a visual effect from its slot's linked list.
 // US func_800835F0_16B6B0 (src: GUESS, high)
+// EU func_80083620_16C210
 void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 
 	if (D_800FB7B0[arg0].unk0 == 0) {
@@ -321,6 +324,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 
 // AI - Remove three specific effects from a slot
 // US func_80083814_16B8D4 (src: GUESS, high)
+// EU func_80083844_16C434
 void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
 {
 	s16 sp1E;
@@ -348,6 +352,7 @@ void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
 
 // AI - Remove two specific effects from a slot
 // US func_80083924_16B9E4 (src: GUESS, high)
+// EU func_80083954_16C544
 void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 	s16 sp1E;
 

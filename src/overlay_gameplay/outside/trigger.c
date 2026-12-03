@@ -52,6 +52,7 @@ void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 }
 
 // US func_800AE454_BD404 (src: GUESS, high)
+// EU func_800AE484_BDF64
 s32 AddTrigger(Unk80222A78 *arg0) {
 	if (D_80223778 >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x8F);

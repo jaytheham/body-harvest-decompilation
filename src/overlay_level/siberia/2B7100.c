@@ -1483,6 +1483,7 @@ void func_802D7540_2B9970(void) {
 }
 
 // US func_802D7598_2B99C8 (src: GUESS, high)
+// EU func_802D75D8_2BA528
 void OnAllThreeWarriorsKilled(void) {
 	buildingInstances[150].stateAndRotation &= 0xF03F;
 	osSyncPrintf("Killed all three warriors\n");

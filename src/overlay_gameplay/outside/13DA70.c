@@ -195,6 +195,7 @@ void func_8012F2DC_13E28C(u8 *src, u8 *dst, s32 increment)
 }
 
 // US func_8012F4E0_13E490 (src: EXE, high)
+// EU func_8012F510_13EFF0
 s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, u8 arg7)
 {
 	static s32 D_8015FF88;
@@ -397,6 +398,7 @@ s32 func_8012FFB0_13EF60(void)
 
 // End of level state manager
 // US func_8013001C_13EFCC (src: GUESS, high)
+// EU func_8013004C_13FB2C
 void DrawEndOfLevelScreen(void)
 {
 	static s32 D_80160050;
@@ -597,6 +599,7 @@ u32 D_80140C98_14FC48 = 0;
 u32 D_80140C9C_14FC4C = 0;
 u32 D_80140CA0_14FC50 = 0;
 // US func_801306C4_13F674 (src: GUESS, medium)
+// EU func_801306F4_1401D4
 void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 {
 	u8 scoreText[0x18];
@@ -709,6 +712,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 }
 
 // US func_80130BA0_13FB50 (src: GUESS, high)
+// EU func_80130BD0_1406B0
 void DrawEndOfLevelBonus(void)
 {
 	static u32 D_80140CA4_14FC54 = 1;
@@ -909,6 +913,7 @@ void DrawEndOfLevelBonus(void)
 }
 
 // US func_80131280_140230 (src: GUESS, high)
+// EU func_801312B0_140D90
 void DrawEndOfLevelTotalScore(u8 *arg0)
 {
 	static u32 D_80140CB4_14FC64 = 1;

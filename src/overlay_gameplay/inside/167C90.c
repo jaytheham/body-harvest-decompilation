@@ -276,6 +276,7 @@ void func_800808BC_16897C(void) { D_800E73DF = D_80047F80; }
 
 // AI - Initialize camera orbit parameters (yaw, pitch, distance) and position
 // US func_800808D0_168990 (src: GUESS, high)
+// EU func_80080900_1694F0
 void InitInsideCamera(void) {
 	D_800E73E0 = 0xC000 - D_800E6A86;
 	D_800E73E8 = 144.0f;
@@ -648,6 +649,7 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 
 // AI - Debug/free camera: controller 2 manually controls camera position and rotation
 // US func_80081764_169824 (src: GUESS, high)
+// EU func_80081794_16A384
 void UpdateInsideDebugCamera(void)
 {
 	s32 buttons;
@@ -834,6 +836,7 @@ void func_80081E90_169F50(s16 arg0, s16 arg1, s16 arg2) {
 
 // AI - Render an ASCII debug map showing collision grid, player position, and camera markers
 // US func_80081F98_16A058 (src: GUESS, high)
+// EU func_80081FC8_16ABB8
 void PrintInsideDebugMap(void) {
 	s16 playerX;
 	s16 playerY;
@@ -948,6 +951,7 @@ void PrintInsideDebugMap(void) {
 
 // AI - Camera wall avoidance: detect collisions and rotate camera to prevent clipping
 // US func_8008247C_16A53C (src: GUESS, high)
+// EU func_800824AC_16B09C
 void CameraAvoidWalls(void) {
 	s32 magnitude;
 	u8 sp6B;

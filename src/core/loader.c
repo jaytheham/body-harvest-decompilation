@@ -110,6 +110,7 @@ Unk8031C88 D_80031C88_32888 = {0, 0, 0, 0, 0};
 
 // AI - Whole-transfer path of the overlay loader.
 // US func_8000FFC0_10BC0 (src: GUESS, high)
+// EU func_8000FFF0_10BF0
 s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	s32 var_s0;
 	s32 var_s1;
@@ -222,6 +223,7 @@ s32 func_800102EC_10EEC(s32 arg0, s32 arg1) {
 }
 
 // US func_8001032C_10F2C (src: GUESS, high)
+// EU func_8001035C_10F5C
 s32 LoadMio0Block(s32 arg0, s32 arg1, s32 arg2) {
 	s32 header[6];
 	s32 var_a2;
