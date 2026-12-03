@@ -11,6 +11,7 @@
 #include "overlay_gameplay/outside/857E0.h"
 #include "overlay_gameplay/outside/884C0.h"
 #include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/terrain_cache.h"
 #include "overlay_gameplay/outside/buildings.h"
 #include "overlay_gameplay/outside/CFE30.h"
 #include "overlay_gameplay/outside/missions.h"
@@ -919,23 +920,22 @@ void func_800B2854_C1804(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 	}
 }
 
-void func_800B2CF0_C1CA0(u8 *arg0, u8 *arg1, u8 *arg2) {
+static void terrainLightScale(s32 dx, s32 dz, s32 underwater, f32 scale[3]) {
 	s32 temp_v0;
 	f32 factor;
-	f32 sp2C;
-	f32 sp28;
-	f32 sp[3];
+	f32 nx;
+	f32 nz;
 	s8 normal[3];
 
-	sp2C = (f32)((arg0[3] - arg0[1]) << 5);
-	sp28 = (f32)((arg0[4] - arg0[0]) << 5);
+	nx = (f32)(dx * 32);
+	nz = (f32)(dz * 32);
 	{
 		f32 temp_f2;
 		/* Normalize the light direction to signed byte components. */
-		temp_f2 = (f32)(127.5 / sqrtf((sp2C * sp2C) + 262144.0f + (sp28 * sp28)));
-		normal[0] = (s8)(s32)(temp_f2 * sp2C);
+		temp_f2 = (f32)(127.5 / sqrtf((nx * nx) + 262144.0f + (nz * nz)));
+		normal[0] = (s8)(s32)(temp_f2 * nx);
 		normal[1] = (s8)(s32)(temp_f2 * 512.0f);
-		normal[2] = (s8)(s32)(temp_f2 * sp28);
+		normal[2] = (s8)(s32)(temp_f2 * nz);
 	}
 
 	temp_v0 = (s32)((((f32)normal[0] * D_8013DAC0_14CA70[0]) + ((f32)normal[1] * D_8013DAC0_14CA70[1])) + ((f32)normal[2] * D_8013DAC0_14CA70[2]));
@@ -946,19 +946,25 @@ void func_800B2CF0_C1CA0(u8 *arg0, u8 *arg1, u8 *arg2) {
 	}
 
 	factor = (f32)(temp_v0 / 127.5);
-	if ((arg0[2] << 5) < D_80222A70) {
-		sp[0] = factor * (D_8013DA84_14CA34[currentLevel - 1].r - D_8013DA48_14C9F8[currentLevel - 1].r) + D_8013DA48_14C9F8[currentLevel - 1].r;
-		sp[1] = factor * (D_8013DA84_14CA34[currentLevel - 1].g - D_8013DA48_14C9F8[currentLevel - 1].g) + D_8013DA48_14C9F8[currentLevel - 1].g;
-		sp[2] = factor * (D_8013DA84_14CA34[currentLevel - 1].b - D_8013DA48_14C9F8[currentLevel - 1].b) + D_8013DA48_14C9F8[currentLevel - 1].b;
+	if (underwater) {
+		scale[0] = factor * (D_8013DA84_14CA34[currentLevel - 1].r - D_8013DA48_14C9F8[currentLevel - 1].r) + D_8013DA48_14C9F8[currentLevel - 1].r;
+		scale[1] = factor * (D_8013DA84_14CA34[currentLevel - 1].g - D_8013DA48_14C9F8[currentLevel - 1].g) + D_8013DA48_14C9F8[currentLevel - 1].g;
+		scale[2] = factor * (D_8013DA84_14CA34[currentLevel - 1].b - D_8013DA48_14C9F8[currentLevel - 1].b) + D_8013DA48_14C9F8[currentLevel - 1].b;
 	} else {
-		sp[0] = factor * (D_8013DA0C_14C9BC[currentLevel - 1].r - D_8013D9D0_14C980[currentLevel - 1].r) + D_8013D9D0_14C980[currentLevel - 1].r;
-		sp[1] = factor * (D_8013DA0C_14C9BC[currentLevel - 1].g - D_8013D9D0_14C980[currentLevel - 1].g) + D_8013D9D0_14C980[currentLevel - 1].g;
-		sp[2] = factor * (D_8013DA0C_14C9BC[currentLevel - 1].b - D_8013D9D0_14C980[currentLevel - 1].b) + D_8013D9D0_14C980[currentLevel - 1].b;
+		scale[0] = factor * (D_8013DA0C_14C9BC[currentLevel - 1].r - D_8013D9D0_14C980[currentLevel - 1].r) + D_8013D9D0_14C980[currentLevel - 1].r;
+		scale[1] = factor * (D_8013DA0C_14C9BC[currentLevel - 1].g - D_8013D9D0_14C980[currentLevel - 1].g) + D_8013D9D0_14C980[currentLevel - 1].g;
+		scale[2] = factor * (D_8013DA0C_14C9BC[currentLevel - 1].b - D_8013D9D0_14C980[currentLevel - 1].b) + D_8013D9D0_14C980[currentLevel - 1].b;
 	}
+}
 
-	arg2[0] = (u32)(sp[0] * (f32)arg1[0]);
-	arg2[1] = (u32)(sp[1] * (f32)arg1[1]);
-	arg2[2] = (u32)(sp[2] * (f32)arg1[2]);
+void func_800B2CF0_C1CA0(u8 *heights, u8 *color, u8 *result) {
+	f32 scale[3];
+
+	terrainLightScale(heights[3] - heights[1], heights[4] - heights[0],
+					  heights[2] * 32 < D_80222A70, scale);
+	result[0] = (u32)(scale[0] * color[0]);
+	result[1] = (u32)(scale[1] * color[1]);
+	result[2] = (u32)(scale[2] * color[2]);
 }
 
 /* Set or clear bits in the world tile map at (arg0, arg1) */
@@ -1030,11 +1036,19 @@ void func_800B33BC_C236C(s32 arg0) {
 /* Compute terrain vertex colors with dynamic lighting and per-level tints into the 19x19 ring buffer */
 /* The word return value is intentionally unspecified; every caller discards it. */
 s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
-	s32 pad;
+	/* Lighting inputs are constant during one grid rebuild. Height differences
+	 * and the water plane select the exact three multipliers for each cell. */
+	struct {
+		s32 key;
+		f32 scale[3];
+	} lighting[64];
+	s32 dx, dz, underwater, key, slot;
+	s32 effectX, effectZ, effectColor;
+	f32 *scale;
+	RingEntry *entry;
 	u8 row;
 	u8 col;
 	u8 spAC[5];
-	u8 spA8[3];
 	s32 i;
 	u8 spA0[3];
 	u16 mapIndex;
@@ -1048,6 +1062,19 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	D_8014F8A0 = (s16 (*)[256])arg2;
 	sp94 = D_8014F89C;
 	baseY = D_8014F89D;
+
+	for (i = 0; i < 64; i++) {
+		lighting[i].key = -1;
+	}
+	if (D_8013D9B0_14C960 != 0) {
+		if (D_8013D9B0_14C960 >= 0x3D) {
+			timer = D_8013D9B0_14C960 - 0x3C;
+			f0 = (f32)((1.0 - ((f32)coss((u16)((u32)(((f32)timer / 15.0f) * 32768.0f))) / 32768.0)) / 2);
+		} else {
+			timer = D_8013D9B0_14C960;
+			f0 = (f32)((((f32)coss((u16)((u32)(((f32)timer / 60.0f) * 32768.0f))) / 32768.0) + 1.0) / 2);
+		}
+	}
 
 	for (row = 0; row < 0x13; row++) {
 
@@ -1080,15 +1107,7 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 				spA0[0] = spA0[1] = spA0[2] = 0;
 			}
 
-			if ((u32)D_8013D9B0_14C960 > 0U) {
-				if (D_8013D9B0_14C960 >= 0x3D) {
-					timer = D_8013D9B0_14C960 - 0x3C;
-					f0 = (f32)((1.0 - ((f32)coss((u16)((u32)(((f32)timer / 15.0f) * 32768.0f))) / 32768.0)) / 2);
-				} else {
-					timer = D_8013D9B0_14C960;
-					f0 = (f32)((((f32)coss((u16)((u32)(((f32)timer / 60.0f) * 32768.0f))) / 32768.0) + 1.0) / 2);
-				}
-
+			if (D_8013D9B0_14C960 != 0) {
 				if (D_8013D9B4_14C964 != 0) {
 					spA0[0] = (spA0[0] >> 1) + (((f32)(u32)spA0[0] * f0) / 2);
 					spA0[1] = (spA0[1] >> 1) + (((f32)(u32)spA0[1] * f0) / 2);
@@ -1106,46 +1125,37 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 				spA0[2] = 0xFF;
 			}
 
-			func_800B2CF0_C1CA0(spAC, spA0, spA8);
-
-			mapIndex = (u16)((D_80151DD8.ringX + col) % 19);
-			ringY = (u16)((D_80151DD8.ringY + row) % 19);
-
-			D_80151DD8.tiles[ringY][mapIndex].r = spA8[0];
-			D_80151DD8.tiles[ringY][mapIndex].b = spA8[2];
-			D_80151DD8.tiles[ringY][mapIndex].g = spA8[1];
-		}
-	}
-
-	for (row = 0; row < 0x13; row++) {
-		for (col = 0; col < 0x13; col++) {
-			for (i = 0; i < 0x40; i = (i + 1) & 255) {
-				if (((sp94 + col) == D_8014FD48[i * 2]) && ((baseY + row) == D_8014FD48[(i * 2) + 1])) {
-
-					arg0 = ((D_8014FD48[i * 2] * D_8014FD48[(i * 2) + 1]) % 60);
-
-					if ((arg0 + 0x14) < 0) {
-						D_80151DD8.tiles[row][col].r = 0;
-					} else {
-						D_80151DD8.tiles[row][col].r = arg0 + 0x14;
-					}
-
-					if ((arg0 - 5) < 0) {
-						D_80151DD8.tiles[row][col].g = 0;
-					} else {
-						D_80151DD8.tiles[row][col].g = arg0 - 5;
-					}
-
-					if ((arg0 - 0x19) < 0) {
-						D_80151DD8.tiles[row][col].b = 0;
-					} else {
-						D_80151DD8.tiles[row][col].b = arg0 - 0x19;
-					}
-				}
+			dx = spAC[3] - spAC[1];
+			dz = spAC[4] - spAC[0];
+			underwater = (spAC[2] * 32 < D_80222A70);
+			key = ((dx + 63) * 128 + dz + 63) * 2 + underwater;
+			slot = ((dx * 7 + dz * 11) * 2 + underwater) & 63;
+			scale = lighting[slot].scale;
+			if (lighting[slot].key != key) {
+				terrainLightScale(dx, dz, underwater, scale);
+				lighting[slot].key = key;
 			}
+			mapIndex = (D_80151DD8.ringX + col) % 19;
+			ringY = (D_80151DD8.ringY + row) % 19;
+			entry = &D_80151DD8.tiles[ringY][mapIndex];
+			entry->r = (u32)(spA0[0] * scale[0]);
+			entry->g = (u32)(spA0[1] * scale[1]);
+			entry->b = (u32)(spA0[2] * scale[2]);
 		}
 	}
 
+	/* Each effect names one cell. Coincident entries write identical colors. */
+	for (i = 0; i < 64; i++) {
+		effectX = D_8014FD48[2 * i];
+		effectZ = D_8014FD48[2 * i + 1];
+		if ((u32)(effectX - sp94) < 19 && (u32)(effectZ - baseY) < 19) {
+			entry = &D_80151DD8.tiles[effectZ - baseY][effectX - sp94];
+			effectColor = (effectX * effectZ) % 60;
+			entry->r = effectColor + 20;
+			entry->g = effectColor > 5 ? effectColor - 5 : 0;
+			entry->b = effectColor > 25 ? effectColor - 25 : 0;
+		}
+	}
 }
 
 /* Copy a 19x19 tile region from the world map into the ring buffer and compute vertex colors */
@@ -2541,51 +2551,46 @@ void func_800B91C8_C8178(s16 arg0, s16 arg1, s32 arg2) {
 	D_8014F838 = 1;
 }
 
-s32 func_800B9228_C81D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
-	s16 tempV1;
-	s16 tempT0;
-	s32 n0;
-	s32 n2;
-	s32 abs0;
-	s32 dx;
+s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
+	TerrainPointTest *cached;
+	s32 dx, dz, distanceSquared;
+	s32 visible = 0;
+	s32 halfCone;
+	s16 angle;
 
-	tempT0 = D_8014FD2A >> 1;
-	if ((D_80157590 != 0) || (D_8014FD2A == -0x8000U)) {
+	if (D_80157590 != 0) {
 		return 1;
 	}
-
-	dx = arg0 - arg2;
-	tempV1 = func_80003824_4424((f32)dx, (f32)(arg1 - arg3));
-
-	if ((arg4 < -0x4000) || (arg4 >= 0x4001)) {
-		tempV1 += 0x8000;
-		arg4 += 0x8000;
+	dx = x - eyeX;
+	dz = z - eyeZ;
+	/* Adjacent terrain quads share corners. Include all inputs in the key so
+	 * camera movement, edge wrapping and cone changes are handled on a miss. */
+	cached = &terrainPointTests[(((u16)x >> 7) + 37 * ((u16)z >> 7)) & 511];
+	if (cached->resultPlusOne && cached->dx == dx && cached->dz == dz &&
+		cached->yaw == yaw && cached->cone == D_8014FD2A) {
+		return cached->resultPlusOne - 1;
 	}
+	cached->dx = dx;
+	cached->dz = dz;
+	cached->yaw = yaw;
+	cached->cone = D_8014FD2A;
+	halfCone = D_8014FD2A >> 1;
 
-	if ((arg4 - tempT0) < tempV1) {
-		if (tempV1 < (arg4 + tempT0)) {
-			n0 = -dx;
-			if (n0 < dx)
-				abs0 = dx;
-			else
-				abs0 = n0;
-			n2 = -(arg1 - arg3);
-			if (n2 < (arg1 - arg3))
-				n0 = (arg1 - arg3);
-			else
-				n0 = n2;
-			n2 = (abs0 * abs0) + (n0 * n0);
-			if (!(n2 <= 0)) {
-				n0 = sqrtf((f32) n2);
-			} else {
-				n0 = 0;
-			}
-			if (n0 < 0x1194)
-				return 1;
+	/* Retail treats a nonpositive wrapped 32-bit sum as distance zero. The
+	 * two integers immediately below 4500 squared cannot be sums of squares
+	 * (residues 6 and 7 modulo 8), so float rounding cannot move a valid
+	 * integer distance across this threshold. */
+	distanceSquared = (u32)dx * dx + (u32)dz * dz;
+	if (distanceSquared < 4500 * 4500) {
+		angle = func_80003824_4424((f32)dx, (f32)dz);
+		if (yaw < -0x4000 || yaw > 0x4000) {
+			angle += 0x8000;
+			yaw += 0x8000;
 		}
+		visible = yaw - halfCone < angle && angle < yaw + halfCone;
 	}
-
-	return 0;
+	cached->resultPlusOne = visible + 1;
+	return visible;
 }
 
 s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
@@ -2644,8 +2649,6 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 	s16 objX;
 	s16 objZ;
 	s32 angleOffset;
-	s16 hit;
-	s16 i;
 
 	if (D_80157590 != 0 || D_8014FD2A == -0x8000U) {
 		return 1;
@@ -2670,31 +2673,12 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 		}
 	}
 
-	D_8014F854 = 0;
-	for (i = 0; i < 5; i++) {
-		switch (i) {
-		case 0:
-			hit = func_800B9228_C81D8((s16)(arg0 + (arg2 >> 1)), (s16)(arg1 + (arg3 >> 1)), objX, objZ, angleOffset);
-			break;
-		case 1:
-			hit = func_800B9228_C81D8(arg0, arg1, objX, objZ, angleOffset);
-			break;
-		case 2:
-			hit = func_800B9228_C81D8((s16)(arg0 + arg2), arg1, objX, objZ, angleOffset);
-			break;
-		case 3:
-			hit = func_800B9228_C81D8(arg0, (s16)(arg1 + arg3), objX, objZ, angleOffset);
-			break;
-		case 4:
-			hit = func_800B9228_C81D8((s16)(arg0 + arg2), (s16)(arg1 + arg3), objX, objZ, angleOffset);
-			break;
-		}
-		if (hit != 0) {
-			D_8014F854 = 1;
-			break;
-		}
-	}
-
+	D_8014F854 =
+		func_800B9228_C81D8(arg0 + (arg2 >> 1), arg1 + (arg3 >> 1), objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0, arg1, objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0 + arg2, arg1, objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0, arg1 + arg3, objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0 + arg2, arg1 + arg3, objX, objZ, angleOffset);
 	return D_8014F854;
 }
 

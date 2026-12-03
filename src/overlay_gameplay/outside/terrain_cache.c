@@ -1,0 +1,4 @@
+#include "overlay_gameplay/outside/terrain_cache.h"
+
+/* Loaded as zeros in the fixed-address overlay image. */
+TerrainPointTest terrainPointTests[512];
