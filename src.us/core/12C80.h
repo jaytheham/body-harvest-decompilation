@@ -150,8 +150,5 @@ extern ALHeap D_8006AB98;
 extern s32 D_8006ABA8;
 extern s32 D_8006ABB8[];
 extern u8 D_80165710[0x46500];
-extern u8 D_963A70[];
-extern u8 D_963A70_2[];
-extern u8 D_BBB9B0[];
 
 #endif

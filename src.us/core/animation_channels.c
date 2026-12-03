@@ -160,8 +160,8 @@ s32 func_8000CDFC_D9FC(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2, 
 	AnimChannelState *ch;
 	s32 s1;
 	arg0->unkE50 = arg3;
-	func_800101F0_10DF0(((s32)arg0) + 8, (s32)(D_8F4960 + (arg3 & 0xFFFFFF)), 0x48);
-	func_800101F0_10DF0(((s32)arg0) + 0x50, ((s32)(D_8F4960 + (arg3 & 0xFFFFFF))) + 0x48, arg0->unk8 * 0xE);
+	func_800101F0_10DF0(((s32)arg0) + 8, (s32)(animationDataRomStart + (arg3 & 0xFFFFFF)), 0x48);
+	func_800101F0_10DF0(((s32)arg0) + 0x50, ((s32)(animationDataRomStart + (arg3 & 0xFFFFFF))) + 0x48, arg0->unk8 * 0xE);
 	s1 = 0;
 	if (arg2 != 0)
 	{
@@ -376,9 +376,9 @@ s32 func_8000D71C_E31C(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChannel
 	AnimChannelState *ch;
 	int new_var;
 	arg0->unkE50 = arg4;
-	base = (arg4 & 0xFFFFFF) + ((s32)(&D_8F4960));
+	base = (arg4 & 0xFFFFFF) + ((s32)(animationDataRomStart));
 	func_800101F0_10DF0(((s32)arg0) + 8, base, 0x48);
-	new_var2 = &D_8F4960;
+	new_var2 = animationDataRomStart;
 	func_800101F0_10DF0(((s32)arg0) + 0x50, base + 0x48, arg0->unk8 * 0xE);
 	arg1->unkE50 = arg5;
 	base = (arg5 & 0xFFFFFF) + ((s32)new_var2);

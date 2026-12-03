@@ -18,7 +18,19 @@ extern u8 siberiaInteriorModelsRomStart[];
 extern u8 siberiaInteriorTexturesRomStart[];
 extern u8 cometInteriorModelsRomStart[];
 extern u8 cometInteriorTexturesRomStart[];
-extern u8 D_8F4960[];
-extern u8 D_955300[];
+extern u8 hudIconsRomStart[];
+extern u8 greeceInsideLayoutsRomStart[];
+extern u8 introModelsRomStart[];
+extern u8 detailedAdamModelRomStart[];
+extern u8 generalGameplayModelsRomStart[];
+extern u8 itemModelsRomStart[];
+extern u8 greeceModelsRomStart[];
+extern u8 miscInteriorModelsRomStart[];
+extern u8 greeceInteriorModelsRomStart[];
+extern u8 animationDataRomStart[];
+extern u8 audioBankControlRomStart[];
+extern u8 audioSamplesRomStart[];
+extern u8 audioSequencesRomStart[];
+extern u8 audioBankControlRomEnd[];
 
 #endif
