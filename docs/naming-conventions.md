@@ -15,14 +15,20 @@ The marker line can also say where the name came from and how sure it is:
 
 ```c
 // US func_800C7924_D68D4 (src: GUESS, high)
+// EU func_800C7954_D7434
 s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, Gfx *arg6, u8 arg7) {
 ```
 
+The optional second line gives the same function's addresses in the EU build, in the same `func_<RAM>_<ROM>`
+form, so it can be found in a PAL ROM too.
+
 Sources:
 
-- `EXE`: the game itself states the name, through a debug string or a table that pairs it with a name.
+- `EXE`: the game itself states the name, either in a debug string that prints it or in a table that pairs the
+  function with the name.
 - `TRACE`: runtime evidence from the recompilation port, such as which input or game context runs the function.
-- `GUESS`: chosen by reading the code.
+- `GUESS`: chosen by reading the code. A string that only implies what the function does (a message it prints,
+  a file it parses) makes the guess stronger, but the name is still `GUESS`.
 
 Confidence: `high`, `medium` or `low`.
 
