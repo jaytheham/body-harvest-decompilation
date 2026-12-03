@@ -693,7 +693,7 @@ void UnloadJavaEvacuees(void) {
 	}
 }
 
-// US func_802D5BA0_1EE8B0 (src: EXE, high)
+// US func_802D5BA0_1EE8B0 (src: GUESS, high)
 void EndJavaEvacuation(void) {
 	osSyncPrintf("end evac\n");
 	D_802E0FB0 = 0;

@@ -295,7 +295,7 @@ void func_80017AE0_186E0(void) {
 	D_80034484_35084 = 0;
 }
 
-// US func_80017B08_18708 (src: EXE, medium)
+// US func_80017B08_18708 (src: GUESS, high)
 void SetTalkyIndex(s32 arg0) {
 	D_8006C55C = 0;
 	D_8006C558 = arg0;
@@ -802,7 +802,7 @@ s32 arg1;
 	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
 }
 
-// US func_80019EA8_1AAA8 (src: EXE, high)
+// US func_80019EA8_1AAA8 (src: GUESS, high)
 void SetMailMessageIndex(u8 arg0) {
 	D_80034478_35078 = 1;
 	D_80034480_35080 = arg0;
@@ -927,7 +927,7 @@ void DrawYesNoPrompt(void) {
 	}
 }
 
-// US func_8001A37C_1AF7C (src: EXE, high)
+// US func_8001A37C_1AF7C (src: GUESS, high)
 s32 ParseKeyNumber(char *arg0) {
 	s32 var_s0;
 	s32 sp20;

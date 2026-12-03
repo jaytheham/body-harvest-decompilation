@@ -771,7 +771,7 @@ s32 IsSelectedWeaponValid(void) {
 	return 0;
 }
 
-// US func_8013B5E4_14A594 (src: EXE, high)
+// US func_8013B5E4_14A594 (src: GUESS, high)
 s32 EnsureSelectedWeaponValid(s32 arg0) {
 	if (IsSelectedWeaponValid() != 0) {
 		return 1;

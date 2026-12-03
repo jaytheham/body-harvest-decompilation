@@ -344,7 +344,7 @@ void func_80074768_83718(void) {
 }
 
 // AI - Read weighted random object table and select entry
-// US func_800747A8_83758 (src: EXE, high)
+// US func_800747A8_83758 (src: GUESS, high)
 void ParseRandomObject(void)
 {
 	s32 sum;
@@ -424,7 +424,7 @@ void func_80074970_83920(void)
 
 // readMissionInfo
 // AI - Read mission info entries with type flags
-// US func_80074B2C_83ADC (src: EXE, high)
+// US func_80074B2C_83ADC (src: GUESS, high)
 void ParseMissionInfo(void) {
 	MissionInfo *entry;
 	u8 cmd;
@@ -525,7 +525,7 @@ void ParseGameConditions(void) {
 
 // readMissionConditions
 // AI - Read mission conditions and link to mission IDs
-// US func_80074FA8_83F58 (src: EXE, high)
+// US func_80074FA8_83F58 (src: GUESS, high)
 void ParseMissionConditions(void) {
 	s32 count;
 	u8 cmd;
@@ -650,7 +650,7 @@ void func_800752D8_84288(void)
 }
 
 // AI - Read dialogue condition entries from stream
-// US func_800753A0_84350 (src: EXE, high)
+// US func_800753A0_84350 (src: GUESS, high)
 void ParseMissionMessages(void)
 {
 	u8 *temp;

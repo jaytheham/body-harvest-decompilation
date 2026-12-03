@@ -467,7 +467,7 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 	}
 }
 
-// US func_800C1384_D0334 (src: EXE, high)
+// US func_800C1384_D0334 (src: GUESS, high)
 void FreeEffect(u8 arg0) {
 	if (D_80154088[arg0].unk0 == 0xFA) {
 		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
@@ -481,7 +481,7 @@ void FreeEffect(u8 arg0) {
 	}
 }
 
-// US func_800C1418_D03C8 (src: EXE, high)
+// US func_800C1418_D03C8 (src: GUESS, high)
 void FreeAllEffectUnits(u8 arg0, s32 arg1)
 {
 	EffectSlot *entry;
@@ -504,7 +504,7 @@ void FreeAllEffectUnits(u8 arg0, s32 arg1)
 	}
 }
 
-// US func_800C14D4_D0484 (src: EXE, high)
+// US func_800C14D4_D0484 (src: GUESS, high)
 u8 AllocateDynamicEffect(u8 arg0) {
 	u8 temp_slot;
 	u8 result_slot;
@@ -540,7 +540,7 @@ u8 func_800C1598_D0548(u8 arg0) {
 	return AllocateDynamicEffect(arg0);
 }
 
-// US func_800C15C0_D0570 (src: EXE, high)
+// US func_800C15C0_D0570 (src: GUESS, high)
 void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 	Unk80154318Entry *unit;
 	EffectSlot *entry;
@@ -748,7 +748,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 	}
 }
 
-// US func_800C1D40_D0CF0 (src: EXE, high)
+// US func_800C1D40_D0CF0 (src: GUESS, high)
 void FreeTripleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 {
 	s16 sp1E;
@@ -767,7 +767,7 @@ void FreeTripleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid triple effect unit.\n");
 }
 
-// US func_800C1E24_D0DD4 (src: EXE, high)
+// US func_800C1E24_D0DD4 (src: GUESS, high)
 void FreeDoubleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 {
 	s16 sp1E;
@@ -907,7 +907,7 @@ void func_800C22EC_D129C(u8 arg0) {
 }
 
 // Kill smoke puff unit?
-// US func_800C2554_D1504 (src: EXE, high)
+// US func_800C2554_D1504 (src: GUESS, high)
 void KillSmokePuffUnit(s16 arg0, u8 arg1) {
 	if (arg1 >= 0x1E || D_80154088[arg1].unk0 != 0) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill smoke puff unit which does not exist!\n");
@@ -1787,7 +1787,7 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 
 
 // Spark emitter allocation.
-// US func_800C541C_D43CC (src: EXE, high)
+// US func_800C541C_D43CC (src: GUESS, high)
 void CreateSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
 						 u8 arg11, u8 arg12) {
 	u8 i;
@@ -4122,7 +4122,7 @@ void func_800CD0B0_DC060(u8 arg0) {
 }
 
 // Create jet stream effect? - used by Alpha 1 building takeoff/landing, some enemy visual effects
-// US func_800CD1F8_DC1A8 (src: EXE, high)
+// US func_800CD1F8_DC1A8 (src: GUESS, high)
 u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5) {
 	Unk80154318Entry *entry;
 	s32 temp_v0;
@@ -6607,7 +6607,7 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 	}
 }
 
-// US func_800D5AF4_E4AA4 (src: EXE, high)
+// US func_800D5AF4_E4AA4 (src: GUESS, high)
 void DrawTripleSpinnerEffects(void) {
 	s16 angle;
 	s16 curr;
@@ -6905,7 +6905,7 @@ void func_800D6A84_E5A34(u8 arg0)
 }
 
 // Create nuke?
-// US func_800D6ADC_E5A8C (src: EXE, high)
+// US func_800D6ADC_E5A8C (src: GUESS, high)
 void CreateNukeEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u8 temp_a0;
 	s16 temp_v0_2;
@@ -7168,7 +7168,7 @@ s16 func_800D7624_E65D4(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 // Kill mini photon effect?
-// US func_800D76A8_E6658 (src: EXE, high)
+// US func_800D76A8_E6658 (src: GUESS, high)
 void KillMiniPhotonEffect(s16 arg0) {
 	if (arg0 == -3) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill minin photon effect which does not exist!\n");
@@ -7340,7 +7340,7 @@ s16 func_800D7EF8_E6EA8(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 }
 
 // Kill fireball effect?
-// US func_800D7FB4_E6F64 (src: EXE, high)
+// US func_800D7FB4_E6F64 (src: GUESS, high)
 void KillFireBallEffect(s16 arg0) {
 	if (arg0 == -3) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill fire ball effect which does not exist!\n");
@@ -9303,7 +9303,7 @@ void func_800DE150_ED100(void) {
 	D_80157530 = activeCount;
 }
 
-// US func_800DE2E8_ED298 (src: EXE, high)
+// US func_800DE2E8_ED298 (src: GUESS, high)
 void DrawGenericFlatEffects(void) {
 	s32 i;
 

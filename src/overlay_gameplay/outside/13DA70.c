@@ -908,7 +908,7 @@ void DrawEndOfLevelBonus(void)
 	}
 }
 
-// US func_80131280_140230 (src: EXE, high)
+// US func_80131280_140230 (src: GUESS, high)
 void DrawEndOfLevelTotalScore(u8 *arg0)
 {
 	static u32 D_80140CB4_14FC64 = 1;

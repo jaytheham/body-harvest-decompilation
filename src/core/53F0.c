@@ -976,7 +976,7 @@ void func_80007570_8170(void)
 	D_80052A98[currentLevel - 1].secondsElapsed = 0;
 }
 
-// US func_80007690_8290 (src: EXE, high)
+// US func_80007690_8290 (src: GUESS, high)
 void IncrementObjective(void) {
 	D_80048030 = D_80048030 + 1;
 	osSyncPrintf("Increment objective %d\n", D_80048030);
@@ -1326,7 +1326,7 @@ int func_800081D4_8DD4(u8 *arg0) {
 	}
 }
 
-// US func_80008478_9078 (src: EXE, high)
+// US func_80008478_9078 (src: GUESS, high)
 s32 CheckForCutscenes(void) {
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C(0xB) != 0) && (D_80052554 >= 0x401)) {
 		return 1;

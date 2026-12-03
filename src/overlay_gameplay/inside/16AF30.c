@@ -130,7 +130,7 @@ void func_8008311C_16B1DC(void) {
 }
 
 // AI - Allocate an effect slot from the pool of 15
-// US func_80083224_16B2E4 (src: EXE, high)
+// US func_80083224_16B2E4 (src: GUESS, high)
 u8 AllocateInsideEffect(u8 arg0)
 {
 	u8 slot;
@@ -320,7 +320,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 }
 
 // AI - Remove three specific effects from a slot
-// US func_80083814_16B8D4 (src: EXE, high)
+// US func_80083814_16B8D4 (src: GUESS, high)
 void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
 {
 	s16 sp1E;
@@ -347,7 +347,7 @@ void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
 }
 
 // AI - Remove two specific effects from a slot
-// US func_80083924_16B9E4 (src: EXE, high)
+// US func_80083924_16B9E4 (src: GUESS, high)
 void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 	s16 sp1E;
 

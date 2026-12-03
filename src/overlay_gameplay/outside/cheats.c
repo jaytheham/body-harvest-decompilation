@@ -235,7 +235,7 @@ void CheatDamagePlayerVehicle() {
 }
 
 // Cheat Suffer - Turn Harvesters into Mutants
-// US func_8007383C_827EC (src: EXE, high)
+// US func_8007383C_827EC (src: GUESS, high)
 void CheatTurnHarvestersIntoMutants(void) {
 	s32 i;
 	s32 index;

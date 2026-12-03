@@ -1651,7 +1651,7 @@ void DrawComplexObjects(void) {
 }
 
 // Disable and aliens don't spawn visibly (show on radar tho)
-// US func_8007D424_8C3D4 (src: EXE, high)
+// US func_8007D424_8C3D4 (src: GUESS, high)
 void ProcessAliens(void) {
 	s32 idx;
 	AlienInstance *inst;

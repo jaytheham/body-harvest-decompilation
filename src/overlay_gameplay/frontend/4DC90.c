@@ -200,7 +200,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 	return D_80094998_64E48;
 }
 
-// US func_8007E12C_4E5DC (src: EXE, high)
+// US func_8007E12C_4E5DC (src: GUESS, high)
 s32 ProcessFrontendMovieEvents(void) {
 	Unk8007E12CEntry8* entry;
 	FrontendMovieResource* argEntry;
@@ -1064,7 +1064,7 @@ void func_80080530_509E0(Unk80080530_Src* arg0) {
 }
 
 // ambient light ?
-// US func_80080588_50A38 (src: EXE, medium)
+// US func_80080588_50A38 (src: GUESS, high)
 void SetFrontendLighting(u8 arg0) {
 	Unk80080588Entry5 *selection;
 	u8 color;

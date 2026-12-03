@@ -770,7 +770,7 @@ void *func_80012834_13434(void *arg0) {
 	}
 }
 
-// US func_8001286C_1346C (src: EXE, high)
+// US func_8001286C_1346C (src: GUESS, high)
 void PrintActiveSounds(void) {
 	Unk8006AA80Node *node;
 
