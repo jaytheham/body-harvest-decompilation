@@ -498,7 +498,7 @@ void func_800C1418_D03C8(u8 arg0, s32 arg1)
 	}
 	while (entry->unk4 > 0)
 	{
-		func_800C1A4C_D09FC(entry->unk6, arg0, arg1);
+		FreeEffectUnit(entry->unk6, arg0, arg1);
 	}
 }
 
@@ -592,7 +592,8 @@ void func_800C15C0_D0570(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 }
 
 // AI - Allocate effect slot
-s16 func_800C17B4_D0764(u8 arg0, s32 arg1) {
+// US func_800C17B4_D0764
+s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	s16 var_a2;
 
 	if (gameplayMode == 2 || gameplayMode == 9) {
@@ -618,26 +619,26 @@ s16 func_800C17B4_D0764(u8 arg0, s32 arg1) {
 
 // AI - Request effect slot
 s16 func_800C18D0_D0880(u8 arg0) {
-	return func_800C17B4_D0764(arg0, 0);
+	return AllocateEffectUnit(arg0, 0);
 }
 
 s16 func_800C18FC_D08AC(u8 arg0, s32 arg1)
 {
 	s16 temp_v0;
 	s16 temp_v0_2;
-	temp_v0 = func_800C17B4_D0764(arg0, arg1);
+	temp_v0 = AllocateEffectUnit(arg0, arg1);
 	if (temp_v0 != (-3))
 	{
-		temp_v0_2 = func_800C17B4_D0764(arg0, arg1);
+		temp_v0_2 = AllocateEffectUnit(arg0, arg1);
 		if (temp_v0_2 == (-3))
 		{
-			func_800C1A4C_D09FC(temp_v0, arg0, arg1);
+			FreeEffectUnit(temp_v0, arg0, arg1);
 			temp_v0 = -3;
 		}
-		else if (func_800C17B4_D0764(arg0, arg1) == (-3))
+		else if (AllocateEffectUnit(arg0, arg1) == (-3))
 		{
-			func_800C1A4C_D09FC(temp_v0, arg0, arg1);
-			func_800C1A4C_D09FC(temp_v0_2, arg0, arg1);
+			FreeEffectUnit(temp_v0, arg0, arg1);
+			FreeEffectUnit(temp_v0_2, arg0, arg1);
 			temp_v0 = -3;
 		}
 	}
@@ -647,17 +648,18 @@ s16 func_800C18FC_D08AC(u8 arg0, s32 arg1)
 s16 func_800C19D4_D0984(u8 arg0, s32 arg1) {
 	s16 var_a3;
 
-	var_a3 = func_800C17B4_D0764(arg0, arg1);
+	var_a3 = AllocateEffectUnit(arg0, arg1);
 	if (var_a3 != -3) {
-		if (func_800C17B4_D0764(arg0, arg1) == -3) {
-			func_800C1A4C_D09FC(var_a3, arg0, arg1);
+		if (AllocateEffectUnit(arg0, arg1) == -3) {
+			FreeEffectUnit(var_a3, arg0, arg1);
 			var_a3 = -3;
 		}
 	}
 	return var_a3;
 }
 
-void func_800C1A4C_D09FC(s16 arg0, u8 arg1, s32 arg2) {
+// US func_800C1A4C_D09FC
+void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 	typedef struct {
 		u8 unk0;
 		u8 unk1;
@@ -748,13 +750,13 @@ void func_800C1D40_D0CF0(s16 arg0, u8 arg1, s32 arg2)
 	if ((arg0 >= 0) && (arg0 < 0x190) && (arg1 < 0x1E) && (D_80154318[arg0].unk0 & 1))
 	{
 		sp1E = D_80154318[arg0].unk4;
-		func_800C1A4C_D09FC(arg0 & 0xFFFFFFFFu, arg1, arg2);
+		FreeEffectUnit(arg0 & 0xFFFFFFFFu, arg1, arg2);
 		arg0 = D_80154318[sp1E].unk4;
 		if (1)
 		{
 		}
-		func_800C1A4C_D09FC(sp1E, arg1, arg2);
-		func_800C1A4C_D09FC(arg0, arg1, arg2);
+		FreeEffectUnit(sp1E, arg1, arg2);
+		FreeEffectUnit(arg0, arg1, arg2);
 		return;
 	}
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid triple effect unit.\n");
@@ -769,8 +771,8 @@ void func_800C1E24_D0DD4(s16 arg0, u8 arg1, s32 arg2)
 	{
 		sp1E = D_80154318[arg0].unk4;
 		sp27 = arg1;
-		func_800C1A4C_D09FC(arg0, arg1, arg2);
-		func_800C1A4C_D09FC(sp1E, sp27, arg2);
+		FreeEffectUnit(arg0, arg1, arg2);
+		FreeEffectUnit(sp1E, sp27, arg2);
 		return;
 	}
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid double effect unit.\n");
@@ -909,7 +911,7 @@ void func_800C2554_D1504(s16 arg0, u8 arg1) {
 		func_800C1384_D0334(arg1);
 		return;
 	}
-	func_800C1A4C_D09FC(arg0, arg1, 0);
+	FreeEffectUnit(arg0, arg1, 0);
 }
 
 void func_800C25F8_D15A8(u8 arg0) {
@@ -1006,7 +1008,7 @@ void func_800C2B90_D1B40(u8 arg0, u8 arg1) {
 		return;
 	}
 
-	slot = func_800C17B4_D0764(arg0, 0);
+	slot = AllocateEffectUnit(arg0, 0);
 	if (slot == -3) {
 		return;
 	}
@@ -1036,7 +1038,8 @@ void func_800C2B90_D1B40(u8 arg0, u8 arg1) {
 }
 
 // Create new photon effect?
-s32 func_800C2D50_D1D00(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
+// US func_800C2D50_D1D00
+s32 CreatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 	s16 unitId;
 	u8 effectId;
 	u8 i;
@@ -1111,11 +1114,11 @@ void func_800C2EE4_D1E94(u8 arg0) {
 					func_800C1384_D0334(arg0);
 					return;
 				}
-				func_800C1A4C_D09FC(currentUnitId, arg0, 0);
+				FreeEffectUnit(currentUnitId, arg0, 0);
 				currentUnitId = nextUnitId;
 			} else {
 				nextUnitId = D_80154318[currentUnitId].unk4;
-				func_800C1A4C_D09FC(currentUnitId, arg0, 0);
+				FreeEffectUnit(currentUnitId, arg0, 0);
 				func_800C2B90_D1B40(arg0, 0);
 				currentUnitId = nextUnitId;
 			}
@@ -1617,7 +1620,7 @@ void func_800C4938_D38E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	if (val == 2) {
 		return;
 	}
-	idx = func_800C17B4_D0764(0, 1);
+	idx = AllocateEffectUnit(0, 1);
 	if (idx == -3) {
 		return;
 	}
@@ -1661,7 +1664,7 @@ void func_800C4AA0_D3A50(void) {
 			sub = (u8 *)&D_80154318[idx].unk8;
 			if (((u8 *)&D_80154318[idx].unk12)[0] < 4) {
 				nextIdx = D_80154318[idx].unk4;
-				func_800C1A4C_D09FC(idx, 0, 1);
+				FreeEffectUnit(idx, 0, 1);
 				idx = nextIdx;
 			} else {
 				sub[0xA] -= 3;
@@ -1722,7 +1725,7 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	s16 offsetZ;
 
 	effectUnit = (SparkEmitterState *)(s32)D_80154318[D_80154088[arg0].unk6].payload;
-	unitId = func_800C17B4_D0764(arg0, 0);
+	unitId = AllocateEffectUnit(arg0, 0);
 	if (unitId == -3) {
 		return;
 	}
@@ -1803,7 +1806,7 @@ void func_800C541C_D43CC(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 		return;
 	}
 
-	idx = func_800C17B4_D0764(effect, 0);
+	idx = AllocateEffectUnit(effect, 0);
 	if (idx == -3) {
 		osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
 		func_800C1384_D0334(effect);
@@ -1870,7 +1873,7 @@ void func_800C56A4_D4654(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 		return;
 	}
 
-	allocation = func_800C17B4_D0764(effect, 0);
+	allocation = AllocateEffectUnit(effect, 0);
 	unitId = allocation;
 	if (allocation == -3) {
 		osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
@@ -1947,7 +1950,7 @@ void func_800C5894_D4844(u8 arg0) {
 						return;
 					}
 					nextOrGroundHeight = D_80154318[unitId].unk4;
-					func_800C1A4C_D09FC(unitId, effectId, 0);
+					FreeEffectUnit(unitId, effectId, 0);
 					unitId = nextOrGroundHeight;
 					processed--;
 					continue;
@@ -2416,7 +2419,8 @@ void func_800C6D80_D5D30(void) {
 
 // AI - Spawn a particle/effect entry at (arg0,arg1,arg2) from source effect arg4 with random colour/velocity
 
-s16 func_800C7924_D68D4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, Gfx *arg6, u8 arg7) {
+// US func_800C7924_D68D4
+s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, Gfx *arg6, u8 arg7) {
 	s32 parentIndex;
 	ChunkEffectState *chunk;
 	ChunkMotionState *motion;
@@ -2530,7 +2534,7 @@ void func_800C7E18_D6DC8(void) {
 
 	for (i = 0; i < 12; i = (i + 1) & 0xFF) {
 		randomValue = func_800038E0_44E0() & 0xFFFF;
-		effectIdx = func_800C7924_D68D4(0x4AFC, 0x348, -0x680, (randomValue % 50) + 100, -8, 100,
+		effectIdx = CreateExplosionChunk(0x4AFC, 0x348, -0x680, (randomValue % 50) + 100, -8, 100,
 			((s32 *)D_8013DD20_14CCD0)[func_800038E0_44E0() % 8], 2);
 		randomValue2 = func_800038E0_44E0() & 0xFFFF;
 		randomValue = func_800038E0_44E0() & 0xFFFF;
@@ -2648,11 +2652,11 @@ void func_800C8294_D7244(void) {
 						if ((D_80031420 & 3) == 3) {
 							if ((D_80031420 & 3) && (currentLevel == 4) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
-								func_800CA5EC_D959C(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
+								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0, 0xFF, 0, 0xFF);
 							} else if ((D_80031420 & 3) == 3) {
 								func_800DF9C8_EE978(entrySub->position[0], entrySub->position[1], entrySub->position[2], 0x32, 0, &sp84);
-								func_800CA5EC_D959C(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
+								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0xFF, 0, 0, 0xFF);
 							}
 
@@ -2761,7 +2765,7 @@ u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	}
 
 	if ((effect = func_800C14D4_D0484(3)) != 0xFB) {
-		if ((idx = func_800C17B4_D0764(effect, 0)) == -3) {
+		if ((idx = AllocateEffectUnit(effect, 0)) == -3) {
 			func_800C1384_D0334(effect);
 			effect = 0xFB;
 		} else {
@@ -2815,7 +2819,7 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 	{
 		return;
 	}
-	idx = func_800C17B4_D0764(arg3, 0);
+	idx = AllocateEffectUnit(arg3, 0);
 	if (idx == (-3))
 	{
 		return;
@@ -2865,9 +2869,9 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 
 		if (D_80154318[index].unk11 < 10) {
 			nextIndex = D_80154318[index].unk4;
-			func_800C1A4C_D09FC(index, arg0, 0);
+			FreeEffectUnit(index, arg0, 0);
 			if (effect->unk4 == 1) {
-				func_800C1A4C_D09FC(effect->unk6, arg0, 0);
+				FreeEffectUnit(effect->unk6, arg0, 0);
 				func_800C1384_D0334(arg0);
 				return;
 			}
@@ -2929,7 +2933,7 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 	EffectParticlePayload *var_v0;
 
 	if (D_80154220 < 0x41) {
-		sp1A = func_800C17B4_D0764(3, 1);
+		sp1A = AllocateEffectUnit(3, 1);
 		if (sp1A != -3) {
 			temp_a2 = func_800B84D0_C7480(arg0, arg1) >> 8;
 			entry = &D_80154318[sp1A];
@@ -2971,7 +2975,7 @@ void func_800C9668_D8618(void) {
 		p = (u8 *)&D_80154318[var_s0].unk8;
 		if (p[10] < 9) {
 			temp_s1 = D_80154318[var_s0].unk4;
-			func_800C1A4C_D09FC(var_s0, 3, 1);
+			FreeEffectUnit(var_s0, 3, 1);
 			var_s0 = temp_s1;
 		} else {
 			if (p[9] < 4) {
@@ -3211,7 +3215,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 		}
 	}
 
-	newUnitIdx = func_800C17B4_D0764(effect, 0);
+	newUnitIdx = AllocateEffectUnit(effect, 0);
 	if (newUnitIdx != -3) {
 		Unk80154318Entry *newUnit;
 
@@ -3265,7 +3269,8 @@ void func_800CA1B0_D9160(u8 arg0) {
 
 
 // spurt/blood visual effect?
-u8 func_800CA5EC_D959C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8,
+// US func_800CA5EC_D959C
+u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8,
 						u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13) {
 	s32 padding[6];
 	s16 unused;
@@ -3389,7 +3394,7 @@ void func_800CA848_D97F8(u8 arg0) {
 						return;
 					}
 					nextUnitId = D_80154318[currentUnitId].unk4;
-					func_800C1A4C_D09FC(currentUnitId, arg0, 0);
+					FreeEffectUnit(currentUnitId, arg0, 0);
 					currentUnitId = nextUnitId;
 				} else {
 					currentBytes->position[0] += currentBytes->velocity[0];
@@ -3411,7 +3416,7 @@ void func_800CA848_D97F8(u8 arg0) {
 							return;
 						}
 						nextUnitId = D_80154318[currentUnitId].unk4;
-						func_800C1A4C_D09FC(currentUnitId, arg0, 0);
+						FreeEffectUnit(currentUnitId, arg0, 0);
 						currentUnitId = nextUnitId;
 					} else {
 						currentUnitId = D_80154318[currentUnitId].unk4;
@@ -3548,7 +3553,7 @@ s16 func_800CB19C_DA14C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
-	temp_v0 = func_800C17B4_D0764(4, 1);
+	temp_v0 = AllocateEffectUnit(4, 1);
 	if (temp_v0 != -3) {
 		entry = &D_80154318[temp_v0];
 		*(u8 *)&entry->unkE = 0xFF;
@@ -3732,7 +3737,7 @@ void func_800CBD1C_DACCC(s16 arg0) {
 			(s16)(entry->unkC * 4),
 			0, 0x7F, 0, 0x41, 0xFE, 0x19, 0xF, 0, 0, 0
 		);
-		func_800C1A4C_D09FC(arg0, 4, 1);
+		FreeEffectUnit(arg0, 4, 1);
 	}
 
 }
@@ -3741,7 +3746,7 @@ void func_800CBDE0_DAD90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
-	temp_v0 = func_800C17B4_D0764(5, 1);
+	temp_v0 = AllocateEffectUnit(5, 1);
 	if (temp_v0 != -3) {
 		entry = &D_80154318[temp_v0];
 		*((u8 *)&entry->unk10 + 1) = 0;
@@ -3799,7 +3804,7 @@ void func_800CBE98_DAE48(void) {
 
 		if (shouldDelete != 0) {
 			nextUnitId = entry->unk4;
-			func_800C1A4C_D09FC(unitId, 5, 1);
+			FreeEffectUnit(unitId, 5, 1);
 			unitId = nextUnitId;
 			deletedThisIter = 1;
 		}
@@ -3943,7 +3948,7 @@ s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 ar
 	u16 randomAlpha;
 	u16 randomYVelocity;
 
-	unitId = func_800C17B4_D0764(6, 1);
+	unitId = AllocateEffectUnit(6, 1);
 	if (unitId != -3) {
 		D_80154318[unitId].unk2 = arg0;
 		((EffectSparkState *)(s32)D_80154318[unitId].payload)->x = (func_800038E0_44E0() % arg1) + arg3 - (arg1 / 2);
@@ -4001,7 +4006,7 @@ void func_800CCB60_DBB10(void) {
 
 			if (D_80154318[unitId].unk15 == 0) {
 				nextUnitId = D_80154318[unitId].unk4;
-				func_800C1A4C_D09FC(unitId, 6, 1);
+				FreeEffectUnit(unitId, 6, 1);
 				unitId = nextUnitId;
 			} else {
 				sub = (EffectSparkState *)&D_80154318[unitId].unk8;
@@ -4084,7 +4089,7 @@ void func_800CD0B0_DC060(u8 arg0) {
 	EffectParticlePayload *prevSub;
 
 	prevUnitId = D_80154088[arg0].unk6;
-	result = func_800C17B4_D0764(arg0, 0);
+	result = AllocateEffectUnit(arg0, 0);
 	unitId = result;
 	if (result != -3) {
 		random = func_800038E0_44E0();
@@ -4116,7 +4121,7 @@ u8 func_800CD1F8_DC1A8(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5) 
 	sp1F = func_800C14D4_D0484(5);
 	if (sp1F != 0xFB) {
 		D_80154088[sp1F].unk1 |= 1;
-		temp_v0 = func_800C17B4_D0764(sp1F, 0);
+		temp_v0 = AllocateEffectUnit(sp1F, 0);
 		if (temp_v0 == -3) {
 			osSyncPrintf("EFFECTS WARNING: Failed to create a jet stream - could not allocate any units\n");
 			func_800C1384_D0334(sp1F);
@@ -4197,7 +4202,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 					}
 
 					nextIndex = D_80154318[index].unk4;
-					func_800C1A4C_D09FC(index, arg0, 0);
+					FreeEffectUnit(index, arg0, 0);
 					index = nextIndex;
 				} else {
 					if (sub->bounced == 0) {
@@ -4267,7 +4272,7 @@ void func_800CDA98_DCA48(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
-	temp_v0 = func_800C17B4_D0764(9, 1);
+	temp_v0 = AllocateEffectUnit(9, 1);
 	if (temp_v0 != -3) {
 		entry = &D_80154318[temp_v0];
 		entry->unk8 = arg0;
@@ -4283,7 +4288,7 @@ s16 func_800CDB40_DCAF0(s16 arg0, s16 arg1, s16 arg2) {
 	Unk80154318Entry *entry;
 	s16 index;
 
-	index = func_800C17B4_D0764(9, 1);
+	index = AllocateEffectUnit(9, 1);
 	if (index != -3) {
 		entry = &D_80154318[index];
 		entry->unk8 = arg0;
@@ -4325,7 +4330,7 @@ void func_800CDBF4_DCBA4(void)
 				func_800DFBA8_EEB58(temp_s0->unk0, temp_s0->unk2, temp_s0->unk4, 0xB4, 6);
 				func_800DDF18_ECEC8(temp_s0->unk8);
 				temp_s0_2 = D_80154318[var_s2].unk4;
-				func_800C1A4C_D09FC(var_s2, 9, 1);
+				FreeEffectUnit(var_s2, 9, 1);
 				var_s2 = temp_s0_2;
 			}
 			else
@@ -4343,7 +4348,7 @@ void func_800CDBF4_DCBA4(void)
 void func_800CDD7C_DCD2C(s16 arg0) {
 	if (arg0 != -3) {
 		func_800DDF18_ECEC8(*(&D_80154328 + (arg0 * 0x1C)));
-		func_800C1A4C_D09FC(arg0, 9, 1);
+		FreeEffectUnit(arg0, 9, 1);
 	}
 }
 
@@ -4430,7 +4435,7 @@ s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	Unk80154318Entry *temp_v1;
 
 	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 9) {
-		temp_v0 = func_800C17B4_D0764(arg0, 0);
+		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
 			temp_v1 = &D_80154318[temp_v0];
 			temp_v1->unk8 = arg1;
@@ -4499,7 +4504,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 				}
 
 				scratch = D_80154318[index].unk4;
-				func_800C1A4C_D09FC(index, groupId, 0);
+				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
 				if (((buildingInstances[buildingIndex].unk8 >> 0xC) & 0x10) && ((func_800038E0_44E0() % 3) == 0)) {
 					scratch = func_800038E0_44E0() & 0xFFFF;
@@ -4528,7 +4533,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 				}
 
 				scratch = D_80154318[index].unk4;
-				func_800C1A4C_D09FC(index, groupId, 0);
+				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
 			} else if (value <= heights[0]) {
 				if (playedEffect == 0) {
@@ -4545,7 +4550,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 				}
 
 				scratch = D_80154318[index].unk4;
-				func_800C1A4C_D09FC(index, groupId, 0);
+				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
 			} else {
 				index = D_80154318[index].unk4;
@@ -4725,7 +4730,7 @@ void func_800CEE00_DDDB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		return;
 	}
 
-	idx = func_800C17B4_D0764(8, 1);
+	idx = AllocateEffectUnit(8, 1);
 	if (idx == -3) {
 		return;
 	}
@@ -4773,7 +4778,7 @@ void func_800CF070_DE020(void) {
 		p = (u8 *)&D_80154318[var_s0].unk8;
 		if (D_80154318[var_s0].unk14 < 8) {
 			temp_s1 = D_80154318[var_s0].unk4;
-			func_800C1A4C_D09FC(var_s0, 8, 1);
+			FreeEffectUnit(var_s0, 8, 1);
 			var_s0 = temp_s1;
 		} else {
 			p[0xC] = (u8)(p[0xC] - 4);
@@ -4894,7 +4899,7 @@ void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 	s16 idx;
 	Unk80154318Entry *entry;
 
-	idx = func_800C17B4_D0764(0xA, 1);
+	idx = AllocateEffectUnit(0xA, 1);
 	if (idx != -3) {
 		entry = &D_80154318[idx];
 		entry->unk2 = arg3;
@@ -4945,7 +4950,7 @@ void func_800CF948_DE8F8(void) {
 
 		if (flare->age <= 0 || flare->age >= 0x19) {
 			temp_s1 = entry->unk4;
-			func_800C1A4C_D09FC(curr, 0xA, 1);
+			FreeEffectUnit(curr, 0xA, 1);
 			curr = temp_s1;
 			continue;
 		}
@@ -5097,7 +5102,7 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 	s16 effectId;
 
 	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
-		effectId = func_800C17B4_D0764(7, 1);
+		effectId = AllocateEffectUnit(7, 1);
 		if (effectId != -3) {
 			func_801371B8_146168((SmokePuffState *)(s32)D_80154318[effectId].payload, 0x188, arg0, arg1, arg2, 0.8f);
 
@@ -5186,7 +5191,7 @@ void func_800D0C00_DFBB0(void) {
 		age = puff->kind;
 		if (deleteAge == age) {
 			nextIndex = entry->unk4;
-			func_800C1A4C_D09FC(index, 7, 1);
+			FreeEffectUnit(index, 7, 1);
 			index = nextIndex;
 			continue;
 		}
@@ -5244,7 +5249,7 @@ s16 func_800D0DE4_DFD94(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 	u8 *sp24;
 
 	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
-		sp2E = func_800C17B4_D0764(7, 1);
+		sp2E = AllocateEffectUnit(7, 1);
 		if (sp2E != -3) {
 			D_80154318[sp2E].unk2 = arg3;
 			*(u8 *)&D_80154318[sp2E].unk12 = 0xFF;
@@ -5288,7 +5293,7 @@ void func_800D1054_E0004(s16 arg0) {
 		entry = &D_80154318[arg0];
 		func_800DDE90_ECE40(*(u8 *)((u8 *)entry + 0x13), -0x1E, 0);
 		func_800DDE54_ECE04(*(u8 *)((u8 *)entry + 0x13), 0x28);
-		func_800C1A4C_D09FC(arg0, 7, 1);
+		FreeEffectUnit(arg0, 7, 1);
 	}
 }
 
@@ -6064,14 +6069,14 @@ void func_800D36EC_E269C(void) {
 						temp_s2 = func_800038E0_44E0() & 0xFFFF;
 						temp_s1 = func_800038E0_44E0() & 0xFFFF;
 						lastRandom = func_800038E0_44E0();
-						func_800CA5EC_D959C(position->unk0, (position->unk2 + 0xA), position->unk4, ((temp_s7 % 160) - 0x50),
+						CreateSpurtEffect(position->unk0, (position->unk2 + 0xA), position->unk4, ((temp_s7 % 160) - 0x50),
 							(temp_s4 % 45) + 0x50, (temp_s5 % 160) - 0x50, (temp_s2 % temp_fp) + 0x32,
 							5, (temp_s1 % 12) + 8, (lastRandom % 50) + 0x28, 0xFF,
 							0x5A, 0x1E, 0xFA);
 						if ((func_800038E0_44E0() % 20) < 0xF) {
 							temp_s1 = func_800038E0_44E0() & 0xFFFF;
 							lastRandom = func_800038E0_44E0();
-							func_800C7924_D68D4(position->unk0, (position->unk2 + 0xA), position->unk4, ((temp_s1 % 20) + 0x14), -8,
+							CreateExplosionChunk(position->unk0, (position->unk2 + 0xA), position->unk4, ((temp_s1 % 20) + 0x14), -8,
 								(lastRandom % temp_s3) + temp_s3, D_A003F40, 3);
 						}
 					}
@@ -6086,7 +6091,7 @@ s16 func_800D3C88_E2C38(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 	s32 dummy;
 	s16 slot;
 
-	slot = func_800C17B4_D0764(0xE, 1);
+	slot = AllocateEffectUnit(0xE, 1);
 	if (slot != -3) {
 		D_80154318[slot].unk2 = 6;
 		D_80154318[slot].unk8 = arg0;
@@ -6115,7 +6120,7 @@ void func_800D3D40_E2CF0(void) {
 		p = (u8 *)&D_80154318[var_s0].unk8;
 		if (D_80154318[var_s0].unk14 == 9) {
 			temp_s1 = D_80154318[var_s0].unk4;
-			func_800C1A4C_D09FC(var_s0, 0xE, 1);
+			FreeEffectUnit(var_s0, 0xE, 1);
 			var_s0 = temp_s1;
 		} else {
 			p[0xC] = (u8)(p[0xC] + 1);
@@ -6276,7 +6281,7 @@ s16 func_800D49CC_E397C(s16 arg0, s16 arg1, s16 arg2) {
 	s16 slot;
 	Unk80154318Entry *entry;
 
-	slot = func_800C17B4_D0764(0xF, 1);
+	slot = AllocateEffectUnit(0xF, 1);
 	if (slot != -3) {
 		entry = &D_80154318[slot];
 		entry->unk2 = 6;
@@ -6294,7 +6299,7 @@ s16 func_800D49CC_E397C(s16 arg0, s16 arg1, s16 arg2) {
 
 void func_800D4A78_E3A28(s16 arg0) {
 	if (arg0 != -3) {
-		func_800C1A4C_D09FC(arg0, 0xF, 1);
+		FreeEffectUnit(arg0, 0xF, 1);
 	}
 }
 
@@ -6683,7 +6688,7 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 	Unk80154318Entry *temp_v1;
 
 	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 6) {
-		temp_v0 = func_800C17B4_D0764(arg0, 0);
+		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
 			temp_v1 = &D_80154318[temp_v0];
 			temp_v1->unk8 = arg1;
@@ -6715,7 +6720,7 @@ void func_800D6140_E50F0(u8 arg0) {
 		entry->unk10 -= 5;
 		entry->unk11 -= 0xC;
 		if ((u8)entry->unk11 < 0x14) {
-			func_800C1A4C_D09FC(next, arg0, 0);
+			FreeEffectUnit(next, arg0, 0);
 			if (sfx->unk4 < 2) {
 				func_800C1418_D03C8(arg0, 0);
 				func_800C1384_D0334(arg0);
@@ -6902,7 +6907,7 @@ void func_800D6ADC_E5A8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (temp_a0 == 0xFB) {
 		return;
 	}
-	temp_v0_2 = func_800C17B4_D0764(temp_a0, 0);
+	temp_v0_2 = AllocateEffectUnit(temp_a0, 0);
 	if (temp_v0_2 == -3) {
 		func_800C1384_D0334(temp_a0);
 		return;
@@ -6987,7 +6992,7 @@ void func_800D6EAC_E5E5C(u8 arg0) {
 	entry = &D_80154318[next];
 	entryData = &entry->unk8;
 	if (((u8 *) entryData)[6] == 0x37) {
-		func_800C1A4C_D09FC(next, arg0, 0);
+		FreeEffectUnit(next, arg0, 0);
 		func_800C1384_D0334(arg0);
 		D_80153AB0 = 0;
 		return;
@@ -7138,7 +7143,7 @@ s16 func_800D7624_E65D4(s16 arg0, s16 arg1, s16 arg2) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
-	temp_v0 = func_800C17B4_D0764(0x11, 1);
+	temp_v0 = AllocateEffectUnit(0x11, 1);
 	if (temp_v0 != -3) {
 		entry = &D_80154318[temp_v0];
 		entry->unk2 = 0x14;
@@ -7156,7 +7161,7 @@ void func_800D76A8_E6658(s16 arg0) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill minin photon effect which does not exist!\n");
 		return;
 	}
-	func_800C1A4C_D09FC(arg0, 0x11, 1);
+	FreeEffectUnit(arg0, 0x11, 1);
 }
 
 // Update mini photon effect?
@@ -7306,7 +7311,7 @@ s16 func_800D7EF8_E6EA8(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 	s32 dummy;
 	s16 dummy2;
 	s16 temp_v0;
-	temp_v0 = func_800C17B4_D0764(0x12, 1);
+	temp_v0 = AllocateEffectUnit(0x12, 1);
 	if (temp_v0 != (-3))
 	{
 		D_80154318[temp_v0].unk8 = arg0;
@@ -7327,7 +7332,7 @@ void func_800D7FB4_E6F64(s16 arg0) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill fire ball effect which does not exist!\n");
 		return;
 	}
-	func_800C1A4C_D09FC(arg0, 0x12, 1);
+	FreeEffectUnit(arg0, 0x12, 1);
 }
 
 void func_800D8000_E6FB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -7629,7 +7634,7 @@ void func_800D8FA0_E7F50(s16 arg0, s16 arg1, s16 arg2) {
 	u8 *temp_a0;
 	s16 temp_s0;
 
-	temp_s0 = func_800C17B4_D0764(0x13, 1);
+	temp_s0 = AllocateEffectUnit(0x13, 1);
 	if (temp_s0 != -3) {
 		D_80154318[temp_s0].unk2 = (func_800038E0_44E0() % 15) + 1;
 		temp_a0 = (u8 *)&D_80154318[temp_s0].unk8;
@@ -7660,7 +7665,7 @@ void func_800D90A4_E8054(void) {
 		entrySub->unk4 += entrySub->unk8 + (func_800038E0_44E0() % 5) - 2;
 		if (entrySub->unk2 >= D_80222A70) {
 			next = D_80154318[curr].unk4;
-			func_800C1A4C_D09FC(curr, 0x13, 1);
+			FreeEffectUnit(curr, 0x13, 1);
 			curr = next;
 		} else {
 			curr = D_80154318[curr].unk4;
@@ -8589,7 +8594,8 @@ void func_800DBA9C_EAA4C(void) {
 	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
 }
 
-void func_800DBE20_EADD0(void) {
+// US func_800DBE20_EADD0
+void SortEffectsByDistance(void) {
 	s16 *position;
 	f32 distances[0x1E];
 	f32 four;
@@ -8912,7 +8918,8 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 // US func_800DD5E0_EC590
 void DrawNonZBufferedEffects(void) { D_80156EDA = 0; func_800C978C_D873C(); }
 
-void func_800DD604_EC5B4(void) {
+// US func_800DD604_EC5B4
+void DrawZBufferedEffects(void) {
 	u8 i;
 	u8 effect;
 	s32 type;
@@ -8921,7 +8928,7 @@ void func_800DD604_EC5B4(void) {
 	D_80153B88 = 0;
 	func_800C8814_D77C4();
 	func_800CDDE4_DCD94();
-	func_800DBE20_EADD0();
+	SortEffectsByDistance();
 	func_800E7660_F6610();
 
 	gDPPipeSync(D_8005BB30++);
@@ -9513,7 +9520,7 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 
 			for (k = 0; k < arg4; k++) {
 				random = func_800038E0_44E0();
-				func_800C7924_D68D4(arg0, arg1, arg2, arg3, result, arg3,
+				CreateExplosionChunk(arg0, arg1, arg2, arg3, result, arg3,
 				D_8013DD20_14CCD0[random % 8], 0);
 			}
 
@@ -9633,7 +9640,7 @@ void func_800DFEE4_EEE94(s16 arg0, s16 arg1, s16 arg2) {
 void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
 	if (D_80031420 & 3) {
 		func_800DEA08_ED9B8(arg0, arg1, arg2, 0x28, 8, 4, 0x14, 0xC8, D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1]);
-		func_800CA5EC_D959C(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 4, func_800038E0_44E0() % 4, 0xFF, D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
+		CreateSpurtEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 4, func_800038E0_44E0() % 4, 0xFF, D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
 	}
 }
 
@@ -9732,7 +9739,8 @@ void func_800E0134_EF0E4(void) {
 }
 
 // Debug - Print Special Effects Info
-void func_800E03FC_EF3AC(void) {
+// US func_800E03FC_EF3AC
+void DumpSpecialEffectsInfo(void) {
 	u8 i;
 
 	osSyncPrintf("\n\nDUMP SPECIAL EFFECTS INFO\n\n");
@@ -9750,7 +9758,7 @@ void func_800E049C_EF44C(s16 arg0, s16 arg1, s16 arg2) {
 
 	sp40 = func_800038E0_44E0();
 	sp42 = func_800038E0_44E0();
-	func_800CA5EC_D959C(arg0, arg1, arg2, (s8) (((s32) sp40 % 10) - 0x14), 0x7F, ((s32) sp42 % 10) - 0x14, 0x28, 6, (func_800038E0_44E0() % 3) + 3, 0xA0, 0xB4, 0xBE, 0xFF, 0xC8);
+	CreateSpurtEffect(arg0, arg1, arg2, (s8) (((s32) sp40 % 10) - 0x14), 0x7F, ((s32) sp42 % 10) - 0x14, 0x28, 6, (func_800038E0_44E0() % 3) + 3, 0xA0, 0xB4, 0xBE, 0xFF, 0xC8);
 }
 
 void func_800E05B4_EF564(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -9773,7 +9781,7 @@ void func_800E05B4_EF564(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		sp52 = func_800038E0_44E0();
 		pad = func_800038E0_44E0();
 
-		func_800CA5EC_D959C(arg0, arg1, arg2,
+		CreateSpurtEffect(arg0, arg1, arg2,
 			(s8) (((s32) sp4E % 120) - 0x3C), 0x7F, ((s32) sp50 % 120) - 0x3C,
 			arg3 + 0xF, 4, ((s32) sp52 % arg3) + arg3,
 			(pad % 90) + 0x28,
@@ -9801,7 +9809,7 @@ void func_800E0764_EF714(s16 arg0) {
 		sp50 = func_800038E0_44E0();
 		sp52 = func_800038E0_44E0();
 		pad = func_800038E0_44E0();
-		func_800CA5EC_D959C(D_80052B34->unk0, (s16) (((s32) sp4C % 20) + D_80052B34->unk2 + 0x1E), D_80052B34->unk4, (s8) (((s32) sp4E % 120) - 0x3C), 0x7F, ((s32) sp50 % 120) - 0x3C, arg0 + 0xF, 4, ((s32) sp52 % arg0) + arg0, (pad % 90) + 0x28, 0xC8, 0, 0x14, 0xFF);
+		CreateSpurtEffect(D_80052B34->unk0, (s16) (((s32) sp4C % 20) + D_80052B34->unk2 + 0x1E), D_80052B34->unk4, (s8) (((s32) sp4E % 120) - 0x3C), 0x7F, ((s32) sp50 % 120) - 0x3C, arg0 + 0xF, 4, ((s32) sp52 % arg0) + arg0, (pad % 90) + 0x28, 0xC8, 0, 0x14, 0xFF);
 	}
 }
 
@@ -9815,7 +9823,7 @@ void func_800E093C_EF8EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 		rand2 = func_800038E0_44E0();
 		rand1 = func_800038E0_44E0();
 		rand0 = func_800038E0_44E0();
-		effectIndex = func_800CA5EC_D959C(arg0, arg1, arg2, (s8) (((s32) rand2 % 50) - 0x19), 0x7F,
+		effectIndex = CreateSpurtEffect(arg0, arg1, arg2, (s8) (((s32) rand2 % 50) - 0x19), 0x7F,
 			((s32) rand1 % 50) - 0x19, 0x50, 8, ((s32) rand0 % 10) + 0x14,
 			(func_800038E0_44E0() % 0x37) + 0x23,
 			D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
@@ -9835,7 +9843,7 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 		sp46 = func_800038E0_44E0();
 		sp48 = func_800038E0_44E0();
 		sp4A = func_800038E0_44E0();
-		effectIndex = func_800CA5EC_D959C(arg0, arg1, arg2, (s8) (((s32) sp46 % 50) - 0x19), 0x50,
+		effectIndex = CreateSpurtEffect(arg0, arg1, arg2, (s8) (((s32) sp46 % 50) - 0x19), 0x50,
 			((s32) sp48 % 50) - 0x19, 0x19, 5, ((s32) sp4A % 8) + 0xC,
 			(func_800038E0_44E0() % 0x23) + 0x69,
 			D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
@@ -9846,7 +9854,7 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 }
 
 void func_800E0C8C_EFC3C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5) {
-	func_800CA5EC_D959C(arg0, arg1, arg2, arg3, arg4, arg5, 0x37, 7, (func_800038E0_44E0() % 9) + 0xA, 0x64, 0xDC, 0xBE, 0x2D, 0xFF);
+	CreateSpurtEffect(arg0, arg1, arg2, arg3, arg4, arg5, 0x37, 7, (func_800038E0_44E0() % 9) + 0xA, 0x64, 0xDC, 0xBE, 0x2D, 0xFF);
 }
 
 void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
@@ -9866,7 +9874,7 @@ void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
 		}
 	}
 
-	temp_v0 = func_800CA5EC_D959C(arg0, arg1, arg2, 1, 0x78, 1, 0x28, 3, 0, 0x5A, 0x96, 0xB4, 0xFF, 0x6E);
+	temp_v0 = CreateSpurtEffect(arg0, arg1, arg2, 1, 0x78, 1, 0x28, 3, 0, 0x5A, 0x96, 0xB4, 0xFF, 0x6E);
 	if (temp_v0 != 0xFB) {
 		spEffect = &D_80154088[temp_v0];
 		D_80154318[spEffect->unk6].unk14 = 1;
@@ -11395,7 +11403,7 @@ void DisplayFXUnderWater(void) {
 // displayFXOnWater - Ripples, splashes etc
 void func_800E7234_F61E4(void) {
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	func_800DD604_EC5B4();
+	DrawZBufferedEffects();
 	func_800E6A38_F59E8();
 	func_800CFD84_DED34();
 	func_800E5538_F44E8();

@@ -613,7 +613,7 @@ s32 func_8008D0E0_9C090(u8 arg0)
 		if (D_80031420 & 3)
 		{
 			randVal = func_800038E0_44E0();
-			func_800CA5EC_D959C(inst->unk0, inst->unk2, inst->unk4, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((func_800038E0_44E0() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
+			CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((func_800038E0_44E0() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
 		}
 		if (D_8014ECE0 >= 3)
 		{
@@ -875,7 +875,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 							u16 random[2];
 							random[0] = func_800038E0_44E0();
 							random[1] = func_800038E0_44E0();
-							func_800CA5EC_D959C(other->unk0, other->unk2, other->unk4, (s8)((random[0] % 120) - 0x3C), 0x7F, (s8)((random[1] % 120) - 0x3C), 0x1E, 4, 0x14, (func_800038E0_44E0() % 90) + 0x28, 0, 0xFF, 0, 0xFF);
+							CreateSpurtEffect(other->unk0, other->unk2, other->unk4, (s8)((random[0] % 120) - 0x3C), 0x7F, (s8)((random[1] % 120) - 0x3C), 0x1E, 4, 0x14, (func_800038E0_44E0() % 90) + 0x28, 0, 0xFF, 0, 0xFF);
 						}
 						else
 						{
@@ -2237,7 +2237,7 @@ void func_80091220_A01D0(u8 arg0)
 
 			if ((currentLevel != LEVEL_SIBERIA) || (D_80047F94 != 0))
 			{
-				func_800CA5EC_D959C(
+				CreateSpurtEffect(
 					x.halves.low,
 					y.halves.low,
 					z.halves.low,
@@ -2755,7 +2755,7 @@ void func_800920C0_A1070(u8 arg0)
 				{
 					sp6C = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 					fx = coss((u16)(alienInstances[arg0].unk6 + 0x4000));
-					func_800CA5EC_D959C(
+					CreateSpurtEffect(
 					(s16)sp78,
 					(s16)sp74,
 					(s16)sp70,
@@ -2777,7 +2777,7 @@ void func_800920C0_A1070(u8 arg0)
 
 	if (((u32)D_80052A8C % ((func_800038E0_44E0() % 20) + 0xA)) == 0)
 	{
-		func_800CA5EC_D959C((s16)sp78, (s16)sp74, (s16)sp70, 0, 0, 0, 0xA, 3, 6, 0xFF, 0xAA, 0xFF, 0, 0x8C);
+		CreateSpurtEffect((s16)sp78, (s16)sp74, (s16)sp70, 0, 0, 0, 0xA, 3, 6, 0xFF, 0xAA, 0xFF, 0, 0x8C);
 	}
 
 	if ((moveBlocked != 0) && (targetSpeed > 0))

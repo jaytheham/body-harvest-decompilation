@@ -192,7 +192,7 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_800CCAD4_DBA84` | `0x0DBA84` | `0x0DC5E4` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800D1A1C_E09CC` | `0x0E09CC` | `0x0E152C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800DDF78_ECF28` | `0x0ECF28` | `0x0EDA88` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
-| `func_800E03FC_EF3AC` | `0x0EF3AC` | `0x0EFF0C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
+| `DumpSpecialEffectsInfo` | `0x0EF3AC` | `0x0EFF0C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E0C8C_EFC3C` | `0x0EFC3C` | `0x0F079C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E26FC_F16AC` | `0x0F16AC` | `0x0F220C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E3738_F26E8` | `0x0F26E8` | `0x0F3248` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |

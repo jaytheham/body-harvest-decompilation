@@ -4,7 +4,7 @@ The outside overlay compiles a level's mission script into indexed RAM tables du
 
 ## Locating and checking the stream
 
-In `src/core/loader.c`, `loadLevelData` selects a ROM base from the table at ROM 0x327C4, indexed by level. Walk six MIO0 blocks using the big-endian packed length at header +4 rounded up to four bytes. Then skip the fixed sizes 0x40, 8, 0x400, 0x17E8, 4, 0xC00, 8, 0xF00 and 0x900. The next 0x800 bytes are copied directly to 0x80224680. Alignment to 16 bytes occurs *after* that copy. Outside initialization in `7F220.c` calls `func_800756DC_8468C` and then `func_80075E50_84E00`.
+In `src/core/loader.c`, `loadLevelData` selects a ROM base from the table at ROM 0x327C4, indexed by level. Walk six MIO0 blocks using the big-endian packed length at header +4 rounded up to four bytes. Then skip the fixed sizes 0x40, 8, 0x400, 0x17E8, 4, 0xC00, 8, 0xF00 and 0x900. The next 0x800 bytes are copied directly to 0x80224680. Alignment to 16 bytes occurs *after* that copy. Outside initialization in `7F220.c` calls `ParseMissionFile` and then `func_80075E50_84E00`.
 
 The following counts come from walking the five US ROM blocks by operand width. Extent includes the final 87. Predicates include dialogue predicates. Command counts include generated terminators.
 

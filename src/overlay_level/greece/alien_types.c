@@ -1221,7 +1221,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk58 */
 		0x0, /* unk5A */
 		0x00, /* pad5B */
-		func_8008B8E4_9A894, /* unk5C */
+		OnDeathHandlerProcessor, /* unk5C */
 		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1B] */

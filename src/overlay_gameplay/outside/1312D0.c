@@ -315,7 +315,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 			}
 		}
 	} else if (((s32)arg1->unk8 >> 8) & 0x1000) {
-		entry->unk2E = func_800C2D50_D1D00((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
+		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
 		if (entry->unk20 == 0x5C) {
 			entry->unk2C = func_800D49CC_E397C((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
@@ -493,7 +493,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			// Play sound effect at vehicle position
 			func_801371B8_146168(0, 0x185, arg0->unk0, arg0->unk2, arg0->unk4, x + ((f32)(func_800038E0_44E0() % 100) / div));
 			// Spawn particle effect at vehicle position
-			func_800C7924_D68D4(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, sp44, vehicleTypes[arg0->unk1A].unk36 * 2, slot, 1);
+			CreateExplosionChunk(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, sp44, vehicleTypes[arg0->unk1A].unk36 * 2, slot, 1);
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
@@ -3132,7 +3132,7 @@ void func_8012B26C_13A21C(void)
               height = func_800038E0_44E0() & 0xFFFF;
               data.random = func_800038E0_44E0() & 0xFFFF;
               randG = func_800038E0_44E0();
-              func_800CA5EC_D959C((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0, (u8) ((height % 0x10) + 0xB6), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
+              CreateSpurtEffect((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0, (u8) ((height % 0x10) + 0xB6), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
             }
               func_800DEA08_ED9B8((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x12C, -8, 1, 0x10, 0xC0, 0, 0xBE, 0x1E);
               func_80137130_1460E0(0, 0xF4, (s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8);
@@ -3288,7 +3288,7 @@ void func_8012B26C_13A21C(void)
               height = func_800038E0_44E0() & 0xFFFF;
               data.random = func_800038E0_44E0() & 0xFFFF;
               randG = func_800038E0_44E0();
-              func_800CA5EC_D959C((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0xA0, (u8) ((height % 0x10) + 0xA0), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
+              CreateSpurtEffect((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0xA0, (u8) ((height % 0x10) + 0xA0), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
               func_800DEA08_ED9B8((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, 0x12C, -8, 1, 0x10, 0xC0, 0xA0, 0xA0, 0x1E);
               func_80137130_1460E0(0, 0xF4, (s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8);
               func_80137130_1460E0(0, 0xAD, (s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8);

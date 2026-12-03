@@ -376,7 +376,7 @@ void CameraTrackPlayer(void) {
 	}
 
 	if (((D_800A0964_188A24 == 0) && (currentControllerStates[CONTROLLER_ONE].stick_y < 0)) || (D_800E7480 != 0)) {
-		func_8008247C_16A53C();
+		CameraAvoidWalls();
 	}
 
 	D_800E73F0.x = D_800E6AC4 - 96.0f;
@@ -944,7 +944,8 @@ void func_80081F98_16A058(void) {
 }
 
 // AI - Camera wall avoidance: detect collisions and rotate camera to prevent clipping
-void func_8008247C_16A53C(void) {
+// US func_8008247C_16A53C
+void CameraAvoidWalls(void) {
 	s32 magnitude;
 	u8 sp6B;
 	u8 sp6A;
@@ -1136,7 +1137,7 @@ void func_80082B50_16AC10(void)
 					D_80053BFE = 0xFF;
 				}
 				gDPPipeSync(D_8005BB2C++);
-				func_80017CA4_188A4();
+				UpdateDialogue();
 				if (D_800A0A1C_188ADC != 0)
 				{
 					D_80053BF0 = 0x7F;

@@ -233,11 +233,11 @@ s16 func_800834CC_16B58C(u8 arg0) {
 	if (var_a2 != -3) {
 		sp24 = func_80083390_16B450(arg0);
 		if (sp24 == -3) {
-			func_800835F0_16B6B0(var_a2, arg0);
+			FreeInsideEffectUnit(var_a2, arg0);
 			var_a2 = -3;
 		} else if (func_80083390_16B450(arg0) == -3) {
-			func_800835F0_16B6B0(var_a2, arg0);
-			func_800835F0_16B6B0(sp24, arg0);
+			FreeInsideEffectUnit(var_a2, arg0);
+			FreeInsideEffectUnit(sp24, arg0);
 			var_a2 = -3;
 		}
 	}
@@ -251,7 +251,7 @@ s16 func_80083584_16B644(u8 arg0) {
 	sp1E = func_80083390_16B450(arg0);
 	if (sp1E != -3) {
 		if (func_80083390_16B450(arg0) == -3) {
-			func_800835F0_16B6B0(sp1E, arg0);
+			FreeInsideEffectUnit(sp1E, arg0);
 			sp1E = -3;
 		}
 	}
@@ -259,7 +259,8 @@ s16 func_80083584_16B644(u8 arg0) {
 }
 
 // Remove a visual effect from its slot's linked list.
-void func_800835F0_16B6B0(s16 arg0, u8 arg1) {
+// US func_800835F0_16B6B0
+void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 
 	if (D_800FB7B0[arg0].unk0 == 0) {
 		osSyncPrintf("UNIT POOL CRITICAL ERROR - Call to free unused unit %d from effect %d\n", arg0, arg1);
@@ -332,11 +333,11 @@ void func_80083814_16B8D4(s16 arg0, u8 arg1)
 	else
 	{
 		sp1E = D_800FB7B0[arg0].unk4;
-		func_800835F0_16B6B0((s32)arg0, arg1);
+		FreeInsideEffectUnit((s32)arg0, arg1);
 		new_var = arg1;
 		arg0 = D_800FB7B0[sp1E].unk4;
-		func_800835F0_16B6B0(sp1E, arg1);
-		func_800835F0_16B6B0(arg0, new_var);
+		FreeInsideEffectUnit(sp1E, arg1);
+		FreeInsideEffectUnit(arg0, new_var);
 		return;
 	}
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid triple effect unit.\n");
@@ -348,8 +349,8 @@ void func_80083924_16B9E4(s16 arg0, u8 arg1) {
 
 	if (arg0 >= 0 && arg0 < 0xC8 && arg1 < 0xF) {
 		sp1E = D_800FB7B0[arg0].unk4;
-		func_800835F0_16B6B0(arg0, arg1);
-		func_800835F0_16B6B0(sp1E, arg1);
+		FreeInsideEffectUnit(arg0, arg1);
+		FreeInsideEffectUnit(sp1E, arg1);
 		return;
 	}
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid double effect unit.\n");
@@ -359,7 +360,7 @@ void func_80083924_16B9E4(s16 arg0, u8 arg1) {
 void func_800839B8_16BA78(u8 arg0) {
 	if (D_800FB6F8[arg0].unk4 > 0) {
 		do {
-			func_800835F0_16B6B0(D_800FB6F8[arg0].unk6, arg0);
+			FreeInsideEffectUnit(D_800FB6F8[arg0].unk6, arg0);
 		} while (D_800FB6F8[arg0].unk4 > 0);
 	}
 }
@@ -576,7 +577,7 @@ void func_80084258_16C318(u8 arg0) {
 						return;
 					}
 					nextEffect = D_800FB7B0[effect].unk4;
-					func_800835F0_16B6B0(effect, arg0);
+					FreeInsideEffectUnit(effect, arg0);
 					effect = nextEffect;
 				} else {
 					dstPos->unk0 += dstPos->unk6;
@@ -1098,7 +1099,7 @@ void func_80085D40_16DE00(u8 arg0) {
 			}
 
 			temp_s0_2 = D_800FB7B0[var_s3].unk4;
-			func_800835F0_16B6B0(var_s3, arg0);
+			FreeInsideEffectUnit(var_s3, arg0);
 			var_s3 = temp_s0_2;
 		} else {
 			if (temp_s0->unkA == 0) {
@@ -1223,7 +1224,7 @@ void func_80085F28_16DFE8(u8 arg0) {
 			s16 nextEffect;
 
 			nextEffect = D_800FB7B0[particleIndex].unk4;
-			func_800835F0_16B6B0(particleIndex, arg0);
+			FreeInsideEffectUnit(particleIndex, arg0);
 			particleIndex = nextEffect;
 		} else {
 			data->unkA = (func_800038E0_44E0() % 8) + 5;
@@ -1258,7 +1259,7 @@ void func_80086550_16E610(void)
 		if (D_800FB7B0[effect].unk13 == 0)
 		{
 			nextEffect = D_800FB7B0[effect].unk4;
-			func_800835F0_16B6B0(effect, 0xE);
+			FreeInsideEffectUnit(effect, 0xE);
 			effect = nextEffect;
 		}
 		else
@@ -1346,7 +1347,7 @@ void func_80086A34_16EAF4(void) {
 			Unk84EECEffectPositionView *tail = (Unk84EECEffectPositionView *) &D_800FB7B0[effect].unk8;
 			if (D_800FB7B0[effect].unk12 < 9) {
 				nextEffect = D_800FB7B0[effect].unk4;
-				func_800835F0_16B6B0(effect, 0xB);
+				FreeInsideEffectUnit(effect, 0xB);
 					effect = nextEffect;
 			} else {
 				if (tail->unk9 < 4) {
@@ -1414,7 +1415,7 @@ void func_80086B34_16EBF4(u8 arg0) {
 				}
 
 				next = D_800FB7B0[effect].unk4;
-				func_800835F0_16B6B0(effect, slotIdx);
+				FreeInsideEffectUnit(effect, slotIdx);
 				effect = next;
 			} else {
 				effect = D_800FB7B0[effect].unk4;
@@ -1499,7 +1500,7 @@ void func_80086F24_16EFE4(s16 arg0) {
 void func_80086F58_16F018(s16 arg0) {
 	if (arg0 != -3) {
 		func_80086F24_16EFE4(*(s16 *)&D_800FB7B0[arg0].unkE);
-		func_800835F0_16B6B0(arg0, 0xC);
+		FreeInsideEffectUnit(arg0, 0xC);
 	}
 }
 
@@ -2162,7 +2163,7 @@ void func_80089834_1718F4(u8 arg0) {
 					return;
 				}
 				temp_s2 = D_800FB7B0[var_s0].unk4;
-				func_800835F0_16B6B0(var_s0, arg0);
+				FreeInsideEffectUnit(var_s0, arg0);
 				var_s0 = temp_s2;
 			} else {
 				if (temp_s0->unkD == 0) {

@@ -2052,7 +2052,7 @@ void func_8009811C_A70CC(void)
       D_80053BF6 = 0;
       D_80053BFE = 0xFF;
       gDPPipeSync(D_8005BB2C++);
-      func_80017CA4_188A4();
+      UpdateDialogue();
     }
     func_8000B044_BC44();
     func_8000505C_5C5C();

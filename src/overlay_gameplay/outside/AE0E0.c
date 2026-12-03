@@ -572,11 +572,11 @@ void DisplayScanner(void) {
 				D_80053BFE = 0xFF;
 
 				gDPPipeSync(D_8005BB2C++);
-				func_80017CA4_188A4();
+				UpdateDialogue();
 			}
 		}
 
-		func_8013001C_13EFCC();
+		DrawEndOfLevelScreen();
 		if (D_8014ED56 >= 0x21) {
 			func_8009F130_AE0E0();
 		} else {

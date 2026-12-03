@@ -856,7 +856,8 @@ void func_802D4FBC_2546FC(void) {
 }
 
 // kids/church mission
-void func_802D5044_254784(void) {
+// US func_802D5044_254784
+void CheckKidsEnteredChurch(void) {
 	s32 val967;
 	s32 val5D7;
 	s32 temp;
@@ -869,13 +870,13 @@ void func_802D5044_254784(void) {
 	if (val967 >= 7) { // 7 or more kids entered church?
 		func_800072CC_7ECC(0x2E);
 		func_800072CC_7ECC(0x2D);
-		DequeueCallback(func_802D5044_254784); // end mission
+		DequeueCallback(CheckKidsEnteredChurch); // end mission
 		osSyncPrintf("Kids entered church\n");
 	}
 
 	if (temp < 7) { // less than 7 kids entered church?
 		func_800072CC_7ECC(0x2D);
-		DequeueCallback(func_802D5044_254784); // end mission
+		DequeueCallback(CheckKidsEnteredChurch); // end mission
 		osSyncPrintf("Kids failed to enter church\n");
 	}
 
@@ -886,7 +887,7 @@ void func_802D5044_254784(void) {
 void func_802D5110_254850(void) {
 	D_802E0E34 = 0; // delay timer for school cutscene - starts at 0 and counts up to 0x96 (7.5ish seconds)
 	EnqueueCallback(func_802D4FBC_2546FC);
-	EnqueueCallback(func_802D5044_254784);
+	EnqueueCallback(CheckKidsEnteredChurch);
 }
 
 void func_802D5148_254888(void) {
@@ -2234,7 +2235,7 @@ void func_802D86D8_257E18(u8 arg0)
 			velocityX = (f32)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 			velocityZ = (f32) - ((f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 			effectValue = 0xB4 - (func_800038E0_44E0() % 80);
-			func_800CA5EC_D959C((s16)effectX, (s16)effectY, (s16)effectZ, (s8)(s32)(velocityX * 128.0f), 0, (s32)(velocityZ * 128.0f), 0x28, 0xA, 0x14, 0x32, effectValue, 0, 0x32, 0xFF);
+			CreateSpurtEffect((s16)effectX, (s16)effectY, (s16)effectZ, (s8)(s32)(velocityX * 128.0f), 0, (s32)(velocityZ * 128.0f), 0x28, 0xA, 0x14, 0x32, effectValue, 0, 0x32, 0xFF);
 		}
 		if (alienInstances[arg0].unk2C == 1)
 		{
@@ -2828,7 +2829,7 @@ void func_802DAAF0_25A230(u8 arg0) {
 	if (alien->unk2C < 0x50) {
 		alien->unk48 -= 5;
 		if (!(D_80052A8C & 7) && (D_80031420_32020 & 3)) {
-			func_800CA5EC_D959C(alien->unk0, (s16)(temp_v1 - 0xA), alien->unk4, 0, 0, 0, 1, 0x1E, 8, 0xFF, 0xC8, 0x64, 0x1E, 0xFF);
+			CreateSpurtEffect(alien->unk0, (s16)(temp_v1 - 0xA), alien->unk4, 0, 0, 0, 1, 0x1E, 8, 0xFF, 0xC8, 0x64, 0x1E, 0xFF);
 		}
 	}
 	if (!(D_80052A8C & 7) && (D_80031420_32020 & 3)) {
@@ -2849,7 +2850,7 @@ void func_802DAAF0_25A230(u8 arg0) {
 		sp64[2] = (s16)sp58[2];
 		func_800A931C_B82CC((s8)sp9E, sp64, sp58);
 		func_80128428_1373D8(alien, (s16)sp58[0], (s16)sp58[1], (s16)sp58[2], &sp7C, &sp78, &sp74);
-		func_800CA5EC_D959C((s16)sp7C, (s16)sp78, (s16)sp74, (s8)(s32)(sp70 * 127.0f), 0, (s8)(s32)(sp70 * 127.0f), 0x50, 9, 6, 0x46, 0xC8, 0x64, 0x1E, 0xFF);
+		CreateSpurtEffect((s16)sp7C, (s16)sp78, (s16)sp74, (s8)(s32)(sp70 * 127.0f), 0, (s8)(s32)(sp70 * 127.0f), 0x50, 9, 6, 0x46, 0xC8, 0x64, 0x1E, 0xFF);
 	}
 	if (alien->unk2C >= 0x29 && ((u32)D_80052A8C % 12U) == 0) {
 		func_802DA120_259860(arg0, 0);
@@ -3760,7 +3761,7 @@ void func_802DDB68_25D2A8(u8 arg0) {
 	((AlienInstance *)nodes)->unk6 = alienInstances[arg0].unk6;
 	((AlienInstance *)nodes)->unk12 = 0x600;
 	((AlienInstance *)nodes)->unk2C = 0x14;
-	func_8007A2A0_89250(id);
+	AddActiveObject(id);
 }
 
 void func_802DDC88_25D3C8(u8 arg0) {

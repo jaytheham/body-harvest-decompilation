@@ -5,7 +5,7 @@
 void func_80083014_16B0D4(Vec3f *arg0, Vec3f *arg1);
 void func_80083300_16B3C0(u8 arg0);
 s16 func_80083390_16B450(u8 arg0);
-void func_800835F0_16B6B0(s16 arg0, u8 arg1);
+void FreeInsideEffectUnit(s16 arg0, u8 arg1);
 void func_80083924_16B9E4(s16 arg0, u8 arg1);
 void func_800839B8_16BA78(u8 arg0);
 void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);

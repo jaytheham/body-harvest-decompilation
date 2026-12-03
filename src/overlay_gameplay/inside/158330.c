@@ -10257,7 +10257,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 								D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
 							}
 						} else {
-							func_80008C44_9844(eventId);
+							QueueDelayedPowerUp(eventId);
 							osSyncPrintf(D_800A49A0_18CA60, eventId);
 						}
 
@@ -10377,7 +10377,7 @@ void func_8007B124_1631E4(s32 arg0) {
 		D_800E65D8 = 1;
 		func_80080168_168228(D_800E66A8[arg0].unk2, D_800E66A8[arg0].unk6, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
-		func_80018D7C_1997C((u16)func_8000851C_911C(D_800E6632));
+		func_80018D7C_1997C((u16)GetCharacterDialogueResponse(D_800E6632));
 		return;
 	}
 	func_8007AE40_162F00();

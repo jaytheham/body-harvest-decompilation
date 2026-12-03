@@ -34,7 +34,7 @@ void func_8007FB90_50040(s32* arg0, s32* arg1);
 void func_8007FBC8_50078(u8 arg0);
 void func_80080530_509E0(Unk80080530_Src* arg0);
 void func_8008098C_50E3C(void);
-FrontendStreamSlot* func_800809DC_50E8C(s32 arg0);
+FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0);
 void func_80080A84_50F34(FrontendStreamSlot* arg0);
 void func_80080F8C_5143C(AnimChannelState* arg0, s16* arg1, s32 arg2);
 void func_8007EBB0_4F060(void);

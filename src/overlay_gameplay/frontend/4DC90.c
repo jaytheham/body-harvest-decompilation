@@ -222,7 +222,7 @@ s32 func_8007E12C_4E5DC(void) {
 				case 0:
 					argEntry = &D_800D7A20[entry->unk5];
 					dst = &D_800D7A1C[argEntry->objectIndex];
-					dst->unk8 = func_800809DC_50E8C(argEntry->stream->frameCount);
+					dst->unk8 = AllocateAnimationBuffer(argEntry->stream->frameCount);
 					dst->unk29 = argEntry->flags;
 					func_8008035C_5080C(dst->unk8, (AnimChannelState*)&D_800D7B10[dst->unk18], argEntry->stream, 1, dst->unk19);
 					break;
@@ -1164,7 +1164,8 @@ void func_8008098C_50E3C(void) {
 	}
 }
 
-FrontendStreamSlot* func_800809DC_50E8C(s32 arg0) {
+// US func_800809DC_50E8C
+FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0) {
 	FrontendStreamSlot *slot;
 	u8 i;
 

@@ -22,7 +22,7 @@ void func_80072604_42AB4(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
 void DrawAlienArtifactBackgroundModels(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
 void DrawLargeSelectedInventoryItemModel(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
 void DrawSmallInventoryModels(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
-void func_800731A8_43658(void);
+void DrawInterfaceItems(void);
 void func_80075710_45BC0(void);
 void func_80075B64_46014(s16 arg0);
 void func_80075D58_46208(s32 arg0);

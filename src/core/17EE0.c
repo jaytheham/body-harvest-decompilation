@@ -323,7 +323,8 @@ void func_80017BF8_187F8(short arg0)
 	func_800101F0_10DF0(&D_80266E80, (((s32)&dialoguePortraitsSegAddr[0x1400] & 0xFFFFFF) + offset) + animationDataRomStart, 0x200);
 }
 
-s16 func_80017CA4_188A4(void) {
+// US func_80017CA4_188A4
+s16 UpdateDialogue(void) {
 	static s32 arrowPhase = 0;
 	static u16 mouthShape;
 	static u16 animationTick;
@@ -445,7 +446,7 @@ s16 func_80017CA4_188A4(void) {
 				D_80053C8C = D_80052AD8;
 				animationTick = 0;
 			} else {
-				func_8001A160_1AD60();
+				DrawYesNoPrompt();
 			}
 		} else if ((isButtonNewlyPressed(0, 0xC000) != 0) && (D_8003449C_3509C == 0x18)) {
 			if ((func_8000C670_D270(D_8006C55A) != 0) || (func_8000C6C4_D2C4() != 0)) {
@@ -865,7 +866,8 @@ void func_8001A130_1AD30() {
 	}
 }
 
-void func_8001A160_1AD60(void) {
+// US func_8001A160_1AD60
+void DrawYesNoPrompt(void) {
 	drawText("\n");
 	D_80034498_35098 = 0;
 	if (currentControllerStates[CONTROLLER_ONE].stick_x >= 0x1F) {

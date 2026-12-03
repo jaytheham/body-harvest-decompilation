@@ -1316,7 +1316,8 @@ void DrawSmallInventoryModels(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
 
 s32 D_80094854_64D04 = 0;
 
-void func_800731A8_43658(void)
+// US func_800731A8_43658
+void DrawInterfaceItems(void)
 {
 	static u8 D_80094858_64D08 = 0x28;
 	s32 sp114[1];
@@ -2434,7 +2435,7 @@ void func_800764B4_46964(void) {
 	i = 3;
 	do {
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 	} while (i--);
@@ -2708,7 +2709,7 @@ s16 ShowSelectSlotScreen(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -2730,7 +2731,7 @@ s16 ShowSelectSlotScreen(void) {
 		for (; terminal != fade; fade -= 8) {
 			func_80075D58_46208(0);
 			func_80075B64_46014(fade);
-			func_800731A8_43658();
+			DrawInterfaceItems();
 			func_8000B044_BC44();
 			func_8000505C_5C5C();
 		}
@@ -2787,7 +2788,7 @@ s32 func_80076FD8_47488(void) {
 			}
 		}
 		func_800791A0_49650(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_80005B84_6784();
 		func_8000505C_5C5C();
@@ -2871,7 +2872,7 @@ s32 ShowStartScreen(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -2901,7 +2902,7 @@ s32 ShowStartScreen(void) {
 			}
 			func_80075B64_46014((s16) temp);
 
-			func_800731A8_43658();
+			DrawInterfaceItems();
 			func_8000B044_BC44();
 			func_8000505C_5C5C();
 
@@ -2958,7 +2959,7 @@ s32 ShowAreYouSureScreen(void)
 			}
 		}
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 		if (frameCounter < 0x3E8U)
@@ -3007,7 +3008,7 @@ s32 ShowSelectDifficultyScreen(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3095,7 +3096,7 @@ s32 ShowDeleteSaveSlotScreen(void)
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3195,7 +3196,7 @@ s32 ShowCopySaveSlotScreen(void)
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3254,7 +3255,7 @@ s32 ShowCopySaveSlotScreen(void)
 			}
 
 			func_80075D58_46208(0);
-			func_800731A8_43658();
+			DrawInterfaceItems();
 			func_8000B044_BC44();
 			func_8000505C_5C5C();
 			frameCounter++;
@@ -3353,7 +3354,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3412,7 +3413,7 @@ s32 ShowOptionsScreen(s32 arg0) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3520,7 +3521,7 @@ s32 ShowReplayLevelScreen(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3630,7 +3631,7 @@ s32 func_80078110_485C0(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -3790,7 +3791,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 		}
 
 		func_80075D58_46208(0);
-		func_800731A8_43658();
+		DrawInterfaceItems();
 		func_8000B044_BC44();
 		func_8000505C_5C5C();
 
@@ -5616,7 +5617,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 		}
 
 		if (frameCounter >= 0x41U) {
-			func_800731A8_43658();
+			DrawInterfaceItems();
 		}
 
 		func_8000B044_BC44();
@@ -5797,7 +5798,7 @@ s32 ShowInventoryScreen(void) {
 		}
 
 		if (frameCounter >= 0x41) {
-			func_800731A8_43658();
+			DrawInterfaceItems();
 		}
 
 		func_8000B044_BC44();

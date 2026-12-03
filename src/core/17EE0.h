@@ -17,14 +17,14 @@ void func_80018D7C_1997C(u16 arg0);
 void func_80019ABC_1A6BC();
 void func_8001A130_1AD30();
 u16 func_80017B78_18778(void);
-s16 func_80017CA4_188A4(void);
+s16 UpdateDialogue(void);
 s16 func_800172E0_17EE0(u8 *arg0);
 s16 func_80017394_17F94(u8 *arg0, s16 arg1);
 s32 func_80018AA0_196A0(void);
 s32 func_80018AC8_196C8(void);
 s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2);
 void func_80018D58_19958(void);
-void func_8001A160_1AD60(void);
+void DrawYesNoPrompt(void);
 void DrawDialoguePortrait(s32 arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4);
 
 extern u8 D_80033CC0_348C0[6][250];

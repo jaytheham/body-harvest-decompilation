@@ -1940,18 +1940,18 @@ void func_800FEDBC_10DD6C(s32 arg0) {
 		}
 
 		if (gameplayMode == 1) {
-			func_800CA5EC_D959C((s16)(s32)posX, (s16)(s32)posY, (s16)(s32)posZ, 0, -0xA, 0, 0x1E, 5, 2, 5, red, green, blue, 0xFF);
+			CreateSpurtEffect((s16)(s32)posX, (s16)(s32)posY, (s16)(s32)posZ, 0, -0xA, 0, 0x1E, 5, 2, 5, red, green, blue, 0xFF);
 
 			tempSin = (f32)((f32)sins((u16)(D_80052B34->unkE + 0x4000)) / 32768.0);
 			tempCos = (f32)-((f32)coss((u16)(D_80052B34->unkE + 0x4000)) / 32768.0);
 			dirX = (s32)(tempSin * 127.0f);
 
-			func_800CA5EC_D959C(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, dirX, 0x50,
+			CreateSpurtEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, dirX, 0x50,
 				(s32)(tempCos * 127.0f), 0x78, 6, 4, 0x64, 0, 0xFF, 0, 0xFF);
 
 			if (D_80159320 & 0x02000000) {
 				D_80159320 &= ~0x02000000;
-				func_800CA5EC_D959C(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, dirX, 0x50,
+				CreateSpurtEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, dirX, 0x50,
 					(s32)(tempCos * 127.0f), 0x78, 6, 0x14, 0x64, 0, 0xFF, 0, 0xFF);
 			}
 

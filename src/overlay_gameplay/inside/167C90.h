@@ -24,7 +24,7 @@ void func_80081AA8_169B68(void);
 void func_80081B58_169C18(void);
 void func_80081E08_169EC8(s16 arg0);
 void func_80081E90_169F50(s16 arg0, s16 arg1, s16 arg2);
-void func_8008247C_16A53C(void);
+void CameraAvoidWalls(void);
 void func_80082AA0_16AB60(void);
 void func_80082B04_16ABC4(void);
 void func_80082B50_16AC10(void);

@@ -15,7 +15,7 @@ void func_800A7C6C_B6C1C(void);
 void func_800A854C_B74FC(void);
 void func_800A8A68_B7A18(s16, s16, s16, s32);
 s32 func_800A8E18_B7DC8(u32);
-void func_800A9238_B81E8(void);
+void GiveDelayedPowerUps(void);
 void func_800A92B0_B8260(void);
 
 extern Gfx D_5046250[];

@@ -239,7 +239,7 @@ void func_800A41B0_B3160(u8 arg0) {
 				sinDir = (f32) ((f32) sins((u16) alienInstances[arg0].unk6) / 32768.0);
 				randA = func_800038E0_44E0();
 
-				func_800CA5EC_D959C(
+				CreateSpurtEffect(
 					(s16) (s32) ((f32) alienInstances[arg0].unk0 + (180.0f * cosDir)),
 					(s16) (alienInstances[arg0].unk2 + 0xA),
 					(s16) (s32) ((f32) alienInstances[arg0].unk4 + (180.0f * sinDir)),
@@ -256,7 +256,7 @@ void func_800A41B0_B3160(u8 arg0) {
 					0xFF);
 
 				randA = func_800038E0_44E0();
-				func_800CA5EC_D959C(
+				CreateSpurtEffect(
 					(s16) (s32) ((f32) alienInstances[arg0].unk0 + (180.0f * cosDir)),
 					(s16) (alienInstances[arg0].unk2 + 0x1E),
 					(s16) (s32) ((f32) alienInstances[arg0].unk4 + (180.0f * sinDir)),
@@ -273,7 +273,7 @@ void func_800A41B0_B3160(u8 arg0) {
 					0xFF);
 
 				randA = func_800038E0_44E0();
-				func_800CA5EC_D959C(
+				CreateSpurtEffect(
 					(s16) (s32) ((f32) alienInstances[arg0].unk0 + (180.0f * cosDir)),
 					(s16) (alienInstances[arg0].unk2 + 0x32),
 					(s16) (s32) ((f32) alienInstances[arg0].unk4 + (180.0f * sinDir)),
@@ -362,7 +362,7 @@ void func_800A41B0_B3160(u8 arg0) {
 
 					if (alienInstances[arg0].unk20 & 0x600) {
 						if (D_80031420 & 3) {
-							func_800CA5EC_D959C(
+							CreateSpurtEffect(
 								x,
 								y,
 								z,

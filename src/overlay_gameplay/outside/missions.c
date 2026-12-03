@@ -454,7 +454,8 @@ void func_80074B2C_83ADC(void) {
 
 // guess_readMissionCondition
 // AI - Read game conditions for a mission
-void func_80074CA0_83C50(void) {
+// US func_80074CA0_83C50
+void ParseGameConditions(void) {
 	if ((func_80074558_83508() == 0xB7) || (D_801494BC == 0x82) || (D_801494BC == 0x83) || (D_801494BC == 0x85) ||
 		(D_801494BC == 0x86) || (D_801494BC == 0x87) || (D_801494BC == 0x90) || (D_801494BC == 0xAC) ||
 		(D_801494BC == 0xAE) || (D_801494BC == 0x84)) {
@@ -561,7 +562,7 @@ void func_80074FA8_83F58(void) {
 				return;
 		}
 
-		func_80074CA0_83C50();
+		ParseGameConditions();
 	}
 }
 
@@ -683,7 +684,7 @@ void func_800753A0_84350(void)
 				{
 					D_801497C0->unk5 = 3;
 				}
-				func_80074CA0_83C50();
+				ParseGameConditions();
 				if ((D_801497C0->unk1 < 0x46) || (D_801497C0->unk1 >= 0x48))
 				{
 					osSyncPrintf("**** WARNING: UNKNOWN MESSAGE FORMAT IN MISSION %d\n", D_80149B48);
@@ -696,7 +697,7 @@ void func_800753A0_84350(void)
 				func_80074500_834B0();
 				func_80074500_834B0();
 				D_801497C0->unk1 = (u8)func_8007452C_834DC();
-				func_80074CA0_83C50();
+				ParseGameConditions();
 			}
 			func_80074500_834B0();
 			func_80074500_834B0();
@@ -750,7 +751,8 @@ void func_8007562C_845DC(void)
 }
 
 // AI - Parse entire mission data blob
-void func_800756DC_8468C(void) {
+// US func_800756DC_8468C
+void ParseMissionFile(void) {
 	u8 *missionStart;
 
 	D_801494B8 = &D_80224680;

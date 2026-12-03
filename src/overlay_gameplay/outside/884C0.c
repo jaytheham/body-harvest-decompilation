@@ -687,7 +687,8 @@ s32 func_8007A198_89148(s32 arg0)
 }
 
 // guess_addActiveObject Skipping seems to result in aliens with no physical presence
-s32 func_8007A2A0_89250(s32 arg0)
+// US func_8007A2A0_89250
+s32 AddActiveObject(s32 arg0)
 {
 	s16 pad;
 	u8 sp34;
@@ -712,7 +713,7 @@ s32 func_8007A2A0_89250(s32 arg0)
 	if (alienTypes[alienInstances[arg0].typeIndex].unk54 & 0x3E)
 	{
 		D_8014D304 = 0;
-		if (func_8007F0E8_8E098((u8)arg0, 0, 0) != 0)
+		if (CheckWithOthers((u8)arg0, 0, 0) != 0)
 		{
 			osSyncPrintf("Can't add active obj: CheckWithOthers set\n");
 			return -1;
@@ -1699,7 +1700,7 @@ void func_8007D424_8C3D4(void) {
 					if (!(alienTypes[typeIndex].unk54 & 0x08000000)) break;
 				}
 			}
-			if (func_8007A2A0_89250(idx) == -1) func_8007A6B4_89664(idx);
+			if (AddActiveObject(idx) == -1) func_8007A6B4_89664(idx);
 		} while (0);
 		idx += 4;
 		inst = &alienInstances[idx];
@@ -2479,7 +2480,8 @@ void func_8007EE98_8DE48(AlienInstance *arg0, AlienInstance *arg1) {
 }
 
 // AI - Recursively processes an alien instance's collision/movement via func_800831A4_92154 and func_800836D0_92680
-s32 func_8007F0E8_8E098(u8 arg0, u8 arg1, u8 arg2) {
+// US func_8007F0E8_8E098
+s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
 	u8 selfIndex;
 	u8 typeIndex;
 	u8 i = 0;
@@ -2677,7 +2679,7 @@ s32 func_8007F0E8_8E098(u8 arg0, u8 arg1, u8 arg2) {
 			func_8007ED9C_8DD4C(i);
 
 			D_8014ECD4 = selfIndex;
-			func_8007F0E8_8E098(i, 0, arg2);
+			CheckWithOthers(i, 0, arg2);
 			D_8014ECD4 = -1;
 			if (i) { }
 			if (D_8014ECD4 == i) {
@@ -2691,7 +2693,7 @@ s32 func_8007F0E8_8E098(u8 arg0, u8 arg1, u8 arg2) {
 	}
 
 	if (recurseFlag != 0) {
-		func_8007F0E8_8E098(selfIndex, 0, arg2);
+		CheckWithOthers(selfIndex, 0, arg2);
 	}
 	D_8014D304--;
 	return recurseFlag;
@@ -2832,7 +2834,7 @@ void func_8007FDD8_8ED88(void)
 		} else {
 			D_8014ECD8 = -1;
 			D_8014D304 = 0;
-			func_8007F0E8_8E098(index, i + 1, 1);
+			CheckWithOthers(index, i + 1, 1);
 		}
 	}
 
@@ -3254,7 +3256,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 			if ((D_80031420 & 3) == 3) {
 				randVal = func_800038E0_44E0();
 				randVal2 = func_800038E0_44E0();
-				func_800CA5EC_D959C(
+				CreateSpurtEffect(
 					D_80052B34->unk0,
 					D_80052B34->unk2 + 0x32,
 					D_80052B34->unk4,
@@ -4275,7 +4277,7 @@ void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 		arg0->unk47 |= 1;
 		func_8007EB74_8DB24(arg0, arg1);
 	}
-	func_8007F0E8_8E098(arg0 - alienInstances, 0, 1);
+	CheckWithOthers(arg0 - alienInstances, 0, 1);
 	if (arg1 == D_80052B34)
 	{
 		arg0->unk47 |= 8;
@@ -5983,7 +5985,7 @@ void func_80088760_97710(AlienInstance *alien) {
 			randomZ = func_800038E0_44E0();
 			randomSize = func_800038E0_44E0();
 			scratch = func_800038E0_44E0();
-			func_800CA5EC_D959C(
+			CreateSpurtEffect(
 				alien->unk0,
 				alien->unk2,
 				alien->unk4,
@@ -6056,7 +6058,7 @@ void func_80088E40_97DF0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s8 arg
 	func_80128428_1373D8(&alienInstances[arg0], arg2, arg3, arg4, &sp34, &sp30, &sp2C);
 	func_800DF848_EE7F8(sp34, sp30, sp2C, 0x50, 0);
 	xx = func_8008916C_9811C(arg0, arg1);
-	sp3A = func_800C7924_D68D4(sp34, sp30, sp2C, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, xx, 1);
+	sp3A = CreateExplosionChunk(sp34, sp30, sp2C, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, xx, 1);
 	func_800C80F0_D70A0((0x4000 - alienInstances[arg0].unk6), 0, 0, sp3A);
 	func_800C8184_D7134(arg5, arg6, arg7, sp3A);
 	func_80088E10_97DC0(arg1);
@@ -6178,7 +6180,7 @@ void func_80089574_98524(u8 arg0) {
 					random[1] = func_800038E0_44E0();
 					random[2] = func_800038E0_44E0();
 					temp_v0_2 = func_800038E0_44E0();
-					func_800CA5EC_D959C(s0->unk0, s0->unk2, s0->unk4,
+					CreateSpurtEffect(s0->unk0, s0->unk2, s0->unk4,
 						(s8)((random[0] % 50) - 0x19),
 						0x50,
 						((random[1] % 50) - 0x19),
@@ -6237,7 +6239,7 @@ void func_80089574_98524(u8 arg0) {
 				random[1] = func_800038E0_44E0();
 				random[2] = func_800038E0_44E0();
 					temp_v0_2 = func_800038E0_44E0();
-				func_800CA5EC_D959C(s0->unk0, s0->unk2, s0->unk4,
+				CreateSpurtEffect(s0->unk0, s0->unk2, s0->unk4,
 					(s8)((random[0] % 50) - 0x19),
 					0x50,
 					((random[1] % 50) - 0x19),
@@ -6278,7 +6280,7 @@ void func_80089A2C_989DC(u8 arg0) {
 			temp_v0 = func_800038E0_44E0();
 			temp_t1 = sp4C;
 
-			func_800CA5EC_D959C(s0->unk0, s0->unk2, s0->unk4,
+			CreateSpurtEffect(s0->unk0, s0->unk2, s0->unk4,
 				(s8)((sp48 % 50) - 0x19),
 				0x50,
 				((sp4A % 50) - 0x19),
@@ -6346,7 +6348,7 @@ void func_80089D04_98CB4(u8 arg0)
 		s0->unk24 = 7;						 // falls to his knees
 		if ((alienInstances[arg0].unk26 == 0) && (D_80031420 & 3))
 		{
-			func_800CA5EC_D959C(alienInstances[arg0].unk0, alienInstances[arg0].unk2 + 0x28, alienInstances[arg0].unk4, 0, 0x7F, 0, 0x32, 3, 0x14, 0xFF, 0, 0xFF, 0, 0xFF);
+			CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2 + 0x28, alienInstances[arg0].unk4, 0, 0x7F, 0, 0x32, 3, 0x14, 0xFF, 0, 0xFF, 0, 0xFF);
 		}
 		func_80137468_146418(arg0, 0x26C);
 		func_800B034C_BF2FC(); // starts end of level handling?
@@ -6359,7 +6361,7 @@ void func_80089D04_98CB4(u8 arg0)
 	if ((!(D_80052A8C & 7)) && (D_80031420 & 3))
 	{
 		new_var = 8;
-		func_800CA5EC_D959C(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 5, 6, new_var, 0xFF, 0, 0xFF, 0, 0xFF);
+		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 5, 6, new_var, 0xFF, 0, 0xFF, 0, 0xFF);
 	}
 }
 
@@ -6430,7 +6432,7 @@ void func_80089FAC_98F5C(u8 arg0)
 	}
 	if ((alienInstances[arg0].unk2C == 1) && (D_80031420 & 3))
 	{
-		func_800CA5EC_D959C(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0[(currentLevel * 3) - 3], D_8013E3C0[(currentLevel * 3) - 2], D_8013E3C0[(currentLevel * 3) - 1], 0xFF);
+		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0[(currentLevel * 3) - 3], D_8013E3C0[(currentLevel * 3) - 2], D_8013E3C0[(currentLevel * 3) - 1], 0xFF);
 	}
 	if (alienInstances[arg0].unk38 != (-3))
 	{
@@ -6508,7 +6510,7 @@ void func_8008A3EC_9939C(u8 arg0) {
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[typeEntry].unk0, D_8014DD50[typeEntry].unk2 - 0x8000, D_8014DD50[typeEntry].unk4, &sp84, &sp80, &sp7C);
 			tempF = (f32)((f64)(f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
 			pitch = coss(alienInstances[arg0].unk6 + 0x4000);
-			func_800CA5EC_D959C(
+			CreateSpurtEffect(
 				(s16)sp84,
 				(s16)sp80,
 				(s16)sp7C,
@@ -6555,7 +6557,7 @@ void func_8008A3EC_9939C(u8 arg0) {
 	if ((alienInstances[arg0].unk2C == 0x10) && (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB))) {
 		effectId = func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, (u16)(alienTypes[alienInstances[arg0].typeIndex].unkC / 2), 0);
 		for (i = 0; i < alienInstances[arg0].unk24; i++) {
-			func_800C7924_D68D4(
+			CreateExplosionChunk(
 				alienInstances[arg0].unk0,
 				alienInstances[arg0].unk2,
 				alienInstances[arg0].unk4,
@@ -6626,7 +6628,7 @@ void func_8008AC5C_99C0C(u8 arg0)
 		do {
 			temp_s1 = func_8008916C_9811C(arg0, (s16) var_s3);
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[var_s3].unk0, D_8014DD50[var_s3].unk2, D_8014DD50[var_s3].unk4, &sp84, &sp80, &sp7C);
-			effect = func_800C7924_D68D4((s16) sp84, (s16) sp80, (s16) sp7C, 0x40, -8, 2, temp_s1, 1);
+			effect = CreateExplosionChunk((s16) sp84, (s16) sp80, (s16) sp7C, 0x40, -8, 2, temp_s1, 1);
 			func_800C80F0_D70A0((u16)(0x4000 - alienInstances[arg0].unk6), 0, 0, effect);
 			sp68 *= (u32)sign;
 			func_800C820C_D71BC(sp68, 0, 0, effect);
@@ -6764,7 +6766,7 @@ void func_8008B190_9A140(u8 arg0) {
 			} else {
 				if (alienInstances[arg0].unk26 == 0) {
 					if (D_80031420 & 3) {
-						func_800CA5EC_D959C(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4,
+						CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4,
 							0, 1, 0, 0x3C, 8, 0x14, 0x80,
 							D_8013E3C0[(currentLevel * 3) - 3], D_8013E3C0[(currentLevel * 3) - 2], D_8013E3C0[(currentLevel * 3) - 1], 0xFF);
 					}
@@ -6818,7 +6820,8 @@ void func_8008B870_9A820(u8 arg0) {
 }
 
 // Processor on-death function - does not explicitly win stage, open shield portal, or kill current stage enemies
-void func_8008B8E4_9A894(u8 arg0)
+// US func_8008B8E4_9A894
+void OnDeathHandlerProcessor(u8 arg0)
 {
 	s32 pad[2];
 	s16 nodes[2];
@@ -7195,7 +7198,7 @@ void func_8008C8B8_9B868(u8 arg0) {
 
 		if ((alienInstances[arg0].unk2C % 20) == 0) {
 			if (D_80222A70 < alienInstances[arg0].unk2) {
-				func_800CA5EC_D959C(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x46, 4, 0xC, 0x80, 0, 0, 0, 0xFF);
+				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x46, 4, 0xC, 0x80, 0, 0, 0, 0xFF);
 			}
 		}
 

@@ -754,7 +754,8 @@ int func_8013B480_14A430(s16 arg0)
 	}
 }
 
-s32 func_8013B534_14A4E4(void) {
+// US func_8013B534_14A4E4
+s32 IsSelectedWeaponValid(void) {
 	s32 temp_v0;
 	u8 temp_v1;
 
@@ -771,7 +772,7 @@ s32 func_8013B534_14A4E4(void) {
 }
 
 s32 func_8013B5E4_14A594(s32 arg0) {
-	if (func_8013B534_14A4E4() != 0) {
+	if (IsSelectedWeaponValid() != 0) {
 		return 1;
 	}
 

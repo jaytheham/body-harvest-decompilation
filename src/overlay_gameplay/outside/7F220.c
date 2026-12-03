@@ -265,7 +265,7 @@ void func_80070440_7F3F0(void)
 		} while ((++obj) != ((&D_80052AE8) + 1));
 	}
 	func_800FCA5C_10BA0C();
-	func_800756DC_8468C();
+	ParseMissionFile();
 	func_80075E50_84E00();
 	func_800BDDA0_CCD50();
 	D_80052B34->unk6 = sp26;
@@ -1033,7 +1033,7 @@ void doOutsideGameplayLoop(void)
 			}
 			D_80047F94 = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
 			SetCurrentShieldWallBounds();
-			func_800A9238_B81E8();
+			GiveDelayedPowerUps();
 			func_80115A74_124A24();
 			func_800702C0_7F270((s16)1);
 			if (gameplayMode == 12)
@@ -1240,7 +1240,7 @@ void doOutsideGameplayLoop(void)
 					D_801493D0 = 0;
 				}
 			}
-			func_800959DC_A498C();
+			UpdateDebugMenu();
 		}
 		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 	} while (exitFlag == 0);

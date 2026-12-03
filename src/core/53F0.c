@@ -1070,7 +1070,8 @@ void func_80007900_8500(u8 *arg0) {
 	}
 }
 
-void func_80007A20_8620(u8 *arg0) {
+// US func_80007A20_8620
+void PrintGameCondition(u8 *arg0) {
 	switch (arg0[8]) {
 		case 0xB3:
 			osSyncPrintf(" it's always so");
@@ -1158,7 +1159,7 @@ void func_80007C78_8878(u8 *arg0) {
 		do {
 			u8 *p = ptr;
 			ptr += 9;
-			func_80007A20_8620(p);
+			PrintGameCondition(p);
 			if (i >= 2) {
 				osSyncPrintf(",");
 			}
@@ -1333,7 +1334,8 @@ s32 func_80008478_9078(void) {
 	return 0;
 }
 
-u8 func_8000851C_911C(s16 arg0) {
+// US func_8000851C_911C
+u8 GetCharacterDialogueResponse(s16 arg0) {
 	u8 *entry;
 	u8 *item;
 	s32 count;
@@ -1365,7 +1367,7 @@ u8 func_8000851C_911C(s16 arg0) {
 					do {
 						u8 *cur2 = item;
 						item += 9;
-						func_80007A20_8620(cur2);
+						PrintGameCondition(cur2);
 					} while (count--);
 				}
 				osSyncPrintf("\n");
@@ -1412,7 +1414,7 @@ void guess_checkMissions(void) {
 								item = &D_8004D348[entry->unk2];
 								if (count--) {
 									do {
-										func_80007A20_8620(*item++);
+										PrintGameCondition(*item++);
 										switch (count) {
 										case 1:
 											osSyncPrintf(" and");
@@ -1493,7 +1495,8 @@ void func_80008C18_9818(void)
 	}
 }
 
-s32 func_80008C44_9844(s32 arg0) {
+// US func_80008C44_9844
+s32 QueueDelayedPowerUp(s32 arg0) {
 	s16 *v1 = &D_80047F7E;
 	s32 a1 = 0x10;
 	while (a1--) {

@@ -58,7 +58,7 @@ void func_802DFF90_1F8CA0(u8 arg0);
 void func_802E01A0_1F8EB0(u8 arg0);
 
 void func_802D4E6C_1EDB7C(void);
-void func_802D4F98_1EDCA8(void);
+void CreateBlackAdam(void);
 void func_802D50B0_1EDDC0(void);
 void func_802D5170_1EDE80(void);
 void func_802D5560_1EE270(void);
