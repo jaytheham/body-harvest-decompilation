@@ -35,8 +35,6 @@ extern u32 client_num, client_cnt, client_max, client_min;
 #   define MIN(a,b) (((a)<(b))?(a):(b))
 #endif
 
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
-static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
 
 /***********************************************************************
  * Synthesis driver public interfaces
@@ -144,9 +142,14 @@ void alSynNew(ALSynth *drvr, ALSynConfig *c)
  * frame interrupt. It is assumed to be an accurate time source for the
  * clients.
  */
+#define TIME_TO_SAMPLES(synth, micros) \
+    ((s32)(f32)((f32)(micros) * (synth)->outputRate / 1000000.0 + 0.5))
+
 Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 {
     ALPlayer    *client;
+    ALPlayer    *candidate;
+    ALMicroTime delta;
     ALFilter    *output;
     ALSynth     *drvr = &alGlobals->drvr;
     s16         tmp = 0;        /* Starting buffer in DMEM */
@@ -185,12 +188,21 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
      * during the client handler.
      */
 
-    for (drvr->paramSamples = __nextSampleTime(drvr, &client);
-	 drvr->paramSamples - drvr->curSamples < outLen;
-	 drvr->paramSamples = __nextSampleTime(drvr, &client))
-    {
-	drvr->paramSamples &= ~0xf;
-	client->samplesLeft += _timeToSamplesNoRound(drvr, (*client->handler)(client));
+    for (;;) {
+        delta = 0x7fffffff;
+        client = NULL;
+        for (candidate = drvr->head; candidate; candidate = candidate->next) {
+            if (candidate->samplesLeft - drvr->curSamples < delta) {
+                delta = candidate->samplesLeft - drvr->curSamples;
+                client = candidate;
+            }
+        }
+        drvr->paramSamples = client->samplesLeft;
+        if (drvr->paramSamples - drvr->curSamples >= outLen) {
+            break;
+        }
+        drvr->paramSamples &= ~0xf;
+	client->samplesLeft += TIME_TO_SAMPLES(drvr, (*client->handler)(client));
     }
 
     /* for safety's sake, always store paramSamples aligned to 16 sample boundary.
@@ -290,38 +302,7 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice)
   the truncation error produced by casting
   a float to an int.
 */
-s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros)
-{
-    f32 tmp = ((f32)micros) * synth->outputRate / 1000000.0 + 0.5;
-
-    return (s32)tmp;
-}
-
 s32 _timeToSamples(ALSynth *synth, s32 micros)
 {
-    return _timeToSamplesNoRound(synth, micros) & ~0xf;
+    return TIME_TO_SAMPLES(synth, micros) & ~0xf;
 }
-
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client) 
-{
-    ALMicroTime delta = 0x7fffffff;     /* max delta for s32 */
-    ALPlayer *cl;
-#if BUILD_VERSION < VERSION_J // Adjust line numbers to match assert
-#line 306
-#endif
-    assert(drvr->head);
-
-    *client = 0;
-    
-    for (cl = drvr->head; cl != 0; cl = cl->next) {
-        if ((cl->samplesLeft - drvr->curSamples) < delta) {
-            *client = cl;
-            delta = cl->samplesLeft - drvr->curSamples;
-        }
-    }
-
-    return (*client)->samplesLeft;
-}
-
-
-

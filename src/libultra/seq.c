@@ -32,9 +32,6 @@
 #define IFF_TRACK_HDR   0x4d54726b	/* 'MTrk' */
 
 static s32 readVarLen(ALSeq *s);
-static u8  read8(ALSeq *s);
-static s16 read16(ALSeq *s);
-static s32 read32(ALSeq *s);
 
 
 
@@ -54,7 +51,7 @@ void alSeqNextEvent(ALSeq *seq, ALEvent *event)
     
     deltaTicks = readVarLen(seq);   /* read the delta time */
     seq->lastTicks += deltaTicks;
-    status = read8(seq);
+    status = (*seq->curPtr++);
     
 #if _DEBUG
     /*
@@ -65,7 +62,7 @@ void alSeqNextEvent(ALSeq *seq, ALEvent *event)
         __osError(ERR_ALSEQSYSEX, 0);
         len = readVarLen(seq);
         for (i = 0; i < len; i++) {
-            read8(seq);
+            (*seq->curPtr++);
         }
         alSeqNextEvent(seq,event);
         return;
@@ -73,29 +70,29 @@ void alSeqNextEvent(ALSeq *seq, ALEvent *event)
 #endif
     
     if (status == AL_MIDI_Meta) {
-        u8 type = read8(seq);
+        u8 type = (*seq->curPtr++);
         
         if (type == AL_MIDI_META_TEMPO) {
             event->type = AL_TEMPO_EVT;
             event->msg.tempo.ticks = deltaTicks;
             event->msg.tempo.status = status;
             event->msg.tempo.type = type;
-            event->msg.tempo.len  = read8(seq);
-            event->msg.tempo.byte1 = read8(seq);
-            event->msg.tempo.byte2 = read8(seq);
-            event->msg.tempo.byte3 = read8(seq);
+            event->msg.tempo.len  = (*seq->curPtr++);
+            event->msg.tempo.byte1 = (*seq->curPtr++);
+            event->msg.tempo.byte2 = (*seq->curPtr++);
+            event->msg.tempo.byte3 = (*seq->curPtr++);
         } else if (type == AL_MIDI_META_EOT) {
             event->type = AL_SEQ_END_EVT;
             event->msg.end.ticks  = deltaTicks;
             event->msg.end.status = status;
             event->msg.end.type   = type;
-            event->msg.end.len    = read8(seq);
+            event->msg.end.len    = (*seq->curPtr++);
         } else {
 #ifdef _DEBUG
             __osError(ERR_ALSEQMETA, 1, type);
             len = readVarLen(seq);
             for (i = 0; i < len; i++) {
-                read8(seq);
+                (*seq->curPtr++);
             }
             alSeqNextEvent(seq,event);
             return;
@@ -109,7 +106,7 @@ void alSeqNextEvent(ALSeq *seq, ALEvent *event)
         event->msg.midi.ticks = deltaTicks;
         if (status & 0x80) {
             event->msg.midi.status = status;
-            event->msg.midi.byte1 = read8(seq);
+            event->msg.midi.byte1 = (*seq->curPtr++);
             seq->lastStatus = status;
         } else {
             /* running status */
@@ -119,7 +116,7 @@ void alSeqNextEvent(ALSeq *seq, ALEvent *event)
         
         if (((event->msg.midi.status & 0xf0) != AL_MIDI_ProgramChange) &&
             ((event->msg.midi.status & 0xf0) != AL_MIDI_ChannelPressure)) {
-            event->msg.midi.byte2 = read8(seq);
+            event->msg.midi.byte2 = (*seq->curPtr++);
         } else {
             event->msg.midi.byte2 = 0;
         }
@@ -162,34 +159,6 @@ void alSeqSetLoc(ALSeq *seq, ALSeqMarker *m)
     seq->curPtr     = m->curPtr;
     seq->lastStatus = m->lastStatus;
     seq->lastTicks  = m->lastTicks;
-}
-
-/* non-aligned byte reading routines */
-static u8 read8(ALSeq *seq)
-{
-    return *seq->curPtr++;
-}
-
-static s16 read16(ALSeq *seq)
-{
-    s16 tmp;
-
-    tmp  = *seq->curPtr++ << 8;
-    tmp |= *seq->curPtr++;
-    
-    return tmp;
-}
-
-static s32 read32(ALSeq *seq)
-{
-    s32 tmp;
-
-    tmp  = *seq->curPtr++ << 24;
-    tmp |= *seq->curPtr++ << 16;
-    tmp |= *seq->curPtr++ <<  8;
-    tmp |= *seq->curPtr++;
-
-    return tmp;
 }
 
 static s32 readVarLen(ALSeq *seq)

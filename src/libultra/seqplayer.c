@@ -52,7 +52,6 @@ static  ALMicroTime     __seqpVoiceHandler(void *node);
 static  void            __handleMIDIMsg(ALSeqPlayer *seqp, ALEvent *event);
 static  void            __handleMetaMsg(ALSeqPlayer *seqp, ALEvent *event);
 static	void		__handleNextSeqEvent(ALSeqPlayer *seqp);
-static	void		__setUsptFromTempo(ALSeqPlayer *seqp, f32 tempo);	/* sct 1/8/96 */
 
 /*
  * Sequence Player public functions
@@ -236,7 +235,7 @@ ALMicroTime __seqpVoiceHandler(void *node)
 
     
 	      seqp->target = seqp->nextEvent.msg.spseq.seq;
-	      __setUsptFromTempo (seqp, 500000.0);
+	      seqp->uspt = seqp->target ? (s32)(500000.0f * seqp->target->qnpt) : 488;
 	      if (seqp->bank)
 		  __initFromBank(seqp, seqp->bank);
 	      break;
@@ -733,7 +732,7 @@ void __handleMetaMsg(ALSeqPlayer *seqp, ALEvent *event)
 		(tevt->byte1 << 16) |
 		(tevt->byte2 <<  8) |
 		(tevt->byte3 <<  0);
-	    __setUsptFromTempo (seqp, (f32)tempo);	/* sct 1/8/96 */
+	    seqp->uspt = seqp->target ? (s32)((f32)tempo * seqp->target->qnpt) : 488;	/* sct 1/8/96 */
         }
     }
 }
@@ -1146,20 +1145,4 @@ void __seqpStopOsc(ALSeqPlayer *seqp, ALVoiceState *vs)
         
         thisNode = nextNode;
     }
-}
-
-
-
-/*
-  This routine safely calculates the sequence player's
-  uspt value based on the given tempo.  It does this safely
-  by making sure that the player has a target sequence and
-  therefore a qnpt value which is needed for the calculation.
-*/
-static void __setUsptFromTempo (ALSeqPlayer *seqp, f32 tempo)
-{
-    if (seqp->target)
-	seqp->uspt = (s32)((f32)tempo * seqp->target->qnpt);
-    else
-	seqp->uspt = 488;		/* This is the initial value set by alSeqpNew. */
 }
