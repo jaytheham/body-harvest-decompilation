@@ -33,6 +33,25 @@ s16 D_8013BB14_14AAC4[46] = {
 	0x0C01, (s16)0xED70, 0x0064, 0x0005
 };
 
+/* Free slots retain their previous type. Include them whenever the original
+ * type check would pass, and fetch geometry from the live slot at query time. */
+s32 collisionTreeCount(void) {
+	s32 i, count;
+
+	if (!treeCollisionIndex.valid || treeCollisionIndex.frame != D_80052A8C) {
+		count = 0;
+		for (i = 0; i < ARRAY_COUNT(treeCollisionIndex.slots); i++) {
+			if (D_80259D90[i].unk0 >= 14) {
+				treeCollisionIndex.slots[count++] = i;
+			}
+		}
+		treeCollisionIndex.count = count;
+		treeCollisionIndex.frame = D_80052A8C;
+		treeCollisionIndex.valid = 1;
+	}
+	return treeCollisionIndex.count;
+}
+
 s32 func_80076830_857E0(void) {
 	s32 index;
 	u8* ptr;
@@ -153,6 +172,7 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 					{
 						break;
 					}
+					treeCollisionIndex.valid = 0;
 					D_80259D90[obj].unk0 = type;
 					D_80259D90[obj].tileIndex = outer;
 					D_80259D90[obj].chunkIndex = arg0;
@@ -259,6 +279,7 @@ void func_80076FCC_85F7C(s32 arg0, s32 arg1) {
 	s32 s4;
 	s8 neg_one;
 
+	treeCollisionIndex.valid = 0;
 	D_8014D2E8 = 0;
 	D_8014D2EC = 0;
 	neg_one = -1;

@@ -55,6 +55,22 @@ The landing replay still needed another 9.52 ms per update to reach half the ret
 
 The audio thread runs at retrace frequency and can preempt gameplay. Its full-window CPU costs overlap the preparation interval only when that thread runs before gameplay signals completion.
 
+## Where preparation time goes
+
+This capture samples the interval between the coordinator’s two preparation-timer calls, across 19 complete updates per window. The probe used the ares emulated clock, inspected the current libultra thread through the CPU data cache and sampled roughly every 11 microseconds. The elapsed times below are means. Movement covers the first 60 held-forward fields, which is shorter than the main 120-field comparison.
+
+| Mean ms per update | Retail landing | Experiment 27 landing | Retail moving | Experiment 27 moving |
+|---|---:|---:|---:|---:|
+| Gameplay thread | 25.24 | 19.56 | 24.90 | 20.84 |
+| Audio thread | 4.04 | 3.67 | 4.28 | 4.08 |
+| Controller thread | 1.37 | 1.13 | 1.34 | 1.18 |
+| Scheduler thread | 0.45 | 0.36 | 0.46 | 0.38 |
+| CPU exception handling | 0.58 | 0.52 | 0.63 | 0.60 |
+| Other threads | 0.16 | 0.15 | 0.22 | 0.23 |
+| **Elapsed preparation** | **31.83** | **25.38** | **31.84** | **27.33** |
+
+Ares also recorded each cache transfer during these same intervals. At landing, instruction fills, data fills and dirty writebacks cost 6.36, 8.39 and 3.62 ms in retail and 5.73, 7.53 and 3.18 ms in experiment 27. These costs are already included in the thread times above. In experiment 27 the two graphics-task arenas accounted for about 1.08 ms of data fills per landing update. The geometry builder and ground command emitter were the two largest sources of data fills. Tree and vehicle collision routines also ranked among the top ten. Reading the thread pointer only from backing RDRAM initially misattributed controller samples because the running-thread pointer can be dirty in the CPU cache. The table uses the corrected capture.
+
 ## Reproducing a capture
 
 Build the US image from this branch with PowerShell. The wrapper uses the project’s IDO toolchain, links the performance layout and updates the N64 CRC. The local replay driver takes a label and an input ROM, makes a disposable copy, clears the copy’s EEPROM and runs the same VI-timed controller route from power-on.
@@ -161,6 +177,8 @@ All six windows averaged three fields over their complete intervals. The 95th-pe
 36. **Isolate the smaller visibility cache.** Retained normal compiler settings and changed only the cache capacity and its index mask. The same 3 million point queries and 240,000 rectangle cases passed the visibility comparison. Landing took 25.441 ms and movement took 27.966 ms, slightly above experiment 27 in both cases. Kept the 512-entry cache.
 
 37. **Generate terrain vertices for visible patches.** The existing ground renderer first built 324 vertices, then rejected whole patches. Used the same rectangle visibility decisions to find the outermost submitted vertices in each row. Shared patch edges, road vertices, command order and the 324-slot allocation are retained. A differential test compared all 16 bytes of 106,488 submitted vertices across 2,048 generated grids covering single, empty and mixed patch masks. All matched. Eight consecutive fields at Greece landing and eight during movement matched experiment 27 pixel for pixel, including the HUD. Median CPU preparation fell from 25.423 to 25.159 ms at landing and from 27.930 to 27.746 ms during movement. All four other levels completed 40 outdoor updates. Java took 22.115 ms, America 24.671 ms, Siberia 19.910 ms and Comet 16.189 ms. Trial SHA-1 `2e07b8d9c86e96f599f626742d61e54dcf1186a6`.
+
+38. **Index tree slots used by collision queries.** Three reverse scans repeatedly loaded the type from up to 150 separate records. Built an ordered list on the first query each update, invalidating it on allocation and tree-pool setup. The list includes freed records whose retained type still passes the original test. Each query reads the current positions and geometry. A differential test compared 1,916,283 slot visits over 100,000 queries with allocation, release, movement and frame resets. Every visit matched in order. Against experiment 37, Greece landing fell from 25.159 to 24.723 ms and movement from 27.746 to 27.343 ms. Java, America, Siberia and Comet completed 40 normal updates at 21.896, 24.434, 19.036 and 15.797 ms respectively. Seven of eight complete captured fields matched the preceding build exactly at both landing and movement when aligned by image content. Presentation shifted by one field. Trial SHA-1 `b25870de164d1ed2994f3a225dbc9021667ac65e`.
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>

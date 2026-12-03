@@ -1649,15 +1649,16 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 						}
 						else
 						{
-							s0 = 0x95;
-							do
+							s32 tree = collisionTreeCount();
+							while (tree--)
 							{
-								if ((D_80259D90[s0].unk0 >= 0xE) && (func_8010EF40_11DEF0((f32)D_80259D90[s0].unk10, (f32)D_80259D90[s0].unk14, (f32)D_80259D90[s0].unk30, (f32)D_80259D90[s0].unk34, (f32)vehicle->unk0, (f32)vehicle->unk4, (f32)player->unk0, (f32)player->unk4, &tmpA, &tmpB) != 0))
+								s0 = treeCollisionIndex.slots[tree];
+								if (func_8010EF40_11DEF0((f32)D_80259D90[s0].unk10, (f32)D_80259D90[s0].unk14, (f32)D_80259D90[s0].unk30, (f32)D_80259D90[s0].unk34, (f32)vehicle->unk0, (f32)vehicle->unk4, (f32)player->unk0, (f32)player->unk4, &tmpA, &tmpB) != 0)
 								{
 									allowed = 0;
 									break;
 								}
-							} while (s0--);
+							}
 						}
 						if (allowed != 0)
 						{
@@ -7444,10 +7445,10 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 	}
 
 	if ((currentLevel != 3) || (arg0->unk1A != 0xD)) {
-		gridX = 0x95;
-		entry = &D_80259D90[0x95];
-		do {
-			if ((entry->unk0 >= 0xE) && (func_80078B58_87B08(entry->unk4, entry->unk6) != 0) &&
+		gridX = collisionTreeCount();
+		while (gridX--) {
+			entry = &D_80259D90[treeCollisionIndex.slots[gridX]];
+			if ((func_80078B58_87B08(entry->unk4, entry->unk6) != 0) &&
 				(func_8010EA54_11DA04(entry->unk20, entry->unk24, entry->unk40, entry->unk44, &spD6) != 0) &&
 				(((spD6 + entry->unk12) - entry->unk22) >= spD2)) {
 				if (func_8010B970_11A920((u8 *) entry, arg0) != 0) {
@@ -7458,9 +7459,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 				}
 				return 6;
 			}
-		
-			entry--;
-		} while (gridX--);
+		}
 	}
 
 	if (!(vehicleTypes[arg0->unk1A].unk4C & 0x20000000)) {

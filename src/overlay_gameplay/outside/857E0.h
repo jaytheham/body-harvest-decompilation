@@ -2,6 +2,15 @@
 #define OVERLAY_GAMEPLAY_OUTSIDE_857E0_H
 
 
+typedef struct TreeCollisionIndex {
+	u32 frame;
+	u8 valid, count;
+	u8 slots[150];
+} TreeCollisionIndex;
+
+extern TreeCollisionIndex treeCollisionIndex;
+s32 collisionTreeCount(void);
+
 extern const s16 D_801416A0_150650[4];
 extern const s16 D_801416A8_150658[4];
 

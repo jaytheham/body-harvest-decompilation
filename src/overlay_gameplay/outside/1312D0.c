@@ -1088,7 +1088,7 @@ Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *
 	f32 var_f2;
 	f32 var_f30;
 
-	i = 0x96;
+	i = collisionTreeCount();
 	spD0 = NULL;
 	var_s4 = *arg3;
 	var_s5 = *arg5;
@@ -1097,62 +1097,60 @@ Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *
 	var_f30 = sqrtf((f32)(func_800047FC_53FC((s16)(arg2 - var_s5)) + temp_s1));
 
 	while (i--) {
-		Unk80259D90 *temp_s0 = &D_80259D90[i];
-		if (temp_s0->unk0 >= 0xE) {
-			spD0 = temp_s0;
-			temp_f20 = (f32)arg0;
-			temp_f22 = (f32)arg2;
+		Unk80259D90 *temp_s0 = &D_80259D90[treeCollisionIndex.slots[i]];
+		spD0 = temp_s0;
+		temp_f20 = (f32)arg0;
+		temp_f22 = (f32)arg2;
 
-			if (func_8010EF40_11DEF0((f32)temp_s0->unk10, (f32)temp_s0->unk14, (f32)temp_s0->unk30, (f32)temp_s0->unk34,
-				temp_f20, temp_f22, (f32)var_s4, (f32)var_s5, &spCC, &spC4) != 0) {
-				temp_s1 = func_800047FC_53FC((s16)(s32)(temp_f20 - spCC));
-				temp_f0 = sqrtf((f32)(func_800047FC_53FC((s16)(s32)(temp_f22 - spC4)) + temp_s1));
+		if (func_8010EF40_11DEF0((f32)temp_s0->unk10, (f32)temp_s0->unk14, (f32)temp_s0->unk30, (f32)temp_s0->unk34,
+			temp_f20, temp_f22, (f32)var_s4, (f32)var_s5, &spCC, &spC4) != 0) {
+			temp_s1 = func_800047FC_53FC((s16)(s32)(temp_f20 - spCC));
+			temp_f0 = sqrtf((f32)(func_800047FC_53FC((s16)(s32)(temp_f22 - spC4)) + temp_s1));
 
-				if (temp_f0 < var_f30) {
-					temp_f2 = temp_f0 / var_f30;
-					*arg6 = temp_f2;
+			if (temp_f0 < var_f30) {
+				temp_f2 = temp_f0 / var_f30;
+				*arg6 = temp_f2;
 
 
-					temp_f22 = ((f32)temp_f2 * (f32)(((Vec3i *)arg4)->x - arg1)) + (f32)arg1;
+				temp_f22 = ((f32)temp_f2 * (f32)(((Vec3i *)arg4)->x - arg1)) + (f32)arg1;
 
-					if (temp_s0->unk22 < temp_s0->unk42) {
-						var_v0_2 = temp_s0->unk22;
+				if (temp_s0->unk22 < temp_s0->unk42) {
+					var_v0_2 = temp_s0->unk22;
+				} else {
+					var_v0_2 = temp_s0->unk42;
+				}
+
+				if ((f32)var_v0_2 <= temp_f22) {
+					temp_v0 = temp_s0->unk32;
+					temp_v1 = temp_s0->unk12;
+					if (temp_v0 < temp_v1) {
+						temp_s1 = temp_v1;
 					} else {
-						var_v0_2 = temp_s0->unk42;
+						temp_s1 = temp_v0;
 					}
 
-					if ((f32)var_v0_2 <= temp_f22) {
-						temp_v0 = temp_s0->unk32;
-						temp_v1 = temp_s0->unk12;
-						if (temp_v0 < temp_v1) {
-							temp_s1 = temp_v1;
+					if (temp_f22 <= (f32)temp_s1) {
+						temp_s2 = (s16 *)func_80011F90_12B90(temp_s0->unk8);
+
+						if (temp_s0->unk30 == temp_s0->unk10) {
+							var_f2 = spC4;
 						} else {
-							temp_s1 = temp_v0;
+							var_f2 = spCC;
 						}
 
-						if (temp_f22 <= (f32)temp_s1) {
-							temp_s2 = (s16 *)func_80011F90_12B90(temp_s0->unk8);
+						temp_f2 = (f32)((f64)var_f2 * 0.00390625);
 
-							if (temp_s0->unk30 == temp_s0->unk10) {
-								var_f2 = spC4;
-							} else {
-								var_f2 = spCC;
-							}
+						temp_f20 = (f32)((f64)((s16 (*)[2][6])D_8013BB14_14AAC4)[currentLevel - 1][temp_s0->unk0 - 14][3]
+							* (-(temp_f2 - (f32)(s32)temp_f2) * 32.0));
+						temp_s1 = (s16)(temp_s0->unk22 - temp_s0->unk12);
+						temp_f2 = (f32)(((f64)(temp_f22 - (f32)(func_800B84D0_C7480((s16)(s32)spCC, (s16)(s32)spC4) >> 8))
+							* (32.0 / (f64)temp_s1)) + 31.0);
 
-							temp_f2 = (f32)((f64)var_f2 * 0.00390625);
-
-							temp_f20 = (f32)((f64)((s16 (*)[2][6])D_8013BB14_14AAC4)[currentLevel - 1][temp_s0->unk0 - 14][3]
-								* (-(temp_f2 - (f32)(s32)temp_f2) * 32.0));
-							temp_s1 = (s16)(temp_s0->unk22 - temp_s0->unk12);
-							temp_f2 = (f32)(((f64)(temp_f22 - (f32)(func_800B84D0_C7480((s16)(s32)spCC, (s16)(s32)spC4) >> 8))
-								* (32.0 / (f64)temp_s1)) + 31.0);
-
-							if (((temp_f2 >= 0.0f) || ((f64)temp_f2 <= 31.0))
-								&& (temp_s2[(s16)((((s16)temp_f2 << 5) - ((s16)temp_f20 & 0x1F)) + 0x1F)] & 1)) {
-								var_f30 = temp_f0;
-								var_s4 = (s32)spCC;
-								var_s5 = (s32)spC4; found = 1;
-							}
+						if (((temp_f2 >= 0.0f) || ((f64)temp_f2 <= 31.0))
+							&& (temp_s2[(s16)((((s16)temp_f2 << 5) - ((s16)temp_f20 & 0x1F)) + 0x1F)] & 1)) {
+							var_f30 = temp_f0;
+							var_s4 = (s32)spCC;
+							var_s5 = (s32)spC4; found = 1;
 						}
 					}
 				}
