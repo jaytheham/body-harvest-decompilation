@@ -11,7 +11,7 @@ addiu   s2,t7,-1
 ```
 -> code changed
 ```c
-/* func_80075710_45BC0, src.us/overlay_gameplay/frontend/40720.c */
+/* func_80075710_45BC0, src/overlay_gameplay/frontend/40720.c */
 /* Before: precomputing both invariant bounds gives the top mask s1. */
 rowTop = rowTopY << 2;
 rowBottom = (rowBottomY << 2) - 1;

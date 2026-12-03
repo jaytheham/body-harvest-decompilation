@@ -137,14 +137,6 @@ def setup():
             run([CACHE / "tcc/tcc/tcc.exe", *extra, source, "-o", target])
 
 
-# Files of src.us outside core that a PAL build compiles too (shared_overlay_files.txt, which the Makefile reads as well), and the
-# directories whose GLOBAL_ASM pragmas name asm/nonmatchings/<dir>, which a PAL build reads from asm.eu/src.us/<dir>.
-SHARED_OVERLAY_FILES = tuple(
-    line.strip() for line in (ROOT / "shared_overlay_files.txt").read_text(encoding="utf-8").splitlines()
-    if line.strip() and not line.startswith("#"))
-SHARED_ASM_DIRS = ("core", *sorted({os.path.dirname(f) for f in SHARED_OVERLAY_FILES}))
-
-
 def layout(version):
     # US keeps the original directory names; every other version is suffixed so
     # extractions can coexist.  Each version also gets its own linker script,
@@ -154,7 +146,7 @@ def layout(version):
         "build": f"build{suffix}",
         "asm": f"asm{suffix}",
         "assets": f"assets{suffix}",
-        "src": f"src.{version}",
+        "src": "src",
         "undefined": f"undefined_syms.{version}.txt",
         # splat derives these names from the basename that every version shares,
         # so give each non-US version its own.  Otherwise extracting one version
@@ -259,16 +251,13 @@ def build(args):
         raise RuntimeError(f"Expected exactly -DVERSION_{args.version.upper()} in the C flags, found {version_macros}")
     cflags += ["-I" + p for p in (".", "include", "include/2.0I", "include/libc",
                                   paths["assets"], paths["src"], f'{paths["src"]}/libultra/audio')]
-    if args.version != "us":
-        # The translation units shared with the US build include headers that live beside them in src.us.
-        cflags += ["-Isrc.us", "-Isrc.us/libultra/audio"]
     libultra_sources = {}
     libultra_includes = []
     if args.version == "us":
-        sources_file = ROOT / "src.us/libultra/sources.json"
+        sources_file = ROOT / "src/libultra/sources.json"
         if sources_file.exists():
             libultra_sources = json.loads(sources_file.read_text(encoding="utf-8"))
-            libultra_includes = ["-Isrc.us/libultra/include", "-Isrc.us/libultra/include/PR", "-Isrc.us/libultra"]
+            libultra_includes = ["-Isrc/libultra/include", "-Isrc/libultra/include/PR", "-Isrc/libultra"]
     if args.non_matching:
         cflags.append("-DNON_MATCHING")
     env = compiler_env()
@@ -285,11 +274,11 @@ def build(args):
         # objects behind. Invalidate the old configuration before compiling,
         # so switching back cannot accidentally reuse those objects.
         marker.unlink(missing_ok=True)
-    header_folders = ("include", paths["src"]) if args.version == "us" else ("include", paths["src"], "src.us")
+    header_folders = ("include", paths["src"])
     headers_time = max((p.stat().st_mtime_ns for folder in header_folders for p in (ROOT / folder).rglob("*.h")), default=0)
     # GLOBAL_ASM can also include checked-in assembly beside the C source
     # (such as version-specific late rodata), not just extracted files.
-    asm_folders = {paths["asm"], paths["src"], "src.us"}
+    asm_folders = {paths["asm"], paths["src"]}
     asm_time = max((p.stat().st_mtime_ns for folder in asm_folders
                     for p in (ROOT / folder).rglob("*.s")), default=0)
 
@@ -332,7 +321,7 @@ def build(args):
                 else:
                     run([assembler, *asflags, "-o", target, source], quiet=args.quiet)
             elif source.suffix == ".c":
-                libultra_config = libultra_sources.get(source.stem, {}) if source.parent.as_posix() == "src.us/libultra" else {}
+                libultra_config = libultra_sources.get(source.stem, {}) if source.parent.as_posix() == "src/libultra" else {}
                 optimization = libultra_config.get("optimization", "-O2")
                 source_cflags = [*libultra_includes, *cflags] if libultra_config else cflags
                 if libultra_config.get("signed_char") is False:
@@ -341,10 +330,7 @@ def build(args):
                 compiled = source
                 processor = [sys.executable, "tools/asm-processor/asm_processor.py", "--version", args.version, optimization, source]
                 if args.version == "eu":
-                    # The shared source in src.us names its GLOBAL_ASM files under asm/nonmatchings/core; splat puts the EU
-                    # extraction of those segments under asm.eu/src.us/core, so the EU build reads them from there.
-                    for shared in SHARED_ASM_DIRS:
-                        processor += ["--asm-root", f"asm/nonmatchings/{shared}=asm.eu/src.us/{shared}"]
+                    processor += ["--asm-root", "asm=asm.eu"]
                 if global_asm:
                     compiled = rel_build / source
                     with compiled.open("wb") as out:

@@ -127,21 +127,19 @@ class Function:
 
 
 def shared_overlay_files():
-    """The files of src.us outside core that the PAL build compiles too, as paths from the root (``src.us/...``).
+    """The files of src outside core that the PAL build compiles too, as paths from the root (``src/...``).
 
-    The list is ``shared_overlay_files.txt``, the one place that the Makefile, native_build.py and the tools read.
+    The list is ``shared_overlay_files.txt``, which the Makefile and progress tools also read.
     """
     lines = (ROOT / "shared_overlay_files.txt").read_text(encoding="utf-8").splitlines()
-    return ["src.us/" + ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
+    return ["src/" + ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
 
 
 def c_file_from_object(obj):
-    """``build/src.us/core/1050.c.o`` -> ``src.us/core/1050.c``.
+    """``build/src/core/1050.c.o`` -> ``src/core/1050.c``.
 
-    Shared sources compile to ``build/src.us/core/53F0.c.o`` (US) or
-    ``build.eu/src.us/core/53F0.c.o`` (EU) and map to ``src.us/core/53F0.c``;
-    per-version sources (the PAL overlay stubs) map the same way under
-    ``src.eu/``. Archive members
+    Shared sources compile to ``build/src/core/53F0.c.o`` (US) or
+    ``build.eu/src/core/53F0.c.o`` (EU) and map to ``src/core/53F0.c``. Archive members
     (``build/lib/libultra_rom.a(sqrtf.o)``) and asm stubs
     (``build/asm/...``) have no C file of their own and return None.
     """
@@ -223,7 +221,7 @@ OUT_SECTION = re.compile(
     r"^(?P<name>\.\S+)?\s+0x(?P<vram>[0-9a-f]+)\s+0x(?P<size>[0-9a-f]+)"
     r"\s+load address 0x(?P<rom>[0-9a-f]+)"
 )
-#: `` .text          0x80000450     0x4380 build/src.us/core/1050.c.o``
+#: `` .text          0x80000450     0x4380 build/src/core/1050.c.o``
 IN_SECTION = re.compile(
     r"^\s+\.(?P<sec>\S+)\s+0x(?P<vram>[0-9a-f]+)\s+0x(?P<size>[0-9a-f]+)\s+"
     r"(?P<obj>\S+)"

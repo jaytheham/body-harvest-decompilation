@@ -1,6 +1,6 @@
 # Selected-item packet cursor and scheduling
 
-`func_80072B68_43018` in `src.us/overlay_gameplay/frontend/40720.c`.
+`func_80072B68_43018` in `src/overlay_gameplay/frontend/40720.c`.
 
 Incorrect ASM: three separate initial graphics macro cursors consumed `t3`, placing the display list in `t4`; the rotation load reused `t8`, shifting all subsequent scratch registers. Vector homes were eight bytes below the target.
 

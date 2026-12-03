@@ -1,6 +1,6 @@
 # HUD spill homes and color-packet register interference
 
-`func_8009D96C_AC91C`, `src.us/overlay_gameplay/outside/AAA70.c`.
+`func_8009D96C_AC91C`, `src/overlay_gameplay/outside/AAA70.c`.
 
 Incorrect ASM: floating values spilled at `sp+0x38/sp+0x34`, the alien flash timer stored before the texture/entity stores, and the final panel used `subu t0,t6,t9` with `addiu a1,t0,0xAF` / `addiu a3,t0,0xD2`. The target used float homes `0x3C/0x38`, a later flash-timer store, and panel base `v1`. A local midpoint alone changed other register allocations.
 

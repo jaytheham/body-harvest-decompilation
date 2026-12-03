@@ -37,11 +37,11 @@ A failed build leaves the previous ROM in place. When the compile or the link fa
 
 - `tools/splat/src/splat/segtypes/common/c.py`: C source reads explicitly use UTF-8, avoiding Windows cp1252 decoding failures on Unicode comments. `C_GLOBAL_ASM_IDO_RE` accepts `.` and `-` in path components and multiple file arguments, so pragmas under `asm.eu/` and functions with separate late rodata are recognised. Every file argument contributes its assembly name. Re-apply these changes after updating splat; without them extraction can fail on Windows or put unmatched functions in `matchings`, breaking the build. Regression test: `tools/windows/venv/Scripts/python.exe -m unittest discover -s tools/tests -p test_splat_global_asm.py`.
 - `tools/asm-processor/asm_processor.py`: the option `--asm-root SOURCE=DESTINATION` rewrites the leading directory of every
-  `#pragma GLOBAL_ASM` path (`asm/nonmatchings/core/...` becomes `asm.eu/src.us/core/...` for
-  `--asm-root asm/nonmatchings/core=asm.eu/src.us/core`) before the file is opened or recorded as a dependency, and refuses
-  a DESTINATION directory that does not exist. The shared C in `src.us/core` names the NA extraction
+  `#pragma GLOBAL_ASM` path (`asm/nonmatchings/core/...` becomes `asm.eu/nonmatchings/core/...` for
+  `--asm-root asm/nonmatchings/core=asm.eu/nonmatchings/core`) before the file is opened or recorded as a dependency, and refuses
+  a DESTINATION directory that does not exist. The shared C in `src/core` names the NA extraction
   (`asm/nonmatchings/core/<File>/`) once; `tools/native_build.py --version eu` and the Makefile for `VERSION=eu` pass
-  `--asm-root asm/nonmatchings/core=asm.eu/src.us/core` on both asm-processor invocations of an object (the source pass and
+  `--asm-root asm/nonmatchings/core=asm.eu/nonmatchings/core` on both asm-processor invocations of an object (the source pass and
   `--post-process`), and the US build passes nothing, so each build needs only its own extraction. The path is canonicalised
   like `open()` reads it before it is matched (`./asm/nonmatchings/core/x.s` and `asm/nonmatchings//core/x.s` map like
   `asm/nonmatchings/core/x.s`; a backslash and the case of `ASM/` count on a Windows host only), and a path that resolves

@@ -16,7 +16,7 @@ Temporarily replace `env=env` on the C compiler invocation in `tools/native_buil
 
 ```python
 env=({**env, "USR_LIB": ".decomp-workbench-tool/comet-diagnostics/windows-trace"}
-     if source.as_posix() == "src.us/overlay_level/comet/318E20.c" else env)
+     if source.as_posix() == "src/overlay_level/comet/318E20.c" else env)
 ```
 
 Change the source filter for another file. Setting shell `USR_LIB` alone is ineffective: `compiler_env()` overwrites it.
@@ -37,7 +37,7 @@ $env:COMET_UOPT_BACKEND = "diagnostics"
 $env:COMET_UOPT_TRACE = "1"
 $env:COMET_UGEN_BACKEND = "native"
 $env:COMET_UGEN_TRACE = "0"
-(Get-Item .\src.us\overlay_level\comet\318E20.c).LastWriteTime = Get-Date
+(Get-Item .\src\overlay_level\comet\318E20.c).LastWriteTime = Get-Date
 .\tools\make.ps1
 ```
 

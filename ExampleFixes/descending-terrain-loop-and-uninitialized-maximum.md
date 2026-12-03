@@ -1,6 +1,6 @@
 # Descending terrain loop and uninitialized maximum
 
-Matched `func_802DCA54_1F5764` in `src.us/overlay_level/java/1ED9E0.c` with IDO 5.3 -O2.
+Matched `func_802DCA54_1F5764` in `src/overlay_level/java/1ED9E0.c` with IDO 5.3 -O2.
 
 - A descending `for (step = 3; step >= 0; step--)` avoids caching the terrain helper output address in an extra saved register. The equivalent do/while form introduced that cache and enlarged the frame.
 - Store the computed sample coordinates in meaningful `s16 sampleX` and `sampleZ` locals before calling the terrain helper. These reproduce the target stack layout without padding.

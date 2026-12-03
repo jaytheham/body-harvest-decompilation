@@ -16,8 +16,8 @@ The compiler used is IDO 5.3 -O2 -mips2 -32.
 
 - `asm/nonmatchings`: Readonly - target assembly of unmatched functions.
 - `asm/matchings`: Readonly - target assembly of functions with a matching C implementation, for reference.
-- `src.us/`: C source files of the NTSC (US) build.
-- `src.us/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
+- `src/`: C source files of the NTSC (US) build.
+- `src/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
 - The overlay files in `shared_overlay_files.txt` (every file of the frontend, inside and outside overlays, the data-only ones included, and the C file of each level overlay) are also compiled into the EU build, so an edit to one changes both ROMs.
 - `include/`: Header files for variables, functions, and structs.
 - `build/`: Readonly - compiled object files and the final ROM image.

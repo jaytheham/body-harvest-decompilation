@@ -32,7 +32,7 @@ HOME_PATH = re.compile(r"(?:/home/|/Users/|\\Users\\)[\w.-]+")
 # Repository-relative paths worth checking. Generated trees (asm, asm.eu, assets, build, build.eu)
 # are not listed: they never exist in a clean checkout.
 CITED_PATH = re.compile(
-    r"(?<![\w./-])((?:\.\./)?(?:src\.us|src\.eu|include|tools|docs|ExampleFixes|\.github)"
+    r"(?<![\w./-])((?:\.\./)?(?:src|include|tools|docs|ExampleFixes|\.github)"
     r"/[A-Za-z0-9_./-]*[A-Za-z0-9_])(?::(\d+)(?:-(\d+))?)?"
 )
 GENERATED_PREFIXES = ("tools/windows", "tools/third_party/python_vendor/")

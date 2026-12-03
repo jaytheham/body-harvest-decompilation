@@ -13,7 +13,7 @@ options:
   generated_c_preamble: |
     #include <ultra64.h>
     #include "common.h"
-  src_path: src.eu
+  src_path: src
   asm_path: asm.eu
   asset_path: assets.eu
   build_path: build.eu
@@ -42,20 +42,20 @@ segments:
     start: 0x1000
     vram: 0x80000400
     subsegments:
-      - [0x1000, c, ../src.us/core/1050] # Boot assembly and save code share epilogue alignment.
-      - [0x53D0, c, ../src.us/core/53D0]
-      - [0x53F0, c, ../src.us/core/53F0] # Objectives
-      - [0xAD90, c, ../src.us/core/AD60] # Text rendering?
-      - [0xD3C0, c, ../src.us/core/animation_channels]
-      - [0xE860, c, ../src.us/core/E830]
-      - [0xFB30, c, ../src.us/core/FD80] # Boot and scheduler share epilogue alignment.
-      - [0x10BF0, c, ../src.us/core/loader] # original src filename
-      - [0x12CB0, c, ../src.us/core/12C80] # Sounds, Dialogue
-      - [0x17F10, c, ../src.us/core/17EE0] # Dialogue
+      - [0x1000, c, core/1050] # Boot assembly and save code share epilogue alignment.
+      - [0x53D0, c, core/53D0]
+      - [0x53F0, c, core/53F0] # Objectives
+      - [0xAD90, c, core/AD60] # Text rendering?
+      - [0xD3C0, c, core/animation_channels]
+      - [0xE860, c, core/E830]
+      - [0xFB30, c, core/FD80] # Boot and scheduler share epilogue alignment.
+      - [0x10BF0, c, core/loader] # original src filename
+      - [0x12CB0, c, core/12C80] # Sounds, Dialogue
+      - [0x17F10, c, core/17EE0] # Dialogue
       - [0x1B090, hasm, core/1B060]
-      - [0x1B130, c, ../src.us/core/1B100]
+      - [0x1B130, c, core/1B100]
       - [0x1B810, asm, aisetfreq]
-      - [0x1B970, c, ../src.us/libultra/sl]
+      - [0x1B970, c, libultra/sl]
       - [0x1BA30, asm, heapalloc]
       - [0x1BA90, asm, createmesgqueue]
       - [0x1BAC0, asm, createthread]
@@ -227,16 +227,16 @@ segments:
       - [0x2EA40, databin, rsp/rspboot]    # RSP boot ucode: rspbootTextStart, 0xD0 bytes
       - [0x2EB10, databin, rsp/gfxucode]   # M_GFXTASK ucode: D_8002DEE0_2EAE0, 0x1430 bytes (game loads ucode_size 0x1000)
       - [0x2FF40, databin, rsp/audioucode] # M_AUDTASK ucode: D_8002F310_2FF10, 0x1E10 bytes
-      - [0x31D50, .data, ../src.us/core/1050]        # shared identity/scale Mtx + 5 static display lists
-      - [0x32000, .data, ../src.us/core/53F0]
-      - [0x32280, .data, ../src.us/core/AD60]
-      - [0x326B0, .data, ../src.us/core/E830]
-      - [0x32780, .data, ../src.us/core/FD80]
-      - [0x327C0, .data, ../src.us/core/loader]
-      - [0x328D0, .data, ../src.us/core/12C80]
-      - [0x348F0, .data, ../src.us/core/17EE0]
-      - [0x350E0, .data, ../src.us/core/1B100]
-      - [0x35A00, .data, ../src.us/libultra/sl]
+      - [0x31D50, .data, core/1050]        # shared identity/scale Mtx + 5 static display lists
+      - [0x32000, .data, core/53F0]
+      - [0x32280, .data, core/AD60]
+      - [0x326B0, .data, core/E830]
+      - [0x32780, .data, core/FD80]
+      - [0x327C0, .data, core/loader]
+      - [0x328D0, .data, core/12C80]
+      - [0x348F0, .data, core/17EE0]
+      - [0x350E0, .data, core/1B100]
+      - [0x35A00, .data, libultra/sl]
       - [0x35A10, data, libultra/sched_data]
       - [0x35A20, data, libultra/aisetnextbuf_data]
       - [0x35A30, data, libultra/controller_data]
@@ -256,16 +256,16 @@ segments:
       - [0x37380, data, libultra/vimodepallan1]
       - [0x373D0, data, libultra/vimodempallan1]
       - [0x37420, data, libultra/vimodentsclan1]
-      - [0x37470, .rodata, ../src.us/core/1050]
-      - [0x378E0, .rodata, ../src.us/core/53F0]
-      - [0x38090, .rodata, ../src.us/core/AD60]
-      - [0x38240, .rodata, ../src.us/core/animation_channels]
-      - [0x38250, .rodata, ../src.us/core/E830]
-      - [0x38290, .rodata, ../src.us/core/FD80]
-      - [0x383B0, .rodata, ../src.us/core/loader]
-      - [0x38DF0, .rodata, ../src.us/core/12C80]
-      - [0x38FE0, .rodata, ../src.us/core/17EE0]
-      - [0x39300, .rodata, ../src.us/core/1B100]
+      - [0x37470, .rodata, core/1050]
+      - [0x378E0, .rodata, core/53F0]
+      - [0x38090, .rodata, core/AD60]
+      - [0x38240, .rodata, core/animation_channels]
+      - [0x38250, .rodata, core/E830]
+      - [0x38290, .rodata, core/FD80]
+      - [0x383B0, .rodata, core/loader]
+      - [0x38DF0, .rodata, core/12C80]
+      - [0x38FE0, .rodata, core/17EE0]
+      - [0x39300, .rodata, core/1B100]
       - [0x3A470, rodata, libultra/sched_data]
       - [0x3A490, rodata, libultra/synthesizer_rodata]
       - [0x3A4A0, rodata, libultra/rotate_rodata]
@@ -288,17 +288,17 @@ segments:
       - [0x3AC20, rodata, libultra/cents2ratio_rodata]
       - [0x3AC30, rodata, libultra/reverb_rodata]
       - [0x3AC60, rodata, libultra/seq_rodata]
-      - [0x3AC70, .rodata, ../src.us/core/alien_parts]
-      - [0x3C8F0, .rodata, ../src.us/core/alien_waves]
-      - [0x3DC30, .rodata, ../src.us/core/trig_tables]
-      - [0x3EC30, .rodata, ../src.us/core/world_tables]
-      - [0x3EEC0, .rodata, ../src.us/core/surface_properties]
-      - [0x3F090, .rodata, ../src.us/core/terrain_lookup]
-      - [0x3F450, .rodata, ../src.us/core/camera_curve]
-      - [0x3F490, .rodata, ../src.us/core/rsp_data]
+      - [0x3AC70, .rodata, core/alien_parts]
+      - [0x3C8F0, .rodata, core/alien_waves]
+      - [0x3DC30, .rodata, core/trig_tables]
+      - [0x3EC30, .rodata, core/world_tables]
+      - [0x3EEC0, .rodata, core/surface_properties]
+      - [0x3F090, .rodata, core/terrain_lookup]
+      - [0x3F450, .rodata, core/camera_curve]
+      - [0x3F490, .rodata, core/rsp_data]
 
-      - {start: 0x40750, type: .fixed_bss, name: ../src.us/core/12C80, vram: 0x8006AB40}
-      - {start: 0x40750, type: .fixed_bss, name: ../src.us/core/17EE0, vram: 0x8006C5A0}
+      - {start: 0x40750, type: .fixed_bss, name: core/12C80, vram: 0x8006AB40}
+      - {start: 0x40750, type: .fixed_bss, name: core/17EE0, vram: 0x8006C5A0}
 
   - name: overlay_gameplay_frontend
     type: code
@@ -308,44 +308,44 @@ segments:
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
-      - [0x40750, c, ../src.us/overlay_gameplay/frontend/40720]
-      - [0x4E450, c, ../src.us/overlay_gameplay/frontend/4DC90]
-      - [0x52E50, c, ../src.us/overlay_gameplay/frontend/52690]
-      - [0x61620, .data, ../src.us/overlay_gameplay/frontend/data_60E60]
-      - [0x62510, .data, ../src.us/overlay_gameplay/frontend/data_61D50]
-      - [0x62D10, .data, ../src.us/overlay_gameplay/frontend/data_62550]
-      - [0x62E10, .data, ../src.us/overlay_gameplay/frontend/data_62650]
-      - [0x63610, .data, ../src.us/overlay_gameplay/frontend/data_62650]
-      - [0x63710, .data, ../src.us/overlay_gameplay/frontend/data_62650]
-      - [0x63F10, .data, ../src.us/overlay_gameplay/frontend/data_62650]
-      - [0x64010, .data, ../src.us/overlay_gameplay/frontend/data_63850]
-      - [0x64510, .data, ../src.us/overlay_gameplay/frontend/data_63850]
-      - [0x64A10, .data, ../src.us/overlay_gameplay/frontend/data_63850]
-      - [0x64F10, .data, ../src.us/overlay_gameplay/frontend/data_64750]
-      - [0x65350, .data, ../src.us/overlay_gameplay/frontend/40720]
+      - [0x40750, c, overlay_gameplay/frontend/40720]
+      - [0x4E450, c, overlay_gameplay/frontend/4DC90]
+      - [0x52E50, c, overlay_gameplay/frontend/52690]
+      - [0x61620, .data, overlay_gameplay/frontend/data_60E60]
+      - [0x62510, .data, overlay_gameplay/frontend/data_61D50]
+      - [0x62D10, .data, overlay_gameplay/frontend/data_62550]
+      - [0x62E10, .data, overlay_gameplay/frontend/data_62650]
+      - [0x63610, .data, overlay_gameplay/frontend/data_62650]
+      - [0x63710, .data, overlay_gameplay/frontend/data_62650]
+      - [0x63F10, .data, overlay_gameplay/frontend/data_62650]
+      - [0x64010, .data, overlay_gameplay/frontend/data_63850]
+      - [0x64510, .data, overlay_gameplay/frontend/data_63850]
+      - [0x64A10, .data, overlay_gameplay/frontend/data_63850]
+      - [0x64F10, .data, overlay_gameplay/frontend/data_64750]
+      - [0x65350, .data, overlay_gameplay/frontend/40720]
       # This data is shared with NTSC at +0x7C0, with relocated level-name pointers.
-      - [0x655C0, .data, ../src.us/overlay_gameplay/frontend/4DC90]
-      - [0x65650, .data, ../src.us/overlay_gameplay/frontend/52690]
-      - [0x65730, .data, ../src.us/overlay_gameplay/frontend/data_64F70]
-      - [0x65880, .data, ../src.us/overlay_gameplay/frontend/data_650C0]
-      - [0x65B10, .data, ../src.us/overlay_gameplay/frontend/data_65350]
-      - [0x65CF0, .data, ../src.us/overlay_gameplay/frontend/data_65530]
-      - [0x65D30, .data, ../src.us/overlay_gameplay/frontend/data_65570]
-      - [0x66580, .data, ../src.us/overlay_gameplay/frontend/data_65DC0]
-      - [0x66A20, .data, ../src.us/overlay_gameplay/frontend/data_66260]
-      - [0x66FE0, .data, ../src.us/overlay_gameplay/frontend/data_66820]
-      - [0x67260, .data, ../src.us/overlay_gameplay/frontend/data_66AA0]
-      - [0x69760, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x79EB0, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7A6B0, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7AEB0, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7B0B0, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7B2B0, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7CD58, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7D560, .data, ../src.us/overlay_gameplay/frontend/data_68FA0]
-      - [0x7DD60, .rodata, ../src.us/overlay_gameplay/frontend/40720]
-      - [0x7F8F0, .rodata, ../src.us/overlay_gameplay/frontend/4DC90]
-      - [0x7FA90, .rodata, ../src.us/overlay_gameplay/frontend/52690]
+      - [0x655C0, .data, overlay_gameplay/frontend/4DC90]
+      - [0x65650, .data, overlay_gameplay/frontend/52690]
+      - [0x65730, .data, overlay_gameplay/frontend/data_64F70]
+      - [0x65880, .data, overlay_gameplay/frontend/data_650C0]
+      - [0x65B10, .data, overlay_gameplay/frontend/data_65350]
+      - [0x65CF0, .data, overlay_gameplay/frontend/data_65530]
+      - [0x65D30, .data, overlay_gameplay/frontend/data_65570]
+      - [0x66580, .data, overlay_gameplay/frontend/data_65DC0]
+      - [0x66A20, .data, overlay_gameplay/frontend/data_66260]
+      - [0x66FE0, .data, overlay_gameplay/frontend/data_66820]
+      - [0x67260, .data, overlay_gameplay/frontend/data_66AA0]
+      - [0x69760, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x79EB0, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7A6B0, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7AEB0, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7B0B0, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7B2B0, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7CD58, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7D560, .data, overlay_gameplay/frontend/data_68FA0]
+      - [0x7DD60, .rodata, overlay_gameplay/frontend/40720]
+      - [0x7F8F0, .rodata, overlay_gameplay/frontend/4DC90]
+      - [0x7FA90, .rodata, overlay_gameplay/frontend/52690]
 
   - name: overlay_gameplay_outside
     type: code
@@ -354,107 +354,107 @@ segments:
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
-      - [0x7FD80, c, ../src.us/overlay_gameplay/outside/7F220]
-      - [0x82CC0, c, ../src.us/overlay_gameplay/outside/cheats]
-      - [0x838D0, c, ../src.us/overlay_gameplay/outside/missions]
-      - [0x86340, c, ../src.us/overlay_gameplay/outside/857E0]
-      - [0x89020, c, ../src.us/overlay_gameplay/outside/884C0]
-      - [0x9CB50, c, ../src.us/overlay_gameplay/outside/9BFF0]
-      - [0xA4C10, c, ../src.us/overlay_gameplay/outside/A40B0]
-      - [0xA5500, c, ../src.us/overlay_gameplay/outside/A49A0]
-      - [0xAB5D0, c, ../src.us/overlay_gameplay/outside/AAA70]
-      - [0xAEC40, c, ../src.us/overlay_gameplay/outside/AE0E0]
-      - [0xB3810, c, ../src.us/overlay_gameplay/outside/B2CB0]
-      - [0xB5520, c, ../src.us/overlay_gameplay/outside/B49C0]
-      - [0xB8DF0, c, ../src.us/overlay_gameplay/outside/B8290]
-      - [0xBAD60, c, ../src.us/overlay_gameplay/outside/B8290_tail]
-      - [0xBDDD0, c, ../src.us/overlay_gameplay/outside/trigger]
-      - [0xC0520, c, ../src.us/overlay_gameplay/outside/BF9C0]
-      - [0xD0990, c, ../src.us/overlay_gameplay/outside/CFE30]
-      - [0xF75B0, c, ../src.us/overlay_gameplay/outside/F6A50]
-      - [0xF83D0, c, ../src.us/overlay_gameplay/outside/F7870_empty]
-      - [0xF83D0, c, ../src.us/overlay_gameplay/outside/F7870]
-      - [0xF9D90, c, ../src.us/overlay_gameplay/outside/F9230]
-      - [0xFF7D0, c, ../src.us/overlay_gameplay/outside/FEC70]
-      - [0x1023A0, c, ../src.us/overlay_gameplay/outside/101840]
-      - [0x109750, c, ../src.us/overlay_gameplay/outside/108BF0]
-      - [0x125A30, c, ../src.us/overlay_gameplay/outside/buildings]
-      - [0x131E30, c, ../src.us/overlay_gameplay/outside/1312D0]
-      - [0x13E5D0, c, ../src.us/overlay_gameplay/outside/13DA70]
-      - [0x142240, c, ../src.us/overlay_gameplay/outside/1416E0]
-      - [0x1468D0, c, ../src.us/overlay_gameplay/outside/145D70]
-      - [0x148B60, c, ../src.us/overlay_gameplay/outside/148000]
-      - [0x14B400, .data, ../src.us/overlay_gameplay/outside/F6A50]
-      - [0x14B450, .data, ../src.us/overlay_gameplay/outside/cheats]
-      - [0x14B5A0, .data, ../src.us/overlay_gameplay/outside/missions]
-      - [0x14B620, .data, ../src.us/overlay_gameplay/outside/857E0]
-      - [0x14B680, .data, ../src.us/overlay_gameplay/outside/884C0]
-      - [0x14C120, .data, ../src.us/overlay_gameplay/outside/9BFF0]
-      - [0x14C680, .data, ../src.us/overlay_gameplay/outside/A40B0]
-      - [0x14CCC0, .data, ../src.us/overlay_gameplay/outside/A49A0]
-      - [0x14D050, .data, ../src.us/overlay_gameplay/outside/AAA70]
-      - [0x14D240, .data, ../src.us/overlay_gameplay/outside/AE0E0]
-      - [0x14D290, .data, ../src.us/overlay_gameplay/outside/B2CB0]
-      - [0x14D3A0, .data, ../src.us/overlay_gameplay/outside/B49C0]
-      - [0x14D3D0, .data, ../src.us/overlay_gameplay/outside/B8290]
-      - [0x14D450, .data, ../src.us/overlay_gameplay/outside/BF9C0]
-      - [0x14D620, .data, ../src.us/overlay_gameplay/outside/CFE30]
-      - [0x14DF20, .data, ../src.us/overlay_gameplay/outside/1416E0]
-      - [0x14DF40, .data, ../src.us/overlay_gameplay/outside/F7870_empty]
-      - [0x14DF60, .data, ../src.us/overlay_gameplay/outside/F9230]
-      - [0x14F7D0, .data, ../src.us/overlay_gameplay/outside/FEC70]
-      - [0x14F7E0, .data, ../src.us/overlay_gameplay/outside/101840]
-      - [0x150500, .data, ../src.us/overlay_gameplay/outside/108BF0]
-      - [0x150510, .data, ../src.us/overlay_gameplay/outside/buildings]
-      - [0x1505C0, .data, ../src.us/overlay_gameplay/outside/1312D0]
-      - [0x1506B0, .data, ../src.us/overlay_gameplay/outside/13DA70]
-      - [0x150800, .data, ../src.us/overlay_gameplay/outside/mutableData]
-      - [0x150810, .data, ../src.us/overlay_gameplay/outside/145D70]
-      - [0x150850, .data, ../src.us/overlay_gameplay/outside/148000]
-      - [0x1508A0, .rodata, ../src.us/overlay_gameplay/outside/7F220]
-      - [0x150D00, .rodata, ../src.us/overlay_gameplay/outside/missions]
-      - [0x1511B0, .rodata, ../src.us/overlay_gameplay/outside/857E0]
-      - [0x1512C0, .rodata, ../src.us/overlay_gameplay/outside/884C0]
-      - [0x151990, .rodata, ../src.us/overlay_gameplay/outside/9BFF0]
-      - [0x151A40, .rodata, ../src.us/overlay_gameplay/outside/A40B0]
-      - [0x151EC0, .rodata, ../src.us/overlay_gameplay/outside/A49A0]
-      - [0x152020, .rodata, ../src.us/overlay_gameplay/outside/AAA70]
-      - [0x152250, .rodata, ../src.us/overlay_gameplay/outside/B2CB0]
-      - [0x1522A0, .rodata, ../src.us/overlay_gameplay/outside/B49C0]
-      - [0x152410, .rodata, ../src.us/overlay_gameplay/outside/B8290]
-      - [0x152420, .rodata, ../src.us/overlay_gameplay/outside/B8290_tail]
-      - [0x1525C0, .rodata, ../src.us/overlay_gameplay/outside/trigger]
-      - [0x152820, .rodata, ../src.us/overlay_gameplay/outside/BF9C0]
-      - [0x1529B0, .rodata, ../src.us/overlay_gameplay/outside/CFE30]
-      - [0x153D00, .rodata, ../src.us/overlay_gameplay/outside/F6A50]
-      - [0x153D70, .rodata, ../src.us/overlay_gameplay/outside/F7870]
-      - [0x153DF0, .rodata, ../src.us/overlay_gameplay/outside/F9230]
-      - [0x154000, .rodata, ../src.us/overlay_gameplay/outside/FEC70]
-      - [0x1541B0, .rodata, ../src.us/overlay_gameplay/outside/101840]
-      - [0x154550, .rodata, ../src.us/overlay_gameplay/outside/108BF0]
-      - [0x1546B0, .rodata, ../src.us/overlay_gameplay/outside/101840_rodata]
-      - [0x1548D0, .rodata, ../src.us/overlay_gameplay/outside/buildings]
-      - [0x154B30, .rodata, ../src.us/overlay_gameplay/outside/1312D0]
-      - [0x154EC0, .rodata, ../src.us/overlay_gameplay/outside/1312D0_rodata]
-      - [0x154ED0, .rodata, ../src.us/overlay_gameplay/outside/13DA70]
-      - [0x155160, .rodata, ../src.us/overlay_gameplay/outside/1416E0]
-      - [0x155220, .rodata, ../src.us/overlay_gameplay/outside/145D70]
-      - [0x155540, .rodata, ../src.us/overlay_gameplay/outside/148000]
+      - [0x7FD80, c, overlay_gameplay/outside/7F220]
+      - [0x82CC0, c, overlay_gameplay/outside/cheats]
+      - [0x838D0, c, overlay_gameplay/outside/missions]
+      - [0x86340, c, overlay_gameplay/outside/857E0]
+      - [0x89020, c, overlay_gameplay/outside/884C0]
+      - [0x9CB50, c, overlay_gameplay/outside/9BFF0]
+      - [0xA4C10, c, overlay_gameplay/outside/A40B0]
+      - [0xA5500, c, overlay_gameplay/outside/A49A0]
+      - [0xAB5D0, c, overlay_gameplay/outside/AAA70]
+      - [0xAEC40, c, overlay_gameplay/outside/AE0E0]
+      - [0xB3810, c, overlay_gameplay/outside/B2CB0]
+      - [0xB5520, c, overlay_gameplay/outside/B49C0]
+      - [0xB8DF0, c, overlay_gameplay/outside/B8290]
+      - [0xBAD60, c, overlay_gameplay/outside/B8290_tail]
+      - [0xBDDD0, c, overlay_gameplay/outside/trigger]
+      - [0xC0520, c, overlay_gameplay/outside/BF9C0]
+      - [0xD0990, c, overlay_gameplay/outside/CFE30]
+      - [0xF75B0, c, overlay_gameplay/outside/F6A50]
+      - [0xF83D0, c, overlay_gameplay/outside/F7870_empty]
+      - [0xF83D0, c, overlay_gameplay/outside/F7870]
+      - [0xF9D90, c, overlay_gameplay/outside/F9230]
+      - [0xFF7D0, c, overlay_gameplay/outside/FEC70]
+      - [0x1023A0, c, overlay_gameplay/outside/101840]
+      - [0x109750, c, overlay_gameplay/outside/108BF0]
+      - [0x125A30, c, overlay_gameplay/outside/buildings]
+      - [0x131E30, c, overlay_gameplay/outside/1312D0]
+      - [0x13E5D0, c, overlay_gameplay/outside/13DA70]
+      - [0x142240, c, overlay_gameplay/outside/1416E0]
+      - [0x1468D0, c, overlay_gameplay/outside/145D70]
+      - [0x148B60, c, overlay_gameplay/outside/148000]
+      - [0x14B400, .data, overlay_gameplay/outside/F6A50]
+      - [0x14B450, .data, overlay_gameplay/outside/cheats]
+      - [0x14B5A0, .data, overlay_gameplay/outside/missions]
+      - [0x14B620, .data, overlay_gameplay/outside/857E0]
+      - [0x14B680, .data, overlay_gameplay/outside/884C0]
+      - [0x14C120, .data, overlay_gameplay/outside/9BFF0]
+      - [0x14C680, .data, overlay_gameplay/outside/A40B0]
+      - [0x14CCC0, .data, overlay_gameplay/outside/A49A0]
+      - [0x14D050, .data, overlay_gameplay/outside/AAA70]
+      - [0x14D240, .data, overlay_gameplay/outside/AE0E0]
+      - [0x14D290, .data, overlay_gameplay/outside/B2CB0]
+      - [0x14D3A0, .data, overlay_gameplay/outside/B49C0]
+      - [0x14D3D0, .data, overlay_gameplay/outside/B8290]
+      - [0x14D450, .data, overlay_gameplay/outside/BF9C0]
+      - [0x14D620, .data, overlay_gameplay/outside/CFE30]
+      - [0x14DF20, .data, overlay_gameplay/outside/1416E0]
+      - [0x14DF40, .data, overlay_gameplay/outside/F7870_empty]
+      - [0x14DF60, .data, overlay_gameplay/outside/F9230]
+      - [0x14F7D0, .data, overlay_gameplay/outside/FEC70]
+      - [0x14F7E0, .data, overlay_gameplay/outside/101840]
+      - [0x150500, .data, overlay_gameplay/outside/108BF0]
+      - [0x150510, .data, overlay_gameplay/outside/buildings]
+      - [0x1505C0, .data, overlay_gameplay/outside/1312D0]
+      - [0x1506B0, .data, overlay_gameplay/outside/13DA70]
+      - [0x150800, .data, overlay_gameplay/outside/mutableData]
+      - [0x150810, .data, overlay_gameplay/outside/145D70]
+      - [0x150850, .data, overlay_gameplay/outside/148000]
+      - [0x1508A0, .rodata, overlay_gameplay/outside/7F220]
+      - [0x150D00, .rodata, overlay_gameplay/outside/missions]
+      - [0x1511B0, .rodata, overlay_gameplay/outside/857E0]
+      - [0x1512C0, .rodata, overlay_gameplay/outside/884C0]
+      - [0x151990, .rodata, overlay_gameplay/outside/9BFF0]
+      - [0x151A40, .rodata, overlay_gameplay/outside/A40B0]
+      - [0x151EC0, .rodata, overlay_gameplay/outside/A49A0]
+      - [0x152020, .rodata, overlay_gameplay/outside/AAA70]
+      - [0x152250, .rodata, overlay_gameplay/outside/B2CB0]
+      - [0x1522A0, .rodata, overlay_gameplay/outside/B49C0]
+      - [0x152410, .rodata, overlay_gameplay/outside/B8290]
+      - [0x152420, .rodata, overlay_gameplay/outside/B8290_tail]
+      - [0x1525C0, .rodata, overlay_gameplay/outside/trigger]
+      - [0x152820, .rodata, overlay_gameplay/outside/BF9C0]
+      - [0x1529B0, .rodata, overlay_gameplay/outside/CFE30]
+      - [0x153D00, .rodata, overlay_gameplay/outside/F6A50]
+      - [0x153D70, .rodata, overlay_gameplay/outside/F7870]
+      - [0x153DF0, .rodata, overlay_gameplay/outside/F9230]
+      - [0x154000, .rodata, overlay_gameplay/outside/FEC70]
+      - [0x1541B0, .rodata, overlay_gameplay/outside/101840]
+      - [0x154550, .rodata, overlay_gameplay/outside/108BF0]
+      - [0x1546B0, .rodata, overlay_gameplay/outside/101840_rodata]
+      - [0x1548D0, .rodata, overlay_gameplay/outside/buildings]
+      - [0x154B30, .rodata, overlay_gameplay/outside/1312D0]
+      - [0x154EC0, .rodata, overlay_gameplay/outside/1312D0_rodata]
+      - [0x154ED0, .rodata, overlay_gameplay/outside/13DA70]
+      - [0x155160, .rodata, overlay_gameplay/outside/1416E0]
+      - [0x155220, .rodata, overlay_gameplay/outside/145D70]
+      - [0x155540, .rodata, overlay_gameplay/outside/148000]
       # weaponData and buildingPropertyData hold tables that IDO emits as .data; the ROM has them in .rodata.
-      - {start: 0x1556F0, type: .data, name: ../src.us/overlay_gameplay/outside/weaponData, linker_section_order: .rodata}
-      - [0x156B90, .rodata, ../src.us/overlay_gameplay/outside/constData]
-      - [0x157A50, .rodata, ../src.us/overlay_gameplay/outside/constData2]
-      - {start: 0x157EA0, type: .data, name: ../src.us/overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
-      - [0x158400, .rodata, ../src.us/overlay_gameplay/outside/mapPlaceNames]
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/B49C0, vram: 0x8014F830}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/F7870, vram: 0x801575D0}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/FEC70, vram: 0x80157FF0}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/108BF0, vram: 0x80159D40}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/buildings, vram: 0x8015EBB0}
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/13DA70, vram: 0x8015FFB0}
+      - {start: 0x1556F0, type: .data, name: overlay_gameplay/outside/weaponData, linker_section_order: .rodata}
+      - [0x156B90, .rodata, overlay_gameplay/outside/constData]
+      - [0x157A50, .rodata, overlay_gameplay/outside/constData2]
+      - {start: 0x157EA0, type: .data, name: overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
+      - [0x158400, .rodata, overlay_gameplay/outside/mapPlaceNames]
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575D0}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FF0}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D40}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EBB0}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FFB0}
 
   # The unused weak palette storage overlaps the HUD BSS before pendingSelection.
   - name: overlay_gameplay_outside_menu
@@ -466,7 +466,7 @@ segments:
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
-      - {start: 0x158E90, type: .fixed_bss, name: ../src.us/overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4}
 
   - name: overlay_gameplay_inside
     type: code
@@ -475,22 +475,22 @@ segments:
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
-      - [0x158E90, c, ../src.us/overlay_gameplay/inside/158330]
-      - [0x165400, c, ../src.us/overlay_gameplay/inside/1648A0]
-      - [0x1687F0, c, ../src.us/overlay_gameplay/inside/167C90]
-      - [0x16BA90, c, ../src.us/overlay_gameplay/inside/16AF30]
-      - [0x1746C0, c, ../src.us/overlay_gameplay/inside/173B60]
-      - [0x176A10, .data, ../src.us/overlay_gameplay/inside/167C90]
-      - [0x176A20, .data, ../src.us/overlay_gameplay/inside/158330]
-      - [0x185A80, .data, ../src.us/overlay_gameplay/inside/1648A0]
-      - [0x18B240, .data, ../src.us/overlay_gameplay/inside/16AF30]
-      - [0x18B2D0, .data, ../src.us/overlay_gameplay/inside/173B60]
-      - [0x18CFA0, .rodata, ../src.us/overlay_gameplay/inside/158330]
-      - [0x18D7D0, .rodata, ../src.us/overlay_gameplay/inside/1648A0]
-      - [0x18D9E0, .rodata, ../src.us/overlay_gameplay/inside/167C90]
-      - [0x18DB90, .rodata, ../src.us/overlay_gameplay/inside/16AF30]
-      - [0x18E100, .rodata, ../src.us/overlay_gameplay/inside/173B60]
-      - {start: 0x18E340, type: .fixed_bss, name: ../src.us/overlay_gameplay/inside/173B60, vram: 0x800FCF7C, linker_entry: false}
+      - [0x158E90, c, overlay_gameplay/inside/158330]
+      - [0x165400, c, overlay_gameplay/inside/1648A0]
+      - [0x1687F0, c, overlay_gameplay/inside/167C90]
+      - [0x16BA90, c, overlay_gameplay/inside/16AF30]
+      - [0x1746C0, c, overlay_gameplay/inside/173B60]
+      - [0x176A10, .data, overlay_gameplay/inside/167C90]
+      - [0x176A20, .data, overlay_gameplay/inside/158330]
+      - [0x185A80, .data, overlay_gameplay/inside/1648A0]
+      - [0x18B240, .data, overlay_gameplay/inside/16AF30]
+      - [0x18B2D0, .data, overlay_gameplay/inside/173B60]
+      - [0x18CFA0, .rodata, overlay_gameplay/inside/158330]
+      - [0x18D7D0, .rodata, overlay_gameplay/inside/1648A0]
+      - [0x18D9E0, .rodata, overlay_gameplay/inside/167C90]
+      - [0x18DB90, .rodata, overlay_gameplay/inside/16AF30]
+      - [0x18E100, .rodata, overlay_gameplay/inside/173B60]
+      - {start: 0x18E340, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C, linker_entry: false}
 
   # The pause menu's deferred selection is a function static at a word-aligned address.
   - name: overlay_gameplay_inside_menu
@@ -502,7 +502,7 @@ segments:
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
-      - {start: 0x18E340, type: .fixed_bss, name: ../src.us/overlay_gameplay/inside/173B60, vram: 0x800FCF7C}
+      - {start: 0x18E340, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C}
 
   - name: overlay_level_greece
     type: code
@@ -511,9 +511,9 @@ segments:
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
-      - [0x18E340, c, ../src.us/overlay_level/greece/18D7E0]
-      - [0x1967E0, .data, ../src.us/overlay_level/greece/18D7E0]
-      - [0x197940, .rodata, ../src.us/overlay_level/greece/18D7E0]
+      - [0x18E340, c, overlay_level/greece/18D7E0]
+      - [0x1967E0, .data, overlay_level/greece/18D7E0]
+      - [0x197940, .rodata, overlay_level/greece/18D7E0]
 
   - name: overlay_level_greece_data
     type: bin
@@ -528,9 +528,9 @@ segments:
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
-      - [0x1EE540, c, ../src.us/overlay_level/java/1ED9E0]
-      - [0x1F9D10, .data, ../src.us/overlay_level/java/1ED9E0]
-      - [0x1FA5C0, .rodata, ../src.us/overlay_level/java/1ED9E0]
+      - [0x1EE540, c, overlay_level/java/1ED9E0]
+      - [0x1F9D10, .data, overlay_level/java/1ED9E0]
+      - [0x1FA5C0, .rodata, overlay_level/java/1ED9E0]
 
   - name: overlay_level_java_data
     type: bin
@@ -545,9 +545,9 @@ segments:
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
-      - [0x254F70, c, ../src.us/overlay_level/america/254410]
-      - [0x25F5F0, .data, ../src.us/overlay_level/america/254410]
-      - [0x260F90, .rodata, ../src.us/overlay_level/america/254410]
+      - [0x254F70, c, overlay_level/america/254410]
+      - [0x25F5F0, .data, overlay_level/america/254410]
+      - [0x260F90, .rodata, overlay_level/america/254410]
 
   - name: overlay_level_america_data
     type: bin
@@ -560,9 +560,9 @@ segments:
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
-      - [0x2B7C60, c, ../src.us/overlay_level/siberia/2B7100]
-      - [0x2C3D80, .data, ../src.us/overlay_level/siberia/2B7100]
-      - [0x2C5E20, .rodata, ../src.us/overlay_level/siberia/2B7100]
+      - [0x2B7C60, c, overlay_level/siberia/2B7100]
+      - [0x2C3D80, .data, overlay_level/siberia/2B7100]
+      - [0x2C5E20, .rodata, overlay_level/siberia/2B7100]
 
   - name: overlay_level_siberia_data
     type: bin
@@ -575,9 +575,9 @@ segments:
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
-      - [0x319980, c, ../src.us/overlay_level/comet/318E20]
-      - [0x329B30, .data, ../src.us/overlay_level/comet/318E20]
-      - [0x32C6E0, .rodata, ../src.us/overlay_level/comet/318E20]
+      - [0x319980, c, overlay_level/comet/318E20]
+      - [0x329B30, .data, overlay_level/comet/318E20]
+      - [0x32C6E0, .rodata, overlay_level/comet/318E20]
 
   - name: overlay_level_comet_data
     type: bin

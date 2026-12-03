@@ -1,6 +1,6 @@
 # Linked-command selector reloads
 
-`func_8000807C_8C7C` in `src.us/core/53F0.c` matches using a structured infinite loop with nested switches and continue paths for linked commands. Preserve the intentional fall-through between outer cases.
+`func_8000807C_8C7C` in `src/core/53F0.c` matches using a structured infinite loop with nested switches and continue paths for linked commands. Preserve the intentional fall-through between outer cases.
 
 The target reloads the first command opcode after either operand follows a link. An ordinary byte read lets IDO retain the first selector across iterations that only change the second operand. That removes two loads, adds a live register, and shifts allocation throughout the function. A narrowly scoped volatile byte read for the outer selector reproduces every instruction:
 

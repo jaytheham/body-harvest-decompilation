@@ -1,6 +1,6 @@
 # Player renderer: private timer and scale value forwarding
 
-`func_800EF14C_FE0FC` in `src.us/overlay_gameplay/outside/F9230.c` matches the US ROM with IDO 5.3 `-O2 -mips2 -32`.
+`func_800EF14C_FE0FC` in `src/overlay_gameplay/outside/F9230.c` matches the US ROM with IDO 5.3 `-O2 -mips2 -32`.
 
 The scale table and render settings are initialized automatic locals; the effect timer is a function-local `static u16`. Replacing that timer with an exported global changes alias analysis: IDO keeps its address in a register and reloads it after decrementing. A private static timer instead produces the target `lhu v1`, unchanged-value `sh v1`, conditional decrement, `andi v0, v1, 0xffff`, and final `sh v0`. Preserve the explicit self-assignment before the gameplay-mode test.
 

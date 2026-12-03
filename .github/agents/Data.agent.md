@@ -15,8 +15,8 @@ You will be tasked with updating the yaml and C files so `.data` and `.rodata` s
 
 - `asm/nonmatchings`: Readonly, git-ignored - target assembly of unmatched functions.
 - `asm/matchings`: Readonly, git-ignored - target assembly of functions with a matching C implementation, for reference.
-- `src.us/`: C source files of the NTSC (US) build.
-- `src.us/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
+- `src/`: C source files of the NTSC (US) build.
+- `src/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
 - The overlay files in `shared_overlay_files.txt` (every file of the frontend, inside and outside overlays, the data-only ones included, and the C file of each level overlay) are also compiled into the EU build, so an edit to one changes both ROMs.
 - `include/`: Header files for variables, functions, and structs.
 - `build/`: Readonly, git-ignored - compiled object files and the final ROM image.

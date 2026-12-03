@@ -194,12 +194,11 @@ else
     skipped=$((skipped + 1))
 fi
 
-# The form the EU build uses: the source directory is a sub-directory of asm/, the destination a sub-directory of asm.eu/
-# (the shared core's GLOBAL_ASM files are named under asm/nonmatchings/core and extracted for EU under asm.eu/src.us/core).
-mkdir -p "$scratch/asm/nonmatchings/core/f" "$scratch/asm.eu/src.us/core/f"
+# Also exercise mappings restricted to a subdirectory.
+mkdir -p "$scratch/asm/nonmatchings/core/f" "$scratch/asm.eu/nonmatchings/core/f"
 cp "$scratch/asm/x.s" "$scratch/asm/nonmatchings/core/f/g.s"
-cp "$scratch/asm.eu/x.s" "$scratch/asm.eu/src.us/core/f/g.s"
-CORE_ROOT=asm/nonmatchings/core=asm.eu/src.us/core
+cp "$scratch/asm.eu/x.s" "$scratch/asm.eu/nonmatchings/core/f/g.s"
+CORE_ROOT=asm/nonmatchings/core=asm.eu/nonmatchings/core
 run_cli asm/nonmatchings/core/f/g.s --asm-root "$CORE_ROOT"
 check "CLI: a path under the source directory of a sub-directory mapping reads the EU file" read_eu
 run_cli asm/nonmatchings/core/f/g.s

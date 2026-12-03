@@ -13,7 +13,7 @@ three = 3;
 ... (D_80048026 & (1 << (currentLevel * three + var_v0 + 0x1D)))
 ```
 
-`u32 three` builds the exponent as an unsigned node that does not unify with the signed `currentLevel * 3` index, so the multiply survives as `multu`. Measured on `src.us/overlay_gameplay/inside/158330.c`:
+`u32 three` builds the exponent as an unsigned node that does not unify with the signed `currentLevel * 3` index, so the multiply survives as `multu`. Measured on `src/overlay_gameplay/inside/158330.c`:
 
 | function | `s32 three` | `u32 three` |
 |---|---|---|
@@ -53,7 +53,7 @@ but that expansion **is** what IDO emits for `var_s2 / 4`; it is not a shape the
 var_s0 = var_s2 / 4;          /* -> bgez / sra(delay) / addiu at,src,3 / sra */
 ```
 
-Measured on `func_8009EE30_ADDE0` (`src.us/overlay_gameplay/outside/AAA70.c`, 192 instr): **823 -> 13 in one edit**. Closing the 3-instruction count deficit also realigns the whole TU tail, so the score falls far more than the instruction count suggests. How to spot it: `grep -nE ">> [0-9]+;" <file>.c` next to an `if (x < 0)` whose body shifts `(x + k)` by the same amount, with `k == (1 << shift) - 1`; the target's own `.s` confirms it (the positive-case `sra` appears in the branch's **delay slot**). Related forms seen in this repo (same class, check the target before rewriting): `/ 2` -> `sra` + `addiu 1`; `/ 8` -> `addiu 7`. Also applies to unsigned cases (`srl`), where the fixup block should be **absent** - if the target has no fixup, the operand is unsigned.
+Measured on `func_8009EE30_ADDE0` (`src/overlay_gameplay/outside/AAA70.c`, 192 instr): **823 -> 13 in one edit**. Closing the 3-instruction count deficit also realigns the whole TU tail, so the score falls far more than the instruction count suggests. How to spot it: `grep -nE ">> [0-9]+;" <file>.c` next to an `if (x < 0)` whose body shifts `(x + k)` by the same amount, with `k == (1 << shift) - 1`; the target's own `.s` confirms it (the positive-case `sra` appears in the branch's **delay slot**). Related forms seen in this repo (same class, check the target before rewriting): `/ 2` -> `sra` + `addiu 1`; `/ 8` -> `addiu 7`. Also applies to unsigned cases (`srl`), where the fixup block should be **absent** - if the target has no fixup, the operand is unsigned.
 
 ## Union member signedness controls CSE: store/read through the other member to kill a reload
 

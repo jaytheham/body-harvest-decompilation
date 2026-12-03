@@ -7,7 +7,7 @@ import argparse
 # Examples:
 #
 # displaylist with included vtxs
-#  python3 tools/dl2ply.py src.us/data/126F70.c out.ply
+#  python3 tools/dl2ply.py src/data/126F70.c out.ply
 # displaylist with external vtxs
 #  python3 tools/dl2ply.py src/data/6972D0.c out.ply --vtx src/data/D_802EEED0.inc.c
 # displaylist with raw vtxs

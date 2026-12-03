@@ -2,12 +2,12 @@
 """
 progress.py - Body Harvest decompilation progress tracker.
 
-Walks the NTSC build's C sources (src.us/**/*.c, which includes the core that
+Walks the NTSC build's C sources (src/**/*.c, which includes the core that
 the PAL build compiles too), counts matched / NON_MATCHING / GLOBAL_ASM functions
 per file and segment, reads git log for history, and emits progress.json.
 
-With --version eu it walks the PAL build instead (the shared src.us/core/**/*.c and the shared
-files of shared_overlay_files.txt, plus any src.eu/**/*.c, keeping only the branches the EU build
+With --version eu it walks the PAL build instead (the shared src/core/**/*.c and the shared
+files of shared_overlay_files.txt, keeping only the branches the EU build
 compiles) and emits progress.eu.json. The default, --version us, is the NTSC count described above.
 
 Usage:
@@ -71,7 +71,7 @@ def parse_args():
 RE_PRAGMA_GLOBAL_ASM_LINE = re.compile(r'^\s*#pragma\s+GLOBAL_ASM\s*\(')
 RE_PRAGMA_GLOBAL_ASM_PATH = re.compile(r'^\s*#pragma\s+GLOBAL_ASM\s*\(\s*"([^"]*)"')
 # Handwritten assembly assembled into a C unit by GLOBAL_ASM: not undecompiled code, so no stub.
-HANDWRITTEN_ASM: frozenset = frozenset({"src.us/core/entry.s"})
+HANDWRITTEN_ASM: frozenset = frozenset({"src/core/entry.s", "src.us/core/entry.s"})
 
 
 def is_stub_pragma(line: str) -> bool:
@@ -99,23 +99,15 @@ SEGMENT_DISPLAY = {
 }
 SEGMENT_ORDER = list(SEGMENT_DISPLAY.keys())
 
-# C source roots of the NTSC build. src.us/core holds the files both versions compile; src.eu is
-# not counted here (it holds no file now). Every gameplay and level overlay, and libultra/sl.c, is shared
-# with NTSC (shared_overlay_files.txt).
-SOURCE_ROOTS = ("src.us",)
-# C source roots of the PAL build, and the version macro its preprocessor defines.
-# src.us/core must stay first: main() exits if roots[0] is missing. src.eu is kept (and skipped when absent) so that
-# past history points still count the stub files they held (libultra/sl.c until it was shared).
-# The PAL build also compiles the files of shared_overlay_files.txt (see eu_source_roots), libultra/sl.c among
-# them; a root that names a single .c file is a file of the NTSC tree that the PAL build compiles too.
-EU_SOURCE_ROOTS = ("src.us/core", "src.eu")
+SOURCE_ROOTS = ("src",)
+EU_SOURCE_ROOTS = ("src/core",)
 
 
 def eu_source_roots(repo_root: str) -> tuple:
     """The C source roots of the PAL build: EU_SOURCE_ROOTS and the shared overlay files named in shared_overlay_files.txt."""
     listing = Path(repo_root) / "shared_overlay_files.txt"
     shared = [ln.strip() for ln in listing.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
-    return EU_SOURCE_ROOTS + tuple("src.us/" + f for f in shared)
+    return EU_SOURCE_ROOTS + tuple("src/" + f for f in shared)
 EU_DEFINES = frozenset({"VERSION_EU"})
 # The conditions the PAL count evaluates. NON_MATCHING is never defined by a normal build.
 VERSION_MACROS = frozenset({"VERSION_US", "VERSION_EU", "NON_MATCHING"})
@@ -151,7 +143,7 @@ def count_global_asm_stubs(text: str) -> int:
 
     A pragma in the #else/#elif chain of an `#ifdef NON_MATCHING` group is that C body's fallback,
     which RE_NON_MATCHING already counts. A pragma in a `defined(VERSION_EU)` branch is the PAL
-    build's copy of a function shared from src.us/core, which NTSC does not compile.
+    build's copy of a function shared from src/core, which NTSC does not compile.
     """
     count = 0
     groups = []  # one [first condition, current branch condition] per open #if group
@@ -216,7 +208,7 @@ def file_to_segment(sub_path: str) -> str:
 
 
 def tree_prefix(repo_root: Path, src_dir: Path) -> Path:
-    """Where a source root sits inside its version tree: src.us/core -> core, src.eu and src.us -> nothing."""
+    """Where a source root sits inside its version tree: src/core -> core, src -> nothing."""
     return Path(*src_dir.relative_to(repo_root).parts[1:])
 
 
@@ -245,7 +237,7 @@ def count_asm_functions_for_source(repo_root: Path, src_dir: Path, source_file: 
 
 def git_run(args: list, cwd: str) -> str:
     try:
-        result = subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=True, timeout=30)
+        result = subprocess.run(["git"] + args, cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", timeout=30)
         return result.stdout.strip()
     except (subprocess.TimeoutExpired, OSError):
         return ""
@@ -260,8 +252,8 @@ def get_commit_info(cwd: str) -> tuple:
 def get_contributors(cwd: str, src_dirs: list) -> dict:
     contributors = {}
     for f in (c for d in src_dirs for c in d.rglob("*.c")):
-        rel = str(f.relative_to(Path(cwd)))
-        out = git_run(["log", "-1", "--format=%an|%ae", "--", rel], cwd)
+        rel = f.relative_to(Path(cwd)).as_posix()
+        out = git_run(["log", "-1", "--format=%an|%ae", "--diff-filter=AM", "--", rel, "src.us/" + rel.removeprefix("src/")], cwd)
         if "|" in out:
             name, email = out.split("|", 1)
             contributors[rel] = {"name": name.strip(), "email": email.strip()}
@@ -407,6 +399,8 @@ def get_totals_at_commit(cwd: str, src_rels: list, commit_sha: str, totals_cache
     if commit_sha in totals_cache:
         return totals_cache[commit_sha]
 
+    if "src.us" in src_rels and git_run(["ls-tree", commit_sha, "src.us"], cwd):
+        src_rels = ["src.us"]
     tree_out = git_run(["ls-tree", "-r", "--name-only", commit_sha, *src_rels], cwd)
     if not tree_out:
         totals_cache[commit_sha] = None
@@ -468,6 +462,7 @@ def get_weekly_commits(cwd: str, src_rels: list, start_date) -> dict:
 def build_history(cwd: str, src_dirs: list) -> list:
     src_rels = [d.relative_to(Path(cwd)).as_posix() for d in src_dirs]
     start_date = datetime.strptime("2026-02-01", "%Y-%m-%d").date()
+    src_rels.append("src.us")  # Include commits before the shared source directory was renamed.
     today = datetime.now(timezone.utc).date()
 
     if start_date > today:
@@ -515,21 +510,29 @@ def build_history(cwd: str, src_dirs: list) -> list:
 def build_history_eu(cwd: str, src_dirs: list) -> list:
     """Weekly PAL series, as build_history makes the NTSC one, but only from the point where core was shared.
 
-    The series starts at the first week whose commit has a bh.eu.yaml that names the shared core (../src.us/core):
+    The series starts at the first week whose commit has a bh.eu.yaml that names the shared core:
     before that the PAL sources were per-version trees, which this count does not read. Fewer than two points make
     no history.
     """
     src_rels = [d.relative_to(Path(cwd)).as_posix() for d in src_dirs]
     start_date = datetime.strptime("2026-02-01", "%Y-%m-%d").date()
     today = datetime.now(timezone.utc).date()
-    weekly_commits = get_weekly_commits(cwd, src_rels, start_date)
+    old_rels = ["src.eu", *[r.replace("src/", "src.us/", 1) for r in src_rels]]
+    weekly_commits = get_weekly_commits(cwd, src_rels + old_rels, start_date)
+
+    @lru_cache(maxsize=None)
+    def config(sha):
+        return git_run(["show", f"{sha}:bh.eu.yaml"], cwd)
 
     def shares_core(sha: str) -> bool:
-        return "../src.us/core/" in git_run(["show", f"{sha}:bh.eu.yaml"], cwd)
+        return "src_path: src\n" in config(sha) or "../src.us/core/" in config(sha)
 
     def shares_file(sha: str, rel: str) -> bool:
         """A single shared file counts only from the commits whose bh.eu.yaml names it."""
-        return "../src.us/" + rel[len("src.us/"):-len(".c")] in git_run(["show", f"{sha}:bh.eu.yaml"], cwd)
+        name = rel.split("/", 1)[1][:-2]
+        if rel.startswith("src.us/"):
+            name = "../src.us/" + name
+        return re.search(r"(?:,|:)\s+" + re.escape(name) + r"(?:\]|\s|$)", config(sha), re.MULTILINE) is not None
 
     first_week = next((week for week, sha in sorted(weekly_commits.items()) if shares_core(sha)), None)
     if first_week is None:
@@ -542,7 +545,8 @@ def build_history_eu(cwd: str, src_dirs: list) -> list:
     while week_start <= today:
         date_str = week_start.strftime("%Y-%m-%d")
         week_sha = weekly_commits.get(week_start)
-        rels = [r for r in src_rels if not r.endswith(".c") or shares_file(week_sha, r)] if week_sha else src_rels
+        roots = old_rels if week_sha and "src_path: src.eu" in config(week_sha) else src_rels
+        rels = [r for r in roots if not r.endswith(".c") or shares_file(week_sha, r)] if week_sha else src_rels
         week_totals = get_totals_at_commit(cwd, rels, week_sha, totals_cache, analyse_text_eu) if week_sha else None
         if week_totals:
             previous_item = build_history_item(date_str, week_sha, week_totals)
@@ -582,7 +586,7 @@ def main():
     contributor_stats = defaultdict(lambda: {"files": 0, "matched": 0, "non_matching": 0, "asm_stubs": 0})
 
     for src_dir, f in c_files:
-        rel = str(f.relative_to(Path(repo_root)))
+        rel = f.relative_to(Path(repo_root)).as_posix()
         sub_path = (prefixes[src_dir] / f.relative_to(src_dir)).as_posix()
         seg = file_to_segment(sub_path)
         counts = analyse_file_eu(f) if eu_mode else analyse_file(f)

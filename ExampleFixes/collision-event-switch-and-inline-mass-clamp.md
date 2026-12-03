@@ -57,7 +57,7 @@ lw      t7,0x4ba8(at)
  * to the unchanged func_8010EF40_11DEF0 reference, before this C function.
  * Use func_8010C14C_11B0FC + offset for its embedded table's pointers.
  * This preserves both versions' symbol-relative addresses. */
-#pragma GLOBAL_ASM("src.us/overlay_gameplay/outside/101840_late_rodata.s")
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/101840_late_rodata.s")
 ```
 
 -> `correct ASM`:

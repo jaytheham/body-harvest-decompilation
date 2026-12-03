@@ -45,6 +45,6 @@ those `sb`/`lbu` into `sh`/`lh` and loses the outside matches. Keep the header a
 matched users prove and put `*(s16 *)&D_80154318[arg0].unk14` at the comet use site (precedent already
 in `CFE30.c:2218`).
 
-**Procedure when one field has two widths:** `grep -rn "\.<field>" src.us/`, `check` every hit that
+**Procedure when one field has two widths:** `grep -rn "\.<field>" src/`, `check` every hit that
 is compiled, and let the matched ones pick the header's type; the dissenting overlay gets the cast.
 Same rule as the note above, applied across overlays rather than across functions.

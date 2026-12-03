@@ -1,6 +1,6 @@
 # Continue guard fixes saved-register rotation after a switch
 
-Matched `func_800AE6CC_BD67C` in `src.us/overlay_gameplay/outside/trigger.c` with IDO 5.3 -O2.
+Matched `func_800AE6CC_BD67C` in `src/overlay_gameplay/outside/trigger.c` with IDO 5.3 -O2.
 
 The trigger loop had identical instructions, branch layout, and stack offsets, but three loop-invariant saved registers were rotated:
 

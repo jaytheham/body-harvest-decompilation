@@ -1,6 +1,6 @@
 # Pointer owner parameter controls global pointer register allocation
 
-Matched `func_800EBA54_FAA04` in `src.us/overlay_gameplay/outside/F9230.c` with IDO 5.3 `-O2 -mips2 -32`.
+Matched `func_800EBA54_FAA04` in `src/overlay_gameplay/outside/F9230.c` with IDO 5.3 `-O2 -mips2 -32`.
 
 The logic and instruction order already matched, but every access to `D_80052B34` used `v1` instead of target `s0`. This also omitted the saved-register store/load and reduced the stack frame from `0x28` to `0x20`.
 

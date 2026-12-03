@@ -12,7 +12,7 @@ options:
   generated_c_preamble: |
     #include <ultra64.h>
     #include "common.h"
-  src_path: src.us
+  src_path: src
   extensions_path: tools/splat_ext
   lib_path: build/lib
   migrate_rodata_to_functions: no

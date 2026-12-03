@@ -10,8 +10,8 @@ model: DeepSeek V4 Flash (deepseek)
 
 - `asm/nonmatchings`: Readonly - target assembly of unmatched functions.
 - `asm/matchings`: Readonly - target assembly of matched functions, search here for specific assembly patterns.
-- `src.us/`: C source files of the NTSC (US) build.
-- `src.us/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
+- `src/`: C source files of the NTSC (US) build.
+- `src/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
 - The overlay files in `shared_overlay_files.txt` (every file of the frontend, inside and outside overlays, the data-only ones included, and the C file of each level overlay) are also compiled into the EU build, so an edit to one changes both ROMs.
 - `include/`: Headers for variables, functions, structs, library types, and macros.
 - `build/`: Readonly - compiled object files and the built ROM image.

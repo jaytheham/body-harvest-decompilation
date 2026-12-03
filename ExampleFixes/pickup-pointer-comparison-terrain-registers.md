@@ -1,6 +1,6 @@
 # Pickup pointer comparisons and terrain-height registers
 
-`func_800A854C_B74FC` in `src.us/overlay_gameplay/outside/B49C0.c`
+`func_800A854C_B74FC` in `src/overlay_gameplay/outside/B49C0.c`
 matches with IDO 5.3 `-O2 -mips2 -32`.
 
 The function queries three signed halfword terrain outputs, selects a floor,

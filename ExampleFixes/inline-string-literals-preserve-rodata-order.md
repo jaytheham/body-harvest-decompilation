@@ -26,4 +26,4 @@ osSyncPrintf(".OK\n");
 
 Resulting target rodata order is preserved: `"ERROR: ..."`, `"Generating shadow ..."`, `"."`, `"."`, `".OK\n"`, then `.float 10000`, then the `0.55`/`0` doubles.
 
-Verified on `src.us/overlay_gameplay/outside/F7870.c` (`build/bh.us.z64: OK` and `build.eu/bh.eu.z64: OK`, the file being shared with the EU build).
+Verified on `src/overlay_gameplay/outside/F7870.c` (`build/bh.us.z64: OK` and `build.eu/bh.eu.z64: OK`, the file being shared with the EU build).

@@ -339,12 +339,13 @@ def mark(rows):
         if r.cls != "DIFF":
             continue
         sub = covering(r.pal_rom)
-        c = ROOT / "src.eu" / f"{sub}.c" if sub else None
+        c = ROOT / "src" / f"{sub}.c" if sub else None
         if c is not None and c.exists():
             by_stub.setdefault(c, []).append(r)
 
     marker = "// --- PAL differs from NTSC here ---"
-    for c in (ROOT / "src.eu").rglob("*.c"):
+    for _, sub in subs:
+        c = ROOT / "src" / f"{sub}.c"
         text = c.read_text(encoding="utf-8", errors="replace")
         if marker not in text:
             continue
@@ -377,7 +378,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="write docs/pal-na-diff.txt")
     ap.add_argument("--mark", action="store_true",
-                    help="annotate PAL c stubs for the differing functions")
+                    help="annotate shared C files for the differing functions")
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if the derived shifts disagree with the yamls")
     ap.add_argument("--window", type=lambda v: int(v, 0), default=SEARCH_WINDOW,

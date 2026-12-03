@@ -1,6 +1,6 @@
 # Convert an effect array base before indexing
 
-Matched `func_800CD0B0_DC060` in `src.us/overlay_gameplay/outside/CFE30.c`.
+Matched `func_800CD0B0_DC060` in `src/overlay_gameplay/outside/CFE30.c`.
 
 The target uses one multiplication for the new unit index but two additions
 for its addresses: an anonymous entry address for the lifetime store and a

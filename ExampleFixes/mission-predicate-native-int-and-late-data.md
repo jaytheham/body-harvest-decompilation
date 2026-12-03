@@ -1,6 +1,6 @@
 # Mission predicate return type and generated table placement
 
-`func_800081D4_8DD4` in `src.us/core/53F0.c` matches with a native `int`
+`func_800081D4_8DD4` in `src/core/53F0.c` matches with a native `int`
 return type in both its definition and `include/functions.us.h`.
 
 ## Short-circuit building flags

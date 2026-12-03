@@ -6,7 +6,7 @@
 /* include/functions.us.h */
 u16 func_800038E0_44E0_U16(void);
 
-/* Beside the RNG definition in src.us/core/1050.c. */
+/* Beside the RNG definition in src/core/1050.c. */
 #pragma weak func_800038E0_44E0_U16 = func_800038E0_44E0
 ```
 

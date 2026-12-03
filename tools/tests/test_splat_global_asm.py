@@ -15,10 +15,10 @@ class GlobalAsmExtraction(unittest.TestCase):
     def test_single_and_multiple_file_pragmas(self):
         source = '''
 #pragma GLOBAL_ASM("asm.eu/nonmatchings/a-b/single.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/function.s", "src.us/late_rodata.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/function.s", "src/late_rodata.s")
 #pragma GLOBAL_ASM (
     "asm/nonmatchings/another.s",
-    "src.us/another_rodata.s", "src.us/third.s"
+    "src/another_rodata.s", "src/third.s"
 )
 // #pragma GLOBAL_ASM("ignored.s")
 /* #pragma GLOBAL_ASM("also_ignored.s", "ignored_rodata.s") */

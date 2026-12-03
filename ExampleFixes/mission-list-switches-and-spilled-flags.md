@@ -1,6 +1,6 @@
 # Mission-list loops, switch layout, and spilled flag stores
 
-`guess_checkMissions` in `src.us/core/53F0.c` matched with the existing
+`guess_checkMissions` in `src/core/53F0.c` matched with the existing
 `MissionCondEntry` struct and a `MissionGameCondition *` walking the nine-byte
 condition arrays. It is a useful donor for nested counted lists with print paths.
 

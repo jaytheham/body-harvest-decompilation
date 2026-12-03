@@ -3,7 +3,7 @@
 
 Background
 ----------
-`src.us/core/` holds C shared by the NA and EU builds.  Its symbols keep their
+`src/core/` holds C shared by the NA and EU builds.  Its symbols keep their
 NA names (e.g. ``D_80031450_32050``) but are *placed* at EU-specific addresses
 (the EU core is NA + 0x30, and the name encodes the NA address, not the EU one).
 EU asm auto-labels use the same address-encoded naming scheme, so whenever an EU
@@ -42,19 +42,18 @@ ROOT = Path(__file__).resolve().parent.parent
 WINDOWS_NM = ROOT / "tools" / "windows" / "binutils" / "mips-ps2-decompals-nm.exe"
 #: nm names tried on PATH; the first is the Makefile's CROSS prefix.
 NM_NAMES = ("mips-linux-gnu-nm", "mips64-linux-gnu-nm", "mips-ps2-decompals-nm")
-SHARED_OBJ_DIR = ROOT / "build" / "src.us" / "core"
+SHARED_OBJ_DIR = ROOT / "build" / "src" / "core"
 SYMBOL_ADDRS_EU = ROOT / "symbol_addrs.eu.txt"
 UNDEF_SYMS_EU = ROOT / "undefined_syms.eu.txt"
 UNDEF_SYMS_US = ROOT / "undefined_syms.us.txt"
 ASM_EU = ROOT / "asm.eu"
-SRC_EU = ROOT / "src.eu"
 
 # Address-encoded splat auto-label: func_<vram>_<rom> / D_<vram>_<rom> (the ROM
 # suffix is optional for single-segment files).
 NAME_RE = re.compile(r"^(?:func|D)_([0-9A-Fa-f]{6,8})(?:_[0-9A-Fa-f]+)?$")
 ALIAS_RE = re.compile(r"^(\w+)\s*=\s*(\w+)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*;\s*$")
 
-# Renaming func_* symbols would require regenerating the checked-in src.eu stubs
+# Renaming func_* symbols would require regenerating the checked-in GLOBAL_ASMs
 # (splat derives GLOBAL_ASM file names from the symbol), so keep it off until the
 # stubs are regenerated alongside.
 RENAME_FUNCTIONS = False
@@ -116,7 +115,7 @@ def collect_shared_symbols() -> tuple[set[str], set[str]]:
     defined: set[str] = set()
     undefined: set[str] = set()
     objs = sorted(SHARED_OBJ_DIR.rglob("*.o"))
-    # The shared files of src.us outside core (shared_overlay_files.txt): their NTSC objects are build/src.us/<file>.o
+    # The shared files of src outside core (shared_overlay_files.txt): their NTSC objects are build/src/<file>.o
     sys.path.insert(0, str(ROOT / "tools"))
     from decomp_common import shared_overlay_files
 
@@ -146,9 +145,6 @@ def collect_eu_names() -> set[str]:
         text = asm.read_text(encoding="utf-8", errors="replace")
         names.update(re.findall(r"\b(?:glabel|dlabel|jal)\s+(\w+)", text))
         names.update(re.findall(r"%(?:hi|lo)\((\w+)\)", text))
-    for c in SRC_EU.rglob("*.c"):
-        text = c.read_text(encoding="utf-8", errors="replace")
-        names.update(re.findall(r"\b([A-Za-z_]\w*)\b", text))
     return names
 
 
@@ -290,7 +286,7 @@ def main() -> int:
     collisions = sorted(n for n in rename_set & eu_names if vram_of(n) is not None)
     if not RENAME_FUNCTIONS:
         # splat names function GLOBAL_ASM stub files after the symbol, so
-        # renaming func_* would break every checked-in src.eu stub path.  Only
+        # renaming func_* would break every checked-in GLOBAL_ASM path.  Only
         # data labels are renamed; function collisions need the stubs regenerated
         # and are handled separately.
         collisions = [n for n in collisions if not n.startswith("func_")]

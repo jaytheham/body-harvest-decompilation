@@ -1,6 +1,6 @@
 # Separate byte-load argument webs without shifting temporary registers
 
-`func_800A03FC_AF3AC` in `src.us/overlay_gameplay/outside/AAA70.c`.
+`func_800A03FC_AF3AC` in `src/overlay_gameplay/outside/AAA70.c`.
 
 Incorrect ASM:
 ```asm

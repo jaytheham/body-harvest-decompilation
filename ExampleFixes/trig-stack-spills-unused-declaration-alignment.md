@@ -1,6 +1,6 @@
 # Trig stack spills: unused declarations and double alignment
 
-Matched `func_800868A4_95854` in `src.us/overlay_gameplay/outside/884C0.c`.
+Matched `func_800868A4_95854` in `src/overlay_gameplay/outside/884C0.c`.
 The initial C generated the exact instruction sequence and registers, but
 the Z coordinate spilled at `sp+0x44` instead of `sp+0x48`, and the angle
 spilled at `sp+0x2C` instead of `sp+0x28`. The frame already had the correct

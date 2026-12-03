@@ -1,14 +1,12 @@
 #!/bin/bash
-# Run from the root of a checkout (src.us present, src.eu optional, git history available), with PY set.
+# Run from the root of a checkout (src present, git history available), with PY set.
 # Checks tools/progress.py --version eu and that the default NTSC run still writes what it wrote before the EU view
 # existed. It asserts invariants, not the numbers of the day:
 #   - the EU json has the keys of the NTSC json plus "version": "eu" and a "note", and the same shapes below them
 #   - total = matched + non_matching + asm_stubs for every file, every segment and overall; segments and overall are
 #     the sums of their files
 #   - the EU core segment has the NTSC core segment's total and no more matched functions
-#   - the EU overlay segments hold no matched function except empty C stubs and the functions of the files that
-#     NTSC shares with PAL (the src.us files of shared_overlay_files.txt: a stub file under src.eu, if there is one,
-#     is checked against its empty functions, a shared file is not)
+#   - the EU files outside core match the shared source manifest
 #   - libultra/sl.c, which NTSC and PAL share, has the same counts on both pages
 #   - the history is empty or a weekly series of at least two points
 #   - the preprocessor evaluation of ifdef / ifndef / [!]defined() on VERSION_US, VERSION_EU and NON_MATCHING gives
@@ -44,6 +42,8 @@ check() {
 quick_args=()
 [ "${QUICK:-0}" = 1 ] && quick_args=(--verify-with-asm)
 
+export PYTHONUTF8=1  # The historical script reads UTF-8 source blobs through git.
+
 # The NTSC runs take longest, so they go first and in the background. The old tool is run from outside tools/, with
 # the vendored tree-sitter on PYTHONPATH.
 git show "$base:tools/progress.py" > "$work/progress_base.py"
@@ -66,7 +66,7 @@ ntsc_definitions = (
 )
 replacements = [
     (r"RE_PRAGMA_GLOBAL_ASM_LINE = re.compile(r'^\s*#pragma\s+GLOBAL_ASM\s*\(')",
-     r"RE_PRAGMA_GLOBAL_ASM_LINE = re.compile(r'^\s*#pragma\s+GLOBAL_ASM\s*\((?!\s*\"src\.us/core/entry\.s\")')"),
+     r"RE_PRAGMA_GLOBAL_ASM_LINE = re.compile(r'^\s*#pragma\s+GLOBAL_ASM\s*\((?!\s*\"src(?:\.us)?/core/entry\.s\")')"),
     ("total_defs = count_function_defs(text)", "total_defs = count_function_defs(_ntsc_definitions(text))"),
     ("total_defs = count_function_defs(blob)", "total_defs = count_function_defs(_ntsc_definitions(blob))"),
     ("def count_function_defs(text: str) -> int:", ntsc_definitions),
@@ -75,6 +75,10 @@ replacements = [
 ]
 path = Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
+text = text.replace('SOURCE_ROOTS = ("src.us", "src/common")', 'SOURCE_ROOTS = ("src",)')
+text = text.replace('src_rels = [d.relative_to(Path(cwd)).as_posix() for d in src_dirs]',
+                    'src_rels = ["src", "src.us"]')
+text = text.replace('"--format=%an|%ae", "--", rel', '"--format=%an|%ae", "--diff-filter=AM", "--", rel, "src.us/" + Path(rel).as_posix()[4:]')
 for old, new in replacements:
     if text.count(old) != 1:
         sys.exit(1)
@@ -194,19 +198,10 @@ if eu_core is not None and us_core is not None:
     check(eu_core["total"] == us_core["total"], "the EU core total equals the US core total")
     check(eu_core["matched"] <= us_core["matched"], "EU core matched is at most US core matched")
 
-empty_function = re.compile(r"^\w[^\n;{}]*\)\s*\{\s*\}", re.MULTILINE)
-for seg_name, seg in eu["segments"].items():
-    if not seg_name.startswith("overlay_"):
-        continue
-    stubs = shared_matched = 0
-    for f in (f for f in eu["files"] if f["segment"] == seg_name):
-        stub_file = repo / "src.eu" / f["path"]
-        if stub_file.is_file():
-            stubs += len(empty_function.findall(stub_file.read_text(encoding="utf-8", errors="replace")))
-        else:
-            shared_matched += f["matched"]  # a file of the NTSC tree that the PAL build compiles too
-    check(seg["matched"] - shared_matched <= stubs,
-          f"{seg_name}: matched ({seg['matched']}, {shared_matched} of them in shared files) is at most its empty C stubs ({stubs}) plus the shared files")
+shared = {line.strip() for line in (repo / "shared_overlay_files.txt").read_text().splitlines()
+          if line.strip() and not line.startswith("#")}
+check({f["path"] for f in eu["files"] if not f["path"].startswith("core/")} == shared,
+      "PAL files outside core agree with the source manifest")
 
 # libultra/sl.c is a file of the NTSC tree that the PAL build compiles, with no version branch: both pages count it
 # alike.
@@ -257,7 +252,7 @@ for description, source, matched, non_matching, asm_stubs in CASES:
         print(f"     got {got}, wanted {want}")
 
 # Handwritten assembly pulled in by GLOBAL_ASM is no stub, in the NTSC and the PAL reading; undecompiled code still is.
-PRAGMA_ENTRY = '#pragma GLOBAL_ASM("src.us/core/entry.s")'
+PRAGMA_ENTRY = '#pragma GLOBAL_ASM("src/core/entry.s")'
 for description, source, stubs in (
     ("the handwritten boot entry", f"{PRAGMA_ENTRY}\n", 0),
     ("an undecompiled function", f"{PRAGMA_US}\n", 1),

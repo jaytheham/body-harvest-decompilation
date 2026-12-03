@@ -17,7 +17,7 @@ You will be given a list of functions to decompile, follow this process:
 3. Only the following directory contents and files are allowed to be changed by subAgents, after a subagent finishes, undo any changes outside of:
 - `/ExampleFixes`
 - `/include`
-- `/src.us`
+- `/src`
 - `symbol_addrs.us.txt`
 - `undefined_syms.us.txt`
 4. Move any variables, structs, or function definitions the subagent added from the C file into the appropriate header file in `include/` (e.g. variables to `variables.us.h`, structs to `structs.h`, and function prototypes to `functions.us.h`).
@@ -30,8 +30,8 @@ If the build fails, add or update a comment above the non-matching function show
 - `asm/matchings`: Readonly - target assembly of functions with a matching C implementation, for reference.
 - `build/`: Readonly - compiled object files and the final ROM image.
 - `tools/`: Readonly - tools for other tasks.
-- `src.us/`: C source files of the NTSC (US) build.
-- `src.us/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
+- `src/`: C source files of the NTSC (US) build.
+- `src/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
 - The overlay files in `shared_overlay_files.txt` (every file of the frontend, inside and outside overlays, the data-only ones included, and the C file of each level overlay) are also compiled into the EU build, so an edit to one changes both ROMs.
 - `include/`: Header files for variables, functions, and structs.
 - `ExampleFixes/`: Hints for decompilation.

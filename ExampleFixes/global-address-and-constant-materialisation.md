@@ -12,7 +12,7 @@ Symptom: `bh.sh check` reports a score in the thousands while `ins_diff.py -nore
 
 Count it directly, no differ needed:
 
-    mips-linux-gnu-objdump -d --no-show-raw-insn build/src.us/<rel>.c.o \
+    mips-linux-gnu-objdump -d --no-show-raw-insn build/src/<rel>.c.o \
       | awk '/<func>:/{f=1;next} f&&/^$/{exit} f' | grep -c 'lui\s*at,0x0'
 
 Measured case: `func_800A2260_B1210` (`overlay_gameplay/outside/AAA70.c`, target 522 instr / ours 552, delta **+30**, asm-differ **9730**). Ours emits **31** `lui $at,0x0` and the base register `$a1` is dead after instruction 161; the target builds `&D_8014F618` once into `$v1` and keeps it for all ~31 accesses. The +30 is exactly those extra `lui`s - not a logic or frame difference (frame `0x70` agrees).

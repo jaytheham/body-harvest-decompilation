@@ -4,8 +4,8 @@ on:
   push:
     branches: [master]
     paths:
-      - 'src.us/**'
-      - 'src.eu/**'
+      - 'src/**'
+      - 'shared_overlay_files.txt'
       - 'tools/progress.py'
       - 'docs/index.html'
       - 'docs/*.html'

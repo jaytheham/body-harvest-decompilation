@@ -34,7 +34,7 @@ void loadLevelData(u8 arg0) { ... }
 
 A `static const` declared inside the function does **not** work: function-local statics are emitted after all of that function's string literals.
 
-Verified on `src.us/core/loader.c` (~90 strings, `build/bh.us.z64: OK` and `build.eu/bh.eu.z64: OK`). Duplicated literals are never merged by IDO, so repeated texts such as `"------------------------------\n"` keep one rodata entry per call site.
+Verified on `src/core/loader.c` (~90 strings, `build/bh.us.z64: OK` and `build.eu/bh.eu.z64: OK`). Duplicated literals are never merged by IDO, so repeated texts such as `"------------------------------\n"` keep one rodata entry per call site.
 
 #### Refinement: the split is "all strings first, then non-string data"
 
@@ -55,6 +55,6 @@ guOrtho(D_8005BB38, 0.0f, 320.0f, 240.0f, 0.0f, -10000.0f, 10000.0f, 1.0f);   //
 
 (the `0.0f`/`320.0f`/`240.0f`/`1.0f` arguments are materialised as immediates, so only `-10000.0f`/`10000.0f` reach `.rodata`.) Deleting the `const f32 D_80037120_37D20[]` / `D_80037124_37D24[]` declarations also means removing their `_R` scalar aliases from `undefined_syms.us.txt` / `undefined_syms.eu.txt`, otherwise ld fails with `undefined symbol ... referenced in expression`.
 
-Keeping the arrays as file-scope declarations at the top of the file instead would have emitted them *before* the level-name strings that the pointer tables now produce, shifting the whole .rodata. Verified on `src.us/core/53F0.c` (`bh.us.z64: OK` and `bh.eu.z64: OK`).
+Keeping the arrays as file-scope declarations at the top of the file instead would have emitted them *before* the level-name strings that the pointer tables now produce, shifting the whole .rodata. Verified on `src/core/53F0.c` (`bh.us.z64: OK` and `bh.eu.z64: OK`).
 
 

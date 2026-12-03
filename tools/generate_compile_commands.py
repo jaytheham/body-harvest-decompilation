@@ -22,11 +22,11 @@ def main():
         "-Iinclude/2.0I",
         "-Iinclude/libc",
         "-Iassets",
-        "-Isrc.us",
-        "-Isrc.us/libultra",
-        "-Isrc.us/libultra/include",
-        "-Isrc.us/libultra/include/PR",
-        "-Isrc.us/libultra/audio",
+        "-Isrc",
+        "-Isrc/libultra",
+        "-Isrc/libultra/include",
+        "-Isrc/libultra/include/PR",
+        "-Isrc/libultra/audio",
         "-D_LANGUAGE_C",
         "-D_FINALROM",
         "-DF3DEX_GBI",
@@ -40,8 +40,7 @@ def main():
     ]
 
     database = []
-    sources = sorted((ROOT / "src.us").rglob("*.c"))
-    sources.extend(sorted((ROOT / "src.eu").rglob("*.c")))
+    sources = sorted((ROOT / "src").rglob("*.c"))
     for source in sources:
         relative = source.relative_to(ROOT).as_posix()
         database.append({
@@ -51,8 +50,7 @@ def main():
         })
 
     headers = sorted((ROOT / "include").rglob("*.h"))
-    headers.extend(sorted((ROOT / "src.us").rglob("*.h")))
-    headers.extend(sorted((ROOT / "src.eu").rglob("*.h")))
+    headers.extend(sorted((ROOT / "src").rglob("*.h")))
     for header in headers:
         relative = header.relative_to(ROOT).as_posix()
         database.append({

@@ -17,7 +17,7 @@
  * this object starts at 0x1000 (see ExampleFixes/scheduler-stack-guards-and-translation-unit-alignment.md).
  */
 #ifndef __clang__
-#pragma GLOBAL_ASM("src.us/core/entry.s")
+#pragma GLOBAL_ASM("src/core/entry.s")
 #endif
 
 /* Shared graphics state (ROM 0x31D20 - 0x31EF0) */

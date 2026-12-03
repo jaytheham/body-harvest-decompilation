@@ -1,6 +1,6 @@
 # Separate player/vehicle webs and fill vector-alignment gaps
 
-`func_800A03FC_AF3AC`, `src.us/overlay_gameplay/outside/AAA70.c`.
+`func_800A03FC_AF3AC`, `src/overlay_gameplay/outside/AAA70.c`.
 
 Incorrect ASM: the vehicle loop used `lui/lw v1` for the global player and `addu v0` for the selected vehicle, while the target used player `v0` / vehicle `v1`. Reusing one pointer local for the alien loop's player and the vehicle loop's array element joined their allocation web. Adding an independent pointer without rearranging declarations increased the frame from `0x180` to `0x188` and shifted all three vector homes by eight.
 

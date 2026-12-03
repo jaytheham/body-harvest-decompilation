@@ -1,14 +1,9 @@
 # EU (PAL) port -- working notes
 
 Objective: build a byte-exact EU ROM (`baserom.eu.z64`, size `0xC00000`, SHA1
-`67750E2E7AB46FEDF65A271AB7F4C7AAD92AE355`), reusing the NA source tree: the C
-under `src.us/core/` is shared between regions (the EU build compiles it with
-`-DVERSION_EU`), and the rest of `src.us/` is NA-only. EU-only C stubs live under
-`src.eu/` and EU assembly and data under `asm.eu/`. The maintainer's stated end
-state is one source tree whose few version differences are switched by `#ifdef`;
-`src.us` is expected to be renamed `src` later (that has not happened) and is
-treated as that tree until then. The port is done when `build.eu/bh.eu.z64`
-reproduces `baserom.eu.z64` byte for byte, without regressing the NA build.
+`67750E2E7AB46FEDF65A271AB7F4C7AAD92AE355`), using one C source tree under `src/`. Both versions compile core and
+the files in `shared_overlay_files.txt`. PAL uses `-DVERSION_EU` and links
+against its own extraction under `asm.eu/` and `assets.eu/`.
 
 ## Current state
 
@@ -28,12 +23,12 @@ Tools in play:
   localises size errors by comparing built objects against the target layout.
 - `tools/gen_eu_symbol_collisions.py` -- emits `eu_` symbol pins (see below).
 - `tools/asm-processor/asm_processor.py --asm-root
-  asm/nonmatchings/core=asm.eu/src.us/core` -- passed by the EU build only, so
+  asm=asm.eu` -- passed by the EU build only, so
   that the one version-neutral `GLOBAL_ASM` pragma of a shared file reads the EU
   extraction; `tests/asm_root_check.sh` checks it. See
   "Sharing a file that still has GLOBAL_ASM" in `docs/pal-vs-na.md`.
-- `tools/progress.py --version eu` -- counts the PAL build (`src.eu` plus the
-  shared `src.us/core`, each file read as the EU build compiles it) into
+- `tools/progress.py --version eu` -- counts the PAL build (the shared manifest plus
+  `src/core`, each file read as the EU build compiles it) into
   `docs/progress.eu.json`, which `docs/eu.html` shows. The default run is the
   NTSC count behind `docs/index.html` and is unchanged.
   `tests/progress_eu_check.sh` checks both.
@@ -45,7 +40,7 @@ removed once the last core file was converted and are in the history at commit
 
 ## Symbol renames (eu_ collisions)
 
-Shared C in `src.us/core/` keeps NA symbol names (`D_<vram>_<rom>`). EU
+Shared C in `src/core/` keeps NA symbol names (`D_<vram>_<rom>`). EU
 auto-labels collide with those names whenever the same name maps to a different
 address in the EU image, so a reference silently binds to the wrong address.
 
@@ -69,7 +64,7 @@ line and accepts only `//` comments; `ld -T` accepts only `/* */`.
 
 - The EU core tail, ROM `0x3F490`-`0x40750`, is byte-identical to NA
   `0x3F460`-`0x40720` (0 of 4800 bytes differ), so the shared
-  `src.us/core/rsp_data.c` uses the same `[344]` array for both versions.
+  `src/core/rsp_data.c` uses the same `[344]` array for both versions.
 - E830's rodata and FD80's rodata are byte-identical between the versions
   (EU `0x38250`-`0x383C0` against NA `0x38220`-`0x38390`). E830's rodata is
   originally occupied `0x30` bytes, followed by three explicit `const f32`

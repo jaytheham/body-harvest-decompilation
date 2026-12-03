@@ -1,6 +1,6 @@
 # Byte local padding and cached array pointers
 
-Matched `func_80091E70_A0E20` in `src.us/overlay_gameplay/outside/9BFF0.c` with IDO 5.3 -O2.
+Matched `func_80091E70_A0E20` in `src/overlay_gameplay/outside/9BFF0.c` with IDO 5.3 -O2.
 
 The instruction sequence and registers matched with direct `alienInstances[arg0]` and `alienTypes[specIndex]` accesses, but the attack flag and speed spilled to the wrong byte/halfword offsets. The matching declaration order is:
 

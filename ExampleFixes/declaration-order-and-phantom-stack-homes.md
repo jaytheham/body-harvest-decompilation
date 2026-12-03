@@ -46,7 +46,7 @@ Declaring `s32 pad; s16 sp48[2]; s8 sp47; s32 pad2[3];` places the array and byt
 
 ## 5. A declared-but-unused local reserves a phantom home (cheap, no instruction cost)
 
-`func_800FD510_10C4C0` (`src.us/overlay_gameplay/outside/101840.c`, 210 instr): asm-differ **812**. The body is instruction-identical to the target except (a) the WAS-audio flag local lands at `0x28(sp)` where the target has `0x2C(sp)` and never touches `0x28`, and (b) a register band is shifted (the target computes `&vehicleInstances[...]` in `t3/t4/t5`, ours in `a0/t3/t4`, adding one `move a0,a1`). Three fixes, all required:
+`func_800FD510_10C4C0` (`src/overlay_gameplay/outside/101840.c`, 210 instr): asm-differ **812**. The body is instruction-identical to the target except (a) the WAS-audio flag local lands at `0x28(sp)` where the target has `0x2C(sp)` and never touches `0x28`, and (b) a register band is shifted (the target computes `&vehicleInstances[...]` in `t3/t4/t5`, ours in `a0/t3/t4`, adding one `move a0,a1`). Three fixes, all required:
 
 1. Declare `s32 wasAudioActive;` **before** `s16 vehicleGroup;` -> 812 -> 800, and the slots agree.
 2. Keep `s16 vehicleGroup;` declared but **never used** -> reproduces the target's untouched `0x28` slot at no instruction cost; frame `0x38` in both.
@@ -56,7 +56,7 @@ Confirmed both ways: `bh.sh check func_800FD510_10C4C0` -> 0 and `bh.sh gate` ->
 
 ### Inverse instance: a *redundant but used* temp charges a frame slot too
 
-`func_802DBCB0_1F49C0` (`src.us/overlay_level/java/1ED9E0.c`, 75 instr, no marker): everything matched register-for-register (`allblocks ... delta +0`, 75 = 75) but the score sat at **58**; target frame `-0x28`, ours `-0x30` (`sw a0,0x28(sp)` vs `0x30(sp)`, and the cfe pointer spill `0x20(sp)` vs `0x24(sp)`). Cause: a declared temp holding a sub-expression **used twice** still gets a home (`u32 temp_t5 = ((u32)buildingInstances[new_var].unk8) >> 0xC;` used in two tests). Inlining the expression at both uses restores the frame and took **58 -> 0** on the first compile.
+`func_802DBCB0_1F49C0` (`src/overlay_level/java/1ED9E0.c`, 75 instr, no marker): everything matched register-for-register (`allblocks ... delta +0`, 75 = 75) but the score sat at **58**; target frame `-0x28`, ours `-0x30` (`sw a0,0x28(sp)` vs `0x30(sp)`, and the cfe pointer spill `0x20(sp)` vs `0x24(sp)`). Cause: a declared temp holding a sub-expression **used twice** still gets a home (`u32 temp_t5 = ((u32)buildingInstances[new_var].unk8) >> 0xC;` used in two tests). Inlining the expression at both uses restores the frame and took **58 -> 0** on the first compile.
 
 ## 6. Phantom 2-byte slot between a 4-byte array and a scalar (sp34/sp38 pattern)
 

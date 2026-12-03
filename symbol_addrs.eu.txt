@@ -288,7 +288,7 @@ func_8001A598_1B198 = 0x8001A5C8;
 func_8001A650_1B250 = 0x8001A680;
 func_8001A7A0_1B3A0 = 0x8001A7D0;
 func_8001A828_1B428 = 0x8001A858;
-// core/12C80 (shared from src.us/core/12C80.c): NA names at EU addresses (NA + 0x30).
+// core/12C80 (shared from src/core/12C80.c): NA names at EU addresses (NA + 0x30).
 __dummy = 0x80013488;
 func_80012080_12C80 = 0x800120B0;
 func_80012128_12D28 = 0x80012158;
@@ -379,7 +379,7 @@ n_alSynFreeFX = 0x80013818;
 osBbUsbDevGetHandle = 0x80014230;
 playInventoryMusic = 0x80013624;
 playMapMusic = 0x800135DC;
-// core/loader (shared from src.us/core/loader.c): NA names at EU addresses (NA + 0x30).
+// core/loader (shared from src/core/loader.c): NA names at EU addresses (NA + 0x30).
 __osInitialize_emu = 0x80011914;
 debug_printModelSegmentEnd = 0x80011C9C;
 debug_printModelSegmentStart = 0x80011C64;
@@ -419,9 +419,9 @@ loadFrontendData = 0x80011624;
 loadLevel = 0x800107E4;
 loadLevelCode = 0x8001170C;
 loadLevelData = 0x80010900;
-// core/1B060 (shared from src.us/core/1B060.c): NA names at EU addresses (NA + 0x30).
+// core/1B060 (shared from src/core/1B060.c): NA names at EU addresses (NA + 0x30).
 func_8001A460_1B060 = 0x8001A490;
-// core/E830 (shared from src.us/core/E830.c): NA names at EU addresses (NA + 0x30).
+// core/E830 (shared from src/core/E830.c): NA names at EU addresses (NA + 0x30).
 func_8000DC30_E830 = 0x8000DC60;
 func_8000DC9C_E89C = 0x8000DCCC;
 func_8000DCCC_E8CC = 0x8000DCFC;
@@ -432,7 +432,7 @@ setProjectionDimensions = 0x8000E4E0;
 func_8000E4C4_F0C4 = 0x8000E4F4;
 func_8000E52C_F12C = 0x8000E55C;
 func_8000E53C_F13C = 0x8000E56C;
-// core/17EE0 (shared from src.us/core/17EE0.c): NA names at EU addresses (NA + 0x30).
+// core/17EE0 (shared from src/core/17EE0.c): NA names at EU addresses (NA + 0x30).
 func_800172E0_17EE0 = 0x80017310;
 func_80017394_17F94 = 0x800173C4;
 func_80017490_18090 = 0x800174C0;
@@ -461,7 +461,7 @@ func_8001A130_1AD30 = 0x8001A160;
 func_8001A160_1AD60 = 0x8001A190;
 func_8001A37C_1AF7C = 0x8001A3AC;
 myfree = 0x8001A478;
-// core/AD60 (shared from src.us/core/AD60.c): NA names at EU addresses (NA + 0x30).
+// core/AD60 (shared from src/core/AD60.c): NA names at EU addresses (NA + 0x30).
 func_8000A160_AD60 = 0x8000A190;
 func_8000A2B8_AEB8 = 0x8000A2E8;
 func_8000A3DC_AFDC = 0x8000A40C;
@@ -495,7 +495,7 @@ jtbl_80037478_38078 = 0x800374A8;
 jtbl_80037490_38090 = 0x800374C0;
 jtbl_80037560_38160 = 0x80037590;
 jtbl_80037588_38188 = 0x800375B8;
-// core/1050 (shared from src.us/core/1050.c): NA names at EU addresses (the code sits at the same
+// core/1050 (shared from src/core/1050.c): NA names at EU addresses (the code sits at the same
 // address in both versions, so these are the addresses the NA names already carry).
 func_80000450_1050 = 0x80000450;
 func_80000730_1330 = 0x80000730;
@@ -557,7 +557,7 @@ func_80004498_5098 = 0x80004498;
 func_800044D4_50D4 = 0x800044D4;
 // core/1050 hand-written jump table at its EU address (NA + 0x30).
 jtbl_80036C8C_3788C = 0x80036CBC;
-// core/53F0 (shared from src.us/core/53F0.c): NA names at EU addresses (the same address up to and including
+// core/53F0 (shared from src/core/53F0.c): NA names at EU addresses (the same address up to and including
 // func_80006DDC_79DC, which is 0x38 bytes longer in EU; NA + 0x38 after it).
 func_800047F0_53F0 = 0x800047F0;
 func_800047FC_53FC = 0x800047FC;
@@ -656,7 +656,7 @@ __osContRamRead = 0x800271E0; // type:func
 __osPiGetAccess = 0x80028EE0; // type:func
 __osPiRelAccess = 0x80028F24; // type:func
 __osPfsGetStatus = 0x8002D550; // type:func
-// overlay_gameplay/frontend/52690 (shared from src.us/overlay_gameplay/frontend/52690.c): NTSC function names at their PAL
+// overlay_gameplay/frontend/52690 (shared from src/overlay_gameplay/frontend/52690.c): NTSC function names at their PAL
 // addresses (the PAL code of this file is 0x7C0 after the NTSC code).
 func_800821E0_52690 = 0x800829A0; // type:func rom:0x52E50
 func_800823C8_52878 = 0x80082B88; // type:func rom:0x53038
@@ -762,7 +762,7 @@ func_8008FD9C_6024C = 0x8009055C; // type:func rom:0x60A0C
 func_8008FDF0_602A0 = 0x800905B0; // type:func rom:0x60A60
 func_8008FE98_60348 = 0x80090658; // type:func rom:0x60B08
 func_80090648_60AF8 = 0x80090E08; // type:func rom:0x612B8
-// overlay_level/greece (shared from src.us/overlay_level/greece/18D7E0.c): NTSC function names at their PAL addresses
+// overlay_level/greece (shared from src/overlay_level/greece/18D7E0.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
 func_802D4CD0_18D7E0 = 0x802D4D10; // type:func rom:0x18E340
 func_802D4E28_18D938 = 0x802D4E68; // type:func rom:0x18E498
@@ -828,7 +828,7 @@ func_802DC98C_19549C = 0x802DC9CC; // type:func rom:0x195FFC
 func_802DC9FC_19550C = 0x802DCA3C; // type:func rom:0x19606C
 func_802DCA6C_19557C = 0x802DCAAC; // type:func rom:0x1960DC
 OnDeathHandlerCrabBoss = 0x802DCB1C; // type:func rom:0x19614C
-// overlay_level/java (shared from src.us/overlay_level/java/1ED9E0.c): NTSC function names at their PAL addresses
+// overlay_level/java (shared from src/overlay_level/java/1ED9E0.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
 func_802D4CD0_1ED9E0 = 0x802D4D10; // type:func rom:0x1EE540
 func_802D4DB0_1EDAC0 = 0x802D4DF0; // type:func rom:0x1EE620
@@ -931,7 +931,7 @@ func_802DFCA8_1F89B8 = 0x802DFCE8; // type:func rom:0x1F9518
 func_802DFD80_1F8A90 = 0x802DFDC0; // type:func rom:0x1F95F0
 func_802DFF90_1F8CA0 = 0x802DFFD0; // type:func rom:0x1F9800
 func_802E01A0_1F8EB0 = 0x802E01E0; // type:func rom:0x1F9A10
-// overlay_level/america (shared from src.us/overlay_level/america/254410.c): NTSC function names at their PAL addresses
+// overlay_level/america (shared from src/overlay_level/america/254410.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
 func_802D4CD0_254410 = 0x802D4D10; // type:func rom:0x254F70
 func_802D4DD4_254514 = 0x802D4E14; // type:func rom:0x255074
@@ -1007,7 +1007,7 @@ func_802DECAC_25E3EC = 0x802DECEC; // type:func rom:0x25EF4C
 func_802DED4C_25E48C = 0x802DED8C; // type:func rom:0x25EFEC
 func_802DEE40_25E580 = 0x802DEE80; // type:func rom:0x25F0E0
 func_802DEED4_25E614 = 0x802DEF14; // type:func rom:0x25F174
-// overlay_level/comet (shared from src.us/overlay_level/comet/318E20.c): NTSC function names at their PAL addresses
+// overlay_level/comet (shared from src/overlay_level/comet/318E20.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
 func_802D4CD0_318E20 = 0x802D4D10; // type:func rom:0x319980
 func_802D4DA8_318EF8 = 0x802D4DE8; // type:func rom:0x319A58
@@ -1131,7 +1131,7 @@ func_802E4774_3288C4 = 0x802E47B4; // type:func rom:0x329424
 func_802E4918_328A68 = 0x802E4958; // type:func rom:0x3295C8
 func_802E4ACC_328C1C = 0x802E4B0C; // type:func rom:0x32977C
 func_802E4CB4_328E04 = 0x802E4CF4; // type:func rom:0x329964
-// overlay_level/siberia (shared from src.us/overlay_level/siberia/2B7100.c): NTSC function names at their PAL addresses
+// overlay_level/siberia (shared from src/overlay_level/siberia/2B7100.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
 func_802D4CD0_2B7100 = 0x802D4D10; // type:func rom:0x2B7C60
 func_802D4DCC_2B71FC = 0x802D4E0C; // type:func rom:0x2B7D5C
@@ -1228,7 +1228,7 @@ func_802E0B08_2C2F38 = 0x802E0B48; // type:func rom:0x2C3A98
 func_802E0CF8_2C3128 = 0x802E0D38; // type:func rom:0x2C3C88
 func_802E0D20_2C3150 = 0x802E0D60; // type:func rom:0x2C3CB0
 func_802E0D48_2C3178 = 0x802E0D88; // type:func rom:0x2C3CD8
-// overlay_gameplay_inside (shared from src.us): NTSC function names at their PAL addresses (the PAL overlay is 0x30 after the NTSC one in memory).
+// overlay_gameplay_inside (shared from src): NTSC function names at their PAL addresses (the PAL overlay is 0x30 after the NTSC one in memory).
 func_800705E0_1586A0 = 0x80070610; // type:func rom:0x159200
 func_80071F08_159FC8 = 0x80071F38; // type:func rom:0x15AB28
 func_80072300_15A3C0 = 0x80072330; // type:func rom:0x15AF20
@@ -1304,7 +1304,7 @@ func_8008B594_173654 = 0x8008B5C4; // type:func rom:0x1741B4
 func_8008BD18_173DD8 = 0x8008BD48; // type:func rom:0x174938
 func_8008C8A4_174964 = 0x8008C8D4; // type:func rom:0x1754C4
 func_8008CF2C_174FEC = 0x8008CF5C; // type:func rom:0x175B4C
-// overlay_gameplay_outside (shared from src.us): NTSC function names at their PAL addresses (the PAL overlay is 0x30 after the NTSC one in memory).
+// overlay_gameplay_outside (shared from src): NTSC function names at their PAL addresses (the PAL overlay is 0x30 after the NTSC one in memory).
 func_80076A10_859C0 = 0x80076A40; // type:func rom:0x86520
 func_800770D8_86088 = 0x80077108; // type:func rom:0x86BE8
 func_800772EC_8629C = 0x8007731C; // type:func rom:0x86DFC
@@ -1558,7 +1558,7 @@ func_801358E8_144898 = 0x80135918; // type:func rom:0x1453F8
 func_80135D44_144CF4 = 0x80135D74; // type:func rom:0x145854
 DisplaySignposts = 0x80136610; // type:func rom:0x1460F0
 func_80136B50_145B00 = 0x80136B80; // type:func rom:0x146660
-// overlay_gameplay/frontend/40720 (shared from src.us): NTSC function names at their PAL addresses (the PAL code of this
+// overlay_gameplay/frontend/40720 (shared from src): NTSC function names at their PAL addresses (the PAL code of this
 // file is 0x30 to 0x7C0 after the NTSC code). The functions that differ in PAL are named too: their PAL assembly is
 // what the shared file includes for PAL.
 func_80070270_40720 = 0x800702A0; // type:func rom:0x40750

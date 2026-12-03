@@ -37,5 +37,5 @@ def apply(config, args):
     config['baseimg'] = f'baserom.{version}.z64'
     config['myimg'] = f'{build_dir}/{basename}.{version}.z64'
     config['mapfile'] = f'{build_dir}/{basename}.{version}.map'
-    config['source_directories'] = ['src', f'src.{version}', 'include']
+    config['source_directories'] = ['src', 'include']
     config["makeflags"] = [f"VERSION={version}"]

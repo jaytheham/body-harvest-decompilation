@@ -7,7 +7,7 @@ code is the same.  This tool reads the extracted assembly of both versions BEFOR
 functions, compares them instruction by instruction, and prints what to add.
 
     python tools/overlay_pairs.py --us-dir overlay_gameplay/frontend/52690 \
-        --eu-dir overlay_gameplay/frontend/52E50 --us-obj build/src.us/overlay_gameplay/frontend/52690.c.o
+        --eu-dir overlay_gameplay/frontend/52E50 --us-obj build/src/overlay_gameplay/frontend/52690.c.o
 
 --us-dir names the NTSC functions: every ``.s`` file of ``asm/matchings/<dir>`` and ``asm/nonmatchings/<dir>``.
 --eu-dir (repeatable, in address order) names the PAL stubs that cover the same code: ``asm.eu/nonmatchings/<dir>``
@@ -238,7 +238,7 @@ def defined_by_other_shared_objects(root: Path, own: Path | None) -> dict[str, s
     nm = find_nm()
     found: dict[str, str] = {}
     for entry in shared:
-        obj = root / "build" / "src.us" / (entry + ".o")
+        obj = root / "build" / "src" / (entry + ".o")
         if not obj.is_file() or (own is not None and obj.resolve() == own.resolve()):
             continue
         out = subprocess.run([nm, str(obj)], capture_output=True, text=True, check=True).stdout

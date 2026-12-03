@@ -542,7 +542,7 @@ D_802D4AD0 = 0x802D4B10;
    the other libultra files now that the shared object owns the data under its NTSC name. */
 D_80034E00_35A00 = alGlobals;
 
-/* Names that the NA symbol files gained for the functions matched in src.us/core since this port began:
+/* Names that the NA symbol files gained for the functions matched in src/core since this port began:
    the NA name at its EU address (NA + 0x30 in the core), or an alias of a name that is already here. */
 D_800476C8_words = D_800476C8;
 D_800476C8 = 0x800476F8;

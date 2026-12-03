@@ -8,7 +8,7 @@ Deleting the placeholder jump table and compiling the C switch put the generated
 table after those later constants, at 0x153D50.
 
 The working layout separates the later constants into
-`src.us/overlay_gameplay/outside/101840_rodata.c` and gives that unit a rodata
+`src/overlay_gameplay/outside/101840_rodata.c` and gives that unit a rodata
 segment at 0x153B50 in `bh.us.yaml`. Their declarations remain in
 `include/variables.us.h`. The original unit emits the preceding constants,
 the generated table, and its alignment padding; the new unit supplies the
