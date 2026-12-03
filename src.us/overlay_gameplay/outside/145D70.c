@@ -15,9 +15,6 @@ Struct_80140D10 D_80140D10_14FCC0 = {{
 	0x00FE, 0x00FA, -1, 0x0100, 0x0101, -1, 0x00EB,
 }};
 
-u8 D_80140D2C_14FCDC = 0;
-u8 D_80140D30_14FCE0[16] = {0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
-
 f32 func_80136DC0_145D70(s16 arg0, s16 arg1, s16 arg2) {
 	f32 temp_f0;
 	f32 temp_f2;
@@ -168,6 +165,7 @@ void func_80137368_146318(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 
 // Play alien sounds?
 void func_80137468_146418(s32 arg0, s32 arg1) {
+	static u8 D_80140D2C_14FCDC = 0;
 	s32 temp_v1;
 	s32 temp_v2;
 	s32 temp_v3;
@@ -179,7 +177,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 
 	if (D_8006AB88 != 0) {
 		random = func_800038E0_44E0();
-		D_80140D2C_14FCDC = D_80140D2C_ReadInitial + 1;
+		D_80140D2C_14FCDC = D_80140D2C_14FCDC + 1;
 		if (arg1 < 0x64) {
 			switch (arg1) {
 			case 1:
@@ -227,7 +225,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 				return;
 			case 0xB:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(&alienInstances[arg0], (s16)(D_80140D2C_ReadPair[0] % 2) + 0xAC, alien->unk0,
+				func_801371B8_146168(&alienInstances[arg0], (s16)(D_80140D2C_14FCDC % 2) + 0xAC, alien->unk0,
 					alien->unk2, alien->unk4, -1.0f);
 				return;
 			case 0xC:
@@ -299,7 +297,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 				return;
 			case 0x20:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, D_80140D2C_ReadTriple[0] % 3 + 0xEE, alien->unk0, alien->unk2,
+				func_80137130_1460E0(0, D_80140D2C_14FCDC % 3 + 0xEE, alien->unk0, alien->unk2,
 					alien->unk4);
 				return;
 			case 0x21:
@@ -589,6 +587,8 @@ case 0x1FB:
 		}
 	}
 }
+
+u8 D_80140D30_14FCE0[16] = {0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
 
 void func_80139018_147FC8(s32 arg0) {
 

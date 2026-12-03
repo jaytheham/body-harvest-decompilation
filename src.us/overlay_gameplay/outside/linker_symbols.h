@@ -341,15 +341,5 @@ extern u8 D_802D48CF;
 extern u16 D_802D48D0[0x26];
 extern u16 D_802D4AD0[256];
 extern u32 jtbl_801411A8[];
-extern u8 D_80160058_W;
-extern u8 D_8016006C_W;
-extern s32 D_80160070_INIT;
-extern u8 D_8016006C_RESET;
-extern s32 D_80160070_FIRST;
-extern s32 D_80160070_LIMIT;
-extern u8 D_8016006D_W;
-extern s16 D_8013D534_14C4E4_Update;
-extern Unk80146688 *D_8013D528_14C4D8_Label;
-extern Unk80146688 *D_8013D528_14C4D8_Color;
 
 #endif

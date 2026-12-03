@@ -19,29 +19,9 @@ extern u8 D_505A4A0[];
 extern Lights1 D_80140C30_14FBE0;
 extern TextAnimationScale D_80140C68_14FC18;
 extern s32 D_80140C84_W;
-extern u32 D_80140CC0_14FC70;
-extern s32 D_80140CDC_14FC8C;
-/* Distinct write views preserve folded state stores in func_80131280_140230. */
-extern s32 D_80140CB4_W;
-extern s32 D_80140CB8_W;
-extern s32 D_80140CBC_W;
-extern s32 D_80140CC0_W;
-extern s32 D_80140CC4_W;
-extern s32 D_80140CC8_W;
-extern s32 D_80140CC8_W_BUTTON;
-extern s32 D_80140CCC_W;
-extern s32 D_80140CD0_W;
-extern s32 D_80140CD4_W_BUTTON;
-extern s32 D_80140CDC_W_DEC;
-extern s32 D_80140CDC_W_RESET;
 extern u8 D_8015FF80;
 extern s32 D_8015FF90[];
-extern u8 D_80160058;
-extern s32 D_8016005C;
 extern s32 D_80160060;
-extern u8 D_8016006C;
 extern u8 D_8016006D;
-extern s32 D_80160070;
-extern u32 D_80140CB0_W_BUTTON;
 
 #endif

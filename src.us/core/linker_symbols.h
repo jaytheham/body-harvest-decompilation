@@ -241,6 +241,5 @@ extern s8 D_8006C56E;
 extern u16 D_8006C6C4;
 extern u16 D_8006C6C6;
 extern u8 D_800481BC; // alienInstances[0].unk24
-extern s32 D_80052AD8_MapWrite;
 
 #endif

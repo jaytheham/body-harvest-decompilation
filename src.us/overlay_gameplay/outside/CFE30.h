@@ -270,10 +270,6 @@ extern u8 D_8013E2EC_14D29C[8];
 extern s32 D_8013E2F4_14D2A4[5];
 extern s32 D_8013E308_14D2B8[5];
 extern u8 D_8013E344_14D2F4;
-extern s16 D_8013E3F4_14D3A4;
-extern s16 D_8013E3F4_W;
-extern s16 D_8013E3F8_14D3A8;
-extern s16 D_8013E3F8_W;
 extern LaserEntry D_80152D00[64]; /* laser/beam effect pool (0x600 bytes) */
 extern Unk800E614CFxSlot D_80153300[4];
 extern Unk800E614CFxSlot D_80153300_slotView[4]; /* Same storage; separate compiler address view. */

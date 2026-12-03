@@ -436,8 +436,6 @@ s16 D_80031634_32234[] = {
 	986, 993, 968, 992, 986, 996, 980, 995, 988, 992,
 };
 
-u16 D_80031648_32248 = 0;
-
 void func_80005844_6444(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	guOrtho(D_8005BB38, -1.0f, 1.0f, -1.0f, 1.0f, -10.0f, 10.0f, 1.0f);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_LOAD | G_MTX_PROJECTION);
@@ -1510,8 +1508,8 @@ s32 func_80008C44_9844(s32 arg0) {
 
 void func_80008CA8_98A8(int arg0) {
 	Unk80052B40 sp;
-	int frame;
-	u16 nextFrame;
+	static u16 frame = 0;
+	s32 pad;
 	Gfx *primitive;
 
 	guOrtho(D_8005BB38, 0.0f, 320.0f, 240.0f, 0.0f, -10000.0f, 10000.0f, 1.0f);
@@ -1529,7 +1527,6 @@ void func_80008CA8_98A8(int arg0) {
 	{
 		Gfx *packet = D_8005BB2C++;
 		packet->words.w0 = 0xFB000000;
-		frame = D_80031648_32248;
 		packet->words.w1 = _SHIFTL(((0x32 - ((frame / 5) % 100)) >= 0 ? (0x32 - ((frame / 5) % 100)) : -(0x32 - ((frame / 5) % 100))) + 0x1E, 24, 8) | _SHIFTL(((0x1E - ((frame / 4) % 60)) >= 0 ? (0x1E - ((frame / 4) % 60)) : -(0x1E - ((frame / 4) % 60))) + 0x19, 16, 8) | _SHIFTL((0x14 - ((frame / 10) % 20) >= 0 ? 0x14 - ((frame / 10) % 20) : -(0x14 - ((frame / 10) % 20))) + 0x14, 8, 8) | 0xFF;
 	}
 	if (!arg0) {
@@ -1553,10 +1550,8 @@ void func_80008CA8_98A8(int arg0) {
 		D_800313E4_31FE4 = 0;
 	}
 	func_80005110_5D10(0x140, 0xF0, 0xFF, 0xFF, 0xFF);
-	nextFrame = D_80031648_32248 + 1;
-	D_80031648_32248_W = nextFrame;
-	if (nextFrame >= 0xFA1) {
-		D_80031648_32248_Reset = 0;
+	if (++frame >= 0xFA1) {
+		frame = 0;
 	}
 }
 

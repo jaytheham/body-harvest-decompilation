@@ -4,7 +4,7 @@
 
 -> `correct ASM`: The camera mode zero store uses `sh a3,0(t5)`, and the orbit frame branch uses `bgez v0`.
 
-`incorrect ASM`: In the same function, the camera mode zero keyframe loads at `0xFF80C`â€“`0xFF814` used `v0`, `a0`, and `a1` for the X, Y, and Z coordinates.
+`incorrect ASM`: In the same function, the camera mode zero keyframe loads at `0xFF80C`–`0xFF814` used `v0`, `a0`, and `a1` for the X, Y, and Z coordinates.
 
 -> `code changed`: Compare `targetY` with `entry->targetY` twice after loading the three keyframe coordinates and before the first target-coordinate store. Join the comparisons with logical OR and leave the conditional body empty.
 
