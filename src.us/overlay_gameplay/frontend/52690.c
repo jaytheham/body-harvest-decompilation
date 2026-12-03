@@ -620,7 +620,7 @@ s16 func_80083D50_54200(u8 arg0) {
 
 // Frees a D_800DE840 linked-list entry and updates its parent chain.
 void func_80083DBC_5426C(s16 arg0, u8 arg1) {
-	UnkFB6F8Entry *parent;
+	EffectSlot *parent;
 	s32 temp_a3;
 	s16 temp_v1;
 	Unk800DE840 *temp_a1;
@@ -644,7 +644,7 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 		case 1:
 			parent->unk6 = temp_v1;
 			parent->unk8 = temp_v1;
-			temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
+			temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 			break;
 
 		case 2:
@@ -652,14 +652,14 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 			tail = -5;
 			temp_v1 = D_800DE840[arg0].unk6;
 			if (temp_v1 == head) {
-				temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
+				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 				parent->unk6 = D_800DE840[arg0].unk4;
 				temp_a1 = &D_800DE840[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
 			} else if (D_800DE840[arg0].unk4 == tail) {
 				parent->unk8 = temp_v1;
-				temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
+				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 				temp_a1 = &D_800DE840[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
@@ -674,13 +674,13 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 				temp_idx = D_800DE840[arg0].unk4;
 				parent->unk6 = temp_idx;
 				D_800DE840[temp_idx].unk6 = head;
-				temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
+				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 			} else {
 				temp_idx = D_800DE840[arg0].unk4;
 				if (temp_idx == tail) {
 					parent->unk8 = temp_v1;
 					D_800DE840[temp_v1].unk4 = tail;
-					temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
+					temp_a3 = ((volatile EffectSlot *)parent)->unk4;
 				} else {
 					D_800DE840[temp_idx].unk6 = temp_v1;
 					D_800DE840[D_800DE840[arg0].unk6].unk4 = D_800DE840[arg0].unk4;
@@ -897,7 +897,7 @@ void func_8008472C_54BDC(u8 arg0) {
 // Renders a 3D particle ring/aura effect using alpha-blended triangles
 void func_800847E4_54C94(u8 arg0) {
 	u8 color[3];
-	UnkFB6F8Entry *entry130;
+	EffectSlot *entry130;
 	Unk800DE840 *entry840;
 	FrontendAuraPayload *payload;
 	Vec3f vecA;
@@ -2254,7 +2254,7 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 // Updates child colors, growth, and lifetime; removes expired particles.
 void func_800894A0_59950(u8 arg0) {
-	UnkFB6F8Entry *entry130;
+	EffectSlot *entry130;
 	u8 *headBytes;
 	FrontendChildParticleState *pos;
 	s16 idx;
@@ -2701,7 +2701,7 @@ void func_8008A928_5ADD8(u8 arg0) {
 	Gfx *gfx;
 	Unk800DE840 *entry;
 	FrontendBillboardParticle *first;
-	FrontendBillboardColors *colors;
+	EffectEmitterColorState *colors;
 	s16 idx;
 	s16 headerIdx;
 	s16 firstIdx;
@@ -2729,7 +2729,7 @@ void func_8008A928_5ADD8(u8 arg0) {
 		gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(D_100D700), G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 		gDPPipeSync(D_8005BB2C++);
 
-		colors = (FrontendBillboardColors *)&entry->unk8;
+		colors = (EffectEmitterColorState *)&entry->unk8;
 
 		while ((idx != -6) && (idx != -5)) {
 			FrontendBillboardParticle *cur = (FrontendBillboardParticle *)&D_800DE840[idx];
@@ -2737,17 +2737,17 @@ void func_8008A928_5ADD8(u8 arg0) {
 			{
 				gfx = D_8005BB2C++;
 				gfx->words.w0 = _SHIFTL(G_SETPRIMCOLOR, 24, 8);
-				gfx->words.w1 = _SHIFTL(colors->primitive[1], 16, 8) |
-					_SHIFTL(colors->primitive[2], 8, 8) |
-					_SHIFTL(colors->primitive[0], 24, 8) |
+				gfx->words.w1 = _SHIFTL(colors->primitiveChannels[1], 16, 8) |
+					_SHIFTL(colors->primitiveChannels[2], 8, 8) |
+					_SHIFTL(colors->primitiveChannels[0], 24, 8) |
 					_SHIFTL(cur->alpha, 0, 8);
 			}
 			{
 				gfx = D_8005BB2C++;
 				gfx->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8);
-				gfx->words.w1 = _SHIFTL(colors->environment[1], 16, 8) |
-					_SHIFTL(colors->environment[2], 8, 8) |
-					_SHIFTL(colors->environment[0], 24, 8) |
+				gfx->words.w1 = _SHIFTL(colors->environmentChannels[1], 16, 8) |
+					_SHIFTL(colors->environmentChannels[2], 8, 8) |
+					_SHIFTL(colors->environmentChannels[0], 24, 8) |
 					_SHIFTL(cur->alpha, 0, 8);
 			}
 			gDPPipeSync(D_8005BB2C++);
@@ -2868,7 +2868,7 @@ void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 // AI - Controls type-7 particle lifecycle: stop updates or free entirely
 void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
-	UnkFB6F8Entry *entry;
+	EffectSlot *entry;
 
 	if (arg0 < 0x96) {
 		entry = &D_800DE130[arg0];
@@ -2892,7 +2892,7 @@ void func_8008B264_5B714(u8 arg0) {
 	u8 id;
 	s16 idx;
 	s16 nextIdx;
-	UnkFB6F8Entry *entry;
+	EffectSlot *entry;
 	Unk800DE840 *node;
 	Unk8008B264NodeSub *nodeSub;
 

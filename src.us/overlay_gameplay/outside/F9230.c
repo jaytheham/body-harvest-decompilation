@@ -1885,7 +1885,7 @@ s32 func_800EF0B0_FE060(s32 arg0)
 // This checks the player modifier and writes values that cause either
 // normal or black adam to be rendered
 void func_800EF14C_FE0FC(VehicleInstance *arg0) {
-	Unk80052B40_fp spAC;
+	Vec3i spAC;
 	Unk80052B40 spA8;
 	s16 sp9C[3];
 	Unk80052B40 spA4;
@@ -1914,14 +1914,14 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			func_800039D0_45D0(&spA8, &spA4, (Unk80052B40 *)sp9C, D_8005BB38);
 			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-			spAC.unk0 = 0;
-			spAC.unk8 = 0;
-			spAC.unk4 = D_80157600.unkC * 65536.0f;
+			spAC.x = 0;
+			spAC.z = 0;
+			spAC.y = D_80157600.unkC * 65536.0f;
 			spA4.unk0 = D_80157600.unk2 * 8;
 			spA4.unk2 = D_80157600.unk4 * 8;
 			spA4.unk4 = D_80157600.unk0 * 8;
 
-			func_8000C81C_D41C(&spAC.unk0, (s16 *)&spA4, NULL, D_8005BB38);
+			func_8000C81C_D41C(&spAC.x, (s16 *)&spA4, NULL, D_8005BB38);
 			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
 			gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));

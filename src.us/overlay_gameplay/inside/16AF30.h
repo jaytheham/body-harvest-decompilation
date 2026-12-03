@@ -69,7 +69,7 @@ extern s8 D_800FB6E5;
 extern s8 D_800FB6E6;
 extern Vec3s D_800FB6E8;
 extern Vec3s D_800FB6F0;
-extern UnkFB6F8Entry D_800FB6F8[0xF];
+extern EffectSlot D_800FB6F8[0xF];
 extern s16 D_800FB6FE[][6];
 extern s16 D_800FB702;
 extern s16 D_800FB782;

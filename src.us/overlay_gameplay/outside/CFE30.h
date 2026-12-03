@@ -307,10 +307,10 @@ extern u8 D_8013E408_14D3B8;
 extern VehicleSpawnOffset D_8013DB10_14CAC0[4][23];
 extern s8 D_80154080;
 extern EffectRgb D_80154082;
-extern Unk801541F8Entry D_80154088[]; // Special effects
+extern EffectSlot D_80154088[]; // Special effects
 extern Unk8015408EEntry D_8015408E[];
 extern EffectRgb D_801541F0;
-extern Unk801541F8Entry D_801541F8[];
+extern EffectSlot D_801541F8[];
 extern s16 D_801541FE;
 extern s16 D_8015420A;
 extern u8 D_80154214;
@@ -353,7 +353,7 @@ extern Unk800311A0 D_80156EDC;
 extern Unk800311A0 D_80156EE4;
 extern EffectParticleConfig D_8013DFF4_14CFA4[15];
 extern u32 D_8013E0C0_14D070[15];
-extern Unk80052B40_fp D_8013E0FC_14D0AC;
+extern EffectColorPalette D_8013E0FC_14D0AC;
 extern u8 D_8013E06C_14D01C[0x3C];
 extern UnkFC8E8Entry D_80156EF0[];
 extern u8 D_80157530;

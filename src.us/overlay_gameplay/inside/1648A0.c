@@ -1861,7 +1861,7 @@ void DrawPlayerShadow(void *arg0) {
 
 // US func_8007EFD4_167094
 void DrawPlayer(VehicleInstance *arg0) {
-	Unk80052B40_fp translation;
+	Vec3i translation;
 	Unk80052B40 position;
 	Unk80052B40 scale;
 	Unk80052B40 rotation;
@@ -1888,13 +1888,13 @@ void DrawPlayer(VehicleInstance *arg0) {
 	scale.unk4 = 0x40;
 	func_800039D0_45D0(&position, &rotation, &scale, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	translation.unk0 = 0;
-	translation.unk8 = 0;
-	translation.unk4 = (s32) (((Unk8007F878_D6AD8 *)D_800E6F00)->unkC * 65536.0f);
+	translation.x = 0;
+	translation.z = 0;
+	translation.y = (s32) (((Unk8007F878_D6AD8 *)D_800E6F00)->unkC * 65536.0f);
 	rotation.unk0 = ((Unk8007F878_D6AD8 *)D_800E6F00)->unk2 * 8;
 	rotation.unk2 = ((Unk8007F878_D6AD8 *)D_800E6F00)->unk4 * 8;
 	rotation.unk4 = ((Unk8007F878_D6AD8 *)D_800E6F00)->unk0 * 8;
-	func_8000C81C_D41C(&translation.unk0, &rotation.unk0, NULL, D_8005BB38);
+	func_8000C81C_D41C(&translation.x, &rotation.unk0, NULL, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
 	gSPSegment(D_8005BB2C++, 0x06, func_80012000_12C00(D_8009D260_185320[D_800E6A70]));
@@ -2572,41 +2572,41 @@ void func_8007F878_167938(void) {
 // US func_8007F8F4_1679B4
 void DrawNpc(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
 {
-	Unk80052B40_fp position;
+	Vec3i position;
 	Unk80052B40 scale;
 	Unk80052B40 rotation;
 	u8 category;
 	u8 model;
-	Unk80052B40_fp translation;
+	Vec3i translation;
 	category = D_800E6AD8.unk426;
 	model = D_800E6AD8.unk425;
-	position.unk0 = arg0 << 0x10;
-	position.unk4 = arg1 << 0x10;
-	position.unk8 = arg2 << 0x10;
+	position.x = arg0 << 0x10;
+	position.y = arg1 << 0x10;
+	position.z = arg2 << 0x10;
 	rotation.unk0 = arg3;
 	rotation.unk2 = 0;
 	rotation.unk4 = 0;
 	scale.unk0 = 0x40;
 	scale.unk2 = 0x40;
 	scale.unk4 = 0x40;
-	func_8000C81C_D41C(&position.unk0, &rotation.unk0, &scale.unk0, D_8005BB38);
+	func_8000C81C_D41C(&position.x, &rotation.unk0, &scale.unk0, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 	if ((D_800E6AD8.unk426 == 4) && (D_800E6AD8.unk425 == 0))
 	{
-		translation.unk0 = (s32)(D_800E6AD8.unk8 * 65536.0f);
-		translation.unk4 = (s32)(D_800E6AD8.unkC * 65536.0f);
-		translation.unk8 = (s32)(D_800E6AD8.unk10 * 65536.0f);
+		translation.x = (s32)(D_800E6AD8.unk8 * 65536.0f);
+		translation.y = (s32)(D_800E6AD8.unkC * 65536.0f);
+		translation.z = (s32)(D_800E6AD8.unk10 * 65536.0f);
 	}
 	else
 	{
-		translation.unk4 = 0;
-		translation.unk0 = (s32)(D_800E6AD8.unk8 * 65536.0f);
-		translation.unk8 = (s32)(D_800E6AD8.unk10 * 65536.0f);
+		translation.y = 0;
+		translation.x = (s32)(D_800E6AD8.unk8 * 65536.0f);
+		translation.z = (s32)(D_800E6AD8.unk10 * 65536.0f);
 	}
 	rotation.unk0 = D_800E6AD8.unk2 * 8;
 	rotation.unk2 = D_800E6AD8.unk4 * 8;
 	rotation.unk4 = D_800E6AD8.unk0 * 8;
-	func_8000C81C_D41C(&translation.unk0, &rotation.unk0, NULL, D_8005BB38);
+	func_8000C81C_D41C(&translation.x, &rotation.unk0, NULL, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
 	func_8000CC3C_D83C(&D_800E6AD8, D_8009E4C8_186588[category][model].unkC);

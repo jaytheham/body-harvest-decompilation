@@ -241,7 +241,7 @@ u8 D_8013E0A8_14D058[0x18] = {
 u32 D_8013E0C0_14D070[15] = {
 	0x05033FA0, 0x0100D800, 0x0100E080, 0x0100E080, 0x0100E280, 0x0100E080, 0x0100E280, 0x0100D800, 0x0100C700, 0x0100C700, 0x0100E080, 0x0100E080, 0x0100E080, 0x0100C700, 0x050474F0
 };
-Unk80052B40_fp D_8013E0FC_14D0AC = { 0xFF323264, 0x0000FF32, 0x32640000 };
+EffectColorPalette D_8013E0FC_14D0AC = { { 0xFF323264, 0x0000FF32, 0x32640000 } };
 RingPaletteTable D_8013E108_14D0B8 = {{
 	0xFF, 0xFF, 0x00, 0xFF, 0xE6, 0x96, 0x3C, 0xFF, 0xAA, 0xE6, 0xFF, 0x8C, 0x5A, 0xB4, 0xDC, 0xB4,
 	0x78, 0xBE, 0xFF, 0x78, 0x28, 0x6E, 0xB4, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -340,7 +340,7 @@ u8 D_8013E3D0_14D380[0x0C] = {
 u8 D_8013E3DC_14D38C[0x0C] = {
 	0xFF, 0xFF, 0xFF, 0xFF, 0xEB, 0xFF, 0xDC, 0x1E, 0x64, 0x64, 0x28, 0xDC,
 };
-EffectPalette D_8013E3E8_14D398 = { { 0xF0FFFA64, 0xFFF000E6, 0x9600C864 } };
+EffectColorPalette D_8013E3E8_14D398 = { { 0xF0FFFA64, 0xFFF000E6, 0x9600C864 } };
 s16 D_8013E3F4_14D3A4 = 0;
 s16 D_8013E3F8_14D3A8 = 0;
 u32 D_pad14D3AA[3] = { 0 };
@@ -484,7 +484,7 @@ void func_800C1384_D0334(u8 arg0) {
 
 void func_800C1418_D03C8(u8 arg0, s32 arg1)
 {
-	Unk801541F8Entry *entry;
+	EffectSlot *entry;
 	if (arg1 != 0)
 	{
 		entry = &D_801541F8[arg0];
@@ -541,7 +541,7 @@ u8 func_800C1598_D0548(u8 arg0) {
 
 void func_800C15C0_D0570(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 	Unk80154318Entry *unit;
-	Unk801541F8Entry *entry;
+	EffectSlot *entry;
 	s16 i;
 
 	if ((arg2 >= 0) && (arg2 < 0x190)) {
@@ -669,7 +669,7 @@ void func_800C1A4C_D09FC(s16 arg0, u8 arg1, s32 arg2) {
 	} Unk80154318Link;
 
 	Unk80154318Entry* unit;
-	Unk801541F8Entry* effect;
+	EffectSlot* effect;
 	if ((arg0 < 0) || (arg0 >= 0x190)) {
 		if (arg2 != 0) {
 			osSyncPrintf("ERROR - call to free invalid unit: index %d from permanent effect %d\n", arg0, arg1);
@@ -915,7 +915,7 @@ void func_800C2554_D1504(s16 arg0, u8 arg1) {
 }
 
 void func_800C25F8_D15A8(u8 arg0) {
-	Unk801541F8Entry *effect;
+	EffectSlot *effect;
 	Unk80154318Entry *entry;
 	Vec3f delta;
 	f32 dot;
@@ -1188,7 +1188,7 @@ void func_800C3288_D2238(u8 arg0) {
 }
 
 void func_800C3300_D22B0(u8 arg0) {
-	Unk801541F8Entry *effect;
+	EffectSlot *effect;
 	Unk80154318Entry *entry;
 	PhotonEmitterState *baseSub;
 	PhotonRingState *sub;
@@ -1822,7 +1822,7 @@ void func_800C541C_D43CC(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 	entry->sparkEmitter.color[2] = arg12;
 
 	/* Keep this store opaque to preserve the argument-load schedule. */
-	((Unk801541F8Entry *)(s32)&D_80154088[effect])->unkA = idx;
+	((EffectSlot *)(s32)&D_80154088[effect])->unkA = idx;
 	entry->sparkEmitter.position[0] = arg0;
 	entry->sparkEmitter.position[2] = arg2;
 	entry->sparkEmitter.kind = 1;
@@ -2585,7 +2585,7 @@ void func_800C8294_D7244(void) {
 	s16 hitY;
 	s32 nextIndex;
 	ChunkMotionState *motion;
-	Unk80052B40_fp sp84;
+	EffectColorPalette sp84;
 
 	effectIdx = D_80154216;
 	sp84 = D_8013E0FC_14D0AC;
@@ -2834,7 +2834,7 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 
 // effect type 3
 void func_800C8F5C_D7F0C(u8 arg0) {
-	Unk801541F8Entry *effect;
+	EffectSlot *effect;
 	Unk80154318Entry *entry;
 	Unk80052B40 *source;
 	TrailParticleState *sub;
@@ -2892,7 +2892,7 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 }
 
 void func_800C927C_D822C(u8 arg0) {
-	Unk801541F8Entry *effect;
+	EffectSlot *effect;
 	s16 index;
 
 	effect = &D_80154088[arg0];
@@ -3358,7 +3358,7 @@ void func_800CA848_D97F8(u8 arg0) {
 	s16 nextUnitId;
 	s16 rootIndex;
 	s16 leaderIndex;
-	Unk801541F8Entry *effect;
+	EffectSlot *effect;
 	Unk80154318Entry *root;
 	Unk80154318Entry *leader;
 	SpurtEmitterState *leaderBytes;
@@ -4169,7 +4169,7 @@ void func_800CD390_DC340(u8 arg0) {
 
 // effect type 5
 void func_800CD42C_DC3DC(u8 arg0) {
-	Unk801541F8Entry *effect;
+	EffectSlot *effect;
 	Unk80154318Entry *entry;
 	JetStreamParticleState *sub;
 	s16 index;
@@ -6701,7 +6701,7 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 
 // effect type 8
 void func_800D6140_E50F0(u8 arg0) {
-	Unk801541F8Entry *sfx = &D_80154088[arg0];
+	EffectSlot *sfx = &D_80154088[arg0];
 	s16 next = sfx->unk6;
 	Unk80154318Entry *entry;
 
@@ -8351,7 +8351,7 @@ void func_800DABBC_E9B6C(void) {
 void func_800DAF24_E9ED4(u8 arg0) {
 	u8 i;
 	u8 count;
-	Unk801541F8Entry *entry;
+	EffectSlot *entry;
 
 	count = (func_800038E0_44E0() % 3) + 1;
 	entry = &D_80154088[arg0];
@@ -8601,7 +8601,7 @@ void func_800DBE20_EADD0(void) {
 	four = 4.0f;
 	backPos = 0x1D;
 	i = 0; do {
-		Unk801541F8Entry *effect;
+		EffectSlot *effect;
 
 		effect = &D_80154088[i];
 		D_80157540[i] = 0xFE;
@@ -9640,7 +9640,7 @@ void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 void func_800E00F4_EF0A4(u8 arg0, u8 arg1) {
-	Unk801541F8Entry *entry = &D_801541F8[arg1];
+	EffectSlot *entry = &D_801541F8[arg1];
 
 	entry->unk0 = arg0;
 	entry->unk1 = 0;
@@ -9854,7 +9854,7 @@ void func_800E0C8C_EFC3C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
 	u8 i;
 	u8 temp_v0;
-	Unk801541F8Entry *spEffect;
+	EffectSlot *spEffect;
 	Unk80154318Entry *fxEntry;
 
 	for (i = 0; i < 0x1E; i++) {
@@ -9887,7 +9887,7 @@ void func_800E0E9C_EFE4C(s16 arg0, s16 arg1, u16 arg2)
 void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	Unk800E0F4CEntry *entry;
 	u16 radius;
-	EffectPalette sp5C;
+	EffectColorPalette sp5C;
 
 	sp5C = D_8013E3E8_14D398;
 

@@ -145,7 +145,7 @@ extern f32 D_800DE128;
 extern u8 D_800DE12C;
 extern u8 D_800DE12D;
 extern u8 D_800DE12E;
-extern UnkFB6F8Entry D_800DE130[];
+extern EffectSlot D_800DE130[];
 extern s16 D_800DE80E;
 extern u8 D_800DE818;
 extern s16 D_800DE81A;

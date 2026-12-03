@@ -2259,12 +2259,6 @@ typedef struct {
 
 typedef struct {
 	s16 position[3];
-	u8 primitive[3];
-	u8 environment[3];
-} FrontendBillboardColors;
-
-typedef struct {
-	s16 position[3];
 	u8 primitiveR;
 	u8 primitiveG;
 	u8 primitiveB;
@@ -2565,12 +2559,6 @@ typedef struct {
 	/* 0x16 */ s16 unk16;
 } Unk801575E0; /* size = 0x18 */
 
-typedef struct {
-	/* 0x00 */ s32 unk0;
-	/* 0x04 */ s32 unk4;
-	/* 0x08 */ s32 unk8;
-} Unk80052B40_fp; /* size = 0x0C */
-
 
 /* 14-byte animation frame data entry (stride = 0xE, array starts at anim_data+0x50) */
 typedef struct {
@@ -2780,15 +2768,15 @@ typedef struct {
 } UnkFC8E8Entry; /* stride 0x14 */
 
 typedef struct {
-	/* 0x00 */ u8 unk0;
+	/* 0x00 */ u8 unk0; // type
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ s16 unk2;
-	/* 0x04 */ u8 unk4;
+	/* 0x04 */ u8 unk4; // numUnits
 	/* 0x05 */ u8 unk5;
 	/* 0x06 */ s16 unk6;
 	/* 0x08 */ s16 unk8;
 	/* 0x0A */ s16 unkA;
-} UnkFB6F8Entry; /* stride 0xC */
+} EffectSlot; /* stride 0xC */
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -3167,17 +3155,6 @@ typedef struct {
 } EffectSparkState; /* size = 0x0E */
 
 
-
-typedef struct {
-	/* 0x00 */ u8 unk0; // type
-	/* 0x01 */ u8 unk1;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ u8 unk4; // numUnits
-	/* 0x05 */ u8 pad5[1];
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
-} Unk801541F8Entry; /* stride = 0xC Special Effect */
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -3872,7 +3849,8 @@ typedef struct {
 typedef union {
 	u32 words[3];
 	s8 bytes[12];
-} EffectPalette;
+	s8 rgb[4][3];
+} EffectColorPalette;
 
 typedef struct {
 	s16 x;
@@ -4076,8 +4054,8 @@ typedef union {
 
 typedef struct {
 	/* 0x00 */ Vec3s position;
-	/* 0x06 */ EffectRgb primitive;
-	/* 0x09 */ EffectRgb environment;
+	/* 0x06 */ union { EffectRgb primitive; u8 primitiveChannels[3]; };
+	/* 0x09 */ union { EffectRgb environment; u8 environmentChannels[3]; };
 } EffectEmitterColorState; /* size = 0x0C */
 
 typedef struct {
@@ -4206,11 +4184,6 @@ typedef struct {
 } BuildingHeightDecode;
 
 /* Landing-effect colors followed by the two comet joint transforms. */
-typedef union {
-	s32 words[3];
-	s8 rgb[4][3];
-} EffectColorPalette;
-
 typedef struct {
 	EffectColorPalette colors;
 	Unk8014DD50 transforms[2];

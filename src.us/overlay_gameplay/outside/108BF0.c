@@ -6993,10 +6993,10 @@ void func_8010F93C_11E8EC(VehicleInstance *arg0, Unk80052B40 *arg1) {
 	func_8010F834_11E7E4(arg0, arg1->unk0, arg1->unk2, arg1->unk4);
 }
 
-void func_8010F96C_11E91C(VehicleInstance *arg0, Unk80052B40_fp *arg1)
+void func_8010F96C_11E91C(VehicleInstance *arg0, Vec3i *arg1)
 {
-  Unk80052B40_fp *temp = arg1;
-  func_8010F834_11E7E4(arg0, arg1->unk0 >> 16, temp->unk4 >> 16, temp->unk8 >> 16);
+  Vec3i *temp = arg1;
+  func_8010F834_11E7E4(arg0, arg1->x >> 16, temp->y >> 16, temp->z >> 16);
 }
 
 void func_8010F9B4_11E964(VehicleInstance *arg0, s32 arg1) {
@@ -7075,7 +7075,7 @@ s32 func_8010FAFC_11EAAC(VehicleInstance *arg0) {
 				case 11: {
 					speed = entry->unk4;
 					if (speed != 0) {
-						func_8010F96C_11E91C(arg0, (Unk80052B40_fp *)speed);
+						func_8010F96C_11E91C(arg0, (Vec3i *)speed);
 					}
 					break;
 				}

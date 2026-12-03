@@ -133,7 +133,7 @@ u8 func_80083224_16B2E4(u8 arg0)
 {
 	u8 slot;
 	u8 count;
-	UnkFB6F8Entry *slotPtr;
+	EffectSlot *slotPtr;
 	u8 i;
 	count = D_800FB7AC;
 	if (count >= 0xF)
@@ -320,7 +320,7 @@ void func_800835F0_16B6B0(s16 arg0, u8 arg1) {
 void func_80083814_16B8D4(s16 arg0, u8 arg1)
 {
 	s16 sp1E;
-	UnkFB6F8Entry *new_var2;
+	EffectSlot *new_var2;
 	u8 new_var;
 	new_var2 = D_800FB6F8;
 	if ((arg0 < 0) ||
@@ -533,7 +533,7 @@ void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 ar
 
 // AI - Update effect state: movement, aging, and spawning sub-effects
 void func_80084258_16C318(u8 arg0) {
-	UnkFB6F8Entry *owner;
+	EffectSlot *owner;
 	s16 effect;
 	EffectParticlePayload *s2;
 	EffectParticlePayload *dstPos;
@@ -1076,7 +1076,7 @@ void func_80085CB4_16DD74(s16 arg0, s16 arg1, s16 arg2) {
 
 // AI - Update effect slot type 1: animation and aging
 void func_80085D40_16DE00(u8 arg0) {
-	UnkFB6F8Entry *temp_s4;
+	EffectSlot *temp_s4;
 	s16 var_s3;
 	Unk84EECEffectTailUpdate *temp_s0;
 	s16 temp_s0_2;
@@ -1133,11 +1133,11 @@ void func_80085F28_16DFE8(u8 arg0) {
 	Unk84EECEffect *root;
 	s16 jitterDivisor;
 	s16 randomMatch;
-	UnkFB6F8Entry *slot;
+	EffectSlot *slot;
 	s16 *effectSize;
 	s16 particleIndex;
 	s32 rootIndex;
-	UnkFB6F8Entry *savedSlot[1];
+	EffectSlot *savedSlot[1];
 	Vec3s *rootPosition;
 	Unk84EECEffectBytes *emitterHeader[1];
 
@@ -1363,7 +1363,7 @@ void func_80086A34_16EAF4(void) {
 // Move particles, handle impacts, and emit new particles.
 void func_80086B34_16EBF4(u8 arg0) {
 	u8 slotIdx;
-	UnkFB6F8Entry *slot;
+	EffectSlot *slot;
 	Unk84EECEffect *head;
 	Unk84EECEffectPositionView *entryTail;
 	UnkScatterEffectTail *headTail;
@@ -1688,7 +1688,7 @@ void func_80087A40_16FB00(u8 arg0) {
 }
 
 void func_80087CB8_16FD78(u8 arg0) {
-	UnkFB6F8Entry *entry;
+	EffectSlot *entry;
 	Unk84EECEffectPositionView *root;
 	s16 next;
 	Vec3f position;
@@ -2147,7 +2147,7 @@ void func_80089834_1718F4(u8 arg0) {
 	EffectParticlePayload *sp40;
 	s16 var_s0;
 	Unk89834Pos *temp_s0;
-	UnkFB6F8Entry *temp_s3;
+	EffectSlot *temp_s3;
 
 	temp_s3 = &D_800FB6F8[arg0];
 	var_s0 = temp_s3->unk6;
