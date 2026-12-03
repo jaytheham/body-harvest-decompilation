@@ -121,6 +121,10 @@ IA16_O_FILES        = $(foreach file,$(IA16_FILES),$(BUILD_DIR)/$(file:.png=.png
 CI4_O_FILES         = $(foreach file,$(CI4_FILES),$(BUILD_DIR)/$(file:.png=.png.o))
 CI4_PAL_O_FILES     = $(foreach file,$(CI4_FILES),$(BUILD_DIR)/$(file:.ci4.png=.pal.o))
 
+MODEL_IMAGES        = $(wildcard $(ASSET_DIR)/models/*/*.png)
+MODEL_IMAGE_O_FILES = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(MODEL_IMAGES)))
+MODEL_PAL_O_FILES   = $(addprefix $(BUILD_DIR)/,$(patsubst %.ci4.png,%.pal.o,$(filter %.ci4.png,$(MODEL_IMAGES))))
+
 # All Images
 
 IMAGE_O_FILES       = $(RGBA16_RNC_O_FILES) $(I4_RNC_O_FILES) $(RGBA16_O_FILES) $(I4_O_FILES) $(I8_O_FILES) $(IA16_O_FILES) $(CI4_O_FILES) $(CI4_PAL_O_FILES)
@@ -335,7 +339,7 @@ distclean: clean
 
 ### Recipes
 
-$(TARGET).elf: $(LD_SCRIPT) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(RNC_O_FILES)
+$(TARGET).elf: $(LD_SCRIPT) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(RNC_O_FILES)
 	@$(LD) $(LD_FLAGS) $(LD_FLAGS_EXTRA) -o $@
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
@@ -432,6 +436,11 @@ $(BUILD_DIR)/%.i8.png: %.i8.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) i8 $< $@
 	$(PRINT) "[$(GREEN)   i8   $(NO_COL)]  $<\n"
+
+$(BUILD_DIR)/%.ia8.png: %.ia8.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) ia8 $< $@
+	$(PRINT) "[$(GREEN)  ia8   $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.ia16.png: %.ia16.png
 	@mkdir -p $$(dirname $@)

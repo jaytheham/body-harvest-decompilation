@@ -989,11 +989,85 @@ segments:
       - [0x438D34, bin, alien_hivemind_palette] # MIO0
       - [0x438F80, bin, tortured_daisy_portrait] # MIO0
       - [0x43A0EC, bin, tortured_daisy_palette] # MIO0
-  - [0x43A340, bin, intro_models] # This might actually be multiple chunks?
-  - [0x4EBF80, bin, detailed_adam_model] # and more?
+  - name: intro_models
+    type: group
+    start: 0x43A340
+    subsegments:
+      - [0x43A340, bin, intro_models]
+      - [0x4466E0, ia8, models/intro_models/hexagonal_insignia_a, 64, 64]
+      - [0x4476E0, ia8, models/intro_models/hexagonal_insignia_b, 64, 64]
+      - [0x4486E0, bin]
+      - [0x454A90, rgba16, models/intro_models/blue_control_panel, 32, 32]
+      - [0x455290, rgba16, models/intro_models/blue_framed_surface, 32, 32]
+      - [0x455A90, rgba16, models/intro_models/panel_composite, 32, 32]
+      - [0x456290, bin]
+      - [0x45A8A0, rgba16, models/intro_models/orange_gradient, 32, 32]
+      - [0x45B0A0, bin]
+      - [0x45F2A0, rgba16, models/intro_models/upright_door_marked_2, 32, 32]
+      - [0x45FAA0, bin]
+      - [0x4622A0, rgba16, models/intro_models/face_on_monitor, 32, 32]
+      - [0x462AA0, bin]
+      - [0x4632A0, rgba16, models/intro_models/wall_panel_marked_2, 32, 32]
+      - [0x463AA0, bin]
+      - [0x48C090, rgba16, models/intro_models/solid_orange_material, 32, 32]
+      - [0x48C890, bin]
+      - [0x4A6030, rgba16, models/intro_models/upright_door_1, 32, 32]
+      - [0x4A6830, rgba16, models/intro_models/wall_panel_1, 32, 32]
+      - [0x4A7030, rgba16, models/intro_models/upright_door_2, 32, 32]
+      - [0x4A7830, rgba16, models/intro_models/wall_panel_2, 32, 32]
+      - [0x4A8030, rgba16, models/intro_models/red_silhouette, 32, 32]
+      - [0x4A8830, rgba16, models/intro_models/orange_surface, 32, 32]
+      - [0x4A9030, rgba16, models/intro_models/face_on_monitor_2, 32, 32]
+      - [0x4A9830, rgba16, models/intro_models/static_a, 32, 32]
+      - [0x4AA030, rgba16, models/intro_models/static_b, 32, 32]
+      - [0x4AA830, rgba16, models/intro_models/static_c, 32, 32]
+      - [0x4AB030, rgba16, models/intro_models/static_d, 32, 32]
+      - [0x4AB830, bin]
+      - [0x4ADCD0, i4, models/intro_models/irregular_gradient_0, 32, 32]
+      - [0x4ADED0, i4, models/intro_models/irregular_gradient_1, 32, 32]
+      - [0x4AE0D0, i4, models/intro_models/irregular_gradient_2, 32, 32]
+      - [0x4AE2D0, i4, models/intro_models/irregular_gradient_3, 32, 32]
+      - [0x4AE4D0, i4, models/intro_models/irregular_gradient_4, 32, 32]
+      - [0x4AE6D0, i4, models/intro_models/irregular_gradient_5, 32, 32]
+      - [0x4AE8D0, i4, models/intro_models/irregular_gradient_6, 32, 32]
+      - [0x4AEAD0, i4, models/intro_models/irregular_gradient_7, 32, 32]
+      - [0x4AECD0, bin]
+      - [0x4B92E0, rgba16, models/intro_models/brown_panel, 32, 32]
+      - [0x4B9AE0, rgba16, models/intro_models/brown_panel_composite, 32, 32]
+      - [0x4BA2E0, rgba16, models/intro_models/dark_control_panel, 32, 32]
+      - [0x4BAAE0, rgba16, models/intro_models/blue_framed_surface_2, 32, 32]
+      - [0x4BB2E0, rgba16, models/intro_models/blue_panel_composite, 32, 32]
+      - [0x4BBAE0, rgba16, models/intro_models/blue_control_panel_2, 32, 32]
+      - [0x4BC2E0, bin]
+      - [0x4D8E30, bin, intro_models_bordered_rectangle] # 64x64 indexed bytes, five index values
+      - [0x4D9E30, bin]
+  - name: detailed_adam_model
+    type: group
+    start: 0x4EBF80
+    subsegments:
+      - [0x4EBF80, bin, detailed_adam_model]
+      - [0x4EF2F0, ci4, models/detailed_adam_model/blue_globe, 32, 32]
+      - [0x4EF4F0, palette, models/detailed_adam_model/blue_globe]
+      - [0x4EF510, ia8, models/detailed_adam_model/bright_vertical_effect, 32, 32]
+      - [0x4EF910, bin]
+      - [0x4F2470, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_a, 16, 16]
+      - [0x4F2670, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_b, 16, 16]
+      - [0x4F2870, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_c, 16, 16]
+      - [0x4F2A70, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_d, 16, 16]
+      - [0x4F2C70, ia8, models/detailed_adam_model/fuel_can_icon, 24, 24]
+      - [0x4F2EB0, ia8, models/detailed_adam_model/heart_icon, 24, 24]
+      - [0x4F30F0, ia8, models/detailed_adam_model/skull_icon, 24, 24]
+      - [0x4F3330, ia8, models/detailed_adam_model/creature_icon, 24, 24]
+      - [0x4F3570, ia8, models/detailed_adam_model/vehicle_icon, 24, 24]
+      - [0x4F37B0, ia8, models/detailed_adam_model/building_icon, 24, 24]
+      - [0x4F39F0, bin]
+      - [0x4FF400, rgba16, models/detailed_adam_model/curved_metallic_highlight, 16, 16]
+      - [0x4FF600, rgba16, models/detailed_adam_model/mechanical_control_panel, 32, 32]
+      - [0x4FFE00, bin]
   - name: general_gameplay_models
-    type: bin
+    type: group
     start: 0x500A00
+    subalign: 8
     subsegments:
       - [0x500A00, bin, general_gameplay_models]
 #        - [0x500A00, 0x501900, "bin", "textures"]
@@ -1001,6 +1075,18 @@ segments:
       - [0x501380, ci4, models/alpha_one/tex_501380, 64, 16]
       - [0x501580, palette, models/alpha_one/tex_501380]
       - [0x5015A0, bin]
+      - [0x538F80, ci4, models/general_gameplay_models/wooden_panel, 32, 32]
+      - [0x539180, palette, models/general_gameplay_models/wooden_panel]
+      - [0x5391A0, bin]
+      - [0x53A090, ci4, models/general_gameplay_models/blue_tapered_effect, 64, 32]
+      - [0x53A490, palette, models/general_gameplay_models/blue_tapered_effect]
+      - [0x53A4B0, bin]
+      - [0x53E760, ia16, models/general_gameplay_models/eighth_speckled_effect_tile, 16, 16]
+      - [0x53E960, bin]
+      - [0x547468, rgba16, models/general_gameplay_models/blue_circular_surface, 32, 32]
+      - [0x547C68, bin]
+      - [0x547C70, i4, models/general_gameplay_models/striped_texture, 32, 32]
+      - [0x547E70, bin]
 #        - [0x504110, 0x504858, "bin", "human_01"] # Each is used as a frame of animation!
 #        - [0x504858, 0x504FA0, "bin", "human_02"]
 #        - [0x504FA0, 0x5056E8, "bin", "human_03"]
@@ -1117,7 +1203,12 @@ segments:
 #    770c70                Boss monsters model bank
   - [0x64EDF0, bin, america_models]
   - [0x6BFBB0, bin, siberia_models]
-  - [0x72FDA0, bin, comet_models]
+  - name: comet_models
+    type: group
+    start: 0x72FDA0
+    subsegments:
+      - [0x72FDA0, bin, comet_models]
+      - [0x770870, ia8, models/comet_models/vertical_symmetric_silhouette, 32, 32]
   - [0x770C70, bin, boss_models]
   - [0x791C20, bin, misc_interior_models]
   - [0x7A4400, bin, greece_interior_models]
