@@ -1463,6 +1463,54 @@ f32 func_80003910_4510(f32 arg0, s32 arg1)
 	return result;
 }
 
+/* SDK sine peaks at 32767. Each column below retains the two original
+ * fixed-point roundings, including the asymmetric negative quarter turn. */
+static const s32 quarterTurnBasis[5][4] = {
+	/*    xx = zz,     xz,     zx,     yy */
+	{       65532,      0,      0,  65532 },
+	{           0, -65534,  65532,  65532 },
+	{      -65534,      0,      0,  65532 },
+	{           0,  65532, -65534,  65532 },
+	{       65536,      0,      0,  65536 } /* No rotation argument. */
+};
+
+static void packQuarterTurn(const Unk80052B40 *position, const Unk80052B40 *scale,
+                            const s32 *basis, Mtx *matrix) {
+	s32 xx = basis[0], xz = basis[1], zx = basis[2], yy = basis[3], zz = xx;
+	u32 tx = 0, ty = 0, tz = 0;
+
+	if (scale != NULL) {
+		xx = (s32)((u32)xx * scale->unk0) >> 8;
+		xz = (s32)((u32)xz * scale->unk0) >> 8;
+		yy = (s32)((u32)yy * scale->unk2) >> 8;
+		zx = (s32)((u32)zx * scale->unk4) >> 8;
+		zz = (s32)((u32)zz * scale->unk4) >> 8;
+	}
+	if (position != NULL) {
+		tx = (u16)position->unk0;
+		ty = (u16)position->unk2;
+		tz = (u16)position->unk4;
+	}
+
+	/* The RSP reads all 16 integer halfwords before the fractional halfwords. */
+	matrix->m[0][0] = xx & 0xffff0000;
+	matrix->m[0][1] = xz & 0xffff0000;
+	matrix->m[0][2] = (u32)yy >> 16;
+	matrix->m[0][3] = 0;
+	matrix->m[1][0] = zx & 0xffff0000;
+	matrix->m[1][1] = zz & 0xffff0000;
+	matrix->m[1][2] = (tx << 16) | ty;
+	matrix->m[1][3] = (tz << 16) | 1;
+	matrix->m[2][0] = (u32)xx << 16;
+	matrix->m[2][1] = (u32)xz << 16;
+	matrix->m[2][2] = (u16)yy;
+	matrix->m[2][3] = 0;
+	matrix->m[3][0] = (u32)zx << 16;
+	matrix->m[3][1] = (u32)zz << 16;
+	matrix->m[3][2] = 0;
+	matrix->m[3][3] = 0;
+}
+
 void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2, Mtx *arg3) {
 	s32 cosX;
 	s32 sinX;
@@ -1476,6 +1524,15 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 	s32 cosXSinZ;
 	u32 mask;
 	s32 *src;
+
+	if (arg1 == NULL) {
+		packQuarterTurn(arg0, arg2, quarterTurnBasis[4], arg3);
+		return;
+	}
+	if (arg1->unk2 == 0 && arg1->unk4 == 0 && !(arg1->unk0 & 0x3fff)) {
+		packQuarterTurn(arg0, arg2, quarterTurnBasis[(u16)arg1->unk0 >> 14], arg3);
+		return;
+	}
 
 	D_800476C8[0].unkC = 0;
 	D_800476C8[0].unk1C = 0;
