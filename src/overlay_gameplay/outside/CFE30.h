@@ -285,7 +285,7 @@ extern s16 D_80153B88;
 extern Vec3f D_80153B90;
 extern Vec3f D_80153BA0;
 extern f32 D_80153BA4;
-extern Vec3f effectSpawnPosition; // was D_80153BB8 (src: GUESS, medium)
+extern Vec3f D_80153BB8;
 extern void *D_80153BC4;
 extern f32 D_80153BC8;
 extern u8 D_80153BCC;

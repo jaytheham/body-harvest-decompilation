@@ -1161,7 +1161,7 @@ D_800A4F30_18CFF0 = 0x800A4F60;
 D_800D6460 = 0x800D6490;
 roomGridWidth = 0x800E6490; /* was D_800E6460 */
 D_800E6464 = 0x800E6494;
-roomGridFlags = 0x800E6498; /* was D_800E6468 */
+D_800E6468 = 0x800E6498;
 D_800E6469 = 0x800E6499;
 D_800E646A = 0x800E649A;
 D_800E659A = 0x800E65CA;
@@ -3829,7 +3829,7 @@ D_801486D0_1581B0 = 0x801486D0;
 
 /* overlay_gameplay_outside (shared C): a variable that the shared C object defines in its .bss and that the NTSC link
    script moves to its real address (undefined_syms_auto.txt); PAL needs the same move, to the PAL address. */
-effectSpawnPosition = 0x80153BE8; /* was D_80153BB8 */
+D_80153BB8 = 0x80153BE8;
 
 /* overlay_gameplay/frontend/40720 (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction); the PAL read-only data is its own object. */

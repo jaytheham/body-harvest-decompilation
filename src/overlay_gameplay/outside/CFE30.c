@@ -18,7 +18,7 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
-Vec3f effectSpawnPosition;
+Vec3f D_80153BB8;
 
 #pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
 
@@ -983,9 +983,9 @@ void func_800C25F8_D15A8(u8 arg0) {
 	if (D_80154088[arg0].unk4 > 0) {
 		do {
 			entry = &effectUnits[unitId];
-			effectSpawnPosition.x = entry->unk8;
-			effectSpawnPosition.y = entry->unkA;
-			effectSpawnPosition.z = entry->unkC;
+			D_80153BB8.x = entry->unk8;
+			D_80153BB8.y = entry->unkA;
+			D_80153BB8.z = entry->unkC;
 			D_80153BC4 = &entry->unkE;
 			D_80153BC8 = entry->unk2;
 			D_80153BCC = entry->unk11;
@@ -1000,9 +1000,9 @@ void func_800C25F8_D15A8(u8 arg0) {
 				}
 
 				entry = &effectUnits[nextId];
-				effectSpawnPosition.x = (entry->unk8 + effectSpawnPosition.x) * 0.5;
-				effectSpawnPosition.y = (entry->unkA + effectSpawnPosition.y) * 0.5;
-				effectSpawnPosition.z = (entry->unkC + effectSpawnPosition.z) * 0.5;
+				D_80153BB8.x = (entry->unk8 + D_80153BB8.x) * 0.5;
+				D_80153BB8.y = (entry->unkA + D_80153BB8.y) * 0.5;
+				D_80153BB8.z = (entry->unkC + D_80153BB8.z) * 0.5;
 				D_80153BC4 = &entry->unkE;
 				D_80153BC8 = entry->unk2;
 				D_80153BCC = entry->unk11;
@@ -1718,9 +1718,9 @@ void func_800C4CB8_D3C68(void) {
 	index = D_801541FE;
 	if ((index != -5) && (index != -6)) {
 		do {
-			effectSpawnPosition.x = (f32)effectUnits[index].unk8;
-			effectSpawnPosition.y = (f32)effectUnits[index].unkA;
-			effectSpawnPosition.z = (f32)effectUnits[index].unkC;
+			D_80153BB8.x = (f32)effectUnits[index].unk8;
+			D_80153BB8.y = (f32)effectUnits[index].unkA;
+			D_80153BB8.z = (f32)effectUnits[index].unkC;
 			D_80153BC4 = &effectUnits[index].unkE;
 			D_80153BC8 = (f32)effectUnits[index].unk2;
 			D_80153BCC = effectUnits[index].payload[10];
@@ -2938,9 +2938,9 @@ void func_800C927C_D822C(u8 arg0) {
 
 	if ((index != -5) && (index != -6)) {
 		do {
-			effectSpawnPosition.x = (f32)effectUnits[index].unk8;
-			effectSpawnPosition.y = (f32)effectUnits[index].unkA;
-			effectSpawnPosition.z = (f32)effectUnits[index].unkC;
+			D_80153BB8.x = (f32)effectUnits[index].unk8;
+			D_80153BB8.y = (f32)effectUnits[index].unkA;
+			D_80153BB8.z = (f32)effectUnits[index].unkC;
 			D_80153BC4 = &effectUnits[index].unkE;
 			D_80153BC8 = (f32)effectUnits[index].unk2;
 			D_80153BCC = effectUnits[index].unk11;
@@ -3696,9 +3696,9 @@ void func_800CB4F8_DA4A8(void) {
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100DA00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				effectSpawnPosition.x = bubble->x * 4;
-				effectSpawnPosition.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
-				effectSpawnPosition.z = bubble->z * 4;
+				D_80153BB8.x = bubble->x * 4;
+				D_80153BB8.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
+				D_80153BB8.z = bubble->z * 4;
 				D_80153BC4 = &D_80153B84;
 				D_80153BC8 = entry->unk2 >> 2;
 				D_80153BCC = 0x69;
@@ -3707,9 +3707,9 @@ void func_800CB4F8_DA4A8(void) {
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100BF00[bubble->frame << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				effectSpawnPosition.x = bubble->x * 4;
-				effectSpawnPosition.y = (bubble->y + (bubble->height / 50)) * 4;
-				effectSpawnPosition.z = bubble->z * 4;
+				D_80153BB8.x = bubble->x * 4;
+				D_80153BB8.y = (bubble->y + (bubble->height / 50)) * 4;
+				D_80153BB8.z = bubble->z * 4;
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, 0);
 				D_80153BC4 = &bubble->color[0];
 				D_80153BC8 = (f32)entry->unk2 * 0.6;
@@ -3731,9 +3731,9 @@ void func_800CB4F8_DA4A8(void) {
 				gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_8013DC80_14CC30[bubble->kind]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				effectSpawnPosition.x = bubble->x * 4;
-				effectSpawnPosition.y = (bubble->y + (bubble->height / 50)) * 4;
-				effectSpawnPosition.z = bubble->z * 4;
+				D_80153BB8.x = bubble->x * 4;
+				D_80153BB8.y = (bubble->y + (bubble->height / 50)) * 4;
+				D_80153BB8.z = bubble->z * 4;
 				D_80153BC4 = &D_80153B84;
 				D_80153BC8 = (f32)entry->unk2 * 0.5;
 				func_800DB350_EA300();
@@ -4092,9 +4092,9 @@ void func_800CCD54_DBD04(void) {
 			dir.z = (D_80153BA0.z * 4.0f) - spark->z;
 			func_800C1024_CFFD4(&dir, &dir);
 
-			effectSpawnPosition.x = spark->x + (dir.x * spark->width);
-			effectSpawnPosition.y = spark->y + (dir.y * spark->width);
-			effectSpawnPosition.z = spark->z + (dir.z * spark->width);
+			D_80153BB8.x = spark->x + (dir.x * spark->width);
+			D_80153BB8.y = spark->y + (dir.y * spark->width);
+			D_80153BB8.z = spark->z + (dir.z * spark->width);
 			D_80153BCC = 0xFF;
 			D_80153BC8 = effectUnits[index].unk2;
 			D_80153BC4 = &spark->r;
@@ -4289,9 +4289,9 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	D_80153BCE = 0x20;
 
 	while ((index != -5) && (index != -6)) {
-		effectSpawnPosition.x = (f32)effectUnits[index].unk8;
-		effectSpawnPosition.y = (f32)effectUnits[index].unkA;
-		effectSpawnPosition.z = (f32)effectUnits[index].unkC;
+		D_80153BB8.x = (f32)effectUnits[index].unk8;
+		D_80153BB8.y = (f32)effectUnits[index].unkA;
+		D_80153BB8.z = (f32)effectUnits[index].unkC;
 		D_80153BC4 = &effectUnits[index].unkE;
 		D_80153BC8 = (f32)effectUnits[index].unk2;
 		D_80153BCC = effectUnits[index].unk11;
@@ -4825,9 +4825,9 @@ void func_800CF174_DE124(Vec3f *arg0, u8 arg1) {
 	gDPPipeSync(displayListCursor++);
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_8013DCF0_14CCA0[arg1]), G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPPipeSync(displayListCursor++);
-	effectSpawnPosition.x = arg0->x;
-	effectSpawnPosition.y = arg0->y;
-	effectSpawnPosition.z = arg0->z;
+	D_80153BB8.x = arg0->x;
+	D_80153BB8.y = arg0->y;
+	D_80153BB8.z = arg0->z;
 	func_800DB350_EA300();
 	D_80156EDA += 4;
 }
@@ -6625,9 +6625,9 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 		D_80153BC4 = &D_80153B80;
 		D_80153BC8 = 55.0f;
 		D_80153BCC = 0xFF;
-		effectSpawnPosition.x = angleX;
-		effectSpawnPosition.y = y;
-		effectSpawnPosition.z = z;
+		D_80153BB8.x = angleX;
+		D_80153BB8.y = y;
+		D_80153BB8.z = z;
 		func_800DB350_EA300();
 	}
 }
@@ -7730,9 +7730,9 @@ void func_800D9294_E8244(void) {
 	D_80153BC4 = &D_80153B80, D_80153BCD = 0x10, D_80153BCE = 0x10, D_80153BCC = 0xFF;
 
 	while ((var_s2 != -5) && (var_s2 != -6)) {
-		effectSpawnPosition.x = (f32)effectUnits[var_s2].unk8;
-		effectSpawnPosition.y = (f32)effectUnits[var_s2].unkA;
-		effectSpawnPosition.z = (f32)effectUnits[var_s2].unkC;
+		D_80153BB8.x = (f32)effectUnits[var_s2].unk8;
+		D_80153BB8.y = (f32)effectUnits[var_s2].unkA;
+		D_80153BB8.z = (f32)effectUnits[var_s2].unkC;
 		D_80153BC8 = (f32)effectUnits[var_s2].unk2;
 		func_800DB350_EA300();
 		D_80156EDA += 4;
@@ -8409,9 +8409,9 @@ void func_800DAF24_E9ED4(u8 arg0) {
 }
 
 void func_800DAFCC_E9F7C(void) {
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8421,9 +8421,9 @@ void func_800DAFCC_E9F7C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8433,9 +8433,9 @@ void func_800DAFCC_E9F7C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8445,9 +8445,9 @@ void func_800DAFCC_E9F7C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)effectSpawnPosition.y;
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8479,9 +8479,9 @@ void func_800DB350_EA300(void) {
 	sp4 = D_80153BC8;
 	sp4 *= D_80153AB8.right.z;
 
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + temp_f0);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + temp_f12);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + temp_f14);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + temp_f14);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8491,9 +8491,9 @@ void func_800DB350_EA300(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + temp_f16);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + temp_f18);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + sp4);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + sp4);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8503,9 +8503,9 @@ void func_800DB350_EA300(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - temp_f0);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - temp_f12);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - temp_f14);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - temp_f14);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8515,9 +8515,9 @@ void func_800DB350_EA300(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - temp_f16);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - temp_f18);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - sp4);
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - sp4);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8532,9 +8532,9 @@ void func_800DB350_EA300(void) {
 }
 
 void func_800DB714_EA6C4(void) {
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8544,9 +8544,9 @@ void func_800DB714_EA6C4(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8556,9 +8556,9 @@ void func_800DB714_EA6C4(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x - D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8568,9 +8568,9 @@ void func_800DB714_EA6C4(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 
 	vertexCursor++;
-	vertexCursor->v.ob[0] = (s16)(s32)(effectSpawnPosition.x + D_80153BC8);
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)effectSpawnPosition.z;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
@@ -8585,9 +8585,9 @@ void func_800DB714_EA6C4(void) {
 }
 
 void func_800DBA9C_EAA4C(void) {
-	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -8597,9 +8597,9 @@ void func_800DBA9C_EAA4C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y + D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (u8)D_80153BCD << 6;
 	vertexCursor->v.tc[1] = 0;
@@ -8609,9 +8609,9 @@ void func_800DBA9C_EAA4C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z - D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = (u8)D_80153BCD << 6;
 	vertexCursor->v.tc[1] = (u8)D_80153BCE << 6;
@@ -8621,9 +8621,9 @@ void func_800DBA9C_EAA4C(void) {
 	vertexCursor->v.cn[3] = D_80153BCC;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = (s16)(s32)effectSpawnPosition.x;
-	vertexCursor->v.ob[1] = (s16)(s32)(effectSpawnPosition.y - D_80153BC8);
-	vertexCursor->v.ob[2] = (s16)(s32)(effectSpawnPosition.z + D_80153BC8);
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
 	vertexCursor->v.flag = 0;
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = (u8)D_80153BCE << 6;
@@ -8922,9 +8922,9 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 			col.g = D_8013E330_14D2E0[i].g;
 			col.b = D_8013E330_14D2E0[i].b;
 
-			effectSpawnPosition.x = (f32)(arg0->x - (d * (beamVec.x / 4)));
-			effectSpawnPosition.y = (f32)(arg0->y - (d * (beamVec.y / 4)));
-			effectSpawnPosition.z = (f32)(arg0->z - (d * (beamVec.z / 4)));
+			D_80153BB8.x = (f32)(arg0->x - (d * (beamVec.x / 4)));
+			D_80153BB8.y = (f32)(arg0->y - (d * (beamVec.y / 4)));
+			D_80153BB8.z = (f32)(arg0->z - (d * (beamVec.z / 4)));
 			D_80153BC4 = &col;
 			D_80153BC8 = (f32)scale;
 			D_80153BCC = flicker;
@@ -8943,17 +8943,17 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
 		gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 124, 124);
 
-		effectSpawnPosition.x = (f32)((f64)arg0->x + ((f64)(beamVec.x / 3) * 0.8));
-		effectSpawnPosition.y = (f32)((f64)arg0->y + ((f64)(beamVec.y / 3) * 0.8));
-		effectSpawnPosition.z = (f32)((f64)arg0->z + ((f64)(beamVec.z / 3) * 0.8));
+		D_80153BB8.x = (f32)((f64)arg0->x + ((f64)(beamVec.x / 3) * 0.8));
+		D_80153BB8.y = (f32)((f64)arg0->y + ((f64)(beamVec.y / 3) * 0.8));
+		D_80153BB8.z = (f32)((f64)arg0->z + ((f64)(beamVec.z / 3) * 0.8));
 		D_80153BC4 = &D_80153B80;
 		D_80153BC8 = (f32)(u16)((f32)phase * 1);
 		D_80153BCC = flicker;
 		func_800DB350_EA300();
 
-		effectSpawnPosition.x = arg0->x + ((beamVec.x / 3) * 2);
-		effectSpawnPosition.y = arg0->y + ((beamVec.y / 3) * 2);
-		effectSpawnPosition.z = arg0->z + ((beamVec.z / 3) * 2);
+		D_80153BB8.x = arg0->x + ((beamVec.x / 3) * 2);
+		D_80153BB8.y = arg0->y + ((beamVec.y / 3) * 2);
+		D_80153BB8.z = arg0->z + ((beamVec.z / 3) * 2);
 		D_80153BC8 = (f32)(u16)((f32)phase * 3.0);
 		func_800DB350_EA300();
 	}
@@ -9366,7 +9366,7 @@ void DrawGenericFlatEffects(void) {
 				gDPPipeSync(displayListCursor++);
 			}
 
-			cfg = &D_8013DFF4_14CFA4[type]; effectSpawnPosition.x = D_80156EF0[i].unk0; effectSpawnPosition.y = D_80156EF0[i].unk2; effectSpawnPosition.z = D_80156EF0[i].unk4; D_80153BC4 = &entry->unk6; D_80153BC8 = (f32)entry->unkA; D_80153BCC = entry->unkD; switch (cfg->drawMode) {
+			cfg = &D_8013DFF4_14CFA4[type]; D_80153BB8.x = D_80156EF0[i].unk0; D_80153BB8.y = D_80156EF0[i].unk2; D_80153BB8.z = D_80156EF0[i].unk4; D_80153BC4 = &entry->unk6; D_80153BC8 = (f32)entry->unkA; D_80153BCC = entry->unkD; switch (cfg->drawMode) {
 				case 0:
 					func_800DB350_EA300();
 					break;
@@ -11554,9 +11554,9 @@ void func_800E7894_F6844(s16 arg0, s16 arg1, s16 arg2) {
 	gDPPipeSync(displayListCursor++);
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
-	effectSpawnPosition.x = (f32)arg0;
-	effectSpawnPosition.y = (f32)arg1;
-	effectSpawnPosition.z = (f32)arg2;
+	D_80153BB8.x = (f32)arg0;
+	D_80153BB8.y = (f32)arg1;
+	D_80153BB8.z = (f32)arg2;
 	D_80153BC4 = &D_80153B80;
 	D_80153BC8 = 100.0f;
 	D_80153BCC = 0xFF;

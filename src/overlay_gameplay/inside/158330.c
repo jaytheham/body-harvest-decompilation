@@ -17,7 +17,7 @@
 #include "core/1050.h"
 #include <stddef.h>
 
-u8 roomGridFlags[0x132];
+u8 D_800E6468[0x132];
 
 // AI - Interior lighting constants
 f32 D_8008DE00_175EC0 = 180.0f;
@@ -6741,7 +6741,7 @@ void func_80072300_15A3C0(void)
 
 	D_800E65D0 = 0;
 	for (v0 = 0; v0 < 0x132; v0++) {
-		roomGridFlags[v0] = 0xFF;
+		D_800E6468[v0] = 0xFF;
 	}
 
 	fp = 0x60;
@@ -6752,56 +6752,56 @@ void func_80072300_15A3C0(void)
 				switch (a1 %= 0x20U) {
 					case 20:
 					case 22:
-						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
-						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 21:
 					case 23:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
 						break;
 
 					case 0:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
-						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 1:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
-						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 2:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
-						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 3:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
-						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 24:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 25:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 26:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 27:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 16:
 						v0 = x * fp;
 						D_800E6A78.worldPosition[x * fp * 0] = (f32)((v0 + fp) + currentRoomConfig->unk28);
-						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						D_800E65CC = v0;
 						D_800E65D0 = 1;
 						break;
@@ -6809,25 +6809,25 @@ void func_80072300_15A3C0(void)
 					case 4:
 					case 8:
 					case 28:
-						roomGridFlags[((roomGridWidth + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 5:
 					case 9:
 					case 29:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
 						break;
 
 					case 6:
 					case 10:
 					case 30:
-						roomGridFlags[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 7:
 					case 11:
 					case 31:
-						roomGridFlags[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
 						break;
 
 					case 17:
@@ -10429,7 +10429,7 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 	if (var_a2 >= x) {
 		do {
 			for (gridZ = minGridZ; gridZ <= maxGridZ; gridZ++) {
-				if (roomGridFlags[gridZ * (roomGridWidth + 2) + x] != 0xFF) {
+				if (D_800E6468[gridZ * (roomGridWidth + 2) + x] != 0xFF) {
 					minGridX = func_8007BEC8_163F88(arg0, arg1, arg2, 96, 96, x * 96, gridZ * 96, arg3);
 					if (minGridX != 0) {
 						D_800E6698 = 0;
