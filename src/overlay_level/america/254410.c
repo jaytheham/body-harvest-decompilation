@@ -856,7 +856,7 @@ void func_802D4FBC_2546FC(void) {
 }
 
 // kids/church mission
-// US func_802D5044_254784
+// US func_802D5044_254784 (src: GUESS, high)
 void CheckKidsEnteredChurch(void) {
 	s32 val967;
 	s32 val5D7;

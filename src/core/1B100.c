@@ -375,7 +375,7 @@ void func_8001A598_1B198(u8 *arg0) {
 	}
 }
 
-// US func_8001A650_1B250
+// US func_8001A650_1B250 (src: GUESS, high)
 void ShowMessage(s16 arg0) {
 	if ((arg0 != D_8006C6D4) || (D_8006C6C6 == 0)) {
 		if ((arg0 == 1) || (arg0 == 0x17) || (arg0 == 0x18)) {
@@ -426,7 +426,7 @@ s32 func_8001A7A0_1B3A0(s16 arg0) {
 	}
 }
 
-// US func_8001A828_1B428
+// US func_8001A828_1B428 (src: GUESS, high)
 void DrawMessages(void)
 {
 	if (currentLevel == 1)

@@ -1482,7 +1482,7 @@ void func_802D7540_2B9970(void) {
 	}
 }
 
-// US func_802D7598_2B99C8
+// US func_802D7598_2B99C8 (src: EXE, high)
 void OnAllThreeWarriorsKilled(void) {
 	buildingInstances[150].stateAndRotation &= 0xF03F;
 	osSyncPrintf("Killed all three warriors\n");

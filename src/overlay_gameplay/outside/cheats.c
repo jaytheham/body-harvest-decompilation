@@ -41,7 +41,7 @@ Cheat cheatData[21] = {
 };
 
 // Cheat Annull - Kill all aliens within 0xA00 horizontal units of player
-// US func_800731B0_82160
+// US func_800731B0_82160 (src: GUESS, high)
 void CheatKillNearbyAliens(void)
 {
 	int new_var;
@@ -81,14 +81,14 @@ void CheatKillNearbyAliens(void)
 }
 
 // Cheat ZFarewell - Proceed to next level
-// US func_800732C8_82278
+// US func_800732C8_82278 (src: GUESS, high)
 void CheatCompleteLevel() {
 	D_80052AC8 = 2;
 	D_80052AD0 = 0;
 }
 
 // Cheat Arsenal - Give player weapons and ammo
-// US func_800732E0_82290
+// US func_800732E0_82290 (src: GUESS, high)
 void CheatGiveWeapons() {
 	func_801391DC_14818C(5, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
 	if (currentLevel == LEVEL_GREECE) {
@@ -125,7 +125,7 @@ void CheatGiveWeapons() {
 }
 
 // Cheat Durable - Restore current vehicle health and fuel, and ???
-// US func_80073428_823D8
+// US func_80073428_823D8 (src: GUESS, high)
 void CheatRestoreVehicle() {   
 	D_80052B34->unk1C = (u16) vehicleTypes[D_80052B34->unk1A].hitPoints;
 	D_80052B34->unk3C = (s16) (vehicleTypes[D_80052B34->unk1A].unk61 << 8);
@@ -173,26 +173,26 @@ void func_800734AC_8245C() {
 }
 
 // Cheat Wander - Move player around with left stick
-// US func_8007364C_825FC
+// US func_8007364C_825FC (src: GUESS, high)
 void CheatEnableWanderMode(void) {
 	func_8007622C_851DC(func_800734AC_8245C);
 }
 
 // Cheat ZSnared - Freeze all aliens
-// US func_80073670_82620
+// US func_80073670_82620 (src: GUESS, high)
 void CheatFreezeAliens() {
 	D_8004D148 = 0;
 }
 
 // Cheat ZFreed - Unfreeze all aliens
-// US func_8007367C_8262C
+// US func_8007367C_8262C (src: GUESS, high)
 void CheatUnfreezeAliens() {
 	D_8004D148 = 1;
 }
 
 // Cheat Alfa - Spawn 4 Alpha tank ammo PowerupItems around player
 // actual cheat entry is A → D-Left → Z → A ... cheat websites including GameFAQs have this wrong
-// US func_8007368C_8263C
+// US func_8007368C_8263C (src: GUESS, high)
 void CheatSpawnAlphaWeaponPowerUps(void) {
 	func_800A8A68_B7A18((s16) (D_80052B34->unk0 + 0x64), (s16) (D_80052B34->unk2 - 0xFA), D_80052B34->unk4, 0x15); // 20 fragcannon
 	func_800A8A68_B7A18((s16) (D_80052B34->unk0 + 0x64), (s16) (D_80052B34->unk2 + 0xFA), D_80052B34->unk4, 0x17); // 3 resonators
@@ -201,25 +201,25 @@ void CheatSpawnAlphaWeaponPowerUps(void) {
 }
 
 // Cheat Snuffle - Increase weapon power?
-// US func_8007377C_8272C
+// US func_8007377C_8272C (src: GUESS, medium)
 void CheatToggleAlternateWeapons() {
 	D_80052ACD ^= D_80052ACD_FLAG_CHEAT_SNUFFLE;
 }
 
 // Cheat ZAward - Unlock all levels for Replay Level option (must save game)
-// US func_80073794_82744
+// US func_80073794_82744 (src: GUESS, high)
 void CheatUnlockAllLevels() {
 	D_80047FA0 = 5;
 }
 
 // Cheat Surreal - Buildings change size
-// US func_800737A4_82754
+// US func_800737A4_82754 (src: GUESS, high)
 void CheatToggleWobblingBuildings() {
 	D_80159320 ^= 0x80;
 }
 
 // Cheat ZDefender - Add or remove player shield
-// US func_800737BC_8276C
+// US func_800737BC_8276C (src: GUESS, high)
 void CheatToggleShield(void) {
 	if (!(D_80052B34->unk20 & VEHICLE_FLAG_SHIELDED)) {
 		func_800E5CF4_F4CA4(2, D_80149441);
@@ -229,13 +229,13 @@ void CheatToggleShield(void) {
 }
 
 // Cheat Bleed - Deal 0x7FFF damage to player vehicle
-// US func_80073814_827C4
+// US func_80073814_827C4 (src: GUESS, high)
 void CheatDamagePlayerVehicle() {
 	func_80124118_1330C8(D_80052B34, 0x7FFF);
 }
 
 // Cheat Suffer - Turn Harvesters into Mutants
-// US func_8007383C_827EC
+// US func_8007383C_827EC (src: EXE, high)
 void CheatTurnHarvestersIntoMutants(void) {
 	s32 i;
 	s32 index;
@@ -255,13 +255,13 @@ void CheatTurnHarvestersIntoMutants(void) {
 }
 
 // Cheat Weasel - use Black Adam model for player
-// US func_8007391C_828CC
+// US func_8007391C_828CC (src: GUESS, high)
 void CheatToggleBlackAdamModel() {
 	D_80052ACD ^= D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL;
 }
 
 // Cheat Useful -  Gain all alien artifacts
-// US func_80073934_828E4
+// US func_80073934_828E4 (src: GUESS, high)
 void CheatCollectAlienArtifacts() {
 	s32 temp_v0;
 
@@ -279,31 +279,31 @@ void CheatCollectAlienArtifacts() {
 }
 
 // Cheat Dwarf - Make Adam really short
-// US func_800739B8_82968
+// US func_800739B8_82968 (src: GUESS, high)
 void CheatMakeAdamShort() {
 	D_80157A3C = 0x68;
 }
 
 // Cheat Banana - Make Adam really tall
-// US func_800739C8_82978
+// US func_800739C8_82978 (src: GUESS, high)
 void CheatMakeAdamTall() {
 	D_80157A3C = 0x22;
 }
 
 // Cheat Dundee - Make Adam dance
-// US func_800739D8_82988
+// US func_800739D8_82988 (src: GUESS, high)
 void CheatPlayScottishDance() {
 	func_800EA2BC_F926C();
 }
 
 // Cheat Lard - Make alien legs fat
-// US func_800739F8_829A8
+// US func_800739F8_829A8 (src: GUESS, high)
 void CheatEnableFatAlienLegs() {
 	D_8013FCD0_14EC80 = 1;
 }
 
 // Cheat Feeble - Make bosses weak (actually all aliens?)
-// US func_80073A08_829B8
+// US func_80073A08_829B8 (src: GUESS, high)
 void CheatToggleWeakAliens() {
 	s32 x = D_8013BD04_14ACB4;
 	D_8013BD04_14ACB4 = x == 0;

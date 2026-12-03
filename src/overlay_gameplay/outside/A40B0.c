@@ -312,7 +312,7 @@ void func_8009594C_A48FC(s16 arg0, s16 arg1)
 }
 
 // Debug - main method (stubbed)
-// US func_800959DC_A498C
+// US func_800959DC_A498C (src: GUESS, high)
 void UpdateDebugMenu(void) {
 	/* IDO emits these unused menu strings in the original rodata order. */
 	(void) "%X%Y";

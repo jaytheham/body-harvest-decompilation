@@ -149,7 +149,7 @@ s16 func_80017394_17F94(u8 *arg0, s16 arg1)
 	return width;
 }
 
-// US func_80017490_18090
+// US func_80017490_18090 (src: GUESS, high)
 void DrawDialogueText(u8 *text) {
 	u8 wordBuffer[32];
 	s32 offset;
@@ -295,7 +295,7 @@ void func_80017AE0_186E0(void) {
 	D_80034484_35084 = 0;
 }
 
-// US func_80017B08_18708
+// US func_80017B08_18708 (src: EXE, medium)
 void SetTalkyIndex(s32 arg0) {
 	D_8006C55C = 0;
 	D_8006C558 = arg0;
@@ -325,7 +325,7 @@ void func_80017BF8_187F8(short arg0)
 	func_800101F0_10DF0(&D_80266E80, (((s32)&dialoguePortraitsSegAddr[0x1400] & 0xFFFFFF) + offset) + animationDataRomStart, 0x200);
 }
 
-// US func_80017CA4_188A4
+// US func_80017CA4_188A4 (src: GUESS, high)
 s16 UpdateDialogue(void) {
 	static s32 arrowPhase = 0;
 	static u16 mouthShape;
@@ -618,7 +618,7 @@ void func_80018D58_19958(void) {
 }
 
 // Play dialogue with index arg0
-// US func_80018D7C_1997C
+// US func_80018D7C_1997C (src: EXE, high)
 void PlayDialogue(u16 arg0) {
 	u8 dialogueIndex;
 	s32 character;
@@ -802,7 +802,7 @@ s32 arg1;
 	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
 }
 
-// US func_80019EA8_1AAA8
+// US func_80019EA8_1AAA8 (src: EXE, high)
 void SetMailMessageIndex(u8 arg0) {
 	D_80034478_35078 = 1;
 	D_80034480_35080 = arg0;
@@ -826,7 +826,7 @@ void func_80019F08_1AB08(void) {
 	func_8000C6B8_D2B8(0);
 }
 
-// US func_80019F80_1AB80
+// US func_80019F80_1AB80 (src: EXE, high)
 void InitCommsMessages(void) {
 	D_80034464_35064 = D_80034460_35060;
 	D_8003446C_3506C = D_80034468_35068;
@@ -871,7 +871,7 @@ void func_8001A130_1AD30() {
 	}
 }
 
-// US func_8001A160_1AD60
+// US func_8001A160_1AD60 (src: GUESS, high)
 void DrawYesNoPrompt(void) {
 	drawText("\n");
 	D_80034498_35098 = 0;
@@ -927,7 +927,7 @@ void DrawYesNoPrompt(void) {
 	}
 }
 
-// US func_8001A37C_1AF7C
+// US func_8001A37C_1AF7C (src: EXE, high)
 s32 ParseKeyNumber(char *arg0) {
 	s32 var_s0;
 	s32 sp20;

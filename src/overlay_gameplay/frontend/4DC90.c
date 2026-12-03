@@ -200,7 +200,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 	return D_80094998_64E48;
 }
 
-// US func_8007E12C_4E5DC
+// US func_8007E12C_4E5DC (src: EXE, high)
 s32 ProcessFrontendMovieEvents(void) {
 	Unk8007E12CEntry8* entry;
 	FrontendMovieResource* argEntry;
@@ -475,7 +475,7 @@ void func_8007EB98_4F048(void) {
 void func_8007EBB0_4F060(void) {
 }
 
-// US func_8007EBB8_4F068
+// US func_8007EBB8_4F068 (src: GUESS, high)
 void SetupFrontendCamera(void) {
 	u16 perspNorm;
 	volatile s32 pad[4];
@@ -1003,7 +1003,7 @@ void func_800801BC_5066C(Unk800801BCEntry* arg0, u8 arg1) {
 }
 
 // Called during start movie, mostly before scene changes
-// US func_8008035C_5080C
+// US func_8008035C_5080C (src: GUESS, medium)
 void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, FrontendStreamHeader* arg2, s32 arg3, u8 arg4) {
 	u8 i;
 	s32 copiedCount;
@@ -1064,7 +1064,7 @@ void func_80080530_509E0(Unk80080530_Src* arg0) {
 }
 
 // ambient light ?
-// US func_80080588_50A38
+// US func_80080588_50A38 (src: EXE, medium)
 void SetFrontendLighting(u8 arg0) {
 	Unk80080588Entry5 *selection;
 	u8 color;
@@ -1168,7 +1168,7 @@ void func_8008098C_50E3C(void) {
 	}
 }
 
-// US func_800809DC_50E8C
+// US func_800809DC_50E8C (src: GUESS, high)
 FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0) {
 	FrontendStreamSlot *slot;
 	u8 i;

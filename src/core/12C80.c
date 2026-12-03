@@ -770,7 +770,7 @@ void *func_80012834_13434(void *arg0) {
 	}
 }
 
-// US func_8001286C_1346C
+// US func_8001286C_1346C (src: EXE, high)
 void PrintActiveSounds(void) {
 	Unk8006AA80Node *node;
 
@@ -1130,7 +1130,7 @@ void func_800136F0_142F0(void) {
 }
 
 /* Cycle the house music variation. The index is function-private data. */
-// US func_80013720_14320
+// US func_80013720_14320 (src: GUESS, high)
 void PlayHouseMusic(void)
 {
 	static u8 D_80033C88_34888 = 0;
@@ -2309,7 +2309,7 @@ s32 func_800164C4_170C4(void) {
 }
 
 // Picks an available slot, activating or releasing slots as needed.
-// US func_800165EC_171EC
+// US func_800165EC_171EC (src: EXE, high)
 s8 GetFreeSeqPlayer2(void)
 {
 	s8 i;

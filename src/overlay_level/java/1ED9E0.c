@@ -153,7 +153,7 @@ void func_802D4F70_1EDC80(s32 arg0) {
 }
 
 // Blackness Harbor Black Adam encounter
-// US func_802D4F98_1EDCA8
+// US func_802D4F98_1EDCA8 (src: GUESS, high)
 void CreateBlackAdam(void) {
 	Unk80222A78 callback_struct;
 	s16 position;
@@ -177,7 +177,7 @@ void CreateBlackAdam(void) {
 	osSyncPrintf("bladam creation fuckup\n");
 }
 
-// US func_802D507C_1EDD8C
+// US func_802D507C_1EDD8C (src: GUESS, high)
 void OnCableCarAlienDestroyed(s32 arg0) {
 	osSyncPrintf("Destroyed alien holding cable car\n");
 	func_800073B8_7FB8(0xBLL);
@@ -672,7 +672,7 @@ void func_802D5A78_1EE788(void) {
 	func_800EFEB4_FEE64(&func_802D57F4_1EE504, 0xE, 0);
 }
 
-// US func_802D5ADC_1EE7EC
+// US func_802D5ADC_1EE7EC (src: GUESS, high)
 void UnloadJavaEvacuees(void) {
 	s16 sp1E;
 	s16 sp1C;
@@ -693,7 +693,7 @@ void UnloadJavaEvacuees(void) {
 	}
 }
 
-// US func_802D5BA0_1EE8B0
+// US func_802D5BA0_1EE8B0 (src: EXE, high)
 void EndJavaEvacuation(void) {
 	osSyncPrintf("end evac\n");
 	D_802E0FB0 = 0;
