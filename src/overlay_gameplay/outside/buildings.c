@@ -802,7 +802,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 			minX - radius < alienInstances[alienId].unk0 &&
 			alienInstances[alienId].unk4 < maxZ + radius &&
 			minZ - radius < alienInstances[alienId].unk4 &&
-			!(alienInstances[alienId].unk20 & ALIEN_FLAG_UNKL)) {
+			!(alienInstances[alienId].unk20 & ALIEN_FLAG_DEAD)) {
 			RemoveAlien(alienId);
 		}
 	}
@@ -1660,7 +1660,7 @@ void func_8011A2A0_129250(void) {
 					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].unkE;
 					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].unk20 |= 0x8000;
-					vehicleInstances[vehicleId].unk20 &= ~VEHICLE_FLAG_UNK1;
+					vehicleInstances[vehicleId].unk20 &= ~VEHICLE_FLAG_NEEDS_COLLISION;
 					D_80140A90_14FA40[timerIndex - 115] = oldTimer - 1;
 					if (oldTimer <= 0) {
 						period = &D_8015EB88[index];

@@ -304,7 +304,7 @@ void func_800A41B0_B3160(u8 arg0) {
 		alienInstances[arg0].unk26--;
 	}
 
-	if ((alienInstances[arg0].unk20 & ALIEN_FLAG_UNKP) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
+	if ((alienInstances[arg0].unk20 & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
 		if (!((currentLevel == 4) && (alienInstances[arg0].unk1B == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
 			if (((currentLevel < 3) && (alienInstances[arg0].unk24 < 0xC)) || ((currentLevel >= 3) && (alienInstances[arg0].unk24 < 6))) { // Greece and Java, max minions 12; America and Siberia, max minions 6
 				if ((alienInstances[arg0].unk26 == 0) && !(alienInstances[arg0].unk20 & 0x1000)) {

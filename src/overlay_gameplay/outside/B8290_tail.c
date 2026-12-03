@@ -134,7 +134,7 @@ void func_800AB570_BA520(u8 arg0)
 		pad = 0x64;
 		alienInstances[arg0].unk38 = pad;
 		alienInstances[arg0].unk16 = targetY;
-		alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_UNKI | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_TARGET_OBJ);
+		alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_FOLLOWER_SLOT | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_TARGET_OBJ);
 		alienInstances[arg0].unk14 = targetX;
 		alienInstances[arg0].unk18 = targetZ;
 		alienInstances[arg0].unk20 |= ALIEN_FLAG_TARGET_PT;
@@ -183,7 +183,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 		}
 	}
 	alienInstances[arg0].unk24--;
-	alienInstances[arg0].unk20 |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_UNKI);
+	alienInstances[arg0].unk20 |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_FOLLOWER_SLOT);
 	alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_UNKG | ALIEN_FLAG_TARGET_OBJ);
 	alienInstances[arg0].unk48 = 0xC0;
 }
@@ -193,7 +193,7 @@ void func_800AB80C_BA7BC(u8 arg0) {
 	s32 dummy1, dummy2, dummy3, dummy4;
 	alienInstances[arg0].unk48 = 0xC0;
 	if (alienInstances[arg0].unk24 == 0xD && D_80052B34->unk1A != 0) {
-		alienInstances[arg0].unk20 &= ~ALIEN_FLAG_UNKI;
+		alienInstances[arg0].unk20 &= ~ALIEN_FLAG_FOLLOWER_SLOT;
 		alienInstances[arg0].unk24 = 0x15;
 		return;
 	}
@@ -201,7 +201,7 @@ void func_800AB80C_BA7BC(u8 arg0) {
 		alienInstances[arg0].unk48 = 0;
 		alienInstances[arg0].unk24++;
 		alienInstances[arg0].unk36 = 0;
-		alienInstances[arg0].unk20 &= ~ALIEN_FLAG_UNKI;
+		alienInstances[arg0].unk20 &= ~ALIEN_FLAG_FOLLOWER_SLOT;
 	}
 }
 
@@ -242,7 +242,7 @@ void func_800AB8CC_BA87C(u8 arg0)
 		inst->unk0 = helper0;
 		inst->unk2 = helper1;
 		inst->unk4 = helper2;
-		if (parent->unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB))
+		if (parent->unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 		{
 			inst->unk2 += D_8014DD50[parent->unkC].unk2;
 		}
@@ -294,7 +294,7 @@ void func_800ABC2C_BABDC(u8 arg0) {
 
 // Human behaviors - human's unk24 determines case
 s32 func_800ABCC8_BAC78(u8 arg0) {
-	if (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
+	if (alienInstances[arg0].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 		switch (alienInstances[arg0].unk24) {
 			case 1:
 				func_800ABC2C_BABDC(arg0); // zombie - visual error/crash game if not in Siberia (zombie graphic not available?)
@@ -930,7 +930,7 @@ void func_800AD0F0_BC0A0(u8 arg0) {
 	alienInstances[arg0].unk18 = zPos;
 	alienInstances[arg0].unk16 = func_800B84D0_C7480(xPos, zPos) >> 8;
 
-	if (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
+	if (alienInstances[arg0].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 		alienInstances[arg0].unk48 = 0x40;
 	}
 }
@@ -1092,7 +1092,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 				temp = 0;
 			}
 			alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
-			alienInstances[arg0].unk20 |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_UNKI);
+			alienInstances[arg0].unk20 |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_FOLLOWER_SLOT);
 			alienInstances[arg0].unk48 = 0xC0;
 			alienInstances[arg0].unk27 = temp;
 			alienInstances[arg0].unk38 = arg2;
@@ -1106,7 +1106,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 				temp = 0;
 			}
 			alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
-			alienInstances[arg0].unk20 |= (ALIEN_FLAG_UNKI | ALIEN_FLAG_TARGET_VEHICLE);
+			alienInstances[arg0].unk20 |= (ALIEN_FLAG_FOLLOWER_SLOT | ALIEN_FLAG_TARGET_VEHICLE);
 			alienInstances[arg0].unk48 = 0xC0;
 			alienInstances[arg0].unk27 = temp;
 			alienInstances[arg0].unk38 = arg2;
@@ -1114,7 +1114,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 			break;
 
 		case 0xF:
-			if (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
+			if (alienInstances[arg0].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 				alienInstances[arg0].unk48 = 0xA0;
 			}
 			break;

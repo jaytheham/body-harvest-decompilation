@@ -63,7 +63,7 @@ void CheatKillNearbyAliens(void)
 	i = temp;
 	do
 	{
-		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->unk20 & ALIEN_FLAG_UNKL)))
+		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->unk20 & ALIEN_FLAG_DEAD)))
 		{
 			temp = alien->unk0 - D_80052B34->unk0;
 			if (((temp >= 0) ? (temp) : (-temp)) < 0xA00)
@@ -170,7 +170,7 @@ void func_800734AC_8245C() {
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
 	D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {
-		D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_UNK1);
+		D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_NEEDS_COLLISION);
 		func_800762A8_85258(func_800734AC_8245C);
 		D_801591AC = 0;
 	}

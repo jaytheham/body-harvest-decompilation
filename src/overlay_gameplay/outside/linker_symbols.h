@@ -289,7 +289,7 @@ extern Unk8015FAD0 D_8015FF50;
 extern s16 D_8015FAEE;
 extern u8 D_8015FAFC;
 extern s32 D_80160064;
-extern Unk80160080 D_80160080;
+extern CameraState D_80160080;
 extern f32 D_8016016C;
 extern s32 D_8016018C;
 extern Unk801601F0 D_801601F0[];

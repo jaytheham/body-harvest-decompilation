@@ -215,7 +215,7 @@ void func_800A9DC0_B8D70(func_800A9DC0_B8D70_arg *arg0) {
 	AlienInstance *temp = &alienInstances[idx];
 	
 	temp2->unk20 &= ~ALIEN_FLAG_UNKH;
-	temp->unk20 &= ~(ALIEN_FLAG_UNKO | ALIEN_FLAG_INVINCIBLE);
+	temp->unk20 &= ~(ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_INVINCIBLE);
 }
 
 // AI - Teleport alien to position
@@ -234,8 +234,8 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	alien->unk0 = x;
 	alien->unk4 = z;
 	alien->unk2 += 0x8000;
-	alien->unk20 |= ALIEN_FLAG_UNKO;
-	if (alien->unk20 & ALIEN_FLAG_UNKK)
+	alien->unk20 |= ALIEN_FLAG_NO_TERRAIN_SNAP;
+	if (alien->unk20 & ALIEN_FLAG_WALKER_SLOT)
 	{
 		temp = alien->unk20 & 7;
 		func_800F2D48_101CF8(temp, x, z);

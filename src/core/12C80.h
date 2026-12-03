@@ -3,7 +3,7 @@
 
 /* Functions defined in 12C80.c. */
 void func_80012080_12C80(s32 arg0);
-s32 func_800121B4_12DB4(Unk8006AA80Node arg0, Unk8006AA80Node **arg1, Unk8006AA80Node **arg2);
+s32 func_800121B4_12DB4(SoundNode arg0, SoundNode **arg1, SoundNode **arg2);
 void func_80013E64_14A64(s8 arg0);
 void func_80015388_15F88(s16 arg0);
 void func_800137D8(void);
@@ -41,7 +41,7 @@ void func_80016B74_17774(s8 arg0, s8 arg1);
 void func_80016C14_17814(s8 arg0, f32 arg1, f32 arg2, f32 arg3);
 void ClearSeqPlayerSlot(s8 arg0);
 void func_80013810_14410(s8 arg0);
-s16 func_80013B48_14748(Unk8006AA80Node *arg0, s16 arg1);
+s16 func_80013B48_14748(SoundNode *arg0, s16 arg1);
 s16 func_80013F64_14B64(void);
 void func_80013FC4_14BC4(s32 arg0);
 void func_80016CD8_178D8(s8 arg0);
@@ -56,12 +56,12 @@ void n_alSynFreeFX(s32 arg0);
 void func_80015674_16274(s16 arg0);
 void func_80015380_15F80(u8 arg0);
 void func_800136CC_142CC(void);
-Unk8006AA80Node *func_80012128_12D28();
+SoundNode *func_80012128_12D28();
 void func_80013314_13F14(void);
 void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2);
 void PlayGameOverMusic(void);
 void func_80013468_14068(s16 arg0);
-Unk8006AA80Node *func_80012778_13378(s32 arg0);
+SoundNode *func_80012778_13378(s32 arg0);
 void playMapMusic(void);
 void playInventoryMusic(void);
 
@@ -127,9 +127,9 @@ extern Float4 D_80033C9C_3489C;
 extern f32 D_80033CAC_348AC[];
 extern SaveSummary D_8004801C;
 extern s32 D_80048020;
-extern Unk8006AA80Node *D_8006AA80;
-extern Unk8006AA80Node *D_8006AA84;
-extern Unk8006AA80Node *D_8006AA88[0x10];
+extern SoundNode *D_8006AA80;
+extern SoundNode *D_8006AA84;
+extern SoundNode *D_8006AA88[0x10];
 extern s32 D_8006AAD0[];
 extern s32 D_8006AB10;
 extern s16 D_8006AB14;

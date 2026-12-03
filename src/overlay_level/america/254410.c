@@ -788,9 +788,9 @@ void func_802D4DD4_254514(void) {
 	func_800FB468_10A418(&vehicleInstances[80], 1970.0f);
 	func_800FB468_10A418(&vehicleInstances[81], 1970.0f);
 	func_800FB468_10A418(&vehicleInstances[82], 1970.0f);
-	vehicleInstances[80].unk20 = (u16)(vehicleInstances[80].unk20 | (VEHICLE_FLAG_UNK1 | VEHICLE_FLAG_AIRBORNE));
-	vehicleInstances[81].unk20 = (u16)(vehicleInstances[81].unk20 | (VEHICLE_FLAG_UNK1 | VEHICLE_FLAG_AIRBORNE));
-	vehicleInstances[82].unk20 = (u16)(vehicleInstances[82].unk20 | (VEHICLE_FLAG_UNK1 | VEHICLE_FLAG_AIRBORNE));
+	vehicleInstances[80].unk20 = (u16)(vehicleInstances[80].unk20 | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
+	vehicleInstances[81].unk20 = (u16)(vehicleInstances[81].unk20 | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
+	vehicleInstances[82].unk20 = (u16)(vehicleInstances[82].unk20 | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	if (func_8000726C_7E6C(0x26) != 0) {
 		func_802D4CD0_254410(0x13, 0);
 	}
@@ -1241,7 +1241,7 @@ void func_802D5D08_255448(u8 arg0) {
 	} else {
 		if (alien->unk20 & ALIEN_FLAG_UNKG) {
 			if (!(alien->unk20 & ALIEN_FLAG_UNKD)) {
-				if (alien->unk20 & ALIEN_FLAG_UNKC) {
+				if (alien->unk20 & ALIEN_FLAG_CIRCLING) {
 					func_8008E978_9D928(arg0, 0x258);
 				} else {
 					func_8008EDFC_9DDAC(arg0);
@@ -1312,26 +1312,26 @@ void func_802D6138_255878(u8 arg0)
 	parentInstanceId = alien->unk25;
 	if (alienFlags & ALIEN_FLAG_UNKD)
 	{
-		isAlive = isAlive & ALIEN_FLAG_UNKL;
-		if (!isAlive && (alienFlags & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)))
+		isAlive = isAlive & ALIEN_FLAG_DEAD;
+		if (!isAlive && (alienFlags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)))
 		{
 			func_800DF848_EE7F8(alien->unk0, alien->unk2, alien->unk4, (alienTypes[alien->typeIndex].unkC * 2), 0);
 			alien->unk12 = 0;
 			func_80124B5C_133B0C(alien->unk0, alien->unk2, alien->unk4, 0x12C, 0xC8);
-			isAlive = alien->unk20 & ALIEN_FLAG_UNKL;
+			isAlive = alien->unk20 & ALIEN_FLAG_DEAD;
 		}
 	}
 	else
 	{
-		if (!(alienFlags & ALIEN_FLAG_UNKL))
+		if (!(alienFlags & ALIEN_FLAG_DEAD))
 		{
 			func_802D5F88_2556C8(arg0);
-			isAlive = alien->unk20 & ALIEN_FLAG_UNKL;
+			isAlive = alien->unk20 & ALIEN_FLAG_DEAD;
 		}
 		else
 		{
 			func_8008AAFC_99AAC(arg0, 0x96, 4);
-			isAlive = alien->unk20 & ALIEN_FLAG_UNKL;
+			isAlive = alien->unk20 & ALIEN_FLAG_DEAD;
 		}
 	}
 	// if parent is a Processor, decrement parent's unk24 (Processor active minion count)
@@ -2147,12 +2147,12 @@ void func_802D86D8_257E18(u8 arg0)
 	f32 velocityX;
 	f32 velocityZ;
 
-	if (!(alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)))
+	if (!(alienInstances[arg0].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)))
 	{
 		return;
 	}
 
-	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_UNKL))
+	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_DEAD))
 	{
 		alienInstances[arg0].unk36 = 0;
 		alienInstances[arg0].unk4B = 0;
@@ -2267,8 +2267,8 @@ void func_802D9038_258778(u8 arg0) {
 
 	idx = arg0;
 	if (idx) {}
-	if (alienInstances[idx].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
-		if (!(alienInstances[idx].unk20 & ALIEN_FLAG_UNKL)) {
+	if (alienInstances[idx].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
+		if (!(alienInstances[idx].unk20 & ALIEN_FLAG_DEAD)) {
 
 			alienInstances[idx].unk36 = 0;
 			alienInstances[idx].unk4B = 0;
@@ -2448,13 +2448,13 @@ void func_802D99E4_259124(u8 arg0) {
 
 		if (v0 >= 0x709 || (alien->unk47 & 1)) {
 			alien->unk20 |= ALIEN_FLAG_TARGET_PT;
-			alien->unk20 &= ~(ALIEN_FLAG_UNKC | ALIEN_FLAG_AWAY);
+			alien->unk20 &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 		} else if (v0 >= 0x5DD) {
-			alien->unk20 |= ALIEN_FLAG_UNKC;
+			alien->unk20 |= ALIEN_FLAG_CIRCLING;
 			alien->unk20 &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY);
 		} else {
 			alien->unk20 |= ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY;
-			alien->unk20 &= ~ALIEN_FLAG_UNKC;
+			alien->unk20 &= ~ALIEN_FLAG_CIRCLING;
 		}
 
 		if (alien->unk3C == 0 && alien->unk2 < sp6C - 0xC8 && v0 < 0x708 && v0 >= 0x259) {
@@ -2667,7 +2667,7 @@ void func_802DA520_259C60(u8 arg0) {
 			}
 		} else {
 			alienInstances[arg0].unk20 |= ALIEN_FLAG_TARGET_PT;
-			alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_UNKC | ALIEN_FLAG_AWAY);
+			alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 			if ((sp50 < 0x5DD) && (sp50 >= 0x12D)) {
 				alienInstances[arg0].unk48 += 0xF;
 				if (alienInstances[arg0].unk48 >= 0) {
@@ -2680,7 +2680,7 @@ void func_802DA520_259C60(u8 arg0) {
 
 	if (alienInstances[arg0].unk26 == 4) {
 		alienInstances[arg0].unk20 |= ALIEN_FLAG_AWAY;
-		alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_UNKC | ALIEN_FLAG_TARGET_PT);
+		alienInstances[arg0].unk20 &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_TARGET_PT);
 	}
 
 	func_802DA120_259860(arg0, 1);
@@ -2695,7 +2695,7 @@ void func_802DA520_259C60(u8 arg0) {
 void func_802DA878_259FB8(u8 arg0) {
 	AlienInstance *alien = &alienInstances[arg0];
 
-	alien->unk20 |= ALIEN_FLAG_UNKO;
+	alien->unk20 |= ALIEN_FLAG_NO_TERRAIN_SNAP;
 
 	switch (alien->unk26) {
 	case 0:
@@ -2804,7 +2804,7 @@ void func_802DAAF0_25A230(u8 arg0) {
 	sp96 = D_8014DD50[sp98].unkC;
 	leaf = D_8014DD50[sp94].unkC;
 
-	if (!(alien->unk20 & ALIEN_FLAG_UNKL)) {
+	if (!(alien->unk20 & ALIEN_FLAG_DEAD)) {
 		alien->unk2C = 0x78;
 		alien->unk36 = 0;
 		alien->unk48 = 1;
@@ -2881,7 +2881,7 @@ void func_802DAEDC_25A61C(u8 arg0) {
 		data = &D_8014DD50[sp8E];
 
 		if (D_80052A8C & 1) {
-			alienInstances[arg0].unk20 |= ALIEN_FLAG_UNKP;
+			alienInstances[arg0].unk20 |= ALIEN_FLAG_HIT_FLASH;
 		}
 
 		func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp8E].unk0, D_8014DD50[sp8E].unk2, D_8014DD50[sp8E].unk4, &sp74, &sp70, &sp6C);
@@ -2981,14 +2981,14 @@ void func_802DB6B0_25ADF0(u8 arg0) {
 	typeIndex = alienInstances[arg0].typeIndex;
 	sp24 = D_8014DD50[alienInstances[arg0].unkC].unkC;
 
-	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_UNKL)) {
-		if (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
+	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_DEAD)) {
+		if (alienInstances[arg0].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 			func_800DF848_EE7F8(alienInstances[arg0].unk0, (s16)(alienInstances[arg0].unk2 + 0x66), alienInstances[arg0].unk4, 0x64, 0);
 			func_80088E10_97DC0(sp24);
 		}
 		alienInstances[arg0].unk2C = 0x1E;
 	} else if (alienInstances[arg0].unk2C == 2) {
-		if (alienInstances[arg0].unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB)) {
+		if (alienInstances[arg0].unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 			func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4,
 				(u16)(alienTypes[typeIndex].unkC * 20), 8);
 		}
@@ -3164,11 +3164,11 @@ void func_802DBD84_25B4C4(u8 arg0) {
 			if (value < 0x40) {
 				temp = D_80052A8C & 3;
 				if (temp == 0) {
-					alienInstances[arg0].unk20 |= ALIEN_FLAG_UNKP;
+					alienInstances[arg0].unk20 |= ALIEN_FLAG_HIT_FLASH;
 				} else if (temp == 1) {
-					alienInstances[parentUnk0].unk20 |= ALIEN_FLAG_UNKP;
+					alienInstances[parentUnk0].unk20 |= ALIEN_FLAG_HIT_FLASH;
 				} else if (temp == 2) {
-					alienInstances[parentUnk1].unk20 |= ALIEN_FLAG_UNKP;
+					alienInstances[parentUnk1].unk20 |= ALIEN_FLAG_HIT_FLASH;
 				}
 
 				value = alienInstances[arg0].unk4B;
@@ -3622,14 +3622,14 @@ void func_802DD104_25C844(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 				{
 					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6 + 0x8000, 0, 60.0f);
 					func_80137468_146418(arg0, 0x135);
-					if (!(alienInstances[sp61].unk20 & ALIEN_FLAG_UNKL))
+					if (!(alienInstances[sp61].unk20 & ALIEN_FLAG_DEAD))
 					{
 						alienInstances[sp61].unk26 = 4;
 						alienInstances[sp61].unk1E = 0;
 						alienInstances[sp61].unk20 |= ALIEN_FLAG_UNKD;
 					}
 
-					if (!(alienInstances[sp60].unk20 & ALIEN_FLAG_UNKL))
+					if (!(alienInstances[sp60].unk20 & ALIEN_FLAG_DEAD))
 					{
 						alienInstances[sp60].unk26 = 4;
 						alienInstances[sp60].unk1E = 0;
@@ -3923,13 +3923,13 @@ void func_802DDF50_25D690(u8 arg0) {
 
 		if ((alien->unk48 + 0x96) < sp74) {
 			alien->unk20 |= ALIEN_FLAG_TARGET_PT;
-			alien->unk20 &= ~(ALIEN_FLAG_UNKC | ALIEN_FLAG_AWAY);
+			alien->unk20 &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 		} else if ((alien->unk48 - 0x96) < sp74) {
-			alien->unk20 |= ALIEN_FLAG_UNKC;
+			alien->unk20 |= ALIEN_FLAG_CIRCLING;
 			alien->unk20 &= ~(ALIEN_FLAG_UNKG | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY);
 		} else {
 			alien->unk20 |= ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY;
-			alien->unk20 &= ~ALIEN_FLAG_UNKC;
+			alien->unk20 &= ~ALIEN_FLAG_CIRCLING;
 		}
 
 		if (alien->unk26 != 0) {
@@ -3937,7 +3937,7 @@ void func_802DDF50_25D690(u8 arg0) {
 			if (alien->unk26 == 0) {
 				alien->unk20 &= ~ALIEN_FLAG_PLAYER;
 				alien->unk20 |= ALIEN_FLAG_TARGET_PT;
-				alien->unk20 &= ~(ALIEN_FLAG_UNKC | ALIEN_FLAG_AWAY);
+				alien->unk20 &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 				{
 
 					player = D_80052B34;
@@ -4003,7 +4003,7 @@ void func_802DE5E8_25DD28(u8 arg0) {
 	temp_v0 = arg0;
 	soundId = arg0;
 
-	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_UNKL)) {
+	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_DEAD)) {
 
 		func_80088000_96FB0((s16)arg0);
 		func_8012B21C_13A1CC();
@@ -4071,7 +4071,7 @@ void func_802DE990_25E0D0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, Unk8014DD50 *ar
 		sp54[0] = D_8014DD50[temp_v0].unkD;
 	}
 
-	if (!(alien->unk20 & ALIEN_FLAG_UNKL)) {
+	if (!(alien->unk20 & ALIEN_FLAG_DEAD)) {
 		func_80128428_1373D8(alien, arg1, arg2, arg3, &sp64, &sp60, &sp5C);
 		func_800DF848_EE7F8((s16)sp64, (s16)sp60, (s16)sp5C, 0x96, 0);
 
@@ -4128,7 +4128,7 @@ void func_802DED4C_25E48C(u8 arg0) {
 	v0 = &alienInstances[arg0];
 	v1 = v0->unk25;
 	a2 = &alienInstances[alienInstances[v1].unk25];
-	if (!(v0->unk20 & ALIEN_FLAG_UNKL)) {
+	if (!(v0->unk20 & ALIEN_FLAG_DEAD)) {
 		a2->unk20 |= ALIEN_FLAG_UNKD;
 	}
 	func_80089EB4_98E64(arg0, 0x14, 0, 3, 5);
@@ -4137,7 +4137,7 @@ void func_802DED4C_25E48C(u8 arg0) {
 void func_802DEE40_25E580(u8 arg0) {
 	AlienInstance *alien = &alienInstances[arg0];
 
-	if (!(alien->unk20 & ALIEN_FLAG_UNKL)) {
+	if (!(alien->unk20 & ALIEN_FLAG_DEAD)) {
 		func_800DF848_EE7F8(alien->unk0, alien->unk2, alien->unk4, (u16)(alienTypes[alien->typeIndex].unkC * 2), 2);
 	}
 	alien->unk2C = 0;

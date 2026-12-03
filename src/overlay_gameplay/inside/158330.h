@@ -99,7 +99,7 @@ extern Unk8008DED0Entry D_8008DED0_175F90[];
 extern Gfx *D_8008DFA0_176060[][11];
 extern u8 D_F019540[];
 // AI - Room object catalog: 25 rooms x 32 room-object types (geometry, dimensions, spawns, flags)
-extern Unk80070F7CObj D_8008E0A8_176168[25][32];
+extern RoomObjectType D_8008E0A8_176168[25][32];
 // AI - Per-room display-list pointers (8 pointers per room, 32 bytes each; indexed by levelIndex << 5)
 extern InteriorRoomDisplayListTable D_8009C1A8_184268;
 extern s32 D_8009C4C4_184584[]; // Fake symbol - dont' use
@@ -120,7 +120,7 @@ extern u8 D_800E6468[0x132];
 extern s32 D_800E65B0;
 extern s32 D_800E65B4;
 // AI - Pointer to the current room's object catalog (D_8008E0A8_176168[levelIndex][0])
-extern Unk80070F7CObj *D_800E65BC;
+extern RoomObjectType *D_800E65BC;
 // AI - Pointer to the current room's display lists (D_8009C1A8 + levelIndex*32)
 extern Gfx **D_800E65C0;
 // AI - Pointer to the current room's misc data (D_8009C4E4 + levelIndex*32)
@@ -176,7 +176,7 @@ extern s8 D_800E66A1;
 // AI - Room sub-selector (InteriorRoomData.roomSetIndex); added to the world base to form levelIndex
 extern s32 D_800E66A4;
 // AI - Placed room object instances for the current room (built from the InteriorRoomData record)
-extern Unk800E66A8 D_800E66A8[];
+extern RoomObjectInstance D_800E66A8[];
 extern u8 D_800E69A7[];
 // AI - Tile map copied from the interior record (InteriorRoomData.tileMap)
 extern u8 D_800E69A8[100];

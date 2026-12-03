@@ -45,7 +45,7 @@ typedef enum GameplayMode {
 	GAMEPLAY_MODE_NORMAL = 1, // Normal gameplay
 	GAMEPLAY_MODE_PAUSE_MENU = 2, // pause menu
 	GAMEPLAY_MODE_LEVEL_START_CUTSCENE = 3, // AI - the cutscene that opens a level: func_800EFEB4_FEE64 enters this mode when called with arg2 != 0 (seen at the Greece start and again after a respawn)
-	GAMEPLAY_MODE_UNK4 = 4, // Beacon UI
+	GAMEPLAY_MODE_SAVE_BEACON = 4, // Beacon UI (was GAMEPLAY_MODE_UNK4, src: GUESS, medium)
 	GAMEPLAY_MODE_UNK5 = 5,
 	GAMEPLAY_MODE_INSIDE = 6, // AI - inside a building, held from entry to exit
 	GAMEPLAY_MODE_LOADING_LEVEL = 7, // AI - set by func_80006DDC_79DC while the level loads (seen between FRONTEND and LEVEL_START_CUTSCENE)
@@ -230,6 +230,59 @@ typedef enum {
 	ALIEN_TYPE_PROCESSOR = 0x1A,
 	ALIEN_TYPE_BOSS = 0x1B,
 } AlienTypeId;
+
+/* Value names only: no variable, field or parameter has these types, so the generated code does not change. */
+
+/* Item id: arg0 of func_801391DC_14818C (cheats.c "a0 = itemId"). 0xA is a different weapon per level. */
+typedef enum ItemId {
+	ITEM_PISTOL = 2, // new (src: GUESS, medium)
+	ITEM_SHOTGUN = 3, // new (src: GUESS, high)
+	ITEM_RIFLE = 4, // new (src: GUESS, high)
+	ITEM_MACHINE_GUN = 5, // new (src: GUESS, high)
+	ITEM_ROCKETS = 6, // new (src: GUESS, high)
+	ITEM_TNT = 7, // new (src: GUESS, high)
+	ITEM_SUNSHIELD = 8, // new (src: GUESS, high)
+	ITEM_GRENADES = 9 // new (src: GUESS, high)
+} ItemId; // new (src: GUESS, high)
+
+/* Power-up id: the switch in func_800A8E18_B7DC8 and the delayed power-up queue entries D_80047F7E. */
+typedef enum PowerUpId {
+	POWER_UP_INFINITE_GRENADES = 0, // new (src: GUESS, high)
+	POWER_UP_SMALL_HEART = 1, // new (src: GUESS, high)
+	POWER_UP_PISTOL_UNLIMITED = 3, // new (src: GUESS, medium)
+	POWER_UP_ZDEFENDER_SHIELD = 0xA, // new (src: GUESS, high)
+	POWER_UP_LARGE_HEART = 0x10, // new (src: GUESS, high)
+	POWER_UP_WEAPON_CRYSTAL = 0x13 // new (src: GUESS, high)
+} PowerUpId; // new (src: EXE, high)
+
+/* Values of the mode transition request D_80052AC8 (switched on in 53F0.c). */
+typedef enum TransitionRequest {
+	TRANSITION_REQUEST_NONE = -1, // new (src: GUESS, medium)
+	TRANSITION_REQUEST_FRONTEND = 1, // new (src: GUESS, medium)
+	TRANSITION_REQUEST_LEVEL_COMPLETE = 2 // new (src: GUESS, high)
+} TransitionRequest; // new (src: GUESS, medium)
+
+/* Effect type: unk0 of the effect table D_80154088 (dispatch switch in CFE30.c). */
+typedef enum EffectType {
+	EFFECT_TYPE_FREE = 0xFA // new (src: EXE, high)
+} EffectType; // new (src: GUESS, medium)
+
+/* Trigger type: unk0 (triggerType) of Unk80222A78. */
+typedef enum TriggerType {
+	TRIGGER_TYPE_TIMED = 2, // new (src: GUESS, medium)
+	TRIGGER_TYPE_PROCESSOR_DEATH = 3, // new (src: GUESS, medium)
+	TRIGGER_TYPE_WAVE_REGENERATION = 9 // new (src: EXE, high)
+} TriggerType; // new (src: GUESS, medium)
+
+/* Message id: arg0 of QueueMessage (1B100.c). */
+typedef enum MessageId {
+	MESSAGE_BROKEN_INDEX = 0xD6 // new (src: EXE, medium)
+} MessageId; // new (src: GUESS, medium)
+
+/* Index into vehicleTypes. */
+typedef enum VehicleTypeIndex {
+	VEHICLE_TYPE_ON_FOOT = 0 // new (src: GUESS, high)
+} VehicleTypeIndex; // new (src: GUESS, high)
 
 typedef struct {
 	/* 0x00 */ f32 v0;
@@ -515,7 +568,7 @@ typedef struct {
 	/* 0x3C */ u8 pad3C[0x4];
 	/* 0x40 */ s32 unk40; // AI - flag bitfield: rendering variant, animation axis (0x200-0x4000), visit-rehide (0x20000000/0x40000000), etc.
 	/* 0x44 */ s32 unk44; // AI - flag bitfield: 1 = skip render, 2 = no visit persist, 4 = no interaction
-} Unk80070F7CObj; /* size = 0x48 */
+} RoomObjectType; /* size = 0x48 */ // was Unk80070F7CObj (src: GUESS, high)
 
 typedef struct {
 	/* 0x00 */ f32 unk0;
@@ -845,7 +898,7 @@ typedef struct {
 	/* 0x30 */ s32 unk30;
 } Unk80031424; /* size = 0x34 */
 
-typedef struct Unk8006AA80Node {
+typedef struct SoundNode {
 	/* 0x00 */ u16 unk0;
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ s16 unk4;
@@ -867,9 +920,9 @@ typedef struct Unk8006AA80Node {
 	/* 0x24 */ f32 unk24;
 	/* 0x28 */ s32 unk28;
 	/* 0x2C */ s32 unk2C;
-	/* 0x30 */ struct Unk8006AA80Node *unk30;
-	/* 0x34 */ struct Unk8006AA80Node *unk34;
-} Unk8006AA80Node; /* size = 0x38 */
+	/* 0x30 */ struct SoundNode *unk30;
+	/* 0x34 */ struct SoundNode *unk34;
+} SoundNode; /* size = 0x38 */ // was Unk8006AA80Node (src: GUESS, medium)
 
 typedef struct {
 	/* 0x00 */ s32 offset;
@@ -953,7 +1006,7 @@ typedef struct {
 } VehicleSpawnOffset; /* size = 0x04 */
 
 typedef enum VehicleFlags {
-	VEHICLE_FLAG_UNK1 = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver func_80110FB4_11FF64 runs only while it is set (read)
+	VEHICLE_FLAG_NEEDS_COLLISION = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver func_80110FB4_11FF64 runs only while it is set (read) (was VEHICLE_FLAG_UNK1, src: GUESS, medium)
 	VEHICLE_FLAG_AIRBORNE = 2,
 	VEHICLE_FLAG_HALF_ON_BRIDGE = 4,
 	VEHICLE_FLAG_UNDER_BRIDGE = 8,
@@ -1122,18 +1175,18 @@ typedef enum AlienFlags {
 	ALIEN_FLAG_AWAY = 0x40, // in motion toward/away from a target (engagement)?
 	ALIEN_FLAG_TARGET_VEHICLE = 0x80,
 	ALIEN_FLAG_TARGET_PT = 0x100, // Set when targeting a building? targeting a point (pathing waypoint)?
-	ALIEN_FLAG_UNKA = 0x200, // AI - just added to the active list: cleared on its first update, which runs on a frame divisible by 4 (read)
-	ALIEN_FLAG_UNKB = 0x400, // AI - in the active-object list D_8014D510 (at most 0x40): set when the alien is added, cleared when it is removed (read)
-	ALIEN_FLAG_UNKC = 0x800, // AI - circling: the heading code steers perpendicular to the direction to the target, with UNKH picking the side (read)
+	ALIEN_FLAG_ACTIVATION_PENDING = 0x200, // AI - just added to the active list: cleared on its first update, which runs on a frame divisible by 4 (read) (was ALIEN_FLAG_UNKA, src: GUESS, medium)
+	ALIEN_FLAG_IN_ACTIVE_LIST = 0x400, // AI - in the active-object list D_8014D510 (at most 0x40): set when the alien is added, cleared when it is removed (read) (was ALIEN_FLAG_UNKB, src: GUESS, medium)
+	ALIEN_FLAG_CIRCLING = 0x800, // AI - circling: the heading code steers perpendicular to the direction to the target, with UNKH picking the side (read) (was ALIEN_FLAG_UNKC, src: GUESS, medium)
 	ALIEN_FLAG_UNKD = 0x1000, // AI - an action in progress that differs by alien type, e.g. a hop, a scripted attack animation or heading back to a parent; set with UNKL when a Processor is killed and cleared about 2.4 to 3.4 s later (measured)
 	ALIEN_FLAG_UNKE = 0x2000, // AI - an attack in progress for the Siberia, Java and Greece monsters; armed to explode for the flea alien, holding a captured human for the HCU; set on a killed Processor about 2.4 to 3.4 s after the kill (measured)
 	ALIEN_FLAG_UNKF = 0x4000, // AI - timed state of the Siberia charger; zombie or down for humans, docked at a Harvester for the HCU (read)
 	ALIEN_FLAG_UNKG = 0x8000, // AI - in most monsters a scripted animation is running, cleared when its keyframe table ends (func_800A3D00_B2CB0); aimed at the target on a Java turret child; the Processor uses it to select its skeleton model, and it is set about 4.8 to 6.2 s after a Processor is killed (measured)
 	ALIEN_FLAG_UNKH = 0x10000, // AI - in the generic heading code it picks the side of the UNKC circling; several bosses reuse it for unrelated state (read)
-	ALIEN_FLAG_UNKI = 0x20000, // AI - a follower slot: the alien target point is offset by its slot (unk27) so followers of one target spread out, and unk38 is the target; read from the code
-	ALIEN_FLAG_UNKJ = 0x40000, // AI - the facing (unk6) does not follow the travel heading: set for knockback and circling, and permanently for types with type flag 0x2000 (read)
-	ALIEN_FLAG_UNKK = 0x80000, // AI - has a leg-walker slot, whose index is in bits 0-2: set at spawn, cleared when the slot is released (read)
-	ALIEN_FLAG_UNKL = 0x100000, // AI - dead: set by the kill routine func_80088760_97710, which returns early if it is already set, and read as destroyed by script opcode 0x9B; the hit points do not change with it (measured: set within 20 to 140 ms of the kill cheat in six aliens of three types, hit points unchanged)
+	ALIEN_FLAG_FOLLOWER_SLOT = 0x20000, // AI - a follower slot: the alien target point is offset by its slot (unk27) so followers of one target spread out, and unk38 is the target; read from the code (was ALIEN_FLAG_UNKI, src: GUESS, medium)
+	ALIEN_FLAG_FACING_LOCKED = 0x40000, // AI - the facing (unk6) does not follow the travel heading: set for knockback and circling, and permanently for types with type flag 0x2000 (read) (was ALIEN_FLAG_UNKJ, src: GUESS, medium)
+	ALIEN_FLAG_WALKER_SLOT = 0x80000, // AI - has a leg-walker slot, whose index is in bits 0-2: set at spawn, cleared when the slot is released (read) (was ALIEN_FLAG_UNKK, src: GUESS, medium)
+	ALIEN_FLAG_DEAD = 0x100000, // AI - dead: set by the kill routine func_80088760_97710, which returns early if it is already set, and read as destroyed by script opcode 0x9B; the hit points do not change with it (measured: set within 20 to 140 ms of the kill cheat in six aliens of three types, hit points unchanged) (was ALIEN_FLAG_UNKL, src: TRACE, high)
 	ALIEN_FLAG_DESPAWNING = 0x200000, // AI - a removal countdown of about 2 seconds is running (func_80087AAC_96A5C); the alien is then removed and drops no item (read)
 	ALIEN_FLAG_INVINCIBLE = 0x400000,
 	ALIEN_FLAG_W = 0x800000,
@@ -1142,9 +1195,9 @@ typedef enum AlienFlags {
 	ALIEN_FLAG_Z = 0x4000000, // Left/right side leg, flyer aim point flip?
 	ALIEN_FLAG_PLAYER = 0x8000000, // Player detected / in range
 	ALIEN_FLAG_IN_VIEW = 0x10000000, // AI - on screen: set or cleared each frame by the render visibility test (read)
-	ALIEN_FLAG_UNKO = 0x20000000, // AI - the alien's height is not snapped to the terrain: used for teleports and underground states (read)
+	ALIEN_FLAG_NO_TERRAIN_SNAP = 0x20000000, // AI - the alien's height is not snapped to the terrain: used for teleports and underground states (read) (was ALIEN_FLAG_UNKO, src: GUESS, medium)
 	ALIEN_FLAG_FALL = 0x40000000, // Falling / in air
-	ALIEN_FLAG_UNKP = 0x80000000 // AI - hit this frame: set by the damage routine and cleared for every alien after drawing, so it lasts one frame (read)
+	ALIEN_FLAG_HIT_FLASH = 0x80000000 // AI - hit this frame: set by the damage routine and cleared for every alien after drawing, so it lasts one frame (read) (was ALIEN_FLAG_UNKP, src: GUESS, medium)
 } AlienFlags;
 
 typedef struct {
@@ -2498,7 +2551,7 @@ typedef struct {
 	/* 0x66 */ union { s16 unk66; u8 pad66[0x2]; };
 	/* 0x68 */ s32 unk68;
 	/* 0x6C */ u8 unk6C; // AI - nearFarMode: 1 or 2, flipped by C-UP in func_801358E8_144898 (read)
-} Unk80160080; /* size = 0x70 */
+} CameraState; /* size = 0x70 */ // was Unk80160080 (src: GUESS, high)
 
 typedef struct {
 	/* 0x00 */ s32 unk0;
@@ -2685,7 +2738,7 @@ typedef struct {
 	/* 0x2D */ u8 unk2D; // AI - room/doorway ID (low 6 bits = loading-zone target room)
 	/* 0x2E */ u8 unk2E; // AI - visited flags (bit 0 = visited, bit 1 = special state)
 	/* 0x2F */ u8 pad2F[0x1];
-} Unk800E66A8; /* stride 0x30 */
+} RoomObjectInstance; /* stride 0x30 */ // was Unk800E66A8 (src: GUESS, high)
 
 // AI - Per-room configuration record (D_8009C804_1848C4, indexed by room/levelIndex; runtime pointer D_800E65C8)
 typedef struct {

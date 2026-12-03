@@ -5457,7 +5457,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 
 	selection = 0;
 	timer = -1;
-	gameplayMode = GAMEPLAY_MODE_UNK4;
+	gameplayMode = GAMEPLAY_MODE_SAVE_BEACON;
 	func_8000AFDC_BBDC();
 	RemoveAllInterfaceItems();
 	D_800D74A6 = 0x44;

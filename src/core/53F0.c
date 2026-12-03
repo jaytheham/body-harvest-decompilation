@@ -1220,7 +1220,7 @@ s32 func_80007DE0_89E0(u8 *arg0) {
 		}
 		case 0x9B: {
 			AlienInstance *alien = &alienInstances[D_8004D161[arg0[1] * 2]];
-			if (alien->unk20 & ALIEN_FLAG_UNKL) {
+			if (alien->unk20 & ALIEN_FLAG_DEAD) {
 				return 1;
 			}
 			return alien->hitPoints < alienTypes[alien->typeIndex].unk3A;
@@ -1241,7 +1241,7 @@ s32 func_80007F60_8B60(u8 *arg0) {
 		case 0x9A:
 			return vehicleInstances[arg0[1]].unk1C < 1;
 		case 0x9B:
-			if (alienInstances[D_8004D161[arg0[1] * 2]].unk20 & ALIEN_FLAG_UNKL) {
+			if (alienInstances[D_8004D161[arg0[1] * 2]].unk20 & ALIEN_FLAG_DEAD) {
 				return 1;
 			}
 			return alienInstances[D_8004D161[arg0[1] * 2]].hitPoints < 1;

@@ -177,7 +177,7 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 7:
-			if (alienInstances[D_80222A78[i].unk8].unk20 & ALIEN_FLAG_UNKP)
+			if (alienInstances[D_80222A78[i].unk8].unk20 & ALIEN_FLAG_HIT_FLASH)
 			{
 				shouldRun = 1;
 			}

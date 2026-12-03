@@ -339,7 +339,7 @@ void func_8009FB58_AEB08(void) {
 		s32 i;
 		i = 0xFE;
 		for (;;) {
-		if ((alien->typeIndex == 0x19) && ((alien->unk20 & ALIEN_FLAG_UNKL) == 0)) {
+		if ((alien->typeIndex == 0x19) && ((alien->unk20 & ALIEN_FLAG_DEAD) == 0)) {
 			if ((void *)alien == &D_80052B34) {}
 			if ((void *)alien == &D_80052A8C) {}
 			if ((void *)alien == &D_80052B34) {}
@@ -430,7 +430,7 @@ void DisplayScanner(void) {
 					func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 				}
 
-				if (!(alien->unk20 & ALIEN_FLAG_UNKL) && (alien->typeIndex != 1)) {
+				if (!(alien->unk20 & ALIEN_FLAG_DEAD) && (alien->typeIndex != 1)) {
 					func_8009BCC0_AAC70(mapX, mapZ, 2);
 					func_8009BCC0_AAC70(mapX, mapZ - 1, 4);
 					func_8009BCC0_AAC70(mapX - 1, mapZ, 4);

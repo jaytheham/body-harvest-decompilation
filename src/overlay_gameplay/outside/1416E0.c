@@ -26,7 +26,7 @@ s16 D_8013E410_14D3C0[] = {
 s16 func_80132730_1416E0(s32 arg0, s32 arg1) { return (s16)(arg1 - arg0); }
 
 // AI - Camera initialization
-void func_80132740_1416F0(Unk80160080 *arg0) {
+void func_80132740_1416F0(CameraState *arg0) {
 	VehicleInstance *sp1C;
 	 f32 zero;
 
@@ -97,7 +97,7 @@ void func_80132740_1416F0(Unk80160080 *arg0) {
 }
 
 // AI - Main camera update
-void func_80132980_141930(Unk80160080 *arg0, Unk80052B2C *arg1) {
+void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	f32 sp3C;
 	f32 sp38;
 	f32 sp34;
@@ -221,7 +221,7 @@ void func_80132980_141930(Unk80160080 *arg0, Unk80052B2C *arg1) {
 	D_80160180 = D_8016017C;
 }
 
-void func_801330E4_142094(Unk80160080 *arg0) {
+void func_801330E4_142094(CameraState *arg0) {
 	u16 sp46;
 
 	if (D_80157590 != 0) {
@@ -242,7 +242,7 @@ void func_801330E4_142094(Unk80160080 *arg0) {
 }
 
 // AI - Reset camera to default state
-void func_80133260_142210(Unk80160080 *arg0) {
+void func_80133260_142210(CameraState *arg0) {
 	D_801493D0 = 0;
 	D_801600F0 = 0;
 	arg0->unk6C = 0;
@@ -251,7 +251,7 @@ void func_80133260_142210(Unk80160080 *arg0) {
 }
 
 // AI - On-foot camera update
-void func_80133288_142238(Unk80160080 *arg0) {
+void func_80133288_142238(CameraState *arg0) {
 	if ((D_801493D0 != 0) && (D_8016017C == 0)) {
 		func_801333D0_142380(arg0);
 		return;
@@ -285,7 +285,7 @@ void func_80133288_142238(Unk80160080 *arg0) {
 }
 
 // AI - On-foot camera orbit/recenter
-void func_801333D0_142380(Unk80160080 *arg0) {
+void func_801333D0_142380(CameraState *arg0) {
 	Vec3f sp3C;
 	s32 temp_v0;
 	VehicleInstance *vehicle;
@@ -354,7 +354,7 @@ void func_801333D0_142380(Unk80160080 *arg0) {
 }
 
 // AI - Compute camera position from target
-void func_801336CC_14267C(Unk80160080 *arg0, Vec3f *arg1) {
+void func_801336CC_14267C(CameraState *arg0, Vec3f *arg1) {
 	f32 sp20;
 	f32 temp_f0;
 	f32 temp_f12;
@@ -418,7 +418,7 @@ void func_801336CC_14267C(Unk80160080 *arg0, Vec3f *arg1) {
 }
 
 // AI - Vehicle camera update
-void func_80133934_1428E4(Unk80160080 *arg0) {
+void func_80133934_1428E4(CameraState *arg0) {
 	if (D_801493D0 != 0) {
 		func_80133A54_142A04(arg0);
 		return;
@@ -447,7 +447,7 @@ void func_80133934_1428E4(Unk80160080 *arg0) {
 }
 
 // AI - Vehicle camera orbit/recenter
-void func_80133A54_142A04(Unk80160080 *arg0) {
+void func_80133A54_142A04(CameraState *arg0) {
 	Vec3f sp44;
 	f32 sp40;
 	s32 temp_v0;
@@ -538,7 +538,7 @@ void func_80133E94_142E44(s32 arg0) {
 }
 
 // AI - Update camera target to vehicle position
-void func_80133EBC_142E6C(Unk80160080 *arg0) {
+void func_80133EBC_142E6C(CameraState *arg0) {
 	VehicleInstance *veh = D_80052B34;
 	arg0->unk30 = (f32) veh->unk0;
 	arg0->unk34 = (f32) veh->unk2 + (f32) D_80160188;
@@ -547,7 +547,7 @@ void func_80133EBC_142E6C(Unk80160080 *arg0) {
 }
 
 // AI - Camera yaw rotation control
-void func_80133F28_142ED8(Unk80160080 *arg0) {
+void func_80133F28_142ED8(CameraState *arg0) {
 	s32 pad24;
 	s32 pad20;
 	s16 sp1E;
@@ -699,7 +699,7 @@ void func_80133F28_142ED8(Unk80160080 *arg0) {
 }
 
 // AI - Camera pitch/zoom and terrain collision avoidance
-void func_801343D8_143388(Unk80160080 *arg0) {
+void func_801343D8_143388(CameraState *arg0) {
 	Vec3f sp6C;
 	Vec3f sp60;
 	s32 temp_s0;
@@ -785,7 +785,7 @@ void func_801343D8_143388(Unk80160080 *arg0) {
 }
 
 // AI - Clipping/frustum setup for visible region culling
-void func_8013493C_1438EC(Unk80160080 *arg0, Unk80052B2C *arg1) {
+void func_8013493C_1438EC(CameraState *arg0, Unk80052B2C *arg1) {
 	s16 var_s0;
 	s16 var_s1;
 	s16 temp_s3;
@@ -865,7 +865,7 @@ void func_8013493C_1438EC(Unk80160080 *arg0, Unk80052B2C *arg1) {
 }
 
 // AI - Copy camera state to shared structure
-void func_80134CCC_143C7C(Unk80160080 *arg0, Unk80052B2C *arg1) {
+void func_80134CCC_143C7C(CameraState *arg0, Unk80052B2C *arg1) {
 	arg1->unk0 = arg0->unk0;
 	arg1->unk4 = arg0->unk4;
 	arg1->unk8 = arg0->unk8;
@@ -880,7 +880,7 @@ void func_80134CCC_143C7C(Unk80160080 *arg0, Unk80052B2C *arg1) {
 }
 
 // AI - Smooth camera position/angle interpolation
-void func_80134D44_143CF4(Unk80160080 *arg0) {
+void func_80134D44_143CF4(CameraState *arg0) {
 	f64 temp_f2;
 	f64 temp_f12;
 	f64 temp_f14;
@@ -989,7 +989,7 @@ void func_80134D44_143CF4(Unk80160080 *arg0) {
 	arg0->unk4C = arg0->unk54;
 }
 
-void func_801351DC_14418C(Unk80160080 *arg0)
+void func_801351DC_14418C(CameraState *arg0)
 {
 	s32 temp_t5;
 	s32 temp_t6;
@@ -1054,7 +1054,7 @@ skip_clear:
 }
 
 // AI - Decay camera offset values toward zero
-void func_80135380_144330(Unk80160080 *arg0)
+void func_80135380_144330(CameraState *arg0)
 {
 	f32 var_f0;
 	f32 temp_f2;
@@ -1115,7 +1115,7 @@ void func_80135380_144330(Unk80160080 *arg0)
 }
 
 // AI - Vehicle camera target update
-void func_801354C0_144470(Unk80160080 *arg0) {
+void func_801354C0_144470(CameraState *arg0) {
 	f32 var_f2;
 	VehicleInstance *v1 = D_80052B34;
 
@@ -1129,7 +1129,7 @@ void func_801354C0_144470(Unk80160080 *arg0) {
 }
 
 // AI - Vehicle camera yaw interpolation
-void func_80135630_1445E0(Unk80160080 *arg0) {
+void func_80135630_1445E0(CameraState *arg0) {
 	s16 sp1E;
 	s32 temp_v0;
 	s32 var_v1;
@@ -1150,7 +1150,7 @@ void func_80135630_1445E0(Unk80160080 *arg0) {
 }
 
 // vehicleCameraControls?
-void func_801356F4_1446A4(Unk80160080 *arg0) {
+void func_801356F4_1446A4(CameraState *arg0) {
 	VehicleType *temp = &vehicleTypes[D_80052B34->unk1A];
 	func_801358E8_144898(arg0, (s16)(temp->unk5C * 0x10), (s16)(temp->unk5D * 0x10));
 	func_8000345C_405C(3);
@@ -1170,7 +1170,7 @@ void func_801356F4_1446A4(Unk80160080 *arg0) {
 }
 
 // AI - Enter/exit vehicle camera transition
-void func_801357EC_14479C(Unk80160080 *arg0) {
+void func_801357EC_14479C(CameraState *arg0) {
 	if (D_80160154 == 0 && D_801591BC != 0) {
 		D_80160124 = 0.0f;
 		D_80160134.value = 0.1f;
@@ -1190,7 +1190,7 @@ void func_801357EC_14479C(Unk80160080 *arg0) {
 }
 
 // toggleCameraNearFarMode?
-void func_801358E8_144898(Unk80160080 *arg0, s16 arg1, s16 arg2) {
+void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	f32 var_f14;
 	f32 temp_f0;
 	s16 temp_s0;
@@ -1403,7 +1403,7 @@ void func_80136198_145148(s32 arg0) {
 }
 
 // AI - Get camera yaw target (cutscene or vehicle angle)
-s16 func_801361A4_145154(Unk80160080 *arg0)
+s16 func_801361A4_145154(CameraState *arg0)
 {
 	s16 ret;
 	if (D_8016017C && (D_80160180 == 0))
@@ -1424,7 +1424,7 @@ s16 func_801361A4_145154(Unk80160080 *arg0)
 }
 
 // AI - Camera collision avoidance against terrain
-void func_80136214_1451C4(Unk80160080 *arg0) {
+void func_80136214_1451C4(CameraState *arg0) {
 	s16 sp66;
 	s16 unused;
 	s16 sp62;

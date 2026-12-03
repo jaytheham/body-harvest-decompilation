@@ -596,7 +596,7 @@ void DrawStatusBars(void)
 			if (selectedAlien->typeIndex != 0)
 			{
 
-				if (selectedAlien->unk20 & ALIEN_FLAG_UNKL)
+				if (selectedAlien->unk20 & ALIEN_FLAG_DEAD)
 				{
 					lengthValue = 0.0f;
 				}

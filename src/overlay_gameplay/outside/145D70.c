@@ -170,7 +170,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 	s32 temp_v2;
 	s32 temp_v3;
 	s32 pad;
-	Unk8006AA80Node *temp_v0;
+	SoundNode *temp_v0;
 	u16 random;
 	AlienInstance *alien;
 	f32 pitch;
