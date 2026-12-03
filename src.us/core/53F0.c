@@ -1,6 +1,3 @@
-#define OVERLAY_ENTRY_AS_FUNC
-#define CORE_53F0_BSS
-#define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
@@ -19,6 +16,12 @@
 #include "core/1B100.h"
 #include "core/12C80.h"
 #include "core/1050.h"
+
+/* Local tentative definitions let IDO share address loads within these objects.
+ * The linker resolves their addresses through the existing absolute symbols. */
+BitFlags64 D_8004DC48;
+Flags2x32 D_8004DC50;
+u8 weaponSlots[7];
 
 s16 D_800313D0_31FD0 = 0;    // Language
 s32 D_800313D4_31FD4 = 0;
@@ -1652,7 +1655,7 @@ s32 func_80009F18_AB18(s32 arg0) {
 	func_8000DC9C_E89C(*(s32*)((u8*)D_8005BB48 + D_80031B84_32784 * 4), *(s32*)((u8*)D_8005BB4C + (-(D_80031B84_32784 * 4))));
 	func_8000505C_5C5C();
 	func_800050C4_5CC4();
-	osSetTime(D_80068084, D_80068088);
+	setProjectionDimensions(D_80068084, D_80068088);
 	func_8000E4C4_F0C4(1);
 	func_8000505C_5C5C();
 	setFullResolution();
@@ -1682,7 +1685,7 @@ s32 guess_displayInventory(void) {
 	func_8000AFDC_BBDC();
 	func_8000505C_5C5C();
 	func_800050C4_5CC4();
-	osSetTime(D_80068084, D_80068088);
+	setProjectionDimensions(D_80068084, D_80068088);
 	func_8000E4C4_F0C4(1);
 	func_8000505C_5C5C();
 	func_80011D24_12924();

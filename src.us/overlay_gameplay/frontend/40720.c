@@ -1,4 +1,3 @@
-#define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
 #include "core/FD80.h"
@@ -3883,7 +3882,7 @@ void DoBootToStartMenuSequence(void) {
 	optionArg = 0;
 	D_80052ACA = 3;
 	gameplayMode = GAMEPLAY_MODE_FRONTEND;
-	osSetTime(D_80068084, D_80068088);
+	setProjectionDimensions(D_80068084, D_80068088);
 	func_80071738_41BE8();
 	D_800D6D88 = 0x30;
 	D_800D6D89 = 0xB9;
@@ -4546,7 +4545,7 @@ void ShowGameOverScreen(void) {
 
 	func_800050C4_5CC4();
 	func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
-	osSetTime(0x140, 0xF0);
+	setProjectionDimensions(0x140, 0xF0);
 	func_8000DC30_E830((s32)D_80267080, (s32)&D_802B2080);
 	func_8000505C_5C5C();
 	func_800137AC_143AC();

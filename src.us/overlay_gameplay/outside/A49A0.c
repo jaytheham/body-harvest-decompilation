@@ -1,4 +1,3 @@
-#define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
 #include "core/FD80.h"
@@ -1126,7 +1125,7 @@ void func_8009811C_A70CC(void)
   func_800050C4_5CC4();
   func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[1 - D_80031B84_32784]);
   func_8000505C_5C5C();
-  osSetTime(D_80068084, D_80068088);
+  setProjectionDimensions(D_80068084, D_80068088);
   setGameplayResolution();
   func_8000E4C4_F0C4(0);
   mapLock.state = 1;

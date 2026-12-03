@@ -1,6 +1,8 @@
 #ifndef OVERLAY_GAMEPLAY_FRONTEND_LINKER_SYMBOLS_H
 #define OVERLAY_GAMEPLAY_FRONTEND_LINKER_SYMBOLS_H
 
+extern u8 _overlay_gameplay_frontendSegmentStart[];
+
 extern InterfaceItem D_800909B0[42];
 extern s32 D_80094900;
 extern u8 *D_800AED70;

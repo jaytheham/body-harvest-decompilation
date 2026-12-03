@@ -1,6 +1,8 @@
 #ifndef OVERLAY_GAMEPLAY_INSIDE_LINKER_SYMBOLS_H
 #define OVERLAY_GAMEPLAY_INSIDE_LINKER_SYMBOLS_H
 
+extern u8 _overlay_gameplay_insideSegmentStart[];
+
 extern s32 D_800A0964_188A24_target;
 extern u8 D_800A5720[];
 extern s32 D_800E6460;

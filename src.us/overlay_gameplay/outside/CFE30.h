@@ -80,9 +80,6 @@ u8 func_800DDB60_ECB10(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4);
 void func_800DDE1C_ECDCC(u8 arg0, u8 arg1);
 /* Word argument view for an already normalized particle ID. */
 void func_800DDE1C_ECDCC_S32(s32 arg0, u8 arg1);
-#ifdef OUTSIDE_CFE30_BSS
-#pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
-#endif
 void func_800DDEE0_ECE90(u8 arg0, u8 arg1);
 s32 func_800D99F4_E89A4(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_800D9A8C_E8A3C(s16 arg0, s32 arg1, s16 arg2);
@@ -292,11 +289,7 @@ extern s16 D_80153B88;
 extern Vec3f D_80153B90;
 extern Vec3f D_80153BA0;
 extern f32 D_80153BA4;
-#ifdef OUTSIDE_CFE30_BSS
-Vec3f D_80153BB8;
-#else
 extern Vec3f D_80153BB8;
-#endif
 extern void *D_80153BC4;
 extern f32 D_80153BC8;
 extern u8 D_80153BCC;

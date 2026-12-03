@@ -1,4 +1,3 @@
-#define OUTSIDE_F7870_BSS
 #include <ultra64.h>
 #include "common.h"
 #include "core/1B100.h"
@@ -13,6 +12,9 @@
 #include "overlay_gameplay/outside/7F220.h"
 #include "core/loader.h"
 #include "core/1050.h"
+
+s32 D_801575A0;
+void *D_801575A4;
 
 // StripModelToBones
 Gfx* func_800E88C0_F7870(s32 arg0, s32 arg1) {

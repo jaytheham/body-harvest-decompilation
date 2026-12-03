@@ -1,4 +1,3 @@
-#define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
@@ -186,9 +185,9 @@ void func_8000E3DC_EFDC(s32 arg0, void *arg1, s16 arg2, s16 arg3) {
 	D_80059CD6 = 0;
 }
 
-void osSetTime(s32 arg0, s32 arg1) {
-	D_8005BAEC = arg0;
-	D_8005BAF0 = arg1;
+void setProjectionDimensions(s32 width, s32 height) {
+	D_8005BAEC = width;
+	D_8005BAF0 = height;
 }
 
 // AI - Initialise projection state from entry arg0 in D_80031A90_32690 table, then copy framebuffer region.

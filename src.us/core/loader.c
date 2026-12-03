@@ -2,7 +2,6 @@
 #include "common.h"
 #include "core/linker_symbols.h"
 #include "linker/rom_assets.h"
-#include "overlay_gameplay/entry.h"
 #include "overlay_gameplay/frontend/linker_symbols.h"
 #include "overlay_gameplay/inside/linker_symbols.h"
 #include "overlay_gameplay/outside/F6A50.h"
@@ -620,16 +619,16 @@ void loadLevelData(u8 arg0)
 }
 
 void loadFrontendData(void) {
-	osInvalICache(func_80070270, (u8 *)&D_800909B0 - (u8*)&func_80070270);
+	osInvalICache(_overlay_gameplay_frontendSegmentStart, (u8 *)&D_800909B0 - _overlay_gameplay_frontendSegmentStart);
 	osInvalDCache(&D_800909B0, (u8 *)&D_800AED70 - (u8 *)&D_800909B0);
-	func_800101F0_10DF0(func_80070270, D_40720, D_7F220 - D_40720);
+	func_800101F0_10DF0(_overlay_gameplay_frontendSegmentStart, D_40720, D_7F220 - D_40720);
 	bzero(&D_800AED70, (u8 *)&D_800E1D70 - (u8 *)&D_800AED70);
 }
 
 void func_80011674_12274(void) {
-	osInvalICache(func_80070270, (u8 *)&D_8013B8F0 - (u8*)&func_80070270);
+	osInvalICache(_overlay_gameplay_outsideSegmentStart, (u8 *)&D_8013B8F0 - _overlay_gameplay_outsideSegmentStart);
 	osInvalDCache(&D_8013B8F0, (u8 *)&D_80149380 - (u8 *)&D_8013B8F0);
-	func_800101F0_10DF0(func_80070270, D_7F220, D_158330 - D_7F220);
+	func_800101F0_10DF0(_overlay_gameplay_outsideSegmentStart, D_7F220, D_158330 - D_7F220);
 }
 
 void loadLevelCode(u8 arg0)
@@ -648,9 +647,9 @@ void loadLevelCode(u8 arg0)
 }
 
 void func_800117D8_123D8(void) {
-	osInvalICache(func_80070270, (u8 *)&D_8008DDF0 - (u8*)&func_80070270);
+	osInvalICache(_overlay_gameplay_insideSegmentStart, (u8 *)&D_8008DDF0 - _overlay_gameplay_insideSegmentStart);
 	osInvalDCache(&D_8008DDF0, D_800A5720 - (u8 *)&D_8008DDF0);
-	func_800101F0_10DF0(func_80070270, D_158330, D_18D7E0 - D_158330);
+	func_800101F0_10DF0(_overlay_gameplay_insideSegmentStart, D_158330, D_18D7E0 - D_158330);
 	bzero(D_800A5720, D_800FCF50 - D_800A5720);
 }
 

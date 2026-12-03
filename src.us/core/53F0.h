@@ -153,12 +153,5 @@ extern s32 D_8004DC74; /* = D_8004DC68[3] */
 extern s32 D_8005BB4C[]; // ptr to framebuffer B
 extern u8 D_8021F250[];
 extern s32 leomecha_bss_0004;
-#ifdef CORE_53F0_BSS
-/* Local tentative definitions let IDO share address loads within these objects.
- * The linker resolves their addresses through the existing absolute symbols. */
-BitFlags64 D_8004DC48;
-Flags2x32 D_8004DC50;
-u8 weaponSlots[7];
-#endif
 
 #endif

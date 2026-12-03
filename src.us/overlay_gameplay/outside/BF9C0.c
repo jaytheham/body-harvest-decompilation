@@ -1,4 +1,3 @@
-#define OUTSIDE_BF9C0_FUNCTIONS
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
@@ -20,6 +19,8 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "constData.h"
+
+#pragma weak func_800B345C_C240C_S16 = func_800B345C_C240C
 
 const char D_80142D10_151CC0[] = "ERROR in ClipLineToShieldWalls\n"; // "ERROR in ClipLineToShieldWalls\n"
 const char D_80142D30_151CE0[] = "Road entry overflow : Contact John W.\n"; // "Road entry overflow : Contact John W.\n"

@@ -1,4 +1,3 @@
-#define OUTSIDE_CFE30_BSS
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
@@ -18,6 +17,10 @@
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "core/1050.h"
+
+Vec3f D_80153BB8;
+
+#pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
 
 VehicleSpawnOffset D_8013DB10_14CAC0[4][23] = {
 	/* Greece */

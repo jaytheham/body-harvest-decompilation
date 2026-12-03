@@ -1,4 +1,3 @@
-#define OVERLAY_ENTRY_AS_FUNC
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"

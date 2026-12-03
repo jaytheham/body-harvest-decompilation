@@ -24,27 +24,14 @@ extern u32 D_80157F64;
 extern s8 D_80157F6A;
 extern s32 D_80157F70;
 extern s16 D_80157F74;
-#ifdef FEC70_BSS
-extern u16 D_80157F8C; // used often as a state tracker for cutscenes
-#else
 extern s16 D_80157F8C; // used often as a state tracker for cutscenes
-#endif
 extern s16 D_80157F90;
-#if defined(FEC70_BSS) || defined(COMET_CUTSCENE_BSS)
 extern u8 D_80157F9E;
 extern u8 D_80157F9F;
-#else
-extern u8 D_80157F9E[3];
-#endif
 extern s32 D_80157FB4;
 extern s16 D_80157FC0;
 extern s16 D_80157FC2;
 extern s16 D_80157FC4;
-#ifndef FEC70_BSS
-extern f32 D_80157FC8;
-extern s16 D_80157FCC;
-extern s16 D_80157FCE;
-#endif
 extern s16 D_80157FD0;
 extern s16 D_80157FD2;
 extern u8 D_80157FD3;

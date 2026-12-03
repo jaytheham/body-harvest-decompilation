@@ -116,11 +116,7 @@ extern InteriorPrimaryEventBuildings D_8009CE14_184ED4;
 // AI - Second event building interior IDs that count as visited for missions
 extern InteriorEventBuildings D_8009CE34_184EF4;
 extern InteriorRoomData D_800D6460[254];
-#ifdef INSIDE_158330_BSS
-u8 D_800E6468[0x132];
-#else
 extern u8 D_800E6468[0x132];
-#endif
 extern s32 D_800E65B0;
 extern s32 D_800E65B4;
 // AI - Pointer to the current room's object catalog (D_8008E0A8_176168[levelIndex][0])

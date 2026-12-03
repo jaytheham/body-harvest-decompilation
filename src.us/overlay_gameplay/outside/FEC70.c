@@ -1,5 +1,3 @@
-
-#define FEC70_BSS
 #include <ultra64.h>
 #include "common.h"
 #include "core/FD80.h"
@@ -602,7 +600,7 @@ s32 func_800F1134_1000E4(void) {
 		effectZ2 = z - 0x78;
 		effectZ0 = z;
 	}
-	switch (D_80157F8C) {
+	switch (*(u16 *)&D_80157F8C) {
 	case 0:
 		D_80157FA8 = 1;
 		D_801493E0 = 0;
@@ -620,7 +618,7 @@ s32 func_800F1134_1000E4(void) {
 		}
 		if (D_80157F8E++ >= 0x8D) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -639,7 +637,7 @@ s32 func_800F1134_1000E4(void) {
 		}
 		if (D_80157F8E++ >= 0xD) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -653,7 +651,7 @@ s32 func_800F1134_1000E4(void) {
 		func_800CD2E8_DC298(effectX2, y, effectZ2, D_80157FD7);
 		if (D_80157F8E++ >= 0x60) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -680,7 +678,7 @@ s32 func_800F1134_1000E4(void) {
 		}
 		if (D_80157F8E++ >= 0x6A) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -698,7 +696,7 @@ s32 func_800F1134_1000E4(void) {
 		func_800C56A4_D4654(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		if (D_80157F8E++ >= 0x33) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -726,7 +724,7 @@ s32 func_800F1134_1000E4(void) {
 		}
 		if (D_80157F8E++ >= 0x33) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -759,7 +757,7 @@ s32 func_800F1134_1000E4(void) {
 		}
 		if (D_80157F8E++ > 0) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -784,7 +782,7 @@ s32 func_800F1134_1000E4(void) {
 
 		if (D_80157F8E++ >= 0x47) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -798,7 +796,7 @@ s32 func_800F1134_1000E4(void) {
 		}
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -831,7 +829,7 @@ int func_800F1DDC_100D8C(void) {
 	flag = 1;
 	D_80157F96 = flag;
   // cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
-	if ((currentControllerStates[0].button & 0x9000) && ((s16)D_80157F8C > 0) && (D_80031B50_32750 == flag)) {
+	if ((currentControllerStates[0].button & 0x9000) && (D_80157F8C > 0) && (D_80031B50_32750 == flag)) {
 		buildingInstances[D_80159DDF].yCoord =
 			func_800B84D0_C7480(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
@@ -887,7 +885,7 @@ int func_800F1DDC_100D8C(void) {
 		p3Z = z;
 	}
 
-	switch (D_80157F8C) {
+	switch (*(u16 *)&D_80157F8C) {
 	case 0:
 		D_801493E0 = 0;
 		if (D_80157F8E == 0) {
@@ -914,7 +912,7 @@ int func_800F1DDC_100D8C(void) {
 
 		D_80157F8E = 0;
 		D_80157F9E = D_80157F9F = D_80157FA0 = 0xFF;
-		D_80157F8C = (s16)D_80157F8C + 1;
+		D_80157F8C = D_80157F8C + 1;
 
 		if (currentLevel == LEVEL_GREECE) {
 			temp = 15.9f;
@@ -935,7 +933,7 @@ int func_800F1DDC_100D8C(void) {
 
 		if (D_80157F8E++ >= 2) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -960,7 +958,7 @@ int func_800F1DDC_100D8C(void) {
 
 		if (D_80157F8E++ >= 0x79) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -976,7 +974,7 @@ int func_800F1DDC_100D8C(void) {
 
 		if (D_80157F8E++ >= 0x14) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -985,7 +983,7 @@ int func_800F1DDC_100D8C(void) {
 
 		if (D_80157F8E++ >= 2) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 
@@ -1008,7 +1006,7 @@ int func_800F1DDC_100D8C(void) {
 
 		if (D_80157F8E++ >= 0xB5) {
 			D_80157F8E = 0;
-			D_80157F8C = (s16)D_80157F8C + 1;
+			D_80157F8C = D_80157F8C + 1;
 		}
 		break;
 

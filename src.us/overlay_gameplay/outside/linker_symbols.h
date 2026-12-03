@@ -1,6 +1,8 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_LINKER_SYMBOLS_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_LINKER_SYMBOLS_H
 
+extern u8 _overlay_gameplay_outsideSegmentStart[];
+
 extern u8 D_8013C1A7[];
 extern Unk8014DD50 *D_8013C738;
 extern Unk8014DD50 D_8013CA24[];

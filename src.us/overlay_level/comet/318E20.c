@@ -1,4 +1,3 @@
-#define COMET_CUTSCENE_BSS
 #include <ultra64.h>
 #include "common.h"
 #include "core/FD80.h"
