@@ -1146,7 +1146,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 4:
-		if ((currentLevel == 4) && (currentShieldWallIndex == 0)) // if Siberia stage 1..
+		if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 0)) // if Siberia stage 1..
 		{
 			result = func_801391DC_14818C(3, 0); // give 0 shotgun ammo
 		}

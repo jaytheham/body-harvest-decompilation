@@ -450,7 +450,7 @@ void RemoveAlien(s32 arg0)
 	{
 		return;
 	}
-	if (typeIndex == 1)
+	if (typeIndex == ALIEN_TYPE_HUMAN)
 	{
 		func_8011C6A8_12B658(arg0);
 		if ((alienInstances[arg0].unk24 >= 5) && (alienInstances[arg0].unk24 < 0xF))
@@ -496,7 +496,7 @@ void RemoveAlien(s32 arg0)
 	alien->typeIndex = 0;
 	D_8014ECC8--;
 	D_8014D308[D_8014ECC8] = arg0;
-	if ((typeIndex == 0x19) || (typeIndex == 0x1B)) // if Harvester or Boss...
+	if ((typeIndex == ALIEN_TYPE_HARVESTER) || (typeIndex == ALIEN_TYPE_BOSS)) // if Harvester or Boss...
 	{
 		RemoveAlien(alien->parentIndex); // recursive call of this func?
 	}
@@ -617,7 +617,7 @@ s32 SetActiveObjectYPos(s32 arg0) {
 
 	typeIndex = alienInstances[arg0].typeIndex;
 
-	if (((alienInstances[arg0].typeIndex == 0xD) && (alienInstances[arg0].unk48 > 0)) || ((alienInstances[arg0].typeIndex == 0x12) && (alienInstances[arg0].unk24 == 5))) {
+	if (((alienInstances[arg0].typeIndex == 0xD) && (alienInstances[arg0].unk48 > 0)) || ((alienInstances[arg0].typeIndex == ALIEN_TYPE_BLACK_ADAM) && (alienInstances[arg0].unk24 == 5))) {
 		return 0;
 	}
 
@@ -1064,11 +1064,11 @@ void func_8007AF8C_89F3C(void)
 
 	for (idx = 0; idx < 0xFF; idx++)
 	{
-		if ((alienInstances[idx].typeIndex == 1) && (alienInstances[idx].unk24 != 0x13))
+		if ((alienInstances[idx].typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13))
 		{
 			countTypeA++;
 		}
-		else if ((alienInstances[idx].typeIndex == 2) || (alienInstances[idx].typeIndex == 0x20))
+		else if ((alienInstances[idx].typeIndex == ALIEN_TYPE_HCU) || (alienInstances[idx].typeIndex == 0x20))
 		{
 			countTypeB++;
 		}
@@ -1168,7 +1168,7 @@ void func_8007B370_8A320(u8 arg0) {
 
 	typeIndex = alienInstances[arg0].typeIndex;
 	scale = alienTypes[typeIndex].unkC;
-	if (typeIndex == 0x1A) {
+	if (typeIndex == ALIEN_TYPE_PROCESSOR) {
 		scale = (s16)(s32)((f64)scale * 1.5);
 	}
 

@@ -120,7 +120,7 @@ void func_800049D4_55D4(u16 arg0, u16 arg1) {
 }
 
 void func_80004A38_5638(u8 arg0, s8 *arg1, s8 *arg2, s8 *arg3) {
-	if ((currentLevel == 2) && (func_8000726C_7E6C(0x21) == 0)) {
+	if ((currentLevel == LEVEL_JAVA) && (func_8000726C_7E6C(0x21) == 0)) {
 		*arg1 = 0xC;
 		*arg2 = 0xC;
 		*arg3 = 0xA;
@@ -645,7 +645,7 @@ void func_800069FC_75FC(void)
 	f32 var_f0;
 	s32 temp_f4;
 	s32 temp_v1;
-	if ((currentLevel == 2) && (func_8000726C_7E6C(0x1E) == 0))
+	if ((currentLevel == LEVEL_JAVA) && (func_8000726C_7E6C(0x1E) == 0))
 	{
 		func_80004DDC_59DC(D_8004773C.unk0, D_8004773C.unk1, D_8004773C.unk2, 0, screenHeight - 1);
 		return;
@@ -765,7 +765,7 @@ void func_80006DDC_79DC(void) {
 			break;
 		// End of level, go to next level or end game
 		case 2:
-			if (currentLevel == 5
+			if (currentLevel == LEVEL_COMET
 #if defined(VERSION_EU)
 				|| (currentLevel == 3 && (gameInfoFlags & 0x80) != 0)
 #endif
@@ -787,14 +787,14 @@ void func_80006DDC_79DC(void) {
 				D_80047FA0 = currentLevel;
 			}
 #if defined(VERSION_EU)
-			if (currentLevel == 3 && (gameInfoFlags & 0x80) != 0) {
+			if (currentLevel == LEVEL_AMERICA && (gameInfoFlags & 0x80) != 0) {
 				D_800476A0 = 1;
 				var_s3 = 1;
 				setFullResolution();
 				func_80070270(0xD);
 			} else
 #endif
-			if (currentLevel == 5) {
+			if (currentLevel == LEVEL_COMET) {
 				D_800476A0 = 1;
 				var_s3 = 1;
 				setFullResolution();
@@ -862,7 +862,7 @@ s32 func_8000726C_7E6C(u64 key) {
 
 void func_800072CC_7ECC(u64 arg0) {
 	if (arg0 == 0x41) {
-		if (currentLevel != 5) {
+		if (currentLevel != LEVEL_COMET) {
 			D_80047F9C = 5;
 		}
 		gameInfoFlags |= 1;

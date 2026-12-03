@@ -480,7 +480,7 @@ void func_80001190_1D90(void) {
 		D_80047698 = gameplayMode;
 	}
 
-	if ((gameplayMode == 1) || (gameplayMode == 3) || (gameplayMode == 0xB)) {
+	if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 		if (D_80047678 == 1) {
 			D_800313CC_31FCC = D_8004767C;
 			if (D_8004768C >= 0x2711) {

@@ -470,7 +470,7 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 // US func_800C1384_D0334 (src: GUESS, high)
 // EU func_800C13B4_D0E94
 void FreeEffect(u8 arg0) {
-	if (D_80154088[arg0].unk0 == 0xFA) {
+	if (D_80154088[arg0].unk0 == EFFECT_TYPE_FREE) {
 		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
 		return;
 	}
@@ -605,7 +605,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	s16 var_a2;
 
-	if (gameplayMode == 2 || gameplayMode == 9) {
+	if (gameplayMode == GAMEPLAY_MODE_PAUSE_MENU || gameplayMode == 9) {
 		osSyncPrintf("Do not allocate because in pause\n");
 	}
 	if (D_8015430E >= 0x190) {

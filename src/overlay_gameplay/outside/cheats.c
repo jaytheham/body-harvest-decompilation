@@ -93,7 +93,7 @@ void CheatCompleteLevel() {
 // US func_800732E0_82290 (src: GUESS, high)
 // EU func_80073310_82DF0
 void CheatGiveWeapons() {
-	func_801391DC_14818C(5, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
+	func_801391DC_14818C(ITEM_MACHINE_GUN, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
 	if (currentLevel == LEVEL_GREECE) {
 		func_801391DC_14818C(7, 3); // 3 T. N. T.
 		func_801391DC_14818C(8, -0x8000); // unlimited Sunshield

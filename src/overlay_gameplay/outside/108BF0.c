@@ -778,7 +778,7 @@ void func_800FB504_10A4B4(void)
 		D_80052B2C->heading += work.value;
 	}
 
-	if ((currentLevel == 4) && (D_80052B34->typeIndex == 0xC))
+	if ((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == 0xC))
 	{
 		steerClamp = D_80052B2C->heading;
 		if (steerClamp >= 0)
@@ -1222,7 +1222,7 @@ void func_800FCA5C_10BA0C(void) {
 		if ((spawn->unk6 != 0) || (i == 0)) {
 			vehicle->flags |= 0x8000 | VEHICLE_FLAG_NEEDS_COLLISION;
 		}
-		if ((currentLevel == 1) && (vehicle->typeIndex == 0x12) && (beaconsDeployed > 0)) {
+		if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0x12) && (beaconsDeployed > 0)) {
 			vehicle->flags &= 0x7FFF;
 		}
 		if ((spawn->unkC & 0x400) && ((currentLevel != 3) || (vehicle->typeIndex != 0xD))) {
@@ -2225,7 +2225,7 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 		D_80052B40.unk2 += yOffset;
 	}
 
-	if ((currentLevel == 2) && (arg0->typeIndex == 5)) {
+	if ((currentLevel == LEVEL_JAVA) && (arg0->typeIndex == 5)) {
 		D_80052B40.unk2 += 0x1F4;
 	}
 

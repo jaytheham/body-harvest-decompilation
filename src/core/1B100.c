@@ -431,7 +431,7 @@ s32 func_8001A7A0_1B3A0(s16 arg0) {
 // EU func_8001A858_1B458
 void DrawMessages(void)
 {
-	if (currentLevel == 1)
+	if (currentLevel == LEVEL_GREECE)
 	{
 		D_80053BF8 = 0x78;
 		D_80053BFA = 0xC8;
