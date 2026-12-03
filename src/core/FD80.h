@@ -29,6 +29,7 @@ extern u64 D_8005BF58;
 extern u64 D_8005C760;
 extern u64 D_8005CF68;
 extern u64 D_80064F70;
+extern u64 gameplayStackTop;
 extern u64 D_80065F78;
 extern u64 D_80066780;
 extern OSThread D_80067388;

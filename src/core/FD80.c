@@ -86,7 +86,7 @@ void func_8000EFB8_FBB8(void *arg0) {
 	osCreateThread(&D_80067538, 6, func_8000F6B0_102B0, arg0, &D_8005CF68, 8);
 	D_800676E8.next = NULL;
 	D_800676E8.queue = NULL;
-	osCreateThread(&D_800676E8, 3, func_8000FE50_10A50, arg0, &D_80064F70, 4);
+	osCreateThread(&D_800676E8, 3, func_8000FE50_10A50, arg0, &gameplayStackTop, 4);
 	D_80067898.next = NULL;
 	D_80067898.queue = NULL;
 	osCreateThread(&D_80067898, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
@@ -255,7 +255,9 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_8005BF58 = 0xCEC;
 	D_8005C760 = 0xCEC;
 	D_8005CF68 = 0xCEC;
-	D_80064F70 = 0xCEC;
+	/* The unused monitor reserve starts at the gameplay stack top. Keep
+	 * its boundary marker at the same address passed to osCreateThread. */
+	gameplayStackTop = 0xCEC;
 	D_80065F78 = 0xCEC;
 	D_80066780 = 0xCEC;
 	D_80068080 = 0;
@@ -285,7 +287,7 @@ void func_8000F6B0_102B0(void *arg0) {
 		if (D_8005CF68 != 0xCEC) {
 			osSyncPrintf("Main Stack Overflow\n");
 		}
-		if (D_80064F70 != 0xCEC) {
+		if (gameplayStackTop != 0xCEC) {
 			osSyncPrintf("Rmon Stack Overflow\n");
 		}
 		if (D_80065F78 != 0xCEC) {
