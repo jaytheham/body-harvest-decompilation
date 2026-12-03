@@ -6976,12 +6976,19 @@ s32 func_8010FF84_11EF34(VehicleInstance *arg0, s32 arg1)
 {
 	AlienInstance *alien;
 	s32 i;
-	s32 *noLog;
 	AlienType *type;
-	i = 0xFF;
-	noLog = &arg1;
-	while (i--)
-	{
+	/* Empty groups need no collision callbacks. For occupied groups keep
+	 * the retail descending order and reread flags after each callback. */
+	for (i = 254; i >= 0; --i) {
+		if ((i & 7) == 7) {
+			AlienInstance *group = &alienInstances[i - 7];
+			u32 flags = group[0].unk20 | group[1].unk20 | group[2].unk20 | group[3].unk20 |
+			            group[4].unk20 | group[5].unk20 | group[6].unk20 | group[7].unk20;
+			if (!(flags & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB))) {
+				i -= 7;
+				continue;
+			}
+		}
 		alien = &alienInstances[i];
 		if (alien->unk20 & (ALIEN_FLAG_UNKA | ALIEN_FLAG_UNKB) &&
 			(((!(alien->unk20 & ALIEN_FLAG_UNKL)) || (alien->typeIndex == 0x1A)) || (alien->typeIndex == 0x1B)))

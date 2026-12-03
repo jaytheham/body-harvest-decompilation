@@ -80,32 +80,13 @@ void func_8009BAC0_AAA70(void)
   func_80139B34_148AE4();
 }
 
-s32 func_8009BC48_AABF8(s32 arg0, s32 arg1, s32 arg2)
-{
-	s32 var_v1;
-	s32 new_var;
-	s32 temp_t0;
-	s32 temp_v1;
-	temp_v1 = arg0 - 0x10;
-	temp_t0 = arg1 - 0x10;
-	var_v1 = arg0;
-	new_var = temp_t0;
-	if ((((var_v1 >= 0) && ((var_v1 - 0x10) < 0x10)) && (new_var >= (-0x10))) && (temp_t0 < 0x10))
-	{
-		var_v1 = 0x100;
-		if (arg2 != 0)
-		{
-			var_v1 = 0x80;
-		}
-		if (((temp_v1 * temp_v1) + (temp_t0 * temp_t0)) < var_v1)
-		{
-			if (var_v1)
-			{
-			}
-			return 1;
-		}
+s32 func_8009BC48_AABF8(s32 x, s32 z, s32 inner) {
+	if ((u32)x >= 32 || (u32)z >= 32) {
+		return 0;
 	}
-	return 0;
+	x -= 16;
+	z -= 16;
+	return x * x + z * z < (inner ? 128 : 256);
 }
 
 s32 func_8009BCC0_AAC70(s32 arg0, s32 arg1, u8 arg2) {
