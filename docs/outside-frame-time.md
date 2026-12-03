@@ -116,6 +116,21 @@ The retail and experiment 24 screenshots differed at the final VI of the moving 
 
 28. **Graphics completion and display cadence.** Read the game's second CP0 timer on each field, from graphics submission to the scheduler receiving the completion message. At Greece landing the median was 50.559 ms in retail and 49.960 ms on the branch. During movement it was 49.685 and 49.867 ms respectively. The timer includes scheduling and overlaps CPU work on other frames. It cannot measure the rasterizer alone. The RSP recorded 344,969 active cycles per landing update in retail and 345,776 on the branch, including audio. Landing pipe syncs fell from 553.0 to 536.9, and moving pipe syncs from 548.3 to 531.5. Sampling both timers and the frame counter confirms that the CPU savings increased headroom at the existing display cadence. [Frame coordinator](../src/core/FD80.c)
 
+29. **Isolate all 256 deletions.** Built commit `56800c345` with the four SDK source files from `9bf745bff` in an isolated directory. The ROM had SHA-1 `094cc9f95f2b15cc7999a540a110516fd0f131d7` and contained all audited deletions before any terrain, graphics, collision or audio performance changes. A cold landing took 31.661 ms versus 31.799 ms in retail (0.4% lower). Held-forward movement took 32.037 ms versus 32.158 ms (0.4% lower). Both windows covered 40 game updates in each ROM. At landing the middle half of the fresh timers covered 31.01–32.55 ms in this build and 31.27–32.58 ms in retail. Removing the functions made little difference to ordinary outdoor CPU time.
+
+30. **Measure what the video interface displayed.** Sampled the VI origin register after every field. Both the retail ROM and the branch alternated framebuffer addresses `0x267300` and `0x28CB00`. Counted only intervals bounded by two observed origin changes. The table separates differences in display phase at the boundaries from complete intervals within the 120-field captures.
+
+| Build and window | Two fields (33.43 ms) | Three fields (50.15 ms) | Four fields (66.87 ms) |
+|---|---:|---:|---:|
+| Retail landing | 6 | 27 | 6 |
+| Experiment 27 landing | 0 | 38 | 0 |
+| Triangle-pairing trial landing | 0 | 39 | 0 |
+| Retail movement | 8 | 23 | 8 |
+| Experiment 27 movement | 1 | 36 | 1 |
+| Triangle-pairing trial movement | 1 | 37 | 1 |
+
+All six windows averaged three fields over their complete intervals. The 95th-percentile displayed interval fell from four to three fields at landing and during movement. This is an improvement in frame pacing with the original average presentation rate. These are emulated NTSC measurements.
+
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
 
