@@ -13,4 +13,14 @@ typedef struct TerrainPointTest {
 
 extern TerrainPointTest terrainPointTests[512];
 
+typedef struct TerrainVisibilityGrid {
+	s16 eyeX, eyeZ, yaw;
+	u16 cone;
+	s16 scrollX, scrollZ, mapX, mapZ;
+	/* Each patch has one parent and at most sixteen single-tile tests. */
+	u8 patches[25][17];
+} TerrainVisibilityGrid;
+
+extern TerrainVisibilityGrid terrainVisibilityGrid;
+
 #endif

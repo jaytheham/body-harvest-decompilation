@@ -2,3 +2,4 @@
 
 /* Loaded as zeros in the fixed-address overlay image. */
 TerrainPointTest terrainPointTests[512];
+TerrainVisibilityGrid terrainVisibilityGrid;
