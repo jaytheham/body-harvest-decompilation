@@ -2183,34 +2183,31 @@ void func_800B753C_C64EC(void) {
 }
 
 // Get height of terrain at given position
-s32 func_800B84D0_C7480(s16 xPosition, s16 zPosition)
-{
-	u32 xPosInTile;
-	u32 zPosInTile;
-	s32 var_t0;
-	s32 var_t1;
-	s32 var_t2;
+s32 func_800B84D0_C7480(s16 xPosition, s16 zPosition) {
+	s32 x = xPosition & 255;
+	s32 z = zPosition & 255;
+	s32 column = xPosition >> 8;
+	D_801FEA30_Row *rows = &D_80052A94[zPosition >> 8];
+	s32 east = rows[0].col[column + 1] & 63;
+	s32 south = rows[1].col[column] & 63;
+	s32 base;
 
-	xPosInTile = xPosition & 0xFF;
-	zPosInTile = zPosition & 0xFF;
-	var_t0 = 0;
-	var_t1 = 0;
-	var_t2 = 0;
-	if ((xPosInTile + zPosInTile) < 0x100U)
-	{
-		var_t0 = D_80052A94[zPosition >> 8].col[xPosition >> 8] & 0x3F;
-		var_t1 = ((&D_80052A94[zPosition >> 8].col[xPosition >> 8])[1] & 0x3F) - var_t0;
-		var_t2 = ((&D_80052A94[zPosition >> 8])[1].col[xPosition >> 8] & 0x3F) - var_t0;
+	if (x + z < 256) {
+		base = rows[0].col[column] & 63;
+	} else {
+		base = rows[1].col[column + 1] & 63;
+		x = 256 - x;
+		z = 256 - z;
+		/* On the far triangle the east corner weights Z. */
+		if (base == east && base == south) {
+			return base << 13;
+		}
+		return ((base << 8) + (south - base) * x + (east - base) * z) << 5;
 	}
-	else
-	{
-		xPosInTile = 0x100 - xPosInTile;
-		zPosInTile = 0x100 - zPosInTile;
-		var_t0 = (&D_80052A94[zPosition >> 8])[1].col[(xPosition >> 8) + 1] & 0x3F;
-		var_t1 = ((&D_80052A94[zPosition >> 8])[1].col[xPosition >> 8] & 0x3F) - var_t0;
-		var_t2 = ((&D_80052A94[zPosition >> 8].col[xPosition >> 8])[1] & 0x3F) - var_t0;
+	if (base == east && base == south) {
+		return base << 13;
 	}
-	return (((var_t0 << 8) + (var_t1 * xPosInTile)) + (var_t2 * zPosInTile)) << 5;
+	return ((base << 8) + (east - base) * x + (south - base) * z) << 5;
 }
 
 /* Legacy callers prepare two additional words; terrain height ignores them. */
