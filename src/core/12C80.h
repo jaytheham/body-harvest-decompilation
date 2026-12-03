@@ -131,7 +131,7 @@ extern SoundNode *D_8006AA80;
 extern SoundNode *D_8006AA84;
 extern SoundNode *D_8006AA88[0x10];
 extern s32 D_8006AAD0[];
-extern s32 sndPlayer; // was D_8006AB10 (src: GUESS, medium)
+extern s32 sndPlayer; // (US D_8006AB10) (src: GUESS, medium)
 extern s16 D_8006AB14;
 extern Unk80031424 *D_8006AB18[2]; // ALCSPlayer*?
 extern ALCSeq *D_8006AB20[2];

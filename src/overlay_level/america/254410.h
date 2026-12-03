@@ -55,7 +55,7 @@ void func_802DEED4_25E614(void);
 s32 func_802DCCD8_25C418(u8 arg0);
 
 extern Gfx D_504FD38[];
-extern void (*americaMissionFuncTable[])(s32); // was D_802DF350_25EA90 (src: GUESS, high)
+extern void (*americaMissionFuncTable[])(s32); // (US D_802DF350_25EA90) (src: GUESS, high)
 extern f32 D_802DF3A4_25EAE4;
 extern f32 D_802DF3A8_25EAE8;
 extern Unk8014DD50 D_802DF3AC_25EAEC[];
@@ -146,8 +146,8 @@ extern const char D_802E0D28_260468[];
 extern const f64 D_802E0D78_2604B8[];
 extern s16 D_802E0E30;
 extern s16 D_802E0E32;
-extern s16 americaSchoolCutsceneTimer; // used for delay timer to start school cutscene in America 1 (was D_802E0E34, src: GUESS, high)
-extern u8 americaBlackAdamId; // was D_802E0E44 (src: GUESS, high)
+extern s16 americaSchoolCutsceneTimer; // used for delay timer to start school cutscene in America 1 (US D_802E0E34) (src: GUESS, high)
+extern u8 americaBlackAdamId; // (US D_802E0E44) (src: GUESS, high)
 extern char D_E020FB0[];
 extern char D_E020FF0[];
 extern char D_E021030[];

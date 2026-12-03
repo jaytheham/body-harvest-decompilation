@@ -105,7 +105,7 @@ extern s16 D_8014F848;
 extern f32 D_8014F84C;
 extern f32 D_8014F850;
 extern s32 D_8014F854;
-extern u8 tileCullEnabled; // AI - tileCullEnabled: the per-tile terrain cull runs only when this is 1 (read) (was D_8014F857, src: GUESS, medium)
+extern u8 tileCullEnabled; // AI - tileCullEnabled: the per-tile terrain cull runs only when this is 1 (read) (US D_8014F857) (src: GUESS, medium)
 extern s8 D_8014F898;
 extern s8 D_8014F899;
 extern u16 D_8014F89A;
@@ -114,8 +114,8 @@ extern u8 D_8014F89D;
 extern s16 (*D_8014F8A0)[256]; /* pointer to world tile data (256x256 s16 array) */
 extern Unk800B753CEntry D_8014F8A8[];
 extern u16 D_8014FD28;
-extern u16 cullConeAngle; // AI - cullConeAngle: the full horizontal angle of the cull view cone, 0x10000 to a turn (measured) (was D_8014FD2A, src: TRACE, high)
-extern Unk8014FD30Type currentShieldWall; // Current stage shield wall bounds (3 bounding boxes: 1 main + 2 sub-regions) (was D_8014FD30, src: GUESS, high)
+extern u16 cullConeAngle; // AI - cullConeAngle: the full horizontal angle of the cull view cone, 0x10000 to a turn (measured) (US D_8014FD2A) (src: TRACE, high)
+extern Unk8014FD30Type currentShieldWall; // Current stage shield wall bounds (3 bounding boxes: 1 main + 2 sub-regions) (US D_8014FD30) (src: GUESS, high)
 extern u8 D_8014FD48[];
 extern u16 D_8014FDC8;
 extern u8 D_8014FDD0[];

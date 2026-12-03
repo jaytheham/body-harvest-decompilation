@@ -39,7 +39,7 @@ extern u8* D_801494B8; // AI - Mission data stream pointer
 extern u8 D_801494BC; // AI - Current byte from mission data stream
 extern MissionCondEntry D_801494C0[]; // AI - Mission condition entries (max 128, 6 bytes each)
 extern u8 D_801497BA; // AI - Secondary/special mission entry buffer (6-byte entries, max 128)
-extern MissionCondEntry *currentMissionEntry; // AI - Pointer to current mission condition entry (was D_801497C0, src: GUESS, medium)
+extern MissionCondEntry *currentMissionEntry; // AI - Pointer to current mission condition entry (US D_801497C0) (src: GUESS, medium)
 extern MissionGameCondition *D_801497C4; // AI - Pointer to current game condition entry
 extern MissionCommand D_801497C8[]; // AI - Mission command buffer (3-byte entries, max 254)
 extern MissionCommand D_80149AC8[]; // AI - Random object scratch space (3-byte entries)

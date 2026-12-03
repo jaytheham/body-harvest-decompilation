@@ -59,8 +59,8 @@ extern s32 D_8016013C;
 extern s32 D_80160140;
 extern s16 D_80160144;
 extern s16 D_80160146;
-extern s16 cameraRotationVelocity; // AI - cameraRotationVelocity: on-foot camera turn from C-LEFT and C-RIGHT, ramps 320 to 1024 (measured) (was D_80160148, src: TRACE, high)
-extern s8 vehicleCameraViewIndex; // AI - vehicleCameraViewIndex 0-7: one C-LEFT or C-RIGHT tap is one step (measured) (was D_8016014A, src: TRACE, high)
+extern s16 cameraRotationVelocity; // AI - cameraRotationVelocity: on-foot camera turn from C-LEFT and C-RIGHT, ramps 320 to 1024 (measured) (US D_80160148) (src: TRACE, high)
+extern s8 vehicleCameraViewIndex; // AI - vehicleCameraViewIndex 0-7: one C-LEFT or C-RIGHT tap is one step (measured) (US D_8016014A) (src: TRACE, high)
 extern s32 D_8016014C;
 extern s32 D_80160154;
 extern s32 D_80160158;
@@ -81,10 +81,10 @@ extern s32 D_80160180;
 extern s16 D_80160184;
 extern s32 D_80160188;
 extern s32 D_80160190;
-extern f32 viewEyeQuarterUnits; // AI - viewEyeQuarterUnits: the eye in quarter world units, what guLookAt is given (read) (was D_80160194, src: GUESS, medium)
+extern f32 viewEyeQuarterUnits; // AI - viewEyeQuarterUnits: the eye in quarter world units, what guLookAt is given (read) (US D_80160194) (src: GUESS, medium)
 extern f32 D_80160198;
 extern f32 D_8016019C;
-extern f32 viewTargetQuarterUnits; // AI - viewTargetQuarterUnits: the look-at point in quarter world units (read) (was D_801601A0, src: GUESS, medium)
+extern f32 viewTargetQuarterUnits; // AI - viewTargetQuarterUnits: the look-at point in quarter world units (read) (US D_801601A0) (src: GUESS, medium)
 extern f32 D_801601A4;
 extern f32 D_801601A8;
 

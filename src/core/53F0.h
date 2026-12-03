@@ -82,7 +82,7 @@ extern u8 D_1011C80[];
 extern u8 D_1012C80[];
 extern u8 D_1013080[];
 extern s16 D_800313D0_31FD0; // Language
-extern s32 viRetraceCount; // was D_800313D4_31FD4 (src: TRACE, high)
+extern s32 viRetraceCount; // (US D_800313D4_31FD4) (src: TRACE, high)
 extern s16 D_800313D8;
 extern s16 D_800313DC;
 extern s16 D_800313E0;
@@ -123,7 +123,7 @@ extern u8 D_80031537[];
 extern u8 D_8003153A[];
 extern u8 D_8003153E[];
 extern s32 D_80031548;
-extern BeaconEntry beaconTable[][6]; // beacon data array (indexed as [level-1][beacon], level 0 is at D_80031534) (was D_8003154C, src: TRACE, high)
+extern BeaconEntry beaconTable[][6]; // beacon data array (indexed as [level-1][beacon], level 0 is at D_80031534) (US D_8003154C) (src: TRACE, high)
 extern Unk80052B40 D_800315C4_321C4;
 extern Unk80052B40 D_800315CC_321CC;
 extern Vtx D_800315D8_321D8[];
@@ -132,7 +132,7 @@ extern s32 D_8003161C_3221C;
 extern Unk80031620 D_80031620_32220[];
 extern s16 D_80031634_32234[];
 extern s32 D_80031636[];
-extern Acmd *audioCmdBuffers[]; // was D_8003FB20 (src: GUESS, medium)
+extern Acmd *audioCmdBuffers[]; // (US D_8003FB20) (src: GUESS, medium)
 extern BhAudioTask *D_8003FB28[];
 extern Acmd *D_8003FB2C;
 extern OSThread D_8003FB38;
@@ -145,7 +145,7 @@ extern u8 D_8004D161[]; // AI - Overlaps D_8004D160, character spawned instance 
 extern u8 D_8004D350[]; // AI - Overlaps D_8004D348, game condition data
 extern BitFlags64 D_8004DC48; // AI - missionFlags: bit n is set once the mission it names is done (measured)
 extern Flags2x32 D_8004DC50;
-extern s32 callbackFunctions[4]; // Callback function pointers (was D_8004DC68, src: GUESS, high)
+extern s32 callbackFunctions[4]; // Callback function pointers (US D_8004DC68) (src: GUESS, high)
 extern s32 D_8004DC74; /* = D_8004DC68[3] */
 extern s32 D_8005BB4C[]; // ptr to framebuffer B
 extern u8 D_8021F250[];

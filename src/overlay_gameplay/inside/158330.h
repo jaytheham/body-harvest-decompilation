@@ -99,7 +99,7 @@ extern Unk8008DED0Entry D_8008DED0_175F90[];
 extern Gfx *D_8008DFA0_176060[][11];
 extern u8 D_F019540[];
 // AI - Room object catalog: 25 rooms x 32 room-object types (geometry, dimensions, spawns, flags)
-extern RoomObjectType interiorObjectCatalogue[25][32]; // was D_8008E0A8_176168 (src: GUESS, medium)
+extern RoomObjectType interiorObjectCatalogue[25][32]; // (US D_8008E0A8_176168) (src: GUESS, medium)
 // AI - Per-room display-list pointers (8 pointers per room, 32 bytes each; indexed by levelIndex << 5)
 extern InteriorRoomDisplayListTable D_8009C1A8_184268;
 extern s32 D_8009C4C4_184584[]; // Fake symbol - dont' use
@@ -126,7 +126,7 @@ extern Gfx **D_800E65C0;
 // AI - Pointer to the current room's misc data (D_8009C4E4 + levelIndex*32)
 extern s32 *D_800E65C4;
 // AI - Pointer to the current room's configuration record (D_8009C804[levelIndex])
-extern Unk9C804 *currentRoomConfig; // was D_800E65C8 (src: GUESS, high)
+extern Unk9C804 *currentRoomConfig; // (US D_800E65C8) (src: GUESS, high)
 // AI - Camera/interaction center X offset for the current room
 extern s32 D_800E65CC;
 extern s32 D_800E65D0;

@@ -66,9 +66,9 @@ extern u32 D_802DE0F0_196C00[];
 extern u8 D_8004D1B9; // AI - Mission byte (initialized separately from D_8004D1B0)
 extern s16 D_8014D182; // AI - Alias/overlap with random object data
 extern s16 D_80157F76;
-extern s16 greeceTntExplosionA; // was D_80157F98 (src: GUESS, medium)
-extern s16 greeceTntExplosionB; // was D_80157F9A (src: GUESS, medium)
-extern void (*greeceMissionEventTable[])(void); // was D_802DDBF4_196704 (src: GUESS, high)
+extern s16 greeceTntExplosionA; // (US D_80157F98) (src: GUESS, medium)
+extern s16 greeceTntExplosionB; // (US D_80157F9A) (src: GUESS, medium)
+extern void (*greeceMissionEventTable[])(void); // (US D_802DDBF4_196704) (src: GUESS, high)
 extern Unk8014DD50 *D_802DDC88_196798;
 extern Unk8014DD50 *D_802DDCD0_1967E0;
 extern s32 D_802DDCD8_1967E8;
@@ -93,12 +93,12 @@ extern const f64 D_802DE428_196F38[];
 extern const f64 D_802DE430_196F40[];
 extern const f32 D_802DE438_196F48[];
 extern const f32 D_802DE43C_196F4C[];
-extern s16 greeceAirportTrainingTimer; // only used during Greece airport training mission (was D_802DE460, src: GUESS, medium)
-extern s16 greeceTrainingVehicleIndex; // was D_802DE462 (src: GUESS, medium)
-extern s16 greecePollsturaFireTimer; // was D_802DE464 (src: GUESS, medium)
-extern u16 greeceAmbulanceBridgeTimer; // was D_802DE466 (src: GUESS, medium)
-extern s16 greeceAtlantisOffsetX; // was D_802DE468 (src: GUESS, medium)
-extern s16 greeceAtlantisOffsetZ; // was D_802DE46A (src: GUESS, medium)
+extern s16 greeceAirportTrainingTimer; // only used during Greece airport training mission (US D_802DE460) (src: GUESS, medium)
+extern s16 greeceTrainingVehicleIndex; // (US D_802DE462) (src: GUESS, medium)
+extern s16 greecePollsturaFireTimer; // (US D_802DE464) (src: GUESS, medium)
+extern u16 greeceAmbulanceBridgeTimer; // (US D_802DE466) (src: GUESS, medium)
+extern s16 greeceAtlantisOffsetX; // (US D_802DE468) (src: GUESS, medium)
+extern s16 greeceAtlantisOffsetZ; // (US D_802DE46A) (src: GUESS, medium)
 extern u8 D_9052A00[];
 extern u8 D_9052AC0[];
 extern Gfx D_9052C10[];

@@ -35,9 +35,9 @@ extern Unk800A4354 D_800A435C_18C41C;
 extern Unk800A4354 D_800A4364_18C424;
 extern s16 D_800A4370_18C430;
 extern s32 D_800FCA80;
-extern s32 interiorMenuJustOpened; // AI - interiorMenuJustOpened: 1 on the tick the menu opens, so the opening START press is not also a choice (read) (was D_800FCA84, src: GUESS, medium)
+extern s32 interiorMenuJustOpened; // AI - interiorMenuJustOpened: 1 on the tick the menu opens, so the opening START press is not also a choice (read) (US D_800FCA84) (src: GUESS, medium)
 extern s16 D_800FCA90;
-extern s16 interiorMenuPhase; // AI - interiorMenuPhase: 0xFF when the interior menu opens, counting down to 0x1E as it closes (measured) (was D_800FCA92, src: TRACE, high)
+extern s16 interiorMenuPhase; // AI - interiorMenuPhase: 0xFF when the interior menu opens, counting down to 0x1E as it closes (measured) (US D_800FCA92) (src: TRACE, high)
 extern Mtx D_800FCAD8;
 extern u16 D_800FCB1E;
 extern s16 D_800FCF20;

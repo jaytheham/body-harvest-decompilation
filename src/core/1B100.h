@@ -10,7 +10,7 @@ s32 func_8001A7A0_1B3A0(s16);
 void DrawMessages(void);
 
 extern MessageEntry D_800344B0_350B0[];
-extern u8 commsRingBuffer[]; // comms ring buffer (8 entries x 0x28 bytes) (was D_8006C580, src: GUESS, medium)
+extern u8 commsRingBuffer[]; // comms ring buffer (8 entries x 0x28 bytes) (US D_8006C580) (src: GUESS, medium)
 extern u16 D_8006C6C0;
 extern u16 D_8006C6C2;
 extern u16 D_8006C6C8;
