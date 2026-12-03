@@ -6320,7 +6320,7 @@ void func_80089A2C_989DC(u8 arg0) {
 void func_80089C40_98BF0(u8 arg0) {
 	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_UNKL)) {
 		if (alienInstances[arg0].unk47 & 8) {
-			func_80124118_1330C8(D_80052B34, D_80146212_1551C2[alienInstances[arg0].unk26].unk0);
+			func_80124118_1330C8(D_80052B34, D_80145BE0_154B90[66 + alienInstances[arg0].unk26].unk2);
 		}
 		func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0x28, 0);
 		alienInstances[arg0].unk2C = 1;

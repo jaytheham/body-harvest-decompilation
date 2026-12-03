@@ -535,16 +535,16 @@ void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 ar
 void func_80084258_16C318(u8 arg0) {
 	UnkFB6F8Entry *owner;
 	s16 effect;
-	Unk89408Pos *s2;
-	Unk89408Pos *dstPos;
+	EffectParticlePayload *s2;
+	EffectParticlePayload *dstPos;
 
 	for (owner = &D_800FB6F8[arg0],
 		 effect = owner->unk6,
-		 s2 = (Unk89408Pos *)&D_800FB7B0[effect].unk8,
+		 s2 = (EffectParticlePayload *)&D_800FB7B0[effect].unk8,
 		 effect = D_800FB7B0[effect].unk4,
-		 dstPos = (Unk89408Pos *)&D_800FB7B0[effect].unk8;
+		 dstPos = (EffectParticlePayload *)&D_800FB7B0[effect].unk8;
 		 effect != -5 && effect != -6;
-		 dstPos = (Unk89408Pos *)&D_800FB7B0[effect].unk8) {
+		 dstPos = (EffectParticlePayload *)&D_800FB7B0[effect].unk8) {
 
 			if (s2->unkA == 2) {
 				u8 life;
@@ -617,7 +617,7 @@ void func_80084628_16C6E8(u8 arg0) {
 	s16 effect;
 	s16 positionIndex;
 	u16 quarter;
-	Unk89408Pos *effectPos;
+	EffectParticlePayload *effectPos;
 	Unk84EECEffect *effectRecord;
 	s32 half;
 	s32 third;
@@ -632,7 +632,7 @@ void func_80084628_16C6E8(u8 arg0) {
 	effectRecord = &D_800FB7B0[effect];
 	effectRecord->unk2 = (func_800038E0_44E0() % quarter) + quarter;
 	positionIndex = effect;
-	effectPos = (Unk89408Pos *)(u32)&D_800FB7B0[(s32)positionIndex].unk8;
+	effectPos = (EffectParticlePayload *)(u32)&D_800FB7B0[(s32)positionIndex].unk8;
 	effectPos->unk6 = (basePos->unk9 + basePos->unk6.bytes.high) / 2;
 	effectPos->unk7 = (basePos->unkA + basePos->unk6.bytes.low) / 2;
 	effectPos->unk8 = (basePos->unkB + basePos->unk8) / 2;
@@ -2030,7 +2030,7 @@ void func_80089148_171208(f32 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
 // AI - Spawn a child particle effect for rendering
 void func_80089408_1714C8(u8 arg0) {
 	s16 srcIndex;
-	Unk89408Pos *srcPos;
+	EffectParticlePayload *srcPos;
 	s16 dstIndex;
 	Unk84EECEffectPositionView *dstPos;
 	s32 temp;
@@ -2038,7 +2038,7 @@ void func_80089408_1714C8(u8 arg0) {
 	srcIndex = D_800FB6F8[arg0].unk6;
 	dstIndex = func_80083390_16B450(arg0);
 	if (dstIndex != -3) {
-		srcPos = (Unk89408Pos *)(s32)&D_800FB7B0[srcIndex].unk8;
+		srcPos = (EffectParticlePayload *)(s32)&D_800FB7B0[srcIndex].unk8;
 		temp = srcPos->unkA;
 
 		if (temp == 1) {
@@ -2144,14 +2144,14 @@ void func_80089834_1718F4(u8 arg0) {
 	s32 pad4C;
 	s32 pad48;
 	s32 pad44;
-	Unk89408Pos *sp40;
+	EffectParticlePayload *sp40;
 	s16 var_s0;
 	Unk89834Pos *temp_s0;
 	UnkFB6F8Entry *temp_s3;
 
 	temp_s3 = &D_800FB6F8[arg0];
 	var_s0 = temp_s3->unk6;
-	sp40 = (Unk89408Pos *)&D_800FB7B0[var_s0].unk8;
+	sp40 = (EffectParticlePayload *)&D_800FB7B0[var_s0].unk8;
 	for (var_s0 = D_800FB7B0[var_s0].unk4; (var_s0 != -5) && (var_s0 != -6);) {
 			temp_s0 = (Unk89834Pos *)&D_800FB7B0[var_s0].unk8;
 			if (D_800FB7B0[var_s0].unk11 < 0x34) {

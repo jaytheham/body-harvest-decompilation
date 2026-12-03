@@ -852,7 +852,7 @@ s32 func_800C2274_D1224(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 void func_800C22EC_D129C(u8 arg0) {
 	s16 unitId;
 	s16 nextUnit;
-	Unk80154318Sub* motion;
+	EffectParticlePayload* motion;
 
 	unitId = D_80154088[arg0].unk6;
 
@@ -870,7 +870,7 @@ void func_800C22EC_D129C(u8 arg0) {
 	if (unitId != -5) {
 		if (D_80154088[arg0].unk4 > 0) {
 		do {
-			motion = (Unk80154318Sub*)&D_80154318[unitId].unk8;
+			motion = (EffectParticlePayload*)&D_80154318[unitId].unk8;
 			if (D_80154318[unitId].unk11 < 0x14) {
 				nextUnit = D_80154318[unitId].unk4;
 				func_800C2554_D1504(unitId, arg0);
@@ -1163,14 +1163,14 @@ void func_800C2EE4_D1E94(u8 arg0) {
 
 // Update photon effect?
 void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
-	Unk80154318Sub *sub;
+	EffectParticlePayload *sub;
 
 	if (arg3 >= 0x1E || D_80154088[arg3].unk0 != 1 || D_80154088[arg3].unk0 == 0xFA
 		|| !(D_80154318[D_80154088[arg3].unkA].unk0 & 1)) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to update photon effect which does not exist!\n", arg1, arg2);
 		return;
 	}
-	sub = (Unk80154318Sub *)&D_80154318[D_80154088[arg3].unkA].unk8;
+	sub = (EffectParticlePayload *)&D_80154318[D_80154088[arg3].unkA].unk8;
 	sub->unk0 = arg0;
 	sub->unk2 = arg1;
 	sub->unk4 = arg2;
@@ -1517,7 +1517,7 @@ void func_800C4274_D3224(void) {
 	Vec3f spA0;
 	s16 unitId;
 	s16 nextUnit;
-	Unk80154318Sub *sub;
+	EffectParticlePayload *sub;
 	Unk80154318Entry *entry;
 
 	unitId = D_8015428E;
@@ -1529,7 +1529,7 @@ void func_800C4274_D3224(void) {
 		do {
 			entry = &D_80154318[unitId];
 			nextUnit = entry->unk4;
-			sub = (Unk80154318Sub *)&entry->unk8;
+			sub = (EffectParticlePayload *)&entry->unk8;
 
 			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)entry->unk2, (s16)(f32)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
 				gDPPipeSync(D_8005BB2C++);
@@ -1904,8 +1904,8 @@ void func_800C56A4_D4654(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 
 // effect type 0
 void func_800C5894_D4844(u8 arg0) {
-	Unk80154318Sub *particle;
-	Unk80154318Sub *emitter;
+	EffectParticlePayload *particle;
+	EffectParticlePayload *emitter;
 	s16 nextOrGroundHeight;
 	s16 unitId;
 	s16 processed;
@@ -2706,7 +2706,7 @@ void func_800C8814_D77C4(void) {
 			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)scale.value.unk0, (s16)(D_80047954 * 4.0f),
 				(s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
 
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, (u8)((Unk80154318Sub *)entryState)->unk6, (u8)((Unk80154318Sub *)entryState)->unk7, (u8)((Unk80154318Sub *)entryState)->unk8, 0xFF);
+				gDPSetPrimColor(D_8005BB2C++, 0, 0, (u8)((EffectParticlePayload *)entryState)->unk6, (u8)((EffectParticlePayload *)entryState)->unk7, (u8)((EffectParticlePayload *)entryState)->unk8, 0xFF);
 
 				position.unk0 = entryState->position[0];
 				position.unk2 = entryState->position[1];
@@ -2928,14 +2928,14 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 	s16 sp1A;
 	s16 temp_a2;
 	Unk80154318Entry *entry;
-	Unk80154318Sub *var_v0;
+	EffectParticlePayload *var_v0;
 
 	if (D_80154220 < 0x41) {
 		sp1A = func_800C17B4_D0764(3, 1);
 		if (sp1A != -3) {
 			temp_a2 = func_800B84D0_C7480(arg0, arg1) >> 8;
 			entry = &D_80154318[sp1A];
-			var_v0 = (Unk80154318Sub *)&entry->unk8;
+			var_v0 = (EffectParticlePayload *)&entry->unk8;
 			if (D_80222A70 >= temp_a2) {
 				var_v0->unk2 = D_80222A70 + 1;
 				var_v0->unkC = 1;
@@ -4083,7 +4083,7 @@ void func_800CD0B0_DC060(u8 arg0) {
 	s32 result;
 	s32 random;
 	JetStreamParticleState *sub;
-	Unk80154318Sub *prevSub;
+	EffectParticlePayload *prevSub;
 
 	prevUnitId = D_80154088[arg0].unk6;
 	result = func_800C17B4_D0764(arg0, 0);
@@ -4098,7 +4098,7 @@ void func_800CD0B0_DC060(u8 arg0) {
 		sub->color[2] = 0xFF;
 		sub->opacity = 0xFF;
 
-		prevSub = (Unk80154318Sub *)(s32)D_80154318[prevUnitId].payload;
+		prevSub = (EffectParticlePayload *)(s32)D_80154318[prevUnitId].payload;
 		sub->position[0] = prevSub->unk0;
 		sub->position[1] = prevSub->unk2;
 		sub->position[2] = prevSub->unk4;
@@ -4315,8 +4315,8 @@ void func_800CDBF4_DCBA4(void)
 		{
 			s16 temp_t5;
 			s16 temp_a2;
-			Unk80154318Sub *temp_s0;
-			temp_s0 = (Unk80154318Sub *)(&D_80154318[var_s2].unk8);
+			EffectParticlePayload *temp_s0;
+			temp_s0 = (EffectParticlePayload *)(&D_80154318[var_s2].unk8);
 			if (D_80154318[var_s2].unk11 == 1)
 			{
 				var_s2 = D_80154318[var_s2].unk4;
@@ -4798,7 +4798,7 @@ void func_800CF174_DE124(Vec3f *arg0, u8 arg1) {
 
 void func_800CF2E0_DE290(void) {
 	Unk80154318Entry *entry;
-	Unk80154318Sub *ribbon;
+	EffectParticlePayload *ribbon;
 	Vec3f right;
 	Vec3f left;
 	s16 index;
@@ -7648,7 +7648,7 @@ void func_800D8FA0_E7F50(s16 arg0, s16 arg1, s16 arg2) {
 void func_800D90A4_E8054(void) {
 	s16 curr;
 	s16 next;
-	Unk80154318Sub *entrySub;
+	EffectParticlePayload *entrySub;
 
 	curr = D_801542E2;
 	if ((curr == -5) || (curr == -6)) {
@@ -7656,7 +7656,7 @@ void func_800D90A4_E8054(void) {
 		return;
 	}
 	while ((curr != -5) && (curr != -6)) {
-		entrySub = (Unk80154318Sub *)(s32)D_80154318[curr].coordinates;
+		entrySub = (EffectParticlePayload *)(s32)D_80154318[curr].coordinates;
 		entrySub->unk0 += entrySub->unk6 + (func_800038E0_44E0() % 5) - 2;
 		entrySub->unk2 += entrySub->unk7 + (func_800038E0_44E0() % 5) - 2;
 		entrySub->unk4 += entrySub->unk8 + (func_800038E0_44E0() % 5) - 2;

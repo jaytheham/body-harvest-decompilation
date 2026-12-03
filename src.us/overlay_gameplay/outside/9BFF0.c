@@ -2659,7 +2659,7 @@ void func_800920C0_A1070(u8 arg0)
 
 				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->unk1A].unk32);
 				scale = ((f32)alienInstances[arg0].unk12 / (f32)0x200) * (f32)(1.0 - ((f32)cappedValue / (0, 12000.0f)));
-				fx = (s16)((f32)D_80145BE2_154B92[alienTypes[alienInstances[arg0].typeIndex].unk1C].unk0 * scale);
+				fx = (s16)((f32)D_80145BE0_154B90[alienTypes[alienInstances[arg0].typeIndex].unk1C].unk2 * scale);
 				func_80122524_1314D4(D_80052B34, fx, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
 
 				func_80128288_137238(D_80052B34, alienInstances[arg0].unk6, (s16)(scale * 1000.0), (s16)(scale * 1500.0));

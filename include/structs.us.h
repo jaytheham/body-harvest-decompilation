@@ -264,18 +264,6 @@ typedef struct {
 	/* 0x06 */ u16 unk6;
 } Unk8010ED84Pos; /* size = 0x08 */
 
-typedef struct {
-	/* 0x00 */ u8 pad[0xC];
-	/* 0x0C */ s16 unkC;
-	/* 0x0E */ u8 padE[0x26];
-	/* 0x34 */ s16 unk34;
-	/* 0x36 */ s16 unk36;
-} Unk8010ED84Data; /* size = 0x38 */
-typedef struct {
-	/* 0x00 */ u8 pad0[0x34];
-	/* 0x34 */ s16 unk34;
-	/* 0x36 */ s16 unk36;
-} Unk8010D234Data; /* size = 0x38 */
 typedef union {
 	u8 value;
 	s8 signedValue;
@@ -368,11 +356,6 @@ typedef struct {
 } LzssHeader; /* size = 0x18 */
 
 struct Unk80013E44_arg0 { s32 unk0; s32 unk4; s32 unk8; };
-
-typedef struct {
-	/* 0x00 */ s8 unk0;
-	/* 0x01 */ s8 unk1;
-} Unk8013CA; /* size = 0x02 */
 
 typedef struct {
 	/* 0x00 */ s8 unk0;
@@ -748,7 +731,7 @@ typedef struct {
 	/* 0x0B */ u8 unkB;
 	/* 0x0C */ u8 unkC;
 	/* 0x0D */ u8 unkD;
-} Unk89408Pos; /* size = 0x0E */
+} EffectParticlePayload; /* size = 0x0E */
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -763,11 +746,6 @@ typedef struct {
 	/* 0x0C */ s8 unkC;
 	/* 0x0D */ u8 unkD;
 } Unk89834Pos; /* size = 0x0E */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ u8 pad02[0x16];
-} Unk80050ADA; /* size = 0x18 */
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -936,32 +914,6 @@ typedef struct {
 	/* 0x14 */ u8 unk14;
 	/* 0x15 */ u8 unk15;
 } Unk801601F0; /* size = 0x16 */
-
-typedef struct {
-	u8 pad0[0x8];
-	s32 unk8;
-	s16 unkC;
-	u8 padE[0x8];
-	s16 unk16;
-	u8 pad18[0x1C];
-	s16 unk34;
-	s16 unk36;
-	s16 unk38;
-	u8 pad3A[0xC];
-	u16 unk46;
-} Unk80258250Entry;
-
-typedef struct {
-	s16 unk0;
-	s16 unk2;
-	s16 unk4;
-	s16 unk6;
-	s16 unk8;
-	s16 unkA;
-	s16 unkC;
-	s16 unkE;
-	s16 unk10;
-} Unk80259D7EEntry;
 
 typedef struct {
 	/* 0x00 */ s32 score;
@@ -2138,35 +2090,6 @@ typedef struct {
 	/* 0x06 */ s16 unk6;
 	/* 0x08 */ s16 unk8;
 	/* 0x0A */ s16 unkA;
-	/* 0x0C */ s16 unkC;
-	/* 0x0E */ s16 unkE;
-	/* 0x10 */ s16 unk10;
-	/* 0x12 */ u16 unk12;
-	/* 0x14 */ s16 unk14;
-	/* 0x16 */ u8 unk16;
-	/* 0x17 */ u8 pad17;
-	/* 0x18 */ s16 unk18;
-	/* 0x1A */ s16 unk1A;
-	/* 0x1C */ u8 unk1C;
-	/* 0x1D */ u8 pad1D;
-	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ s16 unk20;
-	/* 0x22 */ u8 unk22;
-	/* 0x23 */ u8 unk23;
-	/* 0x24 */ u8 unk24;
-	/* 0x25 */ u8 unk25;
-	/* 0x26 */ u8 unk26;
-	/* 0x27 */ u8 unk27;
-	/* 0x28 */ s16 unk28;
-} MissionDataNav; /* size = 0x2A */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
 	/* 0x0C */ u8 unkC;
 	/* 0x0D */ u8 padD;
 } Unk80080530_Src; /* size = 0x0E */
@@ -2313,20 +2236,6 @@ typedef struct {
 	/* 0x0C */ s16 unkC;
 	/* 0x0E */ s16 unkE;
 } Unk800AA998Entry; /* size = 0x10 */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s8 unk6;
-	/* 0x07 */ s8 unk7;
-	/* 0x08 */ s8 unk8;
-	/* 0x09 */ u8 unk9;
-	/* 0x0A */ u8 unkA;
-	/* 0x0B */ u8 unkB;
-	/* 0x0C */ u8 unkC;
-	/* 0x0D */ u8 unkD;
-} Unk80154318Sub;
 
 typedef struct {
 	/* 0x00 */ u8 unk0;
@@ -3136,7 +3045,7 @@ typedef struct {
 		FallingRibbonParticleState fallingRibbon;
 		SparkEmitterState sparkEmitter;
 		WaterSplashState waterSplash;
-		Unk80154318Sub ribbonState;
+		EffectParticlePayload ribbonState;
 		JetStreamParticleState jetStreamParticle;
 		struct {
 			union {
@@ -3278,12 +3187,6 @@ typedef struct {
 } Unk802E04F8Entry; /* stride = 8 */
 
 typedef struct {
-	/* 0x00 */ s32 w;
-	/* 0x04 */ u16 h;
-	/* 0x06 */ u16 pad6;
-} Unk802E0CC4Entry; /* size = 0x8 */
-
-typedef struct {
 	/* 0x00 */ u8 unk0;
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ u8 unk2;
@@ -3329,23 +3232,6 @@ typedef struct {
 	/* 0x000 */ u8 unk0[0x144];
 	/* 0x144 */ u8 unk144;
 } UnkF9230Arg0;
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
-	/* 0x0C */ s16 unkC;
-	/* 0x0E */ s16 unkE;
-	/* 0x10 */ s16 unk10;
-	/* 0x12 */ s16 unk12;
-	/* 0x14 */ s16 unk14;
-	/* 0x16 */ s16 unk16;
-	/* 0x18 */ u8 pad18[0xB];
-	/* 0x23 */ u8 unk23;
-} UnkF9230Func800F4748Entry; /* size = 0x24 */
 
 typedef union {
 	struct {
@@ -3396,17 +3282,6 @@ typedef struct {
 } UnkF9230ShadowWalker; /* size = 0x170 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
-	/* 0x0C */ s16 unkC;
-	/* 0x0E */ s16 unkE;
-} UnkF9230Func800ED55CArg0; /* size = 0x10 */
-
-typedef struct {
 	s32 values[9];
 } AnimationDirectionTable;
 
@@ -3436,11 +3311,6 @@ typedef struct {
 	/* 0x00 */ s16 x;
 	/* 0x02 */ s16 y;
 } TileCoord; /* stride = 0x4 */
-
-typedef struct {
-	/* 0x00 */ s8 unk0;
-	/* 0x01 */ s8 unk1;
-} TileEntry; /* stride = 0x2 */
 
 typedef struct {
 	/* 0x00 */ s16 unk0; // X position
@@ -3504,11 +3374,6 @@ typedef struct {
 	/* 0x00 */ u8 pad0[0x8];
 	/* 0x08 */ u8 unk8;
 } func_800A9DC0_B8D70_arg; /* size = 0x9 */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ u8 pad[0x16];
-} Unk80146212; /* size = 0x18 */
 
 /* Entry in D_80146688 zone table, size = 0x10, 0x20 entries per level, indexed as [currentLevel][entry] */
 typedef struct {
@@ -3711,15 +3576,6 @@ typedef struct {
 } FrontendCamTrack; /* size = 0x08 */
 
 typedef struct {
-	/* 0x00 */ u8 pad0[0x14];
-	/* 0x14 */ u8 unk14;
-	/* 0x15 */ u8 unk15;
-	/* 0x16 */ u8 unk16;
-	/* 0x17 */ u8 pad17;
-	/* 0x18 */ s32 unk18;
-} FrontendLightSource; /* size = 0x1C */
-
-typedef struct {
 	/* 0x00 */ s32* unk0;
 	/* 0x04 */ Unk80080530_Dst* unk4;
 	/* 0x08 */ u8* unk8;
@@ -3885,40 +3741,6 @@ typedef struct {
 #pragma pack()
 
 typedef struct {
-	u8 pad00[0x04];
-	f32 unk04;
-	f32 unk08;
-	f32 unk0C;
-	f32 unk10;
-	f32 unk14;
-	f32 unk18;
-	u8 pad1C[0x04];
-	f32 unk20;
-	f32 unk24;
-	f32 unk28;
-	f32 unk2C;
-	f32 unk30;
-	f32 unk34;
-	u8 unk38;
-	u8 pad39[0x03];
-	f32 unk3C;
-	f32 unk40;
-	f32 unk44;
-	f32 unk48;
-	f32 unk4C;
-	f32 unk50;
-	u8 unk54;
-	u8 pad55[0x03];
-	f32 unk58;
-	f32 unk5C;
-	f32 unk60;
-	f32 unk64;
-	f32 unk68;
-	f32 unk6C;
-	u8 unk70;
-} Unk158330SrcState;
-
-typedef struct {
 	f32 unk0;
 	f32 unk4;
 	f32 unk8;
@@ -3937,52 +3759,6 @@ typedef struct {
 	f32 unk1C8;
 	f32 unk1CC;
 } Unk158330SavedRoomState; /* size = 0x1D0 */
-
-typedef struct {
-	u8 pad00[0x14];
-	f32 unk14;
-	f32 unk18;
-	f32 unk1C;
-	f32 unk20;
-	f32 unk24;
-	f32 unk28;
-	u8 pad2C[0x18];
-	f32 unk44;
-	f32 unk48;
-	f32 unk4C;
-	f32 unk50;
-	f32 unk54;
-	f32 unk58;
-	u8 pad5C[0x18];
-	f32 unk74;
-	f32 unk78;
-	f32 unk7C;
-	f32 unk80;
-	f32 unk84;
-	f32 unk88;
-	u8 pad8C[0x14];
-	s16 unkA0;
-	u8 padA2[0x02];
-	f32 unkA4;
-	f32 unkA8;
-	f32 unkAC;
-	f32 unkB0;
-	f32 unkB4;
-	f32 unkB8;
-	u8 padBC[0x12];
-	s16 unkD0;
-	u8 padD2[0x2E];
-	s16 unk102;
-	u8 pad104[0x2E];
-	s16 unk132;
-} Unk158330DstState;
-
-typedef struct {
-	/* 0x00 */ u8 unk0;
-	/* 0x01 */ u8 pad1[0x23];
-	/* 0x24 */ f32 unk24;
-	/* 0x28 */ u8 pad28[0x8];
-} Unk8007C698Npc; /* size = 0x30 */
 
 // AI - One exit/door row of a building-interior layout record
 typedef struct {
@@ -4109,30 +3885,12 @@ typedef struct {
 } ShieldWallLink;
 
 typedef struct {
-	s16 unk0;
-	s16 unk2;
-	s16 unk4;
-	u8 pad06[0x14];
-	u8 unk1A;
-	u8 pad1B[0x4];
-	s32 unk20;
-} CameraAlienRef;
-
-typedef struct {
 	s32 unk0;
 	s16 unk4;
 	s16 unk6;
 	s16 unk8;
 	s16 unkA;
 } UnkBuildDoorMap;
-
-typedef struct {
-	s16 unk0;
-	s16 unk2;
-	s16 unk4;
-	u8 unk6;
-	u8 pad7[0x11];
-} UnkBuildGridCell;
 
 typedef struct {
 	/* 0x00 */ s8 unk0;
