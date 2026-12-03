@@ -20,10 +20,6 @@
 #include "core/12C80.h"
 #include "overlay_gameplay/outside/trigger.h"
 
-const char D_801444F0_1534A0[] = "**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n"; // "**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n"
-const char D_80144534_1534E4[] = "**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n"; // "**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n"
-const char D_8014457C_15352C[] = "**** ERROR: Cutscenes: AlphaTransmute: Building not present ****\n"; // "**** ERROR: Cutscenes: AlphaTransmute: Building not present ****\n"
-
 u32 D_8013FCC4_14EC70[1] = {(u32)&vehicleInstances[63]};
 
 s32 func_800EFCC0_FEC70(CutsceneEntry *arg0) {
@@ -110,15 +106,15 @@ void func_800EFFB4_FEF64(void) {
 	switch (currentLevel) {
 		case 1:
 			if (func_8011D260_12C210(0x46, -0x25) == -1) {
-				osSyncPrintf(&D_801444F0_1534A0); // **** ERROR: Cutscenes: RaiseAtlantis: Building not present ****
+				osSyncPrintf("**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n");
 			}
 
 			if (func_8011D260_12C210(0x4A, -7) == -1) {
-				osSyncPrintf(&D_80144534_1534E4); // **** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****
+				osSyncPrintf("**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n");
 			}
 
 			if (func_8011D260_12C210(-0x13, -0x1F) == -1) {
-				osSyncPrintf(&D_8014457C_15352C); // **** ERROR: Cutscenes: AlphaTransmute: Building not present ****
+				osSyncPrintf("**** ERROR: Cutscenes: AlphaTransmute: Building not present ****\n");
 			}
 			/* fallthrough */
 		case 2:

@@ -343,7 +343,8 @@ segments:
       - [0x7AAF0, .data, overlay_gameplay/frontend/data_68FA0]
       - [0x7C598, .data, overlay_gameplay/frontend/data_68FA0]
       - [0x7CDA0, .data, overlay_gameplay/frontend/data_68FA0]
-      - [0x7D5A0, .rodata, overlay_gameplay/frontend/40720]
+      - [0x7D5A0, .rodata, overlay_gameplay/frontend/data_64750]
+      - [0x7DBB0, .rodata, overlay_gameplay/frontend/40720]
       - [0x7ED90, .rodata, overlay_gameplay/frontend/4DC90]
       - [0x7EF30, .rodata, overlay_gameplay/frontend/52690]
 
@@ -432,7 +433,6 @@ segments:
       - [0x1534A0, .rodata, overlay_gameplay/outside/FEC70]
       - [0x153650, .rodata, overlay_gameplay/outside/101840]
       - [0x1539F0, .rodata, overlay_gameplay/outside/108BF0]
-      - [0x153B50, .rodata, overlay_gameplay/outside/101840_rodata]
       - [0x153D70, .rodata, overlay_gameplay/outside/buildings]
       - [0x153FD0, .rodata, overlay_gameplay/outside/1312D0]
       - [0x154360, .rodata, overlay_gameplay/outside/1312D0_rodata]
@@ -445,7 +445,7 @@ segments:
       - [0x156030, .rodata, overlay_gameplay/outside/constData]
       - [0x156EF0, .rodata, overlay_gameplay/outside/constData2]
       - {start: 0x157340, type: .data, name: overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
-      - [0x1578A0, .rodata, overlay_gameplay/outside/mapPlaceNames]
+      - [0x1578A0, .rodata, overlay_gameplay/outside/weaponData]
 
       - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED10}
       # Shadow state includes the private StripModelToBones pointers and count.

@@ -26,28 +26,6 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
-const char D_80144DC0_153D70[] = "**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n"; // "**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n"
-const char D_80144E20_153DD0[] = "Yaw != -1"; // "Yaw != -1"
-const char D_80144E2C_153DDC[] = "src/buildings.c"; // "src/buildings.c"
-const char D_80144E3C_153DEC[] = "********** ERROR: Unmapped door **********\n"; // "********** ERROR: Unmapped door **********\n"
-const char D_80144E68_153E18[] = "This building needs key %d\n"; // "This building needs key %d\n"
-const char D_80144E84_153E34[] = "WARNING: Too many hashing conflicts\n"; // "WARNING: Too many hashing conflicts\n"
-const char D_80144EAC_153E5C[] = "This level data is kaput\n"; // "This level data is kaput\n"
-const char D_80144EC8_153E78[] = "ERROR:Trying to generate heightmap for building type %d\n"; // "ERROR:Trying to generate heightmap for building type %d\n"
-
-const ShadowGeometryConstant D_80144F08_153EB8 = {3.141592654};
-
-const f32 D_80144F10_153EC0[1] = {0.949999988079071};
-
-const f64 D_80144F18_153EC8[1] = {300.0};
-
-const f64 D_80144F20_153ED0[1] = {157.0};
-
-const f64 D_80144F28_153ED8[1] = {157.0};
-
-const f32 D_80144F30_153EE0[1] = {-0.05000000074505806};
-const f32 D_80144F34_153EE4[1] = {0.949999988079071};
-
 // .data
 s32 D_80140A00_14F9B0[5] = {
 	0, 0x0901D408, 0x0A001B00, 0, 0,
@@ -663,7 +641,7 @@ void func_8011694C_1258FC(void) {
 				if (buildings.inst->doorInteriorIds[j] != 0xFF) {
 					if (func_801168E8_125898(buildings.inst->buildingType, j) == 0) {
 						count = j + 1;
-						osSyncPrintf(D_80144DC0_153D70, count, i, buildings.inst->xCoord >> 8, buildings.inst->zCoord >> 8, count);
+						osSyncPrintf("**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n", count, i, buildings.inst->xCoord >> 8, buildings.inst->zCoord >> 8, count);
 					}
 				}
 			} while (j--);
@@ -849,7 +827,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	vehicle->unk6 = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);
-	D_8015EA2C = D_80144F10_153EC0[0];
+	D_8015EA2C = 0.95f;
 	D_8015EA30 = 0.0f;
 	D_80159260 = 0x3E;
 	D_8015930E = 1;
@@ -857,8 +835,8 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	D_8005254C &= ~7;
 	D_80158BD0[entry->vehicleIndex] = 0;
 	if (currentLevel == 3) {
-		func_80112A98_121A48(D_80144F18_153EC8[0] * ((f32)coss(-0x4000 - yaw) / 32768.0) + x,
-			D_80144F18_153EC8[0] * ((f32)sins(-0x4000 - yaw) / 32768.0) + z, 0x258);
+		func_80112A98_121A48(300.0 * ((f32)coss(-0x4000 - yaw) / 32768.0) + x,
+			300.0 * ((f32)sins(-0x4000 - yaw) / 32768.0) + z, 0x258);
 	} else {
 		func_80112A98_121A48(((f32)coss(-0x4000 - yaw) / 32768.0) * 200.0 + x,
 			((f32)sins(-0x4000 - yaw) / 32768.0) * 200.0 + z, 0x190);
@@ -866,15 +844,15 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_801176F4_1266A4(D_80052543, 0, entry->vehicleIndex);
 	if (currentLevel == 1 && entry - D_80148620_1575D0 == 3) {
 		D_80159262 = 1;
-		func_800FB44C_10A3FC(vehicle, x - D_80144F20_153ED0[0] * ((f32)coss(-0x4000 - yaw) / 32768.0));
-		func_800FB484_10A434(vehicle, z - D_80144F28_153ED8[0] * ((f32)sins(-0x4000 - yaw) / 32768.0));
+		func_800FB44C_10A3FC(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
+		func_800FB484_10A434(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
 	}
 	func_800EFEB4_FEE64(0, 3, 0);
 }
 
 void func_80117F10_126EC0(void) {
-	D_8015EA30 = D_80144F30_153EE0[0];
-	D_8015EA2C = D_80144F34_153EE4[0];
+	D_8015EA30 = -0.05f;
+	D_8015EA2C = 0.95f;
 }
 
 void func_80117F34_126EE4(void) {
@@ -890,7 +868,7 @@ void func_80117F34_126EE4(void) {
 	func_801165FC_1255AC(*((u8 *)&D_80052540 + 3), D_80052547, &sp46, &sp44, &sp42, &sp40);
 	func_80117F10_126EC0();
 	if (sp40 == -1) {
-		sourceTaggedPrintF(D_80144E20_153DD0, D_80144E2C_153DDC, 0x469);
+		sourceTaggedPrintF("Yaw != -1", "src/buildings.c", 0x469);
 	}
 
 	sp3A = *(s16 *)((u8 *)D_801483A4 + (((u8 *)sp34)[8] * 0x18)) + 0x32;
@@ -966,7 +944,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 		}
 
 		if ((buildingInteriorToLoadId == 0xFF) && (found == 0)) {
-			osSyncPrintf(D_80144E3C_153DEC);
+			osSyncPrintf("********** ERROR: Unmapped door **********\n");
 			return;
 		}
 
@@ -977,7 +955,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 				ShowMessage(0);
 			}
 			D_8015EB78 = 0xC8;
-			osSyncPrintf(D_80144E68_153E18, building->keyId);
+			osSyncPrintf("This building needs key %d\n", building->keyId);
 		}
 		return;
 	}
@@ -2433,7 +2411,7 @@ s32 func_8011C594_12B544(u8 arg0) {
 
 	i = 0;
 	if (D_8014667F_15562F[currentLevel] > 0) {
-		zone = &D_80146688_155638[currentLevel][i]; do {
+		for (zone = &D_80146688_155638[currentLevel][i];;) {
 			if (zone[-0x20].unk3 == 0) {
 				x = zone[-0x20].unk0 << 8;
 				z = zone[-0x20].unk1 << 8;
@@ -2447,7 +2425,10 @@ s32 func_8011C594_12B544(u8 arg0) {
 			}
 			i++;
 			zone++;
-		} while (i < D_8014667F_15562F[currentLevel]);
+			if (i >= D_8014667F_15562F[currentLevel]) {
+				break;
+			}
+		}
 	}
 	return -1;
 }
@@ -2607,9 +2588,9 @@ void func_8011CC40_12BBF0(u8 arg0, u8 arg1, u8 arg2) {
 		if (*(s32 *) D_80140A00_14F9B0 >= 0x11) {
 			D_8015EA58++;
 			if ((u16) D_8015EA58 < 0x10) {
-				osSyncPrintf(D_80144E84_153E34);
+				osSyncPrintf("WARNING: Too many hashing conflicts\n");
 			} else {
-				osSyncPrintf(D_80144EAC_153E5C);
+				osSyncPrintf("This level data is kaput\n");
 				while (1) {
 				}
 			}
@@ -2801,7 +2782,7 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 	value = arg0;
 	type = &buildingTypes[value & 0x7F];
 	if ((value & 0x7F) >= 0x19) {
-		osSyncPrintf(D_80144EC8_153E78, value);
+		osSyncPrintf("ERROR:Trying to generate heightmap for building type %d\n", value);
 		return;
 	}
 
@@ -2975,11 +2956,11 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	} else {
 		buildingType = inst->buildingType;
 	}
-	searchIndex = 7; do {
+	for (searchIndex = 8; searchIndex--;) {
 		if (D_8015EB60[searchIndex] == (((inst->statusFlags) & 4) ? 0x80 : 0) + buildingType) {
 			break;
 		}
-	} while (searchIndex--);
+	}
 
 	if ((inst->buildingType == D_8015EA28) && (D_80052554 >= 0x401)) {
 		*arg2 = 1000;
@@ -4158,3 +4139,5 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 		func_800D16BC_E066C(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
 	}
 }
+
+const ShadowGeometryConstant D_80144F08_153EB8 = {3.141592654};

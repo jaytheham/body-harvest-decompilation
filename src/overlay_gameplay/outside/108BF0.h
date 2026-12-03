@@ -270,7 +270,6 @@ extern s32 D_80159D70;
 extern s16 D_8015F9F0;
 extern s16 D_80222A72;
 extern char D_C0067F0;
-extern const char D_80144A40_1539F0[];
 extern const ShadowGeometryConstant D_80144A58_153A08;
 extern const ShadowGeometryConstant D_80144A60_153A10;
 extern const ShadowGeometryConstant D_80144A68_153A18;

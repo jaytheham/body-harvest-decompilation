@@ -343,7 +343,8 @@ segments:
       - [0x7B2B0, .data, overlay_gameplay/frontend/data_68FA0]
       - [0x7CD58, .data, overlay_gameplay/frontend/data_68FA0]
       - [0x7D560, .data, overlay_gameplay/frontend/data_68FA0]
-      - [0x7DD60, .rodata, overlay_gameplay/frontend/40720]
+      - [0x7DD60, .rodata, overlay_gameplay/frontend/data_64750]
+      - [0x7E370, .rodata, overlay_gameplay/frontend/40720]
       - [0x7F8F0, .rodata, overlay_gameplay/frontend/4DC90]
       - [0x7FA90, .rodata, overlay_gameplay/frontend/52690]
 
@@ -432,7 +433,6 @@ segments:
       - [0x154000, .rodata, overlay_gameplay/outside/FEC70]
       - [0x1541B0, .rodata, overlay_gameplay/outside/101840]
       - [0x154550, .rodata, overlay_gameplay/outside/108BF0]
-      - [0x1546B0, .rodata, overlay_gameplay/outside/101840_rodata]
       - [0x1548D0, .rodata, overlay_gameplay/outside/buildings]
       - [0x154B30, .rodata, overlay_gameplay/outside/1312D0]
       - [0x154EC0, .rodata, overlay_gameplay/outside/1312D0_rodata]
@@ -445,7 +445,7 @@ segments:
       - [0x156B90, .rodata, overlay_gameplay/outside/constData]
       - [0x157A50, .rodata, overlay_gameplay/outside/constData2]
       - {start: 0x157EA0, type: .data, name: overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
-      - [0x158400, .rodata, overlay_gameplay/outside/mapPlaceNames]
+      - [0x158400, .rodata, overlay_gameplay/outside/weaponData]
       - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
       - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}

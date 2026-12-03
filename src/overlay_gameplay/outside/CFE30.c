@@ -10856,62 +10856,58 @@ void func_800E5538_F44E8(void) {
 	gfx = D_8005BB2C++;
 	gfx->words.w0 = _SHIFTL(G_SETGEOMETRYMODE, 24, 8); gfx->words.w1 = G_LIGHTING;
 
-	var_s2 = 0;
-	if (D_80152C96 > 0) { do {
-			entry = &D_80152CA0[var_s2];
-			var_a3 = 0x64;
-			if (entry->unk1 != 0) {
-				temp_a0 = 0x40 - (temp_s5 / 2);
-				textureOffset = (((temp_s5 / 4) % 8) << 8) / 2;
-				if (entry->unk1 == 2) {
-					var_t0 = vehicleInstances[entry->unk0].unk0;
-					var_t1 = vehicleInstances[entry->unk0].unk2;
-					var_t2 = vehicleInstances[entry->unk0].unk4;
-					var_a2 = vehicleTypes[vehicleInstances[entry->unk0].unk1A].unkC * 28;
-				} else {
-					var_t0 = buildingInstances[entry->unk0].xCoord;
-					var_t1 = buildingInstances[entry->unk0].yCoord;
-					var_t2 = buildingInstances[entry->unk0].zCoord;
-					var_a2 = buildingTypes[buildingInstances[entry->unk0].buildingType].unk14 * 15;
-				}
-
-								timer = entry->unk2;
-				if (timer != 0) {
-					var_a3 = (s16)timer;
-				}
-
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x64, 0xA0, 0xF0, (s32)var_a3 * 1.7);
-
-				scale.unk0 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
-				scale.unk2 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
-				scale.unk4 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
-
-				if (entry->unk2 != 0) {
-					scale.unk0 += ((0x64 - entry->unk2) * scale.unk0) / 0xC8;
-					scale.unk2 += ((0x64 - entry->unk2) * scale.unk2) / 0xC8;
-					scale.unk4 += ((0x64 - entry->unk2) * scale.unk4) / 0xC8;
-				}
-
-				rotation.unk0 = temp_s5 << 8;
-				rotation.unk2 = 0;
-				rotation.unk4 = 0;
-				position.unk0 = var_t0;
-				position.unk2 = var_t1;
-				position.unk4 = var_t2;
-				func_800039D0_45D0(&position, &rotation, &scale, ++D_8005BB38);
-
-				gDPLoadTextureBlock(D_8005BB2C++, &D_50327B0[textureOffset], G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
-				gSPTexture(D_8005BB2C++, 0x1000, 0x1000, 0, G_TX_RENDERTILE, G_ON);
-				gfx = D_8005BB2C++;
-				gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-				gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEI_PRIM, G_CC_PASS2);
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-				gSPDisplayList(D_8005BB2C++, &D_50332A0);
-				gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	for (var_s2 = 0; var_s2 < D_80152C96; var_s2++) {
+		entry = &D_80152CA0[var_s2];
+		var_a3 = 0x64;
+		if (entry->unk1 != 0) {
+			temp_a0 = 0x40 - (temp_s5 / 2);
+			textureOffset = (((temp_s5 / 4) % 8) << 8) / 2;
+			if (entry->unk1 == 2) {
+				var_t0 = vehicleInstances[entry->unk0].unk0;
+				var_t1 = vehicleInstances[entry->unk0].unk2;
+				var_t2 = vehicleInstances[entry->unk0].unk4;
+				var_a2 = vehicleTypes[vehicleInstances[entry->unk0].unk1A].unkC * 28;
+			} else {
+				var_t0 = buildingInstances[entry->unk0].xCoord;
+				var_t1 = buildingInstances[entry->unk0].yCoord;
+				var_t2 = buildingInstances[entry->unk0].zCoord;
+				var_a2 = buildingTypes[buildingInstances[entry->unk0].buildingType].unk14 * 15;
 			}
 
-			var_s2++;
-		} while (var_s2 < D_80152C96);
+							timer = entry->unk2;
+			if (timer != 0) {
+				var_a3 = (s16)timer;
+			}
+
+			gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x64, 0xA0, 0xF0, (s32)var_a3 * 1.7);
+
+			scale.unk0 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
+			scale.unk2 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
+			scale.unk4 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
+
+			if (entry->unk2 != 0) {
+				scale.unk0 += ((0x64 - entry->unk2) * scale.unk0) / 0xC8;
+				scale.unk2 += ((0x64 - entry->unk2) * scale.unk2) / 0xC8;
+				scale.unk4 += ((0x64 - entry->unk2) * scale.unk4) / 0xC8;
+			}
+
+			rotation.unk0 = temp_s5 << 8;
+			rotation.unk2 = 0;
+			rotation.unk4 = 0;
+			position.unk0 = var_t0;
+			position.unk2 = var_t1;
+			position.unk4 = var_t2;
+			func_800039D0_45D0(&position, &rotation, &scale, ++D_8005BB38);
+
+			gDPLoadTextureBlock(D_8005BB2C++, &D_50327B0[textureOffset], G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
+			gSPTexture(D_8005BB2C++, 0x1000, 0x1000, 0, G_TX_RENDERTILE, G_ON);
+			gfx = D_8005BB2C++;
+			gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
+			gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEI_PRIM, G_CC_PASS2);
+			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			gSPDisplayList(D_8005BB2C++, &D_50332A0);
+			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+		}
 	}
 }
 

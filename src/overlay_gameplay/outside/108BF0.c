@@ -4,7 +4,6 @@
 #include "core/surface_properties.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/101840.h"
-#include "overlay_gameplay/outside/101840_rodata.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
 #include "overlay_gameplay/outside/weaponData.h"
 #include "overlay_gameplay/outside/108BF0.h"
@@ -29,8 +28,6 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
-
-const char D_80144A40_1539F0[] = "Max static count %d\n";
 
 s16 D_801409F0_14F9A0 = 0;
 u8 D_801409F4_14F9A4[4] = {0};
@@ -1204,7 +1201,7 @@ void func_800FCA5C_10BA0C(void) {
 	}
 
 	scale = 0.01;
-	i = 127; do {
+	for (i = 128; i--;) {
 		vehicle = &vehicleInstances[i];
 		spawn = &D_80259490[i];
 		spawnValue = spawn->unk6;
@@ -1238,7 +1235,7 @@ void func_800FCA5C_10BA0C(void) {
 			vehicle->unk3C = (f32)(type->unk61 << 8) * ((f32)spawnValue * scale);
 		}
 		vehicle->unk1C = (f32)(u32)type->hitPoints * ((f32)spawn->unk10 * scale);
-	} while (i--);
+	}
 
 	if (D_80158FD8 == 1) {}
 	func_800FAD10_109CC0();
@@ -7870,7 +7867,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		continue;
 	}
 	if (arg0->unk20 & VEHICLE_FLAG_AIRBORNE) {
-		var_f0 = D_80144D50_153D00.value;
+		var_f0 = 0.33;
 		if ((((f64) spD6 - ((f64) vehicleType->unk36 * var_f0)) < (f64) D_8015919C) && (spD6 >= spD2)) {
 			if (arg1 == 0) {
 				if ((arg0 == D_80052B34) && (D_801591AC == 6)) {
@@ -7882,7 +7879,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		}
 	}
 
-	var_f0 = D_80144D58_153D08.value;
+	var_f0 = 0.33;
 	if ((arg0->unk20 & VEHICLE_FLAG_AIRBORNE) && !(vehicleTypes[arg0->unk1A].unk4C & 0x20000000) && (spD6 >= spD2) && (spD8 < ((s16)(u16)topHeight.signedValue))) {
 		if (arg1 == 0) {
 			func_8010FAC8_11EA78(5, 0);
@@ -7899,7 +7896,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 			continue;
 		}
 
-		if ((spDA < spD6) && !(arg0->unk20 & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->unk20 & VEHICLE_FLAG_UNDER_BRIDGE) && ((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (gridX = func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4), var_f0 = D_80144D60_153D10.value, gridX != 0)) {
+		if ((spDA < spD6) && !(arg0->unk20 & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->unk20 & VEHICLE_FLAG_UNDER_BRIDGE) && ((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (gridX = func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4), var_f0 = 0.33, gridX != 0)) {
 			if (arg1 == 0) {
 				func_8010FAC8_11EA78(3, 0x800);
 				func_8010FAC8_11EA78(2, 2);
@@ -8143,7 +8140,7 @@ void func_80112F98_121F48(void)
 	f64 scale;
 	u16 angle;
 	s16 yawCos;
-	scale = D_80144D68_153D18[0];
+	scale = 1.1;
 	i = 0x80;
 	while (i--)
 	{
@@ -8366,7 +8363,7 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 					if (temp_f0 > 8.0f) {
 						D_80158C52 = (s16)(s32)((f32)D_80158C52 + (temp_f0 * 121.0f));
 					} else {
-						func_800FB430_10A3E0(arg0, (f32)((f64)temp_f0 * D_80144D70_153D20.value));
+						func_800FB430_10A3E0(arg0, (f32)((f64)temp_f0 * 0.73));
 					}
 				}
 			}
@@ -8396,9 +8393,9 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 
 			case 3: {
 				f64 damping;
-				damping = D_80144D78_153D28[0];
+				damping = 0.9;
 				func_800FB430_10A3E0(arg0, (f32)((f64)arg0->unk12 * damping));
-				damping = D_80144D80_153D30[0];
+				damping = 0.9;
 				arg0->unk30 = (f32)((f64)arg0->unk30 * damping);
 				arg0->unk34 = (f32)((f64)arg0->unk34 * damping);
 				arg0->unk38 = (f32)((f64)arg0->unk38 * damping);
@@ -8460,15 +8457,15 @@ void func_80113CEC_122C9C(void) {
 	if (currentLevel == 3) {
 		func_802D4CD0_18D7E0(5, 0);
 	}
-	D_801591F0 = (f32)((f64)D_80047726 / D_80144D88_153D38[0]);
-	D_801591EC = (f32)((f64)D_80047728 / D_80144D88_153D38[0]);
+	D_801591F0 = (f32)((f64)D_80047726 / 1000.0);
+	D_801591EC = (f32)((f64)D_80047728 / 1000.0);
 	D_80159D5C = 0;
 	D_80159D60 = 0;
 	if (D_80159260 != 0) {
 		D_80159260 -= 1;
 		if (D_80159260 == 0) {
 			D_8015930E = 0;
-			D_8015EA30 = D_80144D90_153D40[0];
+			D_8015EA30 = -0.05f;
 			D_80159320 &= 0xFFEFFFFF;
 			func_801165FC_1255AC(D_80052543, 0, &x, &y, &z, &yaw);
 			radius = vehicleTypes[((VehicleInstance *)((VehicleAddressValue *)&D_80052B34)->address)->unk1A].unk36;
@@ -8598,7 +8595,7 @@ void func_80113CEC_122C9C(void) {
 		}
 	} else {
 		if (D_8015930C != 0) {
-			D_8015930C = (s32)((f64)(f32)D_8015930C * D_80144D98_153D48.value);
+			D_8015930C = (s32)((f64)(f32)D_8015930C * 0.95);
 		}
 		D_80159234 = D_8015930C;
 	}
@@ -8606,7 +8603,7 @@ void func_80113CEC_122C9C(void) {
 	if (((currentLevel * 0x64) + D_80052B34->unk1A) == 0x12E) {
 		D_801591C2 += D_80052B34->unk12 * 0x1CD;
 	}
-	factor = D_80144DA0_153D50[0];
+	factor = 0.69;
 	D_801591D0 = (f32) ((f64) D_801591D0 * factor);
 	D_801591CC = (f32) ((f64) D_801591CC * factor);
 	D_801591CA += D_801591C8;
@@ -8616,11 +8613,11 @@ void func_80113CEC_122C9C(void) {
 	D_80158C50 += D_80158C52;
 	if (D_80158C50 < 0) {
 		D_80158C50 = 0;
-		D_80158C52 = (s16) (s32) ((f64) -D_80158C52 * D_80144DA8_153D58.value);
+		D_80158C52 = (s16) (s32) ((f64) -D_80158C52 * 0.6);
 	}
 	if (D_80158C50 >= 0x1771) {
 		D_80158C50 = 0x1770;
-		D_80158C52 = (s16) (s32) ((f64) -D_80158C52 * D_80144DB0_153D60.value);
+		D_80158C52 = (s16) (s32) ((f64) -D_80158C52 * 0.6);
 	}
 	if (D_80158F80 != 0) {
 		D_80158F80 -= 1;
@@ -8856,7 +8853,7 @@ void func_80113CEC_122C9C(void) {
 						value = type->unk4C;
 						if ((value & 0x20000000) && !(value & 0x20000) && (vehicle->unk20 & VEHICLE_FLAG_AIRBORNE)) {
 							if ((vehicle->unk0 == (s32) D_80159194) && (vehicle->unk2 == (s32) D_8015919C) && (vehicle->unk4 == (s32) D_80159198)) {
-								osSyncPrintf(D_80144A40_1539F0, D_80159306);
+								osSyncPrintf("Max static count %d\n", D_80159306);
 								if (++D_80159306 > 20) {
 									D_80159306 = 0;
 									func_80123AC4_132A74(vehicle);
@@ -9022,7 +9019,7 @@ void func_80115CC0_124C70(void)
 		var_s0++;
 	} while (var_s1--);
 	var_s0 = vehicleInstances;
-	var_s1 = 0x7F; do {
+	for (var_s1 = 0x80; var_s1--;) {
 		if (var_s0->unk1A == 0x12)
 		{
 			if (var_s2 & 1)
@@ -9047,5 +9044,5 @@ void func_80115CC0_124C70(void)
 			var_s2++;
 		}
 		var_s0++;
-	} while (var_s1--);
+	}
 }

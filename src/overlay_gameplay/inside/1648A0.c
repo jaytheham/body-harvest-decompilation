@@ -1023,18 +1023,6 @@ Unk8007D62C_Entry D_800A08F0_1889B0[4] = {
 // AI - Route-following state variables
 f32 D_800A08F8_1889B8 = 0.0f;
 
-const char D_800A4BB0_18CC70[] = "ALLOCATE 2 PLAYER BUFFERS:\n"; // "ALLOCATE 2 PLAYER BUFFERS:\n"
-const char D_800A4BCC_18CC8C[] = "ERROR: could not find search animation for object %d. Using SEARCH_MED\n"; // "ERROR: could not find search animation for object %d. Using SEARCH_MED\n"
-const char D_800A4C14_18CCD4[] = "Ussr Search Table Parse\n"; // "Ussr Search Table Parse\n"
-const char D_800A4C30_18CCF0[] = "Usa Search Table Parse\n"; // "Usa Search Table Parse\n"
-const char D_800A4C48_18CD08[] = "Java Search Table Parse\n"; // "Java Search Table Parse\n"
-const char D_800A4C64_18CD24[] = "Greec Search Table Parse\n"; // "Greec Search Table Parse\n"
-const char D_800A4C80_18CD40[] = "For obj=%d style = %d,  search anim is %s\n"; // "For obj=%d style = %d,  search anim is %s\n"
-const char D_800A4CAC_18CD6C[] = "Call Doug - inSearchObject() NOW!\n"; // "Call Doug - inSearchObject() NOW!\n"
-const char D_800A4CD0_18CD90[] = "Turn to door\n"; // "Turn to door\n"
-const char D_800A4CE0_18CDA0[] = "ouch\n"; // "ouch\n"
-const char D_800A4CE8_18CDA8[] = "ALLOCATE 2 CHARACTER BUFFERS\n"; // "ALLOCATE 2 CHARACTER BUFFERS\n"
-
 // AI - Initialize player character state and animation
 void func_8007C7E0_1648A0(void) {
 	VehicleInstance *v0 = &D_800E6A78;
@@ -1044,7 +1032,7 @@ void func_8007C7E0_1648A0(void) {
 	v0->unk4C = 200.0f;
 	v0->unk50 = 0.0f;
 	v0->unk54 = 116.0f;
-	osSyncPrintf(D_800A4BB0_18CC70);
+	osSyncPrintf("ALLOCATE 2 PLAYER BUFFERS:\n");
 	D_800E7304 = (s32)func_8000C6F4_D2F4();
 	((Unk80157600 *)D_800E6F00)->unk408 = func_8000C6F4_D2F4();
 	((Unk80157600 *)D_800E6F00)->unk410 = 1.0f;
@@ -1326,7 +1314,7 @@ s32 func_8007D62C_1656EC(Unk8007D62C_Entry *arg0, s32 arg1) {
 	}
 
 	if (found == 0) {
-		osSyncPrintf(D_800A4BCC_18CC8C, arg1);
+		osSyncPrintf("ERROR: could not find search animation for object %d. Using SEARCH_MED\n", arg1);
 		result = 0x1A;
 	}
 
@@ -1360,7 +1348,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			break;
 
 		case LEVEL_SIBERIA:
-			osSyncPrintf(D_800A4C14_18CCD4);
+			osSyncPrintf("Ussr Search Table Parse\n");
 			switch (D_800E6A2C) {
 			case 0: searchTable = D_800A0878_188938; break;
 			case 1: searchTable = D_800A0890_188950; break;
@@ -1372,7 +1360,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			break;
 
 		case LEVEL_AMERICA:
-			osSyncPrintf(D_800A4C30_18CCF0);
+			osSyncPrintf("Usa Search Table Parse\n");
 			switch (D_800E6A2C) {
 			case 0: searchTable = D_800A080C_1888CC; break;
 			case 1: searchTable = D_800A0820_1888E0; break;
@@ -1384,7 +1372,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			break;
 
 		case LEVEL_JAVA:
-			osSyncPrintf(D_800A4C48_18CD08);
+			osSyncPrintf("Java Search Table Parse\n");
 			switch (D_800E6A2C) {
 			case 0: searchTable = D_800A0790_188850; break;
 			case 1: searchTable = D_800A07AC_18886C; break;
@@ -1395,7 +1383,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			break;
 
 		default:
-			osSyncPrintf(D_800A4C64_18CD24);
+			osSyncPrintf("Greec Search Table Parse\n");
 			searchTable = D_800A0784_188844;
 			switch (D_800E6A2C) {
 			case 0: searchTable = D_800A06EC_1887AC; break;
@@ -1409,7 +1397,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 		}
 
 		searchAnim = func_8007D62C_1656EC(searchTable, D_800E6A28);
-		osSyncPrintf(D_800A4C80_18CD40, D_800E6A28, D_800E6A2C, D_8009E8DC_18699C[searchAnim].pad20);
+		osSyncPrintf("For obj=%d style = %d,  search anim is %s\n", D_800E6A28, D_800E6A2C, D_8009E8DC_18699C[searchAnim].pad20);
 		func_8007DAA8_165B68(D_800E6F00, searchAnim, NULL, 0.0f, 0x10);
 		D_800E6A68 |= 0x100;
 		return;
@@ -1418,7 +1406,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 	frameHalfSrc = ((Unk8007F878_404 *)((Unk80157600 *)D_800E6F00)->unk404)->channels[0].frameCount / 2;
 	if ((D_800E6A68 & 0x100) == 0x100) {
 		if (((Unk165E60AnimState *)D_800E6F00)->unk18 >= frameHalfSrc) {
-			osSyncPrintf(D_800A4CAC_18CD6C);
+			osSyncPrintf("Call Doug - inSearchObject() NOW!\n");
 			func_8007B124_1631E4(D_800E6A1C);
 			D_800E6A68 &= ~0x100;
 		}
@@ -1678,7 +1666,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 				func_8007DAA8_165B68(D_800E6F00, 0x11, NULL, 0.0f, 0x10);
 			}
 			func_8007D37C_16543C(arg0, targetYaw, 0);
-			osSyncPrintf(D_800A4CD0_18CD90);
+			osSyncPrintf("Turn to door\n");
 		} else {
 			if (D_800E730C != 0x10) {
 				func_8007DAA8_165B68(D_800E6F00, 0x10, NULL, 0.0f, 0x10);
@@ -1874,7 +1862,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 	if (D_80052B34->unk20 & 0x2000) {
 		gDPSetFogColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF, 0xFF);
 		gSPFogPosition(D_8005BB2C++, 0, 100);
-		osSyncPrintf(D_800A4CE0_18CDA0);
+		osSyncPrintf("ouch\n");
 	} else {
 		gSPFogPosition(D_8005BB2C++, 995, 1000);
 	}
@@ -2495,7 +2483,7 @@ void func_8007F668_167728(u8 arg0, u8 arg1) {
 
 	D_800E6AD8.unk425 = arg1;
 	D_800E6AD8.unk426 = arg0 - 1;
-	osSyncPrintf(D_800A4CE8_18CDA8);
+	osSyncPrintf("ALLOCATE 2 CHARACTER BUFFERS\n");
 	D_800E6AD8.unk404 = func_8000C6F4_D2F4();
 	D_800E6AD8.unk408 = func_8000C6F4_D2F4();
 	D_800E6AD8.unk410 = 1.0f;

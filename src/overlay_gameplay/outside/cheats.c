@@ -320,12 +320,13 @@ void func_80073A20_829D0(u8 arg0) {
   haveShiftedAllChars |= 1;
   if (haveShiftedAllChars != 0)
   {
-	var_v0 = &cheatInputBuffer[9]; do
-	{
+	for (var_v0 = &cheatInputBuffer[9];;) {
 	  haveShiftedAllChars = var_v0-- < &cheatInputBuffer[2];
 	  var_v0[1] = var_v0[0];
+	  if (haveShiftedAllChars) {
+		break;
+	  }
 	}
-	while (!haveShiftedAllChars);
   }
   cheatInputBuffer[0] = arg0;
 }

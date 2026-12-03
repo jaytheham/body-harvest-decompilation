@@ -19,8 +19,6 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
-const char D_80142910_1518C0[] = "Stop running to target\n"; // "Stop running to target\n"
-
 s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 	AlienInstance *ptr;
 	s32 dx;
@@ -584,7 +582,7 @@ s32 func_800AC2FC_BB2AC(u8 arg0)
 		}
 		else
 		{
-			osSyncPrintf(D_80142910_1518C0);
+			osSyncPrintf("Stop running to target\n");
 			alienInstances[(s32)arg0].unk20 &= ~(ALIEN_FLAG_UNKD | ALIEN_FLAG_TARGET_PT);
 			alienInstances[(s32)arg0].unk48 = 0x40;
 			func_800ABE7C_BAE2C(arg0);

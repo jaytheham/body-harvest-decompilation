@@ -51,132 +51,6 @@ typedef enum FrontEndState
 		FE_STATE_LANGUAGE_SELECT = 0x18
 } FrontEndState;
 
-const char D_800AD0F0_7D5A0[] = "";
-const char D_800AD0F4_7D5A4[] = "Credits";
-const char D_800AD0FC_7D5AC[] = "";
-const char D_800AD100_7D5B0[] = "";
-const char D_800AD104_7D5B4[] = "Project Leader";
-const char D_800AD114_7D5C4[] = "John Whyte";
-const char D_800AD120_7D5D0[] = "";
-const char D_800AD124_7D5D4[] = "Game Programmers";
-const char D_800AD138_7D5E8[] = "Adam Fowler";
-const char D_800AD144_7D5F4[] = "Alan Campbell";
-const char D_800AD154_7D604[] = "Frank Arnot";
-const char D_800AD160_7D610[] = "Grant Clarke";
-const char D_800AD170_7D620[] = "Doug Smith";
-const char D_800AD17C_7D62C[] = "Andrew West";
-const char D_800AD188_7D638[] = "Andy J S Innes";
-const char D_800AD198_7D648[] = "";
-const char D_800AD19C_7D64C[] = "Game and Editor Programmer";
-const char D_800AD1B8_7D668[] = "John Gurney";
-const char D_800AD1C4_7D674[] = "";
-const char D_800AD1C8_7D678[] = "Lead Artist";
-const char D_800AD1D4_7D684[] = "Stacey Jamieson";
-const char D_800AD1E4_7D694[] = "";
-const char D_800AD1E8_7D698[] = "Alien Artist";
-const char D_800AD1F8_7D6A8[] = "Alan Davidson";
-const char D_800AD208_7D6B8[] = "";
-const char D_800AD20C_7D6BC[] = "Artwork";
-const char D_800AD214_7D6C4[] = "Craig Moore";
-const char D_800AD220_7D6D0[] = "Ian McQue";
-const char D_800AD22C_7D6DC[] = "Pat McGovern";
-const char D_800AD23C_7D6EC[] = "Paul Reeves";
-const char D_800AD248_7D6F8[] = "";
-const char D_800AD24C_7D6FC[] = "Audio Programmers";
-const char D_800AD260_7D710[] = "Ciaran Rooney";
-const char D_800AD270_7D720[] = "Raymond Usher";
-const char D_800AD280_7D730[] = "";
-const char D_800AD284_7D734[] = "Music and Sound effects";
-const char D_800AD29C_7D74C[] = "Stuart Ross";
-const char D_800AD2A8_7D758[] = "Allan Walker";
-const char D_800AD2B8_7D768[] = "";
-const char D_800AD2BC_7D76C[] = "Editor Programming";
-const char D_800AD2D0_7D780[] = "Graeme Anderson";
-const char D_800AD2E0_7D790[] = "";
-const char D_800AD2E4_7D794[] = "Level Design";
-const char D_800AD2F4_7D7A4[] = "Richard Ralfe";
-const char D_800AD304_7D7B4[] = "Lorne Campbell";
-const char D_800AD314_7D7C4[] = "Mike Stirling";
-const char D_800AD324_7D7D4[] = "";
-const char D_800AD328_7D7D8[] = "Game Design";
-const char D_800AD334_7D7E4[] = "John Whyte";
-const char D_800AD340_7D7F0[] = "Alan Davidson";
-const char D_800AD350_7D800[] = "Richard Ralfe";
-const char D_800AD360_7D810[] = "Lorne Campbell";
-const char D_800AD370_7D820[] = "Stacey Jamieson";
-const char D_800AD380_7D830[] = "Adam Fowler";
-const char D_800AD38C_7D83C[] = "EAD Japan";
-const char D_800AD398_7D848[] = "";
-const char D_800AD39C_7D84C[] = "DMA Quality Assurance";
-const char D_800AD3B4_7D864[] = "Craig Arbuthnott";
-const char D_800AD3C8_7D878[] = "Steve Taylor";
-const char D_800AD3D8_7D888[] = "Allen Shiels";
-const char D_800AD3E8_7D898[] = "Sean Taylor";
-const char D_800AD3F4_7D8A4[] = "Alan Dobson";
-const char D_800AD400_7D8B0[] = "William Mills";
-const char D_800AD410_7D8C0[] = "Sean Brown";
-const char D_800AD41C_7D8CC[] = "";
-const char D_800AD420_7D8D0[] = "Gremlin Quality Assurance";
-const char D_800AD43C_7D8EC[] = "Carl Cavers";
-const char D_800AD448_7D8F8[] = "Jon Watson";
-const char D_800AD454_7D904[] = "Julia Sturman";
-const char D_800AD464_7D914[] = "Travis Ryan";
-const char D_800AD470_7D920[] = "Les Dungate";
-const char D_800AD47C_7D92C[] = "Daniel Webster";
-const char D_800AD48C_7D93C[] = "Matthew Tucket";
-const char D_800AD49C_7D94C[] = "Andrew Wilson";
-const char D_800AD4AC_7D95C[] = "Stephen Woodward";
-const char D_800AD4C0_7D970[] = "Martin Berridge";
-const char D_800AD4D0_7D980[] = "Matthew Fu";
-const char D_800AD4DC_7D98C[] = "";
-const char D_800AD4E0_7D990[] = "Public Relations";
-const char D_800AD4F4_7D9A4[] = "Brian Baglow";
-const char D_800AD504_7D9B4[] = "";
-const char D_800AD508_7D9B8[] = "Localisation";
-const char D_800AD518_7D9C8[] = "Sarah Bennett";
-const char D_800AD528_7D9D8[] = "";
-const char D_800AD52C_7D9DC[] = "Development Manager";
-const char D_800AD540_7D9F0[] = "Jim Woods";
-const char D_800AD54C_7D9FC[] = "";
-const char D_800AD550_7DA00[] = "Boss and General Nuisance";
-const char D_800AD56C_7DA1C[] = "Dave Jones";
-const char D_800AD578_7DA28[] = "";
-const char D_800AD57C_7DA2C[] = "Thanks to:";
-const char D_800AD588_7DA38[] = "John Harrison";
-const char D_800AD598_7DA48[] = "Martin Good";
-const char D_800AD5A4_7DA54[] = "Robert Jeffrey";
-const char D_800AD5B4_7DA64[] = "Darren Baines";
-const char D_800AD5C4_7DA74[] = "Jeff Cairns";
-const char D_800AD5D0_7DA80[] = "Aaron Garbut";
-const char D_800AD5E0_7DA90[] = "Gary Thomson";
-const char D_800AD5F0_7DAA0[] = "Kenneth Fee";
-const char D_800AD5FC_7DAAC[] = "Craig Conner";
-const char D_800AD60C_7DABC[] = "Andy Strachan";
-const char D_800AD61C_7DACC[] = "Andy Hay";
-const char D_800AD628_7DAD8[] = "Liam O'Neill";
-const char D_800AD638_7DAE8[] = "Shoya Tanaka";
-const char D_800AD648_7DAF8[] = "EAD Nintendo Japan";
-const char D_800AD65C_7DB0C[] = "Gary Penn";
-const char D_800AD668_7DB18[] = "Mark Ettle";
-const char D_800AD674_7DB24[] = "Julian Glendinning";
-const char D_800AD688_7DB38[] = "Kevin Kelly";
-const char D_800AD694_7DB44[] = "Ian Thomson";
-const char D_800AD6A0_7DB50[] = "Corinne Cervetti";
-const char D_800AD6B4_7DB64[] = "";
-const char D_800AD6B8_7DB68[] = "";
-const char D_800AD6BC_7DB6C[] = "";
-const char D_800AD6C0_7DB70[] = "";
-const char D_800AD6C4_7DB74[] = "";
-const char D_800AD6C8_7DB78[] = "THE END";
-const char D_800AD6D0_7DB80[] = "";
-const char D_800AD6D4_7DB84[] = "";
-const char D_800AD6D8_7DB88[] = "";
-const char D_800AD6DC_7DB8C[] = "[ DMA Design 1998";
-const char D_800AD6F0_7DBA0[] = "";
-const char D_800AD6F4_7DBA4[] = "";
-const char D_800AD6F8_7DBA8[] = "";
-const char D_800AD6FC_7DBAC[] = "#";
-
 // Frontend animation/frame data
 s16 D_800946E0_64B90[0x70] = {
 	0x0000, 0x0000, 0xFFF2, 0xFFF8, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -282,34 +156,25 @@ s32 StoreCurrentLevelPlayTimeAndGetTotalPlayTimeSeconds(void) {
 
 // US func_80070494_40944
 InterfaceItem* GetInterfaceItemById(s16 arg0) {
-		s32 i;
-	s32 newv;
-	i = 0x29; do { do {
-			newv = i;
-			if (interfaceItems[newv].id == arg0)
-			{
-				return &interfaceItems[newv];
-			}
-		} while (i--);
-		return 0;
-	} while (0);
+	s32 i;
+
+	for (i = 0x2A; i--;) {
+		if (interfaceItems[i].id == arg0) {
+			return &interfaceItems[i];
+		}
+	}
+	return 0;
 }
 
 void func_800704DC_4098C(void)
 {
 	s32 var_v1;
-	int new_var;
-	int new_var2;
-	new_var = interfaceItems[var_v1].unk1C == 1;
-	var_v1 = 0x29;do
-	{
-		new_var = interfaceItems[var_v1].unk1C == 1;
-		new_var2 = new_var;
-		if (new_var2)
+	for (var_v1 = 0x2A; var_v1--;) {
+		if (interfaceItems[var_v1].unk1C == 1)
 		{
 			interfaceItems[var_v1].unk1C = 0U;
 		}
-	} while (var_v1--);
+	}
 }
 
 // US func_80070514_409C4
@@ -506,8 +371,7 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 void func_800709F0_40EA0(void)
 {
 	s32 i;
-	i = 0x29;do
-	{
+	for (i = 0x2A; i--;) {
 		if (interfaceItems[i].unk16 == 4)
 		{
 			func_80070970_40E20(&interfaceItems[i], 0);
@@ -518,7 +382,7 @@ void func_800709F0_40EA0(void)
 			interfaceItems[i].unk12 = 0x4000;
 		}
 		interfaceItems[i].unk14 = -0x400;
-	} while (i--);
+	}
 }
 
 void func_80070A8C_40F3C(s16 arg0)
@@ -529,15 +393,14 @@ void func_80070A8C_40F3C(s16 arg0)
 	if ((!arg0) != 0)
 	{
 	}
-	var_v1 = 0x29;do
-	{
+	for (var_v1 = 0x2A; var_v1--;) {
 		if (arg0 == interfaceItems[var_v1].id)
 		{
 			D_800909B0[interfaceItems[var_v1].id].unk1C = 3;
 			interfaceItems[var_v1].unk1C = 3;
 		}
 		temp_v0 = var_v1;
-	} while (var_v1--);
+	}
 }
 
 void func_80070AEC_40F9C(s16 arg0, s16 arg1) {
@@ -714,11 +577,15 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 						func_800153D8_15FD8(0xCB);
 					}
 				break;
-			case 1: i = 8; do {
+			case 1:
+				for (i = 8; i >= 0; i--) {
 					if (D_800D74AE++ >= 8) {
 						D_800D74AE = 0;
 					}
-				} while (weaponSlots[D_800D74AE] == 0 && --i >= 0);
+					if (weaponSlots[D_800D74AE] != 0) {
+						break;
+					}
+				}
 
 				GetInterfaceItemById(0x4D)->unk28 = 0x64;
 				func_800153D8_15FD8(0xCB);
@@ -905,7 +772,7 @@ void DrawWeaponIcon(s32 xCoord, s32 yCoord, f32 xScale, f32 yScale) {
 	s32 texIndex;
 
 	i = 0;
-	weaponIndex = 7; do {
+	for (weaponIndex = 8; weaponIndex-- >= 0;) {
 		if (weaponSlots[weaponIndex] != 0) {
 			posX = xCoord - (s16)((64.0f * xScale) / 2) + (((i % 3) * 32.0) * xScale);
 			posY = yCoord - (s16)((64.0f * yScale) / 2) + (((i / 3) * 32.0) * yScale);
@@ -949,7 +816,7 @@ void DrawWeaponIcon(s32 xCoord, s32 yCoord, f32 xScale, f32 yScale) {
 
 			gDPPipeSync(D_8005BB2C++);
 		}
-	} while (weaponIndex-- >= 0);
+	}
 }
 
 // US func_80071E80_42330

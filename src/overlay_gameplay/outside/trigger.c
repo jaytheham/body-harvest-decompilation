@@ -76,12 +76,12 @@ void func_800AE588_BD538(void) {
 	D_8014F820 = 0;
 	D_8014F824 = 0;
 
-	i = 0xCF; do {
+	for (i = 0xD0; i--;) {
 		if (D_80222A78[i].unk0 == 2) {
 			D_80222A78[i].unk1 = (s8)(D_80223780[D_80222A78[i].unk9].xPosition >> 8);
 			D_80222A78[i].unk2 = (s8)(D_80223780[D_80222A78[i].unk9].yPosition >> 8);
 		}
-	} while (i--);
+	}
 
 	for (i = 0; i < 0xC0; i++) {
 		D_80048038[i] = 0;

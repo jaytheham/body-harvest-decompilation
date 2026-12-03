@@ -15,7 +15,6 @@ void func_800AA340_B92F0(u8 arg0);
 extern s32 D_8013D8C0_14C870[];
 extern Vec2_S16 D_8013D8F0_14C8A0[];
 extern s32 D_8013D910_14C8C0[3];
-extern const ShadowGeometryConstant D_80142900_1518B0;
 extern Unk_8013D91C D_8013D91C[6];
 
 #endif

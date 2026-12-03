@@ -45,8 +45,8 @@ u8 D_8013D2A8_14C258[] = {
 FrontendLoadMenuData D_8013D2B0_14C260 = {
 	{ 0x28, 0x64, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00 },
 	{
-		D_801423B0_151360, D_801423BC_15136C, D_801423C4_151374,
-		D_801423CC_15137C, D_801423D4_151384, D_801423DC_15138C,
+		"Frontend", "Greece", "Java",
+		"America", "Siberia", "Alien",
 	},
 };
 
@@ -164,48 +164,6 @@ u16 D_8013D50C_14C4BC = 0;
 s16 D_8013D510_14C4C0 = 0x0000;
 Unk80052B40 D_8013D514_14C4C4 = { 0, 0, 0x4000 };
 Unk80052B40 D_8013D51C_14C4CC = { 8, 8, 8 };
-
-const char D_801423B0_151360[] = "Frontend";
-const char D_801423BC_15136C[] = "Greece";
-const char D_801423C4_151374[] = "Java";
-const char D_801423CC_15137C[] = "America";
-const char D_801423D4_151384[] = "Siberia";
-const char D_801423DC_15138C[] = "Alien";
-const char D_801423E4_151394[] = "%Y";
-const char D_801423E8_151398[] = "%Y";
-const char D_801423EC_15139C[] = "%C%a";
-const char D_801423F4_1513A4[] = "%@%s";
-const char D_801423FC_1513AC[] = "Generator Stage";
-const char D_8014240C_1513BC[] = "%@%s";
-const char D_80142414_1513C4[] = "Generator Stage";
-const char D_80142424_1513D4[] = "%@%s%d";
-const char D_8014242C_1513DC[] = "Stage ";
-const char D_80142434_1513E4[] = "%@%s%d";
-const char D_8014243C_1513EC[] = "Stage ";
-const char D_80142444_1513F4[] = "%C";
-const char D_80142448_1513F8[] = "%C";
-const char D_8014244C_1513FC[] = "%C";
-const char D_80142450_151400[] = "%a";
-const char D_80142454_151404[] = "%a";
-const char D_80142458_151408[] = "%@%s";
-const char D_80142460_151410[] = "%C";
-const char D_80142464_151414[] = "%C";
-const char D_80142468_151418[] = "%C";
-const char D_8014246C_15141C[] = "%a";
-const char D_80142470_151420[] = "%@%s";
-const char D_80142478_151428[] = "Generator Stage";
-const char D_80142488_151438[] = "Generator Stage";
-const char D_80142498_151448[] = "Stage 2";
-const char D_801424A0_151450[] = "Stage 2";
-const f32 D_801424A8_151458[1] = { 7000.0f };
-const f64 D_801424B0_151460[1] = { 220000 };
-const f64 D_801424B8_151468[1] = { 300 };
-const f64 D_801424C0_151470[1] = { 2345 };
-const f64 D_801424C8_151478[1] = { 2145 };
-const f64 D_801424D0_151480[1] = { 162144 };
-const f64 D_801424D8_151488[1] = { 32767 };
-const f32 D_801424E0_151490[1] = { 850.0f };
-
 
 s32 func_800959F0_A49A0(u16 red, u16 green, u16 blue) {
 	red = red < 0x1F ? red : 0x1F;
@@ -522,7 +480,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 
 	switch (arg4) {
 	case 4:
-		wave = (((((f32) arg0->distance / D_801424E0_151490[0]) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
+		wave = (((((f32) arg0->distance / 850.0f) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
 		trig = coss(-D_80052B34->unk6);
 		if (wave >= 0) {
 			absWave = wave;
@@ -1523,18 +1481,18 @@ void func_8009811C_A70CC(void)
       }
       if (D_8014ED34 == 0)
       {
-        drawText(D_801423E4_151394, D_8014ED32 * 4);
+        drawText("%Y", D_8014ED32 * 4);
       }
       else
       {
-        drawText(D_801423E8_151398, D_8014ED32 * 4);
+        drawText("%Y", D_8014ED32 * 4);
       }
       if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C[0] == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0))))
       {
-        drawText(D_801423EC_15139C, 0, 0xFF, 0xE1, 0xFF);
+        drawText("%C%a", 0, 0xFF, 0xE1, 0xFF);
         if (D_8014ED30 == (-1))
         {
-          drawText(D_801423F4_1513A4, 0x80, 8, D_801423FC_1513AC);
+          drawText("%@%s", 0x80, 8, "Generator Stage");
         }
         else
           if (1 == D_8014ED34)
@@ -1542,16 +1500,16 @@ void func_8009811C_A70CC(void)
           mapIndex = D_8014ED30;
           if ((mapIndex == 4) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + mapIndex) - 4].unk8 == 0))
           {
-            drawText(D_8014240C_1513BC, 0x80, 8, D_80142414_1513C4);
+            drawText("%@%s", 0x80, 8, "Generator Stage");
           }
           else
           {
-            drawText(D_80142424_1513D4, 0x80, 8, D_8014242C_1513DC, D_8014ED30 + 1);
+            drawText("%@%s%d", 0x80, 8, "Stage ", D_8014ED30 + 1);
           }
         }
         else
         {
-          drawText(D_80142434_1513E4, 0x80, 8, D_8014243C_1513EC, D_8014ED30);
+          drawText("%@%s%d", 0x80, 8, "Stage ", D_8014ED30);
         }
       }
       else
@@ -1560,17 +1518,17 @@ void func_8009811C_A70CC(void)
         switch (D_8013D528_14C4D8->unk3)
         {
           case 0:
-            drawText(D_80142444_1513F4, 0xFF, 0xFF, 0);
+            drawText("%C", 0xFF, 0xFF, 0);
             temp_a1 = D_8014ED2C[0];
             break;
 
           case 1:
-            drawText(D_80142448_1513F8, 0xFF, 0xFF, 0xFF);
+            drawText("%C", 0xFF, 0xFF, 0xFF);
             temp_a1 = D_8014ED2C[0];
             break;
 
           case 2:
-            drawText(D_8014244C_1513FC, 0xFF, 0, 0);
+            drawText("%C", 0xFF, 0, 0);
             temp_a1 = D_8014ED2C[0];
             break;
 
@@ -1582,13 +1540,13 @@ void func_8009811C_A70CC(void)
 
         if (one == temp_a1)
         {
-          drawText(D_80142450_151400, 0xFF);
+          drawText("%a", 0xFF);
         }
         else
         {
-          drawText(D_80142454_151404, (s32) (D_8014ED1C * 255.0f));
+          drawText("%a", (s32) (D_8014ED1C * 255.0f));
         }
-        drawText(D_80142458_151408, 0x80, 8, D_8013D528_14C4D8->name);
+        drawText("%@%s", 0x80, 8, D_8013D528_14C4D8->name);
       }
       else
         if (selectedZone != NULL)
@@ -1596,22 +1554,22 @@ void func_8009811C_A70CC(void)
         switch (selectedZone->unk3)
         {
           case 0:
-            drawText(D_80142460_151410, 0xFF, 0xFF, 0);
+            drawText("%C", 0xFF, 0xFF, 0);
             break;
 
           case 1:
-            drawText(D_80142464_151414, 0xFF, 0xFF, 0xFF);
+            drawText("%C", 0xFF, 0xFF, 0xFF);
             break;
 
           case 2:
-            drawText(D_80142468_151418, 0xFF, 0, 0);
+            drawText("%C", 0xFF, 0, 0);
             break;
 
         }
 
         if ((s16)framesRemaining) {}
-        drawText(D_8014246C_15141C, (s32) (D_8014ED18 * 255.0f));
-        drawText(D_80142470_151420, 0x80, 8, selectedZone->name);
+        drawText("%a", (s32) (D_8014ED18 * 255.0f));
+        drawText("%@%s", 0x80, 8, selectedZone->name);
       }
     }
     var_a1 = framesRemaining;
@@ -1954,7 +1912,7 @@ void func_8009811C_A70CC(void)
       {
         if (D_8014ED30 == (-1))
         {
-          mapCursor = func_8000A2B8_AEB8(D_80142478_151428, 0) + 0x20;
+          mapCursor = func_8000A2B8_AEB8("Generator Stage", 0) + 0x20;
         }
         else
           if (D_8014ED34 == 1)
@@ -1962,16 +1920,16 @@ void func_8009811C_A70CC(void)
           mapIndex = D_8014ED30;
           if ((mapIndex == 4) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + mapIndex) - 4].unk8 == 0))
           {
-            mapCursor = func_8000A2B8_AEB8(D_80142488_151438, 0) + 0x20;
+            mapCursor = func_8000A2B8_AEB8("Generator Stage", 0) + 0x20;
           }
           else
           {
-            mapCursor = func_8000A2B8_AEB8(D_80142498_151448, 0) + 0x20;
+            mapCursor = func_8000A2B8_AEB8("Stage 2", 0) + 0x20;
           }
         }
         else
         {
-          mapCursor = func_8000A2B8_AEB8(D_801424A0_151450, 0) + 0x20;
+          mapCursor = func_8000A2B8_AEB8("Stage 2", 0) + 0x20;
         }
         var_a1 = mapCursor >> 1;
         var_t0 = D_8014ED32;
@@ -2089,3 +2047,11 @@ void func_8009811C_A70CC(void)
   gameplayMode = GAMEPLAY_MODE_NORMAL;
   func_80013324_13F24();
 }
+
+const f32 D_801424A8_151458[1] = { 7000.0f };
+const f64 D_801424B0_151460[1] = { 220000 };
+const f64 D_801424B8_151468[1] = { 300 };
+const f64 D_801424C0_151470[1] = { 2345 };
+const f64 D_801424C8_151478[1] = { 2145 };
+const f64 D_801424D0_151480[1] = { 162144 };
+const f64 D_801424D8_151488[1] = { 32767 };

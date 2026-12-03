@@ -17,12 +17,6 @@ extern u8 D_1001B50[];
 extern u8 D_1010A80[];
 extern u8 D_50323B0[];
 extern u8 D_50325B0[];
-extern const char D_801423B0_151360[];
-extern const char D_801423BC_15136C[];
-extern const char D_801423C4_151374[];
-extern const char D_801423CC_15137C[];
-extern const char D_801423D4_151384[];
-extern const char D_801423DC_15138C[];
 extern s16 D_8013D2A6_14C256[];
 extern u8 D_8013D3CB_14C37B[];
 extern u8 D_8013D3D7_14C387[];
@@ -48,6 +42,5 @@ extern const f64 D_801424C0_151470[1];
 extern const f64 D_801424C8_151478[1];
 extern const f64 D_801424D0_151480[1];
 extern const f64 D_801424D8_151488[1];
-extern const f32 D_801424E0_151490[1];
 
 #endif
