@@ -819,7 +819,7 @@ void func_800129FC_135FC(s8 arg0, s8 arg1) {
 		if (var_a2 & 1) {
 			var_a2 += 1;
 		}
-		func_8000F5A8_101A8(devAddr, D_8006AB30[arg1], var_a2);
+		ReadAudioRomData(devAddr, D_8006AB30[arg1], var_a2);
 	}
 }
 
@@ -844,7 +844,7 @@ void func_80012A74_13674(void)
 
 	alHeapInit(&D_8006AB98, D_80165710, sizeof(D_80165710));
 	D_8006AB4C = D_8006AB48 = alHeapDBAlloc(0, 0, &D_8006AB98, 1, (audioBankControlRomEnd - audioBankControlRomStart));
-	func_8000F5A8_101A8(audioBankControlRomStart, D_8006AB48, (audioBankControlRomEnd - audioBankControlRomStart));
+	ReadAudioRomData(audioBankControlRomStart, D_8006AB48, (audioBankControlRomEnd - audioBankControlRomStart));
 	alBnkfNew(D_8006AB48, audioSamplesRomStart);
 	D_8006AB8C = D_8006AB48->bankArray[0];
 	D_8006AB90 = D_8006AB48->bankArray[1];
@@ -886,13 +886,13 @@ void func_80012A74_13674(void)
 
 	seqRom = audioSequencesRomStart;
 	D_8006AB3C = alHeapDBAlloc(0, 0, &D_8006AB98, 1, 4);
-	func_8000F5A8_101A8(seqRom, D_8006AB3C, 8);
+	ReadAudioRomData(seqRom, D_8006AB3C, 8);
 	{
 
 		seqFileSize = (D_8006AB3C->seqCount * 8) + 4;
 
 		D_8006AB44 = alHeapDBAlloc(0, 0, &D_8006AB98, 1, (D_8006AB3C->seqCount * 8) + 4);
-		func_8000F5A8_101A8(seqRom, D_8006AB44, seqFileSize);
+		ReadAudioRomData(seqRom, D_8006AB44, seqFileSize);
 		alSeqFileNew((ALSeqFile *)D_8006AB44, seqRom);
 
 		{
@@ -1061,7 +1061,9 @@ void func_80013468_14068(s16 arg0) {
 	func_80015C94_16894((s8)(arg0 + 0x29), 5);
 }
 
-void func_800134CC_140CC(void) {
+// US func_800134CC_140CC (src: GUESS, high)
+// EU func_800134FC_140FC
+void PlayHighScoresMusic(void) {
 	if (D_80031B58_32758 == 1) {
 		func_80015C94_16894(0x3F, 0xC);
 		return;
@@ -1069,7 +1071,9 @@ void func_800134CC_140CC(void) {
 	func_80015C94_16894(0x4F, 0xC);
 }
 
-void func_80013514_14114(void) {
+// US func_80013514_14114 (src: GUESS, high)
+// EU func_80013544_14144
+void PlayIntroTextCrawlMusic(void) {
 	if (D_80031B58_32758 == 1) {
 		func_80015C94_16894(0x40, 1);
 		return;
@@ -1077,7 +1081,9 @@ void func_80013514_14114(void) {
 	func_80015C94_16894(0x50, 1);
 }
 
-void func_8001355C_1415C(void) {
+// US func_8001355C_1415C (src: GUESS, high)
+// EU func_8001358C_1418C
+void PlayDmaLogoMusic(void) {
 	if (D_80031B58_32758 == 1) {
 		func_80015C94_16894(0x41, 0);
 		return;
@@ -1104,7 +1110,9 @@ void playInventoryMusic(void) {
 	func_80015C94_16894(0x53, 0x9);
 }
 
-void func_8001363C_1423C(void) {
+// US func_8001363C_1423C (src: GUESS, high)
+// EU func_8001366C_1426C
+void PlayLevelTransitionMusic(void) {
 	if (D_80031B58_32758 == 1) {
 		func_80015C94_16894(0x44, 0xA);
 		return;
@@ -1112,7 +1120,9 @@ void func_8001363C_1423C(void) {
 	func_80015C94_16894(0x54, 0xA);
 }
 
-void func_80013684_14284(void) {
+// US func_80013684_14284 (src: GUESS, medium)
+// EU func_800136B4_142B4
+void PlayGameCompletedMusic(void) {
 	if (D_80031B58_32758 == 1) {
 		func_80015C94_16894(0x45, 0xD);
 		return;
@@ -1152,7 +1162,9 @@ void PlayHouseMusic(void)
 s32 D_80033C8C_3488C = 0;
 s16 D_80033C90_34890 = 0;
 
-void func_800137AC_143AC(void) {
+// US func_800137AC_143AC (src: GUESS, high)
+// EU func_800137DC_143DC
+void PlayGameOverMusic(void) {
 	func_80015C94_16894(0x24, 0xF);
 }
 
@@ -1355,7 +1367,7 @@ void func_80013E64_14A64(s8 arg0) {
 			return;
 		}
 		if (D_8006AB18[arg0]->unk2C == 0) {
-			func_80016ABC_176BC(arg0);
+			ClearSeqPlayerSlot(arg0);
 			return;
 		}
 		alSeqpStop(D_8006AB18[arg0]);
@@ -1890,7 +1902,9 @@ void func_800153D8_15FD8(s16 arg0)
 	}
 }
 
-void func_80015500_16100(s16 arg0, s16 arg1) {
+// US func_80015500_16100 (src: GUESS, high)
+// EU func_80015530_16130
+void SetSoundVolume(s16 arg0, s16 arg1) {
 	s16 sp1E;
 
 	if ((D_8006AB88 != 0) && (arg0 >= 0) && (D_80031D4C_3294C == 0)) {
@@ -1902,14 +1916,18 @@ void func_80015500_16100(s16 arg0, s16 arg1) {
 	}
 }
 
-void func_800155B0_161B0(s16 arg0, f32 arg1) {
+// US func_800155B0_161B0 (src: GUESS, high)
+// EU func_800155E0_161E0
+void SetSoundPitch(s16 arg0, f32 arg1) {
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
 		alSndpSetSound(D_8006AB10, arg0);
 		alSndpSetPitch(D_8006AB10, arg1);
 	}
 }
 
-void func_80015600_16200(s16 arg0, u8 arg1) {
+// US func_80015600_16200 (src: GUESS, high)
+// EU func_80015630_16230
+void SetSoundPan(s16 arg0, u8 arg1) {
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
 		alSndpSetSound(D_8006AB10, arg0);
 		if (alSndpGetState(D_8006AB10) == 1) {
@@ -2332,7 +2350,7 @@ s8 GetFreeSeqPlayer2(void)
 		{
 			if ((D_80031CD0_328D0[i] != (-1)) && (D_80031CE4_328E4[i] == 0))
 			{
-				func_80016ABC_176BC(i);
+				ClearSeqPlayerSlot(i);
 			}
 			if ((D_80031CE4_328E4[i] == 1) && (func_80012E88_13A88(i) == 0))
 			{
@@ -2344,12 +2362,12 @@ s8 GetFreeSeqPlayer2(void)
 	{
 		if ((D_80031CD0_328D0[i] != (-1)) && (D_80031CA4_328A4 != 2))
 		{
-			func_80016ABC_176BC(i);
+			ClearSeqPlayerSlot(i);
 			return i;
 		}
 		if (((func_80012E88_13A88(i) == 0) && (D_80031CE4_328E4[i] == 0)) && (D_80031CD0_328D0[i] == (-1)))
 		{
-			func_80016ABC_176BC(i);
+			ClearSeqPlayerSlot(i);
 			return i;
 		}
 		unavailableCount++;
@@ -2370,7 +2388,7 @@ s8 GetFreeSeqPlayer2(void)
 		{
 			if ((D_80031CE4_328E4[i] == 0) && (func_80012E88_13A88(i) != 0))
 			{
-				func_80016ABC_176BC(i);
+				ClearSeqPlayerSlot(i);
 				return i;
 			}
 		}
@@ -2435,7 +2453,9 @@ s8 GetFreeSeqPlayer2(void)
 	}
 }
 
-void func_80016ABC_176BC(s8 arg0) {
+// US func_80016ABC_176BC (src: GUESS, medium)
+// EU func_80016AEC_176EC
+void ClearSeqPlayerSlot(s8 arg0) {
 	D_80031CD0_328D0[arg0] = -1;
 	D_80031CE4_328E4[arg0] = 0;
 	D_80031D1C_3291C[arg0] = -1;
@@ -2521,7 +2541,9 @@ void func_80016E54_17A54(void) {
 	}
 }
 
-void func_80016FD0_17BD0(s16 arg0) {
+// US func_80016FD0_17BD0 (src: GUESS, high)
+// EU func_80017000_17C00
+void SetSfxVolumeLevel(s16 arg0) {
 	Unk8006AA80Node *node;
 	s16 temp_vol;
 	Float4 sp38;
@@ -2546,7 +2568,9 @@ void func_80016FD0_17BD0(s16 arg0) {
 	}
 }
 
-void func_800170F4_17CF4(s16 arg0) {
+// US func_800170F4_17CF4 (src: GUESS, high)
+// EU func_80017124_17D24
+void SetMusicVolumeLevel(s16 arg0) {
 	s16 var_s0;
 	s16 temp_vol;
 

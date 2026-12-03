@@ -446,7 +446,7 @@ void DrawMessages(void)
 	drawText("%X%i%r%@%s\n", 0, 0x80, 0, &D_8006C6D8);
 	if (((D_8006C6C0 != D_8006C6C2) || (D_8006C6C6 != 0)) && (D_80052AD0 != 0))
 	{
-		if (func_80018AC8_196C8() == 0)
+		if (IsDialogueBoxVisible() == 0)
 		{
 			s32 cur = D_8006C6C6;
 			if ((cur == 0) || (((cur >= 9) && (cur < 0x12)) && (D_8006C6C0 != D_8006C6C2)))
@@ -470,7 +470,7 @@ void DrawMessages(void)
 		}
 		if (D_8006C6C6 != 0)
 		{
-			if (func_80018AC8_196C8() == 0)
+			if (IsDialogueBoxVisible() == 0)
 			{
 				D_8006C6C6--;
 				if ((D_8006C6C4 - 8) >= D_8006C6C6)

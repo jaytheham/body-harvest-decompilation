@@ -180,7 +180,9 @@ s32 func_800101F0_10DF0(s32 arg0, s32 arg1, s32 arg2) {
 	return ReadRomData(&D_80067F70, arg0, arg1, arg2);
 }
 
-void func_80010228_10E28(u32 rom_addr, void *dest_buffer) {
+// US func_80010228_10E28 (src: GUESS, high)
+// EU func_80010258_10E58
+void ReadMio0Header(u32 rom_addr, void *dest_buffer) {
 	OSIoMesg io_msg;
 
 	osWritebackDCacheAll();
@@ -199,7 +201,7 @@ s32 func_80010290_10E90(s32 arg0)
 	}
 	var_v1 = header[1] - (header[1] & 3);
 	var_v1 = var_v1 + 4;
-	func_80010228_10E28(arg0, header);
+	ReadMio0Header(arg0, header);
 	if (header[0] != MIO0_MAGIC)
 	{
 		return 0;
@@ -231,7 +233,7 @@ s32 LoadMio0Block(s32 arg0, s32 arg1, s32 arg2) {
 	if (D_80068078 == 1) {
 		return 0;
 	}
-	func_80010228_10E28(arg1, header);
+	ReadMio0Header(arg1, header);
 	if (header[0] != MIO0_MAGIC) {
 		if (D_8006AA64 == 0xBABEFACE) {
 			osSyncPrintf("header ID wrong, ");
@@ -265,7 +267,9 @@ s32 func_80010444_11044(s32 arg0, s32 arg1, s32 arg2) {
 	return temp_v0;
 }
 
-s32 func_80010490_11090(u8 arg0) {
+// US func_80010490_11090 (src: GUESS, high)
+// EU func_800104C0_110C0
+s32 GetLevelDataRomAddress(u8 arg0) {
 	return D_80031BC4_327C4[arg0];
 }
 
@@ -361,7 +365,7 @@ s32 destroyThreadIfMessageInQueue(void) {
 
 	result = osRecvMesg(&D_80067F88, NULL, OS_MESG_NOBLOCK);
 	if (result != -1) {
-		func_8000F1E8_FDE8();
+		StopLoadingThread();
 		return 1;
 	}
 	return 0;
@@ -374,7 +378,7 @@ void loadLevel(s32 arg0) {
 	D_8006AA64 = 0xBABEFACE;
 	loadLevelData(D_80047F93);
 	D_8006AA64 = 0;
-	func_80011674_12274();
+	LoadOutsideGameplayOverlay();
 	loadLevelCode(D_80047F93);
 	func_80011D6C_1296C(D_80047F93);
 	func_800118F8_124F8();
@@ -399,7 +403,7 @@ void loadLevelData(u8 arg0)
 	Unk8031C88 sp48 = D_80031C88_32888;
 	char okMessage[] = "OK";
 	char errorMessage[] = "**** ERROR ****";
-	var_s0 = func_80010490_11090(arg0);
+	var_s0 = GetLevelDataRomAddress(arg0);
 	osWritebackDCacheAll();
 	osSyncPrintf("         postData:");
 	var_s0 = func_80010420_11020(&D_801FEA30, var_s0);
@@ -629,7 +633,9 @@ void loadFrontendData(void) {
 	bzero(&D_800AED70, (u8 *)&D_800E1D70 - (u8 *)&D_800AED70);
 }
 
-void func_80011674_12274(void) {
+// US func_80011674_12274 (src: GUESS, high)
+// EU func_800116A4_122A4
+void LoadOutsideGameplayOverlay(void) {
 	osInvalICache(_overlay_gameplay_outsideSegmentStart, (u8 *)&D_8013B8F0 - _overlay_gameplay_outsideSegmentStart);
 	osInvalDCache(&D_8013B8F0, (u8 *)&D_80149380 - (u8 *)&D_8013B8F0);
 	func_800101F0_10DF0(_overlay_gameplay_outsideSegmentStart, _overlay_gameplay_outsideSegmentRomStart,

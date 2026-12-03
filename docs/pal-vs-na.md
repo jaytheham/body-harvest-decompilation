@@ -286,7 +286,7 @@ assembly of the version it is building:
 #ifdef NON_MATCHING
 /* C body */
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/core/E830/func_8000E53C_F13C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/core/E830/DrawFramebufferTransition.s")
 #endif
 ```
 

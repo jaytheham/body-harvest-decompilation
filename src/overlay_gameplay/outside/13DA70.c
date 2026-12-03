@@ -452,11 +452,11 @@ void DrawEndOfLevelScreen(void)
 		gDPSetRenderMode(D_8005BB2C++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
 
 		// Draw a coloured rectangle that shrinks/grows with the fade
-		rectLeft   = func_80006520_7120((s16)(D_80068084 * 2), 0x70, (u16)D_80140C7C_14FC2C);
-		rectTop    = func_80006520_7120(0, (s16)((D_80068084 * 4) - 0xE0), (u16)D_80140C7C_14FC2C);
+		rectLeft   = LerpS16((s16)(D_80068084 * 2), 0x70, (u16)D_80140C7C_14FC2C);
+		rectTop    = LerpS16(0, (s16)((D_80068084 * 4) - 0xE0), (u16)D_80140C7C_14FC2C);
 		rectTop = rectLeft + rectTop;
-		rectRight  = func_80006520_7120((s16)(D_80068088 * 2), 0x60, (u16)D_80140C7C_14FC2C);
-		rectBottom = func_80006520_7120(0, (s16)((D_80068088 * 4) - 0xC0), (u16)D_80140C7C_14FC2C);
+		rectRight  = LerpS16((s16)(D_80068088 * 2), 0x60, (u16)D_80140C7C_14FC2C);
+		rectBottom = LerpS16(0, (s16)((D_80068088 * 4) - 0xC0), (u16)D_80140C7C_14FC2C);
 		rectBottom = rectRight + rectBottom;
 		gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x8C, 0x96, 0xF0, 0xAA);
 		func_800092B8_9EB8(rectLeft, rectRight, rectTop, rectBottom, 0);

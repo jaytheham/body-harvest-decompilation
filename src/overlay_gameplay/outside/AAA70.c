@@ -831,7 +831,7 @@ void DrawStatusBars(void)
 		D_8014ED52--;
 	}
 	drawText("%Y%a", 0, 0xFF);
-	if ((D_8006C6C6 > 0) && (func_80018AC8_196C8() == 0))
+	if ((D_8006C6C6 > 0) && (IsDialogueBoxVisible() == 0))
 	{
 		if ((D_8006C6C4 - 8) < D_8006C6C6)
 		{

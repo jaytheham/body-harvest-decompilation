@@ -796,7 +796,7 @@ void func_80071F28_80ED8(void)
 		D_80149406 = 0x12C;
 	}
 	func_800BDDCC_CCD7C();
-	func_800074F4_80F4();
+	RunQueuedCallbacks();
 	func_800BD8B8_CC868();
 	func_800E72A0_F6250();
 	func_8012B26C_13A21C();
@@ -942,7 +942,7 @@ void doOutsideGameplayLoop(void)
 			break;
 
 		case 3:
-			func_800074F4_80F4();
+			RunQueuedCallbacks();
 			func_800F0094_FF044();
 			func_800E72A0_F6250();
 			func_800BD8B8_CC868();

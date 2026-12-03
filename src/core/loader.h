@@ -11,7 +11,7 @@ s32 func_80010290_10E90(s32 arg0);
 s32 LoadMio0Block();
 s32 func_800104AC_110AC(u8 arg0);
 s32 func_800105F0_111F0(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, u8 arg4, s32 *arg5);
-void func_80011674_12274(void);
+void LoadOutsideGameplayOverlay(void);
 void func_800117D8_123D8(void);
 void func_800118F8_124F8(void);
 s32 func_800119A8_125A8();

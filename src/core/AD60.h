@@ -7,12 +7,12 @@ s32 func_8000A2B8_AEB8(u8 *arg0, s16 arg1);
 s16 func_8000A43C_B03C(s8 *arg0);
 void func_8000A160_AD60(void);
 void func_8000A3DC_AFDC(s16 arg0, s8 *arg1);
-void func_8000C6B8_D2B8(s32 arg0);
+void SetTextFadeSkipped(s32 arg0);
 void drawText(char *arg0, ...);
 void func_8000AFDC_BBDC(void);
 void func_8000B044_BC44(void);
 s32 func_8000C670_D270(s16 arg0);
-s32 func_8000C6C4_D2C4(void);
+s32 IsTextFadeSkipped(void);
 
 extern s16 D_80031650_32250[];
 extern Vtx D_800316E0_322E0[];

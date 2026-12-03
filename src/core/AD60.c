@@ -794,11 +794,15 @@ s32 func_8000C670_D270(s16 arg0) {
 	return 0;
 }
 
-void func_8000C6B8_D2B8(s32 arg0) {
+// US func_8000C6B8_D2B8 (src: GUESS, medium)
+// EU func_8000C6E8_D2E8
+void SetTextFadeSkipped(s32 arg0) {
 	D_80053C98 = arg0;
 }
 
-s32 func_8000C6C4_D2C4(void) {
+// US func_8000C6C4_D2C4 (src: GUESS, medium)
+// EU func_8000C6F4_D2F4
+s32 IsTextFadeSkipped(void) {
 	return D_80053C98;
 }
 

@@ -52,9 +52,9 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `osBbUsbDevGetHandle` | `0x014E00` | `0x014E30` | [12C80.c](../src/core/12C80.c) |
 | `func_80014278_14E78` | `0x014E78` | `0x014EA8` | [12C80.c](../src/core/12C80.c) |
 | `func_80015210_15E10` | `0x015E10` | `0x015E40` | [12C80.c](../src/core/12C80.c) |
-| `func_80015500_16100` | `0x016100` | `0x016130` | [12C80.c](../src/core/12C80.c) |
-| `func_800155B0_161B0` | `0x0161B0` | `0x0161E0` | [12C80.c](../src/core/12C80.c) |
-| `func_80015600_16200` | `0x016200` | `0x016230` | [12C80.c](../src/core/12C80.c) |
+| `SetSoundVolume` | `0x016100` | `0x016130` | [12C80.c](../src/core/12C80.c) |
+| `SetSoundPitch` | `0x0161B0` | `0x0161E0` | [12C80.c](../src/core/12C80.c) |
+| `SetSoundPan` | `0x016200` | `0x016230` | [12C80.c](../src/core/12C80.c) |
 | `func_80015944_16544` | `0x016544` | `0x016574` | [12C80.c](../src/core/12C80.c) |
 | `func_80015C58_16858` | `0x016858` | `0x016888` | [12C80.c](../src/core/12C80.c) |
 | `func_80016C8C_1788C` | `0x01788C` | `0x0178BC` | [12C80.c](../src/core/12C80.c) |

@@ -307,7 +307,7 @@ void SetTalkyIndex(s32 arg0) {
 	D_8006C566 = 0;
 	D_8006C568 = 0;
 	D_8006C56A = 0;
-	func_8000C6B8_D2B8(0);
+	SetTextFadeSkipped(0);
 }
 
 u16 func_80017B78_18778(void) {
@@ -320,7 +320,9 @@ u16 func_80017B78_18778(void) {
 	return 0xFFFF;
 }
 
-void func_80017BF8_187F8(short arg0)
+// US func_80017BF8_187F8 (src: GUESS, high)
+// EU func_80017C28_18828
+void LoadDialoguePortrait(short arg0)
 {
 	s32 offset = (arg0 * 0x1600) & 0xFFFF;
 	func_800101F0_10DF0(&D_80265A80, (((s32)dialoguePortraitsSegAddr & 0xFFFFFF) + offset) + animationDataRomStart, 0x1400);
@@ -432,7 +434,7 @@ s16 UpdateDialogue(void) {
 	}
 
 	if (D_8006C55E == 1) {
-		if ((D_80034494_35094 != 0) && ((func_8000C670_D270(D_8006C55A) != 0) || (func_8000C6C4_D2C4() != 0)) && (D_8006C566 == 0xFFFF)) {
+		if ((D_80034494_35094 != 0) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0)) && (D_8006C566 == 0xFFFF)) {
 			if (D_80034498_35098 != 0) {
 				if (D_80034490_35090 != 0) {
 					if ((currentLevel == 3) && (D_8006C570 == 2)) {
@@ -446,7 +448,7 @@ s16 UpdateDialogue(void) {
 					func_800073B8_7FB8(D_8006C570);
 				}
 				D_80034494_35094 = 0;
-				func_8000C6B8_D2B8(0);
+				SetTextFadeSkipped(0);
 				D_8006C564 = D_8006C566;
 				D_80053C8C = D_80052AD8;
 				animationTick = 0;
@@ -454,13 +456,13 @@ s16 UpdateDialogue(void) {
 				DrawYesNoPrompt();
 			}
 		} else if ((isButtonNewlyPressed(0, 0xC000) != 0) && (D_8003449C_3509C == 0x18)) {
-			if ((func_8000C670_D270(D_8006C55A) != 0) || (func_8000C6C4_D2C4() != 0)) {
-				func_8000C6B8_D2B8(0);
+			if ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0)) {
+				SetTextFadeSkipped(0);
 				D_8006C564 = D_8006C566;
 				D_80053C8C = D_80052AD8;
 				animationTick = 0;
 			} else {
-				func_8000C6B8_D2B8(1);
+				SetTextFadeSkipped(1);
 			}
 		}
 		if ((D_80034484_35084 != 0) && (isButtonNewlyPressed(0, 0x20) != 0) && (D_8003449C_3509C == 0x18)) {
@@ -482,7 +484,7 @@ s16 UpdateDialogue(void) {
 	if ((value % 10U) != 0) {
 		value = ((value / 10U) * 0xA) + 0xA;
 	}
-	if (func_8000C6C4_D2C4() != 0) {
+	if (IsTextFadeSkipped() != 0) {
 		animationTick = value;
 	}
 	if (animationTick < value) {
@@ -504,7 +506,7 @@ s16 UpdateDialogue(void) {
 
 	func_8000B044_BC44();
 
-	if ((D_8006C566 != 0xFFFF) && ((func_8000C670_D270(D_8006C55A) != 0) || (func_8000C6C4_D2C4() != 0))) {
+	if ((D_8006C566 != 0xFFFF) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0))) {
 		gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
 		gDPPipeSync(D_8005BB2C++);
 		gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
@@ -556,7 +558,9 @@ s32 func_80018AA0_196A0(void) {
 	return 0;
 }
 
-s32 func_80018AC8_196C8(void) {
+// US func_80018AC8_196C8 (src: GUESS, medium)
+// EU func_80018AF8_196F8
+s32 IsDialogueBoxVisible(void) {
 	if (D_8003449C_3509C != 0) {
 		return 1;
 	}
@@ -706,27 +710,27 @@ void DrawDialoguePortrait(s32 xCoord, s32 yCoord, u16 portraitId, u16 isBlinking
 	portraitIndex = portraitId;
 	switch (portraitIndex) {
 	case 0:
-		func_80017BF8_187F8(0);
+		LoadDialoguePortrait(0);
 		entry = &D_8003429C_34E9C[portraitIndex];
 		texture = D_80265A80;
 		break;
 	case 0x33:
-		func_80017BF8_187F8(1);
+		LoadDialoguePortrait(1);
 		entry = &D_8003429C_34E9C[portraitIndex];
 		texture = D_80265A80;
 		break;
 	case 0x34:
-		func_80017BF8_187F8(2);
+		LoadDialoguePortrait(2);
 		entry = &D_8003429C_34E9C[portraitIndex];
 		texture = D_80265A80;
 		break;
 	case 0x35:
-		func_80017BF8_187F8(3);
+		LoadDialoguePortrait(3);
 		entry = &D_8003429C_34E9C[portraitIndex];
 		texture = D_80265A80;
 		break;
 	case 0x36:
-		func_80017BF8_187F8(4);
+		LoadDialoguePortrait(4);
 		entry = &D_8003429C_34E9C[portraitIndex];
 		texture = D_80265A80;
 		break;
@@ -828,7 +832,7 @@ void func_80019F08_1AB08(void) {
 	D_8006C566 = 0;
 	D_8006C568 = 0;
 	D_8006C56A = 0;
-	func_8000C6B8_D2B8(0);
+	SetTextFadeSkipped(0);
 }
 
 // US func_80019F80_1AB80 (src: EXE, high)

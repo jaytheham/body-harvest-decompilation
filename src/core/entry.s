@@ -9,9 +9,9 @@ glabel func_80000400_1000
     /* 1018 80000418 AD000004 */  sw         $zero, 0x4($t0)
     /* 101C 8000041C 1520FFFC */  bnez       $t1, .L80000410_1010
     /* 1020 80000420 21080008 */   addi      $t0, $t0, 0x8 /* handwritten instruction */
-    /* 1024 80000424 3C0A8001 */  lui        $t2, %hi(func_8000EF10_FB10)
+    /* 1024 80000424 3C0A8001 */  lui        $t2, %hi(BootGame)
     /* 1028 80000428 3C1D8006 */  lui        $sp, %hi(D_8005BF58)
-    /* 102C 8000042C 254AEF10 */  addiu      $t2, $t2, %lo(func_8000EF10_FB10)
+    /* 102C 8000042C 254AEF10 */  addiu      $t2, $t2, %lo(BootGame)
     /* 1030 80000430 01400008 */  jr         $t2
     /* 1034 80000434 27BDBF58 */   addiu     $sp, $sp, %lo(D_8005BF58)
     /* 1038 80000438 00000000 */  nop

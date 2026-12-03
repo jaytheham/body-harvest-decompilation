@@ -388,7 +388,7 @@ void checkForRumblePak(void) {
 
 	osSyncPrintf("Rumble pak(tm)  detected!\n");
 	D_80047678 = 1;
-	func_8000108C_1C8C(0);
+	StopRumble(0);
 	D_800313CC = 0;
 	D_8004767C = 0;
 	D_80047680 = 0;
@@ -440,7 +440,9 @@ void func_80001050_1C50(s32 arg0) {
 	osSendMesg(&D_800433A8, &D_80047578, 1);
 }
 
-void func_8000108C_1C8C(s32 arg0) {
+// US func_8000108C_1C8C (src: GUESS, high)
+// EU func_8000108C_1C8C
+void StopRumble(s32 arg0) {
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 0;
 	osSendMesg(&D_800433A8, &D_80047578, 1);
@@ -453,7 +455,9 @@ void func_800010C4_1CC4(s32 arg0) {
 	osSendMesg(&D_800433A8, &D_80047578, 1);
 }
 
-void func_80001108_1D08(void) {
+// US func_80001108_1D08 (src: GUESS, medium)
+// EU func_80001108_1D08
+void StopRumbleOnReset(void) {
 	osMotorInit(&D_80043388, &D_80047610, 0);
 	osMotorStop(&D_80047610);
 }
@@ -487,7 +491,7 @@ void func_80001190_1D90(void) {
 			if (D_800313CC_31FCC >= 0x100) {
 				func_80001050_1C50(0);
 			} else {
-				func_8000108C_1C8C(0);
+				StopRumble(0);
 			}
 			if (D_8004767C >= 0x100) {
 				D_8004767C -= 0x100;
@@ -518,7 +522,7 @@ void func_80001190_1D90(void) {
 			}
 		}
 	} else {
-		func_8000108C_1C8C(0);
+		StopRumble(0);
 	}
 }
 
@@ -964,8 +968,8 @@ void guess_loadSavedGame(s32 arg0) {
 		if (D_800313D0_31FD0 == 2) {
 			D_80031420 &= ~2;
 		}
-		func_80016FD0_17BD0((s16)(((u32)D_80031420 & 0x60) >> 5));
-		func_800170F4_17CF4((s16)(((u32)D_80031420 & 0x18) >> 3));
+		SetSfxVolumeLevel((s16)(((u32)D_80031420 & 0x60) >> 5));
+		SetMusicVolumeLevel((s16)(((u32)D_80031420 & 0x18) >> 3));
 		osSyncPrintf("game state: %x\n", D_80031420);
 		for (i = 0; &D_80047FA8[i] < &D_80047FA8[6]; i++) {
 			D_80047FA8[i] = D_800431C0[src++];
@@ -1062,7 +1066,9 @@ void guess_loadSavedGame(s32 arg0) {
 	currentSaveFileIndex = arg0;
 }
 
-s32 func_80002A88_3688(s32 arg0) {
+// US func_80002A88_3688 (src: GUESS, high)
+// EU func_80002A88_3688
+s32 GetSaveFileLevel(s32 arg0) {
 	return *(&D_80043243 + (arg0 * 0x7A)) & 0xF;
 }
 

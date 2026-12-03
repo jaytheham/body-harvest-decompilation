@@ -7070,7 +7070,7 @@ void func_8007290C_15A9CC(void)
 		func_8008D900_1759C0();
 		func_8000B044_BC44();
 		func_80005B84_6784();
-		func_8000505C_5C5C();
+		EndAndSubmitDisplayList();
 
 		if (!(D_800E65A8 & 2)) {
 			D_800E65AC++;
@@ -7086,13 +7086,13 @@ void func_8007290C_15A9CC(void)
 
 		selectionActive = D_800E6690;
 		if ((selectionActive == 0) && (D_800E65A8 & 0x300)) {
-			func_80005AEC_66EC(0, 0, 0, 0xC8);
+			StartScreenFadeOut(0, 0, 0, 0xC8);
 			D_800E6690 = 1;
 			selectionActive = 1;
 		}
 
 		if (selectionActive != 0) {
-			D_800E6694 = func_80005B30_6730();
+			D_800E6694 = UpdateScreenFadeOut();
 		}
 
 		if ((D_800E6694 != 0) && (D_800E65A8 & 0x200)) {
@@ -7142,11 +7142,11 @@ void func_8007290C_15A9CC(void)
 		func_800056A8_62A8();
 	} else {
 		func_800050C4_5CC4();
-		func_8000505C_5C5C();
+		EndAndSubmitDisplayList();
 		func_800050C4_5CC4();
-		func_8000505C_5C5C();
+		EndAndSubmitDisplayList();
 		func_800050C4_5CC4();
-		func_8000505C_5C5C();
+		EndAndSubmitDisplayList();
 	}
 
 	func_8007C8BC_16497C();

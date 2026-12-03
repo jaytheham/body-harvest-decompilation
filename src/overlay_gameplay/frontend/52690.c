@@ -228,7 +228,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 	spFC = tempV0->unk4 + 1;
 	D_80052ACA = 4;
 
-	func_8001363C_1423C();
+	PlayLevelTransitionMusic();
 	func_8000AFDC_BBDC();
 	func_800823C0_52870();
 
@@ -364,7 +364,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 				varFp = (varFp + tempS6) - varS4;
 				varS4 = tempS6;
 			} else {
-				func_80005AEC_66EC(0xFF, 0xFF, 0xFF, 0x20);
+				StartScreenFadeOut(0xFF, 0xFF, 0xFF, 0x20);
 			}
 		} else {
 			varS4++;
@@ -382,12 +382,12 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		varFp++;
 		sp114.unk0 = (varV0_4 << 0xA) + 0x8000;
 		if ((sp80 < varS4) || (varS4 == 0)) {
-			func_80005AEC_66EC(0xFF, 0xFF, 0xFF, 0x20);
+			StartScreenFadeOut(0xFF, 0xFF, 0xFF, 0x20);
 		}
 
 		func_80005B84_6784();
-		func_8000505C_5C5C();
-	} while (func_80005B30_6730() == 0);
+		EndAndSubmitDisplayList();
+	} while (UpdateScreenFadeOut() == 0);
 
 	D_80052ACA = 3;
 	return 1;
