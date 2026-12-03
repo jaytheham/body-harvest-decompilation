@@ -6,7 +6,6 @@
 #include "functions.h"
 #include "variables.h"
 
-#include "structs.us.h"
 #include "ld_symbols.us.h"
 
 #endif

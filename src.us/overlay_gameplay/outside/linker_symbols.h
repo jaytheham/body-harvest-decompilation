@@ -194,7 +194,7 @@ extern f32 D_801575C4;
 extern s32 D_801575CC;
 extern Unk80157600 D_80157600;
 extern f32 D_8015760C;
-extern s32 D_80157A28; // Player state bitflags (see PlayerStateFlags in structs.us.h)
+extern s32 D_80157A28; // Player state bitflags (see PlayerStateFlags in structs.h)
 extern s16 D_80157A2C;
 extern s32 D_80157A38;
 extern s16 D_80157A3C;

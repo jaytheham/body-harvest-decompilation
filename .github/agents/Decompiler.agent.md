@@ -57,7 +57,7 @@ Run pwsh: `.\tools\run-m2c.ps1 asm/nonmatchings/overlay_gameplay/outside/884C0/f
 Clean up the generated C code:
 
 - Add any missing declarations of data symbols used by the function to `include/variables.us.h`.
-- Identify structs accessed by the function and add or update definitions in `include/structs.us.h`.
+- Identify structs accessed by the function and add or update definitions in `include/structs.h`.
 - Add or update declarations for any called functions in `include/functions.us.h`.
 - The EU build includes these three US headers too (through `include/common.eu.h`), so a declaration added there also serves the shared files (`src.us/core/` and `shared_overlay_files.txt`). The `.eu.h` headers are for declarations that exist in the PAL release only (none yet).
 - Replace all pointer arithmetic with struct/array access.

@@ -1,7 +1,7 @@
 #ifndef CORE_ANIMATION_CHANNELS_H
 #define CORE_ANIMATION_CHANNELS_H
 
-void func_8000C790_D390(Unk80157600 *arg0, s16 *arg1, s32 arg2);
+void func_8000C790_D390(AnimChannelState *channels, s16 *arg1, s32 count);
 void func_8000CF4C_DB4C(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2, f32 arg3);
 s32 func_8000D71C_E31C(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChannelState *arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7);
 void func_8000CD54_D954(Unk8007F878_404 *arg0, AnimChannelState *arg1, u8 arg2);

@@ -5,29 +5,29 @@
 #include "core/animation_channels.h"
 #include "core/loader.h"
 
-void func_8000C790_D390(Unk80157600 *arg0, s16 *arg1, s32 arg2) {
-	s32 var_v0;
-	Unk80157600 *elem;
+void func_8000C790_D390(AnimChannelState *channels, s16 *arg1, s32 count) {
+	s32 index;
+	AnimChannelState *elem;
 
-	arg0->unk0 = 0;
-	arg0->unk2 = 0;
-	arg0->unk4 = 0;
-	var_v0 = 1;
-	arg0->unk8 = 0.0f;
-	arg0->unkC = 0.0f;
-	arg0->unk10 = 0.0f;
-	if (arg2 != 1) {
+	channels[0].unk0 = 0;
+	channels[0].unk2 = 0;
+	channels[0].unk4 = 0;
+	index = 1;
+	channels[0].unk8 = 0.0f;
+	channels[0].unkC = 0.0f;
+	channels[0].unk10 = 0.0f;
+	if (count != 1) {
 		do {
-			elem = (Unk80157600 *)((var_v0 << 6) + (s32)arg0);
+			elem = &channels[index];
 			elem->unk8 = (f32)arg1[0];
 			elem->unkC = (f32)arg1[1];
 			elem->unk10 = (f32)arg1[2];
 			elem->unk0 = 0;
 			elem->unk2 = 0;
 			elem->unk4 = 0;
-			var_v0 = (var_v0 + 1) & 0xFF;
+			index = (index + 1) & 0xFF;
 			arg1 += 8;
-		} while (arg2 != var_v0);
+		} while (count != index);
 	}
 }
 

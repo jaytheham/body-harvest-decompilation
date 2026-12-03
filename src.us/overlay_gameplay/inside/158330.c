@@ -6183,8 +6183,8 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 
 	levelIndex = D_8009C4C8_184588[currentLevel - 1] + D_800E66A4;
 	D_800E65BC = &D_8008E0A8_176168[levelIndex][0];
-	D_800E65C0 = &((Gfx **)D_8009C1A8_184268.bytes)[levelIndex << 3];
-	D_800E65C4 = &((s32 *)D_8009C4E4_1845A4.bytes)[levelIndex << 3];
+	D_800E65C0 = &((Gfx **)D_8009C1A8_184268.bytes)[levelIndex * ARRAY_COUNT(D_8009C1A8_184268.rows[0])];
+	D_800E65C4 = &((s32 *)D_8009C4E4_1845A4.bytes)[levelIndex * ARRAY_COUNT(D_8009C4E4_1845A4.rows[0])];
 	D_800E65C8 = &D_8009C804_1848C4[levelIndex];
 
 	D_800E6460 = arg0->gridWidth;
