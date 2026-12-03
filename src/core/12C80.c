@@ -2112,11 +2112,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 0;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 1:
@@ -2126,11 +2126,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 1;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 2:
@@ -2138,30 +2138,30 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		if (D_80031CA4_328A4 != 2) {
 			D_80031CA4_328A4 = 2;
 			if (func_800164C4_170C4() == 1) {
-				sp1F = GetFreeSeqPlayer2();
+				sp1F = GetFreeSeqPlayer();
 				func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 				func_80016B38_17738(arg0, sp1F);
 			} else {
-				func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+				func_80016B38_17738(arg0, GetFreeSeqPlayer());
 			}
 		} else {
 			if (D_80031B58_32758 == 1) {
 				if (arg0 >= 0x3C && arg0 < 0x3E) {
 					func_80016B74_17774(0x3C, 0x3E);
-					D_80031CD0_328D0[GetFreeSeqPlayer2()] = arg0;
+					D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
 					return;
 				}
 				func_80016B74_17774(0x3B, 0x3C);
-				D_80031CD0_328D0[GetFreeSeqPlayer2()] = arg0;
+				D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
 				return;
 			}
 			if (arg0 >= 0x46 && arg0 < 0x4E) {
 				func_80016B74_17774(0x46, 0x4E);
-				D_80031CD0_328D0[GetFreeSeqPlayer2()] = arg0;
+				D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
 				return;
 			}
 			func_80016B74_17774(0x3B, 0x46);
-			D_80031CD0_328D0[GetFreeSeqPlayer2()] = arg0;
+			D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
 			return;
 		}
 		break;
@@ -2172,11 +2172,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 11;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 5:
@@ -2186,7 +2186,7 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 5;
 		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+		func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		break;
 	case 3:
 		if (D_80031CA4_328A4 == 3) {
@@ -2194,11 +2194,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 3;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 4:
@@ -2207,11 +2207,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 4;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 6:
@@ -2221,7 +2221,7 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 6;
 		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+		func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		break;
 	case 8:
 		D_80031CD4_328D4 = -1;
@@ -2230,11 +2230,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 8;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 9:
@@ -2244,11 +2244,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 9;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 10:
@@ -2258,11 +2258,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 10;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 12:
@@ -2272,7 +2272,7 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 12;
 		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+		func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		break;
 	case 13:
 		D_80031CD4_328D4 = -1;
@@ -2281,11 +2281,11 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 13;
 		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer2();
+			sp1F = GetFreeSeqPlayer();
 			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
 			func_80016B38_17738(arg0, sp1F);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+			func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		}
 		break;
 	case 15:
@@ -2295,7 +2295,7 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 15;
 		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+		func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		break;
 	case 16:
 		D_80031CD4_328D4 = -1;
@@ -2304,7 +2304,7 @@ void func_80015C94_16894(s8 arg0, s8 arg1) {
 		}
 		D_80031CA4_328A4 = 16;
 		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer2());
+		func_80016B38_17738(arg0, GetFreeSeqPlayer());
 		break;
 	case 7:
 	case 14:
@@ -2331,7 +2331,7 @@ s32 func_800164C4_170C4(void) {
 // Picks an available slot, activating or releasing slots as needed.
 // US func_800165EC_171EC (src: EXE, high)
 // EU func_8001661C_1721C
-s8 GetFreeSeqPlayer2(void)
+s8 GetFreeSeqPlayer(void)
 {
 	s8 i;
 	s16 score;

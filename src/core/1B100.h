@@ -5,7 +5,7 @@
 void func_8001A500_1B100(s32);
 void func_8001A54C_1B14C(u8 *arg0);
 void func_8001A598_1B198(u8 *arg0);
-void ShowMessage(s16);
+void QueueMessage(s16);
 s32 func_8001A7A0_1B3A0(s16);
 void DrawMessages(void);
 

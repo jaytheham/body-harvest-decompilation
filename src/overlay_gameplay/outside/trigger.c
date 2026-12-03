@@ -699,7 +699,7 @@ void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
 // EU func_800AFBD4_BF6B4
 void QueueMutantSpawn(s16 arg0, s16 arg1) {
 	func_800AFB38_BEAE8(arg0, arg1, 0x16, 0xFF, 0x96);
-	ShowMessage(0x18);
+	QueueMessage(0x18);
 	D_80031410 = 1;
 }
 
@@ -726,7 +726,7 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unk8 = alienIdx;
 		if (AddTrigger(&tmp) == (-1))
 		{
-			ShowMessage(7);
+			QueueMessage(7);
 			func_800AE3AC_BD35C(&tmp);
 		}
 	}
@@ -765,7 +765,7 @@ void func_800AFD48_BECF8(Unk80222A78 *arg0) {
 		tmp.pad3 = 0;
 	}
 	if (D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId == 0x19) {
-		ShowMessage(0x17);
+		QueueMessage(0x17);
 		func_800BECE0_CDC90();
 	}
 	AddTrigger(&tmp);

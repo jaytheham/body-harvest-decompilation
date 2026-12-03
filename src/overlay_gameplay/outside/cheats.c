@@ -20,7 +20,7 @@ Cheat cheatData[21] = {
 	{ "annul", CheatKillNearbyAliens },
 	{ "zfarewell", CheatCompleteLevel },
 	{ "arsenal", CheatGiveWeapons },
-	{ "durable", CheatRestoreVehicle },
+	{ "durable", CheatRestorePlayerVehicle },
 	{ "zwander", CheatEnableWanderMode },
 	{ "snuffle", CheatToggleAlternateWeapons },
 	{ "zaward", CheatUnlockAllLevels },
@@ -130,7 +130,7 @@ void CheatGiveWeapons() {
 // Cheat Durable - Restore current vehicle health and fuel, and ???
 // US func_80073428_823D8 (src: GUESS, high)
 // EU func_80073458_82F38
-void CheatRestoreVehicle() {   
+void CheatRestorePlayerVehicle() {   
 	D_80052B34->unk1C = (u16) vehicleTypes[D_80052B34->unk1A].hitPoints;
 	D_80052B34->unk3C = (s16) (vehicleTypes[D_80052B34->unk1A].unk61 << 8);
 	func_800FD410_10C3C0(&(vehicleTypes[D_80052B34->unk1A]));
@@ -377,7 +377,7 @@ void func_80073A74_82A24(void) {
 // activateCheat
 void func_80073B30_82AE0(s32 arg0)
 {
-  ShowMessage((s16) (arg0 + 0x77));
+  QueueMessage((s16) (arg0 + 0x77));
   cheatData[arg0].cheatFunc();
 }
 

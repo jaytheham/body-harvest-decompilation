@@ -860,7 +860,7 @@ void UpdateWeaponSelection(void) {
 		if (D_801601E0 == 0) {
 			D_801601DC = 1;
 			if (D_801601D8 != -1) {
-				ShowMessage(D_801601D8);
+				QueueMessage(D_801601D8);
 				D_801601D8 = -1;
 			}
 		} else {

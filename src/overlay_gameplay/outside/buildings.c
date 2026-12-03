@@ -974,7 +974,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 		if (D_8015EB78 == 0) {
 			if (currentLevel != 1 || building->keyId != 0x2E ||
 				func_8000726C_7E6C(0xA) == 0) {
-				ShowMessage(0);
+				QueueMessage(0);
 			}
 			D_8015EB78 = 0xC8;
 			osSyncPrintf(D_80144E68_153E18, building->keyId);
@@ -1828,8 +1828,8 @@ void func_8011A604_1295B4(void) {
 				}
 				if (!(D_80052A8C & 1)) {
 					y = yTerrain;
-					CreateSparksEffect(xPos, yTerrain, zPos, 0, 0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0x6A, 0x53, 0);
-					CreateSparksEffect(xPos, y, zPos, 0, -0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0xFF, 0xFF, 0);
+					CreateDirectionalSparksEffect(xPos, yTerrain, zPos, 0, 0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0x6A, 0x53, 0);
+					CreateDirectionalSparksEffect(xPos, y, zPos, 0, -0x7F, 0, 0xC8, 0xFF, 0x50, 0x14, 0xFF, 0xFF, 0);
 				}
 			}
 		} else {

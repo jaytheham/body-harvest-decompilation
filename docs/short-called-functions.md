@@ -511,7 +511,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example reference |
 | --- | ---: | ---: | ---: | --- |
 | [`CheatCompleteLevel`](../src/overlay_gameplay/outside/cheats.c#L83) | 2 | `0x082278` | `0x082DD8` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
-| [`CheatRestoreVehicle`](../src/overlay_gameplay/outside/cheats.c#L125) | 3 | `0x0823D8` | `0x082F38` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
+| [`CheatRestorePlayerVehicle`](../src/overlay_gameplay/outside/cheats.c#L125) | 3 | `0x0823D8` | `0x082F38` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
 | [`CheatEnableWanderMode`](../src/overlay_gameplay/outside/cheats.c#L172) | 1 | `0x0825FC` | `0x08315C` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
 | [`CheatFreezeAliens`](../src/overlay_gameplay/outside/cheats.c#L177) | 1 | `0x082620` | `0x083180` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
 | [`CheatUnfreezeAliens`](../src/overlay_gameplay/outside/cheats.c#L182) | 1 | `0x08262C` | `0x08318C` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |

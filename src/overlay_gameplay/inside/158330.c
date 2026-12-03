@@ -10283,7 +10283,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 					if (!((currentLevel == 1) && (eventId == 9))) {
 						func_8008DCF4_175DB4(eventId);
 					}
-				} else if (CheckForCutscenes() != 0) {
+				} else if (IsCutsceneDue() != 0) {
 					D_800E65A8 |= 0x100;
 					D_800E65B8 = 1;
 				}
@@ -10316,7 +10316,7 @@ void func_8007AE40_162F00(void)
 		return;
 	}
 
-	if (CheckForCutscenes() != 0)
+	if (IsCutsceneDue() != 0)
 	{
 		osSyncPrintf(D_800A49D4_18CA94);
 		D_800E65A8 |= 0x100;

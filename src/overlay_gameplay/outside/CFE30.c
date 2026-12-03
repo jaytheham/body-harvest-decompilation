@@ -1805,7 +1805,7 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 // Spark emitter allocation.
 // US func_800C541C_D43CC (src: GUESS, high)
 // EU func_800C544C_D4F2C
-void CreateSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
+void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
 						 u8 arg11, u8 arg12) {
 	u8 i;
 	u8 effect;
@@ -3760,7 +3760,7 @@ void func_800CBD1C_DACCC(s16 arg0) {
 
 	if (arg0 < 0x190 && arg0 != -3) {
 		entry = &D_80154318[arg0];
-		CreateSparksEffect(
+		CreateDirectionalSparksEffect(
 			(s16)(entry->unk8 * 4),
 			(s16)((entry->unkA * 4) + 0xF),
 			(s16)(entry->unkC * 4),
@@ -4000,7 +4000,7 @@ s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 ar
 		randomYVelocity = func_800038E0_44E0();
 		randomAlpha = func_800038E0_44E0();
 		randomSize = func_800038E0_44E0();
-		CreateSparksEffect(arg3, arg4, arg5, xVelocity, (randomYVelocity % 60) + 0x41, zVelocity.value, 0x14, (randomAlpha % 60) + 0x46,
+		CreateDirectionalSparksEffect(arg3, arg4, arg5, xVelocity, (randomYVelocity % 60) + 0x41, zVelocity.value, 0x14, (randomAlpha % 60) + 0x46,
 			(randomSize % 4) + 4, 4, 0xC8, 0xC8, 0xFF);
 	}
 	return unitId;
@@ -8162,12 +8162,12 @@ void func_800DA7CC_E977C(s16 arg0, s16 arg1) {
 	value = D_80154318[arg0].unkC;
 	if ((value % 3) == 0) {
 		if (value < 0xA) {
-			CreateSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x3C, 0xFF, 0x28,
+			CreateDirectionalSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x3C, 0xFF, 0x28,
 				0x1E, 0xC8, 0xC8, 0xFF);
 			return;
 		}
 
-		CreateSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x28, 0xFF, 1,
+		CreateDirectionalSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x28, 0xFF, 1,
 			0x14, 0xC8, 0xC8, 0xFF);
 	}
 }
@@ -9554,7 +9554,7 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 				if (temp >= 0x29) {
 					temp = 0x28;
 				}
-				CreateSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, arg3, 0xB4, temp, 6, 0xFF, 0xFF, 0xFF);
+				CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, arg3, 0xB4, temp, 6, 0xFF, 0xFF, 0xFF);
 			}
 
 			if (arg3 < 0x96) {
@@ -9681,7 +9681,7 @@ void func_800DFE68_EEE18(s16 arg0, s16 arg1, s16 arg2) {
 
 void func_800DFEE4_EEE94(s16 arg0, s16 arg1, s16 arg2) {
 	func_800DEA08_ED9B8(arg0, arg1, arg2, 0xF, 2, 1, 0x14, 0xFF, 0xFF, 0xFA, 0xDC);
-	CreateSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, func_800038E0_44E0() % 4, 3, 0xFF, 0xFF, 0xDC);
+	CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, func_800038E0_44E0() % 4, 3, 0xFF, 0xFF, 0xDC);
 }
 
 void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
@@ -9963,10 +9963,10 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		func_800DEF2C_EDEDC(arg0, D_80222A70 + 4, arg2, 0x32, 1);
 	} else if (arg3 == 4) {
 		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
-		CreateSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
+		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
 	} else if (arg3 == 5) {
 		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
-		CreateSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
+		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
 	} else if (arg3 == 6) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
 	} else if (arg3 == 7) {
@@ -10711,7 +10711,7 @@ void func_800E4CEC_F3C9C(AlienInstance *arg0, u8 arg1) {
 			func_800DEA08_ED9B8(hitX.halves.low, hitY.halves.low, hitZ.halves.low, 0x32, 0xA, 0, 0x1E, 0xC8, 0x88, 0x67, 0x11);
 		}
 		if (!(D_80052A8C & 1)) {
-			CreateSparksEffect(hitX.halves.low, hitY.halves.low, hitZ.halves.low, 0, 0x7F, 0, 0x32, 0xFF, 0x28, 0xA, 0x6A, 0x53, 0);
+			CreateDirectionalSparksEffect(hitX.halves.low, hitY.halves.low, hitZ.halves.low, 0, 0x7F, 0, 0x32, 0xFF, 0x28, 0xA, 0x6A, 0x53, 0);
 		}
 	}
 

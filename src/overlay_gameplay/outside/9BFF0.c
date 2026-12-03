@@ -2510,7 +2510,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 					 &sp74.value, &sp70.value, &sp6C.value);
 			func_800DE9B8_ED968(sp74.half[1], sp70.half[1], sp6C.half[1], 0xFF);
 			func_800DEE5C_EDE0C(sp74.half[1], (func_800B84D0_C7480(sp74.half[1], sp6C.half[1]) >> 8) + 5, sp6C.half[1], 0x78, 0x10);
-			CreateSparksEffect(sp74.half[1], sp70.half[1], sp6C.half[1], (s8)(s32)(sp60 * 127.0f), 0x50,
+			CreateDirectionalSparksEffect(sp74.half[1], sp70.half[1], sp6C.half[1], (s8)(s32)(sp60 * 127.0f), 0x50,
 								(s32)(sp5C * 127.0f), 0x3C, 0xFF, 0x50, 0x28, 0xFF, 0xFF, 0x80);
 			func_800DEA08_ED9B8(sp74.half[1], sp70.half[1], sp6C.half[1], 0x96, 8, 6, 0x28, 0xC8, 0x1E, 0x1E, 0x1E);
 			func_80135D44_144CF4(sp74.value, sp70.value, sp6C.value, 3.0f);
@@ -2666,7 +2666,7 @@ void func_800920C0_A1070(u8 arg0)
 
 				sp6C = (f32)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				fx = coss((u16)(alienInstances[arg0].unk6 + 0x4000));
-				CreateSparksEffect(
+				CreateDirectionalSparksEffect(
 				D_80052B34->unk0,
 				D_80052B34->unk2,
 				D_80052B34->unk4,

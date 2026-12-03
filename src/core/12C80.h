@@ -35,7 +35,7 @@ void func_800157D4_163D4(s16);
 void func_800156C8_162C8(u8 arg0);
 void func_8001599C_1659C(void);
 s32 func_800164C4_170C4(void);
-s8 GetFreeSeqPlayer2(void);
+s8 GetFreeSeqPlayer(void);
 void func_80016B38_17738(s8 arg0, s8 arg1);
 void func_80016B74_17774(s8 arg0, s8 arg1);
 void func_80016C14_17814(s8 arg0, f32 arg1, f32 arg2, f32 arg3);

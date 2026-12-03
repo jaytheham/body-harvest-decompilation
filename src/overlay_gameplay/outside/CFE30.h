@@ -197,7 +197,7 @@ void func_800D25A4_E1554(s16 arg0);
 void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);
 void func_800C4900_D38B0(s16 arg0);
 void func_800C4938_D38E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4);
-void CreateSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12);
+void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12);
 void func_800CDA98_DCA48(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800D9F60_E8F10(s32 arg0);
 void func_800E5450_F4400(AlienInstance *arg0, s32 arg1);

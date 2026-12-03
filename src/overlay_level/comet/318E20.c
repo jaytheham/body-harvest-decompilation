@@ -1102,7 +1102,7 @@ void func_802D522C_31937C(s16 arg0) {
 				x += width / 4;
 			}
 			if (((u32)D_80052A8C % (u32)((func_800038E0_44E0() % 40) + 0x1E)) == 0) {
-				CreateSparksEffect(D_802E4ED8_329028[arg0].unk0 + x, D_802E4ED8_329028[arg0].unk2 + y,
+				CreateDirectionalSparksEffect(D_802E4ED8_329028[arg0].unk0 + x, D_802E4ED8_329028[arg0].unk2 + y,
 					D_802E4ED8_329028[arg0].unk4 + z, 0, 0x7F, 0, 0x28, 0xFF, 0x14, 0x14,
 					red, 0x28, blue);
 			}
@@ -1940,7 +1940,7 @@ void func_802D7F10_31C060(u8 arg0) {
 					sp64 = (f32)-((f64)(f32)coss(inst->unk6 - 0x4000) / 32768.0);
 					sp60 = (f32)((f64)(f32)sins(inst->unk6 - 0x4000) / 32768.0);
 				}
-				CreateSparksEffect(inst->unk0, inst->unk2, inst->unk4, (s8)(s32)(sp64 * 64.0f), 0x7F, (s32)(sp60 * 64.0f), (u32)(((f32)sp58 / 8000.0f) * 120.0f + 40.0f), 0x32, 6, 2, 0xFF, 0xFF, (func_800038E0_44E0() % 155) + 100);
+				CreateDirectionalSparksEffect(inst->unk0, inst->unk2, inst->unk4, (s8)(s32)(sp64 * 64.0f), 0x7F, (s32)(sp60 * 64.0f), (u32)(((f32)sp58 / 8000.0f) * 120.0f + 40.0f), 0x32, 6, 2, 0xFF, 0xFF, (func_800038E0_44E0() % 155) + 100);
 			}
 		}
 	}
@@ -2621,7 +2621,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 				(void)sp6C;
 				func_800DE9B8_ED968((s16)sp70, (s16)sp6C, (s16)sp68, 0xFF);
 				(void)sp6C;
-				CreateSparksEffect((s16)sp70, (s16)sp6C, (s16)sp68, (s8)(s32)(sp64 * 127.0f), -0x50, (s32)(sp60 * 127.0f), 0xDC, 0xFF, 0x3C, 0x14, 0xFF, 0xFF, 0xC8);
+				CreateDirectionalSparksEffect((s16)sp70, (s16)sp6C, (s16)sp68, (s8)(s32)(sp64 * 127.0f), -0x50, (s32)(sp60 * 127.0f), 0xDC, 0xFF, 0x3C, 0x14, 0xFF, 0xFF, 0xC8);
 				func_80137468_146418(arg0, 0x258);
 			}
 		}
@@ -3592,7 +3592,7 @@ void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
 		sp54 = (f32)-((f64)(f32)coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
 
 		func_800DE9B8_ED968((s16)outX, (s16)outY, (s16)outZ, 0xDC);
-		CreateSparksEffect((s16)outX, (s16)outY, (s16)outZ,
+		CreateDirectionalSparksEffect((s16)outX, (s16)outY, (s16)outZ,
 			(s8)(s32)(sp58 * 127.0f), -0x50, (s32)(sp54 * 127.0f),
 			0xDC, 0xFF, 0x3C, 0x14, 0xFF, 0xFF, 0xC8);
 
@@ -4039,7 +4039,7 @@ void func_802DE7C4_322914(u8 arg0) {
 			(s32) spAC, 5, (s32)(f32)((f32)spawnZ / 32768.0 * -15.0));
 
 		func_800DF038_EDFE8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, alienTypes[alienInstances[arg0].typeIndex].unkC * 2, 0xA, NULL);
-		CreateSparksEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 0xDC, 0xFF, 0x64, 0x14, 0xFF, 0xFF, 0xC8);
+		CreateDirectionalSparksEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 0xDC, 0xFF, 0x64, 0x14, 0xFF, 0xFF, 0xC8);
 		alienInstances[arg0].unk2C = 0;
 		func_800797A4_88754(actorIndex, 0x14);
 		func_800797A4_88754(actorIndex, 0x14);
@@ -4252,7 +4252,7 @@ void func_802DF940_323A90(void) {
 				func_800E35E0_F2590(0xFF);
 				shortY = (s16)y;
 				func_800DEA08_ED9B8(shortX, shortY, shortZ, 0xC8, 8, 4, 0x3C, 0xD2, 0xFF, 0xFF, 0xFF);
-				CreateSparksEffect(shortX, shortY, shortZ, 0, -0x80, 0, 0x50, 0xFF, 0x14, 6, 0xFF, 0xFF, 0xFF);
+				CreateDirectionalSparksEffect(shortX, shortY, shortZ, 0, -0x80, 0, 0x50, 0xFF, 0x14, 6, 0xFF, 0xFF, 0xFF);
 				DequeueCallback(&func_802DF940_323A90);
 				RemoveAlien(D_8014D17E);
 				AddActiveObject(newAlienIndex);
@@ -4787,7 +4787,7 @@ void func_802E1CC0_325E10(u8 arg0) {
 	sp5C = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 	sp58 = (f32)-((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 	func_80128428_1373D8(&alienInstances[arg0], alienTypes[typeIndex].unk20, alienTypes[typeIndex].unk22, alienTypes[typeIndex].unk24, &sp68, &sp64, &sp60);
-	CreateSparksEffect((s16)sp68, (s16)sp64, (s16)sp60, (s8)(s32)(sp5C * 127.0f), 0x28, (s8)(s32)(sp58 * 127.0f), 0x64, 0x4B, 0x0A, 0x06, 0xFF, 0xFF, 0xFF);
+	CreateDirectionalSparksEffect((s16)sp68, (s16)sp64, (s16)sp60, (s8)(s32)(sp5C * 127.0f), 0x28, (s8)(s32)(sp58 * 127.0f), 0x64, 0x4B, 0x0A, 0x06, 0xFF, 0xFF, 0xFF);
 	func_80137468_146418(arg0, 0x25C);
 }
 

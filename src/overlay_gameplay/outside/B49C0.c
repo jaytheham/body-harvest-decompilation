@@ -1221,7 +1221,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		{
 			result = func_801391DC_14818C(0xA, 0x32); // ...give 50 Special Weapon ammo and gun
 			func_800DA994_E9944();
-			ShowMessage(0x15);
+			QueueMessage(0x15);
 		}
 		break;
 

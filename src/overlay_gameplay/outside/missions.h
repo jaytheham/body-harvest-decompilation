@@ -14,7 +14,7 @@ void func_80074970_83920(void);
 void ParseMissionInfo(void);
 void ParseGameConditions(void);
 void ParseMissionConditions(void);
-void ParseMissionMessages(void);
+void ParseDialogueConditions(void);
 void func_800755E0_84590(void);
 void func_8007562C_845DC(void);
 void ParseMissionFile(void);

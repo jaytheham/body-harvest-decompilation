@@ -377,7 +377,7 @@ void func_8001A598_1B198(u8 *arg0) {
 
 // US func_8001A650_1B250 (src: GUESS, high)
 // EU func_8001A680_1B280
-void ShowMessage(s16 arg0) {
+void QueueMessage(s16 arg0) {
 	if ((arg0 != D_8006C6D4) || (D_8006C6C6 == 0)) {
 		if ((arg0 == 1) || (arg0 == 0x17) || (arg0 == 0x18)) {
 			func_80014A3C_1563C(0, 0x17B, 0, 0, 0.3f);

@@ -870,7 +870,7 @@ void func_800072CC_7ECC(u64 arg0) {
 		D_80052A98[currentLevel - 1].humansKilled = D_8004816A;
 		D_80052A98[currentLevel - 1].secondsElapsed = D_80052A90 / 1000U;
 		D_800476A0 = 1;
-		ShowMessage(2);
+		QueueMessage(2);
 		return;
 	}
 	D_8004DC48.unk0 |= 1ULL << arg0;
@@ -993,7 +993,7 @@ void func_80007570_8170(void)
 void IncrementObjective(void) {
 	D_80048030 = D_80048030 + 1;
 	osSyncPrintf("Increment objective %d\n", D_80048030);
-	ShowMessage(1);
+	QueueMessage(1);
 }
 
 // US func_800076D4_82D4
@@ -1001,7 +1001,7 @@ void SetObjective(s32 arg0) {
 	osSyncPrintf("Set objective %d\n", arg0);
 	if (D_80048030 < arg0) {
 		D_80048030 = (u8) arg0;
-		ShowMessage(1);
+		QueueMessage(1);
 	}
 }
 
@@ -1344,7 +1344,7 @@ int func_800081D4_8DD4(u8 *arg0) {
 
 // US func_80008478_9078 (src: GUESS, high)
 // EU func_800084B0_90B0
-s32 CheckForCutscenes(void) {
+s32 IsCutsceneDue(void) {
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C(0xB) != 0) && (D_80052554 >= 0x401)) {
 		return 1;
 	}

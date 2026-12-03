@@ -518,7 +518,7 @@ void DrawEndOfLevelScreen(void)
 
 	case 2:
 		// Show the bonus/score tally screen
-		DrawEndOfLevelBonus();
+		DrawEndOfLevelPeopleBonus();
 		return;
 
 	case 3:
@@ -717,7 +717,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 
 // US func_80130BA0_13FB50 (src: GUESS, high)
 // EU func_80130BD0_1406B0
-void DrawEndOfLevelBonus(void)
+void DrawEndOfLevelPeopleBonus(void)
 {
 	static u32 D_80140CA4_14FC54 = 1;
 	static u32 D_80140CA8_14FC58 = 0;

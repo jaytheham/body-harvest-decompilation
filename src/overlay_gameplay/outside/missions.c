@@ -660,7 +660,7 @@ void func_800752D8_84288(void)
 // AI - Read dialogue condition entries from stream
 // US func_800753A0_84350 (src: GUESS, high)
 // EU func_800753D0_84EB0
-void ParseMissionMessages(void)
+void ParseDialogueConditions(void)
 {
 	u8 *temp;
 	s32 i;
@@ -840,7 +840,7 @@ void ParseMissionFile(void) {
 	}
 
 	ReadMissionByte();
-	ParseMissionMessages();
+	ParseDialogueConditions();
 	ReadMissionByte();
 	func_80075574_84524();
 
@@ -1231,7 +1231,7 @@ s32 func_8007643C_853EC(s32 arg0)
 		case 0x64:
 			if (func_800078B8_84B8(arg0, &D_8004D15C) == 0)
 			{
-				ShowMessage(0xB);
+				QueueMessage(0xB);
 			}
 			break;
 		case 0x6E:
@@ -1278,7 +1278,7 @@ s32 func_800765C4_85574(s32 arg0)
 		case 0x64:
 			if (func_800078B8_84B8(arg0, &D_8004D15C) == 0)
 			{
-				ShowMessage(0xC);
+				QueueMessage(0xC);
 			}
 			break;
 		case 0x6E:

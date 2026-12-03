@@ -4,7 +4,7 @@
 void func_8012EBC0_13DB70(u8 *arg0, u8 *arg1, u8 *arg2);
 void DrawEndOfLevelScreen(void);
 void DrawEndOfLevelDestroyedBonus(u8 *arg0);
-void DrawEndOfLevelBonus(void);
+void DrawEndOfLevelPeopleBonus(void);
 void DrawEndOfLevelTotalScore(u8 *arg0);
 s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 arg4, s32 arg5);
 void DrawEndOfLevelDimOverlay(s16);

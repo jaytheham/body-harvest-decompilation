@@ -61,7 +61,7 @@ s32 func_80007DE0_89E0(u8 *arg0);
 s32 func_80007F60_8B60(u8 *arg0);
 int func_8000807C_8C7C(u8 *arg0, u8 *arg1);
 int func_800081D4_8DD4(u8 *arg0);
-s32 CheckForCutscenes(void);
+s32 IsCutsceneDue(void);
 u8 GetCharacterDialogueResponse(s16 arg0);
 void func_80008C18_9818(void);
 s32 QueueDelayedPowerUp(s32 arg0);
