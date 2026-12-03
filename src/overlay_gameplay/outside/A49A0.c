@@ -1154,7 +1154,7 @@ void func_8009811C_A70CC(void)
       interpolatedCamera.targetY = playerCamera.targetY;
       interpolatedCamera.targetZ = playerCamera.targetZ;
       sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
-      D_8014ED2E = 0; func_80018D7C_1997C(D_8013D3D4_14C384[sp2A0].music);
+      D_8014ED2E = 0; PlayDialogue(D_8013D3D4_14C384[sp2A0].music);
     }
     if (var_a1 == 0)
     {
@@ -1386,7 +1386,7 @@ void func_8009811C_A70CC(void)
             selectedZone = NULL;
             D_8014ED18 = 0.0f;
             sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
-            func_80018D7C_1997C(D_8013D3D4_14C384[sp2A0].music);
+            PlayDialogue(D_8013D3D4_14C384[sp2A0].music);
             D_8004802C = 1;
           }
         }

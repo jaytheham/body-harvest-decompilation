@@ -499,13 +499,13 @@ void DrawEndOfLevelScreen(void)
 		switch (language) {
 		case 0:
 		default:
-			func_801306C4_13F674("processor destroyed");
+			DrawEndOfLevelDestroyedBonus("processor destroyed");
 			break;
 		case 2:
-			func_801306C4_13F674("prozessor zerst\x3Art");
+			DrawEndOfLevelDestroyedBonus("prozessor zerst\x3Art");
 			break;
 		case 1:
-			func_801306C4_13F674("processeur d\xe9truit");
+			DrawEndOfLevelDestroyedBonus("processeur d\xe9truit");
 			break;
 		}
 		return;
@@ -544,7 +544,7 @@ void DrawEndOfLevelScreen(void)
 		}
 		levelText[0x15] = '\0';
 		func_8012EBC0_13DB70(levelText, &levelText[0x14], levelText);
-		func_80131280_140230(levelText);
+		DrawEndOfLevelTotalScore(levelText);
 		return;
 
 	case 5:
@@ -552,13 +552,13 @@ void DrawEndOfLevelScreen(void)
 		switch (language) {
 		case 0:
 		default:
-			func_801306C4_13F674("boss destroyed");
+			DrawEndOfLevelDestroyedBonus("boss destroyed");
 			break;
 		case 2:
-			func_801306C4_13F674("bo\x26 zerst\x3Art");
+			DrawEndOfLevelDestroyedBonus("bo\x26 zerst\x3Art");
 			break;
 		case 1:
-			func_801306C4_13F674("boss d\xe9truit");
+			DrawEndOfLevelDestroyedBonus("boss d\xe9truit");
 			break;
 		}
 		return;
@@ -580,7 +580,7 @@ void DrawEndOfLevelScreen(void)
 			func_8012EBC0_13DB70(levelName, " termin\xe9", levelText);
 			break;
 		}
-		func_80131280_140230(levelText);
+		DrawEndOfLevelTotalScore(levelText);
 		break;
 
 	default:
@@ -596,7 +596,8 @@ u32 D_80140C94_14FC44 = 0;
 u32 D_80140C98_14FC48 = 0;
 u32 D_80140C9C_14FC4C = 0;
 u32 D_80140CA0_14FC50 = 0;
-void func_801306C4_13F674(u8 *arg0)
+// US func_801306C4_13F674
+void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 {
 	u8 scoreText[0x18];
 	u8 pad[8];
@@ -907,7 +908,8 @@ void DrawEndOfLevelBonus(void)
 	}
 }
 
-void func_80131280_140230(u8 *arg0)
+// US func_80131280_140230
+void DrawEndOfLevelTotalScore(u8 *arg0)
 {
 	static u32 D_80140CB4_14FC64 = 1;
 	static u32 D_80140CB8_14FC68 = 0;

@@ -1679,6 +1679,6 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		func_800A3CD0_B2C80() != 0)
 	{
 		func_80136570_145520();
-		func_80018D7C_1997C((u16)sp28);
+		PlayDialogue((u16)sp28);
 	}
 }

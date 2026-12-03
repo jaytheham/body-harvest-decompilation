@@ -25,8 +25,8 @@ void func_8013AF58_149F08(void);
 void func_8013B004_149FB4(void);
 void func_8013B054_14A004(void);
 int func_8013B480_14A430(s16 arg0);
-s32 func_8013B5E4_14A594(s32 arg0);
-void func_8013B688_14A638(void);
+s32 EnsureSelectedWeaponValid(s32 arg0);
+void UpdateWeaponSelection(void);
 s32 func_8013B8C8_14A878(void);
 
 extern u8 D_100ADF0[];

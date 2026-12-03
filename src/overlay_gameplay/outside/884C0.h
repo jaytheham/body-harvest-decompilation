@@ -32,14 +32,14 @@ s32 func_80082CA0_91C50(u8 arg0);
 s32 func_80082E38_91DE8(u8 arg0, s16 arg1);
 s32 func_80082EB4_91E64(u8 arg0, s16 arg1);
 s32 func_8007956C_8851C(u8);
-void func_80079910_888C0(s32); // AI - removes an alien: leaves its wave, drops an item only if ALIEN_FLAG_UNKL is set and DESPAWNING is not, clears typeIndex and decrements D_8014ECC8 (read from the code)
+void RemoveAlien(s32); // AI - removes an alien: leaves its wave, drops an item only if ALIEN_FLAG_UNKL is set and DESPAWNING is not, clears typeIndex and decrements D_8014ECC8 (read from the code)
 s32 func_8007A4F8_894A8(s32 arg0);
 s16 func_80079B74_88B24(Unk8014DD50 *arg0);
-s32 func_80079C8C_88C3C(s32 arg0);
+s32 AddActiveObjectComponent(s32 arg0);
 void func_80079DC0_88D70(s32 arg0);
 s32 AddActiveObject(s32 arg0);
 void func_800797A4_88754(s32 arg0, u8 arg1);
-s32 func_80079F08_88EB8(s32 arg0);
+s32 SetActiveObjectYPos(s32 arg0);
 void func_8007E980_8D930(AlienInstance *arg0, s16 arg1, s16 arg2);
 s32 CheckWithOthers(u8, u8, u8);
 s32 func_8007EB74_8DB24(AlienInstance *, AlienInstance *);
@@ -82,7 +82,7 @@ void func_800800DC_8F08C(u8);
 s32 func_80085838_947E8(u8);
 void func_8008735C_9630C(u8);
 void func_800873A8_96358(u8);
-void func_80089574_98524(u8 arg0);
+void OnDeathHandlerHuman(u8 arg0);
 void func_80089A2C_989DC(u8 arg0);
 void func_80089C40_98BF0(u8 arg0);
 void func_80089D04_98CB4(u8 arg0);
@@ -134,7 +134,7 @@ void func_800840B0_93060(s8 arg0, s16 arg1, s16 *arg2, s16 *arg3);
 void func_80088000_96FB0(s16 arg0);
 s32 func_800880B8_97068(void);
 void func_8007FDD8_8ED88(void);
-void func_8007D424_8C3D4(void);
+void ProcessAliens(void);
 void func_8007D690_8C640(void);
 void func_8007AF8C_89F3C(void);
 void func_80089200_981B0(u8 arg0, u32 arg1, s32 arg2);
@@ -191,7 +191,7 @@ extern u8 D_8014D508;
 extern LookAt D_8014D550[];
 extern Unk8014DD50 D_8014E4D0[];
 extern s8 D_8014EC50[];
-extern s32 D_8014ECC8; // AI - decremented each time func_80079910_888C0 removes an alien (read from the code)
+extern s32 D_8014ECC8; // AI - decremented each time RemoveAlien removes an alien (read from the code)
 extern s32 D_8014ECC8_W;
 extern s32 D_8014ECD0;
 extern s32 D_8014ECD4;

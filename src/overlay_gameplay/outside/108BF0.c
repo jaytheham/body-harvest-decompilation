@@ -951,7 +951,7 @@ s32 func_800FC1CC_10B17C(void) {
 
 	if (bestDist >= 0x384) {
 		if ((u32)(D_80052A8C - D_801409E8_14F998) >= 0x3D) {
-			func_8001A650_1B250(0xD);
+			ShowMessage(0xD);
 			D_801409E8_14F998 = D_80052A8C;
 		}
 		D_80158F8C = 0;
@@ -970,7 +970,7 @@ s32 func_800FC1CC_10B17C(void) {
 		point->vel.z = 0.0f;
 	}
 
-	func_8001A650_1B250(9);
+	ShowMessage(9);
 	D_80159188.x = 0.0f;
 	D_80159188.y = 0.0f;
 	D_80159188.z = 0.0f;
@@ -1402,7 +1402,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 		D_8015930C = D_80159234;
 		D_8013FD88_14ED38 = 1;
 		func_80001144_1D44(0x10, 0, 0);
-		func_8001A650_1B250(vehicleTypes[D_80052B34->unk1A].unk1A);
+		ShowMessage(vehicleTypes[D_80052B34->unk1A].unk1A);
 		func_80139778_148728();
 	}
 
@@ -1493,7 +1493,7 @@ void func_800FDB00_10CAB0(void) {
 void func_800FDB58_10CB08(VehicleInstance *arg0) {
 	func_80124170_133120(arg0->unk0, arg0->unk2, arg0->unk4, 0x1D4C0, 0xDAC, arg0);
 	func_800FDD8C_10CD3C(arg0);
-	func_800D6ADC_E5A8C(arg0->unk0, arg0->unk2, arg0->unk4, 5);
+	CreateNukeEffect(arg0->unk0, arg0->unk2, arg0->unk4, 5);
 	func_800B8F30_C7EE0((s16)(arg0->unk0 >> 8), (s16)(arg0->unk4 >> 8), 0);
 	func_800072CC_7ECC(0x1C);
 	if (!(vehicleInstances[D_80159316].unk20 & 0x8000)) {
@@ -3508,11 +3508,11 @@ void func_80103DD0_112D80(void) {
 		temp_v1 = D_80052B34->unk3C;
 		if (temp_v1 > 0) {
 			if (temp_v1 == 0x5DC) {
-				func_8001A650_1B250(3);
+				ShowMessage(3);
 				temp_v1 = D_80052B34->unk3C;
 			}
 			if (temp_v1 == 2) {
-				func_8001A650_1B250(0xE);
+				ShowMessage(0xE);
 				temp_v1 = D_80052B34->unk3C;
 			}
 			D_80052B34->unk3C = temp_v1 - 2;
@@ -4029,7 +4029,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 					if (!(vehicle->unk20 & 0x10)) {
 						D_801591AC = 2;
 						D_80159316 = D_80149440;
-					} else func_8001A650_1B250(10);
+					} else ShowMessage(10);
 				}
 				continue;
 			} else if (vehicle->unk1A == 14 && (currentControllerStates[0].button & 0x2000) && vehicle->unk3C != 0) {
@@ -4678,7 +4678,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 			sp4C = func_800FB014_109FC4(arg0);
 			sp50 = func_800FB098_10A048(arg0);
 
-			func_800C541C_D43CC((s16)(((sp48 % sp5E) + arg0->unk0) - (sp5E >> 1)), arg1, (s16)(((sp4A % sp5E) + arg0->unk4) - (sp5E >> 1)), sp4C,
+			CreateSparksEffect((s16)(((sp48 % sp5E) + arg0->unk0) - (sp5E >> 1)), arg1, (s16)(((sp4A % sp5E) + arg0->unk4) - (sp5E >> 1)), sp4C,
 				0x4B, sp50, 0x5A, 0x64, sqrtf((f32)(sp62 + sp60)) / 3, 3, 0xB4, 0xA0, 0x3C);
 		}
 
@@ -5904,7 +5904,7 @@ void func_8010C14C_11B0FC(void) {
 	switch (state) {
 		case 0:
 			D_80159312 = 0;
-			func_8001A650_1B250(8);
+			ShowMessage(8);
 			D_8013B934_14A8E4 = 1000;
 			func_800153D8_15FD8(0xD0);
 			state++;
@@ -6836,7 +6836,7 @@ void func_8010F218_11E1C8(void) {
 
 			if (vehicle->unk1A == 0) {
 				if (D_8015931A == 0xC8) {
-					func_8001A650_1B250(5);
+					ShowMessage(5);
 					vehicle = D_80052B34;
 				}
 			} else if (D_8015931A < 0xC8) {
@@ -7466,9 +7466,9 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 									}
 									if (arg2 != 0) { return 7; }
 					if (func_80076088_85038(D_80158BD0[D_80158E80[temp_s7]]) == 0) {
-						if (D_80158BD0[D_80158E80[temp_s7]] == 3) { func_8001A650_1B250(0xD6); return 7; }
+						if (D_80158BD0[D_80158E80[temp_s7]] == 3) { ShowMessage(0xD6); return 7; }
 										if (((currentLevel != 1) || (var_s2->unk1A != 0x12)) && ((currentLevel != 4) || (var_s2->unk1A != 0x12)) && (var_s2->unk1A != 0x13)) {
-											func_8001A650_1B250(0x12);
+											ShowMessage(0x12);
 										}
 										return 7;
 									}

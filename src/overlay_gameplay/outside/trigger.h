@@ -5,7 +5,7 @@
 void func_800AE2C0_BD270(void);
 s16 func_800AE300_BD2B0(Unk80222A78 *arg0);
 void func_800AE3AC_BD35C(Unk80222A78 *arg0);
-s32 func_800AE454_BD404(Unk80222A78 *);
+s32 AddTrigger(Unk80222A78 *);
 void func_800AE588_BD538(void);
 void func_800AE6CC_BD67C(void);
 void func_800AEC34_BDBE4(void *arg0);

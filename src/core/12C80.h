@@ -25,7 +25,7 @@ void func_8001355C_1415C(void);
 void func_8001363C_1423C(void);
 void func_80013684_14284(void);
 void func_800136F0_142F0(void);
-void func_80013720_14320(void);
+void PlayHouseMusic(void);
 void func_80014180_14D80(s8 arg0);
 void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2);
 void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4);

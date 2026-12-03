@@ -516,7 +516,8 @@ void func_8009D900_AC8B0(s16 *arg0, f32 *arg1, s16 arg2) {
 }
 
 // Draw health, fuel, human-count and context bars.
-void func_8009D96C_AC91C(void)
+// US func_8009D96C_AC91C
+void DrawStatusBars(void)
 {
 	s16 blinkFrame;
 	AlienInstance *selectedAlien;

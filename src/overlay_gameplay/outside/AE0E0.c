@@ -543,7 +543,7 @@ void DisplayScanner(void) {
 		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 		gSPSetGeometryMode(D_8005BB2C++, G_SHADING_SMOOTH);
 
-		func_8009D96C_AC91C();
+		DrawStatusBars();
 		func_8001A130_1AD30(0x4A - D_8014F1FA, D_80068088 - 0x50);
 
 		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->unk1A != 0)) {
@@ -583,7 +583,7 @@ void DisplayScanner(void) {
 			D_8014ED54 = 0;
 		}
 
-		func_8001A828_1B428();
+		DrawMessages();
 		func_8013AF58_149F08();
 		func_8009FB58_AEB08();
 

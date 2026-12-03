@@ -462,7 +462,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 					alienTypes[typeIndex].unk22,
 					(s16)(((f32)cosDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->unk24 + ((Unk8014DD50 *)&D_8014DD50[nextNode])->unk4),
 					&x, &y, &z);
-				func_800C56A4_D4654((s16)x, (s16)y, (s16)z, 0x8C, 0xF, 3, 0x28);
+				CreateRadialSparksEffect((s16)x, (s16)y, (s16)z, 0x8C, 0xF, 3, 0x28);
 			}
 			if (result == 4) {
 				originalTypeValue = alienTypes[typeIndex].unk24;

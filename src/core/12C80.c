@@ -770,7 +770,8 @@ void *func_80012834_13434(void *arg0) {
 	}
 }
 
-void func_8001286C_1346C(void) {
+// US func_8001286C_1346C
+void PrintActiveSounds(void) {
 	Unk8006AA80Node *node;
 
 	osSyncPrintf("Sounds playing");
@@ -1129,7 +1130,8 @@ void func_800136F0_142F0(void) {
 }
 
 /* Cycle the house music variation. The index is function-private data. */
-void func_80013720_14320(void)
+// US func_80013720_14320
+void PlayHouseMusic(void)
 {
 	static u8 D_80033C88_34888 = 0;
 	s8 index;

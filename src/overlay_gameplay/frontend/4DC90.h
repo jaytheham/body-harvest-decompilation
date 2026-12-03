@@ -1,13 +1,13 @@
 #ifndef OVERLAY_GAMEPLAY_FRONTEND_4DC90_H
 #define OVERLAY_GAMEPLAY_FRONTEND_4DC90_H
 
-void func_80080588_50A38(u8 arg0);
+void SetFrontendLighting(u8 arg0);
 void func_8007D7E0_4DC90();
 s32 func_8007D91C_4DDCC(u8 arg0);
 void func_8007EA0C_4EEBC(s32* arg0);
-s32 func_8007E12C_4E5DC(void);
+s32 ProcessFrontendMovieEvents(void);
 void func_8007EB98_4F048(void);
-void func_8007EBB8_4F068(void);
+void SetupFrontendCamera(void);
 s32 func_8007EEE0_4F390(void);
 void func_8007F188_4F638(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, s16 arg3, u16 arg4, u16 arg5, s16 arg6);
 void func_8007F3EC_4F89C(FrontendStruct* arg0);
@@ -25,7 +25,7 @@ void func_80081FF0_524A0(void);
 void func_80082074_52524(void);
 void func_800801BC_5066C(Unk800801BCEntry* arg0, u8 arg1);
 void func_80081290_51740(void);
-void* func_8008035C_5080C(FrontendStreamSlot* arg0, AnimChannelState* arg1, FrontendStreamHeader* arg2, s32 arg3, u8 arg4);
+void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, FrontendStreamHeader* arg2, s32 arg3, u8 arg4);
 void func_80080AD4_50F84(FrontendStreamSlot *arg0, AnimChannelState *arg1, u8 arg2);
 void func_80080B80_51030(s32 *arg0, s16 *arg1, s16 *arg2, s32 *arg3);
 void func_8007EE0C_4F2BC(FrontendCamEntry* arg0);

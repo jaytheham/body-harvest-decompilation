@@ -134,7 +134,7 @@ void func_80073DC0_82D70(s32 arg0) {
 				break;
 
 			case 8:
-				func_80018D7C_1997C((u16)(currentLevel * 50 - (0x32 - entry->args[0])));
+				PlayDialogue((u16)(currentLevel * 50 - (0x32 - entry->args[0])));
 				break;
 		}
 
@@ -344,7 +344,8 @@ void func_80074768_83718(void) {
 }
 
 // AI - Read weighted random object table and select entry
-void func_800747A8_83758(void)
+// US func_800747A8_83758
+void ParseRandomObject(void)
 {
 	s32 sum;
 	s32 randomValue;
@@ -423,7 +424,8 @@ void func_80074970_83920(void)
 
 // readMissionInfo
 // AI - Read mission info entries with type flags
-void func_80074B2C_83ADC(void) {
+// US func_80074B2C_83ADC
+void ParseMissionInfo(void) {
 	MissionInfo *entry;
 	u8 cmd;
 
@@ -523,7 +525,8 @@ void ParseGameConditions(void) {
 
 // readMissionConditions
 // AI - Read mission conditions and link to mission IDs
-void func_80074FA8_83F58(void) {
+// US func_80074FA8_83F58
+void ParseMissionConditions(void) {
 	s32 count;
 	u8 cmd;
 
@@ -647,7 +650,8 @@ void func_800752D8_84288(void)
 }
 
 // AI - Read dialogue condition entries from stream
-void func_800753A0_84350(void)
+// US func_800753A0_84350
+void ParseMissionMessages(void)
 {
 	u8 *temp;
 	s32 i;
@@ -781,7 +785,7 @@ void ParseMissionFile(void) {
 	if (func_80074558_83508() == 0xB0) {
 		do {
 			func_80074500_834B0();
-			func_800747A8_83758();
+			ParseRandomObject();
 		} while (func_80074558_83508() == 0xB0);
 	}
 
@@ -799,8 +803,8 @@ void ParseMissionFile(void) {
 				func_800078CC_84CC(D_80149B48, &D_8004D15C);
 			}
 
-			func_80074B2C_83ADC();
-			func_80074FA8_83F58();
+			ParseMissionInfo();
+			ParseMissionConditions();
 
 			if (func_80074558_83508() == 0x84) {
 				func_80074500_834B0();
@@ -826,7 +830,7 @@ void ParseMissionFile(void) {
 	}
 
 	func_80074500_834B0();
-	func_800753A0_84350();
+	ParseMissionMessages();
 	func_80074500_834B0();
 	func_80075574_84524();
 
@@ -1217,7 +1221,7 @@ s32 func_8007643C_853EC(s32 arg0)
 		case 0x64:
 			if (func_800078B8_84B8(arg0, &D_8004D15C) == 0)
 			{
-				func_8001A650_1B250(0xB);
+				ShowMessage(0xB);
 			}
 			break;
 		case 0x6E:
@@ -1264,7 +1268,7 @@ s32 func_800765C4_85574(s32 arg0)
 		case 0x64:
 			if (func_800078B8_84B8(arg0, &D_8004D15C) == 0)
 			{
-				func_8001A650_1B250(0xC);
+				ShowMessage(0xC);
 			}
 			break;
 		case 0x6E:

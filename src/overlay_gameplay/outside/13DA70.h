@@ -3,9 +3,9 @@
 
 void func_8012EBC0_13DB70(u8 *arg0, u8 *arg1, u8 *arg2);
 void DrawEndOfLevelScreen(void);
-void func_801306C4_13F674(u8 *arg0);
+void DrawEndOfLevelDestroyedBonus(u8 *arg0);
 void DrawEndOfLevelBonus(void);
-void func_80131280_140230(u8 *arg0);
+void DrawEndOfLevelTotalScore(u8 *arg0);
 s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 arg4, s32 arg5);
 void func_8012FE6C_13EE1C(s16);
 void func_8012F2DC_13E28C(u8 *src, u8 *dst, s32 increment);

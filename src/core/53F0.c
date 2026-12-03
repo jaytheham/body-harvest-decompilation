@@ -860,7 +860,7 @@ void func_800072CC_7ECC(u64 arg0) {
 		D_80052A98[currentLevel - 1].humansKilled = D_8004816A;
 		D_80052A98[currentLevel - 1].secondsElapsed = D_80052A90 / 1000U;
 		D_800476A0 = 1;
-		func_8001A650_1B250(2);
+		ShowMessage(2);
 		return;
 	}
 	D_8004DC48.unk0 |= 1ULL << arg0;
@@ -976,10 +976,11 @@ void func_80007570_8170(void)
 	D_80052A98[currentLevel - 1].secondsElapsed = 0;
 }
 
-void func_80007690_8290(void) {
+// US func_80007690_8290
+void IncrementObjective(void) {
 	D_80048030 = D_80048030 + 1;
 	osSyncPrintf("Increment objective %d\n", D_80048030);
-	func_8001A650_1B250(1);
+	ShowMessage(1);
 }
 
 // US func_800076D4_82D4
@@ -987,7 +988,7 @@ void SetObjective(s32 arg0) {
 	osSyncPrintf("Set objective %d\n", arg0);
 	if (D_80048030 < arg0) {
 		D_80048030 = (u8) arg0;
-		func_8001A650_1B250(1);
+		ShowMessage(1);
 	}
 }
 
@@ -1043,7 +1044,8 @@ void func_800078E4_84E4(s32 arg0, s32 *arg1) {
 	*arg1 &= ~(1 << arg0);
 }
 
-void func_80007900_8500(u8 *arg0) {
+// US func_80007900_8500
+void PrintGameConditionObject(u8 *arg0) {
 	switch (arg0[0]) {
 		case 0x98:
 			osSyncPrintf(" player");
@@ -1062,7 +1064,7 @@ void func_80007900_8500(u8 *arg0) {
 			break;
 		case 0xAF:
 			osSyncPrintf(" random object %d (", arg0[1]);
-			func_80007900_8500(&D_8004D180[arg0[1]].opcode);
+			PrintGameConditionObject(&D_8004D180[arg0[1]].opcode);
 			osSyncPrintf(" )");
 			break;
 		default:
@@ -1080,44 +1082,44 @@ void PrintGameCondition(u8 *arg0) {
 			osSyncPrintf(" it's never so");
 			break;
 		case 0x89:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is less than %d tiles from", arg0[6]);
-			func_80007900_8500(&arg0[3]);
+			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x8A:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is less than %d tiles from", arg0[6]);
-			func_80007900_8500(&arg0[3]);
+			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x8C:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is damaged");
 			break;
 		case 0x8D:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is not damaged");
 			break;
 		case 0xB1:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is not burning");
 			break;
 		case 0x8E:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is destroyed");
 			break;
 		case 0x8F:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is not destroyed");
 			break;
 		case 0x91:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is inside");
-			func_80007900_8500(&arg0[3]);
+			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x92:
-			func_80007900_8500(arg0);
+			PrintGameConditionObject(arg0);
 			osSyncPrintf(" is not inside");
-			func_80007900_8500(&arg0[3]);
+			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x95:
 			osSyncPrintf(" mission %d has been completed", arg0[6]);
@@ -1148,7 +1150,8 @@ void PrintGameCondition(u8 *arg0) {
 	}
 }
 
-void func_80007C78_8878(u8 *arg0) {
+// US func_80007C78_8878
+void PrintConditionReasons(u8 *arg0) {
 	s32 i;
 	u8 *ptr;
 
@@ -1323,7 +1326,8 @@ int func_800081D4_8DD4(u8 *arg0) {
 	}
 }
 
-s32 func_80008478_9078(void) {
+// US func_80008478_9078
+s32 CheckForCutscenes(void) {
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C(0xB) != 0) && (D_80052554 >= 0x401)) {
 		return 1;
 	}
@@ -1432,7 +1436,7 @@ void guess_checkMissions(void) {
 								continue;
 							case 0:
 								osSyncPrintf("Playing daisy message %d\n", entry->unk4 + 1);
-								func_80018D7C_1997C(entry->unk4);
+								PlayDialogue(entry->unk4);
 								D_8004D350[entry->unk2 * 9] = 0xB2;
 								D_8004DC40 = -1;
 								entry->unk0 = 0;

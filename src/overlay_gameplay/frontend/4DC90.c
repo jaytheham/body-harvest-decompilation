@@ -69,7 +69,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 		}
 	}
 
-	fadeState = func_8007E12C_4E5DC();
+	fadeState = ProcessFrontendMovieEvents();
 	i = 0;
 	one = 1.0f;
 	while (i < D_800D7A58) {
@@ -97,7 +97,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 	}
 
 	func_80081FF0_524A0();
-	func_8007EBB8_4F068();
+	SetupFrontendCamera();
 	func_8008FDF0_602A0();
 	if (!fadeState) {
 		func_8007EB98_4F048();
@@ -200,7 +200,8 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 	return D_80094998_64E48;
 }
 
-s32 func_8007E12C_4E5DC(void) {
+// US func_8007E12C_4E5DC
+s32 ProcessFrontendMovieEvents(void) {
 	Unk8007E12CEntry8* entry;
 	FrontendMovieResource* argEntry;
 	Unk80080530_Dst* dst;
@@ -224,7 +225,7 @@ s32 func_8007E12C_4E5DC(void) {
 					dst = &D_800D7A1C[argEntry->objectIndex];
 					dst->unk8 = AllocateAnimationBuffer(argEntry->stream->frameCount);
 					dst->unk29 = argEntry->flags;
-					func_8008035C_5080C(dst->unk8, (AnimChannelState*)&D_800D7B10[dst->unk18], argEntry->stream, 1, dst->unk19);
+					LoadAnimationBuffer(dst->unk8, (AnimChannelState*)&D_800D7B10[dst->unk18], argEntry->stream, 1, dst->unk19);
 					break;
 				case 1:
 					D_80094930_64DE0 = 1;
@@ -474,7 +475,8 @@ void func_8007EB98_4F048(void) {
 void func_8007EBB0_4F060(void) {
 }
 
-void func_8007EBB8_4F068(void) {
+// US func_8007EBB8_4F068
+void SetupFrontendCamera(void) {
 	u16 perspNorm;
 	volatile s32 pad[4];
 
@@ -1001,7 +1003,8 @@ void func_800801BC_5066C(Unk800801BCEntry* arg0, u8 arg1) {
 }
 
 // Called during start movie, mostly before scene changes
-void* func_8008035C_5080C(FrontendStreamSlot* arg0, AnimChannelState* arg1, FrontendStreamHeader* arg2, s32 arg3, u8 arg4) {
+// US func_8008035C_5080C
+void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, FrontendStreamHeader* arg2, s32 arg3, u8 arg4) {
 	u8 i;
 	s32 copiedCount;
 	s32 byteOffset;
@@ -1061,7 +1064,8 @@ void func_80080530_509E0(Unk80080530_Src* arg0) {
 }
 
 // ambient light ?
-void func_80080588_50A38(u8 arg0) {
+// US func_80080588_50A38
+void SetFrontendLighting(u8 arg0) {
 	Unk80080588Entry5 *selection;
 	u8 color;
 	u8 i;

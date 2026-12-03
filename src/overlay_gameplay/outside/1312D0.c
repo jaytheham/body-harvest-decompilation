@@ -293,7 +293,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 
 				func_800DEA08_ED9B8(sp70, sp6E, sp6C, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
 				func_800DE9B8_ED968(sp70, sp6E, sp6C, 0x64);
-				func_800C541C_D43CC(sp70, sp6E, sp6C, (s8)(s32)(((-arg5) / 2)), -0x28, (s32)(negArg7 / 2), 0x1E, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
+				CreateSparksEffect(sp70, sp6E, sp6C, (s8)(s32)(((-arg5) / 2)), -0x28, (s32)(negArg7 / 2), 0x1E, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 
 				sp70 = (s16)(s32)(entry->unk0 + (arg5 / 2));
 				sp6E = (s16)(s32)(entry->unk4 + (arg6 / 2));
@@ -309,7 +309,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 				
 				negArg7 = -arg7;
 				func_800DEA08_ED9B8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
-				func_800C541C_D43CC((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
+				CreateSparksEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 				func_800DE9B8_ED968((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x64);
 			} else if (entry->unk20 == 0x28) {
 			}
@@ -415,11 +415,11 @@ void func_801238DC_13288C(s16 arg0) {
 
 		switch (buildingIndex - 0x5C) {
 			case 5:
-				func_800D76A8_E6658(D_8015EB90[arg0].unk2C);
+				KillMiniPhotonEffect(D_8015EB90[arg0].unk2C);
 				break;
 			case 4:
 			case 7:
-				func_800D7FB4_E6F64(D_8015EB90[arg0].unk2C);
+				KillFireBallEffect(D_8015EB90[arg0].unk2C);
 				break;
 			case 0:
 				func_800D4A78_E3A28(D_8015EB90[arg0].unk2C);
@@ -501,7 +501,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	{
 		osSyncPrintf(D_80145088_154038);
 		// Create nuke
-		func_800D6ADC_E5A8C(arg0->unk0, arg0->unk2, arg0->unk4, 5);
+		CreateNukeEffect(arg0->unk0, arg0->unk2, arg0->unk4, 5);
 		// If player is in a vehicle
 		if (D_80052B34->unk1A != 0)
 		{
@@ -2428,13 +2428,13 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				}
 
 				if ((spE6 == 0xD) || (spE6 == 0xE)) {
-					func_800C541C_D43CC((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
+					CreateSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0x73, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xC8, 0x50, 0x64);
 				}
 
 				if ((spE6 == 0xF) || (spE6 == 0x10)) {
-					func_800C541C_D43CC((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
+					CreateSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0xFF, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xFF, 0xFF, 0x96);
 				}

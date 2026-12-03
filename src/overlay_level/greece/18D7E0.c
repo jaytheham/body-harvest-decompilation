@@ -523,7 +523,7 @@ void func_802D4CD0_18D7E0(s32 arg0, s32 arg1) {
 		func_802D6D20_18F830();
 		break;
 	case 0x44:
-		func_80007690_8290();
+		IncrementObjective();
 		break;
 	default:
 		osSyncPrintf("Unwritten Greece Function %d\n", arg0);
@@ -556,7 +556,7 @@ void func_802D4ECC_18D9DC(void) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
 	if (IsPlayerWithinXTilesOf(-0x1A, -0x26, 2) != 0) {
-		func_80018D7C_1997C(0x100);
+		PlayDialogue(0x100);
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
 	if (D_80052B34->unk1A != 0) {
@@ -593,7 +593,7 @@ void ExecuteAirportTraining(void) {
 			D_802DE462 = D_80052B34 - vehicleInstances;
 		}
 		if (D_802DE460 == 0x48) {
-			func_80018D7C_1997C(0xE8);
+			PlayDialogue(0xE8);
 			buildingInstances[12].door2InteriorId = 0x77; // change hangar building door to empty room without trainer
 		}
 		if (D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE) { // advance mission when plane lifts off
@@ -604,7 +604,7 @@ void ExecuteAirportTraining(void) {
 
 	case 1:
 		if (D_802DE460 == 0x14) {
-			func_80018D7C_1997C(0xE9); // trainer dialogue
+			PlayDialogue(0xE9); // trainer dialogue
 			D_8004DC58 = 2;
 		}
 		break;
@@ -623,7 +623,7 @@ void ExecuteAirportTraining(void) {
 		break;
 
 	case 3:
-		func_80018D7C_1997C(0xEA);// trainer dialogue
+		PlayDialogue(0xEA);// trainer dialogue
 		D_8004DC58 = 2;
 		break;
 
@@ -639,7 +639,7 @@ void ExecuteAirportTraining(void) {
 			D_80158BD0[D_802DE462] = 2;
 		}
 		if (D_802DE460 == 0x14) {
-			func_80018D7C_1997C(0xEB);
+			PlayDialogue(0xEB);
 		}
 		if (!(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE)) {
 			D_8004DC58 = 6;
@@ -656,7 +656,7 @@ void ExecuteAirportTraining(void) {
 
 	case 7:
 		if (D_802DE460 == 0x14) {
-			func_80018D7C_1997C(0xEC); // dialogue
+			PlayDialogue(0xEC); // dialogue
 			DequeueCallback(ExecuteAirportTraining); // end mission
 			func_800072CC_7ECC(0x1E);
 			D_80159320 &= ~0x400000;
@@ -765,7 +765,7 @@ void ExecuteAmbulanceOnBridge(void) {
 	}
 	D_802DE466 = D_802DE466 + 1;
 	if (D_802DE466 == 0x9C4 && D_80048030 == 0xF) {
-		func_80007690_8290();
+		IncrementObjective();
 	}
 }
 
@@ -1039,7 +1039,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		func_800072CC_7ECC(0x28);
 		func_800073B8_7FB8(0x2A);
 		D_80159DDF = 0xFF;
-		func_80079910_888C0(D_80157F94);
+		RemoveAlien(D_80157F94);
 		return 1;
 
 	default:
@@ -2186,7 +2186,7 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				}
 				func_80128428_1373D8(alienInst, turnSpeed, type->unk2E, type->unk30, &sp5C, &sp58, &sp54);
 				func_800DEE5C_EDE0C(sp5C, (sp58 + 5), sp54, 0x50, 0x14);
-				func_800C541C_D43CC(sp5C, sp58, sp54, 0, -1, 0, 0x64, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0x80);
+				CreateSparksEffect(sp5C, sp58, sp54, 0, -1, 0, 0x64, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0x80);
 				func_800DEA08_ED9B8(sp5C, sp58, sp54, 0x96, 8, 6, 0x28, 0xC8, 0xA6, 0x85, 0x2F);
 				func_80135D44_144CF4(sp5C, sp58, sp54, 3.0f);
 				state = alienInst->unk36;
@@ -2640,7 +2640,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 			func_80128504_1374B4(&alienInstances[arg0], 1, &sp88, &sp84, &sp80);
 			func_800DEE5C_EDE0C(sp88, sp84 + 5, sp80, 0x50, 0xA);
 			func_800DEA08_ED9B8(sp88, sp84, sp80, 0x1C2, 8, 6, 0x28, 0xDC, 0xA6, 0x85, 0x2F);
-			func_800C541C_D43CC(sp88, sp84, sp80, 0, 0x7F, 0, 0x78, 0xFF, 0x3C, 0x14, 0x6A, 0x53, 0);
+			CreateSparksEffect(sp88, sp84, sp80, 0, 0x7F, 0, 0x78, 0xFF, 0x3C, 0x14, 0x6A, 0x53, 0);
 			func_80137468_146418(arg0, 0x259);
 			func_80135D44_144CF4(sp88, sp84, sp80, 5.0f);
 			if (func_800879A4_96954(arg0, 0x50, 1))
@@ -2651,7 +2651,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 					func_80137468_146418(arg0, 0x258);
 					sp70 = ((f32)sins(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
 					randomBase = -(((f32)coss(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-					func_800C541C_D43CC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+					CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					return 1;
 				}
 			}
@@ -2716,7 +2716,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				func_80102D00_111CB0(D_80052B34, sp94 / 20.0f, sp98, sp90 / 20.0f);
 				sp70 = ((f32)sins(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
 				randomBase = -(((f32)coss(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-				func_800C541C_D43CC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+				CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 				D_80052B34->unk22 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				D_80052B34->unk24 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				D_80052B34->unk26 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);

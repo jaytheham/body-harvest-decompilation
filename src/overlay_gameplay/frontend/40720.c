@@ -312,7 +312,8 @@ void func_800704DC_4098C(void)
 	} while (var_v1--);
 }
 
-void func_80070514_409C4(s16 arg0)
+// US func_80070514_409C4
+void AddInterfaceItem(s16 arg0)
 {
 	s32 var_v1 = 42;
 	InterfaceItem *temp_a0;
@@ -591,7 +592,7 @@ void func_80070C64_41114(s16 arg0, s16 arg1, s16 arg2)
 		temp_v0 = arg2 >> 3;
 		if (temp_v0 < arg1)
 		{
-			func_80070514_409C4((s16)((temp_v0 ^ 0) + arg0));
+			AddInterfaceItem((s16)((temp_v0 ^ 0) + arg0));
 		}
 	}
 }
@@ -3041,7 +3042,7 @@ s32 ShowDeleteSaveSlotScreen(void)
 	func_800708B8_40D68(1);
 	func_800708B8_40D68(5);
 	func_800708B8_40D68(6);
-	func_80070514_409C4(0x33);
+	AddInterfaceItem(0x33);
 
 	currentSaveFileIndex = 0;
 	i = currentSaveFileIndex;
@@ -3141,7 +3142,7 @@ s32 ShowCopySaveSlotScreen(void)
 	func_800708B8_40D68(1);
 	func_800708B8_40D68(5);
 	func_800708B8_40D68(6);
-	func_80070514_409C4(0x34);
+	AddInterfaceItem(0x34);
 	*indexPointer = 0;
 
 	i = currentSaveFileIndex;
@@ -3230,7 +3231,7 @@ s32 ShowCopySaveSlotScreen(void)
 	{
 		state = 1;
 		func_800708B8_40D68(0x34);
-		func_80070514_409C4(0x35);
+		AddInterfaceItem(0x35);
 
 		do
 		{
@@ -3667,14 +3668,14 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 		D_80047FA8[i] = 0x20;
 	} while (i--);
 
-	func_80070514_409C4(0x15);
+	AddInterfaceItem(0x15);
 	D_800909B0[50].unk0 = 0xA0; D_800909B0[50].xCoord = 0x88;
 	D_800909B0[50].unk4 = 0xD2; D_800909B0[50].yCoord = 0xC2;
 	D_800909B0[50].unkC = 0x30;
 	D_800909B0[50].unkA = 0;
 	D_800909B0[50].unk10 = 0x23;
 	D_800909B0[50].unkE = 0;
-	func_80070514_409C4(0x32);
+	AddInterfaceItem(0x32);
 	func_80070BD8_41088(0x16, 0x2F);
 	func_80070AEC_40F9C(0x30, 0x31);
 	D_800909B0[22].unk1C = 1;
@@ -3685,10 +3686,10 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 		changed = 0;
 
 		if ((frameCounter < 0x1C) && ((frameCounter & 3) == 0)) {
-			func_80070514_409C4((frameCounter >> 2) + 0x16);
-			func_80070514_409C4(0x23 - (frameCounter >> 2));
-			func_80070514_409C4((frameCounter >> 2) + 0x24);
-			func_80070514_409C4(0x31 - (frameCounter >> 2));
+			AddInterfaceItem((frameCounter >> 2) + 0x16);
+			AddInterfaceItem(0x23 - (frameCounter >> 2));
+			AddInterfaceItem((frameCounter >> 2) + 0x24);
+			AddInterfaceItem(0x31 - (frameCounter >> 2));
 		}
 
 		if (nameLength == 0) {
@@ -3786,7 +3787,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 			D_800909B0[50].unkC = textWidth;
 
 			GetInterfaceItemById(0x32)->unk16 = 0;
-			func_80070514_409C4(0x32);
+			AddInterfaceItem(0x32);
 			GetInterfaceItemById(0x32)->unk28 = 0x64;
 		}
 
@@ -5748,8 +5749,8 @@ s32 ShowInventoryScreen(void) {
 					func_800708B8_40D68(0x49);
 					menuWarmup = 0;
 					func_800708B8_40D68(0x4A);
-					func_80070514_409C4(0x4D);
-					func_80070514_409C4(0x4B);
+					AddInterfaceItem(0x4D);
+					AddInterfaceItem(0x4B);
 					D_800D74A4 = 0x4B;
 					GetInterfaceItemById(0x48)->unk1C = 2;
 					func_800153D8_15FD8(0xC8);
@@ -5759,8 +5760,8 @@ s32 ShowInventoryScreen(void) {
 					func_800708B8_40D68(0x48);
 					menuWarmup = 0;
 					func_800708B8_40D68(0x4A);
-					func_80070514_409C4(0x4E);
-					func_80070514_409C4(0x4C);
+					AddInterfaceItem(0x4E);
+					AddInterfaceItem(0x4C);
 					GetInterfaceItemById(0x49)->unk1C = 2;
 					D_800D74A4 = 0x4C;
 					func_800153D8_15FD8(0xC8);
@@ -5770,8 +5771,8 @@ s32 ShowInventoryScreen(void) {
 					func_800708B8_40D68(0x4D);
 					menuWarmup = 0;
 					func_800708B8_40D68(0x4B);
-					func_80070514_409C4(0x49);
-					func_80070514_409C4(0x4A);
+					AddInterfaceItem(0x49);
+					AddInterfaceItem(0x4A);
 					D_800D74A4 = 0x48;
 					GetInterfaceItemById(0x48)->unk1C = 1;
 					selection = 0;
@@ -5782,8 +5783,8 @@ s32 ShowInventoryScreen(void) {
 					func_800708B8_40D68(0x4E);
 					menuWarmup = 0;
 					func_800708B8_40D68(0x4C);
-					func_80070514_409C4(0x48);
-					func_80070514_409C4(0x4A);
+					AddInterfaceItem(0x48);
+					AddInterfaceItem(0x4A);
 					D_800D74A4 = 0x49;
 					GetInterfaceItemById(0x49)->unk1C = 1;
 					selection = 0;

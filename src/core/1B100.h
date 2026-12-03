@@ -5,9 +5,9 @@
 void func_8001A500_1B100(s32);
 void func_8001A54C_1B14C(u8 *arg0);
 void func_8001A598_1B198(u8 *arg0);
-void func_8001A650_1B250(s16);
+void ShowMessage(s16);
 s32 func_8001A7A0_1B3A0(s16);
-void func_8001A828_1B428(void);
+void DrawMessages(void);
 
 extern MessageEntry D_800344B0_350B0[];
 extern u8 D_8006C580[]; // comms ring buffer (8 entries x 0x28 bytes)

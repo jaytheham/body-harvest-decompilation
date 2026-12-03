@@ -1024,7 +1024,7 @@ void func_8008D900_1759C0(void) {
 			}
 		}
 	}
-	func_8001A828_1B428();
+	DrawMessages();
 	gDPPipeSync(D_8005BB2C++);
 	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);

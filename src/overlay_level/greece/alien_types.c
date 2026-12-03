@@ -96,7 +96,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		func_80089574_98524, /* unk5C */
+		OnDeathHandlerHuman, /* unk5C */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x02] */

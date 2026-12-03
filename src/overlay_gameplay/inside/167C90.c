@@ -23,7 +23,7 @@ void func_8007FBD0_167C90(void) {
 	D_800E7398 = 0;
 	D_800E73DE = D_800E73DF = 1;
 	D_80047F80 = 0;
-	func_800808D0_168990();
+	InitInsideCamera();
 	D_800E742C = 0;
 	D_800E7480 = 0;
 	D_800E7390 = 0;
@@ -52,7 +52,7 @@ void func_8007FC74_167D34(void) {
 	}
 
 	if ((D_800E73DE == 1) && (D_800E73DF == 4)) {
-		func_800808D0_168990();
+		InitInsideCamera();
 	}
 
 	switch (D_800E73DF - 1) {
@@ -73,7 +73,7 @@ void func_8007FC74_167D34(void) {
 		case 1:
 			func_80080770_168830();
 		case 4: // Debug camera
-			func_80081764_169824();
+			UpdateInsideDebugCamera();
 			break;
 
 		case 5:
@@ -275,7 +275,8 @@ void func_800808AC_16896C(void) { D_800E73DF = 2; }
 void func_800808BC_16897C(void) { D_800E73DF = D_80047F80; }
 
 // AI - Initialize camera orbit parameters (yaw, pitch, distance) and position
-void func_800808D0_168990(void) {
+// US func_800808D0_168990
+void InitInsideCamera(void) {
 	D_800E73E0 = 0xC000 - D_800E6A86;
 	D_800E73E8 = 144.0f;
 	D_800E73E4 = 0xB60;
@@ -646,7 +647,8 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 }
 
 // AI - Debug/free camera: controller 2 manually controls camera position and rotation
-void func_80081764_169824(void)
+// US func_80081764_169824
+void UpdateInsideDebugCamera(void)
 {
 	s32 buttons;
 
@@ -831,7 +833,8 @@ void func_80081E90_169F50(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 // AI - Render an ASCII debug map showing collision grid, player position, and camera markers
-void func_80081F98_16A058(void) {
+// US func_80081F98_16A058
+void PrintInsideDebugMap(void) {
 	s16 playerX;
 	s16 playerY;
 	s32 row;

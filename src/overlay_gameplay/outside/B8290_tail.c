@@ -1289,7 +1289,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		alienInstances[arg0].unk20 &= ~ALIEN_FLAG_UNKD;
 		if (alienInstances[arg0].unk2C == 0x1E0)
 		{
-			func_80018D7C_1997C(0xDE);
+			PlayDialogue(0xDE);
 		}
 
 		if (alienInstances[arg0].unk2C == 0x1CC)
@@ -1308,7 +1308,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 			{
 				if (D_8013D910_14C8C0[0] == 0)
 				{
-					func_80018D7C_1997C(0xDF);
+					PlayDialogue(0xDF);
 					D_8013D910_14C8C0[0] = 1;
 				}
 			}

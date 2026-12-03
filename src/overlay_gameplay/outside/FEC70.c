@@ -523,19 +523,19 @@ void func_800F1004_FFFB4(void) {
 	if ((D_80157FD0 == 0x32) && (D_80047F9C != 5)) {
 		switch (currentLevel) {
 			case LEVEL_GREECE:
-				func_80018D7C_1997C(0xFF);
+				PlayDialogue(0xFF);
 				break;
 			case LEVEL_JAVA:
-				func_80018D7C_1997C(0xE2);
+				PlayDialogue(0xE2);
 				break;
 			case LEVEL_AMERICA:
-				func_80018D7C_1997C(0xFA);
+				PlayDialogue(0xFA);
 				break;
 			case LEVEL_SIBERIA:
-				func_80018D7C_1997C(0xE6);
+				PlayDialogue(0xE6);
 				break;
 			case LEVEL_COMET:
-				func_80018D7C_1997C(0xFA);
+				PlayDialogue(0xFA);
 				break;
 		}
 
@@ -627,9 +627,9 @@ s32 func_800F1134_1000E4(void) {
 			y = D_80157FA4->yCoord;
 			focusX = D_80157FA4->xCoord;
 			focusZ = D_80157FA4->zCoord;
-			D_80157FD2 = func_800CD1F8_DC1A8(effectX0, y, effectZ0, 0, -35, 0);
-			D_80157FD4 = func_800CD1F8_DC1A8(effectX1, y, effectZ1, 0, -35, 0);
-			D_80157FD6 = func_800CD1F8_DC1A8(effectX2, y, effectZ2, 0, -35, 0);
+			D_80157FD2 = CreateJetStreamEffect(effectX0, y, effectZ0, 0, -35, 0);
+			D_80157FD4 = CreateJetStreamEffect(effectX1, y, effectZ1, 0, -35, 0);
+			D_80157FD6 = CreateJetStreamEffect(effectX2, y, effectZ2, 0, -35, 0);
 			func_80135D44_144CF4(focusX, y, focusZ, 3.0f);
 			func_800DF9C8_EE978(effectX0, y, effectZ0, 0x32, 0, 0);
 			func_800DF9C8_EE978(effectX1, y, effectZ1, 0x32, 0, 0);
@@ -693,7 +693,7 @@ s32 func_800F1134_1000E4(void) {
 			func_800CD390_DC340(D_80157FD5);
 			func_800CD390_DC340(D_80157FD7);
 		}
-		func_800C56A4_D4654(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
+		CreateRadialSparksEffect(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		if (D_80157F8E++ >= 0x33) {
 			D_80157F8E = 0;
 			D_80157F8C = D_80157F8C + 1;
@@ -705,7 +705,7 @@ s32 func_800F1134_1000E4(void) {
 		y = D_80157FA4->yCoord;
 		focusZ = D_80157FA4->zCoord;
 		if (D_80157F8E < 0x1E) {
-			func_800C56A4_D4654(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
+			CreateRadialSparksEffect(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		}
 		if ((D_80157F8E % 0x12) == 0) {
 			func_800D05A8_DF558(focusX, y, focusZ, 0x3E8, 0xFA, 0x64, 0x14);
@@ -927,9 +927,9 @@ int func_800F1DDC_100D8C(void) {
 		if (temp) {
 		}
 
-		D_80157F9E = func_800CD1F8_DC1A8(p3X, buildingInstances[D_80159DDF].yCoord, p3Z, 0, -35, 0);
-		D_80157F9F = func_800CD1F8_DC1A8(maxX, buildingInstances[D_80159DDF].yCoord, maxZ, 0, -35, 0);
-		D_80157FA0 = func_800CD1F8_DC1A8(minX, buildingInstances[D_80159DDF].yCoord, minZ, 0, -35, 0);
+		D_80157F9E = CreateJetStreamEffect(p3X, buildingInstances[D_80159DDF].yCoord, p3Z, 0, -35, 0);
+		D_80157F9F = CreateJetStreamEffect(maxX, buildingInstances[D_80159DDF].yCoord, maxZ, 0, -35, 0);
+		D_80157FA0 = CreateJetStreamEffect(minX, buildingInstances[D_80159DDF].yCoord, minZ, 0, -35, 0);
 
 		if (D_80157F8E++ >= 2) {
 			D_80157F8E = 0;

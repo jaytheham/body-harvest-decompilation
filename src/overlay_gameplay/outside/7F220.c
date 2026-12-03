@@ -821,7 +821,7 @@ void func_80071F28_80ED8(void)
 	}
 	func_80075AA4_84A54();
 	func_800A68CC_B587C();
-	func_8013B688_14A638();
+	UpdateWeaponSelection();
 	func_800BE5C0_CD570();
 	func_800BED30_CDCE0();
 	func_802D4CD0_18D7E0(0x45, 0);
@@ -927,7 +927,7 @@ void doOutsideGameplayLoop(void)
 			func_80071F28_80ED8();
 			func_800A140C_B03BC();
 			func_8000B044_BC44();
-			func_800E8A00_F79B0();
+			GenerateVehicleShadow();
 			D_80052A8C++;
 			break;
 
@@ -937,7 +937,7 @@ void doOutsideGameplayLoop(void)
 			func_80071F28_80ED8();
 			func_800A140C_B03BC();
 			func_8000B044_BC44();
-			func_800E8A00_F79B0();
+			GenerateVehicleShadow();
 			D_80052A8C++;
 			break;
 
@@ -954,7 +954,7 @@ void doOutsideGameplayLoop(void)
 			DrawScene();
 			func_800A140C_B03BC();
 			func_8000B044_BC44();
-			func_800E8A00_F79B0();
+			GenerateVehicleShadow();
 			D_80052A8C++;
 			break;
 
@@ -1049,7 +1049,7 @@ void doOutsideGameplayLoop(void)
 			func_80071F28_80ED8();
 			func_800A140C_B03BC();
 			func_8000B044_BC44();
-			func_800E8A00_F79B0();
+			GenerateVehicleShadow();
 			D_80052A8C++;
 			if (D_80052AD4-- <= 0)
 			{

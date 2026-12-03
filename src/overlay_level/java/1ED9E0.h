@@ -6,7 +6,7 @@ s32 func_802D51F8_1EDF08(void);
 void func_802D5508_1EE218(void);
 void func_802D5590_1EE2A0(void);
 
-void func_802D5ADC_1EE7EC(void);
+void UnloadJavaEvacuees(void);
 void func_802D5E98_1EEBA8(void);
 void func_802D5FE4_1EECF4(void);
 s32 func_802D6338_1EF048(void);
@@ -63,7 +63,7 @@ void func_802D50B0_1EDDC0(void);
 void func_802D5170_1EDE80(void);
 void func_802D5560_1EE270(void);
 void func_802D5A78_1EE788(void);
-void func_802D5BA0_1EE8B0(void);
+void EndJavaEvacuation(void);
 void func_802D5BF8_1EE908(void);
 void func_802D5DE4_1EEAF4(void);
 void func_802D5F98_1EECA8(void);

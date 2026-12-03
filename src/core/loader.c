@@ -109,7 +109,8 @@ void (*__printfunc)(s32, s32) = func_802D4CD0_18D7E0;
 Unk8031C88 D_80031C88_32888 = {0, 0, 0, 0, 0};
 
 // AI - Whole-transfer path of the overlay loader.
-s32 func_8000FFC0_10BC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+// US func_8000FFC0_10BC0
+s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	s32 var_s0;
 	s32 var_s1;
 	s32 var_s2;
@@ -175,7 +176,7 @@ s32 func_8000FFC0_10BC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 func_800101F0_10DF0(s32 arg0, s32 arg1, s32 arg2) {
-	return func_8000FFC0_10BC0(&D_80067F70, arg0, arg1, arg2);
+	return ReadRomData(&D_80067F70, arg0, arg1, arg2);
 }
 
 void func_80010228_10E28(u32 rom_addr, void *dest_buffer) {
@@ -220,7 +221,8 @@ s32 func_800102EC_10EEC(s32 arg0, s32 arg1) {
 	return temp_v0;
 }
 
-s32 func_8001032C_10F2C(s32 arg0, s32 arg1, s32 arg2) {
+// US func_8001032C_10F2C
+s32 LoadMio0Block(s32 arg0, s32 arg1, s32 arg2) {
 	s32 header[6];
 	s32 var_a2;
 
@@ -248,7 +250,7 @@ s32 func_8001032C_10F2C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_80010420_11020(s32 arg0, s32 arg1) {
-	return func_8001032C_10F2C(arg0, arg1, (s32)&D_802B2080);
+	return LoadMio0Block(arg0, arg1, (s32)&D_802B2080);
 }
 
 s32 func_80010444_11044(s32 arg0, s32 arg1, s32 arg2) {
@@ -343,9 +345,9 @@ s32 func_800105F0_111F0(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, u8 arg4, s32
 		if (var_v0 & 0xF) {
 			var_v0 = (var_v0 - (var_v0 & 0xF)) + 0x10;
 		}
-		var_v0 = func_8001032C_10F2C(var_s0, var_v0, var_s2);
+		var_v0 = LoadMio0Block(var_s0, var_v0, var_s2);
 		var_s0 += 0x1400;
-		var_v0 = func_8001032C_10F2C(var_s0, var_v0, var_s2);
+		var_v0 = LoadMio0Block(var_s0, var_v0, var_s2);
 		var_s0 += 0x200;
 	}
 
@@ -660,7 +662,7 @@ void func_80011858_12458(arg0, arg1)
 u8 arg0;
 s32 arg1;
 {
-	if ((u32)(func_8001032C_10F2C(arg1, D_80031C04_32804[arg0 - 1], D_8006AA6C) - D_80031C04_32804[arg0 - 1]) >= 0x30D41U) {
+	if ((u32)(LoadMio0Block(arg1, D_80031C04_32804[arg0 - 1], D_8006AA6C) - D_80031C04_32804[arg0 - 1]) >= 0x30D41U) {
 		osSyncPrintf(" ******************************************\n");
 		osSyncPrintf(" *\n * WARNING: inside textures too large\n *\n");
 		osSyncPrintf(" ******************************************\n");
