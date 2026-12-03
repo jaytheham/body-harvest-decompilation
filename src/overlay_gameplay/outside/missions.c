@@ -928,10 +928,10 @@ void func_80075AA4_84A54(void) {
 						if (func_800078B8_84B8(D_801497C0->unk1, &D_8004D150) != 0) {
 							break;
 						}
-						if (func_800078B8_84B8(D_801497C0->unk1, &D_8004D154) != 0) {
+						if (func_800078B8_84B8(D_801497C0->unk1, &missionCompleteSet) != 0) {
 							break;
 						}
-						if (func_800078B8_84B8(D_801497C0->unk1, &D_8004D158) != 0) {
+						if (func_800078B8_84B8(D_801497C0->unk1, &missionFailSet) != 0) {
 							break;
 						}
 					} else {
@@ -1169,7 +1169,7 @@ void func_800762A8_85258(void(*callback))
 // AI - Activate all secondary mission entries
 void func_800762E0_85290(void)
 {
-	s32 *ptr154 = &D_8004D154;
+	s32 *ptr154 = &missionCompleteSet;
 	s32 *ptr150 = &D_8004D150;
 	{ u8 *entry = &D_801497BA; s32 i = 0x7F; do {
 			if ((entry[0] == 2) && (func_80076208_851B8(entry[1]) != 0))
@@ -1187,7 +1187,7 @@ void func_800762E0_85290(void)
 // AI - Activate all special mission entries
 void func_80076390_85340(void)
 {
-  s32 *ptr158 = &D_8004D158;
+  s32 *ptr158 = &missionFailSet;
   s32 *ptr150 = &D_8004D150;
  { u8 *entry = &D_801497BA; s32 i = 0x7F; do { if ((entry[0] == 3) && (func_80076208_851B8(entry[1]) != 0)) {
 		func_800078E4_84E4(entry[1], ptr150);
@@ -1244,7 +1244,7 @@ s32 func_8007643C_853EC(s32 arg0)
 	}
 
 	func_800078E4_84E4(arg0, &D_8004D150);
-	func_800078CC_84CC(arg0, &D_8004D154);
+	func_800078CC_84CC(arg0, &missionCompleteSet);
 	return 0;
 }
 
@@ -1291,7 +1291,7 @@ s32 func_800765C4_85574(s32 arg0)
 	}
 
 	func_800078E4_84E4(arg0, &D_8004D150);
-	func_800078CC_84CC(arg0, &D_8004D158);
+	func_800078CC_84CC(arg0, &missionFailSet);
 	func_80013460();
 	return 0;
 }
@@ -1305,8 +1305,8 @@ void func_80076754_85704(void)
 	{
 		func_8007643C_853EC(var_s0);
 	} while (var_s0--);
-	D_8004D158 = 0;
-	D_8004D154 = -1;
+	missionFailSet = 0;
+	missionCompleteSet = -1;
 }
 
 // AI - Mark a specific mission as completed

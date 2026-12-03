@@ -906,14 +906,14 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 
 		if (D_80157F8E == 0x46) {
 			for (i = 0x45; i != 0x48; i++) {
-				D_80052A94[-41].cells[i].height += 4;
+				terrainHeightmap[-41].cells[i].height += 4;
 			}
 		}
 
 		if ((D_80157F8E & 7) == 7) {
 			for (i = 0x43; i != 0x4A; i++) {
 				for (row = -40; row < -34; row++) {
-					D_80052A94[row].cells[i].height++;
+					terrainHeightmap[row].cells[i].height++;
 				}
 			}
 		}
@@ -1329,12 +1329,12 @@ void func_802D6F7C_18FA8C(void)
 
 // AI - Render display list
 void func_802D7334_18FE44(void) {
-	gSPDisplayList(D_8005BB2C++, D_9052C10);
+	gSPDisplayList(displayListCursor++, D_9052C10);
 }
 
 // AI - Render display list
 void func_802D7360_18FE70(void) {
-	gSPDisplayList(D_8005BB2C++, D_9052C70);
+	gSPDisplayList(displayListCursor++, D_9052C70);
 }
 
 // AI - Primary alien AI skeleton setup and attack cooldown
@@ -1552,7 +1552,7 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 
 	if (alien->flags & ALIEN_FLAG_FALL) {
 		alien->unk6 = alien->direction;
-		if (D_80222A70 < alien->unk2) {
+		if (waterLevel < alien->unk2) {
 			alien->velocityY = alien->velocityY + 0x30;
 		}
 		if (alien->collisionFlags & 4) {
@@ -1841,7 +1841,7 @@ void func_802D8898_1913A8(u8 arg0)
 		{
 			if (alienInstances[arg0].flags & 0x40000000)
 			{
-				if (D_80222A70 < alienInstances[arg0].unk2)
+				if (waterLevel < alienInstances[arg0].unk2)
 				{
 					if (alienInstances[arg0].targetX != 0 && alienInstances[arg0].targetIndex >= (-9))
 					{
@@ -1865,7 +1865,7 @@ void func_802D8898_1913A8(u8 arg0)
 				{
 					func_800DEA08_ED9B8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0xFA, 2, 2, 0x1E, 0xC8, 0x82, 0x82, 0x82);
 				}
-				if ((D_80222A70 < alienInstances[arg0].previousY) && (alienInstances[arg0].unk2 < D_80222A70))
+				if ((waterLevel < alienInstances[arg0].previousY) && (alienInstances[arg0].unk2 < waterLevel))
 				{
 					alienInstances[arg0].targetIndex = 0;
 					alienInstances[arg0].speed = (s16)(alienInstances[arg0].speed >> 1);
@@ -2026,7 +2026,7 @@ void func_802D911C_191C2C(u8 arg0)
 		{
 			alienInstances[arg0].velocityY = alienInstances[arg0].velocityY + 0x40;
 		}
-		if ((alienInstances[arg0].velocityY < 0) && (D_80222A70 < alienInstances[arg0].unk2))
+		if ((alienInstances[arg0].velocityY < 0) && (waterLevel < alienInstances[arg0].unk2))
 		{
 			alienInstances[arg0].unk1E = 0;
 			if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
@@ -2047,14 +2047,14 @@ void func_802D911C_191C2C(u8 arg0)
 	}
 	else if (alienInstances[arg0].flags & ALIEN_FLAG_FALL)
 	{
-		if (alienInstances[arg0].unk2 < D_80222A70)
+		if (alienInstances[arg0].unk2 < waterLevel)
 		{
 			if (alienInstances[arg0].velocityY < (-0x60))
 			{
 				alienInstances[arg0].velocityY += 0x40;
 			}
 		}
-		if (alienInstances[arg0].unk2 < (D_80222A70 - 0x14))
+		if (alienInstances[arg0].unk2 < (waterLevel - 0x14))
 		{
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_FALL;
 		}
@@ -2089,7 +2089,7 @@ void func_802D911C_191C2C(u8 arg0)
 	{
 		alienInstances[arg0].velocityY = 0;
 	}
-	if (alienInstances[arg0].unk2 < (D_80222A70 + 5))
+	if (alienInstances[arg0].unk2 < (waterLevel + 5))
 	{
 		func_800E24B8_F1468(arg0);
 	}

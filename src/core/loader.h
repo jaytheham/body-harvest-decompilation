@@ -49,7 +49,7 @@ extern u8 *D_80031C40_32840[];
 extern u8 *D_80031C50_32850[];
 extern s32 D_80031C68_32868[];
 extern Unk8031C88 D_80031C88_32888;
-extern s32 D_8006AA60;
+extern s32 unpackedSize; // was D_8006AA60 (src: EXE, medium)
 extern s32 D_8006AA64;
 extern u8 *D_8006AA68;
 extern s32 D_8006AA74;

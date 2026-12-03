@@ -212,13 +212,13 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 
 	func_80135F0C_144EBC();
 	D_80149404 += D_8016016C;
-	D_801493CC = (((D_80157590 == 3) ? (f32)D_80157582 : D_80047958) * 4.0f) < ((f32)D_80222A70);
+	D_801493CC = (((D_80157590 == 3) ? (f32)D_80157582 : D_80047958) * 4.0f) < ((f32)waterLevel);
 	guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, (f32)D_80149404, 1.3333334f, (f32)D_80157574, (f32)D_80157576, 1.0f);
-	gSPPerspNormalize(D_8005BB2C++, D_801493D6);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-	D_80031404 = (((f32)sins(D_80047950 + 0x4000))) / 32768.0;
-	D_8003140C = (((f32)coss(D_80047950 + 0x4000))) / 32768.0;
+	gSPPerspNormalize(displayListCursor++, D_801493D6);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
+	D_80031404 = (((f32)sins(cameraViewYaw + 0x4000))) / 32768.0;
+	D_8003140C = (((f32)coss(cameraViewYaw + 0x4000))) / 32768.0;
 
 	D_801493C0 = ((s32)arg0->unk3C - 0x780) >> 8;
 	D_801493C8 = ((s32)arg0->unk3E - 0x780) >> 8;

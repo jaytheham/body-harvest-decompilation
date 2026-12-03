@@ -1036,8 +1036,8 @@ void func_802D55A0_254CE0(void) {
 }
 
 void func_802D55E4_254D24(void) {
-	(&D_80052A94[-0x80])[0x38].cells[0x46].height -= 0x11;
-	(&D_80052A94[-0x80])[0x37].cells[0x46].height -= 0x11;
+	(&terrainHeightmap[-0x80])[0x38].cells[0x46].height -= 0x11;
+	(&terrainHeightmap[-0x80])[0x37].cells[0x46].height -= 0x11;
 }
 
 // Vision Quest cutscene
@@ -1072,15 +1072,15 @@ s32 func_802D563C_254D7C(void) {
 			func_800DF038_EDFE8(0x4600, (func_800B84D0_C7480(0x4600, -0x4880) >> 8) - 0xC8, -0x4880, 0x1F4, 0, 0);
 		}
 		if (D_80157F8E == 0x19) {
-			(&D_80052A94[-0x80])[56].cells[0x46].height -= 9;
-			(&D_80052A94[-0x80])[55].cells[0x46].height -= 8;
+			(&terrainHeightmap[-0x80])[56].cells[0x46].height -= 9;
+			(&terrainHeightmap[-0x80])[55].cells[0x46].height -= 8;
 		}
 		if (D_80157F8E == 0x2D) {
 			func_800DF038_EDFE8(0x4600, (func_800B84D0_C7480(0x4600, -0x4880) >> 8) - 0xFA, -0x4880, 0x1F4, 0, 0);
 		}
 		if (D_80157F8E == 0x32) {
-			(&D_80052A94[-0x80])[56].cells[0x46].height -= 8;
-			(&D_80052A94[-0x80])[55].cells[0x46].height -= 9;
+			(&terrainHeightmap[-0x80])[56].cells[0x46].height -= 8;
+			(&terrainHeightmap[-0x80])[55].cells[0x46].height -= 9;
 		}
 		if (D_80157F8E++ >= 0x58) {
 			D_80157F8E = 0;
@@ -3044,7 +3044,7 @@ void func_802DB7B8_25AEF8(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 	alien->speed = (s16)(s32)((f32)alien->speed * (1.0f - arg8));
 
 	sp50 = func_800B84D0_C7480(alien->unk0, alien->unk4) >> 8;
-	arg1 += sp50 < D_80222A70 ? D_80222A70 : sp50;
+	arg1 += sp50 < waterLevel ? waterLevel : sp50;
 
 	if ((alien->velocityY + alien->unk2) < arg1)
 	{
@@ -4186,10 +4186,10 @@ void func_802DEED4_25E614(void) {
 	D_80052B50.unk0 = 0x200;
 	D_80052B50.unk2 = 0x100;
 	D_80052B50.unk4 = 0x100;
-	func_800039D0_45D0(&D_80052B40, NULL, &D_80052B50, D_8005BB38);
+	func_800039D0_45D0(&D_80052B40, NULL, &D_80052B50, matrixCursor);
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	gSPDisplayList(D_8005BB2C++, D_504FD38);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, D_504FD38);
 
 	D_80052B40.unk0 = (D_802E0CE8_260428[0] + 0x47FE) / 4;
 	D_80052B40.unk4 = 0x593;
@@ -4198,10 +4198,10 @@ void func_802DEED4_25E614(void) {
 	D_80052B48.unk2 = 0;
 	D_80052B48.unk4 = 0;
 
-	func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, D_8005BB38);
+	func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	gSPDisplayList(D_8005BB2C++, D_504FD38);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, D_504FD38);
 
 	func_8012D700_13C6B0(1, 0x64, (s16)(0x4727 - D_802E0CE8_260428[0]), 0x320, 0x1644, 0, 0, 0, 0xD8, 0x16, 0x16C, NULL, &func_8012E1F8_13D1A8);
 	func_8012D700_13C6B0(1, 0x65, (s16)(D_802E0CE8_260428[0] + 0x48D5), 0x320, 0x1644, 0, 0, 0, 0xD8, 0x16, 0x16C, NULL, &func_8012E1F8_13D1A8);

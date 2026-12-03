@@ -948,18 +948,18 @@ void func_800C25F8_D15A8(u8 arg0) {
 	D_80153BCE = 0x20;
 	effect = &D_80154088[arg0];
 
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 
 	texType = ((SmokePuffState *)(s32)D_80154318[D_80154088[arg0].unk6].payload)->kind;
 	if ((texType == 0) || (texType == 2)) {
-		gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_MODULATEIA);
-		gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	} else if (texType == 1) {
-		gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-		gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100D800), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100D800), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	}
 
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 
 	if (effect->unk4 >= 2) {
 		unitId = effect->unk8;
@@ -1240,7 +1240,7 @@ void func_800C3300_D22B0(u8 arg0) {
 	count = effect->unk4 - 1;
 
 	if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)(entry->unk2 * 4), (s16)(D_80047954 * 4), (s32)(D_8004795C * 4),
-			0x4000 - D_80047950) != 0) {
+			0x4000 - cameraViewYaw) != 0) {
 		basePos.x = baseSub->position[0];
 		basePos.y = baseSub->position[1];
 		basePos.z = baseSub->position[2];
@@ -1256,12 +1256,12 @@ void func_800C3300_D22B0(u8 arg0) {
 
 		distBias = (distBias / 4) + 800.0;
 
-		gDPPipeSync(D_8005BB2C++);
-		gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-		gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, 0, 0, 0, SHADE, 0, 0, 0, PRIMITIVE, 0, 0, 0, SHADE);
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, _SHIFTL(baseSub->color[2], 8, 8) | (_SHIFTL(baseSub->color[1], 16, 8) | _SHIFTL(baseSub->color[0], 24, 8)));
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
+		gSPClearGeometryMode(displayListCursor++, G_ZBUFFER);
+		gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+		gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, 0, 0, 0, SHADE, 0, 0, 0, PRIMITIVE, 0, 0, 0, SHADE);
+		gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, _SHIFTL(baseSub->color[2], 8, 8) | (_SHIFTL(baseSub->color[1], 16, 8) | _SHIFTL(baseSub->color[0], 24, 8)));
+		gDPPipeSync(displayListCursor++);
 
 		if (count > 0) {
 
@@ -1299,54 +1299,54 @@ void func_800C3300_D22B0(u8 arg0) {
 				outer.y = ((point1.y - point0.y) * finalScale) + point0.y;
 				outer.z = ((point1.z - point0.z) * finalScale) + point0.z;
 
-				D_8005BB34->v.ob[0] = (s16)basePos.x;
-				D_8005BB34->v.ob[1] = (s16)basePos.y;
-				D_8005BB34->v.ob[2] = (s16)basePos.z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = sub->opacity;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)basePos.x;
+				vertexCursor->v.ob[1] = (s16)basePos.y;
+				vertexCursor->v.ob[2] = (s16)basePos.z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = sub->opacity;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (s16)outer.x;
-				D_8005BB34->v.ob[1] = (s16)outer.y;
-				D_8005BB34->v.ob[2] = (s16)outer.z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0x14;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)outer.x;
+				vertexCursor->v.ob[1] = (s16)outer.y;
+				vertexCursor->v.ob[2] = (s16)outer.z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0x14;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (s16)inner.x;
-				D_8005BB34->v.ob[1] = (s16)inner.y;
-				D_8005BB34->v.ob[2] = (s16)inner.z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0x14;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)inner.x;
+				vertexCursor->v.ob[1] = (s16)inner.y;
+				vertexCursor->v.ob[2] = (s16)inner.z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0x14;
+				vertexCursor++;
 
-				gDPPipeSync(D_8005BB2C++);
-				gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-3]), 3, 0);
-				gSP1Triangle(D_8005BB2C++, 0, 1, 2, 0);
+				gDPPipeSync(displayListCursor++);
+				gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-3]), 3, 0);
+				gSP1Triangle(displayListCursor++, 0, 1, 2, 0);
 
 				D_80156EDA += 3;
 				count--;
 			} while (count > 0);
 		}
 
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-		gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100DE80), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPPipeSync(displayListCursor++);
+		gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100DE80), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 		if (baseSub->mode != 2) {
 			func_800DC18C_EB13C(&basePos, baseSub->color, &D_80153B80,
@@ -1354,10 +1354,10 @@ void func_800C3300_D22B0(u8 arg0) {
 			D_80156EDA += 4;
 		}
 
-		gDPPipeSync(D_8005BB2C++);
-		gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
+		gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
+		gDPSetRenderMode(displayListCursor++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
+		gDPPipeSync(displayListCursor++);
 	}
 }
 
@@ -1545,9 +1545,9 @@ void func_800C4274_D3224(void) {
 	Unk80154318Entry *entry;
 
 	unitId = D_8015428E;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
 
 	if ((unitId != -5) && (unitId != -6)) {
 		do {
@@ -1555,64 +1555,64 @@ void func_800C4274_D3224(void) {
 			nextUnit = entry->unk4;
 			sub = (EffectParticlePayload *)&entry->unk8;
 
-			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)entry->unk2, (s16)(f32)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
-				gDPPipeSync(D_8005BB2C++);
-				gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_1007A70[((u8 *)&D_80154318[nextUnit].unkC)[0]]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-				gDPPipeSync(D_8005BB2C++);
+			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)entry->unk2, (s16)(f32)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
+				gDPPipeSync(displayListCursor++);
+				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1007A70[((u8 *)&D_80154318[nextUnit].unkC)[0]]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+				gDPPipeSync(displayListCursor++);
 
 				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.up, &spAC);
 				func_800C1128_D00D8((f32)entry->unk2, &D_80153AC4, &spA0);
 
-				D_8005BB34->v.ob[0] = (s16)((f32)sub->unk0 + spAC.x);
-				D_8005BB34->v.ob[1] = (s16)((f32)sub->unk2 + spAC.y);
-				D_8005BB34->v.ob[2] = (s16)((f32)sub->unk4 + spAC.z);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = ((u8 *)&sub->unk6)[0];
-				D_8005BB34->v.cn[1] = ((u8 *)&sub->unk6)[1];
-				D_8005BB34->v.cn[2] = ((u8 *)&sub->unk6)[2];
-				D_8005BB34->v.cn[3] = 0xFF;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 + spAC.x);
+				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 + spAC.y);
+				vertexCursor->v.ob[2] = (s16)((f32)sub->unk4 + spAC.z);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = ((u8 *)&sub->unk6)[0];
+				vertexCursor->v.cn[1] = ((u8 *)&sub->unk6)[1];
+				vertexCursor->v.cn[2] = ((u8 *)&sub->unk6)[2];
+				vertexCursor->v.cn[3] = 0xFF;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (s16)((f32)sub->unk0 + spA0.x);
-				D_8005BB34->v.ob[1] = (s16)((f32)sub->unk2 + spA0.y);
-				D_8005BB34->v.ob[2] = (s16)((f32)sub->unk4 + spA0.z);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = ((u8 *)&sub->unk6)[0];
-				D_8005BB34->v.cn[1] = ((u8 *)&sub->unk6)[1];
-				D_8005BB34->v.cn[2] = ((u8 *)&sub->unk6)[2];
-				D_8005BB34->v.cn[3] = 0xFF;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 + spA0.x);
+				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 + spA0.y);
+				vertexCursor->v.ob[2] = (s16)((f32)sub->unk4 + spA0.z);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = ((u8 *)&sub->unk6)[0];
+				vertexCursor->v.cn[1] = ((u8 *)&sub->unk6)[1];
+				vertexCursor->v.cn[2] = ((u8 *)&sub->unk6)[2];
+				vertexCursor->v.cn[3] = 0xFF;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (s16)((f32)sub->unk0 - spAC.x);
-				D_8005BB34->v.ob[1] = (s16)((f32)sub->unk2 - spAC.y);
-				D_8005BB34->v.ob[2] = (s16)((f32)sub->unk4 - spAC.z);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = ((u8 *)&sub->unk6)[3];
-				D_8005BB34->v.cn[1] = ((u8 *)&sub->unk6)[4];
-				D_8005BB34->v.cn[2] = ((u8 *)&sub->unk6)[5];
-				D_8005BB34->v.cn[3] = 0xFF;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 - spAC.x);
+				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 - spAC.y);
+				vertexCursor->v.ob[2] = (s16)((f32)sub->unk4 - spAC.z);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = ((u8 *)&sub->unk6)[3];
+				vertexCursor->v.cn[1] = ((u8 *)&sub->unk6)[4];
+				vertexCursor->v.cn[2] = ((u8 *)&sub->unk6)[5];
+				vertexCursor->v.cn[3] = 0xFF;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (s16)((f32)sub->unk0 - spA0.x);
-				D_8005BB34->v.ob[1] = (s16)((f32)sub->unk2 - spA0.y);
-				D_8005BB34->v.ob[2] = (s16)((f32)sub->unk4 - spA0.z);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = ((u8 *)&sub->unk6)[3];
-				D_8005BB34->v.cn[1] = ((u8 *)&sub->unk6)[4];
-				D_8005BB34->v.cn[2] = ((u8 *)&sub->unk6)[5];
-				D_8005BB34->v.cn[3] = 0xFF;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 - spA0.x);
+				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 - spA0.y);
+				vertexCursor->v.ob[2] = (s16)((f32)sub->unk4 - spA0.z);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = ((u8 *)&sub->unk6)[3];
+				vertexCursor->v.cn[1] = ((u8 *)&sub->unk6)[4];
+				vertexCursor->v.cn[2] = ((u8 *)&sub->unk6)[5];
+				vertexCursor->v.cn[3] = 0xFF;
+				vertexCursor++;
 
-				gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-				gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+				gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
+				gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 				D_80156EDA += 4;
 			}
 
@@ -1710,10 +1710,10 @@ void func_800C4CB8_D3C68(void) {
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100E280), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E280), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 	index = D_801541FE;
 	if ((index != -5) && (index != -6)) {
@@ -1822,7 +1822,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 		spawnCount = 0;
 	}
 
-	if ((spawnCount == 0) || (func_800B93AC_C835C(arg0, arg2, 0x96, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) == 0)) {
+	if ((spawnCount == 0) || (func_800B93AC_C835C(arg0, arg2, 0x96, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) == 0)) {
 		return;
 	}
 
@@ -1891,7 +1891,7 @@ void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u
 	if (count == 0) {
 		return;
 	}
-	if (func_800B93AC_C835C(arg0, arg2, (u16)arg3, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) == 0) {
+	if (func_800B93AC_C835C(arg0, arg2, (u16)arg3, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) == 0) {
 		return;
 	}
 
@@ -1970,7 +1970,7 @@ void func_800C5894_D4844(u8 arg0) {
 				unitId = D_80154318[unitId].unk4;
 				continue;
 			} else {
-				if ((particle->unk9 < 0xF) || !(D_80222A70 < particle->unk2)) {
+				if ((particle->unk9 < 0xF) || !(waterLevel < particle->unk2)) {
 					if (D_80154088[arg0].unk4 < 3) {
 						FreeAllEffectUnits(effectId, 0);
 						FreeEffect(effectId);
@@ -2043,29 +2043,29 @@ void func_800C5D14_D4CC4(u8 arg0) {
 		if (index != -5 && index != -6) {
 			do {
 				entry = &D_80154318[index];
-				D_8005BB34->v.ob[0] = (s16)((f32)entry->unk8);
-				D_8005BB34->v.ob[1] = (s16)((f32)entry->unkA);
-				D_8005BB34->v.ob[2] = (s16)((f32)entry->unkC);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = red;
-				D_8005BB34->v.cn[1] = green;
-				D_8005BB34->v.cn[2] = blue;
-				D_8005BB34->v.cn[3] = entry->unk11;
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = (s16)((f32)(entry->unk8 - entry->ribbonState.unk6));
-				D_8005BB34->v.ob[1] = (s16)((f32)(entry->unkA - entry->ribbonState.unk7));
-				D_8005BB34->v.ob[2] = (s16)((f32)(entry->unkC - entry->ribbonState.unk8));
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = red;
-				D_8005BB34->v.cn[1] = green;
-				D_8005BB34->v.cn[2] = blue;
-				D_8005BB34->v.cn[3] = 0x14;
-				D_8005BB34++;
-				gSPVertex(D_8005BB30++, K0_TO_PHYS(D_8005BB34 - 2), 2, 0);
+				vertexCursor->v.ob[0] = (s16)((f32)entry->unk8);
+				vertexCursor->v.ob[1] = (s16)((f32)entry->unkA);
+				vertexCursor->v.ob[2] = (s16)((f32)entry->unkC);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = red;
+				vertexCursor->v.cn[1] = green;
+				vertexCursor->v.cn[2] = blue;
+				vertexCursor->v.cn[3] = entry->unk11;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = (s16)((f32)(entry->unk8 - entry->ribbonState.unk6));
+				vertexCursor->v.ob[1] = (s16)((f32)(entry->unkA - entry->ribbonState.unk7));
+				vertexCursor->v.ob[2] = (s16)((f32)(entry->unkC - entry->ribbonState.unk8));
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = red;
+				vertexCursor->v.cn[1] = green;
+				vertexCursor->v.cn[2] = blue;
+				vertexCursor->v.cn[3] = 0x14;
+				vertexCursor++;
+				gSPVertex(D_8005BB30++, K0_TO_PHYS(vertexCursor - 2), 2, 0);
 				gSPLineW3D(D_8005BB30++, 0, 1, entry->unk2, 0);
 				gDPPipeSync(D_8005BB30++);
 				index = entry->unk4;
@@ -2315,21 +2315,21 @@ void func_800C6D80_D5D30(void) {
 
 	effectIndex = D_8015420A;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_FOG);
-	gDPPipeSync(D_8005BB2C++);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_PASS, G_RM_AA_ZB_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
-	gDPSetCombineLERP(D_8005BB2C++, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, ENVIRONMENT,
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+	gSPClearGeometryMode(displayListCursor++, G_FOG);
+	gDPPipeSync(displayListCursor++);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetRenderMode(displayListCursor++, G_RM_PASS, G_RM_AA_ZB_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
+	gDPSetCombineLERP(displayListCursor++, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, ENVIRONMENT,
 					COMBINED, TEXEL0, 0, ENVIRONMENT, COMBINED);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 
 	if ((effectIndex == -6) || (effectIndex == -5)) {
 		return;
@@ -2345,7 +2345,7 @@ void func_800C6D80_D5D30(void) {
 		scale.array[0] = scale.array[1] = scale.array[2] = (s16)((f32)D_80154318[effectIndex].unk2 * ((f32)(u32)shapeEntry->interpolation.size * 0.03125) * 6.0);
 
 		if (func_800B93AC_C835C(D_80154318[effectIndex].unk8, D_80154318[effectIndex].unkC, scale.value.unk0 & 0xFFFF, (s16)(s32)(D_80047954 * 4.0f),
-								(s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+								(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 
 			scale.value.unk0 = (s16)(s32)((f32)(((f64)(f32)shape->scale[0] / 255.0) + 1.0) * (f32)scale.value.unk0);
 			scale.value.unk2 = (s16)(s32)((f32)(((f64)(f32)shape->scale[1] / 255.0) + 1.0) * (f32)scale.value.unk2);
@@ -2368,49 +2368,49 @@ void func_800C6D80_D5D30(void) {
 			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA4 * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->position[1], distance);
 
 			if (((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->age < 3) {
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-				gDPSetEnvColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF, 0xFF);
+				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+				gDPSetEnvColor(displayListCursor++, 0xFF, 0xFF, 0xFF, 0xFF);
 			} else {
-				gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->alpha, 0, 8));
-				gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->environmentAlpha, 0, 8));
+				gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->primitiveR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->alpha, 0, 8));
+				gDPSetColor(displayListCursor++, G_SETENVCOLOR, (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentB, 8, 8) | (_SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentG, 16, 8) | _SHIFTL(((FrontendInterpolatedParticleState *)(s32)&D_80154318[effectIndex].interpolation)->environmentR, 24, 8))) | _SHIFTL(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->environmentAlpha, 0, 8));
 			}
 
-			gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1,
+			gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1,
 						  K0_TO_PHYS(&D_50474F0[(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->textureFrame) << 9]));
-			gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0x0000, 4, 0,
+			gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0x0000, 4, 0,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPLoadSync(D_8005BB2C++);
-			gDPLoadBlock(D_8005BB2C++, 4, 0, 0, 255, 1024);
-			gDPPipeSync(D_8005BB2C++);
-			gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0x0000, G_TX_RENDERTILE, 0,
+			gDPLoadSync(displayListCursor++);
+			gDPLoadBlock(displayListCursor++, 4, 0, 0, 255, 1024);
+			gDPPipeSync(displayListCursor++);
+			gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0x0000, G_TX_RENDERTILE, 0,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, (31 << 2), (31 << 2));
+			gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, (31 << 2), (31 << 2));
 
-			gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1,
+			gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1,
 						  K0_TO_PHYS(&D_50494F0[(((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->textureFrame) << 9]));
-			gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0x0040, 5, 0,
+			gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0x0040, 5, 0,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPLoadSync(D_8005BB2C++);
-			gDPLoadBlock(D_8005BB2C++, 5, 0, 0, 255, 1024);
-			gDPPipeSync(D_8005BB2C++);
-			gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0x0040, 1, 0,
+			gDPLoadSync(displayListCursor++);
+			gDPLoadBlock(displayListCursor++, 5, 0, 0, 255, 1024);
+			gDPPipeSync(displayListCursor++);
+			gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0x0040, 1, 0,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPSetTileSize(D_8005BB2C++, 1, 0, 0, (31 << 2), (31 << 2));
+			gDPSetTileSize(displayListCursor++, 1, 0, 0, (31 << 2), (31 << 2));
 
-			D_8005BB38++;
-			func_800039D0_45D0(&position, &rotation, &scale.value, D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			matrixCursor++;
+			func_800039D0_45D0(&position, &rotation, &scale.value, matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-			func_800039D0_45D0(NULL, &spin, NULL, ++D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			func_800039D0_45D0(NULL, &spin, NULL, ++matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-			gSPDisplayList(D_8005BB2C++, D_504B640);
-			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
-			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+			gSPDisplayList(displayListCursor++, D_504B640);
+			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
 			D_80156EDA += 0x15;
 			if (D_80154318[effectIndex].unk2 >= 0x4C) {
@@ -2660,11 +2660,11 @@ void func_800C8294_D7244(void) {
 			entrySub->timer = 0;
 		}
 
-		if (D_80222A70 >= entrySub->position[1]) {
+		if (waterLevel >= entrySub->position[1]) {
 			if (entrySub->flags & 0x10) {
-				func_800DEA08_ED9B8(entrySub->position[0], (s16)D_80222A70, entrySub->position[2], 0xC8, 0xA, 8, 0x28, 0xDC, 0x96, 0x96,
+				func_800DEA08_ED9B8(entrySub->position[0], (s16)waterLevel, entrySub->position[2], 0xC8, 0xA, 8, 0x28, 0xDC, 0x96, 0x96,
 					0x96);
-				func_801371B8_146168(0, 0x16D, entrySub->position[0], (s16)D_80222A70, entrySub->position[2], -1.0f);
+				func_801371B8_146168(0, 0x16D, entrySub->position[0], (s16)waterLevel, entrySub->position[2], -1.0f);
 			}
 
 			func_800E0E9C_EFE4C(entrySub->position[0], entrySub->position[2], (u16)(D_80154318[effectIdx].unk2 >> 2));
@@ -2734,9 +2734,9 @@ void func_800C8814_D77C4(void) {
 			entryState = (ChunkEffectState *)(s32)entry->payload;
 
 			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)scale.value.unk0, (s16)(D_80047954 * 4.0f),
-				(s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+				(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, (u8)((EffectParticlePayload *)entryState)->unk6, (u8)((EffectParticlePayload *)entryState)->unk7, (u8)((EffectParticlePayload *)entryState)->unk8, 0xFF);
+				gDPSetPrimColor(displayListCursor++, 0, 0, (u8)((EffectParticlePayload *)entryState)->unk6, (u8)((EffectParticlePayload *)entryState)->unk7, (u8)((EffectParticlePayload *)entryState)->unk8, 0xFF);
 
 				position.unk0 = entryState->position[0];
 				position.unk2 = entryState->position[1];
@@ -2748,34 +2748,34 @@ void func_800C8814_D77C4(void) {
 				rotation.unk4 = motion->rotation[2] << 8;
 
 				if (!(entryState->flags & 8)) {
-					gDPPipeSync(D_8005BB2C++);
-					gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-					gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-					gSPDisplayList(D_8005BB2C++, D_800311D0);
-					gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-					gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-					gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
-					gDPPipeSync(D_8005BB2C++);
+					gDPPipeSync(displayListCursor++);
+					gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+					gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+					gSPDisplayList(displayListCursor++, D_800311D0);
+					gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+					gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+					gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
+					gDPPipeSync(displayListCursor++);
 				} else {
-					gDPPipeSync(D_8005BB2C++);
-					gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-					gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-					gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-					gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_FOG | G_LIGHTING);
-					gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
+					gDPPipeSync(displayListCursor++);
+					gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+					gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+					gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+					gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_FOG | G_LIGHTING);
+					gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
 					if (!(entryState->flags & 0x80)) {
-						gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
+						gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 					} else {
-						gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
+						gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 					}
-					gDPPipeSync(D_8005BB2C++);
+					gDPPipeSync(displayListCursor++);
 				}
 
-				func_800039D0_45D0(&position, &rotation, &scale.value, D_8005BB38);
+				func_800039D0_45D0(&position, &rotation, &scale.value, matrixCursor);
 
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-				gSPDisplayList(D_8005BB2C++, linked->displayList);
-				gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+				gSPDisplayList(displayListCursor++, linked->displayList);
+				gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 			}
 
 			effectIdx = D_80154318[nextIdx].unk4;
@@ -2928,10 +2928,10 @@ void func_800C927C_D822C(u8 arg0) {
 	effect = &D_80154088[arg0];
 	index = effect->unk6;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
 	index = D_80154318[index].unk4;
@@ -2966,8 +2966,8 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 			temp_a2 = func_800B84D0_C7480(arg0, arg1) >> 8;
 			entry = &D_80154318[sp1A];
 			var_v0 = (EffectParticlePayload *)&entry->unk8;
-			if (D_80222A70 >= temp_a2) {
-				var_v0->unk2 = D_80222A70 + 1;
+			if (waterLevel >= temp_a2) {
+				var_v0->unk2 = waterLevel + 1;
 				var_v0->unkC = 1;
 			} else {
 				var_v0->unk2 = temp_a2;
@@ -3037,32 +3037,32 @@ void func_800C978C_D873C(void) {
 	/* Keep the setup and cleanup pipe-sync word in the same saved register. */
 	if ((unitId ^ (s32)WATER_SPLASH_PIPE_WORD) == (s32)WATER_SPLASH_PIPE_WORD) {}
 	{
-		gfx = D_8005BB2C++;
+		gfx = displayListCursor++;
 		gfx->words.w0 = WATER_SPLASH_PIPE_WORD;
 		gfx->words.w1 = 0;
 	}
-	gSPClearGeometryMode(D_8005BB2C++, -1);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADE);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gSPClearGeometryMode(displayListCursor++, -1);
+	gSPSetGeometryMode(displayListCursor++, G_SHADE);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 	/* Load the 32-by-32 intensity texture, reusing the tile packet cursor. */
 	{
-		gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100E080));
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
+		gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100E080));
+		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
 			G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(D_8005BB2C++);
-		gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, ((32 * 32 + 3) >> 2) - 1, CALC_DXT_4b(32));
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetTile(gfx = D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, (((32 >> 1) + 7) >> 3), 0, G_TX_RENDERTILE, 0,
+		gDPLoadSync(displayListCursor++);
+		gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, ((32 * 32 + 3) >> 2) - 1, CALC_DXT_4b(32));
+		gDPPipeSync(displayListCursor++);
+		gDPSetTile(gfx = displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, (((32 >> 1) + 7) >> 3), 0, G_TX_RENDERTILE, 0,
 			G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(gfx = D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
+		gDPSetTileSize(gfx = displayListCursor++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
 	}
-	{ gfx = D_8005BB2C++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
+	{ gfx = displayListCursor++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
 	if (((s16)(unitId ^ 0) ^ (s32)WATER_SPLASH_PIPE_WORD) == (s32)WATER_SPLASH_PIPE_WORD) {}
 
 	toggle = 0;
@@ -3078,17 +3078,17 @@ void func_800C978C_D873C(void) {
 				if ((func_800703B0_7F360(WATER_SPLASH_STATE(unitId)->position[0], WATER_SPLASH_STATE(unitId)->position[2]) != 0) &&
 					(func_800B93AC_C835C(splash->position[0], splash->position[2],
 						(u16)(((u16)D_80154318[unitId].unk2) ^ 0),
-						(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0)) {
+						(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0)) {
 					if (splash->onWater == 1) {
-						{ gfx = D_8005BB2C++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
-						gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER);
-						gDPSetRenderMode(D_8005BB2C++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-						gDPPipeSync(D_8005BB2C++);
+						{ gfx = displayListCursor++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
+						gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
+						gDPSetRenderMode(displayListCursor++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
+						gDPPipeSync(displayListCursor++);
 					} else {
-						gDPPipeSync(D_8005BB2C++);
-						gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER);
-						gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-						gDPPipeSync(D_8005BB2C++);
+						gDPPipeSync(displayListCursor++);
+						gSPClearGeometryMode(displayListCursor++, G_ZBUFFER);
+						gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+						gDPPipeSync(displayListCursor++);
 						/* Keep the pipe-sync word live across this branch. */
 						if (splash->onWater == WATER_SPLASH_PIPE_WORD) {}
 					}
@@ -3113,10 +3113,10 @@ void func_800C978C_D873C(void) {
 					}
 
 					if (splash->onWater == 1) {
-						corner1.unk2 = D_80222A70;
-						height2 = D_80222A70;
-						height3 = D_80222A70;
-						height4 = D_80222A70;
+						corner1.unk2 = waterLevel;
+						height2 = waterLevel;
+						height3 = waterLevel;
+						height4 = waterLevel;
 					} else {
 						corner1.unk2 = (func_800B84D0_C7480(corner1.unk0, corner1.unk4) >> 8) + 1;
 						height2 = (func_800B84D0_C7480(corner2.unk0, corner2.unk4) >> 8) + 1;
@@ -3124,69 +3124,69 @@ void func_800C978C_D873C(void) {
 						height4 = (func_800B84D0_C7480(corner4.unk0, corner4.unk4) >> 8) + 1;
 					}
 
-					D_8005BB34->v.ob[0] = (f32)corner1.unk0;
-					D_8005BB34->v.ob[1] = (f32)corner1.unk2;
-					D_8005BB34->v.ob[2] = (f32)corner1.unk4;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = splash->color[0];
-					D_8005BB34->v.cn[1] = splash->color[1];
-					D_8005BB34->v.cn[2] = splash->color[2];
-					D_8005BB34->v.cn[3] = splash->opacity;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (f32)corner1.unk0;
+					vertexCursor->v.ob[1] = (f32)corner1.unk2;
+					vertexCursor->v.ob[2] = (f32)corner1.unk4;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = splash->color[0];
+					vertexCursor->v.cn[1] = splash->color[1];
+					vertexCursor->v.cn[2] = splash->color[2];
+					vertexCursor->v.cn[3] = splash->opacity;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (f32)corner2.unk0;
-					D_8005BB34->v.ob[1] = (f32)height2;
-					D_8005BB34->v.ob[2] = (f32)corner2.unk4;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0x800;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = splash->color[0];
-					D_8005BB34->v.cn[1] = splash->color[1];
-					D_8005BB34->v.cn[2] = splash->color[2];
-					D_8005BB34->v.cn[3] = splash->opacity;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (f32)corner2.unk0;
+					vertexCursor->v.ob[1] = (f32)height2;
+					vertexCursor->v.ob[2] = (f32)corner2.unk4;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0x800;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = splash->color[0];
+					vertexCursor->v.cn[1] = splash->color[1];
+					vertexCursor->v.cn[2] = splash->color[2];
+					vertexCursor->v.cn[3] = splash->opacity;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (f32)corner3.unk0;
-					D_8005BB34->v.ob[1] = (f32)height3;
-					D_8005BB34->v.ob[2] = (f32)corner3.unk4;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0x800;
-					D_8005BB34->v.tc[1] = 0x800;
-					D_8005BB34->v.cn[0] = splash->color[0];
-					D_8005BB34->v.cn[1] = splash->color[1];
-					D_8005BB34->v.cn[2] = splash->color[2];
-					D_8005BB34->v.cn[3] = splash->opacity;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (f32)corner3.unk0;
+					vertexCursor->v.ob[1] = (f32)height3;
+					vertexCursor->v.ob[2] = (f32)corner3.unk4;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0x800;
+					vertexCursor->v.tc[1] = 0x800;
+					vertexCursor->v.cn[0] = splash->color[0];
+					vertexCursor->v.cn[1] = splash->color[1];
+					vertexCursor->v.cn[2] = splash->color[2];
+					vertexCursor->v.cn[3] = splash->opacity;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (f32)corner4.unk0;
-					D_8005BB34->v.ob[1] = (f32)height4;
-					D_8005BB34->v.ob[2] = (f32)corner4.unk4;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0x800;
-					D_8005BB34->v.cn[0] = splash->color[0];
-					D_8005BB34->v.cn[1] = splash->color[1];
-					D_8005BB34->v.cn[2] = splash->color[2];
-					D_8005BB34->v.cn[3] = splash->opacity;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (f32)corner4.unk0;
+					vertexCursor->v.ob[1] = (f32)height4;
+					vertexCursor->v.ob[2] = (f32)corner4.unk4;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0x800;
+					vertexCursor->v.cn[0] = splash->color[0];
+					vertexCursor->v.cn[1] = splash->color[1];
+					vertexCursor->v.cn[2] = splash->color[2];
+					vertexCursor->v.cn[3] = splash->opacity;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (f32)splash->position[0];
-					D_8005BB34->v.ob[1] = (f32)splash->position[1];
-					D_8005BB34->v.ob[2] = (f32)splash->position[2];
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0x400;
-					D_8005BB34->v.tc[1] = 0x400;
-					D_8005BB34->v.cn[0] = splash->color[0];
-					D_8005BB34->v.cn[1] = splash->color[1];
-					D_8005BB34->v.cn[2] = splash->color[2];
-					D_8005BB34->v.cn[3] = splash->opacity;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (f32)splash->position[0];
+					vertexCursor->v.ob[1] = (f32)splash->position[1];
+					vertexCursor->v.ob[2] = (f32)splash->position[2];
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0x400;
+					vertexCursor->v.tc[1] = 0x400;
+					vertexCursor->v.cn[0] = splash->color[0];
+					vertexCursor->v.cn[1] = splash->color[1];
+					vertexCursor->v.cn[2] = splash->color[2];
+					vertexCursor->v.cn[3] = splash->opacity;
+					vertexCursor++;
 
-					gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 5), 5, 0);
-					gSP1Quadrangle(D_8005BB2C++, 0, 1, 4, 3, 0);
-					gSP2Triangles(D_8005BB2C++, 2, 4, 1, 0, 4, 2, 3, 0);
+					gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 5), 5, 0);
+					gSP1Quadrangle(displayListCursor++, 0, 1, 4, 3, 0);
+					gSP2Triangles(displayListCursor++, 2, 4, 1, 0, 4, 2, 3, 0);
 
 					D_80156EDA += 5;
 				}
@@ -3197,10 +3197,10 @@ void func_800C978C_D873C(void) {
 		} while ((unitId != -6) && (unitId != -5));
 	}
 
-	{ gfx = D_8005BB2C++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gSPSetGeometryMode(D_8005BB2C++, G_FOG);
-	gDPPipeSync(D_8005BB2C++);
+	{ gfx = displayListCursor++; gfx->words.w0 = WATER_SPLASH_PIPE_WORD; gfx->words.w1 = 0; }
+	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+	gSPSetGeometryMode(displayListCursor++, G_FOG);
+	gDPPipeSync(displayListCursor++);
 }
 #undef WATER_SPLASH_STATE
 #undef WATER_SPLASH_PIPE_WORD
@@ -3316,7 +3316,7 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 		return 0xFB;
 	}
 
-	if (func_800B93AC_C835C(arg0, arg2, 0x200, (s16) (D_80047954 * 4.0f), (s32) (D_8004795C * 4.0f), 0x4000 - D_80047950) == 0) {
+	if (func_800B93AC_C835C(arg0, arg2, 0x200, (s16) (D_80047954 * 4.0f), (s32) (D_8004795C * 4.0f), 0x4000 - cameraViewYaw) == 0) {
 		return 0xFB;
 	}
 
@@ -3413,8 +3413,8 @@ void func_800CA848_D97F8(u8 arg0) {
 			do {
 				current = &D_80154318[currentUnitId];
 				currentBytes = (JetStreamParticleState *)&current->unk8;
-				if (D_80222A70 >= currentBytes->position[1]) { // if particle reaches current water height
-					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(D_80222A70 + 3), currentBytes->position[2], 0x32, 1);
+				if (waterLevel >= currentBytes->position[1]) { // if particle reaches current water height
+					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(waterLevel + 3), currentBytes->position[2], 0x32, 1);
 					func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
 						rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 					if (effect->unk4 < 4 && leaderBytes->intensity == 0) {
@@ -3496,10 +3496,10 @@ void func_800CABC8_D9B78(u8 arg0) {
 	leader = &D_80154318[leaderIndex];
 	index = leader->unk4;
 	if ((u16)leader->spurtEmitter.age <= 0 && D_80156EDA < 0x28B && D_80156ED9 != 2) {
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0);
-		gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(D_100D700), G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
+		gDPSetCombineLERP(displayListCursor++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0);
+		gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_100D700), G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPPipeSync(displayListCursor++);
 
 		if (index != -6 && index != -5) {
 			EffectEmitterColorState *colors = (EffectEmitterColorState *)emitter->payload;
@@ -3508,9 +3508,9 @@ void func_800CABC8_D9B78(u8 arg0) {
 				Unk80154318Entry *child;
 
 				child = &D_80154318[index];
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, colors->primitive.r, colors->primitive.g, colors->primitive.b, child->unk11);
-				gDPSetEnvColor(D_8005BB2C++, colors->environment.r, colors->environment.g, colors->environment.b, child->unk11);
-				gDPPipeSync(D_8005BB2C++);
+				gDPSetPrimColor(displayListCursor++, 0, 0, colors->primitive.r, colors->primitive.g, colors->primitive.b, child->unk11);
+				gDPSetEnvColor(displayListCursor++, colors->environment.r, colors->environment.g, colors->environment.b, child->unk11);
+				gDPPipeSync(displayListCursor++);
 
 				x = D_80154318[index].unk8;
 				y = D_80154318[index].unkA;
@@ -3522,56 +3522,56 @@ void func_800CABC8_D9B78(u8 arg0) {
 				rightY = D_80154318[index].unk2 * D_80153AB8.right.y;
 				rightZ = D_80154318[index].unk2 * D_80153AB8.right.z;
 
-				D_8005BB34->v.ob[0] = (x + leftX); D_8005BB34->v.ob[1] = (y + leftY); D_8005BB34->v.ob[2] = (z + leftZ);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (x + leftX); vertexCursor->v.ob[1] = (y + leftY); vertexCursor->v.ob[2] = (z + leftZ);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (x + rightX);
-				D_8005BB34->v.ob[1] = (y + rightY);
-				D_8005BB34->v.ob[2] = (z + rightZ);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x400;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (x + rightX);
+				vertexCursor->v.ob[1] = (y + rightY);
+				vertexCursor->v.ob[2] = (z + rightZ);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x400;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (x - leftX);
-				D_8005BB34->v.ob[1] = (y - leftY);
-				D_8005BB34->v.ob[2] = (z - leftZ);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x400;
-				D_8005BB34->v.tc[1] = 0x400;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (x - leftX);
+				vertexCursor->v.ob[1] = (y - leftY);
+				vertexCursor->v.ob[2] = (z - leftZ);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x400;
+				vertexCursor->v.tc[1] = 0x400;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (x - rightX);
-				D_8005BB34->v.ob[1] = (y - rightY);
-				D_8005BB34->v.ob[2] = (z - rightZ);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x400;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (x - rightX);
+				vertexCursor->v.ob[1] = (y - rightY);
+				vertexCursor->v.ob[2] = (z - rightZ);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x400;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0;
+				vertexCursor++;
 
-				gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-				gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+				gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+				gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 				D_80156EDA += 4;
-				gDPPipeSync(D_8005BB2C++);
+				gDPPipeSync(displayListCursor++);
 				index = D_80154318[index].unk4;
 			} while (index != -6 && index != -5);
 		}
@@ -3688,13 +3688,13 @@ void func_800CB4F8_DA4A8(void) {
 					(u16)entry->unk2,
 					D_80047954 * 4.0f,
 					D_8004795C * 4.0f,
-					0x4000 - D_80047950
+					0x4000 - cameraViewYaw
 				) != 0) {
-				gDPPipeSync(D_8005BB2C++);
-				gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-				gDPPipeSync(D_8005BB2C++);
-				gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100DA00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-				gDPPipeSync(D_8005BB2C++);
+				gDPPipeSync(displayListCursor++);
+				gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+				gDPPipeSync(displayListCursor++);
+				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100DA00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+				gDPPipeSync(displayListCursor++);
 
 				D_80153BB8.x = bubble->x * 4;
 				D_80153BB8.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
@@ -3704,32 +3704,32 @@ void func_800CB4F8_DA4A8(void) {
 				D_80153BCC = 0x69;
 				func_800DAFCC_E9F7C();
 
-				gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(&D_100BF00[bubble->frame << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-				gDPPipeSync(D_8005BB2C++);
+				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100BF00[bubble->frame << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+				gDPPipeSync(displayListCursor++);
 
 				D_80153BB8.x = bubble->x * 4;
 				D_80153BB8.y = (bubble->y + (bubble->height / 50)) * 4;
 				D_80153BB8.z = bubble->z * 4;
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0, 0, 0);
+				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, 0);
 				D_80153BC4 = &bubble->color[0];
 				D_80153BC8 = (f32)entry->unk2 * 0.6;
 				D_80153BCC = 0xFF;
 				func_800DB350_EA300();
 
-				gDPPipeSync(D_8005BB2C++);
-				gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-				gDPPipeSync(D_8005BB2C++);
-				gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-				gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_1010880);
-				gDPTileSync(D_8005BB2C++);
-				gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_4b, 0, 0x0100, G_TX_LOADTILE, 0,
+				gDPPipeSync(displayListCursor++);
+				gDPSetCombineMode(displayListCursor++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+				gDPPipeSync(displayListCursor++);
+				gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+				gDPSetTextureImage(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_1010880);
+				gDPTileSync(displayListCursor++);
+				gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_4b, 0, 0x0100, G_TX_LOADTILE, 0,
 						   G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD,
 						   G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD);
-				gDPLoadSync(D_8005BB2C++);
-				gDPLoadTLUTCmd(D_8005BB2C++, G_TX_LOADTILE, 255);
-				gDPPipeSync(D_8005BB2C++);
-				gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(D_8013DC80_14CC30[bubble->kind]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-				gDPPipeSync(D_8005BB2C++);
+				gDPLoadSync(displayListCursor++);
+				gDPLoadTLUTCmd(displayListCursor++, G_TX_LOADTILE, 255);
+				gDPPipeSync(displayListCursor++);
+				gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_8013DC80_14CC30[bubble->kind]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+				gDPPipeSync(displayListCursor++);
 
 				D_80153BB8.x = bubble->x * 4;
 				D_80153BB8.y = (bubble->y + (bubble->height / 50)) * 4;
@@ -3738,8 +3738,8 @@ void func_800CB4F8_DA4A8(void) {
 				D_80153BC8 = (f32)entry->unk2 * 0.5;
 				func_800DB350_EA300();
 
-				gDPPipeSync(D_8005BB2C++);
-				gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
+				gDPPipeSync(displayListCursor++);
+				gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 				D_80156EDA += 0xC;
 			}
 		}
@@ -3867,15 +3867,15 @@ void func_800CC090_DB040(void) {
 	Vec2_S16 groundPosition;
 	s16 index = D_8015423A;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100BCF0), G_IM_FMT_I, 32, 1, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100BCF0), G_IM_FMT_I, 32, 1, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 	if (index != -5 && index != -6) {
 		while (1) {
 			EffectStripState *strip;
 
-			gDPPipeSync(D_8005BB2C++);
+			gDPPipeSync(displayListCursor++);
 			strip = (EffectStripState *)D_80154318[index].payload;
 
 			if (strip->phase < 0x14) {
@@ -3902,56 +3902,56 @@ void func_800CC090_DB040(void) {
 			rightY = scale * D_80153AB8.right.y;
 			rightZ = scale * D_80153AB8.right.z;
 
-			D_8005BB34->v.ob[0] = (strip->x + leftX);
-			D_8005BB34->v.ob[1] = (strip->y + leftY + 10000.0f);
-			D_8005BB34->v.ob[2] = (strip->z + leftZ);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = strip->color[0];
-			D_8005BB34->v.cn[1] = strip->color[1];
-			D_8005BB34->v.cn[2] = strip->color[2];
-			D_8005BB34->v.cn[3] = strip->topAlpha;
-			D_8005BB34++;
+			vertexCursor->v.ob[0] = (strip->x + leftX);
+			vertexCursor->v.ob[1] = (strip->y + leftY + 10000.0f);
+			vertexCursor->v.ob[2] = (strip->z + leftZ);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = strip->color[0];
+			vertexCursor->v.cn[1] = strip->color[1];
+			vertexCursor->v.cn[2] = strip->color[2];
+			vertexCursor->v.cn[3] = strip->topAlpha;
+			vertexCursor++;
 
-			D_8005BB34->v.ob[0] = (strip->x + rightX);
-			D_8005BB34->v.ob[1] = (strip->y + leftY + 10000.0f);
-			D_8005BB34->v.ob[2] = (strip->z + rightZ);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0x800;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = strip->color[0];
-			D_8005BB34->v.cn[1] = strip->color[1];
-			D_8005BB34->v.cn[2] = strip->color[2];
-			D_8005BB34->v.cn[3] = strip->topAlpha;
-			D_8005BB34++;
+			vertexCursor->v.ob[0] = (strip->x + rightX);
+			vertexCursor->v.ob[1] = (strip->y + leftY + 10000.0f);
+			vertexCursor->v.ob[2] = (strip->z + rightZ);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0x800;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = strip->color[0];
+			vertexCursor->v.cn[1] = strip->color[1];
+			vertexCursor->v.cn[2] = strip->color[2];
+			vertexCursor->v.cn[3] = strip->topAlpha;
+			vertexCursor++;
 
-			D_8005BB34->v.ob[0] = (strip->x - leftX);
-			D_8005BB34->v.ob[1] = ((D_80154318[index].unk2 >> 1) + (strip->y - leftY));
-			D_8005BB34->v.ob[2] = (strip->z - leftZ);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0x800;
-			D_8005BB34->v.tc[1] = 0x40;
-			D_8005BB34->v.cn[0] = strip->color[0];
-			D_8005BB34->v.cn[1] = strip->color[1];
-			D_8005BB34->v.cn[2] = strip->color[2];
-			D_8005BB34->v.cn[3] = strip->bottomAlpha;
-			D_8005BB34++;
+			vertexCursor->v.ob[0] = (strip->x - leftX);
+			vertexCursor->v.ob[1] = ((D_80154318[index].unk2 >> 1) + (strip->y - leftY));
+			vertexCursor->v.ob[2] = (strip->z - leftZ);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0x800;
+			vertexCursor->v.tc[1] = 0x40;
+			vertexCursor->v.cn[0] = strip->color[0];
+			vertexCursor->v.cn[1] = strip->color[1];
+			vertexCursor->v.cn[2] = strip->color[2];
+			vertexCursor->v.cn[3] = strip->bottomAlpha;
+			vertexCursor++;
 
-			D_8005BB34->v.ob[0] = (strip->x - rightX);
-			D_8005BB34->v.ob[1] = ((D_80154318[index].unk2 >> 1) + (strip->y - rightY));
-			D_8005BB34->v.ob[2] = (strip->z - rightZ);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0x40;
-			D_8005BB34->v.cn[0] = strip->color[0];
-			D_8005BB34->v.cn[1] = strip->color[1];
-			D_8005BB34->v.cn[2] = strip->color[2];
-			D_8005BB34->v.cn[3] = strip->bottomAlpha;
-			D_8005BB34++;
+			vertexCursor->v.ob[0] = (strip->x - rightX);
+			vertexCursor->v.ob[1] = ((D_80154318[index].unk2 >> 1) + (strip->y - rightY));
+			vertexCursor->v.ob[2] = (strip->z - rightZ);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0x40;
+			vertexCursor->v.cn[0] = strip->color[0];
+			vertexCursor->v.cn[1] = strip->color[1];
+			vertexCursor->v.cn[2] = strip->color[2];
+			vertexCursor->v.cn[3] = strip->bottomAlpha;
+			vertexCursor++;
 
-			gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-			gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+			gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+			gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 
 			groundPosition.x = strip->x;
 			groundPosition.z = strip->z;
@@ -4077,15 +4077,15 @@ void func_800CCD54_DBD04(void) {
 	D_80153BCE = 0x10;
 	index = D_80154246;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 	if ((index != -5) && (index != -6)) {
 		do {
 			spark = (EffectSparkState *)D_80154318[index].payload;
 
-			gDPPipeSync(D_8005BB2C++);
-			gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(&D_100E880[spark->phase << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-			gDPPipeSync(D_8005BB2C++);
+			gDPPipeSync(displayListCursor++);
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100E880[spark->phase << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPPipeSync(displayListCursor++);
 
 			dir.x = (D_80153BA0.x * 4.0f) - spark->x;
 			dir.y = (D_80153BA0.y * 4.0f) - spark->y;
@@ -4281,10 +4281,10 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	index = D_8015408E[arg0].unk0;
 	index = D_80154318[index].unk4;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E080), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
 
@@ -4397,15 +4397,15 @@ void func_800CDDE4_DCD94(void) {
 	scale.components[2] = 0x46; scale.components[2] = scale.components[2];
 	index = D_8015426A;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gfx = D_8005BB2C++; gDPSetRenderMode(gfx++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_LIGHTING);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gfx = displayListCursor++; gDPSetRenderMode(gfx++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_LIGHTING);
 
 	if ((index != -6) && (index != -5)) {
 		do {
-			gDPPipeSync(D_8005BB2C++);
+			gDPPipeSync(displayListCursor++);
 
 			position = &D_80154318[index].positionVector;
 			if (D_80154318[index].unk11 == 1) {
@@ -4424,11 +4424,11 @@ void func_800CDDE4_DCD94(void) {
 			translation.unk2 = position->unk2;
 			translation.unk4 = position->unk4;
 
-			func_800039D0_45D0(&translation, &rotation, &scale, D_8005BB38);
+			func_800039D0_45D0(&translation, &rotation, &scale, matrixCursor);
 
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-			gSPDisplayList(D_8005BB2C++, D_5033E00);
-			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			gSPDisplayList(displayListCursor++, D_5033E00);
+			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
 			index = D_80154318[index].unk4;
 			D_80156EDA += 0x1E;
@@ -4551,7 +4551,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 						0xA, (func_800038E0_44E0() % 0x28) + 0x3C);
 				}
 				func_800DAA1C_E99CC(buildingIndex);
-			} else if (value <= D_80222A70) {
+			} else if (value <= waterLevel) {
 				if (playedEffect == 0) {
 					playedEffect = 1;
 					if ((func_800038E0_44E0() % 3) == 0) {
@@ -4608,10 +4608,10 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 
 	index = D_80154088[groupIndex].unk6;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100BD00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100BD00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 	entry = &D_80154318[index];
 	nextIndex = entry->unk4;
@@ -4640,108 +4640,108 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 
 				position = (Vec3s *)entry;
 				if (1) {
-					D_8005BB34->v.ob[0] = ((volatile Unk80154318Entry *)position)->unk8;
+					vertexCursor->v.ob[0] = ((volatile Unk80154318Entry *)position)->unk8;
 				}
 				position = &((Unk80154318Entry *)position)->positionPair.positionVector;
-				D_8005BB34->v.ob[1] = (func_800038E0_44E0() % 5) + position->y + 0xF;
-				D_8005BB34->v.ob[2] = position->z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor->v.ob[1] = (func_800038E0_44E0() % 5) + position->y + 0xF;
+				vertexCursor->v.ob[2] = position->z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = position->x;
-				D_8005BB34->v.ob[1] = position->y - (func_800038E0_44E0() % 5) - 0xF;
-				D_8005BB34->v.ob[2] = position->z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = position->x;
+				vertexCursor->v.ob[1] = position->y - (func_800038E0_44E0() % 5) - 0xF;
+				vertexCursor->v.ob[2] = position->z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
+				vertexCursor++;
 				nextPosition = (Vec3s *)(s32)D_80154318[nextIndex].payload;
-				D_8005BB34->v.ob[0] = nextPosition->x;
-				D_8005BB34->v.ob[1] = nextPosition->y - (func_800038E0_44E0() % 5) - 0xF;
-				D_8005BB34->v.ob[2] = nextPosition->z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor->v.ob[0] = nextPosition->x;
+				vertexCursor->v.ob[1] = nextPosition->y - (func_800038E0_44E0() % 5) - 0xF;
+				vertexCursor->v.ob[2] = nextPosition->z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextPosition->x;
-				D_8005BB34->v.ob[1] = (func_800038E0_44E0() % 5) + nextPosition->y + 0xF;
-				D_8005BB34->v.ob[2] = nextPosition->z;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextPosition->x;
+				vertexCursor->v.ob[1] = (func_800038E0_44E0() % 5) + nextPosition->y + 0xF;
+				vertexCursor->v.ob[2] = nextPosition->z;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = position->x + xOffset;
-				D_8005BB34->v.ob[1] = position->y;
-				D_8005BB34->v.ob[2] = position->z + zOffset;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = position->x + xOffset;
+				vertexCursor->v.ob[1] = position->y;
+				vertexCursor->v.ob[2] = position->z + zOffset;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = position->x - xOffset;
-				D_8005BB34->v.ob[1] = position->y;
-				D_8005BB34->v.ob[2] = position->z - zOffset;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = position->x - xOffset;
+				vertexCursor->v.ob[1] = position->y;
+				vertexCursor->v.ob[2] = position->z - zOffset;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextPosition->x - xOffset;
-				D_8005BB34->v.ob[1] = nextPosition->y;
-				D_8005BB34->v.ob[2] = nextPosition->z - zOffset;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextPosition->x - xOffset;
+				vertexCursor->v.ob[1] = nextPosition->y;
+				vertexCursor->v.ob[2] = nextPosition->z - zOffset;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextPosition->x + xOffset;
-				D_8005BB34->v.ob[1] = nextPosition->y;
-				D_8005BB34->v.ob[2] = nextPosition->z + zOffset;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0x96;
-				D_8005BB34->v.cn[1] = 0xAA;
-				D_8005BB34->v.cn[2] = 0xFF;
-				D_8005BB34->v.cn[3] = 0xB4;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextPosition->x + xOffset;
+				vertexCursor->v.ob[1] = nextPosition->y;
+				vertexCursor->v.ob[2] = nextPosition->z + zOffset;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0x96;
+				vertexCursor->v.cn[1] = 0xAA;
+				vertexCursor->v.cn[2] = 0xFF;
+				vertexCursor->v.cn[3] = 0xB4;
 
-				D_8005BB34++;
-				gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-8]), 8, 0);
-				gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
-				gSP2Triangles(D_8005BB2C++, 7, 4, 5, 0, 7, 5, 6, 0);
+				vertexCursor++;
+				gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-8]), 8, 0);
+				gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
+				gSP2Triangles(displayListCursor++, 7, 4, 5, 0, 7, 5, 6, 0);
 				D_80156EDA += 8;
 			}
 
@@ -4759,7 +4759,7 @@ void func_800CEE00_DDDB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 	FloatingNumberState *p;
 
-	if (func_800B93AC_C835C(arg0, arg2, 0xC8, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) == 0) {
+	if (func_800B93AC_C835C(arg0, arg2, 0xC8, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) == 0) {
 		return;
 	}
 
@@ -4822,9 +4822,9 @@ void func_800CF070_DE020(void) {
 }
 
 void func_800CF174_DE124(Vec3f *arg0, u8 arg1) {
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_8013DCF0_14CCA0[arg1]), G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_8013DCF0_14CCA0[arg1]), G_IM_FMT_IA, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
 	D_80153BB8.x = arg0->x;
 	D_80153BB8.y = arg0->y;
 	D_80153BB8.z = arg0->z;
@@ -4852,8 +4852,8 @@ void func_800CF2E0_DE290(void) {
 	index = D_8015425E;
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0, PRIMITIVE, ENVIRONMENT,
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0, PRIMITIVE, ENVIRONMENT,
 	TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0);
 
 	if ((index != -6) && (index != -5)) {
@@ -4861,17 +4861,17 @@ void func_800CF2E0_DE290(void) {
 		do {
 			entry = &D_80154318[index];
 			if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)entry->unk2, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f),
-			0x4000 - D_80047950) != 0) {
-				gDPPipeSync(D_8005BB2C++);
+			0x4000 - cameraViewYaw) != 0) {
+				gDPPipeSync(displayListCursor++);
 				ribbon = &entry->ribbonState;
 
 				if ((u32)(D_80052A8C & 3) < 2U) {
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0, 0, ribbon->unkC);
+					gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, ribbon->unkC);
 				} else {
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0, 0, 0x80, ribbon->unkC);
+					gDPSetPrimColor(displayListCursor++, 0, 0, 0, 0, 0x80, ribbon->unkC);
 				}
 
-				gDPSetEnvColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF, ribbon->unkC);
+				gDPSetEnvColor(displayListCursor++, 0xFF, 0xFF, 0xFF, ribbon->unkC);
 
 				D_80153BC8 = (f32)D_80154318[index].unk2;
 				extent = D_80154318[index].unk2 * 3.0;
@@ -5060,17 +5060,17 @@ void func_800CFD84_DED34(void) {
 
 	curr = D_80154276;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPTileSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_PASS, G_RM_AA_ZB_XLU_SURF2);
-	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK | G_FOG | G_LIGHTING);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
-	gSPTexture(D_8005BB2C++, 0x1000, 0x1000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM2);
+	gDPPipeSync(displayListCursor++);
+	gDPTileSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+	gDPSetRenderMode(displayListCursor++, G_RM_PASS, G_RM_AA_ZB_XLU_SURF2);
+	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_FOG | G_LIGHTING);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
+	gSPTexture(displayListCursor++, 0x1000, 0x1000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM2);
 
 	if (curr != -6 && curr != -5) {
 		do {
@@ -5089,12 +5089,12 @@ void func_800CFD84_DED34(void) {
 				}
 
 				if (func_800B93AC_C835C(flare->position[0], flare->position[2], (u16)scale.unk0,
-					(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+					(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 
 					if (flare->age < 20) {
-						gDPSetPrimColor(D_8005BB2C++, 0, 0, flare->red, flare->green, flare->blue, (u32)((f32)(flare->age - 8) * 20.833334f));
+						gDPSetPrimColor(displayListCursor++, 0, 0, flare->red, flare->green, flare->blue, (u32)((f32)(flare->age - 8) * 20.833334f));
 					} else {
-						gDPSetPrimColor(D_8005BB2C++, 0, 0, flare->red, flare->green, flare->blue, (u32)(250.0f + ((f32)(20 - flare->age) * 50.0f)));
+						gDPSetPrimColor(displayListCursor++, 0, 0, flare->red, flare->green, flare->blue, (u32)(250.0f + ((f32)(20 - flare->age) * 50.0f)));
 					}
 
 					rot.unk0 = flare->age << 10;
@@ -5105,14 +5105,14 @@ void func_800CFD84_DED34(void) {
 					pos.unk4 = flare->position[2];
 					texOffset = (flare->age % 8) << 8;
 
-					func_800039D0_45D0(&pos, &rot, &scale, D_8005BB38);
+					func_800039D0_45D0(&pos, &rot, &scale, matrixCursor);
 
-					gDPLoadTextureBlock(D_8005BB2C++, &D_50327B0[texOffset], G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
-					gDPPipeSync(D_8005BB2C++);
-					gDPTileSync(D_8005BB2C++);
-					gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-					gSPDisplayList(D_8005BB2C++, (Gfx *)&D_50332A0);
-					gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+					gDPLoadTextureBlock(displayListCursor++, &D_50327B0[texOffset], G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
+					gDPPipeSync(displayListCursor++);
+					gDPTileSync(displayListCursor++);
+					gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+					gSPDisplayList(displayListCursor++, (Gfx *)&D_50332A0);
+					gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
 					D_80156EDA += 0x2F;
 				}
@@ -5134,7 +5134,7 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 	u8 i;
 	s16 effectId;
 
-	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 		effectId = AllocateEffectUnit(7, 1);
 		if (effectId != -3) {
 			func_801371B8_146168((SmokePuffState *)(s32)D_80154318[effectId].payload, 0x188, arg0, arg1, arg2, 0.8f);
@@ -5281,7 +5281,7 @@ s16 func_800D0DE4_DFD94(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 	s16 sp2E;
 	u8 *sp24;
 
-	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+	if (func_800B93AC_C835C(arg0, arg2, (arg3 * 2) & 0xFFFF, (s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 		sp2E = AllocateEffectUnit(7, 1);
 		if (sp2E != -3) {
 			D_80154318[sp2E].unk2 = arg3;
@@ -5343,19 +5343,19 @@ void func_800D10D0_E0080(void) {
 	s16 size;
 
 	index = D_80154252;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_FOG);
-	gDPPipeSync(D_8005BB2C++);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_PASS, G_RM_AA_ZB_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM2);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+	gSPClearGeometryMode(displayListCursor++, G_FOG);
+	gDPPipeSync(displayListCursor++);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetRenderMode(displayListCursor++, G_RM_PASS, G_RM_AA_ZB_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM2);
 
 	while ((index != -6) && (index != -5)) {
 		entry = &D_80154318[index];
@@ -5371,7 +5371,7 @@ void func_800D10D0_E0080(void) {
 		scale.unk0 = size * 6;
 
 		if (func_800B93AC_C835C(puff->position[0], puff->position[2], (u16)scale.unk0,
-											(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+											(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 			position.unk0 = puff->position[0];
 			position.unk2 = puff->position[1];
 			position.unk4 = puff->position[2];
@@ -5385,29 +5385,29 @@ void func_800D10D0_E0080(void) {
 			rotation[2] = 0x4000 - func_80003824_4424((D_80153BA0.y * 4.0f) - puff->position[1], distance);
 
 			{
-				Gfx *packet = D_8005BB2C++;
+				Gfx *packet = displayListCursor++;
 				packet->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8));
 				packet->words.w1 = (_SHIFTL(puff->color[1], 16, 8) | _SHIFTL(puff->color[2], 8, 8) | _SHIFTL(puff->color[0], 24, 8) | _SHIFTL(puff->opacity, 0, 8));
 			}
-			gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100B2F0));
-			gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
+			gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100B2F0));
+			gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPLoadSync(D_8005BB2C++);
-			gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 255, 1024);
-			gDPPipeSync(D_8005BB2C++);
-			gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0,
+			gDPLoadSync(displayListCursor++);
+			gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 255, 1024);
+			gDPPipeSync(displayListCursor++);
+			gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD,
 					   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, (31 << G_TEXTURE_IMAGE_FRAC), (31 << G_TEXTURE_IMAGE_FRAC));
-			gDPPipeSync(D_8005BB2C++);
+			gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, (31 << G_TEXTURE_IMAGE_FRAC), (31 << G_TEXTURE_IMAGE_FRAC));
+			gDPPipeSync(displayListCursor++);
 
-			D_8005BB38++;
-			func_800039D0_45D0(&position, (Unk80052B40 *)rotation, &scale, D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-			D_8005BB38++;
-			gSPDisplayList(D_8005BB2C++, D_504B640);
-			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+			matrixCursor++;
+			func_800039D0_45D0(&position, (Unk80052B40 *)rotation, &scale, matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			matrixCursor++;
+			gSPDisplayList(displayListCursor++, D_504B640);
+			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
 			D_80156EDA += 0x15;
 			color[0] = puff->color[0];
@@ -5571,9 +5571,9 @@ void func_800D1C24_E0BD4(u8 arg0)
 	s16 index;
 
 	index = D_80154088[arg0].unk6;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
 	colorChoice = func_800038E0_44E0() % 6;
 	if (colorChoice == 1)
 	{
@@ -5636,46 +5636,46 @@ void func_800D1C24_E0BD4(u8 arg0)
 				nextIndex = D_80154318[index].unk4;
 				if (nextIndex != -5)
 				{
-					gDPPipeSync(D_8005BB2C++);
+					gDPPipeSync(displayListCursor++);
 					/* Keep the SDK texture commands in one logical source line for IDO scheduling. */
 					{ \
-						gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, \
-							1 + ((u32)D_8005BB2C * 0), K0_TO_PHYS(&D_100B4F0[(func_800038E0_44E0() % 4) << 9])); \
-						gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, \
+						gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, \
+							1 + ((u32)displayListCursor * 0), K0_TO_PHYS(&D_100B4F0[(func_800038E0_44E0() % 4) << 9])); \
+						gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, \
 							G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, \
 							G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD); \
-						gDPLoadSync(D_8005BB2C++); \
-						gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
-						gDPPipeSync(D_8005BB2C++); \
-						gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, \
+						gDPLoadSync(displayListCursor++); \
+						gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
+						gDPPipeSync(displayListCursor++); \
+						gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, \
 							G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, \
 							G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD); \
-						gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, \
+						gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, \
 							31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC); \
 					};
-					gDPPipeSync(D_8005BB2C++);
-					D_8005BB34->v.ob[0] = curX;
-					D_8005BB34->v.ob[1] = curY;
-					D_8005BB34->v.ob[2] = curZ;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = red;
-					D_8005BB34->v.cn[1] = green;
-					D_8005BB34->v.cn[2] = blue;
-					D_8005BB34->v.cn[3] = 0xFF;
-					D_8005BB34++;
-					D_8005BB34->v.ob[0] = curX2;
-					D_8005BB34->v.ob[1] = curY2;
-					D_8005BB34->v.ob[2] = curZ2;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = texCoord;
-					D_8005BB34->v.cn[0] = red;
-					D_8005BB34->v.cn[1] = green;
-					D_8005BB34->v.cn[2] = blue;
-					D_8005BB34->v.cn[3] = 0xFF;
-					D_8005BB34++;
+					gDPPipeSync(displayListCursor++);
+					vertexCursor->v.ob[0] = curX;
+					vertexCursor->v.ob[1] = curY;
+					vertexCursor->v.ob[2] = curZ;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = red;
+					vertexCursor->v.cn[1] = green;
+					vertexCursor->v.cn[2] = blue;
+					vertexCursor->v.cn[3] = 0xFF;
+					vertexCursor++;
+					vertexCursor->v.ob[0] = curX2;
+					vertexCursor->v.ob[1] = curY2;
+					vertexCursor->v.ob[2] = curZ2;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = texCoord;
+					vertexCursor->v.cn[0] = red;
+					vertexCursor->v.cn[1] = green;
+					vertexCursor->v.cn[2] = blue;
+					vertexCursor->v.cn[3] = 0xFF;
+					vertexCursor++;
 					spread = ((func_800038E0_44E0() % 5) * 4) + 0x14;
 					if ((func_800038E0_44E0() % 11) < 6)
 					{
@@ -5698,31 +5698,31 @@ void func_800D1C24_E0BD4(u8 arg0)
 					}
 					nextZ = position->unk4 + spread;
 					nextZ2 = position->unk4 - spread;
-					D_8005BB34->v.ob[0] = nextX;
-					D_8005BB34->v.ob[1] = nextY;
-					D_8005BB34->v.ob[2] = nextZ;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = texCoord;
-					D_8005BB34->v.tc[1] = texCoord;
-					D_8005BB34->v.cn[0] = red;
-					D_8005BB34->v.cn[1] = green;
-					D_8005BB34->v.cn[2] = blue;
-					D_8005BB34->v.cn[3] = 0xFF;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = nextX;
+					vertexCursor->v.ob[1] = nextY;
+					vertexCursor->v.ob[2] = nextZ;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = texCoord;
+					vertexCursor->v.tc[1] = texCoord;
+					vertexCursor->v.cn[0] = red;
+					vertexCursor->v.cn[1] = green;
+					vertexCursor->v.cn[2] = blue;
+					vertexCursor->v.cn[3] = 0xFF;
+					vertexCursor++;
 					/* Weight the positive endpoint before IDO colors the shared Z conversion. */
-					if (nextZ + nextZ + nextZ + nextZ) {} D_8005BB34->v.ob[0] = nextX2;
-					D_8005BB34->v.ob[1] = nextY2;
-					D_8005BB34->v.ob[2] = nextZ2;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = texCoord;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = red;
-					D_8005BB34->v.cn[1] = green;
-					D_8005BB34->v.cn[2] = blue;
-					D_8005BB34->v.cn[3] = 0xFF;
-					D_8005BB34++;
-					gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-					gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 2, 3, 1, 0);
+					if (nextZ + nextZ + nextZ + nextZ) {} vertexCursor->v.ob[0] = nextX2;
+					vertexCursor->v.ob[1] = nextY2;
+					vertexCursor->v.ob[2] = nextZ2;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = texCoord;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = red;
+					vertexCursor->v.cn[1] = green;
+					vertexCursor->v.cn[2] = blue;
+					vertexCursor->v.cn[3] = 0xFF;
+					vertexCursor++;
+					gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+					gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 2, 3, 1, 0);
 					D_80156EDA += 4;
 					curX2 = nextX;
 					if (0)
@@ -5734,7 +5734,7 @@ void func_800D1C24_E0BD4(u8 arg0)
 					}
 					curZ2 = nextZ;
 					/* Keep the display-list cursor referenced in this carry block. */
-					curX = nextX2; if (D_8005BB2C) {} if (0) {}
+					curX = nextX2; if (displayListCursor) {} if (0) {}
 					if (0)
 					{
 					}
@@ -5901,60 +5901,60 @@ void func_800D25D0_E1580(void) {
 
 void func_800D2AB0_E1A60(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7) {
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_1007A70[arg6]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1007A70[arg6]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
 
-	D_8005BB34->v.ob[0] = (f32)arg0;
-	D_8005BB34->v.ob[1] = (f32)arg5;
-	D_8005BB34->v.ob[2] = (f32)arg2;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x80;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = D_8013E108_14D0B8.colors[arg7][0];
-	D_8005BB34->v.cn[1] = D_8013E108_14D0B8.colors[arg7][1];
-	D_8005BB34->v.cn[2] = D_8013E108_14D0B8.colors[arg7][2];
-	D_8005BB34->v.cn[3] = D_8013E108_14D0B8.colors[arg7][3];
+	vertexCursor->v.ob[0] = (f32)arg0;
+	vertexCursor->v.ob[1] = (f32)arg5;
+	vertexCursor->v.ob[2] = (f32)arg2;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x80;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = D_8013E108_14D0B8.colors[arg7][0];
+	vertexCursor->v.cn[1] = D_8013E108_14D0B8.colors[arg7][1];
+	vertexCursor->v.cn[2] = D_8013E108_14D0B8.colors[arg7][2];
+	vertexCursor->v.cn[3] = D_8013E108_14D0B8.colors[arg7][3];
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (f32)arg1;
-	D_8005BB34->v.ob[1] = (f32)arg5;
-	D_8005BB34->v.ob[2] = (f32)arg3;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x780;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = D_8013E108_14D0B8.colors[arg7][0];
-	D_8005BB34->v.cn[1] = D_8013E108_14D0B8.colors[arg7][1];
-	D_8005BB34->v.cn[2] = D_8013E108_14D0B8.colors[arg7][2];
-	D_8005BB34->v.cn[3] = D_8013E108_14D0B8.colors[arg7][3];
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (f32)arg1;
+	vertexCursor->v.ob[1] = (f32)arg5;
+	vertexCursor->v.ob[2] = (f32)arg3;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x780;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = D_8013E108_14D0B8.colors[arg7][0];
+	vertexCursor->v.cn[1] = D_8013E108_14D0B8.colors[arg7][1];
+	vertexCursor->v.cn[2] = D_8013E108_14D0B8.colors[arg7][2];
+	vertexCursor->v.cn[3] = D_8013E108_14D0B8.colors[arg7][3];
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (f32)arg1;
-	D_8005BB34->v.ob[1] = (f32)arg4;
-	D_8005BB34->v.ob[2] = (f32)arg3;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x780;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = D_8013E108_14D0B8.colors[arg7][4];
-	D_8005BB34->v.cn[1] = D_8013E108_14D0B8.colors[arg7][5];
-	D_8005BB34->v.cn[2] = D_8013E108_14D0B8.colors[arg7][6];
-	D_8005BB34->v.cn[3] = D_8013E108_14D0B8.colors[arg7][7];
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (f32)arg1;
+	vertexCursor->v.ob[1] = (f32)arg4;
+	vertexCursor->v.ob[2] = (f32)arg3;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x780;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = D_8013E108_14D0B8.colors[arg7][4];
+	vertexCursor->v.cn[1] = D_8013E108_14D0B8.colors[arg7][5];
+	vertexCursor->v.cn[2] = D_8013E108_14D0B8.colors[arg7][6];
+	vertexCursor->v.cn[3] = D_8013E108_14D0B8.colors[arg7][7];
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (f32)arg0;
-	D_8005BB34->v.ob[1] = (f32)arg4;
-	D_8005BB34->v.ob[2] = (f32)arg2;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x80;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = D_8013E108_14D0B8.colors[arg7][4];
-	D_8005BB34->v.cn[1] = D_8013E108_14D0B8.colors[arg7][5];
-	D_8005BB34->v.cn[2] = D_8013E108_14D0B8.colors[arg7][6];
-	D_8005BB34->v.cn[3] = D_8013E108_14D0B8.colors[arg7][7];
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (f32)arg0;
+	vertexCursor->v.ob[1] = (f32)arg4;
+	vertexCursor->v.ob[2] = (f32)arg2;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x80;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = D_8013E108_14D0B8.colors[arg7][4];
+	vertexCursor->v.cn[1] = D_8013E108_14D0B8.colors[arg7][5];
+	vertexCursor->v.cn[2] = D_8013E108_14D0B8.colors[arg7][6];
+	vertexCursor->v.cn[3] = D_8013E108_14D0B8.colors[arg7][7];
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 }
 
 void func_800D2ECC_E1E7C(void) {
@@ -5968,9 +5968,9 @@ void func_800D2ECC_E1E7C(void) {
 
 	index = D_80154282;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
 
 	if ((index == -5) || (index == -6)) {
 		return;
@@ -5979,7 +5979,7 @@ void func_800D2ECC_E1E7C(void) {
 	do {
 		linkedIndex = D_80154318[index].unk4;
 		if (func_800B93AC_C835C(D_80154318[index].unk8, D_80154318[index].unkC, (D_80154318[linkedIndex].unkA + D_80154318[linkedIndex].unk8) & 0xFFFF, (D_80047954 * 4.0f),
-			(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+			(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 			slice = 0;
 			ring = (RingEmitterState *)(s32)D_80154318[linkedIndex].payload;
 			visual = (RingVisualState *)(s32)D_80154318[index].payload;
@@ -6069,7 +6069,7 @@ void func_800D36EC_E269C(void) {
 
 	var_v0 = D_8015429A;
 	temp_fp = 0x1E;
-	if (D_80047F94 == 2) {
+	if (currentShieldWallIndex == 2) {
 		if ((var_v0 == -5) || (var_v0 == -6)) {
 			FreeAllEffectUnits(0xD, 1);
 			return;
@@ -6078,7 +6078,7 @@ void func_800D36EC_E269C(void) {
 			do {
 				temp_s3 = D_80154318[var_v0].unk2;
 				if (func_800B93AC_C835C(D_80154318[var_v0].unk8, D_80154318[var_v0].unkC, temp_s3 & 0xFFFF, (D_80047954 * 4.0f),
-					(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) {
+					(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) {
 					if ((func_800038E0_44E0() % 20) < 4) {
 						temp_s2 = func_800038E0_44E0() & 0xFFFF;
 						temp_s1 = func_800038E0_44E0() & 0xFFFF;
@@ -6170,13 +6170,13 @@ void func_800D3E3C_E2DEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	u8 c1;
 	u8 c2;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPPipeSync(displayListCursor++);
 
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(&D_100B4F0[(func_800038E0_44E0() % 4) << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100B4F0[(func_800038E0_44E0() % 4) << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
 
 	c0 = (func_800038E0_44E0() % 55) + 0xC8;
 	c1 = (func_800038E0_44E0() % 55) + 0x32;
@@ -6184,72 +6184,72 @@ void func_800D3E3C_E2DEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 
 	temp = func_800038E0_44E0() % 15;
 	temp += arg0;
-	D_8005BB34->v.ob[0] = temp + 0x14;
+	vertexCursor->v.ob[0] = temp + 0x14;
 	temp = func_800038E0_44E0() % 15;
 	temp += arg1;
-	D_8005BB34->v.ob[1] = temp + 0x14;
+	vertexCursor->v.ob[1] = temp + 0x14;
 	temp = func_800038E0_44E0() % 15;
 	temp += arg2;
-	D_8005BB34->v.ob[2] = temp + 0x14;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = c0;
-	D_8005BB34->v.cn[1] = c1;
-	D_8005BB34->v.cn[2] = c2;
-	D_8005BB34->v.cn[3] = arg6;
+	vertexCursor->v.ob[2] = temp + 0x14;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = c0;
+	vertexCursor->v.cn[1] = c1;
+	vertexCursor->v.cn[2] = c2;
+	vertexCursor->v.cn[3] = arg6;
 
-	D_8005BB34++;
+	vertexCursor++;
 	temp = func_800038E0_44E0() % 15;
-	D_8005BB34->v.ob[0] = (arg0 - temp) - 0x14;
+	vertexCursor->v.ob[0] = (arg0 - temp) - 0x14;
 	temp = func_800038E0_44E0() % 15;
-	D_8005BB34->v.ob[1] = (arg1 - temp) - 0x14;
+	vertexCursor->v.ob[1] = (arg1 - temp) - 0x14;
 	temp = func_800038E0_44E0() % 15;
-	D_8005BB34->v.ob[2] = (arg2 - temp) - 0x14;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = c0;
-	D_8005BB34->v.cn[1] = c1;
-	D_8005BB34->v.cn[2] = c2;
-	D_8005BB34->v.cn[3] = arg6;
+	vertexCursor->v.ob[2] = (arg2 - temp) - 0x14;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = c0;
+	vertexCursor->v.cn[1] = c1;
+	vertexCursor->v.cn[2] = c2;
+	vertexCursor->v.cn[3] = arg6;
 
-	D_8005BB34++;
+	vertexCursor++;
 	temp = func_800038E0_44E0() % 15;
 	temp += arg3;
-	D_8005BB34->v.ob[0] = temp + 0x14;
+	vertexCursor->v.ob[0] = temp + 0x14;
 	temp = func_800038E0_44E0() % 15;
 	temp += arg4;
-	D_8005BB34->v.ob[1] = temp + 0x14;
+	vertexCursor->v.ob[1] = temp + 0x14;
 	temp = func_800038E0_44E0() % 15;
 	temp += arg5;
-	D_8005BB34->v.ob[2] = temp + 0x14;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x800;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = c0;
-	D_8005BB34->v.cn[1] = c1;
-	D_8005BB34->v.cn[2] = c2;
-	D_8005BB34->v.cn[3] = arg6;
+	vertexCursor->v.ob[2] = temp + 0x14;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x800;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = c0;
+	vertexCursor->v.cn[1] = c1;
+	vertexCursor->v.cn[2] = c2;
+	vertexCursor->v.cn[3] = arg6;
 
-	D_8005BB34++;
+	vertexCursor++;
 	temp = func_800038E0_44E0() % 15;
-	D_8005BB34->v.ob[0] = (arg3 - temp) - 0x14;
+	vertexCursor->v.ob[0] = (arg3 - temp) - 0x14;
 	temp = func_800038E0_44E0() % 15;
-	D_8005BB34->v.ob[1] = (arg4 - temp) - 0x14;
+	vertexCursor->v.ob[1] = (arg4 - temp) - 0x14;
 	temp = func_800038E0_44E0() % 15;
-	D_8005BB34->v.ob[2] = (arg5 - temp) - 0x14;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x800;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = c0;
-	D_8005BB34->v.cn[1] = c1;
-	D_8005BB34->v.cn[2] = c2;
-	D_8005BB34->v.cn[3] = arg6;
+	vertexCursor->v.ob[2] = (arg5 - temp) - 0x14;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x800;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = c0;
+	vertexCursor->v.cn[1] = c1;
+	vertexCursor->v.cn[2] = c2;
+	vertexCursor->v.cn[3] = arg6;
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 2, 3, 1, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 2, 3, 1, 0);
 }
 
 void func_800D45B4_E3564(void) {
@@ -6422,9 +6422,9 @@ void func_800D4C10_E3BC0(void) {
 		x = ((EffectPositionPair *)(s32)&D_80154318[index].positionPair)->previousPosition[0];
 		y = ((EffectPositionPair *)(s32)&D_80154318[index].positionPair)->previousPosition[1];
 		z = ((EffectPositionPair *)(s32)&D_80154318[index].positionPair)->previousPosition[2];
-		gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-		gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100DC00), G_IM_FMT_I, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-		gDPPipeSync(D_8005BB2C++);
+		gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100DC00), G_IM_FMT_I, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPPipeSync(displayListCursor++);
 
 
 		steps = len / segLen;
@@ -6447,57 +6447,57 @@ void func_800D4C10_E3BC0(void) {
 				c2 = palette[mod][2];
 				alpha = (i * (0x96 / steps)) + 0x64;
 
-				D_8005BB34->v.ob[0] = (((f32)radius * spE4.x) + x);
+				vertexCursor->v.ob[0] = (((f32)radius * spE4.x) + x);
 				yLo = ((f32)radius + y);
-				D_8005BB34->v.ob[1] = yLo;
-				D_8005BB34->v.ob[2] = (((f32)radius * spE4.z) + z);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = c0;
-				D_8005BB34->v.cn[1] = c1;
-				D_8005BB34->v.cn[2] = c2;
-				D_8005BB34->v.cn[3] = alpha;
-				D_8005BB34++;
+				vertexCursor->v.ob[1] = yLo;
+				vertexCursor->v.ob[2] = (((f32)radius * spE4.z) + z);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = c0;
+				vertexCursor->v.cn[1] = c1;
+				vertexCursor->v.cn[2] = c2;
+				vertexCursor->v.cn[3] = alpha;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (x - ((f32)radius * spE4.x));
-				D_8005BB34->v.ob[1] = yLo;
-				D_8005BB34->v.ob[2] = (z - ((f32)radius * spE4.z));
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = c0;
-				D_8005BB34->v.cn[1] = c1;
-				D_8005BB34->v.cn[2] = c2;
-				D_8005BB34->v.cn[3] = alpha;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (x - ((f32)radius * spE4.x));
+				vertexCursor->v.ob[1] = yLo;
+				vertexCursor->v.ob[2] = (z - ((f32)radius * spE4.z));
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = c0;
+				vertexCursor->v.cn[1] = c1;
+				vertexCursor->v.cn[2] = c2;
+				vertexCursor->v.cn[3] = alpha;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (x - ((f32)radius * spE4.x));
-				D_8005BB34->v.ob[1] = (y - (f32)radius);
-				D_8005BB34->v.ob[2] = (z - ((f32)radius * spE4.z));
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = c0;
-				D_8005BB34->v.cn[1] = c1;
-				D_8005BB34->v.cn[2] = c2;
-				D_8005BB34->v.cn[3] = alpha;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (x - ((f32)radius * spE4.x));
+				vertexCursor->v.ob[1] = (y - (f32)radius);
+				vertexCursor->v.ob[2] = (z - ((f32)radius * spE4.z));
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = c0;
+				vertexCursor->v.cn[1] = c1;
+				vertexCursor->v.cn[2] = c2;
+				vertexCursor->v.cn[3] = alpha;
+				vertexCursor++;
 
-				D_8005BB34->v.ob[0] = (((f32)radius * spE4.x) + x);
-				D_8005BB34->v.ob[1] = (y - (f32)radius);
-				D_8005BB34->v.ob[2] = (((f32)radius * spE4.z) + z);
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = c0;
-				D_8005BB34->v.cn[1] = c1;
-				D_8005BB34->v.cn[2] = c2;
-				D_8005BB34->v.cn[3] = alpha;
-				D_8005BB34++;
+				vertexCursor->v.ob[0] = (((f32)radius * spE4.x) + x);
+				vertexCursor->v.ob[1] = (y - (f32)radius);
+				vertexCursor->v.ob[2] = (((f32)radius * spE4.z) + z);
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = c0;
+				vertexCursor->v.cn[1] = c1;
+				vertexCursor->v.cn[2] = c2;
+				vertexCursor->v.cn[3] = alpha;
+				vertexCursor++;
 
-				gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-				gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 2, 3, 1, 0);
+				gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+				gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 2, 3, 1, 0);
 
 				radius -= 8;
 				if (radius <= 0) {
@@ -6653,7 +6653,7 @@ void DrawTripleSpinnerEffects(void) {
 	D_80153BCC = 0xFF;
 	curr = D_801542BE;
 
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS((((func_800038E0_44E0() % 8) << 9) + (u32) &D_100C700)), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS((((func_800038E0_44E0() % 8) << 9) + (u32) &D_100C700)), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 	while (curr != -5 && curr != -6) {
 		entry = &D_80154318[curr];
@@ -6780,10 +6780,10 @@ void func_800D6290_E5240(u8 arg0) {
 
 	index = D_80154088[arg0].unk6;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100BD00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100BD00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 	entry = &D_80154318[index];
 	nextIndex = entry->unk4;
@@ -6814,105 +6814,105 @@ void func_800D6290_E5240(u8 arg0) {
 				nextEntry = &D_80154318[nextIndex];
 				nextState = &nextEntry->trailParticle;
 
-				D_8005BB34->v.ob[0] = D_80154318[index].trailParticle.position[0]; if (state) {}
-				D_8005BB34->v.ob[1] = state->position[1] + (func_800038E0_44E0() % 5) + 0xF;
-				D_8005BB34->v.ob[2] = state->position[2];
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = state->color[0];
-				D_8005BB34->v.cn[1] = state->color[1];
-				D_8005BB34->v.cn[2] = state->color[2];
-				D_8005BB34->v.cn[3] = state->opacity;
+				vertexCursor->v.ob[0] = D_80154318[index].trailParticle.position[0]; if (state) {}
+				vertexCursor->v.ob[1] = state->position[1] + (func_800038E0_44E0() % 5) + 0xF;
+				vertexCursor->v.ob[2] = state->position[2];
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = state->color[0];
+				vertexCursor->v.cn[1] = state->color[1];
+				vertexCursor->v.cn[2] = state->color[2];
+				vertexCursor->v.cn[3] = state->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = state->position[0];
-				D_8005BB34->v.ob[1] = state->position[1] - (func_800038E0_44E0() % 5) - 0xF;
-				D_8005BB34->v.ob[2] = state->position[2];
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = state->color[0];
-				D_8005BB34->v.cn[1] = state->color[1];
-				D_8005BB34->v.cn[2] = state->color[2];
-				D_8005BB34->v.cn[3] = state->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = state->position[0];
+				vertexCursor->v.ob[1] = state->position[1] - (func_800038E0_44E0() % 5) - 0xF;
+				vertexCursor->v.ob[2] = state->position[2];
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = state->color[0];
+				vertexCursor->v.cn[1] = state->color[1];
+				vertexCursor->v.cn[2] = state->color[2];
+				vertexCursor->v.cn[3] = state->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextState->position[0];
-				D_8005BB34->v.ob[1] = nextState->position[1] - (func_800038E0_44E0() % 5) - 0xF;
-				D_8005BB34->v.ob[2] = nextState->position[2];
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = nextState->color[0];
-				D_8005BB34->v.cn[1] = nextState->color[1];
-				D_8005BB34->v.cn[2] = nextState->color[2];
-				D_8005BB34->v.cn[3] = nextState->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextState->position[0];
+				vertexCursor->v.ob[1] = nextState->position[1] - (func_800038E0_44E0() % 5) - 0xF;
+				vertexCursor->v.ob[2] = nextState->position[2];
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = nextState->color[0];
+				vertexCursor->v.cn[1] = nextState->color[1];
+				vertexCursor->v.cn[2] = nextState->color[2];
+				vertexCursor->v.cn[3] = nextState->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextState->position[0];
-				D_8005BB34->v.ob[1] = nextState->position[1] + (func_800038E0_44E0() % 5) + 0xF;
-				D_8005BB34->v.ob[2] = nextState->position[2];
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = nextState->color[0];
-				D_8005BB34->v.cn[1] = nextState->color[1];
-				D_8005BB34->v.cn[2] = nextState->color[2];
-				D_8005BB34->v.cn[3] = nextState->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextState->position[0];
+				vertexCursor->v.ob[1] = nextState->position[1] + (func_800038E0_44E0() % 5) + 0xF;
+				vertexCursor->v.ob[2] = nextState->position[2];
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = nextState->color[0];
+				vertexCursor->v.cn[1] = nextState->color[1];
+				vertexCursor->v.cn[2] = nextState->color[2];
+				vertexCursor->v.cn[3] = nextState->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = state->position[0] + deltaX;
-				D_8005BB34->v.ob[1] = state->position[1];
-				D_8005BB34->v.ob[2] = state->position[2] + deltaZ;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = state->color[0];
-				D_8005BB34->v.cn[1] = state->color[1];
-				D_8005BB34->v.cn[2] = state->color[2];
-				D_8005BB34->v.cn[3] = state->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = state->position[0] + deltaX;
+				vertexCursor->v.ob[1] = state->position[1];
+				vertexCursor->v.ob[2] = state->position[2] + deltaZ;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = state->color[0];
+				vertexCursor->v.cn[1] = state->color[1];
+				vertexCursor->v.cn[2] = state->color[2];
+				vertexCursor->v.cn[3] = state->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = state->position[0] - deltaX;
-				D_8005BB34->v.ob[1] = state->position[1];
-				D_8005BB34->v.ob[2] = state->position[2] - deltaZ;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = state->color[0];
-				D_8005BB34->v.cn[1] = state->color[1];
-				D_8005BB34->v.cn[2] = state->color[2];
-				D_8005BB34->v.cn[3] = state->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = state->position[0] - deltaX;
+				vertexCursor->v.ob[1] = state->position[1];
+				vertexCursor->v.ob[2] = state->position[2] - deltaZ;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = state->color[0];
+				vertexCursor->v.cn[1] = state->color[1];
+				vertexCursor->v.cn[2] = state->color[2];
+				vertexCursor->v.cn[3] = state->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextState->position[0] - deltaX;
-				D_8005BB34->v.ob[1] = nextState->position[1];
-				D_8005BB34->v.ob[2] = nextState->position[2] - deltaZ;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0x800;
-				D_8005BB34->v.cn[0] = nextState->color[0];
-				D_8005BB34->v.cn[1] = nextState->color[1];
-				D_8005BB34->v.cn[2] = nextState->color[2];
-				D_8005BB34->v.cn[3] = nextState->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextState->position[0] - deltaX;
+				vertexCursor->v.ob[1] = nextState->position[1];
+				vertexCursor->v.ob[2] = nextState->position[2] - deltaZ;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0x800;
+				vertexCursor->v.cn[0] = nextState->color[0];
+				vertexCursor->v.cn[1] = nextState->color[1];
+				vertexCursor->v.cn[2] = nextState->color[2];
+				vertexCursor->v.cn[3] = nextState->opacity;
 
-				D_8005BB34++;
-				D_8005BB34->v.ob[0] = nextState->position[0] + deltaX;
-				D_8005BB34->v.ob[1] = nextState->position[1];
-				D_8005BB34->v.ob[2] = nextState->position[2] + deltaZ;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0x800;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = nextState->color[0];
-				D_8005BB34->v.cn[1] = nextState->color[1];
-				D_8005BB34->v.cn[2] = nextState->color[2];
-				D_8005BB34->v.cn[3] = nextState->opacity;
+				vertexCursor++;
+				vertexCursor->v.ob[0] = nextState->position[0] + deltaX;
+				vertexCursor->v.ob[1] = nextState->position[1];
+				vertexCursor->v.ob[2] = nextState->position[2] + deltaZ;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0x800;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = nextState->color[0];
+				vertexCursor->v.cn[1] = nextState->color[1];
+				vertexCursor->v.cn[2] = nextState->color[2];
+				vertexCursor->v.cn[3] = nextState->opacity;
 
-				D_8005BB34++;
-				gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 8), 8, 0);
-				gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
-				gSP2Triangles(D_8005BB2C++, 7, 4, 5, 0, 7, 5, 6, 0);
+				vertexCursor++;
+				gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 8), 8, 0);
+				gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
+				gSP2Triangles(displayListCursor++, 7, 4, 5, 0, 7, 5, 6, 0);
 				D_80156EDA += 8;
 			}
 
@@ -7089,13 +7089,13 @@ void func_800D702C_E5FDC(s16 arg0, u8 arg1) {
 			var_a1 = ((-temp_v0 * 0x11) + 0x3A7) & 0xFF;
 		}
 	}
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, var_a1);
+	gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, var_a1);
 	sp24 = temp_t1; if (sp24) {}
-	gDPPipeSync(D_8005BB2C++);
-	func_800039D0_45D0(&transform.position, &transform.rotation, &transform.scale, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-	gSPDisplayList(D_8005BB2C++, sp24->unk1C);
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gDPPipeSync(displayListCursor++);
+	func_800039D0_45D0(&transform.position, &transform.rotation, &transform.scale, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, sp24->unk1C);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
 void func_800D7284_E6234(u8 effectId) {
@@ -7115,7 +7115,7 @@ void func_800D7284_E6234(u8 effectId) {
 
 	index = D_80154088[effectId].unk6;
 	entry = &D_80154318[index];
-	if (func_800B93AC_C835C(entry->nukeEffect.position[0], entry->nukeEffect.position[2], (u16) entry->unk2, D_80047954 * 4.0f, D_8004795C * 4.0f, 0x4000 - D_80047950) == 0) {
+	if (func_800B93AC_C835C(entry->nukeEffect.position[0], entry->nukeEffect.position[2], (u16) entry->unk2, D_80047954 * 4.0f, D_8004795C * 4.0f, 0x4000 - cameraViewYaw) == 0) {
 		return;
 	}
 
@@ -7126,11 +7126,11 @@ void func_800D7284_E6234(u8 effectId) {
 				if (1) {
 					if (1) {
 						if (1) {
-							gDPPipeSync(D_8005BB2C++);
-							gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
-							gDPPipeSync(D_8005BB2C++);
-							gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100B0F0), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-							gDPPipeSync(D_8005BB2C++);
+							gDPPipeSync(displayListCursor++);
+							gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
+							gDPPipeSync(displayListCursor++);
+							gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100B0F0), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+							gDPPipeSync(displayListCursor++);
 						}
 					}
 				}
@@ -7253,9 +7253,9 @@ void func_800D7870_E6820(void) {
 	f32 off5;
 
 	idx = D_801542CA;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPPipeSync(displayListCursor++);
 
 	if ((idx == -5) || (idx == -6)) {
 		return;
@@ -7264,10 +7264,10 @@ void func_800D7870_E6820(void) {
 	do {
 		entry = &D_80154318[idx];
 		copy = &entry->positionVector; sub = copy;
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
 
-		gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100AEF0 + (entry->unkE << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-		gDPPipeSync(D_8005BB2C++);
+		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100AEF0 + (entry->unkE << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPPipeSync(displayListCursor++);
 
 		off0 = (f32)entry->unk2;
 		scale = off0;
@@ -7278,69 +7278,69 @@ void func_800D7870_E6820(void) {
 		off4 = scale * D_80153AB8.right.y;
 		off5 = scale * D_80153AB8.right.z;
 
-		D_8005BB34->v.ob[0] = ((f32)sub->unk0 + off0);
-		D_8005BB34->v.ob[1] = ((f32)sub->unk2 + off1);
-		D_8005BB34->v.ob[2] = ((f32)sub->unk4 + off2);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = 0xFF;
-		D_8005BB34->v.cn[1] = 0x9E;
-		D_8005BB34->v.cn[2] = 0x16;
-		D_8005BB34->v.cn[3] = 0xFF;
+		vertexCursor->v.ob[0] = ((f32)sub->unk0 + off0);
+		vertexCursor->v.ob[1] = ((f32)sub->unk2 + off1);
+		vertexCursor->v.ob[2] = ((f32)sub->unk4 + off2);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = 0xFF;
+		vertexCursor->v.cn[1] = 0x9E;
+		vertexCursor->v.cn[2] = 0x16;
+		vertexCursor->v.cn[3] = 0xFF;
 
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = ((f32)sub->unk0 + off3);
-		D_8005BB34->v.ob[1] = ((f32)sub->unk2 + off4);
-		D_8005BB34->v.ob[2] = ((f32)sub->unk4 + off5);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x400;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = 0xFF;
-		D_8005BB34->v.cn[1] = 0x9E;
-		D_8005BB34->v.cn[2] = 0x16;
-		D_8005BB34->v.cn[3] = 0xFF;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = ((f32)sub->unk0 + off3);
+		vertexCursor->v.ob[1] = ((f32)sub->unk2 + off4);
+		vertexCursor->v.ob[2] = ((f32)sub->unk4 + off5);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x400;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = 0xFF;
+		vertexCursor->v.cn[1] = 0x9E;
+		vertexCursor->v.cn[2] = 0x16;
+		vertexCursor->v.cn[3] = 0xFF;
 
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = ((f32)sub->unk0 - off0);
-		D_8005BB34->v.ob[1] = ((f32)sub->unk2 - off1);
-		D_8005BB34->v.ob[2] = ((f32)sub->unk4 - off2);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x400;
-		D_8005BB34->v.tc[1] = 0x400;
-		D_8005BB34->v.cn[0] = 0xFF;
-		D_8005BB34->v.cn[1] = 0x9E;
-		D_8005BB34->v.cn[2] = 0x16;
-		D_8005BB34->v.cn[3] = 0xFF;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = ((f32)sub->unk0 - off0);
+		vertexCursor->v.ob[1] = ((f32)sub->unk2 - off1);
+		vertexCursor->v.ob[2] = ((f32)sub->unk4 - off2);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x400;
+		vertexCursor->v.tc[1] = 0x400;
+		vertexCursor->v.cn[0] = 0xFF;
+		vertexCursor->v.cn[1] = 0x9E;
+		vertexCursor->v.cn[2] = 0x16;
+		vertexCursor->v.cn[3] = 0xFF;
 
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = ((f32)sub->unk0 - off3);
-		D_8005BB34->v.ob[1] = ((f32)sub->unk2 - off4);
-		D_8005BB34->v.ob[2] = ((f32)sub->unk4 - off5);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0x400;
-		D_8005BB34->v.cn[0] = 0xFF;
-		D_8005BB34->v.cn[1] = 0x9E;
-		D_8005BB34->v.cn[2] = 0x16;
-		D_8005BB34->v.cn[3] = 0xFF;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = ((f32)sub->unk0 - off3);
+		vertexCursor->v.ob[1] = ((f32)sub->unk2 - off4);
+		vertexCursor->v.ob[2] = ((f32)sub->unk4 - off5);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = 0x400;
+		vertexCursor->v.cn[0] = 0xFF;
+		vertexCursor->v.cn[1] = 0x9E;
+		vertexCursor->v.cn[2] = 0x16;
+		vertexCursor->v.cn[3] = 0xFF;
 
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32)sub->unk0;
-		D_8005BB34->v.ob[1] = (f32)sub->unk2;
-		D_8005BB34->v.ob[2] = (f32)sub->unk4;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x200;
-		D_8005BB34->v.tc[1] = 0x200;
-		D_8005BB34->v.cn[0] = 0xFF;
-		D_8005BB34->v.cn[1] = 0xFF;
-		D_8005BB34->v.cn[2] = 0xFF;
-		D_8005BB34->v.cn[3] = 0xFF;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32)sub->unk0;
+		vertexCursor->v.ob[1] = (f32)sub->unk2;
+		vertexCursor->v.ob[2] = (f32)sub->unk4;
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x200;
+		vertexCursor->v.tc[1] = 0x200;
+		vertexCursor->v.cn[0] = 0xFF;
+		vertexCursor->v.cn[1] = 0xFF;
+		vertexCursor->v.cn[2] = 0xFF;
+		vertexCursor->v.cn[3] = 0xFF;
 
-		D_8005BB34++;
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 5), 5, 0);
-		gSP2Triangles(D_8005BB2C++, 0, 1, 4, 0, 4, 1, 2, 0);
-		gSP2Triangles(D_8005BB2C++, 4, 2, 3, 0, 0, 3, 4, 0);
+		vertexCursor++;
+		gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 5), 5, 0);
+		gSP2Triangles(displayListCursor++, 0, 1, 4, 0, 4, 1, 2, 0);
+		gSP2Triangles(displayListCursor++, 4, 2, 3, 0, 0, 3, 4, 0);
 
 		D_80156EDA += 5;
 		idx = D_80154318[idx].unk4;
@@ -7438,22 +7438,22 @@ void func_800D8190_E7140(void) {
 	s32 tailHeight;
 
 	current = D_801542D6;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gfx = D_8005BB2C++;
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gfx = displayListCursor++;
 	gfx->words.w1 = 0;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
-	gfx = D_8005BB2C++;
+	gfx = displayListCursor++;
 	gfx->words.w1 = 0;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
-	gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_1007A70[func_800038E0_44E0() % 16])); \
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
-	gfx = D_8005BB2C++; gfx->words.w1 = 0; gfx->words.w0 = _SHIFTL(G_RDPLOADSYNC, 24, 8); \
-	gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
-	gfx = D_8005BB2C++; gfx->words.w1 = 0; gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); \
-	gfx = D_8005BB2C++; gfx->words.w0 = 0xF5800400; gfx->words.w1 = 0x00080200; \
-	gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
-	gDPPipeSync(D_8005BB2C++);
+	gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_1007A70[func_800038E0_44E0() % 16])); \
+	gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
+	gfx = displayListCursor++; gfx->words.w1 = 0; gfx->words.w0 = _SHIFTL(G_RDPLOADSYNC, 24, 8); \
+	gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
+	gfx = displayListCursor++; gfx->words.w1 = 0; gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); \
+	gfx = displayListCursor++; gfx->words.w0 = 0xF5800400; gfx->words.w1 = 0x00080200; \
+	gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
+	gDPPipeSync(displayListCursor++);
 	while ((current != (-5)) && (current != (-6))) {
 		entry = &D_80154318[current];
 		direction.x = entry->unk8 - entry->previousPosition[0];
@@ -7473,198 +7473,198 @@ void func_800D8190_E7140(void) {
 		x2 = position->x + ((s16) (direction.x * 3.0f));
 		y2 = position->y + ((s16) (direction.y * 3.0f));
 		z2 = position->z + ((s16) (direction.z * 3.0f));
-		D_8005BB34->v.ob[0] = (f32) (position->x + halfZ);
-		D_8005BB34->v.ob[1] = (f32) (position->y + (radius / 2));
-		D_8005BB34->v.ob[2] = (f32) (position->z - halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[3];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[4];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[5];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32) (position->x - halfZ);
-		D_8005BB34->v.ob[1] = (f32) (position->y - radius / 2);
-		D_8005BB34->v.ob[2] = (f32) (position->z + halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x800;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[3];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[4];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[5];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
+		vertexCursor->v.ob[0] = (f32) (position->x + halfZ);
+		vertexCursor->v.ob[1] = (f32) (position->y + (radius / 2));
+		vertexCursor->v.ob[2] = (f32) (position->z - halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[3];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[4];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[5];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32) (position->x - halfZ);
+		vertexCursor->v.ob[1] = (f32) (position->y - radius / 2);
+		vertexCursor->v.ob[2] = (f32) (position->z + halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x800;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[3];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[4];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[5];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
 		/* Retain the corner coordinates, texture edge, and display-list cursor in IDO. */
 		if ((halfX & 1) + (halfX & 2) + (halfX & 4) +
 			(halfZ & 1) + (halfZ & 2) + (halfZ & 4) +
 			(x2 & 1) + (x2 & 2) + (x2 & 4) +
 			(y2 & 1) + (y2 & 2) + (y2 & 4) +
 			(z2 & 1) + (z2 & 2) + (z2 & 4) +
-			(halfX == 0x800) + (halfZ == 0x800) + ((u32)D_8005BB2C & 1)) {
+			(halfX == 0x800) + (halfZ == 0x800) + ((u32)displayListCursor & 1)) {
 		}
 		texEdge = 0x800;
-		D_8005BB34->v.ob[0] = (x0 = (f32) (x2 + halfZ));
-		D_8005BB34->v.ob[1] = (y0 = (f32) (y2 + radius / 2));
-		D_8005BB34->v.ob[2] = (z0 = (f32) (z2 - halfX));
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = texEdge;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (x1 = (f32) (x2 - halfZ));
-		D_8005BB34->v.ob[1] = (y1 = (f32) (y2 - radius / 2));
-		D_8005BB34->v.ob[2] = (z1 = (f32) (z2 + halfX));
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = texEdge;
-		D_8005BB34->v.tc[1] = texEdge;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-		gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 2, 3, 1, 0);
-		gDPPipeSync(D_8005BB2C++);
-		D_8005BB34->v.ob[0] = (f32) (position->x + halfZ);
-		D_8005BB34->v.ob[1] = (f32) (position->y - radius / 2);
-		D_8005BB34->v.ob[2] = (f32) (position->z - halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[3];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[4];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[5];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32) (position->x - halfZ);
-		D_8005BB34->v.ob[1] = (f32) (position->y + radius / 2);
-		D_8005BB34->v.ob[2] = (f32) (position->z + halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x800;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[3];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[4];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[5];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = x0;
-		D_8005BB34->v.ob[1] = y1;
-		D_8005BB34->v.ob[2] = z0;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = texEdge;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = x1;
-		D_8005BB34->v.ob[1] = y0;
-		D_8005BB34->v.ob[2] = z1;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = texEdge;
-		D_8005BB34->v.tc[1] = 0x800;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-		gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 2, 3, 1, 0);
+		vertexCursor->v.ob[0] = (x0 = (f32) (x2 + halfZ));
+		vertexCursor->v.ob[1] = (y0 = (f32) (y2 + radius / 2));
+		vertexCursor->v.ob[2] = (z0 = (f32) (z2 - halfX));
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = texEdge;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = 0xFF;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (x1 = (f32) (x2 - halfZ));
+		vertexCursor->v.ob[1] = (y1 = (f32) (y2 - radius / 2));
+		vertexCursor->v.ob[2] = (z1 = (f32) (z2 + halfX));
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = texEdge;
+		vertexCursor->v.tc[1] = texEdge;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = 0xFF;
+		vertexCursor++;
+		gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+		gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 2, 3, 1, 0);
+		gDPPipeSync(displayListCursor++);
+		vertexCursor->v.ob[0] = (f32) (position->x + halfZ);
+		vertexCursor->v.ob[1] = (f32) (position->y - radius / 2);
+		vertexCursor->v.ob[2] = (f32) (position->z - halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[3];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[4];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[5];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32) (position->x - halfZ);
+		vertexCursor->v.ob[1] = (f32) (position->y + radius / 2);
+		vertexCursor->v.ob[2] = (f32) (position->z + halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x800;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[3];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[4];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[5];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = x0;
+		vertexCursor->v.ob[1] = y1;
+		vertexCursor->v.ob[2] = z0;
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = texEdge;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = 0xFF;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = x1;
+		vertexCursor->v.ob[1] = y0;
+		vertexCursor->v.ob[2] = z1;
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = texEdge;
+		vertexCursor->v.tc[1] = 0x800;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = 0xFF;
+		vertexCursor++;
+		gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+		gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 2, 3, 1, 0);
 		alpha = 0xD7;
 		x2 = position->x + ((s16) (direction.x * 2.5));
 		y2 = position->y + ((s16) (direction.y * 2.5));
 		z2 = position->z + ((s16) (direction.z * 2.5));
 		halfZ = (s16) (direction.z / 3.0f);
 		halfX = (s16) (direction.x / 3.0f);
-		D_8005BB34->v.ob[0] = (f32) (x2 + halfZ);
+		vertexCursor->v.ob[0] = (f32) (x2 + halfZ);
 		/* Keep the Z conversion separate from the tip-height divide in IDO. */
 		if (0) {
 		}
 		tailHeight = radius / 3; \
-		D_8005BB34->v.ob[1] = (f32) (y2 + tailHeight);
-		D_8005BB34->v.ob[2] = (f32) (z2 - halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0x800;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32) (x2 + halfZ);
-		D_8005BB34->v.ob[1] = (f32) (y2 - tailHeight);
-		D_8005BB34->v.ob[2] = (f32) (z2 - halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x800;
-		D_8005BB34->v.tc[1] = texEdge;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.ob[1] = (f32) (y2 + tailHeight);
+		vertexCursor->v.ob[2] = (f32) (z2 - halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = 0x800;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32) (x2 + halfZ);
+		vertexCursor->v.ob[1] = (f32) (y2 - tailHeight);
+		vertexCursor->v.ob[2] = (f32) (z2 - halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x800;
+		vertexCursor->v.tc[1] = texEdge;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
 		/* Keep the half-radius and display-list cursor live through the tip alpha split. */
-		if ((radius / 2) + ((radius / 2) & 1) + ((u32)D_8005BB2C & 1)) {
+		if ((radius / 2) + ((radius / 2) & 1) + ((u32)displayListCursor & 1)) {
 		}
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32) (x2 - halfZ);
-		D_8005BB34->v.ob[1] = (f32) (y2 + tailHeight);
-		D_8005BB34->v.ob[2] = (f32) (z2 + halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0;
-		D_8005BB34->v.tc[1] = 0x800;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32) (x2 - halfZ);
-		D_8005BB34->v.ob[1] = (f32) (y2 - tailHeight);
-		D_8005BB34->v.ob[2] = (f32) (z2 + halfX);
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x800;
-		D_8005BB34->v.tc[1] = 0x800;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = alpha;
-		D_8005BB34++;
-		D_8005BB34->v.ob[0] = (f32) x2;
-		D_8005BB34->v.ob[1] = (f32) y2;
-		D_8005BB34->v.ob[2] = (f32) z2;
-		D_8005BB34->v.flag = 0;
-		D_8005BB34->v.tc[0] = 0x400;
-		D_8005BB34->v.tc[1] = 0;
-		D_8005BB34->v.cn[0] = D_8013E31C_14D2CC[0];
-		D_8005BB34->v.cn[1] = D_8013E31C_14D2CC[1];
-		D_8005BB34->v.cn[2] = D_8013E31C_14D2CC[2];
-		D_8005BB34->v.cn[3] = 0xFF;
-		D_8005BB34++;
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-5]), 5, 0);
-		gSP1Triangle(D_8005BB2C++, 4, 0, 1, 0);
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32) (x2 - halfZ);
+		vertexCursor->v.ob[1] = (f32) (y2 + tailHeight);
+		vertexCursor->v.ob[2] = (f32) (z2 + halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0;
+		vertexCursor->v.tc[1] = 0x800;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32) (x2 - halfZ);
+		vertexCursor->v.ob[1] = (f32) (y2 - tailHeight);
+		vertexCursor->v.ob[2] = (f32) (z2 + halfX);
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x800;
+		vertexCursor->v.tc[1] = 0x800;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = alpha;
+		vertexCursor++;
+		vertexCursor->v.ob[0] = (f32) x2;
+		vertexCursor->v.ob[1] = (f32) y2;
+		vertexCursor->v.ob[2] = (f32) z2;
+		vertexCursor->v.flag = 0;
+		vertexCursor->v.tc[0] = 0x400;
+		vertexCursor->v.tc[1] = 0;
+		vertexCursor->v.cn[0] = D_8013E31C_14D2CC[0];
+		vertexCursor->v.cn[1] = D_8013E31C_14D2CC[1];
+		vertexCursor->v.cn[2] = D_8013E31C_14D2CC[2];
+		vertexCursor->v.cn[3] = 0xFF;
+		vertexCursor++;
+		gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-5]), 5, 0);
+		gSP1Triangle(displayListCursor++, 4, 0, 1, 0);
 		if (tailHeight == 0) {
 		}
 		alpha = entry->unk4;
 		tailHeight = entry->unk2;
-		gfx = D_8005BB2C++;
+		gfx = displayListCursor++;
 		gfx->words.w1 = __gsSP1Triangle_w1f(4, 0, 2, 0);
 		gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8);
-		gfx = D_8005BB2C++;
+		gfx = displayListCursor++;
 		gfx->words.w1 = __gsSP1Triangle_w1f(4, 2, 3, 0);
 		gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8);
-		gfx = D_8005BB2C++;
+		gfx = displayListCursor++;
 		gfx->words.w1 = __gsSP1Triangle_w1f(4, 3, 1, 0);
 		gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8);
 		/* These zero-code uses set the register lifetime for the last triangle words. */
 		if ((alpha & 1) + (tailHeight & 1) + (alpha & 2) + (tailHeight & 2)) {
 		}
-		x0 = D_8005BB34[-1].v.ob[0];
-		y0 = D_8005BB34[-1].v.ob[1];
-		z0 = D_8005BB34[-1].v.ob[2];
-		x1 = D_8005BB34[-1].v.tc[0];
+		x0 = vertexCursor[-1].v.ob[0];
+		y0 = vertexCursor[-1].v.ob[1];
+		z0 = vertexCursor[-1].v.ob[2];
+		x1 = vertexCursor[-1].v.tc[0];
 		D_80156EDA += 0xD;
 		current = D_80154318[current].unk4;
 		/* Retain the corner temporaries through the vertex count and next-index load. */
@@ -7706,7 +7706,7 @@ void func_800D90A4_E8054(void) {
 		entrySub->unk0 += entrySub->unk6 + (func_800038E0_44E0() % 5) - 2;
 		entrySub->unk2 += entrySub->unk7 + (func_800038E0_44E0() % 5) - 2;
 		entrySub->unk4 += entrySub->unk8 + (func_800038E0_44E0() % 5) - 2;
-		if (entrySub->unk2 >= D_80222A70) {
+		if (entrySub->unk2 >= waterLevel) {
 			next = D_80154318[curr].unk4;
 			FreeEffectUnit(curr, 0x13, 1);
 			curr = next;
@@ -7721,11 +7721,11 @@ void func_800D9294_E8244(void) {
 
 	var_s2 = D_801542E2;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xF0, 0xF5, 0xFF, 0xFF);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100ACF0), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetPrimColor(displayListCursor++, 0, 0, 0xF0, 0xF5, 0xFF, 0xFF);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100ACF0), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
 
 	D_80153BC4 = &D_80153B80, D_80153BCD = 0x10, D_80153BCE = 0x10, D_80153BCC = 0xFF;
 
@@ -7843,11 +7843,11 @@ void func_800D978C_E873C(void) {
 
 	var_v1 = D_801542EE;
 	if ((var_v1 != -6) && (var_v1 != -5)) {
-		gSPDisplayList(D_8005BB2C++, D_80031230);
-		gSPDisplayList(D_8005BB2C++, D_800311D0);
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-		gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK | G_LIGHTING);
+		gSPDisplayList(displayListCursor++, D_80031230);
+		gSPDisplayList(displayListCursor++, D_800311D0);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+		gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING);
 
 		if (1) {
 			if ((var_v1 != -6) && (var_v1 != -5)) {
@@ -7857,16 +7857,16 @@ void func_800D978C_E873C(void) {
 					linkedEntry = &D_80154318[linkedIndex];
 					if (func_800B93AC_C835C(linkedEntry->unk8, linkedEntry->unkC, 0x100,
 											(s16)(D_80047954 * 4.0f), (s32)(D_8004795C * 4.0f),
-											0x4000 - D_80047950) != 0) {
+											0x4000 - cameraViewYaw) != 0) {
 						spatial = &linkedEntry->spatialVectors[0];
-						func_800039D0_45D0(spatial, &((Unk80052B40 *)((s32)spatial | 0))[1], 0, D_8005BB38);
-						gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+						func_800039D0_45D0(spatial, &((Unk80052B40 *)((s32)spatial | 0))[1], 0, matrixCursor);
+						gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 						{
-							Gfx *cmd = D_8005BB2C++;
+							Gfx *cmd = displayListCursor++;
 							gSPDisplayList(cmd, entry->displayList);
 						}
 						{
-							Gfx *cmd = D_8005BB2C++;
+							Gfx *cmd = displayListCursor++;
 							gSPPopMatrix(cmd, G_MTX_MODELVIEW);
 						}
 					}
@@ -8409,56 +8409,56 @@ void func_800DAF24_E9ED4(u8 arg0) {
 }
 
 void func_800DAFCC_E9F7C(void) {
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
-	D_8005BB34->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
+	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)D_80153BB8.y;
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)D_80153BB8.y;
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 }
 
 void func_800DB350_EA300(void) {
@@ -8479,162 +8479,162 @@ void func_800DB350_EA300(void) {
 	sp4 = D_80153BC8;
 	sp4 *= D_80153AB8.right.z;
 
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f0);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f12);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z + temp_f14);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + temp_f14);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f16);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f18);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z + sp4);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + sp4);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f0);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f12);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z - temp_f14);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
-	D_8005BB34->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - temp_f14);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
+	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f16);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f18);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z - sp4);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - sp4);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 }
 
 void func_800DB714_EA6C4(void) {
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)D_80153BB8.z;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)D_80153BB8.z;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)D_80153BB8.z;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
-	D_8005BB34->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x - D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (*(u8 *)&D_80153BCD) << 6;
+	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)D_80153BB8.z;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + D_80153BC8);
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)D_80153BB8.z;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = (*(u8 *)&D_80153BCE) << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 }
 
 void func_800DBA9C_EAA4C(void) {
-	D_8005BB34->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (u8)D_80153BCD << 6;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (u8)D_80153BCD << 6;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = (u8)D_80153BCD << 6;
-	D_8005BB34->v.tc[1] = (u8)D_80153BCE << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z - D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = (u8)D_80153BCD << 6;
+	vertexCursor->v.tc[1] = (u8)D_80153BCE << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = (s16)(s32)D_80153BB8.x;
-	D_8005BB34->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
-	D_8005BB34->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = (u8)D_80153BCE << 6;
-	D_8005BB34->v.cn[0] = ((u8 *)D_80153BC4)[0];
-	D_8005BB34->v.cn[1] = ((u8 *)D_80153BC4)[1];
-	D_8005BB34->v.cn[2] = ((u8 *)D_80153BC4)[2];
-	D_8005BB34->v.cn[3] = D_80153BCC;
+	vertexCursor->v.ob[0] = (s16)(s32)D_80153BB8.x;
+	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y - D_80153BC8);
+	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + D_80153BC8);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = (u8)D_80153BCE << 6;
+	vertexCursor->v.cn[0] = ((u8 *)D_80153BC4)[0];
+	vertexCursor->v.cn[1] = ((u8 *)D_80153BC4)[1];
+	vertexCursor->v.cn[2] = ((u8 *)D_80153BC4)[2];
+	vertexCursor->v.cn[3] = D_80153BCC;
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 3, 0, 3, 1, 2, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 3, 1, 2, 0);
 }
 
 // US func_800DBE20_EADD0 (src: GUESS, high)
@@ -8739,69 +8739,69 @@ void func_800DC18C_EB13C(Vec3f *arg0, u8 *arg1, u8 *arg2, u16 arg3, u8 arg4) {
 	temp_f18 = (f32)arg3 * D_80153AB8.right.y;
 	sp4 = (f32)arg3 * D_80153AB8.right.z;
 
-	D_8005BB34->v.ob[0] = (s16)(s32)(arg0->x + temp_f0);
-	D_8005BB34->v.ob[1] = (s16)(s32)(arg0->y + temp_f12);
-	D_8005BB34->v.ob[2] = (s16)(s32)(arg0->z + temp_f14);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = arg1[0];
-	D_8005BB34->v.cn[1] = arg1[1];
-	D_8005BB34->v.cn[2] = arg1[2];
-	D_8005BB34->v.cn[3] = arg4;
+	vertexCursor->v.ob[0] = (s16)(s32)(arg0->x + temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(arg0->y + temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(arg0->z + temp_f14);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = arg1[0];
+	vertexCursor->v.cn[1] = arg1[1];
+	vertexCursor->v.cn[2] = arg1[2];
+	vertexCursor->v.cn[3] = arg4;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(arg0->x + temp_f16);
-	D_8005BB34->v.ob[1] = (s16)(s32)(arg0->y + temp_f18);
-	D_8005BB34->v.ob[2] = (s16)(s32)(arg0->z + sp4);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x800;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = arg1[0];
-	D_8005BB34->v.cn[1] = arg1[1];
-	D_8005BB34->v.cn[2] = arg1[2];
-	D_8005BB34->v.cn[3] = arg4;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(arg0->x + temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(arg0->y + temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(arg0->z + sp4);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x800;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = arg1[0];
+	vertexCursor->v.cn[1] = arg1[1];
+	vertexCursor->v.cn[2] = arg1[2];
+	vertexCursor->v.cn[3] = arg4;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(arg0->x - temp_f0);
-	D_8005BB34->v.ob[1] = (s16)(s32)(arg0->y - temp_f12);
-	D_8005BB34->v.ob[2] = (s16)(s32)(arg0->z - temp_f14);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x800;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = arg1[0];
-	D_8005BB34->v.cn[1] = arg1[1];
-	D_8005BB34->v.cn[2] = arg1[2];
-	D_8005BB34->v.cn[3] = arg4;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(arg0->x - temp_f0);
+	vertexCursor->v.ob[1] = (s16)(s32)(arg0->y - temp_f12);
+	vertexCursor->v.ob[2] = (s16)(s32)(arg0->z - temp_f14);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x800;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = arg1[0];
+	vertexCursor->v.cn[1] = arg1[1];
+	vertexCursor->v.cn[2] = arg1[2];
+	vertexCursor->v.cn[3] = arg4;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)(arg0->x - temp_f16);
-	D_8005BB34->v.ob[1] = (s16)(s32)(arg0->y - temp_f18);
-	D_8005BB34->v.ob[2] = (s16)(s32)(arg0->z - sp4);
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = arg1[0];
-	D_8005BB34->v.cn[1] = arg1[1];
-	D_8005BB34->v.cn[2] = arg1[2];
-	D_8005BB34->v.cn[3] = arg4;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)(arg0->x - temp_f16);
+	vertexCursor->v.ob[1] = (s16)(s32)(arg0->y - temp_f18);
+	vertexCursor->v.ob[2] = (s16)(s32)(arg0->z - sp4);
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = arg1[0];
+	vertexCursor->v.cn[1] = arg1[1];
+	vertexCursor->v.cn[2] = arg1[2];
+	vertexCursor->v.cn[3] = arg4;
 
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = (s16)(s32)arg0->x;
-	D_8005BB34->v.ob[1] = (s16)(s32)arg0->y;
-	D_8005BB34->v.ob[2] = (s16)(s32)arg0->z;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x400;
-	D_8005BB34->v.tc[1] = 0x400;
-	D_8005BB34->v.cn[0] = arg2[0];
-	D_8005BB34->v.cn[1] = arg2[1];
-	D_8005BB34->v.cn[2] = arg2[2];
-	D_8005BB34->v.cn[3] = arg4;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = (s16)(s32)arg0->x;
+	vertexCursor->v.ob[1] = (s16)(s32)arg0->y;
+	vertexCursor->v.ob[2] = (s16)(s32)arg0->z;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x400;
+	vertexCursor->v.tc[1] = 0x400;
+	vertexCursor->v.cn[0] = arg2[0];
+	vertexCursor->v.cn[1] = arg2[1];
+	vertexCursor->v.cn[2] = arg2[2];
+	vertexCursor->v.cn[3] = arg4;
 
-	D_8005BB34++;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 5), 5, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 1, 4, 0, 4, 1, 2, 0);
-	gSP2Triangles(D_8005BB2C++, 4, 2, 3, 0, 0, 3, 4, 0);
+	vertexCursor++;
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 5), 5, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 4, 0, 4, 1, 2, 0);
+	gSP2Triangles(displayListCursor++, 4, 2, 3, 0, 0, 3, 4, 0);
 }
 
 void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
@@ -8884,21 +8884,21 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 
 		beamVec.x = arg0->x - pos.x; beamVec.y = arg0->y - pos.y; beamVec.z = arg0->z - pos.z;
 
-		gDPPipeSync(sync1 = D_8005BB2C++);
-		gDPSetCombineLERP(combine = D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-		gDPSetRenderMode(render = D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-		gDPPipeSync(sync2 = D_8005BB2C++);
-		gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100DA00)); \
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
-		sync1 = D_8005BB2C++; \
+		gDPPipeSync(sync1 = displayListCursor++);
+		gDPSetCombineLERP(combine = displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+		gDPSetRenderMode(render = displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+		gDPPipeSync(sync2 = displayListCursor++);
+		gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100DA00)); \
+		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
+		sync1 = displayListCursor++; \
 		sync1->words.w0 = _SHIFTL(G_RDPLOADSYNC, 24, 8); \
 		sync1->words.w1 = 0; \
-		gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
-		sync2 = D_8005BB2C++; \
+		gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
+		sync2 = displayListCursor++; \
 		sync2->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); \
 		sync2->words.w1 = 0; \
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
-		gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 124, 124);
+		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
+		gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 124, 124);
 
 		if (angleDelta < 5.0) {
 			beamLen = (f32)(u16)((3001.0 - (f64)arg1) / 16);
@@ -8931,17 +8931,17 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 			func_800DB350_EA300();
 		}
 
-		gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100DC00)); \
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
-		sync1 = D_8005BB2C++; \
+		gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, K0_TO_PHYS(D_100DC00)); \
+		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
+		sync1 = displayListCursor++; \
 		sync1->words.w0 = _SHIFTL(G_RDPLOADSYNC, 24, 8); \
 		sync1->words.w1 = 0; \
-		gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
-		sync2 = D_8005BB2C++; \
+		gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 255, CALC_DXT_4b(32)); \
+		sync2 = displayListCursor++; \
 		sync2->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); \
 		sync2->words.w1 = 0; \
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
-		gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 124, 124);
+		gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); \
+		gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 124, 124);
 
 		D_80153BB8.x = (f32)((f64)arg0->x + ((f64)(beamVec.x / 3) * 0.8));
 		D_80153BB8.y = (f32)((f64)arg0->y + ((f64)(beamVec.y / 3) * 0.8));
@@ -9347,23 +9347,23 @@ void DrawGenericFlatEffects(void) {
 		s32 texOffset;
 
 		entry = &D_80156EF0[i];
-		if ((entry->unkA != 0) && (func_800B9228_C81D8(entry->unk0, entry->unk4, (s16)(s32)(D_80047954 * 4.0f), (s16)(s32)(D_8004795C * 4.0f), 0x4000 - D_80047950) != 0) && (entry->unkF == 0)) {
+		if ((entry->unkA != 0) && (func_800B9228_C81D8(entry->unk0, entry->unk4, (s16)(s32)(D_80047954 * 4.0f), (s16)(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) && (entry->unkF == 0)) {
 			type = entry->unkC;
 
 			if ((type != 0xFF) || (entry->unkE != 0xFF)) {
-				gDPPipeSync(D_8005BB2C++);
+				gDPPipeSync(displayListCursor++);
 				cfg = &D_8013DFF4_14CFA4[type];
 				if (cfg->format == 0) {
 
-					texOffset = ((cfg->dimensions.size.height * entry->unkE) * cfg->dimensions.size.width) / 2; gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0); gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ); gDPSetAlphaDither(D_8005BB2C++, G_AD_PATTERN); gDPLoadTextureBlock_4b(D_8005BB2C++, (D_8013E0C0_14D070[type] + texOffset) & 0x1FFFFFFF, G_IM_FMT_I, cfg->dimensions.values[0], cfg->dimensions.values[1], 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+					texOffset = ((cfg->dimensions.size.height * entry->unkE) * cfg->dimensions.size.width) / 2; gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0); gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ); gDPSetAlphaDither(displayListCursor++, G_AD_PATTERN); gDPLoadTextureBlock_4b(displayListCursor++, (D_8013E0C0_14D070[type] + texOffset) & 0x1FFFFFFF, G_IM_FMT_I, cfg->dimensions.values[0], cfg->dimensions.values[1], 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				} else if (cfg->format == 1) {
 
-					texOffset = (cfg->dimensions.size.height * entry->unkE) * cfg->dimensions.size.width; gDPSetCombineLERP(D_8005BB2C++, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0); gDPLoadTextureBlock(D_8005BB2C++, (D_8013E0C0_14D070[type] + texOffset) & 0x1FFFFFFF, G_IM_FMT_IA, G_IM_SIZ_8b, cfg->dimensions.values[0], cfg->dimensions.values[1], 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+					texOffset = (cfg->dimensions.size.height * entry->unkE) * cfg->dimensions.size.width; gDPSetCombineLERP(displayListCursor++, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0); gDPLoadTextureBlock(displayListCursor++, (D_8013E0C0_14D070[type] + texOffset) & 0x1FFFFFFF, G_IM_FMT_IA, G_IM_SIZ_8b, cfg->dimensions.values[0], cfg->dimensions.values[1], 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				}
 
 				D_80153BCD = cfg->dimensions.values[0];
 				D_80153BCE = cfg->dimensions.values[1];
-				gDPPipeSync(D_8005BB2C++);
+				gDPPipeSync(displayListCursor++);
 			}
 
 			cfg = &D_8013DFF4_14CFA4[type]; D_80153BB8.x = D_80156EF0[i].unk0; D_80153BB8.y = D_80156EF0[i].unk2; D_80153BB8.z = D_80156EF0[i].unk4; D_80153BC4 = &entry->unk6; D_80153BC8 = (f32)entry->unkA; D_80153BCC = entry->unkD; switch (cfg->drawMode) {
@@ -9494,7 +9494,7 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 	func_800038E0_44E0();
 
 	if (func_800B93AC_C835C(arg0, arg2, (u16)(arg3 * 2), D_80047954 * 4.0f, D_8004795C * 4.0f,
-	0x4000 - D_80047950) != 0) {
+	0x4000 - cameraViewYaw) != 0) {
 
 		if (arg3 < 0x1E) {
 			arg3 = 0x1E;
@@ -9504,7 +9504,7 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 			arg3 = 0x12C;
 		}
 
-		if ((arg1 < (D_80222A70 - 0x32)) && ((currentLevel != 4) || (D_80047F94 != 2) || (gameplayMode != 0xB))) {
+		if ((arg1 < (waterLevel - 0x32)) && ((currentLevel != 4) || (currentShieldWallIndex != 2) || (gameplayMode != 0xB))) {
 
 			for (i = 0; i < 4; i++) {
 				for (j = 0; j < 3; j++) {
@@ -9933,9 +9933,9 @@ void func_800E0E9C_EFE4C(s16 arg0, s16 arg1, u16 arg2)
 {
 	u16 *new_var;
 	new_var = &arg2;
-	func_800DDB60_ECB10(arg0, (s16)((((s32)arg2) / 2) + D_80222A70), arg1, 0, (s32)(*new_var));
-	func_800DEF2C_EDEDC(arg0, (s16)(D_80222A70 + 4), arg1, 0x64, 2);
-	func_801372B4_146264(arg0, (s16)(D_80222A70 + 4), arg1, 1);
+	func_800DDB60_ECB10(arg0, (s16)((((s32)arg2) / 2) + waterLevel), arg1, 0, (s32)(*new_var));
+	func_800DEF2C_EDEDC(arg0, (s16)(waterLevel + 4), arg1, 0x64, 2);
+	func_801372B4_146264(arg0, (s16)(waterLevel + 4), arg1, 1);
 }
 
 void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
@@ -9959,8 +9959,8 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if ((arg3 == 2) || (arg3 == 3)) {
 		func_800DFEE4_EEE94(arg0, arg1, arg2);
 	} else if (arg3 == 1) {
-		func_800DDB60_ECB10(arg0, D_80222A70 + 0xD, arg2, 0, 0x19);
-		func_800DEF2C_EDEDC(arg0, D_80222A70 + 4, arg2, 0x32, 1);
+		func_800DDB60_ECB10(arg0, waterLevel + 0xD, arg2, 0, 0x19);
+		func_800DEF2C_EDEDC(arg0, waterLevel + 4, arg2, 0x32, 1);
 	} else if (arg3 == 4) {
 		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
 		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
@@ -9973,8 +9973,8 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
 	} else if (arg3 == 8) {
-		func_800DDB60_ECB10(arg0, D_80222A70 + 0x12, arg2, 0, 0x23);
-		func_800DEF2C_EDEDC(arg0, D_80222A70 + 3, arg2, 0x32, 2);
+		func_800DDB60_ECB10(arg0, waterLevel + 0x12, arg2, 0, 0x23);
+		func_800DEF2C_EDEDC(arg0, waterLevel + 3, arg2, 0x32, 2);
 	} else if ((arg3 == 9) || (arg3 == 0xA)) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
@@ -9992,8 +9992,8 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
 	} else if (arg3 == 0xF) {
-		func_800DDB60_ECB10(arg0, D_80222A70 + 0x12, arg2, 0, 0x23);
-		func_800DEF2C_EDEDC(arg0, D_80222A70 + 3, arg2, 0x32, 2);
+		func_800DDB60_ECB10(arg0, waterLevel + 0x12, arg2, 0, 0x23);
+		func_800DEF2C_EDEDC(arg0, waterLevel + 3, arg2, 0x32, 2);
 	} else if ((arg3 == 0x10) || (arg3 == 0x11)) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
@@ -10007,7 +10007,7 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
 	} else if (arg3 == 0x14) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
-	} else if ((arg1 < D_80222A70) && (D_80222A70 < (arg1 + 0xC8))) {
+	} else if ((arg1 < waterLevel) && (waterLevel < (arg1 + 0xC8))) {
 		func_800E0E9C_EFE4C(arg0, arg2, entry->unkA << 2);
 	} else if ((arg3 >= 0x15) && (arg3 < 0x1D)) {
 		func_800DF038_EDFE8(arg0, arg1, arg2, entry->unk8, 0, 0);
@@ -10022,7 +10022,7 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		return;
 	}
 
-	if ((entry->unk9 != 0) && (D_80222A70 < arg1)) {
+	if ((entry->unk9 != 0) && (waterLevel < arg1)) {
 		func_800C3BD8_D2B88(arg0, arg1, arg2, entry->unk9, (func_800038E0_44E0() % 50) + 0x78, 0xFF, 0xAA, 0x1E);
 	}
 }
@@ -10143,7 +10143,7 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 		if ((func_800038E0_44E0_U16() % 30) < (speed + 10)) {
 			func_800DEED0_EDE80(
 				D_80052B34->unk0 + (func_800038E0_44E0_U16() % 28) - 14,
-				D_80222A70 + 3,
+				waterLevel + 3,
 				D_80052B34->unk4 + (func_800038E0_44E0_U16() % 28) - 14,
 				(func_800038E0_44E0_U16() % 5) + speed + 10,
 				(func_800038E0_44E0_U16() % 10) + speed + 45);
@@ -10152,14 +10152,14 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 		if (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000) {
 			func_800DEED0_EDE80(
 				arg0->unk0 + (func_800038E0_44E0_U16() % 40) - 20,
-				D_80222A70 + 3,
+				waterLevel + 3,
 				arg0->unk4 + (func_800038E0_44E0_U16() % 40) - 20,
 				vehicleTypes[arg0->typeIndex].unkC + (func_800038E0_44E0_U16() % 40),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		} else {
 			func_800DEED0_EDE80(
 				arg0->unk0 + (func_800038E0_44E0_U16() % 40) - 20,
-				D_80222A70 + 3,
+				waterLevel + 3,
 				arg0->unk4 + (func_800038E0_44E0_U16() % 40) - 20,
 				vehicleTypes[arg0->typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
@@ -10171,7 +10171,7 @@ void func_800E24B8_F1468(u8 arg0) {
 	if ((func_800038E0_44E0_U16() % 40) < (BH_ABS(alienInstances[arg0].speed >> 5) + 10)) {
 		func_800DEED0_EDE80(
 			alienInstances[arg0].unk0 + (func_800038E0_44E0_U16() % 30) - 15,
-			D_80222A70 + 5,
+			waterLevel + 5,
 			alienInstances[arg0].unk4 + (func_800038E0_44E0_U16() % 30) - 15,
 			alienTypes[alienInstances[arg0].typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
 			(func_800038E0_44E0_U16() % 10) + 50);
@@ -10213,7 +10213,7 @@ void func_800E2720_F16D0(s32 arg0) {
 }
 
 void func_800E2750_F1700(u8 arg0) {
-	D_80153BD0[arg0].unk0 = (s16)((func_800038E0_44E0() % D_80068084) * 0x10);
+	D_80153BD0[arg0].unk0 = (s16)((func_800038E0_44E0() % displayWidth) * 0x10);
 	D_80153BD0[arg0].unk2 = 0;
 	if (currentLevel == LEVEL_JAVA) {
 		D_80153BD0[arg0].unk4 = (s16)((func_800038E0_44E0() % 125) + 75);
@@ -10284,7 +10284,7 @@ void func_800E2830_F17E0(void) {
 		D_80153BD0[i].unk0 += xOffset;
 		D_80153BD0[i].unk2 += velocity;
 
-		if (D_80068088 * 0x10 < D_80153BD0[i].unk2) {
+		if (screenHeight * 0x10 < D_80153BD0[i].unk2) {
 			if ((D_80154308 < D_80154300) && (didShrink == 0)) {
 				didShrink = 1;
 				D_80154300--;
@@ -10296,7 +10296,7 @@ void func_800E2830_F17E0(void) {
 				func_800E2750_F1700(i);
 			}
 		} else {
-			if ((D_80068084 * 0x10) < D_80153BD0[i].unk0) {
+			if ((displayWidth * 0x10) < D_80153BD0[i].unk0) {
 				D_80153BD0[i].unk0 = 0;
 				if (currentLevel == LEVEL_JAVA) {
 					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 100) + 0x4B);
@@ -10304,7 +10304,7 @@ void func_800E2830_F17E0(void) {
 					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 75) + 0x19);
 				}
 			} else if (D_80153BD0[i].unk0 < 0) {
-				D_80153BD0[i].unk0 = D_80068084 * 0x10;
+				D_80153BD0[i].unk0 = displayWidth * 0x10;
 				if (currentLevel == LEVEL_JAVA) {
 					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 100) + 0x4B);
 				} else if (currentLevel == LEVEL_SIBERIA) {
@@ -10317,15 +10317,15 @@ void func_800E2830_F17E0(void) {
 }
 
 void func_800E2DB4_F1D64(void) {
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
+	gDPPipeSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
 }
 
 void func_800E2ED4_F1E84(void) {
@@ -10337,24 +10337,24 @@ void func_800E2ED4_F1E84(void) {
 		func_800E2DB4_F1D64();
 
 		if (D_80154080 < 0) {
-			gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100E480[0 - D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E480[0 - D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
 			scroll = 0x200;
 		} else {
-			gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100E480[D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E480[D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
 			scroll = 0;
 		}
 
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
 
 		for (i = 0; i < D_80154300; i++) {
 
-			gDPSetPrimColor(D_8005BB2C++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0x23);
+			gDPSetPrimColor(displayListCursor++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0x23);
 
-			gDPPipeSync(D_8005BB2C++);
+			gDPPipeSync(displayListCursor++);
 
-			gSPTextureRectangle(D_8005BB2C++, ((D_80153BD0[i].unk0 >> 4) * 4), ((D_80153BD0[i].unk2 >> 4) * 4), (((D_80153BD0[i].unk0 >> 4) + 0x10) << 2), (((D_80153BD0[i].unk2 >> 4) + 0x10) << 2), G_TX_RENDERTILE, scroll, 0, 0x0400, 0x0400);
+			gSPTextureRectangle(displayListCursor++, ((D_80153BD0[i].unk0 >> 4) * 4), ((D_80153BD0[i].unk2 >> 4) * 4), (((D_80153BD0[i].unk0 >> 4) + 0x10) << 2), (((D_80153BD0[i].unk2 >> 4) + 0x10) << 2), G_TX_RENDERTILE, scroll, 0, 0x0400, 0x0400);
 
-			gDPPipeSync(D_8005BB2C++);
+			gDPPipeSync(displayListCursor++);
 
 		}
 	}
@@ -10372,13 +10372,13 @@ void func_800E32C4_F2274(void) {
 	if (D_801493CC == 0) {
 		func_800E2DB4_F1D64();
 
-		gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_100AD70), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
-		gDPPipeSync(D_8005BB2C++);
+		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100AD70), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+		gDPPipeSync(displayListCursor++);
 
 		entry = D_80153BD0;
 		for (i = 0; i < D_80154300; i++) {
-			gDPSetPrimColor(D_8005BB2C++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0xDC);
-			gDPPipeSync(D_8005BB2C++);
+			gDPSetPrimColor(displayListCursor++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0xDC);
+			gDPPipeSync(displayListCursor++);
 
 			tileSize = entry[i].unk4;
 			widthShift = 4;
@@ -10404,8 +10404,8 @@ void func_800E32C4_F2274(void) {
 			}
 
 			temp = widthShift << heightShift;
-			gSPTextureRectangle(D_8005BB2C++, (entry[i].unk0 >> 4) * 4, (entry[i].unk2 >> 4) * 4, ((entry[i].unk0 >> 4) + scale) * 4, ((entry[i].unk2 >> 4) + scale) * 4, G_TX_RENDERTILE, 0, 0, temp, temp);
-			gDPPipeSync(D_8005BB2C++);
+			gSPTextureRectangle(displayListCursor++, (entry[i].unk0 >> 4) * 4, (entry[i].unk2 >> 4) * 4, ((entry[i].unk0 >> 4) + scale) * 4, ((entry[i].unk2 >> 4) + scale) * 4, G_TX_RENDERTILE, 0, 0, temp, temp);
+			gDPPipeSync(displayListCursor++);
 
 		}
 	}
@@ -10422,14 +10422,14 @@ void func_800E35E0_F2590(u8 arg0)
 // US func_800E360C_F25BC (src: GUESS, medium)
 // EU func_800E363C_F311C
 void DrawScreenFlash(void) {
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_FOG);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, 255, 255, 255, D_8013E344_14D2F4);
-	gDPPipeSync(D_8005BB2C++);
-	gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084, D_80068088);
+	gDPPipeSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_FOG);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+	gDPSetPrimColor(displayListCursor++, 0, 0, 255, 255, 255, D_8013E344_14D2F4);
+	gDPPipeSync(displayListCursor++);
+	gDPFillRectangle(displayListCursor++, 0, 0, displayWidth, screenHeight);
 	D_8013E344_14D2F4 = 0;
 }
 
@@ -10447,8 +10447,8 @@ void func_800E3738_F26E8(u16 arg0, u8 arg1) {
 
 		green = 0xFA - phase;
 		red = phase + 0x96;
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, (green << 24) | (red << 16) | 0x9600 | (arg1 & 0xFF));
-		gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, (red << 24) | 0x960000 | (green << 8) | (arg1 & 0xFF));
+		gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, (green << 24) | (red << 16) | 0x9600 | (arg1 & 0xFF));
+		gDPSetColor(displayListCursor++, G_SETENVCOLOR, (red << 24) | 0x960000 | (green << 8) | (arg1 & 0xFF));
 		return;
 	}
 	if (phaseMod < 200) {
@@ -10457,8 +10457,8 @@ void func_800E3738_F26E8(u16 arg0, u8 arg1) {
 
 		red = 0x15E - phase;
 		green = phase + 0x32;
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, 0x96000000 | (red << 16) | (green << 8) | (arg1 & 0xFF));
-		gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, (red << 24) | (green << 16) | 0x9600 | (arg1 & 0xFF));
+		gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, 0x96000000 | (red << 16) | (green << 8) | (arg1 & 0xFF));
+		gDPSetColor(displayListCursor++, G_SETENVCOLOR, (red << 24) | (green << 16) | 0x9600 | (arg1 & 0xFF));
 		return;
 	} else {
 		u8 red;
@@ -10466,8 +10466,8 @@ void func_800E3738_F26E8(u16 arg0, u8 arg1) {
 
 		red = phase - 0x32;
 		green = 0x1C2 - phase;
-		gDPSetColor(D_8005BB2C++, G_SETPRIMCOLOR, (red << 24) | 0x960000 | (green << 8) | (arg1 & 0xFF));
-		gDPSetColor(D_8005BB2C++, G_SETENVCOLOR, 0x96000000 | (green << 16) | (red << 8) | (arg1 & 0xFF));
+		gDPSetColor(displayListCursor++, G_SETPRIMCOLOR, (red << 24) | 0x960000 | (green << 8) | (arg1 & 0xFF));
+		gDPSetColor(displayListCursor++, G_SETENVCOLOR, 0x96000000 | (green << 16) | (red << 8) | (arg1 & 0xFF));
 	}
 }
 
@@ -10593,97 +10593,97 @@ void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 		z2 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)sins((u16)rot) / 32768.0);
 	}
 
-	D_8005BB34->v.ob[0] = arg0;
-	D_8005BB34->v.ob[1] = arg1;
-	D_8005BB34->v.ob[2] = arg2;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = -0x20;
-	D_8005BB34->v.tc[1] = -0x20;
-	D_8005BB34->v.cn[0] = red0;
-	D_8005BB34->v.cn[1] = green0;
-	D_8005BB34->v.cn[2] = blue0;
-	D_8005BB34->v.cn[3] = alpha0;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg0;
+	vertexCursor->v.ob[1] = arg1;
+	vertexCursor->v.ob[2] = arg2;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = -0x20;
+	vertexCursor->v.tc[1] = -0x20;
+	vertexCursor->v.cn[0] = red0;
+	vertexCursor->v.cn[1] = green0;
+	vertexCursor->v.cn[2] = blue0;
+	vertexCursor->v.cn[3] = alpha0;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = arg3;
-	D_8005BB34->v.ob[1] = arg4;
-	D_8005BB34->v.ob[2] = arg5;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x7E0;
-	D_8005BB34->v.tc[1] = -0x20;
-	D_8005BB34->v.cn[0] = red0;
-	D_8005BB34->v.cn[1] = green0;
-	D_8005BB34->v.cn[2] = blue0;
-	D_8005BB34->v.cn[3] = alpha0;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg3;
+	vertexCursor->v.ob[1] = arg4;
+	vertexCursor->v.ob[2] = arg5;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x7E0;
+	vertexCursor->v.tc[1] = -0x20;
+	vertexCursor->v.cn[0] = red0;
+	vertexCursor->v.cn[1] = green0;
+	vertexCursor->v.cn[2] = blue0;
+	vertexCursor->v.cn[3] = alpha0;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = arg0 + x1;
-	D_8005BB34->v.ob[1] = arg1;
-	D_8005BB34->v.ob[2] = arg2 + z1;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = -0x20;
-	D_8005BB34->v.tc[1] = 0x1E0;
-	D_8005BB34->v.cn[0] = red1;
-	D_8005BB34->v.cn[1] = alpha1;
-	D_8005BB34->v.cn[2] = green1;
-	D_8005BB34->v.cn[3] = blue1;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg0 + x1;
+	vertexCursor->v.ob[1] = arg1;
+	vertexCursor->v.ob[2] = arg2 + z1;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = -0x20;
+	vertexCursor->v.tc[1] = 0x1E0;
+	vertexCursor->v.cn[0] = red1;
+	vertexCursor->v.cn[1] = alpha1;
+	vertexCursor->v.cn[2] = green1;
+	vertexCursor->v.cn[3] = blue1;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = arg0 - x1;
-	D_8005BB34->v.ob[1] = arg1;
-	D_8005BB34->v.ob[2] = arg2 - z1;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = -0x20;
-	D_8005BB34->v.tc[1] = 0x1E0;
-	D_8005BB34->v.cn[0] = red1;
-	D_8005BB34->v.cn[1] = alpha1;
-	D_8005BB34->v.cn[2] = green1;
-	D_8005BB34->v.cn[3] = blue1;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg0 - x1;
+	vertexCursor->v.ob[1] = arg1;
+	vertexCursor->v.ob[2] = arg2 - z1;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = -0x20;
+	vertexCursor->v.tc[1] = 0x1E0;
+	vertexCursor->v.cn[0] = red1;
+	vertexCursor->v.cn[1] = alpha1;
+	vertexCursor->v.cn[2] = green1;
+	vertexCursor->v.cn[3] = blue1;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = arg3 + x2;
-	D_8005BB34->v.ob[1] = arg4;
-	D_8005BB34->v.ob[2] = arg5 + z2;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x7E0;
-	D_8005BB34->v.tc[1] = 0x1E0;
-	D_8005BB34->v.cn[0] = red1;
-	D_8005BB34->v.cn[1] = alpha1;
-	D_8005BB34->v.cn[2] = green1;
-	D_8005BB34->v.cn[3] = blue1;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg3 + x2;
+	vertexCursor->v.ob[1] = arg4;
+	vertexCursor->v.ob[2] = arg5 + z2;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x7E0;
+	vertexCursor->v.tc[1] = 0x1E0;
+	vertexCursor->v.cn[0] = red1;
+	vertexCursor->v.cn[1] = alpha1;
+	vertexCursor->v.cn[2] = green1;
+	vertexCursor->v.cn[3] = blue1;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = arg3 - x2;
-	D_8005BB34->v.ob[1] = arg4;
-	D_8005BB34->v.ob[2] = arg5 - z2;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x7E0;
-	D_8005BB34->v.tc[1] = 0x1E0;
-	D_8005BB34->v.cn[0] = red1;
-	D_8005BB34->v.cn[1] = alpha1;
-	D_8005BB34->v.cn[2] = green1;
-	D_8005BB34->v.cn[3] = blue1;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg3 - x2;
+	vertexCursor->v.ob[1] = arg4;
+	vertexCursor->v.ob[2] = arg5 - z2;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x7E0;
+	vertexCursor->v.tc[1] = 0x1E0;
+	vertexCursor->v.cn[0] = red1;
+	vertexCursor->v.cn[1] = alpha1;
+	vertexCursor->v.cn[2] = green1;
+	vertexCursor->v.cn[3] = blue1;
+	vertexCursor++;
 
-	gfx = D_8005BB2C++;
+	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-	gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADING_SMOOTH);
-	gfx = D_8005BB2C++;
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+	gSPSetGeometryMode(displayListCursor++, G_SHADING_SMOOTH);
+	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 6), 6, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 4, 2, 0, 0, 1, 4, 0);
-	gSP2Triangles(D_8005BB2C++, 0, 3, 1, 0, 3, 5, 1, 0);
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 6), 6, 0);
+	gSP2Triangles(displayListCursor++, 0, 4, 2, 0, 0, 1, 4, 0);
+	gSP2Triangles(displayListCursor++, 0, 3, 1, 0, 3, 5, 1, 0);
 
 	if (arg6 != 0) {
-		gfx = D_8005BB2C++;
+		gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	}
 }
 
@@ -10717,30 +10717,30 @@ void func_800E4CEC_F3C9C(AlienInstance *arg0, u8 arg1) {
 
 	func_800E3928_F28D8((s16) sourceX.word, sourceY.halves.low, (s16) sourceZ.word, hitX.halves.low, hitY.word, hitZ.word, 0, (s32) arg1, 3);
 
-	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
 
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, red, green, blue, 0xFF);
+	gDPSetPrimColor(displayListCursor++, 0, 0, red, green, blue, 0xFF);
 
 	position.unk0 = (s16) sourceX.word;
 	position.unk2 = (s16) sourceY.word;
 	position.unk4 = (s16) sourceZ.word;
-	func_800039D0_45D0(&position, 0, 0, D_8005BB38);
+	func_800039D0_45D0(&position, 0, 0, matrixCursor);
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-	gSPDisplayList(D_8005BB2C++, &D_50332A0);
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, &D_50332A0);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
 // US func_800E5044_F3FF4
 void DisplayLasers(void) {
 	s32 i;
 
-	gDPPipeSync(D_8005BB2C++);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH | G_FOG | G_LIGHTING);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
+	gDPPipeSync(displayListCursor++);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE);
+	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH | G_FOG | G_LIGHTING);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 
 	for (i = 0; i < 64; i++) {
 		if (D_80152D00[i].type == 1) {
@@ -10750,8 +10750,8 @@ void DisplayLasers(void) {
 		}
 	}
 
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 }
 
 void func_800E520C_F41BC(void) {
@@ -10885,10 +10885,10 @@ void func_800E5538_F44E8(void) {
 
 	temp_s5 = D_80052A8C;
 	temp_s5 = (temp_s5 * 4) & 0xFF;
-	gfx = D_8005BB2C++;
+	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-	gDPSetRenderMode(D_8005BB2C++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-	gfx = D_8005BB2C++;
+	gDPSetRenderMode(displayListCursor++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
+	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_SETGEOMETRYMODE, 24, 8); gfx->words.w1 = G_LIGHTING;
 
 	for (var_s2 = 0; var_s2 < D_80152C96; var_s2++) {
@@ -10914,7 +10914,7 @@ void func_800E5538_F44E8(void) {
 				var_a3 = (s16)timer;
 			}
 
-			gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x64, 0xA0, 0xF0, (s32)var_a3 * 1.7);
+			gDPSetPrimColor(displayListCursor++, 0, 0, 0x64, 0xA0, 0xF0, (s32)var_a3 * 1.7);
 
 			scale.unk0 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
 			scale.unk2 = ((temp_a0 >= 0 ? temp_a0 : -temp_a0) * 2) + var_a2;
@@ -10932,16 +10932,16 @@ void func_800E5538_F44E8(void) {
 			position.unk0 = var_t0;
 			position.unk2 = var_t1;
 			position.unk4 = var_t2;
-			func_800039D0_45D0(&position, &rotation, &scale, ++D_8005BB38);
+			func_800039D0_45D0(&position, &rotation, &scale, ++matrixCursor);
 
-			gDPLoadTextureBlock(D_8005BB2C++, &D_50327B0[textureOffset], G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
-			gSPTexture(D_8005BB2C++, 0x1000, 0x1000, 0, G_TX_RENDERTILE, G_ON);
-			gfx = D_8005BB2C++;
+			gDPLoadTextureBlock(displayListCursor++, &D_50327B0[textureOffset], G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
+			gSPTexture(displayListCursor++, 0x1000, 0x1000, 0, G_TX_RENDERTILE, G_ON);
+			gfx = displayListCursor++;
 			gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-			gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEI_PRIM, G_CC_PASS2);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-			gSPDisplayList(D_8005BB2C++, &D_50332A0);
-			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+			gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI_PRIM, G_CC_PASS2);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			gSPDisplayList(displayListCursor++, &D_50332A0);
+			gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 		}
 	}
 }
@@ -11118,8 +11118,8 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 				z = (func_800038E0_44E0() * 2) + (arg2 << 8);
 				entry->unk8 = z;
 				entry->unk4 = func_800B84D0_C7480(entry->unk0 >> 8, z >> 8);
-				if (entry->unk4 < ((D_80222A70 + 0xC8) << 8)) {
-					entry->unk4 = (((func_800038E0_44E0() % hundred) + D_80222A70) + 0xC8) << 8;
+				if (entry->unk4 < ((waterLevel + 0xC8) << 8)) {
+					entry->unk4 = (((func_800038E0_44E0() % hundred) + waterLevel) + 0xC8) << 8;
 				}
 				entry->unkC = 0;
 				entry->unk10 = 0;
@@ -11177,8 +11177,8 @@ void func_800E64B4_F5464(void) {
 				slot->motion.z += slot->motion.velocityZ;
 				slot->unk1DC += slot->unk1E0;
 				motion->y = func_800B84D0_C7480((s16) (slot->motion.x >> 8), (s16) (slot->motion.z >> 8));
-				if (motion->y < (D_80222A70 << 8)) {
-					motion->y = D_80222A70 << 8;
+				if (motion->y < (waterLevel << 8)) {
+					motion->y = waterLevel << 8;
 				}
 
 				motion->y += slot->unk1DC;
@@ -11298,21 +11298,21 @@ void func_800E6A38_F59E8(void)
 	return;
   }
   
-  gDPPipeSync(D_8005BB2C++);
-  gDPTileSync(D_8005BB2C++);
-  gDPLoadSync(D_8005BB2C++);
-  gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-  gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH);
-  gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_LIGHTING);
-  gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-  gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-  gDPLoadTextureBlock_4b(D_8005BB2C++, D_5039AB0, G_IM_FMT_CI, 64, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-  gDPLoadTLUT_pal16(D_8005BB2C++, 0, D_5039EB0);
-  gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-  gDPPipeSync(D_8005BB2C++);
-  gDPTileSync(D_8005BB2C++);
-  gDPLoadSync(D_8005BB2C++);
+  gDPPipeSync(displayListCursor++);
+  gDPTileSync(displayListCursor++);
+  gDPLoadSync(displayListCursor++);
+  gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+  gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+  gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH);
+  gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_LIGHTING);
+  gDPSetCombineMode(displayListCursor++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+  gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+  gDPLoadTextureBlock_4b(displayListCursor++, D_5039AB0, G_IM_FMT_CI, 64, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+  gDPLoadTLUT_pal16(displayListCursor++, 0, D_5039EB0);
+  gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+  gDPPipeSync(displayListCursor++);
+  gDPTileSync(displayListCursor++);
+  gDPLoadSync(displayListCursor++);
   while (slotCount--)
   {
 
@@ -11346,44 +11346,44 @@ void func_800E6A38_F59E8(void)
 		zOff = (((f32) angle) / 32768.0) * (radius + 20);
 
 		/* Store the first coordinate before advancing the vertex cursor. */
-		vtx0 = D_8005BB34;
+		vtx0 = vertexCursor;
 		vtx0->v.ob[0] = (u16)baseX;
-		D_8005BB34++;
+		vertexCursor++;
 		vtx0->v.ob[1] = baseY;
 		vtx0->v.ob[2] = baseZ;
 		vtx0->v.tc[0] = 0x1000;
 		vtx0->v.tc[1] = 0x0800;
-		vtx1 = D_8005BB34;
-		D_8005BB34->v.ob[0] = (u16)baseX;
-		D_8005BB34++;
+		vtx1 = vertexCursor;
+		vertexCursor->v.ob[0] = (u16)baseX;
+		vertexCursor++;
 		vtx1->v.ob[1] = baseY + 0x14;
 		vtx1->v.ob[2] = baseZ;
 		vtx1->v.tc[0] = 0x1000;
 		vtx1->v.tc[1] = 0;
-		vtx2 = D_8005BB34;
+		vtx2 = vertexCursor;
 		vtx2->v.ob[0] = baseX + xOff;
-		D_8005BB34++;
+		vertexCursor++;
 		vtx2->v.ob[1] = baseY + 0x14;
 		vtx2->v.tc[0] = 0;
 		vtx2->v.tc[1] = 0x0800;
 		vtx2->v.ob[2] = baseZ + zOff;
-		vtx3 = D_8005BB34;
+		vtx3 = vertexCursor;
 		vtx3->v.ob[0] = baseX - xOff;
-		D_8005BB34++;
+		vertexCursor++;
 		vtx3->v.ob[1] = baseY + 0x14;
 		vtx3->v.ob[2] = baseZ - zOff;
 		vtx3->v.tc[0] = 0x1000;
 		vtx3->v.tc[1] = 0;
-		vtx4 = D_8005BB34;
-		D_8005BB34->v.ob[0] = baseX + (entry->unkC >> 7);
-		D_8005BB34++;
+		vtx4 = vertexCursor;
+		vertexCursor->v.ob[0] = baseX + (entry->unkC >> 7);
+		vertexCursor++;
 		vtx4->v.ob[1] = (baseY + (entry->unk10 >> 7)) + 0x14;
 		vtx4->v.ob[2] = baseZ + (entry->unk14 >> 7);
 		vtx4->v.tc[0] = 0;
 		((u16 *)vtx4->v.tc)[1] = 0x0800;
-		vtx5 = D_8005BB34;
+		vtx5 = vertexCursor;
 		vtx5->v.ob[0] = vtx4->v.ob[0];
-		D_8005BB34++;
+		vertexCursor++;
 		vtx5->v.ob[1] = vtx4->v.ob[1];
 		vtx5->v.ob[2] = vtx4->v.ob[2];
 		vtx5->v.tc[0] = 0;
@@ -11413,44 +11413,44 @@ void func_800E6A38_F59E8(void)
 		    (((u32)vtx3 & 0x20) + ((u32)vtx3 & 0x40) + ((u32)vtx3 & 0x80) +
 		     ((u32)vtx3 & 0x100) + ((u32)vtx3 & 0x200)) |
 		    (((u32)vtx5 & 0x20) + ((u32)vtx5 & 0x40) + ((u32)vtx5 & 0x80)) |
-		    (((u32)D_8005BB34 & 2) + ((u32)D_8005BB34 & 4) + ((u32)D_8005BB34 & 8)) |
+		    (((u32)vertexCursor & 2) + ((u32)vertexCursor & 4) + ((u32)vertexCursor & 8)) |
 		    ((baseX & 1) + (baseX & 2) + (baseX & 4)) |
 		    (zOff == 0x0800) | ((zOff & 1) + (zOff & 2) + (zOff & 4))) {}
 		vtx0->v.cn[3] = vtx1->v.cn[3] = vtx2->v.cn[3] = vtx3->v.cn[3] = vtx4->v.cn[3] = vtx5->v.cn[3] = 0xFF;
-		if (((D_8005BB2C != 0) + ((u32)D_8005BB2C & 8) + ((u32)D_8005BB2C & 16)) |
+		if (((displayListCursor != 0) + ((u32)displayListCursor & 8) + ((u32)displayListCursor & 16)) |
 		    (xOff == 0x0800) | (remain & 8)) {}
 		/* Keep the vertex upload on one source line for IDO's schedule. */
-		packet = D_8005BB2C++; packet->words.w0 = _SHIFTL(G_VTX, 24, 8) | (6 << 10) | (6 * sizeof(Vtx) - 1); packet->words.w1 = K0_TO_PHYS(vtx0);
+		packet = displayListCursor++; packet->words.w0 = _SHIFTL(G_VTX, 24, 8) | (6 << 10) | (6 * sizeof(Vtx) - 1); packet->words.w1 = K0_TO_PHYS(vtx0);
 		if ((entry->unk0 & 1) | (entry->unk4 & 2) | (entry->unk8 & 4)) {}
-		packet = D_8005BB2C;
-		D_8005BB2C = &packet[1];
+		packet = displayListCursor;
+		displayListCursor = &packet[1];
 		gSP1Triangle(packet, 0, 1, 4, 0);
 		/* Reuse the fourth vertex local for the last packet. */
-		gSP1Triangle(vtx3 = (Vtx *)D_8005BB2C++, 2, 3, 5, 0);
+		gSP1Triangle(vtx3 = (Vtx *)displayListCursor++, 2, 3, 5, 0);
 	  }
 
 	}
   }
 
-  gDPTileSync(D_8005BB2C++);
-  gDPPipeSync(D_8005BB2C++);
-  gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_PASS2);
-  gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-  gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-  if (((u32)D_8005BB2C & 64) + ((u32)D_8005BB2C & 128)) {}
-  gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
+  gDPTileSync(displayListCursor++);
+  gDPPipeSync(displayListCursor++);
+  gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
+  gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+  gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+  if (((u32)displayListCursor & 64) + ((u32)displayListCursor & 128)) {}
+  gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
 }
 
 // US func_800E71F8_F61A8
 void DisplayFXUnderWater(void) {
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 
 // displayFXOnWater - Ripples, splashes etc
 // US func_800E7234_F61E4 (src: EXE, high)
 // EU func_800E7264_F6D44
 void DisplayFXOnWater(void) {
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	DrawZBufferedEffects();
 	func_800E6A38_F59E8();
 	func_800CFD84_DED34();
@@ -11524,34 +11524,34 @@ void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 void func_800E7660_F6610(void) {
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BACK | G_FOG | G_LIGHTING);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gSPClearGeometryMode(displayListCursor++, G_CULL_BACK | G_FOG | G_LIGHTING);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPPipeSync(displayListCursor++);
 }
 
 void func_800E77B4_F6764(void) {
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK | G_FOG | G_LIGHTING);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_FOG | G_LIGHTING);
+	gDPPipeSync(displayListCursor++);
 }
 
 void func_800E7894_F6844(s16 arg0, s16 arg1, s16 arg2) {
 	func_800E7660_F6610();
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(((func_800038E0_44E0() % 8) << 9) + (s32)&D_100C700), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(((func_800038E0_44E0() % 8) << 9) + (s32)&D_100C700), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
 	D_80153BCD = 0x20;
 	D_80153BCE = 0x20;
 	D_80153BB8.x = (f32)arg0;

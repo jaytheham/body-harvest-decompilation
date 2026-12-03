@@ -1162,9 +1162,9 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	for (i = (s16)arg2; i >= 0; i--)
 	{
 		func_8011E6FC_12D6AC((sp78 - (f26 * i)), (sp76 - (f24 * i)), &sp8C);
-		if (sp8C < D_80222A70)
+		if (sp8C < waterLevel)
 		{
-			sp8C = (s16)D_80222A70;
+			sp8C = (s16)waterLevel;
 		}
 
 		if (i == 0)
@@ -1202,15 +1202,15 @@ void func_8008E978_9D928(u8 arg0, s32 arg1)
 	sp24 = 0;
 	func_8011E6FC_12D6AC(alienInstances[arg0].unk0, alienInstances[arg0].unk4, &sp2A);
 
-	if (sp2A < D_80222A70)
+	if (sp2A < waterLevel)
 	{
-		sp2A = (s16)D_80222A70;
+		sp2A = (s16)waterLevel;
 	}
 	arg1 += sp2A;
 	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
 	{
 		sp24 = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
-		if (sp24 && (D_80222A70 >= D_80052B34->unk2))
+		if (sp24 && (waterLevel >= D_80052B34->unk2))
 		{
 			sp24 = 0;
 		}
@@ -1252,21 +1252,21 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
 	{
 		sp24 = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
-		if (sp24 && (D_80222A70 >= D_80052B34->unk2))
+		if (sp24 && (waterLevel >= D_80052B34->unk2))
 		{
 			sp24 = 0;
 		}
 	}
 	if (alienTypes[typeIndex].flags & 0x10000000)
 	{
-		if (sp46 >= D_80222A70)
+		if (sp46 >= waterLevel)
 		{
-			sp46 = D_80222A70 - 0x64;
+			sp46 = waterLevel - 0x64;
 		}
 	}
-	else if (sp46 < D_80222A70)
+	else if (sp46 < waterLevel)
 	{
-		sp46 = D_80222A70;
+		sp46 = waterLevel;
 	}
 	if (sp24)
 	{
@@ -2235,7 +2235,7 @@ void func_80091220_A01D0(u8 arg0)
 				&y.word,
 				&z.word);
 
-			if ((currentLevel != LEVEL_SIBERIA) || (D_80047F94 != 0))
+			if ((currentLevel != LEVEL_SIBERIA) || (currentShieldWallIndex != 0))
 			{
 				CreateSpurtEffect(
 					x.halves.low,
@@ -3360,13 +3360,13 @@ void func_80093C7C_A2C2C(u8 arg0)
 	path2Index = D_8014DD50[pathNode].unkD;
 	pathNext = (s16)D_8014DD50[path2Index].unkD;
 
-	if ((alienInstances[arg0].hitPoints < (alienTypes[typeIndex].unk3A / 4)) && (D_80222A70 < alienInstances[arg0].unk2))
+	if ((alienInstances[arg0].hitPoints < (alienTypes[typeIndex].unk3A / 4)) && (waterLevel < alienInstances[arg0].unk2))
 	{
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}
 
 	vehicle = D_80052B34;
-	if ((vehicle->typeIndex == 0) && (D_80222A70 >= vehicle->unk2))
+	if ((vehicle->typeIndex == 0) && (waterLevel >= vehicle->unk2))
 	{
 		func_800877E8_96798(arg0, 0x1F4, 0x320);
 	}
@@ -3387,7 +3387,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_FALL))
 	{
 		alienInstances[arg0].previousY = alienInstances[arg0].unk2;
-		if ((alienInstances[arg0].unk3C != 0) && (D_80222A70 < alienInstances[arg0].unk2))
+		if ((alienInstances[arg0].unk3C != 0) && (waterLevel < alienInstances[arg0].unk2))
 		{
 			vector = &normal;
 			x = alienInstances[arg0].unk0;
@@ -3618,7 +3618,7 @@ s32 func_800946CC_A367C(u8 arg0, s32 arg1, s32 arg2)
 	if (alienInstances[arg0].flags & ALIEN_FLAG_FALL)
 	{
 		alienInstances[arg0].unk6 = alienInstances[arg0].direction;
-		if (D_80222A70 < alienInstances[arg0].unk2)
+		if (waterLevel < alienInstances[arg0].unk2)
 		{
 			alienInstances[arg0].velocityY += 0x30;
 		}

@@ -830,15 +830,15 @@ void func_802D614C_1EEE5C(void)
 	{
 		func_8011C080_12B030(0x32);
 		func_8011C080_12B030(0x31);
-		func_800E0F4C_EFEFC(buildingInstances[49].xCoord, (s16)(D_80222A70 + 0x64), buildingInstances[49].zCoord, 0x19);
+		func_800E0F4C_EFEFC(buildingInstances[49].xCoord, (s16)(waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
 		DequeueCallback((void *)func_802D614C_1EEE5C);
-		func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16)(D_80222A70 + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
-		func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16)(D_80222A70 + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
+		func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16)(waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
+		func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16)(waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
 		temp_v0 = D_802E0FB6;
 	}
 	if ((temp_v0 % 5) == 0)
 	{
-		func_800E0F4C_EFEFC((s16)(((buildingInstances[50].xCoord) - (temp_v0 * 0x32)) + 0x3E8), (s16)(D_80222A70 + 0x96), buildingInstances[50].zCoord, 0x19);
+		func_800E0F4C_EFEFC((s16)(((buildingInstances[50].xCoord) - (temp_v0 * 0x32)) + 0x3E8), (s16)(waterLevel + 0x96), buildingInstances[50].zCoord, 0x19);
 	}
 }
 
@@ -900,7 +900,7 @@ s32 func_802D6338_1EF048(void) {
 		/* Continue descent; at frame 0x62 trigger display callback */
 		buildingInstances[50].xCoord = (s16) (buildingInstances[50].xCoord - D_802E0FB6);
 		if (D_80157F8E == 0x62) {
-			func_800DF038_EDFE8((s16) (buildingInstances[49].xCoord + 0x64), (s16) (D_80222A70 + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
+			func_800DF038_EDFE8((s16) (buildingInstances[49].xCoord + 0x64), (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
 		}
 		if (D_80157F8E++ >= 0x83) {
 			D_80157F8C += 1;
@@ -915,12 +915,12 @@ s32 func_802D6338_1EF048(void) {
 		}
 		if (D_80157F8E == 1) {
 			func_80124B5C_133B0C((s16) -0x59A1, 0x2FF, (s16) -0x22CC, 0x2710, 0x3E8);
-			func_800E0F4C_EFEFC(buildingInstances[49].xCoord, (s16) (D_80222A70 + 0x64), buildingInstances[49].zCoord, 0x19);
-			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (D_80222A70 + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
-			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (D_80222A70 + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
+			func_800E0F4C_EFEFC(buildingInstances[49].xCoord, (s16) (waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
+			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
+			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
 		}
 		if ((D_80157F8E % 5) == 0) {
-			func_800E0F4C_EFEFC((s16) (buildingInstances[50].xCoord - (D_80157F8E * 0x32) + 0x3E8), (s16) (D_80222A70 + 0x96), buildingInstances[50].zCoord, 0x19);
+			func_800E0F4C_EFEFC((s16) (buildingInstances[50].xCoord - (D_80157F8E * 0x32) + 0x3E8), (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x19);
 		}
 		if (D_80157F8E++ >= 0x29) {
 			D_80157F8E = 0;
@@ -932,8 +932,8 @@ s32 func_802D6338_1EF048(void) {
 		osSyncPrintf("5:%d\n", D_80157F8E);
 		if (D_80157F8E == 1) {
 			func_8011C080_12B030(0x32);
-			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (D_80222A70 + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
-			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (D_80222A70 + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
+			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
+			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
 		}
 		if (D_80157F8E == 0x1E) {
 			func_8011C080_12B030(0x31);
@@ -1086,8 +1086,8 @@ void func_802D6E70_1EFB80(void) {
 	f32 sp4C;
 
 	temp_v0 = D_80031634_32234[(currentLevel - 1) << 1];
-	if ((D_80047F94 == 2) && (D_8003154C[currentLevel - 1][2].state == 0)) {
-		var_v1 = (s16) (s32) ((f32) temp_v0 - ((f32) (D_80052B34->unk2 - D_80222A70) / 15.0f));
+	if ((currentShieldWallIndex == 2) && (beaconTable[currentLevel - 1][2].state == 0)) {
+		var_v1 = (s16) (s32) ((f32) temp_v0 - ((f32) (D_80052B34->unk2 - waterLevel) / 15.0f));
 	} else {
 		var_v1 = temp_v0;
 	}
@@ -1098,7 +1098,7 @@ void func_802D6E70_1EFB80(void) {
 	}
 	if (D_802E04F8_1F9208[0].unk0 == -3) {
 		var_v1_2 = 0;
-		if (D_80047F94 == 2) {
+		if (currentShieldWallIndex == 2) {
 			do {
 				if (D_802E04F8_1F9208[var_v1_2].unk0 == -3) {
 					D_802E04F8_1F9208[var_v1_2].unk0 = func_802D4DB0_1EDAC0(D_802E04F8_1F9208[var_v1_2].unk2, (s16) (func_800B84D0_C7480(D_802E04F8_1F9208[var_v1_2].unk2, D_802E04F8_1F9208[var_v1_2].unk4) >> 8), D_802E04F8_1F9208[var_v1_2].unk4, D_802E04F8_1F9208[var_v1_2].unk6);
@@ -1109,13 +1109,13 @@ void func_802D6E70_1EFB80(void) {
 	}
 	func_800E2720_F16D0(0x1F4);
 	sp4C = (f32) (func_800038E0_44E0() % 100) / 2000.0f;
-	if (D_80047F94 != 3) {
+	if (currentShieldWallIndex != 3) {
 		func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->unk0, (s16) (D_80052B34->unk2 - 0xFA0), D_80052B34->unk4, (f32) (0.325 + (f64) sp4C));
 		if ((((u32) D_80052A8C % 400U) == 0) && (((u32) D_80052A8C == 400U) || (((u32) D_80052A8C >= 0x191U) && ((func_800038E0_44E0() % 10) == 0)))) {
 			func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 		}
 	}
-	if (D_80047F94 == 3) {
+	if (currentShieldWallIndex == 3) {
 		var_v1_2 = D_80052B34->unk4;
 		if (var_v1_2 >= 0x3C01) {
 			osSyncPrintf("Damage\n");
@@ -1474,7 +1474,7 @@ s32 func_802D8578_1F1288(u8 arg0, s32 arg1, s32 arg2) {
 
 	if (alien->flags & ALIEN_FLAG_FALL) {
 		alien->unk6 = alien->direction;
-		if (D_80222A70 < alien->unk2) {
+		if (waterLevel < alien->unk2) {
 			alien->velocityY = alien->velocityY + 0x30;
 		}
 		if (alien->collisionFlags & 4) {
@@ -1699,7 +1699,7 @@ void func_802D8D68_1F1A78(u8 arg0)
 		{
 			alienInstances[arg0].velocityY = alienInstances[arg0].velocityY + 0x40;
 		}
-		if ((alienInstances[arg0].velocityY < 0) && (D_80222A70 < alienInstances[arg0].unk2))
+		if ((alienInstances[arg0].velocityY < 0) && (waterLevel < alienInstances[arg0].unk2))
 		{
 			alienInstances[arg0].unk1E = 0;
 			if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
@@ -1720,14 +1720,14 @@ void func_802D8D68_1F1A78(u8 arg0)
 	}
 	else if (alienInstances[arg0].flags & ALIEN_FLAG_FALL)
 	{
-		if (alienInstances[arg0].unk2 < D_80222A70)
+		if (alienInstances[arg0].unk2 < waterLevel)
 		{
 			if (alienInstances[arg0].velocityY < (-0x60))
 			{
 				alienInstances[arg0].velocityY += 0x40;
 			}
 		}
-		if (alienInstances[arg0].unk2 < (D_80222A70 - 0x14))
+		if (alienInstances[arg0].unk2 < (waterLevel - 0x14))
 		{
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_FALL;
 		}
@@ -1763,7 +1763,7 @@ void func_802D8D68_1F1A78(u8 arg0)
 	{
 		alienInstances[arg0].velocityY = 0;
 	}
-	if (alienInstances[arg0].unk2 < (D_80222A70 + 5))
+	if (alienInstances[arg0].unk2 < (waterLevel + 5))
 	{
 		func_800E24B8_F1468(arg0);
 	}
@@ -2517,7 +2517,7 @@ void func_802DB7A4_1F44B4(u8 arg0) {
 	}
 	if (((alien->flags & ALIEN_FLAG_FALL) == 0) || ((alien->collisionFlags & 1) != 0)) {
 		if (alien->unk2C >= 0x4C) {
-			if (D_80222A70 >= alien->unk2) {
+			if (waterLevel >= alien->unk2) {
 				func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, (u16)(alienTypes[arg0].unkC * 3), 0);
 				func_800DEF2C_EDEDC(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0xFF, 2);
 				alien->unk2C = 0;
@@ -2534,7 +2534,7 @@ void func_802DB7A4_1F44B4(u8 arg0) {
 		}
 	}
 	if ((alien->unk2C < 0x4C) && (alien->unk2C != 0) && ((alien->unk2C % 25) == 0)) {
-		if (D_80222A70 < alien->unk2) {
+		if (waterLevel < alien->unk2) {
 			CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x3C, 8, 0xC, 0xFF, 0xC8, 0x32, 0, 0xFF);
 		}
 	}
@@ -2645,7 +2645,7 @@ void func_802DBF34_1F4C44(u8 arg0) {
 			}
 		} else {
 			if (alienInstances[arg0].flags & 0x40000000) {
-				if (D_80222A70 < alienInstances[arg0].unk2) {
+				if (waterLevel < alienInstances[arg0].unk2) {
 					if (alienInstances[arg0].targetX != 0 && alienInstances[arg0].targetIndex >= (-9)) {
 						alienInstances[arg0].targetIndex = alienInstances[arg0].targetIndex - 1;
 					} else if (alienInstances[arg0].targetX == 0) {
@@ -2663,7 +2663,7 @@ void func_802DBF34_1F4C44(u8 arg0) {
 				if (!(alienInstances[arg0].unk2C & 3)) {
 					func_800DEA08_ED9B8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0xFA, 2, 2, 0x1E, 0xC8, 0x82, 0x82, 0x82);
 				}
-				if ((D_80222A70 < alienInstances[arg0].previousY) && (alienInstances[arg0].unk2 < D_80222A70)) {
+				if ((waterLevel < alienInstances[arg0].previousY) && (alienInstances[arg0].unk2 < waterLevel)) {
 					alienInstances[arg0].targetIndex = 0;
 					alienInstances[arg0].speed = (s16)(alienInstances[arg0].speed >> 1);
 					alienInstances[arg0].velocityY = (s16)(alienInstances[arg0].velocityY >> 1);
@@ -2851,8 +2851,8 @@ void func_802DCA54_1F5764(u8 arg0) {
 		sampleX = (s16) (s32) ((f32) alien->unk0 - (xStep * scale));
 		sampleZ = (s16) (s32) ((f32) alien->unk4 - (zStep * scale));
 		func_8011E6FC_12D6AC(sampleX, sampleZ, &groundY);
-		if (groundY < D_80222A70) {
-			groundY = (s16) D_80222A70;
+		if (groundY < waterLevel) {
+			groundY = (s16) waterLevel;
 		}
 		if (groundY < D_80052B34->unk2) {
 			sampleHeight = D_80052B34->unk2;
@@ -3038,7 +3038,7 @@ void func_802DD294_1F5FA4(u8 arg0) {
 		}
 	} else {
 		if ((func_80084FE8_93F98(arg0, 0x400) != 0) && !(alien->collisionFlags & 1) &&
-			(D_80222A70 >= D_80052B34->unk2)) {
+			(waterLevel >= D_80052B34->unk2)) {
 			alien->unk2C = 0;
 			alien->flags = alien->flags | ALIEN_FLAG_UNKD;
 		}
@@ -3135,11 +3135,11 @@ void func_802DD5CC_1F62DC(u8 arg0) {
 			}
 			D_8014DD50[selectedNode].unk4 -= 0xF;
 			alien->flags = flags | ALIEN_FLAG_UNKE;
-			alienInstances[arg0].unk2 = D_80222A70 + 4;
+			alienInstances[arg0].unk2 = waterLevel + 4;
 
 			value = alien->unk26;
 			if ((value % -4) == 0) {
-				func_800DEF2C_EDEDC(alien->unk0, D_80222A70, alien->unk4, 0xB4, 1);
+				func_800DEF2C_EDEDC(alien->unk0, waterLevel, alien->unk4, 0xB4, 1);
 				value = alien->unk26;
 			}
 

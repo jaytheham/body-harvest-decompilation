@@ -41,7 +41,7 @@ s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 
 // human behavior case 28
 void func_800AB32C_BA2DC(u8 arg0) {
-	if (D_80222A70 >= alienInstances[arg0].unk2) { // if human is in water
+	if (waterLevel >= alienInstances[arg0].unk2) { // if human is in water
 		func_80088760_97710(&alienInstances[arg0]); // human dies
 		alienInstances[arg0].unk2C = 0xA;
 	}
@@ -714,11 +714,11 @@ s32 func_800ACA3C_BB9EC(u8 arg0) {
 	}
 
 	// if human is in water long enough eventually they drown
-	if ((flags & 0x600) && (ptr->unk2 < D_80222A70)) {
+	if ((flags & 0x600) && (ptr->unk2 < waterLevel)) {
 		ptr->unk48 = 0x60;
 		return 1;
 	}
-	if ((ptr->speed == 0x60) && (D_80222A70 < ptr->unk2)) {
+	if ((ptr->speed == 0x60) && (waterLevel < ptr->unk2)) {
 		if (flags & 0x1000) {
 			ptr->unk48 = 0xA0;
 		} else {
@@ -961,7 +961,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 
 		func_8011C680_12B630(alienIdx, buildingInstances[arg0].unk11);
 		func_800AD0F0_BC0A0(alienIdx);
-		if (currentLevel == 4 && D_80047F94 == 0 && func_8000726C_7E6C(0xB) == 0 && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
+		if (currentLevel == 4 && currentShieldWallIndex == 0 && func_8000726C_7E6C(0xB) == 0 && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
 		{
 			func_800AD814_BC7C4(alienIdx, 1, 0, 0); // case 1 - make this human a zombie
 		}

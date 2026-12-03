@@ -110,14 +110,14 @@ void func_8007FC74_167D34(void) {
 	D_800E6A74 = 0x4000 - D_800E73E0;
 	func_80073A50_15BB10();
 
-	guPerspective(D_8005BB38, &sp56, 40.0f, 1.3333334f, D_800A097C_188A3C, D_800A0978_188A38, 1.0f);
-	gSPPerspNormalize(D_8005BB2C++, &sp56);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+	guPerspective(matrixCursor, &sp56, 40.0f, 1.3333334f, D_800A097C_188A3C, D_800A0978_188A38, 1.0f);
+	gSPPerspNormalize(displayListCursor++, &sp56);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-	guLookAt(D_8005BB38, D_8008DDF4_175EB4, D_8008DDF8_175EB8, D_8008DDFC_175EBC, D_800E659C, D_800E65A0,
+	guLookAt(matrixCursor, D_8008DDF4_175EB4, D_8008DDF8_175EB8, D_8008DDFC_175EBC, D_800E659C, D_800E65A0,
 			 D_800E65A4, 0.0f, 1.0f, 0.0f);
-	guMtxL2F(D_800E7350, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+	guMtxL2F(D_800E7350, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 }
 
 // AI - Store three view-related values (NPC target coordinates)
@@ -1143,7 +1143,7 @@ void func_80082B50_16AC10(void)
 					D_80053BF6 = 0;
 					D_80053BFE = 0xFF;
 				}
-				gDPPipeSync(D_8005BB2C++);
+				gDPPipeSync(displayListCursor++);
 				UpdateDialogue();
 				if (D_800A0A1C_188ADC != 0)
 				{
@@ -1182,8 +1182,8 @@ void func_80082B50_16AC10(void)
 						D_800E65A8 &= ~0x400;
 					}
 				}
-				gDPPipeSync(D_8005BB2C++);
-				gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+				gDPPipeSync(displayListCursor++);
+				gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_MODULATEIA);
 			}
 		}
 	}

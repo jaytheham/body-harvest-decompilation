@@ -803,10 +803,10 @@ void func_800EBA54_FAA04(Unk80052B40 *arg0, s32 arg1, AnimChannelState *arg2)
 	}
 	else if (arg1 == 0 && (arg2->keyframeIndex == 3 || arg2->keyframeIndex == 8) && arg2->elapsedTime == 1.0f)
 	{
-		if (D_80052B34->unk2 < D_80222A70)
+		if (D_80052B34->unk2 < waterLevel)
 		{
 			func_801371B8_146168(D_80052B34, (func_800038E0_44E0() & 1) + 0xA0, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
-			func_800DEF2C_EDEDC(D_80052B34->unk0, D_80222A70 + 3, D_80052B34->unk4, 0x3C, 1);
+			func_800DEF2C_EDEDC(D_80052B34->unk0, waterLevel + 3, D_80052B34->unk4, 0x3C, 1);
 		}
 		else
 		{
@@ -855,7 +855,7 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		D_801575E0.unkA = arg1;
 		osSyncPrintf("attempt to exit to point %d,%d,%d\n", arg0, arg1, arg2);
 		D_8015760C = 145.0f;
-		if ((D_80222A70 - 0x24) >= arg1) {
+		if ((waterLevel - 0x24) >= arg1) {
 			func_800EB05C_FA00C();
 			return;
 		}
@@ -1090,12 +1090,12 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 			func_800FB430_10A3E0(arg0, 0.0f);
 			func_8000345C_405C(0x20);
 
-			if (!(D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) && ((arg0->unk2 < (D_80222A70 - 0x24)) || (D_80159320 & 0x1000))) {
+			if (!(D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) && ((arg0->unk2 < (waterLevel - 0x24)) || (D_80159320 & 0x1000))) {
 				D_801575C0 = (s16)((s32)((((f64)(f32)coss((u16)arg0->unkE) / 32768.0) * 16.0) + (f64)arg0->unk0));
 				var_v1 = (s16)((s32)((((f64)(f32)sins((u16)arg0->unkE) / 32768.0) * 16.0) + (f64)arg0->unk4));
 				D_801575C2 = var_v1;
 				spBA = (s16)(func_800B84D0_C7480(D_801575C0, var_v1) >> 8);
-				if ((((D_80222A70 - 0x24) >= spBA) && (spBA < (func_800B84D0_C7480(arg0->unk0, arg0->unk4) >> 8))) || (D_80159320 & 0x1000)) {
+				if ((((waterLevel - 0x24) >= spBA) && (spBA < (func_800B84D0_C7480(arg0->unk0, arg0->unk4) >> 8))) || (D_80159320 & 0x1000)) {
 					func_800EB05C_FA00C();
 					func_800EB534_FA4E4(&D_80157600, ANIM_DIVING, 0, 0.0f);
 				}
@@ -1279,12 +1279,12 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 					func_800FB430_10A3E0(arg0, spB0);
 				}
 
-				if ((D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) && ((!(arg0->flags & VEHICLE_FLAG_AIRBORNE) && ((D_80222A70 - 0x24) < arg0->unk2)) || (D_80222A70 < arg0->unk2))) {
+				if ((D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) && ((!(arg0->flags & VEHICLE_FLAG_AIRBORNE) && ((waterLevel - 0x24) < arg0->unk2)) || (waterLevel < arg0->unk2))) {
 					D_801575C0 = (s16)(s32)((f64)arg0->unk0 - (((f64)(f32)coss((u16)arg0->unkE) / 32768.0) * 16.0));
 					var_v1 = (s16)(s32)((f64)arg0->unk4 - (((f64)(f32)sins((u16)arg0->unkE) / 32768.0) * 16.0));
 					D_801575C2 = var_v1;
 
-					if ((D_80222A70 - 0x24) < (s16)(func_800B84D0_C7480(D_801575C0, var_v1) >> 8)) {
+					if ((waterLevel - 0x24) < (s16)(func_800B84D0_C7480(D_801575C0, var_v1) >> 8)) {
 						func_800EB090_FA040();
 						if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 							func_800EB534_FA4E4(&D_80157600, ANIM_SWIMMING_STANDUP, 0, 0.0f);
@@ -1564,13 +1564,13 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 
 			temp_f0 = (f64) interaction.progress;
-			if ((temp_f0 == 24.0) || ((D_80222A70 >= arg0->unk2) && (temp_f0 > 19.0))) {
+			if ((temp_f0 == 24.0) || ((waterLevel >= arg0->unk2) && (temp_f0 > 19.0))) {
 				func_800FB44C_10A3FC(arg0, (f32) D_801575E0.coordinates[0][D_801575E0.unk4]);
 				/* Keep the shared route address as an IDO register candidate. */
 				if (&D_801575E0 && (s32)&D_801575E0) {}
 				func_800FB468_10A418(arg0, (f32) D_801575E0.coordinates[1][((volatile Unk801575E0 *)&D_801575E0)->unk4]);
 				func_800FB484_10A434(arg0, (f32) D_801575E0.coordinates[2][D_801575E0.unk4]);
-				if ((D_80222A70 - 0x24) >= arg0->unk2) {
+				if ((waterLevel - 0x24) >= arg0->unk2) {
 					func_800EB05C_FA00C();
 					interaction.progress = 24.0f;
 					func_800EB534_FA4E4(&D_80157600, ANIM_TREAD_WATER, 4, 0);
@@ -1631,7 +1631,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 		} else {
 			spA4 = ANIM_WALKING;
-			if ((D_80222A70 - 0x24) >= arg0->unk2) {
+			if ((waterLevel - 0x24) >= arg0->unk2) {
 				func_800EB05C_FA00C();
 			}
 			if ((D_80157A28 & PLAYER_STATE_FLAG_LOW_HEALTH) == PLAYER_STATE_FLAG_LOW_HEALTH) {
@@ -1878,11 +1878,11 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 
 	if (D_80157A3C != 0) {
 		if (1) {
-			gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-			gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+			gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+			gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
-			func_800039D0_45D0(NULL, NULL, &D_800311A0, D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+			func_800039D0_45D0(NULL, NULL, &D_800311A0, matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 			spA8.unk0 = arg0->unk0;
 			spA8.unk2 = arg0->unk2;
@@ -1894,8 +1894,8 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			sp9C[1] = 0x1000 / (D_80157A3C + 1);
 			sp9C[2] = D_80157A3C;
 
-			func_800039D0_45D0(&spA8, &spA4, (Unk80052B40 *)sp9C, D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			func_800039D0_45D0(&spA8, &spA4, (Unk80052B40 *)sp9C, matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
 			spAC.x = 0;
 			spAC.z = 0;
@@ -1904,11 +1904,11 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			spA4.unk2 = D_80157600.channels[0].unk4 * 8;
 			spA4.unk4 = D_80157600.channels[0].unk0 * 8;
 
-			func_8000C81C_D41C(&spAC.x, (s16 *)&spA4, NULL, D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+			func_8000C81C_D41C(&spAC.x, (s16 *)&spA4, NULL, matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-			gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
-			gSPSegment(D_8005BB2C++, 0x06, func_80011FAC_12BAC(D_8013E45C_14D40C[D_801575DC].modelDisplayList));
+			gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
+			gSPSegment(displayListCursor++, 0x06, func_80011FAC_12BAC(D_8013E45C_14D40C[D_801575DC].modelDisplayList));
 
 			func_8000CC3C_D83C(D_80157600.channels, 0x10);
 		}
@@ -1928,7 +1928,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 				sp9C[0] = sp9C[1] = sp9C[2];
 			}
 
-			func_800039D0_45D0(NULL, NULL, (Unk80052B40 *)sp9C, D_8005BB38++);
+			func_800039D0_45D0(NULL, NULL, (Unk80052B40 *)sp9C, matrixCursor++);
 
 			if (powerupTimer > 0) {
 				powerupTimer = powerupTimer;
@@ -1940,12 +1940,12 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 				powerupTimer = 5;
 			}
 		}
-		if (D_80052ACD & D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL) {
-			gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(&D_50408F0));
+		if (gameInfoFlags & D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL) {
+			gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_50408F0));
 			return;
 		}
 
-		gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(&D_10031E0));
+		gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_10031E0));
 	}
 }
 
@@ -2041,26 +2041,26 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	s32 spBot;
 	alien = &alienInstances[arg0];
 	modelDisplayList = alienTypes[alien->typeIndex].unk0;
-	func_800039D0_45D0(NULL, NULL, &D_800311A0, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
+	func_800039D0_45D0(NULL, NULL, &D_800311A0, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
 	sp5C.unk0 = alien->unk0;
 	sp5C.unk2 = alien->unk2;
 	sp5C.unk4 = alien->unk4;
 	sp48.unk0 = 0x4000 - alien->unk6;
 	sp48.unk2 = 0;
 	sp48.unk4 = 0;
-	func_800039D0_45D0(&sp5C, &sp48, &D_800311A0, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
+	func_800039D0_45D0(&sp5C, &sp48, &D_800311A0, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
 	sp5C.unk0 = (sp5C.unk4 = 0);
 	sp5C.unk2 = (s16)D_80157A48.channels[0].posY;
 	sp48.unk0 = D_80157A48.channels[0].unk2 << 3;
 	sp48.unk2 = D_80157A48.channels[0].unk4 << 3;
 	sp48.unk4 = D_80157A48.channels[0].unk0 << 3;
-	func_800039D0_45D0(&sp5C, &sp48, NULL, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
-	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
+	func_800039D0_45D0(&sp5C, &sp48, NULL, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
+	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
 	func_8000CC3C_D83C(D_80157A48.channels, 0x10);
-	gSPDisplayList(D_8005BB2C++, modelDisplayList);
+	gSPDisplayList(displayListCursor++, modelDisplayList);
 }
 
 void func_800EFC28_FEBD8(u8 arg0) {

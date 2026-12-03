@@ -487,13 +487,13 @@ void DisplayTrees(void) {
 		func_80076A10_859C0(0x18, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 4));
 	}
 
-	phasePacket = D_8005BB2C++; phasePacket->words.w0 = 0x01020040; phasePacket->words.w1 = K0_TO_PHYS(&D_80031160);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-	gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	phasePacket = displayListCursor++; phasePacket->words.w0 = 0x01020040; phasePacket->words.w1 = K0_TO_PHYS(&D_80031160);
+	gDPPipeSync(displayListCursor++);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 
 	for (obj = D_80259D90; obj < &D_80259D90[0x96]; obj++) {
 		if (obj->unk0 >= 0xE) {
@@ -524,9 +524,9 @@ void DisplayTrees(void) {
 		}
 
 		i = (s32)&obj->matrix;
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(i), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-		gSPDisplayList(D_8005BB2C++, obj->unk8);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(i), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+		gSPDisplayList(displayListCursor++, obj->unk8);
 		if (phasePacket) {}
 		if (phasePacket) {}
 
@@ -535,36 +535,36 @@ void DisplayTrees(void) {
 
 	if (obj < &D_80259D90[150]) {}
 	if ((u32)phasePacket == 0x01020040U) {}
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_LOD);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_TRILERP, G_CC_MODULATEIDECALA);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH);
+	gDPPipeSync(displayListCursor++);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetTextureLOD(displayListCursor++, G_TL_LOD);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2);
+	gDPSetCombineMode(displayListCursor++, G_CC_TRILERP, G_CC_MODULATEIDECALA);
+	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH);
 
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0x0000, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0x0000, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0x0000, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0x0000, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
+	gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
 
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 4, 0x0100, 1, 0, G_TX_NOMIRROR | G_TX_WRAP, 4, 1, G_TX_NOMIRROR | G_TX_WRAP, 4, 1);
-	gDPSetTileSize(D_8005BB2C++, 1, 0, 0, 0x3C, 0x3C);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 4, 0x0100, 1, 0, G_TX_NOMIRROR | G_TX_WRAP, 4, 1, G_TX_NOMIRROR | G_TX_WRAP, 4, 1);
+	gDPSetTileSize(displayListCursor++, 1, 0, 0, 0x3C, 0x3C);
 
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 2, 0x0140, 2, 0, G_TX_NOMIRROR | G_TX_WRAP, 3, 2, G_TX_NOMIRROR | G_TX_WRAP, 3, 2);
-	gDPSetTileSize(D_8005BB2C++, 2, 0, 0, 0x1C, 0x1C);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 2, 0x0140, 2, 0, G_TX_NOMIRROR | G_TX_WRAP, 3, 2, G_TX_NOMIRROR | G_TX_WRAP, 3, 2);
+	gDPSetTileSize(displayListCursor++, 2, 0, 0, 0x1C, 0x1C);
 
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x0150, 3, 0, G_TX_NOMIRROR | G_TX_WRAP, 2, 3, G_TX_NOMIRROR | G_TX_WRAP, 2, 3);
-	gDPSetTileSize(D_8005BB2C++, 3, 0, 0, 0x0C, 0x0C);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x0150, 3, 0, G_TX_NOMIRROR | G_TX_WRAP, 2, 3, G_TX_NOMIRROR | G_TX_WRAP, 2, 3);
+	gDPSetTileSize(displayListCursor++, 3, 0, 0, 0x0C, 0x0C);
 
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x0154, 4, 0, G_TX_NOMIRROR | G_TX_WRAP, 1, 4, G_TX_NOMIRROR | G_TX_WRAP, 1, 4);
-	gDPSetTileSize(D_8005BB2C++, 4, 0, 0, 0x04, 0x04);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x0154, 4, 0, G_TX_NOMIRROR | G_TX_WRAP, 1, 4, G_TX_NOMIRROR | G_TX_WRAP, 1, 4);
+	gDPSetTileSize(displayListCursor++, 4, 0, 0, 0x04, 0x04);
 
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x0156, 5, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, 5, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, 5);
-	gDPSetTileSize(D_8005BB2C++, 5, 0, 0, 0, 0);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x0156, 5, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, 5, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, 5);
+	gDPSetTileSize(displayListCursor++, 5, 0, 0, 0, 0);
 
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 5, G_TX_RENDERTILE, G_ON);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 5, G_TX_RENDERTILE, G_ON);
 
 	if (phasePacket) {}
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 	value = -1;
 	obj = D_80259D90; do {
@@ -599,38 +599,38 @@ void DisplayTrees(void) {
 		i = (s32)obj->vertices;
 		i *= 1;
 		if (value != obj->unk0) {
-			gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, obj->unk8);
+			gDPSetTextureImage(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, obj->unk8);
 
-			gDPLoadSync(D_8005BB2C++);
+			gDPLoadSync(displayListCursor++);
 
 			if (((OutsideTreeStyle (*)[2])D_8013BB14_14AAC4)[currentLevel - 1][obj->unk0 - 14].flags != 0) {
-				gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 1372, 0);
+				gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 1372, 0);
 
-				gDPSetTextureLOD(D_8005BB2C++, G_TL_LOD);
+				gDPSetTextureLOD(displayListCursor++, G_TL_LOD);
 
-				gDPSetCombineMode(D_8005BB2C++, G_CC_TRILERP, G_CC_MODULATEIDECALA);
+				gDPSetCombineMode(displayListCursor++, G_CC_TRILERP, G_CC_MODULATEIDECALA);
 			} else {
-				gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 1023, 0);
+				gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 1023, 0);
 
-				gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
+				gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
 
-				gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIDECALA, G_CC_PASS2);
+				gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIDECALA, G_CC_PASS2);
 			}
 
 			value = obj->unk0;
 		}
 
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(i), 4, 0);
+		gSPVertex(displayListCursor++, K0_TO_PHYS(i), 4, 0);
 
-		gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 1, 2, 3, 0);
+		gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 1, 2, 3, 0);
 	} while (++obj != D_8025CC70);
 
-	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK | G_LIGHTING);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-	gDPPipeSync(D_8005BB2C++);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
+	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPPipeSync(displayListCursor++);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
 }
 
 u16 func_80078530_874E0(s16 arg0, s16 arg1) {

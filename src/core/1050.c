@@ -127,17 +127,17 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 		? (arg0->outputRate * one) / 60.0f
 		: (arg0->outputRate * one) / 50.0f;
 
-	D_800431A8 = var_f0;
-	if (((u32)D_800431A8) < var_f0)
+	audioBufferCursor = var_f0;
+	if (((u32)audioBufferCursor) < var_f0)
 	{
-		D_800431A8++;
+		audioBufferCursor++;
 	}
-	if (D_800431A8 & 0xF)
+	if (audioBufferCursor & 0xF)
 	{
-		D_800431A8 = (D_800431A8 & (~0xF)) + 0x10;
+		audioBufferCursor = (audioBufferCursor & (~0xF)) + 0x10;
 	}
-	D_800431A4 = D_800431A8 - 0x10;
-	D_800431AC = D_800431A8 + 0xB0;
+	D_800431A4 = audioBufferCursor - 0x10;
+	D_800431AC = audioBufferCursor + 0xB0;
 	alInit(&D_8003FD58, arg0);
 	D_80042DB8[0].unk4 = 0;
 	D_80042DB8[0].unk0 = 0;
@@ -153,15 +153,15 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 
 	for (s2 = 0; s2 < 2; s2++)
 	{
-		D_8003FB20[s2] = alHeapDBAlloc(0, 0, arg0->heap, 1, 0x8000);
+		audioCmdBuffers[s2] = alHeapDBAlloc(0, 0, arg0->heap, 1, 0x8000);
 	}
 
 	for (s2 = 0; s2 < 3; s2++)
 	{
-		D_8003FB20[s2 + 2] = (Acmd *)alHeapDBAlloc(0, 0, arg0->heap, 1, 0x90);
-		((BhAudioTask *)D_8003FB20[s2 + 2])->unk70 = 2;
-		((BhAudioTask *)D_8003FB20[s2 + 2])->unk74 = (BhAudioTask *)D_8003FB20[s2 + 2];
-		((BhAudioTask *)D_8003FB20[s2 + 2])->outBuf = alHeapDBAlloc(0, 0, arg0->heap, 1, D_800431AC * 4);
+		audioCmdBuffers[s2 + 2] = (Acmd *)alHeapDBAlloc(0, 0, arg0->heap, 1, 0x90);
+		((BhAudioTask *)audioCmdBuffers[s2 + 2])->unk70 = 2;
+		((BhAudioTask *)audioCmdBuffers[s2 + 2])->unk74 = (BhAudioTask *)audioCmdBuffers[s2 + 2];
+		((BhAudioTask *)audioCmdBuffers[s2 + 2])->outBuf = alHeapDBAlloc(0, 0, arg0->heap, 1, D_800431AC * 4);
 	}
 
 	osCreateMesgQueue(&D_8003FD20, D_8003FD38, 8);
@@ -180,7 +180,7 @@ void func_80000730_1330(s32 arg0) {
 
 	done = 0;
 	lastInfo = 0;
-	osScAddClient(&D_800680A0, &client, &D_8003FCE8);
+	osScAddClient(&scheduler, &client, &D_8003FCE8);
 	while (done == 0) {
 		osRecvMesg(&D_8003FCE8, &message, OS_MESG_BLOCK);
 		switch (((OSScMsg *)message)->type) {
@@ -222,11 +222,11 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	if (arg1 != NULL) {
 		osAiSetNextBuffer(arg1->buf, arg1->numFrames * 4);
 	}
-	arg0->outLen = (s16)(((D_800431A8 - (osAiGetLength() >> 2)) + 0xB0) & 0xFFF0);
+	arg0->outLen = (s16)(((audioBufferCursor - (osAiGetLength() >> 2)) + 0xB0) & 0xFFF0);
 	if (arg0->outLen < D_800431A4) {
 		arg0->outLen = (s16)D_800431A4;
 	}
-	temp_v1 = alAudioFrame(D_8003FB20[D_800312F4_31EF4], &sp34, (s16 *)sp3C, arg0->outLen);
+	temp_v1 = alAudioFrame(audioCmdBuffers[D_800312F4_31EF4], &sp34, (s16 *)sp3C, arg0->outLen);
 	if (sp34 == 0) {
 		return 0;
 	}
@@ -234,8 +234,8 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	arg0->task.msgQ = &D_8003FD20;
 	arg0->task.msg = (OSMesg)((u8 *)arg0 + 0x70);
 	arg0->task.flags = 2;
-	arg0->task.list.t.data_ptr = (u64 *)D_8003FB20[D_800312F4_31EF4];
-	arg0->task.list.t.data_size = (u32)(((s32)temp_v1 - (s32)D_8003FB20[D_800312F4_31EF4]) >> 3) * 8;
+	arg0->task.list.t.data_ptr = (u64 *)audioCmdBuffers[D_800312F4_31EF4];
+	arg0->task.list.t.data_size = (u32)(((s32)temp_v1 - (s32)audioCmdBuffers[D_800312F4_31EF4]) >> 3) * 8;
 	arg0->task.list.t.type = M_AUDTASK;
 	arg0->task.list.t.ucode_boot = (u64 *)rspbootTextStart;
 	arg0->task.list.t.ucode_boot_size = (u32)((u8 *)D_8002DEE0_2EAE0 - (u8 *)rspbootTextStart);
@@ -245,7 +245,7 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	arg0->task.list.t.ucode_data_size = 0x800;
 	arg0->task.list.t.yield_data_ptr = NULL;
 	arg0->task.list.t.yield_data_size = 0;
-	osSendMesg(osScGetCmdQ(&D_800680A0), (OSMesg)&arg0->task, OS_MESG_BLOCK);
+	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)&arg0->task, OS_MESG_BLOCK);
 	D_800312F4_31EF4 ^= 1;
 	return 1;
 }
@@ -382,7 +382,7 @@ void func_80000D0C_190C(void)
 }
 
 void checkForRumblePak(void) {
-	if (osMotorInit(&D_80043388, &D_80047610, 0) != 0) {
+	if (osMotorInit(&motorMesgQueue, &D_80047610, 0) != 0) {
 		return;
 	}
 
@@ -424,7 +424,7 @@ void func_80000ED4_1AD4(void) {
 				break;
 			case 2:
 				pfs = &(&D_80047610)[idx];
-				if (osMotorInit(&D_80043388, pfs, 0) == 0) {
+				if (osMotorInit(&motorMesgQueue, pfs, 0) == 0) {
 					D_80047678 = 1;
 				}
 				osMotorStop(pfs);
@@ -458,7 +458,7 @@ void func_800010C4_1CC4(s32 arg0) {
 // US func_80001108_1D08 (src: GUESS, medium)
 // EU func_80001108_1D08
 void StopRumbleOnReset(void) {
-	osMotorInit(&D_80043388, &D_80047610, 0);
+	osMotorInit(&motorMesgQueue, &D_80047610, 0);
 	osMotorStop(&D_80047610);
 }
 
@@ -548,14 +548,14 @@ void func_80001424_2024(void) {
 	osCreateMesgQueue(&D_800433A8, &D_800433C0, 1);
 	osCreateThread(&D_800433C8, 0xA, (void (*)(void *))func_80000ED4_1AD4, 0, &D_80047578, 0xF);
 	osStartThread(&D_800433C8);
-	osCreateMesgQueue(&D_80043388, &D_800433A4, 1);
-	osSetEventMesg(5, &D_80043388, D_800433A0);
-	osContInit(&D_80043388, &bitpattern, contStatus);
+	osCreateMesgQueue(&motorMesgQueue, &D_800433A4, 1);
+	osSetEventMesg(5, &motorMesgQueue, D_800433A0);
+	osContInit(&motorMesgQueue, &bitpattern, contStatus);
 	D_80047584 = 1;
 	if (contStatus[0].errno == 8) {
 		D_80047584 = 0;
 	}
-	D_80047608 = osEepromProbe(&D_80043388);
+	D_80047608 = osEepromProbe(&motorMesgQueue);
 	D_800476A0 = 0;
 	osContSetCh(2);
 	guess_restoreSavedData();
@@ -580,14 +580,14 @@ void func_800015B4_21B4(s32 arg0, s32 arg1) {
 	u16 var_a2;
 	u8* temp_v0;
 
-	D_800431C0[arg0] = 0x1C;
+	saveFileBuffer[arg0] = 0x1C;
 	var_v1 = (arg0 + 4);
 	var_a2 = 0;
 	for (var_a3 = 0; var_a3 < arg1; var_a3++) {
-		var_a2 += D_800431C0[var_v1++];
+		var_a2 += saveFileBuffer[var_v1++];
 	}
-	D_800431C0[arg0 + 2] = var_a2 & 0xFFFF;
-	D_800431C0[arg0 + 3] = (var_a2) >> 8;
+	saveFileBuffer[arg0 + 2] = var_a2 & 0xFFFF;
+	saveFileBuffer[arg0 + 3] = (var_a2) >> 8;
 }
 
 s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1)
@@ -596,17 +596,17 @@ s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1)
 	u16 computed_checksum;
 	u16 i;
 
-	if (D_800431C0[arg0] != 0x1C)
+	if (saveFileBuffer[arg0] != 0x1C)
 	{
-		osSyncPrintf("Version %d failed\n", D_800431C0[arg0]);
+		osSyncPrintf("Version %d failed\n", saveFileBuffer[arg0]);
 		return 0;
 	}
-	stored_checksum = D_800431C0[arg0 + 2] + (D_800431C0[arg0 + 3] << 8);
+	stored_checksum = saveFileBuffer[arg0 + 2] + (saveFileBuffer[arg0 + 3] << 8);
 	arg0 += 4;
 	computed_checksum = 0;
 	for (i = 0; i < arg1; i++)
 	{
-		computed_checksum += D_800431C0[arg0];
+		computed_checksum += saveFileBuffer[arg0];
 		arg0++;
 	}
 	if (stored_checksum != computed_checksum)
@@ -625,17 +625,17 @@ void func_800016D8_22D8(void) {
 	writeIdx = 9;
 	for (i = 0; i < 5; i++) {
 		for (j = 0; j < 6; j++) {
-			D_800431C0[writeIdx++] = D_80047FB8[i].name[j];
+			saveFileBuffer[writeIdx++] = D_80047FB8[i].name[j];
 		}
 
-		D_800431C0[writeIdx++] = (D_80047FB8[i].score) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].score >> 8) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].score >> 16) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].score >> 24) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].humansKilled) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].secondsTaken) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].secondsTaken >> 8) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80047FB8[i].secondsTaken >> 16) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].score) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].score >> 8) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].score >> 16) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].score >> 24) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].humansKilled) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].secondsTaken) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].secondsTaken >> 8) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80047FB8[i].secondsTaken >> 16) & 0xFF;
 		
 	}
 	func_800015B4_21B4(4, 0x47);
@@ -649,17 +649,17 @@ void func_80001830_2430(void) {
 	writeIdx = 9;
 	for (i = 0; i < 5; i++) {
 		for (j = 0; j < 6; j++) {
-			D_800431C0[writeIdx++] = D_80031310_31F10[i].name[j];
+			saveFileBuffer[writeIdx++] = D_80031310_31F10[i].name[j];
 		}
 
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].score) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].score >> 8) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].score >> 16) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].score >> 24) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].humansKilled) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].secondsTaken) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].secondsTaken >> 8) & 0xFF;
-		D_800431C0[writeIdx++] = (D_80031310_31F10[i].secondsTaken >> 16) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].score) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].score >> 8) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].score >> 16) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].score >> 24) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].humansKilled) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].secondsTaken) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].secondsTaken >> 8) & 0xFF;
+		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].secondsTaken >> 16) & 0xFF;
 	}
 	func_800015B4_21B4(4, 0x47);
 }
@@ -675,17 +675,17 @@ void func_80001984_2584(void) {
     offset = 9;
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 6; j++) {
-            D_80047FB8[i].name[j] = D_800431C0[offset++];
+            D_80047FB8[i].name[j] = saveFileBuffer[offset++];
         }
-        D_80047FB8[i].score = D_800431C0[offset++];
-        D_80047FB8[i].score += D_800431C0[offset++] << 8;
-        D_80047FB8[i].score += D_800431C0[offset++] << 16;
-        D_80047FB8[i].score += D_800431C0[offset++] << 24;
-        D_80047FB8[i].humansKilled = D_800431C0[offset++];
-        D_80047FB8[i].secondsTaken = D_800431C0[offset++];
-        D_80047FB8[i].secondsTaken += D_800431C0[offset++] << 8;
+        D_80047FB8[i].score = saveFileBuffer[offset++];
+        D_80047FB8[i].score += saveFileBuffer[offset++] << 8;
+        D_80047FB8[i].score += saveFileBuffer[offset++] << 16;
+        D_80047FB8[i].score += saveFileBuffer[offset++] << 24;
+        D_80047FB8[i].humansKilled = saveFileBuffer[offset++];
+        D_80047FB8[i].secondsTaken = saveFileBuffer[offset++];
+        D_80047FB8[i].secondsTaken += saveFileBuffer[offset++] << 8;
         D_80047FB8[i].pad[0] = 0;
-        D_80047FB8[i].secondsTaken += D_800431C0[offset++] << 16;
+        D_80047FB8[i].secondsTaken += saveFileBuffer[offset++] << 16;
     }
     return;
     } else {
@@ -703,35 +703,35 @@ void guess_prepareToSaveGame(s32 arg0) {
 	offset = stride + 0x53;
 	for (i = 0; i < 6U; i++) {
 		osSyncPrintf("Save:score %d\n", D_80052A98[i].score);
-		D_800431C0[offset++] = D_80052A98[i].score & 0xFF;
-		D_800431C0[offset++] = (D_80052A98[i].score >> 8) & 0xFF;
-		D_800431C0[offset++] = (D_80052A98[i].score >> 16) & 0xFF;
-		D_800431C0[offset++] = (D_80052A98[i].score >> 24) & 0xFF;
+		saveFileBuffer[offset++] = D_80052A98[i].score & 0xFF;
+		saveFileBuffer[offset++] = (D_80052A98[i].score >> 8) & 0xFF;
+		saveFileBuffer[offset++] = (D_80052A98[i].score >> 16) & 0xFF;
+		saveFileBuffer[offset++] = (D_80052A98[i].score >> 24) & 0xFF;
 		osSyncPrintf("People %d\n", D_80052A98[i].humansKilled);
 		offset += 1;
-		D_800431C0[offset - 1] = D_80052A98[i].humansKilled;
+		saveFileBuffer[offset - 1] = D_80052A98[i].humansKilled;
 		osSyncPrintf("Time %d\n", D_80052A98[i].secondsElapsed);
-		D_800431C0[offset++] = D_80052A98[i].secondsElapsed & 0xFF;
-		D_800431C0[offset++] = (D_80052A98[i].secondsElapsed >> 8) & 0xFF;
-		D_800431C0[offset++] = (D_80052A98[i].secondsElapsed >> 16) & 0xFF;
+		saveFileBuffer[offset++] = D_80052A98[i].secondsElapsed & 0xFF;
+		saveFileBuffer[offset++] = (D_80052A98[i].secondsElapsed >> 8) & 0xFF;
+		saveFileBuffer[offset++] = (D_80052A98[i].secondsElapsed >> 16) & 0xFF;
 	}
 	osSyncPrintf("-----Save Info-------\n");
-	D_800431C0[offset++] = (u8)((D_80047FA0 * 0x10) | currentLevel);
+	saveFileBuffer[offset++] = (u8)((D_80047FA0 * 0x10) | currentLevel);
 	osSyncPrintf("Level:%d, completed %d\n", currentLevel, D_80047FA0);
-	D_800431C0[offset++] = D_80047F9C & 0xFF;
+	saveFileBuffer[offset++] = D_80047F9C & 0xFF;
 	osSyncPrintf("WarpPointNumber :%d\n", D_80047F9C);
-	D_800431C0[offset] = D_80031420;
-	D_800431C0[offset + 1] = ((u32)D_80031420 >> 8) & 0xFF;
-	D_800431C0[offset + 2] = ((u32)D_80031420 >> 0x10) & 0xFF;
-	D_800431C0[offset + 3] = ((u32)D_80031420 >> 0x18) & 0xFF;
+	saveFileBuffer[offset] = D_80031420;
+	saveFileBuffer[offset + 1] = ((u32)D_80031420 >> 8) & 0xFF;
+	saveFileBuffer[offset + 2] = ((u32)D_80031420 >> 0x10) & 0xFF;
+	saveFileBuffer[offset + 3] = ((u32)D_80031420 >> 0x18) & 0xFF;
 	offset += 4;
 	osSyncPrintf("Game State %x\n", (s32)D_80031420);
 	for (i = 0; i < 6; i++) {
-		D_800431C0[offset++] = D_80047FA8[i];
+		saveFileBuffer[offset++] = D_80047FA8[i];
 	}
 	osSyncPrintf("Inventory\n{");
 	for (i = 0; (s32)i < 7; i++) {
-		D_800431C0[offset++] = weaponSlots[i];
+		saveFileBuffer[offset++] = weaponSlots[i];
 		osSyncPrintf("SAVING Inventory[%d] = %d,\n", i, weaponSlots[i]);
 	}
 	osSyncPrintf("}\n");
@@ -739,68 +739,68 @@ void guess_prepareToSaveGame(s32 arg0) {
 		u64 flags1;
 		flags1 = D_8004DC48.unk0;
 		osSyncPrintf("\nKeys:\n");
-		D_800431C0[offset++] = flags1 & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 8) & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 0x10) & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 0x18) & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 0x20) & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 0x28) & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 0x30) & 0xFF;
-		D_800431C0[offset++] = (flags1 >> 0x38) & 0xFF;
+		saveFileBuffer[offset++] = flags1 & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 8) & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 0x10) & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 0x18) & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 0x20) & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 0x28) & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 0x30) & 0xFF;
+		saveFileBuffer[offset++] = (flags1 >> 0x38) & 0xFF;
 		osSyncPrintf("(%llX)\n", D_8004DC48.unk0);
 	}
-	D_800431C0[offset++] = (((D_8004DC5C << 4) & 0xFF) + D_8004DC5E);
-	D_800431C0[offset++] = D_80048026 & 0xFF;
-	D_800431C0[offset++] = (D_80048026 >> 8) & 0xFF;
+	saveFileBuffer[offset++] = (((D_8004DC5C << 4) & 0xFF) + D_8004DC5E);
+	saveFileBuffer[offset++] = D_80048026 & 0xFF;
+	saveFileBuffer[offset++] = (D_80048026 >> 8) & 0xFF;
 	osSyncPrintf("\n*************SAVING AlienArtefacts=%d:\n", (s32)D_80048026);
-	D_800431C0[offset++] = D_80048028 & 0xFF;
-	D_800431C0[offset++] = (D_80048028 >> 8) & 0xFF;
+	saveFileBuffer[offset++] = D_80048028 & 0xFF;
+	saveFileBuffer[offset++] = (D_80048028 >> 8) & 0xFF;
 	osSyncPrintf("\nConversation states:\n");
-	D_800431C0[offset++] = D_8004DC50.flags & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 8) & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 0x10) & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 0x18) & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 0x20) & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 0x28) & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 0x30) & 0xFF;
-	D_800431C0[offset++] = (D_8004DC50.flags >> 0x38) & 0xFF;
+	saveFileBuffer[offset++] = D_8004DC50.flags & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 8) & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x10) & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x18) & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x20) & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x28) & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x30) & 0xFF;
+	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x38) & 0xFF;
 	osSyncPrintf("(%llX)\n", D_8004DC50.flags);
 	if (D_80052A90 == 0) {
 		D_80052A90 = 1;
 	}
-	D_800431C0[offset] = D_80052A90 & 0xFF;
-	D_800431C0[offset + 1] = (D_80052A90 >> 8) & 0xFF;
-	D_800431C0[offset + 2] = (D_80052A90 >> 0x10) & 0xFF;
-	D_800431C0[offset + 3] = (D_80052A90 >> 0x18) & 0xFF;
-	D_800431C0[offset + 4] = (s8)D_80047F98;
+	saveFileBuffer[offset] = D_80052A90 & 0xFF;
+	saveFileBuffer[offset + 1] = (D_80052A90 >> 8) & 0xFF;
+	saveFileBuffer[offset + 2] = (D_80052A90 >> 0x10) & 0xFF;
+	saveFileBuffer[offset + 3] = (D_80052A90 >> 0x18) & 0xFF;
+	saveFileBuffer[offset + 4] = (s8)beaconsDeployed;
 	offset += 5;
-	osSyncPrintf("beacon states:%d\n", D_80047F98);
+	osSyncPrintf("beacon states:%d\n", beaconsDeployed);
 	offset += 4;
-	D_800431C0[offset - 4] = D_8004D154 & 0xFF;
-	D_800431C0[offset - 3] = ((u32)D_8004D154 >> 8) & 0xFF;
-	D_800431C0[offset - 2] = ((u32)D_8004D154 >> 0x10) & 0xFF;
-	D_800431C0[offset - 1] = ((u32)D_8004D154 >> 0x18) & 0xFF;
-	osSyncPrintf("complete set: %x\n", (s32)D_8004D154);
+	saveFileBuffer[offset - 4] = missionCompleteSet & 0xFF;
+	saveFileBuffer[offset - 3] = ((u32)missionCompleteSet >> 8) & 0xFF;
+	saveFileBuffer[offset - 2] = ((u32)missionCompleteSet >> 0x10) & 0xFF;
+	saveFileBuffer[offset - 1] = ((u32)missionCompleteSet >> 0x18) & 0xFF;
+	osSyncPrintf("complete set: %x\n", (s32)missionCompleteSet);
 	offset += 4;
-	D_800431C0[offset - 4] = D_8004D158 & 0xFF;
-	D_800431C0[offset - 3] = ((u32)D_8004D158 >> 8) & 0xFF;
-	D_800431C0[offset - 2] = ((u32)D_8004D158 >> 0x10) & 0xFF;
-	D_800431C0[offset - 1] = ((u32)D_8004D158 >> 0x18) & 0xFF;
-	osSyncPrintf("failed set: %x\n", (s32)D_8004D158);
+	saveFileBuffer[offset - 4] = missionFailSet & 0xFF;
+	saveFileBuffer[offset - 3] = ((u32)missionFailSet >> 8) & 0xFF;
+	saveFileBuffer[offset - 2] = ((u32)missionFailSet >> 0x10) & 0xFF;
+	saveFileBuffer[offset - 1] = ((u32)missionFailSet >> 0x18) & 0xFF;
+	osSyncPrintf("failed set: %x\n", (s32)missionFailSet);
 	osSyncPrintf("AMMO SAVE\n{");
 	osSyncPrintf("SAVING AMMO to the nearest multiple of 1, 2 or 4\n");
 	for (i = 0; (s32)i < 7; i++) {
-		D_800431C0[offset++] = (s8)(D_80048140[weaponSlots[i]] >> D_80031374_31F74[weaponSlots[i]]);
+		saveFileBuffer[offset++] = (s8)(D_80048140[weaponSlots[i]] >> D_80031374_31F74[weaponSlots[i]]);
 		osSyncPrintf("SAVING aAmmunition[%d]==%d,", i, (s32)D_80048140[i]);
 	}
-	D_800431C0[offset++] = D_80048030;
+	saveFileBuffer[offset++] = D_80048030;
 	osSyncPrintf("current objective:%d\n", (s32)D_80048030);
-	D_800431C0[offset++] = D_80052ACD;
-	osSyncPrintf("game info:%d\n", (s32)D_80052ACD);
-	D_800431C0[offset++] = D_8004815C;
-	D_800431C0[offset++] = D_80048160;
-	D_800431C0[offset++] = D_80048162;
-	D_800431C0[offset] = D_8004815E;
+	saveFileBuffer[offset++] = gameInfoFlags;
+	osSyncPrintf("game info:%d\n", (s32)gameInfoFlags);
+	saveFileBuffer[offset++] = D_8004815C;
+	saveFileBuffer[offset++] = D_80048160;
+	saveFileBuffer[offset++] = D_80048162;
+	saveFileBuffer[offset] = D_8004815E;
 	osSyncPrintf("alpha tank ammos: %d,%d,%d,%d\n", D_8004815C, D_80048160, D_80048162, D_8004815E);
 	osSyncPrintf("}\n");
 	func_800015B4_21B4(stride + 0x4F, 0x76);
@@ -815,12 +815,12 @@ void func_800020E0_2CE0(s32 arg0, s32 arg1) {
     src = arg0 * 0x7A + 0x53;
     dst = arg1 * 0x7A + 0x53;
     for (i = 0; i < 0x76; i++) {
-        D_800431C0[dst++] = D_800431C0[src++];
+        saveFileBuffer[dst++] = saveFileBuffer[src++];
     }
     func_800015B4_21B4(arg1 * 0x7A + 0x4F, 0x76);
     func_800015B4_21B4(0, 0x1B9);
     if (D_80047608 != 0) {
-        osEepromLongWrite(&D_80043388, 0, D_800431C0, 0x1BD);
+        osEepromLongWrite(&motorMesgQueue, 0, saveFileBuffer, 0x1BD);
     }
 }
 
@@ -834,86 +834,86 @@ void func_800021CC_2DCC(s32 arg0)
 	offset = stride + 0x53;
 	for (i = 0; i < 6; i++)
 	{
-		D_800431C0[offset + 0] = 0;
-		D_800431C0[offset + 1] = 0;
-		D_800431C0[offset + 2] = 0;
-		D_800431C0[offset + 3] = 0;
-		D_800431C0[offset + 4] = 0;
-		D_800431C0[offset + 5] = 0;
-		D_800431C0[offset + 6] = 0;
-		D_800431C0[offset + 7] = 0;
+		saveFileBuffer[offset + 0] = 0;
+		saveFileBuffer[offset + 1] = 0;
+		saveFileBuffer[offset + 2] = 0;
+		saveFileBuffer[offset + 3] = 0;
+		saveFileBuffer[offset + 4] = 0;
+		saveFileBuffer[offset + 5] = 0;
+		saveFileBuffer[offset + 6] = 0;
+		saveFileBuffer[offset + 7] = 0;
 		offset += 8;
 	}
 
-	D_800431C0[offset + 0] = 1;
-	D_800431C0[offset + 1] = 0;
-	D_800431C0[offset + 2] = 0x7B;
-	D_800431C0[offset + 3] = 0;
-	D_800431C0[offset + 4] = 0;
-	D_800431C0[offset + 5] = 0;
-	D_800431C0[offset + 6] = 0x45;
-	D_800431C0[offset + 7] = 0x6D;
-	D_800431C0[offset + 8] = 0x70;
-	D_800431C0[offset + 9] = 0x74;
-	D_800431C0[offset + 10] = 0x79;
-	D_800431C0[offset + 11] = 0;
-	D_800431C0[offset + 12] = 2;
+	saveFileBuffer[offset + 0] = 1;
+	saveFileBuffer[offset + 1] = 0;
+	saveFileBuffer[offset + 2] = 0x7B;
+	saveFileBuffer[offset + 3] = 0;
+	saveFileBuffer[offset + 4] = 0;
+	saveFileBuffer[offset + 5] = 0;
+	saveFileBuffer[offset + 6] = 0x45;
+	saveFileBuffer[offset + 7] = 0x6D;
+	saveFileBuffer[offset + 8] = 0x70;
+	saveFileBuffer[offset + 9] = 0x74;
+	saveFileBuffer[offset + 10] = 0x79;
+	saveFileBuffer[offset + 11] = 0;
+	saveFileBuffer[offset + 12] = 2;
 	offset += 0xD;
 	for (i = 1; i < 7; i++)
 	{
-		D_800431C0[offset] = 0;
+		saveFileBuffer[offset] = 0;
 		offset++;
 	}
 
-	D_800431C0[offset] = 1;
+	saveFileBuffer[offset] = 1;
 	offset++;
 	for (i = 1; i < 8; i++)
 	{
-		D_800431C0[offset] = 0;
+		saveFileBuffer[offset] = 0;
 		offset++;
 	}
 
-	D_800431C0[offset + 0] = 0;
-	D_800431C0[offset + 1] = 0;
-	D_800431C0[offset + 2] = 0;
-	D_800431C0[offset + 3] = 0;
-	D_800431C0[offset + 4] = 0;
+	saveFileBuffer[offset + 0] = 0;
+	saveFileBuffer[offset + 1] = 0;
+	saveFileBuffer[offset + 2] = 0;
+	saveFileBuffer[offset + 3] = 0;
+	saveFileBuffer[offset + 4] = 0;
 	offset += 5;
 	for (i = 0; i < 8; i++)
 	{
-		D_800431C0[offset] = 0;
+		saveFileBuffer[offset] = 0;
 		offset++;
 	}
 
 	for (i = 0; i < 4; i++)
 	{
-		D_800431C0[offset] = 0;
+		saveFileBuffer[offset] = 0;
 		offset++;
 	}
 
-	D_800431C0[offset] = 0;
+	saveFileBuffer[offset] = 0;
 	offset++;
 	for (i = 0; i < 8; i++)
 	{
-		D_800431C0[offset] = 0;
+		saveFileBuffer[offset] = 0;
 		offset++;
 		continue;
 	}
 
-	D_800431C0[offset + 0] = 0;
-	D_800431C0[offset + 1] = 0;
-	D_800431C0[offset + 2] = 0;
-	D_800431C0[offset + 4] = 0;
-	D_800431C0[offset + 5] = 0;
-	D_800431C0[offset + 6] = 0;
-	D_800431C0[offset + 3] = 0;
-	D_800431C0[offset + 7] = 0;
-	D_800431C0[offset + 8] = 0;
-	D_800431C0[offset + 9] = 0;
-	D_800431C0[offset + 10] = 0;
-	D_800431C0[offset + 11] = 0;
+	saveFileBuffer[offset + 0] = 0;
+	saveFileBuffer[offset + 1] = 0;
+	saveFileBuffer[offset + 2] = 0;
+	saveFileBuffer[offset + 4] = 0;
+	saveFileBuffer[offset + 5] = 0;
+	saveFileBuffer[offset + 6] = 0;
+	saveFileBuffer[offset + 3] = 0;
+	saveFileBuffer[offset + 7] = 0;
+	saveFileBuffer[offset + 8] = 0;
+	saveFileBuffer[offset + 9] = 0;
+	saveFileBuffer[offset + 10] = 0;
+	saveFileBuffer[offset + 11] = 0;
 	offset += 0xC;
-	D_800431C0[offset] = 0;
+	saveFileBuffer[offset] = 0;
 	i = stride;
 	func_800015B4_21B4(i + 0x4F, 0x76);
 }
@@ -933,16 +933,16 @@ void guess_loadSavedGame(s32 arg0) {
 		src = saveSlot + 4;
 		j = 0;
 		do {
-			D_80052A98[j].score = D_800431C0[src++];
-			D_80052A98[j].score += D_800431C0[src++] << 8;
-			D_80052A98[j].score += D_800431C0[src++] << 16;
-			D_80052A98[j].score += D_800431C0[src++] << 24;
+			D_80052A98[j].score = saveFileBuffer[src++];
+			D_80052A98[j].score += saveFileBuffer[src++] << 8;
+			D_80052A98[j].score += saveFileBuffer[src++] << 16;
+			D_80052A98[j].score += saveFileBuffer[src++] << 24;
 			osSyncPrintf("Restore:Score %d\n", D_80052A98[j].score);
-			D_80052A98[j].humansKilled = D_800431C0[src++];
+			D_80052A98[j].humansKilled = saveFileBuffer[src++];
 			osSyncPrintf("People:%d\n", D_80052A98[j].humansKilled);
-			D_80052A98[j].secondsElapsed = D_800431C0[src++];
-			D_80052A98[j].secondsElapsed += D_800431C0[src++] << 8;
-			D_80052A98[j].secondsElapsed += D_800431C0[src++] << 16;
+			D_80052A98[j].secondsElapsed = saveFileBuffer[src++];
+			D_80052A98[j].secondsElapsed += saveFileBuffer[src++] << 8;
+			D_80052A98[j].secondsElapsed += saveFileBuffer[src++] << 16;
 			osSyncPrintf("Time:%d\n", D_80052A98[j].secondsElapsed);
 			j++;
 		} while (&D_80052A98[j] < &D_80052A98[6]);
@@ -950,18 +950,18 @@ void guess_loadSavedGame(s32 arg0) {
 		{
 			s32 b;
 
-			b = D_800431C0[src];
+			b = saveFileBuffer[src];
 			currentLevel = b & 0xF;
 			D_80047FA0 = (s32)b >> 4;
 			src++;
 		}
 		osSyncPrintf("Level:%d, completed %d\n", currentLevel, D_80047FA0, &currentLevel);
-		D_80047F9C = D_800431C0[src++] & 0xF;
+		D_80047F9C = saveFileBuffer[src++] & 0xF;
 		osSyncPrintf("Warp point:%d\n", D_80047F9C);
 		D_80031420 = 0;
 		i = 0;
 		do {
-			D_80031420 += D_800431C0[src++] << (s32)i;
+			D_80031420 += saveFileBuffer[src++] << (s32)i;
 			i += 8;
 			continue;
 		} while ((s32)i < 0x20);
@@ -972,12 +972,12 @@ void guess_loadSavedGame(s32 arg0) {
 		SetMusicVolumeLevel((s16)(((u32)D_80031420 & 0x18) >> 3));
 		osSyncPrintf("game state: %x\n", D_80031420);
 		for (i = 0; &D_80047FA8[i] < &D_80047FA8[6]; i++) {
-			D_80047FA8[i] = D_800431C0[src++];
+			D_80047FA8[i] = saveFileBuffer[src++];
 		}
 		D_80047FAE_NameEnd = 0;
 		osSyncPrintf("Inventory\n{");
 		for (weapon = weaponSlots; weapon < &weaponSlots[7]; weapon++) {
-			*weapon = D_800431C0[src++];
+			*weapon = saveFileBuffer[src++];
 			osSyncPrintf("%d,", *weapon);
 		}
 		osSyncPrintf("}\n");
@@ -985,7 +985,7 @@ void guess_loadSavedGame(s32 arg0) {
 		osSyncPrintf("\nKeys:\n");
 		i = 0;
 		do {
-			flags += (u64)D_800431C0[src++] << (s32)i;
+			flags += (u64)saveFileBuffer[src++] << (s32)i;
 			i += 8;
 		} while ((s32)i < 64);
 		D_8004DC48.unk0 = flags;
@@ -994,67 +994,67 @@ void guess_loadSavedGame(s32 arg0) {
 		{
 			s32 b;
 
-			b = D_800431C0[src];
+			b = saveFileBuffer[src];
 			D_8004DC5C = (s8)((s32)b >> 4);
 			D_8004DC5E = b & 0xF;
 		}
-		D_80048026 = D_800431C0[src + (1)];
-		D_80048026 += (u16)(D_800431C0[src + (2)] << 8);
+		D_80048026 = saveFileBuffer[src + (1)];
+		D_80048026 += (u16)(saveFileBuffer[src + (2)] << 8);
 		src += 3;
 		osSyncPrintf("\n******************LOADING AlienArtefacts=%d:\n", D_80048026);
-		D_80048028 = D_800431C0[src + (0)];
-		D_80048028 += (u16)(D_800431C0[src + (1)] << 8);
+		D_80048028 = saveFileBuffer[src + (0)];
+		D_80048028 += (u16)(saveFileBuffer[src + (1)] << 8);
 		src += 2;
 		D_8004DC50.flags = 0;
 		osSyncPrintf("\nConversation states:\n");
 		for (i = 0; (s32)i < 64; i += 8) {
-			D_8004DC50.flags += (u64)D_800431C0[src++] << (s32)i;
+			D_8004DC50.flags += (u64)saveFileBuffer[src++] << (s32)i;
 		}
 		osSyncPrintf("(%llX)\n", D_8004DC50.flags);
 		D_80052A90 = 0;
 		i = 0;
 		do {
-			D_80052A90 += D_800431C0[src++] << (s32)i;
+			D_80052A90 += saveFileBuffer[src++] << (s32)i;
 			i += 8;
 		} while ((s32)i < 0x20);
-		D_80047F98 = D_800431C0[src++];
-		osSyncPrintf("beacon states:%d\n", D_80047F98);
-		if (D_80047F98 < D_80047F9C) {
-			D_80047F98 = D_80047F9C;
+		beaconsDeployed = saveFileBuffer[src++];
+		osSyncPrintf("beacon states:%d\n", beaconsDeployed);
+		if (beaconsDeployed < D_80047F9C) {
+			beaconsDeployed = D_80047F9C;
 		}
-		osSyncPrintf("Start point:%d\n", D_80047F98);
-		D_80047F94 = D_8003E000_3EC00[currentLevel-1][D_80047F98].unk4;
-		D_8004D154 = 0;
+		osSyncPrintf("Start point:%d\n", beaconsDeployed);
+		currentShieldWallIndex = D_8003E000_3EC00[currentLevel-1][beaconsDeployed].unk4;
+		missionCompleteSet = 0;
 		i = 0;
 		do {
-			D_8004D154 += D_800431C0[src++] << (s32)i;
+			missionCompleteSet += saveFileBuffer[src++] << (s32)i;
 			i += 8;
 		} while ((s32)i < 0x20);
-		osSyncPrintf("complete set: %x\n", D_8004D154);
+		osSyncPrintf("complete set: %x\n", missionCompleteSet);
 		D_8004D150 = 0;
-		D_8004D158 = 0;
+		missionFailSet = 0;
 		i = 0;
 		do {
-			D_8004D158 += D_800431C0[src++] << (s32)i;
+			missionFailSet += saveFileBuffer[src++] << (s32)i;
 			i += 8;
 			continue;
 		} while ((s32)i < 0x20);
-		osSyncPrintf("failed set: %x\n", D_8004D158);
+		osSyncPrintf("failed set: %x\n", missionFailSet);
 		osSyncPrintf("AMMO LOAD\n{");
 		/* Keep this setup on one line for IDO instruction scheduling. */
         weapon = weaponSlots; k = 0; if ((u32)weapon * 0) {} if ((u32)weapon * 0) {} i = 0; j = 0; for (; k != 7; k++, i++, j++) {
-			D_80048140[weaponSlots[i]] = D_800431C0[src++] << D_80031374_31F74[weaponSlots[i]];
+			D_80048140[weaponSlots[i]] = saveFileBuffer[src++] << D_80031374_31F74[weaponSlots[i]];
 			osSyncPrintf("LOADING aAmmunition[%d]==%d\n", k, D_80048140[j]);
 		}
-		D_80048030 = D_800431C0[src++];
+		D_80048030 = saveFileBuffer[src++];
 		osSyncPrintf("current objective : %d\n", D_80048030);
-		osSyncPrintf("game info: %x\n", D_80052ACD);
-		D_80052ACD = D_800431C0[src++];
-		osSyncPrintf("game info: %x\n", D_80052ACD);
-		D_80048140[14] = D_800431C0[src++];
-		D_80048140[16] = D_800431C0[src++];
-		D_80048140[17] = D_800431C0[src++];
-		D_80048140[15] = D_800431C0[src];
+		osSyncPrintf("game info: %x\n", gameInfoFlags);
+		gameInfoFlags = saveFileBuffer[src++];
+		osSyncPrintf("game info: %x\n", gameInfoFlags);
+		D_80048140[14] = saveFileBuffer[src++];
+		D_80048140[16] = saveFileBuffer[src++];
+		D_80048140[17] = saveFileBuffer[src++];
+		D_80048140[15] = saveFileBuffer[src];
 		osSyncPrintf("alpha tank ammos: %d,%d,%d,%d\n", D_80048140[14], D_80048140[16], D_80048140[17], D_80048140[15]);
 		osSyncPrintf("}\n");
 	} else {
@@ -1074,7 +1074,7 @@ s32 GetSaveFileLevel(s32 arg0) {
 
 void getSaveFileName(s32 arg0, u8 *arg1)
 {
-	u8* sd = (u8*)&D_800431C0;
+	u8* sd = (u8*)&saveFileBuffer;
 	s32 index;
 	s32 temp_v0 = (arg0 * 0x7A) + 0x89;
 	for (index =  0; index < 6; index++){
@@ -1094,7 +1094,7 @@ s32 func_80002B20_3720(s32 arg0) {
 	idx = 0;
 	total = 0;
 	stride = arg0 * 0x7A;
-	base = D_800431C0;
+	base = saveFileBuffer;
 	for (; idx < 6; idx++) {
 		offset = stride;
 		offset += idx * 8;
@@ -1108,7 +1108,7 @@ s32 func_80002B20_3720(s32 arg0) {
 
 s32 func_80002C58_3858(s32 arg0)
 {
-  u8 *ptr = ((u8 *) (&D_800431C0)) + (arg0 * 0x7A);
+  u8 *ptr = ((u8 *) (&saveFileBuffer)) + (arg0 * 0x7A);
   s32 v1 = ptr[0x9C];
   v1 += ptr[0x9D] << 8;
   ptr = ptr;  
@@ -1120,7 +1120,7 @@ void func_80002CA4_38A4(void) {
 	guess_prepareToSaveGame(currentSaveFileIndex);
 	func_800015B4_21B4(0, 0x1B9);
 	if (D_80047608 != 0) {
-		osEepromLongWrite(&D_80043388, 0, &D_800431C0, 0x1BD);
+		osEepromLongWrite(&motorMesgQueue, 0, &saveFileBuffer, 0x1BD);
 	}
 }
 
@@ -1128,7 +1128,7 @@ void guess_saveHighScores(void) {
 	func_800016D8_22D8();
 	func_800015B4_21B4(0, 0x1B9);
 	if (D_80047608 != 0) {
-		osEepromLongWrite(&D_80043388, 0, &D_800431C0, 0x1BD);
+		osEepromLongWrite(&motorMesgQueue, 0, &saveFileBuffer, 0x1BD);
 	}
 }
 
@@ -1136,7 +1136,7 @@ void func_80002D58_3958(void) {
 	func_800021CC_2DCC(currentSaveFileIndex);
 	func_800015B4_21B4(0, 0x1B9);
 	if (D_80047608 != 0) {
-		osEepromLongWrite(&D_80043388, 0, &D_800431C0, 0x1BD);
+		osEepromLongWrite(&motorMesgQueue, 0, &saveFileBuffer, 0x1BD);
 	}
 }
 
@@ -1147,7 +1147,7 @@ void guess_deleteSavedData(void)
 	u8 *var_v1;
 	do {
 		osSyncPrintf("SCRUB GAMENOTE\n");
-		var_v0 = &D_800431C0; new_var = 0; var_v1 = &D_8004337D;
+		var_v0 = &saveFileBuffer; new_var = 0; var_v1 = &D_8004337D;
 		do { var_v0++; *(var_v0 - 1) = new_var; } while (((u32) var_v0) < ((u32) var_v1));
 		func_80001830_2430();
 		func_800021CC_2DCC(new_var);
@@ -1156,13 +1156,13 @@ void guess_deleteSavedData(void)
 	} while (0);
 	func_800015B4_21B4(new_var, 0x1B9);
 	if (D_80047608 != new_var) {
-		osEepromLongWrite(&D_80043388, new_var, &D_800431C0, 0x1BD);
+		osEepromLongWrite(&motorMesgQueue, new_var, &saveFileBuffer, 0x1BD);
 	}
 }
 
 void guess_restoreSavedData(void) {
 	if (D_80047608 != 0) {
-		osEepromLongRead(&D_80043388, 0, &D_800431C0, 0x1BD);
+		osEepromLongRead(&motorMesgQueue, 0, &saveFileBuffer, 0x1BD);
 	}
 	osSyncPrintf("RESTORE GAMENOTE\n");
 	if (validateSaveVersionAndChecksum(0, 0x1B9) == 0) {
@@ -1170,7 +1170,7 @@ void guess_restoreSavedData(void) {
 	}
 }
 
-void func_80002EB0_3AB0(void) { osContStartReadData(&D_80043388); }
+void func_80002EB0_3AB0(void) { osContStartReadData(&motorMesgQueue); }
 
 void func_80002ED4_3AD4(void) { osContGetReadData(&D_800475B8); }
 
@@ -1180,10 +1180,10 @@ void func_80002EF8_3AF8(void *arg0)
   OSMesg message;
   func_80001424_2024();
   func_8000FF40_10B40();
-  osContStartReadData(&D_80043388);
+  osContStartReadData(&motorMesgQueue);
   while (1)
   {
-	osRecvMesg(&D_80043388, &message, OS_MESG_BLOCK);
+	osRecvMesg(&motorMesgQueue, &message, OS_MESG_BLOCK);
 	func_80002ED4_3AD4();
 	func_8000FF88_10B88();
 	func_80001190_1D90();
@@ -1224,7 +1224,7 @@ void func_80002EF8_3AF8(void *arg0)
 	}
 
 	func_8000FF40_10B40();
-	osContStartReadData(&D_80043388);
+	osContStartReadData(&motorMesgQueue);
   }
 }
 
@@ -1268,8 +1268,8 @@ void func_80003064_3C64(void)
 					currentControllerStates[controller].stick_y = 0;
 				}
 			}
-			previousControllerButtonStates[controller] = D_800475D8[controller];
-			D_800475D8[controller] = currentControllerStates[controller].button;
+			previousControllerButtonStates[controller] = controllerButtonStates[controller];
+			controllerButtonStates[controller] = currentControllerStates[controller].button;
 		}
 	}
 	if (D_800475F0)
@@ -1306,8 +1306,8 @@ void func_80003064_3C64(void)
 			currentControllerStates[0].stick_y = ((D_800475F8 & 0xFF0000) >> 16);
 			currentControllerStates[0].button = D_800475F8 & 0xFFFF;
 
-			previousControllerButtonStates[0] = D_800475D8[0];
-			D_800475D8[0] = currentControllerStates[0].button;
+			previousControllerButtonStates[0] = controllerButtonStates[0];
+			controllerButtonStates[0] = currentControllerStates[0].button;
 			if (D_800475FC)
 			{
 				D_800475FC--;
@@ -1338,7 +1338,7 @@ void func_800033D4_3FD4(u16 arg0, s32 controllerNum)
 	int new_var2;
 	int new_var;
 	u16 *previousButtons;
-	if (arg0 & D_800475D8[controllerNum])
+	if (arg0 & controllerButtonStates[controllerNum])
 	{
 		previousButtons = &previousControllerButtonStates[controllerNum];
 		new_var = previousButtons != previousControllerButtonStates;
@@ -1361,7 +1361,7 @@ void func_8000345C_405C(u16 buttonMask) {
 
 	if (!(D_800313C8_31FC8 & 8)) {
 		for (i = 0; i < 4; i++) {
-			if ((D_800475D8[i] & buttonMask) && (previousControllerButtonStates[i] & buttonMask)) {
+			if ((controllerButtonStates[i] & buttonMask) && (previousControllerButtonStates[i] & buttonMask)) {
 				currentControllerStates[i].button &= ~buttonMask;
 			}
 		}

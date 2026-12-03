@@ -306,10 +306,10 @@ extern u8 D_8021EA30[0x1000]; // Texture map
 extern u16 D_8021FA30[][0x10]; // Terrain objects 0x1f20 total size
 extern u8 D_80221A30[][0x40]; // Terrain object groups 0x1000 total size
 extern u32 D_80222A30[]; // terrain object model pointers
-extern s32 D_80222A70; // AI - waterLevel: 448 in Greece; a swimming player's Y stays at it (measured)
-extern Unk80222A78 D_80222A78[0xD0]; // AI - trigger array (does it start at 70 or 74?): a kind 3 entry fires its callback once alienInstances[unk8] has ALIEN_FLAG_UNKL or ALIEN_FLAG_DESPAWNING set, i.e. the alien is dead or dying; see trigger.c (read)
+extern s32 waterLevel; // AI - waterLevel: 448 in Greece; a swimming player's Y stays at it (measured) (was D_80222A70, src: TRACE, high)
+extern Unk80222A78 triggers[0xD0]; // AI - trigger array (does it start at 70 or 74?): a kind 3 entry fires its callback once alienInstances[unk8] has ALIEN_FLAG_UNKL or ALIEN_FLAG_DESPAWNING set, i.e. the alien is dead or dying; see trigger.c (read) (was D_80222A78, src: GUESS, high)
 extern s32 D_80223778;
-extern AlienWaveInstance D_80223780[0xC0]; // Alien Wave Instances 80223780
+extern AlienWaveInstance alienWaves[0xC0]; // Alien Wave Instances 80223780 (was D_80223780, src: GUESS, high)
 extern u8 D_80224680; // missions?
 extern u8 D_80224E80[];
 extern u8 D_80254E80[]; // Tile palette data

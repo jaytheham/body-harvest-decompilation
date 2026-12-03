@@ -89,7 +89,7 @@ s32 func_80122320_1312D0(s32 arg0)
 
 int func_8012235C_13130C(Unk8004D0F8 *arg0)
 {
-	return ((arg0->unk1A != 0) && ((arg0->unk20 & 0x100000) == 0)) && ((arg0->unk1B == 0xFF) || (D_80047F94 == arg0->unk1B));
+	return ((arg0->unk1A != 0) && ((arg0->unk20 & 0x100000) == 0)) && ((arg0->unk1B == 0xFF) || (currentShieldWallIndex == arg0->unk1B));
 }
 
 s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -458,7 +458,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		}
 		if ((arg0->typeIndex == 0) && (gameplayMode != 0xC)) // if Adam isnt already dead
 		{
-			if (D_80222A70 < D_80052B34->unk2) // if above water, scream?
+			if (waterLevel < D_80052B34->unk2) // if above water, scream?
 			{
 				func_801371B8_146168(0, 0x185, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0.25f);
 			}
@@ -527,7 +527,7 @@ void func_80123E90_132E40(VehicleInstance *arg0, s16 arg1) {
 		arg1 >>= 1;
 	}
 
-	if ((arg0 == D_80052B34) && (D_80052ACD & D_80052ACD_FLAG_EASY_MODE)) {
+	if ((arg0 == D_80052B34) && (gameInfoFlags & D_80052ACD_FLAG_EASY_MODE)) {
 		arg1 = (s16) (s32) ((f32) (arg1 + 1) * D_8003141C);
 	}
 
@@ -672,7 +672,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 	count = 0xFE;
 	do {
 
-		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == 5) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (D_80047F94 == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
+		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == 5) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
 
 			dx = (arg0 - entity.alien->unk0) >> 2;
 			dy = (arg1 - entity.alien->unk2) >> 2;
@@ -793,10 +793,10 @@ void func_80124D60_133D10(void) {
 	s16 pos[2];
 	u8 color[4];
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
 	func_800C1150_D0100();
 
@@ -874,56 +874,56 @@ void func_80124D60_133D10(void) {
 						trailBlue = (trailBlue + 0x4B > 0xFF) ? 0xFF : trailBlue + 0x4B;
 					}
 
-					D_8005BB34->v.ob[0] = (s16)bullet->unk0;
-					D_8005BB34->v.ob[1] = (s16)bullet->unk4;
-					D_8005BB34->v.ob[2] = (s16)bullet->unk8;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = trailRed;
-					D_8005BB34->v.cn[1] = trailGreen;
-					D_8005BB34->v.cn[2] = trailBlue;
-					D_8005BB34->v.cn[3] = trailAlpha;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (s16)bullet->unk0;
+					vertexCursor->v.ob[1] = (s16)bullet->unk4;
+					vertexCursor->v.ob[2] = (s16)bullet->unk8;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = trailRed;
+					vertexCursor->v.cn[1] = trailGreen;
+					vertexCursor->v.cn[2] = trailBlue;
+					vertexCursor->v.cn[3] = trailAlpha;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (s16)(bullet->unk0 + bullet->unk10);
-					D_8005BB34->v.ob[1] = (s16)(bullet->unk4 + bullet->unk14);
-					D_8005BB34->v.ob[2] = (s16)(bullet->unk8 + bullet->unk18F32);
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = red;
-					D_8005BB34->v.cn[1] = green;
-					D_8005BB34->v.cn[2] = blue;
-					D_8005BB34->v.cn[3] = 0xFF;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (s16)(bullet->unk0 + bullet->unk10);
+					vertexCursor->v.ob[1] = (s16)(bullet->unk4 + bullet->unk14);
+					vertexCursor->v.ob[2] = (s16)(bullet->unk8 + bullet->unk18F32);
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = red;
+					vertexCursor->v.cn[1] = green;
+					vertexCursor->v.cn[2] = blue;
+					vertexCursor->v.cn[3] = 0xFF;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (s16)bullet->unk0;
-					D_8005BB34->v.ob[1] = (s16)bullet->unk4;
-					D_8005BB34->v.ob[2] = (s16)bullet->unk8;
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = trailRed;
-					D_8005BB34->v.cn[1] = trailRed;
-					D_8005BB34->v.cn[2] = trailRed;
-					D_8005BB34->v.cn[3] = endAlpha;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (s16)bullet->unk0;
+					vertexCursor->v.ob[1] = (s16)bullet->unk4;
+					vertexCursor->v.ob[2] = (s16)bullet->unk8;
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = trailRed;
+					vertexCursor->v.cn[1] = trailRed;
+					vertexCursor->v.cn[2] = trailRed;
+					vertexCursor->v.cn[3] = endAlpha;
+					vertexCursor++;
 
-					D_8005BB34->v.ob[0] = (s16)(bullet->unk0 + bullet->unk10);
-					D_8005BB34->v.ob[1] = (s16)(bullet->unk4 + bullet->unk14);
-					D_8005BB34->v.ob[2] = (s16)(bullet->unk8 + bullet->unk18F32);
-					D_8005BB34->v.flag = 0;
-					D_8005BB34->v.tc[0] = 0;
-					D_8005BB34->v.tc[1] = 0;
-					D_8005BB34->v.cn[0] = trailRed;
-					D_8005BB34->v.cn[1] = trailGreen;
-					D_8005BB34->v.cn[2] = trailBlue;
-					D_8005BB34->v.cn[3] = trailAlpha;
-					D_8005BB34++;
+					vertexCursor->v.ob[0] = (s16)(bullet->unk0 + bullet->unk10);
+					vertexCursor->v.ob[1] = (s16)(bullet->unk4 + bullet->unk14);
+					vertexCursor->v.ob[2] = (s16)(bullet->unk8 + bullet->unk18F32);
+					vertexCursor->v.flag = 0;
+					vertexCursor->v.tc[0] = 0;
+					vertexCursor->v.tc[1] = 0;
+					vertexCursor->v.cn[0] = trailRed;
+					vertexCursor->v.cn[1] = trailGreen;
+					vertexCursor->v.cn[2] = trailBlue;
+					vertexCursor->v.cn[3] = trailAlpha;
+					vertexCursor++;
 
 					gDPPipeSync(D_8005BB30++);
-					gSPVertex(D_8005BB30++, &D_8005BB34[-4], 4, 0);
+					gSPVertex(D_8005BB30++, &vertexCursor[-4], 4, 0);
 					gSPLineW3D(D_8005BB30++, 2, 3, 0xD, 0);
 					gSPLineW3D(D_8005BB30++, 0, 1, 4, 0);
 				} else if (sparkType != 0) {
@@ -942,10 +942,10 @@ void func_80124D60_133D10(void) {
 							D_80052B48.unk4 = 0;
 						}
 
-						func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_800311A0, D_8005BB38);
-						gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-						D_8005BB38++;
-						gSPDisplayList(D_8005BB2C++, D_80140AD8_14FA88[sparkType]);
+						func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_800311A0, matrixCursor);
+						gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+						matrixCursor++;
+						gSPDisplayList(displayListCursor++, D_80140AD8_14FA88[sparkType]);
 					}
 				}
 
@@ -969,22 +969,22 @@ void func_80124D60_133D10(void) {
 
 		i = 0x17;
 		do {
-			D_8005BB34->v.ob[0] = D_8015FA40[i].x;
-			D_8005BB34->v.ob[1] = D_8015FA40[i].y;
-			D_8005BB34->v.ob[2] = D_8015FA40[i].z;
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
+			vertexCursor->v.ob[0] = D_8015FA40[i].x;
+			vertexCursor->v.ob[1] = D_8015FA40[i].y;
+			vertexCursor->v.ob[2] = D_8015FA40[i].z;
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
 
 			alpha = 0x80 - (i << 2);
-			D_8005BB34->v.cn[0] = alpha;
-			D_8005BB34->v.cn[1] = alpha;
-			D_8005BB34->v.cn[2] = alpha;
-			D_8005BB34->v.cn[3] = 0x40;
-			D_8005BB34++;
+			vertexCursor->v.cn[0] = alpha;
+			vertexCursor->v.cn[1] = alpha;
+			vertexCursor->v.cn[2] = alpha;
+			vertexCursor->v.cn[3] = 0x40;
+			vertexCursor++;
 		} while (i--);
 
-		gSPVertex(D_8005BB30++, &D_8005BB34[-24], 24, 0);
+		gSPVertex(D_8005BB30++, &vertexCursor[-24], 24, 0);
 		point = &D_8015FA40[2];
 		i = 0x16;
 		do {
@@ -995,8 +995,8 @@ void func_80124D60_133D10(void) {
 		} while (i--);
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
 
 	{
 		for (i = 0; i < 8; i++) {
@@ -1012,22 +1012,22 @@ void func_80124D60_133D10(void) {
 				fadeVec.unk2 = scale;
 				fadeVec.unk4 = scale;
 
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, invFade, invFade, invFade);
+				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, invFade, invFade, invFade);
 
-				func_800039D0_45D0((Unk80052B40 *)D_8015F9F8[i], NULL, &fadeVec, D_8005BB38);
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38), G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-				D_8005BB38++;
-				gSPDisplayList(D_8005BB2C++, &D_50332A0);
-				gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+				func_800039D0_45D0((Unk80052B40 *)D_8015F9F8[i], NULL, &fadeVec, matrixCursor);
+				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
+				matrixCursor++;
+				gSPDisplayList(displayListCursor++, &D_50332A0);
+				gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 			}
 		}
 	}
 
-	gSPSetGeometryMode(D_8005BB2C++, G_FOG | G_LIGHTING);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_CLAMP | ZMODE_INTER | ALPHA_CVG_SEL | GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_MEM, G_BL_A_MEM), AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_CLAMP | ZMODE_INTER | ALPHA_CVG_SEL | G_RM_NOOP2);
-	gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
+	gSPSetGeometryMode(displayListCursor++, G_FOG | G_LIGHTING);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_CLAMP | ZMODE_INTER | ALPHA_CVG_SEL | GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_MEM, G_BL_A_MEM), AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_CLAMP | ZMODE_INTER | ALPHA_CVG_SEL | G_RM_NOOP2);
+	gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 }
 
 void func_80125C48_134BF8(s16 arg0, s16 arg1, s16 arg2) {
@@ -1322,9 +1322,9 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 			return 3;
 		}
 
-		if (((arg6 & 1) != 0) && ((yFixed >> 8) < D_80222A70)) {
+		if (((arg6 & 1) != 0) && ((yFixed >> 8) < waterLevel)) {
 			*arg3 = tileX;
-			*arg4 = D_80222A70;
+			*arg4 = waterLevel;
 			*arg5 = tileZ;
 			D_8015F9D8 = 2;
 			return 2;
@@ -1913,14 +1913,14 @@ building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
 			break;
 		}
 
-		if (!(((building->unk8) >> 8) & 1) && (arg0->unk4 < D_80222A70)) {
-			arg0->unk4 = D_80222A70;
+		if (!(((building->unk8) >> 8) & 1) && (arg0->unk4 < waterLevel)) {
+			arg0->unk4 = waterLevel;
 			D_8015F9D0.unk8 = 2;
 			break;
 		}
 
-		if ((((building->unk8) >> 8) & 0x200) && ((f32)D_80222A70 < arg0->unk4)) {
-			arg0->unk4 = D_80222A70;
+		if ((((building->unk8) >> 8) & 0x200) && ((f32)waterLevel < arg0->unk4)) {
+			arg0->unk4 = waterLevel;
 			D_8015F9D0.unk8 = 0xC;
 			break;
 		}
@@ -2052,48 +2052,48 @@ void func_80128E48_137DF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 
 	/* Start the third live range after mode setup to put the white color in t3. */
 	if (arg2 ^ arg0) {}
-	D_8005BB34->v.ob[0] = arg0;
-	D_8005BB34->v.ob[1] = arg1;
-	D_8005BB34->v.ob[2] = arg2;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 0x6E;
-	D_8005BB34->v.cn[1] = 0xD2;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg0;
+	vertexCursor->v.ob[1] = arg1;
+	vertexCursor->v.ob[2] = arg2;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = 0x6E;
+	vertexCursor->v.cn[1] = 0xD2;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = 0;
+	vertexCursor++;
 
 	fade = (length - startStep) - endStep;
 	midpoint = (s32)(fade * 0.7);
 	/* Reload the vertex cursor after advancing from the first vertex. */
-	(*(Vtx * volatile *)&D_8005BB34)->v.ob[0] = arg0 + dirX * midpoint;
+	(*(Vtx * volatile *)&vertexCursor)->v.ob[0] = arg0 + dirX * midpoint;
 	if (255) {}
-	D_8005BB34->v.ob[1] = arg1 + dirY * midpoint;
-	D_8005BB34->v.ob[2] = arg2 + dirZ * midpoint;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 255;
-	D_8005BB34->v.cn[1] = 255;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0x96;
-	D_8005BB34++;
+	vertexCursor->v.ob[1] = arg1 + dirY * midpoint;
+	vertexCursor->v.ob[2] = arg2 + dirZ * midpoint;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = 255;
+	vertexCursor->v.cn[1] = 255;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = 0x96;
+	vertexCursor++;
 
-	D_8005BB34->v.ob[0] = arg3;
-	D_8005BB34->v.ob[1] = arg4;
-	D_8005BB34->v.ob[2] = arg5;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 0x50;
-	D_8005BB34->v.cn[1] = 0x28;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = 0;
-	D_8005BB34++;
+	vertexCursor->v.ob[0] = arg3;
+	vertexCursor->v.ob[1] = arg4;
+	vertexCursor->v.ob[2] = arg5;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = 0x50;
+	vertexCursor->v.cn[1] = 0x28;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = 0;
+	vertexCursor++;
 
 	gDPPipeSync(D_8005BB30++);
-	gSPVertex(D_8005BB30++, &D_8005BB34[-3], 3, 0);
+	gSPVertex(D_8005BB30++, &vertexCursor[-3], 3, 0);
 	gSPLine3D(D_8005BB30++, 0, 1, 0);
 	if (arg0 ^ arg1) {}
 	if (arg1 ^ arg2) {}
@@ -2260,7 +2260,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	hitZ = z - arg0->posZ;
 
 	if (arg0 == (EntityInstance *)D_80052B34) {
-		if ((y < D_80222A70) && ((((s32)entry->unk8 >> 8) & 1) == 0)) {
+		if ((y < waterLevel) && ((((s32)entry->unk8 >> 8) & 1) == 0)) {
 			D_80159320 |= 0x10000;
 			return NULL;
 		}
@@ -2791,7 +2791,7 @@ void func_8012B26C_13A21C(void)
       previousX = projectile->unk0;
       previousY = projectile->unk4;
       previousZ = projectile->unk8;
-      if (projectile->unk4 < ((f32) D_80222A70))
+      if (projectile->unk4 < ((f32) waterLevel))
       {
         if ((D_80052A8C & 1) == 0)
         {
@@ -2891,13 +2891,13 @@ void func_8012B26C_13A21C(void)
           func_800DFBA8_EEB58((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xB4, 6);
         }
       }
-      if (((alive != 0) && (((((s32) entry->unk8) >> 8) & 1) == 0)) && (projectile->unk4 < ((f32) D_80222A70)))
+      if (((alive != 0) && (((((s32) entry->unk8) >> 8) & 1) == 0)) && (projectile->unk4 < ((f32) waterLevel)))
       {
         alive = 0;
       }
-      if (((alive != 0) && (((((s32) entry->unk8) >> 8) & 0x200) != 0)) && (((f32) D_80222A70) < projectile->unk4))
+      if (((alive != 0) && (((((s32) entry->unk8) >> 8) & 0x200) != 0)) && (((f32) waterLevel) < projectile->unk4))
       {
-        projectile->unk4 = (f32) D_80222A70;
+        projectile->unk4 = (f32) waterLevel;
       }
       impactDamage = entry->unk2;
       if (IsPositionOutsideCurrentStageShieldWall((s32) projectile->unk0, (s32) projectile->unk8, 0) != 0)
@@ -3457,7 +3457,7 @@ void DisplayForces(void) {
 	if (D_80047710 == -0x63) {
 		i = 25;
 		if (i) {} /* Preserve the counter live range across the matrix packet. */
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 		for (; i--; ) {
 			if (entry->unk2C != 0) {
@@ -3467,88 +3467,88 @@ void DisplayForces(void) {
 				halfX = entry->unk18;
 				halfZ = entry->unk1A;
 				halfY = entry->unk1C;
-				D_8005BB34->v.ob[0] = x + halfX;
-				D_8005BB34->v.ob[1] = y + halfY;
-				D_8005BB34->v.ob[2] = z + halfZ;
-				D_8005BB34->v.flag = 0;
-				D_8005BB34->v.tc[0] = 0;
-				D_8005BB34->v.tc[1] = 0;
-				D_8005BB34->v.cn[0] = 0;
-				D_8005BB34->v.cn[1] = 0;
-				D_8005BB34->v.cn[2] = 0;
-				D_8005BB34->v.cn[3] = 0xFF;
-				D_8005BB34[1].v.ob[0] = x + halfX;
-				D_8005BB34[1].v.ob[1] = y - halfY;
-				D_8005BB34[1].v.ob[2] = z + halfZ;
-				D_8005BB34[1].v.flag = 0;
-				D_8005BB34[1].v.tc[0] = 0;
-				D_8005BB34[1].v.tc[1] = 0;
-				D_8005BB34[1].v.cn[0] = 0;
-				D_8005BB34[1].v.cn[1] = 0;
-				D_8005BB34[1].v.cn[2] = 0xFF;
-				D_8005BB34[1].v.cn[3] = 0xFF;
-				D_8005BB34[2].v.ob[0] = x + halfX;
-				D_8005BB34[2].v.ob[1] = y + halfY;
-				D_8005BB34[2].v.ob[2] = z - halfZ;
-				D_8005BB34[2].v.flag = 0;
-				D_8005BB34[2].v.tc[0] = 0;
-				D_8005BB34[2].v.tc[1] = 0;
-				D_8005BB34[2].v.cn[0] = 0;
-				D_8005BB34[2].v.cn[1] = 0xFF;
-				D_8005BB34[2].v.cn[2] = 0;
-				D_8005BB34[2].v.cn[3] = 0xFF;
-				D_8005BB34[3].v.ob[0] = x + halfX;
-				D_8005BB34[3].v.ob[1] = y - halfY;
-				D_8005BB34[3].v.ob[2] = z - halfZ;
-				D_8005BB34[3].v.flag = 0;
-				D_8005BB34[3].v.tc[0] = 0;
-				D_8005BB34[3].v.tc[1] = 0;
-				D_8005BB34[3].v.cn[0] = 0;
-				D_8005BB34[3].v.cn[1] = 0xFF;
-				D_8005BB34[3].v.cn[2] = 0xFF;
-				D_8005BB34[3].v.cn[3] = 0xFF;
-				D_8005BB34[4].v.ob[0] = x - halfX;
-				D_8005BB34[4].v.ob[1] = y + halfY;
-				D_8005BB34[4].v.ob[2] = z + halfZ;
-				D_8005BB34[4].v.flag = 0;
-				D_8005BB34[4].v.tc[0] = 0;
-				D_8005BB34[4].v.tc[1] = 0;
-				D_8005BB34[4].v.cn[0] = 0xFF;
-				D_8005BB34[4].v.cn[1] = 0;
-				D_8005BB34[4].v.cn[2] = 0;
-				D_8005BB34[4].v.cn[3] = 0xFF;
-				D_8005BB34[5].v.ob[0] = x - halfX;
-				D_8005BB34[5].v.ob[1] = y - halfY;
-				D_8005BB34[5].v.ob[2] = z + halfZ;
-				D_8005BB34[5].v.flag = 0;
-				D_8005BB34[5].v.tc[0] = 0;
-				D_8005BB34[5].v.tc[1] = 0;
-				D_8005BB34[5].v.cn[0] = 0xFF;
-				D_8005BB34[5].v.cn[1] = 0;
-				D_8005BB34[5].v.cn[2] = 0xFF;
-				D_8005BB34[5].v.cn[3] = 0xFF;
-				D_8005BB34[6].v.ob[0] = x - halfX;
-				D_8005BB34[6].v.ob[1] = y + halfY;
-				D_8005BB34[6].v.ob[2] = z - halfZ;
-				D_8005BB34[6].v.flag = 0;
-				D_8005BB34[6].v.tc[0] = 0;
-				D_8005BB34[6].v.tc[1] = 0;
-				D_8005BB34[6].v.cn[0] = 0xFF;
-				D_8005BB34[6].v.cn[1] = 0xFF;
-				D_8005BB34[6].v.cn[2] = 0;
-				D_8005BB34[6].v.cn[3] = 0xFF;
-				D_8005BB34[7].v.ob[0] = x - halfX;
-				D_8005BB34[7].v.ob[1] = y - halfY;
-				D_8005BB34[7].v.ob[2] = z - halfZ;
-				D_8005BB34[7].v.flag = 0;
-				D_8005BB34[7].v.tc[0] = 0;
-				D_8005BB34[7].v.tc[1] = 0;
-				D_8005BB34[7].v.cn[0] = 0xFF;
-				D_8005BB34[7].v.cn[1] = 0xFF;
-				D_8005BB34[7].v.cn[2] = 0xFF;
-				D_8005BB34[7].v.cn[3] = 0xFF;
+				vertexCursor->v.ob[0] = x + halfX;
+				vertexCursor->v.ob[1] = y + halfY;
+				vertexCursor->v.ob[2] = z + halfZ;
+				vertexCursor->v.flag = 0;
+				vertexCursor->v.tc[0] = 0;
+				vertexCursor->v.tc[1] = 0;
+				vertexCursor->v.cn[0] = 0;
+				vertexCursor->v.cn[1] = 0;
+				vertexCursor->v.cn[2] = 0;
+				vertexCursor->v.cn[3] = 0xFF;
+				vertexCursor[1].v.ob[0] = x + halfX;
+				vertexCursor[1].v.ob[1] = y - halfY;
+				vertexCursor[1].v.ob[2] = z + halfZ;
+				vertexCursor[1].v.flag = 0;
+				vertexCursor[1].v.tc[0] = 0;
+				vertexCursor[1].v.tc[1] = 0;
+				vertexCursor[1].v.cn[0] = 0;
+				vertexCursor[1].v.cn[1] = 0;
+				vertexCursor[1].v.cn[2] = 0xFF;
+				vertexCursor[1].v.cn[3] = 0xFF;
+				vertexCursor[2].v.ob[0] = x + halfX;
+				vertexCursor[2].v.ob[1] = y + halfY;
+				vertexCursor[2].v.ob[2] = z - halfZ;
+				vertexCursor[2].v.flag = 0;
+				vertexCursor[2].v.tc[0] = 0;
+				vertexCursor[2].v.tc[1] = 0;
+				vertexCursor[2].v.cn[0] = 0;
+				vertexCursor[2].v.cn[1] = 0xFF;
+				vertexCursor[2].v.cn[2] = 0;
+				vertexCursor[2].v.cn[3] = 0xFF;
+				vertexCursor[3].v.ob[0] = x + halfX;
+				vertexCursor[3].v.ob[1] = y - halfY;
+				vertexCursor[3].v.ob[2] = z - halfZ;
+				vertexCursor[3].v.flag = 0;
+				vertexCursor[3].v.tc[0] = 0;
+				vertexCursor[3].v.tc[1] = 0;
+				vertexCursor[3].v.cn[0] = 0;
+				vertexCursor[3].v.cn[1] = 0xFF;
+				vertexCursor[3].v.cn[2] = 0xFF;
+				vertexCursor[3].v.cn[3] = 0xFF;
+				vertexCursor[4].v.ob[0] = x - halfX;
+				vertexCursor[4].v.ob[1] = y + halfY;
+				vertexCursor[4].v.ob[2] = z + halfZ;
+				vertexCursor[4].v.flag = 0;
+				vertexCursor[4].v.tc[0] = 0;
+				vertexCursor[4].v.tc[1] = 0;
+				vertexCursor[4].v.cn[0] = 0xFF;
+				vertexCursor[4].v.cn[1] = 0;
+				vertexCursor[4].v.cn[2] = 0;
+				vertexCursor[4].v.cn[3] = 0xFF;
+				vertexCursor[5].v.ob[0] = x - halfX;
+				vertexCursor[5].v.ob[1] = y - halfY;
+				vertexCursor[5].v.ob[2] = z + halfZ;
+				vertexCursor[5].v.flag = 0;
+				vertexCursor[5].v.tc[0] = 0;
+				vertexCursor[5].v.tc[1] = 0;
+				vertexCursor[5].v.cn[0] = 0xFF;
+				vertexCursor[5].v.cn[1] = 0;
+				vertexCursor[5].v.cn[2] = 0xFF;
+				vertexCursor[5].v.cn[3] = 0xFF;
+				vertexCursor[6].v.ob[0] = x - halfX;
+				vertexCursor[6].v.ob[1] = y + halfY;
+				vertexCursor[6].v.ob[2] = z - halfZ;
+				vertexCursor[6].v.flag = 0;
+				vertexCursor[6].v.tc[0] = 0;
+				vertexCursor[6].v.tc[1] = 0;
+				vertexCursor[6].v.cn[0] = 0xFF;
+				vertexCursor[6].v.cn[1] = 0xFF;
+				vertexCursor[6].v.cn[2] = 0;
+				vertexCursor[6].v.cn[3] = 0xFF;
+				vertexCursor[7].v.ob[0] = x - halfX;
+				vertexCursor[7].v.ob[1] = y - halfY;
+				vertexCursor[7].v.ob[2] = z - halfZ;
+				vertexCursor[7].v.flag = 0;
+				vertexCursor[7].v.tc[0] = 0;
+				vertexCursor[7].v.tc[1] = 0;
+				vertexCursor[7].v.cn[0] = 0xFF;
+				vertexCursor[7].v.cn[1] = 0xFF;
+				vertexCursor[7].v.cn[2] = 0xFF;
+				vertexCursor[7].v.cn[3] = 0xFF;
 
-				gSPVertex(D_8005BB30++, D_8005BB34, 8, 0);
+				gSPVertex(D_8005BB30++, vertexCursor, 8, 0);
 				gSPLine3D(D_8005BB30++, 0, 1, 0);
 				gSPLine3D(D_8005BB30++, 1, 3, 0);
 				gSPLine3D(D_8005BB30++, 3, 2, 0);
@@ -3562,7 +3562,7 @@ void DisplayForces(void) {
 				gSPLine3D(D_8005BB30++, 5, 1, 0);
 				gSPLine3D(D_8005BB30++, 4, 0, 0);
 
-				D_8005BB34 += 8;
+				vertexCursor += 8;
 			}
 
 			entry++;

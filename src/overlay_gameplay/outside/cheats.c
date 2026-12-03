@@ -85,7 +85,7 @@ void CheatKillNearbyAliens(void)
 // US func_800732C8_82278 (src: GUESS, high)
 // EU func_800732F8_82DD8
 void CheatCompleteLevel() {
-	D_80052AC8 = 2;
+	transitionRequest = 2;
 	D_80052AD0 = 0;
 }
 
@@ -212,7 +212,7 @@ void CheatSpawnAlphaWeaponPowerUps(void) {
 // US func_8007377C_8272C (src: GUESS, medium)
 // EU func_800737AC_8328C
 void CheatToggleAlternateWeapons() {
-	D_80052ACD ^= D_80052ACD_FLAG_CHEAT_SNUFFLE;
+	gameInfoFlags ^= D_80052ACD_FLAG_CHEAT_SNUFFLE;
 }
 
 // Cheat ZAward - Unlock all levels for Replay Level option (must save game)
@@ -272,7 +272,7 @@ void CheatTurnHarvestersIntoMutants(void) {
 // US func_8007391C_828CC (src: GUESS, high)
 // EU func_8007394C_8342C
 void CheatToggleBlackAdamModel() {
-	D_80052ACD ^= D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL;
+	gameInfoFlags ^= D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL;
 }
 
 // Cheat Useful -  Gain all alien artifacts

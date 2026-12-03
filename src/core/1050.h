@@ -90,14 +90,14 @@ extern Unk80042DB8 D_80042DB8[]; // actually ALLink[] ?
 extern Unk80042DB8 D_80042DCC[]; // actually ALLink[] ?
 extern u32 D_800431A0;
 extern s32 D_800431A4;
-extern s32 D_800431A8;
+extern s32 audioBufferCursor; // was D_800431A8 (src: GUESS, medium)
 extern s32 D_800431AC;
 extern f32 D_800431B4;
-extern u8 D_800431C0[0x1BD]; // Save file data. 0x4F bytes, then 0x7A per save slot
+extern u8 saveFileBuffer[0x1BD]; // Save file data. 0x4F bytes, then 0x7A per save slot (was D_800431C0, src: GUESS, high)
 extern u8 D_800431C8;
 extern u8 D_80043243;
 extern u8 D_8004337D;
-extern OSMesgQueue D_80043388;
+extern OSMesgQueue motorMesgQueue; // was D_80043388 (src: GUESS, medium)
 extern OSMesg D_800433A0;
 extern OSMesg D_800433A4;
 extern OSMesgQueue D_800433A8;
@@ -107,7 +107,7 @@ extern Unk80047578 D_80047578;
 extern OSContPad D_800475A0[4]; // When button is held these values sometimes reset to 0 next frame?
 extern OSContPad D_800475B8[4]; // AI - rawPadBuffer: the pad the SI thread filled last, buttons in the high halfword then stick X and Y (measured)
 extern OSContPad D_800475D0;
-extern u16 D_800475D8[4]; // Controller button states
+extern u16 controllerButtonStates[4]; // Controller button states (was D_800475D8, src: GUESS, medium)
 extern u16 previousControllerButtonStates[4]; // 0x800475E0
 extern s32 D_800475E8;
 extern s32 D_800475EC;

@@ -756,7 +756,7 @@ void func_802D5058_2B7488(void) {
 
 	state = &D_802E0E44_2C3274;
 	blend = -1.0f;
-	if (D_80047F94 == 0) {
+	if (currentShieldWallIndex == 0) {
 		if (func_8000726C_7E6C(0xC)) {
 			blend = 1.0f;
 			*state = 1;
@@ -814,17 +814,17 @@ void func_802D5058_2B7488(void) {
 void func_802D5754_2B7B84(void) {
 	s32 snowThickness;
 
-	snowThickness = (func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8) - D_80222A70;
+	snowThickness = (func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8) - waterLevel;
 	snowThickness = (snowThickness >> 2) >= 11 ? (snowThickness >> 2) : 10;
 	func_800E2720_F16D0(snowThickness);
-	if (D_80047F94 != 0) {
+	if (currentShieldWallIndex != 0) {
 		D_800313F8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
 	}
-	if (D_80047F94 == 2) {
-		D_80222A70 = 0x400;
+	if (currentShieldWallIndex == 2) {
+		waterLevel = 0x400;
 		func_800E2720_F16D0(0x4B0);
 	} else {
-		D_80222A70 = 0xC0;
+		waterLevel = 0xC0;
 	}
 	if (func_8000726C_7E6C(0x20ULL) != 0) {
 		func_800E2720_F16D0(0x4B0);
@@ -873,7 +873,7 @@ void func_802D5980_2B7DB0(void)
 	D_801591C4 = 0;
 	osSyncPrintf("Add set snow thickness\n");
 	EnqueueCallback(&func_802D5754_2B7B84);
-	if (D_80047F94 == 0)
+	if (currentShieldWallIndex == 0)
 	{
 		func_802D4F1C_2B734C();
 	}
@@ -1695,7 +1695,7 @@ void func_802D7CD4_2BA104(u8 arg0) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 				func_80137468_146418(arg0, 0x10);
 				alienInstances[arg0].animCounter = 0;
-			} else if (func_80084FE8_93F98(arg0, 0x800) != 0 && alienInstances[arg0].unk4E != 0 && D_80052B34->unk2 >= D_80222A70 && alienInstances[arg0].unk1E == 0) {
+			} else if (func_80084FE8_93F98(arg0, 0x800) != 0 && alienInstances[arg0].unk4E != 0 && D_80052B34->unk2 >= waterLevel && alienInstances[arg0].unk1E == 0) {
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
 			}
@@ -2236,11 +2236,11 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 		func_8008076C_8F71C(arg0);
 	}
 	var_a2 = func_800B84D0_C7480(alien->unk0, alien->unk4) >> 8;
-	if (var_a2 < D_80222A70) {
+	if (var_a2 < waterLevel) {
 		func_800E24B8_F1468(arg0);
 	}
-	if (var_a2 <= D_80222A70) {
-		var_a2 = D_80222A70;
+	if (var_a2 <= waterLevel) {
+		var_a2 = waterLevel;
 	}
 	alien->unk2 = (s16)(s32)((f64)(var_a2 + alienTypes[alien->typeIndex].bodyHeight) + ((f64)(f32)sins(D_80052A8C * 1500) / 32768.0) * 20.0);
 	distance = func_80084E54_93E04(D_80052B34, alien);
@@ -2316,8 +2316,8 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		branch = &D_8014DD50[branchJoint];
 		limbJoint = branch->unkC;
 		terrainHeight = func_800B84D0_C7480(alienInstances[arg0].unk0, alienInstances[arg0].unk4) >> 8;
-		if (D_80222A70 >= terrainHeight) {
-			terrainHeight = D_80222A70;
+		if (waterLevel >= terrainHeight) {
+			terrainHeight = waterLevel;
 		}
 
 		type = &alienTypes[typeIndex];
@@ -2506,14 +2506,14 @@ void func_802DAA20_2BCE50(u8 arg0) {
 	a2 = D_8014DD50[a1].unkC;
 	a3 = D_8014DD50[a2].unkC;
 
-	if (D_80222A70 - 0x28 < alienInstances[arg0].unk2) {
-		alienInstances[arg0].unk2 = D_80222A70 - 0x28;
+	if (waterLevel - 0x28 < alienInstances[arg0].unk2) {
+		alienInstances[arg0].unk2 = waterLevel - 0x28;
 	}
 
 	func_802DA854_2BCC84(arg0, a1, a2, a3);
 	func_802DA910_2BCD40(arg0);
 
-	if (D_80222A70 < D_80052B34->unk2) {
+	if (waterLevel < D_80052B34->unk2) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_PLAYER;
 	} else {
 		alienInstances[arg0].flags |= ALIEN_FLAG_PLAYER;
@@ -2567,8 +2567,8 @@ void func_802DAA20_2BCE50(u8 arg0) {
 void func_802DACA0_2BD0D0(u8 arg0) {
 	s32 limit;
 
-	if (alienInstances[arg0].unk2 > (D_80222A70 - 0x28)) {
-		alienInstances[arg0].unk2 = D_80222A70 - 0x28;
+	if (alienInstances[arg0].unk2 > (waterLevel - 0x28)) {
+		alienInstances[arg0].unk2 = waterLevel - 0x28;
 	}
 	func_800873A8_96358(arg0);
 }
@@ -2645,7 +2645,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKF)) {
 		if (distSq >= 0x127691 && distSq < 0x1312D0 &&
 			func_80084FE8_93F98(arg0, 0x400) &&
-			D_80052B34->unk2 >= D_80222A70 &&
+			D_80052B34->unk2 >= waterLevel &&
 			alienTypes[typeIndex].unk3A / 4 < alienInstances[arg0].hitPoints) {
 			if (func_800038E0_44E0() % 2) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
@@ -2679,7 +2679,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 				}
 			} else {
 				if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKG)) {
-					if (D_80052B34->unk2 >= (s32)D_80222A70) {
+					if (D_80052B34->unk2 >= (s32)waterLevel) {
 						if (func_80087188_96138(arg0, 1, 0x20)) {
 							alienInstances[arg0].animCounter = 0;
 							alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
@@ -2870,7 +2870,7 @@ void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 	alien->unk48 *= 0.9;
 	alien->speed = (s16) (s32) ((f32) alien->speed * (1.0f - arg8));
 	value = func_800B84D0_C7480(alien->unk0, alien->unk4) >> 8;
-	arg1 += value < D_80222A70 ? D_80222A70 : value;
+	arg1 += value < waterLevel ? waterLevel : value;
 	if ((alien->velocityY + alien->unk2) < arg1) {
 		alien->unk48 += alienTypes[typeIndex].unk3E;
 	} else {
@@ -3034,8 +3034,8 @@ void func_802DBF54_2BE384(u8 arg0) {
 	if (!(D_80052A8C & 3)) {
 		if (alien->unk3C != 0xFB) {
 			func_80128428_1373D8(alien, D_8014DD50[joint6].unk0, D_8014DD50[joint6].unk2, D_8014DD50[joint6].unk4, &worldX, &worldY, &worldZ);
-			if ((func_800B84D0_C7480((s16)worldX, (s16)worldZ) >> 8) < D_80222A70) {
-				height = D_80222A70;
+			if ((func_800B84D0_C7480((s16)worldX, (s16)worldZ) >> 8) < waterLevel) {
+				height = waterLevel;
 			} else {
 				height = func_800B84D0_C7480((s16)worldX, (s16)worldZ) >> 8;
 			}
@@ -3048,8 +3048,8 @@ void func_802DBF54_2BE384(u8 arg0) {
 
 		if (alien->unk3D != 0xFB) {
 			func_80128428_1373D8(alien, D_8014DD50[joint5].unk0, D_8014DD50[joint5].unk2, D_8014DD50[joint5].unk4, &worldX, &worldY, &worldZ);
-			if ((func_800B84D0_C7480((s16)worldX, (s16)worldZ) >> 8) < D_80222A70) {
-				height = D_80222A70;
+			if ((func_800B84D0_C7480((s16)worldX, (s16)worldZ) >> 8) < waterLevel) {
+				height = waterLevel;
 			} else {
 				height = func_800B84D0_C7480((s16)worldX, (s16)worldZ) >> 8;
 			}

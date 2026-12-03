@@ -780,8 +780,8 @@ void PrintActiveSounds(void) {
 	if (node != NULL) {
 		do {
 			if (node->slot >= 0) {
-				alSndpSetSound(D_8006AB10, node->slot);
-				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(D_8006AB10), (s32) node->volume, node->unk28, (s32) node->unk0E);
+				alSndpSetSound(sndPlayer, node->slot);
+				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume, node->unk28, (s32) node->unk0E);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -791,7 +791,7 @@ void PrintActiveSounds(void) {
 	if (node != NULL) {
 		do {
 			if (node->slot == -1) {
-				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(D_8006AB10), (s32) node->volume);
+				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -801,7 +801,7 @@ void PrintActiveSounds(void) {
 	if (node != NULL) {
 		do {
 			if (node->slot == -2) {
-				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(D_8006AB10), (s32) node->volume);
+				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -875,8 +875,8 @@ void func_80012A74_13674(void)
 	sndpConfig.maxSounds = 0x10;
 	sndpConfig.maxEvents = 0x80;
 	sndpConfig.heap = &D_8006AB98;
-	D_8006AB10 = (s32)alHeapDBAlloc(0, 0, &D_8006AB98, 1, 0x54);
-	alSndpNew((ALSndPlayer *)D_8006AB10, &sndpConfig);
+	sndPlayer = (s32)alHeapDBAlloc(0, 0, &D_8006AB98, 1, 0x54);
+	alSndpNew((ALSndPlayer *)sndPlayer, &sndpConfig);
 	for (i = 0; i < ARRAY_COUNT(D_8006AA88); i++)
 	{
 		D_8006AA88[i] = alHeapDBAlloc(0, 0, &D_8006AB98, 1, 0x38);
@@ -1253,7 +1253,7 @@ void func_80013818_14418(void)
 			func_80013324_13F24();
 		}
 	}
-	func_80013FC4_14BC4(D_8006AB10);
+	func_80013FC4_14BC4(sndPlayer);
 	soundPlayerState.availableSounds = func_80013F64_14B64();
 
 	if (soundPlayerState.availableSounds > 0)
@@ -1300,14 +1300,14 @@ s16 func_80013B48_14748(SoundNode *arg0, s16 arg1)
 	}
 	{
 		s16 id;
-		id = alSndpAllocate(D_8006AB10, D_8006AB8C->instArray[arg0->soundId]->soundArray[0]);
+		id = alSndpAllocate(sndPlayer, D_8006AB8C->instArray[arg0->soundId]->soundArray[0]);
 		if (id >= 0)
 		{
 			s16 var_a1;
 			arg0->slot = id;
 			D_8006ABB8[arg0->slot] = 1;
-			alSndpSetPriority(D_8006AB10, arg0->slot, D_80032228_32E28[arg0->soundId]);
-			alSndpSetSound(D_8006AB10, arg0->slot);
+			alSndpSetPriority(sndPlayer, arg0->slot, D_80032228_32E28[arg0->soundId]);
+			alSndpSetSound(sndPlayer, arg0->slot);
 			var_f2 = arg0->unk24;
 			if (arg0->soundId == 0xD3)
 			{
@@ -1326,11 +1326,11 @@ s16 func_80013B48_14748(SoundNode *arg0, s16 arg1)
 			}
 			if (arg0->soundId == 0xEB)
 			{
-				alSndpSetFXMix(D_8006AB10, 0x50);
+				alSndpSetFXMix(sndPlayer, 0x50);
 			}
 			if (0.1 < ((f64)var_f2))
 			{
-				alSndpSetPitch(D_8006AB10, var_f2);
+				alSndpSetPitch(sndPlayer, var_f2);
 			}
 			if (D_80031D4C_3294C == 1)
 			{
@@ -1344,9 +1344,9 @@ s16 func_80013B48_14748(SoundNode *arg0, s16 arg1)
 			{
 				var_a1 -= sp22;
 			}
-			alSndpSetVol(D_8006AB10, var_a1);
-			alSndpSetPan(D_8006AB10, arg0->unk22);
-			alSndpPlay(D_8006AB10);
+			alSndpSetVol(sndPlayer, var_a1);
+			alSndpSetPan(sndPlayer, arg0->unk22);
+			alSndpPlay(sndPlayer);
 			arg0->unk8 = 9;
 			return arg0->slot;
 		}
@@ -1753,8 +1753,8 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 					node->unk0F++;
 					if (node->slot >= 0)
 					{
-						alSndpSetSound(D_8006AB10, node->slot);
-						if (alSndpGetState(D_8006AB10) == 1)
+						alSndpSetSound(sndPlayer, node->slot);
+						if (alSndpGetState(sndPlayer) == 1)
 						{
 							if (((u8)pan_u32) != ((u8)node->unk22))
 							{
@@ -1770,7 +1770,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 										{
 											pan = ((u8)node->unk22) - 0xA;
 										}
-										alSndpSetPan(D_8006AB10, pan);
+										alSndpSetPan(sndPlayer, pan);
 										node->unk22 = pan;
 									}
 								}
@@ -1779,7 +1779,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 							{
 								if ((((f64)0.1) < ((f64)arg4)) && (((f64)arg4) < 2.0))
 								{
-									alSndpSetPitch(D_8006AB10, arg4);
+									alSndpSetPitch(sndPlayer, arg4);
 									node->unk24 = arg4;
 								}
 							}
@@ -1804,7 +1804,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 									{
 										vol = (s16)((s32)(((f32)vol) * D_80031D60_32960));
 									}
-									alSndpSetVol(D_8006AB10, vol);
+									alSndpSetVol(sndPlayer, vol);
 								}
 							}
 							node->unk0E = 0xF;
@@ -1909,9 +1909,9 @@ void SetSoundVolume(s16 arg0, s16 arg1) {
 
 	if ((D_8006AB88 != 0) && (arg0 >= 0) && (D_80031D4C_3294C == 0)) {
 		sp1E = (s16) ((f32) arg1 * D_80031D60_32960);
-		alSndpSetSound(D_8006AB10, arg0);
-		if (alSndpGetState(D_8006AB10) == 1) {
-			alSndpSetVol(D_8006AB10, sp1E);
+		alSndpSetSound(sndPlayer, arg0);
+		if (alSndpGetState(sndPlayer) == 1) {
+			alSndpSetVol(sndPlayer, sp1E);
 		}
 	}
 }
@@ -1920,8 +1920,8 @@ void SetSoundVolume(s16 arg0, s16 arg1) {
 // EU func_800155E0_161E0
 void SetSoundPitch(s16 arg0, f32 arg1) {
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
-		alSndpSetSound(D_8006AB10, arg0);
-		alSndpSetPitch(D_8006AB10, arg1);
+		alSndpSetSound(sndPlayer, arg0);
+		alSndpSetPitch(sndPlayer, arg1);
 	}
 }
 
@@ -1929,9 +1929,9 @@ void SetSoundPitch(s16 arg0, f32 arg1) {
 // EU func_80015630_16230
 void SetSoundPan(s16 arg0, u8 arg1) {
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
-		alSndpSetSound(D_8006AB10, arg0);
-		if (alSndpGetState(D_8006AB10) == 1) {
-			alSndpSetPan(D_8006AB10, arg1);
+		alSndpSetSound(sndPlayer, arg0);
+		if (alSndpGetState(sndPlayer) == 1) {
+			alSndpSetPan(sndPlayer, arg1);
 		}
 	}
 }
@@ -1950,16 +1950,16 @@ void func_800156C8_162C8(u8 arg0) {
 		if (node->slot >= 0) {
 			if (node->unk8 == 1) {
 				if (D_8006ABB8[node->slot] != 1) {
-					alSndpSetSound(D_8006AB10, node->slot);
-					alSndpStop(D_8006AB10);
+					alSndpSetSound(sndPlayer, node->slot);
+					alSndpStop(sndPlayer);
 				}
 			} else {
 				node2 = func_80012834_13434(node);
 				if ((node2 != NULL) && (node2->slot >= 0)) {
 					if (node2->unk8 == 1) {
 						if (D_8006ABB8[node2->slot] != 1) {
-							alSndpSetSound(D_8006AB10, node2->slot);
-							alSndpStop(D_8006AB10);
+							alSndpSetSound(sndPlayer, node2->slot);
+							alSndpStop(sndPlayer);
 						}
 					} else {
 						node2->slot = -2;
@@ -1981,11 +1981,11 @@ void func_800157D4_163D4(s16 arg0) {
 			node->unk8 = 0;
 			node->sourceObject = 0;
 		}
-		alSndpSetSound(D_8006AB10, arg0);
+		alSndpSetSound(sndPlayer, arg0);
 		if (arg0 == D_80031CAC_328AC) {
 			D_80031CAC_328AC = -1;
 		}
-		alSndpStop(D_8006AB10);
+		alSndpStop(sndPlayer);
 	}
 }
 
@@ -2048,8 +2048,8 @@ void func_8001599C_1659C(void)
 		D_80031CA4_328A4 = -1;
 		for (var_s0 = 0; var_s0<0x10; var_s0++)
 		{
-			alSndpSetSound(D_8006AB10, var_s0);
-			if (alSndpGetState(D_8006AB10) != 0)
+			alSndpSetSound(sndPlayer, var_s0);
+			if (alSndpGetState(sndPlayer) != 0)
 			{
 				temp_v0 = func_8001244C_1304C(var_s0);
 				if (temp_v0 == NULL)
@@ -2061,7 +2061,7 @@ void func_8001599C_1659C(void)
 				{
 					temp_v0->unk8 = 0;
 				}
-				alSndpStop(D_8006AB10);
+				alSndpStop(sndPlayer);
 			}
 		}
 
@@ -2527,8 +2527,8 @@ void func_80016E54_17A54(void) {
 				if (node->slot >= 0 && D_80031D4C_3294C == 1) {
 					temp_f0 = (f32) node->volume;
 					temp_vol = (s16)(s32)((temp_f0 * D_80031D58_32958 + D_80031D5C_3295C * (temp_f0 * D_80031D50_32950) / D_80031D54_32954) * D_80031D60_32960);
-					alSndpSetSound(D_8006AB10, node->slot);
-					alSndpSetVol(D_8006AB10, temp_vol);
+					alSndpSetSound(sndPlayer, node->slot);
+					alSndpSetVol(sndPlayer, temp_vol);
 				}
 				node = node->unk34;
 			} while (node != NULL);
@@ -2560,8 +2560,8 @@ void SetSfxVolumeLevel(s16 arg0) {
 		do {
 			if (node->slot >= 0 && D_80031D4C_3294C == 0) {
 				temp_vol = (s16) ((f32) node->volume * D_80031D60_32960);
-				alSndpSetSound(D_8006AB10, node->slot);
-				alSndpSetVol(D_8006AB10, temp_vol);
+				alSndpSetSound(sndPlayer, node->slot);
+				alSndpSetVol(sndPlayer, temp_vol);
 			}
 			node = node->unk34;
 		} while (node != NULL);

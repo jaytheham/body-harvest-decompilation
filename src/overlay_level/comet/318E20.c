@@ -1000,7 +1000,7 @@ void func_802D4F4C_31909C(void) {
 	if (func_8000726C_7E6C(0x2C) != 0) {
 		func_8011C080_12B030(0xAF);
 	}
-	if (D_80047F98 != 0) {
+	if (beaconsDeployed != 0) {
 		D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 		D_80157FA4->yCoord = 0x7D00;
 	}
@@ -1026,8 +1026,8 @@ void func_802D522C_31937C(s16 arg0) {
 	D_80052B50.unk0 = 0x40;
 	D_80052B50.unk2 = 0x40;
 	D_80052B50.unk4 = 0x40;
-	func_800039D0_45D0(&D_80052B40, NULL, &D_80052B50, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+	func_800039D0_45D0(&D_80052B40, NULL, &D_80052B50, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
 	orientation = D_802E4ED8_329028[arg0].unk8;
 	x = 0;
 	z = 0;
@@ -1053,28 +1053,28 @@ void func_802D522C_31937C(s16 arg0) {
 			red = (u32)(150.0 - (((f64)(f32)sins(angle) / 32768.0) * 100.0));
 			blue = (u32)((((f64)(f32)coss(angle) / 32768.0) * 100.0) + 150.0);
 			angle += 0x7D0;
-			D_8005BB34->v.ob[0] = x;
-			D_8005BB34->v.ob[1] = y + pulse + 0xA;
-			D_8005BB34->v.ob[2] = z;
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = red;
-			D_8005BB34->v.cn[1] = 0x28;
-			D_8005BB34->v.cn[2] = blue;
-			D_8005BB34->v.cn[3] = 0x64;
-			D_8005BB34++;
-			D_8005BB34->v.ob[0] = x;
-			D_8005BB34->v.ob[1] = y - pulse - 0xA;
-			D_8005BB34->v.ob[2] = z;
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = red;
-			D_8005BB34->v.cn[1] = 0x28;
-			D_8005BB34->v.cn[2] = blue;
-			D_8005BB34->v.cn[3] = 0x64;
-			D_8005BB34++;
+			vertexCursor->v.ob[0] = x;
+			vertexCursor->v.ob[1] = y + pulse + 0xA;
+			vertexCursor->v.ob[2] = z;
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = red;
+			vertexCursor->v.cn[1] = 0x28;
+			vertexCursor->v.cn[2] = blue;
+			vertexCursor->v.cn[3] = 0x64;
+			vertexCursor++;
+			vertexCursor->v.ob[0] = x;
+			vertexCursor->v.ob[1] = y - pulse - 0xA;
+			vertexCursor->v.ob[2] = z;
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = red;
+			vertexCursor->v.cn[1] = 0x28;
+			vertexCursor->v.cn[2] = blue;
+			vertexCursor->v.cn[3] = 0x64;
+			vertexCursor++;
 			if (orientation == 0) {
 				z += width / 4;
 			} else {
@@ -1093,10 +1093,10 @@ void func_802D522C_31937C(s16 arg0) {
 			x = start;
 		}
 		angle += 0x1D4C;
-		gSPVertex(D_8005BB2C++, D_8005BB34 - 10, 10, 0);
+		gSPVertex(displayListCursor++, vertexCursor - 10, 10, 0);
 		for (i = 0; i < 8; i += 2) {
-			gSP1Triangle(D_8005BB2C++, i, i + 1, i + 2, 0);
-			gSP1Triangle(D_8005BB2C++, i + 1, i + 2, i + 3, 0);
+			gSP1Triangle(displayListCursor++, i, i + 1, i + 2, 0);
+			gSP1Triangle(displayListCursor++, i + 1, i + 2, i + 3, 0);
 		}
 	}
 }
@@ -1105,8 +1105,8 @@ void func_802D522C_31937C(s16 arg0) {
 void func_802D58BC_319A0C(void) {
 	s16 i;
 
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BACK);
+	gDPPipeSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
 	for (i = 0; i < 9; i++) {
 		if (D_802E4ED8_329028[i].unkA == 1) {
 			if (func_800B960C_C85BC(D_802E4ED8_329028[i].unk0, D_802E4ED8_329028[i].unk4, 0x190, 0x190) != 0) {
@@ -1114,7 +1114,7 @@ void func_802D58BC_319A0C(void) {
 			}
 		}
 	}
-	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK);
+	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 }
 
 void func_802D59BC_319B0C(void) {
@@ -2096,8 +2096,8 @@ void func_802D8B18_31CC68(u8 arg0) {
 	func_800877E8_96798(arg0, 0x258, 0x320);
 
 	clamped = func_800B84D0_C7480(alienInstances[arg0].unk0, alienInstances[arg0].unk4) >> 8;
-	if (clamped < D_80222A70) {
-		clamped = D_80222A70;
+	if (clamped < waterLevel) {
+		clamped = waterLevel;
 	}
 
 	if (((u32)D_80052A8C % 150 == 0) || (alienInstances[arg0].unk2C == 0)) {
@@ -2349,7 +2349,7 @@ void func_802D9658_31D7A8(u8 arg0) {
 			return;
 		}
 		if (alienInstances[arg0].flags & 0x40000000) {
-			if (D_80222A70 < alienInstances[arg0].unk2) {
+			if (waterLevel < alienInstances[arg0].unk2) {
 				if (alienInstances[arg0].targetX != 0 && alienInstances[arg0].targetIndex >= (-9)) {
 					alienInstances[arg0].targetIndex = alienInstances[arg0].targetIndex - 1;
 				} else if (alienInstances[arg0].targetX == 0) {
@@ -2367,7 +2367,7 @@ void func_802D9658_31D7A8(u8 arg0) {
 			if (!(alienInstances[arg0].unk2C & 3)) {
 				func_800DEA08_ED9B8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0xFA, 2, 2, 0x1E, 0xC8, 0x82, 0x82, 0x82);
 			}
-			if ((D_80222A70 < alienInstances[arg0].previousY) && (alienInstances[arg0].unk2 < D_80222A70)) {
+			if ((waterLevel < alienInstances[arg0].previousY) && (alienInstances[arg0].unk2 < waterLevel)) {
 				alienInstances[arg0].targetIndex = 0;
 				alienInstances[arg0].speed = (s16)(alienInstances[arg0].speed >> 1);
 				alienInstances[arg0].velocityY = (s16)(alienInstances[arg0].velocityY >> 1);
@@ -2424,7 +2424,7 @@ void func_802D997C_31DACC(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 
 	groundRaw = func_800B84D0_C7480(alienInstances[arg0].unk0, alienInstances[arg0].unk4) >> 8;
 
-	arg1 += groundRaw < D_80222A70 ? D_80222A70 : groundRaw;
+	arg1 += groundRaw < waterLevel ? waterLevel : groundRaw;
 	if (alienInstances[arg0].unk2 + alienInstances[arg0].velocityY < arg1) {
 		alienInstances[arg0].unk48 += alienTypes[sp63].unk3E;
 	} else {
@@ -2551,8 +2551,8 @@ void func_802D9F60_31E0B0(u8 arg0) {
 		if (alienInstances[arg0].unk3C != 0xFB) {
 			if (D_8014DD50[sp88].unkAUnsigned < 0x1F41) {
 				func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp88].unk0 - 0x96, D_8014DD50[sp88].unk2, D_8014DD50[sp88].unk4, &sp70, &sp6C, &sp68);
-				if ((func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8) < D_80222A70) {
-					sp6C = D_80222A70;
+				if ((func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8) < waterLevel) {
+					sp6C = waterLevel;
 				} else {
 					sp6C = func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8;
 				}
@@ -2563,8 +2563,8 @@ void func_802D9F60_31E0B0(u8 arg0) {
 		if (alienInstances[arg0].unk3D != 0xFB) {
 			if (D_8014DD50[sp86].unkAUnsigned < 0x1F41) {
 				func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp86].unk0 + 0x96, D_8014DD50[sp86].unk2, D_8014DD50[sp86].unk4, &sp70, &sp6C, &sp68);
-				if ((func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8) < D_80222A70) {
-					sp6C = D_80222A70;
+				if ((func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8) < waterLevel) {
+					sp6C = waterLevel;
 				} else {
 					sp6C = func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8;
 				}
@@ -3138,8 +3138,8 @@ void func_802DBF88_3200D8(u8 arg0) {
 	}
 	func_80137468_146418(arg0, 0x26A);
 	sp24 = func_800B84D0_C7480(inst->unk0, inst->unk4) >> 8;
-	if (sp24 <= D_80222A70) {
-		sp24 = D_80222A70;
+	if (sp24 <= waterLevel) {
+		sp24 = waterLevel;
 	}
 	inst->unk2 = (s16)(s32)((f64)(sp24 + alienTypes[inst->typeIndex].bodyHeight) + ((f64)(f32)sins((u16)(D_80052A8C * 1500)) / 32768.0) * 20.0);
 	sp3C = func_80084E54_93E04(D_80052B34, inst);
@@ -3210,7 +3210,7 @@ void func_802DC2D4_320424(u8 arg0) {
 	sp38_val = D_8014DD50[val].unkD;
 	sp72 = D_8014DD50[sp38_val].unkC;
 	sp44 = (s16)(func_800B84D0_C7480(alienInstances[arg0].unk0, alienInstances[arg0].unk4) >> 8);
-	if (sp44 > D_80222A70) {} else { sp44 = (s16)D_80222A70; }
+	if (sp44 > waterLevel) {} else { sp44 = (s16)waterLevel; }
 	alienInstances[arg0].unk2 = (s16)(s32)((f64)(sp44 + alienTypes[typeIndex].bodyHeight) + ((f64)(f32)sins((u16)(D_80052A8C * 1500)) / 32768.0) * 20);
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].unk2C = 100;
@@ -3327,7 +3327,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 	sp60 = arg0;
 	spDA = sp64->unkD;
 	func_80137468_146418(arg0, 0x26A);
-	if (D_80222A70 && spDC) {} /* Preserve the clamp cache and parent joint register order. */
+	if (waterLevel && spDC) {} /* Preserve the clamp cache and parent joint register order. */
 	spCC = func_80084E54_93E04(temp_s0, D_80052B34);
 	func_800B84D0_C7480(temp_s0->unk0, temp_s0->unk4);
 	sp74 = func_802DC874_3209C4(arg0);
@@ -3379,7 +3379,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 		if (temp_s0->collisionFlags & 1) { func_8008064C_8F5FC(arg0); } else { func_8008076C_8F71C(arg0); }
 	}
 	spA8 = func_800B84D0_C7480(temp_s0->unk0, temp_s0->unk4) >> 8;
-	if (D_80222A70 >= spA8) { spA8 = D_80222A70; }
+	if (waterLevel >= spA8) { spA8 = waterLevel; }
 	temp_s0->unk2 = (s16)(s32)((f64)(spA8 + alienTypes[temp_s0->typeIndex].bodyHeight) + (f64)(f32)sins(D_80052A8C * 1500) / 32768.0 * 20);
 	if (temp_s0->flags & ALIEN_FLAG_UNKD) {
 		temp_s0->speed -= sp58->unk3E / 2;
@@ -3792,8 +3792,8 @@ void func_802DE0F4_322244(u8 arg0) {
 			firstCoordinate = D_8014DD50[spA0].unk2;
 			secondCoordinate = D_8014DD50[spA0].unk4;
 			func_80128428_1373D8(temp_s0, jointScratch, firstCoordinate, secondCoordinate, &effectPosition[2], &effectPosition[1], &effectPosition[0]);
-			if ((func_800B84D0_C7480((s16)effectPosition[2], (s16)effectPosition[0]) >> 8) < D_80222A70) {
-				var_t0 = D_80222A70;
+			if ((func_800B84D0_C7480((s16)effectPosition[2], (s16)effectPosition[0]) >> 8) < waterLevel) {
+				var_t0 = waterLevel;
 			} else {
 				var_t0 = func_800B84D0_C7480((s16)effectPosition[2], (s16)effectPosition[0]) >> 8;
 			}
@@ -3809,8 +3809,8 @@ void func_802DE0F4_322244(u8 arg0) {
 			firstCoordinate = D_8014DD50[sp9E].unk2;
 			secondCoordinate = D_8014DD50[sp9E].unk4;
 			func_80128428_1373D8(temp_s0, jointScratch, firstCoordinate, secondCoordinate, &effectPosition[2], &effectPosition[1], &effectPosition[0]);
-			if ((func_800B84D0_C7480((s16)effectPosition[2], (s16)effectPosition[0]) >> 8) < D_80222A70) {
-				var_t0_2 = D_80222A70;
+			if ((func_800B84D0_C7480((s16)effectPosition[2], (s16)effectPosition[0]) >> 8) < waterLevel) {
+				var_t0_2 = waterLevel;
 			} else {
 				var_t0_2 = func_800B84D0_C7480((s16)effectPosition[2], (s16)effectPosition[0]) >> 8;
 			}

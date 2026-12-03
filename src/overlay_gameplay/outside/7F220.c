@@ -123,17 +123,17 @@ void func_80070440_7F3F0(void)
 	func_8001599C_1659C();
 	new_var = D_8003E000_3EC00;
 	osSyncPrintf("WarpPointNumber = %d\n", D_80047F9C);
-	if (D_80047F98 == 0 || currentLevel == 5)
+	if (beaconsDeployed == 0 || currentLevel == 5)
 	{
-		D_80047F94 = 0;
+		currentShieldWallIndex = 0;
 	}
 	else
 	{
-		D_80047F94 = D_80047F9C - 1;
+		currentShieldWallIndex = D_80047F9C - 1;
 	}
 	if (D_80047F9C == 5)
 	{
-		D_80047F94 = new_var[currentLevel - 1][D_80047F9C].unk4;
+		currentShieldWallIndex = new_var[currentLevel - 1][D_80047F9C].unk4;
 		weaponSlots[0] = 2;
 		sp26 = (weaponSlots[1] = 0);
 		var_a0 = (weaponSlots[2] = (weaponSlots[3] = (weaponSlots[4] = (weaponSlots[5] = sp26))));
@@ -156,23 +156,23 @@ void func_80070440_7F3F0(void)
 	D_80052B2C->unk30 = 0;
 	D_8004816A = 0;
 	sp26 = temp_t5;
-	if (D_80047F98 > 0)
+	if (beaconsDeployed > 0)
 	{
 		D_80052A8C = (s32)D_80052A98[currentLevel - 1].secondsElapsed;
 		D_80052B2C->unk30 = D_80052A98[currentLevel - 1].score;
 		D_8004816A = (u16)D_80052A98[currentLevel - 1].humansKilled;
 	}
-	if (D_80052ACD & 0x80)
+	if (gameInfoFlags & 0x80)
 	{
 		osSyncPrintf("Easy mode activated\n");
-		D_80052ACD |= D_80052ACD_FLAG_EASY_MODE;
+		gameInfoFlags |= D_80052ACD_FLAG_EASY_MODE;
 	}
 	else
 	{
 		osSyncPrintf("Easy mode disactivated\n");
-		D_80052ACD &= ~D_80052ACD_FLAG_EASY_MODE;
+		gameInfoFlags &= ~D_80052ACD_FLAG_EASY_MODE;
 	}
-	if (D_80052ACD & D_80052ACD_FLAG_EASY_MODE)
+	if (gameInfoFlags & D_80052ACD_FLAG_EASY_MODE)
 	{
 		D_800314C4 = 0x28;
 		D_80048168 = 8;
@@ -185,7 +185,7 @@ void func_80070440_7F3F0(void)
 	temp_f0 = 32767.0f;
 	D_80052AD8 = 0;
 	D_801493D4 = 0;
-	D_80052A94 = (D_801FEA30_Row *)((u32)D_801FEA30 + ((0x100 << 8) | 0x100));
+	terrainHeightmap = (D_801FEA30_Row *)((u32)D_801FEA30 + ((0x100 << 8) | 0x100));
 	D_80152C90 = 0;
 	D_801493DC = 0;
 	D_801493CC = 0;
@@ -288,7 +288,7 @@ void func_80070440_7F3F0(void)
 		func_802D4CD0_18D7E0(0x13, 0);
 	}
 	func_80013324_13F24();
-	if (D_80047F98 != 0)
+	if (beaconsDeployed != 0)
 	{
 		if (currentLevel != 5)
 		{
@@ -309,12 +309,12 @@ void func_80070BFC_7FBAC(void) {
 	func_80004D38_5938();
 	D_80052B2C = &D_80052AE8;
 
-	gSPClipRatio(D_8005BB2C++, FRUSTRATIO_4);
+	gSPClipRatio(displayListCursor++, FRUSTRATIO_4);
 }
 
 // drawSky?
 void func_80070CC0_7FC70(void) {
-	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_800311A8));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311A8));
 	func_80004F64_5B64();
 	func_800069FC_75FC();
 
@@ -323,27 +323,27 @@ void func_80070CC0_7FC70(void) {
 	}
 
 	if (D_8004DC60 != 0) {
-		gDPSetCycleType(D_8005BB2C++, G_CYC_FILL);
-		gDPSetFillColor(D_8005BB2C++, 0);
-		gDPPipeSync(D_8005BB2C++);
-		gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084 - 1, D_8004DC60 - 1);
-		gDPFillRectangle(D_8005BB2C++, 0, D_80068088 - D_8004DC60 - 1, D_80068084 - 1, D_80068088 - 1);
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-		gDPSetScissor(D_8005BB2C++, G_SC_NON_INTERLACE, 0, D_8004DC60, D_80068084, D_80068088 - D_8004DC60);
+		gDPSetCycleType(displayListCursor++, G_CYC_FILL);
+		gDPSetFillColor(displayListCursor++, 0);
+		gDPPipeSync(displayListCursor++);
+		gDPFillRectangle(displayListCursor++, 0, 0, displayWidth - 1, D_8004DC60 - 1);
+		gDPFillRectangle(displayListCursor++, 0, screenHeight - D_8004DC60 - 1, displayWidth - 1, screenHeight - 1);
+		gDPPipeSync(displayListCursor++);
+		gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+		gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, D_8004DC60, displayWidth, screenHeight - D_8004DC60);
 	} else {
-		gDPSetScissor(D_8005BB2C++, G_SC_NON_INTERLACE, 0, 0, D_80068084, D_80068088);
+		gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, displayWidth, screenHeight);
 	}
 
-	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_800311D0));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311D0));
 }
 
 // Set world fog
 // US func_80070FB8_7FF68 (src: GUESS, high)
 // EU func_80070FE8_80AC8
 void SetWorldFog(void) {
-	gDPSetFogColor(D_8005BB2C++, D_80047743, D_80047744, D_80047745, D_800313F4);
-	gSPFogPosition(D_8005BB2C++, D_800313F8, D_800313FC);
+	gDPSetFogColor(displayListCursor++, D_80047743, D_80047744, D_80047745, D_800313F4);
+	gSPFogPosition(displayListCursor++, D_800313F8, D_800313FC);
 }
 
 // Set object fog
@@ -351,8 +351,8 @@ void SetWorldFog(void) {
 // US func_800710D4_80084 (src: GUESS, medium)
 // EU func_80071104_80BE4
 void SetObjectFlashFog(u8 arg0, u8 arg1, u8 arg2) {
-	gDPSetFogColor(D_8005BB2C++, arg0, arg1, arg2, 0xFF);
-	gSPFogPosition(D_8005BB2C++, 0, 100);
+	gDPSetFogColor(displayListCursor++, arg0, arg1, arg2, 0xFF);
+	gSPFogPosition(displayListCursor++, 0, 100);
 }
 
 void func_80071148_800F8(u8 arg0, u8 arg1) {
@@ -389,9 +389,9 @@ void DrawScene(void)
 	s32 offset;
 	func_800E8890_F7840();
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
-	gSPDisplayList(D_8005BB2C++, D_80031200);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
+	gSPDisplayList(displayListCursor++, D_80031200);
 
 	SetWorldFog();
 	DrawTileBuffer(0);
@@ -464,10 +464,10 @@ void DrawScene(void)
 		osSyncPrintf("DrawLegs OK\n");
 	}
 
-	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK);
-	gSPDisplayList(D_8005BB2C++, D_800311D0);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
-	gDPPipeSync(D_8005BB2C++);
+	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
+	gSPDisplayList(displayListCursor++, D_800311D0);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
+	gDPPipeSync(displayListCursor++);
 
 	func_80124D60_133D10();
 	if (currentControllerStates[0].button == 0x30)
@@ -630,38 +630,38 @@ void DrawScene(void)
 
 	if (D_80157590 == 0)
 	{
-		gSPDisplayList(D_8005BB2C++, D_80031230);
+		gSPDisplayList(displayListCursor++, D_80031230);
 
 		func_800A3490_B2440(D_80159020);
 
-		gSPDisplayList(D_8005BB2C++, D_80031200);
+		gSPDisplayList(displayListCursor++, D_80031200);
 
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-		gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-		gSPSetGeometryMode(D_8005BB2C++, G_SHADE | G_FOG | G_SHADING_SMOOTH);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
-		gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
-		gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-		gDPPipeSync(D_8005BB2C++);
-		gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BACK | G_LIGHTING);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+		gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+		gSPSetGeometryMode(displayListCursor++, G_SHADE | G_FOG | G_SHADING_SMOOTH);
+		gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
+		gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+		gDPPipeSync(displayListCursor++);
+		gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BACK | G_LIGHTING);
 
 		func_80071178_80128();
 		DisplayVehicles(1);
 		SetWorldFog();
 
-		gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
+		gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
 	}
 
 	if (currentControllerStates[0].button == 0x30)
 	{
 		osSyncPrintf("DisplayVehicles\t(1) OK\n");
 	}
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
-	gDPPipeSync(D_8005BB2C++);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+	gDPPipeSync(displayListCursor++);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 	if (D_80052ACB == 2)
 	{
@@ -735,7 +735,7 @@ void DrawScene(void)
 		return;
 	}
 
-	gSPDisplayList(D_8005BB2C++, D_80031230);
+	gSPDisplayList(displayListCursor++, D_80031230);
 
 	DisplayLasers();
 	if (currentControllerStates[0].button == 0x30)
@@ -759,12 +759,12 @@ void DrawScene(void)
 		return;
 	}
 
-	gSPViewport(D_8005BB2C++, K0_TO_PHYS(D_8005BB24));
+	gSPViewport(displayListCursor++, K0_TO_PHYS(D_8005BB24));
 	guPerspective((void *)(D_8005BB20 + 0x140), &D_801493D6, (f32)D_80149404, 1.3333334f, 10.0f, 10000.0f, 1.0f);
-	gSPPerspNormalize(D_8005BB2C++, D_801493D6);
-	gSPDisplayList(D_8005BB2C++, D_800311D0);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(*(&D_8005BB20) + 0x140), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(*(&D_8005BB20) + 0x200), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+	gSPPerspNormalize(displayListCursor++, D_801493D6);
+	gSPDisplayList(displayListCursor++, D_800311D0);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(*(&D_8005BB20) + 0x140), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(*(&D_8005BB20) + 0x200), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 
 	DisplayScanner();
 
@@ -858,7 +858,7 @@ void doOutsideGameplayLoop(void)
 	maxGfxDl[1] = 0;
 	maxGfxDl[0] = 0;
 
-	D_80052AC8 = -1;
+	transitionRequest = -1;
 	func_80070440_7F3F0();
 	func_8000AFDC_BBDC();
 	D_80052AD4 = 60;
@@ -897,7 +897,7 @@ void doOutsideGameplayLoop(void)
 		}
 		if (D_801493E6 != 0)
 		{
-			if (D_80047F98 == 0)
+			if (beaconsDeployed == 0)
 			{
 				func_802D4CD0_18D7E0(0x15, 0);
 				D_801493E6 = 0;
@@ -1037,7 +1037,7 @@ void doOutsideGameplayLoop(void)
 				D_80157590 = 0;
 				D_8004DC60 = 0;
 			}
-			D_80047F94 = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
+			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
 			SetCurrentShieldWallBounds();
 			GiveDelayedPowerUps();
 			func_80115A74_124A24();
@@ -1065,7 +1065,7 @@ void doOutsideGameplayLoop(void)
 			{
 				HideHudPanels();
 			}
-			if (D_80052AC8 == 2)
+			if (transitionRequest == 2)
 			{
 				if (D_80052AD4 < 20)
 				{
@@ -1101,35 +1101,35 @@ void doOutsideGameplayLoop(void)
 			gameplayMode = 12;
 		}
 		func_8011DBA0_12CB50();
-		gSPLoadUcode(D_8005BB2C++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
+		gSPLoadUcode(displayListCursor++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
 		func_80070BFC_7FBAC();
-		gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
-		gSPSetGeometryMode(D_8005BB2C++, 0x00000004 | 0x00000200);
-		gDPPipeSync(D_8005BB2C++);
+		gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
+		gSPSetGeometryMode(displayListCursor++, 0x00000004 | 0x00000200);
+		gDPPipeSync(displayListCursor++);
 		if (D_8004DC60 != 0)
 		{
-			gDPSetScissor(D_8005BB2C++, G_SC_NON_INTERLACE, 0, D_8004DC60, D_80068084, D_80068088 - D_8004DC60);
+			gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, D_8004DC60, displayWidth, screenHeight - D_8004DC60);
 		}
 		else
 		{
-			gDPSetScissor(D_8005BB2C++, G_SC_NON_INTERLACE, 0, 0, D_80068084, D_80068088);
+			gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, displayWidth, screenHeight);
 		}
-		gDPSetColorImage(D_8005BB2C++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(D_8005BB48[D_80031B84_32784]));
-		gSPDisplayList(D_8005BB2C++, D_800311D0);
-		gSPDisplayList(D_8005BB2C++, D_80031200);
+		gDPSetColorImage(displayListCursor++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(D_8005BB48[D_80031B84_32784]));
+		gSPDisplayList(displayListCursor++, D_800311D0);
+		gSPDisplayList(displayListCursor++, D_80031200);
 		SetWorldFog();
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_LINE2);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+		gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_LINE2);
 		guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, 1.3333334f, D_80157574, D_80157576, 1.0f);
-		gSPPerspNormalize(D_8005BB2C++, D_801493D6);
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-		gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
-		gSPBranchList(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0xE380));
+		gSPPerspNormalize(displayListCursor++, D_801493D6);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
+		gSPBranchList(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0xE380));
 		gDPFullSync(D_8005BB30++);
 		gSPEndDisplayList(D_8005BB30++);
 		D_80052ACB = 0;
-		gfxUsed = ((s32)((((u32)D_8005BB2C) - ((u32)D_8005BB20)) - 0x280)) >> 3;
+		gfxUsed = ((s32)((((u32)displayListCursor) - ((u32)D_8005BB20)) - 0x280)) >> 3;
 		if (gfxUsed >= 0x1C21)
 		{
 			osSyncPrintf("GfxList overflowed by %d\n", gfxUsed - 0x1C20);
@@ -1161,7 +1161,7 @@ void doOutsideGameplayLoop(void)
 		{
 			maxGfxDl[2] = gfxUsed;
 		}
-		gfxUsed = ((s32)((((u32)D_8005BB34) - ((u32)D_8005BB20)) + ((s32)0xFFFF0B00))) >> 4;
+		gfxUsed = ((s32)((((u32)vertexCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFF0B00))) >> 4;
 		if (gfxUsed >= 0xED9)
 		{
 			osSyncPrintf("VtxList overflowed by %d\n", gfxUsed - 0xED8);
@@ -1180,7 +1180,7 @@ void doOutsideGameplayLoop(void)
 		{
 			maxGfxDl[1] = gfxUsed;
 		}
-		gfxUsed = ((s32)((((u32)D_8005BB38) - ((u32)D_8005BB20)) + ((s32)0xFFFE1D80))) >> 6;
+		gfxUsed = ((s32)((((u32)matrixCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFE1D80))) >> 6;
 		if (gfxUsed >= 0x123)
 		{
 			osSyncPrintf("MtxList overflowed by %d\n", gfxUsed - 0x122);

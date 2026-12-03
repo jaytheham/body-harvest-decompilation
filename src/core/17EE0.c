@@ -91,7 +91,7 @@ s32 D_80034470_35070 = 0;
 s32 D_80034474_35074 = 0;
 s32 D_80034478_35078 = 0;
 s32 D_8003447C_3507C = 0;
-u16 D_80034480_35080 = 0xFFFF;
+u16 queuedDialogueId = 0xFFFF;
 s32 D_80034484_35084 = 0;
 s32 D_80034488_35088 = 0;
 s32 gzip_data_0000 = 0;
@@ -190,10 +190,10 @@ void DrawDialogueText(u8 *text) {
 
 	if (func_800172E0_17EE0(&text[offset]) == 1) {
 		line = 7;
-		drawText("%i%@%X%Y", 0, line++, 0, D_80068088 * 4 - 0x3DC);
+		drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x3DC);
 	} else {
 		line = 7;
-		drawText("%i%@%X%Y", 0, line++, 0, D_80068088 * 4 - 0x40C);
+		drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x40C);
 	}
 
 	if (D_80034488_35088 != 0 || D_8006C558[D_80034468_35068] == 0xFF || D_8003447C_3507C == 1) {
@@ -246,9 +246,9 @@ void DrawDialogueText(u8 *text) {
 			word[wordLength] = 0;
 			drawText(" %r%s", word); wordLength = 0; finished = 1;
 			if (func_800172E0_17EE0(&text[offset]) == 1) {
-				drawText("%i%@%X%Y", 0, line++, 0, D_80068088 * 4 - 0x3DC);
+				drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x3DC);
 			} else {
-				drawText("%i%@%X%Y", 0, line++, 0, D_80068088 * 4 - 0x40C);
+				drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x40C);
 			}
 			offset--;
 			break;
@@ -265,9 +265,9 @@ void DrawDialogueText(u8 *text) {
 				word[wordLength] = 0;
 				drawText(" %r%s", word); wordLength = 0; finished = 1;
 				if (func_800172E0_17EE0(&text[offset]) == 1) {
-					drawText("%i%@%X%Y", 0, line++, 0, D_80068088 * 4 - 0x3DC);
+					drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x3DC);
 				} else {
-					drawText("%i%@%X%Y", 0, line++, 0, D_80068088 * 4 - 0x40C);
+					drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x40C);
 				}
 			}
 		}
@@ -282,16 +282,16 @@ void DrawDialogueText(u8 *text) {
 }
 
 void func_80017AAC_186AC(void) {
-	D_8006C55C = 0;
+	talkyFrameCounter = 0;
 	D_8006C558 = -1;
-	D_8006C55E = 0xFFFF;
+	talkyState = 0xFFFF;
 	D_8006C568 = 0;
 	D_8006C56A = 0;
 }
 
 void func_80017AE0_186E0(void) {
 	D_80034478_35078 = 0;
-	D_80034480_35080 = 0xFFFF;
+	queuedDialogueId = 0xFFFF;
 	D_8003447C_3507C = 0;
 	D_80034484_35084 = 0;
 }
@@ -299,10 +299,10 @@ void func_80017AE0_186E0(void) {
 // US func_80017B08_18708 (src: GUESS, high)
 // EU func_80017B38_18738
 void SetTalkyIndex(s32 arg0) {
-	D_8006C55C = 0;
+	talkyFrameCounter = 0;
 	D_8006C558 = arg0;
 	osSyncPrintf("--------talkyIndex=%d\n", D_8006C558);
-	D_8006C55E = 1;
+	talkyState = 1;
 	D_8006C564 = 0;
 	D_8006C566 = 0;
 	D_8006C568 = 0;
@@ -312,8 +312,8 @@ void SetTalkyIndex(s32 arg0) {
 
 u16 func_80017B78_18778(void) {
 	if (D_80052AD0 != 0) {
-		if ((D_8006C55E != 0xFFFF) && ((gameplayMode == 1) || (gameplayMode == 9) || (gameplayMode == 0) || (gameplayMode == 9) || (gameplayMode == 6) || (gameplayMode == 0xC))) {
-			return D_8006C55E;
+		if ((talkyState != 0xFFFF) && ((gameplayMode == 1) || (gameplayMode == 9) || (gameplayMode == 0) || (gameplayMode == 9) || (gameplayMode == 6) || (gameplayMode == 0xC))) {
+			return talkyState;
 		}
 		return 0xFFFF;
 	}
@@ -344,21 +344,21 @@ s16 UpdateDialogue(void) {
 	u8 portrait;
 	s16 phase;
 
-	phase = D_8006C55C / 40;
+	phase = talkyFrameCounter / 40;
 	if (phase) {}
-	phase = D_8006C55C / 65;
+	phase = talkyFrameCounter / 65;
 	if (phase) {}
-	phase = D_8006C55C / 100;
+	phase = talkyFrameCounter / 100;
 	if (phase) {}
 
 	if (D_8006C558 == -1) {
 		return -1;
 	}
 
-	gDPSetRenderMode(D_8005BB2C++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
+	gDPSetRenderMode(displayListCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+	gDPSetCombineMode(displayListCursor++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
 
 	if (D_8003447C_3507C != 0) {
 		portrait = 0xFF;
@@ -370,17 +370,17 @@ s16 UpdateDialogue(void) {
 	portraitForArrow = portrait;
 
 	if (portrait != 0xFF) {
-		DrawDialoguePortrait(D_80068084 - 0x5B, D_80068088 - 0x60, portrait, D_8006C568, D_8006C56A);
+		DrawDialoguePortrait(displayWidth - 0x5B, screenHeight - 0x60, portrait, D_8006C568, D_8006C56A);
 	}
 
-	if (D_8006C55C == 0) {
+	if (talkyFrameCounter == 0) {
 		D_80053C8C = D_80052AD8;
 		animationTick = 0;
 	}
 
 	if (D_8006C564 == 0xFFFF) {
 		D_8006C558 = -1;
-		D_8006C55E = 0xFFFF;
+		talkyState = 0xFFFF;
 		if (D_80034488_35088 != 0) {
 			D_80034488_35088 = 0;
 			func_8001A024_1AC24();
@@ -390,9 +390,9 @@ s16 UpdateDialogue(void) {
 			if (D_8004771C == -1) {
 				osSyncPrintf("Playing dialogue for testing\n");
 				PlayDialogue(D_8004771A);
-				D_80034480_35080 = 0xFFFF;
-			} else if (D_80034480_35080 != 0xFFFF) {
-				PlayDialogue(D_80034480_35080);
+				queuedDialogueId = 0xFFFF;
+			} else if (queuedDialogueId != 0xFFFF) {
+				PlayDialogue(queuedDialogueId);
 			} else {
 				func_8001A024_1AC24();
 				D_80034484_35084 = 0;
@@ -402,7 +402,7 @@ s16 UpdateDialogue(void) {
 			D_80034484_35084 = 0;
 		}
 	} else if (D_8003447C_3507C != 0) {
-		if (D_80034480_35080 == 0xFFFF) {
+		if (queuedDialogueId == 0xFFFF) {
 			switch (D_800313D0_31FD0) {
 			default:
 			case 0:
@@ -433,7 +433,7 @@ s16 UpdateDialogue(void) {
 		DrawDialogueText(D_80034460_35060);
 	}
 
-	if (D_8006C55E == 1) {
+	if (talkyState == 1) {
 		if ((D_80034494_35094 != 0) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0)) && (D_8006C566 == 0xFFFF)) {
 			if (D_80034498_35098 != 0) {
 				if (D_80034490_35090 != 0) {
@@ -469,10 +469,10 @@ s16 UpdateDialogue(void) {
 			D_80034484_35084 = 0;
 			D_8003447C_3507C = 0;
 			D_8006C558 = -1;
-			D_8006C55E = 0xFFFF;
+			talkyState = 0xFFFF;
 			func_8001A024_1AC24();
 		}
-	} else if ((D_8006C55C % 150) == 0x81) {
+	} else if ((talkyFrameCounter % 150) == 0x81) {
 		D_8006C564 = D_8006C566;
 		D_80053C8C = D_80052AD8;
 		animationTick = 0;
@@ -500,46 +500,46 @@ s16 UpdateDialogue(void) {
 			}
 		}
 		animationTick++;
-	} else if ((D_8006C55C % 90 >= 0x15) && (D_8006C55C % 90 < 0x19)) {
+	} else if ((talkyFrameCounter % 90 >= 0x15) && (talkyFrameCounter % 90 < 0x19)) {
 		D_8006C568 = 1;
 	}
 
 	func_8000B044_BC44();
 
 	if ((D_8006C566 != 0xFFFF) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0))) {
-		gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-		gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-		gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-		gDPSetPrimColor(D_8005BB2C++, 0, 0, D_80053BF8, D_80053BFA, D_80053BFC, (u32)(128.0 - (((f32)coss(arrowPhase) / 32768.0) * 128.0)));
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-		gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-		gDPSetTextureLUT(D_8005BB2C++, G_TT_IA16);
-		gDPLoadTLUT_pal16(D_8005BB2C++, 0, D_801FEA10);
-		gDPTileSync(D_8005BB2C++);
-		gDPPipeSync(D_8005BB2C++);
-		gDPLoadTextureBlock_4b(D_8005BB2C++, D_801FE810, G_IM_FMT_CI, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
+		gDPPipeSync(displayListCursor++);
+		gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+		gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+		gDPSetPrimColor(displayListCursor++, 0, 0, D_80053BF8, D_80053BFA, D_80053BFC, (u32)(128.0 - (((f32)coss(arrowPhase) / 32768.0) * 128.0)));
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+		gDPSetTextureLUT(displayListCursor++, G_TT_IA16);
+		gDPLoadTLUT_pal16(displayListCursor++, 0, D_801FEA10);
+		gDPTileSync(displayListCursor++);
+		gDPPipeSync(displayListCursor++);
+		gDPLoadTextureBlock_4b(displayListCursor++, D_801FE810, G_IM_FMT_CI, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 		if (portraitForArrow == 0xFF) {
-			arrowX = (D_80068084 - 0x2D) << 2;
+			arrowX = (displayWidth - 0x2D) << 2;
 		} else {
-			arrowX = (D_80068084 - 0x6F) << 2;
+			arrowX = (displayWidth - 0x6F) << 2;
 		}
-		arrowY = (D_80068088 - 0x2A) << 2;
-		gSPTextureRectangle(D_8005BB2C++, arrowX, arrowY, arrowX + 0x40, arrowY + 0x40, G_TX_RENDERTILE, 0x0200, 0, -1024, 1024);
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-		gDPPipeSync(D_8005BB2C++);
+		arrowY = (screenHeight - 0x2A) << 2;
+		gSPTextureRectangle(displayListCursor++, arrowX, arrowY, arrowX + 0x40, arrowY + 0x40, G_TX_RENDERTILE, 0x0200, 0, -1024, 1024);
+		gDPPipeSync(displayListCursor++);
+		gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+		gDPPipeSync(displayListCursor++);
 	} else {
 		arrowPhase = 0;
 	}
 
-	D_8006C55C += 1;
+	talkyFrameCounter += 1;
 	arrowPhase += 0xFA0;
-	return D_8006C55E;
+	return talkyState;
 }
 
 s32 D_800344A4_350A4 = 0;
@@ -605,8 +605,8 @@ s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2) {
 		D_800344A4_350A4 = 0;
 	}
 	if (D_8003449C_3509C > 0) {
-		gDPSetPrimColor(D_8005BB2C++, 0, 0, arg0, arg1, arg2, 0xFF);
-		func_800092B8_9EB8(0x3C, ((D_80068088 - (D_8003449C_3509C * 2)) - 0x40) << 2, (D_80068084 - 0xF) << 2, (((s32)D_80068088 + (D_8003449C_3509C * 2)) - 0x40) << 2, 0);
+		gDPSetPrimColor(displayListCursor++, 0, 0, arg0, arg1, arg2, 0xFF);
+		func_800092B8_9EB8(0x3C, ((screenHeight - (D_8003449C_3509C * 2)) - 0x40) << 2, (displayWidth - 0xF) << 2, (((s32)screenHeight + (D_8003449C_3509C * 2)) - 0x40) << 2, 0);
 	}
 	return result;
 }
@@ -615,7 +615,7 @@ void func_80018D14_19914(void) {
 	D_80034484_35084 = 0;
 	D_8003447C_3507C = 0;
 	D_8006C558 = -1;
-	D_8006C55E = 0xFFFF;
+	talkyState = 0xFFFF;
 	func_8001A024_1AC24();
 }
 
@@ -633,7 +633,7 @@ void PlayDialogue(u16 arg0) {
 
 	D_80034494_35094 = 0;
 	osSyncPrintf("PlayDialogue: %d\n", arg0);
-	if (!(D_800313C8 & 8) && !(D_80052ACD & 0x10)) {
+	if (!(D_800313C8 & 8) && !(gameInfoFlags & 0x10)) {
 		if (arg0 >= 0xCD) {
 			InitCommsMessages();
 			dialogueIndex = arg0 - 0xCD;
@@ -645,7 +645,7 @@ void PlayDialogue(u16 arg0) {
 				SetTalkyIndex(dialogueIndex);
 				func_80015380_15F80(dialogueIndex);
 				if (dialogueIndex < 0x26) {
-					D_80034480_35080 = dialogueIndex;
+					queuedDialogueId = dialogueIndex;
 				}
 				D_80034478_35078 = 0;
 				break;
@@ -740,39 +740,39 @@ void DrawDialoguePortrait(s32 xCoord, s32 yCoord, u16 portraitId, u16 isBlinking
 		break;
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPLoadTLUT_pal256(D_8005BB2C++, &texture[0x1400]);
-	gDPLoadTextureBlock(D_8005BB2C++, texture, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(D_8005BB2C++, xCoord << 2, yCoord << 2, (xCoord + 0x40) << 2, (yCoord + 0x20) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
-	gDPLoadTextureBlock(D_8005BB2C++, &texture[0x800], G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(D_8005BB2C++, xCoord << 2, (yCoord + 0x20) << 2, (xCoord + 0x40) << 2, (yCoord + 0x40) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+	gDPPipeSync(displayListCursor++);
+	gDPLoadTLUT_pal256(displayListCursor++, &texture[0x1400]);
+	gDPLoadTextureBlock(displayListCursor++, texture, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gSPTextureRectangle(displayListCursor++, xCoord << 2, yCoord << 2, (xCoord + 0x40) << 2, (yCoord + 0x20) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+	gDPLoadTextureBlock(displayListCursor++, &texture[0x800], G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gSPTextureRectangle(displayListCursor++, xCoord << 2, (yCoord + 0x20) << 2, (xCoord + 0x40) << 2, (yCoord + 0x40) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
 
 	if ((entry->unk0 != 0) && (entry->unk2 != 0) && (isBlinking != 0)) {
 		eyeX = entry->unk0 + xCoord;
 		eyeY = entry->unk2 + yCoord;
-		gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_CI, G_IM_SIZ_8b, 64, texture);
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_CI, G_IM_SIZ_8b, 5, 0, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(D_8005BB2C++);
-		gDPLoadTile(D_8005BB2C++, G_TX_LOADTILE, 0, 64 << 2, 32 << 2, 80 << 2);
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetTile(D_8005BB2C++, G_IM_FMT_CI, G_IM_SIZ_8b, 5, 0, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 64 << 2, 32 << 2, 80 << 2);
-		gSPTextureRectangle(D_8005BB2C++, eyeX << 2, eyeY << 2, (eyeX + 0x20) << 2, (eyeY + 0x10) << 2, G_TX_RENDERTILE, 0, 64 << 5, 1 << 10, 1 << 10);
+		gDPSetTextureImage(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 64, texture);
+		gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 5, 0, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(displayListCursor++);
+		gDPLoadTile(displayListCursor++, G_TX_LOADTILE, 0, 64 << 2, 32 << 2, 80 << 2);
+		gDPPipeSync(displayListCursor++);
+		gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 5, 0, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 64 << 2, 32 << 2, 80 << 2);
+		gSPTextureRectangle(displayListCursor++, eyeX << 2, eyeY << 2, (eyeX + 0x20) << 2, (eyeY + 0x10) << 2, G_TX_RENDERTILE, 0, 64 << 5, 1 << 10, 1 << 10);
 	}
 
 	if ((entry->unk4 != 0) && (entry->unk6 != 0)) {
 		if (mouthState == 1) {
 			mouthX = entry->unk4 + xCoord;
 			mouthY = entry->unk6 + yCoord;
-			gDPLoadTextureTile(D_8005BB2C++, texture, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 80, 32, 64, 48, 80, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-			gSPTextureRectangle(D_8005BB2C++, mouthX << 2, mouthY << 2, (mouthX + 0x10) << 2, (mouthY + 0x10) << 2, G_TX_RENDERTILE, 32 << 5, 64 << 5, 1 << 10, 1 << 10);
+			gDPLoadTextureTile(displayListCursor++, texture, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 80, 32, 64, 48, 80, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gSPTextureRectangle(displayListCursor++, mouthX << 2, mouthY << 2, (mouthX + 0x10) << 2, (mouthY + 0x10) << 2, G_TX_RENDERTILE, 32 << 5, 64 << 5, 1 << 10, 1 << 10);
 			return;
 		}
 		if (mouthState == 2) {
 			mouthX = entry->unk4 + xCoord;
 			mouthY = entry->unk6 + yCoord;
-			gDPLoadTextureTile(D_8005BB2C++, texture, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 80, 48, 64, 64, 80, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-			gSPTextureRectangle(D_8005BB2C++, mouthX << 2, mouthY << 2, (mouthX + 0x10) << 2, (mouthY + 0x10) << 2, G_TX_RENDERTILE, 48 << 5, 64 << 5, 1 << 10, 1 << 10);
+			gDPLoadTextureTile(displayListCursor++, texture, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 80, 48, 64, 64, 80, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gSPTextureRectangle(displayListCursor++, mouthX << 2, mouthY << 2, (mouthX + 0x10) << 2, (mouthY + 0x10) << 2, G_TX_RENDERTILE, 48 << 5, 64 << 5, 1 << 10, 1 << 10);
 		}
 	}
 }
@@ -785,13 +785,13 @@ s32 arg1;
 	s32 framePhase;
 	u8 pad;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPLoadTLUT_pal256(D_8005BB2C++, K0_TO_PHYS(D_80265880));
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+	gDPSetCombineMode(displayListCursor++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80265880));
 
 	if (D_8003445C_3505C != 0) {
 		func_800153D8_15FD8(0x156);
@@ -804,18 +804,18 @@ s32 arg1;
 		D_8006C56C = (D_8006C56C + 1) % 6;
 		break;
 	}
-	D_800344A8_350A8++; gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(D_80264B00[D_8006C56C]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(D_8005BB2C++, arg0 * 4, arg1 * 4, (arg0 + 0x12) << 2, (arg1 + 0x12) << 2, G_TX_RENDERTILE, 0, 0, 0x0555, 0x0555);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
+	D_800344A8_350A8++; gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_80264B00[D_8006C56C]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	gSPTextureRectangle(displayListCursor++, arg0 * 4, arg1 * 4, (arg0 + 0x12) << 2, (arg1 + 0x12) << 2, G_TX_RENDERTILE, 0, 0, 0x0555, 0x0555);
+	gDPPipeSync(displayListCursor++);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 }
 
 // US func_80019EA8_1AAA8 (src: GUESS, high)
 // EU func_80019ED8_1AAD8
 void SetMailMessageIndex(u8 arg0) {
 	D_80034478_35078 = 1;
-	D_80034480_35080 = arg0;
-	osSyncPrintf("3)Changing mailMessageIndex=%d\n", D_80034480_35080, arg0);
+	queuedDialogueId = arg0;
+	osSyncPrintf("3)Changing mailMessageIndex=%d\n", queuedDialogueId, arg0);
 	D_8003447C_3507C = 0;
 	D_8006C56C = 0;
 	D_8003445C_3505C = 1;
@@ -825,9 +825,9 @@ void func_80019F08_1AB08(void) {
 	InitCommsMessages();
 	D_80034484_35084 = 1;
 	D_8003447C_3507C = 1;
-	D_8006C55C = 0;
+	talkyFrameCounter = 0;
 	D_8006C558 = 0;
-	D_8006C55E = 1;
+	talkyState = 1;
 	D_8006C564 = 0;
 	D_8006C566 = 0;
 	D_8006C568 = 0;
@@ -861,11 +861,11 @@ void func_8001A068_1AC68(void) {
 		if (D_80034478_35078 != 0) {
 			InitCommsMessages();
 			D_80034484_35084 = 1;
-			PlayDialogue(D_80034480_35080);
+			PlayDialogue(queuedDialogueId);
 			D_80034478_35078 = 0;
 			return;
 		}
-		if (D_8006C55E == 0xFFFF) {
+		if (talkyState == 0xFFFF) {
 			func_80019F08_1AB08();
 		}
 	}
