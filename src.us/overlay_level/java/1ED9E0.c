@@ -32,27 +32,27 @@ static void func_802D5DDC_stub(void);
 
 u8 D_802E04A0_1F91B0 = 0xFF;
 
-void (*D_802E04A4_1F91B4[])(s32) = {
-	(void (*)(s32))func_802D50B0_1EDDC0,
-	(void (*)(s32))func_802D5170_1EDE80,
-	(void (*)(s32))func_802D5560_1EE270,
-	(void (*)(s32))func_802D5BF8_1EE908,
-	(void (*)(s32))func_802D5A78_1EE788,
-	(void (*)(s32))func_802D5BA0_1EE8B0,
-	(void (*)(s32))func_802D5DDC_stub,
-	(void (*)(s32))func_802D5DE4_1EEAF4,
-	(void (*)(s32))func_80076820_857D0,
-	(void (*)(s32))func_802D60DC_1EEDEC,
-	(void (*)(s32))func_802D6840_1EF550,
-	(void (*)(s32))func_802D6DBC_1EFACC,
-	(void (*)(s32))func_802D7938_1F0648,
-	(void (*)(s32))func_802D795C_1F066C,
-	(void (*)(s32))func_802D5F98_1EECA8,
-	(void (*)(s32))func_802D5FBC_1EECCC,
-	(void (*)(s32))func_802D4F98_1EDCA8,
-	(void (*)(s32))func_80076820_857D0,
-	(void (*)(s32))func_80076820_857D0,
-	(void (*)(s32))func_802D4E6C_1EDB7C,
+void (*D_802E04A4_1F91B4[])(void) = {
+	func_802D50B0_1EDDC0,
+	func_802D5170_1EDE80,
+	func_802D5560_1EE270,
+	func_802D5BF8_1EE908,
+	func_802D5A78_1EE788,
+	func_802D5BA0_1EE8B0,
+	func_802D5DDC_stub,
+	func_802D5DE4_1EEAF4,
+	func_80076820_857D0,
+	func_802D60DC_1EEDEC,
+	func_802D6840_1EF550,
+	func_802D6DBC_1EFACC,
+	func_802D7938_1F0648,
+	func_802D795C_1F066C,
+	func_802D5F98_1EECA8,
+	func_802D5FBC_1EECCC,
+	func_802D4F98_1EDCA8,
+	func_80076820_857D0,
+	func_80076820_857D0,
+	func_802D4E6C_1EDB7C,
 	NULL,
 };
 
@@ -82,7 +82,7 @@ void func_802D4CD0_1ED9E0(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 
 	if (arg0 < 0x14) {
-		((void (*)(void))D_802E04A4_1F91B4[arg0])();
+		D_802E04A4_1F91B4[arg0]();
 		return;
 	}
 

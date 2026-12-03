@@ -85,7 +85,7 @@ int func_802D68F4_1EF604(void);
 
 extern WeaponType D_80145E98;
 extern u8 D_802E04A0_1F91B0;
-extern void (*D_802E04A4_1F91B4[])(s32);
+extern void (*D_802E04A4_1F91B4[])(void);
 extern Unk802E04F8Entry D_802E04F8_1F9208[];
 extern s32 D_802E0568_1F9278;
 extern s8 D_802E0570_1F9280[];
