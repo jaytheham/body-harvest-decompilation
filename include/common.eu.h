@@ -8,8 +8,6 @@
 #include "functions.h"
 #include "variables.h"
 
-#include "structs.us.h"
-
 #include "structs.eu.h"
 #include "ld_symbols.eu.h"
 
