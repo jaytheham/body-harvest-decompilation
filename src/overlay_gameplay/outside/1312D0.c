@@ -3762,8 +3762,8 @@ void func_8012E258_13D208(void) {
 			vehicle = &vehicleInstances[D_80158E80[activeCount]];
 			if ((currentLevel != 2) || (vehicle->unk1A != 5)) {
 				cornersReady = 0;
-				/* Keep the index initialization and entry address on the same line for IDO scheduling. */
-				i = 0x18; do { entry = &D_8015FAD0[i];
+				for (i = 0x19; i--;) {
+					entry = &D_8015FAD0[i];
 					if ((entry->unk2C != 0) && (entry->unk2C < 4)) {
 						x = entry->unk0 >> 0x10;
 						y = entry->unk4 >> 0x10;
@@ -3788,7 +3788,7 @@ void func_8012E258_13D208(void) {
 									minX = -0x8000;
 									maxX = 0x7FFF;
 									{
-										j = 3; do {
+										for (j = 4; j--;) {
 											f32 fx;
 											f32 fz;
 											fx = D_80159D78[j] + vehicle->unk4C;
@@ -3805,7 +3805,7 @@ void func_8012E258_13D208(void) {
 											if ((f32)maxZ < fz) {
 												maxZ = (s16)fz;
 											}
-										} while (j--);
+										}
 									}
 									minZ = -((minZ - z) - halfZ);
 									maxZ = (maxZ - z) + halfZ;
@@ -3947,7 +3947,7 @@ void func_8012E258_13D208(void) {
 					} else {
 						top = i;
 					}
-				} while (i--);
+				}
 			}
 		} while (activeCount--);
 	}

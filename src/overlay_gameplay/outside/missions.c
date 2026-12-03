@@ -975,12 +975,12 @@ void func_80075AA4_84A54(void) {
 	}
 
 	{
-		condCount = 15; callback = &D_80149478[15]; do {
+		for (condCount = 16; condCount--;) {
+			callback = &D_80149478[condCount];
 			if (*callback != 0) {
 				((void (*)(void))*callback)();
 			}
-			callback--;
-		} while (condCount--);
+		}
 	}
 }
 

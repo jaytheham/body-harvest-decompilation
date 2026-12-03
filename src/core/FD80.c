@@ -59,14 +59,16 @@ void func_8000EF98_FB98(void) {
 void func_8000EFB8_FBB8(void *arg0) {
 	s16 *ptr;
 
-	ptr = D_80267080; do {
+	for (ptr = D_80267080;;) {
 		ptr += 4;
 		ptr[-3] = 0;
 		ptr[-2] = 0;
 		ptr[-1] = 0;
 		ptr[-4] = 0;
-		continue;
-	} while (ptr != (s16 *)&D_802B2080);
+		if (ptr == (s16 *)&D_802B2080) {
+			break;
+		}
+	}
 	osCreateViManager(OS_PRIORITY_VIMGR);
 	if (osTvType == 0) {
 		func_8000EF98_FB98();

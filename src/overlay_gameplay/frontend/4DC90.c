@@ -705,7 +705,7 @@ void func_8007F580_4FA30(s32 arg0) {
 	iter = 0;
 	if (D_800D7A8D > 0) {
 		buffer = D_800D7A90.slots;
-		sourceList = ((FrontendResourcePointers*)&D_800D7A18)->lightSources; do {
+		for (sourceList = ((FrontendResourcePointers*)&D_800D7A18)->lightSources;;) {
 			if (sourceList[iter].unk18 != 0) {
 				if (arg0 != 0) {
 					func_8007F830_4FCE0(&sourceList[iter]);
@@ -729,7 +729,10 @@ void func_8007F580_4FA30(s32 arg0) {
 				lightCount = nextCount;
 			}
 			iter++;
-		} while (iter < D_800D7A8D);
+			if (iter >= D_800D7A8D) {
+				break;
+			}
+		}
 		iter = 0;
 	}
 

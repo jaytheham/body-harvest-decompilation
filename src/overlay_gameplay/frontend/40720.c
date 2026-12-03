@@ -282,34 +282,25 @@ s32 StoreCurrentLevelPlayTimeAndGetTotalPlayTimeSeconds(void) {
 
 // US func_80070494_40944
 InterfaceItem* GetInterfaceItemById(s16 arg0) {
-		s32 i;
-	s32 newv;
-	i = 0x29; do { do {
-			newv = i;
-			if (interfaceItems[newv].id == arg0)
-			{
-				return &interfaceItems[newv];
-			}
-		} while (i--);
-		return 0;
-	} while (0);
+	s32 i;
+
+	for (i = 0x2A; i--;) {
+		if (interfaceItems[i].id == arg0) {
+			return &interfaceItems[i];
+		}
+	}
+	return 0;
 }
 
 void func_800704DC_4098C(void)
 {
 	s32 var_v1;
-	int new_var;
-	int new_var2;
-	new_var = interfaceItems[var_v1].unk1C == 1;
-	var_v1 = 0x29;do
-	{
-		new_var = interfaceItems[var_v1].unk1C == 1;
-		new_var2 = new_var;
-		if (new_var2)
+	for (var_v1 = 0x2A; var_v1--;) {
+		if (interfaceItems[var_v1].unk1C == 1)
 		{
 			interfaceItems[var_v1].unk1C = 0U;
 		}
-	} while (var_v1--);
+	}
 }
 
 // US func_80070514_409C4
@@ -506,8 +497,7 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 void func_800709F0_40EA0(void)
 {
 	s32 i;
-	i = 0x29;do
-	{
+	for (i = 0x2A; i--;) {
 		if (interfaceItems[i].unk16 == 4)
 		{
 			func_80070970_40E20(&interfaceItems[i], 0);
@@ -518,7 +508,7 @@ void func_800709F0_40EA0(void)
 			interfaceItems[i].unk12 = 0x4000;
 		}
 		interfaceItems[i].unk14 = -0x400;
-	} while (i--);
+	}
 }
 
 void func_80070A8C_40F3C(s16 arg0)
@@ -529,15 +519,14 @@ void func_80070A8C_40F3C(s16 arg0)
 	if ((!arg0) != 0)
 	{
 	}
-	var_v1 = 0x29;do
-	{
+	for (var_v1 = 0x2A; var_v1--;) {
 		if (arg0 == interfaceItems[var_v1].id)
 		{
 			D_800909B0[interfaceItems[var_v1].id].unk1C = 3;
 			interfaceItems[var_v1].unk1C = 3;
 		}
 		temp_v0 = var_v1;
-	} while (var_v1--);
+	}
 }
 
 void func_80070AEC_40F9C(s16 arg0, s16 arg1) {
@@ -714,11 +703,15 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 						func_800153D8_15FD8(0xCB);
 					}
 				break;
-			case 1: i = 8; do {
+			case 1:
+				for (i = 8; i >= 0; i--) {
 					if (D_800D74AE++ >= 8) {
 						D_800D74AE = 0;
 					}
-				} while (weaponSlots[D_800D74AE] == 0 && --i >= 0);
+					if (weaponSlots[D_800D74AE] != 0) {
+						break;
+					}
+				}
 
 				GetInterfaceItemById(0x4D)->unk28 = 0x64;
 				func_800153D8_15FD8(0xCB);
@@ -905,7 +898,7 @@ void DrawWeaponIcon(s32 xCoord, s32 yCoord, f32 xScale, f32 yScale) {
 	s32 texIndex;
 
 	i = 0;
-	weaponIndex = 7; do {
+	for (weaponIndex = 8; weaponIndex-- >= 0;) {
 		if (weaponSlots[weaponIndex] != 0) {
 			posX = xCoord - (s16)((64.0f * xScale) / 2) + (((i % 3) * 32.0) * xScale);
 			posY = yCoord - (s16)((64.0f * yScale) / 2) + (((i / 3) * 32.0) * yScale);
@@ -949,7 +942,7 @@ void DrawWeaponIcon(s32 xCoord, s32 yCoord, f32 xScale, f32 yScale) {
 
 			gDPPipeSync(D_8005BB2C++);
 		}
-	} while (weaponIndex-- >= 0);
+	}
 }
 
 // US func_80071E80_42330

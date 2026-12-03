@@ -2433,7 +2433,7 @@ s32 func_8011C594_12B544(u8 arg0) {
 
 	i = 0;
 	if (D_8014667F_15562F[currentLevel] > 0) {
-		zone = &D_80146688_155638[currentLevel][i]; do {
+		for (zone = &D_80146688_155638[currentLevel][i];;) {
 			if (zone[-0x20].unk3 == 0) {
 				x = zone[-0x20].unk0 << 8;
 				z = zone[-0x20].unk1 << 8;
@@ -2447,7 +2447,10 @@ s32 func_8011C594_12B544(u8 arg0) {
 			}
 			i++;
 			zone++;
-		} while (i < D_8014667F_15562F[currentLevel]);
+			if (i >= D_8014667F_15562F[currentLevel]) {
+				break;
+			}
+		}
 	}
 	return -1;
 }
@@ -2975,11 +2978,11 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	} else {
 		buildingType = inst->buildingType;
 	}
-	searchIndex = 7; do {
+	for (searchIndex = 8; searchIndex--;) {
 		if (D_8015EB60[searchIndex] == (((inst->statusFlags) & 4) ? 0x80 : 0) + buildingType) {
 			break;
 		}
-	} while (searchIndex--);
+	}
 
 	if ((inst->buildingType == D_8015EA28) && (D_80052554 >= 0x401)) {
 		*arg2 = 1000;

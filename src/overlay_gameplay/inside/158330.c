@@ -8608,7 +8608,10 @@ void func_80076C08_15ECC8(s32 *arg0, u16 *arg1, s16 *arg2, Mtx *arg3) {
 		matrix[10] >>= 8;
 	}
 
-	arg0 = arg3->m[0]; src = matrix; matrixEnd = &matrix[16]; do { arg0[0] = (src[0] & 0xFFFF0000U) + ((src[1] & 0xFFFF0000U) >> 0x10);
+	arg0 = arg3->m[0];
+	src = matrix;
+	for (matrixEnd = &matrix[16]; src != matrixEnd; src = &src[8]) {
+		arg0[0] = (src[0] & 0xFFFF0000U) + ((src[1] & 0xFFFF0000U) >> 0x10);
 		arg0 = &arg0[4];
 		arg0[4] = (src[0] << 8 << 8) + (src[1] & 0xFFFFU);
 		arg0[-3] = (src[2] & 0xFFFF0000U) + ((src[3] & 0xFFFF0000U) >> 0x10);
@@ -8617,8 +8620,7 @@ void func_80076C08_15ECC8(s32 *arg0, u16 *arg1, s16 *arg2, Mtx *arg3) {
 		arg0[6] = (src[4] << 8 << 8) + (src[5] & 0xFFFFU);
 		arg0[-1] = (src[6] & 0xFFFF0000U) + ((src[7] & 0xFFFF0000U) >> 0x10);
 		arg0[7] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
-		src = &src[8];
-	} while (src != matrixEnd);
+	}
 }
 
 void func_80077010_15F0D0(s32 *arg0, u16 *arg1, s16 *arg2, s32 *arg3) {
@@ -8697,7 +8699,10 @@ void func_80077010_15F0D0(s32 *arg0, u16 *arg1, s16 *arg2, s32 *arg3) {
 		matrix[10] >>= 8;
 	}
 
-	arg0 = arg3; src = matrix; matrixEnd = &matrix[16]; do { arg0[0] = (src[0] & 0xFFFF0000U) + ((src[1] & 0xFFFF0000U) >> 0x10);
+	arg0 = arg3;
+	src = matrix;
+	for (matrixEnd = &matrix[16]; src != matrixEnd; src = &src[8]) {
+		arg0[0] = (src[0] & 0xFFFF0000U) + ((src[1] & 0xFFFF0000U) >> 0x10);
 		arg0 = &arg0[4];
 		arg0[4] = (src[0] << 8 << 8) + (src[1] & 0xFFFFU);
 		arg0[-3] = (src[2] & 0xFFFF0000U) + ((src[3] & 0xFFFF0000U) >> 0x10);
@@ -8706,8 +8711,7 @@ void func_80077010_15F0D0(s32 *arg0, u16 *arg1, s16 *arg2, s32 *arg3) {
 		arg0[6] = (src[4] << 8 << 8) + (src[5] & 0xFFFFU);
 		arg0[-1] = (src[6] & 0xFFFF0000U) + ((src[7] & 0xFFFF0000U) >> 0x10);
 		arg0[7] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
-		src = &src[8];
-	} while (src != matrixEnd);
+	}
 }
 
 // AI - Applies transformation and draws a display list

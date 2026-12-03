@@ -1204,7 +1204,7 @@ void func_800FCA5C_10BA0C(void) {
 	}
 
 	scale = 0.01;
-	i = 127; do {
+	for (i = 128; i--;) {
 		vehicle = &vehicleInstances[i];
 		spawn = &D_80259490[i];
 		spawnValue = spawn->unk6;
@@ -1238,7 +1238,7 @@ void func_800FCA5C_10BA0C(void) {
 			vehicle->unk3C = (f32)(type->unk61 << 8) * ((f32)spawnValue * scale);
 		}
 		vehicle->unk1C = (f32)(u32)type->hitPoints * ((f32)spawn->unk10 * scale);
-	} while (i--);
+	}
 
 	if (D_80158FD8 == 1) {}
 	func_800FAD10_109CC0();
@@ -9022,7 +9022,7 @@ void func_80115CC0_124C70(void)
 		var_s0++;
 	} while (var_s1--);
 	var_s0 = vehicleInstances;
-	var_s1 = 0x7F; do {
+	for (var_s1 = 0x80; var_s1--;) {
 		if (var_s0->unk1A == 0x12)
 		{
 			if (var_s2 & 1)
@@ -9047,5 +9047,5 @@ void func_80115CC0_124C70(void)
 			var_s2++;
 		}
 		var_s0++;
-	} while (var_s1--);
+	}
 }
