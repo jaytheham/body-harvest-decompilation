@@ -203,7 +203,7 @@ extern s16 D_802E7C38;
 extern s16 D_802E7C38_R;
 extern s16 D_802E7C3A;
 extern s32 D_802E7C3C;
-extern s16 cometFadeStep; // was D_802E7C40 (src: EXE, medium)
+extern s16 cometFadeStep; // was D_802E7C40 (src: GUESS, medium)
 extern f32 D_802E7C44;
 extern f32 D_802E7C44_Write;
 extern u8 D_802E7C48[];

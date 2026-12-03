@@ -147,7 +147,7 @@ extern const u32 jtbl_802E0F20_1F9C30[];
 extern const f64 D_802E0F58_1F9C68[];
 extern const f32 D_802E0F88_1F9C98[];
 extern const f32 D_802E0F8C_1F9C9C[];
-extern s16 javaEvacuationTimer; // was D_802E0FB0 (src: EXE, medium)
+extern s16 javaEvacuationTimer; // was D_802E0FB0 (src: GUESS, medium)
 extern s16 D_802E0FB2;
 extern s16 D_802E0FB4;
 extern s16 D_802E0FB6;

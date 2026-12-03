@@ -1256,7 +1256,7 @@ typedef struct {
 	union {
 		struct {
 			/* 0x24 */ u8 unk24; // Human type/behavior. Harvester humans eaten count. Processor child alien spawned count. Black Adam behavior.
-			/* 0x25 */ u8 parentIndex; // Parent alien instance id (was unk25, src: EXE, high)
+			/* 0x25 */ u8 parentIndex; // Parent alien instance id (was unk25, src: GUESS, high)
 		};
 		/* 0x24 */ s16 unk24Signed; // Siberia boss target X
 	};
@@ -1298,8 +1298,8 @@ typedef struct {
 
 typedef struct {
 	/* 0x00 */ s16 posX; // X position (was unk0, src: EXE, medium)
-	/* 0x02 */ s16 posY; // Y position (was unk2, src: GUESS, medium)
-	/* 0x04 */ s16 posZ; // Z position (was unk4, src: GUESS, medium)
+	/* 0x02 */ s16 posY; // Y position (was unk2, src: EXE, medium)
+	/* 0x04 */ s16 posZ; // Z position (was unk4, src: EXE, medium)
 	/* 0x06 */ s16 unk6; // X rotation
 	/* 0x08 */ s16 unk8; // Y rotation
 	/* 0x0A */ s16 unkA; // Z rotation
