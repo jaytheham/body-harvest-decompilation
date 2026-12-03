@@ -858,14 +858,14 @@ void func_80097994_A6944(void) {
 	s16 mapPos[3];
 	u16 scale[3];
 
-	func_8000C790_D390(&D_80157600, (s16 *)D_8013D1B0_14C160, 0x10);
+	func_8000C790_D390(D_80157600.channels, (s16 *)D_8013D1B0_14C160, 0x10);
 
 	translation[0] = 0;
 	translation[2] = 0;
-	translation[1] = (s32)(D_80157600.unkC * 65536.0f);
-	mapPos[0] = D_80157600.unk2 << 3;
-	mapPos[1] = D_80157600.unk4 << 3;
-	mapPos[2] = D_80157600.unk0 << 3;
+	translation[1] = (s32)(D_80157600.channels[0].unkC * 65536.0f);
+	mapPos[0] = D_80157600.channels[0].unk2 << 3;
+	mapPos[1] = D_80157600.channels[0].unk4 << 3;
+	mapPos[2] = D_80157600.channels[0].unk0 << 3;
 
 	func_8000C81C_D41C(translation, mapPos, NULL, D_8005BB38);
 
@@ -873,7 +873,7 @@ void func_80097994_A6944(void) {
 	gSPSegment(D_8005BB2C++, 0x06, func_80011FAC_12BAC(&D_1001B50));
 	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
 
-	func_8000CC3C_D83C(&D_80157600, 0x10);
+	func_8000CC3C_D83C(D_80157600.channels, 0x10);
 
 	{
 		Mtx *matrix;

@@ -94,7 +94,7 @@ extern s32 D_800E6A68;
 extern s32 D_800E6A6C;
 extern s32 D_800E6A70;
 extern Unk8007F878_D6AD8 D_800E6AD8;
-extern u8 D_800E6F00[];
+extern AnimChannelState D_800E6F00[];
 extern s32 D_800E7304;
 extern s32 D_800E7308;
 extern s32 D_800E730C;

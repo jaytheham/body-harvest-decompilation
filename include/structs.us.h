@@ -2501,32 +2501,6 @@ typedef struct {
 } Unk80160080; /* size = 0x70 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ u8 pad6[0x2];
-	/* 0x08 */ f32 unk8;
-	/* 0x0C */ f32 unkC;
-	/* 0x10 */ f32 unk10;
-	/* 0x14 */ u8 pad14[0x284];
-	/* 0x298 */ s32 unk298;
-	/* 0x29C */ f32 unk29C;
-	/* 0x2A0 */ u8 pad2A0[0x164];
-	/* 0x404 */ void *unk404;
-	/* 0x408 */ void *unk408;
-	/* 0x40C */ s32 unk40C;
-	/* 0x410 */ f32 unk410;
-	/* 0x414 */ f32 unk414;
-	/* 0x418 */ f32 unk418;
-	/* 0x41C */ u8 unk41C;
-	/* 0x41D */ u8 pad41D[0x3];
-	/* 0x420 */ s32 *unk420;
-	/* 0x424 */ u8 unk424;
-	/* 0x425 */ u8 pad425[0x23];
-} Unk80157600; /* size = 0x448. TODO This address outside is actually an array of 0x40 structs? */
-// Inside it appears to be solely f32 values
-
-typedef struct {
 	/* 0x00 */ s32 unk0;
 	/* 0x04 */ s32 unk4;
 	/* 0x08 */ s32 unk8;
@@ -2620,16 +2594,31 @@ typedef struct {
 } AnimChannelState; /* size = 0x40 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ u8 pad6[0x2];
-	/* 0x08 */ f32 unk8;
-	/* 0x0C */ f32 unkC;
-	/* 0x10 */ f32 unk10;
-	/* 0x14 */ u8 pad14[0x4];
-	/* 0x18 */ s32 unk18;
-	/* 0x1C */ u8 pad1C[0x3E8];
+	/* 0x000 */ union {
+		AnimChannelState channels[16];
+		struct {
+			AnimChannelState precedingChannels[10];
+			/* Named access preserves IDO's operand order in func_800EB9C4_FA974. */
+			AnimChannelState channel10;
+		};
+	};
+	/* 0x400 */ u8 pad400[4];
+	/* 0x404 */ void *unk404;
+	/* 0x408 */ void *unk408;
+	/* 0x40C */ s32 unk40C;
+	/* 0x410 */ f32 unk410;
+	/* 0x414 */ f32 unk414;
+	/* 0x418 */ f32 unk418;
+	/* 0x41C */ u8 unk41C;
+	/* 0x41D */ u8 pad41D[0x3];
+	/* 0x420 */ s32 *unk420;
+	/* 0x424 */ u8 unk424;
+	/* 0x425 */ u8 pad425[0x23];
+} Unk80157600; /* size = 0x448 */
+
+typedef struct {
+	/* 0x000 */ AnimChannelState channels[16];
+	/* 0x400 */ u8 pad400[4];
 	/* 0x404 */ void *unk404;
 	/* 0x408 */ void *unk408;
 	/* 0x40C */ s32 unk40C;

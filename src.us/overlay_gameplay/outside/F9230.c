@@ -205,7 +205,7 @@ void func_800EA2FC_F92AC(s16 arg0)
 {
 	if (arg0 >= 0x6E)
 	{
-		func_8000CDFC_D9FC(D_80157600.unk404, &D_80157600, 0x10, D_8013E5AC_14D55C[35].unk0, 1);
+		func_8000CDFC_D9FC(D_80157600.unk404, D_80157600.channels, 0x10, D_8013E5AC_14D55C[35].unk0, 1);
 		return;
 	}
 	if ((arg0 == D_80157600.unk40C) && (((Unk8007F878_404 *)D_80157600.unk404)->unkE50 != 0))
@@ -213,10 +213,10 @@ void func_800EA2FC_F92AC(s16 arg0)
 		return;
 	}
 	D_80157600.unk40C = arg0;
-	func_8000CDFC_D9FC(D_80157600.unk404, &D_80157600, 0x10, D_8013E5AC_14D55C[arg0].unk0, 1);
+	func_8000CDFC_D9FC(D_80157600.unk404, D_80157600.channels, 0x10, D_8013E5AC_14D55C[arg0].unk0, 1);
 	if (D_8013E5AC_14D55C[arg0].unk4 & 1)
 	{
-		func_8000D278_DE78(D_80157600.unk404, &D_80157600, 0x10, D_8013E5AC_14D55C[arg0].unk8);
+		func_8000D278_DE78(D_80157600.unk404, D_80157600.channels, 0x10, D_8013E5AC_14D55C[arg0].unk8);
 	}
 }
 
@@ -236,13 +236,13 @@ void func_800EA434_F93E4(void)
 	D_80157600.unk408 = func_8000C6F4_D2F4();
 	D_80157600.unk410 = 1.0f;
 	D_80157A34 = 0;
-	func_8000C790_D390(&D_80157600, D_8003BAE0_3C6E0, 0x10);
+	func_8000C790_D390(D_80157600.channels, D_8003BAE0_3C6E0, 0x10);
 	temp_zero = 0.0f;
 	D_80157600.unk40C = 0x27;
 	func_800EB534_FA4E4(&D_80157600, ANIM_DEFAULT, 7, temp_zero);
-	D_80157600.unkC = 145.0f;
-	D_80157600.unk8 = 0.0f;
-	D_80157600.unk10 = 0.0f;
+	D_80157600.channels[0].unkC = 145.0f;
+	D_80157600.channels[0].unk8 = 0.0f;
+	D_80157600.channels[0].unk10 = 0.0f;
 	D_801575D0 = 0;
 	D_80157A28 = PLAYER_STATE_FLAG_MOVING;
 	D_801575DC = (s32)D_80047948;
@@ -251,11 +251,11 @@ void func_800EA434_F93E4(void)
 	D_80157A48.unk404 = func_8000C6F4_D2F4();
 	D_80157A48.unk408 = func_8000C6F4_D2F4();
 	D_80157A48.unk410 = 1.0f;
-	func_8000C790_D390(&D_80157A48, D_8003BAE0_3C6E0, 0x10);
+	func_8000C790_D390(D_80157A48.channels, D_8003BAE0_3C6E0, 0x10);
 	D_80157E70 = 0;
-	D_80157A48.unkC = 145.0f;
-	D_80157A48.unk8 = 0.0f;
-	D_80157A48.unk10 = 0.0f;
+	D_80157A48.channels[0].unkC = 145.0f;
+	D_80157A48.channels[0].unk8 = 0.0f;
+	D_80157A48.channels[0].unk10 = 0.0f;
 	D_80157A48.unk40C = 0x27;
 	func_800EB534_FA4E4(&D_80157A48, ANIM_DEFAULT, 7, 0.0f);
 	D_801575E0.unk0 = 0;
@@ -538,8 +538,8 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		f32 temp;
 		func_800FB430_10A3E0(arg0, 0);
 
-		xDiff = D_80157600.unk8 - D_80157600.unk414;
-		zDiff = D_80157600.unk10 - D_80157600.unk418;
+		xDiff = D_80157600.channels[0].unk8 - D_80157600.unk414;
+		zDiff = D_80157600.channels[0].unk10 - D_80157600.unk418;
 		xDiff /= 4;
 		zDiff /= 4;
 
@@ -615,8 +615,8 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		func_800FB484_10A434(arg0, finalZ);
 	}
 
-	D_80157600.unk414 = D_80157600.unk8;
-	D_80157600.unk418 = D_80157600.unk10;
+	D_80157600.unk414 = D_80157600.channels[0].unk8;
+	D_80157600.unk418 = D_80157600.channels[0].unk10;
 }
 
 
@@ -660,7 +660,7 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 
 	if (turnOffset != 0) {
 		D_80052B34->unkE += turnOffset;
-		D_80157600.unk2 = 0;
+		D_80157600.channels[0].unk2 = 0;
 		shouldAnimate = 1;
 	}
 
@@ -670,15 +670,15 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 
 	if ((player->unk40C == 0x16) || (player->unk40C == 0x17)) {
 		shouldAnimate = 0;
-		D_80157600.unk0 = 0;
-		D_80157600.unk2 = 0;
-		D_80157600.unk4 = 0;
+		D_80157600.channels[0].unk0 = 0;
+		D_80157600.channels[0].unk2 = 0;
+		D_80157600.channels[0].unk4 = 0;
 	} else if (player->unk40C == 0x18) {
 		D_80052B34->unkE += 0x8000;
-		D_80157600.unk2 = 0;
+		D_80157600.channels[0].unk2 = 0;
 	} else if (player->unk40C == 0x10) {
 		D_80052B34->unkE = D_8013E5AC_14D55C[player->unk40C].unk10;
-		D_80157600.unk2 = 0;
+		D_80157600.channels[0].unk2 = 0;
 	}
 
 	if (arg1 != -1) {
@@ -688,18 +688,18 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 
 		player->unk40C = arg1;
 		if (D_8013E5AC_14D55C[arg1].unk4 & 4) {
-			func_8000D71C_E31C(player->unk404, player->unk408, (AnimChannelState *)player, 0x10,
+			func_8000D71C_E31C(player->unk404, player->unk408, player->channels, 0x10,
 				D_8013E5AC_14D55C[arg1].unk0,
 				D_8013E5AC_14D55C[D_8013E5AC_14D55C[arg1].unkC].unk0, arg3, shouldAnimate);
 		} else {
-			func_8000CDFC_D9FC(player->unk404, (AnimChannelState *)player, 0x10,
+			func_8000CDFC_D9FC(player->unk404, player->channels, 0x10,
 				D_8013E5AC_14D55C[arg1].unk0, shouldAnimate);
 		}
 
 		player->unk414 = 0.0f;
 		player->unk418 = 0.0f;
-		player->unk8 = 0.0f;
-		player->unk10 = 0.0f;
+		player->channels[0].unk8 = 0.0f;
+		player->channels[0].unk10 = 0.0f;
 	}
 }
 
@@ -788,7 +788,7 @@ s32 func_800EB9C4_FA974(s32 arg0, Unk80157600 *arg1)
 	temp_v0 = &((Unk8013E45C *)D_8013E45C_14D40C)[arg0];
 	temp_v1 = temp_v0->unkC;
 	new_var = 0;
-	if ((((temp_v0->unkC == arg1->unk298) && (temp_v0->unk10 == arg1->unk29C)) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC < (*((volatile s32 *)(&arg1->unk298)))))) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC == (-1))))
+	if ((((temp_v0->unkC == arg1->channel10.unk18) && (temp_v0->unk10 == arg1->channel10.unk1C)) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC < (*((volatile s32 *)(&arg1->channel10.unk18)))))) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC == (-1))))
 	{
 		return 1;
 	}
@@ -867,8 +867,8 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		D_801575E0.unk4 = 0;
 		D_801575E0.unkE = arg2;
 		D_801575E0.unk6 = arg0;
-		D_80157600.unk8 = 0.0f;
-		D_80157600.unk10 = 0.0f;
+		D_80157600.channels[0].unk8 = 0.0f;
+		D_80157600.channels[0].unk10 = 0.0f;
 		D_801575E0.unkA = arg1;
 		osSyncPrintf(D_80144330_1532E0, arg0, arg1, arg2);
 		D_8015760C = 145.0f;
@@ -1099,7 +1099,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 			} else {
 				animationRate = D_80157600.unk410;
 			}
-			func_8000CF4C_DB4C(D_80157600.unk404, &D_80157600, 0x10, animationRate);
+			func_8000CF4C_DB4C(D_80157600.unk404, D_80157600.channels, 0x10, animationRate);
 		} else {
 			D_80157A28 = var_a2 |= PLAYER_STATE_FLAG_MOVING;
 			D_80157A28 &= ~PLAYER_STATE_FLAG_AIMING;
@@ -1407,7 +1407,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 	f32 resultX;
 
 	if (D_8013E5AC_14D55C[D_80157600.unk40C].unk4 & 0x4000) {
-		func_80133E94_142E44((s32) (D_80157600.unkC / 4));
+		func_80133E94_142E44((s32) (D_80157600.channels[0].unkC / 4));
 	}
 	if (D_80048188 != 0) {
 		scripted = D_801575E0.unk0;
@@ -1511,7 +1511,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 					func_800FB484_10A434(arg0, resultZ);
 					temp_v0_3 = &vehicleInstances[D_80157E82];
 					sp92 = temp_v0_3->unk2 + 6 * vehicleTypes[temp_v0_3->unk1A].unk38;
-					sp90 = (s16)D_80157600.unkC + arg0->unk2;
+					sp90 = (s16)D_80157600.channels[0].unkC + arg0->unk2;
 					if (((sp92 - 0xC8) < sp90) && (sp90 < (sp92 + 0x32))) {
 						func_800E35E0_F2590(0xAA);
 						func_80001144_1D44(0x32, 0xF, 5);
@@ -1572,7 +1572,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				/* Retain X and the heights in their original temporary evaluation order. */
 				func_800FB44C_10A3FC(arg0, (f32)(temp_v0_3->unk0 +
 					(sp92 = temp_v0_3->unk2 + 6 * vehicleTypes[temp_v0_3->unk1A].unk38,
-					 sp90 = (s16)D_80157600.unkC + arg0->unk2, 0)));
+					 sp90 = (s16)D_80157600.channels[0].unkC + arg0->unk2, 0)));
 				func_800FB484_10A434(arg0, (f32) vehicleInstances[D_80052B1C].unk4);
 				if (((sp92 - 0x64) < sp90) && (sp90 < (sp92 + 0x5A))) {
 					func_800E35E0_F2590(0xAA);
@@ -1625,7 +1625,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			temp_v1 = D_80157A28 & PLAYER_STATE_FLAG_DYING;
 		}
 		if (temp_v1 == PLAYER_STATE_FLAG_DYING) {
-			func_8000CF4C_DB4C(D_80157600.unk404, &D_80157600, 0x10, D_80157600.unk410);
+			func_8000CF4C_DB4C(D_80157600.unk404, D_80157600.channels, 0x10, D_80157600.unk410);
 			return;
 		}
 		xDelta = (f32)arg0->unk1C / (f32)vehicleTypes[arg0->unk1A].hitPoints;
@@ -1837,17 +1837,17 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 	func_800EB8A4_FA854(&D_80157600, spAC);
 	if (D_8013E5AC_14D55C[D_80157600.unk40C].unk4 & 4) {
 		func_8000D8DC_E4DC((Unk8007F878_404 *) D_80157600.unk404, (Unk8007F878_404 *) D_80157600.unk408,
-			   (AnimChannelState *) &D_80157600, 0x10, spAC, D_80157600.unk410);
+			   D_80157600.channels, 0x10, spAC, D_80157600.unk410);
 	} else {
 		if (D_80157600.unk40C == 0x38) {
-			func_8000CF4C_DB4C(D_80157600.unk404, &D_80157600, 0x10, D_80157600.unk410);
+			func_8000CF4C_DB4C(D_80157600.unk404, D_80157600.channels, 0x10, D_80157600.unk410);
 		}
-		func_8000CF4C_DB4C(D_80157600.unk404, &D_80157600, 0x10, D_80157600.unk410);
+		func_8000CF4C_DB4C(D_80157600.unk404, D_80157600.channels, 0x10, D_80157600.unk410);
 	}
 	if ((arg0->unk20 & 0x1000) && (D_80157A28 & PLAYER_STATE_FLAG_STRUGGLING)) {
-		func_8000CF4C_DB4C(D_80157600.unk404, &D_80157600, 0x10, D_80157600.unk410);
+		func_8000CF4C_DB4C(D_80157600.unk404, D_80157600.channels, 0x10, D_80157600.unk410);
 	}
-	func_800EBA54_FAA04((Unk80052B40 *) arg0, D_80157600.unk40C, (AnimChannelState *) &D_80157600);
+	func_800EBA54_FAA04((Unk80052B40 *) arg0, D_80157600.unk40C, D_80157600.channels);
 	if (D_80157600.unk40C != 0) {
 		D_8013FC04_14EBB4[0] = 0.0f;
 	}
@@ -1916,10 +1916,10 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 
 			spAC.x = 0;
 			spAC.z = 0;
-			spAC.y = D_80157600.unkC * 65536.0f;
-			spA4.unk0 = D_80157600.unk2 * 8;
-			spA4.unk2 = D_80157600.unk4 * 8;
-			spA4.unk4 = D_80157600.unk0 * 8;
+			spAC.y = D_80157600.channels[0].unkC * 65536.0f;
+			spA4.unk0 = D_80157600.channels[0].unk2 * 8;
+			spA4.unk2 = D_80157600.channels[0].unk4 * 8;
+			spA4.unk4 = D_80157600.channels[0].unk0 * 8;
 
 			func_8000C81C_D41C(&spAC.x, (s16 *)&spA4, NULL, D_8005BB38);
 			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
@@ -1927,7 +1927,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
 			gSPSegment(D_8005BB2C++, 0x06, func_80011FAC_12BAC(D_8013E45C_14D40C[D_801575DC].modelDisplayList));
 
-			func_8000CC3C_D83C(&D_80157600, 0x10);
+			func_8000CC3C_D83C(D_80157600.channels, 0x10);
 		}
 		if (1) {
 			sp9C[2] = 0x100;
@@ -1980,7 +1980,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 		sp34 = 0xE;
 	}
 
-	func_800EBA54_FAA04((Unk80052B40 *) arg0, D_80157A48.unk40C, &D_80157A48);
+	func_800EBA54_FAA04((Unk80052B40 *) arg0, D_80157A48.unk40C, D_80157A48.channels);
 
 	if ((arg0->unk20 & 0x80000000) && (D_80157E78 == 0)) {
 			if (((arg0->unk20 & 0x40000000) == 0) && (D_80157E70 == 0)) {
@@ -2035,7 +2035,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 			D_80157A48.unk410
 		);
 	} else {
-		func_8000CF4C_DB4C(D_80157A48.unk404, &D_80157A48, 0x10, D_80157A48.unk410);
+		func_8000CF4C_DB4C(D_80157A48.unk404, D_80157A48.channels, 0x10, D_80157A48.unk410);
 	}
 
 	if (D_8013E5AC_14D55C[D_80157A48.unk40C].unk4 & 0x480) {
@@ -2069,14 +2069,14 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	func_800039D0_45D0(&sp5C, &sp48, &D_800311A0, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
 	sp5C.unk0 = (sp5C.unk4 = 0);
-	sp5C.unk2 = (s16)D_80157A48.unkC;
-	sp48.unk0 = D_80157A48.unk2 << 3;
-	sp48.unk2 = D_80157A48.unk4 << 3;
-	sp48.unk4 = D_80157A48.unk0 << 3;
+	sp5C.unk2 = (s16)D_80157A48.channels[0].unkC;
+	sp48.unk0 = D_80157A48.channels[0].unk2 << 3;
+	sp48.unk2 = D_80157A48.channels[0].unk4 << 3;
+	sp48.unk4 = D_80157A48.channels[0].unk0 << 3;
 	func_800039D0_45D0(&sp5C, &sp48, NULL, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
 	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
-	func_8000CC3C_D83C((AnimChannelState *)(&D_80157A48), 0x10);
+	func_8000CC3C_D83C(D_80157A48.channels, 0x10);
 	gSPDisplayList(D_8005BB2C++, modelDisplayList);
 }
 
