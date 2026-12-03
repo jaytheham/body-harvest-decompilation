@@ -14,10 +14,10 @@ Each test used a disposable copy of the same save fixture for both builds and lo
 
 | Level | Retail CPU ms | Branch CPU ms | Reduction | Starting player X/Z |
 |---|---:|---:|---:|---|
-| Java | 28.872 | 23.439 | 18.8% | −256 / 26,700 |
-| America | 31.577 | 25.686 | 18.7% | −19,840 / 13,312 |
-| Siberia | 28.170 | 22.907 | 18.7% | 14,412 / 24,576 |
-| Comet | 25.879 | 17.420 | 32.7% | 25,216 / 26,982 |
+| Java | 28.872 | 22.491 | 22.1% | −256 / 26,700 |
+| America | 31.577 | 24.825 | 21.4% | −19,840 / 13,312 |
+| Siberia | 28.170 | 21.712 | 22.9% | 14,412 / 24,576 |
+| Comet | 25.879 | 16.602 | 35.8% | 25,216 / 26,982 |
 
 Player coordinates and sampled actor types and coordinates matched at the start of each paired window. In Java the game-frame counter advanced from 314 to 354 in both builds. The CPU profiler charged 41 entries to the retail update routine and 40 to the branch at the window boundary. These tests cover the start of each outdoor level. Greece has the extended movement and combat coverage.
 
@@ -30,7 +30,8 @@ Build the US image from this branch with PowerShell. The wrapper uses the projec
 Get-FileHash build/bh.us.z64 -Algorithm SHA1
 python .cache/outside-perf/fixed.py verify build/bh.us.z64
 python .cache/outside-perf/moving.py verify-moving build/bh.us.z64
-python .cache/outside-perf/levelrun.py verify-java build/bh.us.z64 2
+Copy-Item build/bh.us.map .cache/outside-perf/verify.map
+python .cache/outside-perf/levelstable.py verify-java build/bh.us.z64 2 verify.map
 ```
 
 The drivers, local ares runner and raw captures are available under `.cache/outside-perf` and `.cache/ares-greece` in the profiling workspace. They are untracked. The Greece input file has SHA-1 `a158de98aab87aa697e7d0e5e5710b58a8ce37ef`. Each numbered report item identifies the scope of its comparison. A failed trial has no frame-time result. [Unreferenced-function audit](unreferenced-functions.md) · [Small-function audit](short-called-functions.md)
@@ -91,6 +92,8 @@ At landing, the retail control took **31.799 ms/frame** and the deletion build t
 The retail and experiment 24 screenshots differed at the final VI of the moving window despite equal player coordinates. Capturing each of the last eight fields showed why field selection matters. Retail field 112 and branch field 113 matched exactly below the top 64 scanlines, and 99.92% of the complete pixels agreed within four channel levels. At landing, retail field 114 and branch field 115 also matched exactly below the top 64 scanlines. HUD pixels differed. These pairs validate the rendered terrain and visible actors in those specific frames.
 
 26. **Vehicle-to-alien collision scans.** Limited the descending search to occupied slots when the level's type-zero definition excludes collisions with empty slots. Levels permitting collisions with flagged empty slots retain the full scan. At landing, collision self time fell from 0.359 to 0.020 ms per update and CPU preparation from 26.688 to 26.066 ms. During held-forward movement the corresponding times fell from 0.338 to 0.016 ms and from 28.869 to 28.389 ms. Both builds emitted 697.0 triangles per moving update.
+
+27. **Share terrain mesh calculations across rows and columns.** Computed each of the 18 axis positions, edge blends, ring neighbors and texture coordinates once. The mesh still samples live tile heights, lighting, water materials and wave phases. A host differential test compiled both C routines and matched all 16 bytes of 663,552 vertices across 2,048 grids, including negative scroll, wrapping and all five levels. Relative to experiment 26, median preparation fell from 26.066 to 25.423 ms at landing and from 28.389 to 27.930 ms during movement. Landing mesh self time fell from 0.242 to 0.192 ms. The moving replay ended at the retail player coordinates, −5739/−7936. On the best-aligned pairs of the last eight fields, the landing and moving images matched retail byte for byte below scanline 64. Across the whole images, 99.89% and 99.92% of pixels respectively agreed within four levels in each color channel.
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>

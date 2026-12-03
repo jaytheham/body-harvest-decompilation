@@ -1546,298 +1546,136 @@ void func_800B4D4C_C3CFC(s32 arg0) {
 }
 
 /* Build the 18x18 terrain vertex patch from the 19x19 tile ring. */
-void func_800B5090_C4040(Vtx **arg0, s32 scratch)
-{
-  u8 rowWrap;
-  u8 ringCol;
-  u8 col;
-  u8 cursor;
-  u8 mapX;
-  u8 mapY;
-  RingEntry *tileCenter;
-  union
-  {
-	u8 *color;
-	s32 value;
-  } terrain;
-  RingEntry *tileSouth;
-  RingEntry *tileNorth;
-  RingEntry *tileEast;
-  RingEntry *tileWest;
-  u8 rgb[3];
-  s32 edgeParityY;
-  s16 waveOffset;
-  s16 scrollX;
-  s16 posX;
-  s16 posY;
-  s16 posZ;
-  s16 hueX;
-  s16 hueY;
-  s16 scrollY;
-  s32 rowIndex;
-  EffectRgb *shade;
-  u8 initialRow;
-  f64 waveSin[18], waveCos[18];
-  s16 offsetX, offsetY;
-  u16 materialTile;
-  s32 materialGroup;
-  D_8014F89A = 0;
-  scrollX = D_80149434;
-  scrollY = D_80149436;
-  offsetX = scrollX < 0 ? 255 - ((scrollX + 1) % 256) : scrollX % 256;
-  offsetY = scrollY < 0 ? 255 - ((scrollY + 1) % 256) : scrollY % 256;
-  for (ringCol = 0; ringCol < 18; ringCol++) {
-    u16 phase = D_80052A8C * 900U + ((scrollX >> 8) + ringCol) * 0x58AC;
-    waveSin[ringCol] = (f32)sins(phase) / 32768.0f;
-    waveCos[ringCol] = (f32)coss(phase) / 32768.0f;
-  }
-  col = (u8)(D_8014F899 = D_80151DD8.ringX + scrollY * 0);
-  hueX = col;
-  D_8014F898 = D_80151DD8.ringY;
-  initialRow = D_8014F898;
-  cursor = initialRow;
-  D_8014F89C = D_80151DD8.mapPosX & 0xFF;
-  mapX = (u64) D_8014F89C;
-  D_8014F89D = D_80151DD8.mapPosY & 0xFF;
-  mapY = D_8014F89D;
-  for (rowWrap = 0; rowWrap < 0x12; rowWrap++)
-  {
-	u8 rowY = cursor;
-	s16 distance;
-	RingEntry *ringRow[1];
-	rowIndex = rowY;
-	shade = ((EffectRgb (*)[19]) D_80152740)[rowY];
-	for (ringCol = 0, ringRow[0] = D_80151DD8.tiles[rowY]; ringCol < 0x12; ringCol++)
-	{
-	  u8 parityMapX;
-	  scratch = (mapX - 0x80) << 8;
-	  tileCenter = &ringRow[0][col];
-	  terrain.color = tileCenter->color;
-	  edgeParityY = mapY % 2;
-	  hueX = scrollX + 0x701;
-	  posY = (s16)((mapY - 0x80) << 8);
-	  posX = scrollY + 0x701;
-	  if (col != 0x12) {
-		tileEast = &ringRow[0][col + 1];
-	  } else {
-		tileEast = &D_80151DD8.tiles[cursor][0];
-	  }
-	  if (rowIndex != 0x12)
-	  {
-		tileSouth = &D_80151DD8.tiles[rowIndex + 1][col];
-	  }
-	  else
-	  {
-		tileSouth = &D_80151DD8.tiles[0][col];
-	  }
-	  if (col != 0)
-	  {
-		tileWest = &ringRow[0][col - 1];
-	  }
-	  else
-	  {
-		tileWest = &D_80151DD8.tiles[cursor][18];
-	  }
-	  if (rowIndex != 0)
-	  {
-		tileNorth = &D_80151DD8.tiles[rowIndex - 1][col];
-	  }
-	  else
-	  {
-		tileNorth = &D_80151DD8.tiles[18][col];
-	  }
-	  if (shade[col].r != 0)
-	  {
-		scratch = (u16) (terrain.color[0] + shade[col].r);
-		if (scratch > 255)
-		  scratch = 255;
-		rgb[0] = scratch;
-		scratch = (u16) (terrain.color[1] + shade[col].g);
-		if (scratch > 255)
-		  scratch = 255;
-		rgb[1] = scratch;
-		scratch = (u16) (terrain.color[2] + shade[col].b);
-		if (scratch > 255)
-		  scratch = 255;
-		rgb[2] = scratch;
-		parityMapX = mapX;
-	  }
-	  else
-	  {
-		rgb[0] = terrain.color[0];
-		rgb[1] = terrain.color[1];
-		rgb[2] = terrain.color[2];
-		parityMapX = mapX;
-	  }
-	  scratch = parityMapX % 2;
-	  if (scratch == 1)
-	  {
-		hueX = D_8013DACC_14CA7C[0];
-	  }
-	  else
-	  {
-		hueX = D_8013DAD4_14CA84[0];
-	  }
-	  if (edgeParityY == 1)
-	  {
-		hueY = D_8013DAD0_14CA80[0];
-	  }
-	  else
-	  {
-		hueY = D_8013DAD8_14CA88[0];
-	  }
-	  posX = (mapX - 0x80) << 8;
-	  terrain.value = (tileCenter->tileType & 0x3F) << 5;
-	  posZ = terrain.value;
-	  waveOffset = offsetX;
-	  if ((scrollX + 0x701) < ((s16) ((mapX - 0x80) << 8)))
-	  {
-		posX = (posX + waveOffset) - 0x100;
-		posZ = func_800B0A10_BF9C0((tileWest->tileType & 0x3F) << 5, terrain.value, waveOffset, 0x100);
-		if (parityMapX % 2 == 1)
-		{
-		  hueX = waveOffset;
-		}
-		else
-		{
-		  hueX = 0xFF - waveOffset;
-		}
-	  }
-	  else
-		if (((s16) ((mapX - 0x80) << 8)) < (scrollX - 0x901))
-	  {
-		posX = posX + waveOffset;
-		posZ = func_800B0A10_BF9C0(terrain.value, (tileEast->tileType & 0x3F) << 5, waveOffset, 0x100);
-		if (parityMapX % 2 == 1)
-		{
-		  hueX = 0xFF - waveOffset;
-		}
-		else
-		{
-		  hueX = waveOffset;
-		}
-	  }
-	  waveOffset = offsetY;
-	  if ((scrollY + 0x701) < ((s32)posY))
-	  {
-		posY = (((s32)posY) + waveOffset) - 0x100;
-		posZ = func_800B0A10_BF9C0((tileNorth->tileType & 0x3F) << 5, posZ, waveOffset, 0x100);
-		if (edgeParityY == 1)
-		{
-		  hueY = waveOffset;
-		}
-		else
-		{
-		  hueY = 0xFF - waveOffset;
-		}
-	  }
-	  else
-		if (((s32)posY) < (scrollY - 0x901))
-	  {
-		posY = ((s32)posY) + waveOffset;
-		posZ = func_800B0A10_BF9C0(posZ, (tileSouth->tileType & 0x3F) << 5, waveOffset, 0x100);
-		if (edgeParityY == 1)
-		{
-		  hueY = 0xFF - waveOffset;
-		}
-		else
-		{
-		  hueY = waveOffset;
-		}
-	  }
-	  scratch = D_8013DADC_14CA8C[0];
-	  hueX = (hueX * 8) + scratch;
-	  hueY = (hueY * 8) + scratch;
-	  if ((posZ < (D_80222A70 - 0x46)) && (D_801493CC == 0))
-	  {
-		distance = ((D_80222A70 - posZ) - 0x46) / 10;
-		posZ -= distance * waveCos[ringCol];
-	  }
-	  if (((D_80222A70 + 0x3C) < posZ) && (D_801493CC != 0))
-	  {
-		distance = ((D_80222A70 - posZ) - 0x3C) / 20;
-		posZ -= distance * waveCos[ringCol];
-	  }
-	  materialTile = D_80052A94[posY >> 8].col[posX >> 8];
-	  terrain.value = 0;
-	  if (!(materialTile & 0x8000)) {
-		materialGroup = (D_8021F250[(posY >> 10) * 64 + (posX >> 10)] & 15) + (currentLevel - 1) * 12;
-		terrain.value = D_8003E460_3F060[materialGroup * 16 + ((materialTile >> 6) & 15)];
-	  }
-	  switch (currentLevel)
-	  {
-		case 1:
-		  if (((u8) terrain.value) == 0x10)
-		{
-		  terrain.value = 0x1E;
-		  hueX -= terrain.value * waveCos[ringCol];
-		  hueY -= terrain.value * waveSin[ringCol];
-		}
-		  break;
+typedef struct TerrainVertexAxis {
+	s16 position;
+	s16 texture;
+	s16 neighborWeight;
+	u8 ring, neighbor;
+} TerrainVertexAxis;
 
-		case 2:
-		  if ((((u8) terrain.value) == 0x15) || (((u8) terrain.value) == 0x10))
-		{
-		  scratch = ((scrollX >> 8) + ringCol) * 0x58AC;
-		  terrain.value = (((u8) terrain.value) == 0x10) ? (0x1E) : (0x50);
-		  hueX -= terrain.value * waveCos[ringCol];
-		  hueY -= terrain.value * waveSin[ringCol];
-		}
-		  break;
+/* Projection and edge blending depend on one axis at a time. Calculate
+ * each of the 18 positions once and share it across the opposite axis. */
+static void prepareVertexAxis(TerrainVertexAxis *axis, u8 map, u8 ring, s16 scroll,
+                              s16 oddTexture, s16 evenTexture) {
+	s32 i, offset, texture;
+	s16 position;
 
-		case 3:
-		  if (((u8) terrain.value) == 0x10)
-		{
-		  terrain.value = 0x1E;
-		  hueX -= terrain.value * waveCos[ringCol];
-		  hueY -= terrain.value * waveSin[ringCol];
+	offset = scroll < 0 ? 255 - ((scroll + 1) % 256) : scroll % 256;
+	for (i = 0; i < 18; i++, map++) {
+		position = (map - 128) * 256;
+		texture = (map & 1) ? oddTexture : evenTexture;
+		axis[i].ring = ring;
+		axis[i].neighbor = ring;
+		axis[i].neighborWeight = 0;
+		if (position > scroll + 0x701) {
+			position += offset - 256;
+			axis[i].neighbor = ring ? ring - 1 : 18;
+			axis[i].neighborWeight = 256 - offset;
+			texture = (map & 1) ? offset : 255 - offset;
+		} else if (position < scroll - 0x901) {
+			position += offset;
+			axis[i].neighbor = ring == 18 ? 0 : ring + 1;
+			axis[i].neighborWeight = offset;
+			texture = (map & 1) ? 255 - offset : offset;
 		}
-		  break;
-
-		case 4:
-		  if (((u8) terrain.value) == 0x10)
-		{
-		  terrain.value = 0x1E;
-		  hueX -= terrain.value * waveCos[ringCol];
-		  hueY -= terrain.value * waveSin[ringCol];
-		}
-		  break;
-
-		case 5:
-		  if ((((u8) terrain.value) == 0x10) || (((u8) terrain.value) == 0x14))
-		{
-		  terrain.value = 0x28;
-		  hueX -= terrain.value * waveCos[ringCol];
-		  hueY -= terrain.value * waveSin[ringCol];
-		}
-		  break;
-	  }
-
-	  if (D_8015273E != 0)
-	  {
-		posZ += D_8015273E * 4;
-	  }
-	  (*arg0)->v.ob[0] = posX;
-	  (*arg0)->v.ob[1] = posZ;
-	  (*arg0)->v.ob[2] = posY;
-	  (*arg0)->v.flag = 0;
-	  (*arg0)->v.tc[0] = hueX;
-	  (*arg0)->v.tc[1] = hueY;
-	  (*arg0)->v.cn[0] = rgb[0];
-	  (*arg0)->v.cn[1] = rgb[1];
-	  (*arg0)->v.cn[2] = rgb[2];
-	  (*arg0)->v.cn[3] = 0xFF;
-	  (*arg0)++;
-	  mapX++;
-	  col = (col + 1) % 0x13;
+		axis[i].position = position;
+		axis[i].texture = texture * 8 + D_8013DADC_14CA8C[0];
+		ring = ring == 18 ? 0 : ring + 1;
 	}
-
-	cursor = (cursor + 1) % 0x13;
-	mapX = D_8014F89C;
-	col = D_8014F899;
-	mapY++;
-  }
 }
+
+void func_800B5090_C4040(Vtx **output, s32 scratch) {
+	TerrainVertexAxis cols[18], rows[18];
+	f64 waveSin[18], waveCos[18];
+	s32 x, z, group, amplitude, distance, weight;
+	s32 red, green, blue;
+	u16 phase, tile;
+	u8 material;
+	s16 height, texS, texT;
+	RingEntry *ringRow, *center;
+	EffectRgb *lights;
+	Vtx *v = *output;
+
+	D_8014F89A = 0;
+	D_8014F899 = D_80151DD8.ringX;
+	D_8014F898 = D_80151DD8.ringY;
+	D_8014F89C = D_80151DD8.mapPosX;
+	D_8014F89D = D_80151DD8.mapPosY;
+	prepareVertexAxis(cols, D_8014F89C, D_8014F899, D_80149434, D_8013DACC_14CA7C[0], D_8013DAD4_14CA84[0]);
+	prepareVertexAxis(rows, D_8014F89D, D_8014F898, D_80149436, D_8013DAD0_14CA80[0], D_8013DAD8_14CA88[0]);
+	for (x = 0; x < 18; x++) {
+		phase = D_80052A8C * 900U + ((D_80149434 >> 8) + x) * 0x58AC;
+		waveSin[x] = (f32)sins(phase) / 32768.0f;
+		waveCos[x] = (f32)coss(phase) / 32768.0f;
+	}
+	for (z = 0; z < 18; z++) {
+		ringRow = D_80151DD8.tiles[rows[z].ring];
+		lights = ((EffectRgb (*)[19])D_80152740)[rows[z].ring];
+		for (x = 0; x < 18; x++, v++) {
+			center = &ringRow[cols[x].ring];
+			height = (center->tileType & 63) << 5;
+			weight = cols[x].neighborWeight;
+			if (weight) {
+				height = ((256 - weight) * height + weight * ((ringRow[cols[x].neighbor].tileType & 63) << 5)) / 256;
+			}
+			weight = rows[z].neighborWeight;
+			if (weight) {
+				height = ((256 - weight) * height + weight *
+				          ((D_80151DD8.tiles[rows[z].neighbor][cols[x].ring].tileType & 63) << 5)) / 256;
+			}
+			if (D_801493CC == 0 && height < D_80222A70 - 70) {
+				distance = (s16)((D_80222A70 - height - 70) / 10);
+				height -= distance * waveCos[x];
+			} else if (D_801493CC && height > D_80222A70 + 60) {
+				distance = (s16)((D_80222A70 - height - 60) / 20);
+				height -= distance * waveCos[x];
+			}
+			tile = D_80052A94[rows[z].position >> 8].col[cols[x].position >> 8];
+			amplitude = 0;
+			if (!(tile & 0x8000)) {
+				group = (D_8021F250[(rows[z].position >> 10) * 64 + (cols[x].position >> 10)] & 15) + (currentLevel - 1) * 12;
+				material = D_8003E460_3F060[group * 16 + ((tile >> 6) & 15)];
+				if (material == 0x10) {
+					amplitude = currentLevel == 5 ? 40 : 30;
+				} else if (currentLevel == 2 && material == 0x15) {
+					amplitude = 80;
+				} else if (currentLevel == 5 && material == 0x14) {
+					amplitude = 40;
+				}
+			}
+			texS = cols[x].texture;
+			texT = rows[z].texture;
+			if (amplitude) {
+				texS -= amplitude * waveCos[x];
+				texT -= amplitude * waveSin[x];
+			}
+			v->v.ob[0] = cols[x].position;
+			v->v.ob[1] = height + D_8015273E * 4;
+			v->v.ob[2] = rows[z].position;
+			v->v.flag = 0;
+			v->v.tc[0] = texS;
+			v->v.tc[1] = texT;
+			red = center->r;
+			green = center->g;
+			blue = center->b;
+			if (lights[cols[x].ring].r) {
+				red += lights[cols[x].ring].r;
+				green += lights[cols[x].ring].g;
+				blue += lights[cols[x].ring].b;
+				if (red > 255) red = 255;
+				if (green > 255) green = 255;
+				if (blue > 255) blue = 255;
+			}
+			v->v.cn[0] = red;
+			v->v.cn[1] = green;
+			v->v.cn[2] = blue;
+			v->v.cn[3] = 255;
+		}
+	}
+	*output = v;
+}
+
+
 
 s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg5) {
 
