@@ -518,8 +518,34 @@ segments:
       - [0x196DE0, .rodata, overlay_level/greece/18D7E0]
 
   - name: overlay_level_greece_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x196F70
+    decoded_members:
+      - name: terrain_textures
+        start: 0x1B4070
+        end: 0x1DDF8A
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x1DDF8C # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x1DDF8C
+        end: 0x1DF28A
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x1DF290
+        end: 0x1E40A3
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x1E40A4
     subsegments:
       - [0x196F70, bin, overlay_level/greece/height_map] #mio0
       - [0x1AC280, bin, overlay_level/greece/texture_map] #mio0
@@ -585,8 +611,34 @@ segments:
       - [0x1F9A60, .rodata, overlay_level/java/1ED9E0]
 
   - name: overlay_level_java_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x1F9CC0
+    decoded_members:
+      - name: terrain_textures
+        start: 0x218890
+        end: 0x24467F
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x244680 # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x244680
+        end: 0x245A32
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x245A40
+        end: 0x24AC36
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x24AC38
     subsegments:
       - [0x1F9CC0, bin, overlay_level/java/java_height_map] #mio0
       - [0x211454, bin, overlay_level/java/java_texture_map] #mio0
@@ -652,8 +704,34 @@ segments:
       - [0x260430, .rodata, overlay_level/america/254410]
 
   - name: overlay_level_america_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x260570
+    decoded_members:
+      - name: terrain_textures
+        start: 0x27DC30
+        end: 0x2A99E3
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x2A99E4 # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x2A99E4
+        end: 0x2AAC94
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x2AACA0
+        end: 0x2AD892
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x2AD894
     subsegments:
       - [0x260570, bin, overlay_level/america/america_height_map] #mio0
       - [0x275DE8, bin, overlay_level/america/america_texture_map] #mio0
@@ -719,8 +797,34 @@ segments:
       - [0x2C52C0, .rodata, overlay_level/siberia/2B7100]
 
   - name: overlay_level_siberia_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x2C54C0
+    decoded_members:
+      - name: terrain_textures
+        start: 0x2DDC40
+        end: 0x30A637
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x30A638 # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x30A638
+        end: 0x30B87B
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x30B880
+        end: 0x30F675
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x30F678
     subsegments:
       - [0x2C54C0, bin, overlay_level/siberia/height_map] #mio0
       - [0x2D69A0, bin, overlay_level/siberia/texture_map] #mio0
@@ -786,8 +890,34 @@ segments:
       - [0x32BB80, .rodata, overlay_level/comet/318E20]
 
   - name: overlay_level_comet_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x32BD80
+    decoded_members:
+      - name: terrain_textures
+        start: 0x343050
+        end: 0x3684BC
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x3684BC # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x3684BC
+        end: 0x36970C
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x369710
+        end: 0x36D000
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x36D000
     subsegments:
       - [0x32BD80, bin, overlay_level/comet/comet_height_map] #mio0
       - [0x33CC00, bin, overlay_level/comet/comet_texture_map] #mio0
@@ -842,8 +972,36 @@ segments:
       - [0x3767B8, bin, Padding_0x3767B8]
 
   - name: hud_icons
-    type: bin
+    type: bh_mio0_bank
     start: 0x3767C0
+    decoded_members:
+      - name: hud_atlas
+        start: 0x3767C0
+        end: 0x379553
+        count: 25
+        stride: 0x240
+        format: ci8
+        width: 24
+        height: 24
+        palette_rom: 0x379554
+      - name: font_atlas
+        start: 0x379690
+        end: 0x37EB8C
+        count: 432
+        stride: 0x80
+        format: ci4
+        width: 16
+        height: 16
+        palette_rom: 0x37EB8C
+      - name: message_icon_atlas
+        start: 0x37EBD0
+        end: 0x37F5E2
+        count: 6
+        stride: 0x240
+        format: ci8
+        width: 24
+        height: 24
+        palette_rom: 0x37F5E4
     subsegments:
       - [0x3767C0, bin, icons] # MIO0 HuD icons, weapons, pause menu
       - [0x379554, bin, icons_palette] # MIO0
@@ -1212,16 +1370,163 @@ segments:
   - [0x770C70, bin, boss_models]
   - [0x791C20, bin, misc_interior_models]
   - [0x7A4400, bin, greece_interior_models]
-  - [0x7E6E50, bin, greece_interior_textures] # MIO0
+  - name: greece_interior_textures
+    type: bh_mio0_bank
+    start: 0x7E6E50
+    decoded_members:
+      - name: room_textures
+        start: 0x7E6E50
+        end: 0x7F9530
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01800, room_0_group_0, [32, 16, 16, 16, 16, 32]]
+          - [0x01800, 0x03000, room_0_group_1, [32, 16, 16, 16, 16, 32]]
+          - [0x03000, 0x04800, room_0_group_2, [32, 16, 16, 16, 16, 32]]
+          - [0x04800, 0x06000, room_0_group_3, [32, 16, 16, 16, 16, 32]]
+          - [0x06000, 0x07800, room_0_group_4, [32, 16, 16, 16, 16, 32]]
+          - [0x07800, 0x09000, room_0_group_5, [32, 16, 16, 16, 16, 32]]
+          - [0x09000, 0x0A000, room_1_group_0, [32, 16, 16, 16, 16]]
+          - [0x0A000, 0x0B000, room_1_group_1, [32, 16, 16, 16, 16]]
+          - [0x0B000, 0x0C000, room_1_group_2, [32, 16, 16, 16, 16]]
+          - [0x0C000, 0x0D000, room_1_group_3, [32, 16, 16, 16, 16]]
+          - [0x0D000, 0x0E000, room_1_group_4, [32, 16, 16, 16, 16]]
+          - [0x0E000, 0x0F000, room_1_group_5, [32, 16, 16, 16, 16]]
+          - [0x0F000, 0x10000, room_2_group_0, [16, 16, 32, 16, 16]]
+          - [0x10000, 0x11000, room_2_group_1, [16, 16, 32, 16, 16]]
+          - [0x11000, 0x12000, room_2_group_2, [16, 16, 32, 16, 16]]
+          - [0x12000, 0x13000, room_2_group_3, [16, 16, 32, 16, 16]]
+          - [0x13000, 0x14000, room_2_group_4, [16, 16, 32, 16, 16]]
+          - [0x14000, 0x15000, room_2_group_5, [16, 16, 32, 16, 16]]
+          - [0x15000, 0x16000, room_3_group_0, [32, 16, 16, 16, 16]]
+          - [0x16000, 0x17000, room_3_group_1, [32, 16, 16, 16, 16]]
+          - [0x17000, 0x18000, room_3_group_2, [32, 16, 16, 16, 16]]
+          - [0x18000, 0x19000, room_3_group_3, [32, 16, 16, 16, 16]]
+          - [0x19000, 0x1A000, room_3_group_4, [32, 16, 16, 16, 16]]
+          - [0x1A000, 0x1B000, room_3_group_5, [32, 16, 16, 16, 16]]
+          - [0x1B000, 0x1C600, room_4_group_0, [32, 16, 16, 16, 32]]
+          - [0x1C600, 0x1DC00, room_4_group_1, [32, 16, 16, 16, 32]]
+          - [0x1DC00, 0x1F200, room_4_group_2, [32, 16, 16, 16, 32]]
+          - [0x1F200, 0x20800, room_4_group_3, [32, 16, 16, 16, 32]]
+          - [0x20800, 0x21E00, room_4_group_4, [32, 16, 16, 16, 32]]
+          - [0x21E00, 0x23400, room_4_group_5, [32, 16, 16, 16, 32]]
+          - [0x23400, 0x24000, room_5_group_0, [32, 16, 16]]
   - [0x7F9530, bin, java_interior_models]
-  - [0x83B9B0, bin, java_interior_textures] # MIO0
+  - name: java_interior_textures
+    type: bh_mio0_bank
+    start: 0x83B9B0
+    decoded_members:
+      - name: room_textures
+        start: 0x83B9B0
+        end: 0x8463CF
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
+          - [0x02000, 0x03000, room_0_group_2, [16, 16, 32, 16, 16]]
+          - [0x03000, 0x04000, room_1_group_0, [16, 16, 32, 16, 16]]
+          - [0x04000, 0x05000, room_1_group_1, [16, 16, 32, 16, 16]]
+          - [0x05000, 0x06000, room_1_group_2, [16, 16, 32, 16, 16]]
+          - [0x06000, 0x07000, room_1_group_3, [16, 16, 32, 16, 16]]
+          - [0x07000, 0x08000, room_1_group_4, [16, 16, 32, 16, 16]]
+          - [0x08000, 0x09000, room_1_group_5, [16, 16, 32, 16, 16]]
+          - [0x09000, 0x0A200, room_2_group_0, [16, 16, 32, 16, 16, 16]]
+          - [0x0A200, 0x0B400, room_2_group_1, [16, 16, 32, 16, 16, 16]]
+          - [0x0B400, 0x0C600, room_2_group_2, [16, 16, 32, 16, 16, 16]]
+          - [0x0C600, 0x0D800, room_2_group_3, [16, 16, 32, 16, 16, 16]]
+          - [0x0D800, 0x0EA00, room_2_group_4, [16, 16, 32, 16, 16, 16]]
+          - [0x0EA00, 0x0FC00, room_2_group_5, [16, 16, 32, 16, 16, 16]]
+          - [0x0FC00, 0x10C00, room_3_group_0, [16, 16, 32, 16, 16]]
+          - [0x10C00, 0x11C00, room_3_group_1, [16, 16, 32, 16, 16]]
+          - [0x11C00, 0x12C00, room_3_group_2, [16, 16, 32, 16, 16]]
+          - [0x12C00, 0x13C00, room_3_group_3, [16, 16, 32, 16, 16]]
+          - [0x13C00, 0x14C00, room_3_group_4, [16, 16, 32, 16, 16]]
+          - [0x14C00, 0x15800, room_5_group_0, [32, 16, 16]]
   - [0x8463D0, bin, america_interior_models]
-  - [0x88BE20, bin, america_interior_textures] # MIO0
+  - name: america_interior_textures
+    type: bh_mio0_bank
+    start: 0x88BE20
+    decoded_members:
+      - name: room_textures
+        start: 0x88BE20
+        end: 0x898450
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        # The last 16x16 in set 2 matches Siberia set 4 at group offset 0x1000.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
+          - [0x02000, 0x03000, room_0_group_2, [16, 16, 32, 16, 16]]
+          - [0x03000, 0x04000, room_0_group_3, [16, 16, 32, 16, 16]]
+          - [0x04000, 0x05000, room_0_group_4, [16, 16, 32, 16, 16]]
+          - [0x05000, 0x06000, room_0_group_5, [16, 16, 32, 16, 16]]
+          - [0x06000, 0x07000, room_1_group_0, [16, 16, 32, 16, 16]]
+          - [0x07000, 0x08000, room_1_group_1, [16, 16, 32, 16, 16]]
+          - [0x08000, 0x09000, room_1_group_2, [16, 16, 32, 16, 16]]
+          - [0x09000, 0x0A000, room_1_group_3, [16, 16, 32, 16, 16]]
+          - [0x0A000, 0x0B200, room_2_group_0, [16, 16, 32, 16, 16, 16]]
+          - [0x0B200, 0x0C400, room_2_group_1, [16, 16, 32, 16, 16, 16]]
+          - [0x0C400, 0x0D600, room_2_group_2, [16, 16, 32, 16, 16, 16]]
+          - [0x0D600, 0x0E800, room_2_group_3, [16, 16, 32, 16, 16, 16]]
+          - [0x0E800, 0x0FA00, room_2_group_4, [16, 16, 32, 16, 16, 16]]
+          - [0x0FA00, 0x10C00, room_2_group_5, [16, 16, 32, 16, 16, 16]]
+          - [0x10C00, 0x11C00, room_3_group_0, [16, 16, 32, 16, 16]]
+          - [0x11C00, 0x12C00, room_3_group_1, [16, 16, 32, 16, 16]]
+          - [0x12C00, 0x13C00, room_3_group_2, [16, 16, 32, 16, 16]]
+          - [0x13C00, 0x14C00, room_3_group_3, [16, 16, 32, 16, 16]]
+          - [0x14C00, 0x15C00, room_3_group_4, [16, 16, 32, 16, 16]]
+          - [0x15C00, 0x16C00, room_3_group_5, [16, 16, 32, 16, 16]]
+          - [0x16C00, 0x17C00, room_3_group_6, [16, 16, 32, 16, 16]]
+          - [0x17C00, 0x19400, room_4_group_0, [16, 16, 32, 16, 32, 16]]
+          - [0x19400, 0x1AC00, room_4_group_1, [16, 16, 32, 16, 32, 16]]
+          - [0x1AC00, 0x1C400, room_4_group_2, [16, 16, 32, 16, 32, 16]]
+          - [0x1C400, 0x1D000, room_5_group_0, [32, 16, 16]]
   - [0x898450, bin, siberia_interior_models]
-  - [0x8D9D80, bin, siberia_interior_textures] # MIO0
+  - name: siberia_interior_textures
+    type: bh_mio0_bank
+    start: 0x8D9D80
+    decoded_members:
+      - name: room_textures
+        start: 0x8D9D80
+        end: 0x8E4084
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
+          - [0x02000, 0x03000, room_0_group_2, [16, 16, 32, 16, 16]]
+          - [0x03000, 0x04000, room_0_group_3, [16, 16, 32, 16, 16]]
+          - [0x04000, 0x05000, room_1_group_0, [16, 16, 32, 16, 16]]
+          - [0x05000, 0x06000, room_1_group_1, [16, 16, 32, 16, 16]]
+          - [0x06000, 0x07000, room_1_group_2, [16, 16, 32, 16, 16]]
+          - [0x07000, 0x08000, room_1_group_3, [16, 16, 32, 16, 16]]
+          - [0x08000, 0x09000, room_2_group_0, [16, 16, 32, 16, 16]]
+          - [0x09000, 0x0A000, room_2_group_1, [16, 16, 32, 16, 16]]
+          - [0x0A000, 0x0B000, room_2_group_2, [16, 16, 32, 16, 16]]
+          - [0x0B000, 0x0C000, room_2_group_3, [16, 16, 32, 16, 16]]
+          - [0x0C000, 0x0D000, room_3_group_0, [16, 16, 32, 16, 16]]
+          - [0x0D000, 0x0E000, room_3_group_1, [16, 16, 32, 16, 16]]
+          - [0x0E000, 0x0F000, room_3_group_2, [16, 16, 32, 16, 16]]
+          - [0x0F000, 0x10200, room_4_group_0, [16, 16, 32, 16, 16, 16]]
+          - [0x10200, 0x11400, room_4_group_1, [16, 16, 32, 16, 16, 16]]
+          - [0x11400, 0x12600, room_4_group_2, [16, 16, 32, 16, 16, 16]]
+          - [0x12600, 0x13800, room_4_group_3, [16, 16, 32, 16, 16, 16]]
+          - [0x13800, 0x14400, room_5_group_0, [32, 16, 16]]
   # The 12-byte Comet bank header at 0x8E4084 precedes the DMA payload.
   - [0x8E4090, bin, comet_interior_models]
-  - [0x8F3850, bin, comet_interior_textures] # MIO0
+  - name: comet_interior_textures
+    type: bh_mio0_bank
+    start: 0x8F3850
+    decoded_members:
+      - name: room_textures
+        start: 0x8F3850
+        end: 0x8F4956
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
   - [0x8F4960, bin, animation_data]
   - [0x94D3A0, bin, cutscene_camera_records]
   # Five 0x1600-byte portraits: Daisy, Black Adam, Robot Helper, Tortured Daisy, Greece Pilot.
