@@ -440,8 +440,8 @@ the wrong address (see "Symbol renames (eu_ collisions)" in
   reported header and boot 99.4% identical and the non-frontend overlays
   91.8-98.8% identical word-for-word. Not recomputed in this pass; the tool
   covers core only.
-- **`LoadAndPlayLevels` is auto-named on both sides**, so the "largely
-  rewritten" attribution rests on byte comparison rather than a name match.
+- **`LoadAndPlayLevels` (`func_80006DDC_79DC`) had only its placeholder name on both sides** when this was
+  measured, so the "largely rewritten" attribution rests on byte comparison rather than a name match.
 
 ## Naming PAL functions
 
