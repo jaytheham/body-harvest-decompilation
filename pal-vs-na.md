@@ -128,27 +128,13 @@ immediates differ, which is ordinary relocation, and relocation lives in
 linker should produce version-correct output for both. Only
 `func_80006DDC_79DC` genuinely needs a PAL-specific body.
 
-The end state the maintainer has stated is one source tree in which the few
-differences between the versions are switched by `#ifdef`. `src.us` is expected
-to be renamed `src` later; that has not happened, and until it does `src.us` is
-treated as that tree: the C under `src.us/core` is compiled for both versions,
-and `src.eu` holds only what exists in the PAL release alone.
+Both ROMs use the C source tree under `src/`. Version conditionals select
+the code and data that differ between them.
 
-### The mechanism works
+### Source paths in splat
 
-`splat` resolves a `c` subsegment as `src_path / name`, where `name` is the
-third yaml element verbatim, so a traversing name reaches across trees. `bh.eu.yaml`
-has `src_path: src.eu` and names every shared core segment that way, while
-`bh.us.yaml` names the same segments `core/<File>`, for example:
-
-```yaml
-- [0x53D0, c, ../src.us/core/53D0]     # bh.eu.yaml: resolves to src.us/core/53D0.c
-- [0x53D0, c, core/53D0]               # bh.us.yaml: resolves to src.us/core/53D0.c
-```
-
-The extract and compile both resolve the file correctly. Nothing in splat needs
-patching for this, though at scale a per-subsegment source root in `out_path()`
-would be tidier than `..` paths in the config.
+Both YAML configurations set `src_path: src`. For example, the subsegment
+`[0x53D0, c, core/53D0]` resolves to `src/core/53D0.c` for either ROM.
 
 ### Symbol declarations, not the C
 
@@ -160,10 +146,8 @@ now, and the file is shared.
 
 ### Which files can share today
 
-All 23 NA core C files are shared: each exists once, in `src.us/core/`, and
-the EU build compiles that same file with `-DVERSION_EU`. `src.eu` holds no
-core C file, and `bh.us.yaml` (as `core/<File>`) and `bh.eu.yaml` (as
-`../src.us/core/<File>`) name the same 23 files. Seventeen contain no
+All 23 NA core C files are shared: each exists once, in `src/core/`, and
+the EU build compiles that same file with `-DVERSION_EU`. Both configurations name the same core files. Seventeen contain no
 `#pragma GLOBAL_ASM`, and fifteen of those no per-version text at all
 (`12C80.c` needed no `#ifdef`). `loader.c` keeps its ten tables of ROM offsets
 and overlay addresses under `VERSION_US` / `VERSION_EU`, because EU moves the
@@ -179,18 +163,17 @@ addresses in `undefined_syms.eu.txt`.
 
 ### Sharing an overlay file
 
-The files that PAL shares outside core are listed in `shared_overlay_files.txt`, the one list that the Makefile,
-`tools/native_build.py` and the tools read: both halves of the frontend overlay (`40720.c` and `52690.c`) and the one C file of each
+The files that PAL shares outside core are listed in `shared_overlay_files.txt`, the one list that the Makefile and progress tools read: both halves of the frontend overlay (`40720.c` and `52690.c`) and the one C file of each
 of the five level overlays, and every file of the inside and the outside overlay (the outside one has four data-only files).
 `tests/shared_files_check.sh` checks that the list agrees with `bh.eu.yaml`, which names each of
-them as `../src.us/<file>`, and with the other places that use it.
+them relative to `src/`, and with the other places that use it.
 
 Inside an overlay the PAL shift is not one number, so the PAL address of every name is read from the paired instructions
 and not added to the NTSC one. The code of `52690.c` is 0x7C0 after the NTSC code and its read-only data 0xB60 after. A level
 overlay is 0xB60 after in the ROM and 0x40 after in memory; the pointers in its data are +0x40 into the level and +0x30 into the
 first part of the gameplay overlays, and what it reads from core is +0x30.
 
-The steps, for a file that exists once as C in `src.us` and once as a stub file in `src.eu` (one stub function per NTSC function):
+The following steps describe how the overlay files were shared.
 
 1. `python tools/overlay_pairs.py --us-dir <dir> --eu-dir <stub dir> --us-obj <object>` pairs the functions and compares them
    (`--align auto` pairs by opcode sequence when the PAL stub has a function more or less). It prints NAME lines (the file's
@@ -200,9 +183,8 @@ The steps, for a file that exists once as C in `src.us` and once as a stub file 
    by name, because PAL has a libultra or core function that NTSC names under its `func_<address>` label, and the address
    that the call reaches is checked by DELTAS and CONFLICT). A DIFF function needs a PAL-only
    definition; none of the six files has one.
-2. `bh.eu.yaml`: the stub's `c` entry becomes `../src.us/<file>`, with `.data` and `.rodata` entries at the PAL offsets where
-   `bh.us.yaml` has them; delete the stub file under `src.eu`; add the file to `shared_overlay_files.txt`. The Makefile and
-   `tools/native_build.py` derive the C file list, the build directory and the `--asm-root` directory from that list.
+2. `bh.eu.yaml`: the `c` entry names the file relative to `src/`, with `.data` and `.rodata` entries at the PAL offsets where
+   `bh.us.yaml` has them; add the file to `shared_overlay_files.txt`. Make reads the list directly and the native build reads the generated linker script.
 3. `symbol_addrs.eu.txt`: the NAME lines, each with `// type:func rom:0x<PAL ROM offset>`. The `rom:` is needed because the
    overlays share one vram range; without it splat does not apply the name, the PAL assembly of a `GLOBAL_ASM` function keeps
    its auto-name, and the pragma finds no file. `undefined_syms.eu.txt`: the PIN lines, and a pin to its own address for every
@@ -221,7 +203,7 @@ What went wrong the first time, so that it is not repeated:
   and does not define, at the address the name encodes, and it is linked after `undefined_syms.eu.txt`, so it wins. A shared
   file that uses the NTSC name `D_80157F94` then reads the PAL variable at 0x80157F94, not the one at 0x80157FC4.
   `tools/gen_eu_symbol_collisions.py` tags the colliding PAL labels `eu_`. It must read the objects of every shared file; it
-  read only `src.us/core` at first, and the level file read core variables at their NTSC addresses until it read them all.
+  read only `src/core` at first, and the level file read core variables at their NTSC addresses until it read them all.
 - One NTSC name for two functions. The overlays share a vram range, so the NTSC decomp can use one name for a function of each:
   the america level calls `func_8008EB20_5EFD0`, and the frontend file defines it. In PAL they are at different addresses
   (0x8008EB50 and 0x8008F2E0), and a pin for one overrides the definition of the other (the frontend's calls went to the wrong
@@ -236,7 +218,7 @@ What went wrong the first time, so that it is not repeated:
 
 ### A shared file whose PAL code or data differs
 
-The frontend's first half (`src.us/overlay_gameplay/frontend/40720.c`) is shared although PAL differs from NTSC in four functions
+The frontend's first half (`src/overlay_gameplay/frontend/40720.c`) is shared although PAL differs from NTSC in four functions
 and in its read-only data (the build date and version string, the publisher notice, and the end-screen text in three languages).
 What it needed beyond the steps above, all inside version conditionals so that the NTSC build is unchanged:
 
@@ -309,10 +291,10 @@ assembly of the version it is building:
 ```
 
 - The pragma names the NA extraction (`asm/nonmatchings/core/<File>/`). The EU
-  build passes `--asm-root asm/nonmatchings/core=asm.eu/src.us/core` to
+  build passes `--asm-root asm=asm.eu` to
   `tools/asm-processor/asm_processor.py` (in `tools/native_build.py` for
   `--version eu` and in the Makefile for `VERSION=eu`), which replaces the
-  leading `asm/nonmatchings/core` of every pragma path with `asm.eu/src.us/core`
+  leading `asm` of every pragma path with `asm.eu`
   before it opens the file. The option takes a `SOURCE=DESTINATION` pair, and
   SOURCE may have several components, so the shared C keeps the pragma form it
   has always had. US passes nothing. The option refuses a destination directory
@@ -353,13 +335,8 @@ assembly of the version it is building:
   the stamp too, and the next real `make` then rebuilds the objects.
   `tools/native_build.py` gets the same effect from its configuration
   fingerprint, which digests `native_build.py` and `asm_processor.py`.
-- The asm path follows from the yaml name. `bh.us.yaml` names the subsegment
-  `core/E830`, so splat writes its functions to `asm/nonmatchings/core/E830/`,
-  the directory the pragma names. `bh.eu.yaml` names it `../src.us/core/E830`,
-  so splat writes the EU functions to `asm.eu/src.us/core/E830/` (the `..` is
-  dropped, and the directory is not under `nonmatchings` or `matchings`). That
-  difference is what `--asm-root asm/nonmatchings/core=asm.eu/src.us/core`
-  bridges.
+- Both configs name the subsegment `core/E830`. The EU build passes
+  `--asm-root asm=asm.eu` so its pragmas read the PAL extraction.
 - The function has the NA name in both extractions, because `symbol_addrs.eu.txt`
   names the EU function after NA. splat classifies a function by the pragma's
   file name and ignores its directory (`C_GLOBAL_ASM_IDO_RE`), so one pragma
@@ -385,7 +362,7 @@ each named once. One more pragma sits in `53F0.c`: `func_80006DDC_79DC` is the
 one function that really differs in PAL, so its NA C body sits under
 `#if defined(VERSION_US)` and its pragma under `#elif defined(VERSION_EU)`; NA
 compiles it from C and EU from assembly. That pragma also names `asm/nonmatchings/core/`, which
-the EU build maps to `asm.eu/src.us/core/`. In `1050` every function sits at the same
+the EU build maps to `asm.eu/nonmatchings/core/`. In `1050` every function sits at the same
 address in both ROMs; the others move by the shift map at the top of
 `docs/pal-na-diff.txt`.
 
@@ -400,7 +377,7 @@ ROMs and has a single initialiser.
 
 Two tools, `eu_symbol_pairs.py` and `share_core_file.py`, did the mechanical
 part of sharing the last four files. They ran on a core file that existed once
-per version (an NA source under `src.us/` and an EU stub under `src.eu/`, each
+per version (an NA source under the former `src.us/` and an EU stub under `src.eu/`, each
 in a `core` directory). They were removed, with their tests
 (`eu_symbol_pairs_check.sh` and `share_core_file_check.sh`), once the last core
 file was converted: none is left to run them on, and the tests could only run
@@ -411,7 +388,7 @@ exit with status 1. They need a tree where the file still exists once per
 version; at 87f42bd4d (the PR 423 head before these six were shared) six core
 files do (`1050`, `17EE0`, `1B060`, `53F0`, `AD60` and `E830`), and the headers
 of the two tests name a worktree at that commit. The tools hard-code the
-core layout (the `core` directories under `src.us/` and `src.eu/`,
+core layout (the `core` directories under the former `src.us/` and `src.eu/`,
 `asm/nonmatchings/core` and the `core/` entries of both yamls), so using them on
 an overlay file would mean changing them; `tools/overlay_pairs.py` is the tool for the overlay files (previous section). What they did, as the record of the
 method:
@@ -426,7 +403,7 @@ method:
   EU's names. A pair whose instruction counts differ was a `PROBLEM`; that is
   how `func_80006DDC_79DC` showed up.
 - `share_core_file.py <File> [--jtbl-shift SHIFT] [--pal-only FUNCTION]` did the
-  mechanical conversion. With the NA source staying in `src.us/core/` and every
+  mechanical conversion. With the NA source staying in `src/core/` and every
   pragma keeping its `asm/nonmatchings/core/<File>/` form (no `#if` is added),
   what remains is the `git rm` of the EU stub and the `c`, `.data` and `.rodata`
   entries of `bh.eu.yaml` pointed at `../src.us/core/<File>` (EU's `data` and
@@ -442,7 +419,7 @@ method:
   `tools/eu_collisions_build.py` generates, or the generator deletes them), both
   versions were extracted, the US version was rebuilt, and only then was
   `tools/eu_collisions_build.py` run, which reads the US objects under
-  `build/src.us/core/`; on a stale US tree it binds EU references to the wrong
+  `build/src/core/`; on a stale US tree it binds EU references to the wrong
   address without an error.
 
 When a function in a shared file is later matched, keep the C body once and
@@ -488,11 +465,8 @@ The EU ROM builds and matches byte-for-byte on Windows:
 build.eu/bh.eu.z64: OK   sha1 67750E2E7AB46FEDF65A271AB7F4C7AAD92AE355
 ```
 
-Core is split into per-file `c`/`data`/`rodata`/`asm` subsegments. The EU tree
-has 29 C files of its own under `src.eu/` (libultra and the three gameplay
-overlays, none for core), made of `GLOBAL_ASM` stubs and two empty functions;
-every core C file in the EU build is a shared file in `src.us/core/` (see
-"Which files can share today" above).
+Both builds compile core from `src/core/`. The EU build also compiles the
+files in `shared_overlay_files.txt`, including the overlays and `libultra/sl.c`.
 
 ## Tooling notes
 
@@ -511,10 +485,10 @@ every core C file in the EU build is a shared file in `src.us/core/` (see
   targets must resolve across object files. NTSC keeps its jump tables in C, so
   its jump-table labels stay local and add no FUNC symbols to `build/bh.us.elf`.
 - `shared_overlay_files.txt` is the single list of the overlay files that PAL shares. Do not copy it into another file:
-  the Makefile (`grep`), `tools/native_build.py`, `tools/decomp_common.py` (`shared_overlay_files()`), `tools/progress.py`
-  (`eu_source_roots()`), `tools/function_inventory.py` and `tools/gen_eu_symbol_collisions.py` read it, and
+  the Makefile (`grep`), `tools/decomp_common.py` (`shared_overlay_files()`), `tools/progress.py`
+  (`eu_source_roots()`), `tools/gen_eu_symbol_collisions.py` read it, and
   `tests/shared_files_check.sh` fails when it disagrees with `bh.eu.yaml`.
 - `tools/overlay_pairs.py` has `tests/overlay_pairs_check.sh`; `tests/asm_root_check.sh` covers the `--asm-root` mapping,
-  including the sub-directory form that the shared files use; `tests/progress_eu_check.sh` covers the PAL progress count.
+  including subdirectory mappings; `tests/progress_eu_check.sh` covers the PAL progress count.
 - asm-processor's minimum function size is **2 instructions** for `-O2` without
   `-framepointer`, not 5. Only one-instruction GLOBAL_ASM blocks are rejected.
