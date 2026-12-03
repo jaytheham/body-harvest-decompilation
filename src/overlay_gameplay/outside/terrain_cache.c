@@ -5,3 +5,4 @@ TerrainPointTest terrainPointTests[512];
 TerrainVisibilityGrid terrainVisibilityGrid;
 TerrainBaseColors terrainBaseColors;
 WaterVisibilityGrid waterVisibilityGrid;
+GroundCommands groundCommands;

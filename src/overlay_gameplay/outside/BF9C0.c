@@ -1905,6 +1905,52 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 	return visible;
 }
 
+/* The ground and road passes load the same 32 by 64 CI8 format. Only
+ * the source image address changes between buckets. */
+static const Gfx groundTextureSetup[] = {
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, G_TX_LOADTILE,
+	            0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0),
+	gsDPLoadSync(),
+	gsDPLoadBlock(G_TX_LOADTILE, 0, 0, ((32 * 64 + G_IM_SIZ_8b_INCR) >> G_IM_SIZ_8b_SHIFT) - 1,
+	              CALC_DXT(32, G_IM_SIZ_8b_BYTES)),
+	gsDPPipeSync(),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, G_TX_RENDERTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0),
+	gsDPSetTileSize(G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 63 << G_TEXTURE_IMAGE_FRAC),
+	gsSPEndDisplayList()
+};
+
+static void loadGroundTexture(u8 *image) {
+	gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, K0_TO_PHYS(image));
+	gSPDisplayList(D_8005BB2C++, groundTextureSetup);
+}
+
+static void prepareGroundCommands(void) {
+	s32 shape, width, stride, cell, order, i;
+	if (groundCommands.ready) {
+		return;
+	}
+	for (shape = 0; shape < 5; shape++) {
+		width = shape == 4 ? 4 : shape + 1;
+		stride = width + 1;
+		for (cell = 0; cell < 4 * width; cell++) {
+			order = 4 + (cell / width) * stride + cell % width;
+			if (shape == 4) {
+				/* The 4x3 edge block uses a different leading vertex. */
+				gSP2Triangles(&groundCommands.triangles[shape][cell], order, order + stride, order + 1, 0,
+				              order + 1, order + stride, order + stride + 1, 0);
+			} else {
+				gSP2Triangles(&groundCommands.triangles[shape][cell], order + 1, order, order + stride, 0,
+				              order + 1, order + stride, order + stride + 1, 0);
+			}
+		}
+	}
+	for (i = 0; i < 8; i++) {
+		gDPSetTile(&groundCommands.tiles[i], G_IM_FMT_CI, G_IM_SIZ_8b, 4, (i & 1) * 128, G_TX_RENDERTILE,
+		           0, (i >> 1) & 1, 5, 0, (i >> 2) & 1, 5, 0);
+	}
+	groundCommands.ready = 1;
+}
+
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
 void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility) {
 	s32 width = right - left;
@@ -1913,7 +1959,8 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 	u8 counts[8] = {0};
 	u16 tiles[8][16];
 	u8 orders[8][16];
-	s32 bucket, index, x, y, order, mapIndex;
+	s32 bucket, index, x, y, mapIndex;
+	s32 shape = width == 4 && height == 3 ? 4 : width - 1;
 	u16 tile;
 	s32 tileState;
 	s32 visibilityMode;
@@ -1939,35 +1986,23 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 			bucket = (tile >> 7) & 7;
 			index = counts[bucket]++;
 			tiles[bucket][index] = tile;
-			orders[bucket][index] = 4 + y * stride + x;
+			orders[bucket][index] = y * width + x;
 		}
 	}
 	for (bucket = 0; bucket < 8; bucket++) {
 		if (!counts[bucket]) {
 			continue;
 		}
-		gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(&D_80224E80[(palette * 8 + bucket) * 2048]),
-		                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
-		                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		loadGroundTexture(&D_80224E80[(palette * 8 + bucket) * 2048]);
 		tileState = -1;
 		for (index = 0; index < counts[bucket]; index++) {
 			tile = tiles[bucket][index];
 			if ((tile & 0x6040) != tileState) {
 				gDPTileSync(D_8005BB2C++);
-				gDPSetTile(D_8005BB2C++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((tile >> 6) & 1) * 128,
-				           G_TX_RENDERTILE, 0, (tile >> 13) & 1, 5, G_TX_NOLOD,
-				           (tile >> 14) & 1, 5, G_TX_NOLOD);
+				*D_8005BB2C++ = groundCommands.tiles[((tile >> 6) & 1) | ((tile >> 12) & 6)];
 				tileState = tile & 0x6040;
 			}
-			order = orders[bucket][index];
-			/* The 4x3 edge block uses a different leading vertex. */
-			if (width == 4 && height == 3) {
-				gSP2Triangles(D_8005BB2C++, order, order + stride, order + 1, 0,
-				              order + 1, order + stride, order + stride + 1, 0);
-			} else {
-				gSP2Triangles(D_8005BB2C++, order + 1, order, order + stride, 0,
-				              order + 1, order + stride, order + stride + 1, 0);
-			}
+			*D_8005BB2C++ = groundCommands.triangles[shape][orders[bucket][index]];
 		}
 	}
 }
@@ -2011,7 +2046,7 @@ void func_800B753C_C64EC(void) {
 
 	for (group = 0; group < 8; group++) {
 		if (counts[group] != -1) {
-			gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(&D_80224E80[(group << 11) + 0x4000]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			loadGroundTexture(&D_80224E80[(group << 11) + 0x4000]);
 
 			remaining = counts[group] + 1;
 			offset = 0;
@@ -2087,7 +2122,7 @@ void func_800B753C_C64EC(void) {
 
 	for (group = 0; group < 8; group++) {
 		if (counts[group] != -1) {
-			gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(&D_80224E80[group << 11]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			loadGroundTexture(&D_80224E80[group << 11]);
 
 			remaining = counts[group] + 1;
 			offset = 0;
@@ -2678,6 +2713,7 @@ void DrawTileBuffer(u8 arg0)
 	gfx = D_8005BB2C++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
 
 	prepareTerrainVisibility();
+	prepareGroundCommands();
 	tileSize = 4;
 	if (D_801493CC != 0)
 	{

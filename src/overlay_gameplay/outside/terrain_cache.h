@@ -42,4 +42,12 @@ typedef struct WaterVisibilityGrid {
 
 extern WaterVisibilityGrid waterVisibilityGrid;
 
+typedef struct GroundCommands {
+	Gfx triangles[5][16];
+	Gfx tiles[8];
+	u8 ready;
+} GroundCommands;
+
+extern GroundCommands groundCommands;
+
 #endif
