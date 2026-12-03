@@ -589,4 +589,10 @@ segments:
     subsegments:
       - [0x32C8E0, bin]
 
+  - [0x8F18C0, bin, animation_data]
+  - [0x94A300, bin, cutscene_camera_records]
+  - [0x94B460, bin, dialogue_portraits]
+  - [0x952260, bin, audio_bank_control]
+  - [0x9609D0, bin, audio_samples]
+  - [0xBB8910, bin, audio_sequences]
   - [0xC00000]

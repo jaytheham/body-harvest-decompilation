@@ -1107,11 +1107,11 @@ segments:
       - [0x8D9D80, bin, siberia_interior_textures] # MIO0
       - [0x8E4084, bin, comet_interior_models]
       - [0x8F3850, bin, comet_interior_textures] # MIO0
-# 94e500 Daisy portrait (not compressed)
-# 94fb00 Black Adam portrait (not compressed)
-# 951100 Robot Helper portrait (not compressed)
-# 952700 Tortured Daisy portrait (not compressed)
-# 953D00 Greece Pilot portrait dupe ? (not compressed)
-#  953000                music data begins around hereish check usf files for more precision
-      - [0x8F4958, bin, UNKNOWN_0x8F4958]
+  - [0x8F4960, bin, animation_data]
+  - [0x94D3A0, bin, cutscene_camera_records]
+  # Five 0x1600-byte portraits: Daisy, Black Adam, Robot Helper, Tortured Daisy, Greece Pilot.
+  - [0x94E500, bin, dialogue_portraits]
+  - [0x955300, bin, audio_bank_control]
+  - [0x963A70, bin, audio_samples]
+  - [0xBBB9B0, bin, audio_sequences]
   - [0xC00000]
