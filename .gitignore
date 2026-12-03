@@ -13,6 +13,7 @@ reference/
 tools/windows/
 .vscode/
 .decomp-workbench-tool/
+.cache
 
 # symlinks
 
