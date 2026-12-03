@@ -1,6 +1,13 @@
 #define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
+#include "core/FD80.h"
+#include "core/linker_symbols.h"
+#include "linker/rom_assets.h"
+#include "linker/segmented_assets.h"
+#include "overlay_gameplay/outside/constData.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/weaponData.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"
 #include "core/animation_channels.h"

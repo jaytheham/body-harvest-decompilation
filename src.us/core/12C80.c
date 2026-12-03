@@ -1,5 +1,8 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "linker/rom_assets.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "libultra/sqrtf.h"
 #include "core/FD80.h"
 #include "core/53F0.h"

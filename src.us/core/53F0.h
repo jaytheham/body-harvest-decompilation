@@ -74,4 +74,91 @@ void leoInitUnit_atten(void);
 void setFullResolution(void);
 void setGameplayResolution(void);
 
+extern u8 D_800313F4_31FF4;
+extern s16 D_800313F8_31FF8;
+extern s16 D_800313FC_31FFC;
+extern u8 D_1010C80[];
+extern u8 D_1011C80[];
+extern u8 D_1012C80[];
+extern u8 D_1013080[];
+extern s16 D_800313D0_31FD0; // Language
+extern s32 D_800313D4_31FD4;
+extern s16 D_800313D8;
+extern s16 D_800313DC;
+extern s16 D_800313E0;
+extern s16 D_800313E4_31FE4;
+extern u8 D_800313E8;
+extern u8 D_800313EC;
+extern u8 D_800313F0;
+extern u8 D_800313F4; // World fog alpha value
+extern s16 D_800313F8; // World fog near distance
+extern s16 D_800313FC; // World fog far distance
+extern f32 D_80031404;
+extern f32 D_8003140C;
+extern s32 D_80031410;
+extern s32 D_80031414;
+extern f32 D_80031418;
+extern f32 D_8003141C;
+extern s32 D_80031420; // AI - the saved options word: bits 0-1 blood setting, bit 2 aim option, bits 3-4 music volume, bits 5-6 sound effect volume; see GameStateFlags (read)
+extern s32 D_80031420_32020;
+extern u32 D_80031420_Options[1];
+extern s32 D_80031424[];
+extern s32 D_80031450_32050;
+extern s32 D_80031454;
+extern s32 D_80031458[];
+extern s32 D_80031474[];
+extern s8 D_800314C4; // Human Meter Game Over value - 40 easy mode, 25 hero mode
+extern s32 D_800314C8_320C8;
+extern OSMesg D_800314CC;
+extern OSMesg D_800314CC_320CC;
+extern Vp D_800314D0_320D0[];
+extern u8 *D_800314F0_320F0[];
+extern u8 *D_80031508_32108[];
+extern u8 *D_80031520_32120[];
+extern u8 *D_80031538_32138[]; // level number strings "-1-".."-5-"
+extern u8 D_80031534[];
+extern u8 D_80031535[];
+extern u8 D_80031536[]; // is actually an array of beacon data
+extern u8 D_80031537[];
+extern u8 D_8003153A[];
+extern u8 D_8003153E[];
+extern s32 D_80031548;
+extern BeaconEntry D_8003154C[][6]; // beacon data array (indexed as [level-1][beacon], level 0 is at D_80031534)
+extern Unk80052B40 D_800315C4_321C4;
+extern Unk80052B40 D_800315CC_321CC;
+extern Vtx D_800315D8_321D8[];
+extern f32 D_80031618_32218;
+extern s32 D_8003161C_3221C;
+extern Unk80031620 D_80031620_32220[];
+extern s16 D_80031634_32234[];
+extern s32 D_80031636[];
+extern u16 D_80031648_32248;
+extern u16 D_80031648_32248_W;
+extern u16 D_80031648_32248_Reset;
+extern Acmd *D_8003FB20[];
+extern BhAudioTask *D_8003FB28[];
+extern Acmd *D_8003FB2C;
+extern OSThread D_8003FB38;
+extern Unk8004773C D_8004773C;
+extern Unk8004773C D_80047740;
+extern u16 D_80047748;
+extern s16 D_80047F60[];
+extern u8 weaponSlots[7]; // 80048138
+extern u8 D_8004D161[]; // AI - Overlaps D_8004D160, character spawned instance indices
+extern u8 D_8004D350[]; // AI - Overlaps D_8004D348, game condition data
+extern BitFlags64 D_8004DC48; // AI - missionFlags: bit n is set once the mission it names is done (measured)
+extern Flags2x32 D_8004DC50;
+extern s32 D_8004DC68[4]; // Callback function pointers
+extern s32 D_8004DC74; /* = D_8004DC68[3] */
+extern s32 D_8005BB4C[]; // ptr to framebuffer B
+extern u8 D_8021F250[];
+extern s32 leomecha_bss_0004;
+#ifdef CORE_53F0_BSS
+/* Local tentative definitions let IDO share address loads within these objects.
+ * The linker resolves their addresses through the existing absolute symbols. */
+BitFlags64 D_8004DC48;
+Flags2x32 D_8004DC50;
+u8 weaponSlots[7];
+#endif
+
 #endif

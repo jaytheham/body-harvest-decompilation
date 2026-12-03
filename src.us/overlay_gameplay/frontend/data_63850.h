@@ -1,0 +1,12 @@
+#ifndef OVERLAY_GAMEPLAY_FRONTEND_DATA_63850_H
+#define OVERLAY_GAMEPLAY_FRONTEND_DATA_63850_H
+
+extern u8 D_800933A0_63850[0x400];
+extern unsigned long D_800933A0_63850_u32[0x40];
+extern u8 D_800938A0_63D50[0x400];
+extern unsigned long D_800938A0_63D50_u32[0x40];
+extern u8 D_80093DA0_64250[0x400];
+extern unsigned long D_80093DA0_64250_u32[0x36];
+extern u8 D_80094278_64728[0x28];
+
+#endif

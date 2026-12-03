@@ -47,4 +47,31 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 void func_801236F0_1326A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 void func_8012B150_13A100(s32 arg0, s32 arg1, InputStruct_8012B150 *arg2, s32 arg3);
 
+extern s16 D_80052B4A; // Alias of D_80052B48.unk2.
+extern AlienInstance *D_80140AB0_14FA60[];
+extern AlienInstance *D_80140AC4_14FA74;
+extern s32 D_80140AC8_14FA78;
+extern u32 D_80140AD8_14FA88[24];
+extern ProjectileTrailColors D_80140B44_14FAF4[4];
+extern EffectRgb D_80140B7C_14FB2C[12];
+extern s16 D_80158F84;
+extern s16 D_80159220[];
+extern Projectile D_8015EB90[64];
+extern Unk8015F790 D_8015F790[16]; // Projectile trails?
+extern Unk8015F9D0 D_8015F9D0;
+extern Unk8015F9D0 CollisionHitRecord; /* Linker alias of D_8015F9D0. */
+extern s32 D_8015F9D8;
+extern s32 D_8015F9DC;
+extern s32 D_8015F9E4;
+extern s32 D_8015F9E8;
+extern s16 D_8015F9F8[8][4];
+extern s16 D_8015FA38;
+extern Unk8015FA40Entry D_8015FA40[24];
+extern u8 D_8015FAF8;
+extern AlienType D_802566E8; // aliases alienTypes[1]
+extern AlienType D_80256750; // aliases alienTypes[2]
+extern AlienType D_80256DD0; // aliases alienTypes[18]
+extern u8 D_D03E780[];
+extern const f64 D_801451B8_154168[1];
+
 #endif

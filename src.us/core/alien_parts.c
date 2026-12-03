@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/alien_parts.h"
 
 /* Shared alien and player part hierarchies, copied into mutable instances. */
 const Unk8014DD50 D_8003A040_3AC40[6] = {

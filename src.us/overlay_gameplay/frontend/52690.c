@@ -1,5 +1,10 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "linker/rom_assets.h"
+#include "linker/segmented_assets.h"
+#include "overlay_gameplay/frontend/data_68FA0.h"
+#include "overlay_gameplay/frontend/linker_symbols.h"
 #include "core/AD60.h"
 #include "overlay_gameplay/frontend/52690.h"
 #include "core/loader.h"

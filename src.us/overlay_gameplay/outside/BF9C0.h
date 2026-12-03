@@ -78,4 +78,76 @@ void func_800B49A4_C3954(s32);
 void func_800B4D4C_C3CFC(s32);
 void func_800B91C8_C8178(s16 arg0, s16 arg1, s32 arg2);
 
+extern s32 D_80052B58;
+extern Lights1 D_8013D958_14C908;
+extern Lights1 D_8013D970_14C920;
+extern u8 D_8013D9AC_14C95C; // used as a timer during human meter game over sequence, maybe lighting related
+extern u8 D_8013D9B0_14C960;
+extern s32 D_8013D9B4_14C964;
+extern u8 D_8013DAE0_14CA90; /* particle/effect count */
+extern u8 D_8013DAE4_14CA94; /* particle/effect free index */
+extern u8 D_5041A80[];
+extern u8 D_8013D940_14C8F0;
+extern u8 D_8013D944_14C8F4;
+extern u8 D_8013D948_14C8F8;
+extern u8 D_8013D94C_14C8FC;
+extern u8 D_8013D950_14C900;
+extern u8 D_8013D954_14C904;
+extern SignedWord D_8013D9A8_14C958;
+extern s16 D_8014F830;
+extern s16 D_8014F832;
+extern s16 D_8014F834;
+extern s32 D_8014F838;
+extern s16 D_8014F83C;
+extern s16 D_8014F83E;
+extern s16 D_8014F840;
+extern s16 D_8014F842;
+extern s16 D_8014F844;
+extern s16 D_8014F846;
+extern s16 D_8014F848;
+extern f32 D_8014F84C;
+extern f32 D_8014F850;
+extern s32 D_8014F854;
+extern u8 D_8014F857; // AI - tileCullEnabled: the per-tile terrain cull runs only when this is 1 (read)
+extern s8 D_8014F898;
+extern s8 D_8014F899;
+extern u16 D_8014F89A;
+extern u8 D_8014F89C;
+extern u8 D_8014F89D;
+extern s16 (*D_8014F8A0)[256]; /* pointer to world tile data (256x256 s16 array) */
+extern Unk800B753CEntry D_8014F8A8[];
+extern u16 D_8014FD28;
+extern u16 D_8014FD2A; // AI - cullConeAngle: the full horizontal angle of the cull view cone, 0x10000 to a turn (measured)
+extern Unk8014FD30Type D_8014FD30; // Current stage shield wall bounds (3 bounding boxes: 1 main + 2 sub-regions)
+extern u8 D_8014FD48[];
+extern u16 D_8014FDC8;
+extern u8 D_8014FDD0[];
+extern TileRing D_80151DD8;
+extern u8 D_80152740[];
+extern s16 D_80152B7C;
+extern Unk80152B80 D_80152B80[15]; /* particle/effect array */
+extern s16 D_80157F44;
+extern s16 D_80157F46;
+extern u8 D_80255080[];
+extern s16 D_8013DAFC_14CAAC[2];
+extern u8 D_8013DB00_14CAB0;
+extern s32 D_8013DB04_14CAB4;
+extern s32 D_8013DB08_14CAB8;
+extern EffectRgb D_8013DAE8_14CA98;
+extern EffectRgb D_8013DAEC_14CA9C;
+extern EffectRgb D_8013DAF0_14CAA0;
+extern EffectRgb D_8013DAF4_14CAA4;
+extern EffectRgb D_8013DAF8_14CAA8;
+extern TerrainLightTint D_8013D9D0_14C980[5];
+extern TerrainLightTint D_8013DA0C_14C9BC[5];
+extern TerrainLightTint D_8013DA48_14C9F8[5];
+extern TerrainLightTint D_8013DA84_14CA34[5];
+/* Terrain/effect constants following the frustum-culling switch table. */
+extern const f64 D_80142E68_151E18[1];
+extern const f64 D_80142E70_151E20[1];
+extern const f64 D_80142E78_151E28[1];
+extern const f64 D_80142E80_151E30[1];
+extern const f64 D_80142E88_151E38[1];
+extern const f32 D_80142E90_151E40[1];
+
 #endif

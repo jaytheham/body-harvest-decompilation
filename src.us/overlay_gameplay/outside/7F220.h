@@ -15,4 +15,31 @@ void func_80071E88_80E38(Unk80052B2C *arg0);
 void func_80071F28_80ED8(void);
 void doOutsideGameplayLoop(void);
 
+extern u8 D_80047F97;
+extern s32 D_80149384;
+extern s32 D_80149388;
+extern s32 D_8014938C;
+extern s32 D_80149390;
+extern s32 D_80149394;
+extern s16 D_801493D4;
+extern s16 D_801493DA;
+extern u8 D_801493E6;
+extern f32 D_801493E8;
+extern f32 D_801493EC;
+extern f32 D_801493F0;
+extern f32 D_801493F4;
+extern f32 D_801493F8;
+extern f32 D_801493FC;
+extern f32 D_80149400;
+extern s16 D_80149406;
+extern s32 D_80149408;
+extern s16 D_80149430;
+extern s16 D_80149432;
+extern u32 D_80149444;
+extern u8 D_80149448;
+extern u8 D_80149449;
+extern u8 D_8014944A;
+extern u8 D_8014944B;
+extern s16 D_80152C90;
+
 #endif

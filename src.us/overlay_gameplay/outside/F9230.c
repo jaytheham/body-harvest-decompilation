@@ -1,5 +1,11 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/alien_parts.h"
+#include "core/camera_curve.h"
+#include "core/linker_symbols.h"
+#include "linker/segmented_assets.h"
+#include "overlay_gameplay/outside/buildingPropertyData.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"
 #include "core/animation_channels.h"

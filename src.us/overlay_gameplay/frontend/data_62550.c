@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_62550.h"
 
 // English offset table
 u16 D_800920A0_62550[] = {

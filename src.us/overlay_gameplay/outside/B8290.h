@@ -12,4 +12,10 @@ void func_800A9DC0_B8D70(func_800A9DC0_B8D70_arg *arg0);
 s32 func_800A9F34_B8EE4(u8 arg0);
 void func_800AA340_B92F0(u8 arg0);
 
+extern s32 D_8013D8C0_14C870[];
+extern Vec2_S16 D_8013D8F0_14C8A0[];
+extern s32 D_8013D910_14C8C0[3];
+extern const ShadowGeometryConstant D_80142900_1518B0;
+extern Unk_8013D91C D_8013D91C[6];
+
 #endif

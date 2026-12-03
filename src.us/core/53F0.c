@@ -3,6 +3,12 @@
 #define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "core/terrain_lookup.h"
+#include "libultra/parameters_data.h"
+#include "linker/rom_assets.h"
+#include "linker/segmented_assets.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"
 #include "core/E830.h"

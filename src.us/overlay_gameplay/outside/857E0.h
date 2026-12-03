@@ -23,4 +23,16 @@ s32 func_80078B58_87B08(s16 arg0, s16 arg1);
 void func_80078720_876D0(AlienInstance *alien);
 s32 func_800794F8_884A8(s32 arg0, s32 arg1);
 
+extern const s16 D_801416B0_150660[4][2];
+extern const s16 D_801416C0_150670[4][2];
+extern s16 D_8013BB6C_14AB1C[];
+extern u8 D_8014D200[];
+extern Unk_8014D298 D_8014D298[];
+extern s32 D_8014D2E8;
+extern s32 D_8014D2EC;
+extern s32 D_8014D2F0;
+extern s32 D_8014D2F4;
+extern Unk80259D90 D_8025CC70[];
+extern s16 D_8013BB14_14AAC4[46];
+
 #endif

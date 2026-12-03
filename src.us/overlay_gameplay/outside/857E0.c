@@ -1,5 +1,8 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/884C0.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/857E0.h"
 #include "overlay_gameplay/outside/BF9C0.h"

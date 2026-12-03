@@ -14,4 +14,7 @@ void func_8000D8DC_E4DC(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChanne
 void func_8000C81C_D41C(s32 *arg0, s16 *arg1, s16 *arg2, Mtx *arg3);
 void func_8000CC3C_D83C(AnimChannelState *arg0, s32 arg1);
 
+extern Unk800476C8 D_80059C90[2];
+extern s32 D_80059C90_words[16];
+
 #endif

@@ -1,5 +1,10 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/alien_waves.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/1312D0.h"
+#include "overlay_gameplay/outside/B8290.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/884C0.h"

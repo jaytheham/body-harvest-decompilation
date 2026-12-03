@@ -79,4 +79,116 @@ void func_8007AE40_162F00(void);
 s32 func_8007C1DC_16429C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, Unk8007CAA8_6A40 *arg4);
 u8 func_800717A8_159868(void);
 
+extern Vp D_314D0[];
+// AI - Interior lighting constants
+extern f32 D_8008DE00_175EC0;
+extern f32 D_8008DE04_175EC4;
+// AI - Interior lighting/room transition table
+extern s32 D_8008DE08_175EC8[];
+// AI - Interior lighting data block (contains ambient/light entries D_8008DE58, D_8008DE68, D_8008DE78)
+extern InteriorLightData D_8008DE50_175F10;
+// AI - Ambient light color (overlaps D_8008DE50_175F10)
+extern u8 D_8008DE58_175F18;
+// AI - Light list (overlaps D_8008DE50_175F10)
+extern u8 D_8008DE68_175F28[];
+// AI - Lighting/color data (overlaps D_8008DE50_175F10)
+extern Unk8008DE78 D_8008DE78_175F38;
+// AI - Interior special-effect entries (effect display list + enabled flag)
+extern Unk8008DED0Entry D_8008DED0_175F90[];
+// AI - Per-room effect/overlay display lists (indexed by currentLevel*0xB + variant)
+extern Gfx *D_8008DFA0_176060[][11];
+extern u8 D_F019540[];
+// AI - Room object catalog: 25 rooms x 32 room-object types (geometry, dimensions, spawns, flags)
+extern Unk80070F7CObj D_8008E0A8_176168[25][32];
+// AI - Per-room display-list pointers (8 pointers per room, 32 bytes each; indexed by levelIndex << 5)
+extern InteriorRoomDisplayListTable D_8009C1A8_184268;
+extern s32 D_8009C4C4_184584[]; // Fake symbol - dont' use
+// AI - Per-world base offsets into the room object catalog (D_8008E0A8_176168) / room ranges
+extern s32 D_8009C4C8_184588[];
+// AI - Per-room misc data (8 s32 per room, 32 bytes each; indexed by levelIndex << 5)
+extern InteriorRoomOffsetTable D_8009C4E4_1845A4;
+// AI - Per-room configuration table (25 rooms; runtime pointer D_800E65C8)
+extern Unk9C804 D_8009C804_1848C4[];
+// AI - Room map/layout data (per-room tile map, 0x1E bytes per currentLevel)
+extern InteriorRoomMapSize D_8009CD7C_184E3C[5][15];
+// AI - Event building interior IDs (first set) that count as visited for missions
+extern InteriorPrimaryEventBuildings D_8009CE14_184ED4;
+// AI - Second event building interior IDs that count as visited for missions
+extern InteriorEventBuildings D_8009CE34_184EF4;
+extern InteriorRoomData D_800D6460[254];
+#ifdef INSIDE_158330_BSS
+u8 D_800E6468[0x132];
+#else
+extern u8 D_800E6468[0x132];
+#endif
+extern s32 D_800E65B0;
+extern s32 D_800E65B4;
+// AI - Pointer to the current room's object catalog (D_8008E0A8_176168[levelIndex][0])
+extern Unk80070F7CObj *D_800E65BC;
+// AI - Pointer to the current room's display lists (D_8009C1A8 + levelIndex*32)
+extern Gfx **D_800E65C0;
+// AI - Pointer to the current room's misc data (D_8009C4E4 + levelIndex*32)
+extern s32 *D_800E65C4;
+// AI - Pointer to the current room's configuration record (D_8009C804[levelIndex])
+extern Unk9C804 *D_800E65C8;
+// AI - Camera/interaction center X offset for the current room
+extern s32 D_800E65CC;
+extern s32 D_800E65D0;
+extern s32 D_800E65D4;
+extern s32 D_800E65D8;
+extern s32 D_800E65DC;
+extern f32 D_800E65E0;
+// AI - Current building interior layout record (D_800D6460 + buildingInteriorToLoadId*0x100)
+extern InteriorRoomData *D_800E65E8;
+extern u8 D_800E65EC;
+extern u8 D_800E65ED;
+extern s32 D_800E65F0;
+extern s32 D_800E65F4;
+extern s32 D_800E65F8;
+extern s32 D_800E65FC;
+extern s32 D_800E6600;
+extern s32 D_800E6604;
+extern s32 D_800E6608;
+extern s32 D_800E660C;
+extern s32 D_800E6610;
+extern s32 D_800E6614;
+extern s32 D_800E6618;
+extern s32 D_800E661C;
+extern s32 D_800E6620;
+extern s32 D_800E6624;
+extern s32 D_800E6628;
+extern s32 D_800E662C;
+extern s32 D_800E6630;
+extern s16 D_800E6632;
+extern u8 D_800E6633;
+extern s32 D_800E6634;
+extern s32 D_800E6638;
+extern Vec3f D_800E6640;
+extern s16 D_800E664C;
+extern u8 D_800E664E;
+extern Vec3f D_800E6650;
+extern Vec3f D_800E6660;
+extern Vec3f D_800E6670;
+extern Vec3f D_800E6680;
+extern s32 D_800E668C; // Number of objects in the current room (D_800E66A8 entries)
+extern s32 D_800E6690;
+extern s32 D_800E6694;
+extern s32 D_800E6698;
+extern s32 D_800E669C;
+extern s8 D_800E66A0;
+extern s8 D_800E66A1;
+// AI - Room sub-selector (InteriorRoomData.roomSetIndex); added to the world base to form levelIndex
+extern s32 D_800E66A4;
+// AI - Placed room object instances for the current room (built from the InteriorRoomData record)
+extern Unk800E66A8 D_800E66A8[];
+extern u8 D_800E69A7[];
+// AI - Tile map copied from the interior record (InteriorRoomData.tileMap)
+extern u8 D_800E69A8[100];
+extern s32 D_800EAE90;
+extern const InteriorAngleScale D_800A4A00_18CAC0;
+extern const f64 D_800A4AA0_18CB60[1];
+extern const f64 D_800A4AA8_18CB68[1];
+extern const f32 D_800A4AB8_18CB78[1];
+extern const InteriorAngleScale D_800A4AC0_18CB80;
+
 #endif

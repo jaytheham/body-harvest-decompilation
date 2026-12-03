@@ -28,4 +28,43 @@ s32 func_800F384C_1027FC(UnkF9230Arg0 *arg0, s16 arg1, volatile s16 arg2, s16 ar
 s16 func_800F3EE4_102E94(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, u8 arg5);
 void func_800F32EC_10229C(u8 arg0, u8 arg1);
 
+extern u16 D_1013E80[];
+extern u16 D_1014080[];
+extern u16 D_1014480[];
+extern u16 D_1014680[];
+extern u16 D_1014880[];
+extern u8 D_5047470[];
+extern s32 D_8013FCD0_14EC80; // Is Lard cheat enabled (fat legs)
+extern EffectRgb D_8013FCD4_14EC84[3][5][3];
+extern s32 D_8013FD5C_14ED0C[5];
+extern VehicleInstance *D_8013FD78_14ED28;
+extern s32 D_8013FD7C_14ED2C;
+extern Unk8013FDA8Entry D_8013FDA8_14ED58[];
+extern WeaponSpecEntry D_80140768_14F718[];
+extern RoadTileInfo D_801407F4_14F7A4[];
+extern s8 D_80157FF0[];
+extern u8 D_80157FF8;
+extern UnkF9230ShadowWalker D_80158000[];
+extern const ShadowGeometryConstant D_801449E0_153990;
+extern const ShadowGeometryConstant D_801449F0_1539A0;
+extern const ShadowGeometryConstant D_801449F8_1539A8;
+extern const ShadowGeometryConstant D_80144A00_1539B0;
+extern const ShadowGeometryConstant D_80144A08_1539B8;
+extern const ShadowGeometryConstant D_80144A10_1539C0;
+extern const ShadowGeometryConstant D_80144A18_1539C8;
+extern const ShadowGeometryConstant D_80144A38_1539E8;
+extern s32 D_8013FD70_14ED20;
+extern s32 D_8013FD74_14ED24;
+extern s16 D_8013FD84_14ED34;
+extern s32 D_8013FD88_14ED38;
+extern f32 D_801408B4_14F864[7][11];
+extern s32 D_801409E8_14F998;
+extern s16 D_801409EC_14F99C;
+extern const f32 D_801449E8_153998[1];
+/* Distinct views preserve IDO's gear-state loads and stores at branch joins. */
+extern s16 D_801409EC_Read;
+extern s16 D_801409EC_Update;
+extern s16 D_801409EC_Shift;
+extern s16 D_801409EC_Next;
+
 #endif

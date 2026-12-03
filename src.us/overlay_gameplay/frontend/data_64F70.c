@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_64F70.h"
 
 // Frontend animation/frame table
 s16 D_80094AC0_64F70[0xA8] = {

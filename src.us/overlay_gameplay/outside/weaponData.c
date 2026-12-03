@@ -1,6 +1,8 @@
 #include <ultra64.h>
 #include <stdarg.h>
 #include "common.h"
+#include "overlay_gameplay/outside/mapPlaceNames.h"
+#include "overlay_gameplay/outside/weaponData.h"
 
 /* IDO always puts an initialised table that holds an address in .data, even when it is const. The original ROM has
  * mapFocusPoints in the overlay .rodata, so this file's .data is linked at that place (linker_section_order: .rodata in

@@ -9,10 +9,8 @@
 #include "variables.h"
 
 #include "structs.us.h"
-#include "variables.us.h"
 
 #include "structs.eu.h"
-#include "variables.eu.h"
 #include "ld_symbols.eu.h"
 
 #endif

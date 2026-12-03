@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_65DC0.h"
+#include "overlay_gameplay/frontend/data_68FA0.h"
 
 // Frontend animation script (Unk80080530_Src entries)
 Unk80080530_Src D_80095910_65DC0[83] = {

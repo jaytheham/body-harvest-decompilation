@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/alien_parts.h"
+#include "overlay_gameplay/outside/constData2.h"
 #include "overlay_gameplay/outside/884C0.h"
 #include "overlay_gameplay/outside/B8290_tail.h"
 #include "overlay_gameplay/outside/B2CB0.h"

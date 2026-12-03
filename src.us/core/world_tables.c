@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/world_tables.h"
 
 /* Shared player spawn locations, link counts, and shield-wall gates. */
 const Unk8003E000 D_8003E000_3EC00[5][6] = {

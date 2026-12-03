@@ -1,6 +1,10 @@
 #define INSIDE_158330_BSS
 #include <ultra64.h>
 #include "common.h"
+#include "core/FD80.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/inside/linker_symbols.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"
 #include "overlay_gameplay/inside/158330.h"

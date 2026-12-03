@@ -29,4 +29,20 @@ s32 func_8013B5E4_14A594(s32 arg0);
 void func_8013B688_14A638(void);
 s32 func_8013B8C8_14A878(void);
 
+extern u8 D_100ADF0[];
+extern s16 D_80048156;
+extern s16 D_80140D40_14FCF0[];
+extern u8 D_80140D68_14FD18[][3];
+extern u8 D_80140D74_14FD24[][3];
+extern HudWeaponItem hudWeaponItems[7]; // 0x801601B0
+extern s32 D_801601CC;
+extern s32 D_801601D0; // Current weapon index?
+extern u8 D_801601D3;
+extern s32 D_801601D4;
+extern s32 D_801601D8;
+extern s32 D_801601DC;
+extern s32 D_801601E0;
+extern s32 D_801601E4;
+extern s32 D_801601E8;
+
 #endif

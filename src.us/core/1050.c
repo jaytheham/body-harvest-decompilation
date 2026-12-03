@@ -1,5 +1,11 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "core/rsp_data.h"
+#include "core/trig_tables.h"
+#include "core/world_tables.h"
+#include "libultra/vimgr.h"
+#include "linker/rom_assets.h"
 #include "libultra/aigetlen.h"
 #include "libultra/conteeplongread.h"
 #include "core/53F0.h"

@@ -28,4 +28,10 @@ void func_80073A74_82A24(void);
 void func_80073B30_82AE0(s32 arg0);
 void func_80073B78_82B28(void);
 
+extern char D_8013BA80_14AA30[]; // AI - Mission-related format string buffer
+extern u8 D_80149441;
+extern u8 cheatInputBuffer[0xA]; // 0x80149450
+extern s32 D_8014945C;
+extern s32 isCheatingEnabled; // 80149460
+
 #endif

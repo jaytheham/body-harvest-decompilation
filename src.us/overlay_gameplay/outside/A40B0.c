@@ -1,5 +1,13 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/1B100.h"
+#include "core/53F0.h"
+#include "core/linker_symbols.h"
+#include "core/surface_properties.h"
+#include "overlay_gameplay/outside/101840.h"
+#include "overlay_gameplay/outside/9BFF0.h"
+#include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/AD60.h"
 #include "overlay_gameplay/outside/A40B0.h"
 

@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "linker/rom_assets.h"
 #include "core/animation_channels.h"
 #include "core/loader.h"
 

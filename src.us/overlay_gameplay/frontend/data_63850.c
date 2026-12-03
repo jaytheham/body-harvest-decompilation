@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_63850.h"
 
 // English intro text
 u8 D_800933A0_63850[0x400] =

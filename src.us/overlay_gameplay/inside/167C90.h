@@ -29,4 +29,52 @@ void func_80082AA0_16AB60(void);
 void func_80082B04_16ABC4(void);
 void func_80082B50_16AC10(void);
 
+// AI - Interior camera render distance threshold
+extern f32 D_8008DDF0_175EB0;
+// AI - Interior camera constants (room render distance / view thresholds)
+extern f32 D_8008DDF4_175EB4;
+extern f32 D_8008DDF8_175EB8;
+extern f32 D_8008DDFC_175EBC;
+extern f64 D_800A4F28_18CFE8;
+extern f64 D_800A4F30_18CFF0;
+extern s16 D_800E7390;
+extern s32 D_800E7398;
+extern s32 D_800E739C;
+extern s32 D_800E73A0;
+extern s32 D_800E73A4;
+extern s16 D_800E73A8;
+extern s32 D_800E73AC;
+extern f32 D_800E73B0;
+extern Vec3f D_800E73B8;
+extern Vec3f D_800E73C8;
+extern s32 D_800E73D4;
+extern u16 D_800E73D8;
+extern u16 D_800E73DA;
+extern s16 D_800E73DC;
+extern u8 D_800E73DE;
+extern s16 D_800E73E0; // indoorCameraYaw
+extern s16 D_800E73E4; // indoorCameraPitch
+extern f32 D_800E73E8;
+extern Vec3f D_800E73F0;
+extern Vec3f D_800E7400;
+extern s32 D_800E742C;
+extern Vec3f D_800E7430;
+extern s16 D_800E744C;
+extern s16 D_800E744E;
+extern s16 D_800E7450;
+extern Vec3f D_800E7458;
+extern s32 D_800E7464;
+extern s16 D_800E7468;
+extern s16 D_800E746A;
+extern s32 D_800E746C;
+extern s16 D_800E7470;
+extern s16 D_800E7472;
+extern f32 D_800E7474;
+extern f32 D_800E7478;
+extern s16 D_800E747C;
+extern s32 D_800E7480;
+extern s16 D_800E7484;
+extern u8 D_800E7486;
+extern Unk169EC8Entry *D_800E7488;
+
 #endif

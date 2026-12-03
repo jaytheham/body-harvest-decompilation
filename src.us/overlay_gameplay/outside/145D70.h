@@ -12,4 +12,13 @@ void func_80137368_146318(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4);
 void func_80137468_146418(s32, s32);
 void func_80139020_147FD0(s16 arg0);
 
+extern Struct_80140D00 D_80140D00_14FCB0;
+extern Struct_80140D10 D_80140D10_14FCC0;
+extern u8 D_80140D17_14FCC7[];
+extern u8 D_80140D2C_14FCDC;
+extern u8 D_80140D2C_ReadInitial;
+extern u8 D_80140D2C_ReadPair[];
+extern u8 D_80140D2C_ReadTriple[];
+extern u8 D_80140D30_14FCE0[16];
+
 #endif

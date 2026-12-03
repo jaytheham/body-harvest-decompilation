@@ -1,6 +1,9 @@
 #define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_level/linker_symbols.h"
 #include "core/E830.h"
 #include "core/1050.h"
 

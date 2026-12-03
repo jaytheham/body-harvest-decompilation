@@ -155,4 +155,46 @@ void func_8007B370_8A320(u8 arg0);
 void func_8008030C_8F2BC(u8 arg0);
 s32 func_80083060_92010(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
+extern u32 D_8013C2E0_14B290[];
+extern u32 D_8013C3F4_14B3A4[];
+extern u32 D_8013C544_14B4F4[];
+extern u8 D_5041680[];
+extern u8 D_5041880[];
+extern s32 D_80048194;
+extern s16 D_8013BB8C_14AB3C[];
+extern s16 D_8013BC0C_14ABBC[16];
+extern s16 D_8013BC2C_14ABDC[];
+extern u32 D_8013BCCC_14AC7C;
+extern Unk80052B40 D_8013BCCC_Vector;
+extern Unk80052B40 D_8013C23C_14B1EC;
+extern Unk80052B40 D_8013C244_14B1F4;
+extern AlienRenderScales D_8013C24C_14B1FC;
+extern Unk80052B40 D_8013C260_14B210;
+extern Unk80052B40 D_8013C268_14B218;
+extern Gfx D_50509D8[];
+extern u16 D_8013BCD0_14AC80;
+extern u32 D_8013BCD4_14AC84;
+extern Unk80052B40 D_8013BCD4_Vector;
+extern u16 D_8013BCD8_14AC88;
+extern u8 D_8013BCDC_14AC8C[0x24];
+extern u8 D_8013BD00_14ACB0[4]; // used for bookkeeping Burrowers/sandworms in America
+extern s32 D_8013BD04_14ACB4;
+extern s32 D_8013C16C_14B11C;
+extern u8 D_8013C1B8_14B168[];
+extern s16 D_8013C2BC_14B26C[];
+extern Unk8014DD50 D_8013C2D0_14B280;
+extern Unk8014DD50 *D_8013C514_14B4C4[];
+extern s32 D_8014D300;
+extern s32 D_8014D304;
+extern u8 D_8014D308[];
+extern u8 D_8014D508;
+extern LookAt D_8014D550[];
+extern Unk8014DD50 D_8014E4D0[];
+extern s8 D_8014EC50[];
+extern s32 D_8014ECC8; // AI - decremented each time func_80079910_888C0 removes an alien (read from the code)
+extern s32 D_8014ECC8_W;
+extern s32 D_8014ECD0;
+extern s32 D_8014ECD4;
+extern s32 D_8014ECD8;
+
 #endif

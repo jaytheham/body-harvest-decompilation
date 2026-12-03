@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/rsp_data.h"
 
 /* RSP graphics and audio microcode data images loaded by the task builders. */
 const u64 D_8003E860_3F460[256] = {

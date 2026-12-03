@@ -65,4 +65,93 @@ Unk8006AA80Node *func_80012778_13378(s32 arg0);
 void playMapMusic(void);
 void playInventoryMusic(void);
 
+extern s32 D_80031CA0_328A0;
+extern s8 D_80031CA4_328A4;
+extern s16 D_80031CA8_328A8;
+extern s16 D_80031CAC_328AC;
+extern s16 D_80031CB0_328B0;
+extern s8 D_80031CB4_328B4;
+extern s32 D_80031CB8_328B8;
+extern s32 D_80031CBC_328BC;
+extern s8 D_80031CD0_328D0[];
+extern s16 D_80031CD4_328D4;
+extern s32 D_80031CD8_328D8;
+extern s16 D_80031CDC_328DC;
+extern s32 D_80031CE0_328E0;
+extern s32 D_80031CE4_328E4[];
+extern s32 D_80031CEC_328EC;
+extern s32 D_80031CF0_328F0;
+extern s32 D_80031CF8_328F8;
+extern s32 D_80031CFC_328FC;
+extern s32 D_80031D00_32900;
+extern s32 D_80031D10_32910;
+extern s16 D_80031D14_32914;
+extern s16 D_80031D18_32918;
+extern s8 D_80031D1C_3291C[];
+extern s32 D_80031D20_32920[];
+extern s8 D_80031D28_32928[];
+extern f32 D_80031D2C_3292C[];
+extern f32 D_80031D34_32934[];
+extern f32 D_80031D3C_3293C[];
+extern f32 D_80031D44_32944[];
+extern s8 D_80031D4C_3294C;
+extern f32 D_80031D50_32950;
+extern f32 D_80031D54_32954;
+extern f32 D_80031D58_32958;
+extern f32 D_80031D5C_3295C;
+extern f32 D_80031D60_32960;
+extern f32 D_80031D64_32964;
+extern s16 D_80031D70_32970;
+extern s32 D_80031D74_32974[];
+extern s16 D_80031F04_32B04[];
+extern u8 D_80032228_32E28[];
+#define D_80032310_32F10 (*(s8 *)&D_80032228_32E28[0xE8])
+extern f32 D_800323BC_32FBC[];
+extern f32 D_80032430_33030[];
+extern f32 D_80032A78_33678[];
+extern f32 D_80032D88_33988; // alias of D_80032A78_33678[0xC4]
+extern VehicleAudioSpec D_80032EB8_33AB8[][21]; // base one level before vehicle audio settings
+extern VehicleAudioSpec D_800330B0_33CB0[][21];
+extern s16 D_80033A68_34668[][16];
+extern s16 D_80033A74_34674[];
+extern s16 D_80033A88_34688[][16];
+extern s16 D_80033B28_34728[];
+extern s16 D_80033B4C_3474C;
+extern BhAudioGlobals D_80033B54_34754;
+extern s8 D_80033C5C_3485C[];
+extern u8 D_80033C6C_3486C;
+extern u8 D_80033C6C_3486C_W; // write alias preserving the matching compiler access pattern
+extern s8 D_80033C70_34870[];
+extern u8 D_80033C80_34880;
+extern u8 D_80033C80_34880_W; // write alias preserving the matching compiler access pattern
+extern s8 D_80033C84_34884[];
+extern s16 D_80033C90_34890;
+extern Float4 D_80033C9C_3489C;
+extern f32 D_80033CAC_348AC[];
+extern SaveSummary D_8004801C;
+extern s32 D_80048020;
+extern Unk8006AA80Node *D_8006AA80;
+extern Unk8006AA84Node *D_8006AA84;
+extern Unk8006AA80Node *D_8006AA88[0x10];
+extern s32 D_8006AAD0[];
+extern s32 D_8006AB10;
+extern s16 D_8006AB14;
+extern Unk80031424 *D_8006AB18[2]; // ALCSPlayer*?
+extern ALCSeq *D_8006AB20[2];
+extern s32 D_8006AB30[2];
+extern BhSeqFile *D_8006AB3C;
+extern BhSeqFile *D_8006AB44;
+extern ALBankFile *D_8006AB48;
+extern ALBankFile *D_8006AB4C;
+extern ALSeqpConfig D_8006AB50[2];
+extern ALBank *D_8006AB8C;
+extern ALBank *D_8006AB90;
+extern ALHeap D_8006AB98;
+extern s32 D_8006ABA8;
+extern s32 D_8006ABB8[];
+extern u8 D_80165710[0x46500];
+extern u8 D_963A70[];
+extern u8 D_963A70_2[];
+extern u8 D_BBB9B0[];
+
 #endif

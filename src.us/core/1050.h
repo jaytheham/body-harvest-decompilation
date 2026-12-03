@@ -57,4 +57,92 @@ s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1);
 
 u16 func_800038E0_44E0_U16(void);
 
+extern s32 D_80031120;
+extern Mtx D_80031120_31D20;
+extern Mtx D_80031160;
+extern Unk800311A0 D_800311A0;
+extern Gfx D_800311A8[];
+extern Gfx D_800311D0[];
+extern Gfx D_80031200[];
+extern Gfx D_80031230[];
+extern Gfx D_80031260[];
+extern u8 D_80031260_31E60[];
+extern u32 D_800312F0_31EF0;
+extern s32 D_800312F4_31EF4;
+extern u32 D_800312F8_31EF8;
+extern u32 D_800312FC_31EFC;
+extern u32 D_80031300_31F00;
+extern s32 D_80031304;
+extern SaveSummary D_80031310_31F10[5];
+extern s32 D_80031374_31F74[]; /* weapon damage shift table */
+extern s32 D_800313C4_31FC4;
+extern s16 D_800313C8;
+extern s16 D_800313C8_31FC8;
+extern s32 D_800313CC;
+extern s32 D_800313CC_31FCC;
+extern const f32 D_80036C88_37888[];
+extern OSMesgQueue D_8003FCE8;
+extern OSMesg D_8003FD00[8];
+extern OSMesgQueue D_8003FD20;
+extern OSMesg D_8003FD38[8];
+extern ALGlobals D_8003FD58;
+extern Unk80042DA8 D_80042DA8;
+extern Unk80042DB8 D_80042DB8[]; // actually ALLink[] ?
+extern Unk80042DB8 D_80042DCC[]; // actually ALLink[] ?
+extern u32 D_800431A0;
+extern s32 D_800431A4;
+extern s32 D_800431A8;
+extern s32 D_800431AC;
+extern f32 D_800431B4;
+extern u8 D_800431C0[0x1BD]; // Save file data. 0x4F bytes, then 0x7A per save slot
+extern u8 D_800431C8;
+extern u8 D_80043243;
+extern u8 D_8004337D;
+extern OSMesgQueue D_80043388;
+extern OSMesg D_800433A0;
+extern OSMesg D_800433A4;
+extern OSMesgQueue D_800433A8;
+extern OSMesg D_800433C0;
+extern OSThread D_800433C8;
+extern Unk80047578 D_80047578;
+extern OSContPad D_800475A0[4]; // When button is held these values sometimes reset to 0 next frame?
+extern OSContPad D_800475B8[4]; // AI - rawPadBuffer: the pad the SI thread filled last, buttons in the high halfword then stick X and Y (measured)
+extern OSContPad D_800475D0;
+extern u16 D_800475D8[4]; // Controller button states
+extern u16 previousControllerButtonStates[4]; // 0x800475E0
+extern s32 D_800475E8;
+extern s32 D_800475EC;
+extern s32 D_800475F4;
+extern u32 D_800475F8;
+extern u32 D_800475FC;
+extern s32 D_80047600;
+extern s32 D_80047604;
+extern u8 D_80047608;
+extern OSPfs D_80047610;
+extern u8 D_80047678;
+extern s32 D_8004767C;
+extern s32 D_80047680;
+extern s32 D_80047684;
+extern s32 D_80047688;
+extern s32 D_8004768C;
+extern s32 D_80047690;
+extern s32 D_80047694;
+extern u32 D_80047698;
+extern s32 D_800476A4;
+extern s32 D_800476A8;
+extern s32 D_800476AC;
+extern s32 D_800476B0;
+extern s32 D_800476C0;
+extern Unk800476C8 D_800476C8[2];
+extern s32 D_800476C8_words[16]; // Word view of the same matrix scratch buffer.
+extern s32 D_800476F0; // Scratch matrix entry at byte offset 0x28.
+extern Unk800476C8 D_80047708;
+extern s16 D_8004815C;
+extern s16 D_8004815E;
+extern s16 D_80048160;
+extern s16 D_80048162;
+extern s32 __osActiveQueue2;
+/* Scalar reads preserve the original IDO access and register-allocation patterns. */
+extern const f32 D_80036C88_37888_R;
+
 #endif

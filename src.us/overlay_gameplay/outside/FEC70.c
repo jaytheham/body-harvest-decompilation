@@ -2,6 +2,11 @@
 #define FEC70_BSS
 #include <ultra64.h>
 #include "common.h"
+#include "core/FD80.h"
+#include "core/linker_symbols.h"
+#include "linker/rom_assets.h"
+#include "overlay_gameplay/outside/101840.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/1312D0.h"

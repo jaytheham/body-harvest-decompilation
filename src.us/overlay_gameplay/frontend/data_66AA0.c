@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_66AA0.h"
 
 // Frontend animation script table
 Unk8007E12CEntry8 D_800965F0_66AA0[1184] = {

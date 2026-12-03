@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_62650.h"
 
 // French string table
 char D_800921A0_62650[] =
