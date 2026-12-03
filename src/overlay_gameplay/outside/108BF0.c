@@ -30,8 +30,6 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
-const char D_80144A40_1539F0[] = "Max static count %d\n";
-
 s16 D_801409F0_14F9A0 = 0;
 u8 D_801409F4_14F9A4[4] = {0};
 
@@ -8856,7 +8854,7 @@ void func_80113CEC_122C9C(void) {
 						value = type->unk4C;
 						if ((value & 0x20000000) && !(value & 0x20000) && (vehicle->unk20 & VEHICLE_FLAG_AIRBORNE)) {
 							if ((vehicle->unk0 == (s32) D_80159194) && (vehicle->unk2 == (s32) D_8015919C) && (vehicle->unk4 == (s32) D_80159198)) {
-								osSyncPrintf(D_80144A40_1539F0, D_80159306);
+								osSyncPrintf("Max static count %d\n", D_80159306);
 								if (++D_80159306 > 20) {
 									D_80159306 = 0;
 									func_80123AC4_132A74(vehicle);

@@ -331,9 +331,9 @@ HudTextureData D_800A41B0_18C270 = {
 		0x00, 0x01, 0x00, 0x00,
 	},
 	{
-		D_800A54E0_18D5A0, D_800A54E8_18D5A8, D_800A54F0_18D5B0,
-		D_800A54F4_18D5B4, D_800A54FC_18D5BC, D_800A5500_18D5C0,
-		D_800A5504_18D5C4, D_800A550C_18D5CC, D_800A5518_18D5D8,
+		"Wave", "landed", "",
+		"Mutant", "", "",
+		"New", D_800A550C_18D5CC, D_800A5518_18D5D8,
 		D_800A551C_18D5DC, D_800A5528_18D5E8, D_800A5534_18D5F4,
 	},
 	{
@@ -349,41 +349,10 @@ u8 D_800A427C_18C33C[0x10] = {
 };
 // Pause menu texture indices
 
-char *D_800A428C_18C34C[15] = {
-	(char *)D_800A5540_18D600,(char *)D_800A5550_18D610,(char *)D_800A5558_18D618,(char *)D_800A5560_18D620,
-	(char *)D_800A5564_18D624,(char *)D_800A556C_18D62C,(char *)D_800A5574_18D634,(char *)D_800A5584_18D644,
-	(char *)D_800A558C_18D64C,(char *)D_800A5594_18D654,(char *)D_800A559C_18D65C,(char *)D_800A55A4_18D664,
-	(char *)D_800A55AC_18D66C,(char *)D_800A55B8_18D678,(char *)D_800A55C4_18D684,
-};
-// Pause menu label pointers (English)
-
-char *D_800A42C8_18C388[15] = {
-	(char *)D_800A55CC_18D68C,(char *)D_800A55DC_18D69C,(char *)D_800A55E8_18D6A8,(char *)D_800A55F0_18D6B0,
-	(char *)D_800A55F8_18D6B8,(char *)D_800A5600_18D6C0,(char *)D_800A5608_18D6C8,(char *)D_800A5618_18D6D8,
-	(char *)D_800A5620_18D6E0,(char *)D_800A5628_18D6E8,(char *)D_800A5630_18D6F0,(char *)D_800A5638_18D6F8,
-	(char *)D_800A5640_18D700,(char *)D_800A564C_18D70C,(char *)D_800A5658_18D718,
-};
-// Pause menu label pointers (French)
-
-char *D_800A4304_18C3C4[15] = {
-	(char *)D_800A5660_18D720,(char *)D_800A5670_18D730,(char *)D_800A5678_18D738,(char *)D_800A5680_18D740,
-	(char *)D_800A5688_18D748,(char *)D_800A5690_18D750,(char *)D_800A5698_18D758,(char *)D_800A56A0_18D760,
-	(char *)D_800A56A8_18D768,(char *)D_800A56B0_18D770,(char *)D_800A56B8_18D778,(char *)D_800A56C0_18D780,
-	(char *)D_800A56C8_18D788,(char *)D_800A56D4_18D794,(char *)D_800A56E0_18D7A0,
-};
-// Pause menu label pointers (German)
-
 // ============================================================
 // 173B60 rodata
 // ============================================================
 
-const char D_800A54E0_18D5A0[] = "Wave"; // "Wave"
-const char D_800A54E8_18D5A8[] = "landed"; // "landed"
-const char D_800A54F0_18D5B0[] = ""; // ""
-const char D_800A54F4_18D5B4[] = "Mutant"; // "Mutant"
-const char D_800A54FC_18D5BC[] = "";
-const char D_800A5500_18D5C0[] = "";
-const char D_800A5504_18D5C4[] = "New";
 const char D_800A5508_18D5C8[] = "";
 const char D_800A550C_18D5CC[] = "mission";
 const char D_800A5514_18D5D4[] = "";
@@ -392,60 +361,6 @@ const char D_800A551C_18D5DC[] = "Destroy";
 const char D_800A5524_18D5E4[] = "";
 const char D_800A5528_18D5E8[] = "Harvester";
 const char D_800A5534_18D5F4[] = "";
-const char D_800A5538_18D5F8[] = "%Y%a";
-const char D_800A5540_18D600[] = "Change Weapon";
-const char D_800A5550_18D610[] = "Refuel";
-const char D_800A5558_18D618[] = "Unhitch";
-const char D_800A5560_18D620[] = "Map";
-const char D_800A5564_18D624[] = "Auto";
-const char D_800A556C_18D62C[] = "Unload";
-const char D_800A5574_18D634[] = "Leave Building";
-const char D_800A5584_18D644[] = "Exit";
-const char D_800A558C_18D64C[] = "Play";
-const char D_800A5594_18D654[] = "Print";
-const char D_800A559C_18D65C[] = "Save";
-const char D_800A55A4_18D664[] = "Nowt 2";
-const char D_800A55AC_18D66C[] = "Clue Screen";
-const char D_800A55B8_18D678[] = "Inventory";
-const char D_800A55C4_18D684[] = "Quit";
-const char D_800A55CC_18D68C[] = "Change Weapon";
-const char D_800A55DC_18D69C[] = "Carburant";
-const char D_800A55E8_18D6A8[] = "Unhitch";
-const char D_800A55F0_18D6B0[] = "Carte";
-const char D_800A55F8_18D6B8[] = "Auto";
-const char D_800A5600_18D6C0[] = "Unload";
-const char D_800A5608_18D6C8[] = "Leave Building";
-const char D_800A5618_18D6D8[] = "Exit";
-const char D_800A5620_18D6E0[] = "Jouer";
-const char D_800A5628_18D6E8[] = "Print";
-const char D_800A5630_18D6F0[] = "Save";
-const char D_800A5638_18D6F8[] = "Nowt 2";
-const char D_800A5640_18D700[] = "Clue Screen";
-const char D_800A564C_18D70C[] = "Inventaire";
-const char D_800A5658_18D718[] = "Quitter";
-const char D_800A5660_18D720[] = "Change Weapon";
-const char D_800A5670_18D730[] = "Tanken";
-const char D_800A5678_18D738[] = "Unhitch";
-const char D_800A5680_18D740[] = "Karte";
-const char D_800A5688_18D748[] = "Auto";
-const char D_800A5690_18D750[] = "Unload";
-const char D_800A5698_18D758[] = "Load";
-const char D_800A56A0_18D760[] = "Exit";
-const char D_800A56A8_18D768[] = "Spielen";
-const char D_800A56B0_18D770[] = "Print";
-const char D_800A56B8_18D778[] = "Save";
-const char D_800A56C0_18D780[] = "Nowt 2";
-const char D_800A56C8_18D788[] = "Clue Screen";
-const char D_800A56D4_18D794[] = "Inventar";
-const char D_800A56E0_18D7A0[] = "Verlassen";
-
-const u8 D_800A56EC_18D7AC[] = {
-	0x20, 0x00, 0x00, 0x00,
-};
-
-const u8 D_800A56F0_18D7B0[] = {
-	0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
 
 // AI - Initialize HUD state variables to default values
 void func_8008BAA0_173B60(void) {
@@ -756,7 +671,7 @@ void func_8008C8A4_174964(void) {
 		D_800FCF44 = 0;
 	}
 
-	drawText(&D_800A5538_18D5F8, 0, 0xFF);
+	drawText("%Y%a", 0, 0xFF);
 
 	if (D_8006C6C6 > 0) {
 		if ((D_8006C6C4 - 8) < D_8006C6C6) {
@@ -776,6 +691,38 @@ void func_8008C8A4_174964(void) {
 	gDPTileSync(D_8005BB2C++);
 	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 }
+
+char *D_800A428C_18C34C[15] = {
+	"Change Weapon", "Refuel", "Unhitch", "Map",
+	"Auto", "Unload", "Leave Building", "Exit",
+	"Play", "Print", "Save", "Nowt 2",
+	"Clue Screen", "Inventory", "Quit",
+};
+// Pause menu label pointers (English)
+
+char *D_800A42C8_18C388[15] = {
+	"Change Weapon", "Carburant", "Unhitch", "Carte",
+	"Auto", "Unload", "Leave Building", "Exit",
+	"Jouer", "Print", "Save", "Nowt 2",
+	"Clue Screen", "Inventaire", "Quitter",
+};
+// Pause menu label pointers (French)
+
+char *D_800A4304_18C3C4[15] = {
+	"Change Weapon", "Tanken", "Unhitch", "Karte",
+	"Auto", "Unload", "Load", "Exit",
+	"Spielen", "Print", "Save", "Nowt 2",
+	"Clue Screen", "Inventar", "Verlassen",
+};
+// Pause menu label pointers (German)
+
+const u8 D_800A56EC_18D7AC[] = {
+	0x20, 0x00, 0x00, 0x00,
+};
+
+const u8 D_800A56F0_18D7B0[] = {
+	0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
 
 // doPauseMenu ?
 // Render and handle the pause menu: 3x3 icon grid, analog stick navigation

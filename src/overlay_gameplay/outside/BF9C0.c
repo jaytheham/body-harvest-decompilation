@@ -22,19 +22,10 @@
 
 #pragma weak func_800B345C_C240C_S16 = func_800B345C_C240C
 
-const char D_80142D10_151CC0[] = "ERROR in ClipLineToShieldWalls\n"; // "ERROR in ClipLineToShieldWalls\n"
-const char D_80142D30_151CE0[] = "Road entry overflow : Contact John W.\n"; // "Road entry overflow : Contact John W.\n"
-const char D_80142D58_151D08[] = "Road entry overflow : Contact John W.\n"; // "Road entry overflow : Contact John W.\n"
-const char D_80142D80_151D30[] = "Create crater %d\n"; // "Create crater %d\n"
-const char D_80142D94_151D44[] = "WARNING : Cannot create new land ring effect - out of storage space - blame it on Westy.\n"; // "WARNING : Cannot create new land ring effect - out of storage space - blame it on Westy.\n"
-const char D_80142DF0_151DA0[] = "%d,%d : %d\n"; // "%d,%d : %d\n"
-const char D_80142DFC_151DAC[] = "try to open gate: %d\n"; // "try to open gate: %d\n"
+extern const f64 D_80142E18_151DC8[1];
+extern const f32 D_80142E20_151DD0[1];
+extern const f32 D_80142E24_151DD4[1];
 
-/* Constant 127.5 used for normalizing light factor */
-const f64 D_80142E18_151DC8[1] = {127.5};
-/* Cosine/sine of ~35.15° used in frustum check */
-const f32 D_80142E20_151DD0[1] = {0.5759139060974121f};
-const f32 D_80142E24_151DD4[1] = {0.5759139060974121f};
 /* Water palette color bytes, each stored in an aligned data slot. */
 u8 D_8013D940_14C8F0 = 0;
 u8 D_8013D944_14C8F4 = 0;
@@ -499,7 +490,7 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 		}
 		return var_t3;
 	} while (0);
-	osSyncPrintf(D_80142D10_151CC0);
+	osSyncPrintf("ERROR in ClipLineToShieldWalls\n");
 	*arg3 = arg0;
 	*arg4 = arg1;
 	*arg5 = arg2;
@@ -1844,7 +1835,7 @@ s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg
 			D_8014F8A8[D_8014FD28].unk6 = (arg0 & 0x2000) >> 13;
 			D_8014FD28--;
 			if (D_8014F89A == D_8014FD28) {
-				osSyncPrintf(&D_80142D30_151CE0);
+				osSyncPrintf("Road entry overflow : Contact John W.\n");
 			}
 			return 0;
 		}
@@ -1854,7 +1845,7 @@ s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg
 		D_8014F8A8[D_8014F89A].unk5 = (arg0 & 0x4000) >> 14;
 		D_8014F8A8[D_8014F89A].unk6 = (arg0 & 0x2000) >> 13;
 		if (D_8014FD28 == ++D_8014F89A) {
-			osSyncPrintf(&D_80142D58_151D08);
+			osSyncPrintf("Road entry overflow : Contact John W.\n");
 		}
 		return 0;
 	}
@@ -2543,7 +2534,7 @@ void func_800B8F30_C7EE0(s16 tileX, s16 tileZ, u8 craterType) {
 	}
 
 	mode = craterType;
-	osSyncPrintf(D_80142D80_151D30, mode);
+	osSyncPrintf("Create crater %d\n", mode);
 
 	switch (mode) {
 	case 0:
@@ -2762,7 +2753,7 @@ void func_800B99A8_C8958(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4, 
 	u8 i;
 
 	if (D_8013DAE0_14CA90 == 0xF) {
-		osSyncPrintf(&D_80142D94_151D44);
+		osSyncPrintf("WARNING : Cannot create new land ring effect - out of storage space - blame it on Westy.\n");
 		return;
 	}
 	D_80152B80[D_8013DAE4_14CA94].unk0 = arg0->x;
@@ -4128,12 +4119,12 @@ void openCurrentStageGate(void) {
 	s16 y;
 
 	for (stage = 0; stage < 0x10; stage++) {
-		osSyncPrintf(&D_80142DF0_151DA0, currentLevel, D_80047F94, D_80147F00_156EB0[currentLevel][D_80047F94 - 6]);
+		osSyncPrintf("%d,%d : %d\n", currentLevel, D_80047F94, D_80147F00_156EB0[currentLevel][D_80047F94 - 6]);
 		if (!(D_80147F00_156EB0[currentLevel][D_80047F94 - 6] & (1 << stage))) {
 			continue;
 		}
 
-		osSyncPrintf(&D_80142DFC_151DAC, stage);
+		osSyncPrintf("try to open gate: %d\n", stage);
 		gate = &D_8003E0FC_3ECFC[currentLevel][stage];
 		gateState = gate[-8].openness;
 		if (gateState == 0x50) {
@@ -4633,3 +4624,9 @@ s32 func_800C0D1C_CFCCC(s16 arg0, s16 arg1, s32 arg2) {
 		return 0;
 	}
 }
+
+/* Constant 127.5 used for normalizing light factor */
+const f64 D_80142E18_151DC8[1] = {127.5};
+/* Cosine/sine of ~35.15° used in frustum check */
+const f32 D_80142E20_151DD0[1] = {0.5759139060974121f};
+const f32 D_80142E24_151DD4[1] = {0.5759139060974121f};

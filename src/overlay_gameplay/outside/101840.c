@@ -24,50 +24,6 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
-const char D_801446A0_153650[] = "Error in walker index"; // "Error in walker index"
-const char D_801446B8_153668[] = "Attempt to get info on unallocated walker ID"; // "Attempt to get info on unallocated walker ID"
-const char D_801446E8_153698[] = "Error in walker index"; // "Error in walker index"
-const char D_80144700_1536B0[] = "Attempt to force unallocated walker ID"; // "Attempt to force unallocated walker ID"
-const char D_80144728_1536D8[] = "Error in walker index"; // "Error in walker index"
-const char D_80144740_1536F0[] = "Attempt to move unallocated walker ID"; // "Attempt to move unallocated walker ID"
-const char D_80144768_153718[] = "Error in walker index"; // "Error in walker index"
-const char D_80144780_153730[] = "Attempt to move unallocated walker ID"; // "Attempt to move unallocated walker ID"
-const char D_801447A8_153758[] = "Error in walker index"; // "Error in walker index"
-const char D_801447C0_153770[] = "Attempt to move unallocated walker ID"; // "Attempt to move unallocated walker ID"
-const char D_801447E8_153798[] = "Error in walker index"; // "Error in walker index"
-const char D_80144800_1537B0[] = "Attempt to move unallocated walker ID"; // "Attempt to move unallocated walker ID"
-const char D_80144828_1537D8[] = "Error in walker index"; // "Error in walker index"
-const char D_80144840_1537F0[] = "Attempt to move unallocated walker ID"; // "Attempt to move unallocated walker ID"
-const char D_80144868_153818[] = "Error in walker index"; // "Error in walker index"
-const char D_80144880_153830[] = "Attempt to move unallocated walker ID"; // "Attempt to move unallocated walker ID"
-const char D_801448A8_153858[] = "FREE WALKER %d: %d walkers allocated\n"; // "FREE WALKER %d: %d walkers allocated\n"
-const char D_801448D0_153880[] = "Error in walker index"; // "Error in walker index"
-const char D_801448E8_153898[] = "Attempt to free unallocated walker ID %d\n"; // "Attempt to free unallocated walker ID %d\n"
-const char D_80144914_1538C4[] = "CANNOT ALLOCATE NEW WALKER!!!\n"; // "CANNOT ALLOCATE NEW WALKER!!!\n"
-const char D_80144934_1538E4[] = "ALLOCATE WALKER %d: %d walkers allocated\n"; // "ALLOCATE WALKER %d: %d walkers allocated\n"
-const char D_80144960_153910[] = "-----------------------------\n"; // "-----------------------------\n"
-const char D_80144980_153930[] = "\t%d,%d\n"; // "\t%d,%d\n"
-const char D_80144988_153938[] = "\t%d\n"; // "\t%d\n"
-const char D_80144990_153940[] = "\t%f\n"; // "\t%f\n"
-const char D_80144998_153948[] = "\t%f\n"; // "\t%f\n"
-const char D_801449A0_153950[] = "\t%d\n"; // "\t%d\n"
-const char D_801449A8_153958[] = "AARRGGH!! Alien buggered off leaving it's legs behind!\n"; // "AARRGGH!! Alien buggered off leaving it's legs behind!\n"
-
-const ShadowGeometryConstant D_801449E0_153990 = {0.99};
-const f32 D_801449E8_153998[1] = {0.99};
-
-const ShadowGeometryConstant D_801449F0_1539A0 = {180};
-
-const ShadowGeometryConstant D_801449F8_1539A8 = {180};
-
-const ShadowGeometryConstant D_80144A00_1539B0 = {3.14};
-
-const ShadowGeometryConstant D_80144A08_1539B8 = {180};
-
-const ShadowGeometryConstant D_80144A10_1539C0 = {3.14};
-
-const ShadowGeometryConstant D_80144A18_1539C8 = {180};
-
 s32 D_8013FCD0_14EC80 = 0;
 /* Five level palettes per effect variant, three RGB colors per level. */
 EffectRgb D_8013FCD4_14EC84[3][5][3] = {
@@ -329,11 +285,11 @@ void func_800F2890_101840(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
 	UnkF9230ShadowWalker *walker;
 
 	if (arg0 >= 9) {
-		osSyncPrintf(D_801446A0_153650);
+		osSyncPrintf("Error in walker index");
 	}
 
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf(D_801446B8_153668);
+		osSyncPrintf("Attempt to get info on unallocated walker ID");
 	}
 
 	if (arg0 < 8 && D_80157FF0[arg0] == -1) {
@@ -411,11 +367,11 @@ void func_800F2D48_101CF8(u8 arg0, s16 arg1, s16 arg2) {
 	s16 temp;
 
 	if ((s32)arg0 >= 9) {
-		osSyncPrintf(D_801446E8_153698);
+		osSyncPrintf("Error in walker index");
 	}
 
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf(D_80144700_1536B0);
+		osSyncPrintf("Attempt to force unallocated walker ID");
 	}
 
 	walker = &D_80158000[arg0];
@@ -467,12 +423,12 @@ void func_800F2ED8_101E88(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
 	UnkF9230ShadowWalker *new_var;
 	if (((s32)arg0) >= 9)
 	{
-		osSyncPrintf(D_80144728_1536D8);
+		osSyncPrintf("Error in walker index");
 	}
 	new_var = &D_80158000[arg0];
 	if (D_80157FF0[arg0] != (-1))
 	{
-		osSyncPrintf(D_80144740_1536F0);
+		osSyncPrintf("Attempt to move unallocated walker ID");
 	}
 	{
 		s32 negArg1;
@@ -513,11 +469,11 @@ void func_800F3038_101FE8(u8 arg0)
 	u8 i;
 	if (arg0 >= 9)
 	{
-		osSyncPrintf(D_80144768_153718);
+		osSyncPrintf("Error in walker index");
 	}
 	if (D_80157FF0[arg0] != (-1))
 	{
-		osSyncPrintf(D_80144780_153730);
+		osSyncPrintf("Attempt to move unallocated walker ID");
 	}
 	walker = &D_80158000[arg0];
 	count = D_801601F0[walker->limbs[0].unk23].unkC;
@@ -559,11 +515,11 @@ void func_800F3190_102140(u8 arg0)
 	u8 i;
 	if (arg0 >= 9)
 	{
-		osSyncPrintf(D_801447A8_153758);
+		osSyncPrintf("Error in walker index");
 	}
 	if (D_80157FF0[arg0] != (-1))
 	{
-		osSyncPrintf(D_801447C0_153770);
+		osSyncPrintf("Attempt to move unallocated walker ID");
 	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 8;
@@ -602,11 +558,11 @@ void func_800F32EC_10229C(u8 arg0, u8 arg1)
 
 	if (arg0 >= 9)
 	{
-		osSyncPrintf(D_801447E8_153798);
+		osSyncPrintf("Error in walker index");
 	}
 	if (D_80157FF0[arg0] != -1)
 	{
-		osSyncPrintf(D_80144800_1537B0);
+		osSyncPrintf("Attempt to move unallocated walker ID");
 	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 4;
@@ -643,10 +599,10 @@ void func_800F34AC_10245C(u8 arg0) {
 	UnkF9230ShadowWalker *walker;
 	
 	if (arg0 >= 9) {
-		osSyncPrintf(D_80144828_1537D8);
+		osSyncPrintf("Error in walker index");
 	}
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf(D_80144840_1537F0);
+		osSyncPrintf("Attempt to move unallocated walker ID");
 	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 0x10;
@@ -666,11 +622,11 @@ void func_800F35AC_10255C(u8 arg0, s16 arg1) {
 	temp_v1 = arg0;
 	
 	if (arg0 >= 9) {
-		osSyncPrintf(D_80144868_153818);
+		osSyncPrintf("Error in walker index");
 	}
 	
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf(D_80144880_153830);
+		osSyncPrintf("Attempt to move unallocated walker ID");
 	}
 	
 	if (temp_v1 < 8 && D_80157FF0[arg0] == -1) {
@@ -694,13 +650,13 @@ void func_800F3670_102620(void) {
 
 // Free walker
 void func_800F375C_10270C(s8 arg0) {
-	osSyncPrintf(D_801448A8_153858, arg0, D_80157FF8);
+	osSyncPrintf("FREE WALKER %d: %d walkers allocated\n", arg0, D_80157FF8);
 	if (arg0 >= 8 || arg0 < -1) {
-		osSyncPrintf(D_801448D0_153880, arg0);
+		osSyncPrintf("Error in walker index", arg0);
 		return;
 	}
 	if (D_80157FF0[arg0] != -1 && arg0 != -1) {
-		osSyncPrintf(D_801448E8_153898, arg0);
+		osSyncPrintf("Attempt to free unallocated walker ID %d\n", arg0);
 		return;
 	}
 	if (arg0 == -1) {
@@ -771,7 +727,7 @@ s16 func_800F3990_102940(u8 arg0, u8 arg1) {
 	alienZ = inst->unk4;
 	alienY = inst->unkE;
 	if (D_80157FF8 >= 8) {
-		osSyncPrintf(D_80144914_1538C4);
+		osSyncPrintf("CANNOT ALLOCATE NEW WALKER!!!\n");
 		return -1;
 	}
 
@@ -796,7 +752,7 @@ s16 func_800F3990_102940(u8 arg0, u8 arg1) {
 	}
 	if (alienY) {}
 	if (inst) {}
-	activeCount = D_80157FF8; osSyncPrintf(D_80144934_1538E4, resultSlot.words[0], activeCount);
+	activeCount = D_80157FF8; osSyncPrintf("ALLOCATE WALKER %d: %d walkers allocated\n", resultSlot.words[0], activeCount);
 
 	walker = &D_80158000[slot];
 
@@ -953,15 +909,15 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 s32 func_800F450C_1034BC(u8 arg0, u8 arg1) {
 	u32 angle;
 
-	osSyncPrintf(D_80144960_153910);
-	osSyncPrintf(D_80144980_153930, arg0, arg1);
+	osSyncPrintf("-----------------------------\n");
+	osSyncPrintf("\t%d,%d\n", arg0, arg1);
 	angle = ((u32)arg0 << 0xF) / arg1;
 	angle = (u16)angle;
-	osSyncPrintf(D_80144988_153938, (s32)angle, angle);
+	osSyncPrintf("\t%d\n", (s32)angle, angle);
 	{
 		f32 cos_val;
 	cos_val = (f32)coss(angle) / 32768.0;
-	osSyncPrintf(D_80144990_153940, cos_val);
+	osSyncPrintf("\t%f\n", cos_val);
 
 	if ((s32)arg0 < (s32)arg1 / 2) {
 		cos_val = 1.0 - cos_val;
@@ -970,10 +926,10 @@ s32 func_800F450C_1034BC(u8 arg0, u8 arg1) {
 	}
 
 	cos_val /= 2;
-	osSyncPrintf(D_80144998_153948, cos_val);
+	osSyncPrintf("\t%f\n", cos_val);
 	angle = (u32)((f32)(u32)arg1 * cos_val);
 	angle = (u8)angle;
-	osSyncPrintf(D_801449A0_153950, (s32)angle);
+	osSyncPrintf("\t%d\n", (s32)angle);
 	}
 	return angle;
 }
@@ -1126,7 +1082,7 @@ void func_800F4DB0_103D60(void) {
 								func_800F375C_10270C(i);
 							}
 						}
-						osSyncPrintf(D_801449A8_153958);
+						osSyncPrintf("AARRGGH!! Alien buggered off leaving it's legs behind!\n");
 						continue;
 					}
 				}
@@ -2592,3 +2548,18 @@ void DrawLegs(void) {
 	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK | G_LIGHTING);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
 }
+
+const ShadowGeometryConstant D_801449E0_153990 = {0.99};
+const f32 D_801449E8_153998[1] = {0.99};
+
+const ShadowGeometryConstant D_801449F0_1539A0 = {180};
+
+const ShadowGeometryConstant D_801449F8_1539A8 = {180};
+
+const ShadowGeometryConstant D_80144A00_1539B0 = {3.14};
+
+const ShadowGeometryConstant D_80144A08_1539B8 = {180};
+
+const ShadowGeometryConstant D_80144A10_1539C0 = {3.14};
+
+const ShadowGeometryConstant D_80144A18_1539C8 = {180};

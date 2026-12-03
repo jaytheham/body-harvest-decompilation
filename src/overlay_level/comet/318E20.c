@@ -884,27 +884,6 @@ Unk802E71B8 D_802E7A10_32BB60 = { 0xFFF3FFA5, 0x005F };
 Unk802E71B8 D_802E7A18_32BB68 = { 0xFFF8FFA5, 0x005F };
 Unk802E71B8 D_802E7A20_32BB70 = { 0xFFF3FFA5, 0x005F };
 
-/* ====================== .rodata ====================== */
-
-const char D_802E7A30_32BB80[0x10] = "hello there\n";
-
-const char D_802E7A40_32BB90[0x20] = "Unwritten Comet Function %d\n";
-
-const char D_802E7A60_32BBB0[0x18] = "create alien effects\n";
-
-const char D_802E7A78_32BBC8[0x4] = "%d\n";
-
-const char D_802E7A7C_32BBCC[0x28] = "***********************************\n";
-
-const char D_802E7AA4_32BBF4[0xC] = "alpha : %d\n";
-
-const char D_802E7AB0_32BC00[0x20] = "BA made at %d, ground at %d\n";
-
-const char D_802E7AD0_32BC20[0x14] = "Ready to shoot gun\n";
-
-const char D_802E7AE4_32BC34[0x1C] = "Create new gun %d type %d\n";
-
-
 void func_802D4CD0_318E20(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 	if (arg0 < 0x14) {
@@ -917,7 +896,7 @@ void func_802D4CD0_318E20(s32 arg0, s32 arg1) {
 		func_802DFE68_323FB8();
 		return;
 	case 0x15:
-		osSyncPrintf(D_802E7A30_32BB80, arg0);
+		osSyncPrintf("hello there\n", arg0);
 		func_800EFEB4_FEE64((void *)&func_802D67A8_31A8F8, 0x24, 0);
 		return;
 	case 0x45:
@@ -927,7 +906,7 @@ void func_802D4CD0_318E20(s32 arg0, s32 arg1) {
 		IncrementObjective();
 		return;
 	default:
-		osSyncPrintf(D_802E7A40_32BB90, arg0);
+		osSyncPrintf("Unwritten Comet Function %d\n", arg0);
 		return;
 	}
 }
@@ -967,7 +946,7 @@ void func_802D4EE4_319034(s16 arg0) {
 
 void func_802D4F4C_31909C(void) {
 
-	osSyncPrintf(&D_802E7A60_32BBB0);
+	osSyncPrintf("create alien effects\n");
 	if (func_8000726C_7E6C(0x2D) == 0) {
 		D_802E7C30 = func_802D4DA8_318EF8(-0x3BF6, (s16) (func_800B84D0_C7480(-0x3BF6, 0x3900) >> 8), 0x37F5, 0x7D0, 0x1F4);
 	} else {
@@ -1437,7 +1416,7 @@ void func_802D659C_31A6EC(void) {
 
 void func_802D6670_31A7C0(void) {
 	D_802E7C40 += 1;
-	osSyncPrintf(D_802E7A78_32BBC8, D_802E7C40);
+	osSyncPrintf("%d\n", D_802E7C40);
 
 	if ((D_802E7C40 > 0) && (D_802E7C40 < 6)) {
 		func_800E35E0_F2590((u8)(0xFF - (D_802E7C40 * 50)));
@@ -1459,7 +1438,7 @@ void func_802D6670_31A7C0(void) {
 
 void func_802D6770_31A8C0(void) {
 	D_802E7C40 = 0;
-	osSyncPrintf(D_802E7A7C_32BBCC);
+	osSyncPrintf("***********************************\n");
 	EnqueueCallback(func_802D6670_31A7C0);
 }
 
@@ -1517,7 +1496,7 @@ s32 func_802D67A8_31A8F8(void) {
 		}
 		D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 		D_80159DDF = func_80120634_12F5E4();
-		osSyncPrintf(D_802E7AA4_32BBF4, D_80159DDF);
+		osSyncPrintf("alpha : %d\n", D_80159DDF);
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
 		D_80159DE4 = 0;
@@ -4238,7 +4217,7 @@ void func_802DF940_323A90(void) {
 			if (spawnResult != 0xFF) {
 				shortX = (s16)x;
 				shortZ = (s16)z;
-				osSyncPrintf(&D_802E7AB0_32BC00, y, func_800B84D0_C7480(shortX, shortZ) >> 8);
+				osSyncPrintf("BA made at %d, ground at %d\n", y, func_800B84D0_C7480(shortX, shortZ) >> 8);
 				alienInstances[newAlienIndex].unk0 = x;
 				alienInstances[newAlienIndex].unk2 = y;
 				alienInstances[newAlienIndex].unk4 = z;
@@ -4635,7 +4614,7 @@ int func_802E14F4_325644(u8 arg0) {
 
 	if (alienInstances[arg0].unk26 > 0) {
 		if (func_80084FE8_93F98(savedIdx, 0x800) && !(alienInstances[(u8)parentIdx].unk47 & 1) && (D_80052A8C & 1)) {
-			osSyncPrintf(D_802E7AD0_32BC20);
+			osSyncPrintf("Ready to shoot gun\n");
 			alienInstances[arg0].unk26--;
 			return 1;
 		}
@@ -5533,7 +5512,7 @@ void func_802E46B8_328808(u8 arg0, s32 arg1, s32 arg2)
 	parent = &alienInstances[alienInstances[old_unk25].unk25];
 	parent->alienIds[arg1 - 1] = new_idx;
 	D_80140AB0_14FA60[arg1] = new_inst;
-	osSyncPrintf(D_802E7AE4_32BC34, new_idx, arg2);
+	osSyncPrintf("Create new gun %d type %d\n", new_idx, arg2);
 }
 
 void func_802E4774_3288C4(u8 arg0) {

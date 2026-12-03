@@ -25,17 +25,6 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
-
-const char D_80145020_153FD0[] = "Couldn't create a bullet of type %d\n"; // "Couldn't create a bullet of type %d\n"
-const char D_80145048_153FF8[] = "Couldn't create a bullet of type %d\n"; // "Couldn't create a bullet of type %d\n"
-const char D_80145070_154020[] = "Aeroplane is crashing\n"; // "Aeroplane is crashing\n"
-const char D_80145088_154038[] = "Destroy scud END THE GAME\n"; // "Destroy scud END THE GAME\n"
-const char D_801450A4_154054[] = "Disembark force because destroyed vehicle is not human\n"; // "Disembark force because destroyed vehicle is not human\n"
-const char D_801450DC_15408C[] = "hit weakpoint!\n"; // "hit weakpoint!\n"
-const char D_801450EC_15409C[] = "alpha chaingun\n"; // "alpha chaingun\n"
-const char D_801450FC_1540AC[] = "shoot force here\n"; // "shoot force here\n"
-
-
 AlienInstance *D_80140AB0_14FA60[5] = {
 	NULL, NULL, NULL, NULL, NULL,
 };
@@ -339,13 +328,13 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	}
 
 	if (entry->unk2E == 0xFB) {
-		osSyncPrintf(&D_80145020_153FD0, entry->unk20);
+		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->unk20);
 		D_8015F9E4--;
 		return NULL;
 	}
 
 	if (entry->unk2C == -3) {
-		osSyncPrintf(&D_80145048_153FF8, entry->unk20);
+		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->unk20);
 		D_8015F9E4--;
 		return NULL;
 	}
@@ -464,7 +453,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			arg0->unk3C = 0;
 			D_801591AC = 6;
 			D_801591B8 = 2;
-			osSyncPrintf(D_80145070_154020);
+			osSyncPrintf("Aeroplane is crashing\n");
 			return;
 		}
 		if ((arg0->unk1A == 0) && (gameplayMode != 0xC)) // if Adam isnt already dead
@@ -499,7 +488,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
 	if (((currentLevel == 4) && (arg0->unk1A == 0xD)) && (!(arg0->unk20 & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
-		osSyncPrintf(D_80145088_154038);
+		osSyncPrintf("Destroy scud END THE GAME\n");
 		// Create nuke
 		CreateNukeEffect(arg0->unk0, arg0->unk2, arg0->unk4, 5);
 		// If player is in a vehicle
@@ -520,7 +509,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// If player is in the destroyed vehicle
 	if ((arg0 == D_80052B34) && (arg0->unk1A != 0))
 	{
-		osSyncPrintf(D_801450A4_154054);
+		osSyncPrintf("Disembark force because destroyed vehicle is not human\n");
 		// Eject player from vehicle
 		func_800FDEA8_10CE58(D_80052B2C, 1);
 		D_8015F9EC = 0xA;
@@ -1621,7 +1610,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 										D_80158FF0 = (s32)entity.alien;
 									}
 									CollisionHitRecord.unk8 = 8;
-									osSyncPrintf(D_801450DC_15408C);
+									osSyncPrintf("hit weakpoint!\n");
 								}
 							}
 						}
@@ -2189,7 +2178,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		if (data.weapon == &D_801465B8_155568) {
 			func_80001144_1D44((u8)((power * 3) / 4 < 0xC8 ? (power * 3) / 4 : 0xC8), 5, (u8)(0x64 - (power / 16 > 0x50 ? 0x50 : power / 16)));
-			osSyncPrintf(D_801450EC_15409C);
+			osSyncPrintf("alpha chaingun\n");
 		} else {
 			func_80001144_1D44((u8)(power * 3 < 0xC8 ? power * 3 : 0xC8), 5, (u8)(0x64 - (power / 4 > 0x50 ? 0x50 : power / 4)));
 		}
@@ -2946,7 +2935,7 @@ void func_8012B26C_13A21C(void)
           {
             if (D_8015FAD0[hitSlot].unk2C != 0xA)
             {
-              osSyncPrintf(D_801450FC_1540AC);
+              osSyncPrintf("shoot force here\n");
               func_8012E204_13D1B4(hitSlot, (s32) entry);
             }
             if (D_8015FAD0[hitSlot].unk2C == 0xD)

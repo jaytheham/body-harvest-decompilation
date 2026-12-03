@@ -26,27 +26,12 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
-const char D_80144DC0_153D70[] = "**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n"; // "**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n"
-const char D_80144E20_153DD0[] = "Yaw != -1"; // "Yaw != -1"
-const char D_80144E2C_153DDC[] = "src/buildings.c"; // "src/buildings.c"
-const char D_80144E3C_153DEC[] = "********** ERROR: Unmapped door **********\n"; // "********** ERROR: Unmapped door **********\n"
-const char D_80144E68_153E18[] = "This building needs key %d\n"; // "This building needs key %d\n"
-const char D_80144E84_153E34[] = "WARNING: Too many hashing conflicts\n"; // "WARNING: Too many hashing conflicts\n"
-const char D_80144EAC_153E5C[] = "This level data is kaput\n"; // "This level data is kaput\n"
-const char D_80144EC8_153E78[] = "ERROR:Trying to generate heightmap for building type %d\n"; // "ERROR:Trying to generate heightmap for building type %d\n"
-
-const ShadowGeometryConstant D_80144F08_153EB8 = {3.141592654};
-
-const f32 D_80144F10_153EC0[1] = {0.949999988079071};
-
-const f64 D_80144F18_153EC8[1] = {300.0};
-
-const f64 D_80144F20_153ED0[1] = {157.0};
-
-const f64 D_80144F28_153ED8[1] = {157.0};
-
-const f32 D_80144F30_153EE0[1] = {-0.05000000074505806};
-const f32 D_80144F34_153EE4[1] = {0.949999988079071};
+extern const f32 D_80144F10_153EC0[1];
+extern const f64 D_80144F18_153EC8[1];
+extern const f64 D_80144F20_153ED0[1];
+extern const f64 D_80144F28_153ED8[1];
+extern const f32 D_80144F30_153EE0[1];
+extern const f32 D_80144F34_153EE4[1];
 
 // .data
 s32 D_80140A00_14F9B0[5] = {
@@ -663,7 +648,7 @@ void func_8011694C_1258FC(void) {
 				if (buildings.inst->doorInteriorIds[j] != 0xFF) {
 					if (func_801168E8_125898(buildings.inst->buildingType, j) == 0) {
 						count = j + 1;
-						osSyncPrintf(D_80144DC0_153D70, count, i, buildings.inst->xCoord >> 8, buildings.inst->zCoord >> 8, count);
+						osSyncPrintf("**** SERIOUS WARNING: Room behind door %d on building %d, (%d,%d).This type hasn't got door %d\n", count, i, buildings.inst->xCoord >> 8, buildings.inst->zCoord >> 8, count);
 					}
 				}
 			} while (j--);
@@ -890,7 +875,7 @@ void func_80117F34_126EE4(void) {
 	func_801165FC_1255AC(*((u8 *)&D_80052540 + 3), D_80052547, &sp46, &sp44, &sp42, &sp40);
 	func_80117F10_126EC0();
 	if (sp40 == -1) {
-		sourceTaggedPrintF(D_80144E20_153DD0, D_80144E2C_153DDC, 0x469);
+		sourceTaggedPrintF("Yaw != -1", "src/buildings.c", 0x469);
 	}
 
 	sp3A = *(s16 *)((u8 *)D_801483A4 + (((u8 *)sp34)[8] * 0x18)) + 0x32;
@@ -966,7 +951,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 		}
 
 		if ((buildingInteriorToLoadId == 0xFF) && (found == 0)) {
-			osSyncPrintf(D_80144E3C_153DEC);
+			osSyncPrintf("********** ERROR: Unmapped door **********\n");
 			return;
 		}
 
@@ -977,7 +962,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 				ShowMessage(0);
 			}
 			D_8015EB78 = 0xC8;
-			osSyncPrintf(D_80144E68_153E18, building->keyId);
+			osSyncPrintf("This building needs key %d\n", building->keyId);
 		}
 		return;
 	}
@@ -2610,9 +2595,9 @@ void func_8011CC40_12BBF0(u8 arg0, u8 arg1, u8 arg2) {
 		if (*(s32 *) D_80140A00_14F9B0 >= 0x11) {
 			D_8015EA58++;
 			if ((u16) D_8015EA58 < 0x10) {
-				osSyncPrintf(D_80144E84_153E34);
+				osSyncPrintf("WARNING: Too many hashing conflicts\n");
 			} else {
-				osSyncPrintf(D_80144EAC_153E5C);
+				osSyncPrintf("This level data is kaput\n");
 				while (1) {
 				}
 			}
@@ -2804,7 +2789,7 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 	value = arg0;
 	type = &buildingTypes[value & 0x7F];
 	if ((value & 0x7F) >= 0x19) {
-		osSyncPrintf(D_80144EC8_153E78, value);
+		osSyncPrintf("ERROR:Trying to generate heightmap for building type %d\n", value);
 		return;
 	}
 
@@ -4161,3 +4146,16 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 		func_800D16BC_E066C(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
 	}
 }
+
+const ShadowGeometryConstant D_80144F08_153EB8 = {3.141592654};
+
+const f32 D_80144F10_153EC0[1] = {0.949999988079071};
+
+const f64 D_80144F18_153EC8[1] = {300.0};
+
+const f64 D_80144F20_153ED0[1] = {157.0};
+
+const f64 D_80144F28_153ED8[1] = {157.0};
+
+const f32 D_80144F30_153EE0[1] = {-0.05000000074505806};
+const f32 D_80144F34_153EE4[1] = {0.949999988079071};

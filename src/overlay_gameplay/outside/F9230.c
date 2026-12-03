@@ -24,24 +24,14 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
-const char D_801442E0_153290[16] = "NO ANIM STORED"; // "NO ANIM STORED"
-const char D_801442F0_1532A0[24] = "Player start swimming\n"; // "Player start swimming\n"
-const char D_80144308_1532B8[24] = "Player stops swimming\n"; // "Player stops swimming\n"
-const char D_80144320_1532D0[16] = "START ANIM %d\n"; // "START ANIM %d\n"
-const char D_80144330_1532E0[36] = "attempt to exit to point %d,%d,%d\n"; // "attempt to exit to point %d,%d,%d\n"
-const char D_80144354_153304[28] = "UNKNOWN DOOR YAW! = %3.2f\n"; // "UNKNOWN DOOR YAW! = %3.2f\n"
-const char D_80144370_153320[32] = "Animate player stop swimming\n"; // "Animate player stop swimming\n"
-const char D_80144390_153340[20] = "PLAYER IS DYING\n"; // "PLAYER IS DYING\n"
-const char D_801443A4_153354[24] = "Selecting weapon:%d\n"; // "Selecting weapon:%d\n"
-const char D_801443BC_15336C[20] = "play shot anim\n"; // "play shot anim\n"
-const struct { f64 value; } D_801443D0_153380 = {180.0};
-const struct { f64 value; } D_801443D8_153388 = {180.0};
-const f64 D_801443E0_153390[1] = {180.0};
-const ShadowGeometryConstant D_801443E8_153398 = {3.141592654};
-const ShadowGeometryConstant D_801443F0_1533A0 = {3.141592654};
-const ShadowGeometryConstant D_801443F8_1533A8 = {3.141592654};
-const ShadowGeometryConstant D_80144400_1533B0 = {3.141592654};
-const ShadowGeometryConstant D_80144408_1533B8 = {180.0};
+extern const ShadowGeometryConstant D_801443D0_153380;
+extern const ShadowGeometryConstant D_801443D8_153388;
+extern const f64 D_801443E0_153390[1];
+extern const ShadowGeometryConstant D_801443E8_153398;
+extern const ShadowGeometryConstant D_801443F0_1533A0;
+extern const ShadowGeometryConstant D_801443F8_1533A8;
+extern const ShadowGeometryConstant D_80144400_1533B0;
+extern const ShadowGeometryConstant D_80144408_1533B8;
 
 s32 D_8013E450_14D400[3] = {
 	0x00000000, 0x00000000, 0x000000FF,
@@ -222,7 +212,7 @@ void func_800EA2FC_F92AC(s16 arg0)
 
 void *func_800EA3E8_F9398(s16 arg0) {
 	if (arg0 >= 0x6E) {
-		return &D_801442E0_153290;
+		return "NO ANIM STORED";
 	}
 	return D_8013E5AC_14D55C[arg0].pad20;
 }
@@ -505,13 +495,13 @@ void func_800EADF8_F9DA8(VehicleInstance *arg0, s16 arg1) {
 
 // Set player swimming flag
 void func_800EB05C_FA00C(void) {
-	osSyncPrintf(D_801442F0_1532A0);
+	osSyncPrintf("Player start swimming\n");
 	D_80157A28 |= PLAYER_STATE_FLAG_SWIMMING;
 }
 
 // Clear player swimming flag
 void func_800EB090_FA040(void) {
-	osSyncPrintf(D_80144308_1532B8);
+	osSyncPrintf("Player stops swimming\n");
 	D_80157A28 &= ~PLAYER_STATE_FLAG_SWIMMING;
 }
 
@@ -627,7 +617,7 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 	s32 turnOffset = 0;
 
 	if (player == &D_80157A48) {
-		osSyncPrintf(D_80144320_1532D0, arg1);
+		osSyncPrintf("START ANIM %d\n", arg1);
 	}
 
 	switch (player->unk40C) {
@@ -870,7 +860,7 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		D_80157600.channels[0].unk8 = 0.0f;
 		D_80157600.channels[0].unk10 = 0.0f;
 		D_801575E0.unkA = arg1;
-		osSyncPrintf(D_80144330_1532E0, arg0, arg1, arg2);
+		osSyncPrintf("attempt to exit to point %d,%d,%d\n", arg0, arg1, arg2);
 		D_8015760C = 145.0f;
 		if ((D_80222A70 - 0x24) >= arg1) {
 			func_800EB05C_FA00C();
@@ -989,7 +979,7 @@ void func_800EC0D0_FB080(s32 arg0) {
 					break;
 
 				default:
-					osSyncPrintf(D_80144354_153304, temp_f6);
+					osSyncPrintf("UNKNOWN DOOR YAW! = %3.2f\n", temp_f6);
 					break;
 			}
 			temp_f6 = sp44;
@@ -1305,7 +1295,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 						func_800EB090_FA040();
 						if (!(arg0->unk20 & VEHICLE_FLAG_AIRBORNE)) {
 							func_800EB534_FA4E4(&D_80157600, ANIM_SWIMMING_STANDUP, 0, 0.0f);
-							osSyncPrintf(D_80144370_153320);
+							osSyncPrintf("Animate player stop swimming\n");
 						}
 					}
 				}
@@ -1621,7 +1611,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 			func_800EB534_FA4E4(&D_80157600, D_8013E59C_14D54C[D_80157A38], 0, 0);
 			D_80157A28 |= PLAYER_STATE_FLAG_DYING;
-			osSyncPrintf(D_80144390_153340);
+			osSyncPrintf("PLAYER IS DYING\n");
 			temp_v1 = D_80157A28 & PLAYER_STATE_FLAG_DYING;
 		}
 		if (temp_v1 == PLAYER_STATE_FLAG_DYING) {
@@ -1779,7 +1769,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_800EB534_FA4E4(&D_80157600, ANIM_HOLSTER_OBJ, 0, 0);
 			}
 			if ((func_800EB9B4_FA964(&D_80157600) >= 2) && ((s32) func_800EB9BC_FA96C(&D_80157600) == 6)) {
-				osSyncPrintf(D_801443A4_153354, D_80047948);
+				osSyncPrintf("Selecting weapon:%d\n", D_80047948);
 				if ((D_80047948 >= 0xA) || (D_80047948 < 0)) {
 					D_80047948 = 1;
 				}
@@ -1984,7 +1974,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 
 	if ((arg0->unk20 & 0x80000000) && (D_80157E78 == 0)) {
 			if (((arg0->unk20 & 0x40000000) == 0) && (D_80157E70 == 0)) {
-				osSyncPrintf(D_801443BC_15336C);
+				osSyncPrintf("play shot anim\n");
 				func_800EB534_FA4E4(&D_80157A48, (D_80157E74 >> 0xE) + 0x14, 0, 0);
 			}
 			D_80157E78 = 0x1E;
@@ -2093,3 +2083,12 @@ void func_800EFC28_FEBD8(u8 arg0) {
 		alien->unk24 = 0x10;
 	}
 }
+
+const ShadowGeometryConstant D_801443D0_153380 = {180.0};
+const ShadowGeometryConstant D_801443D8_153388 = {180.0};
+const f64 D_801443E0_153390[1] = {180.0};
+const ShadowGeometryConstant D_801443E8_153398 = {3.141592654};
+const ShadowGeometryConstant D_801443F0_1533A0 = {3.141592654};
+const ShadowGeometryConstant D_801443F8_1533A8 = {3.141592654};
+const ShadowGeometryConstant D_80144400_1533B0 = {3.141592654};
+const ShadowGeometryConstant D_80144408_1533B8 = {180.0};
