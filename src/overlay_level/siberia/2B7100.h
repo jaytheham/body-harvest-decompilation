@@ -77,7 +77,7 @@ void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 
 extern u8 D_8004D1B1; // AI - Part of mission flag array D_8004D1B0
 extern VehicleInstance D_8004E798;
-extern void (*D_802E0DF0_2C3220[])(void);
+extern void (*siberiaMissionFuncTable[])(void); // was D_802E0DF0_2C3220 (src: GUESS, high)
 extern s32 D_802E0E48;
 extern Vec3s D_802E0E6C_2C329C[5];
 extern u32 D_802E0E8C_2C32BC[4];
@@ -156,11 +156,11 @@ extern s32 D_802E3094;
 extern s32 D_802E3098;
 extern s16 D_802E309C;
 extern s16 D_802E30A0[0x26];
-extern s32 D_802E30EC;
+extern s32 siberiaCutsceneStep; // was D_802E30EC (src: EXE, medium)
 extern s16 D_802E30F4;
 extern s32 D_802E30F8;
 extern u8 D_802E30FB;
 extern s32 D_802E30FC;
-extern s32 D_802E3100;
+extern s32 siberiaWarriorsRemaining; // was D_802E3100 (src: GUESS, medium)
 
 #endif

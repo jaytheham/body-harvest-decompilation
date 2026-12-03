@@ -229,7 +229,7 @@ u32 D_802DD520_196030[] = {
 
 s32 D_802DDBF0_196700 = 0x7FFFFFFF;
 
-void (*D_802DDBF4_196704[])(void) = {
+void (*greeceMissionEventTable[])(void) = {
 	StartParenthosBridgeLoweringCutscene,
 	StartPollsturaHouseFires,
 	StartAmbulanceOnBridge,
@@ -496,7 +496,7 @@ void func_802D4CD0_18D7E0(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 
 	if (arg0 < 0x14) {
-		D_802DDBF4_196704[arg0]();
+		greeceMissionEventTable[arg0]();
 		return;
 	}
 
@@ -572,45 +572,45 @@ void func_802D4F50_18DA60(void) {
 
 // US func_802D4F74_18DA84
 void ExecuteAirportTraining(void) {
-	if (D_802DE460 < 0x3E8) {
-		D_802DE460 += 1;
+	if (greeceAirportTrainingTimer < 0x3E8) {
+		greeceAirportTrainingTimer += 1;
 	}
 
 	if ((D_8004DC58 != 7) && (D_8004DC58 != 6) && (D_8004DC58 != 5)) {
 		if (D_80052B34->typeIndex == 2) {
 			D_8004DC58 = 7;
-			D_802DE460 = 0;
-		} else if ((D_80052B34->typeIndex != 3) && (D_802DE460 >= 0x1F5)) {
+			greeceAirportTrainingTimer = 0;
+		} else if ((D_80052B34->typeIndex != 3) && (greeceAirportTrainingTimer >= 0x1F5)) {
 			D_8004DC58 = 7;
-			D_802DE460 = 0;
-			vehicleLockCategory[D_802DE462] = 2;
+			greeceAirportTrainingTimer = 0;
+			vehicleLockCategory[greeceTrainingVehicleIndex] = 2;
 		}
 	}
 
 	switch (D_8004DC58) {
 	case 0:
-		if (D_802DE460 == 1) {
-			D_802DE462 = D_80052B34 - vehicleInstances;
+		if (greeceAirportTrainingTimer == 1) {
+			greeceTrainingVehicleIndex = D_80052B34 - vehicleInstances;
 		}
-		if (D_802DE460 == 0x48) {
+		if (greeceAirportTrainingTimer == 0x48) {
 			PlayDialogue(0xE8);
 			buildingInstances[12].door2InteriorId = 0x77; // change hangar building door to empty room without trainer
 		}
 		if (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) { // advance mission when plane lifts off
 			D_8004DC58 = 1;
-			D_802DE460 = 0;
+			greeceAirportTrainingTimer = 0;
 		}
 		break;
 
 	case 1:
-		if (D_802DE460 == 0x14) {
+		if (greeceAirportTrainingTimer == 0x14) {
 			PlayDialogue(0xE9); // trainer dialogue
 			D_8004DC58 = 2;
 		}
 		break;
 
 	case 2:
-		D_802DE460 = 0;
+		greeceAirportTrainingTimer = 0;
 		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 			D_8004DC58 = 8;
 		}
@@ -628,39 +628,39 @@ void ExecuteAirportTraining(void) {
 		break;
 
 	case 4:
-		if (D_802DE460 == 0x14) {
+		if (greeceAirportTrainingTimer == 0x14) {
 			D_8004DC58 = 7;
-			D_802DE460 = 0;
+			greeceAirportTrainingTimer = 0;
 		}
 		break;
 
 	case 5:
-		if (D_802DE460 == 1) {
-			vehicleLockCategory[D_802DE462] = 2;
+		if (greeceAirportTrainingTimer == 1) {
+			vehicleLockCategory[greeceTrainingVehicleIndex] = 2;
 		}
-		if (D_802DE460 == 0x14) {
+		if (greeceAirportTrainingTimer == 0x14) {
 			PlayDialogue(0xEB);
 		}
 		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 			D_8004DC58 = 6;
-			D_802DE460 = 0;
+			greeceAirportTrainingTimer = 0;
 		}
 		break;
 
 	case 6:
 		if (D_80052B34->typeIndex != 3) {
 			D_8004DC58 = 7;
-			D_802DE460 = 0;
+			greeceAirportTrainingTimer = 0;
 		}
 		break;
 
 	case 7:
-		if (D_802DE460 == 0x14) {
+		if (greeceAirportTrainingTimer == 0x14) {
 			PlayDialogue(0xEC); // dialogue
 			DequeueCallback(ExecuteAirportTraining); // end mission
 			func_800072CC_7ECC(0x1E);
 			D_80159320 &= ~0x400000;
-			D_802DE460 = 0;
+			greeceAirportTrainingTimer = 0;
 		}
 		break;
 	}
@@ -670,7 +670,7 @@ void ExecuteAirportTraining(void) {
 // US func_802D5290_18DDA0
 void StartAirportTraining(void) {
 	D_8004DC58 = 0;
-	D_802DE460 = 0;
+	greeceAirportTrainingTimer = 0;
 	EnqueueCallback(ExecuteAirportTraining);
 }
 
@@ -702,12 +702,12 @@ void ExecutePollsturaHouseFires(void) {
 
 	temp_diff = 0xBD - D_8004D1B9;
 	status = temp_diff;
-	if ((temp_diff < 0xB5) && (D_802DE464 >= 0xA)) {
+	if ((temp_diff < 0xB5) && (greecePollsturaFireTimer >= 0xA)) {
 		func_8009BF64_AAF14((u16) temp_diff); // draw timer
 		status = temp_diff;
 	}
-	if (D_802DE464 < 0xA) {
-		D_802DE464 += 1;
+	if (greecePollsturaFireTimer < 0xA) {
+		greecePollsturaFireTimer += 1;
 	}
 	if ((status == 0) || (((s8) buildingInstances[55].hitPoints <= 0) && ((s8) buildingInstances[63].hitPoints <= 0) && ((s8) buildingInstances[57].hitPoints <= 0) && ((s8) buildingInstances[62].hitPoints <= 0))) {
 		DequeueCallback(ExecutePollsturaHouseFires);
@@ -727,7 +727,7 @@ void StartPollsturaHouseFires(void) {
 	func_8011BF7C_12AF2C(0x3F);
 	func_8011BF7C_12AF2C(0x39);
 	func_8011BF7C_12AF2C(0x3E);
-	D_802DE464 = 0;
+	greecePollsturaFireTimer = 0;
 	EnqueueCallback(ExecutePollsturaHouseFires);
 }
 
@@ -763,8 +763,8 @@ void ExecuteAmbulanceOnBridge(void) {
 		vehicleInstances[84].flags = (u16)(vehicleInstances[84].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 		DequeueCallback(ExecuteAmbulanceOnBridge);
 	}
-	D_802DE466 = D_802DE466 + 1;
-	if (D_802DE466 == 0x9C4 && D_80048030 == 0xF) {
+	greeceAmbulanceBridgeTimer = greeceAmbulanceBridgeTimer + 1;
+	if (greeceAmbulanceBridgeTimer == 0x9C4 && D_80048030 == 0xF) {
 		IncrementObjective();
 	}
 }
@@ -773,7 +773,7 @@ void ExecuteAmbulanceOnBridge(void) {
 // US func_802D562C_18E13C
 void StartAmbulanceOnBridge(void) {
 	func_80092ADC_A1A8C(); // spawns the 5 Doodlebugs that target the bridge
-	D_802DE466 = 0;
+	greeceAmbulanceBridgeTimer = 0;
 	EnqueueCallback(ExecuteAmbulanceOnBridge);
 }
 
@@ -838,8 +838,8 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 		D_80157F78 = 400.0f;
 		D_80157F7C = -2.0f;
 		D_80157F80 = 300.0f;
-		D_802DE468 = 0x4600;
-		D_802DE46A = -0x2500;
+		greeceAtlantisOffsetX = 0x4600;
+		greeceAtlantisOffsetZ = -0x2500;
 		func_80013468_14068(4);
 		break;
 
@@ -847,15 +847,15 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 		x = func_800038E0_44E0();
 		z = func_800038E0_44E0();
 		v = func_800038E0_44E0();
-		func_800C9530_D84E0(((x % 0x4B0) + D_802DE468 - 0x320), ((z % 0x4B0) + D_802DE46A - 0x320), ((v % 0x14) + 0xA), 0xE1, 0xFF, 0xFF, 0x96);
+		func_800C9530_D84E0(((x % 0x4B0) + greeceAtlantisOffsetX - 0x320), ((z % 0x4B0) + greeceAtlantisOffsetZ - 0x320), ((v % 0x14) + 0xA), 0xE1, 0xFF, 0xFF, 0x96);
 		x = func_800038E0_44E0();
 		z = func_800038E0_44E0();
 		v = func_800038E0_44E0();
-		func_800C9530_D84E0(((x % 0x4B0) + D_802DE468 - 0x320), ((z % 0x4B0) + D_802DE46A - 0x320), ((v % 0x14) + 0xA), 0xE1, 0xFF, 0xFF, 0x96);
+		func_800C9530_D84E0(((x % 0x4B0) + greeceAtlantisOffsetX - 0x320), ((z % 0x4B0) + greeceAtlantisOffsetZ - 0x320), ((v % 0x14) + 0xA), 0xE1, 0xFF, 0xFF, 0x96);
 		x = func_800038E0_44E0();
 		z = func_800038E0_44E0();
 		v = func_800038E0_44E0();
-		func_800C9530_D84E0(((x % 0x4B0) + D_802DE468 - 0x320), ((z % 0x4B0) + D_802DE46A - 0x320), ((v % 0x14) + 0xA), 0xE1, 0xFF, 0xFF, 0x96);
+		func_800C9530_D84E0(((x % 0x4B0) + greeceAtlantisOffsetX - 0x320), ((z % 0x4B0) + greeceAtlantisOffsetZ - 0x320), ((v % 0x14) + 0xA), 0xE1, 0xFF, 0xFF, 0x96);
 		if (D_80157F8E++ >= 0x1F) {
 			D_80157F8E = 0;
 			D_80157F8C += 1; // move to case 2
@@ -868,40 +868,40 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x640) + D_802DE468 - 0x3E8), ((z % 0x640) + D_802DE46A - 0x3E8), ((v % 0x1E) + 0x14), 0xE1, 0xFF, 0xFF, 0x96);
+			func_800C9530_D84E0(((x % 0x640) + greeceAtlantisOffsetX - 0x3E8), ((z % 0x640) + greeceAtlantisOffsetZ - 0x3E8), ((v % 0x1E) + 0x14), 0xE1, 0xFF, 0xFF, 0x96);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x640) + D_802DE468 - 0x3E8), ((z % 0x640) + D_802DE46A - 0x3E8), ((v % 0x1E) + 0x14), 0xE1, 0xFF, 0xFF, 0x96);
+			func_800C9530_D84E0(((x % 0x640) + greeceAtlantisOffsetX - 0x3E8), ((z % 0x640) + greeceAtlantisOffsetZ - 0x3E8), ((v % 0x1E) + 0x14), 0xE1, 0xFF, 0xFF, 0x96);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x640) + D_802DE468 - 0x3E8), ((z % 0x640) + D_802DE46A - 0x3E8), ((v % 0x1E) + 0x14), 0xE1, 0xFF, 0xFF, 0x96);
+			func_800C9530_D84E0(((x % 0x640) + greeceAtlantisOffsetX - 0x3E8), ((z % 0x640) + greeceAtlantisOffsetZ - 0x3E8), ((v % 0x1E) + 0x14), 0xE1, 0xFF, 0xFF, 0x96);
 		} else if (D_80157F8E < 0x55) {
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x3E8) + D_802DE468 - 0x2F3), ((z % 0x3E8) + D_802DE46A - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
+			func_800C9530_D84E0(((x % 0x3E8) + greeceAtlantisOffsetX - 0x2F3), ((z % 0x3E8) + greeceAtlantisOffsetZ - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x3E8) + D_802DE468 - 0x2F3), ((z % 0x3E8) + D_802DE46A - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
+			func_800C9530_D84E0(((x % 0x3E8) + greeceAtlantisOffsetX - 0x2F3), ((z % 0x3E8) + greeceAtlantisOffsetZ - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x3E8) + D_802DE468 - 0x2F3), ((z % 0x3E8) + D_802DE46A - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
+			func_800C9530_D84E0(((x % 0x3E8) + greeceAtlantisOffsetX - 0x2F3), ((z % 0x3E8) + greeceAtlantisOffsetZ - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x3E8) + D_802DE468 - 0x2F3), ((z % 0x3E8) + D_802DE46A - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
+			func_800C9530_D84E0(((x % 0x3E8) + greeceAtlantisOffsetX - 0x2F3), ((z % 0x3E8) + greeceAtlantisOffsetZ - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x3E8) + D_802DE468 - 0x2F3), ((z % 0x3E8) + D_802DE46A - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
+			func_800C9530_D84E0(((x % 0x3E8) + greeceAtlantisOffsetX - 0x2F3), ((z % 0x3E8) + greeceAtlantisOffsetZ - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
 			x = func_800038E0_44E0();
 			z = func_800038E0_44E0();
 			v = func_800038E0_44E0();
-			func_800C9530_D84E0(((x % 0x3E8) + D_802DE468 - 0x2F3), ((z % 0x3E8) + D_802DE46A - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
+			func_800C9530_D84E0(((x % 0x3E8) + greeceAtlantisOffsetX - 0x2F3), ((z % 0x3E8) + greeceAtlantisOffsetZ - 0x2F3), ((v % 0x1E) + 0xC8), 0x96, 0xC8, 0xFF, 0xC8);
 		}
 
 		if (D_80157F8E == 0x46) {
@@ -964,8 +964,8 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		D_80052554 = 0x400;
 
 		// spawn the 2 TNT visuals on the bridge
-		D_80157F98 = func_800CDB40_DCAF0(0x4AF0, 0x3B6, -0x664);
-		D_80157F9A = func_800CDB40_DCAF0(0x4AFC, 0x3B6, -0x69C);
+		greeceTntExplosionA = func_800CDB40_DCAF0(0x4AF0, 0x3B6, -0x664);
+		greeceTntExplosionB = func_800CDB40_DCAF0(0x4AFC, 0x3B6, -0x69C);
 
 		D_80157F8C += 1;
 		func_800072CC_7ECC(0x2A);
@@ -1008,8 +1008,8 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		break;
 
 	case 5:
-		func_800CDD7C_DCD2C(D_80157F98); // explosions at the TNT coords
-		func_800CDD7C_DCD2C(D_80157F9A);
+		func_800CDD7C_DCD2C(greeceTntExplosionA); // explosions at the TNT coords
+		func_800CDD7C_DCD2C(greeceTntExplosionB);
 		func_800DFBA8_EEB58(0x4AFC, 0x3A2, -0x680, 0xB4, 6);
 		func_800C7E18_D6DC8();
 
@@ -1102,7 +1102,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 			D_80157F94 = alienId;
 		}
 
-		D_80157F98 = func_800CDB40_DCAF0(alienInstances[D_80157F94].unk0, alienInstances[D_80157F94].unk2, alienInstances[D_80157F94].unk4);
+		greeceTntExplosionA = func_800CDB40_DCAF0(alienInstances[D_80157F94].unk0, alienInstances[D_80157F94].unk2, alienInstances[D_80157F94].unk4);
 		break;
 
 	case 1:
@@ -1114,7 +1114,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 		break;
 
 	case 2:
-		func_800CDD7C_DCD2C(D_80157F98);
+		func_800CDD7C_DCD2C(greeceTntExplosionA);
 		func_800DFBA8_EEB58(0x4C7C, 0x350, -0x675C, 0xB4, 6);
 		D_80157F8C += 1;
 		/* Fall through to the timer phase. */

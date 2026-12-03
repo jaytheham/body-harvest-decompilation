@@ -30,7 +30,7 @@ static u8 siberiaBssPrefix[0x60];
 
 /* ====================== .data ====================== */
 
-void (*D_802E0DF0_2C3220[])(void) = {
+void (*siberiaMissionFuncTable[])(void) = {
 	func_802D5980_2B7DB0,
 	func_802D5B58_2B7F88,
 	func_802D62B4_2B86E4,
@@ -653,7 +653,7 @@ Unk8014DD50 *D_802E2788_2C4BB8[1] = { &D_802E2768_2C4B98 };
 void func_802D4CD0_2B7100(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 	if (arg0 < 0x14) {
-		D_802E0DF0_2C3220[arg0](); // funcs listed in level overlay table at D_802E0DF0
+		siberiaMissionFuncTable[arg0](); // funcs listed in level overlay table at D_802E0DF0
 		return;
 	}
 	switch (arg1) {
@@ -971,9 +971,9 @@ void func_802D5C24_2B8054(void) {
 		temp = D_8004E798.unk0;
 	}
 	if (temp < 0x1C60) {
-		if (D_802E30EC == 0) {
+		if (siberiaCutsceneStep == 0) {
 			func_800EFEB4_FEE64(0, 0x1B, 0);
-			D_802E30EC = 1;
+			siberiaCutsceneStep = 1;
 		}
 	}
 }
@@ -992,9 +992,9 @@ void func_802D5F28_2B8358(void) {
 			}
 	}
 
-	osSyncPrintf("cut: %d,%d\n", D_802E30EC, D_8014D17C);
+	osSyncPrintf("cut: %d,%d\n", siberiaCutsceneStep, D_8014D17C);
 
-	switch (D_802E30EC) {
+	switch (siberiaCutsceneStep) {
 	case 0:
 		D_80157F8E = 0;
 		D_80157F8C++;
@@ -1017,7 +1017,7 @@ void func_802D5F28_2B8358(void) {
 			func_8007A198_89148(actorIndex);
 			D_80157F94 = actorIndex;
 		}
-		D_802E30EC++;
+		siberiaCutsceneStep++;
 		break;
 
 	case 1:
@@ -1026,7 +1026,7 @@ void func_802D5F28_2B8358(void) {
 			return;
 		}
 		D_8014D17C = 0;
-		D_802E30EC++;
+		siberiaCutsceneStep++;
 		break;
 
 	case 2:
@@ -1035,7 +1035,7 @@ void func_802D5F28_2B8358(void) {
 			return;
 		}
 		D_8014D17C = 0;
-		D_802E30EC++;
+		siberiaCutsceneStep++;
 		break;
 
 	case 3:
@@ -1044,14 +1044,14 @@ void func_802D5F28_2B8358(void) {
 			return;
 		}
 		D_8014D17C = 0;
-		D_802E30EC++;
+		siberiaCutsceneStep++;
 		break;
 
 	case 4:
 		RemoveAlien(actorIndex);
 		DequeueCallback(func_802D5F28_2B8358);
 		EnqueueCallback(func_802D5C24_2B8054);
-		D_802E30EC = 0;
+		siberiaCutsceneStep = 0;
 		D_8014D17C = 0;
 		break;
 	}
@@ -1064,7 +1064,7 @@ void func_802D6220_2B8650(void) {
 		D_801493E0 = 0;
 		D_802E3094 = 0;
 		func_8012D808_13C7B8(D_802E3098);
-		D_802E30EC = 0;
+		siberiaCutsceneStep = 0;
 		D_8014D17C = 0;
 		func_800EFEB4_FEE64(0, 0x1C, 0);
 		EnqueueCallback(&func_802D5F28_2B8358);
@@ -1494,7 +1494,7 @@ void OnAllThreeWarriorsKilled(void) {
 }
 
 void func_802D75E4_2B9A14(void) {
-	if (D_802E3100 == 0) {
+	if (siberiaWarriorsRemaining == 0) {
 		DequeueCallback(func_802D75E4_2B9A14);
 		OnAllThreeWarriorsKilled();
 	} else {
@@ -1512,7 +1512,7 @@ void func_802D75E4_2B9A14(void) {
 }
 
 void func_802D7680_2B9AB0(s32 arg0) {
-	D_802E3100 -= 1;
+	siberiaWarriorsRemaining -= 1;
 }
 
 void func_802D769C_2B9ACC(void) {
@@ -1520,11 +1520,11 @@ void func_802D769C_2B9ACC(void) {
 	s32 i;
 	Unk80222A78 sp48;
 
-	D_802E3100 = 0;
+	siberiaWarriorsRemaining = 0;
 	for (i = 0; i < 3; i++) {
 		alienId = func_8007956C_8851C(9);
 		if (alienId != 0xFF) {
-			D_802E3100++;
+			siberiaWarriorsRemaining++;
 			alienInstances[alienId].unk0 = D_802E0EBC_2C32EC[i][0];
 			alienInstances[alienId].unk4 = D_802E0EBC_2C32EC[i][1];
 			alienInstances[alienId].flags &= ~ALIEN_FLAG_PLAYER;

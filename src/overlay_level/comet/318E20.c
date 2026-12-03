@@ -38,7 +38,7 @@ void (*D_802E4E84_328FD4[21])(void) = {
 	(void (*)(void))0x00000000
 };
 
-Unk802E4ED8_entry D_802E4ED8_329028[9] = {
+Unk802E4ED8_entry cometSparkEmitterTable[9] = {
 	{ 0x1603, 0x017E, 0x660E, 0x0190, 0x0000, 0x00 },
 	{ 0xF1F9, 0x017A, 0x5202, 0x0190, 0x0000, 0x00 },
 	{ 0x3182, 0x019A, 0x0000, 0x0190, 0x0000, 0x00 },
@@ -1020,18 +1020,18 @@ void func_802D522C_31937C(s16 arg0) {
 	s16 width;
 	s32 start;
 
-	D_80052B40.unk0 = D_802E4ED8_329028[arg0].unk0 / 4;
-	D_80052B40.unk2 = D_802E4ED8_329028[arg0].unk2 / 4;
-	D_80052B40.unk4 = D_802E4ED8_329028[arg0].unk4 / 4;
+	D_80052B40.unk0 = cometSparkEmitterTable[arg0].unk0 / 4;
+	D_80052B40.unk2 = cometSparkEmitterTable[arg0].unk2 / 4;
+	D_80052B40.unk4 = cometSparkEmitterTable[arg0].unk4 / 4;
 	D_80052B50.unk0 = 0x40;
 	D_80052B50.unk2 = 0x40;
 	D_80052B50.unk4 = 0x40;
 	func_800039D0_45D0(&D_80052B40, NULL, &D_80052B50, matrixCursor);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-	orientation = D_802E4ED8_329028[arg0].unk8;
+	orientation = cometSparkEmitterTable[arg0].unk8;
 	x = 0;
 	z = 0;
-	width = D_802E4ED8_329028[arg0].unk6;
+	width = cometSparkEmitterTable[arg0].unk6;
 	if (orientation == 0) {
 		start = -width / 2;
 		z = start;
@@ -1081,8 +1081,8 @@ void func_802D522C_31937C(s16 arg0) {
 				x += width / 4;
 			}
 			if (((u32)D_80052A8C % (u32)((func_800038E0_44E0() % 40) + 0x1E)) == 0) {
-				CreateDirectionalSparksEffect(D_802E4ED8_329028[arg0].unk0 + x, D_802E4ED8_329028[arg0].unk2 + y,
-					D_802E4ED8_329028[arg0].unk4 + z, 0, 0x7F, 0, 0x28, 0xFF, 0x14, 0x14,
+				CreateDirectionalSparksEffect(cometSparkEmitterTable[arg0].unk0 + x, cometSparkEmitterTable[arg0].unk2 + y,
+					cometSparkEmitterTable[arg0].unk4 + z, 0, 0x7F, 0, 0x28, 0xFF, 0x14, 0x14,
 					red, 0x28, blue);
 			}
 		}
@@ -1108,8 +1108,8 @@ void func_802D58BC_319A0C(void) {
 	gDPPipeSync(displayListCursor++);
 	gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
 	for (i = 0; i < 9; i++) {
-		if (D_802E4ED8_329028[i].unkA == 1) {
-			if (func_800B960C_C85BC(D_802E4ED8_329028[i].unk0, D_802E4ED8_329028[i].unk4, 0x190, 0x190) != 0) {
+		if (cometSparkEmitterTable[i].unkA == 1) {
+			if (func_800B960C_C85BC(cometSparkEmitterTable[i].unk0, cometSparkEmitterTable[i].unk4, 0x190, 0x190) != 0) {
 				func_802D522C_31937C(i);
 			}
 		}
@@ -1126,27 +1126,27 @@ void func_802D59BC_319B0C(void) {
 
 	for (i = 0; i < 9; i++) {
 		if (func_8000726C_7E6C(i + 10) != 0) {
-			D_802E4ED8_329028[i].unkA = 1;
+			cometSparkEmitterTable[i].unkA = 1;
 		} else {
-			D_802E4ED8_329028[i].unkA = 0;
+			cometSparkEmitterTable[i].unkA = 0;
 		}
 
-		if (D_802E4ED8_329028[i].unkA == 1) {
-			temp_s1 = D_802E4ED8_329028[i].unk0;
-			temp_s2 = D_802E4ED8_329028[i].unk4;
+		if (cometSparkEmitterTable[i].unkA == 1) {
+			temp_s1 = cometSparkEmitterTable[i].unk0;
+			temp_s2 = cometSparkEmitterTable[i].unk4;
 			dx = D_80052B34->unk0 - temp_s1;
 			dy = D_80052B34->unk4 - temp_s2;
 
 			if ((dx * dx + dy * dy) < (s32)0x1E8480) {
-				func_801371B8_146168((s32)&D_802E4ED8_329028[i], 0x17F, temp_s1, D_802E4ED8_329028[i].unk2, temp_s2, 1.0f);
-				temp_s1 = D_802E4ED8_329028[i].unk0;
-				temp_s2 = D_802E4ED8_329028[i].unk4;
+				func_801371B8_146168((s32)&cometSparkEmitterTable[i], 0x17F, temp_s1, cometSparkEmitterTable[i].unk2, temp_s2, 1.0f);
+				temp_s1 = cometSparkEmitterTable[i].unk0;
+				temp_s2 = cometSparkEmitterTable[i].unk4;
 			}
 
-			if (D_802E4ED8_329028[i].unk8 == 0) {
-				D_802E4F44_329094[i] = func_8012D700_13C6B0(1 & 0xFF, (i + 100), temp_s1, D_802E4ED8_329028[i].unk2, temp_s2, 0, 0, 0, 0x28, 0xAA, 0x148, 0, 0);
+			if (cometSparkEmitterTable[i].unk8 == 0) {
+				D_802E4F44_329094[i] = func_8012D700_13C6B0(1 & 0xFF, (i + 100), temp_s1, cometSparkEmitterTable[i].unk2, temp_s2, 0, 0, 0, 0x28, 0xAA, 0x148, 0, 0);
 			} else {
-				D_802E4F44_329094[i] = func_8012D700_13C6B0(1 & 0xFF, (i + 100), temp_s1, D_802E4ED8_329028[i].unk2, temp_s2, 0, 0, 0, 0xAA, 0x28, 0x148, 0, 0);
+				D_802E4F44_329094[i] = func_8012D700_13C6B0(1 & 0xFF, (i + 100), temp_s1, cometSparkEmitterTable[i].unk2, temp_s2, 0, 0, 0, 0xAA, 0x28, 0x148, 0, 0);
 			}
 		} else {
 			func_8012D808_13C7B8(D_802E4F44_329094[i]);
@@ -1415,14 +1415,14 @@ void func_802D659C_31A6EC(void) {
 }
 
 void func_802D6670_31A7C0(void) {
-	D_802E7C40 += 1;
-	osSyncPrintf("%d\n", D_802E7C40);
+	cometFadeStep += 1;
+	osSyncPrintf("%d\n", cometFadeStep);
 
-	if ((D_802E7C40 > 0) && (D_802E7C40 < 6)) {
-		func_800E35E0_F2590((u8)(0xFF - (D_802E7C40 * 50)));
+	if ((cometFadeStep > 0) && (cometFadeStep < 6)) {
+		func_800E35E0_F2590((u8)(0xFF - (cometFadeStep * 50)));
 	}
 
-	if (D_802E7C40 == 1) {
+	if (cometFadeStep == 1) {
 		func_8011592C_1248DC(D_80052B34->unk0, D_80052B34->unk4);
 		D_8013FD78_14ED28->unk6 = D_80052B34->unk6;
 		func_800FD510_10C4C0(0, 0x72);
@@ -1431,13 +1431,13 @@ void func_802D6670_31A7C0(void) {
 		func_800153D8_15FD8(0xD7);
 	}
 
-	if (D_802E7C40 == 0xA) {
+	if (cometFadeStep == 0xA) {
 		DequeueCallback(func_802D6670_31A7C0);
 	}
 }
 
 void func_802D6770_31A8C0(void) {
-	D_802E7C40 = 0;
+	cometFadeStep = 0;
 	osSyncPrintf("***********************************\n");
 	EnqueueCallback(func_802D6670_31A7C0);
 }
@@ -1482,7 +1482,7 @@ s32 func_802D67A8_31A8F8(void) {
 		func_800FB468_10A418(D_80052B34, 0.0f);
 		func_800FB484_10A434(D_80052B34, (f32)buildingInstances[D_80159DDF].zCoord);
 		D_80052B34->unk6 = -0x41E3;
-		D_802E7C40 = 0;
+		cometFadeStep = 0;
 		EnqueueCallback(func_802D6670_31A7C0);
 		D_80159320 &= 0xFFEFFFFF;
 		func_800F0234_FF1E4();

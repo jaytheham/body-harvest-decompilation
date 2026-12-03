@@ -30,7 +30,7 @@ static u8 americaBssPrefix[0x18];
 
 /* ====================== .data ====================== */
 
-void (*D_802DF350_25EA90[])(s32) = {
+void (*americaMissionFuncTable[])(s32) = {
 	(void (*)(s32))func_802D4DD4_254514,
 	(void (*)(s32))func_802D5148_254888,
 	(void (*)(s32))func_802D516C_2548AC,
@@ -757,7 +757,7 @@ s16 D_802E0CE8_260428[4] = { 0x0000, 0x0000, 0x0000, 0x0000 };
 // America mission/cutscene dispatcher
 void func_802D4CD0_254410(s32 arg0, s32 arg1) {
 	if (arg0 < 0x14) {
-		D_802DF350_25EA90[arg0](arg0); // funcs listed in table at start of America overlay
+		americaMissionFuncTable[arg0](arg0); // funcs listed in table at start of America overlay
 	} else {
 		switch (arg0) {
 		case 0x14:
@@ -841,8 +841,8 @@ void func_802D4E70_2545B0(void) {
 
 // school cutscene + get kids to church mission
 void func_802D4FBC_2546FC(void) {
-	D_802E0E34++;
-	if (D_802E0E34 != 0x96) { // delay timer before school cutscene starts (7.5ish seconds)
+	americaSchoolCutsceneTimer++;
+	if (americaSchoolCutsceneTimer != 0x96) { // delay timer before school cutscene starts (7.5ish seconds)
 		return;
 	}
 	SetObjective(1);
@@ -886,7 +886,7 @@ void CheckKidsEnteredChurch(void) {
 
 // mission- get kids to church- called thru mission dispatcher case 0x1C
 void func_802D5110_254850(void) {
-	D_802E0E34 = 0; // delay timer for school cutscene - starts at 0 and counts up to 0x96 (7.5ish seconds)
+	americaSchoolCutsceneTimer = 0; // delay timer for school cutscene - starts at 0 and counts up to 0x96 (7.5ish seconds)
 	EnqueueCallback(func_802D4FBC_2546FC);
 	EnqueueCallback(CheckKidsEnteredChurch);
 }
@@ -969,7 +969,7 @@ void func_802D536C_254AAC(void) {
 void func_802D53BC_254AFC(void) {
 	u8 id;
 
-	id = (D_802E0E44 = func_8007956C_8851C(0x12)); // spawn Black Adam
+	id = (americaBlackAdamId = func_8007956C_8851C(0x12)); // spawn Black Adam
 	if (id == 0xFF) {
 		return;
 	}
@@ -1003,7 +1003,7 @@ void func_802D546C_254BAC(void) {
 
 	DequeueCallback(func_802D536C_254AAC);
 
-	id = D_802E0E44;
+	id = americaBlackAdamId;
 	if (id != 0xFF) {
 		if (alienInstances[id].typeIndex == ALIEN_TYPE_BLACK_ADAM) {
 			func_80087AAC_96A5C(id);
@@ -1019,7 +1019,7 @@ void func_802D5530_254C70(void) {
 	DequeueCallback(func_802D536C_254AAC); // remove from callback
 
 	// despawn Black Adam
-	id = D_802E0E44;
+	id = americaBlackAdamId;
 	if (id != 0xFF) {
 		if (alienInstances[id].typeIndex == ALIEN_TYPE_BLACK_ADAM) {
 			func_80087AAC_96A5C(id);

@@ -30,9 +30,9 @@ static void func_802D5DDC_stub(void);
 
 /* ====================== .data ====================== */
 
-u8 D_802E04A0_1F91B0 = 0xFF;
+u8 javaBlackAdamId = 0xFF;
 
-void (*D_802E04A4_1F91B4[])(void) = {
+void (*javaMissionFuncTable[])(void) = {
 	func_802D50B0_1EDDC0,
 	func_802D5170_1EDE80,
 	func_802D5560_1EE270,
@@ -82,7 +82,7 @@ void func_802D4CD0_1ED9E0(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 
 	if (arg0 < 0x14) {
-		D_802E04A4_1F91B4[arg0]();
+		javaMissionFuncTable[arg0]();
 		return;
 	}
 
@@ -159,18 +159,18 @@ void CreateBlackAdam(void) {
 	Unk80222A78 callback_struct;
 	s16 position;
 
-	D_802E04A0_1F91B0 = func_8007956C_8851C(0x12); // spawn Black Adam
-	if (D_802E04A0_1F91B0 != 0xFF) {
+	javaBlackAdamId = func_8007956C_8851C(0x12); // spawn Black Adam
+	if (javaBlackAdamId != 0xFF) {
 		D_80256DEC = 0x6F;
 		D_80157E7C = 2;
 		func_8011E6FC_12D6AC(-0x5954, -0x2258, &position);
-		(&alienInstances[D_802E04A0_1F91B0])->unk0 = -0x5954; // spawn coords; height +10 to avoid clipping into alien barrier?
-		(&alienInstances[D_802E04A0_1F91B0])->unk4 = -0x2258;
-		(&alienInstances[D_802E04A0_1F91B0])->unk2 = (s16) (position + 0xA);
-		(&alienInstances[D_802E04A0_1F91B0])->unk24 = 4; // behavior case 4 standing and shooting
-		(&alienInstances[D_802E04A0_1F91B0])->unk1B = 3;
+		(&alienInstances[javaBlackAdamId])->unk0 = -0x5954; // spawn coords; height +10 to avoid clipping into alien barrier?
+		(&alienInstances[javaBlackAdamId])->unk4 = -0x2258;
+		(&alienInstances[javaBlackAdamId])->unk2 = (s16) (position + 0xA);
+		(&alienInstances[javaBlackAdamId])->unk24 = 4; // behavior case 4 standing and shooting
+		(&alienInstances[javaBlackAdamId])->unk1B = 3;
 		callback_struct.triggerType = 3;
-		callback_struct.unk8 = D_802E04A0_1F91B0;
+		callback_struct.unk8 = javaBlackAdamId;
 		callback_struct.unkC = (void (*)(void *)) func_802D4F70_1EDC80;
 		AddTrigger(&callback_struct);
 		return;
@@ -308,7 +308,7 @@ s32 func_802D51F8_1EDF08(void) {
 }
 
 void func_802D5508_1EE218(void) {
-	if (D_802E0FB0-- <= 0) {
+	if (javaEvacuationTimer-- <= 0) {
 		func_80013468_14068(6);
 		func_800EFEB4_FEE64(&func_802D51F8_1EDF08, 0xC, 0);
 		DequeueCallback(func_802D5508_1EE218);
@@ -316,7 +316,7 @@ void func_802D5508_1EE218(void) {
 }
 
 void func_802D5560_1EE270(void) {
-	D_802E0FB0 = 0x1E;
+	javaEvacuationTimer = 0x1E;
 	EnqueueCallback(&func_802D5508_1EE218);
 }
 
@@ -327,14 +327,14 @@ void func_802D5590_1EE2A0(void) {
 	s32 var_v0;
 	s32 var_v0_2;
 
-	if (D_802E0FB0 == -1) {
+	if (javaEvacuationTimer == -1) {
 		SetObjective(8);
 		PlayDialogue(0xDC);
 	}
-	D_802E0FB0++;
-	if (D_802E0FB0 == 0xA) {
+	javaEvacuationTimer++;
+	if (javaEvacuationTimer == 0xA) {
 		func_80123E90_132E40(&vehicleInstances[80], 2);
-		D_802E0FB0 = 0;
+		javaEvacuationTimer = 0;
 	}
 	if (vehicleInstances[80].hitPoints <= 0) {
 		DequeueCallback(func_802D5590_1EE2A0);
@@ -413,9 +413,9 @@ int func_802D57F4_1EE504(void) {
 	case 3:
 		alienTypes[1].flags |= 2;
 		osSyncPrintf("All done\n\n\n");
-		D_802E0FB0 = 0;
+		javaEvacuationTimer = 0;
 		EnqueueCallback(&func_802D5590_1EE2A0);
-		D_802E0FB0 = -0x32;
+		javaEvacuationTimer = -0x32;
 		return 1;
 	default:
 		break;
@@ -669,7 +669,7 @@ void func_802D5A78_1EE788(void) {
 	D_801591C4 = 0;
 	D_802E0FB2 = 0;
 	D_802E0FB4 = 0xA;
-	D_802E0FB0 = 0;
+	javaEvacuationTimer = 0;
 	func_80013468_14068(8);
 	func_800EFEB4_FEE64(&func_802D57F4_1EE504, 0xE, 0);
 }
@@ -682,10 +682,10 @@ void UnloadJavaEvacuees(void) {
 
 	sp1E = vehicleInstances[80].unk0;
 	sp1C = vehicleInstances[80].unk4;
-	D_802E0FB0 += 1;
+	javaEvacuationTimer += 1;
 	osSyncPrintf("finishing\n");
-	if (D_802E0FB0 == 3) {
-		D_802E0FB0 = 0;
+	if (javaEvacuationTimer == 3) {
+		javaEvacuationTimer = 0;
 		if (D_801591C4 != 0) {
 			osSyncPrintf("add human\n");
 			func_800AD554_BC504(sp1E + 0x64, sp1C + 0x64, 0x33);
@@ -700,7 +700,7 @@ void UnloadJavaEvacuees(void) {
 // EU func_802D5BE0_1EF410
 void EndJavaEvacuation(void) {
 	osSyncPrintf("end evac\n");
-	D_802E0FB0 = 0;
+	javaEvacuationTimer = 0;
 	osSyncPrintf("stop boat damage\n");
 	DequeueCallback(&func_802D5590_1EE2A0);
 	EnqueueCallback(&UnloadJavaEvacuees);
@@ -910,8 +910,8 @@ s32 func_802D6338_1EF048(void) {
 	case 4:
 		/* Announce state progress; at frame 1 trigger building sequence; every 5 frames update offsets */
 		osSyncPrintf("4:%d\n", D_80157F8E);
-		if (D_802E04A0_1F91B0 != 0xFF) {
-			func_80087AAC_96A5C(D_802E04A0_1F91B0);
+		if (javaBlackAdamId != 0xFF) {
+			func_80087AAC_96A5C(javaBlackAdamId);
 		}
 		if (D_80157F8E == 1) {
 			func_80124B5C_133B0C((s16) -0x59A1, 0x2FF, (s16) -0x22CC, 0x2710, 0x3E8);

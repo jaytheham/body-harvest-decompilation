@@ -765,8 +765,8 @@ D_80157F8E = 0x80157FBE;
 D_80157F94 = 0x80157FC4;
 D_80157F95 = 0x80157FC5;
 D_80157F96 = 0x80157FC6;
-D_80157F98 = 0x80157FC8;
-D_80157F9A = 0x80157FCA;
+greeceTntExplosionA = 0x80157FC8; /* was D_80157F98 */
+greeceTntExplosionB = 0x80157FCA; /* was D_80157F9A */
 D_80157FAC = 0x80157FDC;
 D_80157FAE = 0x80157FDE;
 D_80157FB0 = 0x80157FE0;
@@ -776,12 +776,12 @@ D_80159DDF = 0x80159E0F;
 D_80159DE0 = 0x80159E10;
 D_80159DE2 = 0x80159E12;
 D_80159DE4 = 0x80159E14;
-D_802DE460 = 0x802DE4A0;
-D_802DE462 = 0x802DE4A2;
-D_802DE464 = 0x802DE4A4;
-D_802DE466 = 0x802DE4A6;
-D_802DE468 = 0x802DE4A8;
-D_802DE46A = 0x802DE4AA;
+greeceAirportTrainingTimer = 0x802DE4A0; /* was D_802DE460 */
+greeceTrainingVehicleIndex = 0x802DE4A2; /* was D_802DE462 */
+greecePollsturaFireTimer = 0x802DE4A4; /* was D_802DE464 */
+greeceAmbulanceBridgeTimer = 0x802DE4A6; /* was D_802DE466 */
+greeceAtlantisOffsetX = 0x802DE4A8; /* was D_802DE468 */
+greeceAtlantisOffsetZ = 0x802DE4AA; /* was D_802DE46A */
 
 /* overlay_level/java (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
@@ -800,7 +800,7 @@ D_8025668C = 0x802566BC;
 D_802566C0 = 0x802566F0;
 D_80256DEC = 0x80256E1C;
 D_80257A0C = 0x80257A3C;
-D_802E0FB0 = 0x802E0FF0;
+javaEvacuationTimer = 0x802E0FF0; /* was D_802E0FB0 */
 D_802E0FB2 = 0x802E0FF2;
 D_802E0FB4 = 0x802E0FF4;
 D_802E0FB6 = 0x802E0FF6;
@@ -834,8 +834,8 @@ D_80256DEC = 0x80256E1C;
 D_80257A0C = 0x80257A3C;
 D_802E0E30 = 0x802E0E70;
 D_802E0E32 = 0x802E0E72;
-D_802E0E34 = 0x802E0E74;
-D_802E0E44 = 0x802E0E84;
+americaSchoolCutsceneTimer = 0x802E0E74; /* was D_802E0E34 */
+americaBlackAdamId = 0x802E0E84; /* was D_802E0E44 */
 D_802E0E48 = 0x802E0E88;
 
 /* overlay_level/comet (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
@@ -885,7 +885,7 @@ D_802E7C38 = 0x802E7C78;
 D_802E7C38_R = 0x802E7C78;
 D_802E7C3A = 0x802E7C7A;
 D_802E7C3C = 0x802E7C7C;
-D_802E7C40 = 0x802E7C80;
+cometFadeStep = 0x802E7C80; /* was D_802E7C40 */
 D_802E7C44 = 0x802E7C84;
 D_802E7C48 = 0x802E7C88;
 D_802E7C50 = 0x802E7C90;
@@ -941,13 +941,13 @@ D_802E3094 = 0x802E30D4;
 D_802E3098 = 0x802E30D8;
 D_802E309C = 0x802E30DC;
 D_802E30A0 = 0x802E30E0;
-D_802E30EC = 0x802E312C;
+siberiaCutsceneStep = 0x802E312C; /* was D_802E30EC */
 D_802E30F0 = 0x802E3130;
 D_802E30F4 = 0x802E3134;
 D_802E30F8 = 0x802E3138;
 D_802E30FB = 0x802E313B;
 D_802E30FC = 0x802E313C;
-D_802E3100 = 0x802E3140;
+siberiaWarriorsRemaining = 0x802E3140; /* was D_802E3100 */
 
 /* overlay_level (shared C): EU labels of the level files' own data and read-only data that the EU assembly of their
    GLOBAL_ASM functions still names; the C object now owns that data, so each is pinned to its own address. */

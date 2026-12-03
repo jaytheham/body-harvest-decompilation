@@ -84,8 +84,8 @@ int func_802D57F4_1EE504(void);
 int func_802D68F4_1EF604(void);
 
 extern WeaponType D_80145E98;
-extern u8 D_802E04A0_1F91B0;
-extern void (*D_802E04A4_1F91B4[])(void);
+extern u8 javaBlackAdamId; // was D_802E04A0_1F91B0 (src: GUESS, high)
+extern void (*javaMissionFuncTable[])(void); // was D_802E04A4_1F91B4 (src: GUESS, high)
 extern Unk802E04F8Entry D_802E04F8_1F9208[];
 extern s32 D_802E0568_1F9278;
 extern s8 D_802E0570_1F9280[];
@@ -147,7 +147,7 @@ extern const u32 jtbl_802E0F20_1F9C30[];
 extern const f64 D_802E0F58_1F9C68[];
 extern const f32 D_802E0F88_1F9C98[];
 extern const f32 D_802E0F8C_1F9C9C[];
-extern s16 D_802E0FB0;
+extern s16 javaEvacuationTimer; // was D_802E0FB0 (src: EXE, medium)
 extern s16 D_802E0FB2;
 extern s16 D_802E0FB4;
 extern s16 D_802E0FB6;
