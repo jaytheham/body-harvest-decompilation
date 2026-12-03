@@ -261,7 +261,7 @@ segments:
       - [0x38090, .rodata, ../src.us/core/AD60]
       - [0x38240, .rodata, ../src.us/core/animation_channels]
       - [0x38250, .rodata, ../src.us/core/E830]
-      - [0x38280, .rodata, ../src.us/core/FD80]
+      - [0x38290, .rodata, ../src.us/core/FD80]
       - [0x383B0, .rodata, ../src.us/core/loader]
       - [0x38DF0, .rodata, ../src.us/core/12C80]
       - [0x38FE0, .rodata, ../src.us/core/17EE0]
