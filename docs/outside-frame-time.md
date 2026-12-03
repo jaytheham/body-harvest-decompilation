@@ -156,6 +156,10 @@ All six windows averaged three fields over their complete intervals. The 95th-pe
 
 34. **Retain the cutscene camera layout during broad inlining.** Restored `FEC70.c` to `-O2` in the isolated build and left the other 69 units at `-O3`. Greece reached normal play at the retail landing coordinates and game frame 271. The deletion-only control took 31.661 ms at landing and 32.037 ms during movement. The 69-unit build took 31.323 and 31.637 ms, improvements of 1.1% and 1.2%. Both measurements covered 40 game updates. This test isolates compiler settings on the deletion-only code.
 
+35. **Apply broad inlining to the optimized game.** The combined build crossed the fixed outdoor link boundary by 3,472 bytes. Reducing the key-checked terrain visibility cache from 512 to 256 entries freed 4,096 bytes. The resulting ROM, `256a8030a686715004474bb55f4e8d72e499cf95`, completed all five outdoor level starts and the extended Greece replay. Against experiment 27, landing changed from 25.423 to 25.373 ms, moving from 27.930 to 27.675 ms, arrival from 33.678 to 34.206 ms and the second fight from 29.524 to 29.318 ms. Java, America, Siberia and Comet took 22.253, 24.859, 21.124 and 15.902 ms. Kept the previous compiler settings given the arrival regression and the small change in Greece landing time.
+
+36. **Isolate the smaller visibility cache.** Retained normal compiler settings and changed only the cache capacity and its index mask. The same 3 million point queries and 240,000 rectangle cases passed the visibility comparison. Landing took 25.441 ms and movement took 27.966 ms, slightly above experiment 27 in both cases. Kept the 512-entry cache.
+
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
 
