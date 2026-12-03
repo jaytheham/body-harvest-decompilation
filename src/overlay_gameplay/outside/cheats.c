@@ -63,7 +63,7 @@ void CheatKillNearbyAliens(void)
 	i = temp;
 	do
 	{
-		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->unk20 & ALIEN_FLAG_DEAD)))
+		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->flags & ALIEN_FLAG_DEAD)))
 		{
 			temp = alien->unk0 - D_80052B34->unk0;
 			if (((temp >= 0) ? (temp) : (-temp)) < 0xA00)

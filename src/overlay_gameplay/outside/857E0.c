@@ -708,9 +708,9 @@ void func_80078720_876D0(AlienInstance *alien)
 	s32 sp1C;
 	s32 sp20;
 
-	sp44 = alien->unk10;
-	sp40 = alien->unk14;
-	sp1C = alien->unk30;
+	sp44 = alien->velocityY;
+	sp40 = alien->targetX;
+	sp1C = alien->previousY;
 
 	if (sp44 == sp1C)
 	{

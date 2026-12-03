@@ -1219,18 +1219,18 @@ typedef struct {
 			/* 0x0D */ s8 unkD;
 		};
 	};
-	/* 0x0E */ s16 unkE; // "Direction"
+	/* 0x0E */ s16 direction; // "Direction" (was unkE, src: EXE, high)
 	union {
 		struct {
-			/* 0x10 */ s16 unk10; // Y Velocity, are this and Speed actually a single s32?
-			/* 0x12 */ s16 unk12; // Speed
+			/* 0x10 */ s16 velocityY; // Y Velocity, are this and Speed actually a single s32? (was unk10, src: EXE, high)
+			/* 0x12 */ s16 speed; // Speed (was unk12, src: EXE, high)
 		};
 		/* 0x10 */ s32 unk10_word;
 	};
-	/* 0x14 */ s16 unk14; // target x coord
-	/* 0x16 */ s16 unk16; // target y coord
+	/* 0x14 */ s16 targetX; // target x coord (was unk14, src: EXE, high)
+	/* 0x16 */ s16 targetY; // target y coord (was unk16, src: EXE, high)
 	union {
-		/* 0x18 */ s16 unk18; // target z coord
+		/* 0x18 */ s16 targetZ; // target z coord (was unk18, src: EXE, high)
 		struct {
 			/* 0x18 */ u8 unk18Byte;
 			/* 0x19 */ u8 unk19Byte;
@@ -1247,7 +1247,7 @@ typedef struct {
 		};
 	};
 	union {
-		/* 0x20 */ s32 unk20; // Bit flags
+		/* 0x20 */ s32 flags; // Bit flags (was unk20, src: EXE, high)
 		struct {
 			/* 0x20 */ u16 flagsHigh;
 			/* 0x22 */ u16 flagsLow;
@@ -1256,38 +1256,38 @@ typedef struct {
 	union {
 		struct {
 			/* 0x24 */ u8 unk24; // Human type/behavior. Harvester humans eaten count. Processor child alien spawned count. Black Adam behavior.
-			/* 0x25 */ u8 unk25; // Parent alien instance id
+			/* 0x25 */ u8 parentIndex; // Parent alien instance id (was unk25, src: EXE, high)
 		};
 		/* 0x24 */ s16 unk24Signed; // Siberia boss target X
 	};
 	union {
 		struct {
 			/* 0x26 */ u8 unk26; // Harvester unspawned HCU count
-			/* 0x27 */ u8 unk27;
+			/* 0x27 */ u8 followerSlot; // was unk27 (src: GUESS, medium)
 		};
 		/* 0x26 */ s16 unk26Signed; // Siberia boss target Z
 	};
-	/* 0x28 */ s8 unk28; // Last collision tile X
-	/* 0x29 */ s8 unk29; // Last collision tile Z
-	/* 0x2A */ s16 unk2A; // Desired direction
+	/* 0x28 */ s8 lastCollisionTileX; // Last collision tile X (was unk28, src: EXE, high)
+	/* 0x29 */ s8 lastCollisionTileZ; // Last collision tile Z (was unk29, src: EXE, high)
+	/* 0x2A */ s16 desiredDirection; // Desired direction (was unk2A, src: EXE, high)
 	/* 0x2C */ s16 unk2C; // Counters
-	/* 0x2E */ s16 unk2E; // X coord, used for ??
-	/* 0x30 */ s16 unk30; // Y coord, used for ??
-	/* 0x32 */ s16 unk32; // Z coord, used for ??
-	/* 0x34 */ s16 unk34; // Collision counter?
-	/* 0x36 */ u8 unk36; // Anim counter?
-	/* 0x37 */ u8 unk37; // Hit counter?
-	/* 0x38 */ s16 unk38; // target building/vehicle instance id. Some code loads 0x39 as a u8 by loading it into a u8 var
-	/* 0x3A */ s16 unk3A; // Wait counter?
+	/* 0x2E */ s16 previousX; // X coord, used for ?? (was unk2E, src: GUESS, medium)
+	/* 0x30 */ s16 previousY; // Y coord, used for ?? (was unk30, src: GUESS, medium)
+	/* 0x32 */ s16 previousZ; // Z coord, used for ?? (was unk32, src: GUESS, medium)
+	/* 0x34 */ s16 collisionCounter; // Collision counter? (was unk34, src: EXE, high)
+	/* 0x36 */ u8 animCounter; // Anim counter? (was unk36, src: EXE, high)
+	/* 0x37 */ u8 hitCounter; // Hit counter? (was unk37, src: EXE, high)
+	/* 0x38 */ s16 targetIndex; // target building/vehicle instance id. Some code loads 0x39 as a u8 by loading it into a u8 var (was unk38, src: EXE, high)
+	/* 0x3A */ s16 waitCounter; // Wait counter? (was unk3A, src: EXE, high)
 	/* 0x3C */ s8 unk3C; // Processor child AlienType id
 	/* 0x3D */ s8 unk3D; // Processor child alien count to spawn.
-	/* 0x3E */ u8 unk3E;
+	/* 0x3E */ u8 waveIndex; // was unk3E (src: GUESS, high)
 	/* 0x3F */ u8 unk3F;
-	/* 0x40 */ s16 unk40; // Water counter?
+	/* 0x40 */ s16 waterCounter; // Water counter? (was unk40, src: EXE, high)
 	/* 0x42 */ s16 unk42;
 	/* 0x44 */ s16 unk44;
 	/* 0x46 */ u8 pad46;
-	/* 0x47 */ u8 unk47; // Collision flags
+	/* 0x47 */ u8 collisionFlags; // Collision flags (was unk47, src: EXE, high)
 	/* 0x48 */ s16 unk48;
 	/* 0x4A */ u8 pad4A;
 	/* 0x4B */ u8 unk4B;
@@ -1395,10 +1395,10 @@ typedef struct {
 	/* 0x0E */ u8 padE[0x2];
 	/* 0x10 */ s16 unk10;
 	/* 0x12 */ s16 unk12;
-	/* 0x14 */ s16 unk14; // Points given on death
+	/* 0x14 */ s16 pointsOnDeath; // Points given on death (was unk14, src: GUESS, high)
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
-	/* 0x18 */ char * unk18; // Ptr to name
+	/* 0x18 */ char * name; // Ptr to name (was unk18, src: EXE, high)
 	/* 0x1C */ s32 unk1C; // First weapon?
 	/* 0x20 */ s16 unk20;
 	/* 0x22 */ s16 unk22;
@@ -1415,17 +1415,17 @@ typedef struct {
 	/* 0x3A */ u16 unk3A; // Health meter size
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
-	/* 0x40 */ s16 unk40; // Max speed?
-	/* 0x42 */ s16 unk42; // Turning speed?
+	/* 0x40 */ s16 defaultSpeed; // Max speed? (was unk40, src: GUESS, medium)
+	/* 0x42 */ s16 turnRate; // Turning speed? (was unk42, src: GUESS, medium)
 	/* 0x44 */ void *unk44; // Pointer to head model/arrangment?
-	/* 0x48 */ void (*unk48)(u8);
-	/* 0x4C */ void *unk4C;
+	/* 0x48 */ void (*updateCallback)(u8); // was unk48 (src: GUESS, medium)
+	/* 0x4C */ void *tickCallback; // was unk4C (src: GUESS, medium)
 	/* 0x50 */ s8 unk50; // Legs modifier?
 	/* 0x51 */ u8 unk51;
-	/* 0x52 */ u8 unk52; // Damage done by rush attack(Spyder)
+	/* 0x52 */ u8 rushDamage; // Damage done by rush attack(Spyder) (was unk52, src: GUESS, medium)
 	/* 0x53 */ u8 unk53;
-	/* 0x54 */ s32 unk54; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C)
-	/* 0x58 */ s16 unk58; // Height of body off the ground
+	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (was unk54, src: GUESS, high)
+	/* 0x58 */ s16 bodyHeight; // Height of body off the ground (was unk58, src: GUESS, high)
 	/* 0x5A */ s8 unk5A;
 	/* 0x5B */ u8 pad5B;
 	/* 0x5C */ union {

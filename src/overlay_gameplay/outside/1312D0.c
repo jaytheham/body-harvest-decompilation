@@ -2514,15 +2514,15 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			case 6:
 				impactDamage *= D_80147090_156040[alienTypes[D_8015F9D0.alien->typeIndex].unk5A].damageScale;
 				impactDamage >>= 8;
-				D_8015F9D0.alien->unk20 |= ALIEN_FLAG_W;
+				D_8015F9D0.alien->flags |= ALIEN_FLAG_W;
 				/* fall through */
 			case 5:
 				tx = D_8015F9D0.alien->typeIndex;
 				value.alien = &alienTypes[tx];
-				if ((value.alien->unk54 & 0x40000000) != 0) {
+				if ((value.alien->flags & 0x40000000) != 0) {
 					func_80137130_1460E0(0, 0xD3, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 					spAC += 3;
-				} else if (!((currentLevel != 5) && ((value.alien == &D_80256750) || (value.alien == &D_802566E8))) && !(((D_8015F9D0.alien->unk20 & ALIEN_FLAG_INVINCIBLE) != 0) || (value.alien == &D_80256DD0))) {
+				} else if (!((currentLevel != 5) && ((value.alien == &D_80256750) || (value.alien == &D_802566E8))) && !(((D_8015F9D0.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (value.alien == &D_80256DD0))) {
 					spAC += 6;
 				} else {
 					spAC = 0;
@@ -3012,7 +3012,7 @@ void func_8012B26C_13A21C(void)
           if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->unk2 + data.alien->unk38))))
           {
             type = entity.alien->typeIndex;
-            if (((type >= 0x1B) && (type < 0x20)) && (((entity.alien->unk20 & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))
+            if (((type >= 0x1B) && (type < 0x20)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))
             {
               deferredAlien = index;
               continue;
@@ -3060,7 +3060,7 @@ void func_8012B26C_13A21C(void)
                 {
                   impactDamage *= D_80147090_156040[alienTypes[entity.alien->typeIndex].unk5A].damageScale;
                   impactDamage >>= 8;
-                  entity.alien->unk20 |= ALIEN_FLAG_W;
+                  entity.alien->flags |= ALIEN_FLAG_W;
                 }
               }
             }

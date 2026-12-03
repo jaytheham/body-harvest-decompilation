@@ -1955,7 +1955,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 	s32 sp34;
 	f32 sp2C;
 
-	sp34 = arg0->unk12 >> 5;
+	sp34 = arg0->speed >> 5;
 	if (sp34 < 2) {
 		sp34 = 2;
 	}
@@ -1965,8 +1965,8 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 
 	func_800EBA54_FAA04((Unk80052B40 *) arg0, D_80157A48.unk40C, D_80157A48.channels);
 
-	if ((arg0->unk20 & 0x80000000) && (D_80157E78 == 0)) {
-			if (((arg0->unk20 & 0x40000000) == 0) && (D_80157E70 == 0)) {
+	if ((arg0->flags & 0x80000000) && (D_80157E78 == 0)) {
+			if (((arg0->flags & 0x40000000) == 0) && (D_80157E70 == 0)) {
 				osSyncPrintf("play shot anim\n");
 				func_800EB534_FA4E4(&D_80157A48, (D_80157E74 >> 0xE) + 0x14, 0, 0);
 			}
@@ -1977,8 +1977,8 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 		D_80157E78--;
 	}
 
-	if ((arg0->unk20 & ALIEN_FLAG_UNKD) && ((D_8013E5AC_14D55C[D_80157A48.unk40C].unk4 & 0x480) == 0)) {
-		arg0->unk12 = 0;
+	if ((arg0->flags & ALIEN_FLAG_UNKD) && ((D_8013E5AC_14D55C[D_80157A48.unk40C].unk4 & 0x480) == 0)) {
+		arg0->speed = 0;
 		func_800EB534_FA4E4(&D_80157A48, D_8013E45C_14D40C[D_80157E7C].unk08, 0, 0);
 	}
 
@@ -1987,7 +1987,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 			func_80087188_96138((u8)(arg0 - alienInstances), 0, 0x18);
 		}
 
-		if ((((Unk8007F878_404 *) D_80157A48.unk404)->unkE50 == 0) && ((arg0->unk20 & ALIEN_FLAG_UNKD) == 0)) {
+		if ((((Unk8007F878_404 *) D_80157A48.unk404)->unkE50 == 0) && ((arg0->flags & ALIEN_FLAG_UNKD) == 0)) {
 			func_800EB534_FA4E4(&D_80157A48, ANIM_DEFAULT, 0, 0);
 		}
 	}

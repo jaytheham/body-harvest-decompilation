@@ -10168,7 +10168,7 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 }
 
 void func_800E24B8_F1468(u8 arg0) {
-	if ((func_800038E0_44E0_U16() % 40) < (BH_ABS(alienInstances[arg0].unk12 >> 5) + 10)) {
+	if ((func_800038E0_44E0_U16() % 40) < (BH_ABS(alienInstances[arg0].speed >> 5) + 10)) {
 		func_800DEED0_EDE80(
 			alienInstances[arg0].unk0 + (func_800038E0_44E0_U16() % 30) - 15,
 			D_80222A70 + 5,

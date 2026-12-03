@@ -678,7 +678,7 @@ s32 func_800F384C_1027FC(UnkF9230Arg0 *arg0, s16 arg1, volatile s16 arg2, s16 ar
 
 	func_8011E6FC_12D6AC(arg2, arg3, (s16 *)&sp36);
 	sp36_s32 = alienInstances[arg0->unk144].typeIndex;
-	height = alienTypes[sp36_s32].unk58;
+	height = alienTypes[sp36_s32].bodyHeight;
 
 	if (height < 0x33) {
 		var_f2 = 3.0f;
@@ -725,7 +725,7 @@ s16 func_800F3990_102940(u8 arg0, u8 arg1) {
 	inst = &alienInstances[alienIdx];
 	alienX = inst->unk0;
 	alienZ = inst->unk4;
-	alienY = inst->unkE;
+	alienY = inst->direction;
 	if (D_80157FF8 >= 8) {
 		osSyncPrintf("CANNOT ALLOCATE NEW WALKER!!!\n");
 		return -1;
@@ -1071,9 +1071,9 @@ void func_800F4DB0_103D60(void) {
 			walker = &D_80158000[i];
 			if (((i + (u32)D_80052A8C) & 0xF) == 0) {
 				if ((((walker->limbs[0].unk22 == 2) || (walker->limbs[0].unk22 == 4) || (walker->limbs[0].unk22 == 8)) ? 1 : 0) == 0 && walker->limbs[0].unk22 != 0x10) {
-					if ((alienInstances[walker->alienIdx].typeIndex == 0) || !(alienInstances[walker->alienIdx].unk20 & 0x80000) || ((alienInstances[walker->alienIdx].unk20 & 0x80000) && (i != (u32)(alienInstances[walker->alienIdx].unk20 & 7)))) {
+					if ((alienInstances[walker->alienIdx].typeIndex == 0) || !(alienInstances[walker->alienIdx].flags & 0x80000) || ((alienInstances[walker->alienIdx].flags & 0x80000) && (i != (u32)(alienInstances[walker->alienIdx].flags & 7)))) {
 						if (alienInstances[walker->alienIdx].typeIndex != 0) {
-							if (alienInstances[walker->alienIdx].unk20 & 0x600) {
+							if (alienInstances[walker->alienIdx].flags & 0x600) {
 								func_8007A4F8_894A8(walker->alienIdx);
 								func_800DF848_EE7F8(alienInstances[walker->alienIdx].unk0, alienInstances[walker->alienIdx].unk2, alienInstances[walker->alienIdx].unk4, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
 								func_800F3038_101FE8(i);

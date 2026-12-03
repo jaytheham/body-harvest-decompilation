@@ -671,7 +671,7 @@ void func_800FB504_10A4B4(void)
 			if (scanAlien->typeIndex >= 2)
 			{
 
-				if (!(scanAlien->unk20 & 0x00100000) && !(scanAlien->unk20 & 0x00400000) &&
+				if (!(scanAlien->flags & 0x00100000) && !(scanAlien->flags & 0x00400000) &&
 					(scanAlien->typeIndex != 0) && (scanAlien->typeIndex != 1))
 				{
 					nextX = (worldX - scanAlien->unk0) >> 1;
@@ -7143,7 +7143,7 @@ s32 func_8010FAFC_11EAAC(VehicleInstance *arg0) {
 
 					func_80083EF4_92EA4(other, arg0, (s16)(vtype[arg0->unk1A].unk32 * arg0->unk12), arg0->unkE);
 					if (D_800475F0 >= 0x33) {
-						func_80083EF4_92EA4((AlienInstance *)entry->unk4, arg0, -0x63C0, (s16)-((AlienInstance *)entry->unk4)->unkE);
+						func_80083EF4_92EA4((AlienInstance *)entry->unk4, arg0, -0x63C0, (s16)-((AlienInstance *)entry->unk4)->direction);
 					}
 
 					if (((AlienInstance *)entry->unk4)->typeIndex >= 3) {
@@ -7183,11 +7183,11 @@ s32 func_8010FF84_11EF34(VehicleInstance *arg0, s32 arg1)
 	while (i--)
 	{
 		alien = &alienInstances[i];
-		if (alien->unk20 & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST) &&
-			(((!(alien->unk20 & ALIEN_FLAG_DEAD)) || (alien->typeIndex == 0x1A)) || (alien->typeIndex == 0x1B)))
+		if (alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST) &&
+			(((!(alien->flags & ALIEN_FLAG_DEAD)) || (alien->typeIndex == 0x1A)) || (alien->typeIndex == 0x1B)))
 		{
 			type = &alienTypes[alien->typeIndex];
-			if ((type->unk54 & 8) &&
+			if ((type->flags & 8) &&
 				(func_8007E608_8D5B8(alien, arg0)) &&
 				(func_8010E684_11D634(arg0, alien)))
 			{

@@ -802,7 +802,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 			minX - radius < alienInstances[alienId].unk0 &&
 			alienInstances[alienId].unk4 < maxZ + radius &&
 			minZ - radius < alienInstances[alienId].unk4 &&
-			!(alienInstances[alienId].unk20 & ALIEN_FLAG_DEAD)) {
+			!(alienInstances[alienId].flags & ALIEN_FLAG_DEAD)) {
 			RemoveAlien(alienId);
 		}
 	}
@@ -1984,7 +1984,7 @@ s32 func_8011B454_12A404(s32 arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
 }
 
 s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
-	if (!((buildingInstances[arg0].unk8 >> 12) & 1) || alienInstances[arg1].unk38 == 0xFF) {
+	if (!((buildingInstances[arg0].unk8 >> 12) & 1) || alienInstances[arg1].targetIndex == 0xFF) {
 		return 0;
 	}
 	if (alienInstances[arg1].unk24 == 1) {
@@ -2447,14 +2447,14 @@ void func_8011C6A8_12B658(u8 arg0) {
 	if (alienInstances[arg0].unk24 != 1) {
 		if (zoneId * 16 != -16) {
 			zone->unk0A--;
-			if ((alienInstances[arg0].unk20 << 11) < 0) {
+			if ((alienInstances[arg0].flags << 11) < 0) {
 				zoneId = zone->unk0C;
 				if (zoneId != 0) {
 					zone->unk0C = zoneId - 1;
 				}
 			}
 		} else { D_8015EA18--;
-			if ((alienInstances[arg0].unk20 << 11) < 0) {
+			if ((alienInstances[arg0].flags << 11) < 0) {
 				D_8015EA1C--;
 			}
 		}
@@ -2486,10 +2486,10 @@ void func_8011C770_12B720(s32 arg0, s32 arg1) {
 	for (alienIndex = 0; alienIndex < D_8014D507; alienIndex++) {
 		entityIndex = D_8014D408[alienIndex];
 		if (arg0 == alienInstances[entityIndex].unk3D) {
-			alienInstances[entityIndex].unk12 = 0xA0;
-			alienInstances[entityIndex].unk38 = arg1;
-			alienInstances[entityIndex].unk20 &= ~(ALIEN_FLAG_UNKF | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
-			alienInstances[entityIndex].unk20 |= ALIEN_FLAG_TARGET_VEHICLE;
+			alienInstances[entityIndex].speed = 0xA0;
+			alienInstances[entityIndex].targetIndex = arg1;
+			alienInstances[entityIndex].flags &= ~(ALIEN_FLAG_UNKF | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
+			alienInstances[entityIndex].flags |= ALIEN_FLAG_TARGET_VEHICLE;
 		}
 	}
 
@@ -2509,11 +2509,11 @@ void func_8011C8E8_12B898(s32 arg0, s32 arg1) {
 			alienId = *alienIds;
 			alien = &alienInstances[alienId];
 			if (arg0 == alien->unk3D) {
-				alien->unk38 = arg1;
-				func_8011B3F0_12A3A0(alien->unk38, &alien->unk14, &alien->unk16, &alien->unk18);
-				alien->unk20 &= ~0x1E0;
-				alien->unk12 = 0xA0;
-				alien->unk20 |= 0x1100;
+				alien->targetIndex = arg1;
+				func_8011B3F0_12A3A0(alien->targetIndex, &alien->targetX, &alien->targetY, &alien->targetZ);
+				alien->flags &= ~0x1E0;
+				alien->speed = 0xA0;
+				alien->flags |= 0x1100;
 			}
 			i += 1;
 			alienIds += 1;
@@ -2541,11 +2541,11 @@ void func_8011C9D8_12B988(s32 arg0, s32 arg1, ...) {
 			alienId = *alienIdPtr;
 			alien = &alienInstances[alienId];
 			if (arg0 == alien->unk3D) {
-				alien->unk38 = assignedTargets[i % arg1];
-				func_8011B3F0_12A3A0(alien->unk38, &alien->unk14, &alien->unk16, &alien->unk18);
-				alien->unk20 &= ~0x1E0;
-				alien->unk20 |= 0x1100;
-				alien->unk12 = 0xA0;
+				alien->targetIndex = assignedTargets[i % arg1];
+				func_8011B3F0_12A3A0(alien->targetIndex, &alien->targetX, &alien->targetY, &alien->targetZ);
+				alien->flags &= ~0x1E0;
+				alien->flags |= 0x1100;
+				alien->speed = 0xA0;
 			}
 			i++;
 			alienIdPtr++;

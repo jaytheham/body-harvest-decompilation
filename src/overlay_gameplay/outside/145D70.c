@@ -553,13 +553,13 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 				case 0x267:
 				case 0x268:
 					alien = &alienInstances[arg0];
-					pitch = (f32) (((f32) alien->unk12 / 1280.0f) + 0.5);
+					pitch = (f32) (((f32) alien->speed / 1280.0f) + 0.5);
 					func_801371B8_146168(alien, 0x187, alien->unk0, alien->unk2, alien->unk4, pitch);
 					return;
 				case 0x26A:
 				case 0x26B:
 					alien = &alienInstances[arg0];
-					pitch = (f32) (((f64) ((f32) alien->unk12 / 1280.0f) * 0.69999999999999995559) + 0.10000000000000000555);
+					pitch = (f32) (((f64) ((f32) alien->speed / 1280.0f) * 0.69999999999999995559) + 0.10000000000000000555);
 					func_801371B8_146168(alien, 0x184, alien->unk0, alien->unk2, alien->unk4, pitch);
 					return;
 				case 0x26C:
@@ -577,7 +577,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 					return;
 case 0x1FB:
 				alien = &alienInstances[arg0];
-				pitch = (f32) ((((f32) alien->unk12 / 1280.0f) * 1.6000000000000000888) + 0.2000000000000000111);
+				pitch = (f32) ((((f32) alien->speed / 1280.0f) * 1.6000000000000000888) + 0.2000000000000000111);
 				func_801371B8_146168(alien, 0x10, alien->unk0, alien->unk2, alien->unk4, pitch);
 				return;
 			

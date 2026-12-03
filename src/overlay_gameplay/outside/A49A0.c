@@ -1681,7 +1681,7 @@ void func_8009811C_A70CC(void)
           do
           {
             index = D_8014D408[mapIndex];
-            if (!(alienInstances[index].unk20 & ALIEN_FLAG_DEAD))
+            if (!(alienInstances[index].flags & ALIEN_FLAG_DEAD))
             {
               switch (alienInstances[index].typeIndex)
               {
