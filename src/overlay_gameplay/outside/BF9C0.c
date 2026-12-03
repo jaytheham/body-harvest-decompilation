@@ -2969,7 +2969,9 @@ s16 func_800BA4DC_C948C(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 /* Compute water opacity based on distance from camera */
-s32 func_800BA52C_C94DC(s16 arg0, s16 arg1, u8 arg2, u8 arg3)
+// US func_800BA52C_C94DC (src: GUESS, medium)
+// EU func_800BA55C_CA03C
+s32 GetDistanceFadedAlpha(s16 arg0, s16 arg1, u8 arg2, u8 arg3)
 {
 	s32 var_v1;
 	var_v1 = 0xC8 - (((s32) ((arg0 * arg0) + (arg1 * arg1))) / 75000);
@@ -3138,10 +3140,10 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 			if (((u32)gameplayMode == GAMEPLAY_MODE_UNKB) || ((u32)gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
 				worldXf = (f32)worldX;
-				maxAlpha = func_800BA52C_C94DC((s16)(s32)(worldXf - D_80157F08.unk0), (s16)(s32)(worldZf - D_80157F08.unk8), 0, maxAlpha);
+				maxAlpha = GetDistanceFadedAlpha((s16)(s32)(worldXf - D_80157F08.unk0), (s16)(s32)(worldZf - D_80157F08.unk8), 0, maxAlpha);
 			} else {
 				worldXf = (f32)worldX;
-				maxAlpha = func_800BA52C_C94DC((s16)(s32)(worldXf - D_80052B2C->unk0), (s16)(s32)(worldZf - D_80052B2C->unk8), 0, maxAlpha);
+				maxAlpha = GetDistanceFadedAlpha((s16)(s32)(worldXf - D_80052B2C->unk0), (s16)(s32)(worldZf - D_80052B2C->unk8), 0, maxAlpha);
 			}
 
 			D_8005BB34->v.ob[0] = worldX;
@@ -3459,11 +3461,11 @@ void DrawShieldWalls(void) {
 					}
 
 					if ((gameplayMode != 3) && (gameplayMode != 0xB)) {
-						alphaStart = func_800BA52C_C94DC((s16)(s32)((f32)segStartX - D_80052B2C->unk0), (s16)(s32)((f32)segStartZ - D_80052B2C->unk8), 0, 0x64);
-						alphaEnd = func_800BA52C_C94DC((s16)(s32)((f32)segEndX - D_80052B2C->unk0), (s16)(s32)((f32)segEndZ - D_80052B2C->unk8), 0, 0x64);
+						alphaStart = GetDistanceFadedAlpha((s16)(s32)((f32)segStartX - D_80052B2C->unk0), (s16)(s32)((f32)segStartZ - D_80052B2C->unk8), 0, 0x64);
+						alphaEnd = GetDistanceFadedAlpha((s16)(s32)((f32)segEndX - D_80052B2C->unk0), (s16)(s32)((f32)segEndZ - D_80052B2C->unk8), 0, 0x64);
 					} else {
-						alphaStart = func_800BA52C_C94DC((s16)(s32)((f32)segStartX - D_80157F08.unk0), (s16)(s32)((f32)segStartZ - D_80157F08.unk8), 0, 0x64);
-						alphaEnd = func_800BA52C_C94DC((s16)(s32)((f32)segEndX - D_80157F08.unk0), (s16)(s32)((f32)segEndZ - D_80157F08.unk8), 0, 0x64);
+						alphaStart = GetDistanceFadedAlpha((s16)(s32)((f32)segStartX - D_80157F08.unk0), (s16)(s32)((f32)segStartZ - D_80157F08.unk8), 0, 0x64);
+						alphaEnd = GetDistanceFadedAlpha((s16)(s32)((f32)segEndX - D_80157F08.unk0), (s16)(s32)((f32)segEndZ - D_80157F08.unk8), 0, 0x64);
 					}
 
 					colorStart = baseX;
@@ -3861,7 +3863,9 @@ void func_800BC760_CB710(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 }
 
 
-void func_800BD20C_CC1BC(void)
+// US func_800BD20C_CC1BC (src: GUESS, medium)
+// EU func_800BD23C_CCD1C
+void OpenLaunchedBeaconGates(void)
 {
 	u8 beaconIndex;
 	u8 gateIndex;
@@ -3890,7 +3894,7 @@ void CloseCurrentLevelGates(void)
   {
 	D_8003E0FC_3ECFC[currentLevel - 1][i].openness = 0;
   }
-  func_800BD20C_CC1BC();
+  OpenLaunchedBeaconGates();
 }
 
 // A gate is a portal through the shield wall

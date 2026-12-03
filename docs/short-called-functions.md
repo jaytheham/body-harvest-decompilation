@@ -105,7 +105,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80011FE4_12BE4`](../src/core/loader.c#L841) | 1 | `0x012BE4` | `0x012C14` | `func_80012000_12C00` |
 | [`func_80012E88_13A88`](../src/core/12C80.c#L921) | 3 | `0x013A88` | `0x013AB8` | `func_80012EC4_13AC4` |
 | [`func_800132CC_13ECC`](../src/core/12C80.c#L997) | 4 | `0x013ECC` | `0x013EFC` | `func_80075D58_46208` |
-| [`func_80013314_13F14`](../src/core/12C80.c#L1005) | 1 | `0x013F14` | `0x013F44` | `func_800A6FD4_B5F84` |
+| [`func_80013314_13F14`](../src/core/12C80.c#L1005) | 1 | `0x013F14` | `0x013F44` | `LaunchNextBeacon` |
 | [`func_80013410_14010`](../src/core/12C80.c#L1041) | 4 | `0x014010` | `0x014040` | `func_80015BCC_167CC` |
 | [`__dummy`](../src/core/12C80.c#L1049) | 0 | `0x014058` | `0x014088` | `func_80075AA4_84A54` |
 | [`func_80013460`](../src/core/12C80.c#L1052) | 0 | `0x014060` | `0x014090` | `func_80076390_85340` |
@@ -241,19 +241,19 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example caller |
 | --- | ---: | ---: | ---: | --- |
 | [`SetWorldFog`](../src/overlay_gameplay/outside/7F220.c#L340) | 2 | `0x07FF68` | `0x080AC8` | `DrawScene` |
-| [`SetObjectFlashFog`](../src/overlay_gameplay/outside/7F220.c#L347) | 2 | `0x080084` | `0x080BE4` | `func_80071178_80128` |
+| [`SetObjectFlashFog`](../src/overlay_gameplay/outside/7F220.c#L347) | 2 | `0x080084` | `0x080BE4` | `ApplyPlayerHurtFlash` |
 | [`func_80071148_800F8`](../src/overlay_gameplay/outside/7F220.c#L352) | 4 | `0x0800F8` | `0x080C58` | `func_800ED78C_FC73C` |
 | [`func_800720B8_81068`](../src/overlay_gameplay/outside/7F220.c#L830) | 3 | `0x081068` | `0x081BC8` | `doOutsideGameplayLoop` |
 | [`func_80073B30_82AE0`](../src/overlay_gameplay/outside/cheats.c#L336) | 2 | `0x082AE0` | `0x083640` | `func_80073B78_82B28` |
 | [`func_800744E0_83490`](../src/overlay_gameplay/outside/missions.c#L250) | 1 | `0x083490` | `0x083FF0` | `func_80075148_840F8` |
-| [`ReadMissionByte`](../src/overlay_gameplay/outside/missions.c#L256) | 3 | `0x0834B0` | `0x084010` | `func_80074578_83528` |
-| [`func_8007452C_834DC`](../src/overlay_gameplay/outside/missions.c#L265) | 3 | `0x0834DC` | `0x08403C` | `func_80074578_83528` |
-| [`PeekMissionByte`](../src/overlay_gameplay/outside/missions.c#L274) | 2 | `0x083508` | `0x084068` | `func_8007463C_835EC` |
-| [`func_800745F0_835A0`](../src/overlay_gameplay/outside/missions.c#L301) | 2 | `0x0835A0` | `0x084100` | `func_8007463C_835EC` |
+| [`ReadMissionByte`](../src/overlay_gameplay/outside/missions.c#L256) | 3 | `0x0834B0` | `0x084010` | `ReadMissionObject` |
+| [`func_8007452C_834DC`](../src/overlay_gameplay/outside/missions.c#L265) | 3 | `0x0834DC` | `0x08403C` | `ReadMissionObject` |
+| [`PeekMissionByte`](../src/overlay_gameplay/outside/missions.c#L274) | 2 | `0x083508` | `0x084068` | `ParseMissionCommand` |
+| [`func_800745F0_835A0`](../src/overlay_gameplay/outside/missions.c#L301) | 2 | `0x0835A0` | `0x084100` | `ParseMissionCommand` |
 | [`func_80074768_83718`](../src/overlay_gameplay/outside/missions.c#L341) | 2 | `0x083718` | `0x084278` | `ParseMissionFile` |
 | [`func_8007562C_845DC`](../src/overlay_gameplay/outside/missions.c#L739) | 4 | `0x0845DC` | `0x08513C` | `func_800AE588_BD538` |
 | [`func_80076208_851B8`](../src/overlay_gameplay/outside/missions.c#L1112) | 1 | `0x0851B8` | `0x085D18` | `func_8007562C_845DC` |
-| [`func_800769A8_85958`](../src/overlay_gameplay/outside/857E0.c#L89) | 2 | `0x085958` | `0x0864B8` | `func_80076868_85818` |
+| [`func_800769A8_85958`](../src/overlay_gameplay/outside/857E0.c#L89) | 2 | `0x085958` | `0x0864B8` | `FreeTreeInstance` |
 | [`func_800786CC_8767C`](../src/overlay_gameplay/outside/857E0.c#L681) | 1 | `0x08767C` | `0x0881DC` | `func_80078828_877D8` |
 | [`func_800794F8_884A8`](../src/overlay_gameplay/outside/857E0.c#L981) | 1 | `0x0884A8` | `0x089008` | `func_80129864_138814` |
 | [`func_800800DC_8F08C`](../src/overlay_gameplay/outside/884C0.c#L2876) | 0 | `0x08F08C` | `0x08FBEC` | `func_802D7B4C_31BC9C` |
@@ -410,7 +410,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80122524_1314D4`](../src/overlay_gameplay/outside/1312D0.c#L141) | 4 | `0x1314D4` | `0x132034` | `func_80085690_94640` |
 | [`func_80124118_1330C8`](../src/overlay_gameplay/outside/1312D0.c#L589) | 3 | `0x1330C8` | `0x133C28` | `CheatDamagePlayerVehicle` |
 | [`func_80124B5C_133B0C`](../src/overlay_gameplay/outside/1312D0.c#L731) | 1 | `0x133B0C` | `0x13466C` | `func_8007D690_8C640` |
-| [`func_80126990_135940`](../src/overlay_gameplay/outside/1312D0.c#L1357) | 1 | `0x135940` | `0x1364A0` | `GetSquaredDistanceToLine` |
+| [`SquareU64`](../src/overlay_gameplay/outside/1312D0.c#L1357) | 1 | `0x135940` | `0x1364A0` | `GetSquaredDistanceToLine` |
 | [`func_8012B110_13A0C0`](../src/overlay_gameplay/outside/1312D0.c#L2663) | 4 | `0x13A0C0` | `0x13AC20` | `func_800AC0E4_BB094` |
 | [`func_8012B150_13A100`](../src/overlay_gameplay/outside/1312D0.c#L2672) | 4 | `0x13A100` | `0x13AC60` | `func_800ED78C_FC73C` |
 | [`func_8012B21C_13A1CC`](../src/overlay_gameplay/outside/1312D0.c#L2698) | 4 | `0x13A1CC` | `0x13AD2C` | `func_800F1134_1000E4` |
@@ -452,7 +452,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80082E70_16AF30`](../src/overlay_gameplay/inside/16AF30.c#L41) | 3 | `0x16AF30` | `0x16BA90` | `func_8008311C_16B1DC` |
 | [`func_80082F04_16AFC4`](../src/overlay_gameplay/inside/16AF30.c#L48) | 3 | `0x16AFC4` | `0x16BB24` | `func_8008311C_16B1DC` |
 | [`DivideInsideVec3fByScalar`](../src/overlay_gameplay/inside/16AF30.c#L55) | 3 | `0x16B034` | `0x16BB94` | `ieNormVecF3` |
-| [`func_80082F9C_16B05C`](../src/overlay_gameplay/inside/16AF30.c#L62) | 1 | `0x16B05C` | `0x16BBBC` | `GetInsideVec3fMagnitude` |
+| [`GetInsideVec3fSquaredMagnitude`](../src/overlay_gameplay/inside/16AF30.c#L62) | 1 | `0x16B05C` | `0x16BBBC` | `GetInsideVec3fMagnitude` |
 | [`func_800839B8_16BA78`](../src/overlay_gameplay/inside/16AF30.c#L359) | 4 | `0x16BA78` | `0x16C5D8` | `func_80084258_16C318` |
 | [`func_80084C18_16CCD8`](../src/overlay_gameplay/inside/16AF30.c#L694) | 4 | `0x16CCD8` | `0x16D838` | `func_80084C68_16CD28` |
 | [`func_800858F4_16D9B4`](../src/overlay_gameplay/inside/16AF30.c#L1022) | 1 | `0x16D9B4` | `0x16E514` | `func_800775F0_15F6B0` |

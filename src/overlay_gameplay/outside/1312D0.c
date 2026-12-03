@@ -1343,7 +1343,9 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 	return 0;
 }
 
-u64 func_80126990_135940(u64 value) {
+// US func_80126990_135940 (src: GUESS, high)
+// EU func_801269C0_1364A0
+u64 SquareU64(u64 value) {
 	return __ll_mul(value, value);
 }
 
@@ -1352,13 +1354,13 @@ u64 func_80126990_135940(u64 value) {
 s32 GetSquaredDistanceToLine(s64 arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5) {
 	s64 denom;
 
-	denom = func_80126990_135940(arg2 - arg0) + func_80126990_135940(arg3 - arg1);
+	denom = SquareU64(arg2 - arg0) + SquareU64(arg3 - arg1);
 
 	if (denom == 0) {
 		return (s32)(__ll_mul(arg4 - arg0, arg4 - arg0) + __ll_mul(arg5 - arg1, arg5 - arg1));
 	}
 
-	return (s32)__ll_div((s64)func_80126990_135940((arg5 - arg1) * (arg2 - arg0) - (arg4 - arg0) * (arg3 - arg1)), denom);
+	return (s32)__ll_div((s64)SquareU64((arg5 - arg1) * (arg2 - arg0) - (arg4 - arg0) * (arg3 - arg1)), denom);
 }
 
 Unk8015F9D0 D_8015F9D0; /* Share the high address across the coordinate stores. */

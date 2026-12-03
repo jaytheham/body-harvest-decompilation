@@ -1112,7 +1112,7 @@ s32 func_802D563C_254D7C(void) {
 				alienInstances[actorIndex].unk24 = 2; // running state
 				alienInstances[actorIndex].unkE = 0x4000;
 				alienInstances[actorIndex].unk2A = 0x4000;
-				func_8007A198_89148(actorIndex);
+				ForceAddActiveObject(actorIndex);
 				D_80157F94 = actorIndex;
 			}
 		}
@@ -2701,7 +2701,7 @@ void func_802DA878_259FB8(u8 arg0) {
 	case 0:
 		alien->unk20 |= ALIEN_FLAG_INVINCIBLE;
 		if (alien->typeIndex == 9) {
-			func_80079DC0_88D70(alien->unkC);
+			FreeActiveObjectComponentTree(alien->unkC);
 			alien->unkC = -1;
 			alien->typeIndex = 8;
 		}
@@ -2719,7 +2719,7 @@ void func_802DA878_259FB8(u8 arg0) {
 	case 1:
 		alien->unk20 |= ALIEN_FLAG_INVINCIBLE;
 		if (alien->typeIndex == 9) {
-			func_80079DC0_88D70(alien->unkC);
+			FreeActiveObjectComponentTree(alien->unkC);
 			alien->typeIndex = 8;
 			AddActiveObjectComponent(arg0);
 		}
@@ -2733,7 +2733,7 @@ void func_802DA878_259FB8(u8 arg0) {
 		break;
 	case 2:
 		if (alien->typeIndex == 8) {
-			func_80079DC0_88D70(alien->unkC);
+			FreeActiveObjectComponentTree(alien->unkC);
 			alien->typeIndex = 9;
 			AddActiveObjectComponent(arg0);
 			alien->unk48 = -0x1F4;

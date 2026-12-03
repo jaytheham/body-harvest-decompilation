@@ -11,7 +11,7 @@ u16 func_80078530_874E0(s16 arg0, s16 arg1);
 void AnimateFallingTree(s32 arg0);
 void func_800772EC_8629C(s32 arg0);
 void DisplayTrees(void);
-void func_80076868_85818(s32 arg0);
+void FreeTreeInstance(s32 arg0);
 void func_800769A8_85958(s32 arg0);
 void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2);
 void func_80076FCC_85F7C(s32, s32);

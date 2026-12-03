@@ -77,7 +77,9 @@ void func_8012EAC0_13DA70(s32 arg0, u8 *arg1)
 }
 
 /* Concatenates two strings (arg0 + arg1) into the output buffer arg2 */
-void func_8012EBC0_13DB70(u8 *arg0, u8 *arg1, u8 *arg2) {
+// US func_8012EBC0_13DB70 (src: GUESS, high)
+// EU func_8012EBF0_13E6D0
+void ConcatStrings(u8 *arg0, u8 *arg1, u8 *arg2) {
 	s16 i;
 	s16 j;
 
@@ -155,7 +157,9 @@ s32 func_8012EC3C_13DBEC(u8 ch)
 	return 0;
 }
 
-void func_8012F24C_13E1FC(u8 *arg0, s32 arg1)
+// US func_8012F24C_13E1FC (src: GUESS, medium)
+// EU func_8012F27C_13ED5C
+void CycleRainbowColor(u8 *arg0, s32 arg1)
 {
 	static s32 colorState;
 	static s32 D_8015FF84;
@@ -177,7 +181,9 @@ void func_8012F24C_13E1FC(u8 *arg0, s32 arg1)
 	D_8015FF84 += arg1;
 }
 
-void func_8012F2DC_13E28C(u8 *src, u8 *dst, s32 increment)
+// US func_8012F2DC_13E28C (src: GUESS, medium)
+// EU func_8012F30C_13EDEC
+void PulseColorToWhite(u8 *src, u8 *dst, s32 increment)
 {
 	static u32 D_80140C78_14FC28 = 0;
 	f32 cosVal;
@@ -242,7 +248,7 @@ s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5,
 	}
 
 	if ((arg7 & 0x20) != 0) {
-		func_8012F2DC_13E28C(arg4, pulseColor, 5);
+		PulseColorToWhite(arg4, pulseColor, 5);
 	}
 
 	textLen = 0;
@@ -302,7 +308,7 @@ s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5,
 						} else if (arg7 & 8) {
 							gDPSetPrimColor(D_8005BB2C++, 0, 0, arg4[0], arg4[1], arg4[2], 0xFF);
 						} else {
-							func_8012F24C_13E1FC(pulseColor, 5);
+							CycleRainbowColor(pulseColor, 5);
 							gDPSetPrimColor(D_8005BB2C++, 0, 0, pulseColor[0], pulseColor[1], pulseColor[2], (u8)(u32)((((f32) (7 - band)) / 7.0f) * 255.0f));
 						}
 
@@ -530,15 +536,15 @@ void DrawEndOfLevelScreen(void)
 		case 0:
 		default:
 			levelName = D_800314F0_320F0[currentLevel];
-			func_8012EBC0_13DB70(levelName, " stage ", levelText);
+			ConcatStrings(levelName, " stage ", levelText);
 			break;
 		case 2:
 			levelName = D_80031520_32120[currentLevel];
-			func_8012EBC0_13DB70(levelName, " level ", levelText);
+			ConcatStrings(levelName, " level ", levelText);
 			break;
 		case 1:
 			levelName = D_80031508_32108[currentLevel];
-			func_8012EBC0_13DB70(levelName, " niveau ", levelText);
+			ConcatStrings(levelName, " niveau ", levelText);
 			break;
 		}
 
@@ -549,7 +555,7 @@ void DrawEndOfLevelScreen(void)
 			levelText[0x14] = (u8)(D_80047F94 + '1');
 		}
 		levelText[0x15] = '\0';
-		func_8012EBC0_13DB70(levelText, &levelText[0x14], levelText);
+		ConcatStrings(levelText, &levelText[0x14], levelText);
 		DrawEndOfLevelTotalScore(levelText);
 		return;
 
@@ -575,15 +581,15 @@ void DrawEndOfLevelScreen(void)
 		case 0:
 		default:
 			levelName = D_800314F0_320F0[currentLevel];
-			func_8012EBC0_13DB70(levelName, " complete", levelText);
+			ConcatStrings(levelName, " complete", levelText);
 			break;
 		case 2:
 			levelName = D_80031520_32120[currentLevel];
-			func_8012EBC0_13DB70(levelName, " beendet", levelText);
+			ConcatStrings(levelName, " beendet", levelText);
 			break;
 		case 1:
 			levelName = D_80031508_32108[currentLevel];
-			func_8012EBC0_13DB70(levelName, " termin\xe9", levelText);
+			ConcatStrings(levelName, " termin\xe9", levelText);
 			break;
 		}
 		DrawEndOfLevelTotalScore(levelText);
@@ -1098,7 +1104,7 @@ s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 
 
 	{
 		charScreenX = (*screenWidth - (D_80140CE0_14FC90 * (u32)six)) + 0x168;
-		func_8012F2DC_13E28C(D_80140C74_14FC24, colorData, 5);
+		PulseColorToWhite(D_80140C74_14FC24, colorData, 5);
 		if (D_80140CE0_14FC90 >= 0x3D)
 		{
 			if ((charScreenX >= 0) && (charScreenX <= *screenWidth))

@@ -1014,7 +1014,7 @@ void func_802D5F28_2B8358(void) {
 			alienInstances[actorIndex].unk24 = 2;
 			alienInstances[actorIndex].unkE = 0x4000;
 			alienInstances[actorIndex].unk2A = 0x4000;
-			func_8007A198_89148(actorIndex);
+			ForceAddActiveObject(actorIndex);
 			D_80157F94 = actorIndex;
 		}
 		D_802E30EC++;
@@ -1479,7 +1479,7 @@ void LaunchBeaconAfterWarriorsKilled(void) {
 	D_8014D17C += 1;
 	if (D_8014D17C == 0x64) {
 		DequeueCallback(LaunchBeaconAfterWarriorsKilled);
-		func_800A6FD4_B5F84();
+		LaunchNextBeacon();
 		SetObjective(0xB);
 	}
 }

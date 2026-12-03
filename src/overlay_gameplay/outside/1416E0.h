@@ -5,7 +5,7 @@
 s16 func_80132730_1416E0(s32 arg0, s32 arg1);
 void func_80132740_1416F0(Unk80160080 *arg0);
 void func_80132980_141930(Unk80160080 *arg0, Unk80052B2C *arg1);
-void func_801330E4_142094(Unk80160080 *arg0);
+void SetupCameraMatrices(Unk80160080 *arg0);
 void func_80133260_142210(Unk80160080 *arg0);
 void func_80133288_142238(Unk80160080 *arg0);
 void func_801333D0_142380(Unk80160080 *arg0);

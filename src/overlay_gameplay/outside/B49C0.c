@@ -465,7 +465,9 @@ void func_800A68CC_B587C(void) {
 }
 
 // Launch beacon
-void func_800A6FD4_B5F84(void)
+// US func_800A6FD4_B5F84 (src: GUESS, high)
+// EU func_800A7004_B6AE4
+void LaunchNextBeacon(void)
 {
 	u8 sp1F;
 	sp1F = D_80047F98;

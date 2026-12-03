@@ -107,7 +107,9 @@ s32 func_8009BC48_AABF8(s32 arg0, s32 arg1, s32 arg2)
 	return 0;
 }
 
-s32 func_8009BCC0_AAC70(s32 arg0, s32 arg1, u8 arg2) {
+// US func_8009BCC0_AAC70 (src: GUESS, medium)
+// EU func_8009BCF0_AB7D0
+s32 SetScannerPixel(s32 arg0, s32 arg1, u8 arg2) {
 	u8 *ptr;
 
 	if (func_8009BC48_AABF8(arg0, arg1, 0) != 0) {
@@ -733,7 +735,7 @@ void DrawStatusBars(void)
 			D_8014F204 = D_8004816A;
 			if ((D_80052A8C % 10U) == 0)
 			{
-				D_8013D5DC_14C58C = func_800880B8_97068();
+				D_8013D5DC_14C58C = IsAnyHarvesterAboutToMutate();
 			}
 		}
 	}

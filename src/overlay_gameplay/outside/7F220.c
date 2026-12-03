@@ -362,7 +362,9 @@ void func_80071148_800F8(u8 arg0, u8 arg1) {
 	D_8014944B = arg1;
 }
 
-void func_80071178_80128(void) {
+// US func_80071178_80128 (src: GUESS, medium)
+// EU func_800711A8_80C88
+void ApplyPlayerHurtFlash(void) {
 	if ((s32) D_80149449 > 0) {
 		if ((s32) D_8014944A > 0) {
 			if (D_80149448 == 1) {
@@ -647,7 +649,7 @@ void DrawScene(void)
 		gDPPipeSync(D_8005BB2C++);
 		gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BACK | G_LIGHTING);
 
-		func_80071178_80128();
+		ApplyPlayerHurtFlash();
 		DisplayVehicles(1);
 		SetWorldFog();
 
@@ -815,7 +817,7 @@ void func_80071F28_80ED8(void)
 		func_8007AAEC_89A9C();
 	}
 	func_800FB504_10A4B4();
-	func_800A1924_B08D4();
+	OpenPauseMenuIfStartPressed();
 	func_800A1A18_B09C8();
 	func_8012E258_13D208();
 	func_8011A604_1295B4();
@@ -952,7 +954,7 @@ void doOutsideGameplayLoop(void)
 			func_800F0094_FF044();
 			func_800E72A0_F6250();
 			func_800BD8B8_CC868();
-			func_800A1924_B08D4();
+			OpenPauseMenuIfStartPressed();
 			func_80070CC0_7FC70();
 			func_800E87C8_F7778();
 			D_80052B34 = D_80052B2C->unk38;
@@ -1029,7 +1031,7 @@ void doOutsideGameplayLoop(void)
 			func_800BED0C_CDCBC();
 			func_800EA434_F93E4();
 			func_80116784_125734();
-			func_80116724_1256D4();
+			FindBuildingDoorForInterior();
 			func_80117F34_126EE4();
 			func_800EC330_FB2E0();
 			if (D_80047968 != 0)

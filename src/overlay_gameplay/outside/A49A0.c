@@ -891,7 +891,9 @@ void func_80097CB4_A6C64(OrbitCam *arg0, OrbitCam *arg1, OrbitCam *arg2, f32 arg
 static f32 mapEyeY;
 static f32 mapEyeZ;
 
-void func_80097E1C_A6DCC(OrbitCam *cam) {
+// US func_80097E1C_A6DCC (src: GUESS, medium)
+// EU func_80097E4C_A792C
+void SetupMapCameraMatrices(OrbitCam *cam) {
 	u16 perspNorm;
 	Gfx *normalize, *projection0, *projection1, *view0, *view1, *model0, *model1;
 	s16 temp;
@@ -1379,7 +1381,7 @@ void func_8009811C_A70CC(void)
       gDPSetDepthImage(D_8005BB2C++, (u32) (&zBufferPhysical));
     }
     func_80095BD4_A4B84(D_8005BB48[D_80031B84_32784], 0x28U, 0xFU, 0x1AU);
-    func_80097E1C_A6DCC(activeCamera);
+    SetupMapCameraMatrices(activeCamera);
     sp2A0 = revealFrame;
     if (sp2A0 >= 0x10)
     {
@@ -1785,7 +1787,7 @@ void func_8009811C_A70CC(void)
         {
           func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].unk0 >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].unk4 >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
         }
-        func_80097E1C_A6DCC(activeCamera);
+        SetupMapCameraMatrices(activeCamera);
       }
       if (D_8013D52C_14C4DC != (-1U))
       {
@@ -1797,7 +1799,7 @@ void func_8009811C_A70CC(void)
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
           func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
-          func_80097E1C_A6DCC(activeCamera);
+          SetupMapCameraMatrices(activeCamera);
         }
       }
       sp2A0 = activeCamera->distance;
@@ -1879,7 +1881,7 @@ void func_8009811C_A70CC(void)
     }
     if (framesRemaining < 0x32)
     {
-      func_80097E1C_A6DCC(activeCamera);
+      SetupMapCameraMatrices(activeCamera);
       func_80096BC4_A5B74(((s16) ((s32) activeCamera->targetX)) * 128, ((s16) ((s32) activeCamera->targetY)) * 128);
       gDPLoadTLUT_pal16(D_8005BB2C++, 0, (u32) D_5032390);
       gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_5032190, 2, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);

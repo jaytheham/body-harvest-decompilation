@@ -8,7 +8,7 @@ void func_800A5EE8_B4E98(u8);
 void func_800A5F24_B4ED4(s32 arg0);
 void func_800A6020_B4FD0(s16 arg0);
 void func_800A68CC_B587C(void);
-void func_800A6FD4_B5F84(void);
+void LaunchNextBeacon(void);
 void DisplayBeacons(void);
 void func_800A7B84_B6B34(s32 beaconX, s32 beaconZ);
 void func_800A7C6C_B6C1C(void);

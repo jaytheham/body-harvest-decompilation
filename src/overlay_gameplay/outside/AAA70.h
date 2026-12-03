@@ -3,7 +3,7 @@
 
 void func_8009BAC0_AAA70(void);
 s32 func_8009BC48_AABF8(s32 arg0, s32 arg1, s32 arg2);
-s32 func_8009BCC0_AAC70(s32 arg0, s32 arg1, u8 arg2);
+s32 SetScannerPixel(s32 arg0, s32 arg1, u8 arg2);
 void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2);
 void ShowHudPanels(void);
 void func_8009BDB8_AAD68(u8, u8);

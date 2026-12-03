@@ -180,7 +180,7 @@ void func_800734AC_8245C() {
 // US func_8007364C_825FC (src: GUESS, high)
 // EU func_8007367C_8315C
 void CheatEnableWanderMode(void) {
-	func_8007622C_851DC(func_800734AC_8245C);
+	AddMissionCallback(func_800734AC_8245C);
 }
 
 // Cheat ZSnared - Freeze all aliens

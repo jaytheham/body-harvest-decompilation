@@ -221,7 +221,9 @@ void func_80132980_141930(Unk80160080 *arg0, Unk80052B2C *arg1) {
 	D_80160180 = D_8016017C;
 }
 
-void func_801330E4_142094(Unk80160080 *arg0) {
+// US func_801330E4_142094 (src: GUESS, medium)
+// EU func_80133114_142BF4
+void SetupCameraMatrices(Unk80160080 *arg0) {
 	u16 sp46;
 
 	if (D_80157590 != 0) {
