@@ -37,19 +37,6 @@ void func_80011858_12458(int arg0, s32 arg1);
 
 extern void (*__printfunc)(s32, s32);
 
-extern u8 D_158330[];
-extern u8 D_18D7E0[];
-extern u8 D_3767C0[];
-extern s32 D_37F840;
-extern u8 D_40720[];
-extern u8 D_43A340;
-extern u8 D_4EBF80;
-extern u8 D_500A00;
-extern u8 D_55B0A0;
-extern u8 D_579D50;
-extern u8 D_791C20;
-extern u8 D_7A4400;
-extern u8 D_7F220[];
 extern s32 D_80031B90_32790[];
 extern s32 D_80031BAC_327AC[];
 extern s32 D_80031BC4_327C4[];

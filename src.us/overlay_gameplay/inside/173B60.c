@@ -964,17 +964,9 @@ Unk800A4354 D_800A435C_18C41C = { 0, 0, 0 };
 
 Unk800A4354 D_800A4364_18C424 = { 0, 0, 0 };
 
-u16 D_800A436C_18C42C = 0x0000;
-
-s16 D_800A4370_18C430 = 0x0000;
-
-u8 pad_18C4C4[0xC] = {
-	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-};
-// trailing padding (2 bytes auto-aligned)
-
 // Main update/tick: drive HUD scrolling, call HUD/pause renderers, handle Start
 void func_8008D900_1759C0(void) {
+	static u16 D_800A436C_18C42C = 0x0000;
 	s32 pad64;
 	s32 pad60;
 	Unk800A4354 sp58;
@@ -985,7 +977,7 @@ void func_8008D900_1759C0(void) {
 	sp58 = D_800A4354_18C414;
 	sp50 = D_800A435C_18C41C;
 	sp48 = D_800A4364_18C424;
-	D_800A436C_18C42C_W = D_800A436C_18C42C + 1;
+	D_800A436C_18C42C++;
 	func_8001A130_1AD30(0x4A - D_800FCF26, D_80068088 - 0x50);
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START) == 0) {
 		D_800FCA80 = 0;
@@ -1038,6 +1030,13 @@ void func_8008D900_1759C0(void) {
 	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
 	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 }
+
+s16 D_800A4370_18C430 = 0x0000;
+
+u8 pad_18C4C4[0xC] = {
+	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+};
+// trailing padding (2 bytes auto-aligned)
 
 // AI - Play a sound effect for a given slot index (language-dependent lookup)
 void func_8008DC44_175D04(s32 arg0) {

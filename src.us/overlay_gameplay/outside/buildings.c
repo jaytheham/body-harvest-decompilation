@@ -2806,7 +2806,7 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 	}
 
 	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_80031260_31E60));
-	gSPViewport(D_8005BB2C++, D_140A80);
+	gSPViewport(D_8005BB2C++, buildingViewportPhysical);
 	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
 	gSPSetGeometryMode(D_8005BB2C++, G_SHADE | G_SHADING_SMOOTH);
 	gDPSetScissor(D_8005BB2C++, G_SC_NON_INTERLACE, 0, 0, 64, 64);

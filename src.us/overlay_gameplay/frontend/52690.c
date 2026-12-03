@@ -4541,7 +4541,7 @@ void func_80090648_60AF8(void) {
 	u16 perspNorm;
 
 	gDPPipeSync(D_8005BB2C++);
-	gSPLoadUcode(D_8005BB2C++, &D_30130, &D_3F320);
+	gSPLoadUcode(D_8005BB2C++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
 
 	func_80011E14_12A14(0);
 	func_80004CC8_58C8();

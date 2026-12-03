@@ -603,12 +603,12 @@ void func_80070CC4_41174(void)
 	s32 playAltMoveSfx = 0;
 	static s16 horizontalRepeatDelay = 0x1E;
 
-	if (D_8004758A < 0x15 && D_8004758A >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
+	if (currentControllerStates[0].stick_x < 0x15 && currentControllerStates[0].stick_x >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
 		D_80094824_64CD4 = 1;
 		horizontalRepeatDelay = 0x1E;
 	}
 
-	if (D_8004758B < 0x15 && D_8004758B >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
+	if (currentControllerStates[0].stick_y < 0x15 && currentControllerStates[0].stick_y >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
 		D_80094828_64CD8 = 1;
 		D_80094830_64CE0 = 0x1E;
 	}
@@ -617,11 +617,11 @@ void func_80070CC4_41174(void)
 	selectedFileIndex = D_800D74A4;
 
 	if (D_80094824_64CD4 || --horizontalRepeatDelay == 0) {
-		if ((D_8004758A < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
+		if ((currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk22;
 				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
-		} else if (D_8004758A >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
+		} else if (currentControllerStates[0].stick_x >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
 			if (selectedFileData->unk23 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk23;
@@ -641,12 +641,12 @@ void func_80070CC4_41174(void)
 	}
 
 	if (D_80094828_64CD8 || (D_80094830_64CE0 = D_80094830_64CE0 - 1) == 0) {
-		if ((D_8004758B >= 0x15 || isButtonNewlyPressed(0, 0x800)) && selectedFileData->unk24 != 0) {
+		if ((currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) && selectedFileData->unk24 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk24;
 				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
 				playAltMoveSfx = 1;
-		} else if (D_8004758B < -0x14 || isButtonNewlyPressed(0, 0x400)) {
+		} else if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			if (selectedFileData->unk25 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk25;
@@ -681,18 +681,18 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 	D_800D74A8 = (D_800D74A4 - arg0) - 1;
 	selectedMissionBefore = D_800D74A4;
 
-	if (D_8004758A < 0x15 && D_8004758A >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
+	if (currentControllerStates[0].stick_x < 0x15 && currentControllerStates[0].stick_x >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
 		D_80094834_64CE4 = 1;
 		horizontalRepeatDelay = 0x1E;
 	}
 
-	if (D_8004758B < 0x15 && D_8004758B >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
+	if (currentControllerStates[0].stick_y < 0x15 && currentControllerStates[0].stick_y >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
 		D_80094838_64CE8 = 1;
 		verticalRepeatDelay = 0x1E;
 	}
 
 	if (D_80094834_64CE4 || --horizontalRepeatDelay == 0) {
-		if (D_8004758A < -0x14 || isButtonNewlyPressed(0, 0x200)) {
+		if (currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) {
 			switch (arg1) {
 			case 2:
 					i = 0xD;
@@ -734,7 +734,7 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 			}
 		}
 
-		if (D_8004758A >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
+		if (currentControllerStates[0].stick_x >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
 			switch (arg1) {
 			case 2:
 					i = 0xD;
@@ -778,7 +778,7 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 	}
 
 	if (D_80094838_64CE8 || --verticalRepeatDelay == 0) {
-		if (D_8004758B >= 0x15 || isButtonNewlyPressed(0, 0x800)) {
+		if (currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) {
 			if (arg1 == 0) {
 				D_800D74A4 = 0x48;
 			}
@@ -793,7 +793,7 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 			}
 		}
 
-		if (D_8004758B < -0x14 || isButtonNewlyPressed(0, 0x400)) {
+		if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			D_80094838_64CE8 = 0;
 			if (arg1 == 0) {
 				D_800D74A4 = 0x4A;
@@ -2346,6 +2346,7 @@ void DrawBuildInfo(void) {
 }
 
 void func_80075D58_46208(s32 arg0) {
+	static s32 D_80094860_64D10 = 0;
 	u16 perspectiveNormal;
 
 	func_800132CC_13ECC();
@@ -2422,7 +2423,7 @@ void func_80075D58_46208(s32 arg0) {
 	gDPPipeSync(D_8005BB2C++);
 
 	if (arg0 == 0) {
-		D_80094860_64D10_W = D_80094860_64D10 + 1;
+		D_80094860_64D10 = D_80094860_64D10 + 1;
 	}
 }
 
@@ -2522,7 +2523,6 @@ s32 DoPalZeroGameCompletedSequence(void) {
 }
 
 // doIntroMovieLoop
-s32 D_80094860_64D10 = 0;
 u32 D_80094864_64D14 = 0;
 
 // Intro movie event start frames
@@ -2645,34 +2645,6 @@ DListPtrsCopy D_800948C0_64D70 = {{
 	0x040A09C0,
 	0x040A5248,
 }};
-
-u32 D_800948E0_64D90 = 0;
-u32 D_800948E4_64D94 = 0x000000C8;
-u32 D_800948E8_64D98 = 0x000000C8;
-u32 D_800948EC_64D9C = 0;
-
-u32 D_800948F0_64DA0 = 0;
-
-u32 D_800948F4_64DA4 = 0;
-u32 D_800948F8_64DA8 = 0;
-u32 D_800948FC_64DAC = 0;
-
-s32 D_80094900_64DB0 = 0;
-u8 D_80094904_64DB4 = 0;
-u8 D_80094908_64DB8 = 0x07;
-u8 D_8009490C_64DBC = 0x07;
-
-s32 D_80094910_64DC0[8] = { 1, 1, 2, 3, 4, 5, 6, 7 };
-
-s32 D_80094930_64DE0 = 0;
-s32 D_80094934_64DE4 = 0;
-s32 D_80094938_64DE8 = 0;
-u32 D_8009493C_64DEC = 0;
-u32 D_80094940_64DF0 = 0x0E000000;
-
-u8 D_80094944_64DF4 = 0xFF;
-s32 D_80094948_64DF8 = 0;
-u8 D_8009494C_64DFC = 0;
 
 // US func_80076C98_47148
 s16 ShowSelectSlotScreen(void) {
@@ -3322,7 +3294,6 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	extern s32 D_80052B18;
 	extern u8 D_800D6D90[];
 	extern s32 D_800D6D98[];
-	extern s32 func_80002AB4(s32 arg0, u8* arg1);
 
 	frameCounter = 0;
 	state = 1;
@@ -3342,7 +3313,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	D_800D6D90[D_80047F84] = temp;
 	temp = func_80002B20_3720(D_80047F84);
 	D_800D6D98[D_80047F84] = temp;
-	func_80002AB4(D_80047F84, D_800D6DA8[D_80047F84]);
+	getSaveFileName(D_80047F84, D_800D6DA8[D_80047F84]);
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -4125,8 +4096,8 @@ void DoBootToStartMenuSequence(void) {
 					case 2:
 						func_80007570_8170();
 						D_80047F9C = 5;
-						D_80047F98 = D_8003E0EE_3ECEE[currentLevel];
-						D_80047F94 = D_8003E0EE_3ECEE[currentLevel];
+						D_80047F98 = D_8003E0F0_3ECF0[currentLevel - 1];
+						D_80047F94 = D_8003E0F0_3ECF0[currentLevel - 1];
 						if (currentLevel == LEVEL_COMET) {
 							func_800072CC_7ECC(0x1FULL);
 						}
@@ -4647,6 +4618,7 @@ void func_8007A754_4AC04(void) {
 
 // US func_8007A774_4AC24
 void DrawDmaLogoAndHcu(s32 arg0) {
+	static u32 D_800948E0_64D90 = 0;
 	u16 perspNorm;
 	s16 cameraPulse;
 	s16 blend;
@@ -4856,9 +4828,13 @@ void DrawDmaLogoAndHcu(s32 arg0) {
 	gDPPipeSync(D_8005BB2C++);
 
 	if (arg0 == 0) {
-		D_800948E0_Write = D_800948E0_64D90 + 1;
+		D_800948E0_64D90 = D_800948E0_64D90 + 1;
 	}
 }
+
+u32 D_800948E4_64D94 = 0x000000C8;
+u32 D_800948E8_64D98 = 0x000000C8;
+u32 D_800948EC_64D9C = 0;
 
 // US func_8007B618_4BAC8
 void ShowClearSaveScreen(void) {
@@ -5584,9 +5560,9 @@ void ShowMissionSuccessScreen(void) {
 
 // US func_8007CFB4_4D464
 s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
+	static u32 frameCounter = 0;
 	s16 timer;
 	s32 selection;
-	u32* frameCounter;
 
 	selection = 0;
 	timer = -1;
@@ -5595,7 +5571,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 	func_80070940_40DF0();
 	D_800D74A6 = 0x44;
 	D_800D74A4 = D_800D74A6;
-	D_800948F0_Write = 0;
+	frameCounter = 0;
 
 	while (timer != 0) {
 		func_800050C4_5CC4();
@@ -5603,10 +5579,9 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 		func_80004DDC_59DC(0, 0, 0, 0, 0xEF);
 		func_80008CA8_98A8(0);
 
-		frameCounter = &D_800948F0_64DA0;
-		if (*frameCounter >= 0x41U) {
-			if (*frameCounter < 0x3E8U) {
-				func_80070C64_41114(0x3F, 7, (s16)(*frameCounter - 0x3D));
+		if (frameCounter >= 0x41U) {
+			if (frameCounter < 0x3E8U) {
+				func_80070C64_41114(0x3F, 7, (s16)(frameCounter - 0x3D));
 			}
 		}
 
@@ -5614,7 +5589,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 			func_80070A8C_40F3C(0x45);
 		}
 
-		if (D_800948F0_Menu >= 0x81U) {
+		if (frameCounter >= 0x81U) {
 			if (timer == -1) {
 				func_80070CC4_41174();
 				func_8007166C_41B1C();
@@ -5640,15 +5615,14 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 			}
 		}
 
-		if (D_800948F0_Draw >= 0x41U) {
+		if (frameCounter >= 0x41U) {
 			func_800731A8_43658();
 		}
 
 		func_8000B044_BC44();
 
-		frameCounter = &D_800948F0_Update;
-		if (*frameCounter < 0x3E8U) {
-			D_800948F0_Write = *frameCounter + 1;
+		if (frameCounter < 0x3E8U) {
+			frameCounter++;
 		}
 
 		if (timer == 0x10) {
@@ -5668,7 +5642,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 			timer = (s16)(timer - 1);
 		}
 
-		if (D_800948F0_Fade < 0x55U) {
+		if (frameCounter < 0x55U) {
 			gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 			gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
 			func_8000E53C_F13C();
@@ -5689,13 +5663,13 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 
 // US func_8007D2B0_4D760
 s32 ShowInventoryScreen(void) {
+	static u32 frameCounter = 0;
 	s16 timer;
 	s32 i;
 	s32 selection;
 	s16 menuWarmup;
 	s32 renderSetupDone[4];
 	u8* weaponSlot;
-	u32* frameCounter;
 
 	selection = 0;
 	timer = -1;
@@ -5706,7 +5680,7 @@ s32 ShowInventoryScreen(void) {
 
 	D_800D74A6 = 0x4A;
 	D_800D74A4 = D_800D74A6;
-	D_800948F4_Write = 0;
+	frameCounter = 0;
 
 	menuWarmup = 0;
 	setFullResolution();
@@ -5746,12 +5720,11 @@ s32 ShowInventoryScreen(void) {
 		func_80004DDC_59DC(0, 0, 0, 0, 0xEF);
 		func_80008CA8_98A8(0);
 
-		frameCounter = &D_800948F4_64DA4;
-		if ((*frameCounter >= 0x41) && (*frameCounter < 0x3E8)) {
-			func_80070C64_41114(0x46, 5, (s16)(*frameCounter - 0x3D));
+		if ((frameCounter >= 0x41) && (frameCounter < 0x3E8)) {
+			func_80070C64_41114(0x46, 5, (s16)(frameCounter - 0x3D));
 		}
 
-		if ((D_800948F4_Menu >= 0x4D) && (timer == -1)) {
+		if ((frameCounter >= 0x4D) && (timer == -1)) {
 			func_800710D8_41588(0x47, selection);
 			func_8007166C_41B1C();
 
@@ -5823,15 +5796,14 @@ s32 ShowInventoryScreen(void) {
 			}
 		}
 
-		if (D_800948F4_Draw >= 0x41) {
+		if (frameCounter >= 0x41) {
 			func_800731A8_43658();
 		}
 
 		func_8000B044_BC44();
 
-		frameCounter = &D_800948F4_Update;
-		if (*frameCounter < 0x3E8) {
-			D_800948F4_Write = *frameCounter + 1;
+		if (frameCounter < 0x3E8) {
+			frameCounter++;
 		}
 
 		if (timer == 0x10) {
@@ -5860,3 +5832,23 @@ s32 ShowInventoryScreen(void) {
 	osSyncPrintf("INV>>>>WeaponSelect=%d\n", D_80047948);
 	return 0;
 }
+
+u32 D_800948F8_64DA8 = 0;
+u32 D_800948FC_64DAC = 0;
+
+s32 D_80094900_64DB0 = 0;
+u8 D_80094904_64DB4 = 0;
+u8 D_80094908_64DB8 = 0x07;
+u8 D_8009490C_64DBC = 0x07;
+
+s32 D_80094910_64DC0[8] = { 1, 1, 2, 3, 4, 5, 6, 7 };
+
+s32 D_80094930_64DE0 = 0;
+s32 D_80094934_64DE4 = 0;
+s32 D_80094938_64DE8 = 0;
+u32 D_8009493C_64DEC = 0;
+u32 D_80094940_64DF0 = 0x0E000000;
+
+u8 D_80094944_64DF4 = 0xFF;
+s32 D_80094948_64DF8 = 0;
+u8 D_8009494C_64DFC = 0;

@@ -62,7 +62,7 @@ sw      zero,0xe4(sp)
 existing `hitCoordinate` local. Observe `exactHit` with an empty condition,
 then clear it and write the cached Z coordinate.
 
--> `correct ASM` The memory operations at 0x136264ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“0x13626C are ordered as in
+-> `correct ASM` The memory operations at 0x136264–0x13626C are ordered as in
 the original. The signed donor load and record store still use a different
 temporary register.
 

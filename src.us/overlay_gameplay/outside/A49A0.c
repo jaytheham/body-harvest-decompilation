@@ -1413,12 +1413,12 @@ void func_8009811C_A70CC(void)
       gSPDisplayList(D_8005BB2C++, ((u32) D_800311A8) & 0x1FFFFFFF);
       gDPPipeSync(D_8005BB2C++);
       gDPSetCycleType(D_8005BB2C++, G_CYC_FILL);
-      gDPSetColorImage(D_8005BB2C++, 0, G_IM_SIZ_16b, 320, (u32) (&D_3DA800));
+      gDPSetColorImage(D_8005BB2C++, 0, G_IM_SIZ_16b, 320, (u32) (&zBufferPhysical));
       gDPSetFillColor(D_8005BB2C++, 0xFFFCFFFC);
       gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084 - 1, D_80068088 - 1);
       gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
       gDPPipeSync(D_8005BB2C++);
-      gDPSetDepthImage(D_8005BB2C++, (u32) (&D_3DA800));
+      gDPSetDepthImage(D_8005BB2C++, (u32) (&zBufferPhysical));
     }
     func_80095BD4_A4B84(D_8005BB48[D_80031B84_32784], 0x28U, 0xFU, 0x1AU);
     func_80097E1C_A6DCC(activeCamera);

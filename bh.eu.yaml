@@ -583,10 +583,34 @@ segments:
     type: bin
     start: 0x32C8E0
 
-  - name: unknown
-    type: bin
-    start: 0x32C8E0
-    subsegments:
-      - [0x32C8E0, bin]
-
+  - [0x32C8E0, bin, unknown]
+  - [0x377320, bin, hud_icons]
+  - [0x3803A0, bin, greece_inside_layouts]
+  - [0x43AEA0, bin, intro_models]
+  - [0x4E8EE0, bin, detailed_adam_model]
+  - [0x4FD960, bin, general_gameplay_models]
+  - [0x558000, bin, item_models]
+  - [0x576CB0, bin, greece_models]
+  - [0x5D9B10, bin, java_models]
+  - [0x64BD50, bin, america_models]
+  - [0x6BCB10, bin, siberia_models]
+  - [0x72CD00, bin, comet_models]
+  - [0x76DBD0, bin, boss_models]
+  - [0x78EB80, bin, misc_interior_models]
+  - [0x7A1360, bin, greece_interior_models]
+  - [0x7E3DB0, bin, greece_interior_textures]
+  - [0x7F6490, bin, java_interior_models]
+  - [0x838910, bin, java_interior_textures]
+  - [0x843330, bin, america_interior_models]
+  - [0x888D80, bin, america_interior_textures]
+  - [0x8953B0, bin, siberia_interior_models]
+  - [0x8D6CE0, bin, siberia_interior_textures]
+  - [0x8E0FF0, bin, comet_interior_models]
+  - [0x8F07B0, bin, comet_interior_textures]
+  - [0x8F18C0, bin, animation_data]
+  - [0x94A300, bin, cutscene_camera_records]
+  - [0x94B460, bin, dialogue_portraits]
+  - [0x952260, bin, audio_bank_control]
+  - [0x9609D0, bin, audio_samples]
+  - [0xBB8910, bin, audio_sequences]
   - [0xC00000]

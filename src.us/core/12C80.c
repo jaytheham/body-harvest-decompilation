@@ -3,7 +3,6 @@
 #include "core/linker_symbols.h"
 #include "linker/rom_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
-#include "libultra/sqrtf.h"
 #include "core/FD80.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
@@ -842,9 +841,9 @@ void func_80012A74_13674(void)
 	}
 
 	alHeapInit(&D_8006AB98, D_80165710, sizeof(D_80165710));
-	D_8006AB4C = D_8006AB48 = alHeapDBAlloc(0, 0, &D_8006AB98, 1, (D_963A70 - D_955300));
-	func_8000F5A8_101A8(D_955300, D_8006AB48, (D_963A70 - D_955300));
-	alBnkfNew(D_8006AB48, D_963A70_2);
+	D_8006AB4C = D_8006AB48 = alHeapDBAlloc(0, 0, &D_8006AB98, 1, (audioBankControlRomEnd - audioBankControlRomStart));
+	func_8000F5A8_101A8(audioBankControlRomStart, D_8006AB48, (audioBankControlRomEnd - audioBankControlRomStart));
+	alBnkfNew(D_8006AB48, audioSamplesRomStart);
 	D_8006AB8C = D_8006AB48->bankArray[0];
 	D_8006AB90 = D_8006AB48->bankArray[1];
 	synConfig.maxVVoices = 0x50;
@@ -883,7 +882,7 @@ void func_80012A74_13674(void)
 	D_8006AA80 = D_8006AA84 = 0;
 	func_80012080_12C80(-1);
 
-	seqRom = D_BBB9B0;
+	seqRom = audioSequencesRomStart;
 	D_8006AB3C = alHeapDBAlloc(0, 0, &D_8006AB98, 1, 4);
 	func_8000F5A8_101A8(seqRom, D_8006AB3C, 8);
 	{
@@ -1442,7 +1441,7 @@ void func_80014180_14D80(s8 arg0)
 {
 	if (D_8006AB88) {
 		arg0 /= 3.0f;
-		func_800153D8_15FD8(D_80033A68_34668[currentLevel][arg0]);
+		func_800153D8_15FD8(D_80033A88_34688[currentLevel - 1][arg0]);
 	}
 }
 
@@ -1457,7 +1456,7 @@ void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2) {
 
 	if (D_8006AB88 != 0) {
 		func_80014A3C_1563C((s32) &sp24, 0xC4, 0, 0,
-			sp24 = (f32)D_80032D88_33988 + ((f32) arg1 / 1100.0f));
+			sp24 = D_80032A78_33678[0xC4] + ((f32) arg1 / 1100.0f));
 	}
 }
 
@@ -1471,7 +1470,7 @@ s32 func_80014278_14E78(void)
 	{
 		return -1;
 	}
-	soundId = D_80032EB8_33AB8[currentLevel][D_80052B34->unk1A].unk2;
+	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->unk1A].unk2;
 	if (soundId == -1)
 	{
 		return -1;
@@ -1542,7 +1541,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	{
 		if (arg0->unk12 < 0x14)
 		{
-			f32 dist = func_8001D940(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+			f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
 			s16 temp_v0 = arg0->unk12;
 			s32 temp_v1;
 			if (temp_v0 >= 0)
@@ -1621,7 +1620,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		}
 		else
 		{
-			f32 spd = func_8001D940((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
+			f32 spd = sqrtf((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
 			temp_f14 = (f32)(((f64)spd) / 60.0);
 			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
 			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
@@ -1640,7 +1639,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		temp_f14 = 0.1f;
 	}
 	{
-		f32 dist = func_8001D940(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+		f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
 		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->unk1A]), D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId, dist, 0, temp_f14);
 	}
 }

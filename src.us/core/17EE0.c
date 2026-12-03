@@ -319,8 +319,8 @@ u16 func_80017B78_18778(void) {
 void func_80017BF8_187F8(short arg0)
 {
 	s32 offset = (arg0 * 0x1600) & 0xFFFF;
-	func_800101F0_10DF0(&D_80265A80, ((((s32) (&D_3059BA0)) & 0xFFFFFF) + offset) + D_8F4960, 0x1400);
-	func_800101F0_10DF0(&D_80266E80, ((((s32) (&D_305AFA0)) & 0xFFFFFF) + offset) + D_8F4960, 0x200);
+	func_800101F0_10DF0(&D_80265A80, (((s32)dialoguePortraitsSegAddr & 0xFFFFFF) + offset) + animationDataRomStart, 0x1400);
+	func_800101F0_10DF0(&D_80266E80, (((s32)&dialoguePortraitsSegAddr[0x1400] & 0xFFFFFF) + offset) + animationDataRomStart, 0x200);
 }
 
 s16 func_80017CA4_188A4(void) {
@@ -401,23 +401,23 @@ s16 func_80017CA4_188A4(void) {
 				func_80017490_18090(D_80033CC0_348C0[0]);
 				break;
 			case 2:
-				func_80017490_18090(D_800340A8_34CA8);
+				func_80017490_18090(D_80033CC0_348C0[4]);
 				break;
 			case 1:
-				func_80017490_18090(D_80033EB4_34AB4);
+				func_80017490_18090(D_80033CC0_348C0[2]);
 				break;
 			}
 		} else {
 			switch (D_800313D0_31FD0) {
 			default:
 			case 0:
-				func_80017490_18090(D_80033DBA_349BA);
+				func_80017490_18090(D_80033CC0_348C0[1]);
 				break;
 			case 2:
-				func_80017490_18090(D_800341A2_34DA2);
+				func_80017490_18090(D_80033CC0_348C0[5]);
 				break;
 			case 1:
-				func_80017490_18090(D_80033FAE_34BAE);
+				func_80017490_18090(D_80033CC0_348C0[3]);
 				break;
 			}
 		}
@@ -828,7 +828,7 @@ void func_80019F80_1AB80(void) {
 	D_8006C554 = D_8006C550;
 	D_80034460_35060 = &D_8006AC10;
 	D_80034468_35068 = &D_8006C410;
-	D_80034470_35070 = (s32)&D_3059BA0;
+	D_80034470_35070 = (s32)dialoguePortraitsSegAddr;
 	D_8006C550 = &D_8006C450;
 	osSyncPrintf("INSIDE InitCommsMessages,  dialogue_offsets=%d\n", D_8006C550, &D_80034468_35068, &D_80034470_35070);
 }

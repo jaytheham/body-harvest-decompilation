@@ -84,7 +84,7 @@ void func_800E8A00_F79B0(void) {
 		D_80052B34->unkA = 0;
 		D_80052B34->unk6 = 0;
 		D_80052B34->unk1A = shadowVehicleType;
-		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->unk18, D_800344B4_350B4[vehicleType->unk18].name);
+		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->unk18, D_800344B0_350B0[vehicleType->unk18].name);
 	} else {
 		D_801575A4 = D_802C4080;
 		if ((D_80052B34->unk1A == 0) || (D_80052B34->unk1A == 0x13)) {
@@ -93,7 +93,7 @@ void func_800E8A00_F79B0(void) {
 	}
 	vehicleType = &vehicleTypes[D_80052B34->unk1A];
 
-	gSPViewport(D_8005BB2C++, D_13E440);
+	gSPViewport(D_8005BB2C++, outsideViewportPhysical);
 	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
 	gSPSetGeometryMode(D_8005BB2C++, G_SHADE | G_SHADING_SMOOTH);
 	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_80031260_31E60));

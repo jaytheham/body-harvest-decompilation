@@ -344,11 +344,6 @@ u8 D_8013E3DC_14D38C[0x0C] = {
 	0xFF, 0xFF, 0xFF, 0xFF, 0xEB, 0xFF, 0xDC, 0x1E, 0x64, 0x64, 0x28, 0xDC,
 };
 EffectColorPalette D_8013E3E8_14D398 = { { 0xF0FFFA64, 0xFFF000E6, 0x9600C864 } };
-s16 D_8013E3F4_14D3A4 = 0;
-s16 D_8013E3F8_14D3A8 = 0;
-u32 D_pad14D3AA[3] = { 0 };
-u8 D_8013E408_14D3B8 = 0;
-EffectRgb D_8013E40C_14D3BC = { 0xFF, 0x80, 0x80 };
 
 void func_800C0E80_CFE30(f32 *mat, f32 *vec, f32 *out) {
 	out[0] = vec[0] * mat[0] + vec[1] * mat[3] + vec[2] * mat[6];
@@ -9977,6 +9972,8 @@ void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 }
 
 void func_800E1C10_F0BC0(void) {
+	static s16 D_8013E3F4_14D3A4 = 0;
+	static s16 D_8013E3F8_14D3A8 = 0;
 	D_80153B90.x = (f32)D_80153BAC - D_80153BA0.x;
 	D_80153B90.y = (f32)D_80153BAE - D_80153BA0.y;
 	D_80153B90.z = (f32)D_80153BB0 - D_80153BA0.z;
@@ -9986,15 +9983,19 @@ void func_800E1C10_F0BC0(void) {
 	func_800DABBC_E9B6C();
 	func_800DE150_ED100();
 	if (D_8013E3F4_14D3A4 < (s32)D_80154304) {
-		D_8013E3F4_W = D_80154304;
+		D_8013E3F4_14D3A4 = D_80154304;
 	}
 	if (D_8013E3F8_14D3A8 < D_8015430E) {
-		D_8013E3F8_W = D_8015430E;
+		D_8013E3F8_14D3A8 = D_8015430E;
 	}
 	D_80156EDC.unk0 = D_80052B34->unk0;
 	D_80156EDC.unk2 = D_80052B34->unk2;
 	D_80156EDC.unk4 = D_80052B34->unk4;
 }
+
+u32 D_pad14D3AA[3] = { 0 };
+u8 D_8013E408_14D3B8 = 0;
+EffectRgb D_8013E40C_14D3BC = { 0xFF, 0x80, 0x80 };
 
 void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 	s32 skipSecondCall = 0;

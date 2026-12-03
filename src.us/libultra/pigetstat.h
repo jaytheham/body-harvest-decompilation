@@ -1,6 +1,0 @@
-#ifndef LIBULTRA_PIGETSTAT_H
-#define LIBULTRA_PIGETSTAT_H
-
-s32 func_8001F6E0_202E0(void);
-
-#endif

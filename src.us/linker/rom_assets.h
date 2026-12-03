@@ -1,9 +1,9 @@
 #ifndef LINKER_ROM_ASSETS_H
 #define LINKER_ROM_ASSETS_H
 
-extern u8 D_30130;
-extern u16 D_3DA800;
-extern u8 D_3F320;
+extern u8 graphicsUcodeTextPhysical;
+extern u16 zBufferPhysical;
+extern u8 graphicsUcodeDataPhysical;
 extern u8 javaModelsRomStart[];
 extern u8 americaModelsRomStart[];
 extern u8 siberiaModelsRomStart[];
@@ -18,7 +18,21 @@ extern u8 siberiaInteriorModelsRomStart[];
 extern u8 siberiaInteriorTexturesRomStart[];
 extern u8 cometInteriorModelsRomStart[];
 extern u8 cometInteriorTexturesRomStart[];
-extern u8 D_8F4960[];
-extern u8 D_955300[];
+extern u8 hudIconsRomStart[];
+extern u8 greeceInsideLayoutsRomStart[];
+extern u8 introModelsRomStart[];
+extern u8 detailedAdamModelRomStart[];
+extern u8 generalGameplayModelsRomStart[];
+extern u8 itemModelsRomStart[];
+extern u8 greeceModelsRomStart[];
+extern u8 miscInteriorModelsRomStart[];
+extern u8 greeceInteriorModelsRomStart[];
+extern u8 animationDataRomStart[];
+extern u8 cutsceneCameraRecordsSegAddr[];
+extern u8 dialoguePortraitsSegAddr[];
+extern u8 audioBankControlRomStart[];
+extern u8 audioSamplesRomStart[];
+extern u8 audioSequencesRomStart[];
+extern u8 audioBankControlRomEnd[];
 
 #endif

@@ -88,7 +88,7 @@ s32 func_8011C42C_12B3DC(s8 *arg0);
 void func_8011CDA4_12BD54(void);
 void func_8011BA80_12AA30(u8 arg0, s32 arg1);
 
-extern u8 D_140A80[];
+extern u8 buildingViewportPhysical[];
 extern u8 D_5002D40[];
 extern Gfx D_5038A00[];
 extern Gfx D_5038D48[];

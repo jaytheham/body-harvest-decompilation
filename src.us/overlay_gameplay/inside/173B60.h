@@ -85,8 +85,6 @@ extern char *D_800A4304_18C3C4[];
 extern Unk800A4354 D_800A4354_18C414;
 extern Unk800A4354 D_800A435C_18C41C;
 extern Unk800A4354 D_800A4364_18C424;
-extern u16 D_800A436C_18C42C;
-extern u16 D_800A436C_18C42C_W;
 extern s16 D_800A4370_18C430;
 extern s32 D_800FCA80;
 extern s32 D_800FCA84; // AI - interiorMenuJustOpened: 1 on the tick the menu opens, so the opening START press is not also a choice (read)

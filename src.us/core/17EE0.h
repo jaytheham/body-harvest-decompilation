@@ -27,14 +27,7 @@ void func_80018D58_19958(void);
 void func_8001A160_1AD60(void);
 void DrawDialoguePortrait(s32 arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4);
 
-extern u8 D_3059BA0[];
-extern u8 D_305AFA0[];
 extern u8 D_80033CC0_348C0[6][250];
-extern u8 D_80033DBA_349BA[250];
-extern u8 D_80033EB4_34AB4[250];
-extern u8 D_80033FAE_34BAE[250];
-extern u8 D_800340A8_34CA8[250];
-extern u8 D_800341A2_34DA2[250];
 extern Unk800190D4 D_8003429C_34E9C[];
 extern s32 D_8003445C_3505C;
 extern u8 *D_80034460_35060;

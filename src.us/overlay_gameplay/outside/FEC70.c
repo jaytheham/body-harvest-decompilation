@@ -40,7 +40,7 @@ s32 func_800EFCC0_FEC70(CutsceneEntry *arg0) {
 
 void func_800EFE50_FEE00(u8 arg0) {
 	func_800101F0_10DF0((s32)D_80157E90,
-		(void *)(((s32)&D_3058A40 & 0xFFFFFF) + ((arg0 * 0x78) & 0xFFFF) + (s32)&D_8F4960),
+		((u32)cutsceneCameraRecordsSegAddr & 0xFFFFFF) + ((arg0 * 0x78) & 0xFFFF) + (s32)animationDataRomStart,
 		0x78);
 }
 

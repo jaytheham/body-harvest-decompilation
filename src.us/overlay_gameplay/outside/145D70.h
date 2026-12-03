@@ -15,10 +15,6 @@ void func_80139020_147FD0(s16 arg0);
 extern Struct_80140D00 D_80140D00_14FCB0;
 extern Struct_80140D10 D_80140D10_14FCC0;
 extern u8 D_80140D17_14FCC7[];
-extern u8 D_80140D2C_14FCDC;
-extern u8 D_80140D2C_ReadInitial;
-extern u8 D_80140D2C_ReadPair[];
-extern u8 D_80140D2C_ReadTriple[];
 extern u8 D_80140D30_14FCE0[16];
 
 #endif
