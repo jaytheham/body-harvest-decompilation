@@ -1,8 +1,3 @@
-#ifdef VERSION_EU
-/* NTSC has one name for two functions of the overlays that share this address: the one this level calls is not the one
- * the frontend overlay defines under it. PAL has them apart, so the call gets a name of its own (pinned in undefined_syms.eu.txt). */
-#define func_8008EB20_5EFD0 func_8008EB20_5EFD0_LEVEL
-#endif
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
@@ -24,7 +19,6 @@
 #include "overlay_gameplay/outside/9BFF0.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "overlay_gameplay/outside/1416E0.h"
-#include "overlay_gameplay/frontend/52690.h"
 #include "core/loader.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
