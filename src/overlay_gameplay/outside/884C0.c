@@ -436,7 +436,8 @@ void func_800797A4_88754(s32 arg0, u8 arg1)
 }
 
 // a lot of alien death bookkeeping/effects
-// US func_80079910_888C0
+// US func_80079910_888C0 (src: GUESS, high)
+// EU func_80079940_89420
 void RemoveAlien(s32 arg0)
 {
 	u8 pad;
@@ -530,7 +531,8 @@ s16 func_80079B74_88B24(Unk8014DD50 *arg0) {
 	return idx;
 }
 
-// US func_80079C8C_88C3C
+// US func_80079C8C_88C3C (src: EXE, high)
+// EU func_80079CBC_8979C
 s32 AddActiveObjectComponent(s32 arg0) {
 	u8 type;
 	s16 idx;
@@ -605,7 +607,8 @@ void func_80079E64_88E14(s32 arg0) {
 	}
 }
 
-// US func_80079F08_88EB8
+// US func_80079F08_88EB8 (src: EXE, high)
+// EU func_80079F38_89A18
 s32 SetActiveObjectYPos(s32 arg0) {
 	u8 typeIndex;
 	s16 floorY;
@@ -690,7 +693,8 @@ s32 func_8007A198_89148(s32 arg0)
 }
 
 // guess_addActiveObject Skipping seems to result in aliens with no physical presence
-// US func_8007A2A0_89250
+// US func_8007A2A0_89250 (src: GUESS, high)
+// EU func_8007A2D0_89DB0
 s32 AddActiveObject(s32 arg0)
 {
 	s16 pad;
@@ -716,7 +720,7 @@ s32 AddActiveObject(s32 arg0)
 	if (alienTypes[alienInstances[arg0].typeIndex].unk54 & 0x3E)
 	{
 		D_8014D304 = 0;
-		if (CheckWithOthers((u8)arg0, 0, 0) != 0)
+		if (ResolveAlienCollisions((u8)arg0, 0, 0) != 0)
 		{
 			osSyncPrintf("Can't add active obj: CheckWithOthers set\n");
 			return -1;
@@ -779,11 +783,11 @@ s32 func_8007A4F8_894A8(s32 arg0)
 	{
 		if (alienInstances[alienIdx].unk3C != 0xFB)
 		{
-			func_800CD390_DC340((u8)alienInstances[alienIdx].unk3C);
+			StopJetStreamEffect((u8)alienInstances[alienIdx].unk3C);
 		}
 		if (alienInstances[alienIdx].unk3D != 0xFB)
 		{
-			func_800CD390_DC340((u8)alienInstances[alienIdx].unk3D);
+			StopJetStreamEffect((u8)alienInstances[alienIdx].unk3D);
 		}
 	}
 	if (alienInstances[alienIdx].typeIndex == ALIEN_TYPE_HUMAN)
@@ -803,7 +807,9 @@ s32 func_8007A4F8_894A8(s32 arg0)
 	return 1;
 }
 
-void func_8007A6B4_89664(u8 arg0)
+// US func_8007A6B4_89664 (src: GUESS, medium)
+// EU func_8007A6E4_8A1C4
+void MoveAlienToScreenEdge(u8 arg0)
 {
 	s32 pad0;
 	s32 pad1;
@@ -1416,7 +1422,7 @@ void DrawComplexObjects(void) {
 			}
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_800710D4_80084(0xFF, 0x32, 0);
+				SetObjectFlashFog(0xFF, 0x32, 0);
 			}
 
 			if (typeNumber == 0x12) {
@@ -1426,7 +1432,7 @@ void DrawComplexObjects(void) {
 			}
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_80070FB8_7FF68();
+				SetWorldFog();
 			}
 
 			if (alienTypes[typeIndex].unk54 & 0x10000) {
@@ -1562,13 +1568,13 @@ void DrawComplexObjects(void) {
 			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_800710D4_80084(0xFF, 0xFF, 0xFF);
+				SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 			}
 
 			gSPDisplayList(D_8005BB2C++, (Gfx *)D_8013BD50_14AD00[lod][animIndex]);
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_80070FB8_7FF68();
+				SetWorldFog();
 			}
 
 			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
@@ -1651,7 +1657,8 @@ void DrawComplexObjects(void) {
 }
 
 // Disable and aliens don't spawn visibly (show on radar tho)
-// US func_8007D424_8C3D4
+// US func_8007D424_8C3D4 (src: GUESS, high)
+// EU func_8007D454_8CF34
 void ProcessAliens(void) {
 	s32 idx;
 	AlienInstance *inst;
@@ -1704,7 +1711,7 @@ void ProcessAliens(void) {
 					if (!(alienTypes[typeIndex].unk54 & 0x08000000)) break;
 				}
 			}
-			if (AddActiveObject(idx) == -1) func_8007A6B4_89664(idx);
+			if (AddActiveObject(idx) == -1) MoveAlienToScreenEdge(idx);
 		} while (0);
 		idx += 4;
 		inst = &alienInstances[idx];
@@ -2483,9 +2490,10 @@ void func_8007EE98_8DE48(AlienInstance *arg0, AlienInstance *arg1) {
 	arg1->unk4 = (s16)(s32)((f32)arg1->unk4 - pushZ);
 }
 
-// AI - Recursively processes an alien instance's collision/movement via func_800831A4_92154 and func_800836D0_92680
-// US func_8007F0E8_8E098
-s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
+// AI - Resolves an alien's collisions with terrain, vehicles and other aliens (recursing up to 8 deep); with arg2 == 0 it only tests and returns 1 on a hit. The game's debug text calls it CheckWithOthers.
+// US func_8007F0E8_8E098 (src: GUESS, high)
+// EU func_8007F118_8EBF8
+s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 	u8 selfIndex;
 	u8 typeIndex;
 	u8 i = 0;
@@ -2683,7 +2691,7 @@ s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
 			func_8007ED9C_8DD4C(i);
 
 			D_8014ECD4 = selfIndex;
-			CheckWithOthers(i, 0, arg2);
+			ResolveAlienCollisions(i, 0, arg2);
 			D_8014ECD4 = -1;
 			if (i) { }
 			if (D_8014ECD4 == i) {
@@ -2697,7 +2705,7 @@ s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
 	}
 
 	if (recurseFlag != 0) {
-		CheckWithOthers(selfIndex, 0, arg2);
+		ResolveAlienCollisions(selfIndex, 0, arg2);
 	}
 	D_8014D304--;
 	return recurseFlag;
@@ -2838,7 +2846,7 @@ void func_8007FDD8_8ED88(void)
 		} else {
 			D_8014ECD8 = -1;
 			D_8014D304 = 0;
-			CheckWithOthers(index, i + 1, 1);
+			ResolveAlienCollisions(index, i + 1, 1);
 		}
 	}
 
@@ -2864,7 +2872,7 @@ void func_8007FDD8_8ED88(void)
 
 		if (alienInstances[finalIndex].unk47 & 0x80)
 		{
-			func_8007A6B4_89664(finalIndex);
+			MoveAlienToScreenEdge(finalIndex);
 			alienInstances[finalIndex].unk47 &= 0xFF7F;
 			if (func_8007A4F8_894A8(i) != 0)
 			{
@@ -4281,7 +4289,7 @@ void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 		arg0->unk47 |= 1;
 		func_8007EB74_8DB24(arg0, arg1);
 	}
-	CheckWithOthers(arg0 - alienInstances, 0, 1);
+	ResolveAlienCollisions(arg0 - alienInstances, 0, 1);
 	if (arg1 == D_80052B34)
 	{
 		arg0->unk47 |= 8;
@@ -5165,7 +5173,7 @@ s32 func_800862B4_95264(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 			continue;
 		}
 
-		dist = func_801269BC_13596C(arg1, arg3, arg4, arg6, inst->unk0, inst->unk4);
+		dist = GetSquaredDistanceToLine(arg1, arg3, arg4, arg6, inst->unk0, inst->unk4);
 
 		if (dist >= alienTypes[inst->typeIndex].unk8) {
 			continue;
@@ -5179,9 +5187,9 @@ s32 func_800862B4_95264(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 		absDeltaZ = (negDZ < dz) ? dz : negDZ;
 
 		if (absDeltaZ < absDeltaX) {
-			dist = func_801269BC_13596C(arg1, arg2, arg4, arg5, inst->unk0, inst->unk2);
+			dist = GetSquaredDistanceToLine(arg1, arg2, arg4, arg5, inst->unk0, inst->unk2);
 		} else {
-			dist = func_801269BC_13596C(arg3, arg2, arg6, arg5, inst->unk4, inst->unk2);
+			dist = GetSquaredDistanceToLine(arg3, arg2, arg6, arg5, inst->unk4, inst->unk2);
 		}
 
 		if (dist < alienTypes[inst->typeIndex].unk8) {
@@ -6166,7 +6174,8 @@ void func_800893C8_98378(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 }
 
 // human on-death function
-// US func_80089574_98524
+// US func_80089574_98524 (src: GUESS, high)
+// EU func_800895A4_99084
 void OnDeathHandlerHuman(u8 arg0) {
 	u16 random[3];
 	s32 temp_v0;
@@ -6825,7 +6834,8 @@ void func_8008B870_9A820(u8 arg0) {
 }
 
 // Processor on-death function - does not explicitly win stage, open shield portal, or kill current stage enemies
-// US func_8008B8E4_9A894
+// US func_8008B8E4_9A894 (src: GUESS, high)
+// EU func_8008B914_9B3F4
 void OnDeathHandlerProcessor(u8 arg0)
 {
 	s32 pad[2];

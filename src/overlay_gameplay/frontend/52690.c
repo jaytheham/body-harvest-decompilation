@@ -228,7 +228,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 	spFC = tempV0->unk4 + 1;
 	D_80052ACA = 4;
 
-	func_8001363C_1423C();
+	PlayLevelTransitionMusic();
 	func_8000AFDC_BBDC();
 	func_800823C0_52870();
 
@@ -364,7 +364,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 				varFp = (varFp + tempS6) - varS4;
 				varS4 = tempS6;
 			} else {
-				func_80005AEC_66EC(0xFF, 0xFF, 0xFF, 0x20);
+				StartScreenFadeOut(0xFF, 0xFF, 0xFF, 0x20);
 			}
 		} else {
 			varS4++;
@@ -382,12 +382,12 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		varFp++;
 		sp114.unk0 = (varV0_4 << 0xA) + 0x8000;
 		if ((sp80 < varS4) || (varS4 == 0)) {
-			func_80005AEC_66EC(0xFF, 0xFF, 0xFF, 0x20);
+			StartScreenFadeOut(0xFF, 0xFF, 0xFF, 0x20);
 		}
 
 		func_80005B84_6784();
-		func_8000505C_5C5C();
-	} while (func_80005B30_6730() == 0);
+		EndAndSubmitDisplayList();
+	} while (UpdateScreenFadeOut() == 0);
 
 	D_80052ACA = 3;
 	return 1;
@@ -470,7 +470,9 @@ void MultiplyVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 }
 
 // AI - Extracts 3D basis vectors from a matrix for particle orientation
-void func_800838E0_53D90(Mtx *arg0) {
+// US func_800838E0_53D90 (src: GUESS, medium)
+// EU func_800840A0_54550
+void ComputeBillboardAxes(Mtx *arg0) {
 	f32 sp58[4][4];
 	f32 sp34[3][3];
 	s16 i;

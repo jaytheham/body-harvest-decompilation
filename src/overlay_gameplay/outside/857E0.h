@@ -8,7 +8,7 @@ extern const s16 D_801416A8_150658[4];
 s32 func_80078828_877D8(s16 arg0, s16 arg1, u16 arg2, s32 arg3);
 s32 func_80078D64_87D14(s16 arg0, s16 arg1, s32 arg2);
 u16 func_80078530_874E0(s16 arg0, s16 arg1);
-void func_800770D8_86088(s32 arg0);
+void AnimateFallingTree(s32 arg0);
 void func_800772EC_8629C(s32 arg0);
 void DisplayTrees(void);
 void func_80076868_85818(s32 arg0);

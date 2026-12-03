@@ -200,7 +200,8 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 	return D_80094998_64E48;
 }
 
-// US func_8007E12C_4E5DC
+// US func_8007E12C_4E5DC (src: GUESS, high)
+// EU func_8007E8EC_4ED9C
 s32 ProcessFrontendMovieEvents(void) {
 	Unk8007E12CEntry8* entry;
 	FrontendMovieResource* argEntry;
@@ -256,7 +257,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					dst->unk2A = 0xFF;
 					dst->unk1C = 1;
 					func_80080F8C_5143C((AnimChannelState*)&D_800D7B10[D_800D7A84], dst->resource.pose, dst->unk19);
-					func_80080A84_50F34((FrontendStreamSlot*)dst->unk8);
+					FreeAnimationBuffer((FrontendStreamSlot*)dst->unk8);
 					dst->unk18 = D_800D7A84;
 					D_800D7A84 += dst->unk19;
 					break;
@@ -266,14 +267,14 @@ s32 ProcessFrontendMovieEvents(void) {
 						break;
 					}
 					dst = &D_800D7A1C[arg];
-					func_80080A84_50F34((FrontendStreamSlot*)dst->unk8);
+					FreeAnimationBuffer((FrontendStreamSlot*)dst->unk8);
 					dst->unk1C = 0;
 					break;
 				case 7:
 					D_800D8510 = 1.0f;
 					D_80094900 = 0;
 					D_80094930_64DE0 = 0;
-					func_8008098C_50E3C();
+					FreeAllAnimationBuffers();
 					D_800DE068 = D_800D88E8;
 					D_800D7A84 = 0;
 					for (i = 0; i < D_800D7A58; i++) {
@@ -475,7 +476,8 @@ void func_8007EB98_4F048(void) {
 void func_8007EBB0_4F060(void) {
 }
 
-// US func_8007EBB8_4F068
+// US func_8007EBB8_4F068 (src: GUESS, high)
+// EU func_8007F378_4F828
 void SetupFrontendCamera(void) {
 	u16 perspNorm;
 	volatile s32 pad[4];
@@ -515,7 +517,7 @@ void SetupFrontendCamera(void) {
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 	gSPMatrix(D_8005BB2C++, &D_80094958_64E08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-	func_800838E0_53D90(D_8005BB38 - 1);
+	ComputeBillboardAxes(D_8005BB38 - 1);
 	func_800839F0_53EA0(&((FrontendCamState*)D_800D7A18)->unk10.x, &((FrontendCamState*)D_800D7A18)->unk1C.x);
 }
 
@@ -1006,7 +1008,8 @@ void func_800801BC_5066C(Unk800801BCEntry* arg0, u8 arg1) {
 }
 
 // Called during start movie, mostly before scene changes
-// US func_8008035C_5080C
+// US func_8008035C_5080C (src: GUESS, medium)
+// EU func_80080B1C_50FCC
 void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, FrontendStreamHeader* arg2, s32 arg3, u8 arg4) {
 	u8 i;
 	s32 copiedCount;
@@ -1067,7 +1070,8 @@ void func_80080530_509E0(Unk80080530_Src* arg0) {
 }
 
 // ambient light ?
-// US func_80080588_50A38
+// US func_80080588_50A38 (src: GUESS, high)
+// EU func_80080D48_511F8
 void SetFrontendLighting(u8 arg0) {
 	Unk80080588Entry5 *selection;
 	u8 color;
@@ -1162,7 +1166,9 @@ void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 a
 	}
 }
 
-void func_8008098C_50E3C(void) {
+// US func_8008098C_50E3C (src: GUESS, high)
+// EU func_8008114C_515FC
+void FreeAllAnimationBuffers(void) {
 	u8 i;
 
 	for (i = 0; i < 10; i++) {
@@ -1171,7 +1177,8 @@ void func_8008098C_50E3C(void) {
 	}
 }
 
-// US func_800809DC_50E8C
+// US func_800809DC_50E8C (src: GUESS, high)
+// EU func_8008119C_5164C
 FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0) {
 	FrontendStreamSlot *slot;
 	u8 i;
@@ -1188,7 +1195,9 @@ FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0) {
 	osSyncPrintf("ERROR: No free animation buffers! See Frank. \n");
 }
 
-void func_80080A84_50F34(FrontendStreamSlot* arg0) {
+// US func_80080A84_50F34 (src: GUESS, high)
+// EU func_80081244_516F4
+void FreeAnimationBuffer(FrontendStreamSlot* arg0) {
 	s32 index;
 
 	if (arg0 != NULL) {

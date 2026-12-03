@@ -375,8 +375,9 @@ void func_8001A598_1B198(u8 *arg0) {
 	}
 }
 
-// US func_8001A650_1B250
-void ShowMessage(s16 arg0) {
+// US func_8001A650_1B250 (src: GUESS, high)
+// EU func_8001A680_1B280
+void QueueMessage(s16 arg0) {
 	if ((arg0 != D_8006C6D4) || (D_8006C6C6 == 0)) {
 		if ((arg0 == 1) || (arg0 == 0x17) || (arg0 == 0x18)) {
 			func_80014A3C_1563C(0, 0x17B, 0, 0, 0.3f);
@@ -426,7 +427,8 @@ s32 func_8001A7A0_1B3A0(s16 arg0) {
 	}
 }
 
-// US func_8001A828_1B428
+// US func_8001A828_1B428 (src: GUESS, high)
+// EU func_8001A858_1B458
 void DrawMessages(void)
 {
 	if (currentLevel == 1)
@@ -444,7 +446,7 @@ void DrawMessages(void)
 	drawText("%X%i%r%@%s\n", 0, 0x80, 0, &D_8006C6D8);
 	if (((D_8006C6C0 != D_8006C6C2) || (D_8006C6C6 != 0)) && (D_80052AD0 != 0))
 	{
-		if (func_80018AC8_196C8() == 0)
+		if (IsDialogueBoxVisible() == 0)
 		{
 			s32 cur = D_8006C6C6;
 			if ((cur == 0) || (((cur >= 9) && (cur < 0x12)) && (D_8006C6C0 != D_8006C6C2)))
@@ -468,7 +470,7 @@ void DrawMessages(void)
 		}
 		if (D_8006C6C6 != 0)
 		{
-			if (func_80018AC8_196C8() == 0)
+			if (IsDialogueBoxVisible() == 0)
 			{
 				D_8006C6C6--;
 				if ((D_8006C6C4 - 8) >= D_8006C6C6)

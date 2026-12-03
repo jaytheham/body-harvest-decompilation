@@ -1528,13 +1528,13 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 		if (!(prevFlags & 0x8000)) {
 			fadeInPending = 1;
-			func_80005AEC_66EC(0, 0, 0, 0x14);
+			StartScreenFadeOut(0, 0, 0, 0x14);
 			cutsceneStarting = 1;
 			func_8007D52C_1655EC();
 		}
 
 		if (fadeInPending != 0) {
-			canAdvance = func_80005B30_6730();
+			canAdvance = UpdateScreenFadeOut();
 		} else {
 			canAdvance = 1;
 		}
@@ -1583,12 +1583,12 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 			if (cutsceneFrame == D_800A05FC_1886BC[D_800E6A34].unk18->fadeFrames[fadeIndex]) {
 				fadeOutPending = 1;
-				func_80005AEC_66EC(0, 0, 0, 0x14);
+				StartScreenFadeOut(0, 0, 0, 0x14);
 				fadeIndex++;
 			}
 
 			if (fadeOutPending != 0) {
-				fadeComplete = func_80005B30_6730();
+				fadeComplete = UpdateScreenFadeOut();
 			}
 
 			if (fadeComplete != 0) {

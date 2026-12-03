@@ -5,7 +5,7 @@
 void CheatKillNearbyAliens(void);
 void CheatCompleteLevel(void);
 void CheatGiveWeapons(void);
-void CheatRestoreVehicle(void);
+void CheatRestorePlayerVehicle(void);
 void func_800734AC_8245C(void);
 void CheatEnableWanderMode(void);
 void CheatFreezeAliens(void);

@@ -276,7 +276,9 @@ void func_80139778_148728(void) {
 	D_801601E4 = 0;
 }
 
-s16 func_8013994C_1488FC(u8 arg0) {
+// US func_8013994C_1488FC (src: GUESS, high)
+// EU func_8013997C_14945C
+s16 GetHudWeaponAmmo(u8 arg0) {
 	return D_80048140[weaponSlots[hudWeaponItems[arg0].weaponSlot]];
 }
 
@@ -503,7 +505,7 @@ void func_8013A764_149714(u8 arg0)
 	{
 		return;
 	}
-	ammo = func_8013994C_1488FC(arg0);
+	ammo = GetHudWeaponAmmo(arg0);
 	func_8013A630_1495E0();
 	if (ammo == 0)
 	{
@@ -754,12 +756,13 @@ int func_8013B480_14A430(s16 arg0)
 	}
 }
 
-// US func_8013B534_14A4E4
+// US func_8013B534_14A4E4 (src: GUESS, high)
+// EU func_8013B564_14B044
 s32 IsSelectedWeaponValid(void) {
 	s32 temp_v0;
 	u8 temp_v1;
 
-	temp_v0 = func_8013994C_1488FC(D_801601D3);
+	temp_v0 = GetHudWeaponAmmo(D_801601D3);
 	D_8004794A = hudWeaponItems[D_801601D0].weaponSlot;
 	if (D_801601D0 < D_801601CC) {
 		temp_v1 = weaponSlots[D_8004794A];
@@ -771,7 +774,8 @@ s32 IsSelectedWeaponValid(void) {
 	return 0;
 }
 
-// US func_8013B5E4_14A594
+// US func_8013B5E4_14A594 (src: GUESS, high)
+// EU func_8013B614_14B0F4
 s32 EnsureSelectedWeaponValid(s32 arg0) {
 	if (IsSelectedWeaponValid() != 0) {
 		return 1;
@@ -794,7 +798,8 @@ s32 EnsureSelectedWeaponValid(s32 arg0) {
 }
 
 // guess_doWeaponChange
-// US func_8013B688_14A638
+// US func_8013B688_14A638 (src: GUESS, high)
+// EU func_8013B6B8_14B198
 void UpdateWeaponSelection(void) {
 	VehicleInstance* temp_v0;
 
@@ -808,7 +813,7 @@ void UpdateWeaponSelection(void) {
 		return;
 	}
 
-	func_8013994C_1488FC(D_801601D3);
+	GetHudWeaponAmmo(D_801601D3);
 	func_8013A1CC_14917C();
 
 	if (EnsureSelectedWeaponValid(0) == 0) {
@@ -855,7 +860,7 @@ void UpdateWeaponSelection(void) {
 		if (D_801601E0 == 0) {
 			D_801601DC = 1;
 			if (D_801601D8 != -1) {
-				ShowMessage(D_801601D8);
+				QueueMessage(D_801601D8);
 				D_801601D8 = -1;
 			}
 		} else {

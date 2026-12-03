@@ -6,8 +6,8 @@
    code into RAM and transfer control to its entry point. The game-side trace
    starts at [func_80000400_1000](src/core/entry.s): it clears the initial BSS
    region, sets the stack pointer, and jumps to
-   [func_8000EF10_FB10](src/core/FD80.c).
-2. `func_8000EF10_FB10` clears the remaining working-memory region, calls
+   [BootGame](src/core/FD80.c).
+2. `BootGame` clears the remaining working-memory region, calls
    `osInitialize`, then creates and starts thread 1 at
    [func_8000EFB8_FBB8](src/core/FD80.c), initially at priority 10.
 3. Thread 1 clears the framebuffer, creates the libultra VI manager, selects a
@@ -53,7 +53,7 @@ this same thread. The outdoor entry point
 [doOutsideGameplayLoop](src/overlay_gameplay/outside/7F220.c) for arguments 7 or 8.
 
 Additional thread 8 instances are temporary loading workers, created through
-[func_8000F190_FD90](src/core/FD80.c), rather than a permanent per-frame loop.
+[StartLoadingThread](src/core/FD80.c), rather than a permanent per-frame loop.
 
 ## Gameplay loop
 
@@ -125,7 +125,7 @@ sequenceDiagram
 4. **Return the frame:** The outdoor loop finishes its display lists and sends
    to `D_8006A8B0`, then eventually waits for the next begin-frame message.
    Other rendering loops commonly use
-   [func_8000505C_5C5C](src/core/53F0.c) to end the display list and send the
+   [EndAndSubmitDisplayList](src/core/53F0.c) to end the display list and send the
    same completion message. This means CPU preparation is finished, not that
    the RCP has rendered the frame.
 5. **Submit rendering:** Thread 6 resumes, records CPU frame-generation time,

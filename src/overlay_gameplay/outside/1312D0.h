@@ -5,7 +5,7 @@ void func_80123E90_132E40(VehicleInstance *arg0, s16 arg1);
 Unk80259D90 *func_80125D70_134D20(s16, s16, s16, s32 *, s32 *, s32 *, f32 *);
 s32 func_80126268_135218(s16, s16, s16, s32 *, s32 *, s32 *, s32, s32);
 s32 func_8012E114_13D0C4(s16, s16, s16);
-s32 func_801269BC_13596C(s64, s64, s64, s64, s64, s64);
+s32 GetSquaredDistanceToLine(s64, s64, s64, s64, s64, s64);
 void func_80126B80_135B30(void *, s32, s32, s32, s32 *, s32 *, s32 *);
 s32 func_80127C08_136BB8(void *, s16, s16, s16, s16, s16, s16, s32 *);
 void func_80124D60_133D10(void);

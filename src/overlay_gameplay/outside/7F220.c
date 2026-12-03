@@ -50,7 +50,9 @@ s32 func_80070270_7F220(s32 arg0) {
 	return 0;
 }
 
-void func_800702C0_7F270(s16 arg0) {
+// US func_800702C0_7F270 (src: GUESS, medium)
+// EU func_800702F0_7FDD0
+void UpdateLevelTimer(s16 arg0) {
 	u32 referenceTick[1];
 	u32 currentTick;
 	u32 elapsedMicro;
@@ -337,14 +339,18 @@ void func_80070CC0_7FC70(void) {
 }
 
 // Set world fog
-void func_80070FB8_7FF68(void) {
+// US func_80070FB8_7FF68 (src: GUESS, high)
+// EU func_80070FE8_80AC8
+void SetWorldFog(void) {
 	gDPSetFogColor(D_8005BB2C++, D_80047743, D_80047744, D_80047745, D_800313F4);
 	gSPFogPosition(D_8005BB2C++, D_800313F8, D_800313FC);
 }
 
 // Set object fog
 // Used to flash aliens/buildings when damaged
-void func_800710D4_80084(u8 arg0, u8 arg1, u8 arg2) {
+// US func_800710D4_80084 (src: GUESS, medium)
+// EU func_80071104_80BE4
+void SetObjectFlashFog(u8 arg0, u8 arg1, u8 arg2) {
 	gDPSetFogColor(D_8005BB2C++, arg0, arg1, arg2, 0xFF);
 	gSPFogPosition(D_8005BB2C++, 0, 100);
 }
@@ -360,7 +366,7 @@ void func_80071178_80128(void) {
 	if ((s32) D_80149449 > 0) {
 		if ((s32) D_8014944A > 0) {
 			if (D_80149448 == 1) {
-				func_800710D4_80084(0xBE, 0xBE, 0xFF);
+				SetObjectFlashFog(0xBE, 0xBE, 0xFF);
 				D_8014944A -= 1;
 				return;
 			}
@@ -387,7 +393,7 @@ void DrawScene(void)
 	gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
 	gSPDisplayList(D_8005BB2C++, D_80031200);
 
-	func_80070FB8_7FF68();
+	SetWorldFog();
 	DrawTileBuffer(0);
 	if (currentControllerStates[0].button == 0x30)
 	{
@@ -643,7 +649,7 @@ void DrawScene(void)
 
 		func_80071178_80128();
 		DisplayVehicles(1);
-		func_80070FB8_7FF68();
+		SetWorldFog();
 
 		gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
 	}
@@ -712,7 +718,7 @@ void DrawScene(void)
 
 	if (D_80052ACB != 2)
 	{
-		func_800E7234_F61E4();
+		DisplayFXOnWater();
 	}
 	else
 	{
@@ -796,7 +802,7 @@ void func_80071F28_80ED8(void)
 		D_80149406 = 0x12C;
 	}
 	func_800BDDCC_CCD7C();
-	func_800074F4_80F4();
+	RunQueuedCallbacks();
 	func_800BD8B8_CC868();
 	func_800E72A0_F6250();
 	func_8012B26C_13A21C();
@@ -866,7 +872,7 @@ void doOutsideGameplayLoop(void)
 	func_800BED0C_CDCBC();
 	do
 	{
-		func_800702C0_7F270(0);
+		UpdateLevelTimer(0);
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 		if ((gameplayMode == 12) && (D_8006C558 == (-1)))
 		{
@@ -942,7 +948,7 @@ void doOutsideGameplayLoop(void)
 			break;
 
 		case 3:
-			func_800074F4_80F4();
+			RunQueuedCallbacks();
 			func_800F0094_FF044();
 			func_800E72A0_F6250();
 			func_800BD8B8_CC868();
@@ -978,7 +984,7 @@ void doOutsideGameplayLoop(void)
 		case 0:
 			playMapMusic();
 			func_8009811C_A70CC();
-			func_800702C0_7F270((s16)1);
+			UpdateLevelTimer((s16)1);
 			if (D_80052550 != 0)
 			{
 				gameplayMode = 6;
@@ -1035,7 +1041,7 @@ void doOutsideGameplayLoop(void)
 			SetCurrentShieldWallBounds();
 			GiveDelayedPowerUps();
 			func_80115A74_124A24();
-			func_800702C0_7F270((s16)1);
+			UpdateLevelTimer((s16)1);
 			if (gameplayMode == 12)
 			{
 				exitFlag = 1;
@@ -1057,7 +1063,7 @@ void doOutsideGameplayLoop(void)
 			}
 			if (D_80052AD4 == 30)
 			{
-				func_8009C458_AB408();
+				HideHudPanels();
 			}
 			if (D_80052AC8 == 2)
 			{
@@ -1111,7 +1117,7 @@ void doOutsideGameplayLoop(void)
 		gDPSetColorImage(D_8005BB2C++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(D_8005BB48[D_80031B84_32784]));
 		gSPDisplayList(D_8005BB2C++, D_800311D0);
 		gSPDisplayList(D_8005BB2C++, D_80031200);
-		func_80070FB8_7FF68();
+		SetWorldFog();
 		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_PASS2);
 		gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_LINE2);
 		guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, 1.3333334f, D_80157574, D_80157576, 1.0f);

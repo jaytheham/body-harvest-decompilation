@@ -194,7 +194,8 @@ void func_8012F2DC_13E28C(u8 *src, u8 *dst, s32 increment)
 	D_80140C78_14FC28 += increment;
 }
 
-// US func_8012F4E0_13E490
+// US func_8012F4E0_13E490 (src: EXE, high)
+// EU func_8012F510_13EFF0
 s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, u8 arg7)
 {
 	static s32 D_8015FF88;
@@ -368,7 +369,9 @@ s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5,
 	return allMatched;
 }
 
-void func_8012FE6C_13EE1C(s16 arg0) {
+// US func_8012FE6C_13EE1C (src: GUESS, medium)
+// EU func_8012FE9C_13F97C
+void DrawEndOfLevelDimOverlay(s16 arg0) {
 	gDPPipeSync(D_8005BB2C++);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
 	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_FOG);
@@ -381,7 +384,9 @@ void func_8012FE6C_13EE1C(s16 arg0) {
 }
 
 // Saves current level's score and returns the total score across all levels.
-s32 func_8012FFB0_13EF60(void)
+// US func_8012FFB0_13EF60 (src: GUESS, medium)
+// EU func_8012FFE0_13FAC0
+s32 StoreCurrentLevelScoreAndGetTotalScore(void)
 {
 	s32 score;
 	s32 i;
@@ -396,7 +401,8 @@ s32 func_8012FFB0_13EF60(void)
 }
 
 // End of level state manager
-// US func_8013001C_13EFCC
+// US func_8013001C_13EFCC (src: GUESS, high)
+// EU func_8013004C_13FB2C
 void DrawEndOfLevelScreen(void)
 {
 	static s32 D_80160050;
@@ -438,7 +444,7 @@ void DrawEndOfLevelScreen(void)
 	if (D_80140C7C_14FC2C > 0) {
 
 		// Convert the fade phase to a brightness value (0–180) for the screen
-		func_8012FE6C_13EE1C((s16)(((f32)D_80140C7C_14FC2C / 65535.0f) * 180.0f));
+		DrawEndOfLevelDimOverlay((s16)(((f32)D_80140C7C_14FC2C / 65535.0f) * 180.0f));
 
 		// Configure RDP for simple 2D rendering (no lighting, culling, or fog)
 		gDPPipeSync(D_8005BB2C++);
@@ -450,11 +456,11 @@ void DrawEndOfLevelScreen(void)
 		gDPSetRenderMode(D_8005BB2C++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
 
 		// Draw a coloured rectangle that shrinks/grows with the fade
-		rectLeft   = func_80006520_7120((s16)(D_80068084 * 2), 0x70, (u16)D_80140C7C_14FC2C);
-		rectTop    = func_80006520_7120(0, (s16)((D_80068084 * 4) - 0xE0), (u16)D_80140C7C_14FC2C);
+		rectLeft   = LerpS16((s16)(D_80068084 * 2), 0x70, (u16)D_80140C7C_14FC2C);
+		rectTop    = LerpS16(0, (s16)((D_80068084 * 4) - 0xE0), (u16)D_80140C7C_14FC2C);
 		rectTop = rectLeft + rectTop;
-		rectRight  = func_80006520_7120((s16)(D_80068088 * 2), 0x60, (u16)D_80140C7C_14FC2C);
-		rectBottom = func_80006520_7120(0, (s16)((D_80068088 * 4) - 0xC0), (u16)D_80140C7C_14FC2C);
+		rectRight  = LerpS16((s16)(D_80068088 * 2), 0x60, (u16)D_80140C7C_14FC2C);
+		rectBottom = LerpS16(0, (s16)((D_80068088 * 4) - 0xC0), (u16)D_80140C7C_14FC2C);
 		rectBottom = rectRight + rectBottom;
 		gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x8C, 0x96, 0xF0, 0xAA);
 		func_800092B8_9EB8(rectLeft, rectRight, rectTop, rectBottom, 0);
@@ -512,7 +518,7 @@ void DrawEndOfLevelScreen(void)
 
 	case 2:
 		// Show the bonus/score tally screen
-		DrawEndOfLevelBonus();
+		DrawEndOfLevelPeopleBonus();
 		return;
 
 	case 3:
@@ -596,7 +602,8 @@ u32 D_80140C94_14FC44 = 0;
 u32 D_80140C98_14FC48 = 0;
 u32 D_80140C9C_14FC4C = 0;
 u32 D_80140CA0_14FC50 = 0;
-// US func_801306C4_13F674
+// US func_801306C4_13F674 (src: GUESS, medium)
+// EU func_801306F4_1401D4
 void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 {
 	u8 scoreText[0x18];
@@ -708,8 +715,9 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 	}
 }
 
-// US func_80130BA0_13FB50
-void DrawEndOfLevelBonus(void)
+// US func_80130BA0_13FB50 (src: GUESS, high)
+// EU func_80130BD0_1406B0
+void DrawEndOfLevelPeopleBonus(void)
 {
 	static u32 D_80140CA4_14FC54 = 1;
 	static u32 D_80140CA8_14FC58 = 0;
@@ -870,7 +878,7 @@ void DrawEndOfLevelBonus(void)
 		D_80140CAC_14FC5C = 1;
 	}
 
-	func_8012EAC0_13DA70(func_8012FFB0_13EF60(), scoreText);
+	func_8012EAC0_13DA70(StoreCurrentLevelScoreAndGetTotalScore(), scoreText);
 
 	bonusScore = D_800313D0_31FD0; switch (bonusScore) {
 	case 0:
@@ -908,7 +916,8 @@ void DrawEndOfLevelBonus(void)
 	}
 }
 
-// US func_80131280_140230
+// US func_80131280_140230 (src: GUESS, high)
+// EU func_801312B0_140D90
 void DrawEndOfLevelTotalScore(u8 *arg0)
 {
 	static u32 D_80140CB4_14FC64 = 1;
@@ -946,7 +955,7 @@ void DrawEndOfLevelTotalScore(u8 *arg0)
 		}
 	}
 
-	func_8012EAC0_13DA70(func_8012FFB0_13EF60(), scoreText);
+	func_8012EAC0_13DA70(StoreCurrentLevelScoreAndGetTotalScore(), scoreText);
 
 	if (D_80140CB8_14FC68 == 0) {
 		temp = DrawStretchyWord(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, D_80140CC0_14FC70 == 0, D_80140CBC_14FC6C == 0, 0x14);

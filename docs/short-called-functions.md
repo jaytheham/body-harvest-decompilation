@@ -27,12 +27,12 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example caller |
 | --- | ---: | ---: | ---: | --- |
 | [`func_80001050_1C50`](../src/core/1050.c#L439) | 3 | `0x001C50` | `0x001C50` | `func_80001190_1D90` |
-| [`func_8000108C_1C8C`](../src/core/1050.c#L445) | 3 | `0x001C8C` | `0x001C8C` | `checkForRumblePak` |
+| [`QueueRumbleStop`](../src/core/1050.c#L445) | 3 | `0x001C8C` | `0x001C8C` | `checkForRumblePak` |
 | [`func_800010C4_1CC4`](../src/core/1050.c#L451) | 4 | `0x001CC4` | `0x001CC4` | `func_80001190_1D90` |
-| [`func_80001108_1D08`](../src/core/1050.c#L458) | 2 | `0x001D08` | `0x001D08` | `func_8000F6B0_102B0` |
+| [`StopRumbleOnReset`](../src/core/1050.c#L458) | 2 | `0x001D08` | `0x001D08` | `func_8000F6B0_102B0` |
 | [`func_80001144_1D44`](../src/core/1050.c#L463) | 4 | `0x001D44` | `0x001D44` | `func_800EBD5C_FAD0C` |
 | [`osViExtendVStart`](../src/core/1050.c#L527) | 1 | `0x002000` | `0x002000` | `func_802D4F50_18DA60` |
-| [`func_80002A88_3688`](../src/core/1050.c#L1067) | 1 | `0x003688` | `0x003688` | `ShowSelectSlotScreen` |
+| [`GetSaveFileLevel`](../src/core/1050.c#L1067) | 1 | `0x003688` | `0x003688` | `ShowSelectSlotScreen` |
 | [`guess_saveHighScores`](../src/core/1050.c#L1123) | 4 | `0x003904` | `0x003904` | `func_80002EF8_3AF8` |
 | [`func_80002D58_3958`](../src/core/1050.c#L1131) | 4 | `0x003958` | `0x003958` | `func_80002EF8_3AF8` |
 | [`func_80002ED4_3AD4`](../src/core/1050.c#L1173) | 1 | `0x003AD4` | `0x003AD4` | `func_80002EF8_3AF8` |
@@ -48,19 +48,19 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80004C8C_588C`](../src/core/53F0.c#L181) | 1 | `0x00588C` | `0x00588C` | `func_80011E14_12A14` |
 | [`func_80004CC8_58C8`](../src/core/53F0.c#L185) | 3 | `0x0058C8` | `0x0058C8` | `func_800050C4_5CC4` |
 | [`func_80004D38_5938`](../src/core/53F0.c#L191) | 2 | `0x005938` | `0x005938` | `func_800050C4_5CC4` |
-| [`func_8000505C_5C5C`](../src/core/53F0.c#L224) | 3 | `0x005C5C` | `0x005C5C` | `func_80005654_6254` |
+| [`EndAndSubmitDisplayList`](../src/core/53F0.c#L224) | 3 | `0x005C5C` | `0x005C5C` | `func_80005654_6254` |
 | [`func_800050C4_5CC4`](../src/core/53F0.c#L230) | 4 | `0x005CC4` | `0x005CC4` | `func_80005654_6254` |
 | [`func_80005654_6254`](../src/core/53F0.c#L310) | 3 | `0x006254` | `0x006254` | `func_800056A8_62A8` |
 | [`func_800056A8_62A8`](../src/core/53F0.c#L316) | 1 | `0x0062A8` | `0x0062A8` | `func_80006DDC_79DC` |
 | [`func_800056D0_62D0`](../src/core/53F0.c#L320) | 3 | `0x0062D0` | `0x0062D0` | `func_80013818_14418` |
-| [`func_80006520_7120`](../src/core/53F0.c#L591) | 3 | `0x007120` | `0x007120` | `DrawEndOfLevelScreen` |
+| [`LerpS16`](../src/core/53F0.c#L591) | 3 | `0x007120` | `0x007120` | `DrawEndOfLevelScreen` |
 | [`func_800065A4_71A4`](../src/core/53F0.c#L598) | 2 | `0x0071A4` | `0x0071A4` | `func_800FD218_10C1C8` |
 | [`setFullResolution`](../src/core/53F0.c#L684) | 2 | `0x00795C` | `0x00795C` | `func_80006DDC_79DC` |
 | [`setGameplayResolution`](../src/core/53F0.c#L689) | 2 | `0x007984` | `0x007984` | `func_80006DDC_79DC` |
 | [`func_80006DAC_79AC`](../src/core/53F0.c#L695) | 4 | `0x0079AC` | `0x0079AC` | `func_80003064_3C64` |
 | [`func_8000726C_7E6C`](../src/core/53F0.c#L851) | 1 | `0x007E6C` | `0x007EA4` | `func_80004A38_5638` |
 | [`func_800073B8_7FB8`](../src/core/53F0.c#L871) | 3 | `0x007FB8` | `0x007FF0` | `UpdateDialogue` |
-| [`func_800074F4_80F4`](../src/core/53F0.c#L922) | 4 | `0x0080F4` | `0x00812C` | `func_80071F28_80ED8` |
+| [`RunQueuedCallbacks`](../src/core/53F0.c#L922) | 4 | `0x0080F4` | `0x00812C` | `func_80071F28_80ED8` |
 | [`func_80007548_8148`](../src/core/53F0.c#L931) | 3 | `0x008148` | `0x008180` | `func_80070440_7F3F0` |
 | [`IncrementObjective`](../src/core/53F0.c#L981) | 3 | `0x008290` | `0x0082C8` | `func_802D4CD0_318E20` |
 | [`SetObjective`](../src/core/53F0.c#L988) | 4 | `0x0082D4` | `0x00830C` | `func_802D4DCC_2B71FC` |
@@ -68,15 +68,15 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_800078CC_84CC`](../src/core/53F0.c#L1040) | 1 | `0x0084CC` | `0x008504` | `ParseMissionFile` |
 | [`func_800078E4_84E4`](../src/core/53F0.c#L1044) | 1 | `0x0084E4` | `0x00851C` | `func_80074970_83920` |
 | [`func_80008C18_9818`](../src/core/53F0.c#L1489) | 3 | `0x009818` | `0x009850` | `doOutsideGameplayLoop` |
-| [`func_8000C6B8_D2B8`](../src/core/AD60.c#L797) | 1 | `0x00D2B8` | `0x00D2E8` | `SetTalkyIndex` |
-| [`func_8000C6C4_D2C4`](../src/core/AD60.c#L801) | 1 | `0x00D2C4` | `0x00D2F4` | `UpdateDialogue` |
+| [`SetTextFadeSkipped`](../src/core/AD60.c#L797) | 1 | `0x00D2B8` | `0x00D2E8` | `SetTalkyIndex` |
+| [`IsTextFadeSkipped`](../src/core/AD60.c#L801) | 1 | `0x00D2C4` | `0x00D2F4` | `UpdateDialogue` |
 | [`func_8000C764_D364`](../src/core/AD60.c#L831) | 1 | `0x00D364` | `0x00D394` | `func_8007C8BC_16497C` |
 | [`setProjectionDimensions`](../src/core/E830.c#L188) | 2 | `0x00F0B0` | `0x00F0E0` | `func_80009F18_AB18` |
 | [`sourceTaggedPrintF`](../src/core/FD80.c#L42) | 0 | `0x00FB00` | `0x00FB30` | `debug_printModelSegmentEnd` |
 | [`func_8000EF98_FB98`](../src/core/FD80.c#L55) | 2 | `0x00FB98` | `0x00FBC8` | `func_8000EFB8_FBB8` |
-| [`func_8000F190_FD90`](../src/core/FD80.c#L100) | 4 | `0x00FD90` | `0x00FDC0` | `func_80006DDC_79DC` |
-| [`func_8000F1E8_FDE8`](../src/core/FD80.c#L107) | 2 | `0x00FDE8` | `0x00FE18` | `destroyThreadIfMessageInQueue` |
-| [`func_8000F5A8_101A8`](../src/core/FD80.c#L174) | 4 | `0x0101A8` | `0x0101D8` | `func_800129FC_135FC` |
+| [`StartLoadingThread`](../src/core/FD80.c#L100) | 4 | `0x00FD90` | `0x00FDC0` | `func_80006DDC_79DC` |
+| [`StopLoadingThread`](../src/core/FD80.c#L107) | 2 | `0x00FDE8` | `0x00FE18` | `destroyThreadIfMessageInQueue` |
+| [`ReadAudioRomData`](../src/core/FD80.c#L174) | 4 | `0x0101A8` | `0x0101D8` | `func_800129FC_135FC` |
 | [`func_8000F618_10218`](../src/core/FD80.c#L182) | 3 | `0x010218` | `0x010248` | `func_8000FE50_10A50` |
 | [`setVideoInterfaceXSize`](../src/core/FD80.c#L189) | 3 | `0x010248` | `0x010278` | `setFullResolution` |
 | [`setVideoInterfaceYSize`](../src/core/FD80.c#L195) | 3 | `0x01027C` | `0x0102AC` | `setFullResolution` |
@@ -84,11 +84,11 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_8000FF40_10B40`](../src/core/FD80.c#L414) | 3 | `0x010B40` | `0x010B70` | `func_80000ED4_1AD4` |
 | [`func_8000FF88_10B88`](../src/core/FD80.c#L422) | 1 | `0x010B88` | `0x010BB8` | `func_80000ED4_1AD4` |
 | [`func_800101F0_10DF0`](../src/core/loader.c#L178) | 1 | `0x010DF0` | `0x010E20` | `func_8000CDFC_D9FC` |
-| [`func_80010228_10E28`](../src/core/loader.c#L182) | 4 | `0x010E28` | `0x010E58` | `func_80010290_10E90` |
+| [`ReadMio0Header`](../src/core/loader.c#L182) | 4 | `0x010E28` | `0x010E58` | `func_80010290_10E90` |
 | [`func_80010420_11020`](../src/core/loader.c#L251) | 1 | `0x011020` | `0x011050` | `func_80010444_11044` |
-| [`func_80010490_11090`](../src/core/loader.c#L265) | 1 | `0x011090` | `0x0110C0` | `loadLevelData` |
+| [`GetLevelDataRomAddress`](../src/core/loader.c#L265) | 1 | `0x011090` | `0x0110C0` | `loadLevelData` |
 | [`loadFrontendData`](../src/core/loader.c#L621) | 4 | `0x0121F4` | `0x012224` | `func_80006DDC_79DC` |
-| [`func_80011674_12274`](../src/core/loader.c#L628) | 3 | `0x012274` | `0x0122A4` | `func_800071D8_7DD8` |
+| [`LoadOutsideGameplayOverlay`](../src/core/loader.c#L628) | 3 | `0x012274` | `0x0122A4` | `func_800071D8_7DD8` |
 | [`func_800117D8_123D8`](../src/core/loader.c#L649) | 4 | `0x0123D8` | `0x012408` | `func_800071D8_7DD8` |
 | [`__osInitialize_emu`](../src/core/loader.c#L668) | 1 | `0x0124E4` | `0x012514` | `func_80006DDC_79DC` |
 | [`func_800119A8_125A8`](../src/core/loader.c#L697) | 4 | `0x0125A8` | `0x0125D8` | `func_80011D24_12924` |
@@ -110,16 +110,16 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`__dummy`](../src/core/12C80.c#L1049) | 0 | `0x014058` | `0x014088` | `func_80075AA4_84A54` |
 | [`func_80013460`](../src/core/12C80.c#L1052) | 0 | `0x014060` | `0x014090` | `func_80076390_85340` |
 | [`func_80013468_14068`](../src/core/12C80.c#L1055) | 4 | `0x014068` | `0x014098` | `func_800F1134_1000E4` |
-| [`func_800134CC_140CC`](../src/core/12C80.c#L1063) | 4 | `0x0140CC` | `0x0140FC` | `ShowHighScores` |
-| [`func_80013514_14114`](../src/core/12C80.c#L1071) | 4 | `0x014114` | `0x014144` | `ShowIntroTextCrawl` |
-| [`func_8001355C_1415C`](../src/core/12C80.c#L1079) | 4 | `0x01415C` | `0x01418C` | `ShowDmaLogoScreen` |
+| [`PlayHighScoresMusic`](../src/core/12C80.c#L1063) | 4 | `0x0140CC` | `0x0140FC` | `ShowHighScores` |
+| [`PlayIntroTextCrawlMusic`](../src/core/12C80.c#L1071) | 4 | `0x014114` | `0x014144` | `ShowIntroTextCrawl` |
+| [`PlayDmaLogoMusic`](../src/core/12C80.c#L1079) | 4 | `0x01415C` | `0x01418C` | `ShowDmaLogoScreen` |
 | [`playMapMusic`](../src/core/12C80.c#L1090) | 4 | `0x0141AC` | `0x0141DC` | `doOutsideGameplayLoop` |
 | [`playInventoryMusic`](../src/core/12C80.c#L1098) | 4 | `0x0141F4` | `0x014224` | `doOutsideGameplayLoop` |
-| [`func_8001363C_1423C`](../src/core/12C80.c#L1106) | 4 | `0x01423C` | `0x01426C` | `ShowTransitionToNextLevel` |
-| [`func_80013684_14284`](../src/core/12C80.c#L1114) | 4 | `0x014284` | `0x0142B4` | `DoGameCompletedSequence` |
+| [`PlayLevelTransitionMusic`](../src/core/12C80.c#L1106) | 4 | `0x01423C` | `0x01426C` | `ShowTransitionToNextLevel` |
+| [`PlayGameCompletedMusic`](../src/core/12C80.c#L1114) | 4 | `0x014284` | `0x0142B4` | `DoGameCompletedSequence` |
 | [`func_800136CC_142CC`](../src/core/12C80.c#L1122) | 1 | `0x0142CC` | `0x0142FC` | `func_800AEC34_BDBE4` |
 | [`func_800136F0_142F0`](../src/core/12C80.c#L1126) | 2 | `0x0142F0` | `0x014320` | `func_8007290C_15A9CC` |
-| [`func_800137AC_143AC`](../src/core/12C80.c#L1152) | 1 | `0x0143AC` | `0x0143DC` | `ShowGameOverScreen` |
+| [`PlayGameOverMusic`](../src/core/12C80.c#L1152) | 1 | `0x0143AC` | `0x0143DC` | `ShowGameOverScreen` |
 | [`func_800137D8`](../src/core/12C80.c#L1159) | 0 | `0x0143D8` | `0x014408` | `func_80078D68_160E28` |
 | [`func_800137E0`](../src/core/12C80.c#L1162) | 0 | `0x0143E0` | `0x014410` | `func_80078D68_160E28` |
 | [`n_alSynFreeFX`](../src/core/12C80.c#L1165) | 0 | `0x0143E8` | `0x014418` | `DrawVtxBufferWater` |
@@ -134,10 +134,10 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80016B38_17738`](../src/core/12C80.c#L2444) | 2 | `0x017738` | `0x017768` | `func_80015C94_16894` |
 | [`func_80016B74_17774`](../src/core/12C80.c#L2449) | 4 | `0x017774` | `0x0177A4` | `func_80015C94_16894` |
 | [`func_80017AE0_186E0`](../src/core/17EE0.c#L290) | 4 | `0x0186E0` | `0x018710` | `func_80070440_7F3F0` |
-| [`func_80017BF8_187F8`](../src/core/17EE0.c#L319) | 3 | `0x0187F8` | `0x018828` | `DrawDialoguePortrait` |
+| [`LoadDialoguePortrait`](../src/core/17EE0.c#L319) | 3 | `0x0187F8` | `0x018828` | `DrawDialoguePortrait` |
 | [`func_80018A58_19658`](../src/core/17EE0.c#L539) | 3 | `0x019658` | `0x019688` | `func_8007CAA8_164B68` |
 | [`func_80018AA0_196A0`](../src/core/17EE0.c#L546) | 3 | `0x0196A0` | `0x0196D0` | `func_80082B50_16AC10` |
-| [`func_80018AC8_196C8`](../src/core/17EE0.c#L553) | 3 | `0x0196C8` | `0x0196F8` | `DrawMessages` |
+| [`IsDialogueBoxVisible`](../src/core/17EE0.c#L553) | 3 | `0x0196C8` | `0x0196F8` | `DrawMessages` |
 | [`func_80018D58_19958`](../src/core/17EE0.c#L612) | 2 | `0x019958` | `0x019988` | `func_8009811C_A70CC` |
 | [`func_8001A024_1AC24`](../src/core/17EE0.c#L836) | 4 | `0x01AC24` | `0x01AC54` | `UpdateDialogue` |
 | [`func_8001A114_1AD14`](../src/core/17EE0.c#L858) | 1 | `0x01AD14` | `0x01AD44` | `func_8007FC74_167D34` |
@@ -155,13 +155,13 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`__ull_rshift`](../src/libultra/ll.c#L5) | 1 | `0x01DDA0` | — | `guess_prepareToSaveGame` |
 | [`__ull_div`](../src/libultra/ll.c#L13) | 1 | `0x01DE08` | — | `debug_drawTimingGraphBars` |
 | [`__ll_lshift`](../src/libultra/ll.c#L17) | 1 | `0x01DE44` | — | `guess_loadSavedGame` |
-| [`__ll_div`](../src/libultra/ll.c#L25) | 1 | `0x01DEAC` | — | `func_801269BC_13596C` |
+| [`__ll_div`](../src/libultra/ll.c#L25) | 1 | `0x01DEAC` | — | `GetSquaredDistanceToLine` |
 | [`__ll_mul`](../src/libultra/ll.c#L29) | 1 | `0x01DF08` | — | `debug_drawTimingGraphBars` |
 | [`coss`](../src/libultra/coss.c#L44) | 1 | `0x01E550` | — | `func_800039D0_45D0` |
 | [`guOrtho`](../src/libultra/ortho.c#L38) | 3 | `0x01E744` | — | `func_800053A0_5FA0` |
-| [`guLookAt`](../src/libultra/lookat.c#L78) | 3 | `0x01EA68` | — | `func_80005844_6444` |
+| [`guLookAt`](../src/libultra/lookat.c#L78) | 3 | `0x01EA68` | — | `DrawFullScreenColorQuad` |
 | [`guRotate`](../src/libultra/rotate.c#L69) | 3 | `0x01EC74` | — | `func_80005C5C_685C` |
-| [`guPerspective`](../src/libultra/perspective.c#L53) | 3 | `0x01F190` | — | `func_8000E53C_F13C` |
+| [`guPerspective`](../src/libultra/perspective.c#L53) | 3 | `0x01F190` | — | `DrawFramebufferTransition` |
 | [`osPiGetStatus`](../src/libultra/pigetstat.c#L11) | 1 | `0x0202E0` | — | `ReadRomData` |
 | [`alSndpSetSound`](../src/libultra/sndpsetsound.c#L29) | 1 | `0x020420` | — | `PrintActiveSounds` |
 | [`alSndpGetState`](../src/libultra/sndpgetstate.c#L27) | 2 | `0x020440` | — | `PrintActiveSounds` |
@@ -175,7 +175,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`alSeqpStop`](../src/libultra/seqpstop.c#L29) | 3 | `0x022EA0` | — | `func_80013E64_14A64` |
 | [`guLookAtReflect`](../src/libultra/lookatref.c#L105) | 4 | `0x023410` | — | `func_80075D58_46208` |
 | [`guAlign`](../src/libultra/align.c#L72) | 3 | `0x023650` | — | `func_80121EB4_130E64` |
-| [`guScale`](../src/libultra/scale.c#L29) | 3 | `0x023794` | — | `func_800770D8_86088` |
+| [`guScale`](../src/libultra/scale.c#L29) | 3 | `0x023794` | — | `AnimateFallingTree` |
 | [`guRotateRPY`](../src/libultra/rotateRPY.c#L55) | 3 | `0x02392C` | — | `func_80131858_140808` |
 | [`guMtxXFMF`](../src/libultra/mtxcatf.c#L61) | 3 | `0x023980` | — | `guMtxXFML` |
 | [`guMtxXFML`](../src/libultra/mtxcatl.c#L53) | 3 | `0x023B90` | — | `func_800FEDBC_10DD6C` |
@@ -210,16 +210,16 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example caller |
 | --- | ---: | ---: | ---: | --- |
 | [`func_80071738_41BE8`](../src/overlay_gameplay/frontend/40720.c#L845) | 4 | `0x041BE8` | `0x041C18` | `DoBootToStartMenuSequence` |
-| [`func_80076FD8_47488`](../src/overlay_gameplay/frontend/40720.c#L2831) | 1 | `0x047488` | — | `DoBootToStartMenuSequence` |
+| [`ShowLanguageSelectScreen`](../src/overlay_gameplay/frontend/40720.c#L2831) | 1 | `0x047488` | — | `DoBootToStartMenuSequence` |
 | [`func_8007EB98_4F048`](../src/overlay_gameplay/frontend/4DC90.c#L470) | 1 | `0x04F048` | `0x04F808` | `func_8007D91C_4DDCC` |
 | [`func_8007EBB0_4F060`](../src/overlay_gameplay/frontend/4DC90.c#L474) | 0 | `0x04F060` | `0x04F820` | `func_8007EA0C_4EEBC` |
 | [`func_8007F3EC_4F89C`](../src/overlay_gameplay/frontend/4DC90.c#L659) | 2 | `0x04F89C` | `0x05005C` | `func_8007D7E0_4DC90` |
 | [`func_8007FBC8_50078`](../src/overlay_gameplay/frontend/4DC90.c#L839) | 4 | `0x050078` | `0x050838` | `ProcessFrontendMovieEvents` |
-| [`func_8008098C_50E3C`](../src/overlay_gameplay/frontend/4DC90.c#L1158) | 4 | `0x050E3C` | `0x0515FC` | `ProcessFrontendMovieEvents` |
+| [`FreeAllAnimationBuffers`](../src/overlay_gameplay/frontend/4DC90.c#L1158) | 4 | `0x050E3C` | `0x0515FC` | `ProcessFrontendMovieEvents` |
 | [`func_800823C0_52870`](../src/overlay_gameplay/frontend/52690.c#L64) | 0 | `0x052870` | `0x053030` | `ShowTransitionToNextLevel` |
 | [`func_800823C8_52878`](../src/overlay_gameplay/frontend/52690.c#L69) | 0 | `0x052878` | `0x053038` | `ShowTransitionToNextLevel` |
-| [`MultiplyMatrixWithVec3f`](../src/overlay_gameplay/frontend/52690.c#L397) | 3 | `0x053AC0` | `0x054280` | `func_800838E0_53D90` |
-| [`GetVec3fCrossProduct`](../src/overlay_gameplay/frontend/52690.c#L404) | 3 | `0x053B54` | `0x054314` | `func_800838E0_53D90` |
+| [`MultiplyMatrixWithVec3f`](../src/overlay_gameplay/frontend/52690.c#L397) | 3 | `0x053AC0` | `0x054280` | `ComputeBillboardAxes` |
+| [`GetVec3fCrossProduct`](../src/overlay_gameplay/frontend/52690.c#L404) | 3 | `0x053B54` | `0x054314` | `ComputeBillboardAxes` |
 | [`DivideVec3fByScalar`](../src/overlay_gameplay/frontend/52690.c#L411) | 3 | `0x053BC4` | `0x054384` | `NormalizeVec3f` |
 | [`GetSquaredMagnitude`](../src/overlay_gameplay/frontend/52690.c#L418) | 4 | `0x053BEC` | `0x0543AC` | `GetMagnitude` |
 | [`GetMagnitude`](../src/overlay_gameplay/frontend/52690.c#L426) | 4 | `0x053C14` | `0x0543D4` | `NormalizeVec3f` |
@@ -240,15 +240,15 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 
 | Function | C lines | US ROM | EU ROM | Example caller |
 | --- | ---: | ---: | ---: | --- |
-| [`func_80070FB8_7FF68`](../src/overlay_gameplay/outside/7F220.c#L340) | 2 | `0x07FF68` | `0x080AC8` | `DrawScene` |
-| [`func_800710D4_80084`](../src/overlay_gameplay/outside/7F220.c#L347) | 2 | `0x080084` | `0x080BE4` | `func_80071178_80128` |
+| [`SetWorldFog`](../src/overlay_gameplay/outside/7F220.c#L340) | 2 | `0x07FF68` | `0x080AC8` | `DrawScene` |
+| [`SetObjectFlashFog`](../src/overlay_gameplay/outside/7F220.c#L347) | 2 | `0x080084` | `0x080BE4` | `func_80071178_80128` |
 | [`func_80071148_800F8`](../src/overlay_gameplay/outside/7F220.c#L352) | 4 | `0x0800F8` | `0x080C58` | `func_800ED78C_FC73C` |
 | [`func_800720B8_81068`](../src/overlay_gameplay/outside/7F220.c#L830) | 3 | `0x081068` | `0x081BC8` | `doOutsideGameplayLoop` |
 | [`func_80073B30_82AE0`](../src/overlay_gameplay/outside/cheats.c#L336) | 2 | `0x082AE0` | `0x083640` | `func_80073B78_82B28` |
 | [`func_800744E0_83490`](../src/overlay_gameplay/outside/missions.c#L250) | 1 | `0x083490` | `0x083FF0` | `func_80075148_840F8` |
-| [`func_80074500_834B0`](../src/overlay_gameplay/outside/missions.c#L256) | 3 | `0x0834B0` | `0x084010` | `func_80074578_83528` |
+| [`ReadMissionByte`](../src/overlay_gameplay/outside/missions.c#L256) | 3 | `0x0834B0` | `0x084010` | `func_80074578_83528` |
 | [`func_8007452C_834DC`](../src/overlay_gameplay/outside/missions.c#L265) | 3 | `0x0834DC` | `0x08403C` | `func_80074578_83528` |
-| [`func_80074558_83508`](../src/overlay_gameplay/outside/missions.c#L274) | 2 | `0x083508` | `0x084068` | `func_8007463C_835EC` |
+| [`PeekMissionByte`](../src/overlay_gameplay/outside/missions.c#L274) | 2 | `0x083508` | `0x084068` | `func_8007463C_835EC` |
 | [`func_800745F0_835A0`](../src/overlay_gameplay/outside/missions.c#L301) | 2 | `0x0835A0` | `0x084100` | `func_8007463C_835EC` |
 | [`func_80074768_83718`](../src/overlay_gameplay/outside/missions.c#L341) | 2 | `0x083718` | `0x084278` | `ParseMissionFile` |
 | [`func_8007562C_845DC`](../src/overlay_gameplay/outside/missions.c#L739) | 4 | `0x0845DC` | `0x08513C` | `func_800AE588_BD538` |
@@ -277,10 +277,10 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80094B80_A3B30`](../src/overlay_gameplay/outside/9BFF0.c#L3752) | 3 | `0x0A3B30` | `0x0A4690` | `func_80094BE0_A3B90` |
 | [`func_800959F0_A49A0`](../src/overlay_gameplay/outside/A49A0.c#L210) | 4 | `0x0A49A0` | `0x0A5500` | `func_80095F08_A4EB8` |
 | [`func_8009BDB8_AAD68`](../src/overlay_gameplay/outside/AAA70.c#L135) | 3 | `0x0AAD68` | `0x0AB8C8` | `func_8009BF64_AAF14` |
-| [`func_8009C458_AB408`](../src/overlay_gameplay/outside/AAA70.c#L223) | 2 | `0x0AB408` | `0x0ABF68` | `doOutsideGameplayLoop` |
-| [`func_8009C470_AB420`](../src/overlay_gameplay/outside/AAA70.c#L228) | 3 | `0x0AB420` | `0x0ABF80` | `DisplayScanner` |
-| [`func_8009C4A0_AB450`](../src/overlay_gameplay/outside/AAA70.c#L235) | 1 | `0x0AB450` | `0x0ABFB0` | `DrawStatusBars` |
-| [`func_8009C4B0_AB460`](../src/overlay_gameplay/outside/AAA70.c#L239) | 2 | `0x0AB460` | `0x0ABFC0` | `DrawStatusBars` |
+| [`HideHudPanels`](../src/overlay_gameplay/outside/AAA70.c#L223) | 2 | `0x0AB408` | `0x0ABF68` | `doOutsideGameplayLoop` |
+| [`ShowHudPanels`](../src/overlay_gameplay/outside/AAA70.c#L228) | 3 | `0x0AB420` | `0x0ABF80` | `DisplayScanner` |
+| [`HideVehicleHudPanel`](../src/overlay_gameplay/outside/AAA70.c#L235) | 1 | `0x0AB450` | `0x0ABFB0` | `DrawStatusBars` |
+| [`ShowVehicleHudPanel`](../src/overlay_gameplay/outside/AAA70.c#L239) | 2 | `0x0AB460` | `0x0ABFC0` | `DrawStatusBars` |
 | [`func_800A18CC_B087C`](../src/overlay_gameplay/outside/AE0E0.c#L728) | 2 | `0x0B087C` | `0x0B13DC` | `func_800A1A18_B09C8` |
 | [`func_800A3CD0_B2C80`](../src/overlay_gameplay/outside/AE0E0.c#L1328) | 3 | `0x0B2C80` | `0x0B37E0` | `func_80136B50_145B00` |
 | [`func_800A5EA8_B4E58`](../src/overlay_gameplay/outside/B49C0.c#L133) | 3 | `0x0B4E58` | `0x0B59B8` | `func_800A5F24_B4ED4` |
@@ -290,7 +290,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_800AB32C_BA2DC`](../src/overlay_gameplay/outside/B8290_tail.c#L45) | 3 | `0x0BA2DC` | `0x0BAE3C` | `func_800AB390_BA340` |
 | [`AddToHumanKilledCount`](../src/overlay_gameplay/outside/B8290_tail.c#L1410) | 2 | `0x0BD140` | `0x0BDCA0` | `OnDeathHandlerHuman` |
 | [`IncrementHumanHarvestedCount`](../src/overlay_gameplay/outside/B8290_tail.c#L1416) | 2 | `0x0BD170` | `0x0BDCD0` | `func_8008DA24_9C9D4` |
-| [`func_800AFBA4_BEB54`](../src/overlay_gameplay/outside/trigger.c#L694) | 3 | `0x0BEB54` | `0x0BF6B4` | `CheatTurnHarvestersIntoMutants` |
+| [`QueueMutantSpawn`](../src/overlay_gameplay/outside/trigger.c#L694) | 3 | `0x0BEB54` | `0x0BF6B4` | `CheatTurnHarvestersIntoMutants` |
 | [`func_800B0A10_BF9C0`](../src/overlay_gameplay/outside/BF9C0.c#L130) | 1 | `0x0BF9C0` | `0x0C0520` | `func_800B345C_C240C` |
 | [`func_800B0C4C_BFBFC`](../src/overlay_gameplay/outside/BF9C0.c#L206) | 3 | `0x0BFBFC` | `0x0C075C` | `func_80082C04_91BB4` |
 | [`SetCurrentShieldWallBounds`](../src/overlay_gameplay/outside/BF9C0.c#L213) | 1 | `0x0BFC30` | `0x0C0790` | `func_80070440_7F3F0` |
@@ -350,7 +350,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_800EA280_F9230`](../src/overlay_gameplay/outside/F9230.c#L186) | 1 | `0x0F9230` | `0x0F9D90` | `func_80070440_7F3F0` |
 | [`func_800EA298_F9248`](../src/overlay_gameplay/outside/F9230.c#L188) | 2 | `0x0F9248` | `0x0F9DA8` | `func_80133F28_142ED8` |
 | [`func_800EA2B0_F9260`](../src/overlay_gameplay/outside/F9230.c#L193) | 1 | `0x0F9260` | `0x0F9DC0` | `func_801396A8_148658` |
-| [`func_800EA2BC_F926C`](../src/overlay_gameplay/outside/F9230.c#L196) | 2 | `0x0F926C` | `0x0F9DCC` | `CheatPlayScottishDance` |
+| [`PlayScottishDanceAnimation`](../src/overlay_gameplay/outside/F9230.c#L196) | 2 | `0x0F926C` | `0x0F9DCC` | `CheatPlayScottishDance` |
 | [`func_800EB05C_FA00C`](../src/overlay_gameplay/outside/F9230.c#L507) | 2 | `0x0FA00C` | `0x0FAB6C` | `func_800EBD9C_FAD4C` |
 | [`func_800EB090_FA040`](../src/overlay_gameplay/outside/F9230.c#L513) | 2 | `0x0FA040` | `0x0FABA0` | `func_800EBD9C_FAD4C` |
 | [`func_800EB9B4_FA964`](../src/overlay_gameplay/outside/F9230.c#L775) | 1 | `0x0FA964` | `0x0FB4C4` | `func_800EC484_FB434` |
@@ -410,7 +410,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80122524_1314D4`](../src/overlay_gameplay/outside/1312D0.c#L141) | 4 | `0x1314D4` | `0x132034` | `func_80085690_94640` |
 | [`func_80124118_1330C8`](../src/overlay_gameplay/outside/1312D0.c#L589) | 3 | `0x1330C8` | `0x133C28` | `CheatDamagePlayerVehicle` |
 | [`func_80124B5C_133B0C`](../src/overlay_gameplay/outside/1312D0.c#L731) | 1 | `0x133B0C` | `0x13466C` | `func_8007D690_8C640` |
-| [`func_80126990_135940`](../src/overlay_gameplay/outside/1312D0.c#L1357) | 1 | `0x135940` | `0x1364A0` | `func_801269BC_13596C` |
+| [`func_80126990_135940`](../src/overlay_gameplay/outside/1312D0.c#L1357) | 1 | `0x135940` | `0x1364A0` | `GetSquaredDistanceToLine` |
 | [`func_8012B110_13A0C0`](../src/overlay_gameplay/outside/1312D0.c#L2663) | 4 | `0x13A0C0` | `0x13AC20` | `func_800AC0E4_BB094` |
 | [`func_8012B150_13A100`](../src/overlay_gameplay/outside/1312D0.c#L2672) | 4 | `0x13A100` | `0x13AC60` | `func_800ED78C_FC73C` |
 | [`func_8012B21C_13A1CC`](../src/overlay_gameplay/outside/1312D0.c#L2698) | 4 | `0x13A1CC` | `0x13AD2C` | `func_800F1134_1000E4` |
@@ -427,7 +427,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80137234_1461E4`](../src/overlay_gameplay/outside/145D70.c#L132) | 4 | `0x1461E4` | `0x146D44` | `func_800DF038_EDFE8` |
 | [`func_80139020_147FD0`](../src/overlay_gameplay/outside/145D70.c#L597) | 0 | `0x147FD0` | `0x148B30` | `func_800A8E18_B7DC8` |
 | [`func_801390F4_1480A4`](../src/overlay_gameplay/outside/148000.c#L56) | 3 | `0x1480A4` | `0x148C04` | `func_8013B004_149FB4` |
-| [`func_8013994C_1488FC`](../src/overlay_gameplay/outside/148000.c#L279) | 1 | `0x1488FC` | `0x14945C` | `func_8013A764_149714` |
+| [`GetHudWeaponAmmo`](../src/overlay_gameplay/outside/148000.c#L279) | 1 | `0x1488FC` | `0x14945C` | `func_8013A764_149714` |
 | [`func_8013B004_149FB4`](../src/overlay_gameplay/outside/148000.c#L569) | 2 | `0x149FB4` | `0x14AB14` | `func_801392FC_1482AC` |
 | [`func_8013B8C8_14A878`](../src/overlay_gameplay/outside/148000.c#L866) | 3 | `0x14A878` | `0x14B3D8` | `func_8009E994_AD944` |
 
@@ -451,8 +451,8 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_80081A18_169AD8`](../src/overlay_gameplay/inside/167C90.c#L735) | 1 | `0x169AD8` | `0x16A638` | `func_8007DDA0_165E60` |
 | [`func_80082E70_16AF30`](../src/overlay_gameplay/inside/16AF30.c#L41) | 3 | `0x16AF30` | `0x16BA90` | `func_8008311C_16B1DC` |
 | [`func_80082F04_16AFC4`](../src/overlay_gameplay/inside/16AF30.c#L48) | 3 | `0x16AFC4` | `0x16BB24` | `func_8008311C_16B1DC` |
-| [`func_80082F74_16B034`](../src/overlay_gameplay/inside/16AF30.c#L55) | 3 | `0x16B034` | `0x16BB94` | `ieNormVecF3` |
-| [`func_80082F9C_16B05C`](../src/overlay_gameplay/inside/16AF30.c#L62) | 1 | `0x16B05C` | `0x16BBBC` | `func_80082FC4_16B084` |
+| [`DivideInsideVec3fByScalar`](../src/overlay_gameplay/inside/16AF30.c#L55) | 3 | `0x16B034` | `0x16BB94` | `ieNormVecF3` |
+| [`func_80082F9C_16B05C`](../src/overlay_gameplay/inside/16AF30.c#L62) | 1 | `0x16B05C` | `0x16BBBC` | `GetInsideVec3fMagnitude` |
 | [`func_800839B8_16BA78`](../src/overlay_gameplay/inside/16AF30.c#L359) | 4 | `0x16BA78` | `0x16C5D8` | `func_80084258_16C318` |
 | [`func_80084C18_16CCD8`](../src/overlay_gameplay/inside/16AF30.c#L694) | 4 | `0x16CCD8` | `0x16D838` | `func_80084C68_16CD28` |
 | [`func_800858F4_16D9B4`](../src/overlay_gameplay/inside/16AF30.c#L1022) | 1 | `0x16D9B4` | `0x16E514` | `func_800775F0_15F6B0` |
@@ -511,7 +511,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example reference |
 | --- | ---: | ---: | ---: | --- |
 | [`CheatCompleteLevel`](../src/overlay_gameplay/outside/cheats.c#L83) | 2 | `0x082278` | `0x082DD8` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
-| [`CheatRestoreVehicle`](../src/overlay_gameplay/outside/cheats.c#L125) | 3 | `0x0823D8` | `0x082F38` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
+| [`CheatRestorePlayerVehicle`](../src/overlay_gameplay/outside/cheats.c#L125) | 3 | `0x0823D8` | `0x082F38` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
 | [`CheatEnableWanderMode`](../src/overlay_gameplay/outside/cheats.c#L172) | 1 | `0x0825FC` | `0x08315C` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
 | [`CheatFreezeAliens`](../src/overlay_gameplay/outside/cheats.c#L177) | 1 | `0x082620` | `0x083180` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |
 | [`CheatUnfreezeAliens`](../src/overlay_gameplay/outside/cheats.c#L182) | 1 | `0x08262C` | `0x08318C` | [cheats.c](../src/overlay_gameplay/outside/cheats.c) (`.data`) |

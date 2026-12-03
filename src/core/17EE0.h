@@ -21,7 +21,7 @@ s16 UpdateDialogue(void);
 s16 func_800172E0_17EE0(u8 *arg0);
 s16 func_80017394_17F94(u8 *arg0, s16 arg1);
 s32 func_80018AA0_196A0(void);
-s32 func_80018AC8_196C8(void);
+s32 IsDialogueBoxVisible(void);
 s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2);
 void func_80018D58_19958(void);
 void DrawYesNoPrompt(void);

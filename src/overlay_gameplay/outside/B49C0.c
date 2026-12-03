@@ -1221,7 +1221,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		{
 			result = func_801391DC_14818C(0xA, 0x32); // ...give 50 Special Weapon ammo and gun
 			func_800DA994_E9944();
-			ShowMessage(0x15);
+			QueueMessage(0x15);
 		}
 		break;
 
@@ -1265,7 +1265,8 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 }
 
 // guess_givePowerUp
-// US func_800A9238_B81E8
+// US func_800A9238_B81E8 (src: GUESS, high)
+// EU func_800A9268_B8D48
 void GiveDelayedPowerUps() {
 	s16* powerupTypePtr = &D_80047F7E + 1;
 	s16 powerupType;

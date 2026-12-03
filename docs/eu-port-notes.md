@@ -350,7 +350,7 @@ NTSC recompiles identically for the EU shape.
   `core/1050` block) as well as named in `symbol_addrs.eu.txt`; the link script assignment turned them into absolute symbols,
   which a recompiler that reads function symbols does not recompile or recognise as functions. The four assignments are gone.
 - 2026-10-14: The first half of the frontend overlay (`40720.c`) is shared with PAL (branch `pal-share-overlays`). Of its 113 NTSC
-  functions 106 pair identically; three matched ones that differ in PAL take their PAL assembly under `#ifdef VERSION_EU` (`func_80076FD8_47488`:
+  functions 106 pair identically; three matched ones that differ in PAL take their PAL assembly under `#ifdef VERSION_EU` (`ShowLanguageSelectScreen`:
   NTSC returns 3 in two instructions, PAL has 103; `func_80077E88_48338`: 162 against 170; `func_8007B900_4BDB0`: 131 against 126), and
   `func_8007BB0C_4BFBC` differs in four arguments (one macro). PAL's read-only data is its own rodata object: it differs from NTSC from offset
   0xB40 on (build date, the Gremlin publisher notice, and the end-screen text in English, French and German where NTSC has one). The footprint on
@@ -361,7 +361,7 @@ NTSC recompiles identically for the EU shape.
 - 2026-10-25: No `GLOBAL_ASM` stub is left in either build. `libultra/sl.c` is shared with PAL (`bh.eu.yaml` names
   `../src.us/libultra/sl` for its code at 0x1B970 and data at 0x35A00, and `shared_overlay_files.txt` lists it); one pin,
   `D_80034E00_35A00 = alGlobals;`, keeps the EU label that the other libultra assembly still uses. `src.eu` is now empty
-  (kept by a `.gitkeep`). The last three PAL-only bodies are C beside their NTSC ones: `func_80076FD8_47488` and
+  (kept by a `.gitkeep`). The last three PAL-only bodies are C beside their NTSC ones: `ShowLanguageSelectScreen` and
   `func_80077E88_48338` in `40720.c`, and `func_80006DDC_79DC` in `core/53F0.c` (#457 had matched
   `func_8007B900_4BDB0` for both versions). They use the shared NTSC names of every variable and function. The
   `53F0.c` match needed `Unk80052B2C.unk40` typed `s32`, not `u8*`: every write

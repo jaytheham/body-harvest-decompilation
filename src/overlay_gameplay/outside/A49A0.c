@@ -1076,13 +1076,13 @@ void func_8009811C_A70CC(void)
   D_8014ED34 = 1;
   D_8014ED2E = 0x3FFF;
   D_8014ED32 = 0;
-  func_8000505C_5C5C();
+  EndAndSubmitDisplayList();
   func_800050C4_5CC4();
   func_80095F08_A4EB8();
-  func_8000505C_5C5C();
+  EndAndSubmitDisplayList();
   func_800050C4_5CC4();
   func_8000DC9C_E89C(D_8005BB48[D_80031B84_32784], D_8005BB48[1 - D_80031B84_32784]);
-  func_8000505C_5C5C();
+  EndAndSubmitDisplayList();
   setProjectionDimensions(D_80068084, D_80068088);
   setGameplayResolution();
   func_8000E4C4_F0C4(0);
@@ -1996,7 +1996,7 @@ void func_8009811C_A70CC(void)
     if (sp27C == 0)
     {
       gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-      sp27C = func_8000E53C_F13C();
+      sp27C = DrawFramebufferTransition();
     }
     func_80018AEC_196EC(0x1E, 0x1E, 0x64);
     if ((activeCamera == (&stageMarkerCamera)) && (func_80018A58_19658() != 0))
@@ -2013,7 +2013,7 @@ void func_8009811C_A70CC(void)
       UpdateDialogue();
     }
     func_8000B044_BC44();
-    func_8000505C_5C5C();
+    EndAndSubmitDisplayList();
     if (framesRemaining != 0)
     {
       framesRemaining -= 1;

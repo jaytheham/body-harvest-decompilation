@@ -51,7 +51,8 @@ void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 	D_80222A78[0] = *arg0;
 }
 
-// US func_800AE454_BD404
+// US func_800AE454_BD404 (src: GUESS, high)
+// EU func_800AE484_BDF64
 s32 AddTrigger(Unk80222A78 *arg0) {
 	if (D_80223778 >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x8F);
@@ -530,7 +531,9 @@ void func_800AF48C_BE43C(s32 arg0) {}
 void func_800AF494_BE444(s32 arg0) {}
 void func_800AF49C_BE44C(s32 arg0) {}
 
-void func_800AF4A4_BE454(s32 arg0, s32 arg1, s32 arg2) {
+// US func_800AF4A4_BE454 (src: GUESS, high)
+// EU func_800AF4D4_BEFB4
+void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 	Unk80222A78 tmp;
 	osSyncPrintf("Wave regenerated %d in %d seconds\n", arg0, arg2); // Wave regenerated %d in %d seconds
 	tmp.unk0 = 9;
@@ -576,12 +579,12 @@ void func_800AF634_BE5E4(Unk80222A78 *arg0) {
 
 		if ((parent->unk20 & ALIEN_FLAG_UNKF) != 0) {
 			if (D_80223780[waveIndex].unkE != 0) {
-				func_800AF4A4_BE454(waveIndex, D_80223780[waveIndex].unkE * 0xC8, alienInstances[alienIdx].unk3D);
+				QueueWaveRegeneration(waveIndex, D_80223780[waveIndex].unkE * 0xC8, alienInstances[alienIdx].unk3D);
 			}
 		}
 		if ((parent->unk20 & ALIEN_FLAG_UNKG) != 0) {
 			func_800AF5B0_BE560(arg0->unk9);
-			func_800AFBA4_BEB54(D_80223780[waveIndex].xPosition, D_80223780[waveIndex].yPosition);
+			QueueMutantSpawn(D_80223780[waveIndex].xPosition, D_80223780[waveIndex].yPosition);
 		} else {
 			func_800AF52C_BE4DC(arg0->unk9);
 		}
@@ -692,9 +695,11 @@ void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	AddTrigger(&tmp);
 }
 
-void func_800AFBA4_BEB54(s16 arg0, s16 arg1) {
+// US func_800AFBA4_BEB54 (src: GUESS, medium)
+// EU func_800AFBD4_BF6B4
+void QueueMutantSpawn(s16 arg0, s16 arg1) {
 	func_800AFB38_BEAE8(arg0, arg1, 0x16, 0xFF, 0x96);
-	ShowMessage(0x18);
+	QueueMessage(0x18);
 	D_80031410 = 1;
 }
 
@@ -721,7 +726,7 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unk8 = alienIdx;
 		if (AddTrigger(&tmp) == (-1))
 		{
-			ShowMessage(7);
+			QueueMessage(7);
 			func_800AE3AC_BD35C(&tmp);
 		}
 	}
@@ -760,7 +765,7 @@ void func_800AFD48_BECF8(Unk80222A78 *arg0) {
 		tmp.pad3 = 0;
 	}
 	if (D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId == 0x19) {
-		ShowMessage(0x17);
+		QueueMessage(0x17);
 		func_800BECE0_CDC90();
 	}
 	AddTrigger(&tmp);

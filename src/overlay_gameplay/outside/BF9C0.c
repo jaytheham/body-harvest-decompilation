@@ -4220,7 +4220,7 @@ void func_800BDDCC_CCD7C(void) {
 		x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
 		z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
 		value = func_800B84D0_C7480(x, z);
-		CreateSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
+		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
 	}
 
@@ -4231,7 +4231,7 @@ void func_800BDDCC_CCD7C(void) {
 			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
 			value = func_800B84D0_C7480(x, z);
-			CreateSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
+			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
 			value = D_80052A8C;
 		}

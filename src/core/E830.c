@@ -204,7 +204,9 @@ s32 func_8000E52C_F12C(s32 arg0) {
 }
 
 // AI - Builds 12x16 tiled textured background DL from D_803DA800, scrolling via D_80059CD0; returns 1 when done.
-s32 func_8000E53C_F13C(void) {
+// US func_8000E53C_F13C (src: GUESS, medium)
+// EU func_8000E56C_F16C
+s32 DrawFramebufferTransition(void) {
 	s32 temp_v1;
 	s32 var_t5;
 	u16 sp136;

@@ -1473,21 +1473,24 @@ void func_802D7508_2B9938(void) {
 	func_800EFEB4_FEE64(func_802D7398_2B97C8, 0x1E, 0);
 }
 
-void func_802D7540_2B9970(void) {
+// US func_802D7540_2B9970 (src: GUESS, medium)
+// EU func_802D7580_2BA4D0
+void LaunchBeaconAfterWarriorsKilled(void) {
 	D_8014D17C += 1;
 	if (D_8014D17C == 0x64) {
-		DequeueCallback(func_802D7540_2B9970);
+		DequeueCallback(LaunchBeaconAfterWarriorsKilled);
 		func_800A6FD4_B5F84();
 		SetObjective(0xB);
 	}
 }
 
-// US func_802D7598_2B99C8
+// US func_802D7598_2B99C8 (src: GUESS, high)
+// EU func_802D75D8_2BA528
 void OnAllThreeWarriorsKilled(void) {
 	buildingInstances[150].stateAndRotation &= 0xF03F;
 	osSyncPrintf("Killed all three warriors\n");
 	D_8014D17C = 0;
-	EnqueueCallback(func_802D7540_2B9970);
+	EnqueueCallback(LaunchBeaconAfterWarriorsKilled);
 }
 
 void func_802D75E4_2B9A14(void) {
@@ -1598,7 +1601,7 @@ void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 			if (D_80052B34->unk1A != 0) {
 				func_80137468_146418(arg0, 0x258);
 				sp58 = (f32)((f32)sins((alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-				CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+				CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 			}
 			func_80122524_1314D4(D_80052B34, D_8014619A, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
 			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 200.0f);
@@ -1774,7 +1777,7 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 					if (D_80052B34->unk1A != 0) {
 						func_80137468_146418(arg0, 0x258);
 						sp5C = (f32)((f64)(f32)sins(alien->unk6 - 0x6000) / 32768.0);
-						CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4,
+						CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4,
 							(s8)(s32)(sp5C * 127.0f), -0x50,
 							(s32)((f32)-((f64)(f32)coss(alien->unk6 - 0x6000) / 32768.0) * 127.0f),
 							0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
@@ -3164,10 +3167,10 @@ void func_802DC4D0_2BE900(u8 arg0) {
 	if (alien->unk2C == 1) {
 		if (alienTypes[alien->typeIndex].unk54 & 0x02000000) {
 			if (alien->unk3C != 0xFB) {
-				func_800CD390_DC340(alien->unk3C);
+				StopJetStreamEffect(alien->unk3C);
 			}
 			if (alien->unk3D != 0xFB) {
-				func_800CD390_DC340(alien->unk3D);
+				StopJetStreamEffect(alien->unk3D);
 			}
 		}
 		func_800DF848_EE7F8(alien->unk0, alien->unk2, alien->unk4,
@@ -3307,7 +3310,7 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 				} else {
 					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 60.0f);
 					func_80137468_146418(arg0, 0x135);
-					CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, directionX * 127.0f, -0x50, directionZ * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+					CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, directionX * 127.0f, -0x50, directionZ * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 				}
 				result = 1;
 			} else {
@@ -3989,7 +3992,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 		func_800DF038_EDFE8(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0x64, 0, 0);
 		sp64 = (f32)((f64)(f32)sins(alien->unk6 + 0x4000) / 32768.0);
 		sp60 = (f32)(-((f32)coss(alien->unk6 + 0x4000) / 32768.0));
-		CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4,
+		CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4,
 			(s8)(s32)(sp64 * 127.0f), 0x50,
 			(s32)(sp60 * 127.0f),
 			0x64, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
@@ -4352,7 +4355,7 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 			func_800DF038_EDFE8(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 100, 0, 0);
 
 			particleX = (f32)((f64)(f32)sins(alien->unk6 + 0x4000) / 32768.0);
-			CreateSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4,
+			CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4,
 				(s8)(s32)(particleX * 127.0f), 0x50,
 				(s32)((f32)(-((f64)(f32)coss(alien->unk6 + 0x4000) / 32768.0)) * 127.0f),
 				0x96, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
@@ -4484,7 +4487,7 @@ void func_802E02CC_2C26FC(u8 arg0) {
 
 			func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].unk20, alienTypes[sp78].unk22, alienTypes[sp78].unk24, &sp74, &sp70.word, &sp6C);
 
-			CreateSparksEffect(sp74, sp70.halves.low, sp6C, (s8)(s32)(sp68 * 127.0f), 0x28, (s32)(sp64 * 127.0f), 0x64, 0x4B, 0xA, 6, 0xFF, 0xFF, 0xFF);
+			CreateDirectionalSparksEffect(sp74, sp70.halves.low, sp6C, (s8)(s32)(sp68 * 127.0f), 0x28, (s32)(sp64 * 127.0f), 0x64, 0x4B, 0xA, 6, 0xFF, 0xFF, 0xFF);
 
 			func_80137468_146418(arg0, 0x25C);
 

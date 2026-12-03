@@ -41,7 +41,9 @@ s32 D_80031B84_32784 = 0;
 void sourceTaggedPrintF(char *arg0, char *arg1, s32 arg2) {
 }
 
-void func_8000EF10_FB10(s32 arg0) {
+// US func_8000EF10_FB10 (src: GUESS, medium)
+// EU func_8000EF40_FB40
+void BootGame(s32 arg0) {
 	D_80068078 = 0;
 	bzero(&D_8003FB20, 0x803FFFFF - (s32)(&D_8003FB20));
 	osInitialize();
@@ -98,14 +100,18 @@ void func_8000EFB8_FBB8(void *arg0) {
 	for (;;);
 }
 
-void func_8000F190_FD90(void (*arg0)(void *)) {
+// US func_8000F190_FD90 (src: GUESS, medium)
+// EU func_8000F1C0_FDC0
+void StartLoadingThread(void (*arg0)(void *)) {
 	D_80067A48.next = NULL;
 	D_80067A48.queue = NULL;
 	osCreateThread(&D_80067A48, 8, arg0, NULL, &D_80067388, 3);
 	osStartThread(&D_80067A48);
 }
 
-void func_8000F1E8_FDE8(void) {
+// US func_8000F1E8_FDE8 (src: GUESS, medium)
+// EU func_8000F218_FE18
+void StopLoadingThread(void) {
 	osStopThread(&D_80067A48);
 	osDestroyThread(&D_80067A48);
 }
@@ -172,7 +178,9 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	osSendMesg(osScGetCmdQ(&D_800680A0), (OSMesg)task, 1);
 }
 
-void func_8000F5A8_101A8(s32 arg0, void *arg1, s32 arg2) {
+// US func_8000F5A8_101A8 (src: GUESS, medium)
+// EU func_8000F5D8_101D8
+void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2) {
 	OSIoMesg sp28;
 
 	osWritebackDCacheAll();
@@ -376,7 +384,7 @@ void func_8000F6B0_102B0(void *arg0) {
 			retraceCount = 0;
 			hangCount = 0;
 			func_8001599C_1659C();
-			func_80001108_1D08();
+			StopRumbleOnReset();
 			osViModeTable[16].fldRegs[0].yScale = 0x400;
 			osViModeTable[16].fldRegs[0].vStart = 0x5F0239;
 			osViSetXScale(1.0f);

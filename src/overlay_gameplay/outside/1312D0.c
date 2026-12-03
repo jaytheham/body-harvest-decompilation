@@ -282,7 +282,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 
 				func_800DEA08_ED9B8(sp70, sp6E, sp6C, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
 				func_800DE9B8_ED968(sp70, sp6E, sp6C, 0x64);
-				CreateSparksEffect(sp70, sp6E, sp6C, (s8)(s32)(((-arg5) / 2)), -0x28, (s32)(negArg7 / 2), 0x1E, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
+				CreateDirectionalSparksEffect(sp70, sp6E, sp6C, (s8)(s32)(((-arg5) / 2)), -0x28, (s32)(negArg7 / 2), 0x1E, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 
 				sp70 = (s16)(s32)(entry->unk0 + (arg5 / 2));
 				sp6E = (s16)(s32)(entry->unk4 + (arg6 / 2));
@@ -298,7 +298,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 				
 				negArg7 = -arg7;
 				func_800DEA08_ED9B8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
-				CreateSparksEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
+				CreateDirectionalSparksEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 				func_800DE9B8_ED968((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x64);
 			} else if (entry->unk20 == 0x28) {
 			}
@@ -395,7 +395,7 @@ void func_801238DC_13288C(s16 arg0) {
 		building = &D_80145BE0_154B90[buildingIndex];
 
 		if (((building->unk8 >> 8) & 0x1000) || (buildingIndex == 0x5D)) {
-			func_800C3288_D2238(D_8015EB90[arg0].unk2E);
+			KillPhotonEffect(D_8015EB90[arg0].unk2E);
 		}
 
 		if (((building->unk8 >> 8) << 9) < 0) {
@@ -465,7 +465,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			func_80133260_142210(&D_80160080);
 			func_80006DAC_79AC(0x64, 0); // 5 second transition to frontend/game over
 			// Do screen shake
-			func_8009C458_AB408();
+			HideHudPanels();
 			return;
 		}
 	}
@@ -1347,7 +1347,9 @@ u64 func_80126990_135940(u64 value) {
 	return __ll_mul(value, value);
 }
 
-s32 func_801269BC_13596C(s64 arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5) {
+// US func_801269BC_13596C (src: GUESS, medium)
+// EU func_801269EC_1364CC
+s32 GetSquaredDistanceToLine(s64 arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5) {
 	s64 denom;
 
 	denom = func_80126990_135940(arg2 - arg0) + func_80126990_135940(arg3 - arg1);
@@ -1455,7 +1457,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							} else { continue; }
 						} else { continue; }
 					} else {
-					lineDist = func_801269BC_13596C(arg1, arg3, *arg4, *arg6, entity.vehicle->unk0, entity.vehicle->unk4);
+					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->unk0, entity.vehicle->unk4);
 					if (lineDist < data.vehicle->unk8) {
 						switch (data.vehicle->unk16 & 0xF) {
 						case 0: {
@@ -1466,10 +1468,10 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							scratch = z - *arg6;
 							dy = (-scratch < scratch) ? scratch : -scratch;
 							if (dy < absX) {
-								scratch = func_801269BC_13596C(arg1, arg2, *arg4, *arg5, entity.vehicle->unk0, entity.vehicle->unk2);
+								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.vehicle->unk0, entity.vehicle->unk2);
 								if (data.vehicle->unk8 < scratch) continue;
 							} else {
-								scratch = func_801269BC_13596C(arg3, arg2, *arg6, *arg5, entity.vehicle->unk4, entity.vehicle->unk2);
+								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.vehicle->unk4, entity.vehicle->unk2);
 								if (data.vehicle->unk8 < scratch) continue;
 							}
 							if (1) {}
@@ -1541,7 +1543,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 			&& ((func_80122320_1312D0((s32)entity.alien) == 0) || (func_80122320_1312D0((s32)arg0) == 0))
 			&& (entity.alien->unk0 >= minX) && (entity.alien->unk0 <= maxX) && (entity.alien->unk4 >= minZ) && (entity.alien->unk4 <= maxZ)) {
 			data.alien = &alienTypes[entity.alien->typeIndex];
-			lineDist = func_801269BC_13596C(arg1, arg3, *arg4, *arg6, entity.alien->unk0, entity.alien->unk4);
+			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->unk0, entity.alien->unk4);
 			if (lineDist < data.alien->unk8) {
 				if ((data.alien->unk16 & 0xF) == 0) {
 					ax = x - *arg4;
@@ -1549,9 +1551,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					scratch = z - *arg6;
 					absZ = (-scratch < scratch) ? scratch : -scratch;
 					if (absZ < dy) {
-						scratch = func_801269BC_13596C(arg1, arg2, *arg4, *arg5, entity.alien->unk0, entity.alien->unk2);
+						scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.alien->unk0, entity.alien->unk2);
 					} else {
-						scratch = func_801269BC_13596C(arg3, arg2, *arg6, *arg5, entity.alien->unk4, entity.alien->unk2);
+						scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.alien->unk4, entity.alien->unk2);
 					}
 					if (data.alien->unk8 < scratch) {
 						continue;
@@ -1590,16 +1592,16 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 						entry = &D_80147090_156040[scratch];
 						func_80128428_1373D8(entity.alien, entry->x, entry->y, entry->z, &shadowX, &shadowY, &shadowZ);
 						data.radius = entry->radius * entry->radius;
-						objDist = func_801269BC_13596C(arg1, arg3, *arg4, *arg6, shadowX, shadowZ);
+						objDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, shadowX, shadowZ);
 						if (objDist < (f32)data.radius) {
 							ax = x - *arg4;
 							dy = (-ax < ax) ? ax : -ax;
 							scratch = z - *arg6;
 							absZ = (-scratch < scratch) ? scratch : -scratch;
 							if (absZ < dy) {
-								scratch = func_801269BC_13596C(arg1, arg2, *arg4, *arg5, shadowX, shadowY);
+								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, shadowX, shadowY);
 							} else {
-								scratch = func_801269BC_13596C(arg3, arg2, *arg6, *arg5, shadowZ, shadowY);
+								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, shadowZ, shadowY);
 							}
 							if (scratch < data.radius) {
 								dx = (arg1 - shadowX) >> 2;
@@ -2417,13 +2419,13 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				}
 
 				if ((spE6 == 0xD) || (spE6 == 0xE)) {
-					CreateSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
+					CreateDirectionalSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0x73, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xC8, 0x50, 0x64);
 				}
 
 				if ((spE6 == 0xF) || (spE6 == 0x10)) {
-					CreateSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
+					CreateDirectionalSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0xFF, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xFF, 0xFF, 0x96);
 				}
@@ -3026,7 +3028,7 @@ void func_8012B26C_13A21C(void)
               threshold2 = hitEntry->radius * hitEntry->radius;
               currentY = projectile->unk4;
               currentZ = projectile->unk8;
-              if (func_801269BC_13596C(previousX, previousZ, currentX, currentZ, weakX, weakZ) < threshold2)
+              if (GetSquaredDistanceToLine(previousX, previousZ, currentX, currentZ, weakX, weakZ) < threshold2)
               {
                 diff = previousX - currentX;
                 if ((-diff) < diff)
@@ -3048,11 +3050,11 @@ void func_8012B26C_13A21C(void)
                 }
                 if (lineDist < ax)
                 {
-                  lineDist = func_801269BC_13596C(previousX, previousY, currentX, currentY, weakX, weakY);
+                  lineDist = GetSquaredDistanceToLine(previousX, previousY, currentX, currentY, weakX, weakY);
                 }
                 else
                 {
-                  lineDist = func_801269BC_13596C(previousZ, previousY, currentZ, currentY, weakZ, weakY);
+                  lineDist = GetSquaredDistanceToLine(previousZ, previousY, currentZ, currentY, weakZ, weakY);
                 }
                 if (lineDist < threshold2)
                 {
