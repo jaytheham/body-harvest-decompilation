@@ -160,6 +160,8 @@ All six windows averaged three fields over their complete intervals. The 95th-pe
 
 36. **Isolate the smaller visibility cache.** Retained normal compiler settings and changed only the cache capacity and its index mask. The same 3 million point queries and 240,000 rectangle cases passed the visibility comparison. Landing took 25.441 ms and movement took 27.966 ms, slightly above experiment 27 in both cases. Kept the 512-entry cache.
 
+37. **Generate terrain vertices for visible patches.** The existing ground renderer first built 324 vertices, then rejected whole patches. Used the same rectangle visibility decisions to find the outermost submitted vertices in each row. Shared patch edges, road vertices, command order and the 324-slot allocation are retained. A differential test compared all 16 bytes of 106,488 submitted vertices across 2,048 generated grids covering single, empty and mixed patch masks. All matched. Eight consecutive fields at Greece landing and eight during movement matched experiment 27 pixel for pixel, including the HUD. Median CPU preparation fell from 25.423 to 25.159 ms at landing and from 27.930 to 27.746 ms during movement. All four other levels completed 40 outdoor updates. Java took 22.115 ms, America 24.671 ms, Siberia 19.910 ms and Comet 16.189 ms. Trial SHA-1 `2e07b8d9c86e96f599f626742d61e54dcf1186a6`.
+
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
 

@@ -1584,7 +1584,14 @@ static void prepareVertexAxis(TerrainVertexAxis *axis, u8 map, u8 ring, s16 scro
 	}
 }
 
+typedef struct TerrainVertexSpan {
+	s8 first, last;
+} TerrainVertexSpan;
+
+static void terrainVertexSpans(TerrainVertexSpan *spans);
+
 void func_800B5090_C4040(Vtx **output, s32 scratch) {
+	TerrainVertexSpan spans[18];
 	TerrainVertexAxis cols[18], rows[18];
 	f64 waveSin[18], waveCos[18];
 	s32 x, z, group, amplitude, distance, weight;
@@ -1601,6 +1608,7 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	D_8014F898 = D_80151DD8.ringY;
 	D_8014F89C = D_80151DD8.mapPosX;
 	D_8014F89D = D_80151DD8.mapPosY;
+	terrainVertexSpans(spans);
 	prepareVertexAxis(cols, D_8014F89C, D_8014F899, D_80149434, D_8013DACC_14CA7C[0], D_8013DAD4_14CA84[0]);
 	prepareVertexAxis(rows, D_8014F89D, D_8014F898, D_80149436, D_8013DAD0_14CA80[0], D_8013DAD8_14CA88[0]);
 	for (x = 0; x < 18; x++) {
@@ -1611,7 +1619,9 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	for (z = 0; z < 18; z++) {
 		ringRow = D_80151DD8.tiles[rows[z].ring];
 		lights = ((EffectRgb (*)[19])D_80152740)[rows[z].ring];
-		for (x = 0; x < 18; x++, v++) {
+		v = &(*output)[z * 18];
+		for (x = spans[z].first; x <= spans[z].last; x++) {
+			Vtx *vertex = &v[x];
 			center = &ringRow[cols[x].ring];
 			height = (center->tileType & 63) << 5;
 			weight = cols[x].neighborWeight;
@@ -1649,12 +1659,12 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 				texS -= amplitude * waveCos[x];
 				texT -= amplitude * waveSin[x];
 			}
-			v->v.ob[0] = cols[x].position;
-			v->v.ob[1] = height + D_8015273E * 4;
-			v->v.ob[2] = rows[z].position;
-			v->v.flag = 0;
-			v->v.tc[0] = texS;
-			v->v.tc[1] = texT;
+			vertex->v.ob[0] = cols[x].position;
+			vertex->v.ob[1] = height + D_8015273E * 4;
+			vertex->v.ob[2] = rows[z].position;
+			vertex->v.flag = 0;
+			vertex->v.tc[0] = texS;
+			vertex->v.tc[1] = texT;
 			red = center->r;
 			green = center->g;
 			blue = center->b;
@@ -1666,13 +1676,13 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 				if (green > 255) green = 255;
 				if (blue > 255) blue = 255;
 			}
-			v->v.cn[0] = red;
-			v->v.cn[1] = green;
-			v->v.cn[2] = blue;
-			v->v.cn[3] = 255;
+			vertex->v.cn[0] = red;
+			vertex->v.cn[1] = green;
+			vertex->v.cn[2] = blue;
+			vertex->v.cn[3] = 255;
 		}
 	}
-	*output = v;
+	*output += 18 * 18;
 }
 
 
@@ -1787,6 +1797,44 @@ static void prepareGroundCommands(void) {
 		           0, (i >> 1) & 1, 5, 0, (i >> 2) & 1, 5, 0);
 	}
 	groundCommands.ready = 1;
+}
+
+/* A submitted patch loads every vertex in its rectangle, including its
+ * shared edges. A row may cover several patches. Keeping the interval
+ * between its outermost edges also handles disconnected visible patches. */
+static void terrainVertexSpans(TerrainVertexSpan *spans) {
+	s32 row, col, z, left, right, top, bottom;
+	s32 mapX = D_80151DD8.mapPosX;
+	s32 mapZ = D_80151DD8.mapPosY;
+	s32 savedResult = D_8014F854;
+
+	prepareTerrainVisibility();
+	for (z = 0; z < 18; z++) {
+		spans[z].first = 18;
+		spans[z].last = -1;
+	}
+	for (row = 0; row < 5; row++) {
+		top = row * 4 - (mapZ & 3);
+		bottom = top + 4;
+		if (top < 0) top = 0;
+		if (bottom > 17) bottom = 17;
+		for (col = 0; col < 5; col++) {
+			if (!visibleTerrainRect(terrainVisibilityGrid.patches[row * 5 + col],
+			                        (s16)((mapX / 4 + col) * 1024 + 0x8000),
+			                        (s16)((mapZ / 4 + row) * 1024 + 0x8000), 0x400)) {
+				continue;
+			}
+			left = col * 4 - (mapX & 3);
+			right = left + 4;
+			if (left < 0) left = 0;
+			if (right > 17) right = 17;
+			for (z = top; z <= bottom; z++) {
+				if (left < spans[z].first) spans[z].first = left;
+				if (right > spans[z].last) spans[z].last = right;
+			}
+		}
+	}
+	D_8014F854 = savedResult;
 }
 
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
@@ -2576,7 +2624,6 @@ void DrawTileBuffer(u8 arg0)
 	gDPLoadTLUT_pal256(D_8005BB2C++, K0_TO_PHYS(D_80254E80));
 	gfx = D_8005BB2C++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
 
-	prepareTerrainVisibility();
 	prepareGroundCommands();
 	tileSize = 4;
 	if (D_801493CC != 0)
