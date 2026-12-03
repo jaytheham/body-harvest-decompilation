@@ -257,7 +257,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					dst->unk2A = 0xFF;
 					dst->unk1C = 1;
 					func_80080F8C_5143C((AnimChannelState*)&D_800D7B10[D_800D7A84], dst->resource.pose, dst->unk19);
-					func_80080A84_50F34((FrontendStreamSlot*)dst->unk8);
+					FreeAnimationBuffer((FrontendStreamSlot*)dst->unk8);
 					dst->unk18 = D_800D7A84;
 					D_800D7A84 += dst->unk19;
 					break;
@@ -267,14 +267,14 @@ s32 ProcessFrontendMovieEvents(void) {
 						break;
 					}
 					dst = &D_800D7A1C[arg];
-					func_80080A84_50F34((FrontendStreamSlot*)dst->unk8);
+					FreeAnimationBuffer((FrontendStreamSlot*)dst->unk8);
 					dst->unk1C = 0;
 					break;
 				case 7:
 					D_800D8510 = 1.0f;
 					D_80094900 = 0;
 					D_80094930_64DE0 = 0;
-					func_8008098C_50E3C();
+					FreeAllAnimationBuffers();
 					D_800DE068 = D_800D88E8;
 					D_800D7A84 = 0;
 					for (i = 0; i < D_800D7A58; i++) {
@@ -517,7 +517,7 @@ void SetupFrontendCamera(void) {
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 	gSPMatrix(D_8005BB2C++, &D_80094958_64E08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-	func_800838E0_53D90(D_8005BB38 - 1);
+	ComputeBillboardAxes(D_8005BB38 - 1);
 	func_800839F0_53EA0(&((FrontendCamState*)D_800D7A18)->unk10.x, &((FrontendCamState*)D_800D7A18)->unk1C.x);
 }
 
@@ -1163,7 +1163,9 @@ void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 a
 	}
 }
 
-void func_8008098C_50E3C(void) {
+// US func_8008098C_50E3C (src: GUESS, high)
+// EU func_8008114C_515FC
+void FreeAllAnimationBuffers(void) {
 	u8 i;
 
 	for (i = 0; i < 10; i++) {
@@ -1190,7 +1192,9 @@ FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0) {
 	osSyncPrintf("ERROR: No free animation buffers! See Frank. \n");
 }
 
-void func_80080A84_50F34(FrontendStreamSlot* arg0) {
+// US func_80080A84_50F34 (src: GUESS, high)
+// EU func_80081244_516F4
+void FreeAnimationBuffer(FrontendStreamSlot* arg0) {
 	s32 index;
 
 	if (arg0 != NULL) {

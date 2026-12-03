@@ -470,7 +470,9 @@ void MultiplyVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 }
 
 // AI - Extracts 3D basis vectors from a matrix for particle orientation
-void func_800838E0_53D90(Mtx *arg0) {
+// US func_800838E0_53D90 (src: GUESS, medium)
+// EU func_800840A0_54550
+void ComputeBillboardAxes(Mtx *arg0) {
 	f32 sp58[4][4];
 	f32 sp34[3][3];
 	s16 i;

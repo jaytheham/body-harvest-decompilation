@@ -210,16 +210,16 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example caller |
 | --- | ---: | ---: | ---: | --- |
 | [`func_80071738_41BE8`](../src/overlay_gameplay/frontend/40720.c#L845) | 4 | `0x041BE8` | `0x041C18` | `DoBootToStartMenuSequence` |
-| [`func_80076FD8_47488`](../src/overlay_gameplay/frontend/40720.c#L2831) | 1 | `0x047488` | — | `DoBootToStartMenuSequence` |
+| [`ShowLanguageSelectScreen`](../src/overlay_gameplay/frontend/40720.c#L2831) | 1 | `0x047488` | — | `DoBootToStartMenuSequence` |
 | [`func_8007EB98_4F048`](../src/overlay_gameplay/frontend/4DC90.c#L470) | 1 | `0x04F048` | `0x04F808` | `func_8007D91C_4DDCC` |
 | [`func_8007EBB0_4F060`](../src/overlay_gameplay/frontend/4DC90.c#L474) | 0 | `0x04F060` | `0x04F820` | `func_8007EA0C_4EEBC` |
 | [`func_8007F3EC_4F89C`](../src/overlay_gameplay/frontend/4DC90.c#L659) | 2 | `0x04F89C` | `0x05005C` | `func_8007D7E0_4DC90` |
 | [`func_8007FBC8_50078`](../src/overlay_gameplay/frontend/4DC90.c#L839) | 4 | `0x050078` | `0x050838` | `ProcessFrontendMovieEvents` |
-| [`func_8008098C_50E3C`](../src/overlay_gameplay/frontend/4DC90.c#L1158) | 4 | `0x050E3C` | `0x0515FC` | `ProcessFrontendMovieEvents` |
+| [`FreeAllAnimationBuffers`](../src/overlay_gameplay/frontend/4DC90.c#L1158) | 4 | `0x050E3C` | `0x0515FC` | `ProcessFrontendMovieEvents` |
 | [`func_800823C0_52870`](../src/overlay_gameplay/frontend/52690.c#L64) | 0 | `0x052870` | `0x053030` | `ShowTransitionToNextLevel` |
 | [`func_800823C8_52878`](../src/overlay_gameplay/frontend/52690.c#L69) | 0 | `0x052878` | `0x053038` | `ShowTransitionToNextLevel` |
-| [`MultiplyMatrixWithVec3f`](../src/overlay_gameplay/frontend/52690.c#L397) | 3 | `0x053AC0` | `0x054280` | `func_800838E0_53D90` |
-| [`GetVec3fCrossProduct`](../src/overlay_gameplay/frontend/52690.c#L404) | 3 | `0x053B54` | `0x054314` | `func_800838E0_53D90` |
+| [`MultiplyMatrixWithVec3f`](../src/overlay_gameplay/frontend/52690.c#L397) | 3 | `0x053AC0` | `0x054280` | `ComputeBillboardAxes` |
+| [`GetVec3fCrossProduct`](../src/overlay_gameplay/frontend/52690.c#L404) | 3 | `0x053B54` | `0x054314` | `ComputeBillboardAxes` |
 | [`DivideVec3fByScalar`](../src/overlay_gameplay/frontend/52690.c#L411) | 3 | `0x053BC4` | `0x054384` | `NormalizeVec3f` |
 | [`GetSquaredMagnitude`](../src/overlay_gameplay/frontend/52690.c#L418) | 4 | `0x053BEC` | `0x0543AC` | `GetMagnitude` |
 | [`GetMagnitude`](../src/overlay_gameplay/frontend/52690.c#L426) | 4 | `0x053C14` | `0x0543D4` | `NormalizeVec3f` |

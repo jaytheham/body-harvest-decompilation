@@ -250,7 +250,7 @@ What it needed beyond the steps above, all inside version conditionals so that t
   `build/bh.us.elf`). A name that merely encodes an address is a PAL label, and mapping it pins the label to the wrong address
   (two jump-table labels were first pinned that way and linked to 0xB64 past their place).
 - **A PAL function whose auto-name equals the NTSC name of another function** (`func_80070970_40E20` is the PAL name of the
-  function that NTSC calls `func_80070940_40DF0`) must be given its NTSC name with a `NAME` line. Otherwise the pin for the NTSC
+  function that NTSC calls `RemoveAllInterfaceItems`) must be given its NTSC name with a `NAME` line. Otherwise the pin for the NTSC
   meaning wins silently and a `jal` lands 0x30 away. `tools/gen_eu_symbol_collisions.py` leaves functions alone on purpose.
 - **A label tag in the overlay range needs `// rom:0x...`** or splat does not apply it (the generator writes it now); without it a
   PAL label and a shared-C symbol of the same name are both defined (`multiple definition`).
