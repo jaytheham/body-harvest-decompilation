@@ -302,7 +302,9 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 	return entry;
 }
 
-void func_800708B8_40D68(short arg0)
+// US func_800708B8_40D68 (src: GUESS, medium)
+// EU func_800708E8_40D98
+void CloseInterfaceItem(short arg0)
 {
 	int new_var;
 	InterfaceItem *entry;
@@ -373,7 +375,9 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 	return NULL;
 }
 
-void func_800709F0_40EA0(void)
+// US func_800709F0_40EA0 (src: GUESS, medium)
+// EU func_80070A20_40ED0
+void CloseAllInterfaceItems(void)
 {
 	s32 i;
 	for (i = 0x2A; i--;) {
@@ -390,7 +394,9 @@ void func_800709F0_40EA0(void)
 	}
 }
 
-void func_80070A8C_40F3C(s16 arg0)
+// US func_80070A8C_40F3C (src: GUESS, medium)
+// EU func_80070ABC_40F6C
+void DisableInterfaceItem(s16 arg0)
 {
 	s32 temp_v0;
 	s32 var_v1;
@@ -423,7 +429,9 @@ void DisableInterfaceItemRange(s16 arg0, s16 arg1) {
 	}
 }
 
-void func_80070B68_41018(s16 arg0) {
+// US func_80070B68_41018 (src: GUESS, medium)
+// EU func_80070B98_41048
+void EnableInterfaceItem(s16 arg0) {
 	u8 missionId;
 	s32 i;
 
@@ -438,7 +446,9 @@ void func_80070B68_41018(s16 arg0) {
 	}
 }
 
-void func_80070BD8_41088(s16 arg0, s16 arg1) {
+// US func_80070BD8_41088 (src: GUESS, medium)
+// EU func_80070C08_410B8
+void EnableInterfaceItemRange(s16 arg0, s16 arg1) {
 	u8 missionId;
 	s32 var_v1;
 
@@ -2572,11 +2582,11 @@ s16 ShowSelectSlotScreen(void) {
 		}
 
 		if (hasCorruptSave == 0) {
-			func_80070A8C_40F3C(5);
-			func_80070A8C_40F3C(6);
+			DisableInterfaceItem(5);
+			DisableInterfaceItem(6);
 		} else {
-			func_80070B68_41018(5);
-			func_80070B68_41018(6);
+			EnableInterfaceItem(5);
+			EnableInterfaceItem(6);
 		}
 
 		if (frameCounter >= 0x41U) {
@@ -2607,7 +2617,7 @@ s16 ShowSelectSlotScreen(void) {
 
 	func_800153D8_15FD8(0xC8);
 	if (result == 0) {
-		func_800709F0_40EA0();
+		CloseAllInterfaceItems();
 		fade = 0xA0;
 		terminal = -8;
 		for (; terminal != fade; fade -= 8) {
@@ -2632,7 +2642,7 @@ s16 ShowSelectSlotScreen(void) {
 
 			if (result < 5) {
 				D_800D74AA = 0;
-				func_800709F0_40EA0();
+				CloseAllInterfaceItems();
 			}
 			ClearTextBuffer();
 		}
@@ -2681,7 +2691,7 @@ s32 ShowLanguageSelectScreen(void) {
 		}
 		holdFrames += 1;
 	} while (UpdateScreenFadeOut() == 0);
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	return (s16) result;
 }
 #else
@@ -2736,7 +2746,7 @@ s32 ShowStartScreen(void) {
 	frameCounter = 0;
 	state = 1;
 
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	D_800D74A6 = 0x3F;
 	D_800D74A4 = D_800D74A6;
 
@@ -2769,7 +2779,7 @@ s32 ShowStartScreen(void) {
 	func_800153D8_15FD8(0xC8);
 
 	if (state == 2) {
-		func_800709F0_40EA0();
+		CloseAllInterfaceItems();
 
 		value = 0;
 		while (value != 0xBE) {
@@ -2797,7 +2807,7 @@ s32 ShowStartScreen(void) {
 	}
 
 	ClearTextBuffer();
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	D_800D6D8C = 1;
 
 	return state;
@@ -2811,7 +2821,7 @@ s32 ShowAreYouSureScreen(void)
 	volatile s16 *selectedSaveSlot;
 	frameCounter = 0;
 	state = 1;
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	D_800D74A6 = 0x37;
 	selectedSaveSlot = &D_800D74A4;
 	*selectedSaveSlot = D_800D74A6;
@@ -2854,7 +2864,7 @@ s32 ShowAreYouSureScreen(void)
 
 	ClearTextBuffer();
 	func_800153D8_15FD8(0xC8);
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	return state;
 }
 
@@ -2866,7 +2876,7 @@ s32 ShowSelectDifficultyScreen(void) {
 	frameCounter = 0;
 	state = 1;
 
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	D_800D74A6 = 0x5A;
 	D_800D74A4 = D_800D74A6;
 
@@ -2903,7 +2913,7 @@ s32 ShowSelectDifficultyScreen(void) {
 
 	ClearTextBuffer();
 	func_800153D8_15FD8(0xC8);
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 
 	return state;
 }
@@ -2922,9 +2932,9 @@ s32 ShowDeleteSaveSlotScreen(void)
 	state = 1;
 	foundSelectableFile = 0;
 
-	func_800708B8_40D68(1);
-	func_800708B8_40D68(5);
-	func_800708B8_40D68(6);
+	CloseInterfaceItem(1);
+	CloseInterfaceItem(5);
+	CloseInterfaceItem(6);
 	AddInterfaceItem(0x33);
 
 	currentSaveFileIndex = 0;
@@ -2939,11 +2949,11 @@ s32 ShowDeleteSaveSlotScreen(void)
 
 			if (D_800D6DA8[nameIndex][1] == 0x6D)
 			{
-				func_80070A8C_40F3C(saveSlot); // If the second letter of filename is "m" it cannot be copied or deleted
+				DisableInterfaceItem(saveSlot); // If the second letter of filename is "m" it cannot be copied or deleted
 			}
 			else
 			{
-				func_80070B68_41018(saveSlot);
+				EnableInterfaceItem(saveSlot);
 				if (foundSelectableFile == 0)
 				{
 					frontendSelectedEntry = saveSlot;
@@ -2999,7 +3009,7 @@ s32 ShowDeleteSaveSlotScreen(void)
 	}
 
 	ClearTextBuffer();
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	func_800764B4_46964();
 
 	return currentSaveFileIndex;
@@ -3022,9 +3032,9 @@ s32 ShowCopySaveSlotScreen(void)
 	state = 1;
 	foundSelectableFile = 0;
 
-	func_800708B8_40D68(1);
-	func_800708B8_40D68(5);
-	func_800708B8_40D68(6);
+	CloseInterfaceItem(1);
+	CloseInterfaceItem(5);
+	CloseInterfaceItem(6);
 	AddInterfaceItem(0x34);
 	*indexPointer = 0;
 
@@ -3038,12 +3048,12 @@ s32 ShowCopySaveSlotScreen(void)
 			saveSlot = i + 2;
 			if (D_800D6DA8[nameIndex][1] == 0x6D)
 			{
-				func_80070A8C_40F3C(i + 2);
+				DisableInterfaceItem(i + 2);
 			}
 			else
 			{
 				saveSlotSp = saveSlot;
-				func_80070B68_41018(saveSlot);
+				EnableInterfaceItem(saveSlot);
 				if (foundSelectableFile == 0)
 				{
 					frontendSelectedEntry = saveSlotSp;
@@ -3092,13 +3102,13 @@ s32 ShowCopySaveSlotScreen(void)
 		if (state == 0)
 		{
 			ClearTextBuffer();
-			func_800709F0_40EA0();
+			CloseAllInterfaceItems();
 		}
 	}
 
-	func_80070BD8_41088(2, 4);
+	EnableInterfaceItemRange(2, 4);
 	func_800153D8_15FD8(0xC8);
-	func_80070A8C_40F3C(frontendSelectedEntry);
+	DisableInterfaceItem(frontendSelectedEntry);
 
 	if (frontendSelectedEntry == 2)
 	{
@@ -3113,7 +3123,7 @@ s32 ShowCopySaveSlotScreen(void)
 	if (state != 0)
 	{
 		state = 1;
-		func_800708B8_40D68(0x34);
+		CloseInterfaceItem(0x34);
 		AddInterfaceItem(0x35);
 
 		do
@@ -3155,11 +3165,11 @@ s32 ShowCopySaveSlotScreen(void)
 		if (state == 2)
 		{
 			func_800764B4_46964();
-			func_800709F0_40EA0();
+			CloseAllInterfaceItems();
 		}
 		else
 		{
-			func_800708B8_40D68(0x35);
+			CloseInterfaceItem(0x35);
 			ShowCopySaveSlotScreen();
 		}
 	}
@@ -3215,7 +3225,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 				*((s16*) ((u8*) D_800909B0 + 0x95E)) = -0x20;
 				missionEntry->unk4 = (s16)(*((s16*) ((u8*) D_800909B0 + 0x95E)) << 2);
 				D_800D74AA = 0;
-				func_800708B8_40D68(0x39);
+				CloseInterfaceItem(0x39);
 				D_800D6D8C = 0;
 				D_80052B18 = D_800D6D98[D_80047F84];
 				currentLevel = D_800D6D90[D_80047F84];
@@ -3249,11 +3259,11 @@ s32 ShowSaveSlotDetailsScreen(void) {
 
 	func_800153D8_15FD8(0xC8);
 	ClearTextBuffer();
-	func_800708B8_40D68(0x3A);
-	func_800708B8_40D68(0x3B);
-	func_800708B8_40D68(0x3C);
-	func_800708B8_40D68(0x3D);
-	func_800708B8_40D68(0x3E);
+	CloseInterfaceItem(0x3A);
+	CloseInterfaceItem(0x3B);
+	CloseInterfaceItem(0x3C);
+	CloseInterfaceItem(0x3D);
+	CloseInterfaceItem(0x3E);
 
 	return state;
 }
@@ -3317,7 +3327,7 @@ s32 ShowOptionsScreen(s32 arg0) {
 	case 0:
 	case 2: // Replay Level
 		func_800153D8_15FD8(0xC8);
-		func_800709F0_40EA0();
+		CloseAllInterfaceItems();
 		D_800476A0 = 1;
 		break;
 	case 4: // Sfx
@@ -3352,7 +3362,7 @@ s32 ShowReplayLevelScreen(void) {
 			AddInterfaceItemsOverTime(0xE, 7, (s16) frameCounter);
 		}
 
-		func_80070BD8_41088(0xF, 0x14);
+		EnableInterfaceItemRange(0xF, 0x14);
 
 		if (D_80047FA0 > 0) {
 			DisableInterfaceItemRange((s16) (D_80047FA0 + 0x10), 0x13);
@@ -3367,7 +3377,7 @@ s32 ShowReplayLevelScreen(void) {
 				&& ((D_80048026 & 0x38) != 0x38 || D_80047FA0 < 2)
 				&& ((D_80048026 & 0x1C0) != 0x1C0 || D_80047FA0 < 3)
 				&& ((D_80048026 & 0xE00) != 0xE00 || D_80047FA0 < 4)) {
-				func_80070A8C_40F3C(0x14);
+				DisableInterfaceItem(0x14);
 			}
 		} else {
 			DisableInterfaceItemRange((s16) (D_80047FA0 + 0x10), 0x14);
@@ -3419,7 +3429,7 @@ s32 ShowReplayLevelScreen(void) {
 	}
 
 	ClearTextBuffer();
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	return state;
 }
 
@@ -3471,7 +3481,7 @@ s32 func_80078110_485C0(void) {
 			AddInterfaceItemsOverTime(0x4F, 6, frameCounter);
 		}
 
-		func_80070BD8_41088(0x50, 0x54);
+		EnableInterfaceItemRange(0x50, 0x54);
 		DisableInterfaceItemRange(D_80047FA0 + 0x50, 0x54);
 
 		completionFlags = *completedFlags;
@@ -3526,7 +3536,7 @@ s32 func_80078110_485C0(void) {
 
 	func_800153D8_15FD8(0xC8);
 	ClearTextBuffer();
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 
 	return state;
 }
@@ -3559,7 +3569,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 	D_800909B0[50].unk10 = 0x23;
 	D_800909B0[50].unkE = 0;
 	AddInterfaceItem(0x32);
-	func_80070BD8_41088(0x16, 0x2F);
+	EnableInterfaceItemRange(0x16, 0x2F);
 	DisableInterfaceItemRange(0x30, 0x31);
 	D_800909B0[22].unk1C = 1;
 
@@ -3597,7 +3607,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					}
 
 					if (nameLength == 5) {
-						func_80070BD8_41088(0x16, 0x2F);
+						EnableInterfaceItemRange(0x16, 0x2F);
 					}
 
 					entry = GetInterfaceItemById(0x30);
@@ -3624,7 +3634,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					}
 
 					if (nameLength == 1) {
-						func_80070BD8_41088(0x30, 0x31);
+						EnableInterfaceItemRange(0x30, 0x31);
 					}
 
 					if (nameLength == 6) {
@@ -3695,7 +3705,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 	}
 
 	ClearTextBuffer();
-	func_800709F0_40EA0();
+	CloseAllInterfaceItems();
 	func_800764B4_46964();
 
 	(void)backupName;
@@ -5477,7 +5487,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 		}
 
 		if (isWarpEnabled == 0) {
-			func_80070A8C_40F3C(0x45);
+			DisableInterfaceItem(0x45);
 		}
 
 		if (frameCounter >= 0x81U) {
@@ -5487,9 +5497,9 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 
 				if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
 					selection = D_800D74A4 - 0x42;
-					func_800708B8_40D68(0x43);
-					func_800708B8_40D68(0x44);
-					func_800708B8_40D68(0x45);
+					CloseInterfaceItem(0x43);
+					CloseInterfaceItem(0x44);
+					CloseInterfaceItem(0x45);
 					func_800153D8_15FD8(0xC8);
 					if (selection == 1) {
 						AddInterfaceItemsOverTime(0x46, 1, 0);
@@ -5517,15 +5527,15 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 		}
 
 		if (timer == 0x10) {
-			func_800708B8_40D68(0x40);
-			func_800708B8_40D68(0x41);
-			func_800708B8_40D68(0x42);
+			CloseInterfaceItem(0x40);
+			CloseInterfaceItem(0x41);
+			CloseInterfaceItem(0x42);
 			if (selection == 1) {
-				func_800708B8_40D68(0x46);
+				CloseInterfaceItem(0x46);
 			} else {
-				func_800708B8_40D68(0x43);
-				func_800708B8_40D68(0x44);
-				func_800708B8_40D68(0x45);
+				CloseInterfaceItem(0x43);
+				CloseInterfaceItem(0x44);
+				CloseInterfaceItem(0x45);
 			}
 		}
 
@@ -5635,9 +5645,9 @@ s32 ShowInventoryScreen(void) {
 					break;
 
 				case 1:
-					func_800708B8_40D68(0x49);
+					CloseInterfaceItem(0x49);
 					menuWarmup = 0;
-					func_800708B8_40D68(0x4A);
+					CloseInterfaceItem(0x4A);
 					AddInterfaceItem(0x4D);
 					AddInterfaceItem(0x4B);
 					D_800D74A4 = 0x4B;
@@ -5646,9 +5656,9 @@ s32 ShowInventoryScreen(void) {
 					break;
 
 				case 2:
-					func_800708B8_40D68(0x48);
+					CloseInterfaceItem(0x48);
 					menuWarmup = 0;
-					func_800708B8_40D68(0x4A);
+					CloseInterfaceItem(0x4A);
 					AddInterfaceItem(0x4E);
 					AddInterfaceItem(0x4C);
 					GetInterfaceItemById(0x49)->unk1C = 2;
@@ -5657,9 +5667,9 @@ s32 ShowInventoryScreen(void) {
 					break;
 
 				case 4:
-					func_800708B8_40D68(0x4D);
+					CloseInterfaceItem(0x4D);
 					menuWarmup = 0;
-					func_800708B8_40D68(0x4B);
+					CloseInterfaceItem(0x4B);
 					AddInterfaceItem(0x49);
 					AddInterfaceItem(0x4A);
 					D_800D74A4 = 0x48;
@@ -5669,9 +5679,9 @@ s32 ShowInventoryScreen(void) {
 					break;
 
 				case 5:
-					func_800708B8_40D68(0x4E);
+					CloseInterfaceItem(0x4E);
 					menuWarmup = 0;
-					func_800708B8_40D68(0x4C);
+					CloseInterfaceItem(0x4C);
 					AddInterfaceItem(0x48);
 					AddInterfaceItem(0x4A);
 					D_800D74A4 = 0x49;
@@ -5699,10 +5709,10 @@ s32 ShowInventoryScreen(void) {
 
 		if (timer == 0x10) {
 			func_800153D8_15FD8(0xC8);
-			func_800708B8_40D68(0x47);
-			func_800708B8_40D68(0x48);
-			func_800708B8_40D68(0x49);
-			func_800708B8_40D68(0x4A);
+			CloseInterfaceItem(0x47);
+			CloseInterfaceItem(0x48);
+			CloseInterfaceItem(0x49);
+			CloseInterfaceItem(0x4A);
 		}
 
 		if ((timer != -1) && (timer > 0)) {
