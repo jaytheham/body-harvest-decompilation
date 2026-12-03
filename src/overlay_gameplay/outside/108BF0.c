@@ -6978,7 +6978,9 @@ s32 func_8010FF84_11EF34(VehicleInstance *arg0, s32 arg1)
 	s32 i;
 	s32 *noLog;
 	AlienType *type;
-	i = 0xFF;
+	/* Empty slots can keep flags. They only reach the detailed test
+	 * if the level's type-zero definition itself permits collisions. */
+	i = (alienTypes[0].unk54 & 8) ? 255 : ALIEN_SCAN_LIMIT;
 	noLog = &arg1;
 	while (i--)
 	{

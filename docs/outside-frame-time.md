@@ -90,6 +90,8 @@ At landing, the retail control took **31.799 ms/frame** and the deletion build t
 
 The retail and experiment 24 screenshots differed at the final VI of the moving window despite equal player coordinates. Capturing each of the last eight fields showed why field selection matters. Retail field 112 and branch field 113 matched exactly below the top 64 scanlines, and 99.92% of the complete pixels agreed within four channel levels. At landing, retail field 114 and branch field 115 also matched exactly below the top 64 scanlines. HUD pixels differed. These pairs validate the rendered terrain and visible actors in those specific frames.
 
+26. **Vehicle-to-alien collision scans.** Limited the descending search to occupied slots when the level's type-zero definition excludes collisions with empty slots. Levels permitting collisions with flagged empty slots retain the full scan. At landing, collision self time fell from 0.359 to 0.020 ms per update and CPU preparation from 26.688 to 26.066 ms. During held-forward movement the corresponding times fell from 0.338 to 0.016 ms and from 28.869 to 28.389 ms. Both builds emitted 697.0 triangles per moving update.
+
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
 
