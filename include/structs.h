@@ -48,7 +48,7 @@ typedef enum GameplayMode {
 	GAMEPLAY_MODE_UNK4 = 4, // Beacon UI
 	GAMEPLAY_MODE_UNK5 = 5,
 	GAMEPLAY_MODE_INSIDE = 6, // AI - inside a building, held from entry to exit
-	GAMEPLAY_MODE_LOADING_LEVEL = 7, // AI - set by func_80006DDC_79DC while the level loads (seen between FRONTEND and LEVEL_START_CUTSCENE)
+	GAMEPLAY_MODE_LOADING_LEVEL = 7, // AI - set by LoadAndPlayLevels while the level loads (seen between FRONTEND and LEVEL_START_CUTSCENE)
 	GAMEPLAY_MODE_UNK8 = 8, // AI - set by the gameplay loop (101840.c) when D_80050AD4 is 0xC, as it sets LEVEL_MAP for 3 and INVENTORY for 0xD (pause-menu items); no store of 0xC was found, so this may be unreachable (read)
 	GAMEPLAY_MODE_DIALOGUE = 9, // Talking to NPC/Signpost/Daisy
 	GAMEPLAY_MODE_END_OF_LEVEL = 0xA, // Show score screens

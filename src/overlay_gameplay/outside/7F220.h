@@ -10,7 +10,7 @@ void func_80070CC0_7FC70(void);
 void SetWorldFog(void);
 void SetObjectFlashFog(u8 arg0, u8 arg1, u8 arg2);
 void func_80071148_800F8(u8 arg0, u8 arg1);
-void func_80071178_80128(void);
+void ApplyPlayerHurtFlash(void);
 void func_80071E88_80E38(Unk80052B2C *arg0);
 void func_80071F28_80ED8(void);
 void doOutsideGameplayLoop(void);

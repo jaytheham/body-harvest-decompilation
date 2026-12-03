@@ -5,7 +5,7 @@ void func_8009F130_AE0E0(void);
 void func_8009FB58_AEB08(void);
 void func_800A1764_B0714(void);
 void func_800A17EC_B079C(void);
-void func_800A1924_B08D4(void);
+void OpenPauseMenuIfStartPressed(void);
 void func_800A1A18_B09C8(void);
 void func_800A1DD8_B0D88(u8 arg0);
 void DisplayScanner(void);

@@ -2827,7 +2827,9 @@ s32 func_80092A50_A1A00(s16 arg0, s16 arg1, s32 arg2)
 }
 
 // spawn 5 Doodlebugs to attack bridge during Greece ambulance mission
-void func_80092ADC_A1A8C(void)
+// US func_80092ADC_A1A8C (src: GUESS, medium)
+// EU func_80092B0C_A25EC
+void SpawnBridgeDoodlebugs(void)
 {
 	s32 i;
 	u8 result;

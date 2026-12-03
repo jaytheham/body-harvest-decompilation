@@ -20,7 +20,7 @@ void func_800AF48C_BE43C(s32 arg0);
 void func_800AF494_BE444(s32 arg0);
 void func_800AF49C_BE44C(s32 arg0);
 void func_800AF52C_BE4DC(s32 arg0);
-void func_800AF634_BE5E4(Unk80222A78 *arg0);
+void OnHarvesterWaveKilled(Unk80222A78 *arg0);
 void func_800AF764_BE714(s16 arg0);
 void func_800AF8C4_BE874(Unk80222A78 *);
 void func_800AF9C0_BE970(Unk80222A78 *);

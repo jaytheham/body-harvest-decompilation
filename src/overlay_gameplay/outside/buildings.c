@@ -268,7 +268,9 @@ s32 func_801165FC_1255AC(u8 arg0, u8 arg1, s16 *arg2, s16 *arg3, s16 *arg4, s16 
 	return 1;
 }
 
-void func_80116724_1256D4(void) {
+// US func_80116724_1256D4 (src: GUESS, medium)
+// EU func_80116754_126234
+void FindBuildingDoorForInterior(void) {
 	s32 building_idx;
 	s32 door_idx;
 	for (building_idx = 1; building_idx < 0xFF; building_idx++) {

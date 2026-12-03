@@ -2554,7 +2554,9 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 	return idx;
 }
 
-void func_800C7E18_D6DC8(void) {
+// US func_800C7E18_D6DC8 (src: GUESS, medium)
+// EU func_800C7E48_D7928
+void CreateBridgeExplosionChunks(void) {
 	s16 effectIdx;
 	s32 randomValue2;
 	s32 randomValue;
@@ -7878,7 +7880,9 @@ void func_800D978C_E873C(void) {
 }
 
 // Create group effect?
-s32 func_800D99F4_E89A4(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+// US func_800D99F4_E89A4 (src: GUESS, high)
+// EU func_800D9A24_E9504
+s32 CreateGroupEffect(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
 
@@ -7972,7 +7976,7 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 }
 
 void func_800D9DD8_E8D88(s16 arg0, s16 arg1, s16 arg2) {
-	if (func_800D99F4_E89A4(&func_800D9C98_E8C48, 0x10, arg0, arg1, (s32) arg2) != -3) {
+	if (CreateGroupEffect(&func_800D9C98_E8C48, 0x10, arg0, arg1, (s32) arg2) != -3) {
 		func_800153D8_15FD8(0x183);
 	}
 }
@@ -8005,7 +8009,7 @@ void func_800D9F60_E8F10(s32 arg0) {
 	VehicleInstance *vehicle;
 
 	vehicle = &vehicleInstances[arg0];
-	vars.temp_v0 = func_800D99F4_E89A4(&func_800D9E38_E8DE8, 0x10, vehicle->unk0, vehicle->unk2, (s32)vehicle->unk4);
+	vars.temp_v0 = CreateGroupEffect(&func_800D9E38_E8DE8, 0x10, vehicle->unk0, vehicle->unk2, (s32)vehicle->unk4);
 	vars.sp26 = (s16)vars.temp_v0;
 	if (vars.temp_v0 != -3) {
 		func_800153D8_15FD8(0x183);
@@ -8054,7 +8058,7 @@ s16 func_800DA260_E9210(s16 arg0, s16 arg1, s16 arg2) {
 	s16 temp_v0_3;
 	s32 result;
 
-	result = func_800D99F4_E89A4(&func_800D9FF8_E8FA8, 0x3C, arg0, arg1, arg2);
+	result = CreateGroupEffect(&func_800D9FF8_E8FA8, 0x3C, arg0, arg1, arg2);
 	temp_v0 = (s16)result;
 	if (result != -3) {
 		temp_v0_2 = func_800D951C_E84CC(&D_5055C00, arg0, arg1, arg2, 0, 0, 0, 0x3C);
@@ -8092,7 +8096,7 @@ s16 func_800DA450_E9400(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s32 retval;
 	s16 temp_v0;
 
-	retval = func_800D99F4_E89A4(&func_800DA3A8_E9358, 0x7FFF, arg0, arg1, (s32) arg2);
+	retval = CreateGroupEffect(&func_800DA3A8_E9358, 0x7FFF, arg0, arg1, (s32) arg2);
 	temp_v0 = (s16)retval;
 	if (retval != -3) {
 		func_800D9A8C_E8A3C(temp_v0, 0, arg0);
@@ -8137,7 +8141,7 @@ s16 func_800DA6F0_E96A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s32 temp_s32;
 	s16 temp_s16;
 
-	temp_s32 = func_800D99F4_E89A4(func_800DA510_E94C0, 0x7FFF, arg0, arg1, arg2);
+	temp_s32 = CreateGroupEffect(func_800DA510_E94C0, 0x7FFF, arg0, arg1, arg2);
 	temp_s16 = temp_s32;
 	if (temp_s32 != -3) {
 		func_800D9A8C_E8A3C(temp_s16, 0, arg0);
@@ -8179,7 +8183,7 @@ void func_800DA994_E9944(void) {
 		s16 sp26;
 	} vars;
 
-	vars.temp_v0 = func_800D99F4_E89A4(&func_800DA7CC_E977C, 0x28, 0, 0, 0);
+	vars.temp_v0 = CreateGroupEffect(&func_800DA7CC_E977C, 0x28, 0, 0, 0);
 	vars.sp26 = (s16) vars.temp_v0;
 	if (vars.temp_v0 != -3) {
 		func_800D9A8C_E8A3C(vars.sp26, 0,
@@ -8974,7 +8978,7 @@ void DrawZBufferedEffects(void) {
 	func_800C8814_D77C4();
 	func_800CDDE4_DCD94();
 	SortEffectsByDistance();
-	func_800E7660_F6610();
+	SetZBufferedEffectRenderState();
 
 	gDPPipeSync(D_8005BB30++);
 	gSPClearGeometryMode(D_8005BB30++, G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0xFF60CDF8);
@@ -11523,7 +11527,9 @@ void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2) {
 	}
 }
 
-void func_800E7660_F6610(void) {
+// US func_800E7660_F6610 (src: GUESS, medium)
+// EU func_800E7690_F7170
+void SetZBufferedEffectRenderState(void) {
 	gDPPipeSync(D_8005BB2C++);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
 	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BACK | G_FOG | G_LIGHTING);
@@ -11548,7 +11554,7 @@ void func_800E77B4_F6764(void) {
 }
 
 void func_800E7894_F6844(s16 arg0, s16 arg1, s16 arg2) {
-	func_800E7660_F6610();
+	SetZBufferedEffectRenderState();
 	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(((func_800038E0_44E0() % 8) << 9) + (s32)&D_100C700), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPPipeSync(D_8005BB2C++);

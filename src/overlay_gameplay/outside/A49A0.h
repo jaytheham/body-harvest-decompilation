@@ -10,7 +10,7 @@ void func_80096BC4_A5B74(s16 arg0, s16 arg1);
 void func_800970C0_A6070(void);
 void func_80097444_A63F4(s16 arg0, s16 arg1);
 void func_80097994_A6944(void);
-void func_80097E1C_A6DCC(OrbitCam *cam);
+void SetupMapCameraMatrices(OrbitCam *cam);
 void func_8009811C_A70CC(void);
 
 extern u8 D_1001B50[];

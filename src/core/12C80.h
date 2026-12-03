@@ -4,7 +4,7 @@
 /* Functions defined in 12C80.c. */
 void func_80012080_12C80(s32 arg0);
 s32 func_800121B4_12DB4(Unk8006AA80Node arg0, Unk8006AA80Node **arg1, Unk8006AA80Node **arg2);
-void func_80013E64_14A64(s8 arg0);
+void StopSeqPlayer(s8 arg0);
 void func_80015388_15F88(s16 arg0);
 void func_800137D8(void);
 void func_800137E0(void);
@@ -31,7 +31,7 @@ void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2);
 void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4);
 void func_800153D8_15FD8(s16);
 void func_80015860_16460(s16 arg0);
-void func_800157D4_163D4(s16);
+void StopSound(s16);
 void func_800156C8_162C8(u8 arg0);
 void func_8001599C_1659C(void);
 s32 func_800164C4_170C4(void);
@@ -45,7 +45,7 @@ s16 func_80013B48_14748(Unk8006AA80Node *arg0, s16 arg1);
 s16 func_80013F64_14B64(void);
 void func_80013FC4_14BC4(s32 arg0);
 void func_80016CD8_178D8(s8 arg0);
-void func_80016E54_17A54(void);
+void StepSoundVolumeFade(void);
 void SetSfxVolumeLevel(s16 arg0);
 void SetMusicVolumeLevel(s16 arg0);
 void func_80017224_17E24(void);

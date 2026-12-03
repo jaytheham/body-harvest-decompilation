@@ -33,7 +33,7 @@ s32 func_80091AC0_A0A70(u8, s8, s8);
 void func_80091E70_A0E20(u8 arg0);
 void func_800920C0_A1070(u8 arg0);
 s32 func_80092A50_A1A00(s16, s16, s32);
-void func_80092ADC_A1A8C(void);
+void SpawnBridgeDoodlebugs(void);
 void func_80092BBC_A1B6C(u8 arg0);
 void func_80092C40_A1BF0(u8);
 void func_80092DFC_A1DAC(u8 arg0);
