@@ -34,6 +34,6 @@ extern s16 D_8014F80C;
 extern s32 D_8014F810;
 extern s16 D_8014F812;
 extern LevelBeaconData D_8013D898_14C848;
-extern BeaconColor D_8013D8B0_14C860;
+extern EffectRgb D_8013D8B0_14C860;
 
 #endif

@@ -265,12 +265,6 @@ typedef struct {
 } Unk8010ED84Pos; /* size = 0x08 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-} Unk8015FA40Entry; /* size = 0x06 */
-
-typedef struct {
 	/* 0x00 */ u8 pad[0xC];
 	/* 0x0C */ s16 unkC;
 	/* 0x0E */ u8 padE[0x26];
@@ -644,19 +638,6 @@ typedef struct {
 } Unk84EECEffectBytes; /* size = 0x16 */
 
 typedef struct {
-	/* 0x00 */ s16 pad0;
-	/* 0x02 */ s16 pad2;
-	/* 0x04 */ u8 pad4;
-	/* 0x05 */ u8 unk5;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ u8 pad8;
-	/* 0x09 */ u8 unk9;
-	/* 0x0A */ u8 unkA;
-	/* 0x0B */ u8 unkB;
-	/* 0x0C */ u8 unkC;
-} Unk84EECEffectTail;
-
-typedef struct {
 	/* 0x00 */ u16 pad0;
 	/* 0x02 */ s16 pad2;
 	/* 0x04 */ u8 pad4;
@@ -669,18 +650,6 @@ typedef struct {
 	/* 0x0C */ u8 unkC;
 	/* 0x0D */ u8 unkD;
 } Unk84EECEffectTailUpdate;
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ u8 unk8;
-	/* 0x09 */ u8 unk9;
-	/* 0x0A */ u8 unkA;
-	/* 0x0B */ u8 unkB;
-	/* 0x0C */ u8 unkC;
-} Unk84EECEffectTailView;
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -832,12 +801,6 @@ typedef struct {
 } FrontendLightAnimState; /* size = 0x1C */
 
 typedef struct {
-	/* 0x00 */ f32 unk0;
-	/* 0x04 */ f32 unk4;
-	/* 0x08 */ f32 unk8;
-} FrontendInterpPos; /* size = 0x0C */
-
-typedef struct {
 	/* 0x00 */ s16 unk0;
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ u8 unk4;
@@ -862,8 +825,8 @@ typedef struct {
 } FrontendTriBatch; /* size = 0x08 */
 
 typedef struct {
-	/* 0x00 */ FrontendInterpPos *unk0;
-	/* 0x04 */ FrontendInterpPos *unk4;
+	/* 0x00 */ Vec3f *unk0;
+	/* 0x04 */ Vec3f *unk4;
 	/* 0x08 */ FrontendInterpVtxData *unk8;
 	/* 0x0C */ FrontendTriBatch *unkC;
 	/* 0x10 */ s32 unk10;
@@ -929,18 +892,6 @@ typedef struct Unk8006AA80Node {
 	/* 0x30 */ struct Unk8006AA80Node *unk30;
 	/* 0x34 */ struct Unk8006AA80Node *unk34;
 } Unk8006AA80Node; /* size = 0x38 */
-
-typedef struct Unk8006AA84Node {
-	/* 0x00 */ u16 unk0;
-	/* 0x02 */ u8 pad2[0x02];
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s32 unk8;
-	/* 0x0C */ u8 pad0C[0x04];
-	/* 0x10 */ s16 unk10;
-	/* 0x12 */ u8 pad12[0x1E];
-	/* 0x30 */ struct Unk8006AA84Node *unk30;
-} Unk8006AA84Node;
 
 typedef struct {
 	/* 0x00 */ s32 offset;
@@ -2067,26 +2018,6 @@ typedef struct {
 	/* 0x0E */ s16 unkE;
 } Unk8014DD50; /* size = 0x10 */
 
-/* Joint position view for an ordered Z-coordinate store. */
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ volatile s16 unk4;
-	/* 0x06 */ u8 pad6[0xA];
-} Unk8014DD50VolatileZ; /* size = 0x10 */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ u16 unk8;
-	/* 0x0A */ u16 unkA;
-	/* 0x0C */ s8 unkC;
-	/* 0x0D */ s8 unkD;
-	/* 0x0E */ s16 unkE;
-} Unk8014DD50Angles; /* size = 0x10 */
-
 typedef struct {
 	  /* 0x00 */ s8 unk0;
 	  /* 0x01 */ s8 unk1;
@@ -2106,12 +2037,6 @@ typedef struct {
 	/* 0x09 */ u8  padA[2];
 	/* 0x0C */ void (*unkC)(void *);  /* state callback */
 } Unk80222A78; /* size = 0x10 Are these notes correct? */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-} InputStruct_8012B150; /* size = 0x06 */
 
 typedef struct {
 	union {
@@ -2252,14 +2177,6 @@ typedef struct {
 } Unk80080588Entry5; /* size = 0x05 */
 
 typedef struct {
-	/* 0x00 */ u8 unk0;
-	/* 0x01 */ u8 unk1;
-	/* 0x02 */ u8 unk2;
-} Unk80080588Entry3; /* size = 0x03 */
-
-typedef Unk80080588Entry3 Unk80080588Rgb;
-
-typedef struct {
 	/* 0x00 */ s32 unk0;
 	/* 0x04 */ s32 unk4;
 	/* 0x08 */ s32 unk8;
@@ -2386,17 +2303,6 @@ typedef struct {
 
 
 typedef struct {
-	/* 0x00 */ u8 unk0;
-	/* 0x01 */ u8 unk1;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ u8 unk4;
-	/* 0x05 */ u8 pad5;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
-} Unk800DE130; /* size = 0x0C */
-
-typedef struct {
 	/* 0x00 */ u8 type;
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ s16 unk2;
@@ -2407,41 +2313,6 @@ typedef struct {
 	/* 0x0C */ s16 unkC;
 	/* 0x0E */ s16 unkE;
 } Unk800AA998Entry; /* size = 0x10 */
-
-typedef struct {
-	s8 unk0;
-	s8 unk1;
-	s8 unk2;
-	s8 unk3;
-	s8 unk4;
-	s8 unk5;
-	union {
-		s8 values[2];
-		struct {
-			s8 width;
-			s8 height;
-		} size;
-	} dimensions;
-} Unk800AA694Entry; /* size = 0x08 */
-
-typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ u8 unk6;
-	/* 0x07 */ u8 unk7;
-	/* 0x08 */ u8 unk8;
-	/* 0x09 */ u8 unk9;
-	/* 0x0A */ s16 unkA;
-	/* 0x0C */ u8 unkC;
-	/* 0x0D */ u8 unkD;
-	/* 0x0E */ u8 unkE;
-	/* 0x0F */ u8 unkF;
-	/* 0x10 */ s8 unk10;
-	/* 0x11 */ s8 unk11;
-	/* 0x12 */ s8 unk12;
-	/* 0x13 */ u8 unk13;
-} Unk800E1980; /* size = 0x14 */
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -3009,12 +2880,6 @@ typedef struct {
 	/* 0x08 */ s16 unk8;
 	/* 0x0A */ s16 unkA;
 } UnkFB6F8Entry; /* stride 0xC */
-
-typedef struct {
-	 /* 0x00 */ u8 unk0;
-	 /* 0x01 */ u8 unk1;
-	 /* 0x02 */ u8 unk2;
-} Unk80154082; /* size = 0x3 */
 
 typedef struct {
 	/* 0x00 */ s16 unk0;
@@ -3703,12 +3568,6 @@ typedef struct {
 } GateEntry; /* 0xA bytes */
 
 typedef struct {
-	s16 x;
-	s16 y;
-	s16 z;
-} UnkPos16_8012B26C;
-
-typedef struct {
 	/* 0x00 */ Gfx *unk0;
 	/* 0x04 */ Gfx *unk4;
 	/* 0x08 */ Gfx *unk8;
@@ -3751,7 +3610,7 @@ typedef struct {
 			s16 unkA;
 			union {
 				f32 asFloat;
-				UnkPos16_8012B26C *asPos;
+				Vec3s *asPos;
 				s32 asS32;
 			} unkC;
 		};
@@ -4531,12 +4390,6 @@ typedef struct {
 	/* 0x00 */ BeaconLevelCoord levels[5]; /* 20 bytes - per-level beacon coords */
 	/* 0x14 */ u8 ids[4];                  /* 4 bytes - per-level sound IDs */
 } LevelBeaconData; /* 0x18 = 24 bytes */
-
-typedef struct {
-	/* 0x00 */ u8 r;
-	/* 0x01 */ u8 g;
-	/* 0x02 */ u8 b;
-} BeaconColor; /* 3 bytes */
 
 typedef struct {
 	f64 value;

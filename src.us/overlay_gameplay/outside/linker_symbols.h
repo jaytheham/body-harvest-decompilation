@@ -235,7 +235,7 @@ extern s32 D_80158FF0;
 extern s16 *D_80158FF4;
 extern VehicleInstance *D_80159020;
 extern s16 D_8015904C;
-extern InputStruct_8012B150 D_80159050[];
+extern Vec3s D_80159050[];
 extern s32 D_801591A8;
 extern s32 D_801591AC;
 extern s32 D_801591B4;

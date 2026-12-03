@@ -620,7 +620,7 @@ s16 func_80083D50_54200(u8 arg0) {
 
 // Frees a D_800DE840 linked-list entry and updates its parent chain.
 void func_80083DBC_5426C(s16 arg0, u8 arg1) {
-	Unk800DE130 *parent;
+	UnkFB6F8Entry *parent;
 	s32 temp_a3;
 	s16 temp_v1;
 	Unk800DE840 *temp_a1;
@@ -644,7 +644,7 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 		case 1:
 			parent->unk6 = temp_v1;
 			parent->unk8 = temp_v1;
-			temp_a3 = ((volatile Unk800DE130 *)parent)->unk4;
+			temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
 			break;
 
 		case 2:
@@ -652,14 +652,14 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 			tail = -5;
 			temp_v1 = D_800DE840[arg0].unk6;
 			if (temp_v1 == head) {
-				temp_a3 = ((volatile Unk800DE130 *)parent)->unk4;
+				temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
 				parent->unk6 = D_800DE840[arg0].unk4;
 				temp_a1 = &D_800DE840[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
 			} else if (D_800DE840[arg0].unk4 == tail) {
 				parent->unk8 = temp_v1;
-				temp_a3 = ((volatile Unk800DE130 *)parent)->unk4;
+				temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
 				temp_a1 = &D_800DE840[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
@@ -674,13 +674,13 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 				temp_idx = D_800DE840[arg0].unk4;
 				parent->unk6 = temp_idx;
 				D_800DE840[temp_idx].unk6 = head;
-				temp_a3 = ((volatile Unk800DE130 *)parent)->unk4;
+				temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
 			} else {
 				temp_idx = D_800DE840[arg0].unk4;
 				if (temp_idx == tail) {
 					parent->unk8 = temp_v1;
 					D_800DE840[temp_v1].unk4 = tail;
-					temp_a3 = ((volatile Unk800DE130 *)parent)->unk4;
+					temp_a3 = ((volatile UnkFB6F8Entry *)parent)->unk4;
 				} else {
 					D_800DE840[temp_idx].unk6 = temp_v1;
 					D_800DE840[D_800DE840[arg0].unk6].unk4 = D_800DE840[arg0].unk4;
@@ -897,7 +897,7 @@ void func_8008472C_54BDC(u8 arg0) {
 // Renders a 3D particle ring/aura effect using alpha-blended triangles
 void func_800847E4_54C94(u8 arg0) {
 	u8 color[3];
-	Unk800DE130 *entry130;
+	UnkFB6F8Entry *entry130;
 	Unk800DE840 *entry840;
 	FrontendAuraPayload *payload;
 	Vec3f vecA;
@@ -2254,7 +2254,7 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 // Updates child colors, growth, and lifetime; removes expired particles.
 void func_800894A0_59950(u8 arg0) {
-	Unk800DE130 *entry130;
+	UnkFB6F8Entry *entry130;
 	u8 *headBytes;
 	FrontendChildParticleState *pos;
 	s16 idx;
@@ -2868,7 +2868,7 @@ void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 // AI - Controls type-7 particle lifecycle: stop updates or free entirely
 void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
-	Unk800DE130 *entry;
+	UnkFB6F8Entry *entry;
 
 	if (arg0 < 0x96) {
 		entry = &D_800DE130[arg0];
@@ -2892,7 +2892,7 @@ void func_8008B264_5B714(u8 arg0) {
 	u8 id;
 	s16 idx;
 	s16 nextIdx;
-	Unk800DE130 *entry;
+	UnkFB6F8Entry *entry;
 	Unk800DE840 *node;
 	Unk8008B264NodeSub *nodeSub;
 
@@ -3762,11 +3762,11 @@ u8 func_8008DC34_5E0E4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	D_800E1980[D_800E1D69].unk2 = arg1;
 	D_800E1980[D_800E1D69].unk4 = arg2;
 	D_800E1980[D_800E1D69].unkF = 0;
-	D_800E1980[D_800E1D69].unk10 = ((Unk800AA694Entry *)&D_800AA694[arg3])->unk1;
-	D_800E1980[D_800E1D69].unk11 = ((Unk800AA694Entry *)&D_800AA694[arg3])->unk2;
-	D_800E1980[D_800E1D69].unk12 = ((Unk800AA694Entry *)&D_800AA694[arg3])->unk3;
+	D_800E1980[D_800E1D69].unk10 = ((EffectParticleConfig *)&D_800AA694[arg3])->sizeStep;
+	D_800E1980[D_800E1D69].unk11 = ((EffectParticleConfig *)&D_800AA694[arg3])->heightStep;
+	D_800E1980[D_800E1D69].unk12 = ((EffectParticleConfig *)&D_800AA694[arg3])->fadeStep;
 
-	D_800E1980[D_800E1D69].unkE = func_800038E0_44E0() % ((Unk800AA694Entry *)&D_800AA694[arg3])->unk0;
+	D_800E1980[D_800E1D69].unkE = func_800038E0_44E0() % ((EffectParticleConfig *)&D_800AA694[arg3])->phaseCount;
 	slot = D_800E1D69;
 	index = D_800E1D69;
 	D_800E1980[D_800E1D69].unkD = D_800AA724[arg3][3];
@@ -3840,7 +3840,7 @@ void func_8008DFA0_5E450(void)
 {
 	u8 remaining;
 	u8 i;
-	Unk800E1980 *entry;
+	UnkFC8E8Entry *entry;
 	s16 life;
 	s32 kind;
 	s32 ten = 0xA;
@@ -3911,9 +3911,9 @@ void func_8008E158_5E608(void) {
 				if (D_800E1980[i].unkF == 0) {
 					u8 pad2;
 					u8 savedIndex;
-					Unk800AA694Entry *typeCfg;
+					EffectParticleConfig *typeCfg;
 					s32 offset;
-					Unk800E1980 *sprite;
+					UnkFC8E8Entry *sprite;
 
 					sprite = &D_800E1980[i];
 					type = D_800E1980[i].unkC;
@@ -3922,11 +3922,11 @@ void func_8008E158_5E608(void) {
 					if ((value != type) || (value != D_800E1980[i].unkE)) {
 						gDPPipeSync(D_8005BB2C++);
 						typeCfg = &D_800AA694[type];
-						if (typeCfg->unk5 == 0) {
+						if (typeCfg->format == 0) {
 							offset = ((typeCfg->dimensions.size.height * sprite->unkE) * typeCfg->dimensions.size.width) / 2; gDPSetCombineLERP(D_8005BB2C++, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0); gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(&D_800AA76C[type][offset]), G_IM_FMT_I, typeCfg->dimensions.values[0], typeCfg->dimensions.values[1], 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-						} else if (typeCfg->unk5 == 1) {
+						} else if (typeCfg->format == 1) {
 							offset = (typeCfg->dimensions.size.height * sprite->unkE) * typeCfg->dimensions.size.width; gDPSetCombineLERP(D_8005BB2C++, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0); gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(&D_800AA76C[type][offset]), G_IM_FMT_IA, G_IM_SIZ_8b, typeCfg->dimensions.values[0], typeCfg->dimensions.values[1], 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-						} else if (typeCfg->unk5 == 2) {
+						} else if (typeCfg->format == 2) {
 							gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA); gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(D_800AA76C[type]), G_IM_FMT_RGBA, G_IM_SIZ_16b, typeCfg->dimensions.values[0], typeCfg->dimensions.values[1], 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 						}
@@ -3949,7 +3949,7 @@ void func_8008E158_5E608(void) {
 					}
 
 					D_800DE12C = value;
-					switch (typeCfg->unk4) {
+					switch (typeCfg->drawMode) {
 					case 0:
 						func_8008D14C_5D5FC();
 						break;

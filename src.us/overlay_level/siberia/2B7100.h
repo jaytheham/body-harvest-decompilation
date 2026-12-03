@@ -79,9 +79,9 @@ extern u8 D_8004D1B1; // AI - Part of mission flag array D_8004D1B0
 extern VehicleInstance D_8004E798;
 extern void (*D_802E0DF0_2C3220[])(void);
 extern s32 D_802E0E48;
-extern UnkPos16_8012B26C D_802E0E6C_2C329C[5];
+extern Vec3s D_802E0E6C_2C329C[5];
 extern u32 D_802E0E8C_2C32BC[4];
-extern UnkPos16_8012B26C D_802E0E9C_2C32CC[5];
+extern Vec3s D_802E0E9C_2C32CC[5];
 extern s32 D_802E0EBC_2C32EC[4][2];
 extern u32 D_802E0EDC_2C330C;
 extern u32 D_802E0EE0_2C3310;

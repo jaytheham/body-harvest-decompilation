@@ -19,7 +19,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 void func_80124B5C_133B0C(s16, s16, s16, s32, s32);
 Projectile *func_80129354_138304(EntityInstance *, s32, s32, s32, s32);
 Projectile *func_80129864_138814(EntityInstance *, s32, s32, s32, s32);
-void func_8012B110_13A0C0(s32 arg0, s32 arg1, InputStruct_8012B150 *arg2);
+void func_8012B110_13A0C0(s32 arg0, s32 arg1, Vec3s *arg2);
 void func_8012B26C_13A21C(void);
 void func_8012D808_13C7B8(s32);
 void func_8012D824_13C7D4(void);
@@ -45,7 +45,7 @@ void func_80128E48_137DF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 void func_80128650_137600(Projectile *arg0, s32 arg1);
 Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 arg2, s16 arg3, s16 arg4, f32 arg5, f32 arg6, f32 arg7);
 void func_801236F0_1326A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
-void func_8012B150_13A100(s32 arg0, s32 arg1, InputStruct_8012B150 *arg2, s32 arg3);
+void func_8012B150_13A100(s32 arg0, s32 arg1, Vec3s *arg2, s32 arg3);
 
 extern s16 D_80052B4A; // Alias of D_80052B48.unk2.
 extern AlienInstance *D_80140AB0_14FA60[];
@@ -66,7 +66,7 @@ extern s32 D_8015F9E4;
 extern s32 D_8015F9E8;
 extern s16 D_8015F9F8[8][4];
 extern s16 D_8015FA38;
-extern Unk8015FA40Entry D_8015FA40[24];
+extern Vec3s D_8015FA40[24];
 extern u8 D_8015FAF8;
 extern AlienType D_802566E8; // aliases alienTypes[1]
 extern AlienType D_80256750; // aliases alienTypes[2]

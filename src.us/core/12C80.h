@@ -3,7 +3,7 @@
 
 /* Functions defined in 12C80.c. */
 void func_80012080_12C80(s32 arg0);
-s32 func_800121B4_12DB4(Unk8006AA80Node arg0, Unk8006AA80Node **arg1, Unk8006AA84Node **arg2);
+s32 func_800121B4_12DB4(Unk8006AA80Node arg0, Unk8006AA80Node **arg1, Unk8006AA80Node **arg2);
 void func_80013E64_14A64(s8 arg0);
 void func_80015388_15F88(s16 arg0);
 void func_800137D8(void);
@@ -131,7 +131,7 @@ extern f32 D_80033CAC_348AC[];
 extern SaveSummary D_8004801C;
 extern s32 D_80048020;
 extern Unk8006AA80Node *D_8006AA80;
-extern Unk8006AA84Node *D_8006AA84;
+extern Unk8006AA80Node *D_8006AA84;
 extern Unk8006AA80Node *D_8006AA88[0x10];
 extern s32 D_8006AAD0[];
 extern s32 D_8006AB10;

@@ -226,7 +226,7 @@ extern OSMesgQueue D_8006A8D0;
 extern OSMesgQueue D_8006A8F0;
 extern s32 D_8006AA6C;
 extern s32 D_8006AA70;
-extern Unk8006AA84Node *D_8006AAC8;
+extern Unk8006AA80Node *D_8006AAC8;
 extern ALCSeq *D_8006AB28;
 extern s32 D_8006AB38;
 extern s32 D_8006AB88;

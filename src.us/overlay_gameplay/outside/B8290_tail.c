@@ -470,7 +470,7 @@ void func_800AC0E4_BB094(u8 arg0)
 	{
 		alien->unk1E = 0;
 	}
-	func_8012B110_13A0C0((s32)alien, 0, (InputStruct_8012B150 *)&alienInstances[alien->unk38]);
+	func_8012B110_13A0C0((s32)alien, 0, (Vec3s *)&alienInstances[alien->unk38]);
 }
 
 // AI - Enforce zone boundary
