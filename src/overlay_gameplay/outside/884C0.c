@@ -720,7 +720,7 @@ s32 AddActiveObject(s32 arg0)
 	if (alienTypes[alienInstances[arg0].typeIndex].unk54 & 0x3E)
 	{
 		D_8014D304 = 0;
-		if (CheckWithOthers((u8)arg0, 0, 0) != 0)
+		if (ResolveAlienCollisions((u8)arg0, 0, 0) != 0)
 		{
 			osSyncPrintf("Can't add active obj: CheckWithOthers set\n");
 			return -1;
@@ -2490,10 +2490,10 @@ void func_8007EE98_8DE48(AlienInstance *arg0, AlienInstance *arg1) {
 	arg1->unk4 = (s16)(s32)((f32)arg1->unk4 - pushZ);
 }
 
-// AI - Recursively processes an alien instance's collision/movement via func_800831A4_92154 and func_800836D0_92680
-// US func_8007F0E8_8E098 (src: EXE, high)
+// AI - Resolves an alien's collisions with terrain, vehicles and other aliens (recursing up to 8 deep); with arg2 == 0 it only tests and returns 1 on a hit. The game's debug text calls it CheckWithOthers.
+// US func_8007F0E8_8E098 (src: GUESS, high)
 // EU func_8007F118_8EBF8
-s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
+s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 	u8 selfIndex;
 	u8 typeIndex;
 	u8 i = 0;
@@ -2691,7 +2691,7 @@ s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
 			func_8007ED9C_8DD4C(i);
 
 			D_8014ECD4 = selfIndex;
-			CheckWithOthers(i, 0, arg2);
+			ResolveAlienCollisions(i, 0, arg2);
 			D_8014ECD4 = -1;
 			if (i) { }
 			if (D_8014ECD4 == i) {
@@ -2705,7 +2705,7 @@ s32 CheckWithOthers(u8 arg0, u8 arg1, u8 arg2) {
 	}
 
 	if (recurseFlag != 0) {
-		CheckWithOthers(selfIndex, 0, arg2);
+		ResolveAlienCollisions(selfIndex, 0, arg2);
 	}
 	D_8014D304--;
 	return recurseFlag;
@@ -2846,7 +2846,7 @@ void func_8007FDD8_8ED88(void)
 		} else {
 			D_8014ECD8 = -1;
 			D_8014D304 = 0;
-			CheckWithOthers(index, i + 1, 1);
+			ResolveAlienCollisions(index, i + 1, 1);
 		}
 	}
 
@@ -4289,7 +4289,7 @@ void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 		arg0->unk47 |= 1;
 		func_8007EB74_8DB24(arg0, arg1);
 	}
-	CheckWithOthers(arg0 - alienInstances, 0, 1);
+	ResolveAlienCollisions(arg0 - alienInstances, 0, 1);
 	if (arg1 == D_80052B34)
 	{
 		arg0->unk47 |= 8;
