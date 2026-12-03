@@ -570,7 +570,6 @@ D_800313CC_31FCC = 0x800313FC;
 D_80031B58_32758 = 0x80031B88;
 D_8003D000_3DC00 = 0x8003D030;
 D_8003D800_3E400 = 0x8003D830;
-D_8003F060_3FC60 = 0x8003F090;
 D_8003FB28 = 0x8003FB58;
 D_8003FB38 = 0x8003FB68;
 D_8003FCE8 = 0x8003FD18;
@@ -774,8 +773,8 @@ vehicleInstances = 0x8004DD00;
 
 /* overlay_gameplay/frontend/52690 (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing
    the NTSC functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_30130 = 0x00030160;
-D_3F320 = 0x0003F350;
+D_30130 = graphicsUcodeTextPhysical;
+D_3F320 = graphicsUcodeDataPhysical;
 D_800949D8_64E88 = D_800949E0_64E90 - 8;
 D_800949EC_64E9C = 0x800951AC;
 D_80094A00_64EB0 = 0x800951C0;
@@ -1617,7 +1616,7 @@ D_802E7C10_32C880 = 0x802E7C10;
 
 /* overlay_gameplay_inside (shared C): the NTSC names the files use, at their PAL addresses (derived by pairing the NTSC functions with
    their PAL stubs instruction by instruction; the files' own functions are not listed). */
-D_314D0 = 0x00031500;
+D_314D0 = screenViewportPhysical;
 D_8004758A = 0x800475BA;
 D_8004758B = 0x800475BB;
 D_8004758E = 0x800475BE;
@@ -2218,8 +2217,8 @@ D_800A5740_18E330 = 0x800A5740;
 
 /* overlay_gameplay_outside (shared C): the NTSC names the files use, at their PAL addresses (derived by pairing the NTSC functions with
    their PAL stubs instruction by instruction; the files' own functions are not listed). */
-D_13E440 = 0x0013E470;
-D_140A80 = 0x00140AB0;
+D_13E440 = outsideViewportPhysical;
+D_140A80 = buildingViewportPhysical;
 guMtxXFML = 0x80022FC0;
 D_80031260_31E60 = 0x80031290;
 D_800313F4 = 0x80031424;
@@ -5784,3 +5783,11 @@ cometInteriorTexturesRomStart = _unknownSegmentRomStart + 0x5C3ED0;
 
 /* Shared blank menu label in AAA70.c rodata. */
 D_801426B8_151668 = D_801426E8_1521C8;
+
+/* RSP and RDP commands take physical RDRAM addresses. */
+graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;
+graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
+screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
+outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
+buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
+zBufferPhysical = D_803DA800 - 0x80000000;

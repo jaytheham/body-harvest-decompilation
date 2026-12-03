@@ -10,7 +10,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1);
 void StopDrawingShadows(void);
 void DisplayVehicleShadows(void);
 
-extern Gfx D_13E440[];
+extern Gfx outsideViewportPhysical[];
 extern u8 D_5000000[];
 extern u8 D_5030BA0[];
 extern u8 D_5030CE8[];

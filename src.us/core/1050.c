@@ -52,7 +52,7 @@ Gfx D_800311D0[] = {
 	gsDPPipeSync(),
 	gsSPSetGeometryMode(G_ZBUFFER),
 	gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
-	gsDPSetDepthImage(&D_3DA800),
+	gsDPSetDepthImage(&zBufferPhysical),
 	gsDPPipeSync(),
 	gsSPEndDisplayList(),
 };

@@ -214,7 +214,7 @@ void func_80004DDC_59DC(u8 arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4) {
 void func_80004F64_5B64(void) {
 	gDPPipeSync(D_8005BB2C++);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_FILL);
-	gDPSetColorImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, &D_3DA800);
+	gDPSetColorImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, &zBufferPhysical);
 	gDPSetFillColor(D_8005BB2C++, 0xFFFCFFFC);
 	gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084 - 1, D_80068088 - 1);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);

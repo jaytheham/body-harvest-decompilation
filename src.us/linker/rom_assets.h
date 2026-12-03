@@ -1,9 +1,9 @@
 #ifndef LINKER_ROM_ASSETS_H
 #define LINKER_ROM_ASSETS_H
 
-extern u8 D_30130;
-extern u16 D_3DA800;
-extern u8 D_3F320;
+extern u8 graphicsUcodeTextPhysical;
+extern u16 zBufferPhysical;
+extern u8 graphicsUcodeDataPhysical;
 extern u8 javaModelsRomStart[];
 extern u8 americaModelsRomStart[];
 extern u8 siberiaModelsRomStart[];

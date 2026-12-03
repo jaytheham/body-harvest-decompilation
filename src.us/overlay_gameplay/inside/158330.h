@@ -79,7 +79,7 @@ void func_8007AE40_162F00(void);
 s32 func_8007C1DC_16429C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, Unk8007CAA8_6A40 *arg4);
 u8 func_800717A8_159868(void);
 
-extern Vp D_314D0[];
+extern Vp screenViewportPhysical[];
 // AI - Interior lighting constants
 extern f32 D_8008DE00_175EC0;
 extern f32 D_8008DE04_175EC4;

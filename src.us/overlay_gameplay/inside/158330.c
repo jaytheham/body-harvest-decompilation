@@ -6690,7 +6690,7 @@ void func_80071854_159914(void) {
 	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14(D_80047F93);
 
-	gSPViewport(D_8005BB2C++, D_314D0);
+	gSPViewport(D_8005BB2C++, screenViewportPhysical);
 
 	func_80004CC8_58C8();
 	func_80004D38_5938();
@@ -6711,7 +6711,7 @@ void func_80071854_159914(void) {
 
 	gDPPipeSync(D_8005BB2C++);
 
-	gSPViewport(D_8005BB2C++, D_314D0);
+	gSPViewport(D_8005BB2C++, screenViewportPhysical);
 
 	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
 

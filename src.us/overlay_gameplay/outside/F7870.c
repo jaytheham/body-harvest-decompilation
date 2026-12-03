@@ -93,7 +93,7 @@ void func_800E8A00_F79B0(void) {
 	}
 	vehicleType = &vehicleTypes[D_80052B34->unk1A];
 
-	gSPViewport(D_8005BB2C++, D_13E440);
+	gSPViewport(D_8005BB2C++, outsideViewportPhysical);
 	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
 	gSPSetGeometryMode(D_8005BB2C++, G_SHADE | G_SHADING_SMOOTH);
 	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_80031260_31E60));

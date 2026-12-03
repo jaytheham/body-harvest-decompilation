@@ -48,14 +48,14 @@ D_8009C4C4_184584 = 0x8009C4C4;
 D_8009C4C8_184588 = 0x8009C4C8;
 D_800A0964_188A24_target = 0x800A0964;
 
-D_00030130 = 0x00030130;
-D_0003F320 = 0x0003F320;
+D_00030130 = graphicsUcodeTextPhysical;
+D_0003F320 = graphicsUcodeDataPhysical;
 D_0007F220 = _overlay_gameplay_outsideSegmentRomStart;
 D_00158330 = _overlay_gameplay_insideSegmentRomStart;
 D_0018D7E0 = _overlay_level_greeceSegmentRomStart;
 D_003767C0 = hudIconsRomStart;
 D_0037F840 = greeceInsideLayoutsRomStart;
-D_003DA800 = 0x003DA800;
+D_003DA800 = zBufferPhysical;
 D_004EBF80 = detailedAdamModelRomStart;
 D_00500A00 = generalGameplayModelsRomStart;
 D_0055B0A0 = itemModelsRomStart;
@@ -7090,3 +7090,11 @@ cometInteriorTexturesRomStart = _unknownSegmentRomStart + 0x57D090;
 
 /* Shared blank menu label in AAA70.c rodata. */
 D_801426B8_151668 = 0x801426B8;
+
+/* RSP and RDP commands take physical RDRAM addresses. */
+graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;
+graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
+screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
+outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
+buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
+zBufferPhysical = D_803DA800 - 0x80000000;

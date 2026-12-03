@@ -1095,7 +1095,7 @@ void doOutsideGameplayLoop(void)
 			gameplayMode = 12;
 		}
 		func_8011DBA0_12CB50();
-		gSPLoadUcode(D_8005BB2C++, &D_30130, &D_3F320);
+		gSPLoadUcode(D_8005BB2C++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
 		func_80070BFC_7FBAC();
 		gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
 		gSPSetGeometryMode(D_8005BB2C++, 0x00000004 | 0x00000200);
