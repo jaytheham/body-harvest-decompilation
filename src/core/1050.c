@@ -388,7 +388,7 @@ void checkForRumblePak(void) {
 
 	osSyncPrintf("Rumble pak(tm)  detected!\n");
 	D_80047678 = 1;
-	StopRumble(0);
+	QueueRumbleStop(0);
 	D_800313CC = 0;
 	D_8004767C = 0;
 	D_80047680 = 0;
@@ -442,7 +442,7 @@ void func_80001050_1C50(s32 arg0) {
 
 // US func_8000108C_1C8C (src: GUESS, high)
 // EU func_8000108C_1C8C
-void StopRumble(s32 arg0) {
+void QueueRumbleStop(s32 arg0) {
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 0;
 	osSendMesg(&D_800433A8, &D_80047578, 1);
@@ -491,7 +491,7 @@ void func_80001190_1D90(void) {
 			if (D_800313CC_31FCC >= 0x100) {
 				func_80001050_1C50(0);
 			} else {
-				StopRumble(0);
+				QueueRumbleStop(0);
 			}
 			if (D_8004767C >= 0x100) {
 				D_8004767C -= 0x100;
@@ -522,7 +522,7 @@ void func_80001190_1D90(void) {
 			}
 		}
 	} else {
-		StopRumble(0);
+		QueueRumbleStop(0);
 	}
 }
 

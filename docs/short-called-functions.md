@@ -27,7 +27,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | Function | C lines | US ROM | EU ROM | Example caller |
 | --- | ---: | ---: | ---: | --- |
 | [`func_80001050_1C50`](../src/core/1050.c#L439) | 3 | `0x001C50` | `0x001C50` | `func_80001190_1D90` |
-| [`StopRumble`](../src/core/1050.c#L445) | 3 | `0x001C8C` | `0x001C8C` | `checkForRumblePak` |
+| [`QueueRumbleStop`](../src/core/1050.c#L445) | 3 | `0x001C8C` | `0x001C8C` | `checkForRumblePak` |
 | [`func_800010C4_1CC4`](../src/core/1050.c#L451) | 4 | `0x001CC4` | `0x001CC4` | `func_80001190_1D90` |
 | [`StopRumbleOnReset`](../src/core/1050.c#L458) | 2 | `0x001D08` | `0x001D08` | `func_8000F6B0_102B0` |
 | [`func_80001144_1D44`](../src/core/1050.c#L463) | 4 | `0x001D44` | `0x001D44` | `func_800EBD5C_FAD0C` |

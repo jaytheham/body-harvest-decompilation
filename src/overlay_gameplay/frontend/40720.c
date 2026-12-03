@@ -682,9 +682,9 @@ void func_80070CC4_41174(void)
 s16 D_80094830_64CE0 = 0x1E;
 s16 D_80094834_64CE4 = 0;
 s16 D_80094838_64CE8 = 0;
-// US func_800710D8_41588 (src: GUESS, medium)
+// US func_800710D8_41588 (src: GUESS, high)
 // EU func_80071108_415B8
-void HandleInventoryCursorInput(s16 arg0, s16 arg1) {
+void MoveInventoryCursor(s16 arg0, s16 arg1) {
 	s16 selectedMissionBefore;
 	s16 i;
 	static s16 horizontalRepeatDelay = 0x1E;
@@ -5749,7 +5749,7 @@ s32 ShowInventoryScreen(void) {
 		}
 
 		if ((frameCounter >= 0x4D) && (timer == -1)) {
-			HandleInventoryCursorInput(0x47, selection);
+			MoveInventoryCursor(0x47, selection);
 			func_8007166C_41B1C();
 
 			if (menuWarmup < 0x10) {

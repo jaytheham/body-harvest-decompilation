@@ -12,7 +12,7 @@ void func_80070A8C_40F3C(s16 arg0);
 void func_80070B68_41018(s16 arg0);
 void AddInterfaceItemsOverTime(s16 arg0, s16 arg1, s16 arg2);
 void func_80070CC4_41174(void);
-void HandleInventoryCursorInput(s16 arg0, s16 arg1);
+void MoveInventoryCursor(s16 arg0, s16 arg1);
 void func_8007166C_41B1C(void);
 s32 func_80071760_41C10(s32 arg0);
 void DrawWeaponIcon(s32 arg0, s32 arg1, f32 arg2, f32 arg3);

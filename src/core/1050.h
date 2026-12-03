@@ -13,7 +13,7 @@ void* (*func_80000CD4_18D4(Unk80042DA8** arg0))(void);
 void func_80000D0C_190C(void);
 void func_80000ED4_1AD4(void);
 void func_80001050_1C50(s32);
-void StopRumble(s32);
+void QueueRumbleStop(s32);
 void func_800010C4_1CC4(s32);
 void StopRumbleOnReset(void);
 void func_80001144_1D44(u8 arg0, u8 arg1, u8 arg2);
