@@ -32,6 +32,11 @@ def preserve_layout(script):
         "overlay_level_siberia": (0xC120, 0xE3C0),
         "overlay_level_comet": (0x101B0, 0x12F60),
     }
+    # Spread frequently alternating code across the VR4300's direct-mapped
+    # instruction cache. Sizes are from the Greece instruction fetch trace.
+    for unit, padding in (("BF9C0", 768), ("F9230", 192), ("1312D0", 32), ("145D70", 800)):
+        marker = f"build/src/overlay_gameplay/outside/{unit}.c.o(.text);"
+        script = script.replace(marker, f". += {padding};\n        {marker}")
     marker = "_overlay_gameplay_outsideSegmentTextEnd = .;"
     cache = "\n".join(
         f"build/src/overlay_gameplay/outside/{name}.c.o(.bss);"
