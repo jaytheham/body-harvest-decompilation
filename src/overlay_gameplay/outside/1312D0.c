@@ -88,10 +88,11 @@ s32 func_80122320_1312D0(s32 arg0)
 	return 0;
 }
 
-int func_8012235C_13130C(Unk8004D0F8 *arg0)
-{
-	return ((arg0->unk1A != 0) && ((arg0->unk20 & 0x100000) == 0)) && ((arg0->unk1B == 0xFF) || (D_80047F94 == arg0->unk1B));
-}
+/* The three projectile scans pass stable entity pointers. Keep this test
+ * beside the caller so empty instance slots avoid a function call. */
+#define PROJECTILE_TARGET_ACTIVE(e) \
+	((e)->unk1A != 0 && !((e)->unk20 & 0x100000) && ((e)->unk1B == 255 || (e)->unk1B == D_80047F94))
+
 
 s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 	EntityDamageType *type;
@@ -1540,7 +1541,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 
 	vehicleCount = 0xFE + (x * 0); if (vehicleCount) {} /* Preserve the countdown register. */ entity.alien = &alienInstances[0xFE];
 	do {
-		if ((arg0 != entity.alien) && (func_8012235C_13130C((Unk8004D0F8 *)entity.alien) != 0)
+		if ((arg0 != entity.alien) && (PROJECTILE_TARGET_ACTIVE((Unk8004D0F8 *)entity.alien) != 0)
 			&& ((func_80122320_1312D0((s32)entity.alien) == 0) || (func_80122320_1312D0((s32)arg0) == 0))
 			&& (entity.alien->unk0 >= minX) && (entity.alien->unk0 <= maxX) && (entity.alien->unk4 >= minZ) && (entity.alien->unk4 <= maxZ)) {
 			data.alien = &alienTypes[entity.alien->typeIndex];
@@ -1926,7 +1927,7 @@ building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
 			}
 		}
 		 alien = &alienInstances[0xFE]; i = 0xFE; do {
-			if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0) {
+			if (PROJECTILE_TARGET_ACTIVE((Unk8004D0F8 *)alien) != 0) {
 				alienType = &alienTypes[alien->typeIndex];
 				absY = func_800047FC_53FC((s16)(s32)((f32)alien->unk2 - arg0->unk4));
 				absX = func_800047FC_53FC((s16)(s32)((f32)alien->unk0 - arg0->unk0));
@@ -2928,7 +2929,7 @@ void func_8012B26C_13A21C(void)
         while (alive && (index--))
         {
           entity.alien = &alienInstances[index];
-          if ((((void *) projectile->unk24) == ((void *) entity.alien)) || (func_8012235C_13130C((Unk8004D0F8 *) entity.alien) == 0))
+          if ((((void *) projectile->unk24) == ((void *) entity.alien)) || (PROJECTILE_TARGET_ACTIVE((Unk8004D0F8 *) entity.alien) == 0))
           {
             continue;
           }

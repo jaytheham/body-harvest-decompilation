@@ -33,7 +33,10 @@ def preserve_layout(script):
         "overlay_level_comet": (0x101B0, 0x12F60),
     }
     marker = "_overlay_gameplay_outsideSegmentTextEnd = .;"
-    cache = "build/src/overlay_gameplay/outside/terrain_cache.c.o(.bss);"
+    cache = "\n".join(
+        f"build/src/overlay_gameplay/outside/{name}.c.o(.bss);"
+        for name in ("terrain_cache", "building_cache")
+    )
     script = script.replace(marker, f"{cache}\n        {sine_table()}\n        {marker}")
     for segment, (text_end, rodata_end) in limits.items():
         for section, offset in (("Text", text_end), ("RoData", rodata_end)):

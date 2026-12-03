@@ -14,7 +14,6 @@ void func_801238DC_13288C(s16);
 void func_80124170_133120(s16, s16, s16, s32, s32, void *);
 void func_80124C40_133BF0(EntityInstance *, s32, s16, s16);
 void func_80124BA8_133B58(void);
-int func_8012235C_13130C(Unk8004D0F8 *);
 void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 void func_80124B5C_133B0C(s16, s16, s16, s32, s32);
 Projectile *func_80129354_138304(EntityInstance *, s32, s32, s32, s32);

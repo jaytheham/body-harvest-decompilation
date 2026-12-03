@@ -112,6 +112,14 @@ extern BuildingInstance *D_80159DD0;
 extern s16 D_80159DDA;
 extern s16 D_80159DDC;
 extern s8 D_80159DDE;
+typedef struct BuildingCellResult {
+	u16 key;
+	u8 index; /* 0xff also caches an empty cell */
+	u8 valid;
+} BuildingCellResult;
+
+extern BuildingCellResult buildingCellResults[256];
+
 extern u16 D_80159DE8[];
 extern u8 D_8015D0B0[];
 extern s32 D_8015EA18;

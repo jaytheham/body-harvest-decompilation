@@ -2418,6 +2418,7 @@ void func_8011CC40_12BBF0(u8 arg0, u8 arg1, u8 arg2) {
 	while (1) {
 		slotValue = &D_8015D0B0[slot];
 		if (*slotValue == 0xFF) {
+			buildingCellResults[(arg0 + 23 * arg1) & 255].valid = 0;
 			*slotValue = arg2;
 			D_80159DE8[slot] = hashValues[1];
 			func_800B316C_C211C((s8) arg0, (s8) arg1, 0x800, 1);
@@ -2450,6 +2451,7 @@ void func_8011CDA4_12BD54(void) {
 	s16 zCell;
 	s32 count;
 
+	bzero(buildingCellResults, 256 * sizeof(BuildingCellResult));
 	count = 6499; do {
 		D_80159DE8[count] = 0xFFFF;
 		D_8015D0B0[count] = 0xFF;
@@ -2522,27 +2524,29 @@ void func_8011D030_12BFE0(u8 arg0) {
 	}
 }
 
-s32 func_8011D19C_12C14C(s8 arg0, s8 arg1) {
-	u16 pad;
-	u16 key;
-	u32 var_v1;
-	u32 var_a0;
+/* Keep both hits and empty-cell results. The table is populated by
+ * insertion and rebuilt as a whole when the building layout changes. */
+s32 func_8011D19C_12C14C(s8 x, s8 z) {
+	u16 key = ((u8)x << 8) | (u8)z;
+	BuildingCellResult *result = &buildingCellResults[((u8)x + 23 * (u8)z) & 255];
+	u32 slot, step;
+	u8 index;
 
-	key = func_8011CC20_12BBD0((u8)arg0, (u8)arg1);
-	var_v1 = func_8011CBD8_12BB88((u8)arg0, (u8)arg1);
-	var_a0 = 0x17;
-
-	while (1) {
-	
-		if (D_8015D0B0[var_v1] == 0xFF) {
-			return -1;
+	if (!result->valid || result->key != key) {
+		slot = func_8011CBD8_12BB88((u8)x, (u8)z);
+		step = 23;
+		for (;;) {
+			index = D_8015D0B0[slot];
+			if (index == 255 || D_80159DE8[slot] == key) {
+				break;
+			}
+			slot = (slot + step++) % 6500;
 		}
-		if (key == D_80159DE8[var_v1]) {
-			return D_8015D0B0[var_v1];
-		}
-		var_v1 = (var_a0 + var_v1) % 6500;
-		var_a0++;
+		result->key = key;
+		result->index = index;
+		result->valid = 1;
 	}
+	return result->index == 255 ? -1 : result->index;
 }
 
 s32 func_8011D260_12C210(s8 arg0, s8 arg1) {
