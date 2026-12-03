@@ -40,6 +40,21 @@ Each test used a disposable copy of the same save fixture for both builds and lo
 
 Player coordinates and sampled actor types and coordinates matched at the start of each paired window. In Java the game-frame counter advanced from 314 to 354 in both builds. The CPU profiler charged 41 entries to the retail update routine and 40 to the branch at the window boundary. These tests cover the start of each outdoor level. Greece has the extended movement and combat coverage.
 
+## Remaining CPU cost after experiment 27
+
+The landing replay still needed another 9.52 ms per update to reach half the retail CPU time. The moving replay needed another 11.85 ms. The following are exclusive ares CPU milliseconds per game update, averaged across each window.
+
+| Routine | Landing | Harvester arrival | Second road fight |
+|---|---:|---:|---:|
+| Ground quad and texture-bucket emission | 0.756 | 0.692 | 0.811 |
+| ADPCM voice decoding commands | 0.710 | 0.595 | 0.619 |
+| Auxiliary audio bus | 0.612 | 0.626 | 0.637 |
+| CPU data-cache writeback | 0.540 | 0.618 | 0.569 |
+| Terrain height interpolation | 0.398 | 0.486 | 0.460 |
+| Ground material lookup | 0.343 | 0.352 | 0.343 |
+
+The audio thread runs at retrace frequency and can preempt gameplay. Its full-window CPU costs overlap the preparation interval only when that thread runs before gameplay signals completion.
+
 ## Reproducing a capture
 
 Build the US image from this branch with PowerShell. The wrapper uses the project’s IDO toolchain, links the performance layout and updates the N64 CRC. The local replay driver takes a label and an input ROM, makes a disposable copy, clears the copy’s EEPROM and runs the same VI-timed controller route from power-on.
@@ -114,7 +129,7 @@ The retail and experiment 24 screenshots differed at the final VI of the moving 
 
 26. **Vehicle-to-alien collision scans.** Limited the descending search to occupied slots when the level's type-zero definition excludes collisions with empty slots. Levels permitting collisions with flagged empty slots retain the full scan. At landing, collision self time fell from 0.359 to 0.020 ms per update and CPU preparation from 26.688 to 26.066 ms. During held-forward movement the corresponding times fell from 0.338 to 0.016 ms and from 28.869 to 28.389 ms. Both builds emitted 697.0 triangles per moving update.
 
-27. **Share terrain mesh calculations across rows and columns.** Computed each of the 18 axis positions, edge blends, ring neighbors and texture coordinates once. The mesh still samples live tile heights, lighting, water materials and wave phases. A host differential test compiled both C routines and matched all 16 bytes of 663,552 vertices across 2,048 grids, including negative scroll, wrapping and all five levels. Relative to experiment 26, median preparation fell from 26.066 to 25.423 ms at landing and from 28.389 to 27.930 ms during movement. Landing mesh self time fell from 0.242 to 0.192 ms. The moving replay ended at the retail player coordinates, −5739/−7936. On the best-aligned pairs of the last eight fields, the landing and moving images matched retail byte for byte below scanline 64. Across the whole images, 99.89% and 99.92% of pixels respectively agreed within four levels in each color channel.
+27. **Share terrain mesh calculations across rows and columns.** Computed each of the 18 axis positions, edge blends, ring neighbors and texture coordinates once. The mesh still samples live tile heights, lighting, water materials and wave phases. A host differential test compiled both C routines and matched all 16 bytes of 663,552 vertices across 2,048 grids, including negative scroll, wrapping and all five levels. Relative to experiment 26, median preparation fell from 26.066 to 25.423 ms at landing and from 28.389 to 27.930 ms during movement. Landing mesh self time fell from 0.242 to 0.192 ms. The moving replay ended at the retail player coordinates, −5739/−7936. On the best-aligned pairs of the last eight fields, the landing and moving images matched retail byte for byte below scanline 64. Across the whole images, 99.89% and 99.92% of pixels respectively agreed within four levels in each color channel. Comparing all eight sampled fields in each window found seven distinct retail images with byte-identical pixels below scanline 64 in the branch capture, at both landing and movement.
 
 28. **Graphics completion and display cadence after experiment 27.** Read the game's second CP0 timer on each field, from graphics submission to the scheduler receiving the completion message. At Greece landing the median was 50.559 ms in retail and 49.960 ms on the branch. During movement it was 49.685 and 49.867 ms respectively. The timer includes scheduling and overlaps CPU work on other frames. It cannot measure the rasterizer alone. The RSP recorded 344,969 active cycles per landing update in retail and 345,776 on the branch, including audio. Landing pipe syncs fell from 553.0 to 536.9, and moving pipe syncs from 548.3 to 531.5. Sampling both timers and the frame counter confirms that the CPU savings increased headroom at the existing display cadence. [Frame coordinator](../src/core/FD80.c)
 
@@ -138,6 +153,8 @@ All six windows averaged three fields over their complete intervals. The 95th-pe
 32. **Pair adjacent triangle commands.** Combined 16 pairs of neighboring triangle commands in five outdoor source files. Decoding the source command arguments produced the same 126 triangle index and flag quadruples in order. The clean trial ROM, `d9870144a31f87186980c7ba90414ed6860bd782`, took 25.275 ms at Greece landing, 27.787 ms during movement and 29.276 ms in the second road fight. Experiment 27 took 25.423, 27.930 and 29.524 ms respectively. The Greece landing and movement screenshots matched retail below scanline 64 at the same sampled fields. Java, Siberia and Comet reached normal play. America stayed in its introduction at game frame 8 for more than 100 consecutive checks. A second cold load repeated the stall. After another 180 fields the gameplay thread was waiting for its next scheduler message and the counter was still 8. Rejected the change and restored the version that completed the America route.
 
 33. **Repeat combat with the player stationary.** After harvester arrival, released the controls for 120 fields and then held fire without moving for 120 more. Retail and experiment 27 both stayed at X/Z −7295/−9997 and ran 40 normal outdoor updates per window. Median CPU preparation was 38.285 versus 29.058 ms while standing (24.1% lower), and 37.854 versus 28.628 ms while firing (24.4% lower). The harvester remained present in both. The other enemies moved along different paths. These timings remove player travel as a source of variation while retaining normal enemy AI.
+
+34. **Retain the cutscene camera layout during broad inlining.** Restored `FEC70.c` to `-O2` in the isolated build and left the other 69 units at `-O3`. Greece reached normal play at the retail landing coordinates and game frame 271. The deletion-only control took 31.661 ms at landing and 32.037 ms during movement. The 69-unit build took 31.323 and 31.637 ms, improvements of 1.1% and 1.2%. Both measurements covered 40 game updates. This test isolates compiler settings on the deletion-only code.
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
