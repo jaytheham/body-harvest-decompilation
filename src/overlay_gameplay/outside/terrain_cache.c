@@ -6,3 +6,4 @@ TerrainVisibilityGrid terrainVisibilityGrid;
 TerrainBaseColors terrainBaseColors;
 WaterVisibilityGrid waterVisibilityGrid;
 GroundCommands groundCommands;
+TerrainConePlanes terrainConePlanes;

@@ -50,4 +50,12 @@ typedef struct GroundCommands {
 
 extern GroundCommands groundCommands;
 
+typedef struct TerrainConePlanes {
+	s16 yaw;
+	u16 cone;
+	s16 leftX, leftZ, rightX, rightZ;
+} TerrainConePlanes;
+
+extern TerrainConePlanes terrainConePlanes;
+
 #endif

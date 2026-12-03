@@ -2468,6 +2468,35 @@ s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	}
 	dx = x - eyeX;
 	dz = z - eyeZ;
+	/* For the ordinary cone, classify points well away from either edge
+	 * with two integer half-plane tests. Near an edge use the retail angle:
+	 * its atan ratio is truncated to 1/1024, and sine phases to 1/4096.
+	 * At radius 4500 the combined directional error is below 1<<20 in
+	 * Q15 cross-product units. Keep wrapped long distances on the old path. */
+	if ((u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000 &&
+	    D_8014FD2A > 0 && D_8014FD2A <= 0x8000) {
+		s32 left, right;
+		if (dx * dx + dz * dz >= 4500 * 4500) {
+			return 0;
+		}
+		if (terrainConePlanes.yaw != yaw || terrainConePlanes.cone != D_8014FD2A) {
+			halfCone = D_8014FD2A >> 1;
+			terrainConePlanes.yaw = yaw;
+			terrainConePlanes.cone = D_8014FD2A;
+			terrainConePlanes.leftX = coss(yaw - halfCone);
+			terrainConePlanes.leftZ = sins(yaw - halfCone);
+			terrainConePlanes.rightX = coss(yaw + halfCone);
+			terrainConePlanes.rightZ = sins(yaw + halfCone);
+		}
+		left = terrainConePlanes.leftX * dz - terrainConePlanes.leftZ * dx;
+		right = terrainConePlanes.rightZ * dx - terrainConePlanes.rightX * dz;
+		if (left < -(1 << 20) || right < -(1 << 20)) {
+			return 0;
+		}
+		if (left > (1 << 20) && right > (1 << 20)) {
+			return 1;
+		}
+	}
 	/* Adjacent terrain quads share corners. Include all inputs in the key so
 	 * camera movement, edge wrapping and cone changes are handled on a miss. */
 	cached = &terrainPointTests[(((u16)x >> 7) + 37 * ((u16)z >> 7)) & 511];
