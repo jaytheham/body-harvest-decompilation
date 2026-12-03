@@ -2,6 +2,23 @@
 
 The target is half the retail US frame time in normal outdoor play. The retail ROM has SHA-1 `bbb6666f5014a473747ee4145f036d9fb25d7348`. Work started at `610d94808`.
 
+## Result
+
+The US performance ROM builds to SHA-1 `d0acf50dfe0f97244a92fdebc2641474f5e22c1b`. A clean build produced the same image profiled here. **The build fell short of the 50% frame-time target in every measured window.** The strongest improvement during the comparable Greece windows was the harvester arrival, from 49.28 to 33.68 ms of median CPU preparation per update. Its 95th percentile fell from 53.29 to 35.76 ms. Greece continued to deliver 19.94 game frames/s in both ROMs, or about 50.15 ms per displayed game frame.
+
+| Greece replay window | Fresh timers, retail / branch | Retail CPU ms | Branch CPU ms | Reduction | Half-time target ms |
+|---|---:|---:|---:|---:|---:|
+| Landing | 39 / 40 | 31.80 | 25.42 | 20.1% | 15.90 |
+| Holding forward from landing | 39 / 40 | 32.16 | 27.93 | 13.1% | 16.08 |
+| Harvester arrival | 29 / 30 | 49.28 | 33.68 | 31.7% | 24.64 |
+| Road fight, first window | 40 / 40 | 40.17 | 30.14 | 25.0% | 20.09 |
+| Road fight, second window | 40 / 40 | 40.18 | 29.52 | 26.5% | 20.09 |
+| Electrical effects | 60 / 60 | 39.97 | 30.04 | 24.9% | 19.99 |
+| Late fight | 39 / 40 | 38.89 | 31.77 | 18.3% | 19.45 |
+| Final road window, different enemies | 59 / 60 | 42.88 | 25.98 | — | 21.44 |
+
+The game coordinator starts a normal outdoor update every three retraces. Preparation time measures how much of that interval the CPU uses. The profiler counted 40 updates at landing, during movement and in both road-fight windows, 30 during arrival, and 60 during electrical effects. The timer counts can differ by one depending on the first VI relative to the start of an update. Timing a route with the same controller inputs produced different enemy positions and projectile counts later in combat. The harvester survived the retail final window and had disappeared from the branch's final window. That last row cannot establish a like-for-like saving.
+
 ## Measurement
 
 Run the same Greece controller inputs in the local ares N64 core, with Angrylion rendering and the CPU profiler enabled during each sample window. Read the game's CPU preparation timer after each video field and divide fresh CP0 Count readings by 46,875 to obtain milliseconds. Check that the game reached the outdoor phase, that the player and actors are comparable, and that frames continue to advance. Report game-frame cadence separately. Retail normally schedules an outdoor update every three NTSC fields, about 50.15 ms between frames.
@@ -34,6 +51,8 @@ Copy-Item build/bh.us.map .cache/outside-perf/verify.map
 python .cache/outside-perf/levelstable.py verify-java build/bh.us.z64 2 verify.map
 ```
 
+Run the level driver with IDs 2 through 5 to check Java, America, Siberia and Comet. To reproduce the Greece measurement with another ares harness, start with an empty EEPROM and enable Angrylion rendering before the first retrace. The controller trace at the end of this report specifies each interval in video fields. Read the game-frame counter at 0x80052A8C, the CPU preparation timer at 0x80052B38 and the graphics completion timer at 0x80052B3C in big-endian RDRAM. For the movement window, keep the stick at X 0, Y −32000 during the 120 fields immediately after landing.
+
 The drivers, local ares runner and raw captures are available under `.cache/outside-perf` and `.cache/ares-greece` in the profiling workspace. They are untracked. The Greece input file has SHA-1 `a158de98aab87aa697e7d0e5e5710b58a8ce37ef`. Each numbered report item identifies the scope of its comparison. A failed trial has no frame-time result. [Unreferenced-function audit](unreferenced-functions.md) · [Small-function audit](short-called-functions.md)
 
 Each capture contains per-field game-frame numbers and CP0 timers in `.timing`, per-procedure calls and inclusive/exclusive master clocks in `.csv`, graphics command counts in `.rdp`, and an end-of-window screenshot in `.ppm`. The symbols must come from the map linked with that ROM. For CPU profiles, 187,500 master clocks equal one millisecond. Scheduler message waits span other threads, so their inclusive totals cannot be added to game-thread work.
@@ -48,7 +67,7 @@ The compacted image initially faulted during boot. The SDK interrupt dispatcher 
 
 At landing, the retail control took **31.799 ms/frame** and the deletion build took **31.894 ms/frame** over 40 game updates each. The difference was +0.095 ms (+0.3%). Both ran at 19.94 game frames/s with the same player coordinates and actor type. The captures had 670.9 and 671.1 triangles/frame respectively. The final landing screenshots differed in 2,423 of 153,600 pixels. These results show no measurable speedup from dead-code removal. This first pass covered 251 of the 256 audited entries. The remaining five audit labels cover anonymous return stubs emitted by IDO for libultra helpers with live inlined uses.
 
-3. **Compiler inlining across the outdoor translation units.** Compiled every outdoor C unit with IDO's interprocedural optimizer (`-O3`). IDO reordered the overlay's entry procedure, so the test image used a tail jump at the shared entry address. For the 127 audited outdoor definitions with 2–4 body lines and a retail direct caller, outdoor JAL sites dropped from 657 to 470. This includes ordinary compiler optimization and only counts calls within the outdoor overlay. At VI 2745 the player was still in the introduction at game frame 70. The following 120 fields produced zero normal outdoor updates. Rejected the build and restored the working compiler flags. Its empty timing window cannot establish a speedup.
+3. **Compiler inlining across the outdoor translation units.** The US audit lists 297 directly called 2–4-line C functions and 87 with indirect-call evidence. Stored callback addresses need a callable entry. Compiled every outdoor C unit with IDO's interprocedural optimizer (`-O3`). IDO reordered the overlay's entry procedure, so the test image used a tail jump at the shared entry address. For the 127 audited outdoor definitions with 2–4 body lines and a retail direct caller, outdoor JAL sites dropped from 657 to 470. This includes ordinary compiler optimization and only counts calls within the outdoor overlay. At VI 2745 the player was still in the introduction at game frame 70. The following 120 fields produced zero normal outdoor updates. Rejected the build and restored the working compiler flags. Its empty timing window cannot establish a speedup.
 
 4. **Terrain lighting during arrival.** Hoisted the fade cosine out of the 19 by 19 cell loop, reused identical normal and water-side lighting factors within each rebuild, and visited the 64 marked tiles once. The arrival median went from 47.245 ms after deletion to 43.516 ms. The corresponding retail replay took 49.282 ms. The landing median was 32.251 ms, where the rebuild had zero calls. Retained for the arrival workload.
 5. **Terrain visibility.** Cached exact point-test results, moved the wrapped squared-distance rejection before the angle calculation and short-circuited the rectangle tests in their original order. At landing the median was 31.904 ms, with 671.1 triangles per update. Arctangent helper calls fell from 777 to 466 per update compared with the lighting build. The point helper's own cost increased. An earlier capture with an identical ROM hash was a stale-object rebuild and was discarded. The repeated run used a distinct ROM and map.
@@ -94,6 +113,8 @@ The retail and experiment 24 screenshots differed at the final VI of the moving 
 26. **Vehicle-to-alien collision scans.** Limited the descending search to occupied slots when the level's type-zero definition excludes collisions with empty slots. Levels permitting collisions with flagged empty slots retain the full scan. At landing, collision self time fell from 0.359 to 0.020 ms per update and CPU preparation from 26.688 to 26.066 ms. During held-forward movement the corresponding times fell from 0.338 to 0.016 ms and from 28.869 to 28.389 ms. Both builds emitted 697.0 triangles per moving update.
 
 27. **Share terrain mesh calculations across rows and columns.** Computed each of the 18 axis positions, edge blends, ring neighbors and texture coordinates once. The mesh still samples live tile heights, lighting, water materials and wave phases. A host differential test compiled both C routines and matched all 16 bytes of 663,552 vertices across 2,048 grids, including negative scroll, wrapping and all five levels. Relative to experiment 26, median preparation fell from 26.066 to 25.423 ms at landing and from 28.389 to 27.930 ms during movement. Landing mesh self time fell from 0.242 to 0.192 ms. The moving replay ended at the retail player coordinates, −5739/−7936. On the best-aligned pairs of the last eight fields, the landing and moving images matched retail byte for byte below scanline 64. Across the whole images, 99.89% and 99.92% of pixels respectively agreed within four levels in each color channel.
+
+28. **Graphics completion and display cadence.** Read the game's second CP0 timer on each field, from graphics submission to the scheduler receiving the completion message. At Greece landing the median was 50.559 ms in retail and 49.960 ms on the branch. During movement it was 49.685 and 49.867 ms respectively. The timer includes scheduling and overlaps CPU work on other frames. It cannot measure the rasterizer alone. The RSP recorded 344,969 active cycles per landing update in retail and 345,776 on the branch, including audio. Landing pipe syncs fell from 553.0 to 536.9, and moving pipe syncs from 548.3 to 531.5. Sampling both timers and the frame counter confirms that the CPU savings increased headroom at the existing display cadence. [Frame coordinator](../src/core/FD80.c)
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
