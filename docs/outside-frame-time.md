@@ -8,6 +8,19 @@ Run the same Greece controller inputs in the local ares N64 core, with Angrylion
 
 The existing Greece profile measured median CPU preparation of 31.95 ms at landing, 49.74 ms during harvester arrival and 41.36 ms in the second road fight. The corresponding half-time targets are 15.98, 24.87 and 20.68 ms. [Greece measurements](greece-outside-performance.md)
 
+## Other outdoor levels
+
+Each test used a disposable copy of the same save fixture for both builds and loaded the level through the game's save menu. The reported window spans 120 NTSC video fields. America and Comet entered dialogue partway through the first attempted captures. Discarded those timings, advanced through the dialogue and verified a complete normal-play window with 40 outdoor updates in each ROM.
+
+| Level | Retail CPU ms | Branch CPU ms | Reduction | Starting player X/Z |
+|---|---:|---:|---:|---|
+| Java | 28.872 | 23.439 | 18.8% | −256 / 26,700 |
+| America | 31.577 | 25.686 | 18.7% | −19,840 / 13,312 |
+| Siberia | 28.170 | 22.907 | 18.7% | 14,412 / 24,576 |
+| Comet | 25.879 | 17.420 | 32.7% | 25,216 / 26,982 |
+
+Player coordinates and sampled actor types and coordinates matched at the start of each paired window. In Java the game-frame counter advanced from 314 to 354 in both builds. The CPU profiler charged 41 entries to the retail update routine and 40 to the branch at the window boundary. These tests cover the start of each outdoor level. Greece has the extended movement and combat coverage.
+
 ## Reproducing a capture
 
 Build the US image from this branch with PowerShell. The wrapper uses the project’s IDO toolchain, links the performance layout and updates the N64 CRC. The local replay driver takes a label and an input ROM, makes a disposable copy, clears the copy’s EEPROM and runs the same VI-timed controller route from power-on.
@@ -72,3 +85,140 @@ At landing, the retail control took **31.799 ms/frame** and the deletion build t
 23. **View-cone planes while moving.** Tested two fixed-point half-plane comparisons with the retail arctangent near either boundary, over unusual wide cones and on wrapped long distances. A host test used the linked retail atan table and SDK sine samples. It matched 3,000,000 point decisions concentrated around the cone edges and 240,000 original point/rectangle pairs with their side effects. In the held-stick replay, arctangent helper calls fell from 480.4 to 99.1 per update, and median CPU preparation fell from 30.240 to 29.068 ms. Both builds ended at the retail position with 697.0 triangles per update. Landing rose from 26.764 to 26.866 ms.
 
 24. **Skip empty tails of the actor table.** Found the last occupied alien slot once at the start of a normal outdoor update. Allocation extends the bound immediately, and overlay entry or another game mode defaults to the entire table. The scanner, projectile eligibility, vehicle targeting, building and category scans retain their original iteration order. The vehicle collision test that also inspects flags on empty slots still checks the full table. The first build attempt exposed a missing type declaration in the scanner include order. Corrected it and rebuilt. Landing fell from 26.866 to 26.688 ms and held-forward movement from 29.068 to 28.869 ms. Category rebuilding fell from 0.175 to 0.013 ms of exclusive CPU time per landing update. Java and Siberia reached their retail spawn coordinates and actor types.
+
+25. **Full-frame timing and rendered-image alignment.** Captured ares flame-chart timestamps at outdoor function boundaries. Across 39 complete landing updates, scene drawing took a median 14.229 ms from entry to player control. Terrain drawing accounted for 5.824 ms. The vehicle update between `func_80113CEC_122C9C` and `func_80112F98_121F48` occupied 6.740 ms. During movement those intervals were 16.859, 7.558 and 6.264 ms respectively. These elapsed intervals include preemptions. The two largest intervals led to the next experiments.
+
+The retail and experiment 24 screenshots differed at the final VI of the moving window despite equal player coordinates. Capturing each of the last eight fields showed why field selection matters. Retail field 112 and branch field 113 matched exactly below the top 64 scanlines, and 99.92% of the complete pixels agreed within four channel levels. At landing, retail field 114 and branch field 115 also matched exactly below the top 64 scanlines. HUD pixels differed. These pairs validate the rendered terrain and visible actors in those specific frames.
+
+<details>
+<summary>Greece controller trace used by the cold replay</summary>
+
+`go` holds the indicated stick X, stick Y and button for the requested number of NTSC video fields. A minus sign releases the buttons. `prof` releases the controller, profiles the requested number of fields and labels the window. For the held-forward test, profile the first 120-field movement immediately after `baseline2`, keeping the Y axis at −32,000. The approach window contains dialogue and is excluded from timing comparisons.
+
+```text
+go 300 0 0 -
+go 250 0 0 -
+go 10 0 0 Start
+go 90 0 0 -
+go 10 0 0 Start
+go 80 0 0 -
+go 12 0 0 Start
+go 45 0 0 -
+go 12 0 0 Start
+go 60 0 0 -
+go 12 0 0 A
+go 60 0 0 -
+go 10 0 0 A
+go 35 0 0 -
+go 10 0 0 Start
+go 45 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 5 0 0 A
+go 6 0 0 -
+go 15 0 0 Start
+go 50 0 0 -
+go 10 0 0 A
+go 100 0 0 -
+go 10 0 0 Start
+go 100 0 0 -
+go 8 0 0 Start
+go 120 0 0 -
+go 8 0 0 A
+go 90 0 0 -
+go 10 0 0 Start
+go 600 0 0 -
+go 8 0 0 A
+go 35 0 0 -
+go 8 0 0 A
+go 40 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 6 0 0 A
+go 12 0 0 -
+go 135 0 0 -
+go 10 0 0 A
+go 100 0 0 -
+go 15 0 0 -
+prof 120 baseline2
+go 120 0 -32000 -
+go 75 32000 0 -
+go 220 0 -32000 -
+go 15 -22000 -22000 -
+go 790 0 -32000 -
+prof 90 approach
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 520 0 -32000 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+go 8 0 0 A
+go 14 0 0 -
+prof 90 warningEnd
+go 52 -32000 0 -
+go 155 0 -32000 -
+prof 120 combat
+prof 120 combat2
+go 105 0 -32000 Z
+prof 180 close
+go 320 0 0 Z
+prof 120 aftermath
+go 180 0 0 -
+prof 180 cleared
+```
+
+</details>
