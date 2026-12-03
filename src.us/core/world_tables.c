@@ -46,7 +46,7 @@ const Unk8003E000 D_8003E000_3EC00[5][6] = {
 	},
 };
 
-/* The first link count aliases the final halfword of the spawn table. */
+/* Link counts for levels 1 through 5, followed by padding. */
 const s16 D_8003E0F0_3ECF0[6] = {4, 5, 5, 5, 1, 0};
 
 /* Gate state lives in writable N64 RAM; the alias preserves runtime access. */

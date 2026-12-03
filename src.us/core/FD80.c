@@ -2,7 +2,6 @@
 #include "common.h"
 #include "core/linker_symbols.h"
 #include "core/rsp_data.h"
-#include "libultra/vidata.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/AD60.h"
 #include "overlay_gameplay/entry.h"
@@ -71,11 +70,11 @@ void func_8000EFB8_FBB8(void *arg0) {
 	osCreateViManager(OS_PRIORITY_VIMGR);
 	if (osTvType == 0) {
 		func_8000EF98_FB98();
-		osViSetMode(&D_80035B30_36730);
+		osViSetMode(&osViModeTable[16]);
 	} else if (osTvType == 2) {
-		osViSetMode(&D_80035F90_36B90);
+		osViSetMode(&osViModeTable[30]);
 	} else {
-		osViSetMode(&D_800356D0_362D0);
+		osViSetMode(&osViModeTable[2]);
 	}
 	osViSwapBuffer(D_80267080);
 	D_80067538.next = NULL;
@@ -256,7 +255,7 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_80068098 = 1.0f;
 	setVideoInterfaceXSize(0x140);
 	setVideoInterfaceYSize(0xF0);
-	D_80035B5C_3675C = 0x400;
+	osViModeTable[16].fldRegs[0].yScale = 0x400;
 	osViBlack(1);
 	D_80068080 = 4;
 
@@ -331,12 +330,12 @@ void func_8000F6B0_102B0(void *arg0) {
 					if (D_80068080 == 0) {
 						osSyncPrintf("black screen off\n");
 						osViBlack(0);
-						D_80035B5C_3675C = 0x36D;
+						osViModeTable[16].fldRegs[0].yScale = 0x36D;
 						osViSetYScale(videoInterfaceYScale);
 						D_8006807C = 0;
 					} else {
 						osSyncPrintf("black screen on\n");
-						D_80035B5C_3675C = 0x400;
+						osViModeTable[16].fldRegs[0].yScale = 0x400;
 						osViSetYScale(1.0f);
 						osViBlack(1);
 					}

@@ -1441,7 +1441,7 @@ void func_80014180_14D80(s8 arg0)
 {
 	if (D_8006AB88) {
 		arg0 /= 3.0f;
-		func_800153D8_15FD8(D_80033A68_34668[currentLevel][arg0]);
+		func_800153D8_15FD8(D_80033A88_34688[currentLevel - 1][arg0]);
 	}
 }
 
@@ -1456,7 +1456,7 @@ void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2) {
 
 	if (D_8006AB88 != 0) {
 		func_80014A3C_1563C((s32) &sp24, 0xC4, 0, 0,
-			sp24 = (f32)D_80032D88_33988 + ((f32) arg1 / 1100.0f));
+			sp24 = D_80032A78_33678[0xC4] + ((f32) arg1 / 1100.0f));
 	}
 }
 
@@ -1470,7 +1470,7 @@ s32 func_80014278_14E78(void)
 	{
 		return -1;
 	}
-	soundId = D_80032EB8_33AB8[currentLevel][D_80052B34->unk1A].unk2;
+	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->unk1A].unk2;
 	if (soundId == -1)
 	{
 		return -1;

@@ -617,7 +617,7 @@ void func_800FB504_10A4B4(void)
 		{
 			if (aimMask)
 			{
-				controllerCurve = D_8004758A;
+				controllerCurve = currentControllerStates[0].stick_x;
 				controllerCurve = (controllerCurve * controllerCurve * controllerCurve) >> 8;
 				pitchClamp -= controllerCurve;
 			}
@@ -626,7 +626,7 @@ void func_800FB504_10A4B4(void)
 				pitchClamp = 0;
 			}
 
-			targetDist = D_8004758B;
+			targetDist = currentControllerStates[0].stick_y;
 			targetDist = (targetDist * targetDist * targetDist) >> 9;
 			if (D_80031420_32020 & 4)
 			{

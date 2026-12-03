@@ -1799,8 +1799,6 @@ D_8013D596_14C546 = 0x8013D5C6;
 D_8013D733_14C6E3 = 0x8013D763;
 D_8013D786_14C736 = 0x8013D7B6;
 D_8013D8C6_14C876 = 0x8013D8F6;
-D_8013D960_14C910 = 0x8013D990;
-D_8013D978_14C928 = 0x8013D9A8;
 D_8013DAB6_14CA66 = 0x8013DAE6;
 D_8013E438_14D3E8 = 0x8013E468;
 debugCameraDistanceX = 0x8013E468;
@@ -1821,7 +1819,6 @@ D_801409F0_Read = 0x80140A20;
 D_801409F0_Shift = 0x80140A20;
 D_801409F0_Update = 0x80140A20;
 D_80140B03_14FAB3 = 0x80140B33;
-D_80140C38_14FBE8 = 0x80140C68;
 D_80140C7E_14FC2E = 0x80140CAE;
 D_80140C84_W = 0x80140CB4;
 D_80140CF8_14FCA8 = 0x80140D28;
@@ -4654,28 +4651,9 @@ eu_D_802566D4 = 0x802566D4;
 eu_D_802566E8 = 0x802566E8;
 eu_D_802571B8 = 0x802571B8;
 eu_D_80257A4C = 0x80257A4C;
-D_80032D88_33988 = D_80032A78_33678 + 0x310;
-D_80032EB8_33AB8 = D_80032A78_33678 + 0x440;
-D_80033A68_34668 = D_800330B0_33CB0 + 0x9B8;
 D_80033A74_34674 = D_800330B0_33CB0 + 0x9C4;
-D_80033DBA_349BA = D_80033CC0_348C0 + 0xFA;
-D_80033EB4_34AB4 = D_80033CC0_348C0 + 0x1F4;
-D_80033FAE_34BAE = D_80033CC0_348C0 + 0x2EE;
-D_800340A8_34CA8 = D_80033CC0_348C0 + 0x3E8;
-D_800341A2_34DA2 = D_80033CC0_348C0 + 0x4E2;
-D_800344B4_350B4 = D_800344B0_350B0 + 4;
-D_80034C44_35844 = D_80034C40_35840 + 4;
-D_80034D0C_3590C = D_80034D08_35908 + 4;
-D_800356D0_362D0 = osViModeTable + 0xA0;
-D_80035B30_36730 = osViModeTable + 0x500;
-D_80035B5C_3675C = osViModeTable + 0x52C;
-D_80035F90_36B90 = osViModeTable + 0x960;
 D_8004758A = currentControllerStates + 2;
 D_8004758B = currentControllerStates + 3;
-D_800942C0_64770 = D_800942B8_64768 + 0x8;
-D_8013D960_14C910 = D_8013D958_14C908 + 0x8;
-D_8013D978_14C928 = D_8013D970_14C920 + 0x8;
-D_80140C38_14FBE8 = D_80140C30_14FBE0 + 0x8;
 
 /* Aliases that the shared C names and the US link script defines. */
 D_80140CF8_Reset = D_80140CF8_14FCA8;
@@ -4783,7 +4761,6 @@ D_800D6D8A = 0x800D78EA;
 
 currentFrontendState = 0x80094E9C;
 D_80048024 = 0x80048054;
-D_8003E0EE_3ECEE = 0x8003E11E;
 
 D_8015EA28_Read = D_8015EA28;
 
@@ -4848,16 +4825,16 @@ D_8014ED56_Write = D_8014ED56;
 D_8014EDDE = D_8014EDDC + 2;
 D_8014F1E0_Set = D_8014F1E0;
 
-/* Loader asset banks packed in the unknown ROM segment. */
-hudIconsRomStart = _unknownSegmentRomStart + 0x4AA40;
-greeceInsideLayoutsRomStart = _unknownSegmentRomStart + 0x53AC0;
-introModelsRomStart = _unknownSegmentRomStart + 0x10E5C0;
-detailedAdamModelRomStart = _unknownSegmentRomStart + 0x1BC600;
-generalGameplayModelsRomStart = _unknownSegmentRomStart + 0x1D1080;
-itemModelsRomStart = _unknownSegmentRomStart + 0x22B720;
-greeceModelsRomStart = _unknownSegmentRomStart + 0x24A3D0;
-miscInteriorModelsRomStart = _unknownSegmentRomStart + 0x4622A0;
-greeceInteriorModelsRomStart = _unknownSegmentRomStart + 0x474A80;
+/* Regional loader asset banks. */
+hudIconsRomStart = _hud_iconsSegmentRomStart;
+greeceInsideLayoutsRomStart = _greece_inside_layoutsSegmentRomStart;
+introModelsRomStart = _intro_modelsSegmentRomStart;
+detailedAdamModelRomStart = _detailed_adam_modelSegmentRomStart;
+generalGameplayModelsRomStart = _general_gameplay_modelsSegmentRomStart;
+itemModelsRomStart = _item_modelsSegmentRomStart;
+greeceModelsRomStart = _greece_modelsSegmentRomStart;
+miscInteriorModelsRomStart = _misc_interior_modelsSegmentRomStart;
+greeceInteriorModelsRomStart = _greece_interior_modelsSegmentRomStart;
 animationDataRomStart = _animation_dataSegmentRomStart;
 audioBankControlRomStart = _audio_bank_controlSegmentRomStart;
 audioSamplesRomStart = _audio_samplesSegmentRomStart;
@@ -4866,22 +4843,21 @@ audioBankControlRomEnd = _audio_bank_controlSegmentRomEnd;
 /* Segment 3 addresses consumed by the animation DMA and graphics code. */
 cutsceneCameraRecordsSegAddr = 0x03000000 + (_cutscene_camera_recordsSegmentRomStart - animationDataRomStart);
 dialoguePortraitsSegAddr = 0x03000000 + (_dialogue_portraitsSegmentRomStart - animationDataRomStart);
-dialoguePortraitPaletteSegAddr = dialoguePortraitsSegAddr + 0x1400;
-javaModelsRomStart = _unknownSegmentRomStart + 0x2AD230;
-americaModelsRomStart = _unknownSegmentRomStart + 0x31F470;
-siberiaModelsRomStart = _unknownSegmentRomStart + 0x390230;
-cometModelsRomStart = _unknownSegmentRomStart + 0x400420;
-bossModelsRomStart = _unknownSegmentRomStart + 0x4412F0;
-greeceInteriorTexturesRomStart = _unknownSegmentRomStart + 0x4B74D0;
-javaInteriorModelsRomStart = _unknownSegmentRomStart + 0x4C9BB0;
-javaInteriorTexturesRomStart = _unknownSegmentRomStart + 0x50C030;
-americaInteriorModelsRomStart = _unknownSegmentRomStart + 0x516A50;
-americaInteriorTexturesRomStart = _unknownSegmentRomStart + 0x55C4A0;
-siberiaInteriorModelsRomStart = _unknownSegmentRomStart + 0x568AD0;
-siberiaInteriorTexturesRomStart = _unknownSegmentRomStart + 0x5AA400;
+javaModelsRomStart = _java_modelsSegmentRomStart;
+americaModelsRomStart = _america_modelsSegmentRomStart;
+siberiaModelsRomStart = _siberia_modelsSegmentRomStart;
+cometModelsRomStart = _comet_modelsSegmentRomStart;
+bossModelsRomStart = _boss_modelsSegmentRomStart;
+greeceInteriorTexturesRomStart = _greece_interior_texturesSegmentRomStart;
+javaInteriorModelsRomStart = _java_interior_modelsSegmentRomStart;
+javaInteriorTexturesRomStart = _java_interior_texturesSegmentRomStart;
+americaInteriorModelsRomStart = _america_interior_modelsSegmentRomStart;
+americaInteriorTexturesRomStart = _america_interior_texturesSegmentRomStart;
+siberiaInteriorModelsRomStart = _siberia_interior_modelsSegmentRomStart;
+siberiaInteriorTexturesRomStart = _siberia_interior_texturesSegmentRomStart;
 /* The loader skips the first 12 bytes of the Comet interior model bank. */
-cometInteriorModelsRomStart = _unknownSegmentRomStart + 0x5B4710;
-cometInteriorTexturesRomStart = _unknownSegmentRomStart + 0x5C3ED0;
+cometInteriorModelsRomStart = _comet_interior_modelsSegmentRomStart;
+cometInteriorTexturesRomStart = _comet_interior_texturesSegmentRomStart;
 
 /* Shared blank menu label in AAA70.c rodata. */
 D_801426B8_151668 = D_801426E8_1521C8;

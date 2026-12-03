@@ -603,12 +603,12 @@ void func_80070CC4_41174(void)
 	s32 playAltMoveSfx = 0;
 	static s16 horizontalRepeatDelay = 0x1E;
 
-	if (D_8004758A < 0x15 && D_8004758A >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
+	if (currentControllerStates[0].stick_x < 0x15 && currentControllerStates[0].stick_x >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
 		D_80094824_64CD4 = 1;
 		horizontalRepeatDelay = 0x1E;
 	}
 
-	if (D_8004758B < 0x15 && D_8004758B >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
+	if (currentControllerStates[0].stick_y < 0x15 && currentControllerStates[0].stick_y >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
 		D_80094828_64CD8 = 1;
 		D_80094830_64CE0 = 0x1E;
 	}
@@ -617,11 +617,11 @@ void func_80070CC4_41174(void)
 	selectedFileIndex = D_800D74A4;
 
 	if (D_80094824_64CD4 || --horizontalRepeatDelay == 0) {
-		if ((D_8004758A < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
+		if ((currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk22;
 				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
-		} else if (D_8004758A >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
+		} else if (currentControllerStates[0].stick_x >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
 			if (selectedFileData->unk23 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk23;
@@ -641,12 +641,12 @@ void func_80070CC4_41174(void)
 	}
 
 	if (D_80094828_64CD8 || (D_80094830_64CE0 = D_80094830_64CE0 - 1) == 0) {
-		if ((D_8004758B >= 0x15 || isButtonNewlyPressed(0, 0x800)) && selectedFileData->unk24 != 0) {
+		if ((currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) && selectedFileData->unk24 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk24;
 				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
 				playAltMoveSfx = 1;
-		} else if (D_8004758B < -0x14 || isButtonNewlyPressed(0, 0x400)) {
+		} else if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			if (selectedFileData->unk25 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk25;
@@ -681,18 +681,18 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 	D_800D74A8 = (D_800D74A4 - arg0) - 1;
 	selectedMissionBefore = D_800D74A4;
 
-	if (D_8004758A < 0x15 && D_8004758A >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
+	if (currentControllerStates[0].stick_x < 0x15 && currentControllerStates[0].stick_x >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
 		D_80094834_64CE4 = 1;
 		horizontalRepeatDelay = 0x1E;
 	}
 
-	if (D_8004758B < 0x15 && D_8004758B >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
+	if (currentControllerStates[0].stick_y < 0x15 && currentControllerStates[0].stick_y >= -0x14 && !isButtonNewlyPressed(0, 0xC00)) {
 		D_80094838_64CE8 = 1;
 		verticalRepeatDelay = 0x1E;
 	}
 
 	if (D_80094834_64CE4 || --horizontalRepeatDelay == 0) {
-		if (D_8004758A < -0x14 || isButtonNewlyPressed(0, 0x200)) {
+		if (currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) {
 			switch (arg1) {
 			case 2:
 					i = 0xD;
@@ -734,7 +734,7 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 			}
 		}
 
-		if (D_8004758A >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
+		if (currentControllerStates[0].stick_x >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
 			switch (arg1) {
 			case 2:
 					i = 0xD;
@@ -778,7 +778,7 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 	}
 
 	if (D_80094838_64CE8 || --verticalRepeatDelay == 0) {
-		if (D_8004758B >= 0x15 || isButtonNewlyPressed(0, 0x800)) {
+		if (currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) {
 			if (arg1 == 0) {
 				D_800D74A4 = 0x48;
 			}
@@ -793,7 +793,7 @@ void func_800710D8_41588(s16 arg0, s16 arg1) {
 			}
 		}
 
-		if (D_8004758B < -0x14 || isButtonNewlyPressed(0, 0x400)) {
+		if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			D_80094838_64CE8 = 0;
 			if (arg1 == 0) {
 				D_800D74A4 = 0x4A;
@@ -4096,8 +4096,8 @@ void DoBootToStartMenuSequence(void) {
 					case 2:
 						func_80007570_8170();
 						D_80047F9C = 5;
-						D_80047F98 = D_8003E0EE_3ECEE[currentLevel];
-						D_80047F94 = D_8003E0EE_3ECEE[currentLevel];
+						D_80047F98 = D_8003E0F0_3ECF0[currentLevel - 1];
+						D_80047F94 = D_8003E0F0_3ECF0[currentLevel - 1];
 						if (currentLevel == LEVEL_COMET) {
 							func_800072CC_7ECC(0x1FULL);
 						}

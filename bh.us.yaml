@@ -841,7 +841,7 @@ segments:
       - [0x376290, bin, overlay_level/comet/comet_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
       - [0x3767B8, bin, Padding_0x3767B8]
 
-  - name: unknown
+  - name: hud_icons
     type: bin
     start: 0x3767C0
     subsegments:
@@ -851,6 +851,10 @@ segments:
       - [0x37EB8C, bin, japanese_and_english_font_palette] # MIO0
       - [0x37EBD0, bin, message_alert_icons] # MIO0 "E" in circle - multiple frames
       - [0x37F5E4, bin, message_alert_icons_palette] # MIO0
+  - name: greece_inside_layouts
+    type: bin
+    start: 0x37F840
+    subsegments:
       - [0x37F840, bin, greece_inside_layouts] #  0x100 in size each.
       # Position reflects door number from building instances
       #  0x100 in size each
@@ -985,8 +989,12 @@ segments:
       - [0x438D34, bin, alien_hivemind_palette] # MIO0
       - [0x438F80, bin, tortured_daisy_portrait] # MIO0
       - [0x43A0EC, bin, tortured_daisy_palette] # MIO0
-      - [0x43A340, bin, intro_models] # This might actually be multiple chunks?
-      - [0x4EBF80, bin, detailed_adam_model] # and more?
+  - [0x43A340, bin, intro_models] # This might actually be multiple chunks?
+  - [0x4EBF80, bin, detailed_adam_model] # and more?
+  - name: general_gameplay_models
+    type: bin
+    start: 0x500A00
+    subsegments:
       - [0x500A00, bin, general_gameplay_models]
 #        - [0x500A00, 0x501900, "bin", "textures"]
 #        - [0x501900, 0x504100, "bin", "alpha_one"]
@@ -1014,7 +1022,10 @@ segments:
 # 0x541980 Adam driving model
 # 0x54CA20 signpost
 # 0x552E40 Alpha 1 hovercraft
-
+  - name: item_models
+    type: bin
+    start: 0x55B0A0
+    subsegments:
       - [0x55B0A0, bin, item_models] # item textures, then models
 #        - [0x5610A0, 0x5612E0, "bin", "weapon_crystal"] // 0F006140
 #        - [0x, 0x, "bin", "alien_artifact"] // 0F006758?
@@ -1058,6 +1069,10 @@ segments:
 #        - [0x, 0x, "bin", "kris_hilt"] // 0F01E358
 #        - [0x, 0x, "bin", "kris_handle"] // 0F01E588
 #        - [0x5796B0, 0x579D48, "rua_rua_idol"] // 80311500 0F01EA70
+  - name: greece_models
+    type: bin
+    start: 0x579D50
+    subsegments:
       - [0x579D50, bin, greece_models]
 #        - [0x579D50, 0x5838F0, "bin", "textures"] // I4 format
 #        - [0x5838F0, 0x584210, "bin", "watergate_structure"]
@@ -1088,6 +1103,10 @@ segments:
 #        - [0x594708, 0x595848, "bin", "house_two_blue_roofs"]
 #        - [0x595848, 0x596100, "bin", "broken_column"]
 #        - [0x596100, 0x597350, "bin", "bridge_end"] # Strange. Includes own texture
+  - name: java_models
+    type: bin
+    start: 0x5DCBB0
+    subsegments:
       - [0x5DCBB0, bin, UNMAPPED_0x5DCBB0]
 #    5dcbb0                Java model bank
 #        63d1b0                Start of Kubelwagon display-list
@@ -1096,17 +1115,22 @@ segments:
 #    6bfbb0                Siberia model bank
 #    72fda0                Comet model bank
 #    770c70                Boss monsters model bank
-      - [0x791C20, bin, misc_interior_models]
-      - [0x7A4400, bin, greece_interior_models]
-      - [0x7E6E50, bin, greece_interior_textures] # MIO0
-      - [0x7F9530, bin, java_interior_models]
-      - [0x83B9B0, bin, java_interior_textures] # MIO0
-      - [0x8463D0, bin, america_interior_models]
-      - [0x88BE20, bin, america_interior_textures] # MIO0
-      - [0x898450, bin, siberia_interior_models]
-      - [0x8D9D80, bin, siberia_interior_textures] # MIO0
-      - [0x8E4084, bin, comet_interior_models]
-      - [0x8F3850, bin, comet_interior_textures] # MIO0
+  - [0x64EDF0, bin, america_models]
+  - [0x6BFBB0, bin, siberia_models]
+  - [0x72FDA0, bin, comet_models]
+  - [0x770C70, bin, boss_models]
+  - [0x791C20, bin, misc_interior_models]
+  - [0x7A4400, bin, greece_interior_models]
+  - [0x7E6E50, bin, greece_interior_textures] # MIO0
+  - [0x7F9530, bin, java_interior_models]
+  - [0x83B9B0, bin, java_interior_textures] # MIO0
+  - [0x8463D0, bin, america_interior_models]
+  - [0x88BE20, bin, america_interior_textures] # MIO0
+  - [0x898450, bin, siberia_interior_models]
+  - [0x8D9D80, bin, siberia_interior_textures] # MIO0
+  # The 12-byte Comet bank header at 0x8E4084 precedes the DMA payload.
+  - [0x8E4090, bin, comet_interior_models]
+  - [0x8F3850, bin, comet_interior_textures] # MIO0
   - [0x8F4960, bin, animation_data]
   - [0x94D3A0, bin, cutscene_camera_records]
   # Five 0x1600-byte portraits: Daisy, Black Adam, Robot Helper, Tortured Daisy, Greece Pilot.

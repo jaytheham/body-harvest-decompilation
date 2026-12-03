@@ -3406,7 +3406,7 @@ void DrawShieldWalls(void) {
 	gfx->words.w1 = 0;
 	gDPSetCombineMode(D_8005BB2C++, G_CC_BLENDPE, G_CC_BLENDPE);
 	level = currentLevel;
-	linkCount = D_8003E0EE_3ECEE[level] * 8;
+	linkCount = D_8003E0F0_3ECF0[level - 1] * 8;
 	texScale = 0.4;
 	for (i = 0; i < linkCount; i++) {
 		p0Index = D_801479B0_156960[level - 1][i].startIdx;
@@ -3591,7 +3591,7 @@ void DrawShieldWalls(void) {
 				}
 			}
 			level = currentLevel;
-			linkCount = D_8003E0EE_3ECEE[level] * 8;
+			linkCount = D_8003E0F0_3ECF0[level - 1] * 8;
 		}
 	}
 

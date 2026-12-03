@@ -952,7 +952,7 @@ void func_8007AAEC_89A9C(void)
 		if (vehicle != NULL)
 		{
 			osSyncPrintf("Object %d\n", vehicle - vehicleInstances);
-			osSyncPrintf("Type %s\n", D_800344B4_350B4[vehicleTypes[vehicle->unk1A].unk18].name);
+			osSyncPrintf("Type %s\n", D_800344B0_350B0[vehicleTypes[vehicle->unk1A].unk18].name);
 			osSyncPrintf("Posn %d,%d,%d\n", (s32)vehicle->unk0, vehicle->unk2, vehicle->unk4);
 			osSyncPrintf("Orien %d,%d,%d\n", (s32)vehicle->unk6, vehicle->unkA, vehicle->unk8);
 			osSyncPrintf("Direction %d\n", (s32)vehicle->unkE);
@@ -2603,7 +2603,7 @@ s32 func_8007F0E8_8E098(u8 arg0, u8 arg1, u8 arg2) {
 							return 1;
 						}
 					} else if (D_8014ECD8 == vehIndex) {
-						osSyncPrintf("Vehicle %s force offscreen %s\n", D_800344B4_350B4[vehicleTypes[vehicleInstances[vehIndex].unk1A].unk18].name, alienTypes[typeIndex].unk18);
+						osSyncPrintf("Vehicle %s force offscreen %s\n", D_800344B0_350B0[vehicleTypes[vehicleInstances[vehIndex].unk1A].unk18].name, alienTypes[typeIndex].unk18);
 						alienInstances[arg0].unk47 |= 0x80;
 					} else {
 						D_8014ECD8 = vehIndex;
