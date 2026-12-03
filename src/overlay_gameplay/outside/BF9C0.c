@@ -2774,6 +2774,7 @@ void DrawTileBuffer(u8 arg0)
 		Vtx *row;
 	} vertices;
 	u8 tileZ;
+	u8 activePalette = 0;
 	s16 visibleCount;
 	s16 culledCount;
 
@@ -2837,21 +2838,23 @@ void DrawTileBuffer(u8 arg0)
 				bottom = (row == tileSize) ? (mapZ % 4) + 1 : tileSize;
 
 				tileX = (u32)firstTileX + column;
-				palette = (*textureRow)[tileX];
-				palette &= 0xF;
-				gDPLoadTLUT_pal256(D_8005BB2C++, K0_TO_PHYS(&D_80254E80[palette * 512]));
-				gfx = D_8005BB2C++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
-
 				tile = (*textureRow)[tileX];
-				/* The zero products here and in the cull call preserve IDO register allocation. */
-				if (((tile & 0xF0) + (u32)tile * 0 + (u32)&(*textureRow)[tileX] * 0) != 0xF0)
+				if ((tile & 0xF0) != 0xF0)
 				{
 					(*textureRow)[tileX] = tile + 0x10;
 				}
 				gfx = D_8005BB2C++; gfx->words.w0 = (u32)G_CLEARGEOMETRYMODE << 24; gfx->words.w1 = G_LIGHTING;
-				if (func_800B960C_C85BC((s16)(((tileX << 10) + (u32)tileX * 0) + 0x8000),
+				if (func_800B960C_C85BC((s16)((tileX << 10) + 0x8000),
 				                       (s16)((tileZ << 10) + 0x8000), 0x400, 0x400) != 0)
 				{
+					/* A 32x64 CI8 texture occupies the lower half of TMEM.
+					 * The upper-half TLUT survives the ground texture loads. */
+					palette = tile & 0xF;
+					if (palette != activePalette) {
+						gDPLoadTLUT_pal256(D_8005BB2C++, K0_TO_PHYS(&D_80254E80[palette * 512]));
+						gDPLoadSync(D_8005BB2C++);
+						activePalette = palette;
+					}
 					visibleCount += 1;
 					func_800B604C_C4FFC(vertices.column, left, top, right, bottom,
 					                   (u16)((u16)(tileX * 4 + ((tileZ & 0x3F) * 0x400)) + top * 0x100) + left,
