@@ -250,6 +250,8 @@ CFLAGS += $(INCLUDE_CFLAGS)
 CHECK_WARNINGS := -Wall -Wextra -Wno-format-security -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-variable -Wno-missing-braces -Wno-int-conversion
 # CHECK_WARNINGS += -Wdouble-promotion
 CC_CHECK := $(HOSTCC) $(HOSTCC_CHECK_FLAGS) -fsyntax-only -fno-builtin -fsigned-char -std=gnu90 $(CHECK_WARNINGS) $(INCLUDE_CFLAGS) $(DEFINES)
+CC_DEPFLAGS = -MMD -MP -MF $@.d -MT $@
+-include $(addprefix $(BUILD_DIR)/,$(addsuffix .o.d,$(C_FILES)))
 
 -include $(SRC_DIR)/libultra/compiler_flags.mk
 
@@ -346,10 +348,9 @@ $(TARGET).elf: $(LD_SCRIPT) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FIL
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
 ifndef PERMUTER
-$(GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c include/functions.h include/variables.h include/structs.h \
-		include/functions.$(VERSION).h include/variables.$(VERSION).h include/structs.$(VERSION).h \
+$(GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c Makefile \
 		$(ASM_PROCESSOR_STAMP) $(ASM_PROCESSOR_DIR)/asm_processor.py
-	$(call RUN,$(CC_CHECK) $<)
+	$(call RUN,$(CC_CHECK) $(CC_DEPFLAGS) $<)
 	$(PRINT) "[$(YELLOW) syntax $(NO_COL)] $<\n"
 	@$(ASM_PROCESSOR) $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
 	$(call RUN,$(CC) -c $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) $(MIPSISET) -o $@ $(BUILD_DIR)/$<)
@@ -359,8 +360,8 @@ $(GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c include/functions.h include/varia
 endif
 
 # non asm-processor recipe
-$(BUILD_DIR)/%.c.o: %.c
-	$(call RUN,$(CC_CHECK) $<)
+$(BUILD_DIR)/%.c.o: %.c Makefile
+	$(call RUN,$(CC_CHECK) $(CC_DEPFLAGS) $<)
 	$(PRINT) "[$(YELLOW) syntax $(NO_COL)]  $<\n"
 	$(call RUN,$(CC) -c $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) $(MIPSISET) -o $@ $<)
 	$(if $(filter -mips3,$(MIPSISET)),$(call RUN,$(PYTHON) tools/set_o32abi_bit.py $@))

@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "core/12C80.h"
 #include "core/1050.h"

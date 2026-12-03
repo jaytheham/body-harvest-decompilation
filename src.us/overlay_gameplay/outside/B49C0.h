@@ -18,4 +18,22 @@ s32 func_800A8E18_B7DC8(u32);
 void func_800A9238_B81E8(void);
 void func_800A92B0_B8260(void);
 
+extern Gfx D_5046250[];
+extern Gfx D_5046470[];
+extern Gfx D_50468F0[];
+extern u8 D_8013D894_14C844; // Beacon warp destination
+extern PowerupItem D_8014F6D0[0x10]; // pool with 16 slots for pickup items like big/small hearts and alpha 1 ammo
+extern s32 D_8014F7F4;
+extern Unk80052B40 D_8014F7F8;
+extern s16 D_8014F7FA;
+extern u8 D_8014F7FE;
+extern s32 D_8014F800;
+extern s32 D_8014F804;
+extern s16 D_8014F80A;
+extern s16 D_8014F80C;
+extern s32 D_8014F810;
+extern s16 D_8014F812;
+extern LevelBeaconData D_8013D898_14C848;
+extern BeaconColor D_8013D8B0_14C860;
+
 #endif

@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_66AA0.h"
+#include "overlay_gameplay/frontend/data_68FA0.h"
 
 // Frontend data section 0x68FA0-0x7D5A0
 

@@ -1,6 +1,9 @@
 #include <ultra64.h>
 #include <stdarg.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "core/AD60.h"
 #include "core/loader.h"
 #include "core/1050.h"
 

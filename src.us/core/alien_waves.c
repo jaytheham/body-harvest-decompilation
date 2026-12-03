@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/alien_waves.h"
 
 /* Shared wave layouts and boss part spawn offsets. */
 const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {

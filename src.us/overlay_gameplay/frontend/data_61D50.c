@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_61D50.h"
 
 // Frontend string table
 char D_800918A0_61D50[] =

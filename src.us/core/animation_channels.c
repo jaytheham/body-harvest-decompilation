@@ -1,5 +1,8 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "linker/rom_assets.h"
+#include "core/animation_channels.h"
 #include "core/loader.h"
 
 void func_8000C790_D390(Unk80157600 *arg0, s16 *arg1, s32 arg2) {

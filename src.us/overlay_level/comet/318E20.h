@@ -77,5 +77,161 @@ void func_802E4918_328A68(u8 arg0);
 void func_802E4ACC_328C1C(u8 arg0);
 void func_802E4CB4_328E04(u8 arg0);
 
+void func_802D4F4C_31909C(void);
+void func_802D58BC_319A0C(void);
+void func_802D59BC_319B0C(void);
+void func_802D5C40_319D90(void);
+void func_802D5C98_319DE8(void);
+void func_802D5CF0_319E40(void);
+void func_802D5D48_319E98(void);
+void func_802D5DA0_319EF0(void);
+void func_802D5F24_31A074(void);
+void func_802D60B8_31A208(void);
+void func_802D624C_31A39C(void);
+void func_802D63E0_31A530(void);
+void func_802D6428_31A578(void);
+void func_802D6458_31A5A8(void);
+void func_802D6558_31A6A8(void);
+void func_802D657C_31A6CC(void);
+void func_802D659C_31A6EC(void);
+void func_802D6770_31A8C0(void);
+void func_802E1CC0_325E10(u8 arg0);
+void func_802E1324_325474(u8 arg0);
+void func_802E2390_3264E0(u8 arg0);
+int func_802E1EFC_32604C(u8 arg0, u8 arg1);
+int func_802E1AE4_325C34(u8 arg0, u8 arg1);
+int func_802E14F4_325644(u8 arg0);
+int func_802E1274_3253C4(u8 arg0);
+int func_802E1C34_325D84(u8 arg0);
+int func_802E193C_325A8C(u8 arg0);
+void func_802D997C_31DACC(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, f32 arg8);
+void func_802DE7C4_322914(u8 arg0);
+void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4);
+void func_802DDC44_321D94(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
+void func_802DA6D4_31E824(u8 arg0);
+
+extern Unk8014DD50 D_802E5144_329294[];
+extern Unk8014DD50 D_802E5248_329398[];
+extern Unk8014DD50 D_802E52D8_329428[];
+extern Unk8014DD50 D_802E54CC_32961C[];
+extern CometMainPathData D_802E5688_3297D8;
+extern CometFinalPathData D_802E5DF0_329F40;
+extern Unk8014DD50 D_802E6818_32A968[];
+extern Unk8014DD50 D_802E6C38_32AD88[];
+extern Unk8014DD50 D_802E7048_32B198[];
+extern Unk8014DD50 D_802E7150_32B2A0[];
+extern Unk8014DD50 D_802E71D8_32B328[];
+extern Unk8014DD50 D_802E7678_32B7C8[];
+extern u8 D_800481BD[][0x50]; /* AI - alienInstances parent byte, one entry per instance */
+extern u32 D_80051458;
+extern u32 D_800521F0;
+extern s16 D_80256EE2; // 0x80256EE2
+extern u16 D_802571B2; // 0x802571B2
+extern s16 D_802571B8; // 0x802571B8
+extern s32 D_802E4E80_328FD0;
+extern void (*D_802E4E84_328FD4[21])(void);
+extern Unk802E4ED8_entry D_802E4ED8_329028[9];
+extern s32 D_802E4F44_329094[9];
+extern EffectRgb D_802E4F68_3290B8;
+extern SignedWord D_802E4F6C_3290BC;
+extern EffectRgb D_802E4F70_3290C0;
+extern SignedWord D_802E4F74_3290C4;
+extern EffectRgb D_802E4F78_3290C8;
+extern SignedWord D_802E4F7C_3290CC;
+extern EffectRgb D_802E4F80_3290D0;
+extern SignedWord D_802E4F84_3290D4;
+extern CometLandingData D_802E4F88_3290D8;
+extern CometLandingNodes D_802E4FB4_329104;
+extern CometApproachNodes D_802E5058_3291A8;
+extern CometExitNodes D_802E510C_32925C;
+extern Unk8014DD50 *D_802E5140_329290;
+extern Unk8014DD50 *D_802E5234_329384[5];
+extern Unk8014DD50 *D_802E52C8_329418[2];
+extern Unk8014DD50 *D_802E52D0_329420[2];
+extern Unk8014DD50 *D_802E54B8_329608[5];
+extern Unk8014DD50 *D_802E566C_3297BC[7];
+extern Unk8014DD50 *D_802E5920_329A70;
+extern Unk8014DD50 *D_802E5DB8_329F08[14];
+extern Unk8014DD50 *D_802E5EC8_32A018[];
+extern Unk8014DD50 *D_802E67D0_32A920[];
+extern s32 D_802E6810_32A960;
+extern f32 D_802E6814_32A964;
+extern Unk8014DD50 *D_802E6C18_32AD68[8];
+extern Unk8014DD50 *D_802E6D58_32AEA8[2];
+extern Unk8014DD50 *D_802E703C_32B18C[2];
+extern Unk8014DD50 *D_802E7044_32B194[1];
+extern Unk8014DD50 D_802E70C8_32B218[8];
+extern Unk8014DD50 *D_802E7148_32B298[2];
+extern Unk8014DD50 *D_802E7180_32B2D0;
+extern s16 D_802E7184_32B2D4;
+extern Unk802E71B8 D_802E7188_32B2D8;
+extern Unk802E71B8 D_802E7190_32B2E0;
+extern Unk802E71B8 D_802E7198_32B2E8;
+extern Unk802E71B8 D_802E71A0_32B2F0;
+extern Unk802E71B8 D_802E71A8_32B2F8;
+extern Unk802E71B8 D_802E71B0_32B300;
+extern Unk802E71B8 D_802E71B8_32B308;
+extern Unk802E71B8 D_802E71C0_32B310;
+extern Unk802E71B8 D_802E71C8_32B318;
+extern Unk802E71B8 D_802E71D0_32B320;
+extern Unk8014DD50 *D_802E7658_32B7A8[8];
+extern Unk8014DD50 *D_802E79F8_32BB48[4];
+extern Unk802E71B8 D_802E7A08_32BB58;
+extern Unk802E71B8 D_802E7A10_32BB60;
+extern Unk802E71B8 D_802E7A18_32BB68;
+extern Unk802E71B8 D_802E7A20_32BB70;
+extern const char D_802E7A30_32BB80[];
+extern const char D_802E7A40_32BB90[];
+extern const char D_802E7A60_32BBB0[];
+extern const char D_802E7A78_32BBC8[];
+extern const char D_802E7A7C_32BBCC[];
+extern const char D_802E7AA4_32BBF4[];
+extern const char D_802E7AB0_32BC00[];
+extern const char D_802E7AD0_32BC20[];
+extern const char D_802E7AE4_32BC34[];
+extern const f64 D_802E7B00_32BC50[];
+extern const f32 D_802E7B24_32BC74[];
+extern const f64 D_802E7B28_32BC78[];
+extern const f64 D_802E7B30_32BC80[];
+extern const f32 D_802E7B38_32BC88[];
+extern const f64 D_802E7B40_32BC90[];
+extern const f64 D_802E7B90_32BCE0[];
+extern const f64 D_802E7B98_32BCE8[];
+extern const f64 D_802E7BA0_32BCF0[];
+extern const f64 D_802E7BA8_32BCF8[];
+extern const f64 D_802E7BB0_32BD00[];
+extern const f64 D_802E7BB8_32BD08[];
+extern const f64 D_802E7BC0_32BD10[];
+extern const f64 D_802E7BC8_32BD18[];
+extern const f64 D_802E7BD0_32BD20[];
+extern s16 D_802E7C30;
+extern s16 D_802E7C32;
+extern s16 D_802E7C34;
+extern s16 D_802E7C36;
+extern s16 D_802E7C38;
+extern s16 D_802E7C38_R;
+extern s16 D_802E7C3A;
+extern s32 D_802E7C3C;
+extern s16 D_802E7C40;
+extern f32 D_802E7C44;
+extern f32 D_802E7C44_Write;
+extern u8 D_802E7C48[];
+extern s32 D_802E7C50;
+extern s16 D_802E7C52;
+extern s32 D_802E7C54;
+extern s16 D_802E7C58; // 0x802E7C58
+extern s16 D_802E7C5A; // 0x802E7C5A
+extern u8 D_802E7C5C; // 0x802E7C5C
+extern s32 D_802E7C60; // 0x802E7C60
+extern s32 D_802E7C64; // 0x802E7C64
+extern s32 D_802E7C68; // 0x802E7C68
+extern s16 D_802E7C6C; // 0x802E7C6C
+extern u8 D_D040ED0[];
+extern u8 D_D040F10[];
+extern u8 D_D040F50[];
+extern Unk8014DD50 D_802E6D60_32AEB0[12];
+extern Unk8014DD50 *D_802E6E20_32AF70[4];
+extern Unk8014DD50 D_802E6E30_32AF80[32];
+
 #endif
 

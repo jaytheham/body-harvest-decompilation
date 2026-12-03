@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include <stdarg.h>
 #include "common.h"
+#include "overlay_gameplay/outside/mapPlaceNames.h"
 
 /* 801488F0_1578A0: map place names, referenced by mapFocusPoints in weaponData.c. mapPlaceNames itself is in .data,
  * which is not linked. */

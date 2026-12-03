@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/101840_rodata.h"
 
 const ShadowGeometryConstant D_80144D50_153D00 = {0.33};
 

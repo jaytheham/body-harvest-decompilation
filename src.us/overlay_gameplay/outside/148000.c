@@ -1,5 +1,11 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "linker/segmented_assets.h"
+#include "overlay_gameplay/outside/101840.h"
+#include "overlay_gameplay/outside/145D70.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/F9230.h"
 #include "overlay_gameplay/outside/B49C0.h"
 #include "overlay_gameplay/outside/148000.h"
 #include "core/53F0.h"

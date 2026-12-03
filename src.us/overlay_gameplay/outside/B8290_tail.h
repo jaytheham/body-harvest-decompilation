@@ -25,4 +25,6 @@ void AddToHumanKilledCount(s16);
 void IncrementHumanHarvestedCount(void);
 void func_800AE1EC_BD19C(void);
 
+extern u8 D_80158C42;
+
 #endif

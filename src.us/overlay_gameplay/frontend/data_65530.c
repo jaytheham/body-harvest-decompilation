@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_65530.h"
 
 // Frontend camera state
 s32 D_80095080_65530[16] = {

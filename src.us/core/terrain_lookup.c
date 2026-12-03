@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/terrain_lookup.h"
 
 /* Terrain classification lookup used by the core map helpers. */
 const u8 D_8003E460_3F060[960] = {

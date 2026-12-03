@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/camera_curve.h"
 
 /* Player camera response curve. */
 const u8 D_8003E820_3F420[62] = {

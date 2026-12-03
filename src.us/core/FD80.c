@@ -1,6 +1,12 @@
 #define OVERLAY_ENTRY_AS_FUNC
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "core/rsp_data.h"
+#include "libultra/vidata.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "core/AD60.h"
+#include "overlay_gameplay/entry.h"
 #include "core/FD80.h"
 #include "core/53F0.h"
 #include "core/53D0.h"

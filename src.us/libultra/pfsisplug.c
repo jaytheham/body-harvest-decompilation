@@ -6,6 +6,7 @@
 #include "PR/os_internal.h"
 #include "PRinternal/controller.h"
 #include "PRinternal/siint.h"
+#include "pfsisplug.h"
 
 OSPifRam __osPfsPifRam;
 

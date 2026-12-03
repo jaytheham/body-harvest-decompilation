@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_66260.h"
 
 // Frontend camera entries (position/rotation + camera settings)
 FrontendCamEntry D_80095DB0_66260[46] = {

@@ -1,5 +1,9 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_650C0.h"
+#include "overlay_gameplay/frontend/data_65350.h"
+#include "overlay_gameplay/frontend/data_66820.h"
+#include "overlay_gameplay/frontend/data_68FA0.h"
 
 // Frontend data pointers (outside overlay function addresses)
 s32 D_80096370_66820[5] = {

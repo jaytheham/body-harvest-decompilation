@@ -1,0 +1,14 @@
+#ifndef OVERLAY_GAMEPLAY_FRONTEND_LINKER_SYMBOLS_H
+#define OVERLAY_GAMEPLAY_FRONTEND_LINKER_SYMBOLS_H
+
+extern InterfaceItem D_800909B0[42];
+extern s32 D_80094900;
+extern u8 *D_800AED70;
+extern u8 D_800D7970;
+extern u8 D_800D7971;
+extern f32 D_800D7974;
+extern s32* D_800D7A18;
+extern f32 D_800D8510;
+extern Unk800311A0 D_800DE0B0;
+
+#endif

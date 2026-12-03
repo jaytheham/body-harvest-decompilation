@@ -7,7 +7,9 @@
 #include "PR/os_version.h"
 #include "PRinternal/piint.h"
 
-#include "variables.us.h"
+#include "libultra/exceptasm.h"
+#include "libultra/initialize.h"
+#include "libultra/pimgr.h"
 
 OSTime osClockRate;
 s32 osViClock;

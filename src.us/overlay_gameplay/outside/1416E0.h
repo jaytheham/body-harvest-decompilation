@@ -37,4 +37,55 @@ void func_80136214_1451C4(Unk80160080 *arg0);
 void DisplaySignposts(void);
 void func_80136B50_145B00(s32 arg0, s16 arg1);
 
+void func_80135D44(s32, s32, s32, f32);
+
+extern Gfx D_504D1D0[];
+extern s32 D_801600F0;
+extern Vec3f D_801600F8;
+extern s16 D_80160104;
+extern Vec3f D_80160108;
+extern s32 D_80160114;
+extern s16 D_80160118;
+extern s16 D_8016011A;
+extern f32 D_8016011C;
+extern f32 D_80160120;
+extern f32 D_80160124;
+extern f32 D_80160128;
+extern CameraInterpolationStep D_8016012C;
+extern f32 D_80160130;
+extern CameraInterpolationStep D_80160134;
+extern CameraInterpolationStep D_80160138;
+extern s32 D_8016013C;
+extern s32 D_80160140;
+extern s16 D_80160144;
+extern s16 D_80160146;
+extern s16 D_80160148; // AI - cameraRotationVelocity: on-foot camera turn from C-LEFT and C-RIGHT, ramps 320 to 1024 (measured)
+extern s8 D_8016014A; // AI - vehicleCameraViewIndex 0-7: one C-LEFT or C-RIGHT tap is one step (measured)
+extern s32 D_8016014C;
+extern s32 D_80160154;
+extern s32 D_80160158;
+extern s16 D_8016015C;
+extern u8 D_8016015E;
+extern const CameraFadeScale D_801456E8_154698;
+extern const CameraFadeScale D_801456F0_1546A0;
+extern s8 D_8016015F;
+extern s32 D_80160160;
+extern s16 D_80160164;
+extern s16 D_80160166;
+extern s16 D_80160168;
+extern f32 D_80160170;
+extern f32 D_80160174;
+extern f32 D_80160178;
+extern s32 D_8016017C;
+extern s32 D_80160180;
+extern s16 D_80160184;
+extern s32 D_80160188;
+extern s32 D_80160190;
+extern f32 D_80160194; // AI - viewEyeQuarterUnits: the eye in quarter world units, what guLookAt is given (read)
+extern f32 D_80160198;
+extern f32 D_8016019C;
+extern f32 D_801601A0; // AI - viewTargetQuarterUnits: the look-at point in quarter world units (read)
+extern f32 D_801601A4;
+extern f32 D_801601A8;
+
 #endif

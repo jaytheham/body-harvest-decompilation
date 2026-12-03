@@ -1,6 +1,17 @@
 #define OUTSIDE_CFE30_BSS
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "linker/segmented_assets.h"
+#include "overlay_gameplay/outside/101840.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/108BF0.h"
+#include "overlay_gameplay/outside/1312D0.h"
+#include "overlay_gameplay/outside/884C0.h"
+#include "overlay_gameplay/outside/AE0E0.h"
+#include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/buildings.h"
+#include "overlay_gameplay/outside/CFE30.h"
 #include "overlay_gameplay/outside/7F220.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "overlay_gameplay/outside/1416E0.h"

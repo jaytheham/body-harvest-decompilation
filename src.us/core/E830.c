@@ -1,6 +1,10 @@
 #define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_level/linker_symbols.h"
+#include "core/E830.h"
 #include "core/1050.h"
 
 void func_8000DEFC_EAFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

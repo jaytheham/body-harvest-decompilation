@@ -1,4 +1,16 @@
+#ifndef OVERLAY_GAMEPLAY_OUTSIDE_CONSTDATA_H
+#define OVERLAY_GAMEPLAY_OUTSIDE_CONSTDATA_H
+
 #include <ultra64.h>
 #include "common.h"
 
 extern const u16 D_80147F00_156EB0[5][6];
+
+extern Unk80147090Entry_8012B26C D_80147090_156040[];
+extern u8 D_80147098_156048[];
+extern u8 D_801470C0_156070[];
+extern ShieldWallPoint D_801475F0_1565A0[][48];
+extern const ShieldWallLink D_801479B0_156960[5][64];
+extern Unk8014FD30Type D_80147C30_156BE0[][6];
+
+#endif

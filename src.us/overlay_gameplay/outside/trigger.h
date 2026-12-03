@@ -43,4 +43,7 @@ void func_800B0830_BF7E0(s32);
 void func_800B08DC_BF88C(s32);
 s32 func_800B0A00_BF9B0(void);
 
+extern u8 D_8014CFF1[]; // AI - Overlaps D_8014CFF0, weight pair data
+extern s32 D_8014F824;
+
 #endif

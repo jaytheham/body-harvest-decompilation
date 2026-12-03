@@ -5,6 +5,18 @@
 #endif
 #include <ultra64.h>
 #include "common.h"
+#include "core/linker_symbols.h"
+#include "core/world_tables.h"
+#include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/108BF0.h"
+#include "overlay_gameplay/outside/1312D0.h"
+#include "overlay_gameplay/outside/884C0.h"
+#include "overlay_gameplay/outside/AAA70.h"
+#include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/buildings.h"
+#include "overlay_gameplay/outside/CFE30.h"
+#include "overlay_gameplay/outside/FEC70.h"
+#include "overlay_level/america/254410.h"
 #include "overlay_gameplay/outside/missions.h"
 #include "overlay_gameplay/outside/B8290.h"
 #include "overlay_gameplay/outside/B49C0.h"

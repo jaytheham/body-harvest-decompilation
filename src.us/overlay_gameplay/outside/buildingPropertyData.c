@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include <stdarg.h>
 #include "common.h"
+#include "overlay_gameplay/outside/buildings.h"
 
 /* IDO always puts an initialised table that holds an address in .data, even when it is const. The original ROM has
  * this table in the overlay .rodata, so this file holds only such tables and its .data is linked at that place

@@ -17,4 +17,58 @@ void setVideoInterfaceXSize(s32 width);
 void setVideoInterfaceYSize(s32 height);
 void sourceTaggedPrintF(char *arg0, char *arg1, s32 arg2);
 
+extern s16 D_80031B50_32750; // if this is set to 1, cutscenes at start of levels are skippable by holding A or Start; but this is never set in final game
+extern u8 D_80031B58_32758;
+extern Vp D_80031B60_32760[];
+extern s32 D_80031B80_32780;
+extern s32 D_80031B84_32784;
+extern s32 D_8005BB28;
+extern s32 D_8005BB40;
+extern u64 D_8005BB50;
+extern u64 D_8005BF58;
+extern u64 D_8005C760;
+extern u64 D_8005CF68;
+extern u64 D_80064F70;
+extern u64 D_80065F78;
+extern u64 D_80066780;
+extern OSThread D_80067388;
+extern OSThread D_80067538;
+extern OSThread D_800676E8;
+extern OSThread D_80067898;
+extern OSThread D_80067A48;
+extern OSThread D_80067DA8;
+extern OSMesgQueue D_80067FA0;
+extern OSMesgQueue D_80067FB8;
+extern OSMesgQueue D_80067FD0;
+extern OSMesg D_80067FE8;
+extern OSMesg D_80067FEC;
+extern OSMesg D_80067FF0[];
+extern OSMesg D_80068030;
+extern OSMesg D_80068034;
+extern OSMesg D_80068040[];
+extern OSMesgQueue D_80068060;
+extern s32 D_8006807C;
+extern f32 videoInterfaceXScale; // US0x8006808C EU0x800680BC
+extern f32 videoInterfaceYScale; // US0x80068090 EU0x800680C0
+extern f32 D_80068094;
+extern f32 D_80068098;
+extern s32 D_8006809C;
+extern u64 D_80068328;
+extern OSMesg D_8006A7E0[];
+extern OSMesg D_8006A8A8;
+extern OSMesg D_8006A8C8;
+extern OSMesg D_8006A8E8;
+extern OSMesgQueue D_8006A908;
+extern OSMesg D_8006A920[];
+extern BhGfxTask D_8006A940[];
+extern u64 D_80160300[];
+extern u64 D_80160B00[];
+extern u64 D_80161700[];
+extern u64 D_80165700[];
+extern u8 D_801CE710;
+extern s16 FrameBufferB[]; // 0x8028C880
+extern OSMesgQueue __osSiAccessQueue;
+extern s32 __osSiAccessQueueEnabled;
+extern OSMesg siacs_bss_0000;
+
 #endif

@@ -59,4 +59,49 @@ void func_802D56E8_18E1F8(void);
 void StartBlackAdamDestroysBridgeCutscene(void);
 void StartBlackAdamDestroysAirplanesCutscene(void);
 
+extern Unk8014DD50 D_802DDE30_196940[];
+extern u32 D_802DDF18_196A28[];
+extern u32 D_802DE0CC_196BDC[];
+extern u32 D_802DE0F0_196C00[];
+extern u8 D_8004D1B9; // AI - Mission byte (initialized separately from D_8004D1B0)
+extern s16 D_8014D182; // AI - Alias/overlap with random object data
+extern s16 D_80157F76;
+extern s16 D_80157F98;
+extern s16 D_80157F9A;
+extern void (*D_802DDBF4_196704[])(void);
+extern Unk8014DD50 *D_802DDC88_196798;
+extern Unk8014DD50 *D_802DDCD0_1967E0;
+extern s32 D_802DDCD8_1967E8;
+extern Unk8014DD50 D_802DDCF8_196808[];
+extern Unk8014DD50 *D_802DDE18_196928;
+extern Unk8014DD50 *D_802DDE24_196934;
+extern Unk8014DD50 *D_802DDF00_196A10;
+extern Unk8014DD50 *D_802DDF0C_196A1C;
+extern Unk8014DD50 *D_802DE0A8_196BB8;
+extern Unk8014DD50 *D_802DE0B4_196BC4;
+extern Unk8014DD50 *D_802DE0C0_196BD0;
+extern Unk8014DD50 *D_802DE25C_196D6C;
+extern Unk8014DD50 *D_802DE268_196D78;
+extern Unk8014DD50 *D_802DE274_196D84;
+extern u8 D_802DE280_196D90[];
+extern const f64 D_802DE400_196F10[];
+extern const f32 D_802DE408_196F18[];
+extern const f64 D_802DE410_196F20[];
+extern const f64 D_802DE418_196F28[];
+extern const f64 D_802DE420_196F30[];
+extern const f64 D_802DE428_196F38[];
+extern const f64 D_802DE430_196F40[];
+extern const f32 D_802DE438_196F48[];
+extern const f32 D_802DE43C_196F4C[];
+extern s16 D_802DE460; // only used during Greece airport training mission
+extern s16 D_802DE462;
+extern s16 D_802DE464;
+extern u16 D_802DE466;
+extern s16 D_802DE468;
+extern s16 D_802DE46A;
+extern u8 D_9052A00[];
+extern u8 D_9052AC0[];
+extern Gfx D_9052C10[];
+extern Gfx D_9052C70[];
+
 #endif

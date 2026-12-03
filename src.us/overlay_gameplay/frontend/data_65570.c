@@ -1,5 +1,10 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_64F70.h"
+#include "overlay_gameplay/frontend/data_650C0.h"
+#include "overlay_gameplay/frontend/data_65350.h"
+#include "overlay_gameplay/frontend/data_65570.h"
+#include "overlay_gameplay/frontend/data_68FA0.h"
 
 // Frontend render destination table
 Unk80080530_Dst D_800950C0_65570[34] = {

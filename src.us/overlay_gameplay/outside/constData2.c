@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include <stdarg.h>
 #include "common.h"
+#include "overlay_gameplay/outside/constData2.h"
 
 // 80147F40_156EF0
 const char D_80147F40_156EF0[] = "NULL"; // "NULL"

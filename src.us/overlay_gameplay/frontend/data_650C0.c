@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/frontend/data_64F70.h"
+#include "overlay_gameplay/frontend/data_650C0.h"
 
 // Display list + frontend animation/frame data
 u32 D_80094C10_650C0[0xA4] = {
