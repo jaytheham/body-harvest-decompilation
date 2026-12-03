@@ -30,7 +30,7 @@ LevelBeaconData D_8013D898_14C848 = {{
 	{ 0x0000, 0x0000 }, /* Comet */
 },
 { 0x02, 0x0A, 0x11, 0x16 }};
-BeaconColor D_8013D8B0_14C860 = { 0x32, 0x64, 0xFF };
+EffectRgb D_8013D8B0_14C860 = { 0x32, 0x64, 0xFF };
 
 // AI - Find free PowerupItem display entry
 PowerupItem* func_800A5A10_B49C0() {
@@ -668,7 +668,7 @@ void func_800A7C6C_B6C1C(void) {
 	s16 i;
 	s16 pad;
 	Vec2_S16 position;
-	BeaconColor spA4;
+	EffectRgb spA4;
 	VehicleInstance *vehicle;
 	s32 range;
 	s32 tempX;

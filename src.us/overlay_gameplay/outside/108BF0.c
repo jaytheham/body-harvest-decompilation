@@ -871,9 +871,9 @@ void func_800FB504_10A4B4(void)
 		work.value = (s32)((f32)worldY + ((f32)(work.value - worldY) * scale));
 	}
 
-	D_80159000.unk0 = nextX;
-	D_80159000.unk2 = work.value;
-	D_80159000.unk4 = nextZ;
+	D_80159000.x = nextX;
+	D_80159000.y = work.value;
+	D_80159000.z = nextZ;
 
 	if (D_80050AD4 == 1)
 	{
@@ -893,13 +893,13 @@ void func_800FB504_10A4B4(void)
 
 	D_801591A8 = 1;
 	if (D_80050AD4 == 1) 	{ 		nextX = 1; 	} 	else 	{ 		nextX = 0; 	}  	work.value = D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4;
-	func_8012B150_13A100((s32)D_80052B34, nextX, (InputStruct_8012B150 *)D_80158FF4, work.value);
+	func_8012B150_13A100((s32)D_80052B34, nextX, (Vec3s *)D_80158FF4, work.value);
 
 	D_801591B4 = D_801591F8.hit.unk8;
 	((WeaponType *)D_80145BE0_154B90)[selectedInput].unk0 = animFrame;
-	D_80159028.unk0 = D_801591F8.hit.unk0;
-	D_80159028.unk2 = D_801591F8.hit.unk2;
-	D_80159028.unk4 = D_801591F8.hit.unk4;
+	D_80159028.x = D_801591F8.hit.unk0;
+	D_80159028.y = D_801591F8.hit.unk2;
+	D_80159028.z = D_801591F8.hit.unk4;
 	D_801591A8 = 0;
 
 	if (type->unk4C & 0x08000000)
@@ -1191,7 +1191,7 @@ void func_800FCA5C_10BA0C(void) {
 	D_80159020 = (VehicleInstance *)&D_80159028;
 	D_80158F90 = 0;
 	D_80158FEC = 0;
-	D_80158FF4 = &D_80159000.unk0;
+	D_80158FF4 = &D_80159000.x;
 	D_80149438 = 0;
 	D_8015930C = D_80159234 = 0;
 	D_80047724 = 6;
@@ -1200,7 +1200,7 @@ void func_800FCA5C_10BA0C(void) {
 
 	i = 50;
 	while (i--) {
-		D_80159050[i].unk0 = D_80159050[i].unk2 = D_80159050[i].unk4 = 0;
+		D_80159050[i].x = D_80159050[i].y = D_80159050[i].z = 0;
 	}
 
 	scale = 0.01;
@@ -4053,7 +4053,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->unk6 - D_80052B2C->unk36 - 0x8000), 0, recoil);
 						vehicle->unk26 += -((f32)coss(D_80052B2C->unk36) / 32768.0) * (recoil << 4);
 						vehicle->unk24 += ((f32)sins(-D_80052B2C->unk36) / 32768.0) * (recoil << 4);
-						func_8012B150_13A100((s32)vehicle, 1, (InputStruct_8012B150 *)D_80158FF4, D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
+						func_8012B150_13A100((s32)vehicle, 1, (Vec3s *)D_80158FF4, D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
 					}
 				} else D_80159320 &= ~0x80000;
 			} else D_80159320 &= ~0x80000;
@@ -4064,7 +4064,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 				func_80102DDC_111D8C(vehicle, (s16)(vehicle->unk6 - D_80052B2C->unk36 - 0x8000), 0, recoil);
 				vehicle->unk26 += -((f32)coss(D_80052B2C->unk36) / 32768.0) * (recoil << 4);
 				vehicle->unk24 += ((f32)sins(-D_80052B2C->unk36) / 32768.0) * (recoil << 4);
-				func_8012B150_13A100((s32)vehicle, (D_80050AD4 == 0 ? 0 : 1), (InputStruct_8012B150 *)D_80158FF4, D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
+				func_8012B150_13A100((s32)vehicle, (D_80050AD4 == 0 ? 0 : 1), (Vec3s *)D_80158FF4, D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
 			}
 		}
 		break;
@@ -8877,9 +8877,9 @@ void func_80113CEC_122C9C(void) {
 	if (D_80159320 & 0x2000) {
 		func_800FAD10_109CC0();
 	}
-	D_80159050[D_8015904C].unk0 = D_80052B2C->unk38->unk0;
-	D_80159050[D_8015904C].unk2 = D_80052B2C->unk38->unk2;
-	D_80159050[D_8015904C].unk4 = D_80052B2C->unk38->unk4;
+	D_80159050[D_8015904C].x = D_80052B2C->unk38->unk0;
+	D_80159050[D_8015904C].y = D_80052B2C->unk38->unk2;
+	D_80159050[D_8015904C].z = D_80052B2C->unk38->unk4;
 	D_8015904C++;
 	D_8015904C %= 50;
 }

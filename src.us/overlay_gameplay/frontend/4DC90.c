@@ -295,9 +295,9 @@ s32 func_8007E12C_4E5DC(void) {
 					break;
 				case 10:
 					D_800D7A86 = D_800D7A38[entry->unk5];
-					D_800D8530.unk14 = D_800D7A38[entry->unk5].unk0;
-					D_800D8530.unk15 = D_800D7A38[entry->unk5].unk1;
-					D_800D8530.unk16 = D_800D7A38[entry->unk5].unk2;
+					D_800D8530.unk14 = D_800D7A38[entry->unk5].r;
+					D_800D8530.unk15 = D_800D7A38[entry->unk5].g;
+					D_800D8530.unk16 = D_800D7A38[entry->unk5].b;
 					break;
 				case 11:
 					D_800D7A34[entry->unk5].unk18 = 1;
@@ -329,9 +329,9 @@ s32 func_8007E12C_4E5DC(void) {
 					}
 					break;
 				case 18:
-					D_800D7B08.unk0 = D_800D7A38[entry->unk5].unk0;
-					D_800D7B08.unk1 = D_800D7A38[entry->unk5].unk1;
-					D_800D7B08.unk2 = D_800D7A38[entry->unk5].unk2;
+					D_800D7B08.r = D_800D7A38[entry->unk5].r;
+					D_800D7B08.g = D_800D7A38[entry->unk5].g;
+					D_800D7B08.b = D_800D7A38[entry->unk5].b;
 					D_800D7B0C = D_800D7B08;
 					break;
 				case 19:
@@ -363,9 +363,9 @@ s32 func_8007E12C_4E5DC(void) {
 					func_8008FE98_60348(entry->unk5);
 					break;
 				case 26:
-					D_800D7B0C.unk0 = D_800D7A38[entry->unk5].unk0;
-					D_800D7B0C.unk1 = D_800D7A38[entry->unk5].unk1;
-					D_800D7B0C.unk2 = D_800D7A38[entry->unk5].unk2;
+					D_800D7B0C.r = D_800D7A38[entry->unk5].r;
+					D_800D7B0C.g = D_800D7A38[entry->unk5].g;
+					D_800D7B0C.b = D_800D7A38[entry->unk5].b;
 					break;
 				case 27:
 					D_8009490C_64DBC = entry->unk5;
@@ -441,16 +441,16 @@ void func_8007EA0C_4EEBC(s32* arg0) {
 	}
 	v1 = 0;
 
-	D_800D7B08.unk0 = 0;
-	D_800D7B08.unk1 = 0;
-	D_800D7B08.unk2 = 0;
+	D_800D7B08.r = 0;
+	D_800D7B08.g = 0;
+	D_800D7B08.b = 0;
 	D_80094908_64DB8 = 7;
 
 	func_8007EBB0_4F060();
 
-	D_800D7A86.unk0 = 0;
-	D_800D7A86.unk1 = 0;
-	D_800D7A86.unk2 = 0;
+	D_800D7A86.r = 0;
+	D_800D7A86.g = 0;
+	D_800D7A86.b = 0;
 	D_80094934_64DE4 = 0;
 
 	for (; v1 < 10; v1++) {
@@ -734,17 +734,17 @@ void func_8007F580_4FA30(s32 arg0) {
 	if (arg0 != 0) {
 		func_8007F830_4FCE0(&D_800D8530);
 		source = &D_800D8530;
-		D_800D7A86.unk0 = source->unk14;
-		D_800D7A86.unk1 = source->unk15;
-		D_800D7A86.unk2 = source->unk16;
+		D_800D7A86.r = source->unk14;
+		D_800D7A86.g = source->unk15;
+		D_800D7A86.b = source->unk16;
 	}
 
-	D_800D7A90.lights.a.l.col[0] = D_800D7A86.unk0;
-	D_800D7A90.lights.a.l.colc[0] = D_800D7A86.unk0;
-	D_800D7A90.lights.a.l.col[1] = D_800D7A86.unk1;
-	D_800D7A90.lights.a.l.colc[1] = D_800D7A86.unk1;
-	D_800D7A90.lights.a.l.col[2] = D_800D7A86.unk2;
-	D_800D7A90.lights.a.l.colc[2] = D_800D7A86.unk2;
+	D_800D7A90.lights.a.l.col[0] = D_800D7A86.r;
+	D_800D7A90.lights.a.l.colc[0] = D_800D7A86.r;
+	D_800D7A90.lights.a.l.col[1] = D_800D7A86.g;
+	D_800D7A90.lights.a.l.colc[1] = D_800D7A86.g;
+	D_800D7A90.lights.a.l.col[2] = D_800D7A86.b;
+	D_800D7A90.lights.a.l.colc[2] = D_800D7A86.b;
 
 	if (lightCount == 0) {
 		light = (Lights1*)&D_800D7A90.slots[lightCount];
@@ -867,45 +867,45 @@ void func_8007FBF8_500A8(void)
 		D_800D7971 = D_800D7971 + D_80094908_64DB8;
 	}
 
-	if (D_800D7B08.unk0 != D_800D7B0C.unk0)
+	if (D_800D7B08.r != D_800D7B0C.r)
 	{
-		if (D_800D7B0C.unk0 < D_800D7B08.unk0)
+		if (D_800D7B0C.r < D_800D7B08.r)
 		{
-			D_800D7B08.unk0 = MAX(D_800D7B0C.unk0, (((s16)D_800D7B08.unk0) - D_8009490C_64DBC));
+			D_800D7B08.r = MAX(D_800D7B0C.r, (((s16)D_800D7B08.r) - D_8009490C_64DBC));
 		}
 		else
 		{
-			D_800D7B08.unk0 = MIN(D_800D7B0C.unk0, (((s16)D_800D7B08.unk0) + D_8009490C_64DBC));
+			D_800D7B08.r = MIN(D_800D7B0C.r, (((s16)D_800D7B08.r) + D_8009490C_64DBC));
 		}
 	}
 
-	if (D_800D7B08.unk1 != D_800D7B0C.unk1)
+	if (D_800D7B08.g != D_800D7B0C.g)
 	{
-		if (D_800D7B0C.unk1 < D_800D7B08.unk1)
+		if (D_800D7B0C.g < D_800D7B08.g)
 		{
-			D_800D7B08.unk1 = MAX(D_800D7B0C.unk1, (((s16)D_800D7B08.unk1) - D_8009490C_64DBC));
+			D_800D7B08.g = MAX(D_800D7B0C.g, (((s16)D_800D7B08.g) - D_8009490C_64DBC));
 		}
 		else
 		{
-			D_800D7B08.unk1 = MIN(D_800D7B0C.unk1, (((s16)D_800D7B08.unk1) + D_8009490C_64DBC));
+			D_800D7B08.g = MIN(D_800D7B0C.g, (((s16)D_800D7B08.g) + D_8009490C_64DBC));
 		}
 	}
 
-	if (D_800D7B08.unk2 != D_800D7B0C.unk2)
+	if (D_800D7B08.b != D_800D7B0C.b)
 	{
-		if (D_800D7B0C.unk2 < D_800D7B08.unk2)
+		if (D_800D7B0C.b < D_800D7B08.b)
 		{
-			D_800D7B08.unk2 = MAX(D_800D7B0C.unk2, (((s16)D_800D7B08.unk2) - D_8009490C_64DBC));
+			D_800D7B08.b = MAX(D_800D7B0C.b, (((s16)D_800D7B08.b) - D_8009490C_64DBC));
 		}
 		else
 		{
-			D_800D7B08.unk2 = MIN(D_800D7B0C.unk2, (((s16)D_800D7B08.unk2) + D_8009490C_64DBC));
+			D_800D7B08.b = MIN(D_800D7B0C.b, (((s16)D_800D7B08.b) + D_8009490C_64DBC));
 		}
 	}
 	gDPPipeSync(D_8005BB2C++);
 	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
 	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, D_800D7B08.unk0, D_800D7B08.unk1, D_800D7B08.unk2, D_800D7971);
+	gDPSetPrimColor(D_8005BB2C++, 0, 0, D_800D7B08.r, D_800D7B08.g, D_800D7B08.b, D_800D7971);
 	gDPFillRectangle(D_8005BB2C++, 0, 0, 320, 240);
 }
 
@@ -1070,7 +1070,7 @@ void func_80080588_50A38(u8 arg0) {
 	color = selection->unk0;
 	if (color != 0xFF) {
 		D_800D7A86 = D_800D7A38[color];
-		osSyncPrintf("newAmbientLight r: %d g: %d b: %d\n", D_800D7A86.unk0, D_800D7A86.unk1, D_800D7A86.unk2);
+		osSyncPrintf("newAmbientLight r: %d g: %d b: %d\n", D_800D7A86.r, D_800D7A86.g, D_800D7A86.b);
 	}
 	for (i = 0; i < 3; i++) {
 		color = selection->lights[i];
@@ -1435,8 +1435,8 @@ void func_80081290_51740(void) {
 	s32 j;
 	Vtx *baseVtx;
 	u32 i;
-	FrontendInterpPos *pos0;
-	FrontendInterpPos *pos1;
+	Vec3f *pos0;
+	Vec3f *pos1;
 	FrontendInterpVtxData *vtxData;
 	f32 oneMinusT;
 	f32 x;
@@ -1461,9 +1461,9 @@ void func_80081290_51740(void) {
 		do {
 			oneMinusT = 1.0f - D_800AC0CC.unk18;
 
-			x = (pos1[j].unk0 * D_800AC0CC.unk18) + (pos0[j].unk0 * oneMinusT);
-			y = (pos1[j].unk4 * D_800AC0CC.unk18) + (pos0[j].unk4 * oneMinusT);
-			z = (pos1[j].unk8 * D_800AC0CC.unk18) + (pos0[j].unk8 * oneMinusT);
+			x = (pos1[j].x * D_800AC0CC.unk18) + (pos0[j].x * oneMinusT);
+			y = (pos1[j].y * D_800AC0CC.unk18) + (pos0[j].y * oneMinusT);
+			z = (pos1[j].z * D_800AC0CC.unk18) + (pos0[j].z * oneMinusT);
 			D_8005BB34->v.ob[0] = x;
 			D_8005BB34->v.ob[1] = y;
 			D_8005BB34->v.ob[2] = z;

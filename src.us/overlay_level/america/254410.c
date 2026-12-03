@@ -573,7 +573,7 @@ Unk8014DD50 *D_802E0640_25FD80[] = {
 	D_802E05E0_25FD20,
 };
 
-Unk80154082 D_802E0654_25FD94 = { 0xE6, 0x0A, 0x82 };
+EffectRgb D_802E0654_25FD94 = { 0xE6, 0x0A, 0x82 };
 
 Unk8014DD50 D_802E0658_25FD98[] = {
 	{ 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x105B, 0x00, 0x01, 0x0006 },
@@ -665,8 +665,8 @@ u16 D_802E0954_260094[32] = {
 	0xFFFF, 0x000D, 0x007E, 0x0000, 0x0000, 0x0078, 0x0100, 0x0008,
 };
 
-Unk80154082 D_802E0994_2600D4 = { 0x00, 0x00, 0x00 };
-Unk80154082 D_802E0998_2600D8 = { 0xFF, 0xFF, 0xFF };
+EffectRgb D_802E0994_2600D4 = { 0x00, 0x00, 0x00 };
+EffectRgb D_802E0998_2600D8 = { 0xFF, 0xFF, 0xFF };
 
 s32 D_802E099C_2600DC = 0xFFFFFFFF;
 s32 D_802E09A0_2600E0 = 0xFFFFFFFF;
@@ -2869,7 +2869,7 @@ void func_802DAEDC_25A61C(u8 arg0) {
 	Unk8014DD50 *data;
 	s32 random;
 	Vec2_S16 position;
-	Unk80154082 sp78;
+	EffectRgb sp78;
 	s32 sp74;
 	s32 sp70;
 	s32 sp6C;
@@ -3145,8 +3145,8 @@ void func_802DBD84_25B4C4(u8 arg0) {
 	AlienInstance *parentAlien;
 	s32 value;
 	s16 position[2];
-	Unk80154082 sp54;
-	Unk80154082 sp50;
+	EffectRgb sp54;
+	EffectRgb sp50;
 	s16 sp4E;
 	s32 sp48;
 	s32 sp44;

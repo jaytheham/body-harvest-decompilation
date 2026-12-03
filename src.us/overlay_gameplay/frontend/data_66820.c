@@ -35,7 +35,7 @@ Unk80080588Entry1C D_80096384_66834[15] = {
 };
 
 // Frontend mission colors
-Unk80080588Entry3 D_80096528_669D8[8] = {
+EffectRgb D_80096528_669D8[8] = {
 	{ 0xC8, 0xC8, 0xC8 },
 	{ 0x00, 0x00, 0x00 },
 	{ 0x64, 0x64, 0x64 },

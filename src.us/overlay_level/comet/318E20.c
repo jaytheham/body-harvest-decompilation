@@ -2842,7 +2842,7 @@ void func_802DAD78_31EEC8(u8 arg0) {
 				alienInstances[arg0].unk2C = 0x3C;
 				alienInstances[arg0].unk20 &= ~ALIEN_FLAG_Z;
 				D_8014DD50[sp56].unk4 = 0x29;
-				((Unk8014DD50VolatileZ *)D_8014DD50)[sp52].unk4 = 0x29;
+				((volatile Unk8014DD50 *)D_8014DD50)[sp52].unk4 = 0x29;
 			}
 		}
 	}

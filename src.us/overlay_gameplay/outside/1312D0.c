@@ -800,7 +800,7 @@ void func_80124D60_133D10(void) {
 	u8 trailAlpha;
 	u8 endAlpha;
 	s32 alpha;
-	Unk8015FA40Entry *point;
+	Vec3s *point;
 	s16 pos[2];
 	u8 color[4];
 
@@ -980,9 +980,9 @@ void func_80124D60_133D10(void) {
 
 		i = 0x17;
 		do {
-			D_8005BB34->v.ob[0] = D_8015FA40[i].unk0;
-			D_8005BB34->v.ob[1] = D_8015FA40[i].unk2;
-			D_8005BB34->v.ob[2] = D_8015FA40[i].unk4;
+			D_8005BB34->v.ob[0] = D_8015FA40[i].x;
+			D_8005BB34->v.ob[1] = D_8015FA40[i].y;
+			D_8005BB34->v.ob[2] = D_8015FA40[i].z;
 			D_8005BB34->v.flag = 0;
 			D_8005BB34->v.tc[0] = 0;
 			D_8005BB34->v.tc[1] = 0;
@@ -999,7 +999,7 @@ void func_80124D60_133D10(void) {
 		point = &D_8015FA40[2];
 		i = 0x16;
 		do {
-			if ((point[0].unk0 != 0x7FFF) && (point[-1].unk0 != 0x7FFF)) {
+			if ((point[0].x != 0x7FFF) && (point[-1].x != 0x7FFF)) {
 				gSPLineW3D(D_8005BB30++, i, i + 1, 4, 0);
 			}
 			point++;
@@ -1888,7 +1888,7 @@ void func_80128650_137600(Projectile *arg0, s32 arg1) {
 building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
 
 	i = 0x17; do {
-		absX = i; D_8015FA40[i].unk0 = 0x7FFF; i -= 1;
+		absX = i; D_8015FA40[i].x = 0x7FFF; i -= 1;
 	} while (absX != 0);
 
 	D_80159320 |= 0x40;
@@ -1902,9 +1902,9 @@ building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
 		}
 
 		if ((iteration >> 1) < 0x18) {
-			D_8015FA40[iteration >> 1].unk0 = (s16)(s32)arg0->unk0;
-			D_8015FA40[iteration >> 1].unk2 = (s16)(s32)arg0->unk4;
-			D_8015FA40[iteration >> 1].unk4 = (s16)(s32)arg0->unk8;
+			D_8015FA40[iteration >> 1].x = (s16)(s32)arg0->unk0;
+			D_8015FA40[iteration >> 1].y = (s16)(s32)arg0->unk4;
+			D_8015FA40[iteration >> 1].z = (s16)(s32)arg0->unk8;
 		}
 
 		arg0->unk0 += motion[1] * motion[0];
@@ -2660,19 +2660,19 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 }
 
 
-void func_8012B110_13A0C0(s32 arg0, s32 arg1, InputStruct_8012B150 *arg2) {
+void func_8012B110_13A0C0(s32 arg0, s32 arg1, Vec3s *arg2) {
 	Projectile *result;
 
-	result = func_80129354_138304(arg0, arg1, arg2->unk0, arg2->unk2, arg2->unk4);
+	result = func_80129354_138304(arg0, arg1, arg2->x, arg2->y, arg2->z);
 	if (result != NULL) {
 		result->unk18 = (s32)arg2;
 	}
 }
 
-void func_8012B150_13A100(s32 arg0, s32 arg1, InputStruct_8012B150 *arg2, s32 arg3) {
+void func_8012B150_13A100(s32 arg0, s32 arg1, Vec3s *arg2, s32 arg3) {
 	Projectile *result;
 
-	result = func_80129354_138304(arg0, arg1, arg2->unk0, arg2->unk2, arg2->unk4);
+	result = func_80129354_138304(arg0, arg1, arg2->x, arg2->y, arg2->z);
 	if (result != NULL) {
 		result->unk18 = arg3;
 	}
@@ -2680,7 +2680,7 @@ void func_8012B150_13A100(s32 arg0, s32 arg1, InputStruct_8012B150 *arg2, s32 ar
 
 void func_8012B194_13A144(s32 arg0, s32 arg1, u8 arg2) {
 	s16 index;
-	InputStruct_8012B150 *input;
+	Vec3s *input;
 	Projectile *result;
 
 	index = D_8015904C - arg2;
@@ -2689,7 +2689,7 @@ void func_8012B194_13A144(s32 arg0, s32 arg1, u8 arg2) {
 	}
 
 	input = &D_80159050[index];
-	result = func_80129354_138304(arg0, arg1, input->unk0, input->unk2, input->unk4);
+	result = func_80129354_138304(arg0, arg1, input->x, input->y, input->z);
 	if (result != NULL) {
 		result->unk18 = (s32) D_80052B2C->unk38;
 	}
@@ -2720,7 +2720,7 @@ void func_8012B26C_13A21C(void)
   } data;
   union
   {
-    UnkPos16_8012B26C *target;
+    Vec3s *target;
     VehicleInstance *vehicle;
     AlienInstance *alien;
   } entity;

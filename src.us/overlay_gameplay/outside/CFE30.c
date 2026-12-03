@@ -180,7 +180,7 @@ s32 D_8013DF00_14CEB0[32] = {
 	20100, 19300, 18300, 17100, 15900, 14400, 13000, 11200,
 	9600, 8000, 6100, 4200, 3100, 2000, 1300, 1200,
 };
-Unk80154082 D_8013DF80_14CF30 = { 0xB4, 0xFF, 0x32 };
+EffectRgb D_8013DF80_14CF30 = { 0xB4, 0xFF, 0x32 };
 u8 D_8013DF84_14CF34[0x0C] = {
 	0xFF, 0xFF, 0x00, 0x46, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
 };
@@ -3753,9 +3753,9 @@ void func_800CBDE0_DAD90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 		entry->unk8 = arg1;
 		entry->unkA = arg2;
 		entry->unkC = arg3;
-		*(u8 *)&entry->unkE = D_8013DF80_14CF30.unk0;
-		*((u8 *)&entry->unkE + 1) = D_8013DF80_14CF30.unk1;
-		*(u8 *)&entry->unk10 = D_8013DF80_14CF30.unk2;
+		*(u8 *)&entry->unkE = D_8013DF80_14CF30.r;
+		*((u8 *)&entry->unkE + 1) = D_8013DF80_14CF30.g;
+		*(u8 *)&entry->unk10 = D_8013DF80_14CF30.b;
 		if (arg7 == 0) {
 			*((u8 *)&entry->unk12 + 1) = 0;
 			return;
@@ -3924,7 +3924,7 @@ void func_800CC090_DB040(void) {
 			groundPosition.x = strip->x;
 			groundPosition.z = strip->z;
 			if (strip->phase == 5) {
-				func_800B99A8_C8958(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.unk0, 80, 20, 0);
+				func_800B99A8_C8958(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.r, 80, 20, 0);
 			}
 
 			index = D_80154318[index].unk4;
@@ -4904,9 +4904,9 @@ void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 		entry->unkA = arg1;
 		entry->unkC = arg2;
 		entry->unk8 = arg0;
-		entry->unkE = D_8013DF80_14CF30.unk0;
-		entry->unkF = D_8013DF80_14CF30.unk1;
-		entry->unk10 = D_8013DF80_14CF30.unk2;
+		entry->unkE = D_8013DF80_14CF30.r;
+		entry->unkF = D_8013DF80_14CF30.g;
+		entry->unk10 = D_8013DF80_14CF30.b;
 
 		arg7 = arg7 & 1;
 		if (arg7 == 0) {
@@ -10121,28 +10121,28 @@ void func_800E24B8_F1468(u8 arg0) {
 void func_800E2668_F1618(void) {
 
 	if (currentLevel == 2) {
-		D_801541F0.unk0 = 0x96;
-		D_801541F0.unk1 = 0xDC;
-		D_801541F0.unk2 = 0xF0;
-		D_80154082.unk0 = 0x96;
-		D_80154082.unk1 = 0xDC;
-		D_80154082.unk2 = 0xF0;
+		D_801541F0.r = 0x96;
+		D_801541F0.g = 0xDC;
+		D_801541F0.b = 0xF0;
+		D_80154082.r = 0x96;
+		D_80154082.g = 0xDC;
+		D_80154082.b = 0xF0;
 	} else if (currentLevel == 4) {
-		D_801541F0.unk0 = 0xF0;
-		D_801541F0.unk1 = 0xF0;
-		D_801541F0.unk2 = 0xF0;
-		D_80154082.unk0 = 0xF0;
-		D_80154082.unk1 = 0xF0;
-		D_80154082.unk2 = 0xF0;
+		D_801541F0.r = 0xF0;
+		D_801541F0.g = 0xF0;
+		D_801541F0.b = 0xF0;
+		D_80154082.r = 0xF0;
+		D_80154082.g = 0xF0;
+		D_80154082.b = 0xF0;
 	}
 	D_80154300 = 0;
 	D_80154308 = 0x34;
 }
 
 void func_800E26FC_F16AC(s8 arg0, s8 arg1, s8 arg2) {
-	D_80154082.unk0 = arg0;
-	D_80154082.unk1 = arg1;
-	D_80154082.unk2 = arg2;
+	D_80154082.r = arg0;
+	D_80154082.g = arg1;
+	D_80154082.b = arg2;
 }
 
 void func_800E2720_F16D0(s32 arg0) {
@@ -10191,22 +10191,22 @@ void func_800E2830_F17E0(void) {
 		D_80154080 = 0;
 	}
 
-	if ((D_80154082.unk0 < D_801541F0.unk0) && (D_801541F0.unk0 >= 3)) {
-		D_801541F0.unk0 -= 3;
-	} else if ((D_801541F0.unk0 < D_80154082.unk0) && (D_801541F0.unk0 < 0xFD)) {
-		D_801541F0.unk0 += 3;
+	if ((D_80154082.r < D_801541F0.r) && (D_801541F0.r >= 3)) {
+		D_801541F0.r -= 3;
+	} else if ((D_801541F0.r < D_80154082.r) && (D_801541F0.r < 0xFD)) {
+		D_801541F0.r += 3;
 	}
 
-	if ((D_80154082.unk1 < D_801541F0.unk1) && (D_801541F0.unk1 >= 3)) {
-		D_801541F0.unk1 -= 3;
-	} else if ((D_801541F0.unk1 < D_80154082.unk1) && (D_801541F0.unk1 < 0xFD)) {
-		D_801541F0.unk1 += 3;
+	if ((D_80154082.g < D_801541F0.g) && (D_801541F0.g >= 3)) {
+		D_801541F0.g -= 3;
+	} else if ((D_801541F0.g < D_80154082.g) && (D_801541F0.g < 0xFD)) {
+		D_801541F0.g += 3;
 	}
 
-	if ((D_80154082.unk2 < D_801541F0.unk2) && (D_801541F0.unk2 >= 3)) {
-		D_801541F0.unk2 -= 3;
-	} else if ((D_801541F0.unk2 < D_80154082.unk2) && (D_801541F0.unk2 < 0xFD)) {
-		D_801541F0.unk2 += 3;
+	if ((D_80154082.b < D_801541F0.b) && (D_801541F0.b >= 3)) {
+		D_801541F0.b -= 3;
+	} else if ((D_801541F0.b < D_80154082.b) && (D_801541F0.b < 0xFD)) {
+		D_801541F0.b += 3;
 	}
 
 	for (i = 0; i < D_80154300; i++) {
@@ -10288,7 +10288,7 @@ void func_800E2ED4_F1E84(void) {
 
 		for (i = 0; i < D_80154300; i++) {
 
-			gDPSetPrimColor(D_8005BB2C++, 0, 0, D_801541F0.unk0, D_801541F0.unk1, D_801541F0.unk2, 0x23);
+			gDPSetPrimColor(D_8005BB2C++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0x23);
 
 			gDPPipeSync(D_8005BB2C++);
 
@@ -10317,7 +10317,7 @@ void func_800E32C4_F2274(void) {
 
 		entry = D_80153BD0;
 		for (i = 0; i < D_80154300; i++) {
-			gDPSetPrimColor(D_8005BB2C++, 0, 0, D_801541F0.unk0, D_801541F0.unk1, D_801541F0.unk2, 0xDC);
+			gDPSetPrimColor(D_8005BB2C++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0xDC);
 			gDPPipeSync(D_8005BB2C++);
 
 			tileSize = entry[i].unk4;

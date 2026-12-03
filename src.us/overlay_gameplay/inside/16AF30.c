@@ -783,13 +783,13 @@ s16 func_80084EEC_16CFAC(s16 arg0, s16 arg1, s16 arg2, volatile s16 arg3, u8 arg
 	s16 scale;
 	Unk84EECEffect *entry;
 	Unk84EECEffect *other;
-	Unk84EECEffectTail *entryTail;
+	Unk84EECEffectTailUpdate *entryTail;
 
 	effect = func_80083584_16B644(0xD);
 	if (effect != -3) {
 		D_800FB7B0[effect].unk2 = (f32)arg3 * 0.9;
 		entry = &D_800FB7B0[effect];
-		entryTail = (Unk84EECEffectTail *)&entry->unk8;
+		entryTail = (Unk84EECEffectTailUpdate *)&entry->unk8;
 		x = arg0 * 4;
 		y = arg1 * 4;
 		z = arg2 * 4;
@@ -833,12 +833,12 @@ s16 func_80084EEC_16CFAC(s16 arg0, s16 arg1, s16 arg2, volatile s16 arg3, u8 arg
 // Create a candle flame effect
 s16 func_8008506C_16D12C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 {
-	Unk84EECEffectTail *temp_s0;
+	Unk84EECEffectTailUpdate *temp_s0;
 	s16 effect;
 	effect = func_80083390_16B450(0xC);
 	if (effect != -3)
 	{
-		temp_s0 = (Unk84EECEffectTail *)&D_800FB7B0[effect].unk8;
+		temp_s0 = (Unk84EECEffectTailUpdate *)&D_800FB7B0[effect].unk8;
 		D_800FB7B0[effect].unk2 = arg3;
 		D_800FB7B0[effect].unk8 = arg0 * 4;
 		D_800FB7B0[effect].unkA = arg1 * 4;
@@ -848,7 +848,7 @@ s16 func_8008506C_16D12C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 		temp_s0->unkB = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
 		temp_s0->unkA = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
 		temp_s0->unkC = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
-		temp_s0->unk6 = func_80084EEC_16CFAC(arg0, arg1 + (arg3 / 8), arg2, arg3 * 2, 0xF0, 0xC8, 0x64, 0xFF, 0xB4, 0x46, 0x32, 1);
+		temp_s0->unk6.word = func_80084EEC_16CFAC(arg0, arg1 + (arg3 / 8), arg2, arg3 * 2, 0xF0, 0xC8, 0x64, 0xFF, 0xB4, 0x46, 0x32, 1);
 	}
 	return effect;
 }
@@ -1249,10 +1249,10 @@ void func_80086550_16E610(void)
 	alpha = 0xFF;
 	for (effect = D_800FB7A6; (effect != -5) && (effect != -6);)
 	{
-		Unk84EECEffectTailView *tail;
+		Unk84EECEffectPositionView *tail;
 		s8 *entry8;
 
-		tail = (Unk84EECEffectTailView *)&D_800FB7B0[effect].unk8;
+		tail = (Unk84EECEffectPositionView *)&D_800FB7B0[effect].unk8;
 		entry8 = (s8 *)tail;
 		D_800FB7B0[effect].unk13--;
 		if (D_800FB7B0[effect].unk13 == 0)
@@ -1317,13 +1317,13 @@ void func_80086728_16E7E8(void) {
 // AI - Update effect slot type 5: randomize spread values
 void func_8008688C_16E94C(void) {
 	s16 effect;
-	Unk84EECEffectTailView *tail;
+	Unk84EECEffectPositionView *tail;
 
 	for (effect = D_800FB78E; (effect != -5) && (effect != -6); effect = D_800FB7B0[effect].unk4) {
-		Unk84EECEffectTailView *tailCopy;
+		Unk84EECEffectPositionView *tailCopy;
 		s32 spread;
 
-		tail = (Unk84EECEffectTailView *) &D_800FB7B0[effect].unk8;
+		tail = (Unk84EECEffectPositionView *) &D_800FB7B0[effect].unk8;
 		tailCopy = tail;
 		spread = D_800FB7B0[effect].unk2 / 4;
 		spread = (s16) spread;
@@ -1343,7 +1343,7 @@ void func_80086A34_16EAF4(void) {
 	effect = D_800FB782;
 	if ((effect != -5) && (effect != -6)) {
 		do {
-			Unk84EECEffectTailView *tail = (Unk84EECEffectTailView *) ((u8 *) &D_800FB7B0[effect] + 8);
+			Unk84EECEffectPositionView *tail = (Unk84EECEffectPositionView *) &D_800FB7B0[effect].unk8;
 			if (D_800FB7B0[effect].unk12 < 9) {
 				nextEffect = D_800FB7B0[effect].unk4;
 				func_800835F0_16B6B0(effect, 0xB);
@@ -1365,9 +1365,9 @@ void func_80086B34_16EBF4(u8 arg0) {
 	u8 slotIdx;
 	UnkFB6F8Entry *slot;
 	Unk84EECEffect *head;
-	Unk84EECEffectTailView *entryTail;
+	Unk84EECEffectPositionView *entryTail;
 	UnkScatterEffectTail *headTail;
-	Unk84EECEffectTail *emitter;
+	Unk84EECEffectTailUpdate *emitter;
 	s32 rootIndex;
 	s32 emitterIndex;
 	Unk84EECEffect *emitterHeader[1];
@@ -1392,7 +1392,7 @@ void func_80086B34_16EBF4(u8 arg0) {
 		do {
 			headTail = (UnkScatterEffectTail *)&head->unk8;
 			entry = &D_800FB7B0[effect];
-			entryTail = (Unk84EECEffectTailView *)&entry->unk8;
+			entryTail = (Unk84EECEffectPositionView *)&entry->unk8;
 
 			entryTail->unk0 += (s8)entry->unk12;
 			entryTail->unk4 += (s8)entry->unk14;
@@ -1422,10 +1422,10 @@ void func_80086B34_16EBF4(u8 arg0) {
 		} while ((effect != -5) && (effect != -6));
 	}
 
-	emitter = (Unk84EECEffectTail *)&emitterHeader[0]->unk8;
-	timer = (u16)emitter->unk6;
+	emitter = (Unk84EECEffectTailUpdate *)&emitterHeader[0]->unk8;
+	timer = (u16)emitter->unk6.word;
 	if (timer > 0) {
-		emitter->unk6 = timer - 1;
+		emitter->unk6.word = timer - 1;
 		return;
 	}
 

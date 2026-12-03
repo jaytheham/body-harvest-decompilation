@@ -1794,7 +1794,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			if (func_800EB9C4_FA974(D_801575DC, &D_80157600) != 0) {
 				D_80159236 = vehicleTypes[arg0->unk1A].weapon1;
 				func_800EABE0_F9B90(arg0);
-				func_8012B150_13A100((s32)arg0, 0, (InputStruct_8012B150 *)D_80158FF4,
+				func_8012B150_13A100((s32)arg0, 0, (Vec3s *)D_80158FF4,
 					D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
 			}
 			if ((((Unk8007F878_404 *) D_80157600.unk404)->unkE50 == 0) && ((D_80157A28 & PLAYER_STATE_FLAG_MOVING) == PLAYER_STATE_FLAG_MOVING)) {
