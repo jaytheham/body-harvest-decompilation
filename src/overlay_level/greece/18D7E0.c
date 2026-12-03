@@ -559,7 +559,7 @@ void func_802D4ECC_18D9DC(void) {
 		PlayDialogue(0x100);
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
-	if (D_80052B34->unk1A != 0) {
+	if (D_80052B34->typeIndex != 0) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
 }
@@ -577,10 +577,10 @@ void ExecuteAirportTraining(void) {
 	}
 
 	if ((D_8004DC58 != 7) && (D_8004DC58 != 6) && (D_8004DC58 != 5)) {
-		if (D_80052B34->unk1A == 2) {
+		if (D_80052B34->typeIndex == 2) {
 			D_8004DC58 = 7;
 			D_802DE460 = 0;
-		} else if ((D_80052B34->unk1A != 3) && (D_802DE460 >= 0x1F5)) {
+		} else if ((D_80052B34->typeIndex != 3) && (D_802DE460 >= 0x1F5)) {
 			D_8004DC58 = 7;
 			D_802DE460 = 0;
 			D_80158BD0[D_802DE462] = 2;
@@ -596,7 +596,7 @@ void ExecuteAirportTraining(void) {
 			PlayDialogue(0xE8);
 			buildingInstances[12].door2InteriorId = 0x77; // change hangar building door to empty room without trainer
 		}
-		if (D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE) { // advance mission when plane lifts off
+		if (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) { // advance mission when plane lifts off
 			D_8004DC58 = 1;
 			D_802DE460 = 0;
 		}
@@ -611,13 +611,13 @@ void ExecuteAirportTraining(void) {
 
 	case 2:
 		D_802DE460 = 0;
-		if (!(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE)) {
+		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 			D_8004DC58 = 8;
 		}
 		break;
 
 	case 8:
-		if (D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE) {
+		if (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) {
 			D_8004DC58 = 2;
 		}
 		break;
@@ -641,14 +641,14 @@ void ExecuteAirportTraining(void) {
 		if (D_802DE460 == 0x14) {
 			PlayDialogue(0xEB);
 		}
-		if (!(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE)) {
+		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 			D_8004DC58 = 6;
 			D_802DE460 = 0;
 		}
 		break;
 
 	case 6:
-		if (D_80052B34->unk1A != 3) {
+		if (D_80052B34->typeIndex != 3) {
 			D_8004DC58 = 7;
 			D_802DE460 = 0;
 		}
@@ -756,11 +756,11 @@ void FailPollsturaHouseFires(void) {
 
 // US func_802D5578_18E088
 void ExecuteAmbulanceOnBridge(void) {
-	if (!(vehicleInstances[84].unk20 & 0x8000)) {
+	if (!(vehicleInstances[84].flags & 0x8000)) {
 		DequeueCallback(ExecuteAmbulanceOnBridge);
 	}
 	if ((vehicleInstances[84].unk0 < 0x1000) && (vehicleInstances[84].unk4 < -0x6B00)) {
-		vehicleInstances[84].unk20 = (u16)(vehicleInstances[84].unk20 & ~VEHICLE_FLAG_PATH_GUIDED);
+		vehicleInstances[84].flags = (u16)(vehicleInstances[84].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 		DequeueCallback(ExecuteAmbulanceOnBridge);
 	}
 	D_802DE466 = D_802DE466 + 1;
@@ -1197,7 +1197,7 @@ void func_802D6D20_18F830(void) {
 		break;
 
 	case 0x5:
-		if (D_80052B34->unk1A == 7) {
+		if (D_80052B34->typeIndex == 7) {
 			SetObjective(6);
 		}
 		break;
@@ -1594,7 +1594,7 @@ void func_802D7EBC_1909CC(u8 arg0) {
 		func_80088760_97710(alien);
 	}
 	if (alien->unk2C == 0xE) {
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->unk1A].unkC - alienTypes[alien->typeIndex].unkC;
+		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].unkC - alienTypes[alien->typeIndex].unkC;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C)) {
 			alien->flags = alien->flags | ALIEN_FLAG_UNKE;
 		}
@@ -2222,7 +2222,7 @@ void func_802D9964_192474(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802D962C_19213C(arg0, sp4A, sp4C);
-	if (D_80052B34->unk1A == 0)
+	if (D_80052B34->typeIndex == 0)
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}
@@ -2646,7 +2646,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 			if (func_800879A4_96954(arg0, 0x50, 1))
 			{
 				func_80122524_1314D4(D_80052B34, 0x7D0, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
-				if (D_80052B34->unk1A)
+				if (D_80052B34->typeIndex)
 				{
 					func_80137468_146418(arg0, 0x258);
 					sp70 = ((f32)sins(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
@@ -2664,7 +2664,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				if (sp8C > nodeIndex)
 				{
 					sp8C -= nodeIndex;
-					if (!(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE))
+					if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE))
 					{
 						sp94 = alienInstances[alienInstances[arg0].parentIndex].unk0 - D_80052B34->unk0;
 						sp90 = alienInstances[alienInstances[arg0].parentIndex].unk4 - D_80052B34->unk4;
@@ -2692,7 +2692,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 		if (result == 2)
 		{
 			func_80137468_146418(arg0, 0x131);
-			if ((!(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE)) && func_800879A4_96954(arg0, 0x50, 0))
+			if ((!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) && func_800879A4_96954(arg0, 0x50, 0))
 			{
 				sp94 = D_80052B34->unk0 - alienInstances[arg0].unk0;
 				sp90 = D_80052B34->unk4 - alienInstances[arg0].unk4;
@@ -2704,7 +2704,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				{
 					sp98 = 0x2A;
 				}
-				if (D_80052B34->unk1A == 0)
+				if (D_80052B34->typeIndex == 0)
 				{
 					func_80123AC4_132A74(D_80052B34);
 				}

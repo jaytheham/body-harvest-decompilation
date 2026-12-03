@@ -131,7 +131,7 @@ void func_802D4E6C_1EDB7C(void) {
 	s16 var_v1;
 
 	func_800FB468_10A418(&vehicleInstances[8], 675.0f); // Gryphon plane on aircraft carrier spawns at height 675 - is later moved higher so it falls cleanly onto roof/not clipped into building
-	vehicleInstances[8].unk20 = (u16) (vehicleInstances[8].unk20 | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
+	vehicleInstances[8].flags = (u16) (vehicleInstances[8].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	if (func_8000726C_7E6C((u64) 0x1E) != 0) {
 		func_800E2720_F16D0(0);
 		for (var_v1 = 0; var_v1 < 0x100; var_v1++) {
@@ -145,7 +145,7 @@ void func_802D4E6C_1EDB7C(void) {
 		func_8011C080_12B030(0x31);
 		func_8011C080_12B030(0x32);
 	}
-	vehicleInstances[58].unk20 = (u16) (vehicleInstances[58].unk20 | VEHICLE_FLAG_SHIELDED);
+	vehicleInstances[58].flags = (u16) (vehicleInstances[58].flags | VEHICLE_FLAG_SHIELDED);
 }
 
 void func_802D4F70_1EDC80(s32 arg0) {
@@ -336,7 +336,7 @@ void func_802D5590_1EE2A0(void) {
 		func_80123E90_132E40(&vehicleInstances[80], 2);
 		D_802E0FB0 = 0;
 	}
-	if (vehicleInstances[80].unk1C <= 0) {
+	if (vehicleInstances[80].hitPoints <= 0) {
 		DequeueCallback(func_802D5590_1EE2A0);
 		AddToHumanKilledCount(D_801591C4);
 		temp_s6 = (s16) func_800DF9C8_EE978(vehicleInstances[80].unk0, (s16) (vehicleInstances[80].unk2 + 0xA), vehicleInstances[80].unk4, 0xC8, 0, 0);
@@ -352,7 +352,7 @@ void func_802D5590_1EE2A0(void) {
 				if (var_s1 < 4) {
 					func_801371B8_146168(0, 0x185, vehicleInstances[80].unk0, vehicleInstances[80].unk2, (s32) vehicleInstances[80].unk4, (f32) (((f64) (f32) (func_800038E0_44E0() % 100) / temp_f20) + 0.25));
 				}
-				CreateExplosionChunk(vehicleInstances[80].unk0, (s16) (vehicleInstances[80].unk2 + 0xA), vehicleInstances[80].unk4, 0x10, temp_s6, vehicleTypes[vehicleInstances[80].unk1A].unk36 * 2, &D_502D390, 1);
+				CreateExplosionChunk(vehicleInstances[80].unk0, (s16) (vehicleInstances[80].unk2 + 0xA), vehicleInstances[80].unk4, 0x10, temp_s6, vehicleTypes[vehicleInstances[80].typeIndex].unk36 * 2, &D_502D390, 1);
 				var_s1 += 1;
 				if (D_801591C4 >= 9) {
 					var_v0_2 = 8;
@@ -728,7 +728,7 @@ static void func_802D5DDC_stub(void) {
 }
 
 void func_802D5DE4_1EEAF4(void) {
-	vehicleInstances[79].unk20 = (u16) (vehicleInstances[79].unk20 & ~VEHICLE_FLAG_PATH_GUIDED);
+	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }
 
 // AI - Maps arg0 tile coords to world space, samples the floor via func_800B84D0_C7480, then func_80124B5C_133B0C and func_800DF038_EDFE8.
@@ -764,7 +764,7 @@ void func_802D5E98_1EEBA8(void) {
 	} else {
 		func_800073B8_7FB8(0xDu);
 	}
-	if (vehicleInstances[49].unk1C <= 0) {
+	if (vehicleInstances[49].hitPoints <= 0) {
 		DequeueCallback(func_802D5E98_1EEBA8);
 	}
 }
@@ -1135,7 +1135,7 @@ void func_802D6E70_1EFB80(void) {
 				func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 				func_800E35E0_F2590(0xFF);
 				func_80135D44_144CF4(sp68, sp66, sp64, 3.0f);
-				if (D_80052B34->unk1A != 0) {
+				if (D_80052B34->typeIndex != 0) {
 					func_80123E90_132E40(D_80052B34, 0xC8);
 					return;
 				}
@@ -1515,7 +1515,7 @@ void func_802D872C_1F143C(u8 arg0) {
 		func_80088760_97710(alien);
 	}
 	if (alien->unk2C == 0xE) {
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->unk1A].unkC - alienTypes[alien->typeIndex].unkC;
+		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].unkC - alienTypes[alien->typeIndex].unkC;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C)) {
 			alien->flags = alien->flags | ALIEN_FLAG_UNKE;
 		}
@@ -1973,7 +1973,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 				if (func_800879A4_96954(arg0, 0x87, 1) != 0)
 				{
 					func_80102DDC_111D8C(D_80052B34, sp92, 0, 30.0f);
-					if (D_80052B34->unk1A != 0)
+					if (D_80052B34->typeIndex != 0)
 					{
 						func_80137468_146418(arg0, 0x258);
 						sp7C = (f32)(((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000))) / 32768.0);
@@ -2191,7 +2191,7 @@ void func_802DA548_1F3258(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802DA210_1F2F20(arg0, sp4A, sp4C);
-	if (D_80052B34->unk1A == 0)
+	if (D_80052B34->typeIndex == 0)
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}
@@ -2382,7 +2382,7 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 	func_80086230_951E0(arg0, secondJoint, 0x2000);
 	collision = func_802D8578_1F1288(arg0, 0x14, 0x180);
 	if (alien->flags & ALIEN_FLAG_FALL) {
-		range = vehicleTypes[D_80052B34->unk1A].unkC + 35;
+		range = vehicleTypes[D_80052B34->typeIndex].unkC + 35;
 		if (collision && !(alien->collisionFlags & 1)) {
 			alien->speed = alienTypes[alien->typeIndex].defaultSpeed;
 		}
@@ -3383,7 +3383,7 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 			dz = D_80052B34->unk4 - z;
 			distanceScale = (dx * dx) + (dz * dz);
 
-			if ((distanceScale < radiusSquared) && !(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE)) {
+			if ((distanceScale < radiusSquared) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 				distanceScale = radiusSquared - distanceScale;
 
 				dx = alienInstances[arg0].unk0 - D_80052B34->unk0;

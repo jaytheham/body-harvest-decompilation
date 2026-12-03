@@ -131,9 +131,9 @@ void CheatGiveWeapons() {
 // US func_80073428_823D8 (src: GUESS, high)
 // EU func_80073458_82F38
 void CheatRestorePlayerVehicle() {   
-	D_80052B34->unk1C = (u16) vehicleTypes[D_80052B34->unk1A].hitPoints;
-	D_80052B34->unk3C = (s16) (vehicleTypes[D_80052B34->unk1A].unk61 << 8);
-	func_800FD410_10C3C0(&(vehicleTypes[D_80052B34->unk1A]));
+	D_80052B34->hitPoints = (u16) vehicleTypes[D_80052B34->typeIndex].hitPoints;
+	D_80052B34->fuel = (s16) (vehicleTypes[D_80052B34->typeIndex].maxFuel << 8);
+	func_800FD410_10C3C0(&(vehicleTypes[D_80052B34->typeIndex]));
 }
 
 // doWanderingCheatEffect
@@ -168,9 +168,9 @@ void func_800734AC_8245C() {
 	D_80052B34->unk38 = 0.0f;
 	D_80052B34->unkE = -0x4000;
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
-	D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_AIRBORNE);
+	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {
-		D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_NEEDS_COLLISION);
+		D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_NEEDS_COLLISION);
 		func_800762A8_85258(func_800734AC_8245C);
 		D_801591AC = 0;
 	}
@@ -233,7 +233,7 @@ void CheatToggleWobblingBuildings() {
 // US func_800737BC_8276C (src: GUESS, high)
 // EU func_800737EC_832CC
 void CheatToggleShield(void) {
-	if (!(D_80052B34->unk20 & VEHICLE_FLAG_SHIELDED)) {
+	if (!(D_80052B34->flags & VEHICLE_FLAG_SHIELDED)) {
 		func_800E5CF4_F4CA4(2, D_80149441);
 		return;
 	}

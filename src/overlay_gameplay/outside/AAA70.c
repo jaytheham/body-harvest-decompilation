@@ -230,7 +230,7 @@ void HideHudPanels(void) {
 // US func_8009C470_AB420 (src: GUESS, medium)
 // EU func_8009C4A0_ABF80
 void ShowHudPanels(void) {
-	if (D_80052B34->unk1A != 0) {
+	if (D_80052B34->typeIndex != 0) {
 		D_8014F1F6 = -0x10;
 	}
 	D_8014F1F8 = -0x10;
@@ -245,7 +245,7 @@ void HideVehicleHudPanel(void) {
 // US func_8009C4B0_AB460 (src: GUESS, medium)
 // EU func_8009C4E0_ABFC0
 void ShowVehicleHudPanel(void) {
-	if (D_80052B34->unk1A != 0) {
+	if (D_80052B34->typeIndex != 0) {
 		D_8014F1F6 = -0x10;
 	}
 }
@@ -627,14 +627,14 @@ void DrawStatusBars(void)
 				if (D_80158FE4 != 0)
 				{
 
-					if ((currentLevel != 1) || (D_80158FE4->unk1A != 0x12))
+					if ((currentLevel != 1) || (D_80158FE4->typeIndex != 0x12))
 					{
-						lengthValue = (f32) (((f64) ((f32) D_80158FE4->unk1C)) / 500.0);
+						lengthValue = (f32) (((f64) ((f32) D_80158FE4->hitPoints)) / 500.0);
 
-						barWidth = (s16) ((((f64) vehicleTypes[D_80158FE4->unk1A].hitPoints) / 500.0) * 50.0);
+						barWidth = (s16) ((((f64) vehicleTypes[D_80158FE4->typeIndex].hitPoints) / 500.0) * 50.0);
 						ClampStatusBarWidth(&barWidth, &lengthValue, 0xB4);
 
-						healthFraction = ((f32) D_80158FE4->unk1C) / ((f32) vehicleTypes[D_80158FE4->unk1A].hitPoints);
+						healthFraction = ((f32) D_80158FE4->hitPoints) / ((f32) vehicleTypes[D_80158FE4->typeIndex].hitPoints);
 						texture = &D_8025EE80;
 						flashTimer = D_8014ED4A;
 						D_8014F202 = 2;
@@ -685,7 +685,7 @@ void DrawStatusBars(void)
 		{
 			verticalOffset = -0x14;
 		}
-		if ((D_80052B34->unk1C > 0) && (blinkPeriod != 0))
+		if ((D_80052B34->hitPoints > 0) && (blinkPeriod != 0))
 		{
 			blinkFrame = 7 - ((D_80052A8C / ((u32) blinkPeriod)) & 7);
 			if (blinkFrame >= 5)
@@ -704,11 +704,11 @@ void DrawStatusBars(void)
 			else
 			{
 
-				if (vehicleInstances[0].unk1C >= (((s32) vehicleTypes[vehicleInstances[0].unk1A].hitPoints) >> 2))
+				if (vehicleInstances[0].hitPoints >= (((s32) vehicleTypes[vehicleInstances[0].typeIndex].hitPoints) >> 2))
 				{
 					D_8014ED4C = D_8014ED42;
 				}
-				func_8009C6CC_AB67C(0x50, (s16) ((D_80068088 + verticalOffset) - 0x1E), ((f32) vehicleInstances[0].unk1C) / ((f32) vehicleTypes[vehicleInstances[0].unk1A].hitPoints), 0, &D_8025F540, 1, blinkFrame, D_8014ED4C, 0x30);
+				func_8009C6CC_AB67C(0x50, (s16) ((D_80068088 + verticalOffset) - 0x1E), ((f32) vehicleInstances[0].hitPoints) / ((f32) vehicleTypes[vehicleInstances[0].typeIndex].hitPoints), 0, &D_8025F540, 1, blinkFrame, D_8014ED4C, 0x30);
 			}
 		}
 		else
@@ -740,17 +740,17 @@ void DrawStatusBars(void)
 	if (D_8014F1F4 != 0x80)
 	{
 
-		if ((vehicleType = D_80052B34->unk1A) != 0)
+		if ((vehicleType = D_80052B34->typeIndex) != 0)
 		{
 			if (D_80052AC8 != 2)
 			{
 				ShowVehicleHudPanel();
-				vehicleType = D_80052B34->unk1A;
+				vehicleType = D_80052B34->typeIndex;
 
 			}
-			fuel = D_80052B34->unk3C;
+			fuel = D_80052B34->fuel;
 			D_8014F69C = fuel;
-			health = D_80052B34->unk1C;
+			health = D_80052B34->hitPoints;
 
 			maxHealth = (s16) vehicleTypes[vehicleType].hitPoints;
 			D_8014F69E = health;
@@ -771,7 +771,7 @@ void DrawStatusBars(void)
 			D_8014ED4E = D_8014ED46;
 		}
 		func_8009C6CC_AB67C((s16) (D_80068084 - 0x20), (s16) (D_80068088 - 0x1E), ((f32) health) / ((f32) maxHealth), 1, &D_8025EE80, 1, 0, D_8014ED4E, barWidth);
-		if (D_80052B34->unk1A != 0x13)
+		if (D_80052B34->typeIndex != 0x13)
 		{
 			func_8009C6CC_AB67C((s16) (D_80068084 - 0x20), (s16) (D_80068088 - 0x32), (f32) (((f64) ((f32) fuel)) / 20224.0), 1, &D_8025D800, 1, 0, D_8014ED50, 0x30);
 		}
@@ -814,7 +814,7 @@ void DrawStatusBars(void)
 	}
 	{
 
-		if (vehicleInstances[0].unk1C < (((s32) vehicleTypes[vehicleInstances[0].unk1A].hitPoints) >> 2))
+		if (vehicleInstances[0].hitPoints < (((s32) vehicleTypes[vehicleInstances[0].typeIndex].hitPoints) >> 2))
 		{
 			D_8014ED4C = 8 - (D_80052A8C & 7);
 		}
@@ -1004,7 +1004,7 @@ void func_8009EE30_ADDE0(void)
 	s32 var_v1;
 	s16 var_s4;
 
-	var_s4 = vehicleTypes[D_80052B34->unk1A].arcOfFire;
+	var_s4 = vehicleTypes[D_80052B34->typeIndex].arcOfFire;
 	if (var_s4 == 0) {
 		return;
 	}

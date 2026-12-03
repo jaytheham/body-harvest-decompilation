@@ -70,7 +70,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unk6C = 1;
 	arg0->unk30 = (f32) sp1C->unk0;
 	{
-		s16 temp_v0 = vehicleTypes[D_80052B34->unk1A].unk38;
+		s16 temp_v0 = vehicleTypes[D_80052B34->typeIndex].height;
 		arg0->unk34 = (f32) (temp_v0 - (temp_v0 >> 2)) + (f32) sp1C->unk2;
 	}
 	arg0->unk38 = (f32) sp1C->unk4;
@@ -140,7 +140,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			D_8016012C.value = sp3C;
 		}
 
-		vehicleType = D_80052B34->unk1A;
+		vehicleType = D_80052B34->typeIndex;
 		if (((vehicleType == 0) && (D_80160104 != 0)) || ((vehicleType != 0) && (D_80160104 == 0))) {
 			if (vehicleType == 0) {
 				if (arg0->unk6C == 1) {
@@ -171,7 +171,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			D_80160138.value = sp3C;
 			D_80160148 = 0;
 			D_8016014A = 0;
-			vehicleType = D_80052B34->unk1A;
+			vehicleType = D_80052B34->typeIndex;
 		}
 
 		if (vehicleType == 0) {
@@ -216,7 +216,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	D_8016014C = currentControllerStates[0].button & 0x2000;
 	D_801600F0 = D_801493D0;
 	D_801600F8 = arg0->vehiclePosition;
-	D_80160104 = (s16)D_80052B34->unk1A;
+	D_80160104 = (s16)D_80052B34->typeIndex;
 	D_80160154 = D_801591BC;
 	D_80160180 = D_8016017C;
 }
@@ -426,10 +426,10 @@ void func_80133934_1428E4(CameraState *arg0) {
 	if (D_801600F0 != 0) {
 		if (arg0->unk6C == 1) {
 			arg0->unk52 = 0x71C;
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->unk1A].unk5C * 0x10);
+			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
 		} else {
 			arg0->unk52 = 0x1555;
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->unk1A].unk5D * 0x10);
+			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
 		}
 		D_8016011C = 0.0f;
 		D_80160120 = 0.0f;
@@ -468,7 +468,7 @@ void func_80133A54_142A04(CameraState *arg0) {
 		arg0->unk58 = D_80052B34->unk6;
 	}
 
-	temp_v0 = func_80132730_1416E0(D_80052B34->unk6 - D_80052B2C->unk36, arg0->unk58);
+	temp_v0 = func_80132730_1416E0(D_80052B34->unk6 - D_80052B2C->heading, arg0->unk58);
 	if (temp_v0 >= 0xE39) {
 		step = ((temp_v0 - 0xE38 < D_8015929C) ? temp_v0 - 0xE38 : D_8015929C);
 		arg0->unk58 -= step;
@@ -479,9 +479,9 @@ void func_80133A54_142A04(CameraState *arg0) {
 	}
 
 	arg0->unk56 = 0x73;
-	sp40 = (f32)(vehicleTypes[D_80052B34->unk1A].unkC * 2);
+	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].unkC * 2);
 	sp44.x = (f32)(vehicle->unk0 - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
-	sp44.y = (f32)(vehicleTypes[D_80052B34->unk1A].unk38 + vehicle->unk2 + 0x32);
+	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->unk2 + 0x32);
 	sp44.z = (f32)(vehicle->unk4 - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
 
 	func_801336CC_14267C(arg0, &sp44);
@@ -716,7 +716,7 @@ void func_801343D8_143388(CameraState *arg0) {
 	sp4C = (s32)arg0->unk38;
 	func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->unk48, var_s1, arg0->unk4C, arg0->unk4E);
 	temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
-	temp_s0 = vehicleTypes[D_80052B34->unk1A].unk38;
+	temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 	temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 	if (((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 		 ((sp6C.y - temp_v0) < 50.0f)) &&
@@ -733,7 +733,7 @@ void func_801343D8_143388(CameraState *arg0) {
 			sp4C = (s32)arg0->unk38;
 			func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->unk48, var_s1, arg0->unk4C, arg0->unk4E);
 			temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
-			temp_s0 = vehicleTypes[D_80052B34->unk1A].unk38;
+			temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 			temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 		} while (((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 			((sp6C.y - temp_v0) < 50.0f)) && (var_s1 != 0x3C71));
@@ -760,7 +760,7 @@ void func_801343D8_143388(CameraState *arg0) {
 		sp50 = (s32)arg0->unk34;
 		sp4C = (s32)arg0->unk38;
 		temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
-		temp_s0 = vehicleTypes[D_80052B34->unk1A].unk38;
+		temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 		temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 		if ((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 			((sp6C.y - temp_v0) < 50.0f)) {
@@ -1120,7 +1120,7 @@ void func_801354C0_144470(CameraState *arg0) {
 	VehicleInstance *v1 = D_80052B34;
 
 	arg0->unk30 = (f32)v1->unk0;
-	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->unk1A].unk38 - (vehicleTypes[D_80052B34->unk1A].unk38 >> 2)) + (f32)v1->unk2;
+	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->unk2;
 	arg0->unk38 = (f32)v1->unk4;
 	var_f2 = (f32)((arg0->unk6C == 2) ? 400.0 : 100.0);
 	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
@@ -1151,7 +1151,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 
 // vehicleCameraControls?
 void func_801356F4_1446A4(CameraState *arg0) {
-	VehicleType *temp = &vehicleTypes[D_80052B34->unk1A];
+	VehicleType *temp = &vehicleTypes[D_80052B34->typeIndex];
 	func_801358E8_144898(arg0, (s16)(temp->unk5C * 0x10), (s16)(temp->unk5D * 0x10));
 	func_8000345C_405C(3);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_RIGHT) {
@@ -1179,9 +1179,9 @@ void func_801357EC_14479C(CameraState *arg0) {
 		D_80160124 = 0.0f;
 		D_80160134.value = 0.1f;
 		if (arg0->unk6C == 1) {
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->unk1A].unk5C * 0x10);
+			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
 		} else {
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->unk1A].unk5D * 0x10);
+			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
 		}
 	}
 	if (D_801591BC != 0) {
@@ -1195,7 +1195,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	f32 temp_f0;
 	s16 temp_s0;
 
-	if ((currentLevel == 4) && (D_80052B34->unk1A == 0xF)) {
+	if ((currentLevel == 4) && (D_80052B34->typeIndex == 0xF)) {
 		arg0->unk6C = 1;
 		arg0->unk52 = 0x71C;
 		arg0->unk56 = arg1;
@@ -1620,7 +1620,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		return;
 	}
 	player = D_80052B34;
-	if (player->unk1A != 0)
+	if (player->typeIndex != 0)
 	{
 		return;
 	}
@@ -1675,7 +1675,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	}
 
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) &&
-		D_80052B34->unk1A == 0 &&
+		D_80052B34->typeIndex == 0 &&
 		func_800A3CD0_B2C80() != 0)
 	{
 		func_80136570_145520();

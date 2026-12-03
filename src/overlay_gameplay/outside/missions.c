@@ -1016,13 +1016,13 @@ void func_80075E50_84E00(void)
 		{
 		case 0x9C:
 			vehicleId = cmd->args[0];
-			if (vehicleInstances[vehicleId].unk3C == 1)
+			if (vehicleInstances[vehicleId].fuel == 1)
 			{
 				func_800E5CF4_F4CA4(2, vehicleId);
 			}
 			else
 			{
-				vehicleInstances[vehicleId].unk20 &= 0x7FFF;
+				vehicleInstances[vehicleId].flags &= 0x7FFF;
 			}
 			break;
 		default:

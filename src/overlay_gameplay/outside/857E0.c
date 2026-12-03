@@ -899,17 +899,17 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
     f64 force;
 
 	type = func_800FAFB8_109F68(arg1);
-	if ((currentLevel == 3) && ((arg1->unk1A == 9) || (arg1->unk1A == 8))) {
+	if ((currentLevel == 3) && ((arg1->typeIndex == 9) || (arg1->typeIndex == 8))) {
 		return 1;
 	}
 
 	if (arg1->unkD == -2) {
 		speedFactor = func_800FB11C_10A0CC(arg1);
 	} else {
-		if ((-(s32)arg1->unk12) < arg1->unk12) {
-			speedFactor = (f32)arg1->unk12;
+		if ((-(s32)arg1->speed) < arg1->speed) {
+			speedFactor = (f32)arg1->speed;
 		} else {
-			speedFactor = (f32)(-arg1->unk12);
+			speedFactor = (f32)(-arg1->speed);
 		}
 	}
 

@@ -63,7 +63,7 @@ void func_8009F130_AE0E0(void) {
 			menuVals[5] = 3;
 			if (currentLevel != 5) {
 				menuVals[7] = 0xD;
-				if ((D_80052B34->unk1A != 0) && (weaponSlots[0] == 1)) {
+				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
 					menuVals[3] = 1;
 				}
 			}
@@ -197,8 +197,8 @@ void func_8009F130_AE0E0(void) {
 		}
 
 		if (selectedIndex.word == 3) {
-			D_80052B34->unk3C = (s16) (vehicleTypes[D_80052B34->unk1A].unk61 << 8);
-			func_800FD410_10C3C0(&vehicleTypes[D_80052B34->unk1A]);
+			D_80052B34->fuel = (s16) (vehicleTypes[D_80052B34->typeIndex].maxFuel << 8);
+			func_800FD410_10C3C0(&vehicleTypes[D_80052B34->typeIndex]);
 			func_801392FC_1482AC(1);
 		}
 
@@ -448,7 +448,7 @@ void DisplayScanner(void) {
 			vehicle = &vehicleInstances[D_80158E80[i]];
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &D_80068084)) && (player == vehicle)) {}
 
-			if ((player != vehicle) && ((currentLevel != 1) || (vehicle->unk1A != 0x12))) {
+			if ((player != vehicle) && ((currentLevel != 1) || (vehicle->typeIndex != 0x12))) {
 				mapX = vehicle->unk0;
 				mapZ = vehicle->unk4;
 				mapX -= player->unk0;
@@ -486,7 +486,7 @@ void DisplayScanner(void) {
 		gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
 
 		if (D_8014EDD8 == 0) {
-			sp160.unk2 = D_80052B2C->unk36 + 0x8000U;
+			sp160.unk2 = D_80052B2C->heading + 0x8000U;
 			sp168.unk2 = D_80047950 + 0x8000U;
 		} else {
 			sp160.unk2 = 0;
@@ -546,7 +546,7 @@ void DisplayScanner(void) {
 		DrawStatusBars();
 		func_8001A130_1AD30(0x4A - D_8014F1FA, D_80068088 - 0x50);
 
-		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->unk1A != 0)) {
+		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->typeIndex != 0)) {
 			func_8001A068_1AC68();
 		}
 
@@ -756,7 +756,7 @@ void func_800A1A18_B09C8(void) {
 	s16 var_v0;
 	s16 var_v1;
 
-	if ((currentControllerStates[CONTROLLER_ONE].button & 0x10) || (D_80052B34->unk1A != 0)) {
+	if ((currentControllerStates[CONTROLLER_ONE].button & 0x10) || (D_80052B34->typeIndex != 0)) {
 		var_v0 = D_8013D5B4_14C564;
 		if (var_v0 != 3) {
 			D_8013D5B4_14C564 = 1;
@@ -1065,7 +1065,7 @@ s32 func_800A2A88_B1A38(void) {
 	if (D_8013D5B4_14C564 == 0) {
 		return 0;
 	}
-	temp_v0 = vehicleTypes[D_80052B34->unk1A].weapon1;
+	temp_v0 = vehicleTypes[D_80052B34->typeIndex].weapon1;
 	if (temp_v0 == 0) {
 		return 0;
 	}
@@ -1301,7 +1301,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 
 			func_800A2D98_B1D48(D_8013D5D0_14C580.halves.low, D_8013D5D4_14C584.halves.low, D_8013D5D8_14C588.halves.low, alpha);
 
-			if (type->unk55 != 0) {
+			if (type->weaponIndex != 0) {
 				marker--;
 			} else {
 				marker = 1;

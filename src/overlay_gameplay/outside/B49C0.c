@@ -72,7 +72,7 @@ void func_800A5A50_B4A00(s32 arg0, s32 arg1) {
 // Check A-button press to activate beacon
 void func_800A5B30_B4AE0(s32 arg0, s16 arg1) {
 	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) != 0) &&
-		(D_80052B34->unk1A == 0) &&
+		(D_80052B34->typeIndex == 0) &&
 		(D_8004794C == 0) &&
 		(D_80048188 != 1)) {
 		func_800A5A50_B4A00((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
@@ -747,7 +747,7 @@ void func_800A7C6C_B6C1C(void) {
 
 					vehicle = &vehicleInstances[D_80158E80[j]];
 
-					range = vehicleTypes[vehicle->unk1A].unkC + 0x50;
+					range = vehicleTypes[vehicle->typeIndex].unkC + 0x50;
 					absX = BH_ABS((D_8003154C[currentLevel - 1][i].x << 8) - vehicle->unk0);
 					absZ = BH_ABS((D_8003154C[currentLevel - 1][i].z << 8) - vehicle->unk4);
 
@@ -927,14 +927,14 @@ void func_800A854C_B74FC(void)
 			deltaZ = (D_80052B34->unk4 - D_8014F6D0[i].unk4);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
-			sp78 = (D_80052B34->unk1A == 0) ? 0x96 : 0x12C;
+			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
 
-			if (((dist < (f32)(vehicleTypes[D_80052B34->unk1A].unkC + sp78)) && (0.0f < dist)) && (yLimit == D_8014F6D0[i].unk2))
+			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == D_8014F6D0[i].unk2))
 			{
 
 				if (D_80052B34->unk2 == (func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8))
 				{
-					accel = (((vehicleTypes[D_80052B34->unk1A].unkC + sp78) - (s16)distCopy) >> 2);
+					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
 					D_8014F6D0[i].unk6 = (((f32)accel) * deltaX) / distCopy;
 					D_8014F6D0[i].unkA = (((f32)accel) * deltaZ) / distCopy;
 				}
@@ -963,7 +963,7 @@ void func_800A854C_B74FC(void)
 		D_8014F7F4--;
 		if (D_8014F7F4 == 0)
 		{
-			func_800E5E3C_F4DEC(2, (u8)D_80052B2C->unk34);
+			func_800E5E3C_F4DEC(2, (u8)D_80052B2C->vehicleIndex);
 		}
 	}
 }
@@ -1094,41 +1094,41 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 
 	case 1:	 // small heart
 	case 16: // large heart
-		if (vehicleInstances[0].unk1C != 0)
+		if (vehicleInstances[0].hitPoints != 0)
 		{
-			if (D_80052B34->unk1C < vehicleTypes[D_80052B34->unk1A].hitPoints)
+			if (D_80052B34->hitPoints < vehicleTypes[D_80052B34->typeIndex].hitPoints)
 			{
 				if (arg0 == 1)
 				{
-					D_80052B34->unk1C += vehicleTypes[D_80052B34->unk1A].hitPoints / 4;
+					D_80052B34->hitPoints += vehicleTypes[D_80052B34->typeIndex].hitPoints / 4;
 
-					if (vehicleTypes[D_80052B34->unk1A].hitPoints < D_80052B34->unk1C)
+					if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints)
 					{
-						D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+						D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 					}
 				}
 				else
 				{
-					D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+					D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 				}
 				result = 1;
 			}
 			else
 			{
-				if (vehicleInstances[0].unk1C < vehicleTypes[vehicleInstances[0].unk1A].hitPoints)
+				if (vehicleInstances[0].hitPoints < vehicleTypes[vehicleInstances[0].typeIndex].hitPoints)
 				{
 					if (arg0 == 1)
 					{
-						vehicleInstances[0].unk1C += vehicleTypes[vehicleInstances[0].unk1A].hitPoints / 4;
+						vehicleInstances[0].hitPoints += vehicleTypes[vehicleInstances[0].typeIndex].hitPoints / 4;
 
-						if (vehicleTypes[vehicleInstances[0].unk1A].hitPoints < vehicleInstances[0].unk1C)
+						if (vehicleTypes[vehicleInstances[0].typeIndex].hitPoints < vehicleInstances[0].hitPoints)
 						{
-							vehicleInstances[0].unk1C = vehicleTypes[vehicleInstances[0].unk1A].hitPoints;
+							vehicleInstances[0].hitPoints = vehicleTypes[vehicleInstances[0].typeIndex].hitPoints;
 						}
 					}
 					else
 					{
-						vehicleInstances[0].unk1C = vehicleTypes[vehicleInstances[0].unk1A].hitPoints;
+						vehicleInstances[0].hitPoints = vehicleTypes[vehicleInstances[0].typeIndex].hitPoints;
 					}
 					result = 1;
 				}
@@ -1174,7 +1174,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 10: // creates small temporary shield used by the ZDefender cheat
-		if (func_800E60CC_F507C(2, (u8)D_80052B2C->unk34) != 0)
+		if (func_800E60CC_F507C(2, (u8)D_80052B2C->vehicleIndex) != 0)
 		{
 			D_8014F7F4 += 0x258; // add 600 units (~30 seconds) to effect timer if already running
 			result = 1;
@@ -1182,7 +1182,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		else
 		{
 			D_8014F7F4 = 0x258; // set effect timer to 600 units (~30 seconds)
-			func_800E5CF4_F4CA4(2, (u8)D_80052B2C->unk34);
+			func_800E5CF4_F4CA4(2, (u8)D_80052B2C->vehicleIndex);
 			result = 1;
 		}
 		break;

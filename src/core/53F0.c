@@ -1209,10 +1209,10 @@ s32 func_80007DE0_89E0(u8 *arg0) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			return D_80052B34->unk1C < vehicleTypes[D_80052B34->unk1A].hitPoints;
+			return D_80052B34->hitPoints < vehicleTypes[D_80052B34->typeIndex].hitPoints;
 		case 0x9A: {
 			VehicleInstance *vi = &vehicleInstances[arg0[1]];
-			return vi->unk1C < vehicleTypes[vi->unk1A].hitPoints;
+			return vi->hitPoints < vehicleTypes[vi->typeIndex].hitPoints;
 		}
 		case 0x99: {
 			BuildingInstance *bi = &buildingInstances[arg0[1]];
@@ -1237,9 +1237,9 @@ s32 func_80007F60_8B60(u8 *arg0) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			return D_80052B34->unk1C < 1;
+			return D_80052B34->hitPoints < 1;
 		case 0x9A:
-			return vehicleInstances[arg0[1]].unk1C < 1;
+			return vehicleInstances[arg0[1]].hitPoints < 1;
 		case 0x9B:
 			if (alienInstances[D_8004D161[arg0[1] * 2]].flags & ALIEN_FLAG_DEAD) {
 				return 1;

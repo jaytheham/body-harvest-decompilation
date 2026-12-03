@@ -765,8 +765,8 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 	s32 halfX;
 	s32 halfZ;
 
-	halfZ = vehicleTypes[vehicleInstances[arg2].unk1A].unk36 + 0xC8;
-	halfX = (vehicleTypes[vehicleInstances[arg2].unk1A].unk34 + 0xC8) / 2;
+	halfZ = vehicleTypes[vehicleInstances[arg2].typeIndex].unk36 + 0xC8;
+	halfX = (vehicleTypes[vehicleInstances[arg2].typeIndex].unk34 + 0xC8) / 2;
 
 	func_801165FC_1255AC(arg0, arg1, &centerX, &centerY, &centerZ, &orientation);
 
@@ -816,14 +816,14 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	s16 yaw;
 
 	vehicle = &vehicleInstances[entry->vehicleIndex];
-	vehicle->unk1A = entry->vehicleType;
+	vehicle->typeIndex = entry->vehicleType;
 	func_800FDD48_10CCF8(entry->vehicleIndex);
 	func_800FAE84_109E34(vehicle);
-	vehicle->unk20 |= 0x8049;
+	vehicle->flags |= 0x8049;
 	func_801165FC_1255AC(D_80052543, 0, &x, &y, &z, &yaw);
-	func_800FB44C_10A3FC(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->unk1A].unk36 + x);
+	func_800FB44C_10A3FC(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
 	func_800FB468_10A418(vehicle, y);
-	func_800FB484_10A434(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->unk1A].unk36 + z);
+	func_800FB484_10A434(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
 	vehicle->unk6 = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);
@@ -1646,7 +1646,7 @@ void func_8011A2A0_129250(void) {
 				timerIndex = 115;
 				vehicleId = 115;
 				for (index = 0; firingIndex != 1; vehicleId++, index++, timerIndex++, firingIndex++) {
-					vehicleInstances[vehicleId].unk1A = 0x12;
+					vehicleInstances[vehicleId].typeIndex = 0x12;
 					func_800FAE84_109E34(&vehicleInstances[vehicleId]);
 					if (firingIndex == 0) {
 						func_800FB44C_10A3FC(&vehicleInstances[vehicleId], building->xCoord + 0x11B);
@@ -1659,8 +1659,8 @@ void func_8011A2A0_129250(void) {
 					vehicleInstances[vehicleId].unkE = -0x4000;
 					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].unkE;
 					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
-					vehicleInstances[vehicleId].unk20 |= 0x8000;
-					vehicleInstances[vehicleId].unk20 &= ~VEHICLE_FLAG_NEEDS_COLLISION;
+					vehicleInstances[vehicleId].flags |= 0x8000;
+					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
 					D_80140A90_14FA40[timerIndex - 115] = oldTimer - 1;
 					if (oldTimer <= 0) {
 						period = &D_8015EB88[index];

@@ -2374,7 +2374,7 @@ void func_800B879C_C774C(void) {
 			do {
 				vehicle = &vehicleInstances[D_80158E80[count]];
 				if ((((vehicle->unk0 >> 8) - D_8014F83C) < 0x60) && (((vehicle->unk4 >> 8) - D_8014F83E) < 0x60)) {
-					vehicle->unk20 |= 1;
+					vehicle->flags |= 1;
 				}
 			} while (count--);
 		}
@@ -3645,7 +3645,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 		return;
 	}
 
-	if (D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE) {
+	if (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) {
 		return;
 	}
 
@@ -3657,7 +3657,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	playerZCopy = playerZ;
 	func_800DF9C8_EE978(playerX, (func_800B84D0_C7480(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x78, 0, 0);
 
-	if ((D_80052B34->unk1A != 7) || !(D_80052B34->unk58 < 0.0f)) {
+	if ((D_80052B34->typeIndex != 7) || !(D_80052B34->forwardSpeed < 0.0f)) {
 		randVal = func_800038E0_44E0();
 		func_80102D00_111CB0(D_80052B34,
 			(f32)(0x10 - ((randVal & 0xFF) / 8)),
@@ -3670,7 +3670,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	D_80052B34->unk22 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->unk24 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		func_80124170_133120(playerX, (func_800B84D0_C7480(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
 		func_80124118_1330C8(D_80052B34, 0x96);
 	}

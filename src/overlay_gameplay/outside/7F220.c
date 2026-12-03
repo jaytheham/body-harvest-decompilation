@@ -261,9 +261,9 @@ void func_80070440_7F3F0(void)
 			obj->unk3E = spawnY;
 			obj->unk1C = 0x1770;
 			obj->unk1E = 0x19;
-			obj->unk34 = 0;
-			obj->unk36 = 0;
-			obj->unk38 = (VehicleInstance *)vehicleInstances;
+			obj->vehicleIndex = 0;
+			obj->heading = 0;
+			obj->vehicle = (VehicleInstance *)vehicleInstances;
 		} while ((++obj) != ((&D_80052AE8) + 1));
 	}
 	func_800FCA5C_10BA0C();
@@ -787,8 +787,8 @@ void func_80071E88_80E38(Unk80052B2C* arg0) {
 // guess_doGamePlay
 void func_80071F28_80ED8(void)
 {
-	D_80052B34 = D_80052B2C->unk38;
-	D_80149440 = D_80052B2C->unk34;
+	D_80052B34 = D_80052B2C->vehicle;
+	D_80149440 = D_80052B2C->vehicleIndex;
 	DrawScene();
 	func_801052E8_114298(D_80052B2C, &currentControllerStates[CONTROLLER_ONE]);
 	D_80149406 = -D_80149406;
@@ -835,8 +835,8 @@ void func_80071F28_80ED8(void)
 
 void func_800720B8_81068(void)
 {
-	D_80052B34 = D_80052B2C->unk38;
-	D_80149440 = D_80052B2C->unk34;
+	D_80052B34 = D_80052B2C->vehicle;
+	D_80149440 = D_80052B2C->vehicleIndex;
 	DrawScene();
 }
 
@@ -955,8 +955,8 @@ void doOutsideGameplayLoop(void)
 			func_800A1924_B08D4();
 			func_80070CC0_7FC70();
 			func_800E87C8_F7778();
-			D_80052B34 = D_80052B2C->unk38;
-			D_80149440 = D_80052B2C->unk34;
+			D_80052B34 = D_80052B2C->vehicle;
+			D_80149440 = D_80052B2C->vehicleIndex;
 			DrawScene();
 			func_800A140C_B03BC();
 			func_8000B044_BC44();
@@ -992,7 +992,7 @@ void doOutsideGameplayLoop(void)
 			}
 			else
 			{
-				if (D_80052B34->unk1A == 0)
+				if (D_80052B34->typeIndex == 0)
 				{
 					if ((D_80157A28 & PLAYER_STATE_FLAG_SWIMMING) == 0)
 					{

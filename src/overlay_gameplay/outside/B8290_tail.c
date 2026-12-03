@@ -177,7 +177,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 			abs_dz = neg_dz;
 		}
 		if (abs_dz < 0xC9) {
-			if (alienInstances[arg0].unk24 != 0xE || D_80052B34->unk1A == 0) {
+			if (alienInstances[arg0].unk24 != 0xE || D_80052B34->typeIndex == 0) {
 				return;
 			}
 		}
@@ -192,7 +192,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 void func_800AB80C_BA7BC(u8 arg0) {
 	s32 dummy1, dummy2, dummy3, dummy4;
 	alienInstances[arg0].unk48 = 0xC0;
-	if (alienInstances[arg0].unk24 == 0xD && D_80052B34->unk1A != 0) {
+	if (alienInstances[arg0].unk24 == 0xD && D_80052B34->typeIndex != 0) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_FOLLOWER_SLOT;
 		alienInstances[arg0].unk24 = 0x15;
 		return;
@@ -620,10 +620,10 @@ void func_800AC5BC_BB56C(u8 arg0)
 	s16 trig;
 
 	triggered = 0;
-	if ((D_80052B34->unk1A != 0) && !(D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE) && (D_80052B34->unk12 != 0))
+	if ((D_80052B34->typeIndex != 0) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && (D_80052B34->speed != 0))
 	{
-		speedAbs = (-D_80052B34->unk58 < D_80052B34->unk58) ? D_80052B34->unk58 : -D_80052B34->unk58;
-		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->unk1A])->unk36 >> 1);
+		speedAbs = (-D_80052B34->forwardSpeed < D_80052B34->forwardSpeed) ? D_80052B34->forwardSpeed : -D_80052B34->forwardSpeed;
+		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->typeIndex])->unk36 >> 1);
 		dx = alienInstances[arg0].unk0 - D_80052B34->unk0;
 		dz = alienInstances[arg0].unk4 - D_80052B34->unk4;
 		temp = (-dx < dx) ? dx : -dx;
@@ -643,7 +643,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 				forward = (((f32)sins(D_80052B34->unk6) / 32768.0) * dz) + (dx * ((f32)trig / 32768.0));
 				trig = sins(D_80052B34->unk6);
 				lateral = (((f32)coss(D_80052B34->unk6) / 32768.0) * dz) + (-dx * ((f32)trig / 32768.0));
-				if ((forward < limit && D_80052B34->unk58 > 0.0f) || (-limit < forward && D_80052B34->unk58 < 0.0f))
+				if ((forward < limit && D_80052B34->forwardSpeed > 0.0f) || (-limit < forward && D_80052B34->forwardSpeed < 0.0f))
 				{
 					if (-lateral < lateral)
 					{
@@ -653,7 +653,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 					{
 						temp = -lateral;
 					}
-					if (temp < (vehicleTypes[D_80052B34->unk1A].unk34 >> 1))
+					if (temp < (vehicleTypes[D_80052B34->typeIndex].unk34 >> 1))
 					{
 						triggered = 1;
 					}
@@ -665,7 +665,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 	{
 		return;
 	}
-	yaw = D_80052B34->unk6 - D_80052B2C->unk36 + 0x4000;
+	yaw = D_80052B34->unk6 - D_80052B2C->heading + 0x4000;
 	delta = alienInstances[arg0].direction - yaw;
 	if (-delta < delta)
 	{
@@ -732,7 +732,7 @@ s32 func_800ACA3C_BB9EC(u8 arg0) {
 void func_800ACB3C_BBAEC(u8 arg0) {
 
 	if ((alienInstances[arg0].flags & ALIEN_FLAG_TARGET_VEHICLE) &&
-		vehicleInstances[alienInstances[arg0].targetIndex].unk1C <= 0) {
+		vehicleInstances[alienInstances[arg0].targetIndex].hitPoints <= 0) {
 
 		alienInstances[arg0].flags = alienInstances[arg0].flags & ~(ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY);
 		return;
@@ -1046,8 +1046,8 @@ void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
 	s16 sp3E;
 	s16 sp3C;
 	s16 angle;
-	sp3E = vehicleTypes[arg0->unk1A].unk36;
-	sp3C = vehicleTypes[arg0->unk1A].unk34;
+	sp3E = vehicleTypes[arg0->typeIndex].unk36;
+	sp3C = vehicleTypes[arg0->typeIndex].unk34;
 	sp3E >>= 1;
 	sp3C >>= 1;
 	sp3E += 0x24;
@@ -1292,7 +1292,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 
 		if (alienInstances[arg0].unk2C == 0x1CC)
 		{
-			if (D_80052B34->unk1A != 0)
+			if (D_80052B34->typeIndex != 0)
 			{
 				func_800FDEA8_10CE58(D_80052B2C, 0);
 			}

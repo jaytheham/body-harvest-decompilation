@@ -628,8 +628,8 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	}
 	if (D_80052A8C & 1)
 	{
-		D_80052B34->unk1C--;
-		if (D_80052B34->unk1C <= 0)
+		D_80052B34->hitPoints--;
+		if (D_80052B34->hitPoints <= 0)
 		{
 			func_80006DAC_79AC(0x3C, 0);
 		}
@@ -702,7 +702,7 @@ void func_8008D4A0_9C450(unsigned int arg0)
 // HCU - player capture
 void func_8008D634_9C5E4(u8 arg0)
 {
-	if (!(D_8004DCA8 & 2) && !(D_80052B34->unk20 & VEHICLE_FLAG_SHIELDED) && (D_80052B34->unk1A == 0) && (D_80159300 == 0))
+	if (!(D_8004DCA8 & 2) && !(D_80052B34->flags & VEHICLE_FLAG_SHIELDED) && (D_80052B34->typeIndex == 0) && (D_80159300 == 0))
 	{
 		if (D_80048180 == 1)
 		{
@@ -712,7 +712,7 @@ void func_8008D634_9C5E4(u8 arg0)
 		D_80048180 = 1;
 		D_80048184 = arg0;
 		D_8014ECE0 = 0;
-		D_80052B34->unk20 |= 0x1000;
+		D_80052B34->flags |= 0x1000;
 		func_8008D3B0_9C360(arg0);
 		alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
 		alienInstances[arg0].unk48 = 0x60;
@@ -1209,7 +1209,7 @@ void func_8008E978_9D928(u8 arg0, s32 arg1)
 	arg1 += sp2A;
 	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
 	{
-		sp24 = D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE;
+		sp24 = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
 		if (sp24 && (D_80222A70 >= D_80052B34->unk2))
 		{
 			sp24 = 0;
@@ -1251,7 +1251,7 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 	func_8011E6FC_12D6AC(alienInstances[arg0].unk0, alienInstances[arg0].unk4, &sp46);
 	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
 	{
-		sp24 = D_80052B34->unk20 & VEHICLE_FLAG_AIRBORNE;
+		sp24 = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
 		if (sp24 && (D_80222A70 >= D_80052B34->unk2))
 		{
 			sp24 = 0;
@@ -2653,11 +2653,11 @@ void func_800920C0_A1070(u8 arg0)
 			alienInstances[arg0].collisionFlags &= 0xFFF6;
 			targetSpeed = 0;
 
-			if ((D_80052B34->unk1A != 0) && (alienInstances[arg0].speed > 0))
+			if ((D_80052B34->typeIndex != 0) && (alienInstances[arg0].speed > 0))
 			{
 				func_80137468_146418(arg0, 0x135);
 
-				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->unk1A].unk32);
+				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->typeIndex].unk32);
 				scale = ((f32)alienInstances[arg0].speed / (f32)0x200) * (f32)(1.0 - ((f32)cappedValue / (0, 12000.0f)));
 				fx = (s16)((f32)D_80145BE0_154B90[alienTypes[alienInstances[arg0].typeIndex].unk1C].unk2 * scale);
 				func_80122524_1314D4(D_80052B34, fx, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
@@ -2728,7 +2728,7 @@ void func_800920C0_A1070(u8 arg0)
 		else
 		{
 			targetSpeed = 0;
-			if ((D_80052B34->unk1A == 0) && (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER))
+			if ((D_80052B34->typeIndex == 0) && (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER))
 			{
 				swing = (f32)(alienInstances[arg0].unk2C * 0x32) * sinf((f32)((9.424777962 * (f64)(alienInstances[arg0].unk2C - 0x46)) / 30.0));
 				if (-swing >= swing)
@@ -3120,7 +3120,7 @@ void func_80093438_A23E8(u8 arg0)
 			   ? ((-dz < dz) ? dz : -dz)
 			   : ((-dx < dx) ? dx : -dx);
 
-	if (D_80052B34->unk1A == 0)
+	if (D_80052B34->typeIndex == 0)
 	{
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 		{
@@ -3139,7 +3139,7 @@ void func_80093438_A23E8(u8 arg0)
 		{
 			alienInstances[arg0].speed = 0;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
-			if ((D_80052B34->unk1A == 0) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
+			if ((D_80052B34->typeIndex == 0) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
 			{
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 				alienInstances[arg0].animCounter = 0;
@@ -3166,7 +3166,7 @@ void func_80093438_A23E8(u8 arg0)
 	{
 		if ((nodeLocal.path = func_8008E2B4_9D264(arg0, D_8014DD50[nodeLocal.node].unkC, D_8014DD50[D_8014DD50[nodeLocal.node].unkC].unkD)) == 2)
 		{
-			if ((D_80052B34->unk1A == 0) && (dist < 0x64) && (func_80084FE8_93F98(arg0, 0x400) != 0))
+			if ((D_80052B34->typeIndex == 0) && (dist < 0x64) && (func_80084FE8_93F98(arg0, 0x400) != 0))
 			{
 				alienInstances[arg0].unk1E = 0;
 				func_80085690_94640(arg0, 0x400);
@@ -3366,7 +3366,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 	}
 
 	vehicle = D_80052B34;
-	if ((vehicle->unk1A == 0) && (D_80222A70 >= vehicle->unk2))
+	if ((vehicle->typeIndex == 0) && (D_80222A70 >= vehicle->unk2))
 	{
 		func_800877E8_96798(arg0, 0x1F4, 0x320);
 	}
@@ -3663,7 +3663,7 @@ void func_80094808_A37B8(u8 arg0)
 	}
 	if (alien->unk2C == 0xE)
 	{
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->unk1A].unkC - alienTypes[alien->typeIndex].unkC;
+		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].unkC - alienTypes[alien->typeIndex].unkC;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C))
 		{
 			alien->flags |= ALIEN_FLAG_UNKE;

@@ -962,27 +962,27 @@ void func_8007AAEC_89A9C(void)
 		if (vehicle != NULL)
 		{
 			osSyncPrintf("Object %d\n", vehicle - vehicleInstances);
-			osSyncPrintf("Type %s\n", D_800344B0_350B0[vehicleTypes[vehicle->unk1A].unk18].name);
+			osSyncPrintf("Type %s\n", D_800344B0_350B0[vehicleTypes[vehicle->typeIndex].unk18].name);
 			osSyncPrintf("Posn %d,%d,%d\n", (s32)vehicle->unk0, vehicle->unk2, vehicle->unk4);
 			osSyncPrintf("Orien %d,%d,%d\n", (s32)vehicle->unk6, vehicle->unkA, vehicle->unk8);
 			osSyncPrintf("Direction %d\n", (s32)vehicle->unkE);
 			osSyncPrintf("Elevation %d\n", (s32)vehicle->unk10);
-			osSyncPrintf("Speed %d\n", (s32)vehicle->unk12);
+			osSyncPrintf("Speed %d\n", (s32)vehicle->speed);
 			osSyncPrintf("Inc %f,%f,%f\n", (double)vehicle->unk30, (double)vehicle->unk34, (double)vehicle->unk38);
-			osSyncPrintf("Flags 0x%x:", (s32)vehicle->unk20);
-			if (vehicle->unk20 & VEHICLE_FLAG_AIRBORNE)
+			osSyncPrintf("Flags 0x%x:", (s32)vehicle->flags);
+			if (vehicle->flags & VEHICLE_FLAG_AIRBORNE)
 			{
 				osSyncPrintf("AIRBORNE ");
 			}
-			if (vehicle->unk20 & VEHICLE_FLAG_ON_BRIDGE)
+			if (vehicle->flags & VEHICLE_FLAG_ON_BRIDGE)
 			{
 				osSyncPrintf("ON BRIDGE ");
 			}
-			if (vehicle->unk20 & VEHICLE_FLAG_HALF_ON_BRIDGE)
+			if (vehicle->flags & VEHICLE_FLAG_HALF_ON_BRIDGE)
 			{
 				osSyncPrintf("HALF ON BRIDGE ");
 			}
-			if (vehicle->unk20 & VEHICLE_FLAG_UNDER_BRIDGE)
+			if (vehicle->flags & VEHICLE_FLAG_UNDER_BRIDGE)
 			{
 				osSyncPrintf("UNDER BRIDGE ");
 			}
@@ -1949,7 +1949,7 @@ void func_8007D690_8C640(void) {
 									radius = (s32) ((f64) radius * 1.5);
 								}
 
-								if (distance < (vehicleTypes[D_80052B34->unk1A].unkC + radius)) {
+								if (distance < (vehicleTypes[D_80052B34->typeIndex].unkC + radius)) {
 									if (deltaX > 0) {
 										signX = 1;
 									} else {
@@ -1983,7 +1983,7 @@ void func_8007D690_8C640(void) {
 									if (alienInstances[alienIndex].unk48 == 0) {
 										alienInstances[alienIndex].unk48 = 0x14;
 									}
-									if (D_80052B34->unk1A == 0) {
+									if (D_80052B34->typeIndex == 0) {
 										D_80157A28 |= PLAYER_STATE_FLAG_WALL_COLLISION;
 									}
 								}
@@ -2106,8 +2106,8 @@ s32 func_8007E500_8D4B0(EntityInstance *arg0, EntityType *arg1, EntityInstance *
 		return var_a1;
 	}
 	var_a0 = arg1->unk38;
-	var_a1 = arg0->unk2;
-	var_v1 = arg2->unk2;
+	var_a1 = arg0->posY;
+	var_v1 = arg2->posY;
 	var_a2 = arg3->unk38; 
 
 	if (arg1->unk16 & 0x10)
@@ -2617,7 +2617,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 							return 1;
 						}
 					} else if (D_8014ECD8 == vehIndex) {
-						osSyncPrintf("Vehicle %s force offscreen %s\n", D_800344B0_350B0[vehicleTypes[vehicleInstances[vehIndex].unk1A].unk18].name, alienTypes[typeIndex].name);
+						osSyncPrintf("Vehicle %s force offscreen %s\n", D_800344B0_350B0[vehicleTypes[vehicleInstances[vehIndex].typeIndex].unk18].name, alienTypes[typeIndex].name);
 						alienInstances[arg0].collisionFlags |= 0x80;
 					} else {
 						D_8014ECD8 = vehIndex;
@@ -3241,17 +3241,17 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 		}
 	}
 
-	if ((alienType == 2) && (target == D_80052B34) && (D_80052B34->unk1A == 0)) {
+	if ((alienType == 2) && (target == D_80052B34) && (D_80052B34->typeIndex == 0)) {
 		return 0;
 	}
 
 	speedSq = (target->unk30 * target->unk30) + (target->unk38 * target->unk38);
-	minSpeedSq = target->unk12 * target->unk12;
+	minSpeedSq = target->speed * target->speed;
 	if (speedSq < minSpeedSq) {
 		speedSq = minSpeedSq;
 	}
 
-	if ((speedSq < 16.0f) || (target->unk1A == 0)) {
+	if ((speedSq < 16.0f) || (target->typeIndex == 0)) {
 		if (func_8007EB74_8DB24(&alienInstances[arg0], (AlienInstance *)target) != 0) {
 			func_8007ED9C_8DD4C(arg0);
 		}
@@ -3262,7 +3262,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 			alienType = alienInstances[arg0].typeIndex;
 		}
 
-		if ((alienType == 1) && (alienInstances[arg0].unk24 == 1) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKF) && (target->unk1A == 0) && (D_80052AD0 != 0) && !(D_80052A8C & 0xF)) {
+		if ((alienType == 1) && (alienInstances[arg0].unk24 == 1) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKF) && (target->typeIndex == 0) && (D_80052AD0 != 0) && !(D_80052A8C & 0xF)) {
 			func_80124118_1330C8(D_80052B34, 0x50);
 			D_80157A28 |= PLAYER_STATE_FLAG_HURT;
 			if ((D_80031420 & 3) == 3) {
@@ -3299,14 +3299,14 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 		return 1;
 	}
 
-	if (!(vehicleTypes[target->unk1A].unk4C & 0x20)) {
+	if (!(vehicleTypes[target->typeIndex].typeFlags & 0x20)) {
 		return 0;
 	}
 
 	// if running over a zombie with Combine, spawn pickup giving 2 shotgun ammo at player position!
 	func_80088760_97710(&alienInstances[arg0]);
 	if (alienInstances[arg0].typeIndex == 1) {
-		if (D_80052B34->unk1A == 6) {
+		if (D_80052B34->typeIndex == 6) {
 			alienInstances[arg0].flags |= ALIEN_FLAG_DEAD;
 			humanType = alienInstances[arg0].unk24;
 			if ((humanType == 1) || (humanType == 0x1D)) { 
@@ -3679,7 +3679,7 @@ s16 func_80082394_91344(s16 arg0, s16 arg1, s32 arg2) {
 		}
 	}
 
-	if ((D_80052B34->unk1A == 0) && (D_80048180 == 0)) {
+	if ((D_80052B34->typeIndex == 0) && (D_80048180 == 0)) {
 		if (currentLevel < 4) {
 			arg2 *= levelScale[currentLevel - 1];
 		}
@@ -4635,7 +4635,7 @@ s32 func_80084E54_93E04(EntityInstance *entity1, EntityInstance *entity2)
 	s32 halfAbsoluteZDiff;
 	s32 absoluteXDiff;
 	s32 absoluteZDiff;
-	xDiff = entity1->unk0 - entity2->unk0;
+	xDiff = entity1->posX - entity2->posX;
 	if ((-xDiff) < xDiff)
 	{
 		absoluteXDiff = xDiff;
@@ -4647,7 +4647,7 @@ s32 func_80084E54_93E04(EntityInstance *entity1, EntityInstance *entity2)
 	halfAbsoluteXDiff = absoluteXDiff;
 	if (!halfAbsoluteXDiff) {}
 	halfAbsoluteXDiff = halfAbsoluteXDiff >> 1;
-	zDiff = entity1->unk4 - entity2->unk4;
+	zDiff = entity1->posZ - entity2->posZ;
 	if ((-zDiff) < zDiff)
 	{
 		absoluteZDiff = zDiff;
@@ -4669,7 +4669,7 @@ s32 func_80084F00_93EB0(EntityInstance *vehicle, EntityInstance *alien)
 	s32 hy;
 	s32 new_var2;
 	s32 hz;
-	s32 diff = ((0, vehicle->unk0)) - alien->unk0;
+	s32 diff = ((0, vehicle->posX)) - alien->posX;
 	s32 new_var;
 	s32 var_v0 = -diff;
 	if ((-diff) < diff)
@@ -4680,7 +4680,7 @@ s32 func_80084F00_93EB0(EntityInstance *vehicle, EntityInstance *alien)
 	{
 		var_v0 = -diff;
 	}
-	new_var = vehicle->unk2 - alien->unk2;
+	new_var = vehicle->posY - alien->posY;
 	hx = var_v0 >> 1;
 	diff = new_var;
 	new_var = diff;
@@ -4695,7 +4695,7 @@ s32 func_80084F00_93EB0(EntityInstance *vehicle, EntityInstance *alien)
 	}
 	hy = var_v0 >> 1;
 	var_v0 = -diff;
-	new_var2 = vehicle->unk4 - alien->unk4;
+	new_var2 = vehicle->posZ - alien->posZ;
 	diff = new_var2;
 	if ((-diff) < diff)
 	{
@@ -5594,7 +5594,7 @@ s32 func_800879A4_96954(u8 arg0, s16 arg1, u8 arg2)
 	s32 temp_a0;
 	s32 temp_a1;
 	s32 var_v0;
-	sp47 = D_80052B34->unk1A;
+	sp47 = D_80052B34->typeIndex;
 	func_80128504_1374B4(&alienInstances[arg0], arg2, &sp40, &sp3C, &sp38);
 	temp_v1 = D_80052B34->unk0 - sp40;
 	temp_a0 = D_80052B34->unk2 - sp3C;
@@ -5948,10 +5948,10 @@ void func_80088760_97710(AlienInstance *alien) {
 
 			scratch = alien - alienInstances;
 			if (scratch == D_80048184) {
-				D_80052B34->unk20 &= 0xEFFF;
+				D_80052B34->flags &= 0xEFFF;
 				alien->flags &= ~ALIEN_FLAG_IN_ACTIVE_LIST;
 				if (func_80110FB4_11FF64(D_80052B34, 1) != 0) {
-					D_80052B34->unk20 |= 0x1000;
+					D_80052B34->flags |= 0x1000;
 					alien->hitPoints = 0xA;
 					alien->flags |= ALIEN_FLAG_IN_ACTIVE_LIST;
 					return;
@@ -6981,7 +6981,7 @@ void func_8008BC58_9AC08(u8 arg0)
 	    // implementation seems bugged/incomplete as any vehicles in slot 64 or higher aren't actually destroyed by this function
 
 		index = inst->unk2C - 0x10; 
-		if ((D_80052B34 != &vehicleInstances[index]) && (vehicleInstances[index].unk1A != 0))
+		if ((D_80052B34 != &vehicleInstances[index]) && (vehicleInstances[index].typeIndex != 0))
 		{
 			if (func_80084E54_93E04(inst, &vehicleInstances[index]) < 0x2000)
 			{

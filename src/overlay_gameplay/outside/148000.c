@@ -54,10 +54,10 @@ void func_80139050_148000(void) {
 }
 
 void func_801390F4_1480A4(s16 arg0) {
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		D_80047948 = arg0 - 1;
 	}
-	vehicleTypes[D_80052B34->unk1A].weapon1 = D_80031424[arg0];
+	vehicleTypes[D_80052B34->typeIndex].weapon1 = D_80031424[arg0];
 }
 
 // update ammo counts, arg0 = ammo type, arg1 = amount
@@ -226,7 +226,7 @@ void func_801396A8_148658(s32 arg0) {
 	func_801394DC_14848C();
 	func_8013A1CC_14917C();
 	
-	if (!(vehicleTypes[arg0].unk4C & 0x04000000)) {
+	if (!(vehicleTypes[arg0].typeFlags & 0x04000000)) {
 		D_801601D0 = D_801601D4;
 	}
 	func_8013B004_149FB4();
@@ -241,9 +241,9 @@ void func_80139778_148728(void) {
 	VehicleType *temp_v0;
 	
 	D_801601D4 = D_801601D0;
-	D_80031424[11] = (s32) vehicleTypes[D_80052B34->unk1A].weapon1;
-	D_80031424[12] = (s32) vehicleTypes[D_80052B34->unk1A].weapon2;
-	temp_v1 = D_80052B34->unk1A;
+	D_80031424[11] = (s32) vehicleTypes[D_80052B34->typeIndex].weapon1;
+	D_80031424[12] = (s32) vehicleTypes[D_80052B34->typeIndex].weapon2;
+	temp_v1 = D_80052B34->typeIndex;
 	if (temp_v1 == 0x13) {
 		func_80139460_148410();
 		func_801391DC_14818C(0xD, -0x8000);
@@ -254,16 +254,16 @@ void func_80139778_148728(void) {
 		func_8013A1CC_14917C();
 	} else {
 		temp_v0 = &vehicleTypes[temp_v1];
-		if (!(temp_v0->unk4C & 0x04000000)) {
+		if (!(temp_v0->typeFlags & 0x04000000)) {
 			osSyncPrintf("Give vehicle its weapon %d\n", temp_v0->weapon1);
 			func_80139460_148410();
 			if (D_80031424[11]) {
 				func_801391DC_14818C(0xB, -0x8000);
-				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->unk1A != 8))) {
+				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->typeIndex != 8))) {
 					func_801391DC_14818C(0xC, -0x8000);
 				}
 
-				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->unk1A == 6) && !func_8000726C_7E6C(1)) {
+				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 6) && !func_8000726C_7E6C(1)) {
 					D_80048156 = 0;
 				}
 			}
@@ -396,7 +396,7 @@ void func_80139D58_148D08(void)
 	s32 i;
 
 	D_801601CC = 0;
-	if (D_80052B34->unk1A == 0x13)
+	if (D_80052B34->typeIndex == 0x13)
 	{
 		for (i = 0; i < 7; i++)
 		{
@@ -407,7 +407,7 @@ void func_80139D58_148D08(void)
 			}
 		}
 	}
-	if (vehicleTypes[D_80052B34->unk1A].unk4C & 0x04000000)
+	if (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x04000000)
 	{
 		for (i = 0; i < 7; i++)
 		{
@@ -432,7 +432,7 @@ void func_80139D58_148D08(void)
 }
 
 void func_8013A1CC_14917C(void) {
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		func_80139BF8_148BA8();
 	} else {
 		func_80139D58_148D08();
@@ -579,9 +579,9 @@ void func_8013B054_14A004(void) {
 	}
 
 	if (D_80052B34 == D_8013FD78_14ED28) {
-		D_801601D8 = D_80140D17_14FCC7[vehicleTypes[D_80052B34->unk1A].weapon1];
+		D_801601D8 = D_80140D17_14FCC7[vehicleTypes[D_80052B34->typeIndex].weapon1];
 	} else {
-		D_801601D8 = vehicleTypes[D_80052B34->unk1A].weapon1 + 0x18;
+		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}
 
 	if (D_800313D0_31FD0 == 0) {
@@ -737,7 +737,7 @@ int func_8013B480_14A430(s16 arg0)
 	{
 		return 0;
 	}
-	type = D_80052B34->unk1A;
+	type = D_80052B34->typeIndex;
 	if (type == 0)
 	{
 		return arg0 < 0xB;
@@ -746,7 +746,7 @@ int func_8013B480_14A430(s16 arg0)
 	{
 		return arg0 >= 0xD && arg0 < 0x14;
 	}
-	else if (vehicleTypes[type].unk4C & 0x04000000)
+	else if (vehicleTypes[type].typeFlags & 0x04000000)
 	{
 		return arg0 < 6 || arg0 == 0xB;
 	}
@@ -782,7 +782,7 @@ s32 EnsureSelectedWeaponValid(s32 arg0) {
 	}
 
 	if (D_801601D0 == 0) {
-		vehicleTypes[D_80052B34->unk1A].weapon1 = 0;
+		vehicleTypes[D_80052B34->typeIndex].weapon1 = 0;
 		return 1;
 	}
 
@@ -804,9 +804,9 @@ void UpdateWeaponSelection(void) {
 	VehicleInstance* temp_v0;
 
 	temp_v0 = D_80052B34;
-	if ((temp_v0->unk1A == 0)
-		&& ((temp_v0->unk20 & 0x1000)
-			|| ((temp_v0->unk20 & VEHICLE_FLAG_AIRBORNE) && ((D_80159320 << 8) >= 0)))) {
+	if ((temp_v0->typeIndex == 0)
+		&& ((temp_v0->flags & 0x1000)
+			|| ((temp_v0->flags & VEHICLE_FLAG_AIRBORNE) && ((D_80159320 << 8) >= 0)))) {
 		D_801601DC = 0;
 		D_801601E4 = 0;
 		func_8013B384_14A334();

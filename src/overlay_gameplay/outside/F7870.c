@@ -74,7 +74,7 @@ void GenerateVehicleShadow(void) {
 	s32 partIndex;
 	s32 shadowVehicleType;
 
-	savedVehicleType = D_80052B34->unk1A;
+	savedVehicleType = D_80052B34->typeIndex;
 	shadowVehicleType = D_80052AD8 - 5;
 	matrixDepth = 0;
 
@@ -85,15 +85,15 @@ void GenerateVehicleShadow(void) {
 		D_80052B34->unk8 = 0;
 		D_80052B34->unkA = 0;
 		D_80052B34->unk6 = 0;
-		D_80052B34->unk1A = shadowVehicleType;
+		D_80052B34->typeIndex = shadowVehicleType;
 		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->unk18, D_800344B0_350B0[vehicleType->unk18].name);
 	} else {
 		D_801575A4 = D_802C4080;
-		if ((D_80052B34->unk1A == 0) || (D_80052B34->unk1A == 0x13)) {
+		if ((D_80052B34->typeIndex == 0) || (D_80052B34->typeIndex == 0x13)) {
 			return;
 		}
 	}
-	vehicleType = &vehicleTypes[D_80052B34->unk1A];
+	vehicleType = &vehicleTypes[D_80052B34->typeIndex];
 
 	gSPViewport(D_8005BB2C++, outsideViewportPhysical);
 	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
@@ -142,7 +142,7 @@ void GenerateVehicleShadow(void) {
 		osSyncPrintf(".");
 	}
 
-	if (D_80052B34->unk1A != 0) {
+	if (D_80052B34->typeIndex != 0) {
 		gSPDisplayList(D_8005BB2C++, func_800E88C0_F7870(vehicleType->modelDL, 1));
 	} else {
 		gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
@@ -219,7 +219,7 @@ void GenerateVehicleShadow(void) {
 	gSPClipRatio(D_8005BB2C++, FRUSTRATIO_4);
 	gSPSetGeometryMode(D_8005BB2C++, G_FOG);
 
-	D_80052B34->unk1A = savedVehicleType;
+	D_80052B34->typeIndex = savedVehicleType;
 
 	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
 		osSyncPrintf(".OK\n");
@@ -371,13 +371,13 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		}
 	}
 
-	if ((sampleHeight == data.height) && ((void*)arg0 == D_80052B34) && (vehicleTypes[arg0->typeIndex].unk4C & 0x20000000)) {
+	if ((sampleHeight == data.height) && ((void*)arg0 == D_80052B34) && (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000)) {
 		sampleHeight = func_800F9F00_108EB0;
 	}
 
 	data.texture = arg1->shadowTexture;
 	if ((void*)arg0 == D_80052B34) {
-		typeIndex = D_80052B34->unk1A;
+		typeIndex = D_80052B34->typeIndex;
 
 		if ((typeIndex == 0) || (typeIndex == 0x13)) {
 			data.texture = D_5000000;
@@ -494,10 +494,10 @@ void DisplayVehicleShadows(void) {
 	if (i--) {
 		do {
 			VehicleInstance *v = &vehicleInstances[D_80158E80[i]];
-			if ((v->unk20 & 0x8000) && func_800703B0_7F360(v->unk0, v->unk4) != 0 &&
+			if ((v->flags & 0x8000) && func_800703B0_7F360(v->unk0, v->unk4) != 0 &&
 				func_800B93AC_C835C(v->unk0, v->unk4, 0xA0, (s32)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - D_80047950) != 0) {
 				do { } while (0);
-				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->unk1A]);
+				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->typeIndex]);
 			}
 		} while (i--);
 	}

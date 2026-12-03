@@ -191,7 +191,7 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 4:
-			if (vehicleInstances[D_80222A78[i].unk8].unk1C <= 0)
+			if (vehicleInstances[D_80222A78[i].unk8].hitPoints <= 0)
 			{
 				shouldRun = 1;
 			}

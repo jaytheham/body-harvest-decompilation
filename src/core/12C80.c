@@ -1240,7 +1240,7 @@ void func_80013818_14418(void)
 			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->unk1A == 3 && (currentControllerStates[0].button & 0x2000))
+		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & 0x2000))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}
@@ -1486,7 +1486,7 @@ s32 func_80014278_14E78(void)
 	{
 		return -1;
 	}
-	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->unk1A].unk2;
+	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->typeIndex].unk2;
 	if (soundId == -1)
 	{
 		return -1;
@@ -1540,25 +1540,25 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	VehicleType *type;
 	f32 temp_f12;
 	f32 temp_f2;
-	type = &vehicleTypes[arg0->unk1A];
+	type = &vehicleTypes[arg0->typeIndex];
 	if (!D_8006AB88)
 	{
 		return;
 	}
-	if (arg0->unk3C <= 0)
+	if (arg0->fuel <= 0)
 	{
 		return;
 	}
-	if (D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId == (-1))
+	if (D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId == (-1))
 	{
 		return;
 	}
-	if (D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId == 0x27)
+	if (D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId == 0x27)
 	{
-		if (arg0->unk12 < 0x14)
+		if (arg0->speed < 0x14)
 		{
 			f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
-			s16 temp_v0 = arg0->unk12;
+			s16 temp_v0 = arg0->speed;
 			s32 temp_v1;
 			if (temp_v0 >= 0)
 			{
@@ -1569,7 +1569,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 				temp_v1 = -temp_v0;
 			}
 			func_80014A3C_1563C((s32)D_80052B34, 0x170, ((f32)(temp_v1 * 100)) + dist, 0, -1.0f);
-			if (arg0->unk12 == 0)
+			if (arg0->speed == 0)
 			{
 				return;
 			}
@@ -1580,66 +1580,66 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		switch (type->unk58)
 		{
 		case 0:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / ((f32)1));
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / ((f32)1));
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 
 		case 1:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / 24382.0f);
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / 24382.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 
 		case 3:
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
-			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch) * ((f32)arg2 / 9753.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
+			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch) * ((f32)arg2 / 9753.0f);
 			temp_f14 += temp_f12;
 			break;
 
 		case 7:
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
-			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch) * ((f32)arg2 / 4500.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
+			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch) * ((f32)arg2 / 4500.0f);
 			temp_f14 += temp_f12;
 			break;
 
 		case 5:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / 25.0f);
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / 25.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 
 		default:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / ((f32)1));
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / ((f32)1));
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 		}
 	}
 	else
 	{
-		if (((s32)(type->unk4C << 9)) >= 0)
+		if (((s32)(type->typeFlags << 9)) >= 0)
 		{
 			if ((type->unk58 == 3) || (type->unk58 == 7))
 			{
-				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
+				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 				temp_f14 = temp_f2;
 			}
 			else
 			{
-				temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * D_8004DCC0;
-				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
+				temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * D_8004DCC0;
+				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 			}
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 		}
 		else
 		{
 			f32 spd = sqrtf((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
 			temp_f14 = (f32)(((f64)spd) / 60.0);
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 		}
 	}
 	if (temp_f2 < temp_f14)
@@ -1656,7 +1656,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	}
 	{
 		f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
-		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->unk1A]), D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId, dist, 0, temp_f14);
+		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->typeIndex]), D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId, dist, 0, temp_f14);
 	}
 }
 
@@ -1677,12 +1677,12 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4);
 			}
 			arg1 = 0x96;
-			if (((f64)D_80052B34->unk12) < 26.0)
+			if (((f64)D_80052B34->speed) < 26.0)
 			{
-				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->unk12 * 0x4E20);
+				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->speed * 0x4E20);
 			}
 		}
-		if ((((gameplayMode == 1) && (D_80052B34->unk1A == 3)) && (currentLevel == 3)) && (arg1 == 0x5E))
+		if ((((gameplayMode == 1) && (D_80052B34->typeIndex == 3)) && (currentLevel == 3)) && (arg1 == 0x5E))
 		{
 			return;
 		}

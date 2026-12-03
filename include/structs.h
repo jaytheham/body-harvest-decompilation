@@ -1040,15 +1040,15 @@ typedef struct {
 	};
 	/* 0x0E */ s16 unkE; // "Direction"
 	/* 0x10 */ s16 unk10; // Elevation
-	/* 0x12 */ s16 unk12; // Speed
+	/* 0x12 */ s16 speed; // Speed (was unk12, src: GUESS, high)
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
-	/* 0x1A */ u8 unk1A; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured)
+	/* 0x1A */ u8 typeIndex; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured) (was unk1A, src: TRACE, high)
 	/* 0x1B */ u8 unk1B;
-	/* 0x1C */ s16 unk1C; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured)
+	/* 0x1C */ s16 hitPoints; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured) (was unk1C, src: TRACE, high)
 	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ u16 unk20; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured)
+	/* 0x20 */ u16 flags; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured) (was unk20, src: TRACE, high)
 	/* 0x22 */ s16 unk22;
 	/* 0x24 */ s16 unk24;
 	/* 0x26 */ s16 unk26;
@@ -1059,7 +1059,7 @@ typedef struct {
 	/* 0x30 */ f32 unk30; // "Inc" X
 	/* 0x34 */ f32 unk34; // "Inc" Y
 	/* 0x38 */ f32 unk38; // "Inc" Z
-	/* 0x3C */ s16 unk3C; // fuel
+	/* 0x3C */ s16 fuel; // fuel (was unk3C, src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
 	/* 0x40 */ s16 unk40;
 	/* 0x42 */ s16 unk42;
@@ -1082,7 +1082,7 @@ typedef struct {
 		};
 		/* 0x4C */ f32 worldPosition[3];
 	};
-	/* 0x58 */ f32 unk58;
+	/* 0x58 */ f32 forwardSpeed; // was unk58 (src: GUESS, medium)
 } VehicleInstance; /* size = 0x5C */
 
 typedef struct {
@@ -1297,9 +1297,9 @@ typedef struct {
 } AlienInstance; /* size = 0x50 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
+	/* 0x00 */ s16 posX; // X position (was unk0, src: EXE, medium)
+	/* 0x02 */ s16 posY; // Y position (was unk2, src: GUESS, medium)
+	/* 0x04 */ s16 posZ; // Z position (was unk4, src: GUESS, medium)
 	/* 0x06 */ s16 unk6; // X rotation
 	/* 0x08 */ s16 unk8; // Y rotation
 	/* 0x0A */ s16 unkA; // Z rotation
@@ -1310,9 +1310,9 @@ typedef struct {
 			/* 0x0D */ s8 unkD;
 		};
 	};
-	/* 0x0E */ s16 unkE; // "Direction"
+	/* 0x0E */ s16 direction; // "Direction" (was unkE, src: EXE, high)
 	/* 0x10 */ s16 unk10; // Elevation
-	/* 0x12 */ s16 unk12; // Speed
+	/* 0x12 */ s16 speed; // Speed (was unk12, src: EXE, high)
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
@@ -1320,7 +1320,7 @@ typedef struct {
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints;
 	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ s32 unk20;
+	/* 0x20 */ s32 flags; // was unk20 (src: EXE, high)
 	/* 0x24 */ u8 unk24;
 	/* 0x25 */ u8 unk25;
 } EntityInstance; // Properties shared by VehicleInstance & AlienInstance
@@ -1482,14 +1482,14 @@ typedef struct {
 	/* 0x22 */ u8 pad22[0xE];
 	/* 0x30 */ s32 unk30;
 	union {
-		/* 0x34 */ s16 unk34;
+		/* 0x34 */ s16 vehicleIndex; // was unk34 (src: GUESS, high)
 		struct {
 			/* 0x34 */ u8 unk34High;
 			/* 0x35 */ u8 unk35;
 		};
 	};
-	/* 0x36 */ s16 unk36;
-	/* 0x38 */ VehicleInstance* unk38;
+	/* 0x36 */ s16 heading; // was unk36 (src: GUESS, medium)
+	/* 0x38 */ VehicleInstance* vehicle; // was unk38 (src: GUESS, high)
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
 	/* 0x40 */ s32 unk40;
@@ -1598,26 +1598,26 @@ typedef struct {
 	/* 0x32 */ u16 unk32;
 	/* 0x34 */ s16 unk34;
 	/* 0x36 */ s16 unk36;
-	/* 0x38 */ s16 unk38;
+	/* 0x38 */ s16 height; // was unk38 (src: GUESS, medium)
 	/* 0x3A */ u16 hitPoints;
 	/* 0x3C */ s16 arcOfFire;
 	/* 0x3E */ u8 unk3E;
 	/* 0x3F */ u8 pad3F;
-	/* 0x40 */ s16 unk40;
-	/* 0x42 */ s16 unk42;
-	/* 0x44 */ u8 unk44;
-	/* 0x45 */ u8 unk45;
-	/* 0x46 */ u8 unk46;
-	/* 0x47 */ u8 unk47;
-	/* 0x48 */ s16 unk48;
+	/* 0x40 */ s16 maxSpeed; // was unk40 (src: GUESS, high)
+	/* 0x42 */ s16 minSpeed; // was unk42 (src: GUESS, high)
+	/* 0x44 */ u8 tension; // was unk44 (src: GUESS, medium)
+	/* 0x45 */ u8 damping; // was unk45 (src: GUESS, medium)
+	/* 0x46 */ u8 hillClimb; // was unk46 (src: GUESS, medium)
+	/* 0x47 */ u8 waterDrag; // was unk47 (src: GUESS, medium)
+	/* 0x48 */ s16 maxSteer; // was unk48 (src: GUESS, medium)
 	/* 0x4A */ u8 pad4A[0x2];
-	/* 0x4C */ u32 unk4C;
+	/* 0x4C */ u32 typeFlags; // was unk4C (src: GUESS, high)
 	/* 0x50 */ u8 launchAngle;
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 pivotPoint;
 	/* 0x53 */ u8 detailProp;
 	/* 0x54 */ u8 unk54;
-	/* 0x55 */ u8 unk55;
+	/* 0x55 */ u8 weaponIndex; // was unk55 (src: GUESS, medium)
 	/* 0x56 */ u8 sideGrip;
 	/* 0x57 */ u8 grip;
 	/* 0x58 */ u8 unk58;
@@ -1628,7 +1628,7 @@ typedef struct {
 	/* 0x5E */ s8 unk5E;
 	/* 0x5F */ s8 unk5F;
 	/* 0x60 */ s8 unk60;
-	/* 0x61 */ u8 unk61; // Max fuel (/ 0x100) ?
+	/* 0x61 */ u8 maxFuel; // Max fuel (/ 0x100) ? (was unk61, src: GUESS, high)
 	/* 0x62 */ u8 unk62;
 	/* 0x63 */ u8 unk63;
 	/* 0x64 */ u8 unk64;

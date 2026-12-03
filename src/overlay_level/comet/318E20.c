@@ -1363,7 +1363,7 @@ void func_802D6428_31A578(void) {
 }
 
 void func_802D6458_31A5A8(void) {
-	if (D_8013FD78_14ED28->unk20 & 0x8000) {
+	if (D_8013FD78_14ED28->flags & 0x8000) {
 		func_800FB44C_10A3FC(D_8013FD78_14ED28, -17050.0f);
 		func_800FB468_10A418(D_8013FD78_14ED28, 1248.0f);
 		func_800FB484_10A434(D_8013FD78_14ED28, 14.0f);
@@ -2195,7 +2195,7 @@ void func_802D8B18_31CC68(u8 arg0) {
 	func_80128504_1374B4(&alienInstances[arg0], 0, &sp58, &sp54, &sp50);
 
 	if ((sp60 < 0x3E8) && (D_80052B34->unk2 < alienInstances[arg0].unk2) && (func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].unk4E != 0)) {
-		if (D_80052B34->unk1A == 0) {
+		if (D_80052B34->typeIndex == 0) {
 			if (func_800871CC_9617C(arg0, 0, 0) != 0) {
 				func_80137468_146418(actor, 0x25B);
 				alienInstances[arg0].unk1E = 0x28;
@@ -2204,8 +2204,8 @@ void func_802D8B18_31CC68(u8 arg0) {
 		} else {
 			func_80137468_146418(actor, 0x1FA);
 			func_800D16BC_E066C((s16)sp58, (s16)sp54, (s16)sp50, D_80052B34->unk0, D_80052B34->unk2 + 0x32, D_80052B34->unk4, 1);
-			if (D_80052B34->unk1C >= 9) {
-				D_80052B34->unk1C -= 8;
+			if (D_80052B34->hitPoints >= 9) {
+				D_80052B34->hitPoints -= 8;
 				D_8014ED46 = 8;
 			} else {
 				func_80123E90_132E40(D_80052B34, 8);
@@ -2304,7 +2304,7 @@ void func_802D93D8_31D528(u8 arg0) {
 		}
 	}
 	if (((v0 * v0 + v1 * v1) < 0x15F900) && func_80084FE8_93F98(arg0, 0x800)) {
-		if (((VehicleInstance *)D_80052B34)->unk1A == 0) {
+		if (((VehicleInstance *)D_80052B34)->typeIndex == 0) {
 			func_800871CC_9617C(arg0, 0, 0);
 		} else if (func_800868A4_95854(arg0, 0, 0, 0x2000)) {
 			inst->unk1E = 3;
@@ -2319,7 +2319,7 @@ void func_802D93D8_31D528(u8 arg0) {
 	if (inst->unk1E != 0) {
 		inst->unk1E--;
 	}
-	if (inst->unk26 != 0 && ((VehicleInstance *)D_80052B34)->unk1A != 0) {
+	if (inst->unk26 != 0 && ((VehicleInstance *)D_80052B34)->typeIndex != 0) {
 		inst->unk26--;
 	} else {
 		inst->flags &= ~ALIEN_FLAG_UNK5;
@@ -5349,7 +5349,7 @@ void func_802E3E64_327FB4(u8 arg0) {
 		func_800DF038_EDFE8(inst->unk0, inst->unk2, inst->unk4, alienTypes[inst->typeIndex].unkC, 3, 0);
 		D_8014D17C = 0;
 		func_80088000_96FB0(arg0);
-		D_8013FD78_14ED28->unk3C = 0;
+		D_8013FD78_14ED28->fuel = 0;
 		return;
 	}
 

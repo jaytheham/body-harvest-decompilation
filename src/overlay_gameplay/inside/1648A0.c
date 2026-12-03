@@ -1027,7 +1027,7 @@ f32 D_800A08F8_1889B8 = 0.0f;
 void func_8007C7E0_1648A0(void) {
 	VehicleInstance *v0 = &D_800E6A78;
 
-	v0->unk12 = 0;
+	v0->speed = 0;
 	v0->unkE = 0x4000;
 	v0->unk4C = 200.0f;
 	v0->unk50 = 0.0f;
@@ -1111,7 +1111,7 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 	s32 stackPad28;
 	f32 trig;
 
-	if (((s16)D_80052B34->unk1C <= 0) && (D_80052AD0 != 0))
+	if (((s16)D_80052B34->hitPoints <= 0) && (D_80052AD0 != 0))
 	{
 		D_800E65A8 |= 0x4000;
 		func_80006DAC_79AC(0x96, 0);
@@ -1448,7 +1448,7 @@ void func_8007DB98_165C58(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 				func_8007DAA8_165B68(arg0, arg2, NULL, arg3, 0x10);
 			}
 		} else if (((Unk80157600 *)arg0)->unk40C < 0x12) {
-			if ((arg1 == 0x11) && ((s32)vehicleTypes[vehicleInstances[0].unk1A].hitPoints >> 2) >= (s32)vehicleInstances[0].unk1C) {
+			if ((arg1 == 0x11) && ((s32)vehicleTypes[vehicleInstances[0].typeIndex].hitPoints >> 2) >= (s32)vehicleInstances[0].hitPoints) {
 				arg1 = 2;
 			}
 			func_8007DAA8_165B68(arg0, arg1, NULL, 0.0f, 0x10);
@@ -1512,7 +1512,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 	if (flags & 0x4000) {
 		hasSearchAnim = D_800E6A68 & 0x10;
-		if ((hasSearchAnim != 0x10) && (D_80052B34->unk1C <= 0)) {
+		if ((hasSearchAnim != 0x10) && (D_80052B34->hitPoints <= 0)) {
 			func_8007DAA8_165B68(D_800E6F00, D_800A06DC_18879C[D_800E6A6C], NULL, 0.0f, 0x10);
 			D_800E6A68 |= 0x10;
 			hasSearchAnim = D_800E6A68 & 0x10;
@@ -1724,7 +1724,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 	anim = D_800E730C;
 	if ((anim == 2) && ((currentLevel != 4) || (buildingInteriorToLoadId != 0x20) || (func_8000726C_7E6C(2) != 0))) {
-		vehicleInstances[0].unk1C++;
+		vehicleInstances[0].hitPoints++;
 	}
 
 	func_8007DC80_165D40(arg0, (Unk80157600 *)D_800E6F00, speedScale);
@@ -1859,7 +1859,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	gSPDisplayList(D_8005BB2C++, &D_80031200);
-	if (D_80052B34->unk20 & 0x2000) {
+	if (D_80052B34->flags & 0x2000) {
 		gDPSetFogColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF, 0xFF);
 		gSPFogPosition(D_8005BB2C++, 0, 100);
 		osSyncPrintf("ouch\n");
@@ -1935,8 +1935,8 @@ void DrawPlayer(VehicleInstance *arg0) {
 	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
 	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
 	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
-	if (D_80052B34->unk20 & 0x2000) {
-		D_80052B34->unk20 &= 0xDFFF;
+	if (D_80052B34->flags & 0x2000) {
+		D_80052B34->flags &= 0xDFFF;
 	}
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031120_31D20), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }

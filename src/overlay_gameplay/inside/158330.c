@@ -6957,10 +6957,10 @@ void func_8007290C_15A9CC(void)
 		}
 
 		if ((D_800E65A8 == 1) && (D_800E66A4 == 5)) {
-			D_80052B34->unk1C += 2;
-			maxHitPoints = vehicleTypes[D_80052B34->unk1A].hitPoints;
-			if (maxHitPoints < D_80052B34->unk1C) {
-				D_80052B34->unk1C = maxHitPoints;
+			D_80052B34->hitPoints += 2;
+			maxHitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+			if (maxHitPoints < D_80052B34->hitPoints) {
+				D_80052B34->hitPoints = maxHitPoints;
 			}
 		}
 
@@ -9090,10 +9090,10 @@ void func_800784B8_160578(void) {
 		switch (interiorId ^ 0) {
 		case 0x1F:
 			if (func_8000726C_7E6C(0x38) != 0) {
-				D_80052B34->unk1C += 2;
-				maxHp = vehicleTypes[D_80052B34->unk1A].hitPoints;
-				if (maxHp < D_80052B34->unk1C) {
-					D_80052B34->unk1C = maxHp;
+				D_80052B34->hitPoints += 2;
+				maxHp = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+				if (maxHp < D_80052B34->hitPoints) {
+					D_80052B34->hitPoints = maxHp;
 				}
 			}
 			interiorId = buildingInteriorToLoadId;
@@ -9101,13 +9101,13 @@ void func_800784B8_160578(void) {
 
 		case 0x20:
 			if ((func_8000726C_7E6C(2) == 0) && ((D_800E65AC % 10) == 0)) {
-				if (D_80052B34->unk1C > 0) {
-					D_80052B34->unk20 |= 0x2000;
-					temp = D_80052B34->unk1C - 2;
+				if (D_80052B34->hitPoints > 0) {
+					D_80052B34->flags |= 0x2000;
+					temp = D_80052B34->hitPoints - 2;
 					if (temp < 0) {
-						D_80052B34->unk1C = 0;
+						D_80052B34->hitPoints = 0;
 					} else {
-						D_80052B34->unk1C = temp;
+						D_80052B34->hitPoints = temp;
 					}
 				}
 			}
@@ -10131,14 +10131,14 @@ void func_8007A8AC_16296C(s32 arg0) {
 
 						changed = 1;
 						if (eventId == 1) {
-							D_80052B34->unk1C += vehicleTypes[D_80052B34->unk1A].hitPoints / 4;
-							if (vehicleTypes[D_80052B34->unk1A].hitPoints < D_80052B34->unk1C) {
-								D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+							D_80052B34->hitPoints += vehicleTypes[D_80052B34->typeIndex].hitPoints / 4;
+							if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints) {
+								D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 							}
 						} else if (eventId == 0x10) {
-							D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
-							if (vehicleTypes[D_80052B34->unk1A].hitPoints < D_80052B34->unk1C) {
-								D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+							D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+							if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints) {
+								D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 							}
 						} else {
 							QueueDelayedPowerUp(eventId);
