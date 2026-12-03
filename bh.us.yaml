@@ -518,8 +518,34 @@ segments:
       - [0x196DE0, .rodata, overlay_level/greece/18D7E0]
 
   - name: overlay_level_greece_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x196F70
+    decoded_members:
+      - name: terrain_textures
+        start: 0x1B4070
+        end: 0x1DDF8A
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x1DDF8C # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x1DDF8C
+        end: 0x1DF28A
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x1DF290
+        end: 0x1E40A3
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x1E40A4
     subsegments:
       - [0x196F70, bin, overlay_level/greece/height_map] #mio0
       - [0x1AC280, bin, overlay_level/greece/texture_map] #mio0
@@ -585,8 +611,34 @@ segments:
       - [0x1F9A60, .rodata, overlay_level/java/1ED9E0]
 
   - name: overlay_level_java_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x1F9CC0
+    decoded_members:
+      - name: terrain_textures
+        start: 0x218890
+        end: 0x24467F
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x244680 # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x244680
+        end: 0x245A32
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x245A40
+        end: 0x24AC36
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x24AC38
     subsegments:
       - [0x1F9CC0, bin, overlay_level/java/java_height_map] #mio0
       - [0x211454, bin, overlay_level/java/java_texture_map] #mio0
@@ -652,8 +704,34 @@ segments:
       - [0x260430, .rodata, overlay_level/america/254410]
 
   - name: overlay_level_america_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x260570
+    decoded_members:
+      - name: terrain_textures
+        start: 0x27DC30
+        end: 0x2A99E3
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x2A99E4 # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x2A99E4
+        end: 0x2AAC94
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x2AACA0
+        end: 0x2AD892
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x2AD894
     subsegments:
       - [0x260570, bin, overlay_level/america/america_height_map] #mio0
       - [0x275DE8, bin, overlay_level/america/america_texture_map] #mio0
@@ -719,8 +797,34 @@ segments:
       - [0x2C52C0, .rodata, overlay_level/siberia/2B7100]
 
   - name: overlay_level_siberia_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x2C54C0
+    decoded_members:
+      - name: terrain_textures
+        start: 0x2DDC40
+        end: 0x30A637
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x30A638 # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x30A638
+        end: 0x30B87B
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x30B880
+        end: 0x30F675
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x30F678
     subsegments:
       - [0x2C54C0, bin, overlay_level/siberia/height_map] #mio0
       - [0x2D69A0, bin, overlay_level/siberia/texture_map] #mio0
@@ -786,8 +890,34 @@ segments:
       - [0x32BB80, .rodata, overlay_level/comet/318E20]
 
   - name: overlay_level_comet_data
-    type: bin
+    type: bh_mio0_bank
     start: 0x32BD80
+    decoded_members:
+      - name: terrain_textures
+        start: 0x343050
+        end: 0x3684BC
+        count: 192
+        stride: 0x400
+        format: ci8
+        width: 32
+        height: 32
+        palette_rom: 0x3684BC # preview with palette 0; terrain chooses its palette at runtime
+      - name: terrain_palettes
+        start: 0x3684BC
+        end: 0x36970C
+        count: 12
+        stride: 0x200
+        format: pal256
+      - name: sky_texture
+        start: 0x369710
+        end: 0x36D000
+        count: 1
+        stride: 0xA000
+        format: ci8
+        width: 320
+        height: 128
+        tile_size: [32, 32]
+        palette_rom: 0x36D000
     subsegments:
       - [0x32BD80, bin, overlay_level/comet/comet_height_map] #mio0
       - [0x33CC00, bin, overlay_level/comet/comet_texture_map] #mio0
@@ -842,8 +972,36 @@ segments:
       - [0x3767B8, bin, Padding_0x3767B8]
 
   - name: hud_icons
-    type: bin
+    type: bh_mio0_bank
     start: 0x3767C0
+    decoded_members:
+      - name: hud_atlas
+        start: 0x3767C0
+        end: 0x379553
+        count: 25
+        stride: 0x240
+        format: ci8
+        width: 24
+        height: 24
+        palette_rom: 0x379554
+      - name: font_atlas
+        start: 0x379690
+        end: 0x37EB8C
+        count: 432
+        stride: 0x80
+        format: ci4
+        width: 16
+        height: 16
+        palette_rom: 0x37EB8C
+      - name: message_icon_atlas
+        start: 0x37EBD0
+        end: 0x37F5E2
+        count: 6
+        stride: 0x240
+        format: ci8
+        width: 24
+        height: 24
+        palette_rom: 0x37F5E4
     subsegments:
       - [0x3767C0, bin, icons] # MIO0 HuD icons, weapons, pause menu
       - [0x379554, bin, icons_palette] # MIO0
@@ -989,11 +1147,85 @@ segments:
       - [0x438D34, bin, alien_hivemind_palette] # MIO0
       - [0x438F80, bin, tortured_daisy_portrait] # MIO0
       - [0x43A0EC, bin, tortured_daisy_palette] # MIO0
-  - [0x43A340, bin, intro_models] # This might actually be multiple chunks?
-  - [0x4EBF80, bin, detailed_adam_model] # and more?
+  - name: intro_models
+    type: group
+    start: 0x43A340
+    subsegments:
+      - [0x43A340, bin, intro_models]
+      - [0x4466E0, ia8, models/intro_models/hexagonal_insignia_a, 64, 64]
+      - [0x4476E0, ia8, models/intro_models/hexagonal_insignia_b, 64, 64]
+      - [0x4486E0, bin]
+      - [0x454A90, rgba16, models/intro_models/blue_control_panel, 32, 32]
+      - [0x455290, rgba16, models/intro_models/blue_framed_surface, 32, 32]
+      - [0x455A90, rgba16, models/intro_models/panel_composite, 32, 32]
+      - [0x456290, bin]
+      - [0x45A8A0, rgba16, models/intro_models/orange_gradient, 32, 32]
+      - [0x45B0A0, bin]
+      - [0x45F2A0, rgba16, models/intro_models/upright_door_marked_2, 32, 32]
+      - [0x45FAA0, bin]
+      - [0x4622A0, rgba16, models/intro_models/face_on_monitor, 32, 32]
+      - [0x462AA0, bin]
+      - [0x4632A0, rgba16, models/intro_models/wall_panel_marked_2, 32, 32]
+      - [0x463AA0, bin]
+      - [0x48C090, rgba16, models/intro_models/solid_orange_material, 32, 32]
+      - [0x48C890, bin]
+      - [0x4A6030, rgba16, models/intro_models/upright_door_1, 32, 32]
+      - [0x4A6830, rgba16, models/intro_models/wall_panel_1, 32, 32]
+      - [0x4A7030, rgba16, models/intro_models/upright_door_2, 32, 32]
+      - [0x4A7830, rgba16, models/intro_models/wall_panel_2, 32, 32]
+      - [0x4A8030, rgba16, models/intro_models/red_silhouette, 32, 32]
+      - [0x4A8830, rgba16, models/intro_models/orange_surface, 32, 32]
+      - [0x4A9030, rgba16, models/intro_models/face_on_monitor_2, 32, 32]
+      - [0x4A9830, rgba16, models/intro_models/static_a, 32, 32]
+      - [0x4AA030, rgba16, models/intro_models/static_b, 32, 32]
+      - [0x4AA830, rgba16, models/intro_models/static_c, 32, 32]
+      - [0x4AB030, rgba16, models/intro_models/static_d, 32, 32]
+      - [0x4AB830, bin]
+      - [0x4ADCD0, i4, models/intro_models/irregular_gradient_0, 32, 32]
+      - [0x4ADED0, i4, models/intro_models/irregular_gradient_1, 32, 32]
+      - [0x4AE0D0, i4, models/intro_models/irregular_gradient_2, 32, 32]
+      - [0x4AE2D0, i4, models/intro_models/irregular_gradient_3, 32, 32]
+      - [0x4AE4D0, i4, models/intro_models/irregular_gradient_4, 32, 32]
+      - [0x4AE6D0, i4, models/intro_models/irregular_gradient_5, 32, 32]
+      - [0x4AE8D0, i4, models/intro_models/irregular_gradient_6, 32, 32]
+      - [0x4AEAD0, i4, models/intro_models/irregular_gradient_7, 32, 32]
+      - [0x4AECD0, bin]
+      - [0x4B92E0, rgba16, models/intro_models/brown_panel, 32, 32]
+      - [0x4B9AE0, rgba16, models/intro_models/brown_panel_composite, 32, 32]
+      - [0x4BA2E0, rgba16, models/intro_models/dark_control_panel, 32, 32]
+      - [0x4BAAE0, rgba16, models/intro_models/blue_framed_surface_2, 32, 32]
+      - [0x4BB2E0, rgba16, models/intro_models/blue_panel_composite, 32, 32]
+      - [0x4BBAE0, rgba16, models/intro_models/blue_control_panel_2, 32, 32]
+      - [0x4BC2E0, bin]
+      - [0x4D8E30, bin, intro_models_bordered_rectangle] # 64x64 indexed bytes, five index values
+      - [0x4D9E30, bin]
+  - name: detailed_adam_model
+    type: group
+    start: 0x4EBF80
+    subsegments:
+      - [0x4EBF80, bin, detailed_adam_model]
+      - [0x4EF2F0, ci4, models/detailed_adam_model/blue_globe, 32, 32]
+      - [0x4EF4F0, palette, models/detailed_adam_model/blue_globe]
+      - [0x4EF510, ia8, models/detailed_adam_model/bright_vertical_effect, 32, 32]
+      - [0x4EF910, bin]
+      - [0x4F2470, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_a, 16, 16]
+      - [0x4F2670, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_b, 16, 16]
+      - [0x4F2870, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_c, 16, 16]
+      - [0x4F2A70, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_d, 16, 16]
+      - [0x4F2C70, ia8, models/detailed_adam_model/fuel_can_icon, 24, 24]
+      - [0x4F2EB0, ia8, models/detailed_adam_model/heart_icon, 24, 24]
+      - [0x4F30F0, ia8, models/detailed_adam_model/skull_icon, 24, 24]
+      - [0x4F3330, ia8, models/detailed_adam_model/creature_icon, 24, 24]
+      - [0x4F3570, ia8, models/detailed_adam_model/vehicle_icon, 24, 24]
+      - [0x4F37B0, ia8, models/detailed_adam_model/building_icon, 24, 24]
+      - [0x4F39F0, bin]
+      - [0x4FF400, rgba16, models/detailed_adam_model/curved_metallic_highlight, 16, 16]
+      - [0x4FF600, rgba16, models/detailed_adam_model/mechanical_control_panel, 32, 32]
+      - [0x4FFE00, bin]
   - name: general_gameplay_models
-    type: bin
+    type: group
     start: 0x500A00
+    subalign: 8
     subsegments:
       - [0x500A00, bin, general_gameplay_models]
 #        - [0x500A00, 0x501900, "bin", "textures"]
@@ -1001,6 +1233,18 @@ segments:
       - [0x501380, ci4, models/alpha_one/tex_501380, 64, 16]
       - [0x501580, palette, models/alpha_one/tex_501380]
       - [0x5015A0, bin]
+      - [0x538F80, ci4, models/general_gameplay_models/wooden_panel, 32, 32]
+      - [0x539180, palette, models/general_gameplay_models/wooden_panel]
+      - [0x5391A0, bin]
+      - [0x53A090, ci4, models/general_gameplay_models/blue_tapered_effect, 64, 32]
+      - [0x53A490, palette, models/general_gameplay_models/blue_tapered_effect]
+      - [0x53A4B0, bin]
+      - [0x53E760, ia16, models/general_gameplay_models/eighth_speckled_effect_tile, 16, 16]
+      - [0x53E960, bin]
+      - [0x547468, rgba16, models/general_gameplay_models/blue_circular_surface, 32, 32]
+      - [0x547C68, bin]
+      - [0x547C70, i4, models/general_gameplay_models/striped_texture, 32, 32]
+      - [0x547E70, bin]
 #        - [0x504110, 0x504858, "bin", "human_01"] # Each is used as a frame of animation!
 #        - [0x504858, 0x504FA0, "bin", "human_02"]
 #        - [0x504FA0, 0x5056E8, "bin", "human_03"]
@@ -1117,25 +1361,286 @@ segments:
 #    770c70                Boss monsters model bank
   - [0x64EDF0, bin, america_models]
   - [0x6BFBB0, bin, siberia_models]
-  - [0x72FDA0, bin, comet_models]
+  - name: comet_models
+    type: group
+    start: 0x72FDA0
+    subsegments:
+      - [0x72FDA0, bin, comet_models]
+      - [0x770870, ia8, models/comet_models/vertical_symmetric_silhouette, 32, 32]
   - [0x770C70, bin, boss_models]
   - [0x791C20, bin, misc_interior_models]
   - [0x7A4400, bin, greece_interior_models]
-  - [0x7E6E50, bin, greece_interior_textures] # MIO0
+  - name: greece_interior_textures
+    type: bh_mio0_bank
+    start: 0x7E6E50
+    decoded_members:
+      - name: room_textures
+        start: 0x7E6E50
+        end: 0x7F9530
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01800, room_0_group_0, [32, 16, 16, 16, 16, 32]]
+          - [0x01800, 0x03000, room_0_group_1, [32, 16, 16, 16, 16, 32]]
+          - [0x03000, 0x04800, room_0_group_2, [32, 16, 16, 16, 16, 32]]
+          - [0x04800, 0x06000, room_0_group_3, [32, 16, 16, 16, 16, 32]]
+          - [0x06000, 0x07800, room_0_group_4, [32, 16, 16, 16, 16, 32]]
+          - [0x07800, 0x09000, room_0_group_5, [32, 16, 16, 16, 16, 32]]
+          - [0x09000, 0x0A000, room_1_group_0, [32, 16, 16, 16, 16]]
+          - [0x0A000, 0x0B000, room_1_group_1, [32, 16, 16, 16, 16]]
+          - [0x0B000, 0x0C000, room_1_group_2, [32, 16, 16, 16, 16]]
+          - [0x0C000, 0x0D000, room_1_group_3, [32, 16, 16, 16, 16]]
+          - [0x0D000, 0x0E000, room_1_group_4, [32, 16, 16, 16, 16]]
+          - [0x0E000, 0x0F000, room_1_group_5, [32, 16, 16, 16, 16]]
+          - [0x0F000, 0x10000, room_2_group_0, [16, 16, 32, 16, 16]]
+          - [0x10000, 0x11000, room_2_group_1, [16, 16, 32, 16, 16]]
+          - [0x11000, 0x12000, room_2_group_2, [16, 16, 32, 16, 16]]
+          - [0x12000, 0x13000, room_2_group_3, [16, 16, 32, 16, 16]]
+          - [0x13000, 0x14000, room_2_group_4, [16, 16, 32, 16, 16]]
+          - [0x14000, 0x15000, room_2_group_5, [16, 16, 32, 16, 16]]
+          - [0x15000, 0x16000, room_3_group_0, [32, 16, 16, 16, 16]]
+          - [0x16000, 0x17000, room_3_group_1, [32, 16, 16, 16, 16]]
+          - [0x17000, 0x18000, room_3_group_2, [32, 16, 16, 16, 16]]
+          - [0x18000, 0x19000, room_3_group_3, [32, 16, 16, 16, 16]]
+          - [0x19000, 0x1A000, room_3_group_4, [32, 16, 16, 16, 16]]
+          - [0x1A000, 0x1B000, room_3_group_5, [32, 16, 16, 16, 16]]
+          - [0x1B000, 0x1C600, room_4_group_0, [32, 16, 16, 16, 32]]
+          - [0x1C600, 0x1DC00, room_4_group_1, [32, 16, 16, 16, 32]]
+          - [0x1DC00, 0x1F200, room_4_group_2, [32, 16, 16, 16, 32]]
+          - [0x1F200, 0x20800, room_4_group_3, [32, 16, 16, 16, 32]]
+          - [0x20800, 0x21E00, room_4_group_4, [32, 16, 16, 16, 32]]
+          - [0x21E00, 0x23400, room_4_group_5, [32, 16, 16, 16, 32]]
+          - [0x23400, 0x24000, room_5_group_0, [32, 16, 16]]
   - [0x7F9530, bin, java_interior_models]
-  - [0x83B9B0, bin, java_interior_textures] # MIO0
+  - name: java_interior_textures
+    type: bh_mio0_bank
+    start: 0x83B9B0
+    decoded_members:
+      - name: room_textures
+        start: 0x83B9B0
+        end: 0x8463CF
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
+          - [0x02000, 0x03000, room_0_group_2, [16, 16, 32, 16, 16]]
+          - [0x03000, 0x04000, room_1_group_0, [16, 16, 32, 16, 16]]
+          - [0x04000, 0x05000, room_1_group_1, [16, 16, 32, 16, 16]]
+          - [0x05000, 0x06000, room_1_group_2, [16, 16, 32, 16, 16]]
+          - [0x06000, 0x07000, room_1_group_3, [16, 16, 32, 16, 16]]
+          - [0x07000, 0x08000, room_1_group_4, [16, 16, 32, 16, 16]]
+          - [0x08000, 0x09000, room_1_group_5, [16, 16, 32, 16, 16]]
+          - [0x09000, 0x0A200, room_2_group_0, [16, 16, 32, 16, 16, 16]]
+          - [0x0A200, 0x0B400, room_2_group_1, [16, 16, 32, 16, 16, 16]]
+          - [0x0B400, 0x0C600, room_2_group_2, [16, 16, 32, 16, 16, 16]]
+          - [0x0C600, 0x0D800, room_2_group_3, [16, 16, 32, 16, 16, 16]]
+          - [0x0D800, 0x0EA00, room_2_group_4, [16, 16, 32, 16, 16, 16]]
+          - [0x0EA00, 0x0FC00, room_2_group_5, [16, 16, 32, 16, 16, 16]]
+          - [0x0FC00, 0x10C00, room_3_group_0, [16, 16, 32, 16, 16]]
+          - [0x10C00, 0x11C00, room_3_group_1, [16, 16, 32, 16, 16]]
+          - [0x11C00, 0x12C00, room_3_group_2, [16, 16, 32, 16, 16]]
+          - [0x12C00, 0x13C00, room_3_group_3, [16, 16, 32, 16, 16]]
+          - [0x13C00, 0x14C00, room_3_group_4, [16, 16, 32, 16, 16]]
+          - [0x14C00, 0x15800, room_5_group_0, [32, 16, 16]]
   - [0x8463D0, bin, america_interior_models]
-  - [0x88BE20, bin, america_interior_textures] # MIO0
+  - name: america_interior_textures
+    type: bh_mio0_bank
+    start: 0x88BE20
+    decoded_members:
+      - name: room_textures
+        start: 0x88BE20
+        end: 0x898450
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        # The last 16x16 in set 2 matches Siberia set 4 at group offset 0x1000.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
+          - [0x02000, 0x03000, room_0_group_2, [16, 16, 32, 16, 16]]
+          - [0x03000, 0x04000, room_0_group_3, [16, 16, 32, 16, 16]]
+          - [0x04000, 0x05000, room_0_group_4, [16, 16, 32, 16, 16]]
+          - [0x05000, 0x06000, room_0_group_5, [16, 16, 32, 16, 16]]
+          - [0x06000, 0x07000, room_1_group_0, [16, 16, 32, 16, 16]]
+          - [0x07000, 0x08000, room_1_group_1, [16, 16, 32, 16, 16]]
+          - [0x08000, 0x09000, room_1_group_2, [16, 16, 32, 16, 16]]
+          - [0x09000, 0x0A000, room_1_group_3, [16, 16, 32, 16, 16]]
+          - [0x0A000, 0x0B200, room_2_group_0, [16, 16, 32, 16, 16, 16]]
+          - [0x0B200, 0x0C400, room_2_group_1, [16, 16, 32, 16, 16, 16]]
+          - [0x0C400, 0x0D600, room_2_group_2, [16, 16, 32, 16, 16, 16]]
+          - [0x0D600, 0x0E800, room_2_group_3, [16, 16, 32, 16, 16, 16]]
+          - [0x0E800, 0x0FA00, room_2_group_4, [16, 16, 32, 16, 16, 16]]
+          - [0x0FA00, 0x10C00, room_2_group_5, [16, 16, 32, 16, 16, 16]]
+          - [0x10C00, 0x11C00, room_3_group_0, [16, 16, 32, 16, 16]]
+          - [0x11C00, 0x12C00, room_3_group_1, [16, 16, 32, 16, 16]]
+          - [0x12C00, 0x13C00, room_3_group_2, [16, 16, 32, 16, 16]]
+          - [0x13C00, 0x14C00, room_3_group_3, [16, 16, 32, 16, 16]]
+          - [0x14C00, 0x15C00, room_3_group_4, [16, 16, 32, 16, 16]]
+          - [0x15C00, 0x16C00, room_3_group_5, [16, 16, 32, 16, 16]]
+          - [0x16C00, 0x17C00, room_3_group_6, [16, 16, 32, 16, 16]]
+          - [0x17C00, 0x19400, room_4_group_0, [16, 16, 32, 16, 32, 16]]
+          - [0x19400, 0x1AC00, room_4_group_1, [16, 16, 32, 16, 32, 16]]
+          - [0x1AC00, 0x1C400, room_4_group_2, [16, 16, 32, 16, 32, 16]]
+          - [0x1C400, 0x1D000, room_5_group_0, [32, 16, 16]]
   - [0x898450, bin, siberia_interior_models]
-  - [0x8D9D80, bin, siberia_interior_textures] # MIO0
+  - name: siberia_interior_textures
+    type: bh_mio0_bank
+    start: 0x8D9D80
+    decoded_members:
+      - name: room_textures
+        start: 0x8D9D80
+        end: 0x8E4084
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
+          - [0x02000, 0x03000, room_0_group_2, [16, 16, 32, 16, 16]]
+          - [0x03000, 0x04000, room_0_group_3, [16, 16, 32, 16, 16]]
+          - [0x04000, 0x05000, room_1_group_0, [16, 16, 32, 16, 16]]
+          - [0x05000, 0x06000, room_1_group_1, [16, 16, 32, 16, 16]]
+          - [0x06000, 0x07000, room_1_group_2, [16, 16, 32, 16, 16]]
+          - [0x07000, 0x08000, room_1_group_3, [16, 16, 32, 16, 16]]
+          - [0x08000, 0x09000, room_2_group_0, [16, 16, 32, 16, 16]]
+          - [0x09000, 0x0A000, room_2_group_1, [16, 16, 32, 16, 16]]
+          - [0x0A000, 0x0B000, room_2_group_2, [16, 16, 32, 16, 16]]
+          - [0x0B000, 0x0C000, room_2_group_3, [16, 16, 32, 16, 16]]
+          - [0x0C000, 0x0D000, room_3_group_0, [16, 16, 32, 16, 16]]
+          - [0x0D000, 0x0E000, room_3_group_1, [16, 16, 32, 16, 16]]
+          - [0x0E000, 0x0F000, room_3_group_2, [16, 16, 32, 16, 16]]
+          - [0x0F000, 0x10200, room_4_group_0, [16, 16, 32, 16, 16, 16]]
+          - [0x10200, 0x11400, room_4_group_1, [16, 16, 32, 16, 16, 16]]
+          - [0x11400, 0x12600, room_4_group_2, [16, 16, 32, 16, 16, 16]]
+          - [0x12600, 0x13800, room_4_group_3, [16, 16, 32, 16, 16, 16]]
+          - [0x13800, 0x14400, room_5_group_0, [32, 16, 16]]
   # The 12-byte Comet bank header at 0x8E4084 precedes the DMA payload.
   - [0x8E4090, bin, comet_interior_models]
-  - [0x8F3850, bin, comet_interior_textures] # MIO0
+  - name: comet_interior_textures
+    type: bh_mio0_bank
+    start: 0x8F3850
+    decoded_members:
+      - name: room_textures
+        start: 0x8F3850
+        end: 0x8F4956
+        format: rgba16
+        # Group bounds in decoded bytes, followed by the widths of its square images.
+        ranges:
+          - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
+          - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
   - [0x8F4960, bin, animation_data]
   - [0x94D3A0, bin, cutscene_camera_records]
-  # Five 0x1600-byte portraits: Daisy, Black Adam, Robot Helper, Tortured Daisy, Greece Pilot.
-  - [0x94E500, bin, dialogue_portraits]
+  - name: dialogue_portraits
+    type: group
+    start: 0x94E500
+    # Each portrait stores a 64x80 CI8 image followed by a 256-entry RGBA16 palette.
+    subsegments:
+      - [0x94E500, ci8, img/dialogue_portraits/daisy, 64, 80]
+      - [0x94F900, palette, img/dialogue_portraits/daisy]
+      - [0x94FB00, ci8, img/dialogue_portraits/black_adam, 64, 80]
+      - [0x950F00, palette, img/dialogue_portraits/black_adam]
+      - [0x951100, ci8, img/dialogue_portraits/robot_helper, 64, 80]
+      - [0x952500, palette, img/dialogue_portraits/robot_helper]
+      - [0x952700, ci8, img/dialogue_portraits/tortured_daisy, 64, 80]
+      - [0x953B00, palette, img/dialogue_portraits/tortured_daisy]
+      - [0x953D00, ci8, img/dialogue_portraits/greece_pilot, 64, 80]
+      - [0x955100, palette, img/dialogue_portraits/greece_pilot]
+      - [0x955300]
   - [0x955300, bin, audio_bank_control]
   - [0x963A70, bin, audio_samples]
-  - [0xBBB9B0, bin, audio_sequences]
+  - name: audio_sequences
+    type: group
+    subalign: 1
+    start: 0xBBB9B0
+    # The directory gives each payload length. Sequence bins retain the original alignment bytes.
+    # The trailer includes cartridge fill through the end of the ROM.
+    subsegments:
+      - [0xBBB9B0, bin, audio/sequences/directory]
+      - [0xBBBC6C, bin, audio/sequences/seq_00]
+      - [0xBBC374, bin, audio/sequences/seq_01]
+      - [0xBBCC5C, bin, audio/sequences/seq_02]
+      - [0xBBD2C8, bin, audio/sequences/seq_03]
+      - [0xBBE21C, bin, audio/sequences/seq_04]
+      - [0xBBE818, bin, audio/sequences/seq_05]
+      - [0xBBED80, bin, audio/sequences/seq_06]
+      - [0xBBF784, bin, audio/sequences/seq_07]
+      - [0xBC0004, bin, audio/sequences/seq_08]
+      - [0xBC06F0, bin, audio/sequences/seq_09]
+      - [0xBC0B1C, bin, audio/sequences/seq_10]
+      - [0xBC1098, bin, audio/sequences/seq_11]
+      - [0xBC1590, bin, audio/sequences/seq_12]
+      - [0xBC1DD8, bin, audio/sequences/seq_13]
+      - [0xBC2510, bin, audio/sequences/seq_14]
+      - [0xBC2800, bin, audio/sequences/seq_15]
+      - [0xBC2E30, bin, audio/sequences/seq_16]
+      - [0xBC378C, bin, audio/sequences/seq_17]
+      - [0xBC3C54, bin, audio/sequences/seq_18]
+      - [0xBC4838, bin, audio/sequences/seq_19]
+      - [0xBC4E60, bin, audio/sequences/seq_20]
+      - [0xBC5380, bin, audio/sequences/seq_21]
+      - [0xBC5C0C, bin, audio/sequences/seq_22]
+      - [0xBC64EC, bin, audio/sequences/seq_23]
+      - [0xBC6E1C, bin, audio/sequences/seq_24]
+      - [0xBC7490, bin, audio/sequences/seq_25]
+      - [0xBC7A5C, bin, audio/sequences/seq_26]
+      - [0xBC8358, bin, audio/sequences/seq_27]
+      - [0xBC9080, bin, audio/sequences/seq_28]
+      - [0xBC9E08, bin, audio/sequences/seq_29]
+      - [0xBCA4D0, bin, audio/sequences/seq_30]
+      - [0xBCAC74, bin, audio/sequences/seq_31]
+      - [0xBCB548, bin, audio/sequences/seq_32]
+      - [0xBCBAF4, bin, audio/sequences/seq_33]
+      - [0xBCC280, bin, audio/sequences/seq_34]
+      - [0xBCC6FC, bin, audio/sequences/seq_35]
+      - [0xBCCB6C, bin, audio/sequences/seq_36]
+      - [0xBCCD40, bin, audio/sequences/seq_37]
+      - [0xBCCF6C, bin, audio/sequences/seq_38]
+      - [0xBCD194, bin, audio/sequences/seq_39]
+      - [0xBCD3B8, bin, audio/sequences/seq_40]
+      - [0xBCD5DC, bin, audio/sequences/seq_41]
+      - [0xBCD844, bin, audio/sequences/seq_42]
+      - [0xBCDA90, bin, audio/sequences/seq_43]
+      - [0xBCDEE0, bin, audio/sequences/seq_44]
+      - [0xBCE11C, bin, audio/sequences/seq_45]
+      - [0xBCE400, bin, audio/sequences/seq_46]
+      - [0xBCE658, bin, audio/sequences/seq_47]
+      - [0xBCE96C, bin, audio/sequences/seq_48]
+      - [0xBCEEF0, bin, audio/sequences/seq_49]
+      - [0xBCF680, bin, audio/sequences/seq_50]
+      - [0xBCFC80, bin, audio/sequences/seq_51]
+      - [0xBD0114, bin, audio/sequences/seq_52]
+      - [0xBD04B0, bin, audio/sequences/seq_53]
+      - [0xBD0760, bin, audio/sequences/seq_54]
+      - [0xBD09C0, bin, audio/sequences/seq_55]
+      - [0xBD0DA4, bin, audio/sequences/seq_56]
+      - [0xBD168C, bin, audio/sequences/seq_57]
+      - [0xBD1BB4, bin, audio/sequences/seq_58]
+      - [0xBD25F0, bin, audio/sequences/seq_59]
+      - [0xBD294C, bin, audio/sequences/seq_60]
+      - [0xBD2CA8, bin, audio/sequences/seq_61]
+      - [0xBD2E30, bin, audio/sequences/seq_62]
+      - [0xBD301C, bin, audio/sequences/seq_63]
+      - [0xBD32A8, bin, audio/sequences/seq_64]
+      - [0xBD3520, bin, audio/sequences/seq_65]
+      - [0xBD379C, bin, audio/sequences/seq_66]
+      - [0xBD3978, bin, audio/sequences/seq_67]
+      - [0xBD3B44, bin, audio/sequences/seq_68]
+      - [0xBD3D80, bin, audio/sequences/seq_69]
+      - [0xBD3F4C, bin, audio/sequences/seq_70]
+      - [0xBD4270, bin, audio/sequences/seq_71]
+      - [0xBD53B4, bin, audio/sequences/seq_72]
+      - [0xBD5B0C, bin, audio/sequences/seq_73]
+      - [0xBD61FC, bin, audio/sequences/seq_74]
+      - [0xBD69B4, bin, audio/sequences/seq_75]
+      - [0xBD6EC0, bin, audio/sequences/seq_76]
+      - [0xBD7438, bin, audio/sequences/seq_77]
+      - [0xBD7810, bin, audio/sequences/seq_78]
+      - [0xBD8630, bin, audio/sequences/seq_79]
+      - [0xBD8A50, bin, audio/sequences/seq_80]
+      - [0xBD948C, bin, audio/sequences/seq_81]
+      - [0xBD98EC, bin, audio/sequences/seq_82]
+      - [0xBDA710, bin, audio/sequences/seq_83]
+      - [0xBDAED4, bin, audio/sequences/seq_84]
+      - [0xBDB4B4, bin, audio/sequences/seq_85]
+      - [0xBDCE98, bin, audio/sequences/seq_86]
+      - [0xBDE0B7, bin, audio/sequences/trailer]
   - [0xC00000]

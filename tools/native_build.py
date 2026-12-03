@@ -296,6 +296,8 @@ def build(args):
         original = source
         if source.suffix == ".pal":
             original = source.with_suffix(".ci4.png")
+            if not original.exists():
+                original = source.with_suffix(".ci8.png")
         elif source.suffix == ".rnc" and not source.exists():
             original = Path(str(source) + ".png")
         if not original.exists():

@@ -54,6 +54,7 @@ LD_SCRIPT = bh.ld
 ASSET_DIR = assets
 UNDEFINED_SYMS_AUTO = undefined_syms_auto.txt
 endif
+BIN_DIRS += $(ASSET_DIR)/audio/sequences
 SRC_DIR   = src
 
 SRC_DIRS  = $(SRC_DIR) \
@@ -112,6 +113,7 @@ I4_FILES            = $(shell find assets/img/ -name "*.i4.png" 2> /dev/null)
 I8_FILES            = $(shell find assets/img/ -name "*.i8.png" 2> /dev/null)
 IA16_FILES          = $(shell find assets/img/ -name "*.ia16.png" 2> /dev/null)
 CI4_FILES           = $(shell find assets/img/ -name "*.ci4.png" 2> /dev/null)
+CI8_FILES           = $(wildcard $(ASSET_DIR)/img/dialogue_portraits/*.ci8.png)
 
 
 RGBA16_O_FILES      = $(foreach file,$(RGBA16_FILES),$(BUILD_DIR)/$(file:.png=.png.o))
@@ -120,10 +122,16 @@ I8_O_FILES          = $(foreach file,$(I8_FILES),$(BUILD_DIR)/$(file:.png=.png.o
 IA16_O_FILES        = $(foreach file,$(IA16_FILES),$(BUILD_DIR)/$(file:.png=.png.o))
 CI4_O_FILES         = $(foreach file,$(CI4_FILES),$(BUILD_DIR)/$(file:.png=.png.o))
 CI4_PAL_O_FILES     = $(foreach file,$(CI4_FILES),$(BUILD_DIR)/$(file:.ci4.png=.pal.o))
+CI8_O_FILES         = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(CI8_FILES)) $(CI8_FILES:.ci8.png=.pal.o))
+
+MODEL_IMAGES        = $(wildcard $(ASSET_DIR)/models/*/*.png)
+MODEL_IMAGE_O_FILES = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(MODEL_IMAGES)))
+MODEL_PAL_O_FILES   = $(addprefix $(BUILD_DIR)/,$(patsubst %.ci4.png,%.pal.o,$(filter %.ci4.png,$(MODEL_IMAGES))))
 
 # All Images
 
 IMAGE_O_FILES       = $(RGBA16_RNC_O_FILES) $(I4_RNC_O_FILES) $(RGBA16_O_FILES) $(I4_O_FILES) $(I8_O_FILES) $(IA16_O_FILES) $(CI4_O_FILES) $(CI4_PAL_O_FILES)
+IMAGE_O_FILES      += $(CI8_O_FILES)
 
 # Generic RNC compressed files
 ALL_RNC_FILES       := $(wildcard assets/rnc*.bin) $(wildcard assets/levels/*.bin)
@@ -335,7 +343,7 @@ distclean: clean
 
 ### Recipes
 
-$(TARGET).elf: $(LD_SCRIPT) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(RNC_O_FILES)
+$(TARGET).elf: $(LD_SCRIPT) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(RNC_O_FILES)
 	@$(LD) $(LD_FLAGS) $(LD_FLAGS_EXTRA) -o $@
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
@@ -433,6 +441,11 @@ $(BUILD_DIR)/%.i8.png: %.i8.png
 	@$(IMG_CONVERT) i8 $< $@
 	$(PRINT) "[$(GREEN)   i8   $(NO_COL)]  $<\n"
 
+$(BUILD_DIR)/%.ia8.png: %.ia8.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) ia8 $< $@
+	$(PRINT) "[$(GREEN)  ia8   $(NO_COL)]  $<\n"
+
 $(BUILD_DIR)/%.ia16.png: %.ia16.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) ia16 $< $@
@@ -444,6 +457,16 @@ $(BUILD_DIR)/%.ci4.png: %.ci4.png
 	$(PRINT) "[$(GREEN)  ci4   $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.pal: %.ci4.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) palette $< $@
+	$(PRINT) "[$(GREEN)  pal   $(NO_COL)]  $<\n"
+
+$(BUILD_DIR)/%.ci8.png: %.ci8.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) ci8 $< $@
+	$(PRINT) "[$(GREEN)  ci8   $(NO_COL)]  $<\n"
+
+$(BUILD_DIR)/%.pal: %.ci8.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) palette $< $@
 	$(PRINT) "[$(GREEN)  pal   $(NO_COL)]  $<\n"
