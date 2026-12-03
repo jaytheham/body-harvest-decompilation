@@ -3,7 +3,6 @@
 #include "core/linker_symbols.h"
 #include "linker/rom_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
-#include "libultra/sqrtf.h"
 #include "core/FD80.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
@@ -1542,7 +1541,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	{
 		if (arg0->unk12 < 0x14)
 		{
-			f32 dist = func_8001D940(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+			f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
 			s16 temp_v0 = arg0->unk12;
 			s32 temp_v1;
 			if (temp_v0 >= 0)
@@ -1621,7 +1620,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		}
 		else
 		{
-			f32 spd = func_8001D940((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
+			f32 spd = sqrtf((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
 			temp_f14 = (f32)(((f64)spd) / 60.0);
 			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
 			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
@@ -1640,7 +1639,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		temp_f14 = 0.1f;
 	}
 	{
-		f32 dist = func_8001D940(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+		f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
 		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->unk1A]), D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId, dist, 0, temp_f14);
 	}
 }

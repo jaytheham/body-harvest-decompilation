@@ -6,8 +6,6 @@
 #include "core/world_tables.h"
 #include "libultra/vimgr.h"
 #include "linker/rom_assets.h"
-#include "libultra/aigetlen.h"
-#include "libultra/conteeplongread.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "core/FD80.h"
@@ -224,7 +222,7 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	if (arg1 != NULL) {
 		osAiSetNextBuffer(arg1->buf, arg1->numFrames * 4);
 	}
-	arg0->outLen = (s16)(((D_800431A8 - (func_8001BCE0_1C8E0() >> 2)) + 0xB0) & 0xFFF0);
+	arg0->outLen = (s16)(((D_800431A8 - (osAiGetLength() >> 2)) + 0xB0) & 0xFFF0);
 	if (arg0->outLen < D_800431A4) {
 		arg0->outLen = (s16)D_800431A4;
 	}
@@ -255,7 +253,7 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 void func_80000AD4_16D4(BhAudioBuf *arg0)
 {
 	int new_var;
-	u32 ret = func_8001BCE0_1C8E0();
+	u32 ret = osAiGetLength();
 	new_var = 0;
 	if (((ret >> 2) == 0) && (D_80031304 == 0))
 	{
@@ -1158,7 +1156,7 @@ void guess_deleteSavedData(void)
 
 void guess_restoreSavedData(void) {
 	if (D_80047608 != 0) {
-		func_8001D5A0_1E1A0(&D_80043388, 0, &D_800431C0, 0x1BD);
+		osEepromLongRead(&D_80043388, 0, &D_800431C0, 0x1BD);
 	}
 	osSyncPrintf("RESTORE GAMENOTE\n");
 	if (validateSaveVersionAndChecksum(0, 0x1B9) == 0) {

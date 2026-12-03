@@ -3322,7 +3322,6 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	extern s32 D_80052B18;
 	extern u8 D_800D6D90[];
 	extern s32 D_800D6D98[];
-	extern s32 func_80002AB4(s32 arg0, u8* arg1);
 
 	frameCounter = 0;
 	state = 1;
@@ -3342,7 +3341,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	D_800D6D90[D_80047F84] = temp;
 	temp = func_80002B20_3720(D_80047F84);
 	D_800D6D98[D_80047F84] = temp;
-	func_80002AB4(D_80047F84, D_800D6DA8[D_80047F84]);
+	getSaveFileName(D_80047F84, D_800D6DA8[D_80047F84]);
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {

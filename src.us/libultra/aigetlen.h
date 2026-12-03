@@ -1,6 +1,0 @@
-#ifndef LIBULTRA_AIGETLEN_H
-#define LIBULTRA_AIGETLEN_H
-
-u32 func_8001BCE0_1C8E0(void);
-
-#endif

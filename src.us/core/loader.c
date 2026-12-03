@@ -8,7 +8,6 @@
 #include "overlay_gameplay/outside/linker_symbols.h"
 #include "overlay_level/linker_symbols.h"
 #include "core/1B060.h"
-#include "libultra/pigetstat.h"
 #include "core/loader.h"
 #include "core/FD80.h"
 #include "core/53F0.h"
@@ -134,7 +133,7 @@ s32 func_8000FFC0_10BC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 		do {
 			osPiStartDma(&sp58, 0, 0, var_s2, var_s1, 0x800, arg0);
 			osRecvMesg(arg0, 0, (u32)OS_MESG_BLOCK);
-			temp_v0 = func_8001F6E0_202E0();
+			temp_v0 = osPiGetStatus();
 			switch (temp_v0) {
 			case 2:
 				osSyncPrintf("PI_STATUS_IO_BUSY\n");
@@ -154,7 +153,7 @@ s32 func_8000FFC0_10BC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	if (temp_v0 != 0) {
 		osPiStartDma(&sp58, 0, 0, var_s2, var_s1, temp_v0, arg0);
 		osRecvMesg(arg0, 0, (u32)OS_MESG_BLOCK);
-		temp_v0 = func_8001F6E0_202E0();
+		temp_v0 = osPiGetStatus();
 		switch (temp_v0) {
 		case 2:
 			osSyncPrintf("PI_STATUS_IO_BUSY\n");

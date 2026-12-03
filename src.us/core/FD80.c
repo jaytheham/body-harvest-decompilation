@@ -181,7 +181,7 @@ void func_8000F5A8_101A8(s32 arg0, void *arg1, s32 arg2) {
 
 void func_8000F618_10218()
 {
-	func_8000A160();
+	func_8000A160_AD60();
 	osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
 	osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
 }
