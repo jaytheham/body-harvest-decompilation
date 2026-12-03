@@ -2718,6 +2718,32 @@ s32 func_800BA52C_C94DC(s16 arg0, s16 arg1, u8 arg2, u8 arg3)
 	return var_v1;
 }
 
+/* Distance and wave phase are separable on the regular 9 by 9 water grid. */
+typedef struct WaterAxisSample {
+	s32 position, alphaSquare;
+	s8 phase;
+	u8 nearEye, nearPlayer;
+} WaterAxisSample;
+
+static void prepareWaterAxis(WaterAxisSample *axis, s32 origin, s32 step, s32 phase,
+                             f32 alphaEye, f32 eye, s16 player) {
+	s32 i, position, delta;
+	s16 alphaDelta;
+	f32 eyeDelta;
+
+	for (i = 0; i < 9; i++) {
+		position = origin + step * i;
+		alphaDelta = (s16)(s32)((f32)position - alphaEye);
+		eyeDelta = eye - (f32)position;
+		delta = player - position;
+		axis[i].position = position;
+		axis[i].alphaSquare = alphaDelta * alphaDelta;
+		axis[i].phase = (phase + i) % 2;
+		axis[i].nearEye = eyeDelta > -128.0f && eyeDelta < 128.0f;
+		axis[i].nearPlayer = delta > -256 && delta < 256;
+	}
+}
+
 /* Draw water surfaces: textured quads with scrolling UV animation */
 // US func_800BA5B0_C9560
 void DrawVtxBufferWater(u8 arg0, s32 unused) {
@@ -2741,7 +2767,11 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	u8 flags[9][9];
 	u8 *flag;
 	s32 hiddenCount;
-	u16 wavePhase[1];
+	WaterAxisSample columns[9], rows[9];
+	WaterAxisSample *xSample;
+	Unk80052B2C *alphaEye;
+	s16 wave[3][3];
+	s32 xPhase, zPhase, alpha, playerNearSurface;
 	s16 batch;
 	s16 row;
 	union {
@@ -2753,11 +2783,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	s32 rowPhase;
 	s32 texAnim;
 	u8 color;
-	s32 heightDiff;
-	s32 magnitude;
-	f32 worldXf;
-	f32 worldZf;
-	f32 delta;
+
 
 	water = &(&D_80052AE8)[arg0];
 	waterX = water->unk3C;
@@ -2841,7 +2867,21 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH);
 
-	wavePhase[0] = D_80052A8C * 0x2BC;
+	alphaEye = D_80052B2C;
+	if (gameplayMode == GAMEPLAY_MODE_UNKB || gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) {
+		alphaEye = &D_80157F08;
+	}
+	prepareWaterAxis(columns, waterX - 0x900, 512, waterX / 512,
+	                 alphaEye->unk0, D_80052B2C->unk0, D_80052B34->unk0);
+	prepareWaterAxis(rows, waterZ + 0x700, -512, waterZ / 512 + 1,
+	                 alphaEye->unk8, D_80052B2C->unk8, D_80052B34->unk4);
+	for (zPhase = -1; zPhase <= 1; zPhase++) {
+		for (xPhase = -1; xPhase <= 1; xPhase++) {
+			wave[zPhase + 1][xPhase + 1] = coss((u16)(D_80052A8C * 700 + xPhase * 0x58AC + zPhase * 0x9B14));
+		}
+	}
+	maxAlpha = currentLevel == LEVEL_GREECE ? 200 : 100;
+	playerNearSurface = D_80052B34->unk2 < D_80222A70 + 16;
 	tileScratch = waterX % 0x1000;
 	texXBase = tileScratch * 4;
 
@@ -2869,35 +2909,20 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 		rowTexZ = texZBase - (row << 0xB);
 
 		for (scratch.column = 0; scratch.column < 9; scratch.column = (s16)(scratch.column + 1)) {
-			worldX = waterX + (s16)(scratch.column << 9) - 0x900;
-			worldZf = (f32)(waterZ - (s16)(row << 9) + 0x700);
-			rowZ = (0 & (u32)rowFlags) + (waterZ - (s16)(row << 9) + 0x700);
+			xSample = &columns[scratch.column];
+			worldX = xSample->position;
+			rowZ = rows[row].position;
 			flag = &rowFlags[scratch.column];
 			*flag = 4;
-			/* Water samples land exactly on 256-unit terrain corners. */
 			terrainHeight = (D_80052A94[(s16)rowZ >> 8].col[(s16)worldX >> 8] & 63) * 32;
 			waveDepth = D_80222A70 - terrainHeight;
+			waveY = 0;
 			if (waveDepth > 0) {
-				waveY = (s16)(((f32)coss((u16)(wavePhase[0] +
-					((((waterX / 0x200) + scratch.column) % 2) * 0x58AC) +
-					((((waterZ / 0x200) + row + 1) % 2) * 0x9B14))) / 32768.0) * (waveDepth / 10));
-			} else {
-				waveY = 0;
+				waveY = wave[rows[row].phase + 1][xSample->phase + 1] * (waveDepth / 10) / 32768;
 			}
-
-			if (currentLevel == LEVEL_GREECE) {
-				maxAlpha = 0xC8;
-			} else {
-				maxAlpha = 0x64;
-			}
-
-			if (((u32)gameplayMode == GAMEPLAY_MODE_UNKB) || ((u32)gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
-				worldXf = (f32)worldX;
-				maxAlpha = func_800BA52C_C94DC((s16)(s32)(worldXf - D_80157F08.unk0), (s16)(s32)(worldZf - D_80157F08.unk8), 0, maxAlpha);
-			} else {
-				worldXf = (f32)worldX;
-				maxAlpha = func_800BA52C_C94DC((s16)(s32)(worldXf - D_80052B2C->unk0), (s16)(s32)(worldZf - D_80052B2C->unk8), 0, maxAlpha);
-			}
+			alpha = 200 - (s32)((u32)xSample->alphaSquare + rows[row].alphaSquare) / 75000;
+			if (alpha > maxAlpha) alpha = maxAlpha;
+			if (alpha < 0) alpha = 0;
 
 			vertex->v.ob[0] = worldX;
 			vertex->v.ob[1] = waveY + D_80222A70;
@@ -2908,43 +2933,13 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			vertex->v.cn[0] = 0;
 			vertex->v.cn[1] = 0;
 			vertex->v.cn[2] = 0;
-			vertex->v.cn[3] = maxAlpha;
+			vertex->v.cn[3] = alpha;
 			vertex++;
 
-			if (worldXf <= D_80052B2C->unk0) {
-				delta = D_80052B2C->unk0 - worldXf;
-			} else {
-				delta = -(D_80052B2C->unk0 - worldXf);
-			}
-			if (delta < 128.0f) {
-				if (worldZf <= D_80052B2C->unk8) {
-					delta = D_80052B2C->unk8 - worldZf;
-				} else {
-					delta = -(D_80052B2C->unk8 - worldZf);
-				}
-				if (delta < 128.0f) {
-					*flag = 1;
-					continue;
-				}
-			}
-
-			tileScratch = D_80052B34->unk0 - worldX;
-			if (tileScratch >= 0) {
-				tileBase = tileScratch;
-			} else {
-				tileBase = -tileScratch;
-			}
-			if (tileBase < 0x100) {
-				heightDiff = D_80052B34->unk4 - rowZ;
-				if (heightDiff >= 0) {
-					magnitude = heightDiff;
-				} else {
-					magnitude = -heightDiff;
-				}
-				if ((magnitude < 0x100) && (D_80052B34->unk2 < (D_80222A70 + 0x10))) {
-					*flag = 1;
-					continue;
-				}
+			if ((xSample->nearEye && rows[row].nearEye) ||
+			    (playerNearSurface && xSample->nearPlayer && rows[row].nearPlayer)) {
+				*flag = 1;
+				continue;
 			}
 
 			if ((D_80222A70 + 0x20) < terrainHeight) {
