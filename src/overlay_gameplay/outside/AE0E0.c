@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/884C0.h"
 #include "core/linker_symbols.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
@@ -392,7 +393,7 @@ void DisplayScanner(void) {
 		bzero(D_8014EDE0.words, 256 * sizeof(u32));
 
 		i = 0;
-		while (i < 0xFF) {
+		while (i < ALIEN_SCAN_LIMIT) {
 			alien = &alienInstances[i];
 
 			if ((alien->typeIndex >= 3) || ((alien->typeIndex == 1) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {

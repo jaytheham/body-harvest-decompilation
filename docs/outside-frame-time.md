@@ -8,6 +8,22 @@ Run the same Greece controller inputs in the local ares N64 core, with Angrylion
 
 The existing Greece profile measured median CPU preparation of 31.95 ms at landing, 49.74 ms during harvester arrival and 41.36 ms in the second road fight. The corresponding half-time targets are 15.98, 24.87 and 20.68 ms. [Greece measurements](greece-outside-performance.md)
 
+## Reproducing a capture
+
+Build the US image from this branch with PowerShell. The wrapper uses the project’s IDO toolchain, links the performance layout and updates the N64 CRC. The local replay driver takes a label and an input ROM, makes a disposable copy, clears the copy’s EEPROM and runs the same VI-timed controller route from power-on.
+
+```powershell
+.\tools\make.ps1 -Version us -Rebuild
+Get-FileHash build/bh.us.z64 -Algorithm SHA1
+python .cache/outside-perf/fixed.py verify build/bh.us.z64
+python .cache/outside-perf/moving.py verify-moving build/bh.us.z64
+python .cache/outside-perf/levelrun.py verify-java build/bh.us.z64 2
+```
+
+The drivers, local ares runner and raw captures are available under `.cache/outside-perf` and `.cache/ares-greece` in the profiling workspace. They are untracked. The Greece input file has SHA-1 `a158de98aab87aa697e7d0e5e5710b58a8ce37ef`. Each numbered report item identifies the scope of its comparison. A failed trial has no frame-time result. [Unreferenced-function audit](unreferenced-functions.md) · [Small-function audit](short-called-functions.md)
+
+Each capture contains per-field game-frame numbers and CP0 timers in `.timing`, per-procedure calls and inclusive/exclusive master clocks in `.csv`, graphics command counts in `.rdp`, and an end-of-window screenshot in `.ppm`. The symbols must come from the map linked with that ROM. For CPU profiles, 187,500 master clocks equal one millisecond. Scheduler message waits span other threads, so their inclusive totals cannot be added to game-thread work.
+
 ## Experiments
 
 1. **Replay calibration.** Two runs with rendering disabled during boot stayed in the frontend. The game-frame counter was zero in their nominal landing windows. Those captures were discarded. Rendering from power-on reached normal Greece gameplay at VI 2745, game frame 271, player X/Z -5273/-7936. This fresh control ran at 19.94 game frames/s throughout. The harvester survived the final window in this replay, so the historical post-destruction timing cannot serve as its baseline.
@@ -16,7 +32,7 @@ The existing Greece profile measured median CPU preparation of 31.95 ms at landi
 
 The compacted image initially faulted during boot. The SDK interrupt dispatcher uses a table of literal code addresses. Reserving its original link address restored boot. The linker also reserves the original locations of the outdoor weapon/property tables and the resident data tables with fixed-address aliases.
 
-At landing, the retail control took **31.799 ms/frame** and the deletion build took **31.894 ms/frame** over 40 game updates each. The difference was +0.095 ms (+0.3%). Both ran at 19.94 game frames/s with the same player coordinates and actor type. The captures had 670.9 and 671.1 triangles/frame respectively. The final landing screenshots differed in 2,423 of 153,600 pixels. These results show no measurable speedup from dead-code removal. The source and link edits cover 251 of the 256 audited entries. The remaining five audit labels cover anonymous return stubs emitted by IDO for libultra helpers with live inlined uses.
+At landing, the retail control took **31.799 ms/frame** and the deletion build took **31.894 ms/frame** over 40 game updates each. The difference was +0.095 ms (+0.3%). Both ran at 19.94 game frames/s with the same player coordinates and actor type. The captures had 670.9 and 671.1 triangles/frame respectively. The final landing screenshots differed in 2,423 of 153,600 pixels. These results show no measurable speedup from dead-code removal. This first pass covered 251 of the 256 audited entries. The remaining five audit labels cover anonymous return stubs emitted by IDO for libultra helpers with live inlined uses.
 
 3. **Compiler inlining across the outdoor translation units.** Compiled every outdoor C unit with IDO's interprocedural optimizer (`-O3`). IDO reordered the overlay's entry procedure, so the test image used a tail jump at the shared entry address. For the 127 audited outdoor definitions with 2–4 body lines and a retail direct caller, outdoor JAL sites dropped from 657 to 470. This includes ordinary compiler optimization and only counts calls within the outdoor overlay. At VI 2745 the player was still in the introduction at game frame 70. The following 120 fields produced zero normal outdoor updates. Rejected the build and restored the working compiler flags. Its empty timing window cannot establish a speedup.
 
@@ -54,3 +70,5 @@ At landing, the retail control took **31.799 ms/frame** and the deletion build t
 22. **Reverb delay-line writes.** Removed an intermediate store of the unfiltered feed-forward buffer. In this path the final store writes identical samples to the same delay-line range. Feedback reads both DMEM buffers and writes only the other one. The landing capture dropped from 252 to 192 save calls per update and inclusive audio-frame CPU time fell from 5.596 to 5.519 ms. Game preparation took 26.764 ms at landing, 30.240 ms during held-forward movement and 23.493 ms in Java. The moving test ended at the retail player position, X/Z −5739/−7936. Both ROMs produced stereo audio at 32,006 Hz. At the best sample offset the landing waveform correlation rounded to 1.0000 and the moving correlation was 0.9751. The recordings have different starting phases and are not bit-identical.
 
 23. **View-cone planes while moving.** Tested two fixed-point half-plane comparisons with the retail arctangent near either boundary, over unusual wide cones and on wrapped long distances. A host test used the linked retail atan table and SDK sine samples. It matched 3,000,000 point decisions concentrated around the cone edges and 240,000 original point/rectangle pairs with their side effects. In the held-stick replay, arctangent helper calls fell from 480.4 to 99.1 per update, and median CPU preparation fell from 30.240 to 29.068 ms. Both builds ended at the retail position with 697.0 triangles per update. Landing rose from 26.764 to 26.866 ms.
+
+24. **Skip empty tails of the actor table.** Found the last occupied alien slot once at the start of a normal outdoor update. Allocation extends the bound immediately, and overlay entry or another game mode defaults to the entire table. The scanner, projectile eligibility, vehicle targeting, building and category scans retain their original iteration order. The vehicle collision test that also inspects flags on empty slots still checks the full table. The first build attempt exposed a missing type declaration in the scanner include order. Corrected it and rebuilt. Landing fell from 26.866 to 26.688 ms and held-forward movement from 29.068 to 28.869 ms. Category rebuilding fell from 0.175 to 0.013 ms of exclusive CPU time per landing update. Java and Siberia reached their retail spawn coordinates and actor types.

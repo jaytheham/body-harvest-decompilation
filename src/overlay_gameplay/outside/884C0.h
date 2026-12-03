@@ -3,6 +3,11 @@
 
 #include <ultra64.h>
 
+/* Zero unused slots is the conservative full-table default on overlay load. */
+extern s32 alienUnusedTail;
+void RefreshAlienScanLimit(void);
+#define ALIEN_SCAN_LIMIT (255 - alienUnusedTail)
+
 void func_80081BB0_90B60(u8 arg0);
 
 void func_8007ED9C_8DD4C(u8 arg0);

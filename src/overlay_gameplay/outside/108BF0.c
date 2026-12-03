@@ -603,7 +603,7 @@ void func_800FB504_10A4B4(void)
 	if (!D_80159048)
 	{
 		bestScore = 0x17E8;
-		scanIndex = 0xFF;
+		scanIndex = ALIEN_SCAN_LIMIT;
 		while ((work.value = scanIndex--), work.value)
 		{
 			scanAlien = &alienInstances[scanIndex];

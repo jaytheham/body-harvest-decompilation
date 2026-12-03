@@ -359,6 +359,10 @@ s32 func_8007956C_8851C(u8 arg0)
 		D_8014D308[activeCount + 1] = D_8014D308[activeCount];
 	}
 
+	/* New slots can appear after the actor categories have been collected. */
+	if (slotIndex >= ALIEN_SCAN_LIMIT) {
+		alienUnusedTail = 254 - slotIndex;
+	}
 	alienInstances[slotIndex] = D_8013C1EC_14B19C;
 	alienInstances[slotIndex].typeIndex = arg0;
 	typeFlags = alienTypes[arg0].unk54;
@@ -1055,6 +1059,16 @@ void func_8007AAEC_89A9C(void)
 	}
 }
 
+/* The table is resident across overlay and save transitions. Re-read it
+ * before the outdoor update, then let allocation extend the bound. */
+void RefreshAlienScanLimit(void) {
+	s32 limit = 255;
+	while (limit && alienInstances[limit - 1].typeIndex == 0) {
+		limit--;
+	}
+	alienUnusedTail = 255 - limit;
+}
+
 void func_8007AF8C_89F3C(void)
 {
 	s32 countTypeA = 0;
@@ -1062,8 +1076,9 @@ void func_8007AF8C_89F3C(void)
 	s32 countTypeC = 0;
 	s32 countTypeD = 0;
 	s32 idx;
+	s32 limit = ALIEN_SCAN_LIMIT;
 
-	for (idx = 0; idx < 0xFF; idx++)
+	for (idx = 0; idx < limit; idx++)
 	{
 		if ((alienInstances[idx].typeIndex == 1) && (alienInstances[idx].unk24 != 0x13))
 		{
@@ -1087,7 +1102,7 @@ void func_8007AF8C_89F3C(void)
 	D_8014D508 = D_8014D507 + countTypeB;
 	D_8014D509 = D_8014D508 + countTypeC;
 	D_8014D50A = D_8014D509 + countTypeD;
-	for (idx = 0; idx < 0xFF; idx++)
+	for (idx = 0; idx < limit; idx++)
 	{
 		if ((alienInstances[idx].typeIndex == 1) && (alienInstances[idx].unk24 != 0x13))
 		{

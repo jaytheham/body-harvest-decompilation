@@ -1539,8 +1539,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 		}
 	}
 
-	vehicleCount = 0xFE + (x * 0); if (vehicleCount) {} /* Preserve the countdown register. */ entity.alien = &alienInstances[0xFE];
-	do {
+	vehicleCount = ALIEN_SCAN_LIMIT;
+	while (vehicleCount--) {
+		entity.alien = &alienInstances[vehicleCount];
 		if ((arg0 != entity.alien) && (PROJECTILE_TARGET_ACTIVE((Unk8004D0F8 *)entity.alien) != 0)
 			&& ((func_80122320_1312D0((s32)entity.alien) == 0) || (func_80122320_1312D0((s32)arg0) == 0))
 			&& (entity.alien->unk0 >= minX) && (entity.alien->unk0 <= maxX) && (entity.alien->unk4 >= minZ) && (entity.alien->unk4 <= maxZ)) {
@@ -1623,7 +1624,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 			}
 		}
 
-	} while (entity.alien--, vehicleCount--);
+	}
 
 	if ((distSqBest != 0x7FFFFFFF) && (exactHit == 0)) {
 		dx = (x - CollisionHitRecord.unk0) >> 2;
@@ -1926,7 +1927,9 @@ building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
 				break;
 			}
 		}
-		 alien = &alienInstances[0xFE]; i = 0xFE; do {
+		i = ALIEN_SCAN_LIMIT;
+		while (i--) {
+			alien = &alienInstances[i];
 			if (PROJECTILE_TARGET_ACTIVE((Unk8004D0F8 *)alien) != 0) {
 				alienType = &alienTypes[alien->typeIndex];
 				absY = func_800047FC_53FC((s16)(s32)((f32)alien->unk2 - arg0->unk4));
@@ -1939,8 +1942,7 @@ building = &D_80145BE0_154B90[arg0->unk20]; iteration = 0;
 					}
 				}
 			}
-			absX = i; alien--; i -= 1;
-		} while (absX != 0);
+		}
 
 	}
 
@@ -2925,7 +2927,7 @@ void func_8012B26C_13A21C(void)
       }
       while (0);
       {
-        index = 0xFF;
+        index = ALIEN_SCAN_LIMIT;
         while (alive && (index--))
         {
           entity.alien = &alienInstances[index];

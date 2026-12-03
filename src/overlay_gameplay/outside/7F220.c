@@ -785,6 +785,7 @@ void func_80071E88_80E38(Unk80052B2C* arg0) {
 void func_80071F28_80ED8(void)
 {
 	D_80052B34 = D_80052B2C->unk38;
+	RefreshAlienScanLimit();
 	D_80149440 = D_80052B2C->unk34;
 	DrawScene();
 	func_801052E8_114298(D_80052B2C, &currentControllerStates[CONTROLLER_ONE]);
@@ -849,6 +850,7 @@ void doOutsideGameplayLoop(void)
 	s32 brightness;
 	s32 maxGfxDl[5];
 
+	alienUnusedTail = 0;
 	exitFlag = 0;
 	maxGfxDl[3] = 0;
 	maxGfxDl[2] = 0;
@@ -869,6 +871,7 @@ void doOutsideGameplayLoop(void)
 	func_800BED0C_CDCBC();
 	do
 	{
+		alienUnusedTail = 0;
 		UpdateLevelTimer(0);
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 		if ((gameplayMode == 12) && (D_8006C558 == (-1)))

@@ -3,3 +3,4 @@
 #include "overlay_gameplay/outside/buildings.h"
 
 BuildingCellResult buildingCellResults[256];
+s32 alienUnusedTail;

@@ -793,7 +793,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 		maxZ = cornerZ1;
 	}
 
-	for (alienId = 0; alienId != 0xFF; alienId++) {
+	for (alienId = 0; alienId < ALIEN_SCAN_LIMIT; alienId++) {
 		cornerZ1 = alienInstances[alienId].typeIndex;
 		if (cornerZ1 < 3 || cornerZ1 == 0x20) {
 			continue;
