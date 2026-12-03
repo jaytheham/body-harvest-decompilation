@@ -6,6 +6,7 @@
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/constData.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "overlay_gameplay/outside/weaponData.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"

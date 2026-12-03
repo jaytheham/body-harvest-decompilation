@@ -4,6 +4,7 @@
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/outside/1312D0.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "overlay_gameplay/outside/101840.h"
 #include "overlay_gameplay/outside/884C0.h"
 #include "overlay_gameplay/outside/BF9C0.h"

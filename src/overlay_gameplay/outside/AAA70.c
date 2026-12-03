@@ -3,6 +3,7 @@
 #include "core/linker_symbols.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"
 #include "overlay_gameplay/outside/884C0.h"

@@ -4,6 +4,7 @@
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/AAA70.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "core/AD60.h"
 #include "overlay_gameplay/outside/13DA70.h"
 #include "core/53F0.h"

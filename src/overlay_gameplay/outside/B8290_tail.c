@@ -3,6 +3,7 @@
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/outside/B8290.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "overlay_gameplay/outside/weaponData.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/108BF0.h"

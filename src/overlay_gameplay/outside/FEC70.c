@@ -5,6 +5,7 @@
 #include "linker/rom_assets.h"
 #include "overlay_gameplay/outside/101840.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/1312D0.h"

@@ -1,5 +1,20 @@
 """Keep the retail US binary interfaces used by the outdoor performance build."""
 import re
+from pathlib import Path
+
+
+def sine_table():
+    """Expand the SDK quarter-wave samples into one cycle in the US overlay."""
+    source = Path(__file__).resolve().parents[1] / "src/libultra/sintable.h"
+    values = source.read_text(encoding="utf-8").split("{", 1)[1].split("}", 1)[0]
+    quarter = [int(word, 16) for word in re.findall(r"0x[0-9a-fA-F]+", values)]
+    if len(quarter) != 1024:
+        raise ValueError("Expected 1024 signed sine samples")
+    half = quarter + quarter[::-1]
+    wave = half + [-value for value in half]
+    return "outsideSine = .;\n" + "\n".join(
+        "SHORT(0x%04X);" % (value & 0xFFFF) for value in wave
+    )
 
 
 def preserve_layout(script):
@@ -19,7 +34,7 @@ def preserve_layout(script):
     }
     marker = "_overlay_gameplay_outsideSegmentTextEnd = .;"
     cache = "build/src/overlay_gameplay/outside/terrain_cache.c.o(.bss);"
-    script = script.replace(marker, f"{cache}\n        {marker}")
+    script = script.replace(marker, f"{cache}\n        {sine_table()}\n        {marker}")
     for segment, (text_end, rodata_end) in limits.items():
         for section, offset in (("Text", text_end), ("RoData", rodata_end)):
             marker = f"_{segment}Segment{section}End = .;"

@@ -6,6 +6,7 @@
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/buildingPropertyData.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "core/17EE0.h"
 #include "core/AD60.h"
 #include "core/animation_channels.h"

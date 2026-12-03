@@ -3,6 +3,7 @@
 #include "core/53F0.h"
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/trig.h"
 #include "overlay_gameplay/outside/mutableData.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/1312D0.h"
