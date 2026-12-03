@@ -1,12 +1,10 @@
 # Body Harvest N64 Decompilation
 
+A matching decompilation to C of the N64 game Body Harvest.
+
+Code decompilation is complete! Thanks to the many people who paved the way, and those who assisted the process.
 [View progress](https://jaytheham.github.io/body-harvest-decompilation/)
-
-Help is welcome! Message me on discord `jaytheham` or @gmail.com
-
-[Help match existing scratches on decomp.me](https://decomp.me/preset/211)
-
-A decompilation to C of the N64 game Body Harvest.
+Message me on discord `jaytheham` or @gmail.com
 
 # Building
 
@@ -36,8 +34,6 @@ A successful matching build prints `build/bh.us.z64: OK`. Builds are incremental
 .\tools\make.ps1 -NonMatching
 .\tools\make.ps1 -VerboseBuild
 ```
-
-Some existing `NON_MATCHING` source does not compile; that option reports its source errors. A failed build cannot leave objects from that configuration eligible for reuse in a matching build.
 
 The scripts locate the repository relative to themselves, so they also work when launched from another directory or from a checkout with spaces in its name. If PowerShell blocks scripts, invoke them with `powershell -ExecutionPolicy Bypass -File .\tools\extract.ps1` (and similarly for `make.ps1`); this applies only to that process.
 
@@ -84,9 +80,6 @@ build/bh.us.z64: OK
 
 On Ubuntu 24.04, or wherever `clang` 16 or newer is on the PATH, the Makefile's syntax check rejects code that IDO accepts. Use gcc for that check instead: `make --jobs HOSTCC=gcc "HOSTCC_CHECK_FLAGS=-m32 -D__clang__"`. The `-D__clang__` makes gcc skip the boot assembly block in `src.us/core/1050.c`, which is guarded with `#ifndef __clang__` for IDO alone to read; without it gcc stops there.
 
-Note: Currently need to change the references to func_802D4CD0 in loader.s to func_802D4CD0_18D7E0
-Not sure why this one file is problematic. Should be done automatically during extract.
-
 ## Docker
 
 Clone this repository, place the `baserom.us.z64` at its root, and then build the Docker image:
@@ -106,11 +99,6 @@ From here you can run the `make extract` and `make --jobs` commands.
 ## Building `EU` Version
 
 Place `baserom.eu.z64` in the root of the repository, and suffix each `make` command with `VERSION=eu` (`make extract VERSION=eu`, then `make --jobs VERSION=eu`). The EU build uses its own `asm.eu`, `assets.eu` and `build.eu` directories, so both versions can be extracted side by side; a matching build prints `build.eu/bh.eu.z64: OK`. The EU build also compiles the C files in `src.us/core` and the overlay files listed in `shared_overlay_files.txt` (with `-DVERSION_EU`), so that code is shared by both versions; `src.eu` holds only the C files that exist in the EU build alone.
-
-## Building `NON_MATCHING` Version
-
-Functions that are not yet a byte-perfect match are wrapped with NON_MATCHING to exclude from the build. In order to build/test the non-matching, pass `NON_MATCHING=1` to the `make` commands.
-These functions range from actually matched - but require rodata to be configured - through to nowhere close to matching, and may not be functionally equivalent to the target ASM yet.
 
 # ROM Versions
 
@@ -132,8 +120,7 @@ build/           ; build folder (not checked in)
 include/
   2.0I/          ; libultra 2.0I headers
 lib/libultra.a   ; libultra 2.0I static library
-src.us/          ; C source of the US build; src.us/core and the files of shared_overlay_files.txt are also compiled into the EU build
-src.eu/          ; C source that exists in the EU build only
+src.us/          ; C source of both builds
 tools/
   ido5.3_recomp/ ; static recompilation of IDO 5.3 compiler
   splat_ext      ; custom splat extensions
