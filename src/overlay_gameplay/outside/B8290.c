@@ -302,7 +302,7 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 				callback.unk1 = rndX >> 8;
 				callback.unk2 = rndZ >> 8;
 				callback.unk8 = arg0;
-				callback.unk0 = 2;
+				callback.triggerType = 2;
 				callback.unk4 = D_8014F820 + 8;
 				callback.unkC = func_800A9E1C_B8DCC;
 				AddTrigger(&callback);

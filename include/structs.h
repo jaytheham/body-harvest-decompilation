@@ -547,8 +547,8 @@ typedef struct {
 	/* 0x12 */ s16 unk12; // AI - object-local Z position
 	/* 0x14 */ s16 unk14; // AI - object type in some reinterpretations
 	/* 0x16 */ u16 unk16; // AI - room-visit related value (copied to the instance's unkC)
-	/* 0x18 */ u16 unk18; // AI - object/room width (dimension, halved for positioning & culling)
-	/* 0x1A */ u16 unk1A; // AI - object/room depth (dimension, halved for positioning & culling)
+	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (was unk18, src: GUESS, high)
+	/* 0x1A */ u16 depth; // AI - object/room depth (dimension, halved for positioning & culling) (was unk1A, src: GUESS, high)
 	/* 0x1C */ u8 pad1C[0x2]; // AI - pad1C[0] = signed height offset written to the instance's unk4
 	/* 0x1E */ u16 unk1E; // Animation duration in frames
 	/* 0x20 */ f32 unk20; // AI - animation speed/magnitude (float, e.g. 0.1 / 2.0 / 5.0 / 25.0)
@@ -561,8 +561,8 @@ typedef struct {
 	/* 0x30 */ s16 unk30; // AI - base offset for animated geometry
 	/* 0x32 */ s16 unk32; // AI - highlight offset X
 	/* 0x34 */ s16 unk34; // AI - highlight offset Z
-	/* 0x36 */ s16 unk36; // AI - door offset X
-	/* 0x38 */ s16 unk38; // AI - door offset Z
+	/* 0x36 */ s16 doorOffsetX; // AI - door offset X (was unk36, src: GUESS, medium)
+	/* 0x38 */ s16 doorOffsetZ; // AI - door offset Z (was unk38, src: GUESS, medium)
 	/* 0x3A */ u8 unk3A; // AI - door sub-type / flags
 	/* 0x3B */ u8 unk3B; // AI - door direction flags
 	/* 0x3C */ u8 pad3C[0x4];
@@ -899,10 +899,10 @@ typedef struct {
 } Unk80031424; /* size = 0x34 */
 
 typedef struct SoundNode {
-	/* 0x00 */ u16 unk0;
+	/* 0x00 */ u16 soundId; // was unk0 (src: EXE, high)
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
+	/* 0x06 */ s16 slot; // was unk6 (src: EXE, high)
 	/* 0x08 */ s32 unk8;
 	/* 0x0C */ s16 unk0C;
 	/* 0x0E */ s8 unk0E;
@@ -914,12 +914,12 @@ typedef struct SoundNode {
 	/* 0x18 */ s16 unk18;
 	/* 0x1A */ u8 pad1A[2];
 	/* 0x1C */ f32 unk1C;
-	/* 0x20 */ s16 unk20;
+	/* 0x20 */ s16 volume; // was unk20 (src: EXE, high)
 	/* 0x22 */ s8 unk22;
 	/* 0x23 */ u8 pad23;
 	/* 0x24 */ f32 unk24;
 	/* 0x28 */ s32 unk28;
-	/* 0x2C */ s32 unk2C;
+	/* 0x2C */ s32 sourceObject; // was unk2C (src: EXE, high)
 	/* 0x30 */ struct SoundNode *unk30;
 	/* 0x34 */ struct SoundNode *unk34;
 } SoundNode; /* size = 0x38 */ // was Unk8006AA80Node (src: GUESS, medium)
@@ -2032,7 +2032,7 @@ typedef struct {
 } Unk8014DD5C; /* size = 0x10 */
 
 typedef struct {
-	/* 0x00 */ u8  unk0;               /* type identifier */
+	/* 0x00 */ u8  triggerType;               /* type identifier */ // was unk0 (src: GUESS, medium)
 	/* 0x01 */ s8  unk1;               /* x tile coordinate */
 	/* 0x02 */ s8  unk2;               /* z tile coordinate */
 	/* 0x03 */ u8  pad3; // size in tiles?
@@ -2117,23 +2117,23 @@ typedef struct {
 	/* 0x0C */ s16 unkC;
 	/* 0x0E */ s16 unkE;
 	/* 0x10 */ s16 unk10;
-	/* 0x12 */ u16 unk12;
-	/* 0x14 */ s16 unk14;
-	/* 0x16 */ u8 unk16;
+	/* 0x12 */ u16 transitionProgress; // was unk12 (src: GUESS, medium)
+	/* 0x14 */ s16 transitionStep; // was unk14 (src: GUESS, high)
+	/* 0x16 */ u8 windowState; // was unk16 (src: GUESS, medium)
 	/* 0x17 */ u8 pad17;
 	/* 0x18 */ s16 unk18;
 	/* 0x1A */ s16 unk1A;
-	/* 0x1C */ u8 unk1C;
+	/* 0x1C */ u8 itemState; // was unk1C (src: GUESS, medium)
 	/* 0x1D */ u8 pad1D;
-	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ s16 unk20;
+	/* 0x1E */ s16 drawXOffset; // was unk1E (src: GUESS, medium)
+	/* 0x20 */ s16 yTextOffset; // was unk20 (src: GUESS, medium)
 	/* 0x22 */ u8 unk22;
 	/* 0x23 */ u8 unk23;
 	/* 0x24 */ u8 unk24;
 	/* 0x25 */ u8 unk25;
 	/* 0x26 */ u8 id;
 	/* 0x27 */ u8 unk27;
-	/* 0x28 */ s16 unk28;
+	/* 0x28 */ s16 fadeAlpha; // was unk28 (src: GUESS, high)
 } InterfaceItem; /* size = 0x2A */
 
 typedef struct {
@@ -2533,14 +2533,14 @@ typedef struct {
 	/* 0x3C */ f32 unk3C;
 	/* 0x40 */ f32 unk40;
 	/* 0x44 */ f32 unk44;
-	/* 0x48 */ s16 unk48; // AI - yaw: the camera's current yaw, eased toward unk50 every frame (measured)
-	/* 0x4A */ s16 unk4A; // AI - pitch: the camera's current pitch (measured)
+	/* 0x48 */ s16 yaw; // AI - yaw: the camera's current yaw, eased toward unk50 every frame (measured) (was unk48, src: TRACE, high)
+	/* 0x4A */ s16 pitch; // AI - pitch: the camera's current pitch (measured) (was unk4A, src: TRACE, high)
 	/* 0x4C */ s16 unk4C;
-	/* 0x4E */ s16 unk4E; // AI - radius: the orbit radius, 300 at the game's own distance (measured)
-	/* 0x50 */ s16 unk50; // AI - yawTarget: the yaw the camera is heading for; func_80133F28_142ED8 eases unk48 toward it (read)
-	/* 0x52 */ s16 unk52; // AI - pitchTarget: eased toward by func_80134D44_143CF4 (read)
+	/* 0x4E */ s16 radius; // AI - radius: the orbit radius, 300 at the game's own distance (measured) (was unk4E, src: TRACE, high)
+	/* 0x50 */ s16 yawTarget; // AI - yawTarget: the yaw the camera is heading for; func_80133F28_142ED8 eases unk48 toward it (read) (was unk50, src: GUESS, high)
+	/* 0x52 */ s16 pitchTarget; // AI - pitchTarget: eased toward by func_80134D44_143CF4 (read) (was unk52, src: GUESS, medium)
 	/* 0x54 */ s16 unk54;
-	/* 0x56 */ s16 unk56; // AI - radiusTarget: the radius being eased toward (read)
+	/* 0x56 */ s16 radiusTarget; // AI - radiusTarget: the radius being eased toward (read) (was unk56, src: GUESS, high)
 	/* 0x58 */ s16 unk58;
 	/* 0x5A */ s16 unk5A;
 	/* 0x5C */ s16 unk5C;
@@ -2550,7 +2550,7 @@ typedef struct {
 	/* 0x64 */ s16 unk64;
 	/* 0x66 */ union { s16 unk66; u8 pad66[0x2]; };
 	/* 0x68 */ s32 unk68;
-	/* 0x6C */ u8 unk6C; // AI - nearFarMode: 1 or 2, flipped by C-UP in func_801358E8_144898 (read)
+	/* 0x6C */ u8 nearFarMode; // AI - nearFarMode: 1 or 2, flipped by C-UP in func_801358E8_144898 (read) (was unk6C, src: GUESS, medium)
 } CameraState; /* size = 0x70 */ // was Unk80160080 (src: GUESS, high)
 
 typedef struct {
@@ -2618,13 +2618,13 @@ typedef struct {
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ s16 unk4;
 	/* 0x06 */ u8 pad6[0x2];
-	/* 0x08 */ f32 unk8;
-	/* 0x0C */ f32 unkC;
-	/* 0x10 */ f32 unk10;
-	/* 0x14 */ s32 unk14;
-	/* 0x18 */ s32 unk18;
-	/* 0x1C */ f32 unk1C;
-	/* 0x20 */ f32 unk20;
+	/* 0x08 */ f32 posX; // was unk8 (src: GUESS, medium)
+	/* 0x0C */ f32 posY; // was unkC (src: GUESS, medium)
+	/* 0x10 */ f32 posZ; // was unk10 (src: GUESS, medium)
+	/* 0x14 */ s32 keyframeCount; // was unk14 (src: GUESS, medium)
+	/* 0x18 */ s32 keyframeIndex; // was unk18 (src: GUESS, high)
+	/* 0x1C */ f32 elapsedTime; // was unk1C (src: GUESS, medium)
+	/* 0x20 */ f32 duration; // was unk20 (src: GUESS, medium)
 	union {
 		AnimFrameData14 frame;
 		struct {
@@ -2713,11 +2713,11 @@ typedef struct {
 // AI - Placed room object instance (one entry in the current room's layout, built from the InteriorRoomData record)
 // AI - Each instance references an object type from the room's 32-entry catalog (Unk80070F7CObj) via unk0
 typedef struct {
-	/* 0x00 */ u8 unk0; // AI - room object type index (0-31) into D_800E65BC catalog
+	/* 0x00 */ u8 typeIndex; // AI - room object type index (0-31) into D_800E65BC catalog (was unk0, src: GUESS, high)
 	/* 0x01 */ u8 pad1[0x1];
-	/* 0x02 */ s16 unk2; // AI - room-space X position
+	/* 0x02 */ s16 positionX; // AI - room-space X position (was unk2, src: EXE, high)
 	/* 0x04 */ s16 unk4; // AI - height (Y) offset (from the object's pad1C[0])
-	/* 0x06 */ s16 unk6; // AI - room-space Z position
+	/* 0x06 */ s16 positionZ; // AI - room-space Z position (was unk6, src: EXE, high)
 	/* 0x08 */ u8 unk8; // AI - orientation (0-3)
 	/* 0x09 */ u8 pad9[0x1];
 	/* 0x0A */ union {
@@ -2736,7 +2736,7 @@ typedef struct {
 	/* 0x28 */ f32 unk28; // AI - animated position/scroll (Z)
 	/* 0x2C */ u8 unk2C; // AI - room property byte
 	/* 0x2D */ u8 unk2D; // AI - room/doorway ID (low 6 bits = loading-zone target room)
-	/* 0x2E */ u8 unk2E; // AI - visited flags (bit 0 = visited, bit 1 = special state)
+	/* 0x2E */ u8 visitFlags; // AI - visited flags (bit 0 = visited, bit 1 = special state) (was unk2E, src: GUESS, medium)
 	/* 0x2F */ u8 pad2F[0x1];
 } RoomObjectInstance; /* stride 0x30 */ // was Unk800E66A8 (src: GUESS, high)
 

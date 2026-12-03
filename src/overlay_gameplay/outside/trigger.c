@@ -24,7 +24,7 @@
 void func_800AE2C0_BD270(void) {
 	u8 i;
 	for (i = 0; i < 0xD0; i++) {
-		D_80222A78[i].unk0 = 0;
+		D_80222A78[i].triggerType = 0;
 	}
 	D_8014F820 = 0;
 	D_80223778 = 0;
@@ -43,7 +43,7 @@ s16 func_800AE300_BD2B0(Unk80222A78 *arg0) {
 }
 
 void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
-	if (arg0->unk0 == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
+	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
 		(arg0->unkC == (void (*)(void *))func_800AFD48_BECF8 || arg0->unkC == 0)) {
 		arg0->unk1 = (s8)((s16)D_80223780[arg0->unk9].xPosition >> 8);
 		arg0->unk2 = (s8)((s16)D_80223780[arg0->unk9].yPosition >> 8);
@@ -60,7 +60,7 @@ s32 AddTrigger(Unk80222A78 *arg0) {
 	if (D_80223778 >= 0xD0) {
 		return -1;
 	}
-	if (arg0->unk0 == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
+	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
 		(arg0->unkC == (void (*)(void *))func_800AFD48_BECF8 || arg0->unkC == NULL)) {
 		arg0->unk1 = (s8)(D_80223780[arg0->unk9].xPosition >> 8);
 		arg0->unk2 = (s8)(D_80223780[arg0->unk9].yPosition >> 8);
@@ -78,7 +78,7 @@ void func_800AE588_BD538(void) {
 	D_8014F824 = 0;
 
 	for (i = 0xD0; i--;) {
-		if (D_80222A78[i].unk0 == 2) {
+		if (D_80222A78[i].triggerType == 2) {
 			D_80222A78[i].unk1 = (s8)(D_80223780[D_80222A78[i].unk9].xPosition >> 8);
 			D_80222A78[i].unk2 = (s8)(D_80223780[D_80222A78[i].unk9].yPosition >> 8);
 		}
@@ -114,7 +114,7 @@ void func_800AE6CC_BD67C(void)
 	for (i = 0; i < D_80223778; i++)
 	{
 		shouldRun = 0;
-		switch (D_80222A78[i].unk0)
+		switch (D_80222A78[i].triggerType)
 		{
 
 		case 1:
@@ -276,7 +276,7 @@ void func_800AEC34_BDBE4(void *arg0)
 	{
 		if (D_80047F94 == D_80223780[D_80222A78[i].unk9].unk12)
 		{
-			D_80222A78[i].unk0 = 0;
+			D_80222A78[i].triggerType = 0;
 		}
 	}
 
@@ -288,7 +288,7 @@ void func_800AEC34_BDBE4(void *arg0)
 		}
 		func_80087E30_96DE0();
 
-		sp28.unk0 = 2;
+		sp28.triggerType = 2;
 		sp28.unk1 = 0;
 		sp28.unk2 = 0;
 		sp28.pad3 = 0;
@@ -418,7 +418,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 			}
 			leaderGroup = &alienInstances[alienInstances[leaderId].parentIndex];
 			if (waveType == ALIEN_WAVE_TYPE_PROCESSOR) {
-				sp68.unk0 = 3;
+				sp68.triggerType = 3;
 				sp68.unk8 = leaderId;
 				sp68.unkC = func_800AEC34_BDBE4;
 				AddTrigger(&sp68);
@@ -485,7 +485,7 @@ void func_800AF2BC_BE26C(void *arg0) { SetTalkyIndex(((u8 *)arg0)[8]); }
 void func_800AF2DC_BE28C(s32 arg0, s32 arg1) {
 	Unk80222A78 tmp;
 	tmp.unk8 = arg0;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = arg1 + D_8014F820;
 	tmp.unkC = func_800AF2BC_BE26C;
 	AddTrigger(&tmp);
@@ -497,14 +497,14 @@ void func_800AF324_BE2D4(s32 arg0) { func_80088000_96FB0(-1); }
 void func_800AF348_BE2F8(s32 arg0) {
 	Unk80222A78 tmp;
 	tmp.unk8 = 0;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = arg0 + D_8014F820;
 	tmp.unkC = func_800AF324_BE2D4;
 	AddTrigger(&tmp);
 }
 
 void func_800AF390_BE340(Unk80222A78 *arg0) {
-	arg0->unk0 = 1;
+	arg0->triggerType = 1;
 	arg0->unkC = 0;
 	AddTrigger(arg0);
 }
@@ -515,7 +515,7 @@ void func_800AF3B8_BE368(Unk80222A78 *arg0) {
 	sp1C = D_80223780[arg0->unk9].unkE * 200;
 	if (sp1C != 0) {
 		osSyncPrintf("Create positional %d in %d seconds\n", arg0->unk9, sp1C / 20, arg0); // Create positional %d in %d seconds
-		arg0->unk0 = 2;
+		arg0->triggerType = 2;
 		arg0->unk4 = sp1C + D_8014F820;
 		arg0->unkC = func_800AF390_BE340;
 		AddTrigger(arg0);
@@ -536,7 +536,7 @@ void func_800AF49C_BE44C(s32 arg0) {}
 void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 	Unk80222A78 tmp;
 	osSyncPrintf("Wave regenerated %d in %d seconds\n", arg0, arg2); // Wave regenerated %d in %d seconds
-	tmp.unk0 = 9;
+	tmp.triggerType = 9;
 	tmp.unk1 = 0;
 	tmp.unk2 = 0;
 	tmp.unk4 = arg1 + D_8014F820;
@@ -597,7 +597,7 @@ void func_800AF764_BE714(s16 arg0) {
 	idx = arg0;
 	tmp.unk9 = idx;
 	tmp.unk4 = D_80223780[idx].unk8 + D_8014F820 + 0xA;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AFD48_BECF8;
 	AddTrigger(&tmp);
 }
@@ -609,11 +609,11 @@ void func_800AF7D4_BE784(Unk80222A78 *arg0) {
 	if (D_80223780[idx].waveTypeId != -1) {
 		tmp.unk9 = idx;
 		tmp.unk4 = D_80223780[idx].unk8 + D_8014F820;
-		tmp.unk0 = 2;
+		tmp.triggerType = 2;
 		tmp.unkC = func_800AFD48_BECF8;
 	} else {
 		tmp.unkC = func_800AFFE8_BEF98;
-		tmp.unk0 = 2;
+		tmp.triggerType = 2;
 		tmp.unk4 = D_8014F820 + 0x32;
 	}
 	AddTrigger(&tmp);
@@ -630,7 +630,7 @@ void func_800AF8C4_BE874(Unk80222A78 *arg0) {
 	tmp.unk2 = arg0->unk2;
 	tmp.unk9 = arg0->unk9;
 	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AF870_BE820;
 	AddTrigger(&tmp);
 }
@@ -641,7 +641,7 @@ void func_800AF95C_BE90C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
 	tmp.unk2 = arg1 >> 8;
 	tmp.unk9 = arg2;
 	tmp.unk4 = arg3 + D_8014F820;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AF8C4_BE874;
 	AddTrigger(&tmp);
 }
@@ -678,7 +678,7 @@ void func_800AFA98_BEA48(Unk80222A78 *arg0) {
 	tmp.unk9 = arg0->unk9;
 	tmp.unk8 = arg0->unk8;
 	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AF9C0_BE970;
 	AddTrigger(&tmp);
 }
@@ -690,7 +690,7 @@ void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	tmp.unk9 = arg2;
 	tmp.unk8 = arg3;
 	tmp.unk4 = arg4 + D_8014F820;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AFA98_BEA48;
 	AddTrigger(&tmp);
 }
@@ -722,7 +722,7 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unk1 = (s8)(((s16)D_80223780[waveIdx].xPosition) >> 8);
 		tmp.unk2 = (s8)(((s16)D_80223780[waveIdx].yPosition) >> 8);
 		tmp.unkC = func_800B0390_BF340;
-		tmp.unk0 = 3;
+		tmp.triggerType = 3;
 		tmp.unk8 = alienIdx;
 		if (AddTrigger(&tmp) == (-1))
 		{
@@ -735,14 +735,14 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unk9 = waveIdx;
 		tmp.unk8 = alienIdx;
 		tmp.unkC = func_800AF634_BE5E4;
-		tmp.unk0 = 3;
+		tmp.triggerType = 3;
 		AddTrigger(&tmp);
 		return;
 	}
 	if (arg0->pad3 != 0)
 	{
 		arg0->unkC = func_800AF3B8_BE368;
-		arg0->unk0 = 0xA;
+		arg0->triggerType = 0xA;
 		AddTrigger(arg0);
 	}
 }
@@ -754,10 +754,10 @@ void func_800AFD48_BECF8(Unk80222A78 *arg0) {
 	waveIdx = arg0->unk9;
 	func_800AF1F8_BE1A8(D_80223780[waveIdx].xPosition, D_80223780[waveIdx].yPosition, D_80223780[waveIdx].waveTypeId);
 	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AFBF8_BEBA8;
 	tmp.unk9 = waveIdx;
-	if (arg0->unk0 == 1 && D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId != 0x19) {
+	if (arg0->triggerType == 1 && D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId != 0x19) {
 		tmp.unk1 = arg0->unk1;
 		tmp.unk2 = arg0->unk2;
 		tmp.pad3 = arg0->pad3;
@@ -794,7 +794,7 @@ void func_800AFE68_BEE18(Unk80222A78 *arg0)
 
 void func_800AFF9C_BEF4C(s32 arg0, s32 arg1, s32 arg2) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk8 = arg0;
 	tmp.unk9 = arg1;
 	tmp.unk4 = arg2 + D_8014F820;
@@ -815,7 +815,7 @@ void func_800B0000_BEFB0(s32 arg0) {
 
 void func_800B001C_BEFCC(u16 arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = arg0 + D_8014F820;
 	tmp.unkC = func_800B0068_BF018;
 	AddTrigger(&tmp);
@@ -823,7 +823,7 @@ void func_800B001C_BEFCC(u16 arg0) {
 
 void func_800B0068_BF018(void *arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x20;
 	tmp.unkC = func_800AFFF0_BEFA0;
 	func_800FDEA8_10CE58(D_80052B2C, 1);
@@ -835,7 +835,7 @@ void func_800B0068_BF018(void *arg0) {
 
 void func_800B0110_BF0C0(s32 arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
 	func_800CF80C_DE7BC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -0x64, 0xA0, 0xFF, 0, 0);
@@ -846,7 +846,7 @@ void func_800B018C_BF13C(s32 arg0) {
 	Unk80222A78 tmp;
 	func_80013314_13F14();
 	gameplayMode = GAMEPLAY_MODE_END_OF_LEVEL;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0xC8;
 	tmp.unkC = func_800B0068_BF018;
 	AddTrigger(&tmp);
@@ -861,7 +861,7 @@ void func_800B01E4_BF194(void *arg0) {
 		return;
 	}
 	if (currentLevel != 5) {
-		tmp.unk0 = 2;
+		tmp.triggerType = 2;
 		tmp.unk4 = D_8014F820 + 0x3C;
 		tmp.unkC = func_800B018C_BF13C;
 		AddTrigger(&tmp);
@@ -874,7 +874,7 @@ void func_800B01E4_BF194(void *arg0) {
 // AI - After boss spawn, schedules the end-of-level callback func_800B01E4_BF194 (skipped on the final level 5).
 void func_800B0288_BF238(s32 arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	if (currentLevel != 1) {
 		if (currentLevel == 5) {
 			return;
@@ -896,7 +896,7 @@ void func_800B02FC_BF2AC(Unk80222A78 *arg0) {
 // AI - Schedules the end-of-level callback func_800B01E4_BF194; used on the final level after the last alien is defeated.
 void func_800B034C_BF2FC(void) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x50;
 	tmp.unkC = func_800B01E4_BF194;
 	AddTrigger(&tmp);
@@ -970,7 +970,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 			alienInstances[followerId].unk1B = alienInstances[temp_v0].unk1B;
 			sp60.unk2 = (s8)temp_v0;
 			sp60.unk1 = i;
-			sp60.unk0 = 3;
+			sp60.triggerType = 3;
 			sp60.unk8 = followerId;
 			sp60.unkC = func_800B02FC_BF2AC;
 			AddTrigger(&sp60);
@@ -980,7 +980,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 		}
 	}
 
-	sp60.unk0 = 3;
+	sp60.triggerType = 3;
 	sp60.unk8 = temp_v1;
 	sp60.unkC = func_800B0288_BF238;
 	AddTrigger(&sp60);
@@ -1011,7 +1011,7 @@ void func_800B0710_BF6C0(s16 arg0, s16 arg1)
 	tmp.unk1 = arg0 >> 8;
 	tmp.unk2 = arg1 >> 8;
 	tmp.unk8 = levelIdx;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x12;
 	tmp.unkC = func_800B06C4_BF674;
 	AddTrigger(&tmp);
@@ -1030,7 +1030,7 @@ void func_800B0830_BF7E0(s32 arg0)
 			(*(new_var = &D_80223780[a0->unk9])).waveTypeId == 0x1F &&
 			((*new_var).unk12 < arg0))
 		{
-			a0->unk0 = 0;
+			a0->triggerType = 0;
 			D_80048038[a0->unk9] = 0;
 		}
 	}
@@ -1050,7 +1050,7 @@ void func_800B08DC_BF88C(s32 arg0)
 			if (((!a0->unkC) && (!a0->unkC)) && (!a0->unkC))
 			{
 			}
-			a0->unk0 = 0;
+			a0->triggerType = 0;
 			osSyncPrintf("deleting wave %d\n", v0);
 		}
 	}

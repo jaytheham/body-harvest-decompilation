@@ -1033,9 +1033,9 @@ void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, Fron
 			AnimChannelState* state;
 
 			state = &arg1[i];
-			state->unk18 = 0;
-			state->unk14 = arg0->header.channels[i].count;
-			if (state->unk14 >= 0x65) {
+			state->keyframeIndex = 0;
+			state->keyframeCount = arg0->header.channels[i].count;
+			if (state->keyframeCount >= 0x65) {
 				osSyncPrintf("ERROR: Too many keyframes for buffers! 100 KF Maximum!\n");
 			}
 
@@ -1044,10 +1044,10 @@ void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, Fron
 				state->unk0 = state->unk2A;
 				state->unk2 = state->unk2C;
 				state->unk4 = state->unk2E;
-				state->unk8 = (f32)state->unk24;
-				state->unkC = (f32)state->unk26;
-				state->unk10 = (f32)state->unk28;
-				state->unk18 += 1;
+				state->posX = (f32)state->unk24;
+				state->posY = (f32)state->unk26;
+				state->posZ = (f32)state->unk28;
+				state->keyframeIndex += 1;
 
 				func_80080AD4_50F84(arg0, state, i);
 			}
@@ -1116,9 +1116,9 @@ void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 a
 		degrees = 180.0;
 		do {
 			channel = &arg1[i];
-			if (channel->unk14 != 0) {
-				elapsed = channel->unk1C;
-				duration = channel->unk20;
+			if (channel->keyframeCount != 0) {
+				elapsed = channel->elapsedTime;
+				duration = channel->duration;
 				fraction = arg2 / (duration - elapsed);
 				y = fraction;
 				x = fraction;
@@ -1131,28 +1131,28 @@ void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 a
 				rotation[0] = rotation[0] + ((targetRotation[0] - rotation[0]) * y);
 				rotation[1] = rotation[1] + ((targetRotation[1] - rotation[1]) * y);
 				rotation[2] = rotation[2] + ((targetRotation[2] - rotation[2]) * x);
-				x = channel->unk8;
-				y = channel->unkC;
-				z = channel->unk10;
+				x = channel->posX;
+				y = channel->posY;
+				z = channel->posZ;
 				channel->unk0 = (rotation[0] * scale) / degrees;
 				channel->unk2 = (rotation[1] * scale) / degrees;
 				channel->unk4 = (rotation[2] * scale) / degrees;
-				channel->unk8 = (((f32)channel->unk24 - x) * fraction) + x;
-				channel->unkC = (((f32)channel->unk26 - y) * fraction) + y;
+				channel->posX = (((f32)channel->unk24 - x) * fraction) + x;
+				channel->posY = (((f32)channel->unk26 - y) * fraction) + y;
 				x = channel->unk28;
-				channel->unk10 = ((x - z) * fraction) + z;
-				channel->unk1C += arg2;
-				if (channel->unk20 <= channel->unk1C) {
-					channel->unk8 = channel->unk24;
-					channel->unkC = ((volatile AnimChannelState*)channel)->unk26;
-					channel->unk10 = x;
+				channel->posZ = ((x - z) * fraction) + z;
+				channel->elapsedTime += arg2;
+				if (channel->duration <= channel->elapsedTime) {
+					channel->posX = channel->unk24;
+					channel->posY = ((volatile AnimChannelState*)channel)->unk26;
+					channel->posZ = x;
 					channel->unk0 = channel->unk2A;
 					channel->unk2 = channel->unk2C;
 					channel->unk4 = channel->unk2E;
-					channel->unk18++;
-					if (channel->unk14 == channel->unk18) {
-						channel->unk14 = 0;
-						channel->unk18 = 0;
+					channel->keyframeIndex++;
+					if (channel->keyframeCount == channel->keyframeIndex) {
+						channel->keyframeCount = 0;
+						channel->keyframeIndex = 0;
 						if (i == 0) {
 							arg0->unk54 = 0;
 						}
@@ -1210,14 +1210,14 @@ void FreeAnimationBuffer(FrontendStreamSlot* arg0) {
 void func_80080AD4_50F84(FrontendStreamSlot *arg0, AnimChannelState *arg1, u8 arg2) {
 	s32 temp_v0;
 
-	if (arg1->unk14 > (temp_v0 = arg1->unk18)) {
+	if (arg1->keyframeCount > (temp_v0 = arg1->keyframeIndex)) {
 		u16 start_frame;
 
 		start_frame = arg0->header.channels[arg2].start;
 		start_frame += temp_v0;
 		*(AnimFrameData14 *)&arg1->unk24 = ((AnimFrameData14 *)arg0->unk50)[start_frame];
-		arg1->unk1C = 0.0f;
-		arg1->unk20 = (f32)(u32)arg1->unk30;
+		arg1->elapsedTime = 0.0f;
+		arg1->duration = (f32)(u32)arg1->unk30;
 	}
 }
 
@@ -1329,8 +1329,8 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 	arg0->unk0 = 0;
 	arg0->unk2 = 0;
 	arg0->unk4 = 0;
-	arg0->unk14 = 0;
-	arg0->unk18 = 0;
+	arg0->keyframeCount = 0;
+	arg0->keyframeIndex = 0;
 	arg0->unk2A = 0;
 	arg0->unk2C = 0;
 	arg0->unk2E = 0;
@@ -1339,11 +1339,11 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 	arg0->unk28 = 0;
 	arg0->unk30 = 0;
 	var_v0 = 1;
-	arg0->unk8 = zero;
-	arg0->unkC = zero;
-	arg0->unk10 = zero;
-	arg0->unk1C = zero;
-	arg0->unk20 = zero;
+	arg0->posX = zero;
+	arg0->posY = zero;
+	arg0->posZ = zero;
+	arg0->elapsedTime = zero;
+	arg0->duration = zero;
 	if (arg2 != 1)
 	{
 		do
@@ -1351,22 +1351,22 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 			temp_v1 = &arg0[var_v0];
 			if (1)
 			{
-				temp_v1->unk8 = (f32)arg1[0];
+				temp_v1->posX = (f32)arg1[0];
 				var_v0 += 1;
 			}
 			temp_t0 = var_v0 & 0xFF;
 			var_v0 = temp_t0;
 			arg1 += 8;
-			temp_v1->unkC = (f32)arg1[-7];
-			temp_v1->unk10 = (f32)arg1[-6];
+			temp_v1->posY = (f32)arg1[-7];
+			temp_v1->posZ = (f32)arg1[-6];
 			temp_v1->unk0 = 0;
 			temp_v1->unk2 = 0;
 			temp_v1->unk4 = 0;
 			temp_v1->unk30 = 0;
-			temp_v1->unk14 = 0;
-			temp_v1->unk18 = 0;
-			temp_v1->unk1C = zero;
-			temp_v1->unk20 = zero;
+			temp_v1->keyframeCount = 0;
+			temp_v1->keyframeIndex = 0;
+			temp_v1->elapsedTime = zero;
+			temp_v1->duration = zero;
 
 		} while (arg2 != temp_t0);
 	}

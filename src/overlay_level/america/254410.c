@@ -949,7 +949,7 @@ void func_802D52B0_2549F0(void) {
 	alienInstances[id].unk2 = temp + 10;
 	alienInstances[id].unk24 = 4;
 
-	sp24.unk0 = 3;
+	sp24.triggerType = 3;
 	sp24.unk8 = id;
 	sp24.unkC = (void (*)(void *))func_802D5288_2549C8;
 

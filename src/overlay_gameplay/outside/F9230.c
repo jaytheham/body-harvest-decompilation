@@ -223,9 +223,9 @@ void func_800EA434_F93E4(void)
 	temp_zero = 0.0f;
 	D_80157600.unk40C = 0x27;
 	func_800EB534_FA4E4(&D_80157600, ANIM_DEFAULT, 7, temp_zero);
-	D_80157600.channels[0].unkC = 145.0f;
-	D_80157600.channels[0].unk8 = 0.0f;
-	D_80157600.channels[0].unk10 = 0.0f;
+	D_80157600.channels[0].posY = 145.0f;
+	D_80157600.channels[0].posX = 0.0f;
+	D_80157600.channels[0].posZ = 0.0f;
 	D_801575D0 = 0;
 	D_80157A28 = PLAYER_STATE_FLAG_MOVING;
 	D_801575DC = (s32)D_80047948;
@@ -236,9 +236,9 @@ void func_800EA434_F93E4(void)
 	D_80157A48.unk410 = 1.0f;
 	func_8000C790_D390(D_80157A48.channels, D_8003BAE0_3C6E0, 0x10);
 	D_80157E70 = 0;
-	D_80157A48.channels[0].unkC = 145.0f;
-	D_80157A48.channels[0].unk8 = 0.0f;
-	D_80157A48.channels[0].unk10 = 0.0f;
+	D_80157A48.channels[0].posY = 145.0f;
+	D_80157A48.channels[0].posX = 0.0f;
+	D_80157A48.channels[0].posZ = 0.0f;
 	D_80157A48.unk40C = 0x27;
 	func_800EB534_FA4E4(&D_80157A48, ANIM_DEFAULT, 7, 0.0f);
 	D_801575E0.unk0 = 0;
@@ -521,8 +521,8 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		f32 temp;
 		func_800FB430_10A3E0(arg0, 0);
 
-		xDiff = D_80157600.channels[0].unk8 - D_80157600.unk414;
-		zDiff = D_80157600.channels[0].unk10 - D_80157600.unk418;
+		xDiff = D_80157600.channels[0].posX - D_80157600.unk414;
+		zDiff = D_80157600.channels[0].posZ - D_80157600.unk418;
 		xDiff /= 4;
 		zDiff /= 4;
 
@@ -598,8 +598,8 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		func_800FB484_10A434(arg0, finalZ);
 	}
 
-	D_80157600.unk414 = D_80157600.channels[0].unk8;
-	D_80157600.unk418 = D_80157600.channels[0].unk10;
+	D_80157600.unk414 = D_80157600.channels[0].posX;
+	D_80157600.unk418 = D_80157600.channels[0].posZ;
 }
 
 
@@ -681,8 +681,8 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 
 		player->unk414 = 0.0f;
 		player->unk418 = 0.0f;
-		player->channels[0].unk8 = 0.0f;
-		player->channels[0].unk10 = 0.0f;
+		player->channels[0].posX = 0.0f;
+		player->channels[0].posZ = 0.0f;
 	}
 }
 
@@ -771,7 +771,7 @@ s32 func_800EB9C4_FA974(s32 arg0, Unk80157600 *arg1)
 	temp_v0 = &((Unk8013E45C *)D_8013E45C_14D40C)[arg0];
 	temp_v1 = temp_v0->unkC;
 	new_var = 0;
-	if ((((temp_v0->unkC == arg1->channel10.unk18) && (temp_v0->unk10 == arg1->channel10.unk1C)) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC < (*((volatile s32 *)(&arg1->channel10.unk18)))))) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC == (-1))))
+	if ((((temp_v0->unkC == arg1->channel10.keyframeIndex) && (temp_v0->unk10 == arg1->channel10.elapsedTime)) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC < (*((volatile s32 *)(&arg1->channel10.keyframeIndex)))))) || (((-1.0f) == temp_v0->unk10) && (temp_v0->unkC == (-1))))
 	{
 		return 1;
 	}
@@ -782,26 +782,26 @@ void func_800EBA54_FAA04(Unk80052B40 *arg0, s32 arg1, AnimChannelState *arg2)
 {
 	if (arg1 == 5)
 	{
-		if ((arg2->unk18 == 3) && (arg2->unk1C == 1.0f))
+		if ((arg2->keyframeIndex == 3) && (arg2->elapsedTime == 1.0f))
 		{
 			func_800E0E9C_EFE4C(arg0->unk0, arg0->unk4, 0x32);
 		}
 	}
 	else if (arg1 == 0x30)
 	{
-		if ((arg2->unk18 == 1) && (arg2->unk1C == 1.0f))
+		if ((arg2->keyframeIndex == 1) && (arg2->elapsedTime == 1.0f))
 		{
 			func_801371B8_146168(D_80052B34, 0x8D, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
 		}
 	}
 	else if (arg1 == 0x2A)
 	{
-		if ((arg2->unk18 == 2) && (arg2->unk1C == 1.0f))
+		if ((arg2->keyframeIndex == 2) && (arg2->elapsedTime == 1.0f))
 		{
 			func_801371B8_146168(D_80052B34, 0x8D, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
 		}
 	}
-	else if (arg1 == 0 && (arg2->unk18 == 3 || arg2->unk18 == 8) && arg2->unk1C == 1.0f)
+	else if (arg1 == 0 && (arg2->keyframeIndex == 3 || arg2->keyframeIndex == 8) && arg2->elapsedTime == 1.0f)
 	{
 		if (D_80052B34->unk2 < D_80222A70)
 		{
@@ -850,8 +850,8 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		D_801575E0.unk4 = 0;
 		D_801575E0.unkE = arg2;
 		D_801575E0.unk6 = arg0;
-		D_80157600.channels[0].unk8 = 0.0f;
-		D_80157600.channels[0].unk10 = 0.0f;
+		D_80157600.channels[0].posX = 0.0f;
+		D_80157600.channels[0].posZ = 0.0f;
 		D_801575E0.unkA = arg1;
 		osSyncPrintf("attempt to exit to point %d,%d,%d\n", arg0, arg1, arg2);
 		D_8015760C = 145.0f;
@@ -1390,7 +1390,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 	f32 resultX;
 
 	if (D_8013E5AC_14D55C[D_80157600.unk40C].unk4 & 0x4000) {
-		func_80133E94_142E44((s32) (D_80157600.channels[0].unkC / 4));
+		func_80133E94_142E44((s32) (D_80157600.channels[0].posY / 4));
 	}
 	if (D_80048188 != 0) {
 		scripted = D_801575E0.unk0;
@@ -1494,7 +1494,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 					func_800FB484_10A434(arg0, resultZ);
 					temp_v0_3 = &vehicleInstances[D_80157E82];
 					sp92 = temp_v0_3->unk2 + 6 * vehicleTypes[temp_v0_3->typeIndex].height;
-					sp90 = (s16)D_80157600.channels[0].unkC + arg0->unk2;
+					sp90 = (s16)D_80157600.channels[0].posY + arg0->unk2;
 					if (((sp92 - 0xC8) < sp90) && (sp90 < (sp92 + 0x32))) {
 						func_800E35E0_F2590(0xAA);
 						func_80001144_1D44(0x32, 0xF, 5);
@@ -1555,7 +1555,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				/* Retain X and the heights in their original temporary evaluation order. */
 				func_800FB44C_10A3FC(arg0, (f32)(temp_v0_3->unk0 +
 					(sp92 = temp_v0_3->unk2 + 6 * vehicleTypes[temp_v0_3->typeIndex].height,
-					 sp90 = (s16)D_80157600.channels[0].unkC + arg0->unk2, 0)));
+					 sp90 = (s16)D_80157600.channels[0].posY + arg0->unk2, 0)));
 				func_800FB484_10A434(arg0, (f32) vehicleInstances[D_80052B1C].unk4);
 				if (((sp92 - 0x64) < sp90) && (sp90 < (sp92 + 0x5A))) {
 					func_800E35E0_F2590(0xAA);
@@ -1899,7 +1899,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 
 			spAC.x = 0;
 			spAC.z = 0;
-			spAC.y = D_80157600.channels[0].unkC * 65536.0f;
+			spAC.y = D_80157600.channels[0].posY * 65536.0f;
 			spA4.unk0 = D_80157600.channels[0].unk2 * 8;
 			spA4.unk2 = D_80157600.channels[0].unk4 * 8;
 			spA4.unk4 = D_80157600.channels[0].unk0 * 8;
@@ -2052,7 +2052,7 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	func_800039D0_45D0(&sp5C, &sp48, &D_800311A0, D_8005BB38);
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
 	sp5C.unk0 = (sp5C.unk4 = 0);
-	sp5C.unk2 = (s16)D_80157A48.channels[0].unkC;
+	sp5C.unk2 = (s16)D_80157A48.channels[0].posY;
 	sp48.unk0 = D_80157A48.channels[0].unk2 << 3;
 	sp48.unk2 = D_80157A48.channels[0].unk4 << 3;
 	sp48.unk4 = D_80157A48.channels[0].unk0 << 3;

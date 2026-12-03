@@ -36,14 +36,14 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unkC = zero;
 	arg0->unk10 = zero;
 	arg0->unk14 = zero;
-	arg0->unk48 = 0;
-	arg0->unk50 = 0;
-	arg0->unk4A = 0x71C;
-	arg0->unk52 = 0x71C;
+	arg0->yaw = 0;
+	arg0->yawTarget = 0;
+	arg0->pitch = 0x71C;
+	arg0->pitchTarget = 0x71C;
 	arg0->unk4C = 0;
 	arg0->unk54 = 0;
-	arg0->unk4E = 0x12C;
-	arg0->unk56 = 0x12C;
+	arg0->radius = 0x12C;
+	arg0->radiusTarget = 0x12C;
 	arg0->unk0 = zero;
 	arg0->unk4 = zero;
 	arg0->unk8 = zero;
@@ -67,7 +67,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 		D_80160134.value = lodColor;
 		D_80160138.value = lodColor;
 	}
-	arg0->unk6C = 1;
+	arg0->nearFarMode = 1;
 	arg0->unk30 = (f32) sp1C->unk0;
 	{
 		s16 temp_v0 = vehicleTypes[D_80052B34->typeIndex].height;
@@ -108,9 +108,9 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	if ((gameplayMode != 2) && (gameplayMode != 9) && (gameplayMode != 0xA)) {
 		if ((D_80160158 != 0) && (D_8016015E == 0)) {
 			D_8016015E = 1;
-			if (arg0->unk6C == 1) {
+			if (arg0->nearFarMode == 1) {
 				func_80014208_14E08(D_8016015C, (s16)((1.0 - D_80160128) * 500.0), 0x40);
-			} else if (arg0->unk6C == 2) {
+			} else if (arg0->nearFarMode == 2) {
 				func_80014208_14E08(D_8016015C, (s16)(D_80160128 * 500.0), 0x40);
 			}
 		}
@@ -121,12 +121,12 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			sp34 = (f32)D_80157588 - (f32)D_80157582;
 			sp30 = (f32)D_8015758A - (f32)D_80157584;
 			sp3C = sqrtf((sp38 * sp38) + (sp30 * sp30));
-			arg0->unk48 = func_80003824_4424(sp30, sp38);
-			arg0->unk4A = func_80003824_4424(sp3C, -sp34);
+			arg0->yaw = func_80003824_4424(sp30, sp38);
+			arg0->pitch = func_80003824_4424(sp3C, -sp34);
 			sp38 = sqrtf((sp3C * sp3C) + (sp34 * sp34));
 			sp3C = 0.05f;
-			arg0->unk4E = (s16)sp38;
-			arg0->unk4E = (s16)(arg0->unk4E * 4.0);
+			arg0->radius = (s16)sp38;
+			arg0->radius = (s16)(arg0->radius * 4.0);
 			arg0->unkC = (f32)((f32)D_80157586 * 4.0);
 			arg0->unk10 = (f32)((f32)D_80157588 * 4.0);
 			arg0->unk14 = (f32)((f32)D_8015758A * 4.0);
@@ -143,20 +143,20 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		vehicleType = D_80052B34->typeIndex;
 		if (((vehicleType == 0) && (D_80160104 != 0)) || ((vehicleType != 0) && (D_80160104 == 0))) {
 			if (vehicleType == 0) {
-				if (arg0->unk6C == 1) {
-					arg0->unk56 = 0x12C;
-				} else if (arg0->unk6C == 2) {
-					arg0->unk56 = 0x4E2;
-				} else if (arg0->unk6C == 0) {
-					arg0->unk56 = 0x96;
+				if (arg0->nearFarMode == 1) {
+					arg0->radiusTarget = 0x12C;
+				} else if (arg0->nearFarMode == 2) {
+					arg0->radiusTarget = 0x4E2;
+				} else if (arg0->nearFarMode == 0) {
+					arg0->radiusTarget = 0x96;
 				}
 				arg0->unk5E = D_80052B34->unkE;
 				D_80160146 = D_80052B34->unkE;
 			} else {
-				if (arg0->unk6C == 1) {
-					arg0->unk56 = (s16)(vehicleTypes[vehicleType].unk5C * 0x10);
+				if (arg0->nearFarMode == 1) {
+					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5C * 0x10);
 				} else {
-					arg0->unk56 = (s16)(vehicleTypes[vehicleType].unk5D * 0x10);
+					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5D * 0x10);
 				}
 				arg0->unk60 = D_80052B34->unk6;
 			}
@@ -187,8 +187,8 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 
 	func_80135F0C_144EBC();
 	D_80149404 = (s16)((f32)D_80149404 + D_8016016C);
-	func_80133C9C_142C4C(&arg0->position, &arg0->lookAt, &arg0->up, arg0->unk48, arg0->unk4A, arg0->unk4C,
-					arg0->unk4E);
+	func_80133C9C_142C4C(&arg0->position, &arg0->lookAt, &arg0->up, arg0->yaw, arg0->pitch, arg0->unk4C,
+					arg0->radius);
 	func_8013493C_1438EC(arg0, arg1);
 	func_80134CCC_143C7C(arg0, arg1);
 
@@ -205,7 +205,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		func_800C1268_D0218(D_80160194, D_80160198, D_8016019C);
 		D_80047964 = func_80003824_4424(D_801601A8 - D_8016019C, D_801601A0 - D_80160194);
 		D_80047960 = D_801601A4;
-		D_8004794E = -arg0->unk4A;
+		D_8004794E = -arg0->pitch;
 		if ((D_80160198 * 4.0f) < (f32)D_80222A70) {
 			D_801493CC = 1;
 		} else {
@@ -245,9 +245,9 @@ void func_801330E4_142094(CameraState *arg0) {
 void func_80133260_142210(CameraState *arg0) {
 	D_801493D0 = 0;
 	D_801600F0 = 0;
-	arg0->unk6C = 0;
-	arg0->unk52 = 0x71C;
-	arg0->unk56 = 0x96;
+	arg0->nearFarMode = 0;
+	arg0->pitchTarget = 0x71C;
+	arg0->radiusTarget = 0x96;
 }
 
 // AI - On-foot camera update
@@ -259,12 +259,12 @@ void func_80133288_142238(CameraState *arg0) {
 	if (D_801600F0 != 0) {
 		arg0->unk5E = (s16) D_80052B34->unkE;
 		D_80160146 = D_80052B34->unkE;
-		if (arg0->unk6C == 1) {
-			arg0->unk52 = 0x71C;
-			arg0->unk56 = 0x12C;
-		} else if (arg0->unk6C == 2) {
-			arg0->unk52 = 0x1555;
-			arg0->unk56 = 0x4E2;
+		if (arg0->nearFarMode == 1) {
+			arg0->pitchTarget = 0x71C;
+			arg0->radiusTarget = 0x12C;
+		} else if (arg0->nearFarMode == 2) {
+			arg0->pitchTarget = 0x1555;
+			arg0->radiusTarget = 0x4E2;
 		}
 		D_8016011C = 0.0f;
 		D_80160120 = 0.0f;
@@ -345,7 +345,7 @@ void func_801333D0_142380(CameraState *arg0) {
 	}
 
 	D_80157578 = arg0->unk58;
-	arg0->unk56 = 0xB9;
+	arg0->radiusTarget = 0xB9;
 	temp_f20 = 30.0f;
 	sp3C.x = (f32)(vehicle->unk0 - (((f32)coss((u16)arg0->unk58) / 32768.0) * temp_f20));
 	sp3C.y = (f32)(vehicle->unk2 + 0x4B);
@@ -409,8 +409,8 @@ void func_801336CC_14267C(CameraState *arg0, Vec3f *arg1) {
 	}
 	temp_s0 = arg0->unk58;
 	arg0->unk54 = 0;
-	arg0->unk50 = 0x4000 - temp_s0;
-	arg0->unk52 = arg0->unk5C;
+	arg0->yawTarget = 0x4000 - temp_s0;
+	arg0->pitchTarget = arg0->unk5C;
 	sp20 = 100.0f;
 	arg0->unk24 = (f32) ((((f32) coss((u16) temp_s0) / 32768.0) * sp20) + arg1->x);
 	arg0->unk28 = (f32) ((((f32) sins((u16) -arg0->unk5C) / 32768.0) * sp20) + arg1->y);
@@ -424,12 +424,12 @@ void func_80133934_1428E4(CameraState *arg0) {
 		return;
 	}
 	if (D_801600F0 != 0) {
-		if (arg0->unk6C == 1) {
-			arg0->unk52 = 0x71C;
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
+		if (arg0->nearFarMode == 1) {
+			arg0->pitchTarget = 0x71C;
+			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
 		} else {
-			arg0->unk52 = 0x1555;
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
+			arg0->pitchTarget = 0x1555;
+			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
 		}
 		D_8016011C = 0.0f;
 		D_80160120 = 0.0f;
@@ -478,7 +478,7 @@ void func_80133A54_142A04(CameraState *arg0) {
 		arg0->unk58 += step;
 	}
 
-	arg0->unk56 = 0x73;
+	arg0->radiusTarget = 0x73;
 	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].unkC * 2);
 	sp44.x = (f32)(vehicle->unk0 - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
 	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->unk2 + 0x32);
@@ -694,7 +694,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 	}
 
 	temp_a0 = arg0->unk5E;
-	arg0->unk50 = 0x4000 - temp_a0;
+	arg0->yawTarget = 0x4000 - temp_a0;
 	func_800EA298_F9248(temp_a0);
 }
 
@@ -710,11 +710,11 @@ void func_801343D8_143388(CameraState *arg0) {
 	s16 var_s1;
 	s16 temp_v1;
 
-	var_s1 = arg0->unk52;
+	var_s1 = arg0->pitchTarget;
 	sp54 = (s32)arg0->unk30;
 	sp50 = (s32)arg0->unk34;
 	sp4C = (s32)arg0->unk38;
-	func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->unk48, var_s1, arg0->unk4C, arg0->unk4E);
+	func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
 	temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
 	temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 	temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
@@ -731,7 +731,7 @@ void func_801343D8_143388(CameraState *arg0) {
 			sp54 = (s32)arg0->unk30;
 			sp50 = (s32)arg0->unk34;
 			sp4C = (s32)arg0->unk38;
-			func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->unk48, var_s1, arg0->unk4C, arg0->unk4E);
+			func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
 			temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
 			temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 			temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
@@ -742,8 +742,8 @@ void func_801343D8_143388(CameraState *arg0) {
 	if (D_80160144 != 0) {
 		D_80160144 -= 1;
 	} else {
-		var_s1 = arg0->unk52;
-		if ((arg0->unk6C == 1) || (arg0->unk6C == 0)) {
+		var_s1 = arg0->pitchTarget;
+		if ((arg0->nearFarMode == 1) || (arg0->nearFarMode == 0)) {
 			temp_v0 = var_s1 - 0x71C;
 			if (temp_v0 >= 0x71D) {
 				var_s1 = temp_v0;
@@ -755,7 +755,7 @@ void func_801343D8_143388(CameraState *arg0) {
 			var_s1 = temp_v0 >= 0x1556 ? temp_v0 : 0x1555;
 		}
 
-		func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->unk48, var_s1, arg0->unk4C, arg0->unk4E);
+		func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
 		sp54 = (s32)arg0->unk30;
 		sp50 = (s32)arg0->unk34;
 		sp4C = (s32)arg0->unk38;
@@ -765,11 +765,11 @@ void func_801343D8_143388(CameraState *arg0) {
 		if ((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 			((sp6C.y - temp_v0) < 50.0f)) {
 			D_80160144 = 5;
-			var_s1 = arg0->unk52;
+			var_s1 = arg0->pitchTarget;
 		}
 	}
 
-	temp_v1 = arg0->unk52;
+	temp_v1 = arg0->pitchTarget;
 	temp_v0 = var_s1 - temp_v1;
 	temp_s0 = -temp_v0;
 	if (temp_v0 >= 0) {
@@ -778,9 +778,9 @@ void func_801343D8_143388(CameraState *arg0) {
 		temp_s0 = -temp_v0;
 	}
 	if (temp_s0 <= 91.02222222222223) {
-		arg0->unk52 = var_s1;
+		arg0->pitchTarget = var_s1;
 	} else {
-		arg0->unk52 = temp_v1 + (u16)(s32)(temp_v0 / 12.0);
+		arg0->pitchTarget = temp_v1 + (u16)(s32)(temp_v0 / 12.0);
 	}
 }
 
@@ -874,8 +874,8 @@ void func_80134CCC_143C7C(CameraState *arg0, Unk80052B2C *arg1) {
 	arg1->unk14 = arg0->unk14;
 	arg1->unk18 = (s16)(s32)arg0->unkC;
 	arg1->unk1A = (s16)(s32)arg0->unk14;
-	arg1->unk1C = arg0->unk4E;
-	arg1->unk1E = arg0->unk4A;
+	arg1->unk1C = arg0->radius;
+	arg1->unk1E = arg0->pitch;
 	arg1->unk20 = D_80149404;
 }
 
@@ -892,13 +892,13 @@ void func_80134D44_143CF4(CameraState *arg0) {
 		D_80160108 = arg0->lookAt;
 	}
 	if (D_80160120 == 0.0f) {
-		D_80160114 = arg0->unk48;
+		D_80160114 = arg0->yaw;
 	}
 	if (D_80160124 == 0.0f) {
-		D_80160118 = arg0->unk4A;
+		D_80160118 = arg0->pitch;
 	}
 	if (D_80160128 == 0.0f) {
-		D_8016011A = arg0->unk4E;
+		D_8016011A = arg0->radius;
 	}
 
 	if (D_8016011C < 1.0) {
@@ -912,25 +912,25 @@ void func_80134D44_143CF4(CameraState *arg0) {
 	}
 	if (D_80160120 < 1.0) {
 		var_v0 = D_80160114;
-		var_v1 = arg0->unk50 - var_v0;
+		var_v1 = arg0->yawTarget - var_v0;
 		if (var_v1 >= 0x8001) {
 			D_80160114 = var_v0 + 0x10000;
 			var_v0 = D_80160114;
-			var_v1 = arg0->unk50 - var_v0;
+			var_v1 = arg0->yawTarget - var_v0;
 		} else if (var_v1 < -0x8000) {
 			D_80160114 = var_v0 + 0xFFFF0000;
 			var_v0 = D_80160114;
-			var_v1 = arg0->unk50 - var_v0;
+			var_v1 = arg0->yawTarget - var_v0;
 		}
-		arg0->unk48 = (s32)(var_v0 + (D_80160120 * var_v1));
+		arg0->yaw = (s32)(var_v0 + (D_80160120 * var_v1));
 		D_80160120 += D_80160130;
 	} else {
-		arg0->unk48 = arg0->unk50;
+		arg0->yaw = arg0->yawTarget;
 		D_80160120 = 1.0f;
 	}
 
 	if (D_80160124 < 1.0) {
-		arg0->unk4A = (s32)(D_80160118 + (D_80160124 * (arg0->unk52 - D_80160118)));
+		arg0->pitch = (s32)(D_80160118 + (D_80160124 * (arg0->pitchTarget - D_80160118)));
 		if (D_80160140 != 0) {
 			temp_f2 = D_80160124;
 			if (0.7 < temp_f2) {
@@ -952,14 +952,14 @@ void func_80134D44_143CF4(CameraState *arg0) {
 		var_f16 = 0.02;
 		D_80160124 += D_80160134.value;
 	} else {
-		arg0->unk4A = arg0->unk52;
+		arg0->pitch = arg0->pitchTarget;
 		D_80160124 = 1.0f;
 		D_80160140 = 0;
 		var_f16 = 0.02;
 	}
 
 	if (D_80160128 < 1.0) {
-		arg0->unk4E = (s32)(D_8016011A + (D_80160128 * (arg0->unk56 - D_8016011A)));
+		arg0->radius = (s32)(D_8016011A + (D_80160128 * (arg0->radiusTarget - D_8016011A)));
 		if (D_8016013C != 0) {
 			temp_f2 = D_80160128;
 			if (0.7 < temp_f2) {
@@ -981,7 +981,7 @@ void func_80134D44_143CF4(CameraState *arg0) {
 		}
 		D_80160128 += D_80160138.value;
 	} else {
-		arg0->unk4E = arg0->unk56;
+		arg0->radius = arg0->radiusTarget;
 		D_80160128 = 1.0f;
 		D_8016013C = 0;
 	}
@@ -1122,7 +1122,7 @@ void func_801354C0_144470(CameraState *arg0) {
 	arg0->unk30 = (f32)v1->unk0;
 	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->unk2;
 	arg0->unk38 = (f32)v1->unk4;
-	var_f2 = (f32)((arg0->unk6C == 2) ? 400.0 : 100.0);
+	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
 	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
 	arg0->unk28 = arg0->unk34;
 	arg0->unk2C = (f32)(((f64)(f32)sins((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk38);
@@ -1146,7 +1146,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 	} else {
 		arg0->unk60 = (s16)((f64)arg0->unk60 - (f64)temp_v0 * 0.25);
 	}
-	arg0->unk50 = (s16)(0x4000 - arg0->unk60);
+	arg0->yawTarget = (s16)(0x4000 - arg0->unk60);
 }
 
 // vehicleCameraControls?
@@ -1178,14 +1178,14 @@ void func_801357EC_14479C(CameraState *arg0) {
 	if (D_80160154 != 0 && D_801591BC == 0) {
 		D_80160124 = 0.0f;
 		D_80160134.value = 0.1f;
-		if (arg0->unk6C == 1) {
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
+		if (arg0->nearFarMode == 1) {
+			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
 		} else {
-			arg0->unk56 = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
 		}
 	}
 	if (D_801591BC != 0) {
-		arg0->unk52 = 0x2260;
+		arg0->pitchTarget = 0x2260;
 	}
 }
 
@@ -1196,20 +1196,20 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	s16 temp_s0;
 
 	if ((currentLevel == 4) && (D_80052B34->typeIndex == 0xF)) {
-		arg0->unk6C = 1;
-		arg0->unk52 = 0x71C;
-		arg0->unk56 = arg1;
+		arg0->nearFarMode = 1;
+		arg0->pitchTarget = 0x71C;
+		arg0->radiusTarget = arg1;
 		return;
 	}
 
 	func_800033D4_3FD4(8, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & 8) {
-		if (arg0->unk6C != 0) {
-			if (arg0->unk6C == 1) {
+		if (arg0->nearFarMode != 0) {
+			if (arg0->nearFarMode == 1) {
 				func_800B33BC_C236C(0x44);
-				arg0->unk6C = 2;
+				arg0->nearFarMode = 2;
 			} else {
-				arg0->unk6C = 1;
+				arg0->nearFarMode = 1;
 			}
 
 			temp_f0 = D_80160128;
@@ -1259,12 +1259,12 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 				}
 			}
 
-			if (arg0->unk6C == 1) {
-				arg0->unk52 = 0x71C;
-				arg0->unk56 = arg1;
+			if (arg0->nearFarMode == 1) {
+				arg0->pitchTarget = 0x71C;
+				arg0->radiusTarget = arg1;
 			} else {
-				arg0->unk52 = 0x1555;
-				arg0->unk56 = arg2;
+				arg0->pitchTarget = 0x1555;
+				arg0->radiusTarget = arg2;
 			}
 		}
 	}
@@ -1277,13 +1277,13 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 			func_80015860_16460(D_8016015C);
 			D_8016015E = 0;
 			D_80160158 = 0;
-			if (arg0->unk6C == 1) {
+			if (arg0->nearFarMode == 1) {
 				func_800B33BC_C236C(0x38);
 			}
 		} else {
-			if (arg0->unk6C == 1) {
+			if (arg0->nearFarMode == 1) {
 				func_80014208_14E08(D_8016015C, (s16)(s32)((1.0 - temp_f0_2) * 500.0), 0x40);
-			} else if (arg0->unk6C == 2) {
+			} else if (arg0->nearFarMode == 2) {
 				func_80014208_14E08(D_8016015C, (s16)(s32)(temp_f0_2 * 500.0), 0x40);
 			}
 		}
@@ -1444,7 +1444,7 @@ void func_80136214_1451C4(CameraState *arg0) {
 		sp40 = (s32) arg0->unk34;
 		sp3C = (s32) arg0->unk38;
 
-		func_80133C9C_142C4C(&sp54, &arg0->lookAt, &sp48, sp66, arg0->unk4A, arg0->unk4C, arg0->unk4E);
+		func_80133C9C_142C4C(&sp54, &arg0->lookAt, &sp48, sp66, arg0->pitch, arg0->unk4C, arg0->radius);
 		if (func_80126268_135218((s16) sp54.x, (s16) sp54.y, (s16) sp54.z, &sp44, &sp40, &sp3C, 0, 4) == 3) {
 			if (func_80132730_1416E0(sp66, temp_s1) < 0) {
 				if ((temp_s1 < 0) && (temp_s1 % 16384)) {
@@ -1474,7 +1474,7 @@ void func_80136214_1451C4(CameraState *arg0) {
 				sp44 = (s32) arg0->unk30;
 				sp40 = (s32) arg0->unk34;
 				sp3C = (s32) arg0->unk38;
-				func_80133C9C_142C4C(&sp54, &arg0->lookAt, &sp48, sp62, arg0->unk4A, arg0->unk4C, arg0->unk4E);
+				func_80133C9C_142C4C(&sp54, &arg0->lookAt, &sp48, sp62, arg0->pitch, arg0->unk4C, arg0->radius);
 				if (func_80126268_135218((s16) sp54.x, (s16) sp54.y, (s16) sp54.z, &sp44, &sp40, &sp3C, 0, 4) == 3) {
 					D_80160146 = arg0->unk5E;
 					return;

@@ -4409,7 +4409,7 @@ s32 func_802E0234_324384(u8 arg0) {
 	trigger.unk1 = targetX >> 8;
 	trigger.unk2 = targetZ >> 8;
 	trigger.unk8 = arg0;
-	trigger.unk0 = 2;
+	trigger.triggerType = 2;
 	trigger.unk4 = D_8014F820 + 8;
 	trigger.unkC = (void (*)(void *))func_802E015C_3242AC;
 	AddTrigger(&trigger);

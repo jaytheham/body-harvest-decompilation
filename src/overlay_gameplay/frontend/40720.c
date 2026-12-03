@@ -170,9 +170,9 @@ void func_800704DC_4098C(void)
 {
 	s32 var_v1;
 	for (var_v1 = 0x2A; var_v1--;) {
-		if (interfaceItems[var_v1].unk1C == 1)
+		if (interfaceItems[var_v1].itemState == 1)
 		{
-			interfaceItems[var_v1].unk1C = 0U;
+			interfaceItems[var_v1].itemState = 0U;
 		}
 	}
 }
@@ -188,7 +188,7 @@ void AddInterfaceItem(s16 arg0)
 	{
 		return;
 	}
-	while ((var_v1--) && interfaceItems[var_v1].unk16)
+	while ((var_v1--) && interfaceItems[var_v1].windowState)
 	{
 	}
 
@@ -208,40 +208,40 @@ void AddInterfaceItem(s16 arg0)
 	temp_a0->unkC = D_800909B0[arg0].unkC * 4;
 	temp_a0->unkE = D_800909B0[arg0].unkE * 4;
 	temp_a0->unk10 = D_800909B0[arg0].unk10 * 4;
-	temp_a0->unk12 = D_800909B0[arg0].unk12;
-	temp_a0->unk14 = D_800909B0[arg0].unk14;
-	temp_a0->unk16 = D_800909B0[arg0].unk16;
-	if (D_800909B0[arg0].unk1C == 3)
+	temp_a0->transitionProgress = D_800909B0[arg0].transitionProgress;
+	temp_a0->transitionStep = D_800909B0[arg0].transitionStep;
+	temp_a0->windowState = D_800909B0[arg0].windowState;
+	if (D_800909B0[arg0].itemState == 3)
 	{
-		temp_a0->unk1C = (D_800909B0[arg0].unk1C = arg0 * 0);
+		temp_a0->itemState = (D_800909B0[arg0].itemState = arg0 * 0);
 	}
 	else
 	{
-		temp_a0->unk1C = D_800909B0[arg0].unk1C;
+		temp_a0->itemState = D_800909B0[arg0].itemState;
 	}
 	temp_a0->id = arg0;
-	temp_a0->unk28 = -1;
+	temp_a0->fadeAlpha = -1;
 	switch (D_800313D0_31FD0)
 	{
 	case 0:
 
 	default:
-		temp_a0->unk1E = D_800909B0[arg0].unk1E;
+		temp_a0->drawXOffset = D_800909B0[arg0].drawXOffset;
 		break;
 
 	case 2:
-		temp_a0->unk1E = D_800909B0[arg0].unk18;
+		temp_a0->drawXOffset = D_800909B0[arg0].unk18;
 		break;
 
 	case 1:
-		temp_a0->unk1E = D_800909B0[arg0].unk1A;
+		temp_a0->drawXOffset = D_800909B0[arg0].unk1A;
 		break;
 	}
 
-	temp_a0->unk20 = D_800909B0[arg0].unk20;
+	temp_a0->yTextOffset = D_800909B0[arg0].yTextOffset;
 	if (arg0 == D_800D74A4)
 	{
-		D_800909B0[arg0].unk1C = 1;
+		D_800909B0[arg0].itemState = 1;
 	}
 }
 
@@ -253,7 +253,7 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 
 	index = 0x29;
 	if (D_800D7490 != 0) {
-		do {} while (index-- && interfaceItems[index].unk16);
+		do {} while (index-- && interfaceItems[index].windowState);
 	}
 	newSource = &D_800909B0[arg0];
 	if (index == -1) {
@@ -271,33 +271,33 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 	entry->unkC = source->unkC * 4;
 	entry->unkE = source->unkE * 4;
 	entry->unk10 = source->unk10 * 4;
-	entry->unk12 = 0xFFFF;
-	entry->unk14 = 0;
-	entry->unk16 = source->unk16;
-	if (source->unk1C == 3) {
-		source->unk1C = 0;
-		entry->unk1C = 0;
+	entry->transitionProgress = 0xFFFF;
+	entry->transitionStep = 0;
+	entry->windowState = source->windowState;
+	if (source->itemState == 3) {
+		source->itemState = 0;
+		entry->itemState = 0;
 	} else {
-		entry->unk1C = source->unk1C;
+		entry->itemState = source->itemState;
 	}
 	entry->id = arg0;
-	entry->unk28 = source->unk28;
+	entry->fadeAlpha = source->fadeAlpha;
 	switch (D_800313D0_31FD0) {
 	case 0:
 	default:
-		entry->unk1E = source->unk1E;
+		entry->drawXOffset = source->drawXOffset;
 		break;
 	case 2:
-		entry->unk1E = source->unk18;
+		entry->drawXOffset = source->unk18;
 		break;
 	case 1:
-		entry->unk1E = source->unk1A;
+		entry->drawXOffset = source->unk1A;
 		break;
 	}
-	entry->unk20 = source->unk20;
+	entry->yTextOffset = source->yTextOffset;
 	if (arg0 == D_800D74A4) {
 		func_800704DC_4098C();
-		entry->unk1C = 1;
+		entry->itemState = 1;
 	}
 	return entry;
 }
@@ -310,11 +310,11 @@ void func_800708B8_40D68(short arg0)
 	new_var = -0x400;
 	if (entry != NULL)
 	{
-		if (entry->unk12 > 0x4000)
+		if (entry->transitionProgress > 0x4000)
 		{
-			entry->unk12 = 0x4000;
+			entry->transitionProgress = 0x4000;
 		}
-		entry->unk14 = new_var;
+		entry->transitionStep = new_var;
 	}
 }
 
@@ -325,9 +325,9 @@ void RemoveInterfaceItem(s16 arg0) {
 
 	entry = GetInterfaceItemById((s16)arg0);
 	if (entry != NULL) {
-		entry->unk14 = 0;
-		entry->unk12 = 0;
-		entry->unk16 = 0;
+		entry->transitionStep = 0;
+		entry->transitionProgress = 0;
+		entry->windowState = 0;
 	}
 }
 
@@ -338,9 +338,9 @@ void RemoveAllInterfaceItems(void)
 	s32 i;
 	i = 0x2A;
 	while (i--) {
-		interfaceItems[i].unk14 = 0;
-		interfaceItems[i].unk12 = 0;
-		interfaceItems[i].unk16 = 0;
+		interfaceItems[i].transitionStep = 0;
+		interfaceItems[i].transitionProgress = 0;
+		interfaceItems[i].windowState = 0;
 	}
 }
 
@@ -349,9 +349,9 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 	int new_var;
 	InterfaceItem *selectedEntry;
 	int new_var2;
-	entry->unk12 = 0;
-	entry->unk14 = 0;
-	entry->unk16 = 0;
+	entry->transitionProgress = 0;
+	entry->transitionStep = 0;
+	entry->windowState = 0;
 	new_var = hasSelection != 0;
 	if (new_var)
 	{
@@ -359,12 +359,12 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 		new_var2 = selectedEntry->id != (currentSaveFileIndex + 2);
 		if (new_var2)
 		{
-			selectedEntry->unk1C = 0;
+			selectedEntry->itemState = 0;
 		}
 		else
 		{
-			selectedEntry->unk1C = 1;
-			selectedEntry->unk28 = -1;
+			selectedEntry->itemState = 1;
+			selectedEntry->fadeAlpha = -1;
 		}
 		D_800D74AA = 0;
 		return selectedEntry;
@@ -377,16 +377,16 @@ void func_800709F0_40EA0(void)
 {
 	s32 i;
 	for (i = 0x2A; i--;) {
-		if (interfaceItems[i].unk16 == 4)
+		if (interfaceItems[i].windowState == 4)
 		{
 			func_80070970_40E20(&interfaceItems[i], 0);
 			continue;
 		}
-		if (interfaceItems[i].unk12 > 0x4000)
+		if (interfaceItems[i].transitionProgress > 0x4000)
 		{
-			interfaceItems[i].unk12 = 0x4000;
+			interfaceItems[i].transitionProgress = 0x4000;
 		}
-		interfaceItems[i].unk14 = -0x400;
+		interfaceItems[i].transitionStep = -0x400;
 	}
 }
 
@@ -401,8 +401,8 @@ void func_80070A8C_40F3C(s16 arg0)
 	for (var_v1 = 0x2A; var_v1--;) {
 		if (arg0 == interfaceItems[var_v1].id)
 		{
-			D_800909B0[interfaceItems[var_v1].id].unk1C = 3;
-			interfaceItems[var_v1].unk1C = 3;
+			D_800909B0[interfaceItems[var_v1].id].itemState = 3;
+			interfaceItems[var_v1].itemState = 3;
 		}
 		temp_v0 = var_v1;
 	}
@@ -417,8 +417,8 @@ void DisableInterfaceItemRange(s16 arg0, s16 arg1) {
 	while (i--) {
 		missionId = interfaceItems[i].id;
 		if (missionId >= arg0 && missionId <= arg1) {
-			D_800909B0[missionId].unk1C = 3;
-			interfaceItems[i].unk1C = 3;
+			D_800909B0[missionId].itemState = 3;
+			interfaceItems[i].itemState = 3;
 		}
 	}
 }
@@ -430,10 +430,10 @@ void func_80070B68_41018(s16 arg0) {
 	i = 0x2A;
 	while (i--) {
 		missionId = interfaceItems[i].id;
-		if (arg0 == missionId && interfaceItems[i].unk1C == 3) {
-			D_800909B0[missionId].unk1C = 0;
-			interfaceItems[i].unk1C = 0;
-			interfaceItems[i].unk28 = 0;
+		if (arg0 == missionId && interfaceItems[i].itemState == 3) {
+			D_800909B0[missionId].itemState = 0;
+			interfaceItems[i].itemState = 0;
+			interfaceItems[i].fadeAlpha = 0;
 		}
 	}
 }
@@ -445,10 +445,10 @@ void func_80070BD8_41088(s16 arg0, s16 arg1) {
 	var_v1 = 0x2A;
 	while (var_v1--) {
 		missionId = interfaceItems[var_v1].id;
-		if ((s32)missionId >= arg0 && arg1 >= (s32)missionId && interfaceItems[var_v1].unk1C == 3) {
-			D_800909B0[missionId].unk1C = 0;
-			interfaceItems[var_v1].unk1C = 0;
-			interfaceItems[var_v1].unk28 = 0;
+		if ((s32)missionId >= arg0 && arg1 >= (s32)missionId && interfaceItems[var_v1].itemState == 3) {
+			D_800909B0[missionId].itemState = 0;
+			interfaceItems[var_v1].itemState = 0;
+			interfaceItems[var_v1].fadeAlpha = 0;
 		}
 	}
 }
@@ -493,12 +493,12 @@ void func_80070CC4_41174(void)
 		if ((currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk22;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
+				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
 		} else if (currentControllerStates[0].stick_x >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
 			if (selectedFileData->unk23 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk23;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
+				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
 			}
 		}
 	}
@@ -517,13 +517,13 @@ void func_80070CC4_41174(void)
 		if ((currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) && selectedFileData->unk24 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk24;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
+				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
 				playAltMoveSfx = 1;
 		} else if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			if (selectedFileData->unk25 != 0) {
 				do {
 					selectedFileIndex = D_800909B0[selectedFileIndex].unk25;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].unk1C == 3);
+				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
 			}
 		}
 	}
@@ -584,7 +584,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				} while (--i >= 0);
 
 					if (D_800D74AC != 0) {
-						GetInterfaceItemById(0x4E)->unk28 = 0x64;
+						GetInterfaceItemById(0x4E)->fadeAlpha = 0x64;
 						func_800153D8_15FD8(0xCB);
 					}
 				break;
@@ -598,7 +598,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 					}
 				}
 
-				GetInterfaceItemById(0x4D)->unk28 = 0x64;
+				GetInterfaceItemById(0x4D)->fadeAlpha = 0x64;
 				func_800153D8_15FD8(0xCB);
 				break;
 			default:
@@ -629,7 +629,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				} while (--i >= 0);
 
 					if (D_800D74AC != 0) {
-						GetInterfaceItemById(0x4E)->unk28 = 0x64;
+						GetInterfaceItemById(0x4E)->fadeAlpha = 0x64;
 						func_800153D8_15FD8(0xCB);
 					}
 				break;
@@ -641,7 +641,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 					}
 				} while (weaponSlots[D_800D74AE] == 0 && --i >= 0);
 
-				GetInterfaceItemById(0x4D)->unk28 = 0x64;
+				GetInterfaceItemById(0x4D)->fadeAlpha = 0x64;
 				func_800153D8_15FD8(0xCB);
 				break;
 			default:
@@ -700,23 +700,23 @@ void func_8007166C_41B1C(void)
 	entryA = GetInterfaceItemById(D_800D74A4);
 	entryB = GetInterfaceItemById(D_800D74A6);
 
-	if (entryA != NULL && ((entryA != entryB) || (entryB == NULL)) && entryA->unk1C != 3)
+	if (entryA != NULL && ((entryA != entryB) || (entryB == NULL)) && entryA->itemState != 3)
 	{
 		D_800D74A6 = D_800D74A4;
 
-		if (entryB != NULL && entryB->unk16 == 4)
+		if (entryB != NULL && entryB->windowState == 4)
 		{
 			func_80070970_40E20(entryB, 1);
 		}
 
 		func_800704DC_4098C();
-		entryA->unk1C = 1;
-		entryA->unk28 = 0;
+		entryA->itemState = 1;
+		entryA->fadeAlpha = 0;
 
-		if (entryA->unk12 >= 0x4001)
+		if (entryA->transitionProgress >= 0x4001)
 		{
-			entryA->unk12 = 0x4000;
-			entryA->unk14 = 0x400;
+			entryA->transitionProgress = 0x4000;
+			entryA->transitionStep = 0x400;
 		}
 	}
 }
@@ -725,7 +725,7 @@ void func_80071738_41BE8(void) {
 	s32 i;
 	i = 0x2A;
 	while (i--) {
-		interfaceItems[i].unk16 = 0;
+		interfaceItems[i].windowState = 0;
 	}
 }
 
@@ -1264,12 +1264,12 @@ void DrawInterfaceItems(void)
 	var_s5 = sp114[0];
 	var_s0 = 0x29; do /* Same-line initialization preserves IDO scheduling. */
 	{
-		if (var_s4->unk16 != 0)
+		if (var_s4->windowState != 0)
 		{
-			temp_fp = func_800067B4_73B4(var_s4->unk0, var_s4->xCoord, var_s4->unk12, 0, 0);
-			temp_s3 = func_800067B4_73B4(var_s4->unk4, var_s4->yCoord, var_s4->unk12, 0, 0);
-			temp_s6 = func_800067B4_73B4(var_s4->unkE, var_s4->unk10, var_s4->unk12, 0, 0);
-			temp_v0 = func_800067B4_73B4(var_s4->unkA, var_s4->unkC, var_s4->unk12, 0, 0);
+			temp_fp = func_800067B4_73B4(var_s4->unk0, var_s4->xCoord, var_s4->transitionProgress, 0, 0);
+			temp_s3 = func_800067B4_73B4(var_s4->unk4, var_s4->yCoord, var_s4->transitionProgress, 0, 0);
+			temp_s6 = func_800067B4_73B4(var_s4->unkE, var_s4->unk10, var_s4->transitionProgress, 0, 0);
+			temp_v0 = func_800067B4_73B4(var_s4->unkA, var_s4->unkC, var_s4->transitionProgress, 0, 0);
 			temp_v1_4 = var_s4->unkC;
 			if (temp_v1_4 == 0)
 			{
@@ -1288,18 +1288,18 @@ void DrawInterfaceItems(void)
 			{
 				spEC = (f32)temp_s6 / (f32)temp_v0_2;
 			}
-			temp_v0_3 = var_s4->unk1C;
+			temp_v0_3 = var_s4->itemState;
 			switch (temp_v0_3)
 			{
 			case 0x1:
-				temp_v0_4 = var_s4->unk28;
+				temp_v0_4 = var_s4->fadeAlpha;
 				if (temp_v0_4 == -1)
 				{
 					D_80094858_64D08 = 0;
 				}
 				else if (temp_v0_4 != 0xAA)
 				{
-					var_s4->unk28 = 0xAA;
+					var_s4->fadeAlpha = 0xAA;
 					D_80094858_64D08 = 0x64;
 				}
 				if (D_80094858_64D08 > 0)
@@ -1350,19 +1350,19 @@ void DrawInterfaceItems(void)
 				func_800092B8_9EB8(temp_fp, temp_s3, (s16)(temp_fp + temp_v0), (s16)(temp_s3 + temp_s6), 1);
 				break;
 			case 0x2:
-				if (var_s4->unk28 > 0)
+				if (var_s4->fadeAlpha > 0)
 				{
-					temp_v1_7 = var_s4->unk28 - 5;
+					temp_v1_7 = var_s4->fadeAlpha - 5;
 					if (temp_v1_7 > 0)
 					{
-						var_s4->unk28 = temp_v1_7;
+						var_s4->fadeAlpha = temp_v1_7;
 					}
 					else
 					{
-						var_s4->unk28 = 0;
+						var_s4->fadeAlpha = 0;
 					}
 				}
-				var_a1 = var_s4->unk28;
+				var_a1 = var_s4->fadeAlpha;
 				temp_v1_8 = var_a1 + 0x7F;
 				if (temp_v1_8 >= 0x100)
 				{
@@ -1397,18 +1397,18 @@ void DrawInterfaceItems(void)
 
 				break;
 			default:
-				if (var_s4->unk28 > 0)
+				if (var_s4->fadeAlpha > 0)
 				{
-					temp_v1_10 = var_s4->unk28 - 5;
+					temp_v1_10 = var_s4->fadeAlpha - 5;
 					if (temp_v1_10 > 0)
 					{
-						var_s4->unk28 = temp_v1_10;
+						var_s4->fadeAlpha = temp_v1_10;
 					}
 					else
 					{
-						var_s4->unk28 = 0;
+						var_s4->fadeAlpha = 0;
 					}
-					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0, 0xE6, 0xE6, var_s4->unk28);
+					gDPSetPrimColor(D_8005BB2C++, 0, 0, 0, 0xE6, 0xE6, var_s4->fadeAlpha);
 					spE7 = 0x26;
 					spE6 = 0x94;
 					spE5 = 0x46;
@@ -1429,7 +1429,7 @@ void DrawInterfaceItems(void)
 			}
 			if (temp_s6) {}
 			if (temp_v0) {}
-			if (((s32)var_s4->unk12 >= 0x2001) || ((var_s4->unkA == var_s4->unkC) && (var_s4->unkE == var_s4->unk10)) || (var_s4->id == 0x32))
+			if (((s32)var_s4->transitionProgress >= 0x2001) || ((var_s4->unkA == var_s4->unkC) && (var_s4->unkE == var_s4->unk10)) || (var_s4->id == 0x32))
 			{
 				temp_v0_2 = var_s4->unk10;
 				if ((var_s4->id == 0x32) && (var_s4->unkA != 0) && (var_s4->unkC != 0))
@@ -1442,7 +1442,7 @@ void DrawInterfaceItems(void)
 				}
 				spE8[0] = (s16)(s32)((f32)(temp_s6 << 0xA) / (f32)temp_v0_2);
 				drawText("%C%a", spE7, spE6, spE5, 0xFF);
-				drawText("%H%V%X%Y", bodyValue, spE8[0], temp_fp + var_s4->unk1E + D_8009485C_64D0C, temp_s3 + var_s4->unk20);
+				drawText("%H%V%X%Y", bodyValue, spE8[0], temp_fp + var_s4->drawXOffset + D_8009485C_64D0C, temp_s3 + var_s4->yTextOffset);
 				switch (D_800313D0_31FD0)
 				{
 				default:
@@ -1498,7 +1498,7 @@ void DrawInterfaceItems(void)
 						break;
 					}
 					textWidth = func_80071760_41C10(*D_800D6D98);
-					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->unk1E + textWidth + 0x2C, *D_800D6D98);
+					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, *D_800D6D98);
 					break;
 				case 0x7:
 					switch (D_800313D0_31FD0)
@@ -1515,7 +1515,7 @@ void DrawInterfaceItems(void)
 						break;
 					}
 					textWidth = func_80071760_41C10(D_800D6D98[1]);
-					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->unk1E + textWidth + 0x2C, D_800D6D98[1]);
+					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, D_800D6D98[1]);
 					break;
 				case 0x8:
 					switch (D_800313D0_31FD0)
@@ -1532,7 +1532,7 @@ void DrawInterfaceItems(void)
 						break;
 					}
 					textWidth = func_80071760_41C10(D_800D6DA0);
-					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->unk1E + textWidth + 0x2C, D_800D6DA0);
+					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, D_800D6DA0);
 					break;
 				case 0x9:
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[6]]);
@@ -1788,7 +1788,7 @@ void DrawInterfaceItems(void)
 						break;
 					}
 					bodyValue = (s16)func_80071760_41C10(StoreCurrentLevelStatsAndGetTotalScore());
-					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->unk1E + bodyValue + 0x2C, StoreCurrentLevelStatsAndGetTotalScore());
+					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + bodyValue + 0x2C, StoreCurrentLevelStatsAndGetTotalScore());
 					break;
 				case 0x44:
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[38]]);
@@ -2099,13 +2099,13 @@ void DrawInterfaceItems(void)
 					break;
 				}
 			}
-			temp_v0_16 = var_s4->unk12;
-			temp_v0_16 += var_s4->unk14;
+			temp_v0_16 = var_s4->transitionProgress;
+			temp_v0_16 += var_s4->transitionStep;
 			if (temp_v0_16 >= 0x10000)
 			{
-				var_s4->unk14 = 0;
-				var_s4->unk12 = 0xFFFF;
-				if (var_s4->unk16 == 4)
+				var_s4->transitionStep = 0;
+				var_s4->transitionProgress = 0xFFFF;
+				if (var_s4->windowState == 4)
 				{
 					func_80070970_40E20(var_s4, 1);
 				}
@@ -2113,14 +2113,14 @@ void DrawInterfaceItems(void)
 			}
 			else if (temp_v0_16 <= 0)
 			{
-				var_s4->unk14 = 0;
-				var_s4->unk12 = 0;
-				var_s4->unk16 = 0;
+				var_s4->transitionStep = 0;
+				var_s4->transitionProgress = 0;
+				var_s4->windowState = 0;
 				continue;
 			}
 			else
 			{
-				var_s4->unk12 = (u16)temp_v0_16;
+				var_s4->transitionProgress = (u16)temp_v0_16;
 			}
 		}
 	} while (var_s4++, var_s0--);
@@ -2548,10 +2548,10 @@ s16 ShowSelectSlotScreen(void) {
 	if (result) {}
 	func_8007166C_41B1C();
 
-	D_800909B0[2].unk1C = 0;
-	D_800909B0[3].unk1C = 0;
-	D_800909B0[4].unk1C = 0;
-	D_800909B0[D_800D74A4].unk1C = 1;
+	D_800909B0[2].itemState = 0;
+	D_800909B0[3].itemState = 0;
+	D_800909B0[4].itemState = 0;
+	D_800909B0[D_800D74A4].itemState = 1;
 
 	if (D_80094900) { saveFile = 3; } else { saveFile = 3; }
 	if (saveFile--) {
@@ -2656,7 +2656,7 @@ s32 ShowLanguageSelectScreen(void) {
 		D_800D74A4 = 0x56;
 	}
 	D_800D74A6 = D_800D74A4;
-	D_800909B0[D_800D74A4].unk1C = 1;
+	D_800909B0[D_800D74A4].itemState = 1;
 	func_800132CC_13ECC();
 	do {
 		if (frames < 0x3E8U) {
@@ -3227,11 +3227,11 @@ s32 ShowSaveSlotDetailsScreen(void) {
 				missionEntry = GetInterfaceItemById(0x39);
 				missionEntry->unk4 = missionEntry->yCoord;
 				missionEntry->yCoord = *((s16*) ((u8*) selectedFileData + 0x30)) * 4;
-				missionEntry->unk16 = 4;
-				missionEntry->unk1C = 1;
-				missionEntry->unk28 = -1;
-				missionEntry->unk12 = 0;
-				missionEntry->unk14 = 0x400;
+				missionEntry->windowState = 4;
+				missionEntry->itemState = 1;
+				missionEntry->fadeAlpha = -1;
+				missionEntry->transitionProgress = 0;
+				missionEntry->transitionStep = 0x400;
 				D_800D6D8C = 1;
 				D_800D74AA = D_80047F84 + 2;
 			}
@@ -3464,7 +3464,7 @@ s32 func_80078110_485C0(void) {
 	}
 
 	D_800D74A6 = D_800D74A4;
-	D_800909B0[D_800D74A4].unk1C = 1;
+	D_800909B0[D_800D74A4].itemState = 1;
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3561,7 +3561,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 	AddInterfaceItem(0x32);
 	func_80070BD8_41088(0x16, 0x2F);
 	DisableInterfaceItemRange(0x30, 0x31);
-	D_800909B0[22].unk1C = 1;
+	D_800909B0[22].itemState = 1;
 
 	while (state == 1) {
 		InterfaceItem *entry;
@@ -3601,8 +3601,8 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					}
 
 					entry = GetInterfaceItemById(0x30);
-					entry->unk12 = 0x36B0;
-					entry->unk14 = 0x100;
+					entry->transitionProgress = 0x36B0;
+					entry->transitionStep = 0x100;
 					func_800153D8_15FD8(0xCB);
 					break;
 
@@ -3633,8 +3633,8 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					}
 
 					entry = GetInterfaceItemById(D_800D74A4);
-					entry->unk12 = 0x36B0;
-					entry->unk14 = 0x100;
+					entry->transitionProgress = 0x36B0;
+					entry->transitionStep = 0x100;
 					func_800153D8_15FD8(0xCB);
 					break;
 				}
@@ -3669,9 +3669,9 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 			D_800909B0[50].xCoord = 0xA0 - (textWidth >> 1);
 			D_800909B0[50].unkC = textWidth;
 
-			GetInterfaceItemById(0x32)->unk16 = 0;
+			GetInterfaceItemById(0x32)->windowState = 0;
 			AddInterfaceItem(0x32);
-			GetInterfaceItemById(0x32)->unk28 = 0x64;
+			GetInterfaceItemById(0x32)->fadeAlpha = 0x64;
 		}
 
 		func_80075D58_46208(0);
@@ -5641,7 +5641,7 @@ s32 ShowInventoryScreen(void) {
 					AddInterfaceItem(0x4D);
 					AddInterfaceItem(0x4B);
 					D_800D74A4 = 0x4B;
-					GetInterfaceItemById(0x48)->unk1C = 2;
+					GetInterfaceItemById(0x48)->itemState = 2;
 					func_800153D8_15FD8(0xC8);
 					break;
 
@@ -5651,7 +5651,7 @@ s32 ShowInventoryScreen(void) {
 					func_800708B8_40D68(0x4A);
 					AddInterfaceItem(0x4E);
 					AddInterfaceItem(0x4C);
-					GetInterfaceItemById(0x49)->unk1C = 2;
+					GetInterfaceItemById(0x49)->itemState = 2;
 					D_800D74A4 = 0x4C;
 					func_800153D8_15FD8(0xC8);
 					break;
@@ -5663,7 +5663,7 @@ s32 ShowInventoryScreen(void) {
 					AddInterfaceItem(0x49);
 					AddInterfaceItem(0x4A);
 					D_800D74A4 = 0x48;
-					GetInterfaceItemById(0x48)->unk1C = 1;
+					GetInterfaceItemById(0x48)->itemState = 1;
 					selection = 0;
 					func_800153D8_15FD8(0xC8);
 					break;
@@ -5675,7 +5675,7 @@ s32 ShowInventoryScreen(void) {
 					AddInterfaceItem(0x48);
 					AddInterfaceItem(0x4A);
 					D_800D74A4 = 0x49;
-					GetInterfaceItemById(0x49)->unk1C = 1;
+					GetInterfaceItemById(0x49)->itemState = 1;
 					selection = 0;
 					func_800153D8_15FD8(0xC8);
 					break;

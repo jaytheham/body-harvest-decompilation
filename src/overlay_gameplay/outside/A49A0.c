@@ -820,7 +820,7 @@ void func_80097994_A6944(void) {
 
 	translation[0] = 0;
 	translation[2] = 0;
-	translation[1] = (s32)(D_80157600.channels[0].unkC * 65536.0f);
+	translation[1] = (s32)(D_80157600.channels[0].posY * 65536.0f);
 	mapPos[0] = D_80157600.channels[0].unk2 << 3;
 	mapPos[1] = D_80157600.channels[0].unk4 << 3;
 	mapPos[2] = D_80157600.channels[0].unk0 << 3;

@@ -1412,7 +1412,7 @@ void func_802D72C4_2B96F4(s32 arg0, s32 arg1, s32 arg2) {
 		alienInstances[alienId].unk0 = arg0;
 		alienInstances[alienId].unk4 = arg1;
 
-		sp1C.unk0 = 3;
+		sp1C.triggerType = 3;
 		sp1C.unk8 = alienId;
 		sp1C.unk9 = arg2;
 		sp1C.unkC = func_802D72A0_2B96D0;
@@ -1531,7 +1531,7 @@ void func_802D769C_2B9ACC(void) {
 			alienInstances[alienId].targetX = buildingInstances[0x96].xCoord;
 			alienInstances[alienId].targetZ = buildingInstances[0x96].zCoord;
 			sp48.unkC = func_802D7680_2B9AB0;
-			sp48.unk0 = 3;
+			sp48.triggerType = 3;
 			sp48.unk8 = alienId;
 			AddTrigger(&sp48);
 		}

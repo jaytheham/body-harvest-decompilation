@@ -6016,9 +6016,9 @@ f32 func_80070448_158508(void) {
 void func_80070464_158524(s32 *arg0, s32 *arg1, s32 arg2)
 {
 	u8 temp_v0;
-	temp_v0 = D_800E66A8[arg2].unk0;
-	*arg0 = D_800E66A8[arg2].unk2;
-	*arg1 = D_800E66A8[arg2].unk6;
+	temp_v0 = D_800E66A8[arg2].typeIndex;
+	*arg0 = D_800E66A8[arg2].positionX;
+	*arg1 = D_800E66A8[arg2].positionZ;
 	switch (D_800E66A8[arg2].unk8)
 	{
 	case 0:
@@ -6094,7 +6094,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 			// 010 Facing back
 			// Last 5 are object id
 
-			D_800E66A8[i].unk0 = objectType;
+			D_800E66A8[i].typeIndex = objectType;
 			D_800E66A8[i].unk8 = (D_800E65E8->objectType[roomIndex] & 0x60) >> 5;
 			roomX = D_800E65E8->objectCellX[roomIndex];
 			roomY = D_800E65E8->objectCellY[roomIndex];
@@ -6102,53 +6102,53 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 			D_800E66A8[i].unk2D = D_800E65E8->objectRoomId[roomIndex];
 			D_800E66A8[i].unkC = 0;
 			D_800E66A8[i].unkE = -1;
-			D_800E66A8[i].unk2E &= ~1;
+			D_800E66A8[i].visitFlags &= ~1;
 
 			interiorId = buildingInteriorToLoadId;
 
 			if (D_80047F40[interiorId / 32] & (1 << (interiorId % 32))) {
 				if (D_80047D40[interiorId] & (1 << i)) {
-					D_800E66A8[i].unk2E |= 1;
+					D_800E66A8[i].visitFlags |= 1;
 					D_800E66A8[i].unkC = (u16)D_800E65BC[objectType].unk16;
 				}
 			} else if (D_800E65E8->objectType[roomIndex] & 0x80) {
-				D_800E66A8[i].unk2E |= 1;
+				D_800E66A8[i].visitFlags |= 1;
 			}
 			roomId = D_800E66A8[i].unk2D & 0x3F;
 
 			if (D_800E65BC[objectType].unk40 & 0xE0000) {
 				func_80070F7C_15903C(0, (u8)objectType, i);
 				if (D_800E65BC[objectType].unk40 & 0x80000) {
-					D_800E66A8[i].unk2E |= 1;
-					D_800E66A8[i].unk2E |= 2;
+					D_800E66A8[i].visitFlags |= 1;
+					D_800E66A8[i].visitFlags |= 2;
 				} else {
 					if ((roomId < 0x38) && (roomId != 0)) {
 						if ((func_8000726C_7E6C((u64)roomId) != 0) && (D_800E66A8[i].unk2D & 0x40)) {
-							D_800E66A8[i].unk2E |= 1;
+							D_800E66A8[i].visitFlags |= 1;
 						} else {
-							D_800E66A8[i].unk2E &= ~1;
+							D_800E66A8[i].visitFlags &= ~1;
 						}
 					}
-					if (D_800E66A8[i].unk2E & 1) {
+					if (D_800E66A8[i].visitFlags & 1) {
 						func_800072CC_7ECC((u64)roomId);
 						if (D_800E65BC[objectType].unk40 & 0x20000) {
-							D_800E66A8[i].unk2E |= 2;
+							D_800E66A8[i].visitFlags |= 2;
 						}
 					} else if (D_800E65BC[objectType].unk40 & 0x40000) {
-						D_800E66A8[i].unk2E |= 2;
+						D_800E66A8[i].visitFlags |= 2;
 					}
 				}
 			} else {
 				if ((roomId < 0x38) && (roomId != 0)) {
 					if (func_8000726C_7E6C((u64)roomId) != 0) {
 						if (D_800E66A8[i].unk2D & 0x40) {
-							D_800E66A8[i].unk2E |= 1;
+							D_800E66A8[i].visitFlags |= 1;
 						}
 					} else {
-					D_800E66A8[i].unk2E &= ~1;
+					D_800E66A8[i].visitFlags &= ~1;
 					}
 				}
-				if (D_800E66A8[i].unk2E & 1) {
+				if (D_800E66A8[i].visitFlags & 1) {
 					func_800072CC_7ECC((u64)roomId);
 					func_80070F7C_15903C(D_800E65BC[objectType].unk1E, objectType, i);
 				} else {
@@ -6161,40 +6161,40 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
 				switch (D_800E66A8[i].unk8) {
 				case 0:
-					D_800E66A8[i].unk2 = ((s32)D_800E65BC[objectType].unk18 / 2) + ((s8)roomX * 0x60) + 0x60;
-					D_800E66A8[i].unk6 = ((s32)D_800E65BC[objectType].unk1A / 2) + ((s8)roomY * 0x60) + 0x60;
+					D_800E66A8[i].positionX = ((s32)D_800E65BC[objectType].width / 2) + ((s8)roomX * 0x60) + 0x60;
+					D_800E66A8[i].positionZ = ((s32)D_800E65BC[objectType].depth / 2) + ((s8)roomY * 0x60) + 0x60;
 					break;
 				case 1:
-					D_800E66A8[i].unk2 = ((s32)D_800E65BC[objectType].unk1A / 2) + ((s8)roomX * 0x60) + 0x60;
-					D_800E66A8[i].unk6 = ((s32)D_800E65BC[objectType].unk18 / 2) + (roomY * 0x60) + 0x60;
+					D_800E66A8[i].positionX = ((s32)D_800E65BC[objectType].depth / 2) + ((s8)roomX * 0x60) + 0x60;
+					D_800E66A8[i].positionZ = ((s32)D_800E65BC[objectType].width / 2) + (roomY * 0x60) + 0x60;
 					break;
 				case 2:
-					D_800E66A8[i].unk2 = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].unk18 / 2) + 0xC0;
-					D_800E66A8[i].unk6 = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].unk1A / 2) + 0xC0;
+					D_800E66A8[i].positionX = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].width / 2) + 0xC0;
+					D_800E66A8[i].positionZ = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].depth / 2) + 0xC0;
 					break;
 				case 3:
-					D_800E66A8[i].unk2 = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].unk1A / 2) + 0xC0;
-					D_800E66A8[i].unk6 = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].unk18 / 2) + 0xC0;
+					D_800E66A8[i].positionX = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].depth / 2) + 0xC0;
+					D_800E66A8[i].positionZ = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].width / 2) + 0xC0;
 					break;
 				}
 				break;
 
 			case 29:
-				D_800E66A8[i].unk2 = roomX + 1;
-				D_800E66A8[i].unk6 = roomY + 1;
+				D_800E66A8[i].positionX = roomX + 1;
+				D_800E66A8[i].positionZ = roomY + 1;
 				D_800E66A8[i].unk4 = 0;
 				break;
 
 			case 31:
 				D_800E6630 = (buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C;
-				D_800E66A8[i].unk2 = (roomX * 8) + 0x60;
+				D_800E66A8[i].positionX = (roomX * 8) + 0x60;
 				D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
-				D_800E66A8[i].unk6 = (roomY * 8) + 0x60;
+				D_800E66A8[i].positionZ = (roomY * 8) + 0x60;
 
-				D_800E65BC[objectType].unk18 = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].width;
-				D_800E65BC[objectType].unk1A = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
+				D_800E65BC[objectType].width = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].width;
+				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
-				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].unk2, D_800E66A8[i].unk6);
+				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
 				func_8007F668_167728((u8)currentLevel, D_800E6633);
 				break;
 
@@ -6207,7 +6207,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				if (D_800E65BC[objectType].unk40 & 8) {
 					if (D_800E65BC[objectType].unk40 & 0x80) {
 						D_800E6610++;
-						if (D_800E66A8[i].unk2E & 1) {
+						if (D_800E66A8[i].visitFlags & 1) {
 							D_800E6614++;
 							if (D_800E65BC[objectType].unk40 & 0x40) {
 								D_800E6604++;
@@ -6215,7 +6215,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 						}
 					} else {
 						D_800E6600++;
-						if (D_800E66A8[i].unk2E & 1) {
+						if (D_800E66A8[i].visitFlags & 1) {
 							D_800E65FC++;
 							if (D_800E65BC[objectType].unk40 & 0x40) {
 								D_800E6604++;
@@ -6225,23 +6225,23 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				}
 
 				if (D_800E65BC[objectType].unk40 & 0x80000000) {
-				D_800E66A8[i].unk2 = ((s8)roomX * 0x60) + 0x90;
+				D_800E66A8[i].positionX = ((s8)roomX * 0x60) + 0x90;
 					D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
-				D_800E66A8[i].unk6 = ((s8)roomY * 0x60) + 0x90;
+				D_800E66A8[i].positionZ = ((s8)roomY * 0x60) + 0x90;
 				} else {
-					D_800E66A8[i].unk2 = (roomX * 8) + 0x60;
+					D_800E66A8[i].positionX = (roomX * 8) + 0x60;
 					D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
-					D_800E66A8[i].unk6 = (roomY * 8) + 0x60;
+					D_800E66A8[i].positionZ = (roomY * 8) + 0x60;
 				}
 
-				osSyncPrintf("Object in the house:%d, x = %d, z = %d\n", objectType, D_800E66A8[i].unk2, D_800E66A8[i].unk6);
+				osSyncPrintf("Object in the house:%d, x = %d, z = %d\n", objectType, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
 				break;
 			}
 
 			if (D_800E65BC[objectType].unk40 & 0x40000000) {
 				func_8007774C_15F80C(i, objectType);
 			}
-			if (D_800E66A8[i].unk2E & 1) {
+			if (D_800E66A8[i].visitFlags & 1) {
 				if (!(D_800E65BC[objectType].unk40 & 0xE0000) && (D_800E65BC[objectType].unk40 & 0x20000000)) {
 					func_8007774C_15F80C(i, objectType);
 				}
@@ -6682,35 +6682,35 @@ void func_80071F08_159FC8(void) {
 		s32 value;
 
 		D_800E65A8 = 1;
-		value = D_800E66A8[D_800E65EC].unk0;
+		value = D_800E66A8[D_800E65EC].typeIndex;
 
 		switch (D_800E66A8[D_800E65EC].unk8) {
 			case 0:
 				D_800E6A78.unkE = 0x4000;
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX;
 				
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6 + (D_800E65BC[value].unk1A / 2) + 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ + (D_800E65BC[value].depth / 2) + 0xF;
 				break;
 
 			case 2:
 				D_800E6A78.unkE = -0x4000;
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX;
 				
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6 - (D_800E65BC[value].unk1A / 2) - 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ - (D_800E65BC[value].depth / 2) - 0xF;
 				break;
 
 			case 1:
 				D_800E6A78.unkE = 0;
 				
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2 + (D_800E65BC[value].unk1A / 2) + 0xF;
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX + (D_800E65BC[value].depth / 2) + 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
 				break;
 
 			case 3:
 				D_800E6A78.unkE = -0x8000;
 				
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2 - (D_800E65BC[value].unk1A / 2) - 0xF;
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX - (D_800E65BC[value].depth / 2) - 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
 				break;
 		}
 	} else {
@@ -7135,11 +7135,11 @@ void func_80073058_15B118(void)
 	s32 entryIdx;
 	for (i = 0; i < D_800E668C; i++)
 	{
-		entryIdx = D_800E66A8[i].unk0;
-		if (((D_800E66A8[i].unk2E & 1) || (D_800E65BC[entryIdx].unk40 & 0x40000000)) &&
+		entryIdx = D_800E66A8[i].typeIndex;
+		if (((D_800E66A8[i].visitFlags & 1) || (D_800E65BC[entryIdx].unk40 & 0x40000000)) &&
 			(D_800E65BC[entryIdx].unk40 & 0x20000000))
 		{
-			D_800E66A8[i].unk2E &= -2;
+			D_800E66A8[i].visitFlags &= -2;
 			func_80077A5C_15FB1C(i, entryIdx);
 		}
 	}
@@ -7150,11 +7150,11 @@ void func_8007313C_15B1FC(void) {
 	s32 i;
 	u8 type;
 	for (i = 0; i < D_800E668C; i++) {
-		type = D_800E66A8[i].unk0;
+		type = D_800E66A8[i].typeIndex;
 		if (D_800E65BC[type].unk44 & 2) {
-			D_800E66A8[i].unk2E &= ~1;
+			D_800E66A8[i].visitFlags &= ~1;
 		}
-		if (D_800E66A8[i].unk2E & 1) {
+		if (D_800E66A8[i].visitFlags & 1) {
 			D_80047D40[buildingInteriorToLoadId] |= 1 << i;
 		} else {
 			D_80047D40[buildingInteriorToLoadId] &= ~(1 << i);
@@ -7231,7 +7231,7 @@ void func_8007356C_15B62C(void) {
 		D_80047B70.objects[i].unk10 = D_800E66A8[i].unk24;
 		D_80047B70.objects[i].unk14 = D_800E66A8[i].unk28;
 		D_80047B70.objects[i].unk18 = (u16)D_800E66A8[i].unk10;
-		D_80047B70.objects[i].unk19 = D_800E66A8[i].unk2E;
+		D_80047B70.objects[i].unk19 = D_800E66A8[i].visitFlags;
 	}
 
 	D_80047B70.unk1C4 = D_800E6A78.unkE;
@@ -7899,7 +7899,7 @@ void func_80074D98_15CE58(s32 arg0) {
 		return;
 	}
 
-	if ((D_800E66A8[arg0].unk0 != 0x18) || (buildingInteriorToLoadId != 0x20)) {
+	if ((D_800E66A8[arg0].typeIndex != 0x18) || (buildingInteriorToLoadId != 0x20)) {
 		return;
 	}
 
@@ -7907,8 +7907,8 @@ void func_80074D98_15CE58(s32 arg0) {
 		return;
 	}
 
-	tempX = D_800E66A8[arg0].unk2 - 0x60;
-	tempZ = D_800E66A8[arg0].unk6 - 0x60;
+	tempX = D_800E66A8[arg0].positionX - 0x60;
+	tempZ = D_800E66A8[arg0].positionZ - 0x60;
 	y = (s32) ((f32) (D_800E66A8[arg0].unk4 - 0x60) + D_800E66A8[arg0].unk24 + 165.0f);
 
 	D_8008DE50_175F10.room.torchHandles[0] = func_80084EEC_16CFAC((s16) (tempX + 0x14), y, (s16) (tempZ + 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
@@ -7941,20 +7941,20 @@ void func_80074FF0_15D0B0(void) {
 	for (i = 0; i < D_800E668C; i++) {
 		angleDivisor = 180.0;
 		entry = &D_800E66A8[i];
-		objectIndex = entry->unk0;
+		objectIndex = entry->typeIndex;
 		if (D_800E65BC[objectIndex].unk44 & 1) {
 			displayList = D_800E65BC[objectIndex].unk0;
-			width = D_800E65BC[objectIndex].unk18;
-			depth = D_800E65BC[objectIndex].unk1A;
+			width = D_800E65BC[objectIndex].width;
+			depth = D_800E65BC[objectIndex].depth;
 			if (depth < width) {
 				halfDimension = width / halfDivisor;
 			} else {
 				halfDimension = depth / halfDivisor;
 			}
 			if (func_8007C428_1644E8(
-					entry->unk2 - 0x60,
+					entry->positionX - 0x60,
 					entry->unk4,
-					entry->unk6 - 0x60,
+					entry->positionZ - 0x60,
 					halfDimension * radiusScale,
 					D_8008DDF4_175EB4,
 					D_8008DDF8_175EB8,
@@ -7965,9 +7965,9 @@ void func_80074FF0_15D0B0(void) {
 					rotation[0] = entry->unk8 << 0xE;
 					rotation[1] = 0;
 					rotation[2] = 0;
-					position[0] = (entry->unk2 - 0x60) << 0x10;
+					position[0] = (entry->positionX - 0x60) << 0x10;
 					position[1] = entry->unk4 << 0x10;
-					position[2] = (entry->unk6 - 0x60) << 0x10;
+					position[2] = (entry->positionZ - 0x60) << 0x10;
 					scale[0] = 0x40;
 					scale[1] = 0x40;
 					scale[2] = 0x40;
@@ -7979,13 +7979,13 @@ void func_80074FF0_15D0B0(void) {
 					position[5] = entry->unk28 * positionScale;
 					scale[3] = 0x100; scale[4] = 0x100; scale[5] = 0x100;
 					func_80076A58_15EB18(1, rotation, position, scale, displayList);
-				} else if (((D_800E65BC[objectIndex].unk40 & 0x04000000) && (entry->unk2E & 1)) ||
-						((D_800E65BC[objectIndex].unk40 & 0x08000000) && !(entry->unk2E & 1))) {
+				} else if (((D_800E65BC[objectIndex].unk40 & 0x04000000) && (entry->visitFlags & 1)) ||
+						((D_800E65BC[objectIndex].unk40 & 0x08000000) && !(entry->visitFlags & 1))) {
 					func_800773F4_15F4B4(
 						displayList,
-						(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+						(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 						(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-						(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+						(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 						0, entry->unk8 << 0xE, 0, D_8005BB38++, 0, 0x40);
 					func_800773F4_15F4B4(
 						D_800E65BC[objectIndex].unk4,
@@ -7997,9 +7997,9 @@ void func_80074FF0_15D0B0(void) {
 				} else {
 					func_800773F4_15F4B4(
 						displayList,
-						(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+						(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 						(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-						(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+						(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 						(s16)((entry->unk14 * angleScale) / angleDivisor),
 						(entry->unk8 << 0xE) + (s16)((entry->unk18 * angleScale) / angleDivisor),
 						(s16)((entry->unk1C * angleScale) / angleDivisor),
@@ -8065,31 +8065,31 @@ void func_8007568C_15D74C(void) {
 	for (i = 0; i < D_800E668C; i++) {
 		angleDivisor = 180.0;
 		entry = &D_800E66A8[i];
-		objIdx = entry->unk0;
+		objIdx = entry->typeIndex;
 
 		if (!(D_800E65BC[objIdx].unk44 & 1)) {
 			if (objIdx == 0x1F) {
-				dimX = D_800E65BC[objIdx].unk18;
-				dimZ = D_800E65BC[objIdx].unk1A;
+				dimX = D_800E65BC[objIdx].width;
+				dimZ = D_800E65BC[objIdx].depth;
 				halfDim = (dimZ < dimX) ? (s32)(dimX / halfDivisor) : (s32)(dimZ / halfDivisor);
-				if (func_8007C428_1644E8(entry->unk2 - 0x60, entry->unk4, entry->unk6 - 0x60,
+				if (func_8007C428_1644E8(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60,
 					halfDim * radiusScale, D_8008DDF4_175EB4, D_8008DDF8_175EB8,
 					D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), 0x238E)) {
-					DrawNpc(entry->unk2 - 0x60, entry->unk4, entry->unk6 - 0x60, entry->unk8 << 0xE);
+					DrawNpc(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60, entry->unk8 << 0xE);
 				}
 			} else {
-				if ((D_800E65BC[objIdx].unk40 & 0x10000000) && (entry->unk2E & 1)) {
+				if ((D_800E65BC[objIdx].unk40 & 0x10000000) && (entry->visitFlags & 1)) {
 					variant = D_800E65BC[objIdx].unk4;
 				} else {
 					variant = D_800E65BC[objIdx].unk0;
 				}
 
 				if (variant != NULL) {
-					dimX = D_800E65BC[objIdx].unk18;
-					dimZ = D_800E65BC[objIdx].unk1A;
+					dimX = D_800E65BC[objIdx].width;
+					dimZ = D_800E65BC[objIdx].depth;
 					halfDim = (dimZ < dimX) ? (s32)(dimX / halfDivisor) : (s32)(dimZ / halfDivisor);
 
-					if (func_8007C428_1644E8(entry->unk2 - 0x60, entry->unk4, entry->unk6 - 0x60,
+					if (func_8007C428_1644E8(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60,
 						halfDim * radiusScale, D_8008DDF4_175EB4, D_8008DDF8_175EB8,
 						D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), 0x238E)) {
 						if (objIdx == 0x1E) {
@@ -8100,9 +8100,9 @@ void func_8007568C_15D74C(void) {
 
 							func_800773F4_15F4B4(
 								variant,
-								(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+								(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 								(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-								(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+								(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 								0,
 								entry->unk8 << 0xE,
 								0,
@@ -8116,9 +8116,9 @@ void func_8007568C_15D74C(void) {
 							rotation[0] = entry->unk8 << 0xE;
 							rotation[1] = 0;
 							rotation[2] = 0;
-							position[0] = (entry->unk2 - 0x60) << 0x10;
+							position[0] = (entry->positionX - 0x60) << 0x10;
 							position[1] = entry->unk4 << 0x10;
-							position[2] = (entry->unk6 - 0x60) << 0x10;
+							position[2] = (entry->positionZ - 0x60) << 0x10;
 							scale[0] = 0x40;
 							scale[1] = 0x40;
 							scale[2] = 0x40;
@@ -8130,13 +8130,13 @@ void func_8007568C_15D74C(void) {
 							position[5] = (s32)(entry->unk28 * positionScale);
 							scale[3] = 0x100; scale[4] = 0x100; scale[5] = 0x100;
 							func_80076A58_15EB18(1, rotation, position, scale, variant);
-						} else if (((D_800E65BC[objIdx].unk40 & 0x04000000) && (entry->unk2E & 1)) ||
-								   ((D_800E65BC[objIdx].unk40 & 0x08000000) && !(entry->unk2E & 1))) {
+						} else if (((D_800E65BC[objIdx].unk40 & 0x04000000) && (entry->visitFlags & 1)) ||
+								   ((D_800E65BC[objIdx].unk40 & 0x08000000) && !(entry->visitFlags & 1))) {
 							func_800773F4_15F4B4(
 								variant,
-								(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+								(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 								(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-								(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+								(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 								0,
 								entry->unk8 << 0xE,
 								0,
@@ -8152,9 +8152,9 @@ void func_8007568C_15D74C(void) {
 						} else {
 							func_800773F4_15F4B4(
 								variant,
-								(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+								(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 								(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-								(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+								(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 								(s16)((entry->unk14 * angleScale) / angleDivisor),
 								(entry->unk8 << 0xE) + (s16)((entry->unk18 * angleScale) / angleDivisor),
 								(s16)((entry->unk1C * angleScale) / angleDivisor),
@@ -8221,9 +8221,9 @@ void func_80076538_15E5F8(s32 arg0) {
 	u8 temp_a2;
 
 	temp_v0 = &D_800E66A8[arg0];
-	temp_a2 = temp_v0->unk0;
-	var_v1 = temp_v0->unk2;
-	var_t0 = temp_v0->unk6;
+	temp_a2 = temp_v0->typeIndex;
+	var_v1 = temp_v0->positionX;
+	var_t0 = temp_v0->positionZ;
 
 	switch (temp_v0->unk8) {
 		case 0:
@@ -8266,40 +8266,40 @@ void func_80076678_15E738(s32 arg0) {
 	s32 sp38;
 	s32 objIdx;
 
-	objIdx = D_800E66A8[arg0].unk0;
-	temp_t0 = D_800E66A8[arg0].unk2;
-	temp_t1 = D_800E66A8[arg0].unk6;
+	objIdx = D_800E66A8[arg0].typeIndex;
+	temp_t0 = D_800E66A8[arg0].positionX;
+	temp_t1 = D_800E66A8[arg0].positionZ;
 
 	switch (D_800E66A8[arg0].unk8) {
 		case 0:
-			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk18;
-			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp44 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk36;
-			sp40 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk38;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp44 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
+			sp40 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
 			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
 			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
 			break;
 		case 1:
-			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk18;
-			sp44 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk38;
-			sp40 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk36;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp44 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
+			sp40 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
 			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
 			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
 			break;
 		case 2:
-			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk18;
-			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp44 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk36;
-			sp40 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk38;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp44 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
+			sp40 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
 			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
 			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
 			break;
 		case 3:
-			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk18;
-			sp44 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk38;
-			sp40 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk36;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp44 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
+			sp40 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
 			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
 			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
 			break;
@@ -8326,37 +8326,37 @@ void func_800768B8_15E978(s32 arg0) {
 	RoomObjectType *temp_v0;
 	s32 objIdx;
 
-	objIdx = D_800E66A8[arg0].unk0;
+	objIdx = D_800E66A8[arg0].typeIndex;
 	temp_v0 = &((RoomObjectType *)(s32)D_800E65BC)[objIdx];
-	temp_a3 = temp_v0->unk1A;
+	temp_a3 = temp_v0->depth;
 	temp_t0 = temp_v0->unk32;
 	temp_t1 = temp_v0->unk34;
 
 	switch (D_800E66A8[arg0].unk8) {
 		case 0:
-			sp34 = D_800E66A8[arg0].unk2 + temp_t0;
-			sp30 = D_800E66A8[arg0].unk6 + ((s32) temp_a3 / 2) + 0xF;
+			sp34 = D_800E66A8[arg0].positionX + temp_t0;
+			sp30 = D_800E66A8[arg0].positionZ + ((s32) temp_a3 / 2) + 0xF;
 			sp2C = temp_t1;
 			sp28 = 0xF;
 			break;
 
 		case 1:
-			sp30 = D_800E66A8[arg0].unk6 - temp_t0;
-			sp34 = D_800E66A8[arg0].unk2 + ((s32) temp_a3 / 2) + 0xF;
+			sp30 = D_800E66A8[arg0].positionZ - temp_t0;
+			sp34 = D_800E66A8[arg0].positionX + ((s32) temp_a3 / 2) + 0xF;
 			sp2C = 0xF;
 			sp28 = temp_t1;
 			break;
 
 		case 2:
-			sp34 = D_800E66A8[arg0].unk2 - temp_t0;
+			sp34 = D_800E66A8[arg0].positionX - temp_t0;
 			sp2C = temp_t1;
-			sp30 = (D_800E66A8[arg0].unk6 - ((s32) temp_a3 / 2)) - 0xF;
+			sp30 = (D_800E66A8[arg0].positionZ - ((s32) temp_a3 / 2)) - 0xF;
 			sp28 = 0xF;
 			break;
 
 		case 3:
-			sp30 = D_800E66A8[arg0].unk6 + temp_t0;
-			sp34 = (D_800E66A8[arg0].unk2 - ((s32) temp_a3 / 2)) - 0xF;
+			sp30 = D_800E66A8[arg0].positionZ + temp_t0;
+			sp34 = (D_800E66A8[arg0].positionX - ((s32) temp_a3 / 2)) - 0xF;
 			sp2C = 0xF;
 			sp28 = temp_t1;
 			break;
@@ -8622,15 +8622,15 @@ void func_800773F4_15F4B4(Gfx *arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16
 void func_800774E0_15F5A0(s32 arg0, f32 *arg1, f32 *arg2) {
 	s32 objIndex;
 
-	objIndex = D_800E66A8[arg0].unk0;
+	objIndex = D_800E66A8[arg0].typeIndex;
 	if ((D_800E66A8[arg0].unk8 == 0) || (D_800E66A8[arg0].unk8 == 2)) {
-		*arg1 = D_800E65BC[objIndex].unk18;
-		*arg2 = D_800E65BC[objIndex].unk1A;
+		*arg1 = D_800E65BC[objIndex].width;
+		*arg2 = D_800E65BC[objIndex].depth;
 		return;
 	}
 
-	*arg1 = D_800E65BC[objIndex].unk1A;
-	*arg2 = D_800E65BC[objIndex].unk18;
+	*arg1 = D_800E65BC[objIndex].depth;
+	*arg2 = D_800E65BC[objIndex].width;
 }
 
 // AI - Spawns an NPC or object in a room based on type
@@ -8647,23 +8647,23 @@ void func_800775F0_15F6B0(s32 arg0, s32 arg1)
 	switch (D_800E66A8[arg0].unk8)
 	{
 	case 0:
-		var_t0 = D_800E66A8[arg0].unk2 + D_800E65BC[arg1].unkE;
-		var_t1 = D_800E66A8[arg0].unk6 + D_800E65BC[arg1].unk12;
+		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].unkE;
+		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].unk12;
 		break;
 
 	case 1:
-		var_t0 = D_800E66A8[arg0].unk2 + D_800E65BC[arg1].unk12;
-		var_t1 = D_800E66A8[arg0].unk6 - D_800E65BC[arg1].unkE;
+		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].unk12;
+		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].unkE;
 		break;
 
 	case 2:
-		var_t0 = D_800E66A8[arg0].unk2 - D_800E65BC[arg1].unkE;
-		var_t1 = D_800E66A8[arg0].unk6 - D_800E65BC[arg1].unk12;
+		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].unkE;
+		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].unk12;
 		break;
 
 	case 3:
-		var_t0 = D_800E66A8[arg0].unk2 - D_800E65BC[arg1].unk12;
-		var_t1 = D_800E66A8[arg0].unk6 + D_800E65BC[arg1].unkE;
+		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].unk12;
+		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].unkE;
 		break;
 	}
 
@@ -8701,26 +8701,26 @@ void func_8007774C_15F80C(s32 arg0, s32 arg1) {
 
 	switch (entry->unk8) {
 		case 0:
-			x = D_800E65BC[arg1].unkE + entry->unk2;
-			z = D_800E65BC[arg1].unk12 + entry->unk6;
+			x = D_800E65BC[arg1].unkE + entry->positionX;
+			z = D_800E65BC[arg1].unk12 + entry->positionZ;
 			var_t2 = 1;
 			break;
 
 		case 1:
-			x = D_800E65BC[arg1].unk12 + entry->unk2;
-			z = entry->unk6 - D_800E65BC[arg1].unkE;
+			x = D_800E65BC[arg1].unk12 + entry->positionX;
+			z = entry->positionZ - D_800E65BC[arg1].unkE;
 			var_t3 = 1;
 			break;
 
 		case 2:
-			x = entry->unk2 - D_800E65BC[arg1].unkE;
-			z = entry->unk6 - D_800E65BC[arg1].unk12;
+			x = entry->positionX - D_800E65BC[arg1].unkE;
+			z = entry->positionZ - D_800E65BC[arg1].unk12;
 			var_t2 = -1;
 			break;
 
 		case 3:
-			x = entry->unk2 - D_800E65BC[arg1].unk12;
-			z = D_800E65BC[arg1].unkE + entry->unk6;
+			x = entry->positionX - D_800E65BC[arg1].unk12;
+			z = D_800E65BC[arg1].unkE + entry->positionZ;
 			var_t3 = -1;
 			break;
 	}
@@ -8787,7 +8787,7 @@ void func_80077A5C_15FB1C(s32 arg0, s32 arg1) {
 
 // AI - Spawns or despawns room objects based on visit flag
 void func_80077B40_15FC00(s32 arg0, s32 arg1) {
-	if (D_800E66A8[arg0].unk2E & 1) {
+	if (D_800E66A8[arg0].visitFlags & 1) {
 		func_8007774C_15F80C(arg0, arg1);
 		return;
 	}
@@ -8835,7 +8835,7 @@ void func_80077B94_15FC54(void) {
 	if (D_800E668C > 0) {
 		room = D_800E66A8;
 		do {
-			typeId = room->unk0;
+			typeId = room->typeIndex;
 
 			eventId = room->unk2D & 0x3F;
 
@@ -8846,17 +8846,17 @@ void func_80077B94_15FC54(void) {
 
 					gridX = D_800E6AC4 / 96.0f;
 					gridZ = D_800E6ACC / 96.0f;
-					if ((gridX == room->unk2) && (gridZ == room->unk6)) {
+					if ((gridX == room->positionX) && (gridZ == room->positionZ)) {
 						if (room->unk2C != 0) {
 
-							if (!(room->unk2E & 1)) {
-								room->unk2E |= 1;
+							if (!(room->visitFlags & 1)) {
+								room->visitFlags |= 1;
 								D_800E662C = objectIndex;
 								func_8007A8AC_16296C(0);
 							}
 						}
 					} else {
-						room->unk2E &= ~1;
+						room->visitFlags &= ~1;
 					}
 				}
 				count = D_800E668C;
@@ -8871,20 +8871,20 @@ void func_80077B94_15FC54(void) {
 
 					if (func_8000726C_7E6C(eventId) != 0) {
 
-						if (!(room->unk2E & 1)) {
-							room->unk2E |= 1;
-							room->unk2E |= 2;
+						if (!(room->visitFlags & 1)) {
+							room->visitFlags |= 1;
+							room->visitFlags |= 2;
 						}
 					} else {
 
-						if (room->unk2E & 1) {
-							room->unk2E &= ~1;
-							room->unk2E |= 2;
+						if (room->visitFlags & 1) {
+							room->visitFlags &= ~1;
+							room->visitFlags |= 2;
 						}
 					}
 				}
 				objectBase = *catalog;
-				if (room->unk2E & 2) {
+				if (room->visitFlags & 2) {
 
 					if (!(objectBase[typeId].unk40 & 0x40000000)) {
 						if (objectBase[typeId].unk40 & 0x20000000) {
@@ -8898,7 +8898,7 @@ void func_80077B94_15FC54(void) {
 				objectEntry = (void *)objectBase[typeId].pad0;
 				objectBase = NULL;
 				if (objectEntry->unk40 & 0x7E00) {
-					if (room->unk2E & 1) {
+					if (room->visitFlags & 1) {
 
 						if (room->unk10 < objectEntry->unk1E) {
 							animationStep = objectEntry->unk20;
@@ -8994,9 +8994,9 @@ void func_80077B94_15FC54(void) {
 						}
 					} else {
 						if (objectEntry->unk40 & 0x80000) {
-							room->unk2E ^= 1;
+							room->visitFlags ^= 1;
 						}
-						if ((objectEntry->unk40 & 0x200000) && (room->unk2E & 1) && (room->unkE != -1)) {
+						if ((objectEntry->unk40 & 0x200000) && (room->visitFlags & 1) && (room->unkE != -1)) {
 							room->unkE = -1;
 						}
 						func_800787E8_1608A8(typeId, objectIndex); objectEntry = &(*catalog)[typeId];
@@ -9021,7 +9021,7 @@ void func_80077B94_15FC54(void) {
 						} else {
 							level = &currentLevel;
 							if (level) {}
-							if ((u8)(s8)room->unk2E & 1) {
+							if ((u8)(s8)room->visitFlags & 1) {
 								if (!(objectEntry->unk40 & 0x200000)) {
 									if ((*level != 1) || (D_800E66A4 != 3) || (entryOffset != 0x3F0)) {
 										func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
@@ -9036,7 +9036,7 @@ void func_80077B94_15FC54(void) {
 										func_800787E8_1608A8(typeId, objectIndex);
 										if (!((*catalog)[typeId].unk40 & 0x800000)) {
 											room->unkC = 0;
-											room->unk2E &= ~1;
+											room->visitFlags &= ~1;
 										}
 									}
 								}
@@ -9047,7 +9047,7 @@ void func_80077B94_15FC54(void) {
 								func_800787E8_1608A8(typeId, objectIndex);
 							}
 						}
-					} else if (room->unk2E & 2) {
+					} else if (room->visitFlags & 2) {
 						func_800153D8_15FD8(objectEntry->unk14);
 						func_800787E8_1608A8(typeId, objectIndex);
 					}
@@ -9055,7 +9055,7 @@ void func_80077B94_15FC54(void) {
 					func_800787E8_1608A8(typeId, objectIndex);
 				}
 				count = D_800E668C;
-				room->unk2E &= ~2;
+				room->visitFlags &= ~2;
 			}
 			objectIndex++;
 			room++;
@@ -9346,9 +9346,9 @@ void func_80078D68_160E28(void) {
 	temp_f22 = 32768.0;
 	temp_f20 = 180.0;
 	do {
-		temp_s6 = D_800E66A8[var_s3].unk0;
+		temp_s6 = D_800E66A8[var_s3].typeIndex;
 		if ((((D_800E65BC[temp_s6].unk44 & 4) != 0) || (isButtonNewlyPressed(0, 0x8000) != 0)) && (D_800E65A8 == 1)) {
-			if (D_800E66A8[var_s3].unk0 == 0x1F) {
+			if (D_800E66A8[var_s3].typeIndex == 0x1F) {
 				func_80078AD4_160B94(temp_s6);
 			}
 			temp_t4 = D_800E65BC[temp_s6].unk40 & 0x01000006;
@@ -9363,10 +9363,10 @@ void func_80078D68_160E28(void) {
 
 				case 2:
 					if (temp_f22 != temp_f20) {}
-					var_s1 = func_8007A168_162228(var_s3, D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6,
+					var_s1 = func_8007A168_162228(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
 						(s32)D_800E6A78.unk4C, (s32)D_800E6A78.unk54);
 					if (var_s1) {
-						var_s1 = func_8007C2D0_164390(D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6,
+						var_s1 = func_8007C2D0_164390(D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
 							(s32)D_800E6A78.unk4C, (s32)D_800E6A78.unk54,
 							D_800E6A78.unkE & 0xFFFF, 0x5555);
 					}
@@ -9387,7 +9387,7 @@ void func_80078D68_160E28(void) {
 			}
 			if (var_s1 != 0) {
 				temp_t4 = D_800E65BC[temp_s6].unk40;
-				if ((((temp_t4 & 0x800000) != 0) && ((D_800E66A8[var_s3].unk2E & 1) != 0)) ||
+				if ((((temp_t4 & 0x800000) != 0) && ((D_800E66A8[var_s3].visitFlags & 1) != 0)) ||
 					(((temp_t4 & 0x02000000) != 0) && ((((s32)(D_800E66A8[var_s3].unk2C & 0xFC)) >> 2) == 0))) {
 					osSyncPrintf("NO SEARCH\n");
 					func_800137E0();
@@ -9456,13 +9456,13 @@ void func_80078D68_160E28(void) {
 							var_v0 = D_800E66A4;
 							break;
 					}
-					func_8007D548_165608(var_s3, D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6, temp_s6, var_v0);
+					func_8007D548_165608(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ, temp_s6, var_v0);
 					return;
 				}
 				if ((D_800E65BC[temp_s6].unk44 & 4) == 0) {
 					D_800E662C = var_s3;
 					D_800E65A8 |= 4;
-					func_8007D548_165608(var_s3, D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6, temp_s6, D_800E66A4);
+					func_8007D548_165608(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ, temp_s6, D_800E66A4);
 				}
 				return;
 			}
@@ -9551,7 +9551,7 @@ void func_800794BC_16157C(void) {
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (temp_v0 & 0x200) {
 		temp_v1 = temp_s1 * 0x48;
@@ -9634,41 +9634,41 @@ void func_8007978C_16184C(void) {
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (temp_v0 & 0x200) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk18 -= 1;
+		temp_v0_2->width -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x100) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk18 += 1;
+		temp_v0_2->width += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x800) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk1A += 1;
+		temp_v0_2->depth += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x400) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk1A -= 1;
+		temp_v0_2->depth -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 	}
 }
 
@@ -9684,7 +9684,7 @@ void func_80079954_161A14(void) {
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (temp_v0 & 0x200) {
 		temp_v1 = temp_s1 * 0x48;
@@ -9725,36 +9725,36 @@ void func_80079954_161A14(void) {
 	if (temp_v0 & 2) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk36 -= 1;
+		temp_v0_2->doorOffsetX -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 1) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk36 += 1;
+		temp_v0_2->doorOffsetX += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 8) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk38 += 1;
+		temp_v0_2->doorOffsetZ += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 4) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk38 -= 1;
+		temp_v0_2->doorOffsetZ -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 	}
 }
 
@@ -9767,14 +9767,14 @@ void func_80079C4C_161D0C(void) {
 		osSyncPrintf("Changed Debug State To PAD\n");
 	}
 
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (D_800E65BC[temp_s1].unk40 & 4) {
 
 		func_8000345C_405C(0x1000);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 		if (temp_v0 & 0x1000U) {
-			D_800E65BC[temp_s1].unk34 = D_800E65BC[temp_s1].unk18;
+			D_800E65BC[temp_s1].unk34 = D_800E65BC[temp_s1].width;
 			D_800E65BC[temp_s1].unk32 = 0;
 			osSyncPrintf("Obj:%d PAD RESET\n", D_800E65F8);
 			temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
@@ -9816,9 +9816,9 @@ void func_80079E50_161F10(void) {
 		osSyncPrintf("Changed Debug State To GFX Off Change\n");
 	}
 
-	if (D_800E66A8[D_800E65F8].unk2E & 1) {
+	if (D_800E66A8[D_800E65F8].visitFlags & 1) {
 		temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
-		temp_s0 = D_800E66A8[D_800E65F8].unk0;
+		temp_s0 = D_800E66A8[D_800E65F8].typeIndex;
 
 		if (temp_v1 & 8) {
 			var_s2 = 1;
@@ -9862,10 +9862,10 @@ void func_80079E50_161F10(void) {
 		}
 
 		if ((var_s2 != 0) && (D_800E65BC[temp_s0].unk40 & 0x20000000)) {
-			D_800E66A8[D_800E65F8].unk2E &= 0xFFFE;
+			D_800E66A8[D_800E65F8].visitFlags &= 0xFFFE;
 			func_80077B40_15FC00(D_800E65F8, temp_s0);
 
-			D_800E66A8[D_800E65F8].unk2E |= 1;
+			D_800E66A8[D_800E65F8].visitFlags |= 1;
 			func_80077B40_15FC00(D_800E65F8, temp_s0);
 		}
 	}
@@ -9882,7 +9882,7 @@ s32 func_8007A168_162228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 	s32 value;
 
 	entry = &D_800E66A8[arg0];
-	objectId = entry->unk0;
+	objectId = entry->typeIndex;
 	value = (D_800E65BC[objectId].unk40 & 0x10) ? 0x14 : 0xF;
 	func_800774E0_15F5A0(arg0, &width, &depth);
 	if (func_8007C3C0_164480(arg3, arg4,
@@ -9939,36 +9939,36 @@ s32 func_8007A414_1624D4(s32 arg0, s32 arg1, s32 arg2) {
 	s32 roomDepth;
 	s32 objectId;
 
-	objectId = D_800E66A8[arg0].unk0;
-	roomDepth = D_800E65BC[objectId].unk1A;
+	objectId = D_800E66A8[arg0].typeIndex;
+	roomDepth = D_800E65BC[objectId].depth;
 	hotspotOffset = D_800E65BC[objectId].unk32;
 	hotspotWidth = D_800E65BC[objectId].unk34;
 
 	switch (D_800E66A8[arg0].unk8) {
 		case 0:
-			centerX = D_800E66A8[arg0].unk2 + hotspotOffset;
-			centerZ = D_800E66A8[arg0].unk6 + (roomDepth / 2) + 0xF;
+			centerX = D_800E66A8[arg0].positionX + hotspotOffset;
+			centerZ = D_800E66A8[arg0].positionZ + (roomDepth / 2) + 0xF;
 			widthX = hotspotWidth;
 			widthZ = 0xF;
 			break;
 
 		case 1:
-			centerZ = D_800E66A8[arg0].unk6 - hotspotOffset;
-			centerX = D_800E66A8[arg0].unk2 + (roomDepth / 2) + 0xF;
+			centerZ = D_800E66A8[arg0].positionZ - hotspotOffset;
+			centerX = D_800E66A8[arg0].positionX + (roomDepth / 2) + 0xF;
 			widthX = 0xF;
 			widthZ = hotspotWidth;
 			break;
 
 		case 2:
-			centerX = D_800E66A8[arg0].unk2 - hotspotOffset;
-			centerZ = D_800E66A8[arg0].unk6 - (roomDepth / 2) - 0xF;
+			centerX = D_800E66A8[arg0].positionX - hotspotOffset;
+			centerZ = D_800E66A8[arg0].positionZ - (roomDepth / 2) - 0xF;
 			widthX = hotspotWidth;
 			widthZ = 0xF;
 			break;
 
 		case 3:
-			centerZ = D_800E66A8[arg0].unk6 + hotspotOffset;
-			centerX = D_800E66A8[arg0].unk2 - (roomDepth / 2) - 0xF;
+			centerZ = D_800E66A8[arg0].positionZ + hotspotOffset;
+			centerX = D_800E66A8[arg0].positionX - (roomDepth / 2) - 0xF;
 			widthX = 0xF;
 			widthZ = hotspotWidth;
 			break;
@@ -10070,11 +10070,11 @@ void func_8007A8AC_16296C(s32 arg0) {
 	s32 changed;
 	s32 objectId;
 
-	objectId = D_800E66A8[D_800E662C].unk0;
+	objectId = D_800E66A8[D_800E662C].typeIndex;
 	changed = 0;
 
 	if (D_800E65BC[objectId].unk40 & 8) {
-		if (D_800E66A8[D_800E662C].unk2E & 1) {
+		if (D_800E66A8[D_800E662C].visitFlags & 1) {
 			if (D_800E65BC[objectId].unk40 & 0x80) {
 				D_800E6614++;
 			} else {
@@ -10110,7 +10110,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 				arg0 = func_8007B2F0_1633B0(D_800E662C);
 			}
 		} else {
-			if (D_800E66A8[D_800E662C].unk2E & 1) {
+			if (D_800E66A8[D_800E662C].visitFlags & 1) {
 				eventId = (D_800E66A8[D_800E662C].unk2C & 0xFC) >> 2;
 				if (!(D_80047970[buildingInteriorToLoadId] & (1 << D_800E662C))) {
 					if ((func_8007A634_1626F4(eventId) == 0) && (func_8007A6DC_16279C(eventId) == 0)) {
@@ -10151,7 +10151,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 			}
 		}
 	} else {
-		if (D_800E66A8[D_800E662C].unk2E & 1) {
+		if (D_800E66A8[D_800E662C].visitFlags & 1) {
 			eventId = (D_800E66A8[D_800E662C].unk2C & 0xFC) >> 2;
 			D_80047970[buildingInteriorToLoadId] |= (1 << D_800E662C);
 
@@ -10208,7 +10208,7 @@ void func_8007AE40_162F00(void)
 	}
 
 	six = D_800E66A8[D_800E662C].unk2D & 0x3F;
-	roomId = D_800E66A8[D_800E662C].unk0;
+	roomId = D_800E66A8[D_800E662C].typeIndex;
 	if (func_8000726C_7E6C(six) != 0)
 	{
 		if (!(D_800E65A8 & 0x10000))
@@ -10224,8 +10224,8 @@ void func_8007AE40_162F00(void)
 		else
 		{
 			y = (s32)((f32)D_800E66A8[D_800E662C].unk4 + D_800E66A8[D_800E662C].unk24);
-			x = D_800E66A8[D_800E662C].unk2 - 0x60;
-			z = D_800E66A8[D_800E662C].unk6 - 0x60;
+			x = D_800E66A8[D_800E662C].positionX - 0x60;
+			z = D_800E66A8[D_800E662C].positionZ - 0x60;
 
 			func_80089648_171708(x + 0x14, (s16)(y + 0x3C), z, 0xA, 0, 0, 2);
 			func_80089648_171708(x - 0x14, (s16)(y + 0x3C), z, -0xA, 0, 0, 2);
@@ -10234,16 +10234,16 @@ void func_8007AE40_162F00(void)
 
 		if (D_800E65BC[roomId].unk40 & 0x8000)
 		{
-			if (!(D_800E66A8[D_800E662C].unk2E & 1))
+			if (!(D_800E66A8[D_800E662C].visitFlags & 1))
 			{
-				D_800E66A8[D_800E662C].unk2E |= 1;
-				D_800E66A8[D_800E662C].unk2E |= 2;
+				D_800E66A8[D_800E662C].visitFlags |= 1;
+				D_800E66A8[D_800E662C].visitFlags |= 2;
 			}
 		}
 		else
 		{
-			D_800E66A8[D_800E662C].unk2E ^= 1;
-			D_800E66A8[D_800E662C].unk2E |= 2;
+			D_800E66A8[D_800E662C].visitFlags ^= 1;
+			D_800E66A8[D_800E662C].visitFlags |= 2;
 		}
 
 		D_800E65A8 |= 0x20;
@@ -10256,10 +10256,10 @@ void func_8007AE40_162F00(void)
 
 // AI - Handles room exit or triggers building exit logic
 void func_8007B124_1631E4(s32 arg0) {
-	if (D_800E66A8[D_800E662C].unk0 == 0x1F && !(D_800E65A8 & 0x10000)) {
+	if (D_800E66A8[D_800E662C].typeIndex == 0x1F && !(D_800E65A8 & 0x10000)) {
 		D_800E65A8 |= 8;
 		D_800E65D8 = 1;
-		func_80080168_168228(D_800E66A8[arg0].unk2, D_800E66A8[arg0].unk6, D_800E66A8[arg0].unk8);
+		func_80080168_168228(D_800E66A8[arg0].positionX, D_800E66A8[arg0].positionZ, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
 		PlayDialogue((u16)GetCharacterDialogueResponse(D_800E6632));
 		return;
@@ -10274,9 +10274,9 @@ void func_8007B1E0_1632A0(s32 arg0)
 	s16 temp_a2;
 	s16 temp_v1;
 	entry = &D_800E66A8[arg0];
-	temp_v1 = entry->unk2;
+	temp_v1 = entry->positionX;
 	temp_a1 = entry->unk4;
-	temp_a2 = entry->unk6;
+	temp_a2 = entry->positionZ;
 	D_800E6650.x = (f32)(temp_v1 - 0x60);
 	D_800E6650.y = (f32)temp_a1;
 	D_800E6650.z = (f32)(temp_a2 - 0x60);
@@ -10452,15 +10452,15 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 		do {
 			RoomObjectInstance *object;
 			object = &D_800E66A8[objectIndex];
-			objType = object->unk0;
+			objType = object->typeIndex;
 			objectHeight = object->unk4;
 			if (objType == 0x1E) {
 				objectHeight += object->unk24;
 			}
 			if (objectHeight < 60.0f && (D_800E65BC[objType].unk40 & 0x20)) {
 				func_800774E0_15F5A0(objectIndex, &objectWidth, &objectDepth);
-				x = object->unk2;
-				objectZ = object->unk6;
+				x = object->positionX;
+				objectZ = object->positionZ;
 				if (!(D_800E65BC[objType].unk40 & 0x100)) {
 					x = x + object->unk20;
 					objectZ = objectZ + object->unk28;
@@ -10476,10 +10476,10 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 					arg3->unk18 = 1;
 					D_800E66A1 = objectIndex;
 					arg3->unkE = var_a2;
-					arg3->unk14 = object->unk0;
+					arg3->unk14 = object->typeIndex;
 					D_800E66A0 = var_a2;
 				}
-				if ((D_800E65BC[objType].unk40 & 0x400000) && (object->unk2E & 1)) {
+				if ((D_800E65BC[objType].unk40 & 0x400000) && (object->visitFlags & 1)) {
 					func_8007BC18_163CD8(objectIndex, &objectWidth, &objectDepth, &offsetX, &offsetZ);
 					var_a2 = func_8007BEC8_163F88(arg0, arg1, arg2, objectWidth, objectDepth,
 						(x + offsetX) - objectWidth / 2,
@@ -10492,7 +10492,7 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 						arg3->unk18 = 1;
 						D_800E66A1 = objectIndex;
 						arg3->unkE = var_a2;
-						arg3->unk14 = object->unk0;
+						arg3->unk14 = object->typeIndex;
 						D_800E66A0 = var_a2;
 					}
 				}
@@ -10507,34 +10507,34 @@ void func_8007BC18_163CD8(u8 arg0, f32 *arg1, f32 *arg2, s32 *arg3, s32 *arg4) {
 	u8 objId;
 	s32 orient;
 
-	objId = D_800E66A8[arg0].unk0;
+	objId = D_800E66A8[arg0].typeIndex;
 	orient = D_800E66A8[arg0].unk8;
 
 	switch (orient) {
 		case 0:
-			*arg3 = D_800E65BC[objId].unk36;
-			*arg4 = D_800E65BC[objId].unk38;
+			*arg3 = D_800E65BC[objId].doorOffsetX;
+			*arg4 = D_800E65BC[objId].doorOffsetZ;
 			*arg1 = D_800E65BC[objId].unk3A;
 			*arg2 = D_800E65BC[objId].unk3B;
 			break;
 
 		case 1:
-			*arg3 = D_800E65BC[objId].unk38;
-			*arg4 = -D_800E65BC[objId].unk36;
+			*arg3 = D_800E65BC[objId].doorOffsetZ;
+			*arg4 = -D_800E65BC[objId].doorOffsetX;
 			*arg1 = D_800E65BC[objId].unk3B;
 			*arg2 = D_800E65BC[objId].unk3A;
 			break;
 
 		case 2:
-			*arg3 = -D_800E65BC[objId].unk36;
-			*arg4 = -D_800E65BC[objId].unk38;
+			*arg3 = -D_800E65BC[objId].doorOffsetX;
+			*arg4 = -D_800E65BC[objId].doorOffsetZ;
 			*arg1 = D_800E65BC[objId].unk3A;
 			*arg2 = D_800E65BC[objId].unk3B;
 			break;
 
 		case 3:
-			*arg3 = -D_800E65BC[objId].unk38;
-			*arg4 = D_800E65BC[objId].unk36;
+			*arg3 = -D_800E65BC[objId].doorOffsetZ;
+			*arg4 = D_800E65BC[objId].doorOffsetX;
 			*arg1 = D_800E65BC[objId].unk3B;
 			*arg2 = D_800E65BC[objId].unk3A;
 			break;
@@ -10733,7 +10733,7 @@ s32 func_8007C698_164758(s32 arg0, s32 arg1)
 	for (i = 0; i < D_800E668C; i++)
 	{
 		new_var = &D_800E66A8[i];
-		x = new_var->unk0;
+		x = new_var->typeIndex;
 		if (x == 0x1E)
 		{
 			objCellX = D_800E65E8->objectCellX[i];
