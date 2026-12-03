@@ -52,7 +52,9 @@ void func_80082F04_16AFC4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 }
 
 // AI - Divide vector by scalar
-void func_80082F74_16B034(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_80082F74_16B034 (src: GUESS, medium)
+// EU func_80082FA4_16BB94
+void DivideInsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x / arg0;
 	arg2->y = arg1->y / arg0;
 	arg2->z = arg1->z / arg0;
@@ -64,7 +66,9 @@ f32 func_80082F9C_16B05C(Vec3f *arg0) {
 }
 
 // AI - Magnitude (length) of a 3D vector
-f32 func_80082FC4_16B084(Vec3f *arg0) {
+// US func_80082FC4_16B084 (src: GUESS, medium)
+// EU func_80082FF4_16BBE4
+f32 GetInsideVec3fMagnitude(Vec3f *arg0) {
 	f32 var_f12;
 
 	var_f12 = func_80082F9C_16B05C(arg0);
@@ -79,12 +83,12 @@ f32 func_80082FC4_16B084(Vec3f *arg0) {
 // EU func_80083044_16BC34
 void ieNormVecF3(Vec3f *arg0, Vec3f *arg1) {
 	f32 temp_f0;
-	temp_f0 = func_80082FC4_16B084(arg0);
+	temp_f0 = GetInsideVec3fMagnitude(arg0);
 	if ((f64) temp_f0 == 0.0) {
 		osSyncPrintf("ieNormVecF3()  {0,0,0} -> {0,0,0}\n");
 		*arg1 = *arg0;
 	} else {
-		func_80082F74_16B034(temp_f0, arg0, arg1);
+		DivideInsideVec3fByScalar(temp_f0, arg0, arg1);
 	}
 }
 

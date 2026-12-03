@@ -689,9 +689,9 @@ s32 func_800F1134_1000E4(void) {
 		y = D_80157FA4->yCoord;
 		focusZ = D_80157FA4->zCoord;
 		if (D_80157F8E == 0) {
-			func_800CD390_DC340(D_80157FD3);
-			func_800CD390_DC340(D_80157FD5);
-			func_800CD390_DC340(D_80157FD7);
+			StopJetStreamEffect(D_80157FD3);
+			StopJetStreamEffect(D_80157FD5);
+			StopJetStreamEffect(D_80157FD7);
 		}
 		CreateRadialSparksEffect(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		if (D_80157F8E++ >= 0x33) {
@@ -834,9 +834,9 @@ int func_800F1DDC_100D8C(void) {
 			func_800B84D0_C7480(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
 
-		func_800CD390_DC340(D_80157F9E);
-		func_800CD390_DC340(D_80157F9F);
-		func_800CD390_DC340(D_80157FA0);
+		StopJetStreamEffect(D_80157F9E);
+		StopJetStreamEffect(D_80157F9F);
+		StopJetStreamEffect(D_80157FA0);
 
 		if (currentLevel == LEVEL_GREECE) {
 			func_800FB44C_10A3FC(D_80052B34, -5296.0f);
@@ -964,9 +964,9 @@ int func_800F1DDC_100D8C(void) {
 
 	case 2:
 		if (D_80157F8E == 0) {
-			func_800CD390_DC340(D_80157F9E);
-			func_800CD390_DC340(D_80157F9F);
-			func_800CD390_DC340(D_80157FA0);
+			StopJetStreamEffect(D_80157F9E);
+			StopJetStreamEffect(D_80157F9F);
+			StopJetStreamEffect(D_80157FA0);
 			D_801493E0 = 1;
 		}
 

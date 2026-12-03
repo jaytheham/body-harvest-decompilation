@@ -5,8 +5,8 @@
 void func_80073DC0_82D70(s32);
 void func_80074204_831B4();
 int func_800744E0_83490(u8 arg0);
-u8 func_80074500_834B0(void);
-u8 func_80074558_83508(void);
+u8 ReadMissionByte(void);
+u8 PeekMissionByte(void);
 void func_80074578_83528(u8 *arg0);
 s32 func_800745F0_835A0(void);
 void ParseRandomObject(void);

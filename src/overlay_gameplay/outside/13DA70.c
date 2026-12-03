@@ -369,7 +369,9 @@ s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5,
 	return allMatched;
 }
 
-void func_8012FE6C_13EE1C(s16 arg0) {
+// US func_8012FE6C_13EE1C (src: GUESS, medium)
+// EU func_8012FE9C_13F97C
+void DrawEndOfLevelDimOverlay(s16 arg0) {
 	gDPPipeSync(D_8005BB2C++);
 	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
 	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_FOG);
@@ -382,7 +384,9 @@ void func_8012FE6C_13EE1C(s16 arg0) {
 }
 
 // Saves current level's score and returns the total score across all levels.
-s32 func_8012FFB0_13EF60(void)
+// US func_8012FFB0_13EF60 (src: GUESS, medium)
+// EU func_8012FFE0_13FAC0
+s32 StoreCurrentLevelScoreAndGetTotalScore(void)
 {
 	s32 score;
 	s32 i;
@@ -440,7 +444,7 @@ void DrawEndOfLevelScreen(void)
 	if (D_80140C7C_14FC2C > 0) {
 
 		// Convert the fade phase to a brightness value (0–180) for the screen
-		func_8012FE6C_13EE1C((s16)(((f32)D_80140C7C_14FC2C / 65535.0f) * 180.0f));
+		DrawEndOfLevelDimOverlay((s16)(((f32)D_80140C7C_14FC2C / 65535.0f) * 180.0f));
 
 		// Configure RDP for simple 2D rendering (no lighting, culling, or fog)
 		gDPPipeSync(D_8005BB2C++);
@@ -874,7 +878,7 @@ void DrawEndOfLevelBonus(void)
 		D_80140CAC_14FC5C = 1;
 	}
 
-	func_8012EAC0_13DA70(func_8012FFB0_13EF60(), scoreText);
+	func_8012EAC0_13DA70(StoreCurrentLevelScoreAndGetTotalScore(), scoreText);
 
 	bonusScore = D_800313D0_31FD0; switch (bonusScore) {
 	case 0:
@@ -951,7 +955,7 @@ void DrawEndOfLevelTotalScore(u8 *arg0)
 		}
 	}
 
-	func_8012EAC0_13DA70(func_8012FFB0_13EF60(), scoreText);
+	func_8012EAC0_13DA70(StoreCurrentLevelScoreAndGetTotalScore(), scoreText);
 
 	if (D_80140CB8_14FC68 == 0) {
 		temp = DrawStretchyWord(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, D_80140CC0_14FC70 == 0, D_80140CBC_14FC6C == 0, 0x14);

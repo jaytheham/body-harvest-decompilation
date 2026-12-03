@@ -262,7 +262,7 @@ void CheatTurnHarvestersIntoMutants(void) {
 		if (alien->typeIndex == ALIEN_TYPE_HARVESTER) {
 			alien->unk24 = 6;
 			func_80087AAC_96A5C(index);
-			func_800AFBA4_BEB54(alien->unk0, alien->unk4);
+			QueueMutantSpawn(alien->unk0, alien->unk4);
 			alien->unk26 = 4;
 		}
 	}
@@ -312,7 +312,7 @@ void CheatMakeAdamTall() {
 // US func_800739D8_82988 (src: GUESS, high)
 // EU func_80073A08_834E8
 void CheatPlayScottishDance() {
-	func_800EA2BC_F926C();
+	PlayScottishDanceAnimation();
 }
 
 // Cheat Lard - Make alien legs fat

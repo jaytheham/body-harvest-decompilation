@@ -1165,7 +1165,7 @@ func_802D72C4_2B96F4 = 0x802D7304; // type:func rom:0x2BA254
 func_802D7350_2B9780 = 0x802D7390; // type:func rom:0x2BA2E0
 func_802D7398_2B97C8 = 0x802D73D8; // type:func rom:0x2BA328
 func_802D7508_2B9938 = 0x802D7548; // type:func rom:0x2BA498
-func_802D7540_2B9970 = 0x802D7580; // type:func rom:0x2BA4D0
+LaunchBeaconAfterWarriorsKilled = 0x802D7580; // type:func rom:0x2BA4D0
 OnAllThreeWarriorsKilled = 0x802D75D8; // type:func rom:0x2BA528
 func_802D75E4_2B9A14 = 0x802D7624; // type:func rom:0x2BA574
 func_802D7680_2B9AB0 = 0x802D76C0; // type:func rom:0x2BA610
@@ -1306,7 +1306,7 @@ func_8008C8A4_174964 = 0x8008C8D4; // type:func rom:0x1754C4
 func_8008CF2C_174FEC = 0x8008CF5C; // type:func rom:0x175B4C
 // overlay_gameplay_outside (shared from src): NTSC function names at their PAL addresses (the PAL overlay is 0x30 after the NTSC one in memory).
 func_80076A10_859C0 = 0x80076A40; // type:func rom:0x86520
-func_800770D8_86088 = 0x80077108; // type:func rom:0x86BE8
+AnimateFallingTree = 0x80077108; // type:func rom:0x86BE8
 func_800772EC_8629C = 0x8007731C; // type:func rom:0x86DFC
 func_8007764C_865FC = 0x8007767C; // type:func rom:0x8715C
 func_80078828_877D8 = 0x80078858; // type:func rom:0x88338

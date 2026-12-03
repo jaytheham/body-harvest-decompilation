@@ -1489,9 +1489,9 @@ s32 func_802D67A8_31A8F8(void) {
 	if ((currentControllerStates[0].button & 0x9000) && (D_80157F8C > 0) && (D_80031B50_32750 == idx)) {
 		buildingInstances[D_80159DDF].yCoord = func_800B84D0_C7480(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
-		func_800CD390_DC340(D_80157F9E);
-		func_800CD390_DC340(D_80157F9F);
-		func_800CD390_DC340(D_80157FA0);
+		StopJetStreamEffect(D_80157F9E);
+		StopJetStreamEffect(D_80157F9F);
+		StopJetStreamEffect(D_80157FA0);
 		func_800FB44C_10A3FC(D_80052B34, 25216.0f);
 		func_800FB468_10A418(D_80052B34, 608.0f);
 		func_800FB484_10A434(D_80052B34, 26782.0f);
@@ -1581,9 +1581,9 @@ s32 func_802D67A8_31A8F8(void) {
 	case 2:
 		if (D_80157F8E == 0) {
 			func_800FDC30_10CBE0(0);
-			func_800CD390_DC340(D_80157F9E);
-			func_800CD390_DC340(D_80157F9F);
-			func_800CD390_DC340(D_80157FA0);
+			StopJetStreamEffect(D_80157F9E);
+			StopJetStreamEffect(D_80157F9F);
+			StopJetStreamEffect(D_80157FA0);
 			D_8015EA2C = 0.0f;
 			D_8005254C = -1;
 		}
@@ -2699,10 +2699,10 @@ void func_802DA6D4_31E824(u8 arg0) {
 	if (alienInstances[arg0].unk2C == 1) {
 		if (alienTypes[alienInstances[arg0].typeIndex].unk54 & 0x02000000) {
 			if (alienInstances[arg0].unk3C != 0xFB) {
-				func_800CD390_DC340((u8)alienInstances[arg0].unk3C);
+				StopJetStreamEffect((u8)alienInstances[arg0].unk3C);
 			}
 			if (alienInstances[arg0].unk3D != 0xFB) {
-				func_800CD390_DC340((u8)alienInstances[arg0].unk3D);
+				StopJetStreamEffect((u8)alienInstances[arg0].unk3D);
 			}
 		}
 		{
@@ -3940,8 +3940,8 @@ void func_802DE7C4_322914(u8 arg0) {
 	if (!(alienInstances[arg0].unk20 & ALIEN_FLAG_UNKL)) {
 		alienInstances[arg0].unk36 = 0;
 		alienInstances[arg0].unk2C = 0x7D00;
-		func_800CD390_DC340(alienInstances[arg0].unk3C);
-		func_800CD390_DC340(alienInstances[arg0].unk3D);
+		StopJetStreamEffect(alienInstances[arg0].unk3C);
+		StopJetStreamEffect(alienInstances[arg0].unk3D);
 		alienInstances[arg0].unk3C = -5;
 		alienInstances[arg0].unk3D = -5;
 		func_80137468_146418(arg0, 0x11);

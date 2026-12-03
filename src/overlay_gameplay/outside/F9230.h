@@ -11,7 +11,7 @@ void func_800EA280_F9230(void);
 void func_800EBD5C_FAD0C(s32 arg0);
 s32 func_800EA7DC_F978C(s16 arg0, Vec3f *arg1, Vec3f *arg2, s32 arg3, f32 arg4);
 void func_800EA2B0_F9260(s32 arg0);
-void func_800EA2BC_F926C(void);
+void PlayScottishDanceAnimation(void);
 void func_800EA434_F93E4(void);
 void func_800EB0C8_FA078(VehicleInstance *arg0);
 void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2);

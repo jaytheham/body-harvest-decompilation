@@ -2529,7 +2529,7 @@ void DisplayVehicles(s32 arg0) {
 			gSPLightColor(D_8005BB2C++, LIGHT_2, 0x808080FF);
 
 			if ((vehicle->unk20 & 0x2000) && !((index + D_80052A8C) & 3)) {
-				func_800710D4_80084(0xFF, 0xFF, 0xFF);
+				SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 			}
 
 			if ((currentLevel == 2) && (vehicle->unk1A == 1) && (vehicle == D_80052B34)) {
@@ -2757,10 +2757,10 @@ void DisplayVehicles(s32 arg0) {
 			}
 
 			if (D_80159320 & 0x100000) {
-				func_80070FB8_7FF68();
+				SetWorldFog();
 			}
 			if (vehicle->unk20 & 0x2000) {
-				func_80070FB8_7FF68();
+				SetWorldFog();
 				vehicle->unk20 &= ~0x2000;
 			}
 		} while (index--);

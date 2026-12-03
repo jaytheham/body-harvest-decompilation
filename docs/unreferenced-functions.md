@@ -190,7 +190,7 @@ Entries are in US ROM order within each segment. The source column links to the 
 | `func_800BA4DC_C948C` | `0x0C948C` | `0x0C9FEC` | [BF9C0.c](../src/overlay_gameplay/outside/BF9C0.c) |
 | `func_800BDD24_CCCD4` | `0x0CCCD4` | `0x0CD834` | [BF9C0.c](../src/overlay_gameplay/outside/BF9C0.c) |
 | `func_800CCAD4_DBA84` | `0x0DBA84` | `0x0DC5E4` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
-| `func_800D1A1C_E09CC` | `0x0E09CC` | `0x0E152C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
+| `KillLightningEffect` | `0x0E09CC` | `0x0E152C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800DDF78_ECF28` | `0x0ECF28` | `0x0EDA88` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `DumpSpecialEffectsInfo` | `0x0EF3AC` | `0x0EFF0C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |
 | `func_800E0C8C_EFC3C` | `0x0EFC3C` | `0x0F079C` | [CFE30.c](../src/overlay_gameplay/outside/CFE30.c) |

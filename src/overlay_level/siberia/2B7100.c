@@ -1473,10 +1473,12 @@ void func_802D7508_2B9938(void) {
 	func_800EFEB4_FEE64(func_802D7398_2B97C8, 0x1E, 0);
 }
 
-void func_802D7540_2B9970(void) {
+// US func_802D7540_2B9970 (src: GUESS, medium)
+// EU func_802D7580_2BA4D0
+void LaunchBeaconAfterWarriorsKilled(void) {
 	D_8014D17C += 1;
 	if (D_8014D17C == 0x64) {
-		DequeueCallback(func_802D7540_2B9970);
+		DequeueCallback(LaunchBeaconAfterWarriorsKilled);
 		func_800A6FD4_B5F84();
 		SetObjective(0xB);
 	}
@@ -1488,7 +1490,7 @@ void OnAllThreeWarriorsKilled(void) {
 	buildingInstances[150].stateAndRotation &= 0xF03F;
 	osSyncPrintf("Killed all three warriors\n");
 	D_8014D17C = 0;
-	EnqueueCallback(func_802D7540_2B9970);
+	EnqueueCallback(LaunchBeaconAfterWarriorsKilled);
 }
 
 void func_802D75E4_2B9A14(void) {
@@ -3165,10 +3167,10 @@ void func_802DC4D0_2BE900(u8 arg0) {
 	if (alien->unk2C == 1) {
 		if (alienTypes[alien->typeIndex].unk54 & 0x02000000) {
 			if (alien->unk3C != 0xFB) {
-				func_800CD390_DC340(alien->unk3C);
+				StopJetStreamEffect(alien->unk3C);
 			}
 			if (alien->unk3D != 0xFB) {
-				func_800CD390_DC340(alien->unk3D);
+				StopJetStreamEffect(alien->unk3D);
 			}
 		}
 		func_800DF848_EE7F8(alien->unk0, alien->unk2, alien->unk4,

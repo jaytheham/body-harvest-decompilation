@@ -783,11 +783,11 @@ s32 func_8007A4F8_894A8(s32 arg0)
 	{
 		if (alienInstances[alienIdx].unk3C != 0xFB)
 		{
-			func_800CD390_DC340((u8)alienInstances[alienIdx].unk3C);
+			StopJetStreamEffect((u8)alienInstances[alienIdx].unk3C);
 		}
 		if (alienInstances[alienIdx].unk3D != 0xFB)
 		{
-			func_800CD390_DC340((u8)alienInstances[alienIdx].unk3D);
+			StopJetStreamEffect((u8)alienInstances[alienIdx].unk3D);
 		}
 	}
 	if (alienInstances[alienIdx].typeIndex == ALIEN_TYPE_HUMAN)
@@ -807,7 +807,9 @@ s32 func_8007A4F8_894A8(s32 arg0)
 	return 1;
 }
 
-void func_8007A6B4_89664(u8 arg0)
+// US func_8007A6B4_89664 (src: GUESS, medium)
+// EU func_8007A6E4_8A1C4
+void MoveAlienToScreenEdge(u8 arg0)
 {
 	s32 pad0;
 	s32 pad1;
@@ -1420,7 +1422,7 @@ void DrawComplexObjects(void) {
 			}
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_800710D4_80084(0xFF, 0x32, 0);
+				SetObjectFlashFog(0xFF, 0x32, 0);
 			}
 
 			if (typeNumber == 0x12) {
@@ -1430,7 +1432,7 @@ void DrawComplexObjects(void) {
 			}
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_80070FB8_7FF68();
+				SetWorldFog();
 			}
 
 			if (alienTypes[typeIndex].unk54 & 0x10000) {
@@ -1566,13 +1568,13 @@ void DrawComplexObjects(void) {
 			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_800710D4_80084(0xFF, 0xFF, 0xFF);
+				SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 			}
 
 			gSPDisplayList(D_8005BB2C++, (Gfx *)D_8013BD50_14AD00[lod][animIndex]);
 
 			if (alienInstances[alienId].unk20 & ALIEN_FLAG_UNKP) {
-				func_80070FB8_7FF68();
+				SetWorldFog();
 			}
 
 			gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
@@ -1709,7 +1711,7 @@ void ProcessAliens(void) {
 					if (!(alienTypes[typeIndex].unk54 & 0x08000000)) break;
 				}
 			}
-			if (AddActiveObject(idx) == -1) func_8007A6B4_89664(idx);
+			if (AddActiveObject(idx) == -1) MoveAlienToScreenEdge(idx);
 		} while (0);
 		idx += 4;
 		inst = &alienInstances[idx];
@@ -2870,7 +2872,7 @@ void func_8007FDD8_8ED88(void)
 
 		if (alienInstances[finalIndex].unk47 & 0x80)
 		{
-			func_8007A6B4_89664(finalIndex);
+			MoveAlienToScreenEdge(finalIndex);
 			alienInstances[finalIndex].unk47 &= 0xFF7F;
 			if (func_8007A4F8_894A8(i) != 0)
 			{
@@ -5171,7 +5173,7 @@ s32 func_800862B4_95264(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 			continue;
 		}
 
-		dist = func_801269BC_13596C(arg1, arg3, arg4, arg6, inst->unk0, inst->unk4);
+		dist = GetSquaredDistanceToLine(arg1, arg3, arg4, arg6, inst->unk0, inst->unk4);
 
 		if (dist >= alienTypes[inst->typeIndex].unk8) {
 			continue;
@@ -5185,9 +5187,9 @@ s32 func_800862B4_95264(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 		absDeltaZ = (negDZ < dz) ? dz : negDZ;
 
 		if (absDeltaZ < absDeltaX) {
-			dist = func_801269BC_13596C(arg1, arg2, arg4, arg5, inst->unk0, inst->unk2);
+			dist = GetSquaredDistanceToLine(arg1, arg2, arg4, arg5, inst->unk0, inst->unk2);
 		} else {
-			dist = func_801269BC_13596C(arg3, arg2, arg6, arg5, inst->unk4, inst->unk2);
+			dist = GetSquaredDistanceToLine(arg3, arg2, arg6, arg5, inst->unk4, inst->unk2);
 		}
 
 		if (dist < alienTypes[inst->typeIndex].unk8) {

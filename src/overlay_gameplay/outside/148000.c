@@ -276,7 +276,9 @@ void func_80139778_148728(void) {
 	D_801601E4 = 0;
 }
 
-s16 func_8013994C_1488FC(u8 arg0) {
+// US func_8013994C_1488FC (src: GUESS, high)
+// EU func_8013997C_14945C
+s16 GetHudWeaponAmmo(u8 arg0) {
 	return D_80048140[weaponSlots[hudWeaponItems[arg0].weaponSlot]];
 }
 
@@ -503,7 +505,7 @@ void func_8013A764_149714(u8 arg0)
 	{
 		return;
 	}
-	ammo = func_8013994C_1488FC(arg0);
+	ammo = GetHudWeaponAmmo(arg0);
 	func_8013A630_1495E0();
 	if (ammo == 0)
 	{
@@ -760,7 +762,7 @@ s32 IsSelectedWeaponValid(void) {
 	s32 temp_v0;
 	u8 temp_v1;
 
-	temp_v0 = func_8013994C_1488FC(D_801601D3);
+	temp_v0 = GetHudWeaponAmmo(D_801601D3);
 	D_8004794A = hudWeaponItems[D_801601D0].weaponSlot;
 	if (D_801601D0 < D_801601CC) {
 		temp_v1 = weaponSlots[D_8004794A];
@@ -811,7 +813,7 @@ void UpdateWeaponSelection(void) {
 		return;
 	}
 
-	func_8013994C_1488FC(D_801601D3);
+	GetHudWeaponAmmo(D_801601D3);
 	func_8013A1CC_14917C();
 
 	if (EnsureSelectedWeaponValid(0) == 0) {

@@ -193,7 +193,9 @@ void func_800EA298_F9248(s16 arg0) {
 void func_800EA2B0_F9260(s32 arg0) { D_801575DC = arg0; }
 
 // If not in vehicle, play the scottish dance animation.
-void func_800EA2BC_F926C(void)
+// US func_800EA2BC_F926C (src: GUESS, high)
+// EU func_800EA2EC_F9DCC
+void PlayScottishDanceAnimation(void)
 {
 	if (D_80052B34->unk1A == 0)
 	{

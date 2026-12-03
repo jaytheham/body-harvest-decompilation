@@ -14,7 +14,7 @@ void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3);
 s32 func_800859F4_949A4(u8 arg0);
 void func_80087F08_96EB8(void);
 void func_8008B108_9A0B8(u8 arg0);
-void func_8007A6B4_89664(u8 arg0);
+void MoveAlienToScreenEdge(u8 arg0);
 s32 func_8007E608_8D5B8(AlienInstance *arg0, EntityInstance *arg1);
 s32 func_8007FB08_8EAB8(u8 arg0, u8 arg1);
 s32 func_80080D98_8FD48(u8 arg0, u8 arg1);

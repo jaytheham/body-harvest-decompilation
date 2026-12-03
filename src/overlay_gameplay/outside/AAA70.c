@@ -220,23 +220,31 @@ void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2)
 }
 
 // AI - Trigger a screen shake by adding +0x10 to both the X/Y shake offsets
-void func_8009C458_AB408(void) {
+// US func_8009C458_AB408 (src: GUESS, medium)
+// EU func_8009C488_ABF68
+void HideHudPanels(void) {
 	D_8014F1F6 = 0x10;
 	D_8014F1F8 = 0x10;
 }
 
-void func_8009C470_AB420(void) {
+// US func_8009C470_AB420 (src: GUESS, medium)
+// EU func_8009C4A0_ABF80
+void ShowHudPanels(void) {
 	if (D_80052B34->unk1A != 0) {
 		D_8014F1F6 = -0x10;
 	}
 	D_8014F1F8 = -0x10;
 }
 
-void func_8009C4A0_AB450(void) {
+// US func_8009C4A0_AB450 (src: GUESS, medium)
+// EU func_8009C4D0_ABFB0
+void HideVehicleHudPanel(void) {
 	D_8014F1F6 = 0x10;
 }
 
-void func_8009C4B0_AB460(void) {
+// US func_8009C4B0_AB460 (src: GUESS, medium)
+// EU func_8009C4E0_ABFC0
+void ShowVehicleHudPanel(void) {
 	if (D_80052B34->unk1A != 0) {
 		D_8014F1F6 = -0x10;
 	}
@@ -503,7 +511,9 @@ void func_8009C6CC_AB67C(s16 arg0, s16 arg1, f32 arg2, s32 arg3, u8 *arg4, s32 a
 	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
 }
 
-void func_8009D900_AC8B0(s16 *arg0, f32 *arg1, s16 arg2) {
+// US func_8009D900_AC8B0 (src: GUESS, medium)
+// EU func_8009D930_AD410
+void ClampStatusBarWidth(s16 *arg0, f32 *arg1, s16 arg2) {
 	f32 temp_f0;
 	f32 temp_f2;
 
@@ -596,7 +606,7 @@ void DrawStatusBars(void)
 				}
 
 				barWidth = (s16) ((((f64) alienTypes[selectedAlien->typeIndex].unk3A) / 100.0) * 50.0);
-				func_8009D900_AC8B0(&barWidth, &lengthValue, 0xB4);
+				ClampStatusBarWidth(&barWidth, &lengthValue, 0xB4);
 
 				healthFraction = ((f32) selectedAlien->hitPoints) / ((f32) alienTypes[selectedAlien->typeIndex].unk3A);
 				texture = &D_8025EC40;
@@ -622,7 +632,7 @@ void DrawStatusBars(void)
 						lengthValue = (f32) (((f64) ((f32) D_80158FE4->unk1C)) / 500.0);
 
 						barWidth = (s16) ((((f64) vehicleTypes[D_80158FE4->unk1A].hitPoints) / 500.0) * 50.0);
-						func_8009D900_AC8B0(&barWidth, &lengthValue, 0xB4);
+						ClampStatusBarWidth(&barWidth, &lengthValue, 0xB4);
 
 						healthFraction = ((f32) D_80158FE4->unk1C) / ((f32) vehicleTypes[D_80158FE4->unk1A].hitPoints);
 						texture = &D_8025EE80;
@@ -643,7 +653,7 @@ void DrawStatusBars(void)
 					}
 					lengthValue = (f32) (((f64) ((f32) value)) * 0.0625);
 					barWidth = (s16) ((((f64) ((f32) buildingMaxHealth)) * 0.0625) * 50.0);
-					func_8009D900_AC8B0(&barWidth, &lengthValue, 0xB4);
+					ClampStatusBarWidth(&barWidth, &lengthValue, 0xB4);
 					healthFraction = ((f32) value) / ((f32) buildingMaxHealth);
 					texture = &D_8025F0C0;
 					flashTimer = D_8014ED48;
@@ -734,7 +744,7 @@ void DrawStatusBars(void)
 		{
 			if (D_80052AC8 != 2)
 			{
-				func_8009C4B0_AB460();
+				ShowVehicleHudPanel();
 				vehicleType = D_80052B34->unk1A;
 
 			}
@@ -748,14 +758,14 @@ void DrawStatusBars(void)
 		}
 		else
 		{
-			func_8009C4A0_AB450();
+			HideVehicleHudPanel();
 			fuel = D_8014F69C;
 			health = D_8014F69E;
 			maxHealth = D_8014F6A0;
 		}
 		lengthValue = (f32) (((f64) ((f32) health)) / 1000.0);
 		barWidth = (s16) ((((f64) ((f32) maxHealth)) / 1000.0) * 48.0);
-		func_8009D900_AC8B0(&barWidth, &lengthValue, 0x30);
+		ClampStatusBarWidth(&barWidth, &lengthValue, 0x30);
 		if (health >= (maxHealth >> 2))
 		{
 			D_8014ED4E = D_8014ED46;

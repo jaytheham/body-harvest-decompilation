@@ -26,7 +26,7 @@ void func_800AF8C4_BE874(Unk80222A78 *);
 void func_800AF9C0_BE970(Unk80222A78 *);
 void func_800AFA98_BEA48(Unk80222A78 *);
 void func_800AFB38_BEAE8(s16, s16, s32, s32, s32);
-void func_800AFBA4_BEB54(s16, s16);
+void QueueMutantSpawn(s16, s16);
 void func_800AFD48_BECF8(Unk80222A78 *);
 void func_800AFE68_BEE18(Unk80222A78 *);
 void func_800AFF9C_BEF4C(s32 arg0, s32 arg1, s32 arg2);

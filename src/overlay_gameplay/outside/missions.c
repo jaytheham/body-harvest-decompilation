@@ -253,7 +253,9 @@ int func_800744E0_83490(u8 arg0) {
 
 // readMissionByteWithIncrement
 // AI - Read next byte from mission data stream
-u8 func_80074500_834B0(void) {
+// US func_80074500_834B0 (src: GUESS, high)
+// EU func_80074530_84010
+u8 ReadMissionByte(void) {
 	
 	D_801494BC = *D_801494B8;
 	D_801494B8 += 1;
@@ -271,7 +273,9 @@ s32 func_8007452C_834DC(void) {
 
 // readMissionByteWithoutIncrement
 // AI - Peek at current byte in mission data stream
-u8 func_80074558_83508(void) {
+// US func_80074558_83508 (src: GUESS, high)
+// EU func_80074588_84068
+u8 PeekMissionByte(void) {
 	D_801494BC = *D_801494B8;
 	return D_801494BC;
 }
@@ -279,7 +283,7 @@ u8 func_80074558_83508(void) {
 // readMissionObject
 // AI - Read a mission object entry from stream
 void func_80074578_83528(u8 *arg0) {
-	arg0[0] = func_80074500_834B0();
+	arg0[0] = ReadMissionByte();
 
 	switch (arg0[0]) {
 		case 0x98:
@@ -312,11 +316,11 @@ void func_8007463C_835EC(void) {
 		osSyncPrintf("**** ERROR: MISSION COMMANDS OVERFLOW ****\n");
 		D_80149B4A = 1;
 	}
-	entry[0] = func_80074500_834B0();
+	entry[0] = ReadMissionByte();
 	entry[1] = func_8007452C_834DC();
 	if (entry[0] == 0x9E) {
-		if (func_80074558_83508() == 0xB4) {
-			func_80074500_834B0();
+		if (PeekMissionByte() == 0xB4) {
+			ReadMissionByte();
 			entry[2] = func_800745F0_835A0();
 		}
 	} else {
@@ -354,9 +358,9 @@ void ParseRandomObject(void)
 
 	sum = 0;
 	selectedIndex = 0;
-	while (func_80074558_83508() != 0x87)
+	while (PeekMissionByte() != 0x87)
 	{
-		randomValue = func_80074500_834B0();
+		randomValue = ReadMissionByte();
 		sum += randomValue;
 		if (selectedIndex >= 16)
 		{
@@ -388,7 +392,7 @@ void func_80074970_83920(void)
 	s32 chunkIndex;
 	u8 curBC;
 	chunkIndex = -1;
-	if (func_80074558_83508() != 0xB7)
+	if (PeekMissionByte() != 0xB7)
 	{
 		if (D_801494BC != 0xAC)
 		{
@@ -400,16 +404,16 @@ void func_80074970_83920(void)
 					{
 						chunkIndex += 1;
 						i = 0;
-						func_80074500_834B0();
+						ReadMissionByte();
 					}
-					D_80149B60[D_80149B48][chunkIndex][i] = func_80074500_834B0();
+					D_80149B60[D_80149B48][chunkIndex][i] = ReadMissionByte();
 					i += 1;
 					if ((D_801494BC == 0x80) || (D_801494BC == 0x81))
 					{
-						D_80149B60[D_80149B48][chunkIndex][i] = func_80074500_834B0();
+						D_80149B60[D_80149B48][chunkIndex][i] = ReadMissionByte();
 						i++;
 					}
-					if (func_80074558_83508() == 0xB7)
+					if (PeekMissionByte() == 0xB7)
 						break;
 					if (D_801494BC == 0xAC)
 						break;
@@ -431,13 +435,13 @@ void ParseMissionInfo(void) {
 	MissionInfo *entry;
 	u8 cmd;
 
-	cmd = func_80074558_83508();
+	cmd = PeekMissionByte();
 	while ((cmd == 0xAC) || (D_801494BC == 0xAE)) {
 		if (D_801494BC == 0xAE) {
 			D_8014D188[D_80149B48] += 1;
 		}
 
-		func_80074500_834B0();
+		ReadMissionByte();
 		if (D_80149B34 >= 0x3F) {
 			osSyncPrintf("**** ERROR: MISSION INFO OVERFLOW ****\n");
 			D_80149B4A = 1;
@@ -452,7 +456,7 @@ void ParseMissionInfo(void) {
 
 		entry->flags = (D_80149B48 & 0xFF & 0x7F) | (entry->flags & 0xFF80);
 		func_80074578_83528(entry->command);
-		cmd = func_80074558_83508();
+		cmd = PeekMissionByte();
 	}
 }
 
@@ -461,7 +465,7 @@ void ParseMissionInfo(void) {
 // US func_80074CA0_83C50 (src: GUESS, high)
 // EU func_80074CD0_847B0
 void ParseGameConditions(void) {
-	if ((func_80074558_83508() == 0xB7) || (D_801494BC == 0x82) || (D_801494BC == 0x83) || (D_801494BC == 0x85) ||
+	if ((PeekMissionByte() == 0xB7) || (D_801494BC == 0x82) || (D_801494BC == 0x83) || (D_801494BC == 0x85) ||
 		(D_801494BC == 0x86) || (D_801494BC == 0x87) || (D_801494BC == 0x90) || (D_801494BC == 0xAC) ||
 		(D_801494BC == 0xAE) || (D_801494BC == 0x84)) {
 		return;
@@ -475,17 +479,17 @@ void ParseGameConditions(void) {
 
 		D_801497C4 = &D_8004D348[D_80149B2C++];
 
-		if (func_80074558_83508() == 0x88) {
-			func_80074500_834B0();
+		if (PeekMissionByte() == 0x88) {
+			ReadMissionByte();
 		}
 
-		if (func_8007447C_8342C(func_80074558_83508()) != 0) {
+		if (func_8007447C_8342C(PeekMissionByte()) != 0) {
 			func_80074578_83528(*D_801497C4);
-			(*D_801497C4)[8] = func_80074500_834B0();
+			(*D_801497C4)[8] = ReadMissionByte();
 
 			if (((*D_801497C4)[8] == 0x89) || ((*D_801497C4)[8] == 0x8A)) {
 				(*D_801497C4)[6] = func_8007452C_834DC();
-				if (func_80074500_834B0() != 0x8B) {
+				if (ReadMissionByte() != 0x8B) {
 					osSyncPrintf("**** ERROR: TILES_FROM EXPECTED ****\n");
 				}
 
@@ -494,13 +498,13 @@ void ParseGameConditions(void) {
 				func_80074578_83528(&(*D_801497C4)[3]);
 			}
 		} else if ((D_801494BC == 0xB3) || (D_801494BC == 0xB2)) {
-			(*D_801497C4)[8] = func_80074500_834B0();
+			(*D_801497C4)[8] = ReadMissionByte();
 		} else {
-			(*D_801497C4)[8] = func_80074500_834B0();
+			(*D_801497C4)[8] = ReadMissionByte();
 			(*D_801497C4)[6] = func_8007452C_834DC();
 
 			if ((*D_801497C4)[8] == 0x94) {
-				if (func_80074500_834B0() == 0x89) {
+				if (ReadMissionByte() == 0x89) {
 					(*D_801497C4)[8] = 0xA6;
 					(*D_801497C4)[7] = func_8007452C_834DC();
 				} else if (D_801494BC == 0x8A) {
@@ -510,7 +514,7 @@ void ParseGameConditions(void) {
 					osSyncPrintf("**** ERROR: TIMER COMPARATOR EXPECTED ****\n");
 				}
 
-				if (func_80074500_834B0() != 0x97) {
+				if (ReadMissionByte() != 0x97) {
 					osSyncPrintf("**** ERROR: SECONDS EXPECTED ****\n");
 				}
 			}
@@ -518,7 +522,7 @@ void ParseGameConditions(void) {
 
 		D_801497C0->unk3++;
 
-		if ((func_80074558_83508() == 0xB7) || (D_801494BC == 0x82) || (D_801494BC == 0x83) || (D_801494BC == 0x85) ||
+		if ((PeekMissionByte() == 0xB7) || (D_801494BC == 0x82) || (D_801494BC == 0x83) || (D_801494BC == 0x85) ||
 			(D_801494BC == 0x86) || (D_801494BC == 0x87) || (D_801494BC == 0x90) || (D_801494BC == 0xAC) ||
 			(D_801494BC == 0xAE) || (D_801494BC == 0x84)) {
 			return;
@@ -548,19 +552,19 @@ void ParseMissionConditions(void) {
 		D_801497C0->unk3 = 0;
 		D_801497C0->unk4 = 0xFF;
 
-		cmd = func_80074558_83508();
+		cmd = PeekMissionByte();
 		switch (cmd) {
 			case 0xB7:
 				D_801497C0->unk0 = 1;
-				func_80074500_834B0();
+				ReadMissionByte();
 				break;
 			case 0x82:
 				D_801497C0->unk0 = 2;
-				func_80074500_834B0();
+				ReadMissionByte();
 				break;
 			case 0x83:
 				D_801497C0->unk0 = 3;
-				func_80074500_834B0();
+				ReadMissionByte();
 				break;
 			case 0x84:
 			case 0x85:
@@ -593,7 +597,7 @@ void func_80075148_840F8(void)
 			entry--;
 		} while (count--);
 	}
-	while (func_800744E0_83490(func_80074558_83508()))
+	while (func_800744E0_83490(PeekMissionByte()))
 	{
 		func_8007463C_835EC();
 	}
@@ -619,7 +623,7 @@ void func_80075210_841C0(void)
 			entry--;
 		} while (count--);
 	}
-	while (func_800744E0_83490(func_80074558_83508()))
+	while (func_800744E0_83490(PeekMissionByte()))
 	{
 		func_8007463C_835EC();
 	}
@@ -645,7 +649,7 @@ void func_800752D8_84288(void)
 			entry--;
 		} while (count--);
 	}
-	while (func_800744E0_83490(func_80074558_83508()))
+	while (func_800744E0_83490(PeekMissionByte()))
 	{
 		func_8007463C_835EC();
 	}
@@ -667,7 +671,7 @@ void ParseMissionMessages(void)
 		*temp = 0;
 		temp -= 6;
 	} while (i--);
-	if (func_80074558_83508() == 0xB7)
+	if (PeekMissionByte() == 0xB7)
 	{
 		do
 		{
@@ -676,18 +680,18 @@ void ParseMissionMessages(void)
 			D_801497C0->unk0 = 4;
 			D_801497C0->unk2 = (u8)D_80149B2C;
 			D_801497C0->unk3 = 0;
-			func_80074500_834B0();
-			if (func_80074500_834B0() == 0xB9)
+			ReadMissionByte();
+			if (ReadMissionByte() == 0xB9)
 			{
 				D_801497C0->unk1 = (u8)func_8007452C_834DC();
-				func_80074500_834B0();
-				if (func_80074558_83508() == 0x94)
+				ReadMissionByte();
+				if (PeekMissionByte() == 0x94)
 				{
-					func_80074500_834B0();
-					func_80074500_834B0();
-					func_80074500_834B0();
+					ReadMissionByte();
+					ReadMissionByte();
+					ReadMissionByte();
 					D_801497C0->unk5 = (u8)func_8007452C_834DC();
-					func_80074500_834B0();
+					ReadMissionByte();
 				}
 				else
 				{
@@ -701,17 +705,17 @@ void ParseMissionMessages(void)
 			}
 			else
 			{
-				func_80074500_834B0();
-				func_80074500_834B0();
-				func_80074500_834B0();
-				func_80074500_834B0();
+				ReadMissionByte();
+				ReadMissionByte();
+				ReadMissionByte();
+				ReadMissionByte();
 				D_801497C0->unk1 = (u8)func_8007452C_834DC();
 				ParseGameConditions();
 			}
-			func_80074500_834B0();
-			func_80074500_834B0();
+			ReadMissionByte();
+			ReadMissionByte();
 			D_801497C0->unk4 = (u8)(func_8007452C_834DC() - 1);
-		} while (func_80074558_83508() == 0xB7);
+		} while (PeekMissionByte() == 0xB7);
 	}
 }
 
@@ -721,13 +725,13 @@ void func_80075574_84524(void) {
 	u8 *var_s0;
 
 	sp24[0] = 0;
-	if (func_80074558_83508() != 0x87) {
+	if (PeekMissionByte() != 0x87) {
 		var_s0 = &D_8014CFF0[sp24[0] * 2];
 		do {
-			var_s0[0] = func_80074500_834B0();
-			var_s0[1] = func_80074500_834B0();
+			var_s0[0] = ReadMissionByte();
+			var_s0[1] = ReadMissionByte();
 			var_s0 += 2;
-		} while (func_80074558_83508() != 0x87);
+		} while (PeekMissionByte() != 0x87);
 	}
 }
 
@@ -770,40 +774,40 @@ void ParseMissionFile(void) {
 
 	func_80074204_831B4();
 
-	if (func_80074558_83508() != 0xA8) {
+	if (PeekMissionByte() != 0xA8) {
 		if ((D_801494BC != 0x90) && (D_801494BC != 0xB0)) {
 			osSyncPrintf("**** ERROR: NOT A MISSION FILE ****\n");
 			goto doneParsing;
 		}
 	}
 
-	if (func_80074558_83508() == 0xA8) {
+	if (PeekMissionByte() == 0xA8) {
 		do {
-			func_80074500_834B0();
+			ReadMissionByte();
 			func_80074768_83718();
-		} while (func_80074558_83508() == 0xA8);
+		} while (PeekMissionByte() == 0xA8);
 	}
 
-	if (func_80074558_83508() == 0x87) {
-		func_80074500_834B0();
+	if (PeekMissionByte() == 0x87) {
+		ReadMissionByte();
 	}
 
-	if (func_80074558_83508() == 0xB0) {
+	if (PeekMissionByte() == 0xB0) {
 		do {
-			func_80074500_834B0();
+			ReadMissionByte();
 			ParseRandomObject();
-		} while (func_80074558_83508() == 0xB0);
+		} while (PeekMissionByte() == 0xB0);
 	}
 
-	if (func_80074558_83508() == 0x87) {
-		func_80074500_834B0();
+	if (PeekMissionByte() == 0x87) {
+		ReadMissionByte();
 	}
 
-	if (func_80074558_83508() != 0x87) {
+	if (PeekMissionByte() != 0x87) {
 		do {
 			D_80149470 += 1;
 
-			if (func_80074558_83508() == 0x90) {
+			if (PeekMissionByte() == 0x90) {
 				func_80074970_83920();
 			} else {
 				func_800078CC_84CC(D_80149B48, &D_8004D15C);
@@ -812,18 +816,18 @@ void ParseMissionFile(void) {
 			ParseMissionInfo();
 			ParseMissionConditions();
 
-			if (func_80074558_83508() == 0x84) {
-				func_80074500_834B0();
+			if (PeekMissionByte() == 0x84) {
+				ReadMissionByte();
 				func_80075148_840F8();
 			}
 
-			if (func_80074558_83508() == 0x85) {
-				func_80074500_834B0();
+			if (PeekMissionByte() == 0x85) {
+				ReadMissionByte();
 				func_80075210_841C0();
 			}
 
-			if (func_80074558_83508() == 0x86) {
-				func_80074500_834B0();
+			if (PeekMissionByte() == 0x86) {
+				ReadMissionByte();
 				func_800752D8_84288();
 			}
 
@@ -832,12 +836,12 @@ void ParseMissionFile(void) {
 				osSyncPrintf("**** ERROR: TOO MANY MISSIONS ****\n");
 				D_80149B4A = 1;
 			}
-		} while (func_80074558_83508() != 0x87);
+		} while (PeekMissionByte() != 0x87);
 	}
 
-	func_80074500_834B0();
+	ReadMissionByte();
 	ParseMissionMessages();
-	func_80074500_834B0();
+	ReadMissionByte();
 	func_80075574_84524();
 
 	if (D_80149B4A != 0) {

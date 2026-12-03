@@ -275,7 +275,9 @@ void func_80076FCC_85F7C(s32 arg0, s32 arg1) {
 }
 
 // fell tree
-void func_800770D8_86088(s32 arg0) {
+// US func_800770D8_86088 (src: GUESS, medium)
+// EU func_80077108_86BE8
+void AnimateFallingTree(s32 arg0) {
 	u16 treeIndex;
 	u16 timer;
 	Mtx* mtx;
@@ -372,7 +374,7 @@ void DisplayTrees(void) {
 
 	for (i = 0; i < D_8014D2EC; i++) {
 		if ((u16) D_8014D298[i].unk8 == 2) {
-			func_800770D8_86088(i);
+			AnimateFallingTree(i);
 		} else if ((u16) D_8014D298[i].unk8 == 3) {
 			func_800772EC_8629C(i);
 		}

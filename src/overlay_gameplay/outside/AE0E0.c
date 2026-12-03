@@ -388,9 +388,9 @@ void DisplayScanner(void) {
 
 	if (D_80157590 != 3) {
 		if (gameplayMode == 0xA) {
-			func_8009C458_AB408();
+			HideHudPanels();
 		} else if ((func_80017B78_18778() != 1) && (func_80018A58_19658() == 0) && (D_80052AC8 != 2) && (D_80052AD0 != 0)) {
-			func_8009C470_AB420();
+			ShowHudPanels();
 		}
 
 		D_8013D590_14C540.colors[1] = (((temp * 8) + 0x19) << 8 & 0xF800) | ((((temp * 0x19) + 0x64) << 3) & 0x7C0) | (((temp * 2 + 0xA) >> 2) & 0x3E) | 1;
@@ -560,7 +560,7 @@ void DisplayScanner(void) {
 		D_80053BFE = 0xFF;
 
 		if (func_80018AEC_196EC(0x1E, 0x1E, 0x64) != 0) {
-			func_8009C458_AB408();
+			HideHudPanels();
 			if (func_80018AA0_196A0() != 0) {
 				D_80053BF8 = 0x7F;
 				D_80053BF0 = D_80053BF8;

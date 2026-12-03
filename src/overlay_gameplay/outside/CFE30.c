@@ -631,7 +631,9 @@ s16 func_800C18D0_D0880(u8 arg0) {
 	return AllocateEffectUnit(arg0, 0);
 }
 
-s16 func_800C18FC_D08AC(u8 arg0, s32 arg1)
+// US func_800C18FC_D08AC (src: GUESS, high)
+// EU func_800C192C_D140C
+s16 AllocateTripleEffectUnit(u8 arg0, s32 arg1)
 {
 	s16 temp_v0;
 	s16 temp_v0_2;
@@ -654,7 +656,9 @@ s16 func_800C18FC_D08AC(u8 arg0, s32 arg1)
 	return temp_v0;
 }
 
-s16 func_800C19D4_D0984(u8 arg0, s32 arg1) {
+// US func_800C19D4_D0984 (src: GUESS, high)
+// EU func_800C1A04_D14E4
+s16 AllocateDoubleEffectUnit(u8 arg0, s32 arg1) {
 	s16 var_a3;
 
 	var_a3 = AllocateEffectUnit(arg0, arg1);
@@ -1196,7 +1200,9 @@ void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // Kill photon effect?
-void func_800C3288_D2238(u8 arg0) {
+// US func_800C3288_D2238 (src: GUESS, high)
+// EU func_800C32B8_D2D98
+void KillPhotonEffect(u8 arg0) {
 	if (arg0 >= 0x1E || D_80154088[arg0].unk0 != 1) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill photon effect which does not exist!\n");
 		return;
@@ -1366,7 +1372,7 @@ s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg
 	Unk80154318Entry *entry;
 	EffectFirePayload *entrySub;
 
-	slot = func_800C19D4_D0984(0xC, 1);
+	slot = AllocateDoubleEffectUnit(0xC, 1);
 	if (slot != -3) {
 		entry = &D_80154318[slot];
 		entry->unk8 = arg0;
@@ -2081,7 +2087,7 @@ s16 func_800C613C_D50EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4) {
 	s16 unitId;
 	u8 colors[0xC];
 
-	unitId = func_800C18FC_D08AC(1, 1);
+	unitId = AllocateTripleEffectUnit(1, 1);
 	if (unitId != -3) {
 		linkIndex = D_80154318[unitId].unk4;
 		linkedAddress = (s32)&D_80154318[linkIndex];
@@ -2462,7 +2468,7 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 		return -3;
 	}
 
-	idx = func_800C18FC_D08AC(2, 1);
+	idx = AllocateTripleEffectUnit(2, 1);
 	if (idx != -3) {
 
 		parentIndex = D_80154318[idx].unk4;
@@ -3316,7 +3322,7 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 
 	effect = AllocateDynamicEffect(4);
 	if (effect != 0xFB) {
-		unitIdx = func_800C19D4_D0984(effect, 0);
+		unitIdx = AllocateDoubleEffectUnit(effect, 0);
 		if (unitIdx == -3) {
 			osSyncPrintf("EFFECTS WARNING : Spurt effect not created - could not allocated any units\n");
 			FreeEffect(effect);
@@ -4182,7 +4188,9 @@ void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	osSyncPrintf("** WARNING: tried to update a jet stream effect that doesn't exist! **\n");
 }
 
-void func_800CD390_DC340(u8 arg0) {
+// US func_800CD390_DC340 (src: GUESS, medium)
+// EU func_800CD3C0_DCEA0
+void StopJetStreamEffect(u8 arg0) {
 	if (arg0 < 0x1E) {
 		if (D_80154088[arg0].unk0 == 5) {
 			if (D_80154088[arg0].unk4 < 2) {
@@ -5477,7 +5485,9 @@ void func_800D19DC_E098C(u8 arg0, u8 arg1) {
 }
 
 // Kill lightning effect?
-void func_800D1A1C_E09CC(u8 arg0) {
+// US func_800D1A1C_E09CC (src: GUESS, high)
+// EU func_800D1A4C_E152C
+void KillLightningEffect(u8 arg0) {
 	if (arg0 != 0xFB) {
 		if (D_80154088[arg0].unk0 == 8) {
 			FreeAllEffectUnits(arg0, 0);
@@ -5748,7 +5758,7 @@ s16 func_800D249C_E144C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 	s8 *loop_base;
 	s32 s0;
 
-	sp26 = func_800C19D4_D0984(0xB, 1);
+	sp26 = AllocateDoubleEffectUnit(0xB, 1);
 	if (sp26 != -3) {
 		entry = &D_80154318[sp26];
 		child_idx = entry->unk4;
@@ -6508,7 +6518,7 @@ s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5)
 	s16 sp2E;
 	s16 sp2C;
 
-	sp2E = func_800C19D4_D0984(0x10, 1);
+	sp2E = AllocateDoubleEffectUnit(0x10, 1);
 	sp2C = D_80154318[sp2E].unk4;
 	if (sp2E != -3) {
 		D_80154318[sp2E].unk2 = 1;
@@ -7743,7 +7753,7 @@ s16 func_800D951C_E84CC(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 	Unk80154318Entry *entry;
 	Unk80154318Entry *linkedEntry;
 
-	temp_v0 = func_800C19D4_D0984(0x14, 1);
+	temp_v0 = AllocateDoubleEffectUnit(0x14, 1);
 	if (temp_v0 != -3) {
 		temp_arg7 = arg7;
 		temp_arg1 = arg1;
@@ -7873,7 +7883,7 @@ s32 func_800D99F4_E89A4(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	Unk80154318Entry *temp_v1;
 
 	osSyncPrintf("Create group effect\n");
-	temp_v0 = func_800C19D4_D0984(0x15, 1);
+	temp_v0 = AllocateDoubleEffectUnit(0x15, 1);
 	if (temp_v0 != -3) {
 		temp_v1 = &D_80154318[temp_v0];
 		*(void **)&temp_v1->unk8 = arg0;
@@ -9125,7 +9135,7 @@ void DrawZBufferedEffects(void) {
 	func_800D10D0_E0080();
 
 	if (D_8013E344_14D2F4 >= 6) {
-		func_800E360C_F25BC();
+		DrawScreenFlash();
 	}
 
 	if (D_80156EDA >= 0x28B) {
@@ -10409,7 +10419,9 @@ void func_800E35E0_F2590(u8 arg0)
 	}
 }
 
-void func_800E360C_F25BC(void) {
+// US func_800E360C_F25BC (src: GUESS, medium)
+// EU func_800E363C_F311C
+void DrawScreenFlash(void) {
 	gDPPipeSync(D_8005BB2C++);
 	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_FOG);
 	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
@@ -11439,7 +11451,9 @@ void DisplayFXUnderWater(void) {
 }
 
 // displayFXOnWater - Ripples, splashes etc
-void func_800E7234_F61E4(void) {
+// US func_800E7234_F61E4 (src: EXE, high)
+// EU func_800E7264_F6D44
+void DisplayFXOnWater(void) {
 	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	DrawZBufferedEffects();
 	func_800E6A38_F59E8();

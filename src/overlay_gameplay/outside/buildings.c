@@ -1222,7 +1222,7 @@ void func_80118774_127724(void) {
 				}
 prepareBuilding:
 				if (building->hitPoints < (s8)building->unk10) {
-					func_800710D4_80084(0xFF, 0xFF, 0xFF);
+					SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 				}
 
 				if (typeIndex == D_8015EA28) {
@@ -1543,7 +1543,7 @@ renderBuilding:
 			goto revisitBuildings;
 		}
 		if (building->hitPoints < (s8)building->unk10) {
-			func_80070FB8_7FF68();
+			SetWorldFog();
 			building->unk10 = building->hitPoints;
 		}
 		building++;
