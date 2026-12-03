@@ -55,4 +55,6 @@ void osViExtendVStart(s32 arg0);
 void setRandomSeed(s32 arg0);
 s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1);
 
+u16 func_800038E0_44E0_U16(void);
+
 #endif

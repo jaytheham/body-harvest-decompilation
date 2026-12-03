@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/animation_channels.h"
+#include "overlay_gameplay/frontend/4DC90.h"
 #include "overlay_gameplay/frontend/52690.h"
 #include "core/53F0.h"
 #include "core/1050.h"

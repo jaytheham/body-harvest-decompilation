@@ -2,6 +2,15 @@
 #define FEC70_BSS
 #include <ultra64.h>
 #include "common.h"
+#include "core/17EE0.h"
+#include "overlay_gameplay/outside/108BF0.h"
+#include "overlay_gameplay/outside/1312D0.h"
+#include "overlay_gameplay/outside/857E0.h"
+#include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/buildings.h"
+#include "overlay_gameplay/outside/CFE30.h"
+#include "overlay_gameplay/outside/F9230.h"
+#include "overlay_gameplay/outside/FEC70.h"
 #include "overlay_gameplay/outside/1416E0.h"
 #include "core/loader.h"
 #include "core/53F0.h"

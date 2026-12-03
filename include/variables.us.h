@@ -153,7 +153,7 @@ extern const s16 D_801416C0_150670[4][2];
 // Overlay entry point (shared RAM address 0x80070270 for all gameplay
 // overlays).  Declared as a data array here; TUs that genuinely call it as a
 // function (FD80.c, 53F0.c) define OVERLAY_ENTRY_AS_FUNC to get the function
-// prototype from functions.us.h instead.
+// prototype from overlay_gameplay/entry.h instead.
 #ifndef OVERLAY_ENTRY_AS_FUNC
 extern u8 func_80070270[];
 #endif

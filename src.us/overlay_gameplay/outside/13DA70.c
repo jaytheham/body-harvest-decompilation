@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/AD60.h"
+#include "overlay_gameplay/outside/13DA70.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "core/1050.h"

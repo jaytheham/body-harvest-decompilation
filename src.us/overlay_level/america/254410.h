@@ -42,4 +42,16 @@ void func_802DECAC_25E3EC(u8 arg0);
 void func_802DED4C_25E48C(u8 arg0);
 void func_802DEE40_25E580(u8 arg0);
 
+void func_802D4DD4_254514(void);
+void func_802D5148_254888(void);
+void func_802D516C_2548AC(void);
+void func_802D51B8_2548F8(void);
+void func_802D52B0_2549F0(void);
+void func_802D546C_254BAC(void);
+void func_802D5530_254C70(void);
+void func_802D55A0_254CE0(void);
+void func_802D55E4_254D24(void);
+void func_802DEED4_25E614(void);
+s32 func_802DCCD8_25C418(u8 arg0);
+
 #endif

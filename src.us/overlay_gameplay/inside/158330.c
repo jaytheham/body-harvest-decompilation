@@ -1,6 +1,11 @@
 #define INSIDE_158330_BSS
 #include <ultra64.h>
 #include "common.h"
+#include "core/17EE0.h"
+#include "core/AD60.h"
+#include "overlay_gameplay/inside/158330.h"
+#include "overlay_gameplay/inside/1648A0.h"
+#include "overlay_gameplay/inside/173B60.h"
 #include "overlay_gameplay/inside/16AF30.h"
 #include "overlay_gameplay/inside/167C90.h"
 #include "core/loader.h"

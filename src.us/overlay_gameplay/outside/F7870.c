@@ -1,6 +1,9 @@
 #define OUTSIDE_F7870_BSS
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/108BF0.h"
+#include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/F9230.h"
 #include "overlay_gameplay/outside/F7870.h"
 #include "overlay_gameplay/outside/7F220.h"
 #include "core/loader.h"

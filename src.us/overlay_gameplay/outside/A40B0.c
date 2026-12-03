@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/AD60.h"
 #include "overlay_gameplay/outside/A40B0.h"
 
 u32 D_8013CB70_14BB20[] = {

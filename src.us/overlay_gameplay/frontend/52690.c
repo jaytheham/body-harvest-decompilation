@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/AD60.h"
 #include "overlay_gameplay/frontend/52690.h"
 #include "core/loader.h"
 #include "core/53F0.h"

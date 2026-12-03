@@ -46,4 +46,6 @@ void func_800946A4_A3654(u8 arg0);
 void func_80094B4C_A3AFC(u8 arg0);
 void func_80094BE0_A3B90(u8 arg0);
 
+s32 func_80092A50_A1A00_WordArgs(s32, s32, s32);
+
 #endif

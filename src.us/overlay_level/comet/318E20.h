@@ -77,5 +77,38 @@ void func_802E4918_328A68(u8 arg0);
 void func_802E4ACC_328C1C(u8 arg0);
 void func_802E4CB4_328E04(u8 arg0);
 
+void func_802D4F4C_31909C(void);
+void func_802D58BC_319A0C(void);
+void func_802D59BC_319B0C(void);
+void func_802D5C40_319D90(void);
+void func_802D5C98_319DE8(void);
+void func_802D5CF0_319E40(void);
+void func_802D5D48_319E98(void);
+void func_802D5DA0_319EF0(void);
+void func_802D5F24_31A074(void);
+void func_802D60B8_31A208(void);
+void func_802D624C_31A39C(void);
+void func_802D63E0_31A530(void);
+void func_802D6428_31A578(void);
+void func_802D6458_31A5A8(void);
+void func_802D6558_31A6A8(void);
+void func_802D657C_31A6CC(void);
+void func_802D659C_31A6EC(void);
+void func_802D6770_31A8C0(void);
+void func_802E1CC0_325E10(u8 arg0);
+void func_802E1324_325474(u8 arg0);
+void func_802E2390_3264E0(u8 arg0);
+int func_802E1EFC_32604C(u8 arg0, u8 arg1);
+int func_802E1AE4_325C34(u8 arg0, u8 arg1);
+int func_802E14F4_325644(u8 arg0);
+int func_802E1274_3253C4(u8 arg0);
+int func_802E1C34_325D84(u8 arg0);
+int func_802E193C_325A8C(u8 arg0);
+void func_802D997C_31DACC(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, f32 arg8);
+void func_802DE7C4_322914(u8 arg0);
+void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4);
+void func_802DDC44_321D94(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
+void func_802DA6D4_31E824(u8 arg0);
+
 #endif
 

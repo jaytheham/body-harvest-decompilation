@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/1B060.h"
+#include "libultra/pigetstat.h"
 #include "core/loader.h"
 #include "core/FD80.h"
 #include "core/53F0.h"

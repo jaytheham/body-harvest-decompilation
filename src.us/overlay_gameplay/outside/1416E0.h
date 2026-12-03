@@ -37,4 +37,6 @@ void func_80136214_1451C4(Unk80160080 *arg0);
 void DisplaySignposts(void);
 void func_80136B50_145B00(s32 arg0, s16 arg1);
 
+void func_80135D44(s32, s32, s32, f32);
+
 #endif

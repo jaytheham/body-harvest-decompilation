@@ -1,0 +1,15 @@
+#ifndef OVERLAY_GAMEPLAY_OUTSIDE_13DA70_H
+#define OVERLAY_GAMEPLAY_OUTSIDE_13DA70_H
+
+void func_8012EBC0_13DB70(u8 *arg0, u8 *arg1, u8 *arg2);
+void func_8013001C_13EFCC(void);
+void func_801306C4_13F674(u8 *arg0);
+void func_80130BA0_13FB50(void);
+void func_80131280_140230(u8 *arg0);
+s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 arg4, s32 arg5);
+void func_8012FE6C_13EE1C(s16);
+void func_8012F2DC_13E28C(u8 *src, u8 *dst, s32 increment);
+void func_8012F24C_13E1FC(u8 *arg0, s32 arg1);
+s32 func_8012F4E0_13E490(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, u8 arg7);
+
+#endif

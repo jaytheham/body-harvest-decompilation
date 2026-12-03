@@ -1,6 +1,13 @@
 #define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
+#include "core/17EE0.h"
+#include "core/AD60.h"
+#include "core/animation_channels.h"
+#include "core/E830.h"
+#include "overlay_gameplay/outside/108BF0.h"
+#include "overlay_gameplay/outside/A49A0.h"
+#include "overlay_gameplay/outside/BF9C0.h"
 #include "core/loader.h"
 #include "core/53F0.h"
 #include "core/12C80.h"

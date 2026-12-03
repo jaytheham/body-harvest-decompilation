@@ -5,7 +5,8 @@
 #include "PR/os_internal.h"
 #include "PRinternal/controller.h"
 #include "PRinternal/siint.h"
-#include "functions.us.h"
+#include "pfsisplug.h"
+#include "pfsgetstatus.h"
 
 s32 __osPfsGetStatus(OSMesgQueue* queue, int channel) {
     s32 ret = 0;

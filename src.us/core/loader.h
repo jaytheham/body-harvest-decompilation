@@ -33,4 +33,8 @@ void loadLevel(s32 arg0);
 void loadLevelCode(u8 arg0);
 void loadLevelData(u8 arg0);
 
+void func_80011858_12458(int arg0, s32 arg1);
+
+extern void (*__printfunc)(s32, s32);
+
 #endif

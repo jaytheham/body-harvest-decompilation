@@ -1,5 +1,10 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/1312D0.h"
+#include "overlay_gameplay/outside/884C0.h"
+#include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/buildings.h"
+#include "overlay_gameplay/outside/CFE30.h"
 #include "overlay_gameplay/outside/B8290.h"
 #include "overlay_gameplay/outside/B2CB0.h"
 #include "overlay_gameplay/outside/9BFF0.h"

@@ -1,6 +1,9 @@
 #define GAME_OSSETTIME_IMPL
 #include <ultra64.h>
 #include "common.h"
+#include "core/AD60.h"
+#include "core/E830.h"
+#include "overlay_gameplay/frontend/4DC90.h"
 #include "overlay_gameplay/frontend/52690.h"
 #include "overlay_gameplay/frontend/40720.h"
 #include "core/loader.h"
