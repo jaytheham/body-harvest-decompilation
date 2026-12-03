@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-03T00:09:36Z",
-  "commit": "95ab7c83",
-  "commit_timestamp": "2026-12-03T12:47:53+13:00",
+  "generated": "2026-12-03T03:42:58Z",
+  "commit": "a51d3212",
+  "commit_timestamp": "2026-12-03T16:42:13+13:00",
   "overall": {
     "total_functions": 3056,
     "matched": 3056,
@@ -321,7 +321,7 @@
       "asm_stubs": 0,
       "total": 1,
       "matched_pct": 100.0,
-      "contributor": "Jay"
+      "contributor": "jaytheham"
     },
     {
       "path": "libultra/aisetnextbuf.c",
@@ -721,7 +721,7 @@
       "asm_stubs": 0,
       "total": 6,
       "matched_pct": 100.0,
-      "contributor": "Jay"
+      "contributor": "jaytheham"
     },
     {
       "path": "libultra/jammesg.c",
@@ -891,7 +891,7 @@
       "asm_stubs": 0,
       "total": 1,
       "matched_pct": 100.0,
-      "contributor": "Jay"
+      "contributor": "jaytheham"
     },
     {
       "path": "libultra/pfsisplug.c",
@@ -901,7 +901,7 @@
       "asm_stubs": 0,
       "total": 3,
       "matched_pct": 100.0,
-      "contributor": "Jay"
+      "contributor": "jaytheham"
     },
     {
       "path": "libultra/piacs.c",
@@ -2531,7 +2531,7 @@
       "asm_stubs": 0,
       "total": 122,
       "matched_pct": 100.0,
-      "contributor": "TheGh0stShip"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/comet/alien_types.c",
@@ -2607,22 +2607,15 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 100,
-      "matched": 2595,
+      "files": 105,
+      "matched": 2728,
       "non_matching": 0,
       "asm_stubs": 0
     },
     {
       "name": "Jay",
-      "files": 148,
-      "matched": 335,
-      "non_matching": 0,
-      "asm_stubs": 0
-    },
-    {
-      "name": "TheGh0stShip",
-      "files": 1,
-      "matched": 122,
+      "files": 144,
+      "matched": 324,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -2938,7 +2931,7 @@
     },
     {
       "date": "2026-11-29",
-      "commit": "24f2bea",
+      "commit": "fc73145",
       "matched": 3056,
       "non_matching": 0,
       "total": 3056
