@@ -1715,6 +1715,9 @@ void func_8011A604_1295B4(void) {
 	s32 entryId;
 	BuildingInstance *inst;
 	BuildingType *type;
+	void *ambientModel;
+	s32 ambientSound;
+	f32 ambientVolume;
 
 	func_8011A2A0_129250();
 	if ((f64) D_8015EA30 != 0.0) {
@@ -1751,6 +1754,34 @@ void func_8011A604_1295B4(void) {
 		(func_8000726C_7E6C((u64) 0x17) == 0)) {
 		func_802D4CD0_18D7E0(0x16, 0); // send case 0x16 to mission/cutscene dispatcher - Atlantis raising cutscene
 		func_800072CC_7ECC((u64) 0x17);
+	}
+
+	/* Only one model in each level emits building ambience. */
+	ambientSound = 0x17F;
+	ambientVolume = 0.6f;
+	switch (currentLevel) {
+	case 1:
+		ambientModel = D_90193F8;
+		ambientSound = 0x175;
+		ambientVolume = 0.2f;
+		break;
+	case 2:
+		ambientModel = D_A01E340;
+		break;
+	case 3:
+		ambientModel = D_B007F80;
+		ambientSound = 0x32;
+		ambientVolume = 0.2f;
+		break;
+	case 4:
+		ambientModel = D_C014920;
+		break;
+	case 5:
+		ambientModel = D_D010EB0;
+		break;
+	default:
+		ambientModel = NULL;
+		break;
 	}
 
 	for (i = 0; i < 0xFF; i++) {
@@ -1878,7 +1909,7 @@ void func_8011A604_1295B4(void) {
 						}
 					}
 
-					if ((func_80117464_126414((u8)entryId) != 0) && !(((i * 7) + D_80052A8C) & 0x1F)) {
+					if (!(((i * 7) + D_80052A8C) & 0x1F) && func_80117464_126414((u8)entryId)) {
 
 						yTerrain = func_800038E0_44E0() & 0xFFFF;
 						y = func_800038E0_44E0() & 0xFFFF;
@@ -1918,28 +1949,12 @@ void func_8011A604_1295B4(void) {
 			func_800AD3BC_BC36C(entryId);
 		}
 
-		{
-
-			// building specific sound effects?
-			if ((currentLevel == 3) && (type->model == D_B007F80)) {
-				xPos = inst->xCoord;
-				zPos = inst->zCoord;
-				if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {
-					func_801371B8_146168(inst, 0x32, xPos, inst->yCoord, zPos, 0.2f);
-				}
-			} else if ((currentLevel == 1) && (type->model == D_90193F8) && (func_8000726C_7E6C((u64) 0x13) == 0)) {
-				xPos = inst->xCoord;
-				zPos = inst->zCoord;
-				if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {
-					func_801371B8_146168(inst, 0x175, xPos, inst->yCoord, zPos, 0.2f);
-				}
-			} else if (((currentLevel == 2) && (type->model == D_A01E340)) || ((currentLevel == 4) && (type->model == D_C014920)) ||
-					   ((currentLevel == 5) && (type->model == D_D010EB0))) {
-				xPos = inst->xCoord;
-				zPos = inst->zCoord;
-				if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {
-					func_801371B8_146168(inst, 0x17F, xPos, inst->yCoord, zPos, 0.6f);
-				}
+		if (ambientModel != NULL && type->model == ambientModel &&
+		    (ambientSound != 0x175 || !func_8000726C_7E6C((u64)0x13))) {
+			xPos = inst->xCoord;
+			zPos = inst->zCoord;
+			if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {
+				func_801371B8_146168(inst, ambientSound, xPos, inst->yCoord, zPos, ambientVolume);
 			}
 		}
 	}
