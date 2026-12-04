@@ -1,0 +1,88 @@
+"""A C file's BSS, linked in order with no fixed address.
+
+Like .fixed_bss, the C file supplies the storage, so the range is not scanned for
+symbols. Unlike .fixed_bss, no `. = ABSOLUTE()` is emitted: the preceding BSS
+(C objects and gap_bss subsegments that fill the gaps between them) adds up to
+this address, so the layout stays correct when anything before it grows.
+
+Loading this type also:
+- makes the linker script define `<path>_c_bss = .;` just before each C object's
+  .bss (before the input section is aligned), so symbols inside a C file's BSS
+  can be defined relative to it, e.g. `sym = ALIGN(core_53F0_c_bss, 0x10) + 0x8;`
+- writes undefined_syms_auto entries that fall inside a .c_bss range that way
+  instead of as absolute addresses (asm referencing a C file's statics).
+"""
+from src.splat.segtypes.common.bss import CommonSegBss
+from src.splat.segtypes import linker_entry as _linker_entry
+from src.splat.scripts import split as _split
+from src.splat.util import options
+
+# splat executes an extension module afresh for every segment of its type, so the
+# registry and the patches live on splat's own linker_entry module.
+if not hasattr(_linker_entry, "_bh_c_bss_segments"):
+    _linker_entry._bh_c_bss_segments = []
+_c_bss_segments = _linker_entry._bh_c_bss_segments
+
+
+class N64SegC_bss(CommonSegBss):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _c_bss_segments.append(self)
+
+    def should_scan(self):
+        return False
+
+
+def _cname(dir_and_name: str) -> str:
+    return _linker_entry.regex_data_segment_normalizer.sub("_", dir_and_name)
+
+
+def _emit_symbol_for_data(self, linker_writer):
+    _original_emit_symbol_for_data(self, linker_writer)
+    if (
+        self.object_path
+        and self.section_link_type == ".bss"
+        and self.object_path.suffixes[-2:] == [".c", ".o"]
+    ):
+        path_cname = _cname(
+            str(self.segment.dir / self.segment.name)
+            + ".".join(self.object_path.suffixes[:-1])
+        )
+        linker_writer._write_symbol(f"{path_cname}_bss", ".")
+
+
+def _c_bss_expression(symbol):
+    vram = symbol.vram_start
+    for seg in _c_bss_segments:
+        start = seg.vram_start
+        if not isinstance(start, int) or vram < start:
+            continue
+        nxt = seg.parent.get_next_subsegment_for_ram(start)
+        end = nxt.vram_start if nxt is not None else seg.get_most_parent().vram_end
+        if not isinstance(end, int) or vram >= end:
+            continue
+        top = seg.get_most_parent()
+        if top.get_exclusive_ram_id() is not None:
+            if symbol.segment is None or symbol.segment.get_most_parent() is not top:
+                continue
+        align = getattr(top, "subalign", None) or options.opts.subalign or 1
+        label = _cname(f"{seg.dir / seg.name}.c") + "_bss"
+        offset = vram - start
+        expr = f"ALIGN({label}, 0x{align:X})"
+        return expr if offset == 0 else f"{expr} + 0x{offset:X}"
+    return None
+
+
+def _write_undefined_auto(to_write, file_path):
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    with file_path.open("w", newline="\n") as f:
+        for symbol in to_write:
+            value = _c_bss_expression(symbol) or f"0x{symbol.vram_start:X}"
+            f.write(f"{symbol.name} = {value};\n")
+
+
+if not getattr(_linker_entry.LinkerEntry, "_bh_bss_labels", False):
+    _original_emit_symbol_for_data = _linker_entry.LinkerEntry.emit_symbol_for_data
+    _linker_entry.LinkerEntry.emit_symbol_for_data = _emit_symbol_for_data
+    _linker_entry.LinkerEntry._bh_bss_labels = True
+    _split.write_undefined_auto = _write_undefined_auto

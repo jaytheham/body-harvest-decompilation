@@ -83,6 +83,8 @@ TOOLS_DIR = tools
 # Files
 
 S_FILES         = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
+# BSS gaps that splat generates as labelled storage (gap_bss subsegments in the yaml).
+S_FILES        += $(foreach dir,$(firstword $(ASM_DIRS)),$(wildcard $(dir)/data/*/*.gap_bss.s $(dir)/data/*/*/*.gap_bss.s))
 C_FILES         = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)) $(if $(filter-out us,$(VERSION)),$(SHARED_C_FILES))
 # H_FILES       = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES       = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
