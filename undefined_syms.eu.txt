@@ -4343,12 +4343,6 @@ eu_D_80159D44 = ALIGN(overlay_gameplay_outside_108BF0_c_bss, 0x10) + 0x4; /* 0x8
 eu_D_80159D48 = ALIGN(overlay_gameplay_outside_108BF0_c_bss, 0x10) + 0x8; /* 0x80159D48 */
 eu_D_80159D4C = ALIGN(overlay_gameplay_outside_108BF0_c_bss, 0x10) + 0xC; /* 0x80159D4C */
 eu_D_80160080 = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xD0; /* 0x80160080 */
-eu_D_802566B0 = 0x802566B0;
-eu_D_802566C8 = 0x802566C8;
-eu_D_802566D4 = 0x802566D4;
-eu_D_802566E8 = 0x802566E8;
-eu_D_802571B8 = 0x802571B8;
-eu_D_80257A4C = 0x80257A4C;
 D_80033A74_34674 = D_800330B0_33CB0 + 0x9C4;
 D_8004758A = currentControllerStates + 2;
 D_8004758B = currentControllerStates + 3;
@@ -4566,6 +4560,7 @@ graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
 screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
 outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
 buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
+D_803DA800 = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
 zBufferPhysical = D_803DA800 - 0x80000000;
 
 /* Auto symbols inside a larger label or a C file's data. */
