@@ -4574,3 +4574,6 @@ D_80157FB8 = eu_D_80157FA8 + 0x10; /* 0x80157FB8 */
 D_80157FC5 = eu_D_80157FC4 + 0x1; /* 0x80157FC5 */
 eu_D_80157FC8 = eu_D_80157FC6 + 0x2; /* 0x80157FC8 */
 D_80157FCA = eu_D_80157FC6 + 0x4; /* 0x80157FCA */
+/* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
+   sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
+coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);
