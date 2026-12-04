@@ -149,7 +149,7 @@ void func_8000F368_FF68(void) {
 	((Vp *)D_8005BB24)->vp.vtrans[1] = (s16)(D_80068088 * 2);
 }
 
-void func_8000F478_10078(BhGfxTask *arg0) {
+void func_8000F478_10078(BhGfxTask *arg0, s32 dispatchNow) {
 	BhGfxTask *task;
 
 	osWritebackDCacheAll();
@@ -175,7 +175,12 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->msgQ = &D_8006A908;
 	task->msg = &task->unk68;
 	task->framebuffer = task->unk88;
-	osSendMesg(osScGetCmdQ(&D_800680A0), (OSMesg)task, 1);
+	if (dispatchNow) {
+		/* The scheduler can start this graphics task before the next VI. */
+		osSendMesg(&D_800680A0.interruptQ, (OSMesg)task, OS_MESG_BLOCK);
+	} else {
+		osSendMesg(osScGetCmdQ(&D_800680A0), (OSMesg)task, OS_MESG_BLOCK);
+	}
 }
 
 // US func_8000F5A8_101A8 (src: GUESS, medium)
@@ -359,7 +364,9 @@ void func_8000F6B0_102B0(void *arg0) {
 				osRecvMesg(&D_8006A8B0, &D_80068038, OS_MESG_BLOCK);
 				D_80052B38 = osGetCount() - frameStartCount;
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
-				func_8000F478_10078(&D_8006A940[taskIndex]);
+				func_8000F478_10078(&D_8006A940[taskIndex],
+				    pendingTasks == 0 && D_80052ACA == NORMAL_GAMEPLAY &&
+				    gameplayMode == GAMEPLAY_MODE_NORMAL);
 				taskStartCounts[taskIndex] = osGetCount();
 				D_80031B84_32784 = 1U - D_80031B84_32784;
 				taskIndex ^= 1;

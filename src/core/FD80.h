@@ -6,7 +6,7 @@ void func_8000EFB8_FBB8(void *);
 void StartLoadingThread(void (*arg0)(void *));
 void StopLoadingThread(void);
 void func_8000F218_FE18(void);
-void func_8000F478_10078(BhGfxTask *arg0);
+void func_8000F478_10078(BhGfxTask *arg0, s32 dispatchNow);
 void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2);
 void func_8000F618_10218(void);
 void func_8000F6B0_102B0(void *);

@@ -162,6 +162,18 @@ static void __scMain(void *arg)
         
 
         switch ((int) msg) {
+          default:
+              /* The game sends a KSEG0 task pointer only when it owns both
+               * graphics arenas and the earlier graphics queue is empty. */
+              if (((u32)msg >> 29) == 4) {
+                  OSScTask *sp = 0, *dp = 0;
+                  s32 state;
+                  __scAppendList(sc, (OSScTask *)msg);
+                  state = ((sc->curRSPTask == 0) << 1) | (sc->curRDPTask == 0);
+                  if (__scSchedule(sc, &sp, &dp, state) != state)
+                      __scExec(sc, sp, dp);
+              }
+              break;
           case (VIDEO_MSG):
               __scHandleRetrace(sc);
               break;

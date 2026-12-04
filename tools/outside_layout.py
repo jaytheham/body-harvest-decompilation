@@ -59,7 +59,7 @@ def preserve_layout(script):
     # These shifts reduce instruction conflicts between game, audio and OS
     # routines while preserving the exception-table and core-data addresses.
     for unit, padding in (("core/53F0", 224), ("core/12C80", 320),
-                          ("libultra/sndplayer", 32), ("libultra/load", 32),
+                          ("libultra/load", 32),
                           ("libultra/contram", 384)):
         marker = f"build/src/{unit}.c.o(.text);"
         script = script.replace(marker, f". += {padding};\n        {marker}")

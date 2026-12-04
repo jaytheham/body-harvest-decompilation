@@ -296,13 +296,9 @@ In the fixed-position harvester comparison the retail and experiment 43 player s
 
 83. **Start a ready outdoor graphics task before the next retrace.** On experiment 80, notified the scheduler immediately when the coordinator had no previous graphics task outstanding. The scheduler still checks readiness and audio priority. Traced each submitted task through its first RSP start, completion and the first VI origin change displaying its framebuffer. Across the same 40 landing updates the median CPU-submit-to-start time was 14.376 ms on 80 and 0.257 ms on 83. Start-to-completion took 19.656 and 19.515 ms. Submit-to-display fell from 45.917 to 29.811 ms (retail 35.828 ms). The landing CPU median was 21.493 ms and movement was 23.459 ms. The 971 paired updates matched retail on input, player, actors and RNG. Eight of eight moving fields and four of eight landing fields matched a captured parent field exactly. SHA-1 `cade5c0f9acfb670e2f24dbf738ffecae834734f`.
 
+84. **Defer the scanner's intermediate cache writeback when the previous graphics task has finished.** Used spare task-descriptor padding to carry the decision from the coordinator. Against experiment 81, landing took 21.630 ms, moving 23.315 ms, arrival 28.959 ms and the second road fight 25.750 ms. America took 21.831 ms and Comet 14.249 ms. The common windows showed too little benefit to keep the added state. SHA-1 `3b7765e4822efa6bd49a5150f73aade2e58d2609`.
 
-
-
-
-
-
-
+85. **Combine core placement with immediate graphics submission.** The first link exceeded the fixed exception-table address by 32 bytes. Removed the 32-byte spacer before the SDK sound player to fit the original address. Landing took 21.346 ms, movement 23.122 ms, America 21.642 ms and Comet 14.316 ms. The matched task trace measured 0.266 ms from submission to first RSP start and 30.690 ms to first display at landing. In the isolated graphics test (83), submission to display took 38.371 ms at arrival and 41.500 ms in the late fight, against 38.332 and 41.362 ms on its parent. Those combat windows still waited for the usual retrace. SHA-1 `fb574278fff1c73242e28572ea312d8683ff2dd1`.
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
