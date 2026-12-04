@@ -52,6 +52,7 @@ extern Unk80052B40 D_800949C8_64E78;
 extern u8 D_800949D4;
 extern u8 D_800949D4_64E84;
 extern FrontendInterpState D_800AC0CC;
+extern f32 D_800AC0E4_7C594;
 extern LookAt D_800D7978[];
 extern Unk80080530_Dst* D_800D7A1C;
 extern FrontendMovieResource* D_800D7A20;
