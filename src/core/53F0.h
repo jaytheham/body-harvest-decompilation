@@ -125,7 +125,7 @@ extern Vtx D_800315D8_321D8[];
 extern f32 D_80031618_32218;
 extern s32 D_8003161C_3221C;
 extern Unk80031620 D_80031620_32220[];
-extern s16 D_80031634_32234[];
+extern s16 D_80031634_32234[10];
 extern s32 D_80031636[];
 extern Acmd *audioCmdBuffers[]; // (US D_8003FB20) (src: GUESS, medium)
 extern BhAudioTask *D_8003FB28[];

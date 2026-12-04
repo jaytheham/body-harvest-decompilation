@@ -2588,11 +2588,11 @@ void func_802DA3EC_192EFC(u8 arg0)
 		{
 			if ((((highAlert != 0) && (alienInstances[arg0].hitPoints < (alienTypes[27].unk3A >> 1))) && (!(D_80052A8C & 1))) && (D_80031420 & 3))
 			{
-				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, -0x7F, 0, 0x14, 0xC, 8, 0xFF, D_8013E3C0_14D370[(currentLevel * 3) - 3], D_8013E3C0_14D370[(currentLevel * 3) - 2], D_8013E3C0_14D370[(currentLevel * 3) - 1], 0xFF);
+				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, -0x7F, 0, 0x14, 0xC, 8, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 			}
 			if ((alienInstances[arg0].flags & 0x80000000) && (D_80031420 & 3))
 			{
-				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 0x78, 0xA, 0xA, 0xFF, D_8013E3C0_14D370[(currentLevel * 3) - 3], D_8013E3C0_14D370[(currentLevel * 3) - 2], D_8013E3C0_14D370[(currentLevel * 3) - 1], 0xFF);
+				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 0x78, 0xA, 0xA, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 			}
 		}
 	}
@@ -2994,9 +2994,9 @@ void func_802DC500_195010(u8 arg0)
 								(rnd4 % 30) + 0x50, 8,
 								(rnd5 % 10) + 10,
 								(rnd6 % 55) + 35,
-								D_8013E3C0_14D370[(currentLevel * 3) - 3],
-								D_8013E3C0_14D370[(currentLevel * 3) - 2],
-								D_8013E3C0_14D370[(currentLevel * 3) - 1],
+								D_8013E3C0_14D370[currentLevel - 1].r,
+								D_8013E3C0_14D370[currentLevel - 1].g,
+								D_8013E3C0_14D370[currentLevel - 1].b,
 								0xFF);
 		}
 	}
@@ -3133,9 +3133,9 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 						0xA,
 						0x1E,
 						0x64,
-						D_8013E3C0_14D370[currentLevel * 3 - 3],
-						D_8013E3C0_14D370[currentLevel * 3 - 2],
-						D_8013E3C0_14D370[currentLevel * 3 - 1],
+						D_8013E3C0_14D370[currentLevel - 1].r,
+						D_8013E3C0_14D370[currentLevel - 1].g,
+						D_8013E3C0_14D370[currentLevel - 1].b,
 						0xFF);
 				}
 			}

@@ -438,8 +438,15 @@ Unk80031620 D_80031620_32220[] = {
 	{ 0x2A, 0x03, 0x00, 0x00 },
 };
 
-s16 D_80031634_32234[] = {
-	986, 993, 968, 992, 986, 996, 980, 995, 988, 992,
+/* Fog near/far pair for each level: [(currentLevel - 1) * 2] is near, [+ 1] is far.
+ * Kept as a flat s16 array: a struct or [5][2] array lets IDO fold the "- 1" into
+ * the load offset, which doesn't match. */
+s16 D_80031634_32234[10] = {
+	986, 993, /* Greece */
+	968, 992, /* Java */
+	986, 996, /* America */
+	980, 995, /* Siberia */
+	988, 992, /* Comet */
 };
 
 // US func_80005844_6444 (src: GUESS, medium)

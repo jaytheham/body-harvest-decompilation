@@ -6458,7 +6458,7 @@ void func_80089FAC_98F5C(u8 arg0)
 	}
 	if ((alienInstances[arg0].unk2C == 1) && (D_80031420 & 3))
 	{
-		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0_14D370[(currentLevel * 3) - 3], D_8013E3C0_14D370[(currentLevel * 3) - 2], D_8013E3C0_14D370[(currentLevel * 3) - 1], 0xFF);
+		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 	}
 	if (alienInstances[arg0].targetIndex != (-3))
 	{
@@ -6547,9 +6547,9 @@ void func_8008A3EC_9939C(u8 arg0) {
 				0xA,
 				0x14,
 				0x32,
-				D_8013E3C0_14D370[currentLevel * 3 - 3],
-				D_8013E3C0_14D370[currentLevel * 3 - 2],
-				D_8013E3C0_14D370[currentLevel * 3 - 1],
+				D_8013E3C0_14D370[currentLevel - 1].r,
+				D_8013E3C0_14D370[currentLevel - 1].g,
+				D_8013E3C0_14D370[currentLevel - 1].b,
 				0xFF);
 		}
 
@@ -6567,9 +6567,9 @@ void func_8008A3EC_9939C(u8 arg0) {
 			6,
 			0x28,
 			0xC8,
-			D_8013E3C0_14D370[currentLevel * 3 - 3],
-			D_8013E3C0_14D370[currentLevel * 3 - 2],
-			D_8013E3C0_14D370[currentLevel * 3 - 1]);
+			D_8013E3C0_14D370[currentLevel - 1].r,
+			D_8013E3C0_14D370[currentLevel - 1].g,
+			D_8013E3C0_14D370[currentLevel - 1].b);
 		scratch = &D_502D390;
 	}
 
@@ -6794,7 +6794,7 @@ void func_8008B190_9A140(u8 arg0) {
 					if (D_80031420 & 3) {
 						CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4,
 							0, 1, 0, 0x3C, 8, 0x14, 0x80,
-							D_8013E3C0_14D370[(currentLevel * 3) - 3], D_8013E3C0_14D370[(currentLevel * 3) - 2], D_8013E3C0_14D370[(currentLevel * 3) - 1], 0xFF);
+							D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 					}
 					alienInstances[arg0].unk26 = 1;
 				}
