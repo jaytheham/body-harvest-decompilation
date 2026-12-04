@@ -772,12 +772,12 @@ D_80159DDF = eu_D_80159E0F; /* 0x80159E0F, overlay_gameplay_outside BSS */
 D_80159DE0 = eu_D_80159E10; /* 0x80159E10, overlay_gameplay_outside BSS */
 D_80159DE2 = eu_D_80159E12; /* 0x80159E12, overlay_gameplay_outside BSS */
 D_80159DE4 = eu_D_80159E14; /* 0x80159E14, overlay_gameplay_outside BSS */
-greeceAirportTrainingTimer = 0x802DE4A0; /* (US D_802DE460) */
-greeceTrainingVehicleIndex = 0x802DE4A2; /* (US D_802DE462) */
-greecePollsturaFireTimer = 0x802DE4A4; /* (US D_802DE464) */
-greeceAmbulanceBridgeTimer = 0x802DE4A6; /* (US D_802DE466) */
-greeceAtlantisOffsetX = 0x802DE4A8; /* (US D_802DE468) */
-greeceAtlantisOffsetZ = 0x802DE4AA; /* (US D_802DE46A) */
+greeceAirportTrainingTimer = overlay_level_greece_data_bin + 0x0; /* 0x802DE4A0 */ /* (US D_802DE460) */
+greeceTrainingVehicleIndex = overlay_level_greece_data_bin + 0x2; /* 0x802DE4A2 */ /* (US D_802DE462) */
+greecePollsturaFireTimer = overlay_level_greece_data_bin + 0x4; /* 0x802DE4A4 */ /* (US D_802DE464) */
+greeceAmbulanceBridgeTimer = overlay_level_greece_data_bin + 0x6; /* 0x802DE4A6 */ /* (US D_802DE466) */
+greeceAtlantisOffsetX = overlay_level_greece_data_bin + 0x8; /* 0x802DE4A8 */ /* (US D_802DE468) */
+greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE4AA */ /* (US D_802DE46A) */
 
 /* overlay_level/java (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
@@ -796,12 +796,12 @@ D_8025668C = 0x802566BC;
 D_802566C0 = 0x802566F0;
 D_80256DEC = 0x80256E1C;
 D_80257A0C = 0x80257A3C;
-javaEvacuationTimer = 0x802E0FF0; /* (US D_802E0FB0) */
-D_802E0FB2 = 0x802E0FF2;
-D_802E0FB4 = 0x802E0FF4;
-D_802E0FB6 = 0x802E0FF6;
-D_802E0FB8 = 0x802E0FF8;
-D_802E0FBA = 0x802E0FFA;
+javaEvacuationTimer = overlay_level_java_data_bin + 0x0; /* 0x802E0FF0 */ /* (US D_802E0FB0) */
+D_802E0FB2 = overlay_level_java_data_bin + 0x2; /* 0x802E0FF2 */
+D_802E0FB4 = overlay_level_java_data_bin + 0x4; /* 0x802E0FF4 */
+D_802E0FB6 = overlay_level_java_data_bin + 0x6; /* 0x802E0FF6 */
+D_802E0FB8 = overlay_level_java_data_bin + 0x8; /* 0x802E0FF8 */
+D_802E0FBA = overlay_level_java_data_bin + 0xA; /* 0x802E0FFA */
 
 /* overlay_level/america (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
@@ -873,27 +873,27 @@ D_802571B2 = 0x802571E2;
 D_802571B8 = 0x802571E8;
 D_802E5920_329A70 = D_802E5688_3297D8 + 0x298; /* 0x802E5960 */
 D_802E5EC8_32A018 = D_802E5DF0_329F40 + 0xD8; /* 0x802E5F08 */
-D_802E7C30 = 0x802E7C70;
-D_802E7C32 = 0x802E7C72;
-D_802E7C34 = 0x802E7C74;
-D_802E7C36 = 0x802E7C76;
-D_802E7C38 = 0x802E7C78;
-D_802E7C38_R = 0x802E7C78;
-D_802E7C3A = 0x802E7C7A;
-D_802E7C3C = 0x802E7C7C;
-cometFadeStep = 0x802E7C80; /* (US D_802E7C40) */
-D_802E7C44 = 0x802E7C84;
-D_802E7C48 = 0x802E7C88;
-D_802E7C50 = 0x802E7C90;
-D_802E7C52 = 0x802E7C92;
-D_802E7C54 = 0x802E7C94;
-D_802E7C58 = 0x802E7C98;
-D_802E7C5A = 0x802E7C9A;
-D_802E7C5C = 0x802E7C9C;
-D_802E7C60 = 0x802E7CA0;
-D_802E7C64 = 0x802E7CA4;
-D_802E7C68 = 0x802E7CA8;
-D_802E7C6C = 0x802E7CAC;
+D_802E7C30 = overlay_level_comet_data_bin + 0x0; /* 0x802E7C70 */
+D_802E7C32 = overlay_level_comet_data_bin + 0x2; /* 0x802E7C72 */
+D_802E7C34 = overlay_level_comet_data_bin + 0x4; /* 0x802E7C74 */
+D_802E7C36 = overlay_level_comet_data_bin + 0x6; /* 0x802E7C76 */
+D_802E7C38 = overlay_level_comet_data_bin + 0x8; /* 0x802E7C78 */
+D_802E7C38_R = overlay_level_comet_data_bin + 0x8; /* 0x802E7C78 */
+D_802E7C3A = overlay_level_comet_data_bin + 0xA; /* 0x802E7C7A */
+D_802E7C3C = overlay_level_comet_data_bin + 0xC; /* 0x802E7C7C */
+cometFadeStep = overlay_level_comet_data_bin + 0x10; /* 0x802E7C80 */ /* (US D_802E7C40) */
+D_802E7C44 = overlay_level_comet_data_bin + 0x14; /* 0x802E7C84 */
+D_802E7C48 = overlay_level_comet_data_bin + 0x18; /* 0x802E7C88 */
+D_802E7C50 = overlay_level_comet_data_bin + 0x20; /* 0x802E7C90 */
+D_802E7C52 = overlay_level_comet_data_bin + 0x22; /* 0x802E7C92 */
+D_802E7C54 = overlay_level_comet_data_bin + 0x24; /* 0x802E7C94 */
+D_802E7C58 = overlay_level_comet_data_bin + 0x28; /* 0x802E7C98 */
+D_802E7C5A = overlay_level_comet_data_bin + 0x2A; /* 0x802E7C9A */
+D_802E7C5C = overlay_level_comet_data_bin + 0x2C; /* 0x802E7C9C */
+D_802E7C60 = overlay_level_comet_data_bin + 0x30; /* 0x802E7CA0 */
+D_802E7C64 = overlay_level_comet_data_bin + 0x34; /* 0x802E7CA4 */
+D_802E7C68 = overlay_level_comet_data_bin + 0x38; /* 0x802E7CA8 */
+D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7CAC */
 
 /* overlay_level/siberia (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
@@ -943,7 +943,7 @@ D_802E30F4 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x64; /* 0x802E31
 D_802E30F8 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x68; /* 0x802E3138 */
 D_802E30FB = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x6B; /* 0x802E313B */
 D_802E30FC = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x6C; /* 0x802E313C */
-siberiaWarriorsRemaining = 0x802E3140; /* (US D_802E3100) */
+siberiaWarriorsRemaining = overlay_level_siberia_data_bin + 0x0; /* 0x802E3140 */ /* (US D_802E3100) */
 
 /* overlay_level (shared C): EU labels of the level files' own data and read-only data that the EU assembly of their
    GLOBAL_ASM functions still names; the C object now owns that data, so each is pinned to its own address. */
