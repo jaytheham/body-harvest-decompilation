@@ -167,8 +167,8 @@ D_8009E4D4_186594 = D_8009E4C8_186588 + 0xC; /* 0x8009E4D4 */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E8D8 */
 D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E8DC */
 /* Symbols within overlay_gameplay/inside 167C90.c rodata (bytes provided by D_800A4F2X_bytes arrays) */
-D_800A4F28_18CFE8 = 0x800A4F28;
-D_800A4F30_18CFF0 = 0x800A4F30;
+D_800A4F28_18CFE8 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x168; /* 0x800A4F28 */
+D_800A4F30_18CFF0 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x170; /* 0x800A4F30 */
 D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
 D_800AA640 = D_800AA640_7AAF0; /* 0x800AA640 */
 D_800AA694 = D_800AA640_7AAF0 + 0x54; /* 0x800AA694 */
@@ -194,7 +194,6 @@ D_8013E3C0 = D_8013E3C0_14D370; /* 0x8013E3C0 */
 D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
 greeceTntExplosionA = D_80157F98; /* 0x80157F98, overlay_gameplay_outside BSS */ /* (US D_80157F98) */
 greeceTntExplosionB = D_80157F9A; /* 0x80157F9A, overlay_gameplay_outside BSS */ /* (US D_80157F9A) */
-D_802DD170 = 0x802DD170;
 greeceAirportTrainingTimer = overlay_level_greece_data_bin + 0x0; /* 0x802DE460 */ /* (US D_802DE460) */
 greeceTrainingVehicleIndex = overlay_level_greece_data_bin + 0x2; /* 0x802DE462 */ /* (US D_802DE462) */
 greecePollsturaFireTimer = overlay_level_greece_data_bin + 0x4; /* 0x802DE464 */ /* (US D_802DE464) */
@@ -244,7 +243,7 @@ D_A4800004 = 0xA4800004;
 D_A4800010 = 0xA4800010;
 
 D_802E2230_2C4660 = D_802E2228_2C4658 + 0x8; /* 0x802E2230 */
-D_802E3054_2C5484 = 0x802E3054;
+D_802E3054_2C5484 = ALIGN(overlay_level_siberia_2B7100_c_rodata, 0x10) + 0x1C4; /* 0x802E3054 */
 D_802E2408_2C4838 = D_802E22A8_2C46D8 + 0x160; /* 0x802E2408 */
 D_802E2734_2C4B64 = D_802E2434_2C4864 + 0x300; /* 0x802E2734 */
 D_802E2764_2C4B94 = D_802E2434_2C4864 + 0x330; /* 0x802E2764 */
