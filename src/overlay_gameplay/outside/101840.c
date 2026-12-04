@@ -643,8 +643,7 @@ void func_800F3670_102620(void) {
 		D_80157FF0[i] = i;
 	}
 	for (j = 0; j < 12; j = (u8)(j + 1)) {
-		D_801601F0[j] =
-			*(Unk801601F0 *)(D_801470C0_156070 + currentLevel * 0x108 + j * 0x16 - 0x108);
+		D_801601F0[j] = D_801470C0_156070[currentLevel - 1][j];
 	}
 }
 
