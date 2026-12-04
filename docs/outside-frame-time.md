@@ -240,6 +240,9 @@ In the fixed-position harvester comparison the retail and experiment 43 player s
 
 66. **Combine the dormant audio voice changes with experiment 61.** Greece landing fell from 22.943 to 22.887 ms and movement from 25.241 to 25.122 ms. Java, America, Siberia and Comet took 18.116, 22.670, 17.565 and 14.628 ms. Each level advanced 40 normal updates. The Java CPU profile included an extra function entry at the window boundary. SHA-1 `136d951682729dc7c320e0064c8194127cd43ad6`.
 
+67. **Combine cardinal terrain visibility and auxiliary voice dispatch.** A clean build measured 22.890 ms at Greece landing and 24.336 ms while moving, down from 25.122 ms moving in experiment 66. Each of the eight landing and eight moving video fields matched experiment 66 at the same retrace. Java, America, Siberia and Comet took 18.109, 22.685, 17.635 and 14.604 ms respectively. All four advanced 40 normal game updates. An incremental build after restoring the terrain sources produced the preceding hash because their old modification times predated the objects. Discarded that image and ran the measurements on the clean build, SHA-1 `525c8a67b51a4df31f0ec966597abaa0c2ea288b`.
+
+
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>

@@ -18,6 +18,7 @@ typedef struct TerrainVisibilityGrid {
 	s16 eyeX, eyeZ, yaw;
 	u16 cone;
 	s16 scrollX, scrollZ, mapX, mapZ;
+	u16 cardinalCutoff;
 	/* Each patch has one parent and at most sixteen single-tile tests. */
 	u8 patches[25][17];
 } TerrainVisibilityGrid;

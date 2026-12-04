@@ -3,6 +3,7 @@
 #include "core/linker_symbols.h"
 #include "core/surface_properties.h"
 #include "core/terrain_lookup.h"
+#include "core/trig_tables.h"
 #include "core/world_tables.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
@@ -1727,6 +1728,16 @@ static void prepareTerrainVisibility(void) {
 	    grid->scrollZ != D_80149436 || grid->mapX != D_80151DD8.mapPosX ||
 	    grid->mapZ != D_80151DD8.mapPosY) {
 		bzero(grid->patches, sizeof(grid->patches));
+		if (grid->cone != D_8014FD2A) {
+			s32 lo = 0, hi = 1024, half = D_8014FD2A >> 1;
+			s32 target = half <= 0x2000 ? half : 0x4001 - half;
+			while (lo < hi) {
+				s32 mid = (lo + hi) / 2;
+				if (D_8003D800_3E400[mid] < target) lo = mid + 1;
+				else hi = mid;
+			}
+			grid->cardinalCutoff = lo;
+		}
 		grid->eyeX = eyeX;
 		grid->eyeZ = eyeZ;
 		grid->yaw = D_80047950;
@@ -1736,6 +1747,57 @@ static void prepareTerrainVisibility(void) {
 		grid->mapX = D_80151DD8.mapPosX;
 		grid->mapZ = D_80151DD8.mapPosY;
 	}
+}
+
+/* In a cardinal view, the nearer side of a pair of corners is always
+ * at least as visible at the same forward distance. The center remains
+ * an independent sample because either end may cross the radius cutoff. */
+static s32 cardinalTerrainPoint(s32 forward, s32 side, s32 alongZ, s32 half, s32 cutoff) {
+	s32 scaled, limit;
+	if (forward <= 0 || forward * forward + side * side >= 4500 * 4500) return 0;
+	if (half <= 0x2000) {
+		scaled = side * 1024;
+		limit = forward * cutoff;
+		if (scaled != limit || !alongZ) return scaled < limit;
+	} else {
+		if (side <= forward) return 1;
+		scaled = forward * 1024;
+		limit = side * cutoff;
+		if (scaled != limit || alongZ) return scaled >= limit;
+	}
+	/* A reciprocal of a rounded float can land just below an exact
+	 * table index. Use the original atan at that one boundary. */
+	return alongZ ? (!side || 0x4000 - func_80003740_4340((f32)forward / side) < half)
+	              : func_80003740_4340((f32)side / forward) < half;
+}
+
+static s32 cardinalTerrainRect(s16 x, s16 z, s32 size) {
+	s32 dx = x - terrainVisibilityGrid.eyeX, dz = z - terrainVisibilityGrid.eyeZ;
+	s32 yaw = (u16)(0x4000 - terrainVisibilityGrid.yaw);
+	s32 half = terrainVisibilityGrid.cone >> 1;
+	s32 alongZ, near, far, side, end, center, closest;
+	s32 cutoff = terrainVisibilityGrid.cardinalCutoff;
+	if ((yaw & 0x3fff) || !half || half > 0x4000 ||
+	    (s32)x + size > 32767 || (s32)z + size > 32767 ||
+	    (u32)(dx + 16384) > 32768 || (u32)(dz + 16384) > 32768) {
+		return func_800B960C_C85BC(x, z, size, size);
+	}
+	if ((u32)(dx + size / 2 + size - 1) < 2 * size - 1 &&
+	    (u32)(dz + size / 2 + size - 1) < 2 * size - 1) return 1;
+	alongZ = yaw & 0x4000;
+	near = alongZ ? dz : dx;
+	side = alongZ ? dx : dz;
+	if (yaw & 0x8000) near = -near - size;
+	far = near + size;
+	end = side + size;
+	center = side + size / 2;
+	if (center < 0) center = -center;
+	if (side < 0) side = -side;
+	if (end < 0) end = -end;
+	closest = side < end ? side : end;
+	if (cardinalTerrainPoint(far, closest, alongZ, half, cutoff)) return 1;
+	if (cardinalTerrainPoint(near + size / 2, center, alongZ, half, cutoff)) return 1;
+	return cardinalTerrainPoint(near, closest, alongZ, half, cutoff);
 }
 
 static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
@@ -1748,7 +1810,8 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 		D_8014F854 = *slot - 1;
 		return D_8014F854;
 	}
-	visible = func_800B960C_C85BC(x, z, size, size);
+	visible = cardinalTerrainRect(x, z, size);
+	D_8014F854 = visible;
 	*slot = visible + 1;
 	return visible;
 }
