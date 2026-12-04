@@ -9,6 +9,9 @@ Loading this type also:
 - makes the linker script define `<path>_c_bss = .;` just before each C object's
   .bss (before the input section is aligned), so symbols inside a C file's BSS
   can be defined relative to it, e.g. `sym = ALIGN(core_53F0_c_bss, 0x10) + 0x8;`
+- names BSS symbols from their vram alone (D_8014F800), never from a ROM
+  address: one past the end of the segment's ROM means nothing, and these are
+  the names C and the generated asm use for them.
 - writes undefined_syms_auto entries that fall inside a .c_bss range that way
   instead of as absolute addresses (asm referencing a C file's statics).
 """
@@ -16,6 +19,7 @@ from src.splat.segtypes.common.bss import CommonSegBss
 from src.splat.segtypes import linker_entry as _linker_entry
 from src.splat.scripts import split as _split
 from src.splat.util import options
+from src.splat.util import symbols as _symbols
 
 # splat executes an extension module afresh for every segment of its type, so the
 # registry and the patches live on splat's own linker_entry module.
@@ -81,7 +85,23 @@ def _write_undefined_auto(to_write, file_path):
             f.write(f"{symbol.name} = {value};\n")
 
 
+def _default_name(self):
+    rom = self.rom
+    seg = self.segment.get_most_parent() if self.segment is not None else None
+    if (
+        isinstance(rom, int)
+        and seg is not None
+        and isinstance(seg.rom_end, int)
+        and rom >= seg.rom_end
+        and self.type not in ("func", "jtbl", "label", "jtbl_label")
+    ):
+        return f"D_{self.vram_start:08X}"
+    return _original_default_name.fget(self)
+
+
 if not getattr(_linker_entry.LinkerEntry, "_bh_bss_labels", False):
+    _original_default_name = _symbols.Symbol.default_name
+    _symbols.Symbol.default_name = property(_default_name)
     _original_emit_symbol_for_data = _linker_entry.LinkerEntry.emit_symbol_for_data
     _linker_entry.LinkerEntry.emit_symbol_for_data = _emit_symbol_for_data
     _linker_entry.LinkerEntry._bh_bss_labels = True

@@ -22,7 +22,6 @@ D_801483A4_157354 = overlay_gameplay_outside_buildingPropertyData_c + 0x14; /* 0
 D_80148620_1575D0 = overlay_gameplay_outside_buildingPropertyData_c + 0x290; /* 0x80148620 */
 D_80148690_157640 = overlay_gameplay_outside_buildingPropertyData_c + 0x300; /* 0x80148690 */
 D_801486A0_157650 = overlay_gameplay_outside_buildingPropertyData_c + 0x310; /* 0x801486A0 */
-D_80149380 = 0x80149380;
 
 /* Symbols within 857E0.c data section (offset into D_8013BB14_14AAC4) */
 D_8013BB6C_14AB1C = D_8013BB14_14AAC4 + 0x58; /* 0x8013BB6C */
@@ -41,7 +40,7 @@ D_8009C4C8_184588 = D_8009C1A8_184268 + 0x320; /* 0x8009C4C8 */
 D_800A0964_188A24_target = D_800A0964_188A24; /* 0x800A0964 */
 
 /* Write alias for D_8014ECC8 to prevent address CSE */
-D_8014ECC8_W = 0x8014ECC8;
+D_8014ECC8_W = D_8014ECC8; /* 0x8014ECC8, overlay_gameplay_outside BSS */
 /* Write alias for D_80140C84 to prevent address CSE */
 D_80140C84_W = D_80140C84_14FC34; /* 0x80140C84 */
 D_040A6650 = 0x040A6650;
@@ -310,36 +309,10 @@ D_800E1D70 = 0x800E1D70;
 D_800FCF50 = 0x800FCF50;
 D_8013B8F0 = 0x8013B8F0;
 D_8013E3C0 = D_8013E3C0_14D370; /* 0x8013E3C0 */
-D_80149380 = 0x80149380;
-D_801493E0 = 0x801493E0;
-D_8014D182 = 0x8014D182;
-D_8014DD50 = 0x8014DD50;
-D_8014DD54 = 0x8014DD54;
-D_8014F828 = 0x8014F828;
-D_8015273E = 0x8015273E;
 /* Volatile read/write alias for func_800C927C_D822C (canonical D_80156EDA is auto-detected). */
-D_80156EDA_Draw = 0x80156EDA;
-D_80157F76 = 0x80157F76;
-D_80157F78 = 0x80157F78;
-D_80157F7C = 0x80157F7C;
-D_80157F80 = 0x80157F80;
-D_80157F84 = 0x80157F84;
-D_80157F88 = 0x80157F88;
-D_80157F8C = 0x80157F8C;
-D_80157F8E = 0x80157F8E;
-D_80157F94 = 0x80157F94;
-D_80157F95 = 0x80157F95;
-D_80157F96 = 0x80157F96;
-greeceTntExplosionA = 0x80157F98; /* (US D_80157F98) */
-greeceTntExplosionB = 0x80157F9A; /* (US D_80157F9A) */
-D_80157FAC = 0x80157FAC;
-D_80157FAE = 0x80157FAE;
-D_80157FB0 = 0x80157FB0;
-D_80159320 = 0x80159320;
-D_80159DDF = 0x80159DDF;
-D_80159DE0 = 0x80159DE0;
-D_80159DE2 = 0x80159DE2;
-D_80159DE4 = 0x80159DE4;
+D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
+greeceTntExplosionA = D_80157F98; /* 0x80157F98, overlay_gameplay_outside BSS */ /* (US D_80157F98) */
+greeceTntExplosionB = D_80157F9A; /* 0x80157F9A, overlay_gameplay_outside BSS */ /* (US D_80157F9A) */
 D_80160300 = 0x80160300;
 D_80160B00 = 0x80160B00;
 D_80161700 = 0x80161700;
@@ -560,8 +533,7 @@ debugCameraDistanceX = D_8013E438_14D3E8; /* 0x8013E438 */
 debugCameraDistanceY = D_8013E438_14D3E8; /* 0x8013E438 */
 debugCameraDistanceZ = D_8013E438_14D3E8; /* 0x8013E438 */
 
-D_80157FE4_Write = 0x80157FE4;
-D_80157F9F = 0x80157F9F;
+D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
 
 D_802E7C38_R = D_802E7C38;
 
@@ -731,3 +703,18 @@ zBufferPhysical = D_803DA800 - 0x80000000;
 
 /* Tentative C definitions whose storage is in core BSS. */
 weaponSlots = weaponSlots_storage; /* 0x80048138 */
+
+/* Tentative C definitions whose storage is in overlay_gameplay_outside BSS. */
+D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
+D_8015F9D0 = D_8015F9D0_storage; /* 0x8015F9D0 */
+/* BSS symbols inside a larger generated label. */
+D_80157F9F = D_80157F9E + 0x1; /* 0x80157F9F, inside D_80157F9E */
+D_8014D182 = D_8014D180 + 0x2; /* 0x8014D182, inside D_8014D180 */
+D_80157F76 = D_80157F74 + 0x2; /* 0x80157F76, inside D_80157F74 */
+D_80157F7C = D_80157F78 + 0x4; /* 0x80157F7C, inside D_80157F78 */
+D_80157F80 = D_80157F78 + 0x8; /* 0x80157F80, inside D_80157F78 */
+D_80157F84 = D_80157F78 + 0xC; /* 0x80157F84, inside D_80157F78 */
+D_80157F88 = D_80157F78 + 0x10; /* 0x80157F88, inside D_80157F78 */
+D_80157F95 = D_80157F94 + 0x1; /* 0x80157F95, inside D_80157F94 */
+D_80157F98 = D_80157F96 + 0x2; /* 0x80157F98, inside D_80157F96 */
+D_80157F9A = D_80157F96 + 0x4; /* 0x80157F9A, inside D_80157F96 */
