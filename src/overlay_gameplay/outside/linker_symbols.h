@@ -17,7 +17,7 @@ extern Unk80157600 D_8013D1B0;
 extern s32 D_8013D580;
 extern Unk80052B40 D_8013D588;
 extern Vtx D_8013D5E8[4];
-extern u8 D_8013E3C0[];
+extern u8 D_8013E3C0_14D370[];
 extern s32 D_8013E450;
 extern Unk8013E45C D_8013E45C[];
 extern u8 D_80140768[];

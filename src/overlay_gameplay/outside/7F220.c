@@ -342,8 +342,8 @@ void func_80070CC0_7FC70(void) {
 // US func_80070FB8_7FF68 (src: GUESS, high)
 // EU func_80070FE8_80AC8
 void SetWorldFog(void) {
-	gDPSetFogColor(displayListCursor++, D_80047743, D_80047744, D_80047745, D_800313F4);
-	gSPFogPosition(displayListCursor++, D_800313F8, D_800313FC);
+	gDPSetFogColor(displayListCursor++, D_80047743, D_80047744, D_80047745, D_800313F4_31FF4);
+	gSPFogPosition(displayListCursor++, D_800313F8_31FF8, D_800313FC_31FFC);
 }
 
 // Set object fog

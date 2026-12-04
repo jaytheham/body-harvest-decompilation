@@ -117,4 +117,4 @@ u8 *D_800944E8_64998[125] = {
     "#",
 };
 
-s16 D_800946DC_64B8C = 0x18;
+s16 currentFrontendState = 0x18;

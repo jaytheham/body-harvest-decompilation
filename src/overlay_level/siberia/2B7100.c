@@ -730,10 +730,10 @@ void func_802D4F1C_2B734C(void) {
 	u8 sp33;
 	s16 i;
 
-	D_800313F8 = 0x3B6;
-	D_800313E8 = D_80047743 = 0x2F;
-	D_800313EC = D_80047744 = 0x7B;
-	D_800313F0 = D_80047745 = 0x2E;
+	D_800313F8_31FF8 = 0x3B6;
+	D_800313E8_31FE8 = D_80047743 = 0x2F;
+	D_800313EC_31FEC = D_80047744 = 0x7B;
+	D_800313F0_31FF0 = D_80047745 = 0x2E;
 	for (i = 0; i < 0x26; i++) {
 		func_80004A38_5638((u8)i, (s8 *)&sp35, (s8 *)&sp34, (s8 *)&sp33);
 		D_802E30A0[i] = D_802D48D0[i];
@@ -778,15 +778,15 @@ void func_802D5058_2B7488(void) {
 	if ((f64)blend != -1.0) {
 		Unk80031620 *levelColors;
 		lighting = (s32)((f64)(200 - D_80154300) * 0.3 + 920.0);
-		D_800313F8 = (s32)((f32)lighting + ((f32)(0x3B6 - lighting)) * blend);
+		D_800313F8_31FF8 = (s32)((f32)lighting + ((f32)(0x3B6 - lighting)) * blend);
 		levelColors = D_80031620_32220;
 		levelColors = &levelColors[currentLevel - 1];
 		r = levelColors->unk0;
 		g = levelColors->unk1;
 		b = levelColors->unk2;
-		D_800313E8 = D_80047743 = (f32)r + ((f32)(0x2F - r)) * blend;
-		D_800313EC = D_80047744 = (f32)g + ((f32)(0x7B - g)) * blend;
-		D_800313F0 = D_80047745 = (f32)b + ((f32)(0x2E - b)) * blend;
+		D_800313E8_31FE8 = D_80047743 = (f32)r + ((f32)(0x2F - r)) * blend;
+		D_800313EC_31FEC = D_80047744 = (f32)g + ((f32)(0x7B - g)) * blend;
+		D_800313F0_31FF0 = D_80047745 = (f32)b + ((f32)(0x2E - b)) * blend;
 		redAdjustment = -12.0f * blend;
 		greenAdjustment = -3.0f * blend;
 		for (i = 0; i < 0x26; i++) {
@@ -818,7 +818,7 @@ void func_802D5754_2B7B84(void) {
 	snowThickness = (snowThickness >> 2) >= 11 ? (snowThickness >> 2) : 10;
 	func_800E2720_F16D0(snowThickness);
 	if (currentShieldWallIndex != 0) {
-		D_800313F8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
+		D_800313F8_31FF8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
 	}
 	if (currentShieldWallIndex == 2) {
 		waterLevel = 0x400;

@@ -597,7 +597,6 @@ D_8004DCB4 = D_8004DCE4; /* 0x8004DCE4, core BSS */
 D_8004DCB8 = D_8004DCE8; /* 0x8004DCE8, core BSS */
 D_80052A8C = D_80052ABC; /* 0x80052ABC, core BSS */
 AddToHumanKilledCount = func_800AE010_BCFC0 + 0x180; /* 0x800AE1C0 */
-D_8013E3C0 = D_8013E384_14D334 + 0x3C; /* 0x8013E3F0 */
 D_801493E0 = eu_D_80149410; /* 0x80149410, overlay_gameplay_outside BSS */
 D_8014D182 = D_8014D1B2; /* 0x8014D1B2, overlay_gameplay_outside BSS */
 D_8014DD50 = eu_D_8014DD80; /* 0x8014DD80, overlay_gameplay_outside BSS */
@@ -684,7 +683,6 @@ D_802E0E48 = D_802E0E48_2C3278; /* 0x802E0E88 */
 
 /* overlay_level/comet (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_800313FC = D_800313FC_31FFC; /* 0x8003142C */
 D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_800481B2 = D_800481E2; /* 0x800481E2, core BSS */
 D_800481BC = D_800481EC; /* 0x800481EC, core BSS */
@@ -740,10 +738,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7CAC */
 
 /* overlay_level/siberia (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_800313E8 = D_800313E8_31FE8; /* 0x80031418 */
-D_800313EC = D_800313EC_31FEC; /* 0x8003141C */
-D_800313F0 = D_800313F0_31FF0; /* 0x80031420 */
-D_800313F8 = D_800313F8_31FF8; /* 0x80031428 */
 D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
 D_80047743 = eu_D_80047773; /* 0x80047773, core BSS */
@@ -1093,7 +1087,6 @@ D_13E440 = outsideViewportPhysical;
 D_140A80 = buildingViewportPhysical;
 guMtxXFML = func_80022FC0_23BC0; /* 0x80022FC0 */
 D_80031260_31E60 = D_80031230 + 0x30; /* 0x80031290 */
-D_800313F4 = D_800313F4_31FF4; /* 0x80031424 */
 D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial; /* 0x8003E12C */
 D_8003E290_3EE90 = D_8003E290_3EE90_initial; /* 0x8003E2C0 */
 D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial; /* 0x8003E3D0 */
@@ -2188,11 +2181,9 @@ D_800311A8 = D_800311A0 + 0x8; /* 0x800311D8 */
 D_800311D0 = D_800311A0 + 0x30; /* 0x80031200 */
 D_800313C8_31FC8 = D_800313C4_31FC4 + 0x4; /* 0x800313F8 */
 D_800313D0_31FD0 = core_53F0_c; /* 0x80031400 */
-D_800314CC = D_800314C8_320C8 + 0x4; /* 0x800314FC */
 D_80047F84 = eu_D_80047FB4; /* 0x80047FB4, core BSS */
 D_80052B18 = eu_D_80052B48; /* 0x80052B48, core BSS */
 D_80094848_64CF8 = D_80094844_64CF4 + 0x4; /* 0x80095008 */
-D_80094900 = D_80094900_64DB0; /* 0x800950C0 */
 D_80094904_64DB4 = D_80094900_64DB0 + 0x4; /* 0x800950C4 */
 D_80094908_64DB8 = D_80094900_64DB0 + 0x8; /* 0x800950C8 */
 D_8009490C_64DBC = D_80094900_64DB0 + 0xC; /* 0x800950CC */
@@ -2205,7 +2196,6 @@ D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
 D_80094950_64E00 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
 D_80094958_64E08 = D_80094954_64E04 + 0x4; /* 0x80095118 */
 D_80094998_64E48 = D_80094954_64E04 + 0x44; /* 0x80095158 */
-D_800949C0 = D_800949C0_64E70; /* 0x80095180 */
 D_800949D4 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
 D_800949D4_64E84 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
 D_80095110_655C0 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
@@ -2490,7 +2480,6 @@ D_800AF4B8_7F968 = D_800AE958_7EE08;
 D_800AF4DC_7F98C = D_800AE97C_7EE2C;
 
 D_800D7978 = eu_D_800D84D8; /* 0x800D84D8, overlay_gameplay_frontend BSS */
-D_8009499C = D_8009499C_64E4C; /* 0x8009515C */
 
 D_800D74AC = eu_D_800D800C; /* 0x800D800C, overlay_gameplay_frontend BSS */
 D_800D74AE = eu_D_800D800E; /* 0x800D800E, overlay_gameplay_frontend BSS */
@@ -2522,7 +2511,6 @@ D_800D6D88 = eu_D_800D78E8; /* 0x800D78E8, overlay_gameplay_frontend BSS */
 D_800D6D89 = eu_D_800D78E9; /* 0x800D78E9, overlay_gameplay_frontend BSS */
 D_800D6D8A = eu_D_800D78EA; /* 0x800D78EA, overlay_gameplay_frontend BSS */
 
-currentFrontendState = D_800946DC_64B8C; /* 0x80094E9C */
 D_80048024 = D_80048054; /* 0x80048054, core BSS */
 
 D_8015EA28_Read = D_8015EA28;

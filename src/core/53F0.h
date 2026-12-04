@@ -87,12 +87,9 @@ extern s16 D_800313D8;
 extern s16 D_800313DC;
 extern s16 D_800313E0;
 extern s16 D_800313E4_31FE4;
-extern u8 D_800313E8;
-extern u8 D_800313EC;
-extern u8 D_800313F0;
-extern u8 D_800313F4; // World fog alpha value
-extern s16 D_800313F8; // World fog near distance
-extern s16 D_800313FC; // World fog far distance
+extern u8 D_800313E8_31FE8;
+extern u8 D_800313EC_31FEC;
+extern u8 D_800313F0_31FF0;
 extern f32 D_80031404;
 extern f32 D_8003140C;
 extern s32 D_80031410;
@@ -109,7 +106,6 @@ extern s32 D_80031458[];
 extern s32 D_80031474[];
 extern s8 D_800314C4; // Human Meter Game Over value - 40 easy mode, 25 hero mode
 extern s32 D_800314C8_320C8;
-extern OSMesg D_800314CC;
 extern OSMesg D_800314CC_320CC;
 extern Vp D_800314D0_320D0[];
 extern u8 *D_800314F0_320F0[];

@@ -9,6 +9,6 @@ extern Gfx* D_800942D8_64788;
 extern f32 D_800942DC_6478C;
 extern FrontendItemRenderData D_800942E0_64790[];
 extern u8 *D_800944E8_64998[];
-extern s16 D_800946DC_64B8C;
+extern s16 currentFrontendState;
 
 #endif

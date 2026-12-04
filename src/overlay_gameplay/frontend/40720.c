@@ -119,7 +119,7 @@ s32 func_80070270_40720(s32 arg0) {
 	case 11:
 		return ShowInventoryScreen();
 	case 12:
-		D_800946DC_64B8C = FE_STATE_PRESS_START;
+		currentFrontendState = FE_STATE_PRESS_START;
 		DoBootToStartMenuSequence();
 		break;
 	}
@@ -2243,7 +2243,7 @@ void func_80075D58_46208(s32 arg0) {
 	u16 perspectiveNormal;
 
 	func_800132CC_13ECC();
-	if (D_800946DC_64B8C != FE_STATE_PRESS_START) {
+	if (currentFrontendState != FE_STATE_PRESS_START) {
 		func_800791A0_49650(3);
 		return;
 	}
@@ -2361,7 +2361,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(1);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC, 1);
+		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2388,7 +2388,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(2);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC, 1);
+		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2563,7 +2563,7 @@ s16 ShowSelectSlotScreen(void) {
 	D_800909B0[4].itemState = 0;
 	D_800909B0[D_800D74A4].itemState = 1;
 
-	if (D_80094900) { saveFile = 3; } else { saveFile = 3; }
+	if (D_80094900_64DB0) { saveFile = 3; } else { saveFile = 3; }
 	if (saveFile--) {
 		do {
 			D_800D6D90[saveFile] = GetSaveFileLevel(saveFile);
@@ -4423,7 +4423,7 @@ void ShowGameOverScreen(void) {
 	fade = 0;
 	D_80052ACC = 1;
 
-	for (timer = 0x1F4; timer-- + D_80094900 * 0; ) {
+	for (timer = 0x1F4; timer-- + D_80094900_64DB0 * 0; ) {
 		fade += 2;
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 		func_80011E14_12A14(0);
@@ -4749,7 +4749,7 @@ void ShowClearSaveScreen(void) {
 	int one;
 
 	timer = 0x4F;
-	tempOsc = D_80094900 * 0;
+	tempOsc = D_80094900_64DB0 * 0;
 	startReleased = 0;
 	func_800791A0_49650(1);
 	gDPFullSync(displayListCursor++);
@@ -5208,7 +5208,7 @@ void ShowMissionSuccessScreen(void) {
 	u32 totalMinutes;
 
 	D_80047FA0 = 5;
-	D_800946DC_64B8C = FE_STATE_PRESS_START;
+	currentFrontendState = FE_STATE_PRESS_START;
 	D_80052A98[4].score = D_80052B2C->unk30;
 	D_80052A98[4].humansKilled = 0;
 
