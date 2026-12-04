@@ -36,6 +36,12 @@ vram_classes:
   - {name: gameplay_inside, vram: 0x800702A0, follows_classes: [kernel]}
   # Buffers shared by core and the gameplay overlays, after the largest of those.
   - {name: gameplay_buffers, vram: 0x80160330, follows_classes: [gameplay_frontend, gameplay_outside, gameplay_inside]}
+  # Each level overlay is loaded after the shared buffers.
+  - {name: level_greece, vram: 0x802D4D10, follows_classes: [gameplay_buffers]}
+  - {name: level_java, vram: 0x802D4D10, follows_classes: [gameplay_buffers]}
+  - {name: level_america, vram: 0x802D4D10, follows_classes: [gameplay_buffers]}
+  - {name: level_siberia, vram: 0x802D4D10, follows_classes: [gameplay_buffers]}
+  - {name: level_comet, vram: 0x802D4D10, follows_classes: [gameplay_buffers]}
 
 segments:
   - name: header
@@ -569,7 +575,7 @@ segments:
   - name: overlay_level_greece
     type: code
     start: 0x18E340
-    vram: 0x802D4D10
+    vram_class: level_greece
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
@@ -612,7 +618,7 @@ segments:
   - name: overlay_level_java
     type: code
     start: 0x1EE540
-    vram: 0x802D4D10
+    vram_class: level_java
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:
@@ -655,7 +661,7 @@ segments:
   - name: overlay_level_america
     type: code
     start: 0x254F70
-    vram: 0x802D4D10
+    vram_class: level_america
     bss_size: 0x20
     exclusive_ram_id: 802D4D10
     overlay: true
@@ -698,7 +704,7 @@ segments:
   - name: overlay_level_siberia
     type: code
     start: 0x2B7C60
-    vram: 0x802D4D10
+    vram_class: level_siberia
     bss_size: 0x70
     exclusive_ram_id: 802D4D10
     overlay: true
@@ -741,7 +747,7 @@ segments:
   - name: overlay_level_comet
     type: code
     start: 0x319980
-    vram: 0x802D4D10
+    vram_class: level_comet
     exclusive_ram_id: 802D4D10
     overlay: true
     subsegments:

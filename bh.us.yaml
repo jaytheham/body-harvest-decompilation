@@ -32,6 +32,12 @@ vram_classes:
   - {name: gameplay_inside, vram: 0x80070270, follows_classes: [kernel]}
   # Buffers shared by core and the gameplay overlays, after the largest of those.
   - {name: gameplay_buffers, vram: 0x80160300, follows_classes: [gameplay_frontend, gameplay_outside, gameplay_inside]}
+  # Each level overlay is loaded after the shared buffers.
+  - {name: level_greece, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_java, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_america, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_siberia, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_comet, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
 
 segments:
   - name: header
@@ -576,7 +582,7 @@ segments:
   - name: overlay_level_greece
     type: code
     start: 0x18D7E0
-    vram: 0x802D4CD0
+    vram_class: level_greece
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -638,6 +644,8 @@ segments:
     type: code
     start: 0x1E42E0
     vram: 0x8032B7D0
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_greece_CLASS_VRAM + 0x56B00)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -669,7 +677,7 @@ segments:
   - name: overlay_level_java
     type: code
     start: 0x1ED9E0
-    vram: 0x802D4CD0
+    vram_class: level_java
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -731,6 +739,8 @@ segments:
     type: code
     start: 0x24AD10
     vram: 0x80332000
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_java_CLASS_VRAM + 0x5D330)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -762,7 +772,7 @@ segments:
   - name: overlay_level_america
     type: code
     start: 0x254410
-    vram: 0x802D4CD0
+    vram_class: level_america
     bss_size: 0x20
     exclusive_ram_id: 802D4CD0
     overlay: true
@@ -826,6 +836,8 @@ segments:
     type: code
     start: 0x2ADA00
     vram: 0x8032B7D0
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_america_CLASS_VRAM + 0x56B00)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -857,7 +869,7 @@ segments:
   - name: overlay_level_siberia
     type: code
     start: 0x2B7100
-    vram: 0x802D4CD0
+    vram_class: level_siberia
     bss_size: 0x70
     exclusive_ram_id: 802D4CD0
     overlay: true
@@ -921,6 +933,8 @@ segments:
     type: code
     start: 0x30F720
     vram: 0x8032B7D0
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_siberia_CLASS_VRAM + 0x56B00)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -952,7 +966,7 @@ segments:
   - name: overlay_level_comet
     type: code
     start: 0x318E20
-    vram: 0x802D4CD0
+    vram_class: level_comet
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -1014,6 +1028,8 @@ segments:
     type: code
     start: 0x36D0C0
     vram: 0x80328F70
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_comet_CLASS_VRAM + 0x542A0)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
