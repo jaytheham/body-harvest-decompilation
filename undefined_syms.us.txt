@@ -139,13 +139,6 @@ D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E8DC */
 D_800A4F28_18CFE8 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x168; /* 0x800A4F28 */
 D_800A4F30_18CFF0 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x170; /* 0x800A4F30 */
 D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
-D_800D6D91 = func_800D6C18_E5BC8 + 0x179; /* 0x800D6D91 */
-D_800D6D9C = func_800D6C18_E5BC8 + 0x184; /* 0x800D6D9C */
-D_800D6DAF = func_800D6C18_E5BC8 + 0x197; /* 0x800D6DAF */
-D_800D747A = func_800D7284_E6234 + 0x1F6; /* 0x800D747A */
-D_800DE0B2 = func_800DDF78_ECF28 + 0x13A; /* 0x800DE0B2 */
-D_800DE0B4 = func_800DDF78_ECF28 + 0x13C; /* 0x800DE0B4 */
-D_800DE104 = func_800DDF78_ECF28 + 0x18C; /* 0x800DE104 */
 D_800FCF50 = overlay_gameplay_inside_bss_800A5860_end + 0x4; /* 0x800FCF50 */
 D_8013B8F0 = _overlay_gameplay_outsideSegmentTextEnd; /* 0x8013B8F0 */
 /* Volatile read/write alias for func_800C927C_D822C (canonical D_80156EDA is auto-detected). */
