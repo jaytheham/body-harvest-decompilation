@@ -34,6 +34,8 @@ vram_classes:
   - {name: gameplay_frontend, vram: 0x800702A0, follows_classes: [kernel]}
   - {name: gameplay_outside, vram: 0x800702A0, follows_classes: [kernel]}
   - {name: gameplay_inside, vram: 0x800702A0, follows_classes: [kernel]}
+  # Buffers shared by core and the gameplay overlays, after the largest of those.
+  - {name: gameplay_buffers, vram: 0x80160330, follows_classes: [gameplay_frontend, gameplay_outside, gameplay_inside]}
 
 segments:
   - name: header
@@ -373,7 +375,7 @@ segments:
     type: code
     start: 0x7FD80
     vram_class: gameplay_outside
-    bss_size: 0x16E90
+    bss_size: 0x16F80
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
@@ -552,6 +554,17 @@ segments:
     overlay: true
     subsegments:
       - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C}
+
+  # Fixed-size buffers (frame buffers, level tables, ...) that code reaches by symbol. Nothing in the
+  # ROM: they are generated as labelled storage, linked after the gameplay overlays.
+  - name: gameplay_buffers
+    type: code
+    start: 0x18E340
+    vram_class: gameplay_buffers
+    exclusive_ram_id: gameplay_buffers
+    bss_size: 0x1749E0
+    subsegments:
+      - {start: 0x18E340, type: gap_bss, name: gameplay_buffers/bss_80160330, vram: 0x80160330}
 
   - name: overlay_level_greece
     type: code
