@@ -915,6 +915,8 @@ void func_800B2854_C1804(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 	}
 }
 
+extern const u8 groundDefaultLight[32][32];
+
 static void terrainLightScale(s32 dx, s32 dz, s32 underwater, f32 scale[3]) {
 	s32 temp_v0;
 	f32 factor;
@@ -922,25 +924,31 @@ static void terrainLightScale(s32 dx, s32 dz, s32 underwater, f32 scale[3]) {
 	f32 nz;
 	s8 normal[3];
 
-	nx = (f32)(dx * 32);
-	nz = (f32)(dz * 32);
-	{
-		f32 temp_f2;
-		/* Normalize the light direction to signed byte components. */
-		temp_f2 = (f32)(127.5 / sqrtf((nx * nx) + 262144.0f + (nz * nz)));
-		normal[0] = (s8)(s32)(temp_f2 * nx);
-		normal[1] = (s8)(s32)(temp_f2 * 512.0f);
-		normal[2] = (s8)(s32)(temp_f2 * nz);
+	if ((u32)(dx + 16) < 32 && (u32)(dz + 16) < 32 &&
+	    D_8013DAC0_14CA70[0] == 0.39f && D_8013DAC0_14CA70[1] == 0.89f &&
+	    D_8013DAC0_14CA70[2] == -0.3f) {
+		temp_v0 = groundDefaultLight[dx + 16][dz + 16];
+	} else {
+		nx = (f32)(dx * 32);
+		nz = (f32)(dz * 32);
+		{
+			f32 temp_f2;
+			/* Normalize the light direction to signed byte components. */
+			temp_f2 = (f32)(127.5 / sqrtf((nx * nx) + 262144.0f + (nz * nz)));
+			normal[0] = (s8)(s32)(temp_f2 * nx);
+			normal[1] = (s8)(s32)(temp_f2 * 512.0f);
+			normal[2] = (s8)(s32)(temp_f2 * nz);
+		}
+
+		temp_v0 = (s32)((((f32)normal[0] * D_8013DAC0_14CA70[0]) + ((f32)normal[1] * D_8013DAC0_14CA70[1])) + ((f32)normal[2] * D_8013DAC0_14CA70[2]));
+		if (temp_v0 <= 0) {
+			temp_v0 = 1;
+		} else if (temp_v0 >= 0x80) {
+			temp_v0 = 0x7F;
+		}
 	}
 
-	temp_v0 = (s32)((((f32)normal[0] * D_8013DAC0_14CA70[0]) + ((f32)normal[1] * D_8013DAC0_14CA70[1])) + ((f32)normal[2] * D_8013DAC0_14CA70[2]));
-	if (temp_v0 <= 0) {
-		temp_v0 = 1;
-	} else if (temp_v0 >= 0x80) {
-		temp_v0 = 0x7F;
-	}
-
-	factor = (f32)(temp_v0 / 127.5);
+	factor = (f32)(temp_v0 * (1.0 / 127.5));
 	if (underwater) {
 		scale[0] = factor * (D_8013DA84_14CA34[currentLevel - 1].r - D_8013DA48_14C9F8[currentLevel - 1].r) + D_8013DA48_14C9F8[currentLevel - 1].r;
 		scale[1] = factor * (D_8013DA84_14CA34[currentLevel - 1].g - D_8013DA48_14C9F8[currentLevel - 1].g) + D_8013DA48_14C9F8[currentLevel - 1].g;

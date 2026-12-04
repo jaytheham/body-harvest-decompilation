@@ -11188,6 +11188,14 @@ static const Gfx greeceWaterEffectState[] = {
 	gsSPEndDisplayList()
 };
 
+/* The last four vertex bytes are RGBA in big-endian graphics memory. */
+typedef struct WaterEffectVertex {
+	s16 x, y, z;
+	u16 flag;
+	s16 s, t;
+	u32 rgba;
+} WaterEffectVertex;
+
 void func_800E6A38_F59E8(void)
 {
   s32 slotCount = 4;
@@ -11200,14 +11208,10 @@ void func_800E6A38_F59E8(void)
   s16 baseZ;
   s16 xOff;
   s32 remain;
-  Gfx *packet;
+
   s16 zOff;
-  Vtx *vtx0;
-  Vtx *vtx1;
-  Vtx *vtx2;
-  Vtx *vtx3;
-  Vtx *vtx4;
-  Vtx *vtx5;
+  WaterEffectVertex *vertices;
+  s32 i;
   if ((currentLevel != 1) || (D_80052ACA == 2))
   {
 	return;
@@ -11241,93 +11245,32 @@ void func_800E6A38_F59E8(void)
 		  radius = 2;
 		}
 		radius *= 20;
-		xOff = (((f32) coss(-angle)) / 32768.0) * (radius + 20);
-		/* Both trig calls have read the angle. Reuse it for the sine result. */
-		angle = sins(-angle);
-		zOff = (((f32) angle) / 32768.0) * (radius + 20);
+		xOff = (coss(-angle) * (radius + 20)) / 32768;
+		zOff = (sins(-angle) * (radius + 20)) / 32768;
 
-		/* Store the first coordinate before advancing the vertex cursor. */
-		vtx0 = D_8005BB34;
-		vtx0->v.ob[0] = (u16)baseX;
-		D_8005BB34++;
-		vtx0->v.ob[1] = baseY;
-		vtx0->v.ob[2] = baseZ;
-		vtx0->v.tc[0] = 0x1000;
-		vtx0->v.tc[1] = 0x0800;
-		vtx1 = D_8005BB34;
-		D_8005BB34->v.ob[0] = (u16)baseX;
-		D_8005BB34++;
-		vtx1->v.ob[1] = baseY + 0x14;
-		vtx1->v.ob[2] = baseZ;
-		vtx1->v.tc[0] = 0x1000;
-		vtx1->v.tc[1] = 0;
-		vtx2 = D_8005BB34;
-		vtx2->v.ob[0] = baseX + xOff;
-		D_8005BB34++;
-		vtx2->v.ob[1] = baseY + 0x14;
-		vtx2->v.tc[0] = 0;
-		vtx2->v.tc[1] = 0x0800;
-		vtx2->v.ob[2] = baseZ + zOff;
-		vtx3 = D_8005BB34;
-		vtx3->v.ob[0] = baseX - xOff;
-		D_8005BB34++;
-		vtx3->v.ob[1] = baseY + 0x14;
-		vtx3->v.ob[2] = baseZ - zOff;
-		vtx3->v.tc[0] = 0x1000;
-		vtx3->v.tc[1] = 0;
-		vtx4 = D_8005BB34;
-		D_8005BB34->v.ob[0] = baseX + (entry->unkC >> 7);
-		D_8005BB34++;
-		vtx4->v.ob[1] = (baseY + (entry->unk10 >> 7)) + 0x14;
-		vtx4->v.ob[2] = baseZ + (entry->unk14 >> 7);
-		vtx4->v.tc[0] = 0;
-		((u16 *)vtx4->v.tc)[1] = 0x0800;
-		vtx5 = D_8005BB34;
-		vtx5->v.ob[0] = vtx4->v.ob[0];
-		D_8005BB34++;
-		vtx5->v.ob[1] = vtx4->v.ob[1];
-		vtx5->v.ob[2] = vtx4->v.ob[2];
-		vtx5->v.tc[0] = 0;
-		vtx5->v.tc[1] = 0;
-		vtx5->v.cn[0] = 0;
-		vtx4->v.cn[0] = 0;
-		vtx3->v.cn[0] = 0;
-		vtx2->v.cn[0] = 0;
-		vtx1->v.cn[0] = 0;
-		vtx0->v.cn[0] = 0;
-		vtx5->v.cn[1] = 0;
-		vtx4->v.cn[1] = 0;
-		vtx3->v.cn[1] = 0;
-		vtx2->v.cn[1] = 0;
-		vtx1->v.cn[1] = 0;
-		vtx0->v.cn[1] = 0;
-		vtx5->v.cn[2] = 0;
-		vtx4->v.cn[2] = 0;
-		vtx3->v.cn[2] = 0;
-		vtx2->v.cn[2] = 0;
-		vtx1->v.cn[2] = 0;
-		vtx0->v.cn[2] = 0;
-
-		/* These discarded tests preserve IDO's vertex and packet register lifetimes. */
-		if (((u32)vtx1 & 0x20) |
-		    ((angle & 1) + (angle & 2)) |
-		    (((u32)vtx3 & 0x20) + ((u32)vtx3 & 0x40) + ((u32)vtx3 & 0x80) +
-		     ((u32)vtx3 & 0x100) + ((u32)vtx3 & 0x200)) |
-		    (((u32)vtx5 & 0x20) + ((u32)vtx5 & 0x40) + ((u32)vtx5 & 0x80)) |
-		    (((u32)D_8005BB34 & 2) + ((u32)D_8005BB34 & 4) + ((u32)D_8005BB34 & 8)) |
-		    ((baseX & 1) + (baseX & 2) + (baseX & 4)) |
-		    (zOff == 0x0800) | ((zOff & 1) + (zOff & 2) + (zOff & 4))) {}
-		vtx0->v.cn[3] = vtx1->v.cn[3] = vtx2->v.cn[3] = vtx3->v.cn[3] = vtx4->v.cn[3] = vtx5->v.cn[3] = 0xFF;
-		if (((D_8005BB2C != 0) + ((u32)D_8005BB2C & 8) + ((u32)D_8005BB2C & 16)) |
-		    (xOff == 0x0800) | (remain & 8)) {}
-		/* Keep the vertex upload on one source line for IDO's schedule. */
-		packet = D_8005BB2C++; packet->words.w0 = _SHIFTL(G_VTX, 24, 8) | (6 << 10) | (6 * sizeof(Vtx) - 1); packet->words.w1 = K0_TO_PHYS(vtx0);
-		if ((entry->unk0 & 1) | (entry->unk4 & 2) | (entry->unk8 & 4)) {}
-		packet = D_8005BB2C;
-		D_8005BB2C = &packet[1];
-		gSP1Triangle(packet, 0, 1, 4, 0);
-		/* Reuse the fourth vertex local for the last packet. */
-		gSP1Triangle(vtx3 = (Vtx *)D_8005BB2C++, 2, 3, 5, 0);
+		vertices = (WaterEffectVertex *)D_8005BB34;
+		gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34), 6, 0);
+		D_8005BB34 += 6;
+		vertices[0].x = vertices[1].x = baseX;
+		vertices[0].y = baseY;
+		vertices[1].y = vertices[2].y = vertices[3].y = baseY + 20;
+		vertices[0].z = vertices[1].z = baseZ;
+		vertices[2].x = baseX + xOff;
+		vertices[2].z = baseZ + zOff;
+		vertices[3].x = baseX - xOff;
+		vertices[3].z = baseZ - zOff;
+		vertices[4].x = vertices[5].x = baseX + (entry->unkC >> 7);
+		vertices[4].y = vertices[5].y = baseY + (entry->unk10 >> 7) + 20;
+		vertices[4].z = vertices[5].z = baseZ + (entry->unk14 >> 7);
+		vertices[0].s = vertices[1].s = vertices[3].s = 0x1000;
+		vertices[2].s = vertices[4].s = vertices[5].s = 0;
+		vertices[0].t = vertices[2].t = vertices[4].t = 0x0800;
+		vertices[1].t = vertices[3].t = vertices[5].t = 0;
+		for (i = 0; i < 6; i++) {
+			vertices[i].rgba = 0x000000FF;
+		}
+		gSP1Triangle(D_8005BB2C++, 0, 1, 4, 0);
+		gSP1Triangle(D_8005BB2C++, 2, 3, 5, 0);
 	  }
 
 	}

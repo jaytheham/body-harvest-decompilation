@@ -1,5 +1,7 @@
 """Keep the retail US binary interfaces used by the outdoor performance build."""
+import math
 import re
+import struct
 from pathlib import Path
 
 
@@ -15,6 +17,23 @@ def sine_table():
     return "outsideSine = .;\n" + "\n".join(
         "SHORT(0x%04X);" % (value & 0xFFFF) for value in wave
     )
+
+
+def default_terrain_light():
+    """Encode the normal and dot product with the original R4300 rounding."""
+    def single(value):
+        return struct.unpack(">f", struct.pack(">f", value))[0]
+
+    sun = tuple(map(single, (0.39, 0.89, -0.3)))
+    values = []
+    for dx in range(-16, 16):
+        for dz in range(-16, 16):
+            x, y, z = dx * 32, 512, dz * 32
+            scale = single(127.5 / single(math.sqrt(x*x + y*y + z*z)))
+            nx, ny, nz = (int(single(scale * v)) for v in (x, y, z))
+            dot = single(single(single(nx * sun[0]) + single(ny * sun[1])) + single(nz * sun[2]))
+            values.append(max(1, min(127, int(dot))))
+    return "groundDefaultLight = .;\n" + "\n".join("BYTE(%d);" % v for v in values)
 
 
 def preserve_layout(script):
@@ -42,7 +61,7 @@ def preserve_layout(script):
         f"build/src/overlay_gameplay/outside/{name}.c.o(.bss);"
         for name in ("terrain_cache", "entity_cache")
     )
-    script = script.replace(marker, f"{cache}\n        {sine_table()}\n        {marker}")
+    script = script.replace(marker, f"{cache}\n        {sine_table()}\n        {default_terrain_light()}\n        {marker}")
     for segment, (text_end, rodata_end) in limits.items():
         for section, offset in (("Text", text_end), ("RoData", rodata_end)):
             marker = f"_{segment}Segment{section}End = .;"
