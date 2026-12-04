@@ -1576,3 +1576,12 @@ D_8009E4C8_186588 = 0x8009E4C8; // rom:0x186588 size:0x38E
 D_800AA640_7AAF0 = 0x800AA640; // rom:0x7AAF0 size:0x8
 D_801407F4_14F7A4 = 0x801407F4; // rom:0x14F7A4 size:0xC0
 weaponTable = 0x80145BE0; // rom:0x154B90 size:0xA83
+
+
+// C symbols that generated asm refers to (by name, or as symbol + offset); were aliases in undefined_syms
+D_8009499C_64E4C = 0x8009499C; // rom:0x64E4C size:0x24
+D_8009C1A8_184268 = 0x8009C1A8; // rom:0x184268 size:0x320
+D_8013BB14_14AAC4 = 0x8013BB14; // rom:0x14AAC4 size:0x5C
+mysteryData = 0x80147080; // rom:0x156030 size:0x570
+D_802E5688_3297D8 = 0x802E5688; // rom:0x3297D8 size:0x730
+D_802E5DF0_329F40 = 0x802E5DF0; // rom:0x329F40 size:0x9E0

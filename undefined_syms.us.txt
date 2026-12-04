@@ -9,7 +9,6 @@ D_80145C10_154BC0 = weaponTable + 0x30; /* 0x80145C10 */
 D_801464C8_155478 = weaponTable + 0x8E8; /* 0x801464C8 */
 D_801465B8_155568 = weaponTable + 0x9D8; /* 0x801465B8 */
 D_80146688_155638 = mapFocusPoints + 0x10; /* 0x80146688 */
-D_80147098_156048 = mysteryData + 0x18; /* 0x80147098 */
 D_801470C0_156070 = mysteryData + 0x40; /* 0x801470C0 */
 D_801475F0_1565A0 = D_801475F0_1565A0data; /* 0x801475F0 */
 D_801479B0_156960 = D_801479B0_156960data; /* 0x801479B0 */
@@ -21,13 +20,11 @@ D_80148690_157640 = overlay_gameplay_outside_buildingPropertyData_c + 0x300; /* 
 D_801486A0_157650 = overlay_gameplay_outside_buildingPropertyData_c + 0x310; /* 0x801486A0 */
 
 /* Symbols within 857E0.c data section (offset into D_8013BB14_14AAC4) */
-D_8013BB6C_14AB1C = D_8013BB14_14AAC4 + 0x58; /* 0x8013BB6C */
 D_8013D8C6_14C876 = overlay_gameplay_outside_B8290_c + 0x6; /* 0x8013D8C6 */
 
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8008DE50_175F10) */
 D_8008DE58_175F18 = D_8008DE50_175F10 + 0x8; /* 0x8008DE58 */
 D_8008DE78_175F38 = D_8008DE50_175F10 + 0x28; /* 0x8008DE78 */
-D_8009C4C4_184584 = D_8009C1A8_184268 + 0x31C; /* 0x8009C4C4 */
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8009C4C4_184584) */
 D_8009C4C8_184588 = D_8009C1A8_184268 + 0x320; /* 0x8009C4C8 */
 D_800A0964_188A24_target = D_800A0964_188A24; /* 0x800A0964 */
@@ -141,7 +138,6 @@ func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x80070270 */
 D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
 D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
 D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80094950 */
-D_800949BC_64E6C = D_8009499C_64E4C + 0x20; /* 0x800949BC */
 D_800949D4 = D_800949D4_64E84; /* 0x800949D4 */
 /* Symbols within overlay_gameplay/inside 1648A0.c data section (addresses aliased into D_8009E4C8_186588) */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E8D8 */
@@ -221,8 +217,6 @@ D_A4800018 = 0xA4800018;
 D_A5000508 = 0xA5000508;
 D_A5000510 = 0xA5000510;
 D_D040F50 = 0x0D040F50;
-D_802E5920_329A70 = D_802E5688_3297D8 + 0x298; /* 0x802E5920 */
-D_802E5EC8_32A018 = D_802E5DF0_329F40 + 0xD8; /* 0x802E5EC8 */
 D_802E6E20_32AF70 = D_802E6D60_32AEB0 + 0xC0; /* 0x802E6E20 */
 
 /* libultra globals referenced by libultra_rom lib objects (data lives in the core databin) */
