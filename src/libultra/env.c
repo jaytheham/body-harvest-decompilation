@@ -97,6 +97,10 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
      */
     inp = AL_RESAMPLER_OUT;
 
+    /* Consume the wake on entry. An update queued during this pull can
+     * set the slot again, even if the envelope stops before returning. */
+    if (e->busSlot) *e->busSlot = NULL;
+
     while (e->ctrlList != 0) { 
         lastOffset = thisOffset;
         thisOffset = e->ctrlList->delta;
@@ -304,6 +308,9 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
      */
     if (e->delta > e->segEnd)
         e->delta = e->segEnd;
+    if (e->busSlot && (e->ctrlList || e->motion == AL_PLAYING)) {
+        *e->busSlot = &e->filter;
+    }
 
 #ifdef AUD_PROFILE
     PROFILE_AUD(env_num, env_cnt, env_max, env_min);
@@ -325,6 +332,7 @@ s32 alEnvmixerParam(void *filter, s32 paramID, void *param)
               e->ctrlList = (ALParam *)param;
           }            
           e->ctrlTail = (ALParam *)param;
+          if (e->busSlot) *e->busSlot = f;
           
           break;
         
@@ -338,6 +346,7 @@ s32 alEnvmixerParam(void *filter, s32 paramID, void *param)
 
       case (AL_FILTER_START):
           e->motion = AL_PLAYING;
+          if (e->busSlot) *e->busSlot = f;
           if (f->source)
               (*f->source->setParam)(f->source, AL_FILTER_START, param);
           break;

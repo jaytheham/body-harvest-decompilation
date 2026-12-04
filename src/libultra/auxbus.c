@@ -41,17 +41,9 @@ Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
 
     for (i = 0; i < m->sourceCount; i++) {
         ALFilter *source = sources[i];
-        if (source->handler == alEnvmixerPull) {
-            ALEnvMixer *voice = (ALEnvMixer *)source;
-            if (!voice->ctrlList && voice->motion != AL_PLAYING) {
-                if (voice->delta > voice->segEnd) {
-                    voice->delta = voice->segEnd;
-                }
-                continue;
-            }
+        if (source != NULL) {
+            ptr = (source->handler)(source, outp, outCount, sampleOffset, ptr);
         }
-        ptr = (source->handler)(source, outp, outCount, sampleOffset,
-                                    ptr);
     }
     
     return ptr;
@@ -65,7 +57,17 @@ s32 alAuxBusParam(void *filter, s32 paramID, void *param)
     switch (paramID) {
 
         case (AL_FILTER_ADD_SOURCE):
-            sources[m->sourceCount++] = (ALFilter *) param;
+            {
+                ALFilter *source = (ALFilter *)param;
+                ALFilter **slot = &sources[m->sourceCount++];
+                if (source->handler == alEnvmixerPull) {
+                    ALEnvMixer *voice = (ALEnvMixer *)source;
+                    /* A second attachment leaves the first bus callable. */
+                    if (voice->busSlot) *voice->busSlot = source;
+                    voice->busSlot = slot;
+                }
+                *slot = source;
+            }
             break;
             
         default:

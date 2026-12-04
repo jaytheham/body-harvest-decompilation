@@ -226,7 +226,7 @@ void alEnvmixerNew(ALEnvMixer *e, ALHeap *hp)
     e->pan = 0;
     e->ctrlList = 0;
     e->ctrlTail = 0;
-    e->sources = 0;
+    e->busSlot = 0;
 }
 
 void alLoadNew(ALLoadFilter *f, ALDMANew dmaNew, ALHeap *hp) 

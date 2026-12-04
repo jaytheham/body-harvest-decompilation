@@ -286,7 +286,7 @@ typedef struct ALEnvMixer_s {
     s32			first;
     ALParam		*ctrlList;
     ALParam		*ctrlTail;
-    ALFilter            **sources;
+    ALFilter            **busSlot; /* wake this auxiliary bus input on the next update */
     s32                 motion;
 } ALEnvMixer;
 
