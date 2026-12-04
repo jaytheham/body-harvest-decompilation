@@ -85,7 +85,7 @@ def main() -> int:
         "version": args.version,
         "kinds": results if args.items else {kind: without_items(result) for kind, result in results.items()},
     }
-    args.output.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {args.output}")
     return 0
 
