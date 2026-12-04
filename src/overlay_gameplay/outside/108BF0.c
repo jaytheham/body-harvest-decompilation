@@ -5754,7 +5754,7 @@ s32 func_8010B804_11A7B4(s32 arg0, VehicleInstance *arg1, s16 arg2, s16 arg3) {
 	if (arg1->typeIndex != 0) {
 		func_80122524_1314D4((EntityInstance *)arg1, (s16)(speed >> 4), arg2, arg3);
 	}
-	limit = ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][arg0];
+	limit = ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][arg0];
 	if (limit * 300 < damage ||
 		((type->typeFlags & 0x20000000) && (arg1->flags & VEHICLE_FLAG_AIRBORNE))) {
 		if (func_80078828_877D8(arg2, arg3, (u16)func_800FB160_10A110(arg1), 1) != 0) {

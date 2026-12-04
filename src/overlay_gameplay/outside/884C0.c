@@ -4196,7 +4196,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						z = (s16)(tileZ << 8) + (((quad >> 1) & 1) << 7) + 0x40;
 						dx = x - alienInstances[arg0].unk0;
 						dz = z - alienInstances[arg0].unk4;
-						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][kind];
+						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						dy = range + kindRange;
 						if (((dx * dx) + (dz * dz) < dy * dy) && (alienInstances[arg0].unk2 < terrainHeight)) {
 							if (((maxDistSq >= 0x7A121) || (alienTypes[ownTypeIndex].unk32 >= 0x4001)) &&
@@ -4215,7 +4215,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						x1 = D_801416B0_150660[quad][1] + (s16)(tileX << 8);
 
 						minAngle = func_80003824_4424((z1 = D_801416C0_150670[quad][1] + (s16)(tileZ << 8), (f32)(dx = x - alienInstances[arg0].unk0)), (f32)(dz = z - alienInstances[arg0].unk4));
-						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][kind];
+						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						dy = range + kindRange;
 						rangeSq = dy * dy;
 						if (((dx * dx) + (dz * dz) < rangeSq) && (alienInstances[arg0].unk2 < terrainHeight)) {
@@ -4225,7 +4225,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						dx = alienInstances[arg0].unk0 - x1;
 						dz = alienInstances[arg0].unk4 - z1;
 						maxAngle = func_80003824_4424((f32)-dx, (f32)-dz);
-						terrainHeight = (func_800B84D0_C7480(x1, z1) >> 8) + ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][kind];
+						terrainHeight = (func_800B84D0_C7480(x1, z1) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						if (alienInstances[arg0].unk2 < terrainHeight) {
 							if (((dx * dx) + (dz * dz)) < rangeSq) {
 								hit = 1;

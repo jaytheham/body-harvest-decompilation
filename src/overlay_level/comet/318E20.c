@@ -3562,7 +3562,7 @@ void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	joints[13] = D_8014DD50[joints[12]].unkC;
 	joints[2] = root;
 
-	sp6B = func_80081F18_90EC8(arg0, 0xE, 3, &joints[0], &D_802E5920_329A70);
+	sp6B = func_80081F18_90EC8(arg0, 0xE, 3, &joints[0], (Unk8014DD50 **)&D_802E5688_3297D8.firstPath.node);
 
 	if (sp6B == 2) {
 		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp52].unk20, alienTypes[sp52].unk22, alienTypes[sp52].unk24, &outX, &outY, &outZ);
@@ -3697,7 +3697,7 @@ void func_802DDFFC_32214C(u8 arg0, s16 arg1, s16 arg2) {
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKD) {
 		sp2C[0] = arg1;
 		sp2C[1] = arg2;
-		arg1 = func_80081F18_90EC8(arg0, 2, 6, sp2C, (Unk8014DD50 **)D_802E5EC8_32A018);
+		arg1 = func_80081F18_90EC8(arg0, 2, 6, sp2C, (Unk8014DD50 **)D_802E5DF0_329F40.path.transforms);
 		sp2B = arg1;
 		arg1 = (u8)arg1;
 		if ((u32)(arg1 % 2) < 1U && arg1 < 6) {

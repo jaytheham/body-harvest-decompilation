@@ -376,7 +376,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					D_800AC0E4_7C594 = 0.00999999978f;
 					break;
 				case 29:
-					D_800949BC_64E6C = 1;
+					D_8009499C_64E4C.unk20 = 1;
 					break;
 				case 30:
 					audio = &((Unk8007E12CEntry8*)(void*)D_800D7A4C)[entry->unk5];
@@ -1585,7 +1585,6 @@ Mtx D_80094958_64E08 = { {
 
 s32 D_80094998_64E48 = 0;
 
-// Note: the unk20 field (0x64E6C) is aliased by D_800949BC_64E6C
 FrontendAnimState D_8009499C_64E4C = {
 	{ 0x04, 0x07, 0x39, 0x90, 0x00, 0x00, 0x00, 0x00 },
 	0.0f,

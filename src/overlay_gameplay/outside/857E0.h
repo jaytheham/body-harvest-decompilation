@@ -25,7 +25,6 @@ s32 func_800794F8_884A8(s32 arg0, s32 arg1);
 
 extern const s16 D_801416B0_150660[4][2];
 extern const s16 D_801416C0_150670[4][2];
-#define D_8013BB6C_14AB1C ((s16 *)((u8 *)D_8013BB14_14AAC4 + 0x58))
 extern u8 D_8014D200[];
 extern Unk_8014D298 D_8014D298[];
 extern s32 D_8014D2E8;
