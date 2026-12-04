@@ -503,12 +503,14 @@ segments:
     type: code
     start: 0x158330
     vram: 0x8014F6A4
+    # 4 bytes into AAA70's BSS, wherever that is linked.
+    vram_symbol: (ALIGN(overlay_gameplay_outside_AAA70_c_bss, 0x10) + 0x4)
     bss_size: 0x30
     subalign: 4
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4}
 
   - name: overlay_gameplay_inside
     type: code
