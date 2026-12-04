@@ -577,7 +577,7 @@ segments:
     exclusive_ram_id: gameplay_buffers
     bss_size: 0x1749D0
     subsegments:
-      - {start: 0x18D7E0, type: gap_bss, name: gameplay_buffers/bss_80160300, vram: 0x80160300}
+      - {start: 0x18D7E0, type: shared_bss, name: gameplay_buffers/bss_80160300, vram: 0x80160300}
 
   - name: overlay_level_greece
     type: code

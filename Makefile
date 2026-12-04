@@ -84,7 +84,7 @@ TOOLS_DIR = tools
 
 S_FILES         = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
 # BSS gaps that splat generates as labelled storage (gap_bss subsegments in the yaml).
-S_FILES        += $(foreach dir,$(firstword $(ASM_DIRS)),$(wildcard $(dir)/data/*/*.gap_bss.s $(dir)/data/*/*/*.gap_bss.s))
+S_FILES        += $(foreach dir,$(firstword $(ASM_DIRS)),$(wildcard $(dir)/data/*/*.gap_bss.s $(dir)/data/*/*/*.gap_bss.s $(dir)/data/*/*.shared_bss.s))
 # Generated tables whose entries are code labels (a C table of pointers would be .data).
 S_FILES        += $(wildcard $(firstword $(ASM_DIRS))/data/libultra/exceptasm_jtbl.rodata.s)
 C_FILES         = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)) $(if $(filter-out us,$(VERSION)),$(SHARED_C_FILES))
