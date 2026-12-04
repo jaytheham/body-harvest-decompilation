@@ -3,7 +3,7 @@
  * into undefined_syms_auto.txt by splat; this file holds only the extras
  * (aliases, hand-defined addresses) added when a fresh-extract link fails.
  */
-func_800702A0 = 0x800702A0;
+func_800702A0 = gameplay_frontend_CLASS_VRAM; /* 0x800702A0 */
 func_802D4D10 = 0x802D4D10;
 
 /* Symbols defined by the shared (version-independent) C source under their NA
@@ -120,7 +120,7 @@ FrameBufferB = 0x8028C8C0;
 currentLevel = eu_D_80047FC0; /* 0x80047FC0, core BSS */
 func_8000F678_10278 = func_8000F618_10218 + 0x30; /* 0x8000F678 */
 func_8000F6AC_102AC = func_8000F618_10218 + 0x64; /* 0x8000F6AC */
-func_80070270 = 0x800702a0;
+func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x800702A0 */
 gameplayMode = eu_D_80052B0C; /* 0x80052B0C, core BSS */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DF10 */
 rspbootTextStart = rsp_rspboot_s; /* 0x8002DE40 */

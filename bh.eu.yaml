@@ -28,6 +28,13 @@ options:
   asm_end_label: endlabel
   image_type_in_extension: yes
   segment_symbols_style: makerom
+# Overlays are linked where what they follow ends, so they move when it grows.
+vram_classes:
+  - {name: kernel, vram: 0x80000400}
+  - {name: gameplay_frontend, vram: 0x800702A0, follows_classes: [kernel]}
+  - {name: gameplay_outside, vram: 0x800702A0, follows_classes: [kernel]}
+  - {name: gameplay_inside, vram: 0x800702A0, follows_classes: [kernel]}
+
 segments:
   - name: header
     type: header
@@ -40,8 +47,8 @@ segments:
   - name: core
     type: code
     start: 0x1000
-    vram: 0x80000400
-    bss_size: 0x305A0
+    vram_class: kernel
+    bss_size: 0x30750
     subsegments:
       - [0x1000, c, core/1050] # Boot assembly and save code share epilogue alignment.
       - [0x53D0, c, core/53D0]
@@ -316,7 +323,7 @@ segments:
     subalign: 4
     bss_size: 0x33000
     start: 0x40750
-    vram: 0x800702A0
+    vram_class: gameplay_frontend
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
@@ -365,7 +372,7 @@ segments:
   - name: overlay_gameplay_outside
     type: code
     start: 0x7FD80
-    vram: 0x800702A0
+    vram_class: gameplay_outside
     bss_size: 0x16E90
     exclusive_ram_id: 800702A0
     overlay: true
@@ -503,7 +510,7 @@ segments:
   - name: overlay_gameplay_inside
     type: code
     start: 0x158E90
-    vram: 0x800702A0
+    vram_class: gameplay_inside
     bss_size: 0x5782C
     exclusive_ram_id: 800702A0
     overlay: true
@@ -535,12 +542,14 @@ segments:
     type: code
     start: 0x18E340
     vram: 0x800FCF7C
+    # Linked where the inside overlay's generated BSS ends: the static is the last word of that BSS.
+    vram_symbol: overlay_gameplay_inside_bss_800A5890_end
     bss_size: 0x10
     subalign: 4
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
-      - {start: 0x18E340, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C}
+      - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C}
 
   - name: overlay_level_greece
     type: code
