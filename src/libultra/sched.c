@@ -163,8 +163,8 @@ static void __scMain(void *arg)
 
         switch ((int) msg) {
           default:
-              /* The game sends a KSEG0 task pointer only when it owns both
-               * graphics arenas and the earlier graphics queue is empty. */
+              /* The game sends a KSEG0 task pointer after checking that any
+               * earlier graphics submission used this same queue. */
               if (((u32)msg >> 29) == 4) {
                   OSScTask *sp = 0, *dp = 0;
                   s32 state;

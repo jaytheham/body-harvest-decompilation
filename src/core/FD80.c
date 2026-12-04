@@ -216,6 +216,7 @@ void func_8000F6B0_102B0(void *arg0) {
 	s32 unused9C[4];
 	s32 taskIndex;
 	s32 pendingTasks;
+	s32 previousDispatched;
 	OSScClient client;
 	s32 completedTaskIndex;
 	s32 unused78;
@@ -232,6 +233,7 @@ void func_8000F6B0_102B0(void *arg0) {
 	completedTaskIndex = 0;
 	taskIndex = 0;
 	pendingTasks = 0;
+	previousDispatched = 0;
 	retraceCount = 0;
 
 	if (osTvType == 0) {
@@ -364,9 +366,11 @@ void func_8000F6B0_102B0(void *arg0) {
 				osRecvMesg(&D_8006A8B0, &D_80068038, OS_MESG_BLOCK);
 				D_80052B38 = osGetCount() - frameStartCount;
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
-				func_8000F478_10078(&D_8006A940[taskIndex],
-				    pendingTasks == 0 && D_80052ACA == NORMAL_GAMEPLAY &&
-				    gameplayMode == GAMEPLAY_MODE_NORMAL);
+				/* The new task may follow another immediate task in the same
+				 * scheduler FIFO. Drain any older retrace-queued graphics first. */
+				previousDispatched = (pendingTasks == 0 || previousDispatched) &&
+				    D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL;
+				func_8000F478_10078(&D_8006A940[taskIndex], previousDispatched);
 				taskStartCounts[taskIndex] = osGetCount();
 				D_80031B84_32784 = 1U - D_80031B84_32784;
 				taskIndex ^= 1;
