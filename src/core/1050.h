@@ -77,9 +77,9 @@ extern SaveSummary D_80031310_31F10[5];
 extern s32 D_80031374_31F74[]; /* weapon damage shift table */
 extern s32 D_800313C4_31FC4;
 extern s16 D_800313C8;
-extern s16 D_800313C8_31FC8;
+extern s16 D_800313C8;
 extern s32 D_800313CC;
-extern s32 D_800313CC_31FCC;
+extern s32 D_800313CC;
 extern OSMesgQueue D_8003FCE8;
 extern OSMesg D_8003FD00[8];
 extern OSMesgQueue D_8003FD20;

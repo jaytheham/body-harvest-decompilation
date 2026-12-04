@@ -3722,9 +3722,9 @@ void RunGameplayFromFirstLevel(void) {
 	CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
 	EndAndSubmitDisplayList();
 	showDemoText = 0;
-	D_800313C8_31FC8 = 1;
+	D_800313C8 = 1;
 	LoadAndPlayLevels();
-	D_800313C8_31FC8 = 0;
+	D_800313C8 = 0;
 	LoadFrontendModels();
 }
 

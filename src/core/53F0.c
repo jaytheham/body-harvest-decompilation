@@ -765,7 +765,7 @@ void LoadAndPlayLevels(void) {
 		D_80047960 = 244.0f;
 		setGameplayResolution();
 		func_80070270(8);
-		D_800313C8_31FC8 = 0;
+		D_800313C8 = 0;
 		__osInitialize_emu();
 		switch (transitionRequest) {
 		case 1:
