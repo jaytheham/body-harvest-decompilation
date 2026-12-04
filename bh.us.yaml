@@ -502,6 +502,7 @@ segments:
     type: code
     start: 0x158330
     vram: 0x80070270
+    bss_size: 0x5782C
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
@@ -520,6 +521,11 @@ segments:
       - [0x18CE80, .rodata, overlay_gameplay/inside/167C90]
       - [0x18D030, .rodata, overlay_gameplay/inside/16AF30]
       - [0x18D5A0, .rodata, overlay_gameplay/inside/173B60]
+      # BSS that no C file declares yet is generated as labelled storage (gap_bss).
+      # 158330 keeps a tentative definition of D_800E6468 for codegen; its real storage is
+      # D_800E6468_storage in the gap.
+      - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/158330, vram: 0x800A5720}
+      - {start: 0x18D7E0, type: gap_bss, name: overlay_gameplay/inside/bss_800A5860, vram: 0x800A5860}
       - {start: 0x18D7E0, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF4C, linker_entry: false}
 
   # The pause menu's deferred selection is a function static at a word-aligned address.

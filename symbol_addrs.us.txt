@@ -1516,3 +1516,6 @@ D_80153BB8_storage = 0x80153BB8;
 D_8015F9D0_storage = 0x8015F9D0;
 
 // overlay_gameplay_outside BSS used by C or undefined_syms but not referenced from asm
+
+// overlay_gameplay_inside BSS (were absolute in undefined_syms.us.txt)
+D_800E6468_storage = 0x800E6468;
