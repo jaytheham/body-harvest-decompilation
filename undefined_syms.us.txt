@@ -321,8 +321,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
 /* Segment boundaries and addresses inside data, by name. */
 D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
 /* Segment boundaries and addresses inside data, by name. */
-D_80145E98 = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x2B8; /* 0x80145E98 */
-D_8014619A = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x5BA; /* 0x8014619A */
 /* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
    sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
 coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);

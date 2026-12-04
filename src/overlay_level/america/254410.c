@@ -3,6 +3,7 @@
 #include "core/linker_symbols.h"
 #include "core/world_tables.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/weaponData.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/1312D0.h"
 #include "overlay_gameplay/outside/884C0.h"
@@ -1878,7 +1879,7 @@ void func_802D7968_2570A8(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 				sp58 = (f32)((f32)sins((alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 			}
-			func_80122524_1314D4(D_80052B34, D_8014619A, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
+			func_80122524_1314D4(D_80052B34, weaponTable[61].unk2, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
 			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 100.0f);
 		}
 		func_80137468_146418(arg0, 0x134);

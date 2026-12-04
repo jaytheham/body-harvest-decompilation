@@ -4,6 +4,7 @@
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/constData2.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/weaponData.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/1312D0.h"
@@ -271,7 +272,7 @@ s32 func_802D51F8_1EDF08(void) {
 			position[0] = 0x4500;
 			position[2] = 0x2800;
 			position[1] = i * 400 + 400;
-			result = func_801226F8_1316A8(position, &D_80145E98, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+			result = func_801226F8_1316A8(position, &weaponTable[29], 0, 0, 0, 0.0f, 0.0f, 0.0f);
 			if (result != NULL) {
 				result->unk28 = 100;
 			}

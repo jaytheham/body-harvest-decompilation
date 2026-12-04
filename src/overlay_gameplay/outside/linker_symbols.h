@@ -78,7 +78,6 @@ extern char D_80144828[];
 extern char D_80144840[];
 extern char D_80144868;
 extern char D_80144880;
-extern s16 D_8014619A;
 extern TileCoord D_801475F0[];
 extern s16 D_80148690;
 extern s32 D_80149380;
