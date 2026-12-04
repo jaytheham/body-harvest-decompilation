@@ -11169,6 +11169,25 @@ void func_800E64B4_F5464(void) {
 	}
 }
 
+static const Gfx greeceWaterEffectState[] = {
+	gsDPPipeSync(),
+	gsDPTileSync(),
+	gsDPLoadSync(),
+	gsDPSetCycleType(G_CYC_1CYCLE),
+	gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON),
+	gsSPClearGeometryMode(G_CULL_BOTH),
+	gsSPSetGeometryMode(G_ZBUFFER | G_LIGHTING),
+	gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
+	gsDPSetRenderMode(G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2),
+	gsDPLoadTextureBlock_4b(D_5039AB0, G_IM_FMT_CI, 64, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD),
+	gsDPLoadTLUT_pal16(0, D_5039EB0),
+	gsDPSetTextureLUT(G_TT_RGBA16),
+	gsDPPipeSync(),
+	gsDPTileSync(),
+	gsDPLoadSync(),
+	gsSPEndDisplayList()
+};
+
 void func_800E6A38_F59E8(void)
 {
   s32 slotCount = 4;
@@ -11194,21 +11213,7 @@ void func_800E6A38_F59E8(void)
 	return;
   }
   
-  gDPPipeSync(D_8005BB2C++);
-  gDPTileSync(D_8005BB2C++);
-  gDPLoadSync(D_8005BB2C++);
-  gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-  gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-  gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH);
-  gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_LIGHTING);
-  gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-  gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-  gDPLoadTextureBlock_4b(D_8005BB2C++, D_5039AB0, G_IM_FMT_CI, 64, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-  gDPLoadTLUT_pal16(D_8005BB2C++, 0, D_5039EB0);
-  gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-  gDPPipeSync(D_8005BB2C++);
-  gDPTileSync(D_8005BB2C++);
-  gDPLoadSync(D_8005BB2C++);
+  gSPDisplayList(D_8005BB2C++, greeceWaterEffectState);
   while (slotCount--)
   {
 

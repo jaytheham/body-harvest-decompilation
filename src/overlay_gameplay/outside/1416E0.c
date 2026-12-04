@@ -1506,6 +1506,20 @@ void func_80136570_145520(void) {
 }
 
 // US func_801365E0_145590
+static const Gfx signpostRenderState[] = {
+	gsDPPipeSync(),
+	gsDPSetCycleType(G_CYC_2CYCLE),
+	gsSPClearGeometryMode(-1),
+	gsSPSetGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH),
+	gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+	gsDPSetTexturePersp(G_TP_PERSP),
+	gsDPSetTextureFilter(G_TF_BILERP),
+	gsDPSetTextureLOD(G_TL_TILE),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsDPSetColorDither(G_CD_NOISE),
+	gsSPEndDisplayList()
+};
+
 void DisplaySignposts(void) {
 	Unk80052B40 spE0;
 	Unk80052B40 spD8;
@@ -1519,16 +1533,7 @@ void DisplaySignposts(void) {
 	s16 height;
 	SignpostData *signpost;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, -1);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetColorDither(D_8005BB2C++, G_CD_NOISE);
+	gSPDisplayList(D_8005BB2C++, signpostRenderState);
 	scratch.packet = D_8005BB2C++;
 	scratch.packet->words.w1 = 0xFFFFFFFF;
 	scratch.packet->words.w0 = 0xBC00000A;

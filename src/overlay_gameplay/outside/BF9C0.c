@@ -3098,8 +3098,9 @@ void DrawShieldWalls(void) {
 	u8 alphaStart;
 	u8 alphaEnd;
 	s16 minY;
-	f32 segmentDx;
-	f32 segmentDz;
+	s32 segmentDx;
+	s32 segmentDz;
+	s32 sampleX, sampleZ;
 	s32 level;
 	s8 p1Index;
 	s8 p0Index;
@@ -3110,7 +3111,7 @@ void DrawShieldWalls(void) {
 	s16 endZ;
 	s16 colorEnd;
 	s16 texEndT;
-	f64 texScale;
+	u32 scroll;
 	s16 segStartX;
 	s16 segStartZ;
 	s16 baseX;
@@ -3122,7 +3123,7 @@ void DrawShieldWalls(void) {
 	Vec2_S16 lightStart;
 	Vec2_S16 lightEnd;
 	EffectRgb color;
-	f64 texStartUnroundedS;
+
 	Gfx *gfx;
 	s32 linkCount;
 	s32 texStartS;
@@ -3150,7 +3151,12 @@ void DrawShieldWalls(void) {
 	gDPSetCombineMode(D_8005BB2C++, G_CC_BLENDPE, G_CC_BLENDPE);
 	level = currentLevel;
 	linkCount = D_8003E0F0_3ECF0[level - 1] * 8;
-	texScale = 0.4;
+	scroll = (u32)(D_80052A8C * 10) % 32000U;
+	colorStart = 0x20 - (D_80052A8C & 0x3F);
+	color.r = 0x62 - (colorStart >= 0 ? colorStart : -colorStart);
+	colorEnd = 0x80 - ((D_80052A8C * 8) & 0xFF);
+	color.g = 0xEF - (colorEnd >= 0 ? colorEnd : -colorEnd);
+	color.b = 0xFF - (colorEnd >= 0 ? colorEnd : -colorEnd);
 	for (i = 0; i < linkCount; i++) {
 		p0Index = D_801479B0_156960[level - 1][i].startIdx;
 		if (p0Index != -1) {
@@ -3164,53 +3170,40 @@ void DrawShieldWalls(void) {
 									 (s16)(D_80149436 + 0x700), &startX, &startZ, &endX, &endZ) != 0) {
 
 				minY = 0x7D00;
-				segmentDx = (f32)((endX - startX) / 4);
-				segmentDz = (f32)((endZ - startZ) / 4);
-
+				segmentDx = (endX - startX) / 4;
+				segmentDz = (endZ - startZ) / 4;
+				segEndX = startX;
+				segEndZ = startZ;
 				for (segment = 0; segment < 4; segment++) {
+					segStartX = segEndX;
+					segStartZ = segEndZ;
+					segEndX = segment == 3 ? endX : segStartX + segmentDx;
+					segEndZ = segment == 3 ? endZ : segStartZ + segmentDz;
 
-					segStartX = (s16)(s32)((f32)startX + (segmentDx * segment));
-					segStartZ = (s16)(s32)((f32)startZ + (segmentDz * segment));
-
-					for (t = 0; t < 9; t++) {
-
-						sampleYOrEndS = func_800B84D0_C7480((s16)(s32)((f32)segStartX + ((segmentDx / 8) * t)),
-												 (s16)(s32)((f32)segStartZ + ((segmentDz / 8) * t)))
-									  >> 8;
-						if (sampleYOrEndS < minY) {
-							minY = sampleYOrEndS;
-						}
+					/* The original subdivisions are exact eighths. Adjacent
+					 * segments share a sample, and terrain heights are nonnegative. */
+					t = segment != 0;
+					sampleX = segStartX * 8 + segmentDx * t;
+					sampleZ = segStartZ * 8 + segmentDz * t;
+					for (; t < 9 && minY > 0; t++) {
+						sampleYOrEndS = func_800B84D0_C7480(sampleX / 8, sampleZ / 8) >> 8;
+						if (sampleYOrEndS < minY) minY = sampleYOrEndS;
+						sampleX += segmentDx;
+						sampleZ += segmentDz;
 					}
 
-					if (segment != 3) {
-						segEndX = (s16)(s32)((f32)startX + (segmentDx * (segment + 1)));
-						segEndZ = (s16)(s32)((f32)startZ + (segmentDz * (segment + 1)));
-					} else {
-						segEndX = endX;
-						segEndZ = endZ;
-					}
-
-					if (segEndX) {}
-					if (segEndX) {}
 					lightStart.x = segStartX;
 					lightStart.z = segStartZ;
 					lightEnd.x = segEndX;
 					lightEnd.z = segEndZ;
-					colorStart = 0x20 - (D_80052A8C & 0x3F);
-					color.r = 0x62 - (colorStart >= 0 ? colorStart : -colorStart);
-
-					colorEnd = 0x80 - ((D_80052A8C * 8) & 0xFF);
-					color.g = 0xEF - (colorEnd >= 0 ? colorEnd : -colorEnd);
-					color.b = 0xFF - (colorEnd >= 0 ? colorEnd : -colorEnd);
-
 					func_800B1A68_C0A18(&lightStart, &lightEnd, &color);
 
 					if (segStartX == segEndX) {
 						scrollT = 0;
-						scrollS = (u32)(D_80052A8C * 10) % 32000U;
+						scrollS = scroll;
 					} else {
 						scrollS = 0;
-						scrollT = (u32)(D_80052A8C * 10) % 32000U;
+						scrollT = scroll;
 					}
 
 					if ((gameplayMode != 3) && (gameplayMode != 0xB)) {
@@ -3221,21 +3214,19 @@ void DrawShieldWalls(void) {
 						alphaEnd = func_800BA52C_C94DC((s16)(s32)((f32)segEndX - D_80157F08.unk0), (s16)(s32)((f32)segEndZ - D_80157F08.unk8), 0, 0x64);
 					}
 
-					colorStart = baseX;
-					if (colorStart) {}
-					colorEnd = baseZ;
-					if (colorEnd) {}
-					texStartUnroundedS = (baseX - segStartX) * texScale + scrollS; \
-					sampleYOrEndS = (s32)((colorStart - segEndX) * texScale + scrollS);
-					texEndT = (s32)((colorEnd - segEndZ) * texScale + scrollT);
-					if (baseZ) {}
+					/* 0.4 scales integral differences by two fifths. Combine the
+					 * scroll before dividing to preserve truncation through zero. */
+					texStartS = (s16)(((baseX - segStartX) * 2 + (s32)scrollS * 5) / 5);
+					texStartT = (s16)(((baseZ - segStartZ) * 2 + (s32)scrollT * 5) / 5);
+					sampleYOrEndS = ((baseX - segEndX) * 2 + (s32)scrollS * 5) / 5;
+					texEndT = ((baseZ - segEndZ) * 2 + (s32)scrollT * 5) / 5;
 					D_8005BB34[0].v.ob[0] = segStartX;
 					D_8005BB34[0].v.ob[1] = minY;
 					D_8005BB34[0].v.ob[2] = segStartZ;
 
 					D_8005BB34[0].v.flag = 0;
-					D_8005BB34[0].v.tc[0] = texStartS = (s16)(s32)texStartUnroundedS;
-					D_8005BB34[0].v.tc[1] = texStartT = (s16)(s32)((baseZ - segStartZ) * texScale + scrollT);
+					D_8005BB34[0].v.tc[0] = texStartS;
+					D_8005BB34[0].v.tc[1] = texStartT;
 					D_8005BB34[0].v.cn[0] = 0x46;
 					D_8005BB34[0].v.cn[1] = 0x46;
 					D_8005BB34[0].v.cn[2] = 0x96;

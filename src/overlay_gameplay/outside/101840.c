@@ -2435,22 +2435,27 @@ void DrawLegsShadows(void) {
 }
 
 // US func_800F98C0_108870
+static const Gfx legRenderState[] = {
+	gsDPPipeSync(),
+	gsSPClearGeometryMode(G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_SHADING_SMOOTH | 0x0000CDF8),
+	gsDPSetTexturePersp(G_TP_PERSP),
+	gsDPPipeSync(),
+	gsDPSetCycleType(G_CYC_2CYCLE),
+	gsSPClearGeometryMode(G_CULL_BOTH),
+	gsSPSetGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
+	gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+	gsDPSetColorDither(G_CD_BAYER),
+	gsDPSetTexturePersp(G_TP_PERSP),
+	gsDPSetTextureLOD(G_TL_TILE),
+	gsDPSetTextureFilter(G_TF_BILERP),
+	gsSPEndDisplayList()
+};
+
 void DrawLegs(void) {
 	s32 i;
 	u32 textureAddr;
 
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_SHADING_SMOOTH | 0x0000CDF8);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_2CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetColorDither(D_8005BB2C++, G_CD_BAYER);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
+	gSPDisplayList(D_8005BB2C++, legRenderState);
 	gDPSetCombineLERP(D_8005BB2C++, TEXEL0, 0, SHADE, 0, 0, TEXEL0, SHADE, TEXEL0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
 	gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 0x7C0, 0x7C0);
 	gSPTexture(D_8005BB2C++, 0x07C0, 0, 0, G_TX_RENDERTILE, G_ON);

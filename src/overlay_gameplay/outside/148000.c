@@ -479,17 +479,22 @@ void func_8013A4C8_149478(s16 arg0, s16 arg1)
 	func_8013A218_1491C8(0x3A - D_8014F1FA, arg1 + 4, ones);
 }
 
+static const Gfx hudNumberState[] = {
+	gsDPPipeSync(),
+	gsDPSetCycleType(G_CYC_1CYCLE),
+	gsSPClearGeometryMode(G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0xFF60CDF8),
+	gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON),
+	gsDPSetTextureFilter(G_TF_BILERP),
+	gsDPSetColorDither(G_CD_MAGICSQ),
+	gsDPSetTexturePersp(G_TP_NONE),
+	gsDPSetRenderMode(G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2),
+	gsDPSetTextureLUT(G_TT_NONE),
+	gsSPSetGeometryMode(G_SHADE),
+	gsSPEndDisplayList()
+};
+
 void func_8013A630_1495E0(void) {
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0xFF60CDF8);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADE);
+	gSPDisplayList(D_8005BB2C++, hudNumberState);
 }
 
 void func_8013A764_149714(u8 arg0)

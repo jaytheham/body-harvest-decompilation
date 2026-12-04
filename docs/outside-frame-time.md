@@ -226,6 +226,10 @@ In the fixed-position harvester comparison the retail and experiment 43 player s
 
 59. **Cache the fast terrain point decisions.** Packed in-range point offsets and the visibility bit into one word, with yaw and cone in a second word. The cache checked those keys before recomputing the plane tests. The retail angular path still handled distant coordinates with wrapped squared distances. Three million edge and near points and 240,000 paired point/rectangle calls agreed with the reference. Landing took 23.253 ms, moving 25.955 ms, America 22.884 ms and Comet 14.838 ms. Movement cost 0.478 ms more than experiment 55. Rejected SHA-1 `61e1b561798225704b32d1322e4c178587a31885`.
 
+60. **Invert the retail angle table by octant.** For an ordinary camera cone, derived the inclusive and exclusive limits of the retail slope lookup in each of eight octants. Used integer comparisons inside the distance cutoff and the original floating-point result at steep reciprocal boundaries. Matched 1,230,000 exact slope-boundary cases, three million additional near-edge points and 240,000 paired point/rectangle calls. Landing took 23.233 ms, movement 25.585 ms, America 22.878 ms and Comet 14.824 ms. The point routine rose from 0.869 to 1.038 ms exclusive during movement. Kept the existing plane tests. SHA-1 `7695f6915e66c524611a4c9e787d34383a480bab`.
+
+61. **Combine the actor bounds, audio phase, shield sampling and five static command lists.** Relative to experiment 57, this includes the two rendering changes from experiments 49 and 50. Greece landing took 22.943 ms and moving took 25.241 ms. Java, America, Siberia and Comet took 18.151, 22.717, 17.588 and 14.655 ms. Each level advanced 40 normal updates. Seven of eight complete fields at landing and seven of eight in movement matched within their experiment 55 reference windows. SHA-1 `5a113d79fe3918924aa03c559825a9d8c2ce6165`.
+
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
 
