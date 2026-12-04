@@ -152,15 +152,6 @@ extern const f64 D_802E3070_2C54A0[];
 extern const f64 D_802E3078_2C54A8[];
 extern const f64 D_802E3080_2C54B0[];
 extern const f64 D_802E3088_2C54B8[];
-extern s32 D_802E3094;
-extern s32 D_802E3098;
-extern s16 D_802E309C;
-extern s16 D_802E30A0[0x26];
-extern s32 siberiaCutsceneStep; // (US D_802E30EC) (src: EXE, medium)
-extern s16 D_802E30F4;
-extern s32 D_802E30F8;
-extern u8 D_802E30FB;
-extern s32 D_802E30FC;
 extern s32 siberiaWarriorsRemaining; // (US D_802E3100) (src: GUESS, medium)
 
 #endif

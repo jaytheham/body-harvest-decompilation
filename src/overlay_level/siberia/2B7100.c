@@ -25,8 +25,14 @@
 #include "overlay_gameplay/outside/trigger.h"
 #include "overlay_level/siberia/2B7100.h"
 
-/* Earlier Siberia BSS variables occupy offsets 0x00 through 0x5F. */
-static u8 siberiaBssPrefix[0x60];
+/* ====================== .bss ====================== */
+
+static s32 siberiaBss00;
+static s32 D_802E3094;
+static s32 D_802E3098;
+static s16 D_802E309C;
+static s16 D_802E30A0[0x26];
+static s32 siberiaCutsceneStep; // (src: EXE, medium)
 
 /* ====================== .data ====================== */
 
@@ -1057,6 +1063,11 @@ void func_802D5F28_2B8358(void) {
 	}
 }
 
+/* These follow func_802D5F28_2B8358's actorIndex in the BSS. */
+static s16 D_802E30F4;
+static s32 D_802E30F8;
+static s32 D_802E30FC;
+
 void func_802D6220_2B8650(void) {
 	D_802E30F4--;
 	if (D_802E30F4 == 0) {
@@ -1262,7 +1273,7 @@ void func_802D6A70_2B8EA0(void) {
 	s16 sp26;
 
 	if (!(D_80052A8C & 0x1F)) {
-		temp_s0 = func_800AD3BC_BC36C(D_802E30FB);
+		temp_s0 = func_800AD3BC_BC36C((u8)D_802E30F8);
 		sp3F = (u8)temp_s0;
 		if (temp_s0 != 0xFF) {
 			func_800AD814_BC7C4((s32)sp3F, 0x1B, D_802E30FC, 0);

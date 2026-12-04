@@ -374,7 +374,6 @@ D_80157F9A = D_80157F96 + 0x4; /* 0x80157F9A, inside D_80157F96 */
 /* Tentative C definitions whose storage is in overlay_gameplay_inside BSS. */
 D_800E6468 = D_800E6468_storage; /* 0x800E6468 */
 /* Named statics in C files' BSS (declared in symbol_addrs, not by C). */
-siberiaCutsceneStep = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x5C; /* 0x802E30EC */
 
 /* Variables at fixed offsets in a level's data area, which the level loads straight after its code and BSS. */
 javaEvacuationTimer = overlay_level_java_data_bin + 0x0; /* 0x802E0FB0 */

@@ -660,15 +660,6 @@ D_801591C4 = eu_D_801591F4; /* 0x801591F4, overlay_gameplay_outside BSS */
 D_8025668C = 0x802566BC;
 D_802566BA = 0x802566EA;
 D_802E0E48 = D_802E0E48_2C3278; /* 0x802E0E88 */
-D_802E3094 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x4; /* 0x802E30D4 */
-D_802E3098 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x8; /* 0x802E30D8 */
-D_802E309C = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0xC; /* 0x802E30DC */
-D_802E30A0 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x10; /* 0x802E30E0 */
-siberiaCutsceneStep = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x5C; /* 0x802E312C */ /* (US D_802E30EC) */
-D_802E30F4 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x64; /* 0x802E3134 */
-D_802E30F8 = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x68; /* 0x802E3138 */
-D_802E30FB = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x6B; /* 0x802E313B */
-D_802E30FC = ALIGN(overlay_level_siberia_2B7100_c_bss, 0x10) + 0x6C; /* 0x802E313C */
 siberiaWarriorsRemaining = overlay_level_siberia_data_bin + 0x0; /* 0x802E3140 */ /* (US D_802E3100) */
 
 /* overlay_level (shared C): EU labels of the level files' own data and read-only data that the EU assembly of their
