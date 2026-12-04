@@ -187,7 +187,7 @@ D_800D747A = func_800D7284_E6234 + 0x1F6; /* 0x800D747A */
 D_800DE0B2 = func_800DDF78_ECF28 + 0x13A; /* 0x800DE0B2 */
 D_800DE0B4 = func_800DDF78_ECF28 + 0x13C; /* 0x800DE0B4 */
 D_800DE104 = func_800DDF78_ECF28 + 0x18C; /* 0x800DE104 */
-D_800FCF50 = 0x800FCF50;
+D_800FCF50 = overlay_gameplay_inside_bss_800A5860_end + 0x4; /* 0x800FCF50 */
 D_8013B8F0 = _overlay_gameplay_outsideSegmentTextEnd; /* 0x8013B8F0 */
 D_8013E3C0 = D_8013E3C0_14D370; /* 0x8013E3C0 */
 /* Volatile read/write alias for func_800C927C_D822C (canonical D_80156EDA is auto-detected). */
