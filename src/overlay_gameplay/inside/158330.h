@@ -85,12 +85,9 @@ extern f32 D_8008DE00_175EC0;
 extern f32 D_8008DE04_175EC4;
 // AI - Interior lighting/room transition table
 extern s32 D_8008DE08_175EC8[];
-// AI - Interior lighting data block (contains ambient/light entries D_8008DE58, D_8008DE68, D_8008DE78)
+// AI - Interior lighting data block
 extern InteriorLightData D_8008DE50_175F10;
-// AI - Ambient light color (overlaps D_8008DE50_175F10)
-extern u8 D_8008DE58_175F18;
-// AI - Light list (overlaps D_8008DE50_175F10)
-// AI - Lighting/color data (overlaps D_8008DE50_175F10)
+// AI - Lighting/color data (overlaps D_8008DE50_175F10 at 0x28; a separate name so IDO uses its own base address)
 extern Unk8008DE78 D_8008DE78_175F38;
 // AI - Interior special-effect entries (effect display list + enabled flag)
 extern Unk8008DED0Entry D_8008DED0_175F90[];

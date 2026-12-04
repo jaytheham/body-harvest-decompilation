@@ -796,7 +796,6 @@ D_8008DDF0_175EB0 = overlay_gameplay_inside_167C90_c; /* 0x8008DE20 */
 D_8008DDF4_175EB4 = overlay_gameplay_inside_167C90_c + 0x4; /* 0x8008DE24 */
 D_8008DDF8_175EB8 = overlay_gameplay_inside_167C90_c + 0x8; /* 0x8008DE28 */
 D_8008DDFC_175EBC = overlay_gameplay_inside_167C90_c + 0xC; /* 0x8008DE2C */
-D_8008DE58_175F18 = D_8008DE50_175F10 + 0x8; /* 0x8008DE88 */
 D_8008DE78_175F38 = D_8008DE50_175F10 + 0x28; /* 0x8008DEA8 */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E908 */
 D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E90C */

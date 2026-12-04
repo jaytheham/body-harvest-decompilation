@@ -6532,7 +6532,7 @@ void func_80071510_1595D0(void)
 
 // AI - Returns a lighting/color byte
 u8 func_800717A8_159868(void) {
-	return D_8008DE58_175F18;
+	return D_8008DE50_175F10.lights.l[0].l.col[0];
 }
 
 // AI - Initializes cumulative offset arrays for display list data

@@ -17,7 +17,6 @@ D_801486A0_157650 = overlay_gameplay_outside_buildingPropertyData_c + 0x310; /* 
 D_8013D8C6_14C876 = overlay_gameplay_outside_B8290_c + 0x6; /* 0x8013D8C6 */
 
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8008DE50_175F10) */
-D_8008DE58_175F18 = D_8008DE50_175F10 + 0x8; /* 0x8008DE58 */
 D_8008DE78_175F38 = D_8008DE50_175F10 + 0x28; /* 0x8008DE78 */
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8009C4C4_184584) */
 D_8009C4C8_184588 = D_8009C1A8_184268 + 0x320; /* 0x8009C4C8 */
