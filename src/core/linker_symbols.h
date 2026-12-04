@@ -161,12 +161,6 @@ extern Unk80052B2C D_80052AE8;
 extern VehicleInstance* D_80052B20;
 extern Unk80052B2C* D_80052B2C;
 extern VehicleInstance *D_80052B34_Read;
-/* Use the version's absolute slot for the map scan so IDO emits a direct displacement load. */
-#if defined(VERSION_US)
-#define D_80052B34_MapScan (*(VehicleInstance *volatile *)0x80052B34)
-#elif defined(VERSION_EU)
-#define D_80052B34_MapScan (*(VehicleInstance *volatile *)0x80052B64)
-#endif
 extern VehicleInstance* D_80052B34; // Ptr to active vehicle instance
 extern s32 cpuFramePrepTime; // CPU frame preparation time: elapsed time from the scheduler starting a frame until the gameplay thread signals that its work is complete, before graphics-task submission. (US D_80052B38) (src: GUESS, medium)
 extern s32 gfxTaskLatency; // Graphics-task completion latency: elapsed time from just after graphics-task submission until the scheduler receives its completion message. (US D_80052B3C) (src: GUESS, medium)
