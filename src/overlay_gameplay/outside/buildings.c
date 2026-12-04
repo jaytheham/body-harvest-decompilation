@@ -873,7 +873,7 @@ void func_80117F34_126EE4(void) {
 		sourceTaggedPrintF("Yaw != -1", "src/buildings.c", 0x469);
 	}
 
-	sp3A = *(s16 *)((u8 *)D_801483A4 + (((u8 *)sp34)[8] * 0x18)) + 0x32;
+	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
 	D_80052B34->unkE = D_80052B34->unk6 = -0x4000 - sp40;
 	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->unkE) / 32768.0) * (f64)sp3A) + (f64)sp46));
 	func_800FB468_10A418(D_80052B34, (f32)sp44);

@@ -3459,7 +3459,7 @@ typedef struct {
 	/* 0x0E */ u16 unkE;
 	/* 0x10 */ u16 unk10;
 	/* 0x12 */ s16 unk12;
-	/* 0x14 */ u8 pad14[0x2];
+	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 } UnkBuildingProp_80118774; /* size = 0x18 */
 
