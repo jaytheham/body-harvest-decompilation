@@ -1,6 +1,5 @@
 CollisionHitRecord = D_8015F9D0;
 /* Symbols within overlay_gameplay/outside data section */
-D_80147F00_156EB0 = D_80147C30_156BE0data + 0x2D0; /* 0x80147F00 */
 D_80148390_157340 = overlay_gameplay_outside_buildingPropertyData_c; /* 0x80148390 */
 D_80145C10_154BC0 = weaponTable + 0x30; /* 0x80145C10 */
 D_801465B8_155568 = weaponTable + 0x9D8; /* 0x801465B8 */
@@ -19,7 +18,6 @@ D_8013D8C6_14C876 = overlay_gameplay_outside_B8290_c + 0x6; /* 0x8013D8C6 */
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8008DE50_175F10) */
 D_8008DE78_175F38 = D_8008DE50_175F10 + 0x28; /* 0x8008DE78 */
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8009C4C4_184584) */
-D_8009C4C8_184588 = D_8009C1A8_184268 + 0x320; /* 0x8009C4C8 */
 D_800A0964_188A24_target = D_800A0964_188A24; /* 0x800A0964 */
 
 /* Write alias for D_8014ECC8 to prevent address CSE */
@@ -34,24 +32,13 @@ D_80000004 = 0x80000004;
 D_80000008 = 0x80000008;
 D_8000000C = 0x8000000C;
 D_8002DEE0 = rsp_gfxucode_s; /* 0x8002DEE0 */
-D_8002DEE0_2EAE0 = D_8002DEE0;
 D_8002F310 = rsp_audioucode_s; /* 0x8002F310 */
-D_8002F310_2FF10 = D_8002F310;
 D_80031260_31E60 = D_80031260; /* 0x80031260 */
-D_80031304 = D_80031300_31F00 + 0x4; /* 0x80031304 */
-D_800313C4_31FC4 = D_80031374_31F74 + 0x50; /* 0x800313C4 */
 D_800313C8 = D_80031374_31F74 + 0x54; /* 0x800313C8 */
 D_800313C8_31FC8 = D_80031374_31F74 + 0x54; /* 0x800313C8 */
 D_800313CC = D_80031374_31F74 + 0x58; /* 0x800313CC */
 D_800313CC_31FCC = D_80031374_31F74 + 0x58; /* 0x800313CC */
-D_800313D0_31FD0 = core_53F0_c; /* 0x800313D0 */
-D_800313D8 = viRetraceCount + 0x4; /* 0x800313D8 */
-D_800313DC = viRetraceCount + 0x8; /* 0x800313DC */
-D_800313E0 = viRetraceCount + 0xC; /* 0x800313E0 */
-D_80031414 = D_80031408 + 0xC; /* 0x80031414 */
-D_80031420 = D_80031408 + 0x18; /* 0x80031420 */
 D_80031420_32020 = D_80031408 + 0x18; /* 0x80031420 */
-D_800314C4 = D_80031458 + 0x6C; /* 0x800314C4 */
 audioCmdBuffers = ALIGN(core_53F0_c_bss, 0x10); /* 0x8003FB20 */ /* (US D_8003FB20) */
 D_8003FB28 = ALIGN(core_53F0_c_bss, 0x10) + 0x8; /* 0x8003FB28 */
 D_8003FB2C = ALIGN(core_53F0_c_bss, 0x10) + 0xC; /* 0x8003FB2C */
@@ -99,7 +86,6 @@ D_8006AB14 = ALIGN(core_12C80_c_bss, 0x10) + 0x4; /* 0x8006AB14 */
 D_8006AB18 = ALIGN(core_12C80_c_bss, 0x10) + 0x8; /* 0x8006AB18 */
 talkyFrameCounter = D_8006C55C; /* 0x8006C55C, core BSS */ /* (US D_8006C55C) */
 talkyState = D_8006C55E; /* 0x8006C55E, core BSS */ /* (US D_8006C55E) */
-D_8006C570 = ALIGN(core_17EE0_c_bss, 0x10); /* 0x8006C570 */
 D_8006C574 = ALIGN(core_17EE0_c_bss, 0x10) + 0x4; /* 0x8006C574 */
 D_8006C576 = ALIGN(core_17EE0_c_bss, 0x10) + 0x6; /* 0x8006C576 */
 D_8006C578 = ALIGN(core_17EE0_c_bss, 0x10) + 0x8; /* 0x8006C578 */
@@ -140,7 +126,6 @@ D_800A4F28_18CFE8 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x168
 D_800A4F30_18CFF0 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x170; /* 0x800A4F30 */
 D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
 D_800FCF50 = overlay_gameplay_inside_bss_800A5860_end + 0x4; /* 0x800FCF50 */
-D_8013B8F0 = _overlay_gameplay_outsideSegmentTextEnd; /* 0x8013B8F0 */
 /* Volatile read/write alias for func_800C927C_D822C (canonical D_80156EDA is auto-detected). */
 D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
 greeceTntExplosionA = D_80157F98; /* 0x80157F98, overlay_gameplay_outside BSS */ /* (US D_80157F98) */
@@ -193,31 +178,17 @@ D_A4600030 = 0xA4600030;
 D_A4800004 = 0xA4800004;
 D_A4800010 = 0xA4800010;
 
-D_802E2230_2C4660 = D_802E2228_2C4658 + 0x8; /* 0x802E2230 */
 D_802E3054_2C5484 = ALIGN(overlay_level_siberia_2B7100_c_rodata, 0x10) + 0x1C4; /* 0x802E3054 */
-D_802E2408_2C4838 = D_802E22A8_2C46D8 + 0x160; /* 0x802E2408 */
-D_802E2734_2C4B64 = D_802E2434_2C4864 + 0x300; /* 0x802E2734 */
-D_802E2764_2C4B94 = D_802E2434_2C4864 + 0x330; /* 0x802E2764 */
-D_802DFB28_25F268 = D_802DFAF8_25F238 + 0x30; /* 0x802DFB28 */
 D_A4800018 = 0xA4800018;
 D_A5000508 = 0xA5000508;
 D_A5000510 = 0xA5000510;
 D_D040F50 = 0x0D040F50;
-D_802E6E20_32AF70 = D_802E6D60_32AEB0 + 0xC0; /* 0x802E6E20 */
 
 /* libultra globals referenced by libultra_rom lib objects (data lives in the core databin) */
 osClockRate = libultra_sinf_c; /* 0x80035610 */
 osViClock = D_80035618_36218; /* 0x80035618 */
 __osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
-__osCurrentHandle = ALIGN(libultra_pimgr_c, 0x10) + 0x20; /* 0x80036390 */
-__osTimerList = libultra_timerintr_c; /* 0x800366C0 */
-__osFinalrom = ALIGN(libultra_initialize_c_bss, 0x10); /* 0x8006CA60 */
 __osDiskHandle = D_8006F094; /* 0x8006F094, core BSS */
-__osCurrentTime = ALIGN(libultra_timerintr_c_bss, 0x10) + 0x20; /* 0x8006EF80 */ /* libultra OSTime, referenced by gettime.o/timerintr.o lib objects */
-__osViIntrCount = ALIGN(libultra_timerintr_c_bss, 0x10) + 0x2C; /* 0x8006EF8C */
-__osTimerCounter = ALIGN(libultra_timerintr_c_bss, 0x10) + 0x30; /* 0x8006EF90 */
-
-/* Frontend overlay data_68FA0.c - symbol aliases into data arrays (bytes defined in C) */
 
 debugCameraDistanceX = D_8013E438_14D3E8; /* 0x8013E438 */
 debugCameraDistanceY = D_8013E438_14D3E8; /* 0x8013E438 */
@@ -226,8 +197,6 @@ debugCameraDistanceZ = D_8013E438_14D3E8; /* 0x8013E438 */
 D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
 
 D_802E7C38_R = D_802E7C38;
-
-/* Sound lookup beginning inside the final vehicle audio record. */
 
 /* Write aliases of C sound variation counters. */
 D_80033C6C_3486C_W = D_80033C6C_3486C;
@@ -259,7 +228,6 @@ CartRomHandle = D_8006EFA0; /* 0x8006EFA0, core BSS */
 LeoDiskHandle = D_8006F020; /* 0x8006F020, core BSS */
 
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DEE0 */
-D_8004758A = currentControllerStates + 2;
 D_8004758B = currentControllerStates + 3;
 
 D_800FCA92_W = interiorMenuPhase;
@@ -446,4 +414,3 @@ D_8014619A = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x5BA; /* 0x80
 /* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
    sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
 coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);
-/* Segment boundaries and addresses inside data, by name. */

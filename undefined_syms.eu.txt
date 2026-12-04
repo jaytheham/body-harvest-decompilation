@@ -179,7 +179,6 @@ D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5750 */
 D_800AED70 = eu_D_800AF8D0; /* 0x800AF8D0, overlay_gameplay_frontend BSS */
 D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E28D0 */
 D_800FCF50 = overlay_gameplay_inside_bss_800A5890_end + 0x4; /* 0x800FCF80 */
-D_8013B8F0 = _overlay_gameplay_outsideSegmentTextEnd; /* 0x8013B920 */
 D_80149380 = eu_D_801493B0; /* 0x801493B0, overlay_gameplay_outside BSS */
 D_801F1210 = eu_D_801F1240; /* 0x801F1240, gameplay_buffers BSS */
 D_801FEA10 = eu_D_801FEA40; /* 0x801FEA40, gameplay_buffers BSS */
@@ -243,7 +242,6 @@ D_8006C56A = eu_D_8006C59A; /* 0x8006C59A, core BSS */
 D_8006C56C = eu_D_8006C59C; /* 0x8006C59C, core BSS */
 D_8006C56D = eu_D_8006C59D; /* 0x8006C59D, core BSS */
 D_8006C56E = eu_D_8006C59E; /* 0x8006C59E, core BSS */
-D_8006C570 = ALIGN(core_17EE0_c_bss, 0x10); /* 0x8006C5A0 */
 D_8004771A = eu_D_8004774A; /* 0x8004774A, core BSS */
 D_801FE810 = eu_D_801FE840; /* 0x801FE840, gameplay_buffers BSS */
 D_80265A80 = eu_D_80265AB0; /* 0x80265AB0, gameplay_buffers BSS */
@@ -294,9 +292,6 @@ D_80031680_32280 = core_AD60_c; /* 0x80031680 */
 D_8002F310_2FF10 = rsp_audioucode_s; /* 0x8002F340 */
 D_800313CC = D_800313C4_31FC4 + 0x8; /* 0x800313FC */
 D_800313CC_31FCC = D_800313C4_31FC4 + 0x8; /* 0x800313FC */
-D_80031B58_32758 = core_FD80_c + 0x8; /* 0x80031B88 */
-D_8003D000_3DC00 = ALIGN(core_trig_tables_c_rodata, 0x10); /* 0x8003D030 */
-D_8003D800_3E400 = ALIGN(core_trig_tables_c_rodata, 0x10) + 0x800; /* 0x8003D830 */
 D_8003FB28 = ALIGN(core_53F0_c_bss, 0x10) + 0x8; /* 0x8003FB58 */
 D_8003FB38 = ALIGN(core_53F0_c_bss, 0x10) + 0x18; /* 0x8003FB68 */
 D_8003FCE8 = eu_D_8003FD18; /* 0x8003FD18, core BSS */
@@ -367,17 +362,7 @@ D_80031290_31E90 = D_80031230 + 0x30; /* 0x80031290 */
 
 /* core/53F0 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. */
-D_80031260 = D_80031230 + 0x30; /* 0x80031290 */
-leomecha_bss_0004 = D_800313FC_31FFC + 0x4; /* 0x80031430 */
-D_800314CC_320CC = D_800314C8_320C8 + 0x4; /* 0x800314FC */
-D_800315C4_321C4 = beaconTable + 0x78; /* 0x800315F4 */
-D_800315CC_321CC = beaconTable + 0x80; /* 0x800315FC */
-D_800315D8_321D8 = beaconTable + 0x8C; /* 0x80031608 */
-D_80031618_32218 = beaconTable + 0xCC; /* 0x80031648 */
-D_8003161C_3221C = beaconTable + 0xD0; /* 0x8003164C */
-D_80031B84_32784 = D_80031B80_32780 + 0x4; /* 0x80031BB4 */
 D_80035610_36210 = libultra_parameters_data_data__s; /* 0x80035640 */
-D_8003E460_3F060 = ALIGN(core_terrain_lookup_c_rodata, 0x10); /* 0x8003E490 */
 D_80047720 = eu_D_80047750; /* 0x80047750, core BSS */
 D_8004772C = eu_D_8004775C; /* 0x8004775C, core BSS */
 D_80047730 = eu_D_80047760; /* 0x80047760, core BSS */
@@ -448,18 +433,6 @@ vehicleInstances = eu_D_8004DD00; /* 0x8004DD00, core BSS */
 /* overlay_gameplay/frontend/52690 (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing
    the NTSC functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
 D_800949D8_64E88 = D_800949E0_64E90 - 8;
-D_800949EC_64E9C = overlay_gameplay_frontend_52690_c + 0xC; /* 0x800951AC */
-D_80094A00_64EB0 = overlay_gameplay_frontend_52690_c + 0x20; /* 0x800951C0 */
-D_80094A1C_64ECC = overlay_gameplay_frontend_52690_c + 0x3C; /* 0x800951DC */
-D_80094A6C_64F1C = overlay_gameplay_frontend_52690_c + 0x8C; /* 0x8009522C */
-D_80094A74_64F24 = overlay_gameplay_frontend_52690_c + 0x94; /* 0x80095234 */
-D_80094A7C_64F2C = overlay_gameplay_frontend_52690_c + 0x9C; /* 0x8009523C */
-D_80094A84_64F34 = overlay_gameplay_frontend_52690_c + 0xA4; /* 0x80095244 */
-D_80094A8C_64F3C = overlay_gameplay_frontend_52690_c + 0xAC; /* 0x8009524C */
-D_80094A94_64F44 = overlay_gameplay_frontend_52690_c + 0xB4; /* 0x80095254 */
-D_80094A9C_64F4C = overlay_gameplay_frontend_52690_c + 0xBC; /* 0x8009525C */
-D_80094AA4_64F54 = overlay_gameplay_frontend_52690_c + 0xC4; /* 0x80095264 */
-D_80094AAC_64F5C = overlay_gameplay_frontend_52690_c + 0xCC; /* 0x8009526C */
 D_800AEB2C_7EFDC = ALIGN(overlay_gameplay_frontend_52690_c_rodata, 0x4) + 0xAC; /* 0x800AF68C */
 D_800AEB30_7EFE0 = ALIGN(overlay_gameplay_frontend_52690_c_rodata, 0x4) + 0xB0; /* 0x800AF690 */
 D_800AEB50_7F000 = ALIGN(overlay_gameplay_frontend_52690_c_rodata, 0x4) + 0xD0; /* 0x800AF6B0 */
@@ -587,7 +560,6 @@ greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE4AA */ /*
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
 D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
-D_8013E3C0_14D370 = D_8013E384_14D334 + 0x3C; /* 0x8013E3F0 */
 D_80145E98 = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x2B8; /* 0x80145EC8 */
 effectUnits = eu_D_80154348; /* 0x80154348, overlay_gameplay_outside BSS */ /* (US D_80154318) */
 D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
@@ -612,8 +584,6 @@ D_8004D1B2 = D_8004D1E2; /* 0x8004D1E2, core BSS */
 D_80052B40 = D_80052B70; /* 0x80052B70, core BSS */
 D_80052B48 = D_80052B78; /* 0x80052B78, core BSS */
 D_80052B50 = D_80052B80; /* 0x80052B80, core BSS */
-D_8013BD00_14ACB0 = D_8013BCD8_14AC88 + 0x28; /* 0x8013BD30 */
-D_8013E344_14D2F4 = D_8013E330_14D2E0 + 0x14; /* 0x8013E374 */
 D_8014619A = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x5BA; /* 0x801461CA */
 D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
 D_8025668C = 0x802566BC;
@@ -635,8 +605,6 @@ D_800521F0 = D_80052220; /* 0x80052220, core BSS */
 D_8005254C = D_8005257C; /* 0x8005257C, core BSS */
 D_80052B40 = D_80052B70; /* 0x80052B70, core BSS */
 D_80052B50 = D_80052B80; /* 0x80052B80, core BSS */
-D_8013FD78_14ED28 = D_8013FD74_14ED24 + 0x4; /* 0x8013FDA8 */
-D_80140AB0_14FA60 = overlay_gameplay_outside_1312D0_c; /* 0x80140AE0 */
 D_8014D17C = eu_D_8014D1AC; /* 0x8014D1AC, overlay_gameplay_outside BSS */
 D_8014D17E = eu_D_8014D1AE; /* 0x8014D1AE, overlay_gameplay_outside BSS */
 D_8014ED46 = eu_D_8014ED76; /* 0x8014ED76, overlay_gameplay_outside BSS */
@@ -684,9 +652,6 @@ D_80047745 = eu_D_80047775; /* 0x80047775, core BSS */
 D_8004D1B1 = D_8004D1E1; /* 0x8004D1E1, core BSS */
 D_8004D1B2 = D_8004D1E2; /* 0x8004D1E2, core BSS */
 D_8004E798 = D_8004E7C8; /* 0x8004E7C8, core BSS */
-D_8013D8C0_14C870 = overlay_gameplay_outside_B8290_c; /* 0x8013D8F0 */
-D_8013E344_14D2F4 = D_8013E330_14D2E0 + 0x14; /* 0x8013E374 */
-D_80140AC4_14FA74 = overlay_gameplay_outside_1312D0_c + 0x14; /* 0x80140AF4 */
 D_8014619A = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x5BA; /* 0x801461CA */
 D_8014D17C = eu_D_8014D1AC; /* 0x8014D1AC, overlay_gameplay_outside BSS */
 D_8014D17E = eu_D_8014D1AE; /* 0x8014D1AE, overlay_gameplay_outside BSS */
@@ -735,25 +700,10 @@ D_80050AD4 = D_80050B04; /* 0x80050B04, core BSS */
 D_80052540 = eu_D_80052570; /* 0x80052570, core BSS */
 buildingInteriorToLoadId = D_80052578; /* 0x80052578, core BSS */
 D_80052550 = D_80052580; /* 0x80052580, core BSS */
-D_8008DDF0_175EB0 = overlay_gameplay_inside_167C90_c; /* 0x8008DE20 */
-D_8008DDF4_175EB4 = overlay_gameplay_inside_167C90_c + 0x4; /* 0x8008DE24 */
-D_8008DDF8_175EB8 = overlay_gameplay_inside_167C90_c + 0x8; /* 0x8008DE28 */
-D_8008DDFC_175EBC = overlay_gameplay_inside_167C90_c + 0xC; /* 0x8008DE2C */
 D_8008DE78_175F38 = D_8008DE50_175F10 + 0x28; /* 0x8008DEA8 */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E908 */
 D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E90C */
-D_800A0960_188A20 = pad_1889E8 + 0x38; /* 0x800A0990 */
-D_800A0964_188A24 = pad_1889E8 + 0x3C; /* 0x800A0994 */
 D_800A0964_188A24_target = pad_1889E8 + 0x3C; /* 0x800A0994 */
-D_800A0968_188A28 = pad_1889E8 + 0x40; /* 0x800A0998 */
-D_800A096C_188A2C = pad_1889E8 + 0x44; /* 0x800A099C */
-D_800A0974_188A34 = D_800A0970_188A30 + 0x4; /* 0x800A09A4 */
-D_800A0978_188A38 = D_800A0970_188A30 + 0x8; /* 0x800A09A8 */
-D_800A097C_188A3C = D_800A0970_188A30 + 0xC; /* 0x800A09AC */
-D_800A0980_188A40 = D_800A0970_188A30 + 0x10; /* 0x800A09B0 */
-D_800A09A4_188A64 = D_188A44_unk + 0x20; /* 0x800A09D4 */
-D_800A09BC_188A7C = D_188A44_unk + 0x38; /* 0x800A09EC */
-D_800A0A1C_188ADC = D_188A8C_unk + 0x50; /* 0x800A0A4C */
 D_800A4F28_18CFE8 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x168; /* 0x800A4F58 */
 D_800A4F30_18CFF0 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x170; /* 0x800A4F60 */
 D_800D6460 = eu_D_800D6490; /* 0x800D6490, overlay_gameplay_inside BSS */
@@ -1072,34 +1022,13 @@ D_80052B44 = D_80052B74; /* 0x80052B74, core BSS */
 D_80052B4A = D_80052B7A; /* 0x80052B7A, core BSS */
 D_80052B54 = D_80052B84; /* 0x80052B84, core BSS */
 D_80052B58 = D_80052B88; /* 0x80052B88, core BSS */
-DisplayBeacons = LaunchNextBeacon + 0xE4; /* 0x800A70E8 */
-DrawVtxBufferWater = GetDistanceFadedAlpha + 0x84; /* 0x800BA5E0 */
-CloseCurrentLevelGates = OpenLaunchedBeaconGates + 0xE8; /* 0x800BD324 */
-DisplayGates = OpenLaunchedBeaconGates + 0x154; /* 0x800BD390 */
-SetupForShadows = GenerateVehicleShadow + 0xAB8; /* 0x800E94E8 */
-D_8013B910_14A8C0 = D_8013B90C_14A8BC + 0x4; /* 0x8013B940 */
-D_8013B934_14A8E4 = D_8013B928_14A8D8 + 0xC; /* 0x8013B964 */
-D_8013BB8C_14AB3C = overlay_gameplay_outside_884C0_c + 0x1C; /* 0x8013BBBC */
-D_8013BC0C_14ABBC = overlay_gameplay_outside_884C0_c + 0x9C; /* 0x8013BC3C */
-D_8013BC2C_14ABDC = overlay_gameplay_outside_884C0_c + 0xBC; /* 0x8013BC5C */
-D_8013BCCC_14AC7C = D_8013BC30_14ABE0 + 0x9C; /* 0x8013BCFC */
-D_8013BCD4_14AC84 = D_8013BCD0_14AC80 + 0x4; /* 0x8013BD04 */
-D_8013BCDC_14AC8C = D_8013BCD8_14AC88 + 0x4; /* 0x8013BD0C */
-D_8013BD04_14ACB4 = D_8013BCD8_14AC88 + 0x2C; /* 0x8013BD34 */
-D_8013CB8C_14BB3C = overlay_gameplay_outside_A40B0_c + 0x1C; /* 0x8013CBBC */
 D_8013D2A6_14C256 = overlay_gameplay_outside_A49A0_c + 0xF6; /* 0x8013D2D6 */
 D_8013D3CB_14C37B = D_8013D2D0_14C280 + 0xFB; /* 0x8013D3FB */
 D_8013D52E_14C4DE = D_8013D51C_14C4CC + 0x12; /* 0x8013D55E */
-D_8013D580_14C530 = overlay_gameplay_outside_AAA70_c + 0x40; /* 0x8013D5B0 */
 D_8013D786_14C736 = overlay_gameplay_outside_B2CB0_c + 0x6; /* 0x8013D7B6 */
-D_8013E438_14D3E8 = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceX = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceY = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceZ = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
-D_8013FCD0_14EC80 = overlay_gameplay_outside_101840_c; /* 0x8013FD00 */
-D_8013FD7C_14ED2C = D_8013FD74_14ED24 + 0x8; /* 0x8013FDAC */
-D_8013FDA8_14ED58 = D_8013FDA4_14ED54 + 0x4; /* 0x8013FDD8 */
-D_80140768_14F718 = D_8013FDA4_14ED54 + 0x9C4; /* 0x80140798 */
 D_801409EC_Next = D_801409EC_14F99C; /* 0x80140A1C */
 D_801409EC_Read = D_801409EC_14F99C; /* 0x80140A1C */
 D_801409EC_Shift = D_801409EC_14F99C; /* 0x80140A1C */
@@ -1110,18 +1039,12 @@ D_801409F0_Read = overlay_gameplay_outside_108BF0_c; /* 0x80140A20 */
 D_801409F0_Shift = overlay_gameplay_outside_108BF0_c; /* 0x80140A20 */
 D_801409F0_Update = overlay_gameplay_outside_108BF0_c; /* 0x80140A20 */
 D_80140C84_W = D_80140C84_14FC34; /* 0x80140CB4 */
-D_80140CF8_14FCA8 = D_80140CF4_14FCA4 + 0x4; /* 0x80140D28 */
-D_80140CFC_14FCAC = D_80140CF4_14FCA4 + 0x8; /* 0x80140D2C */
-D_801416B0_150660 = D_801416A8_150658 + 0x8; /* 0x801416E0 */
-D_801416C0_150670 = D_801416A8_150658 + 0x18; /* 0x801416F0 */
 jtbl_80144CE0_153C90 = 0x80144D10;
-weaponTable = overlay_gameplay_outside_weaponData_c; /* 0x80145C10 */ /* (US D_80145BE0_154B90) */
 D_80145C10_154BC0 = overlay_gameplay_outside_weaponData_c + 0x30; /* 0x80145C40 */
 D_801465B8_155568 = overlay_gameplay_outside_weaponData_c + 0x9D8; /* 0x801465E8 */
 D_801475F0_1565A0 = D_801475F0_1565A0data; /* 0x80147620 */
 D_801479B0_156960 = D_801479B0_156960data; /* 0x801479E0 */
 D_80147C30_156BE0 = D_80147C30_156BE0data; /* 0x80147C60 */
-D_80147F00_156EB0 = D_80147C30_156BE0data + 0x2D0; /* 0x80147F30 */
 D_80148390_157340 = overlay_gameplay_outside_buildingPropertyData_c; /* 0x801483C0 */
 D_801483A4 = overlay_gameplay_outside_buildingPropertyData_c + 0x14; /* 0x801483D4 */
 D_80148620_1575D0 = overlay_gameplay_outside_buildingPropertyData_c + 0x290; /* 0x80148650 */
@@ -1999,27 +1922,11 @@ D_80153BB8 = eu_D_80153BE8; /* 0x80153BE8, overlay_gameplay_outside BSS */
    functions with their PAL stubs instruction by instruction); the PAL read-only data is its own object. */
 D_040AAE40 = 0x040AAE40;
 D_040B1A40 = 0x040ADE40;
-D_800311A8 = D_800311A0 + 0x8; /* 0x800311D8 */
-D_800311D0 = D_800311A0 + 0x30; /* 0x80031200 */
 D_800313C8_31FC8 = D_800313C4_31FC4 + 0x4; /* 0x800313F8 */
-D_800313D0_31FD0 = core_53F0_c; /* 0x80031400 */
 D_80047F84 = eu_D_80047FB4; /* 0x80047FB4, core BSS */
 D_80052B18 = eu_D_80052B48; /* 0x80052B48, core BSS */
-D_80094848_64CF8 = D_80094844_64CF4 + 0x4; /* 0x80095008 */
-D_80094904_64DB4 = D_80094900_64DB0 + 0x4; /* 0x800950C4 */
-D_80094908_64DB8 = D_80094900_64DB0 + 0x8; /* 0x800950C8 */
-D_8009490C_64DBC = D_80094900_64DB0 + 0xC; /* 0x800950CC */
-D_80094930_64DE0 = D_80094900_64DB0 + 0x30; /* 0x800950F0 */
-D_80094934_64DE4 = D_80094900_64DB0 + 0x34; /* 0x800950F4 */
-D_80094944_64DF4 = D_80094940_64DF0 + 0x4; /* 0x80095104 */
-D_80094948_64DF8 = D_80094940_64DF0 + 0x8; /* 0x80095108 */
-D_8009494C_64DFC = D_80094940_64DF0 + 0xC; /* 0x8009510C */
 D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
-D_80094950_64E00 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
-D_80094958_64E08 = D_80094954_64E04 + 0x4; /* 0x80095118 */
-D_80094998_64E48 = D_80094954_64E04 + 0x44; /* 0x80095158 */
 D_800949D4 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
-D_800949D4_64E84 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
 D_80095110_655C0 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
 D_80095158_65608 = D_80094954_64E04 + 0x44; /* 0x80095158 */
 D_80095198_65648 = D_800949C8_64E78 + 0x10; /* 0x80095198 */
@@ -2136,9 +2043,6 @@ eu_D_80031B80_32780 = core_FD80_c; /* 0x80031B80 */
 eu_D_80031B84_32784 = core_FD80_c + 0x4; /* 0x80031B84 */
 eu_D_80031CB4_328B4 = D_80031C68_32868 + 0x1C; /* 0x80031CB4 */
 eu_D_80031CD0_328D0 = core_12C80_c; /* 0x80031CD0 */
-eu_D_80036380_36F80 = libultra_vimgr_data_data__s; /* 0x80036380 */
-eu_D_80036384_36F84 = libultra_vimgr_data_data__s + 0x4; /* 0x80036384 */
-eu_D_80036388_36F88 = libultra_vimgr_data_data__s + 0x8; /* 0x80036388 */
 eu_D_8006AB44 = ALIGN(core_12C80_c_bss, 0x10) + 0x4; /* 0x8006AB44 */
 eu_D_8006AB48 = ALIGN(core_12C80_c_bss, 0x10) + 0x8; /* 0x8006AB48 */
 eu_D_8014ED40 = ALIGN(overlay_gameplay_outside_A49A0_c_bss, 0x10); /* 0x8014ED40 */
@@ -2190,7 +2094,6 @@ D_800AEA60_7EF10 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x180;
 /* Shared frontend lighting. */
 D_800D7A90 = eu_D_800D85F0; /* 0x800D85F0, overlay_gameplay_frontend BSS */
 D_800D8530 = eu_D_800D9090; /* 0x800D9090, overlay_gameplay_frontend BSS */
-D_80094910_64DC0 = D_80094900_64DB0 + 0x10; /* 0x800950D0 */
 
 /* Shared frontend constants following the movie-event table. */
 D_800AF5A0_7FA50 = D_800AEA40_7EEF0;
@@ -2245,19 +2148,9 @@ D_800D74B0 = eu_D_800D8010; /* 0x800D8010, overlay_gameplay_frontend BSS */
 D_800AE8B8_7ED68 = ALIGN(overlay_gameplay_frontend_40720_c_rodata, 0x4) + 0x1560; /* 0x800AF420 */
 D_800AF420_7F8D0 = D_800AE8B8_7ED68;
 
-/* Summary screen messages in the PAL build. */
-
-/* Scrolling credits data and formatting strings. */
-
-/* Copyright screen messages in the PAL build. */
-
 D_80052B48_Reset = D_80052B48;
 D_040A6650 = 0x040A6650;
 D_040A8F70 = 0x040A8F70;
-
-D_800948C0_64D70 = D_80094894_64D44 + 0x2C; /* 0x80095080 */
-
-/* High-score screen messages in the PAL build. */
 
 D_80047FA8 = eu_D_80047FD8; /* 0x80047FD8, core BSS */
 D_80047FAE_NameEnd = eu_D_80047FDE; /* 0x80047FDE, core BSS */
@@ -2272,8 +2165,6 @@ D_80048024 = D_80048054; /* 0x80048054, core BSS */
 
 D_8015EA28_Read = D_8015EA28;
 
-/* Frontend weapon-name strings used by the shared private-timer data unit. */
-
 D_800D74A8 = D_800D74A4 + 4;
 
 frontendSelectedEntry = D_800D74A4;
@@ -2282,9 +2173,6 @@ D_80047F88 = currentSaveFileIndex + 4;
 D_80047F8C = currentSaveFileIndex + 8;
 
 frontendFileNameWrite = D_80047FA8;
-
-
-/* Extracted frontend assembly aliases for shared data. */
 
 D_802E7C44_Write = D_802E7C44;
 
@@ -2309,7 +2197,6 @@ D_800D6DB6 = D_800D7916;
 D_8013DB00_14CAB0 = D_8013DB04_14CAB4 - 0x4;
 
 D_80052B40_HudX = D_80052B40;
-
 
 D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
 D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
