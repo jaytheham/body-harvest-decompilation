@@ -182,7 +182,7 @@ void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp)
 	    d->rsdelta	 = 0.0;
 	    d->rs 	 = alHeapAlloc(hp, 1, sizeof(ALResampler));
 	    d->rs->state = alHeapAlloc(hp, 1, sizeof(RESAMPLE_STATE));
-	    d->rs->delta = 0.0;
+	    d->rs->fraction.effect = 0.0;
 	    d->rs->first = 1;
 	} else {
 	    d->rs = 0;
@@ -261,10 +261,10 @@ void alResampleNew(ALResampler *r, ALHeap *hp)
      * Init resampler state
      */
     r->state = alHeapAlloc(hp, 1, sizeof(RESAMPLE_STATE));
-    r->delta  = 0.0;
+    r->fraction.voice = 0;
     r->first  = 1;
     r->motion = AL_STOPPED;
-    r->ratio = 1.0;
+    r->pitchStep = UNITY_PITCH;
     r->upitch = 0;
     r->ctrlList = 0;
     r->ctrlTail = 0;

@@ -173,9 +173,12 @@ s32     alLoadParam(void *filter, s32 paramID, void *param);
 typedef struct ALResampler_s {
     ALFilter            filter;
     RESAMPLE_STATE      *state;
-    f32                 ratio;
+    s32                 pitchStep; /* RSP Q15 pitch */
     s32			upitch;
-    f32		        delta;
+    union {
+        s32 voice; /* unconsumed Q15 sample */
+        f32 effect; /* modulated delay-line fraction */
+    } fraction;
     s32			first;
     ALParam		*ctrlList;
     ALParam		*ctrlTail;
