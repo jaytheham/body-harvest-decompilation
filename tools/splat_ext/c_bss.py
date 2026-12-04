@@ -11,10 +11,14 @@ Loading this type also:
   can be defined relative to it, e.g. `sym = ALIGN(core_53F0_c_bss, 0x10) + 0x8;`
 - names BSS symbols from their vram alone (D_8014F800), never from a ROM
   address: one past the end of the segment's ROM means nothing, and these are
-  the names C and the generated asm use for them.
+  the names C and the generated asm use for them. In a non-US extraction the
+  prefix is <version>_D (eu_D_8014F830): shared C and undefined_syms.<ver>.txt
+  use plain D_ names for the US addresses.
 - writes undefined_syms_auto entries that fall inside a .c_bss range that way
   instead of as absolute addresses (asm referencing a C file's statics).
 """
+from pathlib import Path
+
 from src.splat.segtypes.common.bss import CommonSegBss
 from src.splat.segtypes import linker_entry as _linker_entry
 from src.splat.scripts import split as _split
@@ -85,6 +89,14 @@ def _write_undefined_auto(to_write, file_path):
             f.write(f"{symbol.name} = {value};\n")
 
 
+def bss_symbol_name(vram: int) -> str:
+    """Name for a BSS symbol nobody has named: D_<vram>, or eu_D_<vram> etc. outside US."""
+    parts = Path(str(options.opts.target_path)).name.split(".")
+    version = parts[-2] if len(parts) >= 3 else "us"
+    prefix = "D" if version == "us" else f"{version}_D"
+    return f"{prefix}_{vram:08X}"
+
+
 def _default_name(self):
     rom = self.rom
     seg = self.segment.get_most_parent() if self.segment is not None else None
@@ -95,7 +107,7 @@ def _default_name(self):
         and rom >= seg.rom_end
         and self.type not in ("func", "jtbl", "label", "jtbl_label")
     ):
-        return f"D_{self.vram_start:08X}"
+        return bss_symbol_name(self.vram_start)
     return _original_default_name.fget(self)
 
 

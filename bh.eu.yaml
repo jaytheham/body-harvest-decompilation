@@ -363,6 +363,7 @@ segments:
     type: code
     start: 0x7FD80
     vram: 0x800702A0
+    bss_size: 0x16E90
     exclusive_ram_id: 800702A0
     overlay: true
     subsegments:
@@ -457,15 +458,32 @@ segments:
       - [0x157A50, .rodata, overlay_gameplay/outside/constData2]
       - {start: 0x157EA0, type: .data, name: overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
       - [0x158400, .rodata, overlay_gameplay/outside/weaponData]
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
+      # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
+      # C files' BSS (.c_bss) follows at its original address without being pinned.
+      # CFE30 and 1312D0 keep tentative definitions for codegen; their real storage is in
+      # the gaps.
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_801493B0, vram: 0x801493B0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014ED70, vram: 0x8014ED70}
+      # Shadow state includes the private StripModelToBones pointers and count.
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575D0}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FF0}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D40}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EBB0}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FFB0}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F700, vram: 0x8014F700}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F850, vram: 0x8014F850}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575D0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575F0}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_80157600, vram: 0x80157600}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FF0}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_80158000, vram: 0x80158000}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D40}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_80159D50, vram: 0x80159D50}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EBB0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EBC0}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8015EBE0, vram: 0x8015EBE0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FFB0}
+      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_801600B0, vram: 0x801600B0}
 
   # The unused weak palette storage overlaps the HUD BSS before pendingSelection.
   - name: overlay_gameplay_outside_menu
