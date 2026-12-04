@@ -14,8 +14,11 @@ Loading this type also:
   the names C and the generated asm use for them. In a non-US extraction the
   prefix is <version>_D (eu_D_8014F830): shared C and undefined_syms.<ver>.txt
   use plain D_ names for the US addresses.
-- writes undefined_syms_auto entries that fall inside a .c_bss range that way
-  instead of as absolute addresses (asm referencing a C file's statics).
+- defines `<path>_c_rodata = .;` before each C object's .rodata (splat already
+  defines `<path>_c` before its .data)
+- writes undefined_syms_auto entries that fall inside a .c_bss range, or inside
+  a C file's .data or .rodata, relative to those labels instead of as absolute
+  addresses (asm referencing a C file's statics, or into the middle of its data).
 """
 from pathlib import Path
 
@@ -57,6 +60,16 @@ def _emit_symbol_for_data(self, linker_writer):
             + ".".join(self.object_path.suffixes[:-1])
         )
         linker_writer._write_symbol(f"{path_cname}_bss", ".")
+    if (
+        self.object_path
+        and self.section_link_type == ".rodata"
+        and self.object_path.suffixes[-2:] == [".c", ".o"]
+    ):
+        path_cname = _cname(
+            str(self.segment.dir / self.segment.name)
+            + ".".join(self.object_path.suffixes[:-1])
+        )
+        linker_writer._write_symbol(f"{path_cname}_rodata", ".")
 
 
 def _c_bss_expression(symbol):
@@ -81,11 +94,47 @@ def _c_bss_expression(symbol):
     return None
 
 
+def _c_data_expression(symbol):
+    writer = getattr(_split, "linker_writer", None)
+    if writer is None:
+        return None
+    vram = symbol.vram_start
+    for entry in writer.entries:
+        seg = entry.segment
+        link = entry.section_link_type
+        if (
+            entry.object_path is None
+            or entry.object_path.suffixes[-2:] != [".c", ".o"]
+            or link not in (".data", ".rodata")
+            or not all(isinstance(x, int) for x in (seg.vram_start, seg.rom_start, seg.rom_end))
+        ):
+            continue
+        start = seg.vram_start
+        if not start <= vram < start + (seg.rom_end - seg.rom_start):
+            continue
+        top = seg.get_most_parent()
+        if top.get_exclusive_ram_id() is not None:
+            if symbol.segment is None or symbol.segment.get_most_parent() is not top:
+                continue
+        align = getattr(top, "subalign", None) or options.opts.subalign or 1
+        label = _cname(
+            str(seg.dir / seg.name) + ".".join(entry.object_path.suffixes[:-1])
+        ) + ("" if link == ".data" else "_rodata")
+        offset = vram - start
+        expr = f"ALIGN({label}, 0x{align:X})"
+        return expr if offset == 0 else f"{expr} + 0x{offset:X}"
+    return None
+
+
 def _write_undefined_auto(to_write, file_path):
     file_path.parent.mkdir(parents=True, exist_ok=True)
     with file_path.open("w", newline="\n") as f:
         for symbol in to_write:
-            value = _c_bss_expression(symbol) or f"0x{symbol.vram_start:X}"
+            value = (
+                _c_bss_expression(symbol)
+                or _c_data_expression(symbol)
+                or f"0x{symbol.vram_start:X}"
+            )
             f.write(f"{symbol.name} = {value};\n")
 
 
