@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drop undefined_syms_auto entries for symbols that a linked object defines.
+"""Drop undefined_syms_auto entries for symbols defined elsewhere.
 
 splat writes every symbol that its disassembly references but that no splat
 segment defines into undefined_syms_auto as `name = address;`. When C defines
@@ -9,7 +9,11 @@ Removing it lets the linker use the definition. The matching build is
 unaffected wherever the definition is already at that address (the SHA1 check
 catches it if not).
 
-usage: filter_undefined_syms.py <undefined_syms_auto> <linker script> <output>
+Entries for symbols that undefined_syms.<version>.txt assigns are dropped too:
+the auto file is linked last, so it would otherwise override the hand-written
+definition (typically an address made relative to the data it lives in).
+
+usage: filter_undefined_syms.py <undefined_syms_auto> <linker script> <output> [<undefined_syms>]
 The objects are the ones the linker script names.
 """
 import re
@@ -42,12 +46,15 @@ def defined_globals(path: Path):
 
 def main():
     auto, script, output = map(Path, sys.argv[1:4])
+    manual = Path(sys.argv[4]) if len(sys.argv) > 4 else None
     objects = sorted(set(re.findall(r"(\S+\.o)\(", script.read_text(encoding="utf-8"))))
     defined = set()
     for obj in objects:
         path = Path(obj)
         if path.exists():
             defined |= defined_globals(path)
+    if manual is not None:
+        defined |= set(re.findall(r"(?m)^\s*([A-Za-z_.$][\w.$]*)\s*=", manual.read_text(encoding="utf-8")))
     kept = []
     for line in auto.read_text(encoding="utf-8").splitlines():
         match = re.match(r"\s*([A-Za-z_.$][\w.$]*)\s*=", line)

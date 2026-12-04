@@ -265,7 +265,7 @@ GCC_FLAGS += -Wall -Wextra -Wno-missing-braces
 
 TARGET     = $(BUILD_DIR)/$(BASENAME).$(VERSION)
 
-# splat's auto assignments, minus symbols that an object defines (tools/filter_undefined_syms.py).
+# splat's auto assignments, minus symbols that an object or undefined_syms defines (tools/filter_undefined_syms.py).
 UNDEFINED_SYMS_AUTO_LINKED = $(BUILD_DIR)/$(notdir $(UNDEFINED_SYMS_AUTO))
 LD_FLAGS   = -T $(LD_SCRIPT) -T undefined_syms.$(VERSION).txt -T $(UNDEFINED_SYMS_AUTO_LINKED)
 LD_FLAGS  += -Map $(TARGET).map --no-check-sections
@@ -347,8 +347,8 @@ distclean: clean
 
 ### Recipes
 
-$(UNDEFINED_SYMS_AUTO_LINKED): $(UNDEFINED_SYMS_AUTO) $(LD_SCRIPT) $(O_FILES)
-	@$(PYTHON) $(TOOLS_DIR)/filter_undefined_syms.py $(UNDEFINED_SYMS_AUTO) $(LD_SCRIPT) $@
+$(UNDEFINED_SYMS_AUTO_LINKED): $(UNDEFINED_SYMS_AUTO) undefined_syms.$(VERSION).txt $(LD_SCRIPT) $(O_FILES)
+	@$(PYTHON) $(TOOLS_DIR)/filter_undefined_syms.py $(UNDEFINED_SYMS_AUTO) $(LD_SCRIPT) $@ undefined_syms.$(VERSION).txt
 
 $(TARGET).elf: $(LD_SCRIPT) $(UNDEFINED_SYMS_AUTO_LINKED) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(RNC_O_FILES)
 	@$(LD) $(LD_FLAGS) $(LD_FLAGS_EXTRA) -o $@

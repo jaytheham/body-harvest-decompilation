@@ -733,12 +733,14 @@ segments:
     type: code
     start: 0x254410
     vram: 0x802D4CD0
+    bss_size: 0x20
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
       - [0x254410, c, overlay_level/america/254410]
       - [0x25EA90, .data, overlay_level/america/254410]
       - [0x260430, .rodata, overlay_level/america/254410]
+      - {start: 0x260570, type: .c_bss, name: overlay_level/america/254410, vram: 0x802E0E30}
 
   - name: overlay_level_america_data
     type: bh_mio0_bank
@@ -826,12 +828,14 @@ segments:
     type: code
     start: 0x2B7100
     vram: 0x802D4CD0
+    bss_size: 0x70
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
       - [0x2B7100, c, overlay_level/siberia/2B7100]
       - [0x2C3220, .data, overlay_level/siberia/2B7100]
       - [0x2C52C0, .rodata, overlay_level/siberia/2B7100]
+      - {start: 0x2C54C0, type: .c_bss, name: overlay_level/siberia/2B7100, vram: 0x802E3090}
 
   - name: overlay_level_siberia_data
     type: bh_mio0_bank
