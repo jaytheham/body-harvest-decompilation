@@ -1,21 +1,25 @@
 """
-Naming coverage for game globals (US build).
+Naming coverage for game globals (US or EU build).
 
 Counts every game global once and reports how many still carry a placeholder name, with the source tag and
 confidence of each named one. Stdlib only; scans text, never runs a compiler.
 
 Counting rules:
-- Scope: every .c and .h file under src/ (the US source tree). Functions and types are not counted here.
+- Scope: the .c files the chosen build compiles and every .h file under src/ (see versions.py). The US view (the
+  default) reads every src/**/*.c; the EU view reads the PAL source set (src/core and shared_overlay_files.txt).
+  Functions and types are not counted here.
 - Top-level declarations only. Function bodies are skipped entirely, so function-local statics are excluded.
   String and character literals and comments are blanked before scanning, so text inside them is never a
-  declaration. Preprocessor lines are blanked, so both branches of an #if chain are read as written.
+  declaration. #if groups on VERSION_US / VERSION_EU keep only the view's branch; every other #if chain is read
+  with all its branches as written. Preprocessor lines are then blanked.
 - typedefs, function prototypes and struct/union/enum bodies without a declarator are not variables and are skipped.
   A function-pointer variable (`void (*fp)(void);`) is a variable.
 - `extern "C" { ... }` blocks are transparent: their contents are read as top-level declarations.
 - Each name is counted once. A C definition (any non-extern file-scope declaration, in a .c or .h file) wins; else
   an extern declaration in a header or .c file; else a symbol-file-only entry. Aliases with the same name are one item.
   The marker is taken from whichever declaration of the name carries one (often the header extern).
-- Symbol-file-only entries come from symbol_addrs*.us.txt and undefined_syms*.us.txt (`name = 0x...;` or
+- Symbol-file-only entries come from the view's symbol files, symbol_addrs*.<version>.txt and
+  undefined_syms*.<version>.txt (`name = 0x...;` or
   `name = other;`). Symbol files do not separate data from code, so these are dropped as functions: `type:func`
   entries; names the C sources define, prototype or call (`name(`); `func_` placeholders; and `<name>_text_<hex>`
   code labels. Addresses from 0xA0000000 up are uncached hardware registers, not game globals, and are dropped.
@@ -33,7 +37,8 @@ Counting rules:
   also reported separately under `excluding_libultra` as the complement. `groups` covers the headline only.
 
 Placeholder (unnamed) names:
-- `D_<8 hex>` with an optional `_<hex>` suffix (splat data placeholders).
+- `D_<8 hex>` with an optional `_<hex>` suffix (splat data placeholders), and the same with an `eu_` prefix
+  (`eu_D_800311D0`, the PAL symbol files' form for an address whose US name is not mapped yet).
 - `jtbl_<hex>` with an optional `_<hex>` suffix (jump tables).
 Anything else is named.
 Marker parsing: the `(US <old>)` comment on the declaration line (any line of the statement) gives `old`;
@@ -50,9 +55,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from tools.naming_coverage import versions
+
 RE_IDENT = re.compile(r"[A-Za-z_]\w*")
 RE_PLACEHOLDER = re.compile(
-    r"^(?:D_[0-9A-F]{8}(?:_[0-9A-F]+)?"
+    r"^(?:(?:eu_)?D_[0-9A-Fa-f]{6,8}(?:_[0-9A-F]+)?"
     r"|jtbl_[0-9A-F]+(?:_[0-9A-F]+)?)$"
 )
 RE_CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
@@ -312,21 +319,28 @@ def _group_for(rel: Path) -> str:
     return parts[1] if len(parts) > 2 else "src"
 
 
-def _c_globals(root: Path) -> tuple:
-    """Return (variables, function_names, mentioned): the dicts for every C file-scope variable under src, in file
-    order; the names the C sources define, prototype or call as functions (used to drop function symbols); and every
-    identifier that appears anywhere in the C and header text, comments included (used to split symbol-file-only
-    entries from those the C sources mention)."""
-    src = root / "src"
+def _scanned_files(root: Path, version: str) -> list:
+    """The .c files the view's build compiles and every .h under src (minus the other view's variants), in path
+    order."""
+    variant = versions.other_variant(version)
+    headers = [p for p in (root / "src").rglob("*.h") if variant not in p.name]
+    return sorted(versions.c_files(root, version) + headers)
+
+
+def _c_globals(root: Path, version: str = "us") -> tuple:
+    """Return (variables, function_names, mentioned): the dicts for every C file-scope variable in the view's
+    sources, in file order; the names the C sources define, prototype or call as functions (used to drop function
+    symbols); and every identifier that appears anywhere in the C and header text, comments included (used to split
+    symbol-file-only entries from those the C sources mention)."""
     found = []
     functions: set = set()
     called: set = set()
     mentioned: set = set()
-    for path in sorted(list(src.rglob("*.c")) + list(src.rglob("*.h"))):
+    for path in _scanned_files(root, version):
         text = path.read_text(encoding="utf-8", errors="replace")
         mentioned.update(RE_IDENT.findall(text))
         scan = _blank_comments_and_literals(text)
-        code = _blank_preprocessor(scan.code)
+        code = _blank_preprocessor(versions.version_branches(scan.code, version))
         rel = path.relative_to(root)
         called.update(RE_CALL.findall(code))
         for stmt in _top_level_statements(code):
@@ -354,9 +368,9 @@ def _is_symbol_global(name: str, value: str, comment: str, c_functions: set) -> 
     return not value.startswith("0xA")  # 0xA0000000 and up is uncached hardware register space
 
 
-def _symbol_only(root: Path, c_names: set, c_functions: set) -> list:
-    """Return symbol-file entries whose name is not a C global (first occurrence wins)."""
-    paths = sorted(root.glob("symbol_addrs*.us.txt")) + sorted(root.glob("undefined_syms*.us.txt"))
+def _symbol_only(root: Path, c_names: set, c_functions: set, version: str = "us") -> list:
+    """Return the view's symbol-file entries whose name is not a C global (first occurrence wins)."""
+    paths = sorted(root.glob(f"symbol_addrs*.{version}.txt")) + sorted(root.glob(f"undefined_syms*.{version}.txt"))
     seen = set(c_names)
     entries = []
     for path in paths:
@@ -401,16 +415,18 @@ def _summarise(entries: list) -> dict:
     }
 
 
-def collect(root: Path) -> dict:
+def collect(root: Path, version: str = "us") -> dict:
     """Count game globals under `root` (repo root) and return the naming-coverage record for kind "globals".
 
-    The returned dict has keys kind, total, named, unnamed, by_source, by_tier, groups, excluding_libultra,
-    symbol_file_only and items, as defined in the coverage brief. The headline keys exclude symbol-file-only entries
-    (see the module docstring); those are reported under symbol_file_only. Each item is a dict with name, old, group,
-    file, line, named, src and tier.
+    version is "us" (the default) or "eu" and picks the C files, the version branches and the symbol files read (see
+    the module docstring). The returned dict has keys kind, total, named, unnamed, by_source, by_tier, groups,
+    excluding_libultra, symbol_file_only and items, as defined in the coverage brief. The headline keys exclude
+    symbol-file-only entries (see the module docstring); those are reported under symbol_file_only. Each item is a
+    dict with name, old, group, file, line, named, src and tier. Raises ValueError for an unknown version.
     """
     root = Path(root)
-    c_items, c_functions, mentioned = _c_globals(root)
+    versions.check_version(version)
+    c_items, c_functions, mentioned = _c_globals(root, version)
     # One record per name: the first C definition wins; an extern declaration is kept only when no definition exists.
     chosen: dict = {}
     for e in c_items:
@@ -423,7 +439,7 @@ def collect(root: Path) -> dict:
             best["src"], best["tier"] = e["src"], e["tier"]
         if best["old"] is None and e["old"] is not None:
             best["old"] = e["old"]
-    symbol_entries = _symbol_only(root, set(chosen), c_functions)
+    symbol_entries = _symbol_only(root, set(chosen), c_functions, version)
     items = []
     for e in list(chosen.values()) + symbol_entries:
         if is_section_label(e["name"]):
@@ -474,8 +490,9 @@ def main(argv: list | None = None) -> int:
     """Command-line entry: print the globals record as JSON for the given repository root."""
     parser = argparse.ArgumentParser(description="Count named and placeholder game globals.")
     parser.add_argument("--repo-root", default=".", help="Repository root directory")
+    parser.add_argument("--version", choices=versions.VERSIONS, default="us", help="Which build to count")
     args = parser.parse_args(argv)
-    print(json.dumps(collect(Path(args.repo_root)), indent=2))
+    print(json.dumps(collect(Path(args.repo_root), args.version), indent=2))
     return 0
 
 

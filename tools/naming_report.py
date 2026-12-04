@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""naming_report.py - how much of the US build has real names, and where those names came from.
+"""naming_report.py - how much of the US (or EU) build has real names, and where those names came from.
 
 Counts functions, globals, types, struct fields and enum members that still carry a placeholder (func_..., D_...,
 Unk..., unk.., *_UNK..) against those with a real name, and splits the named ones by the source tag and confidence
-of their marker (docs/naming-conventions.md). The counting lives in tools/naming_coverage/.
+of their marker (docs/naming-conventions.md). The counting lives in tools/naming_coverage/. --version eu counts
+what the PAL build compiles (tools/naming_coverage/versions.py); the JSON has the same shape for both versions.
 
 Usage:
-  python3 tools/naming_report.py                       print a summary table
-  python3 tools/naming_report.py --output docs/naming.json [--items]
+  python3 tools/naming_report.py [--version {us,eu}]   print a summary table
+  python3 tools/naming_report.py [--version {us,eu}] --output docs/naming.json [--items]
                                                          write the totals (and, with --items, every item) as JSON
 """
 
@@ -20,15 +21,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools.naming_coverage import functions, types, variables  # noqa: E402
+from tools.naming_coverage import functions, type_names, variables  # noqa: E402
 
 KINDS = ("functions", "globals", "types", "fields", "enum_members")
 
 
-def collect_all(root: Path) -> dict:
-    """Run every collector and return {kind: result} in KINDS order."""
-    found = {"functions": functions.collect(root), "globals": variables.collect(root)}
-    found.update(types.collect(root))
+def collect_all(root: Path, version: str = "us") -> dict:
+    """Run every collector for one build view ("us" or "eu") and return {kind: result} in KINDS order."""
+    found = {"functions": functions.collect(root, version), "globals": variables.collect(root, version)}
+    found.update(type_names.collect(root, version))
     return {kind: found[kind] for kind in KINDS}
 
 
@@ -68,18 +69,20 @@ def main() -> int:
     """Command-line entry point."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--version", choices=("us", "eu"), default="us",
+                        help="which build to count: us (NTSC, the default) or eu (PAL)")
     parser.add_argument("--output", type=Path, help="write JSON here instead of printing the summary")
     parser.add_argument("--items", action="store_true", help="include every counted item in the JSON")
     args = parser.parse_args()
 
-    results = collect_all(args.repo_root)
+    results = collect_all(args.repo_root, args.version)
     if args.output is None:
         print(summary(results))
         return 0
     document = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commit": git_head(args.repo_root),
-        "version": "us",
+        "version": args.version,
         "kinds": results if args.items else {kind: without_items(result) for kind, result in results.items()},
     }
     args.output.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")

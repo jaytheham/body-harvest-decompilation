@@ -1,0 +1,3599 @@
+{
+  "generated": "2026-12-04T10:59:54Z",
+  "commit": "f7aa23355e88ee8a41752c87030c4dac2522057a",
+  "version": "us",
+  "kinds": {
+    "functions": {
+      "kind": "functions",
+      "total": 3045,
+      "named": 734,
+      "unnamed": 2311,
+      "by_source": {
+        "EXE": 8,
+        "TRACE": 0,
+        "GUESS": 241,
+        "untagged": 485
+      },
+      "by_tier": {
+        "high": 161,
+        "medium": 88,
+        "low": 0,
+        "none": 485
+      },
+      "groups": {
+        "core": {
+          "total": 352,
+          "named": 116,
+          "unnamed": 236
+        },
+        "libultra": {
+          "total": 330,
+          "named": 330,
+          "unnamed": 0
+        },
+        "overlay_gameplay": {
+          "total": 1905,
+          "named": 264,
+          "unnamed": 1641
+        },
+        "overlay_level": {
+          "total": 458,
+          "named": 24,
+          "unnamed": 434
+        }
+      },
+      "excluding_libultra": {
+        "total": 2715,
+        "named": 404,
+        "unnamed": 2311
+      },
+      "eu_marker_lines": 250,
+      "auto_trace_names": 0
+    },
+    "globals": {
+      "kind": "globals",
+      "total": 3890,
+      "named": 625,
+      "unnamed": 3265,
+      "by_source": {
+        "EXE": 5,
+        "TRACE": 15,
+        "GUESS": 62,
+        "untagged": 543
+      },
+      "by_tier": {
+        "high": 44,
+        "medium": 38,
+        "low": 0,
+        "none": 543
+      },
+      "groups": {
+        "core": {
+          "total": 738,
+          "named": 66,
+          "unnamed": 672
+        },
+        "libultra": {
+          "total": 390,
+          "named": 377,
+          "unnamed": 13
+        },
+        "linker": {
+          "total": 62,
+          "named": 33,
+          "unnamed": 29
+        },
+        "overlay_gameplay": {
+          "total": 2202,
+          "named": 119,
+          "unnamed": 2083
+        },
+        "overlay_level": {
+          "total": 487,
+          "named": 24,
+          "unnamed": 463
+        },
+        "symbol_only": {
+          "total": 11,
+          "named": 6,
+          "unnamed": 5
+        }
+      },
+      "excluding_libultra": {
+        "total": 3500,
+        "named": 248,
+        "unnamed": 3252
+      },
+      "symbol_file_only": {
+        "total": 876,
+        "named": 14,
+        "unnamed": 862
+      }
+    },
+    "types": {
+      "kind": "types",
+      "total": 751,
+      "named": 634,
+      "unnamed": 117,
+      "by_source": {
+        "EXE": 1,
+        "TRACE": 0,
+        "GUESS": 10,
+        "untagged": 623
+      },
+      "by_tier": {
+        "high": 6,
+        "medium": 5,
+        "low": 0,
+        "none": 623
+      },
+      "groups": {
+        "libultra": {
+          "total": 374,
+          "named": 374,
+          "unnamed": 0
+        },
+        "include/common.h": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "include/structs.h": {
+          "total": 369,
+          "named": 254,
+          "unnamed": 115
+        },
+        "src/core/animation_channels.c": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "src/core/linker_symbols.h": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "src/overlay_gameplay/frontend/40720.c": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "src/overlay_gameplay/outside/9BFF0.c": {
+          "total": 1,
+          "named": 0,
+          "unnamed": 1
+        },
+        "src/overlay_gameplay/outside/A49A0.c": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "src/overlay_gameplay/outside/CFE30.c": {
+          "total": 1,
+          "named": 0,
+          "unnamed": 1
+        },
+        "src/overlay_gameplay/outside/weaponData.c": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        }
+      },
+      "excluding_libultra": {
+        "total": 377,
+        "named": 260,
+        "unnamed": 117
+      }
+    },
+    "fields": {
+      "kind": "fields",
+      "total": 4248,
+      "named": 2662,
+      "unnamed": 1586,
+      "by_source": {
+        "EXE": 30,
+        "TRACE": 6,
+        "GUESS": 56,
+        "untagged": 2570
+      },
+      "by_tier": {
+        "high": 54,
+        "medium": 38,
+        "low": 0,
+        "none": 2570
+      },
+      "groups": {
+        "IMAGE": {
+          "total": 25,
+          "named": 25,
+          "unnamed": 0
+        },
+        "Aadpcm": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Apolef": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Aenvelope": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "Aclearbuff": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "Ainterleave": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "Aloadbuff": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "Aenvmixer": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "Amixer": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "Apan": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Aresample": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Areverb": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "Asavebuff": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "Asegment": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "Asetbuff": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "Asetvol": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "Admemmove": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "Aloadadpcm": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "Asetloop": {
+          "total": 4,
+          "named": 2,
+          "unnamed": 2
+        },
+        "Awords": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Acmd": {
+          "total": 19,
+          "named": 19,
+          "unnamed": 0
+        },
+        "Vtx_t": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Vtx_tn": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "Vtx": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "uSprite_t": {
+          "total": 10,
+          "named": 10,
+          "unnamed": 0
+        },
+        "uSprite": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Tri": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Mtx": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Vp_t": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Vp": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Light_t": {
+          "total": 6,
+          "named": 3,
+          "unnamed": 3
+        },
+        "Ambient_t": {
+          "total": 4,
+          "named": 2,
+          "unnamed": 2
+        },
+        "Hilite_t": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Light": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Ambient": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lightsn": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights0": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights1": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights2": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights3": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights4": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights5": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights6": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Lights7": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "LookAt": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "Hilite": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Gdma": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Gtri": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "Gpopmtx": {
+          "total": 4,
+          "named": 2,
+          "unnamed": 2
+        },
+        "Gsegment": {
+          "total": 6,
+          "named": 4,
+          "unnamed": 2
+        },
+        "GsetothermodeL": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "GsetothermodeH": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "Gtexture": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "Gline3D": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "Gperspnorm": {
+          "total": 4,
+          "named": 2,
+          "unnamed": 2
+        },
+        "Gsetimg": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "Gsetcombine": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Gsetcolor": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "Gfillrect": {
+          "total": 10,
+          "named": 9,
+          "unnamed": 1
+        },
+        "Gsettile": {
+          "total": 17,
+          "named": 15,
+          "unnamed": 2
+        },
+        "Gloadtile": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "Gtexrect": {
+          "total": 11,
+          "named": 10,
+          "unnamed": 1
+        },
+        "TexRect": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Gwords": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Gfx": {
+          "total": 19,
+          "named": 19,
+          "unnamed": 0
+        },
+        "uObjBg_t": {
+          "total": 20,
+          "named": 20,
+          "unnamed": 0
+        },
+        "uObjScaleBg_t": {
+          "total": 18,
+          "named": 17,
+          "unnamed": 1
+        },
+        "uObjBg": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "uObjSprite_t": {
+          "total": 14,
+          "named": 12,
+          "unnamed": 2
+        },
+        "uObjSprite": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "uObjMtx_t": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "uObjMtx": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "uObjSubMtx_t": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "uObjSubMtx": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "uObjTxtrBlock_t": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "uObjTxtrTile_t": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "uObjTxtrTLUT_t": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "uObjTxtr": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "uObjTxSprite": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "gtGlobState_t": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "gtGlobState": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "gtState_t": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "gtState": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "gtStateL_t": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "gtStateL": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "gtTriN": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "gtVtxOut_t": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "gtVtxOut": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "gtGfx_t": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "gtGfx": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Image": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "PositionalLight": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "guDLPrintCB": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "ALLink": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ALHeap": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "ALADPCMBook": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALADPCMloop": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "ALRawLoop": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALEnvelope": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "ALKeyMap": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "ALADPCMWaveInfo": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ALRAWWaveInfo": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "ALWaveTable": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ALSound": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "ALInstrument": {
+          "total": 15,
+          "named": 15,
+          "unnamed": 0
+        },
+        "ALBank": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "ALBankFile": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSeqData": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ALSeqFile": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSynConfig": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "ALPlayer": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "ALVoice": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "ALVoiceConfig": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSynth": {
+          "total": 16,
+          "named": 16,
+          "unnamed": 0
+        },
+        "ALGlobals": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "ALSeqMarker": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "ALMIDIEvent": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "ALTempoEvent": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ALEndEvent": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "ALNoteEvent": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "ALVolumeEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSeqpVolEvent": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "ALSeqpLoopEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSeqpPriorityEvent": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ALSeqpSeqEvent": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "ALSeqpBankEvent": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "ALOscEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALEvent": {
+          "total": 13,
+          "named": 13,
+          "unnamed": 0
+        },
+        "ALEventListItem": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALEventQueue": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALVoiceState": {
+          "total": 14,
+          "named": 14,
+          "unnamed": 0
+        },
+        "ALChanState": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "ALSeq": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "ALCMidiHdr": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ALCSeq": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "ALCSeqMarker": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "ALSeqpConfig": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "ALSeqPlayer": {
+          "total": 25,
+          "named": 25,
+          "unnamed": 0
+        },
+        "ALCSPlayer": {
+          "total": 22,
+          "named": 22,
+          "unnamed": 0
+        },
+        "ALSndpConfig": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSndPlayer": {
+          "total": 10,
+          "named": 10,
+          "unnamed": 0
+        },
+        "__OSfp": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "__OSThreadContext": {
+          "total": 53,
+          "named": 53,
+          "unnamed": 0
+        },
+        "OSThread": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "OSMesgQueue": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "__OSBlockInfo": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "__OSTranxInfo": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "OSPiHandle": {
+          "total": 10,
+          "named": 10,
+          "unnamed": 0
+        },
+        "OSPiInfo": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "OSIoMesgHdr": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "OSIoMesg": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "OSDevMgr": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "OSViCommonRegs": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "OSViFieldRegs": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "OSViMode": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "OSTimer": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "OSContStatus": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "OSContPad": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "OSContRamIo": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "OSPfs": {
+          "total": 13,
+          "named": 13,
+          "unnamed": 0
+        },
+        "OSPfsState": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "OSProf": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "RamRomBuffer": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "rdbPacket": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "OSRegion": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "OSScMsg": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "OSScTask": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "OSScClient": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "OSSched": {
+          "total": 16,
+          "named": 16,
+          "unnamed": 0
+        },
+        "bitmap": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "sprite": {
+          "total": 30,
+          "named": 30,
+          "unnamed": 0
+        },
+        "OSTask_t": {
+          "total": 16,
+          "named": 16,
+          "unnamed": 0
+        },
+        "OSTask": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "OSLog": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "OSLogItem": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "OSLogFileHdr": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "upBox": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "upPortalData": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "upCellData": {
+          "total": 10,
+          "named": 10,
+          "unnamed": 0
+        },
+        "upObjectData": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "upLocateData": {
+          "total": 12,
+          "named": 12,
+          "unnamed": 0
+        },
+        "__OSEventState": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "__osThreadTail": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "lldiv_t": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ldiv_t": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "u64_minor": {
+          "total": 16,
+          "named": 16,
+          "unnamed": 0
+        },
+        "u64_data": {
+          "total": 15,
+          "named": 15,
+          "unnamed": 0
+        },
+        "u64_write_arg_t": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "u64_read_arg_t": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "u64_board": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "ShadowModelCommand": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "CometJointChain": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "MissionCommand": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "MissionInfo": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Float4": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "BitFlags64": {
+          "total": 1,
+          "named": 0,
+          "unnamed": 1
+        },
+        "AAA70Unk8014F618Head": {
+          "total": 12,
+          "named": 0,
+          "unnamed": 12
+        },
+        "Unk8010ED84Pos": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "CameraScanCompletion": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Flags2x32": {
+          "total": 3,
+          "named": 1,
+          "unnamed": 2
+        },
+        "Unk800A4354": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "Frontend52690Entry": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "Unk8005BAE8": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Frontend52690Unk8Motion": {
+          "total": 9,
+          "named": 0,
+          "unnamed": 9
+        },
+        "FrontendAuraPayload": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "Frontend52690InterpolationParticle": {
+          "total": 11,
+          "named": 8,
+          "unnamed": 3
+        },
+        "Frontend52690LineParticle": {
+          "total": 8,
+          "named": 7,
+          "unnamed": 1
+        },
+        "LzssHeader": {
+          "total": 6,
+          "named": 4,
+          "unnamed": 2
+        },
+        "Unk80013E44_arg0": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "Unk8004773C": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "UnkE830ModeEntry": {
+          "total": 12,
+          "named": 0,
+          "unnamed": 12
+        },
+        "Vec3f": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Vec3fComponents": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Mtx3f": {
+          "total": 10,
+          "named": 10,
+          "unnamed": 0
+        },
+        "Mtx4f": {
+          "total": 17,
+          "named": 17,
+          "unnamed": 0
+        },
+        "Vec3s": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Vec3i": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Unk800311A0": {
+          "total": 7,
+          "named": 2,
+          "unnamed": 5
+        },
+        "MissionCondEntry": {
+          "total": 6,
+          "named": 0,
+          "unnamed": 6
+        },
+        "Cheat": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "func_80070420_7F3D0_UnkArg0": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "Unk80070464Obj": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "Unk80070F7CState": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "RoomObjectType": {
+          "total": 32,
+          "named": 4,
+          "unnamed": 28
+        },
+        "Unk169EC8Entry": {
+          "total": 6,
+          "named": 0,
+          "unnamed": 6
+        },
+        "Unk165E60Path": {
+          "total": 11,
+          "named": 3,
+          "unnamed": 8
+        },
+        "Unk165E60Timeline": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Unk165E60Route": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk165E60AnimState": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk84EECEffect": {
+          "total": 16,
+          "named": 0,
+          "unnamed": 16
+        },
+        "CutsceneCameraKeyframe": {
+          "total": 11,
+          "named": 10,
+          "unnamed": 1
+        },
+        "Unk84EECEffectBytes": {
+          "total": 22,
+          "named": 4,
+          "unnamed": 18
+        },
+        "Unk84EECEffectTailUpdate": {
+          "total": 15,
+          "named": 4,
+          "unnamed": 11
+        },
+        "Unk84EECEffectPositionView": {
+          "total": 14,
+          "named": 4,
+          "unnamed": 10
+        },
+        "Unk84EECEffectRandomData": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "Unk84EECEffectTemplateData": {
+          "total": 7,
+          "named": 5,
+          "unnamed": 2
+        },
+        "UnkScatterEffectTail": {
+          "total": 10,
+          "named": 0,
+          "unnamed": 10
+        },
+        "ScatterEffectScratch": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "EffectRandomPair": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "EffectBillboardFrame": {
+          "total": 7,
+          "named": 5,
+          "unnamed": 2
+        },
+        "CutsceneEntry": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "Unk8008DED0Entry": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "EffectParticlePayload": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "Unk89834Pos": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "FrontendLightKeyframe": {
+          "total": 7,
+          "named": 0,
+          "unnamed": 7
+        },
+        "FrontendLightTrack": {
+          "total": 4,
+          "named": 1,
+          "unnamed": 3
+        },
+        "FrontendLightAnimState": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "FrontendInterpVtxData": {
+          "total": 6,
+          "named": 0,
+          "unnamed": 6
+        },
+        "FrontendTriData": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "FrontendTriBatch": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "FrontendInterpState": {
+          "total": 7,
+          "named": 0,
+          "unnamed": 7
+        },
+        "AlienSpawnSlot": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "AlienSpawnEntry": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "Unk_8013D91C": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "Unk8003E000": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk80031424": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "SoundNode": {
+          "total": 23,
+          "named": 4,
+          "unnamed": 19
+        },
+        "BhSeqEntry": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "BhSeqFile": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Unk8004D0F8": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk80031620": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "Unk801601F0": {
+          "total": 14,
+          "named": 0,
+          "unnamed": 14
+        },
+        "Unk80052A98": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "D47D40Entry": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "D47F40Entry": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Unk800190D4": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "VehicleSpawnOffset": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "VehicleInstance": {
+          "total": 46,
+          "named": 8,
+          "unnamed": 38
+        },
+        "Unk8007CAA8_6A40": {
+          "total": 12,
+          "named": 0,
+          "unnamed": 12
+        },
+        "Unk857E0Obj": {
+          "total": 50,
+          "named": 2,
+          "unnamed": 48
+        },
+        "Unk80158F98": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "Vec2_S16": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "AlienInstance": {
+          "total": 61,
+          "named": 28,
+          "unnamed": 33
+        },
+        "EntityInstance": {
+          "total": 22,
+          "named": 7,
+          "unnamed": 15
+        },
+        "EntityType": {
+          "total": 36,
+          "named": 11,
+          "unnamed": 25
+        },
+        "EntityDamageType": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "AlienType": {
+          "total": 44,
+          "named": 11,
+          "unnamed": 33
+        },
+        "UnkF9230TypeView": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "AlienWaveEntry": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "AlienWaveInstance": {
+          "total": 14,
+          "named": 3,
+          "unnamed": 11
+        },
+        "Unk80052B2C": {
+          "total": 21,
+          "named": 3,
+          "unnamed": 18
+        },
+        "Unk80042DB8": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk80042DA8": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "Unk80148620": {
+          "total": 7,
+          "named": 2,
+          "unnamed": 5
+        },
+        "VehicleType": {
+          "total": 67,
+          "named": 32,
+          "unnamed": 35
+        },
+        "VehicleAudioSpec": {
+          "total": 7,
+          "named": 4,
+          "unnamed": 3
+        },
+        "WeaponSpecEntry": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "BuildingInstance": {
+          "total": 36,
+          "named": 25,
+          "unnamed": 11
+        },
+        "BuildingCollisionVolume": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "TerrainCollisionRow": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "BuildingType": {
+          "total": 10,
+          "named": 3,
+          "unnamed": 7
+        },
+        "Unk800522C0": {
+          "total": 11,
+          "named": 4,
+          "unnamed": 7
+        },
+        "Projectile": {
+          "total": 24,
+          "named": 1,
+          "unnamed": 23
+        },
+        "Unk8015F790": {
+          "total": 21,
+          "named": 16,
+          "unnamed": 5
+        },
+        "SaveAreaStat": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "SaveSlotData": {
+          "total": 20,
+          "named": 18,
+          "unnamed": 2
+        },
+        "SaveSlotAccess": {
+          "total": 2,
+          "named": 1,
+          "unnamed": 1
+        },
+        "SaveSlot": {
+          "total": 4,
+          "named": 2,
+          "unnamed": 2
+        },
+        "HighScore": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "HighScores": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "SaveData": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "Unk8015F9D0": {
+          "total": 14,
+          "named": 6,
+          "unnamed": 8
+        },
+        "Unk8015FAD0": {
+          "total": 15,
+          "named": 0,
+          "unnamed": 15
+        },
+        "HudWeaponItem": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Unk80259490": {
+          "total": 9,
+          "named": 0,
+          "unnamed": 9
+        },
+        "Unk80259D90": {
+          "total": 28,
+          "named": 4,
+          "unnamed": 24
+        },
+        "Unk80259D98": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "Unk8014DD50": {
+          "total": 12,
+          "named": 0,
+          "unnamed": 12
+        },
+        "Unk8014DD5C": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk80222A78": {
+          "total": 9,
+          "named": 1,
+          "unnamed": 8
+        },
+        "OutputStruct_8012B150": {
+          "total": 6,
+          "named": 1,
+          "unnamed": 5
+        },
+        "Struct_80140D00": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "Struct_80140D10": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "Unk80152B80": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "LaserEntry": {
+          "total": 14,
+          "named": 13,
+          "unnamed": 1
+        },
+        "LaserEntryPair": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "InterfaceItem": {
+          "total": 26,
+          "named": 10,
+          "unnamed": 16
+        },
+        "Unk80080530_Src": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk80080588Entry5": {
+          "total": 2,
+          "named": 1,
+          "unnamed": 1
+        },
+        "Unk80080588Entry1C": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "Unk8008C7E4Sub": {
+          "total": 9,
+          "named": 1,
+          "unnamed": 8
+        },
+        "FrontendLineParticle": {
+          "total": 9,
+          "named": 8,
+          "unnamed": 1
+        },
+        "FrontendObjectResourceHeader": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk80080530_Dst": {
+          "total": 18,
+          "named": 1,
+          "unnamed": 17
+        },
+        "FrontendLoadMenuData": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "HudTextureData": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "AnimationNodeTable": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "FrontendStruct": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "Unk800801BCEntry": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk8007FE8CArg": {
+          "total": 12,
+          "named": 0,
+          "unnamed": 12
+        },
+        "FrontendStreamHeader": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "FrontendStreamSlot": {
+          "total": 4,
+          "named": 1,
+          "unnamed": 3
+        },
+        "Unk800AA998Entry": {
+          "total": 9,
+          "named": 1,
+          "unnamed": 8
+        },
+        "Unk800DE840": {
+          "total": 17,
+          "named": 0,
+          "unnamed": 17
+        },
+        "FrontendInterpolatedParticleState": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "FrontendInterpolatedParticleMotion": {
+          "total": 8,
+          "named": 7,
+          "unnamed": 1
+        },
+        "FrontendInterpolatedParticleShape": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "FrontendBillboardParticle": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "FrontendGroundParticle": {
+          "total": 10,
+          "named": 9,
+          "unnamed": 1
+        },
+        "FrontendChildParticleState": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "FrontendSolidParticleState": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "FrontendSolidParticleMotion": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "FrontendSolidParticleModel": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk8014F618": {
+          "total": 30,
+          "named": 3,
+          "unnamed": 27
+        },
+        "Unk800B753CEntry": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "TransformRow": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "TextAnimationScale": {
+          "total": 2,
+          "named": 1,
+          "unnamed": 1
+        },
+        "MapMarkerScratch": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ScannerTexture": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ScannerPalette": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "AlienRenderScales": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "Unk80052B48": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk8013FDA8Entry": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "CameraState": {
+          "total": 43,
+          "named": 12,
+          "unnamed": 31
+        },
+        "Unk8009E8DC": {
+          "total": 10,
+          "named": 0,
+          "unnamed": 10
+        },
+        "PlayerInteractionScratch": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Unk801575E0": {
+          "total": 14,
+          "named": 2,
+          "unnamed": 12
+        },
+        "AnimFrameData": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "AnimFrameData14": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "AnimChannelDescriptor": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk8007F878_404": {
+          "total": 5,
+          "named": 2,
+          "unnamed": 3
+        },
+        "AnimChannelState": {
+          "total": 26,
+          "named": 8,
+          "unnamed": 18
+        },
+        "Unk80157600": {
+          "total": 15,
+          "named": 3,
+          "unnamed": 12
+        },
+        "Unk8007F878_D6AD8": {
+          "total": 9,
+          "named": 1,
+          "unnamed": 8
+        },
+        "Unk8009E4C8": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk8007D62C_Entry": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "Unk8009E8E0": {
+          "total": 10,
+          "named": 1,
+          "unnamed": 9
+        },
+        "RoomObjectInstance": {
+          "total": 23,
+          "named": 5,
+          "unnamed": 18
+        },
+        "Unk9C804": {
+          "total": 19,
+          "named": 1,
+          "unnamed": 18
+        },
+        "EffectParticleConfig": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "EffectParticleColor": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "UnkFC8E8Entry": {
+          "total": 16,
+          "named": 0,
+          "unnamed": 16
+        },
+        "EffectSlot": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk8015408EEntry": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "EffectCallbackState": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "SpinnerParentState": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "SpinnerMotionState": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "EffectBuildingRecoveryState": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "EffectFirePayload": {
+          "total": 10,
+          "named": 9,
+          "unnamed": 1
+        },
+        "NukeEffectState": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "WaterSplashState": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "SpurtVisualState": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "SpurtEmitterState": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "TrailParticleState": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "ChunkEffectState": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "ChunkMotionState": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "JetStreamParticleState": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "FrontendJetStreamNode": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "FrontendSpurtVisualState": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "FrontendSpurtEmitterState": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "SparkEmitterState": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "SparkParticleState": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "SmokePuffState": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "AnimatedFlareState": {
+          "total": 9,
+          "named": 7,
+          "unnamed": 2
+        },
+        "EffectInterpolationState": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "RingVisualState": {
+          "total": 6,
+          "named": 4,
+          "unnamed": 2
+        },
+        "RingEmitterState": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "RingPaletteTable": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "FallingRibbonParticleState": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "EffectPositionPair": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "EffectLightningTrailState": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "PhotonEmitterState": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "PhotonRingState": {
+          "total": 6,
+          "named": 4,
+          "unnamed": 2
+        },
+        "Unk80154318Entry": {
+          "total": 49,
+          "named": 33,
+          "unnamed": 16
+        },
+        "Unk80050AE0": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "Frontend52690Viewport": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "Unk8007E12CEntry8": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "FrontendMovieResource": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "FloatingNumberState": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "BubbleParticleState": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "EffectStripState": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "EffectSparkState": {
+          "total": 10,
+          "named": 9,
+          "unnamed": 1
+        },
+        "Unk802E04F8Entry": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "Unk80152CA0Entry": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "NukeKeyframe": {
+          "total": 7,
+          "named": 4,
+          "unnamed": 3
+        },
+        "Unk80153AE0Entry": {
+          "total": 20,
+          "named": 4,
+          "unnamed": 16
+        },
+        "UnkF9230Arg0": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "UnkF9230ShadowLimb": {
+          "total": 25,
+          "named": 6,
+          "unnamed": 19
+        },
+        "ShadowWalkerSlotResult": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "UnkF9230ShadowWalker": {
+          "total": 9,
+          "named": 3,
+          "unnamed": 6
+        },
+        "AnimationDirectionTable": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "AnimationScaleTable": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "PlayerRenderSettings": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "UnkF9230Func80102FA4Point": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "UnkF9230Func8010065CEntry": {
+          "total": 4,
+          "named": 0,
+          "unnamed": 4
+        },
+        "TileCoord": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "PowerupItem": {
+          "total": 9,
+          "named": 0,
+          "unnamed": 9
+        },
+        "Unk8003E290Entry": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "BoundingBox": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "Unk8014FD30Type": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk80047578": {
+          "total": 3,
+          "named": 0,
+          "unnamed": 3
+        },
+        "Unk800476C8": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk_8014D298": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "func_800A9DC0_B8D70_arg": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "Unk80146688": {
+          "total": 10,
+          "named": 1,
+          "unnamed": 9
+        },
+        "Unk802E4ED8_entry": {
+          "total": 7,
+          "named": 0,
+          "unnamed": 7
+        },
+        "Unk802E71B8": {
+          "total": 3,
+          "named": 1,
+          "unnamed": 2
+        },
+        "Unk802E70C8": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "GateEntry": {
+          "total": 7,
+          "named": 4,
+          "unnamed": 3
+        },
+        "UnkBuildingProp_80118774": {
+          "total": 9,
+          "named": 0,
+          "unnamed": 9
+        },
+        "UnkBuildingAction_80118774": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk80147090Entry_8012B26C": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "UnkProjectileCtrl_8012B26C": {
+          "total": 10,
+          "named": 4,
+          "unnamed": 6
+        },
+        "MessageEntry": {
+          "total": 2,
+          "named": 1,
+          "unnamed": 1
+        },
+        "DebugPropEntry": {
+          "total": 8,
+          "named": 4,
+          "unnamed": 4
+        },
+        "DebugPropertyValue": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "FrontendAnimState": {
+          "total": 7,
+          "named": 0,
+          "unnamed": 7
+        },
+        "FrontendTextureInfo": {
+          "total": 6,
+          "named": 1,
+          "unnamed": 5
+        },
+        "FrontendCamState": {
+          "total": 13,
+          "named": 0,
+          "unnamed": 13
+        },
+        "FrontendCamEntry": {
+          "total": 10,
+          "named": 0,
+          "unnamed": 10
+        },
+        "FrontendCamKeyframe": {
+          "total": 10,
+          "named": 0,
+          "unnamed": 10
+        },
+        "FrontendCamTrack": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "FrontendResourcePointers": {
+          "total": 8,
+          "named": 1,
+          "unnamed": 7
+        },
+        "FrontendLightingBuffer": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk8008B264NodeSub": {
+          "total": 11,
+          "named": 0,
+          "unnamed": 11
+        },
+        "WeaponType": {
+          "total": 16,
+          "named": 2,
+          "unnamed": 14
+        },
+        "FrontendItemRenderData": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk8013E45C": {
+          "total": 12,
+          "named": 1,
+          "unnamed": 11
+        },
+        "UnkFunc8013B5E4": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "SaveSummary": {
+          "total": 6,
+          "named": 4,
+          "unnamed": 2
+        },
+        "BhGfxBuffer": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "BhGfxTask": {
+          "total": 12,
+          "named": 7,
+          "unnamed": 5
+        },
+        "BhAudioBuf": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "BhAudioTask": {
+          "total": 9,
+          "named": 3,
+          "unnamed": 6
+        },
+        "BhAudioMsg": {
+          "total": 3,
+          "named": 2,
+          "unnamed": 1
+        },
+        "BhAudioGlobals": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "Unk8031C88": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "Unk158330SavedObjectState": {
+          "total": 9,
+          "named": 0,
+          "unnamed": 9
+        },
+        "Unk158330SavedRoomState": {
+          "total": 5,
+          "named": 1,
+          "unnamed": 4
+        },
+        "InteriorRoomExit": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "InteriorRoomAnchor": {
+          "total": 5,
+          "named": 3,
+          "unnamed": 2
+        },
+        "InteriorRoomData": {
+          "total": 15,
+          "named": 13,
+          "unnamed": 2
+        },
+        "InteriorLightData": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "Unk8008DE78": {
+          "total": 10,
+          "named": 2,
+          "unnamed": 8
+        },
+        "Unk800E614CFxEntry": {
+          "total": 8,
+          "named": 0,
+          "unnamed": 8
+        },
+        "Unk800E614CFxMotion": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "Unk800E614CFxSlot": {
+          "total": 9,
+          "named": 2,
+          "unnamed": 7
+        },
+        "Unk800E0F4CEntry": {
+          "total": 13,
+          "named": 0,
+          "unnamed": 13
+        },
+        "EffectColorPalette": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ShieldWallPoint": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ShieldWallLink": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "UnkBuildDoorMap": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "SignpostData": {
+          "total": 6,
+          "named": 3,
+          "unnamed": 3
+        },
+        "SignpostRenderScratch": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "BeaconEntry": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "RingEntry": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "TileRing": {
+          "total": 6,
+          "named": 5,
+          "unnamed": 1
+        },
+        "UnkS8Pair": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "DListPtrsCopy": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "IntroStartFrames": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "IntroStopFrames": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "OrbitCam": {
+          "total": 7,
+          "named": 6,
+          "unnamed": 1
+        },
+        "MapCameraTransition": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "Unk8016006C": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "TerrainCell": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "TerrainObjectCell": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "D_801FEA30_Row": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "SignedWord": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "Unk14C280Entry": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "MapCameraStages": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "MapTexture": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "MapStage": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "EffectRgb": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ProjectileTrailColors": {
+          "total": 5,
+          "named": 4,
+          "unnamed": 1
+        },
+        "PaletteFadeWork": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "EffectEmitterColorState": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "TerrainPaletteColor": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "TerrainLightTint": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "InteriorAngleScale": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "InteriorRoomMapSize": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "InteriorRoomOffsetTable": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "InteriorRoomDisplayListTable": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "InteriorEventBuildings": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "InteriorPrimaryEventBuildings": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "CameraBasis": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ShadowGeometryConstant": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "FloatConstant": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "BeaconLevelCoord": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "LevelBeaconData": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "CameraFadeScale": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "CameraInterpolationStep": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "FrontendRingOffsets": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "JointIdByte": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "SavedJointIds": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "VehicleAddressValue": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "WaterLevelValue": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "RoadTileInfo": {
+          "total": 6,
+          "named": 3,
+          "unnamed": 3
+        },
+        "BuildingHeightDecode": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "CometLandingData": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "CometFinalPathData": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "CometMainPathData": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "CometExitNodes": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "CometApproachNodes": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "CometLandingNodes": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "TreeFallDirection": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "TreeFallDirections": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "OutsideTreeStyle": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "AudioSoundPlayerState": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "AnimFrame12": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "du": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "fu": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "OSGbpakId": {
+          "total": 14,
+          "named": 14,
+          "unnamed": 0
+        },
+        "__OSThreadprofile_s": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "OSVoiceHandle": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "OSVoiceData": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ALIGNED": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "__OSContReadFormat": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "__OSContRequesFormat": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSContRequesFormatShort": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "__OSContRamReadFormat": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSInodeUnit": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "__OSDir": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSInode": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "__OSPackId": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "__OSContEepromFormat": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "__OSInodeCache": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "__OSVoiceRead2Format": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSVoiceRead36Format": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSVoiceWrite4Format": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSVoiceWrite20Format": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "__OSVoiceSWriteFormat": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "KKTimeStruct": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKObjs": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKFaultInfo": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKThreadStatus": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "KKRun": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKFault": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKRegion": {
+          "total": 4,
+          "named": 3,
+          "unnamed": 1
+        },
+        "KKGregSet": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "KKFPregSet": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "KKRegisterContext": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKCpScalarRegSet": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "KKCpVectorRegSet": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "KKCpRegisterContext": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKUsage": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKLogEventSet": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKLogStatus": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "KKProcUsage": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKHeader": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "KKGetFrameRequest": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKLoadExecutableRequest": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKObjectRequest": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKRunThreadRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKFaultRequest": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKGRegsetRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKFPRegsetRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKCpScalarRegsetRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKCpVectorRegsetRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKReadRequest": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKWriteHeader": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKWriteRequest": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKSetBkptRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKClrBkptRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKWatchRequest": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKSetCommRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKSysCallSet": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "KKSysCallRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKLogEventRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKNewLogRequest": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKRemoteRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKFlushLogRequest": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKLogControlRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKSetTrptRequest": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKObjectEvent": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKObjsEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKBufferEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKStatusEvent": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKFaultEvent": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKNumberEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKRegionEvent": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKGregEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKFPregEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKCpSregEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKCpVregEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKBkptEvent": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKUsageEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKFlushEvent": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "KKLogStatusEvent": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "KKSysUsageEvent": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "KKStringEvent": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "__OSViScale": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "__OSViContext": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "div_t": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "ALSoundState": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "ALSndpEvent": {
+          "total": 20,
+          "named": 20,
+          "unnamed": 0
+        },
+        "ALParam": {
+          "total": 15,
+          "named": 15,
+          "unnamed": 0
+        },
+        "ALStartParamAlt": {
+          "total": 10,
+          "named": 10,
+          "unnamed": 0
+        },
+        "ALStartParam": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "ALFreeParam": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "ALFilter": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "ALLoadFilter": {
+          "total": 12,
+          "named": 12,
+          "unnamed": 0
+        },
+        "ALResampler": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "ALLowPass": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ALDelay": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "ALFx": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ALMainBus": {
+          "total": 4,
+          "named": 4,
+          "unnamed": 0
+        },
+        "ALAuxBus": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "ALSave": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALEnvMixer": {
+          "total": 21,
+          "named": 21,
+          "unnamed": 0
+        },
+        "HeapInfo": {
+          "total": 8,
+          "named": 5,
+          "unnamed": 3
+        },
+        "PVoice": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ThreadQueueTail": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "_Pft": {
+          "total": 15,
+          "named": 15,
+          "unnamed": 0
+        },
+        "UnkD_8013CA00_14B9B0": {
+          "total": 2,
+          "named": 0,
+          "unnamed": 2
+        },
+        "MapCameraPair": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "Unk80154318Link": {
+          "total": 5,
+          "named": 0,
+          "unnamed": 5
+        },
+        "WeaponRefEntry": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        }
+      },
+      "excluding_libultra": {
+        "total": 2599,
+        "named": 1060,
+        "unnamed": 1539
+      }
+    },
+    "enum_members": {
+      "kind": "enum_members",
+      "total": 361,
+      "named": 337,
+      "unnamed": 24,
+      "by_source": {
+        "EXE": 3,
+        "TRACE": 1,
+        "GUESS": 30,
+        "untagged": 303
+      },
+      "by_tier": {
+        "high": 17,
+        "medium": 17,
+        "low": 0,
+        "none": 303
+      },
+      "groups": {
+        "gtStateOthermode_t": {
+          "total": 15,
+          "named": 15,
+          "unnamed": 0
+        },
+        "ALMsg": {
+          "total": 24,
+          "named": 24,
+          "unnamed": 0
+        },
+        "AL_MIDIstatus": {
+          "total": 30,
+          "named": 30,
+          "unnamed": 0
+        },
+        "AL_MIDIctrl": {
+          "total": 16,
+          "named": 16,
+          "unnamed": 0
+        },
+        "AL_MIDImeta": {
+          "total": 2,
+          "named": 2,
+          "unnamed": 0
+        },
+        "GameplayMode": {
+          "total": 17,
+          "named": 13,
+          "unnamed": 4
+        },
+        "GamePhase": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "Level": {
+          "total": 5,
+          "named": 5,
+          "unnamed": 0
+        },
+        "GameStateFlags": {
+          "total": 8,
+          "named": 2,
+          "unnamed": 6
+        },
+        "PlayerStateFlags": {
+          "total": 11,
+          "named": 11,
+          "unnamed": 0
+        },
+        "AnimationType": {
+          "total": 110,
+          "named": 110,
+          "unnamed": 0
+        },
+        "AlienWaveType": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "AlienTypeId": {
+          "total": 7,
+          "named": 7,
+          "unnamed": 0
+        },
+        "ItemId": {
+          "total": 8,
+          "named": 8,
+          "unnamed": 0
+        },
+        "PowerUpId": {
+          "total": 6,
+          "named": 6,
+          "unnamed": 0
+        },
+        "TransitionRequest": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "EffectType": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "TriggerType": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "MessageId": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "VehicleTypeIndex": {
+          "total": 1,
+          "named": 1,
+          "unnamed": 0
+        },
+        "VehicleFlags": {
+          "total": 16,
+          "named": 12,
+          "unnamed": 4
+        },
+        "AlienFlags": {
+          "total": 32,
+          "named": 22,
+          "unnamed": 10
+        },
+        "D_80052ACDFlags": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0
+        },
+        "ALSndpMsgType": {
+          "total": 9,
+          "named": 9,
+          "unnamed": 0
+        },
+        "FrontEndState": {
+          "total": 25,
+          "named": 25,
+          "unnamed": 0
+        }
+      },
+      "excluding_libultra": {
+        "total": 265,
+        "named": 241,
+        "unnamed": 24
+      }
+    }
+  }
+}

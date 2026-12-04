@@ -11,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from tools.naming_coverage import types as nc  # noqa: E402
+from tools.naming_coverage import type_names as nc  # noqa: E402
 
 
 def _write(root: Path, rel: str, text: str) -> None:
@@ -146,6 +146,38 @@ class TypesTest(unittest.TestCase):
         names = {i["name"] for i in nc.collect(self.root)["types"]["items"]}
         self.assertEqual(names, {"UsHeader"})
 
+    def test_eu_view_takes_the_eu_definition(self) -> None:
+        _write(self.root, "shared_overlay_files.txt", "overlay_level/greece/shared.c\n")
+        _write(self.root, "include/structs.h", (
+            "typedef struct Both { s16 unk0; s16 usField; } Both;\n"
+            "typedef struct UsHeader { u8 a; } UsHeader;\n"
+            "#ifdef VERSION_EU\n"
+            "typedef struct Branch { u8 palField; u8 unk1; } Branch;\n"
+            "#else\n"
+            "typedef struct Branch { u8 ntscField; } Branch;\n"
+            "#endif\n"
+        ))
+        _write(self.root, "include/structs.eu.h", "typedef struct Both { s16 palA; s16 palB; s16 unk4; } Both;\n")
+        _write(self.root, "include/common.us.h", "typedef struct UsVariant { u8 a; } UsVariant;\n")
+        _write(self.root, "src/overlay_level/greece/shared.c", "typedef struct SharedLocal { u8 a; } SharedLocal;\n")
+        _write(self.root, "src/overlay_level/greece/usonly.c", "typedef struct NtscLocal { u8 a; } NtscLocal;\n")
+        us = nc.collect(self.root)
+        eu = nc.collect(self.root, "eu")
+        self.assertEqual({i["name"]: i["file"] for i in us["types"]["items"]}["Both"], "include/structs.h")
+        eu_types = {i["name"]: i["file"] for i in eu["types"]["items"]}
+        self.assertEqual(eu_types["Both"], "include/structs.eu.h")
+        self.assertNotIn("UsVariant", eu_types)
+        self.assertNotIn("NtscLocal", eu_types)
+        self.assertIn("SharedLocal", eu_types)
+        eu_fields = {(i["group"], i["name"]) for i in eu["fields"]["items"]}
+        self.assertEqual({n for g, n in eu_fields if g == "Both"}, {"palA", "palB", "unk4"})
+        self.assertEqual({n for g, n in eu_fields if g == "Branch"}, {"palField", "unk1"})
+        us_fields = {(i["group"], i["name"]) for i in us["fields"]["items"]}
+        self.assertEqual({n for g, n in us_fields if g == "Branch"}, {"ntscField"})
+        self.assertEqual(eu["fields"]["total"], 7)
+        self.assertEqual(eu["fields"]["named"], 5)
+        self.assertEqual(set(us), set(eu))
+
     def test_libultra_is_grouped_and_excluded_from_game_totals(self) -> None:
         _write(self.root, "src/libultra/sdk.h", "typedef struct OsThing { u32 a; } OsThing;\n")
         _write(self.root, "include/game.h", "typedef struct G { s16 unk0; } G;\n")
@@ -180,6 +212,14 @@ class RealRepoTest(unittest.TestCase):
             self.assertEqual(sum(obj["by_source"].values()), obj["named"], key)
             self.assertEqual(sum(obj["by_tier"].values()), obj["named"], key)
         self.assertGreater(result["types"]["groups"]["include/structs.h"]["total"], 300)
+
+    def test_real_repo_eu_totals_are_positive(self) -> None:
+        result = nc.collect(REPO_ROOT, "eu")
+        for key in ("types", "fields", "enum_members"):
+            obj = result[key]
+            self.assertGreater(obj["total"], 0, key)
+            self.assertEqual(obj["named"] + obj["unnamed"], obj["total"], key)
+            self.assertEqual(sum(obj["by_source"].values()), obj["named"], key)
 
 
 if __name__ == "__main__":

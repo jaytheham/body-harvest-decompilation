@@ -1,7 +1,7 @@
 """
-functions.py - naming coverage for function definitions in the US build's C sources.
+functions.py - naming coverage for function definitions in the US or EU build's C sources.
 
-Counts every function definition in `src/**/*.c` as seen by the US build, and reports how many still carry a
+Counts every function definition the chosen build compiles from `src/**/*.c`, and reports how many still carry a
 placeholder name and, for the named ones, the source tag and confidence tier from their marker line.
 
 Placeholder ("unnamed") forms, decided from the repo:
@@ -16,10 +16,17 @@ Marker lines: a definition's marker is the comment directly above its declaratio
 the marker; `src` and `tier` come from the tag and are None for a named item without a tag ("untagged"/"none").
 Tags are upper-cased and tiers lower-cased before counting. Only EXE, TRACE and GUESS are expected in the repo.
 
-US view: `#if`/`#ifdef`/`#ifndef`/`#else`/`#elif` branches on VERSION_US and VERSION_EU are evaluated, so the
-US branch is kept and EU-only branches are dropped. Conditions on any other macro (NON_MATCHING, _DEBUG,
-BUILD_VERSION comparisons, compound expressions) keep every branch as written. Because of that, a name defined
-twice in the same file is counted once (the first definition); the second is skipped.
+Versions: collect(root, version) counts the US (NTSC, default) or EU (PAL) build. The C files and the branch
+reading come from tools/progress.py through versions.py: the US view reads every `src/**/*.c`, the EU view the PAL
+source set (src/core and shared_overlay_files.txt). `#if`/`#ifdef`/`#ifndef`/`#else`/`#elif` branches on VERSION_US
+and VERSION_EU are evaluated with the view's macro defined, so a PAL-only body under `#ifdef VERSION_EU` is an EU
+function and not a US one. Conditions on any other macro (NON_MATCHING, _DEBUG, BUILD_VERSION comparisons, compound
+expressions) keep every branch as written. Because of that, a name defined twice in the same file is counted once
+(the first definition); the second is skipped.
+
+EU markers: in the EU view a named function's `old` is the placeholder on its `// EU func_...` line when it has one,
+and the US marker's placeholder otherwise. `src` and `tier` always come from the `// US ... (src: TAG, tier)` line,
+because the tag belongs to the name, not to the version. Unnamed means a `func_` placeholder in both views.
 
 Definitions: a function is a `name(...) {` header at file scope (brace depth 0). Prototypes (`;`), initialised
 data (`=`) and struct/union/enum bodies are not functions. Comments and string/char literals are blanked before
@@ -28,8 +35,8 @@ scanning, so braces inside them are ignored.
 Groups: the first path segment under `src` (`core`, `libultra`, `linker`, `overlay_gameplay`, `overlay_level`).
 `excluding_libultra` counts every item whose group is not `libultra`.
 
-`eu_marker_lines` counts `// EU func_...` marker lines across `src/**/*.c`, a count of marker lines rather than
-of functions.
+`eu_marker_lines` counts `// EU func_...` marker lines across the view's C files (every `src/**/*.c` for US, the
+PAL source set for EU), a count of marker lines rather than of functions.
 
 `auto_trace_names` counts definitions named `<Context>_<Role>_<RAM>_<ROM>` with Role one of Handler, Helper or
 PerFrame. Those are also counted as named items in the normal totals.
@@ -37,9 +44,10 @@ PerFrame. Those are also counted as named items in the normal totals.
 
 import bisect
 import re
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
+
+from tools.naming_coverage import versions
 
 SOURCE_SUBDIR = "src"
 LIBULTRA_GROUP = "libultra"
@@ -50,12 +58,8 @@ MARKER_RE = re.compile(
     r"(?:\s*\(src:\s*(\w+)\s*,\s*(\w+)\s*\))?\s*$"
 )
 EU_MARKER_RE = re.compile(r"^\s*//\s*EU\s+func_")
+EU_PLACEHOLDER_RE = re.compile(r"^\s*//\s*EU\s+(func_[0-9A-Fa-f]{8}(?:_[0-9A-Fa-f]+)?)\b")
 TRACE_NAME_RE = re.compile(r"^[A-Za-z]\w*_(?:Handler|Helper|PerFrame)_[0-9A-Fa-f]{8}_[0-9A-Fa-f]+$")
-
-DIRECTIVE_RE = re.compile(r"^\s*#\s*(\w+)\s*(.*)$")
-DEFINED_RE = re.compile(r"^(!?)\s*defined\s*\(\s*(\w+)\s*\)\s*$")
-EVALUATED_MACROS = frozenset({"VERSION_US", "VERSION_EU"})
-US_DEFINED_MACROS = frozenset({"VERSION_US"})
 
 COMMENT_OR_LITERAL_RE = re.compile(
     r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'',
@@ -66,72 +70,6 @@ HEADER_CALL_RE = re.compile(r"([A-Za-z_]\w*)\s*\(")
 NON_FUNCTION_NAMES = frozenset({"if", "while", "for", "switch", "return", "sizeof"})
 TAGS_BY_SOURCE = frozenset({"EXE", "TRACE", "GUESS"})
 TIERS = frozenset({"high", "medium", "low"})
-
-
-@dataclass
-class _Branch:
-    """One open conditional: `unknown` once any branch of its chain could not be evaluated."""
-
-    taken: bool
-    branch: bool
-    unknown: bool
-
-
-def _condition(kind: str, rest: str) -> Optional[bool]:
-    """Return the value of a US-view condition, or None when it cannot be evaluated."""
-    words = rest.split()
-    if kind in ("ifdef", "ifndef"):
-        if not words or words[0] not in EVALUATED_MACROS:
-            return None
-        value = words[0] in US_DEFINED_MACROS
-        return value if kind == "ifdef" else not value
-    if kind in ("if", "elif"):
-        match = DEFINED_RE.match(rest.split("//")[0].split("/*")[0].strip())
-        if not match or match.group(2) not in EVALUATED_MACROS:
-            return None
-        value = match.group(2) in US_DEFINED_MACROS
-        return not value if match.group(1) else value
-    return None
-
-
-def _us_view_lines(lines: list) -> list:
-    """Blank the lines of inactive US-view branches and every preprocessor directive, keeping line numbers."""
-    out = []
-    stack: list = []
-    continuation = False
-    for line in lines:
-        if continuation:
-            continuation = line.rstrip().endswith("\\")
-            out.append("")
-            continue
-        match = DIRECTIVE_RE.match(line)
-        if match:
-            kind, rest = match.group(1), match.group(2)
-            continuation = line.rstrip().endswith("\\")
-            if kind in ("if", "ifdef", "ifndef"):
-                value = _condition(kind, rest)
-                if value is None:
-                    stack.append(_Branch(taken=False, branch=True, unknown=True))
-                else:
-                    stack.append(_Branch(taken=value, branch=value, unknown=False))
-            elif kind == "elif" and stack:
-                top = stack[-1]
-                value = None if top.unknown else _condition("elif", rest)
-                if value is None:
-                    top.unknown, top.branch = True, True
-                else:
-                    top.branch = value and not top.taken
-                    top.taken = top.taken or value
-            elif kind == "else" and stack:
-                top = stack[-1]
-                top.branch = True if top.unknown else not top.taken
-            elif kind == "endif" and stack:
-                stack.pop()
-            out.append("")
-            continue
-        active = all(frame.branch for frame in stack)
-        out.append(line if active else "")
-    return out
 
 
 def _blank_comments_and_literals(text: str) -> str:
@@ -176,21 +114,29 @@ def _file_definitions(clean: str) -> list:
     return found
 
 
-def _marker_above(lines: list, decl_line: int) -> Optional[re.Match]:
-    """Return the marker match on the line above `decl_line` (1-based), skipping one `// EU` line."""
+def _marker_above(lines: list, decl_line: int) -> tuple:
+    """Return (marker match, EU placeholder) for the declaration on `decl_line` (1-based).
+
+    The marker is the line above, skipping `// EU` lines; the EU placeholder is the name on the `// EU func_...`
+    line directly above the declaration, or None.
+    """
     index = decl_line - 2
+    eu_old = None
     while index >= 0 and EU_MARKER_RE.match(lines[index]):
+        if eu_old is None:
+            eu_match = EU_PLACEHOLDER_RE.match(lines[index])
+            eu_old = eu_match.group(1) if eu_match else None
         index -= 1
     if index < 0:
-        return None
-    return MARKER_RE.match(lines[index])
+        return None, eu_old
+    return MARKER_RE.match(lines[index]), eu_old
 
 
-def _scan_file(path: Path, root: Path) -> tuple:
-    """Return (items, eu_marker_line_count) for one C source file."""
+def _scan_file(path: Path, root: Path, version: str) -> tuple:
+    """Return (items, eu_marker_line_count) for one C source file as the `version` build compiles it."""
     text = path.read_text(encoding="utf-8", errors="replace")
     raw_lines = text.split("\n")
-    clean = _blank_comments_and_literals("\n".join(_us_view_lines(raw_lines)))
+    clean = _blank_comments_and_literals(versions.blank_directives(versions.version_branches(text, version)))
     newline_offsets = [m.start() for m in re.finditer(r"\n", clean)]
 
     def line_of(offset: int) -> int:
@@ -206,9 +152,11 @@ def _scan_file(path: Path, root: Path) -> tuple:
             continue
         seen.add(name)
         decl_line = line_of(decl_offset)
-        marker = _marker_above(raw_lines, decl_line)
+        marker, eu_old = _marker_above(raw_lines, decl_line)
         named = not PLACEHOLDER_RE.match(name)
         old = marker.group(1) if marker else None
+        if version == "eu" and eu_old:
+            old = eu_old
         src = tier = None
         if marker and marker.group(2):
             src = marker.group(2).upper()
@@ -253,17 +201,20 @@ def _tally(items: list) -> dict:
     }
 
 
-def collect(root: Path) -> dict:
-    """Count US-build function definitions under `root/src` and return the naming-coverage shape.
+def collect(root: Path, version: str = "us") -> dict:
+    """Count the function definitions one build compiles under `root/src` and return the naming-coverage shape.
 
     :param root: Repository root containing the `src` directory.
+    :param version: "us" (NTSC, the default) or "eu" (PAL); see the module docstring.
     :returns: Dict with kind, totals, by_source, by_tier, groups, items, excluding_libultra, eu_marker_lines
         and auto_trace_names.
+    :raises ValueError: For an unknown version.
     """
+    root = Path(root)
     items: list = []
     eu_marker_lines = 0
-    for path in sorted((root / SOURCE_SUBDIR).rglob("*.c")):
-        file_items, file_eu = _scan_file(path, root)
+    for path in versions.c_files(root, version):
+        file_items, file_eu = _scan_file(path, root, version)
         items.extend(file_items)
         eu_marker_lines += file_eu
     result = {"kind": "functions", **_tally(items), "items": items}

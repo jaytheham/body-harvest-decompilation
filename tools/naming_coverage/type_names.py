@@ -1,14 +1,27 @@
 """Naming coverage for struct, union, enum and typedef names, struct fields and enum members.
 
-US build view. collect(root) returns three objects, "types", "fields" and "enum_members". Each has the shape
-from the naming coverage brief: kind, total, named, unnamed, by_source, by_tier, groups, items and
-excluding_libultra. Items carry name, old, group, file, line, named, src and tier.
+collect(root, version) returns three objects, "types", "fields" and "enum_members", for the US build view
+(version "us", the default) or the EU (PAL) build view ("eu"). Each has the shape from the naming coverage brief:
+kind, total, named, unnamed, by_source, by_tier, groups, items and excluding_libultra. Items carry name, old,
+group, file, line, named, src and tier.
 
-Sources: every .h and .c file under include/ and src/, except files whose name contains ".eu." (the EU
+Sources, US: every .h and .c file under include/ and src/, except files whose name contains ".eu." (the EU
 variants, such as structs.eu.h). Preprocessing is evaluated with VERSION_US and _LANGUAGE_C defined and every
 other macro undefined (the SDK headers guard their typedefs with `#if defined(_LANGUAGE_C)`). Inactive
 branches are blanked, so line numbers stay true. A condition the evaluator cannot read (for example
 `#if X == 2`) keeps its first branch. Such conditions are not counted or reported.
+
+Sources, EU: every .h file under include/ and src/ and every .c file under include/, except files whose name
+contains ".us."; of src/'s .c files, only the PAL source set (src/core and shared_overlay_files.txt, from
+tools/progress.py via versions.py). Preprocessing defines VERSION_EU and _LANGUAGE_C instead. This module keeps its
+own #if evaluator (with the macro set as a parameter) rather than progress.py's, because progress.py reads only
+VERSION_US/VERSION_EU/NON_MATCHING conditions and this one also evaluates _LANGUAGE_C and compound expressions;
+swapping it would change the US numbers.
+
+EU definitions: where a type has a US and an EU definition, the EU view takes the EU one. A definition in a
+`.eu.` file (structs.eu.h and friends) wins over every other definition of the name, and a definition in a
+`#ifdef VERSION_EU` branch is the only one the EU view reads (its `#else` US branch is blanked). As of this writing
+structs.eu.h is empty and no struct has a version branch, so the two views read the same type definitions.
 
 Declarations: `typedef struct|union|enum [Tag] {...} Name;`, `struct|union|enum Tag {...};` (the tag is the
 type name), plain and function-pointer typedefs, and typedefs of an existing type. Declarations inside
@@ -35,7 +48,8 @@ Placeholders (unnamed):
 - fields: `unk`, `pad` or `filler`, optionally followed by an underscore, hex digits and any suffix
   (unk0, pad2C, unk0Unsigned, unk10_word, unk1C_u8). The bare names unk, pad, filler and padding also count.
   Names such as unkValues and padState count as named.
-- enum members: `UNK` at the start of a word (GAMEPLAY_MODE_UNKB), except the real word UNKNOWN (GAME_PHASE_UNKNOWN is named).
+- enum members: `UNK` at the start of a word (GAMEPLAY_MODE_UNKB), except the real word UNKNOWN
+  (GAME_PHASE_UNKNOWN is named).
 
 Groups: types group by file (repo-relative, forward slashes). Libultra types are one group, "libultra".
 Fields and enum members group by struct or enum name.
@@ -56,10 +70,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import NamedTuple
 
+from tools.naming_coverage import versions
+
 SOURCE_ROOTS: tuple[str, ...] = ("include", "src")
 SOURCE_SUFFIXES: tuple[str, ...] = (".h", ".c")
 LIBULTRA_PREFIXES: tuple[str, ...] = ("src/libultra/", "include/2.0", "include/libc/")
 US_DEFINES: frozenset[str] = frozenset({"VERSION_US", "_LANGUAGE_C"})
+EU_DEFINES: frozenset[str] = frozenset({"VERSION_EU", "_LANGUAGE_C"})
+DEFINES_BY_VERSION: dict[str, frozenset[str]] = {"us": US_DEFINES, "eu": EU_DEFINES}
 TAG_SOURCES: frozenset[str] = frozenset({"EXE", "TRACE", "GUESS"})
 TIERS: frozenset[str] = frozenset({"high", "medium", "low"})
 SPECIFIERS: frozenset[str] = frozenset({"struct", "union", "enum"})
@@ -153,16 +171,18 @@ class _ExprError(ValueError):
     """Raised when a preprocessor condition cannot be read."""
 
 
-def collect(root: Path) -> dict:
-    """Count types, struct fields and enum members under the repository at root (US view).
+def collect(root: Path, version: str = "us") -> dict:
+    """Count types, struct fields and enum members under the repository at root.
 
+    version is "us" (the default) or "eu" and picks the files and macros read (see the module docstring).
     Returns {"types": ..., "fields": ..., "enum_members": ...}, each in the brief's shape with an extra
     "excluding_libultra" block. Each name is counted once; see the module docstring for the winner rule.
+    Raises ValueError for an unknown version.
     """
-    decls = _scan_repo(Path(root))
+    decls = _scan_repo(Path(root), version)
     type_winner: dict[str, _Decl] = {}
     body_winner: dict[str, _Decl] = {}
-    for decl in sorted(decls, key=_priority):
+    for decl in sorted(decls, key=lambda d: _priority(d, version)):
         type_winner.setdefault(decl.name, decl)
         if decl.has_body:
             body_winner.setdefault(decl.name, decl)
@@ -188,10 +208,10 @@ def collect(root: Path) -> dict:
     }
 
 
-def duplicate_definitions(root: Path) -> dict[str, list[str]]:
+def duplicate_definitions(root: Path, version: str = "us") -> dict[str, list[str]]:
     """Return every type name declared in more than one file, mapped to its `file:line` locations."""
     by_name: dict[str, list[str]] = {}
-    for decl in _scan_repo(Path(root)):
+    for decl in _scan_repo(Path(root), version):
         by_name.setdefault(decl.name, []).append(f"{decl.file}:{decl.name_line}")
     return {
         name: sorted(locations)
@@ -200,9 +220,10 @@ def duplicate_definitions(root: Path) -> dict[str, list[str]]:
     }
 
 
-def _priority(decl: _Decl) -> tuple:
-    """Sort key for the winner rule: lower sorts first."""
-    return (decl.libultra, not decl.has_body, decl.file.endswith(".c"),
+def _priority(decl: _Decl, version: str = "us") -> tuple:
+    """Sort key for the winner rule: lower sorts first. The EU view puts `.eu.` files first."""
+    eu_variant = version == "eu" and ".eu." in decl.file.rsplit("/", 1)[-1]
+    return (not eu_variant, decl.libultra, not decl.has_body, decl.file.endswith(".c"),
             not decl.file.startswith("include/"), decl.file, decl.name_line)
 
 
@@ -272,27 +293,34 @@ def _is_libultra(rel: str) -> bool:
     return rel.startswith(LIBULTRA_PREFIXES)
 
 
-def _source_files(root: Path) -> list[Path]:
-    """Every .h and .c file under the scanned roots, excluding EU variants, in path order."""
+def _source_files(root: Path, version: str = "us") -> list[Path]:
+    """Every .h and .c file under the scanned roots, excluding the other view's variants, in path order.
+
+    The EU view reads only the .c files of src/ that the PAL build compiles (versions.c_files).
+    """
+    variant = versions.other_variant(version)
+    pal_sources = set(versions.c_files(root, version)) if version == "eu" else None
     found: list[Path] = []
     for top in SOURCE_ROOTS:
         base = root / top
         if base.is_dir():
             found.extend(
                 p for p in base.rglob("*")
-                if p.is_file() and p.suffix in SOURCE_SUFFIXES and ".eu." not in p.name
+                if p.is_file() and p.suffix in SOURCE_SUFFIXES and variant not in p.name
+                and (pal_sources is None or top != "src" or p.suffix != ".c" or p in pal_sources)
             )
     return sorted(found, key=lambda p: p.relative_to(root).as_posix())
 
 
-def _scan_repo(root: Path) -> list[_Decl]:
-    """Parse every scanned file and return all named type declarations."""
+def _scan_repo(root: Path, version: str = "us") -> list[_Decl]:
+    """Parse every scanned file of the view and return all named type declarations."""
+    defines = DEFINES_BY_VERSION[versions.check_version(version)]
     decls: list[_Decl] = []
-    for path in _source_files(root):
+    for path in _source_files(root, version):
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8", errors="replace")
         code, comments = _strip_comments(text)
-        toks = _tokenise(_active_code(code))
+        toks = _tokenise(_active_code(code, defines))
         decls.extend(_collect_range(rel, toks, 0, len(toks), comments))
     return decls
 
@@ -321,7 +349,7 @@ def _strip_comments(text: str) -> tuple[str, dict[int, list[str]]]:
     return "".join(pieces), comments
 
 
-def _active_code(code: str) -> list[str]:
+def _active_code(code: str, defines: frozenset[str] = US_DEFINES) -> list[str]:
     """Return the code lines with directives and inactive branches blanked. Line count is preserved."""
     stack: list[_Frame] = []
     out: list[str] = []
@@ -337,20 +365,20 @@ def _active_code(code: str) -> list[str]:
             out.append(raw if active else "")
             continue
         continued = raw.rstrip().endswith("\\")
-        _apply_directive(match.group(1), match.group(2).strip(), stack)
+        _apply_directive(match.group(1), match.group(2).strip(), stack, defines)
         out.append("")
     return out
 
 
-def _apply_directive(name: str, rest: str, stack: list[_Frame]) -> None:
+def _apply_directive(name: str, rest: str, stack: list[_Frame], defines: frozenset[str] = US_DEFINES) -> None:
     """Update the conditional stack for one preprocessor directive."""
     if name in ("if", "ifdef", "ifndef"):
         parent = not stack or stack[-1].active
-        cond = _condition(name, rest)
+        cond = _condition(name, rest, defines)
         stack.append(_Frame(parent=parent, taken=cond, active=parent and cond))
     elif name == "elif" and stack:
         frame = stack[-1]
-        cond = _condition("if", rest)
+        cond = _condition("if", rest, defines)
         frame.active = frame.parent and not frame.taken and cond
         frame.taken = frame.taken or cond
     elif name == "else" and stack:
@@ -361,20 +389,20 @@ def _apply_directive(name: str, rest: str, stack: list[_Frame]) -> None:
         stack.pop()
 
 
-def _condition(kind: str, rest: str) -> bool:
+def _condition(kind: str, rest: str, defines: frozenset[str] = US_DEFINES) -> bool:
     """Truth of a conditional. Unreadable conditions are treated as true, so the first branch is kept."""
     if kind in ("ifdef", "ifndef"):
         ident = re.match(r"\w+", rest)
         if ident is None:
             return True
-        defined = ident.group(0) in US_DEFINES
+        defined = ident.group(0) in defines
         return defined if kind == "ifdef" else not defined
-    value = _evaluate(rest)
+    value = _evaluate(rest, defines)
     return True if value is None else value
 
 
-def _evaluate(text: str) -> bool | None:
-    """Evaluate a #if expression with VERSION_US defined and all other macros undefined. None if unreadable."""
+def _evaluate(text: str, defines: frozenset[str] = US_DEFINES) -> bool | None:
+    """Evaluate a #if expression with `defines` defined and all other macros undefined. None if unreadable."""
     tokens = _tokenise_expr(text)
     if not tokens:
         return None
@@ -406,11 +434,11 @@ def _evaluate(text: str) -> bool | None:
                     raise _ExprError("missing ) after defined")
             else:
                 name = take()
-            return name in US_DEFINES
+            return name in defines
         if tok[0].isdigit():
             return int(tok, 0) != 0 if tok[:2].lower() == "0x" else int(tok, 10) != 0
         if re.fullmatch(r"\w+", tok):
-            return tok in US_DEFINES
+            return tok in defines
         raise _ExprError(f"unexpected token {tok!r}")
 
     def and_expr() -> bool:

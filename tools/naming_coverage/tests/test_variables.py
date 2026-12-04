@@ -43,6 +43,10 @@ class PlaceholderTests(unittest.TestCase):
         for name in ("D_800431A4", "D_8013E45C_14D40C", "jtbl_80036C8C_3788C"):
             self.assertTrue(is_placeholder(name), name)
 
+    def test_segment_address_placeholders_are_unnamed(self):
+        for name in ("D_1010C80", "D_502D390", "D_8031D0"):
+            self.assertTrue(is_placeholder(name), name)
+
     def test_real_names_are_named(self):
         for name in ("audioBufferCursor", "D_800431A4X", "D_pad", "saveFileBuffer", "P", "func_80070270x"):
             self.assertFalse(is_placeholder(name), name)
@@ -251,8 +255,68 @@ class SymbolFileTests(FixtureCase):
         self.assertEqual(sorted(names), ["dataGlobal"])
 
 
+class EuViewTests(FixtureCase):
+    """The EU view: PAL source set, VERSION_EU branches and the *.eu.txt symbol files."""
+
+    def build_eu(self) -> Path:
+        """A tree with a shared core file, a US-only overlay file, a header and both symbol-file sets."""
+        files = {
+            "shared_overlay_files.txt": "overlay_level/greece/shared.c\n",
+            "src/core/v.c": (
+                "#ifdef VERSION_EU\n"
+                "s32 palOnlyFlag; // new (src: EXE, high)\n"
+                "#else\n"
+                "s32 ntscOnlyFlag;\n"
+                "#endif\n"
+                "u8 D_80031B58_32758;\n"
+            ),
+            "src/overlay_level/greece/shared.c": "s32 greeceShared;\n",
+            "src/overlay_level/greece/usonly.c": "s32 greeceUsOnly;\n",
+            "src/core/v.h": "extern s32 headerGlobal; // (US D_80040000)\n",
+        }
+        symbols = {
+            "symbol_addrs.us.txt": "usSymbol = 0x80050000;\n",
+            "symbol_addrs.eu.txt": "eu_D_80050030 = 0x80050030;\npalSymbol = 0x80050040;\n",
+        }
+        return self.build(files, symbols)
+
+    def test_eu_reads_pal_sources_branches_and_symbols(self):
+        root = self.build_eu()
+        eu = items_by_name(collect(root, "eu"))
+        us = items_by_name(collect(root))
+        self.assertEqual(sorted(eu), sorted([
+            "palOnlyFlag", "D_80031B58_32758", "greeceShared", "headerGlobal", "eu_D_80050030", "palSymbol",
+        ]))
+        self.assertEqual((eu["palOnlyFlag"]["src"], eu["palOnlyFlag"]["tier"]), ("EXE", "high"))
+        self.assertFalse(eu["eu_D_80050030"]["named"])
+        self.assertIn("ntscOnlyFlag", us)
+        self.assertIn("greeceUsOnly", us)
+        self.assertIn("usSymbol", us)
+        self.assertNotIn("palOnlyFlag", us)
+        self.assertNotIn("palSymbol", us)
+
+    def test_eu_totals_and_shape(self):
+        root = self.build_eu()
+        eu = collect(root, "eu")
+        self.assertEqual((eu["total"], eu["named"], eu["unnamed"]), (4, 3, 1))
+        self.assertEqual(eu["symbol_file_only"], {"total": 2, "named": 1, "unnamed": 1})
+        self.assertEqual(set(eu), set(collect(root)))
+
+    def test_eu_placeholder_prefix(self):
+        self.assertTrue(is_placeholder("eu_D_800313F4_31FF4"))
+        self.assertFalse(is_placeholder("eu_D_pad"))
+
+
 class RealRepoTests(unittest.TestCase):
     """Runs the collector on the real repository; checks invariants, not exact totals."""
+
+    def test_real_repo_eu_totals_are_positive_and_consistent(self):
+        record = collect(REPO_ROOT, "eu")
+        self.assertGreater(record["total"], 0)
+        self.assertGreater(record["named"], 0)
+        self.assertEqual(record["total"], record["named"] + record["unnamed"])
+        self.assertEqual(sum(record["by_source"].values()), record["named"])
+        self.assertEqual(sum(g["total"] for g in record["groups"].values()), record["total"])
 
     def test_real_repo_totals_are_positive_and_consistent(self):
         record = collect(REPO_ROOT)
