@@ -315,6 +315,7 @@ segments:
   - name: overlay_gameplay_frontend
     type: code
     subalign: 4
+    bss_size: 0x33000
     start: 0x40720
     vram: 0x80070270
     exclusive_ram_id: 80070270
@@ -358,6 +359,8 @@ segments:
       - [0x7DBB0, .rodata, overlay_gameplay/frontend/40720]
       - [0x7ED90, .rodata, overlay_gameplay/frontend/4DC90]
       - [0x7EF30, .rodata, overlay_gameplay/frontend/52690]
+      # No frontend C file declares BSS yet: it is all generated as labelled storage.
+      - {start: 0x7F220, type: gap_bss, name: overlay_gameplay/frontend/bss_800AED70, vram: 0x800AED70}
 
   - name: overlay_gameplay_outside
     type: code

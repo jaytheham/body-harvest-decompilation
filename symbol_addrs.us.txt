@@ -1519,3 +1519,12 @@ D_8015F9D0_storage = 0x8015F9D0;
 
 // overlay_gameplay_inside BSS (were absolute in undefined_syms.us.txt)
 D_800E6468_storage = 0x800E6468;
+
+// overlay_gameplay_frontend BSS (were absolute in undefined_syms.us.txt)
+interfaceItems = 0x800D6DC0;
+frontendCamState = 0x800D7A18;
+linkedEffectPool = 0x800DE840;
+
+// overlay_gameplay_frontend BSS used by C or undefined_syms but not referenced from asm
+D_800D74A4 = 0x800D74A4;
+D_800DE070 = 0x800DE070;
