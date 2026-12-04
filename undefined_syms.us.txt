@@ -152,8 +152,8 @@ D_8006F0A0 = ALIGN(libultra_piacs_c_bss, 0x10); /* 0x8006F0A0 */
 D_8006F0C0 = leoDiskStack; /* 0x8006F0C0 */
 D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
 func_80070270 = 0x80070270;
-D_8008DDF0 = 0x8008DDF0;
-D_800909B0 = overlay_gameplay_frontend_data_60E60_c; /* 0x800909B0 */
+D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
+D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
 currentFrontendState = D_800946DC_64B8C; /* 0x800946DC */
 D_80094900 = D_80094900_64DB0; /* 0x80094900 */
 D_80094938 = D_80094938_64DE8; /* 0x80094938 */
@@ -188,7 +188,7 @@ D_800DE0B2 = func_800DDF78_ECF28 + 0x13A; /* 0x800DE0B2 */
 D_800DE0B4 = func_800DDF78_ECF28 + 0x13C; /* 0x800DE0B4 */
 D_800DE104 = func_800DDF78_ECF28 + 0x18C; /* 0x800DE104 */
 D_800FCF50 = 0x800FCF50;
-D_8013B8F0 = 0x8013B8F0;
+D_8013B8F0 = _overlay_gameplay_outsideSegmentTextEnd; /* 0x8013B8F0 */
 D_8013E3C0 = D_8013E3C0_14D370; /* 0x8013E3C0 */
 /* Volatile read/write alias for func_800C927C_D822C (canonical D_80156EDA is auto-detected). */
 D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
@@ -304,7 +304,7 @@ D_802E6E20_32AF70 = D_802E6D60_32AEB0 + 0xC0; /* 0x802E6E20 */
 osClockRate = libultra_sinf_c; /* 0x80035610 */
 osViClock = D_80035618_36218; /* 0x80035618 */
 __osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
-__osCurrentHandle = 0x80036390;
+__osCurrentHandle = ALIGN(libultra_pimgr_c, 0x10) + 0x20; /* 0x80036390 */
 __osTimerList = libultra_timerintr_c; /* 0x800366C0 */
 __osFinalrom = ALIGN(libultra_initialize_c_bss, 0x10); /* 0x8006CA60 */
 __osDiskHandle = D_8006F094; /* 0x8006F094, core BSS */
@@ -572,7 +572,7 @@ cometInteriorModelsRomStart = _comet_interior_modelsSegmentRomStart;
 cometInteriorTexturesRomStart = _comet_interior_texturesSegmentRomStart;
 
 /* Shared blank menu label in AAA70.c rodata. */
-D_801426B8_151668 = 0x801426B8;
+D_801426B8_151668 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8; /* 0x801426B8 */
 
 /* RSP and RDP commands take physical RDRAM addresses. */
 graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;
@@ -635,3 +635,8 @@ D_802E7C60 = overlay_level_comet_data_bin + 0x30; /* 0x802E7C60 */
 D_802E7C64 = overlay_level_comet_data_bin + 0x34; /* 0x802E7C64 */
 D_802E7C68 = overlay_level_comet_data_bin + 0x38; /* 0x802E7C68 */
 D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
+/* Segment boundaries and addresses inside data, by name. */
+D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
+/* Segment boundaries and addresses inside data, by name. */
+D_80145E98 = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x2B8; /* 0x80145E98 */
+D_8014619A = ALIGN(overlay_gameplay_outside_weaponData_c, 0x10) + 0x5BA; /* 0x8014619A */
