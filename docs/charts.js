@@ -1,3 +1,5 @@
+import { presentRegions, regionColor } from './regions.js';
+
 function firstDefined(obj, keys) {
   for (const k of keys) {
     if (obj[k] !== undefined && obj[k] !== null) return obj[k];
@@ -40,9 +42,18 @@ function showHistoryEmptyState(message) {
   wrap.innerHTML = `<div class="empty-history">${message}</div>`;
 }
 
-export function initHistoryChart(history) {
-  const normalizedHistory = normalizeHistory(history);
-  if (!normalizedHistory.length) {
+/**
+ * Draws the history chart: matched functions over time, one line per region in its region colour.
+ * Dates are the union of both histories; a region has no point before its first entry, so the PAL
+ * line starts where its history starts. Call it while the canvas is visible (Chart.js sizes a
+ * canvas inside a hidden panel to zero).
+ * @param {Object<string, object|null>} byRegion - Progress data per region key.
+ */
+export function initHistoryChart(byRegion) {
+  const series = presentRegions(byRegion)
+    .map(({ region, data }) => ({ region, history: normalizeHistory(data.history) }))
+    .filter(({ history }) => history.length);
+  if (!series.length) {
     showHistoryEmptyState('No history data available yet.');
     return;
   }
@@ -56,34 +67,26 @@ export function initHistoryChart(history) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
+  const labels = [...new Set(series.flatMap(({ history }) => history.map(h => h.date)))].sort();
+  const datasets = series.map(({ region, history }) => {
+    const byDate = new Map(history.map(h => [h.date, h.matched]));
+    const color = regionColor(region);
+    return {
+      label: `${region.label} matched functions`,
+      data: labels.map(d => (byDate.has(d) ? byDate.get(d) : null)),
+      borderColor: color,
+      backgroundColor: color,
+      fill: false,
+      tension: 0.3,
+      pointRadius: 3,
+      pointBackgroundColor: color,
+      spanGaps: true,
+    };
+  });
+
   new Chart(ctx, {
     type: 'line',
-    data: {
-      labels: normalizedHistory.map(h => h.date),
-      datasets: [
-        {
-          label: 'Matched Functions',
-          data: normalizedHistory.map(h => h.matched),
-          borderColor: '#28a828',
-          backgroundColor: 'rgba(40,168,40,0.08)',
-          fill: true,
-          tension: 0.3,
-          pointRadius: 3,
-          pointBackgroundColor: '#28a828',
-        },
-        {
-          label: 'Non-Matching Functions',
-          data: normalizedHistory.map(h => h.non_matching),
-          borderColor: '#d06010',
-          backgroundColor: 'rgba(208,96,16,0.05)',
-          fill: false,
-          tension: 0.3,
-          pointRadius: 3,
-          pointBackgroundColor: '#d06010',
-          borderDash: [4, 3],
-        },
-      ],
-    },
+    data: { labels, datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,

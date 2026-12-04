@@ -13,7 +13,7 @@ compiles) and emits progress.eu.json. The default, --version us, is the NTSC cou
 Usage:
   python3 tools/progress.py [--version {us,eu}] [--output path/to/progress.json] [--repo-root DIR]
 
-Output: progress.json consumed by docs/index.html, progress.eu.json consumed by docs/eu.html
+Output: progress.json and progress.eu.json, both consumed by docs/index.html (docs/eu.html redirects there)
 """
 
 import argparse
@@ -114,14 +114,14 @@ VERSION_MACROS = frozenset({"VERSION_US", "VERSION_EU", "NON_MATCHING"})
 RE_DEFINED_COND = re.compile(r'(!?)\s*defined\s*(?:\(\s*(\w+)\s*\)|\s(\w+))')
 RE_PP_COMMENT = re.compile(r'/\*.*?\*/|//.*$')
 
-# Shown by the EU page: what it counts, and the two ways its figures are misread.
+# Shown with the PAL figures: what they count, and the two ways they are misread.
 EU_NOTE = (
-    "This page counts the PAL (EU) build. Counted: the core and every gameplay and level overlay file in "
-    "shared_overlay_files.txt, which are the same C as on the US page, so the two pages count the same functions and "
+    "The PAL (EU) figures count the PAL build. Counted: the core and every gameplay and level overlay file in "
+    "shared_overlay_files.txt, which are the same C as NTSC, so the two builds count the same functions and "
     "must not be summed; and libultra/sl.c, which is shared with NTSC as well. Not counted: the rest of libultra, "
     "which has no tracked EU source.\n"
-    "Where PAL differs, a shared function has a PAL body under `#ifdef VERSION_EU` beside the NTSC one, and each page "
-    "counts the body its build compiles; a PAL body still written as a GLOBAL_ASM pragma is an ASM stub here only."
+    "Where PAL differs, a shared function has a PAL body under `#ifdef VERSION_EU` beside the NTSC one, and each build "
+    "counts the body it compiles; a PAL body still written as a GLOBAL_ASM pragma is an ASM stub for PAL only."
 )
 
 
