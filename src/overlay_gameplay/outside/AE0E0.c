@@ -1071,7 +1071,7 @@ s32 func_800A2A88_B1A38(void) {
 	if (temp_v0 == 0) {
 		return 0;
 	}
-	if (((s32)D_80145BE8_154B98[temp_v0][0] >> 8) & 0x200000) {
+	if (((s32)weaponTable[temp_v0].unk8 >> 8) & 0x200000) {
 		return 0;
 	}
 	if (D_80159320 & 0x10000) {
