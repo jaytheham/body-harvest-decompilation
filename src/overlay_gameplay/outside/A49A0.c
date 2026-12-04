@@ -1429,7 +1429,7 @@ void func_8009811C_A70CC(void)
     if (framesRemaining == 0 && activeCamera == &overviewCamera && mapLock.state == 0)
     {
       boundsX = 0x40;
-      zoneCount = D_8014667F_15562F[currentLevel];
+      zoneCount = D_80146680_155630[currentLevel - 1];
       if (zoneCount > 0)
       {
         scan.zone = D_80146688_155638[currentLevel - 1];

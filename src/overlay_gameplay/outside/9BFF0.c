@@ -692,7 +692,7 @@ void func_8008D4A0_9C450(unsigned int arg0)
 	}
 	{
 		s8 unk3D = alienInstances[arg0].unk3D;
-		if ((unk3D == -1) || (*(s16 *)((u8 *)D_80146492_155442 + (currentLevel << 9) + (unk3D << 4)) == 0))
+		if ((unk3D == -1) || (D_80146688_155638[currentLevel - 1][unk3D].unk0A == 0))
 		{
 			func_8008D3B0_9C360(arg0);
 		}

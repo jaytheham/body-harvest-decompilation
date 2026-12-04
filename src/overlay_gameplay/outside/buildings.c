@@ -2412,7 +2412,7 @@ s32 func_8011C594_12B544(u8 arg0) {
 	s16 buildingZ;
 
 	i = 0;
-	if (D_8014667F_15562F[currentLevel] > 0) {
+	if (D_80146680_155630[currentLevel - 1] > 0) {
 		for (zone = &D_80146688_155638[currentLevel][i];;) {
 			if (zone[-0x20].unk3 == 0) {
 				x = zone[-0x20].unk0 << 8;
@@ -2427,7 +2427,7 @@ s32 func_8011C594_12B544(u8 arg0) {
 			}
 			i++;
 			zone++;
-			if (i >= D_8014667F_15562F[currentLevel]) {
+			if (i >= D_80146680_155630[currentLevel - 1]) {
 				break;
 			}
 		}

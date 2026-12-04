@@ -1,14 +1,12 @@
 CollisionHitRecord = D_8015F9D0;
 /* Symbols within overlay_gameplay/outside data section */
 D_80145BE8_154B98 = weaponTable + 0x8; /* 0x80145BE8 */
-D_80146680_155630 = mapFocusPoints + 0x8; /* 0x80146680 */
 armourTable = mysteryData + 0x10; /* 0x80147090 */ /* (US D_80147090_156040) */
 D_80147F00_156EB0 = D_80147C30_156BE0data + 0x2D0; /* 0x80147F00 */
 D_80148390_157340 = overlay_gameplay_outside_buildingPropertyData_c; /* 0x80148390 */
 D_80145C10_154BC0 = weaponTable + 0x30; /* 0x80145C10 */
 D_801464C8_155478 = weaponTable + 0x8E8; /* 0x801464C8 */
 D_801465B8_155568 = weaponTable + 0x9D8; /* 0x801465B8 */
-D_80146688_155638 = mapFocusPoints + 0x10; /* 0x80146688 */
 D_801470C0_156070 = mysteryData + 0x40; /* 0x801470C0 */
 D_801475F0_1565A0 = D_801475F0_1565A0data; /* 0x801475F0 */
 D_801479B0_156960 = D_801479B0_156960data; /* 0x801479B0 */
