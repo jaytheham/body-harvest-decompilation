@@ -7,3 +7,4 @@
 TreeCollisionIndex treeCollisionIndex;
 BuildingCellResult buildingCellResults[256];
 s32 alienUnusedTail;
+u32 vehicleSurfaceMasks[4];

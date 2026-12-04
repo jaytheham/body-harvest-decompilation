@@ -37,6 +37,20 @@ An ares diagnostic replayed each retail controller word at the corresponding gam
 
 The second replay matched all 1,784 controller latches from the outdoor introduction in sequence. Across all 971 paired normal updates, game frames 202 through 1172, the raw and previous player-one input, sampled player position and orientation word, active actor count, hash of active actor slots, types and coordinate words, and random state agreed with retail on **every update**, including the final harvester fight. This tests those state fields on the recorded Greece route. The ordinary fixed-VI run still has a different final enemy population.
 
+A third capture logged the CPU timer at the instruction that stores it, paired by game-frame number. Its unmodified retail run ended at game frame 1170 and the two branch runs at frame 1172. All 969 common normal updates matched on the recorded simulation fields. This diagnostic has its own retail control. For example, its final window starts with a different actor population from the fixed-VI table above.
+
+| Diagnostic replay window | Paired updates | Retail CPU ms | Experiment 72 ms | Experiment 73 ms | Reduction at 73 |
+|---|---:|---:|---:|---:|---:|
+| Landing | 40 | 31.927 | 22.024 | 21.818 | 31.7% |
+| Harvester arrival | 31 | 49.646 | 29.834 | 29.562 | 40.5% |
+| First road fight | 40 | 39.535 | 26.676 | 26.282 | 33.5% |
+| Second road fight | 40 | 40.877 | 26.822 | 26.633 | 34.8% |
+| Electrical effects | 60 | 40.655 | 26.879 | 26.545 | 34.7% |
+| Late fight | 40 | 39.637 | 26.439 | 26.136 | 34.1% |
+| Final road | 60 | 32.586 | 22.281 | 22.011 | 32.5% |
+
+For both branch images, captured 15 displayed fields in each of four five-update windows beginning at game frames 310, 660, 895 and 1130. For each branch field, selected the retail field with the smallest total RGB difference within the same window to account for display phase. The proportions of pixels within four intensity units on every channel were 99.687%, 100.000%, 99.760% and 99.966%. The corresponding mean absolute channel differences were 0.067, 0.482, 0.506 and 0.483 on the 0-255 scale. Some fields differ in the HUD and in the play area.
+
 ## Other outdoor levels
 
 Each test used a disposable copy of the same save fixture for both builds and loaded the level through the game's save menu. The reported window spans 120 NTSC video fields. America and Comet entered dialogue partway through the first attempted captures. Discarded those timings, advanced through the dialogue and verified a complete normal-play window with 40 outdoor updates in each ROM.
@@ -259,6 +273,11 @@ In the fixed-position harvester comparison the retail and experiment 43 player s
 71. **Cache terrain light intensity across grid rebuilds.** Stored each cell's two signed height differences and quantized brightness. A changed sun direction invalidates brightness. Live tint values invalidate a separate table of RGB multipliers. A differential test matched all 1,478,656 complete vertex colors from 4,096 grids, including sun, palette, height, level and water-plane changes. Against experiment 67, arrival improved from 30.467 to 30.049 ms, but landing rose from 22.890 to 23.155 ms and America from 22.685 to 23.274 ms. The two road fights rose to 27.613 and 26.952 ms. Movement took 24.427 ms and Comet took 14.557 ms. The additional code and scratch data also moved the sine table by 2,640 bytes. Kept this version out of the combined build. SHA-1 `29cd08af168029a337be94083fa5f46cfaaab564`.
 
 72. **Combine the ADPCM, aligned vertex and empty collision-volume changes.** The clean US build took 22.482 ms at landing, 23.900 ms in movement and 29.750 ms during arrival. Java, America, Siberia and Comet took 18.001, 22.584, 17.360 and 14.396 ms. Relative to experiment 67, the individual ADPCM and collision trials both changed the captured PCM by at most three units on the 16-bit scale. The vertex-only trial matched all 256,808 PCM bytes in each window. SHA-1 `1e6a8cbfb4000d7417f7072952d7288eefffb3a8`.
+
+73. **Skip harmless surface checks for parked vehicles.** Computed the possible material types from the level's static lookup table. Checked the live surface properties, including the bridge override, before each sweep. On a harmless map, retained every vehicle state update and the last material pointer. On a potentially damaging map, retained the original callback loop. A 50,000-sweep differential test covered edited properties, bridge cells, vehicle order and the final pointer. Relative to experiment 72, landing fell to 22.156 ms, movement to 23.646 ms, arrival to 29.686 ms and the road fights to 26.644 and 26.085 ms. Java, America, Siberia and Comet took 17.941, 22.468, 17.178 and 14.400 ms. All 16 sampled landing and moving fields matched experiment 72 at the same VI. The diagnostic replay matched retail on every recorded simulation field. SHA-1 `8ba2aeafc7d4e895ea37dff5995918082132ddcb`.
+
+74. **Reuse the last vehicle tile on maps with damaging surfaces.** Consecutive parked vehicles on the same tile can share its material classification. Invalidated the tile after each damage callback. The 50,000-sweep differential comparison also covered map edits during damage callbacks. Comet fell from 14.400 to 14.294 ms and Java from 17.941 to 17.918 ms. Landing rose to 22.220 ms, moving to 23.663 ms, arrival to 29.776 ms, the road fights to 26.767 and 26.106 ms, and America to 22.625 ms. Kept experiment 73. SHA-1 `9dd708ee7da0bab77545fd5dfbd847f5755e6615`.
+
 
 
 

@@ -86,6 +86,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1);
 void func_8010BA04_11A9B4(void);
 void func_8010C14C_11B0FC(void);
 void func_80112A98_121A48(s32 arg0, s32 arg1, s32 arg2);
+extern u32 vehicleSurfaceMasks[4];
 void func_80112F98_121F48(void);
 void func_80113310_1222C0(VehicleInstance *arg0);
 s32 func_80113808_1227B8(VehicleInstance *arg0);
