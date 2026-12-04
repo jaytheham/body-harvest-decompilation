@@ -56,6 +56,13 @@ def preserve_layout(script):
     for unit, padding in (("BF9C0", 768), ("F9230", 192), ("1312D0", 32), ("145D70", 800)):
         marker = f"build/src/overlay_gameplay/outside/{unit}.c.o(.text);"
         script = script.replace(marker, f". += {padding};\n        {marker}")
+    # These shifts reduce instruction conflicts between game, audio and OS
+    # routines while preserving the exception-table and core-data addresses.
+    for unit, padding in (("core/53F0", 224), ("core/12C80", 320),
+                          ("libultra/sndplayer", 32), ("libultra/load", 32),
+                          ("libultra/contram", 384)):
+        marker = f"build/src/{unit}.c.o(.text);"
+        script = script.replace(marker, f". += {padding};\n        {marker}")
     marker = "_overlay_gameplay_outsideSegmentTextEnd = .;"
     cache = "\n".join(
         f"build/src/overlay_gameplay/outside/{name}.c.o(.bss);"
