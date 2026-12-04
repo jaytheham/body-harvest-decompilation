@@ -871,7 +871,9 @@ void doOutsideGameplayLoop(void)
 	func_800BED0C_CDCBC();
 	do
 	{
-		alienUnusedTail = 0;
+		if (gameplayMode != 1) {
+			alienUnusedTail = 0;
+		}
 		UpdateLevelTimer(0);
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 		if ((gameplayMode == 12) && (D_8006C558 == (-1)))

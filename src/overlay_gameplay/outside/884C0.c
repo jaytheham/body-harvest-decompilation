@@ -1059,10 +1059,10 @@ void func_8007AAEC_89A9C(void)
 	}
 }
 
-/* The table is resident across overlay and save transitions. Re-read it
- * before the outdoor update, then let allocation extend the bound. */
+/* Re-entry or a mode change starts with the whole resident table. During
+ * ordinary play allocation extends this bound before writing the new slot. */
 void RefreshAlienScanLimit(void) {
-	s32 limit = 255;
+	s32 limit = ALIEN_SCAN_LIMIT;
 	while (limit && alienInstances[limit - 1].typeIndex == 0) {
 		limit--;
 	}
@@ -1656,8 +1656,12 @@ void DrawComplexObjects(void) {
 		gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
 	}
 
+	/* Level code can set a hit flag directly. Clear every set bit, including
+	 * inactive slots, without dirtying 255 cache lines on an ordinary draw. */
 	for (i = 0xFF; i--; ) {
-		alienInstances[i].unk20 &= ~ALIEN_FLAG_UNKP;
+		if (alienInstances[i].unk20 & ALIEN_FLAG_UNKP) {
+			alienInstances[i].unk20 &= ~ALIEN_FLAG_UNKP;
+		}
 	}
 }
 
@@ -1675,7 +1679,7 @@ void ProcessAliens(void) {
 	void (*tickCallback)(u8);
 
 	idx = D_80052A8C & 3;
-	if (idx >= 0xFF) return;
+	if (idx >= ALIEN_SCAN_LIMIT) return;
 	inst = &alienInstances[idx];
 	do {
 		do {
@@ -1720,7 +1724,7 @@ void ProcessAliens(void) {
 		} while (0);
 		idx += 4;
 		inst = &alienInstances[idx];
-	} while (idx < 0xFF);
+	} while (idx < ALIEN_SCAN_LIMIT);
 }
 
 // AI - Iterates alienInstances via D_8014D510/D_8014ECCC, updating flags and ground using func_800B84D0_C7480.
@@ -2759,7 +2763,7 @@ void func_8007FDD8_8ED88(void)
 	u8 index;
 	s32 finalIndex;
 
-	for (i = 0;i < 0xFF;i++)
+	for (i = 0; i < ALIEN_SCAN_LIMIT; i++)
 	{
 		typeIdx = alienInstances[i].typeIndex;
 		if (typeIdx != 0)
@@ -2806,7 +2810,7 @@ void func_8007FDD8_8ED88(void)
 		}
 	}
 
-	for (i = 0; i < 0xFF; i++)
+	for (i = 0; i < ALIEN_SCAN_LIMIT; i++)
 	{
 		typeIdx = alienInstances[i].typeIndex;
 		if ((alienTypes[typeIdx].unk54 & 0x3E) && (typeIdx != 0))
