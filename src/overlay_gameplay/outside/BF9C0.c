@@ -1590,6 +1590,9 @@ typedef struct TerrainVertexSpan {
 } TerrainVertexSpan;
 
 static void terrainVertexSpans(TerrainVertexSpan *spans);
+void allocateTerrainVertexLines(Vtx *vertices, s32 count);
+
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/terrain_vertex_lines.s")
 
 void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	TerrainVertexSpan spans[18];
@@ -1621,6 +1624,10 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 		ringRow = D_80151DD8.tiles[rows[z].ring];
 		lights = ((EffectRgb (*)[19])D_80152740)[rows[z].ring];
 		v = &(*output)[z * 18];
+		/* Each submitted vertex fills one whole 16-byte R4300 data-cache line. */
+		if (((u32)v & 15) == 0 && spans[z].first <= spans[z].last) {
+			allocateTerrainVertexLines(&v[spans[z].first], spans[z].last - spans[z].first + 1);
+		}
 		for (x = spans[z].first; x <= spans[z].last; x++) {
 			Vtx *vertex = &v[x];
 			center = &ringRow[cols[x].ring];

@@ -167,13 +167,13 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
      * of the bitstream I try to generate
      */
     overFlow = f->memin + nbytes - ((s32) f->table->base + f->table->len);
-    if (overFlow < 0)
-        overFlow = 0;
-    nOver = (overFlow/ADPCMFBYTES)<<LFSAMPLES;
-    if (nOver > nSam + nLeft)
-        nOver = nSam + nLeft;
-    
-    nbytes -= overFlow;
+    nOver = 0;
+    if (overFlow > 0) {
+        nOver = (overFlow / ADPCMFBYTES) << LFSAMPLES;
+        if (nOver > nSam + nLeft)
+            nOver = nSam + nLeft;
+        nbytes -= overFlow;
+    }
 
     if ((nOver - (nOver & 0xf))< outCount){
         decoded = 1;

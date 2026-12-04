@@ -3655,6 +3655,12 @@ void func_8012E258_13D208(void) {
 	activeCount = D_80158FD8;
 	D_80159320 &= 0xFEFFFFFF;
 	D_80159320 &= 0xFF7FFFFF;
+	/* With no vehicle collision volumes, there can be no callbacks or
+	 * position changes. Once any is live, callbacks may edit later slots. */
+	for (i = 0; i < 0x19; i++) {
+		if (D_8015FAD0[i].unk2C != 0 && D_8015FAD0[i].unk2C < 4) break;
+	}
+	if (i == 0x19) return;
 	if (activeCount--) {
 		do {
 			vehicle = &vehicleInstances[D_80158E80[activeCount]];
