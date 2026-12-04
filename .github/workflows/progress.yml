@@ -7,6 +7,8 @@ on:
       - 'src/**'
       - 'shared_overlay_files.txt'
       - 'tools/progress.py'
+      - 'tools/naming_report.py'
+      - 'tools/naming_coverage/**'
       - 'docs/index.html'
       - 'docs/*.html'
       - 'docs/*.js'
@@ -31,6 +33,12 @@ jobs:
 
       - name: Generate EU progress data
         run: python3 tools/progress.py --version eu --output docs/progress.eu.json
+
+      - name: Generate naming coverage data
+        run: python3 tools/naming_report.py --output docs/naming.json
+
+      - name: Generate EU naming coverage data
+        run: python3 tools/naming_report.py --version eu --output docs/naming.eu.json
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

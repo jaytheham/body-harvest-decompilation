@@ -197,6 +197,19 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 .seg-bar .bar-matched { background: linear-gradient(90deg, #1a8a1a, #28a828); }
 .seg-bar .bar-nonmatch { background: linear-gradient(90deg, #a04800, #d06010); }
 
+/* Naming coverage panel (naming.js) */
+.naming-section { margin-bottom: 24px; }
+.naming-meta { color: var(--text-muted); font-size: 12px; margin-bottom: 14px; }
+.naming-split {
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+  color: var(--text-muted); font-size: 11px; margin-top: 5px;
+}
+.naming-count { color: var(--text); font-family: "Courier New", monospace; }
+/* Segment-address placeholders: a hatched, lighter green slice after the named slice */
+.seg-bar .bar-segment-address {
+  background: repeating-linear-gradient(135deg, rgba(120,220,120,0.75) 0 2px, rgba(40,168,40,0.25) 2px 4px);
+}
+
 /* Chart */
 .chart-wrap { position: relative; height: 240px; }
 .empty-history {
