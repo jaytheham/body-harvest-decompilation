@@ -8,8 +8,6 @@
  * bh.us.yaml and bh.eu.yaml). The weapon table comes first: the linker aligns every input section to 16 bytes and
  * mapFocusPoints starts on an 8-byte boundary, so the two must share a section. */
 
-typedef struct { s16 f0; s16 f1; u32 p; } WeaponRefEntry;
-
 /* weapon entries (written at runtime, so not const) */
 WeaponType weaponTable[] =	{
 		{ 0 },

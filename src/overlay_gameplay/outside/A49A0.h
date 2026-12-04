@@ -19,7 +19,6 @@ extern u8 D_50323B0[];
 extern u8 D_50325B0[];
 extern s16 D_8013D2A6_14C256[];
 extern u8 D_8013D3CB_14C37B[];
-extern u8 D_8013D3D7_14C387[];
 extern u16 D_8013D50C;
 extern s16 D_8013D510;
 extern s16 D_8013D52E_14C4DE;

@@ -117,7 +117,6 @@ extern u8 D_80031535[];
 extern u8 D_80031536[]; // is actually an array of beacon data
 extern u8 D_80031537[];
 extern u8 D_8003153A[];
-extern u8 D_8003153E[];
 extern s32 D_80031548;
 extern BeaconEntry beaconTable[][6]; // beacon data array (indexed as [level-1][beacon], level 0 is at D_80031534) (US D_8003154C) (src: TRACE, high)
 extern Unk80052B40 D_800315C4_321C4;
