@@ -7,3 +7,4 @@ TerrainBaseColors terrainBaseColors;
 WaterVisibilityGrid waterVisibilityGrid;
 GroundCommands groundCommands;
 TerrainConePlanes terrainConePlanes;
+GroundPatchKey groundPatchKeys[2][25];

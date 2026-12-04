@@ -59,4 +59,14 @@ typedef struct TerrainConePlanes {
 
 extern TerrainConePlanes terrainConePlanes;
 
+/* The two pools have the same ownership as the alternating graphics arenas. */
+typedef struct GroundPatchKey {
+	u32 tiles[4];
+	u8 shape, palette, valid;
+} GroundPatchKey;
+
+extern GroundPatchKey groundPatchKeys[2][25];
+extern Gfx groundPatchLists0[25][32];
+extern Gfx groundPatchLists1[25][32];
+
 #endif

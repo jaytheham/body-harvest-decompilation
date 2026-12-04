@@ -4,22 +4,22 @@ The target is half the retail US frame time in normal outdoor play. The retail R
 
 ## Result
 
-**The measured build remains above the half-time target in every comparable window.** At harvester arrival, median CPU preparation fell from 49.28 to 29.75 ms and the 95th percentile fell from 53.29 to 31.29 ms. Greece still runs at 19.94 game frames/s. Direct framebuffer captures using the `volumes-audio-vertices` ROM measured these presentation intervals at landing (39 intervals of 3 fields) and during movement (39 intervals of 3 fields). In retail, six landing intervals and eight moving intervals lasted four fields (66.87 ms). Three fields take 50.15 ms.
+**The measured build remains above the half-time target in every comparable window.** At harvester arrival, median CPU preparation fell from 49.28 to 29.69 ms and the 95th percentile fell from 53.29 to 31.07 ms. Greece still runs at 19.94 game frames/s. Direct framebuffer captures using the `vehicle-surfaces` ROM measured these presentation intervals at landing (39 intervals of 3 fields) and during movement (39 intervals of 3 fields). In retail, six landing intervals and eight moving intervals lasted four fields (66.87 ms). Three fields take 50.15 ms.
 
-The tables use experiment 72, US ROM SHA-1 `1e6a8cbfb4000d7417f7072952d7288eefffb3a8`.
+The tables use experiment 73, US ROM SHA-1 `8ba2aeafc7d4e895ea37dff5995918082132ddcb`.
 
 | Greece replay window | Fresh timers, retail / branch | Retail CPU ms | Branch CPU ms | Reduction | Half-time target ms |
 |---|---:|---:|---:|---:|---:|
-| Landing | 39 / 39 | 31.80 | 22.48 | 29.3% | 15.90 |
-| Holding forward from landing | 39 / 39 | 32.16 | 23.90 | 25.7% | 16.08 |
-| Harvester arrival | 29 / 29 | 49.28 | 29.75 | 39.6% | 24.64 |
-| Road fight, first window | 40 / 39 | 40.17 | 26.97 | 32.9% | 20.09 |
-| Road fight, second window | 40 / 39 | 40.18 | 26.30 | 34.5% | 20.09 |
-| Electrical effects | 60 / 59 | 39.97 | 26.88 | 32.7% | 19.99 |
-| Late fight | 39 / 40 | 38.89 | 28.57 | 26.5% | 19.45 |
-| Final road window, different enemies | 59 / 60 | 42.88 | 22.85 | â€” | 21.44 |
+| Landing | 39 / 39 | 31.80 | 22.16 | 30.3% | 15.90 |
+| Holding forward from landing | 39 / 39 | 32.16 | 23.65 | 26.5% | 16.08 |
+| Harvester arrival | 29 / 29 | 49.28 | 29.69 | 39.8% | 24.64 |
+| Road fight, first window | 40 / 39 | 40.17 | 26.64 | 33.7% | 20.09 |
+| Road fight, second window | 40 / 39 | 40.18 | 26.09 | 35.1% | 20.09 |
+| Electrical effects | 60 / 59 | 39.97 | 26.64 | 33.3% | 19.99 |
+| Late fight | 39 / 40 | 38.89 | 28.25 | 27.4% | 19.45 |
+| Final road window, different enemies | 59 / 60 | 42.88 | 22.65 | â€” | 21.44 |
 
-With the player stationary in front of a live harvester, median preparation was 38.285 ms in retail and 25.602 ms in experiment 72. While firing from that position, it was 37.854 and 25.917 ms respectively. Both builds advanced 40 simulation updates in each window.
+With the player stationary in front of a live harvester, median preparation was 38.285 ms in retail and 25.464 ms in experiment 73. While firing from that position, it was 37.854 and 25.678 ms respectively. Both builds advanced 40 simulation updates in each window.
 
 The game coordinator starts a normal outdoor update every three retraces. Each update advances the simulation and increments its frame counter once. Preparation time measures how much of that interval the CPU uses. The profiler counted 40 updates at landing, during movement and in both road-fight windows, 30 during arrival, and 60 during electrical effects. The timer counts can differ by one depending on the first VI relative to the start of an update. Timing a route with the same controller inputs produced different enemy positions and projectile counts later in combat. The harvester survived the retail final window and had disappeared from the branch's final window. That last row cannot establish a like-for-like saving. [Outdoor update loop](../src/overlay_gameplay/outside/7F220.c)
 
@@ -57,12 +57,12 @@ Each test used a disposable copy of the same save fixture for both builds and lo
 
 | Level | Retail CPU ms | Branch CPU ms | Reduction | Starting player X/Z |
 |---|---:|---:|---:|---|
-| Java | 28.872 | 18.001 | 37.7% | −256 / 26,700 |
-| America | 31.577 | 22.584 | 28.5% | −19,840 / 13,312 |
-| Siberia | 28.170 | 17.360 | 38.4% | 14,412 / 24,576 |
-| Comet | 25.879 | 14.396 | 44.4% | 25,216 / 26,982 |
+| Java | 28.872 | 17.941 | 37.9% | −256 / 26,700 |
+| America | 31.577 | 22.468 | 28.8% | −19,840 / 13,312 |
+| Siberia | 28.170 | 17.178 | 39.0% | 14,412 / 24,576 |
+| Comet | 25.879 | 14.400 | 44.4% | 25,216 / 26,982 |
 
-Player coordinates and sampled actor types and coordinates matched at the start of each paired window. In Java the game-frame counter advanced from 314 to 354 in both builds. The CPU profiler counted 41 entries to the retail update routine and 41 to the branch at the window boundary. These tests cover the start of each outdoor level. Greece has the extended movement and combat coverage.
+Player coordinates and sampled actor types and coordinates matched at the start of each paired window. In Java the game-frame counter advanced from 314 to 354 in both builds. The CPU profiler counted 41 entries to the retail update routine and 40 to the branch at the window boundary. These tests cover the start of each outdoor level. Greece has the extended movement and combat coverage.
 
 ## Remaining CPU cost after experiment 27
 
@@ -277,6 +277,9 @@ In the fixed-position harvester comparison the retail and experiment 43 player s
 73. **Skip harmless surface checks for parked vehicles.** Computed the possible material types from the level's static lookup table. Checked the live surface properties, including the bridge override, before each sweep. On a harmless map, retained every vehicle state update and the last material pointer. On a potentially damaging map, retained the original callback loop. A 50,000-sweep differential test covered edited properties, bridge cells, vehicle order and the final pointer. Relative to experiment 72, landing fell to 22.156 ms, movement to 23.646 ms, arrival to 29.686 ms and the road fights to 26.644 and 26.085 ms. Java, America, Siberia and Comet took 17.941, 22.468, 17.178 and 14.400 ms. All 16 sampled landing and moving fields matched experiment 72 at the same VI. The diagnostic replay matched retail on every recorded simulation field. SHA-1 `8ba2aeafc7d4e895ea37dff5995918082132ddcb`.
 
 74. **Reuse the last vehicle tile on maps with damaging surfaces.** Consecutive parked vehicles on the same tile can share its material classification. Invalidated the tile after each damage callback. The 50,000-sweep differential comparison also covered map edits during damage callbacks. Comet fell from 14.400 to 14.294 ms and Java from 17.941 to 17.918 ms. Landing rose to 22.220 ms, moving to 23.663 ms, arrival to 29.776 ms, the road fights to 26.767 and 26.106 ms, and America to 22.625 ms. Kept experiment 73. SHA-1 `9dd708ee7da0bab77545fd5dfbd847f5755e6615`.
+
+75. **Reuse ground display lists in alternating graphics tasks.** Kept per-tile visibility decisions and road callbacks in their original order. Compared the complete material and triangle positions for each patch, including its palette and edge shape. Each of the two frame arenas has a separate 6,400-byte command pool in unused core text padding. The RSP can still read one while the CPU prepares the other. A 75,000-patch host comparison expanded every graphics command and checked its arguments, the final visibility flag and the ordered road callbacks. It exercised 23,684 cache hits. Relative to experiment 73, landing fell from 22.156 to 21.944 ms, movement from 23.646 to 23.577 ms and America from 22.468 to 22.070 ms. Arrival took 29.693 ms, the two road fights took 26.590 and 25.998 ms, and the other openings took 17.990 ms in Java, 17.080 ms in Siberia and 14.345 ms on Comet. All 16 Greece landing and moving fields matched the preceding build at the same VI. SHA-1 `3400188a37b61fae3a5f558220de1946c2059379`.
+
 
 
 

@@ -56,6 +56,14 @@ def preserve_layout(script):
         "overlay_gameplay_outside_weaponData_c = .;": 0xD5970,
         "build/src/core/alien_parts.c.o(.rodata);": 0x39C40,
     }
+    # Separate command storage for the two graphics tasks. Both regions are
+    # padding left by removed core code, before fixed retail entry points.
+    pools = {
+        "build/asm/libultra/exceptasm.s.o(.text);": "groundPatchLists0",
+        ". = 0x2DA10;\n        _coreSegmentTextEnd = .;": "groundPatchLists1",
+    }
+    for marker, name in pools.items():
+        script = script.replace(marker, f"{name} = .;\n        . += 6400;\n        {marker}")
     for marker, offset in anchors.items():
         script = script.replace(marker, f". = 0x{offset:X};\n        {marker}")
     return script

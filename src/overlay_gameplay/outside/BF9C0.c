@@ -20,6 +20,7 @@
 #include "overlay_gameplay/outside/missions.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "core/53F0.h"
+#include "core/FD80.h"
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "constData.h"
@@ -1908,12 +1909,19 @@ static void terrainVertexSpans(TerrainVertexSpan *spans) {
 }
 
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
-void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility) {
+void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility, s32 patch) {
 	s32 width = right - left;
 	s32 height = bottom - top;
 	s32 stride = width + 1;
 	u8 counts[8] = {0};
-	u16 tiles[8][16];
+	union {
+		u32 words[4];
+		u8 cells[16];
+	} material;
+	GroundPatchKey *key = &groundPatchKeys[D_80031B84_32784][patch];
+	Gfx *cached = D_80031B84_32784 ? groundPatchLists1[patch] : groundPatchLists0[patch];
+	Gfx *start;
+	s32 cell, used;
 	u8 orders[8][16];
 	s32 bucket, index, x, y, mapIndex;
 	s32 shape = width == 4 && height == 3 ? 4 : width - 1;
@@ -1927,6 +1935,7 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 	for (y = 0; y <= height; y++) {
 		gSPVertex(D_8005BB2C++, &vertices[y * 18], stride, 4 + y * stride);
 	}
+	material.words[0] = material.words[1] = material.words[2] = material.words[3] = 0;
 	visibilityMode = width == 4 && height == 4 ? D_8014F857 : D_8014F854;
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
@@ -1939,12 +1948,23 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 			if ((tile & 0x8000) && !func_800B5EE4_C4E94(tile, vertices, y, x, y, palette)) {
 				continue;
 			}
-			bucket = (tile >> 7) & 7;
-			index = counts[bucket]++;
-			tiles[bucket][index] = tile;
-			orders[bucket][index] = y * width + x;
+			material.cells[y * width + x] = 0x80 | ((tile >> 7) & 7) |
+			    (((tile >> 6) & 1) << 3) | (((tile >> 12) & 6) << 3);
 		}
 	}
+	if (key->valid && key->shape == shape && key->palette == palette &&
+	    key->tiles[0] == material.words[0] && key->tiles[1] == material.words[1] &&
+	    key->tiles[2] == material.words[2] && key->tiles[3] == material.words[3]) {
+		gSPDisplayList(D_8005BB2C++, cached);
+		return;
+	}
+	for (cell = 0; cell < width * height; cell++) {
+		if (material.cells[cell]) {
+			bucket = material.cells[cell] & 7;
+			orders[bucket][counts[bucket]++] = cell;
+		}
+	}
+	start = D_8005BB2C;
 	for (bucket = 0; bucket < 8; bucket++) {
 		if (!counts[bucket]) {
 			continue;
@@ -1952,14 +1972,29 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 		loadGroundTexture(&D_80224E80[(palette * 8 + bucket) * 2048]);
 		tileState = -1;
 		for (index = 0; index < counts[bucket]; index++) {
-			tile = tiles[bucket][index];
-			if ((tile & 0x6040) != tileState) {
+			cell = orders[bucket][index];
+			tile = (material.cells[cell] >> 3) & 7;
+			if (tile != tileState) {
 				gDPTileSync(D_8005BB2C++);
-				*D_8005BB2C++ = groundCommands.tiles[((tile >> 6) & 1) | ((tile >> 12) & 6)];
-				tileState = tile & 0x6040;
+				*D_8005BB2C++ = groundCommands.tiles[tile];
+				tileState = tile;
 			}
-			*D_8005BB2C++ = groundCommands.triangles[shape][orders[bucket][index]];
+			*D_8005BB2C++ = groundCommands.triangles[shape][cell];
 		}
+	}
+	used = D_8005BB2C - start;
+	key->valid = used < 32;
+	if (key->valid) {
+		for (index = 0; index < used; index++) {
+			cached[index] = start[index];
+		}
+		gSPEndDisplayList(&cached[used]);
+		key->tiles[0] = material.words[0];
+		key->tiles[1] = material.words[1];
+		key->tiles[2] = material.words[2];
+		key->tiles[3] = material.words[3];
+		key->shape = shape;
+		key->palette = palette;
 	}
 }
 
@@ -2751,7 +2786,7 @@ void DrawTileBuffer(u8 arg0)
 					visibleCount += 1;
 					func_800B604C_C4FFC(vertices.column, left, top, right, bottom,
 					                   (u16)((u16)(tileX * 4 + ((tileZ & 0x3F) * 0x400)) + top * 0x100) + left,
-					                   palette, visibility);
+					                   palette, visibility, row * 5 + column);
 				}
 				else
 				{
