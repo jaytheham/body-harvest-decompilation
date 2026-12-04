@@ -238,7 +238,7 @@ void func_8009FB58_AEB08(void) {
 	AlienInstance *alien;
 	VehicleInstance *player;
 	s32 value;
-	s32 pad1;
+	s32 index;
 	s32 gapA;
 	s32 gapB;
 	s16 *scannerValues;
@@ -330,11 +330,8 @@ void func_8009FB58_AEB08(void) {
 	gDPLoadTextureBlock_4b(D_8005BB2C++, mapTexture, G_IM_FMT_CI, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPLoadTLUT_pal16(D_8005BB2C++, 0, (u32)D_5032390);
 
-	alien = &alienInstances[0xFE];
-	{
-		s32 i;
-		i = 0xFE;
-		for (;;) {
+	for (index = ALIEN_SCAN_LIMIT; index > 0;) {
+		alien = &alienInstances[--index];
 		if ((alien->typeIndex == 0x19) && ((alien->unk20 & ALIEN_FLAG_UNKL) == 0)) {
 			if ((void *)alien == &D_80052B34) {}
 			if ((void *)alien == &D_80052A8C) {}
@@ -346,12 +343,6 @@ void func_8009FB58_AEB08(void) {
 				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0, 0, ((D_80052A8C & 0xFFFF) * 0x10) & 0xFF & 0xFF & 0xFF & 0xFF);
 
 				func_8009C1D8_AB188(alien->unk0, alien->unk4, 1);
-			}
-		}
-		alien--;
-			value = i--;
-			if (value == 0) {
-				break;
 			}
 		}
 	}

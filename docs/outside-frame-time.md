@@ -4,22 +4,22 @@ The target is half the retail US frame time in normal outdoor play. The retail R
 
 ## Result
 
-**The measured build remains above the half-time target in every comparable window.** At harvester arrival, median CPU preparation fell from 49.28 to 28.85 ms and the 95th percentile fell from 53.29 to 30.35 ms. Greece still runs at 19.94 game frames/s. Direct framebuffer captures using the `core-place` ROM measured these presentation intervals at landing (38 intervals of 3 fields) and during movement (38 intervals of 3 fields). In retail, six landing intervals and eight moving intervals lasted four fields (66.87 ms). Three fields take 50.15 ms.
+**The measured build remains above the half-time target in every comparable window.** At harvester arrival, median CPU preparation fell from 49.28 to 28.52 ms and the 95th percentile fell from 53.29 to 30.25 ms. Greece still runs at 19.94 game frames/s. Direct framebuffer captures using the `radar-bound` ROM measured these presentation intervals at landing (39 intervals of 3 fields) and during movement (37 intervals of 3 fields, 1 interval of 4 fields). In retail, six landing intervals and eight moving intervals lasted four fields (66.87 ms). Three fields take 50.15 ms.
 
-The tables use experiment 81, US ROM SHA-1 `e8b32a429f8ba7954d7e2bd963220abab747d5a4`.
+The tables use experiment 86, US ROM SHA-1 `be58e19897f2bb8f651a2213adfb694504cce6d9`.
 
 | Greece replay window | Fresh timers, retail / branch | Retail CPU ms | Branch CPU ms | Reduction | Half-time target ms |
 |---|---:|---:|---:|---:|---:|
-| Landing | 39 / 40 | 31.80 | 21.62 | 32.0% | 15.90 |
-| Holding forward from landing | 39 / 40 | 32.16 | 23.20 | 27.8% | 16.08 |
-| Harvester arrival | 29 / 30 | 49.28 | 28.85 | 41.5% | 24.64 |
-| Road fight, first window | 40 / 40 | 40.17 | 26.31 | 34.5% | 20.09 |
-| Road fight, second window | 40 / 40 | 40.18 | 25.73 | 36.0% | 20.09 |
-| Electrical effects | 60 / 60 | 39.97 | 26.25 | 34.3% | 19.99 |
-| Late fight | 39 / 40 | 38.89 | 28.03 | 27.9% | 19.45 |
-| Final road window, different enemies | 59 / 60 | 42.88 | 22.49 | â€” | 21.44 |
+| Landing | 39 / 40 | 31.80 | 21.27 | 33.1% | 15.90 |
+| Holding forward from landing | 39 / 40 | 32.16 | 23.07 | 28.2% | 16.08 |
+| Harvester arrival | 29 / 30 | 49.28 | 28.52 | 42.1% | 24.64 |
+| Road fight, first window | 40 / 40 | 40.17 | 26.07 | 35.1% | 20.09 |
+| Road fight, second window | 40 / 40 | 40.18 | 25.38 | 36.8% | 20.09 |
+| Electrical effects | 60 / 60 | 39.97 | 26.03 | 34.9% | 19.99 |
+| Late fight | 39 / 40 | 38.89 | 27.90 | 28.3% | 19.45 |
+| Final road window, different enemies | 59 / 60 | 42.88 | 22.14 | â€” | 21.44 |
 
-With the player stationary in front of a live harvester, median preparation was 38.285 ms in retail and 25.386 ms in experiment 81. While firing from that position, it was 37.854 and 25.079 ms respectively. Both builds advanced 40 simulation updates in each window.
+With the player stationary in front of a live harvester, median preparation was 38.285 ms in retail and 25.321 ms in experiment 86. While firing from that position, it was 37.854 and 24.899 ms respectively. Both builds advanced 40 simulation updates in each window.
 
 The game coordinator starts a normal outdoor update every three retraces. Each update advances the simulation and increments its frame counter once. Preparation time measures how much of that interval the CPU uses. The profiler counted 40 updates at landing, during movement and in both road-fight windows, 30 during arrival, and 60 during electrical effects. The timer counts can differ by one depending on the first VI relative to the start of an update. Timing a route with the same controller inputs produced different enemy positions and projectile counts later in combat. The harvester survived the retail final window and had disappeared from the branch's final window. That last row cannot establish a like-for-like saving. [Outdoor update loop](../src/overlay_gameplay/outside/7F220.c)
 
@@ -51,16 +51,30 @@ A third capture logged the CPU timer at the instruction that stores it, paired b
 
 For both branch images, captured 15 displayed fields in each of four five-update windows beginning at game frames 310, 660, 895 and 1130. For each branch field, selected the retail field with the smallest total RGB difference within the same window to account for display phase. The proportions of pixels within four intensity units on every channel were 99.687%, 100.000%, 99.760% and 99.966%. The corresponding mean absolute channel differences were 0.067, 0.482, 0.506 and 0.483 on the 0-255 scale. Some fields differ in the HUD and in the play area.
 
+Experiment 86 also matched the recorded input, player, actors and random state on all 971 paired updates. On the timed control its 969 common updates matched. The median at landing was 19.224 ms, at arrival 28.828 ms, in the two road fights 26.025 and 26.213 ms, during electrical effects 26.052 ms, in the late fight 25.901 ms and on the final road 21.412 ms. In the four matched screenshot windows, 99.486%, 100.000%, 99.760% and 99.967% of pixels were within four units of their corresponding retail field on every channel.
+
+## When the graphics reached the display
+
+A second ares probe followed each task descriptor from its CPU submission to its first RSP start, completion and the first VI origin change selecting its framebuffer. It paired the same game updates across images and handled RSP preemption and the CP0 counter wrap. The VI origin includes the 640-byte scanout offset. Values below are medians in milliseconds from submission to first display. A lower value means that a prepared frame reached the screen earlier.
+
+| Matched Greece window | Updates | Retail | Experiment 80 | Experiment 83 |
+|---|---:|---:|---:|---:|
+| Landing | 40 | 35.828 | 45.917 | 29.811 |
+| Harvester arrival | 31 | 41.658 | 38.332 | 38.371 |
+| Late fight | 40 | 44.571 | 41.362 | 41.500 |
+
+At landing, experiment 80's faster CPU preparation left a completed display list waiting for the next retrace. Experiment 83 let the scheduler start it immediately when the previous graphics task had retired. The RSP-start-to-graphics-completion medians there were 19.392 ms in retail, 19.656 ms in experiment 80 and 19.515 ms in experiment 83. The graphics interval includes time spent servicing audio. The coordinator retained its three-field simulation interval.
+
 ## Other outdoor levels
 
 Each test used a disposable copy of the same save fixture for both builds and loaded the level through the game's save menu. The reported window spans 120 NTSC video fields. America and Comet entered dialogue partway through the first attempted captures. Discarded those timings, advanced through the dialogue and verified a complete normal-play window with 40 outdoor updates in each ROM.
 
 | Level | Retail CPU ms | Branch CPU ms | Reduction | Starting player X/Z |
 |---|---:|---:|---:|---|
-| Java | 28.872 | 17.827 | 38.3% | −256 / 26,700 |
-| America | 31.577 | 21.747 | 31.1% | −19,840 / 13,312 |
-| Siberia | 28.170 | 16.915 | 40.0% | 14,412 / 24,576 |
-| Comet | 25.879 | 14.301 | 44.7% | 25,216 / 26,982 |
+| Java | 28.872 | 17.496 | 39.4% | −256 / 26,700 |
+| America | 31.577 | 21.544 | 31.8% | −19,840 / 13,312 |
+| Siberia | 28.170 | 16.801 | 40.4% | 14,412 / 24,576 |
+| Comet | 25.879 | 14.149 | 45.3% | 25,216 / 26,982 |
 
 Player coordinates and sampled actor types and coordinates matched at the start of each paired window. In Java the game-frame counter advanced from 314 to 354 in both builds. The CPU profiler counted 41 entries to the retail update routine and 40 to the branch at the window boundary. These tests cover the start of each outdoor level. Greece has the extended movement and combat coverage.
 
@@ -299,6 +313,10 @@ In the fixed-position harvester comparison the retail and experiment 43 player s
 84. **Defer the scanner's intermediate cache writeback when the previous graphics task has finished.** Used spare task-descriptor padding to carry the decision from the coordinator. Against experiment 81, landing took 21.630 ms, moving 23.315 ms, arrival 28.959 ms and the second road fight 25.750 ms. America took 21.831 ms and Comet 14.249 ms. The common windows showed too little benefit to keep the added state. SHA-1 `3b7765e4822efa6bd49a5150f73aade2e58d2609`.
 
 85. **Combine core placement with immediate graphics submission.** The first link exceeded the fixed exception-table address by 32 bytes. Removed the 32-byte spacer before the SDK sound player to fit the original address. Landing took 21.346 ms, movement 23.122 ms, America 21.642 ms and Comet 14.316 ms. The matched task trace measured 0.266 ms from submission to first RSP start and 30.690 ms to first display at landing. In the isolated graphics test (83), submission to display took 38.371 ms at arrival and 41.500 ms in the late fight, against 38.332 and 41.362 ms on its parent. Those combat windows still waited for the usual retrace. SHA-1 `fb574278fff1c73242e28572ea312d8683ff2dd1`.
+
+86. **Bound the radar's descending harvester scan.** The scan only draws type 25 and reads the highest slots first. Started it at the existing live alien bound, which already expands on allocation. Kept the separate all-slot hit-flag cleanup because level code can mark a slot through a parent. Against experiment 85, landing fell from 21.346 to 21.269 ms, movement from 23.122 to 23.074 ms, arrival from 28.685 to 28.521 ms, and the second road fight from 25.572 to 25.379 ms. America fell from 21.642 to 21.544 ms and Comet from 14.316 to 14.149 ms. Kept the scan. SHA-1 `be58e19897f2bb8f651a2213adfb694504cce6d9`.
+
+87. **Pack shield-wall vertices and share endpoint opacity.** Generated all eight existing vertices in the original order with aligned word stores and reused the previous segment's end opacity at the next segment's start. The native comparison matched all 3.2 million vertices and 400,000 light calls on 100,000 clipped links. On experiment 86, Greece landing changed from 21.269 to 21.336 ms, moving from 23.074 to 23.075 ms, America from 21.544 to 21.907 ms and Comet from 14.149 to 14.227 ms. Rejected the change. SHA-1 `ab2a42331c9282508913e5095def3f273830eb70`.
 
 <details>
 <summary>Greece controller trace used by the cold replay</summary>
