@@ -77,9 +77,11 @@ class FunctionFixtureTest(unittest.TestCase):
         self.assertEqual(self.result["by_tier"], {"high": 1, "medium": 1, "low": 0, "none": 3})
 
     def test_groups_and_libultra_exclusion(self) -> None:
-        self.assertEqual(self.result["groups"]["core"], {"total": 6, "named": 4, "unnamed": 2})
-        self.assertEqual(self.result["groups"]["libultra"], {"total": 1, "named": 1, "unnamed": 0})
-        self.assertEqual(self.result["excluding_libultra"], {"total": 6, "named": 4, "unnamed": 2})
+        self.assertEqual(self.result["groups"]["core"], {"total": 6, "named": 4, "unnamed": 2, "segment_address": 0})
+        self.assertEqual(self.result["groups"]["libultra"],
+                         {"total": 1, "named": 1, "unnamed": 0, "segment_address": 0})
+        self.assertEqual(self.result["excluding_libultra"],
+                         {"total": 6, "named": 4, "unnamed": 2, "segment_address": 0})
 
     def test_marker_tag_and_old_name(self) -> None:
         parse = self.items["ParseMissionFile"]

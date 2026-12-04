@@ -2,8 +2,9 @@
 
 collect(root, version) returns three objects, "types", "fields" and "enum_members", for the US build view
 (version "us", the default) or the EU (PAL) build view ("eu"). Each has the shape from the naming coverage brief:
-kind, total, named, unnamed, by_source, by_tier, groups, items and excluding_libultra. Items carry name, old,
-group, file, line, named, src and tier.
+kind, total, named, unnamed, segment_address, by_source, by_tier, groups, items and excluding_libultra. Items
+carry name, old, group, file, line, named, src and tier. segment_address is always 0 here (top level, each group and
+excluding_libultra); only globals have segment-address placeholders, and the key keeps the JSON shape uniform.
 
 Sources, US: every .h and .c file under include/ and src/, except files whose name contains ".eu." (the EU
 variants, such as structs.eu.h). Preprocessing is evaluated with VERSION_US and _LANGUAGE_C defined and every
@@ -48,8 +49,8 @@ Placeholders (unnamed):
 - fields: `unk`, `pad` or `filler`, optionally followed by an underscore, hex digits and any suffix
   (unk0, pad2C, unk0Unsigned, unk10_word, unk1C_u8). The bare names unk, pad, filler and padding also count.
   Names such as unkValues and padState count as named.
-- enum members: `UNK` at the start of a word (GAMEPLAY_MODE_UNKB), except the real word UNKNOWN
-  (GAME_PHASE_UNKNOWN is named).
+- enum members: `UNK` at the start of a word (GAMEPLAY_MODE_UNKB), including names containing `_UNKNOWN`
+  (GAME_PHASE_UNKNOWN is a placeholder).
 
 Groups: types group by file (repo-relative, forward slashes). Libultra types are one group, "libultra".
 Fields and enum members group by struct or enum name.
@@ -85,7 +86,7 @@ ATTRIBUTE_WORDS: frozenset[str] = frozenset({"__attribute__", "__attribute"})
 
 TYPE_PLACEHOLDER = re.compile(r"Unk_?[0-9A-Fa-f]{4,}|Unk[A-Za-z]*_?[0-9A-Fa-f]{7,}|func_[0-9A-Fa-f]{8}")
 FIELD_PLACEHOLDER = re.compile(r"(?:unk|pad|filler)(?:_?[0-9A-Fa-f]+[A-Za-z0-9_]*)?")
-ENUM_PLACEHOLDER = re.compile(r"(?:^|_)UNK(?!NOWN)[0-9A-Za-z]*")
+ENUM_PLACEHOLDER = re.compile(r"(?:^|_)UNK[0-9A-Za-z]*")
 
 _SCAN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 _DIRECTIVE = re.compile(r"^\s*#\s*(\w+)(.*)$")
@@ -261,7 +262,7 @@ def _summary(kind: str, entries: list[_Entry]) -> dict:
     by_tier = {key: 0 for key in ("high", "medium", "low", "none")}
     groups: dict[str, dict[str, int]] = {}
     for entry in entries:
-        group = groups.setdefault(entry.group, {"total": 0, "named": 0, "unnamed": 0})
+        group = groups.setdefault(entry.group, {"total": 0, "named": 0, "unnamed": 0, "segment_address": 0})
         group["total"] += 1
         if entry.named:
             group["named"] += 1
@@ -276,6 +277,7 @@ def _summary(kind: str, entries: list[_Entry]) -> dict:
         "total": len(entries),
         "named": sum(1 for e in entries if e.named),
         "unnamed": sum(1 for e in entries if not e.named),
+        "segment_address": 0,
         "by_source": by_source,
         "by_tier": by_tier,
         "groups": groups,
@@ -284,7 +286,9 @@ def _summary(kind: str, entries: list[_Entry]) -> dict:
              "named": e.named, "src": e.src, "tier": e.tier}
             for e in entries
         ],
-        "excluding_libultra": {"total": len(game), "named": game_named, "unnamed": len(game) - game_named},
+        "excluding_libultra": {
+            "total": len(game), "named": game_named, "unnamed": len(game) - game_named, "segment_address": 0,
+        },
     }
 
 

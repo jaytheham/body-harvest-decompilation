@@ -29,18 +29,21 @@ Counting rules:
 - Section-relative labels are dropped entirely, from every source: `<name>_(text|data|rodata|bss|sdata|sbss)_<hex>`
   with an optional `_<hex>` suffix (e.g. cseq_rodata_0000, drvrNew_data_0068). They are offsets inside a splat
   section, not globals, so they appear in neither items nor any total.
-- Symbol-file-only entries that no C source or header mentions (any identifier match in the .c/.h text, comments
-  included) stay in `items` and in the `symbol_only` group, but are excluded from the headline total, named, unnamed,
-  by_source, by_tier and excluding_libultra. They are counted in the top-level `symbol_file_only` block instead.
-  A symbol-file entry that C mentions counts in the headline as usual.
+- Every symbol-file-only entry counts in the headline totals like any other item (named, unnamed or
+  segment_address by its name). Those that no C source or header mentions (any identifier match in the .c/.h text,
+  comments included) are also tallied in the top-level `symbol_file_only` block, for information only.
 - Group = top-level directory under src (core, libultra, linker, overlay_gameplay, overlay_level, ...). libultra is
   also reported separately under `excluding_libultra` as the complement. `groups` covers the headline only.
 
-Placeholder (unnamed) names:
-- `D_<8 hex>` with an optional `_<hex>` suffix (splat data placeholders), and the same with an `eu_` prefix
-  (`eu_D_800311D0`, the PAL symbol files' form for an address whose US name is not mapped yet).
-- `jtbl_<hex>` with an optional `_<hex>` suffix (jump tables).
-Anything else is named.
+Buckets: every item is in exactly one of named, unnamed and segment_address, and total = named + unnamed +
+segment_address (top level, each group, excluding_libultra and symbol_file_only). Each item's `bucket` says which.
+- segment_address: `D_<6 or 7 hex>` with an optional `_<hex>` or `_unk` suffix (D_1010C80, D_963A70_2,
+  D_186998_unk). splat
+  names segment addresses this way; they are placeholders, counted apart from the RAM-address ones.
+- unnamed: `D_<8 hex>` with an optional `_<hex>` suffix (splat data placeholders); `eu_D_<6 to 8 hex>` with the same
+  suffix (`eu_D_800311D0`, the PAL symbol files' form for an address whose US name is not mapped yet); and
+  `jtbl_<hex>` with an optional `_<hex>` suffix (jump tables).
+- named: anything else.
 Marker parsing: the `(US <old>)` comment on the declaration line (any line of the statement) gives `old`;
 `(src: TAG, tier)` gives `src` and `tier`; `// new (src: ...)` gives a tag with no old name.
 A named item without a tag is `untagged` / tier `none`.
@@ -59,9 +62,11 @@ from tools.naming_coverage import versions
 
 RE_IDENT = re.compile(r"[A-Za-z_]\w*")
 RE_PLACEHOLDER = re.compile(
-    r"^(?:(?:eu_)?D_[0-9A-Fa-f]{6,8}(?:_[0-9A-F]+)?"
+    r"^(?:D_[0-9A-Fa-f]{8}(?:_[0-9A-F]+)?"
+    r"|eu_D_[0-9A-Fa-f]{6,8}(?:_[0-9A-F]+)?"
     r"|jtbl_[0-9A-F]+(?:_[0-9A-F]+)?)$"
 )
+RE_SEGMENT_ADDRESS = re.compile(r"^D_[0-9A-Fa-f]{6,7}(?:_(?:[0-9A-F]+|unk))?$")
 RE_CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 RE_TRAILING_MACRO = re.compile(r"\s+[A-Z_][A-Z0-9_]*\s*\([^()]*\)\s*$")
 RE_SECTION_LABEL = re.compile(
@@ -76,12 +81,26 @@ C_KEYWORDS = frozenset({"if", "else", "return", "while", "for", "switch", "case"
 SYMBOL_ONLY_GROUP = "symbol_only"
 LIBULTRA_GROUP = "libultra"
 SRC_TAGS = frozenset({"EXE", "TRACE", "GUESS"})
+BUCKETS = ("named", "unnamed", "segment_address")
 TIERS = frozenset({"high", "medium", "low"})
 
 
 def is_placeholder(name: str) -> bool:
-    """Whether a global name is a splat placeholder (unnamed) rather than a reviewed name."""
+    """Whether a global name is an unnamed splat placeholder (D_<8 hex>, eu_D_..., jtbl_...). Segment-address
+    placeholders are not included; see is_segment_address."""
     return RE_PLACEHOLDER.match(name) is not None
+
+
+def is_segment_address(name: str) -> bool:
+    """Whether a global name is a splat segment-address placeholder: D_ with 6 or 7 hex digits (D_1010C80)."""
+    return RE_SEGMENT_ADDRESS.match(name) is not None
+
+
+def bucket_of(name: str) -> str:
+    """The counting bucket of a global name: "segment_address", "unnamed" or "named"."""
+    if is_segment_address(name):
+        return "segment_address"
+    return "unnamed" if is_placeholder(name) else "named"
 
 
 def is_section_label(name: str) -> bool:
@@ -391,9 +410,17 @@ def _symbol_only(root: Path, c_names: set, c_functions: set, version: str = "us"
     return entries
 
 
+def _counts(entries: list) -> dict:
+    """total plus the named, unnamed and segment_address counts of the given items."""
+    counts = {"total": len(entries), **{bucket: 0 for bucket in BUCKETS}}
+    for e in entries:
+        counts[e["bucket"]] += 1
+    return counts
+
+
 def _summarise(entries: list) -> dict:
     """Totals, by_source, by_tier and per-group counts over the given items."""
-    named_items = [e for e in entries if not is_placeholder(e["name"])]
+    named_items = [e for e in entries if e["bucket"] == "named"]
     by_source = {"EXE": 0, "TRACE": 0, "GUESS": 0, "untagged": 0}
     by_tier = {"high": 0, "medium": 0, "low": 0, "none": 0}
     for e in named_items:
@@ -403,26 +430,22 @@ def _summarise(entries: list) -> dict:
         else:
             by_source[e["src"]] = by_source.get(e["src"], 0) + 1
             by_tier[e["tier"] or "none"] += 1
-    groups: dict = {}
+    by_group: dict = {}
     for e in entries:
-        g = groups.setdefault(e["group"], {"total": 0, "named": 0, "unnamed": 0})
-        g["total"] += 1
-        g["named" if not is_placeholder(e["name"]) else "unnamed"] += 1
-    unnamed = sum(1 for e in entries if is_placeholder(e["name"]))
-    return {
-        "total": len(entries), "named": len(entries) - unnamed, "unnamed": unnamed,
-        "by_source": by_source, "by_tier": by_tier, "groups": groups,
-    }
+        by_group.setdefault(e["group"], []).append(e)
+    groups = {name: _counts(members) for name, members in by_group.items()}
+    return {**_counts(entries), "by_source": by_source, "by_tier": by_tier, "groups": groups}
 
 
 def collect(root: Path, version: str = "us") -> dict:
     """Count game globals under `root` (repo root) and return the naming-coverage record for kind "globals".
 
     version is "us" (the default) or "eu" and picks the C files, the version branches and the symbol files read (see
-    the module docstring). The returned dict has keys kind, total, named, unnamed, by_source, by_tier, groups,
-    excluding_libultra, symbol_file_only and items, as defined in the coverage brief. The headline keys exclude
-    symbol-file-only entries (see the module docstring); those are reported under symbol_file_only. Each item is a
-    dict with name, old, group, file, line, named, src and tier. Raises ValueError for an unknown version.
+    the module docstring). The returned dict has keys kind, total, named, unnamed, segment_address, by_source,
+    by_tier, groups, excluding_libultra, symbol_file_only and items, as defined in the coverage brief. Every item
+    counts in the headline; symbol_file_only is an informational tally of the symbol-file entries no C text
+    mentions. Each item is a dict with name, old, group, file, line, named, bucket, src and tier. Raises ValueError
+    for an unknown version.
     """
     root = Path(root)
     versions.check_version(version)
@@ -450,38 +473,23 @@ def collect(root: Path, version: str = "us") -> dict:
             "group": e["group"],
             "file": e["file"],
             "line": e["line"],
-            "named": not is_placeholder(e["name"]),
+            "named": bucket_of(e["name"]) == "named",
+            "bucket": bucket_of(e["name"]),
             "src": e["src"],
             "tier": e["tier"],
         })
-    # A symbol-file-only entry that no C source or header mentions is kept in items and the symbol_only group, but
-    # stays out of the headline; the C-mentioned ones count as usual.
-    unmentioned = {
-        e["name"] for e in symbol_entries if e["name"] not in mentioned and not is_section_label(e["name"])
-    }
-    headline = [i for i in items if i["name"] not in unmentioned]
-    symbol_file_only = [i for i in items if i["name"] in unmentioned]
-    summary = _summarise(headline)
-    libultra_summary = _summarise([i for i in headline if i["group"] != LIBULTRA_GROUP])
-    sfo = _summarise(symbol_file_only)
+    # Every item counts in the headline. The symbol-file entries no C source or header mentions are also tallied
+    # in symbol_file_only, for information.
+    unmentioned = {e["name"] for e in symbol_entries if e["name"] not in mentioned}
+    summary = _summarise(items)
     return {
         "kind": "globals",
-        "total": summary["total"],
-        "named": summary["named"],
-        "unnamed": summary["unnamed"],
+        **{key: summary[key] for key in ("total", *BUCKETS)},
         "by_source": summary["by_source"],
         "by_tier": summary["by_tier"],
         "groups": summary["groups"],
-        "excluding_libultra": {
-            "total": libultra_summary["total"],
-            "named": libultra_summary["named"],
-            "unnamed": libultra_summary["unnamed"],
-        },
-        "symbol_file_only": {
-            "total": sfo["total"],
-            "named": sfo["named"],
-            "unnamed": sfo["unnamed"],
-        },
+        "excluding_libultra": _counts([i for i in items if i["group"] != LIBULTRA_GROUP]),
+        "symbol_file_only": _counts([i for i in items if i["name"] in unmentioned]),
         "items": items,
     }
 

@@ -35,6 +35,9 @@ scanning, so braces inside them are ignored.
 Groups: the first path segment under `src` (`core`, `libultra`, `linker`, `overlay_gameplay`, `overlay_level`).
 `excluding_libultra` counts every item whose group is not `libultra`.
 
+`segment_address` is always 0 (top level, each group and `excluding_libultra`): only globals have segment-address
+placeholders, and the key is kept so every kind's JSON has the same shape.
+
 `eu_marker_lines` counts `// EU func_...` marker lines across the view's C files (every `src/**/*.c` for US, the
 PAL source set for EU), a count of marker lines rather than of functions.
 
@@ -182,7 +185,7 @@ def _tally(items: list) -> dict:
     groups: dict = {}
     named = 0
     for item in items:
-        group = groups.setdefault(item["group"], {"total": 0, "named": 0, "unnamed": 0})
+        group = groups.setdefault(item["group"], {"total": 0, "named": 0, "unnamed": 0, "segment_address": 0})
         group["total"] += 1
         if item["named"]:
             named += 1
@@ -195,6 +198,7 @@ def _tally(items: list) -> dict:
         "total": len(items),
         "named": named,
         "unnamed": len(items) - named,
+        "segment_address": 0,
         "by_source": by_source,
         "by_tier": by_tier,
         "groups": groups,
@@ -206,7 +210,8 @@ def collect(root: Path, version: str = "us") -> dict:
 
     :param root: Repository root containing the `src` directory.
     :param version: "us" (NTSC, the default) or "eu" (PAL); see the module docstring.
-    :returns: Dict with kind, totals, by_source, by_tier, groups, items, excluding_libultra, eu_marker_lines
+    :returns: Dict with kind, totals (segment_address always 0), by_source, by_tier, groups, items,
+        excluding_libultra, eu_marker_lines
         and auto_trace_names.
     :raises ValueError: For an unknown version.
     """
@@ -224,6 +229,7 @@ def collect(root: Path, version: str = "us") -> dict:
         "total": excluded["total"],
         "named": excluded["named"],
         "unnamed": excluded["unnamed"],
+        "segment_address": 0,
     }
     result["eu_marker_lines"] = eu_marker_lines
     result["auto_trace_names"] = sum(1 for item in items if TRACE_NAME_RE.match(item["name"]))

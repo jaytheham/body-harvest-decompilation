@@ -10,7 +10,18 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from tools.naming_coverage.variables import collect, is_placeholder, is_section_label  # noqa: E402
+from tools.naming_coverage.variables import (  # noqa: E402
+    bucket_of,
+    collect,
+    is_placeholder,
+    is_section_label,
+    is_segment_address,
+)
+
+
+def counts(total: int, named: int, unnamed: int, segment_address: int = 0) -> dict:
+    """A count block as the collector writes it."""
+    return {"total": total, "named": named, "unnamed": unnamed, "segment_address": segment_address}
 
 
 class FixtureCase(unittest.TestCase):
@@ -43,9 +54,17 @@ class PlaceholderTests(unittest.TestCase):
         for name in ("D_800431A4", "D_8013E45C_14D40C", "jtbl_80036C8C_3788C"):
             self.assertTrue(is_placeholder(name), name)
 
-    def test_segment_address_placeholders_are_unnamed(self):
-        for name in ("D_1010C80", "D_502D390", "D_8031D0"):
-            self.assertTrue(is_placeholder(name), name)
+    def test_segment_address_placeholders_have_their_own_bucket(self):
+        for name in ("D_1010C80", "D_502D390", "D_8031D0", "D_963A70_2", "D_186998_unk"):
+            self.assertTrue(is_segment_address(name), name)
+            self.assertFalse(is_placeholder(name), name)
+            self.assertEqual(bucket_of(name), "segment_address", name)
+        for name in ("D_800431A4", "D_8013E45C_14D40C", "eu_D_800311D0", "jtbl_80036C8C_3788C"):
+            self.assertFalse(is_segment_address(name), name)
+            self.assertEqual(bucket_of(name), "unnamed", name)
+        for name in ("D_12345", "D_1010C80X", "audioBufferCursor"):
+            self.assertFalse(is_segment_address(name), name)
+            self.assertEqual(bucket_of(name), "named", name)
 
     def test_real_names_are_named(self):
         for name in ("audioBufferCursor", "D_800431A4X", "D_pad", "saveFileBuffer", "P", "func_80070270x"):
@@ -76,8 +95,8 @@ class SectionLabelRuleTests(FixtureCase):
         }
         record = collect(self.build({}, symbols))
         self.assertEqual(sorted(items_by_name(record)), ["dataGlobal"])
-        self.assertEqual(record["symbol_file_only"], {"total": 1, "named": 1, "unnamed": 0})
-        self.assertEqual(record["total"], 0)
+        self.assertEqual(record["symbol_file_only"], counts(1, 1, 0))
+        self.assertEqual(record["total"], 1)
 
     def test_section_label_named_in_c_is_still_dropped(self):
         files = {"src/core/sec.c": "u8 drvrNew_data_0068[4];\ns32 realOne;\n"}
@@ -178,17 +197,48 @@ class CDeclarationTests(FixtureCase):
             "src/overlay_level/greece/o.c": "s32 overlayOne;\n",
         }
         record = collect(self.build(files))
-        self.assertEqual(record["groups"]["core"], {"total": 2, "named": 1, "unnamed": 1})
-        self.assertEqual(record["groups"]["libultra"], {"total": 1, "named": 1, "unnamed": 0})
-        self.assertEqual(record["groups"]["overlay_level"], {"total": 1, "named": 1, "unnamed": 0})
-        self.assertEqual(record["excluding_libultra"], {"total": 3, "named": 2, "unnamed": 1})
+        self.assertEqual(record["groups"]["core"], counts(2, 1, 1))
+        self.assertEqual(record["groups"]["libultra"], counts(1, 1, 0))
+        self.assertEqual(record["groups"]["overlay_level"], counts(1, 1, 0))
+        self.assertEqual(record["excluding_libultra"], counts(3, 2, 1))
         self.assertEqual(record["kind"], "globals")
 
 
-class UnmentionedSymbolRuleTests(FixtureCase):
-    """Rule 2: symbol-file-only entries no C source mentions stay out of the headline."""
+class SegmentAddressRuleTests(FixtureCase):
+    """Rule 1: D_ with 6 or 7 hex digits is a segment-address placeholder, counted in its own bucket."""
 
-    def test_unmentioned_symbols_are_excluded_from_headline_and_libultra_view(self):
+    def test_segment_addresses_are_a_third_bucket_everywhere(self):
+        files = {
+            "src/core/seg.c": "u8 D_1010C80[4];\nu8 D_8031D0;\nu8 D_80031120;\ns32 coreNamed;\n",
+            "src/libultra/l.c": "u8 D_502D390;\n",
+        }
+        symbols = {"symbol_addrs.us.txt": "D_963A70_2 = 0x80100000;\n"}
+        record = collect(self.build(files, symbols))
+        self.assertEqual(
+            {key: record[key] for key in ("total", "named", "unnamed", "segment_address")}, counts(6, 1, 1, 4)
+        )
+        self.assertEqual(record["groups"]["core"], counts(4, 1, 1, 2))
+        self.assertEqual(record["groups"]["libultra"], counts(1, 0, 0, 1))
+        self.assertEqual(record["groups"]["symbol_only"], counts(1, 0, 0, 1))
+        self.assertEqual(record["excluding_libultra"], counts(5, 1, 1, 3))
+        self.assertEqual(record["symbol_file_only"], counts(1, 0, 0, 1))
+        names = items_by_name(record)
+        self.assertEqual(names["D_1010C80"]["bucket"], "segment_address")
+        self.assertFalse(names["D_1010C80"]["named"])
+        self.assertEqual(names["D_80031120"]["bucket"], "unnamed")
+        self.assertEqual(names["coreNamed"]["bucket"], "named")
+        self.assertEqual(sum(record["by_source"].values()), record["named"])
+
+    def test_segment_address_key_is_zero_when_none_exist(self):
+        record = collect(self.build({"src/core/n.c": "s32 plainOne;\n"}))
+        self.assertEqual(record["segment_address"], 0)
+        self.assertEqual(record["groups"]["core"], counts(1, 1, 0))
+
+
+class SymbolFileOnlyRuleTests(FixtureCase):
+    """Rule 2: symbol-file-only entries count in the headline whether or not C mentions them."""
+
+    def test_unmentioned_symbols_count_in_headline_and_libultra_view(self):
         symbols = {
             "symbol_addrs.us.txt": (
                 "cameraViewYaw = 0x80047950; // (US D_80047950)\n"
@@ -197,23 +247,24 @@ class UnmentionedSymbolRuleTests(FixtureCase):
         }
         files = {"src/core/s.c": "u16 queuedDialogueId;\n"}
         record = collect(self.build(files, symbols))
-        self.assertEqual(record["total"], 1)
-        self.assertEqual(record["named"], 1)
-        self.assertEqual(record["unnamed"], 0)
-        self.assertEqual(record["by_source"]["untagged"], 1)
-        self.assertEqual(record["excluding_libultra"], {"total": 1, "named": 1, "unnamed": 0})
-        self.assertNotIn("symbol_only", record["groups"])
-        self.assertEqual(record["symbol_file_only"], {"total": 2, "named": 1, "unnamed": 1})
+        self.assertEqual(record["total"], 3)
+        self.assertEqual(record["named"], 2)
+        self.assertEqual(record["unnamed"], 1)
+        self.assertEqual(record["by_source"]["untagged"], 2)
+        self.assertEqual(record["excluding_libultra"], counts(3, 2, 1))
+        self.assertEqual(record["groups"]["symbol_only"], counts(2, 1, 1))
+        self.assertEqual(record["symbol_file_only"], counts(2, 1, 1))
         names = items_by_name(record)
         self.assertEqual(names["cameraViewYaw"]["group"], "symbol_only")
         self.assertEqual(names["cameraViewYaw"]["old"], "D_80047950")
         self.assertEqual(names["D_8004D1B2"]["group"], "symbol_only")
 
-    def test_unmentioned_symbol_in_undefined_syms_is_symbol_file_only(self):
+    def test_unmentioned_symbol_in_undefined_syms_counts(self):
         symbols = {"undefined_syms.us.txt": "armourTable = 0x80147090; /* (US D_80147090_156040) */\n"}
         record = collect(self.build({}, symbols))
-        self.assertEqual(record["total"], 0)
-        self.assertEqual(record["symbol_file_only"], {"total": 1, "named": 1, "unnamed": 0})
+        self.assertEqual(record["total"], 1)
+        self.assertEqual(record["named"], 1)
+        self.assertEqual(record["symbol_file_only"], counts(1, 1, 0))
         item = items_by_name(record)["armourTable"]
         self.assertEqual(item["file"], "undefined_syms.us.txt")
         self.assertEqual(item["old"], "D_80147090_156040")
@@ -225,9 +276,9 @@ class UnmentionedSymbolRuleTests(FixtureCase):
         record = collect(self.build(files, symbols))
         self.assertEqual(record["total"], 2)
         self.assertEqual(record["named"], 2)
-        self.assertEqual(record["groups"]["symbol_only"], {"total": 1, "named": 1, "unnamed": 0})
-        self.assertEqual(record["symbol_file_only"], {"total": 0, "named": 0, "unnamed": 0})
-        self.assertEqual(record["excluding_libultra"], {"total": 2, "named": 2, "unnamed": 0})
+        self.assertEqual(record["groups"]["symbol_only"], counts(1, 1, 0))
+        self.assertEqual(record["symbol_file_only"], counts(0, 0, 0))
+        self.assertEqual(record["excluding_libultra"], counts(2, 2, 0))
 
     def test_c_defined_symbol_is_not_double_counted(self):
         symbols = {"symbol_addrs.us.txt": "queuedDialogueId = 0x80034480;\n"}
@@ -298,8 +349,8 @@ class EuViewTests(FixtureCase):
     def test_eu_totals_and_shape(self):
         root = self.build_eu()
         eu = collect(root, "eu")
-        self.assertEqual((eu["total"], eu["named"], eu["unnamed"]), (4, 3, 1))
-        self.assertEqual(eu["symbol_file_only"], {"total": 2, "named": 1, "unnamed": 1})
+        self.assertEqual((eu["total"], eu["named"], eu["unnamed"], eu["segment_address"]), (6, 4, 2, 0))
+        self.assertEqual(eu["symbol_file_only"], counts(2, 1, 1))
         self.assertEqual(set(eu), set(collect(root)))
 
     def test_eu_placeholder_prefix(self):
@@ -314,7 +365,8 @@ class RealRepoTests(unittest.TestCase):
         record = collect(REPO_ROOT, "eu")
         self.assertGreater(record["total"], 0)
         self.assertGreater(record["named"], 0)
-        self.assertEqual(record["total"], record["named"] + record["unnamed"])
+        self.assertEqual(record["total"], record["named"] + record["unnamed"] + record["segment_address"])
+        self.assertEqual(record["total"], len(record["items"]))
         self.assertEqual(sum(record["by_source"].values()), record["named"])
         self.assertEqual(sum(g["total"] for g in record["groups"].values()), record["total"])
 
@@ -323,12 +375,14 @@ class RealRepoTests(unittest.TestCase):
         self.assertGreater(record["total"], 0)
         self.assertGreater(record["named"], 0)
         self.assertGreater(record["unnamed"], 0)
-        self.assertEqual(record["total"], record["named"] + record["unnamed"])
+        self.assertGreater(record["segment_address"], 0)
+        self.assertEqual(record["total"], record["named"] + record["unnamed"] + record["segment_address"])
+        self.assertEqual(record["total"], len(record["items"]))
         self.assertEqual(sum(record["by_source"].values()), record["named"])
         self.assertEqual(sum(record["by_tier"].values()), record["named"])
         self.assertEqual(sum(g["total"] for g in record["groups"].values()), record["total"])
         sfo = record["symbol_file_only"]
-        self.assertEqual(sfo["total"], sfo["named"] + sfo["unnamed"])
+        self.assertEqual(sfo["total"], sfo["named"] + sfo["unnamed"] + sfo["segment_address"])
         self.assertFalse(any(is_section_label(i["name"]) for i in record["items"]))
 
 

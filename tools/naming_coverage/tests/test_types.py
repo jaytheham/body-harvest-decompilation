@@ -11,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from tools.naming_coverage import type_names as nc  # noqa: E402
+from tools.naming_coverage import types as nc  # noqa: E402
 
 
 def _write(root: Path, rel: str, text: str) -> None:
@@ -111,8 +111,10 @@ class TypesTest(unittest.TestCase):
         self.assertEqual(members["MODE_NONE"]["old"], "MODE_UNK0")
         self.assertFalse(members["MODE_UNK1"]["named"])
         self.assertEqual(members["MODE_RUN"]["src"], "EXE")
-        self.assertTrue(members["MODE_UNKNOWN"]["named"])
-        self.assertEqual(result["enum_members"]["groups"]["Mode"], {"total": 4, "named": 3, "unnamed": 1})
+        self.assertFalse(members["MODE_UNKNOWN"]["named"])
+        self.assertEqual(result["enum_members"]["groups"]["Mode"],
+                         {"total": 4, "named": 2, "unnamed": 2, "segment_address": 0})
+        self.assertEqual(result["enum_members"]["segment_address"], 0)
         mode = _items(result["types"])["Mode"]
         self.assertEqual((mode["src"], mode["tier"], mode["old"]), ("GUESS", "high", None))
 
@@ -183,9 +185,11 @@ class TypesTest(unittest.TestCase):
         _write(self.root, "include/game.h", "typedef struct G { s16 unk0; } G;\n")
         result = nc.collect(self.root)
         self.assertEqual(result["types"]["groups"]["libultra"]["total"], 1)
-        self.assertEqual(result["types"]["excluding_libultra"], {"total": 1, "named": 1, "unnamed": 0})
+        self.assertEqual(result["types"]["excluding_libultra"],
+                         {"total": 1, "named": 1, "unnamed": 0, "segment_address": 0})
         self.assertEqual(result["fields"]["total"], 2)
-        self.assertEqual(result["fields"]["excluding_libultra"], {"total": 1, "named": 0, "unnamed": 1})
+        self.assertEqual(result["fields"]["excluding_libultra"],
+                         {"total": 1, "named": 0, "unnamed": 1, "segment_address": 0})
 
     def test_placeholder_patterns(self) -> None:
         self.assertIsNotNone(nc.TYPE_PLACEHOLDER.search("Unk_8013D91C"))
@@ -196,7 +200,8 @@ class TypesTest(unittest.TestCase):
             self.assertIsNotNone(nc.FIELD_PLACEHOLDER.fullmatch(name), name)
         for name in ("padState", "unkValues", "x"):
             self.assertIsNone(nc.FIELD_PLACEHOLDER.fullmatch(name), name)
-        self.assertIsNone(nc.ENUM_PLACEHOLDER.search("GAME_PHASE_UNKNOWN"))
+        self.assertIsNotNone(nc.ENUM_PLACEHOLDER.search("GAME_PHASE_UNKNOWN"))
+        self.assertIsNotNone(nc.ENUM_PLACEHOLDER.search("GAMEPLAY_MODE_UNKB"))
         self.assertIsNone(nc.ENUM_PLACEHOLDER.search("GAME_PHASE_RUNNING"))
 
 

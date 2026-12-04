@@ -3,8 +3,10 @@
 
 Counts functions, globals, types, struct fields and enum members that still carry a placeholder (func_..., D_...,
 Unk..., unk.., *_UNK..) against those with a real name, and splits the named ones by the source tag and confidence
-of their marker (docs/naming-conventions.md). The counting lives in tools/naming_coverage/. --version eu counts
-what the PAL build compiles (tools/naming_coverage/versions.py); the JSON has the same shape for both versions.
+of their marker (docs/naming-conventions.md). Globals named D_ plus 6 or 7 hex digits are splat segment-address
+placeholders and are counted in their own segment_address bucket; every kind carries the key (0 outside globals).
+The counting lives in tools/naming_coverage/. --version eu counts what the PAL build compiles
+(tools/naming_coverage/versions.py); the JSON has the same shape for both versions.
 
 Usage:
   python3 tools/naming_report.py [--version {us,eu}]   print a summary table
@@ -21,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools.naming_coverage import functions, type_names, variables  # noqa: E402
+from tools.naming_coverage import functions, types, variables  # noqa: E402
 
 KINDS = ("functions", "globals", "types", "fields", "enum_members")
 
@@ -29,7 +31,7 @@ KINDS = ("functions", "globals", "types", "fields", "enum_members")
 def collect_all(root: Path, version: str = "us") -> dict:
     """Run every collector for one build view ("us" or "eu") and return {kind: result} in KINDS order."""
     found = {"functions": functions.collect(root, version), "globals": variables.collect(root, version)}
-    found.update(type_names.collect(root, version))
+    found.update(types.collect(root, version))
     return {kind: found[kind] for kind in KINDS}
 
 
@@ -54,14 +56,16 @@ def percent(part: int, whole: int) -> str:
 
 def summary(results: dict) -> str:
     """A plain-text table of the headline numbers."""
-    header = f"{'kind':<14}{'total':>8}{'named':>8}{'unnamed':>9}{'named %':>9}   game only (no libultra)   sources"
+    header = (f"{'kind':<14}{'total':>8}{'named':>8}{'seg addr':>9}{'unnamed':>9}{'named %':>9}"
+              "   game only (no libultra)   sources")
     lines = [header, "-" * len(header)]
     for kind, result in results.items():
         game = result.get("excluding_libultra")
         game_text = f"{game['named']}/{game['total']} {percent(game['named'], game['total'])}" if game else "-"
         sources = " ".join(f"{name}={count}" for name, count in result["by_source"].items() if count)
-        lines.append(f"{kind:<14}{result['total']:>8}{result['named']:>8}{result['unnamed']:>9}"
-                     f"{percent(result['named'], result['total']):>9}   {game_text:<24}  {sources}")
+        lines.append(f"{kind:<14}{result['total']:>8}{result['named']:>8}{result.get('segment_address', 0):>9}"
+                     f"{result['unnamed']:>9}{percent(result['named'], result['total']):>9}   {game_text:<24}"
+                     f"  {sources}")
     return "\n".join(lines)
 
 

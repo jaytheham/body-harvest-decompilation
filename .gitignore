@@ -40,3 +40,5 @@ asm_pattern_index.json
 pah.conf
 .tmp_us_probe/
 function-inventory.json
+docs/naming.json
+docs/naming.eu.json

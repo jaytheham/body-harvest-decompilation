@@ -205,7 +205,10 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
   color: var(--text-muted); font-size: 11px; margin-top: 5px;
 }
 .naming-count { color: var(--text); font-family: "Courier New", monospace; }
-.naming-note { color: var(--text-muted); font-size: 11px; margin-top: 10px; }
+/* Segment-address placeholders: a hatched, lighter green slice after the named slice */
+.seg-bar .bar-segment-address {
+  background: repeating-linear-gradient(135deg, rgba(120,220,120,0.75) 0 2px, rgba(40,168,40,0.25) 2px 4px);
+}
 
 /* Chart */
 .chart-wrap { position: relative; height: 240px; }

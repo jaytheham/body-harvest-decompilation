@@ -43,14 +43,17 @@ function countSplit(counts, order) {
 }
 
 /**
- * Renders one kind row: named / total with a bar, game-only figure, source and confidence split.
+ * Renders one kind row: named / total and the segment-address count, a bar with the named slice followed by a
+ * hatched segment-address slice, the game-only figure, and the source and confidence split.
  * @param {string} kind - Kind key, e.g. 'functions'.
  * @param {object} k - Kind block from the JSON.
  * @returns {string} HTML fragment.
  */
 function renderKindRow(kind, k) {
   const label = KIND_LABELS[kind] || kind;
+  const segmentAddress = k.segment_address ?? 0;
   const namedPct = pct(k.named, k.total);
+  const segmentPct = pct(segmentAddress, k.total);
   const game = k.excluding_libultra;
   const gameSplit = game
     ? `<span>Game only ${fmt(pct(game.named, game.total))} ` +
@@ -60,10 +63,13 @@ function renderKindRow(kind, k) {
     <div class="seg-row">
       <div class="seg-header">
         <span class="seg-name">${label}</span>
-        <span class="seg-pct">${fmt(namedPct)} named &middot; ${k.named}/${k.total}</span>
+        <span class="seg-pct">
+          ${fmt(namedPct)} named &middot; ${k.named}/${k.total} &middot; segment address ${segmentAddress}
+        </span>
       </div>
       <div class="seg-bar">
         <div class="bar-matched" style="width:${namedPct}%"></div>
+        <div class="bar-segment-address" style="width:${segmentPct}%"></div>
       </div>
       <div class="naming-split">
         ${gameSplit}
@@ -83,11 +89,6 @@ export function renderNaming(n) {
     .filter((kind) => n.kinds[kind])
     .map((kind) => renderKindRow(kind, n.kinds[kind]))
     .join('');
-  const sfo = n.kinds.globals && n.kinds.globals.symbol_file_only;
-  const footnote = sfo
-    ? `<div class="naming-note">Globals: ${sfo.total} symbol-file-only entries (${sfo.named} named) ` +
-      `are not included in the figures above.</div>`
-    : '';
   const version = (n.version || 'us').toUpperCase();
   const updated = n.generated ? new Date(n.generated).toLocaleString() : 'unknown';
   return `
@@ -97,6 +98,5 @@ export function renderNaming(n) {
         ${version} build &middot; Commit ${n.commit || 'unknown'} &middot; Updated ${updated}
       </div>
       ${rows}
-      ${footnote}
     </div>`;
 }
