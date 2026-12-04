@@ -523,7 +523,7 @@ void SetupFrontendCamera(void) {
 
 // AI - Copies a frontend camera entry's position/rotation into the active playback camera state
 void func_8007EE0C_4F2BC(FrontendCamEntry* arg0) {
-	if (!D_80094938) {
+	if (!D_80094938_64DE8) {
 		((FrontendCamState*)frontendCamState)->unk10 = *(Vec3f*)&arg0->unk0;
 		((FrontendCamState*)frontendCamState)->unk1C = *(Vec3f*)&arg0->unkC;
 		((FrontendCamState*)frontendCamState)->unk34 = arg0->unk18;

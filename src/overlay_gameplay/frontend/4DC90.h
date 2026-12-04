@@ -39,7 +39,7 @@ void FreeAnimationBuffer(FrontendStreamSlot* arg0);
 void func_80080F8C_5143C(AnimChannelState* arg0, s16* arg1, s32 arg2);
 void func_8007EBB0_4F060(void);
 
-extern s32 D_80094938;
+extern s32 D_80094938_64DE8;
 extern f32 D_80094950_64E00;
 extern f32 D_80094950[1];
 extern f32 D_80094954_64E04;

@@ -108,7 +108,6 @@ extern Unk80052B40 D_80094AAC_64F5C;
 extern u32 D_80094AB4_64F64;
 extern u32 D_80094AB8_64F68;
 extern u32 D_80094ABC_64F6C;
-extern u8 D_800AA640[];
 extern EffectParticleConfig D_800AA694[];
 extern u8 D_800AA724[][4];
 extern u8* D_800AA76C[];

@@ -150,7 +150,6 @@ D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
 D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
 currentFrontendState = D_800946DC_64B8C; /* 0x800946DC */
 D_80094900 = D_80094900_64DB0; /* 0x80094900 */
-D_80094938 = D_80094938_64DE8; /* 0x80094938 */
 D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80094950 */
 D_8009499C = D_8009499C_64E4C; /* 0x8009499C */
 D_800949BC_64E6C = D_8009499C_64E4C + 0x20; /* 0x800949BC */
@@ -163,7 +162,6 @@ D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E8DC */
 D_800A4F28_18CFE8 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x168; /* 0x800A4F28 */
 D_800A4F30_18CFF0 = ALIGN(overlay_gameplay_inside_167C90_c_rodata, 0x10) + 0x170; /* 0x800A4F30 */
 D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
-D_800AA640 = D_800AA640_7AAF0; /* 0x800AA640 */
 D_800AA694 = D_800AA640_7AAF0 + 0x54; /* 0x800AA694 */
 D_800AA724 = D_800AA640_7AAF0 + 0xE4; /* 0x800AA724 */
 D_800AA76C = D_800AA640_7AAF0 + 0x12C; /* 0x800AA76C */
@@ -290,12 +288,8 @@ sins_data_07FE = libultra_sins_c + 0x7FE; /* 0x8003560E */
 
 /* Hardware state. */
 osViClock = D_80035618_36218;
-__OSGlobalIntMask = D_80035620_36220;
 
 /* libultra thread and envelope state. */
-__osRunQueue = D_800363A8_36FA8;
-__osActiveQueue = D_800363AC_36FAC;
-__osRunningThread = D_800363B0_36FB0;
 env_data_00FE = libultra_synallocfx_c + 0xFE; /* 0x8003666E */
 
 __osRcpImTable = D_80039C40_3A840;
