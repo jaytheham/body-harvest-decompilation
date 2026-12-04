@@ -110,7 +110,6 @@ extern f32 D_800323BC_32FBC[];
 extern f32 D_80032430_33030[];
 extern f32 D_80032A78_33678[];
 extern VehicleAudioSpec D_800330B0_33CB0[][21];
-#define D_80033A74_34674 ((s16 *)((u8 *)D_800330B0_33CB0 + 0x9C4))
 extern s16 D_80033A88_34688[][16];
 extern s16 D_80033B28_34728[];
 extern s16 D_80033B4C_3474C;

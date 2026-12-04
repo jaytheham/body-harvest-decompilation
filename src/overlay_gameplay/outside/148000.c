@@ -581,7 +581,7 @@ void func_8013B054_14A004(void) {
 	}
 
 	if (D_80052B34 == D_8013FD78_14ED28) {
-		D_801601D8 = D_80140D17_14FCC7[vehicleTypes[D_80052B34->typeIndex].weapon1];
+		D_801601D8 = ((u8 *)D_80140D10_14FCC0.values)[vehicleTypes[D_80052B34->typeIndex].weapon1 + 7];
 	} else {
 		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}

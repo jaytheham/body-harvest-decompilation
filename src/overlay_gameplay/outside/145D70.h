@@ -14,7 +14,6 @@ void func_80139020_147FD0(s16 arg0);
 
 extern Struct_80140D00 D_80140D00_14FCB0;
 extern Struct_80140D10 D_80140D10_14FCC0;
-#define D_80140D17_14FCC7 ((u8 *)&D_80140D10_14FCC0 + 0x7)
 extern u8 D_80140D30_14FCE0[16];
 
 #endif
