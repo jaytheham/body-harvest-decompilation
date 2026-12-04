@@ -284,6 +284,10 @@ segments:
       - [0x3A7D0, .rodata, libultra/align]
       - [0x3A7E0, .rodata, libultra/rotateRPY]
       - [0x3A7F0, .rodata, libultra/exceptasm_data]
+      # __osException's interrupt dispatch table, generated so its entries are labels in exceptasm.s
+      # (C would have to put a table of pointers in .data).
+      - [0x3A810, rodata, libultra/exceptasm_jtbl]
+      - [0x3A840, .rodata, libultra/exceptasm_rodata]
       - [0x3A8C0, .rodata, libultra/drvrNew]
       - [0x3A8E0, .rodata, libultra/resample]
       - [0x3A920, .rodata, libultra/env]
