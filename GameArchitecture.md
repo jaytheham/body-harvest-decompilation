@@ -6,14 +6,14 @@
    code into RAM and transfer control to its entry point. The game-side trace
    starts at [func_80000400_1000](src/core/entry.s): it clears the initial BSS
    region, sets the stack pointer, and jumps to
-   [func_8000EF10_FB10](src/core/FD80.c).
-2. `func_8000EF10_FB10` clears the remaining working-memory region, calls
+   [BootGame](src/core/FD80.c).
+2. `BootGame` clears the remaining working-memory region, calls
    `osInitialize`, then creates and starts thread 1 at
    [func_8000EFB8_FBB8](src/core/FD80.c), initially at priority 10.
 3. Thread 1 clears the framebuffer, creates the libultra VI manager, selects a
    TV-system-dependent video mode, and sets the initial framebuffer. It creates
    three application threads, initializes their message queues through
-   [func_8000F218_FE18](src/core/FD80.c), and creates the PI manager for ROM DMA.
+   [CreateMessageQueues](src/core/FD80.c), and creates the PI manager for ROM DMA.
 4. Thread 1 starts thread 6, whose entry point is
    [func_8000F6B0_102B0](src/core/FD80.c), then threads 7 and 3. Finally it lowers
    its own priority to zero and spins forever as the idle thread. Since it was
@@ -53,7 +53,7 @@ this same thread. The outdoor entry point
 [doOutsideGameplayLoop](src/overlay_gameplay/outside/7F220.c) for arguments 7 or 8.
 
 Additional thread 8 instances are temporary loading workers, created through
-[func_8000F190_FD90](src/core/FD80.c), rather than a permanent per-frame loop.
+[StartLoadingThread](src/core/FD80.c), rather than a permanent per-frame loop.
 
 ## Gameplay loop
 
@@ -112,7 +112,7 @@ sequenceDiagram
 2. **Wake gameplay:** Thread 6 sends to `D_8006A8D0`, then blocks waiting on
    `D_8006A8B0`. The active frontend/gameplay loop consumes the begin-frame
    message. Common frontend rendering uses
-   [func_800050C4_5CC4](src/core/53F0.c) to wait and initialize drawing state;
+   [BeginDisplayList](src/core/53F0.c) to wait and initialize drawing state;
    the outdoor loop waits directly on the same queue.
 3. **Update and draw:** In outdoor gameplay,
    [doOutsideGameplayLoop](src/overlay_gameplay/outside/7F220.c) processes input
@@ -125,7 +125,7 @@ sequenceDiagram
 4. **Return the frame:** The outdoor loop finishes its display lists and sends
    to `D_8006A8B0`, then eventually waits for the next begin-frame message.
    Other rendering loops commonly use
-   [func_8000505C_5C5C](src/core/53F0.c) to end the display list and send the
+   [EndAndSubmitDisplayList](src/core/53F0.c) to end the display list and send the
    same completion message. This means CPU preparation is finished, not that
    the RCP has rendered the frame.
 5. **Submit rendering:** Thread 6 resumes, records CPU frame-generation time,

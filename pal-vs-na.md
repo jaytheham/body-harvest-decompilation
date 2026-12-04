@@ -25,7 +25,7 @@ shift map `tools/pal_us_diff.py` derives; see `docs/pal-na-diff.txt`):
 | NTSC range | PAL offset |
 |---|---|
 | `0x001000`-`0x0079DC` | same offsets |
-| `0x0079DC`-`0x007DD8` | `func_80006DDC_79DC`, rewritten: 1020 bytes in NTSC, 1076 in PAL |
+| `0x0079DC`-`0x007DD8` | `LoadAndPlayLevels`, rewritten: 1020 bytes in NTSC, 1076 in PAL |
 | `0x007DD8`-`0x00AD54` | NTSC + 0x38 |
 | `0x00AD54`-`0x00AD60` | nop padding at the end of the `core/53F0` unit: 12 bytes in NTSC, 4 in PAL |
 | `0x00AD60` onward | NTSC + 0x30 |
@@ -102,7 +102,7 @@ core functions (185624 bytes, alignment padding excluded), as written to
 **99.45% of core code bytes are reusable from NTSC.** The `SHAPE` bucket is
 dominated by ordinary address relocation, not by logic changes.
 
-The one `DIFF` function is `func_80006DDC_79DC`, at `0x79DC` in both ROMs. It is
+The one `DIFF` function is `LoadAndPlayLevels`, at `0x79DC` in both ROMs. It is
 1020 bytes in NTSC and 1076 in PAL, and 236 of its 255 NTSC words differ at the
 same offset, starting with its first instruction (the stack frame size), so it
 is different code and not a recompilation of the same source. Its extra 0x38
@@ -126,7 +126,7 @@ The reason to bother: for a `SHAPE` function the opcodes match and only the
 immediates differ, which is ordinary relocation, and relocation lives in
 `bh.<version>.ld` rather than in the C. So one C body plus each version's own
 linker should produce version-correct output for both. Only
-`func_80006DDC_79DC` genuinely needs a PAL-specific body.
+`LoadAndPlayLevels` genuinely needs a PAL-specific body.
 
 Both ROMs use the C source tree under `src/`. Version conditionals select
 the code and data that differ between them.
@@ -250,7 +250,7 @@ What it needed beyond the steps above, all inside version conditionals so that t
   `build/bh.us.elf`). A name that merely encodes an address is a PAL label, and mapping it pins the label to the wrong address
   (two jump-table labels were first pinned that way and linked to 0xB64 past their place).
 - **A PAL function whose auto-name equals the NTSC name of another function** (`func_80070970_40E20` is the PAL name of the
-  function that NTSC calls `func_80070940_40DF0`) must be given its NTSC name with a `NAME` line. Otherwise the pin for the NTSC
+  function that NTSC calls `RemoveAllInterfaceItems`) must be given its NTSC name with a `NAME` line. Otherwise the pin for the NTSC
   meaning wins silently and a `jal` lands 0x30 away. `tools/gen_eu_symbol_collisions.py` leaves functions alone on purpose.
 - **A label tag in the overlay range needs `// rom:0x...`** or splat does not apply it (the generator writes it now); without it a
   PAL label and a shared-C symbol of the same name are both defined (`multiple definition`).
@@ -286,7 +286,7 @@ assembly of the version it is building:
 #ifdef NON_MATCHING
 /* C body */
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/core/E830/func_8000E53C_F13C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/core/E830/DrawFramebufferTransition.s")
 #endif
 ```
 
@@ -349,7 +349,7 @@ assembly of the version it is building:
   build through the mapping above), so a build needs only its own extraction:
   US works without `asm.eu/`, EU without `asm/`.
 - The blocks that are still version-specific (hand-written jump tables, the
-  data tables of `loader.c` and `10A20.c`, and `func_80006DDC_79DC` below) end
+  data tables of `loader.c` and `10A20.c`, and `LoadAndPlayLevels` below) end
   in an `#error`, so a compile that defines neither `VERSION_US` nor
   `VERSION_EU` stops at the preprocessor. IDO only warns on `#error` and still
   writes the object, so `tools/native_build.py` instead fails unless its C flags
@@ -358,7 +358,7 @@ assembly of the version it is building:
 
 Six files hold unmatched functions: `1050.c` (13 functions), `53F0.c` (12),
 `AD60.c` (8), `17EE0.c` (3), `1B060.c` (1) and `E830.c` (1), 38 pragmas in all,
-each named once. One more pragma sits in `53F0.c`: `func_80006DDC_79DC` is the
+each named once. One more pragma sits in `53F0.c`: `LoadAndPlayLevels` is the
 one function that really differs in PAL, so its NA C body sits under
 `#if defined(VERSION_US)` and its pragma under `#elif defined(VERSION_EU)`; NA
 compiles it from C and EU from assembly. That pragma also names `asm/nonmatchings/core/`, which
@@ -401,7 +401,7 @@ method:
   that the shared file now supersedes, and `PROBLEM` marks anything it could not
   place. Addresses were read off the instruction words of both versions, not off
   EU's names. A pair whose instruction counts differ was a `PROBLEM`; that is
-  how `func_80006DDC_79DC` showed up.
+  how `LoadAndPlayLevels` showed up.
 - `share_core_file.py <File> [--jtbl-shift SHIFT] [--pal-only FUNCTION]` did the
   mechanical conversion. With the NA source staying in `src/core/` and every
   pragma keeping its `asm/nonmatchings/core/<File>/` form (no `#if` is added),
@@ -432,7 +432,7 @@ body uses must already stand at its EU address in `symbol_addrs.eu.txt` or
 `undefined_syms.eu.txt`; a name that does not either fails to link or binds to
 the wrong address (see "Symbol renames (eu_ collisions)" in
 `docs/eu-port-notes.md`). The one block that cannot be collapsed this way is
-`func_80006DDC_79DC`, whose NA body and EU assembly are different code.
+`LoadAndPlayLevels`, whose NA body and EU assembly are different code.
 
 ## Open, not verified
 
@@ -440,8 +440,8 @@ the wrong address (see "Symbol renames (eu_ collisions)" in
   reported header and boot 99.4% identical and the non-frontend overlays
   91.8-98.8% identical word-for-word. Not recomputed in this pass; the tool
   covers core only.
-- **`func_80006DDC_79DC` is auto-named on both sides**, so the "largely
-  rewritten" attribution rests on byte comparison rather than a name match.
+- **`LoadAndPlayLevels` (`func_80006DDC_79DC`) had only its placeholder name on both sides** when this was
+  measured, so the "largely rewritten" attribution rests on byte comparison rather than a name match.
 
 ## Naming PAL functions
 
