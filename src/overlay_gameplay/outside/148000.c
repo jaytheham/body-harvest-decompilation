@@ -54,10 +54,10 @@ void func_80139050_148000(void) {
 }
 
 void func_801390F4_1480A4(s16 arg0) {
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		D_80047948 = arg0 - 1;
 	}
-	vehicleTypes[D_80052B34->unk1A].weapon1 = D_80031424[arg0];
+	vehicleTypes[D_80052B34->typeIndex].weapon1 = D_80031424[arg0];
 }
 
 // update ammo counts, arg0 = ammo type, arg1 = amount
@@ -226,7 +226,7 @@ void func_801396A8_148658(s32 arg0) {
 	func_801394DC_14848C();
 	func_8013A1CC_14917C();
 	
-	if (!(vehicleTypes[arg0].unk4C & 0x04000000)) {
+	if (!(vehicleTypes[arg0].typeFlags & 0x04000000)) {
 		D_801601D0 = D_801601D4;
 	}
 	func_8013B004_149FB4();
@@ -241,9 +241,9 @@ void func_80139778_148728(void) {
 	VehicleType *temp_v0;
 	
 	D_801601D4 = D_801601D0;
-	D_80031424[11] = (s32) vehicleTypes[D_80052B34->unk1A].weapon1;
-	D_80031424[12] = (s32) vehicleTypes[D_80052B34->unk1A].weapon2;
-	temp_v1 = D_80052B34->unk1A;
+	D_80031424[11] = (s32) vehicleTypes[D_80052B34->typeIndex].weapon1;
+	D_80031424[12] = (s32) vehicleTypes[D_80052B34->typeIndex].weapon2;
+	temp_v1 = D_80052B34->typeIndex;
 	if (temp_v1 == 0x13) {
 		func_80139460_148410();
 		func_801391DC_14818C(0xD, -0x8000);
@@ -254,16 +254,16 @@ void func_80139778_148728(void) {
 		func_8013A1CC_14917C();
 	} else {
 		temp_v0 = &vehicleTypes[temp_v1];
-		if (!(temp_v0->unk4C & 0x04000000)) {
+		if (!(temp_v0->typeFlags & 0x04000000)) {
 			osSyncPrintf("Give vehicle its weapon %d\n", temp_v0->weapon1);
 			func_80139460_148410();
 			if (D_80031424[11]) {
 				func_801391DC_14818C(0xB, -0x8000);
-				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->unk1A != 8))) {
+				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->typeIndex != 8))) {
 					func_801391DC_14818C(0xC, -0x8000);
 				}
 
-				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->unk1A == 6) && !func_8000726C_7E6C(1)) {
+				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 6) && !func_8000726C_7E6C(1)) {
 					D_80048156 = 0;
 				}
 			}
@@ -284,7 +284,7 @@ s16 GetHudWeaponAmmo(u8 arg0) {
 
 // Initialize ammunition? guess_initInventory ?
 void func_80139984_148934(void) {
-	if (D_80047F98 == 0) {
+	if (beaconsDeployed == 0) {
 		D_80048140[0] = 0;
 		D_80048140[1] = 0;
 		D_80048140[2] = -0x8000;
@@ -316,7 +316,7 @@ void func_80139984_148934(void) {
 		func_801391DC_14818C(3, 0xA); // 10 shotgun ammo
 		func_801391DC_14818C(5, 0x64); // 100 machine gun
 		func_801391DC_14818C(6, 5); // 5 rockets
-		if (D_80052ACD & 0x10) { // not sure what sets this flag but would give various alpha1 ammo
+		if (gameInfoFlags & 0x10) { // not sure what sets this flag but would give various alpha1 ammo
 			func_800A8E18_B7DC8(0x15);
 			func_800A8E18_B7DC8(0x15);
 			func_800A8E18_B7DC8(0x19);
@@ -325,7 +325,7 @@ void func_80139984_148934(void) {
 			func_800A8E18_B7DC8(0x18);
 		}
 	}
-	if (D_80052ACD & D_80052ACD_FLAG_CHEAT_SNUFFLE) {
+	if (gameInfoFlags & D_80052ACD_FLAG_CHEAT_SNUFFLE) {
 		D_80031424[2] = 0xD;
 		D_80031424[3] = 0xF;
 		D_80031424[4] = 0xB;
@@ -396,7 +396,7 @@ void func_80139D58_148D08(void)
 	s32 i;
 
 	D_801601CC = 0;
-	if (D_80052B34->unk1A == 0x13)
+	if (D_80052B34->typeIndex == 0x13)
 	{
 		for (i = 0; i < 7; i++)
 		{
@@ -407,7 +407,7 @@ void func_80139D58_148D08(void)
 			}
 		}
 	}
-	if (vehicleTypes[D_80052B34->unk1A].unk4C & 0x04000000)
+	if (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x04000000)
 	{
 		for (i = 0; i < 7; i++)
 		{
@@ -432,7 +432,7 @@ void func_80139D58_148D08(void)
 }
 
 void func_8013A1CC_14917C(void) {
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		func_80139BF8_148BA8();
 	} else {
 		func_80139D58_148D08();
@@ -442,15 +442,15 @@ void func_8013A1CC_14917C(void) {
 
 void func_8013A218_1491C8(s16 arg0, s16 arg1, u8 arg2)
 {
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(&D_1009C70[arg2 << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(D_8005BB2C++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_1009C70[arg2 << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+	gDPPipeSync(displayListCursor++);
 
-	gSPTextureRectangle(D_8005BB2C++, MAX((s16)(arg0 << 2), 0), MAX((s16)(arg1 * 4), 0),
+	gSPTextureRectangle(displayListCursor++, MAX((s16)(arg0 << 2), 0), MAX((s16)(arg1 * 4), 0),
 						MAX((s16)((arg0 + 8) << 2), 0), MAX((s16)((arg1 + 8) << 2), 0), G_TX_RENDERTILE,
 						-(((s16)(arg0 << 2) < 0) ? MIN((((s16)(arg0 << 2) << 11) >> 7), 0) : 0),
 						-(((arg1 * 4) < 0) ? MIN((((s16)(arg1 * 4)) << 11) >> 7, 0) : 0),
 						0x0800, 0x0800);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 }
 
 void func_8013A4C8_149478(s16 arg0, s16 arg1)
@@ -480,16 +480,16 @@ void func_8013A4C8_149478(s16 arg0, s16 arg1)
 }
 
 void func_8013A630_1495E0(void) {
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0xFF60CDF8);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADE);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_TEXTURE_ENABLE | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0xFF60CDF8);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+	gDPSetRenderMode(displayListCursor++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gSPSetGeometryMode(displayListCursor++, G_SHADE);
 }
 
 void func_8013A764_149714(u8 arg0)
@@ -519,36 +519,36 @@ void func_8013A764_149714(u8 arg0)
 	{
 		state = 2;
 	}
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, D_80140D68_14FD18[state][0], D_80140D68_14FD18[state][1], D_80140D68_14FD18[state][2], hudWeaponItems[arg0].opacity);
-	gDPLoadTLUT_pal256(D_8005BB2C++, D_80260500);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE);
+	gDPSetPrimColor(displayListCursor++, 0, 0, D_80140D68_14FD18[state][0], D_80140D68_14FD18[state][1], D_80140D68_14FD18[state][2], hudWeaponItems[arg0].opacity);
+	gDPLoadTLUT_pal256(displayListCursor++, D_80260500);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE);
 	textureIndex = D_80031474[weaponSlots[hudWeaponItems[arg0].weaponSlot]];
-	gDPLoadTextureBlock(D_8005BB2C++, ((u32)(&D_8025CCC0[textureIndex * 0x240])) & 0x1FFFFFFF, 2, G_IM_SIZ_8b, 24, 24, 0, 0x1 | 0x2, 0x1 | 0x2, 0, 0, 0, 0);
-	gDPPipeSync(D_8005BB2C++);
+	gDPLoadTextureBlock(displayListCursor++, ((u32)(&D_8025CCC0[textureIndex * 0x240])) & 0x1FFFFFFF, 2, G_IM_SIZ_8b, 24, 24, 0, 0x1 | 0x2, 0x1 | 0x2, 0, 0, 0, 0);
+	gDPPipeSync(displayListCursor++);
 	if (D_801601D0 != arg0)
 	{
-		gSPTextureRectangle(D_8005BB2C++, (0x1B - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 2) << 2, (0x29 - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 0x10) << 2, 0, 0, 0, 0x06DB, 0x06DB);
+		gSPTextureRectangle(displayListCursor++, (0x1B - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 2) << 2, (0x29 - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 0x10) << 2, 0, 0, 0, 0x06DB, 0x06DB);
 		yPos = hudWeaponItems[arg0].yPosition + 1;
 	}
 	else
 	{
-		gSPTextureRectangle(D_8005BB2C++, (0x15 - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 3) << 2, (0x27 - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 0x15) << 2, 0, 0, 0, 0x0555, 0x0555);
+		gSPTextureRectangle(displayListCursor++, (0x15 - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 3) << 2, (0x27 - D_8014F1FA) << 2, (hudWeaponItems[arg0].yPosition + 0x15) << 2, 0, 0, 0, 0x0555, 0x0555);
 		yPos = hudWeaponItems[arg0].yPosition + 4;
 	}
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, D_80140D74_14FD24[state][0], D_80140D74_14FD24[state][1], D_80140D74_14FD24[state][2], hudWeaponItems[arg0].opacity);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
+	gDPSetPrimColor(displayListCursor++, 0, 0, D_80140D74_14FD24[state][0], D_80140D74_14FD24[state][1], D_80140D74_14FD24[state][2], hudWeaponItems[arg0].opacity);
+	gDPPipeSync(displayListCursor++);
 	clipX = 0;
 	clipY = 0;
-	gDPLoadTextureBlock_4b(D_8005BB2C++, ((u32)D_100ADF0) & 0x1FFFFFFF, 4, 32, 16, 0, 0x2, 0x2, 0, 0, 0, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gSPTextureRectangle(D_8005BB2C++, MAX((s16)((0x27 - D_8014F1FA) * 4), 0), MAX((s16)(yPos * 4), 0), MAX((s16)((0x47 - D_8014F1FA) << 2), clipX), MAX((s16)((yPos + 0x10) << 2), clipY), 0, -((((s16)((0x27 - D_8014F1FA) * 4)) < 0) ? (MIN((((s16)((0x27 - D_8014F1FA) * 4)) << 10) >> 7, 0)) : (0)), -(((yPos * 4) < 0) ? (MIN((((s16)(yPos * 4)) << 10) >> 7, 0)) : (0)), 0x400, 0x400);
-	gDPPipeSync(D_8005BB2C++);
+	gDPLoadTextureBlock_4b(displayListCursor++, ((u32)D_100ADF0) & 0x1FFFFFFF, 4, 32, 16, 0, 0x2, 0x2, 0, 0, 0, 0);
+	gDPPipeSync(displayListCursor++);
+	gSPTextureRectangle(displayListCursor++, MAX((s16)((0x27 - D_8014F1FA) * 4), 0), MAX((s16)(yPos * 4), 0), MAX((s16)((0x47 - D_8014F1FA) << 2), clipX), MAX((s16)((yPos + 0x10) << 2), clipY), 0, -((((s16)((0x27 - D_8014F1FA) * 4)) < 0) ? (MIN((((s16)((0x27 - D_8014F1FA) * 4)) << 10) >> 7, 0)) : (0)), -(((yPos * 4) < 0) ? (MIN((((s16)(yPos * 4)) << 10) >> 7, 0)) : (0)), 0x400, 0x400);
+	gDPPipeSync(displayListCursor++);
 	if (state == 1)
 	{
-		gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, hudWeaponItems[arg0].opacity);
+		gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, hudWeaponItems[arg0].opacity);
 	}
 	func_8013A4C8_149478(ammo, yPos);
 }
@@ -558,7 +558,7 @@ void func_8013A764_149714(u8 arg0)
 void DrawHudWeapons(void) {
 	u8 i;
 
-	if (D_80157590 != 3) {
+	if (cullDisabled != 3) {
 		func_8013A630_1495E0();
 		if ((D_801601DC == 0) && (D_801601CC > 0)) {
 			func_8013A764_149714(D_801601D3);
@@ -581,9 +581,9 @@ void func_8013B054_14A004(void) {
 	}
 
 	if (D_80052B34 == D_8013FD78_14ED28) {
-		D_801601D8 = D_80140D17_14FCC7[vehicleTypes[D_80052B34->unk1A].weapon1];
+		D_801601D8 = D_80140D17_14FCC7[vehicleTypes[D_80052B34->typeIndex].weapon1];
 	} else {
-		D_801601D8 = vehicleTypes[D_80052B34->unk1A].weapon1 + 0x18;
+		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}
 
 	if (D_800313D0_31FD0 == 0) {
@@ -745,7 +745,7 @@ int CanCurrentVehicleUseWeapon(s16 arg0)
 	{
 		return 0;
 	}
-	type = D_80052B34->unk1A;
+	type = D_80052B34->typeIndex;
 	if (type == 0)
 	{
 		return arg0 < 0xB;
@@ -754,7 +754,7 @@ int CanCurrentVehicleUseWeapon(s16 arg0)
 	{
 		return arg0 >= 0xD && arg0 < 0x14;
 	}
-	else if (vehicleTypes[type].unk4C & 0x04000000)
+	else if (vehicleTypes[type].typeFlags & 0x04000000)
 	{
 		return arg0 < 6 || arg0 == 0xB;
 	}
@@ -790,7 +790,7 @@ s32 EnsureSelectedWeaponValid(s32 arg0) {
 	}
 
 	if (D_801601D0 == 0) {
-		vehicleTypes[D_80052B34->unk1A].weapon1 = 0;
+		vehicleTypes[D_80052B34->typeIndex].weapon1 = 0;
 		return 1;
 	}
 
@@ -812,9 +812,9 @@ void UpdateWeaponSelection(void) {
 	VehicleInstance* temp_v0;
 
 	temp_v0 = D_80052B34;
-	if ((temp_v0->unk1A == 0)
-		&& ((temp_v0->unk20 & 0x1000)
-			|| ((temp_v0->unk20 & VEHICLE_FLAG_AIRBORNE) && ((D_80159320 << 8) >= 0)))) {
+	if ((temp_v0->typeIndex == 0)
+		&& ((temp_v0->flags & 0x1000)
+			|| ((temp_v0->flags & VEHICLE_FLAG_AIRBORNE) && ((D_80159320 << 8) >= 0)))) {
 		D_801601DC = 0;
 		D_801601E4 = 0;
 		func_8013B384_14A334();

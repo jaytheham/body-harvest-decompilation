@@ -38,7 +38,7 @@ void func_800E7AA0_F6A50(VehicleInstance *arg0) {
 	dx = arg0->unk0 - D_80052B34->unk0;
 	dz = arg0->unk4 - D_80052B34->unk4;
 	angle = func_80003824_4424((f32)dx, (f32)dz);
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		D_80052B34->unk6 = angle;
 		return;
 	}
@@ -80,7 +80,7 @@ void func_800E7C28_F6BD8(void)
 	s16 sp30;
 	if (!(currentControllerStates[1].button & 0x20))
 	{
-		if (D_80157590 == 4)
+		if (cullDisabled == 4)
 		{
 			D_8015758E -= currentControllerStates[1].stick_x * 0x10;
 			D_8015758C += currentControllerStates[1].stick_y * 8;
@@ -158,7 +158,7 @@ void func_800E8190_F7140(void) {
 	D_8013B910_14A8C0[5] = 0x3E8;
 	D_801493DC = 0;
 	D_8014940E = 0;
-	if (D_80052B34->unk1A == 0) {
+	if (D_80052B34->typeIndex == 0) {
 		D_80052B34->unk6 = D_80052B34->unkE;
 	}
 	D_80157574 = 0xF;
@@ -182,7 +182,7 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 	int new_var;
 	s32 var_t3;
 	D_80149404 = 0x2D;
-	switch (D_80157590)
+	switch (cullDisabled)
 	{
 	case 1:
 		func_800E7BC4_F6B74();
@@ -206,19 +206,19 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 		break;
 
 	default:
-		osSyncPrintf("-------- INVALID CAMERA STATUS: %d -------- See Grant\n", D_80157590);
+		osSyncPrintf("-------- INVALID CAMERA STATUS: %d -------- See Grant\n", cullDisabled);
 		break;
 	}
 
 	func_80135F0C_144EBC();
 	D_80149404 += D_8016016C;
-	D_801493CC = (((D_80157590 == 3) ? (f32)D_80157582 : D_80047958) * 4.0f) < ((f32)D_80222A70);
+	D_801493CC = (((cullDisabled == 3) ? (f32)D_80157582 : D_80047958) * 4.0f) < ((f32)waterLevel);
 	guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, (f32)D_80149404, 1.3333334f, (f32)D_80157574, (f32)D_80157576, 1.0f);
-	gSPPerspNormalize(D_8005BB2C++, D_801493D6);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-	D_80031404 = (((f32)sins(D_80047950 + 0x4000))) / 32768.0;
-	D_8003140C = (((f32)coss(D_80047950 + 0x4000))) / 32768.0;
+	gSPPerspNormalize(displayListCursor++, D_801493D6);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
+	D_80031404 = (((f32)sins(cameraViewYaw + 0x4000))) / 32768.0;
+	D_8003140C = (((f32)coss(cameraViewYaw + 0x4000))) / 32768.0;
 
 	D_801493C0 = ((s32)arg0->unk3C - 0x780) >> 8;
 	D_801493C8 = ((s32)arg0->unk3E - 0x780) >> 8;
@@ -238,11 +238,11 @@ void func_800E87C8_F7778(void) {
 		func_80071E88_80E38(&D_80157F08);
 		return;
 	}
-	if ((D_80157590 == 0) && (D_80157F96 != 0)) {
+	if ((cullDisabled == 0) && (D_80157F96 != 0)) {
 		func_80132740_1416F0(&D_80160080);
 	}
 	func_80132980_141930(&D_80160080, D_80052B2C);
-	if (D_80157590 != 0) {
+	if (cullDisabled != 0) {
 		func_800E82AC_F725C(D_80052B2C);
 	}
 	func_80071E88_80E38(D_80052B2C);

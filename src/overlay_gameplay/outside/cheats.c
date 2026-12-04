@@ -63,7 +63,7 @@ void CheatKillNearbyAliens(void)
 	i = temp;
 	do
 	{
-		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->unk20 & ALIEN_FLAG_UNKL)))
+		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->flags & ALIEN_FLAG_DEAD)))
 		{
 			temp = alien->unk0 - D_80052B34->unk0;
 			if (((temp >= 0) ? (temp) : (-temp)) < 0xA00)
@@ -85,7 +85,7 @@ void CheatKillNearbyAliens(void)
 // US func_800732C8_82278 (src: GUESS, high)
 // EU func_800732F8_82DD8
 void CheatCompleteLevel() {
-	D_80052AC8 = 2;
+	transitionRequest = 2;
 	D_80052AD0 = 0;
 }
 
@@ -93,7 +93,7 @@ void CheatCompleteLevel() {
 // US func_800732E0_82290 (src: GUESS, high)
 // EU func_80073310_82DF0
 void CheatGiveWeapons() {
-	func_801391DC_14818C(5, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
+	func_801391DC_14818C(ITEM_MACHINE_GUN, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
 	if (currentLevel == LEVEL_GREECE) {
 		func_801391DC_14818C(7, 3); // 3 T. N. T.
 		func_801391DC_14818C(8, -0x8000); // unlimited Sunshield
@@ -131,9 +131,9 @@ void CheatGiveWeapons() {
 // US func_80073428_823D8 (src: GUESS, high)
 // EU func_80073458_82F38
 void CheatRestorePlayerVehicle() {   
-	D_80052B34->unk1C = (u16) vehicleTypes[D_80052B34->unk1A].hitPoints;
-	D_80052B34->unk3C = (s16) (vehicleTypes[D_80052B34->unk1A].unk61 << 8);
-	func_800FD410_10C3C0(&(vehicleTypes[D_80052B34->unk1A]));
+	D_80052B34->hitPoints = (u16) vehicleTypes[D_80052B34->typeIndex].hitPoints;
+	D_80052B34->fuel = (s16) (vehicleTypes[D_80052B34->typeIndex].maxFuel << 8);
+	func_800FD410_10C3C0(&(vehicleTypes[D_80052B34->typeIndex]));
 }
 
 // doWanderingCheatEffect
@@ -168,9 +168,9 @@ void func_800734AC_8245C() {
 	D_80052B34->unk38 = 0.0f;
 	D_80052B34->unkE = -0x4000;
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
-	D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_AIRBORNE);
+	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {
-		D_80052B34->unk20 = (u16) (D_80052B34->unk20 | VEHICLE_FLAG_UNK1);
+		D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_NEEDS_COLLISION);
 		func_800762A8_85258(func_800734AC_8245C);
 		D_801591AC = 0;
 	}
@@ -212,7 +212,7 @@ void CheatSpawnAlphaWeaponPowerUps(void) {
 // US func_8007377C_8272C (src: GUESS, medium)
 // EU func_800737AC_8328C
 void CheatToggleAlternateWeapons() {
-	D_80052ACD ^= D_80052ACD_FLAG_CHEAT_SNUFFLE;
+	gameInfoFlags ^= D_80052ACD_FLAG_CHEAT_SNUFFLE;
 }
 
 // Cheat ZAward - Unlock all levels for Replay Level option (must save game)
@@ -233,7 +233,7 @@ void CheatToggleWobblingBuildings() {
 // US func_800737BC_8276C (src: GUESS, high)
 // EU func_800737EC_832CC
 void CheatToggleShield(void) {
-	if (!(D_80052B34->unk20 & VEHICLE_FLAG_SHIELDED)) {
+	if (!(D_80052B34->flags & VEHICLE_FLAG_SHIELDED)) {
 		func_800E5CF4_F4CA4(2, D_80149441);
 		return;
 	}
@@ -272,7 +272,7 @@ void CheatTurnHarvestersIntoMutants(void) {
 // US func_8007391C_828CC (src: GUESS, high)
 // EU func_8007394C_8342C
 void CheatToggleBlackAdamModel() {
-	D_80052ACD ^= D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL;
+	gameInfoFlags ^= D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL;
 }
 
 // Cheat Useful -  Gain all alien artifacts

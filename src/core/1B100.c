@@ -346,7 +346,7 @@ void func_8001A598_1B198(u8 *arg0) {
 	u8 c;
 	s32 temp;
 	s32 count;
-	dst = &D_8006C580[D_8006C6C2 * 0x28];
+	dst = &commsRingBuffer[D_8006C6C2 * 0x28];
 	temp = 0;
 	count = 1;
 	c = *arg0;
@@ -431,7 +431,7 @@ s32 func_8001A7A0_1B3A0(s16 arg0) {
 // EU func_8001A858_1B458
 void DrawMessages(void)
 {
-	if (currentLevel == 1)
+	if (currentLevel == LEVEL_GREECE)
 	{
 		D_80053BF8 = 0x78;
 		D_80053BFA = 0xC8;
@@ -454,7 +454,7 @@ void DrawMessages(void)
 				D_8006C6CC = cur;
 				D_8006C6CE = D_8006C6C8;
 				D_8006C6CA = (D_8006C6C0 + 7) % 8;
-				D_8006C6C6 = ((func_8000A2B8_AEB8(&D_8006C580[D_8006C6C0 * 0x28], 0) + 0x50) / 3) + 0x10;
+				D_8006C6C6 = ((func_8000A2B8_AEB8(&commsRingBuffer[D_8006C6C0 * 0x28], 0) + 0x50) / 3) + 0x10;
 				D_8006C6C4 = D_8006C6C6;
 				if (D_8006C6CC != 0)
 				{
@@ -480,13 +480,13 @@ void DrawMessages(void)
 					drawText("%Y", 0x4E);
 					drawText("%X", D_8006C6C8 * 4);
 					D_8006C6C8 -= 3;
-					drawText("%@%s", 0x18, 7, &D_8006C580[((D_8006C6C0 + 7) % 8) * 0x28]);
+					drawText("%@%s", 0x18, 7, &commsRingBuffer[((D_8006C6C0 + 7) % 8) * 0x28]);
 					if (D_8006C6CC != 0)
 					{
 						D_8006C6CC--;
 						drawText("%X", D_8006C6CE * 4);
 						D_8006C6CE -= 3;
-						drawText("%@%s", 0x18, 7, &D_8006C580[D_8006C6CA * 0x28]);
+						drawText("%@%s", 0x18, 7, &commsRingBuffer[D_8006C6CA * 0x28]);
 					}
 					drawText("%C%a", 0xE6, 0xE6, 0xE6, 0xFF);
 					drawText("%X", 0);

@@ -104,8 +104,8 @@ extern s16 D_801493E0;
 extern s16 D_801493E2;
 extern s16 D_80149404;
 extern s16 D_8014940E;
-extern s16 D_80149434; // AI - loadWindowCenterX: centre X of the 19x19 terrain window, copied each frame from the camera record +0x3C (measured)
-extern s16 D_80149436; // AI - loadWindowCenterZ: centre Z of the same window, copied from the camera record +0x3E (measured)
+extern s16 loadWindowCenterX; // AI - loadWindowCenterX: centre X of the 19x19 terrain window, copied each frame from the camera record +0x3C (measured) (US D_80149434) (src: TRACE, high)
+extern s16 loadWindowCenterZ; // AI - loadWindowCenterZ: centre Z of the same window, copied from the camera record +0x3E (measured) (US D_80149436) (src: TRACE, high)
 extern s16 D_80149440;
 extern s32 D_801494B4; // AI - Mission callback active flag / callback count
 extern u8 D_80149B25; // AI - Mission flag init byte (initialized to 0xFF)
@@ -178,7 +178,7 @@ extern s16 D_80153BAC;
 extern s16 D_80153BAE;
 extern s16 D_80153BB0;
 extern s32 D_80154300;
-extern Unk80154318Entry D_80154318[];
+extern Unk80154318Entry effectUnits[]; // (US D_80154318) (src: GUESS, high)
 extern s32 D_80157570;
 extern s16 D_80157574;
 extern s16 D_80157576;
@@ -189,14 +189,14 @@ extern s16 D_80157584; // outside camera z?
 extern s16 D_80157586;
 extern s16 D_80157588;
 extern s16 D_8015758A;
-extern s16 D_80157590; // AI - cullDisabled: non-zero makes the culls report everything visible (read in func_800B960C_C85BC); it held 3 during the Greece opening cutscene and 0 after, so it is not a boolean (measured)
+extern s16 cullDisabled; // AI - cullDisabled: non-zero makes the culls report everything visible (read in func_800B960C_C85BC); it held 3 during the Greece opening cutscene and 0 after, so it is not a boolean (measured) (US D_80157590) (src: TRACE, high)
 extern Gfx* D_801575A8;
 extern Gfx* D_801575AC;
 extern f32 D_801575C4;
 extern s32 D_801575CC;
 extern Unk80157600 D_80157600;
 extern f32 D_8015760C;
-extern s32 D_80157A28; // Player state bitflags (see PlayerStateFlags in structs.h)
+extern s32 playerStateFlags; // Player state bitflags (see PlayerStateFlags in structs.h) (US D_80157A28) (src: GUESS, high)
 extern s16 D_80157A2C;
 extern s32 D_80157A38;
 extern s16 D_80157A3C;
@@ -221,7 +221,7 @@ extern s16 D_80157FAC;
 extern s16 D_80157FAE;
 extern s16 D_80157FB0;
 extern s16 D_80158BC8[];
-extern u8 D_80158BD0[]; // AI - vehicleLockCategory: one byte per vehicle slot; 0 always enterable, 2 never, the rest wait on a mission flag (measured)
+extern u8 vehicleLockCategory[]; // AI - vehicleLockCategory: one byte per vehicle slot; 0 always enterable, 2 never, the rest wait on a mission flag (measured) (US D_80158BD0) (src: TRACE, high)
 extern s8 D_80158C43;
 extern s8 D_80158C49;
 extern s8 D_80158C4F;
@@ -258,7 +258,7 @@ extern LookAt D_801592A0;
 extern s32 D_80159300;
 extern s16 D_8015930E;
 extern s16 D_80159318;
-extern s16 D_8015931A;
+extern s16 drowningCounter; // (US D_8015931A) (src: TRACE, high)
 extern s32 D_80159320; // Bitflags? 0x80=Surreal cheat mode enabled.
 extern f32 D_80159D78[8]; // X corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
 extern f32 D_80159D98[8]; // Z corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
@@ -289,7 +289,7 @@ extern Unk8015FAD0 D_8015FF50;
 extern s16 D_8015FAEE;
 extern u8 D_8015FAFC;
 extern s32 D_80160064;
-extern Unk80160080 D_80160080;
+extern CameraState D_80160080;
 extern f32 D_8016016C;
 extern s32 D_8016018C;
 extern Unk801601F0 D_801601F0[];
@@ -306,10 +306,10 @@ extern u8 D_8021EA30[0x1000]; // Texture map
 extern u16 D_8021FA30[][0x10]; // Terrain objects 0x1f20 total size
 extern u8 D_80221A30[][0x40]; // Terrain object groups 0x1000 total size
 extern u32 D_80222A30[]; // terrain object model pointers
-extern s32 D_80222A70; // AI - waterLevel: 448 in Greece; a swimming player's Y stays at it (measured)
-extern Unk80222A78 D_80222A78[0xD0]; // AI - trigger array (does it start at 70 or 74?): a kind 3 entry fires its callback once alienInstances[unk8] has ALIEN_FLAG_UNKL or ALIEN_FLAG_DESPAWNING set, i.e. the alien is dead or dying; see trigger.c (read)
+extern s32 waterLevel; // AI - waterLevel: 448 in Greece; a swimming player's Y stays at it (measured) (US D_80222A70) (src: TRACE, high)
+extern Unk80222A78 triggers[0xD0]; // AI - trigger array (does it start at 70 or 74?): a kind 3 entry fires its callback once alienInstances[unk8] has ALIEN_FLAG_UNKL or ALIEN_FLAG_DESPAWNING set, i.e. the alien is dead or dying; see trigger.c (read) (US D_80222A78) (src: GUESS, high)
 extern s32 D_80223778;
-extern AlienWaveInstance D_80223780[0xC0]; // Alien Wave Instances 80223780
+extern AlienWaveInstance alienWaves[0xC0]; // Alien Wave Instances 80223780 (US D_80223780) (src: GUESS, high)
 extern u8 D_80224680; // missions?
 extern u8 D_80224E80[];
 extern u8 D_80254E80[]; // Tile palette data

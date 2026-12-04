@@ -156,7 +156,7 @@ Gfx *D_8008DFA0_176060[6][11] = {
 };
 
 // AI - Room object catalog: 25 rooms x 32 room-object types (geometry, dimensions, spawns, flags)
-Unk80070F7CObj D_8008E0A8_176168[25][32] = {
+RoomObjectType interiorObjectCatalogue[25][32] = {
 	{	// ---- level 0 ----
 		{
 			{{0x09,0x02,0xC1,0x80,0x00,0x00,0x00,0x00}}, 0x0000, 0x0000, 0x0001,
@@ -5967,58 +5967,58 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	{
 		return;
 	}
-	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) == 0) && (D_800E65C8->unk0 != 4))
+	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) == 0) && (currentRoomConfig->unk0 != 4))
 	{
 		return;
 	}
-	room = D_800E65C8;
+	room = currentRoomConfig;
 	temp_v1 = room->unk28 + D_800E65CC;
 	x = D_800E6A78.unk4C - 96.0f;
 	xx = D_800E6A78.unk54 - 96.0f;
 	halfWidth = room->unk2A / 2;
-	room = D_800E65C8;
+	room = currentRoomConfig;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
 	{
 		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A86 & 0xFFFF) * 180.0 / 32768.0)) != 0)
 		{
-			D_800E65A8 |= 0x800;
+			interiorStateFlags |= 0x800;
 		}
 	}
 }
 
 // AI - Returns the center position offset of the current interior
 s32 func_800703D0_158490(void) {
-	return D_800E65C8->unk28 + D_800E65CC;
+	return currentRoomConfig->unk28 + D_800E65CC;
 }
 
 // AI - Returns the room type ID of the current interior
 u8 func_800703EC_1584AC(void) {
-	return D_800E65C8->unk0;
+	return currentRoomConfig->unk0;
 }
 
 // AI - Gets the spawn coordinates from the interior config
 void func_800703FC_1584BC(s32 *arg0, s32 *arg1) {
-	*arg0 = D_800E65C8->unk4 + D_800E65CC;
-	*arg1 = D_800E65C8->unk8;
+	*arg0 = currentRoomConfig->unk4 + D_800E65CC;
+	*arg1 = currentRoomConfig->unk8;
 }
 
 // AI - Returns fade/scroll animation progress ratio
 f32 func_8007042C_1584EC(void) {
-	return D_800E65E0 / D_800E65C8->unk10;
+	return D_800E65E0 / currentRoomConfig->unk10;
 }
 
 // AI - Returns secondary fade/scroll animation progress
 f32 func_80070448_158508(void) {
-	return D_800E65E0 / D_800E65C8->unk14;
+	return D_800E65E0 / currentRoomConfig->unk14;
 }
 
 // AI - Adjusts room coordinates based on orientation direction
 void func_80070464_158524(s32 *arg0, s32 *arg1, s32 arg2)
 {
 	u8 temp_v0;
-	temp_v0 = D_800E66A8[arg2].unk0;
-	*arg0 = D_800E66A8[arg2].unk2;
-	*arg1 = D_800E66A8[arg2].unk6;
+	temp_v0 = D_800E66A8[arg2].typeIndex;
+	*arg0 = D_800E66A8[arg2].positionX;
+	*arg1 = D_800E66A8[arg2].positionZ;
 	switch (D_800E66A8[arg2].unk8)
 	{
 	case 0:
@@ -6062,12 +6062,12 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 	D_800E66A4 = arg0->roomSetIndex;
 
 	levelIndex = D_8009C4C8_184588[currentLevel - 1] + D_800E66A4;
-	D_800E65BC = &D_8008E0A8_176168[levelIndex][0];
+	D_800E65BC = &interiorObjectCatalogue[levelIndex][0];
 	D_800E65C0 = &((Gfx **)D_8009C1A8_184268.bytes)[levelIndex * ARRAY_COUNT(D_8009C1A8_184268.rows[0])];
 	D_800E65C4 = &((s32 *)D_8009C4E4_1845A4.bytes)[levelIndex * ARRAY_COUNT(D_8009C4E4_1845A4.rows[0])];
-	D_800E65C8 = &D_8009C804_1848C4[levelIndex];
+	currentRoomConfig = &D_8009C804_1848C4[levelIndex];
 
-	D_800E6460 = arg0->gridWidth;
+	roomGridWidth = arg0->gridWidth;
 	D_800E6464 = arg0->gridHeight;
 	i = 0;
 	copyCursor = (u8 *)arg0;
@@ -6094,7 +6094,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 			// 010 Facing back
 			// Last 5 are object id
 
-			D_800E66A8[i].unk0 = objectType;
+			D_800E66A8[i].typeIndex = objectType;
 			D_800E66A8[i].unk8 = (D_800E65E8->objectType[roomIndex] & 0x60) >> 5;
 			roomX = D_800E65E8->objectCellX[roomIndex];
 			roomY = D_800E65E8->objectCellY[roomIndex];
@@ -6102,53 +6102,53 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 			D_800E66A8[i].unk2D = D_800E65E8->objectRoomId[roomIndex];
 			D_800E66A8[i].unkC = 0;
 			D_800E66A8[i].unkE = -1;
-			D_800E66A8[i].unk2E &= ~1;
+			D_800E66A8[i].visitFlags &= ~1;
 
 			interiorId = buildingInteriorToLoadId;
 
 			if (D_80047F40[interiorId / 32] & (1 << (interiorId % 32))) {
 				if (D_80047D40[interiorId] & (1 << i)) {
-					D_800E66A8[i].unk2E |= 1;
+					D_800E66A8[i].visitFlags |= 1;
 					D_800E66A8[i].unkC = (u16)D_800E65BC[objectType].unk16;
 				}
 			} else if (D_800E65E8->objectType[roomIndex] & 0x80) {
-				D_800E66A8[i].unk2E |= 1;
+				D_800E66A8[i].visitFlags |= 1;
 			}
 			roomId = D_800E66A8[i].unk2D & 0x3F;
 
 			if (D_800E65BC[objectType].unk40 & 0xE0000) {
 				func_80070F7C_15903C(0, (u8)objectType, i);
 				if (D_800E65BC[objectType].unk40 & 0x80000) {
-					D_800E66A8[i].unk2E |= 1;
-					D_800E66A8[i].unk2E |= 2;
+					D_800E66A8[i].visitFlags |= 1;
+					D_800E66A8[i].visitFlags |= 2;
 				} else {
 					if ((roomId < 0x38) && (roomId != 0)) {
 						if ((func_8000726C_7E6C((u64)roomId) != 0) && (D_800E66A8[i].unk2D & 0x40)) {
-							D_800E66A8[i].unk2E |= 1;
+							D_800E66A8[i].visitFlags |= 1;
 						} else {
-							D_800E66A8[i].unk2E &= ~1;
+							D_800E66A8[i].visitFlags &= ~1;
 						}
 					}
-					if (D_800E66A8[i].unk2E & 1) {
+					if (D_800E66A8[i].visitFlags & 1) {
 						func_800072CC_7ECC((u64)roomId);
 						if (D_800E65BC[objectType].unk40 & 0x20000) {
-							D_800E66A8[i].unk2E |= 2;
+							D_800E66A8[i].visitFlags |= 2;
 						}
 					} else if (D_800E65BC[objectType].unk40 & 0x40000) {
-						D_800E66A8[i].unk2E |= 2;
+						D_800E66A8[i].visitFlags |= 2;
 					}
 				}
 			} else {
 				if ((roomId < 0x38) && (roomId != 0)) {
 					if (func_8000726C_7E6C((u64)roomId) != 0) {
 						if (D_800E66A8[i].unk2D & 0x40) {
-							D_800E66A8[i].unk2E |= 1;
+							D_800E66A8[i].visitFlags |= 1;
 						}
 					} else {
-					D_800E66A8[i].unk2E &= ~1;
+					D_800E66A8[i].visitFlags &= ~1;
 					}
 				}
-				if (D_800E66A8[i].unk2E & 1) {
+				if (D_800E66A8[i].visitFlags & 1) {
 					func_800072CC_7ECC((u64)roomId);
 					func_80070F7C_15903C(D_800E65BC[objectType].unk1E, objectType, i);
 				} else {
@@ -6161,40 +6161,40 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
 				switch (D_800E66A8[i].unk8) {
 				case 0:
-					D_800E66A8[i].unk2 = ((s32)D_800E65BC[objectType].unk18 / 2) + ((s8)roomX * 0x60) + 0x60;
-					D_800E66A8[i].unk6 = ((s32)D_800E65BC[objectType].unk1A / 2) + ((s8)roomY * 0x60) + 0x60;
+					D_800E66A8[i].positionX = ((s32)D_800E65BC[objectType].width / 2) + ((s8)roomX * 0x60) + 0x60;
+					D_800E66A8[i].positionZ = ((s32)D_800E65BC[objectType].depth / 2) + ((s8)roomY * 0x60) + 0x60;
 					break;
 				case 1:
-					D_800E66A8[i].unk2 = ((s32)D_800E65BC[objectType].unk1A / 2) + ((s8)roomX * 0x60) + 0x60;
-					D_800E66A8[i].unk6 = ((s32)D_800E65BC[objectType].unk18 / 2) + (roomY * 0x60) + 0x60;
+					D_800E66A8[i].positionX = ((s32)D_800E65BC[objectType].depth / 2) + ((s8)roomX * 0x60) + 0x60;
+					D_800E66A8[i].positionZ = ((s32)D_800E65BC[objectType].width / 2) + (roomY * 0x60) + 0x60;
 					break;
 				case 2:
-					D_800E66A8[i].unk2 = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].unk18 / 2) + 0xC0;
-					D_800E66A8[i].unk6 = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].unk1A / 2) + 0xC0;
+					D_800E66A8[i].positionX = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].width / 2) + 0xC0;
+					D_800E66A8[i].positionZ = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].depth / 2) + 0xC0;
 					break;
 				case 3:
-					D_800E66A8[i].unk2 = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].unk1A / 2) + 0xC0;
-					D_800E66A8[i].unk6 = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].unk18 / 2) + 0xC0;
+					D_800E66A8[i].positionX = ((s8)roomX * 0x60) - ((s32)D_800E65BC[objectType].depth / 2) + 0xC0;
+					D_800E66A8[i].positionZ = ((s8)roomY * 0x60) - ((s32)D_800E65BC[objectType].width / 2) + 0xC0;
 					break;
 				}
 				break;
 
 			case 29:
-				D_800E66A8[i].unk2 = roomX + 1;
-				D_800E66A8[i].unk6 = roomY + 1;
+				D_800E66A8[i].positionX = roomX + 1;
+				D_800E66A8[i].positionZ = roomY + 1;
 				D_800E66A8[i].unk4 = 0;
 				break;
 
 			case 31:
 				D_800E6630 = (buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C;
-				D_800E66A8[i].unk2 = (roomX * 8) + 0x60;
+				D_800E66A8[i].positionX = (roomX * 8) + 0x60;
 				D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
-				D_800E66A8[i].unk6 = (roomY * 8) + 0x60;
+				D_800E66A8[i].positionZ = (roomY * 8) + 0x60;
 
-				D_800E65BC[objectType].unk18 = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].width;
-				D_800E65BC[objectType].unk1A = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
+				D_800E65BC[objectType].width = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].width;
+				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
-				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].unk2, D_800E66A8[i].unk6);
+				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
 				func_8007F668_167728((u8)currentLevel, D_800E6633);
 				break;
 
@@ -6207,7 +6207,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				if (D_800E65BC[objectType].unk40 & 8) {
 					if (D_800E65BC[objectType].unk40 & 0x80) {
 						D_800E6610++;
-						if (D_800E66A8[i].unk2E & 1) {
+						if (D_800E66A8[i].visitFlags & 1) {
 							D_800E6614++;
 							if (D_800E65BC[objectType].unk40 & 0x40) {
 								D_800E6604++;
@@ -6215,7 +6215,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 						}
 					} else {
 						D_800E6600++;
-						if (D_800E66A8[i].unk2E & 1) {
+						if (D_800E66A8[i].visitFlags & 1) {
 							D_800E65FC++;
 							if (D_800E65BC[objectType].unk40 & 0x40) {
 								D_800E6604++;
@@ -6225,23 +6225,23 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				}
 
 				if (D_800E65BC[objectType].unk40 & 0x80000000) {
-				D_800E66A8[i].unk2 = ((s8)roomX * 0x60) + 0x90;
+				D_800E66A8[i].positionX = ((s8)roomX * 0x60) + 0x90;
 					D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
-				D_800E66A8[i].unk6 = ((s8)roomY * 0x60) + 0x90;
+				D_800E66A8[i].positionZ = ((s8)roomY * 0x60) + 0x90;
 				} else {
-					D_800E66A8[i].unk2 = (roomX * 8) + 0x60;
+					D_800E66A8[i].positionX = (roomX * 8) + 0x60;
 					D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
-					D_800E66A8[i].unk6 = (roomY * 8) + 0x60;
+					D_800E66A8[i].positionZ = (roomY * 8) + 0x60;
 				}
 
-				osSyncPrintf("Object in the house:%d, x = %d, z = %d\n", objectType, D_800E66A8[i].unk2, D_800E66A8[i].unk6);
+				osSyncPrintf("Object in the house:%d, x = %d, z = %d\n", objectType, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
 				break;
 			}
 
 			if (D_800E65BC[objectType].unk40 & 0x40000000) {
 				func_8007774C_15F80C(i, objectType);
 			}
-			if (D_800E66A8[i].unk2E & 1) {
+			if (D_800E66A8[i].visitFlags & 1) {
 				if (!(D_800E65BC[objectType].unk40 & 0xE0000) && (D_800E65BC[objectType].unk40 & 0x20000000)) {
 					func_8007774C_15F80C(i, objectType);
 				}
@@ -6265,7 +6265,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 void func_80070F7C_15903C(s16 arg0, u8 arg1, u8 arg2)
 {
 	f32 var_f0;
-	Unk80070F7CObj *obj;
+	RoomObjectType *obj;
 	Unk80070F7CState *entry;
 
 	entry = &D_800E66A8[arg2];
@@ -6276,7 +6276,7 @@ void func_80070F7C_15903C(s16 arg0, u8 arg1, u8 arg2)
 	entry->unk14 = 0.0f;
 	entry->unk18 = 0.0f;
 	entry->unk1C = 0.0f;
-	obj = &((Unk80070F7CObj *)D_800E65BC)[arg1];
+	obj = &((RoomObjectType *)D_800E65BC)[arg1];
 	if (obj->unk40 & 0x7F00)
 	{
 		entry->unk20 = (f32)obj->unk2C;
@@ -6570,12 +6570,12 @@ void func_80071854_159914(void) {
 	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14(D_80047F93);
 
-	gSPViewport(D_8005BB2C++, screenViewportPhysical);
+	gSPViewport(displayListCursor++, screenViewportPhysical);
 
 	func_80004CC8_58C8();
 	func_80004D38_5938();
 
-	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_800311A8));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311A8));
 
 	func_80004F64_5B64();
 
@@ -6587,51 +6587,51 @@ void func_80071854_159914(void) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0, 0x19, 0xF);
 	}
 
-	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_800311D0));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311D0));
 
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 
-	gSPViewport(D_8005BB2C++, screenViewportPhysical);
+	gSPViewport(displayListCursor++, screenViewportPhysical);
 
-	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
+	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH | G_LIGHTING);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH | G_LIGHTING);
 
-	gDPSetScissor(D_8005BB2C++, G_SC_NON_INTERLACE, 0, 0, D_80068084, D_80068088);
+	gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, displayWidth, screenHeight);
 
-	gSPClipRatio(D_8005BB2C++, FRUSTRATIO_6);
+	gSPClipRatio(displayListCursor++, FRUSTRATIO_6);
 
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gDPSetTextureLOD(D_8005BB2C++, G_TL_TILE);
-	gDPSetTextureDetail(D_8005BB2C++, G_TD_CLAMP);
-	gDPSetTextureConvert(D_8005BB2C++, G_TC_FILT);
-	gDPSetCombineKey(D_8005BB2C++, G_CK_NONE);
-	gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
-	gDPNoOp(D_8005BB2C++);
-	gDPSetColorDither(D_8005BB2C++, G_CD_DISABLE);
-	gDPPipelineMode(D_8005BB2C++, G_PM_NPRIMITIVE);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-	gDPPipeSync(D_8005BB2C++);
-	gSPSetLights2(D_8005BB2C++, D_8008DE50_175F10.lights);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
+	gDPSetTextureDetail(displayListCursor++, G_TD_CLAMP);
+	gDPSetTextureConvert(displayListCursor++, G_TC_FILT);
+	gDPSetCombineKey(displayListCursor++, G_CK_NONE);
+	gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
+	gDPNoOp(displayListCursor++);
+	gDPSetColorDither(displayListCursor++, G_CD_DISABLE);
+	gDPPipelineMode(displayListCursor++, G_PM_NPRIMITIVE);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+	gDPPipeSync(displayListCursor++);
+	gSPSetLights2(displayListCursor++, D_8008DE50_175F10.lights);
 
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPPipeSync(D_8005BB2C++);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPPipeSync(displayListCursor++);
 }
 
 // AI - Fills the screen with a solid color via RDP
 void func_80071D94_159E54(int arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3)
 {
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, 3 << 20);
-	gDPSetColorImage(D_8005BB2C++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(arg0));
-	gDPSetFillColor(D_8005BB2C++, (GPACK_RGBA5551(arg1, arg2, arg3, 1) << 16) | GPACK_RGBA5551(arg1, arg2, arg3, 1));
-	gDPPipeSync(D_8005BB2C++);
-	gDPFillRectangle(D_8005BB2C++, 0, 0, D_80068084 - 1, D_80068088);
-	gDPSetCycleType(D_8005BB2C++, 0 << 20);
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, 3 << 20);
+	gDPSetColorImage(displayListCursor++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(arg0));
+	gDPSetFillColor(displayListCursor++, (GPACK_RGBA5551(arg1, arg2, arg3, 1) << 16) | GPACK_RGBA5551(arg1, arg2, arg3, 1));
+	gDPPipeSync(displayListCursor++);
+	gDPFillRectangle(displayListCursor++, 0, 0, displayWidth - 1, screenHeight);
+	gDPSetCycleType(displayListCursor++, 0 << 20);
+	gDPPipeSync(displayListCursor++);
 }
 
 // Initialize the selected building interior and place the player.
@@ -6666,7 +6666,7 @@ void func_80071F08_159FC8(void) {
 		}
 	}
 
-	if (!(D_800E65A8 & 0x200)) {
+	if (!(interiorStateFlags & 0x200)) {
 		func_800717B4_159874();
 	}
 
@@ -6678,52 +6678,52 @@ void func_80071F08_159FC8(void) {
 	func_8007FBD0_167C90();
 	func_8007C7E0_1648A0();
 	func_80072300_15A3C0();
-	if (D_800E65A8 & 0x200) {
+	if (interiorStateFlags & 0x200) {
 		s32 value;
 
-		D_800E65A8 = 1;
-		value = D_800E66A8[D_800E65EC].unk0;
+		interiorStateFlags = 1;
+		value = D_800E66A8[D_800E65EC].typeIndex;
 
 		switch (D_800E66A8[D_800E65EC].unk8) {
 			case 0:
 				D_800E6A78.unkE = 0x4000;
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX;
 				
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6 + (D_800E65BC[value].unk1A / 2) + 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ + (D_800E65BC[value].depth / 2) + 0xF;
 				break;
 
 			case 2:
 				D_800E6A78.unkE = -0x4000;
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX;
 				
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6 - (D_800E65BC[value].unk1A / 2) - 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ - (D_800E65BC[value].depth / 2) - 0xF;
 				break;
 
 			case 1:
 				D_800E6A78.unkE = 0;
 				
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2 + (D_800E65BC[value].unk1A / 2) + 0xF;
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX + (D_800E65BC[value].depth / 2) + 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
 				break;
 
 			case 3:
 				D_800E6A78.unkE = -0x8000;
 				
-				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].unk2 - (D_800E65BC[value].unk1A / 2) - 0xF;
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].unk6;
+				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX - (D_800E65BC[value].depth / 2) - 0xF;
+				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
 				break;
 		}
 	} else {
 		if (D_80047B70.unk0 == 0) {
-			D_800E65A8 = 0x40;
-			musicId = D_800E65C8->musicId;
+			interiorStateFlags = 0x40;
+			musicId = currentRoomConfig->musicId;
 			if (musicId != -1) {
 				func_800153D8_15FD8(musicId);
 			}
-			D_800E65DC = -(D_800E65C8->unk20 * D_800E65C8->unk10);
+			D_800E65DC = -(currentRoomConfig->unk20 * currentRoomConfig->unk10);
 			D_800A0964_188A24 = 1;
 		} else {
-			D_800E65A8 = 1;
+			interiorStateFlags = 1;
 			func_8007343C_15B4FC();
 			D_80047B70.unk0 = 0;
 		}
@@ -6746,62 +6746,62 @@ void func_80072300_15A3C0(void)
 
 	fp = 0x60;
 	for (y = 0; y < D_800E6464; y++) {
-		for (x = 0; x < D_800E6460; x++) {
-			a1 = D_800E69A8[(D_800E6460 * y) + x];
+		for (x = 0; x < roomGridWidth; x++) {
+			a1 = D_800E69A8[(roomGridWidth * y) + x];
 			if (a1 != 0xFF) {
 				switch (a1 %= 0x20U) {
 					case 20:
 					case 22:
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 21:
 					case 23:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
 						break;
 
 					case 0:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 1:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 2:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 3:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 24:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 25:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 26:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 27:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 1] = 1;
 						break;
 
 					case 16:
 						v0 = x * fp;
-						D_800E6A78.worldPosition[x * fp * 0] = (f32)((v0 + fp) + D_800E65C8->unk28);
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						D_800E6A78.worldPosition[x * fp * 0] = (f32)((v0 + fp) + currentRoomConfig->unk28);
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						D_800E65CC = v0;
 						D_800E65D0 = 1;
 						break;
@@ -6809,25 +6809,25 @@ void func_80072300_15A3C0(void)
 					case 4:
 					case 8:
 					case 28:
-						D_800E6468[((D_800E6460 + 2) * y) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * y) + x + 1] = 1;
 						break;
 
 					case 5:
 					case 9:
 					case 29:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x] = 1;
 						break;
 
 					case 6:
 					case 10:
 					case 30:
-						D_800E6468[((D_800E6460 + 2) * (y + 2)) + x + 1] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 2)) + x + 1] = 1;
 						break;
 
 					case 7:
 					case 11:
 					case 31:
-						D_800E6468[((D_800E6460 + 2) * (y + 1)) + x + 2] = 1;
+						D_800E6468[((roomGridWidth + 2) * (y + 1)) + x + 2] = 1;
 						break;
 
 					case 17:
@@ -6848,50 +6848,50 @@ void func_80072300_15A3C0(void)
 	}
 
 	for (y = 0; y < D_800E6464 + 2; y++) {
-		for (x = 0; x < D_800E6460 + 2; x++) {}
+		for (x = 0; x < roomGridWidth + 2; x++) {}
 	}
 	for (y = 0; y < D_800E6464; y++) {
-		for (x = 0; x < D_800E6460; x++) {}
+		for (x = 0; x < roomGridWidth; x++) {}
 	}
 	for (y = 0; y < D_800E6464; y++) {
-		for (x = 0; x < D_800E6460; x++) {}
+		for (x = 0; x < roomGridWidth; x++) {}
 	}
 }
 
 // AI - Handles fade-in/fade-out transitions when entering/exiting buildings
 void func_8007279C_15A85C(void)
 {
-	if (D_800E65A8 & 0x40)
+	if (interiorStateFlags & 0x40)
 	{
-		if (D_800E65E0 == D_800E65C8->unk10)
+		if (D_800E65E0 == currentRoomConfig->unk10)
 		{
-			D_800E65A8 = 1;
-			if (D_800E65C8->musicId != (-1))
+			interiorStateFlags = 1;
+			if (currentRoomConfig->musicId != (-1))
 			{
-				func_800153D8_15FD8(D_800E65C8->unk36);
+				func_800153D8_15FD8(currentRoomConfig->unk36);
 			}
 			D_800E65E0 = 0.0f;
 			osSyncPrintf("Enter Finished\n", &D_800E65E0);
 			return;
 		}
-		D_800E65DC += D_800E65C8->unk20;
+		D_800E65DC += currentRoomConfig->unk20;
 		D_800E65E0 += 1.0f;
 		do { } while (0);
 	}
-	else if (D_800E65A8 & 0x80)
+	else if (interiorStateFlags & 0x80)
 	{
-		if (D_800E65E0 == D_800E65C8->unk14)
+		if (D_800E65E0 == currentRoomConfig->unk14)
 		{
-			D_800E65A8 = 0x100;
+			interiorStateFlags = 0x100;
 			osSyncPrintf("Exit Finished\n", &D_800E65E0);
 			D_80068080 = 7;
 			return;
 		}
 		if (D_800E65E0 == 0.0f)
 		{
-			func_800153D8_15FD8(D_800E65C8->unk32);
+			func_800153D8_15FD8(currentRoomConfig->unk32);
 		}
-		D_800E65DC += D_800E65C8->unk24;
+		D_800E65DC += currentRoomConfig->unk24;
 		D_800E65E0 += 1.0f;
 	}
 }
@@ -6912,7 +6912,7 @@ void func_8007290C_15A9CC(void)
 	PlayHouseMusic();
 	func_80011858_12458(currentLevel, D_800A5720);
 	D_800EAE90 = func_800105F0_111F0(D_800D6460, &D_800E7490, &D_800EAD90, &D_800EAE98, currentLevel, &D_800EAC90);
-	D_800E65A8 = 1;
+	interiorStateFlags = 1;
 	func_80071F08_159FC8();
 	func_80011DBC_129BC(D_80047F93);
 
@@ -6929,11 +6929,11 @@ void func_8007290C_15A9CC(void)
 		D_800E669C = 0;
 		func_80071854_159914();
 
-		if (!(D_800E65A8 & 0x4002)) {
+		if (!(interiorStateFlags & 0x4002)) {
 			func_80072FB4_15B074();
 		}
 
-		if (D_800E65A8 & 0x4000) {
+		if (interiorStateFlags & 0x4000) {
 			func_8007C8FC_1649BC();
 			func_80077B94_15FC54();
 			func_800784B8_160578();
@@ -6952,20 +6952,20 @@ void func_8007290C_15A9CC(void)
 		DrawScreenFade();
 		EndAndSubmitDisplayList();
 
-		if (!(D_800E65A8 & 2)) {
+		if (!(interiorStateFlags & 2)) {
 			D_800E65AC++;
 		}
 
-		if ((D_800E65A8 == 1) && (D_800E66A4 == 5)) {
-			D_80052B34->unk1C += 2;
-			maxHitPoints = vehicleTypes[D_80052B34->unk1A].hitPoints;
-			if (maxHitPoints < D_80052B34->unk1C) {
-				D_80052B34->unk1C = maxHitPoints;
+		if ((interiorStateFlags == 1) && (D_800E66A4 == 5)) {
+			D_80052B34->hitPoints += 2;
+			maxHitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+			if (maxHitPoints < D_80052B34->hitPoints) {
+				D_80052B34->hitPoints = maxHitPoints;
 			}
 		}
 
 		selectionActive = D_800E6690;
-		if ((selectionActive == 0) && (D_800E65A8 & 0x300)) {
+		if ((selectionActive == 0) && (interiorStateFlags & 0x300)) {
 			StartScreenFadeOut(0, 0, 0, 0xC8);
 			D_800E6690 = 1;
 			selectionActive = 1;
@@ -6975,7 +6975,7 @@ void func_8007290C_15A9CC(void)
 			D_800E6694 = UpdateScreenFadeOut();
 		}
 
-		if ((D_800E6694 != 0) && (D_800E65A8 & 0x200)) {
+		if ((D_800E6694 != 0) && (interiorStateFlags & 0x200)) {
 			index = D_800E65D4;
 			bitWord = &D_80047F40[index / 32];
 			*bitWord |= 1 << (index % 32);
@@ -6994,11 +6994,11 @@ void func_8007290C_15A9CC(void)
 			if (D_80052AD4 != 0) {
 				D_80052AD4--;
 			} else {
-				D_800E65A8 |= 0x20000;
+				interiorStateFlags |= 0x20000;
 			}
 		}
 
-		if ((D_800E6694 != 0) || (D_800E65A8 & 0xA2000)) {
+		if ((D_800E6694 != 0) || (interiorStateFlags & 0xA2000)) {
 			break;
 		}
 	}
@@ -7015,7 +7015,7 @@ void func_8007290C_15A9CC(void)
 		D_80052550 = 1;
 	}
 
-	if (!(D_800E65A8 & 0xA2000)) {
+	if (!(interiorStateFlags & 0xA2000)) {
 		func_800056A8_62A8();
 		func_800056A8_62A8();
 		func_800056A8_62A8();
@@ -7033,24 +7033,24 @@ void func_8007290C_15A9CC(void)
 	func_8007F724_1677E4();
 	func_800136F0_142F0();
 
-	if (D_800E65A8 & 0x2000) {
+	if (interiorStateFlags & 0x2000) {
 		D_80052550 = 1;
 		gameplayMode = 0;
 		return;
 	}
 
-	if (D_800E65A8 & 0x80000) {
+	if (interiorStateFlags & 0x80000) {
 		D_80052550 = 1;
 		gameplayMode = 0x10;
 		return;
 	}
 
-	if (D_800E65A8 & 0x4000) {
+	if (interiorStateFlags & 0x4000) {
 		gameplayMode = 0xC;
 		return;
 	}
 
-	if (D_800E65A8 & 0x20000) {
+	if (interiorStateFlags & 0x20000) {
 		gameplayMode = 0xC;
 		return;
 	}
@@ -7114,7 +7114,7 @@ void func_80072FB4_15B074(void) {
 	guess_checkMissions();
 	func_8007279C_15A85C();
 	func_8007C8FC_1649BC();
-	if ((D_800E65A8 & 8) || (func_80072E88_15AF48() != 0)) {
+	if ((interiorStateFlags & 8) || (func_80072E88_15AF48() != 0)) {
 		func_8007F778_167838();
 	} else {
 		func_8007F878_167938();
@@ -7135,11 +7135,11 @@ void func_80073058_15B118(void)
 	s32 entryIdx;
 	for (i = 0; i < D_800E668C; i++)
 	{
-		entryIdx = D_800E66A8[i].unk0;
-		if (((D_800E66A8[i].unk2E & 1) || (D_800E65BC[entryIdx].unk40 & 0x40000000)) &&
+		entryIdx = D_800E66A8[i].typeIndex;
+		if (((D_800E66A8[i].visitFlags & 1) || (D_800E65BC[entryIdx].unk40 & 0x40000000)) &&
 			(D_800E65BC[entryIdx].unk40 & 0x20000000))
 		{
-			D_800E66A8[i].unk2E &= -2;
+			D_800E66A8[i].visitFlags &= -2;
 			func_80077A5C_15FB1C(i, entryIdx);
 		}
 	}
@@ -7150,11 +7150,11 @@ void func_8007313C_15B1FC(void) {
 	s32 i;
 	u8 type;
 	for (i = 0; i < D_800E668C; i++) {
-		type = D_800E66A8[i].unk0;
+		type = D_800E66A8[i].typeIndex;
 		if (D_800E65BC[type].unk44 & 2) {
-			D_800E66A8[i].unk2E &= ~1;
+			D_800E66A8[i].visitFlags &= ~1;
 		}
-		if (D_800E66A8[i].unk2E & 1) {
+		if (D_800E66A8[i].visitFlags & 1) {
 			D_80047D40[buildingInteriorToLoadId] |= 1 << i;
 		} else {
 			D_80047D40[buildingInteriorToLoadId] &= ~(1 << i);
@@ -7164,36 +7164,36 @@ void func_8007313C_15B1FC(void) {
 
 // AI - Handles special building exit teleports to different map locations
 void func_80073200_15B2C0(void) {
-	if ((D_800E65D8 != 0) && !(D_800E65A8 & 8) && !(D_800E65A8 & 0x10)) {
+	if ((D_800E65D8 != 0) && !(interiorStateFlags & 8) && !(interiorStateFlags & 0x10)) {
 		D_800E65D8 = 0;
 		if (currentLevel == LEVEL_GREECE) {
 			// Fire station
 			if ((D_800E6630 == 3) && (func_8000726C_7E6C((u64)9) != 0) && (buildingInteriorToLoadId == 6)) {
 				buildingInteriorToLoadId = 0xFD;
-				D_800E65A8 |= 0x100; // This value makes you exit the building immediately?
+				interiorStateFlags |= 0x100; // This value makes you exit the building immediately?
 				return;
 			}
 			// Airfield hanger
 			if ((D_800E6630 == 0xB) && (func_8000726C_7E6C((u64)0xF) != 0) && (buildingInteriorToLoadId == 0x33)) {
 				buildingInteriorToLoadId = 0xFC;
-				D_800E65A8 |= 0x100;
+				interiorStateFlags |= 0x100;
 				return;
 			}
 			// Boatshed
 			if ((D_800E6630 == 0xA) && (func_8000726C_7E6C((u64)0x11) != 0) && (buildingInteriorToLoadId == 0x51)) {
 				buildingInteriorToLoadId = 0xFB;
-				D_800E65A8 |= 0x100;
+				interiorStateFlags |= 0x100;
 				return;
 			}
 		} else if (currentLevel == LEVEL_AMERICA) {
 			if ((D_800E6630 == 6) && (func_8000726C_7E6C((u64)0x2B) != 0) && (buildingInteriorToLoadId == 0x28)) {
 				buildingInteriorToLoadId = 0xFD;
-				D_800E65A8 |= 0x100;
+				interiorStateFlags |= 0x100;
 				return;
 			}
 		} else if ((currentLevel == LEVEL_SIBERIA) && (D_800E6630 == 7) && (func_8000726C_7E6C((u64)0xD) != 0) && (buildingInteriorToLoadId == 0x3C)) {
 			buildingInteriorToLoadId = 0x45;
-			D_800E65A8 |= 0x100;
+			interiorStateFlags |= 0x100;
 		}
 	}
 }
@@ -7231,7 +7231,7 @@ void func_8007356C_15B62C(void) {
 		D_80047B70.objects[i].unk10 = D_800E66A8[i].unk24;
 		D_80047B70.objects[i].unk14 = D_800E66A8[i].unk28;
 		D_80047B70.objects[i].unk18 = (u16)D_800E66A8[i].unk10;
-		D_80047B70.objects[i].unk19 = D_800E66A8[i].unk2E;
+		D_80047B70.objects[i].unk19 = D_800E66A8[i].visitFlags;
 	}
 
 	D_80047B70.unk1C4 = D_800E6A78.unkE;
@@ -7266,61 +7266,61 @@ void func_80073714_15B7D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	half = arg1 / 2;
 	z0 = arg4 - half;
 	z1 = half + arg4;
-	D_8005BB34[0].v.ob[0] = x0;
-	D_8005BB34[0].v.ob[1] = arg3;
-	D_8005BB34[0].v.ob[2] = z0;
-	D_8005BB34[0].v.flag = 0;
-	D_8005BB34[0].v.tc[0] = 0;
-	D_8005BB34[0].v.tc[1] = 0;
-	D_8005BB34[0].v.cn[0] = 0;
-	D_8005BB34[0].v.cn[1] = 0;
-	D_8005BB34[0].v.cn[2] = 0;
-	D_8005BB34[0].v.cn[3] = 0xFF;
-	D_8005BB34[1].v.ob[0] = x1;
-	D_8005BB34[1].v.ob[1] = arg3;
-	D_8005BB34[1].v.ob[2] = z0;
-	D_8005BB34[1].v.flag = 0;
-	D_8005BB34[1].v.tc[0] = 0;
-	D_8005BB34[1].v.tc[1] = 0;
-	D_8005BB34[1].v.cn[0] = 0;
-	D_8005BB34[1].v.cn[1] = 0;
-	D_8005BB34[1].v.cn[2] = 0;
-	D_8005BB34[1].v.cn[3] = 0xFF;
-	D_8005BB34[2].v.ob[0] = x0;
-	D_8005BB34[2].v.ob[1] = arg3;
-	D_8005BB34[2].v.ob[2] = z1;
-	D_8005BB34[2].v.flag = 0;
-	D_8005BB34[2].v.tc[0] = 0;
-	D_8005BB34[2].v.tc[1] = 0;
-	D_8005BB34[2].v.cn[0] = 0;
-	D_8005BB34[2].v.cn[1] = 0;
-	D_8005BB34[2].v.cn[2] = 0;
-	D_8005BB34[2].v.cn[3] = 0xFF;
-	D_8005BB34[3].v.ob[0] = x1;
-	D_8005BB34[3].v.ob[1] = arg3;
-	D_8005BB34[3].v.ob[2] = z1;
-	D_8005BB34[3].v.flag = 0;
-	D_8005BB34[3].v.tc[0] = 0;
-	D_8005BB34[3].v.tc[1] = 0;
-	D_8005BB34[3].v.cn[0] = 0;
-	D_8005BB34[3].v.cn[1] = 0;
-	D_8005BB34[3].v.cn[2] = 0;
-	D_8005BB34[3].v.cn[3] = 0xFF;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, 0 << 20);
-	gSPClearGeometryMode(D_8005BB2C++, (0x00003000 | 0x00010000) | 0x00020000);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+	vertexCursor[0].v.ob[0] = x0;
+	vertexCursor[0].v.ob[1] = arg3;
+	vertexCursor[0].v.ob[2] = z0;
+	vertexCursor[0].v.flag = 0;
+	vertexCursor[0].v.tc[0] = 0;
+	vertexCursor[0].v.tc[1] = 0;
+	vertexCursor[0].v.cn[0] = 0;
+	vertexCursor[0].v.cn[1] = 0;
+	vertexCursor[0].v.cn[2] = 0;
+	vertexCursor[0].v.cn[3] = 0xFF;
+	vertexCursor[1].v.ob[0] = x1;
+	vertexCursor[1].v.ob[1] = arg3;
+	vertexCursor[1].v.ob[2] = z0;
+	vertexCursor[1].v.flag = 0;
+	vertexCursor[1].v.tc[0] = 0;
+	vertexCursor[1].v.tc[1] = 0;
+	vertexCursor[1].v.cn[0] = 0;
+	vertexCursor[1].v.cn[1] = 0;
+	vertexCursor[1].v.cn[2] = 0;
+	vertexCursor[1].v.cn[3] = 0xFF;
+	vertexCursor[2].v.ob[0] = x0;
+	vertexCursor[2].v.ob[1] = arg3;
+	vertexCursor[2].v.ob[2] = z1;
+	vertexCursor[2].v.flag = 0;
+	vertexCursor[2].v.tc[0] = 0;
+	vertexCursor[2].v.tc[1] = 0;
+	vertexCursor[2].v.cn[0] = 0;
+	vertexCursor[2].v.cn[1] = 0;
+	vertexCursor[2].v.cn[2] = 0;
+	vertexCursor[2].v.cn[3] = 0xFF;
+	vertexCursor[3].v.ob[0] = x1;
+	vertexCursor[3].v.ob[1] = arg3;
+	vertexCursor[3].v.ob[2] = z1;
+	vertexCursor[3].v.flag = 0;
+	vertexCursor[3].v.tc[0] = 0;
+	vertexCursor[3].v.tc[1] = 0;
+	vertexCursor[3].v.cn[0] = 0;
+	vertexCursor[3].v.cn[1] = 0;
+	vertexCursor[3].v.cn[2] = 0;
+	vertexCursor[3].v.cn[3] = 0xFF;
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, 0 << 20);
+	gSPClearGeometryMode(displayListCursor++, (0x00003000 | 0x00010000) | 0x00020000);
+	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
 	r = arg5;
 	g = arg6;
 	b = arg7;
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, r, g, b, 0xFF);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, 0, 0);
-	gSPVertex(D_8005BB2C++, (void *)(((u32)D_8005BB34) + 0x80000000), 4, 0);
-	gSP1Triangle(D_8005BB2C++, 0, 1, 3, 0);
-	gSP1Triangle(D_8005BB2C++, 0, 3, 2, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gSPSetGeometryMode(D_8005BB2C++, 0x00020000);
-	D_8005BB34 += 4;
+	gDPSetPrimColor(displayListCursor++, 0, 0, r, g, b, 0xFF);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 0);
+	gSPVertex(displayListCursor++, (void *)(((u32)vertexCursor) + 0x80000000), 4, 0);
+	gSP1Triangle(displayListCursor++, 0, 1, 3, 0);
+	gSP1Triangle(displayListCursor++, 0, 3, 2, 0);
+	gDPPipeSync(displayListCursor++);
+	gSPSetGeometryMode(displayListCursor++, 0x00020000);
+	vertexCursor += 4;
 }
 
 // AI - Empty stub function
@@ -7350,115 +7350,115 @@ void func_80073A50_15BB10(void) {
 		y3 = baseY.signedValue + 0x78;
 		y4 = baseY.signedValue + 0xF0;
 
-		D_8005BB34[0].v.ob[0] = 0;
-		D_8005BB34[0].v.ob[1] = baseY.signedValue;
-		D_8005BB34[0].v.ob[2] = -5;
-		D_8005BB34[0].v.flag = 0;
-		D_8005BB34[0].v.tc[0] = 0;
-		D_8005BB34[0].v.tc[1] = 0;
-		D_8005BB34[0].v.cn[0] = 0x29;
-		D_8005BB34[0].v.cn[1] = 0x23;
-		D_8005BB34[0].v.cn[2] = 0xFF;
-		D_8005BB34[0].v.cn[3] = 0xFF;
+		vertexCursor[0].v.ob[0] = 0;
+		vertexCursor[0].v.ob[1] = baseY.signedValue;
+		vertexCursor[0].v.ob[2] = -5;
+		vertexCursor[0].v.flag = 0;
+		vertexCursor[0].v.tc[0] = 0;
+		vertexCursor[0].v.tc[1] = 0;
+		vertexCursor[0].v.cn[0] = 0x29;
+		vertexCursor[0].v.cn[1] = 0x23;
+		vertexCursor[0].v.cn[2] = 0xFF;
+		vertexCursor[0].v.cn[3] = 0xFF;
 
-		D_8005BB34[1].v.ob[0] = 0x140;
-		D_8005BB34[1].v.ob[1] = baseY.signedValue;
-		D_8005BB34[1].v.ob[2] = -5;
-		D_8005BB34[1].v.flag = 0;
-		D_8005BB34[1].v.tc[0] = 0;
-		D_8005BB34[1].v.tc[1] = 0;
-		D_8005BB34[1].v.cn[0] = 0x29;
-		D_8005BB34[1].v.cn[1] = 0x23;
-		D_8005BB34[1].v.cn[2] = 0xFF;
-		D_8005BB34[1].v.cn[3] = 0xFF;
+		vertexCursor[1].v.ob[0] = 0x140;
+		vertexCursor[1].v.ob[1] = baseY.signedValue;
+		vertexCursor[1].v.ob[2] = -5;
+		vertexCursor[1].v.flag = 0;
+		vertexCursor[1].v.tc[0] = 0;
+		vertexCursor[1].v.tc[1] = 0;
+		vertexCursor[1].v.cn[0] = 0x29;
+		vertexCursor[1].v.cn[1] = 0x23;
+		vertexCursor[1].v.cn[2] = 0xFF;
+		vertexCursor[1].v.cn[3] = 0xFF;
 
-		D_8005BB34[2].v.ob[0] = 0;
-		D_8005BB34[2].v.ob[1] = y1;
-		D_8005BB34[2].v.ob[2] = -5;
-		D_8005BB34[2].v.flag = 0;
-		D_8005BB34[2].v.tc[0] = 0;
-		D_8005BB34[2].v.tc[1] = 0;
-		D_8005BB34[2].v.cn[0] = 0xA0;
-		D_8005BB34[2].v.cn[1] = 0xA3;
-		D_8005BB34[2].v.cn[2] = 0xFF;
-		D_8005BB34[2].v.cn[3] = 0xFF;
+		vertexCursor[2].v.ob[0] = 0;
+		vertexCursor[2].v.ob[1] = y1;
+		vertexCursor[2].v.ob[2] = -5;
+		vertexCursor[2].v.flag = 0;
+		vertexCursor[2].v.tc[0] = 0;
+		vertexCursor[2].v.tc[1] = 0;
+		vertexCursor[2].v.cn[0] = 0xA0;
+		vertexCursor[2].v.cn[1] = 0xA3;
+		vertexCursor[2].v.cn[2] = 0xFF;
+		vertexCursor[2].v.cn[3] = 0xFF;
 
-		D_8005BB34[3].v.ob[0] = 0x140;
-		D_8005BB34[3].v.ob[1] = y1;
-		D_8005BB34[3].v.ob[2] = -5;
-		D_8005BB34[3].v.flag = 0;
-		D_8005BB34[3].v.tc[0] = 0;
-		D_8005BB34[3].v.tc[1] = 0;
-		D_8005BB34[3].v.cn[0] = 0xA0;
-		D_8005BB34[3].v.cn[1] = 0xA3;
-		D_8005BB34[3].v.cn[2] = 0xFF;
-		D_8005BB34[3].v.cn[3] = 0xFF;
+		vertexCursor[3].v.ob[0] = 0x140;
+		vertexCursor[3].v.ob[1] = y1;
+		vertexCursor[3].v.ob[2] = -5;
+		vertexCursor[3].v.flag = 0;
+		vertexCursor[3].v.tc[0] = 0;
+		vertexCursor[3].v.tc[1] = 0;
+		vertexCursor[3].v.cn[0] = 0xA0;
+		vertexCursor[3].v.cn[1] = 0xA3;
+		vertexCursor[3].v.cn[2] = 0xFF;
+		vertexCursor[3].v.cn[3] = 0xFF;
 
-		D_8005BB34[4].v.ob[0] = 0;
-		D_8005BB34[4].v.ob[1] = y2;
-		D_8005BB34[4].v.ob[2] = -5;
-		D_8005BB34[4].v.flag = 0;
-		D_8005BB34[4].v.tc[0] = 0;
-		D_8005BB34[4].v.tc[1] = 0;
-		D_8005BB34[4].v.cn[0] = 0xFF;
-		D_8005BB34[4].v.cn[1] = 0xFF;
-		D_8005BB34[4].v.cn[2] = 0xFF;
-		D_8005BB34[4].v.cn[3] = 0xFF;
+		vertexCursor[4].v.ob[0] = 0;
+		vertexCursor[4].v.ob[1] = y2;
+		vertexCursor[4].v.ob[2] = -5;
+		vertexCursor[4].v.flag = 0;
+		vertexCursor[4].v.tc[0] = 0;
+		vertexCursor[4].v.tc[1] = 0;
+		vertexCursor[4].v.cn[0] = 0xFF;
+		vertexCursor[4].v.cn[1] = 0xFF;
+		vertexCursor[4].v.cn[2] = 0xFF;
+		vertexCursor[4].v.cn[3] = 0xFF;
 
-		D_8005BB34[5].v.ob[0] = 0x140;
-		D_8005BB34[5].v.ob[1] = y2;
-		D_8005BB34[5].v.ob[2] = -5;
-		D_8005BB34[5].v.flag = 0;
-		D_8005BB34[5].v.tc[0] = 0;
-		D_8005BB34[5].v.tc[1] = 0;
-		D_8005BB34[5].v.cn[0] = 0xFF;
-		D_8005BB34[5].v.cn[1] = 0xFF;
-		D_8005BB34[5].v.cn[2] = 0xFF;
-		D_8005BB34[5].v.cn[3] = 0xFF;
+		vertexCursor[5].v.ob[0] = 0x140;
+		vertexCursor[5].v.ob[1] = y2;
+		vertexCursor[5].v.ob[2] = -5;
+		vertexCursor[5].v.flag = 0;
+		vertexCursor[5].v.tc[0] = 0;
+		vertexCursor[5].v.tc[1] = 0;
+		vertexCursor[5].v.cn[0] = 0xFF;
+		vertexCursor[5].v.cn[1] = 0xFF;
+		vertexCursor[5].v.cn[2] = 0xFF;
+		vertexCursor[5].v.cn[3] = 0xFF;
 
-		D_8005BB34[6].v.ob[0] = 0;
-		D_8005BB34[6].v.ob[1] = y3;
-		D_8005BB34[6].v.ob[2] = -5;
-		D_8005BB34[6].v.flag = 0;
-		D_8005BB34[6].v.tc[0] = 0;
-		D_8005BB34[6].v.tc[1] = 0;
-		D_8005BB34[6].v.cn[0] = 0xB6;
-		D_8005BB34[6].v.cn[1] = 0x9E;
-		D_8005BB34[6].v.cn[2] = 0x88;
-		D_8005BB34[6].v.cn[3] = 0xFF;
+		vertexCursor[6].v.ob[0] = 0;
+		vertexCursor[6].v.ob[1] = y3;
+		vertexCursor[6].v.ob[2] = -5;
+		vertexCursor[6].v.flag = 0;
+		vertexCursor[6].v.tc[0] = 0;
+		vertexCursor[6].v.tc[1] = 0;
+		vertexCursor[6].v.cn[0] = 0xB6;
+		vertexCursor[6].v.cn[1] = 0x9E;
+		vertexCursor[6].v.cn[2] = 0x88;
+		vertexCursor[6].v.cn[3] = 0xFF;
 
-		D_8005BB34[7].v.ob[0] = 0x140;
-		D_8005BB34[7].v.ob[1] = y3;
-		D_8005BB34[7].v.ob[2] = -5;
-		D_8005BB34[7].v.flag = 0;
-		D_8005BB34[7].v.tc[0] = 0;
-		D_8005BB34[7].v.tc[1] = 0;
-		D_8005BB34[7].v.cn[0] = 0xB6;
-		D_8005BB34[7].v.cn[1] = 0x9E;
-		D_8005BB34[7].v.cn[2] = 0x88;
-		D_8005BB34[7].v.cn[3] = 0xFF;
+		vertexCursor[7].v.ob[0] = 0x140;
+		vertexCursor[7].v.ob[1] = y3;
+		vertexCursor[7].v.ob[2] = -5;
+		vertexCursor[7].v.flag = 0;
+		vertexCursor[7].v.tc[0] = 0;
+		vertexCursor[7].v.tc[1] = 0;
+		vertexCursor[7].v.cn[0] = 0xB6;
+		vertexCursor[7].v.cn[1] = 0x9E;
+		vertexCursor[7].v.cn[2] = 0x88;
+		vertexCursor[7].v.cn[3] = 0xFF;
 
-		D_8005BB34[8].v.ob[0] = 0;
-		D_8005BB34[8].v.ob[1] = y4;
-		D_8005BB34[8].v.ob[2] = -5;
-		D_8005BB34[8].v.flag = 0;
-		D_8005BB34[8].v.tc[0] = 0;
-		D_8005BB34[8].v.tc[1] = 0;
-		D_8005BB34[8].v.cn[0] = 0x7F;
-		D_8005BB34[8].v.cn[1] = 0x43;
-		D_8005BB34[8].v.cn[2] = 0x0D;
-		D_8005BB34[8].v.cn[3] = 0xFF;
+		vertexCursor[8].v.ob[0] = 0;
+		vertexCursor[8].v.ob[1] = y4;
+		vertexCursor[8].v.ob[2] = -5;
+		vertexCursor[8].v.flag = 0;
+		vertexCursor[8].v.tc[0] = 0;
+		vertexCursor[8].v.tc[1] = 0;
+		vertexCursor[8].v.cn[0] = 0x7F;
+		vertexCursor[8].v.cn[1] = 0x43;
+		vertexCursor[8].v.cn[2] = 0x0D;
+		vertexCursor[8].v.cn[3] = 0xFF;
 
-		D_8005BB34[9].v.ob[0] = 0x140;
-		D_8005BB34[9].v.ob[1] = y4;
-		D_8005BB34[9].v.ob[2] = -5;
-		D_8005BB34[9].v.flag = 0;
-		D_8005BB34[9].v.tc[0] = 0;
-		D_8005BB34[9].v.tc[1] = 0;
-		D_8005BB34[9].v.cn[0] = 0x7F;
-		D_8005BB34[9].v.cn[1] = 0x43;
-		D_8005BB34[9].v.cn[2] = 0x0D;
-		D_8005BB34[9].v.cn[3] = 0xFF;
+		vertexCursor[9].v.ob[0] = 0x140;
+		vertexCursor[9].v.ob[1] = y4;
+		vertexCursor[9].v.ob[2] = -5;
+		vertexCursor[9].v.flag = 0;
+		vertexCursor[9].v.tc[0] = 0;
+		vertexCursor[9].v.tc[1] = 0;
+		vertexCursor[9].v.cn[0] = 0x7F;
+		vertexCursor[9].v.cn[1] = 0x43;
+		vertexCursor[9].v.cn[2] = 0x0D;
+		vertexCursor[9].v.cn[3] = 0xFF;
 	} else {
 		baseY.value -= (u16)(angle / 0x24);
 		y1 = baseY.signedValue + 0x3C;
@@ -7466,142 +7466,142 @@ void func_80073A50_15BB10(void) {
 		y3 = baseY.signedValue + 0x78;
 		y4 = baseY.signedValue + 0xF0;
 
-		D_8005BB34[0].v.ob[0] = 0;
-		D_8005BB34[0].v.ob[1] = baseY.signedValue;
-		D_8005BB34[0].v.ob[2] = -5;
-		D_8005BB34[0].v.flag = 0;
-		D_8005BB34[0].v.tc[0] = 0;
-		D_8005BB34[0].v.tc[1] = 0;
-		D_8005BB34[0].v.cn[0] = 0x5A;
-		D_8005BB34[0].v.cn[1] = 0x87;
-		D_8005BB34[0].v.cn[2] = 0xC8;
-		D_8005BB34[0].v.cn[3] = 0xFF;
+		vertexCursor[0].v.ob[0] = 0;
+		vertexCursor[0].v.ob[1] = baseY.signedValue;
+		vertexCursor[0].v.ob[2] = -5;
+		vertexCursor[0].v.flag = 0;
+		vertexCursor[0].v.tc[0] = 0;
+		vertexCursor[0].v.tc[1] = 0;
+		vertexCursor[0].v.cn[0] = 0x5A;
+		vertexCursor[0].v.cn[1] = 0x87;
+		vertexCursor[0].v.cn[2] = 0xC8;
+		vertexCursor[0].v.cn[3] = 0xFF;
 
-		D_8005BB34[1].v.ob[0] = 0x140;
-		D_8005BB34[1].v.ob[1] = baseY.signedValue;
-		D_8005BB34[1].v.ob[2] = -5;
-		D_8005BB34[1].v.flag = 0;
-		D_8005BB34[1].v.tc[0] = 0;
-		D_8005BB34[1].v.tc[1] = 0;
-		D_8005BB34[1].v.cn[0] = 0x5A;
-		D_8005BB34[1].v.cn[1] = 0x87;
-		D_8005BB34[1].v.cn[2] = 0xC8;
-		D_8005BB34[1].v.cn[3] = 0xFF;
+		vertexCursor[1].v.ob[0] = 0x140;
+		vertexCursor[1].v.ob[1] = baseY.signedValue;
+		vertexCursor[1].v.ob[2] = -5;
+		vertexCursor[1].v.flag = 0;
+		vertexCursor[1].v.tc[0] = 0;
+		vertexCursor[1].v.tc[1] = 0;
+		vertexCursor[1].v.cn[0] = 0x5A;
+		vertexCursor[1].v.cn[1] = 0x87;
+		vertexCursor[1].v.cn[2] = 0xC8;
+		vertexCursor[1].v.cn[3] = 0xFF;
 
-		D_8005BB34[2].v.ob[0] = 0;
-		D_8005BB34[2].v.ob[1] = y1;
-		D_8005BB34[2].v.ob[2] = -5;
-		D_8005BB34[2].v.flag = 0;
-		D_8005BB34[2].v.tc[0] = 0;
-		D_8005BB34[2].v.tc[1] = 0;
-		D_8005BB34[2].v.cn[0] = 0x5F;
-		D_8005BB34[2].v.cn[1] = 0x8C;
-		D_8005BB34[2].v.cn[2] = 0x96;
-		D_8005BB34[2].v.cn[3] = 0xFF;
+		vertexCursor[2].v.ob[0] = 0;
+		vertexCursor[2].v.ob[1] = y1;
+		vertexCursor[2].v.ob[2] = -5;
+		vertexCursor[2].v.flag = 0;
+		vertexCursor[2].v.tc[0] = 0;
+		vertexCursor[2].v.tc[1] = 0;
+		vertexCursor[2].v.cn[0] = 0x5F;
+		vertexCursor[2].v.cn[1] = 0x8C;
+		vertexCursor[2].v.cn[2] = 0x96;
+		vertexCursor[2].v.cn[3] = 0xFF;
 
-		D_8005BB34[3].v.ob[0] = 0x140;
-		D_8005BB34[3].v.ob[1] = y1;
-		D_8005BB34[3].v.ob[2] = -5;
-		D_8005BB34[3].v.flag = 0;
-		D_8005BB34[3].v.tc[0] = 0;
-		D_8005BB34[3].v.tc[1] = 0;
-		D_8005BB34[3].v.cn[0] = 0x5F;
-		D_8005BB34[3].v.cn[1] = 0x8C;
-		D_8005BB34[3].v.cn[2] = 0x96;
-		D_8005BB34[3].v.cn[3] = 0xFF;
+		vertexCursor[3].v.ob[0] = 0x140;
+		vertexCursor[3].v.ob[1] = y1;
+		vertexCursor[3].v.ob[2] = -5;
+		vertexCursor[3].v.flag = 0;
+		vertexCursor[3].v.tc[0] = 0;
+		vertexCursor[3].v.tc[1] = 0;
+		vertexCursor[3].v.cn[0] = 0x5F;
+		vertexCursor[3].v.cn[1] = 0x8C;
+		vertexCursor[3].v.cn[2] = 0x96;
+		vertexCursor[3].v.cn[3] = 0xFF;
 
-		D_8005BB34[4].v.ob[0] = 0;
-		D_8005BB34[4].v.ob[1] = y2;
-		D_8005BB34[4].v.ob[2] = -5;
-		D_8005BB34[4].v.flag = 0;
-		D_8005BB34[4].v.tc[0] = 0;
-		D_8005BB34[4].v.tc[1] = 0;
-		D_8005BB34[4].v.cn[0] = 0x8C;
-		D_8005BB34[4].v.cn[1] = 0x96;
-		D_8005BB34[4].v.cn[2] = 0x69;
-		D_8005BB34[4].v.cn[3] = 0xFF;
+		vertexCursor[4].v.ob[0] = 0;
+		vertexCursor[4].v.ob[1] = y2;
+		vertexCursor[4].v.ob[2] = -5;
+		vertexCursor[4].v.flag = 0;
+		vertexCursor[4].v.tc[0] = 0;
+		vertexCursor[4].v.tc[1] = 0;
+		vertexCursor[4].v.cn[0] = 0x8C;
+		vertexCursor[4].v.cn[1] = 0x96;
+		vertexCursor[4].v.cn[2] = 0x69;
+		vertexCursor[4].v.cn[3] = 0xFF;
 
-		D_8005BB34[5].v.ob[0] = 0x140;
-		D_8005BB34[5].v.ob[1] = y2;
-		D_8005BB34[5].v.ob[2] = -5;
-		D_8005BB34[5].v.flag = 0;
-		D_8005BB34[5].v.tc[0] = 0;
-		D_8005BB34[5].v.tc[1] = 0;
-		D_8005BB34[5].v.cn[0] = 0x8C;
-		D_8005BB34[5].v.cn[1] = 0x96;
-		D_8005BB34[5].v.cn[2] = 0x69;
-		D_8005BB34[5].v.cn[3] = 0xFF;
+		vertexCursor[5].v.ob[0] = 0x140;
+		vertexCursor[5].v.ob[1] = y2;
+		vertexCursor[5].v.ob[2] = -5;
+		vertexCursor[5].v.flag = 0;
+		vertexCursor[5].v.tc[0] = 0;
+		vertexCursor[5].v.tc[1] = 0;
+		vertexCursor[5].v.cn[0] = 0x8C;
+		vertexCursor[5].v.cn[1] = 0x96;
+		vertexCursor[5].v.cn[2] = 0x69;
+		vertexCursor[5].v.cn[3] = 0xFF;
 
-		D_8005BB34[6].v.ob[0] = 0;
-		D_8005BB34[6].v.ob[1] = y3;
-		D_8005BB34[6].v.ob[2] = -5;
-		D_8005BB34[6].v.flag = 0;
-		D_8005BB34[6].v.tc[0] = 0;
-		D_8005BB34[6].v.tc[1] = 0;
-		D_8005BB34[6].v.cn[0] = 0x05;
-		D_8005BB34[6].v.cn[1] = 0x64;
-		D_8005BB34[6].v.cn[2] = 0x0F;
-		D_8005BB34[6].v.cn[3] = 0xFF;
+		vertexCursor[6].v.ob[0] = 0;
+		vertexCursor[6].v.ob[1] = y3;
+		vertexCursor[6].v.ob[2] = -5;
+		vertexCursor[6].v.flag = 0;
+		vertexCursor[6].v.tc[0] = 0;
+		vertexCursor[6].v.tc[1] = 0;
+		vertexCursor[6].v.cn[0] = 0x05;
+		vertexCursor[6].v.cn[1] = 0x64;
+		vertexCursor[6].v.cn[2] = 0x0F;
+		vertexCursor[6].v.cn[3] = 0xFF;
 
-		D_8005BB34[7].v.ob[0] = 0x140;
-		D_8005BB34[7].v.ob[1] = y3;
-		D_8005BB34[7].v.ob[2] = -5;
-		D_8005BB34[7].v.flag = 0;
-		D_8005BB34[7].v.tc[0] = 0;
-		D_8005BB34[7].v.tc[1] = 0;
-		D_8005BB34[7].v.cn[0] = 0x05;
-		D_8005BB34[7].v.cn[1] = 0x64;
-		D_8005BB34[7].v.cn[2] = 0x0F;
-		D_8005BB34[7].v.cn[3] = 0xFF;
+		vertexCursor[7].v.ob[0] = 0x140;
+		vertexCursor[7].v.ob[1] = y3;
+		vertexCursor[7].v.ob[2] = -5;
+		vertexCursor[7].v.flag = 0;
+		vertexCursor[7].v.tc[0] = 0;
+		vertexCursor[7].v.tc[1] = 0;
+		vertexCursor[7].v.cn[0] = 0x05;
+		vertexCursor[7].v.cn[1] = 0x64;
+		vertexCursor[7].v.cn[2] = 0x0F;
+		vertexCursor[7].v.cn[3] = 0xFF;
 
-		D_8005BB34[8].v.ob[0] = 0;
-		D_8005BB34[8].v.ob[1] = y4;
-		D_8005BB34[8].v.ob[2] = -5;
-		D_8005BB34[8].v.flag = 0;
-		D_8005BB34[8].v.tc[0] = 0;
-		D_8005BB34[8].v.tc[1] = 0;
-		D_8005BB34[8].v.cn[0] = 0x00;
-		D_8005BB34[8].v.cn[1] = 0x19;
-		D_8005BB34[8].v.cn[2] = 0x0F;
-		D_8005BB34[8].v.cn[3] = 0xFF;
+		vertexCursor[8].v.ob[0] = 0;
+		vertexCursor[8].v.ob[1] = y4;
+		vertexCursor[8].v.ob[2] = -5;
+		vertexCursor[8].v.flag = 0;
+		vertexCursor[8].v.tc[0] = 0;
+		vertexCursor[8].v.tc[1] = 0;
+		vertexCursor[8].v.cn[0] = 0x00;
+		vertexCursor[8].v.cn[1] = 0x19;
+		vertexCursor[8].v.cn[2] = 0x0F;
+		vertexCursor[8].v.cn[3] = 0xFF;
 
-		D_8005BB34[9].v.ob[0] = 0x140;
-		D_8005BB34[9].v.ob[1] = y4;
-		D_8005BB34[9].v.ob[2] = -5;
-		D_8005BB34[9].v.flag = 0;
-		D_8005BB34[9].v.tc[0] = 0;
-		D_8005BB34[9].v.tc[1] = 0;
-		D_8005BB34[9].v.cn[0] = 0x00;
-		D_8005BB34[9].v.cn[1] = 0x19;
-		D_8005BB34[9].v.cn[2] = 0x0F;
-		D_8005BB34[9].v.cn[3] = 0xFF;
+		vertexCursor[9].v.ob[0] = 0x140;
+		vertexCursor[9].v.ob[1] = y4;
+		vertexCursor[9].v.ob[2] = -5;
+		vertexCursor[9].v.flag = 0;
+		vertexCursor[9].v.tc[0] = 0;
+		vertexCursor[9].v.tc[1] = 0;
+		vertexCursor[9].v.cn[0] = 0x00;
+		vertexCursor[9].v.cn[1] = 0x19;
+		vertexCursor[9].v.cn[2] = 0x0F;
+		vertexCursor[9].v.cn[3] = 0xFF;
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-	gSPClearGeometryMode(D_8005BB2C++, -1);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADE | G_SHADING_SMOOTH);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+	gSPClearGeometryMode(displayListCursor++, -1);
+	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
 
-	guOrtho(D_8005BB38, 0.0f, 320.0f, 240.0f, 0.0f, -100.0f, 100.0f, 1.0f);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+	guOrtho(matrixCursor, 0.0f, 320.0f, 240.0f, 0.0f, -100.0f, 100.0f, 1.0f);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-	func_800039D0_45D0(NULL, NULL, NULL, D_8005BB38);
+	func_800039D0_45D0(NULL, NULL, NULL, matrixCursor);
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 	if ((D_800A0964_188A24 == 0) || ((u8)D_800E73DF != 4)) {
-		gSPVertex(D_8005BB2C++, OS_PHYSICAL_TO_K0(D_8005BB34), 10, 0);
-		gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 1, 2, 3, 0);
-		gSP2Triangles(D_8005BB2C++, 2, 3, 4, 0, 3, 4, 5, 0);
-		gSP2Triangles(D_8005BB2C++, 4, 5, 6, 0, 5, 6, 7, 0);
-		gSP2Triangles(D_8005BB2C++, 6, 7, 8, 0, 7, 8, 9, 0);
+		gSPVertex(displayListCursor++, OS_PHYSICAL_TO_K0(vertexCursor), 10, 0);
+		gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 1, 2, 3, 0);
+		gSP2Triangles(displayListCursor++, 2, 3, 4, 0, 3, 4, 5, 0);
+		gSP2Triangles(displayListCursor++, 4, 5, 6, 0, 5, 6, 7, 0);
+		gSP2Triangles(displayListCursor++, 6, 7, 8, 0, 7, 8, 9, 0);
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	D_8005BB34 += 10;
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BACK | G_LIGHTING);
+	gDPPipeSync(displayListCursor++);
+	vertexCursor += 10;
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BACK | G_LIGHTING);
 }
 
 // US func_8007453C_15C5FC
@@ -7621,7 +7621,7 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 	s32 variant;
 	s16 sp5C[6];
 
-	cellType = D_800E69A8[(D_800E6460 * arg1) + arg0];
+	cellType = D_800E69A8[(roomGridWidth * arg1) + arg0];
 	if (cellType != 0xFF) {
 
 		xBase = arg0 * 0x60;
@@ -7643,10 +7643,10 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 		}
 
 		textureOffset = D_800E65C4[(cellType & 0xE0) >> 5];
-		gSPSegment(D_8005BB2C++, 6, &D_800A5720[textureOffset * 2]);
+		gSPSegment(displayListCursor++, 6, &D_800A5720[textureOffset * 2]);
 
 		variant = (cellType & 0x1C) >> 2;
-		if ((variant == 4) && (D_800E65C8->unkC != 0xFF)) {
+		if ((variant == 4) && (currentRoomConfig->unkC != 0xFF)) {
 			rotation = (cellType & 3) << 0xE;
 			sp94[0] = rotation;
 			sp94[1] = 0;
@@ -7656,31 +7656,31 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 
 			sp5C[0] = 0x40; sp5C[1] = 0x40; sp5C[2] = 0x40;
 
-			switch (D_800E65C8->unkC) {
+			switch (currentRoomConfig->unkC) {
 				case 0x400:
 					sp94[3] = (s16)(s32)(((f64)((f32)D_800E65DC * 32768.0f)) / 180.0);
 					sp94[4] = 0;
 					sp94[5] = 0;
-					sp70[3] = D_800E65C8->unk18 << 0x10;
+					sp70[3] = currentRoomConfig->unk18 << 0x10;
 					sp70[4] = 0;
-					sp70[5] = D_800E65C8->unk1C << 0x10;
+					sp70[5] = currentRoomConfig->unk1C << 0x10;
 					break;
 
 				case 0x1000:
 					sp94[3] = 0;
 					sp94[4] = 0;
 					sp94[5] = 0;
-					sp70[3] = (D_800E65C8->unk18 + D_800E65DC) << 0x10;
+					sp70[3] = (currentRoomConfig->unk18 + D_800E65DC) << 0x10;
 					sp70[4] = 0;
-					sp70[5] = D_800E65C8->unk1C << 0x10;
+					sp70[5] = currentRoomConfig->unk1C << 0x10;
 					break;
 
 				case 0x2000:
 					sp94[3] = 0;
 					sp94[4] = 0;
 					sp94[5] = 0;
-					sp70[3] = D_800E65C8->unk18 << 0x10; sp70[4] = D_800E65DC << 0x10;
-					sp70[5] = D_800E65C8->unk1C << 0x10;
+					sp70[3] = currentRoomConfig->unk18 << 0x10; sp70[4] = D_800E65DC << 0x10;
+					sp70[5] = currentRoomConfig->unk1C << 0x10;
 					break;
 
 				default:
@@ -7693,23 +7693,23 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 			sp5C[5] = 0x100;
 			func_80076A58_15EB18(1, sp94, sp70, sp5C, D_800E65C0[variant]);
 
-			if (D_800E65C8->unk2C != 0) {
-				gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+			if (currentRoomConfig->unk2C != 0) {
+				gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
 				func_800773F4_15F4B4(
-					D_800E65C8->unk2C,
+					currentRoomConfig->unk2C,
 					worldX << 0x10,
 					0,
 					(zBase - 0x30) << 0x10,
 					0,
 					rotation,
 					0,
-					D_8005BB38++,
+					matrixCursor++,
 					1,
 					0x40
 				);
 
-				gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
+				gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 			}
 		} else {
 
@@ -7721,7 +7721,7 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 				0,
 				(cellType & 3) << 0xE,
 				0,
-				D_8005BB38++,
+				matrixCursor++,
 				1,
 				0x40
 			);
@@ -7734,7 +7734,7 @@ void func_80074998_15CA58(void) {
 	s32 var_s0;
 	s32 var_s1;
 
-	var_s1 = D_800E6460 - 1;
+	var_s1 = roomGridWidth - 1;
 	if (var_s1 >= 0) {
 		do {
 			var_s0 = D_800E6464 - 1;
@@ -7754,7 +7754,7 @@ void func_80074A0C_15CACC(void) {
 	s32 var_s0;
 	s32 var_s1;
 
-	var_s1 = D_800E6460 - 1;
+	var_s1 = roomGridWidth - 1;
 	if (var_s1 >= 0) {
 		do {
 			if (D_800E6464 > 0) {
@@ -7775,7 +7775,7 @@ void func_80074A8C_15CB4C(void) {
 	s32 var_s1;
 
 	var_s1 = 0;
-	if (var_s1 < D_800E6460) {
+	if (var_s1 < roomGridWidth) {
 		do {
 			var_s0 = D_800E6464 - 1;
 			if (var_s0 >= 0) {
@@ -7785,7 +7785,7 @@ void func_80074A8C_15CB4C(void) {
 				} while (var_s0 >= 0);
 			}
 			var_s1 += 1;
-		} while (var_s1 < D_800E6460);
+		} while (var_s1 < roomGridWidth);
 	}
 }
 
@@ -7795,7 +7795,7 @@ void func_80074B0C_15CBCC(void) {
 	s32 var_s1;
 
 	var_s1 = 0;
-	if (var_s1 < D_800E6460) {
+	if (var_s1 < roomGridWidth) {
 		do {
 			if (D_800E6464 > 0) {
 				var_s0 = 0;
@@ -7805,7 +7805,7 @@ void func_80074B0C_15CBCC(void) {
 				} while (var_s0 < D_800E6464);
 			}
 			var_s1 += 1;
-		} while (var_s1 < D_800E6460);
+		} while (var_s1 < roomGridWidth);
 	}
 }
 
@@ -7817,12 +7817,12 @@ void func_80074B98_15CC58(void) {
 	var_s1 = D_800E6464 - 1;
 	if (var_s1 >= 0) {
 		do {
-			if (D_800E6460 > 0) {
+			if (roomGridWidth > 0) {
 				var_s0 = 0;
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
 					var_s0 += 1;
-				} while (var_s0 < D_800E6460);
+				} while (var_s0 < roomGridWidth);
 			}
 			var_s1 -= 1;
 		} while (var_s1 >= 0);
@@ -7837,7 +7837,7 @@ void func_80074C18_15CCD8(void) {
 	var_s1 = D_800E6464 - 1;
 	if (var_s1 >= 0) {
 		do {
-			var_s0 = D_800E6460 - 1;
+			var_s0 = roomGridWidth - 1;
 			if (var_s0 >= 0) {
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
@@ -7857,12 +7857,12 @@ void func_80074C8C_15CD4C(void) {
 	var_s1 = 0;
 	if (var_s1 < D_800E6464) {
 		do {
-			if (D_800E6460 > 0) {
+			if (roomGridWidth > 0) {
 				var_s0 = 0;
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
 					var_s0 += 1;
-				} while (var_s0 < D_800E6460);
+				} while (var_s0 < roomGridWidth);
 			}
 			var_s1 += 1;
 		} while (var_s1 < D_800E6464);
@@ -7877,7 +7877,7 @@ void func_80074D18_15CDD8(void) {
 	var_s1 = 0;
 	if (var_s1 < D_800E6464) {
 		do {
-			var_s0 = D_800E6460 - 1;
+			var_s0 = roomGridWidth - 1;
 			if (var_s0 >= 0) {
 				do {
 					DrawOrCullRoomTile(var_s0, var_s1);
@@ -7899,7 +7899,7 @@ void func_80074D98_15CE58(s32 arg0) {
 		return;
 	}
 
-	if ((D_800E66A8[arg0].unk0 != 0x18) || (buildingInteriorToLoadId != 0x20)) {
+	if ((D_800E66A8[arg0].typeIndex != 0x18) || (buildingInteriorToLoadId != 0x20)) {
 		return;
 	}
 
@@ -7907,8 +7907,8 @@ void func_80074D98_15CE58(s32 arg0) {
 		return;
 	}
 
-	tempX = D_800E66A8[arg0].unk2 - 0x60;
-	tempZ = D_800E66A8[arg0].unk6 - 0x60;
+	tempX = D_800E66A8[arg0].positionX - 0x60;
+	tempZ = D_800E66A8[arg0].positionZ - 0x60;
 	y = (s32) ((f32) (D_800E66A8[arg0].unk4 - 0x60) + D_800E66A8[arg0].unk24 + 165.0f);
 
 	D_8008DE50_175F10.room.torchHandles[0] = func_80084EEC_16CFAC((s16) (tempX + 0x14), y, (s16) (tempZ + 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
@@ -7922,7 +7922,7 @@ void func_80074FF0_15D0B0(void) {
 	f64 radiusScale = 1.5;
 	f64 angleDivisor;
 	u32 objectIndex;
-	Unk800E66A8 *entry;
+	RoomObjectInstance *entry;
 	s32 halfDimension;
 	s32 i;
 	s32 pad;
@@ -7936,25 +7936,25 @@ void func_80074FF0_15D0B0(void) {
 	f32 depth;
 	s16 scale[6];
 
-	gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+	gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	for (i = 0; i < D_800E668C; i++) {
 		angleDivisor = 180.0;
 		entry = &D_800E66A8[i];
-		objectIndex = entry->unk0;
+		objectIndex = entry->typeIndex;
 		if (D_800E65BC[objectIndex].unk44 & 1) {
 			displayList = D_800E65BC[objectIndex].unk0;
-			width = D_800E65BC[objectIndex].unk18;
-			depth = D_800E65BC[objectIndex].unk1A;
+			width = D_800E65BC[objectIndex].width;
+			depth = D_800E65BC[objectIndex].depth;
 			if (depth < width) {
 				halfDimension = width / halfDivisor;
 			} else {
 				halfDimension = depth / halfDivisor;
 			}
 			if (func_8007C428_1644E8(
-					entry->unk2 - 0x60,
+					entry->positionX - 0x60,
 					entry->unk4,
-					entry->unk6 - 0x60,
+					entry->positionZ - 0x60,
 					halfDimension * radiusScale,
 					D_8008DDF4_175EB4,
 					D_8008DDF8_175EB8,
@@ -7965,9 +7965,9 @@ void func_80074FF0_15D0B0(void) {
 					rotation[0] = entry->unk8 << 0xE;
 					rotation[1] = 0;
 					rotation[2] = 0;
-					position[0] = (entry->unk2 - 0x60) << 0x10;
+					position[0] = (entry->positionX - 0x60) << 0x10;
 					position[1] = entry->unk4 << 0x10;
-					position[2] = (entry->unk6 - 0x60) << 0x10;
+					position[2] = (entry->positionZ - 0x60) << 0x10;
 					scale[0] = 0x40;
 					scale[1] = 0x40;
 					scale[2] = 0x40;
@@ -7979,31 +7979,31 @@ void func_80074FF0_15D0B0(void) {
 					position[5] = entry->unk28 * positionScale;
 					scale[3] = 0x100; scale[4] = 0x100; scale[5] = 0x100;
 					func_80076A58_15EB18(1, rotation, position, scale, displayList);
-				} else if (((D_800E65BC[objectIndex].unk40 & 0x04000000) && (entry->unk2E & 1)) ||
-						((D_800E65BC[objectIndex].unk40 & 0x08000000) && !(entry->unk2E & 1))) {
+				} else if (((D_800E65BC[objectIndex].unk40 & 0x04000000) && (entry->visitFlags & 1)) ||
+						((D_800E65BC[objectIndex].unk40 & 0x08000000) && !(entry->visitFlags & 1))) {
 					func_800773F4_15F4B4(
 						displayList,
-						(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+						(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 						(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-						(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
-						0, entry->unk8 << 0xE, 0, D_8005BB38++, 0, 0x40);
+						(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
+						0, entry->unk8 << 0xE, 0, matrixCursor++, 0, 0x40);
 					func_800773F4_15F4B4(
 						D_800E65BC[objectIndex].unk4,
 						D_800E65BC[objectIndex].unk2C << 0x10,
 						D_800E65BC[objectIndex].unk2E << 0x10,
 						D_800E65BC[objectIndex].unk30 << 0x10,
-						0, 0, 0, D_8005BB38++, 1, 0x100);
-					gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+						0, 0, 0, matrixCursor++, 1, 0x100);
+					gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 				} else {
 					func_800773F4_15F4B4(
 						displayList,
-						(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+						(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 						(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-						(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+						(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 						(s16)((entry->unk14 * angleScale) / angleDivisor),
 						(entry->unk8 << 0xE) + (s16)((entry->unk18 * angleScale) / angleDivisor),
 						(s16)((entry->unk1C * angleScale) / angleDivisor),
-						D_8005BB38++, 1, 0x40);
+						matrixCursor++, 1, 0x40);
 				}
 			}
 		}
@@ -8016,7 +8016,7 @@ void func_8007568C_15D74C(void) {
 	s32 paletteIndex;
 	f64 radiusScale = 1.5;
 	f64 angleDivisor;
-	Unk800E66A8 *entry;
+	RoomObjectInstance *entry;
 	f32 dimX;
 	f32 dimZ;
 	s32 objIdx;
@@ -8033,8 +8033,8 @@ void func_8007568C_15D74C(void) {
 	s16 scale[6];
 	Unk8008DED0Entry *effectEntry;
 
-	gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
+	gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 
 	if (D_8008DDF0_175EB0 < 180.0f) {
 		if (D_8008DDF0_175EB0 < 90.0f) {
@@ -8060,65 +8060,65 @@ void func_8007568C_15D74C(void) {
 		func_80074D18_15CDD8();
 	}
 
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
 	for (i = 0; i < D_800E668C; i++) {
 		angleDivisor = 180.0;
 		entry = &D_800E66A8[i];
-		objIdx = entry->unk0;
+		objIdx = entry->typeIndex;
 
 		if (!(D_800E65BC[objIdx].unk44 & 1)) {
 			if (objIdx == 0x1F) {
-				dimX = D_800E65BC[objIdx].unk18;
-				dimZ = D_800E65BC[objIdx].unk1A;
+				dimX = D_800E65BC[objIdx].width;
+				dimZ = D_800E65BC[objIdx].depth;
 				halfDim = (dimZ < dimX) ? (s32)(dimX / halfDivisor) : (s32)(dimZ / halfDivisor);
-				if (func_8007C428_1644E8(entry->unk2 - 0x60, entry->unk4, entry->unk6 - 0x60,
+				if (func_8007C428_1644E8(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60,
 					halfDim * radiusScale, D_8008DDF4_175EB4, D_8008DDF8_175EB8,
 					D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), 0x238E)) {
-					DrawNpc(entry->unk2 - 0x60, entry->unk4, entry->unk6 - 0x60, entry->unk8 << 0xE);
+					DrawNpc(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60, entry->unk8 << 0xE);
 				}
 			} else {
-				if ((D_800E65BC[objIdx].unk40 & 0x10000000) && (entry->unk2E & 1)) {
+				if ((D_800E65BC[objIdx].unk40 & 0x10000000) && (entry->visitFlags & 1)) {
 					variant = D_800E65BC[objIdx].unk4;
 				} else {
 					variant = D_800E65BC[objIdx].unk0;
 				}
 
 				if (variant != NULL) {
-					dimX = D_800E65BC[objIdx].unk18;
-					dimZ = D_800E65BC[objIdx].unk1A;
+					dimX = D_800E65BC[objIdx].width;
+					dimZ = D_800E65BC[objIdx].depth;
 					halfDim = (dimZ < dimX) ? (s32)(dimX / halfDivisor) : (s32)(dimZ / halfDivisor);
 
-					if (func_8007C428_1644E8(entry->unk2 - 0x60, entry->unk4, entry->unk6 - 0x60,
+					if (func_8007C428_1644E8(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60,
 						halfDim * radiusScale, D_8008DDF4_175EB4, D_8008DDF8_175EB8,
 						D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), 0x238E)) {
 						if (objIdx == 0x1E) {
-							gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
+							gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 							paletteIndex = (entry->unk2C & 0xFC) >> 2;
 							textureOffset = D_800E65C4[paletteIndex];
-							gSPSegment(D_8005BB2C++, 6, &D_800A5720[textureOffset * 2]);
+							gSPSegment(displayListCursor++, 6, &D_800A5720[textureOffset * 2]);
 
 							func_800773F4_15F4B4(
 								variant,
-								(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+								(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 								(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-								(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+								(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 								0,
 								entry->unk8 << 0xE,
 								0,
-								D_8005BB38++,
+								matrixCursor++,
 								1,
 								0x40
 							);
 
-							gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+							gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 						} else if (D_800E65BC[objIdx].unk40 & 0x100) {
 							rotation[0] = entry->unk8 << 0xE;
 							rotation[1] = 0;
 							rotation[2] = 0;
-							position[0] = (entry->unk2 - 0x60) << 0x10;
+							position[0] = (entry->positionX - 0x60) << 0x10;
 							position[1] = entry->unk4 << 0x10;
-							position[2] = (entry->unk6 - 0x60) << 0x10;
+							position[2] = (entry->positionZ - 0x60) << 0x10;
 							scale[0] = 0x40;
 							scale[1] = 0x40;
 							scale[2] = 0x40;
@@ -8130,35 +8130,35 @@ void func_8007568C_15D74C(void) {
 							position[5] = (s32)(entry->unk28 * positionScale);
 							scale[3] = 0x100; scale[4] = 0x100; scale[5] = 0x100;
 							func_80076A58_15EB18(1, rotation, position, scale, variant);
-						} else if (((D_800E65BC[objIdx].unk40 & 0x04000000) && (entry->unk2E & 1)) ||
-								   ((D_800E65BC[objIdx].unk40 & 0x08000000) && !(entry->unk2E & 1))) {
+						} else if (((D_800E65BC[objIdx].unk40 & 0x04000000) && (entry->visitFlags & 1)) ||
+								   ((D_800E65BC[objIdx].unk40 & 0x08000000) && !(entry->visitFlags & 1))) {
 							func_800773F4_15F4B4(
 								variant,
-								(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+								(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 								(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-								(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+								(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 								0,
 								entry->unk8 << 0xE,
 								0,
-								D_8005BB38++,
+								matrixCursor++,
 								0,
 								0x40
 							);
 
 							func_800773F4_15F4B4(D_800E65BC[objIdx].unk4, D_800E65BC[objIdx].unk2C << 0x10, D_800E65BC[objIdx].unk2E << 0x10, D_800E65BC[objIdx].unk30 << 0x10,
-								0, 0, 0, D_8005BB38++, 1, 0x100);
+								0, 0, 0, matrixCursor++, 1, 0x100);
 
-							gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+							gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 						} else {
 							func_800773F4_15F4B4(
 								variant,
-								(s32)(entry->unk20 * positionScale) + ((entry->unk2 - 0x60) << 0x10),
+								(s32)(entry->unk20 * positionScale) + ((entry->positionX - 0x60) << 0x10),
 								(s32)(entry->unk24 * positionScale) + (entry->unk4 << 0x10),
-								(s32)(entry->unk28 * positionScale) + ((entry->unk6 - 0x60) << 0x10),
+								(s32)(entry->unk28 * positionScale) + ((entry->positionZ - 0x60) << 0x10),
 								(s16)((entry->unk14 * angleScale) / angleDivisor),
 								(entry->unk8 << 0xE) + (s16)((entry->unk18 * angleScale) / angleDivisor),
 								(s16)((entry->unk1C * angleScale) / angleDivisor),
-								D_8005BB38++,
+								matrixCursor++,
 								1,
 								0x40
 							);
@@ -8182,70 +8182,70 @@ void func_8007568C_15D74C(void) {
 	}
 
 	if (D_800E65F0 == 5) {
-		func_80073714_15B7D4(5, 5, D_800E65C8->unk4 + D_800E65CC, 2, D_800E65C8->unk8, 0xFA, 0xFA, 0);
+		func_80073714_15B7D4(5, 5, currentRoomConfig->unk4 + D_800E65CC, 2, currentRoomConfig->unk8, 0xFA, 0xFA, 0);
 	}
 
-	if (D_800E65A8 & 0x10) {
+	if (interiorStateFlags & 0x10) {
 		effectIndex = (D_800E664E & 0xFC) >> 2;
 		effectKind = D_800E664E & 3;
 		if (effectKind == 2) {
 			effectEntry = &D_8008DED0_175F90[effectIndex];
 			if (effectEntry->unk8 != 0) {
-				gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
+				gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 
 				func_800773F4_15F4B4(effectEntry->unk0, (s32)(D_800E6650.x * 65536.0f), (s32)(D_800E6650.y * 65536.0f),
-					(s32)(D_800E6650.z * 65536.0f), 0, D_800E6634, 0, D_8005BB38++, 1, 0x40);
+					(s32)(D_800E6650.z * 65536.0f), 0, D_800E6634, 0, matrixCursor++, 1, 0x40);
 
-				gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
+				gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
 			} else {
 				func_8008B53C_1735FC(D_800E6650.x, D_800E6650.y, D_800E6650.z, 0x28, effectIndex);
 			}
 		} else {
 			func_800773F4_15F4B4(D_8008DFA0_176060[currentLevel][effectIndex], (s32)(D_800E6650.x * 65536.0f),
-				(s32)(D_800E6650.y * 65536.0f), (s32)(D_800E6650.z * 65536.0f), 0, D_800E6634, 0, D_8005BB38++, 1, 0x40);
+				(s32)(D_800E6650.y * 65536.0f), (s32)(D_800E6650.z * 65536.0f), 0, D_800E6634, 0, matrixCursor++, 1, 0x40);
 		}
 
-		gSPSetLights2(D_8005BB2C++, D_8008DE50_175F10.lights);
+		gSPSetLights2(displayListCursor++, D_8008DE50_175F10.lights);
 	}
 }
 
 // AI - Renders highlighted rectangle at a room entry position
 void func_80076538_15E5F8(s32 arg0) {
-	Unk800E66A8 *temp_v0;
-	Unk80070F7CObj *temp_v0_2;
-	Unk80070F7CObj *temp_v0_3;
-	Unk80070F7CObj *temp_v0_4;
-	Unk80070F7CObj *temp_v0_5;
+	RoomObjectInstance *temp_v0;
+	RoomObjectType *temp_v0_2;
+	RoomObjectType *temp_v0_3;
+	RoomObjectType *temp_v0_4;
+	RoomObjectType *temp_v0_5;
 	s32 var_t0;
 	s32 var_v1;
 	u8 temp_a2;
 
 	temp_v0 = &D_800E66A8[arg0];
-	temp_a2 = temp_v0->unk0;
-	var_v1 = temp_v0->unk2;
-	var_t0 = temp_v0->unk6;
+	temp_a2 = temp_v0->typeIndex;
+	var_v1 = temp_v0->positionX;
+	var_t0 = temp_v0->positionZ;
 
 	switch (temp_v0->unk8) {
 		case 0:
-			temp_v0_2 = &((Unk80070F7CObj *) D_800E65BC)[temp_a2];
+			temp_v0_2 = &((RoomObjectType *) D_800E65BC)[temp_a2];
 			var_v1 += temp_v0_2->unk8;
 			var_t0 += temp_v0_2->unkA;
 			break;
 
 		case 1:
-			temp_v0_3 = &((Unk80070F7CObj *) D_800E65BC)[temp_a2];
+			temp_v0_3 = &((RoomObjectType *) D_800E65BC)[temp_a2];
 			var_v1 += temp_v0_3->unkA;
 			var_t0 -= temp_v0_3->unk8;
 			break;
 
 		case 2:
-			temp_v0_4 = &((Unk80070F7CObj *) D_800E65BC)[temp_a2];
+			temp_v0_4 = &((RoomObjectType *) D_800E65BC)[temp_a2];
 			var_v1 -= temp_v0_4->unk8;
 			var_t0 -= temp_v0_4->unkA;
 			break;
 
 		case 3:
-			temp_v0_5 = &((Unk80070F7CObj *) D_800E65BC)[temp_a2];
+			temp_v0_5 = &((RoomObjectType *) D_800E65BC)[temp_a2];
 			var_v1 -= temp_v0_5->unkA;
 			var_t0 += temp_v0_5->unk8;
 			break;
@@ -8266,42 +8266,42 @@ void func_80076678_15E738(s32 arg0) {
 	s32 sp38;
 	s32 objIdx;
 
-	objIdx = D_800E66A8[arg0].unk0;
-	temp_t0 = D_800E66A8[arg0].unk2;
-	temp_t1 = D_800E66A8[arg0].unk6;
+	objIdx = D_800E66A8[arg0].typeIndex;
+	temp_t0 = D_800E66A8[arg0].positionX;
+	temp_t1 = D_800E66A8[arg0].positionZ;
 
 	switch (D_800E66A8[arg0].unk8) {
 		case 0:
-			sp4C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk18;
-			sp48 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp44 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk36;
-			sp40 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk38;
-			sp3C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3A;
-			sp38 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3B;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp44 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
+			sp40 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
+			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
+			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
 			break;
 		case 1:
-			sp4C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp48 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk18;
-			sp44 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk38;
-			sp40 = -((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk36;
-			sp3C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3B;
-			sp38 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3A;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp44 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
+			sp40 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
+			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
+			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
 			break;
 		case 2:
-			sp4C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk18;
-			sp48 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp44 = -((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk36;
-			sp40 = -((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk38;
-			sp3C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3A;
-			sp38 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3B;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp44 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
+			sp40 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
+			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
+			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
 			break;
 		case 3:
-			sp4C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk1A;
-			sp48 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk18;
-			sp44 = -((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk38;
-			sp40 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk36;
-			sp3C = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3B;
-			sp38 = ((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx].unk3A;
+			sp4C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].depth;
+			sp48 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].width;
+			sp44 = -((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetZ;
+			sp40 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].doorOffsetX;
+			sp3C = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3B;
+			sp38 = ((RoomObjectType *)(s32)D_800E65BC)[objIdx].unk3A;
 			break;
 		default:
 			break;
@@ -8323,40 +8323,40 @@ void func_800768B8_15E978(s32 arg0) {
 	s16 temp_t0;
 	s16 temp_t1;
 	u16 temp_a3;
-	Unk80070F7CObj *temp_v0;
+	RoomObjectType *temp_v0;
 	s32 objIdx;
 
-	objIdx = D_800E66A8[arg0].unk0;
-	temp_v0 = &((Unk80070F7CObj *)(s32)D_800E65BC)[objIdx];
-	temp_a3 = temp_v0->unk1A;
+	objIdx = D_800E66A8[arg0].typeIndex;
+	temp_v0 = &((RoomObjectType *)(s32)D_800E65BC)[objIdx];
+	temp_a3 = temp_v0->depth;
 	temp_t0 = temp_v0->unk32;
 	temp_t1 = temp_v0->unk34;
 
 	switch (D_800E66A8[arg0].unk8) {
 		case 0:
-			sp34 = D_800E66A8[arg0].unk2 + temp_t0;
-			sp30 = D_800E66A8[arg0].unk6 + ((s32) temp_a3 / 2) + 0xF;
+			sp34 = D_800E66A8[arg0].positionX + temp_t0;
+			sp30 = D_800E66A8[arg0].positionZ + ((s32) temp_a3 / 2) + 0xF;
 			sp2C = temp_t1;
 			sp28 = 0xF;
 			break;
 
 		case 1:
-			sp30 = D_800E66A8[arg0].unk6 - temp_t0;
-			sp34 = D_800E66A8[arg0].unk2 + ((s32) temp_a3 / 2) + 0xF;
+			sp30 = D_800E66A8[arg0].positionZ - temp_t0;
+			sp34 = D_800E66A8[arg0].positionX + ((s32) temp_a3 / 2) + 0xF;
 			sp2C = 0xF;
 			sp28 = temp_t1;
 			break;
 
 		case 2:
-			sp34 = D_800E66A8[arg0].unk2 - temp_t0;
+			sp34 = D_800E66A8[arg0].positionX - temp_t0;
 			sp2C = temp_t1;
-			sp30 = (D_800E66A8[arg0].unk6 - ((s32) temp_a3 / 2)) - 0xF;
+			sp30 = (D_800E66A8[arg0].positionZ - ((s32) temp_a3 / 2)) - 0xF;
 			sp28 = 0xF;
 			break;
 
 		case 3:
-			sp30 = D_800E66A8[arg0].unk6 + temp_t0;
-			sp34 = (D_800E66A8[arg0].unk2 - ((s32) temp_a3 / 2)) - 0xF;
+			sp30 = D_800E66A8[arg0].positionZ + temp_t0;
+			sp34 = (D_800E66A8[arg0].positionX - ((s32) temp_a3 / 2)) - 0xF;
 			sp2C = 0xF;
 			sp28 = temp_t1;
 			break;
@@ -8373,19 +8373,19 @@ void func_80076A58_15EB18(u8 arg0, u16 *arg1, s32 *arg2, s16 *arg3, Gfx *arg4) {
 	u16 *rotation;
 	s16 *scale;
 
-	matrices = (u8 *)&D_8005BB2C[2];
-	cursor.gfx = D_8005BB2C++; cursor.gfx->words.w0 = (_SHIFTL(G_MOVEWORD, 24, 8) | _SHIFTL(7 * 4, 8, 16) | G_MW_SEGMENT); cursor.gfx->words.w1 = osVirtualToPhysical(matrices);
+	matrices = (u8 *)&displayListCursor[2];
+	cursor.gfx = displayListCursor++; cursor.gfx->words.w0 = (_SHIFTL(G_MOVEWORD, 24, 8) | _SHIFTL(7 * 4, 8, 16) | G_MW_SEGMENT); cursor.gfx->words.w1 = osVirtualToPhysical(matrices);
 
 	index = ((arg0 << 6) + 5) & ~5;
-	gSPBranchList(D_8005BB2C++, (void *)(0x07000000 + index));
-	D_8005BB2C = (Gfx *)&matrices[index];
+	gSPBranchList(displayListCursor++, (void *)(0x07000000 + index));
+	displayListCursor = (Gfx *)&matrices[index];
 
 	limit.count = arg0;
-	func_80076C08_15ECC8(arg2, arg1, arg3, D_8005BB38);
-	cursor.gfx = D_8005BB2C++;
+	func_80076C08_15ECC8(arg2, arg1, arg3, matrixCursor);
+	cursor.gfx = displayListCursor++;
 	cursor.gfx->words.w0 = (_SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW, 16, 8) | sizeof(Mtx));
-	cursor.gfx->words.w1 = K0_TO_PHYS(D_8005BB38);
-	D_8005BB38++;
+	cursor.gfx->words.w1 = K0_TO_PHYS(matrixCursor);
+	matrixCursor++;
 
 	if (limit.count > 0) {
 		cursor.position = &arg2[3];
@@ -8404,10 +8404,10 @@ void func_80076A58_15EB18(u8 arg0, u16 *arg1, s32 *arg2, s16 *arg3, Gfx *arg4) {
 		} while (index <= limit.bound);
 	}
 
-	cursor.gfx = D_8005BB2C++;
+	cursor.gfx = displayListCursor++;
 	cursor.gfx->words.w0 = _SHIFTL(G_DL, 24, 8);
 	cursor.gfx->words.w1 = (u32)arg4;
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
 void func_80076C08_15ECC8(s32 *arg0, u16 *arg1, s16 *arg2, Mtx *arg3) {
@@ -8610,11 +8610,11 @@ void func_800773F4_15F4B4(Gfx *arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16
 	sp30[1] = arg9;
 	sp30[2] = arg9;
 	func_80076C08_15ECC8(sp24, sp38, sp30, arg7);
-	gSPMatrix(D_8005BB2C++, ((u32)arg7) & 0x1FFFFFFF, (G_MTX_PUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
-	gSPDisplayList(D_8005BB2C++, arg0);
+	gSPMatrix(displayListCursor++, ((u32)arg7) & 0x1FFFFFFF, (G_MTX_PUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, arg0);
 	if (arg8 != 0)
 	{
-		gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+		gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 	}
 }
 
@@ -8622,15 +8622,15 @@ void func_800773F4_15F4B4(Gfx *arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16
 void func_800774E0_15F5A0(s32 arg0, f32 *arg1, f32 *arg2) {
 	s32 objIndex;
 
-	objIndex = D_800E66A8[arg0].unk0;
+	objIndex = D_800E66A8[arg0].typeIndex;
 	if ((D_800E66A8[arg0].unk8 == 0) || (D_800E66A8[arg0].unk8 == 2)) {
-		*arg1 = D_800E65BC[objIndex].unk18;
-		*arg2 = D_800E65BC[objIndex].unk1A;
+		*arg1 = D_800E65BC[objIndex].width;
+		*arg2 = D_800E65BC[objIndex].depth;
 		return;
 	}
 
-	*arg1 = D_800E65BC[objIndex].unk1A;
-	*arg2 = D_800E65BC[objIndex].unk18;
+	*arg1 = D_800E65BC[objIndex].depth;
+	*arg2 = D_800E65BC[objIndex].width;
 }
 
 // AI - Spawns an NPC or object in a room based on type
@@ -8647,23 +8647,23 @@ void func_800775F0_15F6B0(s32 arg0, s32 arg1)
 	switch (D_800E66A8[arg0].unk8)
 	{
 	case 0:
-		var_t0 = D_800E66A8[arg0].unk2 + D_800E65BC[arg1].unkE;
-		var_t1 = D_800E66A8[arg0].unk6 + D_800E65BC[arg1].unk12;
+		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].unkE;
+		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].unk12;
 		break;
 
 	case 1:
-		var_t0 = D_800E66A8[arg0].unk2 + D_800E65BC[arg1].unk12;
-		var_t1 = D_800E66A8[arg0].unk6 - D_800E65BC[arg1].unkE;
+		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].unk12;
+		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].unkE;
 		break;
 
 	case 2:
-		var_t0 = D_800E66A8[arg0].unk2 - D_800E65BC[arg1].unkE;
-		var_t1 = D_800E66A8[arg0].unk6 - D_800E65BC[arg1].unk12;
+		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].unkE;
+		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].unk12;
 		break;
 
 	case 3:
-		var_t0 = D_800E66A8[arg0].unk2 - D_800E65BC[arg1].unk12;
-		var_t1 = D_800E66A8[arg0].unk6 + D_800E65BC[arg1].unkE;
+		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].unk12;
+		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].unkE;
 		break;
 	}
 
@@ -8691,7 +8691,7 @@ void func_8007774C_15F80C(s32 arg0, s32 arg1) {
 	s32 y;
 	s32 var_t2;
 	s32 var_t3;
-	Unk800E66A8 *entry;
+	RoomObjectInstance *entry;
 
 	objType = D_800E65BC[arg1].unkC;
 	entry = &D_800E66A8[arg0];
@@ -8701,26 +8701,26 @@ void func_8007774C_15F80C(s32 arg0, s32 arg1) {
 
 	switch (entry->unk8) {
 		case 0:
-			x = D_800E65BC[arg1].unkE + entry->unk2;
-			z = D_800E65BC[arg1].unk12 + entry->unk6;
+			x = D_800E65BC[arg1].unkE + entry->positionX;
+			z = D_800E65BC[arg1].unk12 + entry->positionZ;
 			var_t2 = 1;
 			break;
 
 		case 1:
-			x = D_800E65BC[arg1].unk12 + entry->unk2;
-			z = entry->unk6 - D_800E65BC[arg1].unkE;
+			x = D_800E65BC[arg1].unk12 + entry->positionX;
+			z = entry->positionZ - D_800E65BC[arg1].unkE;
 			var_t3 = 1;
 			break;
 
 		case 2:
-			x = entry->unk2 - D_800E65BC[arg1].unkE;
-			z = entry->unk6 - D_800E65BC[arg1].unk12;
+			x = entry->positionX - D_800E65BC[arg1].unkE;
+			z = entry->positionZ - D_800E65BC[arg1].unk12;
 			var_t2 = -1;
 			break;
 
 		case 3:
-			x = entry->unk2 - D_800E65BC[arg1].unk12;
-			z = D_800E65BC[arg1].unkE + entry->unk6;
+			x = entry->positionX - D_800E65BC[arg1].unk12;
+			z = D_800E65BC[arg1].unkE + entry->positionZ;
 			var_t3 = -1;
 			break;
 	}
@@ -8787,7 +8787,7 @@ void func_80077A5C_15FB1C(s32 arg0, s32 arg1) {
 
 // AI - Spawns or despawns room objects based on visit flag
 void func_80077B40_15FC00(s32 arg0, s32 arg1) {
-	if (D_800E66A8[arg0].unk2E & 1) {
+	if (D_800E66A8[arg0].visitFlags & 1) {
 		func_8007774C_15F80C(arg0, arg1);
 		return;
 	}
@@ -8796,7 +8796,7 @@ void func_80077B40_15FC00(s32 arg0, s32 arg1) {
 
 // AI - Updates room visibility, object animation, and mission triggers
 void func_80077B94_15FC54(void) {
-	Unk800E66A8 *room;
+	RoomObjectInstance *room;
 	s32 stackPad;
 	f32 animationStep;
 	s32 count;
@@ -8805,17 +8805,17 @@ void func_80077B94_15FC54(void) {
 	s32 entryOffset;
 	s32 typeId;
 
-	if (D_800E65A8 & 0x10) {
+	if (interiorStateFlags & 0x10) {
 		if (D_800E6638 != 0) {
 			D_800E6634 = (D_800E6634 + 0xE38) & 0xFFFF;
 			D_800E664C--;
 			if (D_800E664C == 0) {
 
-				D_800E65A8 &= ~0x10;
-				D_800E65A8 &= ~8;
-				D_800E65A8 &= ~4;
+				interiorStateFlags &= ~0x10;
+				interiorStateFlags &= ~8;
+				interiorStateFlags &= ~4;
 				D_800E6638 = 0;
-				D_800E65A8 &= ~0x20;
+				interiorStateFlags &= ~0x20;
 				func_8007D52C_1655EC();
 			}
 		} else {
@@ -8835,7 +8835,7 @@ void func_80077B94_15FC54(void) {
 	if (D_800E668C > 0) {
 		room = D_800E66A8;
 		do {
-			typeId = room->unk0;
+			typeId = room->typeIndex;
 
 			eventId = room->unk2D & 0x3F;
 
@@ -8846,23 +8846,23 @@ void func_80077B94_15FC54(void) {
 
 					gridX = D_800E6AC4 / 96.0f;
 					gridZ = D_800E6ACC / 96.0f;
-					if ((gridX == room->unk2) && (gridZ == room->unk6)) {
+					if ((gridX == room->positionX) && (gridZ == room->positionZ)) {
 						if (room->unk2C != 0) {
 
-							if (!(room->unk2E & 1)) {
-								room->unk2E |= 1;
+							if (!(room->visitFlags & 1)) {
+								room->visitFlags |= 1;
 								D_800E662C = objectIndex;
 								func_8007A8AC_16296C(0);
 							}
 						}
 					} else {
-						room->unk2E &= ~1;
+						room->visitFlags &= ~1;
 					}
 				}
 				count = D_800E668C;
 			} else {
-				Unk80070F7CObj *objectBase; Unk80070F7CObj *objectEntry;
-				Unk80070F7CObj **catalog;
+				RoomObjectType *objectBase; RoomObjectType *objectEntry;
+				RoomObjectType **catalog;
 				Level *level;
 
 				catalog = &D_800E65BC;
@@ -8871,20 +8871,20 @@ void func_80077B94_15FC54(void) {
 
 					if (func_8000726C_7E6C(eventId) != 0) {
 
-						if (!(room->unk2E & 1)) {
-							room->unk2E |= 1;
-							room->unk2E |= 2;
+						if (!(room->visitFlags & 1)) {
+							room->visitFlags |= 1;
+							room->visitFlags |= 2;
 						}
 					} else {
 
-						if (room->unk2E & 1) {
-							room->unk2E &= ~1;
-							room->unk2E |= 2;
+						if (room->visitFlags & 1) {
+							room->visitFlags &= ~1;
+							room->visitFlags |= 2;
 						}
 					}
 				}
 				objectBase = *catalog;
-				if (room->unk2E & 2) {
+				if (room->visitFlags & 2) {
 
 					if (!(objectBase[typeId].unk40 & 0x40000000)) {
 						if (objectBase[typeId].unk40 & 0x20000000) {
@@ -8898,7 +8898,7 @@ void func_80077B94_15FC54(void) {
 				objectEntry = (void *)objectBase[typeId].pad0;
 				objectBase = NULL;
 				if (objectEntry->unk40 & 0x7E00) {
-					if (room->unk2E & 1) {
+					if (room->visitFlags & 1) {
 
 						if (room->unk10 < objectEntry->unk1E) {
 							animationStep = objectEntry->unk20;
@@ -8994,9 +8994,9 @@ void func_80077B94_15FC54(void) {
 						}
 					} else {
 						if (objectEntry->unk40 & 0x80000) {
-							room->unk2E ^= 1;
+							room->visitFlags ^= 1;
 						}
-						if ((objectEntry->unk40 & 0x200000) && (room->unk2E & 1) && (room->unkE != -1)) {
+						if ((objectEntry->unk40 & 0x200000) && (room->visitFlags & 1) && (room->unkE != -1)) {
 							room->unkE = -1;
 						}
 						func_800787E8_1608A8(typeId, objectIndex); objectEntry = &(*catalog)[typeId];
@@ -9021,7 +9021,7 @@ void func_80077B94_15FC54(void) {
 						} else {
 							level = &currentLevel;
 							if (level) {}
-							if ((u8)(s8)room->unk2E & 1) {
+							if ((u8)(s8)room->visitFlags & 1) {
 								if (!(objectEntry->unk40 & 0x200000)) {
 									if ((*level != 1) || (D_800E66A4 != 3) || (entryOffset != 0x3F0)) {
 										func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
@@ -9036,7 +9036,7 @@ void func_80077B94_15FC54(void) {
 										func_800787E8_1608A8(typeId, objectIndex);
 										if (!((*catalog)[typeId].unk40 & 0x800000)) {
 											room->unkC = 0;
-											room->unk2E &= ~1;
+											room->visitFlags &= ~1;
 										}
 									}
 								}
@@ -9047,7 +9047,7 @@ void func_80077B94_15FC54(void) {
 								func_800787E8_1608A8(typeId, objectIndex);
 							}
 						}
-					} else if (room->unk2E & 2) {
+					} else if (room->visitFlags & 2) {
 						func_800153D8_15FD8(objectEntry->unk14);
 						func_800787E8_1608A8(typeId, objectIndex);
 					}
@@ -9055,7 +9055,7 @@ void func_80077B94_15FC54(void) {
 					func_800787E8_1608A8(typeId, objectIndex);
 				}
 				count = D_800E668C;
-				room->unk2E &= ~2;
+				room->visitFlags &= ~2;
 			}
 			objectIndex++;
 			room++;
@@ -9090,10 +9090,10 @@ void func_800784B8_160578(void) {
 		switch (interiorId ^ 0) {
 		case 0x1F:
 			if (func_8000726C_7E6C(0x38) != 0) {
-				D_80052B34->unk1C += 2;
-				maxHp = vehicleTypes[D_80052B34->unk1A].hitPoints;
-				if (maxHp < D_80052B34->unk1C) {
-					D_80052B34->unk1C = maxHp;
+				D_80052B34->hitPoints += 2;
+				maxHp = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+				if (maxHp < D_80052B34->hitPoints) {
+					D_80052B34->hitPoints = maxHp;
 				}
 			}
 			interiorId = buildingInteriorToLoadId;
@@ -9101,13 +9101,13 @@ void func_800784B8_160578(void) {
 
 		case 0x20:
 			if ((func_8000726C_7E6C(2) == 0) && ((D_800E65AC % 10) == 0)) {
-				if (D_80052B34->unk1C > 0) {
-					D_80052B34->unk20 |= 0x2000;
-					temp = D_80052B34->unk1C - 2;
+				if (D_80052B34->hitPoints > 0) {
+					D_80052B34->flags |= 0x2000;
+					temp = D_80052B34->hitPoints - 2;
 					if (temp < 0) {
-						D_80052B34->unk1C = 0;
+						D_80052B34->hitPoints = 0;
 					} else {
-						D_80052B34->unk1C = temp;
+						D_80052B34->hitPoints = temp;
 					}
 				}
 			}
@@ -9152,7 +9152,7 @@ void func_800784B8_160578(void) {
 	}
 
 	if (func_8000726C_7E6C(0x27) != 0) {
-		D_800E65A8 |= 0x100;
+		interiorStateFlags |= 0x100;
 	}
 }
 
@@ -9160,29 +9160,29 @@ void func_800784B8_160578(void) {
 void func_800787E8_1608A8(u8 arg0, u8 arg1) {
 	s32 type;
 
-	if (D_800E65A8 & 0x20) {
+	if (interiorStateFlags & 0x20) {
 		if (D_800E662C == arg1) {
 			osSyncPrintf("Give Obj Contents\n");
 			if (D_800E65BC[arg0].unk40 & 0x10000) {
-				D_800E65A8 &= ~0x20;
-				D_800E65A8 |= 0x200;
+				interiorStateFlags &= ~0x20;
+				interiorStateFlags |= 0x200;
 				type = (D_800E66A8[arg1].unk2C & 0xFC) >> 2;
 				if (type != 3) {
 					D_800E65EC = D_800E65E8->exitTable[type].objectIndex;
 					D_800E65ED = D_800E65E8->exitTable[type].interiorId;
 				}
 			} else {
-				D_800E65A8 &= ~0x20;
+				interiorStateFlags &= ~0x20;
 				if (D_800E65BC[arg0].unk40 & 0x02000000) {
 					osSyncPrintf("startBookIndex = %d\n", D_800EAE90);
 					PlayDialogue(((D_800E66A8[arg1].unk2C & 0xFC) >> 2) + D_800EAE90 - 2);
-					D_800E65A8 |= 0x400;
+					interiorStateFlags |= 0x400;
 				} else {
 					func_8007A8AC_16296C(1);
 				}
 			}
 		} else if (D_800E662C == 0) {
-			D_800E65A8 &= ~0x20;
+			interiorStateFlags &= ~0x20;
 		}
 	}
 }
@@ -9346,9 +9346,9 @@ void func_80078D68_160E28(void) {
 	temp_f22 = 32768.0;
 	temp_f20 = 180.0;
 	do {
-		temp_s6 = D_800E66A8[var_s3].unk0;
-		if ((((D_800E65BC[temp_s6].unk44 & 4) != 0) || (isButtonNewlyPressed(0, 0x8000) != 0)) && (D_800E65A8 == 1)) {
-			if (D_800E66A8[var_s3].unk0 == 0x1F) {
+		temp_s6 = D_800E66A8[var_s3].typeIndex;
+		if ((((D_800E65BC[temp_s6].unk44 & 4) != 0) || (isButtonNewlyPressed(0, 0x8000) != 0)) && (interiorStateFlags == 1)) {
+			if (D_800E66A8[var_s3].typeIndex == 0x1F) {
 				func_80078AD4_160B94(temp_s6);
 			}
 			temp_t4 = D_800E65BC[temp_s6].unk40 & 0x01000006;
@@ -9363,10 +9363,10 @@ void func_80078D68_160E28(void) {
 
 				case 2:
 					if (temp_f22 != temp_f20) {}
-					var_s1 = func_8007A168_162228(var_s3, D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6,
+					var_s1 = func_8007A168_162228(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
 						(s32)D_800E6A78.unk4C, (s32)D_800E6A78.unk54);
 					if (var_s1) {
-						var_s1 = func_8007C2D0_164390(D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6,
+						var_s1 = func_8007C2D0_164390(D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
 							(s32)D_800E6A78.unk4C, (s32)D_800E6A78.unk54,
 							D_800E6A78.unkE & 0xFFFF, 0x5555);
 					}
@@ -9387,7 +9387,7 @@ void func_80078D68_160E28(void) {
 			}
 			if (var_s1 != 0) {
 				temp_t4 = D_800E65BC[temp_s6].unk40;
-				if ((((temp_t4 & 0x800000) != 0) && ((D_800E66A8[var_s3].unk2E & 1) != 0)) ||
+				if ((((temp_t4 & 0x800000) != 0) && ((D_800E66A8[var_s3].visitFlags & 1) != 0)) ||
 					(((temp_t4 & 0x02000000) != 0) && ((((s32)(D_800E66A8[var_s3].unk2C & 0xFC)) >> 2) == 0))) {
 					osSyncPrintf("NO SEARCH\n");
 					func_800137E0();
@@ -9396,7 +9396,7 @@ void func_80078D68_160E28(void) {
 				var_v0 = D_800E66A8[var_s3].unk2D;
 				if (func_8000726C_7E6C(var_v0 & 0x3F) != 0) {
 					D_800E662C = var_s3;
-					D_800E65A8 |= 4;
+					interiorStateFlags |= 4;
 					switch (currentLevel) {
 						case 1:
 							var_v0 = D_800E66A4;
@@ -9404,20 +9404,20 @@ void func_80078D68_160E28(void) {
 								switch (temp_s6) {
 									case 9:
 										D_800E65B4 = 2;
-										D_800E65A8 |= 0x8000;
-										D_800E65A8 &= ~4;
+										interiorStateFlags |= 0x8000;
+										interiorStateFlags &= ~4;
 										break;
 
 									case 3:
 										D_800E65B4 = 1;
-										D_800E65A8 |= 0x8000;
-										D_800E65A8 &= ~4;
+										interiorStateFlags |= 0x8000;
+										interiorStateFlags &= ~4;
 										break;
 
 									case 0xC:
-										D_800E65A8 |= 0x8000;
+										interiorStateFlags |= 0x8000;
 										D_800E65B4 = 0;
-										D_800E65A8 &= ~4;
+										interiorStateFlags &= ~4;
 										break;
 								}
 							}
@@ -9427,27 +9427,27 @@ void func_80078D68_160E28(void) {
 							var_v0 = D_800E66A4;
 							temp_v0 = 3;
 							if ((var_v0 == 0) && (temp_s6 == 0x1B)) {
-								D_800E65A8 |= 0x8000;
+								interiorStateFlags |= 0x8000;
 								D_800E65B4 = 3;
-								D_800E65A8 &= ~4;
+								interiorStateFlags &= ~4;
 							}
 							if ((temp_v0 == var_v0) && (temp_s6 == 0x19)) {
 								D_800E65B4 = 4;
-								D_800E65A8 |= 0x8000;
-								D_800E65A8 &= ~4;
+								interiorStateFlags |= 0x8000;
+								interiorStateFlags &= ~4;
 							}
 							if ((temp_v0 == var_v0) && (temp_s6 == 0x15)) {
 								D_800E65B4 = 5;
-								D_800E65A8 |= 0x8000;
-								D_800E65A8 &= ~4;
+								interiorStateFlags |= 0x8000;
+								interiorStateFlags &= ~4;
 							}
 							break;
 
 						case 5:
 							if (temp_s6 == 4) {
 								D_800E65B4 = 7;
-								D_800E65A8 |= 0x8000;
-								D_800E65A8 &= ~4;
+								interiorStateFlags |= 0x8000;
+								interiorStateFlags &= ~4;
 							}
 							var_v0 = D_800E66A4;
 							break;
@@ -9456,13 +9456,13 @@ void func_80078D68_160E28(void) {
 							var_v0 = D_800E66A4;
 							break;
 					}
-					func_8007D548_165608(var_s3, D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6, temp_s6, var_v0);
+					func_8007D548_165608(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ, temp_s6, var_v0);
 					return;
 				}
 				if ((D_800E65BC[temp_s6].unk44 & 4) == 0) {
 					D_800E662C = var_s3;
-					D_800E65A8 |= 4;
-					func_8007D548_165608(var_s3, D_800E66A8[var_s3].unk2, D_800E66A8[var_s3].unk6, temp_s6, D_800E66A4);
+					interiorStateFlags |= 4;
+					func_8007D548_165608(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ, temp_s6, D_800E66A4);
 				}
 				return;
 			}
@@ -9479,7 +9479,7 @@ s32 func_80079304_1613C4(void) {
 
 // AI - Clears the building exit flag
 void func_80079310_1613D0(void) {
-	D_800E65A8 &= ~0x8000;
+	interiorStateFlags &= ~0x8000;
 }
 
 // AI - Debug room selection tool (controller 2 input)
@@ -9551,7 +9551,7 @@ void func_800794BC_16157C(void) {
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (temp_v0 & 0x200) {
 		temp_v1 = temp_s1 * 0x48;
@@ -9599,26 +9599,26 @@ void func_80079658_161718(void) {
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	if (temp_v0 & 0x200) {
-		D_800E65C8->unk4 -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk4 -= 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x100) {
-		D_800E65C8->unk4 += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk4 += 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x800) {
-		D_800E65C8->unk8 -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk8 -= 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x400) {
-		D_800E65C8->unk8 += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", D_800E65C8->unk4, D_800E65C8->unk8);
+		currentRoomConfig->unk8 += 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
 	}
 }
 
@@ -9627,48 +9627,48 @@ void func_8007978C_16184C(void) {
 	s32 temp_v0;
 	u8 temp_s1;
 	s32 temp_v1;
-	Unk80070F7CObj *temp_v0_2;
+	RoomObjectType *temp_v0_2;
 
 	if (D_800E65F4 != 0) {
 		osSyncPrintf("Changed Debug State To MAIN BOX COLL\n");
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (temp_v0 & 0x200) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk18 -= 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->width -= 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x100) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk18 += 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->width += 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x800) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk1A += 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->depth += 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x400) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk1A -= 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->unk18, temp_v0_2->unk1A);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->depth -= 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", D_800E65F8, temp_v0_2->width, temp_v0_2->depth);
 	}
 }
 
@@ -9677,84 +9677,84 @@ void func_80079954_161A14(void) {
 	s32 temp_v0;
 	u8 temp_s1;
 	s32 temp_v1;
-	Unk80070F7CObj *temp_v0_2;
+	RoomObjectType *temp_v0_2;
 
 	if (D_800E65F4 != 0) {
 		osSyncPrintf("Changed Debug State To SUB BOX COLL\n");
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (temp_v0 & 0x200) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3A -= 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", D_800E65F8, temp_v0_2->unk3A, temp_v0_2->unk3B);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x100) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3A += 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", D_800E65F8, temp_v0_2->unk3A, temp_v0_2->unk3B);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x800) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3B += 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", D_800E65F8, temp_v0_2->unk3A, temp_v0_2->unk3B);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 0x400) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3B -= 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", D_800E65F8, temp_v0_2->unk3A, temp_v0_2->unk3B);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 2) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk36 -= 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->doorOffsetX -= 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 1) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk36 += 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->doorOffsetX += 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 8) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk38 += 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->doorOffsetZ += 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & 4) {
 		temp_v1 = temp_s1 * 0x48;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk38 -= 1;
-		temp_v0_2 = (Unk80070F7CObj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->unk36, temp_v0_2->unk38);
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		temp_v0_2->doorOffsetZ -= 1;
+		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
+		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", D_800E65F8, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
 	}
 }
 
@@ -9767,14 +9767,14 @@ void func_80079C4C_161D0C(void) {
 		osSyncPrintf("Changed Debug State To PAD\n");
 	}
 
-	temp_s1 = D_800E66A8[D_800E65F8].unk0;
+	temp_s1 = D_800E66A8[D_800E65F8].typeIndex;
 
 	if (D_800E65BC[temp_s1].unk40 & 4) {
 
 		func_8000345C_405C(0x1000);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 		if (temp_v0 & 0x1000U) {
-			D_800E65BC[temp_s1].unk34 = D_800E65BC[temp_s1].unk18;
+			D_800E65BC[temp_s1].unk34 = D_800E65BC[temp_s1].width;
 			D_800E65BC[temp_s1].unk32 = 0;
 			osSyncPrintf("Obj:%d PAD RESET\n", D_800E65F8);
 			temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
@@ -9816,9 +9816,9 @@ void func_80079E50_161F10(void) {
 		osSyncPrintf("Changed Debug State To GFX Off Change\n");
 	}
 
-	if (D_800E66A8[D_800E65F8].unk2E & 1) {
+	if (D_800E66A8[D_800E65F8].visitFlags & 1) {
 		temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
-		temp_s0 = D_800E66A8[D_800E65F8].unk0;
+		temp_s0 = D_800E66A8[D_800E65F8].typeIndex;
 
 		if (temp_v1 & 8) {
 			var_s2 = 1;
@@ -9862,10 +9862,10 @@ void func_80079E50_161F10(void) {
 		}
 
 		if ((var_s2 != 0) && (D_800E65BC[temp_s0].unk40 & 0x20000000)) {
-			D_800E66A8[D_800E65F8].unk2E &= 0xFFFE;
+			D_800E66A8[D_800E65F8].visitFlags &= 0xFFFE;
 			func_80077B40_15FC00(D_800E65F8, temp_s0);
 
-			D_800E66A8[D_800E65F8].unk2E |= 1;
+			D_800E66A8[D_800E65F8].visitFlags |= 1;
 			func_80077B40_15FC00(D_800E65F8, temp_s0);
 		}
 	}
@@ -9874,7 +9874,7 @@ void func_80079E50_161F10(void) {
 // AI - Checks if player is near a room interaction zone
 s32 func_8007A168_162228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-	Unk800E66A8 *entry;
+	RoomObjectInstance *entry;
 	s32 objectId;
 	f32 width;
 	f32 depth;
@@ -9882,7 +9882,7 @@ s32 func_8007A168_162228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 	s32 value;
 
 	entry = &D_800E66A8[arg0];
-	objectId = entry->unk0;
+	objectId = entry->typeIndex;
 	value = (D_800E65BC[objectId].unk40 & 0x10) ? 0x14 : 0xF;
 	func_800774E0_15F5A0(arg0, &width, &depth);
 	if (func_8007C3C0_164480(arg3, arg4,
@@ -9939,36 +9939,36 @@ s32 func_8007A414_1624D4(s32 arg0, s32 arg1, s32 arg2) {
 	s32 roomDepth;
 	s32 objectId;
 
-	objectId = D_800E66A8[arg0].unk0;
-	roomDepth = D_800E65BC[objectId].unk1A;
+	objectId = D_800E66A8[arg0].typeIndex;
+	roomDepth = D_800E65BC[objectId].depth;
 	hotspotOffset = D_800E65BC[objectId].unk32;
 	hotspotWidth = D_800E65BC[objectId].unk34;
 
 	switch (D_800E66A8[arg0].unk8) {
 		case 0:
-			centerX = D_800E66A8[arg0].unk2 + hotspotOffset;
-			centerZ = D_800E66A8[arg0].unk6 + (roomDepth / 2) + 0xF;
+			centerX = D_800E66A8[arg0].positionX + hotspotOffset;
+			centerZ = D_800E66A8[arg0].positionZ + (roomDepth / 2) + 0xF;
 			widthX = hotspotWidth;
 			widthZ = 0xF;
 			break;
 
 		case 1:
-			centerZ = D_800E66A8[arg0].unk6 - hotspotOffset;
-			centerX = D_800E66A8[arg0].unk2 + (roomDepth / 2) + 0xF;
+			centerZ = D_800E66A8[arg0].positionZ - hotspotOffset;
+			centerX = D_800E66A8[arg0].positionX + (roomDepth / 2) + 0xF;
 			widthX = 0xF;
 			widthZ = hotspotWidth;
 			break;
 
 		case 2:
-			centerX = D_800E66A8[arg0].unk2 - hotspotOffset;
-			centerZ = D_800E66A8[arg0].unk6 - (roomDepth / 2) - 0xF;
+			centerX = D_800E66A8[arg0].positionX - hotspotOffset;
+			centerZ = D_800E66A8[arg0].positionZ - (roomDepth / 2) - 0xF;
 			widthX = hotspotWidth;
 			widthZ = 0xF;
 			break;
 
 		case 3:
-			centerZ = D_800E66A8[arg0].unk6 + hotspotOffset;
-			centerX = D_800E66A8[arg0].unk2 - (roomDepth / 2) - 0xF;
+			centerZ = D_800E66A8[arg0].positionZ + hotspotOffset;
+			centerX = D_800E66A8[arg0].positionX - (roomDepth / 2) - 0xF;
 			widthX = 0xF;
 			widthZ = hotspotWidth;
 			break;
@@ -9993,7 +9993,7 @@ s32 func_8007A414_1624D4(s32 arg0, s32 arg1, s32 arg2) {
 
 // AI - Clears the room selection active flag
 void func_8007A618_1626D8(void) {
-	D_800E65A8 &= ~4;
+	interiorStateFlags &= ~4;
 }
 
 // AI - Checks if a specific event building has been visited
@@ -10070,11 +10070,11 @@ void func_8007A8AC_16296C(s32 arg0) {
 	s32 changed;
 	s32 objectId;
 
-	objectId = D_800E66A8[D_800E662C].unk0;
+	objectId = D_800E66A8[D_800E662C].typeIndex;
 	changed = 0;
 
 	if (D_800E65BC[objectId].unk40 & 8) {
-		if (D_800E66A8[D_800E662C].unk2E & 1) {
+		if (D_800E66A8[D_800E662C].visitFlags & 1) {
 			if (D_800E65BC[objectId].unk40 & 0x80) {
 				D_800E6614++;
 			} else {
@@ -10110,7 +10110,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 				arg0 = func_8007B2F0_1633B0(D_800E662C);
 			}
 		} else {
-			if (D_800E66A8[D_800E662C].unk2E & 1) {
+			if (D_800E66A8[D_800E662C].visitFlags & 1) {
 				eventId = (D_800E66A8[D_800E662C].unk2C & 0xFC) >> 2;
 				if (!(D_80047970[buildingInteriorToLoadId] & (1 << D_800E662C))) {
 					if ((func_8007A634_1626F4(eventId) == 0) && (func_8007A6DC_16279C(eventId) == 0)) {
@@ -10121,7 +10121,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 						func_8007A818_1628D8(eventId);
 
 						if ((currentLevel != 2) || (D_8008DED0_175F90[eventId].unk0 != (Gfx*)D_F019540)) {
-							D_800E65A8 |= 0x10;
+							interiorStateFlags |= 0x10;
 							func_8007B1E0_1632A0(D_800E662C);
 						}
 
@@ -10131,14 +10131,14 @@ void func_8007A8AC_16296C(s32 arg0) {
 
 						changed = 1;
 						if (eventId == 1) {
-							D_80052B34->unk1C += vehicleTypes[D_80052B34->unk1A].hitPoints / 4;
-							if (vehicleTypes[D_80052B34->unk1A].hitPoints < D_80052B34->unk1C) {
-								D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+							D_80052B34->hitPoints += vehicleTypes[D_80052B34->typeIndex].hitPoints / 4;
+							if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints) {
+								D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 							}
 						} else if (eventId == 0x10) {
-							D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
-							if (vehicleTypes[D_80052B34->unk1A].hitPoints < D_80052B34->unk1C) {
-								D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+							D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+							if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints) {
+								D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 							}
 						} else {
 							QueueDelayedPowerUp(eventId);
@@ -10151,7 +10151,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 			}
 		}
 	} else {
-		if (D_800E66A8[D_800E662C].unk2E & 1) {
+		if (D_800E66A8[D_800E662C].visitFlags & 1) {
 			eventId = (D_800E66A8[D_800E662C].unk2C & 0xFC) >> 2;
 			D_80047970[buildingInteriorToLoadId] |= (1 << D_800E662C);
 
@@ -10160,7 +10160,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 				if (eventId < 0xB) {
 					if (D_8008DFA0_176060[currentLevel][eventId] != NULL) {
 						changed = 1;
-						D_800E65A8 |= 0x10;
+						interiorStateFlags |= 0x10;
 						func_8007B1E0_1632A0(D_800E662C);
 					}
 
@@ -10168,7 +10168,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 						func_8008DCF4_175DB4(eventId);
 					}
 				} else if (IsCutsceneDue() != 0) {
-					D_800E65A8 |= 0x100;
+					interiorStateFlags |= 0x100;
 					D_800E65B8 = 1;
 				}
 			}
@@ -10194,59 +10194,59 @@ void func_8007AE40_162F00(void)
 	s32 six;
 
 	osSyncPrintf("Get Contents\n");
-	if (D_800E65A8 & 0x400)
+	if (interiorStateFlags & 0x400)
 	{
-		D_800E65A8 &= ~0x400;
+		interiorStateFlags &= ~0x400;
 		return;
 	}
 
 	if (IsCutsceneDue() != 0)
 	{
 		osSyncPrintf("Going Into Cutscene\n");
-		D_800E65A8 |= 0x100;
+		interiorStateFlags |= 0x100;
 		D_800E65B8 = 1;
 	}
 
 	six = D_800E66A8[D_800E662C].unk2D & 0x3F;
-	roomId = D_800E66A8[D_800E662C].unk0;
+	roomId = D_800E66A8[D_800E662C].typeIndex;
 	if (func_8000726C_7E6C(six) != 0)
 	{
-		if (!(D_800E65A8 & 0x10000))
+		if (!(interiorStateFlags & 0x10000))
 		{
 			if ((currentLevel == 5) && (roomId == 0x1F) && (D_800E6630 == 1))
 			{
 				D_800E65B4 = (six = 6);
-				D_800E65A8 |= 0x8000;
-				D_800E65A8 |= 0x10000;
-				D_800E65A8 &= ~4;
+				interiorStateFlags |= 0x8000;
+				interiorStateFlags |= 0x10000;
+				interiorStateFlags &= ~4;
 			}
 		}
 		else
 		{
 			y = (s32)((f32)D_800E66A8[D_800E662C].unk4 + D_800E66A8[D_800E662C].unk24);
-			x = D_800E66A8[D_800E662C].unk2 - 0x60;
-			z = D_800E66A8[D_800E662C].unk6 - 0x60;
+			x = D_800E66A8[D_800E662C].positionX - 0x60;
+			z = D_800E66A8[D_800E662C].positionZ - 0x60;
 
 			func_80089648_171708(x + 0x14, (s16)(y + 0x3C), z, 0xA, 0, 0, 2);
 			func_80089648_171708(x - 0x14, (s16)(y + 0x3C), z, -0xA, 0, 0, 2);
-			D_800E65A8 &= 0xFFFEFFFF;
+			interiorStateFlags &= 0xFFFEFFFF;
 		}
 
 		if (D_800E65BC[roomId].unk40 & 0x8000)
 		{
-			if (!(D_800E66A8[D_800E662C].unk2E & 1))
+			if (!(D_800E66A8[D_800E662C].visitFlags & 1))
 			{
-				D_800E66A8[D_800E662C].unk2E |= 1;
-				D_800E66A8[D_800E662C].unk2E |= 2;
+				D_800E66A8[D_800E662C].visitFlags |= 1;
+				D_800E66A8[D_800E662C].visitFlags |= 2;
 			}
 		}
 		else
 		{
-			D_800E66A8[D_800E662C].unk2E ^= 1;
-			D_800E66A8[D_800E662C].unk2E |= 2;
+			D_800E66A8[D_800E662C].visitFlags ^= 1;
+			D_800E66A8[D_800E662C].visitFlags |= 2;
 		}
 
-		D_800E65A8 |= 0x20;
+		interiorStateFlags |= 0x20;
 	}
 	else if (roomId != 0x1F)
 	{
@@ -10256,10 +10256,10 @@ void func_8007AE40_162F00(void)
 
 // AI - Handles room exit or triggers building exit logic
 void func_8007B124_1631E4(s32 arg0) {
-	if (D_800E66A8[D_800E662C].unk0 == 0x1F && !(D_800E65A8 & 0x10000)) {
-		D_800E65A8 |= 8;
+	if (D_800E66A8[D_800E662C].typeIndex == 0x1F && !(interiorStateFlags & 0x10000)) {
+		interiorStateFlags |= 8;
 		D_800E65D8 = 1;
-		func_80080168_168228(D_800E66A8[arg0].unk2, D_800E66A8[arg0].unk6, D_800E66A8[arg0].unk8);
+		func_80080168_168228(D_800E66A8[arg0].positionX, D_800E66A8[arg0].positionZ, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
 		PlayDialogue((u16)GetCharacterDialogueResponse(D_800E6632));
 		return;
@@ -10269,14 +10269,14 @@ void func_8007B124_1631E4(s32 arg0) {
 
 void func_8007B1E0_1632A0(s32 arg0)
 {
-	Unk800E66A8 *entry;
+	RoomObjectInstance *entry;
 	s16 temp_a1;
 	s16 temp_a2;
 	s16 temp_v1;
 	entry = &D_800E66A8[arg0];
-	temp_v1 = entry->unk2;
+	temp_v1 = entry->positionX;
 	temp_a1 = entry->unk4;
-	temp_a2 = entry->unk6;
+	temp_a2 = entry->positionZ;
 	D_800E6650.x = (f32)(temp_v1 - 0x60);
 	D_800E6650.y = (f32)temp_a1;
 	D_800E6650.z = (f32)(temp_a2 - 0x60);
@@ -10412,8 +10412,8 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 	if (minGridX < 0) {
 		minGridX = 0;
 	}
-	if (var_a2 >= D_800E6460 + 2) {
-		var_a2 = D_800E6460 + 2;
+	if (var_a2 >= roomGridWidth + 2) {
+		var_a2 = roomGridWidth + 2;
 	}
 	if (minGridZ < 0) {
 		minGridZ = 0;
@@ -10429,7 +10429,7 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 	if (var_a2 >= x) {
 		do {
 			for (gridZ = minGridZ; gridZ <= maxGridZ; gridZ++) {
-				if (D_800E6468[gridZ * (D_800E6460 + 2) + x] != 0xFF) {
+				if (D_800E6468[gridZ * (roomGridWidth + 2) + x] != 0xFF) {
 					minGridX = func_8007BEC8_163F88(arg0, arg1, arg2, 96, 96, x * 96, gridZ * 96, arg3);
 					if (minGridX != 0) {
 						D_800E6698 = 0;
@@ -10450,17 +10450,17 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 	objectIndex = 0;
 	if (D_800E668C > 0) {
 		do {
-			Unk800E66A8 *object;
+			RoomObjectInstance *object;
 			object = &D_800E66A8[objectIndex];
-			objType = object->unk0;
+			objType = object->typeIndex;
 			objectHeight = object->unk4;
 			if (objType == 0x1E) {
 				objectHeight += object->unk24;
 			}
 			if (objectHeight < 60.0f && (D_800E65BC[objType].unk40 & 0x20)) {
 				func_800774E0_15F5A0(objectIndex, &objectWidth, &objectDepth);
-				x = object->unk2;
-				objectZ = object->unk6;
+				x = object->positionX;
+				objectZ = object->positionZ;
 				if (!(D_800E65BC[objType].unk40 & 0x100)) {
 					x = x + object->unk20;
 					objectZ = objectZ + object->unk28;
@@ -10476,10 +10476,10 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 					arg3->unk18 = 1;
 					D_800E66A1 = objectIndex;
 					arg3->unkE = var_a2;
-					arg3->unk14 = object->unk0;
+					arg3->unk14 = object->typeIndex;
 					D_800E66A0 = var_a2;
 				}
-				if ((D_800E65BC[objType].unk40 & 0x400000) && (object->unk2E & 1)) {
+				if ((D_800E65BC[objType].unk40 & 0x400000) && (object->visitFlags & 1)) {
 					func_8007BC18_163CD8(objectIndex, &objectWidth, &objectDepth, &offsetX, &offsetZ);
 					var_a2 = func_8007BEC8_163F88(arg0, arg1, arg2, objectWidth, objectDepth,
 						(x + offsetX) - objectWidth / 2,
@@ -10492,7 +10492,7 @@ void func_8007B65C_16371C(Vec3f *arg0, Vec3f *arg1, f32 arg2, Unk8007CAA8_6A40 *
 						arg3->unk18 = 1;
 						D_800E66A1 = objectIndex;
 						arg3->unkE = var_a2;
-						arg3->unk14 = object->unk0;
+						arg3->unk14 = object->typeIndex;
 						D_800E66A0 = var_a2;
 					}
 				}
@@ -10507,34 +10507,34 @@ void func_8007BC18_163CD8(u8 arg0, f32 *arg1, f32 *arg2, s32 *arg3, s32 *arg4) {
 	u8 objId;
 	s32 orient;
 
-	objId = D_800E66A8[arg0].unk0;
+	objId = D_800E66A8[arg0].typeIndex;
 	orient = D_800E66A8[arg0].unk8;
 
 	switch (orient) {
 		case 0:
-			*arg3 = D_800E65BC[objId].unk36;
-			*arg4 = D_800E65BC[objId].unk38;
+			*arg3 = D_800E65BC[objId].doorOffsetX;
+			*arg4 = D_800E65BC[objId].doorOffsetZ;
 			*arg1 = D_800E65BC[objId].unk3A;
 			*arg2 = D_800E65BC[objId].unk3B;
 			break;
 
 		case 1:
-			*arg3 = D_800E65BC[objId].unk38;
-			*arg4 = -D_800E65BC[objId].unk36;
+			*arg3 = D_800E65BC[objId].doorOffsetZ;
+			*arg4 = -D_800E65BC[objId].doorOffsetX;
 			*arg1 = D_800E65BC[objId].unk3B;
 			*arg2 = D_800E65BC[objId].unk3A;
 			break;
 
 		case 2:
-			*arg3 = -D_800E65BC[objId].unk36;
-			*arg4 = -D_800E65BC[objId].unk38;
+			*arg3 = -D_800E65BC[objId].doorOffsetX;
+			*arg4 = -D_800E65BC[objId].doorOffsetZ;
 			*arg1 = D_800E65BC[objId].unk3A;
 			*arg2 = D_800E65BC[objId].unk3B;
 			break;
 
 		case 3:
-			*arg3 = -D_800E65BC[objId].unk38;
-			*arg4 = D_800E65BC[objId].unk36;
+			*arg3 = -D_800E65BC[objId].doorOffsetZ;
+			*arg4 = D_800E65BC[objId].doorOffsetX;
 			*arg1 = D_800E65BC[objId].unk3B;
 			*arg2 = D_800E65BC[objId].unk3A;
 			break;
@@ -10716,7 +10716,7 @@ s32 func_8007C428_1644E8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 a
 // AI - Checks if a grid cell is passable (not occupied)
 s32 func_8007C698_164758(s32 arg0, s32 arg1)
 {
-	Unk800E66A8 *new_var;
+	RoomObjectInstance *new_var;
 	s32 cellX;
 	s32 cellY;
 	s32 xMinus;
@@ -10729,11 +10729,11 @@ s32 func_8007C698_164758(s32 arg0, s32 arg1)
 	cellX = arg0 / 96;
 	xMinus = cellX - 1;
 	cellY -= 1;
-	cellType = D_800E69A7[(D_800E6460 * cellY) + cellX];
+	cellType = D_800E69A7[(roomGridWidth * cellY) + cellX];
 	for (i = 0; i < D_800E668C; i++)
 	{
 		new_var = &D_800E66A8[i];
-		x = new_var->unk0;
+		x = new_var->typeIndex;
 		if (x == 0x1E)
 		{
 			objCellX = D_800E65E8->objectCellX[i];
@@ -10745,7 +10745,7 @@ s32 func_8007C698_164758(s32 arg0, s32 arg1)
 		}
 	}
 
-	if (((((xMinus < 0) || (cellY < 0)) || (xMinus >= D_800E6460)) || (cellY >= D_800E6464)) || (cellType == 0xFF))
+	if (((((xMinus < 0) || (cellY < 0)) || (xMinus >= roomGridWidth)) || (cellY >= D_800E6464)) || (cellType == 0xFF))
 	{
 		return 1;
 	}

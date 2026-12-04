@@ -45,7 +45,7 @@ void sourceTaggedPrintF(char *arg0, char *arg1, s32 arg2) {
 // EU func_8000EF40_FB40
 void BootGame(s32 arg0) {
 	D_80068078 = 0;
-	bzero(&D_8003FB20, 0x803FFFFF - (s32)(&D_8003FB20));
+	bzero(&audioCmdBuffers, 0x803FFFFF - (s32)(&audioCmdBuffers));
 	osInitialize();
 	D_80067388.next = NULL;
 	D_80067388.queue = NULL;
@@ -139,16 +139,16 @@ void func_8000F368_FF68(void) {
 	D_8005BB28 = (s32)D_8005BB20;
 	D_8005BB3C = (s32)(D_8005BB20 + 0x180);
 	D_8005BB40 = (s32)(D_8005BB20 + 0x200);
-	D_8005BB2C = (Gfx *)(D_8005BB20 + 0x280);
+	displayListCursor = (Gfx *)(D_8005BB20 + 0x280);
 	D_8005BB30 = (Gfx *)(D_8005BB20 + 0xE380);
-	D_8005BB34 = (Vtx *)(D_8005BB20 + 0xF500);
-	D_8005BB38 = (s32)(D_8005BB20 + 0x1E280);
+	vertexCursor = (Vtx *)(D_8005BB20 + 0xF500);
+	matrixCursor = (s32)(D_8005BB20 + 0x1E280);
 
 	D_8005BB24 = (s32)&D_80031B60_32760[D_80031B84_32784];
-	((Vp *)D_8005BB24)->vp.vscale[0] = D_80068084 * 2;
-	((Vp *)D_8005BB24)->vp.vscale[1] = (s16)(D_80068088 * 2);
-	((Vp *)D_8005BB24)->vp.vtrans[0] = (s16)(D_80068084 * 2);
-	((Vp *)D_8005BB24)->vp.vtrans[1] = (s16)(D_80068088 * 2);
+	((Vp *)D_8005BB24)->vp.vscale[0] = displayWidth * 2;
+	((Vp *)D_8005BB24)->vp.vscale[1] = (s16)(screenHeight * 2);
+	((Vp *)D_8005BB24)->vp.vtrans[0] = (s16)(displayWidth * 2);
+	((Vp *)D_8005BB24)->vp.vtrans[1] = (s16)(screenHeight * 2);
 }
 
 void func_8000F478_10078(BhGfxTask *arg0) {
@@ -157,7 +157,7 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	osWritebackDCacheAll();
 	arg0->list.t.data_ptr = (u64 *)&D_8005BB20[0x280];
 	task = arg0;
-	task->list.t.data_size = (u32)(((s32)D_8005BB2C - (s32)D_8005BB20 - 0x280) >> 3) * 8;
+	task->list.t.data_size = (u32)(((s32)displayListCursor - (s32)D_8005BB20 - 0x280) >> 3) * 8;
 	task->list.t.type = 1;
 	task->list.t.flags = 6;
 	task->list.t.ucode_boot_size = (u32)((u8 *)rspbootTextEnd - (u8 *)rspbootTextStart);
@@ -177,7 +177,7 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->msgQ = &D_8006A908;
 	task->msg = &task->unk68;
 	task->framebuffer = task->unk88;
-	osSendMesg(osScGetCmdQ(&D_800680A0), (OSMesg)task, 1);
+	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, 1);
 }
 
 // US func_8000F5A8_101A8 (src: GUESS, medium)
@@ -198,13 +198,13 @@ void func_8000F618_10218()
 }
 
 void setVideoInterfaceXSize(s32 arg0) {
-	D_80068084 = arg0;
+	displayWidth = arg0;
 	videoInterfaceXScale = (f32) arg0 / 320.0f;
 	D_8006809C = 2;
 }
 
 void setVideoInterfaceYSize(s32 arg0) {
-	D_80068088 = arg0;
+	screenHeight = arg0;
 	videoInterfaceYScale = (f32) arg0 / 240.0f;
 	D_8006809C = 2;
 }
@@ -232,11 +232,11 @@ void func_8000F6B0_102B0(void *arg0) {
 	retraceCount = 0;
 
 	if (osTvType == 0) {
-		osCreateScheduler(&D_800680A0, &D_8006A330, 0xC, 0x10, 1);
+		osCreateScheduler(&scheduler, &D_8006A330, 0xC, 0x10, 1);
 	} else if (osTvType == 2) {
-		osCreateScheduler(&D_800680A0, &D_8006A330, 0xC, 0x1E, 1);
+		osCreateScheduler(&scheduler, &D_8006A330, 0xC, 0x1E, 1);
 	} else {
-		osCreateScheduler(&D_800680A0, &D_8006A330, 0xC, 2, 1);
+		osCreateScheduler(&scheduler, &D_8006A330, 0xC, 2, 1);
 	}
 
 	D_8006A940[0].unk68 = 2;
@@ -246,7 +246,7 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_8005BB48[0] = (s32)D_80267080;
 	D_8005BB48[1] = (s32)FrameBufferB;
 	D_80031B84_32784 = 0;
-	osScAddClient(&D_800680A0, &client, &D_8006A908);
+	osScAddClient(&scheduler, &client, &D_8006A908);
 
 	func_80012A74_13674();
 
@@ -303,7 +303,7 @@ void func_8000F6B0_102B0(void *arg0) {
 		case OS_SC_RETRACE_MSG:
 			// Vertical retrace occurred
 			// Try process a new frame if there are less than 2 pending graphics tasks, otherwise count a hang.
-			D_800313D4_31FD4++;
+			viRetraceCount++;
 			retraceCount++;
 			if (pendingTasks >= 2) {
 				hangCount++;
@@ -323,7 +323,7 @@ void func_8000F6B0_102B0(void *arg0) {
 			} else {
 				retraceInterval = 1;
 			}
-			if (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP || gameplayMode == GAMEPLAY_MODE_UNKE || gameplayMode == GAMEPLAY_MODE_LOADING_LEVEL || gameplayMode == GAMEPLAY_MODE_UNK4 || gameplayMode == GAMEPLAY_MODE_INVENTORY) {
+			if (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP || gameplayMode == GAMEPLAY_MODE_UNKE || gameplayMode == GAMEPLAY_MODE_LOADING_LEVEL || gameplayMode == GAMEPLAY_MODE_SAVE_BEACON || gameplayMode == GAMEPLAY_MODE_INVENTORY) {
 				retraceInterval = 1;
 			}
 			if (D_80052ACC != 0) {
@@ -357,7 +357,7 @@ void func_8000F6B0_102B0(void *arg0) {
 					D_8006809C--;
 				}
 				osRecvMesg(&D_8006A8B0, &D_80068038, OS_MESG_BLOCK);
-				D_80052B38 = osGetCount() - frameStartCount;
+				cpuFramePrepTime = osGetCount() - frameStartCount;
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
 				func_8000F478_10078(&D_8006A940[taskIndex]);
 				taskStartCounts[taskIndex] = osGetCount();
@@ -369,7 +369,7 @@ void func_8000F6B0_102B0(void *arg0) {
 
 		case OS_SC_DONE_MSG:
 			hangCount = 0;
-			D_80052B3C = osGetCount() - taskStartCounts[completedTaskIndex];
+			gfxTaskLatency = osGetCount() - taskStartCounts[completedTaskIndex];
 			pendingTasks--;
 			completedTaskIndex ^= 1;
 			if (D_8006809C == 1 && D_8006807C == 0) {

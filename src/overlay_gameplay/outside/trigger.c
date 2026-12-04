@@ -24,7 +24,7 @@
 void func_800AE2C0_BD270(void) {
 	u8 i;
 	for (i = 0; i < 0xD0; i++) {
-		D_80222A78[i].unk0 = 0;
+		triggers[i].triggerType = 0;
 	}
 	D_8014F820 = 0;
 	D_80223778 = 0;
@@ -37,18 +37,18 @@ s16 func_800AE300_BD2B0(Unk80222A78 *arg0) {
 	if (D_80223778 >= 0xD0) {
 		return -1;
 	}
-	D_80222A78[D_80223778] = *arg0;
+	triggers[D_80223778] = *arg0;
 	D_80223778 = D_80223778 + 1;
 	return (s16)(D_80223778 - 1);
 }
 
 void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
-	if (arg0->unk0 == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
+	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
 		(arg0->unkC == (void (*)(void *))func_800AFD48_BECF8 || arg0->unkC == 0)) {
-		arg0->unk1 = (s8)((s16)D_80223780[arg0->unk9].xPosition >> 8);
-		arg0->unk2 = (s8)((s16)D_80223780[arg0->unk9].yPosition >> 8);
+		arg0->unk1 = (s8)((s16)alienWaves[arg0->unk9].xPosition >> 8);
+		arg0->unk2 = (s8)((s16)alienWaves[arg0->unk9].yPosition >> 8);
 	}
-	D_80222A78[0] = *arg0;
+	triggers[0] = *arg0;
 }
 
 // US func_800AE454_BD404 (src: GUESS, high)
@@ -60,12 +60,12 @@ s32 AddTrigger(Unk80222A78 *arg0) {
 	if (D_80223778 >= 0xD0) {
 		return -1;
 	}
-	if (arg0->unk0 == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
+	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
 		(arg0->unkC == (void (*)(void *))func_800AFD48_BECF8 || arg0->unkC == NULL)) {
-		arg0->unk1 = (s8)(D_80223780[arg0->unk9].xPosition >> 8);
-		arg0->unk2 = (s8)(D_80223780[arg0->unk9].yPosition >> 8);
+		arg0->unk1 = (s8)(alienWaves[arg0->unk9].xPosition >> 8);
+		arg0->unk2 = (s8)(alienWaves[arg0->unk9].yPosition >> 8);
 	}
-	D_80222A78[D_80223778] = *arg0;
+	triggers[D_80223778] = *arg0;
 	D_80223778 = D_80223778 + 1;
 	return (s16)(D_80223778 - 1);
 }
@@ -78,27 +78,27 @@ void func_800AE588_BD538(void) {
 	D_8014F824 = 0;
 
 	for (i = 0xD0; i--;) {
-		if (D_80222A78[i].unk0 == 2) {
-			D_80222A78[i].unk1 = (s8)(D_80223780[D_80222A78[i].unk9].xPosition >> 8);
-			D_80222A78[i].unk2 = (s8)(D_80223780[D_80222A78[i].unk9].yPosition >> 8);
+		if (triggers[i].triggerType == 2) {
+			triggers[i].unk1 = (s8)(alienWaves[triggers[i].unk9].xPosition >> 8);
+			triggers[i].unk2 = (s8)(alienWaves[triggers[i].unk9].yPosition >> 8);
 		}
 	}
 
 	for (i = 0; i < 0xC0; i++) {
 		D_80048038[i] = 0;
-		D_80223780[i].unk10 = 0;
-		D_80223780[i].unk12 = func_800B0F20_BFED0(D_80223780[i].xPosition, D_80223780[i].yPosition);
-		D_80223780[i].unk13 = -1;
+		alienWaves[i].unk10 = 0;
+		alienWaves[i].unk12 = func_800B0F20_BFED0(alienWaves[i].xPosition, alienWaves[i].yPosition);
+		alienWaves[i].unk13 = -1;
 	}
 
 	osSyncPrintf("*********************\n");
-	osSyncPrintf("proc states:%d\n", D_80047F98);
+	osSyncPrintf("proc states:%d\n", beaconsDeployed);
 	osSyncPrintf("********************\n");
 
 	if (currentLevel != 5) {
 		func_8007562C_845DC();
-		func_800B0830_BF7E0(D_80047F98);
-		func_800B08DC_BF88C(D_80047F98);
+		func_800B0830_BF7E0(beaconsDeployed);
+		func_800B08DC_BF88C(beaconsDeployed);
 	}
 }
 
@@ -114,15 +114,15 @@ void func_800AE6CC_BD67C(void)
 	for (i = 0; i < D_80223778; i++)
 	{
 		shouldRun = 0;
-		switch (D_80222A78[i].unk0)
+		switch (triggers[i].triggerType)
 		{
 
 		case 1:
 
-			if (D_80047F94 == D_80223780[D_80222A78[i].unk9].unk12 && ((-(D_80222A78[i].unk1 - (D_80052B34->unk0 >> 8))) < (D_80222A78[i].unk1 - (D_80052B34->unk0 >> 8)) ? (D_80222A78[i].unk1 - (D_80052B34->unk0 >> 8)) : (-(D_80222A78[i].unk1 - (D_80052B34->unk0 >> 8)))) < D_80222A78[i].pad3 && ((-(D_80222A78[i].unk2 - (D_80052B34->unk4 >> 8))) < (D_80222A78[i].unk2 - (D_80052B34->unk4 >> 8)) ? (D_80222A78[i].unk2 - (D_80052B34->unk4 >> 8)) : (-(D_80222A78[i].unk2 - (D_80052B34->unk4 >> 8)))) < D_80222A78[i].pad3)
+			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12 && ((-(triggers[i].unk1 - (D_80052B34->unk0 >> 8))) < (triggers[i].unk1 - (D_80052B34->unk0 >> 8)) ? (triggers[i].unk1 - (D_80052B34->unk0 >> 8)) : (-(triggers[i].unk1 - (D_80052B34->unk0 >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->unk4 >> 8))) < (triggers[i].unk2 - (D_80052B34->unk4 >> 8)) ? (triggers[i].unk2 - (D_80052B34->unk4 >> 8)) : (-(triggers[i].unk2 - (D_80052B34->unk4 >> 8)))) < triggers[i].pad3)
 			{
-				waveId0 = D_80223780[D_80222A78[i].unk9].unkD;
-				waveId1 = D_80223780[D_80222A78[i].unk9].unkC;
+				waveId0 = alienWaves[triggers[i].unk9].unkD;
+				waveId1 = alienWaves[triggers[i].unk9].unkC;
 				if ((0xFF == waveId0) || (func_8000726C_7E6C(waveId0) != 0))
 				{
 					if ((0xFF == waveId1) || (func_8000726C_7E6C(waveId1) == 0))
@@ -134,31 +134,31 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 2:
-			if ((D_80222A78[i].unkC == ((void (*)(void *))func_800AFD48_BECF8)) || (D_80222A78[i].unkC == NULL))
+			if ((triggers[i].unkC == ((void (*)(void *))func_800AFD48_BECF8)) || (triggers[i].unkC == NULL))
 			{
-				if (D_80047F94 != D_80223780[D_80222A78[i].unk9].unk12)
+				if (currentShieldWallIndex != alienWaves[triggers[i].unk9].unk12)
 				{
-					D_80222A78[i].unk4++;
+					triggers[i].unk4++;
 				}
 			}
-			if (D_8014F820 >= D_80222A78[i].unk4)
+			if (D_8014F820 >= triggers[i].unk4)
 			{
 				shouldRun = 1;
 			}
 			break;
 
 		case 9:
-			if ((D_80222A78[i].unkC == ((void (*)(void *))func_800AFD48_BECF8)) || (D_80222A78[i].unkC == NULL))
+			if ((triggers[i].unkC == ((void (*)(void *))func_800AFD48_BECF8)) || (triggers[i].unkC == NULL))
 			{
-				if (D_80047F94 != D_80223780[D_80222A78[i].unk9].unk12)
+				if (currentShieldWallIndex != alienWaves[triggers[i].unk9].unk12)
 				{
-					D_80222A78[i].unk4++;
+					triggers[i].unk4++;
 				}
 			}
-			if (D_8014F820 >= D_80222A78[i].unk4)
+			if (D_8014F820 >= triggers[i].unk4)
 			{
-				waveId0 = D_80223780[D_80222A78[i].unk9].unkD;
-				waveId1 = D_80223780[D_80222A78[i].unk9].unkC;
+				waveId0 = alienWaves[triggers[i].unk9].unkD;
+				waveId1 = alienWaves[triggers[i].unk9].unkC;
 				if ((0xFF == waveId0) || (func_8000726C_7E6C(waveId0) != 0))
 				{
 					if ((0xFF == waveId1) || (func_8000726C_7E6C(waveId1) == 0))
@@ -170,42 +170,42 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 3:
-			if ((alienInstances[D_80222A78[i].unk8].unk20 & 0x00300000))
+			if ((alienInstances[triggers[i].unk8].flags & 0x00300000))
 			{
 				shouldRun = 1;
 			}
 			break;
 
 		case 7:
-			if (alienInstances[D_80222A78[i].unk8].unk20 & ALIEN_FLAG_UNKP)
+			if (alienInstances[triggers[i].unk8].flags & ALIEN_FLAG_HIT_FLASH)
 			{
 				shouldRun = 1;
 			}
 			break;
 
 		case 5:
-			if (D_80149440 == D_80222A78[i].unk8)
+			if (D_80149440 == triggers[i].unk8)
 			{
 				shouldRun = 1;
 			}
 			break;
 
 		case 4:
-			if (vehicleInstances[D_80222A78[i].unk8].unk1C <= 0)
+			if (vehicleInstances[triggers[i].unk8].hitPoints <= 0)
 			{
 				shouldRun = 1;
 			}
 			break;
 
 		case 6:
-			if (((buildingInstances[D_80222A78[i].unk8].unk8 >> 0xC) & 1) == 0)
+			if (((buildingInstances[triggers[i].unk8].unk8 >> 0xC) & 1) == 0)
 			{
 				shouldRun = 1;
 			}
 			break;
 
 		case 8:
-			if (D_80052540 == D_80222A78[i].unk8)
+			if (D_80052540 == triggers[i].unk8)
 			{
 				osSyncPrintf("trigger: entered building\n");
 				shouldRun = 1;
@@ -213,7 +213,7 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 10:
-			if (D_80223780[D_80222A78[i].unk9].unk10 == 0)
+			if (alienWaves[triggers[i].unk9].unk10 == 0)
 			{
 				shouldRun = 1;
 			}
@@ -223,7 +223,7 @@ void func_800AE6CC_BD67C(void)
 			D_80223778--;
 			if (D_80223778 > i)
 			{
-				D_80222A78[i] = D_80222A78[D_80223778];
+				triggers[i] = triggers[D_80223778];
 				i--;
 			}
 			break;
@@ -236,11 +236,11 @@ void func_800AE6CC_BD67C(void)
 			continue;
 		}
 		{
-			tmp = D_80222A78[i];
+			tmp = triggers[i];
 			D_80223778--;
 			if (D_80223778 > i)
 			{
-				D_80222A78[i] = D_80222A78[D_80223778];
+				triggers[i] = triggers[D_80223778];
 				i--;
 			}
 			if (tmp.unkC != NULL)
@@ -258,7 +258,7 @@ void func_800AE6CC_BD67C(void)
 }
 
 void func_800AEBC4_BDB74(s32 arg0) {
-	if (currentLevel == 4 && D_80047F94 == 3) {
+	if (currentLevel == 4 && currentShieldWallIndex == 3) {
 		func_80013314_13F14();
 		D_80052AE0 = gameplayMode;
 		gameplayMode = GAMEPLAY_MODE_END_OF_LEVEL;
@@ -274,9 +274,9 @@ void func_800AEC34_BDBE4(void *arg0)
 	s16 tmp;
 	for (i = 0; i < 0xD0; i++)
 	{
-		if (D_80047F94 == D_80223780[D_80222A78[i].unk9].unk12)
+		if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12)
 		{
-			D_80222A78[i].unk0 = 0;
+			triggers[i].triggerType = 0;
 		}
 	}
 
@@ -288,7 +288,7 @@ void func_800AEC34_BDBE4(void *arg0)
 		}
 		func_80087E30_96DE0();
 
-		sp28.unk0 = 2;
+		sp28.triggerType = 2;
 		sp28.unk1 = 0;
 		sp28.unk2 = 0;
 		sp28.pad3 = 0;
@@ -298,7 +298,7 @@ void func_800AEC34_BDBE4(void *arg0)
 		AddTrigger(&sp28);
 		openCurrentStageGate();
 	}
-	tmp = ((currentLevel * 10) + D_80047F94) - 10;
+	tmp = ((currentLevel * 10) + currentShieldWallIndex) - 10;
 	switch (tmp)
 	{
 	case 0:
@@ -399,7 +399,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 
 	leaderId = 0xFF;
 	osSyncPrintf("Wave type %d\n", waveType); // Wave type %d
-	D_80223780[arg3].unk11 = 0;
+	alienWaves[arg3].unk11 = 0;
 	for (i = 0; i < 0xC; i++) {
 		if (D_8003BCC0_3C8C0[waveType][i].alienTypeId == 0) {
 			break;
@@ -409,16 +409,16 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 			if (followerIdx == 0xFF) {
 				break;
 			}
-			alienInstances[followerIdx].unk25 = leaderId;
+			alienInstances[followerIdx].parentIndex = leaderId;
 			((u8 *)leaderGroup)[i - 1] = followerIdx;
 		} else {
 			leaderId = func_8007956C_8851C(D_8003BCC0_3C8C0[waveType][i].alienTypeId);
 			if (leaderId == 0xFF) {
 				return 0;
 			}
-			leaderGroup = &alienInstances[alienInstances[leaderId].unk25];
+			leaderGroup = &alienInstances[alienInstances[leaderId].parentIndex];
 			if (waveType == ALIEN_WAVE_TYPE_PROCESSOR) {
-				sp68.unk0 = 3;
+				sp68.triggerType = 3;
 				sp68.unk8 = leaderId;
 				sp68.unkC = func_800AEC34_BDBE4;
 				AddTrigger(&sp68);
@@ -429,16 +429,16 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 			followerIdx = leaderId;
 		}
 
-		alienInstances[followerIdx].unk3E = arg3;
-		alienInstances[followerIdx].unk3D = D_80223780[arg3].unk13;
-		D_80223780[arg3].unk10++;
+		alienInstances[followerIdx].waveIndex = arg3;
+		alienInstances[followerIdx].unk3D = alienWaves[arg3].unk13;
+		alienWaves[arg3].unk10++;
 		alienInstances[followerIdx].unk0 = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
 		alienInstances[followerIdx].unk4 = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
-		alienInstances[followerIdx].unk2E = alienInstances[followerIdx].unk0;
-		alienInstances[followerIdx].unk32 = alienInstances[followerIdx].unk4;
+		alienInstances[followerIdx].previousX = alienInstances[followerIdx].unk0;
+		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].unk4;
 		func_8011E6FC_12D6AC(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4, &alienInstances[followerIdx].unk2);
 		alienInstances[followerIdx].unk1B = func_800B0F20_BFED0(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4);
-		alienInstances[followerIdx].unkE = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (D_80223780[arg3].unkF << 8);
+		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
 		func_80080510_8F4C0(followerIdx);
 	}
 
@@ -455,11 +455,11 @@ void func_800AF0C0_BE070(s16 arg0, s16 arg1, u8 arg2)
 	}
 
 	var_a1 = func_800B84D0_C7480(arg0, arg1) / 0x100;
-	if ((alienTypes[arg2].unk54 & 0x81) != 0 && var_a1 < D_80222A70)
+	if ((alienTypes[arg2].flags & 0x81) != 0 && var_a1 < waterLevel)
 	{
-		var_a1 = D_80222A70;
+		var_a1 = waterLevel;
 	}
-	var_a1 += alienTypes[arg2].unk58;
+	var_a1 += alienTypes[arg2].bodyHeight;
 	func_800CF80C_DE7BC(arg0, var_a1, arg1, alienTypes[arg2].unkC * 1.5, 0xA0, 0xFF, 0, 0);
 }
 
@@ -485,7 +485,7 @@ void func_800AF2BC_BE26C(void *arg0) { SetTalkyIndex(((u8 *)arg0)[8]); }
 void func_800AF2DC_BE28C(s32 arg0, s32 arg1) {
 	Unk80222A78 tmp;
 	tmp.unk8 = arg0;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = arg1 + D_8014F820;
 	tmp.unkC = func_800AF2BC_BE26C;
 	AddTrigger(&tmp);
@@ -497,14 +497,14 @@ void func_800AF324_BE2D4(s32 arg0) { func_80088000_96FB0(-1); }
 void func_800AF348_BE2F8(s32 arg0) {
 	Unk80222A78 tmp;
 	tmp.unk8 = 0;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = arg0 + D_8014F820;
 	tmp.unkC = func_800AF324_BE2D4;
 	AddTrigger(&tmp);
 }
 
 void func_800AF390_BE340(Unk80222A78 *arg0) {
-	arg0->unk0 = 1;
+	arg0->triggerType = 1;
 	arg0->unkC = 0;
 	AddTrigger(arg0);
 }
@@ -514,10 +514,10 @@ void func_800AF390_BE340(Unk80222A78 *arg0) {
 void QueuePositionalWaveRegeneration(Unk80222A78 *arg0) {
 	s32 sp1C;
 
-	sp1C = D_80223780[arg0->unk9].unkE * 200;
+	sp1C = alienWaves[arg0->unk9].unkE * 200;
 	if (sp1C != 0) {
 		osSyncPrintf("Create positional %d in %d seconds\n", arg0->unk9, sp1C / 20, arg0); // Create positional %d in %d seconds
-		arg0->unk0 = 2;
+		arg0->triggerType = 2;
 		arg0->unk4 = sp1C + D_8014F820;
 		arg0->unkC = func_800AF390_BE340;
 		AddTrigger(arg0);
@@ -538,14 +538,14 @@ void func_800AF49C_BE44C(s32 arg0) {}
 void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 	Unk80222A78 tmp;
 	osSyncPrintf("Wave regenerated %d in %d seconds\n", arg0, arg2); // Wave regenerated %d in %d seconds
-	tmp.unk0 = 9;
+	tmp.triggerType = 9;
 	tmp.unk1 = 0;
 	tmp.unk2 = 0;
 	tmp.unk4 = arg1 + D_8014F820;
 	tmp.unkC = 0;
 	tmp.unk9 = arg0;
 	AddTrigger(&tmp);
-	D_80223780[arg0].unk13 = arg2;
+	alienWaves[arg0].unk13 = arg2;
 }
 
 void func_800AF52C_BE4DC(s32 arg0) {
@@ -576,19 +576,19 @@ void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 	AlienInstance *parent;
 	s32 waveIndex;
 
-	osSyncPrintf("\n\nWAVE %d KILLED\n\n", alienInstances[alienIdx].unk3E);
+	osSyncPrintf("\n\nWAVE %d KILLED\n\n", alienInstances[alienIdx].waveIndex);
 	if (alienInstances[alienIdx].typeIndex == ALIEN_TYPE_HARVESTER) {
-		parent = alienInstances + alienInstances[alienIdx].unk25;
-		waveIndex = alienInstances[alienIdx].unk3E;
+		parent = alienInstances + alienInstances[alienIdx].parentIndex;
+		waveIndex = alienInstances[alienIdx].waveIndex;
 
-		if ((parent->unk20 & ALIEN_FLAG_UNKF) != 0) {
-			if (D_80223780[waveIndex].unkE != 0) {
-				QueueWaveRegeneration(waveIndex, D_80223780[waveIndex].unkE * 0xC8, alienInstances[alienIdx].unk3D);
+		if ((parent->flags & ALIEN_FLAG_UNKF) != 0) {
+			if (alienWaves[waveIndex].unkE != 0) {
+				QueueWaveRegeneration(waveIndex, alienWaves[waveIndex].unkE * 0xC8, alienInstances[alienIdx].unk3D);
 			}
 		}
-		if ((parent->unk20 & ALIEN_FLAG_UNKG) != 0) {
+		if ((parent->flags & ALIEN_FLAG_UNKG) != 0) {
 			func_800AF5B0_BE560(arg0->unk9);
-			QueueMutantSpawn(D_80223780[waveIndex].xPosition, D_80223780[waveIndex].yPosition);
+			QueueMutantSpawn(alienWaves[waveIndex].xPosition, alienWaves[waveIndex].yPosition);
 		} else {
 			func_800AF52C_BE4DC(arg0->unk9);
 		}
@@ -600,8 +600,8 @@ void func_800AF764_BE714(s16 arg0) {
 	s32 idx;
 	idx = arg0;
 	tmp.unk9 = idx;
-	tmp.unk4 = D_80223780[idx].unk8 + D_8014F820 + 0xA;
-	tmp.unk0 = 2;
+	tmp.unk4 = alienWaves[idx].unk8 + D_8014F820 + 0xA;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AFD48_BECF8;
 	AddTrigger(&tmp);
 }
@@ -610,14 +610,14 @@ void func_800AF7D4_BE784(Unk80222A78 *arg0) {
 	Unk80222A78 tmp;
 	s32 idx;
 	idx = arg0->unk9;
-	if (D_80223780[idx].waveTypeId != -1) {
+	if (alienWaves[idx].waveTypeId != -1) {
 		tmp.unk9 = idx;
-		tmp.unk4 = D_80223780[idx].unk8 + D_8014F820;
-		tmp.unk0 = 2;
+		tmp.unk4 = alienWaves[idx].unk8 + D_8014F820;
+		tmp.triggerType = 2;
 		tmp.unkC = func_800AFD48_BECF8;
 	} else {
 		tmp.unkC = func_800AFFE8_BEF98;
-		tmp.unk0 = 2;
+		tmp.triggerType = 2;
 		tmp.unk4 = D_8014F820 + 0x32;
 	}
 	AddTrigger(&tmp);
@@ -634,7 +634,7 @@ void func_800AF8C4_BE874(Unk80222A78 *arg0) {
 	tmp.unk2 = arg0->unk2;
 	tmp.unk9 = arg0->unk9;
 	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AF870_BE820;
 	AddTrigger(&tmp);
 }
@@ -645,7 +645,7 @@ void func_800AF95C_BE90C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
 	tmp.unk2 = arg1 >> 8;
 	tmp.unk9 = arg2;
 	tmp.unk4 = arg3 + D_8014F820;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AF8C4_BE874;
 	AddTrigger(&tmp);
 }
@@ -657,11 +657,11 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 	alienIdx = func_8007956C_8851C(arg0->unk9);
 	if (alienIdx != 0xFF)
 	{
-		alienInstances[alienIdx].unk25 = arg0->unk8;
+		alienInstances[alienIdx].parentIndex = arg0->unk8;
 		alienInstances[alienIdx].unk0 = (arg0->unk1 << 8) + 0x80;
 		alienInstances[alienIdx].unk4 = (arg0->unk2 << 8) + 0x80;
-		alienInstances[alienIdx].unk2E = alienInstances[alienIdx].unk0;
-		alienInstances[alienIdx].unk32 = alienInstances[alienIdx].unk4;
+		alienInstances[alienIdx].previousX = alienInstances[alienIdx].unk0;
+		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].unk4;
 		alienInstances[alienIdx].unk1B = func_800B0F20_BFED0(alienInstances[alienIdx].unk0, alienInstances[alienIdx].unk4);
 		func_8011E6FC_12D6AC(
 			alienInstances[alienIdx].unk0,
@@ -669,7 +669,7 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 			&alienInstances[alienIdx].unk2);
 		if (arg0->unk8 != 0xFF)
 		{
-			alienInstances[alienIdx].unkE = alienInstances[arg0->unk8].unkE;
+			alienInstances[alienIdx].direction = alienInstances[arg0->unk8].direction;
 		}
 	}
 }
@@ -682,7 +682,7 @@ void func_800AFA98_BEA48(Unk80222A78 *arg0) {
 	tmp.unk9 = arg0->unk9;
 	tmp.unk8 = arg0->unk8;
 	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AF9C0_BE970;
 	AddTrigger(&tmp);
 }
@@ -694,7 +694,7 @@ void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	tmp.unk9 = arg2;
 	tmp.unk8 = arg3;
 	tmp.unk4 = arg4 + D_8014F820;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AFA98_BEA48;
 	AddTrigger(&tmp);
 }
@@ -719,14 +719,14 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 	s32 var6;
 	u8 waveIdx;
 	waveIdx = arg0->unk9;
-	alienIdx = func_800AEE5C_BDE0C(D_80223780[waveIdx].xPosition, D_80223780[waveIdx].yPosition, D_80223780[waveIdx].waveTypeId, waveIdx);
+	alienIdx = func_800AEE5C_BDE0C(alienWaves[waveIdx].xPosition, alienWaves[waveIdx].yPosition, alienWaves[waveIdx].waveTypeId, waveIdx);
 	D_80048038[waveIdx] = 1;
-	if ((*(D_80223780 + waveIdx)).waveTypeId == 0x1C)
+	if ((*(alienWaves + waveIdx)).waveTypeId == 0x1C)
 	{
-		tmp.unk1 = (s8)(((s16)D_80223780[waveIdx].xPosition) >> 8);
-		tmp.unk2 = (s8)(((s16)D_80223780[waveIdx].yPosition) >> 8);
+		tmp.unk1 = (s8)(((s16)alienWaves[waveIdx].xPosition) >> 8);
+		tmp.unk2 = (s8)(((s16)alienWaves[waveIdx].yPosition) >> 8);
 		tmp.unkC = func_800B0390_BF340;
-		tmp.unk0 = 3;
+		tmp.triggerType = 3;
 		tmp.unk8 = alienIdx;
 		if (AddTrigger(&tmp) == (-1))
 		{
@@ -739,14 +739,14 @@ void func_800AFBF8_BEBA8(Unk80222A78 *arg0)
 		tmp.unk9 = waveIdx;
 		tmp.unk8 = alienIdx;
 		tmp.unkC = OnHarvesterWaveKilled;
-		tmp.unk0 = 3;
+		tmp.triggerType = 3;
 		AddTrigger(&tmp);
 		return;
 	}
 	if (arg0->pad3 != 0)
 	{
 		arg0->unkC = QueuePositionalWaveRegeneration;
-		arg0->unk0 = 0xA;
+		arg0->triggerType = 0xA;
 		AddTrigger(arg0);
 	}
 }
@@ -756,19 +756,19 @@ void func_800AFD48_BECF8(Unk80222A78 *arg0) {
 	u8 waveIdx;
 
 	waveIdx = arg0->unk9;
-	func_800AF1F8_BE1A8(D_80223780[waveIdx].xPosition, D_80223780[waveIdx].yPosition, D_80223780[waveIdx].waveTypeId);
+	func_800AF1F8_BE1A8(alienWaves[waveIdx].xPosition, alienWaves[waveIdx].yPosition, alienWaves[waveIdx].waveTypeId);
 	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unkC = func_800AFBF8_BEBA8;
 	tmp.unk9 = waveIdx;
-	if (arg0->unk0 == 1 && D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId != 0x19) {
+	if (arg0->triggerType == 1 && D_8003BCC0_3C8C0[(s8)alienWaves[waveIdx].waveTypeId][0].alienTypeId != 0x19) {
 		tmp.unk1 = arg0->unk1;
 		tmp.unk2 = arg0->unk2;
 		tmp.pad3 = arg0->pad3;
 	} else {
 		tmp.pad3 = 0;
 	}
-	if (D_8003BCC0_3C8C0[(s8)D_80223780[waveIdx].waveTypeId][0].alienTypeId == 0x19) {
+	if (D_8003BCC0_3C8C0[(s8)alienWaves[waveIdx].waveTypeId][0].alienTypeId == 0x19) {
 		QueueMessage(0x17);
 		func_800BECE0_CDC90();
 	}
@@ -789,8 +789,8 @@ void func_800AFE68_BEE18(Unk80222A78 *arg0)
 	{
 		sp24 = alienInstances[arg0->unk8].unk0;
 		sp20 = alienInstances[arg0->unk8].unk4;
-		sp24 -= (400.0 * ((((f32)coss(alienInstances[arg0->unk8].unkE))) / 32768.0));
-		sp20 -= (400.0 * ((((f32)sins(alienInstances[arg0->unk8].unkE))) / 32768.0));
+		sp24 -= (400.0 * ((((f32)coss(alienInstances[arg0->unk8].direction))) / 32768.0));
+		sp20 -= (400.0 * ((((f32)sins(alienInstances[arg0->unk8].direction))) / 32768.0));
 
 		func_800AFB38_BEAE8((s16)sp24, sp20, arg0->unk9, arg0->unk8, 0);
 	}
@@ -798,7 +798,7 @@ void func_800AFE68_BEE18(Unk80222A78 *arg0)
 
 void func_800AFF9C_BEF4C(s32 arg0, s32 arg1, s32 arg2) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk8 = arg0;
 	tmp.unk9 = arg1;
 	tmp.unk4 = arg2 + D_8014F820;
@@ -819,7 +819,7 @@ void func_800B0000_BEFB0(s32 arg0) {
 
 void func_800B001C_BEFCC(u16 arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = arg0 + D_8014F820;
 	tmp.unkC = func_800B0068_BF018;
 	AddTrigger(&tmp);
@@ -827,7 +827,7 @@ void func_800B001C_BEFCC(u16 arg0) {
 
 void func_800B0068_BF018(void *arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x20;
 	tmp.unkC = func_800AFFF0_BEFA0;
 	func_800FDEA8_10CE58(D_80052B2C, 1);
@@ -839,7 +839,7 @@ void func_800B0068_BF018(void *arg0) {
 
 void func_800B0110_BF0C0(s32 arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
 	func_800CF80C_DE7BC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -0x64, 0xA0, 0xFF, 0, 0);
@@ -850,7 +850,7 @@ void func_800B018C_BF13C(s32 arg0) {
 	Unk80222A78 tmp;
 	func_80013314_13F14();
 	gameplayMode = GAMEPLAY_MODE_END_OF_LEVEL;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0xC8;
 	tmp.unkC = func_800B0068_BF018;
 	AddTrigger(&tmp);
@@ -860,12 +860,12 @@ void func_800B018C_BF13C(s32 arg0) {
 void func_800B01E4_BF194(void *arg0) {
 	Unk80222A78 tmp;
 	func_800136CC_142CC();
-	if (D_80052ACD & 0x10) {
+	if (gameInfoFlags & 0x10) {
 		func_80006DAC_79AC(0x50, 1);
 		return;
 	}
 	if (currentLevel != 5) {
-		tmp.unk0 = 2;
+		tmp.triggerType = 2;
 		tmp.unk4 = D_8014F820 + 0x3C;
 		tmp.unkC = func_800B018C_BF13C;
 		AddTrigger(&tmp);
@@ -878,7 +878,7 @@ void func_800B01E4_BF194(void *arg0) {
 // AI - After boss spawn, schedules the end-of-level callback func_800B01E4_BF194 (skipped on the final level 5).
 void func_800B0288_BF238(s32 arg0) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	if (currentLevel != 1) {
 		if (currentLevel == 5) {
 			return;
@@ -894,13 +894,13 @@ void func_800B0288_BF238(s32 arg0) {
 void func_800B02FC_BF2AC(Unk80222A78 *arg0) {
 	u8 idx = arg0->unk2;
 	D_8014F828 += 1;
-	alienInstances[idx].unk20 |= (1 << (arg0->unk1 + 0xB));
+	alienInstances[idx].flags |= (1 << (arg0->unk1 + 0xB));
 }
 
 // AI - Schedules the end-of-level callback func_800B01E4_BF194; used on the final level after the last alien is defeated.
 void func_800B034C_BF2FC(void) {
 	Unk80222A78 tmp;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x50;
 	tmp.unkC = func_800B01E4_BF194;
 	AddTrigger(&tmp);
@@ -940,19 +940,19 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 	alienInstances[temp_v0].unk2C = 0;
 	if (currentLevel == 5)
 	{
-		alienInstances[temp_v0].unkE = 0;
-		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].unkE;
+		alienInstances[temp_v0].direction = 0;
+		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].direction;
 	}
 	else
 	{
-		alienInstances[temp_v0].unkE = 0x4000;
-		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].unkE;
+		alienInstances[temp_v0].direction = 0x4000;
+		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].direction;
 	}
-	parentAlien = &alienInstances[alienInstances[temp_v0].unk25];
+	parentAlien = &alienInstances[alienInstances[temp_v0].parentIndex];
 	*((s16 *)&parentAlien->unk24) = arg1;
 	*((s16 *)&parentAlien->unk26) = arg2;
 	D_80140AC4_14FA74 = &alienInstances[temp_v0];
-	osSyncPrintf("Add boss %d, %d\n", temp_v0, alienInstances[temp_v0].unk25);
+	osSyncPrintf("Add boss %d, %d\n", temp_v0, alienInstances[temp_v0].parentIndex);
 	D_80140AB0_14FA60[0] = &alienInstances[temp_v0];
 
 	for (i = 1; i < 5; i++)
@@ -964,17 +964,17 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 		followerId = func_8007956C_8851C(D_8003CEC0_3DAC0[arg0].slots[i].type);
 		if (followerId == 0xFF)
 		{
-			alienInstances[temp_v0].unk20 |= 1 << (i + 0xB);
+			alienInstances[temp_v0].flags |= 1 << (i + 0xB);
 		}
 		else
 		{
 			alienInstances[followerId].unk0 = D_8003CEC0_3DAC0[arg0].slots[i].relX + arg1;
 			alienInstances[followerId].unk4 = arg2 - D_8003CEC0_3DAC0[arg0].slots[i].relZ;
-			alienInstances[followerId].unk25 = temp_v0;
+			alienInstances[followerId].parentIndex = temp_v0;
 			alienInstances[followerId].unk1B = alienInstances[temp_v0].unk1B;
 			sp60.unk2 = (s8)temp_v0;
 			sp60.unk1 = i;
-			sp60.unk0 = 3;
+			sp60.triggerType = 3;
 			sp60.unk8 = followerId;
 			sp60.unkC = func_800B02FC_BF2AC;
 			AddTrigger(&sp60);
@@ -984,7 +984,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 		}
 	}
 
-	sp60.unk0 = 3;
+	sp60.triggerType = 3;
 	sp60.unk8 = temp_v1;
 	sp60.unkC = func_800B0288_BF238;
 	AddTrigger(&sp60);
@@ -1009,13 +1009,13 @@ void func_800B0710_BF6C0(s16 arg0, s16 arg1)
 
 	levelIdx = (currentLevel - 1);
 	alienTypeId = D_8003CEC0_3DAC0[levelIdx].slots[0].type;
-	y = (func_800B84D0_C7480(arg0, arg1) >> 8) + alienTypes[alienTypeId].unk58;
+	y = (func_800B84D0_C7480(arg0, arg1) >> 8) + alienTypes[alienTypeId].bodyHeight;
 	func_800CF80C_DE7BC(arg0, y, arg1, D_8013D91C[currentLevel].unk2, 0xA0, 0xFF, 0, 0);
 	func_800BECF0_CDCA0();
 	tmp.unk1 = arg0 >> 8;
 	tmp.unk2 = arg1 >> 8;
 	tmp.unk8 = levelIdx;
-	tmp.unk0 = 2;
+	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x12;
 	tmp.unkC = func_800B06C4_BF674;
 	AddTrigger(&tmp);
@@ -1029,12 +1029,12 @@ void func_800B0830_BF7E0(s32 arg0)
 	v0 = D_80223778;
 	while (v0--)
 	{
-		a0 = &D_80222A78[v0];
+		a0 = &triggers[v0];
 		if (((a0->unkC == (void (*)(void *))func_800AFD48_BECF8) || (a0->unkC == 0)) &&
-			(*(new_var = &D_80223780[a0->unk9])).waveTypeId == 0x1F &&
+			(*(new_var = &alienWaves[a0->unk9])).waveTypeId == 0x1F &&
 			((*new_var).unk12 < arg0))
 		{
-			a0->unk0 = 0;
+			a0->triggerType = 0;
 			D_80048038[a0->unk9] = 0;
 		}
 	}
@@ -1046,18 +1046,18 @@ void func_800B08DC_BF88C(s32 arg0)
 	Unk80222A78 *a0;
 	while (v0--)
 	{
-		a0 = &D_80222A78[v0];
+		a0 = &triggers[v0];
 		if (((a0->unkC == (void (*)(void *))func_800AFD48_BECF8) || (a0->unkC == 0)) &&
-			D_8003BCC0_3C8C0[D_80223780[a0->unk9].waveTypeId][0].alienTypeId != 0x18 &&
-			(D_80223780[a0->unk9].unk12 < arg0))
+			D_8003BCC0_3C8C0[alienWaves[a0->unk9].waveTypeId][0].alienTypeId != 0x18 &&
+			(alienWaves[a0->unk9].unk12 < arg0))
 		{
 			if (((!a0->unkC) && (!a0->unkC)) && (!a0->unkC))
 			{
 			}
-			a0->unk0 = 0;
+			a0->triggerType = 0;
 			osSyncPrintf("deleting wave %d\n", v0);
 		}
 	}
 }
 
-s32 func_800B0A00_BF9B0(void) { return D_80047F98; }
+s32 func_800B0A00_BF9B0(void) { return beaconsDeployed; }

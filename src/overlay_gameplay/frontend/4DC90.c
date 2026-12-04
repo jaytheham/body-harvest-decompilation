@@ -25,7 +25,7 @@ void func_8007D7E0_4DC90(void) {
 	D_800D7A84 = 0;
 	D_80094934_64DE4 = 1;
 
-	D_800D7A18 = D_80095080_65530;
+	frontendCamState = D_80095080_65530;
 	D_800D7A1C = D_800950C0_65570;
 	D_800D7A20 = (FrontendMovieResource*)D_80095698_65B48;
 	D_800D7A24 = (Unk80080530_Src*)D_80095910_65DC0;
@@ -89,10 +89,10 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 
 	one = 1.0f;
 	if (D_80094904_64DB4 == 3) {
-		gDPPipeSync(D_8005BB2C++);
-		gDPSetAlphaCompare(D_8005BB2C++, G_AC_THRESHOLD);
-		gDPSetRenderMode(D_8005BB2C++, G_RM_AA_TEX_EDGE, G_RM_NOOP2);
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
+		gDPSetAlphaCompare(displayListCursor++, G_AC_THRESHOLD);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_TEX_EDGE, G_RM_NOOP2);
+		gDPPipeSync(displayListCursor++);
 		func_80005C5C_685C(D_40856F0, 2, 1, 8, 0, 0xB0, 0x140, 0x40, one, one, D_408A6F0);
 	}
 
@@ -103,16 +103,16 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 		func_8007EB98_4F048();
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_MODULATEIA);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetColorDither(D_8005BB2C++, G_CD_MAGICSQ);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gSPClearGeometryMode(D_8005BB2C++, 0xFFFFFFFF);
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
 
 	if (D_80094904_64DB4 == 2) {
 		func_80081CAC_5215C(0, 0, 0x6E, 0x78);
@@ -123,39 +123,39 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 	while (i < D_800D7A58) {
 		if (D_800D7A1C[i].unk1C != 0) {
 			if (D_800D7A1C[i].unk28 != 0xFF) {
-				gSPDisplayList(D_8005BB2C++, (Gfx*)D_800D7A40[D_800D7A1C[i].unk28].unk0);
+				gSPDisplayList(displayListCursor++, (Gfx*)D_800D7A40[D_800D7A1C[i].unk28].unk0);
 			}
 
 			if ((D_800D7A1C[i].unk20 & 1) != 0) {
-				gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
-				gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, D_800D7A1C[i].unk24);
-				gDPSetCombineLERP(D_8005BB2C++, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0,
+				gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, D_800D7A1C[i].unk24);
+				gDPSetCombineLERP(displayListCursor++, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0,
 						  TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0);
 			} else {
-				gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-				gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0,
+				gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+				gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0,
 						  PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
 			}
 
 			flags = D_800D7A1C[i].unk20;
 			if ((flags & 2) != 0) {
-				gSPClearGeometryMode(D_8005BB2C++, G_LIGHTING);
-				gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
+				gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+				gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 				flags = D_800D7A1C[i].unk20;
 			}
 
 			if ((flags & 4) != 0) {
-				guLookAtReflect((Mtx *)D_8005BB38, &D_800D7978[lookAtIndex], ((FrontendCamState*)D_800D7A18)->unk10.x, ((FrontendCamState*)D_800D7A18)->unk10.y, ((FrontendCamState*)D_800D7A18)->unk10.z,
+				guLookAtReflect((Mtx *)matrixCursor, &D_800D7978[lookAtIndex], ((FrontendCamState*)frontendCamState)->unk10.x, ((FrontendCamState*)frontendCamState)->unk10.y, ((FrontendCamState*)frontendCamState)->unk10.z,
 						D_800D7A1C[i].unkC, D_800D7A1C[i].unkE, D_800D7A1C[i].unk10, 0.0f, 1.0f, 0.0f);
-				gSPLookAt(D_8005BB2C++, &D_800D7978[lookAtIndex]);
+				gSPLookAt(displayListCursor++, &D_800D7978[lookAtIndex]);
 				lookAtIndex = (lookAtIndex + 1) & 0xFF;
 			}
 			flags = D_800D7A1C[i].unk20;
 
 			if ((flags & 8) != 0) {
-				gSPClearGeometryMode(D_8005BB2C++, G_CULL_BACK);
+				gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
 			} else {
-				gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK);
+				gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 			}
 
 			if (D_800D7A1C[i].unk2A != 0xFF) {
@@ -176,7 +176,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 			func_8007FE8C_5033C((Unk8007FE8CArg*)&D_800D7A1C[i]);
 
 			if ((D_800D7A1C[i].unk20 & 2) != 0) {
-				gSPSetGeometryMode(D_8005BB2C++, G_LIGHTING);
+				gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 			}
 
 			if (D_800D7A1C[i].unk28 != 0xFF) {
@@ -486,62 +486,62 @@ void SetupFrontendCamera(void) {
 
 	if (D_80094930_64DE0 != 0) {
 		func_8007EEE0_4F390();
-		func_8007F188_4F638((Vec3f*)&((FrontendCamState*)D_800D7A18)->unk10,
-							 (Vec3f*)&((FrontendCamState*)D_800D7A18)->unk1C,
-							 (Vec3f*)&((FrontendCamState*)D_800D7A18)->unk28,
-							 ((FrontendCamState*)D_800D7A18)->unk38,
-							 (u16)((FrontendCamState*)D_800D7A18)->unk36,
-							 (u16)((FrontendCamState*)D_800D7A18)->unk34,
-							 ((FrontendCamState*)D_800D7A18)->unk3C);
+		func_8007F188_4F638((Vec3f*)&((FrontendCamState*)frontendCamState)->unk10,
+							 (Vec3f*)&((FrontendCamState*)frontendCamState)->unk1C,
+							 (Vec3f*)&((FrontendCamState*)frontendCamState)->unk28,
+							 ((FrontendCamState*)frontendCamState)->unk38,
+							 (u16)((FrontendCamState*)frontendCamState)->unk36,
+							 (u16)((FrontendCamState*)frontendCamState)->unk34,
+							 ((FrontendCamState*)frontendCamState)->unk3C);
 	}
 
-	if ((((FrontendCamState*)D_800D7A18)->unk10.x == ((FrontendCamState*)D_800D7A18)->unk1C.x)
-		&& (((FrontendCamState*)D_800D7A18)->unk10.z == ((FrontendCamState*)D_800D7A18)->unk1C.z)) {
+	if ((((FrontendCamState*)frontendCamState)->unk10.x == ((FrontendCamState*)frontendCamState)->unk1C.x)
+		&& (((FrontendCamState*)frontendCamState)->unk10.z == ((FrontendCamState*)frontendCamState)->unk1C.z)) {
 		osSyncPrintf("ERROR: guLookAt is going to CRASH.\n");
 	}
 
-	guPerspective(D_8005BB38, &perspNorm, (f32)((FrontendCamState*)D_800D7A18)->unk3A, D_800D7974, D_800D8510, 4000.0f, 1.0f);
-	gSPPerspNormalize(D_8005BB2C++, perspNorm);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+	guPerspective(matrixCursor, &perspNorm, (f32)((FrontendCamState*)frontendCamState)->unk3A, D_800D7974, D_800D8510, 4000.0f, 1.0f);
+	gSPPerspNormalize(displayListCursor++, perspNorm);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-	guLookAt(D_8005BB38,
-		((FrontendCamState*)D_800D7A18)->unk10.x,
-		((FrontendCamState*)D_800D7A18)->unk10.y,
-		((FrontendCamState*)D_800D7A18)->unk10.z,
-		((FrontendCamState*)D_800D7A18)->unk1C.x + D_800D8528,
-		((FrontendCamState*)D_800D7A18)->unk1C.y + D_800D8528,
-		((FrontendCamState*)D_800D7A18)->unk1C.z,
-		((FrontendCamState*)D_800D7A18)->unk28.x,
-		((FrontendCamState*)D_800D7A18)->unk28.y,
-		((FrontendCamState*)D_800D7A18)->unk28.z);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
-	gSPMatrix(D_8005BB2C++, &D_80094958_64E08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	guLookAt(matrixCursor,
+		((FrontendCamState*)frontendCamState)->unk10.x,
+		((FrontendCamState*)frontendCamState)->unk10.y,
+		((FrontendCamState*)frontendCamState)->unk10.z,
+		((FrontendCamState*)frontendCamState)->unk1C.x + D_800D8528,
+		((FrontendCamState*)frontendCamState)->unk1C.y + D_800D8528,
+		((FrontendCamState*)frontendCamState)->unk1C.z,
+		((FrontendCamState*)frontendCamState)->unk28.x,
+		((FrontendCamState*)frontendCamState)->unk28.y,
+		((FrontendCamState*)frontendCamState)->unk28.z);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+	gSPMatrix(displayListCursor++, &D_80094958_64E08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-	ComputeBillboardAxes(D_8005BB38 - 1);
-	func_800839F0_53EA0(&((FrontendCamState*)D_800D7A18)->unk10.x, &((FrontendCamState*)D_800D7A18)->unk1C.x);
+	ComputeBillboardAxes(matrixCursor - 1);
+	func_800839F0_53EA0(&((FrontendCamState*)frontendCamState)->unk10.x, &((FrontendCamState*)frontendCamState)->unk1C.x);
 }
 
 // AI - Copies a frontend camera entry's position/rotation into the active playback camera state
 void func_8007EE0C_4F2BC(FrontendCamEntry* arg0) {
 	if (!D_80094938) {
-		((FrontendCamState*)D_800D7A18)->unk10 = *(Vec3f*)&arg0->unk0;
-		((FrontendCamState*)D_800D7A18)->unk1C = *(Vec3f*)&arg0->unkC;
-		((FrontendCamState*)D_800D7A18)->unk34 = arg0->unk18;
-		((FrontendCamState*)D_800D7A18)->unk3A = arg0->unk1A - 10;
-		((FrontendCamState*)D_800D7A18)->unk3C = arg0->unk1C;
+		((FrontendCamState*)frontendCamState)->unk10 = *(Vec3f*)&arg0->unk0;
+		((FrontendCamState*)frontendCamState)->unk1C = *(Vec3f*)&arg0->unkC;
+		((FrontendCamState*)frontendCamState)->unk34 = arg0->unk18;
+		((FrontendCamState*)frontendCamState)->unk3A = arg0->unk1A - 10;
+		((FrontendCamState*)frontendCamState)->unk3C = arg0->unk1C;
 	}
 }
 
 // AI - Initializes the global frontend playback block (D_800D7A18) from a pointer-to-pointer source.
 void func_8007EE8C_4F33C(s32** arg0) {
-	D_800D7A18[2] = 0;
+	frontendCamState[2] = 0;
 	if (*arg0 != 0) {
-		D_800D7A18[3] = (s32)arg0;
-		D_800D7A18[0] = (s32)*arg0;
-		D_800D7A18[1] = (*arg0)[5];
+		frontendCamState[3] = (s32)arg0;
+		frontendCamState[0] = (s32)*arg0;
+		frontendCamState[1] = (*arg0)[5];
 		return;
 	}
-	D_800D7A18[3] = 0;
+	frontendCamState[3] = 0;
 }
 
 s32 func_8007EEE0_4F390(void) {
@@ -556,27 +556,27 @@ s32 func_8007EEE0_4F390(void) {
 	s32 fov;
 	f32 t;
 
-	if (((FrontendCamState*)D_800D7A18)->unkC != 0) {
-		data = (void*)((FrontendCamState*)D_800D7A18)->unk0;
+	if (((FrontendCamState*)frontendCamState)->unkC != 0) {
+		data = (void*)((FrontendCamState*)frontendCamState)->unk0;
 		keyframe = data;
-		remaining = ((FrontendCamState*)D_800D7A18)->unk4;
+		remaining = ((FrontendCamState*)frontendCamState)->unk4;
 		if (remaining <= 0) {
-			((FrontendCamState*)D_800D7A18)->unk36 = keyframe->unkA;
-			((FrontendCamState*)D_800D7A18)->unk38 = keyframe->unkC;
-			((FrontendCamState*)D_800D7A18)->unk34 = keyframe->unkE;
-			((FrontendCamState*)D_800D7A18)->unk1C.x = keyframe->unk4;
-			((FrontendCamState*)D_800D7A18)->unk1C.y = keyframe->unk6;
-			((FrontendCamState*)D_800D7A18)->unk1C.z = keyframe->unk8;
-			((FrontendCamState*)D_800D7A18)->unk3C = keyframe->unk10;
-			((FrontendCamState*)D_800D7A18)->unk8++;
+			((FrontendCamState*)frontendCamState)->unk36 = keyframe->unkA;
+			((FrontendCamState*)frontendCamState)->unk38 = keyframe->unkC;
+			((FrontendCamState*)frontendCamState)->unk34 = keyframe->unkE;
+			((FrontendCamState*)frontendCamState)->unk1C.x = keyframe->unk4;
+			((FrontendCamState*)frontendCamState)->unk1C.y = keyframe->unk6;
+			((FrontendCamState*)frontendCamState)->unk1C.z = keyframe->unk8;
+			((FrontendCamState*)frontendCamState)->unk3C = keyframe->unk10;
+			((FrontendCamState*)frontendCamState)->unk8++;
 
-			data = (void*)((FrontendCamState*)D_800D7A18)->unkC;
-			remaining = ((FrontendCamState*)D_800D7A18)->unk8;
+			data = (void*)((FrontendCamState*)frontendCamState)->unkC;
+			remaining = ((FrontendCamState*)frontendCamState)->unk8;
 			if (remaining == ((FrontendCamTrack*)data)->unk4) {
-				((FrontendCamState*)D_800D7A18)->unkC = 0;
+				((FrontendCamState*)frontendCamState)->unkC = 0;
 			} else {
-				((FrontendCamState*)D_800D7A18)->unk0 = (s32)(&((FrontendCamTrack*)data)->unk0[remaining]);
-				((FrontendCamState*)D_800D7A18)->unk4 = ((FrontendCamKeyframe*)((FrontendCamState*)D_800D7A18)->unk0)->unk14;
+				((FrontendCamState*)frontendCamState)->unk0 = (s32)(&((FrontendCamTrack*)data)->unk0[remaining]);
+				((FrontendCamState*)frontendCamState)->unk4 = ((FrontendCamKeyframe*)((FrontendCamState*)frontendCamState)->unk0)->unk14;
 			}
 		} else {
 			total = ((FrontendCamKeyframe*)data)->unk14;
@@ -585,22 +585,22 @@ s32 func_8007EEE0_4F390(void) {
 			data = &D_800D7974;
 			*((f32*)data) = *((f32*)data) + (keyframe->unk0 - *((f32*)data)) * t;
 
-			((FrontendCamState*)D_800D7A18)->unk1C.x = ((f32)keyframe->unk4 - ((FrontendCamState*)D_800D7A18)->unk1C.x) * t + ((FrontendCamState*)D_800D7A18)->unk1C.x;
-			((FrontendCamState*)D_800D7A18)->unk1C.y = ((f32)keyframe->unk6 - ((FrontendCamState*)D_800D7A18)->unk1C.y) * t + ((FrontendCamState*)D_800D7A18)->unk1C.y;
-			((FrontendCamState*)D_800D7A18)->unk1C.z = ((f32)keyframe->unk8 - ((FrontendCamState*)D_800D7A18)->unk1C.z) * t + ((FrontendCamState*)D_800D7A18)->unk1C.z;
-			angleX = ((FrontendCamState*)D_800D7A18)->unk36;
-			((FrontendCamState*)D_800D7A18)->unk36 = (s16)((f32)(keyframe->unkA - angleX) * t + (f32)angleX);
-			angleY = ((FrontendCamState*)D_800D7A18)->unk38;
-			((FrontendCamState*)D_800D7A18)->unk38 = (s16)((f32)(keyframe->unkC - angleY) * t + (f32)angleY);
-			angleZ = ((FrontendCamState*)D_800D7A18)->unk34;
-			((FrontendCamState*)D_800D7A18)->unk34 = (s16)((f32)(keyframe->unkE - angleZ) * t + (f32)angleZ);
-			fov = ((FrontendCamState*)D_800D7A18)->unk3C;
-			((FrontendCamState*)D_800D7A18)->unk3C = (s16)((f32)fov + (f32)(keyframe->unk10 - fov) * t);
+			((FrontendCamState*)frontendCamState)->unk1C.x = ((f32)keyframe->unk4 - ((FrontendCamState*)frontendCamState)->unk1C.x) * t + ((FrontendCamState*)frontendCamState)->unk1C.x;
+			((FrontendCamState*)frontendCamState)->unk1C.y = ((f32)keyframe->unk6 - ((FrontendCamState*)frontendCamState)->unk1C.y) * t + ((FrontendCamState*)frontendCamState)->unk1C.y;
+			((FrontendCamState*)frontendCamState)->unk1C.z = ((f32)keyframe->unk8 - ((FrontendCamState*)frontendCamState)->unk1C.z) * t + ((FrontendCamState*)frontendCamState)->unk1C.z;
+			angleX = ((FrontendCamState*)frontendCamState)->unk36;
+			((FrontendCamState*)frontendCamState)->unk36 = (s16)((f32)(keyframe->unkA - angleX) * t + (f32)angleX);
+			angleY = ((FrontendCamState*)frontendCamState)->unk38;
+			((FrontendCamState*)frontendCamState)->unk38 = (s16)((f32)(keyframe->unkC - angleY) * t + (f32)angleY);
+			angleZ = ((FrontendCamState*)frontendCamState)->unk34;
+			((FrontendCamState*)frontendCamState)->unk34 = (s16)((f32)(keyframe->unkE - angleZ) * t + (f32)angleZ);
+			fov = ((FrontendCamState*)frontendCamState)->unk3C;
+			((FrontendCamState*)frontendCamState)->unk3C = (s16)((f32)fov + (f32)(keyframe->unk10 - fov) * t);
 
 			if (elapsed) {}
 		}
 
-		((FrontendCamState*)D_800D7A18)->unk4--;
+		((FrontendCamState*)frontendCamState)->unk4--;
 		return 1;
 	}
 	return 0;
@@ -707,7 +707,7 @@ void func_8007F580_4FA30(s32 arg0) {
 	iter = 0;
 	if (D_800D7A8D > 0) {
 		buffer = D_800D7A90.slots;
-		for (sourceList = ((FrontendResourcePointers*)&D_800D7A18)->lightSources;;) {
+		for (sourceList = ((FrontendResourcePointers*)&frontendCamState)->lightSources;;) {
 			if (sourceList[iter].unk18 != 0) {
 				if (arg0 != 0) {
 					func_8007F830_4FCE0(&sourceList[iter]);
@@ -771,10 +771,10 @@ void func_8007F580_4FA30(s32 arg0) {
 	}
 
 	for (iter = 0; iter < lightCount; iter++) {
-		gSPLight(D_8005BB2C++, &((Lights1*)&D_800D7A90.slots[iter])->l[0], iter + 1);
+		gSPLight(displayListCursor++, &((Lights1*)&D_800D7A90.slots[iter])->l[0], iter + 1);
 	}
-	gSPLight(D_8005BB2C++, &D_800D7A90.slots[0], lightCount + 1);
-	gSPNumLights(D_8005BB2C++, D_80094910_64DC0[lightCount]);
+	gSPLight(displayListCursor++, &D_800D7A90.slots[0], lightCount + 1);
+	gSPNumLights(displayListCursor++, D_80094910_64DC0[lightCount]);
 }
 
 void func_8007F830_4FCE0(Unk80080588Entry1C* arg0) {
@@ -909,11 +909,11 @@ void func_8007FBF8_500A8(void)
 			D_800D7B08.b = MIN(D_800D7B0C.b, (((s16)D_800D7B08.b) + D_8009490C_64DBC));
 		}
 	}
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, D_800D7B08.r, D_800D7B08.g, D_800D7B08.b, D_800D7971);
-	gDPFillRectangle(D_8005BB2C++, 0, 0, 320, 240);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+	gDPSetPrimColor(displayListCursor++, 0, 0, D_800D7B08.r, D_800D7B08.g, D_800D7B08.b, D_800D7971);
+	gDPFillRectangle(displayListCursor++, 0, 0, 320, 240);
 }
 
 void func_8007FE8C_5033C(Unk8007FE8CArg* arg0) {
@@ -932,9 +932,9 @@ void func_8007FE8C_5033C(Unk8007FE8CArg* arg0) {
 	sp54.unk2 = arg0->unk16;
 	sp54.unk4 = arg0->unk12;
 
-	func_800039D0_45D0(&sp5C, &sp54, &sp4C, D_8005BB38);
+	func_800039D0_45D0(&sp5C, &sp54, &sp4C, matrixCursor);
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
 	sp54.unk0 = entry->unk2 << 3;
 	sp54.unk2 = entry->unk4 << 3;
@@ -944,21 +944,21 @@ void func_8007FE8C_5033C(Unk8007FE8CArg* arg0) {
 	sp64[2] = (s32)(entry->unk10 * 65536.0f);
 
 	if (D_80094944_64DF4 == 1) {
-		func_8000C81C_D41C(sp64, &sp54.unk0, 0, D_8005BB38);
+		func_8000C81C_D41C(sp64, &sp54.unk0, 0, matrixCursor);
 	} else {
-		func_80080B80_51030(sp64, &sp54.unk0, 0, D_8005BB38);
+		func_80080B80_51030(sp64, &sp54.unk0, 0, matrixCursor);
 	}
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
+	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
 
 	if (D_800D8518 != 0) {
-		gSPSegment(D_8005BB2C++, D_800D851C, (D_800D8518 & 0xFFFFFF) + D_8006AA70);
+		gSPSegment(displayListCursor++, D_800D851C, (D_800D8518 & 0xFFFFFF) + D_8006AA70);
 	}
 
 	if (D_800D8520 != 0) {
-		gSPSegment(D_8005BB2C++, D_800D8524, (D_800D8520 & 0xFFFFFF) + D_8006AA70);
+		gSPSegment(displayListCursor++, D_800D8524, (D_800D8520 & 0xFFFFFF) + D_8006AA70);
 	}
 
 	func_800801BC_5066C(entry, arg0->unk19);
@@ -966,10 +966,10 @@ void func_8007FE8C_5033C(Unk8007FE8CArg* arg0) {
 	if ((arg0->unk20 & 0x10) != 0) {
 		func_80081290_51740();
 	} else {
-		gSPDisplayList(D_8005BB2C++, (u32)arg0->unk0);
+		gSPDisplayList(displayListCursor++, (u32)arg0->unk0);
 	}
 
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
 void func_800801BC_5066C(Unk800801BCEntry* arg0, u8 arg1) {
@@ -995,12 +995,12 @@ void func_800801BC_5066C(Unk800801BCEntry* arg0, u8 arg1) {
 			}
 
 			if (D_80094944_64DF4 == 1) {
-				record = D_8005BB38;
-				D_8005BB38++;
+				record = matrixCursor;
+				matrixCursor++;
 				func_8000C81C_D41C(&sp54.x, &sp60.x, 0, record);
 			} else {
-				record = D_8005BB38;
-				D_8005BB38++;
+				record = matrixCursor;
+				matrixCursor++;
 				func_80080B80_51030(&sp54.x, &sp60.x, 0, record);
 			}
 
@@ -1033,9 +1033,9 @@ void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, Fron
 			AnimChannelState* state;
 
 			state = &arg1[i];
-			state->unk18 = 0;
-			state->unk14 = arg0->header.channels[i].count;
-			if (state->unk14 >= 0x65) {
+			state->keyframeIndex = 0;
+			state->keyframeCount = arg0->header.channels[i].count;
+			if (state->keyframeCount >= 0x65) {
 				osSyncPrintf("ERROR: Too many keyframes for buffers! 100 KF Maximum!\n");
 			}
 
@@ -1044,10 +1044,10 @@ void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, Fron
 				state->unk0 = state->unk2A;
 				state->unk2 = state->unk2C;
 				state->unk4 = state->unk2E;
-				state->unk8 = (f32)state->unk24;
-				state->unkC = (f32)state->unk26;
-				state->unk10 = (f32)state->unk28;
-				state->unk18 += 1;
+				state->posX = (f32)state->unk24;
+				state->posY = (f32)state->unk26;
+				state->posZ = (f32)state->unk28;
+				state->keyframeIndex += 1;
 
 				func_80080AD4_50F84(arg0, state, i);
 			}
@@ -1116,9 +1116,9 @@ void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 a
 		degrees = 180.0;
 		do {
 			channel = &arg1[i];
-			if (channel->unk14 != 0) {
-				elapsed = channel->unk1C;
-				duration = channel->unk20;
+			if (channel->keyframeCount != 0) {
+				elapsed = channel->elapsedTime;
+				duration = channel->duration;
 				fraction = arg2 / (duration - elapsed);
 				y = fraction;
 				x = fraction;
@@ -1131,28 +1131,28 @@ void func_80080668_50B18(FrontendStreamSlot *arg0, AnimChannelState *arg1, f32 a
 				rotation[0] = rotation[0] + ((targetRotation[0] - rotation[0]) * y);
 				rotation[1] = rotation[1] + ((targetRotation[1] - rotation[1]) * y);
 				rotation[2] = rotation[2] + ((targetRotation[2] - rotation[2]) * x);
-				x = channel->unk8;
-				y = channel->unkC;
-				z = channel->unk10;
+				x = channel->posX;
+				y = channel->posY;
+				z = channel->posZ;
 				channel->unk0 = (rotation[0] * scale) / degrees;
 				channel->unk2 = (rotation[1] * scale) / degrees;
 				channel->unk4 = (rotation[2] * scale) / degrees;
-				channel->unk8 = (((f32)channel->unk24 - x) * fraction) + x;
-				channel->unkC = (((f32)channel->unk26 - y) * fraction) + y;
+				channel->posX = (((f32)channel->unk24 - x) * fraction) + x;
+				channel->posY = (((f32)channel->unk26 - y) * fraction) + y;
 				x = channel->unk28;
-				channel->unk10 = ((x - z) * fraction) + z;
-				channel->unk1C += arg2;
-				if (channel->unk20 <= channel->unk1C) {
-					channel->unk8 = channel->unk24;
-					channel->unkC = ((volatile AnimChannelState*)channel)->unk26;
-					channel->unk10 = x;
+				channel->posZ = ((x - z) * fraction) + z;
+				channel->elapsedTime += arg2;
+				if (channel->duration <= channel->elapsedTime) {
+					channel->posX = channel->unk24;
+					channel->posY = ((volatile AnimChannelState*)channel)->unk26;
+					channel->posZ = x;
 					channel->unk0 = channel->unk2A;
 					channel->unk2 = channel->unk2C;
 					channel->unk4 = channel->unk2E;
-					channel->unk18++;
-					if (channel->unk14 == channel->unk18) {
-						channel->unk14 = 0;
-						channel->unk18 = 0;
+					channel->keyframeIndex++;
+					if (channel->keyframeCount == channel->keyframeIndex) {
+						channel->keyframeCount = 0;
+						channel->keyframeIndex = 0;
 						if (i == 0) {
 							arg0->unk54 = 0;
 						}
@@ -1210,14 +1210,14 @@ void FreeAnimationBuffer(FrontendStreamSlot* arg0) {
 void func_80080AD4_50F84(FrontendStreamSlot *arg0, AnimChannelState *arg1, u8 arg2) {
 	s32 temp_v0;
 
-	if (arg1->unk14 > (temp_v0 = arg1->unk18)) {
+	if (arg1->keyframeCount > (temp_v0 = arg1->keyframeIndex)) {
 		u16 start_frame;
 
 		start_frame = arg0->header.channels[arg2].start;
 		start_frame += temp_v0;
 		*(AnimFrameData14 *)&arg1->unk24 = ((AnimFrameData14 *)arg0->unk50)[start_frame];
-		arg1->unk1C = 0.0f;
-		arg1->unk20 = (f32)(u32)arg1->unk30;
+		arg1->elapsedTime = 0.0f;
+		arg1->duration = (f32)(u32)arg1->unk30;
 	}
 }
 
@@ -1329,8 +1329,8 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 	arg0->unk0 = 0;
 	arg0->unk2 = 0;
 	arg0->unk4 = 0;
-	arg0->unk14 = 0;
-	arg0->unk18 = 0;
+	arg0->keyframeCount = 0;
+	arg0->keyframeIndex = 0;
 	arg0->unk2A = 0;
 	arg0->unk2C = 0;
 	arg0->unk2E = 0;
@@ -1339,11 +1339,11 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 	arg0->unk28 = 0;
 	arg0->unk30 = 0;
 	var_v0 = 1;
-	arg0->unk8 = zero;
-	arg0->unkC = zero;
-	arg0->unk10 = zero;
-	arg0->unk1C = zero;
-	arg0->unk20 = zero;
+	arg0->posX = zero;
+	arg0->posY = zero;
+	arg0->posZ = zero;
+	arg0->elapsedTime = zero;
+	arg0->duration = zero;
 	if (arg2 != 1)
 	{
 		do
@@ -1351,22 +1351,22 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 			temp_v1 = &arg0[var_v0];
 			if (1)
 			{
-				temp_v1->unk8 = (f32)arg1[0];
+				temp_v1->posX = (f32)arg1[0];
 				var_v0 += 1;
 			}
 			temp_t0 = var_v0 & 0xFF;
 			var_v0 = temp_t0;
 			arg1 += 8;
-			temp_v1->unkC = (f32)arg1[-7];
-			temp_v1->unk10 = (f32)arg1[-6];
+			temp_v1->posY = (f32)arg1[-7];
+			temp_v1->posZ = (f32)arg1[-6];
 			temp_v1->unk0 = 0;
 			temp_v1->unk2 = 0;
 			temp_v1->unk4 = 0;
 			temp_v1->unk30 = 0;
-			temp_v1->unk14 = 0;
-			temp_v1->unk18 = 0;
-			temp_v1->unk1C = zero;
-			temp_v1->unk20 = zero;
+			temp_v1->keyframeCount = 0;
+			temp_v1->keyframeIndex = 0;
+			temp_v1->elapsedTime = zero;
+			temp_v1->duration = zero;
 
 		} while (arg2 != temp_t0);
 	}
@@ -1375,7 +1375,7 @@ void func_80080F8C_5143C(AnimChannelState *arg0, s16 *arg1, s32 arg2)
 void func_80081058_51508(void) {
 	Vtx *vtx;
 
-	vtx = D_8005BB34;
+	vtx = vertexCursor;
 	vtx[0].v.ob[0] = 0;
 	vtx[0].v.ob[1] = 0;
 	vtx[0].v.ob[2] = 0;
@@ -1436,16 +1436,16 @@ void func_80081058_51508(void) {
 	vtx[5].v.cn[1] = 0xFF;
 	vtx[5].v.cn[2] = 0;
 	vtx[5].v.cn[3] = 0xFF;
-	gDPPipeSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, -1);
-	gSPSetGeometryMode(D_8005BB2C++, G_SHADE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_XLU_LINE, G_RM_AA_ZB_XLU_LINE2);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-	gSPVertex(D_8005BB2C++, OS_PHYSICAL_TO_K0(D_8005BB34), 10, 0);
-	D_8005BB34 += 6;
-	gSPLineW3D(D_8005BB2C++, 0, 1, 10, 0);
-	gSPLineW3D(D_8005BB2C++, 2, 3, 10, 0);
-	gSPLineW3D(D_8005BB2C++, 4, 5, 10, 0);
+	gDPPipeSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, -1);
+	gSPSetGeometryMode(displayListCursor++, G_SHADE);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_LINE, G_RM_AA_ZB_XLU_LINE2);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+	gSPVertex(displayListCursor++, OS_PHYSICAL_TO_K0(vertexCursor), 10, 0);
+	vertexCursor += 6;
+	gSPLineW3D(displayListCursor++, 0, 1, 10, 0);
+	gSPLineW3D(displayListCursor++, 2, 3, 10, 0);
+	gSPLineW3D(displayListCursor++, 4, 5, 10, 0);
 }
 
 void func_80081290_51740(void) {
@@ -1469,7 +1469,7 @@ void func_80081290_51740(void) {
 		return;
 	}
 
-	baseVtx = D_8005BB34;
+	baseVtx = vertexCursor;
 	pos0 = D_800AC0CC.unk0;
 	pos1 = D_800AC0CC.unk4;
 	vtxData = D_800AC0CC.unk8;
@@ -1481,17 +1481,17 @@ void func_80081290_51740(void) {
 			x = (pos1[j].x * D_800AC0CC.unk18) + (pos0[j].x * oneMinusT);
 			y = (pos1[j].y * D_800AC0CC.unk18) + (pos0[j].y * oneMinusT);
 			z = (pos1[j].z * D_800AC0CC.unk18) + (pos0[j].z * oneMinusT);
-			D_8005BB34->v.ob[0] = x;
-			D_8005BB34->v.ob[1] = y;
-			D_8005BB34->v.ob[2] = z;
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = vtxData[j].unk0;
-			D_8005BB34->v.tc[1] = vtxData[j].unk2;
-			D_8005BB34->v.cn[0] = vtxData[j].unk4;
-			D_8005BB34->v.cn[1] = vtxData[j].unk5;
-			D_8005BB34->v.cn[2] = vtxData[j].unk6;
-			D_8005BB34->v.cn[3] = 0xFF;
-			D_8005BB34++;
+			vertexCursor->v.ob[0] = x;
+			vertexCursor->v.ob[1] = y;
+			vertexCursor->v.ob[2] = z;
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = vtxData[j].unk0;
+			vertexCursor->v.tc[1] = vtxData[j].unk2;
+			vertexCursor->v.cn[0] = vtxData[j].unk4;
+			vertexCursor->v.cn[1] = vtxData[j].unk5;
+			vertexCursor->v.cn[2] = vtxData[j].unk6;
+			vertexCursor->v.cn[3] = 0xFF;
+			vertexCursor++;
 		} while ((u32)++j < D_800AC0CC.unk10);
 	}
 
@@ -1500,47 +1500,47 @@ void func_80081290_51740(void) {
 			1.0 : D_800AC0CC.unk18 + 0.01;
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_MODULATEIA);
-	gDPTileSync(D_8005BB2C++);
-	gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, D_800AC0E8_7C598);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+	gDPTileSync(displayListCursor++);
+	gDPSetTextureImage(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, D_800AC0E8_7C598);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
 			   G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD,
 			   G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPLoadSync(D_8005BB2C++);
-	gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 1023, 256);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, G_TX_RENDERTILE, 0,
+	gDPLoadSync(displayListCursor++);
+	gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 1023, 256);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, G_TX_RENDERTILE, 0,
 			   G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD,
 			   G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 
 	sp84.unk0 = (s16) ((f64) sp84.unk0 * 0.128);
 	sp84.unk2 = (s16) ((f64) sp84.unk2 * 0.128);
 	sp84.unk4 = (s16) ((f64) sp84.unk4 * 0.128);
 
-	func_800039D0_45D0(NULL, NULL, &sp84, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	func_800039D0_45D0(NULL, NULL, &sp84, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
 	i = 0;
 	if (D_800AC0CC.unk14 != 0) {
 		do {
 			batch = &D_800AC0CC.unkC[i];
 
-			gSPVertex(D_8005BB2C++, &baseVtx[batch->unk5], batch->unk4, 0);
+			gSPVertex(displayListCursor++, &baseVtx[batch->unk5], batch->unk4, 0);
 			tri = batch->unk0;
 			for (j = 0; j < (batch->unk6 >> 1); j++) {
-				gSP2Triangles(D_8005BB2C++, tri[j * 2].unk0, tri[j * 2].unk1, tri[j * 2].unk2, tri[j * 2].unk3,
+				gSP2Triangles(displayListCursor++, tri[j * 2].unk0, tri[j * 2].unk1, tri[j * 2].unk2, tri[j * 2].unk3,
 					tri[j * 2 + 1].unk0, tri[j * 2 + 1].unk1, tri[j * 2 + 1].unk2, tri[j * 2 + 1].unk3);
 			}
 			if (batch->unk6 % 2) {
-				gSP1Triangle(D_8005BB2C++, tri[batch->unk6 - 1].unk0, tri[batch->unk6 - 1].unk1,
+				gSP1Triangle(displayListCursor++, tri[batch->unk6 - 1].unk0, tri[batch->unk6 - 1].unk1,
 					tri[batch->unk6 - 1].unk2, tri[batch->unk6 - 1].unk3);
 			}
 		} while (++i < D_800AC0CC.unk14);
 	}
 
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
 void func_800819C0_51E70(FrontendAnimState *arg0) {
@@ -1560,16 +1560,16 @@ void func_800819C0_51E70(FrontendAnimState *arg0) {
 void func_80081A50_51F00(FrontendTextureInfo *arg0) {
 	u8 *img;
 	s32 size;
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 	size = arg0->unk14 * arg0->unk15;
 	size /= 2;
 	img = &arg0->img[arg0->unk10 * size];
-	gDPLoadTextureBlock_4b(D_8005BB2C++, img,
+	gDPLoadTextureBlock_4b(displayListCursor++, img,
 		G_IM_FMT_I, arg0->unk14, arg0->unk15, 0,
 		G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
 		G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-	gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, TEXEL0,
+	gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+	gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, TEXEL0,
 		PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, TEXEL0);
 }
 
@@ -1608,34 +1608,34 @@ void func_80081CAC_5215C(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
 	(void)arg0;
 	(void)arg1;
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+	gDPSetCombineMode(displayListCursor++, G_CC_DECALRGBA, G_CC_DECALRGBA);
 
-	gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_800AC8F0_7CDA0);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
+	gDPSetTextureImage(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_800AC8F0_7CDA0);
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0,
 			   G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD,
 			   G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPLoadSync(D_8005BB2C++);
-	gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 1023, 256);
-	gDPPipeSync(D_8005BB2C++);
+	gDPLoadSync(displayListCursor++);
+	gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 1023, 256);
+	gDPPipeSync(displayListCursor++);
 
 
 
 	if (D_800949D0_64E80) {}
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, G_TX_RENDERTILE, 0, G_TX_WRAP, 5, G_TX_NOLOD, G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPSetTileSize(D_8005BB2C++, G_TX_RENDERTILE, 0, 0, (31 << 2), (31 << 2));
+	gDPSetTile(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, G_TX_RENDERTILE, 0, G_TX_WRAP, 5, G_TX_NOLOD, G_TX_WRAP, 5, G_TX_NOLOD);
+	gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0, (31 << 2), (31 << 2));
 
-	gSPTextureRectangle(D_8005BB2C++, 0, 0, 0x500, 0x3C0, G_TX_RENDERTILE, D_800949D0_64E80, 0,
+	gSPTextureRectangle(displayListCursor++, 0, 0, 0x500, 0x3C0, G_TX_RENDERTILE, D_800949D0_64E80, 0,
 		(s32)(((f32)(32.0 / (f64)(f32)arg2)) * 1024.0f),
 		(s32)(((f32)(32.0 / (f64)(f32)arg3)) * 1024.0f));
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 	D_800949D0_64E80 -= 6;
-	gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_MODULATEIA);
 }
 u8 D_800949D4_64E84 = 0;
 

@@ -38,7 +38,7 @@ extern s32 D_80034470_35070;
 extern s32 D_80034474_35074;
 extern s32 D_80034478_35078;
 extern s32 D_8003447C_3507C;
-extern u16 D_80034480_35080;
+extern u16 queuedDialogueId; // (US D_80034480_35080) (src: GUESS, high)
 extern s32 D_80034484_35084;
 extern s32 D_80034488_35088;
 extern s32 D_80034490_35090;
@@ -47,8 +47,8 @@ extern s32 D_80034498_35098;
 extern s32 D_8003449C_3509C;
 extern s32 D_800344A4_350A4;
 extern u16 D_8006C55A;
-extern u16 D_8006C55C;
-extern u16 D_8006C55E;
+extern u16 talkyFrameCounter; // (US D_8006C55C) (src: GUESS, medium)
+extern u16 talkyState; // (US D_8006C55E) (src: GUESS, medium)
 extern u16 D_8006C560;
 extern u16 D_8006C564;
 extern u16 D_8006C566;

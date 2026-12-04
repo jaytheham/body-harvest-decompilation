@@ -446,11 +446,11 @@ void func_80012080_12C80(s32 arg0)
 	D_80031CA0_328A0 -= 1;
 }
 
-Unk8006AA80Node *func_80012128_12D28() {
+SoundNode *func_80012128_12D28() {
 	s32 i;
 	s32 j;
 	s32 *slot;
-	Unk8006AA80Node **entry;
+	SoundNode **entry;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
@@ -470,16 +470,16 @@ Unk8006AA80Node *func_80012128_12D28() {
 		j += 4;
 		slot++;
 	} while (i != 0x10);
-	entry = (Unk8006AA80Node **)((char *)D_8006AA88 + j);
+	entry = (SoundNode **)((char *)D_8006AA88 + j);
 	(*entry)->unk4 = i;
 	return *entry;
 }
 
-s32 func_800121B4_12DB4(Unk8006AA80Node arg0, Unk8006AA80Node **arg1, Unk8006AA80Node **arg2)
+s32 func_800121B4_12DB4(SoundNode arg0, SoundNode **arg1, SoundNode **arg2)
 {
-	Unk8006AA80Node *node;
-	Unk8006AA80Node *src;
-	Unk8006AA80Node *prev;
+	SoundNode *node;
+	SoundNode *src;
+	SoundNode *prev;
 	s16 *counter;
 	s16 savedIndex;
 	s32 diff;
@@ -572,7 +572,7 @@ s32 func_800121B4_12DB4(Unk8006AA80Node arg0, Unk8006AA80Node **arg1, Unk8006AA8
 	}
 }
 
-void func_800123A4_12FA4(Unk8006AA80Node *arg0, Unk8006AA80Node **arg1, Unk8006AA80Node **arg2) {
+void func_800123A4_12FA4(SoundNode *arg0, SoundNode **arg1, SoundNode **arg2) {
 	if (D_8006AB88 != 0 && arg0 != NULL) {
 		func_80012080_12C80(arg0->unk4);
 		if (arg0 == *arg1) {
@@ -593,15 +593,15 @@ void func_800123A4_12FA4(Unk8006AA80Node *arg0, Unk8006AA80Node **arg1, Unk8006A
 	}
 }
 
-Unk8006AA80Node *func_8001244C_1304C(s16 arg0) {
-	Unk8006AA80Node *var_v1;
+SoundNode *func_8001244C_1304C(s16 arg0) {
+	SoundNode *var_v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	var_v1 = D_8006AA80;
 	while (var_v1 != NULL) {
-		if (arg0 == var_v1->unk6) {
+		if (arg0 == var_v1->slot) {
 			return var_v1;
 		}
 		var_v1 = var_v1->unk34;
@@ -609,15 +609,15 @@ Unk8006AA80Node *func_8001244C_1304C(s16 arg0) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_800124A8_130A8(u16 arg0) {
-	Unk8006AA80Node *var_v1;
+SoundNode *func_800124A8_130A8(u16 arg0) {
+	SoundNode *var_v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	var_v1 = D_8006AA84;
 	while (var_v1 != NULL) {
-		if (arg0 == var_v1->unk0) {
+		if (arg0 == var_v1->soundId) {
 			return var_v1;
 		}
 		var_v1 = var_v1->unk30;
@@ -625,8 +625,8 @@ Unk8006AA80Node *func_800124A8_130A8(u16 arg0) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_80012508_13108(u16 arg0) {
-	Unk8006AA80Node *var_v1;
+SoundNode *func_80012508_13108(u16 arg0) {
+	SoundNode *var_v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
@@ -641,15 +641,15 @@ Unk8006AA80Node *func_80012508_13108(u16 arg0) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_80012568_13168(void) {
-	Unk8006AA80Node *var_v1;
+SoundNode *func_80012568_13168(void) {
+	SoundNode *var_v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	var_v1 = D_8006AA80;
 	while (var_v1 != NULL) {
-		if (var_v1->unk0 >= 0x82 && var_v1->unk0 < 0x86 && var_v1->unk6 != -1) {
+		if (var_v1->soundId >= 0x82 && var_v1->soundId < 0x86 && var_v1->slot != -1) {
 			return var_v1;
 		}
 		var_v1 = var_v1->unk34;
@@ -657,15 +657,15 @@ Unk8006AA80Node *func_80012568_13168(void) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_800125D8_131D8(void) {
-	Unk8006AA80Node *var_v1;
+SoundNode *func_800125D8_131D8(void) {
+	SoundNode *var_v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	var_v1 = D_8006AA80;
 	while (var_v1 != NULL) {
-		if (var_v1->unk0 >= 0xA && var_v1->unk0 < 0x33) {
+		if (var_v1->soundId >= 0xA && var_v1->soundId < 0x33) {
 			return var_v1;
 		}
 		var_v1 = var_v1->unk34;
@@ -673,8 +673,8 @@ Unk8006AA80Node *func_800125D8_131D8(void) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_80012638_13238(u16 arg0, s32 arg1) {
-	Unk8006AA80Node *var_v1;
+SoundNode *func_80012638_13238(u16 arg0, s32 arg1) {
+	SoundNode *var_v1;
 	s32 temp;
 
 	if (D_8006AB88 == 0) {
@@ -683,7 +683,7 @@ Unk8006AA80Node *func_80012638_13238(u16 arg0, s32 arg1) {
 	var_v1 = D_8006AA80;
 	if (var_v1 != NULL) {
 		do {
-			if (arg0 == var_v1->unk0) {
+			if (arg0 == var_v1->soundId) {
 				temp = arg1 - var_v1->unk28;
 				if (temp < 0x30D40) {
 					return var_v1;
@@ -696,14 +696,14 @@ Unk8006AA80Node *func_80012638_13238(u16 arg0, s32 arg1) {
 }
 
 s32 func_800126B0_132B0(void) {
-	Unk8006AA80Node *var_v0;
+	SoundNode *var_v0;
 
 	if (D_8006AB88 == 0) {
 		return 0;
 	}
 	var_v0 = D_8006AA80;
 	while (var_v0 != NULL) {
-		if (var_v0->unk0 >= 0xFA && var_v0->unk0 < 0x109 && var_v0->unk6 != -1) {
+		if (var_v0->soundId >= 0xFA && var_v0->soundId < 0x109 && var_v0->slot != -1) {
 			return 1;
 		}
 		var_v0 = var_v0->unk34;
@@ -711,15 +711,15 @@ s32 func_800126B0_132B0(void) {
 	return 0;
 }
 
-Unk8006AA80Node *func_80012720_13320(void) {
-	Unk8006AA80Node *v1;
+SoundNode *func_80012720_13320(void) {
+	SoundNode *v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	v1 = D_8006AA80;
 	while (v1 != NULL) {
-		if (v1->unk6 == -1) {
+		if (v1->slot == -1) {
 			return v1;
 		}
 		v1 = v1->unk34;
@@ -727,15 +727,15 @@ Unk8006AA80Node *func_80012720_13320(void) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_80012778_13378(s32 arg0) {
-	Unk8006AA80Node *v1;
+SoundNode *func_80012778_13378(s32 arg0) {
+	SoundNode *v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	v1 = D_8006AA80;
 	while (v1 != NULL) {
-		if (arg0 == v1->unk2C) {
+		if (arg0 == v1->sourceObject) {
 			return v1;
 		}
 		v1 = v1->unk34;
@@ -743,15 +743,15 @@ Unk8006AA80Node *func_80012778_13378(s32 arg0) {
 	return NULL;
 }
 
-Unk8006AA80Node *func_800127CC_133CC(s32 arg0, s16 arg1) {
-	Unk8006AA80Node *v1;
+SoundNode *func_800127CC_133CC(s32 arg0, s16 arg1) {
+	SoundNode *v1;
 
 	if (D_8006AB88 == 0) {
 		return NULL;
 	}
 	v1 = D_8006AA80;
 	while (v1 != NULL) {
-		if (arg0 == v1->unk2C && arg1 == v1->unk0) {
+		if (arg0 == v1->sourceObject && arg1 == v1->soundId) {
 			return v1;
 		}
 		v1 = v1->unk34;
@@ -773,15 +773,15 @@ void *func_80012834_13434(void *arg0) {
 // US func_8001286C_1346C (src: GUESS, high)
 // EU func_8001289C_1349C
 void PrintActiveSounds(void) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 
 	osSyncPrintf("Sounds playing");
 	node = D_8006AA80;
 	if (node != NULL) {
 		do {
-			if (node->unk6 >= 0) {
-				alSndpSetSound(D_8006AB10, node->unk6);
-				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->unk0, node->unk2C, node->unk6, alSndpGetState(D_8006AB10), (s32) node->unk20, node->unk28, (s32) node->unk0E);
+			if (node->slot >= 0) {
+				alSndpSetSound(sndPlayer, node->slot);
+				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume, node->unk28, (s32) node->unk0E);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -790,8 +790,8 @@ void PrintActiveSounds(void) {
 	osSyncPrintf("\nSounds pending\n");
 	if (node != NULL) {
 		do {
-			if (node->unk6 == -1) {
-				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->unk0, node->unk2C, node->unk6, alSndpGetState(D_8006AB10), (s32) node->unk20);
+			if (node->slot == -1) {
+				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -800,8 +800,8 @@ void PrintActiveSounds(void) {
 	osSyncPrintf("\nSounds to be deleted\n");
 	if (node != NULL) {
 		do {
-			if (node->unk6 == -2) {
-				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->unk0, node->unk2C, node->unk6, alSndpGetState(D_8006AB10), (s32) node->unk20);
+			if (node->slot == -2) {
+				osSyncPrintf(" Snd ID%d obj %lx Slot%d State%d Vol %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -875,8 +875,8 @@ void func_80012A74_13674(void)
 	sndpConfig.maxSounds = 0x10;
 	sndpConfig.maxEvents = 0x80;
 	sndpConfig.heap = &D_8006AB98;
-	D_8006AB10 = (s32)alHeapDBAlloc(0, 0, &D_8006AB98, 1, 0x54);
-	alSndpNew((ALSndPlayer *)D_8006AB10, &sndpConfig);
+	sndPlayer = (s32)alHeapDBAlloc(0, 0, &D_8006AB98, 1, 0x54);
+	alSndpNew((ALSndPlayer *)sndPlayer, &sndpConfig);
 	for (i = 0; i < ARRAY_COUNT(D_8006AA88); i++)
 	{
 		D_8006AA88[i] = alHeapDBAlloc(0, 0, &D_8006AB98, 1, 0x38);
@@ -1240,7 +1240,7 @@ void func_80013818_14418(void)
 			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->unk1A == 3 && (currentControllerStates[0].button & 0x2000))
+		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & 0x2000))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}
@@ -1253,12 +1253,12 @@ void func_80013818_14418(void)
 			func_80013324_13F24();
 		}
 	}
-	func_80013FC4_14BC4(D_8006AB10);
+	func_80013FC4_14BC4(sndPlayer);
 	soundPlayerState.availableSounds = func_80013F64_14B64();
 
 	if (soundPlayerState.availableSounds > 0)
 	{
-		Unk8006AA80Node *node;
+		SoundNode *node;
 
 		for (slot = 0; slot < soundPlayerState.availableSounds; slot++)
 		{
@@ -1267,7 +1267,7 @@ void func_80013818_14418(void)
 			{
 				break;
 			}
-			if (func_80013B48_14748(node, D_80033C90_34890) != -1U && node->unk0 == 0x96)
+			if (func_80013B48_14748(node, D_80033C90_34890) != -1U && node->soundId == 0x96)
 			{
 				D_80033C94_34894 = 1;
 			}
@@ -1282,7 +1282,7 @@ Float4 D_80033C9C_3489C = {0.0f, 0.4f, 0.55f, 0.75f};
 f32 D_80033CAC_348AC[] = {0.0f, 0.333f, 0.666f, 1.0f};
 s32 D_80033CBC_348BC = 0;
 
-s16 func_80013B48_14748(Unk8006AA80Node *arg0, s16 arg1)
+s16 func_80013B48_14748(SoundNode *arg0, s16 arg1)
 {
 	s32 phantom1;
 	f32 var_f2;
@@ -1300,55 +1300,55 @@ s16 func_80013B48_14748(Unk8006AA80Node *arg0, s16 arg1)
 	}
 	{
 		s16 id;
-		id = alSndpAllocate(D_8006AB10, D_8006AB8C->instArray[arg0->unk0]->soundArray[0]);
+		id = alSndpAllocate(sndPlayer, D_8006AB8C->instArray[arg0->soundId]->soundArray[0]);
 		if (id >= 0)
 		{
 			s16 var_a1;
-			arg0->unk6 = id;
-			D_8006ABB8[arg0->unk6] = 1;
-			alSndpSetPriority(D_8006AB10, arg0->unk6, D_80032228_32E28[arg0->unk0]);
-			alSndpSetSound(D_8006AB10, arg0->unk6);
+			arg0->slot = id;
+			D_8006ABB8[arg0->slot] = 1;
+			alSndpSetPriority(sndPlayer, arg0->slot, D_80032228_32E28[arg0->soundId]);
+			alSndpSetSound(sndPlayer, arg0->slot);
 			var_f2 = arg0->unk24;
-			if (arg0->unk0 == 0xD3)
+			if (arg0->soundId == 0xD3)
 			{
 				var_f2 += ((f32)func_800038E0_44E0()) / 171000.0f;
 			}
-			if (arg0->unk0 == 0x97)
+			if (arg0->soundId == 0x97)
 			{
 				temp_rand = func_800038E0_44E0();
 				sp22 = temp_rand / ((f32)D_80031D14_32914);
 				var_f2 += ((f32)temp_rand) / ((f32)D_80031D10_32910);
 				sp22 = temp_rand / ((f32)D_80031D14_32914);
 			}
-			if (arg0->unk0 == 0x96)
+			if (arg0->soundId == 0x96)
 			{
 				sp22 = (s16)((s32)(((f32)func_800038E0_44E0()) / ((f32)D_80031D18_32918)));
 			}
-			if (arg0->unk0 == 0xEB)
+			if (arg0->soundId == 0xEB)
 			{
-				alSndpSetFXMix(D_8006AB10, 0x50);
+				alSndpSetFXMix(sndPlayer, 0x50);
 			}
 			if (0.1 < ((f64)var_f2))
 			{
-				alSndpSetPitch(D_8006AB10, var_f2);
+				alSndpSetPitch(sndPlayer, var_f2);
 			}
 			if (D_80031D4C_3294C == 1)
 			{
-				var_a1 = ((((arg0->unk20 * D_80031D58_32958) + ((D_80031D5C_3295C * (arg0->unk20 * D_80031D50_32950)) / D_80031D54_32954)) * D_80031D60_32960));
+				var_a1 = ((((arg0->volume * D_80031D58_32958) + ((D_80031D5C_3295C * (arg0->volume * D_80031D50_32950)) / D_80031D54_32954)) * D_80031D60_32960));
 			}
 			else
 			{
-				var_a1 = (s16)((s32)(((f32)arg0->unk20) * D_80031D60_32960));
+				var_a1 = (s16)((s32)(((f32)arg0->volume) * D_80031D60_32960));
 			}
 			if (sp22 < var_a1)
 			{
 				var_a1 -= sp22;
 			}
-			alSndpSetVol(D_8006AB10, var_a1);
-			alSndpSetPan(D_8006AB10, arg0->unk22);
-			alSndpPlay(D_8006AB10);
+			alSndpSetVol(sndPlayer, var_a1);
+			alSndpSetPan(sndPlayer, arg0->unk22);
+			alSndpPlay(sndPlayer);
 			arg0->unk8 = 9;
-			return arg0->unk6;
+			return arg0->slot;
 		}
 		return -1;
 	}
@@ -1386,7 +1386,7 @@ void StopSeqPlayer(s8 arg0) {
 
 s16 func_80013F64_14B64(void) {
 	s16 var_v1;
-	Unk8006AA80Node *var_v0;
+	SoundNode *var_v0;
 
 	var_v1 = 0;
 	if (D_8006AB88 == 0) {
@@ -1395,7 +1395,7 @@ s16 func_80013F64_14B64(void) {
 	var_v0 = D_8006AA80;
 	if (var_v0 != NULL) {
 		do {
-			if (var_v0->unk6 == -1) {
+			if (var_v0->slot == -1) {
 				var_v1 += 1;
 			}
 			var_v0 = var_v0->unk34;
@@ -1405,7 +1405,7 @@ s16 func_80013F64_14B64(void) {
 }
 
 void func_80013FC4_14BC4(s32 arg0) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 	s16 unk6;
 	s16 neg2;
 
@@ -1414,7 +1414,7 @@ void func_80013FC4_14BC4(s32 arg0) {
 		if (node != NULL) {
 			neg2 = -2;
 			do {
-				unk6 = node->unk6;
+				unk6 = node->slot;
 				if (unk6 < 0) {
 					if (neg2 == unk6) {
 						func_800123A4_12FA4(node, &D_8006AA80, &D_8006AA84);
@@ -1426,22 +1426,22 @@ void func_80013FC4_14BC4(s32 arg0) {
 				} else {
 					alSndpSetSound(arg0, unk6);
 					if (alSndpGetState(arg0) != 0) {
-						if (node->unk2C != 0) {
+						if (node->sourceObject != 0) {
 							if (node->unk0E >= 0) {
 								node->unk0E = node->unk0E - 1;
 							}
 							if (node->unk0E == 0) {
-								StopSound(node->unk6);
+								StopSound(node->slot);
 							}
 						}
 						if (node->unk8 == 9) {
 							func_80013E44_14A44(node);
 						}
-						D_8006ABB8[node->unk6] = 0;
-					} else if (D_8006ABB8[node->unk6] == 0 && alSndpGetState(arg0) == 0) {
-						alSndpDeallocate(arg0, node->unk6);
+						D_8006ABB8[node->slot] = 0;
+					} else if (D_8006ABB8[node->slot] == 0 && alSndpGetState(arg0) == 0) {
+						alSndpDeallocate(arg0, node->slot);
 						if (node->unk8 == 9) {
-							node->unk6 = -1;
+							node->slot = -1;
 							node->unk8 = 0;
 							node->unk0C = 0;
 						} else {
@@ -1480,7 +1480,7 @@ void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2) {
 
 s32 func_80014278_14E78(void)
 {
-	Unk8006AA80Node sp50;
+	SoundNode sp50;
 	s16 soundId;
 	u16 soundIdU;
 
@@ -1488,16 +1488,16 @@ s32 func_80014278_14E78(void)
 	{
 		return -1;
 	}
-	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->unk1A].unk2;
+	soundId = D_800330B0_33CB0[currentLevel - 1][D_80052B34->typeIndex].unk2;
 	if (soundId == -1)
 	{
 		return -1;
 	}
-	soundIdU = (sp50.unk0 = soundId);
+	soundIdU = (sp50.soundId = soundId);
 	sp50.unk2 = D_80032228_32E28[soundIdU];
 	sp50.unk24 = D_80032A78_33678[soundIdU];
-	sp50.unk6 = -1;
-	sp50.unk20 = D_80031F04_32B04[soundId];
+	sp50.slot = -1;
+	sp50.volume = D_80031F04_32B04[soundId];
 	sp50.unk0C = 0;
 	sp50.unk8 = 0;
 	sp50.unk0E = -1;
@@ -1508,7 +1508,7 @@ s32 func_80014278_14E78(void)
 
 s32 func_800143C4_14FC4(s16 arg0)
 {
-	Unk8006AA80Node sp58;
+	SoundNode sp58;
 	s32 sp54;
 	s16 soundId;
 	u16 soundIdU;
@@ -1522,11 +1522,11 @@ s32 func_800143C4_14FC4(s16 arg0)
 	return -1;
 	}
 	soundId = arg0;
-	soundIdU = (sp58.unk0 = soundId);
+	soundIdU = (sp58.soundId = soundId);
 	sp58.unk2 = D_80032228_32E28[soundIdU];
 	sp58.unk24 = D_80032A78_33678[soundIdU];
-	sp58.unk6 = -1;
-	sp58.unk20 = D_80031F04_32B04[soundId];
+	sp58.slot = -1;
+	sp58.volume = D_80031F04_32B04[soundId];
 	sp58.unk0C = 0;
 	sp58.unk8 = 0;
 	sp58.unk0E = -1;
@@ -1542,25 +1542,25 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	VehicleType *type;
 	f32 temp_f12;
 	f32 temp_f2;
-	type = &vehicleTypes[arg0->unk1A];
+	type = &vehicleTypes[arg0->typeIndex];
 	if (!D_8006AB88)
 	{
 		return;
 	}
-	if (arg0->unk3C <= 0)
+	if (arg0->fuel <= 0)
 	{
 		return;
 	}
-	if (D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId == (-1))
+	if (D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId == (-1))
 	{
 		return;
 	}
-	if (D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId == 0x27)
+	if (D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId == 0x27)
 	{
-		if (arg0->unk12 < 0x14)
+		if (arg0->speed < 0x14)
 		{
 			f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
-			s16 temp_v0 = arg0->unk12;
+			s16 temp_v0 = arg0->speed;
 			s32 temp_v1;
 			if (temp_v0 >= 0)
 			{
@@ -1571,7 +1571,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 				temp_v1 = -temp_v0;
 			}
 			func_80014A3C_1563C((s32)D_80052B34, 0x170, ((f32)(temp_v1 * 100)) + dist, 0, -1.0f);
-			if (arg0->unk12 == 0)
+			if (arg0->speed == 0)
 			{
 				return;
 			}
@@ -1582,66 +1582,66 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		switch (type->unk58)
 		{
 		case 0:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / ((f32)1));
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / ((f32)1));
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 
 		case 1:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / 24382.0f);
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / 24382.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 
 		case 3:
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
-			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch) * ((f32)arg2 / 9753.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
+			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch) * ((f32)arg2 / 9753.0f);
 			temp_f14 += temp_f12;
 			break;
 
 		case 7:
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
-			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch) * ((f32)arg2 / 4500.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
+			temp_f14 = (temp_f2 - D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch) * ((f32)arg2 / 4500.0f);
 			temp_f14 += temp_f12;
 			break;
 
 		case 5:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / 25.0f);
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / 25.0f);
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 
 		default:
-			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * (((f32)arg2) / ((f32)1));
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / ((f32)1));
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 			break;
 		}
 	}
 	else
 	{
-		if (((s32)(type->unk4C << 9)) >= 0)
+		if (((s32)(type->typeFlags << 9)) >= 0)
 		{
 			if ((type->unk58 == 3) || (type->unk58 == 7))
 			{
-				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
+				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 				temp_f14 = temp_f2;
 			}
 			else
 			{
-				temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].pitchFactor * D_8004DCC0;
-				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
+				temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * D_8004DCC0;
+				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 			}
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 		}
 		else
 		{
 			f32 spd = sqrtf((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
 			temp_f14 = (f32)(((f64)spd) / 60.0);
-			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].maxPitch;
-			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].minPitch;
+			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
+			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
 		}
 	}
 	if (temp_f2 < temp_f14)
@@ -1658,14 +1658,14 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	}
 	{
 		f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
-		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->unk1A]), D_800330B0_33CB0[currentLevel - 1][arg0->unk1A].soundId, dist, 0, temp_f14);
+		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->typeIndex]), D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId, dist, 0, temp_f14);
 	}
 }
 
 void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 {
-	Unk8006AA80Node *node;
-	Unk8006AA80Node sp6C;
+	SoundNode *node;
+	SoundNode sp6C;
 	s16 vol;
 	u8 pan;
 	u32 pan_u32;
@@ -1679,12 +1679,12 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4);
 			}
 			arg1 = 0x96;
-			if (((f64)D_80052B34->unk12) < 26.0)
+			if (((f64)D_80052B34->speed) < 26.0)
 			{
-				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->unk12 * 0x4E20);
+				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->speed * 0x4E20);
 			}
 		}
-		if ((((gameplayMode == 1) && (D_80052B34->unk1A == 3)) && (currentLevel == 3)) && (arg1 == 0x5E))
+		if ((((gameplayMode == 1) && (D_80052B34->typeIndex == 3)) && (currentLevel == 3)) && (arg1 == 0x5E))
 		{
 			return;
 		}
@@ -1753,10 +1753,10 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				if (node != NULL)
 				{
 					node->unk0F++;
-					if (node->unk6 >= 0)
+					if (node->slot >= 0)
 					{
-						alSndpSetSound(D_8006AB10, node->unk6);
-						if (alSndpGetState(D_8006AB10) == 1)
+						alSndpSetSound(sndPlayer, node->slot);
+						if (alSndpGetState(sndPlayer) == 1)
 						{
 							if (((u8)pan_u32) != ((u8)node->unk22))
 							{
@@ -1772,7 +1772,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 										{
 											pan = ((u8)node->unk22) - 0xA;
 										}
-										alSndpSetPan(D_8006AB10, pan);
+										alSndpSetPan(sndPlayer, pan);
 										node->unk22 = pan;
 									}
 								}
@@ -1781,23 +1781,23 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 							{
 								if ((((f64)0.1) < ((f64)arg4)) && (((f64)arg4) < 2.0))
 								{
-									alSndpSetPitch(D_8006AB10, arg4);
+									alSndpSetPitch(sndPlayer, arg4);
 									node->unk24 = arg4;
 								}
 							}
-							if ((vol != node->unk20) && (vol > 0))
+							if ((vol != node->volume) && (vol > 0))
 							{
 								if (vol < 0x7FFF)
 								{
-									if (((s16)(vol - node->unk20)) >= 0x101)
+									if (((s16)(vol - node->volume)) >= 0x101)
 									{
-										vol = node->unk20 + 0x100;
+										vol = node->volume + 0x100;
 									}
-									else if (((s16)(vol - node->unk20)) < (-0x100))
+									else if (((s16)(vol - node->volume)) < (-0x100))
 									{
-										vol = node->unk20 - 0x100;
+										vol = node->volume - 0x100;
 									}
-									node->unk20 = vol;
+									node->volume = vol;
 									if (D_80031D4C_3294C == 1)
 									{
 										vol = (s16)((s32)(((((f32)vol) * D_80031D58_32958) + ((D_80031D5C_3295C * (((f32)vol) * D_80031D50_32950)) / D_80031D54_32954)) * D_80031D60_32960));
@@ -1806,7 +1806,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 									{
 										vol = (s16)((s32)(((f32)vol) * D_80031D60_32960));
 									}
-									alSndpSetVol(D_8006AB10, vol);
+									alSndpSetVol(sndPlayer, vol);
 								}
 							}
 							node->unk0E = 0xF;
@@ -1816,7 +1816,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 						{
 							return;
 						}
-						StopSound(node->unk6);
+						StopSound(node->slot);
 					}
 				}
 			}
@@ -1828,18 +1828,18 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				soundIdx = arg1;
 				if (func_80012638_13238(soundIdx, D_8006AB18[0]->unk1C) == 0)
 				{
-					sp6C.unk0 = soundIdx;
-					sp6C.unk20 = vol;
+					sp6C.soundId = soundIdx;
+					sp6C.volume = vol;
 					sp6C.unk1C = arg2;
 					sp6C.unk2 = D_80032228_32E28[arg1];
 					sp6C.unk18 = arg3;
 					sp6C.unk22 = (s8)pan_u32;
 					sp6C.unk24 = arg4;
-					sp6C.unk2C = arg0;
+					sp6C.sourceObject = arg0;
 					sp6C.unk28 = D_8006AB18[0]->unk1C;
 					sp6C.unk0F = 0;
 					sp6C.unk0E = (arg0 != 0) ? (0xF) : (-1);
-					sp6C.unk6 = -1;
+					sp6C.slot = -1;
 					sp6C.unk0C = 0;
 					func_800121B4_12DB4(sp6C, &D_8006AA80, &D_8006AA84);
 				}
@@ -1850,18 +1850,18 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 
 void func_80015210_15E10(s16 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
 {
-	Unk8006AA80Node sp50;
+	SoundNode sp50;
 	if (D_8006AB88 != 0)
 	{
 		sp50.unk2 = D_80032228_32E28[arg0 & 0xFFFF];
 		sp50.unk24 = D_80032A78_33678[arg0 & 0xFFFF];
-		sp50.unk6 = -1;
+		sp50.slot = -1;
 		sp50.unk0C = 0;
 		sp50.unk8 = 0;
-		sp50.unk20 = D_80031F04_32B04[arg0] * (arg4 / 200.0f);
+		sp50.volume = D_80031F04_32B04[arg0] * (arg4 / 200.0f);
 
-		sp50.unk0 = arg0 & 0xFFFF;
-		sp50.unk20 = sp50.unk20 < 0x2FFF ? sp50.unk20 + 0x2FFF : 0x7FFF;
+		sp50.soundId = arg0 & 0xFFFF;
+		sp50.volume = sp50.volume < 0x2FFF ? sp50.volume + 0x2FFF : 0x7FFF;
 		sp50.unk0E = -1;
 		sp50.unk22 = 0x40;
 		func_800121B4_12DB4(sp50, &D_8006AA80, &D_8006AA84);
@@ -1880,7 +1880,7 @@ void func_80015388_15F88(s16 arg0) {
 // Play sound effect
 void func_800153D8_15FD8(s16 arg0)
 {
-	Unk8006AA80Node sp60;
+	SoundNode sp60;
 	s32 pad1;
 	s32 pad2;
 	s32 pad3;
@@ -1890,16 +1890,16 @@ void func_800153D8_15FD8(s16 arg0)
 		{
 			arg0 = 0xCD;
 		}
-		sp60.unk0 = arg0;
+		sp60.soundId = arg0;
 		sp60.unk2 = D_80032228_32E28[arg0];
 		sp60.unk24 = D_80032A78_33678[arg0 & 0xFFFF];
-		sp60.unk6 = -1;
+		sp60.slot = -1;
 		sp60.unk0C = 0;
 		sp60.unk8 = 0;
-		sp60.unk20 = D_80031F04_32B04[arg0];
+		sp60.volume = D_80031F04_32B04[arg0];
 		sp60.unk22 = 0x40;
 		sp60.unk0E = -1;
-		sp60.unk2C = 0;
+		sp60.sourceObject = 0;
 		func_800121B4_12DB4(sp60, &D_8006AA80, &D_8006AA84);
 	}
 }
@@ -1911,9 +1911,9 @@ void SetSoundVolume(s16 arg0, s16 arg1) {
 
 	if ((D_8006AB88 != 0) && (arg0 >= 0) && (D_80031D4C_3294C == 0)) {
 		sp1E = (s16) ((f32) arg1 * D_80031D60_32960);
-		alSndpSetSound(D_8006AB10, arg0);
-		if (alSndpGetState(D_8006AB10) == 1) {
-			alSndpSetVol(D_8006AB10, sp1E);
+		alSndpSetSound(sndPlayer, arg0);
+		if (alSndpGetState(sndPlayer) == 1) {
+			alSndpSetVol(sndPlayer, sp1E);
 		}
 	}
 }
@@ -1922,8 +1922,8 @@ void SetSoundVolume(s16 arg0, s16 arg1) {
 // EU func_800155E0_161E0
 void SetSoundPitch(s16 arg0, f32 arg1) {
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
-		alSndpSetSound(D_8006AB10, arg0);
-		alSndpSetPitch(D_8006AB10, arg1);
+		alSndpSetSound(sndPlayer, arg0);
+		alSndpSetPitch(sndPlayer, arg1);
 	}
 }
 
@@ -1931,9 +1931,9 @@ void SetSoundPitch(s16 arg0, f32 arg1) {
 // EU func_80015630_16230
 void SetSoundPan(s16 arg0, u8 arg1) {
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
-		alSndpSetSound(D_8006AB10, arg0);
-		if (alSndpGetState(D_8006AB10) == 1) {
-			alSndpSetPan(D_8006AB10, arg1);
+		alSndpSetSound(sndPlayer, arg0);
+		if (alSndpGetState(sndPlayer) == 1) {
+			alSndpSetPan(sndPlayer, arg1);
 		}
 	}
 }
@@ -1945,31 +1945,31 @@ void func_80015674_16274(s16 arg0) {
 }
 
 void func_800156C8_162C8(u8 arg0) {
-	Unk8006AA80Node *node;
-	Unk8006AA80Node *node2;
+	SoundNode *node;
+	SoundNode *node2;
 
 	if ((D_8006AB88 != 0) && ((node = func_800124A8_130A8(arg0)) != NULL)) {
-		if (node->unk6 >= 0) {
+		if (node->slot >= 0) {
 			if (node->unk8 == 1) {
-				if (D_8006ABB8[node->unk6] != 1) {
-					alSndpSetSound(D_8006AB10, node->unk6);
-					alSndpStop(D_8006AB10);
+				if (D_8006ABB8[node->slot] != 1) {
+					alSndpSetSound(sndPlayer, node->slot);
+					alSndpStop(sndPlayer);
 				}
 			} else {
 				node2 = func_80012834_13434(node);
-				if ((node2 != NULL) && (node2->unk6 >= 0)) {
+				if ((node2 != NULL) && (node2->slot >= 0)) {
 					if (node2->unk8 == 1) {
-						if (D_8006ABB8[node2->unk6] != 1) {
-							alSndpSetSound(D_8006AB10, node2->unk6);
-							alSndpStop(D_8006AB10);
+						if (D_8006ABB8[node2->slot] != 1) {
+							alSndpSetSound(sndPlayer, node2->slot);
+							alSndpStop(sndPlayer);
 						}
 					} else {
-						node2->unk6 = -2;
+						node2->slot = -2;
 					}
 				}
 			}
 		} else {
-			node->unk6 = -2;
+			node->slot = -2;
 		}
 	}
 }
@@ -1977,43 +1977,43 @@ void func_800156C8_162C8(u8 arg0) {
 // US func_800157D4_163D4 (src: GUESS, high)
 // EU func_80015804_16404
 void StopSound(s16 arg0) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 
 	if ((D_8006AB88 != 0) && (arg0 >= 0)) {
 		node = func_8001244C_1304C(arg0);
 		if (node != NULL) {
 			node->unk8 = 0;
-			node->unk2C = 0;
+			node->sourceObject = 0;
 		}
-		alSndpSetSound(D_8006AB10, arg0);
+		alSndpSetSound(sndPlayer, arg0);
 		if (arg0 == D_80031CAC_328AC) {
 			D_80031CAC_328AC = -1;
 		}
-		alSndpStop(D_8006AB10);
+		alSndpStop(sndPlayer);
 	}
 }
 
 void func_80015860_16460(s16 arg0) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 
 	if (D_8006AB88 != 0 && (node = func_80012508_13108((u16)arg0)) != NULL) {
-		if (node->unk6 != -1) {
-			StopSound(node->unk6);
+		if (node->slot != -1) {
+			StopSound(node->slot);
 			return;
 		}
-		node->unk6 = -2;
+		node->slot = -2;
 	}
 }
 
 void func_800158C8_164C8(s16 arg0) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 
 	if (D_8006AB88 != 0 && arg0 != -1 && (node = func_80012508_13108((u16)arg0)) != NULL) {
-		if (node->unk6 != -1) {
-			StopSound(node->unk6);
+		if (node->slot != -1) {
+			StopSound(node->slot);
 			return;
 		}
-		node->unk6 = -2;
+		node->slot = -2;
 	}
 }
 
@@ -2028,9 +2028,9 @@ void func_80015944_16544(s8 arg0, s16 arg1) {
 
 void func_8001599C_1659C(void)
 {
-	Unk8006AA80Node *temp_v0;
+	SoundNode *temp_v0;
 	u8 var_s0;
-	Unk8006AA80Node sp70;
+	SoundNode sp70;
 
 	if (D_8006AB88 != 0)
 	{
@@ -2052,20 +2052,20 @@ void func_8001599C_1659C(void)
 		D_80031CA4_328A4 = -1;
 		for (var_s0 = 0; var_s0<0x10; var_s0++)
 		{
-			alSndpSetSound(D_8006AB10, var_s0);
-			if (alSndpGetState(D_8006AB10) != 0)
+			alSndpSetSound(sndPlayer, var_s0);
+			if (alSndpGetState(sndPlayer) != 0)
 			{
 				temp_v0 = func_8001244C_1304C(var_s0);
 				if (temp_v0 == NULL)
 				{
-					sp70.unk6 = var_s0;
+					sp70.slot = var_s0;
 					func_800121B4_12DB4(sp70, &D_8006AA80, &D_8006AA84);
 				}
 				else
 				{
 					temp_v0->unk8 = 0;
 				}
-				alSndpStop(D_8006AB10);
+				alSndpStop(sndPlayer);
 			}
 		}
 
@@ -2522,7 +2522,7 @@ void func_80016CD8_178D8(s8 arg0) {
 // US func_80016E54_17A54 (src: GUESS, medium)
 // EU func_80016E84_17A84
 void StepSoundVolumeFade(void) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 	f32 temp_f0;
 	s16 temp_vol;
 
@@ -2530,11 +2530,11 @@ void StepSoundVolumeFade(void) {
 		node = D_8006AA80;
 		if (node != NULL) {
 			do {
-				if (node->unk6 >= 0 && D_80031D4C_3294C == 1) {
-					temp_f0 = (f32) node->unk20;
+				if (node->slot >= 0 && D_80031D4C_3294C == 1) {
+					temp_f0 = (f32) node->volume;
 					temp_vol = (s16)(s32)((temp_f0 * D_80031D58_32958 + D_80031D5C_3295C * (temp_f0 * D_80031D50_32950) / D_80031D54_32954) * D_80031D60_32960);
-					alSndpSetSound(D_8006AB10, node->unk6);
-					alSndpSetVol(D_8006AB10, temp_vol);
+					alSndpSetSound(sndPlayer, node->slot);
+					alSndpSetVol(sndPlayer, temp_vol);
 				}
 				node = node->unk34;
 			} while (node != NULL);
@@ -2550,7 +2550,7 @@ void StepSoundVolumeFade(void) {
 // US func_80016FD0_17BD0 (src: GUESS, high)
 // EU func_80017000_17C00
 void SetSfxVolumeLevel(s16 arg0) {
-	Unk8006AA80Node *node;
+	SoundNode *node;
 	s16 temp_vol;
 	Float4 sp38;
 
@@ -2564,10 +2564,10 @@ void SetSfxVolumeLevel(s16 arg0) {
 	node = D_8006AA80;
 	if (node != NULL) {
 		do {
-			if (node->unk6 >= 0 && D_80031D4C_3294C == 0) {
-				temp_vol = (s16) ((f32) node->unk20 * D_80031D60_32960);
-				alSndpSetSound(D_8006AB10, node->unk6);
-				alSndpSetVol(D_8006AB10, temp_vol);
+			if (node->slot >= 0 && D_80031D4C_3294C == 0) {
+				temp_vol = (s16) ((f32) node->volume * D_80031D60_32960);
+				alSndpSetSound(sndPlayer, node->slot);
+				alSndpSetVol(sndPlayer, temp_vol);
 			}
 			node = node->unk34;
 		} while (node != NULL);

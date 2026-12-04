@@ -90,9 +90,9 @@ void func_8000DCCC_E8CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 	s16 trig;
 	s16 cosine;
 
-	x = D_80059CD2;
-	y = D_80059CD4;
-	screenRadiusSquared = (D_8005BAEC * D_8005BAEC + D_8005BAF0 * D_8005BAF0) / 4;
+	x = effectOffsetX;
+	y = effectOffsetY;
+	screenRadiusSquared = (D_8005BAEC * D_8005BAEC + gameTime * gameTime) / 4;
 	radiusSquared = x * x + y * y;
 	angle = (D_80059CD0 * 2 * (screenRadiusSquared - radiusSquared) + D_80059CD0 * radiusSquared) / 1296;
 
@@ -105,8 +105,8 @@ void func_8000DCCC_E8CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 		angle = 0x7FFF;
 	}
 	scale = (32767.0 - (f32)angle) / 32767.0;
-	D_80059CD2 = rotatedX * scale;
-	D_80059CD4 = (s32)(((f32)cosine / 32768.0) * y + -((f32)trig / 32768.0) * x) * scale;
+	effectOffsetX = rotatedX * scale;
+	effectOffsetY = (s32)(((f32)cosine / 32768.0) * y + -((f32)trig / 32768.0) * x) * scale;
 }
 
 // AI - Rotate (D_80059CD2, D_80059CD4) by angle derived from D_80059CD0, update spin rate.
@@ -114,12 +114,12 @@ void func_8000DEFC_EAFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
 	s16 sp1E;
 	sp1E = coss(D_80059CD0 << 5);
-	D_80059CD2 = ((D_80059CD0 / 10) *
+	effectOffsetX = ((D_80059CD0 / 10) *
 				  (((f32)sins(D_80059CD0 * 0x10)) / 32768.0)) +
-				 (D_80059CD2 * (((f32)sp1E) / 32768.0));
-	D_80059CD4 = ((D_80059CD0 / 10) *
+				 (effectOffsetX * (((f32)sp1E) / 32768.0));
+	effectOffsetY = ((D_80059CD0 / 10) *
 				  (((f32)coss(D_80059CD0 * 0x10)) / 32768.0)) +
-				 ((0, D_80059CD4));
+				 ((0, effectOffsetY));
 	D_80059CD6 = (-D_80059CD0) * 2;
 }
 
@@ -140,7 +140,7 @@ void func_8000E048_EC48(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 			distortion = x * x + y * y;
 			distortion = D_80059CD0 * 2 * (25 - distortion) + D_80059CD0 * distortion;
 			scale = (32767.0 - (f32)distortion) / 32767.0;
-			D_80059CD4 = (D_80059CD4 + 768) * scale - 768.0f;
+			effectOffsetY = (effectOffsetY + 768) * scale - 768.0f;
 		}
 		else
 		{
@@ -149,9 +149,9 @@ void func_8000E048_EC48(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 			distortion = x * x + y * y;
 			distortion = D_80059CD0 * 2 * (25 - distortion) + D_80059CD0 * distortion;
 			scale = (32767.0 - (f32)distortion) / 32767.0;
-			D_80059CD4 = (D_80059CD4 - 768) * scale + 768.0f;
+			effectOffsetY = (effectOffsetY - 768) * scale + 768.0f;
 		}
-		D_80059CD2 = (D_80059CD2 - 1152) * scale + 1152.0f;
+		effectOffsetX = (effectOffsetX - 1152) * scale + 1152.0f;
 	}
 	else
 	{
@@ -162,7 +162,7 @@ void func_8000E048_EC48(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 			distortion = x * x + y * y;
 			distortion = D_80059CD0 * 2 * (25 - distortion) + D_80059CD0 * distortion;
 			scale = (32767.0 - (f32)distortion) / 32767.0;
-			D_80059CD4 = (D_80059CD4 + 768) * scale - 768.0f;
+			effectOffsetY = (effectOffsetY + 768) * scale - 768.0f;
 		}
 		else
 		{
@@ -171,9 +171,9 @@ void func_8000E048_EC48(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 			distortion = x * x + y * y;
 			distortion = D_80059CD0 * 2 * (25 - distortion) + D_80059CD0 * distortion;
 			scale = (32767.0 - (f32)distortion) / 32767.0;
-			D_80059CD4 = (D_80059CD4 - 768) * scale + 768.0f;
+			effectOffsetY = (effectOffsetY - 768) * scale + 768.0f;
 		}
-		D_80059CD2 = (D_80059CD2 + 1152) * scale - 1152.0f;
+		effectOffsetX = (effectOffsetX + 1152) * scale - 1152.0f;
 	}
 }
 
@@ -182,14 +182,14 @@ void func_8000E3DC_EFDC(s32 arg0, void *arg1, s16 arg2, s16 arg3) {
 	D_8005BAE8->unk0 = (f32) (D_8005BAE8->unk0 + D_8005BAE8->unkC);
 	D_8005BAE8->unk4 = (f32) (D_8005BAE8->unk4 + D_8005BAE8->unk10);
 	D_8005BAE8->unk10 = (f32) ((f64) D_8005BAE8->unk10 + 2.8);
-	D_80059CD2 = (s16) (s32) (D_8005BAE8->unk0 + (f32) (arg2 << 8));
-	D_80059CD4 = (s16) (s32) (-D_8005BAE8->unk4 - (f32) (arg3 << 8));
+	effectOffsetX = (s16) (s32) (D_8005BAE8->unk0 + (f32) (arg2 << 8));
+	effectOffsetY = (s16) (s32) (-D_8005BAE8->unk4 - (f32) (arg3 << 8));
 	D_80059CD6 = 0;
 }
 
 void setProjectionDimensions(s32 width, s32 height) {
 	D_8005BAEC = width;
-	D_8005BAF0 = height;
+	gameTime = height;
 }
 
 // AI - Initialise projection state from entry arg0 in D_80031A90_32690 table, then copy framebuffer region.
@@ -227,40 +227,40 @@ s32 DrawFramebufferTransition(void) {
 	Unk80052B40 spFC;
 	sp120 = D_8005BAEC / 0x10;
 	sp118 = (-D_8005BAEC) / 2;
-	gDPPipeSync(D_8005BB2C++);
-	gDPTileSync(D_8005BB2C++);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, 1);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_POINT);
-	guPerspective(D_8005BB38, &sp136, 30.0f, ((f32) D_8005BAEC) / ((f32) D_8005BAF0), 10.0f, 6000.0f, 1.0f);
-	gSPPerspNormalize(D_8005BB2C++, (u32) (&sp136));
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-	D_8005BB38++;
-	guLookAt(D_8005BB38, 0.0f, 0.0f, ((f32) D_8005BAF0) / ((sinf(0.2617993950843811f) / cosf(0.2617993950843811f)) * 2), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
-	D_8005BB38++;
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031120_31D20), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gDPPipeSync(displayListCursor++);
+	gDPTileSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, 1);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetTextureFilter(displayListCursor++, G_TF_POINT);
+	guPerspective(matrixCursor, &sp136, 30.0f, ((f32) D_8005BAEC) / ((f32) gameTime), 10.0f, 6000.0f, 1.0f);
+	gSPPerspNormalize(displayListCursor++, (u32) (&sp136));
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+	matrixCursor++;
+	guLookAt(matrixCursor, 0.0f, 0.0f, ((f32) gameTime) / ((sinf(0.2617993950843811f) / cosf(0.2617993950843811f)) * 2), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+	matrixCursor++;
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031120_31D20), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	spFC.unk0 = 0;
-	var_t0 = 0x14 - (D_8005BAF0 % 0x14);
+	var_t0 = 0x14 - (gameTime % 0x14);
 	if (var_t0 == 0x14)
 	{
 		var_t0 = 0;
 	}
 	spFC.unk2 = -var_t0;
 	spFC.unk4 = 0;
-	func_800039D0_45D0(&spFC, 0, 0, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-	D_8005BB38++;
+	func_800039D0_45D0(&spFC, 0, 0, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	matrixCursor++;
 	for (var_v1 = 0; var_v1 != 12; var_v1++)
 	{
 		for (var_t5 = 0; var_t5 != 16; var_t5++)
 		{
-			temp_s4 = D_8005BB34++;
-			temp_s0 = D_8005BB34++;
-			temp_s1 = D_8005BB34++;
-			temp_s2 = D_8005BB34++;
+			temp_s4 = vertexCursor++;
+			temp_s0 = vertexCursor++;
+			temp_s1 = vertexCursor++;
+			temp_s2 = vertexCursor++;
 			sp114 = var_t5 * sp120;
 			temp_v1 = var_t5 + 1;
 			var_t3 = temp_v1 * sp120;
@@ -270,44 +270,44 @@ s32 DrawFramebufferTransition(void) {
 				var_t3 = D_8005BAEC;
 			}
 			sp108 = var_t0 * 20;
-			if (D_8005BAF0 < sp108)
+			if (gameTime < sp108)
 			{
-				sp108 = D_8005BAF0;
+				sp108 = gameTime;
 			}
-			D_80059CD2 = sp114 + sp118;
-			var_t0 = (D_80059CD4 = 0x78 - sp108);
+			effectOffsetX = sp114 + sp118;
+			var_t0 = (effectOffsetY = 0x78 - sp108);
 			var_t0 = 20;
 			D_80059CD6 = 0;
 			D_80059CDC->unk0((s16) var_t5, (s16) var_v1, 0, 1);
-			temp_s4->v.ob[0] = D_80059CD2;
-			temp_s4->v.ob[1] = D_80059CD4;
+			temp_s4->v.ob[0] = effectOffsetX;
+			temp_s4->v.ob[1] = effectOffsetY;
 			temp_s4->v.ob[2] = D_80059CD6;
 			D_80059CD6 = 0;
-			D_80059CD4 = 0x78 - sp108;
+			effectOffsetY = 0x78 - sp108;
 			temp_v1 = var_t3 + sp118;
-			D_80059CD2 = temp_v1;
+			effectOffsetX = temp_v1;
 			D_80059CDC->unk0((s16) var_t5, (s16) var_v1, 1, 1);
 			temp_v1 = var_v1 * var_t0;
-			temp_s0->v.ob[0] = D_80059CD2;
-			temp_s0->v.ob[1] = D_80059CD4;
+			temp_s0->v.ob[0] = effectOffsetX;
+			temp_s0->v.ob[1] = effectOffsetY;
 			temp_s0->v.ob[2] = D_80059CD6;
-			D_80059CD2 = sp114 + sp118;
-			D_80059CD4 = 0x78 - temp_v1;
+			effectOffsetX = sp114 + sp118;
+			effectOffsetY = 0x78 - temp_v1;
 			D_80059CD6 = 0;
 			D_80059CDC->unk0((s16) var_t5, (s16) var_v1, 0, 0);
-			temp_s1->v.ob[0] = D_80059CD2;
-			temp_s1->v.ob[1] = D_80059CD4;
+			temp_s1->v.ob[0] = effectOffsetX;
+			temp_s1->v.ob[1] = effectOffsetY;
 			temp_s1->v.ob[2] = D_80059CD6;
-			D_80059CD2 = var_t3 + sp118;
-			D_80059CD4 = 0x78 - temp_v1;
+			effectOffsetX = var_t3 + sp118;
+			effectOffsetY = 0x78 - temp_v1;
 			D_80059CD6 = 0;
-			if (D_8005BAEC < D_80059CD2)
+			if (D_8005BAEC < effectOffsetX)
 			{
-				D_80059CD2 = D_8005BAEC;
+				effectOffsetX = D_8005BAEC;
 			}
 			D_80059CDC->unk0((s16) var_t5, (s16) var_v1, 1, 0);
-			temp_s2->v.ob[0] = D_80059CD2;
-			temp_s2->v.ob[1] = D_80059CD4;
+			temp_s2->v.ob[0] = effectOffsetX;
+			temp_s2->v.ob[1] = effectOffsetY;
 			temp_s2->v.ob[2] = D_80059CD6;
 			temp_s4->v.tc[0] = (temp_s1->v.tc[0] = 8 * (8 * sp114));
 			temp_s4->v.tc[1] = (temp_s0->v.tc[1] = sp108 << 6);
@@ -319,9 +319,9 @@ s32 DrawFramebufferTransition(void) {
 			temp_s0 = temp_s1;
 			temp_s1->v.cn[0] = (temp_s0->v.cn[1] = (temp_s0->v.cn[2] = (temp_s0->v.cn[3] = 0xFF)));
 			temp_s2->v.cn[0] = (temp_s2->v.cn[1] = (temp_s2->v.cn[2] = (temp_s2->v.cn[3] = 0xFF)));
-			gDPLoadTextureTile(D_8005BB2C++, sp74, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, 240, sp114, temp_v1, var_t3, sp108, G_TX_RENDERTILE, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
-			gSPVertex(D_8005BB2C++, K0_TO_PHYS(temp_s4), 4, 0);
-			gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 1, 2, 3, 0);
+			gDPLoadTextureTile(displayListCursor++, sp74, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, 240, sp114, temp_v1, var_t3, sp108, G_TX_RENDERTILE, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+			gSPVertex(displayListCursor++, K0_TO_PHYS(temp_s4), 4, 0);
+			gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 1, 2, 3, 0);
 		}
 	}
 

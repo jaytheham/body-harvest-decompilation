@@ -45,7 +45,7 @@ typedef enum GameplayMode {
 	GAMEPLAY_MODE_NORMAL = 1, // Normal gameplay
 	GAMEPLAY_MODE_PAUSE_MENU = 2, // pause menu
 	GAMEPLAY_MODE_LEVEL_START_CUTSCENE = 3, // AI - the cutscene that opens a level: func_800EFEB4_FEE64 enters this mode when called with arg2 != 0 (seen at the Greece start and again after a respawn)
-	GAMEPLAY_MODE_UNK4 = 4, // Beacon UI
+	GAMEPLAY_MODE_SAVE_BEACON = 4, // Beacon UI (US GAMEPLAY_MODE_UNK4) (src: GUESS, medium)
 	GAMEPLAY_MODE_UNK5 = 5,
 	GAMEPLAY_MODE_INSIDE = 6, // AI - inside a building, held from entry to exit
 	GAMEPLAY_MODE_LOADING_LEVEL = 7, // AI - set by LoadAndPlayLevels while the level loads (seen between FRONTEND and LEVEL_START_CUTSCENE)
@@ -230,6 +230,59 @@ typedef enum {
 	ALIEN_TYPE_PROCESSOR = 0x1A,
 	ALIEN_TYPE_BOSS = 0x1B,
 } AlienTypeId;
+
+/* Value names only: no variable, field or parameter has these types, so the generated code does not change. */
+
+/* Item id: arg0 of func_801391DC_14818C (cheats.c "a0 = itemId"). 0xA is a different weapon per level. */
+typedef enum ItemId {
+	ITEM_PISTOL = 2, // new (src: GUESS, medium)
+	ITEM_SHOTGUN = 3, // new (src: GUESS, high)
+	ITEM_RIFLE = 4, // new (src: GUESS, high)
+	ITEM_MACHINE_GUN = 5, // new (src: GUESS, high)
+	ITEM_ROCKETS = 6, // new (src: GUESS, high)
+	ITEM_TNT = 7, // new (src: GUESS, high)
+	ITEM_SUNSHIELD = 8, // new (src: GUESS, high)
+	ITEM_GRENADES = 9 // new (src: GUESS, high)
+} ItemId; // new (src: GUESS, high)
+
+/* Power-up id: the switch in func_800A8E18_B7DC8 and the delayed power-up queue entries D_80047F7E. */
+typedef enum PowerUpId {
+	POWER_UP_INFINITE_GRENADES = 0, // new (src: GUESS, high)
+	POWER_UP_SMALL_HEART = 1, // new (src: GUESS, high)
+	POWER_UP_PISTOL_UNLIMITED = 3, // new (src: GUESS, medium)
+	POWER_UP_ZDEFENDER_SHIELD = 0xA, // new (src: GUESS, high)
+	POWER_UP_LARGE_HEART = 0x10, // new (src: GUESS, high)
+	POWER_UP_WEAPON_CRYSTAL = 0x13 // new (src: GUESS, high)
+} PowerUpId; // new (src: EXE, high)
+
+/* Values of the mode transition request D_80052AC8 (switched on in 53F0.c). */
+typedef enum TransitionRequest {
+	TRANSITION_REQUEST_NONE = -1, // new (src: GUESS, medium)
+	TRANSITION_REQUEST_FRONTEND = 1, // new (src: GUESS, medium)
+	TRANSITION_REQUEST_LEVEL_COMPLETE = 2 // new (src: GUESS, high)
+} TransitionRequest; // new (src: GUESS, medium)
+
+/* Effect type: unk0 of the effect table D_80154088 (dispatch switch in CFE30.c). */
+typedef enum EffectType {
+	EFFECT_TYPE_FREE = 0xFA // new (src: EXE, high)
+} EffectType; // new (src: GUESS, medium)
+
+/* Trigger type: unk0 (triggerType) of Unk80222A78. */
+typedef enum TriggerType {
+	TRIGGER_TYPE_TIMED = 2, // new (src: GUESS, medium)
+	TRIGGER_TYPE_PROCESSOR_DEATH = 3, // new (src: GUESS, medium)
+	TRIGGER_TYPE_WAVE_REGENERATION = 9 // new (src: EXE, high)
+} TriggerType; // new (src: GUESS, medium)
+
+/* Message id: arg0 of QueueMessage (1B100.c). */
+typedef enum MessageId {
+	MESSAGE_BROKEN_INDEX = 0xD6 // new (src: EXE, medium)
+} MessageId; // new (src: GUESS, medium)
+
+/* Index into vehicleTypes. */
+typedef enum VehicleTypeIndex {
+	VEHICLE_TYPE_ON_FOOT = 0 // new (src: GUESS, high)
+} VehicleTypeIndex; // new (src: GUESS, high)
 
 typedef struct {
 	/* 0x00 */ f32 v0;
@@ -494,8 +547,8 @@ typedef struct {
 	/* 0x12 */ s16 unk12; // AI - object-local Z position
 	/* 0x14 */ s16 unk14; // AI - object type in some reinterpretations
 	/* 0x16 */ u16 unk16; // AI - room-visit related value (copied to the instance's unkC)
-	/* 0x18 */ u16 unk18; // AI - object/room width (dimension, halved for positioning & culling)
-	/* 0x1A */ u16 unk1A; // AI - object/room depth (dimension, halved for positioning & culling)
+	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
+	/* 0x1A */ u16 depth; // AI - object/room depth (dimension, halved for positioning & culling) (US unk1A) (src: GUESS, high)
 	/* 0x1C */ u8 pad1C[0x2]; // AI - pad1C[0] = signed height offset written to the instance's unk4
 	/* 0x1E */ u16 unk1E; // Animation duration in frames
 	/* 0x20 */ f32 unk20; // AI - animation speed/magnitude (float, e.g. 0.1 / 2.0 / 5.0 / 25.0)
@@ -508,14 +561,14 @@ typedef struct {
 	/* 0x30 */ s16 unk30; // AI - base offset for animated geometry
 	/* 0x32 */ s16 unk32; // AI - highlight offset X
 	/* 0x34 */ s16 unk34; // AI - highlight offset Z
-	/* 0x36 */ s16 unk36; // AI - door offset X
-	/* 0x38 */ s16 unk38; // AI - door offset Z
+	/* 0x36 */ s16 doorOffsetX; // AI - door offset X (US unk36) (src: GUESS, medium)
+	/* 0x38 */ s16 doorOffsetZ; // AI - door offset Z (US unk38) (src: GUESS, medium)
 	/* 0x3A */ u8 unk3A; // AI - door sub-type / flags
 	/* 0x3B */ u8 unk3B; // AI - door direction flags
 	/* 0x3C */ u8 pad3C[0x4];
 	/* 0x40 */ s32 unk40; // AI - flag bitfield: rendering variant, animation axis (0x200-0x4000), visit-rehide (0x20000000/0x40000000), etc.
 	/* 0x44 */ s32 unk44; // AI - flag bitfield: 1 = skip render, 2 = no visit persist, 4 = no interaction
-} Unk80070F7CObj; /* size = 0x48 */
+} RoomObjectType; /* size = 0x48 */ // (US Unk80070F7CObj) (src: GUESS, high)
 
 typedef struct {
 	/* 0x00 */ f32 unk0;
@@ -845,11 +898,11 @@ typedef struct {
 	/* 0x30 */ s32 unk30;
 } Unk80031424; /* size = 0x34 */
 
-typedef struct Unk8006AA80Node {
-	/* 0x00 */ u16 unk0;
+typedef struct SoundNode {
+	/* 0x00 */ u16 soundId; // (US unk0) (src: EXE, high)
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
+	/* 0x06 */ s16 slot; // (US unk6) (src: EXE, high)
 	/* 0x08 */ s32 unk8;
 	/* 0x0C */ s16 unk0C;
 	/* 0x0E */ s8 unk0E;
@@ -861,15 +914,15 @@ typedef struct Unk8006AA80Node {
 	/* 0x18 */ s16 unk18;
 	/* 0x1A */ u8 pad1A[2];
 	/* 0x1C */ f32 unk1C;
-	/* 0x20 */ s16 unk20;
+	/* 0x20 */ s16 volume; // (US unk20) (src: EXE, high)
 	/* 0x22 */ s8 unk22;
 	/* 0x23 */ u8 pad23;
 	/* 0x24 */ f32 unk24;
 	/* 0x28 */ s32 unk28;
-	/* 0x2C */ s32 unk2C;
-	/* 0x30 */ struct Unk8006AA80Node *unk30;
-	/* 0x34 */ struct Unk8006AA80Node *unk34;
-} Unk8006AA80Node; /* size = 0x38 */
+	/* 0x2C */ s32 sourceObject; // (US unk2C) (src: EXE, high)
+	/* 0x30 */ struct SoundNode *unk30;
+	/* 0x34 */ struct SoundNode *unk34;
+} SoundNode; /* size = 0x38 */ // (US Unk8006AA80Node) (src: GUESS, medium)
 
 typedef struct {
 	/* 0x00 */ s32 offset;
@@ -953,7 +1006,7 @@ typedef struct {
 } VehicleSpawnOffset; /* size = 0x04 */
 
 typedef enum VehicleFlags {
-	VEHICLE_FLAG_UNK1 = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver func_80110FB4_11FF64 runs only while it is set (read)
+	VEHICLE_FLAG_NEEDS_COLLISION = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver func_80110FB4_11FF64 runs only while it is set (read) (US VEHICLE_FLAG_UNK1) (src: GUESS, medium)
 	VEHICLE_FLAG_AIRBORNE = 2,
 	VEHICLE_FLAG_HALF_ON_BRIDGE = 4,
 	VEHICLE_FLAG_UNDER_BRIDGE = 8,
@@ -987,15 +1040,15 @@ typedef struct {
 	};
 	/* 0x0E */ s16 unkE; // "Direction"
 	/* 0x10 */ s16 unk10; // Elevation
-	/* 0x12 */ s16 unk12; // Speed
+	/* 0x12 */ s16 speed; // Speed (US unk12) (src: GUESS, high)
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
-	/* 0x1A */ u8 unk1A; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured)
+	/* 0x1A */ u8 typeIndex; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured) (US unk1A) (src: TRACE, high)
 	/* 0x1B */ u8 unk1B;
-	/* 0x1C */ s16 unk1C; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured)
+	/* 0x1C */ s16 hitPoints; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured) (US unk1C) (src: TRACE, high)
 	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ u16 unk20; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured)
+	/* 0x20 */ u16 flags; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured) (US unk20) (src: TRACE, high)
 	/* 0x22 */ s16 unk22;
 	/* 0x24 */ s16 unk24;
 	/* 0x26 */ s16 unk26;
@@ -1006,7 +1059,7 @@ typedef struct {
 	/* 0x30 */ f32 unk30; // "Inc" X
 	/* 0x34 */ f32 unk34; // "Inc" Y
 	/* 0x38 */ f32 unk38; // "Inc" Z
-	/* 0x3C */ s16 unk3C; // fuel
+	/* 0x3C */ s16 fuel; // fuel (US unk3C) (src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
 	/* 0x40 */ s16 unk40;
 	/* 0x42 */ s16 unk42;
@@ -1029,7 +1082,7 @@ typedef struct {
 		};
 		/* 0x4C */ f32 worldPosition[3];
 	};
-	/* 0x58 */ f32 unk58;
+	/* 0x58 */ f32 forwardSpeed; // (US unk58) (src: GUESS, medium)
 } VehicleInstance; /* size = 0x5C */
 
 typedef struct {
@@ -1122,18 +1175,18 @@ typedef enum AlienFlags {
 	ALIEN_FLAG_AWAY = 0x40, // in motion toward/away from a target (engagement)?
 	ALIEN_FLAG_TARGET_VEHICLE = 0x80,
 	ALIEN_FLAG_TARGET_PT = 0x100, // Set when targeting a building? targeting a point (pathing waypoint)?
-	ALIEN_FLAG_UNKA = 0x200, // AI - just added to the active list: cleared on its first update, which runs on a frame divisible by 4 (read)
-	ALIEN_FLAG_UNKB = 0x400, // AI - in the active-object list D_8014D510 (at most 0x40): set when the alien is added, cleared when it is removed (read)
-	ALIEN_FLAG_UNKC = 0x800, // AI - circling: the heading code steers perpendicular to the direction to the target, with UNKH picking the side (read)
+	ALIEN_FLAG_ACTIVATION_PENDING = 0x200, // AI - just added to the active list: cleared on its first update, which runs on a frame divisible by 4 (read) (US ALIEN_FLAG_UNKA) (src: GUESS, medium)
+	ALIEN_FLAG_IN_ACTIVE_LIST = 0x400, // AI - in the active-object list D_8014D510 (at most 0x40): set when the alien is added, cleared when it is removed (read) (US ALIEN_FLAG_UNKB) (src: GUESS, medium)
+	ALIEN_FLAG_CIRCLING = 0x800, // AI - circling: the heading code steers perpendicular to the direction to the target, with UNKH picking the side (read) (US ALIEN_FLAG_UNKC) (src: GUESS, medium)
 	ALIEN_FLAG_UNKD = 0x1000, // AI - an action in progress that differs by alien type, e.g. a hop, a scripted attack animation or heading back to a parent; set with UNKL when a Processor is killed and cleared about 2.4 to 3.4 s later (measured)
 	ALIEN_FLAG_UNKE = 0x2000, // AI - an attack in progress for the Siberia, Java and Greece monsters; armed to explode for the flea alien, holding a captured human for the HCU; set on a killed Processor about 2.4 to 3.4 s after the kill (measured)
 	ALIEN_FLAG_UNKF = 0x4000, // AI - timed state of the Siberia charger; zombie or down for humans, docked at a Harvester for the HCU (read)
 	ALIEN_FLAG_UNKG = 0x8000, // AI - in most monsters a scripted animation is running, cleared when its keyframe table ends (func_800A3D00_B2CB0); aimed at the target on a Java turret child; the Processor uses it to select its skeleton model, and it is set about 4.8 to 6.2 s after a Processor is killed (measured)
 	ALIEN_FLAG_UNKH = 0x10000, // AI - in the generic heading code it picks the side of the UNKC circling; several bosses reuse it for unrelated state (read)
-	ALIEN_FLAG_UNKI = 0x20000, // AI - a follower slot: the alien target point is offset by its slot (unk27) so followers of one target spread out, and unk38 is the target; read from the code
-	ALIEN_FLAG_UNKJ = 0x40000, // AI - the facing (unk6) does not follow the travel heading: set for knockback and circling, and permanently for types with type flag 0x2000 (read)
-	ALIEN_FLAG_UNKK = 0x80000, // AI - has a leg-walker slot, whose index is in bits 0-2: set at spawn, cleared when the slot is released (read)
-	ALIEN_FLAG_UNKL = 0x100000, // AI - dead: set by the kill routine func_80088760_97710, which returns early if it is already set, and read as destroyed by script opcode 0x9B; the hit points do not change with it (measured: set within 20 to 140 ms of the kill cheat in six aliens of three types, hit points unchanged)
+	ALIEN_FLAG_FOLLOWER_SLOT = 0x20000, // AI - a follower slot: the alien target point is offset by its slot (unk27) so followers of one target spread out, and unk38 is the target; read from the code (US ALIEN_FLAG_UNKI) (src: GUESS, medium)
+	ALIEN_FLAG_FACING_LOCKED = 0x40000, // AI - the facing (unk6) does not follow the travel heading: set for knockback and circling, and permanently for types with type flag 0x2000 (read) (US ALIEN_FLAG_UNKJ) (src: GUESS, medium)
+	ALIEN_FLAG_WALKER_SLOT = 0x80000, // AI - has a leg-walker slot, whose index is in bits 0-2: set at spawn, cleared when the slot is released (read) (US ALIEN_FLAG_UNKK) (src: GUESS, medium)
+	ALIEN_FLAG_DEAD = 0x100000, // AI - dead: set by the kill routine func_80088760_97710, which returns early if it is already set, and read as destroyed by script opcode 0x9B; the hit points do not change with it (measured: set within 20 to 140 ms of the kill cheat in six aliens of three types, hit points unchanged) (US ALIEN_FLAG_UNKL) (src: TRACE, high)
 	ALIEN_FLAG_DESPAWNING = 0x200000, // AI - a removal countdown of about 2 seconds is running (func_80087AAC_96A5C); the alien is then removed and drops no item (read)
 	ALIEN_FLAG_INVINCIBLE = 0x400000,
 	ALIEN_FLAG_W = 0x800000,
@@ -1142,9 +1195,9 @@ typedef enum AlienFlags {
 	ALIEN_FLAG_Z = 0x4000000, // Left/right side leg, flyer aim point flip?
 	ALIEN_FLAG_PLAYER = 0x8000000, // Player detected / in range
 	ALIEN_FLAG_IN_VIEW = 0x10000000, // AI - on screen: set or cleared each frame by the render visibility test (read)
-	ALIEN_FLAG_UNKO = 0x20000000, // AI - the alien's height is not snapped to the terrain: used for teleports and underground states (read)
+	ALIEN_FLAG_NO_TERRAIN_SNAP = 0x20000000, // AI - the alien's height is not snapped to the terrain: used for teleports and underground states (read) (US ALIEN_FLAG_UNKO) (src: GUESS, medium)
 	ALIEN_FLAG_FALL = 0x40000000, // Falling / in air
-	ALIEN_FLAG_UNKP = 0x80000000 // AI - hit this frame: set by the damage routine and cleared for every alien after drawing, so it lasts one frame (read)
+	ALIEN_FLAG_HIT_FLASH = 0x80000000 // AI - hit this frame: set by the damage routine and cleared for every alien after drawing, so it lasts one frame (read) (US ALIEN_FLAG_UNKP) (src: GUESS, medium)
 } AlienFlags;
 
 typedef struct {
@@ -1166,18 +1219,18 @@ typedef struct {
 			/* 0x0D */ s8 unkD;
 		};
 	};
-	/* 0x0E */ s16 unkE; // "Direction"
+	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
 	union {
 		struct {
-			/* 0x10 */ s16 unk10; // Y Velocity, are this and Speed actually a single s32?
-			/* 0x12 */ s16 unk12; // Speed
+			/* 0x10 */ s16 velocityY; // Y Velocity, are this and Speed actually a single s32? (US unk10) (src: EXE, high)
+			/* 0x12 */ s16 speed; // Speed (US unk12) (src: EXE, high)
 		};
 		/* 0x10 */ s32 unk10_word;
 	};
-	/* 0x14 */ s16 unk14; // target x coord
-	/* 0x16 */ s16 unk16; // target y coord
+	/* 0x14 */ s16 targetX; // target x coord (US unk14) (src: EXE, high)
+	/* 0x16 */ s16 targetY; // target y coord (US unk16) (src: EXE, high)
 	union {
-		/* 0x18 */ s16 unk18; // target z coord
+		/* 0x18 */ s16 targetZ; // target z coord (US unk18) (src: EXE, high)
 		struct {
 			/* 0x18 */ u8 unk18Byte;
 			/* 0x19 */ u8 unk19Byte;
@@ -1194,7 +1247,7 @@ typedef struct {
 		};
 	};
 	union {
-		/* 0x20 */ s32 unk20; // Bit flags
+		/* 0x20 */ s32 flags; // Bit flags (US unk20) (src: EXE, high)
 		struct {
 			/* 0x20 */ u16 flagsHigh;
 			/* 0x22 */ u16 flagsLow;
@@ -1203,38 +1256,38 @@ typedef struct {
 	union {
 		struct {
 			/* 0x24 */ u8 unk24; // Human type/behavior. Harvester humans eaten count. Processor child alien spawned count. Black Adam behavior.
-			/* 0x25 */ u8 unk25; // Parent alien instance id
+			/* 0x25 */ u8 parentIndex; // Parent alien instance id (US unk25) (src: GUESS, high)
 		};
 		/* 0x24 */ s16 unk24Signed; // Siberia boss target X
 	};
 	union {
 		struct {
 			/* 0x26 */ u8 unk26; // Harvester unspawned HCU count
-			/* 0x27 */ u8 unk27;
+			/* 0x27 */ u8 followerSlot; // (US unk27) (src: GUESS, medium)
 		};
 		/* 0x26 */ s16 unk26Signed; // Siberia boss target Z
 	};
-	/* 0x28 */ s8 unk28; // Last collision tile X
-	/* 0x29 */ s8 unk29; // Last collision tile Z
-	/* 0x2A */ s16 unk2A; // Desired direction
+	/* 0x28 */ s8 lastCollisionTileX; // Last collision tile X (US unk28) (src: EXE, high)
+	/* 0x29 */ s8 lastCollisionTileZ; // Last collision tile Z (US unk29) (src: EXE, high)
+	/* 0x2A */ s16 desiredDirection; // Desired direction (US unk2A) (src: EXE, high)
 	/* 0x2C */ s16 unk2C; // Counters
-	/* 0x2E */ s16 unk2E; // X coord, used for ??
-	/* 0x30 */ s16 unk30; // Y coord, used for ??
-	/* 0x32 */ s16 unk32; // Z coord, used for ??
-	/* 0x34 */ s16 unk34; // Collision counter?
-	/* 0x36 */ u8 unk36; // Anim counter?
-	/* 0x37 */ u8 unk37; // Hit counter?
-	/* 0x38 */ s16 unk38; // target building/vehicle instance id. Some code loads 0x39 as a u8 by loading it into a u8 var
-	/* 0x3A */ s16 unk3A; // Wait counter?
+	/* 0x2E */ s16 previousX; // X coord, used for ?? (US unk2E) (src: GUESS, medium)
+	/* 0x30 */ s16 previousY; // Y coord, used for ?? (US unk30) (src: GUESS, medium)
+	/* 0x32 */ s16 previousZ; // Z coord, used for ?? (US unk32) (src: GUESS, medium)
+	/* 0x34 */ s16 collisionCounter; // Collision counter? (US unk34) (src: EXE, high)
+	/* 0x36 */ u8 animCounter; // Anim counter? (US unk36) (src: EXE, high)
+	/* 0x37 */ u8 hitCounter; // Hit counter? (US unk37) (src: EXE, high)
+	/* 0x38 */ s16 targetIndex; // target building/vehicle instance id. Some code loads 0x39 as a u8 by loading it into a u8 var (US unk38) (src: EXE, high)
+	/* 0x3A */ s16 waitCounter; // Wait counter? (US unk3A) (src: EXE, high)
 	/* 0x3C */ s8 unk3C; // Processor child AlienType id
 	/* 0x3D */ s8 unk3D; // Processor child alien count to spawn.
-	/* 0x3E */ u8 unk3E;
+	/* 0x3E */ u8 waveIndex; // (US unk3E) (src: GUESS, high)
 	/* 0x3F */ u8 unk3F;
-	/* 0x40 */ s16 unk40; // Water counter?
+	/* 0x40 */ s16 waterCounter; // Water counter? (US unk40) (src: EXE, high)
 	/* 0x42 */ s16 unk42;
 	/* 0x44 */ s16 unk44;
 	/* 0x46 */ u8 pad46;
-	/* 0x47 */ u8 unk47; // Collision flags
+	/* 0x47 */ u8 collisionFlags; // Collision flags (US unk47) (src: EXE, high)
 	/* 0x48 */ s16 unk48;
 	/* 0x4A */ u8 pad4A;
 	/* 0x4B */ u8 unk4B;
@@ -1244,9 +1297,9 @@ typedef struct {
 } AlienInstance; /* size = 0x50 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
+	/* 0x00 */ s16 posX; // X position (US unk0) (src: EXE, medium)
+	/* 0x02 */ s16 posY; // Y position (US unk2) (src: EXE, medium)
+	/* 0x04 */ s16 posZ; // Z position (US unk4) (src: EXE, medium)
 	/* 0x06 */ s16 unk6; // X rotation
 	/* 0x08 */ s16 unk8; // Y rotation
 	/* 0x0A */ s16 unkA; // Z rotation
@@ -1257,9 +1310,9 @@ typedef struct {
 			/* 0x0D */ s8 unkD;
 		};
 	};
-	/* 0x0E */ s16 unkE; // "Direction"
+	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
 	/* 0x10 */ s16 unk10; // Elevation
-	/* 0x12 */ s16 unk12; // Speed
+	/* 0x12 */ s16 speed; // Speed (US unk12) (src: EXE, high)
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
@@ -1267,7 +1320,7 @@ typedef struct {
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints;
 	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ s32 unk20;
+	/* 0x20 */ s32 flags; // (US unk20) (src: EXE, high)
 	/* 0x24 */ u8 unk24;
 	/* 0x25 */ u8 unk25;
 } EntityInstance; // Properties shared by VehicleInstance & AlienInstance
@@ -1342,10 +1395,10 @@ typedef struct {
 	/* 0x0E */ u8 padE[0x2];
 	/* 0x10 */ s16 unk10;
 	/* 0x12 */ s16 unk12;
-	/* 0x14 */ s16 unk14; // Points given on death
+	/* 0x14 */ s16 pointsOnDeath; // Points given on death (US unk14) (src: GUESS, high)
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
-	/* 0x18 */ char * unk18; // Ptr to name
+	/* 0x18 */ char * name; // Ptr to name (US unk18) (src: EXE, high)
 	/* 0x1C */ s32 unk1C; // First weapon?
 	/* 0x20 */ s16 unk20;
 	/* 0x22 */ s16 unk22;
@@ -1362,17 +1415,17 @@ typedef struct {
 	/* 0x3A */ u16 unk3A; // Health meter size
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
-	/* 0x40 */ s16 unk40; // Max speed?
-	/* 0x42 */ s16 unk42; // Turning speed?
+	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)
+	/* 0x42 */ s16 turnRate; // Turning speed? (US unk42) (src: GUESS, medium)
 	/* 0x44 */ void *unk44; // Pointer to head model/arrangment?
-	/* 0x48 */ void (*unk48)(u8);
-	/* 0x4C */ void *unk4C;
+	/* 0x48 */ void (*updateCallback)(u8); // (US unk48) (src: GUESS, medium)
+	/* 0x4C */ void *tickCallback; // (US unk4C) (src: GUESS, medium)
 	/* 0x50 */ s8 unk50; // Legs modifier?
 	/* 0x51 */ u8 unk51;
-	/* 0x52 */ u8 unk52; // Damage done by rush attack(Spyder)
+	/* 0x52 */ u8 rushDamage; // Damage done by rush attack(Spyder) (US unk52) (src: GUESS, medium)
 	/* 0x53 */ u8 unk53;
-	/* 0x54 */ s32 unk54; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C)
-	/* 0x58 */ s16 unk58; // Height of body off the ground
+	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high)
+	/* 0x58 */ s16 bodyHeight; // Height of body off the ground (US unk58) (src: GUESS, high)
 	/* 0x5A */ s8 unk5A;
 	/* 0x5B */ u8 pad5B;
 	/* 0x5C */ union {
@@ -1429,14 +1482,14 @@ typedef struct {
 	/* 0x22 */ u8 pad22[0xE];
 	/* 0x30 */ s32 unk30;
 	union {
-		/* 0x34 */ s16 unk34;
+		/* 0x34 */ s16 vehicleIndex; // (US unk34) (src: GUESS, high)
 		struct {
 			/* 0x34 */ u8 unk34High;
 			/* 0x35 */ u8 unk35;
 		};
 	};
-	/* 0x36 */ s16 unk36;
-	/* 0x38 */ VehicleInstance* unk38;
+	/* 0x36 */ s16 heading; // (US unk36) (src: GUESS, medium)
+	/* 0x38 */ VehicleInstance* vehicle; // (US unk38) (src: GUESS, high)
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
 	/* 0x40 */ s32 unk40;
@@ -1545,26 +1598,26 @@ typedef struct {
 	/* 0x32 */ u16 unk32;
 	/* 0x34 */ s16 unk34;
 	/* 0x36 */ s16 unk36;
-	/* 0x38 */ s16 unk38;
+	/* 0x38 */ s16 height; // (US unk38) (src: GUESS, medium)
 	/* 0x3A */ u16 hitPoints;
 	/* 0x3C */ s16 arcOfFire;
 	/* 0x3E */ u8 unk3E;
 	/* 0x3F */ u8 pad3F;
-	/* 0x40 */ s16 unk40;
-	/* 0x42 */ s16 unk42;
-	/* 0x44 */ u8 unk44;
-	/* 0x45 */ u8 unk45;
-	/* 0x46 */ u8 unk46;
-	/* 0x47 */ u8 unk47;
-	/* 0x48 */ s16 unk48;
+	/* 0x40 */ s16 maxSpeed; // (US unk40) (src: GUESS, high)
+	/* 0x42 */ s16 minSpeed; // (US unk42) (src: GUESS, high)
+	/* 0x44 */ u8 tension; // (US unk44) (src: GUESS, medium)
+	/* 0x45 */ u8 damping; // (US unk45) (src: GUESS, medium)
+	/* 0x46 */ u8 hillClimb; // (US unk46) (src: GUESS, medium)
+	/* 0x47 */ u8 waterDrag; // (US unk47) (src: GUESS, medium)
+	/* 0x48 */ s16 maxSteer; // (US unk48) (src: GUESS, medium)
 	/* 0x4A */ u8 pad4A[0x2];
-	/* 0x4C */ u32 unk4C;
+	/* 0x4C */ u32 typeFlags; // (US unk4C) (src: GUESS, high)
 	/* 0x50 */ u8 launchAngle;
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 pivotPoint;
 	/* 0x53 */ u8 detailProp;
 	/* 0x54 */ u8 unk54;
-	/* 0x55 */ u8 unk55;
+	/* 0x55 */ u8 weaponIndex; // (US unk55) (src: GUESS, medium)
 	/* 0x56 */ u8 sideGrip;
 	/* 0x57 */ u8 grip;
 	/* 0x58 */ u8 unk58;
@@ -1575,7 +1628,7 @@ typedef struct {
 	/* 0x5E */ s8 unk5E;
 	/* 0x5F */ s8 unk5F;
 	/* 0x60 */ s8 unk60;
-	/* 0x61 */ u8 unk61; // Max fuel (/ 0x100) ?
+	/* 0x61 */ u8 maxFuel; // Max fuel (/ 0x100) ? (US unk61) (src: GUESS, high)
 	/* 0x62 */ u8 unk62;
 	/* 0x63 */ u8 unk63;
 	/* 0x64 */ u8 unk64;
@@ -1979,7 +2032,7 @@ typedef struct {
 } Unk8014DD5C; /* size = 0x10 */
 
 typedef struct {
-	/* 0x00 */ u8  unk0;               /* type identifier */
+	/* 0x00 */ u8  triggerType;               /* type identifier */ // (US unk0) (src: GUESS, medium)
 	/* 0x01 */ s8  unk1;               /* x tile coordinate */
 	/* 0x02 */ s8  unk2;               /* z tile coordinate */
 	/* 0x03 */ u8  pad3; // size in tiles?
@@ -2064,23 +2117,23 @@ typedef struct {
 	/* 0x0C */ s16 unkC;
 	/* 0x0E */ s16 unkE;
 	/* 0x10 */ s16 unk10;
-	/* 0x12 */ u16 unk12;
-	/* 0x14 */ s16 unk14;
-	/* 0x16 */ u8 unk16;
+	/* 0x12 */ u16 transitionProgress; // (US unk12) (src: GUESS, medium)
+	/* 0x14 */ s16 transitionStep; // (US unk14) (src: GUESS, high)
+	/* 0x16 */ u8 windowState; // (US unk16) (src: GUESS, medium)
 	/* 0x17 */ u8 pad17;
 	/* 0x18 */ s16 unk18;
 	/* 0x1A */ s16 unk1A;
-	/* 0x1C */ u8 unk1C;
+	/* 0x1C */ u8 itemState; // (US unk1C) (src: GUESS, medium)
 	/* 0x1D */ u8 pad1D;
-	/* 0x1E */ s16 unk1E;
-	/* 0x20 */ s16 unk20;
+	/* 0x1E */ s16 drawXOffset; // (US unk1E) (src: GUESS, medium)
+	/* 0x20 */ s16 yTextOffset; // (US unk20) (src: GUESS, medium)
 	/* 0x22 */ u8 unk22;
 	/* 0x23 */ u8 unk23;
 	/* 0x24 */ u8 unk24;
 	/* 0x25 */ u8 unk25;
 	/* 0x26 */ u8 id;
 	/* 0x27 */ u8 unk27;
-	/* 0x28 */ s16 unk28;
+	/* 0x28 */ s16 fadeAlpha; // (US unk28) (src: GUESS, high)
 } InterfaceItem; /* size = 0x2A */
 
 typedef struct {
@@ -2480,14 +2533,14 @@ typedef struct {
 	/* 0x3C */ f32 unk3C;
 	/* 0x40 */ f32 unk40;
 	/* 0x44 */ f32 unk44;
-	/* 0x48 */ s16 unk48; // AI - yaw: the camera's current yaw, eased toward unk50 every frame (measured)
-	/* 0x4A */ s16 unk4A; // AI - pitch: the camera's current pitch (measured)
+	/* 0x48 */ s16 yaw; // AI - yaw: the camera's current yaw, eased toward unk50 every frame (measured) (US unk48) (src: TRACE, high)
+	/* 0x4A */ s16 pitch; // AI - pitch: the camera's current pitch (measured) (US unk4A) (src: TRACE, high)
 	/* 0x4C */ s16 unk4C;
-	/* 0x4E */ s16 unk4E; // AI - radius: the orbit radius, 300 at the game's own distance (measured)
-	/* 0x50 */ s16 unk50; // AI - yawTarget: the yaw the camera is heading for; func_80133F28_142ED8 eases unk48 toward it (read)
-	/* 0x52 */ s16 unk52; // AI - pitchTarget: eased toward by func_80134D44_143CF4 (read)
+	/* 0x4E */ s16 radius; // AI - radius: the orbit radius, 300 at the game's own distance (measured) (US unk4E) (src: TRACE, high)
+	/* 0x50 */ s16 yawTarget; // AI - yawTarget: the yaw the camera is heading for; func_80133F28_142ED8 eases unk48 toward it (read) (US unk50) (src: GUESS, high)
+	/* 0x52 */ s16 pitchTarget; // AI - pitchTarget: eased toward by func_80134D44_143CF4 (read) (US unk52) (src: GUESS, medium)
 	/* 0x54 */ s16 unk54;
-	/* 0x56 */ s16 unk56; // AI - radiusTarget: the radius being eased toward (read)
+	/* 0x56 */ s16 radiusTarget; // AI - radiusTarget: the radius being eased toward (read) (US unk56) (src: GUESS, high)
 	/* 0x58 */ s16 unk58;
 	/* 0x5A */ s16 unk5A;
 	/* 0x5C */ s16 unk5C;
@@ -2497,8 +2550,8 @@ typedef struct {
 	/* 0x64 */ s16 unk64;
 	/* 0x66 */ union { s16 unk66; u8 pad66[0x2]; };
 	/* 0x68 */ s32 unk68;
-	/* 0x6C */ u8 unk6C; // AI - nearFarMode: 1 or 2, flipped by C-UP in func_801358E8_144898 (read)
-} Unk80160080; /* size = 0x70 */
+	/* 0x6C */ u8 nearFarMode; // AI - nearFarMode: 1 or 2, flipped by C-UP in func_801358E8_144898 (read) (US unk6C) (src: GUESS, medium)
+} CameraState; /* size = 0x70 */ // (US Unk80160080) (src: GUESS, high)
 
 typedef struct {
 	/* 0x00 */ s32 unk0;
@@ -2565,13 +2618,13 @@ typedef struct {
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ s16 unk4;
 	/* 0x06 */ u8 pad6[0x2];
-	/* 0x08 */ f32 unk8;
-	/* 0x0C */ f32 unkC;
-	/* 0x10 */ f32 unk10;
-	/* 0x14 */ s32 unk14;
-	/* 0x18 */ s32 unk18;
-	/* 0x1C */ f32 unk1C;
-	/* 0x20 */ f32 unk20;
+	/* 0x08 */ f32 posX; // (US unk8) (src: GUESS, medium)
+	/* 0x0C */ f32 posY; // (US unkC) (src: GUESS, medium)
+	/* 0x10 */ f32 posZ; // (US unk10) (src: GUESS, medium)
+	/* 0x14 */ s32 keyframeCount; // (US unk14) (src: GUESS, medium)
+	/* 0x18 */ s32 keyframeIndex; // (US unk18) (src: GUESS, high)
+	/* 0x1C */ f32 elapsedTime; // (US unk1C) (src: GUESS, medium)
+	/* 0x20 */ f32 duration; // (US unk20) (src: GUESS, medium)
 	union {
 		AnimFrameData14 frame;
 		struct {
@@ -2660,11 +2713,11 @@ typedef struct {
 // AI - Placed room object instance (one entry in the current room's layout, built from the InteriorRoomData record)
 // AI - Each instance references an object type from the room's 32-entry catalog (Unk80070F7CObj) via unk0
 typedef struct {
-	/* 0x00 */ u8 unk0; // AI - room object type index (0-31) into D_800E65BC catalog
+	/* 0x00 */ u8 typeIndex; // AI - room object type index (0-31) into D_800E65BC catalog (US unk0) (src: GUESS, high)
 	/* 0x01 */ u8 pad1[0x1];
-	/* 0x02 */ s16 unk2; // AI - room-space X position
+	/* 0x02 */ s16 positionX; // AI - room-space X position (US unk2) (src: EXE, high)
 	/* 0x04 */ s16 unk4; // AI - height (Y) offset (from the object's pad1C[0])
-	/* 0x06 */ s16 unk6; // AI - room-space Z position
+	/* 0x06 */ s16 positionZ; // AI - room-space Z position (US unk6) (src: EXE, high)
 	/* 0x08 */ u8 unk8; // AI - orientation (0-3)
 	/* 0x09 */ u8 pad9[0x1];
 	/* 0x0A */ union {
@@ -2683,9 +2736,9 @@ typedef struct {
 	/* 0x28 */ f32 unk28; // AI - animated position/scroll (Z)
 	/* 0x2C */ u8 unk2C; // AI - room property byte
 	/* 0x2D */ u8 unk2D; // AI - room/doorway ID (low 6 bits = loading-zone target room)
-	/* 0x2E */ u8 unk2E; // AI - visited flags (bit 0 = visited, bit 1 = special state)
+	/* 0x2E */ u8 visitFlags; // AI - visited flags (bit 0 = visited, bit 1 = special state) (US unk2E) (src: GUESS, medium)
 	/* 0x2F */ u8 pad2F[0x1];
-} Unk800E66A8; /* stride 0x30 */
+} RoomObjectInstance; /* stride 0x30 */ // (US Unk800E66A8) (src: GUESS, high)
 
 // AI - Per-room configuration record (D_8009C804_1848C4, indexed by room/levelIndex; runtime pointer D_800E65C8)
 typedef struct {

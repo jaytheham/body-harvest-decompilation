@@ -38,8 +38,8 @@ PowerupItem* func_800A5A10_B49C0() {
 
 	i = 16;
 	while (i--) {
-		if (D_8014F6D0[i].unkC == -1) {
-			return &D_8014F6D0[i];
+		if (powerupItems[i].unkC == -1) {
+			return &powerupItems[i];
 		}
 	}
 
@@ -72,7 +72,7 @@ void func_800A5A50_B4A00(s32 arg0, s32 arg1) {
 // Check A-button press to activate beacon
 void func_800A5B30_B4AE0(s32 arg0, s16 arg1) {
 	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) != 0) &&
-		(D_80052B34->unk1A == 0) &&
+		(D_80052B34->typeIndex == 0) &&
 		(D_8004794C == 0) &&
 		(D_80048188 != 1)) {
 		func_800A5A50_B4A00((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
@@ -85,8 +85,8 @@ void func_800A5BD0_B4B80(s32 beaconIndex)
 	s32 xPosition;
 	s32 zPosition;
 	s32 yPosition;
-	xPosition = D_8003154C[currentLevel - 1][beaconIndex].x << 8;
-	zPosition = D_8003154C[currentLevel - 1][beaconIndex].z << 8;
+	xPosition = beaconTable[currentLevel - 1][beaconIndex].x << 8;
+	zPosition = beaconTable[currentLevel - 1][beaconIndex].z << 8;
 	yPosition = func_800B84D0_C7480((s16)xPosition, (s16)zPosition) >> 8;
 	if (currentLevel == LEVEL_AMERICA && beaconIndex == 0) // America stage 1
 	{
@@ -104,7 +104,7 @@ void func_800A5D3C_B4CEC(void)
 	PowerupItem *entry;
 	entry = &D_8014F7DE;
 	j = 0xF; do {
-		D_8014F6D0[j].unkC = -1;
+		powerupItems[j].unkC = -1;
 	} while (j--);
 
 	D_8014F7F0 = 0;
@@ -112,17 +112,17 @@ void func_800A5D3C_B4CEC(void)
 	osSyncPrintf("Beacons:");
 	for (i = 0; i < 6; i++)
 	{
-		if (i < D_80047F98)
+		if (i < beaconsDeployed)
 		{
-			D_8003154C[currentLevel - 1][i].timer = 0;
-			D_8003154C[currentLevel - 1][i].state = 8;
+			beaconTable[currentLevel - 1][i].timer = 0;
+			beaconTable[currentLevel - 1][i].state = 8;
 			func_800A5BD0_B4B80(i);
 			osSyncPrintf("BEACONS %d-On,\n ", i);
 		}
 		else
 		{
-			D_8003154C[currentLevel - 1][i].timer = 0;
-			D_8003154C[currentLevel - 1][i].state = 0;
+			beaconTable[currentLevel - 1][i].timer = 0;
+			beaconTable[currentLevel - 1][i].state = 0;
 			osSyncPrintf("BEACONS %d-Off,\n ", i);
 		}
 	}
@@ -150,10 +150,10 @@ void func_800A5F24_B4ED4(s32 arg0)
 	if (D_8013D890_14C840 == 0)
 	{
 		osSyncPrintf("beacon: %d\n", arg0);
-		osSyncPrintf("state:%d\n", D_8003154C[currentLevel - 1][arg0].state);
-		osSyncPrintf("state+1:%d\n", D_8003154C[currentLevel - 1][arg0 + 1].state);
+		osSyncPrintf("state:%d\n", beaconTable[currentLevel - 1][arg0].state);
+		osSyncPrintf("state+1:%d\n", beaconTable[currentLevel - 1][arg0 + 1].state);
 
-		arg0 = (D_8003154C[currentLevel - 1][arg0 + 1].state >= 4) ? arg0 + 1 : -1;
+		arg0 = (beaconTable[currentLevel - 1][arg0 + 1].state >= 4) ? arg0 + 1 : -1;
 
 		func_800A5EA8_B4E58(arg0 + 1);
 	}
@@ -207,33 +207,33 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			D_8005BB34->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			D_8005BB34->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
+			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
 			trig = sins(angle);
-			D_8005BB34->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = 0x23;
-			D_8005BB34->v.cn[1] = 0x5A;
-			D_8005BB34->v.cn[2] = 0xA0;
-			D_8005BB34->v.cn[3] = 0;
-			D_8005BB34++;
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = 0x23;
+			vertexCursor->v.cn[1] = 0x5A;
+			vertexCursor->v.cn[2] = 0xA0;
+			vertexCursor->v.cn[3] = 0;
+			vertexCursor++;
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			D_8005BB34->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			D_8005BB34->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
+			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
 			trig = sins(angle);
-			D_8005BB34->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = red;
-			D_8005BB34->v.cn[1] = green;
-			D_8005BB34->v.cn[2] = 0xFF;
-			D_8005BB34->v.cn[3] = alpha;
-			D_8005BB34++;
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = red;
+			vertexCursor->v.cn[1] = green;
+			vertexCursor->v.cn[2] = 0xFF;
+			vertexCursor->v.cn[3] = alpha;
+			vertexCursor++;
 			angle += 0x1770;
 		}
 		angle = D_80052A8C * 0x640 + 0x8000;
@@ -241,33 +241,33 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			D_8005BB34->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			D_8005BB34->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
+			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
 			trig = sins(angle);
-			D_8005BB34->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = 0x23;
-			D_8005BB34->v.cn[1] = 0x5A;
-			D_8005BB34->v.cn[2] = 0xA0;
-			D_8005BB34->v.cn[3] = 0;
-			D_8005BB34++;
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = 0x23;
+			vertexCursor->v.cn[1] = 0x5A;
+			vertexCursor->v.cn[2] = 0xA0;
+			vertexCursor->v.cn[3] = 0;
+			vertexCursor++;
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			D_8005BB34->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			D_8005BB34->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
+			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
 			trig = sins(angle);
-			D_8005BB34->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
-			D_8005BB34->v.flag = 0;
-			D_8005BB34->v.tc[0] = 0;
-			D_8005BB34->v.tc[1] = 0;
-			D_8005BB34->v.cn[0] = red;
-			D_8005BB34->v.cn[1] = green;
-			D_8005BB34->v.cn[2] = 0xFF;
-			D_8005BB34->v.cn[3] = alpha;
-			D_8005BB34++;
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.flag = 0;
+			vertexCursor->v.tc[0] = 0;
+			vertexCursor->v.tc[1] = 0;
+			vertexCursor->v.cn[0] = red;
+			vertexCursor->v.cn[1] = green;
+			vertexCursor->v.cn[2] = 0xFF;
+			vertexCursor->v.cn[3] = alpha;
+			vertexCursor++;
 			angle += 0x1770;
 		}
 		gDPSetCycleType(D_8005BB30++, G_CYC_1CYCLE);
@@ -286,13 +286,13 @@ void func_800A6020_B4FD0(s16 phase) {
 			if (phase < -4) {
 				lineWidth = (phase + 0xA) & 0xFF;
 			}
-			gSPVertex(D_8005BB30++, D_8005BB34 - 0x40, 32, 0);
+			gSPVertex(D_8005BB30++, vertexCursor - 0x40, 32, 0);
 			for (i = 0; i < 0x1F; i++) {
 				if (!(i & 1)) {
 					gSPLineW3D(D_8005BB30++, i, i + 1, lineWidth, 0);
 				}
 			}
-			gSPVertex(D_8005BB30++, D_8005BB34 - 0x20, 32, 0);
+			gSPVertex(D_8005BB30++, vertexCursor - 0x20, 32, 0);
 			for (i = 0; i < 0x1F; i++) {
 				if (!(i & 1)) {
 					gSPLineW3D(D_8005BB30++, i, i + 1, lineWidth, 0);
@@ -370,9 +370,9 @@ void func_800A68CC_B587C(void) {
 			sp28 = D_8003E000_3EC00[currentLevel-1][D_8013D894_14C844].unk6;
 
 			if (D_8013D894_14C844 == 0) {
-				D_80047F94 = 0;
+				currentShieldWallIndex = 0;
 			} else {
-				D_80047F94 = D_8013D894_14C844 - 1;
+				currentShieldWallIndex = D_8013D894_14C844 - 1;
 			}
 
 			SetCurrentShieldWallBounds();
@@ -470,7 +470,7 @@ void func_800A68CC_B587C(void) {
 void LaunchNextBeacon(void)
 {
 	u8 sp1F;
-	sp1F = D_80047F98;
+	sp1F = beaconsDeployed;
 	osSyncPrintf("Launch beacon %d\n", sp1F);
 	if (currentLevel != LEVEL_SIBERIA || sp1F != 3)
 	{
@@ -478,9 +478,9 @@ void LaunchNextBeacon(void)
 		D_80052AE0 = gameplayMode;
 		gameplayMode = GAMEPLAY_MODE_END_OF_LEVEL;
 	}
-	D_8003154C[currentLevel - 1][sp1F].state = 1;
-	D_8003154C[currentLevel - 1][sp1F].timer = 0x1E;
-	D_80047F98++;
+	beaconTable[currentLevel - 1][sp1F].state = 1;
+	beaconTable[currentLevel - 1][sp1F].timer = 0x1E;
+	beaconsDeployed++;
 	D_80048025 |= 1 << sp1F;
 }
 
@@ -497,17 +497,17 @@ void DisplayBeacons(void) {
 		return;
 	}
 
-	gfx = D_8005BB2C++;
+	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
-	gfx = D_8005BB2C++;
+	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_CLEARGEOMETRYMODE, 24, 8); gfx->words.w1 = 0xFFFFFFFF;
-	gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
 	for (i = 0; i < 6; i++) {
-		if (D_8003154C[currentLevel - 1][i].state == 3) {
+		if (beaconTable[currentLevel - 1][i].state == 3) {
 			D_8014F80A = D_8013D898_14C848.levels[currentLevel - 1].x;
 			D_8014F80C = D_8013D898_14C848.levels[currentLevel - 1].z;
 			beaconBaseDl = (u32)D_5046250;
@@ -517,7 +517,7 @@ void DisplayBeacons(void) {
 			D_80052B40.unk0 = D_8014F80A >> 2;
 			D_80052B40.unk4 = D_8014F80C >> 2;
 
-			D_8014F810 = 0x5E - D_8003154C[currentLevel - 1][i].timer;
+			D_8014F810 = 0x5E - beaconTable[currentLevel - 1][i].timer;
 			D_8014F810 = D_8014F810 * D_8014F810 * 6;
 			D_8014F810 /= 10;
 			D_8014F810 += 0x5A;
@@ -529,34 +529,34 @@ void DisplayBeacons(void) {
 			D_80052B50.unk2 = D_80052B50.unk4;
 			D_80052B50.unk0 = D_80052B50.unk4;
 
-			func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, D_8005BB38);
-			gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-			gSPDisplayList(D_8005BB2C++, beaconBaseDl);
+			func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
+			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+			gSPDisplayList(displayListCursor++, beaconBaseDl);
 
 			for (j = 0; j < 8; j++) {
 				D_80052B48.unk0 = j << 0xD;
 				D_80052B48.unk2Unsigned = 0x8000;
 				D_80052B48.unk4 = 0;
-				func_800039D0_45D0(0, &D_80052B48, 0, D_8005BB38);
+				func_800039D0_45D0(0, &D_80052B48, 0, matrixCursor);
 
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 				D_80052B40.unk0 = 0x1B;
 				D_80052B40.unk2 = 0;
 				D_80052B40.unk4 = 0;
-				func_800039D0_45D0(&D_80052B40, 0, 0, D_8005BB38);
+				func_800039D0_45D0(&D_80052B40, 0, 0, matrixCursor);
 
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-				gSPDisplayList(D_8005BB2C++, beaconRingDl);
-				gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+				gSPDisplayList(displayListCursor++, beaconRingDl);
+				gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 			}
-		} else if (D_8003154C[currentLevel - 1][i].state >= 4) {
-			D_8014F80A = D_8003154C[currentLevel - 1][i].x << 8;
-			D_8014F80C = D_8003154C[currentLevel - 1][i].z << 8;
+		} else if (beaconTable[currentLevel - 1][i].state >= 4) {
+			D_8014F80A = beaconTable[currentLevel - 1][i].x << 8;
+			D_8014F80C = beaconTable[currentLevel - 1][i].z << 8;
 
 			D_80052B40.unk0 = D_8014F80A >> 2;
 			D_80052B40.unk4 = D_8014F80C >> 2;
 
-			if ((func_800B9228_C81D8(D_8014F80A, D_8014F80C, D_80052B2C->unk0, D_80052B2C->unk8, 0x4000 - D_80047950) != 0) && (D_80157590 == 0)) {
+			if ((func_800B9228_C81D8(D_8014F80A, D_8014F80C, D_80052B2C->unk0, D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) && (cullDisabled == 0)) {
 				beaconBaseDl = (u32)D_5046250;
 				beaconCoreDl = (u32)D_50468F0;
 				beaconRingDl = (u32)D_5046470;
@@ -565,27 +565,27 @@ void DisplayBeacons(void) {
 					D_8014F810 = 0x7D0;
 				}
 
-				if (D_8003154C[currentLevel - 1][i].state == 4) {
-					D_8014F810 += D_8003154C[currentLevel - 1][i].timer * 0x50;
+				if (beaconTable[currentLevel - 1][i].state == 4) {
+					D_8014F810 += beaconTable[currentLevel - 1][i].timer * 0x50;
 				}
 
 				D_80052B40.unk2 = D_8014F810 >> 2;
 				D_80052B50.unk4 = 0x18;
 				D_80052B50.unk2 = D_80052B50.unk4;
 				D_80052B50.unk0 = D_80052B50.unk4;
-				func_800039D0_45D0(&D_80052B40, 0, &D_80052B50, D_8005BB38);
+				func_800039D0_45D0(&D_80052B40, 0, &D_80052B50, matrixCursor);
 
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-				gSPDisplayList(D_8005BB2C++, beaconBaseDl);
+				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+				gSPDisplayList(displayListCursor++, beaconBaseDl);
 
 				D_80052B40.unk0 = 0;
-				switch (D_8003154C[currentLevel - 1][i].state) {
+				switch (beaconTable[currentLevel - 1][i].state) {
 				case 9:
-					D_80052B40.unk2 = D_8003154C[currentLevel - 1][i].timer * 0x14 + 0xE;
+					D_80052B40.unk2 = beaconTable[currentLevel - 1][i].timer * 0x14 + 0xE;
 					break;
 
 				case 8:
-					D_80052B40.unk2 = 0x78 - (D_8003154C[currentLevel - 1][i].timer * 4);
+					D_80052B40.unk2 = 0x78 - (beaconTable[currentLevel - 1][i].timer * 4);
 					break;
 
 				case 10:
@@ -597,47 +597,47 @@ void DisplayBeacons(void) {
 				}
 
 				D_80052B40.unk4 = 0;
-				func_800039D0_45D0(&D_80052B40, 0, 0, D_8005BB38);
+				func_800039D0_45D0(&D_80052B40, 0, 0, matrixCursor);
 
-				gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-				gDPSetCombineLERP(D_8005BB2C++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
-				if (D_8003154C[currentLevel - 1][i].state == 8) {
-					gDPSetPrimColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF - D_8003154C[currentLevel - 1][i].timer * 10, 0xFF - D_8003154C[currentLevel - 1][i].timer * 10, 0xFF - D_8003154C[currentLevel - 1][i].timer * 10, 0xFF);
-				} else if (D_8003154C[currentLevel - 1][i].state == 10) {
-					gDPSetPrimColor(D_8005BB2C++, 0xFF, 0xFF, D_8003154C[currentLevel - 1][i].timer * 0x32, D_8003154C[currentLevel - 1][i].timer * 0x32, D_8003154C[currentLevel - 1][i].timer * 0x32, 0xFF);
+				gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0);
+				if (beaconTable[currentLevel - 1][i].state == 8) {
+					gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, 0xFF - beaconTable[currentLevel - 1][i].timer * 10, 0xFF - beaconTable[currentLevel - 1][i].timer * 10, 0xFF - beaconTable[currentLevel - 1][i].timer * 10, 0xFF);
+				} else if (beaconTable[currentLevel - 1][i].state == 10) {
+					gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, beaconTable[currentLevel - 1][i].timer * 0x32, beaconTable[currentLevel - 1][i].timer * 0x32, beaconTable[currentLevel - 1][i].timer * 0x32, 0xFF);
 				} else {
-					gDPSetPrimColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF);
+					gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF);
 				}
 
-				gSPDisplayList(D_8005BB2C++, beaconCoreDl);
-				gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+				gSPDisplayList(displayListCursor++, beaconCoreDl);
+				gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 
 				for (j = 0; j < 8; j++) {
 					D_80052B48.unk0 = j << 0xD;
 					D_80052B48.unk2 = 0;
 					D_80052B48.unk4 = 0;
-					func_800039D0_45D0(0, &D_80052B48, 0, D_8005BB38);
+					func_800039D0_45D0(0, &D_80052B48, 0, matrixCursor);
 
-					gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+					gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 					D_80052B40.unk0 = 0x1B;
 					D_80052B40.unk2 = 0xC9;
 					D_80052B40.unk4 = 0;
 
 					D_80052B48.unk0 = 0;
-					if (D_8003154C[currentLevel - 1][i].state == 6) {
-						D_80052B48.unk2Unsigned = ((0x32 - D_8003154C[currentLevel - 1][i].timer) * 1.2 / 50.0) * 16384.0;
-					} else if ((D_8003154C[currentLevel - 1][i].state == 4) || (D_8003154C[currentLevel - 1][i].state == 5)) {
+					if (beaconTable[currentLevel - 1][i].state == 6) {
+						D_80052B48.unk2Unsigned = ((0x32 - beaconTable[currentLevel - 1][i].timer) * 1.2 / 50.0) * 16384.0;
+					} else if ((beaconTable[currentLevel - 1][i].state == 4) || (beaconTable[currentLevel - 1][i].state == 5)) {
 						D_80052B48.unk2Unsigned = 0;
 					} else {
 						D_80052B48.unk2Unsigned = 0x4CCC;
 					}
 
-					func_800039D0_45D0(&D_80052B40, &D_80052B48, 0, D_8005BB38);
+					func_800039D0_45D0(&D_80052B40, &D_80052B48, 0, matrixCursor);
 
-					gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-					gSPDisplayList(D_8005BB2C++, beaconRingDl);
-					gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+					gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+					gSPDisplayList(displayListCursor++, beaconRingDl);
+					gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 				}
 			}
 		}
@@ -695,12 +695,12 @@ void func_800A7C6C_B6C1C(void) {
 	}
 
 	for (i = 0; i < 6; i++) {
-		switch (D_8003154C[currentLevel - 1][i].state) {
+		switch (beaconTable[currentLevel - 1][i].state) {
 			case 1:
-				if (D_8003154C[currentLevel - 1][i].timer == 0x19) {
+				if (beaconTable[currentLevel - 1][i].timer == 0x19) {
 					if ((func_8000726C_7E6C(0x14) != 0) && (currentLevel == 4)) {
 						PlayDialogue(0xDE);
-					} else if ((currentLevel == 4) && (D_80047F94 == 2)) {
+					} else if ((currentLevel == 4) && (currentShieldWallIndex == 2)) {
 						PlayDialogue(0xDD);
 						func_80013324_13F24();
 					} else {
@@ -709,22 +709,22 @@ void func_800A7C6C_B6C1C(void) {
 					}
 				}
 
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 2;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 2;
 				}
 
-				if (D_8003154C[currentLevel - 1][i].timer == 0xA) {
+				if (beaconTable[currentLevel - 1][i].timer == 0xA) {
 					func_800EFEB4_FEE64(NULL, D_8013D898_14C848.ids[currentLevel - 1], 0);
 				}
 				break;
 
 			case 2:
-				D_8014F7F8.unk0 = D_8003154C[currentLevel - 1][i].x << 8;
-				D_8014F7F8.unk4 = D_8003154C[currentLevel - 1][i].z << 8;
+				D_8014F7F8.unk0 = beaconTable[currentLevel - 1][i].x << 8;
+				D_8014F7F8.unk4 = beaconTable[currentLevel - 1][i].z << 8;
 				D_8014F7FA = func_800B84D0_C7480(D_8014F7F8.unk0, D_8014F7F8.unk4) >> 8;
 
-				D_8003154C[currentLevel - 1][i].state = 3;
-				D_8003154C[currentLevel - 1][i].timer = 0x64;
+				beaconTable[currentLevel - 1][i].state = 3;
+				beaconTable[currentLevel - 1][i].timer = 0x64;
 
 				levelX = D_8013D898_14C848.levels[currentLevel - 1].x;
 				levelZ = D_8013D898_14C848.levels[currentLevel - 1].z;
@@ -736,9 +736,9 @@ void func_800A7C6C_B6C1C(void) {
 
 			case 3:
 				func_800C1ECC_D0E7C(D_8014F80A, D_8014F812, D_8014F80C, D_8014F7FE, 0);
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 4;
-					D_8003154C[currentLevel - 1][i].timer = 0x3C;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 4;
+					beaconTable[currentLevel - 1][i].timer = 0x3C;
 				}
 				break;
 
@@ -749,9 +749,9 @@ void func_800A7C6C_B6C1C(void) {
 
 					vehicle = &vehicleInstances[D_80158E80[j]];
 
-					range = vehicleTypes[vehicle->unk1A].unkC + 0x50;
-					absX = BH_ABS((D_8003154C[currentLevel - 1][i].x << 8) - vehicle->unk0);
-					absZ = BH_ABS((D_8003154C[currentLevel - 1][i].z << 8) - vehicle->unk4);
+					range = vehicleTypes[vehicle->typeIndex].unkC + 0x50;
+					absX = BH_ABS((beaconTable[currentLevel - 1][i].x << 8) - vehicle->unk0);
+					absZ = BH_ABS((beaconTable[currentLevel - 1][i].z << 8) - vehicle->unk4);
 
 					if (absX > range || absZ > range) {
 						continue;
@@ -760,39 +760,39 @@ void func_800A7C6C_B6C1C(void) {
 						func_80102DDC_111D8C(vehicle, func_80003824_4424((f32) absX, (f32) absZ), 0, 6.0f);
 					}
 				}
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 5;
-					D_8003154C[currentLevel - 1][i].timer = 0x28;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 5;
+					beaconTable[currentLevel - 1][i].timer = 0x28;
 					D_8014F800 = 0;
 					func_800A5BD0_B4B80(i);
 
-					tempX = D_8003154C[currentLevel - 1][i].x << 8;
-					tempZ = D_8003154C[currentLevel - 1][i].z << 8;
+					tempX = beaconTable[currentLevel - 1][i].x << 8;
+					tempZ = beaconTable[currentLevel - 1][i].z << 8;
 					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x181, tempX, terrainY, tempZ, 0.5f);
 					func_800A7B84_B6B34(tempX, tempZ);
-					if ((currentLevel == 1) && (D_80047F94 == 0)) {
+					if ((currentLevel == 1) && (currentShieldWallIndex == 0)) {
 						PlayDialogue(0x101);
 					}
 				}
 				break;
 
 			case 5:
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 6;
-					D_8003154C[currentLevel - 1][i].timer = 0x32;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 6;
+					beaconTable[currentLevel - 1][i].timer = 0x32;
 
-					tempX = D_8003154C[currentLevel - 1][i].x << 8;
-					tempZ = D_8003154C[currentLevel - 1][i].z << 8;
+					tempX = beaconTable[currentLevel - 1][i].x << 8;
+					tempZ = beaconTable[currentLevel - 1][i].z << 8;
 					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x17C, tempX, terrainY, tempZ, 0.25f);
 				}
 				break;
 
 			case 6:
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 7;
-					D_8003154C[currentLevel - 1][i].timer = 0x14;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 7;
+					beaconTable[currentLevel - 1][i].timer = 0x14;
 					if ((D_8014F800 == 0) && (D_8014F804 == -1)) {
 						D_8014F804 = i;
 					}
@@ -800,43 +800,43 @@ void func_800A7C6C_B6C1C(void) {
 				break;
 
 			case 7:
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 9;
-					D_8003154C[currentLevel - 1][i].timer = 5;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 9;
+					beaconTable[currentLevel - 1][i].timer = 5;
 				}
 				break;
 
 			case 8:
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 9;
-					D_8003154C[currentLevel - 1][i].timer = 5;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 9;
+					beaconTable[currentLevel - 1][i].timer = 5;
 				}
 				break;
 
 			case 9:
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					tempX = D_8003154C[currentLevel - 1][i].x << 8;
-					tempZ = D_8003154C[currentLevel - 1][i].z << 8;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					tempX = beaconTable[currentLevel - 1][i].x << 8;
+					tempZ = beaconTable[currentLevel - 1][i].z << 8;
 					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x17D, tempX, terrainY, tempZ, 0.3f);
 
-					position.x = D_8003154C[currentLevel - 1][i].x << 8;
-					position.z = D_8003154C[currentLevel - 1][i].z << 8;
+					position.x = beaconTable[currentLevel - 1][i].x << 8;
+					position.z = beaconTable[currentLevel - 1][i].z << 8;
 					func_800B99A8_C8958(&position, 0x1E, 0x1F4, 0xFF, &spA4.r, 0x50, 0xA, 0);
-					D_8003154C[currentLevel - 1][i].state = 0xA;
-					D_8003154C[currentLevel - 1][i].timer = 5;
+					beaconTable[currentLevel - 1][i].state = 0xA;
+					beaconTable[currentLevel - 1][i].timer = 5;
 				}
 				break;
 
 			case 10:
-				if (D_8003154C[currentLevel - 1][i].timer == 0) {
-					D_8003154C[currentLevel - 1][i].state = 8;
-					D_8003154C[currentLevel - 1][i].timer = 0x19;
+				if (beaconTable[currentLevel - 1][i].timer == 0) {
+					beaconTable[currentLevel - 1][i].state = 8;
+					beaconTable[currentLevel - 1][i].timer = 0x19;
 				}
 				break;
 		}
 
-		D_8003154C[currentLevel - 1][i].timer--;
+		beaconTable[currentLevel - 1][i].timer--;
 	}
 }
 
@@ -863,52 +863,52 @@ void func_800A854C_B74FC(void)
 		if (i)
 		{
 		}
-		entry = &D_8014F6D0[i];
-		if (D_8014F6D0[i].unkC != -1)
+		entry = &powerupItems[i];
+		if (powerupItems[i].unkC != -1)
 		{
-			D_8014F6D0[i].unk0 += D_8014F6D0[i].unk6;
-			D_8014F6D0[i].unk2 += D_8014F6D0[i].unk8;
-			D_8014F6D0[i].unk4 += D_8014F6D0[i].unkA;
-			func_800F9D60_108D10(D_8014F6D0[i].unk0, D_8014F6D0[i].unk4, &sp8C, &sp8A, &sp88);
+			powerupItems[i].unk0 += powerupItems[i].unk6;
+			powerupItems[i].unk2 += powerupItems[i].unk8;
+			powerupItems[i].unk4 += powerupItems[i].unkA;
+			func_800F9D60_108D10(powerupItems[i].unk0, powerupItems[i].unk4, &sp8C, &sp8A, &sp88);
 			yLimit = (sp88 < sp8C) ? sp8C : sp88;
 
-			if ((currentLevel != 4 || D_80047F94 != 2) && yLimit < D_80222A70) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
+			if ((currentLevel != 4 || currentShieldWallIndex != 2) && yLimit < waterLevel) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
 			{
-				yLimit = D_80222A70;
+				yLimit = waterLevel;
 			}
 			if (entry->unk2 < yLimit)
 			{
 				entry->unk2 = yLimit;
 				entry->unk8 = 0;
 
-				if (D_80222A70 < yLimit)
+				if (waterLevel < yLimit)
 				{
 					if (sp8C < sp88)
 					{
-						D_8014F6D0[i].unk6 += (func_800038E0_44E0() & 0xF) - 8;
-						D_8014F6D0[i].unkA += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].unk6 += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].unkA += (func_800038E0_44E0() & 0xF) - 8;
 					}
 					else
 					{
-						D_8014F6D0[i].unk6 = ((D_8014F6D0[i].unk6 + yLimit) - func_800F9FAC_108F5C((D_8014F6D0[i].unk0 + 0x1E), D_8014F6D0[i].unk4));
-						D_8014F6D0[i].unkA = ((D_8014F6D0[i].unkA + yLimit) - func_800F9FAC_108F5C(D_8014F6D0[i].unk0, (D_8014F6D0[i].unk4 + 0x1E)));
+						powerupItems[i].unk6 = ((powerupItems[i].unk6 + yLimit) - func_800F9FAC_108F5C((powerupItems[i].unk0 + 0x1E), powerupItems[i].unk4));
+						powerupItems[i].unkA = ((powerupItems[i].unkA + yLimit) - func_800F9FAC_108F5C(powerupItems[i].unk0, (powerupItems[i].unk4 + 0x1E)));
 					}
 					// horizontal velocities capped between -30 and 30
-					if (D_8014F6D0[i].unk6 < (-0x1E))
+					if (powerupItems[i].unk6 < (-0x1E))
 					{
-						D_8014F6D0[i].unk6 = -0x1E;
+						powerupItems[i].unk6 = -0x1E;
 					}
-					if (D_8014F6D0[i].unk6 >= 0x1F)
+					if (powerupItems[i].unk6 >= 0x1F)
 					{
-						D_8014F6D0[i].unk6 = 0x1E;
+						powerupItems[i].unk6 = 0x1E;
 					}
-					if (D_8014F6D0[i].unkA < (-0x1E))
+					if (powerupItems[i].unkA < (-0x1E))
 					{
-						D_8014F6D0[i].unkA = -0x1E;
+						powerupItems[i].unkA = -0x1E;
 					}
-					if (D_8014F6D0[i].unkA >= 0x1F)
+					if (powerupItems[i].unkA >= 0x1F)
 					{
-						D_8014F6D0[i].unkA = 0x1E;
+						powerupItems[i].unkA = 0x1E;
 					}
 				}
 			}
@@ -916,41 +916,41 @@ void func_800A854C_B74FC(void)
 
 			// horizontal damping - bugged? positive velocities keep drifting, negative velocities reach 0 and pickup stops moving
 			{
-				D_8014F6D0[i].unk6 -= (D_8014F6D0[i].unk6 >> 2);
-				if (D_80222A70 < D_8014F6D0[i].unk2)
+				powerupItems[i].unk6 -= (powerupItems[i].unk6 >> 2);
+				if (waterLevel < powerupItems[i].unk2)
 				{
-					D_8014F6D0[i].unk8 -= 3;
+					powerupItems[i].unk8 -= 3;
 				}
-				D_8014F6D0[i].unkA -= (D_8014F6D0[i].unkA >> 2);
+				powerupItems[i].unkA -= (powerupItems[i].unkA >> 2);
 			}
 
 			// attract the pickup to player if close enough
-			deltaX = (D_80052B34->unk0 - D_8014F6D0[i].unk0);
-			deltaZ = (D_80052B34->unk4 - D_8014F6D0[i].unk4);
+			deltaX = (D_80052B34->unk0 - powerupItems[i].unk0);
+			deltaZ = (D_80052B34->unk4 - powerupItems[i].unk4);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
-			sp78 = (D_80052B34->unk1A == 0) ? 0x96 : 0x12C;
+			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
 
-			if (((dist < (f32)(vehicleTypes[D_80052B34->unk1A].unkC + sp78)) && (0.0f < dist)) && (yLimit == D_8014F6D0[i].unk2))
+			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].unk2))
 			{
 
 				if (D_80052B34->unk2 == (func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8))
 				{
-					accel = (((vehicleTypes[D_80052B34->unk1A].unkC + sp78) - (s16)distCopy) >> 2);
-					D_8014F6D0[i].unk6 = (((f32)accel) * deltaX) / distCopy;
-					D_8014F6D0[i].unkA = (((f32)accel) * deltaZ) / distCopy;
+					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
+					powerupItems[i].unk6 = (((f32)accel) * deltaX) / distCopy;
+					powerupItems[i].unkA = (((f32)accel) * deltaZ) / distCopy;
 				}
 			}
 
-			alpha = (D_8014F6D0[i].unkE < 0x10) ? (D_8014F6D0[i].unkE * 4) : 0x40;
-			lod = (D_8014F6D0[i].unkE < 0x64) ? (D_8014F6D0[i].unkE / 0x32) + 1 : 0;
+			alpha = (powerupItems[i].unkE < 0x10) ? (powerupItems[i].unkE * 4) : 0x40;
+			lod = (powerupItems[i].unkE < 0x64) ? (powerupItems[i].unkE / 0x32) + 1 : 0;
 
-			func_800CB23C_DA1EC((s16)(D_8014F6D0[i].unk0 >> 2), (s16)(D_8014F6D0[i].unk2 >> 2), (s16)(D_8014F6D0[i].unk4 >> 2), alpha, D_8014F6D0[i].unk10, lod);
+			func_800CB23C_DA1EC((s16)(powerupItems[i].unk0 >> 2), (s16)(powerupItems[i].unk2 >> 2), (s16)(powerupItems[i].unk4 >> 2), alpha, powerupItems[i].unk10, lod);
 
-			if ((D_8014F6D0[i].unkC != 9) && ((u32)D_8014F6D0[i].unkE-- <= 0))
+			if ((powerupItems[i].unkC != 9) && ((u32)powerupItems[i].unkE-- <= 0))
 			{
-				func_800CBD1C_DACCC(D_8014F6D0[i].unk10);
-				D_8014F6D0[i].unkC = -1;
+				func_800CBD1C_DACCC(powerupItems[i].unk10);
+				powerupItems[i].unkC = -1;
 			}
 		}
 	}
@@ -965,7 +965,7 @@ void func_800A854C_B74FC(void)
 		D_8014F7F4--;
 		if (D_8014F7F4 == 0)
 		{
-			func_800E5E3C_F4DEC(2, (u8)D_80052B2C->unk34);
+			func_800E5E3C_F4DEC(2, (u8)D_80052B2C->vehicleIndex);
 		}
 	}
 }
@@ -990,7 +990,7 @@ void func_800A8A68_B7A18(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		if (arg3 != 9) {
 			return;
 		}
-		entry = &D_8014F6D0;
+		entry = &powerupItems;
 	}
 	if (arg3 != 9) {
 		entry->unk10 = func_800CB19C_DA14C((s16)(arg0 >> 2), (s16)(arg1 >> 2), (s16)(arg2 >> 2), (u8)arg3);
@@ -999,7 +999,7 @@ void func_800A8A68_B7A18(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 			return;
 		}
 	}
-	if (arg1 < D_80222A70) {
+	if (arg1 < waterLevel) {
 		entry->unk2 = arg1;
 		entry->unk8 = -2;
 	} else {
@@ -1096,41 +1096,41 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 
 	case 1:	 // small heart
 	case 16: // large heart
-		if (vehicleInstances[0].unk1C != 0)
+		if (vehicleInstances[0].hitPoints != 0)
 		{
-			if (D_80052B34->unk1C < vehicleTypes[D_80052B34->unk1A].hitPoints)
+			if (D_80052B34->hitPoints < vehicleTypes[D_80052B34->typeIndex].hitPoints)
 			{
 				if (arg0 == 1)
 				{
-					D_80052B34->unk1C += vehicleTypes[D_80052B34->unk1A].hitPoints / 4;
+					D_80052B34->hitPoints += vehicleTypes[D_80052B34->typeIndex].hitPoints / 4;
 
-					if (vehicleTypes[D_80052B34->unk1A].hitPoints < D_80052B34->unk1C)
+					if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints)
 					{
-						D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+						D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 					}
 				}
 				else
 				{
-					D_80052B34->unk1C = vehicleTypes[D_80052B34->unk1A].hitPoints;
+					D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
 				}
 				result = 1;
 			}
 			else
 			{
-				if (vehicleInstances[0].unk1C < vehicleTypes[vehicleInstances[0].unk1A].hitPoints)
+				if (vehicleInstances[0].hitPoints < vehicleTypes[vehicleInstances[0].typeIndex].hitPoints)
 				{
 					if (arg0 == 1)
 					{
-						vehicleInstances[0].unk1C += vehicleTypes[vehicleInstances[0].unk1A].hitPoints / 4;
+						vehicleInstances[0].hitPoints += vehicleTypes[vehicleInstances[0].typeIndex].hitPoints / 4;
 
-						if (vehicleTypes[vehicleInstances[0].unk1A].hitPoints < vehicleInstances[0].unk1C)
+						if (vehicleTypes[vehicleInstances[0].typeIndex].hitPoints < vehicleInstances[0].hitPoints)
 						{
-							vehicleInstances[0].unk1C = vehicleTypes[vehicleInstances[0].unk1A].hitPoints;
+							vehicleInstances[0].hitPoints = vehicleTypes[vehicleInstances[0].typeIndex].hitPoints;
 						}
 					}
 					else
 					{
-						vehicleInstances[0].unk1C = vehicleTypes[vehicleInstances[0].unk1A].hitPoints;
+						vehicleInstances[0].hitPoints = vehicleTypes[vehicleInstances[0].typeIndex].hitPoints;
 					}
 					result = 1;
 				}
@@ -1148,7 +1148,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 4:
-		if ((currentLevel == 4) && (D_80047F94 == 0)) // if Siberia stage 1..
+		if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 0)) // if Siberia stage 1..
 		{
 			result = func_801391DC_14818C(3, 0); // give 0 shotgun ammo
 		}
@@ -1176,7 +1176,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 10: // creates small temporary shield used by the ZDefender cheat
-		if (func_800E60CC_F507C(2, (u8)D_80052B2C->unk34) != 0)
+		if (func_800E60CC_F507C(2, (u8)D_80052B2C->vehicleIndex) != 0)
 		{
 			D_8014F7F4 += 0x258; // add 600 units (~30 seconds) to effect timer if already running
 			result = 1;
@@ -1184,7 +1184,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		else
 		{
 			D_8014F7F4 = 0x258; // set effect timer to 600 units (~30 seconds)
-			func_800E5CF4_F4CA4(2, (u8)D_80052B2C->unk34);
+			func_800E5CF4_F4CA4(2, (u8)D_80052B2C->vehicleIndex);
 			result = 1;
 		}
 		break;
@@ -1290,6 +1290,6 @@ void func_800A92B0_B8260(void) {
 
 	i = 16;
 	while (i--) {
-		D_8014F6D0[i].unkC = -1;
+		powerupItems[i].unkC = -1;
 	} ;
 }

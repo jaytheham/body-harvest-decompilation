@@ -42,6 +42,19 @@ Names produced automatically from runtime traces use the form `<ActionOrContext>
 These are placeholders that read better than `func_...`, not final names. When one is replaced by a reviewed
 name, the marker line stays and only its tag is updated.
 
+## Variables, types and enums
+
+A renamed global, struct field, type or enum member keeps its old name at the end of its declaration line, with
+the same tags as a function:
+
+```c
+extern u16 queuedDialogueId; // (US D_80034480_35080) (src: GUESS, high)
+```
+
+The old name is the US placeholder. The EU build uses the same placeholder names, so there is no separate EU
+marker. When the line already has a comment, the marker is added at the end of it. Members of a newly added enum
+have no old name and are marked `// new (src: GUESS, high)` instead.
+
 ## Style
 
 - Game functions: PascalCase, verb first, for example `CreateExplosionChunk`, `ParseMissionFile`.

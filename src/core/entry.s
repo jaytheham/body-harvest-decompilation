@@ -1,7 +1,7 @@
 glabel func_80000400_1000
-    /* 1000 80000400 3C088004 */  lui        $t0, %hi(D_8003FB20)
+    /* 1000 80000400 3C088004 */  lui        $t0, %hi(audioCmdBuffers)
     /* 1004 80000404 3C090003 */  lui        $t1, (0x30750 >> 16)
-    /* 1008 80000408 2508FB20 */  addiu      $t0, $t0, %lo(D_8003FB20)
+    /* 1008 80000408 2508FB20 */  addiu      $t0, $t0, %lo(audioCmdBuffers)
     /* 100C 8000040C 35290750 */  ori        $t1, $t1, (0x30750 & 0xFFFF)
   .L80000410_1010:
     /* 1010 80000410 2129FFF8 */  addi       $t1, $t1, -0x8 /* handwritten instruction */

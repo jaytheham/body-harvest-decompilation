@@ -130,7 +130,7 @@ extern u16 D_802571B2; // 0x802571B2
 extern s16 D_802571B8; // 0x802571B8
 extern s32 D_802E4E80_328FD0;
 extern void (*D_802E4E84_328FD4[21])(void);
-extern Unk802E4ED8_entry D_802E4ED8_329028[9];
+extern Unk802E4ED8_entry cometSparkEmitterTable[9]; // (US D_802E4ED8_329028) (src: GUESS, high)
 extern s32 D_802E4F44_329094[9];
 extern EffectRgb D_802E4F68_3290B8;
 extern SignedWord D_802E4F6C_3290BC;
@@ -203,7 +203,7 @@ extern s16 D_802E7C38;
 extern s16 D_802E7C38_R;
 extern s16 D_802E7C3A;
 extern s32 D_802E7C3C;
-extern s16 D_802E7C40;
+extern s16 cometFadeStep; // (US D_802E7C40) (src: GUESS, medium)
 extern f32 D_802E7C44;
 extern f32 D_802E7C44_Write;
 extern u8 D_802E7C48[];

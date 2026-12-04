@@ -1027,7 +1027,7 @@ f32 D_800A08F8_1889B8 = 0.0f;
 void func_8007C7E0_1648A0(void) {
 	VehicleInstance *v0 = &D_800E6A78;
 
-	v0->unk12 = 0;
+	v0->speed = 0;
 	v0->unkE = 0x4000;
 	v0->unk4C = 200.0f;
 	v0->unk50 = 0.0f;
@@ -1039,7 +1039,7 @@ void func_8007C7E0_1648A0(void) {
 	func_8000C790_D390(D_800E6F00, D_8003BAE0_3C6E0, 0x10);
 	func_8007DAA8_165B68(D_800E6F00, 0x11, 0x7, 0, 0x10);
 	D_800E7328 = 0;
-	if (!(D_800E65A8 & 0x200)) {
+	if (!(interiorStateFlags & 0x200)) {
 		D_800E6A70 = D_80047948;
 	}
 }
@@ -1111,9 +1111,9 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 	s32 stackPad28;
 	f32 trig;
 
-	if (((s16)D_80052B34->unk1C <= 0) && (D_80052AD0 != 0))
+	if (((s16)D_80052B34->hitPoints <= 0) && (D_80052AD0 != 0))
 	{
-		D_800E65A8 |= 0x4000;
+		interiorStateFlags |= 0x4000;
 		func_80006DAC_79AC(0x96, 0);
 	}
 
@@ -1168,8 +1168,8 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 		{
 			if ((movementWord & 0x800) && (D_8009E8D8_186998 == 0))
 			{
-				movementWord = (s32)(((Unk80157600 *)D_800E6F00)->channels[0].unk8 - ((Unk80157600 *)D_800E6F00)->unk414);
-				deltaZ = (s32)(((Unk80157600 *)D_800E6F00)->channels[0].unk10 - ((Unk80157600 *)D_800E6F00)->unk418);
+				movementWord = (s32)(((Unk80157600 *)D_800E6F00)->channels[0].posX - ((Unk80157600 *)D_800E6F00)->unk414);
+				deltaZ = (s32)(((Unk80157600 *)D_800E6F00)->channels[0].posZ - ((Unk80157600 *)D_800E6F00)->unk418);
 				movementWord /= 4;
 				deltaZ /= 4;
 				trig = cosf(PLAYER_ANGLE_TO_RADIANS(arg0->unkE));
@@ -1190,8 +1190,8 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 				D_800E7340.z = sinf(PLAYER_ANGLE_TO_RADIANS(D_800E6A78.unkE)) * D_800A08F8_1889B8;
 				D_800E7340.x = cosf(PLAYER_ANGLE_TO_RADIANS(D_800E6A78.unkE)) * D_800A08F8_1889B8;
 			}
-			D_800E7314 = ((Unk80157600 *)D_800E6F00)->channels[0].unk8;
-			((Unk80157600 *)D_800E6F00)->unk418 = ((Unk80157600 *)D_800E6F00)->channels[0].unk10;
+			D_800E7314 = ((Unk80157600 *)D_800E6F00)->channels[0].posX;
+			((Unk80157600 *)D_800E6F00)->unk418 = ((Unk80157600 *)D_800E6F00)->channels[0].posZ;
 			if ((((Unk80157600 *)D_800E6F00)->unk40C == 8) ||
 				(((Unk80157600 *)D_800E6F00)->unk40C == 0x2D) ||
 				(((Unk80157600 *)D_800E6F00)->unk40C == 0x2E))
@@ -1237,9 +1237,9 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 			}
 		}
 
-		if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_L) != 0) && (func_80018A58_19658() == 0) && (D_800E65A8 == 1))
+		if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_L) != 0) && (func_80018A58_19658() == 0) && (interiorStateFlags == 1))
 		{
-			D_800E65A8 |= 0x40000;
+			interiorStateFlags |= 0x40000;
 		}
 	}
 }
@@ -1411,7 +1411,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			D_800E6A68 &= ~0x100;
 		}
 	}
-	if ((((Unk165E60AnimState *)D_800E6F00)->unk40C == 0x10) && (D_800E65A8 & 4)) {
+	if ((((Unk165E60AnimState *)D_800E6F00)->unk40C == 0x10) && (interiorStateFlags & 4)) {
 		func_8007A618_1626D8();
 	}
 }
@@ -1436,8 +1436,8 @@ void func_8007DAA8_165B68(void *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4) 
 	}
 	((Unk80157600 *)arg0)->unk414 = 0.0f;
 	((Unk80157600 *)arg0)->unk418 = 0.0f;
-	((Unk80157600 *)arg0)->channels[0].unk8 = 0.0f;
-	((Unk80157600 *)arg0)->channels[0].unk10 = 0.0f;
+	((Unk80157600 *)arg0)->channels[0].posX = 0.0f;
+	((Unk80157600 *)arg0)->channels[0].posZ = 0.0f;
 }
 
 // AI - Conditionally transition to a new animation (idle/walk/run)
@@ -1448,7 +1448,7 @@ void func_8007DB98_165C58(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 				func_8007DAA8_165B68(arg0, arg2, NULL, arg3, 0x10);
 			}
 		} else if (((Unk80157600 *)arg0)->unk40C < 0x12) {
-			if ((arg1 == 0x11) && ((s32)vehicleTypes[vehicleInstances[0].unk1A].hitPoints >> 2) >= (s32)vehicleInstances[0].unk1C) {
+			if ((arg1 == 0x11) && ((s32)vehicleTypes[vehicleInstances[0].typeIndex].hitPoints >> 2) >= (s32)vehicleInstances[0].hitPoints) {
 				arg1 = 2;
 			}
 			func_8007DAA8_165B68(arg0, arg1, NULL, 0.0f, 0x10);
@@ -1508,11 +1508,11 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 	s32 pad10;
 
 	speedScale = 1.0f;
-	flags = D_800E65A8;
+	flags = interiorStateFlags;
 
 	if (flags & 0x4000) {
 		hasSearchAnim = D_800E6A68 & 0x10;
-		if ((hasSearchAnim != 0x10) && (D_80052B34->unk1C <= 0)) {
+		if ((hasSearchAnim != 0x10) && (D_80052B34->hitPoints <= 0)) {
 			func_8007DAA8_165B68(D_800E6F00, D_800A06DC_18879C[D_800E6A6C], NULL, 0.0f, 0x10);
 			D_800E6A68 |= 0x10;
 			hasSearchAnim = D_800E6A68 & 0x10;
@@ -1623,9 +1623,9 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			cutsceneFrame++;
 			if (cutsceneFrame == D_800A05FC_1886BC[D_800E6A34].unk0) {
 				if ((D_800E6A34 == 6) || (D_800E6A34 == 7)) {
-					D_800E65A8 |= 0x100;
+					interiorStateFlags |= 0x100;
 				} else {
-					D_800E65A8 &= ~0x8000;
+					interiorStateFlags &= ~0x8000;
 					func_80081AA8_169B68();
 					D_800E6A70 = 0;
 					if (D_800E730C != 0x11) {
@@ -1671,7 +1671,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			if (D_800E730C != 0x10) {
 				func_8007DAA8_165B68(D_800E6F00, 0x10, NULL, 0.0f, 0x10);
 			}
-			D_800E65A8 = 0x80;
+			interiorStateFlags = 0x80;
 		}
 	} else if (flags & 0x40000) {
 		if (D_800E730C != 0x16) {
@@ -1681,8 +1681,8 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		if (((Unk8007F878_404 *)D_800E7304)->unkE50 == 0) {
 			func_8007DAA8_165B68(D_800E6F00, 0x11, NULL, 0.0f, 0x10);
 			func_8001A068_1AC68();
-			D_800E65A8 |= 0x1000;
-			D_800E65A8 &= ~0x40000;
+			interiorStateFlags |= 0x1000;
+			interiorStateFlags &= ~0x40000;
 		}
 	} else if ((flags & ~0x4102) == 1) {
 		exitStarted = 0;
@@ -1724,7 +1724,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 	anim = D_800E730C;
 	if ((anim == 2) && ((currentLevel != 4) || (buildingInteriorToLoadId != 0x20) || (func_8000726C_7E6C(2) != 0))) {
-		vehicleInstances[0].unk1C++;
+		vehicleInstances[0].hitPoints++;
 	}
 
 	func_8007DC80_165D40(arg0, (Unk80157600 *)D_800E6F00, speedScale);
@@ -1744,7 +1744,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 	}
 
-	prevFlags = D_800E65A8;
+	prevFlags = interiorStateFlags;
 }
 
 // AI - Unnamed padding between route state scalars and fade tables
@@ -1770,81 +1770,81 @@ void DrawPlayerShadow(void *arg0) {
 	temp_v0 = func_800717A8_159868();
 	temp_y = sp2C;
 	temp_a2 = sp2E - 0x14;
-	D_8005BB34->v.ob[0] = temp_a2;
-	D_8005BB34->v.ob[1] = temp_y;
+	vertexCursor->v.ob[0] = temp_a2;
+	vertexCursor->v.ob[1] = temp_y;
 	temp_a3 = sp2A - 0x14;
-	D_8005BB34->v.ob[2] = temp_a3;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x800;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = temp_v0;
-	D_8005BB34++;
+	vertexCursor->v.ob[2] = temp_a3;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x800;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = 0;
+	vertexCursor->v.cn[1] = 0;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = temp_v0;
+	vertexCursor++;
 	temp_t0 = sp2E + 0x14;
-	D_8005BB34->v.ob[0] = temp_t0;
-	D_8005BB34->v.ob[1] = temp_y;
-	D_8005BB34->v.ob[2] = temp_a3;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
+	vertexCursor->v.ob[0] = temp_t0;
+	vertexCursor->v.ob[1] = temp_y;
+	vertexCursor->v.ob[2] = temp_a3;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
 	new_var2 = 1;
-	D_8005BB34->v.tc[1] = 0x800;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[new_var2] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = temp_v0;
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = temp_t0;
-	D_8005BB34->v.ob[1] = temp_y;
+	vertexCursor->v.tc[1] = 0x800;
+	vertexCursor->v.cn[0] = 0;
+	vertexCursor->v.cn[new_var2] = 0;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = temp_v0;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = temp_t0;
+	vertexCursor->v.ob[1] = temp_y;
 	temp_t1 = sp2A + 0x14;
-	D_8005BB34->v.ob[2] = temp_t1;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = temp_v0;
-	D_8005BB34++;
-	D_8005BB34->v.ob[0] = temp_a2;
-	D_8005BB34->v.ob[1] = temp_y;
-	D_8005BB34->v.ob[2] = temp_t1;
-	D_8005BB34->v.flag = 0;
-	D_8005BB34->v.tc[0] = 0x800;
-	D_8005BB34->v.tc[1] = 0;
-	D_8005BB34->v.cn[0] = 0;
-	D_8005BB34->v.cn[1] = 0;
-	D_8005BB34->v.cn[2] = 0;
-	D_8005BB34->v.cn[3] = temp_v0;
-	D_8005BB34++;
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH | G_FOG);
-	new_var3 = D_8005BB2C++;
+	vertexCursor->v.ob[2] = temp_t1;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = 0;
+	vertexCursor->v.cn[1] = 0;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = temp_v0;
+	vertexCursor++;
+	vertexCursor->v.ob[0] = temp_a2;
+	vertexCursor->v.ob[1] = temp_y;
+	vertexCursor->v.ob[2] = temp_t1;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0x800;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = 0;
+	vertexCursor->v.cn[1] = 0;
+	vertexCursor->v.cn[2] = 0;
+	vertexCursor->v.cn[3] = temp_v0;
+	vertexCursor++;
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH | G_FOG);
+	new_var3 = displayListCursor++;
 	do { } while (0);
 	gDPSetRenderMode(new_var3, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
 	new_var = 0;
-	gDPSetCombineLERP(D_8005BB2C++, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, new_var, G_TX_RENDERTILE, G_ON);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	gDPLoadSync(D_8005BB2C++);
-	gDPSetTextureImage(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 1, &D_8009CE60_184F20);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_WRAP, 5, G_TX_NOLOD, G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPLoadSync(D_8005BB2C++);
-	gDPLoadBlock(D_8005BB2C++, G_TX_LOADTILE, 0, 0, 0x1FF, 0x200);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetTile(D_8005BB2C++, G_IM_FMT_I, G_IM_SIZ_8b, 4, 0, G_TX_RENDERTILE, 0, G_TX_WRAP, 5, G_TX_NOLOD, G_TX_WRAP, 5, G_TX_NOLOD);
-	gDPSetTileSize(D_8005BB2C++, 0, 0, 0, 0x7C, 0x7C);
-	gSPVertex(D_8005BB2C++, K0_TO_PHYS(D_8005BB34 - 4), 4, 0);
-	gSP1Quadrangle(D_8005BB2C++, 0, 1, 2, 3, 0);
-	gDPPipeSync(D_8005BB2C++);
-	gSPSetGeometryMode(D_8005BB2C++, G_CULL_BACK);
+	gDPSetCombineLERP(displayListCursor++, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, new_var, G_TX_RENDERTILE, G_ON);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gDPLoadSync(displayListCursor++);
+	gDPSetTextureImage(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, &D_8009CE60_184F20);
+	gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_WRAP, 5, G_TX_NOLOD, G_TX_WRAP, 5, G_TX_NOLOD);
+	gDPLoadSync(displayListCursor++);
+	gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 0x1FF, 0x200);
+	gDPPipeSync(displayListCursor++);
+	gDPSetTile(displayListCursor++, G_IM_FMT_I, G_IM_SIZ_8b, 4, 0, G_TX_RENDERTILE, 0, G_TX_WRAP, 5, G_TX_NOLOD, G_TX_WRAP, 5, G_TX_NOLOD);
+	gDPSetTileSize(displayListCursor++, 0, 0, 0, 0x7C, 0x7C);
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
+	gSP1Quadrangle(displayListCursor++, 0, 1, 2, 3, 0);
+	gDPPipeSync(displayListCursor++);
+	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 	{
-		Gfx *gfx = D_8005BB2C++;
+		Gfx *gfx = displayListCursor++;
 		gDPSetRenderMode(gfx, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	}
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 }
 
 // US func_8007EFD4_167094
@@ -1857,14 +1857,14 @@ void DrawPlayer(VehicleInstance *arg0) {
 	f32 unusedScaleFactors[6] = {0.8f, 0.7f, 0.6f, 0.4f, 0.2f, 0.0f};
 	static s32 renderScaleIndex = 0;
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	gSPDisplayList(D_8005BB2C++, &D_80031200);
-	if (D_80052B34->unk20 & 0x2000) {
-		gDPSetFogColor(D_8005BB2C++, 0xFF, 0xFF, 0xFF, 0xFF);
-		gSPFogPosition(D_8005BB2C++, 0, 100);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, &D_80031200);
+	if (D_80052B34->flags & 0x2000) {
+		gDPSetFogColor(displayListCursor++, 0xFF, 0xFF, 0xFF, 0xFF);
+		gSPFogPosition(displayListCursor++, 0, 100);
 		osSyncPrintf("ouch\n");
 	} else {
-		gSPFogPosition(D_8005BB2C++, 995, 1000);
+		gSPFogPosition(displayListCursor++, 995, 1000);
 	}
 	position.unk0 = (s32) ((f64) (arg0->unk4C - 96.0f) + 0.5);
 	position.unk2 = (s32) ((f64) arg0->unk50 + 0.5);
@@ -1874,51 +1874,51 @@ void DrawPlayer(VehicleInstance *arg0) {
 	scale.unk0 = 0x40;
 	scale.unk2 = 0x40;
 	scale.unk4 = 0x40;
-	func_800039D0_45D0(&position, &rotation, &scale, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	func_800039D0_45D0(&position, &rotation, &scale, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	translation.x = 0;
 	translation.z = 0;
-	translation.y = (s32) (((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unkC * 65536.0f);
+	translation.y = (s32) (((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].posY * 65536.0f);
 	rotation.unk0 = ((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk2 * 8;
 	rotation.unk2 = ((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk4 * 8;
 	rotation.unk4 = ((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk0 * 8;
-	func_8000C81C_D41C(&translation.x, &rotation.unk0, NULL, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
-	gSPSegment(D_8005BB2C++, 0x06, func_80012000_12C00(D_8009D260_185320[D_800E6A70]));
+	func_8000C81C_D41C(&translation.x, &rotation.unk0, NULL, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
+	gSPSegment(displayListCursor++, 0x06, func_80012000_12C00(D_8009D260_185320[D_800E6A70]));
 	func_8000CC3C_D83C(D_800E6F00, 0x10);
 	switch (((Unk8007F878_D6AD8 *)D_800E6F00)->unk40C) {
 	case 4:
-		if ((((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk18 >= 7) && (renderScaleIndex < 6)) {
+		if ((((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].keyframeIndex >= 7) && (renderScaleIndex < 6)) {
 			scale.unk0 = scale.unk2 = scale.unk4 = (s32) (scaleFactors[renderScaleIndex] * 256.0f) & 0xFFFF;
-			func_800039D0_45D0(NULL, NULL, &scale, D_8005BB38++);
+			func_800039D0_45D0(NULL, NULL, &scale, matrixCursor++);
 			renderScaleIndex++;
 			if (scale.unk0 == 0) {
 				D_800E6A70 = 0;
 			}
 		} else {
-			func_800039D0_45D0(NULL, NULL, NULL, D_8005BB38++);
+			func_800039D0_45D0(NULL, NULL, NULL, matrixCursor++);
 		}
 		break;
 	case 5:
-		if ((((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk18 >= 0xE) && (renderScaleIndex < 6)) {
+		if ((((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].keyframeIndex >= 0xE) && (renderScaleIndex < 6)) {
 			scale.unk0 = scale.unk2 = scale.unk4 = (s32) (scaleFactors[renderScaleIndex] * 256.0f) & 0xFFFF;
-			func_800039D0_45D0(NULL, NULL, &scale, D_8005BB38++);
+			func_800039D0_45D0(NULL, NULL, &scale, matrixCursor++);
 			renderScaleIndex++;
 			if (scale.unk0 == 0) {
 				D_800E6A70 = 0;
 			}
 		} else {
-			func_800039D0_45D0(NULL, NULL, NULL, D_8005BB38++);
+			func_800039D0_45D0(NULL, NULL, NULL, matrixCursor++);
 			renderScaleIndex = 0;
 		}
 		break;
 	default:
-		if (D_800E65A8 & 0x8000) {
+		if (interiorStateFlags & 0x8000) {
 			u16 fixedScale = (s32)(256.0f * D_800E6A38) & 0xFFFF;
 			scale.unk4 = fixedScale;
-			arg0 = (VehicleInstance *)D_8005BB38;
-			D_8005BB38 = &((Mtx *)arg0)[1];
+			arg0 = (VehicleInstance *)matrixCursor;
+			matrixCursor = &((Mtx *)arg0)[1];
 			scale.unk2 = fixedScale;
 			scale.unk0 = fixedScale & 0xFFFF;
 			func_800039D0_45D0(NULL, NULL, &scale, (Mtx *)arg0);
@@ -1926,19 +1926,19 @@ void DrawPlayer(VehicleInstance *arg0) {
 			scale.unk2 = 0;
 			scale.unk0 = 0;
 			scale.unk4 = 0;
-			func_800039D0_45D0(NULL, NULL, &scale, D_8005BB38++);
+			func_800039D0_45D0(NULL, NULL, &scale, matrixCursor++);
 		}
 		break;
 	}
-	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(&D_10031E0));
-	gSPDisplayList(D_8005BB2C++, &D_80031230);
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
-	if (D_80052B34->unk20 & 0x2000) {
-		D_80052B34->unk20 &= 0xDFFF;
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_10031E0));
+	gSPDisplayList(displayListCursor++, &D_80031230);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+	if (D_80052B34->flags & 0x2000) {
+		D_80052B34->flags &= 0xDFFF;
 	}
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_80031120_31D20), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031120_31D20), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 
 // Initialized data following the player render scale counter.
@@ -2521,7 +2521,7 @@ void func_8007F778_167838(void) {
 		temp_v1 = D_800E6AD8.unk426;
 		temp_t0 = D_800E6AD8.unk425;
 		if (((Unk8007F878_404 *)D_800E6AD8.unk404)->unkE50 == 0) {
-			if (!((currentLevel == LEVEL_COMET) && (temp_v1 == 4) && (temp_t0 == 0) && (D_800E65A8 & 0x100))) {
+			if (!((currentLevel == LEVEL_COMET) && (temp_v1 == 4) && (temp_t0 == 0) && (interiorStateFlags & 0x100))) {
 				temp_v0 = &D_8009E4C8_186588[temp_v1][temp_t0];
 				func_8007DAA8_165B68(&D_800E6AD8, temp_v0->unk8, NULL, 0.0f, temp_v0->unkC);
 			}
@@ -2548,7 +2548,7 @@ void func_8007F878_167938(void) {
 	if (temp->unkE50 == 0) {
 		return;
 	}
-	if (D_800E6AD8.channels[0].unk18 == 0) {
+	if (D_800E6AD8.channels[0].keyframeIndex == 0) {
 		return;
 	}
 
@@ -2577,28 +2577,28 @@ void DrawNpc(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
 	scale.unk0 = 0x40;
 	scale.unk2 = 0x40;
 	scale.unk4 = 0x40;
-	func_8000C81C_D41C(&position.x, &rotation.unk0, &scale.unk0, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	func_8000C81C_D41C(&position.x, &rotation.unk0, &scale.unk0, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 	if ((D_800E6AD8.unk426 == 4) && (D_800E6AD8.unk425 == 0))
 	{
-		translation.x = (s32)(D_800E6AD8.channels[0].unk8 * 65536.0f);
-		translation.y = (s32)(D_800E6AD8.channels[0].unkC * 65536.0f);
-		translation.z = (s32)(D_800E6AD8.channels[0].unk10 * 65536.0f);
+		translation.x = (s32)(D_800E6AD8.channels[0].posX * 65536.0f);
+		translation.y = (s32)(D_800E6AD8.channels[0].posY * 65536.0f);
+		translation.z = (s32)(D_800E6AD8.channels[0].posZ * 65536.0f);
 	}
 	else
 	{
 		translation.y = 0;
-		translation.x = (s32)(D_800E6AD8.channels[0].unk8 * 65536.0f);
-		translation.z = (s32)(D_800E6AD8.channels[0].unk10 * 65536.0f);
+		translation.x = (s32)(D_800E6AD8.channels[0].posX * 65536.0f);
+		translation.z = (s32)(D_800E6AD8.channels[0].posZ * 65536.0f);
 	}
 	rotation.unk0 = D_800E6AD8.channels[0].unk2 * 8;
 	rotation.unk2 = D_800E6AD8.channels[0].unk4 * 8;
 	rotation.unk4 = D_800E6AD8.channels[0].unk0 * 8;
-	func_8000C81C_D41C(&translation.x, &rotation.unk0, NULL, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-	gSPSegment(D_8005BB2C++, 0x07, K0_TO_PHYS(D_8005BB38));
+	func_8000C81C_D41C(&translation.x, &rotation.unk0, NULL, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
 	func_8000CC3C_D83C(D_800E6AD8.channels, D_8009E4C8_186588[category][model].unkC);
-	gSPDisplayList(D_8005BB2C++, K0_TO_PHYS(D_8009E4C8_186588[category][model].unk0));
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_8009E4C8_186588[category][model].unk0));
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }

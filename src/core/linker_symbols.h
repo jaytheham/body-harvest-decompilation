@@ -32,7 +32,7 @@ extern s16 D_80047948; // Current selected weapon slot?
 extern s16 D_8004794A;
 extern u8 D_8004794C;
 extern s16 D_8004794E;
-extern s16 D_80047950; // AI - cameraViewYaw: the direction the camera looks in, read by the terrain and object culls (measured)
+extern s16 cameraViewYaw; // AI - cameraViewYaw: the direction the camera looks in, read by the terrain and object culls (measured) (US D_80047950) (src: TRACE, high)
 extern f32 D_80047954;
 extern f32 D_80047958;
 extern f32 D_8004795C;
@@ -51,8 +51,8 @@ extern s32 D_80047F88;
 extern s32 D_80047F8C;
 extern Level currentLevel; // 80047f90
 extern u8 D_80047F93;
-extern s32 D_80047F94; // Current stage of level?
-extern s32 D_80047F98; // beacon states - how many save beacons have been deployed
+extern s32 currentShieldWallIndex; // Current stage of level? (US D_80047F94) (src: GUESS, medium)
+extern s32 beaconsDeployed; // beacon states - how many save beacons have been deployed (US D_80047F98) (src: TRACE, high)
 extern s32 D_80047F9C; // WarpPointNumber
 extern s32 D_80047FA0; // stage of level
 extern u8 D_80047FA8[6]; /* save data bytes */
@@ -88,8 +88,8 @@ extern AlienInstance alienInstances[0xFF]; // 0x80048198
 extern s32 D_8004D148; // is Snared cheat disabled
 extern s32 D_8004D14C; // AI - Mission active/completion flag (set to 0x73 on complete)
 extern s32 D_8004D150; // AI - Mission completed set bitmask/pointer
-extern s32 D_8004D154; // AI - Mission failure set bitmask/pointer
-extern s32 D_8004D158; // AI - Mission success set bitmask/pointer
+extern s32 missionCompleteSet; // AI - Mission failure set bitmask/pointer (US D_8004D154) (src: EXE, high)
+extern s32 missionFailSet; // AI - Mission success set bitmask/pointer (US D_8004D158) (src: EXE, high)
 extern u8 D_8004D160[]; // AI - Mission character/actor ID pairs [id, spawnedInstance]
 extern u8 D_8004D17E; // AI - Mission random object count
 extern MissionCommand D_8004D180[]; // AI - Selected random object entries (3-byte each, max 16)
@@ -140,9 +140,9 @@ extern u8 D_80052A7C[];
 extern s32 D_80052A88;
 extern s32 D_80052A8C;
 extern u32 D_80052A90; // millseconds played in current level
-extern D_801FEA30_Row *D_80052A94; // AI - Pointer to the center cell [0x80][0x80] of the terrain tile grid.
+extern D_801FEA30_Row *terrainHeightmap; // AI - Pointer to the center cell [0x80][0x80] of the terrain tile grid. (US D_80052A94) (src: GUESS, medium)
 extern Unk80052A98 D_80052A98[]; // LevelStats
-extern s16 D_80052AC8;
+extern s16 transitionRequest; // (US D_80052AC8) (src: GUESS, medium)
 extern u8 D_80052ACA; // GamePhase
 extern u8 D_80052ACB; // Rendering Flags? 1=Shadows 2=Objects
 extern u8 D_80052ACC; // Force 30/25 FPS max (NTSC/PAL)
@@ -151,7 +151,7 @@ typedef enum D_80052ACDFlags {
 	D_80052ACD_FLAG_CHEAT_SNUFFLE = 4,
 	D_80052ACD_FLAG_EASY_MODE = 0x40,
 } D_80052ACDFlags;
-extern u8 D_80052ACD; // Bitflags. See D_80052ACDFlags.
+extern u8 gameInfoFlags; // Bitflags. See D_80052ACDFlags. (US D_80052ACD) (src: EXE, high)
 extern s32 D_80052AD0;
 extern s32 D_80052AD4;
 extern s32 D_80052AD8;
@@ -168,8 +168,8 @@ extern VehicleInstance *D_80052B34_Read;
 #define D_80052B34_MapScan (*(VehicleInstance *volatile *)0x80052B64)
 #endif
 extern VehicleInstance* D_80052B34; // Ptr to active vehicle instance
-extern s32 D_80052B38; // CPU frame preparation time: elapsed time from the scheduler starting a frame until the gameplay thread signals that its work is complete, before graphics-task submission.
-extern s32 D_80052B3C; // Graphics-task completion latency: elapsed time from just after graphics-task submission until the scheduler receives its completion message.
+extern s32 cpuFramePrepTime; // CPU frame preparation time: elapsed time from the scheduler starting a frame until the gameplay thread signals that its work is complete, before graphics-task submission. (US D_80052B38) (src: GUESS, medium)
+extern s32 gfxTaskLatency; // Graphics-task completion latency: elapsed time from just after graphics-task submission until the scheduler receives its completion message. (US D_80052B3C) (src: GUESS, medium)
 extern Unk80052B40 D_80052B40;
 extern s16 D_80052B40_HudX;
 extern s16 D_80052B42; // Alias of D_80052B40.unk2.
@@ -196,10 +196,10 @@ extern s32 D_80053C8C;
 extern s16 D_80059CD0;
 extern u8* D_8005BB20;
 extern s32 D_8005BB24;
-extern Gfx *D_8005BB2C;
+extern Gfx *displayListCursor; // (US D_8005BB2C) (src: GUESS, high)
 extern Gfx *D_8005BB30;
-extern Vtx *D_8005BB34;
-extern Mtx *D_8005BB38;
+extern Vtx *vertexCursor; // (US D_8005BB34) (src: GUESS, high)
+extern Mtx *matrixCursor; // (US D_8005BB38) (src: GUESS, high)
 extern s32 D_8005BB3C;
 extern s32 D_8005BB48[]; // ptr to framebuffer A
 extern s32 D_8005BB54;
@@ -215,10 +215,10 @@ extern OSMesgQueue D_80067F88;
 extern OSMesg D_80068038;
 extern s16 D_80068078;
 extern s32 D_80068080;
-extern s32 D_80068084;
+extern s32 displayWidth; // (US D_80068084) (src: GUESS, high)
 extern s32 D_80068084_TextRead;
-extern s32 D_80068088;
-extern OSSched D_800680A0;
+extern s32 screenHeight; // (US D_80068088) (src: GUESS, high)
+extern OSSched scheduler; // (US D_800680A0) (src: GUESS, high)
 extern s32 D_8006832C;
 extern OSIoMesg D_8006A330[];
 extern OSMesgQueue D_8006A8B0;
@@ -226,7 +226,7 @@ extern OSMesgQueue D_8006A8D0;
 extern OSMesgQueue D_8006A8F0;
 extern s32 D_8006AA6C;
 extern s32 D_8006AA70;
-extern Unk8006AA80Node *D_8006AAC8;
+extern SoundNode *D_8006AAC8;
 extern ALCSeq *D_8006AB28;
 extern s32 D_8006AB38;
 extern s32 D_8006AB88;

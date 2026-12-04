@@ -35,7 +35,7 @@ Unk_8013D91C D_8013D91C[6] = {
 
 // AI - Clear global if flag match
 void func_800A92E0_B8290(u8 arg0, s32 arg1) {
-	if ((alienInstances[arg0].unk20 & arg1) == arg1) {
+	if ((alienInstances[arg0].flags & arg1) == arg1) {
 		D_80140AC4_14FA74 = 0;
 	}
 }
@@ -61,9 +61,9 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u8 parentIndex;
 	AlienInstance *parent;
 
-	parentIndex = alienInstances[arg0].unk25;
+	parentIndex = alienInstances[arg0].parentIndex;
 	parent = &alienInstances[parentIndex];
-	if ((parent->unk20 << 11) < 0) {
+	if ((parent->flags << 11) < 0) {
 		func_80088760_97710(&alienInstances[arg0]);
 	}
 
@@ -74,7 +74,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	alienInstances[arg0].unk0 = parent->unk0;
 	alienInstances[arg0].unk2 = parent->unk2;
 	alienInstances[arg0].unk4 = parent->unk4;
-	alienInstances[arg0].unkE = parent->unkE;
+	alienInstances[arg0].direction = parent->direction;
 	alienInstances[arg0].unk6 = rotX;
 	alienInstances[arg0].unkA = temp;
 	alienInstances[arg0].unk8 = rotY;
@@ -110,14 +110,14 @@ void func_800A9738_B86E8(u8 arg0, s32 arg1)
 {
 	AlienInstance *a;
 	s32 i, idx;
-	alienInstances[arg0].unk20 |= arg1;
-	a = &alienInstances[alienInstances[arg0].unk25];
+	alienInstances[arg0].flags |= arg1;
+	a = &alienInstances[alienInstances[arg0].parentIndex];
 	for (i = 0; i < 4; i++)
 	{
 		idx = a->alienIds[i];
 		if (alienInstances[idx].typeIndex != 0)
 		{
-			alienInstances[idx].unk20 |= arg1;
+			alienInstances[idx].flags |= arg1;
 		}
 	}
 }
@@ -127,14 +127,14 @@ void func_800A9820_B87D0(u8 arg0, s32 arg1)
 {
 	AlienInstance *a;
 	s32 i, idx;
-	alienInstances[arg0].unk20 &= ~arg1;
-	a = &alienInstances[alienInstances[arg0].unk25];
+	alienInstances[arg0].flags &= ~arg1;
+	a = &alienInstances[alienInstances[arg0].parentIndex];
 	for (i = 0; i < 4; i++)
 	{
 		idx = a->alienIds[i];
 		if (alienInstances[idx].typeIndex != 0)
 		{
-			alienInstances[idx].unk20 &= ~arg1;
+			alienInstances[idx].flags &= ~arg1;
 		}
 	}
 }
@@ -151,7 +151,7 @@ void func_800A9908_B88B8(u8 arg0, s32 arg1) {
 	sp38[2] = D_8014DD50[sp38[0]].unkD;
 	sp38[3] = D_8014DD50[sp38[2]].unkC;
 	if (func_80081F18_90EC8(arg0, 4, 3, sp38, arg1) == 3) {
-		alienInstances[arg0].unk36 = 0;
+		alienInstances[arg0].animCounter = 0;
 	}
 }
 
@@ -161,7 +161,7 @@ void func_800A99B8_B8968(u8 arg0)
 	int new_var;
 	int new_var2;
 	s16 step;
-	step = alienTypes[alienInstances[arg0].typeIndex].unk42;
+	step = alienTypes[alienInstances[arg0].typeIndex].turnRate;
 	new_var = D_80052B34->unk0 - alienInstances[arg0].unk0;
 	new_var2 = D_80052B34->unk4 - alienInstances[arg0].unk4;
 	new_var = func_80003824_4424(new_var, new_var2);
@@ -182,7 +182,7 @@ s32 func_800A9A90_B8A40(u8 arg0, s32 arg1, f32 arg2) {
 	AlienInstance *parent;
 
 	typeIndex = alienInstances[arg0].typeIndex;
-	parent = &alienInstances[alienInstances[arg0].unk25];
+	parent = &alienInstances[alienInstances[arg0].parentIndex];
 
 	if ((u32)D_80052A8C % 100 == 0) {
 		hpDelta = D_8013D8D8_14C888[0] - alienInstances[arg0].hitPoints;
@@ -211,11 +211,11 @@ s32 func_800A9A90_B8A40(u8 arg0, s32 arg1, f32 arg2) {
 // AI - Clear teleport flags callback
 void func_800A9DC0_B8D70(func_800A9DC0_B8D70_arg *arg0) {
 	s32 idx = arg0->unk8;
-	AlienInstance *temp2 = &alienInstances[alienInstances[idx].unk25];
+	AlienInstance *temp2 = &alienInstances[alienInstances[idx].parentIndex];
 	AlienInstance *temp = &alienInstances[idx];
 	
-	temp2->unk20 &= ~ALIEN_FLAG_UNKH;
-	temp->unk20 &= ~(ALIEN_FLAG_UNKO | ALIEN_FLAG_INVINCIBLE);
+	temp2->flags &= ~ALIEN_FLAG_UNKH;
+	temp->flags &= ~(ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_INVINCIBLE);
 }
 
 // AI - Teleport alien to position
@@ -234,10 +234,10 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	alien->unk0 = x;
 	alien->unk4 = z;
 	alien->unk2 += 0x8000;
-	alien->unk20 |= ALIEN_FLAG_UNKO;
-	if (alien->unk20 & ALIEN_FLAG_UNKK)
+	alien->flags |= ALIEN_FLAG_NO_TERRAIN_SNAP;
+	if (alien->flags & ALIEN_FLAG_WALKER_SLOT)
 	{
-		temp = alien->unk20 & 7;
+		temp = alien->flags & 7;
 		func_800F2D48_101CF8(temp, x, z);
 	}
 	arg0->unk4 += 9;
@@ -245,7 +245,7 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	AddTrigger(arg0);
 	a1 = D_80052B34->unk0 - alien->unk0;
 	a2 = D_80052B34->unk4 - alien->unk4;
-	alien->unkE = func_80003824_4424(a1, a2);
+	alien->direction = func_80003824_4424(a1, a2);
 }
 
 // AI - Detect stuck and teleport
@@ -266,8 +266,8 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 	s32 effectY;
 
 	alien = &alienInstances[arg0];
-	parentIndex = alien->unk25;
-	if (!(alienInstances[parentIndex].unk20 & ALIEN_FLAG_UNKH)) {
+	parentIndex = alien->parentIndex;
+	if (!(alienInstances[parentIndex].flags & ALIEN_FLAG_UNKH)) {
 
 		x = alien->unk0;
 		z = alien->unk4;
@@ -284,7 +284,7 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 
 		sqrtf((f32)((absDx * absDx) + (lateral * lateral)));
 
-		if (alien->unk12 >= 0) {
+		if (alien->speed >= 0) {
 			absDx = (s32)(((f32)sins((u16)(alien->unk6 - 0x4000)) / 32768.0) * 256.0);
 			lateral = (s32)(((f32)coss((u16)(alien->unk6 - 0x4000)) / 32768.0) * -256.0);
 		} else {
@@ -294,15 +294,15 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 
 		terrainHeight = func_800B84D0_C7480(alien->unk0 - absDx, alien->unk4 - lateral) >> 8;
 		if (terrainHeight > ((func_800B84D0_C7480(alien->unk0, alien->unk4) >> 8) + 5)) {
-			alienInstances[parentIndex].unk20 |= ALIEN_FLAG_UNKH;
-			alien->unk12 = 0;
+			alienInstances[parentIndex].flags |= ALIEN_FLAG_UNKH;
+			alien->speed = 0;
 			if (1) {
-				alien->unk20 |= ALIEN_FLAG_INVINCIBLE;
+				alien->flags |= ALIEN_FLAG_INVINCIBLE;
 
 				callback.unk1 = rndX >> 8;
 				callback.unk2 = rndZ >> 8;
 				callback.unk8 = arg0;
-				callback.unk0 = 2;
+				callback.triggerType = 2;
 				callback.unk4 = D_8014F820 + 8;
 				callback.unkC = func_800A9E1C_B8DCC;
 				AddTrigger(&callback);
@@ -312,7 +312,7 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 
 			x = (s16)rndX;
 			z = (s16)rndZ;
-			effectY = func_800B84D0_C7480(x, z) >> (alienTypes[27].unk58 + 8);
+			effectY = func_800B84D0_C7480(x, z) >> (alienTypes[27].bodyHeight + 8);
 			func_800CF80C_DE7BC(x, effectY, z, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 2);
 			return 1;
 		}

@@ -370,7 +370,7 @@ void func_8008BAA0_173B60(void) {
 	D_800FCF26 = 0x80;
 	D_800FCF28 = -1;
 	D_800FCA80 = 0;
-	D_800FCA84 = 0;
+	interiorMenuJustOpened = 0;
 	D_800FCF3C = (s32) D_8004816A;
 	D_800FCF40 = -1;
 }
@@ -409,9 +409,9 @@ void func_8008BB5C_173C1C(void) {
 
 // AI - Load and draw a 16x16 grayscale texture tile from the font/icon atlas
 void func_8008BB6C_173C2C(u8 arg0, u8 arg1) {
-	gDPLoadTextureBlock_4b(D_8005BB2C++, K0_TO_PHYS(D_1009C70 + (arg1 << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(D_8005BB2C++, (s32)arg0 * 4, 0x318, (arg0 + 0xB) << 2, 0x344, G_TX_RENDERTILE, 0, 0, 0x0600, 0x0600);
-	gDPPipeSync(D_8005BB2C++);
+	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1009C70 + (arg1 << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+	gSPTextureRectangle(displayListCursor++, (s32)arg0 * 4, 0x318, (arg0 + 0xB) << 2, 0x344, G_TX_RENDERTILE, 0, 0, 0x0600, 0x0600);
+	gDPPipeSync(displayListCursor++);
 }
 
 // Render a HUD bar with an optional icon overlay
@@ -422,26 +422,26 @@ void func_8008BD18_173DD8(s16 arg0, s16 arg1, f32 arg2, s32 arg3, void *arg4, s3
 	Vtx *vtx1;
 	Vtx *vtx2;
 	Vtx *vtx3;
-	D_8005BB34++;
-	D_8005BB34++;
-	D_8005BB34++;
-	D_8005BB34++;
+	vertexCursor++;
+	vertexCursor++;
+	vertexCursor++;
+	vertexCursor++;
 
-	gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x3C, 0x50, 0x78, 0xC8);
+	gDPSetPrimColor(displayListCursor++, 0, 0, 0x3C, 0x50, 0x78, 0xC8);
 
 	if (func_80004498_5098(arg2) == 0) {
 		arg2 = 0.0f;
 	}
 
-	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 
-	gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 
-	gDPPipeSync(D_8005BB2C++);
+	gDPPipeSync(displayListCursor++);
 
 	if (arg3 != 0) {
 		scrollOffset = D_800FCF22;
@@ -456,18 +456,18 @@ void func_8008BD18_173DD8(s16 arg0, s16 arg1, f32 arg2, s32 arg3, void *arg4, s3
 	D_80052B50.unk2 = 0x100;
 	D_80052B50.unk4 = 0;
 
-	func_800039D0_45D0(&D_80052B40, 0, &D_80052B50, D_8005BB38);
+	func_800039D0_45D0(&D_80052B40, 0, &D_80052B50, matrixCursor);
 
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 	arg0 += 7;
 	func_800092B8_9EB8(((arg0 - arg8) - 0xF) << 2, (arg1 + scrollOffset - 8) << 2, (arg0 + 4) << 2, (arg1 + scrollOffset + 6) << 2, 3);
 
 	if (arg5 != 0) {
-		vtx0 = D_8005BB34++;
-		vtx1 = D_8005BB34++;
-		vtx2 = D_8005BB34++;
-		vtx3 = D_8005BB34++;
+		vtx0 = vertexCursor++;
+		vtx1 = vertexCursor++;
+		vtx2 = vertexCursor++;
+		vtx3 = vertexCursor++;
 
 		vtx0->v.ob[0] = vtx3->v.ob[0] = arg0 - 0x2F;
 
@@ -516,34 +516,34 @@ void func_8008BD18_173DD8(s16 arg0, s16 arg1, f32 arg2, s32 arg3, void *arg4, s3
 			vtx2->v.tc[0] = vtx1->v.tc[0] = (D_80047716 << 0xA) * arg2;
 		}
 
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 
-		gDPSetRenderMode(D_8005BB2C++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
 
-		gDPLoadTextureBlock(D_8005BB2C++, D_800A41B0_18C270.texture, G_IM_FMT_IA, G_IM_SIZ_8b, 8, 8, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 3, G_TX_NOLOD, G_TX_NOLOD);
+		gDPLoadTextureBlock(displayListCursor++, D_800A41B0_18C270.texture, G_IM_FMT_IA, G_IM_SIZ_8b, 8, 8, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 3, G_TX_NOLOD, G_TX_NOLOD);
 
-		gDPSetTextureFilter(D_8005BB2C++, G_TF_POINT);
+		gDPSetTextureFilter(displayListCursor++, G_TF_POINT);
 
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADEDECALA, G_CC_SHADEDECALA);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADEDECALA, G_CC_SHADEDECALA);
 
-		gSPClearGeometryMode(D_8005BB2C++, G_CULL_BACK);
+		gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
 
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
+		gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
 
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
 
-		gSP1Quadrangle(D_8005BB2C++, 0, 1, 2, 3, 0);
+		gSP1Quadrangle(displayListCursor++, 0, 1, 2, 3, 0);
 
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
 
-		gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
+		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 	}
 	// Draw an icon overlay on top of the bar if a texture pointer is provided
 	if (arg4 != 0) {
-		vtx3 = D_8005BB34++;
-		vtx2 = D_8005BB34++;
-		vtx0 = D_8005BB34++;
-		vtx1 = D_8005BB34++;
+		vtx3 = vertexCursor++;
+		vtx2 = vertexCursor++;
+		vtx0 = vertexCursor++;
+		vtx1 = vertexCursor++;
 
 		vtx0->v.ob[0] = vtx3->v.ob[0] = arg0 - 0x30;
 		vtx1->v.ob[0] = vtx2->v.ob[0] = arg0 - 0x42;
@@ -567,33 +567,33 @@ void func_8008BD18_173DD8(s16 arg0, s16 arg1, f32 arg2, s32 arg3, void *arg4, s3
 			vtx0->v.cn[2] = vtx1->v.cn[2] = vtx3->v.cn[2] = vtx2->v.cn[2] =
 				vtx0->v.cn[1] = vtx1->v.cn[1] = vtx3->v.cn[1] = vtx2->v.cn[1] =
 				0xFF + ((u32)arg6 - (u32)arg6);
-			if (D_8005BB2C != NULL) {}
+			if (displayListCursor != NULL) {}
 		} while (0);
 
-		gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 
-		gDPSetTextureFilter(D_8005BB2C++, G_TF_BILERP);
+		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
-		gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
+		gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 
-		gDPLoadTextureBlock(D_8005BB2C++, arg4, G_IM_FMT_IA, G_IM_SIZ_8b, 24, 24, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPLoadTextureBlock(displayListCursor++, arg4, G_IM_FMT_IA, G_IM_SIZ_8b, 24, 24, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-		gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
+		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
 
-		gSPVertex(D_8005BB2C++, K0_TO_PHYS(&D_8005BB34[-4]), 4, 0);
+		gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-4]), 4, 0);
 
-		gSP2Triangles(D_8005BB2C++, 0, 1, 2, 0, 3, 1, 2, 0);
+		gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 3, 1, 2, 0);
 
-		gDPPipeSync(D_8005BB2C++);
+		gDPPipeSync(displayListCursor++);
 
-		gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
+		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 
-		gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 	}
 
-	gSPPopMatrix(D_8005BB2C++, G_MTX_MODELVIEW);
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
 // Main HUD renderer: projection, scrolling, health bars, and status text
@@ -601,16 +601,16 @@ void func_8008C8A4_174964(void) {
 	s32 yOffset;
 	s16 steps;
 
-	guOrtho(&D_800FCAD8, 0.0f, (f32) D_80068084, (f32) D_80068088, 0.0f, -1000.0f, 1000.0f, 1.0f);
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-	gDPSetCycleType(D_8005BB2C++, G_CYC_1CYCLE);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_PERSP);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
-	func_800039D0_45D0(0, 0, 0, D_8005BB38);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(D_8005BB38++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	guOrtho(&D_800FCAD8, 0.0f, (f32) displayWidth, (f32) screenHeight, 0.0f, -1000.0f, 1000.0f, 1.0f);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	func_800039D0_45D0(0, 0, 0, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 	if (D_800FCF24 != 0) {
 		D_800FCF22 += D_800FCF24;
@@ -639,10 +639,10 @@ void func_8008C8A4_174964(void) {
 	if (D_800FCF26 != 0x80) {
 		yOffset = (currentLevel == 5) ? 0 : -0x14;
 
-		if (D_80052B34->unk1C > 0) {
-			func_8008BD18_173DD8(0x50, (D_80068088 + yOffset) - 0x1E, (f32) vehicleInstances->unk1C / (f32)(u32)vehicleTypes[vehicleInstances->unk1A].hitPoints, 0, &D_8025F540, 1, 0, D_800FCF44, 0x30);
+		if (D_80052B34->hitPoints > 0) {
+			func_8008BD18_173DD8(0x50, (screenHeight + yOffset) - 0x1E, (f32) vehicleInstances->hitPoints / (f32)(u32)vehicleTypes[vehicleInstances->typeIndex].hitPoints, 0, &D_8025F540, 1, 0, D_800FCF44, 0x30);
 		} else {
-			func_8008BD18_173DD8(0x50, (D_80068088 + yOffset) - 0x1E, 0.0f, 0, &D_8025F540, 0, 0, 0, 0x30);
+			func_8008BD18_173DD8(0x50, (screenHeight + yOffset) - 0x1E, 0.0f, 0, &D_8025F540, 0, 0, 0, 0x30);
 		}
 
 		if (currentLevel < 5) {
@@ -654,7 +654,7 @@ void func_8008C8A4_174964(void) {
 			} else {
 				D_800FCF3C = D_8004816A;
 			}
-			func_8008BD18_173DD8(0x50, D_80068088 - 0x1E, (f32) D_800FCF3C / (f32) (u8) D_800314C4, 0, &D_8025F780, 2, 0, D_800FCF46, 0x30);
+			func_8008BD18_173DD8(0x50, screenHeight - 0x1E, (f32) D_800FCF3C / (f32) (u8) D_800314C4, 0, &D_8025F780, 2, 0, D_800FCF46, 0x30);
 			D_800FCF3C = D_8004816A;
 		}
 	}
@@ -665,7 +665,7 @@ void func_8008C8A4_174964(void) {
 		D_800FCF46 = 0;
 	}
 
-	if ((vehicleTypes[vehicleInstances[0].unk1A].hitPoints >> 2) >= vehicleInstances[0].unk1C) {
+	if ((vehicleTypes[vehicleInstances[0].typeIndex].hitPoints >> 2) >= vehicleInstances[0].hitPoints) {
 		D_800FCF44 = 8 - (D_800E65AC % 8);
 	} else {
 		D_800FCF44 = 0;
@@ -683,13 +683,13 @@ void func_8008C8A4_174964(void) {
 		}
 
 		yOffset = 0x30 - (steps * 6);
-		gDPSetPrimColor(D_8005BB2C++, 0, 0, 0x8C, 0x96, 0xF0, 0xAA);
+		gDPSetPrimColor(displayListCursor++, 0, 0, 0x8C, 0x96, 0xF0, 0xAA);
 		func_800092B8_9EB8(0x1B8, (yOffset + 0xAF) << 2, 0x310, (yOffset + 0xD2) << 2, 0);
 	}
 
-	gDPPipeSync(D_8005BB2C++);
-	gDPTileSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gDPPipeSync(displayListCursor++);
+	gDPTileSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 }
 
 char *D_800A428C_18C34C[15] = {
@@ -733,12 +733,12 @@ void func_8008CF2C_174FEC(void) {
 	s32 stickX;
 	s32 stickY;
 
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
-	gDPSetTexturePersp(D_8005BB2C++, G_TP_NONE);
-	gDPLoadTLUT_pal256(D_8005BB2C++, D_80260500);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+	gDPLoadTLUT_pal256(displayListCursor++, D_80260500);
+	gDPPipeSync(displayListCursor++);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 
 	i = 9;
 	while (i--) {
@@ -789,12 +789,12 @@ void func_8008CF2C_174FEC(void) {
 		}
 	}
 
-	fade = D_800FCA92;
+	fade = interiorMenuPhase;
 	slotValue = slots[selectedIndex.word];
 	if (fade != 0xFF) {
 		shownItem = -1;
 		func_8001A54C_1B14C(" ");
-		fade = (D_800FCA92_W = D_800FCA92 - 0x20);
+		fade = (D_800FCA92_W = interiorMenuPhase - 0x20);
 	} else {
 		if (shownItem != (u32) slotValue) {
 			shownItem = slotValue;
@@ -819,9 +819,9 @@ void func_8008CF2C_174FEC(void) {
 	}
 
 	if (fade < 0xFF) {
-		gDPSetAlphaCompare(D_8005BB2C++, G_AC_DITHER);
+		gDPSetAlphaCompare(displayListCursor++, G_AC_DITHER);
 	} else {
-		gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
+		gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 	}
 
 	i = 8;
@@ -830,25 +830,25 @@ void func_8008CF2C_174FEC(void) {
 			continue;
 		}
 
-		x = ((i % 3) << 5) + (D_80068084 / 2) - 0x2C;
+		x = ((i % 3) << 5) + (displayWidth / 2) - 0x2C;
 		texIndex = D_800A427C_18C33C[slots[i]];
 
 		if (i == selectedIndex.word) {
-			gDPSetPrimColor(D_8005BB2C++, 1, 0, 0, 0xC8, 0xFF, D_800FCA92);
+			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0xC8, 0xFF, interiorMenuPhase);
 			if (selectedIndex.word != D_800FCB1E) {
 				func_80013810_14410(selectedIndex.signedBytes[3]);
 				D_800FCB1E = selectedIndex.word;
 			}
 		} else {
-			gDPSetPrimColor(D_8005BB2C++, 1, 0, 0, 0x64, 0x7F, D_800FCA92);
+			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0x64, 0x7F, interiorMenuPhase);
 		}
 
-		gDPLoadTextureBlock(D_8005BB2C++, K0_TO_PHYS(D_8025CCC0 + (texIndex * 0x240)), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_8025CCC0 + (texIndex * 0x240)), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 		y = (i / 3) * 0x1E + 0x38;
-		gSPTextureRectangle(D_8005BB2C++, x << 2, y << 2, (x + 24) << 2, (y + 24) << 2, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+		gSPTextureRectangle(displayListCursor++, x << 2, y << 2, (x + 24) << 2, (y + 24) << 2, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
 	} while (i--);
 
-	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START | BUTTON_A) != 0) && (D_800FCA92 == 0xFF) && (D_800FCA84 == 0)) {
+	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START | BUTTON_A) != 0) && (interiorMenuPhase == 0xFF) && (interiorMenuJustOpened == 0)) {
 		D_800FCA80 = 1;
 		if (D_800FCA90 == 0) {
 			func_800153D8_15FD8(0xC6);
@@ -857,39 +857,39 @@ void func_8008CF2C_174FEC(void) {
 		func_8001A54C_1B14C(" ");
 		switch (slots[selectedIndex.word]) {
 		case 6:
-			D_800E65A8 |= 0x100;
+			interiorStateFlags |= 0x100;
 			return;
 		case 0xE:
 			if (D_800FCA90 == 0) {
 				D_800FCA90 = 1;
 				return;
 			}
-			D_800E65A8 |= 0x4100;
+			interiorStateFlags |= 0x4100;
 			func_80006DAC_79AC(0, 1);
 			break;
 		case 3:
 			D_800E65B8 = 1;
-			D_800E65A8 |= 0x2000;
+			interiorStateFlags |= 0x2000;
 			return;
 		case 0xD:
 			D_800E65B8 = 1;
-			D_800E65A8 |= 0x80000;
+			interiorStateFlags |= 0x80000;
 			return;
 		default:
-			if (((D_80052B34->unk1A != 0) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
+			if (((D_80052B34->typeIndex != 0) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
 				D_80050AD4 = slots[selectedIndex.word];
 			}
-			D_800E65A8 &= ~2;
-			D_800FCA92_W = D_800FCA92 - 1;
+			interiorStateFlags &= ~2;
+			D_800FCA92_W = interiorMenuPhase - 1;
 			pendingSelection = selectedIndex.word;
 			break;
 		}
 	}
 
-	if (D_800FCA92 < 0x21) {
+	if (interiorMenuPhase < 0x21) {
 		selectedIndex.word = 4;
 	}
-	gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
+	gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 }
 
 u8 pad_18C49C[0x8] = {
@@ -917,15 +917,15 @@ void func_8008D900_1759C0(void) {
 	sp50 = D_800A435C_18C41C;
 	sp48 = D_800A4364_18C424;
 	D_800A436C_18C42C++;
-	func_8001A130_1AD30(0x4A - D_800FCF26, D_80068088 - 0x50);
+	func_8001A130_1AD30(0x4A - D_800FCF26, screenHeight - 0x50);
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START) == 0) {
 		D_800FCA80 = 0;
-		D_800FCA84 = 0;
+		interiorMenuJustOpened = 0;
 	}
 	if (func_80017B78_18778() == 1) {
 		func_8008BAFC_173BBC();
 	} else {
-		if (D_80052B34->unk1A == 0) {
+		if (D_80052B34->typeIndex == 0) {
 			if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 				func_8008BB4C_173C0C();
 			} else {
@@ -939,35 +939,35 @@ void func_8008D900_1759C0(void) {
 		D_800A4370_18C430 = 0;
 	}
 	osWritebackDCacheAll();
-	gSPClearGeometryMode(D_8005BB2C++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
-	gSPPerspNormalize(D_8005BB2C++, 0xFFFF);
-	gSPMatrix(D_8005BB2C++, K0_TO_PHYS(&D_800FCAD8), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-	gDPPipeSync(D_8005BB2C++);
-	gDPSetRenderMode(D_8005BB2C++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
+	gSPPerspNormalize(displayListCursor++, 0xFFFF);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_800FCAD8), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 	func_8008C8A4_174964();
-	if (D_800FCA92 >= 0x21) {
+	if (interiorMenuPhase >= 0x21) {
 		func_8008CF2C_174FEC();
 	} else {
 		D_800FCA90 = 0;
 	}
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START)) {
 		if (D_800FCA80 == 0) {
-			if (D_800E65A8 == 1) {
-				if (D_800FCA92 != 0xFF) {
-					D_800FCA92 = 0xFF;
+			if (interiorStateFlags == 1) {
+				if (interiorMenuPhase != 0xFF) {
+					interiorMenuPhase = 0xFF;
 					D_800FCA90 = 0;
-					D_800FCA84 = 1;
-					D_800E65A8 |= 2;
+					interiorMenuJustOpened = 1;
+					interiorStateFlags |= 2;
 					func_800153D8_15FD8(0xC6);
 				}
 			}
 		}
 	}
 	DrawMessages();
-	gDPPipeSync(D_8005BB2C++);
-	gSPTexture(D_8005BB2C++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-	gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
+	gDPPipeSync(displayListCursor++);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 }
 
 s16 D_800A4370_18C430 = 0x0000;

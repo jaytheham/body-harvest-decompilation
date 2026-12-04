@@ -13,15 +13,15 @@ void func_8000C790_D390(AnimChannelState *channels, s16 *arg1, s32 count) {
 	channels[0].unk2 = 0;
 	channels[0].unk4 = 0;
 	index = 1;
-	channels[0].unk8 = 0.0f;
-	channels[0].unkC = 0.0f;
-	channels[0].unk10 = 0.0f;
+	channels[0].posX = 0.0f;
+	channels[0].posY = 0.0f;
+	channels[0].posZ = 0.0f;
 	if (count != 1) {
 		do {
 			elem = &channels[index];
-			elem->unk8 = (f32)arg1[0];
-			elem->unkC = (f32)arg1[1];
-			elem->unk10 = (f32)arg1[2];
+			elem->posX = (f32)arg1[0];
+			elem->posY = (f32)arg1[1];
+			elem->posZ = (f32)arg1[2];
 			elem->unk0 = 0;
 			elem->unk2 = 0;
 			elem->unk4 = 0;
@@ -129,14 +129,14 @@ void func_8000CC3C_D83C(AnimChannelState *arg0, s32 arg1)
 
 	for (var_s0 = 1; arg1 != var_s0; var_s0++)
 	{
-		sp3C[0] = (arg0 + var_s0)->unk8 * 65536.0f;
-		sp3C[1] = (arg0 + var_s0)->unkC * 65536.0f;
-		sp3C[2] = (arg0 + var_s0)->unk10 * 65536.0f;
+		sp3C[0] = (arg0 + var_s0)->posX * 65536.0f;
+		sp3C[1] = (arg0 + var_s0)->posY * 65536.0f;
+		sp3C[2] = (arg0 + var_s0)->posZ * 65536.0f;
 		sp48[0] = (arg0 + var_s0)->unk2 * 8;
 		sp48[1] = (arg0 + var_s0)->unk4 * 8;
 		sp48[2] = (arg0 + var_s0)->unk0 * 8;
-		val = D_8005BB38;
-		D_8005BB38 += 1;
+		val = matrixCursor;
+		matrixCursor += 1;
 		func_8000C81C_D41C(sp3C, sp48, 0, val);
 	}
 }
@@ -145,13 +145,13 @@ void func_8000CD54_D954(Unk8007F878_404 *arg0, AnimChannelState *arg1, u8 arg2) 
 	typedef struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } AnimFrame12;
 	s32 temp_v0;
 
-	if (arg1->unk14 > (temp_v0 = arg1->unk18)) {
+	if (arg1->keyframeCount > (temp_v0 = arg1->keyframeIndex)) {
 		s32 start_frame = *(u16 *)((s32)arg0 + arg2 * 4 + 0xC);
 
 		start_frame += temp_v0;
 		*(AnimFrameData14 *)&arg1->unk24 = *(AnimFrameData14 *)((s32)arg0 + (start_frame & 0xFFFF) * 0xE + 0x50);
-		arg1->unk1C = 0.0f;
-		arg1->unk20 = (f32)(u32)arg1->unk30;
+		arg1->elapsedTime = 0.0f;
+		arg1->duration = (f32)(u32)arg1->unk30;
 	}
 }
 
@@ -168,18 +168,18 @@ s32 func_8000CDFC_D9FC(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2, 
 		do
 		{
 			ch = &arg1[s1];
-			ch->unk18 = 0;
-			ch->unk14 = *((u16 *)((((s32)arg0) + (s1 * 4)) + 0xE));
+			ch->keyframeIndex = 0;
+			ch->keyframeCount = *((u16 *)((((s32)arg0) + (s1 * 4)) + 0xE));
 			func_8000CD54_D954(arg0, ch, s1 ^ 0);
 			if (arg4 != 0)
 			{
 				ch->unk0 = ch->unk2A;
 				ch->unk2 = ch->unk2C;
 				ch->unk4 = ch->unk2E;
-				ch->unk8 = ch->unk24;
-				ch->unkC = ch->unk26;
-				ch->unk10 = ch->unk28;
-				ch->unk18 = ch->unk18 + 1;
+				ch->posX = ch->unk24;
+				ch->posY = ch->unk26;
+				ch->posZ = ch->unk28;
+				ch->keyframeIndex = ch->keyframeIndex + 1;
 				func_8000CD54_D954(arg0, ch, s1);
 			}
 			s1 = (s1 + 1) & 0xFF;
@@ -215,10 +215,10 @@ void func_8000CF4C_DB4C(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2,
 		do
 		{
 			channel = &arg1[i];
-			if (channel->unk14 != 0)
+			if (channel->keyframeCount != 0)
 			{
-				elapsed = channel->unk1C;
-				duration = channel->unk20;
+				elapsed = channel->elapsedTime;
+				duration = channel->duration;
 				fraction = arg3 / (duration - elapsed);
 				y = fraction;
 				x = fraction;
@@ -231,30 +231,30 @@ void func_8000CF4C_DB4C(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2,
 				rotation[0] = rotation[0] + ((targetRotation[0] - rotation[0]) * y);
 				rotation[1] = rotation[1] + ((targetRotation[1] - rotation[1]) * y);
 				rotation[2] = rotation[2] + ((targetRotation[2] - rotation[2]) * x);
-				x = channel->unk8;
-				y = channel->unkC;
-				z = channel->unk10;
+				x = channel->posX;
+				y = channel->posY;
+				z = channel->posZ;
 				channel->unk0 = (rotation[0] * scale) / degrees;
 				channel->unk2 = (rotation[1] * scale) / degrees;
 				channel->unk4 = (rotation[2] * scale) / degrees;
-				channel->unk8 = (((f32)channel->unk24 - x) * fraction) + x;
-				channel->unkC = (((f32)channel->unk26 - y) * fraction) + y;
+				channel->posX = (((f32)channel->unk24 - x) * fraction) + x;
+				channel->posY = (((f32)channel->unk26 - y) * fraction) + y;
 				x = channel->unk28;
-				channel->unk10 = ((x - z) * fraction) + z;
-				channel->unk1C += arg3;
-				if (channel->unk20 <= channel->unk1C)
+				channel->posZ = ((x - z) * fraction) + z;
+				channel->elapsedTime += arg3;
+				if (channel->duration <= channel->elapsedTime)
 				{
-					channel->unk8 = channel->unk24;
-					channel->unkC = ((volatile AnimChannelState *)channel)->unk26;
-					channel->unk10 = x;
+					channel->posX = channel->unk24;
+					channel->posY = ((volatile AnimChannelState *)channel)->unk26;
+					channel->posZ = x;
 					channel->unk0 = channel->unk2A;
 					channel->unk2 = channel->unk2C;
 					channel->unk4 = channel->unk2E;
-					channel->unk18++;
-					if (channel->unk14 == channel->unk18)
+					channel->keyframeIndex++;
+					if (channel->keyframeCount == channel->keyframeIndex)
 					{
-						channel->unk14 = 0;
-						channel->unk18 = 0;
+						channel->keyframeCount = 0;
+						channel->keyframeIndex = 0;
 						if (i == 0)
 						{
 							arg0->unkE50 = 0;
@@ -294,16 +294,16 @@ void func_8000D278_DE78(Unk8007F878_404 *arg0, AnimChannelState *arg1, s32 arg2,
 				if (arg0->unkE50 != 0)
 				{
 					loop_3:
-					if (((f32) var_s1) < temp_s0->unk20)
+					if (((f32) var_s1) < temp_s0->duration)
 					{
-						temp_s0->unk20 = temp_s0->unk20 - ((f32) var_s1);
+						temp_s0->duration = temp_s0->duration - ((f32) var_s1);
 						var_s1 = 0;
 					}
 					else
 					{
-						var_s1 = (s32) (((f32) var_s1) - temp_s0->unk20);
-						temp_s0->unk18 = temp_s0->unk18 + 1;
-						if (temp_s0->unk18 == ((0, temp_s0))->unk14)
+						var_s1 = (s32) (((f32) var_s1) - temp_s0->duration);
+						temp_s0->keyframeIndex = temp_s0->keyframeIndex + 1;
+						if (temp_s0->keyframeIndex == ((0, temp_s0))->keyframeCount)
 						{
 							arg0->unkE50 = 0;
 						}
@@ -347,25 +347,25 @@ void func_8000D588_E188(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChanne
 	AnimFrameData14 sp24;
 
 	frame0 = arg0->channels[arg3].frameOffset;
-	frame0 += arg2->unk18;
+	frame0 += arg2->keyframeIndex;
 	sp44 = arg0->frames[frame0];
 	frame1 = arg1->channels[arg3].frameOffset;
-	frame1 += arg2->unk18;
+	frame1 += arg2->keyframeIndex;
 	sp34 = arg1->frames[frame1];
 
 	func_8000D384_DF84((AnimFrameData *)&sp44, (AnimFrameData *)&sp34, arg4, (AnimFrameData *)&sp24);
 
 	arg2->frame = sp24;
-	arg2->unk1C = 0.0f;
+	arg2->elapsedTime = 0.0f;
 
-	arg2->unk20 = (u32)sp24.g;
+	arg2->duration = (u32)sp24.g;
 
 	arg2->unk32 = arg2->unk0;
 	arg2->unk34 = arg2->unk2;
 	arg2->unk36 = arg2->unk4;
-	arg2->unk38 = arg2->unk8;
-	arg2->unk3A = arg2->unkC;
-	arg2->unk3C = arg2->unk10;
+	arg2->unk38 = arg2->posX;
+	arg2->unk3A = arg2->posY;
+	arg2->unk3C = arg2->posZ;
 }
 
 s32 func_8000D71C_E31C(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChannelState *arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7)
@@ -390,19 +390,19 @@ s32 func_8000D71C_E31C(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChannel
 		do
 		{
 			ch = &arg2[var_s1];
-			ch->unk18 = 0;
+			ch->keyframeIndex = 0;
 			new_var = var_s1 ^ 0;
-			ch->unk14 = *((u16 *)((((s32)arg0) + (var_s1 * 4)) + 0xE));
+			ch->keyframeCount = *((u16 *)((((s32)arg0) + (var_s1 * 4)) + 0xE));
 			func_8000D588_E188(arg0, arg1, ch, new_var, arg6);
 			if (arg7 != 0)
 			{
 				ch->unk0 = ch->unk2A;
 				ch->unk2 = ch->unk2C;
 				ch->unk4 = ch->unk2E;
-				ch->unk8 = (f32)ch->unk24;
-				ch->unkC = (f32)ch->unk26;
-				ch->unk10 = (f32)ch->unk28;
-				ch->unk18 = ch->unk18 + 1;
+				ch->posX = (f32)ch->unk24;
+				ch->posY = (f32)ch->unk26;
+				ch->posZ = (f32)ch->unk28;
+				ch->keyframeIndex = ch->keyframeIndex + 1;
 
 				func_8000D588_E188(arg0, arg1, ch, var_s1, arg6);
 			}
@@ -423,30 +423,30 @@ void func_8000D8DC_E4DC(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChanne
 	if (arg3 != 0) {
 		do {
 			ch = &arg2[var_s0];
-			if (ch->unk14 != 0) {
-				elapsed = ch->unk1C;
-				duration = ch->unk20;
+			if (ch->keyframeCount != 0) {
+				elapsed = ch->elapsedTime;
+				duration = ch->duration;
 				t = arg5 / (duration - elapsed);
 
 				ch->unk0 = (s16)(s32)(((f32)(ch->unk2A - ch->unk0)) * t + (f32)ch->unk0);
 				ch->unk2 = (s16)(s32)(((f32)(ch->unk2C - ch->unk2)) * t + (f32)ch->unk2);
 				ch->unk4 = (s16)(s32)(((f32)(ch->unk2E - ch->unk4)) * t + (f32)ch->unk4);
-				ch->unk8 = ((f32)ch->unk24 - ch->unk8) * t + ch->unk8;
-				ch->unkC = ((f32)ch->unk26 - ch->unkC) * t + ch->unkC;
-				ch->unk10 = ((f32)ch->unk28 - ch->unk10) * t + ch->unk10;
-				ch->unk1C += arg5;
+				ch->posX = ((f32)ch->unk24 - ch->posX) * t + ch->posX;
+				ch->posY = ((f32)ch->unk26 - ch->posY) * t + ch->posY;
+				ch->posZ = ((f32)ch->unk28 - ch->posZ) * t + ch->posZ;
+				ch->elapsedTime += arg5;
 
-				if (ch->unk20 <= ch->unk1C) {
-					ch->unk8 = (f32)ch->unk24;
-					ch->unkC = (f32)ch->unk26;
-					ch->unk10 = (f32)ch->unk28;
+				if (ch->duration <= ch->elapsedTime) {
+					ch->posX = (f32)ch->unk24;
+					ch->posY = (f32)ch->unk26;
+					ch->posZ = (f32)ch->unk28;
 					ch->unk0 = (s16)ch->unk2A;
 					ch->unk2 = (s16)ch->unk2C;
 					ch->unk4 = (s16)ch->unk2E;
-					ch->unk18 = ch->unk18 + 1;
-					if (ch->unk14 == ch->unk18) {
-						ch->unk14 = 0;
-						ch->unk18 = 0;
+					ch->keyframeIndex = ch->keyframeIndex + 1;
+					if (ch->keyframeCount == ch->keyframeIndex) {
+						ch->keyframeCount = 0;
+						ch->keyframeIndex = 0;
 						if (var_s0 == 0) {
 							arg1->unkE50 = 0;
 							arg0->unkE50 = 0;
@@ -479,15 +479,15 @@ void func_8000DAFC_E6FC(Unk8007F878_404 *arg0, Unk8007F878_404 *arg1, AnimChanne
 				if (arg0->unkE50 != 0)
 				{
 					loop_4:
-					if (((f32) var_s1) < temp_s0->unk20)
+					if (((f32) var_s1) < temp_s0->duration)
 					{
-						temp_s0->unk20 = temp_s0->unk20 - ((f32) var_s1);
+						temp_s0->duration = temp_s0->duration - ((f32) var_s1);
 						var_s1 = 0;
 					}
 					else
 					{
-						var_s1 = (s32) (((f32) var_s1) - temp_s0->unk20), temp_s0->unk18 = temp_s0->unk18 + 1;
-						if (temp_s0->unk14 == temp_s0->unk18)
+						var_s1 = (s32) (((f32) var_s1) - temp_s0->duration), temp_s0->keyframeIndex = temp_s0->keyframeIndex + 1;
+						if (temp_s0->keyframeCount == temp_s0->keyframeIndex)
 						{
 							arg1->unkE50 = 0;
 							arg0->unkE50 = 0;
