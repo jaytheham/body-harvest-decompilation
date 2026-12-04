@@ -25,8 +25,15 @@
 #include "core/1050.h"
 #include "overlay_gameplay/outside/trigger.h"
 
-/* Earlier overlay BSS variables occupy 0x802E0E30 through 0x802E0E47. */
-static u8 americaBssPrefix[0x18];
+/* ====================== .bss ====================== */
+
+static s16 D_802E0E30;
+static s16 D_802E0E32;
+// used for delay timer to start school cutscene in America 1 (src: GUESS, high)
+static s16 americaSchoolCutsceneTimer;
+static s16 americaBss06;
+static u8 americaBss08[0xC];
+static u8 americaBlackAdamId; // (src: GUESS, high)
 
 /* ====================== .data ====================== */
 

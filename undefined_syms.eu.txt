@@ -589,10 +589,6 @@ D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
 D_8025668C = 0x802566BC;
 D_802566BA = 0x802566EA;
 D_80256DEC = eu_D_80256E1C; /* 0x80256E1C, gameplay_buffers BSS */
-D_802E0E30 = ALIGN(overlay_level_america_254410_c_bss, 0x10); /* 0x802E0E70 */
-D_802E0E32 = ALIGN(overlay_level_america_254410_c_bss, 0x10) + 0x2; /* 0x802E0E72 */
-americaSchoolCutsceneTimer = ALIGN(overlay_level_america_254410_c_bss, 0x10) + 0x4; /* 0x802E0E74 */ /* (US D_802E0E34) */
-americaBlackAdamId = ALIGN(overlay_level_america_254410_c_bss, 0x10) + 0x14; /* 0x802E0E84 */ /* (US D_802E0E44) */
 D_802E0E48 = D_802E0E48_2C3278; /* 0x802E0E88 */
 
 /* overlay_level/comet (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC

@@ -144,10 +144,6 @@ extern const char D_802E0CF0_260430[];
 extern const char D_802E0D08_260448[];
 extern const char D_802E0D28_260468[];
 extern const f64 D_802E0D78_2604B8[];
-extern s16 D_802E0E30;
-extern s16 D_802E0E32;
-extern s16 americaSchoolCutsceneTimer; // used for delay timer to start school cutscene in America 1 (US D_802E0E34) (src: GUESS, high)
-extern u8 americaBlackAdamId; // (US D_802E0E44) (src: GUESS, high)
 extern char D_E020FB0[];
 extern char D_E020FF0[];
 extern char D_E021030[];
