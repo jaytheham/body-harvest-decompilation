@@ -85,10 +85,10 @@ extern f32 D_8008DE00_175EC0;
 extern f32 D_8008DE04_175EC4;
 // AI - Interior lighting/room transition table
 extern s32 D_8008DE08_175EC8[];
-// AI - Interior lighting data block
-extern InteriorLightData D_8008DE50_175F10;
-// AI - Lighting/color data (overlaps D_8008DE50_175F10 at 0x28; a separate name so IDO uses its own base address)
-extern Unk8008DE78 D_8008DE78_175F38;
+// AI - Interior lighting: ambient plus two directional lights
+extern Lights2 D_8008DE50_175F10;
+// Effect handles of the four torches lit in Siberia's building 0x20
+extern s32 D_8008DE78_175F38[4];
 // AI - Interior special-effect entries (effect display list + enabled flag)
 extern Unk8008DED0Entry D_8008DED0_175F90[];
 // AI - Per-room effect/overlay display lists (indexed by currentLevel*0xB + variant)

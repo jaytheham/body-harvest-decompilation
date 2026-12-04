@@ -7,7 +7,6 @@ D_801479B0_156960 = D_801479B0_156960data; /* 0x801479B0 */
 D_80147C30_156BE0 = D_80147C30_156BE0data; /* 0x80147C30 */
 
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8008DE50_175F10) */
-D_8008DE78_175F38 = D_8008DE50_175F10 + 0x28; /* 0x8008DE78 */
 /* Symbols within overlay_gameplay/inside 158330.c data section (overlap with D_8009C4C4_184584) */
 D_800A0964_188A24_target = D_800A0964_188A24; /* 0x800A0964 */
 
