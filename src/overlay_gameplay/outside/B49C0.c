@@ -32,6 +32,11 @@ LevelBeaconData D_8013D898_14C848 = {{
 { 0x02, 0x0A, 0x11, 0x16 }};
 EffectRgb D_8013D8B0_14C860 = { 0x32, 0x64, 0xFF };
 
+/* ====================== .bss ====================== */
+
+static s32 D_8014F800;
+static s32 D_8014F804;
+
 // AI - Find free PowerupItem display entry
 PowerupItem* func_800A5A10_B49C0() {
 	s32 i;
@@ -310,7 +315,6 @@ void func_800A68CC_B587C(void) {
 	s16 sp28;
 	s16 sp26;
 
-	static s32 timerPadding[2];
 	static u8 warpTimer;
 	u8 cachedTimer;
 	if (func_8000726C_7E6C(0x27ULL) != 0) {
@@ -463,6 +467,10 @@ void func_800A68CC_B587C(void) {
 		break;
 	}
 }
+
+/* These follow func_800A68CC_B587C's warpTimer in the BSS. */
+static s16 D_8014F80A;
+static s16 D_8014F80C;
 
 // Launch beacon
 // US func_800A6FD4_B5F84 (src: GUESS, high)
