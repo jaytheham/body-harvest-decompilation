@@ -414,6 +414,7 @@ segments:
       - [0xF7870, c, overlay_gameplay/outside/F7870_empty]
       - [0xF7870, c, overlay_gameplay/outside/F7870] # Shadows
       - [0xF9230, c, overlay_gameplay/outside/F9230] # Animation
+      - [0xFEC70, c, overlay_gameplay/outside/bss_801575D0]
       - [0xFEC70, c, overlay_gameplay/outside/FEC70] # cutscenes
       - [0x101840, c, overlay_gameplay/outside/101840] # Adam/vehicle control
       - [0x108BF0, c, overlay_gameplay/outside/108BF0]
@@ -501,7 +502,7 @@ segments:
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014F820, vram: 0x8014F820}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575A0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575C0}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x801575D0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x801575D0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FC0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/101840, vram: 0x80157FF0}
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80158B80, vram: 0x80158B80}
