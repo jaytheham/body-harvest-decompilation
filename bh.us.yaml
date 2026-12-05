@@ -345,6 +345,7 @@ segments:
       - [0x40720, c, overlay_gameplay/frontend/40720] # User interface, frontend state management
       - [0x4DC90, c, overlay_gameplay/frontend/4DC90] # Intro cutscene
       - [0x52690, c, overlay_gameplay/frontend/52690] # Level transition, intro cutscene effects
+      - [0x60E60, c, overlay_gameplay/frontend/bss_800AED70]
       - [0x60E60, .data, overlay_gameplay/frontend/data_60E60]
       - [0x61D50, .data, overlay_gameplay/frontend/data_61D50]
       - [0x62550, .data, overlay_gameplay/frontend/data_62550]
@@ -381,7 +382,7 @@ segments:
       - [0x7ED90, .rodata, overlay_gameplay/frontend/4DC90]
       - [0x7EF30, .rodata, overlay_gameplay/frontend/52690]
       # No frontend C file declares BSS yet: it is all generated as labelled storage.
-      - {start: 0x7F220, type: gap_bss, name: overlay_gameplay/frontend/bss_800AED70, vram: 0x800AED70}
+      - {start: 0x7F220, type: .c_bss, name: overlay_gameplay/frontend/bss_800AED70, vram: 0x800AED70}
 
   - name: overlay_gameplay_outside
     type: code

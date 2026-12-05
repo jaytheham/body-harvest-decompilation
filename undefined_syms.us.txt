@@ -376,7 +376,6 @@ D_80159218 = D_801591F8 + 0x20;
 D_801593EC_Write = D_801593EC;
 
 /* Views inside variables that bss_800A5860.c, bss_800A5860_2.c define. */
-D_800DE070_words = D_800D6460 + 0x7C10;
 D_800E6632 = D_800E6630 + 0x2;
 D_800E6633 = D_800E6630 + 0x3;
 D_800E6A66 = D_800E6A64 + 0x2;
@@ -389,4 +388,13 @@ D_800FB782 = D_800FB6F8 + 0x8A;
 D_800FB78E = D_800FB6F8 + 0x96;
 D_800FB79A = D_800FB6F8 + 0xA2;
 D_800FB7A6 = D_800FB6F8 + 0xAE;
-frontendSelectedEntry = D_800D6460 + 0x1044;
+
+/* Views inside variables that bss_800AED70.c defines. */
+D_800D7490 = interfaceItems + 0x6D0;
+D_800DE070_words = D_800DE070;
+D_800DE098 = D_800DE070 + 0x28;
+D_800DE0CC = D_800DE0C0 + 0xC;
+D_800E198D = D_800E1980 + 0xD;
+D_800E198F = D_800E1980 + 0xF;
+D_800E1992 = D_800E1980 + 0x12;
+frontendSelectedEntry = D_800D74A4;
