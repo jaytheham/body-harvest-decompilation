@@ -238,7 +238,7 @@ D_802C9EA8 = eu_D_802C9EE8; /* 0x802C9EE8, gameplay_buffers BSS */
 
 /* overlay_gameplay_outside (shared C): EU labels of the files' own data and functions that the EU assembly of their
    GLOBAL_ASM functions still names; the C objects now own that code and data, so each is pinned to its own address. */
-D_801426E8_1521C8 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8; /* 0x801426E8 */
+D_801426E8_1521C8 = D_801426B8_151668; /* 0x801426E8 */
 
 /* overlay_gameplay_outside (shared C): a variable that the shared C object defines in its .bss and that the NTSC link
    script moves to its real address (undefined_syms_auto.txt); PAL needs the same move, to the PAL address. */
@@ -248,7 +248,7 @@ D_801426E8_1521C8 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8
 D_040AAE40 = 0x040AAE40;
 D_040B1A40 = 0x040ADE40;
 D_80094950 = D_80094950_64E00; /* 0x80095110 */
-D_800949D4 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
+D_800949D4 = D_800949D4_64E84; /* 0x80095194 */
 D_800AE8FC_7EDAC = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x1C; /* 0x800AF45C */
 D_800AE920_7EDD0 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x40; /* 0x800AF480 */
 D_800AE958_7EE08 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x78; /* 0x800AF4B8 */
@@ -274,7 +274,6 @@ D_80140CF8_Reset = D_80140CF8_14FCA8;
 D_80140CFC_Decrement = D_80140CFC_14FCAC;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80157FE4_Write = D_80157FE4;
-D_80157F9F = D_80157F9E + 1;
 D_801593EC_Write = D_801593EC;
 D_80052B34_Read = D_80052B34;
 
@@ -305,8 +304,6 @@ D_800D74A8 = D_800D74A4 + 4;
 
 frontendSelectedEntry = D_800D74A4;
 
-D_80047F88 = currentSaveFileIndex + 4;
-D_80047F8C = currentSaveFileIndex + 8;
 
 D_802E7C44_Write = D_802E7C44;
 
@@ -336,7 +333,6 @@ D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
 D_8013D734_14C6E4_Text2 = D_8013D734_14C6E4;
 D_8014ED56_Text2 = D_8014ED56;
 D_8014ED56_Write = D_8014ED56;
-D_8014EDDE = D_8014EDDC + 2;
 D_8014F1E0_Set = D_8014F1E0;
 
 /* Regional loader asset banks. */
