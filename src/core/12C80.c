@@ -9,6 +9,34 @@
 #include "core/1050.h"
 
 /* Audio queue, music playback, fade, and volume state. */
+
+/* ====================== .bss ====================== */
+
+s32 sndPlayer;
+s16 availableSounds;
+Unk80031424 *D_8006AB18[2];
+ALCSeq *D_8006AB20[2];
+ALCSeq *D_8006AB28;
+s32 D_8006AB2C;
+s32 D_8006AB30[2];
+s32 D_8006AB38;
+BhSeqFile *D_8006AB3C;
+s32 D_8006AB40;
+BhSeqFile *D_8006AB44;
+ALBankFile *D_8006AB48;
+ALBankFile *D_8006AB4C;
+ALSeqpConfig D_8006AB50[2];
+s32 D_8006AB88;
+ALBank *D_8006AB8C;
+ALBank *D_8006AB90;
+s32 D_8006AB94;
+ALHeap D_8006AB98;
+s32 D_8006ABA8;
+s32 D_8006ABAC;
+s32 D_8006ABB0;
+s32 D_8006ABB4;
+s32 D_8006ABB8[22];
+
 s32 D_80031CA0_328A0 = 0;
 s8 D_80031CA4_328A4 = -1;
 s16 D_80031CA8_328A8 = 0;
@@ -1193,8 +1221,8 @@ void func_80013810_14410(s8 arg0) {
 /* Advance audio fades and timers, then process queued sounds. */
 void func_80013818_14418(void)
 {
-	static AudioSoundPlayerState soundPlayerState;
 	static s16 D_80033C94_34894 = -1;
+	s16 count;
 	s16 slot;
 	f32 pitch;
 	f32 dx;
@@ -1255,23 +1283,28 @@ void func_80013818_14418(void)
 		}
 	}
 	func_80013FC4_14BC4(sndPlayer);
-	soundPlayerState.availableSounds = func_80013F64_14B64();
+	count = func_80013F64_14B64();
+	availableSounds = count;
 
-	if (soundPlayerState.availableSounds > 0)
+	if (count > 0)
 	{
 		SoundNode *node;
 
-		for (slot = 0; slot < soundPlayerState.availableSounds; slot++)
+		slot = 0;
+		if (slot < count)
 		{
-			node = func_80012720_13320();
-			if (node == NULL)
+			do
 			{
-				break;
-			}
-			if (func_80013B48_14748(node, D_80033C90_34890) != -1U && node->soundId == 0x96)
-			{
-				D_80033C94_34894 = 1;
-			}
+				node = func_80012720_13320();
+				if (node == NULL)
+				{
+					break;
+				}
+				if (func_80013B48_14748(node, D_80033C90_34890) != -1U && node->soundId == 0x96)
+				{
+					D_80033C94_34894 = 1;
+				}
+			} while (++slot < availableSounds);
 		}
 	}
 }

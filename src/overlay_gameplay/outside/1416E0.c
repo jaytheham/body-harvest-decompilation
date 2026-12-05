@@ -15,6 +15,64 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
+/* ====================== .bss ====================== */
+
+CameraState D_80160080;
+s32 D_801600F0;
+s32 D_801600F4;
+Vec3f D_801600F8;
+s16 D_80160104;
+s16 D_80160106;
+Vec3f D_80160108;
+s32 D_80160114;
+s16 D_80160118;
+s16 D_8016011A;
+f32 D_8016011C;
+f32 D_80160120;
+f32 D_80160124;
+f32 D_80160128;
+CameraInterpolationStep D_8016012C;
+f32 D_80160130;
+CameraInterpolationStep D_80160134;
+CameraInterpolationStep D_80160138;
+s32 D_8016013C;
+s32 D_80160140;
+s16 D_80160144;
+s16 D_80160146;
+s16 cameraRotationVelocity; // AI - cameraRotationVelocity: on-foot camera turn from C-LEFT and C-RIGHT, ramps 320 to 1024 (measured) (US D_80160148) (src: TRACE, high)
+s8 vehicleCameraViewIndex; // AI - vehicleCameraViewIndex 0-7: one C-LEFT or C-RIGHT tap is one step (measured) (US D_8016014A) (src: TRACE, high)
+u8 D_8016014B;
+s32 D_8016014C;
+s32 D_80160150;
+s32 D_80160154;
+s32 D_80160158;
+s16 D_8016015C;
+u8 D_8016015E;
+s8 D_8016015F;
+s32 D_80160160;
+s16 D_80160164;
+s16 D_80160166;
+s16 D_80160168;
+s16 D_8016016A;
+f32 D_8016016C;
+f32 D_80160170;
+f32 D_80160174;
+f32 D_80160178;
+s32 D_8016017C;
+s32 D_80160180;
+s16 D_80160184;
+s16 D_80160186;
+s32 D_80160188;
+s32 D_8016018C;
+s32 D_80160190;
+f32 viewEyeQuarterUnits; // AI - viewEyeQuarterUnits: the eye in quarter world units, what guLookAt is given (read) (US D_80160194) (src: GUESS, medium)
+f32 D_80160198;
+f32 D_8016019C;
+f32 viewTargetQuarterUnits; // AI - viewTargetQuarterUnits: the look-at point in quarter world units (read) (US D_801601A0) (src: GUESS, medium)
+f32 D_801601A4;
+f32 D_801601A8;
+s32 D_801601AC;
+
 s16 D_8013E410_14D3C0[] = {
 	0x001E, 0x0000, 0x0000, 0x0000,
 	0x0000, 0x0000, 0x012C, 0x0000,

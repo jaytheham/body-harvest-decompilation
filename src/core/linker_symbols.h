@@ -223,9 +223,9 @@ extern SoundNode *D_8006AAC8;
 extern ALCSeq *D_8006AB28;
 extern s32 D_8006AB38;
 extern s32 D_8006AB88;
-extern u8 D_8006AC10; // english comms strings
-extern u8 D_8006C410;
-extern u8 D_8006C450; // english comms strings offsets (accessed as u16[] via D_8006C550)
+extern u8 D_8006AC10[0x1800]; // english comms strings
+extern u8 D_8006C410[0x40];
+extern u8 D_8006C450[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
 extern u16 *D_8006C550;
 extern u16 *D_8006C554;
 extern s16 D_8006C558;

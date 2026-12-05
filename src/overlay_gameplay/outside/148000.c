@@ -12,6 +12,23 @@
 #include "core/1B100.h"
 #include "core/1050.h"
 
+/* ====================== .bss ====================== */
+
+HudWeaponItem hudWeaponItems[7]; // 0x801601B0
+s32 D_801601CC;
+s32 D_801601D0; // Current weapon index?
+s32 D_801601D4;
+s32 D_801601D8;
+s32 D_801601DC;
+s32 D_801601E0;
+s32 D_801601E4;
+s32 D_801601E8;
+s32 D_801601EC;
+/* Filled per level by 101840.c; it is linked here, at the end of the overlay's BSS. */
+Unk801601F0 D_801601F0[12];
+s32 D_801602F8;
+s32 D_801602FC;
+
 // max ammo counts allowed for each weapon type- unlimited pistol, 100 shotgun, 999 machine gun...
 s16 D_80140D40_14FCF0[] = {
 	0x0000, 0x0000, -0x8000, 0x0064, 0x0032, 0x03E7, 0x0019, 0x0003,
@@ -561,7 +578,7 @@ void DrawHudWeapons(void) {
 	if (cullDisabled != 3) {
 		func_8013A630_1495E0();
 		if ((D_801601DC == 0) && (D_801601CC > 0)) {
-			func_8013A764_149714(D_801601D3);
+			func_8013A764_149714((u8)D_801601D0);
 			return;
 		}
 		for (i = 0; i < D_801601CC; i++) {
@@ -770,7 +787,7 @@ s32 IsSelectedWeaponValid(void) {
 	s32 temp_v0;
 	u8 temp_v1;
 
-	temp_v0 = GetHudWeaponAmmo(D_801601D3);
+	temp_v0 = GetHudWeaponAmmo((u8)D_801601D0);
 	D_8004794A = hudWeaponItems[D_801601D0].weaponSlot;
 	if (D_801601D0 < D_801601CC) {
 		temp_v1 = weaponSlots[D_8004794A];
@@ -821,7 +838,7 @@ void UpdateWeaponSelection(void) {
 		return;
 	}
 
-	GetHudWeaponAmmo(D_801601D3);
+	GetHudWeaponAmmo((u8)D_801601D0);
 	func_8013A1CC_14917C();
 
 	if (EnsureSelectedWeaponValid(0) == 0) {

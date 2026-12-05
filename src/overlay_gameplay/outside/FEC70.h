@@ -30,12 +30,9 @@ extern u8 D_80157F9F;
 extern s32 D_80157FB4;
 extern s16 D_80157FD0;
 extern s16 D_80157FD2;
-extern u8 D_80157FD3;
 extern s16 D_80157FD4;
-extern u8 D_80157FD5;
 extern s16 D_80157FD6;
-extern u8 D_80157FD7;
-extern u8 D_80157FDC[];
+extern u8 D_80157FDC[6];
 extern f32 D_80157FE4;
 extern f32 D_80157FE4_Write;
 

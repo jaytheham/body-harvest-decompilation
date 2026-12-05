@@ -24,6 +24,15 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
+/* ====================== .bss ====================== */
+
+s8 D_80157FF0[8];
+u8 D_80157FF8;
+u8 D_80157FF9;
+s16 D_80157FFA;
+s32 D_80157FFC;
+UnkF9230ShadowWalker D_80158000[8];
+
 s32 D_8013FCD0_14EC80 = 0;
 /* Five level palettes per effect variant, three RGB colors per level. */
 EffectRgb D_8013FCD4_14EC84[3][5][3] = {

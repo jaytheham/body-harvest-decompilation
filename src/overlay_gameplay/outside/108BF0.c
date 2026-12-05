@@ -5984,6 +5984,32 @@ void func_8010C454_11B404(void) {
 f32 D_80159D14;
 f32 D_80159D18;
 f32 D_80159D1C;
+f32 D_80159D20;
+f32 D_80159D24;
+f32 D_80159D28;
+f32 D_80159D2C;
+f32 D_80159D30;
+f32 D_80159D34;
+f32 D_80159D38;
+f32 D_80159D3C;
+f32 D_80159D40;
+f32 D_80159D44;
+f32 D_80159D48;
+f32 D_80159D4C;
+f32 D_80159D50;
+f32 D_80159D54;
+f32 D_80159D58;
+VehicleInstance *D_80159D5C;
+VehicleInstance *D_80159D60;
+VehicleType *D_80159D64;
+VehicleType *D_80159D68;
+s32 D_80159D6C;
+s32 D_80159D70;
+s32 D_80159D74;
+f32 D_80159D78[8]; // X corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
+f32 D_80159D98[8]; // Z corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
+s32 D_80159DB8;
+s32 D_80159DBC;
 
 void func_8010C4EC_11B49C(VehicleInstance *arg0) {
 	f32 sp24;

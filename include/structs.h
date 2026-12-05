@@ -4212,10 +4212,6 @@ typedef struct {
 	s16 flags;
 } OutsideTreeStyle;
 
-typedef struct AudioSoundPlayerState {
-	s32 reservedSoundPlayer;
-	s16 availableSounds;
-} AudioSoundPlayerState;
 
 #endif /* STRUCTS_H */
 #endif /* LIBULTRA_REFERENCE */

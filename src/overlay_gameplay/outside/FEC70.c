@@ -513,6 +513,16 @@ s32 func_800F066C_FF61C(void) {
 	return finished;
 }
 
+s16 D_80157FD0;
+s16 D_80157FD2;
+s16 D_80157FD4;
+s16 D_80157FD6;
+u8 D_80157FD8[4];
+u8 D_80157FDC[6];
+u8 D_80157FE2[2];
+f32 D_80157FE4;
+u8 D_80157FE8[8];
+
 // Spawn boss after delay and dialogue
 void func_800F1004_FFFB4(void) {
 	AlienInstance *alien;
@@ -645,9 +655,9 @@ s32 func_800F1134_1000E4(void) {
 			D_80157FA4->yCoord += D_80157F8E / 10;
 		}
 		y = D_80157FA4->yCoord;
-		func_800CD2E8_DC298(effectX0, y, effectZ0, D_80157FD3);
-		func_800CD2E8_DC298(effectX1, y, effectZ1, D_80157FD5);
-		func_800CD2E8_DC298(effectX2, y, effectZ2, D_80157FD7);
+		func_800CD2E8_DC298(effectX0, y, effectZ0, (u8)D_80157FD2);
+		func_800CD2E8_DC298(effectX1, y, effectZ1, (u8)D_80157FD4);
+		func_800CD2E8_DC298(effectX2, y, effectZ2, (u8)D_80157FD6);
 		if (D_80157F8E++ >= 0x60) {
 			D_80157F8E = 0;
 			D_80157F8C = D_80157F8C + 1;
@@ -671,9 +681,9 @@ s32 func_800F1134_1000E4(void) {
 			func_80135D44_144CF4(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].yCoord, buildingInstances[D_80159DDF].zCoord, 2.0f);
 		}
 		if (D_80157F8E < 0x64) {
-			func_800CD2E8_DC298(effectX0, y, effectZ0, D_80157FD3);
-			func_800CD2E8_DC298(effectX1, y, effectZ1, D_80157FD5);
-			func_800CD2E8_DC298(effectX2, y, effectZ2, D_80157FD7);
+			func_800CD2E8_DC298(effectX0, y, effectZ0, (u8)D_80157FD2);
+			func_800CD2E8_DC298(effectX1, y, effectZ1, (u8)D_80157FD4);
+			func_800CD2E8_DC298(effectX2, y, effectZ2, (u8)D_80157FD6);
 		}
 		if (D_80157F8E++ >= 0x6A) {
 			D_80157F8E = 0;
@@ -688,9 +698,9 @@ s32 func_800F1134_1000E4(void) {
 		y = D_80157FA4->yCoord;
 		focusZ = D_80157FA4->zCoord;
 		if (D_80157F8E == 0) {
-			StopJetStreamEffect(D_80157FD3);
-			StopJetStreamEffect(D_80157FD5);
-			StopJetStreamEffect(D_80157FD7);
+			StopJetStreamEffect((u8)D_80157FD2);
+			StopJetStreamEffect((u8)D_80157FD4);
+			StopJetStreamEffect((u8)D_80157FD6);
 		}
 		CreateRadialSparksEffect(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		if (D_80157F8E++ >= 0x33) {

@@ -80,6 +80,26 @@ Unk800190D4 D_8003429C_34E9C[] = {
 };
 u8 D_80034454_35054[] = {1, 13, 25, 37, 49};
 
+/* ====================== .bss ====================== */
+
+u8 D_8006AC10[0x1800]; // english comms strings
+u8 D_8006C410[0x40];
+u8 D_8006C450[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
+u16 *D_8006C550;
+u16 *D_8006C554;
+s16 D_8006C558;
+u16 D_8006C55A;
+u16 talkyFrameCounter;
+u16 talkyState;
+u16 D_8006C560;
+u16 D_8006C562;
+u16 D_8006C564;
+u16 D_8006C566;
+u16 D_8006C568;
+u16 D_8006C56A;
+u8 D_8006C56C;
+s8 D_8006C56D;
+s8 D_8006C56E;
 s32 D_8006C570;
 
 s32 D_8003445C_3505C = 0;
@@ -844,10 +864,10 @@ void InitCommsMessages(void) {
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
 	D_8006C554 = D_8006C550;
-	D_80034460_35060 = &D_8006AC10;
-	D_80034468_35068 = &D_8006C410;
+	D_80034460_35060 = D_8006AC10;
+	D_80034468_35068 = D_8006C410;
 	D_80034470_35070 = (s32)dialoguePortraitsSegAddr;
-	D_8006C550 = &D_8006C450;
+	D_8006C550 = (u16 *)D_8006C450;
 	osSyncPrintf("INSIDE InitCommsMessages,  dialogue_offsets=%d\n", D_8006C550, &D_80034468_35068, &D_80034470_35070);
 }
 

@@ -561,17 +561,17 @@ void loadLevelData(u8 arg0)
 	default:
 
 	case 0:
-		var_s0 = func_800101F0_10DF0(&D_8006AC10, var_s0, 0x1800);
+		var_s0 = func_800101F0_10DF0(D_8006AC10, var_s0, 0x1800);
 		break;
 
 	case 1:
 		var_s0 += 0x1900;
-		var_s0 = func_800101F0_10DF0(&D_8006AC10, var_s0, 0x1800);
+		var_s0 = func_800101F0_10DF0(D_8006AC10, var_s0, 0x1800);
 		break;
 
 	case 2:
 		var_s0 += 0x3200;
-		var_s0 = func_800101F0_10DF0(&D_8006AC10, var_s0, 0x1800);
+		var_s0 = func_800101F0_10DF0(D_8006AC10, var_s0, 0x1800);
 		break;
 	}
 
@@ -582,15 +582,15 @@ void loadLevelData(u8 arg0)
 	default:
 
 	case 0:
-		var_s0 = func_800101F0_10DF0(&D_8006C450, var_s0, 0x100) + 0x3200;
+		var_s0 = func_800101F0_10DF0(D_8006C450, var_s0, 0x100) + 0x3200;
 		break;
 
 	case 1:
-		var_s0 = func_800101F0_10DF0(&D_8006C450, var_s0, 0x100) + 0x1900;
+		var_s0 = func_800101F0_10DF0(D_8006C450, var_s0, 0x100) + 0x1900;
 		break;
 
 	case 2:
-		var_s0 = func_800101F0_10DF0(&D_8006C450, var_s0, 0x100);
+		var_s0 = func_800101F0_10DF0(D_8006C450, var_s0, 0x100);
 		break;
 	}
 
@@ -600,7 +600,7 @@ void loadLevelData(u8 arg0)
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("commsSentenceInfo:                                ");
-	var_s0 = func_800101F0_10DF0(&D_8006C410, var_s0, 0x40);
+	var_s0 = func_800101F0_10DF0(D_8006C410, var_s0, 0x40);
 	osSyncPrintf("should be %6d, %s\n", 0x40, (unpackedSize == 0x40) ? okMessage : errorMessage);
 	if (var_s0 & 0xF)
 	{
