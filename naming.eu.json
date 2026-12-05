@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05T10:03:10Z",
-  "commit": "fb0f17a63bd1af5f15a6a9d0d2f30bea48b3fdd1",
+  "generated": "2026-12-05T10:52:26Z",
+  "commit": "6e854641b7d24fe4ad823c7262ea1792991912df",
   "version": "eu",
   "kinds": {
     "functions": {
@@ -58,33 +58,33 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 4604,
-      "named": 508,
-      "unnamed": 3936,
+      "total": 4619,
+      "named": 510,
+      "unnamed": 3949,
       "segment_address": 160,
       "by_source": {
         "EXE": 5,
         "TRACE": 15,
         "GUESS": 61,
-        "untagged": 427
+        "untagged": 429
       },
       "by_tier": {
         "high": 43,
         "medium": 38,
         "low": 0,
-        "none": 427
+        "none": 429
       },
       "groups": {
         "core": {
-          "total": 725,
-          "named": 66,
-          "unnamed": 655,
+          "total": 733,
+          "named": 67,
+          "unnamed": 662,
           "segment_address": 4
         },
         "libultra": {
-          "total": 283,
+          "total": 282,
           "named": 282,
-          "unnamed": 1,
+          "unnamed": 0,
           "segment_address": 0
         },
         "linker": {
@@ -94,9 +94,9 @@
           "segment_address": 29
         },
         "overlay_gameplay": {
-          "total": 2164,
-          "named": 101,
-          "unnamed": 1948,
+          "total": 2172,
+          "named": 102,
+          "unnamed": 1955,
           "segment_address": 115
         },
         "overlay_level": {
@@ -113,9 +113,9 @@
         }
       },
       "excluding_libultra": {
-        "total": 4321,
-        "named": 226,
-        "unnamed": 3935,
+        "total": 4337,
+        "named": 228,
+        "unnamed": 3949,
         "segment_address": 160
       },
       "symbol_file_only": {
@@ -127,21 +127,21 @@
     },
     "types": {
       "kind": "types",
-      "total": 747,
-      "named": 631,
+      "total": 742,
+      "named": 626,
       "unnamed": 116,
       "segment_address": 0,
       "by_source": {
         "EXE": 1,
         "TRACE": 0,
         "GUESS": 10,
-        "untagged": 620
+        "untagged": 615
       },
       "by_tier": {
         "high": 6,
         "medium": 5,
         "low": 0,
-        "none": 620
+        "none": 615
       },
       "groups": {
         "libultra": {
@@ -157,8 +157,8 @@
           "segment_address": 0
         },
         "include/structs.h": {
-          "total": 367,
-          "named": 253,
+          "total": 362,
+          "named": 248,
           "unnamed": 114,
           "segment_address": 0
         },
@@ -200,29 +200,29 @@
         }
       },
       "excluding_libultra": {
-        "total": 374,
-        "named": 258,
+        "total": 369,
+        "named": 253,
         "unnamed": 116,
         "segment_address": 0
       }
     },
     "fields": {
       "kind": "fields",
-      "total": 4227,
-      "named": 2650,
+      "total": 4222,
+      "named": 2645,
       "unnamed": 1577,
       "segment_address": 0,
       "by_source": {
         "EXE": 30,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2558
+        "untagged": 2553
       },
       "by_tier": {
         "high": 54,
         "medium": 38,
         "low": 0,
-        "none": 2558
+        "none": 2553
       },
       "groups": {
         "IMAGE": {
@@ -2355,12 +2355,6 @@
           "unnamed": 10,
           "segment_address": 0
         },
-        "PlayerInteractionScratch": {
-          "total": 3,
-          "named": 3,
-          "unnamed": 0,
-          "segment_address": 0
-        },
         "Unk801575E0": {
           "total": 14,
           "named": 2,
@@ -3435,12 +3429,6 @@
           "unnamed": 0,
           "segment_address": 0
         },
-        "AudioSoundPlayerState": {
-          "total": 2,
-          "named": 2,
-          "unnamed": 0,
-          "segment_address": 0
-        },
         "AnimFrame12": {
           "total": 6,
           "named": 6,
@@ -4085,29 +4073,29 @@
         }
       },
       "excluding_libultra": {
-        "total": 2580,
-        "named": 1050,
+        "total": 2575,
+        "named": 1045,
         "unnamed": 1530,
         "segment_address": 0
       }
     },
     "enum_members": {
       "kind": "enum_members",
-      "total": 361,
-      "named": 336,
-      "unnamed": 25,
+      "total": 332,
+      "named": 312,
+      "unnamed": 20,
       "segment_address": 0,
       "by_source": {
         "EXE": 3,
         "TRACE": 1,
-        "GUESS": 30,
-        "untagged": 302
+        "GUESS": 29,
+        "untagged": 279
       },
       "by_tier": {
         "high": 17,
-        "medium": 17,
+        "medium": 16,
         "low": 0,
-        "none": 302
+        "none": 279
       },
       "groups": {
         "gtStateOthermode_t": {
@@ -4137,24 +4125,6 @@
         "AL_MIDImeta": {
           "total": 2,
           "named": 2,
-          "unnamed": 0,
-          "segment_address": 0
-        },
-        "GameplayMode": {
-          "total": 17,
-          "named": 13,
-          "unnamed": 4,
-          "segment_address": 0
-        },
-        "GamePhase": {
-          "total": 7,
-          "named": 6,
-          "unnamed": 1,
-          "segment_address": 0
-        },
-        "Level": {
-          "total": 5,
-          "named": 5,
           "unnamed": 0,
           "segment_address": 0
         },
@@ -4262,9 +4232,9 @@
         }
       },
       "excluding_libultra": {
-        "total": 265,
-        "named": 240,
-        "unnamed": 25,
+        "total": 236,
+        "named": 216,
+        "unnamed": 20,
         "segment_address": 0
       }
     }

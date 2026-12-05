@@ -23,7 +23,7 @@ These do not depend on where anything is linked:
 
 - Name a new BSS gap `gap_bss` with the vram where the preceding BSS ends, and give the segment `bss_size`. A symbol that only C uses must be in `symbol_addrs.<version>.txt` to get a label.
 - Don't add a numeric RAM address to `undefined_syms.<version>.txt`. Write it relative to the label, file or segment it lives in.
-- Tentative definitions that C needs for codegen (53F0, FD80, CFE30, 1312D0, 158330) keep their storage in a gap under a `<name>_storage` label, and the C name is an alias of it.
+- Tentative definitions that C needs for codegen (53F0, FD80, CFE30, 158330) keep their storage in a gap under a `<name>_storage` label, and the C name is an alias of it.
 - In EU, plain `D_` names mean US addresses. Generated EU names use `eu_D_<vram>`.
 
 ## Checking a moved build
@@ -32,3 +32,13 @@ A build where something has moved will not match, but you can check it:
 
 - `tools/check_shared_hi.py <build dir> <elf> <map>` checks that no IDO `%lo` access relies on another variable's `%hi`. None does today.
 - Moving symbols can be compared against the matching build's ELF: every symbol should move by the same amount as the object it is in.
+
+## Moving a gap into C
+
+A gap is BSS of the C files linked around it: the tail of the file before it, the head of the file after it, or both (see the order in `bh.ld`). To define it in C:
+
+- IDO lays out a file's BSS in the order variables are first defined or referenced (a function-local static counts at its declaration). Defining the variables before the first function that uses them, in address order, gives that order. An expression statement such as `&var;` counts as a reference and emits no code; `sizeof` does not count.
+- Objects of 4 bytes or more are 4-aligned and objects of 8 bytes or more are 8-aligned, arrays included. Fill unused space with variables named by address (`u8 D_80159DD4[6];`), split so that no piece is aligned past its address.
+- A label inside a larger object is a view of it: replace its uses with the member or element (`D_8015F9D0.unk8`), or with a cast when it is part of a scalar (`(u8)D_80157FD2` reads the low byte with `lbu`, as the asm did).
+- Defining a variable in the file that uses it can change that file's code: a defined 8-aligned object shares `%hi` across its first 8 bytes, and more uses of one symbol can make IDO keep its address in a register. Check every function of the file.
+- In the yaml, remove (or shorten) the `gap_bss`, give a file that gains BSS a `.c_bss` entry, and move the vram of a `.c_bss` whose head moved into C. Remove the EU `D_... = eu_D_...` lines for the names that C now defines, then re-extract both versions.
