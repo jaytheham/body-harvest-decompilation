@@ -533,7 +533,6 @@ segments:
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1416E0, vram: 0x80160080}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/148000, vram: 0x801601B0}
 
-
   # CFE30.c's BSS holds only a tentative definition that C needs for codegen; linked here,
   # NOLOAD over nothing the program uses, it takes no room in the outside overlay's BSS.
   - name: overlay_gameplay_outside_tentative
@@ -561,7 +560,6 @@ segments:
       - [0x167C90, c, overlay_gameplay/inside/167C90] # Camera
       - [0x16AF30, c, overlay_gameplay/inside/16AF30] # Effects
       - [0x173B60, c, overlay_gameplay/inside/bss_800A5860]
-      - [0x173B60, c, overlay_gameplay/inside/bss_800A5860_2]
       - [0x173B60, c, overlay_gameplay/inside/173B60] # UI & pause menu
       - [0x175EB0, .data, overlay_gameplay/inside/167C90] # Camera
       - [0x175EC0, .data, overlay_gameplay/inside/158330] # Lighting, room data & level tables
@@ -576,13 +574,12 @@ segments:
       # BSS that no C file declares yet is generated as labelled storage (gap_bss).
       # 158330 keeps a tentative definition of D_800E6468 for codegen; its real storage is
       # D_800E6468_storage in bss_800A5860.c, and 158330's own BSS is linked aside
-      # (overlay_gameplay_inside_tentative).
+      # (overlay_gameplay_inside_tentative). 173B60.c's BSS ends with the pause menu's
+      # pendingSelection, the last word of the inside BSS.
       - {start: 0x18D7E0, type: .fixed_bss, name: overlay_gameplay/inside/158330, vram: 0x800A5720, linker_entry: false}
       - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/bss_800A5860, vram: 0x800A5720}
-      - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/bss_800A5860_2, vram: 0x800FCF20}
-      - {start: 0x18D7E0, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF4C, linker_entry: false}
+      - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF20}
 
-  # The pause menu's deferred selection is a function static at a word-aligned address.
   # 158330.c's BSS holds only a tentative definition that C needs for codegen; linked here,
   # NOLOAD over nothing the program uses, it takes no room in the inside overlay's BSS.
   - name: overlay_gameplay_inside_tentative
@@ -596,20 +593,6 @@ segments:
     overlay: true
     subsegments:
       - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/158330, vram: 0x807F0200}
-
-  - name: overlay_gameplay_inside_menu
-    type: code
-    start: 0x18D7E0
-    vram: 0x800FCF4C
-    # Linked after the inside overlay's last variable (D_800FCF48 in bss_800A5860_2.c): the static is
-    # the last word of the inside BSS. A C file's BSS is padded to 16 bytes, so it can't simply follow.
-    vram_symbol: (D_800FCF48 + 0x4)
-    bss_size: 0x10
-    subalign: 4
-    exclusive_ram_id: 80070270
-    overlay: true
-    subsegments:
-      - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF4C}
 
   # Fixed-size buffers (frame buffers, level tables, ...) that code reaches by symbol. Nothing in the
   # ROM: they are generated as labelled storage, linked after the gameplay overlays.

@@ -47,7 +47,7 @@ func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x80070270 */
 D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
 D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
 D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
-D_800FCF50 = overlay_gameplay_inside_173B60_c_bss + 0x4; /* end of the inside BSS: after 173B60.c's one word, its pause-menu static */
+D_800FCF50 = _overlay_gameplay_insideSegmentBssEnd; /* end of the inside overlay BSS */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DEE0 */
 
 /* Regional loader asset banks. */
