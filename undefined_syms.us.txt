@@ -289,6 +289,7 @@ D_800481BD = alienInstances + 0x25;
 D_8004D350 = D_8004D348 + 0x8;
 D_8004DC74 = callbackFunctions + 0xC;
 D_8004E798 = vehicleInstances + 0xAC8;
+D_8004F374 = vehicleInstances + 0x16A4;
 D_80051458 = buildingInstances + 0x980;
 D_800521F0 = buildingInstances + 0x1718;
 D_80052542 = D_80052540 + 0x2;
