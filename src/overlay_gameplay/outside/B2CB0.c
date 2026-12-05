@@ -182,7 +182,7 @@ void func_800A41B0_B3160(u8 arg0) {
 	if (rootNode != -1) {
 
 		chain = D_8014DD50[rootNode].unkC;
-		if (currentLevel < 4) {
+		if (currentLevel < LEVEL_SIBERIA) {
 
 			node1 = D_8014DD50[chain].unkD;
 			node2 = D_8014DD50[node1].unkD;
@@ -226,7 +226,7 @@ void func_800A41B0_B3160(u8 arg0) {
 				D_8014DD50[armB].unk6Unsigned = 0xE000;
 			}
 
-			if ((currentLevel == 1) || (currentLevel == 3)) {
+			if ((currentLevel == LEVEL_GREECE) || (currentLevel == LEVEL_AMERICA)) {
 				levelStep = 0xF;
 			} else {
 				levelStep = 0xA;
@@ -305,8 +305,8 @@ void func_800A41B0_B3160(u8 arg0) {
 	}
 
 	if ((alienInstances[arg0].flags & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
-		if (!((currentLevel == 4) && (alienInstances[arg0].unk1B == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
-			if (((currentLevel < 3) && (alienInstances[arg0].unk24 < 0xC)) || ((currentLevel >= 3) && (alienInstances[arg0].unk24 < 6))) { // Greece and Java, max minions 12; America and Siberia, max minions 6
+		if (!((currentLevel == LEVEL_SIBERIA) && (alienInstances[arg0].unk1B == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
+			if (((currentLevel < LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 0xC)) || ((currentLevel >= LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 6))) { // Greece and Java, max minions 12; America and Siberia, max minions 6
 				if ((alienInstances[arg0].unk26 == 0) && !(alienInstances[arg0].flags & 0x1000)) {
 					alienInstances[arg0].flags |= 0x1000;
 					alienInstances[arg0].flags &= ~0x4000;
@@ -315,19 +315,19 @@ void func_800A41B0_B3160(u8 arg0) {
 
 					// minion spawn type and amount
 					switch (currentLevel) {
-					case 1: // Greece = 6 Fleas
+					case LEVEL_GREECE: // Greece = 6 Fleas
 						alienInstances[arg0].unk3C = 0xD;
 						alienInstances[arg0].unk3D = 6;
 						break;
-					case 2: // Java = 3 Doodlebugs (red flying kamikaze)
+					case LEVEL_JAVA: // Java = 3 Doodlebugs (red flying kamikaze)
 						alienInstances[arg0].unk3C = 0xA;
 						alienInstances[arg0].unk3D = 3;
 						break;
-					case 3: // America = 3 Torabugs (purple flying gunship)
+					case LEVEL_AMERICA: // America = 3 Torabugs (purple flying gunship)
 						alienInstances[arg0].unk3C = 0xA;
 						alienInstances[arg0].unk3D = 3;
 						break;
-					case 4: // Siberia
+					case LEVEL_SIBERIA: // Siberia
 						if (alienInstances[arg0].unk1B == 2) { // stage 3 = 2 Sharks (lightning fish) - doesn't happen in finished game. branch explicitly skipped with check above
 							alienInstances[arg0].unk3C = 7;
 							alienInstances[arg0].unk3D = 2;
@@ -347,10 +347,10 @@ void func_800A41B0_B3160(u8 arg0) {
 					forward = (f32) -((f32) coss((u16) (alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 
 					switch (currentLevel) {
-					case 1:
+					case LEVEL_GREECE:
 						node1 = 320;
 						break;
-					case 4:
+					case LEVEL_SIBERIA:
 						node1 = 200;
 						break;
 					default:
@@ -417,7 +417,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 
 	typeIndex = alienInstances[arg0].typeIndex;
 
-	if (currentLevel < 4) {
+	if (currentLevel < LEVEL_SIBERIA) {
 		nextNode = D_8014DD50[alienInstances[arg0].unkC].unkC;
 		childNode = D_8014DD50[nextNode].unkC;
 		siblingNode = D_8014DD50[nextNode].unkD;
@@ -437,14 +437,14 @@ void func_800A4C28_B3BD8(u8 arg0) {
 	if (D_8014DD50[nextNextNextNode].unkD != -1) {
 		func_80090948_9F8F8((s8)nextNextNode, 0x7D0);
 		func_80090948_9F8F8(nextNextNextNode, 0x7D0);
-	} else if (currentLevel != 4) {
+	} else if (currentLevel != LEVEL_SIBERIA) {
 		nextNextNode = -1;
 		nextNextNextNode = -1;
 	}
 
 	func_80085E2C_94DDC(arg0, nextNode, 0x4000);
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKE) {
-		if (currentLevel < 4) {
+		if (currentLevel < LEVEL_SIBERIA) {
 			animationNodes[0] = nextNode;
 			animationNodes[1] = childNode;
 			direction = D_8014DD50[nextNode].unk6Unsigned;

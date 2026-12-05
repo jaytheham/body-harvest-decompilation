@@ -104,7 +104,7 @@ void func_800EFFB4_FEF64(void) {
 	s16 temp;
 
 	switch (currentLevel) {
-		case 1:
+		case LEVEL_GREECE:
 			if (func_8011D260_12C210(0x46, -0x25) == -1) {
 				osSyncPrintf("**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n");
 			}
@@ -117,7 +117,7 @@ void func_800EFFB4_FEF64(void) {
 				osSyncPrintf("**** ERROR: Cutscenes: AlphaTransmute: Building not present ****\n");
 			}
 			/* fallthrough */
-		case 2:
+		case LEVEL_JAVA:
 		default:
 			temp = -1;
 			break;

@@ -782,7 +782,7 @@ void LoadAndPlayLevels(void) {
 		case 2:
 			if (currentLevel == LEVEL_COMET
 #if defined(VERSION_EU)
-				|| (currentLevel == 3 && (gameInfoFlags & 0x80) != 0)
+				|| (currentLevel == LEVEL_AMERICA && (gameInfoFlags & 0x80) != 0)
 #endif
 			) {
 				SetMusicVolumeLevel(3);

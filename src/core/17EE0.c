@@ -439,12 +439,12 @@ s16 UpdateDialogue(void) {
 		if ((D_80034494_35094 != 0) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0)) && (D_8006C566 == 0xFFFF)) {
 			if (D_80034498_35098 != 0) {
 				if (D_80034490_35090 != 0) {
-					if ((currentLevel == 3) && (D_8006C570 == 2)) {
+					if ((currentLevel == LEVEL_AMERICA) && (D_8006C570 == 2)) {
 						func_800072CC_7ECC(0x3F);
 					} else {
 						func_800072CC_7ECC(D_8006C570);
 					}
-				} else if ((currentLevel == 3) && (D_8006C570 == 2)) {
+				} else if ((currentLevel == LEVEL_AMERICA) && (D_8006C570 == 2)) {
 					func_800073B8_7FB8(0x3F);
 				} else {
 					func_800073B8_7FB8(D_8006C570);

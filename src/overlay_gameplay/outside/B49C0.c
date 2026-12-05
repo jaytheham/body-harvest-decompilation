@@ -381,7 +381,7 @@ void func_800A68CC_B587C(void) {
 			func_800FB484_10A434(D_80052B34, sp2C);
 
 			temp = func_800B84D0_C7480(sp2E, sp2C) >> 8;
-			if ((currentLevel == 3) && (D_8013D894_14C844 == 1)) {
+			if ((currentLevel == LEVEL_AMERICA) && (D_8013D894_14C844 == 1)) {
 				temp = 0x7D0;
 			}
 			func_800FB468_10A418(D_80052B34, temp);
@@ -685,7 +685,7 @@ void func_800A7C6C_B6C1C(void) {
 
 	spA4 = D_8013D8B0_14C860;
 
-	if (currentLevel == 5) {
+	if (currentLevel == LEVEL_COMET) {
 		return;
 	}
 
@@ -698,9 +698,9 @@ void func_800A7C6C_B6C1C(void) {
 		switch (beaconTable[currentLevel - 1][i].state) {
 			case 1:
 				if (beaconTable[currentLevel - 1][i].timer == 0x19) {
-					if ((func_8000726C_7E6C(0x14) != 0) && (currentLevel == 4)) {
+					if ((func_8000726C_7E6C(0x14) != 0) && (currentLevel == LEVEL_SIBERIA)) {
 						PlayDialogue(0xDE);
-					} else if ((currentLevel == 4) && (currentShieldWallIndex == 2)) {
+					} else if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
 						PlayDialogue(0xDD);
 						func_80013324_13F24();
 					} else {
@@ -771,7 +771,7 @@ void func_800A7C6C_B6C1C(void) {
 					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x181, tempX, terrainY, tempZ, 0.5f);
 					func_800A7B84_B6B34(tempX, tempZ);
-					if ((currentLevel == 1) && (currentShieldWallIndex == 0)) {
+					if ((currentLevel == LEVEL_GREECE) && (currentShieldWallIndex == 0)) {
 						PlayDialogue(0x101);
 					}
 				}
@@ -872,7 +872,7 @@ void func_800A854C_B74FC(void)
 			func_800F9D60_108D10(powerupItems[i].unk0, powerupItems[i].unk4, &sp8C, &sp8A, &sp88);
 			yLimit = (sp88 < sp8C) ? sp8C : sp88;
 
-			if ((currentLevel != 4 || currentShieldWallIndex != 2) && yLimit < waterLevel) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
+			if ((currentLevel != LEVEL_SIBERIA || currentShieldWallIndex != 2) && yLimit < waterLevel) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
 			{
 				yLimit = waterLevel;
 			}

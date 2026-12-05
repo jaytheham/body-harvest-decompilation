@@ -629,7 +629,7 @@ void DrawStatusBars(void)
 				if (D_80158FE4 != 0)
 				{
 
-					if ((currentLevel != 1) || (D_80158FE4->typeIndex != 0x12))
+					if ((currentLevel != LEVEL_GREECE) || (D_80158FE4->typeIndex != 0x12))
 					{
 						lengthValue = (f32) (((f64) ((f32) D_80158FE4->hitPoints)) / 500.0);
 
@@ -649,7 +649,7 @@ void DrawStatusBars(void)
 
 					value = D_80158FE8->hitPoints;
 					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].unk19;
-					if (currentLevel == 5)
+					if (currentLevel == LEVEL_COMET)
 					{
 						value = (s16)(value / 3);
 					}
@@ -679,7 +679,7 @@ void DrawStatusBars(void)
 	if (D_8014F1FA != 0x80)
 	{
 		blinkPeriod = 5 - (drowningCounter / 200);
-		if (currentLevel == 5)
+		if (currentLevel == LEVEL_COMET)
 		{
 			verticalOffset = 0;
 		}
@@ -717,7 +717,7 @@ void DrawStatusBars(void)
 		{
 			func_8009C6CC_AB67C(0x50, (s16) ((screenHeight + verticalOffset) - 0x1E), 0.0f, 0, &D_8025F540, 0, 0, 0, 0x30);
 		}
-		if (currentLevel < 5)
+		if (currentLevel < LEVEL_COMET)
 		{
 			if ((D_8014F204 != D_8004816A) && ((((s32)(u8) D_800314C4) - 3) >= D_8004816A))
 			{

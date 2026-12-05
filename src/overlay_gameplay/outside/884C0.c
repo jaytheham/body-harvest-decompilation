@@ -337,7 +337,7 @@ s32 func_8007956C_8851C(u8 arg0)
 	{
 		return -1;
 	}
-	if (currentLevel == 5)
+	if (currentLevel == LEVEL_COMET)
 	{
 		if (arg0 == 0x14)
 		{
@@ -381,7 +381,7 @@ s32 func_8007956C_8851C(u8 arg0)
 		alienInstances[slotIndex].parentIndex = func_8007956C_8851C(0);
 		func_80079510_884C0(slotIndex);
 	}
-	if (currentLevel == 3) // update Burrower/sandworm bookkeeping in America
+	if (currentLevel == LEVEL_AMERICA) // update Burrower/sandworm bookkeeping in America
 	{
 		if ((arg0 == 9) || (arg0 == 8)) 
 		{
@@ -500,7 +500,7 @@ void RemoveAlien(s32 arg0)
 	{
 		RemoveAlien(alien->parentIndex); // recursive call of this func?
 	}
-	if (currentLevel == 3)
+	if (currentLevel == LEVEL_AMERICA)
 	{
 		if ((typeIndex == 9) || (typeIndex == 8)) // if Burrower (sandworms in America), update bookkeeping
 		{
@@ -648,7 +648,7 @@ s32 SetActiveObjectYPos(s32 arg0) {
 		}
 
 		if (alienTypes[typeIndex].flags & 0x81) {
-			if ((currentLevel != 4) || (typeIndex != 7)) {
+			if ((currentLevel != LEVEL_SIBERIA) || (typeIndex != 7)) {
 				if (floorY < waterLevel) {
 					floorY = (s16) waterLevel;
 				}
@@ -663,7 +663,7 @@ s32 SetActiveObjectYPos(s32 arg0) {
 		if (hitType != 0xFF) {
 			if (alienTypes[typeIndex].flags & 0x10) {
 				if ((alienInstances[arg0].unk2 < (hitY - 0x32)) || !(alienTypes[typeIndex].flags & 0x80000001)) {
-					if ((currentLevel != 3) || ((typeIndex != 9) && (typeIndex != 8))) {
+					if ((currentLevel != LEVEL_AMERICA) || ((typeIndex != 9) && (typeIndex != 8))) {
 						return 1;
 					}
 				}
@@ -835,7 +835,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 	u8 type;
 	u8 stage;
 	i = 0;
-	if (currentLevel == 3)
+	if (currentLevel == LEVEL_AMERICA)
 	{
 		type = alienInstances[arg0].typeIndex;
 		if ((type == 9) || (type == 8))
@@ -1237,7 +1237,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 		ground.x = alienInstances[arg0].unk0;
 		ground.z = alienInstances[arg0].unk4;
 
-		if (currentLevel == 3) {
+		if (currentLevel == LEVEL_AMERICA) {
 			yOffset = func_800B84D0_C7480(alienInstances[arg0].unk0, alienInstances[arg0].unk4) >> 8;
 			func_800B2354_C1304(&ground.x, color, (((yOffset - alienInstances[arg0].unk2) + 0x4B0) / 600.0f) * 256.0f, (((yOffset - alienInstances[arg0].unk2) + 0x4B0) / 600.0f) * 800.0f);
 		} else {
@@ -1321,14 +1321,14 @@ void DrawComplexObjectShadows(void)
 		inst = &alienInstances[new_var];
 		if (!(inst->flags & ALIEN_FLAG_ACTIVATION_PENDING) || (inst->flags & ALIEN_FLAG_WALKER_SLOT))
 		{
-			if (currentLevel == 1 && inst->typeIndex == 0x22)
+			if (currentLevel == LEVEL_GREECE && inst->typeIndex == 0x22)
 			{
 				if (!(inst->flags & ALIEN_FLAG_UNKF))
 				{
 					continue;
 				}
 			}
-			if (currentLevel == 3)
+			if (currentLevel == LEVEL_AMERICA)
 			{
 				if (inst->typeIndex == 9)
 				{
@@ -2002,7 +2002,7 @@ void func_8007D690_8C640(void) {
 								}
 							}
 
-							if ((currentLevel == 2) && (typeIndex != 1) && !(((u16)indexSnapshot[0] + D_80052A8C) & 0xF) && (func_800BC5DC_CB58C((s16) alienIndex) != 0)) {
+							if ((currentLevel == LEVEL_JAVA) && (typeIndex != 1) && !(((u16)indexSnapshot[0] + D_80052A8C) & 0xF) && (func_800BC5DC_CB58C((s16) alienIndex) != 0)) {
 								workValue = D_8014ECCC;
 								continue;
 							} else {
@@ -2589,7 +2589,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 			func_8007E980_8D930(&alienInstances[arg0], xA, zA);
 
 			if (arg2 == 0) {
-				if ((currentLevel != 3) || ((typeIndex != 9) && (typeIndex != 8))) {
+				if ((currentLevel != LEVEL_AMERICA) || ((typeIndex != 9) && (typeIndex != 8))) {
 					return 1;
 				}
 			} else {
@@ -2621,7 +2621,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 
 					scratch = func_8007EB74_8DB24(&alienInstances[arg0], (AlienInstance *)&vehicleInstances[vehIndex]);
 					if (arg2 == 0) {
-						if ((currentLevel != 3) || ((typeIndex != 9) && (typeIndex != 8))) {
+						if ((currentLevel != LEVEL_AMERICA) || ((typeIndex != 9) && (typeIndex != 8))) {
 							return 1;
 						}
 					} else if (D_8014ECD8 == vehIndex) {
@@ -3236,7 +3236,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 			alienFlags = alienInstances[arg0].flags;
 			if (((alienFlags & ALIEN_FLAG_TARGET_VEHICLE) && !(alienFlags & ALIEN_FLAG_FOLLOWER_SLOT)) || (alienInstances[arg0].unk24 == 0x1B)) {
 				osSyncPrintf("Human enters\n");
-				if ((currentLevel == 4) && (currentShieldWallIndex == 2)) {
+				if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
 					func_800153D8_15FD8(0xC5);
 				}
 				RemoveAlien(arg0);
@@ -3690,7 +3690,7 @@ s16 func_80082394_91344(s16 arg0, s16 arg1, s32 arg2) {
 	}
 
 	if ((D_80052B34->typeIndex == 0) && (D_80048180 == 0)) {
-		if (currentLevel < 4) {
+		if (currentLevel < LEVEL_SIBERIA) {
 			arg2 *= levelScale[currentLevel - 1];
 		}
 		distance = MAX(BH_ABS(arg0 - D_80052B34->unk0), BH_ABS(arg1 - D_80052B34->unk4));
@@ -3961,7 +3961,7 @@ s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
 	{
 		var_t1 = alienTypes[typeIndex].bodyHeight + alienTypes[typeIndex].unk38;
 	}
-	if (((alienInstances[arg0].flags & (ALIEN_FLAG_FALL | ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_DEAD)) || (alienTypes[typeIndex].flags & 0xC1)) && (((var_v0 = -1, currentLevel != 3)) || ((typeIndex != 9) && (typeIndex != 8))))
+	if (((alienInstances[arg0].flags & (ALIEN_FLAG_FALL | ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_DEAD)) || (alienTypes[typeIndex].flags & 0xC1)) && (((var_v0 = -1, currentLevel != LEVEL_AMERICA)) || ((typeIndex != 9) && (typeIndex != 8))))
 	{
 		sp34 = alienInstances[arg0].unk2;
 		var_v0 = -1;
@@ -5806,7 +5806,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 	if ((currentShieldWallIndex != arg0->unk1B) && (arg0->unk1B != 0xFF)) {
 		return 0;
 	}
-	if ((D_8004DCBC != 0) || (currentLevel == 5)) {
+	if ((D_8004DCBC != 0) || (currentLevel == LEVEL_COMET)) {
 		arg1 = (s16)(arg1 >> 1);
 	}
 	if (gameInfoFlags & D_80052ACD_FLAG_EASY_MODE) {
@@ -5880,7 +5880,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 
 	// outside Comet, don't allow Black Adam's health below 10
 	// on Comet, don't allow BAD (Black Adam Driving? the fight before Daisy rescue) health below 10
-	if (((savedTypeIndex == 0x12) && (currentLevel != 5)) || ((currentLevel == 5) && (savedTypeIndex == 0x26))) {
+	if (((savedTypeIndex == 0x12) && (currentLevel != LEVEL_COMET)) || ((currentLevel == LEVEL_COMET) && (savedTypeIndex == 0x26))) {
 		if (arg0->hitPoints < 0xA) {
 			arg0->hitPoints = 0xA;
 		}
@@ -5909,7 +5909,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 		if (((savedTypeIndex | 0) == 0xD) || (savedTypeIndex == 0xE) || (savedTypeIndex == 4) || (savedTypeIndex == 0x16)) {
 			arg0->direction = arg2;
 		}
-		if (((currentLevel == 1) && (savedTypeIndex == 9)) || ((currentLevel == 2) && (savedTypeIndex == 0x26))) {
+		if (((currentLevel == LEVEL_GREECE) && (savedTypeIndex == 9)) || ((currentLevel == LEVEL_JAVA) && (savedTypeIndex == 0x26))) {
 			arg0->flags |= ALIEN_FLAG_UNKF;
 		}
 		if (((savedTypeIndex == 0xE) || ((savedTypeIndex | 0) == 0xD) || (savedTypeIndex == 4)) && ((s32)originalType->unk3A < arg1)) {
@@ -6037,7 +6037,7 @@ void func_80088760_97710(AlienInstance *alien) {
 	}
 
 	// Siberia boss's tail stinger
-	if ((typeIndex == 0x1C) && (currentLevel == 4)) {
+	if ((typeIndex == 0x1C) && (currentLevel == LEVEL_SIBERIA)) {
 		alien->unk2C = 0x50;
 	}
 
@@ -7143,7 +7143,7 @@ void func_8008C428_9B3D8(u8 arg0)
 	inst->speed = 0x140;
 	inst->unk26 = func_800038E0_44E0() % 10;
 	inst->unk3C = 1;
-	if (currentLevel != 1)
+	if (currentLevel != LEVEL_GREECE)
 	{
 		inst->flags |= ALIEN_FLAG_UNKD;
 		inst->unk2C = 0xC8;
@@ -7211,7 +7211,7 @@ void func_8008C8B8_9B868(u8 arg0) {
 			func_80089200_981B0(arg0, 4, 0x5A);
 		}
 
-		if (((currentLevel == 1) && !(alienInstances[arg0].unk2C & 7)) || ((currentLevel != 1) && ((alienInstances[arg0].unk2C % 20) == 0))) {
+		if (((currentLevel == LEVEL_GREECE) && !(alienInstances[arg0].unk2C & 7)) || ((currentLevel != LEVEL_GREECE) && ((alienInstances[arg0].unk2C % 20) == 0))) {
 			if (!(func_800038E0_44E0() & 3)) {
 				random[1] = func_800038E0_44E0();
 				random[2] = func_800038E0_44E0();
@@ -7240,7 +7240,7 @@ void func_8008C8B8_9B868(u8 arg0) {
 			x = D_8014DD50[routeIndex].unkC;
 			siblingNode = D_8014DD50[x].unkD;
 			nodes[0] = D_8014DD50[siblingNode].unkD;
-			if (currentLevel == 1) {
+			if (currentLevel == LEVEL_GREECE) {
 				func_800821F0_911A0(arg0, nodes[0], 6, (u8 *)D_8013C544_14B4F4);
 			} else {
 				x = D_8014DD50[nodes[0]].unkC;

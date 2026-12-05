@@ -414,7 +414,7 @@ void func_8011694C_1258FC(void) {
 	D_8015EA4E = 0;
 	D_8015EA50 = 0;
 
-	if (currentLevel == 1) {
+	if (currentLevel == LEVEL_GREECE) {
 		D_80052554 = 0x400;
 	} else {
 		D_80052554 = 0;
@@ -450,15 +450,15 @@ void func_8011694C_1258FC(void) {
 	i = 0x1F;
 	do {
 		type = &buildingTypes[i];
-		if (currentLevel == 1) {
+		if (currentLevel == LEVEL_GREECE) {
 			if ((((i == (*buildings.targetTypeRead)) || (i == scan.siberiaTypeId)) || (i == 6)) || (i == 0x14)) {
 				type->unk1A[0] |= 8;
 			}
-		} else if (currentLevel == 2) {
+		} else if (currentLevel == LEVEL_JAVA) {
 			if ((i == D_8015EA28) || (i == 6) || (i == 0xD) || (i == 0xE) || (i == 0x10) || (i == 0x16)) {
 				type->unk1A[0] = type->unk1A[0] | 8;
 			}
-		} else if (currentLevel == 3) {
+		} else if (currentLevel == LEVEL_AMERICA) {
 			if ((i == 7) || (i == 0x12) || (i == 0xC) || (i == 0x15)) {
 				type->unk1A[0] |= 8;
 			}
@@ -618,14 +618,14 @@ void func_8011694C_1258FC(void) {
 	} while (i--);
 
 	switch (currentLevel) {
-	case 1:
+	case LEVEL_GREECE:
 		D_8015EA54 = func_8011D260_12C210(0x40, -0x1C);
 		D_8015EA55 = func_8011D260_12C210(0x42, -0x1C);
 		D_8015EA56 = func_8011D260_12C210(0x43, -0x1C);
 		break;
-	case 2:
+	case LEVEL_JAVA:
 		break;
-	case 5:
+	case LEVEL_COMET:
 		i = 0xFE;
 		do {
 			buildings.inst = &buildingInstances[i];
@@ -836,7 +836,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	D_80159262 = 0;
 	D_8005254C &= ~7;
 	vehicleLockCategory[entry->vehicleIndex] = 0;
-	if (currentLevel == 3) {
+	if (currentLevel == LEVEL_AMERICA) {
 		func_80112A98_121A48(300.0 * ((f32)coss(-0x4000 - yaw) / 32768.0) + x,
 			300.0 * ((f32)sins(-0x4000 - yaw) / 32768.0) + z, 0x258);
 	} else {
@@ -844,7 +844,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 			((f32)sins(-0x4000 - yaw) / 32768.0) * 200.0 + z, 0x190);
 	}
 	func_801176F4_1266A4(D_80052543, 0, entry->vehicleIndex);
-	if (currentLevel == 1 && entry - D_80148620_1575D0 == 3) {
+	if (currentLevel == LEVEL_GREECE && entry - D_80148620_1575D0 == 3) {
 		D_80159262 = 1;
 		func_800FB44C_10A3FC(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
 		func_800FB484_10A434(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
@@ -952,7 +952,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 
 	} else {
 		if (D_8015EB78 == 0) {
-			if (currentLevel != 1 || building->keyId != 0x2E ||
+			if (currentLevel != LEVEL_GREECE || building->keyId != 0x2E ||
 				func_8000726C_7E6C(0xA) == 0) {
 				QueueMessage(0);
 			}
@@ -1065,7 +1065,7 @@ s32 func_801185F8_1275A8(BuildingInstance *arg0, s16 arg1) {
 s32 func_80118670_127620(s32 arg0, s32 arg1) {
 	s32 result;
 
-	if (currentLevel != 1) {
+	if (currentLevel != LEVEL_GREECE) {
 		return 0x400;
 	}
 	if (func_80118460_127410((s16)arg0, (s16)arg1, 0x4B, -6) < 0x14) {
@@ -1138,7 +1138,7 @@ void func_80118774_127724(void) {
 	firstBuilding = func_80115F20_124ED0(D_80052B34->unk0, D_80052B34->unk4, &neighborA, &neighborB);
 	queueCount = 0;
 
-	if ((currentLevel == 2) && (D_80159320 & 0x800000)) {
+	if ((currentLevel == LEVEL_JAVA) && (D_80159320 & 0x800000)) {
 		D_80159DDF = func_8011D260_12C210(-0x10, 0x4D);
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
@@ -1729,7 +1729,7 @@ void func_8011A604_1295B4(void) {
 			D_8015EA2C = 1.0f;
 			D_8015EA30 = -0.05f;
 			foundEntry = func_801176B0_126660();
-			if ((currentLevel == 1) && (foundEntry == &D_80148620_1575D0[4])) {
+			if ((currentLevel == LEVEL_GREECE) && (foundEntry == &D_80148620_1575D0[4])) {
 				if (D_80052544 == 0) { foundEntry->vehicleType = 2; } else { foundEntry->vehicleType = 3; }
 			}
 			if (foundEntry != NULL) {
@@ -1752,7 +1752,7 @@ void func_8011A604_1295B4(void) {
 	}
 
 	// logic for triggering Atlantis raising?
-	if ((currentLevel == 1) && (func_8000726C_7E6C((u64) 0x1A) != 0) && (func_8000726C_7E6C((u64) 0x19) != 0) &&
+	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C((u64) 0x1A) != 0) && (func_8000726C_7E6C((u64) 0x19) != 0) &&
 		(func_8000726C_7E6C((u64) 0x17) == 0)) {
 		func_802D4CD0_18D7E0(0x16, 0); // send case 0x16 to mission/cutscene dispatcher - Atlantis raising cutscene
 		func_800072CC_7ECC((u64) 0x17);
@@ -1839,17 +1839,17 @@ void func_8011A604_1295B4(void) {
 				i--;
 				inst->yCoord = (s16) (func_800B84D0_C7480(inst->xCoord, inst->zCoord) >> 8);
 
-				if (currentLevel == 3) {
+				if (currentLevel == LEVEL_AMERICA) {
 					if (type->model == D_B00D230) {
 						func_8012D84C_13C7FC(currentLevel);
 					}
-				} else if (currentLevel == 4) {
+				} else if (currentLevel == LEVEL_SIBERIA) {
 					if (type->model == D_C012598) {
 						func_8012D84C_13C7FC(currentLevel);
 					}
 
 				// on Comet spawn various ammo pickups depending on building type destroyed
-				} else if (currentLevel == 5) {
+				} else if (currentLevel == LEVEL_COMET) {
 					if (type->model == D_D011660) {
 						func_800A8A68_B7A18(inst->xCoord, inst->yCoord, inst->zCoord, 0x1A);
 					} else if (type->model == D_D00C4B8) {
@@ -1876,8 +1876,8 @@ void func_8011A604_1295B4(void) {
 				if (flags & 4) {
 					if (!(flags & 0x10) && (inst->hitPoints < (type->unk19 >> 2))) {
 						inst->unk8 = (((flags | 0x210) ^ flags) << 12) ^ inst->unk8;
-						if ((currentLevel < 5) && ((currentLevel != 4) || (inst->buildingType != 4)) &&
-							((currentLevel != 3) || (inst->buildingType != 2))) {
+						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
+							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
 							func_800D249C_E144C(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
 												 inst->zCoord, 0xC8, 0x55, 0x55, (s32) entryId, 0);
 						}
@@ -1926,20 +1926,20 @@ void func_8011A604_1295B4(void) {
 		{
 
 			// building specific sound effects?
-			if ((currentLevel == 3) && (type->model == D_B007F80)) {
+			if ((currentLevel == LEVEL_AMERICA) && (type->model == D_B007F80)) {
 				xPos = inst->xCoord;
 				zPos = inst->zCoord;
 				if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {
 					func_801371B8_146168(inst, 0x32, xPos, inst->yCoord, zPos, 0.2f);
 				}
-			} else if ((currentLevel == 1) && (type->model == D_90193F8) && (func_8000726C_7E6C((u64) 0x13) == 0)) {
+			} else if ((currentLevel == LEVEL_GREECE) && (type->model == D_90193F8) && (func_8000726C_7E6C((u64) 0x13) == 0)) {
 				xPos = inst->xCoord;
 				zPos = inst->zCoord;
 				if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {
 					func_801371B8_146168(inst, 0x175, xPos, inst->yCoord, zPos, 0.2f);
 				}
-			} else if (((currentLevel == 2) && (type->model == D_A01E340)) || ((currentLevel == 4) && (type->model == D_C014920)) ||
-					   ((currentLevel == 5) && (type->model == D_D010EB0))) {
+			} else if (((currentLevel == LEVEL_JAVA) && (type->model == D_A01E340)) || ((currentLevel == LEVEL_SIBERIA) && (type->model == D_C014920)) ||
+					   ((currentLevel == LEVEL_COMET) && (type->model == D_D010EB0))) {
 				xPos = inst->xCoord;
 				zPos = inst->zCoord;
 				if (BUILDING_SOUND_DISTANCE_SQ(xPos, zPos) < 0x3D0900) {

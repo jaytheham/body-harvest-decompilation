@@ -50,14 +50,6 @@ typedef enum GamePhase {
 	GAME_PHASE_MOVIE_PLAYBACK = 6 // Movie playback
 } GamePhase;
 
-typedef enum Level {
-	LEVEL_GREECE = 1,
-	LEVEL_JAVA = 2,
-	LEVEL_AMERICA = 3,
-	LEVEL_SIBERIA = 4,
-	LEVEL_COMET = 5
-} Level;
-
 typedef enum GameStateFlags {
 	GAME_STATE_FLAG_UNK1 = 1, // AI - D_80031420 is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
 	GAME_STATE_FLAG_BLACK_ADAM = 2, // AI - bit 1 is the upper bit of the blood setting (mask 3); no separate reader of it was found

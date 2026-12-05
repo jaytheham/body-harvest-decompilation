@@ -942,7 +942,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	s16 sp2C;
 	s16 sp2A;
 	u8 alienIdx;
-	if ((buildingInstances[arg0].unk7 == 0) || ((currentLevel == 3) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
+	if ((buildingInstances[arg0].unk7 == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
 	{
 		return 0xFF;
 	}
@@ -961,7 +961,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 
 		func_8011C680_12B630(alienIdx, buildingInstances[arg0].unk11);
 		func_800AD0F0_BC0A0(alienIdx);
-		if (currentLevel == 4 && currentShieldWallIndex == 0 && func_8000726C_7E6C(0xB) == 0 && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
+		if (currentLevel == LEVEL_SIBERIA && currentShieldWallIndex == 0 && func_8000726C_7E6C(0xB) == 0 && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
 		{
 			func_800AD814_BC7C4(alienIdx, 1, 0, 0); // case 1 - make this human a zombie
 		}
@@ -997,12 +997,12 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 			alienInstances[alienIdx].targetIndex = targetBuilding;
 			alienInstances[alienIdx].flags |= ALIEN_FLAG_TARGET_VEHICLE;
 		}
-		if (currentLevel == 3 && arg0 == 0x3E) // if spawned from America 1 school building
+		if (currentLevel == LEVEL_AMERICA && arg0 == 0x3E) // if spawned from America 1 school building
 		{
 			D_8004816C++; // increase human tracker value for the school/church mission
 			func_800AD814_BC7C4(alienIdx, 0x14, 0, 0); // human behavior = case 20 (follow Mr Lolly etc)
 		}
-		if ((currentLevel == 4 && func_8000726C_7E6C(0xB) == 0) && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
+		if ((currentLevel == LEVEL_SIBERIA && func_8000726C_7E6C(0xB) == 0) && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
 		{
 			func_800AD814_BC7C4(alienIdx, 1, 0, 0); // case 1 - make this human a zombie
 		}

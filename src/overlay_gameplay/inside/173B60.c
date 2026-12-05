@@ -637,7 +637,7 @@ void func_8008C8A4_174964(void) {
 	}
 
 	if (D_800FCF26 != 0x80) {
-		yOffset = (currentLevel == 5) ? 0 : -0x14;
+		yOffset = (currentLevel == LEVEL_COMET) ? 0 : -0x14;
 
 		if (D_80052B34->hitPoints > 0) {
 			func_8008BD18_173DD8(0x50, (screenHeight + yOffset) - 0x1E, (f32) vehicleInstances->hitPoints / (f32)(u32)vehicleTypes[vehicleInstances->typeIndex].hitPoints, 0, &D_8025F540, 1, 0, D_800FCF44, 0x30);
@@ -645,7 +645,7 @@ void func_8008C8A4_174964(void) {
 			func_8008BD18_173DD8(0x50, (screenHeight + yOffset) - 0x1E, 0.0f, 0, &D_8025F540, 0, 0, 0, 0x30);
 		}
 
-		if (currentLevel < 5) {
+		if (currentLevel < LEVEL_COMET) {
 			if ((D_800FCF3C != D_8004816A) && (((u8) D_800314C4 - 3) >= D_8004816A)) {
 				D_800FCF46 = 8;
 			}

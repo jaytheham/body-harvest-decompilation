@@ -123,7 +123,7 @@ void func_80070440_7F3F0(void)
 	func_8001599C_1659C();
 	new_var = D_8003E000_3EC00;
 	osSyncPrintf("WarpPointNumber = %d\n", D_80047F9C);
-	if (beaconsDeployed == 0 || currentLevel == 5)
+	if (beaconsDeployed == 0 || currentLevel == LEVEL_COMET)
 	{
 		currentShieldWallIndex = 0;
 	}
@@ -235,7 +235,7 @@ void func_80070440_7F3F0(void)
 	func_800A5D3C_B4CEC();
 	func_80073A74_82A24();
 	func_800AE588_BD538();
-	if ((D_80047F9C == 5) && (currentLevel != 5))
+	if ((D_80047F9C == 5) && (currentLevel != LEVEL_COMET))
 	{
 		func_800AF348_BE2F8(0x32);
 	}
@@ -290,7 +290,7 @@ void func_80070440_7F3F0(void)
 	func_80013324_13F24();
 	if (beaconsDeployed != 0)
 	{
-		if (currentLevel != 5)
+		if (currentLevel != LEVEL_COMET)
 		{
 			func_800A5EE8_B4E98(D_80047F97);
 		}

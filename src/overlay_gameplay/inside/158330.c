@@ -6446,11 +6446,11 @@ void func_80071304_1593C4(void)
 
 void func_80071510_1595D0(void)
 {
-	if (((currentLevel == 4) && (func_8000726C_7E6C(2) == 0)) && (buildingInteriorToLoadId == 0x1E))
+	if (((currentLevel == LEVEL_SIBERIA) && (func_8000726C_7E6C(2) == 0)) && (buildingInteriorToLoadId == 0x1E))
 	{
 		func_800072CC_7ECC(1);
 	}
-	if (((currentLevel == 4) && (func_8000726C_7E6C(1) != 0)) || ((currentLevel == 3) && (func_8000726C_7E6C(0x36) != 0)))
+	if (((currentLevel == LEVEL_SIBERIA) && (func_8000726C_7E6C(1) != 0)) || ((currentLevel == LEVEL_AMERICA) && (func_8000726C_7E6C(0x36) != 0)))
 	{
 		if ((D_800E6628 & 8) == 0)
 		{
@@ -6461,7 +6461,7 @@ void func_80071510_1595D0(void)
 		}
 		func_80071304_1593C4();
 	}
-	else if ((currentLevel == 4) && (func_8000726C_7E6C(0x37) != 0))
+	else if ((currentLevel == LEVEL_SIBERIA) && (func_8000726C_7E6C(0x37) != 0))
 	{
 		if ((D_800E6628 & 6) == 0)
 		{
@@ -6577,7 +6577,7 @@ void func_80071854_159914(void) {
 
 	if ((D_800A0964_188A24 != 0) && ((u8)D_800E73DF == 4)) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0xA, 0, 0x1E);
-	} else if ((currentLevel == 1) || (currentLevel == 3)) {
+	} else if ((currentLevel == LEVEL_GREECE) || (currentLevel == LEVEL_AMERICA)) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0x7F, 0x43, 0xD);
 	} else {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0, 0x19, 0xF);
@@ -7051,7 +7051,7 @@ void func_8007290C_15A9CC(void)
 		return;
 	}
 
-	if ((currentLevel == 4) && func_8000726C_7E6C(1ULL)) {
+	if ((currentLevel == LEVEL_SIBERIA) && func_8000726C_7E6C(1ULL)) {
 		func_800073B8_7FB8(1ULL);
 	}
 
@@ -7064,10 +7064,10 @@ s32 func_80072E88_15AF48(void)
 {
 	switch (currentLevel)
 	{
-	case 1:
-	case 3:
+	case LEVEL_GREECE:
+	case LEVEL_AMERICA:
 		break;
-	case 2:
+	case LEVEL_JAVA:
 		if (D_800E66A4 != 1)
 		{
 			break;
@@ -7079,7 +7079,7 @@ s32 func_80072E88_15AF48(void)
 		}
 		return 1;
 
-	case 4:
+	case LEVEL_SIBERIA:
 		if (D_800E66A4 == 1)
 		{
 			if ((buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C == 8)
@@ -7098,7 +7098,7 @@ s32 func_80072E88_15AF48(void)
 		}
 		return 1;
 
-	case 5:
+	case LEVEL_COMET:
 		return 1;
 	}
 
@@ -7339,7 +7339,7 @@ void func_80073A50_15BB10(void) {
 	angle = func_80003824_4424((f32)(s16)(s32)sqrtf((f32)((dx * dx) + (dz * dz))), D_8008DDF8_175EB8 - D_800E65A0);
 
 	baseY.value = 0x32;
-	if ((currentLevel == 1) || (currentLevel == 3)) {
+	if ((currentLevel == LEVEL_GREECE) || (currentLevel == LEVEL_AMERICA)) {
 		baseY.value -= (u16)(angle / 0x24);
 		y1 = baseY.signedValue + 0x3C;
 		y2 = baseY.signedValue + 0x64;
@@ -7891,7 +7891,7 @@ void func_80074D98_15CE58(s32 arg0) {
 	s32 y;
 	s32 tempZ;
 
-	if (currentLevel != 4) {
+	if (currentLevel != LEVEL_SIBERIA) {
 		return;
 	}
 
@@ -9265,13 +9265,13 @@ void func_80078AD4_160B94(s32 arg0) {
 	shouldSet = 0;
 
 	switch (currentLevel) {
-		case 1:
+		case LEVEL_GREECE:
 			if (D_800E66A4 == 5) {
 				shouldSet = 1;
 			}
 			break;
 
-		case 2:
+		case LEVEL_JAVA:
 			if ((D_800E66A4 == 0) && ((((buildingInstances[D_80052540].unk8 << 26) >> 28)) == 9)) {
 				shouldSet = 1;
 			}
@@ -9283,13 +9283,13 @@ void func_80078AD4_160B94(s32 arg0) {
 			}
 			break;
 
-		case 3:
+		case LEVEL_AMERICA:
 			if (D_800E66A4 == 5) {
 				shouldSet = 1;
 			}
 			break;
 
-		case 4:
+		case LEVEL_SIBERIA:
 			if ((D_800E66A4 == 0) && ((((buildingInstances[D_80052540].unk8 << 26) >> 28)) == 2)) {
 				shouldSet = 1;
 			}
@@ -9309,7 +9309,7 @@ void func_80078AD4_160B94(s32 arg0) {
 			}
 			break;
 
-		case 5:
+		case LEVEL_COMET:
 			shouldSet = 1;
 			break;
 	}
@@ -9394,7 +9394,7 @@ void func_80078D68_160E28(void) {
 					D_800E662C = var_s3;
 					interiorStateFlags |= 4;
 					switch (currentLevel) {
-						case 1:
+						case LEVEL_GREECE:
 							var_v0 = D_800E66A4;
 							if (var_v0 == 4) {
 								switch (temp_s6) {
@@ -9419,7 +9419,7 @@ void func_80078D68_160E28(void) {
 							}
 							break;
 
-						case 2:
+						case LEVEL_JAVA:
 							var_v0 = D_800E66A4;
 							temp_v0 = 3;
 							if ((var_v0 == 0) && (temp_s6 == 0x1B)) {
@@ -9439,7 +9439,7 @@ void func_80078D68_160E28(void) {
 							}
 							break;
 
-						case 5:
+						case LEVEL_COMET:
 							if (temp_s6 == 4) {
 								D_800E65B4 = 7;
 								interiorStateFlags |= 0x8000;
@@ -10116,7 +10116,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 						func_8007A784_162844(eventId);
 						func_8007A818_1628D8(eventId);
 
-						if ((currentLevel != 2) || (D_8008DED0_175F90[eventId].unk0 != (Gfx*)D_F019540)) {
+						if ((currentLevel != LEVEL_JAVA) || (D_8008DED0_175F90[eventId].unk0 != (Gfx*)D_F019540)) {
 							interiorStateFlags |= 0x10;
 							func_8007B1E0_1632A0(D_800E662C);
 						}
@@ -10160,7 +10160,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 						func_8007B1E0_1632A0(D_800E662C);
 					}
 
-					if (!((currentLevel == 1) && (eventId == 9))) {
+					if (!((currentLevel == LEVEL_GREECE) && (eventId == 9))) {
 						func_8008DCF4_175DB4(eventId);
 					}
 				} else if (IsCutsceneDue() != 0) {
@@ -10209,7 +10209,7 @@ void func_8007AE40_162F00(void)
 	{
 		if (!(interiorStateFlags & 0x10000))
 		{
-			if ((currentLevel == 5) && (roomId == 0x1F) && (D_800E6630 == 1))
+			if ((currentLevel == LEVEL_COMET) && (roomId == 0x1F) && (D_800E6630 == 1))
 			{
 				D_800E65B4 = (six = 6);
 				interiorStateFlags |= 0x8000;
@@ -10338,7 +10338,7 @@ s32 func_8007B2F0_1633B0(s32 arg0) {
 s32 func_8007B51C_1635DC(s32 arg0) {
 	s32 idx;
 
-	if ((currentLevel == 4) && (buildingInteriorToLoadId == 0x20) && (arg0 >= 0x38) && (arg0 < 0x3C)) {
+	if ((currentLevel == LEVEL_SIBERIA) && (buildingInteriorToLoadId == 0x20) && (arg0 >= 0x38) && (arg0 < 0x3C)) {
 		if ((D_800E65B0 != 0) && (func_8000726C_7E6C(2) == 0)) {
 			for (idx = arg0; idx >= 0x38; idx--) {
 				if (func_8000726C_7E6C((u64)idx) == 0) {

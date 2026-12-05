@@ -1241,7 +1241,7 @@ void func_80013818_14418(void)
 			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == 3 && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
+		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}
@@ -1685,13 +1685,13 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->speed * 0x4E20);
 			}
 		}
-		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (D_80052B34->typeIndex == 3)) && (currentLevel == 3)) && (arg1 == 0x5E))
+		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (D_80052B34->typeIndex == 3)) && (currentLevel == LEVEL_AMERICA)) && (arg1 == 0x5E))
 		{
 			return;
 		}
 		if (arg1 == 0xB3)
 		{
-			if ((D_80052ACA == 2) || (currentLevel == 5))
+			if ((D_80052ACA == 2) || (currentLevel == LEVEL_COMET))
 			{
 				D_80032430_33030[0xB3] = 6000.0f;
 				D_80031F04_32B04[0xB3] = 0x7FFF;
@@ -1714,7 +1714,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		}
 		if (arg1 == 0x17F)
 		{
-			if (currentLevel == 5)
+			if (currentLevel == LEVEL_COMET)
 			{
 				D_80032430_33030[0x17F] = 1000.0f;
 			}

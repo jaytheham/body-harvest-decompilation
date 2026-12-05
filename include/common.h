@@ -70,4 +70,11 @@ typedef u8 Addr[];
 #define GAMEPLAY_MODE_LEVEL_ENDED 0xF // AI - set when the main loop has ended; followed LEVEL_ENDING in both observed deaths, then the level reloads
 #define GAMEPLAY_MODE_INVENTORY 0x10
 
+// Values for currentLevel
+#define LEVEL_GREECE 1
+#define LEVEL_JAVA 2
+#define LEVEL_AMERICA 3
+#define LEVEL_SIBERIA 4
+#define LEVEL_COMET 5
+
 #endif

@@ -2685,7 +2685,7 @@ void func_800C8294_D7244(void) {
 				if (entrySub->flags & 0x18) {
 					if (effectUnits[linkedIndex].displayList == (Gfx *)&D_502D390) {
 						if ((D_80031420 & 3) == 3) {
-							if ((D_80031420 & 3) && (currentLevel == 4) &&
+							if ((D_80031420 & 3) && (currentLevel == LEVEL_SIBERIA) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
 								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0, 0xFF, 0, 0xFF);
@@ -9513,11 +9513,11 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 			arg3 = 0x12C;
 		}
 
-		if ((arg1 < (waterLevel - 0x32)) && ((currentLevel != 4) || (currentShieldWallIndex != 2) || (gameplayMode != GAMEPLAY_MODE_UNKB))) {
+		if ((arg1 < (waterLevel - 0x32)) && ((currentLevel != LEVEL_SIBERIA) || (currentShieldWallIndex != 2) || (gameplayMode != GAMEPLAY_MODE_UNKB))) {
 
 			for (i = 0; i < 4; i++) {
 				for (j = 0; j < 3; j++) {
-					if (currentLevel == 5) {
+					if (currentLevel == LEVEL_COMET) {
 						tempColors[i][j] = D_8013DF9C_14CF4C[i][j];
 					} else {
 						tempColors[i][j] = D_8013DF90_14CF40[i][j];
@@ -9785,9 +9785,9 @@ void func_800E0134_EF0E4(void) {
 	func_800E00F4_EF0A4(0x1F, 0x15);
 
 	D_8015430C = 0;
-	if (currentLevel == 1) {
+	if (currentLevel == LEVEL_GREECE) {
 		func_801184E4_127494(0);
-	} else if (currentLevel == 2) {
+	} else if (currentLevel == LEVEL_JAVA) {
 		func_801184E4_127494(1);
 	}
 
@@ -10073,13 +10073,13 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 
 	if ((func_800038E0_44E0() % 100) < (arg0 + 30)) {
 		switch (currentLevel) {
-			case 1:
+			case LEVEL_GREECE:
 				if ((D_80052B34->typeIndex == 4) || (D_80052B34->typeIndex == 7) || (D_80052B34->typeIndex == 8) || (D_80052B34->typeIndex == 0x10)) {
 					shouldClamp = 1;
 				}
 				break;
 
-			case 2:
+			case LEVEL_JAVA:
 				switch (D_80052B34->typeIndex) {
 					case 5:
 						return;
@@ -10096,7 +10096,7 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 				}
 				break;
 
-			case 3: {
+			case LEVEL_AMERICA: {
 				s32 vehicleType;
 				vehicleType = D_80052B34->typeIndex;
 				if ((vehicleType == 1) || (vehicleType == 5) || (vehicleType == 0xE)) {
@@ -10105,7 +10105,7 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 				break;
 			}
 
-			case 4:
+			case LEVEL_SIBERIA:
 				switch (D_80052B34->typeIndex) {
 					case 2:
 						skipSecondCall = 1;
@@ -10189,14 +10189,14 @@ void func_800E24B8_F1468(u8 arg0) {
 
 void func_800E2668_F1618(void) {
 
-	if (currentLevel == 2) {
+	if (currentLevel == LEVEL_JAVA) {
 		D_801541F0.r = 0x96;
 		D_801541F0.g = 0xDC;
 		D_801541F0.b = 0xF0;
 		D_80154082.r = 0x96;
 		D_80154082.g = 0xDC;
 		D_80154082.b = 0xF0;
-	} else if (currentLevel == 4) {
+	} else if (currentLevel == LEVEL_SIBERIA) {
 		D_801541F0.r = 0xF0;
 		D_801541F0.g = 0xF0;
 		D_801541F0.b = 0xF0;
@@ -11110,7 +11110,7 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		arg2 = -0x7A00;
 	}
 
-	if ((currentLevel == 1 || currentLevel == 3) && D_80052ACA != 2) {
+	if ((currentLevel == LEVEL_GREECE || currentLevel == LEVEL_AMERICA) && D_80052ACA != 2) {
 		slotIdx = arg3 * 0 - 1;
 		while (D_80153300[++slotIdx].unk1E6 != 0) {}
 
@@ -11169,7 +11169,7 @@ void func_800E64B4_F5464(void) {
 	Unk800E614CFxMotion *motion;
 
 	activeCount = 0;
-	if (currentLevel != 1) {
+	if (currentLevel != LEVEL_GREECE) {
 		return;
 	}
 
@@ -11302,7 +11302,7 @@ void func_800E6A38_F59E8(void)
   Vtx *vtx3;
   Vtx *vtx4;
   Vtx *vtx5;
-  if ((currentLevel != 1) || (D_80052ACA == 2))
+  if ((currentLevel != LEVEL_GREECE) || (D_80052ACA == 2))
   {
 	return;
   }
@@ -11468,11 +11468,11 @@ void DisplayFXOnWater(void) {
 
 void func_800E72A0_F6250(void)
 {
-	if (currentLevel == 2 && func_8000726C_7E6C(0x1E) == 0)
+	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x1E) == 0)
 	{
 		func_800E2830_F17E0();
 	}
-	else if (currentLevel == 4)
+	else if (currentLevel == LEVEL_SIBERIA)
 	{
 		func_800E2830_F17E0();
 	}

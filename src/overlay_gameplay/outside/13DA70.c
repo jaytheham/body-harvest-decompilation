@@ -549,7 +549,7 @@ void DrawEndOfLevelScreen(void)
 		}
 
 		// Append the stage number digit
-		if ((currentLevel == 4) && (func_8000726C_7E6C((u64)0x14) != 0)) {
+		if ((currentLevel == LEVEL_SIBERIA) && (func_8000726C_7E6C((u64)0x14) != 0)) {
 			levelText[0x14] = '4';
 		} else {
 			levelText[0x14] = (u8)(currentShieldWallIndex + '1');

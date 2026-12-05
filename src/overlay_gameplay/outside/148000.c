@@ -360,16 +360,16 @@ void func_80139B34_148AE4(void) {
 	default:
 		D_80031424[10] = 0;
 		return;
-	case 1:
+	case LEVEL_GREECE:
 		D_80031424[10] = 0x5E;
 		return;
-	case 2:
+	case LEVEL_JAVA:
 		D_80031424[10] = 0x5B;
 		return;
-	case 3:
+	case LEVEL_AMERICA:
 		D_80031424[10] = 0x5A;
 		return;
-	case 4:
+	case LEVEL_SIBERIA:
 		D_80031424[10] = 0x5C;
 		return;
 	}
@@ -716,7 +716,7 @@ void func_8013B384_14A334(void) {
 	temp_v0 = (s16)((D_801601CC - D_801601D0) * 0x12 - 0x12);
 	temp_a1 = (s16)(temp_v0 / 6);
 	var_a2 = 0xAF;
-	if (currentLevel == 5) {
+	if (currentLevel == LEVEL_COMET) {
 		var_a2 = 0xC3;
 	}
 	var_a3 = (s16)(((s16)var_a2 + temp_v0) - (temp_a1 * D_801601E4) - 4);

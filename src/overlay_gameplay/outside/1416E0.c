@@ -1197,7 +1197,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	f32 temp_f0;
 	s16 temp_s0;
 
-	if ((currentLevel == 4) && (D_80052B34->typeIndex == 0xF)) {
+	if ((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == 0xF)) {
 		arg0->nearFarMode = 1;
 		arg0->pitchTarget = 0x71C;
 		arg0->radiusTarget = arg1;

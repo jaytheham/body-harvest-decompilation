@@ -1004,7 +1004,7 @@ void func_800B32AC_C225C(u16 *arg0) {
 	y = 0;
 	level = waterLevel / 32;
 	for (i = 0; i != 0xFF01; i++) {
-		if (currentLevel == 4) {
+		if (currentLevel == LEVEL_SIBERIA) {
 			level = (x < 0x4C && y < 0x9C && y >= 0x59) ? 0x20 : 6;
 		}
 		tile = arg0[i];
@@ -1207,7 +1207,7 @@ void func_800B41C8_C3178(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		D_8014FD48[i * 2] = 0;
 	}
 	D_8014F838 = 0;
-	if (currentLevel != 5) {
+	if (currentLevel != LEVEL_COMET) {
 		i = 0;
 		if (beaconsDeployed > 0) {
 			do {
@@ -1749,7 +1749,7 @@ void func_800B5090_C4040(Vtx **arg0, s32 scratch)
 	  if ((u32)ringRow[0] * 0) {}
 	  switch (currentLevel)
 	  {
-		case 1:
+		case LEVEL_GREECE:
 		  if (((u8) terrain.value) == 0x10)
 		{
 		  terrain.value = 0x1E;
@@ -1758,7 +1758,7 @@ void func_800B5090_C4040(Vtx **arg0, s32 scratch)
 		}
 		  break;
 
-		case 2:
+		case LEVEL_JAVA:
 		  if ((((u8) terrain.value) == 0x15) || (((u8) terrain.value) == 0x10))
 		{
 		  scratch = ((scrollX >> 8) + ringCol) * 0x58AC;
@@ -1768,7 +1768,7 @@ void func_800B5090_C4040(Vtx **arg0, s32 scratch)
 		}
 		  break;
 
-		case 3:
+		case LEVEL_AMERICA:
 		  if (((u8) terrain.value) == 0x10)
 		{
 		  terrain.value = 0x1E;
@@ -1777,7 +1777,7 @@ void func_800B5090_C4040(Vtx **arg0, s32 scratch)
 		}
 		  break;
 
-		case 4:
+		case LEVEL_SIBERIA:
 		  if (((u8) terrain.value) == 0x10)
 		{
 		  terrain.value = 0x1E;
@@ -1786,7 +1786,7 @@ void func_800B5090_C4040(Vtx **arg0, s32 scratch)
 		}
 		  break;
 
-		case 5:
+		case LEVEL_COMET:
 		  if ((((u8) terrain.value) == 0x10) || (((u8) terrain.value) == 0x14))
 		{
 		  terrain.value = 0x28;
@@ -3651,7 +3651,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 		return;
 	}
 
-	if (currentLevel != 2) {
+	if (currentLevel != LEVEL_JAVA) {
 		return;
 	}
 
@@ -3904,7 +3904,7 @@ void DisplayGates(void)
 	u8 i;
 	s16 sp88[2];
 
-	if (currentLevel == 5)
+	if (currentLevel == LEVEL_COMET)
 	{
 		return;
 	}
@@ -4045,7 +4045,7 @@ void func_800BD8B8_CC868(void) {
 	s32 gateX;
 	s32 gateZ;
 
-	if (currentLevel == 5) {
+	if (currentLevel == LEVEL_COMET) {
 		return;
 	}
 
@@ -4202,7 +4202,7 @@ void func_800BDDCC_CCD7C(void) {
 				} while (value);
 				func_80087F08_96EB8(); // remove all active aliens
 			}
-		} else if ((D_80151DD0 == 3) && (D_8013D9AC_14C95C == 0) && (currentLevel != 5)) { // Game Over effects only if not on comet (Black Adam death jumps to state 3 for visual effects only)
+		} else if ((D_80151DD0 == 3) && (D_8013D9AC_14C95C == 0) && (currentLevel != LEVEL_COMET)) { // Game Over effects only if not on comet (Black Adam death jumps to state 3 for visual effects only)
 			func_80006DAC_79AC(0x64, 0); // start frontend/game over screen countdown ~5 seconds
 			func_80123AC4_132A74(D_80052B34); // kill active player vehicle
 			func_80123AC4_132A74(D_80052B34); // kill active player vehicle again ensuring Adam dies
@@ -4211,7 +4211,7 @@ void func_800BDDCC_CCD7C(void) {
 		}
 	}
 
-	if ((D_80151DD0 == 3) && (D_8013D9AC_14C95C == 0x28) && (currentLevel != 5)) { // call pre-Game Over dialogue only if not on comet (Black Adam death jumps to state 3 for visual effects only)
+	if ((D_80151DD0 == 3) && (D_8013D9AC_14C95C == 0x28) && (currentLevel != LEVEL_COMET)) { // call pre-Game Over dialogue only if not on comet (Black Adam death jumps to state 3 for visual effects only)
 		PlayDialogue(0xE5);
 	}
 

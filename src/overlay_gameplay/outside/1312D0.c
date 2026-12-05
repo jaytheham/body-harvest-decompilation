@@ -101,7 +101,7 @@ s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 	type = (EntityDamageType *)func_800FAFB8_109F68((VehicleInstance *)arg0);
 	damageDir = (func_80003824_4424((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2)) - arg0->unk6) + 0x2000;
 
-	if ((arg0->unkC == -2) && (arg0->unk1A == 0x12) && (currentLevel == 1) && (D_8015FA38 != 0)) {
+	if ((arg0->unkC == -2) && (arg0->unk1A == 0x12) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
 		return 0;
 	}
 
@@ -486,7 +486,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
-	if (((currentLevel == 4) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
+	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
 		osSyncPrintf("Destroy scud END THE GAME\n");
 		// Create nuke
@@ -634,7 +634,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 						}
 
 						if (result != 8) {
-							if ((arg3 == 0x2711) && (entity.vehicle->typeIndex == 0x12) && (currentLevel == 1)) {
+							if ((arg3 == 0x2711) && (entity.vehicle->typeIndex == 0x12) && (currentLevel == LEVEL_GREECE)) {
 								D_8015FA38 = 1;
 							} else {
 								D_8015FA38 = 0;
@@ -672,7 +672,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 	count = 0xFE;
 	do {
 
-		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == 5) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
+		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
 
 			dx = (arg0 - entity.alien->unk0) >> 2;
 			dy = (arg1 - entity.alien->unk2) >> 2;
@@ -965,7 +965,7 @@ void func_80124D60_133D10(void) {
 		}
 	}
 
-	if (((D_80159320 & 0x40) != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && (currentLevel == 2) && func_800A2A88_B1A38()) {
+	if (((D_80159320 & 0x40) != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && (currentLevel == LEVEL_JAVA) && func_800A2A88_B1A38()) {
 
 		i = 0x17;
 		do {
@@ -1847,7 +1847,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 
 	type = func_800FAFB8_109F68((VehicleInstance *)arg0);
 	if (arg1 == 0) {
-		if (D_801591A8 == 0 && currentLevel == 4 && arg0->typeIndex == 0xC) {
+		if (D_801591A8 == 0 && currentLevel == LEVEL_SIBERIA && arg0->typeIndex == 0xC) {
 			x = (f32)((func_800038E0_44E0() % 8) * 5 - 0x14);
 		} else {
 			x = (f32)type->unk20;
@@ -2524,7 +2524,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				if ((value.alien->flags & 0x40000000) != 0) {
 					func_80137130_1460E0(0, 0xD3, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 					spAC += 3;
-				} else if (!((currentLevel != 5) && ((value.alien == &D_80256750) || (value.alien == &D_802566E8))) && !(((D_8015F9D0.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (value.alien == &D_80256DD0))) {
+				} else if (!((currentLevel != LEVEL_COMET) && ((value.alien == &D_80256750) || (value.alien == &D_802566E8))) && !(((D_8015F9D0.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (value.alien == &D_80256DD0))) {
 					spAC += 6;
 				} else {
 					spAC = 0;
@@ -3753,7 +3753,7 @@ void func_8012E258_13D208(void) {
 	if (activeCount--) {
 		do {
 			vehicle = &vehicleInstances[D_80158E80[activeCount]];
-			if ((currentLevel != 2) || (vehicle->typeIndex != 5)) {
+			if ((currentLevel != LEVEL_JAVA) || (vehicle->typeIndex != 5)) {
 				cornersReady = 0;
 				for (i = 0x19; i--;) {
 					entry = &D_8015FAD0[i];

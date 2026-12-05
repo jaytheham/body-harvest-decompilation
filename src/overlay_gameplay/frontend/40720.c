@@ -3717,7 +3717,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 // US func_800788E4_48D94 (src: GUESS, medium)
 // EU func_80078AD8_48F88
 void RunGameplayFromFirstLevel(void) {
-	currentLevel = 1;
+	currentLevel = LEVEL_GREECE;
 	BeginDisplayList();
 	CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
 	EndAndSubmitDisplayList();

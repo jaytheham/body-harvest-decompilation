@@ -95,7 +95,7 @@ void func_800AE588_BD538(void) {
 	osSyncPrintf("proc states:%d\n", beaconsDeployed);
 	osSyncPrintf("********************\n");
 
-	if (currentLevel != 5) {
+	if (currentLevel != LEVEL_COMET) {
 		func_8007562C_845DC();
 		func_800B0830_BF7E0(beaconsDeployed);
 		func_800B08DC_BF88C(beaconsDeployed);
@@ -258,7 +258,7 @@ void func_800AE6CC_BD67C(void)
 }
 
 void func_800AEBC4_BDB74(s32 arg0) {
-	if (currentLevel == 4 && currentShieldWallIndex == 3) {
+	if (currentLevel == LEVEL_SIBERIA && currentShieldWallIndex == 3) {
 		func_80013314_13F14();
 		D_80052AE0 = gameplayMode;
 		gameplayMode = GAMEPLAY_MODE_END_OF_LEVEL;
@@ -449,7 +449,7 @@ void func_800AF0C0_BE070(s16 arg0, s16 arg1, u8 arg2)
 {
 	s16 var_a1;
 
-	if (currentLevel == 3 && (arg2 == 9 || arg2 == 8))
+	if (currentLevel == LEVEL_AMERICA && (arg2 == 9 || arg2 == 8))
 	{
 		return;
 	}
@@ -856,7 +856,7 @@ void func_800B018C_BF13C(s32 arg0) {
 	AddTrigger(&tmp);
 }
 
-// AI - End-of-level trigger callback; on the final level (currentLevel==5) requests the end-game credits via func_80006DAC_79AC(0x50, 2).
+// AI - End-of-level trigger callback; on the final level (currentLevel==LEVEL_COMET) requests the end-game credits via func_80006DAC_79AC(0x50, 2).
 void func_800B01E4_BF194(void *arg0) {
 	Unk80222A78 tmp;
 	func_800136CC_142CC();
@@ -864,7 +864,7 @@ void func_800B01E4_BF194(void *arg0) {
 		func_80006DAC_79AC(0x50, 1);
 		return;
 	}
-	if (currentLevel != 5) {
+	if (currentLevel != LEVEL_COMET) {
 		tmp.triggerType = 2;
 		tmp.unk4 = D_8014F820 + 0x3C;
 		tmp.unkC = func_800B018C_BF13C;
@@ -879,8 +879,8 @@ void func_800B01E4_BF194(void *arg0) {
 void func_800B0288_BF238(s32 arg0) {
 	Unk80222A78 tmp;
 	tmp.triggerType = 2;
-	if (currentLevel != 1) {
-		if (currentLevel == 5) {
+	if (currentLevel != LEVEL_GREECE) {
+		if (currentLevel == LEVEL_COMET) {
 			return;
 		}
 		tmp.unk4 = D_8014F820 + 0x10E;
@@ -923,7 +923,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 	AlienInstance *parentAlien;
 
 	u8 followerId;
-	if (currentLevel != 5)
+	if (currentLevel != LEVEL_COMET)
 	{
 		func_80011A40_12640(6, D_8006AA70);
 	}
@@ -938,7 +938,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 	alienInstances[temp_v0].unk4 = arg2;
 	alienInstances[temp_v0].unk1B = (u8)func_800B0F20_BFED0(arg1, arg2);
 	alienInstances[temp_v0].unk2C = 0;
-	if (currentLevel == 5)
+	if (currentLevel == LEVEL_COMET)
 	{
 		alienInstances[temp_v0].direction = 0;
 		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].direction;

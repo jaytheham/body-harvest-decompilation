@@ -61,7 +61,7 @@ void func_8009F130_AE0E0(void) {
 		menuVals[4] = 8;
 		if (D_80052ACA != 2) {
 			menuVals[5] = 3;
-			if (currentLevel != 5) {
+			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
 				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
 					menuVals[3] = 1;
@@ -448,7 +448,7 @@ void DisplayScanner(void) {
 			vehicle = &vehicleInstances[D_80158E80[i]];
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &displayWidth)) && (player == vehicle)) {}
 
-			if ((player != vehicle) && ((currentLevel != 1) || (vehicle->typeIndex != 0x12))) {
+			if ((player != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->typeIndex != 0x12))) {
 				mapX = vehicle->unk0;
 				mapZ = vehicle->unk4;
 				mapX -= player->unk0;

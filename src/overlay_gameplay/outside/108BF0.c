@@ -610,7 +610,7 @@ void func_800FB504_10A4B4(void)
 	if (!(type->typeFlags & 0x00800000))
 	{
 		aimMask = type->typeFlags & 0x00010000;
-		if ((aimMask || (type->typeFlags & 0x00080000)) && ((currentControllerStates[0].button & BUTTON_R) || ((currentLevel == 2) && (D_80052B34->typeIndex == 1))))
+		if ((aimMask || (type->typeFlags & 0x00080000)) && ((currentControllerStates[0].button & BUTTON_R) || ((currentLevel == LEVEL_JAVA) && (D_80052B34->typeIndex == 1))))
 		{
 			if (aimMask)
 			{
@@ -1122,7 +1122,7 @@ void func_800FCA5C_10BA0C(void) {
 	{
 		VehicleType *typeWalker;
 		for (typeWalker = &vehicleTypes[0x14]; typeWalker-- >= &vehicleTypes[1];){
-			if ((currentLevel != 3) || (typeWalker != &vehicleTypes[0xD])) {
+			if ((currentLevel != LEVEL_AMERICA) || (typeWalker != &vehicleTypes[0xD])) {
 				squaredRadius = (f32)(SQ(typeWalker->unk34 >> 1) + SQ(typeWalker->unk36 >> 1));
 				if (typeWalker->unk16 != 1) {
 					squaredRadius += (f32)SQ(typeWalker->height >> 1);
@@ -1225,7 +1225,7 @@ void func_800FCA5C_10BA0C(void) {
 		if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0x12) && (beaconsDeployed > 0)) {
 			vehicle->flags &= 0x7FFF;
 		}
-		if ((spawn->unkC & 0x400) && ((currentLevel != 3) || (vehicle->typeIndex != 0xD))) {
+		if ((spawn->unkC & 0x400) && ((currentLevel != LEVEL_AMERICA) || (vehicle->typeIndex != 0xD))) {
 			func_800FC90C_10B8BC(vehicle, &spawn->unk0);
 		}
 		spawnValue = spawn->unkA;
@@ -1241,7 +1241,7 @@ void func_800FCA5C_10BA0C(void) {
 	func_800FAD10_109CC0();
 	func_800FD510_10C4C0(0, 0);
 	func_800FB504_10A4B4();
-	if (currentLevel == 5) {
+	if (currentLevel == LEVEL_COMET) {
 		D_80159320 |= 0x20000;
 	}
 }
@@ -1344,7 +1344,7 @@ void func_800FD410_10C3C0(VehicleType *type) {
 		break;
 	}
 
-	if ((currentLevel == 2) && (((s32) (type - vehicleTypes)) == 7)) {   
+	if ((currentLevel == LEVEL_JAVA) && (((s32) (type - vehicleTypes)) == 7)) {   
 		D_80159318 = -0xFB4;
 	}
 }
@@ -1424,7 +1424,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 		D_8013B910_14A8C0[2] = 0x12C;
 	}
 
-	if ((D_80052B34->typeIndex != 0) && (D_80052B34->fuel == 0) && ((currentLevel != 2) || (D_80052B34->typeIndex != 1))) {
+	if ((D_80052B34->typeIndex != 0) && (D_80052B34->fuel == 0) && ((currentLevel != LEVEL_JAVA) || (D_80052B34->typeIndex != 1))) {
 		func_801371B8_146168(0, 0x37, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
 	} else {
 		func_801371B8_146168(0, type->unk68, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
@@ -1507,7 +1507,7 @@ void func_800FDC30_10CBE0(s16 arg0) {
 	v->flags &= 0x7FFF;
 	D_80159320 |= 0x2000;
 	switch (currentLevel) {
-	case 1:
+	case LEVEL_GREECE:
 		switch (v->typeIndex) {
 		case 0x11:
 			i = 127;
@@ -1525,7 +1525,7 @@ void func_800FDC30_10CBE0(s16 arg0) {
 			return;
 		}
 		break;
-	case 4:
+	case LEVEL_SIBERIA:
 		if (v->typeIndex == 0xE) {
 			func_800FDB00_10CAB0();
 		}
@@ -2214,7 +2214,7 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 		D_80052B40.unk2 += D_80140768_14F718[typePtr->weaponIndex].unk0;
 	}
 
-	if ((arg0->typeIndex == 2) && (currentLevel == 3)) {
+	if ((arg0->typeIndex == 2) && (currentLevel == LEVEL_AMERICA)) {
 		yOffset = arg0->unk2 - waterLevel;
 		if (yOffset >= 0x19) {
 			yOffset = 0x18;
@@ -2238,7 +2238,7 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-	if (((arg0 == D_80052B34) || (arg0 == D_80158E74)) && (currentLevel == 3) && (arg0->typeIndex == 0x11)) {
+	if (((arg0 == D_80052B34) || (arg0 == D_80158E74)) && (currentLevel == LEVEL_AMERICA) && (arg0->typeIndex == 0x11)) {
 		if (arg0 == D_80052B34) {
 			D_80052B48.unk0 = D_8015930A;
 		} else {
@@ -2424,7 +2424,7 @@ void DisplayVehicles(s32 arg0) {
 			0.0f);
 	}
 
-	if ((currentLevel == 2) && (arg0 == 0)) {
+	if ((currentLevel == LEVEL_JAVA) && (arg0 == 0)) {
 		vehicle = func_80109960_118910();
 
 		func_8012D700_13C6B0(2, 0x7FFF, vehicle->unk0 + 0xB, vehicle->unk2 + 0x39, vehicle->unk4, 0, 0, 0, 0x5D,
@@ -2461,7 +2461,7 @@ void DisplayVehicles(s32 arg0) {
 				continue;
 			}
 
-			if ((currentLevel == 1) && (vehicle->typeIndex == 0x11)) {
+			if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0x11)) {
 				D_80158B90[D_801593EA].unk0 = vehicle->unk0;
 				D_80158B90[D_801593EA].unk4 = vehicle->unk4;
 				D_80158B90[D_801593EA].unk2 = func_800F9D24_108CD4(vehicle->unk0, vehicle->unk4);
@@ -2529,7 +2529,7 @@ void DisplayVehicles(s32 arg0) {
 				SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 			}
 
-			if ((currentLevel == 2) && (vehicle->typeIndex == 1) && (vehicle == D_80052B34)) {
+			if ((currentLevel == LEVEL_JAVA) && (vehicle->typeIndex == 1) && (vehicle == D_80052B34)) {
 				gSPClearGeometryMode(displayListCursor++, G_FOG);
 				gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
 			}
@@ -2545,7 +2545,7 @@ void DisplayVehicles(s32 arg0) {
 			} else {
 				func_800FFD28_10ECD8(vehicle);
 
-				if (((currentLevel == 4) && ((vehicle->typeIndex == 6) || (vehicle->typeIndex == 0xD))) ||
+				if (((currentLevel == LEVEL_SIBERIA) && ((vehicle->typeIndex == 6) || (vehicle->typeIndex == 0xD))) ||
 					(vehicle->typeIndex == 0x13)) {
 					func_80100114_10F0C4(vehicle);
 				}
@@ -2602,12 +2602,12 @@ void DisplayVehicles(s32 arg0) {
 							}
 						}
 
-						if ((currentLevel == 4) && (vehicle->typeIndex == 0xD) && (vehicle->flags & VEHICLE_FLAG_SCUD_LAUNCHED)) {
+						if ((currentLevel == LEVEL_SIBERIA) && (vehicle->typeIndex == 0xD) && (vehicle->flags & VEHICLE_FLAG_SCUD_LAUNCHED)) {
 							count--;
 						}
 
 						if ((vehicle == D_80052B34) || (vehicle == D_80158E74) ||
-							((currentLevel == 2) && (vehicle->typeIndex == 5))) {
+							((currentLevel == LEVEL_JAVA) && (vehicle->typeIndex == 5))) {
 							updateMtx = (void (*)(s32))shadowPart->transform;
 							if ((vehicle == D_80052B34) && (updateMtx == func_800FF5A8_10E558)) {
 								if (D_8015930C >= 0x2619) {
@@ -2628,7 +2628,7 @@ void DisplayVehicles(s32 arg0) {
 									}
 								}
 
-								if ((currentLevel == 4) &&
+								if ((currentLevel == LEVEL_SIBERIA) &&
 									(((vehicle->typeIndex == 5) && (listIndex == 0x85)) ||
 									((vehicle->typeIndex == 9) && (listIndex == 0x8D)))) {
 									func_800FF604_10E5B4(listIndex);
@@ -2655,7 +2655,7 @@ void DisplayVehicles(s32 arg0) {
 									}
 								}
 
-								if ((currentLevel == 4) &&
+								if ((currentLevel == LEVEL_SIBERIA) &&
 									(((vehicle->typeIndex == 5) && (listIndex == 0x85)) ||
 									((vehicle->typeIndex == 9) && (listIndex == 0x8D)))) {
 									func_800FF6C0_10E670(listIndex);
@@ -2745,7 +2745,7 @@ void DisplayVehicles(s32 arg0) {
 				}
 			}
 
-			if ((currentLevel == 2) && (vehicle->typeIndex == 1) && (vehicle == D_80052B34)) {
+			if ((currentLevel == LEVEL_JAVA) && (vehicle->typeIndex == 1) && (vehicle == D_80052B34)) {
 				gSPSetGeometryMode(displayListCursor++, G_FOG);
 				gDPSetRenderMode(displayListCursor++,
 					AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_CLAMP | ZMODE_OPA | ALPHA_CVG_SEL | G_RM_FOG_SHADE_A,
@@ -2779,7 +2779,7 @@ void DisplayDeadVehicles(void) {
 		VehicleInstance *vehicle = &vehicleInstances[D_80158E80[i]];
 		VehicleType *type;
 
-		if (currentLevel != 1) {
+		if (currentLevel != LEVEL_GREECE) {
 			continue;
 		}
 
@@ -3739,7 +3739,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 				func_8011DE60_12CE10(0);
 			}
 
-			if (D_80159304 == 0 || currentLevel != 3 || arg0->typeIndex != 0xD) {
+			if (D_80159304 == 0 || currentLevel != LEVEL_AMERICA || arg0->typeIndex != 0xD) {
 				u32 buttons = currentControllerStates[0].button;
 				if (buttons & BUTTON_A) {
 					func_80001144_1D44(0x1E, 5, 3);
@@ -3756,7 +3756,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 
 			arg0->unk34 = (f32)((f64)arg0->unk34 * 0.9);
 
-			if (sp2A >= 0x97 || (currentLevel == 3 && arg0->typeIndex == 0xD)) {
+			if (sp2A >= 0x97 || (currentLevel == LEVEL_AMERICA && arg0->typeIndex == 0xD)) {
 				arg0->unk2A = (s16)(arg1->stick_y * 80);
 				arg0->unk28 = (s16)(-arg1->stick_x * 40);
 			}
@@ -3992,7 +3992,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			}
 		}
 	}
-	if (currentLevel == 1 && vehicle->typeIndex == 8 && (D_80050AD4 == 0 || D_80050AD4 == 1)) {
+	if (currentLevel == LEVEL_GREECE && vehicle->typeIndex == 8 && (D_80050AD4 == 0 || D_80050AD4 == 1)) {
 		if (D_80052B2C->heading < 0) D_80050AD4 = 0;
 		else D_80050AD4 = 1;
 	}
@@ -4000,7 +4000,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 	if (D_80050AD4 == 1 && type->weapon2 == 0) D_80050AD4 = 0;
 	do {
 		switch (currentLevel) {
-		case 1:
+		case LEVEL_GREECE:
 			if (vehicle->typeIndex == 5 && (currentControllerStates[0].button & BUTTON_Z)) {
 				angle = vehicle->unk6 - D_80052B2C->heading;
 				func_80128504_1374B4((AlienInstance *)vehicle, 0, &worldX, &worldY, &worldZ);
@@ -4015,11 +4015,11 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 				continue;
 			} else D_801409F4_14F9A4[0] = 0;
 			break;
-		case 2: break;
-		case 3:
+		case LEVEL_JAVA: break;
+		case LEVEL_AMERICA:
 			if (vehicle->typeIndex == 3) continue;
 			break;
-		case 4:
+		case LEVEL_SIBERIA:
 			if (vehicle->typeIndex == 13 && D_80050AD4 == 0 && func_8000726C_7E6C(5)) {
 				func_8000345C_405C(0x2000);
 				if (arg1->button & 0x2000) {
@@ -4520,7 +4520,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 	sp68 = &vehicleTypes[arg1->typeIndex];
 
 	switch (currentLevel) {
-	case 1:
+	case LEVEL_GREECE:
 		if (arg0->typeIndex == 0x11) {
 			func_800FDD8C_10CD3C(arg0);
 			return 0;
@@ -4530,7 +4530,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 			return 0;
 		}
 		break;
-	case 4:
+	case LEVEL_SIBERIA:
 		if ((arg0->typeIndex == 0x11) && (arg1->typeIndex != 0x12) && (D_80159300 == 0)) {
 			func_80122524_1314D4(arg1, (s16)(arg0->speed * 5), arg0->unk0, arg0->unk4);
 		}
@@ -4826,7 +4826,7 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 					D_80159230 = 0x180;
 				}
 			} else {
-				D_80159230 = currentControllerStates[0].stick_y * (((currentLevel == 4) && (arg0->typeIndex == 0xE)) ? 0x10 : 6);
+				D_80159230 = currentControllerStates[0].stick_y * (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xE)) ? 0x10 : 6);
 			}
 
 			coss((u16) (-arg0->unkA - D_80159230));
@@ -5306,11 +5306,11 @@ void func_80109B74_118B24(VehicleInstance *arg0) {
 		if (!(D_80052A8C & 3) && (arg0->typeIndex == 0)) {
 			func_800C3BD8_D2B88(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, 2, 0xFF, 0xEE, 0);
 		}
-		if ((currentLevel == 2) && ((arg0->typeIndex == 0x10) || (arg0->typeIndex == 2))) {
+		if ((currentLevel == LEVEL_JAVA) && ((arg0->typeIndex == 0x10) || (arg0->typeIndex == 2))) {
 			func_80123E90_132E40(arg0, 4);
 			return;
 		}
-		if (currentLevel == 5) {
+		if (currentLevel == LEVEL_COMET) {
 			func_80123E90_132E40(arg0, 0x18);
 			return;
 		}
@@ -5441,7 +5441,7 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 			traction = (f32) ((f64)(u32)type->waterDrag / 255.0);
 		}
 
-		if ((currentLevel == 4) && (vehicle->typeIndex == 0x11)) {
+		if ((currentLevel == LEVEL_SIBERIA) && (vehicle->typeIndex == 0x11)) {
 			traction = 0.98f;
 		}
 
@@ -5791,7 +5791,7 @@ void func_8010BA04_11A9B4(void) {
 
 	type = &vehicleTypes[D_80052B34->typeIndex];
 
-	if ((D_8015930E == 0) && (currentLevel == 1) && (D_80052B34->typeIndex == 3)) {
+	if ((D_8015930E == 0) && (currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 3)) {
 		if ((D_80052B34->unk0 < 0x3601) || (D_80052B34->unk4 >= -0x5400)) {
 			if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 				vehicleLockCategory[D_80052B34 - vehicleInstances] = 0x20;
@@ -5875,14 +5875,14 @@ void func_8010BA04_11A9B4(void) {
 		flags = D_80052B34->flags;
 		if (!(flags & VEHICLE_FLAG_PATH_GUIDED)) {
 			if (!(flags & VEHICLE_FLAG_AIRBORNE) || ((waterLevel >= D_80052B34->unk2) && !((vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x20000000) && (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x100)))) {
-				if (!((currentLevel == 4) && (D_80052B34->typeIndex == 0xE)) && (D_80159264 == 0)) {
+				if (!((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == 0xE)) && (D_80159264 == 0)) {
 					func_800FDEA8_10CE58(D_80052B2C, 0);
 				}
 			}
 		}
 	}
 
-	if ((D_80050AD4 >= 2) && ((currentLevel != 3) || (D_80052B34->typeIndex != 3))) {
+	if ((D_80050AD4 >= 2) && ((currentLevel != LEVEL_AMERICA) || (D_80052B34->typeIndex != 3))) {
 		func_8000345C_405C(0x2000);
 	}
 
@@ -6818,7 +6818,7 @@ void func_8010F218_11E1C8(void) {
 	vehicle = D_80052B34;
 	if (!(vehicleTypes[vehicle->typeIndex].typeFlags & 0x10000000) || (vehicle->typeIndex == 0)) {
 		if ((gameplayMode != GAMEPLAY_MODE_UNKB) && (gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
-			if ((currentLevel == 5) && (drowningCounter < 0xC8)) {
+			if ((currentLevel == LEVEL_COMET) && (drowningCounter < 0xC8)) {
 				drowningCounter = 0xC8;
 			}
 
@@ -6841,12 +6841,12 @@ void func_8010F218_11E1C8(void) {
 			}
 
 			if (drowningCounter >= 0xC9) {
-				if (currentLevel != 5) {
+				if (currentLevel != LEVEL_COMET) {
 					func_80123E90_132E40(vehicle, 8);
 					vehicle = D_80052B34;
 				}
 
-				if (currentLevel == 5) {
+				if (currentLevel == LEVEL_COMET) {
 					func_801371B8_146168(vehicle, 0xFE, vehicle->unk0, D_80222A72, vehicle->unk4, 0.5f);
 					vehicle = D_80052B34;
 				}
@@ -6854,7 +6854,7 @@ void func_8010F218_11E1C8(void) {
 				if (vehicle->typeIndex == 0) {
 					func_800CC7B0_DB760(5, 0x28, 5, vehicle->unk0, vehicle->unk2, vehicle->unk4);
 
-					if (currentLevel == 5) {
+					if (currentLevel == LEVEL_COMET) {
 						if (!(D_80052A8C & 7)) {
 							vehicle = D_80052B34;
 							func_800DEA08_ED9B8(vehicle->unk0, vehicle->unk2, vehicle->unk4, 0x1E, 4, 2,
@@ -6864,7 +6864,7 @@ void func_8010F218_11E1C8(void) {
 					}
 
 					vehicle = D_80052B34;
-				} else if (currentLevel == 5) {
+				} else if (currentLevel == LEVEL_COMET) {
 					if (!(D_80052A8C & 7)) {
 						func_800DEA08_ED9B8(vehicle->unk0, vehicle->unk2 + 0x32, vehicle->unk4, 0xC8, 4, 4, 0x28,
 											0xC8, 0xFF, 0xD2, 0xAA);
@@ -7100,7 +7100,7 @@ s32 func_8010FAFC_11EAAC(VehicleInstance *arg0) {
 					if (arg0->unk34 < 0.0f) {
 						arg0->unk34 = 0.0f;
 					}
-					if (currentLevel != 4) {
+					if (currentLevel != LEVEL_SIBERIA) {
 						break;
 					}
 					if (arg0->typeIndex != 0xE) {
@@ -7118,7 +7118,7 @@ s32 func_8010FAFC_11EAAC(VehicleInstance *arg0) {
 				case 6:
 					func_800FB468_10A418(arg0, (f32)entry->unk4);
 					arg0->unk34 = 0.0f;
-					if (currentLevel != 4) {
+					if (currentLevel != LEVEL_SIBERIA) {
 						break;
 					}
 					if (arg0->typeIndex != 0xE) {
@@ -7397,7 +7397,7 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 	temp_s7 = D_80158FD8;
 	while (temp_s7--) {
 		temp_v0_2 = D_80158E80[temp_s7];
-		if (((arg0 != D_80158E64) || (temp_s7 != D_80159316)) && ((u32)temp_v0_2 != sp76) && ((currentLevel != 2) || (arg0->typeIndex != 0) || (vehicleInstances[temp_v0_2].typeIndex != 5))) {
+		if (((arg0 != D_80158E64) || (temp_s7 != D_80159316)) && ((u32)temp_v0_2 != sp76) && ((currentLevel != LEVEL_JAVA) || (arg0->typeIndex != 0) || (vehicleInstances[temp_v0_2].typeIndex != 5))) {
 				VehicleInstance *var_s2 = &vehicleInstances[temp_v0_2];
 				if ((var_s2->typeIndex != 0) || (arg0->typeIndex != 5)) {
 					s32 deltaX = arg0->unk0 - var_s2->unk0;
@@ -7445,7 +7445,7 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 								} else { continue; }
 							}
 							if (var_s4 != 0) {
-								if ((currentLevel == 4) && (arg0->typeIndex == 0x10)) {
+								if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0x10)) {
 									s32 tempVal = vehicleTypes[var_s2->typeIndex].maxFuel << 8;
 									if (var_s2->fuel < tempVal) { var_s2->fuel = tempVal; D_8014D17C++; }
 								}
@@ -7464,7 +7464,7 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 									if (arg2 != 0) { return 7; }
 					if (func_80076088_85038(vehicleLockCategory[D_80158E80[temp_s7]]) == 0) {
 						if (vehicleLockCategory[D_80158E80[temp_s7]] == 3) { QueueMessage(0xD6); return 7; }
-										if (((currentLevel != 1) || (var_s2->typeIndex != 0x12)) && ((currentLevel != 4) || (var_s2->typeIndex != 0x12)) && (var_s2->typeIndex != 0x13)) {
+										if (((currentLevel != LEVEL_GREECE) || (var_s2->typeIndex != 0x12)) && ((currentLevel != LEVEL_SIBERIA) || (var_s2->typeIndex != 0x12)) && (var_s2->typeIndex != 0x13)) {
 											QueueMessage(0x12);
 										}
 										return 7;
@@ -7547,7 +7547,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 	vehicleType = &vehicleTypes[arg0->typeIndex];
 	D_80159320 &= 0xDFFFFFFF;
 
-	if (currentLevel == 2) {
+	if (currentLevel == LEVEL_JAVA) {
 		if (arg0->typeIndex == 5) {
 			return 0;
 		}
@@ -7568,7 +7568,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 	}
 
 	j = 7;
-	if (currentLevel == 1) {
+	if (currentLevel == LEVEL_GREECE) {
 		UnkF9230Func8010065CEntry *strip = &D_80158B90[7];
 
 		do {
@@ -7641,7 +7641,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		return 3;
 	}
 
-	if ((currentLevel != 3) || (arg0->typeIndex != 0xD)) {
+	if ((currentLevel != LEVEL_AMERICA) || (arg0->typeIndex != 0xD)) {
 		gridX = 0x95;
 		entry = &D_80259D90[0x95];
 		do {
@@ -7662,7 +7662,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 	}
 
 	if (!(vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000)) {
-		if (currentLevel == 1) {
+		if (currentLevel == LEVEL_GREECE) {
 			gridX = 3;
 			xPoint = &D_80159D78[3]; zPoint = &D_80159D98[3];
 		do {
@@ -7710,7 +7710,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 						func_800FB430_10A3E0(arg0, (f32) (arg0->speed >> 1));
 						arg0->unk30 = arg0->unk30 / 2;
 						arg0->unk38 = arg0->unk38 / 2;
-						if ((currentLevel == 4) && (arg0->typeIndex == 2) && (arg0->speed >= 0xB) && !(((u32) building->unk8 >> 0xC) & 0x1000) &&
+						if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 2) && (arg0->speed >= 0xB) && !(((u32) building->unk8 >> 0xC) & 0x1000) &&
 							((buildingType->unk10 * buildingType->unk12) < 0x10000)) {
 							func_8011C080_12B030((u8)(building - buildingInstances));
 						}
@@ -7927,7 +7927,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 							return 5;
 						}
 
-						if ((arg1 == 0) && (currentLevel == 4) && (((arg0->typeIndex == 2) && (arg0->speed >= 0xB)) || ((arg0->typeIndex == 0x11) && (arg0->speed >= 0x10)))) {
+						if ((arg1 == 0) && (currentLevel == LEVEL_SIBERIA) && (((arg0->typeIndex == 2) && (arg0->speed >= 0xB)) || ((arg0->typeIndex == 0x11) && (arg0->speed >= 0x10)))) {
 							building = &buildingInstances[func_8011D260_12C210(bestX >> 8, sp7C >> 8)];
 							buildingType = &buildingTypes[building->buildingType];
 
@@ -8350,7 +8350,7 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 
 			if (arg0->typeIndex != 0) {
 				if ((D_80159320 & 0x20000000) && (arg0 == D_80052B34) && (arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
-					if (currentLevel == 4) {
+					if (currentLevel == LEVEL_SIBERIA) {
 						if ((arg0->typeIndex == 5) && (D_80158E7C->unk2 < arg0->unk2)) {
 							func_800FDE00_10CDB0();
 						}
@@ -8375,7 +8375,7 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 	}
 
 	if (var_a2 != 0) {
-		if ((currentLevel == 4) && (arg0->typeIndex == 0xE)) {
+		if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xE)) {
 			func_800FDB58_10CB08(arg0);
 			return 1;
 		}
@@ -8454,7 +8454,7 @@ void func_80113CEC_122C9C(void) {
 	if (D_80159300 != 0) {
 		D_80159300 -= 1;
 	}
-	if (currentLevel == 3) {
+	if (currentLevel == LEVEL_AMERICA) {
 		func_802D4CD0_18D7E0(5, 0);
 	}
 	D_801591F0 = (f32)((f64)D_80047726 / 1000.0);
@@ -8498,7 +8498,7 @@ void func_80113CEC_122C9C(void) {
 				func_800FB484_10A434(D_80052B34, (f32) ((((f64) (f32) shortValue / 32768.0) * 2 * (f64)radius) + (f64) z));
 			}
 		}
-		if ((D_80052B34->typeIndex == 0x11) && (currentLevel == 3)) {
+		if ((D_80052B34->typeIndex == 0x11) && (currentLevel == LEVEL_AMERICA)) {
 			func_800FB430_10A3E0(D_80052B34, 40.0f);
 		} else {
 			func_800FB430_10A3E0(D_80052B34, 8.0f);
@@ -8506,7 +8506,7 @@ void func_80113CEC_122C9C(void) {
 		D_80052B34->unk30 = 0.0f;
 		D_80052B34->unk38 = 0.0f;
 	}
-	if ((currentLevel == 1) && (D_80052B34->typeIndex == 8)) {
+	if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 8)) {
 		func_802D4CD0_18D7E0(0x17, 0);
 	}
 	value = func_800F9D24_108CD4(D_80052B34->unk0, D_80052B34->unk4);
@@ -8519,7 +8519,7 @@ void func_80113CEC_122C9C(void) {
 	if (gameplayMode != GAMEPLAY_MODE_UNKB) {
 		playerType = D_80052B34->typeIndex;
 		if ((playerType == 0) && (D_80159300 == 0)) {
-			if ((D_80159320 & 0x1000) || ((D_80052B34->unk2 < waterHeight) && (currentLevel == 5))) {
+			if ((D_80159320 & 0x1000) || ((D_80052B34->unk2 < waterHeight) && (currentLevel == LEVEL_COMET))) {
 				func_8010F218_11E1C8();
 			} else if (!(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 				drowningCounter = 0;
@@ -8671,12 +8671,12 @@ void func_80113CEC_122C9C(void) {
 						func_80015674_16274(weaponTable[D_80159236].unkC);
 					}
 				}
-				if ((currentLevel == 1) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->unk2)) {
+				if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->unk2)) {
 					func_80123E90_132E40(vehicle, 0x7FFF);
 				}
 				if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
 					shortValue = vehicle->typeIndex;
-					if ((currentLevel != 4) || (shortValue != 0xF)) {
+					if ((currentLevel != LEVEL_SIBERIA) || (shortValue != 0xF)) {
 						if (shortValue == 0) {
 							if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) && (((u32)D_80052A8C % 60U) < 0x1EU)) {
 								if (vehicle->unk2 < (waterLevel - 0xA)) {
@@ -8695,25 +8695,25 @@ void func_80113CEC_122C9C(void) {
 				}
 				D_80159244 = 0;
 				typeIndex = vehicle->typeIndex;
-				if ((typeIndex == 5) && (currentLevel == 2)) {
+				if ((typeIndex == 5) && (currentLevel == LEVEL_JAVA)) {
 					func_8010ADA4_119D54(vehicle, type);
 					D_801591A0 = vehicle->unk6;
 					D_801591A2 = vehicle->unkA;
 					D_801591A4 = vehicle->unk8;
 
-				} else if ((typeIndex == 0x11) && (currentLevel == 1)) {
+				} else if ((typeIndex == 0x11) && (currentLevel == LEVEL_GREECE)) {
 					func_8010B5C8_11A578(vehicle, type);
 					D_801591A0 = vehicle->unk6;
 					D_801591A2 = vehicle->unkA;
 					D_801591A4 = vehicle->unk8;
 
 				} else {
-					if ((vehicle->flags & VEHICLE_FLAG_PATH_GUIDED) && ((currentLevel != 3) || (typeIndex != 0xD))) {
+					if ((vehicle->flags & VEHICLE_FLAG_PATH_GUIDED) && ((currentLevel != LEVEL_AMERICA) || (typeIndex != 0xD))) {
 						func_80106628_1155D8(vehicle);
 
 					} else {
 
-						if (!(((vehicle->unk0 >= (D_80052B34->unk0 - 0x1200)) && ((D_80052B34->unk0 + 0x1200) >= vehicle->unk0) && (vehicle->unk4 >= (D_80052B34->unk4 - 0x1200)) && ((D_80052B34->unk4 + 0x1200) >= vehicle->unk4)) || ((remainingVehicles & 3) == (D_80052A8C & 3)) || ((currentLevel == 3) && (typeIndex == 0xD)) || ((currentLevel == 4) && ((typeIndex == 0x11) || (typeIndex == 0x12))))) {
+						if (!(((vehicle->unk0 >= (D_80052B34->unk0 - 0x1200)) && ((D_80052B34->unk0 + 0x1200) >= vehicle->unk0) && (vehicle->unk4 >= (D_80052B34->unk4 - 0x1200)) && ((D_80052B34->unk4 + 0x1200) >= vehicle->unk4)) || ((remainingVehicles & 3) == (D_80052A8C & 3)) || ((currentLevel == LEVEL_AMERICA) && (typeIndex == 0xD)) || ((currentLevel == LEVEL_SIBERIA) && ((typeIndex == 0x11) || (typeIndex == 0x12))))) {
 							continue;
 						}
 					}
@@ -8754,7 +8754,7 @@ void func_80113CEC_122C9C(void) {
 					if ((vehicle == D_80052B34) && (D_801591AC == 6)) {
 						destroyedType = vehicle->typeIndex;
 						if (vehicleTypes[destroyedType].typeFlags & 0x20000000) {
-							if (((currentLevel == 4) && (destroyedType == 5)) || ((currentLevel == 4) && (destroyedType == 9)) || ((currentLevel == 3) && (destroyedType == 8)) || ((currentLevel == 3) && (destroyedType == 7)) || ((currentLevel == 2) && (destroyedType == 6))) {
+							if (((currentLevel == LEVEL_SIBERIA) && (destroyedType == 5)) || ((currentLevel == LEVEL_SIBERIA) && (destroyedType == 9)) || ((currentLevel == LEVEL_AMERICA) && (destroyedType == 8)) || ((currentLevel == LEVEL_AMERICA) && (destroyedType == 7)) || ((currentLevel == LEVEL_JAVA) && (destroyedType == 6))) {
 								func_80108B48_117AF8(vehicle);
 							} else {
 								func_80108CA8_117C58(vehicle);
@@ -8838,7 +8838,7 @@ void func_80113CEC_122C9C(void) {
 					}
 				}
 				if (func_80113808_1227B8(vehicle) == 0) {
-					if ((currentLevel == 2) && (vehicle->typeIndex == 1)) {
+					if ((currentLevel == LEVEL_JAVA) && (vehicle->typeIndex == 1)) {
 						func_800FB44C_10A3FC(vehicle, D_80159194);
 						func_800FB484_10A434(vehicle, D_80159198);
 						vehicle->unk6 = D_801591A0;
@@ -8868,7 +8868,7 @@ void func_80113CEC_122C9C(void) {
 			}
 		}
 	}
-	if (currentLevel == 4) {
+	if (currentLevel == LEVEL_SIBERIA) {
 		func_80115CC0_124C70();
 	}
 	if (D_80159320 & 0x2000) {
@@ -8956,7 +8956,7 @@ void func_80115A74_124A24(void) {
 	s32 xRange;
 	s32 zRange;
 
-	if ((currentLevel == 1) && !(D_80159320 & 0x400000) && (D_80052B34->typeIndex == 3)) {
+	if ((currentLevel == LEVEL_GREECE) && !(D_80159320 & 0x400000) && (D_80052B34->typeIndex == 3)) {
 		D_80159320 |= 0x400000;
 		func_802D4CD0_18D7E0(7, 0);
 		setRandomSeed(0xFEEDABED);

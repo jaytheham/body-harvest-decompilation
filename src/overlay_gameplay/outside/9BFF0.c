@@ -1562,7 +1562,7 @@ void func_8008F8D4_9E884(u8 arg0, s16 arg1)
 			alienInstances[arg0].unk1E = 0;
 			if (func_80087188_96138(arg0, 0, 0x22) != 0)
 			{
-				if (currentLevel == 1)
+				if (currentLevel == LEVEL_GREECE)
 				{
 					alienInstances[arg0].unk1E = 0xF;
 				}
@@ -1670,7 +1670,7 @@ u8 func_8008FC78_9EC28(u8 arg0)
 		newInst->speed = 0xE0;
 		newInst->unk0 = srcInst->unk0;
 		newInst->unk4 = srcInst->unk4;
-		if (currentLevel < 3)
+		if (currentLevel < LEVEL_AMERICA)
 		{
 			newInst->unk26 = 1;
 		}
@@ -2997,7 +2997,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 			}
 			alienInstances[arg0].flags &= ~0x40000000;
 			func_80088760_97710(&alienInstances[arg0]);
-			if (currentLevel == 1)
+			if (currentLevel == LEVEL_GREECE)
 			{
 				func_80124B5C_133B0C(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0x50, 0x100);
 			}
@@ -3541,13 +3541,13 @@ void func_80093C7C_A2C2C(u8 arg0)
 			if (currentLevel) {}
 			switch (currentLevel)
 			{
-			case 1:
+			case LEVEL_GREECE:
 				alienInstances[arg0].unk1E = 0xC;
 				break;
-			case 2:
+			case LEVEL_JAVA:
 				alienInstances[arg0].unk1E = 8;
 				break;
-			case 3:
+			case LEVEL_AMERICA:
 				alienInstances[arg0].unk1E = 6;
 				break;
 			}
@@ -3565,7 +3565,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 		pathNodes[1] = secondNode;
 
 		level = currentLevel; level *= 1;
-		if (level == 1)
+		if (level == LEVEL_GREECE)
 		{
 			pathResult = func_80081F18_90EC8(arg0, 2, 2, &pathNodes[0], (Unk8014DD50 **)&D_8013CAE4_14BA94);
 		}
@@ -3581,7 +3581,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 				pathNodes[0] = path2Index;
 			}
 
-			if (level == 2)
+			if (level == LEVEL_JAVA)
 			{
 				pathResult = func_80081F18_90EC8(arg0, 1, 2, &pathNodes[0], (Unk8014DD50 **)&D_8013CAEC_14BA9C);
 			}
@@ -3828,7 +3828,7 @@ void func_80094DE0_A3D90(u8 arg0)
 	alienTypes[sp3E].unk22 = sp44[1];
 	alienTypes[sp3E].unk24 = sp44[2];
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
-	if (currentLevel == 1)
+	if (currentLevel == LEVEL_GREECE)
 	{
 		sp34 = 0x3C;
 	}

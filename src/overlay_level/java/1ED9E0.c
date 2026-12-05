@@ -710,7 +710,7 @@ void EndJavaEvacuation(void) {
 
 // AI - Level 2 placement: func_802D4DB0_1EDAC0 and func_800DF038_EDFE8 at fixed coords, then schedules func_800072CC_7ECC(0x15).
 void func_802D5BF8_1EE908(void) {
-	if (currentLevel == 2) {
+	if (currentLevel == LEVEL_JAVA) {
 		func_802D4DB0_1EDAC0(0x2CB7, (s16) (func_800B84D0_C7480(0x2CB7, -0x42FA) >> 8), -0x42FA, 0x8C);
 		func_802D4DB0_1EDAC0(0x25C3, (s16) (func_800B84D0_C7480(0x25C3, -0x40E6) >> 8), -0x40E6, 0x64);
 		func_802D4DB0_1EDAC0(0x2751, (s16) (func_800B84D0_C7480(0x2751, -0x4D1F) >> 8), -0x4D1F, 0xAA);
@@ -1312,7 +1312,7 @@ void func_802D7B68_1F0878(u8 arg0) {
 			alienInstances[arg0].unk1E--;
 		}
 	} else {
-		if (currentLevel == 1) {
+		if (currentLevel == LEVEL_GREECE) {
 			sp34 = 0x3C;
 		} else {
 			sp34 = 0x1E;
@@ -1838,12 +1838,12 @@ void func_802D91F8_1F1F08(u8 arg0) {
 			}
 			if ((f32)tempV1 * (f32)tempV1) {
 			}
-			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD) && (currentLevel == 3)) {
+			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD) && (currentLevel == LEVEL_AMERICA)) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 				alienInstances[arg0].unk3C = 0x3C;
 			}
 		}
-		if ((currentLevel == 2) && (alienInstances[arg0].unk48 != 0)) {
+		if ((currentLevel == LEVEL_JAVA) && (alienInstances[arg0].unk48 != 0)) {
 			alienInstances[arg0].unk3C = 1;
 		}
 	}
