@@ -404,7 +404,6 @@ segments:
       - [0xA49A0, c, overlay_gameplay/outside/A49A0] # Map
       - [0xAAA70, c, overlay_gameplay/outside/bss_8014ED40]
       - [0xAAA70, c, overlay_gameplay/outside/AAA70] # HUD
-      - [0xAE0E0, c, overlay_gameplay/outside/AE0E0]
       - [0xB2CB0, c, overlay_gameplay/outside/B2CB0] # Aliens
       - [0xB49C0, c, overlay_gameplay/outside/bss_8014F6D0]
       - [0xB49C0, c, overlay_gameplay/outside/B49C0] # Beacons, Powerups
@@ -438,7 +437,6 @@ segments:
       - [0x14BB20, .data, overlay_gameplay/outside/A40B0]
       - [0x14C160, .data, overlay_gameplay/outside/A49A0]
       - [0x14C4F0, .data, overlay_gameplay/outside/AAA70]
-      - [0x14C6E0, .data, overlay_gameplay/outside/AE0E0]
       - [0x14C730, .data, overlay_gameplay/outside/B2CB0]
       - [0x14C840, .data, overlay_gameplay/outside/B49C0]
       - [0x14C870, .data, overlay_gameplay/outside/B8290]
@@ -498,9 +496,8 @@ segments:
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x80149380}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED10}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED40}
-      # Shadow state includes the private StripModelToBones pointers and count.
+      # Shadow state includes the private StripModelToBones pointers and count, then the menu's pendingSelection.
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6A0}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4, linker_entry: false}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F6D0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F800}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F810}
@@ -518,19 +515,6 @@ segments:
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1416E0, vram: 0x80160080}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/148000, vram: 0x801601B0}
 
-  # The unused weak palette storage overlaps the HUD BSS before pendingSelection.
-  - name: overlay_gameplay_outside_menu
-    type: code
-    start: 0x158330
-    vram: 0x8014F6A4
-    # 4 bytes into AAA70's BSS, wherever that is linked.
-    vram_symbol: (ALIGN(overlay_gameplay_outside_AAA70_c_bss, 0x10) + 0x4)
-    bss_size: 0x30
-    subalign: 4
-    exclusive_ram_id: 80070270
-    overlay: true
-    subsegments:
-      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4}
 
   - name: overlay_gameplay_inside
     type: code
