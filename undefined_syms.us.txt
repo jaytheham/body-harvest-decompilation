@@ -327,3 +327,7 @@ D_80052B44 = D_80052B40 + 0x4;
 D_80052B48_Reset = D_80052B48;
 D_80052B4A = D_80052B48 + 0x2;
 D_80059C90_words = D_80059C90;
+
+/* Views inside variables that bss_8014F6D0.c defines. */
+D_8014F7DE = powerupItems + 0x10E;
+D_8014F7FA = D_8014F7F8 + 0x2;

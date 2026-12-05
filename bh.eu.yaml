@@ -399,6 +399,7 @@ segments:
       - [0xAB5D0, c, overlay_gameplay/outside/AAA70]
       - [0xAEC40, c, overlay_gameplay/outside/AE0E0]
       - [0xB3810, c, overlay_gameplay/outside/B2CB0]
+      - [0xB5520, c, overlay_gameplay/outside/bss_8014F6D0]
       - [0xB5520, c, overlay_gameplay/outside/B49C0]
       - [0xB8DF0, c, overlay_gameplay/outside/B8290]
       - [0xBAD60, c, overlay_gameplay/outside/B8290_tail]
@@ -488,7 +489,7 @@ segments:
       # Shadow state includes the private StripModelToBones pointers and count.
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F700, vram: 0x8014F700}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F700}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840}
       - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F850, vram: 0x8014F850}

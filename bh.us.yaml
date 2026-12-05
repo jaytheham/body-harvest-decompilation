@@ -402,6 +402,7 @@ segments:
       - [0xAAA70, c, overlay_gameplay/outside/AAA70] # HUD
       - [0xAE0E0, c, overlay_gameplay/outside/AE0E0]
       - [0xB2CB0, c, overlay_gameplay/outside/B2CB0] # Aliens
+      - [0xB49C0, c, overlay_gameplay/outside/bss_8014F6D0]
       - [0xB49C0, c, overlay_gameplay/outside/B49C0] # Beacons, Powerups
       - [0xB8290, c, overlay_gameplay/outside/B8290] # Aliens
       - [0xBA200, c, overlay_gameplay/outside/B8290_tail]
@@ -493,7 +494,7 @@ segments:
       # Shadow state includes the private StripModelToBones pointers and count.
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6A0}
       - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4, linker_entry: false}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F6D0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F6D0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F800}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F810}
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014F820, vram: 0x8014F820}
