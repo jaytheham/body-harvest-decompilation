@@ -1031,6 +1031,15 @@ void func_800EC468_FB418(void) { playerStateFlags &= ~PLAYER_STATE_FLAG_WARPING;
 
 s16 D_801575C0;
 s16 D_801575C2;
+#ifdef NON_MATCHING
+s32 D_801575C8;
+s32 D_801575CC;
+#else
+/* D_801575C8 and D_801575CC follow interactionProgress (a static in func_800ED78C_FC73C), but
+ * func_800EC484_FB434 uses D_801575CC first, and IDO lays out BSS in order of first use. The
+ * original linked them after this file's BSS as common symbols; a matching build provides them
+ * at that offset (undefined_syms_auto) instead. */
+#endif
 
 void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 	static s16 D_8013FC0C_14EBBC = 0;
