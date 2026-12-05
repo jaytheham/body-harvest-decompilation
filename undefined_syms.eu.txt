@@ -886,7 +886,6 @@ D_80052B42 = D_80052B72; /* 0x80052B72, core BSS */
 D_80052B44 = D_80052B74; /* 0x80052B74, core BSS */
 D_80052B4A = D_80052B7A; /* 0x80052B7A, core BSS */
 D_80052B58 = D_80052B88; /* 0x80052B88, core BSS */
-D_8013D786_14C736 = overlay_gameplay_outside_B2CB0_c + 0x6; /* 0x8013D7B6 */
 debugCameraDistanceX = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceY = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceZ = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
