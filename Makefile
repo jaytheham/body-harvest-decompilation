@@ -391,10 +391,12 @@ $(BUILD_DIR)/$(SRC_DIR)/data/%.c.o: $(SRC_DIR)/data/%.c
 	$(PRINT) "[$(GREEN)  data  $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.s.o: %.s
+	@mkdir -p $(@D)
 	@$(AS) $(ASFLAGS) -o $@ $<
 	$(PRINT) "[$(GREEN)   as   $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.bin.o: %.bin
+	@mkdir -p $(@D)
 	@$(LD) -r -b binary -o $@ $<
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
