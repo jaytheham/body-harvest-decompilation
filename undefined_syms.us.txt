@@ -162,7 +162,7 @@ D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
  * They stay until those files are built from C.
  * ------------------------------------------------------------------------- */
 
-__osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
+__osThreadTail = D_800363A0_36FA0; /* thread_data.c, under the type osint.h gives it */
 __osRcpImTable = D_80039C40_3A840;
 D_8006F0C0 = leoDiskStack; /* 0x8006F0C0 */
 D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
