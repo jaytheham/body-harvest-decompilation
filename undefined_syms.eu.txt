@@ -249,18 +249,6 @@ D_040AAE40 = 0x040AAE40;
 D_040B1A40 = 0x040ADE40;
 D_80094950 = D_80094950_64E00; /* 0x80095110 */
 D_800949D4 = D_800949D4_64E84; /* 0x80095194 */
-D_800AE8FC_7EDAC = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x1C; /* 0x800AF45C */
-D_800AE920_7EDD0 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x40; /* 0x800AF480 */
-D_800AE958_7EE08 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x78; /* 0x800AF4B8 */
-D_800AE97C_7EE2C = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x9C; /* 0x800AF4DC */
-D_800AEA40_7EEF0 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x160; /* 0x800AF5A0 */
-D_800AEA48_7EEF8 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x168; /* 0x800AF5A8 */
-D_800AEA68_7EF18 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x188; /* 0x800AF5C8 */
-D_800AEA70_7EF20 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x190; /* 0x800AF5D0 */
-D_800AEA74_7EF24 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x194; /* 0x800AF5D4 */
-D_800AEA80_7EF30 = ALIGN(overlay_gameplay_frontend_52690_c_rodata, 0x4); /* 0x800AF5E0 */
-D_800AEA8C_7EF3C = ALIGN(overlay_gameplay_frontend_52690_c_rodata, 0x4) + 0xC; /* 0x800AF5EC */
-D_800AEA9C_7EF4C = ALIGN(overlay_gameplay_frontend_52690_c_rodata, 0x4) + 0x1C; /* 0x800AF5FC */
 
 /* overlay_gameplay/frontend/40720 (shared C): EU labels of the file's own functions and data that the EU assembly of
    its GLOBAL_ASM functions still names; the C object owns that code, so each is pinned to its own address. */
@@ -280,16 +268,12 @@ D_80052B34_Read = D_80052B34;
 D_80153300_slotView = D_80153300;
 
 /* Shared frontend interpolation renderer. */
-D_800AEA58_7EF08 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x178; /* 0x800AF5B8 */
-D_800AEA60_7EF10 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x180; /* 0x800AF5C0 */
 
 /* Shared frontend lighting. */
 
 /* Newly compiled movie-event references. */
-D_800AE8E0_7ED90 = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4); /* 0x800AF440 */
 
 
-D_800AE8B8_7ED68 = ALIGN(overlay_gameplay_frontend_40720_c_rodata, 0x4) + 0x1560; /* 0x800AF420 */
 
 D_80052B48_Reset = D_80052B48;
 D_040A6650 = 0x040A6650;
