@@ -340,7 +340,7 @@ showDemoText = eu_D_80048064; /* 0x80048064, core BSS */
 
 /* core/53F0 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. */
-D_80035610_36210 = libultra_parameters_data_data__s; /* 0x80035640 */
+osClockRate = libultra_parameters_data_data__s; /* 0x80035640 */
 D_80047720 = eu_D_80047750; /* 0x80047750, core BSS */
 D_8004772C = eu_D_8004775C; /* 0x8004775C, core BSS */
 D_80047730 = eu_D_80047760; /* 0x80047760, core BSS */

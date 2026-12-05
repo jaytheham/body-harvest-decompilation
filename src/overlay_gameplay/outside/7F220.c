@@ -3,7 +3,7 @@
 #include "core/FD80.h"
 #include "core/linker_symbols.h"
 #include "core/world_tables.h"
-#include "libultra/parameters_data.h"
+#include "libultra/initialize.h"
 #include "linker/rom_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
 #include "core/17EE0.h"
@@ -84,7 +84,7 @@ void UpdateLevelTimer(s16 arg0) {
 
 	elapsedMicro = currentTick - referenceTick[0];
 	referenceTick[0] = currentTick;
-	elapsedMicro = __ull_div(__ll_mul(elapsedMicro, 0xF4240ULL), D_80035610_36210);
+	elapsedMicro = __ull_div(__ll_mul(elapsedMicro, 0xF4240ULL), osClockRate);
 
 	if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
 		D_80052A90 += elapsedMicro / 1000U;

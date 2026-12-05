@@ -205,8 +205,6 @@ D_8015F9D0 = D_8015F9D0_storage; /* 0x8015F9D0 */
  * They stay until those files are built from C.
  * ------------------------------------------------------------------------- */
 
-osClockRate = libultra_sinf_c; /* 0x80035610 */
-osViClock = D_80035618_36218; /* 0x80035618 */
 __osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
 __osRcpImTable = D_80039C40_3A840;
 __osDiskHandle = D_8006F094; /* 0x8006F094, core BSS */

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "core/linker_symbols.h"
 #include "core/terrain_lookup.h"
-#include "libultra/parameters_data.h"
+#include "libultra/initialize.h"
 #include "linker/rom_assets.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
@@ -1513,11 +1513,11 @@ void debug_drawTimingGraphBars(void)
 		gDPPipeSync(displayListCursor++);
 		gDPSetFillColor(displayListCursor++, 0x3E003E);
 
-		gDPFillRectangle(displayListCursor++, 32, 194, (((cpuFramePrepTime * 1000000LL) / D_80035610_36210 / 347) + 32), 199);
+		gDPFillRectangle(displayListCursor++, 32, 194, (((cpuFramePrepTime * 1000000LL) / osClockRate / 347) + 32), 199);
 		gDPPipeSync(displayListCursor++);
 		gDPSetFillColor(displayListCursor++, 0xF800F800);
 
-		gDPFillRectangle(displayListCursor++, 32, 200, (((gfxTaskLatency * 1000000LL) / D_80035610_36210 / 347) + 32), 205);
+		gDPFillRectangle(displayListCursor++, 32, 200, (((gfxTaskLatency * 1000000LL) / osClockRate / 347) + 32), 205);
 		gDPPipeSync(displayListCursor++);
 		gDPSetCycleType(displayListCursor++, 0 << 20);
 		gSPSetGeometryMode(displayListCursor++, 0x00000001);
