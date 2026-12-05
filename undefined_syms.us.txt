@@ -248,7 +248,6 @@ D_80140CF8_Reset = D_80140CF8_14FCA8;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80140CFC_Decrement = D_80140CFC_14FCAC;
 D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
-D_801593EC_Write = D_801593EC;
 D_802E7C38_R = D_802E7C38;
 D_802E7C44_Write = D_802E7C44;
 
@@ -372,3 +371,8 @@ D_80154328 = effectUnits + 0x10;
 D_80154329 = effectUnits + 0x11;
 D_80156EDA_Draw = D_80156EDA;
 tileCullEnabled = D_8014F854 + 0x3;
+
+/* Views inside variables that bss_80158B80.c defines. */
+D_8015920C = D_801591F8 + 0x14;
+D_80159218 = D_801591F8 + 0x20;
+D_801593EC_Write = D_801593EC;

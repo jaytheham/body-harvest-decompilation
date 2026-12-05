@@ -419,6 +419,7 @@ segments:
       - [0xFEC70, c, overlay_gameplay/outside/bss_801575D0]
       - [0xFEC70, c, overlay_gameplay/outside/FEC70] # cutscenes
       - [0x101840, c, overlay_gameplay/outside/101840] # Adam/vehicle control
+      - [0x108BF0, c, overlay_gameplay/outside/bss_80158B80]
       - [0x108BF0, c, overlay_gameplay/outside/108BF0]
       - [0x124ED0, c, overlay_gameplay/outside/buildings]
       - [0x1312D0, c, overlay_gameplay/outside/1312D0] #  shooting
@@ -507,7 +508,7 @@ segments:
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x801575D0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FC0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/101840, vram: 0x80157FF0}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80158B80, vram: 0x80158B80}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/bss_80158B80, vram: 0x80158B80}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D10}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x80159DC0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EB90}

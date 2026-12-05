@@ -416,6 +416,7 @@ segments:
       - [0xFF7D0, c, overlay_gameplay/outside/bss_801575D0]
       - [0xFF7D0, c, overlay_gameplay/outside/FEC70]
       - [0x1023A0, c, overlay_gameplay/outside/101840]
+      - [0x109750, c, overlay_gameplay/outside/bss_80158B80]
       - [0x109750, c, overlay_gameplay/outside/108BF0]
       - [0x125A30, c, overlay_gameplay/outside/buildings]
       - [0x131E30, c, overlay_gameplay/outside/1312D0]
@@ -502,7 +503,7 @@ segments:
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x80157600}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FF0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/101840, vram: 0x80158020}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_80158BB0, vram: 0x80158BB0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_80158B80, vram: 0x80158BB0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D40}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x80159DF0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EBC0}
