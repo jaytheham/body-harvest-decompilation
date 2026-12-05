@@ -8859,7 +8859,7 @@ void func_80077B94_15FC54(void) {
 			} else {
 				RoomObjectType *objectBase; RoomObjectType *objectEntry;
 				RoomObjectType **catalog;
-				Level *level;
+				s32 *level;
 
 				catalog = &D_800E65BC;
 				animationStep = 0.0f;
@@ -9019,7 +9019,7 @@ void func_80077B94_15FC54(void) {
 							if (level) {}
 							if ((u8)(s8)room->visitFlags & 1) {
 								if (!(objectEntry->unk40 & 0x200000)) {
-									if ((*level != 1) || (D_800E66A4 != 3) || (entryOffset != 0x3F0)) {
+									if ((*level != LEVEL_GREECE) || (D_800E66A4 != 3) || (entryOffset != 0x3F0)) {
 										func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
 									}
 									func_800787E8_1608A8(typeId, objectIndex);
@@ -9037,7 +9037,7 @@ void func_80077B94_15FC54(void) {
 									}
 								}
 							} else {
-								if ((*level == 1) && (D_800E66A4 == 3U) && (entryOffset == 0x3F0)) {
+								if ((*level == LEVEL_GREECE) && (D_800E66A4 == 3U) && (entryOffset == 0x3F0)) {
 									func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
 								}
 								func_800787E8_1608A8(typeId, objectIndex);
