@@ -157,11 +157,12 @@ s32 func_8012EC3C_13DBEC(u8 ch)
 	return 0;
 }
 
+u8 D_8015FF80;
+
 // US func_8012F24C_13E1FC (src: GUESS, medium)
 // EU func_8012F27C_13ED5C
 void CycleRainbowColor(u8 *arg0, s32 arg1)
 {
-	static s32 colorState;
 	static s32 D_8015FF84;
 	s32 rem;
 	rem = D_8015FF84 % 300;
