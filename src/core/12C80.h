@@ -144,7 +144,7 @@ extern ALBank *D_8006AB8C;
 extern ALBank *D_8006AB90;
 extern ALHeap D_8006AB98;
 extern s32 D_8006ABA8;
-extern s32 D_8006ABB8[];
+extern s32 D_8006ABB8[22];
 extern u8 D_80165710[0x46500];
 
 #endif

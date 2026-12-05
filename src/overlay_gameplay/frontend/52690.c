@@ -226,7 +226,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 	spD0 = 0;
 	sp100 = tempV0->unk0;
 	spFC = tempV0->unk4 + 1;
-	D_80052ACA = 4;
+	D_80052ACA = GAME_PHASE_BETWEEN_LEVELS;
 
 	PlayLevelTransitionMusic();
 	ClearTextBuffer();
@@ -357,7 +357,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 
 			{ gfx = displayListCursor++; gfx->words.w0 = _SHIFTL(G_MOVEMEM, 24, 8) | _SHIFTL(G_MV_VIEWPORT, 16, 8) | sizeof(Vp); gfx->words.w1 = (u32)OS_PHYSICAL_TO_K0(D_8005BB24); }
 			func_8000B044_BC44();
-		} else if ((varS4 == tempS6) && !(currentControllerStates[0].button & 0x9000)) {
+		} else if ((varS4 == tempS6) && !(currentControllerStates[0].button & (BUTTON_A | BUTTON_START))) {
 			spD0 = 1;
 		} else if (isButtonNewlyPressed(CONTROLLER_ONE, 0x9000) != 0) {
 			if (varS4 < tempS6) {
@@ -389,7 +389,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		EndAndSubmitDisplayList();
 	} while (UpdateScreenFadeOut() == 0);
 
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	return 1;
 }
 
@@ -2822,9 +2822,9 @@ void func_8008AEC8_5B378(u8 arg0) {
 		destination = (Unk8008B264NodeSub *)(s32)&linkedEffectPool[dstIdx].unk8;
 		linkedEffectPool[dstIdx].unk2 = (func_800038E0_44E0() % 0x1C) + 0x1C;
 		source = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[srcIdx].unk8;
-		destination->unk6 = ((u8 *)D_800AA640_7AAF0)[source->unkA * 3];
-		destination->unk7 = ((u8 *)D_800AA640_7AAF0)[source->unkA * 3 + 1];
-		destination->unk8 = ((u8 *)D_800AA640_7AAF0)[source->unkA * 3 + 2];
+		destination->unk6 = D_800AA640_7AAF0[source->unkA][0];
+		destination->unk7 = D_800AA640_7AAF0[source->unkA][1];
+		destination->unk8 = D_800AA640_7AAF0[source->unkA][2];
 		destination->unk9 = 0x8C;
 		destination->unk0 = source->unk0;
 		destination->unk2 = source->unk2;

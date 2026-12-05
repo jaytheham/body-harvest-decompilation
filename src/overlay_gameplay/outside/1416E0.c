@@ -15,6 +15,64 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
+/* ====================== .bss ====================== */
+
+CameraState D_80160080;
+s32 D_801600F0;
+s32 D_801600F4;
+Vec3f D_801600F8;
+s16 D_80160104;
+s16 D_80160106;
+Vec3f D_80160108;
+s32 D_80160114;
+s16 D_80160118;
+s16 D_8016011A;
+f32 D_8016011C;
+f32 D_80160120;
+f32 D_80160124;
+f32 D_80160128;
+CameraInterpolationStep D_8016012C;
+f32 D_80160130;
+CameraInterpolationStep D_80160134;
+CameraInterpolationStep D_80160138;
+s32 D_8016013C;
+s32 D_80160140;
+s16 D_80160144;
+s16 D_80160146;
+s16 cameraRotationVelocity; // AI - cameraRotationVelocity: on-foot camera turn from C-LEFT and C-RIGHT, ramps 320 to 1024 (measured) (US D_80160148) (src: TRACE, high)
+s8 vehicleCameraViewIndex; // AI - vehicleCameraViewIndex 0-7: one C-LEFT or C-RIGHT tap is one step (measured) (US D_8016014A) (src: TRACE, high)
+u8 D_8016014B;
+s32 D_8016014C;
+s32 D_80160150;
+s32 D_80160154;
+s32 D_80160158;
+s16 D_8016015C;
+u8 D_8016015E;
+s8 D_8016015F;
+s32 D_80160160;
+s16 D_80160164;
+s16 D_80160166;
+s16 D_80160168;
+s16 D_8016016A;
+f32 D_8016016C;
+f32 D_80160170;
+f32 D_80160174;
+f32 D_80160178;
+s32 D_8016017C;
+s32 D_80160180;
+s16 D_80160184;
+s16 D_80160186;
+s32 D_80160188;
+s32 D_8016018C;
+s32 D_80160190;
+f32 viewEyeQuarterUnits; // AI - viewEyeQuarterUnits: the eye in quarter world units, what guLookAt is given (read) (US D_80160194) (src: GUESS, medium)
+f32 D_80160198;
+f32 D_8016019C;
+f32 viewTargetQuarterUnits; // AI - viewTargetQuarterUnits: the look-at point in quarter world units (read) (US D_801601A0) (src: GUESS, medium)
+f32 D_801601A4;
+f32 D_801601A8;
+s32 D_801601AC;
+
 s16 D_8013E410_14D3C0[] = {
 	0x001E, 0x0000, 0x0000, 0x0000,
 	0x0000, 0x0000, 0x012C, 0x0000,
@@ -105,7 +163,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	u8 vehicleType;
 
 	D_80149404 = 0x2D;
-	if ((gameplayMode != 2) && (gameplayMode != 9) && (gameplayMode != 0xA)) {
+	if ((gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) && (gameplayMode != GAMEPLAY_MODE_DIALOGUE) && (gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL)) {
 		if ((D_80160158 != 0) && (D_8016015E == 0)) {
 			D_8016015E = 1;
 			if (arg0->nearFarMode == 1) {
@@ -213,7 +271,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		}
 	}
 
-	D_8016014C = currentControllerStates[0].button & 0x2000;
+	D_8016014C = currentControllerStates[0].button & BUTTON_Z;
 	D_801600F0 = D_801493D0;
 	D_801600F8 = arg0->vehiclePosition;
 	D_80160104 = (s16)D_80052B34->typeIndex;
@@ -307,7 +365,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		arg0->unk58 = D_80052B34->unkE;
 	}
 
-	if (currentControllerStates[0].button & 4) {
+	if (currentControllerStates[0].button & BUTTON_C_DOWN) {
 		D_80160190 = 1;
 		D_80140CF8_Reset = 0;
 	}
@@ -564,7 +622,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 	sp1E = func_801361A4_145154(arg0);
 	temp_v0 = func_80132730_1416E0(sp1E, arg0->unk5E);
 	if (arg0->unk68 == 0) {
-		if ((currentControllerStates[0].button & 0x2000) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
+		if ((currentControllerStates[0].button & BUTTON_Z) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 			if (D_8016014C == 0) {
 				D_80160146 = sp1E;
 				arg0->unk68 = 1;
@@ -615,7 +673,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 	func_80136214_1451C4(arg0);
 	if (((arg0->unk68 != 0) && (D_8016018C == 0)) || (D_80160190 != 0)) {
 		temp_v0 = func_80132730_1416E0(D_80160146, arg0->unk5E);
-		if (!(currentControllerStates[0].button & 0x2000) && (D_80160190 == 0)) {
+		if (!(currentControllerStates[0].button & BUTTON_Z) && (D_80160190 == 0)) {
 			if (temp_v0 >= 0) {
 				var_a0 = temp_v0;
 			} else {
@@ -670,7 +728,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 			arg0->unk5E = arg0->unk5E - temp_v1;
 		}
 
-		if ((currentControllerStates[0].stick_y >= 0) || (currentControllerStates[0].button & 0x2000)) {
+		if ((currentControllerStates[0].stick_y >= 0) || (currentControllerStates[0].button & BUTTON_Z)) {
 			D_80160146 = sp1E;
 		}
 	}
@@ -1197,7 +1255,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	f32 temp_f0;
 	s16 temp_s0;
 
-	if ((currentLevel == 4) && (D_80052B34->typeIndex == 0xF)) {
+	if ((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == 0xF)) {
 		arg0->nearFarMode = 1;
 		arg0->pitchTarget = 0x71C;
 		arg0->radiusTarget = arg1;
@@ -1205,7 +1263,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	}
 
 	ClearHeldButtons(8, 0);
-	if (currentControllerStates[CONTROLLER_ONE].button & 8) {
+	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_UP) {
 		if (arg0->nearFarMode != 0) {
 			if (arg0->nearFarMode == 1) {
 				func_800B33BC_C236C(0x44);

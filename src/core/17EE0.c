@@ -80,6 +80,26 @@ Unk800190D4 D_8003429C_34E9C[] = {
 };
 u8 D_80034454_35054[] = {1, 13, 25, 37, 49};
 
+/* ====================== .bss ====================== */
+
+u8 D_8006AC10[0x1800]; // english comms strings
+u8 D_8006C410[0x40];
+u8 D_8006C450[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
+u16 *D_8006C550;
+u16 *D_8006C554;
+s16 D_8006C558;
+u16 D_8006C55A;
+u16 talkyFrameCounter;
+u16 talkyState;
+u16 D_8006C560;
+u16 D_8006C562;
+u16 D_8006C564;
+u16 D_8006C566;
+u16 D_8006C568;
+u16 D_8006C56A;
+u8 D_8006C56C;
+s8 D_8006C56D;
+s8 D_8006C56E;
 s32 D_8006C570;
 
 s32 D_8003445C_3505C = 0;
@@ -314,7 +334,7 @@ void SetTalkyIndex(s32 arg0) {
 
 u16 func_80017B78_18778(void) {
 	if (D_80052AD0 != 0) {
-		if ((talkyState != 0xFFFF) && ((gameplayMode == 1) || (gameplayMode == 9) || (gameplayMode == 0) || (gameplayMode == 9) || (gameplayMode == 6) || (gameplayMode == 0xC))) {
+		if ((talkyState != 0xFFFF) && ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_DIALOGUE) || (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP) || (gameplayMode == GAMEPLAY_MODE_DIALOGUE) || (gameplayMode == GAMEPLAY_MODE_INSIDE) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING))) {
 			return talkyState;
 		}
 		return 0xFFFF;
@@ -439,12 +459,12 @@ s16 UpdateDialogue(void) {
 		if ((D_80034494_35094 != 0) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0)) && (D_8006C566 == 0xFFFF)) {
 			if (D_80034498_35098 != 0) {
 				if (D_80034490_35090 != 0) {
-					if ((currentLevel == 3) && (D_8006C570 == 2)) {
+					if ((currentLevel == LEVEL_AMERICA) && (D_8006C570 == 2)) {
 						func_800072CC_7ECC(0x3F);
 					} else {
 						func_800072CC_7ECC(D_8006C570);
 					}
-				} else if ((currentLevel == 3) && (D_8006C570 == 2)) {
+				} else if ((currentLevel == LEVEL_AMERICA) && (D_8006C570 == 2)) {
 					func_800073B8_7FB8(0x3F);
 				} else {
 					func_800073B8_7FB8(D_8006C570);
@@ -586,9 +606,9 @@ s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2) {
 		*counter = clampedValue;
 		if (clampedValue >= 0xA) {
 			value = D_8003449C_3509C;
-			if ((value == 0) && (gameplayMode != 0)) {
+			if ((value == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_MAP)) {
 				D_8006C560 = gameplayMode;
-				gameplayMode = 9;
+				gameplayMode = GAMEPLAY_MODE_DIALOGUE;
 				if ((D_80034484_35084 != 0) && (D_8003447C_3507C == 0) && (D_80034488_35088 == 0)) {
 					func_800153D8_15FD8(0x156);
 				}
@@ -844,10 +864,10 @@ void InitCommsMessages(void) {
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
 	D_8006C554 = D_8006C550;
-	D_80034460_35060 = &D_8006AC10;
-	D_80034468_35068 = &D_8006C410;
+	D_80034460_35060 = D_8006AC10;
+	D_80034468_35068 = D_8006C410;
 	D_80034470_35070 = (s32)dialoguePortraitsSegAddr;
-	D_8006C550 = &D_8006C450;
+	D_8006C550 = (u16 *)D_8006C450;
 	osSyncPrintf("INSIDE InitCommsMessages,  dialogue_offsets=%d\n", D_8006C550, &D_80034468_35068, &D_80034470_35070);
 }
 

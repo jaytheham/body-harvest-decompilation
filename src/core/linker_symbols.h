@@ -49,7 +49,7 @@ extern u8 D_80047F80;
 extern s32 currentSaveFileIndex; // 0x80047F84
 extern s32 D_80047F88;
 extern s32 D_80047F8C;
-extern Level currentLevel; // 80047f90
+extern s32 currentLevel; // 80047f90
 extern u8 D_80047F93;
 extern s32 currentShieldWallIndex; // Current stage of level? (US D_80047F94) (src: GUESS, medium)
 extern s32 beaconsDeployed; // beacon states - how many save beacons have been deployed (US D_80047F98) (src: TRACE, high)
@@ -154,7 +154,7 @@ extern u8 gameInfoFlags; // Bitflags. See D_80052ACDFlags. (US D_80052ACD) (src:
 extern s32 D_80052AD0;
 extern s32 D_80052AD4;
 extern s32 D_80052AD8;
-extern GameplayMode gameplayMode; // 80052adc
+extern s32 gameplayMode; // 80052adc
 extern s32 D_80052AE0;
 extern Unk80052B2C D_80052AE8;
 extern VehicleInstance* D_80052B20;
@@ -223,9 +223,9 @@ extern SoundNode *D_8006AAC8;
 extern ALCSeq *D_8006AB28;
 extern s32 D_8006AB38;
 extern s32 D_8006AB88;
-extern u8 D_8006AC10; // english comms strings
-extern u8 D_8006C410;
-extern u8 D_8006C450; // english comms strings offsets (accessed as u16[] via D_8006C550)
+extern u8 D_8006AC10[0x1800]; // english comms strings
+extern u8 D_8006C410[0x40];
+extern u8 D_8006C450[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
 extern u16 *D_8006C550;
 extern u16 *D_8006C554;
 extern s16 D_8006C558;

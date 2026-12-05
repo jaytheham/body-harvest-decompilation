@@ -317,7 +317,7 @@ void func_80095F08_A4EB8(void) {
 	y = -0x80;
 	levelLimit = (waterLevel >> 5) & 0xFFFF;
 
-	if (currentLevel == 4) {
+	if (currentLevel == LEVEL_SIBERIA) {
 		level4XMin = D_80147C30_156BE0[3][2].main.minX >> 8;
 		level4XMax = D_80147C30_156BE0[3][2].main.maxX >> 8;
 		level4YMin = D_80147C30_156BE0[3][2].main.minZ >> 8;
@@ -337,7 +337,7 @@ void func_80095F08_A4EB8(void) {
 
 		do {
 
-			if (currentLevel == 4) {
+			if (currentLevel == LEVEL_SIBERIA) {
 				if ((x >= level4XMin) && (x < level4XMax) && (y >= level4YMin) && (y < level4YMax)) {
 					levelLimit = 0x20;
 				} else {
@@ -1150,7 +1150,7 @@ void func_8009811C_A70CC(void)
       else
       {
         func_80015860_16460(D_8014ED38);
-        if ((isButtonNewlyPressed(0, 0x20U) != 0) && (currentLevel < 5))
+        if ((isButtonNewlyPressed(0, 0x20U) != 0) && (currentLevel < LEVEL_COMET))
         {
           interpolatedCamera.distance = activeCamera->distance;
           interpolatedCamera.yaw = activeCamera->yaw;
@@ -2036,7 +2036,7 @@ void func_8009811C_A70CC(void)
   ClearTextBuffer();
   func_800056A8_62A8();
   func_800056A8_62A8();
-  if ((D_80052ACA == 2) && (currentLevel != LEVEL_COMET))
+  if ((D_80052ACA == GAME_PHASE_BOSS) && (currentLevel != LEVEL_COMET))
   {
     func_80011D6C_1296C(6);
   }

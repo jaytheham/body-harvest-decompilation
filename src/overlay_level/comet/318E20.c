@@ -1465,7 +1465,7 @@ s32 func_802D67A8_31A8F8(void) {
 	D_8015EA2C = 0.0f;
 	
 	// cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
-	if ((currentControllerStates[0].button & 0x9000) && (D_80157F8C > 0) && (D_80031B50_32750 == idx)) {
+	if ((currentControllerStates[0].button & (BUTTON_A | BUTTON_START)) && (D_80157F8C > 0) && (D_80031B50_32750 == idx)) {
 		buildingInstances[D_80159DDF].yCoord = func_800B84D0_C7480(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
 		StopJetStreamEffect(D_80157F9E);
@@ -1663,7 +1663,7 @@ s32 func_802D67A8_31A8F8(void) {
 }
 
 void func_802D7548_31B698(void) {
-	if (D_80052ACA != 2) {
+	if (D_80052ACA != GAME_PHASE_BOSS) {
 		if ((IsPlayerWithinXTilesOf(0x5C, 0x1F, 0x0E) != 0) && (D_80048030 < 1)) {
 			SetObjective(1);
 		}
@@ -4120,7 +4120,7 @@ void func_802DF290_3233E0(void) {
 		if ((f64)sp28 + 0.0) {} if ((f64)D_802E7C60 + 0.0) {}
 		D_802E7C64 = sp2C = (s32)((f64)sp2C + ((f64)(D_802E7C58 * 0xBE) * 0.00390625)); D_802E7C5A = func_800D0DE4_DFD94(D_802E7C60, sp2C, sp40, 0xC8, 0, 0xFF, 0x6E);
 		func_801371B8_146168(0, 0x189, alienInstances[D_8014D17E].unk0, alienInstances[D_8014D17E].unk2, (s32)alienInstances[D_8014D17E].unk4, -1.0f);
-		D_80052ACA = 2;
+		D_80052ACA = GAME_PHASE_BOSS;
 	}
 	if (D_8014D17C >= 0xAB) {
 		sp44.word = func_800038E0_44E0();

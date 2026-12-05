@@ -59,9 +59,9 @@ void func_8009F130_AE0E0(void) {
 	} else {
 		menuVals[1] = 0xE;
 		menuVals[4] = 8;
-		if (D_80052ACA != 2) {
+		if (D_80052ACA != GAME_PHASE_BOSS) {
 			menuVals[5] = 3;
-			if (currentLevel != 5) {
+			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
 				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
 					menuVals[3] = 1;
@@ -387,7 +387,7 @@ void DisplayScanner(void) {
 	sp170.unk4 = -1;
 
 	if (cullDisabled != 3) {
-		if (gameplayMode == 0xA) {
+		if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 			HideHudPanels();
 		} else if ((func_80017B78_18778() != 1) && (func_80018A58_19658() == 0) && (transitionRequest != 2) && (D_80052AD0 != 0)) {
 			ShowHudPanels();
@@ -426,7 +426,7 @@ void DisplayScanner(void) {
 					} else {
 						func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 					}
-				} else if (D_80052ACA == 2) {
+				} else if (D_80052ACA == GAME_PHASE_BOSS) {
 					func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 				}
 
@@ -448,7 +448,7 @@ void DisplayScanner(void) {
 			vehicle = &vehicleInstances[D_80158E80[i]];
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &displayWidth)) && (player == vehicle)) {}
 
-			if ((player != vehicle) && ((currentLevel != 1) || (vehicle->typeIndex != 0x12))) {
+			if ((player != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->typeIndex != 0x12))) {
 				mapX = vehicle->unk0;
 				mapZ = vehicle->unk4;
 				mapX -= player->unk0;
@@ -758,7 +758,7 @@ void func_800A1A18_B09C8(void) {
 	s16 var_v0;
 	s16 var_v1;
 
-	if ((currentControllerStates[CONTROLLER_ONE].button & 0x10) || (D_80052B34->typeIndex != 0)) {
+	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_R) || (D_80052B34->typeIndex != 0)) {
 		var_v0 = D_8013D5B4_14C564;
 		if (var_v0 != 3) {
 			D_8013D5B4_14C564 = 1;

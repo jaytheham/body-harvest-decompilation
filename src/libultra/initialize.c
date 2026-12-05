@@ -11,12 +11,13 @@
 #include "libultra/initialize.h"
 #include "libultra/pimgr.h"
 
-OSTime osClockRate;
-s32 osViClock;
-
+OSTime osClockRate = OS_CLOCK_RATE;
+s32 osViClock = VI_NTSC_CLOCK;
+u32 __osShutdown = 0;
+OSIntMask __OSGlobalIntMask = OS_IM_ALL;
 
 #ifdef _FINALROM
-
+u32 __osFinalrom;
 #else
 u32 __kmc_pt_mode;
 #if BUILD_VERSION >= VERSION_K

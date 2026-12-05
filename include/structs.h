@@ -40,44 +40,6 @@ typedef struct MissionInfo {
 	u8 command[3];
 } MissionInfo;
 
-typedef enum GameplayMode {
-	GAMEPLAY_MODE_LEVEL_MAP = 0, // Actually something else?
-	GAMEPLAY_MODE_NORMAL = 1, // Normal gameplay
-	GAMEPLAY_MODE_PAUSE_MENU = 2, // pause menu
-	GAMEPLAY_MODE_LEVEL_START_CUTSCENE = 3, // AI - the cutscene that opens a level: func_800EFEB4_FEE64 enters this mode when called with arg2 != 0 (seen at the Greece start and again after a respawn)
-	GAMEPLAY_MODE_SAVE_BEACON = 4, // Beacon UI (US GAMEPLAY_MODE_UNK4) (src: GUESS, medium)
-	GAMEPLAY_MODE_UNK5 = 5,
-	GAMEPLAY_MODE_INSIDE = 6, // AI - inside a building, held from entry to exit
-	GAMEPLAY_MODE_LOADING_LEVEL = 7, // AI - set by LoadAndPlayLevels while the level loads (seen between FRONTEND and LEVEL_START_CUTSCENE)
-	GAMEPLAY_MODE_UNK8 = 8, // AI - set by the gameplay loop (101840.c) when D_80050AD4 is 0xC, as it sets LEVEL_MAP for 3 and INVENTORY for 0xD (pause-menu items); no store of 0xC was found, so this may be unreachable (read)
-	GAMEPLAY_MODE_DIALOGUE = 9, // Talking to NPC/Signpost/Daisy
-	GAMEPLAY_MODE_END_OF_LEVEL = 0xA, // Show score screens
-	GAMEPLAY_MODE_UNKB = 0xB, // Beacon launch cutscene/Shield gen destroyed cutscene
-	GAMEPLAY_MODE_LEVEL_ENDING = 0xC, // AI - the level-ending sequence, about 300 frames: entered a few frames after the player hit points reach 0 (seen when drowning, in two runs), and when the attract demo ends; then LEVEL_ENDED. A boss kill or a quit may share it (not checked)
-	GAMEPLAY_MODE_FRONTEND = 0xD, // AI - the whole frontend sequence (intro to file select)
-	GAMEPLAY_MODE_UNKE = 0xE,
-	GAMEPLAY_MODE_LEVEL_ENDED = 0xF, // AI - set when the main loop has ended; followed LEVEL_ENDING in both observed deaths, then the level reloads
-	GAMEPLAY_MODE_INVENTORY = 0x10
-} GameplayMode;
-
-typedef enum GamePhase {
-	NORMAL_GAMEPLAY = 0, // Set by the level/gameplay transition driver.
-	GAME_PHASE_UNKNOWN = 1,
-	GAME_PHASE_BOSS = 2, // Boss encounter / boss phase
-	GAME_PHASE_FRONTEND = 3, // Frontend / menus
-	GAME_PHASE_BETWEEN_LEVELS = 4, // Between-level transition
-	GAME_PHASE_LEVEL_LOADING = 5,
-	GAME_PHASE_MOVIE_PLAYBACK = 6 // Movie playback
-} GamePhase;
-
-typedef enum Level {
-	LEVEL_GREECE = 1,
-	LEVEL_JAVA = 2,
-	LEVEL_AMERICA = 3,
-	LEVEL_SIBERIA = 4,
-	LEVEL_COMET = 5
-} Level;
-
 typedef enum GameStateFlags {
 	GAME_STATE_FLAG_UNK1 = 1, // AI - D_80031420 is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
 	GAME_STATE_FLAG_BLACK_ADAM = 2, // AI - bit 1 is the upper bit of the blood setting (mask 3); no separate reader of it was found
@@ -2567,12 +2529,6 @@ typedef struct {
 } Unk8009E8DC; /* size = 0x34 */
 
 typedef struct {
-	/* 0x00 */ Vec2_S16 probePosition;
-	/* 0x04 */ f32 progress;
-	/* 0x08 */ s32 cuePlayed;
-} PlayerInteractionScratch; /* size = 0x0C; view beginning at D_801575C0 */
-
-typedef struct {
 	/* 0x00 */ s16 unk0;
 	/* 0x02 */ s16 unk2;
 	/* 0x04 */ s16 unk4;
@@ -4256,10 +4212,6 @@ typedef struct {
 	s16 flags;
 } OutsideTreeStyle;
 
-typedef struct AudioSoundPlayerState {
-	s32 reservedSoundPlayer;
-	s16 availableSounds;
-} AudioSoundPlayerState;
 
 #endif /* STRUCTS_H */
 #endif /* LIBULTRA_REFERENCE */

@@ -37,7 +37,6 @@ extern u8 D_80140D74_14FD24[][3];
 extern HudWeaponItem hudWeaponItems[7]; // 0x801601B0
 extern s32 D_801601CC;
 extern s32 D_801601D0; // Current weapon index?
-extern u8 D_801601D3;
 extern s32 D_801601D4;
 extern s32 D_801601D8;
 extern s32 D_801601DC;

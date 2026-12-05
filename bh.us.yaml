@@ -253,8 +253,7 @@ segments:
       - [0x359F0, .data, libultra/aisetnextbuf]
       - [0x35A00, .data, libultra/controller]
       - [0x35A10, .data, libultra/sins]
-      - [0x36210, .data, libultra/parameters_data]
-      - [0x36220, .data, libultra/globalintmask_data]
+      - [0x36210, .data, libultra/initialize]
       - [0x36230, .data, libultra/vidata] # ToDo copy c from https://github.com/n64decomp/pw64/blob/72ba33bd6b008cdd13c7e02e6aba5862ffb91867/src/libultra/io/vitbl.c#L1137
       - [0x36F50, .data, libultra/vimgr]
       - [0x36F70, .data, libultra/pimgr]
@@ -322,8 +321,7 @@ segments:
       - {start: 0x40720, type: .c_bss, name: core/FD80, vram: 0x8003FB40}
       - {start: 0x40720, type: gap_bss, name: core/bss_8003FB80, vram: 0x8003FB80}
       - {start: 0x40720, type: .c_bss, name: core/12C80, vram: 0x8006AB10}
-      - {start: 0x40720, type: gap_bss, name: core/bss_8006AB20, vram: 0x8006AB20}
-      - {start: 0x40720, type: .c_bss, name: core/17EE0, vram: 0x8006C570}
+      - {start: 0x40720, type: .c_bss, name: core/17EE0, vram: 0x8006AC10}
       - {start: 0x40720, type: gap_bss, name: core/bss_8006C580, vram: 0x8006C580}
       - {start: 0x40720, type: .c_bss, name: libultra/motor, vram: 0x8006C700}
       - {start: 0x40720, type: .c_bss, name: libultra/rotate, vram: 0x8006CA50}
@@ -485,8 +483,8 @@ segments:
 
       # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
       # C files' BSS (.c_bss) follows at its original address without being pinned.
-      # CFE30 and 1312D0 keep tentative definitions for codegen; their real storage is the
-      # *_storage symbols in the gaps.
+      # CFE30 keeps a tentative definition for codegen; its real storage is the
+      # D_80153BB8_storage symbol in its gap.
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x80149380}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED10}
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED40}
@@ -501,14 +499,14 @@ segments:
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575C0}
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x801575D0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FC0}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80157FD0, vram: 0x80157FD0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/101840, vram: 0x80157FF0}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80158B80, vram: 0x80158B80}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D10}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80159D20, vram: 0x80159D20}
-      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EB80}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x80159DC0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EB90}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8015EBB0, vram: 0x8015EBB0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FF80}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80160080, vram: 0x80160080}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1416E0, vram: 0x80160080}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/148000, vram: 0x801601B0}
 
   # The unused weak palette storage overlaps the HUD BSS before pendingSelection.
   - name: overlay_gameplay_outside_menu

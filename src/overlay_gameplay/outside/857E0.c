@@ -901,7 +901,7 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
     f64 force;
 
 	type = func_800FAFB8_109F68(arg1);
-	if ((currentLevel == 3) && ((arg1->typeIndex == 9) || (arg1->typeIndex == 8))) {
+	if ((currentLevel == LEVEL_AMERICA) && ((arg1->typeIndex == 9) || (arg1->typeIndex == 8))) {
 		return 1;
 	}
 

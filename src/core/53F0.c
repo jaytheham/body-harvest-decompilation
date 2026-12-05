@@ -2,7 +2,7 @@
 #include "common.h"
 #include "core/linker_symbols.h"
 #include "core/terrain_lookup.h"
-#include "libultra/parameters_data.h"
+#include "libultra/initialize.h"
 #include "linker/rom_assets.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
@@ -733,7 +733,7 @@ void LoadAndPlayLevels(void) {
 	u32 var_s3;
 
 	loadLevelCallback = (void (*)(void *)) loadLevel;
-	D_80052ACA = 5;
+	D_80052ACA = GAME_PHASE_LEVEL_LOADING;
 	var_s3 = 0;
 	gameplayMode = GAMEPLAY_MODE_LOADING_LEVEL;
 	func_800056A8_62A8();
@@ -749,7 +749,7 @@ void LoadAndPlayLevels(void) {
 #else
 	do {
 #endif
-		D_80052ACA = 0;
+		D_80052ACA = NORMAL_GAMEPLAY;
 		pad0 = currentLevel - 1;
 		D_800313E8_31FE8 = D_80031620_32220[pad0].unk0;
 		D_80047743 = D_800313E8_31FE8;
@@ -782,7 +782,7 @@ void LoadAndPlayLevels(void) {
 		case 2:
 			if (currentLevel == LEVEL_COMET
 #if defined(VERSION_EU)
-				|| (currentLevel == 3 && (gameInfoFlags & 0x80) != 0)
+				|| (currentLevel == LEVEL_AMERICA && (gameInfoFlags & 0x80) != 0)
 #endif
 			) {
 				SetMusicVolumeLevel(3);
@@ -1513,11 +1513,11 @@ void debug_drawTimingGraphBars(void)
 		gDPPipeSync(displayListCursor++);
 		gDPSetFillColor(displayListCursor++, 0x3E003E);
 
-		gDPFillRectangle(displayListCursor++, 32, 194, (((cpuFramePrepTime * 1000000LL) / D_80035610_36210 / 347) + 32), 199);
+		gDPFillRectangle(displayListCursor++, 32, 194, (((cpuFramePrepTime * 1000000LL) / osClockRate / 347) + 32), 199);
 		gDPPipeSync(displayListCursor++);
 		gDPSetFillColor(displayListCursor++, 0xF800F800);
 
-		gDPFillRectangle(displayListCursor++, 32, 200, (((gfxTaskLatency * 1000000LL) / D_80035610_36210 / 347) + 32), 205);
+		gDPFillRectangle(displayListCursor++, 32, 200, (((gfxTaskLatency * 1000000LL) / osClockRate / 347) + 32), 205);
 		gDPPipeSync(displayListCursor++);
 		gDPSetCycleType(displayListCursor++, 0 << 20);
 		gSPSetGeometryMode(displayListCursor++, 0x00000001);
@@ -1734,7 +1734,7 @@ s32 guess_displayInventory(void) {
 	func_800056A8_62A8();
 	setGameplayResolution();
 	LoadOutsideGameplayOverlay();
-	if (D_80052ACA == 2 && currentLevel != LEVEL_COMET) {
+	if (D_80052ACA == GAME_PHASE_BOSS && currentLevel != LEVEL_COMET) {
 		func_80011D6C_1296C(6);
 	} else {
 		func_80011D6C_1296C(D_80047F93);

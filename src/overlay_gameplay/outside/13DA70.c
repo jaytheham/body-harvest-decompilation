@@ -157,11 +157,12 @@ s32 func_8012EC3C_13DBEC(u8 ch)
 	return 0;
 }
 
+u8 D_8015FF80;
+
 // US func_8012F24C_13E1FC (src: GUESS, medium)
 // EU func_8012F27C_13ED5C
 void CycleRainbowColor(u8 *arg0, s32 arg1)
 {
-	static s32 colorState;
 	static s32 D_8015FF84;
 	s32 rem;
 	rem = D_8015FF84 % 300;
@@ -425,7 +426,7 @@ void DrawEndOfLevelScreen(void)
 	s32 fadeCopy;
 	u8 levelText[0x24];     // Buffer for assembling stage/level name text
 
-	if (gameplayMode == 10) {
+	if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 		if (D_80140C80_14FC30 != 0) {
 			// Fade-out in progress: once the fade finishes, move to the next state
 			if (D_80140C7C_14FC2C > 0) {
@@ -436,7 +437,7 @@ void DrawEndOfLevelScreen(void)
 			}
 		} else if (D_80140C7C_14FC2C == 0) {
 			// Start fade-in and choose which end-of-level screen to show
-			if (D_80052ACA == 2) {
+			if (D_80052ACA == GAME_PHASE_BOSS) {
 				D_8015FF80 = 5;
 			} else {
 				D_8015FF80 = 1;
@@ -549,7 +550,7 @@ void DrawEndOfLevelScreen(void)
 		}
 
 		// Append the stage number digit
-		if ((currentLevel == 4) && (func_8000726C_7E6C((u64)0x14) != 0)) {
+		if ((currentLevel == LEVEL_SIBERIA) && (func_8000726C_7E6C((u64)0x14) != 0)) {
 			levelText[0x14] = '4';
 		} else {
 			levelText[0x14] = (u8)(currentShieldWallIndex + '1');
@@ -687,7 +688,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 	}
 	ClearHeldButtons(0xD000, 0);
 	temp = 1;
-	if (((currentControllerStates[0].button & 0xD000) != 0) && (D_80140C88_14FC38 == 0))
+	if (((currentControllerStates[0].button & (BUTTON_A | BUTTON_B | BUTTON_START)) != 0) && (D_80140C88_14FC38 == 0))
 	{
 		if (((D_80140C98_14FC48 == 0) || (D_80140C9C_14FC4C == 0)) || (D_80140CA0_14FC50 == 0))
 		{
@@ -732,7 +733,9 @@ void DrawEndOfLevelPeopleBonus(void)
 	static s32 bonusPrefix;
 	static u8 D_80160058;
 	static s32 D_8016005C;
-	static s32 firstBonusScore;
+	extern s32 firstBonusScore;
+	/* Referencing firstBonusScore here, between the statics, gives it its BSS slot after D_8016005C. */
+	s32 stageScore = firstBonusScore;
 	static s32 secondBonusScore;
 	static s32 bonusPadding;
 	static u8 D_8016006C;
@@ -741,7 +744,6 @@ void DrawEndOfLevelPeopleBonus(void)
 
 	s32 baseScore;
 	s32 bonusScore;
-	s32 stageScore;
 	u8 scoreText[8];
 	s32 width;
 	s32 score;
@@ -814,7 +816,7 @@ void DrawEndOfLevelPeopleBonus(void)
 	if (D_80160058 > 0) {
 		if (D_80160058 == 1) {
 			SetRainbowTextColor();
-			stageScore = D_80160060;
+			stageScore = firstBonusScore;
 			D_80160070 = stageScore;
 			baseScore = D_8016006D;
 			if (baseScore < 0x15) {
@@ -921,6 +923,10 @@ void DrawEndOfLevelPeopleBonus(void)
 		D_8015FF80 = 4;
 	}
 }
+
+/* ====================== .bss ====================== */
+
+s32 firstBonusScore;
 
 // US func_80131280_140230 (src: GUESS, high)
 // EU func_801312B0_140D90

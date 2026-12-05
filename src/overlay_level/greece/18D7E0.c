@@ -1375,7 +1375,7 @@ void func_802D738C_18FE9C(u8 arg0)
 	alienTypes[sp3E].unk22 = sp44[1];
 	alienTypes[sp3E].unk24 = sp44[2];
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
-	if (currentLevel == 1)
+	if (currentLevel == LEVEL_GREECE)
 	{
 		sp34 = 0x3C;
 	}

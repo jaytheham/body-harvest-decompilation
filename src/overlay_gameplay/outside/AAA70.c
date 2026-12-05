@@ -513,6 +513,8 @@ void func_8009C6CC_AB67C(s16 arg0, s16 arg1, f32 arg2, s32 arg3, u8 *arg4, s32 a
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
+s16 D_8014F6A0;
+
 // US func_8009D900_AC8B0 (src: GUESS, medium)
 // EU func_8009D930_AD410
 void ClampStatusBarWidth(s16 *arg0, f32 *arg1, s16 arg2) {
@@ -591,7 +593,7 @@ void DrawStatusBars(void)
 		}
 	}
 	D_8014F202 = 0;
-	if (gameplayMode != 0xC)
+	if (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)
 	{
 		if (selectedAlien != 0)
 		{
@@ -624,12 +626,12 @@ void DrawStatusBars(void)
 		else
 		{
 
-			if (currentControllerStates[0].button & 0x10)
+			if (currentControllerStates[0].button & BUTTON_R)
 			{
 				if (D_80158FE4 != 0)
 				{
 
-					if ((currentLevel != 1) || (D_80158FE4->typeIndex != 0x12))
+					if ((currentLevel != LEVEL_GREECE) || (D_80158FE4->typeIndex != 0x12))
 					{
 						lengthValue = (f32) (((f64) ((f32) D_80158FE4->hitPoints)) / 500.0);
 
@@ -649,7 +651,7 @@ void DrawStatusBars(void)
 
 					value = D_80158FE8->hitPoints;
 					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].unk19;
-					if (currentLevel == 5)
+					if (currentLevel == LEVEL_COMET)
 					{
 						value = (s16)(value / 3);
 					}
@@ -679,7 +681,7 @@ void DrawStatusBars(void)
 	if (D_8014F1FA != 0x80)
 	{
 		blinkPeriod = 5 - (drowningCounter / 200);
-		if (currentLevel == 5)
+		if (currentLevel == LEVEL_COMET)
 		{
 			verticalOffset = 0;
 		}
@@ -717,7 +719,7 @@ void DrawStatusBars(void)
 		{
 			func_8009C6CC_AB67C(0x50, (s16) ((screenHeight + verticalOffset) - 0x1E), 0.0f, 0, &D_8025F540, 0, 0, 0, 0x30);
 		}
-		if (currentLevel < 5)
+		if (currentLevel < LEVEL_COMET)
 		{
 			if ((D_8014F204 != D_8004816A) && ((((s32)(u8) D_800314C4) - 3) >= D_8004816A))
 			{
@@ -864,7 +866,6 @@ void DrawStatusBars(void)
 
 // drawAlienHealth
 void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
-	static s32 reservedPrefix;
 	static f32 startValue;
 	static s16 startLength;
 	static s16 reservedHalfword;

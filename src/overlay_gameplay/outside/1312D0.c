@@ -25,6 +25,20 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
+/* ====================== .bss ====================== */
+
+Projectile D_8015EB90[64];
+Unk8015F790 D_8015F790[16];
+Unk8015F9D0 D_8015F9D0;
+s32 D_8015F9E4;
+s32 D_8015F9E8;
+s32 D_8015F9EC;
+s16 D_8015F9F0;
+s16 D_8015F9F8[8][4];
+s16 D_8015FA38;
+Vec3s D_8015FA40[24];
+Unk8015FAD0 D_8015FAD0[0x19];
+
 AlienInstance *D_80140AB0_14FA60[5] = {
 	NULL, NULL, NULL, NULL, NULL,
 };
@@ -101,7 +115,7 @@ s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 	type = (EntityDamageType *)func_800FAFB8_109F68((VehicleInstance *)arg0);
 	damageDir = (func_80003824_4424((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2)) - arg0->unk6) + 0x2000;
 
-	if ((arg0->unkC == -2) && (arg0->unk1A == 0x12) && (currentLevel == 1) && (D_8015FA38 != 0)) {
+	if ((arg0->unkC == -2) && (arg0->unk1A == 0x12) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
 		return 0;
 	}
 
@@ -448,7 +462,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	arg0->hitPoints = 0;
 	if (arg0 == D_80052B34)
 	{
-		if (((arg0->flags & VEHICLE_FLAG_AIRBORNE) && (arg0->typeIndex != 0)) && (gameplayMode == 1))
+		if (((arg0->flags & VEHICLE_FLAG_AIRBORNE) && (arg0->typeIndex != 0)) && (gameplayMode == GAMEPLAY_MODE_NORMAL))
 		{
 			arg0->fuel = 0;
 			D_801591AC = 6;
@@ -456,7 +470,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			osSyncPrintf("Aeroplane is crashing\n");
 			return;
 		}
-		if ((arg0->typeIndex == 0) && (gameplayMode != 0xC)) // if Adam isnt already dead
+		if ((arg0->typeIndex == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
 		{
 			if (waterLevel < D_80052B34->unk2) // if above water, scream?
 			{
@@ -486,7 +500,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
-	if (((currentLevel == 4) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
+	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
 		osSyncPrintf("Destroy scud END THE GAME\n");
 		// Create nuke
@@ -634,7 +648,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 						}
 
 						if (result != 8) {
-							if ((arg3 == 0x2711) && (entity.vehicle->typeIndex == 0x12) && (currentLevel == 1)) {
+							if ((arg3 == 0x2711) && (entity.vehicle->typeIndex == 0x12) && (currentLevel == LEVEL_GREECE)) {
 								D_8015FA38 = 1;
 							} else {
 								D_8015FA38 = 0;
@@ -672,7 +686,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 	count = 0xFE;
 	do {
 
-		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == 5) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
+		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
 
 			dx = (arg0 - entity.alien->unk0) >> 2;
 			dy = (arg1 - entity.alien->unk2) >> 2;
@@ -812,7 +826,7 @@ void func_80124D60_133D10(void) {
 			weaponEntry = &weaponTable[bullet->unk20];
 			sparkType = weaponEntry->unk16;
 
-			if ((gameplayMode == 1) || (gameplayMode == 0xC) || (gameplayMode == 3) || (gameplayMode == 0xB)) {
+			if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 				if ((weaponTable[bullet->unk20].weaponFlags & 0x1000) || (bullet->unk20 == 0x5D)) {
 					func_800C31AC_D215C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E);
 				} else if ((weaponTable[bullet->unk20].weaponFlags << 9) < 0) {
@@ -965,7 +979,7 @@ void func_80124D60_133D10(void) {
 		}
 	}
 
-	if (((D_80159320 & 0x40) != 0) && (gameplayMode == 1) && (currentLevel == 2) && func_800A2A88_B1A38()) {
+	if (((D_80159320 & 0x40) != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && (currentLevel == LEVEL_JAVA) && func_800A2A88_B1A38()) {
 
 		i = 0x17;
 		do {
@@ -1207,7 +1221,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 	zFixed = arg2 << 8;
 	prevTileX = -0x8000;
 	prevTileZ = -0x8000;
-	D_8015F9DC = 0;
+	D_8015F9D0.unkC = 0;
 	building = NULL;
 
 	savedDx.dx = *arg3 - arg0;
@@ -1217,7 +1231,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 	if ((arg6 & 2) == 0) {
 		surface = func_80125D70_134D20(arg0, arg1, arg2, arg3, arg4, arg5, &hitScale);
 		if (surface != NULL) {
-			D_8015F9DC = (s32)surface;
+			D_8015F9D0.unkC = (s32)surface;
 			savedDx.dx = savedDx.dx * hitScale;
 			savedDy.dy = savedDy.dy * hitScale;
 			dz = dz * hitScale;
@@ -1233,7 +1247,6 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 		stepZ = 0;
 		stepY = (-savedDy.dy > 0 ? -0x100 : 0x100) << arg7;
 	} else if (BH_ABS(savedDx.dx) > BH_ABS(dz)) {
-		D_8015F9D0.unkC += 0; /* Preserve the IDO branch code generation. */
 		if ((stepCount = BH_ABS(savedDx.dx) >> arg7) != 0) {
 			stepX = (-savedDx.dx > 0 ? -0x100 : 0x100) << arg7;
 			stepY = (savedDy.dy << 8) / stepCount;
@@ -1267,7 +1280,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 			*arg3 = tileX;
 			*arg4 = groundY;
 			*arg5 = zFixed >> 8;
-			D_8015F9D8 = 1;
+			D_8015F9D0.unk8 = 1;
 			return 1;
 		}
 
@@ -1326,7 +1339,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 			*arg3 = tileX;
 			*arg4 = waterLevel;
 			*arg5 = tileZ;
-			D_8015F9D8 = 2;
+			D_8015F9D0.unk8 = 2;
 			return 2;
 		}
 	}
@@ -1362,8 +1375,6 @@ s32 GetSquaredDistanceToLine(s64 arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s
 
 	return (s32)__ll_div((s64)SquareU64((arg5 - arg1) * (arg2 - arg0) - (arg4 - arg0) * (arg3 - arg1)), denom);
 }
-
-Unk8015F9D0 D_8015F9D0; /* Share the high address across the coordinate stores. */
 
 void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
 	s32 vehicleCount;
@@ -1585,9 +1596,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					lineDistBest = lineDist;
 					distSqBest = objDist;
 					D_8015F9D0.unk0 = entity.alien->unk0; if (1) {}
-					D_8015F9D0.unk2 = entity.alien->unk2;
+					D_8015F9D0.unk2 = entity.alien->unk2; if (1) {}
 					D_8015F9D0.unk4 = entity.alien->unk4;
-					D_8015F9DC = (s32)entity.alien;
+					D_8015F9D0.unkC = (s32)entity.alien;
 					CollisionHitRecord.unk8 = 7;
 					if ((scratch = data.alien->unk5A) != -1) {
 						Unk80147090Entry_8012B26C *entry;
@@ -1847,7 +1858,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 
 	type = func_800FAFB8_109F68((VehicleInstance *)arg0);
 	if (arg1 == 0) {
-		if (D_801591A8 == 0 && currentLevel == 4 && arg0->typeIndex == 0xC) {
+		if (D_801591A8 == 0 && currentLevel == LEVEL_SIBERIA && arg0->typeIndex == 0xC) {
 			x = (f32)((func_800038E0_44E0() % 8) * 5 - 0x14);
 		} else {
 			x = (f32)type->unk20;
@@ -1939,7 +1950,7 @@ building = &weaponTable[arg0->unk20]; iteration = 0;
 			} else {
 				D_8015F9D0.unk8 = 0xE;
 			}
-			D_8015F9DC = instId;
+			D_8015F9D0.unkC = instId;
 			break;
 		}
 
@@ -2524,7 +2535,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				if ((value.alien->flags & 0x40000000) != 0) {
 					func_80137130_1460E0(0, 0xD3, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 					spAC += 3;
-				} else if (!((currentLevel != 5) && ((value.alien == &D_80256750) || (value.alien == &D_802566E8))) && !(((D_8015F9D0.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (value.alien == &D_80256DD0))) {
+				} else if (!((currentLevel != LEVEL_COMET) && ((value.alien == &D_80256750) || (value.alien == &D_802566E8))) && !(((D_8015F9D0.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (value.alien == &D_80256DD0))) {
 					spAC += 6;
 				} else {
 					spAC = 0;
@@ -3365,7 +3376,7 @@ s32 func_8012D600_13C5B0(void)
 	return minIdx;
 }
 
-void func_8012D684_13C634(s32 arg0) { *(s32 *)(&D_8015FAF8 + arg0 * 0x30) = -1; }
+void func_8012D684_13C634(s32 arg0) { D_8015FAD0[arg0].unk28 = -1; }
 
 s32 func_8012D6A4_13C654(u8 arg0, u16 arg1)
 {
@@ -3753,7 +3764,7 @@ void func_8012E258_13D208(void) {
 	if (activeCount--) {
 		do {
 			vehicle = &vehicleInstances[D_80158E80[activeCount]];
-			if ((currentLevel != 2) || (vehicle->typeIndex != 5)) {
+			if ((currentLevel != LEVEL_JAVA) || (vehicle->typeIndex != 5)) {
 				cornersReady = 0;
 				for (i = 0x19; i--;) {
 					entry = &D_8015FAD0[i];

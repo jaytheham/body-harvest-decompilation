@@ -867,15 +867,15 @@ void ParseMissionFile(void) {
 
 doneParsing:
 	switch (currentLevel) {
-		case 1:
+		case LEVEL_GREECE:
 			func_802D4CD0_18D7E0(0x12, 0);
 			break;
-		case 2:
+		case LEVEL_JAVA:
 			func_802D4CD0_18D7E0(0x13, 0);
 			break;
-		case 3:
-		case 4:
-		case 5:
+		case LEVEL_AMERICA:
+		case LEVEL_SIBERIA:
+		case LEVEL_COMET:
 			func_802D4CD0_18D7E0(0, 0);
 			break;
 	}
@@ -894,12 +894,12 @@ void func_80075AA4_84A54(void) {
 	}
 
 	switch (currentLevel) {
-	case 1:
+	case LEVEL_GREECE:
 		if ((func_8000726C_7E6C(0x15) != 0) && (func_801393A0_148350(8) == 0)) {
 			func_801391DC_14818C(8, -0x8000);
 		}
 		break;
-	case 2:
+	case LEVEL_JAVA:
 		break;
 	}
 

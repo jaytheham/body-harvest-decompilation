@@ -813,7 +813,7 @@ void func_802D5058_2B7488(void) {
 		func_80004C34_5834();
 		func_80004948_5548();
 	}
-	if (gameplayMode == 6) {
+	if (gameplayMode == GAMEPLAY_MODE_INSIDE) {
 		*state = 0;
 	}
 }

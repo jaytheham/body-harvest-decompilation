@@ -1566,13 +1566,13 @@ void func_802D6890_255FD0(u8 arg0)
 			if ((f32)tempV1 * (f32)tempV1)
 			{
 			}
-			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD) && (currentLevel == 3))
+			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD) && (currentLevel == LEVEL_AMERICA))
 			{
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 				alienInstances[arg0].unk3C = 0x3C;
 			}
 		}
-		if ((currentLevel == 2) && (alienInstances[arg0].unk48 != 0))
+		if ((currentLevel == LEVEL_JAVA) && (alienInstances[arg0].unk48 != 0))
 		{
 			alienInstances[arg0].unk3C = 1;
 		}
@@ -1657,7 +1657,7 @@ void func_802D6890_255FD0(u8 arg0)
 	{
 
 		tmp = func_800870D8_96088(0x200, 0x10);
-		if ((func_80086D70_95D20(arg0, 0, tmp) != 0) && (currentLevel == 3))
+		if ((func_80086D70_95D20(arg0, 0, tmp) != 0) && (currentLevel == LEVEL_AMERICA))
 		{
 			if (alienInstances[arg0].unk3C >= 0x45)
 			{

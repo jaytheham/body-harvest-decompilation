@@ -9,6 +9,34 @@
 #include "core/1050.h"
 
 /* Audio queue, music playback, fade, and volume state. */
+
+/* ====================== .bss ====================== */
+
+s32 sndPlayer;
+s16 availableSounds;
+Unk80031424 *D_8006AB18[2];
+ALCSeq *D_8006AB20[2];
+ALCSeq *D_8006AB28;
+s32 D_8006AB2C;
+s32 D_8006AB30[2];
+s32 D_8006AB38;
+BhSeqFile *D_8006AB3C;
+s32 D_8006AB40;
+BhSeqFile *D_8006AB44;
+ALBankFile *D_8006AB48;
+ALBankFile *D_8006AB4C;
+ALSeqpConfig D_8006AB50[2];
+s32 D_8006AB88;
+ALBank *D_8006AB8C;
+ALBank *D_8006AB90;
+s32 D_8006AB94;
+ALHeap D_8006AB98;
+s32 D_8006ABA8;
+s32 D_8006ABAC;
+s32 D_8006ABB0;
+s32 D_8006ABB4;
+s32 D_8006ABB8[22];
+
 s32 D_80031CA0_328A0 = 0;
 s8 D_80031CA4_328A4 = -1;
 s16 D_80031CA8_328A8 = 0;
@@ -377,8 +405,7 @@ VehicleAudioSpec D_800330B0_33CB0[5][21] = {
 	},
 };
 
-/* Per-level sound IDs. The weapon sound lookup in func_80015674_16274 reads this as a flat s16
- * table starting 10 entries earlier, inside the last D_800330B0_33CB0 entry. */
+/* Per-level sound IDs. */
 s16 D_80033A88_34688[5][16] = {
 	{217, 217, 217, 217, 217, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 	{217, 217, 217, 217, 217, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -387,6 +414,7 @@ s16 D_80033A88_34688[5][16] = {
 	{225, 225, 225, 225, 225, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 };
 
+/* Weapon sound remap: indexed by weapon sound ID - 90 (WeaponType.unkC) in func_80015674_16274. */
 s16 D_80033B28_34728[] = {
 	140, 140, 140, -1, 141, 142, -1, -1, -1, -1, -1, -1, -1, -1, 144, 144, -1, 145,
 };
@@ -1193,8 +1221,8 @@ void func_80013810_14410(s8 arg0) {
 /* Advance audio fades and timers, then process queued sounds. */
 void func_80013818_14418(void)
 {
-	static AudioSoundPlayerState soundPlayerState;
 	static s16 D_80033C94_34894 = -1;
+	s16 count;
 	s16 slot;
 	f32 pitch;
 	f32 dx;
@@ -1226,7 +1254,7 @@ void func_80013818_14418(void)
 			func_80013324_13F24();
 		}
 	}
-	if ((D_80052ACA == 0 || D_80052ACA == 1 || D_80052ACA == 2) && gameplayMode == 1)
+	if ((D_80052ACA == NORMAL_GAMEPLAY || D_80052ACA == GAME_PHASE_UNKNOWN || D_80052ACA == GAME_PHASE_BOSS) && gameplayMode == GAMEPLAY_MODE_NORMAL)
 	{
 		if (D_80033C94_34894 > 0)
 		{
@@ -1241,7 +1269,7 @@ void func_80013818_14418(void)
 			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & 0x2000))
+		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}
@@ -1255,23 +1283,28 @@ void func_80013818_14418(void)
 		}
 	}
 	func_80013FC4_14BC4(sndPlayer);
-	soundPlayerState.availableSounds = func_80013F64_14B64();
+	count = func_80013F64_14B64();
+	availableSounds = count;
 
-	if (soundPlayerState.availableSounds > 0)
+	if (count > 0)
 	{
 		SoundNode *node;
 
-		for (slot = 0; slot < soundPlayerState.availableSounds; slot++)
+		slot = 0;
+		if (slot < count)
 		{
-			node = func_80012720_13320();
-			if (node == NULL)
+			do
 			{
-				break;
-			}
-			if (func_80013B48_14748(node, D_80033C90_34890) != -1U && node->soundId == 0x96)
-			{
-				D_80033C94_34894 = 1;
-			}
+				node = func_80012720_13320();
+				if (node == NULL)
+				{
+					break;
+				}
+				if (func_80013B48_14748(node, D_80033C90_34890) != -1U && node->soundId == 0x96)
+				{
+					D_80033C94_34894 = 1;
+				}
+			} while (++slot < availableSounds);
 		}
 	}
 }
@@ -1675,7 +1708,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 	{
 		if (arg1 == 0x3E7)
 		{
-			if (gameplayMode != 6)
+			if (gameplayMode != GAMEPLAY_MODE_INSIDE)
 			{
 				func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4);
 			}
@@ -1685,13 +1718,13 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->speed * 0x4E20);
 			}
 		}
-		if ((((gameplayMode == 1) && (D_80052B34->typeIndex == 3)) && (currentLevel == 3)) && (arg1 == 0x5E))
+		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (D_80052B34->typeIndex == 3)) && (currentLevel == LEVEL_AMERICA)) && (arg1 == 0x5E))
 		{
 			return;
 		}
 		if (arg1 == 0xB3)
 		{
-			if ((D_80052ACA == 2) || (currentLevel == 5))
+			if ((D_80052ACA == GAME_PHASE_BOSS) || (currentLevel == LEVEL_COMET))
 			{
 				D_80032430_33030[0xB3] = 6000.0f;
 				D_80031F04_32B04[0xB3] = 0x7FFF;
@@ -1714,7 +1747,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		}
 		if (arg1 == 0x17F)
 		{
-			if (currentLevel == 5)
+			if (currentLevel == LEVEL_COMET)
 			{
 				D_80032430_33030[0x17F] = 1000.0f;
 			}
@@ -1941,7 +1974,7 @@ void SetSoundPan(s16 arg0, u8 arg1) {
 
 void func_80015674_16274(s16 arg0) {
 	if ((D_8006AB88 != 0) && (arg0 != -1) && (arg0 < 0x74)) {
-		func_800153D8_15FD8(((s16 *)D_80033A88_34688)[arg0 - 10]);
+		func_800153D8_15FD8(D_80033B28_34728[arg0 - 90]);
 	}
 }
 
@@ -2081,9 +2114,9 @@ void func_8001599C_1659C(void)
 }
 
 void func_80015BCC_167CC(s32 arg0) {
-	if ((D_8006AB88 != 0) && (gameplayMode == 1)) {
+	if ((D_8006AB88 != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL)) {
 		if (D_80031CA4_328A4 != 4) {
-			if (D_80052ACA == 2) {
+			if (D_80052ACA == GAME_PHASE_BOSS) {
 				func_80013410_14010();
 				return;
 			}

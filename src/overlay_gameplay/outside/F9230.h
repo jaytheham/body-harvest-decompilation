@@ -45,8 +45,6 @@ extern Unk8009E8DC D_8013E5AC_14D55C[110];
 extern u8 D_8013E5B0_14D560[];
 extern s32 D_8013ECC8_14DC78;
 extern s32 D_8015757C;
-extern s16 D_801575C0;
-extern s16 D_801575C2;
 extern s32 D_801575C8;
 extern s32 D_801575D0;
 extern s32 D_801575D4;

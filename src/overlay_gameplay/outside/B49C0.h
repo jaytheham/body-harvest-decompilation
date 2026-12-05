@@ -27,12 +27,7 @@ extern s32 D_8014F7F4;
 extern Unk80052B40 D_8014F7F8;
 extern s16 D_8014F7FA;
 extern u8 D_8014F7FE;
-extern s32 D_8014F800;
-extern s32 D_8014F804;
-extern s16 D_8014F80A;
-extern s16 D_8014F80C;
 extern s32 D_8014F810;
-extern s16 D_8014F812;
 extern LevelBeaconData D_8013D898_14C848;
 extern EffectRgb D_8013D8B0_14C860;
 

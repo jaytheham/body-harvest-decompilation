@@ -1723,7 +1723,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 	}
 
 	anim = D_800E730C;
-	if ((anim == 2) && ((currentLevel != 4) || (buildingInteriorToLoadId != 0x20) || (func_8000726C_7E6C(2) != 0))) {
+	if ((anim == 2) && ((currentLevel != LEVEL_SIBERIA) || (buildingInteriorToLoadId != 0x20) || (func_8000726C_7E6C(2) != 0))) {
 		vehicleInstances[0].hitPoints++;
 	}
 
