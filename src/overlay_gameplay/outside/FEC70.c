@@ -272,8 +272,11 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 	D_80157FAC = D_80157FAE;
 }
 
+s16 D_80157FC0;
+s16 D_80157FC2;
+s16 D_80157FC4;
+
 s32 func_800F066C_FF61C(void) {
-	static u8 orbitOffsetReservation[8];
 	static f32 D_80157FC8;
 	static s16 D_80157FCC;
 	static s16 D_80157FCE;
