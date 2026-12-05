@@ -197,7 +197,6 @@ D_80066780 = D_80066780_storage; /* 0x80066780, core BSS */
 D_80068328 = D_80068328_storage; /* 0x80068328, core BSS */
 D_800E6468 = D_800E6468_storage; /* 0x800E6468 */
 D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
-D_8015F9D0 = D_8015F9D0_storage; /* 0x8015F9D0 */
 
 /* ---------------------------------------------------------------------------
  * libultra globals referenced by the prebuilt libultra_rom objects and the

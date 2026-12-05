@@ -60,14 +60,11 @@ extern Projectile D_8015EB90[64];
 extern Unk8015F790 D_8015F790[16]; // Projectile trails?
 extern Unk8015F9D0 D_8015F9D0;
 extern Unk8015F9D0 CollisionHitRecord; /* Linker alias of D_8015F9D0. */
-extern s32 D_8015F9D8;
-extern s32 D_8015F9DC;
 extern s32 D_8015F9E4;
 extern s32 D_8015F9E8;
 extern s16 D_8015F9F8[8][4];
 extern s16 D_8015FA38;
 extern Vec3s D_8015FA40[24];
-extern u8 D_8015FAF8;
 extern AlienType D_802566E8; // aliases alienTypes[1]
 extern AlienType D_80256750; // aliases alienTypes[2]
 extern AlienType D_80256DD0; // aliases alienTypes[18]

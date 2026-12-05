@@ -25,6 +25,20 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
+/* ====================== .bss ====================== */
+
+Projectile D_8015EB90[64];
+Unk8015F790 D_8015F790[16];
+Unk8015F9D0 D_8015F9D0;
+s32 D_8015F9E4;
+s32 D_8015F9E8;
+s32 D_8015F9EC;
+s16 D_8015F9F0;
+s16 D_8015F9F8[8][4];
+s16 D_8015FA38;
+Vec3s D_8015FA40[24];
+Unk8015FAD0 D_8015FAD0[0x19];
+
 AlienInstance *D_80140AB0_14FA60[5] = {
 	NULL, NULL, NULL, NULL, NULL,
 };
@@ -1207,7 +1221,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 	zFixed = arg2 << 8;
 	prevTileX = -0x8000;
 	prevTileZ = -0x8000;
-	D_8015F9DC = 0;
+	D_8015F9D0.unkC = 0;
 	building = NULL;
 
 	savedDx.dx = *arg3 - arg0;
@@ -1217,7 +1231,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 	if ((arg6 & 2) == 0) {
 		surface = func_80125D70_134D20(arg0, arg1, arg2, arg3, arg4, arg5, &hitScale);
 		if (surface != NULL) {
-			D_8015F9DC = (s32)surface;
+			D_8015F9D0.unkC = (s32)surface;
 			savedDx.dx = savedDx.dx * hitScale;
 			savedDy.dy = savedDy.dy * hitScale;
 			dz = dz * hitScale;
@@ -1233,7 +1247,6 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 		stepZ = 0;
 		stepY = (-savedDy.dy > 0 ? -0x100 : 0x100) << arg7;
 	} else if (BH_ABS(savedDx.dx) > BH_ABS(dz)) {
-		D_8015F9D0.unkC += 0; /* Preserve the IDO branch code generation. */
 		if ((stepCount = BH_ABS(savedDx.dx) >> arg7) != 0) {
 			stepX = (-savedDx.dx > 0 ? -0x100 : 0x100) << arg7;
 			stepY = (savedDy.dy << 8) / stepCount;
@@ -1267,7 +1280,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 			*arg3 = tileX;
 			*arg4 = groundY;
 			*arg5 = zFixed >> 8;
-			D_8015F9D8 = 1;
+			D_8015F9D0.unk8 = 1;
 			return 1;
 		}
 
@@ -1326,7 +1339,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 			*arg3 = tileX;
 			*arg4 = waterLevel;
 			*arg5 = tileZ;
-			D_8015F9D8 = 2;
+			D_8015F9D0.unk8 = 2;
 			return 2;
 		}
 	}
@@ -1362,8 +1375,6 @@ s32 GetSquaredDistanceToLine(s64 arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s
 
 	return (s32)__ll_div((s64)SquareU64((arg5 - arg1) * (arg2 - arg0) - (arg4 - arg0) * (arg3 - arg1)), denom);
 }
-
-Unk8015F9D0 D_8015F9D0; /* Share the high address across the coordinate stores. */
 
 void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
 	s32 vehicleCount;
@@ -1585,9 +1596,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					lineDistBest = lineDist;
 					distSqBest = objDist;
 					D_8015F9D0.unk0 = entity.alien->unk0; if (1) {}
-					D_8015F9D0.unk2 = entity.alien->unk2;
+					D_8015F9D0.unk2 = entity.alien->unk2; if (1) {}
 					D_8015F9D0.unk4 = entity.alien->unk4;
-					D_8015F9DC = (s32)entity.alien;
+					D_8015F9D0.unkC = (s32)entity.alien;
 					CollisionHitRecord.unk8 = 7;
 					if ((scratch = data.alien->unk5A) != -1) {
 						Unk80147090Entry_8012B26C *entry;
@@ -1939,7 +1950,7 @@ building = &weaponTable[arg0->unk20]; iteration = 0;
 			} else {
 				D_8015F9D0.unk8 = 0xE;
 			}
-			D_8015F9DC = instId;
+			D_8015F9D0.unkC = instId;
 			break;
 		}
 
@@ -3365,7 +3376,7 @@ s32 func_8012D600_13C5B0(void)
 	return minIdx;
 }
 
-void func_8012D684_13C634(s32 arg0) { *(s32 *)(&D_8015FAF8 + arg0 * 0x30) = -1; }
+void func_8012D684_13C634(s32 arg0) { D_8015FAD0[arg0].unk28 = -1; }
 
 s32 func_8012D6A4_13C654(u8 arg0, u16 arg1)
 {

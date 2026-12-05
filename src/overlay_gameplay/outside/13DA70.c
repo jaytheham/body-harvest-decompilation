@@ -733,7 +733,9 @@ void DrawEndOfLevelPeopleBonus(void)
 	static s32 bonusPrefix;
 	static u8 D_80160058;
 	static s32 D_8016005C;
-	static s32 firstBonusScore;
+	extern s32 firstBonusScore;
+	/* Referencing firstBonusScore here, between the statics, gives it its BSS slot after D_8016005C. */
+	s32 stageScore = firstBonusScore;
 	static s32 secondBonusScore;
 	static s32 bonusPadding;
 	static u8 D_8016006C;
@@ -742,7 +744,6 @@ void DrawEndOfLevelPeopleBonus(void)
 
 	s32 baseScore;
 	s32 bonusScore;
-	s32 stageScore;
 	u8 scoreText[8];
 	s32 width;
 	s32 score;
@@ -815,7 +816,7 @@ void DrawEndOfLevelPeopleBonus(void)
 	if (D_80160058 > 0) {
 		if (D_80160058 == 1) {
 			SetRainbowTextColor();
-			stageScore = D_80160060;
+			stageScore = firstBonusScore;
 			D_80160070 = stageScore;
 			baseScore = D_8016006D;
 			if (baseScore < 0x15) {
@@ -922,6 +923,10 @@ void DrawEndOfLevelPeopleBonus(void)
 		D_8015FF80 = 4;
 	}
 }
+
+/* ====================== .bss ====================== */
+
+s32 firstBonusScore;
 
 // US func_80131280_140230 (src: GUESS, high)
 // EU func_801312B0_140D90

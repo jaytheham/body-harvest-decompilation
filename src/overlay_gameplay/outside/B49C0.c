@@ -743,7 +743,7 @@ void func_800A7C6C_B6C1C(void) {
 				break;
 
 			case 3:
-				func_800C1ECC_D0E7C(D_8014F80A, D_8014F812, D_8014F80C, D_8014F7FE, 0);
+				func_800C1ECC_D0E7C(D_8014F80A, (s16)D_8014F810, D_8014F80C, D_8014F7FE, 0);
 				if (beaconTable[currentLevel - 1][i].timer == 0) {
 					beaconTable[currentLevel - 1][i].state = 4;
 					beaconTable[currentLevel - 1][i].timer = 0x3C;
@@ -751,7 +751,7 @@ void func_800A7C6C_B6C1C(void) {
 				break;
 
 			case 4:
-				func_800C1ECC_D0E7C(D_8014F80A, D_8014F812, D_8014F80C, D_8014F7FE, 0);
+				func_800C1ECC_D0E7C(D_8014F80A, (s16)D_8014F810, D_8014F80C, D_8014F7FE, 0);
 
 				for (j = 0; j < D_80158FD8; j++) {
 

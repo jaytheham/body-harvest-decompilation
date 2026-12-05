@@ -484,8 +484,8 @@ segments:
 
       # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
       # C files' BSS (.c_bss) follows at its original address without being pinned.
-      # CFE30 and 1312D0 keep tentative definitions for codegen; their real storage is the
-      # *_storage symbols in the gaps.
+      # CFE30 keeps a tentative definition for codegen; its real storage is the
+      # D_80153BB8_storage symbol in its gap.
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x80149380}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED10}
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED40}
@@ -505,7 +505,6 @@ segments:
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80159D20, vram: 0x80159D20}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EB80}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EB90}
-      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8015EBB0, vram: 0x8015EBB0}
       - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FF80}
       - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80160080, vram: 0x80160080}
 
