@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05T10:52:26Z",
-  "commit": "6e854641b7d24fe4ad823c7262ea1792991912df",
+  "generated": "2026-12-05T22:10:31Z",
+  "commit": "2f14fb69850a859523b098f235fa192247690eef",
   "version": "eu",
   "kinds": {
     "functions": {
@@ -58,32 +58,32 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 4619,
-      "named": 510,
-      "unnamed": 3949,
+      "total": 5008,
+      "named": 523,
+      "unnamed": 4325,
       "segment_address": 160,
       "by_source": {
         "EXE": 5,
         "TRACE": 15,
         "GUESS": 61,
-        "untagged": 429
+        "untagged": 442
       },
       "by_tier": {
         "high": 43,
         "medium": 38,
         "low": 0,
-        "none": 429
+        "none": 442
       },
       "groups": {
         "core": {
-          "total": 733,
-          "named": 67,
-          "unnamed": 662,
+          "total": 884,
+          "named": 80,
+          "unnamed": 800,
           "segment_address": 4
         },
         "libultra": {
-          "total": 282,
-          "named": 282,
+          "total": 280,
+          "named": 280,
           "unnamed": 0,
           "segment_address": 0
         },
@@ -94,34 +94,34 @@
           "segment_address": 29
         },
         "overlay_gameplay": {
-          "total": 2172,
-          "named": 102,
-          "unnamed": 1955,
+          "total": 2436,
+          "named": 104,
+          "unnamed": 2217,
           "segment_address": 115
         },
         "overlay_level": {
-          "total": 478,
+          "total": 474,
           "named": 25,
-          "unnamed": 441,
+          "unnamed": 437,
           "segment_address": 12
         },
         "symbol_only": {
-          "total": 892,
+          "total": 872,
           "named": 1,
-          "unnamed": 891,
+          "unnamed": 871,
           "segment_address": 0
         }
       },
       "excluding_libultra": {
-        "total": 4337,
-        "named": 228,
-        "unnamed": 3949,
+        "total": 4728,
+        "named": 243,
+        "unnamed": 4325,
         "segment_address": 160
       },
       "symbol_file_only": {
-        "total": 891,
+        "total": 871,
         "named": 1,
-        "unnamed": 890,
+        "unnamed": 870,
         "segment_address": 0
       }
     },

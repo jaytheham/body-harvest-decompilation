@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-05T10:52:21Z",
-  "commit": "6e854641b7d24fe4ad823c7262ea1792991912df",
+  "generated": "2026-12-05T22:10:28Z",
+  "commit": "2f14fb69850a859523b098f235fa192247690eef",
   "version": "us",
   "kinds": {
     "functions": {
       "kind": "functions",
-      "total": 3045,
-      "named": 734,
+      "total": 3047,
+      "named": 736,
       "unnamed": 2311,
       "segment_address": 0,
       "by_source": {
         "EXE": 8,
         "TRACE": 0,
         "GUESS": 241,
-        "untagged": 485
+        "untagged": 487
       },
       "by_tier": {
         "high": 161,
         "medium": 88,
         "low": 0,
-        "none": 485
+        "none": 487
       },
       "groups": {
         "core": {
@@ -29,8 +29,8 @@
           "segment_address": 0
         },
         "libultra": {
-          "total": 330,
-          "named": 330,
+          "total": 332,
+          "named": 332,
           "unnamed": 0,
           "segment_address": 0
         },
@@ -58,9 +58,9 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 4563,
+      "total": 5021,
       "named": 637,
-      "unnamed": 3766,
+      "unnamed": 4224,
       "segment_address": 160,
       "by_source": {
         "EXE": 5,
@@ -76,15 +76,15 @@
       },
       "groups": {
         "core": {
-          "total": 732,
-          "named": 66,
-          "unnamed": 662,
+          "total": 884,
+          "named": 80,
+          "unnamed": 800,
           "segment_address": 4
         },
         "libultra": {
-          "total": 382,
-          "named": 377,
-          "unnamed": 5,
+          "total": 380,
+          "named": 374,
+          "unnamed": 6,
           "segment_address": 0
         },
         "linker": {
@@ -94,34 +94,34 @@
           "segment_address": 29
         },
         "overlay_gameplay": {
-          "total": 2172,
-          "named": 102,
-          "unnamed": 1955,
+          "total": 2497,
+          "named": 104,
+          "unnamed": 2278,
           "segment_address": 115
         },
         "overlay_level": {
-          "total": 483,
+          "total": 479,
           "named": 25,
-          "unnamed": 446,
+          "unnamed": 442,
           "segment_address": 12
         },
         "symbol_only": {
-          "total": 732,
-          "named": 34,
+          "total": 719,
+          "named": 21,
           "unnamed": 698,
           "segment_address": 0
         }
       },
       "excluding_libultra": {
-        "total": 4181,
-        "named": 260,
-        "unnamed": 3761,
+        "total": 4641,
+        "named": 263,
+        "unnamed": 4218,
         "segment_address": 160
       },
       "symbol_file_only": {
-        "total": 719,
-        "named": 27,
-        "unnamed": 692,
+        "total": 707,
+        "named": 14,
+        "unnamed": 693,
         "segment_address": 0
       }
     },
