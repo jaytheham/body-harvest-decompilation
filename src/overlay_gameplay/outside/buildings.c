@@ -969,7 +969,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 		}
 		func_800EC0D0_FB080(canEnter);
 	} else {
-		gameplayMode = 6;
+		gameplayMode = GAMEPLAY_MODE_INSIDE;
 	}
 }
 

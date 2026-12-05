@@ -588,7 +588,7 @@ s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2) {
 			value = D_8003449C_3509C;
 			if ((value == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_MAP)) {
 				D_8006C560 = gameplayMode;
-				gameplayMode = 9;
+				gameplayMode = GAMEPLAY_MODE_DIALOGUE;
 				if ((D_80034484_35084 != 0) && (D_8003447C_3507C == 0) && (D_80034488_35088 == 0)) {
 					func_800153D8_15FD8(0x156);
 				}

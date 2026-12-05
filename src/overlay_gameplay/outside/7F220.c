@@ -868,7 +868,7 @@ void doOutsideGameplayLoop(void)
 	func_800E8190_F7140();
 	func_800E7B20_F6AD0(D_80052B34, D_801493D8);
 	D_801493E0 = 1;
-	gameplayMode = 1;
+	gameplayMode = GAMEPLAY_MODE_NORMAL;
 	D_801493E6 = 1;
 	func_800EFFB4_FEF64();
 	func_800BED0C_CDCBC();
@@ -975,7 +975,7 @@ void doOutsideGameplayLoop(void)
 			func_8000B044_BC44();
 			if (D_8013D580_14C530 != 0)
 			{
-				gameplayMode = 1;
+				gameplayMode = GAMEPLAY_MODE_NORMAL;
 				D_8013D580_14C530 = 0;
 				D_80048170 = 0;
 				D_8004816E = D_80048170;
@@ -989,7 +989,7 @@ void doOutsideGameplayLoop(void)
 			UpdateLevelTimer((s16)1);
 			if (D_80052550 != 0)
 			{
-				gameplayMode = 6;
+				gameplayMode = GAMEPLAY_MODE_INSIDE;
 				D_80052550 = 0;
 			}
 			else
@@ -1014,7 +1014,7 @@ void doOutsideGameplayLoop(void)
 			guess_displayInventory();
 			if (D_80052550 != 0)
 			{
-				gameplayMode = 6;
+				gameplayMode = GAMEPLAY_MODE_INSIDE;
 				D_80052550 = 0;
 			}
 			else
@@ -1100,7 +1100,7 @@ void doOutsideGameplayLoop(void)
 		D_80052AD8++;
 		if ((gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL) && (D_80052AD0 == 0))
 		{
-			gameplayMode = 12;
+			gameplayMode = GAMEPLAY_MODE_LEVEL_ENDING;
 		}
 		func_8011DBA0_12CB50();
 		gSPLoadUcode(displayListCursor++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
@@ -1253,7 +1253,7 @@ void doOutsideGameplayLoop(void)
 		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 	} while (exitFlag == 0);
 	D_80052ACA = 3;
-	gameplayMode = 15;
+	gameplayMode = GAMEPLAY_MODE_LEVEL_ENDED;
 	func_800EA5B8_F9568();
 	func_8001599C_1659C();
 }

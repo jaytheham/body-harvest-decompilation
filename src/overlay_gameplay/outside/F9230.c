@@ -930,7 +930,7 @@ void func_800EC0D0_FB080(s32 arg0) {
 		temp_v1 = &D_80148390_157340[func_801164C4_125474(D_80052542, D_80052546)->propIndex];
 		if (temp_v1->unk0 == 0) {
 			if (D_80157F68 <= 0) {
-				gameplayMode = 6;
+				gameplayMode = GAMEPLAY_MODE_INSIDE;
 				D_80048188 = 0;
 			}
 		} else {
@@ -1445,7 +1445,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				}
 			} else if (((Unk8007F878_404 *)D_80157600.unk404)->unkE50 == 0) {
 				if (D_80157F68 <= 0) {
-					gameplayMode = 6;
+					gameplayMode = GAMEPLAY_MODE_INSIDE;
 					D_80048188 = 0;
 				} else {
 					func_800EB534_FA4E4(&D_80157600, ANIM_DEFAULT, 0, 0);

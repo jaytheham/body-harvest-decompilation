@@ -77,11 +77,11 @@ void func_800EFEB4_FEE64(void *arg0, s16 arg1, s32 arg2)
 		D_80157F6A = arg1 & 0xffffffff;
 		if (arg2 != 0)
 		{
-			gameplayMode = 3;
+			gameplayMode = GAMEPLAY_MODE_LEVEL_START_CUTSCENE;
 		}
 		else
 		{
-			gameplayMode = 0xB;
+			gameplayMode = GAMEPLAY_MODE_UNKB;
 		}
 		if (arg1 != 3)
 		{

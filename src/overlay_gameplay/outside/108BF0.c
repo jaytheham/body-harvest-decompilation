@@ -5857,17 +5857,17 @@ void func_8010BA04_11A9B4(void) {
 
 	modeTemp = D_80050AD4;
 	if (modeTemp == 3) {
-		gameplayMode = 0;
+		gameplayMode = GAMEPLAY_MODE_LEVEL_MAP;
 		modeTemp = D_80050AD4 = D_80050AD0;
 	}
 
 	if (modeTemp == 0xD) {
-		gameplayMode = 0x10;
+		gameplayMode = GAMEPLAY_MODE_INVENTORY;
 		modeTemp = D_80050AD4 = D_80050AD0;
 	}
 
 	if (modeTemp == 0xC) {
-		gameplayMode = 8;
+		gameplayMode = GAMEPLAY_MODE_UNK8;
 		D_80050AD4 = D_80050AD0;
 	}
 

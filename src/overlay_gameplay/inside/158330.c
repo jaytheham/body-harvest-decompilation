@@ -7031,23 +7031,23 @@ void func_8007290C_15A9CC(void)
 
 	if (interiorStateFlags & 0x2000) {
 		D_80052550 = 1;
-		gameplayMode = 0;
+		gameplayMode = GAMEPLAY_MODE_LEVEL_MAP;
 		return;
 	}
 
 	if (interiorStateFlags & 0x80000) {
 		D_80052550 = 1;
-		gameplayMode = 0x10;
+		gameplayMode = GAMEPLAY_MODE_INVENTORY;
 		return;
 	}
 
 	if (interiorStateFlags & 0x4000) {
-		gameplayMode = 0xC;
+		gameplayMode = GAMEPLAY_MODE_LEVEL_ENDING;
 		return;
 	}
 
 	if (interiorStateFlags & 0x20000) {
-		gameplayMode = 0xC;
+		gameplayMode = GAMEPLAY_MODE_LEVEL_ENDING;
 		return;
 	}
 
@@ -7055,7 +7055,7 @@ void func_8007290C_15A9CC(void)
 		func_800073B8_7FB8(1ULL);
 	}
 
-	gameplayMode = 1;
+	gameplayMode = GAMEPLAY_MODE_NORMAL;
 	D_80068080 = 7;
 }
 
