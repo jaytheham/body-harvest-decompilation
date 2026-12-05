@@ -1027,6 +1027,11 @@ void func_800EC450_FB400(void) { playerStateFlags |= PLAYER_STATE_FLAG_WARPING; 
 
 void func_800EC468_FB418(void) { playerStateFlags &= ~PLAYER_STATE_FLAG_WARPING; }
 
+/* ====================== .bss ====================== */
+
+s16 D_801575C0;
+s16 D_801575C2;
+
 void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 	static s16 D_8013FC0C_14EBBC = 0;
 	static f32 D_8013FC10_14EBC0 = 0.0f;
@@ -1363,7 +1368,7 @@ s32 func_800ED55C_FC50C(VehicleInstance *arg0, s32 arg1) {
 
 void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 	/* Local-static storage preserves the original progress register lifetime. */
-	static PlayerInteractionScratch interaction;
+	static f32 interactionProgress;
 	f32 spAC;
 	f32 normalSpeed;
 	s32 spA4;
@@ -1470,7 +1475,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			if (((u32)targetHeading & 0xFFFF) != ((u32)arg0->unkE & 0xFFFF)) {
 				func_800EADF8_F9DA8(arg0, targetHeading);
 				D_801575C8 = 0;
-				interaction.progress = 0.0f;
+				interactionProgress = 0.0f;
 			} else {
 				if (D_80157600.unk40C != 0x5B) {
 					func_800EB534_FA4E4(&D_80157600, ANIM_ENTER_VEHICLE, 0, 0);
@@ -1481,10 +1486,10 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				}
 				if (func_800EB9B4_FA964(&D_80157600) >= 5) {
 
-					interaction.progress += 1.0f;
-					xDelta = ((D_801575E0.coordinates[0][D_801575E0.unk4] - arg0->unk0) * interaction.progress) / 6.0;
-					normalSpeed = ((D_801575E0.coordinates[1][D_801575E0.unk4] - arg0->unk2) * interaction.progress) / 6.0;
-					temp_f12 = ((D_801575E0.coordinates[2][D_801575E0.unk4] - arg0->unk4) * interaction.progress) / 6.0;
+					interactionProgress += 1.0f;
+					xDelta = ((D_801575E0.coordinates[0][D_801575E0.unk4] - arg0->unk0) * interactionProgress) / 6.0;
+					normalSpeed = ((D_801575E0.coordinates[1][D_801575E0.unk4] - arg0->unk2) * interactionProgress) / 6.0;
+					temp_f12 = ((D_801575E0.coordinates[2][D_801575E0.unk4] - arg0->unk4) * interactionProgress) / 6.0;
 					resultX = arg0->unk0 + xDelta;
 					resultY = arg0->unk2 + normalSpeed;
 					resultZ = arg0->unk4 + temp_f12;
@@ -1501,7 +1506,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 					}
 				}
 
-				if ((f64) interaction.progress == 6.0) {
+				if ((f64) interactionProgress == 6.0) {
 					func_800FB44C_10A3FC(arg0, (f32) D_801575E0.coordinates[0][D_801575E4]);
 					func_800FB484_10A434(arg0, (f32) D_801575E0.coordinates[2][D_801575E4]);
 					D_80048188 = 0;
@@ -1529,7 +1534,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			if (D_80048188 == 0) {}
 			if (((temp_v1 = D_80157600.unk40C) != 0x5B) && (temp_v1 != 0x5C)) {
 				D_801575C8 = 0;
-				interaction.progress = 0.0f;
+				interactionProgress = 0.0f;
 				if (playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) {
 					func_800EB534_FA4E4(&D_80157600, ANIM_EXIT_BOAT, 8, 0);
 				} else {
@@ -1541,9 +1546,9 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				D_801575C8 = 1;
 			}
 			if (func_800EB9B4_FA964(&D_80157600) >= 5) {
-				xDelta = ((D_801575E0.coordinates[0][D_801575E0.unk4] - arg0->unk0) * interaction.progress) / 24.0;
-				normalSpeed = ((D_801575E0.coordinates[1][D_801575E0.unk4] - arg0->unk2) * interaction.progress) / 24.0;
-				temp_f12 = ((D_801575E0.coordinates[2][D_801575E0.unk4] - arg0->unk4) * interaction.progress) / 24.0;
+				xDelta = ((D_801575E0.coordinates[0][D_801575E0.unk4] - arg0->unk0) * interactionProgress) / 24.0;
+				normalSpeed = ((D_801575E0.coordinates[1][D_801575E0.unk4] - arg0->unk2) * interactionProgress) / 24.0;
+				temp_f12 = ((D_801575E0.coordinates[2][D_801575E0.unk4] - arg0->unk4) * interactionProgress) / 24.0;
 				resultX = arg0->unk0 + xDelta;
 				resultY = arg0->unk2 + normalSpeed;
 				resultZ = arg0->unk4 + temp_f12;
@@ -1563,7 +1568,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				}
 			}
 
-			temp_f0 = (f64) interaction.progress;
+			temp_f0 = (f64) interactionProgress;
 			if ((temp_f0 == 24.0) || ((waterLevel >= arg0->unk2) && (temp_f0 > 19.0))) {
 				func_800FB44C_10A3FC(arg0, (f32) D_801575E0.coordinates[0][D_801575E0.unk4]);
 				/* Keep the shared route address as an IDO register candidate. */
@@ -1572,7 +1577,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_800FB484_10A434(arg0, (f32) D_801575E0.coordinates[2][D_801575E0.unk4]);
 				if ((waterLevel - 0x24) >= arg0->unk2) {
 					func_800EB05C_FA00C();
-					interaction.progress = 24.0f;
+					interactionProgress = 24.0f;
 					func_800EB534_FA4E4(&D_80157600, ANIM_TREAD_WATER, 4, 0);
 				} else {
 					func_800EB090_FA040();
@@ -1590,7 +1595,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			arg0->unk30 = 0.0f;
 			arg0->unk34 = 0.0f;
 			arg0->unk38 = 0.0f;
-			interaction.progress += 1.0f;
+			interactionProgress += 1.0f;
 
 			break;
 		}
