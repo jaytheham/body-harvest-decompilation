@@ -502,7 +502,9 @@ segments:
       - [0x158400, .rodata, overlay_gameplay/outside/weaponData]
       # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
       # C files' BSS (.c_bss) follows at its original address without being pinned.
-      # CFE30 keeps a tentative definition for codegen; its real storage is in its gap.
+      # CFE30 keeps a tentative definition for codegen; its real storage is
+      # D_80153BB8_storage in bss_8014F820.c, and CFE30's own BSS is linked aside
+      # (overlay_gameplay_outside_tentative).
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x801493B0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED70}
@@ -510,7 +512,7 @@ segments:
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F700}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
-      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840, linker_entry: false}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F820, vram: 0x8014F850}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575D0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575F0}
@@ -525,6 +527,20 @@ segments:
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/1416E0, vram: 0x801600B0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/148000, vram: 0x801601E0}
 
+
+  # CFE30.c's BSS holds only a tentative definition that C needs for codegen; linked here,
+  # NOLOAD over nothing the program uses, it takes no room in the outside overlay's BSS.
+  - name: overlay_gameplay_outside_tentative
+    type: code
+    start: 0x158E90
+    vram: 0x807F0100
+    vram_symbol: _overlay_gameplay_outsideSegmentBssEnd
+    bss_size: 0x10
+    subalign: 4
+    exclusive_ram_id: outside_tentative
+    overlay: true
+    subsegments:
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x807F0100}
 
   - name: overlay_gameplay_inside
     type: code

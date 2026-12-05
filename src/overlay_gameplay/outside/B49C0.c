@@ -471,6 +471,7 @@ void func_800A68CC_B587C(void) {
 /* These follow func_800A68CC_B587C's warpTimer in the BSS. */
 static s16 D_8014F80A;
 static s16 D_8014F80C;
+s32 D_8014F810;
 
 // Launch beacon
 // US func_800A6FD4_B5F84 (src: GUESS, high)
