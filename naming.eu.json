@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-04T19:09:57Z",
-  "commit": "6e67d4a794201429de2dea84ce913b08b92e4fc1",
+  "generated": "2026-12-05T00:43:58Z",
+  "commit": "fb0f17a63bd1af5f15a6a9d0d2f30bea48b3fdd1",
   "version": "eu",
   "kinds": {
     "functions": {
@@ -58,27 +58,27 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 5841,
-      "named": 527,
-      "unnamed": 5136,
-      "segment_address": 178,
+      "total": 4604,
+      "named": 508,
+      "unnamed": 3936,
+      "segment_address": 160,
       "by_source": {
         "EXE": 5,
         "TRACE": 15,
-        "GUESS": 62,
-        "untagged": 445
+        "GUESS": 61,
+        "untagged": 427
       },
       "by_tier": {
-        "high": 44,
+        "high": 43,
         "medium": 38,
         "low": 0,
-        "none": 445
+        "none": 427
       },
       "groups": {
         "core": {
-          "total": 739,
-          "named": 67,
-          "unnamed": 668,
+          "total": 725,
+          "named": 66,
+          "unnamed": 655,
           "segment_address": 4
         },
         "libultra": {
@@ -94,54 +94,54 @@
           "segment_address": 29
         },
         "overlay_gameplay": {
-          "total": 2202,
-          "named": 116,
-          "unnamed": 1971,
+          "total": 2164,
+          "named": 101,
+          "unnamed": 1948,
           "segment_address": 115
         },
         "overlay_level": {
-          "total": 482,
-          "named": 24,
-          "unnamed": 446,
+          "total": 478,
+          "named": 25,
+          "unnamed": 441,
           "segment_address": 12
         },
         "symbol_only": {
-          "total": 2073,
-          "named": 5,
-          "unnamed": 2050,
-          "segment_address": 18
+          "total": 892,
+          "named": 1,
+          "unnamed": 891,
+          "segment_address": 0
         }
       },
       "excluding_libultra": {
-        "total": 5558,
-        "named": 245,
-        "unnamed": 5135,
-        "segment_address": 178
+        "total": 4321,
+        "named": 226,
+        "unnamed": 3935,
+        "segment_address": 160
       },
       "symbol_file_only": {
-        "total": 2049,
-        "named": 5,
-        "unnamed": 2026,
-        "segment_address": 18
+        "total": 891,
+        "named": 1,
+        "unnamed": 890,
+        "segment_address": 0
       }
     },
     "types": {
       "kind": "types",
-      "total": 750,
-      "named": 633,
-      "unnamed": 117,
+      "total": 747,
+      "named": 631,
+      "unnamed": 116,
       "segment_address": 0,
       "by_source": {
         "EXE": 1,
         "TRACE": 0,
         "GUESS": 10,
-        "untagged": 622
+        "untagged": 620
       },
       "by_tier": {
         "high": 6,
         "medium": 5,
         "low": 0,
-        "none": 622
+        "none": 620
       },
       "groups": {
         "libultra": {
@@ -157,9 +157,9 @@
           "segment_address": 0
         },
         "include/structs.h": {
-          "total": 369,
-          "named": 254,
-          "unnamed": 115,
+          "total": 367,
+          "named": 253,
+          "unnamed": 114,
           "segment_address": 0
         },
         "src/core/animation_channels.c": {
@@ -197,38 +197,32 @@
           "named": 0,
           "unnamed": 1,
           "segment_address": 0
-        },
-        "src/overlay_gameplay/outside/weaponData.c": {
-          "total": 1,
-          "named": 1,
-          "unnamed": 0,
-          "segment_address": 0
         }
       },
       "excluding_libultra": {
-        "total": 377,
-        "named": 260,
-        "unnamed": 117,
+        "total": 374,
+        "named": 258,
+        "unnamed": 116,
         "segment_address": 0
       }
     },
     "fields": {
       "kind": "fields",
-      "total": 4246,
-      "named": 2660,
-      "unnamed": 1586,
+      "total": 4227,
+      "named": 2650,
+      "unnamed": 1577,
       "segment_address": 0,
       "by_source": {
         "EXE": 30,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2568
+        "untagged": 2558
       },
       "by_tier": {
         "high": 54,
         "medium": 38,
         "low": 0,
-        "none": 2568
+        "none": 2558
       },
       "groups": {
         "IMAGE": {
@@ -3063,18 +3057,6 @@
           "unnamed": 2,
           "segment_address": 0
         },
-        "InteriorLightData": {
-          "total": 6,
-          "named": 5,
-          "unnamed": 1,
-          "segment_address": 0
-        },
-        "Unk8008DE78": {
-          "total": 10,
-          "named": 2,
-          "unnamed": 8,
-          "segment_address": 0
-        },
         "Unk800E614CFxEntry": {
           "total": 8,
           "named": 0,
@@ -4100,18 +4082,12 @@
           "named": 0,
           "unnamed": 5,
           "segment_address": 0
-        },
-        "WeaponRefEntry": {
-          "total": 3,
-          "named": 3,
-          "unnamed": 0,
-          "segment_address": 0
         }
       },
       "excluding_libultra": {
-        "total": 2599,
-        "named": 1060,
-        "unnamed": 1539,
+        "total": 2580,
+        "named": 1050,
+        "unnamed": 1530,
         "segment_address": 0
       }
     },
