@@ -257,7 +257,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Only report structural/logical differences (different instructions, "
         "different offsets, different control flow), ignoring register allocation "
-        "differences (e.g. \$t9 vs \$v0, \$t1 vs \$t0).",
+        "differences (e.g. $t9 vs $v0, $t1 vs $t0).",
     )
     parser.add_argument(
         "-B",

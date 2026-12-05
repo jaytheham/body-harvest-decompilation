@@ -44,3 +44,6 @@ function-inventory.json
 include/ld_symbols.*.h
 docs/naming.json
 docs/naming.eu.json
+
+# agent build watcher
+.agent/
