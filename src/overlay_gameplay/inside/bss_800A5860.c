@@ -8,6 +8,7 @@
 #include <ultra64.h>
 #include "common.h"
 
+u8 D_800A5720[0x140]; /* first in the inside BSS: loader.c clears from here */
 u8 D_800A5860[0x30C00];
 InteriorRoomData D_800D6460[254];
 u8 D_800E6260[0x200];

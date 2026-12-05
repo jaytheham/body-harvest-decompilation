@@ -38,7 +38,6 @@ vehicleTypes = eu_D_80257A30; /* 0x80257A30, gameplay_buffers BSS */
 /* core/loader (shared C): NA-named externs at their EU addresses, derived the same way. */
 D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DE20 */
 D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x80091170 */
-D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5750 */
 D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E28D0 */
 D_800FCF50 = overlay_gameplay_inside_173B60_c_bss + 0x4; /* end of the inside BSS: after 173B60.c's one word, its pause-menu static */
 D_801F1210 = eu_D_801F1240; /* 0x801F1240, gameplay_buffers BSS */

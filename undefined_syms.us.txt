@@ -174,8 +174,6 @@ D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
 
 D_8003FB28 = audioCmdBuffers + 0x8; /* the three BhAudioTask entries */
 
-/* 158330.c's BSS, also used by loader.c. */
-D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
 
 /* Read view of 13DA70.c's bonusAlpha. Using bonusAlpha directly is one register swap off. */
 D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED; /* 0x8016006D */
