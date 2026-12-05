@@ -592,3 +592,11 @@ $(BUILD_DIR)/$(SRC_DIR)/libultra/pfsgetstatus.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/libultra/pfsgetstatus.c.o: MIPSISET := -mips2 -32
 $(BUILD_DIR)/$(SRC_DIR)/libultra/pfsgetstatus.c.o: CFLAGS := -I$(SRC_DIR)/libultra/include -I$(SRC_DIR)/libultra/include/PR -I$(SRC_DIR)/libultra $(CFLAGS)
 $(BUILD_DIR)/$(SRC_DIR)/libultra/pfsgetstatus.c.o: CC_CHECK := $(subst $(INCLUDE_CFLAGS),-I$(SRC_DIR)/libultra/include -I$(SRC_DIR)/libultra/include/PR -I$(SRC_DIR)/libultra $(INCLUDE_CFLAGS),$(CC_CHECK)) -D_MIPS_SZLONG=32
+$(BUILD_DIR)/$(SRC_DIR)/libultra/cartrominit.c.o: OPT_FLAGS := -O1
+$(BUILD_DIR)/$(SRC_DIR)/libultra/cartrominit.c.o: MIPSISET := -mips2 -32
+$(BUILD_DIR)/$(SRC_DIR)/libultra/cartrominit.c.o: CFLAGS := -I$(SRC_DIR)/libultra/include -I$(SRC_DIR)/libultra/include/PR -I$(SRC_DIR)/libultra $(CFLAGS)
+$(BUILD_DIR)/$(SRC_DIR)/libultra/cartrominit.c.o: CC_CHECK := $(subst $(INCLUDE_CFLAGS),-I$(SRC_DIR)/libultra/include -I$(SRC_DIR)/libultra/include/PR -I$(SRC_DIR)/libultra $(INCLUDE_CFLAGS),$(CC_CHECK)) -D_MIPS_SZLONG=32
+$(BUILD_DIR)/$(SRC_DIR)/libultra/leodiskinit.c.o: OPT_FLAGS := -O1
+$(BUILD_DIR)/$(SRC_DIR)/libultra/leodiskinit.c.o: MIPSISET := -mips2 -32
+$(BUILD_DIR)/$(SRC_DIR)/libultra/leodiskinit.c.o: CFLAGS := -I$(SRC_DIR)/libultra/include -I$(SRC_DIR)/libultra/include/PR -I$(SRC_DIR)/libultra $(CFLAGS)
+$(BUILD_DIR)/$(SRC_DIR)/libultra/leodiskinit.c.o: CC_CHECK := $(subst $(INCLUDE_CFLAGS),-I$(SRC_DIR)/libultra/include -I$(SRC_DIR)/libultra/include/PR -I$(SRC_DIR)/libultra $(INCLUDE_CFLAGS),$(CC_CHECK)) -D_MIPS_SZLONG=32
