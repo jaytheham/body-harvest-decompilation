@@ -22,8 +22,49 @@ import sys
 from pathlib import Path
 
 
-def defined_globals(path: Path):
+def archive_members(path: Path):
+    """Yield (name, bytes) for each member of a System V / GNU ar archive."""
     data = path.read_bytes()
+    if data[:8] != b"!<arch>\n":
+        return
+    pos = 8
+    longnames = b""
+    while pos + 60 <= len(data):
+        header = data[pos:pos + 60]
+        name = header[:16].decode("latin-1").rstrip()
+        size = int(header[48:58].decode("latin-1").strip())
+        body = data[pos + 60:pos + 60 + size]
+        pos += 60 + size + (size & 1)
+        if name == "//":
+            longnames = body
+            continue
+        if name in ("/", "/SYM64/", "__.SYMDEF", "__.SYMDEF SORTED"):
+            continue
+        if name.startswith("#1/"):  # BSD: name stored at the start of the body
+            n = int(name[3:])
+            name, body = body[:n].rstrip(b"\0").decode("latin-1"), body[n:]
+        elif name.startswith("/") and name[1:].isdigit():  # GNU long name
+            off = int(name[1:])
+            name = longnames[off:longnames.index(b"\n", off)].decode("latin-1")
+        yield name.rstrip("/"), body
+
+
+def read_object(obj: str):
+    """Bytes of an object path, or of an `archive.a:member.o` member; None if missing."""
+    archive, sep, member = obj.rpartition(".a:")
+    if sep:
+        path = Path(archive + ".a")
+        if not path.is_file():
+            return None
+        for name, body in archive_members(path):
+            if name == member:
+                return body
+        return None
+    path = Path(obj)
+    return path.read_bytes() if path.is_file() else None
+
+
+def defined_globals(data: bytes):
     if data[:4] != b"\x7fELF":
         return set()
     endian = ">" if data[5] == 2 else "<"
@@ -50,9 +91,11 @@ def main():
     objects = sorted(set(re.findall(r"(\S+\.o)\(", script.read_text(encoding="utf-8"))))
     defined = set()
     for obj in objects:
-        path = Path(obj)
-        if path.exists():
-            defined |= defined_globals(path)
+        # Members are named `archive.a:member.o`; never hand that to Path
+        # directly, since on Windows `file:name` is an NTFS alternate data stream.
+        data = read_object(obj)
+        if data is not None:
+            defined |= defined_globals(data)
     if manual is not None:
         defined |= set(re.findall(r"(?m)^\s*([A-Za-z_.$][\w.$]*)\s*=", manual.read_text(encoding="utf-8")))
     kept = []
