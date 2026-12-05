@@ -339,7 +339,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 
 			switch (varV0_3) {
 				case 0:
-					drawText("%@%s", 0x80, 6, D_800949D8_64E88[currentLevel]);
+					drawText("%@%s", 0x80, 6, D_800949E0_64E90[currentLevel - 2]);
 					break;
 				case 1:
 					drawText("%@%s", 0x80, 6, D_800949EC_64E9C[currentLevel]);

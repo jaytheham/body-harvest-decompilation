@@ -92,7 +92,6 @@ extern u8 D_40053A0[];
 extern u8 D_4067B10[];
 extern u8 D_4069B10[];
 extern Gfx D_406BC60[];
-extern s32 D_800949D8_64E88[];
 extern s32 D_800949EC_64E9C[];
 extern s32 D_80094A00_64EB0[];
 extern Frontend52690Entry D_80094A1C_64ECC[];

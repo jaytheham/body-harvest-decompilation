@@ -187,7 +187,6 @@ D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED; /* 0x801
 /* Array view of 4DC90.c's D_80094950_64E00. */
 D_80094950 = D_80094950_64E00; /* 0x80094950 */
 D_800949D4 = D_800949D4_64E84; /* 0x800949D4 */
-D_800949D8_64E88 = D_800949E0_64E90 - 8;
 
 /* Two words after 1648A0.c's NPC table, read under their own names. */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E8D8 */

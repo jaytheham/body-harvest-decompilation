@@ -114,7 +114,6 @@ D_800476C8_words = D_800476C8;
 
 /* overlay_gameplay/frontend/52690 (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing
    the NTSC functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_800949D8_64E88 = D_800949E0_64E90 - 8;
 
 /* overlay_gameplay/frontend/52690 (shared C): EU labels of the file's own read-only data (and one function) that the
    EU assembly of its GLOBAL_ASM functions still names; the C object now owns that data, so each is pinned to its own address. */
