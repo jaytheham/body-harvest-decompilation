@@ -396,6 +396,7 @@ segments:
       - [0x9CB50, c, overlay_gameplay/outside/9BFF0]
       - [0xA4C10, c, overlay_gameplay/outside/A40B0]
       - [0xA5500, c, overlay_gameplay/outside/A49A0]
+      - [0xAB5D0, c, overlay_gameplay/outside/bss_8014ED40]
       - [0xAB5D0, c, overlay_gameplay/outside/AAA70]
       - [0xAEC40, c, overlay_gameplay/outside/AE0E0]
       - [0xB3810, c, overlay_gameplay/outside/B2CB0]
@@ -485,7 +486,7 @@ segments:
       # CFE30 keeps a tentative definition for codegen; its real storage is in its gap.
       - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_801493B0, vram: 0x801493B0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014ED70, vram: 0x8014ED70}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED70}
       # Shadow state includes the private StripModelToBones pointers and count.
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
       - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}

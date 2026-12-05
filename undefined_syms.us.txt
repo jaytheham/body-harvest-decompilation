@@ -259,10 +259,6 @@ D_80140C84_W = D_80140C84_14FC34; /* 0x80140C84 */
 D_80140CF8_Reset = D_80140CF8_14FCA8;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80140CFC_Decrement = D_80140CFC_14FCAC;
-D_8014ED56_Text2 = D_8014ED56;
-D_8014ED56_Write = D_8014ED56;
-D_8014EDDE = D_8014EDDC + 2;
-D_8014F1E0_Set = D_8014F1E0;
 D_80153300_slotView = D_80153300;
 D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
 D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
@@ -331,3 +327,9 @@ D_80059C90_words = D_80059C90;
 /* Views inside variables that bss_8014F6D0.c defines. */
 D_8014F7DE = powerupItems + 0x10E;
 D_8014F7FA = D_8014F7F8 + 0x2;
+
+/* Views inside variables that bss_8014ED40.c defines. */
+D_8014ED56_Text2 = D_8014ED56;
+D_8014ED56_Write = D_8014ED56;
+D_8014F1E0_Set = D_8014F1E0;
+D_8014F67E = D_8014F618 + 0x66;
