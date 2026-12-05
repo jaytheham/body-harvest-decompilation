@@ -563,8 +563,9 @@ segments:
     type: code
     start: 0x18E340
     vram: 0x800FCF7C
-    # Linked where the inside overlay's generated BSS ends: the static is the last word of that BSS.
-    vram_symbol: (overlay_gameplay_inside_bss_800A5860_2_c_bss + 0x2C)
+    # Linked after the inside overlay's last variable (D_800FCF48 in bss_800A5860_2.c): the static is
+    # the last word of the inside BSS. A C file's BSS is padded to 16 bytes, so it can't simply follow.
+    vram_symbol: (D_800FCF48 + 0x4)
     bss_size: 0x10
     subalign: 4
     exclusive_ram_id: 800702A0

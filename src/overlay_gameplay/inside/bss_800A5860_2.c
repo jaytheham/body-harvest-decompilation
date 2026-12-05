@@ -21,4 +21,5 @@ s32 D_800FCF3C;
 s32 D_800FCF40;
 s16 D_800FCF44;
 s16 D_800FCF46;
+/* Keep this last: the inside menu segment (173B60.c's function static) is linked right after it. */
 u8 D_800FCF48[0x4];
