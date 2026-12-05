@@ -513,6 +513,8 @@ void func_8009C6CC_AB67C(s16 arg0, s16 arg1, f32 arg2, s32 arg3, u8 *arg4, s32 a
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
+s16 D_8014F6A0;
+
 // US func_8009D900_AC8B0 (src: GUESS, medium)
 // EU func_8009D930_AD410
 void ClampStatusBarWidth(s16 *arg0, f32 *arg1, s16 arg2) {
@@ -864,7 +866,6 @@ void DrawStatusBars(void)
 
 // drawAlienHealth
 void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
-	static s32 reservedPrefix;
 	static f32 startValue;
 	static s16 startLength;
 	static s16 reservedHalfword;

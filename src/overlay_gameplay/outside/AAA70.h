@@ -90,7 +90,6 @@ extern s32 D_8014F204;
 extern s32 D_8014F208;
 extern s16 D_8014F69C;
 extern s16 D_8014F69E;
-extern s16 D_8014F6A0;
 extern u8 D_8025D800;
 extern u8 D_8025EC40;
 extern u8 D_8025EE80;
