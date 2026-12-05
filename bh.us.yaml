@@ -322,7 +322,6 @@ segments:
       - {start: 0x40720, type: gap_bss, name: core/bss_8003FB80, vram: 0x8003FB80}
       - {start: 0x40720, type: .c_bss, name: core/12C80, vram: 0x8006AB10}
       - {start: 0x40720, type: .c_bss, name: core/17EE0, vram: 0x8006AC10}
-      - {start: 0x40720, type: gap_bss, name: core/bss_8006C580, vram: 0x8006C580}
       - {start: 0x40720, type: .c_bss, name: libultra/motor, vram: 0x8006C700}
       - {start: 0x40720, type: .c_bss, name: libultra/rotate, vram: 0x8006CA50}
       - {start: 0x40720, type: .c_bss, name: libultra/cartrominit, vram: 0x8006EFA0}

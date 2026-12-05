@@ -317,13 +317,14 @@ segments:
       # the C files' BSS (.c_bss) follows at its original address without being pinned.
       # 53F0 and FD80 keep tentative definitions for codegen; their real storage is in
       # bss_8003FBB0 (the *_storage symbols). EU links libultra from asm, so its BSS is
-      # all in bss_8006C5B0.
+      # all in bss_8006C730.
       - {start: 0x40750, type: .c_bss, name: core/53F0, vram: 0x8003FB50}
       - {start: 0x40750, type: .c_bss, name: core/FD80, vram: 0x8003FB70}
       - {start: 0x40750, type: gap_bss, name: core/bss_8003FBB0, vram: 0x8003FBB0}
       - {start: 0x40750, type: .c_bss, name: core/12C80, vram: 0x8006AB40}
       - {start: 0x40750, type: .c_bss, name: core/17EE0, vram: 0x8006AC40}
-      - {start: 0x40750, type: gap_bss, name: core/bss_8006C5B0, vram: 0x8006C5B0}
+      - {start: 0x40750, type: .c_bss, name: core/1B100, vram: 0x8006C5B0}
+      - {start: 0x40750, type: gap_bss, name: core/bss_8006C730, vram: 0x8006C730}
 
   - name: overlay_gameplay_frontend
     type: code

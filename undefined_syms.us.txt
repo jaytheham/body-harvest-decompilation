@@ -159,7 +159,6 @@ videoInterfaceXScale = D_8006808C; /* 0x8006808C, core BSS */
 videoInterfaceYScale = D_80068090; /* 0x80068090, core BSS */
 scheduler = D_800680A0; /* 0x800680A0, core BSS */ /* (US D_800680A0) */
 unpackedSize = D_8006AA60; /* 0x8006AA60, core BSS */ /* (US D_8006AA60) */
-commsRingBuffer = D_8006C580; /* 0x8006C580, core BSS */ /* (US D_8006C580) */
 greeceTntExplosionA = D_80157F98; /* 0x80157F98, overlay_gameplay_outside BSS */ /* (US D_80157F98) */
 greeceTntExplosionB = D_80157F9A; /* 0x80157F9A, overlay_gameplay_outside BSS */ /* (US D_80157F9A) */
 

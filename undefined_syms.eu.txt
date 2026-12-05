@@ -62,17 +62,6 @@ D_8006A8E8 = eu_D_8006A918; /* 0x8006A918, core BSS */
 D_8006A8F0 = eu_D_8006A920; /* 0x8006A920, core BSS */
 D_8006A908 = eu_D_8006A938; /* 0x8006A938, core BSS */
 D_8006A940 = eu_D_8006A970; /* 0x8006A970, core BSS */
-D_8006C6C0 = eu_D_8006C6F0; /* 0x8006C6F0, core BSS */
-D_8006C6C2 = eu_D_8006C6F2; /* 0x8006C6F2, core BSS */
-D_8006C6C4 = eu_D_8006C6F4; /* 0x8006C6F4, core BSS */
-D_8006C6C6 = eu_D_8006C6F6; /* 0x8006C6F6, core BSS */
-D_8006C6C8 = eu_D_8006C6F8; /* 0x8006C6F8, core BSS */
-D_8006C6CC = eu_D_8006C6FC; /* 0x8006C6FC, core BSS */
-D_8006C6CE = eu_D_8006C6FE; /* 0x8006C6FE, core BSS */
-D_8006C6D0 = eu_D_8006C700; /* 0x8006C700, core BSS */
-D_8006C6D4 = eu_D_8006C704; /* 0x8006C704, core BSS */
-D_8006C6D8 = eu_D_8006C708; /* 0x8006C708, core BSS */
-D_8006C6D9 = eu_D_8006C709; /* 0x8006C709, core BSS */
 D_80160300 = eu_D_80160330; /* 0x80160330, gameplay_buffers BSS */
 D_80160B00 = eu_D_80160B30; /* 0x80160B30, gameplay_buffers BSS */
 D_80161700 = eu_D_80161730; /* 0x80161730, gameplay_buffers BSS */
@@ -107,7 +96,6 @@ D_80067FE8 = eu_D_80068018; /* 0x80068018, core BSS */
 D_80068060 = eu_D_80068090; /* 0x80068090, core BSS */
 D_80068328 = eu_D_80068358; /* 0x80068358, core BSS */
 D_8006A920 = eu_D_8006A950; /* 0x8006A950, core BSS */
-commsRingBuffer = eu_D_8006C5B0; /* 0x8006C5B0, core BSS */ /* (US D_8006C580) */
 
 /* core/12C80 (shared C): NA-named externs at their EU addresses, derived from the
    NA object relocations against both baseroms. */
