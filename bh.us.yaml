@@ -237,6 +237,7 @@ segments:
       - [0x2E390, c, libultra/yieldthread]
       - [0x2E3E0, c, libultra/seq]
       - [0x2EA00, c, libultra/synsetpriority]
+      - [0x2EA10, c, libultra/bss_800700C0]
       # RSP microcode blobs (binary). Their CPU-side pointers live in core/1050.c and core/FD80.c.
       - [0x2EA10, databin, rsp/rspboot]    # RSP boot ucode: rspbootTextStart, 0xD0 bytes
       - [0x2EAE0, databin, rsp/gfxucode]   # M_GFXTASK ucode: D_8002DEE0_2EAE0, 0x1430 bytes (game loads ucode_size 0x1000)
@@ -330,8 +331,8 @@ segments:
       - {start: 0x40720, type: .c_bss, name: libultra/cartrominit, vram: 0x8006EFA0}
       - {start: 0x40720, type: .c_bss, name: libultra/leodiskinit, vram: 0x8006F020}
       - {start: 0x40720, type: .c_bss, name: libultra/piacs, vram: 0x8006F0A0}
-      # BSS after leointerrupt that nothing references, up to the gameplay overlays.
-      - {start: 0x40720, type: gap_bss, name: core/bss_800700C0, vram: 0x800700C0}
+      # BSS after the libultra objects that nothing references, up to the gameplay overlays.
+      - {start: 0x40720, type: .c_bss, name: libultra/bss_800700C0, vram: 0x800700C0}
 
   - name: overlay_gameplay_frontend
     type: code
