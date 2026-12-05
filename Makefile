@@ -91,7 +91,16 @@ C_FILES         = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)) $(if $(filte
 # H_FILES       = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES       = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
-O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o) \
+S_O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o)
+# Extraction writes asm for data that C now defines (asm.eu/data/core/*.data.s, ...).
+# Those files are not linked and can hold duplicate labels, so assemble only the
+# asm objects the linker script uses, as tools/native_build.py does.
+ifneq ($(wildcard $(LD_SCRIPT)),)
+LINKED_O_FILES := $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT))
+S_O_FILES := $(filter $(LINKED_O_FILES),$(S_O_FILES))
+endif
+
+O_FILES := $(S_O_FILES) \
 		   $(foreach file,$(C_FILES),$(BUILD_DIR)/$(file).o) \
 		   $(foreach file,$(BIN_FILES),$(BUILD_DIR)/$(file).o)
 
