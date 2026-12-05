@@ -534,7 +534,7 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		if (slopeDeg < -10.0f) {
 			u16 flags = D_80052B34->flags;
 
-			if (!(flags & VEHICLE_FLAG_ON_BRIDGE) && !(flags & VEHICLE_FLAG_HALF_ON_BRIDGE) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
+			if (!(flags & VEHICLE_FLAG_ON_BUILDING) && !(flags & VEHICLE_FLAG_HALF_ON_BUILDING) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 				if (slopeDeg < -10.0f) {
 					speedScale = 0.9f;
 				}
@@ -1704,7 +1704,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			spAC = (f32) ((f64) magnitude / 70.0);
 		}
 
-		if ((arg0->flags & VEHICLE_FLAG_AIRBORNE) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)) {
+		if ((arg0->flags & VEHICLE_FLAG_AIRBORNE) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)) {
 			D_801575F8 += 1;
 			if ((++D_801575D8 == 4) && (arg0->unk34 > 0.0f)) {
 				if (BH_ABS((s16)(arg0->unkE - D_80157A2C)) < 0x4000) {

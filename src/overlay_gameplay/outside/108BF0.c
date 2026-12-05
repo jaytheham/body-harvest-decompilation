@@ -177,7 +177,7 @@ s16 func_800FA018_108FC8(VehicleInstance *arg0, s16 arg1, s32 arg2) {
 		}
 	}
 
-	if ((arg0->flags & VEHICLE_FLAG_ON_BRIDGE) || (arg0->flags & VEHICLE_FLAG_HALF_ON_BRIDGE)) {
+	if ((arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) {
 		if (h4 >= h0) {
 			h0 = h4;
 		}
@@ -1213,7 +1213,7 @@ void func_800FCA5C_10BA0C(void) {
 		buildingIndex = func_8011E6FC_12D6AC(vehicle->unk0, vehicle->unk4, &groundY);
 		func_800FB468_10A418(vehicle, groundY);
 		if (buildingIndex != -1) {
-			vehicle->flags |= VEHICLE_FLAG_ON_BRIDGE;
+			vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
 		}
 		vehicle->unkE = 0x4000U - spawn->unk8;
 		vehicle->unk6 = 0x4000 - spawn->unk8;
@@ -1471,7 +1471,7 @@ void func_800FD858_10C808(s16 arg0) {
 	buildingIndex = func_8011E6FC_12D6AC(vehicle->unk0, vehicle->unk4, &yRotation);
 	func_800FB468_10A418(vehicle, yRotation);
 	if (buildingIndex != -1) {
-		vehicle->flags |= VEHICLE_FLAG_ON_BRIDGE;
+		vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
 	}
 	vehicle->unkE = 0x4000U - spawnData->unk8;
 	vehicle->unk6 = 0x4000 - spawnData->unk8;
@@ -1659,9 +1659,9 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 			player->hitPoints = player->hitPoints;
 		}
 		D_80159320 |= 0x2000;
-		if (vehicle->flags & VEHICLE_FLAG_UNDER_BRIDGE)
+		if (vehicle->flags & VEHICLE_FLAG_UNDER_BUILDING)
 		{
-			player->flags |= VEHICLE_FLAG_UNDER_BRIDGE;
+			player->flags |= VEHICLE_FLAG_UNDER_BUILDING;
 		}
 		func_800FB468_10A418(player, (f32)vehicle->unk2);
 		yaw = vehicle->unk6 + 0x4000;
@@ -1759,7 +1759,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 							foundSpot = 1;
 							if ((vehicleTypes[0].height + player->unk2) < lockZ)
 							{
-								player->flags |= VEHICLE_FLAG_UNDER_BRIDGE;
+								player->flags |= VEHICLE_FLAG_UNDER_BUILDING;
 								if (player->unk2 < lockY)
 								{
 									player->unk2 = lockY;
@@ -1769,7 +1769,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 							{
 								if (temp != (-1))
 								{
-									player->flags |= VEHICLE_FLAG_ON_BRIDGE;
+									player->flags |= VEHICLE_FLAG_ON_BUILDING;
 								}
 								if (player->unk2 < lockX)
 								{
@@ -4454,7 +4454,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 	}
 
 	steerDelta = (type->maxSpeed * arg0->unk45) / 100;
-	if (arg0->flags & VEHICLE_FLAG_ON_BRIDGE) {
+	if (arg0->flags & VEHICLE_FLAG_ON_BUILDING) {
 		steerDelta = (f64)steerDelta * 0.5;
 	}
 
@@ -5185,8 +5185,8 @@ void func_801095BC_11856C(VehicleInstance *vehicle) {
 	type = &vehicleTypes[vehicle->typeIndex];
 	tiltAngle = type->hillClimb << 8;
 	maxCorrection = (f32)(type->maxSteer * 240);
-	if ((vehicle->typeIndex != 0) || !(vehicle->flags & VEHICLE_FLAG_ON_BRIDGE)) {
-		if (!(vehicle->flags & VEHICLE_FLAG_HALF_ON_BRIDGE)) {
+	if ((vehicle->typeIndex != 0) || !(vehicle->flags & VEHICLE_FLAG_ON_BUILDING)) {
+		if (!(vehicle->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) {
 			maxTilt = -vehicle->unk2A < vehicle->unk2A ? vehicle->unk2A : -vehicle->unk2A;
 			if (maxTilt >= 0x961) {
 				sine = sins((u16)vehicle->unk2A);
@@ -5239,7 +5239,7 @@ void func_801095BC_11856C(VehicleInstance *vehicle) {
 
 void func_801098E8_118898(VehicleInstance *vehicle) {
 	D_8015922C = &D_8003E290_3EE90[func_800056D0_62D0(vehicle->unk0, vehicle->unk4)];
-	if ((vehicle->flags & VEHICLE_FLAG_ON_BRIDGE) && (currentLevel != LEVEL_COMET)) {
+	if ((vehicle->flags & VEHICLE_FLAG_ON_BUILDING) && (currentLevel != LEVEL_COMET)) {
 		D_8015922C = &D_8003E3A0_3EFA0;
 	}
 }
@@ -5351,21 +5351,21 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 		func_800FB430_10A3E0(vehicle, (f32) ((f64) vehicle->forwardSpeed * 0.9));
 	}
 
-	if (!(vehicle->flags & VEHICLE_FLAG_UNDER_BRIDGE) && (vehicle->flags & VEHICLE_FLAG_HALF_ON_BRIDGE) &&
+	if (!(vehicle->flags & VEHICLE_FLAG_UNDER_BUILDING) && (vehicle->flags & VEHICLE_FLAG_HALF_ON_BUILDING) &&
 		(func_80108138_1170E8(vehicle->unk0, vehicle->unk2, vehicle->unk4) != 0)) {
-		vehicle->flags &= (u16)~VEHICLE_FLAG_HALF_ON_BRIDGE;
-		vehicle->flags |= VEHICLE_FLAG_ON_BRIDGE;
+		vehicle->flags &= (u16)~VEHICLE_FLAG_HALF_ON_BUILDING;
+		vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
 	}
 
-	if ((vehicle->flags & VEHICLE_FLAG_ON_BRIDGE) && (func_80108138_1170E8(vehicle->unk0, vehicle->unk2, vehicle->unk4) == 0)) {
-		vehicle->flags &= ~VEHICLE_FLAG_ON_BRIDGE;
+	if ((vehicle->flags & VEHICLE_FLAG_ON_BUILDING) && (func_80108138_1170E8(vehicle->unk0, vehicle->unk2, vehicle->unk4) == 0)) {
+		vehicle->flags &= ~VEHICLE_FLAG_ON_BUILDING;
 		if ((f64) bridgeHeight < ((f64) vehicle->unk2 - ((f64) type->unk36 * 0.33))) {
 			vehicle->flags |= VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE;
-			vehicle->flags &= ~VEHICLE_FLAG_HALF_ON_BRIDGE;
+			vehicle->flags &= ~VEHICLE_FLAG_HALF_ON_BUILDING;
 			return;
 		}
 
-		vehicle->flags = (u16) (vehicle->flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_HALF_ON_BRIDGE));
+		vehicle->flags = (u16) (vehicle->flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_HALF_ON_BUILDING));
 		return;
 	}
 
@@ -5617,7 +5617,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 		D_8013FD74_14ED24 = 0xAF;
 	}
 
-	if (D_80052B34->flags & VEHICLE_FLAG_ON_BRIDGE) {
+	if (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING) {
 		if (temp_v0 == sp84) {
 			D_80159248 = -1;
 		}
@@ -5688,7 +5688,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	temp_t8 = (u32) ((sp60 * 16384.0f) + 40960.0f);
 	sp4C = ((f64)(f32)sins(temp_t8) / 32768.0) + 0.70710678;
 	arg0->flags |= VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE;
-	arg0->flags &= ~VEHICLE_FLAG_ON_BRIDGE;
+	arg0->flags &= ~VEHICLE_FLAG_ON_BUILDING;
 
 	func_800FB44C_10A3FC(arg0, sp76);
 	sp50 = (f32) (-((f64) (f32) coss(arg0->unkA) / 32768.0) * 15.0);
@@ -7125,7 +7125,7 @@ s32 func_8010FAFC_11EAAC(VehicleInstance *arg0) {
 					break;
 
 				case 4:
-					arg0->flags |= VEHICLE_FLAG_ON_BRIDGE;
+					arg0->flags |= VEHICLE_FLAG_ON_BUILDING;
 					arg0->flags &= ~VEHICLE_FLAG_AIRBORNE;
 					func_800FB468_10A418(arg0, (f32)entry->unk4);
 					if (arg0->unk34 < 0.0f) {
@@ -7142,7 +7142,7 @@ s32 func_8010FAFC_11EAAC(VehicleInstance *arg0) {
 					break;
 
 				case 5:
-					arg0->flags &= ~VEHICLE_FLAG_ON_BRIDGE;
+					arg0->flags &= ~VEHICLE_FLAG_ON_BUILDING;
 					D_80159320 |= 0x200000;
 					break;
 
@@ -7839,8 +7839,8 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 			}
 			return 9;
 		}
-		if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (arg0->flags & VEHICLE_FLAG_ON_BRIDGE) || (waterLevel >= arg0->unk2)) {
-			if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->flags & VEHICLE_FLAG_UNDER_BRIDGE) && ((spD6 - spD2) < 0x20) &&
+		if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (waterLevel >= arg0->unk2)) {
+			if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((spD6 - spD2) < 0x20) &&
 				(func_801081AC_11715C(arg0->unk0, arg0->unk4) != 0)) {
 				if (arg1 == 0) {
 					func_8010FAC8_11EA78(3, 0x800);
@@ -7848,16 +7848,16 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 					func_8010FAC8_11EA78(6, spD6);
 				}
 			} else {
-				if ((spD2 < spD6) && ((spD6 - spD2) >= 0x20) && (arg0->flags & VEHICLE_FLAG_ON_BRIDGE)) {
+				if ((spD2 < spD6) && ((spD6 - spD2) >= 0x20) && (arg0->flags & VEHICLE_FLAG_ON_BUILDING)) {
 					return 5;
 				}
-				if ((spD2 < spD6) && ((spD2 + 0x20) >= spD6) && (arg0->flags & VEHICLE_FLAG_ON_BRIDGE)) {
+				if ((spD2 < spD6) && ((spD2 + 0x20) >= spD6) && (arg0->flags & VEHICLE_FLAG_ON_BUILDING)) {
 					if (arg1 == 0) {
 						func_8010FAC8_11EA78(6, spD6);
 					}
 					continue;
 				}
-				if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->flags & VEHICLE_FLAG_UNDER_BRIDGE) && ((spD6 - spD2) < 0x20) &&
+				if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((spD6 - spD2) < 0x20) &&
 					(func_801081AC_11715C(arg0->unk0, arg0->unk4) == 0)) {
 					if (arg1 == 0) {
 						func_8010FAC8_11EA78(3, 4);
@@ -7919,15 +7919,15 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		return 9;
 	}
 
-	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000) || (arg0->flags & VEHICLE_FLAG_ON_BRIDGE) || (waterLevel >= arg0->unk2)) {
-		if (arg0->flags & VEHICLE_FLAG_HALF_ON_BRIDGE) {
+	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000) || (arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (waterLevel >= arg0->unk2)) {
+		if (arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING) {
 			if (arg1 == 0) {
 				func_8010FAC8_11EA78(2, 2);
 			}
 			continue;
 		}
 
-		if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->flags & VEHICLE_FLAG_UNDER_BRIDGE) && ((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (gridX = func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4), var_f0 = 0.33, gridX != 0)) {
+		if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (gridX = func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4), var_f0 = 0.33, gridX != 0)) {
 			if (arg1 == 0) {
 				func_8010FAC8_11EA78(3, 0x800);
 				func_8010FAC8_11EA78(2, 2);
@@ -7936,14 +7936,14 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		} else {
 
 			if ((spD6 >= spD2) && (sp70 != D_8015EA28)) {
-				if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (((f64) vehicleType->unk36 * var_f0) <= (f64) (spD6 - spD2)) && (arg0->flags & VEHICLE_FLAG_ON_BRIDGE)) {
+				if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (((f64) vehicleType->unk36 * var_f0) <= (f64) (spD6 - spD2)) && (arg0->flags & VEHICLE_FLAG_ON_BUILDING)) {
 					return 6;
 				}
 			}
 
-			if ((spD6 >= spD2) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && ((f64) spD6 <= ((f64) spD2 + ((f64) vehicleType->unk36 * var_f0))) && (arg0->flags & VEHICLE_FLAG_ON_BRIDGE)) {
+			if ((spD6 >= spD2) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && ((f64) spD6 <= ((f64) spD2 + ((f64) vehicleType->unk36 * var_f0))) && (arg0->flags & VEHICLE_FLAG_ON_BUILDING)) {
 			} else {
-				if ((vehicleType->typeFlags & 0x20) && (spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->flags & VEHICLE_FLAG_UNDER_BRIDGE) &&
+				if ((vehicleType->typeFlags & 0x20) && (spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) &&
 					((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4) == 0)) {
 					if (arg1 == 0) {
 						func_8010FAC8_11EA78(3, 4);
@@ -8010,7 +8010,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		} while (gridX--);
 	}
 
-	else if ((! (arg0->flags & VEHICLE_FLAG_AIRBORNE) || ((arg0->typeIndex == 0) && (waterLevel >= arg0->unk2))) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BRIDGE)) {
+	else if ((! (arg0->flags & VEHICLE_FLAG_AIRBORNE) || ((arg0->typeIndex == 0) && (waterLevel >= arg0->unk2))) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) {
 		gridX = 3;
 		xPoint = &D_80159D78[3]; zPoint = &D_80159D98[3];
 		do {
@@ -8048,7 +8048,7 @@ s16 func_8011290C_1218BC(VehicleInstance *arg0) {
 		func_8011DE60_12CE10(1);
 	}
 
-	if ((!(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BRIDGE)) || (arg0->flags & VEHICLE_FLAG_UNDER_BRIDGE)) {
+	if ((!(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) || (arg0->flags & VEHICLE_FLAG_UNDER_BUILDING)) {
 		arg0->unk2A = func_800FA40C_1093BC(arg0, arg0->unk6, type->unk36);
 		arg0->unk28 = func_800FA40C_1093BC(arg0, (s16)(arg0->unk6 - 0x4000), type->unk34);
 		var_v1 = func_800FA7F0_1097A0(arg0, arg0->unkE, type->unk36 + arg0->speed);
@@ -8106,7 +8106,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 				func_800FB468_10A418(vehicle, groundHeight);
 
 				if (buildingIndex != -1) {
-					vehicle->flags |= VEHICLE_FLAG_ON_BRIDGE;
+					vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
 				}
 
 				vehicle->unkE = -spawnData->unk8 + 0x4000;
@@ -8145,7 +8145,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 							func_800FB468_10A418(vehicle, groundHeight);
 
 							if (buildingIndex != -1) {
-								vehicle->flags |= VEHICLE_FLAG_ON_BRIDGE;
+								vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
 							}
 
 							vehicle->unkE = -spawnData->unk8 + 0x4000;
@@ -8262,7 +8262,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 	}
 
 	varA2 = sp4E;
-	if ((arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && (sp4A >= sp4E)) {
+	if ((arg0->flags & VEHICLE_FLAG_ON_BUILDING) && (sp4A >= sp4E)) {
 		varA2 = sp4A;
 	}
 

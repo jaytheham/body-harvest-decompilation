@@ -982,15 +982,15 @@ void func_8007AAEC_89A9C(void)
 			{
 				osSyncPrintf("AIRBORNE ");
 			}
-			if (vehicle->flags & VEHICLE_FLAG_ON_BRIDGE)
+			if (vehicle->flags & VEHICLE_FLAG_ON_BUILDING)
 			{
 				osSyncPrintf("ON BRIDGE ");
 			}
-			if (vehicle->flags & VEHICLE_FLAG_HALF_ON_BRIDGE)
+			if (vehicle->flags & VEHICLE_FLAG_HALF_ON_BUILDING)
 			{
 				osSyncPrintf("HALF ON BRIDGE ");
 			}
-			if (vehicle->flags & VEHICLE_FLAG_UNDER_BRIDGE)
+			if (vehicle->flags & VEHICLE_FLAG_UNDER_BUILDING)
 			{
 				osSyncPrintf("UNDER BRIDGE ");
 			}
