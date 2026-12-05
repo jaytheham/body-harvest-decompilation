@@ -20,8 +20,5 @@ extern Lights1 D_80140C30_14FBE0;
 extern TextAnimationScale D_80140C68_14FC18;
 extern s32 D_80140C84_W;
 extern s32 D_8015FF90[];
-#ifndef NON_MATCHING
-extern u8 D_8016006D;
-#endif
 
 #endif

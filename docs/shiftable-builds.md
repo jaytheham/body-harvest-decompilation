@@ -33,7 +33,6 @@ These do not depend on where anything is linked:
 Build anything that adds, removes or resizes code or data with `.\tools\make.ps1 -NonMatching`. A few variables can only be placed by an offset in a matching build, because C can't reproduce where the original linker put them; in a non-matching build C defines them instead (`#ifdef NON_MATCHING`), and their offsets in `undefined_syms.<version>.txt` are `PROVIDE()`d, so they only apply when no object defines the name:
 
 - `D_801575C8`, `D_801575CC` (F9230.c): they follow a function static that is declared after their first use, and IDO lays out BSS in order of first use.
-- `D_8016006D` (13DA70.c): a second symbol for the static `bonusAlpha` keeps IDO from reusing its address.
 
 ### Tentative definitions
 

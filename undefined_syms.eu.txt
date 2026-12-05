@@ -213,7 +213,6 @@ D_80147C30_156BE0 = D_80147C30_156BE0data; /* 0x80147C60 */
 PROVIDE(D_801575C8 = ALIGN(overlay_gameplay_outside_F9230_c_bss, 0x10) + 0x8); /* 0x801575F8 */
 PROVIDE(D_801575CC = ALIGN(overlay_gameplay_outside_F9230_c_bss, 0x10) + 0xC); /* 0x801575FC */
 CollisionHitRecord = D_8015F9D0;
-PROVIDE(D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED); /* 0x8016009D */
 D_80222A72 = eu_D_80222AA2; /* 0x80222AA2, gameplay_buffers BSS */
 D_80255080 = eu_D_802550B0; /* 0x802550B0, gameplay_buffers BSS */
 D_802566E8 = eu_D_80256718; /* 0x80256718, gameplay_buffers BSS */

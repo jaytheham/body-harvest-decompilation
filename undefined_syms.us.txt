@@ -175,8 +175,6 @@ D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
 D_8003FB28 = audioCmdBuffers + 0x8; /* the three BhAudioTask entries */
 
 
-/* Read view of 13DA70.c's bonusAlpha. Using bonusAlpha directly is one register swap off. */
-PROVIDE(D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED); /* 0x8016006D */
 
 
 /* Array view of 4DC90.c's D_80094950_64E00. */
