@@ -992,9 +992,10 @@ void func_8009EC90_ADC40(s16 arg0, f32 *arg1, f32 *arg2) {
 		*arg2 = -1.0f;
 	}
 	*arg1 = (f32) (((f64) *arg2 * ((f64) (f32) sins(arg0) / 32768.0)) / ((f64) (f32) coss(arg0) / 32768.0));
-	/* AE0E0.c references this literal through the linker symbol. */
-	(void) " ";
 }
+
+/* Blank menu label, also used by AE0E0.c. */
+const char D_801426B8_151668[] = " ";
 
 // AI - Draws a 10-vertex arc sized by vehicleTypes[D_80052B34->unk1A].arcOfFire via func_8009EC90_ADC40 and four gSP1Quadrangle.
 void func_8009EE30_ADDE0(void)

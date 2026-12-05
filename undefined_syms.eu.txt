@@ -374,7 +374,6 @@ cometInteriorModelsRomStart = _comet_interior_modelsSegmentRomStart;
 cometInteriorTexturesRomStart = _comet_interior_texturesSegmentRomStart;
 
 /* Shared blank menu label in AAA70.c rodata. */
-D_801426B8_151668 = D_801426E8_1521C8;
 
 /* RSP and RDP commands take physical RDRAM addresses. */
 graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;

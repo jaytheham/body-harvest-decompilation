@@ -183,8 +183,6 @@ D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
 /* Read view of 13DA70.c's bonusAlpha. Using bonusAlpha directly is one register swap off. */
 D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED; /* 0x8016006D */
 
-/* Shared blank menu label in AAA70.c rodata, used by AE0E0.c. */
-D_801426B8_151668 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8; /* 0x801426B8 */
 
 /* Array view of 4DC90.c's D_80094950_64E00. */
 D_80094950 = D_80094950_64E00; /* 0x80094950 */
