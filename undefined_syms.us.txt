@@ -47,7 +47,7 @@ func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x80070270 */
 D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
 D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
 D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
-D_800FCF50 = overlay_gameplay_inside_bss_800A5860_end + 0x4; /* 0x800FCF50 */
+D_800FCF50 = (overlay_gameplay_inside_bss_800A5860_2_c_bss + 0x2C) + 0x4; /* 0x800FCF50 */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DEE0 */
 
 /* Regional loader asset banks. */
@@ -211,7 +211,6 @@ D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial;
 D_8013BCCC_Vector = D_8013BCCC_14AC7C;
 D_8013BCD4_Vector = D_8013BCD4_14AC84;
 /* Word-array views. */
-D_800DE070_words = D_800DE070;
 D_8004758B = currentControllerStates + 3;
 D_80031420_Options = D_80031408 + 0x18; /* 0x80031420 */
 D_80068084_TextRead = displayWidth;
@@ -235,7 +234,6 @@ D_801465B8_155568 = weaponTable + 0x9D8; /* 0x801465B8 */
 D_80033C6C_3486C_W = D_80033C6C_3486C;
 D_80033C80_34880_W = D_80033C80_34880;
 D_800FCA92_W = interiorMenuPhase;
-frontendSelectedEntry = D_800D74A4;
 D_8013D50C = D_8013D50C_14C4BC;
 D_8013D510 = D_8013D510_14C4C0;
 D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
@@ -376,3 +374,19 @@ tileCullEnabled = D_8014F854 + 0x3;
 D_8015920C = D_801591F8 + 0x14;
 D_80159218 = D_801591F8 + 0x20;
 D_801593EC_Write = D_801593EC;
+
+/* Views inside variables that bss_800A5860.c, bss_800A5860_2.c define. */
+D_800DE070_words = D_800D6460 + 0x7C10;
+D_800E6632 = D_800E6630 + 0x2;
+D_800E6633 = D_800E6630 + 0x3;
+D_800E6A66 = D_800E6A64 + 0x2;
+D_800E6A86 = D_800E6A78 + 0xE;
+D_800E6AC4 = D_800E6A78 + 0x4C;
+D_800E6ACC = D_800E6A78 + 0x54;
+D_800FB6FE = D_800FB6F8 + 0x6;
+D_800FB702 = D_800FB6F8 + 0xA;
+D_800FB782 = D_800FB6F8 + 0x8A;
+D_800FB78E = D_800FB6F8 + 0x96;
+D_800FB79A = D_800FB6F8 + 0xA2;
+D_800FB7A6 = D_800FB6F8 + 0xAE;
+frontendSelectedEntry = D_800D6460 + 0x1044;
