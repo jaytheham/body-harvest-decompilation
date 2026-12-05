@@ -9,59 +9,7 @@
  * the VRAM encoded in its own name (splat derives that from the EU image). */
 D_8002DEE0_2EAE0 = rsp_gfxucode_s; /* 0x8002DF10 */
 audioCmdBuffers = ALIGN(core_53F0_c_bss, 0x10); /* 0x8003FB50 */ /* (US D_8003FB20) */
-D_80052ACA = eu_D_80052AFA; /* 0x80052AFA, core BSS */
-D_80052AD8 = eu_D_80052B08; /* 0x80052B08, core BSS */
-D_80052AD0 = eu_D_80052B00; /* 0x80052B00, core BSS */
-D_80052ACC = eu_D_80052AFC; /* 0x80052AFC, core BSS */
-cpuFramePrepTime = eu_D_80052B68; /* 0x80052B68, core BSS */ /* (US D_80052B38) */
-gfxTaskLatency = eu_D_80052B6C; /* 0x80052B6C, core BSS */ /* (US D_80052B3C) */
-D_80053BF8 = eu_D_80053C28; /* 0x80053C28, core BSS */
-D_80053BFA = eu_D_80053C2A; /* 0x80053C2A, core BSS */
-D_80053BFC = eu_D_80053C2C; /* 0x80053C2C, core BSS */
-D_80053C8C = eu_D_80053CBC; /* 0x80053CBC, core BSS */
-D_8005BB24 = eu_D_8005BB54; /* 0x8005BB54, core BSS */
-D_8005BB28 = eu_D_8005BB58; /* 0x8005BB58, core BSS */
-displayListCursor = eu_D_8005BB5C; /* 0x8005BB5C, core BSS */ /* (US D_8005BB2C) */
-vertexCursor = eu_D_8005BB64; /* 0x8005BB64, core BSS */ /* (US D_8005BB34) */
-D_8005BB3C = eu_D_8005BB6C; /* 0x8005BB6C, core BSS */
-D_8005BB40 = eu_D_8005BB70; /* 0x8005BB70, core BSS */
-D_8005BB48 = eu_D_8005BB78; /* 0x8005BB78, core BSS */
-D_80067388 = eu_D_800673B8; /* 0x800673B8, core BSS */
-D_80067538 = eu_D_80067568; /* 0x80067568, core BSS */
-D_800676E8 = eu_D_80067718; /* 0x80067718, core BSS */
-D_80067898 = eu_D_800678C8; /* 0x800678C8, core BSS */
-D_80067A48 = eu_D_80067A78; /* 0x80067A78, core BSS */
-D_80067DA8 = eu_D_80067DD8; /* 0x80067DD8, core BSS */
-D_80067F58 = eu_D_80067F88; /* 0x80067F88, core BSS */
-D_80067F70 = eu_D_80067FA0; /* 0x80067FA0, core BSS */
-D_80067FEC = eu_D_8006801C; /* 0x8006801C, core BSS */
-D_80067FF0 = eu_D_80068020; /* 0x80068020, core BSS */
-D_80068030 = eu_D_80068060; /* 0x80068060, core BSS */
-D_80068034 = eu_D_80068064; /* 0x80068064, core BSS */
-D_80068038 = eu_D_80068068; /* 0x80068068, core BSS */
-D_80068040 = eu_D_80068070; /* 0x80068070, core BSS */
-D_80068078 = eu_D_800680A8; /* 0x800680A8, core BSS */
-D_8006807C = eu_D_800680AC; /* 0x800680AC, core BSS */
-D_80068080 = eu_D_800680B0; /* 0x800680B0, core BSS */
-displayWidth = eu_D_800680B4; /* 0x800680B4, core BSS */ /* (US D_80068084) */
 D_80068084_TextRead = displayWidth;
-screenHeight = eu_D_800680B8; /* 0x800680B8, core BSS */ /* (US D_80068088) */
-videoInterfaceXScale = eu_D_800680BC; /* 0x800680BC, core BSS */
-videoInterfaceYScale = eu_D_800680C0; /* 0x800680C0, core BSS */
-D_80068094 = eu_D_800680C4; /* 0x800680C4, core BSS */
-D_80068098 = eu_D_800680C8; /* 0x800680C8, core BSS */
-D_8006809C = eu_D_800680CC; /* 0x800680CC, core BSS */
-scheduler = eu_D_800680D0; /* 0x800680D0, core BSS */ /* (US D_800680A0) */
-D_8006A330 = eu_D_8006A360; /* 0x8006A360, core BSS */
-D_8006A7E0 = eu_D_8006A810; /* 0x8006A810, core BSS */
-D_8006A8A8 = eu_D_8006A8D8; /* 0x8006A8D8, core BSS */
-D_8006A8B0 = eu_D_8006A8E0; /* 0x8006A8E0, core BSS */
-D_8006A8C8 = eu_D_8006A8F8; /* 0x8006A8F8, core BSS */
-D_8006A8D0 = eu_D_8006A900; /* 0x8006A900, core BSS */
-D_8006A8E8 = eu_D_8006A918; /* 0x8006A918, core BSS */
-D_8006A8F0 = eu_D_8006A920; /* 0x8006A920, core BSS */
-D_8006A908 = eu_D_8006A938; /* 0x8006A938, core BSS */
-D_8006A940 = eu_D_8006A970; /* 0x8006A970, core BSS */
 D_80160300 = eu_D_80160330; /* 0x80160330, gameplay_buffers BSS */
 D_80160B00 = eu_D_80160B30; /* 0x80160B30, gameplay_buffers BSS */
 D_80161700 = eu_D_80161730; /* 0x80161730, gameplay_buffers BSS */
@@ -70,48 +18,15 @@ D_801CE710 = eu_D_801CE740; /* 0x801CE740, gameplay_buffers BSS */
 D_80267080 = eu_D_802670C0; /* 0x802670C0, gameplay_buffers BSS */
 D_802B2080 = eu_D_802B20C0; /* 0x802B20C0, gameplay_buffers BSS */
 FrameBufferB = eu_D_8028C8C0; /* 0x8028C8C0, gameplay_buffers BSS */
-currentLevel = eu_D_80047FC0; /* 0x80047FC0, core BSS */
 func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x800702A0 */
-gameplayMode = eu_D_80052B0C; /* 0x80052B0C, core BSS */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DF10 */
 rspbootTextStart = rsp_rspboot_s; /* 0x8002DE40 */
-__osSiAccessQueue = eu_D_8005BB38; /* 0x8005BB38, core BSS */
 osViModeTable = libultra_vidata_data__s; /* 0x80035660 */
-siacs_bss_0000 = eu_D_8005BB30; /* 0x8005BB30, core BSS */
-D_8005BB20 = eu_D_8005BB50; /* 0x8005BB50, core BSS */
-D_8005BB30 = eu_D_8005BB60; /* 0x8005BB60, core BSS */
-matrixCursor = eu_D_8005BB68; /* 0x8005BB68, core BSS */ /* (US D_8005BB38) */
-D_8005BB50 = eu_D_8005BB80; /* 0x8005BB80, core BSS */
-D_8005BF58 = eu_D_8005BF88; /* 0x8005BF88, core BSS */
-D_8005C760 = eu_D_8005C790; /* 0x8005C790, core BSS */
-D_8005CF68 = eu_D_8005CF98; /* 0x8005CF98, core BSS */
-D_80064F70 = eu_D_80064FA0; /* 0x80064FA0, core BSS */
-D_80065F78 = eu_D_80065FA8; /* 0x80065FA8, core BSS */
-D_80066780 = eu_D_800667B0; /* 0x800667B0, core BSS */
-D_80067F88 = eu_D_80067FB8; /* 0x80067FB8, core BSS */
-D_80067FA0 = eu_D_80067FD0; /* 0x80067FD0, core BSS */
-D_80067FB8 = eu_D_80067FE8; /* 0x80067FE8, core BSS */
-D_80067FD0 = eu_D_80068000; /* 0x80068000, core BSS */
-D_80067FE8 = eu_D_80068018; /* 0x80068018, core BSS */
-D_80068060 = eu_D_80068090; /* 0x80068090, core BSS */
-D_80068328 = eu_D_80068358; /* 0x80068358, core BSS */
-D_8006A920 = eu_D_8006A950; /* 0x8006A950, core BSS */
 
 /* core/12C80 (shared C): NA-named externs at their EU addresses, derived from the
    NA object relocations against both baseroms. */
 D_80033C6C_3486C_W = D_80033C6C_3486C;
 D_80033C80_34880_W = D_80033C80_34880;
-D_80047954 = eu_D_80047984; /* 0x80047984, core BSS */
-D_80047958 = eu_D_80047988; /* 0x80047988, core BSS */
-D_8004795C = eu_D_8004798C; /* 0x8004798C, core BSS */
-D_8004801C = eu_D_8004804C; /* 0x8004804C, core BSS */
-D_80048020 = eu_D_80048050; /* 0x80048050, core BSS */
-D_8004DCC0 = eu_D_8004DCF0; /* 0x8004DCF0, core BSS */
-D_80052B34 = eu_D_80052B64; /* 0x80052B64, core BSS */
-D_8006AA80 = eu_D_8006AAB0; /* 0x8006AAB0, core BSS */
-D_8006AA84 = eu_D_8006AAB4; /* 0x8006AAB4, core BSS */
-D_8006AA88 = eu_D_8006AAB8; /* 0x8006AAB8, core BSS */
-D_8006AAD0 = eu_D_8006AB00; /* 0x8006AB00, core BSS */
 D_80165710 = eu_D_80165740; /* 0x80165740, gameplay_buffers BSS */
 alSeqpPlay = func_80021FE0_22BE0; /* 0x80021FE0 */
 alSeqpSetBank = func_80021460_22060; /* 0x80021460 */
@@ -119,19 +34,9 @@ alSeqpSetChlVol = func_800223A0_22FA0; /* 0x800223A0 */
 alSeqpSetSeq = func_80021F60_22B60; /* 0x80021F60 */
 alSeqpSetVol = func_80021FA0_22BA0; /* 0x80021FA0 */
 alSeqpStop = func_800222D0_22ED0; /* 0x800222D0 */
-currentControllerStates = eu_D_800475B8; /* 0x800475B8, core BSS */
 vehicleTypes = eu_D_80257A30; /* 0x80257A30, gameplay_buffers BSS */
 
 /* core/loader (shared C): NA-named externs at their EU addresses, derived the same way. */
-D_80047F93 = eu_D_80047FC3; /* 0x80047FC3, core BSS */
-D_800522C0 = eu_D_800522F0; /* 0x800522F0, core BSS */
-D_80052560 = eu_D_80052590; /* 0x80052590, core BSS */
-unpackedSize = eu_D_8006AA90; /* 0x8006AA90, core BSS */ /* (US D_8006AA60) */
-D_8006AA64 = eu_D_8006AA94; /* 0x8006AA94, core BSS */
-D_8006AA68 = eu_D_8006AA98; /* 0x8006AA98, core BSS */
-D_8006AA6C = eu_D_8006AA9C; /* 0x8006AA9C, core BSS */
-D_8006AA70 = eu_D_8006AAA0; /* 0x8006AAA0, core BSS */
-D_8006AA74 = eu_D_8006AAA4; /* 0x8006AAA4, core BSS */
 D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DE20 */
 D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x80091170 */
 D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5750 */
@@ -166,27 +71,13 @@ D_80265880 = eu_D_802658B0; /* 0x802658B0, gameplay_buffers BSS */
 D_802CA8D0 = eu_D_802CA910; /* 0x802CA910, gameplay_buffers BSS */
 D_802D48D0 = eu_D_802D4910; /* 0x802D4910, gameplay_buffers BSS */
 alienTypes = eu_D_802566B0; /* 0x802566B0, gameplay_buffers BSS */
-buildingInstances = eu_D_80050B08; /* 0x80050B08, core BSS */
 buildingTypes = eu_D_802590C0; /* 0x802590C0, gameplay_buffers BSS */
 
 /* core/E830 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. D_80267080 is pinned above. */
-D_80059CD0 = eu_D_80059D00; /* 0x80059D00, core BSS */
-effectOffsetX = eu_D_80059D02; /* 0x80059D02, core BSS */ /* (US D_80059CD2) */
-effectOffsetY = eu_D_80059D04; /* 0x80059D04, core BSS */ /* (US D_80059CD4) */
-D_80059CD6 = eu_D_80059D06; /* 0x80059D06, core BSS */
-D_80059CD8 = eu_D_80059D08; /* 0x80059D08, core BSS */
-D_80059CDC = eu_D_80059D0C; /* 0x80059D0C, core BSS */
-D_80059CE0 = eu_D_80059D10; /* 0x80059D10, core BSS */
-D_8005BAE8 = eu_D_8005BB18; /* 0x8005BB18, core BSS */
-D_8005BAEC = eu_D_8005BB1C; /* 0x8005BB1C, core BSS */
-gameTime = eu_D_8005BB20; /* 0x8005BB20, core BSS */ /* (US D_8005BAF0) */
 
 /* core/17EE0 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. */
-D_8004802C = eu_D_8004805C; /* 0x8004805C, core BSS */
-gameInfoFlags = eu_D_80052AFD; /* 0x80052AFD, core BSS */ /* (US D_80052ACD) */
-D_8004771A = eu_D_8004774A; /* 0x8004774A, core BSS */
 D_801FE810 = eu_D_801FE840; /* 0x801FE840, gameplay_buffers BSS */
 D_80265A80 = eu_D_80265AB0; /* 0x80265AB0, gameplay_buffers BSS */
 D_80266E80 = eu_D_80266EB0; /* 0x80266EB0, gameplay_buffers BSS */
@@ -196,31 +87,6 @@ D_80266E80 = eu_D_80266EB0; /* 0x80266EB0, gameplay_buffers BSS */
 
 /* core/AD60 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. */
-D_80052B60 = eu_D_80052B90; /* 0x80052B90, core BSS */
-D_80052BA0 = eu_D_80052BD0; /* 0x80052BD0, core BSS */
-D_80052BE0 = eu_D_80052C10; /* 0x80052C10, core BSS */
-D_80053BE0 = eu_D_80053C10; /* 0x80053C10, core BSS */
-D_80053BE2 = eu_D_80053C12; /* 0x80053C12, core BSS */
-D_80053BE4 = eu_D_80053C14; /* 0x80053C14, core BSS */
-D_80053BE8 = eu_D_80053C18; /* 0x80053C18, core BSS */
-D_80053BEC = eu_D_80053C1C; /* 0x80053C1C, core BSS */
-D_80053BF0 = eu_D_80053C20; /* 0x80053C20, core BSS */
-D_80053BF2 = eu_D_80053C22; /* 0x80053C22, core BSS */
-D_80053BF4 = eu_D_80053C24; /* 0x80053C24, core BSS */
-D_80053BF6 = eu_D_80053C26; /* 0x80053C26, core BSS */
-D_80053BFE = eu_D_80053C2E; /* 0x80053C2E, core BSS */
-D_80053C80 = eu_D_80053CB0; /* 0x80053CB0, core BSS */
-D_80053C82 = eu_D_80053CB2; /* 0x80053CB2, core BSS */
-D_80053C84 = eu_D_80053CB4; /* 0x80053CB4, core BSS */
-D_80053C86 = eu_D_80053CB6; /* 0x80053CB6, core BSS */
-D_80053C88 = eu_D_80053CB8; /* 0x80053CB8, core BSS */
-D_80053C90 = eu_D_80053CC0; /* 0x80053CC0, core BSS */
-D_80053C92 = eu_D_80053CC2; /* 0x80053CC2, core BSS */
-D_80053C94 = eu_D_80053CC4; /* 0x80053CC4, core BSS */
-D_80053C96 = eu_D_80053CC6; /* 0x80053CC6, core BSS */
-D_80053C98 = eu_D_80053CC8; /* 0x80053CC8, core BSS */
-D_80054668 = eu_D_80054698; /* 0x80054698, core BSS */
-D_80054680 = eu_D_800546B0; /* 0x800546B0, core BSS */
 
 /* core/AD60 (shared C): EU labels of the file's own data, still named by the EU assembly of its
    GLOBAL_ASM functions now that the shared object owns the data. */
@@ -230,66 +96,6 @@ D_80054680 = eu_D_800546B0; /* 0x800546B0, core BSS */
 D_8002F310_2FF10 = rsp_audioucode_s; /* 0x8002F340 */
 D_8003FB28 = ALIGN(core_53F0_c_bss, 0x10) + 0x8; /* 0x8003FB58 */
 D_8003FB38 = ALIGN(core_53F0_c_bss, 0x10) + 0x18; /* 0x8003FB68 */
-D_8003FCE8 = eu_D_8003FD18; /* 0x8003FD18, core BSS */
-D_8003FD00 = eu_D_8003FD30; /* 0x8003FD30, core BSS */
-D_8003FD20 = eu_D_8003FD50; /* 0x8003FD50, core BSS */
-D_8003FD38 = eu_D_8003FD68; /* 0x8003FD68, core BSS */
-D_8003FD58 = eu_D_8003FD88; /* 0x8003FD88, core BSS */
-D_80042DA8 = eu_D_80042DD8; /* 0x80042DD8, core BSS */
-D_80042DB8 = eu_D_80042DE8; /* 0x80042DE8, core BSS */
-D_80042DCC = eu_D_80042DFC; /* 0x80042DFC, core BSS */
-D_800431A0 = eu_D_800431D0; /* 0x800431D0, core BSS */
-D_800431A4 = eu_D_800431D4; /* 0x800431D4, core BSS */
-audioBufferCursor = eu_D_800431D8; /* 0x800431D8, core BSS */ /* (US D_800431A8) */
-D_800431AC = eu_D_800431DC; /* 0x800431DC, core BSS */
-D_800431B4 = eu_D_800431E4; /* 0x800431E4, core BSS */
-saveFileBuffer = eu_D_800431F0; /* 0x800431F0, core BSS */ /* (US D_800431C0) */
-D_800431C8 = eu_D_800431F8; /* 0x800431F8, core BSS */
-D_80043243 = eu_D_80043273; /* 0x80043273, core BSS */
-D_8004337D = eu_D_800433AD; /* 0x800433AD, core BSS */
-__additional_scanline = eu_D_800433B0; /* 0x800433B0, core BSS */
-motorMesgQueue = eu_D_800433B8; /* 0x800433B8, core BSS */ /* (US D_80043388) */
-D_800433A0 = eu_D_800433D0; /* 0x800433D0, core BSS */
-D_800433A4 = eu_D_800433D4; /* 0x800433D4, core BSS */
-D_800433A8 = eu_D_800433D8; /* 0x800433D8, core BSS */
-D_800433C0 = eu_D_800433F0; /* 0x800433F0, core BSS */
-D_800433C8 = eu_D_800433F8; /* 0x800433F8, core BSS */
-D_80047578 = eu_D_800475A8; /* 0x800475A8, core BSS */
-D_80047584 = eu_D_800475B4; /* 0x800475B4, core BSS */
-D_800475B8 = eu_D_800475E8; /* 0x800475E8, core BSS */
-D_800475D0 = eu_D_80047600; /* 0x80047600, core BSS */
-controllerButtonStates = eu_D_80047608; /* 0x80047608, core BSS */ /* (US D_800475D8) */
-previousControllerButtonStates = eu_D_80047610; /* 0x80047610, core BSS */
-D_800475E8 = eu_D_80047618; /* 0x80047618, core BSS */
-D_800475EC = eu_D_8004761C; /* 0x8004761C, core BSS */
-D_800475F0 = eu_D_80047620; /* 0x80047620, core BSS */
-D_800475F4 = eu_D_80047624; /* 0x80047624, core BSS */
-D_800475F8 = eu_D_80047628; /* 0x80047628, core BSS */
-D_800475FC = eu_D_8004762C; /* 0x8004762C, core BSS */
-D_80047600 = eu_D_80047630; /* 0x80047630, core BSS */
-D_80047604 = eu_D_80047634; /* 0x80047634, core BSS */
-D_80047608 = eu_D_80047638; /* 0x80047638, core BSS */
-D_80047610 = eu_D_80047640; /* 0x80047640, core BSS */
-D_80047678 = eu_D_800476A8; /* 0x800476A8, core BSS */
-D_8004767C = eu_D_800476AC; /* 0x800476AC, core BSS */
-D_80047680 = eu_D_800476B0; /* 0x800476B0, core BSS */
-D_80047684 = eu_D_800476B4; /* 0x800476B4, core BSS */
-D_80047688 = eu_D_800476B8; /* 0x800476B8, core BSS */
-D_8004768C = eu_D_800476BC; /* 0x800476BC, core BSS */
-D_80047690 = eu_D_800476C0; /* 0x800476C0, core BSS */
-D_80047694 = eu_D_800476C4; /* 0x800476C4, core BSS */
-D_80047698 = eu_D_800476C8; /* 0x800476C8, core BSS */
-__osActiveQueue2 = eu_D_800476CC; /* 0x800476CC, core BSS */
-D_800476A0 = eu_D_800476D0; /* 0x800476D0, core BSS */
-D_800476A2 = eu_D_800476D2; /* 0x800476D2, core BSS */
-D_800476A4 = eu_D_800476D4; /* 0x800476D4, core BSS */
-D_800476A8 = eu_D_800476D8; /* 0x800476D8, core BSS */
-D_800476AC = eu_D_800476DC; /* 0x800476DC, core BSS */
-D_800476B0 = eu_D_800476E0; /* 0x800476E0, core BSS */
-D_800476C0 = eu_D_800476F0; /* 0x800476F0, core BSS */
-currentSaveFileIndex = eu_D_80047FB4; /* 0x80047FB4, core BSS */
-D_80047FB8 = eu_D_80047FE8; /* 0x80047FE8, core BSS */
-showDemoText = eu_D_80048064; /* 0x80048064, core BSS */
 
 /* core/1050 (shared C): EU labels of the file's own data, still named by the EU assembly of its
    GLOBAL_ASM functions and of other EU files now that the shared object owns the data. */
@@ -297,49 +103,6 @@ showDemoText = eu_D_80048064; /* 0x80048064, core BSS */
 /* core/53F0 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. */
 osClockRate = libultra_parameters_data_data__s; /* 0x80035640 */
-D_80047720 = eu_D_80047750; /* 0x80047750, core BSS */
-D_8004772C = eu_D_8004775C; /* 0x8004775C, core BSS */
-D_80047730 = eu_D_80047760; /* 0x80047760, core BSS */
-D_80047734 = eu_D_80047764; /* 0x80047764, core BSS */
-D_80047738 = eu_D_80047768; /* 0x80047768, core BSS */
-D_80047739 = eu_D_80047769; /* 0x80047769, core BSS */
-D_8004773A = eu_D_8004776A; /* 0x8004776A, core BSS */
-D_8004773C = eu_D_8004776C; /* 0x8004776C, core BSS */
-D_80047740 = eu_D_80047770; /* 0x80047770, core BSS */
-D_80047748 = eu_D_80047778; /* 0x80047778, core BSS */
-D_8004794E = eu_D_8004797E; /* 0x8004797E, core BSS */
-D_80047964 = eu_D_80047994; /* 0x80047994, core BSS */
-D_80047970 = eu_D_800479A0; /* 0x800479A0, core BSS */
-D_80047D40 = eu_D_80047D70; /* 0x80047D70, core BSS */
-D_80047F40 = eu_D_80047F70; /* 0x80047F70, core BSS */
-D_80047F60 = eu_D_80047F90; /* 0x80047F90, core BSS */
-D_80047F7E = eu_D_80047FAE; /* 0x80047FAE, core BSS */
-currentShieldWallIndex = eu_D_80047FC4; /* 0x80047FC4, core BSS */ /* (US D_80047F94) */
-beaconsDeployed = eu_D_80047FC8; /* 0x80047FC8, core BSS */ /* (US D_80047F98) */
-D_80047F9C = eu_D_80047FCC; /* 0x80047FCC, core BSS */
-D_80048028 = eu_D_80048058; /* 0x80048058, core BSS */
-D_80048030 = eu_D_80048060; /* 0x80048060, core BSS */
-D_80048038 = eu_D_80048068; /* 0x80048068, core BSS */
-weaponSlots = eu_D_80048168; /* 0x80048168, core BSS */
-D_8004816A = eu_D_8004819A; /* 0x8004819A, core BSS */
-D_8004D150 = eu_D_8004D180; /* 0x8004D180, core BSS */
-missionCompleteSet = eu_D_8004D184; /* 0x8004D184, core BSS */ /* (US D_8004D154) */
-missionFailSet = eu_D_8004D188; /* 0x8004D188, core BSS */ /* (US D_8004D158) */
-D_8004D1C8 = eu_D_8004D1F8; /* 0x8004D1F8, core BSS */
-D_8004D348 = eu_D_8004D378; /* 0x8004D378, core BSS */
-D_8004DC48 = eu_D_8004DC78; /* 0x8004DC78, core BSS */
-D_8004DC50 = eu_D_8004DC80; /* 0x8004DC80, core BSS */
-D_8004DC5C = eu_D_8004DC8C; /* 0x8004DC8C, core BSS */
-callbackFunctions = eu_D_8004DC98; /* 0x8004DC98, core BSS */ /* (US D_8004DC68) */
-D_8004DC74 = eu_D_8004DCA4; /* 0x8004DCA4, core BSS */
-D_80052554 = eu_D_80052584; /* 0x80052584, core BSS */
-D_80052A90 = eu_D_80052AC0; /* 0x80052AC0, core BSS */
-terrainHeightmap = eu_D_80052AC4; /* 0x80052AC4, core BSS */ /* (US D_80052A94) */
-D_80052A98 = eu_D_80052AC8; /* 0x80052AC8, core BSS */
-transitionRequest = eu_D_80052AF8; /* 0x80052AF8, core BSS */ /* (US D_80052AC8) */
-D_80052AD4 = eu_D_80052B04; /* 0x80052B04, core BSS */
-D_80052B2C = eu_D_80052B5C; /* 0x80052B5C, core BSS */
-D_8005BB4C = eu_D_8005BB7C; /* 0x8005BB7C, core BSS */
 D_8021F250 = eu_D_8021F280; /* 0x8021F280, gameplay_buffers BSS */
 D_802D48CF = eu_D_802D490F; /* 0x802D490F, gameplay_buffers BSS */
 D_802D4AD0 = eu_D_802D4B10; /* 0x802D4B10, gameplay_buffers BSS */
@@ -350,19 +113,6 @@ D_802D4AD0 = eu_D_802D4B10; /* 0x802D4B10, gameplay_buffers BSS */
 /* Names that the NA symbol files gained for the functions matched in src/core since this port began:
    the NA name at its EU address (NA + 0x30 in the core), or an alias of a name that is already here. */
 D_800476C8_words = D_800476C8;
-D_800476C8 = eu_D_800476F8; /* 0x800476F8, core BSS */
-D_800476F0 = eu_D_80047720; /* 0x80047720, core BSS */
-D_80047708 = eu_D_80047738; /* 0x80047738, core BSS */
-D_8004D180 = eu_D_8004D1B0; /* 0x8004D1B0, core BSS */
-D_8004D1B0 = eu_D_8004D1E0; /* 0x8004D1E0, core BSS */
-D_8004D160 = eu_D_8004D190; /* 0x8004D190, core BSS */
-D_8004D161 = eu_D_8004D191; /* 0x8004D191, core BSS */
-D_8004D1C0 = eu_D_8004D1F0; /* 0x8004D1F0, core BSS */
-D_8004D350 = eu_D_8004D380; /* 0x8004D380, core BSS */
-D_8004DC40 = eu_D_8004DC70; /* 0x8004DC70, core BSS */
-D_8004DC60 = eu_D_8004DC90; /* 0x8004DC90, core BSS */
-alienInstances = eu_D_800481C8; /* 0x800481C8, core BSS */
-vehicleInstances = eu_D_8004DD00; /* 0x8004DD00, core BSS */
 
 /* overlay_gameplay/frontend/52690 (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing
    the NTSC functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
@@ -430,13 +180,6 @@ D_800E1D6C = eu_D_800E28CC; /* 0x800E28CC, overlay_gameplay_frontend BSS */
 
 /* overlay_level/greece (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_8004D1B9 = D_8004D1E9; /* 0x8004D1E9, core BSS */
-D_8004DC58 = D_8004DC88; /* 0x8004DC88, core BSS */
-D_8004DCAC = D_8004DCDC; /* 0x8004DCDC, core BSS */
-D_8004DCB0 = D_8004DCE0; /* 0x8004DCE0, core BSS */
-D_8004DCB4 = D_8004DCE4; /* 0x8004DCE4, core BSS */
-D_8004DCB8 = D_8004DCE8; /* 0x8004DCE8, core BSS */
-D_80052A8C = D_80052ABC; /* 0x80052ABC, core BSS */
 D_801493E0 = eu_D_80149410; /* 0x80149410, overlay_gameplay_outside BSS */
 D_8014D182 = D_8014D1B2; /* 0x8014D1B2, overlay_gameplay_outside BSS */
 D_8014DD50 = eu_D_8014DD80; /* 0x8014DD80, overlay_gameplay_outside BSS */
@@ -470,7 +213,6 @@ greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE4AA */ /*
 
 /* overlay_level/java (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
 effectUnits = eu_D_80154348; /* 0x80154348, overlay_gameplay_outside BSS */ /* (US D_80154318) */
 D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
 D_801591C4 = eu_D_801591F4; /* 0x801591F4, overlay_gameplay_outside BSS */
@@ -484,25 +226,11 @@ D_802E0FBA = overlay_level_java_data_bin + 0xA; /* 0x802E0FFA */
 
 /* overlay_level/america (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
-D_80047712 = D_80047742; /* 0x80047742, core BSS */
-D_80047714 = eu_D_80047744; /* 0x80047744, core BSS */
-D_8004816C = D_8004819C; /* 0x8004819C, core BSS */
-D_8004D1B2 = D_8004D1E2; /* 0x8004D1E2, core BSS */
-D_80052B40 = D_80052B70; /* 0x80052B70, core BSS */
-D_80052B48 = D_80052B78; /* 0x80052B78, core BSS */
-D_80052B50 = D_80052B80; /* 0x80052B80, core BSS */
 D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
 D_80256DEC = eu_D_80256E1C; /* 0x80256E1C, gameplay_buffers BSS */
 
 /* overlay_level/comet (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_800481BD = D_800481ED; /* 0x800481ED, core BSS */
-D_80051458 = D_80051488; /* 0x80051488, core BSS */
-D_800521F0 = D_80052220; /* 0x80052220, core BSS */
-D_8005254C = D_8005257C; /* 0x8005257C, core BSS */
-D_80052B40 = D_80052B70; /* 0x80052B70, core BSS */
-D_80052B50 = D_80052B80; /* 0x80052B80, core BSS */
 D_8014D17C = eu_D_8014D1AC; /* 0x8014D1AC, overlay_gameplay_outside BSS */
 D_8014D17E = eu_D_8014D1AE; /* 0x8014D1AE, overlay_gameplay_outside BSS */
 D_8014ED46 = eu_D_8014ED76; /* 0x8014ED76, overlay_gameplay_outside BSS */
@@ -539,13 +267,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7CAC */
 
 /* overlay_level/siberia (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
-D_80047743 = eu_D_80047773; /* 0x80047773, core BSS */
-D_80047744 = eu_D_80047774; /* 0x80047774, core BSS */
-D_80047745 = eu_D_80047775; /* 0x80047775, core BSS */
-D_8004D1B1 = D_8004D1E1; /* 0x8004D1E1, core BSS */
-D_8004D1B2 = D_8004D1E2; /* 0x8004D1E2, core BSS */
-D_8004E798 = D_8004E7C8; /* 0x8004E7C8, core BSS */
 D_8014D17C = eu_D_8014D1AC; /* 0x8014D1AC, overlay_gameplay_outside BSS */
 D_8014D17E = eu_D_8014D1AE; /* 0x8014D1AE, overlay_gameplay_outside BSS */
 D_8014D408 = eu_D_8014D438; /* 0x8014D438, overlay_gameplay_outside BSS */
@@ -561,19 +282,6 @@ siberiaWarriorsRemaining = overlay_level_siberia_data_bin + 0x0; /* 0x802E3140 *
 
 /* overlay_gameplay_inside (shared C): the NTSC names the files use, at their PAL addresses (derived by pairing the NTSC functions with
    their PAL stubs instruction by instruction; the files' own functions are not listed). */
-D_8004758A = eu_D_800475BA; /* 0x800475BA */
-D_8004758B = eu_D_800475BA + 0x1; /* 0x800475BB */
-D_80047716 = D_80047746; /* 0x80047746, core BSS */
-D_8004771C = eu_D_8004774C; /* 0x8004774C, core BSS */
-D_80047948 = D_80047978; /* 0x80047978, core BSS */
-D_8004794A = D_8004797A; /* 0x8004797A, core BSS */
-D_80047B70 = eu_D_80047BA0; /* 0x80047BA0, core BSS */
-D_80047F80 = D_80047FB0; /* 0x80047FB0, core BSS */
-D_80048026 = eu_D_80048056; /* 0x80048056, core BSS */
-D_80050AD4 = D_80050B04; /* 0x80050B04, core BSS */
-D_80052540 = eu_D_80052570; /* 0x80052570, core BSS */
-buildingInteriorToLoadId = D_80052578; /* 0x80052578, core BSS */
-D_80052550 = D_80052580; /* 0x80052580, core BSS */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E908 */
 D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E90C */
 D_800D6460 = eu_D_800D6490; /* 0x800D6490, overlay_gameplay_inside BSS */
@@ -778,65 +486,6 @@ guMtxXFML = func_80022FC0_23BC0; /* 0x80022FC0 */
 D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial; /* 0x8003E12C */
 D_8003E290_3EE90 = D_8003E290_3EE90_initial; /* 0x8003E2C0 */
 D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial; /* 0x8003E3D0 */
-D_8004771E = D_8004774E; /* 0x8004774E, core BSS */
-D_80047722 = D_80047752; /* 0x80047752, core BSS */
-D_80047724 = D_80047754; /* 0x80047754, core BSS */
-D_80047726 = D_80047756; /* 0x80047756, core BSS */
-D_80047728 = D_80047758; /* 0x80047758, core BSS */
-D_8004794C = D_8004797C; /* 0x8004797C, core BSS */
-cameraViewYaw = D_80047980; /* 0x80047980, core BSS */ /* (US D_80047950) */
-D_80047960 = eu_D_80047990; /* 0x80047990, core BSS */
-D_80047968 = D_80047998; /* 0x80047998, core BSS */
-D_80047F97 = D_80047FC7; /* 0x80047FC7, core BSS */
-D_80047FA0 = eu_D_80047FD0; /* 0x80047FD0, core BSS */
-D_80048025 = D_80048055; /* 0x80048055, core BSS */
-D_80048140 = eu_D_80048170; /* 0x80048170, core BSS */
-D_80048156 = D_80048186; /* 0x80048186, core BSS */
-D_8004815C = eu_D_8004818C; /* 0x8004818C, core BSS */
-D_8004815E = eu_D_8004818E; /* 0x8004818E, core BSS */
-D_80048160 = eu_D_80048190; /* 0x80048190, core BSS */
-D_80048162 = eu_D_80048192; /* 0x80048192, core BSS */
-D_80048168 = D_80048198; /* 0x80048198, core BSS */
-D_8004816E = D_8004819E; /* 0x8004819E, core BSS */
-D_80048170 = D_800481A0; /* 0x800481A0, core BSS */
-D_80048172 = D_800481A2; /* 0x800481A2, core BSS */
-D_80048174 = D_800481A4; /* 0x800481A4, core BSS */
-D_80048176 = eu_D_800481A6; /* 0x800481A6, core BSS */
-D_80048178 = eu_D_800481A8; /* 0x800481A8, core BSS */
-D_8004817C = D_800481AC; /* 0x800481AC, core BSS */
-D_80048180 = D_800481B0; /* 0x800481B0, core BSS */
-D_80048184 = D_800481B4; /* 0x800481B4, core BSS */
-D_80048188 = D_800481B8; /* 0x800481B8, core BSS */
-D_8004818C = eu_D_800481BC; /* 0x800481BC, core BSS */
-D_80048190 = D_800481C0; /* 0x800481C0, core BSS */
-D_80048194 = eu_D_800481C4; /* 0x800481C4, core BSS */
-D_8004D148 = D_8004D178; /* 0x8004D178, core BSS */
-D_8004D14C = D_8004D17C; /* 0x8004D17C, core BSS */
-D_8004D15C = D_8004D18C; /* 0x8004D18C, core BSS */
-D_8004D342 = D_8004D372; /* 0x8004D372, core BSS */
-D_8004DC5E = eu_D_8004DC8E; /* 0x8004DC8E, core BSS */
-D_8004DCA8 = D_8004DCD8; /* 0x8004DCD8, core BSS */
-D_8004DCBC = eu_D_8004DCEC; /* 0x8004DCEC, core BSS */
-D_8004DCC4 = D_8004DCF4; /* 0x8004DCF4, core BSS */
-D_8004DCC8 = D_8004DCF8; /* 0x8004DCF8, core BSS */
-D_80050AD0 = D_80050B00; /* 0x80050B00, core BSS */
-D_80052542 = D_80052572; /* 0x80052572, core BSS */
-D_80052543 = D_80052573; /* 0x80052573, core BSS */
-D_80052544 = D_80052574; /* 0x80052574, core BSS */
-D_80052546 = D_80052576; /* 0x80052576, core BSS */
-D_80052547 = D_80052577; /* 0x80052577, core BSS */
-D_80052558 = D_80052588; /* 0x80052588, core BSS */
-D_80052A88 = D_80052AB8; /* 0x80052AB8, core BSS */
-D_80052A8E = D_80052ABE; /* 0x80052ABE, core BSS */
-D_80052ACB = D_80052AFB; /* 0x80052AFB, core BSS */
-D_80052AE0 = D_80052B10; /* 0x80052B10, core BSS */
-D_80052AE8 = eu_D_80052B18; /* 0x80052B18, core BSS */
-D_80052B1C = D_80052B4C; /* 0x80052B4C, core BSS */
-D_80052B20 = eu_D_80052B50; /* 0x80052B50, core BSS */
-D_80052B42 = D_80052B72; /* 0x80052B72, core BSS */
-D_80052B44 = D_80052B74; /* 0x80052B74, core BSS */
-D_80052B4A = D_80052B7A; /* 0x80052B7A, core BSS */
-D_80052B58 = D_80052B88; /* 0x80052B88, core BSS */
 debugCameraDistanceX = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceY = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
 debugCameraDistanceZ = overlay_gameplay_outside_F7870_empty_c + 0x8; /* 0x8013E468 */
@@ -1360,7 +1009,6 @@ D_80153BB8 = eu_D_80153BE8; /* 0x80153BE8, overlay_gameplay_outside BSS */
    functions with their PAL stubs instruction by instruction); the PAL read-only data is its own object. */
 D_040AAE40 = 0x040AAE40;
 D_040B1A40 = 0x040ADE40;
-D_80052B18 = eu_D_80052B48; /* 0x80052B48, core BSS */
 D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
 D_800949D4 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
 D_800AE8FC_7EDAC = ALIGN(overlay_gameplay_frontend_4DC90_c_rodata, 0x4) + 0x1C; /* 0x800AF45C */
@@ -1469,8 +1117,6 @@ D_80052B48_Reset = D_80052B48;
 D_040A6650 = 0x040A6650;
 D_040A8F70 = 0x040A8F70;
 
-D_80047FA8 = eu_D_80047FD8; /* 0x80047FD8, core BSS */
-D_80047FAE_NameEnd = eu_D_80047FDE; /* 0x80047FDE, core BSS */
 
 D_80031420_Options = D_80031420; /* 0x80031450 */
 
@@ -1478,7 +1124,6 @@ D_800D6D88 = eu_D_800D78E8; /* 0x800D78E8, overlay_gameplay_frontend BSS */
 D_800D6D89 = eu_D_800D78E9; /* 0x800D78E9, overlay_gameplay_frontend BSS */
 D_800D6D8A = eu_D_800D78EA; /* 0x800D78EA, overlay_gameplay_frontend BSS */
 
-D_80048024 = D_80048054; /* 0x80048054, core BSS */
 
 D_800D74A8 = D_800D74A4 + 4;
 
@@ -1496,7 +1141,6 @@ D_8013BCD4_Vector = D_8013BCD4_14AC84;
 D_8013D50C = D_8013D50C_14C4BC;
 D_8013D510 = D_8013D510_14C4C0;
 
-D_80059C90 = eu_D_80059CC0; /* 0x80059CC0, core BSS */
 
 D_80059C90_words = D_80059C90;
 
@@ -1578,3 +1222,56 @@ D_80157FCA = eu_D_80157FC6 + 0x4; /* 0x80157FCA */
 /* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
    sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
 coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);
+
+/* ---------------------------------------------------------------------------
+ * Views inside variables that commons.c defines: names C or data asm use for a
+ * field or element. They move with the variable; replace a use with the member
+ * or element to drop its line.
+ * ------------------------------------------------------------------------- */
+D_800431C8 = saveFileBuffer + 0x8;
+D_80043243 = saveFileBuffer + 0x83;
+D_800476F0 = D_800476C8 + 0x28;
+D_80047710 = D_80047708 + 0x8;
+D_80047714 = D_80047708 + 0xC;
+D_80047718 = D_80047708 + 0x10;
+D_8004771A = D_80047708 + 0x12;
+D_8004771C = D_80047708 + 0x14;
+D_80047720 = D_80047708 + 0x18;
+D_80047F93 = currentLevel + 0x3;
+D_80047FAE_NameEnd = D_80047FAE;
+D_8004D350 = D_8004D348 + 0x8;
+D_8004DC74 = callbackFunctions + 0xC;
+D_80052B18 = D_80052AE8 + 0x30;
+D_80052B20 = D_80052AE8 + 0x38;
+D_80047712 = D_80047708 + 0xA;
+D_80047716 = D_80047708 + 0xE;
+D_8004771E = D_80047708 + 0x16;
+D_80047722 = D_80047708 + 0x1A;
+D_80047724 = D_80047708 + 0x1C;
+D_80047726 = D_80047708 + 0x1E;
+D_80047F97 = currentShieldWallIndex + 0x3;
+D_800481BD = alienInstances + 0x25;
+D_8004E798 = vehicleInstances + 0xAC8;
+D_80051458 = buildingInstances + 0x980;
+D_800521F0 = buildingInstances + 0x1718;
+D_80052542 = D_80052540 + 0x2;
+D_80052543 = D_80052540 + 0x3;
+D_80052546 = D_80052544 + 0x2;
+D_80052547 = D_80052544 + 0x3;
+D_80052A8E = D_80052A8C + 0x2;
+D_80052B1C = D_80052AE8 + 0x34;
+D_80052B42 = D_80052B40 + 0x2;
+D_80052B44 = D_80052B40 + 0x4;
+D_80052B4A = D_80052B48 + 0x2;
+/* Tentative definitions whose storage commons.c holds. */
+D_8005BB50 = D_8005BB50_storage;
+D_8005BF58 = D_8005BF58_storage;
+D_8005C760 = D_8005C760_storage;
+D_8005CF68 = D_8005CF68_storage;
+D_80064F70 = D_80064F70_storage;
+D_80065F78 = D_80065F78_storage;
+D_80066780 = D_80066780_storage;
+D_80068328 = D_80068328_storage;
+weaponSlots = weaponSlots_storage;
+D_8004DC48 = D_8004DC48_storage;
+D_8004DC50 = D_8004DC50_storage;
