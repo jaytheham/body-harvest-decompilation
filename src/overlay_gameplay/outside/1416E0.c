@@ -322,7 +322,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		}
 
 		if (((-temp_v0 < temp_v0) ? temp_v0 : -temp_v0) >= 1001) {
-			D_80140CF8_Set = 1;
+			D_80140CF8_14FCA8 = 1;
 		}
 
 		if ((((-temp_v0 < temp_v0) ? temp_v0 : -temp_v0) < 200) && (D_80140CF8_14FCA8 == 1)) {

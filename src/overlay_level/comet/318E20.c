@@ -1825,7 +1825,7 @@ void func_802D7C1C_31BD6C(u8 arg0) {
 		entry->unk2 = temp_v0 - (90 - alienInstances[arg0].unk2C * 2);
 	}
 
-	if (alienInstances[arg0].unk2C == 0x28 && (D_80031420_32020 & 3)) {
+	if (alienInstances[arg0].unk2C == 0x28 && (D_80031420 & 3)) {
 		CreateSpurtEffect(alienInstances[arg0].unk0, (s16)(alienInstances[arg0].unk2 + 70), alienInstances[arg0].unk4,
 			0, 1, 0, 0x46, 0xA, 0xC, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 80), 0x32, 0xFF);
 	}
@@ -2248,7 +2248,7 @@ void func_802D9128_31D278(u8 arg0) {
 		}
 	}
 
-	if (D_80031420_32020 & 3) {
+	if (D_80031420 & 3) {
 		CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, 0, 1, 0, 0x64, 0xC, 0xF, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 0x50), 0x32, 0xFF);
 	}
 
@@ -2955,7 +2955,7 @@ void func_802DB1D4_31F324(u8 arg0) {
 	} else {
 		alienInstances[arg0].speed = 0;
 		alienInstances[arg0].unkA += 0x4B;
-		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420_32020 & 3)) {
+		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420 & 3)) {
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[chain0].unk0, (s16)(D_8014DD50[chain0].unk2 - 0x8000), D_8014DD50[chain0].unk4, &effectX, &effectY, &effectZ);
 			sp78 = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 			sp74 = (f32)(-((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0));

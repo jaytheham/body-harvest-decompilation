@@ -375,7 +375,7 @@ s32 func_8007956C_8851C(u8 arg0)
 		alienInstances[slotIndex].flags |= ALIEN_FLAG_INVINCIBLE;
 	}
 
-	D_8014ECC8_W = activeCount + 1;
+	D_8014ECC8 = activeCount + 1;
 	if ((arg0 == 0x19) || (arg0 == 0x1B)) // Harvesters and Bosses
 	{
 		alienInstances[slotIndex].parentIndex = func_8007956C_8851C(0);

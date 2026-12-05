@@ -1569,7 +1569,7 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[12]]);
 					break;
 				case 0x11:
-					temp_t6 = (u32)(D_80031420_32020 & 0x60) >> 5;
+					temp_t6 = (u32)(D_80031420 & 0x60) >> 5;
 					switch (temp_t6)
 					{
 					case 0x0:
@@ -1587,7 +1587,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x12:
-					temp_t9 = (u32)(D_80031420_32020 & 0x18) >> 3;
+					temp_t9 = (u32)(D_80031420 & 0x18) >> 3;
 					switch (temp_t9)
 					{
 					case 0x0:
@@ -1605,7 +1605,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x13:
-					if (D_80031420_32020 & 4)
+					if (D_80031420 & 4)
 					{
 						drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[21]]);
 					}
@@ -1615,7 +1615,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x14:
-					temp_t7 = D_80031420_32020 & 3;
+					temp_t7 = D_80031420 & 3;
 					switch (temp_t7)
 					{
 					case 0x0:
@@ -3185,7 +3185,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	s32 temp;
 	InterfaceItem* selectedFileData;
 	InterfaceItem* missionEntry;
-	extern s32 D_80047F84;
+	extern s32 currentSaveFileIndex;
 	extern s32 D_80052B18;
 	extern u8 D_800D6D90[];
 	extern s32 D_800D6D98[];
@@ -3193,7 +3193,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	frameCounter = 0;
 	state = 1;
 
-	saveFileIndex = D_80047F84 + 1;
+	saveFileIndex = currentSaveFileIndex + 1;
 	RemoveInterfaceItem((s16)(saveFileIndex + 1));
 
 	if (D_800D6D8C != 0) {
@@ -3204,11 +3204,11 @@ s32 ShowSaveSlotDetailsScreen(void) {
 
 	D_800D74A6 = 0x3D;
 	D_800D74A4 = D_800D74A6;
-	temp = GetSaveFileLevel(D_80047F84);
-	D_800D6D90[D_80047F84] = temp;
-	temp = GetSaveFileTotalScore(D_80047F84);
-	D_800D6D98[D_80047F84] = temp;
-	getSaveFileName(D_80047F84, D_800D6DA8[D_80047F84]);
+	temp = GetSaveFileLevel(currentSaveFileIndex);
+	D_800D6D90[currentSaveFileIndex] = temp;
+	temp = GetSaveFileTotalScore(currentSaveFileIndex);
+	D_800D6D98[currentSaveFileIndex] = temp;
+	getSaveFileName(currentSaveFileIndex, D_800D6DA8[currentSaveFileIndex]);
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3227,8 +3227,8 @@ s32 ShowSaveSlotDetailsScreen(void) {
 				D_800D74AA = 0;
 				CloseInterfaceItem(0x39);
 				D_800D6D8C = 0;
-				D_80052B18 = D_800D6D98[D_80047F84];
-				currentLevel = D_800D6D90[D_80047F84];
+				D_80052B18 = D_800D6D98[currentSaveFileIndex];
+				currentLevel = D_800D6D90[currentSaveFileIndex];
 			}
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_B)) {
@@ -3243,7 +3243,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 				missionEntry->transitionProgress = 0;
 				missionEntry->transitionStep = 0x400;
 				D_800D6D8C = 1;
-				D_800D74AA = D_80047F84 + 2;
+				D_800D74AA = currentSaveFileIndex + 2;
 			}
 		}
 
@@ -3597,7 +3597,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 				switch (D_800D74A4) {
 				case 0x30:
 					if (nameLength > 0) {
-						frontendFileNameWrite[--nameLength] = 0x20;
+						D_80047FA8[--nameLength] = 0x20;
 						changed = 1;
 					}
 
@@ -3629,7 +3629,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 
 				default:
 					if (nameLength < 6) {
-						frontendFileNameWrite[nameLength++] = D_800D74A4 + 0x2B;
+						D_80047FA8[nameLength++] = D_800D74A4 + 0x2B;
 						changed = 1;
 					}
 

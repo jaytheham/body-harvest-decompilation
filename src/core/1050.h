@@ -66,7 +66,6 @@ extern Gfx D_800311D0[];
 extern Gfx D_80031200[];
 extern Gfx D_80031230[];
 extern Gfx D_80031260[];
-extern u8 D_80031260_31E60[];
 extern u32 D_800312F0_31EF0;
 extern s32 D_800312F4_31EF4;
 extern u32 D_800312F8_31EF8;

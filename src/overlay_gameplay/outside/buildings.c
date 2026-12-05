@@ -444,7 +444,7 @@ void func_8011694C_1258FC(void) {
 			D_8015EA29 = count;
 		}
 	}
-	buildings.targetTypeRead = &D_8015EA28_Read;
+	buildings.targetTypeRead = &D_8015EA28;
 
 	scan.siberiaTypeId = 4;
 	i = 0x1F;
@@ -1908,7 +1908,7 @@ void func_8011A604_1295B4(void) {
 				} else if (inst->hitPoints < (type->unk19 >> 1)) {
 					inst->unk8 = (((flags | 0x24) ^ flags) << 12) ^ inst->unk8;
 					if (D_80052ACA != 2) {
-						D_80048174 = D_80048174_Read + 1;
+						D_80048174 = D_80048174 + 1;
 					}
 				}
 			}
@@ -2788,7 +2788,7 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 		return;
 	}
 
-	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_80031260_31E60));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_80031260));
 	gSPViewport(displayListCursor++, buildingViewportPhysical);
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);

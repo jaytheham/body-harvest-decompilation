@@ -97,7 +97,6 @@ extern Gfx D_504E888[];
 extern Gfx D_504EC90[];
 extern s16 D_80048172;
 extern s16 D_80048174;
-extern s16 D_80048174_Read;
 extern s32 D_80048178;
 extern s32 D_80052558;
 extern EffectRgb D_80140AA4_14FA54;

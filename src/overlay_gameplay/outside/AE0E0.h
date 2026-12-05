@@ -35,7 +35,6 @@ extern s16 D_8014ED40;
 extern s32 D_8013D734_14C6E4_Text0;
 extern s32 D_8013D734_14C6E4_Text1;
 extern s32 D_8013D734_14C6E4_Text2;
-extern s32 D_8013D734_14C6E4_Write;
 extern s16 D_8014F1E0;
 extern s16 D_8014F1E0_Set;
 extern Unk8014F618 D_8014F618;

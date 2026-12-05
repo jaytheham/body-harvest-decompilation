@@ -6575,7 +6575,7 @@ void func_80071854_159914(void) {
 
 	func_80004F64_5B64();
 
-	if ((D_800A0964_188A24_target != 0) && ((u8)D_800E73DF == 4)) {
+	if ((D_800A0964_188A24 != 0) && ((u8)D_800E73DF == 4)) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0xA, 0, 0x1E);
 	} else if ((currentLevel == 1) || (currentLevel == 3)) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0x7F, 0x43, 0xD);

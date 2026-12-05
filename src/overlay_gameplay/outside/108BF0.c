@@ -625,7 +625,7 @@ void func_800FB504_10A4B4(void)
 
 			targetDist = currentControllerStates[0].stick_y;
 			targetDist = (targetDist * targetDist * targetDist) >> 9;
-			if (D_80031420_32020 & 4)
+			if (D_80031420 & 4)
 			{
 				yaw += targetDist;
 			}

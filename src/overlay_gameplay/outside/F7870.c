@@ -98,7 +98,7 @@ void GenerateVehicleShadow(void) {
 	gSPViewport(displayListCursor++, outsideViewportPhysical);
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
-	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_80031260_31E60));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_80031260));
 	gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, 32, 32);
 	gSPClipRatio(displayListCursor++, FRUSTRATIO_1);
 	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311A8));

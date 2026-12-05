@@ -2,7 +2,6 @@
 #define OVERLAY_GAMEPLAY_OUTSIDE_MUTABLEDATA_H
 
 extern u8 D_80140CF8_14FCA8;
-extern u8 D_80140CF8_Set;
 extern u8 D_80140CF8_Reset;
 extern s16 D_80140CFC_14FCAC;
 extern s16 D_80140CFC_Reset;

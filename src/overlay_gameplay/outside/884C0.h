@@ -192,7 +192,6 @@ extern LookAt D_8014D550[];
 extern Unk8014DD50 D_8014E4D0[];
 extern s8 D_8014EC50[];
 extern s32 D_8014ECC8; // AI - decremented each time RemoveAlien removes an alien (read from the code)
-extern s32 D_8014ECC8_W;
 extern s32 D_8014ECD0;
 extern s32 D_8014ECD4;
 extern s32 D_8014ECD8;

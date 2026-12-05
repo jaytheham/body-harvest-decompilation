@@ -471,7 +471,6 @@ D_800E1D6C = eu_D_800E28CC; /* 0x800E28CC, overlay_gameplay_frontend BSS */
 
 /* core/53F0 (shared C): EU labels of the file's own data, still named by the EU assembly of its
    GLOBAL_ASM functions and of other EU files now that the shared object owns the data. */
-D_80031420_32020 = D_800313F0_31FF0; /* 0x80031420 */
 
 /* overlay_level/greece (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
@@ -519,7 +518,6 @@ greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE4AA */ /*
 
 /* overlay_level/java (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
 effectUnits = eu_D_80154348; /* 0x80154348, overlay_gameplay_outside BSS */ /* (US D_80154318) */
 D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
@@ -534,7 +532,6 @@ D_802E0FBA = overlay_level_java_data_bin + 0xA; /* 0x802E0FFA */
 
 /* overlay_level/america (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
 D_80047712 = D_80047742; /* 0x80047742, core BSS */
 D_80047714 = eu_D_80047744; /* 0x80047744, core BSS */
@@ -545,11 +542,9 @@ D_80052B48 = D_80052B78; /* 0x80052B78, core BSS */
 D_80052B50 = D_80052B80; /* 0x80052B80, core BSS */
 D_80157E7C = eu_D_80157EAC; /* 0x80157EAC, overlay_gameplay_outside BSS */
 D_80256DEC = eu_D_80256E1C; /* 0x80256E1C, gameplay_buffers BSS */
-D_802E0E48 = D_802E0E48_2C3278; /* 0x802E0E88 */
 
 /* overlay_level/comet (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_800481BD = D_800481ED; /* 0x800481ED, core BSS */
 D_80051458 = D_80051488; /* 0x80051488, core BSS */
 D_800521F0 = D_80052220; /* 0x80052220, core BSS */
@@ -593,7 +588,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7CAC */
 
 /* overlay_level/siberia (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80031420_32020 = D_80031420; /* 0x80031450 */
 D_80047710 = eu_D_80047740; /* 0x80047740, core BSS */
 D_80047743 = eu_D_80047773; /* 0x80047773, core BSS */
 D_80047744 = eu_D_80047774; /* 0x80047774, core BSS */
@@ -609,7 +603,6 @@ D_8014ED42 = eu_D_8014ED72; /* 0x8014ED72, overlay_gameplay_outside BSS */
 D_80154300 = eu_D_80154330; /* 0x80154330, overlay_gameplay_outside BSS */
 D_80157FA8 = eu_D_80157FD8; /* 0x80157FD8, overlay_gameplay_outside BSS */
 D_801591C4 = eu_D_801591F4; /* 0x801591F4, overlay_gameplay_outside BSS */
-D_802E0E48 = D_802E0E48_2C3278; /* 0x802E0E88 */
 siberiaWarriorsRemaining = overlay_level_siberia_data_bin + 0x0; /* 0x802E3140 */ /* (US D_802E3100) */
 
 /* overlay_level (shared C): EU labels of the level files' own data and read-only data that the EU assembly of their
@@ -632,7 +625,6 @@ buildingInteriorToLoadId = D_80052578; /* 0x80052578, core BSS */
 D_80052550 = D_80052580; /* 0x80052580, core BSS */
 D_8009E8D8_186998 = D_186998_unk; /* 0x8009E908 */
 D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E90C */
-D_800A0964_188A24_target = pad_1889E8 + 0x3C; /* 0x800A0994 */
 D_800D6460 = eu_D_800D6490; /* 0x800D6490, overlay_gameplay_inside BSS */
 roomGridWidth = eu_D_800E6490; /* 0x800E6490, overlay_gameplay_inside BSS */ /* (US D_800E6460) */
 D_800E6464 = eu_D_800E6494; /* 0x800E6494, overlay_gameplay_inside BSS */
@@ -832,7 +824,6 @@ D_8025F780 = eu_D_8025F7B0; /* 0x8025F7B0, gameplay_buffers BSS */
 /* overlay_gameplay_outside (shared C): the NTSC names the files use, at their PAL addresses (derived by pairing the NTSC functions with
    their PAL stubs instruction by instruction; the files' own functions are not listed). */
 guMtxXFML = func_80022FC0_23BC0; /* 0x80022FC0 */
-D_80031260_31E60 = D_80031230 + 0x30; /* 0x80031290 */
 D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial; /* 0x8003E12C */
 D_8003E290_3EE90 = D_8003E290_3EE90_initial; /* 0x8003E2C0 */
 D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial; /* 0x8003E3D0 */
@@ -1016,7 +1007,6 @@ D_8014E4D0 = eu_D_8014E500; /* 0x8014E500, overlay_gameplay_outside BSS */
 D_8014E4D6 = eu_D_8014E506; /* 0x8014E506, overlay_gameplay_outside BSS */
 D_8014EC50 = eu_D_8014EC80; /* 0x8014EC80, overlay_gameplay_outside BSS */
 D_8014ECC8 = eu_D_8014ECF8; /* 0x8014ECF8, overlay_gameplay_outside BSS */
-D_8014ECC8_W = eu_D_8014ECF8; /* 0x8014ECF8, overlay_gameplay_outside BSS */
 D_8014ECCC = eu_D_8014ECFC; /* 0x8014ECFC, overlay_gameplay_outside BSS */
 D_8014ECD0 = eu_D_8014ED00; /* 0x8014ED00, overlay_gameplay_outside BSS */
 D_8014ECD4 = eu_D_8014ED04; /* 0x8014ED04, overlay_gameplay_outside BSS */
@@ -1594,7 +1584,6 @@ D_80153BB8 = eu_D_80153BE8; /* 0x80153BE8, overlay_gameplay_outside BSS */
    functions with their PAL stubs instruction by instruction); the PAL read-only data is its own object. */
 D_040AAE40 = 0x040AAE40;
 D_040B1A40 = 0x040ADE40;
-D_80047F84 = eu_D_80047FB4; /* 0x80047FB4, core BSS */
 D_80052B18 = eu_D_80052B48; /* 0x80052B48, core BSS */
 D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80095110 */
 D_800949D4 = D_800949C8_64E78 + 0xC; /* 0x80095194 */
@@ -1673,13 +1662,11 @@ D_8004758B = currentControllerStates + 3;
 
 /* Aliases that the shared C names and the US link script defines. */
 D_80140CF8_Reset = D_80140CF8_14FCA8;
-D_80140CF8_Set = D_80140CF8_14FCA8;
 D_80140CFC_Decrement = D_80140CFC_14FCAC;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80157FE4_Write = D_80157FE4;
 D_80157F9F = D_80157F9E + 1;
 D_801593EC_Write = D_801593EC;
-D_80048174_Read = D_80048174;
 D_80052B34_Read = D_80052B34;
 
 D_80153300_slotView = D_80153300;
@@ -1717,16 +1704,12 @@ D_800D6D8A = eu_D_800D78EA; /* 0x800D78EA, overlay_gameplay_frontend BSS */
 
 D_80048024 = D_80048054; /* 0x80048054, core BSS */
 
-D_8015EA28_Read = D_8015EA28;
-
 D_800D74A8 = D_800D74A4 + 4;
 
 frontendSelectedEntry = D_800D74A4;
 
 D_80047F88 = currentSaveFileIndex + 4;
 D_80047F8C = currentSaveFileIndex + 8;
-
-frontendFileNameWrite = D_80047FA8;
 
 D_802E7C44_Write = D_802E7C44;
 
@@ -1755,15 +1738,6 @@ D_80052B40_HudX = D_80052B40;
 D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
 D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
 D_8013D734_14C6E4_Text2 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Write = D_8013D734_14C6E4;
-D_8014ED56_Close = D_8014ED56;
-D_8014ED56_Confirm = D_8014ED56;
-D_8014ED56_Dim = D_8014ED56;
-D_8014ED56_Lit = D_8014ED56;
-D_8014ED56_Reset = D_8014ED56;
-D_8014ED56_Sample = D_8014ED56;
-D_8014ED56_Text0 = D_8014ED56;
-D_8014ED56_Text1 = D_8014ED56;
 D_8014ED56_Text2 = D_8014ED56;
 D_8014ED56_Write = D_8014ED56;
 D_8014EDDE = D_8014EDDC + 2;
