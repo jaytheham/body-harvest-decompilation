@@ -890,5 +890,17 @@
     "optimization": "-O1",
     "isa": "-mips2",
     "version": 4
+  },
+  "cartrominit": {
+    "reference": "src/io/cartrominit.c",
+    "optimization": "-O1",
+    "isa": "-mips2",
+    "version": 6
+  },
+  "leodiskinit": {
+    "reference": "src/io/leodiskinit.c",
+    "optimization": "-O1",
+    "isa": "-mips2",
+    "version": 6
   }
 }

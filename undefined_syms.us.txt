@@ -204,9 +204,6 @@ D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
 
 __osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
 __osRcpImTable = D_80039C40_3A840;
-__osDiskHandle = D_8006F094; /* 0x8006F094, core BSS */
-CartRomHandle = D_8006EFA0; /* 0x8006EFA0, core BSS */
-LeoDiskHandle = D_8006F020; /* 0x8006F020, core BSS */
 D_8006F0C0 = leoDiskStack; /* 0x8006F0C0 */
 D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
 

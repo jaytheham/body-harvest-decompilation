@@ -195,8 +195,8 @@ segments:
       - [0x293C0, c, libultra/vi]
       - [0x29500, c, libultra/vigetcurrcontext]
       - [0x29510, c, libultra/viswapcontext]
-      - [0x29870, asm] # custom SP task DMA func
-      - [0x29960, asm] # custom SP task DMA func
+      - [0x29870, c, libultra/cartrominit]
+      - [0x29960, c, libultra/leodiskinit]
       - [0x29A60, c, libultra/piacs]
       - [0x29B20, c, libultra/pirawdma]
       - [0x29C00, c, libultra/epirawdma]
@@ -325,8 +325,8 @@ segments:
       - {start: 0x40720, type: gap_bss, name: core/bss_8006C580, vram: 0x8006C580}
       - {start: 0x40720, type: .c_bss, name: libultra/motor, vram: 0x8006C700}
       - {start: 0x40720, type: .c_bss, name: libultra/rotate, vram: 0x8006CA50}
-      # PI handles occupy the gap before piacs.
-      - {start: 0x40720, type: gap_bss, name: core/bss_8006EFA0, vram: 0x8006EFA0}
+      - {start: 0x40720, type: .c_bss, name: libultra/cartrominit, vram: 0x8006EFA0}
+      - {start: 0x40720, type: .c_bss, name: libultra/leodiskinit, vram: 0x8006F020}
       - {start: 0x40720, type: .c_bss, name: libultra/piacs, vram: 0x8006F0A0}
       # BSS after leointerrupt that nothing references, up to the gameplay overlays.
       - {start: 0x40720, type: gap_bss, name: core/bss_800700C0, vram: 0x800700C0}
