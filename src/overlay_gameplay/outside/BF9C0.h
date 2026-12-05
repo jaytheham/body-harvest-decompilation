@@ -127,7 +127,6 @@ extern s16 D_80157F44;
 extern s16 D_80157F46;
 extern u8 D_80255080[];
 extern s16 D_8013DAFC_14CAAC[2];
-extern u8 D_8013DB00_14CAB0;
 extern s32 D_8013DB04_14CAB4;
 extern s32 D_8013DB08_14CAB8;
 extern EffectRgb D_8013DAE8_14CA98;

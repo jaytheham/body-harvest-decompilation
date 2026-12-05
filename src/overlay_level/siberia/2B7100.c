@@ -1309,7 +1309,7 @@ void func_802D6CA0_2B90D0(void) {
 	if (temp < 0xC8) {
 		func_8009BF64_AAF14((u16)temp);
 	}
-	if ((D_80052B34->typeIndex == 5) && (D_80052B34->flags & VEHICLE_FLAG_ON_BRIDGE)) {
+	if ((D_80052B34->typeIndex == 5) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING)) {
 		if (D_802E309C == -1) {
 			D_802E309C = func_800FAE60_109E10(D_80052B34);
 		}
@@ -1400,7 +1400,7 @@ void func_802D7114_2B9544(void) {
 	}
 
 	v1 = D_802E309C;
-	if ((v1 != -1) && (D_80052B34->flags & VEHICLE_FLAG_ON_BRIDGE) && (D_80052B34->typeIndex == 0)) {
+	if ((v1 != -1) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING) && (D_80052B34->typeIndex == 0)) {
 		func_80123AC4_132A74(&vehicleInstances[v1]);
 	} else {
 		D_80052B34->flags |= VEHICLE_FLAG_AIRBORNE;

@@ -970,8 +970,8 @@ typedef struct {
 typedef enum VehicleFlags {
 	VEHICLE_FLAG_NEEDS_COLLISION = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver func_80110FB4_11FF64 runs only while it is set (read) (US VEHICLE_FLAG_UNK1) (src: GUESS, medium)
 	VEHICLE_FLAG_AIRBORNE = 2,
-	VEHICLE_FLAG_HALF_ON_BRIDGE = 4,
-	VEHICLE_FLAG_UNDER_BRIDGE = 8,
+	VEHICLE_FLAG_HALF_ON_BUILDING = 4,
+	VEHICLE_FLAG_UNDER_BUILDING = 8,
 	VEHICLE_FLAG_SCUD_LAUNCHED = 0x10, // AI - SCUD nuke launched: blocks a second launch, and the death handler creates the nuke only while it is clear (read)
 	VEHICLE_FLAG_UNK6 = 0x20, // AI - a copy of bit 0x20 of the vehicle type word unk4C, set at spawn: on every instance of types 0, 1, 2, 5 to 11 and 13 to 15 and on neither type 4 nor 16 (measured)
 	VEHICLE_FLAG_INSIDE_PLAY_BOUNDS = 0x40, // AI - inside the current shield wall bounds (func_800FAC90_109C40 sets it from IsPositionOutsideCurrentStageShieldWall); the main vehicle update and the radius scans process only vehicles with it set, so vehicles outside the wall are frozen (read)
@@ -979,7 +979,7 @@ typedef enum VehicleFlags {
 	VEHICLE_FLAG_UNK9 = 0x100, // AI - a copy of bit 0x100 of the vehicle type word unk4C, set at spawn: on every instance of the same types as UNK6, and also on type 18, which lacks UNK6 (measured)
 	VEHICLE_FLAG_UNKA = 0x200, // AI - no use found on a vehicle instance or its type word
 	VEHICLE_FLAG_PATH_GUIDED = 0x400, // AI - driven by the grid path follower, not the player's driving physics: set only by func_800FC90C_10B8BC, which stores the grid-cell targets; the driver input step returns early for it and the death handler counts it as an NPC vehicle (read)
-	VEHICLE_FLAG_ON_BRIDGE = 0x800, // Is actually ON (any) BUILDING ?
+	VEHICLE_FLAG_ON_BUILDING = 0x800,
 	VEHICLE_FLAG_CAPTURED_BY_ALIEN = 0x1000, // AI - set on the player vehicle while a Human Capture Unit holds the on-foot player (func_8008D634_9C5E4) (read)
 	VEHICLE_FLAG_DAMAGE_FLASH = 0x2000, // AI - draw damage flash this frame: set with each hit-point loss while drowning and cleared at death; the draw code tests it with the frame counter, so it flickers (measured)
 	VEHICLE_FLAG_UNKF = 0x4000, // AI - no use found on a vehicle instance

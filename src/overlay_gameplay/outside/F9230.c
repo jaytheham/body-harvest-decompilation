@@ -534,7 +534,7 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		if (slopeDeg < -10.0f) {
 			u16 flags = D_80052B34->flags;
 
-			if (!(flags & VEHICLE_FLAG_ON_BRIDGE) && !(flags & VEHICLE_FLAG_HALF_ON_BRIDGE) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
+			if (!(flags & VEHICLE_FLAG_ON_BUILDING) && !(flags & VEHICLE_FLAG_HALF_ON_BUILDING) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 				if (slopeDeg < -10.0f) {
 					speedScale = 0.9f;
 				}
@@ -1031,6 +1031,15 @@ void func_800EC468_FB418(void) { playerStateFlags &= ~PLAYER_STATE_FLAG_WARPING;
 
 s16 D_801575C0;
 s16 D_801575C2;
+#ifdef NON_MATCHING
+s32 D_801575C8;
+s32 D_801575CC;
+#else
+/* D_801575C8 and D_801575CC follow interactionProgress (a static in func_800ED78C_FC73C), but
+ * func_800EC484_FB434 uses D_801575CC first, and IDO lays out BSS in order of first use. The
+ * original linked them after this file's BSS as common symbols; a matching build provides them
+ * at that offset (undefined_syms_auto) instead. */
+#endif
 
 void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 	static s16 D_8013FC0C_14EBBC = 0;
@@ -1704,7 +1713,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			spAC = (f32) ((f64) magnitude / 70.0);
 		}
 
-		if ((arg0->flags & VEHICLE_FLAG_AIRBORNE) && !(arg0->flags & VEHICLE_FLAG_ON_BRIDGE) && ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)) {
+		if ((arg0->flags & VEHICLE_FLAG_AIRBORNE) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)) {
 			D_801575F8 += 1;
 			if ((++D_801575D8 == 4) && (arg0->unk34 > 0.0f)) {
 				if (BH_ABS((s16)(arg0->unkE - D_80157A2C)) < 0x4000) {

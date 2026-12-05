@@ -363,6 +363,23 @@ const char D_800A5528_18D5E8[] = "Harvester";
 const char D_800A5534_18D5F4[] = "";
 
 // AI - Initialize HUD state variables to default values
+/* ====================== .bss ====================== */
+
+s16 D_800FCF20;
+s16 D_800FCF22;
+s16 D_800FCF24;
+s16 D_800FCF26;
+s16 D_800FCF28;
+u8 D_800FCF2A[0x3];
+u8 D_800FCF2D;
+u8 D_800FCF2E[0x2];
+u8 D_800FCF30[0xC];
+s32 D_800FCF3C;
+s32 D_800FCF40;
+s16 D_800FCF44;
+s16 D_800FCF46;
+u8 D_800FCF48[0x4];
+
 void func_8008BAA0_173B60(void) {
 	D_8004794A = 0;
 	D_800FCF22 = 0x80;

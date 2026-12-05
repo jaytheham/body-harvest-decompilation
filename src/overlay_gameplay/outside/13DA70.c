@@ -818,7 +818,8 @@ void DrawEndOfLevelPeopleBonus(void)
 			SetRainbowTextColor();
 			stageScore = firstBonusScore;
 			D_80160070 = stageScore;
-			baseScore = D_8016006D;
+			/* Read through a pointer: IDO must not reuse bonusAlpha's value or address here. */
+			baseScore = *(u8 *)&bonusAlpha;
 			if (baseScore < 0x15) {
 				width = baseScore * 12; baseScore = (u8)(baseScore + 1); drawText("%a",
 					width + ((bonusAlpha = baseScore) != (u8)baseScore), baseScore);
@@ -849,7 +850,8 @@ void DrawEndOfLevelPeopleBonus(void)
 		if (D_80160058 == 2) {
 			SetRainbowTextColor();
 			D_80160070 = secondBonusScore;
-			baseScore = D_8016006D;
+			/* Read through a pointer: IDO must not reuse bonusAlpha's value or address here. */
+			baseScore = *(u8 *)&bonusAlpha;
 			if (baseScore < 0x15) {
 				width = baseScore * 12; baseScore = (u8)(baseScore + 1); drawText("%a",
 					width + ((bonusAlpha = baseScore) != (u8)baseScore), baseScore);

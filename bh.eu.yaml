@@ -66,6 +66,8 @@ segments:
       - [0xE860, c, core/E830]
       - [0xFB30, c, core/FD80] # Boot and scheduler share epilogue alignment.
       - [0x10BF0, c, core/loader] # original src filename
+      - [0x12CB0, c, core/commons] # uninitialised globals (originally common symbols), BSS only
+      - [0x12CB0, c, core/commons_2]
       - [0x12CB0, c, core/12C80] # Sounds, Dialogue
       - [0x17F10, c, core/17EE0] # Dialogue
       - [0x1B090, hasm, core/1B060]
@@ -316,14 +318,33 @@ segments:
       # BSS that no C file declares yet is generated as labelled storage (gap_bss), so
       # the C files' BSS (.c_bss) follows at its original address without being pinned.
       # 53F0 and FD80 keep tentative definitions for codegen; their real storage is in
-      # bss_8003FBB0 (the *_storage symbols). EU links libultra from asm, so its BSS is
-      # all in bss_8006C5B0.
-      - {start: 0x40750, type: .c_bss, name: core/53F0, vram: 0x8003FB50}
-      - {start: 0x40750, type: .c_bss, name: core/FD80, vram: 0x8003FB70}
-      - {start: 0x40750, type: gap_bss, name: core/bss_8003FBB0, vram: 0x8003FBB0}
+      # commons.c (the *_storage symbols), and their own BSS is linked out of the way
+      # (core_tentative). EU links libultra from asm, so its BSS is
+      # all in bss_8006C730.
+      - {start: 0x40750, type: .fixed_bss, name: core/53F0, vram: 0x8003FB50, linker_entry: false}
+      - {start: 0x40750, type: .fixed_bss, name: core/FD80, vram: 0x8003FB50, linker_entry: false}
+      - {start: 0x40750, type: .c_bss, name: core/commons, vram: 0x8003FB50}
+      - {start: 0x40750, type: .c_bss, name: core/commons_2, vram: 0x8004DC80}
       - {start: 0x40750, type: .c_bss, name: core/12C80, vram: 0x8006AB40}
       - {start: 0x40750, type: .c_bss, name: core/17EE0, vram: 0x8006AC40}
-      - {start: 0x40750, type: gap_bss, name: core/bss_8006C5B0, vram: 0x8006C5B0}
+      - {start: 0x40750, type: .c_bss, name: core/1B100, vram: 0x8006C5B0}
+      - {start: 0x40750, type: gap_bss, name: core/bss_8006C730, vram: 0x8006C730}
+
+  # The BSS of 53F0.c and FD80.c holds only tentative definitions that C needs for
+  # codegen; the variables live in commons.c. It is linked here, over nothing that the
+  # program uses (NOLOAD, no ROM), so it takes no room in core's BSS.
+  - name: core_tentative
+    type: code
+    start: 0x40750
+    vram: 0x807F0000
+    vram_symbol: _coreSegmentBssEnd
+    bss_size: 0x60
+    subalign: 4
+    exclusive_ram_id: core_tentative
+    overlay: true
+    subsegments:
+      - {start: 0x40750, type: .c_bss, name: core/53F0, vram: 0x807F0000}
+      - {start: 0x40750, type: .c_bss, name: core/FD80, vram: 0x807F0020}
 
   - name: overlay_gameplay_frontend
     type: code
@@ -391,10 +412,12 @@ segments:
       - [0x89020, c, overlay_gameplay/outside/884C0]
       - [0x9CB50, c, overlay_gameplay/outside/9BFF0]
       - [0xA4C10, c, overlay_gameplay/outside/A40B0]
+      - [0xA5500, c, overlay_gameplay/outside/bss_80149380]
       - [0xA5500, c, overlay_gameplay/outside/A49A0]
+      - [0xAB5D0, c, overlay_gameplay/outside/bss_8014ED40]
       - [0xAB5D0, c, overlay_gameplay/outside/AAA70]
-      - [0xAEC40, c, overlay_gameplay/outside/AE0E0]
       - [0xB3810, c, overlay_gameplay/outside/B2CB0]
+      - [0xB5520, c, overlay_gameplay/outside/bss_8014F6D0]
       - [0xB5520, c, overlay_gameplay/outside/B49C0]
       - [0xB8DF0, c, overlay_gameplay/outside/B8290]
       - [0xBAD60, c, overlay_gameplay/outside/B8290_tail]
@@ -403,10 +426,13 @@ segments:
       - [0xD0990, c, overlay_gameplay/outside/CFE30]
       - [0xF75B0, c, overlay_gameplay/outside/F6A50]
       - [0xF83D0, c, overlay_gameplay/outside/F7870_empty]
+      - [0xF83D0, c, overlay_gameplay/outside/bss_8014F820]
       - [0xF83D0, c, overlay_gameplay/outside/F7870]
       - [0xF9D90, c, overlay_gameplay/outside/F9230]
+      - [0xFF7D0, c, overlay_gameplay/outside/bss_801575D0]
       - [0xFF7D0, c, overlay_gameplay/outside/FEC70]
       - [0x1023A0, c, overlay_gameplay/outside/101840]
+      - [0x109750, c, overlay_gameplay/outside/bss_80158B80]
       - [0x109750, c, overlay_gameplay/outside/108BF0]
       - [0x125A30, c, overlay_gameplay/outside/buildings]
       - [0x131E30, c, overlay_gameplay/outside/1312D0]
@@ -423,7 +449,6 @@ segments:
       - [0x14C680, .data, overlay_gameplay/outside/A40B0]
       - [0x14CCC0, .data, overlay_gameplay/outside/A49A0]
       - [0x14D050, .data, overlay_gameplay/outside/AAA70]
-      - [0x14D240, .data, overlay_gameplay/outside/AE0E0]
       - [0x14D290, .data, overlay_gameplay/outside/B2CB0]
       - [0x14D3A0, .data, overlay_gameplay/outside/B49C0]
       - [0x14D3D0, .data, overlay_gameplay/outside/B8290]
@@ -477,23 +502,24 @@ segments:
       - [0x158400, .rodata, overlay_gameplay/outside/weaponData]
       # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
       # C files' BSS (.c_bss) follows at its original address without being pinned.
-      # CFE30 keeps a tentative definition for codegen; its real storage is in its gap.
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_801493B0, vram: 0x801493B0}
+      # CFE30 keeps a tentative definition for codegen; its real storage is
+      # D_80153BB8_storage in bss_8014F820.c, and CFE30's own BSS is linked aside
+      # (overlay_gameplay_outside_tentative).
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x801493B0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014ED70, vram: 0x8014ED70}
-      # Shadow state includes the private StripModelToBones pointers and count.
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED70}
+      # Shadow state includes the private StripModelToBones pointers and count, then the menu's pendingSelection.
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6D0}
-      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4, linker_entry: false}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F700, vram: 0x8014F700}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F700}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
-      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F850, vram: 0x8014F850}
+      - {start: 0x158E90, type: .fixed_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840, linker_entry: false}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F820, vram: 0x8014F850}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575D0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575F0}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_80157600, vram: 0x80157600}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x80157600}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FF0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/101840, vram: 0x80158020}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_80158BB0, vram: 0x80158BB0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_80158B80, vram: 0x80158BB0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D40}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x80159DF0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EBC0}
@@ -501,19 +527,19 @@ segments:
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/1416E0, vram: 0x801600B0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/148000, vram: 0x801601E0}
 
-  # The unused weak palette storage overlaps the HUD BSS before pendingSelection.
-  - name: overlay_gameplay_outside_menu
+  # CFE30.c's BSS holds only a tentative definition that C needs for codegen; linked here,
+  # NOLOAD over nothing the program uses, it takes no room in the outside overlay's BSS.
+  - name: overlay_gameplay_outside_tentative
     type: code
     start: 0x158E90
-    vram: 0x8014F6D4
-    # 4 bytes into AAA70's BSS, wherever that is linked.
-    vram_symbol: (ALIGN(overlay_gameplay_outside_AAA70_c_bss, 0x10) + 0x4)
-    bss_size: 0x30
+    vram: 0x807F0100
+    vram_symbol: _overlay_gameplay_outsideSegmentBssEnd
+    bss_size: 0x10
     subalign: 4
-    exclusive_ram_id: 800702A0
+    exclusive_ram_id: outside_tentative
     overlay: true
     subsegments:
-      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6D4}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x807F0100}
 
   - name: overlay_gameplay_inside
     type: code
@@ -527,6 +553,7 @@ segments:
       - [0x165400, c, overlay_gameplay/inside/1648A0]
       - [0x1687F0, c, overlay_gameplay/inside/167C90]
       - [0x16BA90, c, overlay_gameplay/inside/16AF30]
+      - [0x1746C0, c, overlay_gameplay/inside/bss_800A5860]
       - [0x1746C0, c, overlay_gameplay/inside/173B60]
       - [0x176A10, .data, overlay_gameplay/inside/167C90]
       - [0x176A20, .data, overlay_gameplay/inside/158330]
@@ -539,25 +566,27 @@ segments:
       - [0x18DB90, .rodata, overlay_gameplay/inside/16AF30]
       - [0x18E100, .rodata, overlay_gameplay/inside/173B60]
       # BSS that no C file declares yet is generated as labelled storage (gap_bss).
-      # 158330 keeps a tentative definition of D_800E6468 for codegen; its real storage is in
-      # the gap.
-      - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/158330, vram: 0x800A5750}
-      - {start: 0x18E340, type: gap_bss, name: overlay_gameplay/inside/bss_800A5890, vram: 0x800A5890}
-      - {start: 0x18E340, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C, linker_entry: false}
+      # 158330 keeps a tentative definition of D_800E6468 for codegen; its real storage is
+      # D_800E6468_storage in bss_800A5860.c, and 158330's own BSS is linked aside
+      # (overlay_gameplay_inside_tentative). 173B60.c's BSS ends with the pause menu's
+      # pendingSelection, the last word of the inside BSS.
+      - {start: 0x18E340, type: .fixed_bss, name: overlay_gameplay/inside/158330, vram: 0x800A5750, linker_entry: false}
+      - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/bss_800A5860, vram: 0x800A5750}
+      - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF50}
 
-  # The pause menu's deferred selection is a function static at a word-aligned address.
-  - name: overlay_gameplay_inside_menu
+  # 158330.c's BSS holds only a tentative definition that C needs for codegen; linked here,
+  # NOLOAD over nothing the program uses, it takes no room in the inside overlay's BSS.
+  - name: overlay_gameplay_inside_tentative
     type: code
     start: 0x18E340
-    vram: 0x800FCF7C
-    # Linked where the inside overlay's generated BSS ends: the static is the last word of that BSS.
-    vram_symbol: overlay_gameplay_inside_bss_800A5890_end
-    bss_size: 0x10
+    vram: 0x807F0200
+    vram_symbol: _overlay_gameplay_insideSegmentBssEnd
+    bss_size: 0x140
     subalign: 4
-    exclusive_ram_id: 800702A0
+    exclusive_ram_id: inside_tentative
     overlay: true
     subsegments:
-      - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF7C}
+      - {start: 0x18E340, type: .c_bss, name: overlay_gameplay/inside/158330, vram: 0x807F0200}
 
   # Fixed-size buffers (frame buffers, level tables, ...) that code reaches by symbol. Nothing in the
   # ROM: they are generated as labelled storage, linked after the gameplay overlays.

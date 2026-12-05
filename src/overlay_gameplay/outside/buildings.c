@@ -1691,6 +1691,10 @@ revisitBuildings:
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 }
 
+/* Burst counter and fire period of the two AA guns. */
+s8 D_8015EB86[2];
+s8 D_8015EB88[2];
+
 void func_8011A2A0_129250(void) {
 	s32 firingIndex;
 	s8 *period;
@@ -4206,5 +4210,6 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 		func_800D16BC_E066C(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
 	}
 }
+
 
 const ShadowGeometryConstant D_80144F08_153EB8 = {3.141592654};

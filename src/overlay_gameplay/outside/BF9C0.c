@@ -4541,7 +4541,7 @@ void func_800C0678_CF628(void) {
 				var_a1--;
 				D_8013DAFC_14CAAC[0] = var_a1;
 			}
-		} else if (D_8013DB00_14CAB0 != 0) {
+		} else if (*(u8 *)&flashCount != 0) { // a separate read of flashCount, not reused from the decrement above
 			if ((u32)(func_800038E0_44E0() % 8) < 1U) {
 				D_8013D9C0_14C970[0] += 8;
 				var_a1 = D_8013D9C0_14C970[0];

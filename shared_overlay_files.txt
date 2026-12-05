@@ -11,8 +11,10 @@ overlay_gameplay/inside/158330.c
 overlay_gameplay/inside/1648A0.c
 overlay_gameplay/inside/167C90.c
 overlay_gameplay/inside/16AF30.c
+overlay_gameplay/inside/bss_800A5860.c
 overlay_gameplay/inside/173B60.c
 overlay_gameplay/outside/7F220.c
+overlay_gameplay/outside/bss_80149380.c
 overlay_gameplay/outside/cheats.c
 overlay_gameplay/outside/missions.c
 overlay_gameplay/outside/857E0.c
@@ -20,9 +22,10 @@ overlay_gameplay/outside/884C0.c
 overlay_gameplay/outside/9BFF0.c
 overlay_gameplay/outside/A40B0.c
 overlay_gameplay/outside/A49A0.c
+overlay_gameplay/outside/bss_8014ED40.c
 overlay_gameplay/outside/AAA70.c
-overlay_gameplay/outside/AE0E0.c
 overlay_gameplay/outside/B2CB0.c
+overlay_gameplay/outside/bss_8014F6D0.c
 overlay_gameplay/outside/B49C0.c
 overlay_gameplay/outside/B8290.c
 overlay_gameplay/outside/B8290_tail.c
@@ -31,10 +34,13 @@ overlay_gameplay/outside/BF9C0.c
 overlay_gameplay/outside/CFE30.c
 overlay_gameplay/outside/F6A50.c
 overlay_gameplay/outside/F7870_empty.c
+overlay_gameplay/outside/bss_8014F820.c
 overlay_gameplay/outside/F7870.c
 overlay_gameplay/outside/F9230.c
+overlay_gameplay/outside/bss_801575D0.c
 overlay_gameplay/outside/FEC70.c
 overlay_gameplay/outside/101840.c
+overlay_gameplay/outside/bss_80158B80.c
 overlay_gameplay/outside/108BF0.c
 overlay_gameplay/outside/buildings.c
 overlay_gameplay/outside/1312D0.c

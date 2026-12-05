@@ -49,6 +49,11 @@ def main():
             "arguments": arguments + [relative],
         })
 
+    # Project headers are not self-contained: they rely on the .c file having
+    # included <ultra64.h> and "common.h" first. clangd parses a header on its
+    # own, so give it the same prelude or every type shows as unknown.
+    header_prelude = ["-include", "ultra64.h", "-include", "common.h"]
+
     headers = sorted((ROOT / "include").rglob("*.h"))
     headers.extend(sorted((ROOT / "src").rglob("*.h")))
     for header in headers:
@@ -56,7 +61,7 @@ def main():
         database.append({
             "directory": str(ROOT),
             "file": relative,
-            "arguments": arguments + ["-x", "c-header", relative],
+            "arguments": arguments + header_prelude + ["-x", "c-header", relative],
         })
 
     output = ROOT / "compile_commands.json"
