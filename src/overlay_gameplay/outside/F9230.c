@@ -1932,7 +1932,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 
 			if (powerupTimer > 0) {
 				powerupTimer = powerupTimer;
-				if (gameplayMode == 1) {
+				if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
 					powerupTimer--;
 				}
 			}

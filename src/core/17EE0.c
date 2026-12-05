@@ -314,7 +314,7 @@ void SetTalkyIndex(s32 arg0) {
 
 u16 func_80017B78_18778(void) {
 	if (D_80052AD0 != 0) {
-		if ((talkyState != 0xFFFF) && ((gameplayMode == 1) || (gameplayMode == 9) || (gameplayMode == 0) || (gameplayMode == 9) || (gameplayMode == 6) || (gameplayMode == 0xC))) {
+		if ((talkyState != 0xFFFF) && ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_DIALOGUE) || (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP) || (gameplayMode == GAMEPLAY_MODE_DIALOGUE) || (gameplayMode == GAMEPLAY_MODE_INSIDE) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING))) {
 			return talkyState;
 		}
 		return 0xFFFF;
@@ -586,7 +586,7 @@ s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2) {
 		*counter = clampedValue;
 		if (clampedValue >= 0xA) {
 			value = D_8003449C_3509C;
-			if ((value == 0) && (gameplayMode != 0)) {
+			if ((value == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_MAP)) {
 				D_8006C560 = gameplayMode;
 				gameplayMode = 9;
 				if ((D_80034484_35084 != 0) && (D_8003447C_3507C == 0) && (D_80034488_35088 == 0)) {

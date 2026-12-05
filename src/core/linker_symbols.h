@@ -154,7 +154,7 @@ extern u8 gameInfoFlags; // Bitflags. See D_80052ACDFlags. (US D_80052ACD) (src:
 extern s32 D_80052AD0;
 extern s32 D_80052AD4;
 extern s32 D_80052AD8;
-extern GameplayMode gameplayMode; // 80052adc
+extern s32 gameplayMode; // 80052adc
 extern s32 D_80052AE0;
 extern Unk80052B2C D_80052AE8;
 extern VehicleInstance* D_80052B20;

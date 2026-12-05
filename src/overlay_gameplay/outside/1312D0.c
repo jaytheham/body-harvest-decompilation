@@ -448,7 +448,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	arg0->hitPoints = 0;
 	if (arg0 == D_80052B34)
 	{
-		if (((arg0->flags & VEHICLE_FLAG_AIRBORNE) && (arg0->typeIndex != 0)) && (gameplayMode == 1))
+		if (((arg0->flags & VEHICLE_FLAG_AIRBORNE) && (arg0->typeIndex != 0)) && (gameplayMode == GAMEPLAY_MODE_NORMAL))
 		{
 			arg0->fuel = 0;
 			D_801591AC = 6;
@@ -456,7 +456,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			osSyncPrintf("Aeroplane is crashing\n");
 			return;
 		}
-		if ((arg0->typeIndex == 0) && (gameplayMode != 0xC)) // if Adam isnt already dead
+		if ((arg0->typeIndex == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
 		{
 			if (waterLevel < D_80052B34->unk2) // if above water, scream?
 			{
@@ -812,7 +812,7 @@ void func_80124D60_133D10(void) {
 			weaponEntry = &weaponTable[bullet->unk20];
 			sparkType = weaponEntry->unk16;
 
-			if ((gameplayMode == 1) || (gameplayMode == 0xC) || (gameplayMode == 3) || (gameplayMode == 0xB)) {
+			if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 				if ((weaponTable[bullet->unk20].weaponFlags & 0x1000) || (bullet->unk20 == 0x5D)) {
 					func_800C31AC_D215C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E);
 				} else if ((weaponTable[bullet->unk20].weaponFlags << 9) < 0) {
@@ -965,7 +965,7 @@ void func_80124D60_133D10(void) {
 		}
 	}
 
-	if (((D_80159320 & 0x40) != 0) && (gameplayMode == 1) && (currentLevel == 2) && func_800A2A88_B1A38()) {
+	if (((D_80159320 & 0x40) != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && (currentLevel == 2) && func_800A2A88_B1A38()) {
 
 		i = 0x17;
 		do {

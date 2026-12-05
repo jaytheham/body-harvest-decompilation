@@ -610,7 +610,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	s16 var_a2;
 
-	if (gameplayMode == GAMEPLAY_MODE_PAUSE_MENU || gameplayMode == 9) {
+	if (gameplayMode == GAMEPLAY_MODE_PAUSE_MENU || gameplayMode == GAMEPLAY_MODE_DIALOGUE) {
 		osSyncPrintf("Do not allocate because in pause\n");
 	}
 	if (D_8015430E >= 0x190) {
@@ -6706,7 +6706,7 @@ void DrawTripleSpinnerEffects(void) {
 			}
 		}
 
-		if (gameplayMode == 1) {
+		if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
 			func_800D5760_E4710(curr, radius, angle, next, 0);
 			func_800D5760_E4710(curr, radius, angle, next, 1);
 			func_800D5760_E4710(curr, radius, angle, next, 2);
@@ -9513,7 +9513,7 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 			arg3 = 0x12C;
 		}
 
-		if ((arg1 < (waterLevel - 0x32)) && ((currentLevel != 4) || (currentShieldWallIndex != 2) || (gameplayMode != 0xB))) {
+		if ((arg1 < (waterLevel - 0x32)) && ((currentLevel != 4) || (currentShieldWallIndex != 2) || (gameplayMode != GAMEPLAY_MODE_UNKB))) {
 
 			for (i = 0; i < 4; i++) {
 				for (j = 0; j < 3; j++) {

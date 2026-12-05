@@ -1278,7 +1278,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	}
 
 	setRandomSeed(D_80052A8C);
-	if ((alienInstances[arg0].flags & ALIEN_FLAG_DEAD) && (gameplayMode != 2)) {
+	if ((alienInstances[arg0].flags & ALIEN_FLAG_DEAD) && (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU)) {
 		inst = &alienInstances[arg0];
 		sp68.unk2 = (func_800038E0_44E0() / 64) + inst->unk8 + inst->unk44;
 		sp68.unk4 = (func_800038E0_44E0() / 64) + inst->unkA + inst->unk42;
@@ -1547,7 +1547,7 @@ void DrawComplexObjects(void) {
 					if (alienInstances[alienId].speed == 0x40) {
 						animIndex = (((u32)alienId + D_80052A8C) / 3U) & 7;
 					} else if (((alienInstances[alienId].flags & 0x8000) && (alienInstances[alienId].flags & 0x20)) || ((drawId | 0) == 0x10)) {
-						if (gameplayMode != 2) {
+						if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
 							alienInstances[alienId].animCounter++;
 						}
 						if (alienInstances[alienId].animCounter == 0x20) {
@@ -2059,7 +2059,7 @@ void func_8007D690_8C640(void) {
 							}
 						}
 
-						if ((D_80052ACA == 2) || (alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD) || (gameplayMode == 3) || (gameplayMode == 0xB)) {
+						if ((D_80052ACA == 2) || (alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 							workValue = D_8014ECCC;
 							continue;
 						} else {

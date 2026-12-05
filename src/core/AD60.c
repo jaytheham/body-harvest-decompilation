@@ -513,7 +513,7 @@ void func_8000B044_BC44(void) {
 	flag_78 = 0; flag_74 = 0;
 	D_80053C96 = (s16)(displayWidth - 0x1E);
 
-	if (gameplayMode == 0) {
+	if (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP) {
 		clip_x_max = 0x280;
 		clip_y_max = 0x1E0;
 	} else {

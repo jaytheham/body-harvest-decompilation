@@ -105,7 +105,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	u8 vehicleType;
 
 	D_80149404 = 0x2D;
-	if ((gameplayMode != 2) && (gameplayMode != 9) && (gameplayMode != 0xA)) {
+	if ((gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) && (gameplayMode != GAMEPLAY_MODE_DIALOGUE) && (gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL)) {
 		if ((D_80160158 != 0) && (D_8016015E == 0)) {
 			D_8016015E = 1;
 			if (arg0->nearFarMode == 1) {

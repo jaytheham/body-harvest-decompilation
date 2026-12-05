@@ -1936,7 +1936,7 @@ void func_800FEDBC_10DD6C(s32 arg0) {
 			blue = 0x46;
 		}
 
-		if (gameplayMode == 1) {
+		if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
 			CreateSpurtEffect((s16)(s32)posX, (s16)(s32)posY, (s16)(s32)posZ, 0, -0xA, 0, 0x1E, 5, 2, 5, red, green, blue, 0xFF);
 
 			tempSin = (f32)((f32)sins((u16)(D_80052B34->unkE + 0x4000)) / 32768.0);
@@ -2687,7 +2687,7 @@ void DisplayVehicles(s32 arg0) {
 							((listIndex == type->unk64) &&
 							((D_80050AD4 == 1) || (vehicle == D_8013FD78_14ED28)))) &&
 							!(D_80159320 & 0x10000) && (D_80031414 == 0) && (vehicle == D_80052B34) &&
-							(D_8015930E == 0) && (gameplayMode == 1) &&
+							(D_8015930E == 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) &&
 							(vehicle->unk1E == 0) && (currentControllerStates[0].button & BUTTON_Z))) &&
 							((vehicle == D_80052B34) || ((model != D_50445A0) && (model != D_9043D50)))) {
 							switch (listIndex) {
@@ -3054,7 +3054,7 @@ void func_80102A0C_1119BC(VehicleInstance *arg0, s16 arg1, s16 arg2, f32 arg3)
   s16 inputYawCos;
   s16 vehicleYawCos;
   s16 vehiclePitchCos;
-  if ((arg0->hitPoints <= 0) || ((gameplayMode != 1) && (arg0 == D_80052B34)))
+  if ((arg0->hitPoints <= 0) || ((gameplayMode != GAMEPLAY_MODE_NORMAL) && (arg0 == D_80052B34)))
   {
 	return;
   }
@@ -3093,7 +3093,7 @@ void func_80102D00_111CB0(VehicleInstance *arg0, f32 arg1, f32 arg2, f32 arg3) {
 	if (arg0->hitPoints <= 0) {
 		return;
 	}
-	if (gameplayMode != 1 && arg0 == D_80052B34) {
+	if (gameplayMode != GAMEPLAY_MODE_NORMAL && arg0 == D_80052B34) {
 		return;
 	}
 	arg0->unk30 += arg1;
@@ -3114,7 +3114,7 @@ void func_80102D00_111CB0(VehicleInstance *arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 void func_80102DDC_111D8C(VehicleInstance *arg0, s16 arg1, s16 arg2, f32 arg3)
 {
-	if ((arg0->hitPoints > 0) && ((gameplayMode == 1) || (arg0 != D_80052B34)))
+	if ((arg0->hitPoints > 0) && ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (arg0 != D_80052B34)))
 	{
 		arg0->unk30 += ((((f32)coss(arg1)) / 32768.0) * (((f32)coss(arg2)) / 32768.0)) * arg3;
 		arg0->unk34 += (((f32)sins(arg2)) / 32768.0) * arg3;
@@ -5302,7 +5302,7 @@ void func_80109B34_118AE4(VehicleInstance *arg0, f32 arg1, f32 arg2) {
 }
 
 void func_80109B74_118B24(VehicleInstance *arg0) {
-	if ((gameplayMode != 0xB) && (D_8015922C->unk8 == 0x1F5) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
+	if ((gameplayMode != GAMEPLAY_MODE_UNKB) && (D_8015922C->unk8 == 0x1F5) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 		if (!(D_80052A8C & 3) && (arg0->typeIndex == 0)) {
 			func_800C3BD8_D2B88(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, 2, 0xFF, 0xEE, 0);
 		}
@@ -5871,7 +5871,7 @@ void func_8010BA04_11A9B4(void) {
 		D_80050AD4 = D_80050AD0;
 	}
 
-	if ((currentControllerStates[0].button & BUTTON_C_DOWN) && (gameplayMode != 3) && (gameplayMode != 0xB) && (D_80159300 == 0)) {
+	if ((currentControllerStates[0].button & BUTTON_C_DOWN) && (gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE) && (gameplayMode != GAMEPLAY_MODE_UNKB) && (D_80159300 == 0)) {
 		flags = D_80052B34->flags;
 		if (!(flags & VEHICLE_FLAG_PATH_GUIDED)) {
 			if (!(flags & VEHICLE_FLAG_AIRBORNE) || ((waterLevel >= D_80052B34->unk2) && !((vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x20000000) && (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x100)))) {
@@ -6817,7 +6817,7 @@ void func_8010F218_11E1C8(void) {
 
 	vehicle = D_80052B34;
 	if (!(vehicleTypes[vehicle->typeIndex].typeFlags & 0x10000000) || (vehicle->typeIndex == 0)) {
-		if ((gameplayMode != 0xB) && (gameplayMode != 3)) {
+		if ((gameplayMode != GAMEPLAY_MODE_UNKB) && (gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
 			if ((currentLevel == 5) && (drowningCounter < 0xC8)) {
 				drowningCounter = 0xC8;
 			}
@@ -8516,7 +8516,7 @@ void func_80113CEC_122C9C(void) {
 	} else {
 		D_80159320 &= ~0x1000;
 	}
-	if (gameplayMode != 0xB) {
+	if (gameplayMode != GAMEPLAY_MODE_UNKB) {
 		playerType = D_80052B34->typeIndex;
 		if ((playerType == 0) && (D_80159300 == 0)) {
 			if ((D_80159320 & 0x1000) || ((D_80052B34->unk2 < waterHeight) && (currentLevel == 5))) {
@@ -8663,7 +8663,7 @@ void func_80113CEC_122C9C(void) {
 			D_801591A0 = vehicle->unk6;
 			D_801591A2 = vehicle->unkA;
 			D_801591A4 = vehicle->unk8;
-			if ((vehicle == D_80052B34) && ((gameplayMode == 3) || (D_801493E2 == 0))) {
+			if ((vehicle == D_80052B34) && ((gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (D_801493E2 == 0))) {
 				func_80113808_1227B8(vehicle);
 			} else {
 				if (vehicle->unk1E != 0) {
@@ -8674,7 +8674,7 @@ void func_80113CEC_122C9C(void) {
 				if ((currentLevel == 1) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->unk2)) {
 					func_80123E90_132E40(vehicle, 0x7FFF);
 				}
-				if (gameplayMode != 2) {
+				if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
 					shortValue = vehicle->typeIndex;
 					if ((currentLevel != 4) || (shortValue != 0xF)) {
 						if (shortValue == 0) {

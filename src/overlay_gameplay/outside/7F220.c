@@ -86,7 +86,7 @@ void UpdateLevelTimer(s16 arg0) {
 	referenceTick[0] = currentTick;
 	elapsedMicro = __ull_div(__ll_mul(elapsedMicro, 0xF4240ULL), D_80035610_36210);
 
-	if (gameplayMode == 1) {
+	if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
 		D_80052A90 += elapsedMicro / 1000U;
 	}
 
@@ -876,7 +876,7 @@ void doOutsideGameplayLoop(void)
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
-		if ((gameplayMode == 12) && (D_8006C558 == (-1)))
+		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (D_8006C558 == (-1)))
 		{
 			currentControllerStates[0].button = 0;
 			currentControllerStates[0].stick_x = 0;
@@ -917,9 +917,9 @@ void doOutsideGameplayLoop(void)
 		}
 		switch (gameplayMode)
 		{
-		case 2:
+		case GAMEPLAY_MODE_PAUSE_MENU:
 
-		case 9:
+		case GAMEPLAY_MODE_DIALOGUE:
 			setRandomSeed(0xFACADE);
 			func_800E87C8_F7778();
 			func_80070CC0_7FC70();
@@ -928,7 +928,7 @@ void doOutsideGameplayLoop(void)
 			func_8000B044_BC44();
 			break;
 
-		case 11:
+		case GAMEPLAY_MODE_UNKB:
 			func_800F0094_FF044();
 			func_80070CC0_7FC70();
 			func_800E87C8_F7778();
@@ -939,7 +939,7 @@ void doOutsideGameplayLoop(void)
 			D_80052A8C++;
 			break;
 
-		case 1:
+		case GAMEPLAY_MODE_NORMAL:
 			func_800E87C8_F7778();
 			func_80070CC0_7FC70();
 			func_80071F28_80ED8();
@@ -949,7 +949,7 @@ void doOutsideGameplayLoop(void)
 			D_80052A8C++;
 			break;
 
-		case 3:
+		case GAMEPLAY_MODE_LEVEL_START_CUTSCENE:
 			RunQueuedCallbacks();
 			func_800F0094_FF044();
 			func_800E72A0_F6250();
@@ -966,7 +966,7 @@ void doOutsideGameplayLoop(void)
 			D_80052A8C++;
 			break;
 
-		case 10:
+		case GAMEPLAY_MODE_END_OF_LEVEL:
 			setRandomSeed(0xFACADE);
 			func_800E87C8_F7778();
 			func_80070CC0_7FC70();
@@ -983,7 +983,7 @@ void doOutsideGameplayLoop(void)
 			}
 			break;
 
-		case 0:
+		case GAMEPLAY_MODE_LEVEL_MAP:
 			playMapMusic();
 			func_8009811C_A70CC();
 			UpdateLevelTimer((s16)1);
@@ -1009,7 +1009,7 @@ void doOutsideGameplayLoop(void)
 			D_8014ED56 = 0;
 			break;
 
-		case 16:
+		case GAMEPLAY_MODE_INVENTORY:
 			playInventoryMusic();
 			guess_displayInventory();
 			if (D_80052550 != 0)
@@ -1024,7 +1024,7 @@ void doOutsideGameplayLoop(void)
 			D_8014ED56 = 0;
 			break;
 
-		case 6:
+		case GAMEPLAY_MODE_INSIDE:
 			func_80008C18_9818();
 			func_800EA5B8_F9568();
 			RunInsideGameplay();
@@ -1044,13 +1044,13 @@ void doOutsideGameplayLoop(void)
 			GiveDelayedPowerUps();
 			func_80115A74_124A24();
 			UpdateLevelTimer((s16)1);
-			if (gameplayMode == 12)
+			if (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING)
 			{
 				exitFlag = 1;
 			}
 			break;
 
-		case 12:
+		case GAMEPLAY_MODE_LEVEL_ENDING:
 			D_800476A2 = 1;
 			func_800E87C8_F7778();
 			func_80070CC0_7FC70();
@@ -1081,24 +1081,24 @@ void doOutsideGameplayLoop(void)
 			}
 			break;
 
-		case 4:
+		case GAMEPLAY_MODE_SAVE_BEACON:
 
-		case 5:
+		case GAMEPLAY_MODE_UNK5:
 
-		case 7:
+		case GAMEPLAY_MODE_LOADING_LEVEL:
 
-		case 8:
+		case GAMEPLAY_MODE_UNK8:
 
-		case 13:
+		case GAMEPLAY_MODE_FRONTEND:
 
-		case 14:
+		case GAMEPLAY_MODE_UNKE:
 
-		case 15:
+		case GAMEPLAY_MODE_LEVEL_ENDED:
 			break;
 		}
 
 		D_80052AD8++;
-		if ((gameplayMode != 10) && (D_80052AD0 == 0))
+		if ((gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL) && (D_80052AD0 == 0))
 		{
 			gameplayMode = 12;
 		}
@@ -1222,13 +1222,13 @@ void doOutsideGameplayLoop(void)
 			}
 		}
 		func_80073B78_82B28();
-		if (gameplayMode != 0)
+		if (gameplayMode != GAMEPLAY_MODE_LEVEL_MAP)
 		{
 			if ((D_801493D8 == 1) || (D_801493D8 == 2))
 			{
 				func_800E7B20_F6AD0(D_80052B34, D_801493D8);
 			}
-			if (gameplayMode == 1)
+			if (gameplayMode == GAMEPLAY_MODE_NORMAL)
 			{
 				if (((D_80159320 << 13) < 0) && D_80158FF4 != 0)
 				{

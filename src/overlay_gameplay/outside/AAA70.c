@@ -591,7 +591,7 @@ void DrawStatusBars(void)
 		}
 	}
 	D_8014F202 = 0;
-	if (gameplayMode != 0xC)
+	if (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)
 	{
 		if (selectedAlien != 0)
 		{

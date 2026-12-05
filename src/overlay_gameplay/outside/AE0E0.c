@@ -387,7 +387,7 @@ void DisplayScanner(void) {
 	sp170.unk4 = -1;
 
 	if (cullDisabled != 3) {
-		if (gameplayMode == 0xA) {
+		if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 			HideHudPanels();
 		} else if ((func_80017B78_18778() != 1) && (func_80018A58_19658() == 0) && (transitionRequest != 2) && (D_80052AD0 != 0)) {
 			ShowHudPanels();

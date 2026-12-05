@@ -425,7 +425,7 @@ void DrawEndOfLevelScreen(void)
 	s32 fadeCopy;
 	u8 levelText[0x24];     // Buffer for assembling stage/level name text
 
-	if (gameplayMode == 10) {
+	if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 		if (D_80140C80_14FC30 != 0) {
 			// Fade-out in progress: once the fade finishes, move to the next state
 			if (D_80140C7C_14FC2C > 0) {

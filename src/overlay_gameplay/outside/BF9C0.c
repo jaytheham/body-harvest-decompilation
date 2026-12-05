@@ -2364,7 +2364,7 @@ void func_800B879C_C774C(void) {
 	VehicleInstance* vehicle;
 	f32 two;
 
-	if (gameplayMode != 2) {
+	if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
 		if (D_8014F838 == 1) {
 			waterLevel -= waterLevel >> 2;
 		}
@@ -3460,7 +3460,7 @@ void DrawShieldWalls(void) {
 						scrollT = (u32)(D_80052A8C * 10) % 32000U;
 					}
 
-					if ((gameplayMode != 3) && (gameplayMode != 0xB)) {
+					if ((gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE) && (gameplayMode != GAMEPLAY_MODE_UNKB)) {
 						alphaStart = GetDistanceFadedAlpha((s16)(s32)((f32)segStartX - D_80052B2C->unk0), (s16)(s32)((f32)segStartZ - D_80052B2C->unk8), 0, 0x64);
 						alphaEnd = GetDistanceFadedAlpha((s16)(s32)((f32)segEndX - D_80052B2C->unk0), (s16)(s32)((f32)segEndZ - D_80052B2C->unk8), 0, 0x64);
 					} else {
@@ -4464,7 +4464,7 @@ void func_800BED30_CDCE0(void) {
 			D_80047745 = (u32)((D_800313F0_31FF0 >> 2) + (((f32)(u32)D_800313F0_31FF0 * lightFactor) * 0.75));
 		}
 		func_800B345C_C240C(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
-		if (((u32)D_8013D9B0_14C960 > 0U) && (gameplayMode == 1) && ((D_8013D9B4_14C964 == 0) || (D_8013D9B0_14C960 >= 0x3D))) {
+		if (((u32)D_8013D9B0_14C960 > 0U) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && ((D_8013D9B4_14C964 == 0) || (D_8013D9B0_14C960 >= 0x3D))) {
 			D_8013D9B0_14C960 -= 1;
 			if (D_8013D9B0_14C960 >= 0x24) {
 				func_80137468_146418(-1, 0x21);

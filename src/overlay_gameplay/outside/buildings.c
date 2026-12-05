@@ -1153,7 +1153,7 @@ void func_80118774_127724(void) {
 	} while (i--);
 
 	if (func_8000726C_7E6C(0x2A) == 0) {
-		if ((gameplayMode == 0xB) || (gameplayMode == 3)) {
+		if ((gameplayMode == GAMEPLAY_MODE_UNKB) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
 			x = D_80157F08.unk18 >> 6;
 			z = D_80157F08.unk1A >> 6;
 		} else {
@@ -3043,7 +3043,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 
 	*arg2 = D_802B2080[(searchIndex << 12) + (s16)(s32)localX + ((s16)(s32)localZ << 6)];
 
-	if ((inst->buildingType == D_8015EA29) && (gameplayMode == 3) && (localZ > 48.0)) {
+	if ((inst->buildingType == D_8015EA29) && (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) && (localZ > 48.0)) {
 		*arg2 = (s16)(s32)(((64.0 - localZ) * 1.93333) + 16.0);
 	}
 
@@ -3242,7 +3242,7 @@ void func_8011EB40_12DAF0(BuildingInstance *arg0) {
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-	if (gameplayMode != 2) {
+	if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
 
 		if (D_8015EA4A < 3) {
 			if ((D_8015EA4A == 2) && (D_8015EA44 > 0)) {
@@ -3392,7 +3392,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 	gSPClearGeometryMode(displayListCursor++, G_CULL_FRONT);
 
-	if (gameplayMode == 1) {
+	if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
 		s32 distanceX;
 
 		if (D_8015EA52 != 0) {
