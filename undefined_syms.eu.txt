@@ -1463,7 +1463,6 @@ D_8015EB70 = eu_D_8015EBA0; /* 0x8015EBA0, overlay_gameplay_outside BSS */
 D_8015EB77 = eu_D_8015EBA7; /* 0x8015EBA7, overlay_gameplay_outside BSS */
 D_8015EB78 = eu_D_8015EBA8; /* 0x8015EBA8, overlay_gameplay_outside BSS */
 D_8015EB7C = eu_D_8015EBAC; /* 0x8015EBAC, overlay_gameplay_outside BSS */
-D_8015EB80 = ALIGN(overlay_gameplay_outside_buildings_c_bss, 0x10); /* 0x8015EBB0 */
 D_8015EB86 = ALIGN(overlay_gameplay_outside_buildings_c_bss, 0x10) + 0x6; /* 0x8015EBB6 */
 D_8015EB88 = ALIGN(overlay_gameplay_outside_buildings_c_bss, 0x10) + 0x8; /* 0x8015EBB8 */
 D_8015EB90 = ALIGN(overlay_gameplay_outside_1312D0_c_bss, 0x10); /* 0x8015EBC0 */

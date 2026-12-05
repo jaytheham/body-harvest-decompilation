@@ -344,6 +344,10 @@ s32 func_801168E8_125898(s16 arg0, s16 arg1) {
 
 // guess_initBuildingsDoors
 // AI - Initializes buildingTypes, buildingInstances, D_800522C0 and D_80052A7C via func_80116784_125734.
+/* ====================== .bss ====================== */
+
+s32 D_8015EB80;
+
 void func_8011694C_1258FC(void) {
 	union {
 		s32 nearestDelta;
@@ -3223,7 +3227,6 @@ void func_8011EAF8_12DAA8(s32 arg0, s32 arg1) {
 void func_8011EB40_12DAF0(BuildingInstance *arg0) {
 	s16 tempS1;
 	s32 varS0;
-	static s32 rotorStatePrefix;
 	static s16 rotorAngle;
 
 	gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
