@@ -377,8 +377,7 @@ VehicleAudioSpec D_800330B0_33CB0[5][21] = {
 	},
 };
 
-/* Per-level sound IDs. The weapon sound lookup in func_80015674_16274 reads this as a flat s16
- * table starting 10 entries earlier, inside the last D_800330B0_33CB0 entry. */
+/* Per-level sound IDs. */
 s16 D_80033A88_34688[5][16] = {
 	{217, 217, 217, 217, 217, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 	{217, 217, 217, 217, 217, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -387,6 +386,7 @@ s16 D_80033A88_34688[5][16] = {
 	{225, 225, 225, 225, 225, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 };
 
+/* Weapon sound remap: indexed by weapon sound ID - 90 (WeaponType.unkC) in func_80015674_16274. */
 s16 D_80033B28_34728[] = {
 	140, 140, 140, -1, 141, 142, -1, -1, -1, -1, -1, -1, -1, -1, 144, 144, -1, 145,
 };
@@ -1941,7 +1941,7 @@ void SetSoundPan(s16 arg0, u8 arg1) {
 
 void func_80015674_16274(s16 arg0) {
 	if ((D_8006AB88 != 0) && (arg0 != -1) && (arg0 < 0x74)) {
-		func_800153D8_15FD8(((s16 *)D_80033A88_34688)[arg0 - 10]);
+		func_800153D8_15FD8(D_80033B28_34728[arg0 - 90]);
 	}
 }
 
