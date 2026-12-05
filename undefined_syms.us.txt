@@ -1,86 +1,9 @@
-CollisionHitRecord = D_8015F9D0;
-/* Symbols within overlay_gameplay/outside data section */
-D_80145C10_154BC0 = weaponTable + 0x30; /* 0x80145C10 */
-D_801465B8_155568 = weaponTable + 0x9D8; /* 0x801465B8 */
-D_801475F0_1565A0 = D_801475F0_1565A0data; /* 0x801475F0 */
-D_801479B0_156960 = D_801479B0_156960data; /* 0x801479B0 */
-D_80147C30_156BE0 = D_80147C30_156BE0data; /* 0x80147C30 */
+/* ---------------------------------------------------------------------------
+ * Fixed addresses. These do not depend on where anything is linked, so they
+ * stay as they are.
+ * ------------------------------------------------------------------------- */
 
-/* Write alias for D_80140C84 to prevent address CSE */
-D_80140C84_W = D_80140C84_14FC34; /* 0x80140C84 */
-D_040A6650 = 0x040A6650;
-D_040A8F70 = 0x040A8F70;
-D_040AAE40 = 0x040AAE40;
-D_040B1A40 = 0x040B1A40;
-audioCmdBuffers = ALIGN(core_53F0_c_bss, 0x10); /* 0x8003FB20 */ /* (US D_8003FB20) */
-D_8003FB28 = ALIGN(core_53F0_c_bss, 0x10) + 0x8; /* 0x8003FB28 */
-D_8003FB38 = ALIGN(core_53F0_c_bss, 0x10) + 0x18; /* 0x8003FB38 */
-audioBufferCursor = D_800431A8; /* 0x800431A8, core BSS */ /* (US D_800431A8) */
-saveFileBuffer = D_800431C0; /* 0x800431C0, core BSS */ /* (US D_800431C0) */
-motorMesgQueue = D_80043388; /* 0x80043388, core BSS */ /* (US D_80043388) */
-controllerButtonStates = D_800475D8; /* 0x800475D8, core BSS */ /* (US D_800475D8) */
-currentShieldWallIndex = D_80047F94; /* 0x80047F94, core BSS */ /* (US D_80047F94) */
-beaconsDeployed = D_80047F98; /* 0x80047F98, core BSS */ /* (US D_80047F98) */
-missionCompleteSet = D_8004D154; /* 0x8004D154, core BSS */ /* (US D_8004D154) */
-missionFailSet = D_8004D158; /* 0x8004D158, core BSS */ /* (US D_8004D158) */
-D_8004DC48 = D_8004DC48_storage; /* 0x8004DC48, core BSS */
-D_8004DC50 = D_8004DC50_storage; /* 0x8004DC50, core BSS */
-callbackFunctions = D_8004DC68; /* 0x8004DC68, core BSS */ /* (US D_8004DC68) */
-terrainHeightmap = D_80052A94; /* 0x80052A94, core BSS */ /* (US D_80052A94) */
-transitionRequest = D_80052AC8; /* 0x80052AC8, core BSS */ /* (US D_80052AC8) */
-gameInfoFlags = D_80052ACD; /* 0x80052ACD, core BSS */ /* (US D_80052ACD) */
-cpuFramePrepTime = D_80052B38; /* 0x80052B38, core BSS */ /* (US D_80052B38) */
-gfxTaskLatency = D_80052B3C; /* 0x80052B3C, core BSS */ /* (US D_80052B3C) */
-effectOffsetX = D_80059CD2; /* 0x80059CD2, core BSS */ /* (US D_80059CD2) */
-effectOffsetY = D_80059CD4; /* 0x80059CD4, core BSS */ /* (US D_80059CD4) */
-gameTime = D_8005BAF0; /* 0x8005BAF0, core BSS */ /* (US D_8005BAF0) */
-displayListCursor = D_8005BB2C; /* 0x8005BB2C, core BSS */ /* (US D_8005BB2C) */
-vertexCursor = D_8005BB34; /* 0x8005BB34, core BSS */ /* (US D_8005BB34) */
-matrixCursor = D_8005BB38; /* 0x8005BB38, core BSS */ /* (US D_8005BB38) */
-D_8005BB50 = D_8005BB50_storage; /* 0x8005BB50, core BSS */
-D_8005BF58 = D_8005BF58_storage; /* 0x8005BF58, core BSS */
-D_8005C760 = D_8005C760_storage; /* 0x8005C760, core BSS */
-D_8005CF68 = D_8005CF68_storage; /* 0x8005CF68, core BSS */
-D_80064F70 = D_80064F70_storage; /* 0x80064F70, core BSS */
-D_80065F78 = D_80065F78_storage; /* 0x80065F78, core BSS */
-D_80066780 = D_80066780_storage; /* 0x80066780, core BSS */
-displayWidth = D_80068084; /* 0x80068084, core BSS */ /* (US D_80068084) */
-D_80068084_TextRead = displayWidth;
-screenHeight = D_80068088; /* 0x80068088, core BSS */ /* (US D_80068088) */
-videoInterfaceXScale = D_8006808C; /* 0x8006808C, core BSS */
-videoInterfaceYScale = D_80068090; /* 0x80068090, core BSS */
-scheduler = D_800680A0; /* 0x800680A0, core BSS */ /* (US D_800680A0) */
-D_80068328 = D_80068328_storage; /* 0x80068328, core BSS */
-unpackedSize = D_8006AA60; /* 0x8006AA60, core BSS */ /* (US D_8006AA60) */
-sndPlayer = ALIGN(core_12C80_c_bss, 0x10); /* 0x8006AB10 */ /* (US D_8006AB10) */
-D_8006AB18 = ALIGN(core_12C80_c_bss, 0x10) + 0x8; /* 0x8006AB18 */
-talkyFrameCounter = D_8006C55C; /* 0x8006C55C, core BSS */ /* (US D_8006C55C) */
-talkyState = D_8006C55E; /* 0x8006C55E, core BSS */ /* (US D_8006C55E) */
-commsRingBuffer = D_8006C580; /* 0x8006C580, core BSS */ /* (US D_8006C580) */
-D_8006F0C0 = leoDiskStack; /* 0x8006F0C0 */
-D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
-func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x80070270 */
-D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
-D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
-D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80094950 */
-D_800949D4 = D_800949D4_64E84; /* 0x800949D4 */
-/* Symbols within overlay_gameplay/inside 1648A0.c data section (addresses aliased into D_8009E4C8_186588) */
-D_8009E8D8_186998 = D_186998_unk; /* 0x8009E8D8 */
-D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E8DC */
-/* Symbols within overlay_gameplay/inside 167C90.c rodata (bytes provided by D_800A4F2X_bytes arrays) */
-D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
-D_800FCF50 = overlay_gameplay_inside_bss_800A5860_end + 0x4; /* 0x800FCF50 */
-/* Volatile read/write alias for func_800C927C_D822C (canonical D_80156EDA is auto-detected). */
-D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
-greeceTntExplosionA = D_80157F98; /* 0x80157F98, overlay_gameplay_outside BSS */ /* (US D_80157F98) */
-greeceTntExplosionB = D_80157F9A; /* 0x80157F9A, overlay_gameplay_outside BSS */ /* (US D_80157F9A) */
-greeceAirportTrainingTimer = overlay_level_greece_data_bin + 0x0; /* 0x802DE460 */ /* (US D_802DE460) */
-greeceTrainingVehicleIndex = overlay_level_greece_data_bin + 0x2; /* 0x802DE462 */ /* (US D_802DE462) */
-greecePollsturaFireTimer = overlay_level_greece_data_bin + 0x4; /* 0x802DE464 */ /* (US D_802DE464) */
-greeceAmbulanceBridgeTimer = overlay_level_greece_data_bin + 0x6; /* 0x802DE466 */ /* (US D_802DE466) */
-greeceAtlantisOffsetX = overlay_level_greece_data_bin + 0x8; /* 0x802DE468 */ /* (US D_802DE468) */
-greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE46A */ /* (US D_802DE46A) */
-D_803DA800 = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
+/* RCP and PI hardware registers. */
 D_A4040010 = 0xA4040010;
 D_A4300008 = 0xA4300008;
 D_A430000C = 0xA430000C;
@@ -91,109 +14,41 @@ D_A4600024 = 0xA4600024;
 D_A4600028 = 0xA4600028;
 D_A460002C = 0xA460002C;
 D_A4600030 = 0xA4600030;
-
 D_A4800018 = 0xA4800018;
+
+/* Segmented addresses: offsets into asset banks. */
+D_040A6650 = 0x040A6650;
+D_040A8F70 = 0x040A8F70;
+D_040AAE40 = 0x040AAE40;
+D_040B1A40 = 0x040B1A40;
 D_D040F50 = 0x0D040F50;
 
-/* libultra globals referenced by libultra_rom lib objects (data lives in the core databin) */
-osClockRate = libultra_sinf_c; /* 0x80035610 */
-osViClock = D_80035618_36218; /* 0x80035618 */
-__osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
-__osDiskHandle = D_8006F094; /* 0x8006F094, core BSS */
+D_803DA800 = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
 
-debugCameraDistanceX = D_8013E438_14D3E8; /* 0x8013E438 */
-debugCameraDistanceY = D_8013E438_14D3E8; /* 0x8013E438 */
-debugCameraDistanceZ = D_8013E438_14D3E8; /* 0x8013E438 */
+/* RSP and RDP commands take physical RDRAM addresses. */
+graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;
+graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
+screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
+outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
+buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
+zBufferPhysical = D_803DA800 - 0x80000000;
 
-D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
+/* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
+   sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
+coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);
 
-D_802E7C38_R = D_802E7C38;
+/* ---------------------------------------------------------------------------
+ * Names for linker-generated segment symbols. They already move with the
+ * layout; they stay until the code that uses them is written with the
+ * segment symbols directly.
+ * ------------------------------------------------------------------------- */
 
-/* Write aliases of C sound variation counters. */
-D_80033C6C_3486C_W = D_80033C6C_3486C;
-D_80033C80_34880_W = D_80033C80_34880;
-
-/* Hardware state. */
-osViClock = D_80035618_36218;
-
-__osRcpImTable = D_80039C40_3A840;
-
-D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial;
-D_8003E290_3EE90 = D_8003E290_3EE90_initial;
-D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial;
-
-/* Word-array view of the frontend fixed-point matrix scratch buffer. */
-D_800DE070_words = D_800DE070;
-
-/* Reference libultra globals. */
-CartRomHandle = D_8006EFA0; /* 0x8006EFA0, core BSS */
-LeoDiskHandle = D_8006F020; /* 0x8006F020, core BSS */
-
+func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x80070270 */
+D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
+D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
+D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
+D_800FCF50 = overlay_gameplay_inside_bss_800A5860_end + 0x4; /* 0x800FCF50 */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DEE0 */
-D_8004758B = currentControllerStates + 3;
-
-D_800FCA92_W = interiorMenuPhase;
-
-/* Distinct views preserve IDO's halfword state loads and branch-join stores. */
-D_801409EC_Read = D_801409EC_14F99C;
-D_801409F0_Read = D_801409F0_14F9A0;
-
-D_801409EC_Update = D_801409EC_14F99C;
-D_801409F0_Update = D_801409F0_14F9A0;
-
-D_801409EC_Shift = D_801409EC_14F99C;
-D_801409F0_Shift = D_801409F0_14F9A0;
-
-D_801409EC_Next = D_801409EC_14F99C;
-D_801409F0_Next = D_801409F0_14F9A0;
-
-D_801409F0_Begin = D_801409F0_14F9A0;
-
-D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED; /* 0x8016006D */
-
-D_800476C8_words = D_800476C8;
-
-/* Camera counter aliases share the mutable counter storage. */
-D_80140CFC_Reset = D_80140CFC_14FCAC;
-D_80140CFC_Decrement = D_80140CFC_14FCAC;
-D_80140CF8_Reset = D_80140CF8_14FCA8;
-D_801593EC_Write = D_801593EC;
-D_80052B34_Read = D_80052B34;
-
-D_80153300_slotView = D_80153300;
-
-D_80052B48_Reset = D_80052B48;
-
-D_80047FAE_NameEnd = D_80047FAE; /* 0x80047FAE, core BSS */
-
-D_80031420_Options = D_80031408 + 0x18; /* 0x80031420 */
-
-frontendSelectedEntry = D_800D74A4;
-
-D_802E7C44_Write = D_802E7C44;
-
-/* Six-byte tree vectors spanning the split word and halfword definitions. */
-D_8013BCCC_Vector = D_8013BCCC_14AC7C;
-D_8013BCD4_Vector = D_8013BCD4_14AC84;
-
-D_8013D50C = D_8013D50C_14C4BC;
-D_8013D510 = D_8013D510_14C4C0;
-
-D_80059C90_words = D_80059C90;
-
-/* Read view of the function-local flash counter. */
-D_8013DB00_14CAB0 = D_8013DB04_14CAB4 - 0x4;
-
-D_80052B40_HudX = D_80052B40;
-
-D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Text2 = D_8013D734_14C6E4;
-D_8014ED56_Text2 = D_8014ED56;
-D_8014ED56_Write = D_8014ED56;
-D_8014EDDE = D_8014EDDC + 2;
-D_8014F1E0_Set = D_8014F1E0;
-D_800949D8_64E88 = D_800949E0_64E90 - 8;
 
 /* Regional loader asset banks. */
 hudIconsRomStart = _hud_iconsSegmentRomStart;
@@ -210,9 +65,6 @@ audioBankControlRomStart = _audio_bank_controlSegmentRomStart;
 audioSamplesRomStart = _audio_samplesSegmentRomStart;
 audioSequencesRomStart = _audio_sequencesSegmentRomStart;
 audioBankControlRomEnd = _audio_bank_controlSegmentRomEnd;
-/* Segment 3 addresses consumed by the animation DMA and graphics code. */
-cutsceneCameraRecordsSegAddr = 0x03000000 + (_cutscene_camera_recordsSegmentRomStart - animationDataRomStart);
-dialoguePortraitsSegAddr = 0x03000000 + (_dialogue_portraitsSegmentRomStart - animationDataRomStart);
 javaModelsRomStart = _java_modelsSegmentRomStart;
 americaModelsRomStart = _america_modelsSegmentRomStart;
 siberiaModelsRomStart = _siberia_modelsSegmentRomStart;
@@ -229,39 +81,22 @@ siberiaInteriorTexturesRomStart = _siberia_interior_texturesSegmentRomStart;
 cometInteriorModelsRomStart = _comet_interior_modelsSegmentRomStart;
 cometInteriorTexturesRomStart = _comet_interior_texturesSegmentRomStart;
 
-/* Shared blank menu label in AAA70.c rodata. */
-D_801426B8_151668 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8; /* 0x801426B8 */
+/* Segment 3 addresses consumed by the animation DMA and graphics code. */
+cutsceneCameraRecordsSegAddr = 0x03000000 + (_cutscene_camera_recordsSegmentRomStart - animationDataRomStart);
+dialoguePortraitsSegAddr = 0x03000000 + (_dialogue_portraitsSegmentRomStart - animationDataRomStart);
 
-/* RSP and RDP commands take physical RDRAM addresses. */
-graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;
-graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
-screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
-outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
-buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
-zBufferPhysical = D_803DA800 - 0x80000000;
+/* ---------------------------------------------------------------------------
+ * Variables at fixed offsets in a level's data area, which the level loads
+ * straight after its code and BSS. The data area is a binary blob, so these
+ * stay until it is defined in C.
+ * ------------------------------------------------------------------------- */
 
-/* Tentative C definitions whose storage is in core BSS. */
-weaponSlots = weaponSlots_storage; /* 0x80048138 */
-
-/* Tentative C definitions whose storage is in overlay_gameplay_outside BSS. */
-D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
-D_8015F9D0 = D_8015F9D0_storage; /* 0x8015F9D0 */
-/* BSS symbols inside a larger generated label. */
-D_80157F9F = D_80157F9E + 0x1; /* 0x80157F9F, inside D_80157F9E */
-D_8014D182 = D_8014D180 + 0x2; /* 0x8014D182, inside D_8014D180 */
-D_80157F76 = D_80157F74 + 0x2; /* 0x80157F76, inside D_80157F74 */
-D_80157F7C = D_80157F78 + 0x4; /* 0x80157F7C, inside D_80157F78 */
-D_80157F80 = D_80157F78 + 0x8; /* 0x80157F80, inside D_80157F78 */
-D_80157F84 = D_80157F78 + 0xC; /* 0x80157F84, inside D_80157F78 */
-D_80157F88 = D_80157F78 + 0x10; /* 0x80157F88, inside D_80157F78 */
-D_80157F95 = D_80157F94 + 0x1; /* 0x80157F95, inside D_80157F94 */
-D_80157F98 = D_80157F96 + 0x2; /* 0x80157F98, inside D_80157F96 */
-D_80157F9A = D_80157F96 + 0x4; /* 0x80157F9A, inside D_80157F96 */
-
-/* Tentative C definitions whose storage is in overlay_gameplay_inside BSS. */
-D_800E6468 = D_800E6468_storage; /* 0x800E6468 */
-
-/* Variables at fixed offsets in a level's data area, which the level loads straight after its code and BSS. */
+greeceAirportTrainingTimer = overlay_level_greece_data_bin + 0x0; /* 0x802DE460 */ /* (US D_802DE460) */
+greeceTrainingVehicleIndex = overlay_level_greece_data_bin + 0x2; /* 0x802DE462 */ /* (US D_802DE462) */
+greecePollsturaFireTimer = overlay_level_greece_data_bin + 0x4; /* 0x802DE464 */ /* (US D_802DE464) */
+greeceAmbulanceBridgeTimer = overlay_level_greece_data_bin + 0x6; /* 0x802DE466 */ /* (US D_802DE466) */
+greeceAtlantisOffsetX = overlay_level_greece_data_bin + 0x8; /* 0x802DE468 */ /* (US D_802DE468) */
+greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE46A */ /* (US D_802DE46A) */
 javaEvacuationTimer = overlay_level_java_data_bin + 0x0; /* 0x802E0FB0 */
 D_802E0FB2 = overlay_level_java_data_bin + 0x2; /* 0x802E0FB2 */
 D_802E0FB4 = overlay_level_java_data_bin + 0x4; /* 0x802E0FB4 */
@@ -289,8 +124,205 @@ D_802E7C60 = overlay_level_comet_data_bin + 0x30; /* 0x802E7C60 */
 D_802E7C64 = overlay_level_comet_data_bin + 0x34; /* 0x802E7C64 */
 D_802E7C68 = overlay_level_comet_data_bin + 0x38; /* 0x802E7C68 */
 D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
-/* Segment boundaries and addresses inside data, by name. */
-D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
-/* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
-   sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
-coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);
+
+/* ---------------------------------------------------------------------------
+ * Names for generated BSS labels. No C file declares these variables yet, so
+ * gap_bss labels them with placeholder names and C reaches them through these
+ * names. They move with their gap. To drop one, name the address in
+ * symbol_addrs.us.txt and re-extract, or declare the variable in its C file.
+ * ------------------------------------------------------------------------- */
+
+audioBufferCursor = D_800431A8; /* 0x800431A8, core BSS */ /* (US D_800431A8) */
+saveFileBuffer = D_800431C0; /* 0x800431C0, core BSS */ /* (US D_800431C0) */
+motorMesgQueue = D_80043388; /* 0x80043388, core BSS */ /* (US D_80043388) */
+controllerButtonStates = D_800475D8; /* 0x800475D8, core BSS */ /* (US D_800475D8) */
+D_80047FAE_NameEnd = D_80047FAE; /* 0x80047FAE, core BSS */
+currentShieldWallIndex = D_80047F94; /* 0x80047F94, core BSS */ /* (US D_80047F94) */
+beaconsDeployed = D_80047F98; /* 0x80047F98, core BSS */ /* (US D_80047F98) */
+missionCompleteSet = D_8004D154; /* 0x8004D154, core BSS */ /* (US D_8004D154) */
+missionFailSet = D_8004D158; /* 0x8004D158, core BSS */ /* (US D_8004D158) */
+callbackFunctions = D_8004DC68; /* 0x8004DC68, core BSS */ /* (US D_8004DC68) */
+terrainHeightmap = D_80052A94; /* 0x80052A94, core BSS */ /* (US D_80052A94) */
+transitionRequest = D_80052AC8; /* 0x80052AC8, core BSS */ /* (US D_80052AC8) */
+gameInfoFlags = D_80052ACD; /* 0x80052ACD, core BSS */ /* (US D_80052ACD) */
+cpuFramePrepTime = D_80052B38; /* 0x80052B38, core BSS */ /* (US D_80052B38) */
+gfxTaskLatency = D_80052B3C; /* 0x80052B3C, core BSS */ /* (US D_80052B3C) */
+effectOffsetX = D_80059CD2; /* 0x80059CD2, core BSS */ /* (US D_80059CD2) */
+effectOffsetY = D_80059CD4; /* 0x80059CD4, core BSS */ /* (US D_80059CD4) */
+gameTime = D_8005BAF0; /* 0x8005BAF0, core BSS */ /* (US D_8005BAF0) */
+displayListCursor = D_8005BB2C; /* 0x8005BB2C, core BSS */ /* (US D_8005BB2C) */
+vertexCursor = D_8005BB34; /* 0x8005BB34, core BSS */ /* (US D_8005BB34) */
+matrixCursor = D_8005BB38; /* 0x8005BB38, core BSS */ /* (US D_8005BB38) */
+displayWidth = D_80068084; /* 0x80068084, core BSS */ /* (US D_80068084) */
+screenHeight = D_80068088; /* 0x80068088, core BSS */ /* (US D_80068088) */
+videoInterfaceXScale = D_8006808C; /* 0x8006808C, core BSS */
+videoInterfaceYScale = D_80068090; /* 0x80068090, core BSS */
+scheduler = D_800680A0; /* 0x800680A0, core BSS */ /* (US D_800680A0) */
+unpackedSize = D_8006AA60; /* 0x8006AA60, core BSS */ /* (US D_8006AA60) */
+talkyFrameCounter = D_8006C55C; /* 0x8006C55C, core BSS */ /* (US D_8006C55C) */
+talkyState = D_8006C55E; /* 0x8006C55E, core BSS */ /* (US D_8006C55E) */
+commsRingBuffer = D_8006C580; /* 0x8006C580, core BSS */ /* (US D_8006C580) */
+greeceTntExplosionA = D_80157F98; /* 0x80157F98, overlay_gameplay_outside BSS */ /* (US D_80157F98) */
+greeceTntExplosionB = D_80157F9A; /* 0x80157F9A, overlay_gameplay_outside BSS */ /* (US D_80157F9A) */
+
+/* BSS symbols inside a larger generated label: the gap labels one variable
+ * where C has several. They go when the gap is split at these addresses. */
+D_8014D182 = D_8014D180 + 0x2; /* 0x8014D182, inside D_8014D180 */
+D_80157F76 = D_80157F74 + 0x2; /* 0x80157F76, inside D_80157F74 */
+D_80157F7C = D_80157F78 + 0x4; /* 0x80157F7C, inside D_80157F78 */
+D_80157F80 = D_80157F78 + 0x8; /* 0x80157F80, inside D_80157F78 */
+D_80157F84 = D_80157F78 + 0xC; /* 0x80157F84, inside D_80157F78 */
+D_80157F88 = D_80157F78 + 0x10; /* 0x80157F88, inside D_80157F78 */
+D_80157F95 = D_80157F94 + 0x1; /* 0x80157F95, inside D_80157F94 */
+D_80157F98 = D_80157F96 + 0x2; /* 0x80157F98, inside D_80157F96 */
+D_80157F9A = D_80157F96 + 0x4; /* 0x80157F9A, inside D_80157F96 */
+D_80157F9F = D_80157F9E + 0x1; /* 0x80157F9F, inside D_80157F9E */
+
+/* ---------------------------------------------------------------------------
+ * Tentative C definitions that C needs for codegen. IDO would make them common
+ * symbols, which the linker places elsewhere, so their storage is a gap label
+ * and the C name is an alias of it (see docs/shiftable-builds.md).
+ * ------------------------------------------------------------------------- */
+
+D_8004DC48 = D_8004DC48_storage; /* 0x8004DC48, core BSS */
+D_8004DC50 = D_8004DC50_storage; /* 0x8004DC50, core BSS */
+weaponSlots = weaponSlots_storage; /* 0x80048138 */
+D_8005BB50 = D_8005BB50_storage; /* 0x8005BB50, core BSS */
+D_8005BF58 = D_8005BF58_storage; /* 0x8005BF58, core BSS */
+D_8005C760 = D_8005C760_storage; /* 0x8005C760, core BSS */
+D_8005CF68 = D_8005CF68_storage; /* 0x8005CF68, core BSS */
+D_80064F70 = D_80064F70_storage; /* 0x80064F70, core BSS */
+D_80065F78 = D_80065F78_storage; /* 0x80065F78, core BSS */
+D_80066780 = D_80066780_storage; /* 0x80066780, core BSS */
+D_80068328 = D_80068328_storage; /* 0x80068328, core BSS */
+D_800E6468 = D_800E6468_storage; /* 0x800E6468 */
+D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
+D_8015F9D0 = D_8015F9D0_storage; /* 0x8015F9D0 */
+
+/* ---------------------------------------------------------------------------
+ * libultra globals referenced by the prebuilt libultra_rom objects and the
+ * unmatched libultra asm under names other than the ones their data has.
+ * They stay until those files are built from C.
+ * ------------------------------------------------------------------------- */
+
+osClockRate = libultra_sinf_c; /* 0x80035610 */
+osViClock = D_80035618_36218; /* 0x80035618 */
+__osThreadTail = libultra_visetyscale_c; /* 0x800363A0 */
+__osRcpImTable = D_80039C40_3A840;
+__osDiskHandle = D_8006F094; /* 0x8006F094, core BSS */
+CartRomHandle = D_8006EFA0; /* 0x8006EFA0, core BSS */
+LeoDiskHandle = D_8006F020; /* 0x8006F020, core BSS */
+D_8006F0C0 = leoDiskStack; /* 0x8006F0C0 */
+D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
+
+/* ---------------------------------------------------------------------------
+ * Offsets into a C file's own BSS, rodata or data. These break if that file's
+ * sections change, so they are the next to fix, but each needs C work first:
+ * ------------------------------------------------------------------------- */
+
+/* 53F0.c's BSS, but used from 1050.c and FD80.c too, so they can't be statics there. */
+audioCmdBuffers = ALIGN(core_53F0_c_bss, 0x10); /* 0x8003FB20 */ /* (US D_8003FB20) */
+D_8003FB28 = ALIGN(core_53F0_c_bss, 0x10) + 0x8; /* 0x8003FB28 */
+D_8003FB38 = ALIGN(core_53F0_c_bss, 0x10) + 0x18; /* 0x8003FB38 */
+
+/* 12C80.c's BSS. As file statics they would match only with availableSounds, now a
+ * local static in func_80013818_14418, placed between them; IDO puts it first. */
+sndPlayer = ALIGN(core_12C80_c_bss, 0x10); /* 0x8006AB10 */ /* (US D_8006AB10) */
+D_8006AB18 = ALIGN(core_12C80_c_bss, 0x10) + 0x8; /* 0x8006AB18 */
+
+/* 158330.c's BSS, also used by loader.c. */
+D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */
+
+/* Read view of 13DA70.c's bonusAlpha. Using bonusAlpha directly is one register swap off. */
+D_8016006D = ALIGN(overlay_gameplay_outside_13DA70_c_bss, 0x10) + 0xED; /* 0x8016006D */
+
+/* Shared blank menu label in AAA70.c rodata, used by AE0E0.c. */
+D_801426B8_151668 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8; /* 0x801426B8 */
+
+/* Frontend 4DC90.c data that C has not split into its variables yet. */
+D_80094950 = overlay_gameplay_frontend_4DC90_c; /* 0x80094950 */
+D_800949D4 = D_800949D4_64E84; /* 0x800949D4 */
+D_800949D8_64E88 = D_800949E0_64E90 - 8;
+
+/* Two words after 1648A0.c's NPC table, read under their own names. */
+D_8009E8D8_186998 = D_186998_unk; /* 0x8009E8D8 */
+D_8009E8DC_18699C = D_186998_unk + 0x4; /* 0x8009E8DC */
+
+/* ---------------------------------------------------------------------------
+ * Second names for variables C already defines, kept because C declares them
+ * with a different type or size than the variable (replacing the name doesn't
+ * compile, or compiles differently).
+ * ------------------------------------------------------------------------- */
+
+D_801475F0_1565A0 = D_801475F0_1565A0data; /* 0x801475F0 */
+D_801479B0_156960 = D_801479B0_156960data; /* 0x801479B0 */
+D_80147C30_156BE0 = D_80147C30_156BE0data; /* 0x80147C30 */
+D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial;
+D_8003E290_3EE90 = D_8003E290_3EE90_initial;
+D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial;
+/* Six-byte tree vectors spanning the split word and halfword definitions. */
+D_8013BCCC_Vector = D_8013BCCC_14AC7C;
+D_8013BCD4_Vector = D_8013BCD4_14AC84;
+/* Word-array views. */
+D_800DE070_words = D_800DE070;
+D_800476C8_words = D_800476C8;
+D_80059C90_words = D_80059C90;
+D_8004758B = currentControllerStates + 3;
+D_80031420_Options = D_80031408 + 0x18; /* 0x80031420 */
+D_80052B40_HudX = D_80052B40;
+D_80068084_TextRead = displayWidth;
+CollisionHitRecord = D_8015F9D0;
+debugCameraDistanceX = D_8013E438_14D3E8; /* 0x8013E438 */
+debugCameraDistanceY = D_8013E438_14D3E8; /* 0x8013E438 */
+debugCameraDistanceZ = D_8013E438_14D3E8; /* 0x8013E438 */
+
+/* ---------------------------------------------------------------------------
+ * Read/write aliases IDO needs. Each is a second symbol for the same variable;
+ * a separate symbol stops IDO sharing the address or reusing a loaded value.
+ * Written with the variable's own name, the function no longer matches. These
+ * need the original access pattern found (permuter work).
+ * ------------------------------------------------------------------------- */
+
+/* func_80129354_138304 compares against these two weapons; as &weaponTable[2]
+ * and &weaponTable[105] IDO shares weaponTable's address with the indexing. */
+D_80145C10_154BC0 = weaponTable + 0x30; /* 0x80145C10 */
+D_801465B8_155568 = weaponTable + 0x9D8; /* 0x801465B8 */
+
+D_80033C6C_3486C_W = D_80033C6C_3486C;
+D_80033C80_34880_W = D_80033C80_34880;
+D_80052B34_Read = D_80052B34;
+D_80052B48_Reset = D_80052B48;
+D_800FCA92_W = interiorMenuPhase;
+frontendSelectedEntry = D_800D74A4;
+D_8013D50C = D_8013D50C_14C4BC;
+D_8013D510 = D_8013D510_14C4C0;
+D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
+D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
+D_8013D734_14C6E4_Text2 = D_8013D734_14C6E4;
+/* Read view of the function-local flash counter. */
+D_8013DB00_14CAB0 = D_8013DB04_14CAB4 - 0x4;
+D_80140C84_W = D_80140C84_14FC34; /* 0x80140C84 */
+D_80140CF8_Reset = D_80140CF8_14FCA8;
+D_80140CFC_Reset = D_80140CFC_14FCAC;
+D_80140CFC_Decrement = D_80140CFC_14FCAC;
+D_8014ED56_Text2 = D_8014ED56;
+D_8014ED56_Write = D_8014ED56;
+D_8014EDDE = D_8014EDDC + 2;
+D_8014F1E0_Set = D_8014F1E0;
+D_80153300_slotView = D_80153300;
+D_80156EDA_Draw = D_80156EDA; /* 0x80156EDA, overlay_gameplay_outside BSS */
+D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
+D_801593EC_Write = D_801593EC;
+D_802E7C38_R = D_802E7C38;
+D_802E7C44_Write = D_802E7C44;
+
+/* Distinct views preserve IDO's halfword state loads and branch-join stores. */
+D_801409EC_Read = D_801409EC_14F99C;
+D_801409EC_Update = D_801409EC_14F99C;
+D_801409EC_Shift = D_801409EC_14F99C;
+D_801409EC_Next = D_801409EC_14F99C;
+D_801409F0_Begin = D_801409F0_14F9A0;
+D_801409F0_Read = D_801409F0_14F9A0;
+D_801409F0_Update = D_801409F0_14F9A0;
+D_801409F0_Shift = D_801409F0_14F9A0;
+D_801409F0_Next = D_801409F0_14F9A0;
