@@ -2411,8 +2411,9 @@ u8 D_800AA440_7A8F0[512] = {
 };
 
 // Frontend animation keyframe/source data (part 2: 0x7AAF0-0x7C598)
-u32 D_800AA640_7AAF0[2] = {
-    0x629BDEBC, 0x63290000,
+u8 D_800AA640_7AAF0[2][3] = {
+    { 0x62, 0x9B, 0xDE },
+    { 0xBC, 0x63, 0x29 },
 };
 
 u32 D_800AA648_7AAF8[16] = {
