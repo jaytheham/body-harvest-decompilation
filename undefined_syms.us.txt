@@ -172,10 +172,7 @@ D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F270 */
  * sections change, so they are the next to fix, but each needs C work first:
  * ------------------------------------------------------------------------- */
 
-/* 53F0.c's BSS, but used from 1050.c and FD80.c too, so they can't be statics there. */
-audioCmdBuffers = ALIGN(core_53F0_c_bss, 0x10); /* 0x8003FB20 */ /* (US D_8003FB20) */
-D_8003FB28 = ALIGN(core_53F0_c_bss, 0x10) + 0x8; /* 0x8003FB28 */
-D_8003FB38 = ALIGN(core_53F0_c_bss, 0x10) + 0x18; /* 0x8003FB38 */
+D_8003FB28 = audioCmdBuffers + 0x8; /* the three BhAudioTask entries */
 
 /* 158330.c's BSS, also used by loader.c. */
 D_800A5720 = ALIGN(overlay_gameplay_inside_158330_c_bss, 0x10); /* 0x800A5720 */

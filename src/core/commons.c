@@ -1,15 +1,18 @@
 /*
  * Core's uninitialised globals that no other core C file defines yet.
  *
- * In the original these were common symbols, which the linker gathered after loader.o's
- * BSS. They are defined here in address order so the BSS after them keeps its layout.
+ * Core's shared BSS block, from the start of core's BSS (the original links it as one
+ * block: its variables belong to 1050.c, 53F0.c and others, interleaved). Defined here in
+ * address order so the BSS after it keeps its layout.
  * Variables named by address with no declaration elsewhere are unreferenced space.
  * Move a variable into the C file that uses it when that file's BSS can take it.
  */
 #include <ultra64.h>
 #include "common.h"
 
-u8 D_8003FB80[0x168];
+Acmd *audioCmdBuffers[5]; /* two command lists, then three BhAudioTask */
+u8 D_8003FB34[0x4];
+OSThread D_8003FB38; /* the audio thread */
 OSMesgQueue D_8003FCE8;
 OSMesg D_8003FD00[8];
 OSMesgQueue D_8003FD20;
