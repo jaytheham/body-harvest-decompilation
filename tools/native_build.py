@@ -381,7 +381,13 @@ def build(args):
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         list(pool.map(compile_object, objects))
     elf = f'{paths["build"]}/bh.{args.version}.elf'
-    ldflags = ["-T", paths["ld"], "-T", paths["undefined"], "-T", paths["undefined_auto"],
+    # Symbols that an object or undefined_syms.<version>.txt defines must not be pinned by
+    # splat's auto assignments.
+    undefined_auto = f'{paths["build"]}/{Path(paths["undefined_auto"]).name}'
+    run([sys.executable, "tools/filter_undefined_syms.py", paths["undefined_auto"], paths["ld"], undefined_auto,
+         paths["undefined"]],
+        quiet=args.quiet)
+    ldflags = ["-T", paths["ld"], "-T", paths["undefined"], "-T", undefined_auto,
                "-Map", f'{paths["build"]}/bh.{args.version}.map', "--no-check-sections"]
     if args.version == "us":
         # Only bh.ld selects sections from libultra_rom.a; bh.eu.ld links libultra from extracted asm.

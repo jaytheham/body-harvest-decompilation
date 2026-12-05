@@ -122,25 +122,25 @@ void func_8009F130_AE0E0(void) {
 		}
 	}
 
-	alpha = D_8014ED56_Sample;
+	alpha = D_8014ED56;
 	selected = menuVals[selectedIndex.word];
 	if ((alpha != 0xFF) || (D_80052AD0 == 0)) {
-		D_8013D734_14C6E4_Write = -1;
+		D_8013D734_14C6E4 = -1;
 		func_8001A54C_1B14C(D_801426B8_151668);
 		alpha = (D_8014ED56_Write = D_8014ED56 - 0x20);
 	} else {
 		if (D_8013D734_14C6E4 != (selected | 0)) {
-			D_8013D734_14C6E4_Write = selected;
+			D_8013D734_14C6E4 = selected;
 			switch (D_800313D0_31FD0) {
 			case 0:
 			default:
-				func_8001A54C_1B14C((u8 *) D_8013D67C_14C62C[D_8013D734_14C6E4_Text0]); alpha = D_8014ED56_Text0;
+				func_8001A54C_1B14C((u8 *) D_8013D67C_14C62C[D_8013D734_14C6E4_Text0]); alpha = D_8014ED56;
 				break;
 			case 2:
 				func_8001A54C_1B14C((u8 *) D_8013D6F4_14C6A4[D_8013D734_14C6E4_Text2]); alpha = D_8014ED56_Text2;
 				break;
 			case 1:
-				func_8001A54C_1B14C((u8 *) D_8013D6B8_14C668[D_8013D734_14C6E4_Text1]); alpha = D_8014ED56_Text1;
+				func_8001A54C_1B14C((u8 *) D_8013D6B8_14C668[D_8013D734_14C6E4_Text1]); alpha = D_8014ED56;
 				break;
 			}
 		}
@@ -166,14 +166,14 @@ void func_8009F130_AE0E0(void) {
 			icon = D_8013D66C_14C61C[item];
 
 			if (i == selectedIndex.word) {
-				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, D_8014ED56_Lit);
+				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, D_8014ED56);
 
 				if (selectedIndex.word != D_8014EDDE) {
 					func_80013810_14410(selectedIndex.signedBytes[3]);
 					D_8014EDDE = selectedIndex.word;
 				}
 			} else {
-				gDPSetPrimColor(displayListCursor++, 1, 0, 0x5C, 0x7F, 0x7F, D_8014ED56_Dim);
+				gDPSetPrimColor(displayListCursor++, 1, 0, 0x5C, 0x7F, 0x7F, D_8014ED56);
 			}
 
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_8025CCC0[icon * 0x240]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -183,7 +183,7 @@ void func_8009F130_AE0E0(void) {
 		}
 	} while (i--);
 
-	if ((isButtonNewlyPressed(0, 0x9000) != 0) && (D_8014ED56_Confirm == 0xFF)) {
+	if ((isButtonNewlyPressed(0, 0x9000) != 0) && (D_8014ED56 == 0xFF)) {
 		if (D_8014ED54 == 0) {
 			func_800153D8_15FD8(0xC6);
 		}
@@ -212,7 +212,7 @@ void func_8009F130_AE0E0(void) {
 		D_801591AC = D_801591B0;
 		gameplayMode = D_80052AE0;
 		D_80052B34->unk6 = D_801591D4;
-		D_8014ED56_Write = D_8014ED56_Close - 1;
+		D_8014ED56_Write = D_8014ED56 - 1;
 		pendingSelection = selectedIndex.word;
 	}
 
@@ -221,7 +221,7 @@ void func_8009F130_AE0E0(void) {
 		D_800476A0 = 3;
 	}
 
-	if (D_8014ED56_Reset < 0x21) {
+	if (D_8014ED56 < 0x21) {
 		selectedIndex.word = 4;
 	}
 
@@ -1071,7 +1071,7 @@ s32 func_800A2A88_B1A38(void) {
 	if (temp_v0 == 0) {
 		return 0;
 	}
-	if (((s32)D_80145BE8_154B98[temp_v0][0] >> 8) & 0x200000) {
+	if (((s32)weaponTable[temp_v0].unk8 >> 8) & 0x200000) {
 		return 0;
 	}
 	if (D_80159320 & 0x10000) {

@@ -87,12 +87,9 @@ extern s16 D_800313D8;
 extern s16 D_800313DC;
 extern s16 D_800313E0;
 extern s16 D_800313E4_31FE4;
-extern u8 D_800313E8;
-extern u8 D_800313EC;
-extern u8 D_800313F0;
-extern u8 D_800313F4; // World fog alpha value
-extern s16 D_800313F8; // World fog near distance
-extern s16 D_800313FC; // World fog far distance
+extern u8 D_800313E8_31FE8;
+extern u8 D_800313EC_31FEC;
+extern u8 D_800313F0_31FF0;
 extern f32 D_80031404;
 extern f32 D_8003140C;
 extern s32 D_80031410;
@@ -100,7 +97,6 @@ extern s32 D_80031414;
 extern f32 D_80031418;
 extern f32 D_8003141C;
 extern s32 D_80031420; // AI - the saved options word: bits 0-1 blood setting, bit 2 aim option, bits 3-4 music volume, bits 5-6 sound effect volume; see GameStateFlags (read)
-extern s32 D_80031420_32020;
 extern u32 D_80031420_Options[1];
 extern s32 D_80031424[];
 extern s32 D_80031450_32050;
@@ -109,7 +105,6 @@ extern s32 D_80031458[];
 extern s32 D_80031474[];
 extern s8 D_800314C4; // Human Meter Game Over value - 40 easy mode, 25 hero mode
 extern s32 D_800314C8_320C8;
-extern OSMesg D_800314CC;
 extern OSMesg D_800314CC_320CC;
 extern Vp D_800314D0_320D0[];
 extern u8 *D_800314F0_320F0[];
@@ -121,7 +116,6 @@ extern u8 D_80031535[];
 extern u8 D_80031536[]; // is actually an array of beacon data
 extern u8 D_80031537[];
 extern u8 D_8003153A[];
-extern u8 D_8003153E[];
 extern s32 D_80031548;
 extern BeaconEntry beaconTable[][6]; // beacon data array (indexed as [level-1][beacon], level 0 is at D_80031534) (US D_8003154C) (src: TRACE, high)
 extern Unk80052B40 D_800315C4_321C4;
@@ -130,7 +124,7 @@ extern Vtx D_800315D8_321D8[];
 extern f32 D_80031618_32218;
 extern s32 D_8003161C_3221C;
 extern Unk80031620 D_80031620_32220[];
-extern s16 D_80031634_32234[];
+extern s16 D_80031634_32234[10];
 extern s32 D_80031636[];
 extern Acmd *audioCmdBuffers[]; // (US D_8003FB20) (src: GUESS, medium)
 extern BhAudioTask *D_8003FB28[];

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/weaponData.h"
 #include "overlay_gameplay/outside/101840.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/1312D0.h"
@@ -25,8 +26,14 @@
 #include "overlay_gameplay/outside/trigger.h"
 #include "overlay_level/siberia/2B7100.h"
 
-/* Earlier Siberia BSS variables occupy offsets 0x00 through 0x5F. */
-static u8 siberiaBssPrefix[0x60];
+/* ====================== .bss ====================== */
+
+static s32 siberiaBss00;
+static s32 D_802E3094;
+static s32 D_802E3098;
+static s16 D_802E309C;
+static s16 D_802E30A0[0x26];
+static s32 siberiaCutsceneStep; // (src: EXE, medium)
 
 /* ====================== .data ====================== */
 
@@ -730,10 +737,10 @@ void func_802D4F1C_2B734C(void) {
 	u8 sp33;
 	s16 i;
 
-	D_800313F8 = 0x3B6;
-	D_800313E8 = D_80047743 = 0x2F;
-	D_800313EC = D_80047744 = 0x7B;
-	D_800313F0 = D_80047745 = 0x2E;
+	D_800313F8_31FF8 = 0x3B6;
+	D_800313E8_31FE8 = D_80047743 = 0x2F;
+	D_800313EC_31FEC = D_80047744 = 0x7B;
+	D_800313F0_31FF0 = D_80047745 = 0x2E;
 	for (i = 0; i < 0x26; i++) {
 		func_80004A38_5638((u8)i, (s8 *)&sp35, (s8 *)&sp34, (s8 *)&sp33);
 		D_802E30A0[i] = D_802D48D0[i];
@@ -778,15 +785,15 @@ void func_802D5058_2B7488(void) {
 	if ((f64)blend != -1.0) {
 		Unk80031620 *levelColors;
 		lighting = (s32)((f64)(200 - D_80154300) * 0.3 + 920.0);
-		D_800313F8 = (s32)((f32)lighting + ((f32)(0x3B6 - lighting)) * blend);
+		D_800313F8_31FF8 = (s32)((f32)lighting + ((f32)(0x3B6 - lighting)) * blend);
 		levelColors = D_80031620_32220;
 		levelColors = &levelColors[currentLevel - 1];
 		r = levelColors->unk0;
 		g = levelColors->unk1;
 		b = levelColors->unk2;
-		D_800313E8 = D_80047743 = (f32)r + ((f32)(0x2F - r)) * blend;
-		D_800313EC = D_80047744 = (f32)g + ((f32)(0x7B - g)) * blend;
-		D_800313F0 = D_80047745 = (f32)b + ((f32)(0x2E - b)) * blend;
+		D_800313E8_31FE8 = D_80047743 = (f32)r + ((f32)(0x2F - r)) * blend;
+		D_800313EC_31FEC = D_80047744 = (f32)g + ((f32)(0x7B - g)) * blend;
+		D_800313F0_31FF0 = D_80047745 = (f32)b + ((f32)(0x2E - b)) * blend;
 		redAdjustment = -12.0f * blend;
 		greenAdjustment = -3.0f * blend;
 		for (i = 0; i < 0x26; i++) {
@@ -818,7 +825,7 @@ void func_802D5754_2B7B84(void) {
 	snowThickness = (snowThickness >> 2) >= 11 ? (snowThickness >> 2) : 10;
 	func_800E2720_F16D0(snowThickness);
 	if (currentShieldWallIndex != 0) {
-		D_800313F8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
+		D_800313F8_31FF8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
 	}
 	if (currentShieldWallIndex == 2) {
 		waterLevel = 0x400;
@@ -1057,6 +1064,11 @@ void func_802D5F28_2B8358(void) {
 	}
 }
 
+/* These follow func_802D5F28_2B8358's actorIndex in the BSS. */
+static s16 D_802E30F4;
+static s32 D_802E30F8;
+static s32 D_802E30FC;
+
 void func_802D6220_2B8650(void) {
 	D_802E30F4--;
 	if (D_802E30F4 == 0) {
@@ -1166,10 +1178,10 @@ end:
 	}
 }
 
-// AI - Adjusts buildingInstances coordinates; level fields D_8014D17C and D_802E0E48.
+// AI - Adjusts buildingInstances coordinates; level fields D_8014D17C and D_802E0E48_2C3278.
 void func_802D6674_2B8AA4(void) {
 	if (D_8014D17C >= 0x15) {
-		func_802D64DC_2B890C(0xA0, D_8014D17C - 0x14, 0xC8, 0x18, &D_802E0E48, 6, 0x28, 1);
+		func_802D64DC_2B890C(0xA0, D_8014D17C - 0x14, 0xC8, 0x18, &D_802E0E48_2C3278, 6, 0x28, 1);
 		if (buildingInstances[160].hitPoints <= 0) {
 			DequeueCallback(func_802D6674_2B8AA4);
 			func_802D6364_2B8794();
@@ -1262,7 +1274,7 @@ void func_802D6A70_2B8EA0(void) {
 	s16 sp26;
 
 	if (!(D_80052A8C & 0x1F)) {
-		temp_s0 = func_800AD3BC_BC36C(D_802E30FB);
+		temp_s0 = func_800AD3BC_BC36C((u8)D_802E30F8);
 		sp3F = (u8)temp_s0;
 		if (temp_s0 != 0xFF) {
 			func_800AD814_BC7C4((s32)sp3F, 0x1B, D_802E30FC, 0);
@@ -1603,7 +1615,7 @@ void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 				sp58 = (f32)((f32)sins((alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 			}
-			func_80122524_1314D4(D_80052B34, D_8014619A, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
+			func_80122524_1314D4(D_80052B34, weaponTable[61].unk2, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
 			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 200.0f);
 		}
 		func_80137468_146418(arg0, 0x134);
@@ -1782,7 +1794,7 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 							(s32)((f32)-((f64)(f32)coss(alien->unk6 - 0x6000) / 32768.0) * 127.0f),
 							0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					}
-					func_80122524_1314D4(D_80052B34, (s16)(D_8014619A * 2), alien->unk0, alien->unk4);
+					func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].unk2 * 2), alien->unk0, alien->unk4);
 					func_80102DDC_111D8C(D_80052B34, (s16)(alien->unk6 - 0x6000), 0, 200.0f);
 				}
 			}
@@ -2016,7 +2028,7 @@ void func_802D8930_2BAD60(u8 arg0)
 		alienInstances[arg0].unkA += 0x4B;
 		D_8014DD50[joints[10]].unkA = D_8014DD50[joints[10]].unkAUnsigned + 0x78;
 		alienInstances[arg0].speed = 0;
-		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420_32020 & 3))
+		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420 & 3))
 		{
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0x8000), D_8014DD50[joint0].unk4, &effectX, &effectY, &effectZ);
 			velocityX = (s16)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
@@ -2143,7 +2155,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 	if (((alienInstances[arg0].unk4B != 0) || (alienInstances[arg0].animCounter >= 5)) && !(D_80052A8C & 3)) {
 		alienInstances[arg0].unk6 = alienInstances[arg0].direction;
 		func_80087C74_96C24(arg0);
-		if (D_80031420_32020 & 3) {
+		if (D_80031420 & 3) {
 			func_80128428_1373D8(&alienInstances[arg0],
 				(s16)(D_8014DD50[branchJoint].unk0 + D_8014DD50[leftLimb].unk0),
 				(s16)(s32)verticalOffset,
@@ -3297,14 +3309,14 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 		if ((alienInstances[arg0].animCounter == 2) && (rootNode->unkE == 2)) {
 			D_8014ED42 = func_800879A4_96954(arg0, 100, 0);
 			if (D_8014ED42 != 0) {
-				func_80122524_1314D4((EntityInstance *)D_80052B34, D_8014619A * 4, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
+				func_80122524_1314D4((EntityInstance *)D_80052B34, weaponTable[61].unk2 * 4, alienInstances[arg0].unk0, alienInstances[arg0].unk4);
 				directionX = (f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
 				directionZ = -((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				if (D_80052B34->typeIndex == 0) {
 					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 100.0f);
 					func_80137468_146418(arg0, 0x134);
 					func_80137468_146418(arg0, 2);
-					if ((D_80031420_32020 & 3) == 3) {
+					if ((D_80031420 & 3) == 3) {
 						CreateSpurtEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, directionX * 127.0f, -0x50, directionZ * 127.0f, 0xB4, 5, 0x10, 0x80, 0xFF, 0, 0, 0xFF);
 					}
 				} else {
@@ -3878,7 +3890,7 @@ void func_802DDFF0_2C0420(u8 arg0)
 	}
 	if (alienInstances[arg0].animCounter >= 3)
 	{
-		if (((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420_32020 & 3))
+		if (((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420 & 3))
 		{
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[rootJoint].unk0, (s16) (D_8014DD50[rootJoint].unk2 - 0x8000), D_8014DD50[rootJoint].unk4, &worldX, &worldY, &worldZ);
 			velocityX = (f32)((f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);

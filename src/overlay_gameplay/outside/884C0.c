@@ -375,7 +375,7 @@ s32 func_8007956C_8851C(u8 arg0)
 		alienInstances[slotIndex].flags |= ALIEN_FLAG_INVINCIBLE;
 	}
 
-	D_8014ECC8_W = activeCount + 1;
+	D_8014ECC8 = activeCount + 1;
 	if ((arg0 == 0x19) || (arg0 == 0x1B)) // Harvesters and Bosses
 	{
 		alienInstances[slotIndex].parentIndex = func_8007956C_8851C(0);
@@ -4196,7 +4196,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						z = (s16)(tileZ << 8) + (((quad >> 1) & 1) << 7) + 0x40;
 						dx = x - alienInstances[arg0].unk0;
 						dz = z - alienInstances[arg0].unk4;
-						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][kind];
+						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						dy = range + kindRange;
 						if (((dx * dx) + (dz * dz) < dy * dy) && (alienInstances[arg0].unk2 < terrainHeight)) {
 							if (((maxDistSq >= 0x7A121) || (alienTypes[ownTypeIndex].unk32 >= 0x4001)) &&
@@ -4215,7 +4215,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						x1 = D_801416B0_150660[quad][1] + (s16)(tileX << 8);
 
 						minAngle = func_80003824_4424((z1 = D_801416C0_150670[quad][1] + (s16)(tileZ << 8), (f32)(dx = x - alienInstances[arg0].unk0)), (f32)(dz = z - alienInstances[arg0].unk4));
-						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][kind];
+						terrainHeight = (func_800B84D0_C7480(x, z) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						dy = range + kindRange;
 						rangeSq = dy * dy;
 						if (((dx * dx) + (dz * dz) < rangeSq) && (alienInstances[arg0].unk2 < terrainHeight)) {
@@ -4225,7 +4225,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						dx = alienInstances[arg0].unk0 - x1;
 						dz = alienInstances[arg0].unk4 - z1;
 						maxAngle = func_80003824_4424((f32)-dx, (f32)-dz);
-						terrainHeight = (func_800B84D0_C7480(x1, z1) >> 8) + ((s16 (*)[16])D_8013BB6C_14AB1C)[currentLevel][kind];
+						terrainHeight = (func_800B84D0_C7480(x1, z1) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						if (alienInstances[arg0].unk2 < terrainHeight) {
 							if (((dx * dx) + (dz * dz)) < rangeSq) {
 								hit = 1;
@@ -6458,7 +6458,7 @@ void func_80089FAC_98F5C(u8 arg0)
 	}
 	if ((alienInstances[arg0].unk2C == 1) && (D_80031420 & 3))
 	{
-		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0[(currentLevel * 3) - 3], D_8013E3C0[(currentLevel * 3) - 2], D_8013E3C0[(currentLevel * 3) - 1], 0xFF);
+		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 	}
 	if (alienInstances[arg0].targetIndex != (-3))
 	{
@@ -6547,9 +6547,9 @@ void func_8008A3EC_9939C(u8 arg0) {
 				0xA,
 				0x14,
 				0x32,
-				D_8013E3C0[currentLevel * 3 - 3],
-				D_8013E3C0[currentLevel * 3 - 2],
-				D_8013E3C0[currentLevel * 3 - 1],
+				D_8013E3C0_14D370[currentLevel - 1].r,
+				D_8013E3C0_14D370[currentLevel - 1].g,
+				D_8013E3C0_14D370[currentLevel - 1].b,
 				0xFF);
 		}
 
@@ -6567,9 +6567,9 @@ void func_8008A3EC_9939C(u8 arg0) {
 			6,
 			0x28,
 			0xC8,
-			D_8013E3C0[currentLevel * 3 - 3],
-			D_8013E3C0[currentLevel * 3 - 2],
-			D_8013E3C0[currentLevel * 3 - 1]);
+			D_8013E3C0_14D370[currentLevel - 1].r,
+			D_8013E3C0_14D370[currentLevel - 1].g,
+			D_8013E3C0_14D370[currentLevel - 1].b);
 		scratch = &D_502D390;
 	}
 
@@ -6794,7 +6794,7 @@ void func_8008B190_9A140(u8 arg0) {
 					if (D_80031420 & 3) {
 						CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4,
 							0, 1, 0, 0x3C, 8, 0x14, 0x80,
-							D_8013E3C0[(currentLevel * 3) - 3], D_8013E3C0[(currentLevel * 3) - 2], D_8013E3C0[(currentLevel * 3) - 1], 0xFF);
+							D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 					}
 					alienInstances[arg0].unk26 = 1;
 				}

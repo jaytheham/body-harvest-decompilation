@@ -8,8 +8,6 @@
  * bh.us.yaml and bh.eu.yaml). The weapon table comes first: the linker aligns every input section to 16 bytes and
  * mapFocusPoints starts on an 8-byte boundary, so the two must share a section. */
 
-typedef struct { s16 f0; s16 f1; u32 p; } WeaponRefEntry;
-
 /* weapon entries (written at runtime, so not const) */
 WeaponType weaponTable[] =	{
 		{ 0 },
@@ -127,327 +125,174 @@ WeaponType weaponTable[] =	{
 		{  2400,    60,     0,     7, 0x00004400,   131,     0,     0,   0, 175,   3,   2,   0,   0 }
 	};
 
-/* Map focus points and their place names. */
-const WeaponRefEntry mapFocusPoints[] = {
-		{ 0, 0, 0 },
-		{  8224,  8221, 0x10000000 },
-		{ -8229,  1536, (u32)"Parenthos Village" }, /* +0x2D10 */
-		{ 0, 0, 0 },
-		{ -14409,  2048, (u32)"Trumptonas Town" }, /* +0x2D24 */
-		{ 0, 0, 0 },
-		{ -21045,  2304, (u32)"Pollstura Suburbs" }, /* +0x2D34 */
-		{ 0, 0, 0 },
-		{ -20438,  2816, (u32)"Perikonous Settlement" }, /* +0x2D48 */
-		{ 0, 0, 0 },
-		{ -4766,  1536, (u32)"Genakos Coastal Village" }, /* +0x2D60 */
-		{ 0, 0, 0 },
-		{ -25766,  1792, (u32)"Mikatos Hamlet" }, /* +0x2D78 */
-		{ 0, 0, 0 },
-		{ 10767,  3328, (u32)"Mixapolous Town" }, /* +0x2D88 */
-		{ 0, 0, 0 },
-		{  8113,  2560, (u32)"Nestavosi Suburbs" }, /* +0x2D98 */
-		{ 0, 0, 0 },
-		{ 20164,  4096, (u32)"Tamalopolous Settlement" }, /* +0x2DAC */
-		{ 0, 0, 0 },
-		{ -24325,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x2DC4 */
-		{ 0, 0, 0 },
-		{ -3283,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x2DD4 */
-		{ 0, 0, 0 },
-		{ 24142,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x2DE4 */
-		{ 0, 0, 0 },
-		{  -513,  1282, (u32)"SHIELD GENERATOR" }, /* +0x2DF4 */
-		{ 0, 0, 0 },
-		{ -20315,  1281, (u32)"Mackenzie Military Hangar" }, /* +0x2E08 */
-		{ 0, 0, 0 },
-		{ -16731,  1281, (u32)"The Red Mountains Entrance" }, /* +0x2E24 */
-		{ 0, 0, 0 },
-		{ -24808,  1281, (u32)"Saint Mungo's Monastery" }, /* +0x2E40 */
-		{ 0, 0, 0 },
-		{ -15582,  1281, (u32)"Summit Of Light" }, /* +0x2E58 */
-		{ 0, 0, 0 },
-		{ -8392,  1281, (u32)"The Statues Of Talosous" }, /* +0x2E68 */
-		{ 0, 0, 0 },
-		{ -10166,  1281, (u32)"Xerxas Military Depot" }, /* +0x2E80 */
-		{ 0, 0, 0 },
-		{ -23966,  1281, (u32)"Mikatos Windmill" }, /* +0x2E98 */
-		{ 0, 0, 0 },
-		{ -22963,  1281, (u32)"Mikatos Watergate" }, /* +0x2EAC */
-		{ 0, 0, 0 },
-		{ 17162,  1281, (u32)"Mixapolous Chapel" }, /* +0x2EC0 */
-		{ 0, 0, 0 },
-		{ 17435,  1281, (u32)"Captain Punto's Boatshed" }, /* +0x2ED4 */
-		{ 0, 0, 0 },
-		{ 17125,  1281, (u32)"The Pointer Statues" }, /* +0x2EF0 */
-		{ 0, 0, 0 },
-		{ 18140,  1281, (u32)"Atlantous Temple" }, /* +0x2F04 */
-		{ 0, 0, 0 },
-		{ 11994,  1281, (u32)"Ancient Tunnel" }, /* +0x2F18 */
-		{ 0, 0, 0 },
-		{ 21664,  1281, (u32)"Winthropp Airfield" }, /* +0x2F28 */
-		{ 0, 0, 0 },
-		{ 13391,  1281, (u32)"Davrosi Airfield South" }, /* +0x2F3C */
-		{ 0, 0, 0 },
-		{ 26817,  1281, (u32)"Crossing Point" }, /* +0x2F54 */
-		{ 0, 0, 0 },
-		{ -24320,  1282, (u32)"SHIELD PORTAL" }, /* +0x2F64 */
-		{ 0, 0, 0 },
-		{  -427,  1282, (u32)"SHIELD PORTAL" }, /* +0x2F74 */
-		{ 0, 0, 0 },
-		{  3865,  1282, (u32)"SHIELD PORTAL" }, /* +0x2F84 */
-		{ 0, 0, 0 },
-		{ -8091,  1792, (u32)"Swampville" }, /* +0x2F94 */
-		{ 0, 0, 0 },
-		{ -8374,  1281, (u32)"Bob's Bargain Boathouse" }, /* +0x2FA0 */
-		{ 0, 0, 0 },
-		{  3886,  1281, (u32)"Rob's Reliable Rentals" }, /* +0x2FB8 */
-		{ 0, 0, 0 },
-		{ -4024,  1281, (u32)"Swampville Cable Car" }, /* +0x2FD0 */
-		{ 0, 0, 0 },
-		{ 10849,  1282, (u32)"SHIELD PORTAL" }, /* +0x2FE8 */
-		{ 0, 0, 0 },
-		{ 27640,  1282, (u32)"SHIELD PORTAL" }, /* +0x2FF8 */
-		{ 0, 0, 0 },
-		{ 23137,  2048, (u32)"Jonesville Military Base" }, /* +0x3008 */
-		{ 0, 0, 0 },
-		{ 27233,  1281, (u32)"Elemental Earth Temple" }, /* +0x3024 */
-		{ 0, 0, 0 },
-		{ 15275,  1281, (u32)"Guardian of Mount Rua-Rua" }, /* +0x303C */
-		{ 0, 0, 0 },
-		{ 14612,  2049, (u32)"Great Elemental Temple" }, /* +0x3058 */
-		{ 0, 0, 0 },
-		{ -11078,  1282, (u32)"SHIELD PORTAL" }, /* +0x3070 */
-		{ 0, 0, 0 },
-		{  6102,  2048, (u32)"Rua-Rua West Village" }, /* +0x3080 */
-		{ 0, 0, 0 },
-		{ 18142,  2048, (u32)"Rua-Rua East Village" }, /* +0x3098 */
-		{ 0, 0, 0 },
-		{ 10424,  2561, (u32)"Mount Rua-Rua" }, /* +0x30B0 */
-		{ 0, 0, 0 },
-		{ -1301,  1536, (u32)"Mosy Isle Village" }, /* +0x30C0 */
-		{ 0, 0, 0 },
-		{ 20648,  1792, (u32)"Port Humphrey" }, /* +0x30D4 */
-		{ 0, 0, 0 },
-		{ -2152,  1281, (u32)"Elemental Fire Temple" }, /* +0x30E4 */
-		{ 0, 0, 0 },
-		{ -10993,  1282, (u32)"SHIELD PORTAL" }, /* +0x30FC */
-		{ 0, 0, 0 },
-		{ -16221,  1281, (u32)"Elemental Water Temple" }, /* +0x310C */
-		{ 0, 0, 0 },
-		{ -22116,  1792, (u32)"North Fang Village" }, /* +0x3124 */
-		{ 0, 0, 0 },
-		{ -21833,  1792, (u32)"South Fang Village" }, /* +0x3138 */
-		{ 0, 0, 0 },
-		{ -24883,  2304, (u32)"Blackness Naval Base" }, /* +0x314C */
-		{ 0, 0, 0 },
-		{ -20240,  2049, (u32)"Blackness Airfield" }, /* +0x3164 */
-		{ 0, 0, 0 },
-		{ -8448,  2305, (u32)"Wavell Gunnery Range" }, /* +0x3178 */
-		{ 0, 0, 0 },
-		{  8544,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3190 */
-		{ 0, 0, 0 },
-		{ 24079,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x31A0 */
-		{ 0, 0, 0 },
-		{ -7744,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x31B0 */
-		{ 0, 0, 0 },
-		{ -13720,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x31C0 */
-		{ 0, 0, 0 },
-		{     0,  1282, (u32)"SHIELD GENERATOR" }, /* +0x31D0 */
-		{ 0, 0, 0 },
-		{ -22563,  1282, (u32)"ALIEN BARRIER" }, /* +0x31E4 */
-		{ 0, 0, 0 },
-		{ 13108,  1281, (u32)"Craggy Island Generator" }, /* +0x31F4 */
-		{ 0, 0, 0 },
-		{ 18739,  1281, (u32)"Radio Station" }, /* +0x320C */
-		{ 0, 0, 0 },
-		{ -26046,  1281, (u32)"Karl's Kustom Kars" }, /* +0x321C */
-		{ 0, 0, 0 },
-		{ -27853,  1281, (u32)"Temporary Sewer Outlet" }, /* +0x3230 */
-		{ 0, 0, 0 },
-		{ -25251,  1281, (u32)"SpringVille SW Police Station" }, /* +0x3248 */
-		{ 0, 0, 0 },
-		{ -27541,  2560, (u32)"SpringVille Suburbs" }, /* +0x3268 */
-		{ 0, 0, 0 },
-		{ -24567,  2560, (u32)"Campbellfield District Church" }, /* +0x327C */
-		{ 0, 0, 0 },
-		{ -21514,  1280, (u32)"Campbellfield Elementary" }, /* +0x329C */
-		{ 0, 0, 0 },
-		{ -12203,  1280, (u32)"Halsall Hospital Grounds" }, /* +0x32B8 */
-		{ 0, 0, 0 },
-		{ -9205,  1281, (u32)"Halsall Storm Drain" }, /* +0x32D4 */
-		{ 0, 0, 0 },
-		{ -17385,  2560, (u32)"Halsall Suburbs" }, /* +0x32E8 */
-		{ 0, 0, 0 },
-		{ -12225,  1281, (u32)"Halsall Bridge" }, /* +0x32F8 */
-		{ 0, 0, 0 },
-		{ -20817,  3072, (u32)"Pitts Industrial Works" }, /* +0x3308 */
-		{ 0, 0, 0 },
-		{ -2401,  1281, (u32)"Blackfoot Gulch" }, /* +0x3320 */
-		{ 0, 0, 0 },
-		{ -3907,  2560, (u32)"Terra Pueblos" }, /* +0x3330 */
-		{ 0, 0, 0 },
-		{  5567,  1281, (u32)"Creek of the Running Buffalo" }, /* +0x3340 */
-		{ 0, 0, 0 },
-		{  4559,  1281, (u32)"Slow Bull Point" }, /* +0x3360 */
-		{ 0, 0, 0 },
-		{  3807,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3370 */
-		{ 0, 0, 0 },
-		{ 14506,  2560, (u32)"Wakon-Tinka Reservation" }, /* +0x3380 */
-		{ 0, 0, 0 },
-		{ 14998,  1281, (u32)"Chieftain Payohteh's Hut" }, /* +0x3398 */
-		{ 0, 0, 0 },
-		{ 17846,  1281, (u32)"Wakon-Tinka Ridge" }, /* +0x33B4 */
-		{ 0, 0, 0 },
-		{ 20932,  1281, (u32)"Base Station 508" }, /* +0x33C8 */
-		{ 0, 0, 0 },
-		{ 18438,  1281, (u32)"Administration Office" }, /* +0x33DC */
-		{ 0, 0, 0 },
-		{ 14090,  1792, (u32)"Main Barracks 01-08" }, /* +0x33F4 */
-		{ 0, 0, 0 },
-		{ 21540,  2048, (u32)"Barracks 09-16" }, /* +0x3408 */
-		{ 0, 0, 0 },
-		{ 18745,  1281, (u32)"Science Block" }, /* +0x3418 */
-		{ 0, 0, 0 },
-		{  4678,  2560, (u32)"Military Complex" }, /* +0x3428 */
-		{ 0, 0, 0 },
-		{ 11103,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x343C */
-		{ 0, 0, 0 },
-		{  1027,  1282, (u32)"SHIELD GENERATOR" }, /* +0x344C */
-		{ 0, 0, 0 },
-		{ -15001,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3460 */
-		{ 0, 0, 0 },
-		{ -13359,  1282, (u32)"SHIELD PORTAL" }, /* +0x3470 */
-		{ 0, 0, 0 },
-		{ 22224,  1282, (u32)"SHIELD PORTAL" }, /* +0x3480 */
-		{ 0, 0, 0 },
-		{    23,  1282, (u32)"SHIELD PORTAL" }, /* +0x3490 */
-		{ 0, 0, 0 },
-		{ 16467,  1282, (u32)"SHIELD PORTAL" }, /* +0x34A0 */
-		{ 0, 0, 0 },
-		{ 10575,  2560, (u32)"Petrozansk" }, /* +0x34B0 */
-		{ 0, 0, 0 },
-		{ 21067,  2048, (u32)"East Petrozansk" }, /* +0x34BC */
-		{ 0, 0, 0 },
-		{ 25954,  2305, (u32)"Dorzet" }, /* +0x34CC */
-		{ 0, 0, 0 },
-		{ 26029,  1793, (u32)"Chemical Factory" }, /* +0x34D4 */
-		{ 0, 0, 0 },
-		{  4682,  2048, (u32)"Pelatz" }, /* +0x34E8 */
-		{ 0, 0, 0 },
-		{  4201,  3073, (u32)"Research Base" }, /* +0x34F0 */
-		{ 0, 0, 0 },
-		{ 23865,  1281, (u32)"Railway Station" }, /* +0x3500 */
-		{ 0, 0, 0 },
-		{ -22731,  3073, (u32)"Novoscale Nuclear Base" }, /* +0x3510 */
-		{ 0, 0, 0 },
-		{ 27603,  2560, (u32)"Djugashvilli" }, /* +0x3528 */
-		{ 0, 0, 0 },
-		{ 15785,  2816, (u32)"Tibernaya" }, /* +0x3538 */
-		{ 0, 0, 0 },
-		{ -2560,  2304, (u32)"Zhivago" }, /* +0x3544 */
-		{ 0, 0, 0 },
-		{ -3652,  3329, (u32)"Military Base" }, /* +0x354C */
-		{ 0, 0, 0 },
-		{ -22628,  3585, (u32)"Vadensk" }, /* +0x355C */
-		{ 0, 0, 0 },
-		{ 10540,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3564 */
-		{ 0, 0, 0 },
-		{ -10706,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3574 */
-		{ 0, 0, 0 },
-		{ -23817,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3584 */
-		{ 0, 0, 0 },
-		{  1964,  1282, (u32)"ALIEN PROCESSOR" }, /* +0x3594 */
-		{ 0, 0, 0 },
-		{ -15256,  3072, (u32)"Novoscale" }, /* +0x35A4 */
-		{ 0, 0, 0 },
-		{ -19703,  1281, (u32)"Oil Rig Adnah" }, /* +0x35B0 */
-		{ 0, 0, 0 },
-		{ -25343,  1281, (u32)"Oil Rig Dvah" }, /* +0x35C0 */
-		{ 0, 0, 0 },
-		{ -21003,  1281, (u32)"Oil Rig Tree" }, /* +0x35D0 */
-		{ 0, 0, 0 },
-		{ -17171,  1281, (u32)"Oil Rig Chetree" }, /* +0x35E0 */
-		{ 0, 0, 0 },
-		{  6140,  1282, (u32)"SHIELD GENERATOR" }, /* +0x35F0 */
-		{ 0, 0, 0 },
-		{  8234,  1282, (u32)"SHIELD PORTAL" }, /* +0x3604 */
-		{ 0, 0, 0 },
-		{ -22756,  1282, (u32)"SHIELD PORTAL" }, /* +0x3614 */
-		{ 0, 0, 0 },
-		{ -13070,  1282, (u32)"SHIELD PORTAL" }, /* +0x3624 */
-		{ 0, 0, 0 },
-		{  6314,  1282, (u32)"SHIELD PORTAL" }, /* +0x3634 */
-		{ 0, 0, 0 },
-		{ 10780,  1282, (u32)"SHIELD PORTAL" }, /* +0x3644 */
-		{ 0, 0, 0 },
-		{  5336,  1282, (u32)"SHIELD PORTAL" }, /* +0x3654 */
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ -14907,  1281, (u32)"Thruster Engine Lambda" }, /* +0x3664 */
-		{ 0, 0, 0 },
-		{  4293,  1281, (u32)"Thruster Engine Omicron" }, /* +0x367C */
-		{ 0, 0, 0 },
-		{  4151,  1281, (u32)"Thruster Engine Epsilon" }, /* +0x3694 */
-		{ 0, 0, 0 },
-		{ -15049,  1281, (u32)"Thruster Engine Gamma" }, /* +0x36AC */
-		{ 0, 0, 0 },
-		{ -16128,  1281, (u32)"Detention Center" }, /* +0x36C4 */
-		{ 0, 0, 0 },
-		{ -3072,  1281, (u32)"Central Command Tower" }, /* +0x36D8 */
-		{ 0, 0, 0 },
-		{ -4954,  1793, (u32)"Crystal Wastes" }, /* +0x36F0 */
-		{ 0, 0, 0 },
-		{ -14000,  2049, (u32)"Alien Spore Pod" }, /* +0x3700 */
-		{ 0, 0, 0 },
-		{ -24906,  1281, (u32)"Acid Processor" }, /* +0x3710 */
-		{ 0, 0, 0 },
-		{ -23858,  1281, (u32)"Acid Processor" }, /* +0x3720 */
-		{ 0, 0, 0 },
-		{ -23019,  1281, (u32)"Acid Processor" }, /* +0x3730 */
-		{ 0, 0, 0 },
-		{ -24003,  1281, (u32)"Acid Processor" }, /* +0x3740 */
-		{ 0, 0, 0 },
-		{ 12288,  1537, (u32)"Alien City Entrance" }, /* +0x3750 */
-		{ 0, 0, 0 },
-		{ 10273,  1281, (u32)"Alien Radar Station" }, /* +0x3764 */
-		{ 0, 0, 0 },
-		{     0,  1793, (u32)"Fundus Forest" }, /* +0x3778 */
-		{ 0, 0, 0 },
-		{   604,  2049, (u32)"Alien Power Station" }, /* +0x3788 */
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-		{ 0, 0, 0 },
-	};
+/* Unknown, always zero. */
+u8 D_80146678_155628[8] = { 0 };
+
+/* Number of map focus points in each level. */
+s8 D_80146680_155630[8] = { 32, 32, 32, 29, 16, 0, 0, 0 };
+
+/* Map focus points and their place names, 0x20 per level (see D_80146688_155638). The ROM
+ * data stops half way through the last entry, so its first half is D_80147078_156028. */
+Unk80146688 mapFocusPoints[159] = {
+	{ -33, -37, 6, 0, "Parenthos Village" },
+	{ -57, -73, 8, 0, "Trumptonas Town" },
+	{ -83, -53, 9, 0, "Pollstura Suburbs" },
+	{ -80, 42, 11, 0, "Perikonous Settlement" },
+	{ -19, 98, 6, 0, "Genakos Coastal Village" },
+	{ -101, 90, 7, 0, "Mikatos Hamlet" },
+	{ 42, 15, 13, 0, "Mixapolous Town" },
+	{ 31, -79, 10, 0, "Nestavosi Suburbs" },
+	{ 78, -60, 16, 0, "Tamalopolous Settlement" },
+	{ -96, -5, 5, 2, "ALIEN PROCESSOR" },
+	{ -13, 45, 5, 2, "ALIEN PROCESSOR" },
+	{ 94, 78, 5, 2, "ALIEN PROCESSOR" },
+	{ -3, -1, 5, 2, "SHIELD GENERATOR" },
+	{ -80, -91, 5, 1, "Mackenzie Military Hangar" },
+	{ -66, -91, 5, 1, "The Red Mountains Entrance" },
+	{ -97, 24, 5, 1, "Saint Mungo's Monastery" },
+	{ -61, 34, 5, 1, "Summit Of Light" },
+	{ -33, 56, 5, 1, "The Statues Of Talosous" },
+	{ -40, 74, 5, 1, "Xerxas Military Depot" },
+	{ -94, 98, 5, 1, "Mikatos Windmill" },
+	{ -90, 77, 5, 1, "Mikatos Watergate" },
+	{ 67, 10, 5, 1, "Mixapolous Chapel" },
+	{ 68, 27, 5, 1, "Captain Punto's Boatshed" },
+	{ 66, -27, 5, 1, "The Pointer Statues" },
+	{ 70, -36, 5, 1, "Atlantous Temple" },
+	{ 46, -38, 5, 1, "Ancient Tunnel" },
+	{ 84, -96, 5, 1, "Winthropp Airfield" },
+	{ 52, 79, 5, 1, "Davrosi Airfield South" },
+	{ 104, -63, 5, 1, "Crossing Point" },
+	{ -95, 0, 5, 2, "SHIELD PORTAL" },
+	{ -2, 85, 5, 2, "SHIELD PORTAL" },
+	{ 15, 25, 5, 2, "SHIELD PORTAL" },
+	{ -32, 101, 7, 0, "Swampville" },
+	{ -33, 74, 5, 1, "Bob's Bargain Boathouse" },
+	{ 15, 46, 5, 1, "Rob's Reliable Rentals" },
+	{ -16, 72, 5, 1, "Swampville Cable Car" },
+	{ 42, 97, 5, 2, "SHIELD PORTAL" },
+	{ 107, -8, 5, 2, "SHIELD PORTAL" },
+	{ 90, 97, 8, 0, "Jonesville Military Base" },
+	{ 106, 97, 5, 1, "Elemental Earth Temple" },
+	{ 59, -85, 5, 1, "Guardian of Mount Rua-Rua" },
+	{ 57, 20, 8, 1, "Great Elemental Temple" },
+	{ -44, -70, 5, 2, "SHIELD PORTAL" },
+	{ 23, -42, 8, 0, "Rua-Rua West Village" },
+	{ 70, -34, 8, 0, "Rua-Rua East Village" },
+	{ 40, -72, 10, 1, "Mount Rua-Rua" },
+	{ -6, -21, 6, 0, "Mosy Isle Village" },
+	{ 80, -88, 7, 0, "Port Humphrey" },
+	{ -9, -104, 5, 1, "Elemental Fire Temple" },
+	{ -43, 15, 5, 2, "SHIELD PORTAL" },
+	{ -64, -93, 5, 1, "Elemental Water Temple" },
+	{ -87, -100, 7, 0, "North Fang Village" },
+	{ -86, -73, 7, 0, "South Fang Village" },
+	{ -98, -51, 9, 0, "Blackness Naval Base" },
+	{ -80, -16, 8, 1, "Blackness Airfield" },
+	{ -33, 0, 9, 1, "Wavell Gunnery Range" },
+	{ 33, 96, 5, 2, "ALIEN PROCESSOR" },
+	{ 94, 15, 5, 2, "ALIEN PROCESSOR" },
+	{ -31, -64, 5, 2, "ALIEN PROCESSOR" },
+	{ -54, 104, 5, 2, "ALIEN PROCESSOR" },
+	{ 0, 0, 5, 2, "SHIELD GENERATOR" },
+	{ -89, -35, 5, 2, "ALIEN BARRIER" },
+	{ 51, 52, 5, 1, "Craggy Island Generator" },
+	{ 73, 51, 5, 1, "Radio Station" },
+	{ -102, 66, 5, 1, "Karl's Kustom Kars" },
+	{ -109, 51, 5, 1, "Temporary Sewer Outlet" },
+	{ -99, 93, 5, 1, "SpringVille SW Police Station" },
+	{ -108, 107, 10, 0, "SpringVille Suburbs" },
+	{ -96, 9, 10, 0, "Campbellfield District Church" },
+	{ -85, -10, 5, 0, "Campbellfield Elementary" },
+	{ -48, 85, 5, 0, "Halsall Hospital Grounds" },
+	{ -36, 11, 5, 1, "Halsall Storm Drain" },
+	{ -68, 23, 10, 0, "Halsall Suburbs" },
+	{ -48, 63, 5, 1, "Halsall Bridge" },
+	{ -82, -81, 12, 0, "Pitts Industrial Works" },
+	{ -10, -97, 5, 1, "Blackfoot Gulch" },
+	{ -16, -67, 10, 0, "Terra Pueblos" },
+	{ 21, -65, 5, 1, "Creek of the Running Buffalo" },
+	{ 17, -49, 5, 1, "Slow Bull Point" },
+	{ 14, -33, 5, 2, "ALIEN PROCESSOR" },
+	{ 56, -86, 10, 0, "Wakon-Tinka Reservation" },
+	{ 58, -106, 5, 1, "Chieftain Payohteh's Hut" },
+	{ 69, -74, 5, 1, "Wakon-Tinka Ridge" },
+	{ 81, -60, 5, 1, "Base Station 508" },
+	{ 72, 6, 5, 1, "Administration Office" },
+	{ 55, 10, 7, 0, "Main Barracks 01-08" },
+	{ 84, 36, 8, 0, "Barracks 09-16" },
+	{ 73, 57, 5, 1, "Science Block" },
+	{ 18, 70, 10, 0, "Military Complex" },
+	{ 43, 95, 5, 2, "ALIEN PROCESSOR" },
+	{ 4, 3, 5, 2, "SHIELD GENERATOR" },
+	{ -59, 103, 5, 2, "ALIEN PROCESSOR" },
+	{ -53, -47, 5, 2, "SHIELD PORTAL" },
+	{ 86, -48, 5, 2, "SHIELD PORTAL" },
+	{ 0, 23, 5, 2, "SHIELD PORTAL" },
+	{ 64, 83, 5, 2, "SHIELD PORTAL" },
+	{ 41, 79, 10, 0, "Petrozansk" },
+	{ 82, 75, 8, 0, "East Petrozansk" },
+	{ 101, 98, 9, 1, "Dorzet" },
+	{ 101, -83, 7, 1, "Chemical Factory" },
+	{ 18, 74, 8, 0, "Pelatz" },
+	{ 16, 105, 12, 1, "Research Base" },
+	{ 93, 57, 5, 1, "Railway Station" },
+	{ -89, 53, 12, 1, "Novoscale Nuclear Base" },
+	{ 107, -45, 10, 0, "Djugashvilli" },
+	{ 61, -87, 11, 0, "Tibernaya" },
+	{ -10, 0, 9, 0, "Zhivago" },
+	{ -15, -68, 13, 1, "Military Base" },
+	{ -89, -100, 14, 1, "Vadensk" },
+	{ 41, 44, 5, 2, "ALIEN PROCESSOR" },
+	{ -42, 46, 5, 2, "ALIEN PROCESSOR" },
+	{ -94, -9, 5, 2, "ALIEN PROCESSOR" },
+	{ 7, -84, 5, 2, "ALIEN PROCESSOR" },
+	{ -60, 104, 12, 0, "Novoscale" },
+	{ -77, 9, 5, 1, "Oil Rig Adnah" },
+	{ -99, 1, 5, 1, "Oil Rig Dvah" },
+	{ -83, -11, 5, 1, "Oil Rig Tree" },
+	{ -68, -19, 5, 1, "Oil Rig Chetree" },
+	{ 23, -4, 5, 2, "SHIELD GENERATOR" },
+	{ 32, 42, 5, 2, "SHIELD PORTAL" },
+	{ -89, 28, 5, 2, "SHIELD PORTAL" },
+	{ -52, -14, 5, 2, "SHIELD PORTAL" },
+	{ 24, -86, 5, 2, "SHIELD PORTAL" },
+	{ 42, 28, 5, 2, "SHIELD PORTAL" },
+	{ 20, -40, 5, 2, "SHIELD PORTAL" },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ -59, -59, 5, 1, "Thruster Engine Lambda" },
+	{ 16, -59, 5, 1, "Thruster Engine Omicron" },
+	{ 16, 55, 5, 1, "Thruster Engine Epsilon" },
+	{ -59, 55, 5, 1, "Thruster Engine Gamma" },
+	{ -63, 0, 5, 1, "Detention Center" },
+	{ -12, 0, 5, 1, "Central Command Tower" },
+	{ -20, -90, 7, 1, "Crystal Wastes" },
+	{ -55, 80, 8, 1, "Alien Spore Pod" },
+	{ -98, -74, 5, 1, "Acid Processor" },
+	{ -94, -50, 5, 1, "Acid Processor" },
+	{ -90, 21, 5, 1, "Acid Processor" },
+	{ -94, 61, 5, 1, "Acid Processor" },
+	{ 48, 0, 6, 1, "Alien City Entrance" },
+	{ 40, 33, 5, 1, "Alien Radar Station" },
+	{ 0, 0, 7, 1, "Fundus Forest" },
+	{ 2, 92, 8, 1, "Alien Power Station" },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+	{ 0 },
+};
+
+u8 D_80147078_156028[8] = { 0 };

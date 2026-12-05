@@ -111,6 +111,7 @@ SaveSummary D_80031310_31F10[5] = {
 };
 s32 D_80031374_31F74[20] = {0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 s32 D_800313C4_31FC4 = 0;
+s16 D_800313C8 = 0;
 s32 D_800313CC = 0;
 
 void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
@@ -482,13 +483,13 @@ void func_80001190_1D90(void) {
 
 	if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 		if (D_80047678 == 1) {
-			D_800313CC_31FCC = D_8004767C;
+			D_800313CC = D_8004767C;
 			if (D_8004768C >= 0x2711) {
 				temp_f0 = 10000.0f / D_8004768C;
-				D_800313CC_31FCC = D_800313CC_31FCC * (temp_f0 * temp_f0 * temp_f0);
-				D_800313CC_31FCC /= 2;
+				D_800313CC = D_800313CC * (temp_f0 * temp_f0 * temp_f0);
+				D_800313CC /= 2;
 			}
-			if (D_800313CC_31FCC >= 0x100) {
+			if (D_800313CC >= 0x100) {
 				func_80001050_1C50(0);
 			} else {
 				QueueRumbleStop(0);
@@ -1240,14 +1241,14 @@ void func_80003064_3C64(void)
 	s32 controller;
 	s32 playbackWord;
 
-	if (D_800313C8_31FC8 == 1)
+	if (D_800313C8 == 1)
 	{
-		D_800313C8_31FC8 = 0;
+		D_800313C8 = 0;
 	}
-	if (D_800313C8_31FC8 == 2)
+	if (D_800313C8 == 2)
 	{
-		D_800313C8_31FC8 &= 0xFFFD;
-		D_800313C8_31FC8 |= 0xC;
+		D_800313C8 &= 0xFFFD;
+		D_800313C8 |= 0xC;
 		D_800313C4_31FC4 = 0;
 		D_800476B0 = 0;
 		D_800476A8 = 0;
@@ -1261,7 +1262,7 @@ void func_80003064_3C64(void)
 		while (controller--)
 		{
 			D_800475A0[controller] = currentControllerStates[controller];
-			if (!(D_800313C8_31FC8 & 8))
+			if (!(D_800313C8 & 8))
 			{
 				if (D_800476A2)
 				{
@@ -1295,18 +1296,18 @@ void func_80003064_3C64(void)
 		D_800475F0 = (D_800475F0 + D_800475F4) + 1;
 		D_800475F4 = 8;
 	}
-	if (D_800313C8_31FC8)
+	if (D_800313C8)
 	{
-		if (D_800313C8_31FC8 & 8)
+		if (D_800313C8 & 8)
 		{
 			if ((D_800475B8[0].button & 0x9000) && (!(D_800475D0.button & 0x9000)))
 			{
 				func_80006DAC_79AC(0, 1);
-				D_800313C8_31FC8 = 0;
+				D_800313C8 = 0;
 			}
 			D_800475D0.button = D_800475B8[0].button;
 		}
-		if (D_800313C8_31FC8 & 8)
+		if (D_800313C8 & 8)
 		{
 			currentControllerStates[0].stick_x = ((D_800475F8 & 0xFF000000) >> 24);
 			currentControllerStates[0].stick_y = ((D_800475F8 & 0xFF0000) >> 16);
@@ -1324,7 +1325,7 @@ void func_80003064_3C64(void)
 			if (playbackWord == 0x7FFFFFFF)
 			{
 				func_80006DAC_79AC(0, 1);
-				D_800313C8_31FC8 = 0;
+				D_800313C8 = 0;
 			}
 			else if ((playbackWord & 0xFFFF) == 0xC00)
 			{
@@ -1367,7 +1368,7 @@ void ClearHeldButtons(u16 arg0, s32 controllerNum)
 void func_8000345C_405C(u16 buttonMask) {
 	s32 i;
 
-	if (!(D_800313C8_31FC8 & 8)) {
+	if (!(D_800313C8 & 8)) {
 		for (i = 0; i < 4; i++) {
 			if ((controllerButtonStates[i] & buttonMask) && (previousControllerButtonStates[i] & buttonMask)) {
 				currentControllerStates[i].button &= ~buttonMask;

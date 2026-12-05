@@ -1017,7 +1017,7 @@ typedef enum VehicleFlags {
 	VEHICLE_FLAG_UNK9 = 0x100, // AI - a copy of bit 0x100 of the vehicle type word unk4C, set at spawn: on every instance of the same types as UNK6, and also on type 18, which lacks UNK6 (measured)
 	VEHICLE_FLAG_UNKA = 0x200, // AI - no use found on a vehicle instance or its type word
 	VEHICLE_FLAG_PATH_GUIDED = 0x400, // AI - driven by the grid path follower, not the player's driving physics: set only by func_800FC90C_10B8BC, which stores the grid-cell targets; the driver input step returns early for it and the death handler counts it as an NPC vehicle (read)
-	VEHICLE_FLAG_ON_BRIDGE = 0x800,
+	VEHICLE_FLAG_ON_BRIDGE = 0x800, // Is actually ON (any) BUILDING ?
 	VEHICLE_FLAG_CAPTURED_BY_ALIEN = 0x1000, // AI - set on the player vehicle while a Human Capture Unit holds the on-foot player (func_8008D634_9C5E4) (read)
 	VEHICLE_FLAG_DAMAGE_FLASH = 0x2000, // AI - draw damage flash this frame: set with each hit-point loss while drowning and cleared at death; the draw code tests it with the frame counter, so it flickers (measured)
 	VEHICLE_FLAG_UNKF = 0x4000, // AI - no use found on a vehicle instance
@@ -3459,7 +3459,7 @@ typedef struct {
 	/* 0x0E */ u16 unkE;
 	/* 0x10 */ u16 unk10;
 	/* 0x12 */ s16 unk12;
-	/* 0x14 */ u8 pad14[0x2];
+	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 } UnkBuildingProp_80118774; /* size = 0x18 */
 
@@ -3814,31 +3814,6 @@ typedef struct {
 	/* 0xE9 */ InteriorRoomExit exitTable[3];
 	/* 0xEF */ u8 padEF[0x11];
 } InteriorRoomData; /* size = 0x100 */
-
-typedef union {
-	u8 bytes[0x80];
-	Lights2 lights;
-	struct {
-		Lights2 lights;
-		s32 torchHandles[4];
-		u8 padding[0x48];
-	} room;
-} InteriorLightData;
-
-// Interior light-data storage reused for four torch effect handles.
-typedef union {
-	s32 handles[4];
-	struct {
-		s16 unk0;
-		s16 unk2;
-		s16 unk4;
-		s16 unk6;
-		s16 unk8;
-		s16 unkA;
-		s16 unkC;
-		s16 unkE;
-	} halves;
-} Unk8008DE78;
 
 typedef struct {
 	/* 0x00 */ s32 unk0;

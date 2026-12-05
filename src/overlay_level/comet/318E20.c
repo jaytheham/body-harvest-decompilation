@@ -1213,7 +1213,7 @@ s32 func_802D5DD8_319F28(void) {
 	sp20 = D_802E4F6C_3290BC;
 	switch (D_80157F8C) {
 	case 0:
-		D_800313FC = 1000;
+		D_800313FC_31FFC = 1000;
 		if (D_80157F8E++ >= 71) {
 			D_80157F8E = 0;
 			D_80157F8C++;
@@ -1230,7 +1230,7 @@ s32 func_802D5DD8_319F28(void) {
 		}
 		break;
 	case 2:
-		D_800313FC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
+		D_800313FC_31FFC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
 		return 1;
 	}
 	return 0;
@@ -1251,7 +1251,7 @@ s32 func_802D5F6C_31A0BC(void) {
 	sp20 = D_802E4F74_3290C4;
 	switch (D_80157F8C) {
 	case 0:
-		D_800313FC = 1000;
+		D_800313FC_31FFC = 1000;
 		if (D_80157F8E++ >= 71) {
 			D_80157F8E = 0;
 			D_80157F8C++;
@@ -1268,7 +1268,7 @@ s32 func_802D5F6C_31A0BC(void) {
 		}
 		break;
 	case 2:
-		D_800313FC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
+		D_800313FC_31FFC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
 		return 1;
 	}
 	return 0;
@@ -1289,7 +1289,7 @@ s32 func_802D6100_31A250(void) {
 	sp20 = D_802E4F7C_3290CC;
 	switch (D_80157F8C) {
 	case 0:
-		D_800313FC = 1000;
+		D_800313FC_31FFC = 1000;
 		if (D_80157F8E++ >= 71) {
 			D_80157F8E = 0;
 			D_80157F8C++;
@@ -1306,7 +1306,7 @@ s32 func_802D6100_31A250(void) {
 		}
 		break;
 	case 2:
-		D_800313FC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
+		D_800313FC_31FFC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
 		return 1;
 	}
 	return 0;
@@ -1327,7 +1327,7 @@ s32 func_802D6294_31A3E4(void) {
 	sp20 = D_802E4F84_3290D4;
 	switch (D_80157F8C) {
 	case 0:
-		D_800313FC = 1000;
+		D_800313FC_31FFC = 1000;
 		if (D_80157F8E++ >= 71) {
 			D_80157F8E = 0;
 			D_80157F8C++;
@@ -1344,7 +1344,7 @@ s32 func_802D6294_31A3E4(void) {
 		}
 		break;
 	case 2:
-		D_800313FC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
+		D_800313FC_31FFC = D_80031634_32234[((currentLevel - 1) << 1) + 1];
 		return 1;
 	}
 	return 0;
@@ -1825,7 +1825,7 @@ void func_802D7C1C_31BD6C(u8 arg0) {
 		entry->unk2 = temp_v0 - (90 - alienInstances[arg0].unk2C * 2);
 	}
 
-	if (alienInstances[arg0].unk2C == 0x28 && (D_80031420_32020 & 3)) {
+	if (alienInstances[arg0].unk2C == 0x28 && (D_80031420 & 3)) {
 		CreateSpurtEffect(alienInstances[arg0].unk0, (s16)(alienInstances[arg0].unk2 + 70), alienInstances[arg0].unk4,
 			0, 1, 0, 0x46, 0xA, 0xC, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 80), 0x32, 0xFF);
 	}
@@ -2248,7 +2248,7 @@ void func_802D9128_31D278(u8 arg0) {
 		}
 	}
 
-	if (D_80031420_32020 & 3) {
+	if (D_80031420 & 3) {
 		CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, 0, 1, 0, 0x64, 0xC, 0xF, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 0x50), 0x32, 0xFF);
 	}
 
@@ -2955,7 +2955,7 @@ void func_802DB1D4_31F324(u8 arg0) {
 	} else {
 		alienInstances[arg0].speed = 0;
 		alienInstances[arg0].unkA += 0x4B;
-		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420_32020 & 3)) {
+		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420 & 3)) {
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[chain0].unk0, (s16)(D_8014DD50[chain0].unk2 - 0x8000), D_8014DD50[chain0].unk4, &effectX, &effectY, &effectZ);
 			sp78 = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 			sp74 = (f32)(-((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0));
@@ -3562,7 +3562,7 @@ void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	joints[13] = D_8014DD50[joints[12]].unkC;
 	joints[2] = root;
 
-	sp6B = func_80081F18_90EC8(arg0, 0xE, 3, &joints[0], &D_802E5920_329A70);
+	sp6B = func_80081F18_90EC8(arg0, 0xE, 3, &joints[0], (Unk8014DD50 **)&D_802E5688_3297D8.firstPath.node);
 
 	if (sp6B == 2) {
 		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp52].unk20, alienTypes[sp52].unk22, alienTypes[sp52].unk24, &outX, &outY, &outZ);
@@ -3697,7 +3697,7 @@ void func_802DDFFC_32214C(u8 arg0, s16 arg1, s16 arg2) {
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKD) {
 		sp2C[0] = arg1;
 		sp2C[1] = arg2;
-		arg1 = func_80081F18_90EC8(arg0, 2, 6, sp2C, (Unk8014DD50 **)D_802E5EC8_32A018);
+		arg1 = func_80081F18_90EC8(arg0, 2, 6, sp2C, (Unk8014DD50 **)D_802E5DF0_329F40.path.transforms);
 		sp2B = arg1;
 		arg1 = (u8)arg1;
 		if ((u32)(arg1 % 2) < 1U && arg1 < 6) {

@@ -12,13 +12,6 @@ extern u16 D_800A9A40_79EF0[];
 extern u8 D_800AA240_7A6F0[];
 extern u8 D_800AA440_7A8F0[];
 extern u32 D_800AA640_7AAF0[];
-extern Mtx D_800AA648_7AAF8;
-extern u8 D_800AA688_7AB38[];
-extern s16 D_800AA7B4_7AC64[];
-extern s16 D_800AA7B8_7AC68[];
-extern s16 D_800AA7BC_7AC6C[];
-extern s16 D_800AA7C0_7AC70[];
-extern f32 D_800AC0E4_7C594;
 extern u16 D_800AC0E8_7C598[];
 extern u16 D_800AC8F0_7CDA0[];
 

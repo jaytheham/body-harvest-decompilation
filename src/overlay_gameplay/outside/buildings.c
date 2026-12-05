@@ -444,7 +444,7 @@ void func_8011694C_1258FC(void) {
 			D_8015EA29 = count;
 		}
 	}
-	buildings.targetTypeRead = &D_8015EA28_Read;
+	buildings.targetTypeRead = &D_8015EA28;
 
 	scan.siberiaTypeId = 4;
 	i = 0x1F;
@@ -873,7 +873,7 @@ void func_80117F34_126EE4(void) {
 		sourceTaggedPrintF("Yaw != -1", "src/buildings.c", 0x469);
 	}
 
-	sp3A = *(s16 *)((u8 *)D_801483A4 + (((u8 *)sp34)[8] * 0x18)) + 0x32;
+	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
 	D_80052B34->unkE = D_80052B34->unk6 = -0x4000 - sp40;
 	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->unkE) / 32768.0) * (f64)sp3A) + (f64)sp46));
 	func_800FB468_10A418(D_80052B34, (f32)sp44);
@@ -1908,7 +1908,7 @@ void func_8011A604_1295B4(void) {
 				} else if (inst->hitPoints < (type->unk19 >> 1)) {
 					inst->unk8 = (((flags | 0x24) ^ flags) << 12) ^ inst->unk8;
 					if (D_80052ACA != 2) {
-						D_80048174 = D_80048174_Read + 1;
+						D_80048174 = D_80048174 + 1;
 					}
 				}
 			}
@@ -2412,7 +2412,7 @@ s32 func_8011C594_12B544(u8 arg0) {
 	s16 buildingZ;
 
 	i = 0;
-	if (D_8014667F_15562F[currentLevel] > 0) {
+	if (D_80146680_155630[currentLevel - 1] > 0) {
 		for (zone = &D_80146688_155638[currentLevel][i];;) {
 			if (zone[-0x20].unk3 == 0) {
 				x = zone[-0x20].unk0 << 8;
@@ -2427,7 +2427,7 @@ s32 func_8011C594_12B544(u8 arg0) {
 			}
 			i++;
 			zone++;
-			if (i >= D_8014667F_15562F[currentLevel]) {
+			if (i >= D_80146680_155630[currentLevel - 1]) {
 				break;
 			}
 		}
@@ -2788,7 +2788,7 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 		return;
 	}
 
-	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_80031260_31E60));
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_80031260));
 	gSPViewport(displayListCursor++, buildingViewportPhysical);
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);

@@ -26,16 +26,12 @@ f32 D_8008DE04_175EC4 = -200.0f;
 s32 D_8008DE08_175EC8[] = {
 	2, 2, 10, 80, 7, 40, 3, 70, 7, 30, 10, 90, 2, 2, 3, 50, -1, 0
 };
-// AI - Interior lighting data block (contains ambient/light entries D_8008DE58, D_8008DE68, D_8008DE78)
-// plus trailing unnamed data up to 0x175F90
-InteriorLightData D_8008DE50_175F10 = { {
-	0x1E, 0x1E, 0x1E, 0x00, 0x1E, 0x1E, 0x1E, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x1E, 0x0F, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0xCE, 0x0F, 0xE2, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+// AI - Interior lighting: ambient plus two directional lights
+Lights2 D_8008DE50_175F10 = gdSPDefLights2(0x1E, 0x1E, 0x1E, 0x00, 0x00, 0x00, 30, 15, 20, 0x00, 0x00, 0x00, -50, 15, -30);
+// Effect handles of the four torches lit in Siberia's building 0x20
+s32 D_8008DE78_175F38[4] = { -1, -1, -1, -1 };
+// Unreferenced data up to D_8008DED0_175F90
+u8 D_8008DE88_175F48[0x48] = {
 	0xC1, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF,
@@ -45,7 +41,7 @@ InteriorLightData D_8008DE50_175F10 = { {
 	0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF,
 	0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
 	0x08, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0xFF,
-} };
+};
 
 // AI - Interior special-effect entries (effect display list + enabled flag)
 Unk8008DED0Entry D_8008DED0_175F90[] = {
@@ -6396,7 +6392,7 @@ void func_80071304_1593C4(void)
 
 			D_800E661C = -D_800E661C;
 		}
-		ptr = D_8008DE50_175F10.bytes;
+		ptr = (u8 *)&D_8008DE50_175F10;
 		ptr[8] = (s8)D_800E6618;
 		ptr[9] = 0;
 		ptr[10] = 0;
@@ -6433,7 +6429,7 @@ void func_80071304_1593C4(void)
 			var_a0_2 = 0xFF;
 		}
 	}
-	ptr = D_8008DE50_175F10.bytes;
+	ptr = (u8 *)&D_8008DE50_175F10;
 	ptr[8] = (s8)var_a0_2;
 	ptr[9] = (s8)var_a0_2;
 	ptr[10] = (s8)var_a0_2;
@@ -6532,7 +6528,7 @@ void func_80071510_1595D0(void)
 
 // AI - Returns a lighting/color byte
 u8 func_800717A8_159868(void) {
-	return D_8008DE58_175F18;
+	return D_8008DE50_175F10.l[0].l.col[0];
 }
 
 // AI - Initializes cumulative offset arrays for display list data
@@ -6579,7 +6575,7 @@ void func_80071854_159914(void) {
 
 	func_80004F64_5B64();
 
-	if ((D_800A0964_188A24_target != 0) && ((u8)D_800E73DF == 4)) {
+	if ((D_800A0964_188A24 != 0) && ((u8)D_800E73DF == 4)) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0xA, 0, 0x1E);
 	} else if ((currentLevel == 1) || (currentLevel == 3)) {
 		func_80071D94_159E54(D_8005BB48[D_80031B84_32784], 0x7F, 0x43, 0xD);
@@ -6613,7 +6609,7 @@ void func_80071854_159914(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
 	gDPPipeSync(displayListCursor++);
-	gSPSetLights2(displayListCursor++, D_8008DE50_175F10.lights);
+	gSPSetLights2(displayListCursor++, D_8008DE50_175F10);
 
 	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
@@ -7911,10 +7907,10 @@ void func_80074D98_15CE58(s32 arg0) {
 	tempZ = D_800E66A8[arg0].positionZ - 0x60;
 	y = (s32) ((f32) (D_800E66A8[arg0].unk4 - 0x60) + D_800E66A8[arg0].unk24 + 165.0f);
 
-	D_8008DE50_175F10.room.torchHandles[0] = func_80084EEC_16CFAC((s16) (tempX + 0x14), y, (s16) (tempZ + 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
-	D_8008DE50_175F10.room.torchHandles[1] = func_80084EEC_16CFAC((s16) (tempX - 0x14), y, (s16) (tempZ - 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
-	D_8008DE50_175F10.room.torchHandles[2] = func_80084EEC_16CFAC((s16) (tempX + 0x14), y, (s16) (tempZ - 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
-	D_8008DE50_175F10.room.torchHandles[3] = func_80084EEC_16CFAC((s16) (tempX - 0x14), y, (s16) (tempZ + 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
+	D_8008DE78_175F38[0] = func_80084EEC_16CFAC((s16) (tempX + 0x14), y, (s16) (tempZ + 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
+	D_8008DE78_175F38[1] = func_80084EEC_16CFAC((s16) (tempX - 0x14), y, (s16) (tempZ - 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
+	D_8008DE78_175F38[2] = func_80084EEC_16CFAC((s16) (tempX + 0x14), y, (s16) (tempZ - 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
+	D_8008DE78_175F38[3] = func_80084EEC_16CFAC((s16) (tempX - 0x14), y, (s16) (tempZ + 0x14), 0xC8, 0, 0xC8, 0, 0, 0x78, 0, 0x32, 0x64);
 }
 
 // AI - Renders 3D room objects with visibility culling and texture offsets
@@ -8205,7 +8201,7 @@ void func_8007568C_15D74C(void) {
 				(s32)(D_800E6650.y * 65536.0f), (s32)(D_800E6650.z * 65536.0f), 0, D_800E6634, 0, matrixCursor++, 1, 0x40);
 		}
 
-		gSPSetLights2(displayListCursor++, D_8008DE50_175F10.lights);
+		gSPSetLights2(displayListCursor++, D_8008DE50_175F10);
 	}
 }
 
@@ -10355,10 +10351,10 @@ s32 func_8007B51C_1635DC(s32 arg0) {
 				func_800072CC_7ECC(2);
 				func_800073B8_7FB8(1);
 				D_800E6628 &= ~8;
-				func_80086F24_16EFE4(D_8008DE78_175F38.halves.unk2);
-				func_80086F24_16EFE4(D_8008DE78_175F38.halves.unk6);
-				func_80086F24_16EFE4(D_8008DE78_175F38.halves.unkA);
-				func_80086F24_16EFE4(D_8008DE78_175F38.halves.unkE);
+				func_80086F24_16EFE4((s16)D_8008DE78_175F38[0]);
+				func_80086F24_16EFE4((s16)D_8008DE78_175F38[1]);
+				func_80086F24_16EFE4((s16)D_8008DE78_175F38[2]);
+				func_80086F24_16EFE4((s16)D_8008DE78_175F38[3]);
 			}
 		}
 		return 0;

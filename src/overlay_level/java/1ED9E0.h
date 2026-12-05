@@ -83,7 +83,6 @@ void func_802DE0C8_1F6DD8(u8 arg0);
 int func_802D57F4_1EE504(void);
 int func_802D68F4_1EF604(void);
 
-extern WeaponType D_80145E98;
 extern u8 javaBlackAdamId; // (US D_802E04A0_1F91B0) (src: GUESS, high)
 extern void (*javaMissionFuncTable[])(void); // (US D_802E04A4_1F91B4) (src: GUESS, high)
 extern Unk802E04F8Entry D_802E04F8_1F9208[];

@@ -2822,9 +2822,9 @@ void func_8008AEC8_5B378(u8 arg0) {
 		destination = (Unk8008B264NodeSub *)(s32)&linkedEffectPool[dstIdx].unk8;
 		linkedEffectPool[dstIdx].unk2 = (func_800038E0_44E0() % 0x1C) + 0x1C;
 		source = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[srcIdx].unk8;
-		destination->unk6 = D_800AA640[source->unkA * 3];
-		destination->unk7 = D_800AA640[source->unkA * 3 + 1];
-		destination->unk8 = D_800AA640[source->unkA * 3 + 2];
+		destination->unk6 = ((u8 *)D_800AA640_7AAF0)[source->unkA * 3];
+		destination->unk7 = ((u8 *)D_800AA640_7AAF0)[source->unkA * 3 + 1];
+		destination->unk8 = ((u8 *)D_800AA640_7AAF0)[source->unkA * 3 + 2];
 		destination->unk9 = 0x8C;
 		destination->unk0 = source->unk0;
 		destination->unk2 = source->unk2;

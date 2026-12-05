@@ -77,7 +77,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 			D_80094944_64DF4 = D_800D7A1C[i].unk29;
 			func_80080668_50B18(D_800D7A1C[i].unk8, (AnimChannelState*)&D_800D7B10[D_800D7A1C[i].unk18], one, D_800D7A1C[i].unk19);
 			if ((D_800D7A1C[i].unk20 & 0x20) != 0) {
-				func_800819C0_51E70(&D_8009499C);
+				func_800819C0_51E70(&D_8009499C_64E4C);
 			}
 		}
 		i = (i + 1) & 0xFF;
@@ -165,7 +165,7 @@ s32 func_8007D91C_4DDCC(u8 arg0) {
 			}
 
 			if ((D_800D7A1C[i].unk20 & 0x20) != 0) {
-				func_80081A50_51F00((FrontendTextureInfo*)&D_8009499C);
+				func_80081A50_51F00((FrontendTextureInfo*)&D_8009499C_64E4C);
 			}
 
 			if (D_8009494C_64DFC != 0) {
@@ -217,7 +217,7 @@ s32 ProcessFrontendMovieEvents(void) {
 
 	returnValue = 0;
 	entry = &((Unk8007E12CEntry8*)D_800D7A54)[D_800D7A5C];
-	if (entry->unk0 == D_80094900) {
+	if (entry->unk0 == D_80094900_64DB0) {
 		while (1) {
 			op = entry->unk4;
 			switch (op) {
@@ -272,7 +272,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					break;
 				case 7:
 					D_800D8510 = 1.0f;
-					D_80094900 = 0;
+					D_80094900_64DB0 = 0;
 					D_80094930_64DE0 = 0;
 					FreeAllAnimationBuffers();
 					D_800DE068 = D_800D88E8;
@@ -320,7 +320,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					D_800D7A60++;
 					D_800D7A54 = ((Unk8007E12CEntry8**)D_800D7A50)[D_800D7A60];
 					D_800D7A5C = 0;
-					D_80094900 = 0;
+					D_80094900_64DB0 = 0;
 					break;
 				case 16:
 					func_80080530_509E0(&D_800D7A24[entry->unk5]);
@@ -376,7 +376,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					D_800AC0E4_7C594 = 0.00999999978f;
 					break;
 				case 29:
-					D_800949BC_64E6C = 1;
+					D_8009499C_64E4C.unk20 = 1;
 					break;
 				case 30:
 					audio = &((Unk8007E12CEntry8*)(void*)D_800D7A4C)[entry->unk5];
@@ -415,7 +415,7 @@ s32 ProcessFrontendMovieEvents(void) {
 			}
 
 			entry = &((Unk8007E12CEntry8*)D_800D7A54)[D_800D7A5C];
-			if (entry->unk0 != D_80094900) {
+			if (entry->unk0 != D_80094900_64DB0) {
 				break;
 			}
 		}
@@ -427,7 +427,7 @@ s32 ProcessFrontendMovieEvents(void) {
 void func_8007EA0C_4EEBC(s32* arg0) {
 	u8 v1;
 
-	D_80094900 = 0;
+	D_80094900_64DB0 = 0;
 	D_800D7A60 = 0;
 	D_800D7A5C = 0;
 	D_800D7A84 = 0;
@@ -470,7 +470,7 @@ void func_8007EA0C_4EEBC(s32* arg0) {
 }
 
 void func_8007EB98_4F048(void) {
-	D_80094900++;
+	D_80094900_64DB0++;
 }
 
 void func_8007EBB0_4F060(void) {
@@ -523,7 +523,7 @@ void SetupFrontendCamera(void) {
 
 // AI - Copies a frontend camera entry's position/rotation into the active playback camera state
 void func_8007EE0C_4F2BC(FrontendCamEntry* arg0) {
-	if (!D_80094938) {
+	if (!D_80094938_64DE8) {
 		((FrontendCamState*)frontendCamState)->unk10 = *(Vec3f*)&arg0->unk0;
 		((FrontendCamState*)frontendCamState)->unk1C = *(Vec3f*)&arg0->unkC;
 		((FrontendCamState*)frontendCamState)->unk34 = arg0->unk18;
@@ -923,7 +923,7 @@ void func_8007FE8C_5033C(Unk8007FE8CArg* arg0) {
 	Unk80052B40 sp4C;
 	Unk800801BCEntry* entry;
 
-	sp4C = D_800949C0;
+	sp4C = D_800949C0_64E70;
 	entry = &D_800D7B10[arg0->unk18];
 	sp5C.unk0 = arg0->unkC;
 	sp5C.unk2 = arg0->unkE;
@@ -1585,7 +1585,6 @@ Mtx D_80094958_64E08 = { {
 
 s32 D_80094998_64E48 = 0;
 
-// Note: the unk20 field (0x64E6C) is aliased by D_800949BC_64E6C
 FrontendAnimState D_8009499C_64E4C = {
 	{ 0x04, 0x07, 0x39, 0x90, 0x00, 0x00, 0x00, 0x00 },
 	0.0f,

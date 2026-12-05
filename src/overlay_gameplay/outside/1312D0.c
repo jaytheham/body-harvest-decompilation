@@ -141,7 +141,7 @@ s16 func_801225C4_131574(Projectile *arg0)
 	s32 index;
 	Unk8015F790 *trail;
 
-	if ((D_8015F9E8 >= 0x10) || (!((D_80145BE8_154B98[arg0->unk20][0] >> 8) & 0x10))) {
+	if ((D_8015F9E8 >= 0x10) || (!((weaponTable[arg0->unk20].unk8 >> 8) & 0x10))) {
 		return -1;
 	}
 	D_8015F9E8++;
@@ -2873,7 +2873,7 @@ void func_8012B26C_13A21C(void)
       {
         alive = 0;
       }
-      if (((D_80145BE8_154B98[projectile->unk20][0] >> 8) & 8) != 0)
+      if (((weaponTable[projectile->unk20].unk8 >> 8) & 8) != 0)
       {
         projectile->unk14 -= 3.0f;
       }
@@ -3245,7 +3245,7 @@ void func_8012B26C_13A21C(void)
                 spawnAngle = (s16) (func_800038E0_44E0() & 0xFFFF);
                 cosValue = coss((u16) spawnAngle);
                 height = sins((u16) spawnAngle);
-                spawned = func_801226F8_1316A8((VehicleInstance *) spawnPos, (WeaponType *) D_801464C8_155478, 0, 0, 0, (f32) ((((f64) ((f32) cosValue)) / 32768.0) * 100.0), 0.0f, (f32) ((((f64) ((f32) height)) / 32768.0) * 100.0));
+                spawned = func_801226F8_1316A8((VehicleInstance *) spawnPos, &weaponTable[95], 0, 0, 0, (f32) ((((f64) ((f32) cosValue)) / 32768.0) * 100.0), 0.0f, (f32) ((((f64) ((f32) height)) / 32768.0) * 100.0));
                 if (spawned != NULL)
                 {
                   spawned->unk24 = D_8015EB90[i].unk24;

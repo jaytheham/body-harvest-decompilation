@@ -5,7 +5,6 @@ extern u8 _overlay_gameplay_insideSegmentStart[];
 extern u8 _overlay_gameplay_insideSegmentRomStart[];
 extern u8 _overlay_gameplay_insideSegmentRomEnd[];
 
-extern s32 D_800A0964_188A24_target;
 extern u8 D_800A5720[];
 extern s32 roomGridWidth; // (US D_800E6460) (src: GUESS, high)
 extern s32 D_800E6464;

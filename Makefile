@@ -83,11 +83,24 @@ TOOLS_DIR = tools
 # Files
 
 S_FILES         = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
+# BSS gaps that splat generates as labelled storage (gap_bss subsegments in the yaml).
+S_FILES        += $(foreach dir,$(firstword $(ASM_DIRS)),$(wildcard $(dir)/data/*/*.gap_bss.s $(dir)/data/*/*/*.gap_bss.s $(dir)/data/*/*.shared_bss.s))
+# Generated tables whose entries are code labels (a C table of pointers would be .data).
+S_FILES        += $(wildcard $(firstword $(ASM_DIRS))/data/libultra/exceptasm_jtbl.rodata.s)
 C_FILES         = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)) $(if $(filter-out us,$(VERSION)),$(SHARED_C_FILES))
 # H_FILES       = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES       = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
-O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o) \
+S_O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o)
+# Extraction writes asm for data that C now defines (asm.eu/data/core/*.data.s, ...).
+# Those files are not linked and can hold duplicate labels, so assemble only the
+# asm objects the linker script uses, as tools/native_build.py does.
+ifneq ($(wildcard $(LD_SCRIPT)),)
+LINKED_O_FILES := $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT))
+S_O_FILES := $(filter $(LINKED_O_FILES),$(S_O_FILES))
+endif
+
+O_FILES := $(S_O_FILES) \
 		   $(foreach file,$(C_FILES),$(BUILD_DIR)/$(file).o) \
 		   $(foreach file,$(BIN_FILES),$(BUILD_DIR)/$(file).o)
 
@@ -263,7 +276,9 @@ GCC_FLAGS += -Wall -Wextra -Wno-missing-braces
 
 TARGET     = $(BUILD_DIR)/$(BASENAME).$(VERSION)
 
-LD_FLAGS   = -T $(LD_SCRIPT) -T undefined_syms.$(VERSION).txt -T $(UNDEFINED_SYMS_AUTO)
+# splat's auto assignments, minus symbols that an object or undefined_syms defines (tools/filter_undefined_syms.py).
+UNDEFINED_SYMS_AUTO_LINKED = $(BUILD_DIR)/$(notdir $(UNDEFINED_SYMS_AUTO))
+LD_FLAGS   = -T $(LD_SCRIPT) -T undefined_syms.$(VERSION).txt -T $(UNDEFINED_SYMS_AUTO_LINKED)
 LD_FLAGS  += -Map $(TARGET).map --no-check-sections
 
 ifeq ($(VERSION),us)
@@ -343,7 +358,10 @@ distclean: clean
 
 ### Recipes
 
-$(TARGET).elf: $(LD_SCRIPT) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(RNC_O_FILES)
+$(UNDEFINED_SYMS_AUTO_LINKED): $(UNDEFINED_SYMS_AUTO) undefined_syms.$(VERSION).txt $(LD_SCRIPT) $(O_FILES)
+	@$(PYTHON) $(TOOLS_DIR)/filter_undefined_syms.py $(UNDEFINED_SYMS_AUTO) $(LD_SCRIPT) $@ undefined_syms.$(VERSION).txt
+
+$(TARGET).elf: $(LD_SCRIPT) $(UNDEFINED_SYMS_AUTO_LINKED) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(RNC_O_FILES)
 	@$(LD) $(LD_FLAGS) $(LD_FLAGS_EXTRA) -o $@
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
@@ -373,10 +391,12 @@ $(BUILD_DIR)/$(SRC_DIR)/data/%.c.o: $(SRC_DIR)/data/%.c
 	$(PRINT) "[$(GREEN)  data  $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.s.o: %.s
+	@mkdir -p $(@D)
 	@$(AS) $(ASFLAGS) -o $@ $<
 	$(PRINT) "[$(GREEN)   as   $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.bin.o: %.bin
+	@mkdir -p $(@D)
 	@$(LD) -r -b binary -o $@ $<
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 

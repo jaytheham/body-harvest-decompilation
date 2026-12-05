@@ -373,13 +373,13 @@ void func_800A41B0_B3160(u8 arg0) {
 								7,
 								0x14,
 								0xC8,
-								D_8013E3C0[currentLevel * 3 - 3],
-								D_8013E3C0[currentLevel * 3 - 2],
-								D_8013E3C0[currentLevel * 3 - 1],
+								D_8013E3C0_14D370[currentLevel - 1].r,
+								D_8013E3C0_14D370[currentLevel - 1].g,
+								D_8013E3C0_14D370[currentLevel - 1].b,
 								0xFF);
 						}
 
-						func_800DEA08_ED9B8((s16) x, (s16) y, (s16) z, (s16) ((func_800038E0_44E0() + 0x1C2) >> 9), 0xC, 6, 0x28, 0xFF, D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1]);
+						func_800DEA08_ED9B8((s16) x, (s16) y, (s16) z, (s16) ((func_800038E0_44E0() + 0x1C2) >> 9), 0xC, 6, 0x28, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b);
 						alienInstances[arg0].pad46 = 0xA;
 					}
 				}

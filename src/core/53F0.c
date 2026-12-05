@@ -438,8 +438,15 @@ Unk80031620 D_80031620_32220[] = {
 	{ 0x2A, 0x03, 0x00, 0x00 },
 };
 
-s16 D_80031634_32234[] = {
-	986, 993, 968, 992, 986, 996, 980, 995, 988, 992,
+/* Fog near/far pair for each level: [(currentLevel - 1) * 2] is near, [+ 1] is far.
+ * Kept as a flat s16 array: a struct or [5][2] array lets IDO fold the "- 1" into
+ * the load offset, which doesn't match. */
+s16 D_80031634_32234[10] = {
+	986, 993, /* Greece */
+	968, 992, /* Java */
+	986, 996, /* America */
+	980, 995, /* Siberia */
+	988, 992, /* Comet */
 };
 
 // US func_80005844_6444 (src: GUESS, medium)
@@ -744,21 +751,21 @@ void LoadAndPlayLevels(void) {
 #endif
 		D_80052ACA = 0;
 		pad0 = currentLevel - 1;
-		D_800313E8 = D_80031620_32220[pad0].unk0;
-		D_80047743 = D_800313E8;
-		D_800313EC = D_80031620_32220[pad0].unk1;
-		D_80047744 = D_800313EC;
-		D_800313F0 = D_80031620_32220[pad0].unk2;
-		D_80047745 = D_800313F0;
-		D_800313F4 = D_80031620_32220[pad0].unk3;
-		D_800313F8 = D_80031634_32234[pad0 * 2];
-		D_800313FC = D_80031634_32234[pad0 * 2 + 1];
+		D_800313E8_31FE8 = D_80031620_32220[pad0].unk0;
+		D_80047743 = D_800313E8_31FE8;
+		D_800313EC_31FEC = D_80031620_32220[pad0].unk1;
+		D_80047744 = D_800313EC_31FEC;
+		D_800313F0_31FF0 = D_80031620_32220[pad0].unk2;
+		D_80047745 = D_800313F0_31FF0;
+		D_800313F4_31FF4 = D_80031620_32220[pad0].unk3;
+		D_800313F8_31FF8 = D_80031634_32234[pad0 * 2];
+		D_800313FC_31FFC = D_80031634_32234[pad0 * 2 + 1];
 		D_80047964 = 0x53C5;
 		D_8004794E = 0xCCF;
 		D_80047960 = 244.0f;
 		setGameplayResolution();
 		func_80070270(8);
-		D_800313C8_31FC8 = 0;
+		D_800313C8 = 0;
 		__osInitialize_emu();
 		switch (transitionRequest) {
 		case 1:

@@ -24,6 +24,21 @@ options:
   asm_end_label: endlabel
   image_type_in_extension: yes
   segment_symbols_style: makerom
+# Overlays are linked where what they follow ends, so they move when it grows.
+vram_classes:
+  - {name: kernel, vram: 0x80000400}
+  - {name: gameplay_frontend, vram: 0x80070270, follows_classes: [kernel]}
+  - {name: gameplay_outside, vram: 0x80070270, follows_classes: [kernel]}
+  - {name: gameplay_inside, vram: 0x80070270, follows_classes: [kernel]}
+  # Buffers shared by core and the gameplay overlays, after the largest of those.
+  - {name: gameplay_buffers, vram: 0x80160300, follows_classes: [gameplay_frontend, gameplay_outside, gameplay_inside]}
+  # Each level overlay is loaded after the shared buffers.
+  - {name: level_greece, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_java, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_america, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_siberia, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+  - {name: level_comet, vram: 0x802D4CD0, follows_classes: [gameplay_buffers]}
+
 segments:
   - name: header
     type: header
@@ -36,7 +51,8 @@ segments:
   - name: core
     type: code
     start: 0x1000
-    vram: 0x80000400
+    vram_class: kernel
+    bss_size: 0x30750
     subsegments:
       - [0x1000, c, core/1050]
       - [0x53D0, c, core/53D0]
@@ -276,6 +292,10 @@ segments:
       - [0x3A7D0, .rodata, libultra/align]
       - [0x3A7E0, .rodata, libultra/rotateRPY]
       - [0x3A7F0, .rodata, libultra/exceptasm_data]
+      # __osException's interrupt dispatch table, generated so its entries are labels in exceptasm.s
+      # (C would have to put a table of pointers in .data).
+      - [0x3A810, rodata, libultra/exceptasm_jtbl]
+      - [0x3A840, .rodata, libultra/exceptasm_rodata]
       - [0x3A8C0, .rodata, libultra/drvrNew]
       - [0x3A8E0, .rodata, libultra/resample]
       - [0x3A920, .rodata, libultra/env]
@@ -294,18 +314,31 @@ segments:
       - [0x3F420, .rodata, core/camera_curve]
       - [0x3F460, .rodata, core/rsp_data]
 
-      - {start: 0x40720, type: .fixed_bss, name: core/12C80, vram: 0x8006AB10}
-      - {start: 0x40720, type: .fixed_bss, name: core/17EE0, vram: 0x8006C570}
-
-      # Anchor private reference storage; PI handles occupy the gap before piacs.
-      - {start: 0x40720, type: .fixed_bss, name: libultra/rotate, vram: 0x8006CA50}
-      - {start: 0x40720, type: .fixed_bss, name: libultra/piacs, vram: 0x8006F0A0}
+      # BSS that no C file declares yet is generated as labelled storage by the `bss`
+      # subsegments, so the C files' BSS (.c_bss) follows at its original address
+      # without being pinned there. 53F0 and FD80 keep tentative definitions for
+      # codegen; their real storage is in bss_8003FB80 (the *_storage symbols).
+      - {start: 0x40720, type: .c_bss, name: core/53F0, vram: 0x8003FB20}
+      - {start: 0x40720, type: .c_bss, name: core/FD80, vram: 0x8003FB40}
+      - {start: 0x40720, type: gap_bss, name: core/bss_8003FB80, vram: 0x8003FB80}
+      - {start: 0x40720, type: .c_bss, name: core/12C80, vram: 0x8006AB10}
+      - {start: 0x40720, type: gap_bss, name: core/bss_8006AB20, vram: 0x8006AB20}
+      - {start: 0x40720, type: .c_bss, name: core/17EE0, vram: 0x8006C570}
+      - {start: 0x40720, type: gap_bss, name: core/bss_8006C580, vram: 0x8006C580}
+      - {start: 0x40720, type: .c_bss, name: libultra/motor, vram: 0x8006C700}
+      - {start: 0x40720, type: .c_bss, name: libultra/rotate, vram: 0x8006CA50}
+      # PI handles occupy the gap before piacs.
+      - {start: 0x40720, type: gap_bss, name: core/bss_8006EFA0, vram: 0x8006EFA0}
+      - {start: 0x40720, type: .c_bss, name: libultra/piacs, vram: 0x8006F0A0}
+      # BSS after leointerrupt that nothing references, up to the gameplay overlays.
+      - {start: 0x40720, type: gap_bss, name: core/bss_800700C0, vram: 0x800700C0}
 
   - name: overlay_gameplay_frontend
     type: code
     subalign: 4
+    bss_size: 0x33000
     start: 0x40720
-    vram: 0x80070270
+    vram_class: gameplay_frontend
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
@@ -347,11 +380,14 @@ segments:
       - [0x7DBB0, .rodata, overlay_gameplay/frontend/40720]
       - [0x7ED90, .rodata, overlay_gameplay/frontend/4DC90]
       - [0x7EF30, .rodata, overlay_gameplay/frontend/52690]
+      # No frontend C file declares BSS yet: it is all generated as labelled storage.
+      - {start: 0x7F220, type: gap_bss, name: overlay_gameplay/frontend/bss_800AED70, vram: 0x800AED70}
 
   - name: overlay_gameplay_outside
     type: code
     start: 0x7F220
-    vram: 0x80070270
+    vram_class: gameplay_outside
+    bss_size: 0x16F80
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
@@ -447,33 +483,52 @@ segments:
       - {start: 0x157340, type: .data, name: overlay_gameplay/outside/buildingPropertyData, linker_section_order: .rodata}
       - [0x1578A0, .rodata, overlay_gameplay/outside/weaponData]
 
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED10}
+      # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
+      # C files' BSS (.c_bss) follows at its original address without being pinned.
+      # CFE30 and 1312D0 keep tentative definitions for codegen; their real storage is the
+      # *_storage symbols in the gaps.
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x80149380}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED10}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED40}
       # Shadow state includes the private StripModelToBones pointers and count.
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6A0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/AAA70, vram: 0x8014F6A0}
       - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4, linker_entry: false}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F800}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575A0}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FC0}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D10}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EB80}
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FF80}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F6D0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F800}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F810}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8014F820, vram: 0x8014F820}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575A0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575C0}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x801575D0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/FEC70, vram: 0x80157FC0}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80157FD0, vram: 0x80157FD0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/108BF0, vram: 0x80159D10}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80159D20, vram: 0x80159D20}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/buildings, vram: 0x8015EB80}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/1312D0, vram: 0x8015EB90}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_8015EBB0, vram: 0x8015EBB0}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/13DA70, vram: 0x8015FF80}
+      - {start: 0x158330, type: gap_bss, name: overlay_gameplay/outside/bss_80160080, vram: 0x80160080}
 
   # The unused weak palette storage overlaps the HUD BSS before pendingSelection.
   - name: overlay_gameplay_outside_menu
     type: code
     start: 0x158330
     vram: 0x8014F6A4
+    # 4 bytes into AAA70's BSS, wherever that is linked.
+    vram_symbol: (ALIGN(overlay_gameplay_outside_AAA70_c_bss, 0x10) + 0x4)
     bss_size: 0x30
     subalign: 4
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
-      - {start: 0x158330, type: .fixed_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4}
+      - {start: 0x158330, type: .c_bss, name: overlay_gameplay/outside/AE0E0, vram: 0x8014F6A4}
 
   - name: overlay_gameplay_inside
     type: code
     start: 0x158330
-    vram: 0x80070270
+    vram_class: gameplay_inside
+    bss_size: 0x5782C
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
@@ -492,6 +547,11 @@ segments:
       - [0x18CE80, .rodata, overlay_gameplay/inside/167C90]
       - [0x18D030, .rodata, overlay_gameplay/inside/16AF30]
       - [0x18D5A0, .rodata, overlay_gameplay/inside/173B60]
+      # BSS that no C file declares yet is generated as labelled storage (gap_bss).
+      # 158330 keeps a tentative definition of D_800E6468 for codegen; its real storage is
+      # D_800E6468_storage in the gap.
+      - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/158330, vram: 0x800A5720}
+      - {start: 0x18D7E0, type: gap_bss, name: overlay_gameplay/inside/bss_800A5860, vram: 0x800A5860}
       - {start: 0x18D7E0, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF4C, linker_entry: false}
 
   # The pause menu's deferred selection is a function static at a word-aligned address.
@@ -499,17 +559,30 @@ segments:
     type: code
     start: 0x18D7E0
     vram: 0x800FCF4C
+    # Linked where the inside overlay's generated BSS ends: the static is the last word of that BSS.
+    vram_symbol: overlay_gameplay_inside_bss_800A5860_end
     bss_size: 0x10
     subalign: 4
     exclusive_ram_id: 80070270
     overlay: true
     subsegments:
-      - {start: 0x18D7E0, type: .fixed_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF4C}
+      - {start: 0x18D7E0, type: .c_bss, name: overlay_gameplay/inside/173B60, vram: 0x800FCF4C}
+
+  # Fixed-size buffers (frame buffers, level tables, ...) that code reaches by symbol. Nothing in the
+  # ROM: they are generated as labelled storage, linked after the gameplay overlays.
+  - name: gameplay_buffers
+    type: code
+    start: 0x18D7E0
+    vram_class: gameplay_buffers
+    exclusive_ram_id: gameplay_buffers
+    bss_size: 0x1749D0
+    subsegments:
+      - {start: 0x18D7E0, type: shared_bss, name: gameplay_buffers/bss_80160300, vram: 0x80160300}
 
   - name: overlay_level_greece
     type: code
     start: 0x18D7E0
-    vram: 0x802D4CD0
+    vram_class: level_greece
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -571,6 +644,8 @@ segments:
     type: code
     start: 0x1E42E0
     vram: 0x8032B7D0
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_greece_CLASS_VRAM + 0x56B00)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -602,7 +677,7 @@ segments:
   - name: overlay_level_java
     type: code
     start: 0x1ED9E0
-    vram: 0x802D4CD0
+    vram_class: level_java
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -664,6 +739,8 @@ segments:
     type: code
     start: 0x24AD10
     vram: 0x80332000
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_java_CLASS_VRAM + 0x5D330)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -695,13 +772,15 @@ segments:
   - name: overlay_level_america
     type: code
     start: 0x254410
-    vram: 0x802D4CD0
+    vram_class: level_america
+    bss_size: 0x20
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
       - [0x254410, c, overlay_level/america/254410]
       - [0x25EA90, .data, overlay_level/america/254410]
       - [0x260430, .rodata, overlay_level/america/254410]
+      - {start: 0x260570, type: .c_bss, name: overlay_level/america/254410, vram: 0x802E0E30}
 
   - name: overlay_level_america_data
     type: bh_mio0_bank
@@ -757,6 +836,8 @@ segments:
     type: code
     start: 0x2ADA00
     vram: 0x8032B7D0
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_america_CLASS_VRAM + 0x56B00)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -788,13 +869,15 @@ segments:
   - name: overlay_level_siberia
     type: code
     start: 0x2B7100
-    vram: 0x802D4CD0
+    vram_class: level_siberia
+    bss_size: 0x70
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
       - [0x2B7100, c, overlay_level/siberia/2B7100]
       - [0x2C3220, .data, overlay_level/siberia/2B7100]
       - [0x2C52C0, .rodata, overlay_level/siberia/2B7100]
+      - {start: 0x2C54C0, type: .c_bss, name: overlay_level/siberia/2B7100, vram: 0x802E3090}
 
   - name: overlay_level_siberia_data
     type: bh_mio0_bank
@@ -850,6 +933,8 @@ segments:
     type: code
     start: 0x30F720
     vram: 0x8032B7D0
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_siberia_CLASS_VRAM + 0x56B00)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -881,7 +966,7 @@ segments:
   - name: overlay_level_comet
     type: code
     start: 0x318E20
-    vram: 0x802D4CD0
+    vram_class: level_comet
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:
@@ -943,6 +1028,8 @@ segments:
     type: code
     start: 0x36D0C0
     vram: 0x80328F70
+    # A fixed distance into the level's memory, wherever the level is loaded.
+    vram_symbol: (level_comet_CLASS_VRAM + 0x542A0)
     exclusive_ram_id: 802D4CD0
     overlay: true
     subsegments:

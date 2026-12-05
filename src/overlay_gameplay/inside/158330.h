@@ -85,14 +85,10 @@ extern f32 D_8008DE00_175EC0;
 extern f32 D_8008DE04_175EC4;
 // AI - Interior lighting/room transition table
 extern s32 D_8008DE08_175EC8[];
-// AI - Interior lighting data block (contains ambient/light entries D_8008DE58, D_8008DE68, D_8008DE78)
-extern InteriorLightData D_8008DE50_175F10;
-// AI - Ambient light color (overlaps D_8008DE50_175F10)
-extern u8 D_8008DE58_175F18;
-// AI - Light list (overlaps D_8008DE50_175F10)
-extern u8 D_8008DE68_175F28[];
-// AI - Lighting/color data (overlaps D_8008DE50_175F10)
-extern Unk8008DE78 D_8008DE78_175F38;
+// AI - Interior lighting: ambient plus two directional lights
+extern Lights2 D_8008DE50_175F10;
+// Effect handles of the four torches lit in Siberia's building 0x20
+extern s32 D_8008DE78_175F38[4];
 // AI - Interior special-effect entries (effect display list + enabled flag)
 extern Unk8008DED0Entry D_8008DED0_175F90[];
 // AI - Per-room effect/overlay display lists (indexed by currentLevel*0xB + variant)
@@ -102,7 +98,6 @@ extern u8 D_F019540[];
 extern RoomObjectType interiorObjectCatalogue[25][32]; // (US D_8008E0A8_176168) (src: GUESS, medium)
 // AI - Per-room display-list pointers (8 pointers per room, 32 bytes each; indexed by levelIndex << 5)
 extern InteriorRoomDisplayListTable D_8009C1A8_184268;
-extern s32 D_8009C4C4_184584[]; // Fake symbol - dont' use
 // AI - Per-world base offsets into the room object catalog (D_8008E0A8_176168) / room ranges
 extern s32 D_8009C4C8_184588[];
 // AI - Per-room misc data (8 s32 per room, 32 bytes each; indexed by levelIndex << 5)

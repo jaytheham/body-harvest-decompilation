@@ -974,12 +974,12 @@ void CameraAvoidWalls(void) {
 
 		if (magnitude < 0xB6) {
 			D_800E7480 = 0;
-			if (D_800A0964_188A24_target == 0) {
+			if (D_800A0964_188A24 == 0) {
 				D_800E73E0 = D_800E7484;
 			} else {
 				D_800E73E0 = D_800E739C;
 			}
-		} else if (D_800A0964_188A24_target == 0) {
+		} else if (D_800A0964_188A24 == 0) {
 			D_800E73E0 -= delta / 8;
 		} else {
 			D_800E73E0 = D_800E739C;

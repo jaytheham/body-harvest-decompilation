@@ -1,8 +1,8 @@
 glabel func_80000400_1000
     /* 1000 80000400 3C088004 */  lui        $t0, %hi(audioCmdBuffers)
-    /* 1004 80000404 3C090003 */  lui        $t1, (0x30750 >> 16)
+    /* 1004 80000404 3C090003 */  lui        $t1, %hi(coreBssSizeForOri)
     /* 1008 80000408 2508FB20 */  addiu      $t0, $t0, %lo(audioCmdBuffers)
-    /* 100C 8000040C 35290750 */  ori        $t1, $t1, (0x30750 & 0xFFFF)
+    /* 100C 8000040C 35290750 */  ori        $t1, $t1, %lo(coreBssSizeForOri)
   .L80000410_1010:
     /* 1010 80000410 2129FFF8 */  addi       $t1, $t1, -0x8 /* handwritten instruction */
     /* 1014 80000414 AD000000 */  sw         $zero, 0x0($t0)

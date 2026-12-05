@@ -119,7 +119,7 @@ s32 func_80070270_40720(s32 arg0) {
 	case 11:
 		return ShowInventoryScreen();
 	case 12:
-		D_800946DC_64B8C = FE_STATE_PRESS_START;
+		currentFrontendState = FE_STATE_PRESS_START;
 		DoBootToStartMenuSequence();
 		break;
 	}
@@ -1569,7 +1569,7 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[12]]);
 					break;
 				case 0x11:
-					temp_t6 = (u32)(D_80031420_32020 & 0x60) >> 5;
+					temp_t6 = (u32)(D_80031420 & 0x60) >> 5;
 					switch (temp_t6)
 					{
 					case 0x0:
@@ -1587,7 +1587,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x12:
-					temp_t9 = (u32)(D_80031420_32020 & 0x18) >> 3;
+					temp_t9 = (u32)(D_80031420 & 0x18) >> 3;
 					switch (temp_t9)
 					{
 					case 0x0:
@@ -1605,7 +1605,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x13:
-					if (D_80031420_32020 & 4)
+					if (D_80031420 & 4)
 					{
 						drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[21]]);
 					}
@@ -1615,7 +1615,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x14:
-					temp_t7 = D_80031420_32020 & 3;
+					temp_t7 = D_80031420 & 3;
 					switch (temp_t7)
 					{
 					case 0x0:
@@ -2243,7 +2243,7 @@ void func_80075D58_46208(s32 arg0) {
 	u16 perspectiveNormal;
 
 	func_800132CC_13ECC();
-	if (D_800946DC_64B8C != FE_STATE_PRESS_START) {
+	if (currentFrontendState != FE_STATE_PRESS_START) {
 		func_800791A0_49650(3);
 		return;
 	}
@@ -2361,7 +2361,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(1);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC, 1);
+		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2388,7 +2388,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(2);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC, 1);
+		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2563,7 +2563,7 @@ s16 ShowSelectSlotScreen(void) {
 	D_800909B0[4].itemState = 0;
 	D_800909B0[D_800D74A4].itemState = 1;
 
-	if (D_80094900) { saveFile = 3; } else { saveFile = 3; }
+	if (D_80094900_64DB0) { saveFile = 3; } else { saveFile = 3; }
 	if (saveFile--) {
 		do {
 			D_800D6D90[saveFile] = GetSaveFileLevel(saveFile);
@@ -3185,7 +3185,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	s32 temp;
 	InterfaceItem* selectedFileData;
 	InterfaceItem* missionEntry;
-	extern s32 D_80047F84;
+	extern s32 currentSaveFileIndex;
 	extern s32 D_80052B18;
 	extern u8 D_800D6D90[];
 	extern s32 D_800D6D98[];
@@ -3193,7 +3193,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	frameCounter = 0;
 	state = 1;
 
-	saveFileIndex = D_80047F84 + 1;
+	saveFileIndex = currentSaveFileIndex + 1;
 	RemoveInterfaceItem((s16)(saveFileIndex + 1));
 
 	if (D_800D6D8C != 0) {
@@ -3204,11 +3204,11 @@ s32 ShowSaveSlotDetailsScreen(void) {
 
 	D_800D74A6 = 0x3D;
 	D_800D74A4 = D_800D74A6;
-	temp = GetSaveFileLevel(D_80047F84);
-	D_800D6D90[D_80047F84] = temp;
-	temp = GetSaveFileTotalScore(D_80047F84);
-	D_800D6D98[D_80047F84] = temp;
-	getSaveFileName(D_80047F84, D_800D6DA8[D_80047F84]);
+	temp = GetSaveFileLevel(currentSaveFileIndex);
+	D_800D6D90[currentSaveFileIndex] = temp;
+	temp = GetSaveFileTotalScore(currentSaveFileIndex);
+	D_800D6D98[currentSaveFileIndex] = temp;
+	getSaveFileName(currentSaveFileIndex, D_800D6DA8[currentSaveFileIndex]);
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3227,8 +3227,8 @@ s32 ShowSaveSlotDetailsScreen(void) {
 				D_800D74AA = 0;
 				CloseInterfaceItem(0x39);
 				D_800D6D8C = 0;
-				D_80052B18 = D_800D6D98[D_80047F84];
-				currentLevel = D_800D6D90[D_80047F84];
+				D_80052B18 = D_800D6D98[currentSaveFileIndex];
+				currentLevel = D_800D6D90[currentSaveFileIndex];
 			}
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_B)) {
@@ -3243,7 +3243,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 				missionEntry->transitionProgress = 0;
 				missionEntry->transitionStep = 0x400;
 				D_800D6D8C = 1;
-				D_800D74AA = D_80047F84 + 2;
+				D_800D74AA = currentSaveFileIndex + 2;
 			}
 		}
 
@@ -3597,7 +3597,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 				switch (D_800D74A4) {
 				case 0x30:
 					if (nameLength > 0) {
-						frontendFileNameWrite[--nameLength] = 0x20;
+						D_80047FA8[--nameLength] = 0x20;
 						changed = 1;
 					}
 
@@ -3629,7 +3629,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 
 				default:
 					if (nameLength < 6) {
-						frontendFileNameWrite[nameLength++] = D_800D74A4 + 0x2B;
+						D_80047FA8[nameLength++] = D_800D74A4 + 0x2B;
 						changed = 1;
 					}
 
@@ -3722,9 +3722,9 @@ void RunGameplayFromFirstLevel(void) {
 	CopyFramebuffer(D_8005BB48[D_80031B84_32784], D_8005BB48[D_80031B84_32784 ^ 1]);
 	EndAndSubmitDisplayList();
 	showDemoText = 0;
-	D_800313C8_31FC8 = 1;
+	D_800313C8 = 1;
 	LoadAndPlayLevels();
-	D_800313C8_31FC8 = 0;
+	D_800313C8 = 0;
 	LoadFrontendModels();
 }
 
@@ -4423,7 +4423,7 @@ void ShowGameOverScreen(void) {
 	fade = 0;
 	D_80052ACC = 1;
 
-	for (timer = 0x1F4; timer-- + D_80094900 * 0; ) {
+	for (timer = 0x1F4; timer-- + D_80094900_64DB0 * 0; ) {
 		fade += 2;
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
 		func_80011E14_12A14(0);
@@ -4749,7 +4749,7 @@ void ShowClearSaveScreen(void) {
 	int one;
 
 	timer = 0x4F;
-	tempOsc = D_80094900 * 0;
+	tempOsc = D_80094900_64DB0 * 0;
 	startReleased = 0;
 	func_800791A0_49650(1);
 	gDPFullSync(displayListCursor++);
@@ -5208,7 +5208,7 @@ void ShowMissionSuccessScreen(void) {
 	u32 totalMinutes;
 
 	D_80047FA0 = 5;
-	D_800946DC_64B8C = FE_STATE_PRESS_START;
+	currentFrontendState = FE_STATE_PRESS_START;
 	D_80052A98[4].score = D_80052B2C->unk30;
 	D_80052A98[4].humansKilled = 0;
 

@@ -334,8 +334,13 @@ u8 D_8013E384_14D334[10][6] = {
 	{0xFF, 0xEF, 0x08, 0xFF, 0x22, 0x71},
 	{0x12, 0xEF, 0x08, 0xFD, 0x22, 0x71},
 };
-u8 D_8013E3C0_14D370[0x10] = {
-	0x00, 0xB4, 0x00, 0xD2, 0x73, 0x1E, 0x82, 0x00, 0x78, 0x32, 0x14, 0x3C, 0x32, 0x14, 0x3C, 0x00,
+/* Alien blood colour for each level, indexed by currentLevel - 1 */
+EffectRgb D_8013E3C0_14D370[5] = {
+	{ 0x00, 0xB4, 0x00 }, /* Greece */
+	{ 0xD2, 0x73, 0x1E }, /* Java */
+	{ 0x82, 0x00, 0x78 }, /* America */
+	{ 0x32, 0x14, 0x3C }, /* Siberia */
+	{ 0x32, 0x14, 0x3C }, /* Comet */
 };
 u8 D_8013E3D0_14D380[0x0C] = {
 	0xFF, 0xFF, 0xFA, 0xFF, 0xA0, 0x96, 0xFA, 0x6E, 0x28, 0x82, 0x32, 0x28,
@@ -9690,8 +9695,8 @@ void func_800DFEE4_EEE94(s16 arg0, s16 arg1, s16 arg2) {
 
 void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
 	if (D_80031420 & 3) {
-		func_800DEA08_ED9B8(arg0, arg1, arg2, 0x28, 8, 4, 0x14, 0xC8, D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1]);
-		CreateSpurtEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 4, func_800038E0_44E0() % 4, 0xFF, D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
+		func_800DEA08_ED9B8(arg0, arg1, arg2, 0x28, 8, 4, 0x14, 0xC8, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b);
+		CreateSpurtEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 4, func_800038E0_44E0() % 4, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 	}
 }
 
@@ -9878,7 +9883,7 @@ void func_800E093C_EF8EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 		effectIndex = CreateSpurtEffect(arg0, arg1, arg2, (s8) (((s32) rand2 % 50) - 0x19), 0x7F,
 			((s32) rand1 % 50) - 0x19, 0x50, 8, ((s32) rand0 % 10) + 0x14,
 			(func_800038E0_44E0() % 0x37) + 0x23,
-			D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
+			D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 		if (effectIndex != 0xFB) {
 			*(s16 *)&effectUnits[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
 		}
@@ -9898,7 +9903,7 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 		effectIndex = CreateSpurtEffect(arg0, arg1, arg2, (s8) (((s32) sp46 % 50) - 0x19), 0x50,
 			((s32) sp48 % 50) - 0x19, 0x19, 5, ((s32) sp4A % 8) + 0xC,
 			(func_800038E0_44E0() % 0x23) + 0x69,
-			D_8013E3C0[currentLevel * 3 - 3], D_8013E3C0[currentLevel * 3 - 2], D_8013E3C0[currentLevel * 3 - 1], 0xFF);
+			D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 		if (effectIndex != 0xFB) {
 			*(s16 *)&effectUnits[D_80154088[(u8) effectIndex].unk8].unkE = arg3;
 		}
@@ -11142,8 +11147,8 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 		{
 			motion = &slot->motion;
-			motion->velocityX = (((f32)coss(angle) / 32768.0) * (f32)(D_800313F4 * hundred));
-			motion->velocityZ = (((f32)sins(angle) / 32768.0) * (f32)(D_800313F4 * hundred));
+			motion->velocityX = (((f32)coss(angle) / 32768.0) * (f32)(D_800313F4_31FF4 * hundred));
+			motion->velocityZ = (((f32)sins(angle) / 32768.0) * (f32)(D_800313F4_31FF4 * hundred));
 		}
 
 		motion->velocityY = 0;

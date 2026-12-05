@@ -4,6 +4,7 @@
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/constData2.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
+#include "overlay_gameplay/outside/weaponData.h"
 #include "core/17EE0.h"
 #include "overlay_gameplay/outside/108BF0.h"
 #include "overlay_gameplay/outside/1312D0.h"
@@ -271,7 +272,7 @@ s32 func_802D51F8_1EDF08(void) {
 			position[0] = 0x4500;
 			position[2] = 0x2800;
 			position[1] = i * 400 + 400;
-			result = func_801226F8_1316A8(position, &D_80145E98, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+			result = func_801226F8_1316A8(position, &weaponTable[29], 0, 0, 0, 0.0f, 0.0f, 0.0f);
 			if (result != NULL) {
 				result->unk28 = 100;
 			}
@@ -1091,10 +1092,10 @@ void func_802D6E70_1EFB80(void) {
 	} else {
 		var_v1 = temp_v0;
 	}
-	if (D_800313F8 < var_v1) {
-		D_800313F8 += 1;
-	} else if (var_v1 < D_800313F8) {
-		D_800313F8 -= 1;
+	if (D_800313F8_31FF8 < var_v1) {
+		D_800313F8_31FF8 += 1;
+	} else if (var_v1 < D_800313F8_31FF8) {
+		D_800313F8_31FF8 -= 1;
 	}
 	if (D_802E04F8_1F9208[0].unk0 == -3) {
 		var_v1_2 = 0;
@@ -3458,7 +3459,7 @@ void func_802DE594_1F72A4(u8 arg0) {
 			if (D_80031420 & 3) {
 				func_80128428_1373D8(&alienInstances[arg0], 0, 0, 0xC6, &x, &y, &z);
 				sine = ((f64) (f32) sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
-				CreateSpurtEffect(x, y, z, (s8) (s32) (sine * 128.0f), 0, (s32) ((f32) -((f64) (f32) coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0) * 128.0f), 0x28, 0x14, 1, 0x96, D_8013E3C0[3], D_8013E3C0[4], D_8013E3C0[5], 0xFF);
+				CreateSpurtEffect(x, y, z, (s8) (s32) (sine * 128.0f), 0, (s32) ((f32) -((f64) (f32) coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0) * 128.0f), 0x28, 0x14, 1, 0x96, D_8013E3C0_14D370[1].r, D_8013E3C0_14D370[1].g, D_8013E3C0_14D370[1].b, 0xFF);
 			}
 			flags = parentAlien->flags;
 			switch (flags & 0x6000) {
