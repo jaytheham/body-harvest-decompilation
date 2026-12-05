@@ -6,7 +6,7 @@ The matching build places everything by layout: code, data and BSS can grow or s
 
 - **Overlays follow what precedes them.** `vram_classes` in `bh.us.yaml`/`bh.eu.yaml` link the gameplay overlays at the end of core's BSS, the shared buffers after the largest gameplay overlay, and each level overlay after the buffers. Core at `0x80000400` is the only fixed section address.
 - **BSS that no C file declares yet is generated.** A `gap_bss` subsegment (`tools/splat_ext/gap_bss.py`) becomes an asm file of labelled `.space`, so the BSS after it reaches its original address without `. = ABSOLUTE()`. Each file ends with a `<path>_end` label.
-- **Core's common symbols are C.** The original linked core's uninitialised globals as common symbols after loader.o's BSS. `src/core/commons.c` and `commons_2.c` define them in address order (both versions; EU is the same layout 0x30 higher). Names for a field or element inside one are views in `undefined_syms.<version>.txt`.
+- **Core's shared BSS block is C.** From the start of core's BSS (0x8003FB20, the audio command buffers and audio thread) the variables of 1050.c, 53F0.c and others are interleaved in one block. `src/core/commons.c` and `commons_2.c` define it in address order (both versions; EU is the same layout 0x30 higher). Names for a field or element inside one are views in `undefined_syms.<version>.txt`.
 - **Overlay BSS that no owning C file defines yet is C too.** `bss_<vram>.c` files in the outside, inside and frontend overlays (and `src/libultra/bss_800700C0.c`) define it in address order, each linked where its gap was. EU shares them, except the frontend (laid out differently in EU) and EU's libultra BSS, which keep their gap_bss.
 - **A C file's own BSS is `.c_bss`** (`tools/splat_ext/c_bss.py`): it is linked in order with no fixed address. Loading that type also defines `<path>_c_bss` before each C object's BSS and `<path>_c_rodata` before its rodata (splat already defines `<path>_c` before its data), and writes auto symbols inside a C file's BSS or data relative to those labels.
 - **The shared gameplay buffers** (frame buffers, level tables, ...) are a BSS-only segment of type `shared_bss` (`tools/splat_ext/shared_bss.py`), labelled for every segment that references them.
@@ -25,14 +25,29 @@ These do not depend on where anything is linked:
 
 - Name a new BSS gap `gap_bss` with the vram where the preceding BSS ends, and give the segment `bss_size`. A symbol that only C uses must be in `symbol_addrs.<version>.txt` to get a label.
 - Don't add a numeric RAM address to `undefined_syms.<version>.txt`. Write it relative to the label, file or segment it lives in.
-- Tentative definitions that C needs for codegen (53F0, FD80, CFE30, 158330) keep their storage in a gap under a `<name>_storage` label, and the C name is an alias of it.
+- Tentative definitions that C needs for codegen (53F0, FD80, CFE30, 158330) keep their storage in a `<name>_storage` variable where it belongs (see Tentative definitions above).
 - In EU, plain `D_` names mean US addresses. Generated EU names use `eu_D_<vram>`.
+
+## Custom builds
+
+Build anything that adds, removes or resizes code or data with `.\tools\make.ps1 -NonMatching`. A few variables can only be placed by an offset in a matching build, because C can't reproduce where the original linker put them; in a non-matching build C defines them instead (`#ifdef NON_MATCHING`), and their offsets in `undefined_syms.<version>.txt` are `PROVIDE()`d, so they only apply when no object defines the name:
+
+- `D_801575C8`, `D_801575CC` (F9230.c): they follow a function static that is declared after their first use, and IDO lays out BSS in order of first use.
+- `D_8016006D` (13DA70.c): a second symbol for the static `bonusAlpha` keeps IDO from reusing its address.
+
+### Tentative definitions
+
+Some files need a tentative definition of a variable that lives elsewhere: IDO shares a `%hi` across a variable only when it is defined in the same file, and `extern` (or `-common`) changes their code. The variable's storage is a `<name>_storage` variable where it belongs, and `<name> = <name>_storage;` in undefined_syms points the name at it. The BSS of these files holds nothing but the placeholders, so it is linked in NOLOAD segments out of the way (`core_tentative` for 53F0.c and FD80.c, `overlay_gameplay_outside_tentative` for CFE30.c, `overlay_gameplay_inside_tentative` for 158330.c) and takes no room in the real layout.
+
+### File boundaries
+
+Where a variable sat right after another file's statics with no 16-byte padding, the two were one file in the original: AE0E0.c is part of AAA70.c. Two places where that is not the explanation are the F9230.c words above and core's shared block, which commons.c defines.
 
 ## Checking a moved build
 
 A build where something has moved will not match, but you can check it:
 
-- `tools/check_shared_hi.py <build dir> <elf> <map>` checks that no IDO `%lo` access relies on another variable's `%hi`. None does today.
+- `tools/check_shared_hi.py <build dir> <elf> <map>` checks that no IDO `%lo` access relies on another variable's `%hi`. None does today. (It skips sites where both use one symbol, such as a file's statics through its section symbol; those move together.)
 - Moving symbols can be compared against the matching build's ELF: every symbol should move by the same amount as the object it is in.
 
 ## Moving a gap into C
