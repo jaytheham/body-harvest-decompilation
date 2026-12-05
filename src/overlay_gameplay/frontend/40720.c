@@ -2341,7 +2341,7 @@ s32 DoGameCompletedSequence(void)
 	s32 fadeResult;
 	result = 1;
 	func_8007949C_4994C(StoreCurrentLevelStatsAndGetTotalScore(), 0);
-	D_80052ACA = 6;
+	D_80052ACA = GAME_PHASE_MOVIE_PLAYBACK;
 	D_8004772C = 0xFF;
 	D_80047730 = 0x40;
 	D_80047734 = 0;
@@ -2370,7 +2370,7 @@ s32 DoGameCompletedSequence(void)
 	} while (UpdateScreenFadeOut() == 0);
 	ShowGameCredits();
 	ShowMissionSuccessScreen();
-	D_80052ACA = 6;
+	D_80052ACA = GAME_PHASE_MOVIE_PLAYBACK;
 	D_8004772C = 0xFF;
 	D_80047730 = 0x40;
 	D_80047734 = 0;
@@ -2395,7 +2395,7 @@ s32 DoGameCompletedSequence(void)
 			StartScreenFadeOut(0, 0, 0, 0x10);
 		}
 	} while (UpdateScreenFadeOut() == 0);
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	func_800056A8_62A8();
 	func_800056A8_62A8();
 	RemoveAllInterfaceItems();
@@ -2408,7 +2408,7 @@ s32 DoPalZeroGameCompletedSequence(void) {
 	ShowMissionSuccessScreen();
 	PlayGameCompletedMusic();
 	ShowGameCredits();
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	func_800056A8_62A8();
 	func_800056A8_62A8();
 	RemoveAllInterfaceItems();
@@ -2464,7 +2464,7 @@ s32 StartIntroCutscene(void) {
 	timingA = D_80094868_64D18;
 	timingB = D_80094894_64D44;
 
-	D_80052ACA = 6;
+	D_80052ACA = GAME_PHASE_MOVIE_PLAYBACK;
 	D_8004772C = 0xFF;
 	D_80047730 = 0x40;
 	D_80047734 = 0;
@@ -2516,7 +2516,7 @@ s32 StartIntroCutscene(void) {
 
 	D_800313D8++;
 	movieFrame = 0;
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	stopIndex = 0;
 	startIndex = 0;
 
@@ -3750,7 +3750,7 @@ void DoBootToStartMenuSequence(void) {
 	s16 optionArg;
 
 	optionArg = 0;
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	gameplayMode = GAMEPLAY_MODE_FRONTEND;
 	setProjectionDimensions(displayWidth, screenHeight);
 	func_80071738_41BE8();

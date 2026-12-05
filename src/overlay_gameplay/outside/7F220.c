@@ -482,7 +482,7 @@ void DrawScene(void)
 		return;
 	}
 
-	if (D_80052ACA != 2)
+	if (D_80052ACA != GAME_PHASE_BOSS)
 	{
 		DisplayTrees();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
@@ -533,7 +533,7 @@ void DrawScene(void)
 		return;
 	}
 
-	if ((D_80052ACA != 2) || (currentLevel == LEVEL_COMET))
+	if ((D_80052ACA != GAME_PHASE_BOSS) || (currentLevel == LEVEL_COMET))
 	{
 
 		if (D_80159320 & 0x80)
@@ -703,7 +703,7 @@ void DrawScene(void)
 		return;
 	}
 
-	if (D_80052ACA != 2)
+	if (D_80052ACA != GAME_PHASE_BOSS)
 	{
 		DrawShieldWalls();
 	}
@@ -1252,7 +1252,7 @@ void doOutsideGameplayLoop(void)
 		}
 		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
 	} while (exitFlag == 0);
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	gameplayMode = GAMEPLAY_MODE_LEVEL_ENDED;
 	func_800EA5B8_F9568();
 	func_8001599C_1659C();

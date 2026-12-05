@@ -466,7 +466,7 @@ void RemoveAlien(s32 arg0)
 			if (waveIndex != 0xFF)
 			{
 				alienWaves[waveIndex].unk10--;
-				if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != 2))
+				if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS))
 				{
 					func_800AF52C_BE4DC(waveIndex);
 				}
@@ -1397,7 +1397,7 @@ void DrawComplexObjects(void) {
 				continue;
 			}
 
-			if ((D_80052ACA != 2) &&
+			if ((D_80052ACA != GAME_PHASE_BOSS) &&
 				(func_800B93AC_C835C(alienInstances[alienId].unk0, alienInstances[alienId].unk4, (alienTypes[typeIndex].unkC + 0x100) & 0xFFFF,
 				(s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0)) {
 				alienInstances[alienId].flags &= ~ALIEN_FLAG_IN_VIEW;
@@ -1715,7 +1715,7 @@ void ProcessAliens(void) {
 			dx = inst->unk0 - loadWindowCenterX;
 			dz = inst->unk4 - loadWindowCenterZ;
 			if ((dx < -0x8FF) || (dx >= 0x900) || (dz < -0x8FF) || (dz >= 0x900)) {
-				if ((D_80052ACA != 2) || (typeIndex < 0x1B)) {
+				if ((D_80052ACA != GAME_PHASE_BOSS) || (typeIndex < 0x1B)) {
 					if (!(alienTypes[typeIndex].flags & 0x08000000)) break;
 				}
 			}
@@ -1776,7 +1776,7 @@ void func_8007D690_8C640(void) {
 				alienInstances[alienIndex].previousZ = alienInstances[alienIndex].unk4;
 
 				if (flags & 0x200) {
-					if (!(D_80052A8C & 3) || (D_80052ACA == 2)) {
+					if (!(D_80052A8C & 3) || (D_80052ACA == GAME_PHASE_BOSS)) {
 						alienInstances[alienIndex].flags &= ~ALIEN_FLAG_ACTIVATION_PENDING;
 					} else {
 						continue;
@@ -1833,7 +1833,7 @@ void func_8007D690_8C640(void) {
 
 							workValue = 0x70;
 
-							if ((waterLevel >= alienInstances[alienIndex].unk2) && (D_80052ACA != 2)) {
+							if ((waterLevel >= alienInstances[alienIndex].unk2) && (D_80052ACA != GAME_PHASE_BOSS)) {
 								workValue = 0x20;
 							}
 							alienInstances[alienIndex].velocityY -= workValue;
@@ -1857,7 +1857,7 @@ void func_8007D690_8C640(void) {
 								alienInstances[alienIndex].unk8 = (workValue * alienInstances[alienIndex].unkA) >> 3;
 							}
 
-							if ((alienInstances[alienIndex].flags & ALIEN_FLAG_Y) || (D_80052ACA == 2)) {
+							if ((alienInstances[alienIndex].flags & ALIEN_FLAG_Y) || (D_80052ACA == GAME_PHASE_BOSS)) {
 								groundHeight = (s16) (func_800B84D0_C7480(alienInstances[alienIndex].unk0, alienInstances[alienIndex].unk4) >> 8);
 							} else {
 								func_8011E6FC_12D6AC(alienInstances[alienIndex].unk0, alienInstances[alienIndex].unk4, &groundHeight);
@@ -1867,7 +1867,7 @@ void func_8007D690_8C640(void) {
 								groundHeight += alienTypes[typeIndex].bodyHeight;
 							}
 
-							if ((alienInstances[alienIndex].unk2 < waterLevel) && (waterLevel < alienInstances[alienIndex].previousY) && (D_80052ACA != 2)) {
+							if ((alienInstances[alienIndex].unk2 < waterLevel) && (waterLevel < alienInstances[alienIndex].previousY) && (D_80052ACA != GAME_PHASE_BOSS)) {
 								func_800E0E9C_EFE4C(alienInstances[alienIndex].unk0, alienInstances[alienIndex].unk4, alienTypes[typeIndex].unkC * 2);
 							}
 
@@ -2022,7 +2022,7 @@ void func_8007D690_8C640(void) {
 									deltaX = alienInstances[alienIndex].unk0 - alienInstances[alienInstances[alienIndex].parentIndex].unk0;
 									deltaZ = alienInstances[alienIndex].unk4 - alienInstances[alienInstances[alienIndex].parentIndex].unk4;
 
-									if (D_80052ACA == 2) {
+									if (D_80052ACA == GAME_PHASE_BOSS) {
 										if (alienInstances[alienIndex].collisionFlags & 1) {
 											func_80088760_97710(&alienInstances[alienIndex]);
 											func_80124B5C_133B0C(alienInstances[alienIndex].unk0, alienInstances[alienIndex].unk2, alienInstances[alienIndex].unk4, 0x3E8, 0x100);
@@ -2059,7 +2059,7 @@ void func_8007D690_8C640(void) {
 							}
 						}
 
-						if ((D_80052ACA == 2) || (alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
+						if ((D_80052ACA == GAME_PHASE_BOSS) || (alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 							workValue = D_8014ECCC;
 							continue;
 						} else {
@@ -2983,7 +2983,7 @@ void func_80080510_8F4C0(u8 arg0) {
 	u8 type = alienInstances[arg0].typeIndex;
 	s16 sp24;
 
-	if ((alienInstances[arg0].flags & ALIEN_FLAG_Y) || D_80052ACA == 2) {
+	if ((alienInstances[arg0].flags & ALIEN_FLAG_Y) || D_80052ACA == GAME_PHASE_BOSS) {
 		sp24 = (s16)(func_800B84D0_C7480(alienInstances[arg0].unk0, alienInstances[arg0].unk4) >> 8);
 	} else {
 		func_8011E6FC_12D6AC(alienInstances[arg0].unk0, alienInstances[arg0].unk4, &sp24);
@@ -4617,7 +4617,7 @@ block_4:
 void func_80084D80_93D30(u8 arg0)
 {
 	alienInstances[arg0].flags &= ~ALIEN_FLAG_X;
-	if (D_80052ACA == 2 || alienInstances[arg0].flags & ALIEN_FLAG_DEAD)
+	if (D_80052ACA == GAME_PHASE_BOSS || alienInstances[arg0].flags & ALIEN_FLAG_DEAD)
 	{
 		return;
 	}
@@ -5942,7 +5942,7 @@ void func_80088760_97710(AlienInstance *alien) {
 
 		if (waveIndex != 0xFF) {
 			alienWaves[waveIndex].unk10--;
-			if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != 2)) {
+			if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS)) {
 				func_800AF52C_BE4DC(waveIndex);
 			}
 		}
@@ -6243,7 +6243,7 @@ void OnDeathHandlerHuman(u8 arg0) {
 		} else {
 			D_8015EA1C++;
 		}
-		if (D_80052ACA != 2) {
+		if (D_80052ACA != GAME_PHASE_BOSS) {
 			temp_v0 = s0->unk24;
 			if ((temp_v0 != 1) && (temp_v0 != 0x1D)) {
 				if ((temp_v0 == 0x14) || (temp_v0 == 0xB) || (temp_v0 == 0xC) || (temp_v0 == 4)) {

@@ -733,7 +733,7 @@ void LoadAndPlayLevels(void) {
 	u32 var_s3;
 
 	loadLevelCallback = (void (*)(void *)) loadLevel;
-	D_80052ACA = 5;
+	D_80052ACA = GAME_PHASE_LEVEL_LOADING;
 	var_s3 = 0;
 	gameplayMode = GAMEPLAY_MODE_LOADING_LEVEL;
 	func_800056A8_62A8();
@@ -749,7 +749,7 @@ void LoadAndPlayLevels(void) {
 #else
 	do {
 #endif
-		D_80052ACA = 0;
+		D_80052ACA = NORMAL_GAMEPLAY;
 		pad0 = currentLevel - 1;
 		D_800313E8_31FE8 = D_80031620_32220[pad0].unk0;
 		D_80047743 = D_800313E8_31FE8;
@@ -1734,7 +1734,7 @@ s32 guess_displayInventory(void) {
 	func_800056A8_62A8();
 	setGameplayResolution();
 	LoadOutsideGameplayOverlay();
-	if (D_80052ACA == 2 && currentLevel != LEVEL_COMET) {
+	if (D_80052ACA == GAME_PHASE_BOSS && currentLevel != LEVEL_COMET) {
 		func_80011D6C_1296C(6);
 	} else {
 		func_80011D6C_1296C(D_80047F93);

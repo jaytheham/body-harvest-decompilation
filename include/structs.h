@@ -40,16 +40,6 @@ typedef struct MissionInfo {
 	u8 command[3];
 } MissionInfo;
 
-typedef enum GamePhase {
-	NORMAL_GAMEPLAY = 0, // Set by the level/gameplay transition driver.
-	GAME_PHASE_UNKNOWN = 1,
-	GAME_PHASE_BOSS = 2, // Boss encounter / boss phase
-	GAME_PHASE_FRONTEND = 3, // Frontend / menus
-	GAME_PHASE_BETWEEN_LEVELS = 4, // Between-level transition
-	GAME_PHASE_LEVEL_LOADING = 5,
-	GAME_PHASE_MOVIE_PLAYBACK = 6 // Movie playback
-} GamePhase;
-
 typedef enum GameStateFlags {
 	GAME_STATE_FLAG_UNK1 = 1, // AI - D_80031420 is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
 	GAME_STATE_FLAG_BLACK_ADAM = 2, // AI - bit 1 is the upper bit of the blood setting (mask 3); no separate reader of it was found

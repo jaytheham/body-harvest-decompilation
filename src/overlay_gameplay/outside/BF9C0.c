@@ -211,7 +211,7 @@ s32 IsPositionOutsideCurrentStageShieldWall(s32 xPosition, s32 zPosition, s32 bu
 	s32 minZ;
 	s32 maxZ;
 	s32 index;
-	if (D_80052ACA == 2)
+	if (D_80052ACA == GAME_PHASE_BOSS)
 	{
 		return 0;
 	}

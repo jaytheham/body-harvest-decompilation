@@ -493,7 +493,7 @@ void DisplayBeacons(void) {
 	u32 beaconRingDl;
 	u32 beaconCoreDl;
 
-	if ((currentLevel == LEVEL_COMET) || (D_80052ACA == 2)) {
+	if ((currentLevel == LEVEL_COMET) || (D_80052ACA == GAME_PHASE_BOSS)) {
 		return;
 	}
 

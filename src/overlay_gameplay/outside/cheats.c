@@ -50,7 +50,7 @@ void CheatKillNearbyAliens(void)
 	s32 i;
 	s32 temp;
 	s32 adist;
-	if (D_80052ACA == 2)
+	if (D_80052ACA == GAME_PHASE_BOSS)
 	{
 		return;
 	}

@@ -2036,7 +2036,7 @@ void func_8009811C_A70CC(void)
   ClearTextBuffer();
   func_800056A8_62A8();
   func_800056A8_62A8();
-  if ((D_80052ACA == 2) && (currentLevel != LEVEL_COMET))
+  if ((D_80052ACA == GAME_PHASE_BOSS) && (currentLevel != LEVEL_COMET))
   {
     func_80011D6C_1296C(6);
   }

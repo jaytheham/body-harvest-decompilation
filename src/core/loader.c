@@ -809,7 +809,7 @@ void func_80011E14_12A14(u8 arg0) {
 	gSPSegment(displayListCursor++, 5, K0_TO_PHYS(D_8006AA6C));
 	gSPSegment(displayListCursor++, 0xF, K0_TO_PHYS(D_8006AA74));
 	gSPSegment(displayListCursor++, D_80031C68_32868[arg0], K0_TO_PHYS(D_8006AA70));
-	if (D_80052ACA == 2 && currentLevel != LEVEL_COMET) {
+	if (D_80052ACA == GAME_PHASE_BOSS && currentLevel != LEVEL_COMET) {
 		gSPSegment(displayListCursor++, D_80031C68_32868[6], K0_TO_PHYS(D_8006AA70));
 	}
 	func_80004C8C_588C();

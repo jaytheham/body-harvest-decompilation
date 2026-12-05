@@ -436,7 +436,7 @@ void DrawEndOfLevelScreen(void)
 			}
 		} else if (D_80140C7C_14FC2C == 0) {
 			// Start fade-in and choose which end-of-level screen to show
-			if (D_80052ACA == 2) {
+			if (D_80052ACA == GAME_PHASE_BOSS) {
 				D_8015FF80 = 5;
 			} else {
 				D_8015FF80 = 1;

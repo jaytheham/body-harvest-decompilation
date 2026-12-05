@@ -59,7 +59,7 @@ void func_8009F130_AE0E0(void) {
 	} else {
 		menuVals[1] = 0xE;
 		menuVals[4] = 8;
-		if (D_80052ACA != 2) {
+		if (D_80052ACA != GAME_PHASE_BOSS) {
 			menuVals[5] = 3;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
@@ -426,7 +426,7 @@ void DisplayScanner(void) {
 					} else {
 						func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 					}
-				} else if (D_80052ACA == 2) {
+				} else if (D_80052ACA == GAME_PHASE_BOSS) {
 					func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 				}
 

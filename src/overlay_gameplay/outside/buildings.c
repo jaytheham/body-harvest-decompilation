@@ -1815,7 +1815,7 @@ void func_8011A604_1295B4(void) {
 		} else {
 			if (inst->hitPoints <= 0) {
 				func_8011D030_12BFE0(entryId);
-				if (D_80052ACA != 2) {
+				if (D_80052ACA != GAME_PHASE_BOSS) {
 					if (((inst->statusFlags) & 4) == 0) {
 						D_80048174++;
 					}
@@ -1907,7 +1907,7 @@ void func_8011A604_1295B4(void) {
 					}
 				} else if (inst->hitPoints < (type->unk19 >> 1)) {
 					inst->unk8 = (((flags | 0x24) ^ flags) << 12) ^ inst->unk8;
-					if (D_80052ACA != 2) {
+					if (D_80052ACA != GAME_PHASE_BOSS) {
 						D_80048174 = D_80048174 + 1;
 					}
 				}

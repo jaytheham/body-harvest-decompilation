@@ -1226,7 +1226,7 @@ void func_80013818_14418(void)
 			func_80013324_13F24();
 		}
 	}
-	if ((D_80052ACA == 0 || D_80052ACA == 1 || D_80052ACA == 2) && gameplayMode == GAMEPLAY_MODE_NORMAL)
+	if ((D_80052ACA == NORMAL_GAMEPLAY || D_80052ACA == GAME_PHASE_UNKNOWN || D_80052ACA == GAME_PHASE_BOSS) && gameplayMode == GAMEPLAY_MODE_NORMAL)
 	{
 		if (D_80033C94_34894 > 0)
 		{
@@ -1241,7 +1241,7 @@ void func_80013818_14418(void)
 			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
+		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}
@@ -1691,7 +1691,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		}
 		if (arg1 == 0xB3)
 		{
-			if ((D_80052ACA == 2) || (currentLevel == LEVEL_COMET))
+			if ((D_80052ACA == GAME_PHASE_BOSS) || (currentLevel == LEVEL_COMET))
 			{
 				D_80032430_33030[0xB3] = 6000.0f;
 				D_80031F04_32B04[0xB3] = 0x7FFF;
@@ -2083,7 +2083,7 @@ void func_8001599C_1659C(void)
 void func_80015BCC_167CC(s32 arg0) {
 	if ((D_8006AB88 != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL)) {
 		if (D_80031CA4_328A4 != 4) {
-			if (D_80052ACA == 2) {
+			if (D_80052ACA == GAME_PHASE_BOSS) {
 				func_80013410_14010();
 				return;
 			}

@@ -9136,7 +9136,7 @@ void DrawZBufferedEffects(void) {
 
 	if ((currentLevel == LEVEL_JAVA) && (func_8000726C_7E6C(0x1EULL) == 0)) {
 		func_800E2ED4_F1E84();
-	} else if ((currentLevel == LEVEL_SIBERIA) && (D_80052ACA != 2)) {
+	} else if ((currentLevel == LEVEL_SIBERIA) && (D_80052ACA != GAME_PHASE_BOSS)) {
 		func_800E32C4_F2274();
 	}
 
@@ -11110,7 +11110,7 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		arg2 = -0x7A00;
 	}
 
-	if ((currentLevel == LEVEL_GREECE || currentLevel == LEVEL_AMERICA) && D_80052ACA != 2) {
+	if ((currentLevel == LEVEL_GREECE || currentLevel == LEVEL_AMERICA) && D_80052ACA != GAME_PHASE_BOSS) {
 		slotIdx = arg3 * 0 - 1;
 		while (D_80153300[++slotIdx].unk1E6 != 0) {}
 
@@ -11302,7 +11302,7 @@ void func_800E6A38_F59E8(void)
   Vtx *vtx3;
   Vtx *vtx4;
   Vtx *vtx5;
-  if ((currentLevel != LEVEL_GREECE) || (D_80052ACA == 2))
+  if ((currentLevel != LEVEL_GREECE) || (D_80052ACA == GAME_PHASE_BOSS))
   {
 	return;
   }

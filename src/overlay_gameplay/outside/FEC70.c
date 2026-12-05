@@ -148,7 +148,7 @@ void func_800F0094_FF044(void) {
 
 	D_8015EA2C = 0.0f;
 	D_801493E0 = 1;
-	if ((D_80052ACA != 2) || (currentLevel == LEVEL_COMET)) {
+	if ((D_80052ACA != GAME_PHASE_BOSS) || (currentLevel == LEVEL_COMET)) {
 		D_801493E2 = 1;
 	}
 	D_80157FB4 = 0;
@@ -728,7 +728,7 @@ s32 func_800F1134_1000E4(void) {
 		focusX = D_80157FA4->xCoord;
 		y = D_80157FA4->yCoord;
 		focusZ = D_80157FA4->zCoord;
-		D_80052ACA = 2;
+		D_80052ACA = GAME_PHASE_BOSS;
 		func_8012D84C_13C7FC();
 		if (D_80157F8E == 0) {
 			D_801493E0 = 1;

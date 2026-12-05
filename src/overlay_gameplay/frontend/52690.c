@@ -226,7 +226,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 	spD0 = 0;
 	sp100 = tempV0->unk0;
 	spFC = tempV0->unk4 + 1;
-	D_80052ACA = 4;
+	D_80052ACA = GAME_PHASE_BETWEEN_LEVELS;
 
 	PlayLevelTransitionMusic();
 	ClearTextBuffer();
@@ -389,7 +389,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		EndAndSubmitDisplayList();
 	} while (UpdateScreenFadeOut() == 0);
 
-	D_80052ACA = 3;
+	D_80052ACA = GAME_PHASE_FRONTEND;
 	return 1;
 }
 

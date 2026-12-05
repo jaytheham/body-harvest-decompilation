@@ -77,4 +77,13 @@ typedef u8 Addr[];
 #define LEVEL_SIBERIA 4
 #define LEVEL_COMET 5
 
+// Values for D_80052ACA (game phase)
+#define NORMAL_GAMEPLAY 0 // Set by the level/gameplay transition driver.
+#define GAME_PHASE_UNKNOWN 1
+#define GAME_PHASE_BOSS 2 // Boss encounter / boss phase
+#define GAME_PHASE_FRONTEND 3 // Frontend / menus
+#define GAME_PHASE_BETWEEN_LEVELS 4 // Between-level transition
+#define GAME_PHASE_LEVEL_LOADING 5
+#define GAME_PHASE_MOVIE_PLAYBACK 6 // Movie playback
+
 #endif
