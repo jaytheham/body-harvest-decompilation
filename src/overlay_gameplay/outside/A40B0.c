@@ -245,10 +245,10 @@ void func_80095530_A44E0(s16 arg0) {
 		break;
 	}
 
-	if (currentControllerStates[1].button & 0x200) {
+	if (currentControllerStates[1].button & BUTTON_D_LEFT) {
 		value--;
 	}
-	if (currentControllerStates[1].button & 0x100) {
+	if (currentControllerStates[1].button & BUTTON_D_RIGHT) {
 		value++;
 	}
 

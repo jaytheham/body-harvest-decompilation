@@ -1241,7 +1241,7 @@ void func_80013818_14418(void)
 			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & 0x2000))
+		if (currentLevel == 3 && gameplayMode == 1 && D_80052ACA != 3 && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}

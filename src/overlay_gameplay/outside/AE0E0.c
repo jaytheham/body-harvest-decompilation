@@ -758,7 +758,7 @@ void func_800A1A18_B09C8(void) {
 	s16 var_v0;
 	s16 var_v1;
 
-	if ((currentControllerStates[CONTROLLER_ONE].button & 0x10) || (D_80052B34->typeIndex != 0)) {
+	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_R) || (D_80052B34->typeIndex != 0)) {
 		var_v0 = D_8013D5B4_14C564;
 		if (var_v0 != 3) {
 			D_8013D5B4_14C564 = 1;

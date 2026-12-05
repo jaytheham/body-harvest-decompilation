@@ -624,7 +624,7 @@ void DrawStatusBars(void)
 		else
 		{
 
-			if (currentControllerStates[0].button & 0x10)
+			if (currentControllerStates[0].button & BUTTON_R)
 			{
 				if (D_80158FE4 != 0)
 				{

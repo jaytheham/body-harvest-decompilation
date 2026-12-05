@@ -357,7 +357,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 
 			{ gfx = displayListCursor++; gfx->words.w0 = _SHIFTL(G_MOVEMEM, 24, 8) | _SHIFTL(G_MV_VIEWPORT, 16, 8) | sizeof(Vp); gfx->words.w1 = (u32)OS_PHYSICAL_TO_K0(D_8005BB24); }
 			func_8000B044_BC44();
-		} else if ((varS4 == tempS6) && !(currentControllerStates[0].button & 0x9000)) {
+		} else if ((varS4 == tempS6) && !(currentControllerStates[0].button & (BUTTON_A | BUTTON_START))) {
 			spD0 = 1;
 		} else if (isButtonNewlyPressed(CONTROLLER_ONE, 0x9000) != 0) {
 			if (varS4 < tempS6) {

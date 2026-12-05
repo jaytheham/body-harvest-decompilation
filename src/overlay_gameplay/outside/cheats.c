@@ -388,9 +388,9 @@ void func_80073B78_82B28(void)
 	s32 bufferIndex;
 	s32 charIndex;
 	s32 var_s0;
-	if ((currentControllerStates[0].button == 0) || (D_8014945C != 1))
+	if ((currentControllerStates[0].button == BUTTON_NONE) || (D_8014945C != 1))
 	{
-		if ((currentControllerStates[0].button != 0) && (D_8014945C == 0))
+		if ((currentControllerStates[0].button != BUTTON_NONE) && (D_8014945C == 0))
 		{
 			switch ((s32)currentControllerStates[0].button)
 			{

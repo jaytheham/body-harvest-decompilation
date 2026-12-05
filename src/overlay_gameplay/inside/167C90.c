@@ -656,68 +656,68 @@ void UpdateInsideDebugCamera(void)
 
 	buttons = currentControllerStates[CONTROLLER_TWO].button;
 
-	if (buttons & 0x2000)
+	if (buttons & BUTTON_Z)
 	{
-		if (buttons & 0x800)
+		if (buttons & BUTTON_D_UP)
 		{
 			D_800E73F0.z++;
 		}
-		if (buttons & 0x400)
+		if (buttons & BUTTON_D_DOWN)
 		{
 			D_800E73F0.z--;
 		}
 	}
 	else
 	{
-		if (buttons & 0x800)
+		if (buttons & BUTTON_D_UP)
 		{
 			D_800E73F0.y++;
 		}
-		if (buttons & 0x400)
+		if (buttons & BUTTON_D_DOWN)
 		{
 			D_800E73F0.y--;
 		}
 	}
 
-	if (buttons & 0x200)
+	if (buttons & BUTTON_D_LEFT)
 	{
 		D_800E73F0.x++;
 	}
-	if (buttons & 0x100)
+	if (buttons & BUTTON_D_RIGHT)
 	{
 		D_800E73F0.x--;
 	}
 
-	if (buttons & 2)
+	if (buttons & BUTTON_C_LEFT)
 	{
 		D_800E73E0 -= 0xB6;
 	}
-	if (buttons & 1)
+	if (buttons & BUTTON_C_RIGHT)
 	{
 		D_800E73E0 += 0xB6;
 	}
 
-	if (buttons & 8)
+	if (buttons & BUTTON_C_UP)
 	{
 		D_800E73E4 += 0xB6;
 	}
-	if (buttons & 4)
+	if (buttons & BUTTON_C_DOWN)
 	{
 		D_800E73E4 -= 0xB6;
 	}
 
-	if (buttons & 0x8000)
+	if (buttons & BUTTON_A)
 	{
 		D_800E73E8++;
 	}
-	if (buttons & 0x4000)
+	if (buttons & BUTTON_B)
 	{
 		D_800E73E8--;
 	}
 
 	ClearHeldButtons(0x20, 1);
 
-	if (currentControllerStates[CONTROLLER_TWO].button & 0x20)
+	if (currentControllerStates[CONTROLLER_TWO].button & BUTTON_L)
 	{
 		osSyncPrintf("\n\n");
 		osSyncPrintf("lookAt, cameraYaw, cameraPitch, cameraViewDistance\n");

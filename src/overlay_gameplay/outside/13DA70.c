@@ -687,7 +687,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 	}
 	ClearHeldButtons(0xD000, 0);
 	temp = 1;
-	if (((currentControllerStates[0].button & 0xD000) != 0) && (D_80140C88_14FC38 == 0))
+	if (((currentControllerStates[0].button & (BUTTON_A | BUTTON_B | BUTTON_START)) != 0) && (D_80140C88_14FC38 == 0))
 	{
 		if (((D_80140C98_14FC48 == 0) || (D_80140C9C_14FC4C == 0)) || (D_80140CA0_14FC50 == 0))
 		{

@@ -213,7 +213,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		}
 	}
 
-	D_8016014C = currentControllerStates[0].button & 0x2000;
+	D_8016014C = currentControllerStates[0].button & BUTTON_Z;
 	D_801600F0 = D_801493D0;
 	D_801600F8 = arg0->vehiclePosition;
 	D_80160104 = (s16)D_80052B34->typeIndex;
@@ -307,7 +307,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		arg0->unk58 = D_80052B34->unkE;
 	}
 
-	if (currentControllerStates[0].button & 4) {
+	if (currentControllerStates[0].button & BUTTON_C_DOWN) {
 		D_80160190 = 1;
 		D_80140CF8_Reset = 0;
 	}
@@ -564,7 +564,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 	sp1E = func_801361A4_145154(arg0);
 	temp_v0 = func_80132730_1416E0(sp1E, arg0->unk5E);
 	if (arg0->unk68 == 0) {
-		if ((currentControllerStates[0].button & 0x2000) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
+		if ((currentControllerStates[0].button & BUTTON_Z) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 			if (D_8016014C == 0) {
 				D_80160146 = sp1E;
 				arg0->unk68 = 1;
@@ -615,7 +615,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 	func_80136214_1451C4(arg0);
 	if (((arg0->unk68 != 0) && (D_8016018C == 0)) || (D_80160190 != 0)) {
 		temp_v0 = func_80132730_1416E0(D_80160146, arg0->unk5E);
-		if (!(currentControllerStates[0].button & 0x2000) && (D_80160190 == 0)) {
+		if (!(currentControllerStates[0].button & BUTTON_Z) && (D_80160190 == 0)) {
 			if (temp_v0 >= 0) {
 				var_a0 = temp_v0;
 			} else {
@@ -670,7 +670,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 			arg0->unk5E = arg0->unk5E - temp_v1;
 		}
 
-		if ((currentControllerStates[0].stick_y >= 0) || (currentControllerStates[0].button & 0x2000)) {
+		if ((currentControllerStates[0].stick_y >= 0) || (currentControllerStates[0].button & BUTTON_Z)) {
 			D_80160146 = sp1E;
 		}
 	}
@@ -1205,7 +1205,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	}
 
 	ClearHeldButtons(8, 0);
-	if (currentControllerStates[CONTROLLER_ONE].button & 8) {
+	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_UP) {
 		if (arg0->nearFarMode != 0) {
 			if (arg0->nearFarMode == 1) {
 				func_800B33BC_C236C(0x44);

@@ -1300,7 +1300,7 @@ void func_80003064_3C64(void)
 	{
 		if (D_800313C8 & 8)
 		{
-			if ((D_800475B8[0].button & 0x9000) && (!(D_800475D0.button & 0x9000)))
+			if ((D_800475B8[0].button & (BUTTON_A | BUTTON_START)) && (!(D_800475D0.button & (BUTTON_A | BUTTON_START))))
 			{
 				func_80006DAC_79AC(0, 1);
 				D_800313C8 = 0;
@@ -1391,7 +1391,7 @@ void func_800035D8_41D8(s16 arg0)
 {
 	s32 i;
 
-	if (currentControllerStates[0].button & 0x10) {
+	if (currentControllerStates[0].button & BUTTON_R) {
 		return;
 	}
 

@@ -828,7 +828,7 @@ void func_800EBC94_FAC44(VehicleInstance *arg0, OSContPad *arg1) {
 	if (var_v0 < -0x3D) {
 		var_v0 = -0x3D;
 	}
-	if (currentControllerStates[0].button & 0x10) {
+	if (currentControllerStates[0].button & BUTTON_R) {
 		var_v1 = (s16)((s32)(var_v0 * var_v0 * var_v0) >> 8);
 	} else {
 		var_v1 = (s16)((s32)(var_v0 * var_v0 * var_v0) >> 8);
@@ -1177,7 +1177,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 					D_801575CC = (s32)((f32)(s16)(s32)(((f64)sp90 * 2.5 * 32768.0) / 180.0) * var_f12);
 				}
 
-				if (currentControllerStates[0].button & 0x8000) {
+				if (currentControllerStates[0].button & BUTTON_A) {
 					D_801575CC *= 2;
 				}
 
@@ -1854,7 +1854,7 @@ s32 func_800EF0B0_FE060(s32 arg0)
 		sum += buf.command.opcode;
 	} while (buf.command.opcode != -0x48 || count >= 0x39);
 
-	if (currentControllerStates[1].button & 0x2000)
+	if (currentControllerStates[1].button & BUTTON_Z)
 	{
 		return 0;
 	}

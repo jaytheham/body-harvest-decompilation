@@ -610,7 +610,7 @@ void func_800FB504_10A4B4(void)
 	if (!(type->typeFlags & 0x00800000))
 	{
 		aimMask = type->typeFlags & 0x00010000;
-		if ((aimMask || (type->typeFlags & 0x00080000)) && ((currentControllerStates[0].button & 0x10) || ((currentLevel == 2) && (D_80052B34->typeIndex == 1))))
+		if ((aimMask || (type->typeFlags & 0x00080000)) && ((currentControllerStates[0].button & BUTTON_R) || ((currentLevel == 2) && (D_80052B34->typeIndex == 1))))
 		{
 			if (aimMask)
 			{
@@ -648,7 +648,7 @@ void func_800FB504_10A4B4(void)
 		D_80159320 &= 0xFFFBFFFF;
 		pitchClamp = 0;
 		yaw = 0;
-		if ((currentControllerStates[0].button & 0x10) && (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE))
+		if ((currentControllerStates[0].button & BUTTON_R) && (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE))
 		{
 			D_801591BC = 1;
 		}
@@ -717,7 +717,7 @@ void func_800FB504_10A4B4(void)
 		targetDist = (s32)sqrtf((f32)((nextX * nextX) + (nextZ * nextZ)));
 	}
 
-	if (currentControllerStates[0].button & 0x10)
+	if (currentControllerStates[0].button & BUTTON_R)
 	{
 		work.player = D_80052B34;
 	}
@@ -2688,7 +2688,7 @@ void DisplayVehicles(s32 arg0) {
 							((D_80050AD4 == 1) || (vehicle == D_8013FD78_14ED28)))) &&
 							!(D_80159320 & 0x10000) && (D_80031414 == 0) && (vehicle == D_80052B34) &&
 							(D_8015930E == 0) && (gameplayMode == 1) &&
-							(vehicle->unk1E == 0) && (currentControllerStates[0].button & 0x2000))) &&
+							(vehicle->unk1E == 0) && (currentControllerStates[0].button & BUTTON_Z))) &&
 							((vehicle == D_80052B34) || ((model != D_50445A0) && (model != D_9043D50)))) {
 							switch (listIndex) {
 								case 14:
@@ -3683,7 +3683,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 			controlValue = 0.05;
 		}
 
-		if ((arg0 == D_80052B34) && (D_80159272 != 0) && (!(currentControllerStates[0].button & 0x4000) || ((f64)arg0->forwardSpeed <= controlValue)) && !(D_80159320 & 0x04000000)) {
+		if ((arg0 == D_80052B34) && (D_80159272 != 0) && (!(currentControllerStates[0].button & BUTTON_B) || ((f64)arg0->forwardSpeed <= controlValue)) && !(D_80159320 & 0x04000000)) {
 			D_80159272 = 0;
 		}
 
@@ -3741,14 +3741,14 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 
 			if (D_80159304 == 0 || currentLevel != 3 || arg0->typeIndex != 0xD) {
 				u32 buttons = currentControllerStates[0].button;
-				if (buttons & 0x8000) {
+				if (buttons & BUTTON_A) {
 					func_80001144_1D44(0x1E, 5, 3);
 					arg0->unk34 += (f32)tableEntry->unk6;
 					arg0->flags |= VEHICLE_FLAG_AIRBORNE;
 					buttons = currentControllerStates[0].button;
 				}
 
-				if (buttons & 0x4000) {
+				if (buttons & BUTTON_B) {
 					func_80001144_1D44(0x14, 5, 3);
 					arg0->unk34 -= (f32)tableEntry->unk6;
 				}
@@ -3787,7 +3787,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 				arg0->unk34 = 0.0f;
 			}
 
-			if (typeFlags != 0 && !(currentControllerStates[0].button & 0x10)) {
+			if (typeFlags != 0 && !(currentControllerStates[0].button & BUTTON_R)) {
 				trig = sins((u16)arg0->unkA);
 				sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->unk3E * D_801591F0)) * 0.0833333333);
 
@@ -3807,7 +3807,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 					(f32)((-((f64)(f32)coss((u16)arg0->unk6) / 32768.0)) * (f64)sp2C));
 			}
 
-			if (currentControllerStates[0].button & 0x4000) {
+			if (currentControllerStates[0].button & BUTTON_B) {
 				f64 damping;
 				damping = 0.97;
 				func_800FB430_10A3E0(D_80052B34, (f32)((f64)D_80052B34->forwardSpeed * damping));
@@ -3854,11 +3854,11 @@ void func_80104E00_113DB0(VehicleInstance *arg0, OSContPad *arg1) {
 	func_80103DD0_112D80();
 
 	if (D_801591AC == 0 && arg0->fuel != 0 && (!(type->typeFlags & 0x10000) || !(D_80159320 & 0x40000))) {
-		if (currentControllerStates[0].button & 0x8000) {
+		if (currentControllerStates[0].button & BUTTON_A) {
 			arg0->unk34 += 20.0f;
 		}
 
-		if (currentControllerStates[0].button & 0x4000) {
+		if (currentControllerStates[0].button & BUTTON_B) {
 			arg0->unk34 -= 20.0f;
 		}
 
@@ -3897,7 +3897,7 @@ void func_80104E00_113DB0(VehicleInstance *arg0, OSContPad *arg1) {
 		func_80102D00_111CB0(arg0, (f32)(((f64)(f32)trig / 32768.0) * (f64)sp2C), 0.0f,
 							(f32)((-((f64)(f32)coss((u16)arg0->unk6) / 32768.0)) * (f64)sp2C));
 
-		if (currentControllerStates[0].button & 0x4000) {
+		if (currentControllerStates[0].button & BUTTON_B) {
 			f64 damping;
 			damping = 0.97;
 			func_800FB430_10A3E0(D_80052B34, (f32)((f64)D_80052B34->forwardSpeed * damping));
@@ -3970,8 +3970,8 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		}
 		if (vehicle->typeIndex == 0 && waterLevel >= vehicle->unk2 && !(playerStateFlags & 8)) {
 			vehicle->flags |= VEHICLE_FLAG_AIRBORNE;
-			if (currentControllerStates[0].button & 0x4000) vehicle->unk2E += 10;
-			if (currentControllerStates[0].button & 0x8000) vehicle->unk2E -= 10;
+			if (currentControllerStates[0].button & BUTTON_B) vehicle->unk2E += 10;
+			if (currentControllerStates[0].button & BUTTON_A) vehicle->unk2E -= 10;
 		}
 		if ((type->typeFlags & 0x20000000) && D_8015926C < vehicle->unk2E) {
 			vehicle->unk2E = D_8015926C;
@@ -4001,7 +4001,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 	do {
 		switch (currentLevel) {
 		case 1:
-			if (vehicle->typeIndex == 5 && (currentControllerStates[0].button & 0x2000)) {
+			if (vehicle->typeIndex == 5 && (currentControllerStates[0].button & BUTTON_Z)) {
 				angle = vehicle->unk6 - D_80052B2C->heading;
 				func_80128504_1374B4((AlienInstance *)vehicle, 0, &worldX, &worldY, &worldZ);
 				if (D_801409F4_14F9A4[0] == 0) {
@@ -4029,7 +4029,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 					} else QueueMessage(10);
 				}
 				continue;
-			} else if (vehicle->typeIndex == 14 && (currentControllerStates[0].button & 0x2000) && vehicle->fuel != 0) {
+			} else if (vehicle->typeIndex == 14 && (currentControllerStates[0].button & BUTTON_Z) && vehicle->fuel != 0) {
 				vehicle->fuel = 0;
 				D_80258062 = 0;
 				continue;
@@ -4042,9 +4042,9 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		}
 		{
 			if (!(D_80159320 & 0x10000)) {
-				if ((type->typeFlags & 0x800000) && (currentControllerStates[0].button & 0x10)) {
+				if ((type->typeFlags & 0x800000) && (currentControllerStates[0].button & BUTTON_R)) {
 					D_80159320 |= 0x80000;
-					if (vehicle->unk1E == 0 && (currentControllerStates[0].button & 0x2000)) {
+					if (vehicle->unk1E == 0 && (currentControllerStates[0].button & BUTTON_Z)) {
 						D_80159236 = type->weapon2;
 						recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->unk6 - D_80052B2C->heading - 0x8000), 0, recoil);
@@ -5871,7 +5871,7 @@ void func_8010BA04_11A9B4(void) {
 		D_80050AD4 = D_80050AD0;
 	}
 
-	if ((currentControllerStates[0].button & 4) && (gameplayMode != 3) && (gameplayMode != 0xB) && (D_80159300 == 0)) {
+	if ((currentControllerStates[0].button & BUTTON_C_DOWN) && (gameplayMode != 3) && (gameplayMode != 0xB) && (D_80159300 == 0)) {
 		flags = D_80052B34->flags;
 		if (!(flags & VEHICLE_FLAG_PATH_GUIDED)) {
 			if (!(flags & VEHICLE_FLAG_AIRBORNE) || ((waterLevel >= D_80052B34->unk2) && !((vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x20000000) && (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x100)))) {
@@ -8573,10 +8573,10 @@ void func_80113CEC_122C9C(void) {
 	if (D_80052B34->fuel > 0) {
 		if (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x400000) {
 			D_8015930C -= (s16) D_8015930C >> 4;
-			if (currentControllerStates[0].button & 0x8000) {
+			if (currentControllerStates[0].button & BUTTON_A) {
 				D_8015930C += 0x415;
 			}
-			if (currentControllerStates[0].button & 0x4000) {
+			if (currentControllerStates[0].button & BUTTON_B) {
 				D_8015930C -= 0x415;
 			}
 			if (D_8015930C >= 0x261A) {

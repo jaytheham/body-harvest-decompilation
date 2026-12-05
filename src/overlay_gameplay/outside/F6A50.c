@@ -78,18 +78,18 @@ void func_800E7C28_F6BD8(void)
 	s32 sp34;
 	s16 sp32;
 	s16 sp30;
-	if (!(currentControllerStates[1].button & 0x20))
+	if (!(currentControllerStates[1].button & BUTTON_L))
 	{
 		if (cullDisabled == 4)
 		{
 			D_8015758E -= currentControllerStates[1].stick_x * 0x10;
 			D_8015758C += currentControllerStates[1].stick_y * 8;
 			sp32 = 5;
-			if (currentControllerStates[1].button & 4)
+			if (currentControllerStates[1].button & BUTTON_C_DOWN)
 			{
 				D_8013E438_14D3E8 = D_8013E438_14D3E8 + sp32;
 			}
-			if (currentControllerStates[1].button & 8)
+			if (currentControllerStates[1].button & BUTTON_C_UP)
 			{
 				D_8013E438_14D3E8 = D_8013E438_14D3E8 - sp32;
 			}
@@ -103,7 +103,7 @@ void func_800E7C28_F6BD8(void)
 			D_80157584 = ((((f32) sins(D_8015758E)) / 32768.0) * ((((f32) sp32) / 32768.0) * debugCameraDistanceZ)) + D_8015758A;
 		}
 		else {
-			if (currentControllerStates[1].button & 0x10)
+			if (currentControllerStates[1].button & BUTTON_R)
 			{
 				D_8015758E += currentControllerStates[1].stick_x * 0x10;
 				D_8015758C += currentControllerStates[1].stick_y * 8;
@@ -115,11 +115,11 @@ void func_800E7C28_F6BD8(void)
 				sp30 = coss(D_8015758E);
 				D_80157584 += (((-(currentControllerStates[1].stick_y >> 2)) * (((f32) sins(D_8015758E)) / 32768.0)) - ((currentControllerStates[1].stick_x >> 2) * (((f32) sp30) / 32768.0)));
 			}
-			if (currentControllerStates[1].button & 8)
+			if (currentControllerStates[1].button & BUTTON_C_UP)
 			{
 				D_80157582 += 1;
 			}
-			if (currentControllerStates[1].button & 4)
+			if (currentControllerStates[1].button & BUTTON_C_DOWN)
 			{
 				D_80157582 -= 1;
 			}
@@ -128,7 +128,7 @@ void func_800E7C28_F6BD8(void)
 			D_80157588 = D_80157582 - ((((f32) sins(D_8015758C)) / 32768.0) * 10000.0);
 			sp32 = coss(D_8015758C);
 			D_8015758A = D_80157584 - ((((f32) sins(D_8015758E)) / 32768.0) * ((((f32) sp32) / 32768.0) * 10000.0));
-			if (currentControllerStates[1].button & 1)
+			if (currentControllerStates[1].button & BUTTON_C_RIGHT)
 			{
 				osSyncPrintf("%d,%d,%d,  %d,%d\n", D_80157580, D_80157582, D_80157584, D_8015758C, D_8015758E);
 			}
