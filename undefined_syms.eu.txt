@@ -179,8 +179,6 @@ D_800E1D6C = eu_D_800E28CC; /* 0x800E28CC, overlay_gameplay_frontend BSS */
 
 /* overlay_level/greece (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_8014F828 = eu_D_8014F858; /* 0x8014F858, overlay_gameplay_outside BSS */
-D_8015273E = eu_D_8015276E; /* 0x8015276E, overlay_gameplay_outside BSS */
 vehicleLockCategory = eu_D_80158C00; /* 0x80158C00, overlay_gameplay_outside BSS */ /* (US D_80158BD0) */
 D_80159320 = eu_D_80159350; /* 0x80159350, overlay_gameplay_outside BSS */
 greeceAirportTrainingTimer = overlay_level_greece_data_bin + 0x0; /* 0x802DE4A0 */ /* (US D_802DE460) */
@@ -192,7 +190,6 @@ greeceAtlantisOffsetZ = overlay_level_greece_data_bin + 0xA; /* 0x802DE4AA */ /*
 
 /* overlay_level/java (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-effectUnits = eu_D_80154348; /* 0x80154348, overlay_gameplay_outside BSS */ /* (US D_80154318) */
 D_801591C4 = eu_D_801591F4; /* 0x801591F4, overlay_gameplay_outside BSS */
 D_80256DEC = eu_D_80256E1C; /* 0x80256E1C, gameplay_buffers BSS */
 javaEvacuationTimer = overlay_level_java_data_bin + 0x0; /* 0x802E0FF0 */ /* (US D_802E0FB0) */
@@ -208,8 +205,6 @@ D_80256DEC = eu_D_80256E1C; /* 0x80256E1C, gameplay_buffers BSS */
 
 /* overlay_level/comet (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_8014F820 = eu_D_8014F850; /* 0x8014F850, overlay_gameplay_outside BSS */
-effectUnits = eu_D_80154348; /* 0x80154348, overlay_gameplay_outside BSS */ /* (US D_80154318) */
 D_80256EE2 = eu_D_80256F12; /* 0x80256F12, gameplay_buffers BSS */
 D_802571B2 = eu_D_802571E2; /* 0x802571E2, gameplay_buffers BSS */
 D_802571B8 = eu_D_802571E8; /* 0x802571E8, gameplay_buffers BSS */
@@ -237,7 +232,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7CAC */
 
 /* overlay_level/siberia (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction; the file's own functions are not listed). */
-D_80154300 = eu_D_80154330; /* 0x80154330, overlay_gameplay_outside BSS */
 D_801591C4 = eu_D_801591F4; /* 0x801591F4, overlay_gameplay_outside BSS */
 siberiaWarriorsRemaining = overlay_level_siberia_data_bin + 0x0; /* 0x802E3140 */ /* (US D_802E3100) */
 
@@ -469,138 +463,6 @@ D_801475F0_1565A0 = D_801475F0_1565A0data; /* 0x80147620 */
 D_801479B0_156960 = D_801479B0_156960data; /* 0x801479E0 */
 D_80147C30_156BE0 = D_80147C30_156BE0data; /* 0x80147C60 */
 D_8014F810 = ALIGN(overlay_gameplay_outside_CFE30_c_bss, 0x10); /* 0x8014F840 */
-D_8014F824 = eu_D_8014F854; /* 0x8014F854, overlay_gameplay_outside BSS */
-D_8014F830 = eu_D_8014F860; /* 0x8014F860, overlay_gameplay_outside BSS */
-D_8014F832 = eu_D_8014F862; /* 0x8014F862, overlay_gameplay_outside BSS */
-D_8014F834 = eu_D_8014F864; /* 0x8014F864, overlay_gameplay_outside BSS */
-D_8014F838 = eu_D_8014F868; /* 0x8014F868, overlay_gameplay_outside BSS */
-D_8014F83C = eu_D_8014F86C; /* 0x8014F86C, overlay_gameplay_outside BSS */
-D_8014F83E = eu_D_8014F86E; /* 0x8014F86E, overlay_gameplay_outside BSS */
-D_8014F840 = eu_D_8014F870; /* 0x8014F870, overlay_gameplay_outside BSS */
-D_8014F842 = eu_D_8014F872; /* 0x8014F872, overlay_gameplay_outside BSS */
-D_8014F844 = eu_D_8014F874; /* 0x8014F874, overlay_gameplay_outside BSS */
-D_8014F846 = eu_D_8014F876; /* 0x8014F876, overlay_gameplay_outside BSS */
-D_8014F848 = eu_D_8014F878; /* 0x8014F878, overlay_gameplay_outside BSS */
-D_8014F84C = eu_D_8014F87C; /* 0x8014F87C, overlay_gameplay_outside BSS */
-D_8014F850 = eu_D_8014F880; /* 0x8014F880, overlay_gameplay_outside BSS */
-D_8014F854 = eu_D_8014F884; /* 0x8014F884, overlay_gameplay_outside BSS */
-tileCullEnabled = eu_D_8014F887; /* 0x8014F887, overlay_gameplay_outside BSS */ /* (US D_8014F857) */
-D_8014F898 = eu_D_8014F8C8; /* 0x8014F8C8, overlay_gameplay_outside BSS */
-D_8014F899 = eu_D_8014F8C9; /* 0x8014F8C9, overlay_gameplay_outside BSS */
-D_8014F89A = eu_D_8014F8CA; /* 0x8014F8CA, overlay_gameplay_outside BSS */
-D_8014F89C = eu_D_8014F8CC; /* 0x8014F8CC, overlay_gameplay_outside BSS */
-D_8014F89D = eu_D_8014F8CD; /* 0x8014F8CD, overlay_gameplay_outside BSS */
-D_8014F8A0 = eu_D_8014F8D0; /* 0x8014F8D0, overlay_gameplay_outside BSS */
-D_8014F8A8 = eu_D_8014F8D8; /* 0x8014F8D8, overlay_gameplay_outside BSS */
-D_8014FD28 = eu_D_8014FD58; /* 0x8014FD58, overlay_gameplay_outside BSS */
-cullConeAngle = eu_D_8014FD5A; /* 0x8014FD5A, overlay_gameplay_outside BSS */ /* (US D_8014FD2A) */
-currentShieldWall = eu_D_8014FD60; /* 0x8014FD60, overlay_gameplay_outside BSS */ /* (US D_8014FD30) */
-D_8014FD48 = eu_D_8014FD78; /* 0x8014FD78, overlay_gameplay_outside BSS */
-D_8014FDC8 = eu_D_8014FDF8; /* 0x8014FDF8, overlay_gameplay_outside BSS */
-D_8014FDD0 = eu_D_8014FE00; /* 0x8014FE00, overlay_gameplay_outside BSS */
-D_80151DD0 = eu_D_80151E00; /* 0x80151E00, overlay_gameplay_outside BSS */
-D_80151DD8 = eu_D_80151E08; /* 0x80151E08, overlay_gameplay_outside BSS */
-D_80152740 = eu_D_80152770; /* 0x80152770, overlay_gameplay_outside BSS */
-D_80152B7C = eu_D_80152BAC; /* 0x80152BAC, overlay_gameplay_outside BSS */
-D_80152B80 = eu_D_80152BB0; /* 0x80152BB0, overlay_gameplay_outside BSS */
-D_80152C90 = eu_D_80152CC0; /* 0x80152CC0, overlay_gameplay_outside BSS */
-D_80152C96 = eu_D_80152CC6; /* 0x80152CC6, overlay_gameplay_outside BSS */
-D_80152CA0 = eu_D_80152CD0; /* 0x80152CD0, overlay_gameplay_outside BSS */
-D_80152D00 = eu_D_80152D30; /* 0x80152D30, overlay_gameplay_outside BSS */
-D_80153300 = eu_D_80153330; /* 0x80153330, overlay_gameplay_outside BSS */
-D_80153AB0 = eu_D_80153AE0; /* 0x80153AE0, overlay_gameplay_outside BSS */
-D_80153AB8 = eu_D_80153AE8; /* 0x80153AE8, overlay_gameplay_outside BSS */
-D_80153AC4 = eu_D_80153AF4; /* 0x80153AF4, overlay_gameplay_outside BSS */
-D_80153AD0 = eu_D_80153B00; /* 0x80153B00, overlay_gameplay_outside BSS */
-D_80153AE0 = eu_D_80153B10; /* 0x80153B10, overlay_gameplay_outside BSS */
-D_80153B80 = eu_D_80153BB0; /* 0x80153BB0, overlay_gameplay_outside BSS */
-D_80153B84 = eu_D_80153BB4; /* 0x80153BB4, overlay_gameplay_outside BSS */
-D_80153B87 = eu_D_80153BB7; /* 0x80153BB7, overlay_gameplay_outside BSS */
-D_80153B88 = eu_D_80153BB8; /* 0x80153BB8, overlay_gameplay_outside BSS */
-D_80153B90 = eu_D_80153BC0; /* 0x80153BC0, overlay_gameplay_outside BSS */
-D_80153BA0 = eu_D_80153BD0; /* 0x80153BD0, overlay_gameplay_outside BSS */
-D_80153BA4 = eu_D_80153BD4; /* 0x80153BD4, overlay_gameplay_outside BSS */
-D_80153BAC = eu_D_80153BDC; /* 0x80153BDC, overlay_gameplay_outside BSS */
-D_80153BAE = eu_D_80153BDE; /* 0x80153BDE, overlay_gameplay_outside BSS */
-D_80153BB0 = eu_D_80153BE0; /* 0x80153BE0, overlay_gameplay_outside BSS */
-D_80153BC4 = eu_D_80153BF4; /* 0x80153BF4, overlay_gameplay_outside BSS */
-D_80153BC8 = eu_D_80153BF8; /* 0x80153BF8, overlay_gameplay_outside BSS */
-D_80153BCC = eu_D_80153BFC; /* 0x80153BFC, overlay_gameplay_outside BSS */
-D_80153BCD = eu_D_80153BFD; /* 0x80153BFD, overlay_gameplay_outside BSS */
-D_80153BCE = eu_D_80153BFE; /* 0x80153BFE, overlay_gameplay_outside BSS */
-D_80153BD0 = eu_D_80153C00; /* 0x80153C00, overlay_gameplay_outside BSS */
-D_80154080 = eu_D_801540B0; /* 0x801540B0, overlay_gameplay_outside BSS */
-D_80154082 = eu_D_801540B2; /* 0x801540B2, overlay_gameplay_outside BSS */
-D_80154088 = eu_D_801540B8; /* 0x801540B8, overlay_gameplay_outside BSS */
-D_8015408E = eu_D_801540BE; /* 0x801540BE, overlay_gameplay_outside BSS */
-D_801541F0 = eu_D_80154220; /* 0x80154220, overlay_gameplay_outside BSS */
-D_801541F8 = eu_D_80154228; /* 0x80154228, overlay_gameplay_outside BSS */
-D_801541FE = eu_D_8015422E; /* 0x8015422E, overlay_gameplay_outside BSS */
-D_8015420A = eu_D_8015423A; /* 0x8015423A, overlay_gameplay_outside BSS */
-D_80154214 = eu_D_80154244; /* 0x80154244, overlay_gameplay_outside BSS */
-D_80154216 = eu_D_80154246; /* 0x80154246, overlay_gameplay_outside BSS */
-D_80154220 = eu_D_80154250; /* 0x80154250, overlay_gameplay_outside BSS */
-D_80154222 = eu_D_80154252; /* 0x80154252, overlay_gameplay_outside BSS */
-D_8015422E = eu_D_8015425E; /* 0x8015425E, overlay_gameplay_outside BSS */
-D_80154238 = eu_D_80154268; /* 0x80154268, overlay_gameplay_outside BSS */
-D_8015423A = eu_D_8015426A; /* 0x8015426A, overlay_gameplay_outside BSS */
-D_80154244 = eu_D_80154274; /* 0x80154274, overlay_gameplay_outside BSS */
-D_80154246 = eu_D_80154276; /* 0x80154276, overlay_gameplay_outside BSS */
-D_80154252 = eu_D_80154282; /* 0x80154282, overlay_gameplay_outside BSS */
-D_8015425E = eu_D_8015428E; /* 0x8015428E, overlay_gameplay_outside BSS */
-D_8015426A = eu_D_8015429A; /* 0x8015429A, overlay_gameplay_outside BSS */
-D_80154276 = eu_D_801542A6; /* 0x801542A6, overlay_gameplay_outside BSS */
-D_80154282 = eu_D_801542B2; /* 0x801542B2, overlay_gameplay_outside BSS */
-D_8015428E = eu_D_801542BE; /* 0x801542BE, overlay_gameplay_outside BSS */
-D_8015429A = eu_D_801542CA; /* 0x801542CA, overlay_gameplay_outside BSS */
-D_801542A6 = eu_D_801542D6; /* 0x801542D6, overlay_gameplay_outside BSS */
-D_801542B2 = eu_D_801542E2; /* 0x801542E2, overlay_gameplay_outside BSS */
-D_801542BE = eu_D_801542EE; /* 0x801542EE, overlay_gameplay_outside BSS */
-D_801542CA = eu_D_801542FA; /* 0x801542FA, overlay_gameplay_outside BSS */
-D_801542D6 = eu_D_80154306; /* 0x80154306, overlay_gameplay_outside BSS */
-D_801542E2 = eu_D_80154312; /* 0x80154312, overlay_gameplay_outside BSS */
-D_801542EE = eu_D_8015431E; /* 0x8015431E, overlay_gameplay_outside BSS */
-D_801542FA = eu_D_8015432A; /* 0x8015432A, overlay_gameplay_outside BSS */
-D_80154304 = eu_D_80154334; /* 0x80154334, overlay_gameplay_outside BSS */
-D_80154308 = eu_D_80154338; /* 0x80154338, overlay_gameplay_outside BSS */
-D_8015430C = eu_D_8015433C; /* 0x8015433C, overlay_gameplay_outside BSS */
-D_8015430E = eu_D_8015433E; /* 0x8015433E, overlay_gameplay_outside BSS */
-D_80154310 = eu_D_80154340; /* 0x80154340, overlay_gameplay_outside BSS */
-D_80154327 = eu_D_80154357; /* 0x80154357, overlay_gameplay_outside BSS */
-D_80154328 = eu_D_80154358; /* 0x80154358, overlay_gameplay_outside BSS */
-D_80154329 = eu_D_80154359; /* 0x80154359, overlay_gameplay_outside BSS */
-D_80156ED8 = eu_D_80156F08; /* 0x80156F08, overlay_gameplay_outside BSS */
-D_80156ED9 = eu_D_80156F09; /* 0x80156F09, overlay_gameplay_outside BSS */
-D_80156EDA = eu_D_80156F0A; /* 0x80156F0A, overlay_gameplay_outside BSS */
-D_80156EDA_Draw = eu_D_80156F0A; /* 0x80156F0A, overlay_gameplay_outside BSS */
-D_80156EDC = eu_D_80156F0C; /* 0x80156F0C, overlay_gameplay_outside BSS */
-D_80156EE4 = eu_D_80156F14; /* 0x80156F14, overlay_gameplay_outside BSS */
-D_80156EF0 = eu_D_80156F20; /* 0x80156F20, overlay_gameplay_outside BSS */
-D_80157530 = eu_D_80157560; /* 0x80157560, overlay_gameplay_outside BSS */
-D_80157531 = eu_D_80157561; /* 0x80157561, overlay_gameplay_outside BSS */
-D_80157532 = eu_D_80157562; /* 0x80157562, overlay_gameplay_outside BSS */
-D_80157533 = eu_D_80157563; /* 0x80157563, overlay_gameplay_outside BSS */
-D_80157534 = eu_D_80157564; /* 0x80157564, overlay_gameplay_outside BSS */
-D_80157536 = eu_D_80157566; /* 0x80157566, overlay_gameplay_outside BSS */
-D_80157538 = eu_D_80157568; /* 0x80157568, overlay_gameplay_outside BSS */
-D_8015753A = eu_D_8015756A; /* 0x8015756A, overlay_gameplay_outside BSS */
-D_8015753C = eu_D_8015756C; /* 0x8015756C, overlay_gameplay_outside BSS */
-D_80157540 = eu_D_80157570; /* 0x80157570, overlay_gameplay_outside BSS */
-D_80157560 = eu_D_80157590; /* 0x80157590, overlay_gameplay_outside BSS */
-D_80157570 = eu_D_801575A0; /* 0x801575A0, overlay_gameplay_outside BSS */
-D_80157574 = eu_D_801575A4; /* 0x801575A4, overlay_gameplay_outside BSS */
-D_80157576 = eu_D_801575A6; /* 0x801575A6, overlay_gameplay_outside BSS */
-D_80157578 = eu_D_801575A8; /* 0x801575A8, overlay_gameplay_outside BSS */
-D_8015757C = eu_D_801575AC; /* 0x801575AC, overlay_gameplay_outside BSS */
-D_80157580 = eu_D_801575B0; /* 0x801575B0, overlay_gameplay_outside BSS */
-D_80157582 = eu_D_801575B2; /* 0x801575B2, overlay_gameplay_outside BSS */
-D_80157584 = eu_D_801575B4; /* 0x801575B4, overlay_gameplay_outside BSS */
-D_80157586 = eu_D_801575B6; /* 0x801575B6, overlay_gameplay_outside BSS */
-D_80157588 = eu_D_801575B8; /* 0x801575B8, overlay_gameplay_outside BSS */
-D_8015758A = eu_D_801575BA; /* 0x801575BA, overlay_gameplay_outside BSS */
-D_8015758C = eu_D_801575BC; /* 0x801575BC, overlay_gameplay_outside BSS */
-D_8015758E = eu_D_801575BE; /* 0x801575BE, overlay_gameplay_outside BSS */
-cullDisabled = eu_D_801575C0; /* 0x801575C0, overlay_gameplay_outside BSS */ /* (US D_80157590) */
 D_801575C8 = ALIGN(overlay_gameplay_outside_F9230_c_bss, 0x10) + 0x8; /* 0x801575F8 */
 D_801575CC = ALIGN(overlay_gameplay_outside_F9230_c_bss, 0x10) + 0xC; /* 0x801575FC */
 D_80158B90 = eu_D_80158BC0; /* 0x80158BC0, overlay_gameplay_outside BSS */
@@ -760,7 +622,6 @@ D_801426E8_1521C8 = ALIGN(overlay_gameplay_outside_AAA70_c_rodata, 0x10) + 0x1A8
 
 /* overlay_gameplay_outside (shared C): a variable that the shared C object defines in its .bss and that the NTSC link
    script moves to its real address (undefined_syms_auto.txt); PAL needs the same move, to the PAL address. */
-D_80153BB8 = eu_D_80153BE8; /* 0x80153BE8, overlay_gameplay_outside BSS */
 
 /* overlay_gameplay/frontend/40720 (shared C): the NTSC names the file uses, at their PAL addresses (derived by pairing the NTSC
    functions with their PAL stubs instruction by instruction); the PAL read-only data is its own object. */
@@ -1078,3 +939,15 @@ D_8014DD5C = D_8014DD50 + 0xC;
 D_8014E4D6 = D_8014E4D0 + 0x6;
 D_8014ED06 = D_8014ED04 + 0x2;
 D_8014ED0A = D_8014ED08 + 0x2;
+
+/* Views inside variables that bss_8014F820.c defines. */
+D_80153AC4 = D_80153AB8 + 0xC;
+D_80153BA4 = D_80153BA0 + 0x4;
+D_80153BB8 = D_80153BB8_storage;
+D_8015408E = D_80154088 + 0x6;
+D_801541FE = D_801541F8 + 0x6;
+D_80154327 = effectUnits + 0xF;
+D_80154328 = effectUnits + 0x10;
+D_80154329 = effectUnits + 0x11;
+D_80156EDA_Draw = D_80156EDA;
+tileCullEnabled = D_8014F854 + 0x3;

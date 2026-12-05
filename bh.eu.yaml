@@ -410,6 +410,7 @@ segments:
       - [0xD0990, c, overlay_gameplay/outside/CFE30]
       - [0xF75B0, c, overlay_gameplay/outside/F6A50]
       - [0xF83D0, c, overlay_gameplay/outside/F7870_empty]
+      - [0xF83D0, c, overlay_gameplay/outside/bss_8014F820]
       - [0xF83D0, c, overlay_gameplay/outside/F7870]
       - [0xF9D90, c, overlay_gameplay/outside/F9230]
       - [0xFF7D0, c, overlay_gameplay/outside/bss_801575D0]
@@ -495,7 +496,7 @@ segments:
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F6D0, vram: 0x8014F700}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/B49C0, vram: 0x8014F830}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/CFE30, vram: 0x8014F840}
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_8014F850, vram: 0x8014F850}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014F820, vram: 0x8014F850}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F7870, vram: 0x801575D0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/F9230, vram: 0x801575F0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_801575D0, vram: 0x80157600}
