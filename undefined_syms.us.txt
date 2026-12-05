@@ -135,7 +135,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
 
 /* BSS symbols inside a larger generated label: the gap labels one variable
  * where C has several. They go when the gap is split at these addresses. */
-D_8014D182 = D_8014D180 + 0x2; /* 0x8014D182, inside D_8014D180 */
 
 /* ---------------------------------------------------------------------------
  * Tentative C definitions that C needs for codegen. IDO would make them common
@@ -356,3 +355,10 @@ D_80157F9A = D_80157F98 + 0x2;
 greeceTntExplosionA = D_80157F98;
 greeceTntExplosionB = D_80157F98 + 0x2;
 playerStateFlags = D_80157600 + 0x428;
+
+/* Views inside variables that bss_80149380.c defines. */
+D_80149441 = D_80149440 + 0x1;
+D_8014DD5C = D_8014DD50 + 0xC;
+D_8014E4D6 = D_8014E4D0 + 0x6;
+D_8014ED06 = D_8014ED04 + 0x2;
+D_8014ED0A = D_8014ED08 + 0x2;

@@ -395,6 +395,7 @@ segments:
       - [0x89020, c, overlay_gameplay/outside/884C0]
       - [0x9CB50, c, overlay_gameplay/outside/9BFF0]
       - [0xA4C10, c, overlay_gameplay/outside/A40B0]
+      - [0xA5500, c, overlay_gameplay/outside/bss_80149380]
       - [0xA5500, c, overlay_gameplay/outside/A49A0]
       - [0xAB5D0, c, overlay_gameplay/outside/bss_8014ED40]
       - [0xAB5D0, c, overlay_gameplay/outside/AAA70]
@@ -485,7 +486,7 @@ segments:
       # BSS that no C file declares yet is generated as labelled storage (gap_bss), so the
       # C files' BSS (.c_bss) follows at its original address without being pinned.
       # CFE30 keeps a tentative definition for codegen; its real storage is in its gap.
-      - {start: 0x158E90, type: gap_bss, name: overlay_gameplay/outside/bss_801493B0, vram: 0x801493B0}
+      - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_80149380, vram: 0x801493B0}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/A49A0, vram: 0x8014ED40}
       - {start: 0x158E90, type: .c_bss, name: overlay_gameplay/outside/bss_8014ED40, vram: 0x8014ED70}
       # Shadow state includes the private StripModelToBones pointers and count.
