@@ -5980,6 +5980,11 @@ void func_8010C454_11B404(void) {
 	}
 }
 
+/* These follow func_8010C14C_11B0FC's timer in the BSS. */
+f32 D_80159D14;
+f32 D_80159D18;
+f32 D_80159D1C;
+
 void func_8010C4EC_11B49C(VehicleInstance *arg0) {
 	f32 sp24;
 	s32 pad;
