@@ -65,10 +65,16 @@ def object_sizes(elf: bytes) -> dict:
 
 
 def build_sizes(build_dir: Path) -> dict:
-    """object_sizes() of every *.o under `build_dir`, merged; a name keeps its largest size."""
+    """object_sizes() of every *.o under `build_dir`, merged; a name keeps its largest size. An object that cannot be
+    read is reported on stderr and skipped."""
     sizes: dict = {}
     for path in sorted(Path(build_dir).rglob("*.o")):
-        for name, size in object_sizes(path.read_bytes()).items():
+        try:
+            found = object_sizes(path.read_bytes())
+        except (OSError, ValueError, IndexError, struct.error) as error:
+            print(f"skipped {path}: {error}", file=sys.stderr)
+            continue
+        for name, size in found.items():
             sizes[name] = max(sizes.get(name, 0), size)
     return dict(sorted(sizes.items()))
 

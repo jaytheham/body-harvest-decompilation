@@ -56,25 +56,29 @@ jobs:
 
       # Without them (no successful master build yet, or the artifacts expired) the variable figures go by count.
       - name: Fetch the symbol sizes of the latest successful master build
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --branch master --event push \
-            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' || true)
           if [ -n "$run_id" ]; then
             gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --pattern 'symbol-sizes-*' --dir sizes \
               || echo "::warning::build run $run_id has no symbol sizes"
           else
             echo "::warning::no successful master build run to take symbol sizes from"
           fi
+          # Wherever the download put them, copy each version's file to a fixed path for the next steps.
+          for v in us eu; do
+            found=$(find sizes -name "symbol_sizes.$v.json" 2>/dev/null | head -n 1)
+            [ -n "$found" ] && cp "$found" "symbol_sizes.$v.json" || echo "::warning::no symbol sizes for $v"
+          done
 
       - name: Generate data coverage data
-        run: python3 tools/data_report.py --output docs/data.json --sizes sizes/symbol-sizes-us/symbol_sizes.us.json
+        run: python3 tools/data_report.py --output docs/data.json --sizes symbol_sizes.us.json
 
       - name: Generate EU data coverage data
-        run: >-
-          python3 tools/data_report.py --version eu --output docs/data.eu.json
-          --sizes sizes/symbol-sizes-eu/symbol_sizes.eu.json
+        run: python3 tools/data_report.py --version eu --output docs/data.eu.json --sizes symbol_sizes.eu.json
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

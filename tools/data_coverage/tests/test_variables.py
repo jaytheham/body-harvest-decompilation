@@ -27,6 +27,8 @@ class ClassifyTests(unittest.TestCase):
             ("extern u32 D_y[]", "D_y", ("raw", None)),
             ("u8 D_z[SIZE]", "D_z", ("raw", None)),
             ("s32 D_w[20] = {}", "D_w", ("raw", 80)),
+            ("u8 buf[32] ALIGNED(0x8)", "buf", ("raw", 32)),
+            ("static Mtx stack[4] ALIGNED(16)", "stack", ("typed", None)),
         ):
             self.assertEqual(variables.classify(declaration, name), expected, declaration)
 
@@ -102,6 +104,12 @@ class SymbolSizeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             symbol_sizes.object_sizes(b"not an elf")
 
+    def test_an_unreadable_object_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "bad.o").write_bytes(b"\x7fELF\x01\x02truncated")
+            (Path(tmp) / "good.o").write_bytes(elf32_be([("buf", 8, 1, 0)]))
+            self.assertEqual(symbol_sizes.build_sizes(Path(tmp)), {"buf": 8})
+
 
 class ReportTests(unittest.TestCase):
     def test_missing_or_bad_sizes_fall_back_to_declarations(self):
@@ -115,13 +123,21 @@ class ReportTests(unittest.TestCase):
 
 class RealRepoTests(unittest.TestCase):
     def test_every_variable_has_one_class_and_the_groups_add_up(self):
+        from tools.naming_coverage import variables as naming_variables
+
         for version in ("us", "eu"):
             out = variables.collect(ROOT, version)
             for group in out.values():
                 self.assertEqual(sum(group[c]["count"] for c in variables.CLASSES), group["total"], version)
-            self.assertEqual(out["all"]["total"], out["defined_in_c"]["total"] + out["extern_only"]["total"])
+            parts = ("defined_in_c", "extern_only", "symbol_only")
+            self.assertEqual(out["all"]["total"], sum(out[p]["total"] for p in parts), version)
+            self.assertEqual(out["all"]["total"], naming_variables.collect(ROOT, version)["total"], version)
             self.assertGreater(out["all"]["typed"]["count"], 0, version)
             self.assertGreater(out["all"]["raw"]["count"], 0, version)
+
+    def test_symbol_file_annotations_size_what_no_declaration_can(self):
+        sizes = variables.annotated_sizes(ROOT, "us")
+        self.assertEqual(sizes.get("alienInstances"), 0x4FB0)
 
 
 if __name__ == "__main__":

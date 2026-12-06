@@ -117,6 +117,7 @@ const VARIABLE_GROUPS = [
   { key: 'all', label: 'All variables' },
   { key: 'defined_in_c', label: 'Defined in C' },
   { key: 'extern_only', label: 'Declared only (defined in a bin, assembly or the linker)' },
+  { key: 'symbol_only', label: 'Only in the symbol files (no C declaration)' },
 ];
 
 /**
@@ -136,8 +137,8 @@ function variableLine(region, v) {
   // Declarations cannot size a struct, so without the build's sizes a byte share would hide most typed variables:
   // the bar and the share then go by count instead.
   const byBytes = v.sizes_from === 'build';
-  const part = (cls) => (byBytes ? v[cls].bytes : v[cls].count);
-  const whole = part('typed') + part('scalar') + part('raw');
+  const part = (cls) => (v[cls] ? (byBytes ? v[cls].bytes : v[cls].count) : 0);
+  const whole = part('typed') + part('scalar') + part('raw') + part('undeclared');
   const share = byBytes
     ? `${fmt2(pct(v.typed.bytes, whole))} typed by bytes &middot; ${fmtBytes(whole)} sized`
     : `${fmt2(pct(v.typed.count, whole))} typed by count &middot; byte figures need the build's sizes`;
@@ -154,6 +155,7 @@ function variableLine(region, v) {
       <span>Typed <span class="naming-count">${v.typed.count}</span></span>
       <span>Integer scalars <span class="naming-count">${v.scalar.count}</span></span>
       <span>Integer arrays <span class="naming-count">${v.raw.count}</span></span>
+      <span>No C declaration <span class="naming-count">${v.undeclared ? v.undeclared.count : 0}</span></span>
       ${byBytes ? `<span>Unsized <span class="naming-count">${v.unsized}</span></span>` : ''}
     </div>`;
 }
@@ -177,8 +179,8 @@ function renderVariables(present) {
       ${rows}
       <div class="legend bar-key">
         <span>Bars by bytes (by count when the build's sizes are missing): solid = typed (a struct, typedef, float or
-          pointer), faded = a single integer, empty = an array of bare integers (u8, s16, u32, ...). Unsized variables
-          are counted but not in the byte bars.</span>
+          pointer), faded = a single integer, empty = an array of bare integers (u8, s16, u32, ...) or a name with no C
+          declaration. The same globals as the Naming tab. Unsized variables are counted but not in the byte bars.</span>
       </div>
     </div>`;
 }

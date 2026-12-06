@@ -91,12 +91,15 @@ jobs:
 
       # The progress page's Data tab weights the variable typing by these sizes (progress.yml fetches them from the
       # latest successful master run).
+      # Neither step can fail the build: without the sizes the page shows the variable figures by count.
       - name: Record the size of every data symbol
         if: env.ROM_AVAILABLE == 'true'
+        continue-on-error: true
         run: python3 tools/symbol_sizes.py ${{ env.BUILD_DIR }} --output symbol_sizes.${{ matrix.version }}.json
 
       - name: Upload the symbol sizes
         if: env.ROM_AVAILABLE == 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: symbol-sizes-${{ matrix.version }}
