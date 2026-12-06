@@ -1750,7 +1750,7 @@ typedef struct {
 		};
 	};
 	/* 0x1E */ u8 pad1E[0x2];
-	/* 0x20 */ s32 unk20;
+	/* 0x20 */ s32 bulletType; // (US unk20) (src: EXE, high)
 	/* 0x24 */ s32 unk24;
 	/* 0x28 */ s16 unk28;
 	/* 0x2A */ s16 unk2A;

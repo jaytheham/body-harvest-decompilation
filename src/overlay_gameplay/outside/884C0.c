@@ -5121,7 +5121,7 @@ void func_80086270_95220(Projectile *arg0) {
 	if (arg0 == NULL) {
 		return;
 	}
-	entry = (Unk80152B80 *)&weaponTable[arg0->unk20];
+	entry = (Unk80152B80 *)&weaponTable[arg0->bulletType];
 	if (entry->unkE == 0) {
 		return;
 	}
