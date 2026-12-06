@@ -123,12 +123,12 @@ void StopLoadingThread(void) {
 // EU func_8000F248_FE48
 void CreateMessageQueues(void) {
 	osCreateMesgQueue(&D_80067F58, D_8006A7E0, 0x32);
-	osCreateMesgQueue(&D_80067F70, D_80067FF0, 0x10);
+	osCreateMesgQueue(&piDmaMesgQueue, D_80067FF0, 0x10);
 	osCreateMesgQueue(&D_80067F88, &D_80068030, 1);
-	osCreateMesgQueue(&D_80067FA0, &D_80067FE8, 1);
-	osSetEventMesg(4, &D_80067FA0, D_80068038);
-	osCreateMesgQueue(&D_80067FB8, &D_80067FEC, 1);
-	osViSetEvent(&D_80067FB8, D_80068038, 1);
+	osCreateMesgQueue(&spEventMesgQueue, &D_80067FE8, 1);
+	osSetEventMesg(4, &spEventMesgQueue, D_80068038);
+	osCreateMesgQueue(&viRetraceMesgQueue, &D_80067FEC, 1);
+	osViSetEvent(&viRetraceMesgQueue, D_80068038, 1);
 	osCreateMesgQueue(&D_8006A8D0, &D_8006A8C8, 1);
 	osCreateMesgQueue(&D_8006A8B0, &D_8006A8A8, 1);
 	osCreateMesgQueue(&D_8006A8F0, &D_8006A8E8, 1);

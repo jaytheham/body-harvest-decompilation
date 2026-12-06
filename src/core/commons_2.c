@@ -174,10 +174,10 @@ OSThread D_80067A48;
 u8 D_80067BF8[0x1B0];
 OSThread D_80067DA8;
 OSMesgQueue D_80067F58;
-OSMesgQueue D_80067F70;
+OSMesgQueue piDmaMesgQueue; // (US D_80067F70) (src: GUESS, high)
 OSMesgQueue D_80067F88;
-OSMesgQueue D_80067FA0;
-OSMesgQueue D_80067FB8;
+OSMesgQueue spEventMesgQueue; // (US D_80067FA0) (src: GUESS, high)
+OSMesgQueue viRetraceMesgQueue; // (US D_80067FB8) (src: GUESS, high)
 OSMesgQueue D_80067FD0;
 OSMesg D_80067FE8;
 OSMesg D_80067FEC;

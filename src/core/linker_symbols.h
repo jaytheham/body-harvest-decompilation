@@ -202,7 +202,7 @@ extern s32 D_80064F74;
 extern s32 D_80065F7C;
 extern s32 D_80066784;
 extern OSMesgQueue D_80067F58;
-extern OSMesgQueue D_80067F70;
+extern OSMesgQueue piDmaMesgQueue;
 extern OSMesgQueue D_80067F88;
 extern OSMesg D_80068038;
 extern s16 D_80068078;
