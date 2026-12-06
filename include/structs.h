@@ -867,7 +867,7 @@ typedef struct SoundNode {
 	/* 0x06 */ s16 slot; // (US unk6) (src: EXE, high)
 	/* 0x08 */ s32 unk8;
 	/* 0x0C */ s16 unk0C;
-	/* 0x0E */ s8 unk0E;
+	/* 0x0E */ s8 count; // (US unk0E) (src: EXE, medium)
 	/* 0x0F */ s8 unk0F;
 	/* 0x10 */ s16 unk10;
 	/* 0x12 */ s16 unk12;
@@ -880,7 +880,7 @@ typedef struct SoundNode {
 	/* 0x22 */ s8 unk22;
 	/* 0x23 */ u8 pad23;
 	/* 0x24 */ f32 unk24;
-	/* 0x28 */ s32 unk28;
+	/* 0x28 */ s32 ticks; // (US unk28) (src: EXE, medium)
 	/* 0x2C */ s32 sourceObject; // (US unk2C) (src: EXE, high)
 	/* 0x30 */ struct SoundNode *unk30;
 	/* 0x34 */ struct SoundNode *unk34;
