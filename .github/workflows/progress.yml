@@ -17,6 +17,11 @@ on:
       - 'docs/*.html'
       - 'docs/*.js'
       - 'docs/*.css'
+  # A master build has just recorded fresh symbol sizes (build.yml): regenerate so the Data tab uses them.
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+    branches: [master]
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -26,6 +31,7 @@ jobs:
     runs-on: ubuntu-22.04
     permissions:
       contents: write
+      actions: read
 
     steps:
       - name: Checkout repository
@@ -48,11 +54,27 @@ jobs:
       - name: Install PyYAML for the data coverage report
         run: python3 -m pip install pyyaml
 
+      # Without them (no successful master build yet, or the artifacts expired) the variable figures go by count.
+      - name: Fetch the symbol sizes of the latest successful master build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --branch master --event push \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --pattern 'symbol-sizes-*' --dir sizes \
+              || echo "::warning::build run $run_id has no symbol sizes"
+          else
+            echo "::warning::no successful master build run to take symbol sizes from"
+          fi
+
       - name: Generate data coverage data
-        run: python3 tools/data_report.py --output docs/data.json
+        run: python3 tools/data_report.py --output docs/data.json --sizes sizes/symbol-sizes-us/symbol_sizes.us.json
 
       - name: Generate EU data coverage data
-        run: python3 tools/data_report.py --version eu --output docs/data.eu.json
+        run: >-
+          python3 tools/data_report.py --version eu --output docs/data.eu.json
+          --sizes sizes/symbol-sizes-eu/symbol_sizes.eu.json
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

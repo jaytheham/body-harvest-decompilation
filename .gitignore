@@ -46,6 +46,8 @@ docs/naming.json
 docs/naming.eu.json
 docs/data.json
 docs/data.eu.json
+symbol_sizes.*.json
+sizes/
 
 # agent build watcher
 .agent/

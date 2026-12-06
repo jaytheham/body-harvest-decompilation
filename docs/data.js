@@ -66,11 +66,12 @@ function regionLine(region, f) {
         ${regionTag(region)}<span class="seg-absent">-</span><span class="seg-pct">no data in this build</span>
       </div>`;
   }
+  const share = `${fmt2(pct(f.defined, f.data))} defined &middot; ${fmtBytes(f.defined)} / ${fmtBytes(f.data)}`;
   return `
     <div class="seg-region">
       ${regionTag(region)}
       ${dataBar(region, f.bytes, f.data)}
-      <span class="seg-pct">${fmt2(pct(f.defined, f.data))} defined &middot; ${fmtBytes(f.defined)} / ${fmtBytes(f.data)}</span>
+      <span class="seg-pct">${share}</span>
     </div>`;
 }
 
@@ -111,6 +112,77 @@ function renderSegmentRows(present) {
   }).join('');
 }
 
+// The variable groups of tools/data_coverage/variables.py, in display order.
+const VARIABLE_GROUPS = [
+  { key: 'all', label: 'All variables' },
+  { key: 'defined_in_c', label: 'Defined in C' },
+  { key: 'extern_only', label: 'Declared only (defined in a bin, assembly or the linker)' },
+];
+
+/**
+ * Renders one region line of a variable group: a bar by bytes (typed solid, scalar faded, raw arrays empty) and the
+ * counts, with the unsized variables and where the sizes came from.
+ * @param {object} region - Entry from REGIONS.
+ * @param {object|undefined} v - Group block from that region's JSON.
+ * @returns {string} HTML fragment.
+ */
+function variableLine(region, v) {
+  if (!v || !v.total) {
+    return `
+      <div class="seg-region">
+        ${regionTag(region)}<span class="seg-absent">-</span><span class="seg-pct">none in this build</span>
+      </div>`;
+  }
+  // Declarations cannot size a struct, so without the build's sizes a byte share would hide most typed variables:
+  // the bar and the share then go by count instead.
+  const byBytes = v.sizes_from === 'build';
+  const part = (cls) => (byBytes ? v[cls].bytes : v[cls].count);
+  const whole = part('typed') + part('scalar') + part('raw');
+  const share = byBytes
+    ? `${fmt2(pct(v.typed.bytes, whole))} typed by bytes &middot; ${fmtBytes(whole)} sized`
+    : `${fmt2(pct(v.typed.count, whole))} typed by count &middot; byte figures need the build's sizes`;
+  return `
+    <div class="seg-region">
+      ${regionTag(region)}
+      <div class="seg-bar region-bar ${region.cssClass}">
+        <div class="bar-matched" style="width:${pct(part('typed'), whole)}%"></div>
+        <div class="bar-asm-data" style="width:${pct(part('scalar'), whole)}%"></div>
+      </div>
+      <span class="seg-pct">${share}</span>
+    </div>
+    <div class="naming-split">
+      <span>Typed <span class="naming-count">${v.typed.count}</span></span>
+      <span>Integer scalars <span class="naming-count">${v.scalar.count}</span></span>
+      <span>Integer arrays <span class="naming-count">${v.raw.count}</span></span>
+      ${byBytes ? `<span>Unsized <span class="naming-count">${v.unsized}</span></span>` : ''}
+    </div>`;
+}
+
+/**
+ * Renders the variable typing groups, one line per build.
+ * @param {Array<{region: object, data: object}>} present - Present regions.
+ * @returns {string} HTML fragment, empty when no build has variable figures.
+ */
+function renderVariables(present) {
+  const withVariables = present.filter(({ data }) => data.variables);
+  if (!withVariables.length) return '';
+  const rows = VARIABLE_GROUPS.map(({ key, label }) => `
+    <div class="seg-row">
+      <div class="seg-header"><span class="seg-name">${label}</span></div>
+      ${withVariables.map(({ region, data }) => variableLine(region, data.variables[key])).join('')}
+    </div>`).join('');
+  return `
+    <div class="panel">
+      <h2>Variables</h2>
+      ${rows}
+      <div class="legend bar-key">
+        <span>Bars by bytes (by count when the build's sizes are missing): solid = typed (a struct, typedef, float or
+          pointer), faded = a single integer, empty = an array of bare integers (u8, s16, u32, ...). Unsized variables
+          are counted but not in the byte bars.</span>
+      </div>
+    </div>`;
+}
+
 /**
  * Renders the Data panel. Pure: returns HTML, touches no DOM. A region whose data file is missing is left out.
  * @param {Object<string, object|null>} byRegion - Parsed data coverage JSON per region key.
@@ -132,6 +204,7 @@ export function renderData(byRegion) {
           faded = data in assembly, empty = raw bytes. Code is not counted.</span>
       </div>
     </div>
+    ${renderVariables(present)}
     <div class="panel">
       <h2>Defined Data Over Time</h2>
       <div class="chart-wrap"><canvas id="dataHistoryChart"></canvas></div>

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """data_report.py - how much of the US (or EU) ROM's data is defined, from the splat config, with a weekly history.
 
-The counting lives in tools/data_coverage/ (segments.py for the ROM bytes). Two figures per build:
+The counting lives in tools/data_coverage/: segments.py for the ROM bytes, variables.py for how well typed the global
+variables are (by count, and by bytes from --sizes, the build's symbol sizes, when given). Two data figures per build:
 code_reachable (data outside the ROM ranges of the top-level segments tagged `# data: asset` in bh.<version>.yaml) and
 whole_rom (data across the whole ROM). Defined means written in C or extracted to a known format.
 
@@ -26,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools.data_coverage import segments  # noqa: E402
+from tools.data_coverage import segments, variables  # noqa: E402
 
 HISTORY_START = date(2026, 2, 1)
 
@@ -93,7 +94,19 @@ def build_history(root: Path, version: str, ranges: list, today: date | None = N
     return history
 
 
-def report(root: Path, version: str, with_history: bool = True) -> dict:
+def load_sizes(path: Path | None) -> dict | None:
+    """The {name: size} JSON of tools/symbol_sizes.py, or None when no file is given or it cannot be read."""
+    if path is None:
+        return None
+    try:
+        sizes = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"symbol sizes not used ({path}: {error})", file=sys.stderr)
+        return None
+    return sizes if isinstance(sizes, dict) and sizes else None
+
+
+def report(root: Path, version: str, with_history: bool = True, sizes: dict | None = None) -> dict:
     """The data.json document of one build."""
     text = (root / f"bh.{version}.yaml").read_text(encoding="utf-8")
     record = segments.summarise(text)
@@ -103,6 +116,7 @@ def report(root: Path, version: str, with_history: bool = True) -> dict:
         "commit": head,
         "version": version,
         "segments": record,
+        "variables": variables.collect(root, version, sizes),
         "history": build_history(root, version, segments.asset_ranges(text)) if with_history else [],
     }
 
@@ -114,8 +128,11 @@ def main() -> int:
     parser.add_argument("--version", choices=("us", "eu"), default="us", help="which build: us (NTSC) or eu (PAL)")
     parser.add_argument("--output", type=Path, help="write JSON here instead of printing the figures")
     parser.add_argument("--no-history", action="store_true", help="skip the weekly history")
+    parser.add_argument("--sizes", type=Path,
+                        help="symbol sizes from tools/symbol_sizes.py; without it, sizes come from the declarations")
     args = parser.parse_args()
-    doc = report(args.repo_root, args.version, not args.no_history and args.output is not None)
+    doc = report(args.repo_root, args.version, not args.no_history and args.output is not None,
+                 load_sizes(args.sizes))
     if args.output:
         args.output.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {args.output}")
@@ -123,6 +140,9 @@ def main() -> int:
     for key in ("code_reachable", "whole_rom"):
         figure = doc["segments"][key]
         print(f"{key:<15} {figure['defined_pct']:6.2f}% defined  ({figure['defined']} / {figure['data']} data bytes)")
+    typing = doc["variables"]["all"]
+    print(f"variables       {typing['total']}: typed {typing['typed']['count']}, scalar {typing['scalar']['count']}, "
+          f"raw {typing['raw']['count']}, unsized {typing['unsized']} (sizes from {typing['sizes_from']})")
     if doc["segments"]["other_types"]:
         print("unclassified segment types: " + ", ".join(doc["segments"]["other_types"]))
     return 0
