@@ -122,7 +122,7 @@ void func_80073DC0_82D70(s32 arg0) {
 			}
 
 			case 7:
-				RunGreeceMissionFunction((entry->args[0] - (currentLevel * 20)) + 0x14, 0);
+				RunLevelMissionFunction((entry->args[0] - (currentLevel * 20)) + 0x14, 0);
 				break;
 
 			case 9:
@@ -869,15 +869,15 @@ void ParseMissionFile(void) {
 doneParsing:
 	switch (currentLevel) {
 		case LEVEL_GREECE:
-			RunGreeceMissionFunction(0x12, 0);
+			RunLevelMissionFunction(0x12, 0);
 			break;
 		case LEVEL_JAVA:
-			RunGreeceMissionFunction(0x13, 0);
+			RunLevelMissionFunction(0x13, 0);
 			break;
 		case LEVEL_AMERICA:
 		case LEVEL_SIBERIA:
 		case LEVEL_COMET:
-			RunGreeceMissionFunction(0, 0);
+			RunLevelMissionFunction(0, 0);
 			break;
 	}
 }
@@ -890,7 +890,7 @@ void func_80075AA4_84A54(void) {
 	MissionCondEntry *cond;
 
 	if (D_8004771E == 10) {
-		RunGreeceMissionFunction(D_8004771C, 0);
+		RunLevelMissionFunction(D_8004771C, 0);
 		D_8004771E = 9;
 	}
 

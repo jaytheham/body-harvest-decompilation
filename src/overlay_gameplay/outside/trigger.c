@@ -911,7 +911,7 @@ void func_800B034C_BF2FC(void) {
 void func_800B0390_BF340(Unk80222A78 *arg0) {
 	func_800AE2C0_BD270();
 	D_80157F94 = arg0->unk8;
-	RunGreeceMissionFunction(0x14, 0);
+	RunLevelMissionFunction(0x14, 0);
 }
 
 // https://decomp.me/scratch/67lnk

@@ -2692,10 +2692,10 @@ void DisplayVehicles(s32 arg0) {
 							((vehicle == D_80052B34) || ((model != D_50445A0) && (model != D_9043D50)))) {
 							switch (listIndex) {
 								case 14:
-									RunGreeceMissionFunction(0x18, 0);
+									RunLevelMissionFunction(0x18, 0);
 									break;
 								case 15:
-									RunGreeceMissionFunction(0x19, 0);
+									RunLevelMissionFunction(0x19, 0);
 									break;
 								default:
 									if (shadowPart->flags & 0x20) {
@@ -2888,10 +2888,10 @@ void func_80101EF4_110EA4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 			if ((u8 *)entry->displayList != D_50312E8) {
 				switch (i) {
 				case 0xF:
-					RunGreeceMissionFunction(0x18, 0);
+					RunLevelMissionFunction(0x18, 0);
 					break;
 				case 0xE:
-					RunGreeceMissionFunction(0x19, 0);
+					RunLevelMissionFunction(0x19, 0);
 					break;
 				default:
 					if (entry->flags & 0x20) {
@@ -8486,7 +8486,7 @@ void func_80113CEC_122C9C(void) {
 		D_80159300 -= 1;
 	}
 	if (currentLevel == LEVEL_AMERICA) {
-		RunGreeceMissionFunction(5, 0);
+		RunLevelMissionFunction(5, 0);
 	}
 	D_801591F0 = (f32)((f64)D_80047726 / 1000.0);
 	D_801591EC = (f32)((f64)D_80047728 / 1000.0);
@@ -8538,7 +8538,7 @@ void func_80113CEC_122C9C(void) {
 		D_80052B34->incZ = 0.0f;
 	}
 	if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 8)) {
-		RunGreeceMissionFunction(0x17, 0);
+		RunLevelMissionFunction(0x17, 0);
 	}
 	value = func_800F9D24_108CD4(D_80052B34->posnX, D_80052B34->posnZ);
 	waterHeight = waterLevel;
@@ -8989,7 +8989,7 @@ void func_80115A74_124A24(void) {
 
 	if ((currentLevel == LEVEL_GREECE) && !(D_80159320 & 0x400000) && (D_80052B34->typeIndex == 3)) {
 		D_80159320 |= 0x400000;
-		RunGreeceMissionFunction(7, 0);
+		RunLevelMissionFunction(7, 0);
 		setRandomSeed(0xFEEDABED);
 		xRange = 12;
 		zRange = 10;

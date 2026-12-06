@@ -104,7 +104,7 @@ s32 D_80031C68_32868[] = {
 	0x00000004, 0x00000009, 0x0000000A, 0x0000000B, 0x0000000C, 0x0000000D, 0x0000000E,
 };
 
-void (*__printfunc)(s32, s32) = RunGreeceMissionFunction;
+void (*__printfunc)(s32, s32) = RunLevelMissionFunction;
 
 Unk8031C88 D_80031C88_32888 = {0, 0, 0, 0, 0};
 
@@ -678,7 +678,7 @@ s32 arg1;
 }
 
 void __osInitialize_emu(void) {
-	__printfunc = RunGreeceMissionFunction;
+	__printfunc = RunLevelMissionFunction;
 }
 
 void func_800118F8_124F8(void) {
