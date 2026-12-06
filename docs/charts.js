@@ -43,10 +43,10 @@ function showHistoryEmptyState(message) {
 }
 
 /**
- * Draws the history chart: matched functions over time, one line per region in its region colour.
- * Dates are the union of both histories; a region has no point before its first entry, so the PAL
- * line starts where its history starts. Call it while the canvas is visible (Chart.js sizes a
- * canvas inside a hidden panel to zero).
+ * Draws the history chart: per region, matched functions as a solid line and non-matching functions
+ * as a dashed line, both in the region colour. Dates are the union of both histories; a region has no
+ * point before its first entry, so the PAL lines start where its history starts. Call it while the
+ * canvas is visible (Chart.js sizes a canvas inside a hidden panel to zero).
  * @param {Object<string, object|null>} byRegion - Progress data per region key.
  */
 export function initHistoryChart(byRegion) {
@@ -68,20 +68,22 @@ export function initHistoryChart(byRegion) {
   const ctx = canvas.getContext('2d');
 
   const labels = [...new Set(series.flatMap(({ history }) => history.map(h => h.date)))].sort();
-  const datasets = series.map(({ region, history }) => {
-    const byDate = new Map(history.map(h => [h.date, h.matched]));
+  const datasets = series.flatMap(({ region, history }) => {
+    const byDate = new Map(history.map(h => [h.date, h]));
     const color = regionColor(region);
-    return {
-      label: `${region.label} matched functions`,
-      data: labels.map(d => (byDate.has(d) ? byDate.get(d) : null)),
+    const line = (field, label, dashed) => ({
+      label: `${region.label} ${label}`,
+      data: labels.map(d => (byDate.has(d) ? byDate.get(d)[field] : null)),
       borderColor: color,
       backgroundColor: color,
+      borderDash: dashed ? [5, 4] : [],
       fill: false,
       tension: 0.3,
-      pointRadius: 3,
+      pointRadius: dashed ? 2 : 3,
       pointBackgroundColor: color,
       spanGaps: true,
-    };
+    });
+    return [line('matched', 'matched (solid)', false), line('non_matching', 'non-matching (dashed)', true)];
   });
 
   new Chart(ctx, {
@@ -92,7 +94,10 @@ export function initHistoryChart(byRegion) {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { labels: { color: '#4a6a8a', boxWidth: 10, font: { size: 11 } } },
+        // Line-style swatches so the legend shows the solid and dashed strokes themselves.
+        legend: {
+          labels: { color: '#a6c3df', boxWidth: 24, boxHeight: 0, useBorderRadius: false, font: { size: 11 } },
+        },
         tooltip: {
           backgroundColor: '#0a0e1a',
           borderColor: '#1a2a4a',

@@ -19,34 +19,6 @@ export function regionBar(region, matched, nonMatching, total, cls) {
 }
 
 /**
- * Renders the note panel placeholder for every region whose progress file has a `note`.
- * The text is filled in by fillNotes with textContent, so it is never parsed as HTML.
- * @param {Object<string, object|null>} byRegion - Progress data per region key.
- * @returns {string} HTML fragment.
- */
-export function renderNotes(byRegion) {
-  return presentRegions(byRegion)
-    .filter(({ data }) => data.note)
-    .map(({ region }) => `
-      <div class="panel note">
-        <h2>About the ${region.label} figures</h2>
-        <div class="note-body" data-note-region="${region.key}"></div>
-      </div>`)
-    .join('');
-}
-
-/**
- * Fills the note placeholders rendered by renderNotes.
- * @param {HTMLElement} root - Element containing the placeholders.
- * @param {Object<string, object|null>} byRegion - Progress data per region key.
- */
-export function fillNotes(root, byRegion) {
-  root.querySelectorAll('[data-note-region]').forEach((el) => {
-    el.textContent = byRegion[el.dataset.noteRegion].note;
-  });
-}
-
-/**
  * Renders one hero card with a figure per present region.
  * @param {string} cls - Card modifier class.
  * @param {string} label - Card title.
@@ -170,23 +142,56 @@ export function renderSegments(byRegion) {
 export function renderChartPanel() {
   return `
     <div class="panel">
-      <h2>Matched Functions Over Time</h2>
+      <h2>Progress Over Time</h2>
       <div class="chart-wrap"><canvas id="historyChart"></canvas></div>
     </div>`;
 }
 
 /**
- * Renders the contributor cards.
- * @param {Array<object>} contributors - Contributor entries from a progress file.
- * @returns {string} HTML fragment, empty when there are none.
+ * Escapes text for use inside HTML element content.
+ * @param {string} text - Raw text.
+ * @returns {string} Escaped text.
  */
-export function renderContributors(contributors) {
-  if (!contributors || !contributors.length) return '';
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+}
+
+const CONTRIBUTOR_COUNTS = ['files', 'matched', 'non_matching', 'asm_stubs'];
+
+/**
+ * Merges the contributor lists of every present build into one list: one entry per name with the
+ * counts added up across builds, sorted by matched functions (most first), then by name.
+ * @param {Object<string, object|null>} byRegion - Progress data per region key.
+ * @returns {Array<object>} Merged contributor entries.
+ */
+export function mergeContributors(byRegion) {
+  const byName = new Map();
+  for (const { data } of presentRegions(byRegion)) {
+    for (const c of data.contributors || []) {
+      const entry = byName.get(c.name) || { name: c.name, files: 0, matched: 0, non_matching: 0, asm_stubs: 0 };
+      for (const key of CONTRIBUTOR_COUNTS) entry[key] += Number(c[key]) || 0;
+      byName.set(c.name, entry);
+    }
+  }
+  return [...byName.values()].sort((a, b) => b.matched - a.matched || a.name.localeCompare(b.name));
+}
+
+/**
+ * Renders the contributors panel: one card per person, counts combined across both builds.
+ * @param {Object<string, object|null>} byRegion - Progress data per region key.
+ * @returns {string} HTML fragment, empty when there are no contributors.
+ */
+export function renderContributors(byRegion) {
+  const contributors = mergeContributors(byRegion);
+  if (!contributors.length) return '';
   return `
+    <h2 class="section-title">Contributors (NTSC and PAL combined)</h2>
     <div class="contrib-grid">
       ${contributors.map(c => `
         <div class="contrib-card">
-          <div class="contrib-name">${c.name}</div>
+          <div class="contrib-name">${escapeHtml(c.name)}</div>
           <div class="contrib-stat">Files touched: <span>${c.files}</span></div>
           <div class="contrib-stat">Matched functions: <span>${c.matched}</span></div>
           <div class="contrib-stat">Non-matching: <span>${c.non_matching}</span></div>

@@ -1,10 +1,7 @@
-import {
-  renderNotes, fillNotes, renderHero, renderOverallBar, renderSegments, renderChartPanel, renderContributors,
-} from './render.js';
-import { renderFilesTable, initFilesTable } from './table.js';
+import { renderHero, renderOverallBar, renderSegments, renderChartPanel, renderContributors } from './render.js';
 import { initHistoryChart } from './charts.js';
 import { loadNaming, renderNaming } from './naming.js';
-import { REGIONS, presentRegions, regionTag } from './regions.js';
+import { REGIONS, presentRegions } from './regions.js';
 import { initTabs } from './tabs.js';
 
 /**
@@ -38,31 +35,17 @@ function missingNotice(byRegion, fileKey) {
 }
 
 /**
- * Renders the Overview tab: notes, headline figures, overall bars, history chart and segments.
+ * Renders the Overview tab: headline figures, overall bars, history chart, segments and the
+ * contributors of both builds combined.
  * @param {Object<string, object|null>} progress - Progress data per region key.
  * @returns {string} HTML fragment.
  */
 function renderOverview(progress) {
   return missingNotice(progress, 'progressFile') +
-    renderNotes(progress) +
     renderHero(progress) +
     renderOverallBar(progress) +
-    `<div class="grid-2">${renderChartPanel()}${renderSegments(progress)}</div>`;
-}
-
-/**
- * Renders the Files tab: the joined files table and the contributor cards of each build.
- * @param {Object<string, object|null>} progress - Progress data per region key.
- * @returns {string} HTML fragment.
- */
-function renderFiles(progress) {
-  const contributors = presentRegions(progress)
-    .filter(({ data }) => data.contributors && data.contributors.length)
-    .map(({ region, data }) => `
-      <h2 class="section-title">Contributors ${regionTag(region)}</h2>
-      ${renderContributors(data.contributors)}`)
-    .join('');
-  return missingNotice(progress, 'progressFile') + renderFilesTable(progress) + contributors;
+    `<div class="grid-2">${renderChartPanel()}${renderSegments(progress)}</div>` +
+    renderContributors(progress);
 }
 
 /**
@@ -93,15 +76,8 @@ async function load() {
   const progressError = '<div class="error">Failed to load ' +
     REGIONS.map((r) => r.progressFile).join(' and ') + '.</div>';
 
-  const overview = document.getElementById('panel-overview');
-  const files = document.getElementById('panel-files');
-  overview.innerHTML = hasProgress ? renderOverview(progress) : progressError;
-  files.innerHTML = hasProgress ? renderFiles(progress) : progressError;
-  if (hasProgress) {
-    fillNotes(overview, progress);
-    initFilesTable(progress);
-    renderFooter(progress);
-  }
+  document.getElementById('panel-overview').innerHTML = hasProgress ? renderOverview(progress) : progressError;
+  if (hasProgress) renderFooter(progress);
 
   if (hasNaming) document.getElementById('panel-naming').innerHTML = renderNaming(naming);
   else document.getElementById('tab-naming').hidden = true;

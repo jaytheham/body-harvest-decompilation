@@ -71,7 +71,7 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
 
 /* Section headings -HUD label style */
-.panel h2, .progress-section h2, .table-section h2 {
+.panel h2, .progress-section h2 {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -182,8 +182,6 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
   border-radius: 4px;
   padding: 20px;
 }
-/* The "note" of a progress file (PAL only today): paragraphs are separated by newlines in the text */
-.note { margin-bottom: 24px; color: var(--text-muted); font-size: 13px; }
 
 /* Segment bars */
 .seg-row { margin-bottom: 14px; }
@@ -213,6 +211,11 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 .seg-bar .bar-segment-address {
   background: repeating-linear-gradient(135deg, rgba(120,220,120,0.75) 0 2px, rgba(40,168,40,0.25) 2px 4px);
 }
+/* In a region bar the hatch takes the region colour: solid stripes alternating with transparent ones */
+.region-bar.region-us .bar-segment-address, .region-bar.region-eu .bar-segment-address {
+  background: repeating-linear-gradient(135deg, var(--region) 0 2px, transparent 2px 4px);
+  opacity: 0.6;
+}
 
 /* Chart */
 .chart-wrap { position: relative; height: 240px; }
@@ -226,78 +229,6 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
   font-size: 13px;
   padding: 10px;
 }
-
-/* Files table */
-.table-section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  margin-bottom: 24px;
-  overflow: hidden;
-}
-.table-section h2 { padding: 18px 20px 0; margin-bottom: 0; }
-.table-controls {
-  padding: 12px 20px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
-}
-.table-controls input, .table-controls select {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: 3px;
-  padding: 6px 10px;
-  font-size: 12px;
-  outline: none;
-}
-.table-controls input:focus, .table-controls select:focus {
-  border-color: var(--glow);
-  box-shadow: 0 0 0 2px rgba(26,74,170,0.2);
-}
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-thead th {
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  padding: 9px 12px;
-  text-align: left;
-  color: var(--text-muted);
-  font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-}
-thead th:hover { color: var(--text); }
-thead th.sorted { color: var(--accent-light); }
-tbody tr { border-bottom: 1px solid rgba(26,42,74,0.5); }
-tbody tr:last-child { border-bottom: none; }
-tbody tr:hover { background: rgba(26,74,170,0.06); }
-tbody td { padding: 8px 12px; vertical-align: middle; }
-tbody td code { font-size: 13px; color: #d0e1f0; }
-.mini-bar {
-  width: 80px; height: 5px; background: var(--asm);
-  border-radius: 1px; display: inline-flex; overflow: hidden; vertical-align: middle; margin-left: 6px;
-}
-.mini-bar .bar-matched { background: #28a828; }
-.mini-bar .bar-nonmatch { background: #d06010; }
-.badge {
-  display: inline-block;
-  padding: 1px 7px;
-  border-radius: 2px;
-  font-size: 10px;
-  font-weight: 700;
-  font-family: "Courier New", monospace;
-  letter-spacing: 0.5px;
-}
-.badge-matched { background: rgba(40,168,40,0.12); color: var(--matched-light); border: 1px solid rgba(40,168,40,0.3); }
-.badge-nonmatch { background: rgba(208,96,16,0.12); color: var(--nonmatch-light); border: 1px solid rgba(208,96,16,0.3); }
-.badge-asm { background: rgba(14,21,32,0.6); color: var(--text-muted); border: 1px solid var(--border); }
 
 /* Contributors */
 .contrib-grid {
@@ -424,14 +355,9 @@ footer {
 .seg-absent { color: var(--text-muted); }
 .naming-meta > div { margin-bottom: 2px; }
 .naming-split { margin-left: 90px; margin-bottom: 4px; }
-.note .note-body { white-space: pre-line; }
 .load-warning { color: var(--nonmatch-light); font-size: 12px; margin-bottom: 16px; }
 
-/* Files table: grouped region columns */
-th.group-head { text-align: center; border-left: 1px solid var(--border); }
-thead tr:nth-child(2) th { border-left: 1px solid rgba(26,42,74,0.5); }
-td.num { white-space: nowrap; }
-td.absent { color: var(--text-muted); text-align: center; }
+/* Contributors heading */
 .section-title {
   font-size: 11px;
   font-weight: 700;
@@ -442,7 +368,6 @@ td.absent { color: var(--text-muted); text-align: center; }
   border-left: 3px solid var(--accent);
   padding-left: 8px;
 }
-.section-title .region-tag { margin-left: 8px; }
 
 @media (max-width: 600px) {
   .seg-region { grid-template-columns: 1fr; gap: 2px; }
