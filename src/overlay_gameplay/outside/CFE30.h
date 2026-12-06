@@ -31,8 +31,8 @@ void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 void func_800E4CEC_F3C9C(AlienInstance *arg0, u8 arg1);
 void func_800E52E8_F4298(s16, s16, s16, s16, s16, s16, u8);
 void AddShield(u8, u8);
-void func_800E5E3C_F4DEC(u8, u8);
-s32 func_800E60CC_F507C(u8, u8);
+void DeleteShieldEntry(u8, u8);
+s32 IsShieldActive(u8, u8);
 void DisplayLasers(void);
 void func_800E1C10_F0BC0(void);
 void func_800E2830_F17E0(void);

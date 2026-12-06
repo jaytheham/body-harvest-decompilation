@@ -1366,8 +1366,8 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 	s32 wasAudioActive;
 
 	wasAudioActive = 0;
-	if (func_800E60CC_F507C(2, D_80052B2C->unk35) != 0) {
-		func_800E5E3C_F4DEC(2, D_80052B2C->unk35);
+	if (IsShieldActive(2, D_80052B2C->unk35) != 0) {
+		DeleteShieldEntry(2, D_80052B2C->unk35);
 		wasAudioActive = 1;
 	}
 
@@ -1451,8 +1451,8 @@ void func_800FD858_10C808(s16 arg0) {
 				vehicle = &vehicleInstances[arg0];
 				if (vehicle->fuel == 0) {
 					vehicle->fuel = vehicleTypes[vehicle->typeIndex].maxFuel << 8;
-				} else if (func_800E60CC_F507C(2, arg0) != 0) {
-					func_800E5E3C_F4DEC(2, arg0);
+				} else if (IsShieldActive(2, arg0) != 0) {
+					DeleteShieldEntry(2, arg0);
 					vehicle->fuel = vehicleTypes[vehicle->typeIndex].maxFuel << 8;
 				} else {
 					return;
@@ -1629,9 +1629,9 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 		{
 			D_80158E74 = 0;
 		}
-		if (func_800E60CC_F507C(2, (u8)arg0->vehicleIndex) != 0)
+		if (IsShieldActive(2, (u8)arg0->vehicleIndex) != 0)
 		{
-			func_800E5E3C_F4DEC(2, (u8)arg0->vehicleIndex);
+			DeleteShieldEntry(2, (u8)arg0->vehicleIndex);
 			changedAudio = 1;
 		}
 		if (D_8015920C != 0)
@@ -4753,8 +4753,8 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 	tableEntry = &D_80140768_14F718[arg1->weaponIndex];
 	tableIndex = func_800FAE60_109E10(arg0);
 
-	if (func_800E60CC_F507C(2, (u8) (sp44 = func_800FAE60_109E10(arg0))) != 0) {
-		func_800E5E3C_F4DEC(2, (u8) sp44);
+	if (IsShieldActive(2, (u8) (sp44 = func_800FAE60_109E10(arg0))) != 0) {
+		DeleteShieldEntry(2, (u8) sp44);
 	}
 
 	coss((u16) arg0->elevation);
@@ -6049,7 +6049,7 @@ void func_8010C4EC_11B49C(VehicleInstance *arg0) {
 		D_80159D98[3] = neg38 + D_80159D40;
 		D_80159D14 = D_80159D18 = D_80159D1C = D_80159D20 = 0.0f;
 
-		if ((func_800E60CC_F507C(2, (u8)sp1E) != 0) || (D_80159D64->unk16 == 1)) {
+		if ((IsShieldActive(2, (u8)sp1E) != 0) || (D_80159D64->unk16 == 1)) {
 			D_80159D6C = 2;
 			temp_v0 = arg0->typeIndex;
 			if (temp_v0 == 0) {
@@ -6125,7 +6125,7 @@ void func_8010CA38_11B9E8(VehicleInstance *arg0) {
 	D_80159D98[7] = neg38 + D_80159D50;
 	D_80159D24 = D_80159D28 = D_80159D2C = D_80159D30 = 0.0f;
 
-	if ((func_800E60CC_F507C(2, (u8)sp1E) != 0) || (D_80159D68->unk16 == 1)) {
+	if ((IsShieldActive(2, (u8)sp1E) != 0) || (D_80159D68->unk16 == 1)) {
 		D_80159D70 = 2;
 		temp_v0 = arg0->typeIndex;
 		if (temp_v0 == 0) {
@@ -7501,7 +7501,7 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 										return 7;
 									}
 									if (D_80159300 != 0) { return 7; }
-					if (func_800E60CC_F507C(2, D_80158E80[temp_s7]) != 0) { return 7; }
+					if (IsShieldActive(2, D_80158E80[temp_s7]) != 0) { return 7; }
 									D_80158E68[0] = arg0->posnX;
 									D_80158E68[1] = arg0->posnZ;
 									D_80158E70[0] = 0xC8;

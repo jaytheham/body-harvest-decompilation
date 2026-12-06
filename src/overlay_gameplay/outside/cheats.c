@@ -237,7 +237,7 @@ void CheatToggleShield(void) {
 		AddShield(2, (u8)D_80149440);
 		return;
 	}
-	func_800E5E3C_F4DEC(2, (u8)D_80149440);
+	DeleteShieldEntry(2, (u8)D_80149440);
 }
 
 // Cheat Bleed - Deal 0x7FFF damage to player vehicle

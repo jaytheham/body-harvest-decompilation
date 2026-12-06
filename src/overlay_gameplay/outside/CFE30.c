@@ -11048,7 +11048,8 @@ void AddShield(u8 arg0, u8 arg1) {
 }
 
 // Remove a matching shield and compact its entry list.
-void func_800E5E3C_F4DEC(u8 arg0, u8 arg1) {
+// US func_800E5E3C_F4DEC (src: GUESS, high)
+void DeleteShieldEntry(u8 arg0, u8 arg1) {
 	s16 i;
 	s16 j;
 	s16 newCount;
@@ -11097,7 +11098,8 @@ void RemoveShield(u8 arg0, u8 arg1) {
 	}
 }
 
-s32 func_800E60CC_F507C(u8 arg0, u8 arg1) {
+// US func_800E60CC_F507C (src: GUESS, medium)
+s32 IsShieldActive(u8 arg0, u8 arg1) {
 	s16 i;
 
 	for (i = 0; i < D_80152C96; i++) {

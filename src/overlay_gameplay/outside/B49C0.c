@@ -976,7 +976,7 @@ void func_800A854C_B74FC(void)
 		D_8014F7F4--;
 		if (D_8014F7F4 == 0)
 		{
-			func_800E5E3C_F4DEC(2, (u8)D_80052B2C->vehicleIndex);
+			DeleteShieldEntry(2, (u8)D_80052B2C->vehicleIndex);
 		}
 	}
 }
@@ -1187,7 +1187,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 10: // creates small temporary shield used by the ZDefender cheat
-		if (func_800E60CC_F507C(2, (u8)D_80052B2C->vehicleIndex) != 0)
+		if (IsShieldActive(2, (u8)D_80052B2C->vehicleIndex) != 0)
 		{
 			D_8014F7F4 += 0x258; // add 600 units (~30 seconds) to effect timer if already running
 			result = 1;
