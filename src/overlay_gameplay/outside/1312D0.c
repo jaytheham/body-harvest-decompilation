@@ -248,13 +248,13 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		entry->unk1D = (s8)((s32)(0x4000 - sp72) >> 8);
 
 		if ((arg0 == D_80052B34) && (arg1->unk13 < 0x32)) {
-			sp5C = coss(D_80052B34->unk10);
-			sinPitch = coss(D_80052B34->unkE);
+			sp5C = coss(D_80052B34->elevation);
+			sinPitch = coss(D_80052B34->direction);
 			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->unk30));
-			sinPitch = sins(D_80052B34->unk10);
+			sinPitch = sins(D_80052B34->elevation);
 			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->unk34));
-			sp5C = coss(D_80052B34->unk10);
-			sinPitch = sins(D_80052B34->unkE);
+			sp5C = coss(D_80052B34->elevation);
+			sinPitch = sins(D_80052B34->direction);
 			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->unk38));
 		}
 	}

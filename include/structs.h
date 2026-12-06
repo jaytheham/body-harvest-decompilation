@@ -475,8 +475,8 @@ typedef struct {
 
 typedef struct {
 	/* 0x00 */ u8 pad0[0x8];
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
+	/* 0x08 */ s16 walkToXOff; // (US unk8) (src: EXE, high)
+	/* 0x0A */ s16 walkToZOff; // (US unkA) (src: EXE, high)
 } Unk80070464Obj; /* size = 0x0C */
 
 // AI - Animated state for a placed room object instance (per room entry, mirrors Unk800E66A8 offsets 0x14+)
@@ -501,12 +501,12 @@ typedef struct {
 		u8 pad0[8];
 		struct { Gfx *unk0; Gfx *unk4; };
 	};
-	/* 0x08 */ s16 unk8; // AI - local offset X (spawn/entity placement within the room)
-	/* 0x0A */ s16 unkA; // AI - local offset Z (spawn/entity placement within the room)
+	/* 0x08 */ s16 walkToXOff; // AI - local offset X (spawn/entity placement within the room) (US unk8) (src: EXE, high)
+	/* 0x0A */ s16 walkToZOff; // AI - local offset Z (spawn/entity placement within the room) (US unkA) (src: EXE, high)
 	/* 0x0C */ s16 unkC; // AI - spawned entity/object type
-	/* 0x0E */ s16 unkE; // AI - object-local X position (spawn/entity placement)
-	/* 0x10 */ s16 unk10; // AI - object-local Y position (height)
-	/* 0x12 */ s16 unk12; // AI - object-local Z position
+	/* 0x0E */ s16 xOff; // AI - object-local X position (spawn/entity placement) (US unkE) (src: EXE, high)
+	/* 0x10 */ s16 yOff; // AI - object-local Y position (height) (US unk10) (src: EXE, high)
+	/* 0x12 */ s16 zOff; // AI - object-local Z position (US unk12) (src: EXE, high)
 	/* 0x14 */ s16 unk14; // AI - object type in some reinterpretations
 	/* 0x16 */ u16 unk16; // AI - room-visit related value (copied to the instance's unkC)
 	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
@@ -1000,8 +1000,8 @@ typedef struct {
 			/* 0x0D */ s8 unkD;
 		};
 	};
-	/* 0x0E */ s16 unkE; // "Direction"
-	/* 0x10 */ s16 unk10; // Elevation
+	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
+	/* 0x10 */ s16 elevation; // Elevation (US unk10) (src: EXE, high)
 	/* 0x12 */ s16 speed; // Speed (US unk12) (src: GUESS, high)
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;

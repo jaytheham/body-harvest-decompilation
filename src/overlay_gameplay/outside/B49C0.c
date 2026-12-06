@@ -391,7 +391,7 @@ void func_800A68CC_B587C(void) {
 				temp = 0x7D0;
 			}
 			func_800FB468_10A418(D_80052B34, temp);
-			D_80052B34->unkE = sp28;
+			D_80052B34->direction = sp28;
 
 			D_801493A0 = -0x6F;
 			D_80149398 = 0x6F;

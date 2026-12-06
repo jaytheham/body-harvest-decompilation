@@ -263,9 +263,9 @@ void func_80080770_168830(void) {
 	D_800E659C = D_800E6A78.unk4C - 96.0f;
 	D_800E65A0 = 50.0f;
 	D_800E65A4 = D_800E6A78.unk54 - 96.0f;
-	D_8008DDF4_175EB4 = (f32) (((f64) D_800E6A78.unk4C - (((f64) (f32) coss((u16) (D_800E6A78.unkE + 0x2000)) / 32768.0) * 130.0)) - 96.0);
+	D_8008DDF4_175EB4 = (f32) (((f64) D_800E6A78.unk4C - (((f64) (f32) coss((u16) (D_800E6A78.direction + 0x2000)) / 32768.0) * 130.0)) - 96.0);
 	D_8008DDF8_175EB8 = 75.0f;
-	D_8008DDFC_175EBC = (f32) (((f64) D_800E6A78.unk54 - (((f64) (f32) sins((u16) (D_800E6A78.unkE + 0x2000)) / 32768.0) * 130.0)) - 96.0);
+	D_8008DDFC_175EBC = (f32) (((f64) D_800E6A78.unk54 - (((f64) (f32) sins((u16) (D_800E6A78.direction + 0x2000)) / 32768.0) * 130.0)) - 96.0);
 }
 
 // AI - Set view mode to talking-to-NPC
@@ -278,7 +278,7 @@ void func_800808BC_16897C(void) { D_800E73DF = D_80047F80; }
 // US func_800808D0_168990 (src: GUESS, high)
 // EU func_80080900_1694F0
 void InitInsideCamera(void) {
-	D_800E73E0 = 0xC000 - D_800E6A78.unkE;
+	D_800E73E0 = 0xC000 - D_800E6A78.direction;
 	D_800E73E8 = 144.0f;
 	D_800E73E4 = 0xB60;
 	D_800E73E4 = func_80003680_4280(D_800A0980_188A40 / D_800E73E8);
@@ -419,7 +419,7 @@ void func_80080E28_168EE8(void) {
 
 	D_800E7486 = 1;
 	if (D_800A0964_188A24 == 0 && currentControllerStates[0].stick_x == 0 && currentControllerStates[0].stick_y == 0) {
-		sp1E = 0x4000 - D_800E6A78.unkE;
+		sp1E = 0x4000 - D_800E6A78.direction;
 		D_800E7486 = func_800813B4_169474(D_800E73E0, sp1E, D_800E73E8);
 		if (D_800E7486 != 0) {
 			delta = func_80080DA8_168E68(sp1E, D_800E73E0);
@@ -467,7 +467,7 @@ void func_80080FD8_169098(void) {
 	Vec3f origin;
 	Unk8007CAA8_6A40 collision;
 
-	yaw = 0x4000 - D_800E6A78.unkE;
+	yaw = 0x4000 - D_800E6A78.direction;
 	if ((currentControllerStates[0].stick_x == 0 && currentControllerStates[0].stick_y == 0 &&
 		 D_800E7480 == 0 && D_800E7486 != 0 && yaw == D_800E73E0) ||
 		D_800E73E8 < 100.0f) {
@@ -886,7 +886,7 @@ void PrintInsideDebugMap(void) {
 	playerX = (s16) (D_800E6A78.unk4C / 96.0f);
 	playerY = (s16) (D_800E6A78.unk54 / 96.0f);
 	mapRows[playerY][playerX] = 0x50;
-	markerYaw = 0x4000 - D_800E6A78.unkE;
+	markerYaw = 0x4000 - D_800E6A78.direction;
 
 	if (D_800E73E8 > 155.0f) {
 		markerOffsets = D_800A09A4_188A64;

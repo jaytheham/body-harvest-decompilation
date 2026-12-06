@@ -166,7 +166,7 @@ void func_800734AC_8245C() {
 	D_80052B34->unk30 = 0.0f;
 	D_80052B34->unk34 = 0.0f;
 	D_80052B34->unk38 = 0.0f;
-	D_80052B34->unkE = -0x4000;
+	D_80052B34->direction = -0x4000;
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
 	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {

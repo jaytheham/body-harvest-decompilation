@@ -109,7 +109,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unk20 = zero;
 	arg0->unk1C = 1.0f;
 	arg0->desiredLookAt = arg0->lookAt;
-	arg0->unk5E = (s16) D_80052B34->unkE;
+	arg0->unk5E = (s16) D_80052B34->direction;
 	{
 		f32 lodColor;
 		if (zero) {} 
@@ -140,7 +140,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unk3C = zero;
 	arg0->unk40 = zero;
 	arg0->unk44 = zero;
-	D_80160146 = D_80052B34->unkE;
+	D_80160146 = D_80052B34->direction;
 	vehicleCameraViewIndex = 0;
 	D_80160158 = 0;
 	D_8016015E = 0;
@@ -208,8 +208,8 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 				} else if (arg0->nearFarMode == 0) {
 					arg0->radiusTarget = 0x96;
 				}
-				arg0->unk5E = D_80052B34->unkE;
-				D_80160146 = D_80052B34->unkE;
+				arg0->unk5E = D_80052B34->direction;
+				D_80160146 = D_80052B34->direction;
 			} else {
 				if (arg0->nearFarMode == 1) {
 					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5C * 0x10);
@@ -317,8 +317,8 @@ void func_80133288_142238(CameraState *arg0) {
 		return;
 	}
 	if (D_801600F0 != 0) {
-		arg0->unk5E = (s16) D_80052B34->unkE;
-		D_80160146 = D_80052B34->unkE;
+		arg0->unk5E = (s16) D_80052B34->direction;
+		D_80160146 = D_80052B34->direction;
 		if (arg0->nearFarMode == 1) {
 			arg0->pitchTarget = 0x71C;
 			arg0->radiusTarget = 0x12C;
@@ -362,7 +362,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		D_80160130 = 0.1f;
 		D_80160134.value = 0.1f;
 		D_80160138.value = 0.1f;
-		arg0->unk58 = D_80052B34->unkE;
+		arg0->unk58 = D_80052B34->direction;
 	}
 
 	if (currentControllerStates[0].button & BUTTON_C_DOWN) {
@@ -371,7 +371,7 @@ void func_801333D0_142380(CameraState *arg0) {
 	}
 
 	if (D_80160190 == 1) {
-		temp_v0 = func_80132730_1416E0(D_80052B34->unkE, arg0->unk58);
+		temp_v0 = func_80132730_1416E0(D_80052B34->direction, arg0->unk58);
 		temp_v0 = (s16)temp_v0;
 		if (temp_v0 < 0) {
 			arg0->unk58 = (s16)(arg0->unk58 - (temp_v0 / 8));
@@ -384,7 +384,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		}
 
 		if ((((-temp_v0 < temp_v0) ? temp_v0 : -temp_v0) < 200) && (D_80140CF8_14FCA8 == 1)) {
-			arg0->unk58 = D_80052B34->unkE;
+			arg0->unk58 = D_80052B34->direction;
 			D_80160190 = 0;
 			D_80140CF8_Reset = 0;
 		}
@@ -392,7 +392,7 @@ void func_801333D0_142380(CameraState *arg0) {
 
 	if (D_80157570 != 0) {
 		if (D_801575CC == 0) {
-			temp_v0 = func_80132730_1416E0(D_80052B34->unkE, arg0->unk58);
+			temp_v0 = func_80132730_1416E0(D_80052B34->direction, arg0->unk58);
 			temp_v0 = (s16)temp_v0;
 			if (temp_v0 < 0) {
 				arg0->unk58 = (s16)(arg0->unk58 + 0x16C);
@@ -1468,7 +1468,7 @@ s16 func_801361A4_145154(CameraState *arg0)
 	s16 ret;
 	if (D_8016017C && (D_80160180 == 0))
 	{
-		D_80160184 = D_80052B34->unkE + 0x8000;
+		D_80160184 = D_80052B34->direction + 0x8000;
 	}
 
 	if (D_8016017C)
@@ -1478,7 +1478,7 @@ s16 func_801361A4_145154(CameraState *arg0)
 	}
 	else
 	{
-		ret = D_80052B34->unkE;
+		ret = D_80052B34->direction;
 	}
 	return ret;
 }
@@ -1690,8 +1690,8 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		if (sp30 < player->unk4 &&
 			(player->unk0 >= (sp32 - 0x13)) &&
 			((sp32 - -0x13) >= player->unk0) &&
-			(player->unkE >= (-0x6000)) &&
-			(player->unkE < (-0x1FFF)))
+			(player->direction >= (-0x6000)) &&
+			(player->direction < (-0x1FFF)))
 		{
 		}
 		break;
@@ -1700,8 +1700,8 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		if (sp32 < player->unk0 &&
 			(player->unk4 >= (sp30 - 0x13)) &&
 			((sp30 + 0x13) >= player->unk4) &&
-			(player->unkE >= (-0x5FFF)) &&
-			(player->unkE >= 0x6000))
+			(player->direction >= (-0x5FFF)) &&
+			(player->direction >= 0x6000))
 		{
 		}
 		break;
@@ -1710,8 +1710,8 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		if (player->unk4 < sp30 &&
 			(player->unk0 >= (sp32 - 0x13)) &&
 			((sp32 + 0x13) >= player->unk0) &&
-			(player->unkE < 0x6001) &&
-			(player->unkE >= 0x2000))
+			(player->direction < 0x6001) &&
+			(player->direction >= 0x2000))
 		{
 		}
 		break;
@@ -1721,7 +1721,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 			(player->unk4 >= (sp30 - 0x13)) &&
 			((sp30 + 0x13) >= player->unk4))
 		{
-			heading = player->unkE;
+			heading = player->direction;
 			if (heading >= 0)
 			{
 			}

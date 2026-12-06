@@ -5978,7 +5978,7 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	room = currentRoomConfig;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
 	{
-		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A78.unkE & 0xFFFF) * 180.0 / 32768.0)) != 0)
+		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A78.direction & 0xFFFF) * 180.0 / 32768.0)) != 0)
 		{
 			interiorStateFlags |= 0x800;
 		}
@@ -6021,23 +6021,23 @@ void func_80070464_158524(s32 *arg0, s32 *arg1, s32 arg2)
 	switch (D_800E66A8[arg2].unk8)
 	{
 	case 0:
-		*arg0 += D_800E65BC[temp_v0].unk8;
-		*arg1 += D_800E65BC[temp_v0].unkA;
+		*arg0 += D_800E65BC[temp_v0].walkToXOff;
+		*arg1 += D_800E65BC[temp_v0].walkToZOff;
 		return;
 
 	case 1:
-		*arg0 += D_800E65BC[temp_v0].unkA;
-		*arg1 -= D_800E65BC[temp_v0].unk8;
+		*arg0 += D_800E65BC[temp_v0].walkToZOff;
+		*arg1 -= D_800E65BC[temp_v0].walkToXOff;
 		return;
 
 	case 2:
-		*arg0 -= D_800E65BC[temp_v0].unk8;
-		*arg1 -= D_800E65BC[temp_v0].unkA;
+		*arg0 -= D_800E65BC[temp_v0].walkToXOff;
+		*arg1 -= D_800E65BC[temp_v0].walkToZOff;
 		return;
 
 	case 3:
-		*arg0 -= D_800E65BC[temp_v0].unkA;
-		*arg1 += D_800E65BC[temp_v0].unk8;
+		*arg0 -= D_800E65BC[temp_v0].walkToZOff;
+		*arg1 += D_800E65BC[temp_v0].walkToXOff;
 		return;
 	}
 }
@@ -6683,28 +6683,28 @@ void func_80071F08_159FC8(void) {
 
 		switch (D_800E66A8[D_800E65EC].unk8) {
 			case 0:
-				D_800E6A78.unkE = 0x4000;
+				D_800E6A78.direction = 0x4000;
 				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX;
 				
 				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ + (D_800E65BC[value].depth / 2) + 0xF;
 				break;
 
 			case 2:
-				D_800E6A78.unkE = -0x4000;
+				D_800E6A78.direction = -0x4000;
 				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX;
 				
 				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ - (D_800E65BC[value].depth / 2) - 0xF;
 				break;
 
 			case 1:
-				D_800E6A78.unkE = 0;
+				D_800E6A78.direction = 0;
 				
 				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX + (D_800E65BC[value].depth / 2) + 0xF;
 				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
 				break;
 
 			case 3:
-				D_800E6A78.unkE = -0x8000;
+				D_800E6A78.direction = -0x8000;
 				
 				D_800E6A78.unk4C = D_800E66A8[D_800E65EC].positionX - (D_800E65BC[value].depth / 2) - 0xF;
 				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
@@ -7211,7 +7211,7 @@ void func_8007343C_15B4FC(void) {
 		D_800E66A8[i].unk10 = D_80047B70.objects[i].unk18;
 	}
 
-	D_800E6A78.unkE = D_80047B70.unk1C4;
+	D_800E6A78.direction = D_80047B70.unk1C4;
 	D_800E6A78.unk4C = D_80047B70.unk1C8;
 	D_800E6A78.unk54 = D_80047B70.unk1CC;
 }
@@ -7232,7 +7232,7 @@ void func_8007356C_15B62C(void) {
 		D_80047B70.objects[i].unk19 = D_800E66A8[i].visitFlags;
 	}
 
-	D_80047B70.unk1C4 = D_800E6A78.unkE;
+	D_80047B70.unk1C4 = D_800E6A78.direction;
 	D_80047B70.unk1C8 = D_800E6A78.unk4C;
 	D_80047B70.unk1CC = D_800E6A78.unk54;
 }
@@ -8226,26 +8226,26 @@ void func_80076538_15E5F8(s32 arg0) {
 	switch (temp_v0->unk8) {
 		case 0:
 			temp_v0_2 = &((RoomObjectType *) D_800E65BC)[temp_a2];
-			var_v1 += temp_v0_2->unk8;
-			var_t0 += temp_v0_2->unkA;
+			var_v1 += temp_v0_2->walkToXOff;
+			var_t0 += temp_v0_2->walkToZOff;
 			break;
 
 		case 1:
 			temp_v0_3 = &((RoomObjectType *) D_800E65BC)[temp_a2];
-			var_v1 += temp_v0_3->unkA;
-			var_t0 -= temp_v0_3->unk8;
+			var_v1 += temp_v0_3->walkToZOff;
+			var_t0 -= temp_v0_3->walkToXOff;
 			break;
 
 		case 2:
 			temp_v0_4 = &((RoomObjectType *) D_800E65BC)[temp_a2];
-			var_v1 -= temp_v0_4->unk8;
-			var_t0 -= temp_v0_4->unkA;
+			var_v1 -= temp_v0_4->walkToXOff;
+			var_t0 -= temp_v0_4->walkToZOff;
 			break;
 
 		case 3:
 			temp_v0_5 = &((RoomObjectType *) D_800E65BC)[temp_a2];
-			var_v1 -= temp_v0_5->unkA;
-			var_t0 += temp_v0_5->unk8;
+			var_v1 -= temp_v0_5->walkToZOff;
+			var_t0 += temp_v0_5->walkToXOff;
 			break;
 	}
 
@@ -8641,27 +8641,27 @@ void func_800775F0_15F6B0(s32 arg0, s32 arg1)
 	s32 var_t2;
 
 	objType = D_800E65BC[arg1].unkC;
-	var_t2 = D_800E66A8[arg0].unk4 + D_800E65BC[arg1].unk10;
+	var_t2 = D_800E66A8[arg0].unk4 + D_800E65BC[arg1].yOff;
 	switch (D_800E66A8[arg0].unk8)
 	{
 	case 0:
-		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].unkE;
-		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].unk12;
+		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].xOff;
+		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].zOff;
 		break;
 
 	case 1:
-		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].unk12;
-		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].unkE;
+		var_t0 = D_800E66A8[arg0].positionX + D_800E65BC[arg1].zOff;
+		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].xOff;
 		break;
 
 	case 2:
-		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].unkE;
-		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].unk12;
+		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].xOff;
+		var_t1 = D_800E66A8[arg0].positionZ - D_800E65BC[arg1].zOff;
 		break;
 
 	case 3:
-		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].unk12;
-		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].unkE;
+		var_t0 = D_800E66A8[arg0].positionX - D_800E65BC[arg1].zOff;
+		var_t1 = D_800E66A8[arg0].positionZ + D_800E65BC[arg1].xOff;
 		break;
 	}
 
@@ -8693,32 +8693,32 @@ void func_8007774C_15F80C(s32 arg0, s32 arg1) {
 
 	objType = D_800E65BC[arg1].unkC;
 	entry = &D_800E66A8[arg0];
-	y = D_800E65BC[arg1].unk10 + entry->unk4;
+	y = D_800E65BC[arg1].yOff + entry->unk4;
 	var_t2 = 0;
 	var_t3 = 0;
 
 	switch (entry->unk8) {
 		case 0:
-			x = D_800E65BC[arg1].unkE + entry->positionX;
-			z = D_800E65BC[arg1].unk12 + entry->positionZ;
+			x = D_800E65BC[arg1].xOff + entry->positionX;
+			z = D_800E65BC[arg1].zOff + entry->positionZ;
 			var_t2 = 1;
 			break;
 
 		case 1:
-			x = D_800E65BC[arg1].unk12 + entry->positionX;
-			z = entry->positionZ - D_800E65BC[arg1].unkE;
+			x = D_800E65BC[arg1].zOff + entry->positionX;
+			z = entry->positionZ - D_800E65BC[arg1].xOff;
 			var_t3 = 1;
 			break;
 
 		case 2:
-			x = entry->positionX - D_800E65BC[arg1].unkE;
-			z = entry->positionZ - D_800E65BC[arg1].unk12;
+			x = entry->positionX - D_800E65BC[arg1].xOff;
+			z = entry->positionZ - D_800E65BC[arg1].zOff;
 			var_t2 = -1;
 			break;
 
 		case 3:
-			x = entry->positionX - D_800E65BC[arg1].unk12;
-			z = D_800E65BC[arg1].unkE + entry->positionZ;
+			x = entry->positionX - D_800E65BC[arg1].zOff;
+			z = D_800E65BC[arg1].xOff + entry->positionZ;
 			var_t3 = -1;
 			break;
 	}
@@ -9355,7 +9355,7 @@ void func_80078D68_160E28(void) {
 					var_s1 = func_8007A414_1624D4(var_s3, (s32)D_800E6A78.unk4C, (s32)D_800E6A78.unk54);
 					if (var_s1) {
 						var_s1 = func_8007A370_162430(D_800E66A8[var_s3].unk8,
-							(s32)((((f64)(f32)(D_800E6A78.unkE & 0xFFFF)) * temp_f20) / temp_f22));
+							(s32)((((f64)(f32)(D_800E6A78.direction & 0xFFFF)) * temp_f20) / temp_f22));
 					}
 					break;
 
@@ -9366,7 +9366,7 @@ void func_80078D68_160E28(void) {
 					if (var_s1) {
 						var_s1 = func_8007C2D0_164390(D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
 							(s32)D_800E6A78.unk4C, (s32)D_800E6A78.unk54,
-							D_800E6A78.unkE & 0xFFFF, 0x5555);
+							D_800E6A78.direction & 0xFFFF, 0x5555);
 					}
 					break;
 
@@ -9554,36 +9554,36 @@ void func_800794BC_16157C(void) {
 	if (temp_v0 & BUTTON_D_LEFT) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk8 += 1;
+		temp_v0_2->walkToXOff += 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->unk8, temp_v0_2->unkA);
+		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOff, temp_v0_2->walkToZOff);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_RIGHT) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unk8 -= 1;
+		temp_v0_2->walkToXOff -= 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->unk8, temp_v0_2->unkA);
+		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOff, temp_v0_2->walkToZOff);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_UP) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unkA += 1;
+		temp_v0_2->walkToZOff += 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->unk8, temp_v0_2->unkA);
+		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOff, temp_v0_2->walkToZOff);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_DOWN) {
 		temp_v1 = temp_s1 * 0x48;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		temp_v0_2->unkA -= 1;
+		temp_v0_2->walkToZOff -= 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->unk8, temp_v0_2->unkA);
+		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOff, temp_v0_2->walkToZOff);
 	}
 }
 
@@ -9820,43 +9820,43 @@ void func_80079E50_161F10(void) {
 
 		if (temp_v1 & BUTTON_C_UP) {
 			var_s2 = 1;
-			D_800E65BC[temp_s0].unk10 += 1;
-			osSyncPrintf("Obj:%d ID:%d YOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].unk10);
+			D_800E65BC[temp_s0].yOff += 1;
+			osSyncPrintf("Obj:%d ID:%d YOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].yOff);
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_C_DOWN) {
 			var_s2 = 1;
-			D_800E65BC[temp_s0].unk10 -= 1;
-			osSyncPrintf("Obj:%d ID:%d YOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].unk10);
+			D_800E65BC[temp_s0].yOff -= 1;
+			osSyncPrintf("Obj:%d ID:%d YOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].yOff);
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_LEFT) {
 			var_s2 = 1;
-			D_800E65BC[temp_s0].unkE += 1;
-			osSyncPrintf("Obj:%d ID:%d XOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].unkE);
+			D_800E65BC[temp_s0].xOff += 1;
+			osSyncPrintf("Obj:%d ID:%d XOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].xOff);
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_RIGHT) {
 			var_s2 = 1;
-			D_800E65BC[temp_s0].unkE -= 1;
-			osSyncPrintf("Obj:%d ID:%d XOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].unkE);
+			D_800E65BC[temp_s0].xOff -= 1;
+			osSyncPrintf("Obj:%d ID:%d XOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].xOff);
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_UP) {
 			var_s2 = 1;
-			D_800E65BC[temp_s0].unk12 += 1;
-			osSyncPrintf("Obj:%d ID:%d ZOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].unk12);
+			D_800E65BC[temp_s0].zOff += 1;
+			osSyncPrintf("Obj:%d ID:%d ZOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].zOff);
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_DOWN) {
 			var_s2 = 1;
-			D_800E65BC[temp_s0].unk12 -= 1;
-			osSyncPrintf("Obj:%d ID:%d ZOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].unk12);
+			D_800E65BC[temp_s0].zOff -= 1;
+			osSyncPrintf("Obj:%d ID:%d ZOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].zOff);
 		}
 
 		if ((var_s2 != 0) && (D_800E65BC[temp_s0].unk40 & 0x20000000)) {

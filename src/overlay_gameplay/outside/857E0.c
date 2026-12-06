@@ -921,10 +921,10 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 	ctx14 = ((Unk857E0Obj*)arg0)->unk14;
 
 	if ((((Unk857E0Obj*)arg0)->unk3 == 1) || (((Unk857E0Obj*)arg0)->unk3 == 2)) {
-		if (((f64)(f32)coss((u16)arg1->unkE) / 32768.0) >= 0.0) {
-			direction = (f64)(f32)coss((u16)arg1->unkE) / 32768.0;
+		if (((f64)(f32)coss((u16)arg1->direction) / 32768.0) >= 0.0) {
+			direction = (f64)(f32)coss((u16)arg1->direction) / 32768.0;
 		} else {
-			direction = -((f64)(f32)coss((u16)arg1->unkE) / 32768.0);
+			direction = -((f64)(f32)coss((u16)arg1->direction) / 32768.0);
 		}
 
 		if (arg1->unk0 < ctx10) {
@@ -933,10 +933,10 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 			*arg2 = 0x8000;
 		}
 	} else {
-		if (((f64)(f32)sins((u16)arg1->unkE) / 32768.0) >= 0.0) {
-			direction = (f64)(f32)sins((u16)arg1->unkE) / 32768.0;
+		if (((f64)(f32)sins((u16)arg1->direction) / 32768.0) >= 0.0) {
+			direction = (f64)(f32)sins((u16)arg1->direction) / 32768.0;
 		} else {
-			direction = -((f64)(f32)sins((u16)arg1->unkE) / 32768.0);
+			direction = -((f64)(f32)sins((u16)arg1->direction) / 32768.0);
 		}
 
 		if (arg1->unk4 < ctx14) {

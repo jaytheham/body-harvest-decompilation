@@ -910,9 +910,9 @@ int func_800F1DDC_100D8C(void) {
 		D_8015EA2C = f12;
 
 		if (currentLevel == LEVEL_AMERICA) {
-			D_80052B34->unkE = 0x4000;
+			D_80052B34->direction = 0x4000;
 		} else {
-			D_80052B34->unkE = -0x8000;
+			D_80052B34->direction = -0x8000;
 		}
 
 		func_800FB44C_10A3FC(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);

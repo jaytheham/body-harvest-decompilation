@@ -159,7 +159,7 @@ void func_800E8190_F7140(void) {
 	D_801493DC = 0;
 	D_8014940E = 0;
 	if (D_80052B34->typeIndex == 0) {
-		D_80052B34->unk6 = D_80052B34->unkE;
+		D_80052B34->unk6 = D_80052B34->direction;
 	}
 	D_80157574 = 0xF;
 	D_80157576 = 0x500;

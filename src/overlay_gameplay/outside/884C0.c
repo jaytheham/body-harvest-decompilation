@@ -973,8 +973,8 @@ void func_8007AAEC_89A9C(void)
 			osSyncPrintf("Type %s\n", D_800344B0_350B0[vehicleTypes[vehicle->typeIndex].unk18].name);
 			osSyncPrintf("Posn %d,%d,%d\n", (s32)vehicle->unk0, vehicle->unk2, vehicle->unk4);
 			osSyncPrintf("Orien %d,%d,%d\n", (s32)vehicle->unk6, vehicle->unkA, vehicle->unk8);
-			osSyncPrintf("Direction %d\n", (s32)vehicle->unkE);
-			osSyncPrintf("Elevation %d\n", (s32)vehicle->unk10);
+			osSyncPrintf("Direction %d\n", (s32)vehicle->direction);
+			osSyncPrintf("Elevation %d\n", (s32)vehicle->elevation);
 			osSyncPrintf("Speed %d\n", (s32)vehicle->speed);
 			osSyncPrintf("Inc %f,%f,%f\n", (double)vehicle->unk30, (double)vehicle->unk34, (double)vehicle->unk38);
 			osSyncPrintf("Flags 0x%x:", (s32)vehicle->flags);
@@ -3320,8 +3320,8 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 			alienInstances[arg0].flags |= ALIEN_FLAG_DEAD;
 			humanType = alienInstances[arg0].unk24;
 			if ((humanType == 1) || (humanType == 0x1D)) { 
-				sins((u16)(target->unkE + 0x4000));
-				coss((u16)(target->unkE + 0x4000));
+				sins((u16)(target->direction + 0x4000));
+				coss((u16)(target->direction + 0x4000));
 				D_80159320 |= 0x02000000;
 				func_800A8A68_B7A18(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0x1B);
 			}
@@ -3443,17 +3443,17 @@ void func_800816B0_90660(u8 arg0, VehicleInstance *arg1)
 	s16 trig;
 	if (alienInstances[arg0].typeIndex != 1)
 	{
-		trig = sins((u16)arg1->unkE);
-		alienInstances[arg0].targetX = (s16)((s32)(((D_8013C270_14B220[idx] * (((f32)coss((u16)arg1->unkE)) / 32768.0)) - (D_8013C280_14B230[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetX));
-		trig = coss((u16)arg1->unkE);
-		alienInstances[arg0].targetZ = (s16)((s32)(((D_8013C270_14B220[idx] * (((f32)sins((u16)arg1->unkE)) / 32768.0)) + (D_8013C280_14B230[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetZ));
+		trig = sins((u16)arg1->direction);
+		alienInstances[arg0].targetX = (s16)((s32)(((D_8013C270_14B220[idx] * (((f32)coss((u16)arg1->direction)) / 32768.0)) - (D_8013C280_14B230[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetX));
+		trig = coss((u16)arg1->direction);
+		alienInstances[arg0].targetZ = (s16)((s32)(((D_8013C270_14B220[idx] * (((f32)sins((u16)arg1->direction)) / 32768.0)) + (D_8013C280_14B230[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetZ));
 	}
 	else
 	{
-		trig = sins((u16)arg1->unkE);
-		alienInstances[arg0].targetX = (s16)((s32)(((D_8013C290_14B240[idx] * (((f32)coss((u16)arg1->unkE)) / 32768.0)) - (D_8013C2A0_14B250[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetX));
-		trig = coss((u16)arg1->unkE);
-		alienInstances[arg0].targetZ = (s16)((s32)(((D_8013C290_14B240[idx] * (((f32)sins((u16)arg1->unkE)) / 32768.0)) + (D_8013C2A0_14B250[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetZ));
+		trig = sins((u16)arg1->direction);
+		alienInstances[arg0].targetX = (s16)((s32)(((D_8013C290_14B240[idx] * (((f32)coss((u16)arg1->direction)) / 32768.0)) - (D_8013C2A0_14B250[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetX));
+		trig = coss((u16)arg1->direction);
+		alienInstances[arg0].targetZ = (s16)((s32)(((D_8013C290_14B240[idx] * (((f32)sins((u16)arg1->direction)) / 32768.0)) + (D_8013C2A0_14B250[idx] * (((f32)trig) / 32768.0))) + alienInstances[arg0].targetZ));
 	}
 }
 

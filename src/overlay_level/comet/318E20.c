@@ -1478,7 +1478,7 @@ s32 func_802D67A8_31A8F8(void) {
 		D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 		D_80159DDF = func_80120634_12F5E4();
 		D_80157FA4->yCoord = 0x7D00;
-		D_80052B34->unkE = -0x8000;
+		D_80052B34->direction = -0x8000;
 		func_800FB44C_10A3FC(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);
 		func_800FB468_10A418(D_80052B34, 0.0f);
 		func_800FB484_10A434(D_80052B34, (f32)buildingInstances[D_80159DDF].zCoord);
@@ -1504,7 +1504,7 @@ s32 func_802D67A8_31A8F8(void) {
 		D_8005254C = D_80159DDF * 16;
 		D_80157F92 = 0;
 		D_8015EA2C = 0.0f;
-		D_80052B34->unkE = -0x8000;
+		D_80052B34->direction = -0x8000;
 		func_800FB44C_10A3FC(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);
 		func_800FB468_10A418(D_80052B34, 0.0f);
 		func_800FB484_10A434(D_80052B34, (f32)buildingInstances[D_80159DDF].zCoord);

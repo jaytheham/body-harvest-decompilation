@@ -940,10 +940,10 @@ void func_80117F34_126EE4(void) {
 	}
 
 	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
-	D_80052B34->unkE = D_80052B34->unk6 = -0x4000 - sp40;
-	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->unkE) / 32768.0) * (f64)sp3A) + (f64)sp46));
+	D_80052B34->direction = D_80052B34->unk6 = -0x4000 - sp40;
+	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
 	func_800FB468_10A418(D_80052B34, (f32)sp44);
-	func_800FB484_10A434(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->unkE) / 32768.0) * (f64)sp3A) + (f64)sp42));
+	func_800FB484_10A434(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
 
 	if (D_80052544 == 0) {
 		sp38 = func_801176B0_126660();
@@ -1728,8 +1728,8 @@ void func_8011A2A0_129250(void) {
 					func_800FB468_10A418(&vehicleInstances[vehicleId], building->yCoord + 0x1A8);
 					func_800FB484_10A434(&vehicleInstances[vehicleId], building->zCoord - 0x1D3);
 					oldTimer = (s8)D_80140A90_14FA40[timerIndex - 115];
-					vehicleInstances[vehicleId].unkE = -0x4000;
-					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].unkE;
+					vehicleInstances[vehicleId].direction = -0x4000;
+					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].direction;
 					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].flags |= 0x8000;
 					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
