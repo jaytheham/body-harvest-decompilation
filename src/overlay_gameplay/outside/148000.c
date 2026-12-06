@@ -283,7 +283,7 @@ void GiveVehicleWeapon(void) {
 				}
 
 				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 6) && !func_8000726C_7E6C(1)) {
-					D_80048156 = 0;
+					aAmmunition[11] = 0;
 				}
 			}
 			func_8013A1CC_14917C();
