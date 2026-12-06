@@ -4574,7 +4574,8 @@ void func_80084AE4_93A94(AlienInstance *arg0, AlienInstance *arg1)
 	arg0->speed = ((((f32)sp18) - sqrtf((xDif * xDif) + (zDif * zDif))) * 4.0f);
 }
 
-void func_80084C48_93BF8(VehicleInstance *arg0)
+// US func_80084C48_93BF8 (src: GUESS, medium)
+void ForcePlayerOff(VehicleInstance *arg0)
 {
 	s32 dx;
 	s32 dx2;  

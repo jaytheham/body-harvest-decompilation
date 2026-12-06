@@ -5494,7 +5494,8 @@ void func_802E43FC_32854C(u8 arg0, s16 arg1) {
 	}
 }
 
-void func_802E46B8_328808(u8 arg0, s32 arg1, s32 arg2)
+// US func_802E46B8_328808 (src: GUESS, high)
+void CreateNewGun(u8 arg0, s32 arg1, s32 arg2)
 {
 	unsigned char new_var3;
 	u8 old_unk25;
@@ -5547,7 +5548,7 @@ void func_802E4774_3288C4(u8 arg0) {
 	}
 	if (alienInstances[arg0].unk2C == 2) {
 		D_802E7C54 = 2;
-		func_802E46B8_328808(arg0, 3, 0x22);
+		CreateNewGun(arg0, 3, 0x22);
 	}
 	}
 }
@@ -5584,7 +5585,7 @@ void func_802E4918_328A68(u8 arg0) {
 	}
 	if (alienInstances[arg0].unk2C == 2) {
 		D_802E7C50 = 2;
-		func_802E46B8_328808(arg0, 2, 0x1F);
+		CreateNewGun(arg0, 2, 0x1F);
 	}
 	}
 }

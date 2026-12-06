@@ -136,7 +136,8 @@ void func_800A5D3C_B4CEC(void)
 }
 
 // warpToSaveBeacon
-void func_800A5EA8_B4E58(u8 arg0) {
+// US func_800A5EA8_B4E58 (src: GUESS, medium)
+void RequestTeleport(u8 arg0) {
 	osSyncPrintf("teleport to:%d\n", arg0);
 	D_8013D890_14C840 = 1;
 	D_8013D894_14C844 = arg0;
@@ -161,7 +162,7 @@ void func_800A5F24_B4ED4(s32 arg0)
 
 		arg0 = (beaconTable[currentLevel - 1][arg0 + 1].state >= 4) ? arg0 + 1 : -1;
 
-		func_800A5EA8_B4E58(arg0 + 1);
+		RequestTeleport(arg0 + 1);
 	}
 }
 

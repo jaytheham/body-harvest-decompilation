@@ -59,7 +59,8 @@ void func_800A3D00_B2CB0(u8 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	}
 }
 
-u8 func_800A3DC8_B2D78(void) {
+// US func_800A3DC8_B2D78 (src: GUESS, medium)
+u8 FindParentHarvester(void) {
 	u8 var_v0;
 	u8 temp_a2;
 	AlienInstance* alien;
@@ -117,7 +118,7 @@ s32 func_800A3E74_B2E24(u8 parentIndex)
 	alienInstances[childIndex].unk0 = ((((f32)coss(parent->unk6)) / 32768.0) * 100.0) + parent->unk0;
 	alienInstances[childIndex].unk4 = ((((f32)sins(parent->unk6)) / 32768.0) * 100.0) + parent->unk4;
 	alienInstances[childIndex].parentIndex = parentIndex;
-	alienInstances[childIndex].unk26 = func_800A3DC8_B2D78();
+	alienInstances[childIndex].unk26 = FindParentHarvester();
 	alienInstances[childIndex].speed = 0x460;
 	alienInstances[childIndex].targetX = ((((f32)coss(dir)) / 32768.0) * 400.0) + parent->unk0;
 	alienInstances[childIndex].targetY = parent->unk2;
