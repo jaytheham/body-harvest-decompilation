@@ -1797,7 +1797,14 @@ segments:
           - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
           - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
   - [0x8F4960, bin, animation_data]  # data: asset
-  - [0x94D3A0, bin, cutscene_camera_records]
+  # Read from the ROM by address (cutsceneCameraRecordsSegAddr), never copied to RAM at this address: 0x03000000 is its segment base.
+  - name: cutscene_camera_records
+    type: code
+    start: 0x94D3A0
+    vram: 0x03000000
+    exclusive_ram_id: cutscene_camera_records
+    subsegments:
+      - [0x94D3A0, .data, core/cutscene_camera_records] # 37 x 5 CutsceneCameraKeyframe (0x18 bytes)
   - name: dialogue_portraits  # data: asset
     type: group
     start: 0x94E500

@@ -600,6 +600,17 @@ segments:
 
   # The same table as NTSC's overlay_level_greece_doors (shared C), copied to D_800522C0 when the level loads.
   # The same table as NTSC's overlay_level_greece_vehicle_types (shared C), copied to vehicleTypes when the level loads.
+  # The same table as NTSC's overlay_level_greece_alien_types (shared C): only the pointers to code differ, and the linker supplies PAL's.
+  - name: overlay_level_greece_alien_types
+    type: code
+    start: 0x1E4E40
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x1E4E40, .data, overlay_level/greece/alien_types] # 48 * 104 bytes
+
   - name: overlay_level_greece_vehicle_types
     type: code
     start: 0x1E61C0
@@ -699,6 +710,16 @@ segments:
         palette_rom: 0x24B798
     subsegments:
       - [0x1FA820, bin]
+
+  - name: overlay_level_java_alien_types
+    type: code
+    start: 0x24B870
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x24B870, .data, overlay_level/java/alien_types] # 48 * 104 bytes
 
   - name: overlay_level_java_vehicle_types
     type: code
@@ -800,6 +821,16 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x2AE3F4
 
+  - name: overlay_level_america_alien_types
+    type: code
+    start: 0x2AE560
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x2AE560, .data, overlay_level/america/alien_types] # 48 * 104 bytes
+
   - name: overlay_level_america_vehicle_types
     type: code
     start: 0x2AF8E0
@@ -900,6 +931,16 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x3101D8
 
+  - name: overlay_level_siberia_alien_types
+    type: code
+    start: 0x310280
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x310280, .data, overlay_level/siberia/alien_types] # 48 * 104 bytes
+
   - name: overlay_level_siberia_vehicle_types
     type: code
     start: 0x311600
@@ -997,6 +1038,16 @@ segments:
         height: 128
         tile_size: [32, 32]
         palette_rom: 0x36DB60
+
+  - name: overlay_level_comet_alien_types
+    type: code
+    start: 0x36DC20
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x36DC20, .data, overlay_level/comet/alien_types] # 48 * 104 bytes
 
   - name: overlay_level_comet_vehicle_types
     type: code
@@ -1351,7 +1402,14 @@ segments:
           - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
           - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
   - [0x8F18C0, bin, animation_data]  # data: asset
-  - [0x94A300, bin, cutscene_camera_records]
+  # Read from the ROM by address (cutsceneCameraRecordsSegAddr), never copied to RAM at this address: 0x03000000 is its segment base.
+  - name: cutscene_camera_records
+    type: code
+    start: 0x94A300
+    vram: 0x03000000
+    exclusive_ram_id: cutscene_camera_records
+    subsegments:
+      - [0x94A300, .data, core/cutscene_camera_records]
   - name: dialogue_portraits  # data: asset
     type: group
     start: 0x94B460

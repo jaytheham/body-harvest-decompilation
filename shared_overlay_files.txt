@@ -15,6 +15,11 @@ overlay_level/java/signposts.c
 overlay_level/america/signposts.c
 overlay_level/siberia/signposts.c
 overlay_level/comet/signposts.c
+overlay_level/greece/alien_types.c
+overlay_level/java/alien_types.c
+overlay_level/america/alien_types.c
+overlay_level/siberia/alien_types.c
+overlay_level/comet/alien_types.c
 overlay_level/greece/sign_strings.c
 overlay_level/greece/comms_strings.c
 overlay_level/java/sign_strings.c
