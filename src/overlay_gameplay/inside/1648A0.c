@@ -1108,7 +1108,7 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 	s32 deltaZ;
 	s32 overrideYaw;
 	s32 rotatedStickX;
-	s32 stackPad28;
+	s32 *heading;
 	f32 trig;
 
 	if (((s16)D_80052B34->hitPoints <= 0) && (D_80052AD0 != 0))
@@ -1152,9 +1152,10 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 			trig = sinf(PLAYER_ANGLE_TO_RADIANS(stickInput));
 			movementWord = (cosf(PLAYER_ANGLE_TO_RADIANS(stickInput)) * (f32)arg1->stick_y) + ((f32)arg1->stick_x * trig);
 			D_800E6A64 = func_80003824_4424((f32)-rotatedStickX, (f32)(movementWord ^ 0));
+			heading = &D_800E6A64;
 			if (D_800A08F8_1889B8 > 0.0f)
 			{
-				func_8007D37C_16543C(arg0, D_800E6A66, 0);
+				func_8007D37C_16543C(arg0, *heading, 0);
 			}
 			movementWord = D_8009E8E0_1869A0[D_800E730C].unk0;
 			if (movementWord & 0x100)
