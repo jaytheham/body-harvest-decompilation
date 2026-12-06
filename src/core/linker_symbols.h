@@ -56,7 +56,6 @@ extern s32 currentSaveFileIndex; // 0x80047F84
 extern s32 D_80047F88;
 extern s32 D_80047F8C;
 extern s32 currentLevel; // 80047f90
-extern u8 D_80047F93;
 extern s32 currentShieldWallIndex; // Current stage of level? (US D_80047F94) (src: GUESS, medium)
 extern s32 beaconsDeployed; // beacon states - how many save beacons have been deployed (US D_80047F98) (src: TRACE, high)
 extern s32 D_80047F9C; // WarpPointNumber

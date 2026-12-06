@@ -6194,7 +6194,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
 				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
-				func_8007F668_167728((u8)currentLevel, (u8)D_800E6630);
+				func_8007F668_167728(currentLevel, D_800E6630);
 				break;
 
 			default:
@@ -6564,10 +6564,8 @@ void func_800717B4_159874(void)
 
 // Sets up RDP state for interior rendering
 void func_80071854_159914(void) {
-	s32 pad;
-
 	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
-	func_80011E14_12A14(D_80047F93);
+	func_80011E14_12A14(currentLevel);
 
 	gSPViewport(displayListCursor++, screenViewportPhysical);
 
@@ -6913,7 +6911,7 @@ void func_8007290C_15A9CC(void)
 	D_800EAE90 = func_800105F0_111F0(D_800D6460, &D_800E7490, &D_800EAD90, &D_800EAE98, currentLevel, &D_800EAC90);
 	interiorStateFlags = 1;
 	func_80071F08_159FC8();
-	func_80011DBC_129BC(D_80047F93);
+	func_80011DBC_129BC((u8)currentLevel);
 
 	while (1) {
 		func_8000345C_405C(0x1000);
