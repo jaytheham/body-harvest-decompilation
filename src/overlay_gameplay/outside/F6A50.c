@@ -35,8 +35,8 @@ void func_800E7AA0_F6A50(VehicleInstance *arg0) {
 	s32 dz;
 	s16 angle;
 
-	dx = arg0->unk0 - D_80052B34->unk0;
-	dz = arg0->unk4 - D_80052B34->unk4;
+	dx = arg0->posnX - D_80052B34->posnX;
+	dz = arg0->posnZ - D_80052B34->posnZ;
 	angle = func_80003824_4424((f32)dx, (f32)dz);
 	if (D_80052B34->typeIndex == 0) {
 		D_80052B34->unk6 = angle;
@@ -63,9 +63,9 @@ void func_800E7B20_F6AD0(s32 arg0, s32 arg1) {
 }
 
 void func_800E7BC4_F6B74(void) {
-	D_80157580 = D_80052B34->unk0 >> 2;
-	D_80157582 = (D_80052B34->unk2 >> 2) + 0x64;
-	D_80157584 = (D_80052B34->unk4 >> 2) - 0xC8;
+	D_80157580 = D_80052B34->posnX >> 2;
+	D_80157582 = (D_80052B34->posnY >> 2) + 0x64;
+	D_80157584 = (D_80052B34->posnZ >> 2) - 0xC8;
 	D_8015758C = D_80047710;
 	D_8015758E = D_80047712;
 }

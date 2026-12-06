@@ -214,10 +214,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnX);
+			vertexCursor->v.ob[1] = D_80052B34->posnY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -229,10 +229,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnX);
+			vertexCursor->v.ob[1] = D_80052B34->posnY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -248,10 +248,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnX);
+			vertexCursor->v.ob[1] = D_80052B34->posnY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -263,10 +263,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk0);
-			vertexCursor->v.ob[1] = D_80052B34->unk2 + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnX);
+			vertexCursor->v.ob[1] = D_80052B34->posnY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->unk4);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->posnZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -338,7 +338,7 @@ void func_800A68CC_B587C(void) {
 
 	case 2:
 		D_80157A3C -= 4;
-		D_80052B34->unk2 = (D_80052B34->unk2 - (D_80157A3C << 1)) + 0x80;
+		D_80052B34->posnY = (D_80052B34->posnY - (D_80157A3C << 1)) + 0x80;
 
 		if (D_80157A3C == 8) {
 			func_800E35E0_F2590(0x50);
@@ -352,7 +352,7 @@ void func_800A68CC_B587C(void) {
 			func_800E35E0_F2590(0xFF);
 			D_80157A3C = 0;
 			D_8013D890_14C840 = 3;
-			func_80135D44_144CF4(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 2.0f);
+			func_80135D44_144CF4(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, 2.0f);
 		}
 
 		func_800A6020_B4FD0(D_80157A3C / 4);
@@ -360,7 +360,7 @@ void func_800A68CC_B587C(void) {
 		break;
 
 	case 3:
-		D_80052B34->unk2 = (D_80052B34->unk2 - (D_80157A3C << 1)) + 0x80;
+		D_80052B34->posnY = (D_80052B34->posnY - (D_80157A3C << 1)) + 0x80;
 		++warpTimer;
 
 		if (warpTimer < 0xB) {
@@ -413,7 +413,7 @@ void func_800A68CC_B587C(void) {
 
 			sp26 = coss(D_80052B2C->unk1E);
 			D_80052B2C->unk0 = (((f32)coss(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unkC;
-			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) / 32768.0) * D_80052B2C->unk1C) + D_80052B34->unk2;
+			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) / 32768.0) * D_80052B2C->unk1C) + D_80052B34->posnY;
 			sp26 = coss(D_80052B2C->unk1E);
 			D_80052B2C->unk8 = (((f32)sins(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unk14;
 			func_800153D8_15FD8(0xD7);
@@ -430,13 +430,13 @@ void func_800A68CC_B587C(void) {
 		if (warpTimer >= 0x14) {
 			func_800E35E0_F2590(0xFF);
 			D_8013D890_14C840 = 4;
-			func_80135D44_144CF4(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 5.0f);
+			func_80135D44_144CF4(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, 5.0f);
 		}
 		break;
 
 	case 4:
 		D_80157A3C += 4;
-		D_80052B34->unk2 = (D_80052B34->unk2 - (D_80157A3C << 1)) + 0x80;
+		D_80052B34->posnY = (D_80052B34->posnY - (D_80157A3C << 1)) + 0x80;
 
 		temp = D_80157A3C;
 		if (temp >= 0x40) {
@@ -761,8 +761,8 @@ void func_800A7C6C_B6C1C(void) {
 					vehicle = &vehicleInstances[D_80158E80[j]];
 
 					range = vehicleTypes[vehicle->typeIndex].unkC + 0x50;
-					absX = BH_ABS((beaconTable[currentLevel - 1][i].x << 8) - vehicle->unk0);
-					absZ = BH_ABS((beaconTable[currentLevel - 1][i].z << 8) - vehicle->unk4);
+					absX = BH_ABS((beaconTable[currentLevel - 1][i].x << 8) - vehicle->posnX);
+					absZ = BH_ABS((beaconTable[currentLevel - 1][i].z << 8) - vehicle->posnZ);
 
 					if (absX > range || absZ > range) {
 						continue;
@@ -936,8 +936,8 @@ void func_800A854C_B74FC(void)
 			}
 
 			// attract the pickup to player if close enough
-			deltaX = (D_80052B34->unk0 - powerupItems[i].unk0);
-			deltaZ = (D_80052B34->unk4 - powerupItems[i].unk4);
+			deltaX = (D_80052B34->posnX - powerupItems[i].unk0);
+			deltaZ = (D_80052B34->posnZ - powerupItems[i].unk4);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
 			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
@@ -945,7 +945,7 @@ void func_800A854C_B74FC(void)
 			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].unk2))
 			{
 
-				if (D_80052B34->unk2 == (func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8))
+				if (D_80052B34->posnY == (func_800B84D0_C7480(D_80052B34->posnX, D_80052B34->posnZ) >> 8))
 				{
 					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
 					powerupItems[i].unk6 = (((f32)accel) * deltaX) / distCopy;

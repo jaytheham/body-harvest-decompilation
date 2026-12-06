@@ -927,7 +927,7 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 			direction = -((f64)(f32)coss((u16)arg1->direction) / 32768.0);
 		}
 
-		if (arg1->unk0 < ctx10) {
+		if (arg1->posnX < ctx10) {
 			*arg2 = 0;
 		} else {
 			*arg2 = 0x8000;
@@ -939,7 +939,7 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 			direction = -((f64)(f32)sins((u16)arg1->direction) / 32768.0);
 		}
 
-		if (arg1->unk4 < ctx14) {
+		if (arg1->posnZ < ctx14) {
 			*arg2 = 0x4000;
 		} else {
 			*arg2 = -0x4000;

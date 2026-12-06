@@ -1263,10 +1263,10 @@ void func_80013818_14418(void)
 		if (D_80033C94_34894 == 0)
 		{
 			D_80033C94_34894 = -1;
-			pitch = D_800323BC_32FBC[func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4)];
-			dx = (f32)D_80052B34->unk0 / 4 - D_80047954;
-			dy = (f32)D_80052B34->unk2 / 4 - D_80047958;
-			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
+			pitch = D_800323BC_32FBC[func_800056D0_62D0(D_80052B34->posnX, D_80052B34->posnZ)];
+			dx = (f32)D_80052B34->posnX / 4 - D_80047954;
+			dy = (f32)D_80052B34->posnY / 4 - D_80047958;
+			dz = (f32)D_80052B34->posnZ / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
 		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
@@ -1593,7 +1593,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	{
 		if (arg0->speed < 0x14)
 		{
-			f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+			f32 dist = sqrtf(((((((f32)arg0->posnX) / 4) - D_80047954) * ((((f32)arg0->posnX) / 4) - D_80047954)) + (((((f32)arg0->posnY) / 4) - D_80047958) * ((((f32)arg0->posnY) / 4) - D_80047958))) + (((((f32)arg0->posnZ) / 4) - D_8004795C) * ((((f32)arg0->posnZ) / 4) - D_8004795C)));
 			s16 temp_v0 = arg0->speed;
 			s32 temp_v1;
 			if (temp_v0 >= 0)
@@ -1691,7 +1691,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		temp_f14 = 0.1f;
 	}
 	{
-		f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+		f32 dist = sqrtf(((((((f32)arg0->posnX) / 4) - D_80047954) * ((((f32)arg0->posnX) / 4) - D_80047954)) + (((((f32)arg0->posnY) / 4) - D_80047958) * ((((f32)arg0->posnY) / 4) - D_80047958))) + (((((f32)arg0->posnZ) / 4) - D_8004795C) * ((((f32)arg0->posnZ) / 4) - D_8004795C)));
 		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->typeIndex]), D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId, dist, 0, temp_f14);
 	}
 }
@@ -1710,7 +1710,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		{
 			if (gameplayMode != GAMEPLAY_MODE_INSIDE)
 			{
-				func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4);
+				func_800056D0_62D0(D_80052B34->posnX, D_80052B34->posnZ);
 			}
 			arg1 = 0x96;
 			if (((f64)D_80052B34->speed) < 26.0)

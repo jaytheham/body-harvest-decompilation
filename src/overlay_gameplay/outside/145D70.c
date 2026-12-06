@@ -182,123 +182,123 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 			switch (arg1) {
 			case 1:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0x14B, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0x14B, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x2:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xAB, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xAB, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x3:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xDB, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xDB, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x6:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB3, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB3, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x7:
 				alien = &alienInstances[arg0];
-				pitch = (f32) (((f32) alien->unk2 / 1200.0f) * 0.68899999999999994582 * 0.80000000000000004441);
-				func_801371B8_146168(alien, 0x151, alien->unk0, alien->unk2, alien->unk4, pitch);
+				pitch = (f32) (((f32) alien->posnY / 1200.0f) * 0.68899999999999994582 * 0.80000000000000004441);
+				func_801371B8_146168(alien, 0x151, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x25:
 				alien = &alienInstances[arg0];
-				pitch = (f32) (((f32) alien->unk2 / 1200.0f) * 0.68899999999999994582 * 1.3999999999999999112);
-				func_801371B8_146168(alien, 0x151, alien->unk0, alien->unk2, alien->unk4, pitch);
+				pitch = (f32) (((f32) alien->posnY / 1200.0f) * 0.68899999999999994582 * 1.3999999999999999112);
+				func_801371B8_146168(alien, 0x151, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x275:
 				alien = &alienInstances[arg0];
-				pitch = (f32) (((f32) alien->unk2 / 1200.0f) * 0.48899999999999999023 * 0.80000000000000004441);
-				func_801371B8_146168(alien, 0x151, alien->unk0, alien->unk2, alien->unk4, pitch);
+				pitch = (f32) (((f32) alien->posnY / 1200.0f) * 0.48899999999999999023 * 0.80000000000000004441);
+				func_801371B8_146168(alien, 0x151, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x8:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xE6, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xE6, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x9:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xCC, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xCC, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0xA:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB0, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB0, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0xB:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(&alienInstances[arg0], (s16)(D_80140D2C_14FCDC % 2) + 0xAC, alien->unk0,
-					alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(&alienInstances[arg0], (s16)(D_80140D2C_14FCDC % 2) + 0xAC, alien->posnX,
+					alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0xC:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB4, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB4, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0xD:
 				alien = &alienInstances[arg0];
 				
-				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->unk0, alien->unk2,
-					alien->unk4, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.69999999999999995559));
+				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->posnX, alien->posnY,
+					alien->posnZ, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.69999999999999995559));
 				return;
 			case 0xE:
 				alien = &alienInstances[arg0];
 				
-				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->unk0, alien->unk2,
-					alien->unk4, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.55000000000000004441));
+				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->posnX, alien->posnY,
+					alien->posnZ, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.55000000000000004441));
 				return;
 			case 0xF:
 				alien = &alienInstances[arg0];
 				
-				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->unk0, alien->unk2,
-					alien->unk4, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.4000000000000000222));
+				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->posnX, alien->posnY,
+					alien->posnZ, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.4000000000000000222));
 				return;
 			case 0x10:
 				alien = &alienInstances[arg0];
 				
-				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->unk0, alien->unk2,
-					alien->unk4, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.2000000000000000111));
+				func_801371B8_146168(0, (s32)random % 4 + 0x104, alien->posnX, alien->posnY,
+					alien->posnZ, (f32) (((f32) ((s32)random % 100) / 1000.0) + 0.2000000000000000111));
 				return;
 			case 0x11:
 				alien = &alienInstances[arg0];
 				
-				func_801371B8_146168(0, 0x108, alien->unk0, alien->unk2, alien->unk4, (f32) (((f32) ((s32)random % 300) / 1000.0) + 0.5));
+				func_801371B8_146168(0, 0x108, alien->posnX, alien->posnY, alien->posnZ, (f32) (((f32) ((s32)random % 300) / 1000.0) + 0.5));
 				return;
 			case 0x15:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xF2, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0xF2, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x19:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0x152, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0x152, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x1A:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xDB, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xDB, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x1B:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x17F, alien->unk0, alien->unk2, alien->unk4,
+				func_801371B8_146168(alien, 0x17F, alien->posnX, alien->posnY, alien->posnZ,
 					0.60000002384185791016f);
 				return;
 			case 0x1C:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x1D, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0x1D, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x1D:
 				alien = &alienInstances[arg0];
-				pitch = (f32) (((f32) alien->unk2 / 952.0) * 0.75);
-				func_801371B8_146168(alien, 0xAE, alien->unk0, alien->unk2, alien->unk4, pitch);
+				pitch = (f32) (((f32) alien->posnY / 952.0) * 0.75);
+				func_801371B8_146168(alien, 0xAE, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x1E:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x10, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0x10, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x1F:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xB8, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0xB8, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x20:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, D_80140D2C_14FCDC % 3 + 0xEE, alien->unk0, alien->unk2,
-					alien->unk4);
+				func_80137130_1460E0(0, D_80140D2C_14FCDC % 3 + 0xEE, alien->posnX, alien->posnY,
+					alien->posnZ);
 				return;
 			case 0x21:
 				alien = &alienInstances[arg0];
@@ -306,7 +306,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 				return;
 			case 0x22:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xCC, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xCC, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			}
 			return;
@@ -316,28 +316,28 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 			switch (arg1) {
 			case 0x64:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB6, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB6, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x65:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xB5, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0xB5, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x66:
 				alien = &alienInstances[arg0];
-				pitch = (f32) (((f32) alien->unk2 / 952.0) * 0.75);
-				func_801371B8_146168(alien, 0xAE, alien->unk0, alien->unk2, alien->unk4, pitch);
+				pitch = (f32) (((f32) alien->posnY / 952.0) * 0.75);
+				func_801371B8_146168(alien, 0xAE, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x67:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB1, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB1, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x69:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0x7C, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0x7C, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x6A:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB2, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB2, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			default:
 				return;
@@ -351,46 +351,46 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 				return;
 			case 0xCB:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x36, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0x36, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0xCC:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xCC, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xCC, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0xCD:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB0, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB0, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0xCF:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0x8D, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0x8D, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0xD0:
 				alien = &alienInstances[arg0];
 				temp_v0 = func_80012778_13378(alien);
 				if (temp_v0 != 0) {
 					alien = &alienInstances[arg0];
-					pitch = (f32) (((f32) (((alien->unk4 - temp_v0->unk16) * (alien->unk4 - temp_v0->unk16)) + ((alien->unk0 - temp_v0->unk12) * (alien->unk0 - temp_v0->unk12))) * 7.499999999999999343e-05) + 0.10000000000000000555);
-					func_801371B8_146168(alien, 0x26, alien->unk0, alien->unk2, alien->unk4, pitch);
-					temp_v0->unk12 = alien->unk0;
-					temp_v0->unk14 = alien->unk2;
-					temp_v0->unk16 = alien->unk4;
+					pitch = (f32) (((f32) (((alien->posnZ - temp_v0->unk16) * (alien->posnZ - temp_v0->unk16)) + ((alien->posnX - temp_v0->unk12) * (alien->posnX - temp_v0->unk12))) * 7.499999999999999343e-05) + 0.10000000000000000555);
+					func_801371B8_146168(alien, 0x26, alien->posnX, alien->posnY, alien->posnZ, pitch);
+					temp_v0->unk12 = alien->posnX;
+					temp_v0->unk14 = alien->posnY;
+					temp_v0->unk16 = alien->posnZ;
 				} else {
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(alien, 0x26, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+					func_801371B8_146168(alien, 0x26, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				}
 				return;
 			case 0xD2:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xB9, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0xB9, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0xD5:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xB9, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0xB9, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0xD6:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB4, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB4, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			default:
 				return;
@@ -401,63 +401,63 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 			switch (arg1) {
 			case 0x12D:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xAF, alien->unk0, alien->unk2, alien->unk4, 0.10000000149011611938f);
+				func_801371B8_146168(alien, 0xAF, alien->posnX, alien->posnY, alien->posnZ, 0.10000000149011611938f);
 				return;
 			case 0x12E:
 				alien = &alienInstances[arg0];
 				pitch = (f32) ((f32)(0x12C - ((-alien->unk48 < alien->unk48) ? alien->unk48 : -alien->unk48) < 0 ? 0 : 0x12C - ((-alien->unk48 < alien->unk48) ? alien->unk48 : -alien->unk48)) * 0.18 / 300.0);
 				pitch += 0.10000000000000000555;
-				func_801371B8_146168(alien, 0xAF, alien->unk0, alien->unk2, alien->unk4, pitch);
+				func_801371B8_146168(alien, 0xAF, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x12F:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(alien, 0xB0, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(alien, 0xB0, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x130:
 				alien = &alienInstances[arg0];
-				pitch = (f32) (((f32) alien->unk2 / 1900.0f) * 0.5);
-				func_801371B8_146168(alien, 0x10, alien->unk0, alien->unk2, alien->unk4, pitch);
+				pitch = (f32) (((f32) alien->posnY / 1900.0f) * 0.5);
+				func_801371B8_146168(alien, 0x10, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			case 0x131:
 				alien = &alienInstances[arg0];
 				
-				func_801371B8_146168(0, 0xB1, alien->unk0, alien->unk2, alien->unk4, (f32) (((f32) ((s32)random % 300) / 1000.0) + 0.10000000000000000555));
+				func_801371B8_146168(0, 0xB1, alien->posnX, alien->posnY, alien->posnZ, (f32) (((f32) ((s32)random % 300) / 1000.0) + 0.10000000000000000555));
 				return;
 			case 0x134:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(0, 0x6A, alien->unk0, alien->unk2, alien->unk4, 0.3f);
+				func_801371B8_146168(0, 0x6A, alien->posnX, alien->posnY, alien->posnZ, 0.3f);
 				return;
 			case 0x135:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB2, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB2, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x136:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB3, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB3, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x138:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB4, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB4, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x139:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x10, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0x10, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x13A:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x7E, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0x7E, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x13B:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0x7F, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0x7F, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x13C:
 				alien = &alienInstances[arg0];
-				func_801371B8_146168(alien, 0xB7, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+				func_801371B8_146168(alien, 0xB7, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 				return;
 			case 0x13D:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB4, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB4, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			case 0x13E:
 			case 0x13F:
@@ -471,36 +471,36 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 				switch (arg1) {
 					case 0x191:
 						alien = &alienInstances[arg0];
-						func_801371B8_146168(alien, 0x10, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+						func_801371B8_146168(alien, 0x10, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 						return;
 					case 0x192:
 						alien = &alienInstances[arg0];
-						func_801371B8_146168(0, 0x8E, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+						func_801371B8_146168(0, 0x8E, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 						return;
 					case 0x193:
 						alien = &alienInstances[arg0];
-						pitch = (f32) (((f64) (f32) alien->unk2 / 952.0) * 0.75);
-						func_801371B8_146168(alien, 0xAE, alien->unk0, alien->unk2, alien->unk4, pitch);
+						pitch = (f32) (((f64) (f32) alien->posnY / 952.0) * 0.75);
+						func_801371B8_146168(alien, 0xAE, alien->posnX, alien->posnY, alien->posnZ, pitch);
 						return;
 					case 0x194:
 						alien = &alienInstances[arg0];
-						func_80137130_1460E0(0, 0xF3, alien->unk0, alien->unk2, alien->unk4);
+						func_80137130_1460E0(0, 0xF3, alien->posnX, alien->posnY, alien->posnZ);
 						return;
 					case 0x196:
 						alien = &alienInstances[arg0];
-						func_80137130_1460E0(0, 0xCC, alien->unk0, alien->unk2, alien->unk4);
+						func_80137130_1460E0(0, 0xCC, alien->posnX, alien->posnY, alien->posnZ);
 						return;
 					case 0x197:
 						alien = &alienInstances[arg0];
-						func_80137130_1460E0(0, 0xB2, alien->unk0, alien->unk2, alien->unk4);
+						func_80137130_1460E0(0, 0xB2, alien->posnX, alien->posnY, alien->posnZ);
 						return;
 					case 0x19B:
 						alien = &alienInstances[arg0];
-						func_801371B8_146168(alien, 0xAF, alien->unk0, alien->unk2, alien->unk4, -1.0f);
+						func_801371B8_146168(alien, 0xAF, alien->posnX, alien->posnY, alien->posnZ, -1.0f);
 						return;
 					case 0x19C:
 						alien = &alienInstances[arg0];
-						func_80137130_1460E0(0, 0x7D, alien->unk0, alien->unk2, alien->unk4);
+						func_80137130_1460E0(0, 0x7D, alien->posnX, alien->posnY, alien->posnZ);
 						return;
 					default:
 						return;
@@ -511,74 +511,74 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 			switch (arg1) {
 				case 0x1F4:
 				alien = &alienInstances[arg0];
-				func_80137130_1460E0(0, 0xB2, alien->unk0, alien->unk2, alien->unk4);
+				func_80137130_1460E0(0, 0xB2, alien->posnX, alien->posnY, alien->posnZ);
 				return;
 			
 				case 0x258:
 					alien = &alienInstances[arg0];
-					func_80137130_1460E0(0, 0x180, alien->unk0, alien->unk2, alien->unk4);
+					func_80137130_1460E0(0, 0x180, alien->posnX, alien->posnY, alien->posnZ);
 					return;
 				case 0x259:
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(0, 0xE8, alien->unk0, alien->unk2, alien->unk4, 0.5f);
-					func_80137130_1460E0(0, 0xB4, alien->unk0, alien->unk2, alien->unk4);
+					func_801371B8_146168(0, 0xE8, alien->posnX, alien->posnY, alien->posnZ, 0.5f);
+					func_80137130_1460E0(0, 0xB4, alien->posnX, alien->posnY, alien->posnZ);
 					return;
 				case 0x25A:
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(0, 0xE8, alien->unk0, alien->unk2, alien->unk4, 0.79000002145767211914f);
+					func_801371B8_146168(0, 0xE8, alien->posnX, alien->posnY, alien->posnZ, 0.79000002145767211914f);
 					return;
 				case 0x261:
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(alien, 0xB9, alien->unk0, alien->unk2, alien->unk4, 1.0f);
+					func_801371B8_146168(alien, 0xB9, alien->posnX, alien->posnY, alien->posnZ, 1.0f);
 					return;
 				case 0x262:
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(alien, 0x184, alien->unk0, alien->unk2, alien->unk4, 1.0f);
+					func_801371B8_146168(alien, 0x184, alien->posnX, alien->posnY, alien->posnZ, 1.0f);
 					return;
 				case 0x263:
 					alien = &alienInstances[arg0];
 					
-					func_801371B8_146168(0, 0x185, alien->unk0, alien->unk2, alien->unk4, (f32) (((f64) (f32) ((s32)random % 100) / 1000.0) + 0.25));
+					func_801371B8_146168(0, 0x185, alien->posnX, alien->posnY, alien->posnZ, (f32) (((f64) (f32) ((s32)random % 100) / 1000.0) + 0.25));
 					return;
 				case 0x274:
 					alien = &alienInstances[arg0];
 					
-					func_801371B8_146168(0, 0x185, alien->unk0, alien->unk2, alien->unk4, (f32) (((f64) (f32) ((s32)random % 100) / 1000.0) + 0.4000000000000000222));
+					func_801371B8_146168(0, 0x185, alien->posnX, alien->posnY, alien->posnZ, (f32) (((f64) (f32) ((s32)random % 100) / 1000.0) + 0.4000000000000000222));
 					return;
 				case 0x264:
 					alien = &alienInstances[arg0];
-					func_80137130_1460E0(0, 0x186, alien->unk0, alien->unk2, alien->unk4);
+					func_80137130_1460E0(0, 0x186, alien->posnX, alien->posnY, alien->posnZ);
 					return;
 				case 0x266:
 				case 0x267:
 				case 0x268:
 					alien = &alienInstances[arg0];
 					pitch = (f32) (((f32) alien->speed / 1280.0f) + 0.5);
-					func_801371B8_146168(alien, 0x187, alien->unk0, alien->unk2, alien->unk4, pitch);
+					func_801371B8_146168(alien, 0x187, alien->posnX, alien->posnY, alien->posnZ, pitch);
 					return;
 				case 0x26A:
 				case 0x26B:
 					alien = &alienInstances[arg0];
 					pitch = (f32) (((f64) ((f32) alien->speed / 1280.0f) * 0.69999999999999995559) + 0.10000000000000000555);
-					func_801371B8_146168(alien, 0x184, alien->unk0, alien->unk2, alien->unk4, pitch);
+					func_801371B8_146168(alien, 0x184, alien->posnX, alien->posnY, alien->posnZ, pitch);
 					return;
 				case 0x26C:
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(0, 0x185, alien->unk0, alien->unk2, alien->unk4, 0.25f);
+					func_801371B8_146168(0, 0x185, alien->posnX, alien->posnY, alien->posnZ, 0.25f);
 					return;
 				case 0x269:
 					alien = &alienInstances[arg0];
-					func_801371B8_146168(alien, 0x32, alien->unk0, alien->unk2, alien->unk4, 0.3f);
+					func_801371B8_146168(alien, 0x32, alien->posnX, alien->posnY, alien->posnZ, 0.3f);
 					return;
 								case 0x273:
 					alien = &alienInstances[arg0];
 					
-					func_801371B8_146168(0, 0xB0, alien->unk0, alien->unk2, alien->unk4, (f32) (((f64) (f32) ((s32)random % 150) / 1000.0) + 0.2000000000000000111));
+					func_801371B8_146168(0, 0xB0, alien->posnX, alien->posnY, alien->posnZ, (f32) (((f64) (f32) ((s32)random % 150) / 1000.0) + 0.2000000000000000111));
 					return;
 case 0x1FB:
 				alien = &alienInstances[arg0];
 				pitch = (f32) ((((f32) alien->speed / 1280.0f) * 1.6000000000000000888) + 0.2000000000000000111);
-				func_801371B8_146168(alien, 0x10, alien->unk0, alien->unk2, alien->unk4, pitch);
+				func_801371B8_146168(alien, 0x10, alien->posnX, alien->posnY, alien->posnZ, pitch);
 				return;
 			
 			default:

@@ -154,13 +154,13 @@ s16 func_800FA018_108FC8(VehicleInstance *arg0, s16 arg1, s32 arg2) {
 	type = &vehicleTypes[arg0->typeIndex];
 	xOff = (f32)(((f32)coss((u16)arg1) / 32768.0) * (f64)(arg2 >> 1));
 	zOff = (f32)(((f32)sins((u16)arg1) / 32768.0) * (f64)(arg2 >> 1));
-	func_800F9D60_108D10((s16)(s32)((f32)arg0[arg0->typeIndex * 0].unk0 - xOff), (s16)(s32)((f32)arg0[arg0->typeIndex * 0].unk4 - zOff), &h0, &temp, &h4);
-	func_800F9D60_108D10((s16)(s32)((f32)arg0[arg0->typeIndex * 0].unk0 + xOff), (s16)(s32)((f32)arg0[arg0->typeIndex * 0].unk4 + zOff), &h1, &temp, &h5);
+	func_800F9D60_108D10((s16)(s32)((f32)arg0[arg0->typeIndex * 0].posnX - xOff), (s16)(s32)((f32)arg0[arg0->typeIndex * 0].posnZ - zOff), &h0, &temp, &h4);
+	func_800F9D60_108D10((s16)(s32)((f32)arg0[arg0->typeIndex * 0].posnX + xOff), (s16)(s32)((f32)arg0[arg0->typeIndex * 0].posnZ + zOff), &h1, &temp, &h5);
 
 	xOff = (f32)(((f32)coss((u16)arg1) / 32768.0) * (f64)(arg2 >> 2));
 	zOff = (f32)(((f32)sins((u16)arg1) / 32768.0) * (f64)(arg2 >> 2));
-	func_800F9D60_108D10((s16)(s32)((f32)arg0[arg0->typeIndex * 0].unk0 - xOff), (s16)(s32)((f32)arg0[arg0->typeIndex * 0].unk4 - zOff), (s16 *)&h2, &temp, &h6);
-	func_800F9D60_108D10((s16)(s32)((f32)arg0->unk0 + xOff), (s16)(s32)((f32)arg0->unk4 + zOff), (s16 *)&h3, &temp, &h7);
+	func_800F9D60_108D10((s16)(s32)((f32)arg0[arg0->typeIndex * 0].posnX - xOff), (s16)(s32)((f32)arg0[arg0->typeIndex * 0].posnZ - zOff), (s16 *)&h2, &temp, &h6);
+	func_800F9D60_108D10((s16)(s32)((f32)arg0->posnX + xOff), (s16)(s32)((f32)arg0->posnZ + zOff), (s16 *)&h3, &temp, &h7);
 
 	if (!(type->typeFlags & 0x100)) {
 		if (waterLevel >= h0) {
@@ -212,11 +212,11 @@ s32 func_800FA40C_1093BC(VehicleInstance *vehicle, s16 angle, s32 distance) {
 	type = &vehicleTypes[vehicle->typeIndex];
 	xOffset = (f32)(((f64)(f32)coss((u16)angle) / 32768.0) * (f64)(distance >> 1));
 	zOffset = (f32)(((f64)(f32)sins((u16)angle) / 32768.0) * (f64)(distance >> 1));
-	height0 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)vehicle->unk0 - xOffset), (s16)(s32)((f32)vehicle->unk4 - zOffset)) >> 8);
-	height1 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)vehicle->unk0 + xOffset), (s16)(s32)((f32)vehicle->unk4 + zOffset)) >> 8);
+	height0 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)vehicle->posnX - xOffset), (s16)(s32)((f32)vehicle->posnZ - zOffset)) >> 8);
+	height1 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)vehicle->posnX + xOffset), (s16)(s32)((f32)vehicle->posnZ + zOffset)) >> 8);
 	if ((vehicle == D_80052B34) && (D_80159320 & 0x400)) {
-		func_800F9CB0_108C60((s16)(s32)((f32)vehicle->unk0 - xOffset), &height0, (s16)(s32)((f32)vehicle->unk4 - zOffset));
-		func_800F9CB0_108C60((s16)(s32)((f32)vehicle->unk0 + xOffset), &height1, (s16)(s32)((f32)vehicle->unk4 + zOffset));
+		func_800F9CB0_108C60((s16)(s32)((f32)vehicle->posnX - xOffset), &height0, (s16)(s32)((f32)vehicle->posnZ - zOffset));
+		func_800F9CB0_108C60((s16)(s32)((f32)vehicle->posnX + xOffset), &height1, (s16)(s32)((f32)vehicle->posnZ + zOffset));
 	}
 	if (!(type->typeFlags & 0x100)) {
 		if (waterLevel >= height0) {
@@ -252,8 +252,8 @@ s16 func_800FA7F0_1097A0(VehicleInstance *arg0, s16 arg1, s32 arg2) {
 	type = &vehicleTypes[arg0->typeIndex];
 	xOff = (f32)(((f64)(f32)coss((u16)arg1) / 32768.0) * (f64)(arg2 >> 1));
 	zOff = (f32)(((f64)(f32)sins((u16)arg1) / 32768.0) * (f64)(arg2 >> 1));
-	h1 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)arg0->unk0 - (xOff * (f32)2.0)), (s16)(s32)((f32)arg0->unk4 - (zOff * (f32)2.0))) >> 8);
-	h2 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)arg0->unk0 + xOff), (s16)(s32)((f32)arg0->unk4 + zOff)) >> 8);
+	h1 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)arg0->posnX - (xOff * (f32)2.0)), (s16)(s32)((f32)arg0->posnZ - (zOff * (f32)2.0))) >> 8);
+	h2 = (s16)(func_800B85CC_C757C((s16)(s32)((f32)arg0->posnX + xOff), (s16)(s32)((f32)arg0->posnZ + zOff)) >> 8);
 
 	if (!(type->typeFlags & 0x100)) {
 		if (waterLevel >= h1) {
@@ -337,7 +337,7 @@ void func_800FAC90_109C40(void) {
 
 	var_s0 = vehicleInstances, end = (VehicleInstance *)&D_80050AD0;
 	do {
-		if (IsPositionOutsideCurrentStageShieldWall(var_s0->unk0, var_s0->unk4, 0) != 0) {
+		if (IsPositionOutsideCurrentStageShieldWall(var_s0->posnX, var_s0->posnZ, 0) != 0) {
 			var_s0->flags = var_s0->flags & ~VEHICLE_FLAG_INSIDE_PLAY_BOUNDS;
 		} else {
 			var_s0->flags = var_s0->flags | VEHICLE_FLAG_INSIDE_PLAY_BOUNDS;
@@ -377,9 +377,9 @@ s16 func_800FAE60_109E10(VehicleInstance *arg0) {
 
 void func_800FAE84_109E34(VehicleInstance *arg0) {
 	VehicleType *type = &vehicleTypes[arg0->typeIndex];
-	arg0->unk0 = 0;
-	arg0->unk2 = 0;
-	arg0->unk4 = 0;
+	arg0->posnX = 0;
+	arg0->posnY = 0;
+	arg0->posnZ = 0;
 	arg0->direction = 0;
 	arg0->elevation = 0;
 	arg0->speed = 0;
@@ -484,13 +484,13 @@ void func_800FB238_10A1E8(VehicleInstance *arg0, s32 arg1, s32 arg2, s32 arg3) {
 	}
 
 	if (((now - last) >= 0xD) && ((f64)arg0->forwardSpeed > 20.0)) {
-		func_801371B8_146168(0, 0xD6, arg0->unk0, arg0->unk2, arg0->unk4, -1.0f);
+		func_801371B8_146168(0, 0xD6, arg0->posnX, arg0->posnY, arg0->posnZ, -1.0f);
 		now = D_80052A8C;
 		D_80159258 = now;
 	}
 
 	if (((now - D_8015925C) >= 7) && ((f64)arg0->forwardSpeed > 20.0)) {
-		func_800E0E9C_EFE4C(arg0->unk0, arg0->unk4, (u16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+		func_800E0E9C_EFE4C(arg0->posnX, arg0->posnZ, (u16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
 		D_8015925C = D_80052A8C;
 	}
 }
@@ -502,26 +502,26 @@ void func_800FB3A0_10A350(VehicleInstance *arg0, f32 arg1) {
 
 void func_800FB3C4_10A374(VehicleInstance *arg0, f32 arg1) {
 	arg0->unk4C = arg0->unk4C + arg1;
-	arg0->unk0 = (s16)(s32)arg0->unk4C;
+	arg0->posnX = (s16)(s32)arg0->unk4C;
 }
 
 void func_800FB3E8_10A398(VehicleInstance *arg0, f32 arg1) {
 	arg0->unk50 = arg0->unk50 + arg1;
-	arg0->unk2 = (s16)(s32)arg0->unk50;
+	arg0->posnY = (s16)(s32)arg0->unk50;
 }
 
 void func_800FB40C_10A3BC(VehicleInstance *arg0, f32 arg1) {
 	arg0->unk54 = arg0->unk54 + arg1;
-	arg0->unk4 = (s16)(s32)arg0->unk54;
+	arg0->posnZ = (s16)(s32)arg0->unk54;
 }
 
 void func_800FB430_10A3E0(VehicleInstance *arg0, f32 arg1) { arg0->forwardSpeed = arg1; arg0->speed = (s16)(s32)arg1; }
 
-void func_800FB44C_10A3FC(VehicleInstance *arg0, f32 arg1) { arg0->unk4C = arg1; arg0->unk0 = (s16)(s32)arg1; }
+void func_800FB44C_10A3FC(VehicleInstance *arg0, f32 arg1) { arg0->unk4C = arg1; arg0->posnX = (s16)(s32)arg1; }
 
-void func_800FB468_10A418(VehicleInstance *arg0, f32 arg1) { arg0->unk50 = arg1; arg0->unk2 = (s16)(s32)arg1; }
+void func_800FB468_10A418(VehicleInstance *arg0, f32 arg1) { arg0->unk50 = arg1; arg0->posnY = (s16)(s32)arg1; }
 
-void func_800FB484_10A434(VehicleInstance *arg0, f32 arg1) { arg0->unk54 = arg1; arg0->unk4 = (s16)(s32)arg1; }
+void func_800FB484_10A434(VehicleInstance *arg0, f32 arg1) { arg0->unk54 = arg1; arg0->posnZ = (s16)(s32)arg1; }
 
 void func_800FB4A0_10A450(s16 arg0, s16 arg1, s16 arg2) {
 	s32 index;
@@ -674,8 +674,8 @@ void func_800FB504_10A4B4(void)
 				if (!(scanAlien->flags & 0x00100000) && !(scanAlien->flags & 0x00400000) &&
 					(scanAlien->typeIndex != 0) && (scanAlien->typeIndex != 1))
 				{
-					nextX = (worldX - scanAlien->unk0) >> 1;
-					nextZ = (worldZ - scanAlien->unk4) >> 1;
+					nextX = (worldX - scanAlien->posnX) >> 1;
+					nextZ = (worldZ - scanAlien->posnZ) >> 1;
 					if ((u32)((nextX * nextX) + (nextZ * nextZ)) < 0x3C8000)
 					{
 						cosVal = func_80003824_4424((f32)nextX, (f32)nextZ);
@@ -712,8 +712,8 @@ void func_800FB504_10A4B4(void)
 	targetAlien = D_80158FEC;
 	if (targetAlien != NULL)
 	{
-		nextX = (worldX - targetAlien->unk0) >> 1;
-		nextZ = (worldZ - targetAlien->unk4) >> 1;
+		nextX = (worldX - targetAlien->posnX) >> 1;
+		nextZ = (worldZ - targetAlien->posnZ) >> 1;
 		targetDist = (s32)sqrtf((f32)((nextX * nextX) + (nextZ * nextZ)));
 	}
 
@@ -726,7 +726,7 @@ void func_800FB504_10A4B4(void)
 		targetAlien = D_80158FEC;
 		if (targetAlien != NULL)
 		{
-			diff = func_80003824_4424((f32)targetDist, (f32)((targetAlien->unk2 - worldY) >> 1));
+			diff = func_80003824_4424((f32)targetDist, (f32)((targetAlien->posnY - worldY) >> 1));
 			work.player = D_80052B34;
 			yaw = diff;
 		}
@@ -932,9 +932,9 @@ s32 func_800FC1CC_10B17C(void) {
 
 			if (vehicle->typeIndex != 0x12) {
 				if (vehicle != D_80052B34) {
-					s32 x = (D_80052B34->unk0 - vehicle->unk0) >> 4;
-					s32 y = (D_80052B34->unk2 - vehicle->unk2) >> 4;
-					s32 z = (D_80052B34->unk4 - vehicle->unk4) >> 4;
+					s32 x = (D_80052B34->posnX - vehicle->posnX) >> 4;
+					s32 y = (D_80052B34->posnY - vehicle->posnY) >> 4;
+					s32 z = (D_80052B34->posnZ - vehicle->posnZ) >> 4;
 					s32 dist = (x * x) + (y * y) + (z * z);
 
 					if (dist < bestDist) {
@@ -959,9 +959,9 @@ s32 func_800FC1CC_10B17C(void) {
 	while (i--) {
 		UnkF9230Func80102FA4Point *point = &D_801593F0[i];
 
-		point->pos.x = playerVehicle->unk0;
-		point->pos.y = playerVehicle->unk2;
-		point->pos.z = playerVehicle->unk4;
+		point->pos.x = playerVehicle->posnX;
+		point->pos.y = playerVehicle->posnY;
+		point->pos.z = playerVehicle->posnZ;
 		point->vel.x = 0.0f;
 		point->vel.y = 0.0f;
 		point->vel.z = 0.0f;
@@ -1210,7 +1210,7 @@ void func_800FCA5C_10BA0C(void) {
 		func_800FAE84_109E34(vehicle);
 		func_800FB44C_10A3FC(vehicle, (spawn->unk0 << 8) + 0x80);
 		func_800FB484_10A434(vehicle, (spawn->unk2 << 8) + 0x80);
-		buildingIndex = func_8011E6FC_12D6AC(vehicle->unk0, vehicle->unk4, &groundY);
+		buildingIndex = func_8011E6FC_12D6AC(vehicle->posnX, vehicle->posnZ, &groundY);
 		func_800FB468_10A418(vehicle, groundY);
 		if (buildingIndex != -1) {
 			vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
@@ -1425,17 +1425,17 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 	}
 
 	if ((D_80052B34->typeIndex != 0) && (D_80052B34->fuel == 0) && ((currentLevel != LEVEL_JAVA) || (D_80052B34->typeIndex != 1))) {
-		func_801371B8_146168(0, 0x37, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
+		func_801371B8_146168(0, 0x37, D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, -1.0f);
 	} else {
-		func_801371B8_146168(0, type->unk68, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
+		func_801371B8_146168(0, type->unk68, D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, -1.0f);
 	}
 
 	D_801591D8 = 0;
 	D_801591D6 = 0;
-	D_8004DCAC = (f32)D_80052B34->unk0;
-	D_8004DCB0 = (f32)D_80052B34->unk4;
-	D_8004DCB4 = (f32)D_80052B34->unk0;
-	D_8004DCB8 = (f32)D_80052B34->unk4;
+	D_8004DCAC = (f32)D_80052B34->posnX;
+	D_8004DCB0 = (f32)D_80052B34->posnZ;
+	D_8004DCB4 = (f32)D_80052B34->posnX;
+	D_8004DCB8 = (f32)D_80052B34->posnZ;
 }
 
 void func_800FD858_10C808(s16 arg0) {
@@ -1468,7 +1468,7 @@ void func_800FD858_10C808(s16 arg0) {
 	vehicle->hitPoints = vehicleTypes[vehicle->typeIndex].hitPoints;
 	func_800FB44C_10A3FC(vehicle, (spawnData->unk0 << 8) + 0x80);
 	func_800FB484_10A434(vehicle, (spawnData->unk2 << 8) + 0x80);
-	buildingIndex = func_8011E6FC_12D6AC(vehicle->unk0, vehicle->unk4, &yRotation);
+	buildingIndex = func_8011E6FC_12D6AC(vehicle->posnX, vehicle->posnZ, &yRotation);
 	func_800FB468_10A418(vehicle, yRotation);
 	if (buildingIndex != -1) {
 		vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
@@ -1488,10 +1488,10 @@ void func_800FDB00_10CAB0(void) {
 }
 
 void func_800FDB58_10CB08(VehicleInstance *arg0) {
-	func_80124170_133120(arg0->unk0, arg0->unk2, arg0->unk4, 0x1D4C0, 0xDAC, arg0);
+	func_80124170_133120(arg0->posnX, arg0->posnY, arg0->posnZ, 0x1D4C0, 0xDAC, arg0);
 	func_800FDD8C_10CD3C(arg0);
-	CreateNukeEffect(arg0->unk0, arg0->unk2, arg0->unk4, 5);
-	func_800B8F30_C7EE0((s16)(arg0->unk0 >> 8), (s16)(arg0->unk4 >> 8), 0);
+	CreateNukeEffect(arg0->posnX, arg0->posnY, arg0->posnZ, 5);
+	func_800B8F30_C7EE0((s16)(arg0->posnX >> 8), (s16)(arg0->posnZ >> 8), 0);
 	func_800072CC_7ECC(0x1C);
 	if (!(vehicleInstances[D_80159316].flags & 0x8000)) {
 		func_80006DAC_79AC(0x50, 0);
@@ -1663,7 +1663,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 		{
 			player->flags |= VEHICLE_FLAG_UNDER_BUILDING;
 		}
-		func_800FB468_10A418(player, (f32)vehicle->unk2);
+		func_800FB468_10A418(player, (f32)vehicle->posnY);
 		yaw = vehicle->unk6 + 0x4000;
 		halfTypeUnk36 += 0x24;
 		halfTypeUnk34 += 0x24;
@@ -1713,32 +1713,32 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 					s3 = (s16)((s32)(((((f64)((f32)sins((u32)scanAngle.unsignedValue))) / 32768.0) * ((f64)halfTypeUnk36)) * scale));
 					if (scanIndex == 8)
 					{
-						func_800FB44C_10A3FC(player, (f32)vehicle->unk0);
-						func_800FB484_10A434(player, (f32)vehicle->unk4);
+						func_800FB44C_10A3FC(player, (f32)vehicle->posnX);
+						func_800FB484_10A434(player, (f32)vehicle->posnZ);
 					}
 					else
 					{
 						s1 = coss((u32)yaw);
-						func_800FB44C_10A3FC(player, (f32)((((f64)vehicle->unk0) + ((((f64)((f32)s1)) / 32768.0) * ((f64)offset))) - ((((f64)((f32)sins((u32)yaw))) / 32768.0) * ((f64)s3))));
+						func_800FB44C_10A3FC(player, (f32)((((f64)vehicle->posnX) + ((((f64)((f32)s1)) / 32768.0) * ((f64)offset))) - ((((f64)((f32)sins((u32)yaw))) / 32768.0) * ((f64)s3))));
 						s1 = sins((u32)yaw);
-						func_800FB484_10A434(player, (f32)(((((f64)((f32)coss((u32)yaw))) / 32768.0) * ((f64)s3)) + (((f64)vehicle->unk4) + ((((f64)((f32)s1)) / 32768.0) * ((f64)offset)))));
+						func_800FB484_10A434(player, (f32)(((((f64)((f32)coss((u32)yaw))) / 32768.0) * ((f64)s3)) + (((f64)vehicle->posnZ) + ((((f64)((f32)s1)) / 32768.0) * ((f64)offset)))));
 					}
 					func_80115604_1245B4(player);
-					temp = func_800F9D60_108D10(player->unk0, player->unk4, &lockY, &lockZ, &lockX);
-					if (((waterLevel - 0x24) >= lockX) && ((waterLevel - 0x24) < player->unk2))
+					temp = func_800F9D60_108D10(player->posnX, player->posnZ, &lockY, &lockZ, &lockX);
+					if (((waterLevel - 0x24) >= lockX) && ((waterLevel - 0x24) < player->posnY))
 					{
 						hitAdjusted = 1;
 						func_800FB3E8_10A398(player, -36.0f);
 					}
-					if ((func_80110FB4_11FF64(player, 1) == 0) && (player->unk2 >= lockY))
+					if ((func_80110FB4_11FF64(player, 1) == 0) && (player->posnY >= lockY))
 					{
 						s16 allowed = 1;
-						if ((((arg1 == 0) && ((lockX + 0x64) < player->unk2)) && ((waterLevel + 0x64) < player->unk2)) && (stepCount < maxStepCount))
+						if ((((arg1 == 0) && ((lockX + 0x64) < player->posnY)) && ((waterLevel + 0x64) < player->posnY)) && (stepCount < maxStepCount))
 						{
 							stepCount++;
 							allowed = 0;
 						}
-						else if (((arg1 == 0) && (player->unk2 < (lockX - 0x32))) && (lockZ < (vehicleTypes[0].height + player->unk2)))
+						else if (((arg1 == 0) && (player->posnY < (lockX - 0x32))) && (lockZ < (vehicleTypes[0].height + player->posnY)))
 						{
 							allowed = 0;
 						}
@@ -1747,7 +1747,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 							s0 = 0x95;
 							do
 							{
-								if ((D_80259D90[s0].unk0 >= 0xE) && (func_8010EF40_11DEF0((f32)D_80259D90[s0].unk10, (f32)D_80259D90[s0].unk14, (f32)D_80259D90[s0].unk30, (f32)D_80259D90[s0].unk34, (f32)vehicle->unk0, (f32)vehicle->unk4, (f32)player->unk0, (f32)player->unk4, &tmpA, &tmpB) != 0))
+								if ((D_80259D90[s0].unk0 >= 0xE) && (func_8010EF40_11DEF0((f32)D_80259D90[s0].unk10, (f32)D_80259D90[s0].unk14, (f32)D_80259D90[s0].unk30, (f32)D_80259D90[s0].unk34, (f32)vehicle->posnX, (f32)vehicle->posnZ, (f32)player->posnX, (f32)player->posnZ, &tmpA, &tmpB) != 0))
 								{
 									allowed = 0;
 									break;
@@ -1757,12 +1757,12 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 						if (allowed != 0)
 						{
 							foundSpot = 1;
-							if ((vehicleTypes[0].height + player->unk2) < lockZ)
+							if ((vehicleTypes[0].height + player->posnY) < lockZ)
 							{
 								player->flags |= VEHICLE_FLAG_UNDER_BUILDING;
-								if (player->unk2 < lockY)
+								if (player->posnY < lockY)
 								{
-									player->unk2 = lockY;
+									player->posnY = lockY;
 								}
 							}
 							else
@@ -1771,20 +1771,20 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 								{
 									player->flags |= VEHICLE_FLAG_ON_BUILDING;
 								}
-								if (player->unk2 < lockX)
+								if (player->posnY < lockX)
 								{
 
-									player->unk2 = lockX;
+									player->posnY = lockX;
 								}
 							}
 							if (arg1 == 0)
 							{
-								s0 = player->unk0;
-								s1 = player->unk2;
-								temp = player->unk4;
-								func_800FB44C_10A3FC(player, (f32)vehicle->unk0);
-								func_800FB468_10A418(player, (f32)vehicle->unk2);
-								func_800FB484_10A434(player, (f32)vehicle->unk4);
+								s0 = player->posnX;
+								s1 = player->posnY;
+								temp = player->posnZ;
+								func_800FB44C_10A3FC(player, (f32)vehicle->posnX);
+								func_800FB468_10A418(player, (f32)vehicle->posnY);
+								func_800FB484_10A434(player, (f32)vehicle->posnZ);
 								D_80159300 = 0x18;
 								func_800EA434_F93E4();
 								func_800EBD9C_FAD4C(s0, s1, temp);
@@ -1810,7 +1810,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 			}
 			if (foundSpot == 0)
 			{
-				func_800FB468_10A418(player, (f32)(player->unk2 + 0x14));
+				func_800FB468_10A418(player, (f32)(player->posnY + 0x14));
 			}
 		} while (foundSpot == 0);
 		if (arg1 != 0)
@@ -1832,7 +1832,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 			D_80052B2C->vehicle = vehicleInstances;
 		}
 		func_800FD4D4_10C484(type);
-		func_801371B8_146168(D_80052B34, type->unk6A, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -1.0f);
+		func_801371B8_146168(D_80052B34, type->unk6A, D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, -1.0f);
 		if (D_8004816A >= ((u8)D_800314C4))
 		{
 			func_80123AC4_132A74(D_80052B34);
@@ -1943,12 +1943,12 @@ void func_800FEDBC_10DD6C(s32 arg0) {
 			tempCos = (f32)-((f32)coss((u16)(D_80052B34->direction + 0x4000)) / 32768.0);
 			dirX = (s32)(tempSin * 127.0f);
 
-			CreateSpurtEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, dirX, 0x50,
+			CreateSpurtEffect(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, dirX, 0x50,
 				(s32)(tempCos * 127.0f), 0x78, 6, 4, 0x64, 0, 0xFF, 0, 0xFF);
 
 			if (D_80159320 & 0x02000000) {
 				D_80159320 &= ~0x02000000;
-				CreateSpurtEffect(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, dirX, 0x50,
+				CreateSpurtEffect(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, dirX, 0x50,
 					(s32)(tempCos * 127.0f), 0x78, 6, 0x14, 0x64, 0, 0xFF, 0, 0xFF);
 			}
 
@@ -2197,15 +2197,15 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-	D_80052B40.unk0 = arg0->unk0;
-	D_80052B40.unk2 = arg0->unk2;
-	D_80052B40.unk4 = arg0->unk4;
+	D_80052B40.unk0 = arg0->posnX;
+	D_80052B40.unk2 = arg0->posnY;
+	D_80052B40.unk4 = arg0->posnZ;
 
 	D_80052B48.unk0 = (s16)(0x4000 - arg0->unk6);
 	D_80052B48.unk2 = (s16)-arg0->unk8;
 	D_80052B48.unk4 = arg0->unkA;
 
-	if ((waterLevel == arg0->unk2) && !(typePtr->typeFlags & 0x100)) {
+	if ((waterLevel == arg0->posnY) && !(typePtr->typeFlags & 0x100)) {
 		D_80052B48.unk2 = (s16)(s32)(((f32)sins(((s16)D_80052A8C & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk2;
 		D_80052B48.unk4 = (s16)(s32)(((f32)coss(((s16)D_80052A8C & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk4;
 	}
@@ -2215,7 +2215,7 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 	}
 
 	if ((arg0->typeIndex == 2) && (currentLevel == LEVEL_AMERICA)) {
-		yOffset = arg0->unk2 - waterLevel;
+		yOffset = arg0->posnY - waterLevel;
 		if (yOffset >= 0x19) {
 			yOffset = 0x18;
 		}
@@ -2427,19 +2427,19 @@ void DisplayVehicles(s32 arg0) {
 	if ((currentLevel == LEVEL_JAVA) && (arg0 == 0)) {
 		vehicle = func_80109960_118910();
 
-		func_8012D700_13C6B0(2, 0x7FFF, vehicle->unk0 + 0xB, vehicle->unk2 + 0x39, vehicle->unk4, 0, 0, 0, 0x5D,
+		func_8012D700_13C6B0(2, 0x7FFF, vehicle->posnX + 0xB, vehicle->posnY + 0x39, vehicle->posnZ, 0, 0, 0, 0x5D,
 			D_8013FD74_14ED24, 0x19, &func_80100638_10F5E8, &func_8012E1F8_13D1A8);
-		func_8012D700_13C6B0(7, 0x7FFE, vehicle->unk0 + 0x67, vehicle->unk2 + 0x69, vehicle->unk4, 0, 0, 0, 0x15,
+		func_8012D700_13C6B0(7, 0x7FFE, vehicle->posnX + 0x67, vehicle->posnY + 0x69, vehicle->posnZ, 0, 0, 0, 0x15,
 			0x89, 0x3F, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFD, vehicle->unk0 - 0x4F, vehicle->unk2 + 0x69, vehicle->unk4, 0, 0, 0, 0x15,
+		func_8012D700_13C6B0(7, 0x7FFD, vehicle->posnX - 0x4F, vehicle->posnY + 0x69, vehicle->posnZ, 0, 0, 0, 0x15,
 			0x89, 0x3F, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFC, vehicle->unk0 + 0x47, vehicle->unk2 + 0x69, vehicle->unk4 + 0x95, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FFC, vehicle->posnX + 0x47, vehicle->posnY + 0x69, vehicle->posnZ + 0x95, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFB, vehicle->unk0 - 0x32, vehicle->unk2 + 0x69, vehicle->unk4 + 0x95, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FFB, vehicle->posnX - 0x32, vehicle->posnY + 0x69, vehicle->posnZ + 0x95, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFA, vehicle->unk0 + 0x47, vehicle->unk2 + 0x69, vehicle->unk4 - 0x98, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FFA, vehicle->posnX + 0x47, vehicle->posnY + 0x69, vehicle->posnZ - 0x98, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FF9, vehicle->unk0 - 0x32, vehicle->unk2 + 0x69, vehicle->unk4 - 0x98, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FF9, vehicle->posnX - 0x32, vehicle->posnY + 0x69, vehicle->posnZ - 0x98, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
 	}
 
@@ -2462,14 +2462,14 @@ void DisplayVehicles(s32 arg0) {
 			}
 
 			if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0x11)) {
-				D_80158B90[D_801593EA].unk0 = vehicle->unk0;
-				D_80158B90[D_801593EA].unk4 = vehicle->unk4;
-				D_80158B90[D_801593EA].unk2 = func_800F9D24_108CD4(vehicle->unk0, vehicle->unk4);
-				D_80158B90[D_801593EA].unk6 = vehicle->unk2;
+				D_80158B90[D_801593EA].unk0 = vehicle->posnX;
+				D_80158B90[D_801593EA].unk4 = vehicle->posnZ;
+				D_80158B90[D_801593EA].unk2 = func_800F9D24_108CD4(vehicle->posnX, vehicle->posnZ);
+				D_80158B90[D_801593EA].unk6 = vehicle->posnY;
 
-				vertexCursor->v.ob[0] = vehicle->unk0;
+				vertexCursor->v.ob[0] = vehicle->posnX;
 				vertexCursor->v.ob[1] = D_80158B90[D_801593EA].unk2;
-				vertexCursor->v.ob[2] = vehicle->unk4;
+				vertexCursor->v.ob[2] = vehicle->posnZ;
 				vertexCursor->v.flag = 0;
 				vertexCursor->v.tc[0] = 0;
 				vertexCursor->v.tc[1] = 0;
@@ -2478,9 +2478,9 @@ void DisplayVehicles(s32 arg0) {
 				vertexCursor->v.cn[2] = 0x3C;
 				vertexCursor->v.cn[3] = 0xFF;
 
-				vertexCursor[1].v.ob[0] = vehicle->unk0;
-				vertexCursor[1].v.ob[1] = vehicle->unk2;
-				vertexCursor[1].v.ob[2] = vehicle->unk4;
+				vertexCursor[1].v.ob[0] = vehicle->posnX;
+				vertexCursor[1].v.ob[1] = vehicle->posnY;
+				vertexCursor[1].v.ob[2] = vehicle->posnZ;
 				vertexCursor[1].v.flag = 0;
 				vertexCursor[1].v.tc[0] = 0;
 				vertexCursor[1].v.tc[1] = 0;
@@ -2498,10 +2498,10 @@ void DisplayVehicles(s32 arg0) {
 				D_801593EA++;
 			}
 
-			if ((vehicle->unk0 < (D_801493B0 - 0x200)) || ((D_801493AC + 0x200) < vehicle->unk0)) {
+			if ((vehicle->posnX < (D_801493B0 - 0x200)) || ((D_801493AC + 0x200) < vehicle->posnX)) {
 				continue;
 			}
-			if ((vehicle->unk4 < (D_801493B8 - 0x200)) || ((D_801493B4 + 0x200) < vehicle->unk4)) {
+			if ((vehicle->posnZ < (D_801493B8 - 0x200)) || ((D_801493B4 + 0x200) < vehicle->posnZ)) {
 				continue;
 			}
 
@@ -2510,7 +2510,7 @@ void DisplayVehicles(s32 arg0) {
 
 			if (arg0) {}
 
-			if ((func_800B93AC_C835C(vehicle->unk0, vehicle->unk4, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0,
+			if ((func_800B93AC_C835C(vehicle->posnX, vehicle->posnZ, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0,
 				D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0)) {
 				continue;
 			}
@@ -2791,19 +2791,19 @@ void DisplayDeadVehicles(void) {
 		}
 
 		type = &vehicleTypes[vehicle->typeIndex];
-		if (vehicle->unk0 < (D_801493B0 - 0x200)) {
+		if (vehicle->posnX < (D_801493B0 - 0x200)) {
 			continue;
 		}
-		if ((D_801493AC + 0x200) < vehicle->unk0) {
+		if ((D_801493AC + 0x200) < vehicle->posnX) {
 			continue;
 		}
-		if (vehicle->unk4 < (D_801493B8 - 0x200)) {
+		if (vehicle->posnZ < (D_801493B8 - 0x200)) {
 			continue;
 		}
-		if ((D_801493B4 + 0x200) < vehicle->unk4) {
+		if ((D_801493B4 + 0x200) < vehicle->posnZ) {
 			continue;
 		}
-		if (func_800B93AC_C835C(vehicle->unk0, vehicle->unk4, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0) {
+		if (func_800B93AC_C835C(vehicle->posnX, vehicle->posnZ, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0) {
 			continue;
 		}
 		if (vehicle->unk1E >= 0x81) {
@@ -3256,11 +3256,11 @@ void func_80103308_1122B8(VehicleInstance *arg0, VehicleInstance *arg1)
 	f32 oldZ;
 	half = 0.5;
 	damping = 0.9;
-	keepGoing = arg0->unk0;
+	keepGoing = arg0->posnX;
 	midX = (f32)(keepGoing - ((((f32)keepGoing) - D_801593F0[10].pos.x) * 0.5));
-	fence = arg0->unk2;
+	fence = arg0->posnY;
 	midY = (f32)(fence - ((((f32)fence) - D_801593F0[10].pos.y) * 0.5));
-	endpointZ = arg0->unk4;
+	endpointZ = arg0->posnZ;
 	midZ = (f32)(endpointZ - ((((f32)endpointZ) - D_801593F0[10].pos.z) * 0.5));
 	unused = arg1->unk6;
 	fence = (s32)D_80159420;
@@ -3268,9 +3268,9 @@ void func_80103308_1122B8(VehicleInstance *arg0, VehicleInstance *arg1)
 	D_801593F0[11].vel.y = (f32)(((midY - D_801593F0[11].pos.y) + (D_801593F0[11].vel.y * damping)) - 4);
 	D_801593F0[11].vel.z = (f32)((midZ - D_801593F0[11].pos.z) + (D_801593F0[11].vel.z * damping));
 	endpointZ = (s32)&D_801593F0[10];
-	D_801593F0[11].pos.x = (f32)arg0->unk0;
-	D_801593F0[11].pos.y = (f32)(arg0->unk2 + 0x26);
-	D_801593F0[11].pos.z = (f32)arg0->unk4;
+	D_801593F0[11].pos.x = (f32)arg0->posnX;
+	D_801593F0[11].pos.y = (f32)(arg0->posnY + 0x26);
+	D_801593F0[11].pos.z = (f32)arg0->posnZ;
 
 	/* Load the spring coefficient before the carried coordinates. */
 	if (1) {}
@@ -3330,15 +3330,15 @@ void func_80103308_1122B8(VehicleInstance *arg0, VehicleInstance *arg1)
 	lastX = oldX;
 	if (lastX < lastZ) {}
 
-	lastX = (f32)(oldX - ((oldX - ((f32)arg1->unk0)) * half));
-	lastY = (f32)(oldY - ((oldY - ((f32)arg1->unk2)) * half));
-	lastZ = (f32)(oldZ - ((oldZ - ((f32)arg1->unk4)) * half));
+	lastX = (f32)(oldX - ((oldX - ((f32)arg1->posnX)) * half));
+	lastY = (f32)(oldY - ((oldY - ((f32)arg1->posnY)) * half));
+	lastZ = (f32)(oldZ - ((oldZ - ((f32)arg1->posnZ)) * half));
 	point->vel.x = (f32)((lastX - point->pos.x) + (D_801593F0[0].vel.x * damping));
 	point->vel.y = (f32)(((lastY - point->pos.y) + (D_801593F0[0].vel.y * damping)) - 4);
 	point->vel.z = (f32)((lastZ - point->pos.z) + (D_801593F0[0].vel.z * damping));
-	D_801593F0[0].pos.x = (f32)arg1->unk0;
-	D_801593F0[0].pos.y = (f32)(vehicleTypes[arg1->typeIndex].height + arg1->unk2);
-	D_801593F0[0].pos.z = (f32)arg1->unk4;
+	D_801593F0[0].pos.x = (f32)arg1->posnX;
+	D_801593F0[0].pos.y = (f32)(vehicleTypes[arg1->typeIndex].height + arg1->posnY);
+	D_801593F0[0].pos.z = (f32)arg1->posnZ;
 }
 
 void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
@@ -3389,9 +3389,9 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 		func_800FB40C_10A3BC(arg1, D_80159188.z);
 	}
 
-	dx = arg0->unk0 - arg1->unk0;
-	dy = arg0->unk2 - arg1->unk2;
-	dz = arg0->unk4 - arg1->unk4;
+	dx = arg0->posnX - arg1->posnX;
+	dy = arg0->posnY - arg1->posnY;
+	dz = arg0->posnZ - arg1->posnZ;
 	if (dy) { }
 
 	dist = (f32)(s32)sqrtf((f32)((dx * dx) + (dy * dy) + (dz * dz)));
@@ -3402,9 +3402,9 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 	ratio = (f32)mass0 / oneMinus;
 	oneMinus = 1.0f - ratio;
 
-	x0 = (s16)(s32)((f32)arg0->unk0 - ((f32)dx * oneMinus));
-	y0 = (s16)(s32)((f32)arg0->unk2 - ((f32)dy * oneMinus));
-	z0 = (s16)(s32)((f32)arg0->unk4 - ((f32)dz * oneMinus));
+	x0 = (s16)(s32)((f32)arg0->posnX - ((f32)dx * oneMinus));
+	y0 = (s16)(s32)((f32)arg0->posnY - ((f32)dy * oneMinus));
+	z0 = (s16)(s32)((f32)arg0->posnZ - ((f32)dz * oneMinus));
 
 	if (D_80158E60 <= dist) {
 		f64 damping;
@@ -3414,9 +3414,9 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 			return;
 		}
 
-		dx = arg0->unk0 - x0;
-		dy = arg0->unk2 - y0;
-		dz = arg0->unk4 - z0;
+		dx = arg0->posnX - x0;
+		dy = arg0->posnY - y0;
+		dz = arg0->posnZ - z0;
 
 		dx = (s16)(s32)((f32)dx * invDist);
 		dy = (s16)(s32)((f32)dy * invDist);
@@ -3425,21 +3425,21 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 		impulseScale = 0.1;
 		func_80102D00_111CB0(
 			arg0,
-			(f32)(((x0 + dx) - arg0->unk0) * impulseScale),
-			(f32)(((y0 + dy) - arg0->unk2) * impulseScale),
-			(f32)(((z0 + dz) - arg0->unk4) * impulseScale));
+			(f32)(((x0 + dx) - arg0->posnX) * impulseScale),
+			(f32)(((y0 + dy) - arg0->posnY) * impulseScale),
+			(f32)(((z0 + dz) - arg0->posnZ) * impulseScale));
 
-		dx = arg1->unk0 - x0;
-		dy = arg1->unk2 - y0;
-		dz = arg1->unk4 - z0;
+		dx = arg1->posnX - x0;
+		dy = arg1->posnY - y0;
+		dz = arg1->posnZ - z0;
 
 		dx = (s16)(s32)((f32)dx * invDist);
 		dy = (s16)(s32)((f32)dy * invDist);
 		dz = (s16)(s32)((f32)dz * invDist);
 
-		dx = (x0 + dx) - arg1->unk0;
-		dy = (y0 + dy) - arg1->unk2;
-		dz = (z0 + dz) - arg1->unk4;
+		dx = (x0 + dx) - arg1->posnX;
+		dy = (y0 + dy) - arg1->posnY;
+		dz = (z0 + dz) - arg1->posnZ;
 
 		if (arg1->typeIndex == 0x11) {
 			dy = 0;
@@ -3478,7 +3478,7 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 		} while (i--);
 
 	}
-	if (arg1->unk2 >= arg0->unk2 + 0x78) {
+	if (arg1->posnY >= arg0->posnY + 0x78) {
 		func_800FDE00_10CDB0();
 	}
 }
@@ -3579,7 +3579,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 
 			D_80159320 |= 0x04000000;
 			D_80158C58[arg0 - vehicleInstances] = arg0->forwardSpeed;
-			if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->unk2) && (type->unk66 != 0) && (func_800FB11C_10A0CC(arg0) > 5.0f)) {
+			if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->posnY) && (type->unk66 != 0) && (func_800FB11C_10A0CC(arg0) > 5.0f)) {
 				if (D_80159272 == 0) {
 					D_80159272 = 1;
 					func_80001144_1D44(((u8 *)&volume)[1], 0x14, 5);
@@ -3630,7 +3630,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 				}
 
 				speed = arg0->forwardSpeed;
-				if ((speed < -0.05) || (direction >= 0) || (++(*directionTimer) > D_80047724) || (waterLevel == arg0->unk2)) {
+				if ((speed < -0.05) || (direction >= 0) || (++(*directionTimer) > D_80047724) || (waterLevel == arg0->posnY)) {
 					(*acceleration) = (f32)((f64)(*acceleration) + 1.0);
 					buttons = controller->button;
 				} else {
@@ -3643,7 +3643,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 			if (buttons & 0x4000) {
 				speed = arg0->forwardSpeed;
 				D_8015924C = direction;
-				if ((controlValue < speed) || ((*directionState = direction) <= 0) || (--(*directionTimer) < -D_80047724) || (waterLevel == arg0->unk2)) {
+				if ((controlValue < speed) || ((*directionState = direction) <= 0) || (--(*directionTimer) < -D_80047724) || (waterLevel == arg0->posnY)) {
 					if (D_8013FD88_14ED38 == 1) {
 						func_80001144_1D44(0x14U, 5, 3);
 						controlValue = 0.05;
@@ -3651,7 +3651,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 					}
 
 					(*acceleration) = (f32)((f64)(*acceleration) - 1.0);
-					if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->unk2) && (type->unk66 != 0) && ((f64)arg0->forwardSpeed > 10.0)) {
+					if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->posnY) && (type->unk66 != 0) && ((f64)arg0->forwardSpeed > 10.0)) {
 						if (D_80159272 == 0) {
 							D_80159272 = 1;
 						}
@@ -3679,7 +3679,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 
 		if (D_80159272 != 0) {
-			func_801371B8_146168(arg0, 0x18B, arg0->unk0, arg0->unk2, arg0->unk4, -1.0f);
+			func_801371B8_146168(arg0, 0x18B, arg0->posnX, arg0->posnY, arg0->posnZ, -1.0f);
 			controlValue = 0.05;
 		}
 
@@ -3733,7 +3733,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 				func_8011DE60_12CE10(1);
 			}
 
-			sp2A = arg0->unk2 - func_800F9FAC_108F5C(arg0->unk0, arg0->unk4);
+			sp2A = arg0->posnY - func_800F9FAC_108F5C(arg0->posnX, arg0->posnZ);
 
 			if (arg0->typeIndex == 0 || (type->typeFlags & 0x20000000)) {
 				func_8011DE60_12CE10(0);
@@ -3844,7 +3844,7 @@ void func_80104E00_113DB0(VehicleInstance *arg0, OSContPad *arg1) {
 	maxSteer = (f32)vehicleTypes[arg0->typeIndex].maxSteer;
 	type = &vehicleTypes[arg0->typeIndex];
 
-	func_800F9F00_108EB0(arg0->unk0, arg0->unk4);
+	func_800F9F00_108EB0(arg0->posnX, arg0->posnZ);
 
 	D_80158E5C = 0.0f;
 	D_80158E58 = 0.0f;
@@ -3952,12 +3952,12 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 	}
 	if (type->weapon1 != 0x41 &&
 		(((vehicle->flags & VEHICLE_FLAG_AIRBORNE) && (type->typeFlags & 0x20000000)) ||
-		 (waterLevel >= vehicle->unk2 && (type->typeFlags & 0x10000000)) ||
-		 (waterLevel < vehicle->unk2 && !(vehicle->flags & VEHICLE_FLAG_AIRBORNE) && (type->typeFlags & 0x20)) ||
-		 (waterLevel - vehicle->unk2 < (type->height >> 1) && (type->typeFlags & 0x20)))) {
+		 (waterLevel >= vehicle->posnY && (type->typeFlags & 0x10000000)) ||
+		 (waterLevel < vehicle->posnY && !(vehicle->flags & VEHICLE_FLAG_AIRBORNE) && (type->typeFlags & 0x20)) ||
+		 (waterLevel - vehicle->posnY < (type->height >> 1) && (type->typeFlags & 0x20)))) {
 		if (vehicle->typeIndex != 0) {
 			if (type->typeFlags & 0x100000) {
-				if (vehicle->unk2 < waterLevel) {
+				if (vehicle->posnY < waterLevel) {
 					func_80104E00_113DB0(arg0->vehicle, arg1);
 				} else {
 					func_801047C8_113778(arg0->vehicle, arg1);
@@ -3968,7 +3968,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		} else if (!(D_80159320 & 0x200000)) {
 			func_800EC484_FB434(arg0->vehicle, arg1);
 		}
-		if (vehicle->typeIndex == 0 && waterLevel >= vehicle->unk2 && !(playerStateFlags & 8)) {
+		if (vehicle->typeIndex == 0 && waterLevel >= vehicle->posnY && !(playerStateFlags & 8)) {
 			vehicle->flags |= VEHICLE_FLAG_AIRBORNE;
 			if (currentControllerStates[0].button & BUTTON_B) vehicle->unk2E += 10;
 			if (currentControllerStates[0].button & BUTTON_A) vehicle->unk2E -= 10;
@@ -4080,8 +4080,8 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		if (vehicle->forwardSpeed < 0.0f) vehicle->unk22 = -vehicle->unk22;
 	} else if (vehicle->typeIndex != 0) vehicle->unk22 = D_80158E5C;
 	if (vehicle->typeIndex != 0 && D_8004DCBC == 0 && currentControllerStates[0].stick_x < 30 && currentControllerStates[0].stick_x >= -29 && !(vehicle->flags & 2) && !(type->typeFlags & 0x400000) && (vehicle != D_80052B34 || !(D_80159320 & 0x4000000))) {
-		if (terrainHeightmap[vehicle->unk4 >> 8].objects[vehicle->unk0 >> 8].terrainObject && !terrainHeightmap[vehicle->unk4 >> 8].objects[vehicle->unk0 >> 8].flag10) {
-			switch (terrainHeightmap[vehicle->unk4 >> 8].objects[vehicle->unk0 >> 8].terrainType) {
+		if (terrainHeightmap[vehicle->posnZ >> 8].objects[vehicle->posnX >> 8].terrainObject && !terrainHeightmap[vehicle->posnZ >> 8].objects[vehicle->posnX >> 8].flag10) {
+			switch (terrainHeightmap[vehicle->posnZ >> 8].objects[vehicle->posnX >> 8].terrainType) {
 			case 14:
 				if (vehicle->speed >= 17) {
 					align = (s16)((vehicle->unk6 & 0x3FFF) - 0x2000);
@@ -4199,16 +4199,16 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 	arg0->flags |= VEHICLE_FLAG_NEEDS_COLLISION;
 	func_80014508_15108(arg0, 1, 1);
 
-	if (-(arg0->unk0 - arg0->unk40) < (arg0->unk0 - arg0->unk40)) {
-		gridAngleX = (arg0->unk0 - arg0->unk40);
+	if (-(arg0->posnX - arg0->unk40) < (arg0->posnX - arg0->unk40)) {
+		gridAngleX = (arg0->posnX - arg0->unk40);
 	} else {
-		gridAngleX = -(arg0->unk0 - arg0->unk40);
+		gridAngleX = -(arg0->posnX - arg0->unk40);
 	}
 
-	if (-(arg0->unk4 - arg0->unk42) < (arg0->unk4 - arg0->unk42)) {
-		gridAngleY = (arg0->unk4 - arg0->unk42);
+	if (-(arg0->posnZ - arg0->unk42) < (arg0->posnZ - arg0->unk42)) {
+		gridAngleY = (arg0->posnZ - arg0->unk42);
 	} else {
-		gridAngleY = -(arg0->unk4 - arg0->unk42);
+		gridAngleY = -(arg0->posnZ - arg0->unk42);
 	}
 
 	if ((gridAngleX < 0x61) && (gridAngleY < 0x61)) {
@@ -4413,8 +4413,8 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 		arg0->unk42 = (gridY << 8) + mapY;
 	}
 
-	gridAngleX = arg0->unk40 - arg0->unk0;
-	gridAngleY = arg0->unk42 - arg0->unk4;
+	gridAngleX = arg0->unk40 - arg0->posnX;
+	gridAngleY = arg0->unk42 - arg0->posnZ;
 	tempS16 = func_80003824_4424((f32)gridAngleX, (f32)gridAngleY);
 	if ((steerDelta = func_800F9C50_108C00(tempS16, arg0->unk6), -func_800F9C50_108C00(tempS16, arg0->unk6) < steerDelta)) {
 		absSteerDelta = func_800F9C50_108C00(tempS16, arg0->unk6);
@@ -4532,7 +4532,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 		break;
 	case LEVEL_SIBERIA:
 		if ((arg0->typeIndex == 0x11) && (arg1->typeIndex != 0x12) && (D_80159300 == 0)) {
-			func_80122524_1314D4(arg1, (s16)(arg0->speed * 5), arg0->unk0, arg0->unk4);
+			func_80122524_1314D4(arg1, (s16)(arg0->speed * 5), arg0->posnX, arg0->posnZ);
 		}
 		break;
 	}
@@ -4547,7 +4547,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 	if (sp50) {}
 	sp40 = (f32)sp6C->unk32 / (f32)(sp6C->unk32 + sp68->unk32);
 	if ((sp6C->unk16 == 1) || (sp68->unk16 == 1)) {
-		sp4A = func_80003824_4424((f32)(arg1->unk0 - arg0->unk0), (f32)(arg1->unk4 - arg0->unk4));
+		sp4A = func_80003824_4424((f32)(arg1->posnX - arg0->posnX), (f32)(arg1->posnZ - arg0->posnZ));
 		func_80102DDC_111D8C(arg0, sp4A, 0, -((f64)((1.0f - sp40) * sp4C) * 1.5));
 		func_80102DDC_111D8C(arg1, sp4A, 0, ((f64)(sp4C * sp40) * 1.5));
 	} else {
@@ -4556,7 +4556,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 		func_80102DDC_111D8C(arg0, sp4A, 0, -((f64)((1.0f - sp40) * sp4C) * 1.5));
 		func_80102DDC_111D8C(arg1, sp4A, 0, ((f64)(sp4C * sp40) * 1.5));
 		func_80107184_116134(arg0, arg2, arg3, (1.0f - sp40) * sp44 * 2);
-		func_80107184_116134(arg1, (arg0->unk0 + arg2) - arg1->unk0, (arg0->unk4 + arg3) - arg1->unk4, (f32)((f64)sp4C * 0.001) * sp40 * 2);
+		func_80107184_116134(arg1, (arg0->posnX + arg2) - arg1->posnX, (arg0->posnZ + arg3) - arg1->posnZ, (f32)((f64)sp4C * 0.001) * sp40 * 2);
 	}
 	return 1;
 }
@@ -4598,14 +4598,14 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 
 	if (waterLevel < arg1) {
 		if (((s32)(vehicleTypes[arg0->typeIndex].typeFlags << 2) < 0) && (arg0->speed >= 0x15)) {
-			func_801371B8_146168(arg0, 0xD2, arg0->unk0, arg0->unk2, arg0->unk4, -1.0f);
+			func_801371B8_146168(arg0, 0xD2, arg0->posnX, arg0->posnY, arg0->posnZ, -1.0f);
 			func_800FB430_10A3E0(arg0, (f32)((f64)arg0->forwardSpeed * 0.7));
 		}
 	}
 
-	if ((arg0->unk2 < waterLevel) && (arg0->unk2 >= arg1)) {
-		func_800FB238_10A1E8(arg0, arg0->unk0, arg0->unk4, 0x64);
-		arg0->unk2E = arg0->unk2 - arg1;
+	if ((arg0->posnY < waterLevel) && (arg0->posnY >= arg1)) {
+		func_800FB238_10A1E8(arg0, arg0->posnX, arg0->posnZ, 0x64);
+		arg0->unk2E = arg0->posnY - arg1;
 		arg0->unk34 = arg0->unk34 / 2;
 
 		if (vehicleTypes[arg0->typeIndex].typeFlags & 0x100) {
@@ -4614,8 +4614,8 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 		return;
 	}
 
-	if (arg1 >= arg0->unk2) {
-		arg0->unk2 = arg1;
+	if (arg1 >= arg0->posnY) {
+		arg0->posnY = arg1;
 		arg0->unk2E = 0;
 		arg0->flags &= ~VEHICLE_FLAG_AIRBORNE;
 		arg0->unk34 = 0.0f;
@@ -4675,7 +4675,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 			sp4C = func_800FB014_109FC4(arg0);
 			sp50 = func_800FB098_10A048(arg0);
 
-			CreateDirectionalSparksEffect((s16)(((sp48 % sp5E) + arg0->unk0) - (sp5E >> 1)), arg1, (s16)(((sp4A % sp5E) + arg0->unk4) - (sp5E >> 1)), sp4C,
+			CreateDirectionalSparksEffect((s16)(((sp48 % sp5E) + arg0->posnX) - (sp5E >> 1)), arg1, (s16)(((sp4A % sp5E) + arg0->posnZ) - (sp5E >> 1)), sp4C,
 				0x4B, sp50, 0x5A, 0x64, sqrtf((f32)(sp62 + sp60)) / 3, 3, 0xB4, 0xA0, 0x3C);
 		}
 
@@ -4789,7 +4789,7 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 					temp = func_800065A4_71A4(0x7FFF, 0, (u16) (temp_v0 << 12));
 					arg0->unk8 = temp;
 					arg0->unk28 = temp;
-					temp_v0 = func_80003824_4424((f32) (D_80052B34->unk0 - 0x3600), (f32) (D_80052B34->unk4 - 0x5000));
+					temp_v0 = func_80003824_4424((f32) (D_80052B34->posnX - 0x3600), (f32) (D_80052B34->posnZ - 0x5000));
 					player = D_80052B34;
 					turn = player->unk6 - temp_v0;
 					if (turn >= 0x1F5) {
@@ -4894,7 +4894,7 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 {
 	s32 sp24;
 	s32 temp_a2;
-	temp_a2 = waterLevel < arg0->unk2;
+	temp_a2 = waterLevel < arg0->posnY;
 	if (vehicleTypes[arg0->typeIndex].typeFlags & 0x200000)
 	{
 		arg0->unk26 = ((0.7 * (((func_800F9C50_108C00(-0x1333, arg0->unkA) / 20) + arg0->unk26))));
@@ -4932,9 +4932,9 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 	{
 		arg0->unk26 = -0x7D0;
 	}
-	if ((arg0->unk2 < waterLevel) && temp_a2)
+	if ((arg0->posnY < waterLevel) && temp_a2)
 	{
-		func_800FB238_10A1E8(arg0, arg0->unk0, arg0->unk4, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+		func_800FB238_10A1E8(arg0, arg0->posnX, arg0->posnZ, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
 	}
 }
 
@@ -5070,10 +5070,10 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 	cosHeading = coss((u16)arg0->direction);
 	sinHeading = sins((u16)arg0->direction);
 	func_800FB3E8_10A398(arg0, (f32)((func_800F9EC4_108E74(
-		(s16)(s32)((((f64)(f32)cosHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->unk0),
-		(s16)(s32)((((f64)(f32)sinHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->unk4)) + arg0->unk2E - arg0->unk2) / 5));
+		(s16)(s32)((((f64)(f32)cosHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->posnX),
+		(s16)(s32)((((f64)(f32)sinHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->posnZ)) + arg0->unk2E - arg0->posnY) / 5));
 
-	if ((waterLevel < arg0->unk2) || ((arg0->unk2 < waterLevel) && !(arg1->typeFlags & 0x100))) {
+	if ((waterLevel < arg0->posnY) || ((arg0->posnY < waterLevel) && !(arg1->typeFlags & 0x100))) {
 		func_800FB468_10A418(arg0, (f32)waterLevel);
 		arg0->elevation = 0;
 		arg0->unk34 = 0.0f;
@@ -5083,9 +5083,9 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 		arg0->unk2E = 0x14;
 	}
 
-	terrainHeight = func_800F9EC4_108E74(arg0->unk0, arg0->unk4);
+	terrainHeight = func_800F9EC4_108E74(arg0->posnX, arg0->posnZ);
 
-	if ((arg0->typeIndex == 0) && (arg0->unk2 < waterLevel)) {
+	if ((arg0->typeIndex == 0) && (arg0->posnY < waterLevel)) {
 		arg0->unk2E = (s16)(arg0->unk2E + 4);
 	}
 
@@ -5107,7 +5107,7 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 				arg0->unk2E = (s16)(arg0->unk2E + 1);
 				func_800FB3E8_10A398(arg0, 1.0f);
 				if (arg1->unk62 == 5) {
-					func_801371B8_146168(arg0, 4, arg0->unk0, arg0->unk2, arg0->unk4, -1.0f);
+					func_801371B8_146168(arg0, 4, arg0->posnX, arg0->posnY, arg0->posnZ, -1.0f);
 				}
 			}
 		}
@@ -5121,7 +5121,7 @@ void func_80109370_118320(VehicleInstance *arg0, VehicleType *arg1) {
 
 	temp_v0 = arg1->typeFlags;
 	if ((s32)(temp_v0 << 14) < 0) {
-		if (waterLevel < (s32)arg0->unk2 + (arg1->height >> 1)) {
+		if (waterLevel < (s32)arg0->posnY + (arg1->height >> 1)) {
 			func_801081F0_1171A0(arg0, arg1);
 			return;
 		}
@@ -5238,7 +5238,7 @@ void func_801095BC_11856C(VehicleInstance *vehicle) {
 }
 
 void func_801098E8_118898(VehicleInstance *vehicle) {
-	D_8015922C = &D_8003E290_3EE90[func_800056D0_62D0(vehicle->unk0, vehicle->unk4)];
+	D_8015922C = &D_8003E290_3EE90[func_800056D0_62D0(vehicle->posnX, vehicle->posnZ)];
 	if ((vehicle->flags & VEHICLE_FLAG_ON_BUILDING) && (currentLevel != LEVEL_COMET)) {
 		D_8015922C = &D_8003E3A0_3EFA0;
 	}
@@ -5280,7 +5280,7 @@ void func_8010999C_11894C(VehicleInstance *vehicle)
 				{
 					for (zIndex = -1, zOffset = -0x1E; zIndex != 2; zIndex++, zOffset += 0x1E)
 					{
-						if (((func_800F9D60_108D10(vehicle->unk0 + xOffset, vehicle->unk4 + zOffset, &hitHeight, &ceilingHeight, &floorHeight) != (-1)) && (vehicle->unk2 < floorHeight)) && (ceilingHeight < vehicle->unk2))
+						if (((func_800F9D60_108D10(vehicle->posnX + xOffset, vehicle->posnZ + zOffset, &hitHeight, &ceilingHeight, &floorHeight) != (-1)) && (vehicle->posnY < floorHeight)) && (ceilingHeight < vehicle->posnY))
 						{
 							xAdjust = (s16)(xAdjust + xIndex);
 							zAdjust = (s16)(zAdjust + zIndex);
@@ -5304,7 +5304,7 @@ void func_80109B34_118AE4(VehicleInstance *arg0, f32 arg1, f32 arg2) {
 void func_80109B74_118B24(VehicleInstance *arg0) {
 	if ((gameplayMode != GAMEPLAY_MODE_UNKB) && (D_8015922C->unk8 == 0x1F5) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 		if (!(D_80052A8C & 3) && (arg0->typeIndex == 0)) {
-			func_800C3BD8_D2B88(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, 2, 0xFF, 0xEE, 0);
+			func_800C3BD8_D2B88(arg0->posnX, arg0->posnY, arg0->posnZ, 0x10, 2, 0xFF, 0xEE, 0);
 		}
 		if ((currentLevel == LEVEL_JAVA) && ((arg0->typeIndex == 0x10) || (arg0->typeIndex == 2))) {
 			func_80123E90_132E40(arg0, 4);
@@ -5352,14 +5352,14 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 	}
 
 	if (!(vehicle->flags & VEHICLE_FLAG_UNDER_BUILDING) && (vehicle->flags & VEHICLE_FLAG_HALF_ON_BUILDING) &&
-		(func_80108138_1170E8(vehicle->unk0, vehicle->unk2, vehicle->unk4) != 0)) {
+		(func_80108138_1170E8(vehicle->posnX, vehicle->posnY, vehicle->posnZ) != 0)) {
 		vehicle->flags &= (u16)~VEHICLE_FLAG_HALF_ON_BUILDING;
 		vehicle->flags |= VEHICLE_FLAG_ON_BUILDING;
 	}
 
-	if ((vehicle->flags & VEHICLE_FLAG_ON_BUILDING) && (func_80108138_1170E8(vehicle->unk0, vehicle->unk2, vehicle->unk4) == 0)) {
+	if ((vehicle->flags & VEHICLE_FLAG_ON_BUILDING) && (func_80108138_1170E8(vehicle->posnX, vehicle->posnY, vehicle->posnZ) == 0)) {
 		vehicle->flags &= ~VEHICLE_FLAG_ON_BUILDING;
-		if ((f64) bridgeHeight < ((f64) vehicle->unk2 - ((f64) type->unk36 * 0.33))) {
+		if ((f64) bridgeHeight < ((f64) vehicle->posnY - ((f64) type->unk36 * 0.33))) {
 			vehicle->flags |= VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE;
 			vehicle->flags &= ~VEHICLE_FLAG_HALF_ON_BUILDING;
 			return;
@@ -5383,7 +5383,7 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 
 	if (type->typeFlags & 0x400000) {
 		func_800FB430_10A3E0(vehicle, 0.0f);
-		if (waterLevel >= vehicle->unk2) {
+		if (waterLevel >= vehicle->posnY) {
 			traction = (f32) ((f64)(u32)type->waterDrag / 255.0);
 		} else if (!(type->typeFlags & 0x40000000)) {
 			traction = D_8015922C->unk0;
@@ -5427,9 +5427,9 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 		velocityX = (f32) (((f64) (f32) coss(integerScratch) / 32768.0) * (f64)speedMagnitude * 0.31);
 		velocityZ = (f32) (((f64) (f32) sins(integerScratch) / 32768.0) * (f64)speedMagnitude);
 		traction = D_8015922C->unk0;
-		floatScratch = (f32) (waterLevel - vehicle->unk2) / (f32) ((s16) type->height >> 1);
+		floatScratch = (f32) (waterLevel - vehicle->posnY) / (f32) ((s16) type->height >> 1);
 
-		if (!(type->typeFlags & 0x10000000) && (waterLevel >= vehicle->unk2)) {
+		if (!(type->typeFlags & 0x10000000) && (waterLevel >= vehicle->posnY)) {
 			if (floatScratch > 0.0f) {
 				traction *= 1.0f - (floatScratch / 4);
 			} else {
@@ -5437,7 +5437,7 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 			}
 		}
 
-		if (waterLevel == vehicle->unk2) {
+		if (waterLevel == vehicle->posnY) {
 			traction = (f32) ((f64)(u32)type->waterDrag / 255.0);
 		}
 
@@ -5495,24 +5495,24 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->unk22) * ((f64) D_80159242 / 10.0)) - (f64) (f32) (angleValue = vehicle->unk28)) * 0.25);
 		vehicle->unk28 = (s16) (angleValue + pitchCorrection);
 
-		if (((f64) func_800FB11C_10A0CC(vehicle) > 5.0) && (waterLevel != vehicle->unk2)) {
+		if (((f64) func_800FB11C_10A0CC(vehicle) > 5.0) && (waterLevel != vehicle->posnY)) {
 			if (!(vehicle->flags & 0x800) && !(vehicle->flags & 4)) {
 
 				angleScratch = coss(vehicle->unk6);
 				firstX = (s32) ((((f64) (f32) sins(vehicle->unk6) / 32768.0) * (f64) ((s16) type->unk34 >> 1)) +
-					((f64) vehicle->unk0 - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))));
+					((f64) vehicle->posnX - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))));
 
 				angleScratch = sins(vehicle->unk6);
-				firstZ = (s32) (((f64) vehicle->unk4 - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))) -
+				firstZ = (s32) (((f64) vehicle->posnZ - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))) -
 					(((f64) (f32) coss(vehicle->unk6) / 32768.0) * (f64) ((s16) type->unk34 >> 1)));
 
 				angleScratch = coss(vehicle->unk6);
-				secondX = (s32) (((f64) vehicle->unk0 - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))) -
+				secondX = (s32) (((f64) vehicle->posnX - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))) -
 					(((f64) (f32) sins(vehicle->unk6) / 32768.0) * (f64) ((s16) type->unk34 >> 1)));
 
 				angleScratch = sins(vehicle->unk6);
 				integerScratch = (s32) ((((f64) (f32) coss(vehicle->unk6) / 32768.0) * (f64) ((s16) type->unk34 >> 1)) +
-					((f64) vehicle->unk4 - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))));
+					((f64) vehicle->posnZ - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))));
 
 				if (pitchCorrection > 0) {
 					func_800E75A0_F6550((s16)secondX, integerScratch, 0);
@@ -5528,7 +5528,7 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->unk22) * 
 		}
 	}
 
-	if (((type->typeFlags & 0x80000000) || (waterLevel != vehicle->unk2)) && !(type->typeFlags & 0x20000000)) {
+	if (((type->typeFlags & 0x80000000) || (waterLevel != vehicle->posnY)) && !(type->typeFlags & 0x20000000)) {
 
 		if ((vehicle != D_80052B34) || (vehicle->typeIndex != 0x13)) {
 
@@ -5565,10 +5565,10 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->unk22) * 
 			speedFactor = func_800FB11C_10A0CC(vehicle);
 			if ((f32) weaponSpec->unk4 <= speedFactor) {
 				vehicle->flags = (u16) (vehicle->flags | VEHICLE_FLAG_AIRBORNE);
-				vehicle->unk2E = (s16) ((vehicle->unk2 - func_800F9D24_108CD4(vehicle->unk0, vehicle->unk4)) + 2);
+				vehicle->unk2E = (s16) ((vehicle->posnY - func_800F9D24_108CD4(vehicle->posnX, vehicle->posnZ)) + 2);
 				if (type->unk62 == 5) {
 					func_800156C8_162C8(0x10);
-					func_801371B8_146168(vehicle, 4, vehicle->unk0, vehicle->unk2, vehicle->unk4, -1.0f);
+					func_801371B8_146168(vehicle, 4, vehicle->posnX, vehicle->posnY, vehicle->posnZ, -1.0f);
 				}
 			}
 		}
@@ -5595,7 +5595,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	f32 sp4C;
 	u32 temp_t8;
 
-	temp_t8 = (s8)(arg0->unk0 >> 8);
+	temp_t8 = (s8)(arg0->posnX >> 8);
 	sp84 = (s16)func_8011D260_12C210(temp_t8, 0x4D);
 	sp82 = (s16)func_8011D260_12C210(temp_t8, 0x42);
 	sp76 = buildingInstances[sp84].xCoord + 0xC;
@@ -5603,10 +5603,10 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	sp72 = buildingInstances[sp84].zCoord - 0x204;
 	heightEnd = buildingInstances[sp82].yCoord + 0x84;
 	heightStart = buildingInstances[sp84].yCoord + 0x84;
-	sp60 = (f32)(sp72 - arg0->unk4) / (f32)(sp72 - temp_a2);
+	sp60 = (f32)(sp72 - arg0->posnZ) / (f32)(sp72 - temp_a2);
 	func_800FAE60_109E10(arg0);
 
-	temp_v0 = func_8011D260_12C210((s8) (D_80052B34->unk0 >> 8), (s8) (D_80052B34->unk4 >> 8));
+	temp_v0 = func_8011D260_12C210((s8) (D_80052B34->posnX >> 8), (s8) (D_80052B34->posnZ >> 8));
 	sp50 = arg0->forwardSpeed;
 
 	if ((((f64)sp60) != 0.0) && (((f64)sp60) != 1.0)) {
@@ -5652,13 +5652,13 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	switch (D_80159248) {
 	case -1:
 		if (((f64)sp60) != 0.0) {
-			func_801371B8_146168(arg0, 0x32, arg0->unk0, arg0->unk2, arg0->unk4, 0.3f);
+			func_801371B8_146168(arg0, 0x32, arg0->posnX, arg0->posnY, arg0->posnZ, 0.3f);
 			arg0->forwardSpeed = (f32) ((f64) arg0->forwardSpeed - ((f64)(u32)arg1->unk3E * 0.001));
 		}
 		break;
 	case 1:
 		if (((f64)sp60) != 1.0) {
-			func_801371B8_146168(arg0, 0x32, arg0->unk0, arg0->unk2, arg0->unk4, 0.3f);
+			func_801371B8_146168(arg0, 0x32, arg0->posnX, arg0->posnY, arg0->posnZ, 0.3f);
 			arg0->forwardSpeed = (f32) ((f64) arg0->forwardSpeed + ((f64)(u32)arg1->unk3E * 0.001));
 		}
 		break;
@@ -5675,12 +5675,12 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	arg0->unk26 = (s16) ((f64) arg0->unk26 + ((f64) (arg0->forwardSpeed - sp50) * 10000.0));
 
 	if (sp60 < 0.0) {
-		func_80137130_1460E0(0, 0xD1, arg0->unk0, arg0->unk2, arg0->unk4);
+		func_80137130_1460E0(0, 0xD1, arg0->posnX, arg0->posnY, arg0->posnZ);
 		sp60 = 0.0f;
 		arg0->forwardSpeed = 0.0f;
 	}
 	if (sp60 > 1.0) {
-		func_80137130_1460E0(0, 0xD1, arg0->unk0, arg0->unk2, arg0->unk4);
+		func_80137130_1460E0(0, 0xD1, arg0->posnX, arg0->posnY, arg0->posnZ);
 		sp60 = 1.0f;
 		arg0->forwardSpeed = 0.0f;
 	}
@@ -5792,7 +5792,7 @@ void func_8010BA04_11A9B4(void) {
 	type = &vehicleTypes[D_80052B34->typeIndex];
 
 	if ((D_8015930E == 0) && (currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 3)) {
-		if ((D_80052B34->unk0 < 0x3601) || (D_80052B34->unk4 >= -0x5400)) {
+		if ((D_80052B34->posnX < 0x3601) || (D_80052B34->posnZ >= -0x5400)) {
 			if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 				vehicleLockCategory[D_80052B34 - vehicleInstances] = 0x20;
 				func_800FDEA8_10CE58(D_80052B2C, 0);
@@ -5823,7 +5823,7 @@ void func_8010BA04_11A9B4(void) {
 		D_80159268 = 0;
 	}
 
-	if ((D_80052B34->typeIndex != 0) && (D_80052B34->unk2 >= waterLevel) && (D_801591AC != 6)) {
+	if ((D_80052B34->typeIndex != 0) && (D_80052B34->posnY >= waterLevel) && (D_801591AC != 6)) {
 		func_800E1D48_F0CF8((u16)(u32)func_800FB11C_10A0CC(D_80052B34), (u8)(u32)(((f32)D_80052B34->hitPoints * 255.0f) / (f32)type->hitPoints));
 	}
 
@@ -5874,7 +5874,7 @@ void func_8010BA04_11A9B4(void) {
 	if ((currentControllerStates[0].button & BUTTON_C_DOWN) && (gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE) && (gameplayMode != GAMEPLAY_MODE_UNKB) && (D_80159300 == 0)) {
 		flags = D_80052B34->flags;
 		if (!(flags & VEHICLE_FLAG_PATH_GUIDED)) {
-			if (!(flags & VEHICLE_FLAG_AIRBORNE) || ((waterLevel >= D_80052B34->unk2) && !((vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x20000000) && (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x100)))) {
+			if (!(flags & VEHICLE_FLAG_AIRBORNE) || ((waterLevel >= D_80052B34->posnY) && !((vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x20000000) && (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x100)))) {
 				if (!((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == 0xE)) && (D_80159264 == 0)) {
 					func_800FDEA8_10CE58(D_80052B2C, 0);
 				}
@@ -6170,8 +6170,8 @@ s32 func_8010CF7C_11BF2C(s16 arg0, s16 arg1) {
 	s32 count;
 
 	vehicle = D_80159D5C;
-	dx = arg0 - vehicle->unk0;
-	dz = arg1 - vehicle->unk4;
+	dx = arg0 - vehicle->posnX;
+	dz = arg1 - vehicle->posnZ;
 	count = 0;
 
 	switch (D_80159D6C) {
@@ -6229,8 +6229,8 @@ s32 func_8010D234_11C1E4(s16 arg0, s16 arg1) {
 	s32 count;
 
 	vehicle = D_80159D60;
-	dx = arg0 - vehicle->unk0;
-	dz = arg1 - vehicle->unk4;
+	dx = arg0 - vehicle->posnX;
+	dz = arg1 - vehicle->posnZ;
 	count = 0;
 
 	switch (D_80159D70) {
@@ -6489,16 +6489,16 @@ s32 func_8010DC00_11CBB0(s32 arg0, s32 arg1, s32 arg2) {
 
 	if (D_80159D6C == 2) {
 		vehicle = D_80159D5C;
-		dx = (f32)(vehicle->unk0 - arg0);
-		dz = (f32)(vehicle->unk4 - arg1);
+		dx = (f32)(vehicle->posnX - arg0);
+		dz = (f32)(vehicle->posnZ - arg1);
 		return sqrtf((dx * dx) + (dz * dz)) <= (f32)(D_80159D64->unkC + arg2);
 	}
 
 	i = 4;
 	if (1) {
 	while (i--) {
-		xDelta = ((s32)D_80159D78[i] + D_80159D5C->unk0) - arg0;
-		zDelta = ((s32)D_80159D98[i] + D_80159D5C->unk4) - arg1;
+		xDelta = ((s32)D_80159D78[i] + D_80159D5C->posnX) - arg0;
+		zDelta = ((s32)D_80159D98[i] + D_80159D5C->posnZ) - arg1;
 
 
 		negX = -xDelta;
@@ -6554,17 +6554,17 @@ s32 func_8010E040_11CFF0(s32 arg0, s32 arg1, s32 arg2) {
 		f32 dx;
 		f32 dz;
 		vehicle = D_80159D60;
-		dx = (f32)(vehicle->unk0 - arg0);
-		dz = (f32)(vehicle->unk4 - arg1);
+		dx = (f32)(vehicle->posnX - arg0);
+		dz = (f32)(vehicle->posnZ - arg1);
 		return sqrtf((dx * dx) + (dz * dz)) <= (f32)(D_80159D68->unkC + arg2);
 	}
 
 	i = 8;
 	if (1) {
 		while (i-- >= 5) {
-			negX = D_80159D60->unk0;
+			negX = D_80159D60->posnX;
 			xDelta = ((s32)D_80159D78[i] + negX) - arg0;
-			zDelta = ((s32)D_80159D98[i] + D_80159D60->unk4) - arg1;
+			zDelta = ((s32)D_80159D98[i] + D_80159D60->posnZ) - arg1;
 
 			negX = -xDelta;
 			if (arg2 >= (negX < xDelta ? xDelta : negX)) {
@@ -6630,8 +6630,8 @@ s32 func_8010E480_11D430(void) {
 				}
 				vehicle = &vehicleInstances[(s32)D_80152CA0[i].unk0];
 			case 2:
-				x = vehicle->unk0;
-				z = vehicle->unk4;
+				x = vehicle->posnX;
+				z = vehicle->posnZ;
 				radius = vehicleTypes[vehicle->typeIndex].unkC / 12;
 				vehicle = &vehicle[1];
 				vehicle = &vehicle[-1];
@@ -6645,7 +6645,7 @@ s32 func_8010E480_11D430(void) {
 	}
 	return 0;
 hit:
-	func_80102D00_111CB0(D_80159D5C, (D_80159D5C->unk0 - x) * 0.0625, 0.0f, (D_80159D5C->unk4 - z) * 0.0625);
+	func_80102D00_111CB0(D_80159D5C, (D_80159D5C->posnX - x) * 0.0625, 0.0f, (D_80159D5C->posnZ - z) * 0.0625);
 	return 1;
 }
 
@@ -6664,10 +6664,10 @@ s32 func_8010E684_11D634(VehicleInstance *arg0, AlienInstance *arg1) {
 		return 1;
 	}
 
-	playerX = arg0->unk0;
-	alienX = arg1->unk0;
-	playerZ = arg0->unk4;
-	alienZ = arg1->unk4;
+	playerX = arg0->posnX;
+	alienX = arg1->posnX;
+	playerZ = arg0->posnZ;
+	alienZ = arg1->posnZ;
 
 	for (i = 0; i < 4; i++) {
 		deltaX = (s32)((D_80159D78[i] + playerX) - alienX);
@@ -6679,21 +6679,21 @@ s32 func_8010E684_11D634(VehicleInstance *arg0, AlienInstance *arg1) {
 	}
 
 	D_80159D78[4] =
-		(((f32)coss(arg0->unk6) / 32768.0) * type->unkC) + arg1->unk0;
+		(((f32)coss(arg0->unk6) / 32768.0) * type->unkC) + arg1->posnX;
 	D_80159D98[4] =
-		(((f32)sins(arg0->unk6) / 32768.0) * type->unkC) + arg1->unk4;
+		(((f32)sins(arg0->unk6) / 32768.0) * type->unkC) + arg1->posnZ;
 	D_80159D78[5] =
-		(arg1->unk0 - (((f32)coss(arg0->unk6) / 32768.0) * type->unkC));
+		(arg1->posnX - (((f32)coss(arg0->unk6) / 32768.0) * type->unkC));
 	D_80159D98[5] =
-		(arg1->unk4 - (((f32)sins(arg0->unk6) / 32768.0) * type->unkC));
+		(arg1->posnZ - (((f32)sins(arg0->unk6) / 32768.0) * type->unkC));
 	D_80159D78[6] =
-		(arg1->unk0 - (((f32)sins(arg0->unk6) / 32768.0) * type->unkC));
+		(arg1->posnX - (((f32)sins(arg0->unk6) / 32768.0) * type->unkC));
 	D_80159D98[6] =
-		(((f32)coss(arg0->unk6) / 32768.0) * type->unkC) + arg1->unk4;
+		(((f32)coss(arg0->unk6) / 32768.0) * type->unkC) + arg1->posnZ;
 	D_80159D78[7] =
-		(((f32)sins(arg0->unk6) / 32768.0) * type->unkC) + arg1->unk0;
+		(((f32)sins(arg0->unk6) / 32768.0) * type->unkC) + arg1->posnX;
 	D_80159D98[7] =
-		(arg1->unk4 - (((f32)coss(arg0->unk6) / 32768.0) * type->unkC));
+		(arg1->posnZ - (((f32)coss(arg0->unk6) / 32768.0) * type->unkC));
 
 	for (i = 4; i < 8; i++) {
 		if (func_8010CF7C_11BF2C((s16)(s32)D_80159D78[i], (s16)(s32)D_80159D98[i]) != 0) {
@@ -6717,14 +6717,14 @@ s32 func_8010EA54_11DA04(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 *arg4) {
 	f32 endpoints[3];
 
 	y = arg1;
-	camX = D_80159D5C->unk0;
+	camX = D_80159D5C->posnX;
 	temp = (s16)(((arg0 - arg2) >> 1) + arg0) - camX;
 	if (temp >= 0) {
 		absX = temp;
 	} else {
 		absX = -temp;
 	}
-	camY = D_80159D5C->unk4;
+	camY = D_80159D5C->posnZ;
 	temp = (s16)(((y - arg3) >> 1) + y) - camY;
 	if (temp >= 0) {
 		absY = temp;
@@ -6740,9 +6740,9 @@ s32 func_8010EA54_11DA04(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 *arg4) {
 	endpoints[1] = arg2;
 	endpoints[0] = arg3;
 	if (func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[0] + camX, D_80159D98[0] + camY, D_80159D78[1] + camX, D_80159D98[1] + camY, &hit[1], &hit[0]) ||
-		func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[1] + D_80159D5C->unk0, D_80159D98[1] + D_80159D5C->unk4, D_80159D78[2] + D_80159D5C->unk0, D_80159D98[2] + D_80159D5C->unk4, &hit[1], &hit[0]) ||
-		func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[2] + D_80159D5C->unk0, D_80159D98[2] + D_80159D5C->unk4, D_80159D78[3] + D_80159D5C->unk0, D_80159D98[3] + D_80159D5C->unk4, &hit[1], &hit[0]) ||
-		func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[3] + D_80159D5C->unk0, D_80159D98[3] + D_80159D5C->unk4, D_80159D78[0] + D_80159D5C->unk0, D_80159D98[0] + D_80159D5C->unk4, &hit[1], &hit[0])) {
+		func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[1] + D_80159D5C->posnX, D_80159D98[1] + D_80159D5C->posnZ, D_80159D78[2] + D_80159D5C->posnX, D_80159D98[2] + D_80159D5C->posnZ, &hit[1], &hit[0]) ||
+		func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[2] + D_80159D5C->posnX, D_80159D98[2] + D_80159D5C->posnZ, D_80159D78[3] + D_80159D5C->posnX, D_80159D98[3] + D_80159D5C->posnZ, &hit[1], &hit[0]) ||
+		func_8010EF40_11DEF0(savedX[0], endpoints[2], endpoints[1], endpoints[0], D_80159D78[3] + D_80159D5C->posnX, D_80159D98[3] + D_80159D5C->posnZ, D_80159D78[0] + D_80159D5C->posnX, D_80159D98[0] + D_80159D5C->posnZ, &hit[1], &hit[0])) {
 		*arg4 = func_800F9D24_108CD4((s16)(s32)hit[1], (s16)(s32)hit[0]);
 		return 1;
 	}
@@ -6764,8 +6764,8 @@ void func_8010ED84_11DD34(f32 *arg0, f32 *arg1, s32 arg2) {
 			return;
 		}
 		scale = dist / mag;
-		*arg0 = D_80159D60->unk0 + (D_80159D34 * scale);
-		*arg1 = D_80159D60->unk4 + (D_80159D38 * scale);
+		*arg0 = D_80159D60->posnX + (D_80159D34 * scale);
+		*arg1 = D_80159D60->posnZ + (D_80159D38 * scale);
 		return;
 	}
 
@@ -6776,8 +6776,8 @@ void func_8010ED84_11DD34(f32 *arg0, f32 *arg1, s32 arg2) {
 		return;
 	}
 	scale = dist / mag;
-	*arg0 = D_80159D60->unk0 + (D_80159D3C * scale);
-	*arg1 = D_80159D60->unk4 + (D_80159D40 * scale);
+	*arg0 = D_80159D60->posnX + (D_80159D3C * scale);
+	*arg1 = D_80159D60->posnZ + (D_80159D40 * scale);
 }
 
 int func_8010EF40_11DEF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 *arg8, f32 *arg9) {
@@ -6878,17 +6878,17 @@ void func_8010F218_11E1C8(void) {
 				}
 
 				if (currentLevel == LEVEL_COMET) {
-					func_801371B8_146168(vehicle, 0xFE, vehicle->unk0, D_80222A72, vehicle->unk4, 0.5f);
+					func_801371B8_146168(vehicle, 0xFE, vehicle->posnX, D_80222A72, vehicle->posnZ, 0.5f);
 					vehicle = D_80052B34;
 				}
 
 				if (vehicle->typeIndex == 0) {
-					func_800CC7B0_DB760(5, 0x28, 5, vehicle->unk0, vehicle->unk2, vehicle->unk4);
+					func_800CC7B0_DB760(5, 0x28, 5, vehicle->posnX, vehicle->posnY, vehicle->posnZ);
 
 					if (currentLevel == LEVEL_COMET) {
 						if (!(D_80052A8C & 7)) {
 							vehicle = D_80052B34;
-							func_800DEA08_ED9B8(vehicle->unk0, vehicle->unk2, vehicle->unk4, 0x1E, 4, 2,
+							func_800DEA08_ED9B8(vehicle->posnX, vehicle->posnY, vehicle->posnZ, 0x1E, 4, 2,
 												0x1E, 0xC8, 0xFF, 0xD2, 0xAA);
 						}
 						func_80123E90_132E40(D_80052B34, 8);
@@ -6897,7 +6897,7 @@ void func_8010F218_11E1C8(void) {
 					vehicle = D_80052B34;
 				} else if (currentLevel == LEVEL_COMET) {
 					if (!(D_80052A8C & 7)) {
-						func_800DEA08_ED9B8(vehicle->unk0, vehicle->unk2 + 0x32, vehicle->unk4, 0xC8, 4, 4, 0x28,
+						func_800DEA08_ED9B8(vehicle->posnX, vehicle->posnY + 0x32, vehicle->posnZ, 0xC8, 4, 4, 0x28,
 											0xC8, 0xFF, 0xD2, 0xAA);
 						vehicle = D_80052B34;
 					}
@@ -6997,9 +6997,9 @@ void func_8010F834_11E7E4(VehicleInstance *arg0, s32 arg1, s32 arg2, s32 arg3) {
 	f32 z;
 	f32 length;
 
-	x = arg0->unk0 - arg1;
-	y = arg0->unk2 - arg2;
-	z = arg0->unk4 - arg3;
+	x = arg0->posnX - arg1;
+	y = arg0->posnY - arg2;
+	z = arg0->posnZ - arg3;
 	length = sqrtf(x * x + y * y + z * z);
 	if (length != 0.0f) {
 		x /= length;
@@ -7034,9 +7034,9 @@ void func_8010F9B4_11E964(VehicleInstance *arg0, s32 arg1) {
 	Unk80259D90 *entry;
 
 	if (arg1 == -1) {
-		var_s0 = arg0->unk0 + 1;
-		var_a2 = arg0->unk2;
-		var_a3 = arg0->unk4;
+		var_s0 = arg0->posnX + 1;
+		var_a2 = arg0->posnY;
+		var_a3 = arg0->posnZ;
 	} else {
 		entry = &D_80259D90[arg1];
 		if (entry->unk0 >= 0xE) {
@@ -7288,7 +7288,7 @@ s32 func_80110144_11F0F4(VehicleInstance *arg0, s32 arg1) {
 
 				if ((arg0 == D_80052B34) && (D_80158F80 == 0)) {
 					D_80158F80 = 6;
-					func_800C4938_D38E8((s16) (s32) (D_80159D78[i] + arg0->unk4C), (s16) (arg0->unk2 + 0x2D), (s16) (s32) (D_80159D98[i] + arg0->unk54), var_s4, 0x78);
+					func_800C4938_D38E8((s16) (s32) (D_80159D78[i] + arg0->unk4C), (s16) (arg0->posnY + 0x2D), (s16) (s32) (D_80159D98[i] + arg0->unk54), var_s4, 0x78);
 					func_800EBD5C_FAD0C((s16) (s32) temp_v0);
 				}
 			}
@@ -7309,7 +7309,7 @@ void func_801103B4_11F364(VehicleInstance *arg0, VehicleType *arg1) {
 		i = 0x10;
 		while (entry--, i--) {
 			if (entry->unkC != -1) {
-				if ((arg0->unk2 - 0xA) < entry->unk2 && entry->unk2 < (arg0->unk2 + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->unk0, entry->unk4, 0x14) != 0) {
+				if ((arg0->posnY - 0xA) < entry->unk2 && entry->unk2 < (arg0->posnY + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->unk0, entry->unk4, 0x14) != 0) {
 					if (func_800A8E18_B7DC8(entry->unkC) != 0) {
 						func_800153D8_15FD8(0xC5);
 					}
@@ -7343,8 +7343,8 @@ s32 func_8011049C_11F44C(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 
 	collisionFlags.accumulated = 0;
 	outY = 0;
-	maxY = arg0->unk2 + arg1->height;
-	minY = arg0->unk2;
+	maxY = arg0->posnY + arg1->height;
+	minY = arg0->posnY;
 
 	var_s6 = 4;
 	while (var_s6--) {
@@ -7431,8 +7431,8 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 		if (((arg0 != D_80158E64) || (temp_s7 != D_80159316)) && ((u32)temp_v0_2 != sp76) && ((currentLevel != LEVEL_JAVA) || (arg0->typeIndex != 0) || (vehicleInstances[temp_v0_2].typeIndex != 5))) {
 				VehicleInstance *var_s2 = &vehicleInstances[temp_v0_2];
 				if ((var_s2->typeIndex != 0) || (arg0->typeIndex != 5)) {
-					s32 deltaX = arg0->unk0 - var_s2->unk0;
-					s32 deltaZ = arg0->unk4 - var_s2->unk4;
+					s32 deltaX = arg0->posnX - var_s2->posnX;
+					s32 deltaZ = arg0->posnZ - var_s2->posnZ;
 					s32 bound = vehicleTypes[var_s2->typeIndex].unkC + arg1->unkC;
 					s32 absX = deltaX >= 0 ? deltaX : -deltaX;
 					
@@ -7447,27 +7447,27 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 									var_s4 = 1;
 											}
 										} else {
-											if (((vehicleTypes[var_s2->typeIndex].height + var_s2->unk2) >= arg0->unk2) && ((vehicleTypes[arg0->typeIndex].height + arg0->unk2) >= var_s2->unk2)) {
+											if (((vehicleTypes[var_s2->typeIndex].height + var_s2->posnY) >= arg0->posnY) && ((vehicleTypes[arg0->typeIndex].height + arg0->posnY) >= var_s2->posnY)) {
 									if (D_80159D6C == 2) {
-									if ((func_8010E040_11CFF0(arg0->unk0, arg0->unk4, arg1->unkC) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
+									if ((func_8010E040_11CFF0(arg0->posnX, arg0->posnZ, arg1->unkC) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
 											var_s4 = 1;
 										}
 										} else if (D_80159D70 == 2) {
-										if ((func_8010DC00_11CBB0(var_s2->unk0, var_s2->unk4, vehicleTypes[var_s2->typeIndex].unkC) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
+										if ((func_8010DC00_11CBB0(var_s2->posnX, var_s2->posnZ, vehicleTypes[var_s2->typeIndex].unkC) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
 											var_s4 = 1;
 										}
 										} else {
 											s32 i;
 											i = 0;
 											do {
-											if ((func_8010D234_11C1E4((s16)(s32)(D_80159D78[i] + (f32)arg0->unk0), (s16)(s32)(D_80159D98[i] + (f32)arg0->unk4)) != 0) && (func_801073FC_1163AC(arg0, var_s2, (s32)D_80159D78[i], (s32)D_80159D98[i]) != 0)) {
+											if ((func_8010D234_11C1E4((s16)(s32)(D_80159D78[i] + (f32)arg0->posnX), (s16)(s32)(D_80159D98[i] + (f32)arg0->posnZ)) != 0) && (func_801073FC_1163AC(arg0, var_s2, (s32)D_80159D78[i], (s32)D_80159D98[i]) != 0)) {
 												var_s4 = 1; break;
 											}
 											i++;
 										} while (i < 4);
 											i = 4;
 											do {
-												if ((func_8010CF7C_11BF2C((s16)(s32)(D_80159D78[i] + (f32)var_s2->unk0), (s16)(s32)(D_80159D98[i] + (f32)var_s2->unk4)) != 0) && (func_801073FC_1163AC(arg0, var_s2, (s32)D_80159D78[i], (s32)D_80159D98[i]) != 0)) {
+												if ((func_8010CF7C_11BF2C((s16)(s32)(D_80159D78[i] + (f32)var_s2->posnX), (s16)(s32)(D_80159D98[i] + (f32)var_s2->posnZ)) != 0) && (func_801073FC_1163AC(arg0, var_s2, (s32)D_80159D78[i], (s32)D_80159D98[i]) != 0)) {
 													var_s4 = 1; break;
 												}
 												i++;
@@ -7502,8 +7502,8 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 									}
 									if (D_80159300 != 0) { return 7; }
 					if (func_800E60CC_F507C(2, D_80158E80[temp_s7]) != 0) { return 7; }
-									D_80158E68[0] = arg0->unk0;
-									D_80158E68[1] = arg0->unk4;
+									D_80158E68[0] = arg0->posnX;
+									D_80158E68[1] = arg0->posnZ;
 									D_80158E70[0] = 0xC8;
 									D_80158E70[1] = 0xC8;
 									D_80158E70[2] = 0xC8;
@@ -7586,8 +7586,8 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 
 	func_8010C4EC_11B49C(arg0);
 	height = vehicleType->height;
-	spD2 = arg0->unk2;
-	topHeight.raw[0] = arg0->unk2 + (height & 0xFFFF);
+	spD2 = arg0->posnY;
+	topHeight.raw[0] = arg0->posnY + (height & 0xFFFF);
 
 	if (arg1 == 0) {
 		func_801103B4_11F364(arg0, vehicleType);
@@ -7626,10 +7626,10 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		xPoint = D_80159D78;
 		zPoint = D_80159D98;
 		do {
-			bestY = *xPoint + arg0->unk0;
+			bestY = *xPoint + arg0->posnX;
 			if (minX >= bestY) minX = bestY;
 			if (bestY >= maxX) maxX = bestY;
-			bestY = *zPoint + arg0->unk4;
+			bestY = *zPoint + arg0->posnZ;
 			if (minZ >= bestY) minZ = bestY;
 			if (bestY >= maxZ) maxZ = bestY;
 			zPoint++;
@@ -7648,7 +7648,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 
 			if (bestY > 0) {
 
-				if (((func_800F9D24_108CD4((s16)gridX, (s16) i) + ((TerrainCollisionRow *)D_8013BB8C_14AB3C)[currentLevel].values[bestY - 16]) >= arg0->unk2) && (func_8010DC00_11CBB0(gridX, i, ((TerrainCollisionRow *)D_8013BC2C_14ABDC)[currentLevel].values[bestY - 16]) != 0)) {
+				if (((func_800F9D24_108CD4((s16)gridX, (s16) i) + ((TerrainCollisionRow *)D_8013BB8C_14AB3C)[currentLevel].values[bestY - 16]) >= arg0->posnY) && (func_8010DC00_11CBB0(gridX, i, ((TerrainCollisionRow *)D_8013BC2C_14ABDC)[currentLevel].values[bestY - 16]) != 0)) {
 					bestY = func_8010B804_11A7B4(bestY, arg0, gridX, (s16) i);
 					foundSurface = 1;
 					if (bestY == 0) {
@@ -7708,9 +7708,9 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		}
 	}
 
-	building = &buildingInstances[func_80117508_1264B8((s16) (arg0->unk4 - 0x400)) - 1];
+	building = &buildingInstances[func_80117508_1264B8((s16) (arg0->posnZ - 0x400)) - 1];
 	while (1) {
-		building++; if (((building - buildingInstances) >= 0xFF) || (arg0->unk4 < (building->zCoord - 0x400))) {
+		building++; if (((building - buildingInstances) >= 0xFF) || (arg0->posnZ < (building->zCoord - 0x400))) {
 			break;
 		}
 
@@ -7768,8 +7768,8 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 	xPoint = &D_80159D78[3]; zPoint = &D_80159D98[3];
 	gridX = 3;
 	do {
-		bestX = (s32) (*xPoint + (f32) arg0->unk0);
-		sp7C = (s32) (*zPoint + (f32) arg0->unk4);
+		bestX = (s32) (*xPoint + (f32) arg0->posnX);
+		sp7C = (s32) (*zPoint + (f32) arg0->posnZ);
 		if ((func_800F9D60_108D10((s16) bestX, (s16) sp7C, &spDA, &spD8, &spD6) != -1) && (spDA < spD6) && (spD6 >= bestY)) {
 			bestY = spD6;
 			spCC = spDA;
@@ -7783,10 +7783,10 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 			zPoint--;
 		} while (gridX--);
 
-	if ((func_800F9D60_108D10(arg0->unk0, arg0->unk4, &spDA, &spD8, &spD6) != -1) && (spDA < spD6) && (spD6 >= bestY)) {
+	if ((func_800F9D60_108D10(arg0->posnX, arg0->posnZ, &spDA, &spD8, &spD6) != -1) && (spDA < spD6) && (spD6 >= bestY)) {
 		bestY = spD6;
-		sp98 = (f32) arg0->unk0;
-		sp94 = (f32) arg0->unk4;
+		sp98 = (f32) arg0->posnX;
+		sp94 = (f32) arg0->posnZ;
 		spCC = spDA;
 		spCE = spD8;
 		spD0 = spD6;
@@ -7839,9 +7839,9 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 			}
 			return 9;
 		}
-		if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (waterLevel >= arg0->unk2)) {
+		if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (waterLevel >= arg0->posnY)) {
 			if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((spD6 - spD2) < 0x20) &&
-				(func_801081AC_11715C(arg0->unk0, arg0->unk4) != 0)) {
+				(func_801081AC_11715C(arg0->posnX, arg0->posnZ) != 0)) {
 				if (arg1 == 0) {
 					func_8010FAC8_11EA78(3, 0x800);
 					func_8010FAC8_11EA78(2, 2);
@@ -7858,7 +7858,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 					continue;
 				}
 				if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((spD6 - spD2) < 0x20) &&
-					(func_801081AC_11715C(arg0->unk0, arg0->unk4) == 0)) {
+					(func_801081AC_11715C(arg0->posnX, arg0->posnZ) == 0)) {
 					if (arg1 == 0) {
 						func_8010FAC8_11EA78(3, 4);
 						func_8010FAC8_11EA78(2, 2);
@@ -7892,7 +7892,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		continue;
 	}
 	if ((spD6 < spD2) && (arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
-		if ((waterLevel < arg0->unk2) && (arg1 == 0)) {
+		if ((waterLevel < arg0->posnY) && (arg1 == 0)) {
 			func_8010FAC8_11EA78(2, 0x808);
 		}
 		continue;
@@ -7919,7 +7919,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		return 9;
 	}
 
-	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000) || (arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (waterLevel >= arg0->unk2)) {
+	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE) || (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000) || (arg0->flags & VEHICLE_FLAG_ON_BUILDING) || (waterLevel >= arg0->posnY)) {
 		if (arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING) {
 			if (arg1 == 0) {
 				func_8010FAC8_11EA78(2, 2);
@@ -7927,7 +7927,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 			continue;
 		}
 
-		if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (gridX = func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4), var_f0 = 0.33, gridX != 0)) {
+		if ((spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) && ((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (gridX = func_80108138_1170E8(arg0->posnX, arg0->posnY, arg0->posnZ), var_f0 = 0.33, gridX != 0)) {
 			if (arg1 == 0) {
 				func_8010FAC8_11EA78(3, 0x800);
 				func_8010FAC8_11EA78(2, 2);
@@ -7944,7 +7944,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 			if ((spD6 >= spD2) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && ((f64) spD6 <= ((f64) spD2 + ((f64) vehicleType->unk36 * var_f0))) && (arg0->flags & VEHICLE_FLAG_ON_BUILDING)) {
 			} else {
 				if ((vehicleType->typeFlags & 0x20) && (spDA < spD6) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_UNDER_BUILDING) &&
-					((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4) == 0)) {
+					((f64) (spD6 - spD2) < ((f64) vehicleType->unk36 * var_f0)) && (func_80108138_1170E8(arg0->posnX, arg0->posnY, arg0->posnZ) == 0)) {
 					if (arg1 == 0) {
 						func_8010FAC8_11EA78(3, 4);
 						func_8010FAC8_11EA78(2, 2);
@@ -7995,12 +7995,12 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		return gridX;
 	}
 
-	if (((waterLevel >= arg0->unk2) && !(vehicleTypes[arg0->typeIndex].typeFlags & 0x20)) ||
+	if (((waterLevel >= arg0->posnY) && !(vehicleTypes[arg0->typeIndex].typeFlags & 0x20)) ||
 		(!(vehicleTypes[arg0->typeIndex].typeFlags & 0x20) && !(vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000) && (vehicleTypes[arg0->typeIndex].typeFlags & 0x10000000))) {
 		xPoint = &D_80159D78[3]; zPoint = &D_80159D98[3];
 		gridX = 3;
 		do {
-			height = func_800F9D24_108CD4((s16) (s32) (*xPoint + (f32) arg0->unk0), (s16) (s32) (*zPoint + (f32) arg0->unk4));
+			height = func_800F9D24_108CD4((s16) (s32) (*xPoint + (f32) arg0->posnX), (s16) (s32) (*zPoint + (f32) arg0->posnZ));
 			if ((waterLevel < height) && (height >= spD2)) {
 				return 6;
 			}
@@ -8010,7 +8010,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 		} while (gridX--);
 	}
 
-	else if ((! (arg0->flags & VEHICLE_FLAG_AIRBORNE) || ((arg0->typeIndex == 0) && (waterLevel >= arg0->unk2))) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) {
+	else if ((! (arg0->flags & VEHICLE_FLAG_AIRBORNE) || ((arg0->typeIndex == 0) && (waterLevel >= arg0->posnY))) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) {
 		gridX = 3;
 		xPoint = &D_80159D78[3]; zPoint = &D_80159D98[3];
 		do {
@@ -8102,7 +8102,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 				vehicle->flags |= (0x8000 | VEHICLE_FLAG_NEEDS_COLLISION);
 				func_800FB44C_10A3FC(vehicle, spawnX);
 				func_800FB484_10A434(vehicle, spawnZ);
-				buildingIndex = func_8011E6FC_12D6AC(vehicle->unk0, vehicle->unk4, &groundHeight);
+				buildingIndex = func_8011E6FC_12D6AC(vehicle->posnX, vehicle->posnZ, &groundHeight);
 				func_800FB468_10A418(vehicle, groundHeight);
 
 				if (buildingIndex != -1) {
@@ -8128,7 +8128,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 				if (vehicle != D_80052B34) {
 					quarterRange = radius >> 2;
 
-					if (func_80112A64_121A14(centerX, centerZ, vehicle->unk0, vehicle->unk4) < (quarterRange * quarterRange)) {
+					if (func_80112A64_121A14(centerX, centerZ, vehicle->posnX, vehicle->posnZ) < (quarterRange * quarterRange)) {
 						spawnData = &vehicleStartInfos[vehicle->unk46 & 0x3F];
 						spawnX = ((spawnData->unk0 << 8) + 0x80);
 						spawnZ = ((spawnData->unk2 << 8) + 0x80);
@@ -8141,7 +8141,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 							vehicle->flags |= (0x8000 | VEHICLE_FLAG_NEEDS_COLLISION);
 							func_800FB44C_10A3FC(vehicle, spawnX);
 							func_800FB484_10A434(vehicle, spawnZ);
-							buildingIndex = func_8011E6FC_12D6AC(vehicle->unk0, vehicle->unk4, &groundHeight);
+							buildingIndex = func_8011E6FC_12D6AC(vehicle->posnX, vehicle->posnZ, &groundHeight);
 							func_800FB468_10A418(vehicle, groundHeight);
 
 							if (buildingIndex != -1) {
@@ -8216,8 +8216,8 @@ void func_80113248_1221F8(VehicleInstance *arg0) {
 	func_801131D4_122184(arg0);
 	func_800FDEA8_10CE58(D_80052B2C, 1);
 	func_800FDD8C_10CD3C(arg0);
-	CreateExplosion(arg0->unk0, arg0->unk2, arg0->unk4, 0x18);
-	func_80135D44_144CF4(arg0->unk0, arg0->unk2, arg0->unk4, 3.0f);
+	CreateExplosion(arg0->posnX, arg0->posnY, arg0->posnZ, 0x18);
+	func_80135D44_144CF4(arg0->posnX, arg0->posnY, arg0->posnZ, 3.0f);
 	D_801591AC = 0;
 	D_80158E6C = arg0;
 	D_8015931C = 0x64;
@@ -8241,20 +8241,20 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 
 	type = &vehicleTypes[arg0->typeIndex];
 	tableEntry = &D_80140768_14F718[type->weaponIndex];
-	wasAboveWater = waterLevel < arg0->unk2;
+	wasAboveWater = waterLevel < arg0->posnY;
 
 	if ((arg0->typeIndex == 0) || (type->typeFlags & 0x20000000)) {
 		func_8011DE60_12CE10(1);
 	}
 
-	func_800F9D60_108D10(arg0->unk0, arg0->unk4, &sp4E, &sp4C, &sp4A);
+	func_800F9D60_108D10(arg0->posnX, arg0->posnZ, &sp4E, &sp4C, &sp4A);
 
 	if ((arg0->typeIndex == 0) || (type->typeFlags & 0x20000000)) {
 		func_8011DE60_12CE10(0);
 	}
 
 	if (arg0->typeIndex == 0) {
-		sp4E = func_800F9D24_108CD4(arg0->unk0, arg0->unk4);
+		sp4E = func_800F9D24_108CD4(arg0->posnX, arg0->posnZ);
 	}
 
 	if (!(type->typeFlags & 0x100) && (sp4E < waterLevel)) {
@@ -8267,26 +8267,26 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 	}
 
 	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
-		if ((varA2 + 0x32) < arg0->unk2) {
+		if ((varA2 + 0x32) < arg0->posnY) {
 			arg0->flags |= VEHICLE_FLAG_AIRBORNE;
-		} else if ((arg0->typeIndex != 0) || ((varA2 - 0x20) < arg0->unk2) || (varA2 == sp4E)) {
+		} else if ((arg0->typeIndex != 0) || ((varA2 - 0x20) < arg0->posnY) || (varA2 == sp4E)) {
 			func_800FB468_10A418(arg0, (f32)varA2);
 		}
 	} else {
-		if (arg0->unk2 < varA2) {
+		if (arg0->posnY < varA2) {
 			func_80107890_116840(arg0);
 			func_80107970_116920(arg0, varA2);
 			func_800FB468_10A418(arg0, (f32)varA2);
-		} else if ((type->typeFlags & 0x20000000) && (arg0->unk2 < waterLevel) && ((arg0 != D_80052B34) || (D_801591AC != 6))) {
+		} else if ((type->typeFlags & 0x20000000) && (arg0->posnY < waterLevel) && ((arg0 != D_80052B34) || (D_801591AC != 6))) {
 			if (arg0->unkA < tableEntry->unk8) {
 				if (!(type->typeFlags & 0x100)) {
 					func_80107890_116840(arg0);
 					func_80107970_116920(arg0, waterLevel);
 				} else if ((f32)tableEntry->unk2 < arg0->forwardSpeed) {
 					if (type->typeFlags & 0x20000) {
-						arg0->unk2 = (type->height >> 1) + waterLevel + 1;
+						arg0->posnY = (type->height >> 1) + waterLevel + 1;
 					} else {
-						arg0->unk2 = waterLevel + 1;
+						arg0->posnY = waterLevel + 1;
 						if (arg0->elevation < 0) {
 							arg0->elevation = 0;
 						}
@@ -8302,7 +8302,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 			} else {
 				func_80123E90_132E40(arg0, (arg0->unkA - tableEntry->unk8) >> 3);
 			}
-		} else if ((type->typeFlags & 0x20000000) && (D_8015926C < (arg0->unk2 - func_800F9F00_108EB0(arg0->unk0, arg0->unk4)))) {
+		} else if ((type->typeFlags & 0x20000000) && (D_8015926C < (arg0->posnY - func_800F9F00_108EB0(arg0->posnX, arg0->posnZ)))) {
 			if (arg0->unk34 > 0.0f) {
 				arg0->unk34 = 0.0f;
 			}
@@ -8316,16 +8316,16 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 				}
 			}
 
-			func_800FB468_10A418(arg0, (f32)(func_800F9F00_108EB0(arg0->unk0, arg0->unk4) + D_8015926C));
+			func_800FB468_10A418(arg0, (f32)(func_800F9F00_108EB0(arg0->posnX, arg0->posnZ) + D_8015926C));
 		}
 	}
 
-	if ((waterLevel >= arg0->unk2) && (arg0->typeIndex != 0) && (arg0 == D_80052B34) && !(type->typeFlags & 0x10000000)) {
+	if ((waterLevel >= arg0->posnY) && (arg0->typeIndex != 0) && (arg0 == D_80052B34) && !(type->typeFlags & 0x10000000)) {
 		if (wasAboveWater) {
-			func_800FB238_10A1E8(arg0, arg0->unk0, arg0->unk4, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+			func_800FB238_10A1E8(arg0, arg0->posnX, arg0->posnZ, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
 		} else if (((f64)arg0->forwardSpeed > 5.0) && (D_80052A8C & 1)) {
 			func_800E1F70_F0F20(arg0);
-			func_801372B4_146264(arg0->unk0, arg0->unk2, arg0->unk4, 1);
+			func_801372B4_146264(arg0->posnX, arg0->posnY, arg0->posnZ, 1);
 		}
 	}
 }
@@ -8382,10 +8382,10 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 			if (arg0->typeIndex != 0) {
 				if ((D_80159320 & 0x20000000) && (arg0 == D_80052B34) && (arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 					if (currentLevel == LEVEL_SIBERIA) {
-						if ((arg0->typeIndex == 5) && (D_80158E7C->unk2 < arg0->unk2)) {
+						if ((arg0->typeIndex == 5) && (D_80158E7C->posnY < arg0->posnY)) {
 							func_800FDE00_10CDB0();
 						}
-						if ((D_80158E7C->typeIndex == 5) && (arg0->unk2 < D_80158E7C->unk2)) {
+						if ((D_80158E7C->typeIndex == 5) && (arg0->posnY < D_80158E7C->posnY)) {
 							func_800FDE00_10CDB0();
 						}
 					}
@@ -8507,8 +8507,8 @@ void func_80113CEC_122C9C(void) {
 			shortValue = sins((u16)(-0x4000U - yaw));
 			factor = (f32) shortValue / 32768.0;
 			z = (s32) (z + factor * (f64)radius);
-			angle = D_80052B34->unk0 - x;
-			shortValue = D_80052B34->unk4 - z;
+			angle = D_80052B34->posnX - x;
+			shortValue = D_80052B34->posnZ - z;
 			scratch = -angle;
 			if (scratch < angle) {
 				absDeltaX = angle;
@@ -8540,9 +8540,9 @@ void func_80113CEC_122C9C(void) {
 	if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 8)) {
 		RunGreeceMissionFunction(0x17, 0);
 	}
-	value = func_800F9D24_108CD4(D_80052B34->unk0, D_80052B34->unk4);
+	value = func_800F9D24_108CD4(D_80052B34->posnX, D_80052B34->posnZ);
 	waterHeight = waterLevel;
-	if (((waterHeight - 0x24) >= value) && (waterHeight >= D_80052B34->unk2)) {
+	if (((waterHeight - 0x24) >= value) && (waterHeight >= D_80052B34->posnY)) {
 		D_80159320 |= 0x1000;
 	} else {
 		D_80159320 &= ~0x1000;
@@ -8550,21 +8550,21 @@ void func_80113CEC_122C9C(void) {
 	if (gameplayMode != GAMEPLAY_MODE_UNKB) {
 		playerType = D_80052B34->typeIndex;
 		if ((playerType == 0) && (D_80159300 == 0)) {
-			if ((D_80159320 & 0x1000) || ((D_80052B34->unk2 < waterHeight) && (currentLevel == LEVEL_COMET))) {
+			if ((D_80159320 & 0x1000) || ((D_80052B34->posnY < waterHeight) && (currentLevel == LEVEL_COMET))) {
 				func_8010F218_11E1C8();
 			} else if (!(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 				drowningCounter = 0;
 				if (D_8013FD84_14ED34 != 0) {
 					if (D_8013FD84_14ED34 == 0x1E) {
-						func_800E0E9C_EFE4C(D_80052B34->unk0, D_80052B34->unk4, vehicleTypes[D_80052B34->typeIndex].unkC);
+						func_800E0E9C_EFE4C(D_80052B34->posnX, D_80052B34->posnZ, vehicleTypes[D_80052B34->typeIndex].unkC);
 					}
-					func_800CC7B0_DB760(5, 0x28, 5, D_80052B34->unk0, (s32) D_80052B34->unk2, (s32) D_80052B34->unk4);
+					func_800CC7B0_DB760(5, 0x28, 5, D_80052B34->posnX, (s32) D_80052B34->posnY, (s32) D_80052B34->posnZ);
 					D_8013FD84_14ED34 -= 1;
 				}
 			} else {
 				func_8010F218_11E1C8();
 			}
-		} else if (D_80052B34->unk2 < (waterHeight - 0x28)) {
+		} else if (D_80052B34->posnY < (waterHeight - 0x28)) {
 			if (vehicleTypes[playerType].typeFlags & 0x10000000) {
 				drowningCounter = 0;
 				D_8013FD84_14ED34 = 0;
@@ -8573,9 +8573,9 @@ void func_80113CEC_122C9C(void) {
 			}
 			if (D_80159320 & 0x20000) {
 				func_80123E90_132E40(D_80052B34, 0xA);
-				func_801371B8_146168(D_80052B34, 0xFE, D_80052B34->unk0, ((WaterLevelValue *)&waterLevel)->halves.low, (s32) D_80052B34->unk4, 0.5f);
+				func_801371B8_146168(D_80052B34, 0xFE, D_80052B34->posnX, ((WaterLevelValue *)&waterLevel)->halves.low, (s32) D_80052B34->posnZ, 0.5f);
 				if (!(D_80052A8C & 7)) {
-					func_800DEA08_ED9B8(D_80052B34->unk0, (s16) (D_80052B34->unk2 + 0x32), D_80052B34->unk4, 0xC8, 4, 4, 0x28, 0xC8, 0xFF, 0xD2, 0xAA);
+					func_800DEA08_ED9B8(D_80052B34->posnX, (s16) (D_80052B34->posnY + 0x32), D_80052B34->posnZ, 0xC8, 4, 4, 0x28, 0xC8, 0xFF, 0xD2, 0xAA);
 				}
 			}
 		} else if (vehicleTypes[playerType].typeFlags & 0x10000000) {
@@ -8670,8 +8670,8 @@ void func_80113CEC_122C9C(void) {
 			if (D_80052B34 == D_80158E6C) {
 				func_800FDEA8_10CE58(D_80052B2C, 1);
 			}
-			CreateExplosion(D_80158E6C->unk0, D_80158E6C->unk2, D_80158E6C->unk4, 0x18);
-			func_80135D44_144CF4(D_80158E6C->unk0, D_80158E6C->unk2, D_80158E6C->unk4, 3.0f);
+			CreateExplosion(D_80158E6C->posnX, D_80158E6C->posnY, D_80158E6C->posnZ, 0x18);
+			func_80135D44_144CF4(D_80158E6C->posnX, D_80158E6C->posnY, D_80158E6C->posnZ, 3.0f);
 			func_800FDD8C_10CD3C(D_80158E6C);
 		}
 	}
@@ -8702,7 +8702,7 @@ void func_80113CEC_122C9C(void) {
 						func_80015674_16274(weaponTable[D_80159236].unkC);
 					}
 				}
-				if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->unk2)) {
+				if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->posnY)) {
 					func_80123E90_132E40(vehicle, 0x7FFF);
 				}
 				if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
@@ -8710,14 +8710,14 @@ void func_80113CEC_122C9C(void) {
 					if ((currentLevel != LEVEL_SIBERIA) || (shortValue != 0xF)) {
 						if (shortValue == 0) {
 							if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) && (((u32)D_80052A8C % 60U) < 0x1EU)) {
-								if (vehicle->unk2 < (waterLevel - 0xA)) {
-									func_800D8FA0_E7F50(vehicle->unk0, (s16)(vehicle->unk2 + 0xA), vehicle->unk4);
-									func_800D8FA0_E7F50(vehicle->unk0, (s16)(vehicle->unk2 + 0xA), vehicle->unk4);
+								if (vehicle->posnY < (waterLevel - 0xA)) {
+									func_800D8FA0_E7F50(vehicle->posnX, (s16)(vehicle->posnY + 0xA), vehicle->posnZ);
+									func_800D8FA0_E7F50(vehicle->posnX, (s16)(vehicle->posnY + 0xA), vehicle->posnZ);
 								}
 							}
-						} else if ((vehicle->unk2 < (waterLevel - 0xA)) && (((u32)D_80052A8C % 60U) < 0x1EU)) {
-							func_800D8FA0_E7F50(vehicle->unk0, (s16)(vehicle->unk2 + 0xA), vehicle->unk4);
-							func_800D8FA0_E7F50(vehicle->unk0, (s16)(vehicle->unk2 + 0xA), vehicle->unk4);
+						} else if ((vehicle->posnY < (waterLevel - 0xA)) && (((u32)D_80052A8C % 60U) < 0x1EU)) {
+							func_800D8FA0_E7F50(vehicle->posnX, (s16)(vehicle->posnY + 0xA), vehicle->posnZ);
+							func_800D8FA0_E7F50(vehicle->posnX, (s16)(vehicle->posnY + 0xA), vehicle->posnZ);
 						}
 					}
 				}
@@ -8744,7 +8744,7 @@ void func_80113CEC_122C9C(void) {
 
 					} else {
 
-						if (!(((vehicle->unk0 >= (D_80052B34->unk0 - 0x1200)) && ((D_80052B34->unk0 + 0x1200) >= vehicle->unk0) && (vehicle->unk4 >= (D_80052B34->unk4 - 0x1200)) && ((D_80052B34->unk4 + 0x1200) >= vehicle->unk4)) || ((remainingVehicles & 3) == (D_80052A8C & 3)) || ((currentLevel == LEVEL_AMERICA) && (typeIndex == 0xD)) || ((currentLevel == LEVEL_SIBERIA) && ((typeIndex == 0x11) || (typeIndex == 0x12))))) {
+						if (!(((vehicle->posnX >= (D_80052B34->posnX - 0x1200)) && ((D_80052B34->posnX + 0x1200) >= vehicle->posnX) && (vehicle->posnZ >= (D_80052B34->posnZ - 0x1200)) && ((D_80052B34->posnZ + 0x1200) >= vehicle->posnZ)) || ((remainingVehicles & 3) == (D_80052A8C & 3)) || ((currentLevel == LEVEL_AMERICA) && (typeIndex == 0xD)) || ((currentLevel == LEVEL_SIBERIA) && ((typeIndex == 0x11) || (typeIndex == 0x12))))) {
 							continue;
 						}
 					}
@@ -8799,19 +8799,19 @@ void func_80113CEC_122C9C(void) {
 								randomX = func_800038E0_44E0();
 								randomY = func_800038E0_44E0();
 								value = func_800038E0_44E0();
-								CreateExplosion((s16) (((randomX % radius) + vehicle->unk0) - result), (s16) (((randomY % radius) + vehicle->unk2) - result), (s16) (((value % radius) + vehicle->unk4) - result), 0x16);
+								CreateExplosion((s16) (((randomX % radius) + vehicle->posnX) - result), (s16) (((randomY % radius) + vehicle->posnY) - result), (s16) (((value % radius) + vehicle->posnZ) - result), 0x16);
 								D_801591B8 = func_800038E0_44E0() & 0xB;
 							}
 						} else {
 							func_8010895C_11790C(vehicle);
 						}
-						if (func_800F9FAC_108F5C(vehicle->unk0, vehicle->unk4) >= vehicle->unk2) {
+						if (func_800F9FAC_108F5C(vehicle->posnX, vehicle->posnZ) >= vehicle->posnY) {
 							func_80113248_1221F8(vehicle);
 							continue;
 						}
 					} else {
 						waterHeight = waterLevel;
-						height = vehicle->unk2;
+						height = vehicle->posnY;
 						scratch = vehicle->flags & VEHICLE_FLAG_AIRBORNE;
 						if (waterHeight >= height) {
 							if (scratch != 0) {
@@ -8844,7 +8844,7 @@ void func_80113CEC_122C9C(void) {
 				}
 
 				if ((vehicle == D_80052B34) && (vehicle->typeIndex == 0)) {
-					if (!(vehicle->flags & VEHICLE_FLAG_AIRBORNE) || (waterLevel >= vehicle->unk2)) {
+					if (!(vehicle->flags & VEHICLE_FLAG_AIRBORNE) || (waterLevel >= vehicle->posnY)) {
 						D_80159320 &= 0xFFDFFFFF;
 					}
 					if (!(D_80159320 & 0x200000)) {
@@ -8853,7 +8853,7 @@ void func_80113CEC_122C9C(void) {
 				}
 
 				waterHeight = waterLevel;
-				height = vehicle->unk2;
+				height = vehicle->posnY;
 				if ((height == (u32)waterHeight) || ((vehicleTypes[vehicle->typeIndex].typeFlags & 0x20000) && (height < (waterHeight + 0xC8)))) {
 					func_800E1F70_F0F20(vehicle);
 				}
@@ -8883,7 +8883,7 @@ void func_80113CEC_122C9C(void) {
 					if (vehicle == D_80052B34) {
 						value = type->typeFlags;
 						if ((value & 0x20000000) && !(value & 0x20000) && (vehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
-							if ((vehicle->unk0 == (s32) D_80159194) && (vehicle->unk2 == (s32) D_8015919C) && (vehicle->unk4 == (s32) D_80159198)) {
+							if ((vehicle->posnX == (s32) D_80159194) && (vehicle->posnY == (s32) D_8015919C) && (vehicle->posnZ == (s32) D_80159198)) {
 								osSyncPrintf("Max static count %d\n", D_80159306);
 								if (++D_80159306 > 20) {
 									D_80159306 = 0;
@@ -8905,9 +8905,9 @@ void func_80113CEC_122C9C(void) {
 	if (D_80159320 & 0x2000) {
 		func_800FAD10_109CC0();
 	}
-	D_80159050[D_8015904C].x = D_80052B2C->vehicle->unk0;
-	D_80159050[D_8015904C].y = D_80052B2C->vehicle->unk2;
-	D_80159050[D_8015904C].z = D_80052B2C->vehicle->unk4;
+	D_80159050[D_8015904C].x = D_80052B2C->vehicle->posnX;
+	D_80159050[D_8015904C].y = D_80052B2C->vehicle->posnY;
+	D_80159050[D_8015904C].z = D_80052B2C->vehicle->posnZ;
 	D_8015904C++;
 	D_8015904C %= 50;
 }
@@ -9002,9 +9002,9 @@ void func_80115A74_124A24(void) {
 			do {
 				func_800FB44C_10A3FC(vehicle, (f32)(((func_800038E0_44E0() % xRange) + 0x4B) << 8));
 				func_800FB484_10A434(vehicle, (f32)(((func_800038E0_44E0() % zRange) - 0x66) << 8));
-				func_800FB468_10A418(vehicle, (f32)(func_800F9D24_108CD4(vehicle->unk0, vehicle->unk4) + 0x190));
-				value = vehicle->unk0;
-			} while ((value >= 0x4E00) && (value < 0x5501) && (vehicle->unk4 >= -0x6400) && (vehicle->unk4 < 0x5E01));
+				func_800FB468_10A418(vehicle, (f32)(func_800F9D24_108CD4(vehicle->posnX, vehicle->posnZ) + 0x190));
+				value = vehicle->posnX;
+			} while ((value >= 0x4E00) && (value < 0x5501) && (vehicle->posnZ >= -0x6400) && (vehicle->posnZ < 0x5E01));
 			value = func_800038E0_44E0();
 			do {} while (0);
 			vehicle->direction = value;
@@ -9036,14 +9036,14 @@ void func_80115CC0_124C70(void)
 			{
 				var_s0->unk6 = -0x4000;
 				var_s0->direction = var_s0->unk6;
-				func_800FB44C_10A3FC(var_s0, (f32)((s16)((var_s0->unk0 & 0xFF00) + 0xC3)));
+				func_800FB44C_10A3FC(var_s0, (f32)((s16)((var_s0->posnX & 0xFF00) + 0xC3)));
 				var_s3 = var_s0;
 			}
 			else
 			{
 				var_s0->unk6 = -0x8000;
 				var_s0->direction = var_s0->unk6;
-				func_800FB484_10A434(var_s0, (f32)((s16)((var_s0->unk4 & 0xFF00) + 0x37)));
+				func_800FB484_10A434(var_s0, (f32)((s16)((var_s0->posnZ & 0xFF00) + 0x37)));
 				var_s4 = var_s0;
 			}
 		}

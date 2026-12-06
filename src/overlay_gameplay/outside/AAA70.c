@@ -193,7 +193,7 @@ void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2)
 	s16 sp34;
 	s16 var_v1;
 
-	sp36 = func_80003824_4424((f32)(D_80052B34->unk4 - arg1), (f32)(D_80052B34->unk0 - arg0)) - cameraViewYaw;
+	sp36 = func_80003824_4424((f32)(D_80052B34->posnZ - arg1), (f32)(D_80052B34->posnX - arg0)) - cameraViewYaw;
 	sp34 = ((150.0 * ((f32)sins(sp36) / 32768.0)) + (displayWidth >> 1));
 	var_v1 = ((150.0 * ((f32)coss(sp36) / 32768.0)) + (screenHeight >> 1));
 	if (sp34 > 0x117)
@@ -1310,8 +1310,8 @@ void func_8009FB58_AEB08(void) {
 		centerX = (wayPointX << 8) + 0x80;
 		player = D_80052B34;
 		centerZ = (wayPointZ << 8) + 0x80;
-		if ((player->unk0 >= centerX - 0x200) && (player->unk0 <= centerX + 0x200) &&
-			(player->unk4 >= centerZ - 0x200) && (player->unk4 <= centerZ + 0x200)) {
+		if ((player->posnX >= centerX - 0x200) && (player->posnX <= centerX + 0x200) &&
+			(player->posnZ >= centerZ - 0x200) && (player->posnZ <= centerZ + 0x200)) {
 			gzip_data_0000 = 0;
 		} else {
 			func_8009C1D8_AB188(centerX, centerZ, 1);
@@ -1342,8 +1342,8 @@ void func_8009FB58_AEB08(void) {
 
 		func_8009C1D8_AB188(((SignedWord *)&D_8014ED04)->halves.low, ((SignedWord *)&D_8014ED08)->halves.low, 1);
 
-		value = func_800F9C40_108BF0(D_80052B34->unk0 - D_8014ED04);
-		if ((u32)(func_800F9C40_108BF0(D_80052B34->unk4 - D_8014ED08) + value) < 0x190000U) {
+		value = func_800F9C40_108BF0(D_80052B34->posnX - D_8014ED04);
+		if ((u32)(func_800F9C40_108BF0(D_80052B34->posnZ - D_8014ED08) + value) < 0x190000U) {
 			D_8014ED04 = 0x186A0;
 		}
 	}
@@ -1385,11 +1385,11 @@ void func_8009FB58_AEB08(void) {
 			if ((void *)alien == &D_80052B34) {}
 			if ((void *)alien == &D_80052A8C) {}
 
-			value = func_800F9C40_108BF0((D_80052B34->unk0 - alien->unk0) >> 2);
-			if (func_800F9C40_108BF0((D_80052B34->unk4 - alien->unk4) >> 2) + value >= 0xC351) {
+			value = func_800F9C40_108BF0((D_80052B34->posnX - alien->posnX) >> 2);
+			if (func_800F9C40_108BF0((D_80052B34->posnZ - alien->posnZ) >> 2) + value >= 0xC351) {
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, ((D_80052A8C & 0xFFFF) * 0x10) & 0xFF & 0xFF & 0xFF & 0xFF);
 
-				func_8009C1D8_AB188(alien->unk0, alien->unk4, 1);
+				func_8009C1D8_AB188(alien->posnX, alien->posnZ, 1);
 			}
 		}
 		alien--;
@@ -1451,10 +1451,10 @@ void DisplayScanner(void) {
 
 			if ((alien->typeIndex >= 3) || ((alien->typeIndex == 1) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {
 				firstPlayer = D_80052B34;
-				mapX = alien->unk0;
-				mapZ = alien->unk4;
-				mapX -= firstPlayer->unk0;
-				mapZ -= firstPlayer->unk4;
+				mapX = alien->posnX;
+				mapZ = alien->posnZ;
+				mapX -= firstPlayer->posnX;
+				mapZ -= firstPlayer->posnZ;
 				mapX = (mapX + 0x1000) >> 8;
 				mapZ = (mapZ + 0x1000) >> 8;
 
@@ -1489,10 +1489,10 @@ void DisplayScanner(void) {
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &displayWidth)) && (player == vehicle)) {}
 
 			if ((player != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->typeIndex != 0x12))) {
-				mapX = vehicle->unk0;
-				mapZ = vehicle->unk4;
-				mapX -= player->unk0;
-				mapZ -= player->unk4;
+				mapX = vehicle->posnX;
+				mapZ = vehicle->posnZ;
+				mapX -= player->posnX;
+				mapZ -= player->posnZ;
 				mapX = (mapX + 0x1000) >> 8;
 				mapZ = (mapZ + 0x1000) >> 8;
 
@@ -2224,9 +2224,9 @@ void func_800A2D98_B1D48(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
   gDPPipeSync(displayListCursor++);
   gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
   gDPSetPrimColor(displayListCursor++, 0, 0, D_8014F618.unk77, D_8014F618.unk78, ((0, D_8014F618)).unk79, D_8014F618.unk69);
-  dx = D_80052B34->unk0 - arg0;
-  dy = D_80052B34->unk2 - pointY;
-  dz = D_80052B34->unk4 - arg2;
+  dx = D_80052B34->posnX - arg0;
+  dy = D_80052B34->posnY - pointY;
+  dz = D_80052B34->posnZ - arg2;
   sqrtf((((dx) * (dx)) + ((dy) * (dy))) + ((dz) * dz));
   dx = ((D_80047954 * 4.0f) - arg0);
   dy = ((D_80047958 * 4.0f) - pointY);
@@ -2302,13 +2302,13 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 		if (D_8013D76C_14C71C > 0) {
 			D_8013D76C_14C71C--;
 		}
-		D_8013D5D0_14C580.word = arg0->unk0;
-		D_8013D5D4_14C584.word = arg0->unk2;
-		D_8013D5D8_14C588.word = arg0->unk4;
+		D_8013D5D0_14C580.word = arg0->posnX;
+		D_8013D5D4_14C584.word = arg0->posnY;
+		D_8013D5D8_14C588.word = arg0->posnZ;
 
-		dx = D_80052B2C->unk0 - arg0->unk0;
-		dz = D_80052B2C->unk8 - arg0->unk4;
-		distance = sqrtf(func_800047FC_53FC(D_80052B2C->unk4 - arg0->unk2) + (dx * dx) + (dz * dz));
+		dx = D_80052B2C->unk0 - arg0->posnX;
+		dz = D_80052B2C->unk8 - arg0->posnZ;
+		distance = sqrtf(func_800047FC_53FC(D_80052B2C->unk4 - arg0->posnY) + (dx * dx) + (dz * dz));
 		value = D_8013D774_14C724;
 		distance = ((distance - value) / 2) + value;
 		D_8013D774_14C724 = distance;

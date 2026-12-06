@@ -987,9 +987,9 @@ typedef enum VehicleFlags {
 } VehicleFlags;
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
+	/* 0x00 */ s16 posnX; // X position (US unk0) (src: EXE, high)
+	/* 0x02 */ s16 posnY; // Y position (US unk2) (src: EXE, high)
+	/* 0x04 */ s16 posnZ; // Z position (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 unk6; // X rotation
 	/* 0x08 */ s16 unk8; // Y rotation
 	/* 0x0A */ s16 unkA; // Z rotation
@@ -1165,9 +1165,9 @@ typedef enum AlienFlags {
 typedef struct {
 	  union {
 	struct {
-	/* 0x00 */ s16 unk0; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units)
-	/* 0x02 */ s16 unk2; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120)
-	/* 0x04 */ s16 unk4; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416)
+	/* 0x00 */ s16 posnX; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units) (US unk0) (src: EXE, high)
+	/* 0x02 */ s16 posnY; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120) (US unk2) (src: EXE, high)
+	/* 0x04 */ s16 posnZ; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416) (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 unk6; // X orientation
 		};
 	u8 alienIds[8];

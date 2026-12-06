@@ -275,7 +275,7 @@ void func_80070440_7F3F0(void)
 	D_80052B2C->unk1E = 0x71C;
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk0 = ((((((f32)coss(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unkC);
-	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->unk2));
+	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->posnY));
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk8 = ((((((f32)sins(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unk14);
 	cullDisabled = 0;
@@ -892,10 +892,10 @@ void doOutsideGameplayLoop(void)
 			ClearHeldButtons(0xDF3F, 1);
 		}
 		func_80070BFC_7FBAC();
-		func_800BC2F8_CB2A8(D_80052B34->unk0, D_80052B34->unk4);
+		func_800BC2F8_CB2A8(D_80052B34->posnX, D_80052B34->posnZ);
 		if (currentControllerStates[0].button & BUTTON_D_LEFT)
 		{
-			osSyncPrintf("Position %d, %d, %d\n", D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4);
+			osSyncPrintf("Position %d, %d, %d\n", D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ);
 		}
 		if (D_801493E6 != 0)
 		{
@@ -1039,7 +1039,7 @@ void doOutsideGameplayLoop(void)
 				cullDisabled = 0;
 				D_8004DC60 = 0;
 			}
-			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
+			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->posnX, D_80052B34->posnZ);
 			SetCurrentShieldWallBounds();
 			GiveDelayedPowerUps();
 			func_80115A74_124A24();

@@ -2373,7 +2373,7 @@ void func_800B879C_C774C(void) {
 		if (count--) {
 			do {
 				vehicle = &vehicleInstances[D_80158E80[count]];
-				if ((((vehicle->unk0 >> 8) - D_8014F83C) < 0x60) && (((vehicle->unk4 >> 8) - D_8014F83E) < 0x60)) {
+				if ((((vehicle->posnX >> 8) - D_8014F83C) < 0x60) && (((vehicle->posnZ >> 8) - D_8014F83E) < 0x60)) {
 					vehicle->flags |= 1;
 				}
 			} while (count--);
@@ -2563,7 +2563,7 @@ void func_800B8F30_C7EE0(s16 tileX, s16 tileZ, u8 craterType) {
 		break;
 
 	case 2:
-		height = func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4);
+		height = func_800B84D0_C7480(D_80052B34->posnX, D_80052B34->posnZ);
 		func_800B8C2C_C7BDC(tileX, tileZ, (s16)(height >> 8));
 		D_8014F832 = 2;
 		D_8014F850 = 1.0f;
@@ -2827,8 +2827,8 @@ void func_800B9C28_C8BD8(void) {
 
 	color4 = D_8013DAF8_14CAA8;
 
-	pos.x = D_80052B34->unk0;
-	pos.z = D_80052B34->unk4;
+	pos.x = D_80052B34->posnX;
+	pos.z = D_80052B34->posnZ;
 
 	func_800B99A8_C8958(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
 	func_800B99A8_C8958(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
@@ -3175,20 +3175,20 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				}
 			}
 
-			tileScratch = D_80052B34->unk0 - worldX;
+			tileScratch = D_80052B34->posnX - worldX;
 			if (tileScratch >= 0) {
 				tileBase = tileScratch;
 			} else {
 				tileBase = -tileScratch;
 			}
 			if (tileBase < 0x100) {
-				heightDiff = D_80052B34->unk4 - rowZ;
+				heightDiff = D_80052B34->posnZ - rowZ;
 				if (heightDiff >= 0) {
 					magnitude = heightDiff;
 				} else {
 					magnitude = -heightDiff;
 				}
-				if ((magnitude < 0x100) && (D_80052B34->unk2 < (waterLevel + 0x10))) {
+				if ((magnitude < 0x100) && (D_80052B34->posnY < (waterLevel + 0x10))) {
 					*flag = 1;
 					continue;
 				}
@@ -3686,8 +3686,8 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 	u16 *tilePtr;
 	s16 (*tiles)[256];
 
-	sp36 = alienInstances[arg0].unk0;
-	sp34 = alienInstances[arg0].unk4;
+	sp36 = alienInstances[arg0].posnX;
+	sp34 = alienInstances[arg0].posnZ;
 	tiles = D_8014F8A0;
 	a1 = (sp34 >> 8) + 0x80;
 	a3 = (sp36 >> 8) + 0x80;
@@ -3696,7 +3696,7 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 		((texBlockMap[(a1 / 4) * 0x40 + (a3 / 4)] & 0xF) == 7) && (((u32)*tilePtr >> 0xF) != 1)) {
 		*tilePtr = (*tilePtr & 0xFC3F) | 0x380;
 		func_800DF038_EDFE8(sp36, (func_800B84D0_C7480(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
-		func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+		func_800DF848_EE7F8(alienInstances[arg0].posnX, alienInstances[arg0].posnY, alienInstances[arg0].posnZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
 		RemoveAlien(arg0);
 		return 1;
 	}
@@ -4050,7 +4050,7 @@ void func_800BD8B8_CC868(void) {
 	}
 
 	if (D_801591AC == 5) {
-		currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
+		currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->posnX, D_80052B34->posnZ);
 		SetCurrentShieldWallBounds();
 		func_800FAC90_109C40();
 	}
@@ -4070,7 +4070,7 @@ void func_800BD8B8_CC868(void) {
 
 		if (state >= 0x50) {
 			gateX = D_8003E0FC_3ECFC[currentLevel - 1][i].xPosition << 8;
-			diff = D_80052B34->unk0 - gateX;
+			diff = D_80052B34->posnX - gateX;
 			if (diff >= 0) {
 				absX = diff;
 			} else {
@@ -4078,7 +4078,7 @@ void func_800BD8B8_CC868(void) {
 			}
 			if (absX < 0xFA) {
 				gateZ = D_8003E0FC_3ECFC[currentLevel - 1][i].zPosition << 8;
-				diff = D_80052B34->unk4 - gateZ;
+				diff = D_80052B34->posnZ - gateZ;
 				if (diff >= 0) {
 					absZ = diff;
 				} else {
@@ -4086,12 +4086,12 @@ void func_800BD8B8_CC868(void) {
 				}
 				if (absZ < 0xFA) {
 					if (D_8003E0FC_3ECFC[currentLevel - 1][i].unk9 == 1) {
-						if (gateZ < D_80052B34->unk4) {
+						if (gateZ < D_80052B34->posnZ) {
 							currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk8;
 						} else {
 							currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk7;
 						}
-					} else if (gateX < D_80052B34->unk0) {
+					} else if (gateX < D_80052B34->posnX) {
 						currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk8;
 					} else {
 						currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk7;
@@ -4206,7 +4206,7 @@ void func_800BDDCC_CCD7C(void) {
 			func_80006DAC_79AC(0x64, 0); // start frontend/game over screen countdown ~5 seconds
 			func_80123AC4_132A74(D_80052B34); // kill active player vehicle
 			func_80123AC4_132A74(D_80052B34); // kill active player vehicle again ensuring Adam dies
-			func_800DFBA8_EEB58(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0xFA, 6); // player-centered explosion effects
+			func_800DFBA8_EEB58(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, 0xFA, 6); // player-centered explosion effects
 			D_80151DD0 = 4;
 		}
 	}
@@ -4221,8 +4221,8 @@ void func_800BDDCC_CCD7C(void) {
 
 	// 2 away from max human count - random white splash visual effects on ground only
 	if ((D_80151DD0 == 1) && ((D_80052A8C % 5U) == 0)) {
-		x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-		z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+		x = ((func_800038E0_44E0() / 32) + D_80052B34->posnX) - 0x404;
+		z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 		value = func_800B84D0_C7480(x, z);
 		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
@@ -4232,8 +4232,8 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random white splash effects on the ground
 		if (((u32)value % 3U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->posnX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
@@ -4242,8 +4242,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 9U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->posnX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 			func_800DF9C8_EE978(x, (s16)(func_800B84D0_C7480(x, z) >> 8), z, 0x32, 0, 0);
 		}
 	}
@@ -4251,8 +4251,8 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random expanding light ring visual effects on the ground
 		if ((value & 7) == 0) {
-			position.x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			position.z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			position.x = ((func_800038E0_44E0() / 32) + D_80052B34->posnX) - 0x404;
+			position.z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 			color.r = (func_800038E0_44E0() / 512) + 0x7F;
 			color.g = (func_800038E0_44E0() / 512) + 0x7F;
 			color.b = (func_800038E0_44E0() / 512) + 0x7F;
@@ -4262,8 +4262,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 5U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->posnX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			func_800DF9C8_EE978(x, (s16)(value >> 8), z, (func_800038E0_44E0() % 0x32) + 0x3C, 0, 0);
 			value = D_80052A8C;
@@ -4271,8 +4271,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random lightning visual effects
 		if (((u32)value % 10U) == 3) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->posnX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			
 			func_800D16BC_E066C(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
@@ -4610,8 +4610,8 @@ s32 func_800C0D1C_CFCCC(s16 arg0, s16 arg1, s32 arg2) {
 
 	if ((D_8013D9C0_14C970[0] == 0) && ((u8)D_8013D9B0_14C960 == 0) && (D_8013D9AC_14C95C == 0)) {
 		D_8013D9CC_14C97C = arg2;
-		dx = BH_ABS((D_80052B34->unk0 >> 7) - arg0);
-		dz = BH_ABS((D_80052B34->unk4 >> 7) - arg1);
+		dx = BH_ABS((D_80052B34->posnX >> 7) - arg0);
+		dz = BH_ABS((D_80052B34->posnZ >> 7) - arg1);
 		D_8013D9C4_14C974[0] = (s32)sqrtf(dx * dx + dz * dz);
 		if (arg2 != 0) {
 			D_8013D9C0_14C970[0] = 0;

@@ -126,12 +126,12 @@ void func_80132740_1416F0(CameraState *arg0) {
 		D_80160138.value = lodColor;
 	}
 	arg0->nearFarMode = 1;
-	arg0->unk30 = (f32) sp1C->unk0;
+	arg0->unk30 = (f32) sp1C->posnX;
 	{
 		s16 temp_v0 = vehicleTypes[D_80052B34->typeIndex].height;
-		arg0->unk34 = (f32) (temp_v0 - (temp_v0 >> 2)) + (f32) sp1C->unk2;
+		arg0->unk34 = (f32) (temp_v0 - (temp_v0 >> 2)) + (f32) sp1C->posnY;
 	}
-	arg0->unk38 = (f32) sp1C->unk4;
+	arg0->unk38 = (f32) sp1C->posnZ;
 	D_801600F8 = arg0->vehiclePosition;
 	D_80160104 = 0;
 	D_8016014C = 0;
@@ -407,9 +407,9 @@ void func_801333D0_142380(CameraState *arg0) {
 	D_80157578 = arg0->unk58;
 	arg0->radiusTarget = 0xB9;
 	temp_f20 = 30.0f;
-	sp3C.x = (f32)(vehicle->unk0 - (((f32)coss((u16)arg0->unk58) / 32768.0) * temp_f20));
-	sp3C.y = (f32)(vehicle->unk2 + 0x4B);
-	sp3C.z = (f32)(vehicle->unk4 - (((f32)sins((u16)arg0->unk58) / 32768.0) * temp_f20));
+	sp3C.x = (f32)(vehicle->posnX - (((f32)coss((u16)arg0->unk58) / 32768.0) * temp_f20));
+	sp3C.y = (f32)(vehicle->posnY + 0x4B);
+	sp3C.z = (f32)(vehicle->posnZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * temp_f20));
 	func_801336CC_14267C(arg0, &sp3C);
 }
 
@@ -427,9 +427,9 @@ void func_801336CC_14267C(CameraState *arg0, Vec3f *arg1) {
 	s32 temp_v0;
 	s32 var_v1;
 
-	temp_f14 = (f32) D_80159020->unk0;
-	temp_f16 = (f32) D_80159020->unk2;
-	sp20 = (f32) D_80159020->unk4;
+	temp_f14 = (f32) D_80159020->posnX;
+	temp_f16 = (f32) D_80159020->posnY;
+	sp20 = (f32) D_80159020->posnZ;
 	temp_f0 = temp_f14 - arg1->x;
 	sp44 = temp_f16 - arg1->y;
 	temp_f2 = sp20 - arg1->z;
@@ -540,9 +540,9 @@ void func_80133A54_142A04(CameraState *arg0) {
 
 	arg0->radiusTarget = 0x73;
 	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].unkC * 2);
-	sp44.x = (f32)(vehicle->unk0 - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
-	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->unk2 + 0x32);
-	sp44.z = (f32)(vehicle->unk4 - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
+	sp44.x = (f32)(vehicle->posnX - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
+	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->posnY + 0x32);
+	sp44.z = (f32)(vehicle->posnZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
 
 	func_801336CC_14267C(arg0, &sp44);
 }
@@ -600,9 +600,9 @@ void func_80133E94_142E44(s32 arg0) {
 // AI - Update camera target to vehicle position
 void func_80133EBC_142E6C(CameraState *arg0) {
 	VehicleInstance *veh = D_80052B34;
-	arg0->unk30 = (f32) veh->unk0;
-	arg0->unk34 = (f32) veh->unk2 + (f32) D_80160188;
-	arg0->unk38 = (f32) veh->unk4;
+	arg0->unk30 = (f32) veh->posnX;
+	arg0->unk34 = (f32) veh->posnY + (f32) D_80160188;
+	arg0->unk38 = (f32) veh->posnZ;
 	*(Vec3f*)&arg0->unk24 = *(Vec3f*)&arg0->unk30;
 }
 
@@ -1179,9 +1179,9 @@ void func_801354C0_144470(CameraState *arg0) {
 	f32 var_f2;
 	VehicleInstance *v1 = D_80052B34;
 
-	arg0->unk30 = (f32)v1->unk0;
-	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->unk2;
-	arg0->unk38 = (f32)v1->unk4;
+	arg0->unk30 = (f32)v1->posnX;
+	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->posnY;
+	arg0->unk38 = (f32)v1->posnZ;
 	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
 	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
 	arg0->unk28 = arg0->unk34;
@@ -1687,9 +1687,9 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	switch (sp1C->direction)
 	{
 	case 0:
-		if (sp30 < player->unk4 &&
-			(player->unk0 >= (sp32 - 0x13)) &&
-			((sp32 - -0x13) >= player->unk0) &&
+		if (sp30 < player->posnZ &&
+			(player->posnX >= (sp32 - 0x13)) &&
+			((sp32 - -0x13) >= player->posnX) &&
 			(player->direction >= (-0x6000)) &&
 			(player->direction < (-0x1FFF)))
 		{
@@ -1697,9 +1697,9 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		break;
 
 	case 1:
-		if (sp32 < player->unk0 &&
-			(player->unk4 >= (sp30 - 0x13)) &&
-			((sp30 + 0x13) >= player->unk4) &&
+		if (sp32 < player->posnX &&
+			(player->posnZ >= (sp30 - 0x13)) &&
+			((sp30 + 0x13) >= player->posnZ) &&
 			(player->direction >= (-0x5FFF)) &&
 			(player->direction >= 0x6000))
 		{
@@ -1707,9 +1707,9 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		break;
 
 	case 2:
-		if (player->unk4 < sp30 &&
-			(player->unk0 >= (sp32 - 0x13)) &&
-			((sp32 + 0x13) >= player->unk0) &&
+		if (player->posnZ < sp30 &&
+			(player->posnX >= (sp32 - 0x13)) &&
+			((sp32 + 0x13) >= player->posnX) &&
 			(player->direction < 0x6001) &&
 			(player->direction >= 0x2000))
 		{
@@ -1717,9 +1717,9 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		break;
 
 	case 3:
-		if (player->unk0 < sp32 &&
-			(player->unk4 >= (sp30 - 0x13)) &&
-			((sp30 + 0x13) >= player->unk4))
+		if (player->posnX < sp32 &&
+			(player->posnZ >= (sp30 - 0x13)) &&
+			((sp30 + 0x13) >= player->posnZ))
 		{
 			heading = player->direction;
 			if (heading >= 0)
@@ -1728,7 +1728,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		}
 		break;
 	default:
-		if ((arg0 == player->unk2) && (player->unk2 == arg0))
+		if ((arg0 == player->posnY) && (player->posnY == arg0))
 		{
 		}
 		break;

@@ -866,10 +866,10 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 			continue;
 		}
 		radius = alienTypes[cornerZ1].unkC;
-		if (alienInstances[alienId].unk0 < maxX + radius &&
-			minX - radius < alienInstances[alienId].unk0 &&
-			alienInstances[alienId].unk4 < maxZ + radius &&
-			minZ - radius < alienInstances[alienId].unk4 &&
+		if (alienInstances[alienId].posnX < maxX + radius &&
+			minX - radius < alienInstances[alienId].posnX &&
+			alienInstances[alienId].posnZ < maxZ + radius &&
+			minZ - radius < alienInstances[alienId].posnZ &&
 			!(alienInstances[alienId].flags & ALIEN_FLAG_DEAD)) {
 			RemoveAlien(alienId);
 		}
@@ -1201,7 +1201,7 @@ void func_80118774_127724(void) {
 	firstIndex = func_80117508_1264B8(searchZ < -0x8000 ? -0x8000 : searchZ);
 	building = &buildingInstances[firstIndex];
 	specialBuildingSeen = 0;
-	firstBuilding = func_80115F20_124ED0(D_80052B34->unk0, D_80052B34->unk4, &neighborA, &neighborB);
+	firstBuilding = func_80115F20_124ED0(D_80052B34->posnX, D_80052B34->posnZ, &neighborA, &neighborB);
 	queueCount = 0;
 
 	if ((currentLevel == LEVEL_JAVA) && (D_80159320 & 0x800000)) {
@@ -1708,8 +1708,8 @@ void func_8011A2A0_129250(void) {
 	s32 oldTimer;
 	s8 phaseLength;
 
-	if ((D_80052B34->unk0 >= 0x5701) && (D_80052B34->unk0 < 0x6000)) {
-		if ((D_80052B34->unk4 >= 0x5001) && (D_80052B34->unk4 < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
+	if ((D_80052B34->posnX >= 0x5701) && (D_80052B34->posnX < 0x6000)) {
+		if ((D_80052B34->posnZ >= 0x5001) && (D_80052B34->posnZ < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
 			index = func_8011D260_12C210(0x5B, 0x5C);
 			if (index != -1) {
 				building = &buildingInstances[index];
@@ -1744,8 +1744,8 @@ void func_8011A2A0_129250(void) {
 						phaseLength = D_8015EB88[index];
 						if ((u32)D_80052A8C % phaseLength < (phaseLength >> 1)) {
 							randomX = func_800038E0_44E0();
-							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + D_80052B34->unk0 + (randomX & 0x7F)) - 0x3F;
-							targetZ = D_80052B34->unk4;
+							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + D_80052B34->posnX + (randomX & 0x7F)) - 0x3F;
+							targetZ = D_80052B34->posnZ;
 							if (targetZ < 0x51A4) {
 								targetZ = 0x51A4;
 							}
@@ -1767,9 +1767,9 @@ void func_8011A2A0_129250(void) {
 // building instance updater
 // Keep the X delta live in the optimizer until it assigns registers.
 #define BUILDING_SOUND_DISTANCE_SQ(x, z) \
-	((s32)((u32)((D_80052B34->unk0 - (x)) * (D_80052B34->unk0 - (x))) + \
-		   (u32)((D_80052B34->unk4 - (z)) * (D_80052B34->unk4 - (z))) + \
-		   ((u32)(D_80052B34->unk0 - (x)) * 0U)))
+	((s32)((u32)((D_80052B34->posnX - (x)) * (D_80052B34->posnX - (x))) + \
+		   (u32)((D_80052B34->posnZ - (z)) * (D_80052B34->posnZ - (z))) + \
+		   ((u32)(D_80052B34->posnX - (x)) * 0U)))
 
 void func_8011A604_1295B4(void) {
 	s32 randomZ;
@@ -3388,7 +3388,7 @@ void func_8011EFBC_12DF6C(void *arg0, s16 arg1) {
 		}
 
 		if (func_8000726C_7E6C(0x12) == 0) {
-			func_801371B8_146168(0, 0x177, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0.83333f);
+			func_801371B8_146168(0, 0x177, D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, 0.83333f);
 		}
 
 		func_800072CC_7ECC(0x12);
@@ -3469,7 +3469,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 		}
 
 		if (func_8000726C_7E6C(0x14) != 0) {
-			if ((D_8015EA52 != 0) || ((distanceX = func_800F9C40_108BF0(D_80052B34->unk0 - arg0->xCoord), (u32)(func_800F9C40_108BF0(D_80052B34->unk4 - arg0->zCoord) + distanceX) < 0x258U))) {
+			if ((D_8015EA52 != 0) || ((distanceX = func_800F9C40_108BF0(D_80052B34->posnX - arg0->xCoord), (u32)(func_800F9C40_108BF0(D_80052B34->posnZ - arg0->zCoord) + distanceX) < 0x258U))) {
 				if ((s32)arg0->unkD < 0x78) {
 					arg0->unkD = (u8)(arg0->unkD + 4);
 					gateVelocity = 0x40000;
@@ -3722,9 +3722,9 @@ void func_801206B0_12F660(void) {
 		D_8015EA34 = D_8015EA38;
 		D_8015EA38 = playerVehicle->unk54;
 
-		idx = playerVehicle->unk0 >> 8;
+		idx = playerVehicle->posnX >> 8;
 		xCell = (s8)(idx & 0xFF);
-		zCell = playerVehicle->unk4 >> 8;
+		zCell = playerVehicle->posnZ >> 8;
 
 		do {
 			zCell++;
@@ -3732,7 +3732,7 @@ void func_801206B0_12F660(void) {
 			instA = &buildingInstances[idx];
 		} while (idx == -1 || buildingTypes[instA->buildingType].model != D_A01F868);
 
-		zCell = playerVehicle->unk4 >> 8;
+		zCell = playerVehicle->posnZ >> 8;
 		do {
 			zCell--;
 			idx = func_8011D260_12C210(xCell, zCell);
@@ -3774,9 +3774,9 @@ void func_801206B0_12F660(void) {
 		vertexCursor[2].v.cn[2] = 0;
 		vertexCursor[2].v.cn[3] = 0xFF;
 
-		vertexCursor[3].v.ob[0] = playerVehicle->unk0 + 0xF;
-		vertexCursor[3].v.ob[1] = playerVehicle->unk2 + 0x190;
-		vertexCursor[3].v.ob[2] = playerVehicle->unk4;
+		vertexCursor[3].v.ob[0] = playerVehicle->posnX + 0xF;
+		vertexCursor[3].v.ob[1] = playerVehicle->posnY + 0x190;
+		vertexCursor[3].v.ob[2] = playerVehicle->posnZ;
 		vertexCursor[3].v.flag = 0;
 		vertexCursor[3].v.tc[0] = 0;
 		vertexCursor[3].v.tc[1] = 0;
