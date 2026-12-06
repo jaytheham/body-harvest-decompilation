@@ -1,0 +1,1538 @@
+{
+  "generated": "2026-12-06T02:25:55Z",
+  "commit": "879b018a921534879ddcf4f5cb678ffa3b72ae30",
+  "version": "us",
+  "segments": {
+    "code_reachable": {
+      "bytes": {
+        "code": 1513744,
+        "c_data": 396288,
+        "asset": 973362,
+        "asm_data": 48,
+        "raw": 752046,
+        "other": 0
+      },
+      "data": 2121744,
+      "defined": 1369650,
+      "defined_pct": 64.55
+    },
+    "whole_rom": {
+      "bytes": {
+        "code": 1513744,
+        "c_data": 396288,
+        "asset": 1332748,
+        "asm_data": 48,
+        "raw": 9340084,
+        "other": 0
+      },
+      "data": 11069168,
+      "defined": 1729036,
+      "defined_pct": 15.62
+    },
+    "segments": [
+      {
+        "name": "header",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 64,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 64,
+        "defined": 64
+      },
+      {
+        "name": "boot",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 4032,
+          "other": 0
+        },
+        "data": 4032,
+        "defined": 0
+      },
+      {
+        "name": "core",
+        "asset": false,
+        "bytes": {
+          "code": 186896,
+          "c_data": 59856,
+          "asset": 0,
+          "asm_data": 48,
+          "raw": 13072,
+          "other": 0
+        },
+        "data": 72976,
+        "defined": 59856
+      },
+      {
+        "name": "overlay_gameplay_frontend",
+        "asset": false,
+        "bytes": {
+          "code": 132928,
+          "c_data": 123840,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 123840,
+        "defined": 123840
+      },
+      {
+        "name": "overlay_gameplay_outside",
+        "asset": false,
+        "bytes": {
+          "code": 833152,
+          "c_data": 55952,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 55952,
+        "defined": 55952
+      },
+      {
+        "name": "overlay_gameplay_inside",
+        "asset": false,
+        "bytes": {
+          "code": 121728,
+          "c_data": 96560,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 96560,
+        "defined": 96560
+      },
+      {
+        "name": "gameplay_buffers",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 0,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_greece",
+        "asset": false,
+        "bytes": {
+          "code": 33952,
+          "c_data": 4848,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4848,
+        "defined": 4848
+      },
+      {
+        "name": "overlay_level_greece_data",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 196651,
+          "asm_data": 0,
+          "raw": 119621,
+          "other": 0
+        },
+        "data": 316272,
+        "defined": 196651
+      },
+      {
+        "name": "overlay_level_greece_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_greece_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 33664,
+          "other": 0
+        },
+        "data": 33664,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_java",
+        "asset": false,
+        "bytes": {
+          "code": 47056,
+          "c_data": 2832,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 2832,
+        "defined": 2832
+      },
+      {
+        "name": "overlay_level_java_data",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 205719,
+          "asm_data": 0,
+          "raw": 126137,
+          "other": 0
+        },
+        "data": 331856,
+        "defined": 205719
+      },
+      {
+        "name": "overlay_level_java_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_java_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 33664,
+          "other": 0
+        },
+        "data": 33664,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_america",
+        "asset": false,
+        "bytes": {
+          "code": 42624,
+          "c_data": 6880,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 6880,
+        "defined": 6880
+      },
+      {
+        "name": "overlay_level_america_data",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 195669,
+          "asm_data": 0,
+          "raw": 120891,
+          "other": 0
+        },
+        "data": 316560,
+        "defined": 195669
+      },
+      {
+        "name": "overlay_level_america_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_america_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 33664,
+          "other": 0
+        },
+        "data": 33664,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_siberia",
+        "asset": false,
+        "bytes": {
+          "code": 49440,
+          "c_data": 8864,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 8864,
+        "defined": 8864
+      },
+      {
+        "name": "overlay_level_siberia_data",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 203311,
+          "asm_data": 0,
+          "raw": 100401,
+          "other": 0
+        },
+        "data": 303712,
+        "defined": 203311
+      },
+      {
+        "name": "overlay_level_siberia_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_siberia_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 33664,
+          "other": 0
+        },
+        "data": 33664,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_comet",
+        "asset": false,
+        "bytes": {
+          "code": 65968,
+          "c_data": 11696,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 11696,
+        "defined": 11696
+      },
+      {
+        "name": "overlay_level_comet_data",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 171948,
+          "asm_data": 0,
+          "raw": 95124,
+          "other": 0
+        },
+        "data": 267072,
+        "defined": 171948
+      },
+      {
+        "name": "overlay_level_comet_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_comet_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 33664,
+          "other": 0
+        },
+        "data": 33664,
+        "defined": 0
+      },
+      {
+        "name": "hud_icons",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 36001,
+          "asm_data": 0,
+          "raw": 991,
+          "other": 0
+        },
+        "data": 36992,
+        "defined": 36001
+      },
+      {
+        "name": "greece_inside_layouts",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 764672,
+          "other": 0
+        },
+        "data": 764672,
+        "defined": 0
+      },
+      {
+        "name": "intro_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 63488,
+          "asm_data": 0,
+          "raw": 664640,
+          "other": 0
+        },
+        "data": 728128,
+        "defined": 63488
+      },
+      {
+        "name": "detailed_adam_model",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 9632,
+          "asm_data": 0,
+          "raw": 74976,
+          "other": 0
+        },
+        "data": 84608,
+        "defined": 9632
+      },
+      {
+        "name": "general_gameplay_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 5216,
+          "asm_data": 0,
+          "raw": 365120,
+          "other": 0
+        },
+        "data": 370336,
+        "defined": 5216
+      },
+      {
+        "name": "item_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 126128,
+          "other": 0
+        },
+        "data": 126128,
+        "defined": 0
+      },
+      {
+        "name": "greece_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 405088,
+          "other": 0
+        },
+        "data": 405088,
+        "defined": 0
+      },
+      {
+        "name": "java_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 467520,
+          "other": 0
+        },
+        "data": 467520,
+        "defined": 0
+      },
+      {
+        "name": "america_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 462272,
+          "other": 0
+        },
+        "data": 462272,
+        "defined": 0
+      },
+      {
+        "name": "siberia_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 459248,
+          "other": 0
+        },
+        "data": 459248,
+        "defined": 0
+      },
+      {
+        "name": "comet_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 1024,
+          "asm_data": 0,
+          "raw": 264912,
+          "other": 0
+        },
+        "data": 265936,
+        "defined": 1024
+      },
+      {
+        "name": "boss_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 135088,
+          "other": 0
+        },
+        "data": 135088,
+        "defined": 0
+      },
+      {
+        "name": "misc_interior_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 75744,
+          "other": 0
+        },
+        "data": 75744,
+        "defined": 0
+      },
+      {
+        "name": "greece_interior_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 272976,
+          "other": 0
+        },
+        "data": 272976,
+        "defined": 0
+      },
+      {
+        "name": "greece_interior_textures",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 75488,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 75488,
+        "defined": 75488
+      },
+      {
+        "name": "java_interior_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 271488,
+          "other": 0
+        },
+        "data": 271488,
+        "defined": 0
+      },
+      {
+        "name": "java_interior_textures",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 43551,
+          "asm_data": 0,
+          "raw": 1,
+          "other": 0
+        },
+        "data": 43552,
+        "defined": 43551
+      },
+      {
+        "name": "america_interior_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 285264,
+          "other": 0
+        },
+        "data": 285264,
+        "defined": 0
+      },
+      {
+        "name": "america_interior_textures",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 50736,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 50736,
+        "defined": 50736
+      },
+      {
+        "name": "siberia_interior_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 268592,
+          "other": 0
+        },
+        "data": 268592,
+        "defined": 0
+      },
+      {
+        "name": "siberia_interior_textures",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 41732,
+          "asm_data": 0,
+          "raw": 12,
+          "other": 0
+        },
+        "data": 41744,
+        "defined": 41732
+      },
+      {
+        "name": "comet_interior_models",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 63424,
+          "other": 0
+        },
+        "data": 63424,
+        "defined": 0
+      },
+      {
+        "name": "comet_interior_textures",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 4358,
+          "asm_data": 0,
+          "raw": 10,
+          "other": 0
+        },
+        "data": 4368,
+        "defined": 4358
+      },
+      {
+        "name": "animation_data",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 363072,
+          "other": 0
+        },
+        "data": 363072,
+        "defined": 0
+      },
+      {
+        "name": "cutscene_camera_records",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 4448,
+          "other": 0
+        },
+        "data": 4448,
+        "defined": 0
+      },
+      {
+        "name": "dialogue_portraits",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 28160,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 28160,
+        "defined": 28160
+      },
+      {
+        "name": "audio_bank_control",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 59248,
+          "other": 0
+        },
+        "data": 59248,
+        "defined": 0
+      },
+      {
+        "name": "audio_samples",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 2457408,
+          "other": 0
+        },
+        "data": 2457408,
+        "defined": 0
+      },
+      {
+        "name": "audio_sequences",
+        "asset": true,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 280144,
+          "other": 0
+        },
+        "data": 280144,
+        "defined": 0
+      }
+    ],
+    "other_types": []
+  },
+  "variables": {
+    "all": {
+      "total": 4937,
+      "typed": {
+        "count": 1362,
+        "bytes": 101927
+      },
+      "scalar": {
+        "count": 1501,
+        "bytes": 3974
+      },
+      "raw": {
+        "count": 1344,
+        "bytes": 1241001
+      },
+      "undeclared": {
+        "count": 730,
+        "bytes": 14373
+      },
+      "unsized": 1432,
+      "sizes_from": "declarations"
+    },
+    "defined_in_c": {
+      "total": 3261,
+      "typed": {
+        "count": 1108,
+        "bytes": 91987
+      },
+      "scalar": {
+        "count": 1269,
+        "bytes": 3341
+      },
+      "raw": {
+        "count": 884,
+        "bytes": 796513
+      },
+      "undeclared": {
+        "count": 0,
+        "bytes": 0
+      },
+      "unsized": 749,
+      "sizes_from": "declarations"
+    },
+    "extern_only": {
+      "total": 946,
+      "typed": {
+        "count": 254,
+        "bytes": 9940
+      },
+      "scalar": {
+        "count": 232,
+        "bytes": 633
+      },
+      "raw": {
+        "count": 460,
+        "bytes": 444488
+      },
+      "undeclared": {
+        "count": 0,
+        "bytes": 0
+      },
+      "unsized": 647,
+      "sizes_from": "declarations"
+    },
+    "symbol_only": {
+      "total": 730,
+      "typed": {
+        "count": 0,
+        "bytes": 0
+      },
+      "scalar": {
+        "count": 0,
+        "bytes": 0
+      },
+      "raw": {
+        "count": 0,
+        "bytes": 0
+      },
+      "undeclared": {
+        "count": 730,
+        "bytes": 14373
+      },
+      "unsized": 36,
+      "sizes_from": "declarations"
+    }
+  },
+  "history": [
+    {
+      "date": "2026-02-01",
+      "commit": "55df44d",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2448560,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11395984,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-02-08",
+      "commit": "8a62798",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2121744,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-02-15",
+      "commit": "7505b11",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2121744,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-02-22",
+      "commit": "22820f4",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2121744,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-03-01",
+      "commit": "26ab603",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2121744,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-03-08",
+      "commit": "6174201",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2121744,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-03-15",
+      "commit": "e8528f2",
+      "code_reachable": {
+        "defined": 64,
+        "data": 2121744,
+        "defined_pct": 0.0
+      },
+      "whole_rom": {
+        "defined": 64,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-03-22",
+      "commit": "dbde4aa",
+      "code_reachable": {
+        "defined": 480,
+        "data": 2121744,
+        "defined_pct": 0.02
+      },
+      "whole_rom": {
+        "defined": 480,
+        "data": 11069168,
+        "defined_pct": 0.0
+      }
+    },
+    {
+      "date": "2026-03-29",
+      "commit": "cf87a7a",
+      "code_reachable": {
+        "defined": 560,
+        "data": 2121744,
+        "defined_pct": 0.03
+      },
+      "whole_rom": {
+        "defined": 560,
+        "data": 11069168,
+        "defined_pct": 0.01
+      }
+    },
+    {
+      "date": "2026-04-05",
+      "commit": "41b9403",
+      "code_reachable": {
+        "defined": 560,
+        "data": 2121744,
+        "defined_pct": 0.03
+      },
+      "whole_rom": {
+        "defined": 560,
+        "data": 11069168,
+        "defined_pct": 0.01
+      }
+    },
+    {
+      "date": "2026-04-12",
+      "commit": "5845732",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 26512,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-04-19",
+      "commit": "248354e",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-04-26",
+      "commit": "248354e",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-05-03",
+      "commit": "248354e",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-05-10",
+      "commit": "248354e",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-05-17",
+      "commit": "248354e",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-05-24",
+      "commit": "d671dcc",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-05-31",
+      "commit": "9558c87",
+      "code_reachable": {
+        "defined": 26512,
+        "data": 2121744,
+        "defined_pct": 1.25
+      },
+      "whole_rom": {
+        "defined": 27056,
+        "data": 11069168,
+        "defined_pct": 0.24
+      }
+    },
+    {
+      "date": "2026-06-07",
+      "commit": "5f736c2",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-06-14",
+      "commit": "717e533",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-06-21",
+      "commit": "913c98e",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-06-28",
+      "commit": "913c98e",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-07-05",
+      "commit": "913c98e",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-07-12",
+      "commit": "018e4c2",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-07-19",
+      "commit": "bb40671",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-07-26",
+      "commit": "898db1a",
+      "code_reachable": {
+        "defined": 75792,
+        "data": 2121744,
+        "defined_pct": 3.57
+      },
+      "whole_rom": {
+        "defined": 76336,
+        "data": 11069168,
+        "defined_pct": 0.69
+      }
+    },
+    {
+      "date": "2026-08-02",
+      "commit": "53ff818",
+      "code_reachable": {
+        "defined": 312400,
+        "data": 2121744,
+        "defined_pct": 14.72
+      },
+      "whole_rom": {
+        "defined": 312944,
+        "data": 11069168,
+        "defined_pct": 2.83
+      }
+    },
+    {
+      "date": "2026-08-09",
+      "commit": "53ff818",
+      "code_reachable": {
+        "defined": 312400,
+        "data": 2121744,
+        "defined_pct": 14.72
+      },
+      "whole_rom": {
+        "defined": 312944,
+        "data": 11069168,
+        "defined_pct": 2.83
+      }
+    },
+    {
+      "date": "2026-08-16",
+      "commit": "53ff818",
+      "code_reachable": {
+        "defined": 312400,
+        "data": 2121744,
+        "defined_pct": 14.72
+      },
+      "whole_rom": {
+        "defined": 312944,
+        "data": 11069168,
+        "defined_pct": 2.83
+      }
+    },
+    {
+      "date": "2026-08-23",
+      "commit": "425e4f7",
+      "code_reachable": {
+        "defined": 337360,
+        "data": 2121744,
+        "defined_pct": 15.9
+      },
+      "whole_rom": {
+        "defined": 337904,
+        "data": 11069168,
+        "defined_pct": 3.05
+      }
+    },
+    {
+      "date": "2026-08-30",
+      "commit": "425e4f7",
+      "code_reachable": {
+        "defined": 337360,
+        "data": 2121744,
+        "defined_pct": 15.9
+      },
+      "whole_rom": {
+        "defined": 337904,
+        "data": 11069168,
+        "defined_pct": 3.05
+      }
+    },
+    {
+      "date": "2026-09-06",
+      "commit": "425e4f7",
+      "code_reachable": {
+        "defined": 337360,
+        "data": 2121744,
+        "defined_pct": 15.9
+      },
+      "whole_rom": {
+        "defined": 337904,
+        "data": 11069168,
+        "defined_pct": 3.05
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "commit": "425e4f7",
+      "code_reachable": {
+        "defined": 337360,
+        "data": 2121744,
+        "defined_pct": 15.9
+      },
+      "whole_rom": {
+        "defined": 337904,
+        "data": 11069168,
+        "defined_pct": 3.05
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "commit": "d8de0ed",
+      "code_reachable": {
+        "defined": 337824,
+        "data": 2121744,
+        "defined_pct": 15.92
+      },
+      "whole_rom": {
+        "defined": 338368,
+        "data": 11069168,
+        "defined_pct": 3.06
+      }
+    },
+    {
+      "date": "2026-09-27",
+      "commit": "8476377",
+      "code_reachable": {
+        "defined": 337824,
+        "data": 2121744,
+        "defined_pct": 15.92
+      },
+      "whole_rom": {
+        "defined": 338368,
+        "data": 11069168,
+        "defined_pct": 3.06
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "commit": "4dbf41c",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "commit": "bef6823",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "commit": "e2655f1",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "commit": "12d9571",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "commit": "6605447",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "commit": "bed8a01",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "commit": "c87393a",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "commit": "d3f17c0",
+      "code_reachable": {
+        "defined": 396400,
+        "data": 2121744,
+        "defined_pct": 18.68
+      },
+      "whole_rom": {
+        "defined": 396944,
+        "data": 11069168,
+        "defined_pct": 3.59
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "commit": "5fef936",
+      "code_reachable": {
+        "defined": 1369650,
+        "data": 2121744,
+        "defined_pct": 64.55
+      },
+      "whole_rom": {
+        "defined": 1729036,
+        "data": 11069168,
+        "defined_pct": 15.62
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "commit": "879b018",
+      "code_reachable": {
+        "defined": 1369650,
+        "data": 2121744,
+        "defined_pct": 64.55
+      },
+      "whole_rom": {
+        "defined": 1729036,
+        "data": 11069168,
+        "defined_pct": 15.62
+      }
+    }
+  ]
+}

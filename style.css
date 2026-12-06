@@ -332,6 +332,11 @@ footer {
   box-shadow: none;
 }
 .bar-key { flex-wrap: wrap; }
+/* Data tab: data still written in assembly, a faded slice in the region colour */
+.region-bar.region-us .bar-asm-data, .region-bar.region-eu .bar-asm-data {
+  background: var(--region);
+  opacity: 0.35;
+}
 
 /* Hero cards: one figure per region, side by side */
 .stat-figures {
