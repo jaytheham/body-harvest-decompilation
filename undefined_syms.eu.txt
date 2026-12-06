@@ -401,19 +401,6 @@ D_80052B1C = D_80052AE8 + 0x34;
 D_80052B42 = D_80052B40 + 0x2;
 D_80052B44 = D_80052B40 + 0x4;
 D_80052B4A = D_80052B48 + 0x2;
-/* Tentative definitions whose storage commons.c holds. */
-D_8005BB50 = D_8005BB50_storage;
-D_8005BF58 = D_8005BF58_storage;
-D_8005C760 = D_8005C760_storage;
-D_8005CF68 = D_8005CF68_storage;
-D_80064F70 = D_80064F70_storage;
-D_80065F78 = D_80065F78_storage;
-D_80066780 = D_80066780_storage;
-D_80068328 = D_80068328_storage;
-weaponSlots = weaponSlots_storage;
-D_8004DC48 = D_8004DC48_storage;
-D_8004DC50 = D_8004DC50_storage;
-
 /* Views inside variables that bss_8014F6D0.c defines. */
 D_8014F7DE = powerupItems + 0x10E;
 D_8014F7FA = D_8014F7F8 + 0x2;
@@ -472,7 +459,6 @@ D_8014ED0A = D_8014ED08 + 0x2;
 /* Views inside variables that bss_8014F820.c defines. */
 D_80153AC4 = D_80153AB8 + 0xC;
 D_80153BA4 = D_80153BA0 + 0x4;
-D_80153BB8 = D_80153BB8_storage;
 
 D_8015408E = D_80154088 + 0x6;
 D_801541FE = D_801541F8 + 0x6;
@@ -601,7 +587,6 @@ D_800E1D69 = D_800D6460 + 0xC439;
 D_800E1D6A = D_800D6460 + 0xC43A;
 D_800E1D6B = D_800D6460 + 0xC43B;
 D_800E1D6C = D_800D6460 + 0xC43C;
-D_800E6468 = D_800E6468_storage;
 D_800E6632 = D_800E6630 + 0x2;
 D_800E6633 = D_800E6630 + 0x3;
 D_800E6A66 = D_800E6A64 + 0x2;

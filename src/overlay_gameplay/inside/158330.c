@@ -17,6 +17,9 @@
 #include "core/1050.h"
 #include <stddef.h>
 
+/* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
+ * defined in the same file); bss_800A5860.c holds the variable. Made common symbols before linking
+ * (common_symbols.txt), as the original link had them. */
 u8 D_800E6468[0x132];
 
 // AI - Interior lighting constants

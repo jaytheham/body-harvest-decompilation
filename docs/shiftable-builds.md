@@ -25,7 +25,7 @@ These do not depend on where anything is linked:
 
 - Name a new BSS gap `gap_bss` with the vram where the preceding BSS ends, and give the segment `bss_size`. A symbol that only C uses must be in `symbol_addrs.<version>.txt` to get a label.
 - Don't add a numeric RAM address to `undefined_syms.<version>.txt`. Write it relative to the label, file or segment it lives in.
-- Tentative definitions that C needs for codegen (53F0, FD80, CFE30, 158330) keep their storage in a `<name>_storage` variable where it belongs (see Tentative definitions above).
+- A variable that a file must define for codegen but that lives in another file goes in `common_symbols.txt` (see Common symbols below).
 - In EU, plain `D_` names mean US addresses. Generated EU names use `eu_D_<vram>`.
 
 ## Custom builds
@@ -34,11 +34,13 @@ A build of changed code uses the same sources, Makefile, linker script and symbo
 
 Every variable is defined where it lives. Where IDO's layout rules get in the way, the C works around them rather than the build: in F9230.c, `D_801575C8` and `D_801575CC` follow a function static, and IDO lays out BSS in order of first use, so they are defined after that function, and the function before it reaches `D_801575CC` through a second name, `D_801575CC_Turn` (undefined_syms).
 
-### Tentative definitions
+### Common symbols
 
-Some files need a tentative definition of a variable that lives elsewhere: IDO shares a `%hi` across a variable only when it is defined in the same file, and `extern` (or `-common`) changes their code. The variable's storage is a `<name>_storage` variable where it belongs, and `<name> = <name>_storage;` in undefined_syms points the name at it. The BSS of these files holds nothing but the placeholders, so it is linked in NOLOAD segments out of the way (`core_tentative` for 53F0.c and FD80.c, `overlay_gameplay_outside_tentative` for CFE30.c, `overlay_gameplay_inside_tentative` for 158330.c) and takes no room in the real layout.
+Some files define a variable that lives in another file: 53F0.c and FD80.c define variables of commons.c and commons_2.c, CFE30.c one of bss_8014F820.c, and 158330.c one of bss_800A5860.c. IDO 5.3 shares a `%hi` across a variable's offsets only when the variable is defined in the same file; `extern` (or `-common`) gives each offset its own `%hi` and changes 5 functions. The original storage is in the owner's BSS, interleaved with its variables the way a linker places common symbols, so the original link had them as common symbols, but IDO 5.3 emits a definition as plain `.bss`.
 
-So a variable can't be added to those four files: it would land in that NOLOAD BSS, over the next overlay. `tools/filter_undefined_syms.py`, which runs before every link, stops the build if one of them defines anything in its BSS but the placeholders (a static included). Define the variable in another file. (`extern` declarations in those files can't replace the placeholders: IDO 5.3 then emits a separate `%hi` for each offset into the variable, which changes 5 functions.)
+`tools/common_symbols.py` does what the original link did. Before every link (both build paths), it makes each name in `common_symbols.txt` a common symbol in every object but its owner's, and empties a `.bss` that holds nothing else. The code is unchanged, the linker resolves the name to the owner's definition, and the four files' BSS is linked in the layout like any other file's (at the end of its segment's BSS, empty in the matching build), so variables added to them take room of their own. The build stops, before any object is written, if a listed owner does not define its name or defines it smaller, or if an object has a common symbol that is not listed.
+
+To add one: define the variable where it lives, keep the file's own definition, and list the name with the owner's source path.
 
 ### File boundaries
 

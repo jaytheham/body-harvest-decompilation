@@ -17,8 +17,9 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
-/* Local tentative definitions let IDO share address loads within these objects.
- * The linker resolves their addresses through the existing absolute symbols. */
+/* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
+ * defined in the same file); commons.c and commons_2.c hold them. Made common symbols before linking
+ * (common_symbols.txt), as the original link had them. */
 BitFlags64 D_8004DC48;
 Flags2x32 D_8004DC50;
 u8 weaponSlots[7];

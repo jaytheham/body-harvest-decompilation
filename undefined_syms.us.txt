@@ -137,27 +137,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
  * where C has several. They go when the gap is split at these addresses. */
 
 /* ---------------------------------------------------------------------------
- * Tentative C definitions that C needs for codegen: IDO shares a %hi across a
- * variable's offsets only when the variable is defined in the same file (extern
- * and -common both lose it). Their storage is where the variable belongs and the
- * C name is an alias of it (see docs/shiftable-builds.md).
- * ------------------------------------------------------------------------- */
-
-D_8004DC48 = D_8004DC48_storage; /* 0x8004DC48, core BSS */
-D_8004DC50 = D_8004DC50_storage; /* 0x8004DC50, core BSS */
-weaponSlots = weaponSlots_storage; /* 0x80048138 */
-D_8005BB50 = D_8005BB50_storage; /* 0x8005BB50, core BSS */
-D_8005BF58 = D_8005BF58_storage; /* 0x8005BF58, core BSS */
-D_8005C760 = D_8005C760_storage; /* 0x8005C760, core BSS */
-D_8005CF68 = D_8005CF68_storage; /* 0x8005CF68, core BSS */
-D_80064F70 = D_80064F70_storage; /* 0x80064F70, core BSS */
-D_80065F78 = D_80065F78_storage; /* 0x80065F78, core BSS */
-D_80066780 = D_80066780_storage; /* 0x80066780, core BSS */
-D_80068328 = D_80068328_storage; /* 0x80068328, core BSS */
-D_800E6468 = D_800E6468_storage; /* 0x800E6468 */
-D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
-
-/* ---------------------------------------------------------------------------
  * libultra globals referenced by the prebuilt libultra_rom objects and the
  * unmatched libultra asm under names other than the ones their data has.
  * They stay until those files are built from C.

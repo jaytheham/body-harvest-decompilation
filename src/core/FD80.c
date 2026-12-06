@@ -12,6 +12,9 @@
 #include "core/1050.h"
 #include "core/loader.h"
 
+/* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
+ * defined in the same file); commons_2.c holds the variable. Made common symbols before linking
+ * (common_symbols.txt), as the original link had them. */
 u64 D_8005BB50;
 u64 D_8005BF58;
 u64 D_8005C760;

@@ -384,6 +384,8 @@ def build(args):
     # Symbols that an object or undefined_syms.<version>.txt defines must not be pinned by
     # splat's auto assignments.
     undefined_auto = f'{paths["build"]}/{Path(paths["undefined_auto"]).name}'
+    # Definitions that the original linked as common symbols (common_symbols.txt).
+    run([sys.executable, "tools/common_symbols.py", "common_symbols.txt", paths["ld"]], quiet=args.quiet)
     run([sys.executable, "tools/filter_undefined_syms.py", paths["undefined_auto"], paths["ld"], undefined_auto,
          paths["undefined"]],
         quiet=args.quiet)

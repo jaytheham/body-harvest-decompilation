@@ -18,6 +18,9 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
+/* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
+ * defined in the same file); bss_8014F820.c holds the variable. Made common symbols before linking
+ * (common_symbols.txt), as the original link had them. */
 Vec3f D_80153BB8;
 
 #pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
