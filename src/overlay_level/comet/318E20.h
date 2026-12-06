@@ -122,7 +122,6 @@ extern Unk8014DD50 D_802E7048_32B198[];
 extern Unk8014DD50 D_802E7150_32B2A0[];
 extern Unk8014DD50 D_802E71D8_32B328[];
 extern Unk8014DD50 D_802E7678_32B7C8[];
-extern u8 D_800481BD[][0x50]; /* AI - alienInstances parent byte, one entry per instance */
 extern u32 D_80051458;
 extern u32 D_800521F0;
 extern s16 D_80256EE2; // 0x80256EE2

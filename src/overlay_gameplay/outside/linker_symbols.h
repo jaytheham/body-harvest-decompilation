@@ -155,7 +155,6 @@ extern u32 D_8014F210[0x20][8];
 extern u32 D_8014F5F0[8];
 extern s32 D_8014F610;
 extern s32 D_8014F6C8;
-extern PowerupItem D_8014F7DE; // False symbol - end of D_8014F6D0. Replace with D_8014F6D0
 extern s32 D_8014F7F0;
 extern u32 D_8014F820;
 extern s32 D_8014F828;
@@ -186,7 +185,6 @@ extern Gfx* D_801575AC;
 extern f32 D_801575C4;
 extern s32 D_801575CC;
 extern Unk80157600 D_80157600;
-extern f32 D_8015760C;
 extern s32 playerStateFlags; // Player state bitflags (see PlayerStateFlags in structs.h) (US D_80157A28) (src: GUESS, high)
 extern s16 D_80157A2C;
 extern s32 D_80157A38;
@@ -203,7 +201,6 @@ extern f32 D_80157F88;
 extern s16 D_80157F8E; // used often as a timer for state switching/progression in cutscenes
 extern s16 D_80157F92;
 extern s16 D_80157F94;
-extern u8 D_80157F95;
 extern s16 D_80157F96;
 extern u8 D_80157FA0;
 extern BuildingInstance *D_80157FA4;
@@ -238,7 +235,7 @@ extern s32 D_801591B8;
 extern s32 D_801591BC;
 extern s16 D_801591C0;
 extern s16 D_801591C4; // counter used to track humans during Java 3 old freighter and Siberia 3 oil rig missions
-extern OutputStruct_8012B150 D_801591F8;
+extern Unk8015F9D0 D_801591F8;
 extern Vec3s D_80159218;
 extern s16 D_80159226;
 extern s16 D_80159236;

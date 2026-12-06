@@ -47,7 +47,6 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 void func_801236F0_1326A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 void func_8012B150_13A100(s32 arg0, s32 arg1, Vec3s *arg2, s32 arg3);
 
-extern s16 D_80052B4A; // Alias of D_80052B48.unk2.
 extern AlienInstance *D_80140AB0_14FA60[];
 extern AlienInstance *D_80140AC4_14FA74;
 extern s32 D_80140AC8_14FA78;

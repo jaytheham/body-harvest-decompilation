@@ -949,7 +949,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 	if (D_80157F94 != 0xFF) {
 		typeIndex = alienInstances[D_80157F94].typeIndex;
 		func_800800E4_8F094(D_80157F94);
-		func_80080510_8F4C0(D_80157F95);
+		func_80080510_8F4C0((u8)D_80157F94);
 		alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
 		alienTypes[typeIndex].updateCallback(D_80157F94); // Black Adam's unk48 behavior/update function
 	}
@@ -1069,7 +1069,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
-			func_80080510_8F4C0(D_80157F95);
+			func_80080510_8F4C0((u8)D_80157F94);
 			
 			alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
 			alienTypes[alienInstances[D_80157F94].typeIndex].updateCallback(D_80157F94);
@@ -1140,7 +1140,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 
 	case 6:
 		osSyncPrintf("transport up point %d,%d,%d\n", alienInstances[D_80157F94].unk0 + 0x96, alienInstances[D_80157F94].unk2, alienInstances[D_80157F94].unk4);
-		func_80087AAC_96A5C(D_80157F95);
+		func_80087AAC_96A5C((u8)D_80157F94);
 		alienInstances[D_80157F94].unk2C = 0x14;
 		D_80157F8C += 1;
 	case 7:
@@ -2407,9 +2407,9 @@ void func_802DA3EC_192EFC(u8 arg0)
 			alienInstances[arg0].desiredDirection += 0x400;
 		}
 	}
-	pathA = D_8014DD5C[alienInstances[arg0].unkC].unk0;
+	pathA = D_8014DD50[alienInstances[arg0].unkC].unkC;
 	func_80090948_9F8F8(pathA, 0x7D0);
-	pathB = D_8014DD5C[pathA].unk1;
+	pathB = D_8014DD50[pathA].unkD;
 	func_80090948_9F8F8(pathB, 0x7D0);
 	pathNode1 = D_8014DD50[pathB].unkD;
 	pathNode2 = D_8014DD50[pathNode1].unkD;

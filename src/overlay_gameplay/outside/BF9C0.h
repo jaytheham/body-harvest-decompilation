@@ -105,7 +105,6 @@ extern s16 D_8014F848;
 extern f32 D_8014F84C;
 extern f32 D_8014F850;
 extern s32 D_8014F854;
-extern u8 tileCullEnabled; // AI - tileCullEnabled: the per-tile terrain cull runs only when this is 1 (read) (US D_8014F857) (src: GUESS, medium)
 extern s8 D_8014F898;
 extern s8 D_8014F899;
 extern u16 D_8014F89A;
@@ -123,8 +122,6 @@ extern TileRing D_80151DD8;
 extern u8 D_80152740[];
 extern s16 D_80152B7C;
 extern Unk80152B80 D_80152B80[15]; /* particle/effect array */
-extern s16 D_80157F44;
-extern s16 D_80157F46;
 extern u8 D_80255080[];
 extern s16 D_8013DAFC_14CAAC[2];
 extern s32 D_8013DB04_14CAB4;

@@ -107,7 +107,7 @@ void func_800A5D3C_B4CEC(void)
 	u8 i;
 	s32 j;
 	PowerupItem *entry;
-	entry = &D_8014F7DE;
+	entry = &powerupItems[15];
 	j = 0xF; do {
 		powerupItems[j].unkC = -1;
 	} while (j--);
@@ -730,7 +730,7 @@ void func_800A7C6C_B6C1C(void) {
 			case 2:
 				D_8014F7F8.unk0 = beaconTable[currentLevel - 1][i].x << 8;
 				D_8014F7F8.unk4 = beaconTable[currentLevel - 1][i].z << 8;
-				D_8014F7FA = func_800B84D0_C7480(D_8014F7F8.unk0, D_8014F7F8.unk4) >> 8;
+				D_8014F7F8.unk2 = func_800B84D0_C7480(D_8014F7F8.unk0, D_8014F7F8.unk4) >> 8;
 
 				beaconTable[currentLevel - 1][i].state = 3;
 				beaconTable[currentLevel - 1][i].timer = 0x64;

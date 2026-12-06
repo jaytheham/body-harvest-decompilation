@@ -449,7 +449,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			if (D_8014DD50[nextNode].unkE == 0 && alienInstances[arg0].animCounter < 5) {
 				D_8013D778_14C730[alienInstances[arg0].animCounter].unk6Unsigned = direction;
 			}
-			D_8014E4D6[nextNode][0] = direction;
+			D_8014E4D0[nextNode].unk6 = direction;
 			result = func_80081F18_90EC8(arg0, 2, 6, animationNodes, D_8013D840_14C7F0.nodes);
 			if (alienInstances[arg0].animCounter == 3) {
 				sinDirection = sins(direction);

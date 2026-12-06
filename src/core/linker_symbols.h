@@ -1,24 +1,30 @@
 #ifndef CORE_LINKER_SYMBOLS_H
 #define CORE_LINKER_SYMBOLS_H
 
+extern s16 D_80047710; // the outside debug menu's "TestNum1" (A40B0.c), as are the next seven
+extern s16 D_80047712;
+extern s16 D_80047714;
+extern s16 D_80047716;
+extern s16 D_80047718;
+extern u16 D_8004771A;
+extern s16 D_8004771C;
+extern s16 D_8004771E;
+extern s16 D_80047720;
+extern s16 D_80047722;
+extern s16 D_80047724;
+extern s16 D_80047726;
 extern u64 D_8002DEE0_2EAE0[];
 extern u64 D_8002F310_2FF10[];
 extern u8 D_800431C9;
 extern s32 D_80047584;
-extern s8 D_8004758A;
 extern s8 D_8004758B;
 extern OSContPad currentControllerStates[4]; // 0x80047588
 extern s32 D_800475F0;
 extern s16 D_800476A0;
 extern s16 D_800476A2; // enables input?
-extern s16 D_80047710;
 extern s16 D_80047712;
 extern s16 D_80047714;
-extern s16 D_80047716;
-extern u16 D_8004771A;
-extern s16 D_8004771C;
 extern s16 D_8004771E;
-extern s16 D_80047720;
 extern s32 D_8004772C;
 extern s32 D_80047730;
 extern s32 D_80047734;
@@ -57,7 +63,6 @@ extern s32 D_80047F9C; // WarpPointNumber
 extern s32 D_80047FA0; // stage of level
 extern u8 D_80047FA8[6]; /* save data bytes */
 extern u8 D_80047FAE;
-extern u8 D_80047FAE_NameEnd;
 extern SaveSummary D_80047FB8[5];
 extern SaveSummary D_80048008;
 extern u8 D_80048025;
@@ -126,10 +131,7 @@ extern s32 D_80050AD4; // AI - the pause menu's chosen item, also used as the se
 extern BuildingInstance buildingInstances[0xFF]; // 0x80050AD8
 extern Unk800522C0 D_800522C0[0x20];
 extern s32 D_80052540;
-extern u8 D_80052543;
 extern s32 D_80052544;
-extern s16 D_80052546;
-extern u8 D_80052547;
 extern u32 buildingInteriorToLoadId; // 0x80052548
 extern s32 D_8005254C;
 extern s32 D_80052550;
@@ -157,7 +159,6 @@ extern s32 D_80052AD8;
 extern s32 gameplayMode; // 80052adc
 extern s32 D_80052AE0;
 extern Unk80052B2C D_80052AE8;
-extern VehicleInstance* D_80052B20;
 extern Unk80052B2C* D_80052B2C;
 extern VehicleInstance *D_80052B34_Read;
 extern VehicleInstance* D_80052B34; // Ptr to active vehicle instance
@@ -165,7 +166,6 @@ extern s32 cpuFramePrepTime; // CPU frame preparation time: elapsed time from th
 extern s32 gfxTaskLatency; // Graphics-task completion latency: elapsed time from just after graphics-task submission until the scheduler receives its completion message. (US D_80052B3C) (src: GUESS, medium)
 extern Unk80052B40 D_80052B40;
 extern s16 D_80052B40_HudX;
-extern s16 D_80052B42; // Alias of D_80052B40.unk2.
 extern s16 D_80052B44;
 extern Unk80052B48 D_80052B48;
 extern Unk80052B48 D_80052B48_Reset;

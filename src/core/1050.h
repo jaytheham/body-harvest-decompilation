@@ -93,8 +93,6 @@ extern s32 audioBufferCursor; // (US D_800431A8) (src: GUESS, medium)
 extern s32 D_800431AC;
 extern f32 D_800431B4;
 extern u8 saveFileBuffer[0x1BD]; // Save file data. 0x4F bytes, then 0x7A per save slot (US D_800431C0) (src: GUESS, high)
-extern u8 D_800431C8;
-extern u8 D_80043243;
 extern u8 D_8004337D;
 extern OSMesgQueue motorMesgQueue; // (US D_80043388) (src: GUESS, medium)
 extern OSMesg D_800433A0;
@@ -132,9 +130,11 @@ extern s32 D_800476AC;
 extern s32 D_800476B0;
 extern s32 D_800476C0;
 extern Unk800476C8 D_800476C8[2];
+extern s32 D_80047708;
+extern u8 D_800431C8;
+extern u8 D_80043243;
 extern s32 D_800476C8_words[16]; // Word view of the same matrix scratch buffer.
 extern s32 D_800476F0; // Scratch matrix entry at byte offset 0x28.
-extern Unk800476C8 D_80047708;
 extern s16 D_8004815C;
 extern s16 D_8004815E;
 extern s16 D_80048160;

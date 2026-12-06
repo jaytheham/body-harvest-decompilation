@@ -888,7 +888,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_800FDD48_10CCF8(entry->vehicleIndex);
 	func_800FAE84_109E34(vehicle);
 	vehicle->flags |= 0x8049;
-	func_801165FC_1255AC(D_80052543, 0, &x, &y, &z, &yaw);
+	func_801165FC_1255AC((u8)D_80052540, 0, &x, &y, &z, &yaw);
 	func_800FB44C_10A3FC(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
 	func_800FB468_10A418(vehicle, y);
 	func_800FB484_10A434(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
@@ -909,7 +909,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 		func_80112A98_121A48(((f32)coss(-0x4000 - yaw) / 32768.0) * 200.0 + x,
 			((f32)sins(-0x4000 - yaw) / 32768.0) * 200.0 + z, 0x190);
 	}
-	func_801176F4_1266A4(D_80052543, 0, entry->vehicleIndex);
+	func_801176F4_1266A4((u8)D_80052540, 0, entry->vehicleIndex);
 	if (currentLevel == LEVEL_GREECE && entry - D_80148620_1575D0 == 3) {
 		D_80159262 = 1;
 		func_800FB44C_10A3FC(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
@@ -932,8 +932,8 @@ void func_80117F34_126EE4(void) {
 	s16 sp3A;
 	void *sp34;
 
-	sp34 = func_801164C4_125474(*(s16 *)((u8 *)&D_80052540 + 2), D_80052546);
-	func_801165FC_1255AC(*((u8 *)&D_80052540 + 3), D_80052547, &sp46, &sp44, &sp42, &sp40);
+	sp34 = func_801164C4_125474(*(s16 *)((u8 *)&D_80052540 + 2), (s16)D_80052544);
+	func_801165FC_1255AC(*((u8 *)&D_80052540 + 3), (u8)D_80052544, &sp46, &sp44, &sp42, &sp40);
 	func_80117F10_126EC0();
 	if (sp40 == -1) {
 		sourceTaggedPrintF("Yaw != -1", "src/buildings.c", 0x469);
@@ -1401,10 +1401,10 @@ renderBuilding:
 					if (prop->unk0 == NULL) {
 						continue;
 					}
-					D_80052B40_HudX = doorRef->unk0;
-					D_80052B42 = doorRef->unk2;
+					D_80052B40.unk0 = doorRef->unk0;
+					D_80052B40.unk2 = doorRef->unk2;
 					D_80052B44 = doorRef->unk4;
-					D_80052B48_Reset.unk0 = doorRef->unk6 << 14;
+					D_80052B48.unk0 = doorRef->unk6 << 14;
 					D_80052B48.unk2 = 0;
 					D_80052B48.unk4 = 0;
 

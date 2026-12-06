@@ -438,8 +438,8 @@ void func_800C1150_D0100(void) {
 	spvec[2] = 0.0f;
 	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AB8);
 	spvec[0] = -spvec[0];
-	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AC4);
-	func_800C0F14_CFEC4(&D_80153AB8.up, &D_80153AC4, &D_80153AD0);
+	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AB8.right);
+	func_800C0F14_CFEC4(&D_80153AB8.up, &D_80153AB8.right, &D_80153AD0);
 	func_800C1024_CFFD4(&D_80153AD0, &D_80153AD0);
 }
 
@@ -1280,7 +1280,7 @@ void func_800C3300_D22B0(u8 arg0) {
 				distZ = distBias * ((f32)(u32)sub->extent * (1.0 / 256.0));
 
 				func_800C1128_D00D8(distZ, &D_80153AB8.up, &left);
-				func_800C1128_D00D8(distZ, &D_80153AC4, &right);
+				func_800C1128_D00D8(distZ, &D_80153AB8.right, &right);
 
 				stepScale = (f32)(u32)sub->phase / 256;
 				finalScale = (f32)(sub->phase + 10) / 256;
@@ -1569,7 +1569,7 @@ void func_800C4274_D3224(void) {
 				gDPPipeSync(displayListCursor++);
 
 				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.up, &spAC);
-				func_800C1128_D00D8((f32)entry->unk2, &D_80153AC4, &spA0);
+				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.right, &spA0);
 
 				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 + spAC.x);
 				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 + spAC.y);
@@ -1723,7 +1723,7 @@ void func_800C4CB8_D3C68(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E280), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-	index = D_801541FE;
+	index = D_801541F8[0].unk6;
 	if ((index != -5) && (index != -6)) {
 		do {
 			D_80153BB8.x = (f32)effectUnits[index].unk8;
@@ -2373,7 +2373,7 @@ void func_800C6D80_D5D30(void) {
 			spin.unk4 = 0;
 			rotation.unk0 = func_80003824_4424(D_80153B90.z, D_80153B90.x) + 0x8000;
 			rotation.unk2Unsigned = 0x8000;
-			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA4 * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
+			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA0.y * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
 
 			if (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age < 3) {
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -4208,7 +4208,7 @@ void StopJetStreamEffect(u8 arg0) {
 				FreeEffect(arg0);
 				return;
 			}
-			D_80154329[D_80154088[arg0].unk6].unk0 = 0;
+			effectUnits[D_80154088[arg0].unk6].unk11 = 0;
 		}
 	}
 }
@@ -4288,7 +4288,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 void func_800CD7FC_DC7AC(u8 arg0) {
 	s16 index;
 
-	index = D_8015408E[arg0].unk0;
+	index = D_80154088[arg0].unk6;
 	index = effectUnits[index].unk4;
 
 	gDPPipeSync(displayListCursor++);
@@ -4390,7 +4390,7 @@ void func_800CDBF4_DCBA4(void)
 
 void func_800CDD7C_DCD2C(s16 arg0) {
 	if (arg0 != -3) {
-		func_800DDF18_ECEC8(*(&D_80154328 + (arg0 * 0x1C)));
+		func_800DDF18_ECEC8(effectUnits[arg0].unk10);
 		FreeEffectUnit(arg0, 9, 1);
 	}
 }
@@ -4888,7 +4888,7 @@ void func_800CF2E0_DE290(void) {
 				D_80153BCC = ribbon->unkC;
 				D_80153BC4 = &ribbon->unk6;
 				func_800C1128_D00D8(extent, &D_80153AB8.up, &left);
-				func_800C1128_D00D8(extent, &D_80153AC4, &right);
+				func_800C1128_D00D8(extent, &D_80153AB8.right, &right);
 
 				point0.x = ((left.x - right.x) * 0.5) + (f32)ribbon->unk0;
 				point0.y = ((left.y - right.y) * 0.5) + (f32)ribbon->unk2;
@@ -5491,7 +5491,7 @@ s32 func_800D16BC_E066C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 
 void func_800D19DC_E098C(u8 arg0, u8 arg1) {
 	s16 temp_v0 = D_80154088[arg0].unk6;
-	*(&D_80154327 + (temp_v0 * 0x1C)) = arg1;
+	effectUnits[temp_v0].unkF = arg1;
 }
 
 // Kill lightning effect?
@@ -5793,7 +5793,7 @@ s16 func_800D249C_E144C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 }
 
 void func_800D25A4_E1554(s16 arg0) {
-	*(&D_80154327 + (arg0 * 0x1C)) = 1;
+	effectUnits[arg0].unkF = 1;
 }
 
 void func_800D25D0_E1580(void) {
@@ -9282,7 +9282,7 @@ void func_800DDF78_ECF28(s16 arg0)
 {
 	u8 *entry;
 	osSyncPrintf("CheckNum: %d\n", arg0);
-	entry = &D_80157608;
+	entry = (u8 *)&D_80157600.channels[0].posX;
 	D_80157560 = entry;
 	;
 	osSyncPrintf("further info: %d,%d,%d,%d,%d,%d,%d,%d\n", D_80157560[0xC], D_80157560[0xD], D_80157560[0xE], D_80157560[0xF], D_80157560[0x10], D_80157560[0x11], D_80157560[0x12], D_80157560[0x13]);
@@ -9291,12 +9291,12 @@ void func_800DDF78_ECF28(s16 arg0)
 	entry = D_80157560;
 	osSyncPrintf("further info: %d,%d,%d,%d,%d,%d,%d,%d\n", entry[0x1C], entry[0x1D], entry[0x1E], entry[0x1F], entry[0x20], entry[0x21], entry[0x22], entry[0x23]);
 	entry = D_80157560;
-	osSyncPrintf("trans[X] = %d,%d,%d,%d : %f\n", entry[0], entry[1], entry[2], entry[3], (f64)(*((f32 *)(&D_80157608))));
+	osSyncPrintf("trans[X] = %d,%d,%d,%d : %f\n", entry[0], entry[1], entry[2], entry[3], (f64)D_80157600.channels[0].posX);
 	entry = D_80157560;
-	osSyncPrintf("trans[Y] = %d,%d,%d,%d : %f\n", entry[4], entry[5], entry[6], entry[7], (f64)D_8015760C);
+	osSyncPrintf("trans[Y] = %d,%d,%d,%d : %f\n", entry[4], entry[5], entry[6], entry[7], (f64)D_80157600.channels[0].posY);
 	entry = D_80157560;
 	osSyncPrintf("trans[Z] = %d,%d,%d,%d : ", entry[8], entry[9], entry[0xA], entry[0xB]);
-	osSyncPrintf(" %f\n", (f64)D_80157610);
+	osSyncPrintf(" %f\n", (f64)D_80157600.channels[0].posZ);
 	osSyncPrintf("---------------------------\n");
 }
 

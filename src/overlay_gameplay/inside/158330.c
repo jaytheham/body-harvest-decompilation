@@ -5978,7 +5978,7 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	room = currentRoomConfig;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
 	{
-		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A86 & 0xFFFF) * 180.0 / 32768.0)) != 0)
+		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A78.unkE & 0xFFFF) * 180.0 / 32768.0)) != 0)
 		{
 			interiorStateFlags |= 0x800;
 		}
@@ -6194,7 +6194,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
 				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
-				func_8007F668_167728((u8)currentLevel, D_800E6633);
+				func_8007F668_167728((u8)currentLevel, (u8)D_800E6630);
 				break;
 
 			default:
@@ -8843,8 +8843,8 @@ void func_80077B94_15FC54(void) {
 					s32 gridX;
 					s32 gridZ;
 
-					gridX = D_800E6AC4 / 96.0f;
-					gridZ = D_800E6ACC / 96.0f;
+					gridX = D_800E6A78.unk4C / 96.0f;
+					gridZ = D_800E6A78.unk54 / 96.0f;
 					if ((gridX == room->positionX) && (gridZ == room->positionZ)) {
 						if (room->unk2C != 0) {
 
@@ -10260,7 +10260,7 @@ void func_8007B124_1631E4(s32 arg0) {
 		D_800E65D8 = 1;
 		func_80080168_168228(D_800E66A8[arg0].positionX, D_800E66A8[arg0].positionZ, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
-		PlayDialogue((u16)GetCharacterDialogueResponse(D_800E6632));
+		PlayDialogue((u16)GetCharacterDialogueResponse((s16)D_800E6630));
 		return;
 	}
 	func_8007AE40_162F00();

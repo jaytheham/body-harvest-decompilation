@@ -133,7 +133,6 @@ extern u8 D_800DE0BD;
 extern u8 D_800DE0BE;
 extern u8 D_800DE0BF;
 extern CameraBasis D_800DE0C0;
-extern Vec3f D_800DE0CC;
 extern Vec3f D_800DE0D8;
 extern u8 D_800DE0E4[];
 extern u8 D_800DE0E8[];
@@ -162,9 +161,6 @@ extern Unk800DE840 linkedEffectPool[]; // (US D_800DE840) (src: GUESS, medium)
 extern s16 D_800E1978;
 extern s16 D_800E197A;
 extern UnkFC8E8Entry D_800E1980[];
-extern u8 D_800E198D;
-extern u8 D_800E198F;
-extern s8 D_800E1992;
 extern u8 D_800E1D68;
 extern u8 D_800E1D69;
 extern u8 D_800E1D6A;

@@ -1890,7 +1890,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 
 		gSPVertex(displayListCursor++, &vertexCursor[-0x19], 25, 4);
 
-		modeByte = tileCullEnabled;
+		modeByte = (u8)D_8014F854;
 
 		for (y = 0; y < 4; y++) {
 			for (x = 0; x < 4; x++) {
@@ -3028,8 +3028,8 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	waterZ = water->unk3E;
 	hiddenCount = 0;
 	if (((u32)gameplayMode == GAMEPLAY_MODE_UNKB) || ((u32)gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
-		waterX = D_80157F44;
-		waterZ = D_80157F46;
+		waterX = D_80157F08.unk3C;
+		waterZ = D_80157F08.unk3E;
 	}
 
 	if (waterX < 0) {

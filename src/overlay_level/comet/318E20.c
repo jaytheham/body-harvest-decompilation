@@ -4649,7 +4649,7 @@ s32 func_802E16A8_3257F8(u8 arg0, u8 arg1) {
 		func_800D16BC_E066C((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
 	}
 	params[0] = func_802DFFC8_324118(arg0);
-	params[1] = D_8014DD5C[params[0]].unk0;
+	params[1] = D_8014DD50[params[0]].unkC;
 	sp33 = func_80082084_91034(arg0, 2, 9, params, D_802E6D58_32AEA8);
 	if (sp33 == 3 || sp33 == 5 || sp33 == 7) {
 		func_802E1630_325780(arg1);
@@ -4703,7 +4703,7 @@ int func_802E1AE4_325C34(u8 arg0, u8 arg1) {
 	sp38 = D_802E7190_32B2E0;
 
 	sp40[0] = func_802DFF84_3240D4(arg0);
-	sp40[1] = D_8014DD5C[sp40[0]].unk0;
+	sp40[1] = D_8014DD50[sp40[0]].unkC;
 	sp40[2] = alienInstances[arg1].unkC;
 
 	temp_v0_2 = func_800860CC_9507C(alienInstances[arg1].unk0, alienInstances[arg1].unk2, alienInstances[arg1].unk4);
@@ -4775,7 +4775,7 @@ int func_802E1EFC_32604C(u8 arg0, u8 arg1) {
 	s8 result;
 
 	params[0] = func_802DFFC8_324118(arg0);
-	params[1] = D_8014DD5C[params[0]].unk0;
+	params[1] = D_8014DD50[params[0]].unkC;
 	params[2] = alienInstances[arg1].unkC;
 	result = func_80082084_91034(arg0, 3, 4, params, D_802E6E20_32AF70);
 	if (result == 2) {
@@ -4812,7 +4812,7 @@ void func_802E205C_3261AC(u8 arg0) {
 	first = D_802E71A0_32B2F0;
 	second = D_802E71A8_32B2F8;
 	root = func_802DFF04_324054(arg0);
-	joint = D_8014DD5C[root].unk0;
+	joint = D_8014DD50[root].unkC;
 	func_800A931C_B82CC(joint, first.coordinates, output);
 	first.coordinates[0] = output[0];
 	first.coordinates[1] = output[1];
@@ -4836,7 +4836,7 @@ void func_802E21C4_326314(u8 arg0) {
 	s32 pad;
 	Unk8014DD50 *part;
 
-	joint[0] = D_8014DD5C[func_802DFF04_324054(arg0)].unk0;
+	joint[0] = D_8014DD50[func_802DFF04_324054(arg0)].unkC;
 	func_802E205C_3261AC(arg0);
 	if (func_80086D70_95D20(arg0, 0, func_800870D8_96088(0x80, 0x20) - (part = &D_8014DD50[joint[0]])->unk6Unsigned) != 0) {
 		alienInstances[arg0].unk1E = 0;
@@ -5130,7 +5130,7 @@ void func_802E33B0_327500(u8 arg0) {
 	parentIndex = alienInstances[arg0].parentIndex;
 	sp24 = D_802E71B0_32B300;
 	temp_v0 = func_802DFF04_324054(parentIndex);
-	temp_v1 = D_8014DD5C[temp_v0].unk0;
+	temp_v1 = D_8014DD50[temp_v0].unkC;
 	func_800A931C_B82CC(temp_v1, sp24.coordinates, sp2C);
 	sp24.coordinates[0] = sp2C[0];
 	sp24.coordinates[1] = sp2C[1];
@@ -5191,7 +5191,7 @@ void func_802E3744_327894(u8 arg0) {
 	s16 temp;
 
 	sp20 = D_802E71B8_32B308;
-	temp_v0 = func_802DFF04_324054(D_800481BD[arg0][0]);
+	temp_v0 = func_802DFF04_324054(alienInstances[arg0].parentIndex);
 	temp = D_8014DD50[temp_v0].unkC;
 	temp = D_8014DD50[temp].unkD;
 	func_802E3584_3276D4(arg0, temp_v0, temp, &sp20);
@@ -5208,7 +5208,7 @@ void func_802E3808_327958(u8 arg0) {
 
 	sp20 = D_802E71C0_32B310;
 
-	temp_v0 = func_802DFF04_324054(D_800481BD[arg0][0]);
+	temp_v0 = func_802DFF04_324054(alienInstances[arg0].parentIndex);
 
 	temp = D_8014DD50[temp_v0].unkC;
 	temp = D_8014DD50[temp].unkD;
@@ -5444,7 +5444,7 @@ void func_802E43FC_32854C(u8 arg0, s16 arg1) {
 	SignedWord pad44;
 
 	sp5F = alienInstances[arg0].parentIndex;
-	func_80085DC8_94D78(sp5F, D_8014DD5C[func_802DFF04_324054(sp5F)].unk0, alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4);
+	func_80085DC8_94D78(sp5F, D_8014DD50[func_802DFF04_324054(sp5F)].unkC, alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4);
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD);
 		alienInstances[arg0].animCounter = 0;
@@ -5456,9 +5456,9 @@ void func_802E43FC_32854C(u8 arg0, s16 arg1) {
 		s8 temp_v0;
 
 		params[0] = arg1;
-		params[1] = D_8014DD5C[arg1].unk0;
+		params[1] = D_8014DD50[arg1].unkC;
 		params[2] = func_802DFF04_324054(sp5F);
-		params[3] = D_8014DD5C[sp5F].unk0;
+		params[3] = D_8014DD50[sp5F].unkC;
 		temp_v0 = func_80081F18_90EC8(arg0, 2, 0xE, params, D_802E79F8_32BB48);
 		if (temp_v0 == 0xD) {
 			alienInstances[arg0].flags = (alienInstances[arg0].flags | ALIEN_FLAG_UNKE);

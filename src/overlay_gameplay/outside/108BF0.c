@@ -892,11 +892,11 @@ void func_800FB504_10A4B4(void)
 	if (D_80050AD4 == 1) 	{ 		nextX = 1; 	} 	else 	{ 		nextX = 0; 	}  	work.value = D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4;
 	func_8012B150_13A100((s32)D_80052B34, nextX, (Vec3s *)D_80158FF4, work.value);
 
-	D_801591B4 = D_801591F8.hit.unk8;
+	D_801591B4 = D_801591F8.unk8;
 	((WeaponType *)weaponTable)[selectedInput].unk0 = animFrame;
-	D_80159028.x = D_801591F8.hit.unk0;
-	D_80159028.y = D_801591F8.hit.unk2;
-	D_80159028.z = D_801591F8.hit.unk4;
+	D_80159028.x = D_801591F8.unk0;
+	D_80159028.y = D_801591F8.unk2;
+	D_80159028.z = D_801591F8.unk4;
 	D_801591A8 = 0;
 
 	if (type->typeFlags & 0x08000000)
@@ -919,7 +919,7 @@ s32 func_800FC1CC_10B17C(void) {
 	VehicleInstance **selected;
 
 	bestDist = 0x7FFFFFFF;
-	playerVehicle = D_80052B20;
+	playerVehicle = D_80052AE8.vehicle;
 	i = D_80158FD8;
 
 	if (D_80159320 & 2) {
@@ -2206,8 +2206,8 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 	D_80052B48.unk4 = arg0->unkA;
 
 	if ((waterLevel == arg0->unk2) && !(typePtr->typeFlags & 0x100)) {
-		D_80052B48.unk2 = (s16)(s32)(((f32)sins((D_80052A8E & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk2;
-		D_80052B48.unk4 = (s16)(s32)(((f32)coss((D_80052A8E & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk4;
+		D_80052B48.unk2 = (s16)(s32)(((f32)sins(((s16)D_80052A8C & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk2;
+		D_80052B48.unk4 = (s16)(s32)(((f32)coss(((s16)D_80052A8C & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk4;
 	}
 
 	if (typePtr->weaponIndex != 0) {
@@ -7305,7 +7305,7 @@ void func_801103B4_11F364(VehicleInstance *arg0, VehicleType *arg1) {
 	s32 i;
 
 	if (arg0 == D_80052B34) {
-		entry = &D_8014F7DE + 1;
+		entry = &powerupItems[15] + 1;
 		i = 0x10;
 		while (entry--, i--) {
 			if (entry->unkC != -1) {
@@ -8498,7 +8498,7 @@ void func_80113CEC_122C9C(void) {
 			D_8015930E = 0;
 			D_8015EA30 = -0.05f;
 			D_80159320 &= 0xFFEFFFFF;
-			func_801165FC_1255AC(D_80052543, 0, &x, &y, &z, &yaw);
+			func_801165FC_1255AC((u8)D_80052540, 0, &x, &y, &z, &yaw);
 			radius = vehicleTypes[((VehicleInstance *)((VehicleAddressValue *)&D_80052B34)->address)->typeIndex].unk36;
 			shortValue = coss((u16)(-0x4000 - yaw));
 			factor = (f64) (f32) shortValue / 32768.0;

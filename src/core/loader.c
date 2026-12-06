@@ -15,26 +15,26 @@
 
 /* ROM offsets and RAM destinations resolved by the linker for each version. */
 s32 D_80031B90_32790[] = {
-	(s32)introModelsRomStart,
-	(s32)greeceModelsRomStart,
-	(s32)javaModelsRomStart,
-	(s32)americaModelsRomStart,
-	(s32)siberiaModelsRomStart,
-	(s32)cometModelsRomStart,
-	(s32)bossModelsRomStart,
+	(s32)_intro_modelsSegmentRomStart,
+	(s32)_greece_modelsSegmentRomStart,
+	(s32)_java_modelsSegmentRomStart,
+	(s32)_america_modelsSegmentRomStart,
+	(s32)_siberia_modelsSegmentRomStart,
+	(s32)_comet_modelsSegmentRomStart,
+	(s32)_boss_modelsSegmentRomStart,
 };
 
 s32 D_80031BAC_327AC[] = {
-	(s32)detailedAdamModelRomStart,
-	(s32)javaModelsRomStart,
-	(s32)americaModelsRomStart,
-	(s32)siberiaModelsRomStart,
-	(s32)cometModelsRomStart,
-	(s32)bossModelsRomStart,
+	(s32)_detailed_adam_modelSegmentRomStart,
+	(s32)_java_modelsSegmentRomStart,
+	(s32)_america_modelsSegmentRomStart,
+	(s32)_siberia_modelsSegmentRomStart,
+	(s32)_comet_modelsSegmentRomStart,
+	(s32)_boss_modelsSegmentRomStart,
 };
 
 s32 D_80031BC4_327C4[] = {
-	(s32)miscInteriorModelsRomStart,
+	(s32)_misc_interior_modelsSegmentRomStart,
 	(s32)_overlay_level_greeceSegmentRomEnd,
 	(s32)_overlay_level_javaSegmentRomEnd,
 	(s32)_overlay_level_americaSegmentRomEnd,
@@ -43,27 +43,27 @@ s32 D_80031BC4_327C4[] = {
 };
 
 s32 D_80031BDC_327DC[] = {
-	(s32)greeceInteriorModelsRomStart,
-	(s32)javaInteriorModelsRomStart,
-	(s32)americaInteriorModelsRomStart,
-	(s32)siberiaInteriorModelsRomStart,
-	(s32)cometInteriorModelsRomStart,
+	(s32)_greece_interior_modelsSegmentRomStart,
+	(s32)_java_interior_modelsSegmentRomStart,
+	(s32)_america_interior_modelsSegmentRomStart,
+	(s32)_siberia_interior_modelsSegmentRomStart,
+	(s32)_comet_interior_modelsSegmentRomStart,
 };
 
 s32 D_80031BF0_327F0[] = {
-	(s32)greeceInteriorTexturesRomStart,
-	(s32)javaInteriorTexturesRomStart,
-	(s32)americaInteriorTexturesRomStart,
-	(s32)siberiaInteriorTexturesRomStart,
-	(s32)cometInteriorTexturesRomStart,
+	(s32)_greece_interior_texturesSegmentRomStart,
+	(s32)_java_interior_texturesSegmentRomStart,
+	(s32)_america_interior_texturesSegmentRomStart,
+	(s32)_siberia_interior_texturesSegmentRomStart,
+	(s32)_comet_interior_texturesSegmentRomStart,
 };
 
 s32 D_80031C04_32804[] = {
-	(s32)greeceInteriorTexturesRomStart,
-	(s32)javaInteriorTexturesRomStart,
-	(s32)americaInteriorTexturesRomStart,
-	(s32)siberiaInteriorTexturesRomStart,
-	(s32)cometInteriorTexturesRomStart,
+	(s32)_greece_interior_texturesSegmentRomStart,
+	(s32)_java_interior_texturesSegmentRomStart,
+	(s32)_america_interior_texturesSegmentRomStart,
+	(s32)_siberia_interior_texturesSegmentRomStart,
+	(s32)_comet_interior_texturesSegmentRomStart,
 };
 
 s32 D_80031C18_32818[] = {
@@ -280,7 +280,7 @@ s32 func_800104AC_110AC(u8 arg0) {
 
 	arg0--;
 	arg0 = (u8)arg0;
-	var_s1 = (s32)greeceInsideLayoutsRomStart;
+	var_s1 = (s32)_greece_inside_layoutsSegmentRomStart;
 	if (arg0 != 0) {
 		do {
 			temp_v1 = var_s1 & 0xF;
@@ -376,16 +376,16 @@ void loadLevel(s32 arg0) {
 
 	osSyncPrintf("\n\nLoading level %d\n\n", currentLevel);
 	D_8006AA64 = 0xBABEFACE;
-	loadLevelData(D_80047F93);
+	loadLevelData((u8)currentLevel);
 	D_8006AA64 = 0;
 	LoadOutsideGameplayOverlay();
-	loadLevelCode(D_80047F93);
-	func_80011D6C_1296C(D_80047F93);
+	loadLevelCode((u8)currentLevel);
+	func_80011D6C_1296C((u8)currentLevel);
 	func_800118F8_124F8();
 	osSyncPrintf("------------------------------\n");
-	osSyncPrintf("  Start of anim data: %x\n", animationDataRomStart);
-	osSyncPrintf("    End of anim data: %x\n", audioBankControlRomStart);
-	temp_a1 = audioBankControlRomStart - animationDataRomStart;
+	osSyncPrintf("  Start of anim data: %x\n", _animation_dataSegmentRomStart);
+	osSyncPrintf("    End of anim data: %x\n", _audio_bank_controlSegmentRomStart);
+	temp_a1 = _audio_bank_controlSegmentRomStart - _animation_dataSegmentRomStart;
 	osSyncPrintf("                Size: %x (%.2fK)\n", temp_a1, (f64)temp_a1 * 0.0009765625);
 	osSendMesg(&D_80067F88, 0, 0);
 	osSetThreadPri(0, 0);
@@ -626,11 +626,11 @@ void loadLevelData(u8 arg0)
 }
 
 void loadFrontendData(void) {
-	osInvalICache(_overlay_gameplay_frontendSegmentStart, (u8 *)&D_800909B0 - _overlay_gameplay_frontendSegmentStart);
-	osInvalDCache(&D_800909B0, (u8 *)&D_800AED70 - (u8 *)&D_800909B0);
+	osInvalICache(_overlay_gameplay_frontendSegmentStart, _overlay_gameplay_frontendSegmentTextEnd - _overlay_gameplay_frontendSegmentStart);
+	osInvalDCache(_overlay_gameplay_frontendSegmentTextEnd, (u8 *)&D_800AED70 - _overlay_gameplay_frontendSegmentTextEnd);
 	func_800101F0_10DF0(_overlay_gameplay_frontendSegmentStart, _overlay_gameplay_frontendSegmentRomStart,
 		_overlay_gameplay_frontendSegmentRomEnd - _overlay_gameplay_frontendSegmentRomStart);
-	bzero(&D_800AED70, (u8 *)&D_800E1D70 - (u8 *)&D_800AED70);
+	bzero(&D_800AED70, _overlay_gameplay_frontendSegmentBssEnd - (u8 *)&D_800AED70);
 }
 
 // US func_80011674_12274 (src: GUESS, high)
@@ -658,11 +658,11 @@ void loadLevelCode(u8 arg0)
 }
 
 void func_800117D8_123D8(void) {
-	osInvalICache(_overlay_gameplay_insideSegmentStart, (u8 *)&D_8008DDF0 - _overlay_gameplay_insideSegmentStart);
-	osInvalDCache(&D_8008DDF0, D_800A5720 - (u8 *)&D_8008DDF0);
+	osInvalICache(_overlay_gameplay_insideSegmentStart, _overlay_gameplay_insideSegmentTextEnd - _overlay_gameplay_insideSegmentStart);
+	osInvalDCache(_overlay_gameplay_insideSegmentTextEnd, D_800A5720 - _overlay_gameplay_insideSegmentTextEnd);
 	func_800101F0_10DF0(_overlay_gameplay_insideSegmentStart, _overlay_gameplay_insideSegmentRomStart,
 		_overlay_gameplay_insideSegmentRomEnd - _overlay_gameplay_insideSegmentRomStart);
-	bzero(D_800A5720, D_800FCF50 - D_800A5720);
+	bzero(D_800A5720, _overlay_gameplay_insideSegmentBssEnd - D_800A5720);
 }
 
 /* The C89 promoted int argument remains a byte inside the loader. */
@@ -685,7 +685,7 @@ void func_800118F8_124F8(void) {
 	s32 ptr;
 	s32 temp;
 
-	ptr = (s32)hudIconsRomStart;
+	ptr = (s32)_hud_iconsSegmentRomStart;
 	temp = ptr & 0xF;
 	if (temp != 0) {
 		ptr = (ptr - temp) + 0x10;
@@ -710,15 +710,15 @@ s32 func_800119A8_125A8(s32 arg0)
 {
 	void (*new_var2)(s32, s32);
 	new_var2 = (__printfunc = (void (*)(s32, s32))arg0);
-	func_800101F0_10DF0(new_var2, detailedAdamModelRomStart, generalGameplayModelsRomStart - detailedAdamModelRomStart);
-	return generalGameplayModelsRomStart - detailedAdamModelRomStart + arg0;
+	func_800101F0_10DF0(new_var2, _detailed_adam_modelSegmentRomStart, _general_gameplay_modelsSegmentRomStart - _detailed_adam_modelSegmentRomStart);
+	return _general_gameplay_modelsSegmentRomStart - _detailed_adam_modelSegmentRomStart + arg0;
 }
 
 s32 func_800119F4_125F4(s32 arg0)
 {
 	D_8006AA6C = arg0;
-	func_800101F0_10DF0(D_8006AA6C, generalGameplayModelsRomStart, itemModelsRomStart - generalGameplayModelsRomStart);
-	return itemModelsRomStart - generalGameplayModelsRomStart + arg0;
+	func_800101F0_10DF0(D_8006AA6C, _general_gameplay_modelsSegmentRomStart, _item_modelsSegmentRomStart - _general_gameplay_modelsSegmentRomStart);
+	return _item_modelsSegmentRomStart - _general_gameplay_modelsSegmentRomStart + arg0;
 }
 
 s32 func_80011A40_12640(u8 arg0, s32 arg1) {
@@ -729,14 +729,14 @@ s32 func_80011A40_12640(u8 arg0, s32 arg1) {
 
 s32 func_80011AC8_126C8(s32 arg0) {
 	D_8006AA74 = arg0;
-	func_800101F0_10DF0(D_8006AA74, itemModelsRomStart, greeceModelsRomStart - itemModelsRomStart);
-	return (greeceModelsRomStart - itemModelsRomStart) + arg0;
+	func_800101F0_10DF0(D_8006AA74, _item_modelsSegmentRomStart, _greece_modelsSegmentRomStart - _item_modelsSegmentRomStart);
+	return (_greece_modelsSegmentRomStart - _item_modelsSegmentRomStart) + arg0;
 }
 
 s32 func_80011B14_12714(s32 arg0) {
 	D_8006AA6C = arg0;
-	func_800101F0_10DF0(D_8006AA6C, miscInteriorModelsRomStart, greeceInteriorModelsRomStart - miscInteriorModelsRomStart);
-	return (greeceInteriorModelsRomStart - miscInteriorModelsRomStart) + arg0;
+	func_800101F0_10DF0(D_8006AA6C, _misc_interior_modelsSegmentRomStart, _greece_interior_modelsSegmentRomStart - _misc_interior_modelsSegmentRomStart);
+	return (_greece_interior_modelsSegmentRomStart - _misc_interior_modelsSegmentRomStart) + arg0;
 }
 
 s32 func_80011B60_12760(u8 arg0, s32 arg1) {
@@ -747,8 +747,8 @@ s32 func_80011B60_12760(u8 arg0, s32 arg1) {
 
 s32 func_80011BE8_127E8(s32 arg0) {
 	D_8006AA70 = arg0;
-	func_800101F0_10DF0(D_8006AA70, introModelsRomStart, detailedAdamModelRomStart - introModelsRomStart);
-	return (detailedAdamModelRomStart - introModelsRomStart) + arg0;
+	func_800101F0_10DF0(D_8006AA70, _intro_modelsSegmentRomStart, _detailed_adam_modelSegmentRomStart - _intro_modelsSegmentRomStart);
+	return (_detailed_adam_modelSegmentRomStart - _intro_modelsSegmentRomStart) + arg0;
 }
 
 void debug_printModelSegmentStart(void *arg0) {

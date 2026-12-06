@@ -1110,7 +1110,7 @@ void func_8009F130_AE0E0(void) {
 		}
 	}
 
-	stickX = D_8004758A;
+	stickX = currentControllerStates[0].stick_x;
 	{
 		s32 x;
 
@@ -1139,7 +1139,7 @@ void func_8009F130_AE0E0(void) {
 			selectedIndex.word--;
 			D_8014F1E0 = 0;
 			func_800153D8_15FD8(0xC7);
-			stickX = D_8004758A;
+			stickX = currentControllerStates[0].stick_x;
 		}
 
 		if ((stickX >= 0x1F) && (selectedIndex.word < 5) && (menuVals[selectedIndex.word + 1] != 0xF) && (D_8013D738_14C6E8[0] == 0)) {
@@ -2280,7 +2280,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 	red = 0x2D;
 	green = 0x2E;
 	blue = 0x91;
-	D_8014F67E = 0;
+	D_8014F618.unk66 = 0;
 
 	if (func_800A2A88_B1A38() != 0) {
 		if ((D_80158FE8 != NULL) && (func_800A18CC_B087C() != 0)) {

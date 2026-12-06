@@ -491,8 +491,8 @@ void ComputeBillboardAxes(Mtx *arg0) {
 	sp24.z = 0.0f;
 	MultiplyMatrixWithVec3f((f32 *)sp34, &sp24, &D_800DE0C0.up);
 	sp24.x = -sp24.x;
-	MultiplyMatrixWithVec3f((f32 *)sp34, &sp24, &D_800DE0CC);
-	GetVec3fCrossProduct((f32 *)&D_800DE0C0.up, (f32 *)&D_800DE0CC, (f32 *)&D_800DE0D8);
+	MultiplyMatrixWithVec3f((f32 *)sp34, &sp24, &D_800DE0C0.right);
+	GetVec3fCrossProduct((f32 *)&D_800DE0C0.up, (f32 *)&D_800DE0C0.right, (f32 *)&D_800DE0D8);
 	NormalizeVec3f(&D_800DE0D8, &D_800DE0D8);
 }
 
@@ -963,7 +963,7 @@ void func_800847E4_54C94(u8 arg0) {
 			point0.z = (f32)(distBias * ((f64)(f32)((FrontendAuraPayload *)&entry840->unk8)->segment.radius * 0.00390625));
 
 			MultiplyVec3fByScalar(point0.z, &D_800DE0C0.up, &vecA);
-			MultiplyVec3fByScalar(point0.z, &D_800DE0CC, &vecB);
+			MultiplyVec3fByScalar(point0.z, &D_800DE0C0.right, &vecB);
 
 			payload = (FrontendAuraPayload *)&entry840->unk8;
 			payload = (FrontendAuraPayload *)((u32)payload & -1);
@@ -3800,14 +3800,14 @@ void func_8008DDF0_5E2A0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 // AI - Sets a field value in a sprite slot
 void func_8008DE44_5E2F4(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
-		(&D_800E198D)[(s32)arg0 * 20] = arg1;
+		(&D_800E1980[0].unkD)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Sets a signed byte value in a sprite slot
 void func_8008DE7C_5E32C(u8 arg0, s8 arg1) {
 	if (arg0 != 0xFF) {
-		(&D_800E1992)[(s32)arg0 * 20] = arg1;
+		(&D_800E1980[0].unk12)[(s32)arg0 * 20] = arg1;
 	}
 }
 
@@ -3822,7 +3822,7 @@ void func_8008DEB8_5E368(u8 arg0, s8 arg1, s8 arg2) {
 // AI - Sets a flag in a sprite slot
 void func_8008DF08_5E3B8(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
-		(&D_800E198F)[(s32)arg0 * 20] = arg1;
+		(&D_800E1980[0].unkF)[(s32)arg0 * 20] = arg1;
 	}
 }
 

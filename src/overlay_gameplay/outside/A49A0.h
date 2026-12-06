@@ -24,7 +24,6 @@ extern s16 D_8013D510;
 extern s16 D_8013D52E_14C4DE;
 extern s16 D_8014ED00;
 extern s16 D_8014ED06;
-extern s16 D_8014ED0A;
 extern f32 D_8014ED0C;
 extern MapCameraStages D_8013D2D0_14C280;
 extern Unk80052B40 D_8013D514_14C4C4;

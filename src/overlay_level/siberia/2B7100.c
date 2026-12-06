@@ -993,7 +993,7 @@ void func_802D5F28_2B8358(void) {
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
-			func_80080510_8F4C0(D_80157F95);
+			func_80080510_8F4C0((u8)D_80157F94);
 			alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
 			alienTypes[alienInstances[D_80157F94].typeIndex].updateCallback(D_80157F94);
 			}

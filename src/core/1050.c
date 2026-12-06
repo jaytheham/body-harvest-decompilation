@@ -979,7 +979,7 @@ void guess_loadSavedGame(s32 arg0) {
 		for (i = 0; &D_80047FA8[i] < &D_80047FA8[6]; i++) {
 			D_80047FA8[i] = saveFileBuffer[src++];
 		}
-		D_80047FAE_NameEnd = 0;
+		D_80047FAE = 0;
 		osSyncPrintf("Inventory\n{");
 		for (weapon = weaponSlots; weapon < &weaponSlots[7]; weapon++) {
 			*weapon = saveFileBuffer[src++];
@@ -1715,7 +1715,7 @@ void func_80003DE8_49E8(TransformRow *arg0, s16 *arg1, s16 *arg2, Mtx *arg3) {
 		arg0[-1].words[3] = (src[6] & mask) + ((src[7] & mask) >> 0x10);
 		arg0[1].words[3] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
 		src = &src[8];
-	} while (src != &D_80047708.unk0);
+	} while (src != &D_80047708);
 }
 
 void func_80004214_4E14(s16 arg0, s32 arg1) {

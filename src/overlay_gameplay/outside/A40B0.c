@@ -198,7 +198,7 @@ void func_80095530_A44E0(s16 arg0) {
 
 	entry = &D_8013CBC0_14BB70[arg0];
 	if (arg0 < 0x20) {
-		propPtr = (DebugPropertyValue *)&((u8 *)&vehicleTypes[D_80052B20->typeIndex])[entry->unk8 - entry->unk4];
+		propPtr = (DebugPropertyValue *)&((u8 *)&vehicleTypes[D_80052AE8.vehicle->typeIndex])[entry->unk8 - entry->unk4];
 	} else if (arg0 < 0x35) {
 		propPtr = (DebugPropertyValue *) entry->unk4;
 	} else if (arg0 < 0x40) {

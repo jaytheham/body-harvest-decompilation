@@ -347,8 +347,8 @@ u16 func_80017B78_18778(void) {
 void LoadDialoguePortrait(short arg0)
 {
 	s32 offset = (arg0 * 0x1600) & 0xFFFF;
-	func_800101F0_10DF0(&D_80265A80, (((s32)dialoguePortraitsSegAddr & 0xFFFFFF) + offset) + animationDataRomStart, 0x1400);
-	func_800101F0_10DF0(&D_80266E80, (((s32)&dialoguePortraitsSegAddr[0x1400] & 0xFFFFFF) + offset) + animationDataRomStart, 0x200);
+	func_800101F0_10DF0(&D_80265A80, (((s32)dialoguePortraitsSegAddr & 0xFFFFFF) + offset) + _animation_dataSegmentRomStart, 0x1400);
+	func_800101F0_10DF0(&D_80266E80, (((s32)&dialoguePortraitsSegAddr[0x1400] & 0xFFFFFF) + offset) + _animation_dataSegmentRomStart, 0x200);
 }
 
 // US func_80017CA4_188A4 (src: GUESS, high)
