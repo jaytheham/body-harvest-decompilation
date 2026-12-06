@@ -3,7 +3,7 @@
 
 void func_800705E0_1586A0(InteriorRoomData *arg0);
 void func_800717B4_159874(void);
-void inSetUpCollMap(void);
+void SetUpCollMap(void);
 void func_8007343C_15B4FC(void);
 void func_80072FB4_15B074(void);
 void func_80073058_15B118(void);
@@ -31,7 +31,7 @@ void func_8007568C_15D74C(void);
 void func_80071854_159914(void);
 void func_8007313C_15B1FC(void);
 void func_8007356C_15B62C(void);
-void inSearchObject(s32 arg0);
+void SearchObject(s32 arg0);
 void func_8007A618_1626D8(void);
 void func_80073714_15B7D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_8007B51C_1635DC(s32 arg0);
