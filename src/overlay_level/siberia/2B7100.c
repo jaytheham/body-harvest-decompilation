@@ -39,7 +39,7 @@ static s32 siberiaCutsceneStep; // (src: EXE, medium)
 
 void (*siberiaMissionFuncTable[])(void) = {
 	func_802D5980_2B7DB0,
-	func_802D5B58_2B7F88,
+	MakeTrainVulnerable,
 	func_802D62B4_2B86E4,
 	func_802D670C_2B8B3C,
 	func_802D7114_2B9544,
@@ -925,7 +925,8 @@ void func_802D5980_2B7DB0(void)
 	}
 }
 
-void func_802D5B58_2B7F88(void)
+// US func_802D5B58_2B7F88 (src: GUESS, high)
+void MakeTrainVulnerable(void)
 {
 	u8 new_var;
 	s32 i;

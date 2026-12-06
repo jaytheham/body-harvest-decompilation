@@ -445,7 +445,8 @@ void func_800C1150_D0100(void) {
 
 void func_800C1268_D0218(f32 arg0, f32 arg1, f32 arg2) { D_80153BA0.x = arg0; D_80153BA0.y = arg1; D_80153BA0.z = arg2; }
 
-void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
+// US func_800C1288_D0238 (src: GUESS, medium)
+void CreateEffectInSlot(u8 arg0, u8 arg1, s32 arg2) {
 	u8 var_v0;
 
 	if (arg0 < 0x1E) {
@@ -541,7 +542,7 @@ u8 AllocateDynamicEffect(u8 arg0) {
 		temp_slot = 0xFB;
 	} else {
 		temp_slot = D_8015430C;
-		func_800C1288_D0238(temp_slot, arg0, 0);
+		CreateEffectInSlot(temp_slot, arg0, 0);
 	}
 	result_slot = temp_slot;
 	return result_slot;

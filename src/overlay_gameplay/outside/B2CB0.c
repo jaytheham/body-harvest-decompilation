@@ -81,7 +81,8 @@ u8 FindParentHarvester(void) {
 }
 
 // Spawn child alien of arg0 alien instance. Returns 1 if successful, 0 if not.
-s32 func_800A3E74_B2E24(u8 parentIndex)
+// US func_800A3E74_B2E24 (src: GUESS, medium)
+s32 SpawnChildAlien(u8 parentIndex)
 {
 	AlienInstance *parent;
 	u8 pad;
@@ -292,7 +293,7 @@ void func_800A41B0_B3160(u8 arg0) {
 					alienInstances[arg0].unk3D--;
 				}
 
-				if (func_800A3E74_B2E24(arg0) == 0) {
+				if (SpawnChildAlien(arg0) == 0) {
 					func_800A4150_B3100(arg0);
 				} else {
 					alienInstances[arg0].unk24++;

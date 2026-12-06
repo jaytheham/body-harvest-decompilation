@@ -5,7 +5,7 @@ s32 func_80070270_40720(s32 arg0);
 s32 StoreCurrentLevelStatsAndGetTotalScore(void);
 InterfaceItem* GetInterfaceItemById(s16 arg0);
 void AddInterfaceItem(s16 arg0);
-extern InterfaceItem* func_800706E8_40B98(s16 arg0);
+extern InterfaceItem* AllocateInterfaceWindow(s16 arg0);
 void CloseInterfaceItem(s16 arg0);
 void RemoveAllInterfaceItems(void);
 void DisableInterfaceItem(s16 arg0);

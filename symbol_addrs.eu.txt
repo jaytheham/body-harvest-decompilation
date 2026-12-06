@@ -1139,7 +1139,7 @@ func_802D4F1C_2B734C = 0x802D4F5C; // type:func rom:0x2B7EAC
 func_802D5058_2B7488 = 0x802D5098; // type:func rom:0x2B7FE8
 func_802D5754_2B7B84 = 0x802D5794; // type:func rom:0x2B86E4
 func_802D5980_2B7DB0 = 0x802D59C0; // type:func rom:0x2B8910
-func_802D5B58_2B7F88 = 0x802D5B98; // type:func rom:0x2B8AE8
+MakeTrainVulnerable = 0x802D5B98; // type:func rom:0x2B8AE8
 func_802D5C24_2B8054 = 0x802D5C64; // type:func rom:0x2B8BB4
 func_802D5F28_2B8358 = 0x802D5F68; // type:func rom:0x2B8EB8
 func_802D6220_2B8650 = 0x802D6260; // type:func rom:0x2B91B0
@@ -1562,7 +1562,7 @@ func_80136B50_145B00 = 0x80136B80; // type:func rom:0x146660
 // file is 0x30 to 0x7C0 after the NTSC code). The functions that differ in PAL are named too: their PAL assembly is
 // what the shared file includes for PAL.
 func_80070270_40720 = 0x800702A0; // type:func rom:0x40750
-func_800706E8_40B98 = 0x80070718; // type:func rom:0x40BC8
+AllocateInterfaceWindow = 0x80070718; // type:func rom:0x40BC8
 func_80070CC4_41174 = 0x80070CF4; // type:func rom:0x411A4
 MoveInventoryCursor = 0x80071108; // type:func rom:0x415B8
 func_80071900_41DB0 = 0x80071930; // type:func rom:0x41DE0

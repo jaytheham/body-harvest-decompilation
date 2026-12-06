@@ -245,7 +245,8 @@ void AddInterfaceItem(s16 arg0)
 	}
 }
 
-InterfaceItem* func_800706E8_40B98(s16 arg0) {
+// US func_800706E8_40B98 (src: GUESS, medium)
+InterfaceItem* AllocateInterfaceWindow(s16 arg0) {
 	s32 index;
 	InterfaceItem* entry;
 	InterfaceItem* newSource;
@@ -357,7 +358,7 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 	new_var = hasSelection != 0;
 	if (new_var)
 	{
-		selectedEntry = func_800706E8_40B98(D_800D74AA);
+		selectedEntry = AllocateInterfaceWindow(D_800D74AA);
 		new_var2 = selectedEntry->id != (currentSaveFileIndex + 2);
 		if (new_var2)
 		{

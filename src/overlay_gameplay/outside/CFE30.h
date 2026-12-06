@@ -59,7 +59,7 @@ void func_800CBD1C_DACCC(s16);
 void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2);
 void func_800C978C_D873C(void);
 void func_800C1268_D0218(f32 arg0, f32 arg1, f32 arg2);
-void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2);
+void CreateEffectInSlot(u8 arg0, u8 arg1, s32 arg2);
 void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3);
 s16 AllocateEffectUnit(u8 arg0, s32 arg1);
 s16 func_800C18D0_D0880(u8 arg0);

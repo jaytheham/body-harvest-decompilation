@@ -3,7 +3,7 @@
 
 /* Functions defined in B2CB0.c. */
 void func_800A3D00_B2CB0(u8, s16, s16, s32);
-s32 func_800A3E74_B2E24(u8 arg0);
+s32 SpawnChildAlien(u8 arg0);
 void func_800A4150_B3100(u8 arg0);
 void func_800A41B0_B3160(u8 arg0);
 void func_800A4C28_B3BD8(u8 arg0);
