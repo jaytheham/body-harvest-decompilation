@@ -108,3 +108,8 @@ overlay_gameplay/frontend/data_66260.c
 overlay_gameplay/frontend/data_66820.c
 overlay_gameplay/frontend/data_66AA0.c
 overlay_gameplay/frontend/data_68FA0.c
+overlay_level/greece/comms_sentence_info.c
+overlay_level/java/comms_sentence_info.c
+overlay_level/america/comms_sentence_info.c
+overlay_level/siberia/comms_sentence_info.c
+overlay_level/comet/comms_sentence_info.c

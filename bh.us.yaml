@@ -668,11 +668,15 @@ segments:
       - [0x1E5FF0, .data, overlay_level/greece/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
       - [0x1E86F0, .data, overlay_level/greece/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
 
-  - name: overlay_level_greece_data_tail
-    type: bin
+  - name: overlay_level_greece_comms_sentence_info
+    type: code
     start: 0x1ED1F0
+    vram: 0x8006C410
+    vram_symbol: commsSentenceInfo
+    exclusive_ram_id: level_comms_sentence_info
+    overlay: true
     subsegments:
-      - [0x1ED1F0, bin, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue/func_800190D4_19CD4)
+      - [0x1ED1F0, .data, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue)
 
   # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_greece_doors
@@ -803,11 +807,15 @@ segments:
       - [0x24CA20, .data, overlay_level/java/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
       - [0x24F120, .data, overlay_level/java/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
 
-  - name: overlay_level_java_data_tail
-    type: bin
+  - name: overlay_level_java_comms_sentence_info
+    type: code
     start: 0x253C20
+    vram: 0x8006C410
+    vram_symbol: commsSentenceInfo
+    exclusive_ram_id: level_comms_sentence_info
+    overlay: true
     subsegments:
-      - [0x253C20, bin, overlay_level/java/java_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
+      - [0x253C20, .data, overlay_level/java/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue)
 
   # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_java_doors
@@ -940,11 +948,15 @@ segments:
       - [0x2AF710, .data, overlay_level/america/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
       - [0x2B1E10, .data, overlay_level/america/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
 
-  - name: overlay_level_america_data_tail
-    type: bin
+  - name: overlay_level_america_comms_sentence_info
+    type: code
     start: 0x2B6910
+    vram: 0x8006C410
+    vram_symbol: commsSentenceInfo
+    exclusive_ram_id: level_comms_sentence_info
+    overlay: true
     subsegments:
-      - [0x2B6910, bin, overlay_level/america/america_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
+      - [0x2B6910, .data, overlay_level/america/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue)
 
   # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_america_doors
@@ -1077,11 +1089,15 @@ segments:
       - [0x311430, .data, overlay_level/siberia/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
       - [0x313B30, .data, overlay_level/siberia/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
 
-  - name: overlay_level_siberia_data_tail
-    type: bin
+  - name: overlay_level_siberia_comms_sentence_info
+    type: code
     start: 0x318630
+    vram: 0x8006C410
+    vram_symbol: commsSentenceInfo
+    exclusive_ram_id: level_comms_sentence_info
+    overlay: true
     subsegments:
-      - [0x318630, bin, overlay_level/siberia/comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
+      - [0x318630, .data, overlay_level/siberia/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue)
 
   # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_siberia_doors
@@ -1212,11 +1228,15 @@ segments:
       - [0x36EDD0, .data, overlay_level/comet/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
       - [0x3714D0, .data, overlay_level/comet/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
 
-  - name: overlay_level_comet_data_tail
-    type: bin
+  - name: overlay_level_comet_comms_sentence_info
+    type: code
     start: 0x375FD0
+    vram: 0x8006C410
+    vram_symbol: commsSentenceInfo
+    exclusive_ram_id: level_comms_sentence_info
+    overlay: true
     subsegments:
-      - [0x375FD0, bin, overlay_level/comet/comet_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
+      - [0x375FD0, .data, overlay_level/comet/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue)
 
   # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_comet_doors
