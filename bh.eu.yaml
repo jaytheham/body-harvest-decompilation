@@ -598,6 +598,76 @@ segments:
     subsegments:
       - [0x197AD0, bin]
 
+  # The same table as NTSC's overlay_level_greece_doors (shared C), copied to doors when the level loads.
+  # The same table as NTSC's overlay_level_greece_vehicle_types (shared C), copied to vehicleTypes when the level loads.
+  # The same table as NTSC's overlay_level_greece_alien_types (shared C): only the pointers to code differ, and the linker supplies PAL's.
+  - name: overlay_level_greece_alien_types
+    type: code
+    start: 0x1E4E40
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x1E4E40, .data, overlay_level/greece/alien_types] # 48 * 104 bytes
+
+  - name: overlay_level_greece_vehicle_types
+    type: code
+    start: 0x1E61C0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x1E61C0, .data, overlay_level/greece/vehicle_types]
+
+  - name: overlay_level_greece_signposts
+    type: code
+    start: 0x1E6AF0
+    vram: 0x80258360
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x1E6AF0, .data, overlay_level/greece/signposts]
+
+  - name: overlay_level_greece_strings
+    type: code
+    start: 0x1E6B50
+    vram: 0x802583C0
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x1E6B50, .data, overlay_level/greece/sign_strings]
+      - [0x1E9250, .data, overlay_level/greece/comms_strings]
+
+  - name: overlay_level_greece_data_tail
+    type: bin
+    start: 0x1EDD50
+    subsegments:
+      - [0x1EDD50, bin]
+
+  - name: overlay_level_greece_doors
+    type: code
+    start: 0x1EDD90
+    vram: 0x800522F0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x1EDD90, .data, overlay_level/greece/doors]
+
+  - name: overlay_level_greece_bc_points
+    type: code
+    start: 0x1EE010
+    vram: 0x80052590
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x1EE010, .data, overlay_level/greece/bc_points]
+
   - name: overlay_level_java
     type: code
     start: 0x1EE540
@@ -640,6 +710,73 @@ segments:
         palette_rom: 0x24B798
     subsegments:
       - [0x1FA820, bin]
+
+  - name: overlay_level_java_alien_types
+    type: code
+    start: 0x24B870
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x24B870, .data, overlay_level/java/alien_types] # 48 * 104 bytes
+
+  - name: overlay_level_java_vehicle_types
+    type: code
+    start: 0x24CBF0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x24CBF0, .data, overlay_level/java/vehicle_types]
+
+  - name: overlay_level_java_signposts
+    type: code
+    start: 0x24D520
+    vram: 0x80258360
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x24D520, .data, overlay_level/java/signposts]
+
+  - name: overlay_level_java_strings
+    type: code
+    start: 0x24D580
+    vram: 0x802583C0
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x24D580, .data, overlay_level/java/sign_strings]
+      - [0x24FC80, .data, overlay_level/java/comms_strings]
+
+  - name: overlay_level_java_data_tail
+    type: bin
+    start: 0x254780
+    subsegments:
+      - [0x254780, bin]
+
+  - name: overlay_level_java_doors
+    type: code
+    start: 0x2547C0
+    vram: 0x800522F0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x2547C0, .data, overlay_level/java/doors]
+
+  - name: overlay_level_java_bc_points
+    type: code
+    start: 0x254A40
+    vram: 0x80052590
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x254A40, .data, overlay_level/java/bc_points]
 
   - name: overlay_level_america
     type: code
@@ -684,6 +821,73 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x2AE3F4
 
+  - name: overlay_level_america_alien_types
+    type: code
+    start: 0x2AE560
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x2AE560, .data, overlay_level/america/alien_types] # 48 * 104 bytes
+
+  - name: overlay_level_america_vehicle_types
+    type: code
+    start: 0x2AF8E0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x2AF8E0, .data, overlay_level/america/vehicle_types]
+
+  - name: overlay_level_america_signposts
+    type: code
+    start: 0x2B0210
+    vram: 0x80258360
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x2B0210, .data, overlay_level/america/signposts]
+
+  - name: overlay_level_america_strings
+    type: code
+    start: 0x2B0270
+    vram: 0x802583C0
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x2B0270, .data, overlay_level/america/sign_strings]
+      - [0x2B2970, .data, overlay_level/america/comms_strings]
+
+  - name: overlay_level_america_data_tail
+    type: bin
+    start: 0x2B7470
+    subsegments:
+      - [0x2B7470, bin]
+
+  - name: overlay_level_america_doors
+    type: code
+    start: 0x2B74B0
+    vram: 0x800522F0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x2B74B0, .data, overlay_level/america/doors]
+
+  - name: overlay_level_america_bc_points
+    type: code
+    start: 0x2B7730
+    vram: 0x80052590
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x2B7730, .data, overlay_level/america/bc_points]
+
   - name: overlay_level_siberia
     type: code
     start: 0x2B7C60
@@ -727,6 +931,73 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x3101D8
 
+  - name: overlay_level_siberia_alien_types
+    type: code
+    start: 0x310280
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x310280, .data, overlay_level/siberia/alien_types] # 48 * 104 bytes
+
+  - name: overlay_level_siberia_vehicle_types
+    type: code
+    start: 0x311600
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x311600, .data, overlay_level/siberia/vehicle_types]
+
+  - name: overlay_level_siberia_signposts
+    type: code
+    start: 0x311F30
+    vram: 0x80258360
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x311F30, .data, overlay_level/siberia/signposts]
+
+  - name: overlay_level_siberia_strings
+    type: code
+    start: 0x311F90
+    vram: 0x802583C0
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x311F90, .data, overlay_level/siberia/sign_strings]
+      - [0x314690, .data, overlay_level/siberia/comms_strings]
+
+  - name: overlay_level_siberia_data_tail
+    type: bin
+    start: 0x319190
+    subsegments:
+      - [0x319190, bin]
+
+  - name: overlay_level_siberia_doors
+    type: code
+    start: 0x3191D0
+    vram: 0x800522F0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x3191D0, .data, overlay_level/siberia/doors]
+
+  - name: overlay_level_siberia_bc_points
+    type: code
+    start: 0x319450
+    vram: 0x80052590
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x319450, .data, overlay_level/siberia/bc_points]
+
   - name: overlay_level_comet
     type: code
     start: 0x319980
@@ -739,10 +1010,6 @@ segments:
       - [0x32C6E0, .rodata, overlay_level/comet/318E20]
 
   - name: overlay_level_comet_data
-    type: bin
-    start: 0x32C8E0
-
-  - name: unknown
     type: bh_mio0_bank
     start: 0x32C8E0
     decoded_members:
@@ -771,6 +1038,74 @@ segments:
         height: 128
         tile_size: [32, 32]
         palette_rom: 0x36DB60
+
+  - name: overlay_level_comet_alien_types
+    type: code
+    start: 0x36DC20
+    vram: 0x802566B0
+    vram_symbol: alienTypes
+    exclusive_ram_id: level_alien_types
+    overlay: true
+    subsegments:
+      - [0x36DC20, .data, overlay_level/comet/alien_types] # 48 * 104 bytes
+
+  - name: overlay_level_comet_vehicle_types
+    type: code
+    start: 0x36EFA0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x36EFA0, .data, overlay_level/comet/vehicle_types]
+
+  - name: overlay_level_comet_signposts
+    type: code
+    start: 0x36F8D0
+    vram: 0x80258360
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x36F8D0, .data, overlay_level/comet/signposts]
+
+  - name: overlay_level_comet_strings
+    type: code
+    start: 0x36F930
+    vram: 0x802583C0
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x36F930, .data, overlay_level/comet/sign_strings]
+      - [0x372030, .data, overlay_level/comet/comms_strings]
+
+  - name: overlay_level_comet_data_tail
+    type: bin
+    start: 0x376B30
+    subsegments:
+      - [0x376B30, bin]
+
+  - name: overlay_level_comet_doors
+    type: code
+    start: 0x376B70
+    vram: 0x800522F0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x376B70, .data, overlay_level/comet/doors]
+
+  - name: overlay_level_comet_bc_points
+    type: code
+    start: 0x376DF0
+    vram: 0x80052590
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x376DF0, .data, overlay_level/comet/bc_points]
+
   - name: hud_icons  # data: asset
     type: bh_mio0_bank
     start: 0x377320
@@ -1067,7 +1402,14 @@ segments:
           - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
           - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
   - [0x8F18C0, bin, animation_data]  # data: asset
-  - [0x94A300, bin, cutscene_camera_records]
+  # Read from the ROM by address (cutsceneCameraRecordsSegAddr), never copied to RAM at this address: 0x03000000 is its segment base.
+  - name: cutscene_camera_records
+    type: code
+    start: 0x94A300
+    vram: 0x03000000
+    exclusive_ram_id: cutscene_camera_records
+    subsegments:
+      - [0x94A300, .data, core/cutscene_camera_records]
   - name: dialogue_portraits  # data: asset
     type: group
     start: 0x94B460

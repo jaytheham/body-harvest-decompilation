@@ -84,7 +84,8 @@ s16 D_8013E410_14D3C0[] = {
 s16 func_80132730_1416E0(s32 arg0, s32 arg1) { return (s16)(arg1 - arg0); }
 
 // AI - Camera initialization
-void func_80132740_1416F0(CameraState *arg0) {
+// US func_80132740_1416F0 (src: GUESS, high)
+void InitGameCamera(CameraState *arg0) {
 	VehicleInstance *sp1C;
 	 f32 zero;
 
@@ -109,7 +110,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unk20 = zero;
 	arg0->unk1C = 1.0f;
 	arg0->desiredLookAt = arg0->lookAt;
-	arg0->unk5E = (s16) D_80052B34->unkE;
+	arg0->unk5E = (s16) D_80052B34->direction;
 	{
 		f32 lodColor;
 		if (zero) {} 
@@ -126,12 +127,12 @@ void func_80132740_1416F0(CameraState *arg0) {
 		D_80160138.value = lodColor;
 	}
 	arg0->nearFarMode = 1;
-	arg0->unk30 = (f32) sp1C->unk0;
+	arg0->unk30 = (f32) sp1C->posnX;
 	{
 		s16 temp_v0 = vehicleTypes[D_80052B34->typeIndex].height;
-		arg0->unk34 = (f32) (temp_v0 - (temp_v0 >> 2)) + (f32) sp1C->unk2;
+		arg0->unk34 = (f32) (temp_v0 - (temp_v0 >> 2)) + (f32) sp1C->posnY;
 	}
-	arg0->unk38 = (f32) sp1C->unk4;
+	arg0->unk38 = (f32) sp1C->posnZ;
 	D_801600F8 = arg0->vehiclePosition;
 	D_80160104 = 0;
 	D_8016014C = 0;
@@ -140,7 +141,7 @@ void func_80132740_1416F0(CameraState *arg0) {
 	arg0->unk3C = zero;
 	arg0->unk40 = zero;
 	arg0->unk44 = zero;
-	D_80160146 = D_80052B34->unkE;
+	D_80160146 = D_80052B34->direction;
 	vehicleCameraViewIndex = 0;
 	D_80160158 = 0;
 	D_8016015E = 0;
@@ -208,8 +209,8 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 				} else if (arg0->nearFarMode == 0) {
 					arg0->radiusTarget = 0x96;
 				}
-				arg0->unk5E = D_80052B34->unkE;
-				D_80160146 = D_80052B34->unkE;
+				arg0->unk5E = D_80052B34->direction;
+				D_80160146 = D_80052B34->direction;
 			} else {
 				if (arg0->nearFarMode == 1) {
 					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5C * 0x10);
@@ -317,8 +318,8 @@ void func_80133288_142238(CameraState *arg0) {
 		return;
 	}
 	if (D_801600F0 != 0) {
-		arg0->unk5E = (s16) D_80052B34->unkE;
-		D_80160146 = D_80052B34->unkE;
+		arg0->unk5E = (s16) D_80052B34->direction;
+		D_80160146 = D_80052B34->direction;
 		if (arg0->nearFarMode == 1) {
 			arg0->pitchTarget = 0x71C;
 			arg0->radiusTarget = 0x12C;
@@ -362,7 +363,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		D_80160130 = 0.1f;
 		D_80160134.value = 0.1f;
 		D_80160138.value = 0.1f;
-		arg0->unk58 = D_80052B34->unkE;
+		arg0->unk58 = D_80052B34->direction;
 	}
 
 	if (currentControllerStates[0].button & BUTTON_C_DOWN) {
@@ -371,7 +372,7 @@ void func_801333D0_142380(CameraState *arg0) {
 	}
 
 	if (D_80160190 == 1) {
-		temp_v0 = func_80132730_1416E0(D_80052B34->unkE, arg0->unk58);
+		temp_v0 = func_80132730_1416E0(D_80052B34->direction, arg0->unk58);
 		temp_v0 = (s16)temp_v0;
 		if (temp_v0 < 0) {
 			arg0->unk58 = (s16)(arg0->unk58 - (temp_v0 / 8));
@@ -384,7 +385,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		}
 
 		if ((((-temp_v0 < temp_v0) ? temp_v0 : -temp_v0) < 200) && (D_80140CF8_14FCA8 == 1)) {
-			arg0->unk58 = D_80052B34->unkE;
+			arg0->unk58 = D_80052B34->direction;
 			D_80160190 = 0;
 			D_80140CF8_Reset = 0;
 		}
@@ -392,7 +393,7 @@ void func_801333D0_142380(CameraState *arg0) {
 
 	if (D_80157570 != 0) {
 		if (D_801575CC == 0) {
-			temp_v0 = func_80132730_1416E0(D_80052B34->unkE, arg0->unk58);
+			temp_v0 = func_80132730_1416E0(D_80052B34->direction, arg0->unk58);
 			temp_v0 = (s16)temp_v0;
 			if (temp_v0 < 0) {
 				arg0->unk58 = (s16)(arg0->unk58 + 0x16C);
@@ -407,9 +408,9 @@ void func_801333D0_142380(CameraState *arg0) {
 	D_80157578 = arg0->unk58;
 	arg0->radiusTarget = 0xB9;
 	temp_f20 = 30.0f;
-	sp3C.x = (f32)(vehicle->unk0 - (((f32)coss((u16)arg0->unk58) / 32768.0) * temp_f20));
-	sp3C.y = (f32)(vehicle->unk2 + 0x4B);
-	sp3C.z = (f32)(vehicle->unk4 - (((f32)sins((u16)arg0->unk58) / 32768.0) * temp_f20));
+	sp3C.x = (f32)(vehicle->posnX - (((f32)coss((u16)arg0->unk58) / 32768.0) * temp_f20));
+	sp3C.y = (f32)(vehicle->posnY + 0x4B);
+	sp3C.z = (f32)(vehicle->posnZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * temp_f20));
 	func_801336CC_14267C(arg0, &sp3C);
 }
 
@@ -427,9 +428,9 @@ void func_801336CC_14267C(CameraState *arg0, Vec3f *arg1) {
 	s32 temp_v0;
 	s32 var_v1;
 
-	temp_f14 = (f32) D_80159020->unk0;
-	temp_f16 = (f32) D_80159020->unk2;
-	sp20 = (f32) D_80159020->unk4;
+	temp_f14 = (f32) D_80159020->posnX;
+	temp_f16 = (f32) D_80159020->posnY;
+	sp20 = (f32) D_80159020->posnZ;
 	temp_f0 = temp_f14 - arg1->x;
 	sp44 = temp_f16 - arg1->y;
 	temp_f2 = sp20 - arg1->z;
@@ -540,9 +541,9 @@ void func_80133A54_142A04(CameraState *arg0) {
 
 	arg0->radiusTarget = 0x73;
 	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].unkC * 2);
-	sp44.x = (f32)(vehicle->unk0 - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
-	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->unk2 + 0x32);
-	sp44.z = (f32)(vehicle->unk4 - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
+	sp44.x = (f32)(vehicle->posnX - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
+	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->posnY + 0x32);
+	sp44.z = (f32)(vehicle->posnZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
 
 	func_801336CC_14267C(arg0, &sp44);
 }
@@ -600,9 +601,9 @@ void func_80133E94_142E44(s32 arg0) {
 // AI - Update camera target to vehicle position
 void func_80133EBC_142E6C(CameraState *arg0) {
 	VehicleInstance *veh = D_80052B34;
-	arg0->unk30 = (f32) veh->unk0;
-	arg0->unk34 = (f32) veh->unk2 + (f32) D_80160188;
-	arg0->unk38 = (f32) veh->unk4;
+	arg0->unk30 = (f32) veh->posnX;
+	arg0->unk34 = (f32) veh->posnY + (f32) D_80160188;
+	arg0->unk38 = (f32) veh->posnZ;
 	*(Vec3f*)&arg0->unk24 = *(Vec3f*)&arg0->unk30;
 }
 
@@ -1179,9 +1180,9 @@ void func_801354C0_144470(CameraState *arg0) {
 	f32 var_f2;
 	VehicleInstance *v1 = D_80052B34;
 
-	arg0->unk30 = (f32)v1->unk0;
-	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->unk2;
-	arg0->unk38 = (f32)v1->unk4;
+	arg0->unk30 = (f32)v1->posnX;
+	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->posnY;
+	arg0->unk38 = (f32)v1->posnZ;
 	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
 	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
 	arg0->unk28 = arg0->unk34;
@@ -1468,7 +1469,7 @@ s16 func_801361A4_145154(CameraState *arg0)
 	s16 ret;
 	if (D_8016017C && (D_80160180 == 0))
 	{
-		D_80160184 = D_80052B34->unkE + 0x8000;
+		D_80160184 = D_80052B34->direction + 0x8000;
 	}
 
 	if (D_8016017C)
@@ -1478,7 +1479,7 @@ s16 func_801361A4_145154(CameraState *arg0)
 	}
 	else
 	{
-		ret = D_80052B34->unkE;
+		ret = D_80052B34->direction;
 	}
 	return ret;
 }
@@ -1559,9 +1560,9 @@ void func_80136570_145520(void) {
 	D_80034464_35064 = D_80034460_35060;
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
-	D_8006C554 = D_8006C550;
-	D_80034460_35060 = &D_80258390;
-	D_8006C550 = &D_80258F90;
+	D_8006C554 = dialogueOffsets;
+	D_80034460_35060 = &signStrings;
+	dialogueOffsets = &signsDialogueOffsets;
 }
 
 // US func_801365E0_145590
@@ -1599,7 +1600,7 @@ void DisplaySignposts(void) {
 
 	var_fp = 0;
 	while (var_fp < 0x20) {
-		signpost = &D_80258330[var_fp];
+		signpost = &signposts[var_fp];
 		if (1) {
 			if ((signpost->unk0 != 0) || (signpost->unk1 != 0)) {
 				var_s0 = signpost->unk0 << 8;
@@ -1670,7 +1671,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	s16 temp_v0;
 	VehicleInstance *player;
 	temp_v0 = D_8015FAD0[arg1].unk1E - 0x2000;
-	sp1C = &D_80258330[temp_v0];
+	sp1C = &signposts[temp_v0];
 	sp32 = (s16)(sp1C->unk0 << 8) + 0x80;
 	sp30 = (s16)(sp1C->unk1 << 8) + 0x80;
 	sp28 = temp_v0;
@@ -1687,48 +1688,48 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	switch (sp1C->direction)
 	{
 	case 0:
-		if (sp30 < player->unk4 &&
-			(player->unk0 >= (sp32 - 0x13)) &&
-			((sp32 - -0x13) >= player->unk0) &&
-			(player->unkE >= (-0x6000)) &&
-			(player->unkE < (-0x1FFF)))
+		if (sp30 < player->posnZ &&
+			(player->posnX >= (sp32 - 0x13)) &&
+			((sp32 - -0x13) >= player->posnX) &&
+			(player->direction >= (-0x6000)) &&
+			(player->direction < (-0x1FFF)))
 		{
 		}
 		break;
 
 	case 1:
-		if (sp32 < player->unk0 &&
-			(player->unk4 >= (sp30 - 0x13)) &&
-			((sp30 + 0x13) >= player->unk4) &&
-			(player->unkE >= (-0x5FFF)) &&
-			(player->unkE >= 0x6000))
+		if (sp32 < player->posnX &&
+			(player->posnZ >= (sp30 - 0x13)) &&
+			((sp30 + 0x13) >= player->posnZ) &&
+			(player->direction >= (-0x5FFF)) &&
+			(player->direction >= 0x6000))
 		{
 		}
 		break;
 
 	case 2:
-		if (player->unk4 < sp30 &&
-			(player->unk0 >= (sp32 - 0x13)) &&
-			((sp32 + 0x13) >= player->unk0) &&
-			(player->unkE < 0x6001) &&
-			(player->unkE >= 0x2000))
+		if (player->posnZ < sp30 &&
+			(player->posnX >= (sp32 - 0x13)) &&
+			((sp32 + 0x13) >= player->posnX) &&
+			(player->direction < 0x6001) &&
+			(player->direction >= 0x2000))
 		{
 		}
 		break;
 
 	case 3:
-		if (player->unk0 < sp32 &&
-			(player->unk4 >= (sp30 - 0x13)) &&
-			((sp30 + 0x13) >= player->unk4))
+		if (player->posnX < sp32 &&
+			(player->posnZ >= (sp30 - 0x13)) &&
+			((sp30 + 0x13) >= player->posnZ))
 		{
-			heading = player->unkE;
+			heading = player->direction;
 			if (heading >= 0)
 			{
 			}
 		}
 		break;
 	default:
-		if ((arg0 == player->unk2) && (player->unk2 == arg0))
+		if ((arg0 == player->posnY) && (player->posnY == arg0))
 		{
 		}
 		break;

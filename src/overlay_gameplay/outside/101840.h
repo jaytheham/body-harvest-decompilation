@@ -1,12 +1,12 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_101840_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_101840_H
 
-void func_800F375C_10270C(s8 arg0);
-void func_800F2890_101840(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3);
-void func_800F2ED8_101E88(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4);
+void FreeWalker(s8 arg0);
+void GetWalkerInfo(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3);
+void MoveWalker(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4);
 void func_800F9118_1080C8(s32 arg0);
 void func_800F2980_101930(UnkF9230ShadowWalker *arg0);
-void func_800F2D48_101CF8(u8, s16, s16);
+void ForceWalker(u8, s16, s16);
 void func_800F3670_102620(void);
 s16 func_800F3990_102940(u8 arg0, u8 arg1);
 void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 *arg5, s16 *arg6);

@@ -230,7 +230,7 @@ void func_80095D4C_A4CFC(s16 x, s16 y, u8 red, u8 green, u8 blue)
 	s16 zero;
 
 	if ((red != blue) || (green != 0)) {
-		if ((((u8 (*)[64])D_8021EA30)[((y >> 8) + 0x80) >> 2][((x >> 8) + 0x80) >> 2] & 0xF0) == 0) {
+		if ((((u8 (*)[64])texBlockMap)[((y >> 8) + 0x80) >> 2][((x >> 8) + 0x80) >> 2] & 0xF0) == 0) {
 			return;
 		}
 	}
@@ -349,7 +349,7 @@ void func_80095F08_A4EB8(void) {
 
 			if (terrainHeightmap[y].objects[x].flag11) {
 				u8 (*specialRow)[64];
-				specialRow = &((u8 (*)[64])D_8021EA30)[(y + 0x80) >> 2];
+				specialRow = &((u8 (*)[64])texBlockMap)[(y + 0x80) >> 2];
 				outColor = ((*specialRow)[(x + 0x80) >> 2] & 0xF0) ? 0xFFDF : 0;
 			} else {
 				height = terrainHeightmap[y].objects[x].height;
@@ -374,7 +374,7 @@ void func_80095F08_A4EB8(void) {
 					outColor = func_800959F0_A49A0((u16)(((intensity >> 3) * 0x10) >> 9), (u16)(((intensity >> 3) * 0x10) >> 9), (s16)((((intensity >> 2) * 0x10) + (intensity * 0xF0)) >> 9)) & 0xFFFF;
 				} else {
 					u8 (*maskRow)[64];
-					maskRow = &((u8 (*)[64])D_8021EA30)[(y + 0x80) >> 2];
+					maskRow = &((u8 (*)[64])texBlockMap)[(y + 0x80) >> 2];
 					maskX = x + 0x80;
 					if (terrainHeightmap[y].objects[x].terrainObject) {
 						tileType = terrainHeightmap[y].objects[x].terrainType;
@@ -1026,14 +1026,14 @@ void func_8009811C_A70CC(void)
     if (cameraExtent > 0)
     {
       boundsX = mapRecord.bounds->unk0;
-      sp2A0 = (D_80052B34->unk0 >> 7) - boundsX;
+      sp2A0 = (D_80052B34->posnX >> 7) - boundsX;
       temp_t3 = MIN(sp2A0, cameraExtent);
       overviewCamera.targetX = ((temp_t3 < 0) ? (0) : ((mapDelta = MIN(sp2A0, cameraExtent)), mapDelta)) + boundsX;
       overviewCamera.targetY = mapRecord.bounds->unk2;
     }
     else
     {
-      sp2A0 = ((-D_80052B34->unk4) >> 7) - mapRecord.bounds->unk2;
+      sp2A0 = ((-D_80052B34->posnZ) >> 7) - mapRecord.bounds->unk2;
       overviewCamera.targetX = mapRecord.bounds->unk0;
       cameraExtent = mapRecord.bounds->unk6;
       temp_t3 = MIN(sp2A0, cameraExtent);
@@ -1049,8 +1049,8 @@ void func_8009811C_A70CC(void)
   playerCamera.yaw = 0x8000 - D_80052B34->unk6;
   playerCamera.pitch = 0x2710;
   activeCamera = &playerCamera;
-  playerCamera.targetX = D_80052B34->unk0 >> 7;
-  playerCamera.targetY = (-D_80052B34->unk4) >> 7;
+  playerCamera.targetX = D_80052B34->posnX >> 7;
+  playerCamera.targetY = (-D_80052B34->posnZ) >> 7;
   playerCamera.targetZ = 0.0f;
   stageMarkerCamera = overviewCamera;
   stageMarkerCamera.distance = 0x154;
@@ -1113,7 +1113,7 @@ void func_8009811C_A70CC(void)
       interpolatedCamera.targetX = playerCamera.targetX;
       interpolatedCamera.targetY = playerCamera.targetY;
       interpolatedCamera.targetZ = playerCamera.targetZ;
-      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
+      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + currentObjective) & 0xFF;
       D_8014ED2E = 0; PlayDialogue(D_8013D3D4_14C384[sp2A0].music);
     }
     if (var_a1 == 0)
@@ -1345,7 +1345,7 @@ void func_8009811C_A70CC(void)
             D_8014ED1C = D_8014ED18;
             selectedZone = NULL;
             D_8014ED18 = 0.0f;
-            sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
+            sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + currentObjective) & 0xFF;
             PlayDialogue(D_8013D3D4_14C384[sp2A0].music);
             D_8004802C = 1;
           }
@@ -1441,7 +1441,7 @@ void func_8009811C_A70CC(void)
           mapRecord.zone = ((activeCamera ? 0 : 0) || 0) ? NULL : scan.zone;
           sp2A0 = !activeCamera->distance;
           sp2A0 = !activeCamera->yaw;
-          sp2A0 = !D_80052B34->unk0;
+          sp2A0 = !D_80052B34->posnX;
           sp2A0 = !currentLevel;
           temp_a1 = mapRecord.zone->unk0 - activeCamera->targetX / 2;
           mapDelta = mapRecord.zone->unk1 + activeCamera->targetY / 2;
@@ -1649,7 +1649,7 @@ void func_8009811C_A70CC(void)
         mapObject.alien = &alienInstances[var_a1];
         if ((((mapObject.alien->typeIndex >= 2) && (mapObject.alien->hitPoints > 0)) && (mapObject.alien->typeIndex != 0x1A)) && (mapObject.alien->typeIndex != 0x18))
         {
-          func_80095D4C_A4CFC(mapObject.alien->unk0, mapObject.alien->unk4, 0xE6, 0xF, 0xF);
+          func_80095D4C_A4CFC(mapObject.alien->posnX, mapObject.alien->posnZ, 0xE6, 0xF, 0xF);
         }
       }
 
@@ -1663,7 +1663,7 @@ void func_8009811C_A70CC(void)
           mapObject.vehicle = &vehicleInstances[temp_a1];
           if ((D_80052B34 != mapObject.vehicle) && ((currentLevel != LEVEL_GREECE) || (mapObject.vehicle->typeIndex != 0x12)))
           {
-            func_80095D4C_A4CFC(mapObject.vehicle->unk0, mapObject.vehicle->unk4, 0xF, 0xE6, 0xF);
+            func_80095D4C_A4CFC(mapObject.vehicle->posnX, mapObject.vehicle->posnZ, 0xF, 0xE6, 0xF);
           }
         }
         while (var_a1--);
@@ -1689,19 +1689,19 @@ void func_8009811C_A70CC(void)
               {
                 case 25:
                   gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-                  func_800966EC_A569C(NULL, alienInstances[index].unk0, alienInstances[index].unk4, 4.0f, 1);
+                  func_800966EC_A569C(NULL, alienInstances[index].posnX, alienInstances[index].posnZ, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
                 case 26:
                   gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-                  func_800966EC_A569C(NULL, alienInstances[index].unk0, alienInstances[index].unk4, 4.0f, 1);
+                  func_800966EC_A569C(NULL, alienInstances[index].posnX, alienInstances[index].posnZ, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
                 case 24:
                   gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_50325B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-                  func_800966EC_A569C(NULL, alienInstances[index].unk0, alienInstances[index].unk4, 4.0f, 1);
+                  func_800966EC_A569C(NULL, alienInstances[index].posnX, alienInstances[index].posnZ, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
@@ -1715,7 +1715,7 @@ void func_8009811C_A70CC(void)
       }
       gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
       markerBrightness = markerPulse / 40;
-      func_80095D4C_A4CFC(D_80052B34->unk0, D_80052B34->unk4, markerBrightness, markerBrightness, markerBrightness);
+      func_80095D4C_A4CFC(D_80052B34->posnX, D_80052B34->posnZ, markerBrightness, markerBrightness, markerBrightness);
       if (mapFlags & 0x20)
       {
         func_80095D4C_A4CFC(D_8014ED06, (s16)D_8014ED08, markerBrightness, 0, markerBrightness);
@@ -1731,10 +1731,10 @@ void func_8009811C_A70CC(void)
         do
         {
           index = D_80158E80[var_a1 - 1];
-          temp_a1 = vehicleInstances[index].unk4;
-          mapDelta = vehicleInstances[index].unk0;
+          temp_a1 = vehicleInstances[index].posnZ;
+          mapDelta = vehicleInstances[index].posnX;
           var_a1 -= 1;
-          if (D_8021EA30[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((mapDelta >> 8) + 0x80) >> 2)] & 0xF0)
+          if (texBlockMap[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((mapDelta >> 8) + 0x80) >> 2)] & 0xF0)
           {
             var_a2 = SQ((temp_a1 >> 7) + activeCamera->targetY) + SQ((mapDelta >> 7) - activeCamera->targetX);
             if (((D_80052B34 != (&vehicleInstances[index])) && (var_a2 < boundsX)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[index].typeIndex != 0x12)))
@@ -1785,7 +1785,7 @@ void func_8009811C_A70CC(void)
         gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
         if (temp_f22 <= D_8014ED20)
         {
-          func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].unk0 >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].unk4 >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
+          func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].posnX >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].posnZ >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
         }
         SetupMapCameraMatrices(activeCamera);
       }
@@ -1798,7 +1798,7 @@ void func_8009811C_A70CC(void)
           vec2DC.unk0 = vec2DC.unk2 = vec2DC.unk4 = mapCursor;
           func_800039D0_45D0(NULL, NULL, &vec2DC, matrixCursor);
           gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-          func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
+          func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].posnX >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].posnZ >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
           SetupMapCameraMatrices(activeCamera);
         }
       }
@@ -1844,8 +1844,8 @@ void func_8009811C_A70CC(void)
         }
         if (D_80052B34->typeIndex == 0)
         {
-          vec2D4.unk0 = D_80052B34->unk0 >> 7;
-          vec2D4.unk2 = (-D_80052B34->unk4) >> 7;
+          vec2D4.unk0 = D_80052B34->posnX >> 7;
+          vec2D4.unk2 = (-D_80052B34->posnZ) >> 7;
           mapCursor = (s32) (12.0f * blend);
           vec2D4.unk4 = (s32) (7.0f * blend);
           vec2CC.unk0 = 0x4000 - D_80052B34->unk6;
@@ -1874,7 +1874,7 @@ void func_8009811C_A70CC(void)
           gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
           if (blend > 0.0f)
           {
-            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->unk0 >> 5) / blend), (s32) (((-D_80052B34->unk4) >> 5) / blend), 0, 0x4000 - D_80052B34->unk6);
+            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->posnX >> 5) / blend), (s32) (((-D_80052B34->posnZ) >> 5) / blend), 0, 0x4000 - D_80052B34->unk6);
           }
         }
       }
@@ -1892,7 +1892,7 @@ void func_8009811C_A70CC(void)
       gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
       if (D_8014ED2C[0] != 3)
       {
-        func_800966EC_A569C(activeCamera, D_80052B34->unk0, D_80052B34->unk4, activeCamera->distance * 0.02, 4);
+        func_800966EC_A569C(activeCamera, D_80052B34->posnX, D_80052B34->posnZ, activeCamera->distance * 0.02, 4);
       }
       gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
     }
@@ -1902,7 +1902,7 @@ void func_8009811C_A70CC(void)
       gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
       gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
       gDPSetPrimColor(displayListCursor++, 0, 0, 0x80, 0xFF, 0xFF, 0xC8);
-      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
+      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + currentObjective) & 0xFF;
       func_800966EC_A569C(activeCamera, D_8013D3D4_14C384[sp2A0].x * 256, D_8013D3D4_14C384[sp2A0].z * 256, D_8013D3D4_14C384[sp2A0].size, 1);
       stageMarkerCamera.targetX = D_8013D3D4_14C384[sp2A0].x * 2;
       stageMarkerCamera.targetY = ((-D_8013D3D4_14C384[sp2A0].z) * 2) - 0x2E;

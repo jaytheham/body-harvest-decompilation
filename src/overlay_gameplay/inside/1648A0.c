@@ -1024,12 +1024,13 @@ Unk8007D62C_Entry D_800A08F0_1889B0[4] = {
 f32 D_800A08F8_1889B8 = 0.0f;
 
 // AI - Initialize player character state and animation
-void func_8007C7E0_1648A0(void) {
+// US func_8007C7E0_1648A0 (src: GUESS, medium)
+void InitInteriorPlayer(void) {
 	VehicleInstance *v0 = &D_800E6A78;
 
 	v0->speed = 0;
-	v0->unkE = 0x4000;
-	v0->unk4C = 200.0f;
+	v0->direction = 0x4000;
+	v0->realXPos = 200.0f;
 	v0->unk50 = 0.0f;
 	v0->unk54 = 116.0f;
 	osSyncPrintf("ALLOCATE 2 PLAYER BUFFERS:\n");
@@ -1040,7 +1041,7 @@ void func_8007C7E0_1648A0(void) {
 	func_8007DAA8_165B68(D_800E6F00, 0x11, 0x7, 0, 0x10);
 	D_800E7328 = 0;
 	if (!(interiorStateFlags & 0x200)) {
-		D_800E6A70 = D_80047948;
+		D_800E6A70 = weaponSelect;
 	}
 }
 
@@ -1173,11 +1174,11 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 				deltaZ = (s32)(((Unk80157600 *)D_800E6F00)->channels[0].posZ - ((Unk80157600 *)D_800E6F00)->unk418);
 				movementWord /= 4;
 				deltaZ /= 4;
-				trig = cosf(PLAYER_ANGLE_TO_RADIANS(arg0->unkE));
-				D_800E7340.x = trig * (f32)deltaZ - sinf(PLAYER_ANGLE_TO_RADIANS(arg0->unkE)) * (f32)movementWord;
+				trig = cosf(PLAYER_ANGLE_TO_RADIANS(arg0->direction));
+				D_800E7340.x = trig * (f32)deltaZ - sinf(PLAYER_ANGLE_TO_RADIANS(arg0->direction)) * (f32)movementWord;
 
-				trig = sinf(PLAYER_ANGLE_TO_RADIANS(arg0->unkE));
-				D_800E7340.z = cosf(PLAYER_ANGLE_TO_RADIANS(arg0->unkE)) * (f32)movementWord + trig * (f32)deltaZ;
+				trig = sinf(PLAYER_ANGLE_TO_RADIANS(arg0->direction));
+				D_800E7340.z = cosf(PLAYER_ANGLE_TO_RADIANS(arg0->direction)) * (f32)movementWord + trig * (f32)deltaZ;
 			}
 			else if (D_8009E8D8_186998)
 			{
@@ -1188,8 +1189,8 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 			}
 			else
 			{
-				D_800E7340.z = sinf(PLAYER_ANGLE_TO_RADIANS(D_800E6A78.unkE)) * D_800A08F8_1889B8;
-				D_800E7340.x = cosf(PLAYER_ANGLE_TO_RADIANS(D_800E6A78.unkE)) * D_800A08F8_1889B8;
+				D_800E7340.z = sinf(PLAYER_ANGLE_TO_RADIANS(D_800E6A78.direction)) * D_800A08F8_1889B8;
+				D_800E7340.x = cosf(PLAYER_ANGLE_TO_RADIANS(D_800E6A78.direction)) * D_800A08F8_1889B8;
 			}
 			D_800E7314 = ((Unk80157600 *)D_800E6F00)->channels[0].posX;
 			((Unk80157600 *)D_800E6F00)->unk418 = ((Unk80157600 *)D_800E6F00)->channels[0].posZ;
@@ -1197,12 +1198,12 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 				(((Unk80157600 *)D_800E6F00)->unk40C == 0x2D) ||
 				(((Unk80157600 *)D_800E6F00)->unk40C == 0x2E))
 			{
-				D_800E6A78.unk4C += D_800E7340.x;
+				D_800E6A78.realXPos += D_800E7340.x;
 				D_800E6A78.unk54 += D_800E7340.z;
 			}
 			else
 			{
-				D_800E6A10.x = D_800E6A78.unk4C;
+				D_800E6A10.x = D_800E6A78.realXPos;
 				D_800E6A10.y = D_800E6A78.unk50;
 				D_800E6A10.z = D_800E6A78.unk54;
 				func_8007B65C_16371C(&D_800E6A10, &D_800E7340, 15.0f, &D_800E6A40);
@@ -1227,12 +1228,12 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 				}
 				if (D_800E6A40.unkE != 0)
 				{
-					D_800E6A78.unk4C = D_800E6A40.unk0;
+					D_800E6A78.realXPos = D_800E6A40.unk0;
 					D_800E6A78.unk54 = D_800E6A40.unk8;
 				}
 				else
 				{
-					D_800E6A78.unk4C += D_800E7340.x;
+					D_800E6A78.realXPos += D_800E7340.x;
 					D_800E6A78.unk54 += D_800E7340.z;
 				}
 			}
@@ -1249,33 +1250,33 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 
 // AI - Smoothly rotate player toward target yaw angle
 void func_8007D37C_16543C(VehicleInstance *arg0, s16 arg1, s32 arg2) {
-	s32 var_v1 = (s16)(arg0->unkE - arg1);
+	s32 var_v1 = (s16)(arg0->direction - arg1);
 	if (var_v1 < -0x4000) {
 		if (((Unk80157600 *)D_800E6F00)->unk40C != 0xA) {
 			func_8007DAA8_165B68((Unk80157600 *)D_800E6F00, 0xA, NULL, 0.0f, 0x10);
 		}
-		D_800E732C = (s16)(arg1 - arg0->unkE) / 10;
-		var_v1 = (s16)(arg0->unkE - arg1);
+		D_800E732C = (s16)(arg1 - arg0->direction) / 10;
+		var_v1 = (s16)(arg0->direction - arg1);
 	} else if (var_v1 >= 0x4001) {
 		if (((Unk80157600 *)D_800E6F00)->unk40C != 0xB) {
 			func_8007DAA8_165B68((Unk80157600 *)D_800E6F00, 0xB, NULL, 0.0f, 0x10);
-			var_v1 = (s16)(arg0->unkE - arg1);
+			var_v1 = (s16)(arg0->direction - arg1);
 		}
 		D_800E732C = var_v1 / 10;
-		var_v1 = (s16)(arg0->unkE - arg1);
+		var_v1 = (s16)(arg0->direction - arg1);
 	} else if (!(D_8009E8E0_1869A0[((Unk80157600 *)D_800E6F00)->unk40C].unk0 & 0x100)) {
 		D_800E732C = 0x5DC;
-		var_v1 = (s16)(arg0->unkE - arg1);
+		var_v1 = (s16)(arg0->direction - arg1);
 	}
 	if (-D_800E732C >= var_v1) {
-		arg0->unkE = (s16)(arg0->unkE + D_800E732C);
+		arg0->direction = (s16)(arg0->direction + D_800E732C);
 		return;
 	}
 	if (var_v1 >= D_800E732C) {
-		arg0->unkE = (s16)(arg0->unkE - D_800E732C);
+		arg0->direction = (s16)(arg0->direction - D_800E732C);
 		return;
 	}
-	arg0->unkE = arg1;
+	arg0->direction = arg1;
 }
 
 // AI - Clear movement-in-progress flag
@@ -1293,14 +1294,15 @@ void func_8007D548_165608(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	D_800E6A24 = arg2;
 	D_800E6A28 = arg3;
 	D_800E6A2C = arg4;
-	xDiff = D_800E6A78.unk4C - (f32) D_800E6A20;
+	xDiff = D_800E6A78.realXPos - (f32) D_800E6A20;
 	zDiff = D_800E6A78.unk54 - (f32) D_800E6A24;
 	D_800E6A30 = (func_80003824_4424(xDiff, zDiff) + 0x8000) & 0xFFFF;
 	D_800E6A68 |= 0x80;
 }
 
 // AI - Look up search animation ID for a given object
-s32 func_8007D62C_1656EC(Unk8007D62C_Entry *arg0, s32 arg1) {
+// US func_8007D62C_1656EC (src: GUESS, high)
+s32 FindSearchAnimation(Unk8007D62C_Entry *arg0, s32 arg1) {
 	s32 result;
 	s32 found;
 
@@ -1330,7 +1332,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 	s32 curAnim;
 	s32 frameHalfSrc;
 
-	if ((arg0->unkE & 0xFFFF) != (D_800E6A30 & 0xFFFF)) {
+	if ((arg0->direction & 0xFFFF) != (D_800E6A30 & 0xFFFF)) {
 		curAnim = ((Unk165E60AnimState *)D_800E6F00)->unk40C;
 		if ((curAnim != 0x11) && (curAnim != 0xB) && (curAnim != 0xA)) {
 			func_8007DAA8_165B68(D_800E6F00, 0x11, NULL, 0.0f, 0x10);
@@ -1397,7 +1399,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			break;
 		}
 
-		searchAnim = func_8007D62C_1656EC(searchTable, D_800E6A28);
+		searchAnim = FindSearchAnimation(searchTable, D_800E6A28);
 		osSyncPrintf("For obj=%d style = %d,  search anim is %s\n", D_800E6A28, D_800E6A2C, D_8009E8DC_18699C[searchAnim].pad20);
 		func_8007DAA8_165B68(D_800E6F00, searchAnim, NULL, 0.0f, 0x10);
 		D_800E6A68 |= 0x100;
@@ -1408,7 +1410,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 	if ((D_800E6A68 & 0x100) == 0x100) {
 		if (((Unk165E60AnimState *)D_800E6F00)->unk18 >= frameHalfSrc) {
 			osSyncPrintf("Call Doug - inSearchObject() NOW!\n");
-			func_8007B124_1631E4(D_800E6A1C);
+			inSearchObject(D_800E6A1C);
 			D_800E6A68 &= ~0x100;
 		}
 	}
@@ -1460,7 +1462,7 @@ void func_8007DB98_165C58(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 // AI - Handle animation-end callback with yaw and chained anims
 void func_8007DC80_165D40(VehicleInstance *arg0, Unk80157600 *arg1, f32 arg2) {
 	if (((Unk8007F878_404 *)arg1->unk404)->unkE50 == 0) {
-		arg0->unkE += (s16)((f32)D_8009E8DC_18699C[arg1->unk40C].unk10 * 32768.0f / 180.0);
+		arg0->direction += (s16)((f32)D_8009E8DC_18699C[arg1->unk40C].unk10 * 32768.0f / 180.0);
 		arg1->channels[0].unk2 = 0;
 		if (D_8009E8DC_18699C[arg1->unk40C].unk4 & 1) {
 			func_8007DAA8_165B68(arg1, arg1->unk40C, (void *)D_8009E8DC_18699C[arg1->unk40C].unk8, arg2, 0x10);
@@ -1553,8 +1555,8 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 				func_80081A24_169AE4();
 				func_80081E08_169EC8(timelineIndex);
 
-				arg0->unkE = (D_800A05FC_1886BC[D_800E6A34].unk14->headings[pathIndex] * 32768.0f / 180.0);
-				D_800E6A78.unk4C = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][0];
+				arg0->direction = (D_800A05FC_1886BC[D_800E6A34].unk14->headings[pathIndex] * 32768.0f / 180.0);
+				D_800E6A78.realXPos = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][0];
 				D_800E6A78.unk50 = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][1];
 				D_800E6A78.unk54 = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][2];
 				D_800E6A38 = D_800A05FC_1886BC[D_800E6A34].unk14->unk34;
@@ -1572,7 +1574,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 
 			if (D_800A05FC_1886BC[D_800E6A34].unk14->headings[pathIndex] != 0x7D0) {
-				arg0->unkE = (D_800A05FC_1886BC[D_800E6A34].unk14->headings[pathIndex] * 32768.0f / 180.0);
+				arg0->direction = (D_800A05FC_1886BC[D_800E6A34].unk14->headings[pathIndex] * 32768.0f / 180.0);
 			}
 
 			if (cutsceneFrame >= D_800A05FC_1886BC[D_800E6A34].unk18->transitionFrames[timelineIndex]) {
@@ -1611,7 +1613,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 
 			if (cutsceneFrame == D_800A05FC_1886BC[D_800E6A34].unk4) {
-				func_8007B124_1631E4(D_800E6A1C);
+				inSearchObject(D_800E6A1C);
 				if (D_800E6A34 == 7) {
 					func_8007DAA8_165B68(&D_800E6AD8, 0x73, NULL, 0.0f, 0x10);
 				}
@@ -1658,11 +1660,11 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 	} else if ((flags & 0x800) || (flags & 0x80)) {
 		func_8007D52C_1655EC();
-		dx = (D_800E6A78.unk4C - 96.0f) - func_800703D0_158490();
+		dx = (D_800E6A78.realXPos - 96.0f) - func_800703D0_158490();
 		dz = D_800E6A78.unk54;
 		targetYaw = (func_80003824_4424(dx, dz) + 0x8000) & 0xFFFF;
 
-		if ((arg0->unkE & 0xFFFF) != (targetYaw & 0xFFFF)) {
+		if ((arg0->direction & 0xFFFF) != (targetYaw & 0xFFFF)) {
 			if ((D_800E730C != 0x11) && (D_800E730C != 0xB) && (D_800E730C != 0xA)) {
 				func_8007DAA8_165B68(D_800E6F00, 0x11, NULL, 0.0f, 0x10);
 			}
@@ -1765,7 +1767,7 @@ void DrawPlayerShadow(void *arg0) {
 	s16 temp_t0;
 	s16 temp_t1;
 	u8 temp_v0;
-	sp2E = (s16) (s32) ((f64) (((VehicleInstance *)arg0)->unk4C - 96.0f) + 0.5);
+	sp2E = (s16) (s32) ((f64) (((VehicleInstance *)arg0)->realXPos - 96.0f) + 0.5);
 	sp2C = (s16) (s32) (((VehicleInstance *)arg0)->unk50 + 2.0f);
 	sp2A = (s16) (s32) ((f64) (((VehicleInstance *)arg0)->unk54 - 96.0f) + 0.5);
 	temp_v0 = func_800717A8_159868();
@@ -1867,10 +1869,10 @@ void DrawPlayer(VehicleInstance *arg0) {
 	} else {
 		gSPFogPosition(displayListCursor++, 995, 1000);
 	}
-	position.unk0 = (s32) ((f64) (arg0->unk4C - 96.0f) + 0.5);
+	position.unk0 = (s32) ((f64) (arg0->realXPos - 96.0f) + 0.5);
 	position.unk2 = (s32) ((f64) arg0->unk50 + 0.5);
 	position.unk4 = (s32) ((f64) (arg0->unk54 - 96.0f) + 0.5);
-	rotation.unk0 = 0x4000 - arg0->unkE;
+	rotation.unk0 = 0x4000 - arg0->direction;
 	rotation.unk2 = rotation.unk4 = 0;
 	scale.unk0 = 0x40;
 	scale.unk2 = 0x40;
@@ -2480,7 +2482,8 @@ u8 D_800A2220_18A2E0[0x400] = {
 // ============================================================
 
 // AI - Initialize NPC entity and its animation
-void func_8007F668_167728(u8 arg0, u8 arg1) {
+// US func_8007F668_167728 (src: GUESS, medium)
+void InitInteriorCharacter(u8 arg0, u8 arg1) {
 
 	D_800E6AD8.unk425 = arg1;
 	D_800E6AD8.unk426 = arg0 - 1;

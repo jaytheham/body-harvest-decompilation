@@ -33,7 +33,7 @@ s32 func_80082E38_91DE8(u8 arg0, s16 arg1);
 s32 func_80082EB4_91E64(u8 arg0, s16 arg1);
 s32 func_8007956C_8851C(u8);
 void RemoveAlien(s32); // AI - removes an alien: leaves its wave, drops an item only if ALIEN_FLAG_UNKL is set and DESPAWNING is not, clears typeIndex and decrements D_8014ECC8 (read from the code)
-s32 func_8007A4F8_894A8(s32 arg0);
+s32 FreeActiveObject(s32 arg0);
 s16 AllocateActiveObjectComponentTree(Unk8014DD50 *arg0);
 s32 AddActiveObjectComponent(s32 arg0);
 void FreeActiveObjectComponentTree(s32 arg0);

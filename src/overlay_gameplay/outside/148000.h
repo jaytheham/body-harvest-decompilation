@@ -4,15 +4,15 @@
 /* Functions defined in 148000.c. */
 void func_801390F4_1480A4(s16);
 s32 func_80139150_148100(u8 arg0, u16 arg1);
-s32 func_801391DC_14818C(s32, s16);
+s32 AddInventoryItem(s32, s16);
 void func_801392FC_1482AC(s32);
 s32 func_801393A0_148350(s32);
 void func_80139460_148410();
 void func_801394DC_14848C(void);
 void func_8013958C_14853C(void);
 void func_801396A8_148658(s32 arg0);
-void func_80139778_148728(void);
-void func_80139984_148934(void);
+void GiveVehicleWeapon(void);
+void InitAmmunition(void);
 void func_80139B34_148AE4(void);
 void func_80139BF8_148BA8(void);
 void func_80139D58_148D08(void);

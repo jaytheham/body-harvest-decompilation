@@ -155,7 +155,7 @@ s16 func_801225C4_131574(Projectile *arg0)
 	s32 index;
 	Unk8015F790 *trail;
 
-	if ((D_8015F9E8 >= 0x10) || (!((weaponTable[arg0->unk20].unk8 >> 8) & 0x10))) {
+	if ((D_8015F9E8 >= 0x10) || (!((weaponTable[arg0->bulletType].unk8 >> 8) & 0x10))) {
 		return -1;
 	}
 	D_8015F9E8++;
@@ -197,9 +197,9 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
     s16 sinPitch;
     s16 sp5C;
 
-    sp7A = arg0->unk0 + arg2;
-	sp78 = arg0->unk2 + arg3;
-	sp76 = arg0->unk4 + arg4;
+    sp7A = arg0->posnX + arg2;
+	sp78 = arg0->posnY + arg3;
+	sp76 = arg0->posnZ + arg4;
 
 	negArg5 = -arg5;
 	
@@ -248,21 +248,21 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		entry->unk1D = (s8)((s32)(0x4000 - sp72) >> 8);
 
 		if ((arg0 == D_80052B34) && (arg1->unk13 < 0x32)) {
-			sp5C = coss(D_80052B34->unk10);
-			sinPitch = coss(D_80052B34->unkE);
-			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->unk30));
-			sinPitch = sins(D_80052B34->unk10);
-			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->unk34));
-			sp5C = coss(D_80052B34->unk10);
-			sinPitch = sins(D_80052B34->unkE);
-			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->unk38));
+			sp5C = coss(D_80052B34->elevation);
+			sinPitch = coss(D_80052B34->direction);
+			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incX));
+			sinPitch = sins(D_80052B34->elevation);
+			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->incY));
+			sp5C = coss(D_80052B34->elevation);
+			sinPitch = sins(D_80052B34->direction);
+			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incZ));
 		}
 	}
 
-	entry->unk20 = ((u32)arg1 - (u32)&weaponTable[0]) / sizeof(weaponTable[0]);
+	entry->bulletType = ((u32)arg1 - (u32)&weaponTable[0]) / sizeof(weaponTable[0]);
 	entry->unk24 = (s32)arg0;
 	entry->unk28 = (s16)((u16)arg1->unk0 / (s32)arg1->unk13);
-	if ((weaponTable[entry->unk20].unk8 >> 8) & 0x100) {
+	if ((weaponTable[entry->bulletType].unk8 >> 8) & 0x100) {
 		entry->unk2A = func_801225C4_131574(entry);
 	}
 
@@ -270,23 +270,23 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	entry->unk2C = 0;
 
 	if (((s32)arg1->unk8 >> 8) & 0x10000) {
-		if (entry->unk20 == 0xC) {
+		if (entry->bulletType == 0xC) {
 			entry->unk2E = (u8)func_800C21F0_D11A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 2);
 			func_800DEA08_ED9B8(sp7A, sp78, sp76, 0xF, 3, 1, 0x1E, 0xFF, 0xE1, 0xDC, 0xA0);
-		} else if ((entry->unk20 == 0x1D) || (entry->unk20 == 0x2A)) {
+		} else if ((entry->bulletType == 0x1D) || (entry->bulletType == 0x2A)) {
 			entry->unk2E = (u8)func_800C21F0_D11A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 2);
-		} else if (entry->unk20 == 0x5B) {
+		} else if (entry->bulletType == 0x5B) {
 			entry->unk2E = (u8)func_800C21F0_D11A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 1);
 		} else {
 			entry->unk2E = (u8)func_800C21F0_D11A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0);
 		}
 	} else if (((s32)arg1->unk8 >> 8) & 0x400000) {
-		if (entry->unk20 == 0x6D) {
+		if (entry->bulletType == 0x6D) {
 			entry->unk2C = func_800DA450_E9400((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 5);
 		} else {
 			entry->unk2C = func_800DA450_E9400((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 6);
 
-			if (entry->unk20 == 0x26) {
+			if (entry->bulletType == 0x26) {
 				
 
 				negArg7 = -arg7;
@@ -308,47 +308,47 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 				entry->unk0 = (f32)sp70;
 				entry->unk4 = (f32)sp6E;
 				entry->unk8 = (f32)sp6C;
-			} else if (entry->unk20 == 0x27) {
+			} else if (entry->bulletType == 0x27) {
 				
 				negArg7 = -arg7;
 				func_800DEA08_ED9B8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x32, 6, 2, 0x19, 0xFF, 0xE1, 0xDC, 0xA0);
 				CreateDirectionalSparksEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (s8)(s32)(((-arg5) / 2)), 0, (s32)(negArg7 / 2), 0x14, 0xB4, 0x1E, 6, 0xFF, 0xFF, 0x64);
 				func_800DE9B8_ED968((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x64);
-			} else if (entry->unk20 == 0x28) {
+			} else if (entry->bulletType == 0x28) {
 			}
 		}
 	} else if (((s32)arg1->unk8 >> 8) & 0x1000) {
 		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
-		if (entry->unk20 == 0x5C) {
+		if (entry->bulletType == 0x5C) {
 			entry->unk2C = func_800D49CC_E397C((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
-		} else if ((entry->unk20 == 0x5E) || (entry->unk20 == 0x6F)) {
+		} else if ((entry->bulletType == 0x5E) || (entry->bulletType == 0x6F)) {
 			entry->unk2C = func_800D5424_E43D4((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
-		} else if (entry->unk20 == 0x61) {
+		} else if (entry->bulletType == 0x61) {
 			entry->unk2C = func_800D7624_E65D4((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
-		} else if (entry->unk20 == 0x60) {
+		} else if (entry->bulletType == 0x60) {
 			entry->unk2C = func_800D7EF8_E6EA8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x46);
-		} else if (entry->unk20 == 0x63) {
+		} else if (entry->bulletType == 0x63) {
 			entry->unk2C = func_800D7EF8_E6EA8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x8C);
-		} else if (entry->unk20 == 0x5F) {
+		} else if (entry->bulletType == 0x5F) {
 			entry->unk2C = func_800DA6F0_E96A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 1);
-		} else if (entry->unk20 == 0x68) {
+		} else if (entry->bulletType == 0x68) {
 			entry->unk2C = func_800DA6F0_E96A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 3);
-		} else if (entry->unk20 == 0x66) {
+		} else if (entry->bulletType == 0x66) {
 			entry->unk2C = func_800DA6F0_E96A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 4);
-		} else if (entry->unk20 == 0x6C) {
+		} else if (entry->bulletType == 0x6C) {
 			entry->unk2C = func_800DA260_E9210((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		}
 	}
 
 	if (entry->unk2E == 0xFB) {
-		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->unk20);
+		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->bulletType);
 		D_8015F9E4--;
 		return NULL;
 	}
 
 	if (entry->unk2C == -3) {
-		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->unk20);
+		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->bulletType);
 		D_8015F9E4--;
 		return NULL;
 	}
@@ -404,7 +404,7 @@ void func_801238DC_13288C(s16 arg0) {
 		D_8015F790[D_8015EB90[arg0].unk2A].trailEnded = 1;
 	}
 
-	buildingIndex = D_8015EB90[arg0].unk20;
+	buildingIndex = D_8015EB90[arg0].bulletType;
 	if (D_801591A8 == 0) {
 		building = &weaponTable[buildingIndex];
 
@@ -457,7 +457,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	}
 	if (arg0->typeIndex != 0)
 	{
-		sp44 = func_800DF038_EDFE8(arg0->unk0, arg0->unk2, arg0->unk4, vehicleTypes[arg0->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
+		sp44 = func_800DF038_EDFE8(arg0->posnX, arg0->posnY, arg0->posnZ, vehicleTypes[arg0->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
 	}
 	arg0->hitPoints = 0;
 	if (arg0 == D_80052B34)
@@ -472,9 +472,9 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		}
 		if ((arg0->typeIndex == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
 		{
-			if (waterLevel < D_80052B34->unk2) // if above water, scream?
+			if (waterLevel < D_80052B34->posnY) // if above water, scream?
 			{
-				func_801371B8_146168(0, 0x185, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0.25f);
+				func_801371B8_146168(0, 0x185, D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, 0.25f);
 			}
 			func_80133260_142210(&D_80160080);
 			func_80006DAC_79AC(0x64, 0); // 5 second transition to frontend/game over
@@ -494,9 +494,9 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		for (i = 0; i < 2; i++)
 		{
 			// Play sound effect at vehicle position
-			func_801371B8_146168(0, 0x185, arg0->unk0, arg0->unk2, arg0->unk4, x + ((f32)(func_800038E0_44E0() % 100) / div));
+			func_801371B8_146168(0, 0x185, arg0->posnX, arg0->posnY, arg0->posnZ, x + ((f32)(func_800038E0_44E0() % 100) / div));
 			// Spawn particle effect at vehicle position
-			CreateExplosionChunk(arg0->unk0, arg0->unk2, arg0->unk4, 0x10, sp44, vehicleTypes[arg0->typeIndex].unk36 * 2, slot, 1);
+			CreateExplosionChunk(arg0->posnX, arg0->posnY, arg0->posnZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].unk36 * 2, slot, 1);
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
@@ -504,12 +504,12 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	{
 		osSyncPrintf("Destroy scud END THE GAME\n");
 		// Create nuke
-		CreateNukeEffect(arg0->unk0, arg0->unk2, arg0->unk4, 5);
+		CreateNukeEffect(arg0->posnX, arg0->posnY, arg0->posnZ, 5);
 		// If player is in a vehicle
 		if (D_80052B34->typeIndex != 0)
 		{
 			// Create explosion at vehicle position
-			func_800DF038_EDFE8(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, vehicleTypes[D_80052B34->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
+			func_800DF038_EDFE8(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, vehicleTypes[D_80052B34->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
 			D_80052B34->hitPoints = 0;
 			// Mark player vehicle as destroyed
 			func_800FDD8C_10CD3C(D_80052B34);
@@ -632,15 +632,15 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 			if (((entity.vehicle->flags & VEHICLE_FLAG_INSIDE_PLAY_BOUNDS) != 0) && (entity.vehicle != arg5)) {
 
 				vehType = &vehicleTypes[entity.vehicle->typeIndex];
-				dx = (arg0 - entity.vehicle->unk0) >> 2;
-				dy = (arg1 - entity.vehicle->unk2) >> 2;
-				dz = (arg2 - entity.vehicle->unk4) >> 2;
+				dx = (arg0 - entity.vehicle->posnX) >> 2;
+				dy = (arg1 - entity.vehicle->posnY) >> 2;
+				dz = (arg2 - entity.vehicle->posnZ) >> 2;
 				distSq = (dx * dx) + (dy * dy) + (dz * dz);
 				if ((u32)radiusSq >= distSq) {
 					dist = (u32)sqrtf((f32)distSq);
 					damage = (s32)(((f32)(arg4 - dist) * scale) * (f32)(arg4 - dist));
 					if (damage != 0) {
-						result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.vehicle->unk0, entity.vehicle->unk2 + vehType->height, entity.vehicle->unk4, &hitObj);
+						result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.vehicle->posnX, entity.vehicle->posnY + vehType->height, entity.vehicle->posnZ, &hitObj);
 						if (result == 3) {
 							damage >>= 2;
 						} else if ((VehicleInstance *)hitObj != entity.vehicle) {
@@ -686,17 +686,17 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 	count = 0xFE;
 	do {
 
-		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
+		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->stage == 0xFF) || (currentShieldWallIndex == entity.alien->stage)) && (entity.alien->typeIndex != 0)) {
 
-			dx = (arg0 - entity.alien->unk0) >> 2;
-			dy = (arg1 - entity.alien->unk2) >> 2;
-			dz = (arg2 - entity.alien->unk4) >> 2;
+			dx = (arg0 - entity.alien->posnX) >> 2;
+			dy = (arg1 - entity.alien->posnY) >> 2;
+			dz = (arg2 - entity.alien->posnZ) >> 2;
 			distSq = (dx * dx) + (dy * dy) + (dz * dz);
 			if ((u32)radiusSq >= distSq) {
 				dist = (u32)sqrtf((f32)distSq);
 				damage = (s32)(((f32)(arg4 - dist) * scale) * (f32)(arg4 - dist));
 				if (damage != 0) {
-					result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.alien->unk0, alienTypes[entity.alien->typeIndex].unk38 + entity.alien->unk2, entity.alien->unk4, &hitObj);
+					result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.alien->posnX, alienTypes[entity.alien->typeIndex].unk38 + entity.alien->posnY, entity.alien->posnZ, &hitObj);
 					if (result == 3) {
 						damage >>= 2;
 					} else if ((AlienInstance *)hitObj != entity.alien) {
@@ -746,7 +746,7 @@ void func_80124BA8_133B58(void) {
 		entry->unk14 = 0.0f;
 		entry->unk18F32 = 0.0f;
 		entry->unk28 = 0;
-		entry->unk20 = 0;
+		entry->bulletType = 0;
 		entry->unk24 = 0;
 	}
 
@@ -823,29 +823,29 @@ void func_80124D60_133D10(void) {
 		i = D_8015F9E4;
 		while (i--) {
 			bullet = &D_8015EB90[i];
-			weaponEntry = &weaponTable[bullet->unk20];
+			weaponEntry = &weaponTable[bullet->bulletType];
 			sparkType = weaponEntry->unk16;
 
 			if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
-				if ((weaponTable[bullet->unk20].weaponFlags & 0x1000) || (bullet->unk20 == 0x5D)) {
-					func_800C31AC_D215C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E);
-				} else if ((weaponTable[bullet->unk20].weaponFlags << 9) < 0) {
+				if ((weaponTable[bullet->bulletType].weaponFlags & 0x1000) || (bullet->bulletType == 0x5D)) {
+					UpdatePhotonEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E);
+				} else if ((weaponTable[bullet->bulletType].weaponFlags << 9) < 0) {
 					func_800D9B14_E8AC4((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
 				} else {
-					switch (bullet->unk20) {
+					switch (bullet->bulletType) {
 						case 0x5C:
-							func_800D4AB0_E3A60(bullet->unk2C, (s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8);
+							UpdateRingWeaponBullet(bullet->unk2C, (s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8);
 							break;
 						case 0x5E:
 						case 0x6F:
-							func_800D55C0_E4570(bullet->unk2C, (s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8);
+							UpdateTripleSpinner(bullet->unk2C, (s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8);
 							break;
 						case 0x61:
-							func_800D76F4_E66A4((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
+							UpdateMiniPhotonEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
 							break;
 						case 0x60:
 						case 0x63:
-							func_800D8000_E6FB0((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
+							UpdateFireBallEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
 							break;
 						case 0x5F:
 						case 0x66:
@@ -858,11 +858,11 @@ void func_80124D60_133D10(void) {
 					}
 				}
 				if ((weaponEntry->weaponFlags << 15) < 0) {
-					if ((bullet->unk20 == 0x1D) || (bullet->unk20 == 0x2A) || (bullet->unk20 == 0x0C)) {
+					if ((bullet->bulletType == 0x1D) || (bullet->bulletType == 0x2A) || (bullet->bulletType == 0x0C)) {
 						if (((u32)D_80052A8C % 3) == 0) {
 							func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 2);
 						}
-					} else if (bullet->unk20 == 0x5B) {
+					} else if (bullet->bulletType == 0x5B) {
 						func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 1);
 					} else {
 						func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 0);
@@ -870,14 +870,14 @@ void func_80124D60_133D10(void) {
 				}
 
 				if (sparkType == 0x80) {
-					red = D_80140B44_14FAF4[bullet->unk20 - 0x54].bright.r;
-					green = D_80140B44_14FAF4[bullet->unk20 - 0x54].bright.g;
-					blue = D_80140B44_14FAF4[bullet->unk20 - 0x54].bright.b;
-					trailRed = D_80140B44_14FAF4[bullet->unk20 - 0x54].trail.r;
-					trailGreen = D_80140B44_14FAF4[bullet->unk20 - 0x54].trail.g;
-					trailBlue = D_80140B44_14FAF4[bullet->unk20 - 0x54].trail.b;
-					trailAlpha = D_80140B44_14FAF4[bullet->unk20 - 0x54].trailAlpha;
-					endAlpha = D_80140B44_14FAF4[bullet->unk20 - 0x54].endAlpha;
+					red = D_80140B44_14FAF4[bullet->bulletType - 0x54].bright.r;
+					green = D_80140B44_14FAF4[bullet->bulletType - 0x54].bright.g;
+					blue = D_80140B44_14FAF4[bullet->bulletType - 0x54].bright.b;
+					trailRed = D_80140B44_14FAF4[bullet->bulletType - 0x54].trail.r;
+					trailGreen = D_80140B44_14FAF4[bullet->bulletType - 0x54].trail.g;
+					trailBlue = D_80140B44_14FAF4[bullet->bulletType - 0x54].trail.b;
+					trailAlpha = D_80140B44_14FAF4[bullet->bulletType - 0x54].trailAlpha;
+					endAlpha = D_80140B44_14FAF4[bullet->bulletType - 0x54].endAlpha;
 
 					if ((D_80052A8C & 1) == 0) {
 						red = (red + 0x96 > 0xFF) ? 0xFF : red + 0x96;
@@ -946,7 +946,7 @@ void func_80124D60_133D10(void) {
 						D_80052B40.unk2 = (s16)bullet->unk4 >> 2;
 						D_80052B40.unk4 = (s16)bullet->unk8 >> 2;
 
-						if (weaponTable[bullet->unk20].unkE != 0) {
+						if (weaponTable[bullet->bulletType].unkE != 0) {
 							D_80052B48.unk0 = 0x4000 - bullet->unk10S16;
 							D_80052B48.unk4 = -func_80003824_4424(bullet->unk14S16, bullet->unk12S16);
 							D_80052B48.unk2 = 0;
@@ -1457,20 +1457,20 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 				entity.vehicle = &vehicleInstances[D_80158E80[vehicleCount]];
 				hit.pointer = &CollisionHitRecord;
 				data.vehicle = &vehicleTypes[entity.vehicle->typeIndex];
-				if ((entity.vehicle == arg0) || (entity.vehicle->unk0 < minX) || (entity.vehicle->unk0 > maxX) || (entity.vehicle->unk4 < minZ) || (entity.vehicle->unk4 > maxZ)) { continue; }
+				if ((entity.vehicle == arg0) || (entity.vehicle->posnX < minX) || (entity.vehicle->posnX > maxX) || (entity.vehicle->posnZ < minZ) || (entity.vehicle->posnZ > maxZ)) { continue; }
 					if (dx == 0 && dz == 0) {
-						if ((entity.vehicle->unk2 + data.vehicle->height) >= *arg5) {
+						if ((entity.vehicle->posnY + data.vehicle->height) >= *arg5) {
 							func_8010C4EC_11B49C(entity.vehicle);
 							if (func_8010CF7C_11BF2C((s16)x, (s16)z) != 0) {
 								hit.bits += x * 0;
 								hit.pointer->unk0 = (s16)x;
-								hitCoordinate = (u16)(entity.vehicle->unk2 + data.vehicle->height);
+								hitCoordinate = (u16)(entity.vehicle->posnY + data.vehicle->height);
 								/* Keep the stores on one line for IDO scheduling. */
 								if (1) {} CollisionHitRecord.unk2 = hitCoordinate; hit.pointer->unk4 = (s16)z; exactHit = 1; bestDistF = (f32)distSqBest;
 							} else { continue; }
 						} else { continue; }
 					} else {
-					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->unk0, entity.vehicle->unk4);
+					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->posnX, entity.vehicle->posnZ);
 					if (lineDist < data.vehicle->unk8) {
 						switch (data.vehicle->unk16 & 0xF) {
 						case 0: {
@@ -1481,10 +1481,10 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							scratch = z - *arg6;
 							dy = (-scratch < scratch) ? scratch : -scratch;
 							if (dy < absX) {
-								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.vehicle->unk0, entity.vehicle->unk2);
+								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.vehicle->posnX, entity.vehicle->posnY);
 								if (data.vehicle->unk8 < scratch) continue;
 							} else {
-								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.vehicle->unk4, entity.vehicle->unk2);
+								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.vehicle->posnZ, entity.vehicle->posnY);
 								if (data.vehicle->unk8 < scratch) continue;
 							}
 							if (1) {}
@@ -1493,11 +1493,11 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							break;
 						}
 						case 1:
-							dx = (x - entity.vehicle->unk0) >> 2;
-							y = (arg2 - entity.vehicle->unk2) >> 2;
-							dz = (z - entity.vehicle->unk4) >> 2;
+							dx = (x - entity.vehicle->posnX) >> 2;
+							y = (arg2 - entity.vehicle->posnY) >> 2;
+							dz = (z - entity.vehicle->posnZ) >> 2;
 							scratch = (s32)(((f32)(*arg5 - arg2) * sqrtf((f32)((dx * dx) + (y * y) + (dz * dz)) / pathDistSq)) + (f32)arg2);
-							y = entity.vehicle->unk2;
+							y = entity.vehicle->posnY;
 							if ((scratch < y) || (scratch > (s32)y + data.vehicle->height)) continue;
 							CollisionHitRecord.unk8 = 0;
 							bestDistF = (f32)distSqBest;
@@ -1509,7 +1509,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							dx = (x - hitX) >> 2;
 							dz = (z - hitZ) >> 2;
 							scratch = (s32)(((f32)(*arg5 - arg2) * sqrtf((f32)((dx * dx) + (dz * dz)) / pathDistSq)) + (f32)arg2);
-							y = entity.vehicle->unk2;
+							y = entity.vehicle->posnY;
 							if ((scratch < y) || (scratch > (s32)y + data.vehicle->height)) continue;
 							CollisionHitRecord.unk0 = hitX;
 							hit.bits += x * 0;
@@ -1526,9 +1526,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					} else { continue; }
 				}
 
-				dx = (x - entity.vehicle->unk0) >> 2;
-				y = (arg2 - entity.vehicle->unk2) >> 2;
-				dz = (z - entity.vehicle->unk4) >> 2;
+				dx = (x - entity.vehicle->posnX) >> 2;
+				y = (arg2 - entity.vehicle->posnY) >> 2;
+				dz = (z - entity.vehicle->posnZ) >> 2;
 				objDist = (dx * dx) + (y * y) + (dz * dz);
 				if (objDist < bestDistF) {
 					lineDistBest = lineDist;
@@ -1537,9 +1537,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					distSqBest = objDist;
 
 					if (CollisionHitRecord.unk8 == 0) {
-						CollisionHitRecord.unk0 = entity.vehicle->unk0;
-						CollisionHitRecord.unk2 = entity.vehicle->unk2;
-						hitCoordinate = entity.vehicle->unk4;
+						CollisionHitRecord.unk0 = entity.vehicle->posnX;
+						CollisionHitRecord.unk2 = entity.vehicle->posnY;
+						hitCoordinate = entity.vehicle->posnZ;
 						exactHit = 0;
 						CollisionHitRecord.unk4 = (u32)hitCoordinate & 0x7FFFFFFFU; /* Keep the signed load in the temporary register. */
 					}
@@ -1554,9 +1554,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 	do {
 		if ((arg0 != entity.alien) && (func_8012235C_13130C((Unk8004D0F8 *)entity.alien) != 0)
 			&& ((func_80122320_1312D0((s32)entity.alien) == 0) || (func_80122320_1312D0((s32)arg0) == 0))
-			&& (entity.alien->unk0 >= minX) && (entity.alien->unk0 <= maxX) && (entity.alien->unk4 >= minZ) && (entity.alien->unk4 <= maxZ)) {
+			&& (entity.alien->posnX >= minX) && (entity.alien->posnX <= maxX) && (entity.alien->posnZ >= minZ) && (entity.alien->posnZ <= maxZ)) {
 			data.alien = &alienTypes[entity.alien->typeIndex];
-			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->unk0, entity.alien->unk4);
+			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->posnX, entity.alien->posnZ);
 			if (lineDist < data.alien->unk8) {
 				if ((data.alien->unk16 & 0xF) == 0) {
 					ax = x - *arg4;
@@ -1564,25 +1564,25 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					scratch = z - *arg6;
 					absZ = (-scratch < scratch) ? scratch : -scratch;
 					if (absZ < dy) {
-						scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.alien->unk0, entity.alien->unk2);
+						scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.alien->posnX, entity.alien->posnY);
 					} else {
-						scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.alien->unk4, entity.alien->unk2);
+						scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.alien->posnZ, entity.alien->posnY);
 					}
 					if (data.alien->unk8 < scratch) {
 						continue;
 					}
 				}
-				dx = (x - entity.alien->unk0) >> 2;
-					y = (arg2 - entity.alien->unk2) >> 2;
-				dz = (z - entity.alien->unk4) >> 2;
+				dx = (x - entity.alien->posnX) >> 2;
+					y = (arg2 - entity.alien->posnY) >> 2;
+				dz = (z - entity.alien->posnZ) >> 2;
 				if ((data.alien->unk16 & 0xF) == 1) {
 					ax = (s32)(((f32)(*arg5 - arg2)
 						* sqrtf((f32)((dx * dx) + (y * y) + (dz * dz)) / pathDistSq)) + (f32)arg2);
-					hitCoordinate = entity.alien->unk2;
+					hitCoordinate = entity.alien->posnY;
 					if ((data.alien->unk16 & 0x10) != 0) {
 						hitCoordinate -= data.alien->unk38;
 					}
-					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->unk2 + data.alien->unk38 + 0x14))) {
+					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->posnY + data.alien->unk38 + 0x14))) {
 						continue;
 					}
 				}
@@ -1595,9 +1595,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					objThreshold = data.alien->unk8;
 					lineDistBest = lineDist;
 					distSqBest = objDist;
-					D_8015F9D0.unk0 = entity.alien->unk0; if (1) {}
-					D_8015F9D0.unk2 = entity.alien->unk2; if (1) {}
-					D_8015F9D0.unk4 = entity.alien->unk4;
+					D_8015F9D0.unk0 = entity.alien->posnX; if (1) {}
+					D_8015F9D0.unk2 = entity.alien->posnY; if (1) {}
+					D_8015F9D0.unk4 = entity.alien->posnZ;
 					D_8015F9D0.unkC = (s32)entity.alien;
 					CollisionHitRecord.unk8 = 7;
 					if ((scratch = data.alien->unk5A) != -1) {
@@ -1776,7 +1776,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 
 		vehicle = &vehicleInstances[*activeList];
 		type = &vehicleTypes[vehicle->typeIndex];
-		if ((func_800047FC_53FC(vehicle->unk0 - arg0) + func_800047FC_53FC(vehicle->unk4 - arg1)) < type->unk8)
+		if ((func_800047FC_53FC(vehicle->posnX - arg0) + func_800047FC_53FC(vehicle->posnZ - arg1)) < type->unk8)
 		{
 			func_80124C40_133BF0(vehicle, weaponTable[arg2].unk2, arg0, arg1);
 		}
@@ -1788,7 +1788,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 		if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0)
 		{
 			type = &alienTypes[alien->typeIndex];
-			if ((func_800047FC_53FC(alien->unk0 - arg0) + func_800047FC_53FC(alien->unk4 - arg1)) < type->unk8)
+			if ((func_800047FC_53FC(alien->posnX - arg0) + func_800047FC_53FC(alien->posnZ - arg1)) < type->unk8)
 			{
 				func_80124C40_133BF0((EntityInstance *)alien, weaponTable[arg2].unk2, arg0, arg1);
 			}
@@ -1845,9 +1845,9 @@ void func_80128428_1373D8(AlienInstance *arg0, s16 arg1, s16 arg2, s16 arg3, s32
 
 	func_800044D4_50D4(sp38, sp24, sp30);
 
-	*arg4 = sp24[0] + arg0->unk0;
-	*arg5 = sp24[1] + arg0->unk2;
-	*arg6 = sp24[2] + arg0->unk4;
+	*arg4 = sp24[0] + arg0->posnX;
+	*arg5 = sp24[1] + arg0->posnY;
+	*arg6 = sp24[2] + arg0->posnZ;
 }
 
 void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
@@ -1889,7 +1889,7 @@ void func_80128650_137600(Projectile *arg0, s32 arg1) {
 	s32 y;
 	u8 *activeList;
 
-building = &weaponTable[arg0->unk20]; iteration = 0;
+building = &weaponTable[arg0->bulletType]; iteration = 0;
 
 	i = 0x17; do {
 		absX = i; D_8015FA40[i].x = 0x7FFF; i -= 1;
@@ -1959,9 +1959,9 @@ building = &weaponTable[arg0->unk20]; iteration = 0;
 			activeList = &D_80158E80[i];
 			do {
 				vehicle = &vehicleInstances[*activeList];
-				absY = func_800047FC_53FC((s16)(s32)((f32)vehicle->unk2 - arg0->unk4));
-				absX = func_800047FC_53FC((s16)(s32)((f32)vehicle->unk0 - arg0->unk0));
-				if ((func_800047FC_53FC((s16)(s32)((f32)vehicle->unk4 - arg0->unk8)) + absX + absY) < vehicleTypes[vehicle->typeIndex].unk8) {
+				absY = func_800047FC_53FC((s16)(s32)((f32)vehicle->posnY - arg0->unk4));
+				absX = func_800047FC_53FC((s16)(s32)((f32)vehicle->posnX - arg0->unk0));
+				if ((func_800047FC_53FC((s16)(s32)((f32)vehicle->posnZ - arg0->unk8)) + absX + absY) < vehicleTypes[vehicle->typeIndex].unk8) {
 					if ((s32)vehicle != arg0->unk24) {
 						D_8015F9D0.unk8 = 5;
 						D_80158FE4 = vehicle;
@@ -1986,10 +1986,10 @@ building = &weaponTable[arg0->unk20]; iteration = 0;
 		 alien = &alienInstances[0xFE]; i = 0xFE; do {
 			if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0) {
 				alienType = &alienTypes[alien->typeIndex];
-				absY = func_800047FC_53FC((s16)(s32)((f32)alien->unk2 - arg0->unk4));
-				absX = func_800047FC_53FC((s16)(s32)((f32)alien->unk0 - arg0->unk0));
-				if ((func_800047FC_53FC((s16)(s32)((f32)alien->unk4 - arg0->unk8)) + absX + absY) < alienType->unk8) {
-					if (((s32)alien != arg0->unk24) && ((f32)alien->unk2 < arg0->unk4) && (arg0->unk4 < (f32)(alien->unk2 + alienType->unk38))) {
+				absY = func_800047FC_53FC((s16)(s32)((f32)alien->posnY - arg0->unk4));
+				absX = func_800047FC_53FC((s16)(s32)((f32)alien->posnX - arg0->unk0));
+				if ((func_800047FC_53FC((s16)(s32)((f32)alien->posnZ - arg0->unk8)) + absX + absY) < alienType->unk8) {
+					if (((s32)alien != arg0->unk24) && ((f32)alien->posnY < arg0->unk4) && (arg0->unk4 < (f32)(alien->posnY + alienType->unk38))) {
 						D_8015F9D0.unk8 = 7;
 						D_80158FEC = alien;
 						goto end_simulation;
@@ -2140,9 +2140,9 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	}
 
 	if ((arg0 == (EntityInstance *)D_80052B34) && (D_801591A8 == 0)) {
-		if (D_80048140[weaponSlots[D_8004794A]] > 0) {
-			D_80048140[weaponSlots[D_8004794A]] -= 1;
-		} else if (D_80048140[weaponSlots[D_8004794A]] != -0x8000) {
+		if (aAmmunition[weaponSlots[inventorySelect]] > 0) {
+			aAmmunition[weaponSlots[inventorySelect]] -= 1;
+		} else if (aAmmunition[weaponSlots[inventorySelect]] != -0x8000) {
 			return NULL;
 		}
 	}
@@ -2466,7 +2466,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 			}
 		} else if ((entry->unk8 >> 8) & 0x40000) {
-			func_800D16BC_E066C((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 3);
+			CreateLightningEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 3);
 		} else if (((entry->unk8 >> 8) & 6) && (spE6 != 0x67) && (func_800038E0_44E0() % 4)) {
 			func_80128E48_137DF8(x, y, z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 		}
@@ -2594,7 +2594,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		if ((entry->unk8 >> 8) & 0x40000) {
 			func_800D05A8_DF558(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
-			func_800E0F4C_EFEFC(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
+			CreateExplosion(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
 		}
 		if ((sp9C != 0) && (D_80052AD0 == 0)) {
 			D_80158F90 = &D_80158F84;
@@ -2793,7 +2793,7 @@ void func_8012B26C_13A21C(void)
     {
       if (nextIndex) {} /* Retain the next loop index as a register value. */
       projectile = &D_8015EB90[i];
-      entry = &weaponTable[projectile->unk20];
+      entry = &weaponTable[projectile->bulletType];
       data.ctrl = (UnkProjectileCtrl_8012B26C *) (&projectile->unkC);
       if (projectile->unk28 == 0)
       {
@@ -2884,7 +2884,7 @@ void func_8012B26C_13A21C(void)
       {
         alive = 0;
       }
-      if (((weaponTable[projectile->unk20].unk8 >> 8) & 8) != 0)
+      if (((weaponTable[projectile->bulletType].unk8 >> 8) & 8) != 0)
       {
         projectile->unk14 -= 3.0f;
       }
@@ -2898,9 +2898,9 @@ void func_8012B26C_13A21C(void)
       {
         projectile->unk4 = (f32) groundY;
         alive = 0;
-        if (((projectile->unk20 == 0x1D) || (projectile->unk20 == 0x1A)) && (D_801591A8 == 0))
+        if (((projectile->bulletType == 0x1D) || (projectile->bulletType == 0x1A)) && (D_801591A8 == 0))
         {
-          func_800B8F30_C7EE0((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
+          CreateCrater((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
           func_800DFBA8_EEB58((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xB4, 6);
         }
       }
@@ -2925,12 +2925,12 @@ void func_8012B26C_13A21C(void)
           if ((entity.vehicle->flags & VEHICLE_FLAG_INSIDE_PLAY_BOUNDS) != 0)
           {
             data.vehicle = &vehicleTypes[entity.vehicle->typeIndex];
-            distance = func_800047FC_53FC((s16) (entity.vehicle->unk0 - projectile->unk0)) + func_800047FC_53FC((s16) (entity.vehicle->unk4 - projectile->unk8));
+            distance = func_800047FC_53FC((s16) (entity.vehicle->posnX - projectile->unk0)) + func_800047FC_53FC((s16) (entity.vehicle->posnZ - projectile->unk8));
             if ((data.vehicle->unk16 & 0xF) == 0)
             {
-              distance += func_800047FC_53FC((s16) (entity.vehicle->unk2 - projectile->unk4));
+              distance += func_800047FC_53FC((s16) (entity.vehicle->posnY - projectile->unk4));
             }
-            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->unk2))) && (!(((f32) (entity.vehicle->unk2 + data.vehicle->height)) < projectile->unk4))) && (((func_8010C4EC_11B49C(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
+            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->posnY))) && (!(((f32) (entity.vehicle->posnY + data.vehicle->height)) < projectile->unk4))) && (((func_8010C4EC_11B49C(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
             {
               hitAngleOrTop = (s16) (func_80003824_4424(current, (f32) deltaZ) + 0x8000);
               alive = 0;
@@ -3012,17 +3012,17 @@ void func_8012B26C_13A21C(void)
             continue;
           }
           data.alien = &alienTypes[entity.alien->typeIndex];
-          distance = func_800047FC_53FC((s16) (entity.alien->unk0 - projectile->unk0)) + func_800047FC_53FC((s16) (entity.alien->unk4 - projectile->unk8));
+          distance = func_800047FC_53FC((s16) (entity.alien->posnX - projectile->unk0)) + func_800047FC_53FC((s16) (entity.alien->posnZ - projectile->unk8));
           if ((data.alien->unk16 & 0xF) == 0)
           {
-            distance += func_800047FC_53FC((s16) (entity.alien->unk2 - projectile->unk4));
+            distance += func_800047FC_53FC((s16) (entity.alien->posnY - projectile->unk4));
           }
-          testY = entity.alien->unk2;
+          testY = entity.alien->posnY;
           if ((data.alien->unk16 & 0x10) != 0)
           {
             testY -= data.alien->unk38;
           }
-          if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->unk2 + data.alien->unk38))))
+          if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->posnY + data.alien->unk38))))
           {
             type = entity.alien->typeIndex;
             if (((type >= 0x1B) && (type < 0x20)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))
@@ -3093,20 +3093,20 @@ void func_8012B26C_13A21C(void)
         func_80124170_133120((s16) projectile->unk0, groundY, (s16) projectile->unk8, entry->unk2, entry->unk4, NULL);
         if (((((s32) entry->unk8) >> 8) & 0x400) == 0)
         {
-          switch (projectile->unk20)
+          switch (projectile->bulletType)
           {
             case 0x39:
-              func_800B8F30_C7EE0((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
+              CreateCrater((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
               break;
 
             case 0x0C:
 
             case 0x14:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x17);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x17);
               break;
 
             case 0x2A:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x16);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x16);
               break;
 
             case 0x19:
@@ -3114,7 +3114,7 @@ void func_8012B26C_13A21C(void)
               break;
 
             case 0x12:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0);
               break;
 
             case 0x54:
@@ -3124,7 +3124,7 @@ void func_8012B26C_13A21C(void)
             case 0x56:
 
             case 0x57:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xE);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xE);
               break;
 
             case 0x59:
@@ -3237,7 +3237,7 @@ void func_8012B26C_13A21C(void)
             case 0x1D:
 
             case 0x1F:
-              func_801236F0_1326A0((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, 0x50, 0x10, (D_8015EB90[i].unk20 == 0x1D) ? (0x14) : (0x1E));
+              func_801236F0_1326A0((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, 0x50, 0x10, (D_8015EB90[i].bulletType == 0x1D) ? (0x14) : (0x1E));
               break;
 
             case 0x66:
@@ -3778,10 +3778,10 @@ void func_8012E258_13D208(void) {
 						if (halfZ) {
 						}
 						minY = vehicleTypes[vehicle->typeIndex].unkC + ((halfZ < halfX) ? halfX : halfZ) + 0x64;
-						if (((vehicle->unk0 - x >= 0) ? vehicle->unk0 - x : -(vehicle->unk0 - x)) < minY) {
-							top = (vehicle->unk4 - z >= 0) ? vehicle->unk4 - z : -(vehicle->unk4 - z);
+						if (((vehicle->posnX - x >= 0) ? vehicle->posnX - x : -(vehicle->posnX - x)) < minY) {
+							top = (vehicle->posnZ - z >= 0) ? vehicle->posnZ - z : -(vehicle->posnZ - z);
 							if (top < minY) {
-								if ((vehicleTypes[vehicle->typeIndex].height + vehicle->unk2 >= y - halfY) && ((top = y + halfY) >= vehicle->unk2)) {
+								if ((vehicleTypes[vehicle->typeIndex].height + vehicle->posnY >= y - halfY) && ((top = y + halfY) >= vehicle->posnY)) {
 									side = 0;
 									if (!cornersReady) {
 										cornersReady = 1;
@@ -3795,7 +3795,7 @@ void func_8012E258_13D208(void) {
 										for (j = 4; j--;) {
 											f32 fx;
 											f32 fz;
-											fx = D_80159D78[j] + vehicle->unk4C;
+											fx = D_80159D78[j] + vehicle->realXPos;
 											fz = D_80159D98[j] + vehicle->unk54;
 											if ((f32)minX < fx) {
 												minX = (s16)fx;
@@ -3838,7 +3838,7 @@ void func_8012E258_13D208(void) {
 										if ((side > 0) && (entry->unk2C == 2)) {
 											osSyncPrintf(D_801453B0_154360);
 											func_800FB468_10A418(vehicle, (f32)top);
-											vehicle->unk34 = 0.0f;
+											vehicle->incY = 0.0f;
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
 											}
@@ -3866,7 +3866,7 @@ void func_8012E258_13D208(void) {
 										}
 									}
 									if (side > 0) {
-										if ((top - vehicle->unk2) < collisionIdx) {
+										if ((top - vehicle->posnY) < collisionIdx) {
 											behavior = 1;
 										} else {
 											minForward = pushX;
@@ -3883,7 +3883,7 @@ void func_8012E258_13D208(void) {
 										zMax = z + halfZ;
 										zMin = z - halfZ;
 										if (func_8010CF7C_11BF2C(xMax, zMax) != 0) {
-											if ((top - vehicle->unk2) < collisionIdx) {
+											if ((top - vehicle->posnY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = 10;
@@ -3892,7 +3892,7 @@ void func_8012E258_13D208(void) {
 											}
 										}
 										if (func_8010CF7C_11BF2C(xMax, zMin) != 0) {
-											if ((top - vehicle->unk2) < collisionIdx) {
+											if ((top - vehicle->posnY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = 10;
@@ -3901,7 +3901,7 @@ void func_8012E258_13D208(void) {
 											}
 										}
 										if (func_8010CF7C_11BF2C(xMin, zMax) != 0) {
-											if ((top - vehicle->unk2) < collisionIdx) {
+											if ((top - vehicle->posnY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = -10;
@@ -3910,7 +3910,7 @@ void func_8012E258_13D208(void) {
 											}
 										}
 										if (func_8010CF7C_11BF2C(xMin, zMin) != 0) {
-											if ((top - vehicle->unk2) < collisionIdx) {
+											if ((top - vehicle->posnY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = -10;
@@ -3923,7 +3923,7 @@ void func_8012E258_13D208(void) {
 										switch (behavior) {
 											case 1:
 											func_800FB468_10A418(vehicle, (f32)top);
-											vehicle->unk34 = 0.0f;
+											vehicle->incY = 0.0f;
 											func_800FB3C4_10A374(vehicle, (f32)((f64)entry->unkC / 65536.0));
 											func_800FB40C_10A3BC(vehicle, (f32)((f64)entry->unk14 / 65536.0));
 											if (entry->unk20 != NULL) {

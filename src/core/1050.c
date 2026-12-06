@@ -624,7 +624,7 @@ void WriteHighScoresToSaveBuffer(void) {
 	u16 i;
 	u16 j, writeIdx;
 
-	D_800431C8 = D_800313D0_31FD0;
+	D_800431C8 = languageIndex;
 	writeIdx = 9;
 	for (i = 0; i < 5; i++) {
 		for (j = 0; j < 6; j++) {
@@ -676,7 +676,7 @@ void func_80001984_2584(void) {
 
     while (1) {
     if (validateSaveVersionAndChecksum(4, 0x47) != 0) {
-    D_800313D0_31FD0 = D_800431C8;
+    languageIndex = D_800431C8;
     offset = 9;
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 6; j++) {
@@ -721,16 +721,16 @@ void guess_prepareToSaveGame(s32 arg0) {
 		saveFileBuffer[offset++] = (D_80052A98[i].secondsElapsed >> 16) & 0xFF;
 	}
 	osSyncPrintf("-----Save Info-------\n");
-	saveFileBuffer[offset++] = (u8)((D_80047FA0 * 0x10) | currentLevel);
-	osSyncPrintf("Level:%d, completed %d\n", currentLevel, D_80047FA0);
-	saveFileBuffer[offset++] = D_80047F9C & 0xFF;
-	osSyncPrintf("WarpPointNumber :%d\n", D_80047F9C);
-	saveFileBuffer[offset] = D_80031420;
-	saveFileBuffer[offset + 1] = ((u32)D_80031420 >> 8) & 0xFF;
-	saveFileBuffer[offset + 2] = ((u32)D_80031420 >> 0x10) & 0xFF;
-	saveFileBuffer[offset + 3] = ((u32)D_80031420 >> 0x18) & 0xFF;
+	saveFileBuffer[offset++] = (u8)((levelsCompleted * 0x10) | currentLevel);
+	osSyncPrintf("Level:%d, completed %d\n", currentLevel, levelsCompleted);
+	saveFileBuffer[offset++] = warpPointNumber & 0xFF;
+	osSyncPrintf("WarpPointNumber :%d\n", warpPointNumber);
+	saveFileBuffer[offset] = gameState;
+	saveFileBuffer[offset + 1] = ((u32)gameState >> 8) & 0xFF;
+	saveFileBuffer[offset + 2] = ((u32)gameState >> 0x10) & 0xFF;
+	saveFileBuffer[offset + 3] = ((u32)gameState >> 0x18) & 0xFF;
 	offset += 4;
-	osSyncPrintf("Game State %x\n", (s32)D_80031420);
+	osSyncPrintf("Game State %x\n", (s32)gameState);
 	for (i = 0; i < 6; i++) {
 		saveFileBuffer[offset++] = D_80047FA8[i];
 	}
@@ -755,9 +755,9 @@ void guess_prepareToSaveGame(s32 arg0) {
 		osSyncPrintf("(%llX)\n", D_8004DC48.unk0);
 	}
 	saveFileBuffer[offset++] = (((D_8004DC5C << 4) & 0xFF) + D_8004DC5E);
-	saveFileBuffer[offset++] = D_80048026 & 0xFF;
-	saveFileBuffer[offset++] = (D_80048026 >> 8) & 0xFF;
-	osSyncPrintf("\n*************SAVING AlienArtefacts=%d:\n", (s32)D_80048026);
+	saveFileBuffer[offset++] = alienArtefacts & 0xFF;
+	saveFileBuffer[offset++] = (alienArtefacts >> 8) & 0xFF;
+	osSyncPrintf("\n*************SAVING AlienArtefacts=%d:\n", (s32)alienArtefacts);
 	saveFileBuffer[offset++] = D_80048028 & 0xFF;
 	saveFileBuffer[offset++] = (D_80048028 >> 8) & 0xFF;
 	osSyncPrintf("\nConversation states:\n");
@@ -795,11 +795,11 @@ void guess_prepareToSaveGame(s32 arg0) {
 	osSyncPrintf("AMMO SAVE\n{");
 	osSyncPrintf("SAVING AMMO to the nearest multiple of 1, 2 or 4\n");
 	for (i = 0; (s32)i < 7; i++) {
-		saveFileBuffer[offset++] = (s8)(D_80048140[weaponSlots[i]] >> D_80031374_31F74[weaponSlots[i]]);
-		osSyncPrintf("SAVING aAmmunition[%d]==%d,", i, (s32)D_80048140[i]);
+		saveFileBuffer[offset++] = (s8)(aAmmunition[weaponSlots[i]] >> D_80031374_31F74[weaponSlots[i]]);
+		osSyncPrintf("SAVING aAmmunition[%d]==%d,", i, (s32)aAmmunition[i]);
 	}
-	saveFileBuffer[offset++] = D_80048030;
-	osSyncPrintf("current objective:%d\n", (s32)D_80048030);
+	saveFileBuffer[offset++] = currentObjective;
+	osSyncPrintf("current objective:%d\n", (s32)currentObjective);
 	saveFileBuffer[offset++] = gameInfoFlags;
 	osSyncPrintf("game info:%d\n", (s32)gameInfoFlags);
 	saveFileBuffer[offset++] = D_8004815C;
@@ -957,25 +957,25 @@ void guess_loadSavedGame(s32 arg0) {
 
 			b = saveFileBuffer[src];
 			currentLevel = b & 0xF;
-			D_80047FA0 = (s32)b >> 4;
+			levelsCompleted = (s32)b >> 4;
 			src++;
 		}
-		osSyncPrintf("Level:%d, completed %d\n", currentLevel, D_80047FA0, &currentLevel);
-		D_80047F9C = saveFileBuffer[src++] & 0xF;
-		osSyncPrintf("Warp point:%d\n", D_80047F9C);
-		D_80031420 = 0;
+		osSyncPrintf("Level:%d, completed %d\n", currentLevel, levelsCompleted, &currentLevel);
+		warpPointNumber = saveFileBuffer[src++] & 0xF;
+		osSyncPrintf("Warp point:%d\n", warpPointNumber);
+		gameState = 0;
 		i = 0;
 		do {
-			D_80031420 += saveFileBuffer[src++] << (s32)i;
+			gameState += saveFileBuffer[src++] << (s32)i;
 			i += 8;
 			continue;
 		} while ((s32)i < 0x20);
-		if (D_800313D0_31FD0 == 2) {
-			D_80031420 &= ~2;
+		if (languageIndex == 2) {
+			gameState &= ~2;
 		}
-		SetSfxVolumeLevel((s16)(((u32)D_80031420 & 0x60) >> 5));
-		SetMusicVolumeLevel((s16)(((u32)D_80031420 & 0x18) >> 3));
-		osSyncPrintf("game state: %x\n", D_80031420);
+		SetSfxVolumeLevel((s16)(((u32)gameState & 0x60) >> 5));
+		SetMusicVolumeLevel((s16)(((u32)gameState & 0x18) >> 3));
+		osSyncPrintf("game state: %x\n", gameState);
 		for (i = 0; &D_80047FA8[i] < &D_80047FA8[6]; i++) {
 			D_80047FA8[i] = saveFileBuffer[src++];
 		}
@@ -1003,10 +1003,10 @@ void guess_loadSavedGame(s32 arg0) {
 			D_8004DC5C = (s8)((s32)b >> 4);
 			D_8004DC5E = b & 0xF;
 		}
-		D_80048026 = saveFileBuffer[src + (1)];
-		D_80048026 += (u16)(saveFileBuffer[src + (2)] << 8);
+		alienArtefacts = saveFileBuffer[src + (1)];
+		alienArtefacts += (u16)(saveFileBuffer[src + (2)] << 8);
 		src += 3;
-		osSyncPrintf("\n******************LOADING AlienArtefacts=%d:\n", D_80048026);
+		osSyncPrintf("\n******************LOADING AlienArtefacts=%d:\n", alienArtefacts);
 		D_80048028 = saveFileBuffer[src + (0)];
 		D_80048028 += (u16)(saveFileBuffer[src + (1)] << 8);
 		src += 2;
@@ -1024,8 +1024,8 @@ void guess_loadSavedGame(s32 arg0) {
 		} while ((s32)i < 0x20);
 		beaconsDeployed = saveFileBuffer[src++];
 		osSyncPrintf("beacon states:%d\n", beaconsDeployed);
-		if (beaconsDeployed < D_80047F9C) {
-			beaconsDeployed = D_80047F9C;
+		if (beaconsDeployed < warpPointNumber) {
+			beaconsDeployed = warpPointNumber;
 		}
 		osSyncPrintf("Start point:%d\n", beaconsDeployed);
 		currentShieldWallIndex = D_8003E000_3EC00[currentLevel-1][beaconsDeployed].unk4;
@@ -1048,19 +1048,19 @@ void guess_loadSavedGame(s32 arg0) {
 		osSyncPrintf("AMMO LOAD\n{");
 		/* Keep this setup on one line for IDO instruction scheduling. */
         weapon = weaponSlots; k = 0; if ((u32)weapon * 0) {} if ((u32)weapon * 0) {} i = 0; j = 0; for (; k != 7; k++, i++, j++) {
-			D_80048140[weaponSlots[i]] = saveFileBuffer[src++] << D_80031374_31F74[weaponSlots[i]];
-			osSyncPrintf("LOADING aAmmunition[%d]==%d\n", k, D_80048140[j]);
+			aAmmunition[weaponSlots[i]] = saveFileBuffer[src++] << D_80031374_31F74[weaponSlots[i]];
+			osSyncPrintf("LOADING aAmmunition[%d]==%d\n", k, aAmmunition[j]);
 		}
-		D_80048030 = saveFileBuffer[src++];
-		osSyncPrintf("current objective : %d\n", D_80048030);
+		currentObjective = saveFileBuffer[src++];
+		osSyncPrintf("current objective : %d\n", currentObjective);
 		osSyncPrintf("game info: %x\n", gameInfoFlags);
 		gameInfoFlags = saveFileBuffer[src++];
 		osSyncPrintf("game info: %x\n", gameInfoFlags);
-		D_80048140[14] = saveFileBuffer[src++];
-		D_80048140[16] = saveFileBuffer[src++];
-		D_80048140[17] = saveFileBuffer[src++];
-		D_80048140[15] = saveFileBuffer[src];
-		osSyncPrintf("alpha tank ammos: %d,%d,%d,%d\n", D_80048140[14], D_80048140[16], D_80048140[17], D_80048140[15]);
+		aAmmunition[14] = saveFileBuffer[src++];
+		aAmmunition[16] = saveFileBuffer[src++];
+		aAmmunition[17] = saveFileBuffer[src++];
+		aAmmunition[15] = saveFileBuffer[src];
+		osSyncPrintf("alpha tank ammos: %d,%d,%d,%d\n", aAmmunition[14], aAmmunition[16], aAmmunition[17], aAmmunition[15]);
 		osSyncPrintf("}\n");
 	} else {
 		osSyncPrintf("CALLING RECURSIVELY", 0);

@@ -93,7 +93,7 @@ void func_800769A8_85958(s32 arg0) {
 	D_8014D298[arg0] = D_8014D298[D_8014D2EC = D_8014D2EC - 1];
 }
 
-// AI - Spawns D_80259D90 entries from D_80221A30/D_8021FA30 patterns via func_80076830_857E0 and func_800B84D0_C7480.
+// AI - Spawns D_80259D90 entries from trees/treeStructs patterns via func_80076830_857E0 and func_800B84D0_C7480.
 void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 {
 	s32 pattern;
@@ -130,12 +130,12 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 	{
 		return;
 	}
-	pattern = D_80221A30[arg2][arg1];
+	pattern = trees[arg2][arg1];
 	if (pattern == 0xFF)
 	{
 		return;
 	}
-	table = D_8021FA30[pattern];
+	table = treeStructs[pattern];
 	for (outer = 0; outer != 0x10; outer++, table++)
 	{
 		packed = *table;
@@ -169,7 +169,7 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 					{
 						spA8.unk2 = func_800B84D0_C7480(spA8.unk0, spA8.unk4) >> 8;
 						entry = &D_80259D90[obj];
-						entry->unk8 = (void *)D_80222A30[type];
+						entry->unk8 = (void *)treeGfx[type];
 						temp = (((spA8.unk4 * spA8.unk0 * 0x41C64E6D) + 0x3039) >> 16) / 256;
 						temp = (temp % 32) + 240;
 						sp98.unk0 = temp;
@@ -641,11 +641,11 @@ u16 func_80078530_874E0(s16 arg0, s16 arg1) {
 	arg0 += 0x80;
 	arg1 += 0x80;
 	
-	if (D_80221A30[arg1 >> 2][arg0 >> 2] == 0xFF) {
+	if (trees[arg1 >> 2][arg0 >> 2] == 0xFF) {
 		return 0U;
 	}
 
-	return D_8021FA30[D_80221A30[arg1 >> 2][arg0 >> 2]][((arg1 & 3) << 2) + (arg0 & 3)];
+	return treeStructs[trees[arg1 >> 2][arg0 >> 2]][((arg1 & 3) << 2) + (arg0 & 3)];
 }
 
 u16 *func_800785B4_87564(s16 arg0, s16 arg1, s32 *arg2) {
@@ -656,7 +656,7 @@ u16 *func_800785B4_87564(s16 arg0, s16 arg1, s32 *arg2) {
 	t1 = (s16)((arg1 + 0x8000) >> 8);
 	t4 = (s16)((arg0 + 0x8000) >> 8);
 
-	v1 = D_80221A30[t1 >> 2][t4 >> 2];
+	v1 = trees[t1 >> 2][t4 >> 2];
 	if (v1 == 0xFF) {
 		return NULL;
 	}
@@ -666,7 +666,7 @@ u16 *func_800785B4_87564(s16 arg0, s16 arg1, s32 *arg2) {
 		*arg2 += 2;
 	}
 
-	return &D_8021FA30[v1][(t1 & 3) * 4 + (t4 & 3)];
+	return &treeStructs[v1][(t1 & 3) * 4 + (t4 & 3)];
 }
 
 s16 func_80078678_87628(u16 *arg0, s32 arg1, s32 arg2)
@@ -886,7 +886,7 @@ void func_80078F5C_87F0C(s16 arg0, s16 arg1, u16 arg2) {
 			FreeTreeInstance(temp_v0);
 			return;
 		}
-		D_80259D90[temp_v0].unk8 = (void *)D_80222A30[temp_v1];
+		D_80259D90[temp_v0].unk8 = (void *)treeGfx[temp_v1];
 	}
 }
 
@@ -921,25 +921,25 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 	ctx14 = ((Unk857E0Obj*)arg0)->unk14;
 
 	if ((((Unk857E0Obj*)arg0)->unk3 == 1) || (((Unk857E0Obj*)arg0)->unk3 == 2)) {
-		if (((f64)(f32)coss((u16)arg1->unkE) / 32768.0) >= 0.0) {
-			direction = (f64)(f32)coss((u16)arg1->unkE) / 32768.0;
+		if (((f64)(f32)coss((u16)arg1->direction) / 32768.0) >= 0.0) {
+			direction = (f64)(f32)coss((u16)arg1->direction) / 32768.0;
 		} else {
-			direction = -((f64)(f32)coss((u16)arg1->unkE) / 32768.0);
+			direction = -((f64)(f32)coss((u16)arg1->direction) / 32768.0);
 		}
 
-		if (arg1->unk0 < ctx10) {
+		if (arg1->posnX < ctx10) {
 			*arg2 = 0;
 		} else {
 			*arg2 = 0x8000;
 		}
 	} else {
-		if (((f64)(f32)sins((u16)arg1->unkE) / 32768.0) >= 0.0) {
-			direction = (f64)(f32)sins((u16)arg1->unkE) / 32768.0;
+		if (((f64)(f32)sins((u16)arg1->direction) / 32768.0) >= 0.0) {
+			direction = (f64)(f32)sins((u16)arg1->direction) / 32768.0;
 		} else {
-			direction = -((f64)(f32)sins((u16)arg1->unkE) / 32768.0);
+			direction = -((f64)(f32)sins((u16)arg1->direction) / 32768.0);
 		}
 
-		if (arg1->unk4 < ctx14) {
+		if (arg1->posnZ < ctx14) {
 			*arg2 = 0x4000;
 		} else {
 			*arg2 = -0x4000;

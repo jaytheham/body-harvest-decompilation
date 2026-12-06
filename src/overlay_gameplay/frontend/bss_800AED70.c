@@ -33,7 +33,7 @@ u8 D_800D6DB6;
 u8 D_800D6DB7;
 u8 D_800D6DB8[0x8];
 InterfaceItem interfaceItems[42];
-s16 D_800D74A4;
+s16 windowSelection; // (US D_800D74A4) (src: EXE, high)
 s16 D_800D74A6;
 s16 D_800D74A8;
 s16 D_800D74AA;
@@ -82,7 +82,7 @@ u8 D_800D7A7C[0x4];
 u8 D_800D7A80[0x4];
 u8 D_800D7A84;
 u8 D_800D7A85;
-EffectRgb D_800D7A86;
+EffectRgb newAmbientLight; // (US D_800D7A86) (src: EXE, high)
 u8 D_800D7A89;
 u8 D_800D7A8A[0x3];
 u8 D_800D7A8D;

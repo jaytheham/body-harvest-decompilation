@@ -633,28 +633,68 @@ segments:
     subsegments:
       - [0x1E42E0, .data, overlay_level/greece/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_greece_vehicle_types
+    type: code
+    start: 0x1E5660
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x1E5660, .data, overlay_level/greece/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_greece_signposts
+    type: code
+    start: 0x1E5F90
+    vram: 0x80258330
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x1E5F90, .data, overlay_level/greece/signposts] # 32 x SignpostData (3 bytes)
+
+  # The sign and comms texts, three languages each, copied to the sign and comms buffers when the level loads (loader.c).
+  # Text and offset tables only, so nothing is relocated.
+  - name: overlay_level_greece_strings
+    type: code
+    start: 0x1E5FF0
+    vram: 0x80258390
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x1E5FF0, .data, overlay_level/greece/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
+      - [0x1E86F0, .data, overlay_level/greece/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
+
   - name: overlay_level_greece_data_tail
     type: bin
-    start: 0x1E5660
+    start: 0x1ED1F0
     subsegments:
-      - [0x1E5660, bin, overlay_level/greece/vehicle_types] # 21 * 112 bytes
-      - [0x1E5F90, bin, overlay_level/greece/signposts]
-      - [0x1E5FF0, bin, overlay_level/greece/english_sign_strings]
-      - [0x1E6BF0, bin, overlay_level/greece/english_sign_string_offsets]
-      - [0x1E6CF0, bin, overlay_level/greece/french_sign_strings]
-      - [0x1E78F0, bin, overlay_level/greece/french_sign_string_offsets]
-      - [0x1E79F0, bin, overlay_level/greece/german_sign_strings]
-      - [0x1E85F0, bin, overlay_level/greece/german_sign_string_offsets]
-      - [0x1E86F0, bin, overlay_level/greece/english_comms_strings]
-      - [0x1E9EF0, bin, overlay_level/greece/english_comms_strings_offsets]
-      - [0x1E9FF0, bin, overlay_level/greece/french_comms_strings]
-      - [0x1EB7F0, bin, overlay_level/greece/french_comms_strings_offsets]
-      - [0x1EB8F0, bin, overlay_level/greece/german_comms_strings]
-      - [0x1ED0F0, bin, overlay_level/greece/german_comms_strings_offsets]
-      - [0x1ED1F0, bin, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> D_8006C410, per-sentence portrait index table (see UpdateDialogue/func_800190D4_19CD4)
-      - [0x1ED230, bin, overlay_level/greece/doors] # 0x280 bytes -> D_800522C0, 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC (see func_8011694C_1258FC)
-      - [0x1ED4B0, bin, overlay_level/greece/bc_points] # Building Collision? 0x528 bytes -> D_80052560, 110 x Unk80052560Entry (12 bytes), grouped by building type id (see 101840.c)
-      - [0x1ED9D8, bin, Padding_0x1ED9D8]
+      - [0x1ED1F0, bin, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue/func_800190D4_19CD4)
+
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_greece_doors
+    type: code
+    start: 0x1ED230
+    vram: 0x800522C0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x1ED230, .data, overlay_level/greece/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC (see func_8011694C_1258FC)
+
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
+  - name: overlay_level_greece_bc_points
+    type: code
+    start: 0x1ED4B0
+    vram: 0x80052560
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x1ED4B0, .data, overlay_level/greece/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id (see 101840.c) Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_java
     type: code
@@ -728,28 +768,68 @@ segments:
     subsegments:
       - [0x24AD10, .data, overlay_level/java/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_java_vehicle_types
+    type: code
+    start: 0x24C090
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x24C090, .data, overlay_level/java/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_java_signposts
+    type: code
+    start: 0x24C9C0
+    vram: 0x80258330
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x24C9C0, .data, overlay_level/java/signposts] # 32 x SignpostData (3 bytes)
+
+  # The sign and comms texts, three languages each, copied to the sign and comms buffers when the level loads (loader.c).
+  # Text and offset tables only, so nothing is relocated.
+  - name: overlay_level_java_strings
+    type: code
+    start: 0x24CA20
+    vram: 0x80258390
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x24CA20, .data, overlay_level/java/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
+      - [0x24F120, .data, overlay_level/java/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
+
   - name: overlay_level_java_data_tail
     type: bin
-    start: 0x24C090
+    start: 0x253C20
     subsegments:
-      - [0x24C090, bin, overlay_level/java/java_vehicle_types] # 21 * 112 bytes
-      - [0x24C9C0, bin, overlay_level/java/java_signposts]
-      - [0x24CA20, bin, overlay_level/java/java_english_sign_strings]
-      - [0x24D620, bin, overlay_level/java/java_english_sign_string_offsets]
-      - [0x24D720, bin, overlay_level/java/java_french_sign_strings]
-      - [0x24E320, bin, overlay_level/java/java_french_sign_string_offsets]
-      - [0x24E420, bin, overlay_level/java/java_german_sign_strings]
-      - [0x24F020, bin, overlay_level/java/java_german_sign_string_offsets]
-      - [0x24F120, bin, overlay_level/java/java_english_comms_strings]
-      - [0x250920, bin, overlay_level/java/java_english_comms_strings_offsets]
-      - [0x250A20, bin, overlay_level/java/java_french_comms_strings]
-      - [0x252220, bin, overlay_level/java/java_french_comms_strings_offsets]
-      - [0x252320, bin, overlay_level/java/java_german_comms_strings]
-      - [0x253B20, bin, overlay_level/java/java_german_comms_strings_offsets]
       - [0x253C20, bin, overlay_level/java/java_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x253C60, bin, overlay_level/java/java_doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x253EE0, bin, overlay_level/java/java_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x254408, bin, Padding_0x254408]
+
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_java_doors
+    type: code
+    start: 0x253C60
+    vram: 0x800522C0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x253C60, .data, overlay_level/java/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
+  - name: overlay_level_java_bc_points
+    type: code
+    start: 0x253EE0
+    vram: 0x80052560
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x253EE0, .data, overlay_level/java/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_america
     type: code
@@ -825,28 +905,68 @@ segments:
     subsegments:
       - [0x2ADA00, .data, overlay_level/america/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_america_vehicle_types
+    type: code
+    start: 0x2AED80
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x2AED80, .data, overlay_level/america/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_america_signposts
+    type: code
+    start: 0x2AF6B0
+    vram: 0x80258330
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x2AF6B0, .data, overlay_level/america/signposts] # 32 x SignpostData (3 bytes)
+
+  # The sign and comms texts, three languages each, copied to the sign and comms buffers when the level loads (loader.c).
+  # Text and offset tables only, so nothing is relocated.
+  - name: overlay_level_america_strings
+    type: code
+    start: 0x2AF710
+    vram: 0x80258390
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x2AF710, .data, overlay_level/america/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
+      - [0x2B1E10, .data, overlay_level/america/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
+
   - name: overlay_level_america_data_tail
     type: bin
-    start: 0x2AED80
+    start: 0x2B6910
     subsegments:
-      - [0x2AED80, bin, overlay_level/america/america_vehicle_types] # 21 * 112 bytes
-      - [0x2AF6B0, bin, overlay_level/america/america_signposts]
-      - [0x2AF710, bin, overlay_level/america/america_english_sign_strings]
-      - [0x2B0310, bin, overlay_level/america/america_english_sign_string_offsets]
-      - [0x2B0410, bin, overlay_level/america/america_french_sign_strings]
-      - [0x2B1010, bin, overlay_level/america/america_french_sign_string_offsets]
-      - [0x2B1110, bin, overlay_level/america/america_german_sign_strings]
-      - [0x2B1D10, bin, overlay_level/america/america_german_sign_string_offsets]
-      - [0x2B1E10, bin, overlay_level/america/america_english_comms_strings]
-      - [0x2B3610, bin, overlay_level/america/america_english_comms_strings_offsets]
-      - [0x2B3710, bin, overlay_level/america/america_french_comms_strings]
-      - [0x2B4F10, bin, overlay_level/america/america_french_comms_strings_offsets]
-      - [0x2B5010, bin, overlay_level/america/america_german_comms_strings]
-      - [0x2B6810, bin, overlay_level/america/america_german_comms_strings_offsets]
       - [0x2B6910, bin, overlay_level/america/america_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x2B6950, bin, overlay_level/america/america_doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x2B6BD0, bin, overlay_level/america/america_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x2B70F8, bin, Padding_0x2B70F8]
+
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_america_doors
+    type: code
+    start: 0x2B6950
+    vram: 0x800522C0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x2B6950, .data, overlay_level/america/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
+  - name: overlay_level_america_bc_points
+    type: code
+    start: 0x2B6BD0
+    vram: 0x80052560
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x2B6BD0, .data, overlay_level/america/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_siberia
     type: code
@@ -922,28 +1042,68 @@ segments:
     subsegments:
       - [0x30F720, .data, overlay_level/siberia/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_siberia_vehicle_types
+    type: code
+    start: 0x310AA0
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x310AA0, .data, overlay_level/siberia/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_siberia_signposts
+    type: code
+    start: 0x3113D0
+    vram: 0x80258330
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x3113D0, .data, overlay_level/siberia/signposts] # 32 x SignpostData (3 bytes)
+
+  # The sign and comms texts, three languages each, copied to the sign and comms buffers when the level loads (loader.c).
+  # Text and offset tables only, so nothing is relocated.
+  - name: overlay_level_siberia_strings
+    type: code
+    start: 0x311430
+    vram: 0x80258390
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x311430, .data, overlay_level/siberia/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
+      - [0x313B30, .data, overlay_level/siberia/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
+
   - name: overlay_level_siberia_data_tail
     type: bin
-    start: 0x310AA0
+    start: 0x318630
     subsegments:
-      - [0x310AA0, bin, overlay_level/siberia/vehicle_types] # 21 * 112 bytes
-      - [0x3113D0, bin, overlay_level/siberia/signposts]
-      - [0x311430, bin, overlay_level/siberia/english_sign_strings]
-      - [0x312030, bin, overlay_level/siberia/english_sign_string_offsets]
-      - [0x312130, bin, overlay_level/siberia/french_sign_strings]
-      - [0x312D30, bin, overlay_level/siberia/french_sign_string_offsets]
-      - [0x312E30, bin, overlay_level/siberia/german_sign_strings]
-      - [0x313A30, bin, overlay_level/siberia/german_sign_string_offsets]
-      - [0x313B30, bin, overlay_level/siberia/english_comms_strings]
-      - [0x315330, bin, overlay_level/siberia/english_comms_string_offsets]
-      - [0x315430, bin, overlay_level/siberia/french_comms_strings]
-      - [0x316C30, bin, overlay_level/siberia/french_comms_string_offsets]
-      - [0x316D30, bin, overlay_level/siberia/german_comms_strings]
-      - [0x318530, bin, overlay_level/siberia/german_comms_string_offsets]
       - [0x318630, bin, overlay_level/siberia/comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x318670, bin, overlay_level/siberia/doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x3188F0, bin, overlay_level/siberia/bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x318E18, bin, Padding_0x318E18] # 8 bytes
+
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_siberia_doors
+    type: code
+    start: 0x318670
+    vram: 0x800522C0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x318670, .data, overlay_level/siberia/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
+  - name: overlay_level_siberia_bc_points
+    type: code
+    start: 0x3188F0
+    vram: 0x80052560
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x3188F0, .data, overlay_level/siberia/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_comet
     type: code
@@ -1017,28 +1177,68 @@ segments:
     subsegments:
       - [0x36D0C0, .data, overlay_level/comet/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_comet_vehicle_types
+    type: code
+    start: 0x36E440
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x36E440, .data, overlay_level/comet/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_comet_signposts
+    type: code
+    start: 0x36ED70
+    vram: 0x80258330
+    vram_symbol: signposts
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x36ED70, .data, overlay_level/comet/signposts] # 32 x SignpostData (3 bytes)
+
+  # The sign and comms texts, three languages each, copied to the sign and comms buffers when the level loads (loader.c).
+  # Text and offset tables only, so nothing is relocated.
+  - name: overlay_level_comet_strings
+    type: code
+    start: 0x36EDD0
+    vram: 0x80258390
+    vram_symbol: signStrings
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x36EDD0, .data, overlay_level/comet/sign_strings] # 3 x (0xC00 text + 0x100 offsets)
+      - [0x3714D0, .data, overlay_level/comet/comms_strings] # 3 x (0x1800 text + 0x100 offsets)
+
   - name: overlay_level_comet_data_tail
     type: bin
-    start: 0x36E440
+    start: 0x375FD0
     subsegments:
-      - [0x36E440, bin, overlay_level/comet/comet_vehicle_types] # 21 * 112 bytes
-      - [0x36ED70, bin, overlay_level/comet/comet_signposts]
-      - [0x36EDD0, bin, overlay_level/comet/comet_english_sign_strings]
-      - [0x36F9D0, bin, overlay_level/comet/comet_english_sign_string_offsets]
-      - [0x36FAD0, bin, overlay_level/comet/comet_french_sign_strings]
-      - [0x3706D0, bin, overlay_level/comet/comet_french_sign_string_offsets]
-      - [0x3707D0, bin, overlay_level/comet/comet_german_sign_strings]
-      - [0x3713D0, bin, overlay_level/comet/comet_german_sign_string_offsets]
-      - [0x3714D0, bin, overlay_level/comet/comet_english_comms_strings]
-      - [0x372CD0, bin, overlay_level/comet/comet_english_comms_string_offsets]
-      - [0x372DD0, bin, overlay_level/comet/comet_french_comms_strings]
-      - [0x3745D0, bin, overlay_level/comet/comet_french_comms_string_offsets]
-      - [0x3746D0, bin, overlay_level/comet/comet_german_comms_strings]
-      - [0x375ED0, bin, overlay_level/comet/comet_german_comms_string_offsets]
       - [0x375FD0, bin, overlay_level/comet/comet_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x376010, bin, overlay_level/comet/comet_doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x376290, bin, overlay_level/comet/comet_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x3767B8, bin, Padding_0x3767B8]
+
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_comet_doors
+    type: code
+    start: 0x376010
+    vram: 0x800522C0
+    vram_symbol: doors
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x376010, .data, overlay_level/comet/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
+  - name: overlay_level_comet_bc_points
+    type: code
+    start: 0x376290
+    vram: 0x80052560
+    vram_symbol: bcPoints
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x376290, .data, overlay_level/comet/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: hud_icons  # data: asset
     type: bh_mio0_bank
@@ -1597,7 +1797,14 @@ segments:
           - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
           - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
   - [0x8F4960, bin, animation_data]  # data: asset
-  - [0x94D3A0, bin, cutscene_camera_records]
+  # Read from the ROM by address (cutsceneCameraRecordsSegAddr), never copied to RAM at this address: 0x03000000 is its segment base.
+  - name: cutscene_camera_records
+    type: code
+    start: 0x94D3A0
+    vram: 0x03000000
+    exclusive_ram_id: cutscene_camera_records
+    subsegments:
+      - [0x94D3A0, .data, core/cutscene_camera_records] # 37 x 5 CutsceneCameraKeyframe (0x18 bytes)
   - name: dialogue_portraits  # data: asset
     type: group
     start: 0x94E500

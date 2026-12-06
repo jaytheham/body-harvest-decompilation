@@ -62,7 +62,7 @@ void func_80139050_148000(void) {
 
 	for (var_s1 = weaponSlots, var_s0 = 0; var_s0 != 7; var_s0 += 1, var_s1 += 1){
 	
-		if (var_s0 == D_8004794A) {
+		if (var_s0 == inventorySelect) {
 			osSyncPrintf("select ");
 		}
 		osSyncPrintf("%d,", *var_s1);
@@ -72,7 +72,7 @@ void func_80139050_148000(void) {
 
 void func_801390F4_1480A4(s16 arg0) {
 	if (D_80052B34->typeIndex == 0) {
-		D_80047948 = arg0 - 1;
+		weaponSelect = arg0 - 1;
 	}
 	vehicleTypes[D_80052B34->typeIndex].weapon1 = D_80031424[arg0];
 }
@@ -80,24 +80,25 @@ void func_801390F4_1480A4(s16 arg0) {
 // update ammo counts, arg0 = ammo type, arg1 = amount
 s32 func_80139150_148100(u8 arg0, u16 arg1) {
 		
-	if (D_80048140[arg0] == D_80140D40_14FCF0[arg0]) { // if already at ammo cap, return
+	if (aAmmunition[arg0] == D_80140D40_14FCF0[arg0]) { // if already at ammo cap, return
 		return 0;
 	}
-	if (D_80048140[arg0] == -0x8000) {
+	if (aAmmunition[arg0] == -0x8000) {
 		return 1;
 	}
 	if (arg1 == -0x8000) { // -0x8000 treated as unlimited ammo
-		D_80048140[arg0] = D_80140D40_14FCF0[arg0];
+		aAmmunition[arg0] = D_80140D40_14FCF0[arg0];
 	}
-	D_80048140[arg0] += arg1; // add to current ammo, not exceeding cap for that ammo type
-	if (D_80140D40_14FCF0[arg0] < D_80048140[arg0]) {
-		D_80048140[arg0] = D_80140D40_14FCF0[arg0];
+	aAmmunition[arg0] += arg1; // add to current ammo, not exceeding cap for that ammo type
+	if (D_80140D40_14FCF0[arg0] < aAmmunition[arg0]) {
+		aAmmunition[arg0] = D_80140D40_14FCF0[arg0];
 	}
 	return 1;
 }
 
 // guess_giveItem
-s32 func_801391DC_14818C(s32 arg0, s16 arg1)
+// US func_801391DC_14818C (src: GUESS, high)
+s32 AddInventoryItem(s32 arg0, s16 arg1)
 {
 	s32 pad1;
 	s32 pad2;
@@ -199,7 +200,7 @@ void func_801394DC_14848C(void)
 		bit = 1 << i;
 		if (bit & D_801601E8)
 		{
-			func_801391DC_14818C(i, 0);
+			AddInventoryItem(i, 0);
 			bit = 1 << i;
 			D_801601E8 &= ~bit;
 		}
@@ -207,9 +208,9 @@ void func_801394DC_14848C(void)
 
 	if (currentLevel == LEVEL_COMET)
 	{
-		D_80048140[3] = 0x64;  // 100 shotgun ammo
-		D_80048140[4] = 0x190; // 400 rifle ammo? wtf
-		D_80048140[6] = 0x18;  // 24 rockets
+		aAmmunition[3] = 0x64;  // 100 shotgun ammo
+		aAmmunition[4] = 0x190; // 400 rifle ammo? wtf
+		aAmmunition[6] = 0x18;  // 24 rockets
 	}
 }
 
@@ -247,13 +248,14 @@ void func_801396A8_148658(s32 arg0) {
 		D_801601D0 = D_801601D4;
 	}
 	func_8013B004_149FB4();
-	func_800EA2B0_F9260(D_80047948);
+	func_800EA2B0_F9260(weaponSelect);
 	vehicleTypes[arg0].weapon1 = D_80031424[11];
 	D_801601DC = 0;
 	D_801601E4 = 0;
 }
 
-void func_80139778_148728(void) {
+// US func_80139778_148728 (src: GUESS, medium)
+void GiveVehicleWeapon(void) {
 	u8 temp_v1;
 	VehicleType *temp_v0;
 	
@@ -263,11 +265,11 @@ void func_80139778_148728(void) {
 	temp_v1 = D_80052B34->typeIndex;
 	if (temp_v1 == 0x13) {
 		func_80139460_148410();
-		func_801391DC_14818C(0xD, -0x8000);
-		func_801391DC_14818C(0xE, 0);
-		func_801391DC_14818C(0x10, 0);
-		func_801391DC_14818C(0x11, 0);
-		func_801391DC_14818C(0xF, 0);
+		AddInventoryItem(0xD, -0x8000);
+		AddInventoryItem(0xE, 0);
+		AddInventoryItem(0x10, 0);
+		AddInventoryItem(0x11, 0);
+		AddInventoryItem(0xF, 0);
 		func_8013A1CC_14917C();
 	} else {
 		temp_v0 = &vehicleTypes[temp_v1];
@@ -275,9 +277,9 @@ void func_80139778_148728(void) {
 			osSyncPrintf("Give vehicle its weapon %d\n", temp_v0->weapon1);
 			func_80139460_148410();
 			if (D_80031424[11]) {
-				func_801391DC_14818C(0xB, -0x8000);
+				AddInventoryItem(0xB, -0x8000);
 				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->typeIndex != 8))) {
-					func_801391DC_14818C(0xC, -0x8000);
+					AddInventoryItem(0xC, -0x8000);
 				}
 
 				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 6) && !func_8000726C_7E6C(1)) {
@@ -296,43 +298,44 @@ void func_80139778_148728(void) {
 // US func_8013994C_1488FC (src: GUESS, high)
 // EU func_8013997C_14945C
 s16 GetHudWeaponAmmo(u8 arg0) {
-	return D_80048140[weaponSlots[hudWeaponItems[arg0].weaponSlot]];
+	return aAmmunition[weaponSlots[hudWeaponItems[arg0].weaponSlot]];
 }
 
 // Initialize ammunition? guess_initInventory ?
-void func_80139984_148934(void) {
+// US func_80139984_148934 (src: GUESS, medium)
+void InitAmmunition(void) {
 	if (beaconsDeployed == 0) {
-		D_80048140[0] = 0;
-		D_80048140[1] = 0;
-		D_80048140[2] = -0x8000;
-		D_80048140[3] = 0;
-		D_80048140[4] = 0;
-		D_80048140[5] = 0;
-		D_80048140[6] = 0;
-		D_80048140[7] = 0;
-		D_80048140[8] = -0x8000;
-		D_80048140[9] = 0;
-		D_80048140[10] = 0;
-		D_80048140[11] = -0x8000;
-		D_80048140[12] = -0x8000;
-		D_80048140[13] = -0x8000;
-		D_80048140[14] = 0;
-		D_80048140[16] = 0;
-		D_80048140[17] = 0;
-		D_80048140[15] = 0;
-		D_80048140[18] = 0;
-		D_80048140[19] = 0;
+		aAmmunition[0] = 0;
+		aAmmunition[1] = 0;
+		aAmmunition[2] = -0x8000;
+		aAmmunition[3] = 0;
+		aAmmunition[4] = 0;
+		aAmmunition[5] = 0;
+		aAmmunition[6] = 0;
+		aAmmunition[7] = 0;
+		aAmmunition[8] = -0x8000;
+		aAmmunition[9] = 0;
+		aAmmunition[10] = 0;
+		aAmmunition[11] = -0x8000;
+		aAmmunition[12] = -0x8000;
+		aAmmunition[13] = -0x8000;
+		aAmmunition[14] = 0;
+		aAmmunition[16] = 0;
+		aAmmunition[17] = 0;
+		aAmmunition[15] = 0;
+		aAmmunition[18] = 0;
+		aAmmunition[19] = 0;
 	} else {
-		D_80048140[2] = -0x8000;
-		D_80048140[8] = -0x8000;
-		D_80048140[11] = -0x8000;
-		D_80048140[12] = -0x8000;
-		D_80048140[13] = -0x8000;
+		aAmmunition[2] = -0x8000;
+		aAmmunition[8] = -0x8000;
+		aAmmunition[11] = -0x8000;
+		aAmmunition[12] = -0x8000;
+		aAmmunition[13] = -0x8000;
 	}
 	if (currentLevel == LEVEL_COMET) { // if reloading a save in comet, give tons of ammo...
-		func_801391DC_14818C(3, 0xA); // 10 shotgun ammo
-		func_801391DC_14818C(5, 0x64); // 100 machine gun
-		func_801391DC_14818C(6, 5); // 5 rockets
+		AddInventoryItem(3, 0xA); // 10 shotgun ammo
+		AddInventoryItem(5, 0x64); // 100 machine gun
+		AddInventoryItem(6, 5); // 5 rockets
 		if (gameInfoFlags & 0x10) { // not sure what sets this flag but would give various alpha1 ammo
 			func_800A8E18_B7DC8(0x15);
 			func_800A8E18_B7DC8(0x15);
@@ -370,8 +373,8 @@ void func_80139B34_148AE4(void) {
 	temp_v1 = 1;
 	vehicleTypes[0].weapon1 = temp_v1;
 	D_801601D0 = 0;
-	D_8004794A = 0;
-	D_80047948 = temp_v1;
+	inventorySelect = 0;
+	weaponSelect = temp_v1;
 	D_801601E8 = 0;
 	switch (currentLevel) {
 	default:
@@ -588,8 +591,8 @@ void DrawHudWeapons(void) {
 }
 
 void func_8013B004_149FB4(void) {
-	D_8004794A = hudWeaponItems[D_801601D0].weaponSlot;
-	func_801390F4_1480A4(weaponSlots[D_8004794A]);
+	inventorySelect = hudWeaponItems[D_801601D0].weaponSlot;
+	func_801390F4_1480A4(weaponSlots[inventorySelect]);
 }
 
 void func_8013B054_14A004(void) {
@@ -603,80 +606,80 @@ void func_8013B054_14A004(void) {
 		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}
 
-	if (D_800313D0_31FD0 == 0) {
+	if (languageIndex == 0) {
 		return;
 	}
 
 	switch (D_801601D8) {
 		case 0x19:
 			D_801601D8 = 0xD8;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x1A:
 			D_801601D8 = 0xD9;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x1B:
 			D_801601D8 = 0xDA;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x2C:
 			D_801601D8 = 0xDF;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x67:
 			D_801601D8 = 0xDE;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x63:
 			D_801601D8 = 0xDD;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x1C:
 			D_801601D8 = 0xDB;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x41:
 			D_801601D8 = 0xDC;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x76:
 			D_801601D8 = 0xE0;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x73:
 			D_801601D8 = 0xE1;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x72:
 			D_801601D8 = 0xE2;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x74:
 			D_801601D8 = 0xE3;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
@@ -788,9 +791,9 @@ s32 IsSelectedWeaponValid(void) {
 	u8 temp_v1;
 
 	temp_v0 = GetHudWeaponAmmo((u8)D_801601D0);
-	D_8004794A = hudWeaponItems[D_801601D0].weaponSlot;
+	inventorySelect = hudWeaponItems[D_801601D0].weaponSlot;
 	if (D_801601D0 < D_801601CC) {
-		temp_v1 = weaponSlots[D_8004794A];
+		temp_v1 = weaponSlots[inventorySelect];
 		if ((temp_v1 != 0) && (temp_v0 != 0) && (CanCurrentVehicleUseWeapon((s16) temp_v1) != 0)) {
 			return 1;
 		}

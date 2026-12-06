@@ -27,7 +27,7 @@ void func_80090A6C_9FA1C(u8, s16, u16);
 void func_80090C14_9FBC4(u8);
 void func_80090D0C_9FCBC(u8);
 void func_80091220_A01D0(u8 arg0);
-void func_80091470_A0420(u8);
+void DroneHunterStopTargetingBuilding(u8);
 void func_8009170C_A06BC(u8);
 s32 func_80091AC0_A0A70(u8, s8, s8);
 void func_80091E70_A0E20(u8 arg0);

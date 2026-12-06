@@ -24,7 +24,7 @@ BitFlags64 D_8004DC48;
 Flags2x32 D_8004DC50;
 u8 weaponSlots[7];
 
-s16 D_800313D0_31FD0 = 0;    // Language
+s16 languageIndex = 0;    // Language (US D_800313D0_31FD0) (src: GUESS, high)
 s32 viRetraceCount = 0;
 s16 D_800313D8 = 0;
 s16 D_800313DC = 0;
@@ -48,8 +48,8 @@ s32 func_800047FC_53FC(s16 arg0) {
 
 // US func_80004818_5418
 s32 IsPlayerWithinXTilesOf(s8 arg0, s8 arg1, u8 arg2) {
-	s8 x = (s8)(D_80052B34->unk0 >> 8);
-	s8 z = (s8)(D_80052B34->unk4 >> 8);
+	s8 x = (s8)(D_80052B34->posnX >> 8);
+	s8 z = (s8)(D_80052B34->posnZ >> 8);
 	s32 dx, dz, abs_dx, abs_dz;
 
 	dx = x - arg0;
@@ -101,7 +101,7 @@ void func_80004918_5518(void)
 void func_80004948_5548(void) {
 	u16 temp_v0;
 
-	temp_v0 = (&D_80047748)[D_802CA8D0];
+	temp_v0 = (&D_80047748)[skyBackDrop];
 	D_80047740.unk0 = (s8) ((s32) (temp_v0 & 0xF800) >> 8);
 	D_80047740.unk1 = (s8) ((s32) (temp_v0 & 0x7C0) >> 3);
 	D_80047740.unk2 = (s8) ((temp_v0 & 0x3E) * 4);
@@ -127,9 +127,9 @@ void func_80004A38_5638(u8 arg0, s8 *arg1, s8 *arg2, s8 *arg3) {
 		*arg3 = 0xA;
 		return;
 	}
-	*arg1 = (s8) ((s32) (((u16 *)&D_802D48D0)[arg0] & 0xF800) >> 0xB);
-	*arg2 = (s8) ((s32) (((u16 *)&D_802D48D0)[arg0] & 0x7C0) >> 6);
-	*arg3 = (s8) ((s32) (((u16 *)&D_802D48D0)[arg0] & 0x3E) >> 1);
+	*arg1 = (s8) ((s32) (((u16 *)&skyBackDropCMAP)[arg0] & 0xF800) >> 0xB);
+	*arg2 = (s8) ((s32) (((u16 *)&skyBackDropCMAP)[arg0] & 0x7C0) >> 6);
+	*arg3 = (s8) ((s32) (((u16 *)&skyBackDropCMAP)[arg0] & 0x3E) >> 1);
 }
 
 void func_80004AEC_56EC(void)
@@ -155,7 +155,7 @@ void func_80004AEC_56EC(void)
 	{
 		for (i = 0; i < 0x100; i++)
 		{
-			temp_v1 = ((u16 *) (&D_802D48D0))[i];
+			temp_v1 = ((u16 *) (&skyBackDropCMAP))[i];
 			((u16 *) (&D_802D4AD0))[i] = temp_v1;
 			((u16 *) (&D_80047748))[i] = temp_v1;
 		}
@@ -337,7 +337,7 @@ s32 D_80031410 = 0;
 s32 D_80031414 = 0;
 f32 D_80031418 = 1.8f;
 f32 D_8003141C = 0.6f; // Fraction of damage to Adam in easy mode
-s32 D_80031420 = 0x7B;
+s32 gameState = 0x7B; // (US D_80031420) (src: EXE, high)
 s32 D_80031424[] = {0, 0, 1, 2, 3, 4, 0x29, 0x4B, 0x4F, 0x14, 0};
 
 s32 D_80031450_32050 = 0;
@@ -353,7 +353,7 @@ Vp D_800314D0_320D0[] = {
 	640, 320, 511, 0, 640, 480, 511, 0
 };
 
-u8 *D_800314F0_320F0[] = {
+u8 *levelNamesEnglish[] = { // (US D_800314F0_320F0) (src: GUESS, high)
 	(u8 *)"Frontend",
 	(u8 *)"Greece",
 	(u8 *)"Java",
@@ -362,7 +362,7 @@ u8 *D_800314F0_320F0[] = {
 	(u8 *)"Comet",
 };
 
-u8 *D_80031508_32108[] = {
+u8 *levelNamesFrench[] = { // (US D_80031508_32108) (src: GUESS, high)
 	(u8 *)"Frontend",
 	(u8 *)"Gr\350ce",
 	(u8 *)"Java",
@@ -371,7 +371,7 @@ u8 *D_80031508_32108[] = {
 	(u8 *)"Com\350te",
 };
 
-u8 *D_80031520_32120[] = {
+u8 *levelNamesGerman[] = { // (US D_80031520_32120) (src: GUESS, high)
 	(u8 *)"Frontend",
 	(u8 *)"Griechenland",
 	(u8 *)"Java",
@@ -380,7 +380,7 @@ u8 *D_80031520_32120[] = {
 	(u8 *)"Komet",
 };
 
-u8 *D_80031538_32138[] = {
+u8 *levelNumberStrings[] = { // (US D_80031538_32138) (src: GUESS, high)
 	(u8 *)"-1-",
 	(u8 *)"-2-",
 	(u8 *)"-3-",
@@ -667,7 +667,7 @@ void func_800069FC_75FC(void)
 	sp44 = ((s32)((((s32)((D_80047964 * 2) & 0xFFFF)) >> 2) * 0x140)) / 8192;
 	if (D_80052B34 != NULL)
 	{
-		var_f0 = (f32)D_80052B34->unk2;
+		var_f0 = (f32)D_80052B34->posnY;
 	}
 	else
 	{
@@ -689,8 +689,8 @@ void func_800069FC_75FC(void)
 		{
 		}
 	}
-	func_80005C5C_685C(&D_802CA8D0, 2, 1, 8, sp44, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, &D_80047748);
-	func_80005C5C_685C(&D_802CA8D0, 2, 1, 8, sp44 - 0x280, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, NULL);
+	func_80005C5C_685C(&skyBackDrop, 2, 1, 8, sp44, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, &D_80047748);
+	func_80005C5C_685C(&skyBackDrop, 2, 1, 8, sp44 - 0x280, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, NULL);
 }
 
 void func_80006C4C_784C(void) {
@@ -799,8 +799,8 @@ void LoadAndPlayLevels(void) {
 			D_80052A98[currentLevel - 1].score = D_80052B2C->unk30;
 			D_80052A98[currentLevel - 1].humansKilled = D_8004816A;
 			D_80052A98[currentLevel - 1].secondsElapsed = D_80052A90 / 1000U;
-			if (D_80047FA0 < currentLevel) {
-				D_80047FA0 = currentLevel;
+			if (levelsCompleted < currentLevel) {
+				levelsCompleted = currentLevel;
 			}
 #if defined(VERSION_EU)
 			if (currentLevel == LEVEL_AMERICA && (gameInfoFlags & 0x80) != 0) {
@@ -881,7 +881,7 @@ s32 func_8000726C_7E6C(u64 key) {
 void func_800072CC_7ECC(u64 arg0) {
 	if (arg0 == 0x41) {
 		if (currentLevel != LEVEL_COMET) {
-			D_80047F9C = 5;
+			warpPointNumber = 5;
 		}
 		gameInfoFlags |= 1;
 		D_80052A98[currentLevel - 1].score = D_80052B2C->unk30;
@@ -971,7 +971,7 @@ void func_80007570_8170(void)
 	s32 temp;
 	s32 i;
 	beaconsDeployed = 0;
-	D_80047F9C = 0;
+	warpPointNumber = 0;
 	currentShieldWallIndex = 0;
 	weaponSlots[0] = 2;
 	for (i = 1; i < 7; i++)
@@ -986,7 +986,7 @@ void func_80007570_8170(void)
 	missionCompleteSet = 0;
 	D_8004D150 = 0;
 	missionFailSet = 0;
-	D_80048030 = 0;
+	currentObjective = 0;
 	D_8004DC5C = 0;
 	temp = D_80048028 >> ((currentLevel * 3) + 0x1D);
 	if (temp & 1)
@@ -1009,16 +1009,16 @@ void func_80007570_8170(void)
 // US func_80007690_8290 (src: GUESS, high)
 // EU func_800076C8_82C8
 void IncrementObjective(void) {
-	D_80048030 = D_80048030 + 1;
-	osSyncPrintf("Increment objective %d\n", D_80048030);
+	currentObjective = currentObjective + 1;
+	osSyncPrintf("Increment objective %d\n", currentObjective);
 	QueueMessage(1);
 }
 
 // US func_800076D4_82D4
 void SetObjective(s32 arg0) {
 	osSyncPrintf("Set objective %d\n", arg0);
-	if (D_80048030 < arg0) {
-		D_80048030 = (u8) arg0;
+	if (currentObjective < arg0) {
+		currentObjective = (u8) arg0;
 		QueueMessage(1);
 	}
 }
@@ -1027,16 +1027,16 @@ void func_80007728_8328(u8 *arg0, s16 *arg1, s16 *arg2) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			*arg1 = D_80052B34->unk0;
-			*arg2 = D_80052B34->unk4;
+			*arg1 = D_80052B34->posnX;
+			*arg2 = D_80052B34->posnZ;
 			return;
 		case 0x9A:
-			*arg1 = vehicleInstances[arg0[1]].unk0;
-			*arg2 = vehicleInstances[arg0[1]].unk4;
+			*arg1 = vehicleInstances[arg0[1]].posnX;
+			*arg2 = vehicleInstances[arg0[1]].posnZ;
 			return;
 		case 0x9B:
-			*arg1 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].unk0;
-			*arg2 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].unk4;
+			*arg1 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].posnX;
+			*arg2 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].posnZ;
 			return;
 		case 0x99:
 			*arg1 = buildingInstances[arg0[1]].xCoord;
@@ -1448,7 +1448,7 @@ void guess_checkMissions(void) {
 						if (count == 0) {
 							switch (D_8004DC40) {
 							case -1:
-								osSyncPrintf("Daisy message %d will be played in %d seconds because", entry->unk4 + 1, entry->unk5);
+								osSyncPrintf("Daisy message %d will be played in %d seconds because", entry->dialogueIndex + 1, entry->delaySeconds);
 								pending = 1;
 								count = entry->unk3;
 								item = &D_8004D348[entry->unk2];
@@ -1468,11 +1468,11 @@ void guess_checkMissions(void) {
 										}
 									} while (count--);
 								}
-								D_8004DC40 = entry->unk5 * 0x1E;
+								D_8004DC40 = entry->delaySeconds * 0x1E;
 								continue;
 							case 0:
-								osSyncPrintf("Playing daisy message %d\n", entry->unk4 + 1);
-								PlayDialogue(entry->unk4);
+								osSyncPrintf("Playing daisy message %d\n", entry->dialogueIndex + 1);
+								PlayDialogue(entry->dialogueIndex);
 								D_8004D348[entry->unk2][8] = 0xB2;
 								D_8004DC40 = -1;
 								entry->unk0 = 0;

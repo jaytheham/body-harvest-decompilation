@@ -34,8 +34,8 @@ extern u8 D_8004773A;
 extern u8 D_80047743; // World fog red value
 extern u8 D_80047744; // World fog green value
 extern u8 D_80047745; // World fog blue value
-extern s16 D_80047948; // Current selected weapon slot?
-extern s16 D_8004794A;
+extern s16 weaponSelect; // Current selected weapon slot?
+extern s16 inventorySelect;
 extern u8 D_8004794C;
 extern s16 D_8004794E;
 extern s16 cameraViewYaw; // AI - cameraViewYaw: the direction the camera looks in, read by the terrain and object culls (measured) (US D_80047950) (src: TRACE, high)
@@ -58,21 +58,21 @@ extern s32 D_80047F8C;
 extern s32 currentLevel; // 80047f90
 extern s32 currentShieldWallIndex; // Current stage of level? (US D_80047F94) (src: GUESS, medium)
 extern s32 beaconsDeployed; // beacon states - how many save beacons have been deployed (US D_80047F98) (src: TRACE, high)
-extern s32 D_80047F9C; // WarpPointNumber
-extern s32 D_80047FA0; // stage of level
+extern s32 warpPointNumber; // WarpPointNumber
+extern s32 levelsCompleted; // stage of level
 extern u8 D_80047FA8[6]; /* save data bytes */
 extern u8 D_80047FAE;
 extern SaveSummary D_80047FB8[5];
 extern SaveSummary D_80048008;
 extern u8 D_80048025;
-extern s16 D_80048026; // alien artifacts
+extern s16 alienArtefacts; // alien artifacts
 extern s16 D_80048028;
 extern s32 D_8004802C;
-extern u8 D_80048030; // Current objective
+extern u8 currentObjective; // Current objective
 extern s32 showDemoText; // 0x80048034
 extern u8 D_80048038[];
 extern u8 D_8004813F;
-extern s16 D_80048140[]; // current ammo counts array
+extern s16 aAmmunition[]; // current ammo counts array
 extern s8 D_80048168; // numHumansEatenToSpawnMutant
 extern s16 D_8004816A; // numHumansKilled - Human Meter total
 extern s16 D_8004816C;
@@ -128,14 +128,14 @@ extern f32 D_8004DD08;
 extern s32 D_80050AD0;
 extern s32 D_80050AD4; // AI - the pause menu's chosen item, also used as the selected weapon slot (stored in AAA70.c and 173B60.c); 101840.c turns 3, 0xD and 0xC into modes 0, 0x10 and 8 (read from the code)
 extern BuildingInstance buildingInstances[0xFF]; // 0x80050AD8
-extern Unk800522C0 D_800522C0[0x20];
+extern Unk800522C0 doors[0x20];
 extern s32 D_80052540;
 extern s32 D_80052544;
 extern u32 buildingInteriorToLoadId; // 0x80052548
 extern s32 D_8005254C;
 extern s32 D_80052550;
 extern s16 D_80052554; // value seems generally used for bridges being animated in Greece (lowering or being destroyed)
-extern BuildingCollisionVolume D_80052560[];
+extern BuildingCollisionVolume bcPoints[];
 extern u8 D_80052A7C[];
 extern s32 D_80052A88;
 extern s32 D_80052A8C;
@@ -222,14 +222,14 @@ extern SoundNode *D_8006AAC8;
 extern ALCSeq *D_8006AB28;
 extern s32 D_8006AB38;
 extern s32 D_8006AB88;
-extern u8 D_8006AC10[0x1800]; // english comms strings
-extern u8 D_8006C410[0x40];
-extern u8 D_8006C450[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
-extern u16 *D_8006C550;
+extern u8 commsMessages[0x1800]; // english comms strings
+extern u8 commsSentenceInfo[0x40];
+extern u8 commsDialogueOffsets[0x100]; // english comms strings offsets (accessed as u16[] via dialogueOffsets)
+extern u16 *dialogueOffsets;
 extern u16 *D_8006C554;
-extern s16 D_8006C558;
-extern s8 D_8006C56D;
-extern s8 D_8006C56E;
+extern s16 talkyIndex;
+extern s8 wayPointX;
+extern s8 wayPointZ;
 extern u16 D_8006C6C4;
 extern u16 D_8006C6C6;
 extern u8 D_800481BC; // alienInstances[0].unk24

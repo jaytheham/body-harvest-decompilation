@@ -73,7 +73,7 @@ extern s32 D_800D7A5C;
 extern s32 D_800D7A60;
 extern FrontendStruct D_800D7A68;
 extern u8 D_800D7A84;
-extern EffectRgb D_800D7A86;
+extern EffectRgb newAmbientLight;
 extern u8 D_800D7A8D;
 extern FrontendLightingBuffer D_800D7A90;
 extern EffectRgb D_800D7B08;

@@ -122,35 +122,35 @@ void func_80070440_7F3F0(void)
 	s16 sp26;
 	func_8001599C_1659C();
 	new_var = D_8003E000_3EC00;
-	osSyncPrintf("WarpPointNumber = %d\n", D_80047F9C);
+	osSyncPrintf("WarpPointNumber = %d\n", warpPointNumber);
 	if (beaconsDeployed == 0 || currentLevel == LEVEL_COMET)
 	{
 		currentShieldWallIndex = 0;
 	}
 	else
 	{
-		currentShieldWallIndex = D_80047F9C - 1;
+		currentShieldWallIndex = warpPointNumber - 1;
 	}
-	if (D_80047F9C == 5)
+	if (warpPointNumber == 5)
 	{
-		currentShieldWallIndex = new_var[currentLevel - 1][D_80047F9C].unk4;
+		currentShieldWallIndex = new_var[currentLevel - 1][warpPointNumber].unk4;
 		weaponSlots[0] = 2;
 		sp26 = (weaponSlots[1] = 0);
 		var_a0 = (weaponSlots[2] = (weaponSlots[3] = (weaponSlots[4] = (weaponSlots[5] = sp26))));
 		weaponSlots[6] = var_a0;
 	}
 
-	spawnX = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk0 << 8;
-	spawnY = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk2 << 8;
-	temp_t5 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk6;
+	spawnX = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk0 << 8;
+	spawnY = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk2 << 8;
+	temp_t5 = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk6;
 	D_801493A0 = -0x6F;
 	D_80149398 = 0x6F;
 	D_801493A4 = -0x6F;
 	D_8014939C = 0x6F;
 	D_80052B2C = &D_80052AE8;
-	D_80259490[0].unk0 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk0;
-	D_80259490[0].unk2 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk2;
-	D_80259490[0].unk8 = temp_t5;
+	vehicleStartInfos[0].unk0 = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk0;
+	vehicleStartInfos[0].unk2 = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk2;
+	vehicleStartInfos[0].unk8 = temp_t5;
 	D_80052AD0 = 1;
 	D_80052A8C = 0;
 	D_80052B2C->unk30 = 0;
@@ -185,7 +185,7 @@ void func_80070440_7F3F0(void)
 	temp_f0 = 32767.0f;
 	D_80052AD8 = 0;
 	D_801493D4 = 0;
-	terrainHeightmap = (D_801FEA30_Row *)((u32)D_801FEA30 + ((0x100 << 8) | 0x100));
+	terrainHeightmap = (D_801FEA30_Row *)((u32)postData + ((0x100 << 8) | 0x100));
 	D_80152C90 = 0;
 	D_801493DC = 0;
 	D_801493CC = 0;
@@ -220,7 +220,7 @@ void func_80070440_7F3F0(void)
 	D_80047B70.unk0 = 0;
 	D_80047F80 = 0;
 	func_800A17EC_B079C();
-	func_800B41C8_C3178((u8)((spawnX >> 8) + 0x77), (u8)((spawnY >> 8) + 0x77), (u8 *)D_801FEA30, 0);
+	func_800B41C8_C3178((u8)((spawnX >> 8) + 0x77), (u8)((spawnY >> 8) + 0x77), (u8 *)postData, 0);
 	func_80076FCC_85F7C(spawnX, spawnY);
 	func_8007AA0C_899BC();
 	func_8011694C_1258FC();
@@ -228,14 +228,14 @@ void func_80070440_7F3F0(void)
 	func_800F3670_102620();
 	func_800EA434_F93E4();
 	func_80124BA8_133B58();
-	func_80139984_148934();
-	func_800E0134_EF0E4();
+	InitAmmunition();
+	InitSpecialEffects();
 	func_8009BAC0_AAA70();
 	func_8001A500_1B100(0);
 	func_800A5D3C_B4CEC();
 	func_80073A74_82A24();
 	func_800AE588_BD538();
-	if ((D_80047F9C == 5) && (currentLevel != LEVEL_COMET))
+	if ((warpPointNumber == 5) && (currentLevel != LEVEL_COMET))
 	{
 		func_800AF348_BE2F8(0x32);
 	}
@@ -275,7 +275,7 @@ void func_80070440_7F3F0(void)
 	D_80052B2C->unk1E = 0x71C;
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk0 = ((((((f32)coss(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unkC);
-	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->unk2));
+	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->posnY));
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk8 = ((((((f32)sins(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unk14);
 	cullDisabled = 0;
@@ -285,7 +285,7 @@ void func_80070440_7F3F0(void)
 	if (showDemoText == 1)
 	{
 		D_800313C8 = 2;
-		func_802D4CD0_18D7E0(0x13, 0);
+		RunGreeceMissionFunction(0x13, 0);
 	}
 	func_80013324_13F24();
 	if (beaconsDeployed != 0)
@@ -296,7 +296,7 @@ void func_80070440_7F3F0(void)
 		}
 		else
 		{
-			func_802D4CD0_18D7E0(0x10, 0);
+			RunGreeceMissionFunction(0x10, 0);
 			D_801493E0 = 0;
 		}
 	}
@@ -592,11 +592,11 @@ void DrawScene(void)
 
 	if (currentLevel == LEVEL_COMET)
 	{
-		func_802D4CD0_18D7E0(0x11, 0);
+		RunGreeceMissionFunction(0x11, 0);
 	}
 	if (currentLevel == LEVEL_AMERICA)
 	{
-		func_802D4CD0_18D7E0(0xE, 0);
+		RunGreeceMissionFunction(0xE, 0);
 	}
 
 	if (D_80052ACB == 2)
@@ -825,14 +825,14 @@ void func_80071F28_80ED8(void)
 	func_800A7C6C_B6C1C();
 	if (currentLevel == LEVEL_COMET)
 	{
-		func_802D4CD0_18D7E0(0x12, 0);
+		RunGreeceMissionFunction(0x12, 0);
 	}
 	func_80075AA4_84A54();
 	func_800A68CC_B587C();
 	UpdateWeaponSelection();
 	func_800BE5C0_CD570();
 	func_800BED30_CDCE0();
-	func_802D4CD0_18D7E0(0x45, 0);
+	RunGreeceMissionFunction(0x45, 0);
 }
 
 void func_800720B8_81068(void)
@@ -876,7 +876,7 @@ void doOutsideGameplayLoop(void)
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
-		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (D_8006C558 == (-1)))
+		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
 		{
 			currentControllerStates[0].button = 0;
 			currentControllerStates[0].stick_x = 0;
@@ -892,16 +892,16 @@ void doOutsideGameplayLoop(void)
 			ClearHeldButtons(0xDF3F, 1);
 		}
 		func_80070BFC_7FBAC();
-		func_800BC2F8_CB2A8(D_80052B34->unk0, D_80052B34->unk4);
+		func_800BC2F8_CB2A8(D_80052B34->posnX, D_80052B34->posnZ);
 		if (currentControllerStates[0].button & BUTTON_D_LEFT)
 		{
-			osSyncPrintf("Position %d, %d, %d\n", D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4);
+			osSyncPrintf("Position %d, %d, %d\n", D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ);
 		}
 		if (D_801493E6 != 0)
 		{
 			if (beaconsDeployed == 0)
 			{
-				func_802D4CD0_18D7E0(0x15, 0);
+				RunGreeceMissionFunction(0x15, 0);
 				D_801493E6 = 0;
 			}
 		}
@@ -1039,7 +1039,7 @@ void doOutsideGameplayLoop(void)
 				cullDisabled = 0;
 				D_8004DC60 = 0;
 			}
-			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
+			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->posnX, D_80052B34->posnZ);
 			SetCurrentShieldWallBounds();
 			GiveDelayedPowerUps();
 			func_80115A74_124A24();

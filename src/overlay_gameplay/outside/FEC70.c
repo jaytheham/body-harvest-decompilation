@@ -174,7 +174,7 @@ void func_800F0094_FF044(void) {
 		temp_a1 = D_80052B2C->unk3E;
 		temp_v1_2 = (temp_a0 >> 8) + 0x77;
 		temp_t0 = (temp_a1 >> 8) + 0x77;
-		func_800B4050_C3000((u8)temp_v1_2, (u8)temp_t0, (u8 *)D_801FEA30, 0);
+		func_800B4050_C3000((u8)temp_v1_2, (u8)temp_t0, (u8 *)postData, 0);
 	}
 	D_800476A2 = 1;
 	return;
@@ -236,10 +236,10 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 		break;
 
 	case 1:
-		D_80157586 = D_80052B34->unk0 >> 2;
-		D_80157588 = D_80052B34->unk2 >> 2;
+		D_80157586 = D_80052B34->posnX >> 2;
+		D_80157588 = D_80052B34->posnY >> 2;
 		D_80157588 += vehicleTypes[D_80052B34->typeIndex].height >> 3;
-		D_8015758A = D_80052B34->unk4 >> 2;
+		D_8015758A = D_80052B34->posnZ >> 2;
 		break;
 
 	case 2:
@@ -250,9 +250,9 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 		break;
 
 	case 3:
-		D_80157586 = vehicleInstances[entry->targetIndex].unk0 >> 2;
-		D_80157588 = vehicleInstances[entry->targetIndex].unk2 >> 2;
-		D_8015758A = vehicleInstances[entry->targetIndex].unk4 >> 2;
+		D_80157586 = vehicleInstances[entry->targetIndex].posnX >> 2;
+		D_80157588 = vehicleInstances[entry->targetIndex].posnY >> 2;
+		D_8015758A = vehicleInstances[entry->targetIndex].posnZ >> 2;
 		break;
 	}
 
@@ -307,12 +307,12 @@ s32 func_800F066C_FF61C(void) {
 		targetZ = savedTarget.z.stored;
 		break;
 	case 1:
-		savedTarget.x.stored = D_80052B34->unk0 >> 2;
-		targetY = D_80052B34->unk2;
+		savedTarget.x.stored = D_80052B34->posnX >> 2;
+		targetY = D_80052B34->posnY;
 		targetX = savedTarget.x.stored;
 		targetY >>= 2;
 		targetY += vehicleTypes[D_80052B34->typeIndex].height >> 3;
-		savedTarget.z.stored = D_80052B34->unk4 >> 2;
+		savedTarget.z.stored = D_80052B34->posnZ >> 2;
 		targetZ = savedTarget.z.stored;
 		break;
 	case 2: {
@@ -339,9 +339,9 @@ s32 func_800F066C_FF61C(void) {
 	case 3: {
 		VehicleInstance *vehicle = &vehicleInstances[entry->targetIndex];
 
-		targetX = vehicle->unk0 >> 2;
-		targetY = vehicle->unk2 >> 2;
-		targetZ = vehicle->unk4 >> 2;
+		targetX = vehicle->posnX >> 2;
+		targetY = vehicle->posnY >> 2;
+		targetZ = vehicle->posnZ >> 2;
 		break;
 	}
 	default:
@@ -509,7 +509,7 @@ s32 func_800F066C_FF61C(void) {
 		D_80157FCC = targetX = D_80157586;
 	}
 
-	func_800B4050_C3000((targetX >> 6) + 0x77, (targetZ >> 6) + 0x77, (u8 *)D_801FEA30, 0);
+	func_800B4050_C3000((targetX >> 6) + 0x77, (targetZ >> 6) + 0x77, (u8 *)postData, 0);
 	return finished;
 }
 
@@ -529,7 +529,7 @@ void func_800F1004_FFFB4(void) {
 	s16 z;
 
 	D_80157FD0--;
-	if ((D_80157FD0 == 0x32) && (D_80047F9C != 5)) {
+	if ((D_80157FD0 == 0x32) && (warpPointNumber != 5)) {
 		switch (currentLevel) {
 			case LEVEL_GREECE:
 				PlayDialogue(0xFF);
@@ -553,8 +553,8 @@ void func_800F1004_FFFB4(void) {
 
 	if (D_80157FD0 <= 0) {
 		alien = &alienInstances[D_80157F94];
-		z = alien->unk4 - 0x3E8;
-		func_800B0710_BF6C0(alien->unk0, z);
+		z = alien->posnZ - 0x3E8;
+		func_800B0710_BF6C0(alien->posnX, z);
 		DequeueCallback(func_800F1004_FFFB4);
 	}
 }
@@ -588,8 +588,8 @@ s32 func_800F1134_1000E4(void) {
 	func_80013468_14068(0x11);
 	D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 	D_80159DDF = func_80120634_12F5E4();
-	focusX = alienInstances[D_80157F94].unk0;
-	focusZ = alienInstances[D_80157F94].unk4;
+	focusX = alienInstances[D_80157F94].posnX;
+	focusZ = alienInstances[D_80157F94].posnZ;
 	if (currentLevel == LEVEL_AMERICA) {
 		x = buildingInstances[D_80159DDF].xCoord;
 		z = buildingInstances[D_80159DDF].zCoord;
@@ -655,9 +655,9 @@ s32 func_800F1134_1000E4(void) {
 			D_80157FA4->yCoord += D_80157F8E / 10;
 		}
 		y = D_80157FA4->yCoord;
-		func_800CD2E8_DC298(effectX0, y, effectZ0, (u8)D_80157FD2);
-		func_800CD2E8_DC298(effectX1, y, effectZ1, (u8)D_80157FD4);
-		func_800CD2E8_DC298(effectX2, y, effectZ2, (u8)D_80157FD6);
+		UpdateJetStreamEffect(effectX0, y, effectZ0, (u8)D_80157FD2);
+		UpdateJetStreamEffect(effectX1, y, effectZ1, (u8)D_80157FD4);
+		UpdateJetStreamEffect(effectX2, y, effectZ2, (u8)D_80157FD6);
 		if (D_80157F8E++ >= 0x60) {
 			D_80157F8E = 0;
 			D_80157F8C = D_80157F8C + 1;
@@ -681,9 +681,9 @@ s32 func_800F1134_1000E4(void) {
 			func_80135D44_144CF4(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].yCoord, buildingInstances[D_80159DDF].zCoord, 2.0f);
 		}
 		if (D_80157F8E < 0x64) {
-			func_800CD2E8_DC298(effectX0, y, effectZ0, (u8)D_80157FD2);
-			func_800CD2E8_DC298(effectX1, y, effectZ1, (u8)D_80157FD4);
-			func_800CD2E8_DC298(effectX2, y, effectZ2, (u8)D_80157FD6);
+			UpdateJetStreamEffect(effectX0, y, effectZ0, (u8)D_80157FD2);
+			UpdateJetStreamEffect(effectX1, y, effectZ1, (u8)D_80157FD4);
+			UpdateJetStreamEffect(effectX2, y, effectZ2, (u8)D_80157FD6);
 		}
 		if (D_80157F8E++ >= 0x6A) {
 			D_80157F8E = 0;
@@ -726,7 +726,7 @@ s32 func_800F1134_1000E4(void) {
 			color[0] = 0xFA;
 			color[1] = 0x64;
 			color[2] = 0x14;
-			func_800B99A8_C8958(&particlePosition.xy, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
+			CreateLandRingEffect(&particlePosition.xy, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
 		}
 		if (D_80157F8E == 0x30) {
 			func_800DF9C8_EE978(focusX, y, focusZ, 0x190, 0, &palette);
@@ -850,19 +850,19 @@ int func_800F1DDC_100D8C(void) {
 		if (currentLevel == LEVEL_GREECE) {
 			func_800FB44C_10A3FC(D_80052B34, -5296.0f);
 			func_800FB484_10A434(D_80052B34, -7936.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->unk0, D_80052B34->unk4));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
 		} else if (currentLevel == LEVEL_JAVA) {
 			func_800FB44C_10A3FC(D_80052B34, -256.0f);
 			func_800FB484_10A434(D_80052B34, 26624.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->unk0, D_80052B34->unk4));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
 		} else if (currentLevel == LEVEL_AMERICA) {
 			func_800FB44C_10A3FC(D_80052B34, -19712.0f);
 			func_800FB484_10A434(D_80052B34, 13312.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->unk0, D_80052B34->unk4));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
 		} else {
 			func_800FB44C_10A3FC(D_80052B34, 14336.0f);
 			func_800FB484_10A434(D_80052B34, 24576.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->unk0, D_80052B34->unk4));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
 		}
 
 		f12 = 0.0f;
@@ -910,9 +910,9 @@ int func_800F1DDC_100D8C(void) {
 		D_8015EA2C = f12;
 
 		if (currentLevel == LEVEL_AMERICA) {
-			D_80052B34->unkE = 0x4000;
+			D_80052B34->direction = 0x4000;
 		} else {
-			D_80052B34->unkE = -0x8000;
+			D_80052B34->direction = -0x8000;
 		}
 
 		func_800FB44C_10A3FC(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);
@@ -961,9 +961,9 @@ int func_800F1DDC_100D8C(void) {
 			D_80157FE4_Write = speed;
 		}
 
-		func_800CD2E8_DC298(p3X, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), p3Z, D_80157F9E);
-		func_800CD2E8_DC298(maxX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), maxZ, D_80157F9F);
-		func_800CD2E8_DC298(minX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), minZ, D_80157FA0);
+		UpdateJetStreamEffect(p3X, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), p3Z, D_80157F9E);
+		UpdateJetStreamEffect(maxX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), maxZ, D_80157F9F);
+		UpdateJetStreamEffect(minX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), minZ, D_80157FA0);
 
 		if (D_80157F8E++ >= 0x79) {
 			D_80157F8E = 0;
@@ -1000,7 +1000,7 @@ int func_800F1DDC_100D8C(void) {
 		func_800EC484_FB434(D_80052B34, currentControllerStates);
 		func_800EB0C8_FA078(D_80052B34);
 
-		temp = func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4) >> 8;
+		temp = func_800B84D0_C7480(D_80052B34->posnX, D_80052B34->posnZ) >> 8;
 		if (D_80157F8E < 0x17) {
 			func_800FB468_10A418(D_80052B34, ((f32)temp + 44.0f) - ((f32)(D_80157F8E * 2)));
 		} else {
