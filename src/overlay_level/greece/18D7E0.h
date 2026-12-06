@@ -2,7 +2,7 @@
 #define GREECE_18D7E0_H
 
 /* Functions defined in the greece level overlay (18D7E0.c). */
-void func_802D4CD0_18D7E0(s32, s32);
+void RunGreeceMissionFunction(s32, s32);
 void func_802D4ECC_18D9DC(void);
 void ExecuteAirportTraining(void);
 void ExecutePollsturaHouseFires(void);

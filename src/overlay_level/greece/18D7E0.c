@@ -492,7 +492,8 @@ u8 D_802DE280_196D90[] = {
 Unk800311A0 D_802DE2C0_196DD0 = {0, 0x1E, 0x50};
 
 // AI - Mission dispatcher routing commands to handlers
-void func_802D4CD0_18D7E0(s32 arg0, s32 arg1) {
+// US func_802D4CD0_18D7E0 (src: GUESS, high)
+void RunGreeceMissionFunction(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 
 	if (arg0 < 0x14) {

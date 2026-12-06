@@ -884,7 +884,8 @@ Unk802E71B8 D_802E7A10_32BB60 = { 0xFFF3FFA5, 0x005F };
 Unk802E71B8 D_802E7A18_32BB68 = { 0xFFF8FFA5, 0x005F };
 Unk802E71B8 D_802E7A20_32BB70 = { 0xFFF3FFA5, 0x005F };
 
-void func_802D4CD0_318E20(s32 arg0, s32 arg1) {
+// US func_802D4CD0_318E20 (src: GUESS, high)
+void RunCometMissionFunction(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 	if (arg0 < 0x14) {
 		D_802E4E84_328FD4[arg0]();

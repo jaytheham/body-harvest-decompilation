@@ -764,7 +764,7 @@ func_8008FE98_60348 = 0x80090658; // type:func rom:0x60B08
 func_80090648_60AF8 = 0x80090E08; // type:func rom:0x612B8
 // overlay_level/greece (shared from src/overlay_level/greece/18D7E0.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
-func_802D4CD0_18D7E0 = 0x802D4D10; // type:func rom:0x18E340
+RunGreeceMissionFunction = 0x802D4D10; // type:func rom:0x18E340
 func_802D4E28_18D938 = 0x802D4E68; // type:func rom:0x18E498
 func_802D4ECC_18D9DC = 0x802D4F0C; // type:func rom:0x18E53C
 func_802D4F50_18DA60 = 0x802D4F90; // type:func rom:0x18E5C0
@@ -830,7 +830,7 @@ func_802DCA6C_19557C = 0x802DCAAC; // type:func rom:0x1960DC
 OnDeathHandlerCrabBoss = 0x802DCB1C; // type:func rom:0x19614C
 // overlay_level/java (shared from src/overlay_level/java/1ED9E0.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
-func_802D4CD0_1ED9E0 = 0x802D4D10; // type:func rom:0x1EE540
+RunJavaMissionFunction = 0x802D4D10; // type:func rom:0x1EE540
 func_802D4DB0_1EDAC0 = 0x802D4DF0; // type:func rom:0x1EE620
 func_802D4E34_1EDB44 = 0x802D4E74; // type:func rom:0x1EE6A4
 func_802D4E6C_1EDB7C = 0x802D4EAC; // type:func rom:0x1EE6DC
@@ -933,7 +933,7 @@ func_802DFF90_1F8CA0 = 0x802DFFD0; // type:func rom:0x1F9800
 func_802E01A0_1F8EB0 = 0x802E01E0; // type:func rom:0x1F9A10
 // overlay_level/america (shared from src/overlay_level/america/254410.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
-func_802D4CD0_254410 = 0x802D4D10; // type:func rom:0x254F70
+RunAmericaMissionFunction = 0x802D4D10; // type:func rom:0x254F70
 func_802D4DD4_254514 = 0x802D4E14; // type:func rom:0x255074
 func_802D4E70_2545B0 = 0x802D4EB0; // type:func rom:0x255110
 func_802D4FBC_2546FC = 0x802D4FFC; // type:func rom:0x25525C
@@ -1009,7 +1009,7 @@ func_802DEE40_25E580 = 0x802DEE80; // type:func rom:0x25F0E0
 func_802DEED4_25E614 = 0x802DEF14; // type:func rom:0x25F174
 // overlay_level/comet (shared from src/overlay_level/comet/318E20.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
-func_802D4CD0_318E20 = 0x802D4D10; // type:func rom:0x319980
+RunCometMissionFunction = 0x802D4D10; // type:func rom:0x319980
 func_802D4DA8_318EF8 = 0x802D4DE8; // type:func rom:0x319A58
 func_802D4EE4_319034 = 0x802D4F24; // type:func rom:0x319B94
 func_802D4F4C_31909C = 0x802D4F8C; // type:func rom:0x319BFC
@@ -1133,7 +1133,7 @@ func_802E4ACC_328C1C = 0x802E4B0C; // type:func rom:0x32977C
 func_802E4CB4_328E04 = 0x802E4CF4; // type:func rom:0x329964
 // overlay_level/siberia (shared from src/overlay_level/siberia/2B7100.c): NTSC function names at their PAL addresses
 // (the PAL level is 0x40 after the NTSC one in memory and 0xB60 in the ROM).
-func_802D4CD0_2B7100 = 0x802D4D10; // type:func rom:0x2B7C60
+RunSiberiaMissionFunction = 0x802D4D10; // type:func rom:0x2B7C60
 func_802D4DCC_2B71FC = 0x802D4E0C; // type:func rom:0x2B7D5C
 func_802D4F1C_2B734C = 0x802D4F5C; // type:func rom:0x2B7EAC
 func_802D5058_2B7488 = 0x802D5098; // type:func rom:0x2B7FE8

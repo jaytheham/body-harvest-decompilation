@@ -2,7 +2,7 @@
 #define SIBERIA_2B7100_H
 
 /* Functions defined in the siberia level overlay (2B7100.c). */
-void func_802D4CD0_2B7100(s32 arg0, s32 arg1);
+void RunSiberiaMissionFunction(s32 arg0, s32 arg1);
 void func_802D4DCC_2B71FC(void);
 void func_802D4F1C_2B734C(void);
 void func_802D5754_2B7B84(void);

@@ -657,7 +657,8 @@ Unk8014DD50 D_802E2778_2C4BA8 = { 0x0000, 0x0000, 0x0000, 0xF060, 0x0000, 0x0000
 Unk8014DD50 *D_802E2788_2C4BB8[1] = { &D_802E2768_2C4B98 };
 
 // Siberia mission dispatcher
-void func_802D4CD0_2B7100(s32 arg0, s32 arg1) {
+// US func_802D4CD0_2B7100 (src: GUESS, high)
+void RunSiberiaMissionFunction(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 	if (arg0 < 0x14) {
 		siberiaMissionFuncTable[arg0](); // funcs listed in level overlay table at D_802E0DF0

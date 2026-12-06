@@ -763,7 +763,8 @@ s16 D_802E0CE4_260424[2] = { 0x00F0, 0x0000 };
 s16 D_802E0CE8_260428[4] = { 0x0000, 0x0000, 0x0000, 0x0000 };
 
 // America mission/cutscene dispatcher
-void func_802D4CD0_254410(s32 arg0, s32 arg1) {
+// US func_802D4CD0_254410 (src: GUESS, medium)
+void RunAmericaMissionFunction(s32 arg0, s32 arg1) {
 	if (arg0 < 0x14) {
 		americaMissionFuncTable[arg0](arg0); // funcs listed in table at start of America overlay
 	} else {
@@ -800,7 +801,7 @@ void func_802D4DD4_254514(void) {
 	vehicleInstances[81].flags = (u16)(vehicleInstances[81].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	vehicleInstances[82].flags = (u16)(vehicleInstances[82].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	if (func_8000726C_7E6C(0x26) != 0) {
-		func_802D4CD0_254410(0x13, 0);
+		RunAmericaMissionFunction(0x13, 0);
 	}
 }
 

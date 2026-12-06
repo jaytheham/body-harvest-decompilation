@@ -285,7 +285,7 @@ void func_80070440_7F3F0(void)
 	if (showDemoText == 1)
 	{
 		D_800313C8 = 2;
-		func_802D4CD0_18D7E0(0x13, 0);
+		RunGreeceMissionFunction(0x13, 0);
 	}
 	func_80013324_13F24();
 	if (beaconsDeployed != 0)
@@ -296,7 +296,7 @@ void func_80070440_7F3F0(void)
 		}
 		else
 		{
-			func_802D4CD0_18D7E0(0x10, 0);
+			RunGreeceMissionFunction(0x10, 0);
 			D_801493E0 = 0;
 		}
 	}
@@ -592,11 +592,11 @@ void DrawScene(void)
 
 	if (currentLevel == LEVEL_COMET)
 	{
-		func_802D4CD0_18D7E0(0x11, 0);
+		RunGreeceMissionFunction(0x11, 0);
 	}
 	if (currentLevel == LEVEL_AMERICA)
 	{
-		func_802D4CD0_18D7E0(0xE, 0);
+		RunGreeceMissionFunction(0xE, 0);
 	}
 
 	if (D_80052ACB == 2)
@@ -825,14 +825,14 @@ void func_80071F28_80ED8(void)
 	func_800A7C6C_B6C1C();
 	if (currentLevel == LEVEL_COMET)
 	{
-		func_802D4CD0_18D7E0(0x12, 0);
+		RunGreeceMissionFunction(0x12, 0);
 	}
 	func_80075AA4_84A54();
 	func_800A68CC_B587C();
 	UpdateWeaponSelection();
 	func_800BE5C0_CD570();
 	func_800BED30_CDCE0();
-	func_802D4CD0_18D7E0(0x45, 0);
+	RunGreeceMissionFunction(0x45, 0);
 }
 
 void func_800720B8_81068(void)
@@ -901,7 +901,7 @@ void doOutsideGameplayLoop(void)
 		{
 			if (beaconsDeployed == 0)
 			{
-				func_802D4CD0_18D7E0(0x15, 0);
+				RunGreeceMissionFunction(0x15, 0);
 				D_801493E6 = 0;
 			}
 		}

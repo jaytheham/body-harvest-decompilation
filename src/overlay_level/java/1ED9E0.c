@@ -79,7 +79,8 @@ s32 D_802E0568_1F9278 = 0x45284827;
 void KillLavaPools(void);
 
 // AI - Mission id dispatcher: calls D_802E04A4_1F91B4[arg0] for ids < 0x14, else the 0x14/0x15 cutscene and 0x44/0x45 cases.
-void func_802D4CD0_1ED9E0(s32 arg0, s32 arg1) {
+// US func_802D4CD0_1ED9E0 (src: GUESS, high)
+void RunJavaMissionFunction(s32 arg0, s32 arg1) {
 	arg1 = arg0;
 
 	if (arg0 < 0x14) {
@@ -139,7 +140,7 @@ void func_802D4E6C_1EDB7C(void) {
 			D_802D4AD0[var_v1] = skyBackDropCMAP[var_v1];
 		}
 	} else {
-		func_802D4CD0_1ED9E0(0xC, 0);
+		RunJavaMissionFunction(0xC, 0);
 	}
 	buildingInstances[38].statusFlags |= 0x10000;
 	if (func_8000726C_7E6C((u64) 0x11) != 0) {

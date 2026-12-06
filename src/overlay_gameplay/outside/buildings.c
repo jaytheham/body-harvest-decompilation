@@ -1824,7 +1824,7 @@ void func_8011A604_1295B4(void) {
 	// logic for triggering Atlantis raising?
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C((u64) 0x1A) != 0) && (func_8000726C_7E6C((u64) 0x19) != 0) &&
 		(func_8000726C_7E6C((u64) 0x17) == 0)) {
-		func_802D4CD0_18D7E0(0x16, 0); // send case 0x16 to mission/cutscene dispatcher - Atlantis raising cutscene
+		RunGreeceMissionFunction(0x16, 0); // send case 0x16 to mission/cutscene dispatcher - Atlantis raising cutscene
 		func_800072CC_7ECC((u64) 0x17);
 	}
 
