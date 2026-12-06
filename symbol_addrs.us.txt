@@ -4,7 +4,7 @@ currentLevel = 0x80047F90;
 showDemoText = 0x80048034;
 currentControllerStates = 0x80047588;
 previousControllerButtonStates = 0x800475E0; // size:0x8
-weaponSlots_storage = 0x80048138;
+weaponSlots = 0x80048138;
 alienInstances = 0x80048198; // size:0x4FB0
 
 D_8004D1B2 = 0x8004D1B2;
@@ -1415,16 +1415,16 @@ cometFadeStep = 0x802E7C40; // (US D_802E7C40)
 // core BSS (were absolute in undefined_syms.us.txt)
 D_800475A0 = 0x800475A0;
 D_80047718 = 0x80047718;
-D_8004DC48_storage = 0x8004DC48;
-D_8004DC50_storage = 0x8004DC50;
-D_8005BB50_storage = 0x8005BB50;
-D_8005BF58_storage = 0x8005BF58;
-D_8005C760_storage = 0x8005C760;
-D_8005CF68_storage = 0x8005CF68;
-D_80064F70_storage = 0x80064F70;
-D_80065F78_storage = 0x80065F78;
-D_80066780_storage = 0x80066780;
-D_80068328_storage = 0x80068328;
+D_8004DC48 = 0x8004DC48;
+D_8004DC50 = 0x8004DC50;
+D_8005BB50 = 0x8005BB50;
+D_8005BF58 = 0x8005BF58;
+D_8005C760 = 0x8005C760;
+D_8005CF68 = 0x8005CF68;
+D_80064F70 = 0x80064F70;
+D_80065F78 = 0x80065F78;
+D_80066780 = 0x80066780;
+D_80068328 = 0x80068328;
 D_8006C6CA = 0x8006C6CA;
 
 // core BSS used by C or undefined_syms but not referenced from asm
@@ -1507,12 +1507,12 @@ D_80052B50 = 0x80052B50;
 D_80052B58 = 0x80052B58;
 
 // overlay_gameplay_outside BSS (were absolute in undefined_syms.us.txt)
-D_80153BB8_storage = 0x80153BB8;
+D_80153BB8 = 0x80153BB8;
 
 // overlay_gameplay_outside BSS used by C or undefined_syms but not referenced from asm
 
 // overlay_gameplay_inside BSS (were absolute in undefined_syms.us.txt)
-D_800E6468_storage = 0x800E6468;
+D_800E6468 = 0x800E6468;
 
 // overlay_gameplay_frontend BSS (were absolute in undefined_syms.us.txt)
 interfaceItems = 0x800D6DC0;

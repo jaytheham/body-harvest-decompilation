@@ -15,7 +15,6 @@ void func_80071E88_80E38(Unk80052B2C *arg0);
 void func_80071F28_80ED8(void);
 void doOutsideGameplayLoop(void);
 
-extern u8 D_80047F97;
 extern s32 D_80149384;
 extern s32 D_80149388;
 extern s32 D_8014938C;

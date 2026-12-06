@@ -234,10 +234,10 @@ void CheatToggleWobblingBuildings() {
 // EU func_800737EC_832CC
 void CheatToggleShield(void) {
 	if (!(D_80052B34->flags & VEHICLE_FLAG_SHIELDED)) {
-		func_800E5CF4_F4CA4(2, D_80149441);
+		func_800E5CF4_F4CA4(2, (u8)D_80149440);
 		return;
 	}
-	func_800E5E3C_F4DEC(2, D_80149441);
+	func_800E5E3C_F4DEC(2, (u8)D_80149440);
 }
 
 // Cheat Bleed - Deal 0x7FFF damage to player vehicle

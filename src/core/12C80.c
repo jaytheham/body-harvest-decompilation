@@ -872,9 +872,9 @@ void func_80012A74_13674(void)
 	}
 
 	alHeapInit(&D_8006AB98, D_80165710, sizeof(D_80165710));
-	D_8006AB4C = D_8006AB48 = alHeapDBAlloc(0, 0, &D_8006AB98, 1, (audioBankControlRomEnd - audioBankControlRomStart));
-	ReadAudioRomData(audioBankControlRomStart, D_8006AB48, (audioBankControlRomEnd - audioBankControlRomStart));
-	alBnkfNew(D_8006AB48, audioSamplesRomStart);
+	D_8006AB4C = D_8006AB48 = alHeapDBAlloc(0, 0, &D_8006AB98, 1, (_audio_bank_controlSegmentRomEnd - _audio_bank_controlSegmentRomStart));
+	ReadAudioRomData(_audio_bank_controlSegmentRomStart, D_8006AB48, (_audio_bank_controlSegmentRomEnd - _audio_bank_controlSegmentRomStart));
+	alBnkfNew(D_8006AB48, _audio_samplesSegmentRomStart);
 	D_8006AB8C = D_8006AB48->bankArray[0];
 	D_8006AB90 = D_8006AB48->bankArray[1];
 	synConfig.maxVVoices = 0x50;
@@ -913,7 +913,7 @@ void func_80012A74_13674(void)
 	D_8006AA80 = D_8006AA84 = 0;
 	func_80012080_12C80(-1);
 
-	seqRom = audioSequencesRomStart;
+	seqRom = _audio_sequencesSegmentRomStart;
 	D_8006AB3C = alHeapDBAlloc(0, 0, &D_8006AB98, 1, 4);
 	ReadAudioRomData(seqRom, D_8006AB3C, 8);
 	{

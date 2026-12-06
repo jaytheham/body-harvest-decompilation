@@ -5,7 +5,7 @@ extern u8 _overlay_gameplay_frontendSegmentStart[];
 extern u8 _overlay_gameplay_frontendSegmentRomStart[];
 extern u8 _overlay_gameplay_frontendSegmentRomEnd[];
 
-extern InterfaceItem D_800909B0[42];
+extern InterfaceItem D_800909B0_60E60[42];
 extern s32 D_80094900_64DB0;
 extern u8 *D_800AED70;
 extern u8 D_800D7970;

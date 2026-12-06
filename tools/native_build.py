@@ -384,6 +384,8 @@ def build(args):
     # Symbols that an object or undefined_syms.<version>.txt defines must not be pinned by
     # splat's auto assignments.
     undefined_auto = f'{paths["build"]}/{Path(paths["undefined_auto"]).name}'
+    # Definitions that the original linked as common symbols (common_symbols.txt).
+    run([sys.executable, "tools/common_symbols.py", "common_symbols.txt", paths["ld"]], quiet=args.quiet)
     run([sys.executable, "tools/filter_undefined_syms.py", paths["undefined_auto"], paths["ld"], undefined_auto,
          paths["undefined"]],
         quiet=args.quiet)
@@ -405,9 +407,11 @@ def build(args):
     rom = build_dir / f"bh.{args.version}.z64"
     shutil.copyfile(build_dir / f"bh.{args.version}.bin", rom)
     marker.write_text(config)
+    # The header CRC is recomputed for every build, so a build of changed code boots. For the
+    # original code it is the CRC the ROM already has.
+    run([sys.executable, "tools/n64crc.py", rom], quiet=True)
     if args.non_matching:
-        run([sys.executable, "tools/n64crc.py", rom])
-        print("Skipping SHA1 check (NON_MATCHING); CRC updated.")
+        print("Skipping SHA1 check (NON_MATCHING).")
     else:
         expected = (ROOT / f"bh.{args.version}.sha1").read_text().split()[0].lower()
         actual = hashlib.sha1(rom.read_bytes()).hexdigest()

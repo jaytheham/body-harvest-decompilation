@@ -17,9 +17,6 @@ extern s32 D_800E65AC;
 extern s32 D_800E65B8;
 extern s16 D_800E6A74;
 extern VehicleInstance D_800E6A78;
-extern s16 D_800E6A86;
-extern f32 D_800E6AC4;
-extern f32 D_800E6ACC;
 extern f32 D_800E7350[4][4];
 // AI - Alias of D_800E65E8 (same interior layout record), used by the interior camera code
 extern InteriorRoomData* D_800E7394;

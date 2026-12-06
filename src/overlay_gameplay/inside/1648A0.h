@@ -89,7 +89,6 @@ extern s32 D_800E6A34;
 extern f32 D_800E6A38;
 extern Unk8007CAA8_6A40 D_800E6A40;
 extern s32 D_800E6A64;
-extern s16 D_800E6A66;
 extern s32 D_800E6A68;
 extern s32 D_800E6A6C;
 extern s32 D_800E6A70;

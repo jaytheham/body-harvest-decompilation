@@ -1718,7 +1718,7 @@ void func_8009811C_A70CC(void)
       func_80095D4C_A4CFC(D_80052B34->unk0, D_80052B34->unk4, markerBrightness, markerBrightness, markerBrightness);
       if (mapFlags & 0x20)
       {
-        func_80095D4C_A4CFC(D_8014ED06, D_8014ED0A, markerBrightness, 0, markerBrightness);
+        func_80095D4C_A4CFC(D_8014ED06, (s16)D_8014ED08, markerBrightness, 0, markerBrightness);
       }
     }
     if (framesRemaining < 0x32)
@@ -2042,7 +2042,7 @@ void func_8009811C_A70CC(void)
   }
   else
   {
-    func_80011D6C_1296C(D_80047F93);
+    func_80011D6C_1296C((u8)currentLevel);
   }
   BeginDisplayList();
   D_80052ACC = 0;

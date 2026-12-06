@@ -25,7 +25,6 @@ extern u8 D_8013D894_14C844; // Beacon warp destination
 extern PowerupItem powerupItems[0x10]; // pool with 16 slots for pickup items like big/small hearts and alpha 1 ammo (US D_8014F6D0) (src: GUESS, high)
 extern s32 D_8014F7F4;
 extern Unk80052B40 D_8014F7F8;
-extern s16 D_8014F7FA;
 extern u8 D_8014F7FE;
 extern s32 D_8014F810;
 extern LevelBeaconData D_8013D898_14C848;

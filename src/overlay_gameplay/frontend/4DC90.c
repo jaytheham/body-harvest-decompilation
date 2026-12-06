@@ -1272,7 +1272,7 @@ void func_80080B80_51030(s32 *arg0, s16 *arg1, s16 *arg2, s32 *arg3) {
 		D_800DE070[0].unk8 = ((-sinX * cosY) >> 15) * 2;
 		D_800DE070[0].unk18 = ((cosXSinZ + 0) + ((sinXCosZ * sinY) >> 15)) * 2;
 		if (sinXCosZ * cosXSinZ * 0) {}
-		D_800DE098 = (cosXCosZ - (((sinZSinX + 0) * sinY) >> 15)) * 2;
+		D_800DE070[1].unk8 = (cosXCosZ - (((sinZSinX + 0) * sinY) >> 15)) * 2;
 	} else {
 		D_800DE070[0].unk0 = 0x10000;
 		D_800DE070[0].unk10 = 0;

@@ -38,52 +38,18 @@ zBufferPhysical = D_803DA800 - 0x80000000;
 coreBssSizeForOri = _coreSegmentBssSize - ((_coreSegmentBssSize & 0x8000) << 1);
 
 /* ---------------------------------------------------------------------------
- * Names for linker-generated segment symbols. They already move with the
- * layout; they stay until the code that uses them is written with the
- * segment symbols directly.
+ * Names for addresses the layout defines. They move with it.
  * ------------------------------------------------------------------------- */
 
+/* The entry point of whichever gameplay overlay is loaded (frontend, outside or inside). */
 func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x80070270 */
-D_8008DDF0 = _overlay_gameplay_insideSegmentTextEnd; /* 0x8008DDF0 */
-D_800909B0 = _overlay_gameplay_frontendSegmentTextEnd; /* 0x800909B0 */
-D_800E1D70 = _overlay_gameplay_frontendSegmentBssEnd; /* 0x800E1D70 */
-D_800FCF50 = _overlay_gameplay_insideSegmentBssEnd; /* end of the inside overlay BSS */
+/* The SDK name for the end of rspboot, where the graphics microcode starts. */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DEE0 */
 
-/* Regional loader asset banks. */
-hudIconsRomStart = _hud_iconsSegmentRomStart;
-greeceInsideLayoutsRomStart = _greece_inside_layoutsSegmentRomStart;
-introModelsRomStart = _intro_modelsSegmentRomStart;
-detailedAdamModelRomStart = _detailed_adam_modelSegmentRomStart;
-generalGameplayModelsRomStart = _general_gameplay_modelsSegmentRomStart;
-itemModelsRomStart = _item_modelsSegmentRomStart;
-greeceModelsRomStart = _greece_modelsSegmentRomStart;
-miscInteriorModelsRomStart = _misc_interior_modelsSegmentRomStart;
-greeceInteriorModelsRomStart = _greece_interior_modelsSegmentRomStart;
-animationDataRomStart = _animation_dataSegmentRomStart;
-audioBankControlRomStart = _audio_bank_controlSegmentRomStart;
-audioSamplesRomStart = _audio_samplesSegmentRomStart;
-audioSequencesRomStart = _audio_sequencesSegmentRomStart;
-audioBankControlRomEnd = _audio_bank_controlSegmentRomEnd;
-javaModelsRomStart = _java_modelsSegmentRomStart;
-americaModelsRomStart = _america_modelsSegmentRomStart;
-siberiaModelsRomStart = _siberia_modelsSegmentRomStart;
-cometModelsRomStart = _comet_modelsSegmentRomStart;
-bossModelsRomStart = _boss_modelsSegmentRomStart;
-greeceInteriorTexturesRomStart = _greece_interior_texturesSegmentRomStart;
-javaInteriorModelsRomStart = _java_interior_modelsSegmentRomStart;
-javaInteriorTexturesRomStart = _java_interior_texturesSegmentRomStart;
-americaInteriorModelsRomStart = _america_interior_modelsSegmentRomStart;
-americaInteriorTexturesRomStart = _america_interior_texturesSegmentRomStart;
-siberiaInteriorModelsRomStart = _siberia_interior_modelsSegmentRomStart;
-siberiaInteriorTexturesRomStart = _siberia_interior_texturesSegmentRomStart;
-/* The loader skips the first 12 bytes of the Comet interior model bank. */
-cometInteriorModelsRomStart = _comet_interior_modelsSegmentRomStart;
-cometInteriorTexturesRomStart = _comet_interior_texturesSegmentRomStart;
 
 /* Segment 3 addresses consumed by the animation DMA and graphics code. */
-cutsceneCameraRecordsSegAddr = 0x03000000 + (_cutscene_camera_recordsSegmentRomStart - animationDataRomStart);
-dialoguePortraitsSegAddr = 0x03000000 + (_dialogue_portraitsSegmentRomStart - animationDataRomStart);
+cutsceneCameraRecordsSegAddr = 0x03000000 + (_cutscene_camera_recordsSegmentRomStart - _animation_dataSegmentRomStart);
+dialoguePortraitsSegAddr = 0x03000000 + (_dialogue_portraitsSegmentRomStart - _animation_dataSegmentRomStart);
 
 /* ---------------------------------------------------------------------------
  * Variables at fixed offsets in a level's data area, which the level loads
@@ -135,26 +101,6 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
 
 /* BSS symbols inside a larger generated label: the gap labels one variable
  * where C has several. They go when the gap is split at these addresses. */
-
-/* ---------------------------------------------------------------------------
- * Tentative C definitions that C needs for codegen. IDO would make them common
- * symbols, which the linker places elsewhere, so their storage is a gap label
- * and the C name is an alias of it (see docs/shiftable-builds.md).
- * ------------------------------------------------------------------------- */
-
-D_8004DC48 = D_8004DC48_storage; /* 0x8004DC48, core BSS */
-D_8004DC50 = D_8004DC50_storage; /* 0x8004DC50, core BSS */
-weaponSlots = weaponSlots_storage; /* 0x80048138 */
-D_8005BB50 = D_8005BB50_storage; /* 0x8005BB50, core BSS */
-D_8005BF58 = D_8005BF58_storage; /* 0x8005BF58, core BSS */
-D_8005C760 = D_8005C760_storage; /* 0x8005C760, core BSS */
-D_8005CF68 = D_8005CF68_storage; /* 0x8005CF68, core BSS */
-D_80064F70 = D_80064F70_storage; /* 0x80064F70, core BSS */
-D_80065F78 = D_80065F78_storage; /* 0x80065F78, core BSS */
-D_80066780 = D_80066780_storage; /* 0x80066780, core BSS */
-D_80068328 = D_80068328_storage; /* 0x80068328, core BSS */
-D_800E6468 = D_800E6468_storage; /* 0x800E6468 */
-D_80153BB8 = D_80153BB8_storage; /* 0x80153BB8 */
 
 /* ---------------------------------------------------------------------------
  * libultra globals referenced by the prebuilt libultra_rom objects and the
@@ -234,6 +180,7 @@ D_80140CF8_Reset = D_80140CF8_14FCA8;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80140CFC_Decrement = D_80140CFC_14FCAC;
 D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
+D_801575CC_Turn = D_801575CC; /* F9230.c: used before it is defined, see there */
 D_802E7C38_R = D_802E7C38;
 D_802E7C44_Write = D_802E7C44;
 
@@ -249,141 +196,46 @@ D_801409F0_Shift = D_801409F0_14F9A0;
 D_801409F0_Next = D_801409F0_14F9A0;
 
 /* ---------------------------------------------------------------------------
- * Views inside variables that commons.c defines: names C or data asm use for a
- * field or element. They move with the variable; replace a use with the member
- * or element to drop its line.
+ * Second names for a field, element or part of a variable, kept because
+ * writing the access with the variable's own name changes IDO's code in the
+ * files named (it then shares or reuses the variable's address). They move with
+ * the variable. Each needs the original access pattern found (permuter work),
+ * like the read/write aliases above.
  * ------------------------------------------------------------------------- */
+
+/* 1050.c */
 D_800431C8 = saveFileBuffer + 0x8;
 D_80043243 = saveFileBuffer + 0x83;
-D_8004758A = currentControllerStates + 0x2;
 D_800476C8_words = D_800476C8;
 D_800476F0 = D_800476C8 + 0x28;
-D_80047710 = D_80047708 + 0x8;
-D_80047712 = D_80047708 + 0xA;
-D_80047714 = D_80047708 + 0xC;
-D_80047716 = D_80047708 + 0xE;
-D_80047718 = D_80047708 + 0x10;
-D_8004771A = D_80047708 + 0x12;
-D_8004771C = D_80047708 + 0x14;
-D_8004771E = D_80047708 + 0x16;
-D_80047720 = D_80047708 + 0x18;
-D_80047722 = D_80047708 + 0x1A;
-D_80047724 = D_80047708 + 0x1C;
-D_80047726 = D_80047708 + 0x1E;
-D_80047F93 = currentLevel + 0x3;
-D_80047F97 = currentShieldWallIndex + 0x3;
-D_80047FAE_NameEnd = D_80047FAE;
-D_800481BD = alienInstances + 0x25;
-D_8004D350 = D_8004D348 + 0x8;
+/* 53F0.c (EnqueueCallback) */
 D_8004DC74 = callbackFunctions + 0xC;
-D_8004E798 = vehicleInstances + 0xAC8;
-D_8004F374 = vehicleInstances + 0x16A4;
+/* 318E20.c, a word read across two halfword fields */
 D_80051458 = buildingInstances + 0x980;
 D_800521F0 = buildingInstances + 0x1718;
-D_80052542 = D_80052540 + 0x2;
-D_80052543 = D_80052540 + 0x3;
-D_80052546 = D_80052544 + 0x2;
-D_80052547 = D_80052544 + 0x3;
-D_80052A8E = D_80052A8C + 0x2;
-D_80052B18 = D_80052AE8 + 0x30;
-D_80052B1C = D_80052AE8 + 0x34;
-D_80052B20 = D_80052AE8 + 0x38;
+/* 108BF0.c */
 D_80052B34_Read = D_80052B34;
+D_801593EC_Write = D_801593EC;
+/* 173B60.c, AAA70.c */
 D_80052B40_HudX = D_80052B40;
-D_80052B42 = D_80052B40 + 0x2;
+/* buildings.c */
 D_80052B44 = D_80052B40 + 0x4;
+/* 40720.c */
 D_80052B48_Reset = D_80052B48;
-D_80052B4A = D_80052B48 + 0x2;
+D_800D7490 = interfaceItems + 0x6D0;
+frontendSelectedEntry = D_800D74A4;
+/* animation_channels.c */
 D_80059C90_words = D_80059C90;
-
-/* Views inside variables that bss_8014F6D0.c defines. */
-D_8014F7DE = powerupItems + 0x10E;
-D_8014F7FA = D_8014F7F8 + 0x2;
-
-/* Views inside variables that bss_8014ED40.c defines. */
+/* 4DC90.c */
+D_800DE070_words = D_800DE070;
+/* AAA70.c */
 D_8014ED56_Text2 = D_8014ED56;
 D_8014ED56_Write = D_8014ED56;
 D_8014F1E0_Set = D_8014F1E0;
-D_8014F67E = D_8014F618 + 0x66;
-
-/* Views inside variables that bss_801575D0.c defines. */
-D_801575E4 = D_801575E0 + 0x4;
-D_80157608 = D_80157600 + 0x8;
-D_8015760C = D_80157600 + 0xC;
-D_80157610 = D_80157600 + 0x10;
-D_80157A04 = D_80157600 + 0x404;
-D_80157A08 = D_80157600 + 0x408;
-D_80157A0C = D_80157600 + 0x40C;
-D_80157A10 = D_80157600 + 0x410;
-D_80157A2C = D_80157600 + 0x42C;
-D_80157A34 = D_80157600 + 0x434;
-D_80157A38 = D_80157600 + 0x438;
-D_80157A3C = D_80157600 + 0x43C;
-D_80157A3E = D_80157600 + 0x43E;
-D_80157A40 = D_80157600 + 0x440;
-D_80157E4C = D_80157A48 + 0x404;
-D_80157E50 = D_80157A48 + 0x408;
-D_80157E70 = D_80157A48 + 0x428;
-D_80157E74 = D_80157A48 + 0x42C;
-D_80157E78 = D_80157A48 + 0x430;
-D_80157E7C = D_80157A48 + 0x434;
-D_80157E80 = D_80157A48 + 0x438;
-D_80157E82 = D_80157A48 + 0x43A;
-D_80157E84 = D_80157A48 + 0x43C;
-D_80157F44 = D_80157F08 + 0x3C;
-D_80157F46 = D_80157F08 + 0x3E;
-D_80157F84 = D_80157F80 + 0x4;
-D_80157F88 = D_80157F80 + 0x8;
-D_80157F95 = D_80157F94 + 0x1;
-D_80157F9A = D_80157F98 + 0x2;
-greeceTntExplosionA = D_80157F98;
-greeceTntExplosionB = D_80157F98 + 0x2;
-playerStateFlags = D_80157600 + 0x428;
-
-/* Views inside variables that bss_80149380.c defines. */
-D_80149441 = D_80149440 + 0x1;
+/* 9BFF0.c, 1ED9E0.c; the other files read D_8014DD50[i].unkC and .unkD. */
 D_8014DD5C = D_8014DD50 + 0xC;
-D_8014E4D6 = D_8014E4D0 + 0x6;
+/* A49A0.c */
 D_8014ED06 = D_8014ED04 + 0x2;
-D_8014ED0A = D_8014ED08 + 0x2;
-
-/* Views inside variables that bss_8014F820.c defines. */
+/* CFE30.c */
 D_80153300_slotView = D_80153300;
-D_80153AC4 = D_80153AB8 + 0xC;
-D_80153BA4 = D_80153BA0 + 0x4;
-D_8015408E = D_80154088 + 0x6;
-D_801541FE = D_801541F8 + 0x6;
-D_80154327 = effectUnits + 0xF;
-D_80154328 = effectUnits + 0x10;
-D_80154329 = effectUnits + 0x11;
 D_80156EDA_Draw = D_80156EDA;
-tileCullEnabled = D_8014F854 + 0x3;
-
-/* Views inside variables that bss_80158B80.c defines. */
-D_8015920C = D_801591F8 + 0x14;
-D_80159218 = D_801591F8 + 0x20;
-D_801593EC_Write = D_801593EC;
-
-/* Views inside variables that bss_800A5860.c, bss_800A5860_2.c define. */
-D_800E6632 = D_800E6630 + 0x2;
-D_800E6633 = D_800E6630 + 0x3;
-D_800E6A66 = D_800E6A64 + 0x2;
-D_800E6A86 = D_800E6A78 + 0xE;
-D_800E6AC4 = D_800E6A78 + 0x4C;
-D_800E6ACC = D_800E6A78 + 0x54;
-D_800FB6FE = D_800FB6F8 + 0x6;
-D_800FB702 = D_800FB6F8 + 0xA;
-D_800FB782 = D_800FB6F8 + 0x8A;
-D_800FB78E = D_800FB6F8 + 0x96;
-D_800FB79A = D_800FB6F8 + 0xA2;
-D_800FB7A6 = D_800FB6F8 + 0xAE;
-
-/* Views inside variables that bss_800AED70.c defines. */
-D_800D7490 = interfaceItems + 0x6D0;
-D_800DE070_words = D_800DE070;
-D_800DE098 = D_800DE070 + 0x28;
-D_800DE0CC = D_800DE0C0 + 0xC;
-D_800E198D = D_800E1980 + 0xD;
-D_800E198F = D_800E1980 + 0xF;
-D_800E1992 = D_800E1980 + 0x12;
-frontendSelectedEntry = D_800D74A4;

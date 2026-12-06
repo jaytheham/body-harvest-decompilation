@@ -199,25 +199,25 @@ void AddInterfaceItem(s16 arg0)
 		return;
 	}
 	temp_a0 = new_var2;
-	temp_a0->unk0 = D_800909B0[arg0].unk0 * 4;
-	temp_a0->xCoord = D_800909B0[arg0].xCoord * 4;
-	temp_a0->unk4 = D_800909B0[arg0].unk4 * 4;
-	temp_a0->yCoord = D_800909B0[arg0].yCoord * 4;
-	temp_a0->unk8 = D_800909B0[arg0].unk8;
-	temp_a0->unkA = D_800909B0[arg0].unkA * 4;
-	temp_a0->unkC = D_800909B0[arg0].unkC * 4;
-	temp_a0->unkE = D_800909B0[arg0].unkE * 4;
-	temp_a0->unk10 = D_800909B0[arg0].unk10 * 4;
-	temp_a0->transitionProgress = D_800909B0[arg0].transitionProgress;
-	temp_a0->transitionStep = D_800909B0[arg0].transitionStep;
-	temp_a0->windowState = D_800909B0[arg0].windowState;
-	if (D_800909B0[arg0].itemState == 3)
+	temp_a0->unk0 = D_800909B0_60E60[arg0].unk0 * 4;
+	temp_a0->xCoord = D_800909B0_60E60[arg0].xCoord * 4;
+	temp_a0->unk4 = D_800909B0_60E60[arg0].unk4 * 4;
+	temp_a0->yCoord = D_800909B0_60E60[arg0].yCoord * 4;
+	temp_a0->unk8 = D_800909B0_60E60[arg0].unk8;
+	temp_a0->unkA = D_800909B0_60E60[arg0].unkA * 4;
+	temp_a0->unkC = D_800909B0_60E60[arg0].unkC * 4;
+	temp_a0->unkE = D_800909B0_60E60[arg0].unkE * 4;
+	temp_a0->unk10 = D_800909B0_60E60[arg0].unk10 * 4;
+	temp_a0->transitionProgress = D_800909B0_60E60[arg0].transitionProgress;
+	temp_a0->transitionStep = D_800909B0_60E60[arg0].transitionStep;
+	temp_a0->windowState = D_800909B0_60E60[arg0].windowState;
+	if (D_800909B0_60E60[arg0].itemState == 3)
 	{
-		temp_a0->itemState = (D_800909B0[arg0].itemState = arg0 * 0);
+		temp_a0->itemState = (D_800909B0_60E60[arg0].itemState = arg0 * 0);
 	}
 	else
 	{
-		temp_a0->itemState = D_800909B0[arg0].itemState;
+		temp_a0->itemState = D_800909B0_60E60[arg0].itemState;
 	}
 	temp_a0->id = arg0;
 	temp_a0->fadeAlpha = -1;
@@ -226,22 +226,22 @@ void AddInterfaceItem(s16 arg0)
 	case 0:
 
 	default:
-		temp_a0->drawXOffset = D_800909B0[arg0].drawXOffset;
+		temp_a0->drawXOffset = D_800909B0_60E60[arg0].drawXOffset;
 		break;
 
 	case 2:
-		temp_a0->drawXOffset = D_800909B0[arg0].unk18;
+		temp_a0->drawXOffset = D_800909B0_60E60[arg0].unk18;
 		break;
 
 	case 1:
-		temp_a0->drawXOffset = D_800909B0[arg0].unk1A;
+		temp_a0->drawXOffset = D_800909B0_60E60[arg0].unk1A;
 		break;
 	}
 
-	temp_a0->yTextOffset = D_800909B0[arg0].yTextOffset;
+	temp_a0->yTextOffset = D_800909B0_60E60[arg0].yTextOffset;
 	if (arg0 == D_800D74A4)
 	{
-		D_800909B0[arg0].itemState = 1;
+		D_800909B0_60E60[arg0].itemState = 1;
 	}
 }
 
@@ -255,7 +255,7 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 	if (D_800D7490 != 0) {
 		do {} while (index-- && interfaceItems[index].windowState);
 	}
-	newSource = &D_800909B0[arg0];
+	newSource = &D_800909B0_60E60[arg0];
 	if (index == -1) {
 		osSyncPrintf("ERROR: No free windows\n");
 		return NULL;
@@ -407,7 +407,7 @@ void DisableInterfaceItem(s16 arg0)
 	for (var_v1 = 0x2A; var_v1--;) {
 		if (arg0 == interfaceItems[var_v1].id)
 		{
-			D_800909B0[interfaceItems[var_v1].id].itemState = 3;
+			D_800909B0_60E60[interfaceItems[var_v1].id].itemState = 3;
 			interfaceItems[var_v1].itemState = 3;
 		}
 		temp_v0 = var_v1;
@@ -423,7 +423,7 @@ void DisableInterfaceItemRange(s16 arg0, s16 arg1) {
 	while (i--) {
 		missionId = interfaceItems[i].id;
 		if (missionId >= arg0 && missionId <= arg1) {
-			D_800909B0[missionId].itemState = 3;
+			D_800909B0_60E60[missionId].itemState = 3;
 			interfaceItems[i].itemState = 3;
 		}
 	}
@@ -439,7 +439,7 @@ void EnableInterfaceItem(s16 arg0) {
 	while (i--) {
 		missionId = interfaceItems[i].id;
 		if (arg0 == missionId && interfaceItems[i].itemState == 3) {
-			D_800909B0[missionId].itemState = 0;
+			D_800909B0_60E60[missionId].itemState = 0;
 			interfaceItems[i].itemState = 0;
 			interfaceItems[i].fadeAlpha = 0;
 		}
@@ -456,7 +456,7 @@ void EnableInterfaceItemRange(s16 arg0, s16 arg1) {
 	while (var_v1--) {
 		missionId = interfaceItems[var_v1].id;
 		if ((s32)missionId >= arg0 && arg1 >= (s32)missionId && interfaceItems[var_v1].itemState == 3) {
-			D_800909B0[missionId].itemState = 0;
+			D_800909B0_60E60[missionId].itemState = 0;
 			interfaceItems[var_v1].itemState = 0;
 			interfaceItems[var_v1].fadeAlpha = 0;
 		}
@@ -496,19 +496,19 @@ void func_80070CC4_41174(void)
 		D_80094830_64CE0 = 0x1E;
 	}
 
-	selectedFileData = &D_800909B0[D_800D74A4];
+	selectedFileData = &D_800909B0_60E60[D_800D74A4];
 	selectedFileIndex = D_800D74A4;
 
 	if (D_80094824_64CD4 || --horizontalRepeatDelay == 0) {
 		if ((currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
 				do {
-					selectedFileIndex = D_800909B0[selectedFileIndex].unk22;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
+					selectedFileIndex = D_800909B0_60E60[selectedFileIndex].unk22;
+				} while (selectedFileIndex != 0 && D_800909B0_60E60[selectedFileIndex].itemState == 3);
 		} else if (currentControllerStates[0].stick_x >= 0x15 || isButtonNewlyPressed(0, 0x100)) {
 			if (selectedFileData->unk23 != 0) {
 				do {
-					selectedFileIndex = D_800909B0[selectedFileIndex].unk23;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
+					selectedFileIndex = D_800909B0_60E60[selectedFileIndex].unk23;
+				} while (selectedFileIndex != 0 && D_800909B0_60E60[selectedFileIndex].itemState == 3);
 			}
 		}
 	}
@@ -526,14 +526,14 @@ void func_80070CC4_41174(void)
 	if (D_80094828_64CD8 || (D_80094830_64CE0 = D_80094830_64CE0 - 1) == 0) {
 		if ((currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) && selectedFileData->unk24 != 0) {
 				do {
-					selectedFileIndex = D_800909B0[selectedFileIndex].unk24;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
+					selectedFileIndex = D_800909B0_60E60[selectedFileIndex].unk24;
+				} while (selectedFileIndex != 0 && D_800909B0_60E60[selectedFileIndex].itemState == 3);
 				playAltMoveSfx = 1;
 		} else if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			if (selectedFileData->unk25 != 0) {
 				do {
-					selectedFileIndex = D_800909B0[selectedFileIndex].unk25;
-				} while (selectedFileIndex != 0 && D_800909B0[selectedFileIndex].itemState == 3);
+					selectedFileIndex = D_800909B0_60E60[selectedFileIndex].unk25;
+				} while (selectedFileIndex != 0 && D_800909B0_60E60[selectedFileIndex].itemState == 3);
 			}
 		}
 	}
@@ -2558,10 +2558,10 @@ s16 ShowSelectSlotScreen(void) {
 	if (result) {}
 	func_8007166C_41B1C();
 
-	D_800909B0[2].itemState = 0;
-	D_800909B0[3].itemState = 0;
-	D_800909B0[4].itemState = 0;
-	D_800909B0[D_800D74A4].itemState = 1;
+	D_800909B0_60E60[2].itemState = 0;
+	D_800909B0_60E60[3].itemState = 0;
+	D_800909B0_60E60[4].itemState = 0;
+	D_800909B0_60E60[D_800D74A4].itemState = 1;
 
 	if (D_80094900_64DB0) { saveFile = 3; } else { saveFile = 3; }
 	if (saveFile--) {
@@ -2575,7 +2575,7 @@ s16 ShowSelectSlotScreen(void) {
 		} while (saveFile--);
 	}
 
-	D_800909B0[4].unk25 = 5;
+	D_800909B0_60E60[4].unk25 = 5;
 	while (result == 1) {
 		if (frameCounter < 0x3E8U) {
 			AddInterfaceItemsOverTime(1, 6, (s16)frameCounter);
@@ -2666,7 +2666,7 @@ s32 ShowLanguageSelectScreen(void) {
 		D_800D74A4 = 0x56;
 	}
 	D_800D74A6 = D_800D74A4;
-	D_800909B0[D_800D74A4].itemState = 1;
+	D_800909B0_60E60[D_800D74A4].itemState = 1;
 	func_800132CC_13ECC();
 	do {
 		if (frames < 0x3E8U) {
@@ -2967,7 +2967,7 @@ s32 ShowDeleteSaveSlotScreen(void)
 	}
 
 	func_8007166C_41B1C();
-	D_800909B0[4].unk25 = 0;
+	D_800909B0_60E60[4].unk25 = 0;
 
 	while (state == 1)
 	{
@@ -3067,7 +3067,7 @@ s32 ShowCopySaveSlotScreen(void)
 	}
 
 	func_8007166C_41B1C();
-	D_800909B0[4].unk25 = 0;
+	D_800909B0_60E60[4].unk25 = 0;
 
 	while (state == 1)
 	{
@@ -3187,7 +3187,6 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	InterfaceItem* selectedFileData;
 	InterfaceItem* missionEntry;
 	extern s32 currentSaveFileIndex;
-	extern s32 D_80052B18;
 	extern u8 D_800D6D90[];
 	extern s32 D_800D6D98[];
 
@@ -3198,9 +3197,9 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	RemoveInterfaceItem((s16)(saveFileIndex + 1));
 
 	if (D_800D6D8C != 0) {
-		selectedFileData = &D_800909B0[saveFileIndex];
-		*((s16*) ((u8*) D_800909B0 + 0x95E)) = *((s16*) ((u8*) selectedFileData + 0x30));
-		*((s16*) ((u8*) D_800909B0 + 0x962)) = *((s16*) ((u8*) selectedFileData + 0x32));
+		selectedFileData = &D_800909B0_60E60[saveFileIndex];
+		*((s16*) ((u8*) D_800909B0_60E60 + 0x95E)) = *((s16*) ((u8*) selectedFileData + 0x30));
+		*((s16*) ((u8*) D_800909B0_60E60 + 0x962)) = *((s16*) ((u8*) selectedFileData + 0x32));
 	}
 
 	D_800D74A6 = 0x3D;
@@ -3223,17 +3222,17 @@ s32 ShowSaveSlotDetailsScreen(void) {
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
 				state = D_800D74A4 - 0x3A;
 				missionEntry = GetInterfaceItemById(0x39);
-				*((s16*) ((u8*) D_800909B0 + 0x95E)) = -0x20;
-				missionEntry->unk4 = (s16)(*((s16*) ((u8*) D_800909B0 + 0x95E)) << 2);
+				*((s16*) ((u8*) D_800909B0_60E60 + 0x95E)) = -0x20;
+				missionEntry->unk4 = (s16)(*((s16*) ((u8*) D_800909B0_60E60 + 0x95E)) << 2);
 				D_800D74AA = 0;
 				CloseInterfaceItem(0x39);
 				D_800D6D8C = 0;
-				D_80052B18 = D_800D6D98[currentSaveFileIndex];
+				D_80052AE8.unk30 = D_800D6D98[currentSaveFileIndex];
 				currentLevel = D_800D6D90[currentSaveFileIndex];
 			}
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_B)) {
-				selectedFileData = &D_800909B0[saveFileIndex];
+				selectedFileData = &D_800909B0_60E60[saveFileIndex];
 				state = 0;
 				missionEntry = GetInterfaceItemById(0x39);
 				missionEntry->unk4 = missionEntry->yCoord;
@@ -3447,19 +3446,19 @@ s32 func_80078110_485C0(void) {
 	completionFlags = *completedFlags;
 
 	if ((completionFlags & 0xE07) == 0xE07 && (completionFlags & 0x38) != 0x38 && (completionFlags & 0x1C0) != 0x1C0) {
-		D_800909B0[80].unk25 = 0x53;
-		D_800909B0[83].unk24 = 0x50;
+		D_800909B0_60E60[80].unk25 = 0x53;
+		D_800909B0_60E60[83].unk24 = 0x50;
 	} else {
-		D_800909B0[80].unk25 = 0x52;
-		D_800909B0[83].unk24 = 0x51;
+		D_800909B0_60E60[80].unk25 = 0x52;
+		D_800909B0_60E60[83].unk24 = 0x51;
 	}
 
 	if ((completionFlags & 0x1F8) == 0x1F8 && (firstGroupMask = completionFlags & 7, firstGroupMask != 7) && ((completionFlags & 0xE00) != 0xE00 || D_80047FA0 < 4)) {
-		D_800909B0[81].unk25 = 0x52;
-		D_800909B0[82].unk24 = 0x51;
+		D_800909B0_60E60[81].unk25 = 0x52;
+		D_800909B0_60E60[82].unk24 = 0x51;
 	} else {
-		D_800909B0[81].unk25 = 0x53;
-		D_800909B0[82].unk24 = 0x50;
+		D_800909B0_60E60[81].unk25 = 0x53;
+		D_800909B0_60E60[82].unk24 = 0x50;
 		firstGroupMask = completionFlags & 7;
 	}
 
@@ -3475,7 +3474,7 @@ s32 func_80078110_485C0(void) {
 	}
 
 	D_800D74A6 = D_800D74A4;
-	D_800909B0[D_800D74A4].itemState = 1;
+	D_800909B0_60E60[D_800D74A4].itemState = 1;
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3563,16 +3562,16 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 	} while (i--);
 
 	AddInterfaceItem(0x15);
-	D_800909B0[50].unk0 = 0xA0; D_800909B0[50].xCoord = 0x88;
-	D_800909B0[50].unk4 = 0xD2; D_800909B0[50].yCoord = 0xC2;
-	D_800909B0[50].unkC = 0x30;
-	D_800909B0[50].unkA = 0;
-	D_800909B0[50].unk10 = 0x23;
-	D_800909B0[50].unkE = 0;
+	D_800909B0_60E60[50].unk0 = 0xA0; D_800909B0_60E60[50].xCoord = 0x88;
+	D_800909B0_60E60[50].unk4 = 0xD2; D_800909B0_60E60[50].yCoord = 0xC2;
+	D_800909B0_60E60[50].unkC = 0x30;
+	D_800909B0_60E60[50].unkA = 0;
+	D_800909B0_60E60[50].unk10 = 0x23;
+	D_800909B0_60E60[50].unkE = 0;
 	AddInterfaceItem(0x32);
 	EnableInterfaceItemRange(0x16, 0x2F);
 	DisableInterfaceItemRange(0x30, 0x31);
-	D_800909B0[22].itemState = 1;
+	D_800909B0_60E60[22].itemState = 1;
 
 	while (state == 1) {
 		InterfaceItem *entry;
@@ -3673,12 +3672,12 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 			}
 			typedName[i] = 0;
 			textWidth = func_8000A2B8_AEB8(typedName, 0) + 0x30;
-			D_800909B0[50].unk0 = D_800909B0[50].xCoord;
-			D_800909B0[50].unk4 = D_800909B0[50].yCoord;
-			D_800909B0[50].unkA = D_800909B0[50].unkC;
-			D_800909B0[50].unkE = D_800909B0[50].unk10;
-			D_800909B0[50].xCoord = 0xA0 - (textWidth >> 1);
-			D_800909B0[50].unkC = textWidth;
+			D_800909B0_60E60[50].unk0 = D_800909B0_60E60[50].xCoord;
+			D_800909B0_60E60[50].unk4 = D_800909B0_60E60[50].yCoord;
+			D_800909B0_60E60[50].unkA = D_800909B0_60E60[50].unkC;
+			D_800909B0_60E60[50].unkE = D_800909B0_60E60[50].unk10;
+			D_800909B0_60E60[50].xCoord = 0xA0 - (textWidth >> 1);
+			D_800909B0_60E60[50].unkC = textWidth;
 
 			GetInterfaceItemById(0x32)->windowState = 0;
 			AddInterfaceItem(0x32);
@@ -4180,7 +4179,7 @@ void func_8007949C_4994C(s32 arg0, u16 arg1) {
 			do {
 				D_80047FB8[i].name[j] = D_80047FA8[j];
 				j++;
-			} while (&D_80047FA8[j] < &D_80047FAE_NameEnd);
+			} while (&D_80047FA8[j] < &D_80047FAE);
 
 			D_80047FB8[i].score = arg0;
 			D_80047FB8[i].humansKilled = 0;

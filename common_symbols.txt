@@ -1,0 +1,23 @@
+# Variables that some files define for codegen but that live in another file.
+#
+# IDO 5.3 shares one %hi across a variable's offsets only when the variable is defined in
+# the same file, and the original code was compiled that way. Yet the original storage is
+# in another file's BSS, interleaved with that file's variables, as the linker places common
+# symbols. IDO emits a definition as plain .bss, so before every link
+# tools/common_symbols.py makes each of these a common symbol in every object but its
+# owner's: the code is unchanged and the linker resolves the name to the owner's definition.
+#
+# <name>  <source file that defines it>
+D_8004DC48  src/core/commons.c
+weaponSlots src/core/commons.c
+D_8004DC50  src/core/commons_2.c
+D_8005BB50  src/core/commons_2.c
+D_8005BF58  src/core/commons_2.c
+D_8005C760  src/core/commons_2.c
+D_8005CF68  src/core/commons_2.c
+D_80064F70  src/core/commons_2.c
+D_80065F78  src/core/commons_2.c
+D_80066780  src/core/commons_2.c
+D_80068328  src/core/commons_2.c
+D_80153BB8  src/overlay_gameplay/outside/bss_8014F820.c
+D_800E6468  src/overlay_gameplay/inside/bss_800A5860.c

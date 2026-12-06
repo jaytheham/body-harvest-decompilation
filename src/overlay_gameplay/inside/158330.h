@@ -150,8 +150,6 @@ extern s32 D_800E6624;
 extern s32 D_800E6628;
 extern s32 D_800E662C;
 extern s32 D_800E6630;
-extern s16 D_800E6632;
-extern u8 D_800E6633;
 extern s32 D_800E6634;
 extern s32 D_800E6638;
 extern Vec3f D_800E6640;

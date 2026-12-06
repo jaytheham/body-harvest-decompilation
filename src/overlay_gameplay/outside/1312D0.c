@@ -943,8 +943,8 @@ void func_80124D60_133D10(void) {
 				} else if (sparkType != 0) {
 					if ((weaponEntry->weaponFlags & 0x1000) == 0) {
 						D_80052B40.unk0 = (s16)bullet->unk0 >> 2;
-						D_80052B42 = (s16)bullet->unk4 >> 2;
-						D_80052B44 = (s16)bullet->unk8 >> 2;
+						D_80052B40.unk2 = (s16)bullet->unk4 >> 2;
+						D_80052B40.unk4 = (s16)bullet->unk8 >> 2;
 
 						if (weaponTable[bullet->unk20].unkE != 0) {
 							D_80052B48.unk0 = 0x4000 - bullet->unk10S16;
@@ -952,7 +952,7 @@ void func_80124D60_133D10(void) {
 							D_80052B48.unk2 = 0;
 						} else {
 							D_80052B48.unk0 = bullet->unk1C_u8 << 8;
-							D_80052B4A = bullet->unk1D_u8 << 8;
+							D_80052B48.unk2 = bullet->unk1D_u8 << 8;
 							D_80052B48.unk4 = 0;
 						}
 
@@ -2408,7 +2408,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		func_80127D88_136D38((BuildingInstance *)entry, (VehicleInstance *)arg0, (s16)x, (s16)y, (s16)z, arg2, arg3, arg4);
 		if (D_801591A8 != 0) {
-			D_801591F8.hit = D_8015F9D0;
+			D_801591F8 = D_8015F9D0;
 			return NULL;
 		}
 
@@ -2645,13 +2645,13 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		if (D_801591A8 != 0) {
 			func_80128650_137600(spawned, 0);
-			D_801591F8.hit = D_8015F9D0;
+			D_801591F8 = D_8015F9D0;
 			return NULL;
 		}
 
 		if (D_801591A8 != 0) {
 			func_80128650_137600(spawned, 1);
-			D_801591F8.hit = D_8015F9D0;
+			D_801591F8 = D_8015F9D0;
 		}
 
 		if (entry->unkE != 0) {

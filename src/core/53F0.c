@@ -17,8 +17,9 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
-/* Local tentative definitions let IDO share address loads within these objects.
- * The linker resolves their addresses through the existing absolute symbols. */
+/* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
+ * defined in the same file); commons.c and commons_2.c hold them. Made common symbols before linking
+ * (common_symbols.txt), as the original link had them. */
 BitFlags64 D_8004DC48;
 Flags2x32 D_8004DC50;
 u8 weaponSlots[7];
@@ -233,7 +234,7 @@ void EndAndSubmitDisplayList(void) {
 // EU func_800050C4_5CC4
 void BeginDisplayList(void) {
 	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
-	func_80011E14_12A14(D_80047F93);
+	func_80011E14_12A14((u8)currentLevel);
 	func_80004CC8_58C8();
 	func_80004D38_5938();
 }
@@ -868,7 +869,7 @@ void RunInsideGameplay(void) {
 		setGameplayResolution();
 	}
 	LoadOutsideGameplayOverlay();
-	func_80011D6C_1296C(D_80047F93);
+	func_80011D6C_1296C((u8)currentLevel);
 	BeginDisplayList();
 }
 
@@ -1472,7 +1473,7 @@ void guess_checkMissions(void) {
 							case 0:
 								osSyncPrintf("Playing daisy message %d\n", entry->unk4 + 1);
 								PlayDialogue(entry->unk4);
-								D_8004D350[entry->unk2 * 9] = 0xB2;
+								D_8004D348[entry->unk2][8] = 0xB2;
 								D_8004DC40 = -1;
 								entry->unk0 = 0;
 								D_8004DC50.flags |= (1 << index);
@@ -1708,7 +1709,7 @@ s32 func_80009F18_AB18(s32 arg0) {
 	func_800056A8_62A8();
 	setGameplayResolution();
 	LoadOutsideGameplayOverlay();
-	func_80011D6C_1296C(D_80047F93);
+	func_80011D6C_1296C((u8)currentLevel);
 	gameplayMode = GAMEPLAY_MODE_NORMAL;
 	BeginDisplayList();
 	return sp1C;
@@ -1737,7 +1738,7 @@ s32 guess_displayInventory(void) {
 	if (D_80052ACA == GAME_PHASE_BOSS && currentLevel != LEVEL_COMET) {
 		func_80011D6C_1296C(6);
 	} else {
-		func_80011D6C_1296C(D_80047F93);
+		func_80011D6C_1296C((u8)currentLevel);
 	}
 	gameplayMode = GAMEPLAY_MODE_NORMAL;
 	BeginDisplayList();

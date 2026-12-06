@@ -464,7 +464,7 @@ void func_80083F08_16BFC8(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg
 		}
 
 		entry = &D_800FB7B0[effect];
-			*(s16 *)((u8 *)&D_800FB702 + slot * 12) = effect;
+			*(s16 *)((u8 *)&D_800FB6F8[0].unkA + slot * 12) = effect;
 		entry->unk2 = arg9;
 		entry->unk8 = arg0 << 2;
 		entry->unkA = arg1 << 2;
@@ -1263,7 +1263,7 @@ void func_80086550_16E610(void)
 	u8 alpha;
 
 	alpha = 0xFF;
-	for (effect = D_800FB7A6; (effect != -5) && (effect != -6);)
+	for (effect = D_800FB6F8[14].unk6; (effect != -5) && (effect != -6);)
 	{
 		Unk84EECEffectPositionView *tail;
 		s8 *entry8;
@@ -1303,7 +1303,7 @@ void func_80086550_16E610(void)
 void func_80086728_16E7E8(void) {
 	s16 effect;
 
-	for (effect = D_800FB79A; (effect != -5) && (effect != -6); effect = D_800FB7B0[effect].unk4) {
+	for (effect = D_800FB6F8[13].unk6; (effect != -5) && (effect != -6); effect = D_800FB7B0[effect].unk4) {
 			s32 value;
 			Unk84EECEffect *entry;
 			s8 *entry8;
@@ -1335,7 +1335,7 @@ void func_8008688C_16E94C(void) {
 	s16 effect;
 	Unk84EECEffectPositionView *tail;
 
-	for (effect = D_800FB78E; (effect != -5) && (effect != -6); effect = D_800FB7B0[effect].unk4) {
+	for (effect = D_800FB6F8[12].unk6; (effect != -5) && (effect != -6); effect = D_800FB7B0[effect].unk4) {
 		Unk84EECEffectPositionView *tailCopy;
 		s32 spread;
 
@@ -1356,7 +1356,7 @@ void func_80086A34_16EAF4(void) {
 	s16 effect;
 	s16 nextEffect;
 
-	effect = D_800FB782;
+	effect = D_800FB6F8[11].unk6;
 	if ((effect != -5) && (effect != -6)) {
 		do {
 			Unk84EECEffectPositionView *tail = (Unk84EECEffectPositionView *) &D_800FB7B0[effect].unk8;
@@ -1534,7 +1534,7 @@ void func_80086FC4_16F084(u8 arg0) {
 	f32 height1;
 	f32 height2;
 
-	rootIndex = D_800FB6FE[arg0][0];
+	rootIndex = D_800FB6F8[arg0].unk6;
 	frameIndex = D_800FB7B0[rootIndex].unk4;
 
 	position = (UnkScatterEffectTail *)(s32)&D_800FB7B0[rootIndex].unk8;
@@ -1735,7 +1735,7 @@ void func_80087E3C_16FEFC(void) {
 
 	D_800FB6E5 = 0x10;
 	D_800FB6E6 = 0x10;
-	effect = D_800FB7A6;
+	effect = D_800FB6F8[14].unk6;
 
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
@@ -1773,7 +1773,7 @@ void func_800881C0_170280(void)
 	s16 effect;
 	Vec3f towardCamera;
 	Unk89834Pos *particle;
-	effect = D_800FB79A;
+	effect = D_800FB6F8[13].unk6;
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 	D_800FB6E5 = 0x20;
@@ -1831,7 +1831,7 @@ void func_80088654_170714(void) {
 	f32 offsetX2;
 	f32 offsetZ2;
 
-	effect = D_800FB78E;
+	effect = D_800FB6F8[12].unk6;
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
 	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100DE00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -1912,7 +1912,7 @@ void func_80088B9C_170C5C(void) {
 
 	D_800FB6E5 = 0x20;
 	D_800FB6E6 = 0x20;
-	effect = D_800FB782;
+	effect = D_800FB6F8[11].unk6;
 
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE, TEXEL0, 0, SHADE, 0);
@@ -2123,7 +2123,7 @@ void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 temp_v0;
 	s8 *temp_v1;
 
-	temp_v0 = D_800FB6FE[arg3][0];
+	temp_v0 = D_800FB6F8[arg3].unk6;
 	temp_v1 = (s8 *)&D_800FB7B0[temp_v0];
 	*(s16 *)(temp_v1 + 0x8) = arg0 * 4;
 	*(s16 *)(temp_v1 + 0xA) = arg1 * 4;

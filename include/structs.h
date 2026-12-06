@@ -2006,19 +2006,6 @@ typedef struct {
 } Unk80222A78; /* size = 0x10 Are these notes correct? */
 
 typedef struct {
-	union {
-		/* 0x00 */ char pad[0x18];
-		struct {
-			Unk8015F9D0 hit;
-			u8 pad14[4];
-		};
-	};
-	/* 0x18 */ s32 unk18;
-	/* 0x1C */ s32 unk1C;
-	/* 0x20 */ s32 unk20;
-} OutputStruct_8012B150; /* size = 0x24 */
-
-typedef struct {
 	/* 0x00 */ s16 values[8];
 } Struct_80140D00; /* size = 0x10 */
 
@@ -2622,8 +2609,8 @@ typedef struct {
 	/* 0x41D */ u8 pad41D[0x3];
 	/* 0x420 */ s32 *unk420;
 	/* 0x424 */ u8 unk424;
-	/* 0x425 */ u8 pad425[0x23];
-} Unk80157600; /* size = 0x448 */
+	/* 0x425 */ u8 pad425[0x3];
+} Unk80157600; /* size = 0x428 */
 
 typedef struct {
 	/* 0x000 */ AnimChannelState channels[16];

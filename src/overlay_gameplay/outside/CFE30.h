@@ -274,7 +274,6 @@ extern LaserEntry D_80152D00[64]; /* laser/beam effect pool (0x600 bytes) */
 extern Unk800E614CFxSlot D_80153300[4];
 extern Unk800E614CFxSlot D_80153300_slotView[4]; /* Same storage; separate compiler address view. */
 extern u8 D_80153AB0; // Nuke in progress?
-extern Vec3f D_80153AC4;
 extern Vec3f D_80153AD0;
 extern Unk80153AE0Entry D_80153AE0[];
 extern EffectRgb D_8013E330_14D2E0[6];
@@ -284,7 +283,6 @@ extern u8 D_80153B87;
 extern s16 D_80153B88;
 extern Vec3f D_80153B90;
 extern Vec3f D_80153BA0;
-extern f32 D_80153BA4;
 extern Vec3f D_80153BB8;
 extern void *D_80153BC4;
 extern f32 D_80153BC8;
@@ -297,10 +295,8 @@ extern VehicleSpawnOffset D_8013DB10_14CAC0[4][23];
 extern s8 D_80154080;
 extern EffectRgb D_80154082;
 extern EffectSlot D_80154088[]; // Special effects
-extern Unk8015408EEntry D_8015408E[];
 extern EffectRgb D_801541F0;
 extern EffectSlot D_801541F8[];
-extern s16 D_801541FE;
 extern s16 D_8015420A;
 extern u8 D_80154214;
 extern s16 D_80154216;
@@ -331,9 +327,6 @@ extern s32 D_80154308;
 extern u8 D_8015430C;
 extern s16 D_8015430E;
 extern s16 D_80154310;
-extern u8 D_80154327;
-extern u8 D_80154328;
-extern Unk80154318Entry D_80154329[];
 extern u8 D_80156ED8;
 extern u8 D_80156ED9;
 extern s16 D_80156EDA;
@@ -356,8 +349,6 @@ extern s16 D_8015753A;
 extern u8 D_8015753C;
 extern u8 D_80157540[];
 extern u8 *D_80157560;
-extern u8 D_80157608;
-extern f32 D_80157610;
 extern Gfx D_A003F40[];
 extern EffectRgb D_8013E40C_14D3BC;
 extern Gfx D_5033E00[];

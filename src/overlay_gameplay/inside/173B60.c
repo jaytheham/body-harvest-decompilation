@@ -774,7 +774,7 @@ void func_8008CF2C_174FEC(void) {
 		}
 	}
 
-	stickX = D_8004758A;
+	stickX = currentControllerStates[0].stick_x;
 	if (((stickX >= 0 ? stickX : -stickX) < 0x14) && ((D_8004758B >= 0 ? D_8004758B : -D_8004758B) < 0x14)) {
 		D_800FCF20 = 1;
 	}
@@ -783,7 +783,7 @@ void func_8008CF2C_174FEC(void) {
 		if ((stickX < -0x1E) && (selectedIndex.word >= 4) && (slots[selectedIndex.word - 1] != 0xF)) {
 			selectedIndex.word = selectedIndex.word - 1;
 			D_800FCF20 = 0;
-			func_800153D8_15FD8(0xC7); stickX = D_8004758A;
+			func_800153D8_15FD8(0xC7); stickX = currentControllerStates[0].stick_x;
 		}
 
 		if ((stickX >= 0x1F) && (selectedIndex.word < 5) && (slots[selectedIndex.word + 1] != 0xF) && (navLocked == 0)) {

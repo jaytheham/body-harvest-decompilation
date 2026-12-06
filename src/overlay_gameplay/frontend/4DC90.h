@@ -92,7 +92,6 @@ extern AnimFrameData14 D_800D88E8[1600];
 extern AnimFrameData14* D_800DE068;
 extern Unk800476C8 D_800DE070[2];
 extern s32 D_800DE070_words[16];
-extern s32 D_800DE098;
 extern const u32 jtbl_800AE9AC_7EE5C[];
 extern const f32 D_800AEA38_7EEE8[];
 extern const f32 D_800AEA3C_7EEEC[];

@@ -292,7 +292,7 @@ void func_80070440_7F3F0(void)
 	{
 		if (currentLevel != LEVEL_COMET)
 		{
-			func_800A5EE8_B4E98(D_80047F97);
+			func_800A5EE8_B4E98((u8)currentShieldWallIndex);
 		}
 		else
 		{
@@ -304,7 +304,7 @@ void func_80070440_7F3F0(void)
 }
 
 void func_80070BFC_7FBAC(void) {
-	func_80011E14_12A14(D_80047F93);
+	func_80011E14_12A14((u8)currentLevel);
 	func_80004CC8_58C8();
 	func_80004D38_5938();
 	D_80052B2C = &D_80052AE8;

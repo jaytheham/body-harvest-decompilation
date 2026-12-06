@@ -136,7 +136,6 @@ extern u16 D_80047748;
 extern s16 D_80047F60[];
 extern u8 weaponSlots[7]; // 80048138
 extern u8 D_8004D161[]; // AI - Overlaps D_8004D160, character spawned instance indices
-extern u8 D_8004D350[]; // AI - Overlaps D_8004D348, game condition data
 extern BitFlags64 D_8004DC48; // AI - missionFlags: bit n is set once the mission it names is done (measured)
 extern Flags2x32 D_8004DC50;
 extern s32 callbackFunctions[4]; // Callback function pointers (US D_8004DC68) (src: GUESS, high)

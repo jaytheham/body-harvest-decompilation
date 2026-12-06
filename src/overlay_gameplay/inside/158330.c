@@ -17,6 +17,9 @@
 #include "core/1050.h"
 #include <stddef.h>
 
+/* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
+ * defined in the same file); bss_800A5860.c holds the variable. Made common symbols before linking
+ * (common_symbols.txt), as the original link had them. */
 u8 D_800E6468[0x132];
 
 // AI - Interior lighting constants
@@ -5975,7 +5978,7 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	room = currentRoomConfig;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
 	{
-		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A86 & 0xFFFF) * 180.0 / 32768.0)) != 0)
+		if (func_8007A370_162430(0, (s32)((f64)(f32)(D_800E6A78.unkE & 0xFFFF) * 180.0 / 32768.0)) != 0)
 		{
 			interiorStateFlags |= 0x800;
 		}
@@ -6191,7 +6194,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
 				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
-				func_8007F668_167728((u8)currentLevel, D_800E6633);
+				func_8007F668_167728(currentLevel, D_800E6630);
 				break;
 
 			default:
@@ -6561,10 +6564,8 @@ void func_800717B4_159874(void)
 
 // Sets up RDP state for interior rendering
 void func_80071854_159914(void) {
-	s32 pad;
-
 	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
-	func_80011E14_12A14(D_80047F93);
+	func_80011E14_12A14(currentLevel);
 
 	gSPViewport(displayListCursor++, screenViewportPhysical);
 
@@ -6910,7 +6911,7 @@ void func_8007290C_15A9CC(void)
 	D_800EAE90 = func_800105F0_111F0(D_800D6460, &D_800E7490, &D_800EAD90, &D_800EAE98, currentLevel, &D_800EAC90);
 	interiorStateFlags = 1;
 	func_80071F08_159FC8();
-	func_80011DBC_129BC(D_80047F93);
+	func_80011DBC_129BC((u8)currentLevel);
 
 	while (1) {
 		func_8000345C_405C(0x1000);
@@ -8840,8 +8841,8 @@ void func_80077B94_15FC54(void) {
 					s32 gridX;
 					s32 gridZ;
 
-					gridX = D_800E6AC4 / 96.0f;
-					gridZ = D_800E6ACC / 96.0f;
+					gridX = D_800E6A78.unk4C / 96.0f;
+					gridZ = D_800E6A78.unk54 / 96.0f;
 					if ((gridX == room->positionX) && (gridZ == room->positionZ)) {
 						if (room->unk2C != 0) {
 
@@ -10257,7 +10258,7 @@ void func_8007B124_1631E4(s32 arg0) {
 		D_800E65D8 = 1;
 		func_80080168_168228(D_800E66A8[arg0].positionX, D_800E66A8[arg0].positionZ, D_800E66A8[arg0].unk8);
 		func_80082B04_16ABC4();
-		PlayDialogue((u16)GetCharacterDialogueResponse(D_800E6632));
+		PlayDialogue((u16)GetCharacterDialogueResponse((s16)D_800E6630));
 		return;
 	}
 	func_8007AE40_162F00();

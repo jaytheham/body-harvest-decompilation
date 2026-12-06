@@ -53,8 +53,5 @@ extern s32 unpackedSize; // (US D_8006AA60) (src: EXE, medium)
 extern s32 D_8006AA64;
 extern u8 *D_8006AA68;
 extern s32 D_8006AA74;
-extern f32 D_8008DDF0;
-extern u8 D_800E1D70[];
-extern u8 D_800FCF50[];
 
 #endif

@@ -943,21 +943,22 @@ void func_802D5B58_2B7F88(void)
 }
 
 void func_802D5C24_2B8054(void) {
-	s32 pad;
+	VehicleInstance *vehicle;
 	s32 rand1;
 	s16 temp;
 	u16 random[3];
 
+	vehicle = &vehicleInstances[30];
 	if (vehicleInstances[30].hitPoints <= 0) {
 		func_80124118_1330C8(&vehicleInstances[54], vehicleInstances[54].hitPoints * 2);
 		DequeueCallback(func_802D5C24_2B8054);
 		SetObjective(2);
 	}
-	func_80014508_15108(&D_8004E798, 1, 2);
+	func_80014508_15108(&vehicleInstances[30], 1, 2);
 	if (((u32)D_80052A8C % 12U) == 0 && D_8014D17C < 5) {
 		D_8014D17C++;
 	}
-	func_80102A0C_1119BC(&D_8004E798, vehicleInstances[30].unk6, 0, 2.5f);
+	func_80102A0C_1119BC(&vehicleInstances[30], vehicleInstances[30].unk6, 0, 2.5f);
 	rand1 = func_800038E0_44E0();
 	if (((u32)D_80052A8C % ((rand1 & 7) + 4)) == 0 && vehicleInstances[54].hitPoints > 0) {
 		random[1] = func_800038E0_44E0();
@@ -971,11 +972,11 @@ void func_802D5C24_2B8054(void) {
 	}
 	temp = vehicleInstances[30].unk0;
 	if (temp < 0x1940) {
-		func_80124118_1330C8(&D_8004E798, vehicleInstances[30].hitPoints * 2);
+		func_80124118_1330C8(&vehicleInstances[30], vehicleInstances[30].hitPoints * 2);
 		func_800072CC_7ECC(0xC);
 		func_800AE1EC_BD19C();
 		func_800DEA08_ED9B8( vehicleInstances[54].unk0 + D_80047710, vehicleInstances[54].unk2, vehicleInstances[54].unk4, 0x190, 8, 1, 0xC8, 0xFF, 0x2F, 0x7B, 0x2E );
-		temp = D_8004E798.unk0;
+		temp = vehicle->unk0;
 	}
 	if (temp < 0x1C60) {
 		if (siberiaCutsceneStep == 0) {
@@ -993,7 +994,7 @@ void func_802D5F28_2B8358(void) {
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
-			func_80080510_8F4C0(D_80157F95);
+			func_80080510_8F4C0((u8)D_80157F94);
 			alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
 			alienTypes[alienInstances[D_80157F94].typeIndex].updateCallback(D_80157F94);
 			}
