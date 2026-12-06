@@ -3,6 +3,16 @@
 # tests/shared_files_check.sh checks that it agrees with bh.eu.yaml.
 overlay_gameplay/frontend/52690.c
 overlay_level/greece/18D7E0.c
+overlay_level/greece/doors.c
+overlay_level/greece/bc_points.c
+overlay_level/java/doors.c
+overlay_level/java/bc_points.c
+overlay_level/america/doors.c
+overlay_level/america/bc_points.c
+overlay_level/siberia/doors.c
+overlay_level/siberia/bc_points.c
+overlay_level/comet/doors.c
+overlay_level/comet/bc_points.c
 overlay_level/java/1ED9E0.c
 overlay_level/america/254410.c
 overlay_level/siberia/2B7100.c

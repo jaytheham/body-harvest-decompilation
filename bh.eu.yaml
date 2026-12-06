@@ -598,6 +598,27 @@ segments:
     subsegments:
       - [0x197AD0, bin]
 
+  # The same table as NTSC's overlay_level_greece_doors (shared C), copied to D_800522C0 when the level loads.
+  - name: overlay_level_greece_doors
+    type: code
+    start: 0x1EDD90
+    vram: 0x800522F0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x1EDD90, .data, overlay_level/greece/doors]
+
+  - name: overlay_level_greece_bc_points
+    type: code
+    start: 0x1EE010
+    vram: 0x80052590
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x1EE010, .data, overlay_level/greece/bc_points]
+
   - name: overlay_level_java
     type: code
     start: 0x1EE540
@@ -640,6 +661,26 @@ segments:
         palette_rom: 0x24B798
     subsegments:
       - [0x1FA820, bin]
+
+  - name: overlay_level_java_doors
+    type: code
+    start: 0x2547C0
+    vram: 0x800522F0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x2547C0, .data, overlay_level/java/doors]
+
+  - name: overlay_level_java_bc_points
+    type: code
+    start: 0x254A40
+    vram: 0x80052590
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x254A40, .data, overlay_level/java/bc_points]
 
   - name: overlay_level_america
     type: code
@@ -684,6 +725,26 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x2AE3F4
 
+  - name: overlay_level_america_doors
+    type: code
+    start: 0x2B74B0
+    vram: 0x800522F0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x2B74B0, .data, overlay_level/america/doors]
+
+  - name: overlay_level_america_bc_points
+    type: code
+    start: 0x2B7730
+    vram: 0x80052590
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x2B7730, .data, overlay_level/america/bc_points]
+
   - name: overlay_level_siberia
     type: code
     start: 0x2B7C60
@@ -727,6 +788,26 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x3101D8
 
+  - name: overlay_level_siberia_doors
+    type: code
+    start: 0x3191D0
+    vram: 0x800522F0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x3191D0, .data, overlay_level/siberia/doors]
+
+  - name: overlay_level_siberia_bc_points
+    type: code
+    start: 0x319450
+    vram: 0x80052590
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x319450, .data, overlay_level/siberia/bc_points]
+
   - name: overlay_level_comet
     type: code
     start: 0x319980
@@ -739,10 +820,6 @@ segments:
       - [0x32C6E0, .rodata, overlay_level/comet/318E20]
 
   - name: overlay_level_comet_data
-    type: bin
-    start: 0x32C8E0
-
-  - name: unknown
     type: bh_mio0_bank
     start: 0x32C8E0
     decoded_members:
@@ -771,6 +848,27 @@ segments:
         height: 128
         tile_size: [32, 32]
         palette_rom: 0x36DB60
+
+  - name: overlay_level_comet_doors
+    type: code
+    start: 0x376B70
+    vram: 0x800522F0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x376B70, .data, overlay_level/comet/doors]
+
+  - name: overlay_level_comet_bc_points
+    type: code
+    start: 0x376DF0
+    vram: 0x80052590
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x376DF0, .data, overlay_level/comet/bc_points]
+
   - name: hud_icons  # data: asset
     type: bh_mio0_bank
     start: 0x377320

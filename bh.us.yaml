@@ -652,9 +652,28 @@ segments:
       - [0x1EB8F0, bin, overlay_level/greece/german_comms_strings]
       - [0x1ED0F0, bin, overlay_level/greece/german_comms_strings_offsets]
       - [0x1ED1F0, bin, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> D_8006C410, per-sentence portrait index table (see UpdateDialogue/func_800190D4_19CD4)
-      - [0x1ED230, bin, overlay_level/greece/doors] # 0x280 bytes -> D_800522C0, 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC (see func_8011694C_1258FC)
-      - [0x1ED4B0, bin, overlay_level/greece/bc_points] # Building Collision? 0x528 bytes -> D_80052560, 110 x Unk80052560Entry (12 bytes), grouped by building type id (see 101840.c)
-      - [0x1ED9D8, bin, Padding_0x1ED9D8]
+
+  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_greece_doors
+    type: code
+    start: 0x1ED230
+    vram: 0x800522C0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x1ED230, .data, overlay_level/greece/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC (see func_8011694C_1258FC)
+
+  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  - name: overlay_level_greece_bc_points
+    type: code
+    start: 0x1ED4B0
+    vram: 0x80052560
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x1ED4B0, .data, overlay_level/greece/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id (see 101840.c) Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_java
     type: code
@@ -747,9 +766,28 @@ segments:
       - [0x252320, bin, overlay_level/java/java_german_comms_strings]
       - [0x253B20, bin, overlay_level/java/java_german_comms_strings_offsets]
       - [0x253C20, bin, overlay_level/java/java_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x253C60, bin, overlay_level/java/java_doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x253EE0, bin, overlay_level/java/java_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x254408, bin, Padding_0x254408]
+
+  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_java_doors
+    type: code
+    start: 0x253C60
+    vram: 0x800522C0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x253C60, .data, overlay_level/java/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  - name: overlay_level_java_bc_points
+    type: code
+    start: 0x253EE0
+    vram: 0x80052560
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x253EE0, .data, overlay_level/java/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_america
     type: code
@@ -844,9 +882,28 @@ segments:
       - [0x2B5010, bin, overlay_level/america/america_german_comms_strings]
       - [0x2B6810, bin, overlay_level/america/america_german_comms_strings_offsets]
       - [0x2B6910, bin, overlay_level/america/america_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x2B6950, bin, overlay_level/america/america_doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x2B6BD0, bin, overlay_level/america/america_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x2B70F8, bin, Padding_0x2B70F8]
+
+  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_america_doors
+    type: code
+    start: 0x2B6950
+    vram: 0x800522C0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x2B6950, .data, overlay_level/america/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  - name: overlay_level_america_bc_points
+    type: code
+    start: 0x2B6BD0
+    vram: 0x80052560
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x2B6BD0, .data, overlay_level/america/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_siberia
     type: code
@@ -941,9 +998,28 @@ segments:
       - [0x316D30, bin, overlay_level/siberia/german_comms_strings]
       - [0x318530, bin, overlay_level/siberia/german_comms_string_offsets]
       - [0x318630, bin, overlay_level/siberia/comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x318670, bin, overlay_level/siberia/doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x3188F0, bin, overlay_level/siberia/bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x318E18, bin, Padding_0x318E18] # 8 bytes
+
+  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_siberia_doors
+    type: code
+    start: 0x318670
+    vram: 0x800522C0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x318670, .data, overlay_level/siberia/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  - name: overlay_level_siberia_bc_points
+    type: code
+    start: 0x3188F0
+    vram: 0x80052560
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x3188F0, .data, overlay_level/siberia/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: overlay_level_comet
     type: code
@@ -1036,9 +1112,28 @@ segments:
       - [0x3746D0, bin, overlay_level/comet/comet_german_comms_strings]
       - [0x375ED0, bin, overlay_level/comet/comet_german_comms_string_offsets]
       - [0x375FD0, bin, overlay_level/comet/comet_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
-      - [0x376010, bin, overlay_level/comet/comet_doors] # 0x280 bytes -> 32 x 0x14 bytes. Building type id at +0xC
-      - [0x376290, bin, overlay_level/comet/comet_bc_points] # 0x528 bytes -> 110 x 12 bytes, grouped by building type id
-      - [0x3767B8, bin, Padding_0x3767B8]
+
+  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  - name: overlay_level_comet_doors
+    type: code
+    start: 0x376010
+    vram: 0x800522C0
+    vram_symbol: D_800522C0
+    exclusive_ram_id: level_doors
+    overlay: true
+    subsegments:
+      - [0x376010, .data, overlay_level/comet/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
+
+  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  - name: overlay_level_comet_bc_points
+    type: code
+    start: 0x376290
+    vram: 0x80052560
+    vram_symbol: D_80052560
+    exclusive_ram_id: level_bc_points
+    overlay: true
+    subsegments:
+      - [0x376290, .data, overlay_level/comet/bc_points] # 110 x BuildingCollisionVolume (12 bytes), grouped by building type id Ends with the 8 zero bytes that align the next segment.
 
   - name: hud_icons  # data: asset
     type: bh_mio0_bank
