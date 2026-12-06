@@ -116,20 +116,20 @@ s32 SpawnChildAlien(u8 parentIndex)
 	}
 	alienInstances[childIndex].direction = dir;
 	alienInstances[childIndex].unk6 = dir;
-	alienInstances[childIndex].posnX = ((((f32)coss(parent->unk6)) / 32768.0) * 100.0) + parent->posnX;
-	alienInstances[childIndex].posnZ = ((((f32)sins(parent->unk6)) / 32768.0) * 100.0) + parent->posnZ;
+	alienInstances[childIndex].positionX = ((((f32)coss(parent->unk6)) / 32768.0) * 100.0) + parent->positionX;
+	alienInstances[childIndex].positionZ = ((((f32)sins(parent->unk6)) / 32768.0) * 100.0) + parent->positionZ;
 	alienInstances[childIndex].parentIndex = parentIndex;
 	alienInstances[childIndex].unk26 = FindParentHarvester();
 	alienInstances[childIndex].speed = 0x460;
-	alienInstances[childIndex].targetX = ((((f32)coss(dir)) / 32768.0) * 400.0) + parent->posnX;
-	alienInstances[childIndex].targetY = parent->posnY;
-	alienInstances[childIndex].targetZ = ((((f32)sins(dir)) / 32768.0) * 400.0) + parent->posnZ;
+	alienInstances[childIndex].targetX = ((((f32)coss(dir)) / 32768.0) * 400.0) + parent->positionX;
+	alienInstances[childIndex].targetY = parent->positionY;
+	alienInstances[childIndex].targetZ = ((((f32)sins(dir)) / 32768.0) * 400.0) + parent->positionZ;
 	alienInstances[childIndex].unk2C = 0x1E;
 	if (alienTypes[alienInstances[childIndex].typeIndex].flags & 1)
 	{
-		groundY = func_800B84D0_C7480(alienInstances[childIndex].posnX, alienInstances[childIndex].posnZ) >> 8;
-		func_8011E6FC_12D6AC(alienInstances[childIndex].posnX, alienInstances[childIndex].posnZ, &groundY);
-		alienInstances[childIndex].posnY = groundY + 0x19;
+		groundY = func_800B84D0_C7480(alienInstances[childIndex].positionX, alienInstances[childIndex].positionZ) >> 8;
+		func_8011E6FC_12D6AC(alienInstances[childIndex].positionX, alienInstances[childIndex].positionZ, &groundY);
+		alienInstances[childIndex].positionY = groundY + 0x19;
 	}
 	else
 	{
@@ -240,9 +240,9 @@ void func_800A41B0_B3160(u8 arg0) {
 				randA = func_800038E0_44E0();
 
 				CreateSpurtEffect(
-					(s16) (s32) ((f32) alienInstances[arg0].posnX + (180.0f * cosDir)),
-					(s16) (alienInstances[arg0].posnY + 0xA),
-					(s16) (s32) ((f32) alienInstances[arg0].posnZ + (180.0f * sinDir)),
+					(s16) (s32) ((f32) alienInstances[arg0].positionX + (180.0f * cosDir)),
+					(s16) (alienInstances[arg0].positionY + 0xA),
+					(s16) (s32) ((f32) alienInstances[arg0].positionZ + (180.0f * sinDir)),
 					(s8)(127.0f * cosDir),
 					0x1E,
 					(s8)(127.0f * sinDir),
@@ -257,9 +257,9 @@ void func_800A41B0_B3160(u8 arg0) {
 
 				randA = func_800038E0_44E0();
 				CreateSpurtEffect(
-					(s16) (s32) ((f32) alienInstances[arg0].posnX + (180.0f * cosDir)),
-					(s16) (alienInstances[arg0].posnY + 0x1E),
-					(s16) (s32) ((f32) alienInstances[arg0].posnZ + (180.0f * sinDir)),
+					(s16) (s32) ((f32) alienInstances[arg0].positionX + (180.0f * cosDir)),
+					(s16) (alienInstances[arg0].positionY + 0x1E),
+					(s16) (s32) ((f32) alienInstances[arg0].positionZ + (180.0f * sinDir)),
 					(s8)(127.0f * cosDir),
 					0x28,
 					(s8)(127.0f * sinDir),
@@ -274,9 +274,9 @@ void func_800A41B0_B3160(u8 arg0) {
 
 				randA = func_800038E0_44E0();
 				CreateSpurtEffect(
-					(s16) (s32) ((f32) alienInstances[arg0].posnX + (180.0f * cosDir)),
-					(s16) (alienInstances[arg0].posnY + 0x32),
-					(s16) (s32) ((f32) alienInstances[arg0].posnZ + (180.0f * sinDir)),
+					(s16) (s32) ((f32) alienInstances[arg0].positionX + (180.0f * cosDir)),
+					(s16) (alienInstances[arg0].positionY + 0x32),
+					(s16) (s32) ((f32) alienInstances[arg0].positionZ + (180.0f * sinDir)),
 					(s8)(127.0f * cosDir),
 					0x32,
 					(s8)(127.0f * sinDir),
@@ -356,9 +356,9 @@ void func_800A41B0_B3160(u8 arg0) {
 					default:
 						node1 = 250;
 					}
-					x = (s32) ((f32) alienInstances[arg0].posnX + (side * node1));
-					y = (s32) (alienInstances[arg0].posnY + 0x50);
-					z = (s32) ((f32) alienInstances[arg0].posnZ + (forward * node1));
+					x = (s32) ((f32) alienInstances[arg0].positionX + (side * node1));
+					y = (s32) (alienInstances[arg0].positionY + 0x50);
+					z = (s32) ((f32) alienInstances[arg0].positionZ + (forward * node1));
 
 					if (alienInstances[arg0].flags & 0x600) {
 						if (gameState & 3) {
@@ -542,7 +542,7 @@ s32 func_800A52F8_B42A8(u8 arg0, s32 arg1, s32 arg2, s32 arg3) {
 		var_v1 = arg1;
 	} else {
 		if (alienInstances[arg0].velocityY < arg2) {
-			var_v0 = arg3 - alienInstances[arg0].posnY;
+			var_v0 = arg3 - alienInstances[arg0].positionY;
 			temp_a0 = arg1 * 4;
 			if (alienInstances[arg0].velocityY < 0) {
 				var_v0 -= alienInstances[arg0].velocityY;
@@ -611,7 +611,7 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 	func_800A53C0_B4370(arg0, 0x1F4, 0x1388);
 	if ((s32)(alienInstances[arg0].flags << 4) < 0) {
 		airborne = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
-		if (airborne != 0 && waterLevel >= D_80052B34->posnY) {
+		if (airborne != 0 && waterLevel >= D_80052B34->positionY) {
 			airborne = 0;
 		}
 	}
@@ -637,7 +637,7 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 		alienInstances[arg0].unkA = 0x1F40;
 	}
 	{
-		terrainHeight = func_800B84D0_C7480(alienInstances[arg0].posnX, alienInstances[arg0].posnZ) >> 8;
+		terrainHeight = func_800B84D0_C7480(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8;
 		if (terrainHeight < waterLevel) {
 			terrainHeight = waterLevel;
 		}
@@ -645,18 +645,18 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 			terrainHeight = alienInstances[arg0].targetY;
 		}
 		{
-			arg1 = airborne != 0 ? D_80052B34->posnY + 0x12C : arg1 + terrainHeight;
-			if (arg1 < alienInstances[arg0].posnY) {
-				if (arg1 > (alienInstances[arg0].posnY - 7)) {
-					alienInstances[arg0].posnY = arg1;
+			arg1 = airborne != 0 ? D_80052B34->positionY + 0x12C : arg1 + terrainHeight;
+			if (arg1 < alienInstances[arg0].positionY) {
+				if (arg1 > (alienInstances[arg0].positionY - 7)) {
+					alienInstances[arg0].positionY = arg1;
 				} else {
-					alienInstances[arg0].posnY = (alienInstances[arg0].posnY - 7);
+					alienInstances[arg0].positionY = (alienInstances[arg0].positionY - 7);
 				}
-			} else if (arg1 > alienInstances[arg0].posnY) {
-				if (arg1 < (alienInstances[arg0].posnY + 7)) {
-					alienInstances[arg0].posnY = arg1;
+			} else if (arg1 > alienInstances[arg0].positionY) {
+				if (arg1 < (alienInstances[arg0].positionY + 7)) {
+					alienInstances[arg0].positionY = arg1;
 				} else {
-					alienInstances[arg0].posnY = (alienInstances[arg0].posnY + 7);
+					alienInstances[arg0].positionY = (alienInstances[arg0].positionY + 7);
 				}
 			}
 		}
@@ -671,16 +671,16 @@ void func_800A57E4_B4794(u8 arg0) {
 	s16 angleDifference;
 	s16 angle;
 
-	dx = alienInstances[arg0].posnX - D_80052B34->posnX;
-	dz = alienInstances[arg0].posnZ - D_80052B34->posnZ;
+	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
+	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 	angleDifference = func_80003824_4424(dx, dz) - D_80052B34->unk6;
 	if (!(alienInstances[arg0].collisionFlags & 1)) {
 		if ((-angleDifference < angleDifference ? angleDifference : -angleDifference) < 0x4000) {
 			alienInstances[arg0].flags &= 0xF7FF7FFF;
 			angle = (s16)(angleDifference > 0 ? D_80052B34->unk6 + 0x6000 : D_80052B34->unk6 - 0x6000);
-			alienInstances[arg0].targetX = (s16)(s32)(((f32)coss(angle) / 32768.0) * 600.0 + D_80052B34->posnX);
-			alienInstances[arg0].targetZ = (s16)(s32)(((f32)sins(angle) / 32768.0) * 600.0 + D_80052B34->posnZ);
-			alienInstances[arg0].targetY = D_80052B34->posnY;
+			alienInstances[arg0].targetX = (s16)(s32)(((f32)coss(angle) / 32768.0) * 600.0 + D_80052B34->positionX);
+			alienInstances[arg0].targetZ = (s16)(s32)(((f32)sins(angle) / 32768.0) * 600.0 + D_80052B34->positionZ);
+			alienInstances[arg0].targetY = D_80052B34->positionY;
 		}
 	}
 	if ((-angleDifference < angleDifference ? angleDifference : -angleDifference) >= 0x6001) {

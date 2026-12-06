@@ -62,8 +62,8 @@ void func_80073DC0_82D70(s32 arg0) {
 				} else {
 					func_80007728_8328(&waveEntry->opcode, &sp5C, &sp5A);
 					alienIdx = func_8007956C_8851C(((u8 (*)[2])D_8004D160)[entry->args[0]][0]);
-					alienInstances[alienIdx].posnX = sp5C - 0x104;
-					alienInstances[alienIdx].posnZ = sp5A;
+					alienInstances[alienIdx].positionX = sp5C - 0x104;
+					alienInstances[alienIdx].positionZ = sp5A;
 					((u8 (*)[2])D_8004D160)[entry->args[0]][1] = alienIdx;
 				}
 				break;
@@ -77,7 +77,7 @@ void func_80073DC0_82D70(s32 arg0) {
 				rand = func_800038E0_44E0();
 				r1 = func_800038E0_44E0();
 
-				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)D_80052B34->posnX + (D_8003140C * 500.0f))) - 511.0f), D_80052B34->posnY + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)D_80052B34->posnZ + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
+				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)D_80052B34->positionX + (D_8003140C * 500.0f))) - 511.0f), D_80052B34->positionY + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)D_80052B34->positionZ + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
 				break;
 			}
 

@@ -355,7 +355,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		depth = arg1->unk36 >> 1;
 	}
 
-	if (func_800E95BC_F856C(arg0->posnX, (func_800B84D0_C7480(arg0->posnX, arg0->posnZ) >> 8) + 5, arg0->posnZ) != 0) {
+	if (func_800E95BC_F856C(arg0->positionX, (func_800B84D0_C7480(arg0->positionX, arg0->positionZ) >> 8) + 5, arg0->positionZ) != 0) {
 		return;
 	}
 
@@ -364,7 +364,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		sampleHeight = func_800E9868_F8818;
 	} else {
 		sampleHeight = func_800F9F00_108EB0;
-		if (waterLevel >= arg0->posnY) {
+		if (waterLevel >= arg0->positionY) {
 			data.height = func_800F9EC4_108E74;
 			sampleHeight = data.height;
 		} else {
@@ -411,8 +411,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	depthSine = (f32)depth * sine;
 	widthCosine = (f32)width * cosine;
 
-	vertexCursor->v.ob[0] = (arg0->posnX + depthCosine + widthNegativeSine);
-	vertexCursor->v.ob[2] = (arg0->posnZ + depthSine + widthCosine);
+	vertexCursor->v.ob[0] = (arg0->positionX + depthCosine + widthNegativeSine);
+	vertexCursor->v.ob[2] = (arg0->positionZ + depthSine + widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[1] = 0x7DA;
 	vertexCursor->v.tc[0] = 0;
@@ -423,8 +423,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = ((arg0->posnX - depthCosine) + widthNegativeSine);
-	vertexCursor->v.ob[2] = ((arg0->posnZ - depthSine) + widthCosine);
+	vertexCursor->v.ob[0] = ((arg0->positionX - depthCosine) + widthNegativeSine);
+	vertexCursor->v.ob[2] = ((arg0->positionZ - depthSine) + widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -435,8 +435,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = ((arg0->posnX + depthCosine) - widthNegativeSine);
-	vertexCursor->v.ob[2] = ((arg0->posnZ + depthSine) - widthCosine);
+	vertexCursor->v.ob[0] = ((arg0->positionX + depthCosine) - widthNegativeSine);
+	vertexCursor->v.ob[2] = ((arg0->positionZ + depthSine) - widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[0] = 0x7DA;
 	vertexCursor->v.tc[1] = 0x7DA;
@@ -447,8 +447,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = ((arg0->posnX - depthCosine) - widthNegativeSine);
-	vertexCursor->v.ob[2] = ((arg0->posnZ - depthSine) - widthCosine);
+	vertexCursor->v.ob[0] = ((arg0->positionX - depthCosine) - widthNegativeSine);
+	vertexCursor->v.ob[2] = ((arg0->positionZ - depthSine) - widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[0] = 0x7DA;
 	vertexCursor->v.tc[1] = 0;
@@ -459,9 +459,9 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = arg0->posnX;
-	vertexCursor->v.ob[2] = arg0->posnZ;
-	vertexCursor->v.ob[1] = sampleHeight(arg0->posnX, arg0->posnZ);
+	vertexCursor->v.ob[0] = arg0->positionX;
+	vertexCursor->v.ob[2] = arg0->positionZ;
+	vertexCursor->v.ob[1] = sampleHeight(arg0->positionX, arg0->positionZ);
 	vertexCursor->v.tc[1] = 0x3ED;
 	vertexCursor->v.tc[0] = vertexCursor->v.tc[1];
 	vertexCursor->v.cn[2] = 0;
@@ -495,8 +495,8 @@ void DisplayVehicleShadows(void) {
 	if (i--) {
 		do {
 			VehicleInstance *v = &vehicleInstances[D_80158E80[i]];
-			if ((v->flags & 0x8000) && func_800703B0_7F360(v->posnX, v->posnZ) != 0 &&
-				func_800B93AC_C835C(v->posnX, v->posnZ, 0xA0, (s32)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
+			if ((v->flags & 0x8000) && func_800703B0_7F360(v->positionX, v->positionZ) != 0 &&
+				func_800B93AC_C835C(v->positionX, v->positionZ, 0xA0, (s32)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				do { } while (0);
 				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->typeIndex]);
 			}

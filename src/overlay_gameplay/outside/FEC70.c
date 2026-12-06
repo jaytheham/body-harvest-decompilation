@@ -236,10 +236,10 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 		break;
 
 	case 1:
-		D_80157586 = D_80052B34->posnX >> 2;
-		D_80157588 = D_80052B34->posnY >> 2;
+		D_80157586 = D_80052B34->positionX >> 2;
+		D_80157588 = D_80052B34->positionY >> 2;
 		D_80157588 += vehicleTypes[D_80052B34->typeIndex].height >> 3;
-		D_8015758A = D_80052B34->posnZ >> 2;
+		D_8015758A = D_80052B34->positionZ >> 2;
 		break;
 
 	case 2:
@@ -250,9 +250,9 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 		break;
 
 	case 3:
-		D_80157586 = vehicleInstances[entry->targetIndex].posnX >> 2;
-		D_80157588 = vehicleInstances[entry->targetIndex].posnY >> 2;
-		D_8015758A = vehicleInstances[entry->targetIndex].posnZ >> 2;
+		D_80157586 = vehicleInstances[entry->targetIndex].positionX >> 2;
+		D_80157588 = vehicleInstances[entry->targetIndex].positionY >> 2;
+		D_8015758A = vehicleInstances[entry->targetIndex].positionZ >> 2;
 		break;
 	}
 
@@ -307,12 +307,12 @@ s32 func_800F066C_FF61C(void) {
 		targetZ = savedTarget.z.stored;
 		break;
 	case 1:
-		savedTarget.x.stored = D_80052B34->posnX >> 2;
-		targetY = D_80052B34->posnY;
+		savedTarget.x.stored = D_80052B34->positionX >> 2;
+		targetY = D_80052B34->positionY;
 		targetX = savedTarget.x.stored;
 		targetY >>= 2;
 		targetY += vehicleTypes[D_80052B34->typeIndex].height >> 3;
-		savedTarget.z.stored = D_80052B34->posnZ >> 2;
+		savedTarget.z.stored = D_80052B34->positionZ >> 2;
 		targetZ = savedTarget.z.stored;
 		break;
 	case 2: {
@@ -339,9 +339,9 @@ s32 func_800F066C_FF61C(void) {
 	case 3: {
 		VehicleInstance *vehicle = &vehicleInstances[entry->targetIndex];
 
-		targetX = vehicle->posnX >> 2;
-		targetY = vehicle->posnY >> 2;
-		targetZ = vehicle->posnZ >> 2;
+		targetX = vehicle->positionX >> 2;
+		targetY = vehicle->positionY >> 2;
+		targetZ = vehicle->positionZ >> 2;
 		break;
 	}
 	default:
@@ -553,8 +553,8 @@ void func_800F1004_FFFB4(void) {
 
 	if (D_80157FD0 <= 0) {
 		alien = &alienInstances[D_80157F94];
-		z = alien->posnZ - 0x3E8;
-		func_800B0710_BF6C0(alien->posnX, z);
+		z = alien->positionZ - 0x3E8;
+		func_800B0710_BF6C0(alien->positionX, z);
 		DequeueCallback(func_800F1004_FFFB4);
 	}
 }
@@ -588,8 +588,8 @@ s32 func_800F1134_1000E4(void) {
 	func_80013468_14068(0x11);
 	D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 	D_80159DDF = func_80120634_12F5E4();
-	focusX = alienInstances[D_80157F94].posnX;
-	focusZ = alienInstances[D_80157F94].posnZ;
+	focusX = alienInstances[D_80157F94].positionX;
+	focusZ = alienInstances[D_80157F94].positionZ;
 	if (currentLevel == LEVEL_AMERICA) {
 		x = buildingInstances[D_80159DDF].xCoord;
 		z = buildingInstances[D_80159DDF].zCoord;
@@ -850,19 +850,19 @@ int func_800F1DDC_100D8C(void) {
 		if (currentLevel == LEVEL_GREECE) {
 			func_800FB44C_10A3FC(D_80052B34, -5296.0f);
 			func_800FB484_10A434(D_80052B34, -7936.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		} else if (currentLevel == LEVEL_JAVA) {
 			func_800FB44C_10A3FC(D_80052B34, -256.0f);
 			func_800FB484_10A434(D_80052B34, 26624.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		} else if (currentLevel == LEVEL_AMERICA) {
 			func_800FB44C_10A3FC(D_80052B34, -19712.0f);
 			func_800FB484_10A434(D_80052B34, 13312.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		} else {
 			func_800FB44C_10A3FC(D_80052B34, 14336.0f);
 			func_800FB484_10A434(D_80052B34, 24576.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->posnX, D_80052B34->posnZ));
+			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		}
 
 		f12 = 0.0f;
@@ -1000,7 +1000,7 @@ int func_800F1DDC_100D8C(void) {
 		func_800EC484_FB434(D_80052B34, currentControllerStates);
 		func_800EB0C8_FA078(D_80052B34);
 
-		temp = func_800B84D0_C7480(D_80052B34->posnX, D_80052B34->posnZ) >> 8;
+		temp = func_800B84D0_C7480(D_80052B34->positionX, D_80052B34->positionZ) >> 8;
 		if (D_80157F8E < 0x17) {
 			func_800FB468_10A418(D_80052B34, ((f32)temp + 44.0f) - ((f32)(D_80157F8E * 2)));
 		} else {

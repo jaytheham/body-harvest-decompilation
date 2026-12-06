@@ -197,9 +197,9 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
     s16 sinPitch;
     s16 sp5C;
 
-    sp7A = arg0->posnX + arg2;
-	sp78 = arg0->posnY + arg3;
-	sp76 = arg0->posnZ + arg4;
+    sp7A = arg0->positionX + arg2;
+	sp78 = arg0->positionY + arg3;
+	sp76 = arg0->positionZ + arg4;
 
 	negArg5 = -arg5;
 	
@@ -250,12 +250,12 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		if ((arg0 == D_80052B34) && (arg1->unk13 < 0x32)) {
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = coss(D_80052B34->direction);
-			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incX));
+			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementX));
 			sinPitch = sins(D_80052B34->elevation);
-			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->incY));
+			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->incrementY));
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = sins(D_80052B34->direction);
-			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incZ));
+			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementZ));
 		}
 	}
 
@@ -457,7 +457,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	}
 	if (arg0->typeIndex != 0)
 	{
-		sp44 = func_800DF038_EDFE8(arg0->posnX, arg0->posnY, arg0->posnZ, vehicleTypes[arg0->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
+		sp44 = func_800DF038_EDFE8(arg0->positionX, arg0->positionY, arg0->positionZ, vehicleTypes[arg0->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
 	}
 	arg0->hitPoints = 0;
 	if (arg0 == D_80052B34)
@@ -472,9 +472,9 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		}
 		if ((arg0->typeIndex == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
 		{
-			if (waterLevel < D_80052B34->posnY) // if above water, scream?
+			if (waterLevel < D_80052B34->positionY) // if above water, scream?
 			{
-				func_801371B8_146168(0, 0x185, D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, 0.25f);
+				func_801371B8_146168(0, 0x185, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 0.25f);
 			}
 			func_80133260_142210(&D_80160080);
 			func_80006DAC_79AC(0x64, 0); // 5 second transition to frontend/game over
@@ -494,9 +494,9 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		for (i = 0; i < 2; i++)
 		{
 			// Play sound effect at vehicle position
-			func_801371B8_146168(0, 0x185, arg0->posnX, arg0->posnY, arg0->posnZ, x + ((f32)(func_800038E0_44E0() % 100) / div));
+			func_801371B8_146168(0, 0x185, arg0->positionX, arg0->positionY, arg0->positionZ, x + ((f32)(func_800038E0_44E0() % 100) / div));
 			// Spawn particle effect at vehicle position
-			CreateExplosionChunk(arg0->posnX, arg0->posnY, arg0->posnZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].unk36 * 2, slot, 1);
+			CreateExplosionChunk(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].unk36 * 2, slot, 1);
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
@@ -504,12 +504,12 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	{
 		osSyncPrintf("Destroy scud END THE GAME\n");
 		// Create nuke
-		CreateNukeEffect(arg0->posnX, arg0->posnY, arg0->posnZ, 5);
+		CreateNukeEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 5);
 		// If player is in a vehicle
 		if (D_80052B34->typeIndex != 0)
 		{
 			// Create explosion at vehicle position
-			func_800DF038_EDFE8(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, vehicleTypes[D_80052B34->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
+			func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
 			D_80052B34->hitPoints = 0;
 			// Mark player vehicle as destroyed
 			func_800FDD8C_10CD3C(D_80052B34);
@@ -632,15 +632,15 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 			if (((entity.vehicle->flags & VEHICLE_FLAG_INSIDE_PLAY_BOUNDS) != 0) && (entity.vehicle != arg5)) {
 
 				vehType = &vehicleTypes[entity.vehicle->typeIndex];
-				dx = (arg0 - entity.vehicle->posnX) >> 2;
-				dy = (arg1 - entity.vehicle->posnY) >> 2;
-				dz = (arg2 - entity.vehicle->posnZ) >> 2;
+				dx = (arg0 - entity.vehicle->positionX) >> 2;
+				dy = (arg1 - entity.vehicle->positionY) >> 2;
+				dz = (arg2 - entity.vehicle->positionZ) >> 2;
 				distSq = (dx * dx) + (dy * dy) + (dz * dz);
 				if ((u32)radiusSq >= distSq) {
 					dist = (u32)sqrtf((f32)distSq);
 					damage = (s32)(((f32)(arg4 - dist) * scale) * (f32)(arg4 - dist));
 					if (damage != 0) {
-						result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.vehicle->posnX, entity.vehicle->posnY + vehType->height, entity.vehicle->posnZ, &hitObj);
+						result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.vehicle->positionX, entity.vehicle->positionY + vehType->height, entity.vehicle->positionZ, &hitObj);
 						if (result == 3) {
 							damage >>= 2;
 						} else if ((VehicleInstance *)hitObj != entity.vehicle) {
@@ -688,15 +688,15 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 
 		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->stage == 0xFF) || (currentShieldWallIndex == entity.alien->stage)) && (entity.alien->typeIndex != 0)) {
 
-			dx = (arg0 - entity.alien->posnX) >> 2;
-			dy = (arg1 - entity.alien->posnY) >> 2;
-			dz = (arg2 - entity.alien->posnZ) >> 2;
+			dx = (arg0 - entity.alien->positionX) >> 2;
+			dy = (arg1 - entity.alien->positionY) >> 2;
+			dz = (arg2 - entity.alien->positionZ) >> 2;
 			distSq = (dx * dx) + (dy * dy) + (dz * dz);
 			if ((u32)radiusSq >= distSq) {
 				dist = (u32)sqrtf((f32)distSq);
 				damage = (s32)(((f32)(arg4 - dist) * scale) * (f32)(arg4 - dist));
 				if (damage != 0) {
-					result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.alien->posnX, alienTypes[entity.alien->typeIndex].unk38 + entity.alien->posnY, entity.alien->posnZ, &hitObj);
+					result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.alien->positionX, alienTypes[entity.alien->typeIndex].unk38 + entity.alien->positionY, entity.alien->positionZ, &hitObj);
 					if (result == 3) {
 						damage >>= 2;
 					} else if ((AlienInstance *)hitObj != entity.alien) {
@@ -1457,20 +1457,20 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 				entity.vehicle = &vehicleInstances[D_80158E80[vehicleCount]];
 				hit.pointer = &CollisionHitRecord;
 				data.vehicle = &vehicleTypes[entity.vehicle->typeIndex];
-				if ((entity.vehicle == arg0) || (entity.vehicle->posnX < minX) || (entity.vehicle->posnX > maxX) || (entity.vehicle->posnZ < minZ) || (entity.vehicle->posnZ > maxZ)) { continue; }
+				if ((entity.vehicle == arg0) || (entity.vehicle->positionX < minX) || (entity.vehicle->positionX > maxX) || (entity.vehicle->positionZ < minZ) || (entity.vehicle->positionZ > maxZ)) { continue; }
 					if (dx == 0 && dz == 0) {
-						if ((entity.vehicle->posnY + data.vehicle->height) >= *arg5) {
+						if ((entity.vehicle->positionY + data.vehicle->height) >= *arg5) {
 							func_8010C4EC_11B49C(entity.vehicle);
 							if (func_8010CF7C_11BF2C((s16)x, (s16)z) != 0) {
 								hit.bits += x * 0;
 								hit.pointer->unk0 = (s16)x;
-								hitCoordinate = (u16)(entity.vehicle->posnY + data.vehicle->height);
+								hitCoordinate = (u16)(entity.vehicle->positionY + data.vehicle->height);
 								/* Keep the stores on one line for IDO scheduling. */
 								if (1) {} CollisionHitRecord.unk2 = hitCoordinate; hit.pointer->unk4 = (s16)z; exactHit = 1; bestDistF = (f32)distSqBest;
 							} else { continue; }
 						} else { continue; }
 					} else {
-					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->posnX, entity.vehicle->posnZ);
+					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->positionX, entity.vehicle->positionZ);
 					if (lineDist < data.vehicle->unk8) {
 						switch (data.vehicle->unk16 & 0xF) {
 						case 0: {
@@ -1481,10 +1481,10 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							scratch = z - *arg6;
 							dy = (-scratch < scratch) ? scratch : -scratch;
 							if (dy < absX) {
-								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.vehicle->posnX, entity.vehicle->posnY);
+								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.vehicle->positionX, entity.vehicle->positionY);
 								if (data.vehicle->unk8 < scratch) continue;
 							} else {
-								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.vehicle->posnZ, entity.vehicle->posnY);
+								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.vehicle->positionZ, entity.vehicle->positionY);
 								if (data.vehicle->unk8 < scratch) continue;
 							}
 							if (1) {}
@@ -1493,11 +1493,11 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							break;
 						}
 						case 1:
-							dx = (x - entity.vehicle->posnX) >> 2;
-							y = (arg2 - entity.vehicle->posnY) >> 2;
-							dz = (z - entity.vehicle->posnZ) >> 2;
+							dx = (x - entity.vehicle->positionX) >> 2;
+							y = (arg2 - entity.vehicle->positionY) >> 2;
+							dz = (z - entity.vehicle->positionZ) >> 2;
 							scratch = (s32)(((f32)(*arg5 - arg2) * sqrtf((f32)((dx * dx) + (y * y) + (dz * dz)) / pathDistSq)) + (f32)arg2);
-							y = entity.vehicle->posnY;
+							y = entity.vehicle->positionY;
 							if ((scratch < y) || (scratch > (s32)y + data.vehicle->height)) continue;
 							CollisionHitRecord.unk8 = 0;
 							bestDistF = (f32)distSqBest;
@@ -1509,7 +1509,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							dx = (x - hitX) >> 2;
 							dz = (z - hitZ) >> 2;
 							scratch = (s32)(((f32)(*arg5 - arg2) * sqrtf((f32)((dx * dx) + (dz * dz)) / pathDistSq)) + (f32)arg2);
-							y = entity.vehicle->posnY;
+							y = entity.vehicle->positionY;
 							if ((scratch < y) || (scratch > (s32)y + data.vehicle->height)) continue;
 							CollisionHitRecord.unk0 = hitX;
 							hit.bits += x * 0;
@@ -1526,9 +1526,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					} else { continue; }
 				}
 
-				dx = (x - entity.vehicle->posnX) >> 2;
-				y = (arg2 - entity.vehicle->posnY) >> 2;
-				dz = (z - entity.vehicle->posnZ) >> 2;
+				dx = (x - entity.vehicle->positionX) >> 2;
+				y = (arg2 - entity.vehicle->positionY) >> 2;
+				dz = (z - entity.vehicle->positionZ) >> 2;
 				objDist = (dx * dx) + (y * y) + (dz * dz);
 				if (objDist < bestDistF) {
 					lineDistBest = lineDist;
@@ -1537,9 +1537,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					distSqBest = objDist;
 
 					if (CollisionHitRecord.unk8 == 0) {
-						CollisionHitRecord.unk0 = entity.vehicle->posnX;
-						CollisionHitRecord.unk2 = entity.vehicle->posnY;
-						hitCoordinate = entity.vehicle->posnZ;
+						CollisionHitRecord.unk0 = entity.vehicle->positionX;
+						CollisionHitRecord.unk2 = entity.vehicle->positionY;
+						hitCoordinate = entity.vehicle->positionZ;
 						exactHit = 0;
 						CollisionHitRecord.unk4 = (u32)hitCoordinate & 0x7FFFFFFFU; /* Keep the signed load in the temporary register. */
 					}
@@ -1554,9 +1554,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 	do {
 		if ((arg0 != entity.alien) && (func_8012235C_13130C((Unk8004D0F8 *)entity.alien) != 0)
 			&& ((func_80122320_1312D0((s32)entity.alien) == 0) || (func_80122320_1312D0((s32)arg0) == 0))
-			&& (entity.alien->posnX >= minX) && (entity.alien->posnX <= maxX) && (entity.alien->posnZ >= minZ) && (entity.alien->posnZ <= maxZ)) {
+			&& (entity.alien->positionX >= minX) && (entity.alien->positionX <= maxX) && (entity.alien->positionZ >= minZ) && (entity.alien->positionZ <= maxZ)) {
 			data.alien = &alienTypes[entity.alien->typeIndex];
-			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->posnX, entity.alien->posnZ);
+			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->positionX, entity.alien->positionZ);
 			if (lineDist < data.alien->unk8) {
 				if ((data.alien->unk16 & 0xF) == 0) {
 					ax = x - *arg4;
@@ -1564,25 +1564,25 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					scratch = z - *arg6;
 					absZ = (-scratch < scratch) ? scratch : -scratch;
 					if (absZ < dy) {
-						scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.alien->posnX, entity.alien->posnY);
+						scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.alien->positionX, entity.alien->positionY);
 					} else {
-						scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.alien->posnZ, entity.alien->posnY);
+						scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.alien->positionZ, entity.alien->positionY);
 					}
 					if (data.alien->unk8 < scratch) {
 						continue;
 					}
 				}
-				dx = (x - entity.alien->posnX) >> 2;
-					y = (arg2 - entity.alien->posnY) >> 2;
-				dz = (z - entity.alien->posnZ) >> 2;
+				dx = (x - entity.alien->positionX) >> 2;
+					y = (arg2 - entity.alien->positionY) >> 2;
+				dz = (z - entity.alien->positionZ) >> 2;
 				if ((data.alien->unk16 & 0xF) == 1) {
 					ax = (s32)(((f32)(*arg5 - arg2)
 						* sqrtf((f32)((dx * dx) + (y * y) + (dz * dz)) / pathDistSq)) + (f32)arg2);
-					hitCoordinate = entity.alien->posnY;
+					hitCoordinate = entity.alien->positionY;
 					if ((data.alien->unk16 & 0x10) != 0) {
 						hitCoordinate -= data.alien->unk38;
 					}
-					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->posnY + data.alien->unk38 + 0x14))) {
+					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->positionY + data.alien->unk38 + 0x14))) {
 						continue;
 					}
 				}
@@ -1595,9 +1595,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					objThreshold = data.alien->unk8;
 					lineDistBest = lineDist;
 					distSqBest = objDist;
-					D_8015F9D0.unk0 = entity.alien->posnX; if (1) {}
-					D_8015F9D0.unk2 = entity.alien->posnY; if (1) {}
-					D_8015F9D0.unk4 = entity.alien->posnZ;
+					D_8015F9D0.unk0 = entity.alien->positionX; if (1) {}
+					D_8015F9D0.unk2 = entity.alien->positionY; if (1) {}
+					D_8015F9D0.unk4 = entity.alien->positionZ;
 					D_8015F9D0.unkC = (s32)entity.alien;
 					CollisionHitRecord.unk8 = 7;
 					if ((scratch = data.alien->unk5A) != -1) {
@@ -1776,7 +1776,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 
 		vehicle = &vehicleInstances[*activeList];
 		type = &vehicleTypes[vehicle->typeIndex];
-		if ((func_800047FC_53FC(vehicle->posnX - arg0) + func_800047FC_53FC(vehicle->posnZ - arg1)) < type->unk8)
+		if ((func_800047FC_53FC(vehicle->positionX - arg0) + func_800047FC_53FC(vehicle->positionZ - arg1)) < type->unk8)
 		{
 			func_80124C40_133BF0(vehicle, weaponTable[arg2].unk2, arg0, arg1);
 		}
@@ -1788,7 +1788,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 		if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0)
 		{
 			type = &alienTypes[alien->typeIndex];
-			if ((func_800047FC_53FC(alien->posnX - arg0) + func_800047FC_53FC(alien->posnZ - arg1)) < type->unk8)
+			if ((func_800047FC_53FC(alien->positionX - arg0) + func_800047FC_53FC(alien->positionZ - arg1)) < type->unk8)
 			{
 				func_80124C40_133BF0((EntityInstance *)alien, weaponTable[arg2].unk2, arg0, arg1);
 			}
@@ -1845,9 +1845,9 @@ void func_80128428_1373D8(AlienInstance *arg0, s16 arg1, s16 arg2, s16 arg3, s32
 
 	func_800044D4_50D4(sp38, sp24, sp30);
 
-	*arg4 = sp24[0] + arg0->posnX;
-	*arg5 = sp24[1] + arg0->posnY;
-	*arg6 = sp24[2] + arg0->posnZ;
+	*arg4 = sp24[0] + arg0->positionX;
+	*arg5 = sp24[1] + arg0->positionY;
+	*arg6 = sp24[2] + arg0->positionZ;
 }
 
 void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
@@ -1959,9 +1959,9 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 			activeList = &D_80158E80[i];
 			do {
 				vehicle = &vehicleInstances[*activeList];
-				absY = func_800047FC_53FC((s16)(s32)((f32)vehicle->posnY - arg0->unk4));
-				absX = func_800047FC_53FC((s16)(s32)((f32)vehicle->posnX - arg0->unk0));
-				if ((func_800047FC_53FC((s16)(s32)((f32)vehicle->posnZ - arg0->unk8)) + absX + absY) < vehicleTypes[vehicle->typeIndex].unk8) {
+				absY = func_800047FC_53FC((s16)(s32)((f32)vehicle->positionY - arg0->unk4));
+				absX = func_800047FC_53FC((s16)(s32)((f32)vehicle->positionX - arg0->unk0));
+				if ((func_800047FC_53FC((s16)(s32)((f32)vehicle->positionZ - arg0->unk8)) + absX + absY) < vehicleTypes[vehicle->typeIndex].unk8) {
 					if ((s32)vehicle != arg0->unk24) {
 						D_8015F9D0.unk8 = 5;
 						D_80158FE4 = vehicle;
@@ -1986,10 +1986,10 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 		 alien = &alienInstances[0xFE]; i = 0xFE; do {
 			if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0) {
 				alienType = &alienTypes[alien->typeIndex];
-				absY = func_800047FC_53FC((s16)(s32)((f32)alien->posnY - arg0->unk4));
-				absX = func_800047FC_53FC((s16)(s32)((f32)alien->posnX - arg0->unk0));
-				if ((func_800047FC_53FC((s16)(s32)((f32)alien->posnZ - arg0->unk8)) + absX + absY) < alienType->unk8) {
-					if (((s32)alien != arg0->unk24) && ((f32)alien->posnY < arg0->unk4) && (arg0->unk4 < (f32)(alien->posnY + alienType->unk38))) {
+				absY = func_800047FC_53FC((s16)(s32)((f32)alien->positionY - arg0->unk4));
+				absX = func_800047FC_53FC((s16)(s32)((f32)alien->positionX - arg0->unk0));
+				if ((func_800047FC_53FC((s16)(s32)((f32)alien->positionZ - arg0->unk8)) + absX + absY) < alienType->unk8) {
+					if (((s32)alien != arg0->unk24) && ((f32)alien->positionY < arg0->unk4) && (arg0->unk4 < (f32)(alien->positionY + alienType->unk38))) {
 						D_8015F9D0.unk8 = 7;
 						D_80158FEC = alien;
 						goto end_simulation;
@@ -2925,12 +2925,12 @@ void func_8012B26C_13A21C(void)
           if ((entity.vehicle->flags & VEHICLE_FLAG_INSIDE_PLAY_BOUNDS) != 0)
           {
             data.vehicle = &vehicleTypes[entity.vehicle->typeIndex];
-            distance = func_800047FC_53FC((s16) (entity.vehicle->posnX - projectile->unk0)) + func_800047FC_53FC((s16) (entity.vehicle->posnZ - projectile->unk8));
+            distance = func_800047FC_53FC((s16) (entity.vehicle->positionX - projectile->unk0)) + func_800047FC_53FC((s16) (entity.vehicle->positionZ - projectile->unk8));
             if ((data.vehicle->unk16 & 0xF) == 0)
             {
-              distance += func_800047FC_53FC((s16) (entity.vehicle->posnY - projectile->unk4));
+              distance += func_800047FC_53FC((s16) (entity.vehicle->positionY - projectile->unk4));
             }
-            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->posnY))) && (!(((f32) (entity.vehicle->posnY + data.vehicle->height)) < projectile->unk4))) && (((func_8010C4EC_11B49C(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
+            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((func_8010C4EC_11B49C(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
             {
               hitAngleOrTop = (s16) (func_80003824_4424(current, (f32) deltaZ) + 0x8000);
               alive = 0;
@@ -3012,17 +3012,17 @@ void func_8012B26C_13A21C(void)
             continue;
           }
           data.alien = &alienTypes[entity.alien->typeIndex];
-          distance = func_800047FC_53FC((s16) (entity.alien->posnX - projectile->unk0)) + func_800047FC_53FC((s16) (entity.alien->posnZ - projectile->unk8));
+          distance = func_800047FC_53FC((s16) (entity.alien->positionX - projectile->unk0)) + func_800047FC_53FC((s16) (entity.alien->positionZ - projectile->unk8));
           if ((data.alien->unk16 & 0xF) == 0)
           {
-            distance += func_800047FC_53FC((s16) (entity.alien->posnY - projectile->unk4));
+            distance += func_800047FC_53FC((s16) (entity.alien->positionY - projectile->unk4));
           }
-          testY = entity.alien->posnY;
+          testY = entity.alien->positionY;
           if ((data.alien->unk16 & 0x10) != 0)
           {
             testY -= data.alien->unk38;
           }
-          if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->posnY + data.alien->unk38))))
+          if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->positionY + data.alien->unk38))))
           {
             type = entity.alien->typeIndex;
             if (((type >= 0x1B) && (type < 0x20)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))
@@ -3778,10 +3778,10 @@ void func_8012E258_13D208(void) {
 						if (halfZ) {
 						}
 						minY = vehicleTypes[vehicle->typeIndex].unkC + ((halfZ < halfX) ? halfX : halfZ) + 0x64;
-						if (((vehicle->posnX - x >= 0) ? vehicle->posnX - x : -(vehicle->posnX - x)) < minY) {
-							top = (vehicle->posnZ - z >= 0) ? vehicle->posnZ - z : -(vehicle->posnZ - z);
+						if (((vehicle->positionX - x >= 0) ? vehicle->positionX - x : -(vehicle->positionX - x)) < minY) {
+							top = (vehicle->positionZ - z >= 0) ? vehicle->positionZ - z : -(vehicle->positionZ - z);
 							if (top < minY) {
-								if ((vehicleTypes[vehicle->typeIndex].height + vehicle->posnY >= y - halfY) && ((top = y + halfY) >= vehicle->posnY)) {
+								if ((vehicleTypes[vehicle->typeIndex].height + vehicle->positionY >= y - halfY) && ((top = y + halfY) >= vehicle->positionY)) {
 									side = 0;
 									if (!cornersReady) {
 										cornersReady = 1;
@@ -3795,7 +3795,7 @@ void func_8012E258_13D208(void) {
 										for (j = 4; j--;) {
 											f32 fx;
 											f32 fz;
-											fx = D_80159D78[j] + vehicle->realXPos;
+											fx = D_80159D78[j] + vehicle->realXPosition;
 											fz = D_80159D98[j] + vehicle->unk54;
 											if ((f32)minX < fx) {
 												minX = (s16)fx;
@@ -3838,7 +3838,7 @@ void func_8012E258_13D208(void) {
 										if ((side > 0) && (entry->unk2C == 2)) {
 											osSyncPrintf(D_801453B0_154360);
 											func_800FB468_10A418(vehicle, (f32)top);
-											vehicle->incY = 0.0f;
+											vehicle->incrementY = 0.0f;
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
 											}
@@ -3866,7 +3866,7 @@ void func_8012E258_13D208(void) {
 										}
 									}
 									if (side > 0) {
-										if ((top - vehicle->posnY) < collisionIdx) {
+										if ((top - vehicle->positionY) < collisionIdx) {
 											behavior = 1;
 										} else {
 											minForward = pushX;
@@ -3883,7 +3883,7 @@ void func_8012E258_13D208(void) {
 										zMax = z + halfZ;
 										zMin = z - halfZ;
 										if (func_8010CF7C_11BF2C(xMax, zMax) != 0) {
-											if ((top - vehicle->posnY) < collisionIdx) {
+											if ((top - vehicle->positionY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = 10;
@@ -3892,7 +3892,7 @@ void func_8012E258_13D208(void) {
 											}
 										}
 										if (func_8010CF7C_11BF2C(xMax, zMin) != 0) {
-											if ((top - vehicle->posnY) < collisionIdx) {
+											if ((top - vehicle->positionY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = 10;
@@ -3901,7 +3901,7 @@ void func_8012E258_13D208(void) {
 											}
 										}
 										if (func_8010CF7C_11BF2C(xMin, zMax) != 0) {
-											if ((top - vehicle->posnY) < collisionIdx) {
+											if ((top - vehicle->positionY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = -10;
@@ -3910,7 +3910,7 @@ void func_8012E258_13D208(void) {
 											}
 										}
 										if (func_8010CF7C_11BF2C(xMin, zMin) != 0) {
-											if ((top - vehicle->posnY) < collisionIdx) {
+											if ((top - vehicle->positionY) < collisionIdx) {
 												behavior = 1;
 											} else {
 												minForward = -10;
@@ -3923,7 +3923,7 @@ void func_8012E258_13D208(void) {
 										switch (behavior) {
 											case 1:
 											func_800FB468_10A418(vehicle, (f32)top);
-											vehicle->incY = 0.0f;
+											vehicle->incrementY = 0.0f;
 											func_800FB3C4_10A374(vehicle, (f32)((f64)entry->unkC / 65536.0));
 											func_800FB40C_10A3BC(vehicle, (f32)((f64)entry->unk14 / 65536.0));
 											if (entry->unk20 != NULL) {

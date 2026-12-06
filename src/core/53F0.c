@@ -48,8 +48,8 @@ s32 func_800047FC_53FC(s16 arg0) {
 
 // US func_80004818_5418
 s32 IsPlayerWithinXTilesOf(s8 arg0, s8 arg1, u8 arg2) {
-	s8 x = (s8)(D_80052B34->posnX >> 8);
-	s8 z = (s8)(D_80052B34->posnZ >> 8);
+	s8 x = (s8)(D_80052B34->positionX >> 8);
+	s8 z = (s8)(D_80052B34->positionZ >> 8);
 	s32 dx, dz, abs_dx, abs_dz;
 
 	dx = x - arg0;
@@ -667,7 +667,7 @@ void func_800069FC_75FC(void)
 	sp44 = ((s32)((((s32)((D_80047964 * 2) & 0xFFFF)) >> 2) * 0x140)) / 8192;
 	if (D_80052B34 != NULL)
 	{
-		var_f0 = (f32)D_80052B34->posnY;
+		var_f0 = (f32)D_80052B34->positionY;
 	}
 	else
 	{
@@ -1027,16 +1027,16 @@ void func_80007728_8328(u8 *arg0, s16 *arg1, s16 *arg2) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			*arg1 = D_80052B34->posnX;
-			*arg2 = D_80052B34->posnZ;
+			*arg1 = D_80052B34->positionX;
+			*arg2 = D_80052B34->positionZ;
 			return;
 		case 0x9A:
-			*arg1 = vehicleInstances[arg0[1]].posnX;
-			*arg2 = vehicleInstances[arg0[1]].posnZ;
+			*arg1 = vehicleInstances[arg0[1]].positionX;
+			*arg2 = vehicleInstances[arg0[1]].positionZ;
 			return;
 		case 0x9B:
-			*arg1 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].posnX;
-			*arg2 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].posnZ;
+			*arg1 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].positionX;
+			*arg2 = alienInstances[D_8004D160[arg0[1] * 2 + 1]].positionZ;
 			return;
 		case 0x99:
 			*arg1 = buildingInstances[arg0[1]].xCoord;
