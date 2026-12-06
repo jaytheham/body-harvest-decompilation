@@ -337,7 +337,6 @@ D_80043243 = saveFileBuffer + 0x83;
 D_800476C8_words = D_800476C8;
 D_800476F0 = D_800476C8 + 0x28;
 D_8004DC74 = callbackFunctions + 0xC;
-D_8004E798 = vehicleInstances + 0xAC8;
 D_80051458 = buildingInstances + 0x980;
 D_800521F0 = buildingInstances + 0x1718;
 D_80052B44 = D_80052B40 + 0x4;

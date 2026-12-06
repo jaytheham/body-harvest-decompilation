@@ -76,7 +76,6 @@ void func_802DDFF0_2C0420(u8 arg0);
 void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, f32 arg8);
 
 extern u8 D_8004D1B1; // AI - Part of mission flag array D_8004D1B0
-extern VehicleInstance D_8004E798;
 extern void (*siberiaMissionFuncTable[])(void); // (US D_802E0DF0_2C3220) (src: GUESS, high)
 extern Vec3s D_802E0E6C_2C329C[5];
 extern u32 D_802E0E8C_2C32BC[4];
