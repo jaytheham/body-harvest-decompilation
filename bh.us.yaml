@@ -644,11 +644,21 @@ segments:
     subsegments:
       - [0x1E5660, .data, overlay_level/greece/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
+  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_greece_signposts
+    type: code
+    start: 0x1E5F90
+    vram: 0x80258330
+    vram_symbol: D_80258330
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x1E5F90, .data, overlay_level/greece/signposts] # 32 x SignpostData (3 bytes)
+
   - name: overlay_level_greece_data_tail
     type: bin
-    start: 0x1E5F90
+    start: 0x1E5FF0
     subsegments:
-      - [0x1E5F90, bin, overlay_level/greece/signposts]
       - [0x1E5FF0, bin, overlay_level/greece/english_sign_strings]
       - [0x1E6BF0, bin, overlay_level/greece/english_sign_string_offsets]
       - [0x1E6CF0, bin, overlay_level/greece/french_sign_strings]
@@ -768,11 +778,21 @@ segments:
     subsegments:
       - [0x24C090, .data, overlay_level/java/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
+  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_java_signposts
+    type: code
+    start: 0x24C9C0
+    vram: 0x80258330
+    vram_symbol: D_80258330
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x24C9C0, .data, overlay_level/java/signposts] # 32 x SignpostData (3 bytes)
+
   - name: overlay_level_java_data_tail
     type: bin
-    start: 0x24C9C0
+    start: 0x24CA20
     subsegments:
-      - [0x24C9C0, bin, overlay_level/java/java_signposts]
       - [0x24CA20, bin, overlay_level/java/java_english_sign_strings]
       - [0x24D620, bin, overlay_level/java/java_english_sign_string_offsets]
       - [0x24D720, bin, overlay_level/java/java_french_sign_strings]
@@ -894,11 +914,21 @@ segments:
     subsegments:
       - [0x2AED80, .data, overlay_level/america/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
+  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_america_signposts
+    type: code
+    start: 0x2AF6B0
+    vram: 0x80258330
+    vram_symbol: D_80258330
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x2AF6B0, .data, overlay_level/america/signposts] # 32 x SignpostData (3 bytes)
+
   - name: overlay_level_america_data_tail
     type: bin
-    start: 0x2AF6B0
+    start: 0x2AF710
     subsegments:
-      - [0x2AF6B0, bin, overlay_level/america/america_signposts]
       - [0x2AF710, bin, overlay_level/america/america_english_sign_strings]
       - [0x2B0310, bin, overlay_level/america/america_english_sign_string_offsets]
       - [0x2B0410, bin, overlay_level/america/america_french_sign_strings]
@@ -1020,11 +1050,21 @@ segments:
     subsegments:
       - [0x310AA0, .data, overlay_level/siberia/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
+  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_siberia_signposts
+    type: code
+    start: 0x3113D0
+    vram: 0x80258330
+    vram_symbol: D_80258330
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x3113D0, .data, overlay_level/siberia/signposts] # 32 x SignpostData (3 bytes)
+
   - name: overlay_level_siberia_data_tail
     type: bin
-    start: 0x3113D0
+    start: 0x311430
     subsegments:
-      - [0x3113D0, bin, overlay_level/siberia/signposts]
       - [0x311430, bin, overlay_level/siberia/english_sign_strings]
       - [0x312030, bin, overlay_level/siberia/english_sign_string_offsets]
       - [0x312130, bin, overlay_level/siberia/french_sign_strings]
@@ -1144,11 +1184,21 @@ segments:
     subsegments:
       - [0x36E440, .data, overlay_level/comet/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
+  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  - name: overlay_level_comet_signposts
+    type: code
+    start: 0x36ED70
+    vram: 0x80258330
+    vram_symbol: D_80258330
+    exclusive_ram_id: level_signposts
+    overlay: true
+    subsegments:
+      - [0x36ED70, .data, overlay_level/comet/signposts] # 32 x SignpostData (3 bytes)
+
   - name: overlay_level_comet_data_tail
     type: bin
-    start: 0x36ED70
+    start: 0x36EDD0
     subsegments:
-      - [0x36ED70, bin, overlay_level/comet/comet_signposts]
       - [0x36EDD0, bin, overlay_level/comet/comet_english_sign_strings]
       - [0x36F9D0, bin, overlay_level/comet/comet_english_sign_string_offsets]
       - [0x36FAD0, bin, overlay_level/comet/comet_french_sign_strings]

@@ -10,6 +10,11 @@ overlay_level/java/vehicle_types.c
 overlay_level/america/vehicle_types.c
 overlay_level/siberia/vehicle_types.c
 overlay_level/comet/vehicle_types.c
+overlay_level/greece/signposts.c
+overlay_level/java/signposts.c
+overlay_level/america/signposts.c
+overlay_level/siberia/signposts.c
+overlay_level/comet/signposts.c
 overlay_level/java/doors.c
 overlay_level/java/bc_points.c
 overlay_level/america/doors.c
