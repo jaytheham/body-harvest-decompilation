@@ -329,8 +329,7 @@ verify: $(TARGET).z64
 	@sha1sum --check $(BASENAME).$(VERSION).sha1
 
 no_verify: $(TARGET).z64
-	@echo "Skipping SHA1SUM check, updating CRC"
-	@$(PYTHON) $(N64CRC) $(TARGET).z64
+	@echo "Skipping SHA1SUM check"
 
 progress: dirs $(VERIFY) progress.csv
 
@@ -404,8 +403,11 @@ $(TARGET).bin: $(TARGET).elf
 	@$(OBJCOPY) $(OBJCOPYFLAGS) $< $@
 	$(PRINT) "[$(CYAN) objcpy $(NO_COL)]  $<\n"
 
+# The header CRC is recomputed for every build, so a build of changed code boots. For the
+# original code it is the CRC the ROM already has.
 $(TARGET).z64: $(TARGET).bin
 	@cp $< $@
+	@$(PYTHON) $(N64CRC) $@ > /dev/null
 
 $(BUILD_DIR)/$(LIBULTRA): $(LIBULTRA)
 	@mkdir -p $$(dirname $@)

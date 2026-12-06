@@ -1031,15 +1031,10 @@ void func_800EC468_FB418(void) { playerStateFlags &= ~PLAYER_STATE_FLAG_WARPING;
 
 s16 D_801575C0;
 s16 D_801575C2;
-#ifdef NON_MATCHING
-s32 D_801575C8;
-s32 D_801575CC;
-#else
-/* D_801575C8 and D_801575CC follow interactionProgress (a static in func_800ED78C_FC73C), but
- * func_800EC484_FB434 uses D_801575CC first, and IDO lays out BSS in order of first use. The
- * original linked them after this file's BSS as common symbols; a matching build provides them
- * at that offset (undefined_syms_auto) instead. */
-#endif
+/* D_801575C8 and D_801575CC follow interactionProgress, a static in func_800ED78C_FC73C, and IDO
+ * lays out BSS in order of first use, so they are defined after that function.
+ * func_800EC484_FB434 comes first and reaches D_801575CC as D_801575CC_Turn (undefined_syms). */
+extern s32 D_801575CC_Turn;
 
 void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 	static s16 D_8013FC0C_14EBBC = 0;
@@ -1186,16 +1181,16 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 				D_8013FC10_14EBC0 = var_f2;
 
 				if (stickX[1] < 0) {
-					D_801575CC = (s32)((f32)(s16)(s32)(((f64)sp90 * -2.5 * 32768.0) / 180.0) * var_f12);
+					D_801575CC_Turn = (s32)((f32)(s16)(s32)(((f64)sp90 * -2.5 * 32768.0) / 180.0) * var_f12);
 				} else {
-					D_801575CC = (s32)((f32)(s16)(s32)(((f64)sp90 * 2.5 * 32768.0) / 180.0) * var_f12);
+					D_801575CC_Turn = (s32)((f32)(s16)(s32)(((f64)sp90 * 2.5 * 32768.0) / 180.0) * var_f12);
 				}
 
 				if (currentControllerStates[0].button & BUTTON_A) {
-					D_801575CC *= 2;
+					D_801575CC_Turn *= 2;
 				}
 
-				arg0->unkE += D_801575CC;
+				arg0->unkE += D_801575CC_Turn;
 
 				if (arg1->button & 2) {
 					func_800EB534_FA4E4(&D_80157600, ANIM_ROLL_LEFT, 0, sp68);
@@ -1849,6 +1844,9 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 		D_8013FC04_14EBB4[0] = 0.0f;
 	}
 }
+
+s32 D_801575C8;
+s32 D_801575CC;
 
 
 // Is first weapon model valid

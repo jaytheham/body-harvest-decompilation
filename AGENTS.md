@@ -1,6 +1,6 @@
 ## Overview
 
-This is a matching decompilation project for Body Harvest (N64). The goal is to create C code that compiles to the exact same assembly as the original game ROM.
+This is a matching decompilation project for Body Harvest (N64). The goal is to create C code that compiles to the exact same assembly as the original game ROM. While also supporting the ability to modify that code to create custom builds without any special tooling - using the same pipelines that produce the matching builds.
 C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 
 ## Project Structure

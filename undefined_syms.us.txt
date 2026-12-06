@@ -137,9 +137,10 @@ D_802E7C6C = overlay_level_comet_data_bin + 0x3C; /* 0x802E7C6C */
  * where C has several. They go when the gap is split at these addresses. */
 
 /* ---------------------------------------------------------------------------
- * Tentative C definitions that C needs for codegen. IDO would make them common
- * symbols, which the linker places elsewhere, so their storage is a gap label
- * and the C name is an alias of it (see docs/shiftable-builds.md).
+ * Tentative C definitions that C needs for codegen: IDO shares a %hi across a
+ * variable's offsets only when the variable is defined in the same file (extern
+ * and -common both lose it). Their storage is where the variable belongs and the
+ * C name is an alias of it (see docs/shiftable-builds.md).
  * ------------------------------------------------------------------------- */
 
 D_8004DC48 = D_8004DC48_storage; /* 0x8004DC48, core BSS */
@@ -234,6 +235,7 @@ D_80140CF8_Reset = D_80140CF8_14FCA8;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80140CFC_Decrement = D_80140CFC_14FCAC;
 D_80157FE4_Write = D_80157FE4; /* 0x80157FE4, overlay_gameplay_outside BSS */
+D_801575CC_Turn = D_801575CC; /* F9230.c: used before it is defined, see there */
 D_802E7C38_R = D_802E7C38;
 D_802E7C44_Write = D_802E7C44;
 

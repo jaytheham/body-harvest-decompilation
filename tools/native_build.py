@@ -405,9 +405,11 @@ def build(args):
     rom = build_dir / f"bh.{args.version}.z64"
     shutil.copyfile(build_dir / f"bh.{args.version}.bin", rom)
     marker.write_text(config)
+    # The header CRC is recomputed for every build, so a build of changed code boots. For the
+    # original code it is the CRC the ROM already has.
+    run([sys.executable, "tools/n64crc.py", rom], quiet=True)
     if args.non_matching:
-        run([sys.executable, "tools/n64crc.py", rom])
-        print("Skipping SHA1 check (NON_MATCHING); CRC updated.")
+        print("Skipping SHA1 check (NON_MATCHING).")
     else:
         expected = (ROOT / f"bh.{args.version}.sha1").read_text().split()[0].lower()
         actual = hashlib.sha1(rom.read_bytes()).hexdigest()
