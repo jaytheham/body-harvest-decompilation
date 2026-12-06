@@ -17,7 +17,8 @@ s32 D_801575A0;
 void *D_801575A4;
 
 // StripModelToBones
-Gfx* func_800E88C0_F7870(s32 arg0, s32 arg1) {
+// US func_800E88C0_F7870 (src: EXE, high)
+Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 	ShadowModelCommand temp;
 	Gfx* src;
 	s8 opcode;
@@ -143,7 +144,7 @@ void GenerateVehicleShadow(void) {
 	}
 
 	if (D_80052B34->typeIndex != 0) {
-		gSPDisplayList(displayListCursor++, func_800E88C0_F7870(vehicleType->modelDL, 1));
+		gSPDisplayList(displayListCursor++, StripModelToBones(vehicleType->modelDL, 1));
 	} else {
 		gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 
@@ -192,7 +193,7 @@ void GenerateVehicleShadow(void) {
 					(model != D_5032038) && (model != D_5030BA0) && (model != D_5030CE8) &&
 					(model != D_5030E30) && (model != D_5030F18) && (model != D_5030FF8) &&
 					(model != D_50310D8) && (model != D_9043D50) && (model != D_50445A0)) {
-					gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32)model, 0));
+					gSPDisplayList(displayListCursor++, StripModelToBones((s32)model, 0));
 				}
 			}
 

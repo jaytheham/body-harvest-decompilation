@@ -1408,7 +1408,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 	if ((D_800E6A68 & 0x100) == 0x100) {
 		if (((Unk165E60AnimState *)D_800E6F00)->unk18 >= frameHalfSrc) {
 			osSyncPrintf("Call Doug - inSearchObject() NOW!\n");
-			func_8007B124_1631E4(D_800E6A1C);
+			inSearchObject(D_800E6A1C);
 			D_800E6A68 &= ~0x100;
 		}
 	}
@@ -1611,7 +1611,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 
 			if (cutsceneFrame == D_800A05FC_1886BC[D_800E6A34].unk4) {
-				func_8007B124_1631E4(D_800E6A1C);
+				inSearchObject(D_800E6A1C);
 				if (D_800E6A34 == 7) {
 					func_8007DAA8_165B68(&D_800E6AD8, 0x73, NULL, 0.0f, 0x10);
 				}

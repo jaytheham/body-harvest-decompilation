@@ -9950,7 +9950,8 @@ void func_800E0E9C_EFE4C(s16 arg0, s16 arg1, u16 arg2)
 	func_801372B4_146264(arg0, (s16)(waterLevel + 4), arg1, 1);
 }
 
-void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
+// US func_800E0F4C_EFEFC (src: EXE, high)
+void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	Unk800E0F4CEntry *entry;
 	u16 radius;
 	EffectColorPalette sp5C;

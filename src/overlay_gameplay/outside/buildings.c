@@ -2899,16 +2899,16 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 
 	if (value & 0x80) {
 		if ((s32) type->model == (s32) D_5002D40) {
-			gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) D_5002D40, 2));
+			gSPDisplayList(displayListCursor++, StripModelToBones((s32) D_5002D40, 2));
 		} else if (type->damagedModel != 0) {
-			gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) type->damagedModel, 2));
+			gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->damagedModel, 2));
 		} else {
-			gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) type->model, 2));
+			gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->model, 2));
 		}
 	} else if ((s32) type->model == (s32) D_5002D40) {
-		gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) D_5002D40, 2));
+		gSPDisplayList(displayListCursor++, StripModelToBones((s32) D_5002D40, 2));
 	} else {
-		gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) type->model, 2));
+		gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->model, 2));
 	}
 
 	value = D_8015EA28 - value;

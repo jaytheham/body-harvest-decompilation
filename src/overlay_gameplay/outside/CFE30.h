@@ -210,7 +210,7 @@ s32 func_800C2274_D1224(s16, s16, s16, u8);
 s16 func_800C3BD8_D2B88(s16, s16, s16, u16, u16, u8, u8, u8);
 void func_800C3D88_D2D38(s16, s16, s16, s16);
 void func_800E0E9C_EFE4C(s16, s16, u16);
-void func_800E0F4C_EFEFC(s16, s16, s16, s32);
+void CreateExplosion(s16, s16, s16, s32);
 void func_800E2720_F16D0(s32);
 u8 func_800D5FD4_E4F84(s16, s16, s16, u8, u8, u8);
 void func_800D9B14_E8AC4(s16 arg0, s16 arg1, s16 arg2, s16 arg3);

@@ -832,7 +832,7 @@ void func_802D614C_1EEE5C(void)
 	{
 		func_8011C080_12B030(0x32);
 		func_8011C080_12B030(0x31);
-		func_800E0F4C_EFEFC(buildingInstances[49].xCoord, (s16)(waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
+		CreateExplosion(buildingInstances[49].xCoord, (s16)(waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
 		DequeueCallback((void *)func_802D614C_1EEE5C);
 		func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16)(waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
 		func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16)(waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
@@ -840,11 +840,11 @@ void func_802D614C_1EEE5C(void)
 	}
 	if ((temp_v0 % 5) == 0)
 	{
-		func_800E0F4C_EFEFC((s16)(((buildingInstances[50].xCoord) - (temp_v0 * 0x32)) + 0x3E8), (s16)(waterLevel + 0x96), buildingInstances[50].zCoord, 0x19);
+		CreateExplosion((s16)(((buildingInstances[50].xCoord) - (temp_v0 * 0x32)) + 0x3E8), (s16)(waterLevel + 0x96), buildingInstances[50].zCoord, 0x19);
 	}
 }
 
-// AI - Positions an effect from buildingInstances and calls func_800E0F4C_EFEFC; uses the D_80157F8C / D_80157F8E pair.
+// AI - Positions an effect from buildingInstances and calls CreateExplosion; uses the D_80157F8C / D_80157F8E pair.
 void func_802D62A0_1EEFB0(void)
 {
 	s16 v0;
@@ -917,12 +917,12 @@ s32 func_802D6338_1EF048(void) {
 		}
 		if (D_80157F8E == 1) {
 			func_80124B5C_133B0C((s16) -0x59A1, 0x2FF, (s16) -0x22CC, 0x2710, 0x3E8);
-			func_800E0F4C_EFEFC(buildingInstances[49].xCoord, (s16) (waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
+			CreateExplosion(buildingInstances[49].xCoord, (s16) (waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
 			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
 			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
 		}
 		if ((D_80157F8E % 5) == 0) {
-			func_800E0F4C_EFEFC((s16) (buildingInstances[50].xCoord - (D_80157F8E * 0x32) + 0x3E8), (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x19);
+			CreateExplosion((s16) (buildingInstances[50].xCoord - (D_80157F8E * 0x32) + 0x3E8), (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x19);
 		}
 		if (D_80157F8E++ >= 0x29) {
 			D_80157F8E = 0;

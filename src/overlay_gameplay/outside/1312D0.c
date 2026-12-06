@@ -2594,7 +2594,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		if ((entry->unk8 >> 8) & 0x40000) {
 			func_800D05A8_DF558(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
-			func_800E0F4C_EFEFC(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
+			CreateExplosion(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
 		}
 		if ((sp9C != 0) && (D_80052AD0 == 0)) {
 			D_80158F90 = &D_80158F84;
@@ -3102,11 +3102,11 @@ void func_8012B26C_13A21C(void)
             case 0x0C:
 
             case 0x14:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x17);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x17);
               break;
 
             case 0x2A:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x16);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x16);
               break;
 
             case 0x19:
@@ -3114,7 +3114,7 @@ void func_8012B26C_13A21C(void)
               break;
 
             case 0x12:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0);
               break;
 
             case 0x54:
@@ -3124,7 +3124,7 @@ void func_8012B26C_13A21C(void)
             case 0x56:
 
             case 0x57:
-              func_800E0F4C_EFEFC((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xE);
+              CreateExplosion((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xE);
               break;
 
             case 0x59:

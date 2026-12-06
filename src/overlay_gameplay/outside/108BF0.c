@@ -8216,7 +8216,7 @@ void func_80113248_1221F8(VehicleInstance *arg0) {
 	func_801131D4_122184(arg0);
 	func_800FDEA8_10CE58(D_80052B2C, 1);
 	func_800FDD8C_10CD3C(arg0);
-	func_800E0F4C_EFEFC(arg0->unk0, arg0->unk2, arg0->unk4, 0x18);
+	CreateExplosion(arg0->unk0, arg0->unk2, arg0->unk4, 0x18);
 	func_80135D44_144CF4(arg0->unk0, arg0->unk2, arg0->unk4, 3.0f);
 	D_801591AC = 0;
 	D_80158E6C = arg0;
@@ -8670,7 +8670,7 @@ void func_80113CEC_122C9C(void) {
 			if (D_80052B34 == D_80158E6C) {
 				func_800FDEA8_10CE58(D_80052B2C, 1);
 			}
-			func_800E0F4C_EFEFC(D_80158E6C->unk0, D_80158E6C->unk2, D_80158E6C->unk4, 0x18);
+			CreateExplosion(D_80158E6C->unk0, D_80158E6C->unk2, D_80158E6C->unk4, 0x18);
 			func_80135D44_144CF4(D_80158E6C->unk0, D_80158E6C->unk2, D_80158E6C->unk4, 3.0f);
 			func_800FDD8C_10CD3C(D_80158E6C);
 		}
@@ -8799,7 +8799,7 @@ void func_80113CEC_122C9C(void) {
 								randomX = func_800038E0_44E0();
 								randomY = func_800038E0_44E0();
 								value = func_800038E0_44E0();
-								func_800E0F4C_EFEFC((s16) (((randomX % radius) + vehicle->unk0) - result), (s16) (((randomY % radius) + vehicle->unk2) - result), (s16) (((value % radius) + vehicle->unk4) - result), 0x16);
+								CreateExplosion((s16) (((randomX % radius) + vehicle->unk0) - result), (s16) (((randomY % radius) + vehicle->unk2) - result), (s16) (((value % radius) + vehicle->unk4) - result), 0x16);
 								D_801591B8 = func_800038E0_44E0() & 0xB;
 							}
 						} else {
