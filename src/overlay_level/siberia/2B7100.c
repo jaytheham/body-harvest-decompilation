@@ -1406,7 +1406,7 @@ void func_802D7114_2B9544(void) {
 		func_80123AC4_132A74(&vehicleInstances[v1]);
 	} else {
 		D_80052B34->flags |= VEHICLE_FLAG_AIRBORNE;
-		D_80052B34->unk34 = 5.0f;
+		D_80052B34->incY = 5.0f;
 	}
 }
 

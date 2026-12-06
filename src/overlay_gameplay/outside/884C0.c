@@ -976,7 +976,7 @@ void func_8007AAEC_89A9C(void)
 			osSyncPrintf("Direction %d\n", (s32)vehicle->direction);
 			osSyncPrintf("Elevation %d\n", (s32)vehicle->elevation);
 			osSyncPrintf("Speed %d\n", (s32)vehicle->speed);
-			osSyncPrintf("Inc %f,%f,%f\n", (double)vehicle->unk30, (double)vehicle->unk34, (double)vehicle->unk38);
+			osSyncPrintf("Inc %f,%f,%f\n", (double)vehicle->incX, (double)vehicle->incY, (double)vehicle->incZ);
 			osSyncPrintf("Flags 0x%x:", (s32)vehicle->flags);
 			if (vehicle->flags & VEHICLE_FLAG_AIRBORNE)
 			{
@@ -3255,7 +3255,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 		return 0;
 	}
 
-	speedSq = (target->unk30 * target->unk30) + (target->unk38 * target->unk38);
+	speedSq = (target->incX * target->incX) + (target->incZ * target->incZ);
 	minSpeedSq = target->speed * target->speed;
 	if (speedSq < minSpeedSq) {
 		speedSq = minSpeedSq;

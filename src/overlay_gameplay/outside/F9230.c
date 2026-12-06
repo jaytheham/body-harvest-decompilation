@@ -1527,9 +1527,9 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 					effectColor[2] = 0xC8;
 					func_800B99A8_C8958(&effectPosition, 0x25, 0xD3, 0x84, effectColor, 0x34, 7, 0);
 				}
-				arg0->unk30 = 0.0f;
-				arg0->unk34 = 0.0f;
-				arg0->unk38 = 0.0f;
+				arg0->incX = 0.0f;
+				arg0->incY = 0.0f;
+				arg0->incZ = 0.0f;
 			}
 
 			break;
@@ -1598,9 +1598,9 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_800B99A8_C8958(&effectPosition, 0x25, 0xD3, 0x84, effectColor, 0x34, 7, 0);
 
 			}
-			arg0->unk30 = 0.0f;
-			arg0->unk34 = 0.0f;
-			arg0->unk38 = 0.0f;
+			arg0->incX = 0.0f;
+			arg0->incY = 0.0f;
+			arg0->incZ = 0.0f;
 			interactionProgress += 1.0f;
 
 			break;
@@ -1712,7 +1712,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 
 		if ((arg0->flags & VEHICLE_FLAG_AIRBORNE) && !(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)) {
 			D_801575F8 += 1;
-			if ((++D_801575D8 == 4) && (arg0->unk34 > 0.0f)) {
+			if ((++D_801575D8 == 4) && (arg0->incY > 0.0f)) {
 				if (BH_ABS((s16)(arg0->direction - D_80157A2C)) < 0x4000) {
 					func_800EB534_FA4E4(&D_80157600, ANIM_FLAILING_FRONT, 0, 0);
 				} else {

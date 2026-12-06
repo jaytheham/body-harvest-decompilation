@@ -1399,9 +1399,9 @@ void func_802D657C_31A6CC(void) {
 
 void func_802D659C_31A6EC(void) {
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
-	D_80052B34->unk30 = 0.0f;
-	D_80052B34->unk34 = 0.0f;
-	D_80052B34->unk38 = 0.0f;
+	D_80052B34->incX = 0.0f;
+	D_80052B34->incY = 0.0f;
+	D_80052B34->incZ = 0.0f;
 	func_80013468_14068(9);
 	func_802DFE68_323FB8();
 	func_800EFEB4_FEE64(0, 0x23, 0);

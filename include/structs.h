@@ -1018,9 +1018,9 @@ typedef struct {
 	/* 0x2A */ s16 unk2A;
 	/* 0x2C */ u8 pad2C[2];
 	/* 0x2E */ s16 unk2E;
-	/* 0x30 */ f32 unk30; // "Inc" X
-	/* 0x34 */ f32 unk34; // "Inc" Y
-	/* 0x38 */ f32 unk38; // "Inc" Z
+	/* 0x30 */ f32 incX; // "Inc" X (US unk30) (src: EXE, high)
+	/* 0x34 */ f32 incY; // "Inc" Y (US unk34) (src: EXE, high)
+	/* 0x38 */ f32 incZ; // "Inc" Z (US unk38) (src: EXE, high)
 	/* 0x3C */ s16 fuel; // fuel (US unk3C) (src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
 	/* 0x40 */ s16 unk40;

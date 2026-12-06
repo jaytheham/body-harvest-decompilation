@@ -1672,7 +1672,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		}
 		else
 		{
-			f32 spd = sqrtf((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
+			f32 spd = sqrtf((arg0->incX * arg0->incX) + (arg0->incZ * arg0->incZ));
 			temp_f14 = (f32)(((f64)spd) / 60.0);
 			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;

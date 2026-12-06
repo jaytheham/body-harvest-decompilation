@@ -250,12 +250,12 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		if ((arg0 == D_80052B34) && (arg1->unk13 < 0x32)) {
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = coss(D_80052B34->direction);
-			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->unk30));
+			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incX));
 			sinPitch = sins(D_80052B34->elevation);
-			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->unk34));
+			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->incY));
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = sins(D_80052B34->direction);
-			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->unk38));
+			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incZ));
 		}
 	}
 
@@ -3838,7 +3838,7 @@ void func_8012E258_13D208(void) {
 										if ((side > 0) && (entry->unk2C == 2)) {
 											osSyncPrintf(D_801453B0_154360);
 											func_800FB468_10A418(vehicle, (f32)top);
-											vehicle->unk34 = 0.0f;
+											vehicle->incY = 0.0f;
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
 											}
@@ -3923,7 +3923,7 @@ void func_8012E258_13D208(void) {
 										switch (behavior) {
 											case 1:
 											func_800FB468_10A418(vehicle, (f32)top);
-											vehicle->unk34 = 0.0f;
+											vehicle->incY = 0.0f;
 											func_800FB3C4_10A374(vehicle, (f32)((f64)entry->unkC / 65536.0));
 											func_800FB40C_10A3BC(vehicle, (f32)((f64)entry->unk14 / 65536.0));
 											if (entry->unk20 != NULL) {
