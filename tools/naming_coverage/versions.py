@@ -71,7 +71,8 @@ def version_branches(text: str, version: str) -> str:
     when `text` holds a line break other than `\\n` (scan_active_branches splits on those too, which would shift
     every later line number).
     """
-    lines = scan_active_branches(text, version_defines(version), NTSC_DEFINITION_MACROS)[0].split("\n")
+    lines = scan_active_branches(text, version_defines(version), NTSC_DEFINITION_MACROS,
+                                 count_non_matching=False)[0].split("\n")
     total = text.count("\n") + 1
     if len(lines) > total:
         raise ValueError("text holds a line break other than \\n; line numbers would shift")
