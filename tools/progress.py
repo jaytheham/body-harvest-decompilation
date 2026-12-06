@@ -131,7 +131,7 @@ def analyse_file(path: Path) -> dict:
     except OSError:
         return {"matched": 0, "non_matching": 0, "asm_stubs": 0, "total": 0}
     asm_stubs = count_global_asm_stubs(text)
-    non_matching = len(RE_NON_MATCHING.findall(text))
+    non_matching = count_non_matching_functions(text)
     total_defs = count_function_defs(ntsc_definitions(text))
     matched = max(0, total_defs - non_matching)
     total = matched + non_matching + asm_stubs
@@ -171,6 +171,48 @@ def count_global_asm_stubs(text: str) -> int:
                 continue
             count += 1
     return count
+
+
+def non_matching_function_lines(text: str) -> frozenset:
+    """Line indexes of the `#ifdef NON_MATCHING` openers whose NON_MATCHING branch defines a function.
+
+    Only such a group is a non-matching function. A group that only declares data, such as BSS laid out
+    differently for a non-matching build, is no function and is not counted.
+    """
+    if not RE_NON_MATCHING.search(text):
+        return frozenset()
+    lines = text.splitlines()
+    found = set()
+    open_groups = []  # [opener line index, lines of its NON_MATCHING branch or None once that branch has ended]
+    for index, line in enumerate(lines):
+        opened = RE_PP_IF.match(line)
+        if opened:
+            for group in open_groups:
+                if group[1] is not None:
+                    group[1].append(line)
+            open_groups.append([index, [] if RE_NON_MATCHING.search(line) else None])
+            continue
+        closes = RE_ENDIF_LINE.match(line)
+        if (closes or RE_PP_ELIF.match(line) or RE_PP_ELSE.match(line)) and open_groups:
+            opener, branch = open_groups[-1]
+            if branch is not None and count_function_defs("\n".join(branch)) > 0:
+                found.add(opener)
+            open_groups[-1][1] = None
+            if closes:
+                open_groups.pop()
+            for group in open_groups:
+                if group[1] is not None:
+                    group[1].append(line)
+            continue
+        for group in open_groups:
+            if group[1] is not None:
+                group[1].append(line)
+    return frozenset(found)
+
+
+def count_non_matching_functions(text: str) -> int:
+    """The `#ifdef NON_MATCHING` groups of `text`, as written, whose NON_MATCHING branch defines a function."""
+    return len(non_matching_function_lines(text))
 
 
 def count_function_defs(text: str) -> int:
@@ -264,7 +306,7 @@ def get_contributors(cwd: str, src_dirs: list) -> dict:
 
 def analyse_blob(blob: str) -> dict:
     asm_stubs = count_global_asm_stubs(blob)
-    non_matching = len(RE_NON_MATCHING.findall(blob))
+    non_matching = count_non_matching_functions(blob)
     total_defs = count_function_defs(ntsc_definitions(blob))
     matched = max(0, total_defs - non_matching)
     total = matched + non_matching + asm_stubs
@@ -307,7 +349,7 @@ def version_condition(kind: str, cond: str, defines: frozenset, macros: frozense
 
 
 def scan_active_branches(text: str, defines: frozenset, macros: frozenset = VERSION_MACROS) -> tuple:
-    """Read `text` as a build defining `defines` does: (compiled text, NON_MATCHING groups, GLOBAL_ASM stubs).
+    """Read `text` as a build defining `defines` does: (compiled text, NON_MATCHING functions, GLOBAL_ASM stubs).
 
     The compiled text keeps the line numbers: a line in a branch the build does not compile, and every directive
     of a version group, is blanked. Only #if groups on VERSION_US, VERSION_EU and NON_MATCHING are evaluated;
@@ -316,14 +358,18 @@ def scan_active_branches(text: str, defines: frozenset, macros: frozenset = VERS
     """
     out, groups = [], []
     non_matching = asm_stubs = 0
-    for line in text.splitlines():
+    function_groups = None  # non_matching_function_lines(text), worked out at the first NON_MATCHING group
+    for index, line in enumerate(text.splitlines()):
         outer_live = groups[-1].live if groups else True
         opened, elif_branch = RE_PP_IF.match(line), RE_PP_ELIF.match(line)
         if opened:
             want = version_condition(opened.group(1), opened.group(2), defines, macros)
             group = _Branch(outer_live, want is not None, bool(want), outer_live and want is not False,
                             bool(RE_NON_MATCHING.search(line)), False)
-            non_matching += int(group.non_matching and outer_live)
+            if group.non_matching and outer_live:
+                if function_groups is None:
+                    function_groups = non_matching_function_lines(text)
+                non_matching += int(index in function_groups)
             groups.append(group)
         elif elif_branch and groups:
             group = groups[-1]
@@ -367,8 +413,8 @@ def ntsc_definitions(text: str) -> str:
 def analyse_text_eu(text: str) -> dict:
     """Function counts of one source file as the PAL build compiles it.
 
-    matched: C definitions that survive the version conditions. non_matching: `#ifdef NON_MATCHING` groups, whose
-    GLOBAL_ASM fallback is what the build compiles. asm_stubs: the other GLOBAL_ASM functions.
+    matched: C definitions that survive the version conditions. non_matching: `#ifdef NON_MATCHING` groups that
+    define a function, whose GLOBAL_ASM fallback is what the build compiles. asm_stubs: the other GLOBAL_ASM functions.
     """
     live, non_matching, asm_stubs = scan_active_branches(text, EU_DEFINES)
     matched = count_function_defs(live)

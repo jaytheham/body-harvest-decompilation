@@ -50,7 +50,9 @@ git show "$base:tools/progress.py" > "$work/progress_base.py"
 # The old tool counted the handwritten boot entry as a stub, and counted a PAL-only C body under VERSION_EU as a
 # second NTSC definition; the current one does neither (HANDWRITTEN_ASM, ntsc_definitions). It also counted the
 # GLOBAL_ASM fallback of an `#ifdef NON_MATCHING_<suffix>` group as a stub; the current one does not. Give the old
-# tool those three corrections so the comparison still shows nothing else changed.
+# tool those three corrections so the comparison still shows nothing else changed. It also counted every
+# `#ifdef NON_MATCHING` group as a non-matching function, including one that only declares BSS; the current one counts
+# a group only when its NON_MATCHING branch defines a function, and the old tool is given that rule too.
 "$PY" - "$work/progress_base.py" <<'PYEOF' || { echo "FAIL could not correct the old progress.py"; exit 1; }
 import sys
 from pathlib import Path
@@ -60,6 +62,12 @@ ntsc_definitions = (
     "    sys.path.insert(0, 'tools')\n"
     "    import progress\n"
     "    return progress.ntsc_definitions(text)\n"
+    "\n"
+    "\n"
+    "def _count_non_matching(text):\n"
+    "    sys.path.insert(0, 'tools')\n"
+    "    import progress\n"
+    "    return progress.count_non_matching_functions(text)\n"
     "\n"
     "\n"
     "def count_function_defs(text: str) -> int:"
@@ -72,6 +80,8 @@ replacements = [
     ("def count_function_defs(text: str) -> int:", ntsc_definitions),
     ('if any(first == "NON_MATCHING" and branch != first for first, branch in groups):',
      'if any(first.startswith("NON_MATCHING") and branch != first for first, branch in groups):'),
+    ("non_matching = len(RE_NON_MATCHING.findall(text))", "non_matching = _count_non_matching(text)"),
+    ("non_matching = len(RE_NON_MATCHING.findall(blob))", "non_matching = _count_non_matching(blob)"),
 ]
 path = Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
@@ -242,6 +252,8 @@ CASES = [
     ("a trailing comment on the condition", "#ifdef VERSION_US /* NTSC */\nvoid c(void) { }\n#endif\n", 0, 0, 0),
     ("a NON_MATCHING group inside an uncompiled branch is not counted",
      f"#ifdef VERSION_US\n#ifdef NON_MATCHING\nvoid k(void) {{ }}\n#else\n{PRAGMA_US}\n#endif\n#endif\n", 0, 0, 0),
+    ("a NON_MATCHING group that only declares BSS is no function",
+     "s16 a;\n#ifdef NON_MATCHING\ns32 b;\ns32 c;\n#else\n/* linked elsewhere */\n#endif\nvoid f(void) { }\n", 1, 0, 0),
 ]
 for description, source, matched, non_matching, asm_stubs in CASES:
     got = progress.analyse_text_eu(source)
@@ -266,6 +278,21 @@ for description, source, stubs in (
 ):
     check(progress.count_global_asm_stubs(source) == stubs, f"NTSC stubs of {description}")
     check(progress.scan_active_branches(source, progress.EU_DEFINES)[2] == stubs, f"PAL stubs of {description}")
+
+# A NON_MATCHING group is a non-matching function only when its NON_MATCHING branch defines one.
+for description, source, want in (
+    ("a group that only declares BSS",
+     "s16 a;\n#ifdef NON_MATCHING\ns32 b;\n#else\n/* linked elsewhere */\n#endif\nvoid f(void) { }\n",
+     {"matched": 1, "non_matching": 0, "asm_stubs": 0, "total": 1}),
+    ("a group with a function and a pragma fallback",
+     f"#ifdef NON_MATCHING\nvoid f(void) {{ }}\n#else\n{PRAGMA_US}\n#endif\n",
+     {"matched": 0, "non_matching": 1, "asm_stubs": 0, "total": 1}),
+    ("a group whose function sits in a nested group",
+     f"#ifdef NON_MATCHING\n#if SOMETHING\nvoid f(void) {{ }}\n#endif\n#else\n{PRAGMA_US}\n#endif\n",
+     {"matched": 0, "non_matching": 1, "asm_stubs": 0, "total": 1}),
+):
+    check(progress.analyse_blob(source) == want, f"NTSC count of a NON_MATCHING {description}")
+    check(progress.analyse_text_eu(source) == want, f"PAL count of a NON_MATCHING {description}")
 
 # A function with a PAL body and an NTSC body is one function on each page, whichever branch comes first.
 for description, source in (
