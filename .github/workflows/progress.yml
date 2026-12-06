@@ -12,6 +12,7 @@ on:
       - 'docs/index.html'
       - 'docs/*.html'
       - 'docs/*.js'
+      - 'docs/*.css'
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
