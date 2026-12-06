@@ -14,8 +14,10 @@
   --accent-light: #ff3520;    /* bright red -hover accent */
   --glow: #1a4aaa;            /* electric blue planet glow */
   /* Region colours, used for every chart line, bar, legend and region tag (regions.js reads them) */
-  --region-us: #a6c3df;       /* NTSC (US) - steel blue, same as --text-muted */
-  --region-eu: #d06010;       /* PAL (EU) - vivid orange, same as --nonmatch-light */
+  --region-us: #e0443a;       /* NTSC (US) matched - red */
+  --region-us-nonmatch: #d06010; /* NTSC (US) non-matching - vivid orange, same as --nonmatch-light */
+  --region-eu: #4a90e2;       /* PAL (EU) matched - blue */
+  --region-eu-nonmatch: #28a828; /* PAL (EU) non-matching - green, same as --matched-light */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -301,8 +303,8 @@ footer {
 [role="tabpanel"] { outline: none; }
 
 /* Region colours: tags, bars and legends */
-.region-us { --region: var(--region-us); }
-.region-eu { --region: var(--region-eu); }
+.region-us { --region: var(--region-us); --region-nonmatch: var(--region-us-nonmatch); }
+.region-eu { --region: var(--region-eu); --region-nonmatch: var(--region-eu-nonmatch); }
 .region-tag {
   display: inline-block;
   color: var(--region);
@@ -326,8 +328,7 @@ footer {
   box-shadow: none;
 }
 .region-bar.region-us .bar-nonmatch, .region-bar.region-eu .bar-nonmatch {
-  background: var(--region);
-  opacity: 0.4;
+  background: var(--region-nonmatch);
   box-shadow: none;
 }
 .bar-key { flex-wrap: wrap; }

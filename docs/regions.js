@@ -1,13 +1,15 @@
 /**
  * The two builds shown on the page, in display order. Every renderer iterates this list so the
  * labels, colours and data files stay in one place.
- * `cssVar` names the colour custom property in style.css; `cssClass` tags elements with the region colour.
+ * `cssVar` names the matched colour custom property in style.css and `nonMatchCssVar` the non-matching one;
+ * `cssClass` tags elements with the region colours.
  */
 export const REGIONS = [
   {
     key: 'us',
     label: 'NTSC (US)',
     cssVar: '--region-us',
+    nonMatchCssVar: '--region-us-nonmatch',
     cssClass: 'region-us',
     progressFile: 'progress.json',
     namingFile: 'naming.json',
@@ -16,6 +18,7 @@ export const REGIONS = [
     key: 'eu',
     label: 'PAL (EU)',
     cssVar: '--region-eu',
+    nonMatchCssVar: '--region-eu-nonmatch',
     cssClass: 'region-eu',
     progressFile: 'progress.eu.json',
     namingFile: 'naming.eu.json',
@@ -43,8 +46,10 @@ export function regionTag(region) {
 /**
  * Reads a region colour from the stylesheet so scripts and CSS share one definition.
  * @param {object} region - Entry from REGIONS.
- * @returns {string} CSS colour value, e.g. '#a6c3df'.
+ * @param {boolean} [nonMatching=false] - The non-matching colour instead of the matched one.
+ * @returns {string} CSS colour value, e.g. '#e0443a'.
  */
-export function regionColor(region) {
-  return getComputedStyle(document.documentElement).getPropertyValue(region.cssVar).trim();
+export function regionColor(region, nonMatching = false) {
+  const cssVar = nonMatching ? region.nonMatchCssVar : region.cssVar;
+  return getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim();
 }

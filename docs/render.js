@@ -2,7 +2,7 @@ import { pct, fmt, fmt2 } from './utils.js';
 import { presentRegions, regionTag } from './regions.js';
 
 /**
- * Renders a progress bar in the region colour: matched solid, non-matching faded, the rest empty.
+ * Renders a progress bar in the region colours: matched, then non-matching in its own colour, the rest empty.
  * @param {object} region - Entry from REGIONS.
  * @param {number} matched - Matched count.
  * @param {number} nonMatching - Non-matching count (0 for bars without that state).
@@ -61,7 +61,7 @@ export function renderHero(byRegion) {
 }
 
 /**
- * Renders the key explaining the region colours and the solid / faded / empty parts of every bar.
+ * Renders the key explaining the region colours and the matched / non-matching / empty parts of every bar.
  * @param {Object<string, object|null>} byRegion - Data per region key; only present regions are listed.
  * @returns {string} HTML fragment.
  */
@@ -69,7 +69,7 @@ export function renderBarKey(byRegion) {
   return `
     <div class="legend bar-key">
       ${presentRegions(byRegion).map(({ region }) => regionTag(region)).join('')}
-      <span>Bars: solid = matched, faded = non-matching, empty = ASM</span>
+      <span>Bars: matched in the build's colour, then non-matching (NTSC orange, PAL green), empty = ASM</span>
     </div>`;
 }
 

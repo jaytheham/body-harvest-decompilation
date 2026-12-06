@@ -70,19 +70,21 @@ export function initHistoryChart(byRegion) {
   const labels = [...new Set(series.flatMap(({ history }) => history.map(h => h.date)))].sort();
   const datasets = series.flatMap(({ region, history }) => {
     const byDate = new Map(history.map(h => [h.date, h]));
-    const color = regionColor(region);
-    const line = (field, label, dashed) => ({
-      label: `${region.label} ${label}`,
-      data: labels.map(d => (byDate.has(d) ? byDate.get(d)[field] : null)),
-      borderColor: color,
-      backgroundColor: color,
-      borderDash: dashed ? [5, 4] : [],
-      fill: false,
-      tension: 0.3,
-      pointRadius: dashed ? 2 : 3,
-      pointBackgroundColor: color,
-      spanGaps: true,
-    });
+    const line = (field, label, dashed) => {
+      const color = regionColor(region, dashed);
+      return {
+        label: `${region.label} ${label}`,
+        data: labels.map(d => (byDate.has(d) ? byDate.get(d)[field] : null)),
+        borderColor: color,
+        backgroundColor: color,
+        borderDash: dashed ? [5, 4] : [],
+        fill: false,
+        tension: 0.3,
+        pointRadius: dashed ? 2 : 3,
+        pointBackgroundColor: color,
+        spanGaps: true,
+      };
+    };
     return [line('matched', 'matched (solid)', false), line('non_matching', 'non-matching (dashed)', true)];
   });
 
