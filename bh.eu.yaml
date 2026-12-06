@@ -599,6 +599,23 @@ segments:
       - [0x197AD0, bin]
 
   # The same table as NTSC's overlay_level_greece_doors (shared C), copied to D_800522C0 when the level loads.
+  # The same table as NTSC's overlay_level_greece_vehicle_types (shared C), copied to vehicleTypes when the level loads.
+  - name: overlay_level_greece_vehicle_types
+    type: code
+    start: 0x1E61C0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x1E61C0, .data, overlay_level/greece/vehicle_types]
+
+  - name: overlay_level_greece_data_tail
+    type: bin
+    start: 0x1E6AF0
+    subsegments:
+      - [0x1E6AF0, bin]
+
   - name: overlay_level_greece_doors
     type: code
     start: 0x1EDD90
@@ -661,6 +678,22 @@ segments:
         palette_rom: 0x24B798
     subsegments:
       - [0x1FA820, bin]
+
+  - name: overlay_level_java_vehicle_types
+    type: code
+    start: 0x24CBF0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x24CBF0, .data, overlay_level/java/vehicle_types]
+
+  - name: overlay_level_java_data_tail
+    type: bin
+    start: 0x24D520
+    subsegments:
+      - [0x24D520, bin]
 
   - name: overlay_level_java_doors
     type: code
@@ -725,6 +758,22 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x2AE3F4
 
+  - name: overlay_level_america_vehicle_types
+    type: code
+    start: 0x2AF8E0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x2AF8E0, .data, overlay_level/america/vehicle_types]
+
+  - name: overlay_level_america_data_tail
+    type: bin
+    start: 0x2B0210
+    subsegments:
+      - [0x2B0210, bin]
+
   - name: overlay_level_america_doors
     type: code
     start: 0x2B74B0
@@ -788,6 +837,22 @@ segments:
         tile_size: [32, 32]
         palette_rom: 0x3101D8
 
+  - name: overlay_level_siberia_vehicle_types
+    type: code
+    start: 0x311600
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x311600, .data, overlay_level/siberia/vehicle_types]
+
+  - name: overlay_level_siberia_data_tail
+    type: bin
+    start: 0x311F30
+    subsegments:
+      - [0x311F30, bin]
+
   - name: overlay_level_siberia_doors
     type: code
     start: 0x3191D0
@@ -848,6 +913,22 @@ segments:
         height: 128
         tile_size: [32, 32]
         palette_rom: 0x36DB60
+
+  - name: overlay_level_comet_vehicle_types
+    type: code
+    start: 0x36EFA0
+    vram: 0x80257A30
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x36EFA0, .data, overlay_level/comet/vehicle_types]
+
+  - name: overlay_level_comet_data_tail
+    type: bin
+    start: 0x36F8D0
+    subsegments:
+      - [0x36F8D0, bin]
 
   - name: overlay_level_comet_doors
     type: code

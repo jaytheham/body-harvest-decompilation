@@ -633,11 +633,21 @@ segments:
     subsegments:
       - [0x1E42E0, .data, overlay_level/greece/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_greece_vehicle_types
+    type: code
+    start: 0x1E5660
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x1E5660, .data, overlay_level/greece/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
   - name: overlay_level_greece_data_tail
     type: bin
-    start: 0x1E5660
+    start: 0x1E5F90
     subsegments:
-      - [0x1E5660, bin, overlay_level/greece/vehicle_types] # 21 * 112 bytes
       - [0x1E5F90, bin, overlay_level/greece/signposts]
       - [0x1E5FF0, bin, overlay_level/greece/english_sign_strings]
       - [0x1E6BF0, bin, overlay_level/greece/english_sign_string_offsets]
@@ -747,11 +757,21 @@ segments:
     subsegments:
       - [0x24AD10, .data, overlay_level/java/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_java_vehicle_types
+    type: code
+    start: 0x24C090
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x24C090, .data, overlay_level/java/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
   - name: overlay_level_java_data_tail
     type: bin
-    start: 0x24C090
+    start: 0x24C9C0
     subsegments:
-      - [0x24C090, bin, overlay_level/java/java_vehicle_types] # 21 * 112 bytes
       - [0x24C9C0, bin, overlay_level/java/java_signposts]
       - [0x24CA20, bin, overlay_level/java/java_english_sign_strings]
       - [0x24D620, bin, overlay_level/java/java_english_sign_string_offsets]
@@ -863,11 +883,21 @@ segments:
     subsegments:
       - [0x2ADA00, .data, overlay_level/america/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_america_vehicle_types
+    type: code
+    start: 0x2AED80
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x2AED80, .data, overlay_level/america/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
   - name: overlay_level_america_data_tail
     type: bin
-    start: 0x2AED80
+    start: 0x2AF6B0
     subsegments:
-      - [0x2AED80, bin, overlay_level/america/america_vehicle_types] # 21 * 112 bytes
       - [0x2AF6B0, bin, overlay_level/america/america_signposts]
       - [0x2AF710, bin, overlay_level/america/america_english_sign_strings]
       - [0x2B0310, bin, overlay_level/america/america_english_sign_string_offsets]
@@ -979,11 +1009,21 @@ segments:
     subsegments:
       - [0x30F720, .data, overlay_level/siberia/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_siberia_vehicle_types
+    type: code
+    start: 0x310AA0
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x310AA0, .data, overlay_level/siberia/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
   - name: overlay_level_siberia_data_tail
     type: bin
-    start: 0x310AA0
+    start: 0x3113D0
     subsegments:
-      - [0x310AA0, bin, overlay_level/siberia/vehicle_types] # 21 * 112 bytes
       - [0x3113D0, bin, overlay_level/siberia/signposts]
       - [0x311430, bin, overlay_level/siberia/english_sign_strings]
       - [0x312030, bin, overlay_level/siberia/english_sign_string_offsets]
@@ -1093,11 +1133,21 @@ segments:
     subsegments:
       - [0x36D0C0, .data, overlay_level/comet/alien_types] # 48 * 104 bytes
 
+  # Copied to vehicleTypes when the level loads (loader.c, "LandVehicles:"): linked there, so it moves with the buffers.
+  - name: overlay_level_comet_vehicle_types
+    type: code
+    start: 0x36E440
+    vram: 0x80257A00
+    vram_symbol: vehicleTypes
+    exclusive_ram_id: level_vehicle_types
+    overlay: true
+    subsegments:
+      - [0x36E440, .data, overlay_level/comet/vehicle_types] # 21 x VehicleType (0x70 bytes)
+
   - name: overlay_level_comet_data_tail
     type: bin
-    start: 0x36E440
+    start: 0x36ED70
     subsegments:
-      - [0x36E440, bin, overlay_level/comet/comet_vehicle_types] # 21 * 112 bytes
       - [0x36ED70, bin, overlay_level/comet/comet_signposts]
       - [0x36EDD0, bin, overlay_level/comet/comet_english_sign_strings]
       - [0x36F9D0, bin, overlay_level/comet/comet_english_sign_string_offsets]
