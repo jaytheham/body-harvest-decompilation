@@ -348,13 +348,16 @@ def version_condition(kind: str, cond: str, defines: frozenset, macros: frozense
     return (name in defines) != negate
 
 
-def scan_active_branches(text: str, defines: frozenset, macros: frozenset = VERSION_MACROS) -> tuple:
+def scan_active_branches(text: str, defines: frozenset, macros: frozenset = VERSION_MACROS,
+                         count_non_matching: bool = True) -> tuple:
     """Read `text` as a build defining `defines` does: (compiled text, NON_MATCHING functions, GLOBAL_ASM stubs).
 
     The compiled text keeps the line numbers: a line in a branch the build does not compile, and every directive
     of a version group, is blanked. Only #if groups on VERSION_US, VERSION_EU and NON_MATCHING are evaluated;
     NON_MATCHING is off, and any other #if group is left as written. A GLOBAL_ASM pragma in the #elif/#else chain of
     an `#ifdef NON_MATCHING` group is that group's fallback, which the group count already holds, so it is no stub.
+    Counting NON_MATCHING functions parses C with tree-sitter; a caller that wants only the compiled text passes
+    count_non_matching=False, gets 0 for that count, and needs no parser (tools/naming_coverage is stdlib only).
     """
     out, groups = [], []
     non_matching = asm_stubs = 0
@@ -366,7 +369,7 @@ def scan_active_branches(text: str, defines: frozenset, macros: frozenset = VERS
             want = version_condition(opened.group(1), opened.group(2), defines, macros)
             group = _Branch(outer_live, want is not None, bool(want), outer_live and want is not False,
                             bool(RE_NON_MATCHING.search(line)), False)
-            if group.non_matching and outer_live:
+            if count_non_matching and group.non_matching and outer_live:
                 if function_groups is None:
                     function_groups = non_matching_function_lines(text)
                 non_matching += int(index in function_groups)
@@ -407,7 +410,7 @@ NTSC_DEFINITION_MACROS = frozenset({"VERSION_US", "VERSION_EU"})
 def ntsc_definitions(text: str) -> str:
     """`text` with the branches the NTSC build does not compile blanked, line numbers kept; a file without a version
     group comes back line for line unchanged."""
-    return scan_active_branches(text, frozenset({"VERSION_US"}), NTSC_DEFINITION_MACROS)[0]
+    return scan_active_branches(text, frozenset({"VERSION_US"}), NTSC_DEFINITION_MACROS, count_non_matching=False)[0]
 
 
 def analyse_text_eu(text: str) -> dict:

@@ -771,7 +771,7 @@ segments:
         height: 128
         tile_size: [32, 32]
         palette_rom: 0x36DB60
-  - name: hud_icons
+  - name: hud_icons  # data: asset
     type: bh_mio0_bank
     start: 0x377320
     decoded_members:
@@ -802,8 +802,8 @@ segments:
         width: 24
         height: 24
         palette_rom: 0x380144
-  - [0x3803A0, bin, greece_inside_layouts]
-  - name: intro_models
+  - [0x3803A0, bin, greece_inside_layouts]  # data: asset
+  - name: intro_models  # data: asset
     type: group
     start: 0x43AEA0
     subsegments:
@@ -855,7 +855,7 @@ segments:
       - [0x4BCE40, bin]
       - [0x4D9990, bin, intro_models_bordered_rectangle] # 64x64 indexed bytes, five index values
       - [0x4DA990, bin]
-  - name: detailed_adam_model
+  - name: detailed_adam_model  # data: asset
     type: group
     start: 0x4E8EE0
     subsegments:
@@ -878,7 +878,7 @@ segments:
       - [0x4FC360, rgba16, models/detailed_adam_model/curved_metallic_highlight, 16, 16]
       - [0x4FC560, rgba16, models/detailed_adam_model/mechanical_control_panel, 32, 32]
       - [0x4FCD60, bin]
-  - name: general_gameplay_models
+  - name: general_gameplay_models  # data: asset
     type: group
     start: 0x4FD960
     subalign: 8
@@ -896,21 +896,21 @@ segments:
       - [0x544BC8, bin]
       - [0x544BD0, i4, models/general_gameplay_models/striped_texture, 32, 32]
       - [0x544DD0, bin]
-  - [0x558000, bin, item_models]
-  - [0x576CB0, bin, greece_models]
-  - [0x5D9B10, bin, java_models]
-  - [0x64BD50, bin, america_models]
-  - [0x6BCB10, bin, siberia_models]
-  - name: comet_models
+  - [0x558000, bin, item_models]  # data: asset
+  - [0x576CB0, bin, greece_models]  # data: asset
+  - [0x5D9B10, bin, java_models]  # data: asset
+  - [0x64BD50, bin, america_models]  # data: asset
+  - [0x6BCB10, bin, siberia_models]  # data: asset
+  - name: comet_models  # data: asset
     type: group
     start: 0x72CD00
     subsegments:
       - [0x72CD00, bin, comet_models]
       - [0x76D7D0, ia8, models/comet_models/vertical_symmetric_silhouette, 32, 32]
-  - [0x76DBD0, bin, boss_models]
-  - [0x78EB80, bin, misc_interior_models]
-  - [0x7A1360, bin, greece_interior_models]
-  - name: greece_interior_textures
+  - [0x76DBD0, bin, boss_models]  # data: asset
+  - [0x78EB80, bin, misc_interior_models]  # data: asset
+  - [0x7A1360, bin, greece_interior_models]  # data: asset
+  - name: greece_interior_textures  # data: asset
     type: bh_mio0_bank
     start: 0x7E3DB0
     decoded_members:
@@ -951,8 +951,8 @@ segments:
           - [0x20800, 0x21E00, room_4_group_4, [32, 16, 16, 16, 32]]
           - [0x21E00, 0x23400, room_4_group_5, [32, 16, 16, 16, 32]]
           - [0x23400, 0x24000, room_5_group_0, [32, 16, 16]]
-  - [0x7F6490, bin, java_interior_models]
-  - name: java_interior_textures
+  - [0x7F6490, bin, java_interior_models]  # data: asset
+  - name: java_interior_textures  # data: asset
     type: bh_mio0_bank
     start: 0x838910
     decoded_members:
@@ -983,8 +983,8 @@ segments:
           - [0x12C00, 0x13C00, room_3_group_3, [16, 16, 32, 16, 16]]
           - [0x13C00, 0x14C00, room_3_group_4, [16, 16, 32, 16, 16]]
           - [0x14C00, 0x15800, room_5_group_0, [32, 16, 16]]
-  - [0x843330, bin, america_interior_models]
-  - name: america_interior_textures
+  - [0x843330, bin, america_interior_models]  # data: asset
+  - name: america_interior_textures  # data: asset
     type: bh_mio0_bank
     start: 0x888D80
     decoded_members:
@@ -1022,8 +1022,8 @@ segments:
           - [0x19400, 0x1AC00, room_4_group_1, [16, 16, 32, 16, 32, 16]]
           - [0x1AC00, 0x1C400, room_4_group_2, [16, 16, 32, 16, 32, 16]]
           - [0x1C400, 0x1D000, room_5_group_0, [32, 16, 16]]
-  - [0x8953B0, bin, siberia_interior_models]
-  - name: siberia_interior_textures
+  - [0x8953B0, bin, siberia_interior_models]  # data: asset
+  - name: siberia_interior_textures  # data: asset
     type: bh_mio0_bank
     start: 0x8D6CE0
     decoded_members:
@@ -1053,8 +1053,8 @@ segments:
           - [0x11400, 0x12600, room_4_group_2, [16, 16, 32, 16, 16, 16]]
           - [0x12600, 0x13800, room_4_group_3, [16, 16, 32, 16, 16, 16]]
           - [0x13800, 0x14400, room_5_group_0, [32, 16, 16]]
-  - [0x8E0FF0, bin, comet_interior_models]
-  - name: comet_interior_textures
+  - [0x8E0FF0, bin, comet_interior_models]  # data: asset
+  - name: comet_interior_textures  # data: asset
     type: bh_mio0_bank
     start: 0x8F07B0
     decoded_members:
@@ -1066,9 +1066,9 @@ segments:
         ranges:
           - [0x00000, 0x01000, room_0_group_0, [16, 16, 32, 16, 16]]
           - [0x01000, 0x02000, room_0_group_1, [16, 16, 32, 16, 16]]
-  - [0x8F18C0, bin, animation_data]
+  - [0x8F18C0, bin, animation_data]  # data: asset
   - [0x94A300, bin, cutscene_camera_records]
-  - name: dialogue_portraits
+  - name: dialogue_portraits  # data: asset
     type: group
     start: 0x94B460
     # Each portrait stores a 64x80 CI8 image followed by a 256-entry RGBA16 palette.
@@ -1084,9 +1084,9 @@ segments:
       - [0x950C60, ci8, img/dialogue_portraits/greece_pilot, 64, 80]
       - [0x952060, palette, img/dialogue_portraits/greece_pilot]
       - [0x952260]
-  - [0x952260, bin, audio_bank_control]
-  - [0x9609D0, bin, audio_samples]
-  - name: audio_sequences
+  - [0x952260, bin, audio_bank_control]  # data: asset
+  - [0x9609D0, bin, audio_samples]  # data: asset
+  - name: audio_sequences  # data: asset
     type: group
     subalign: 1
     start: 0xBB8910
