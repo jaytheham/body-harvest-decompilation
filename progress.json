@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-05T22:10:17Z",
-  "commit": "2f14fb698",
-  "commit_timestamp": "2026-12-06T11:09:33+13:00",
+  "generated": "2026-12-06T00:44:40Z",
+  "commit": "1a2ccef99",
+  "commit_timestamp": "2026-12-06T13:42:38+13:00",
   "overall": {
     "total_functions": 3058,
-    "matched": 3057,
-    "non_matching": 1,
+    "matched": 3058,
+    "non_matching": 0,
     "asm_stubs": 0,
-    "matched_pct": 99.97,
+    "matched_pct": 100.0,
     "decompiled_pct": 100.0
   },
   "segments": {
@@ -31,11 +31,11 @@
     },
     "overlay_gameplay/outside": {
       "display_name": "Gameplay / Outside",
-      "matched": 1448,
-      "non_matching": 1,
+      "matched": 1449,
+      "non_matching": 0,
       "asm_stubs": 0,
       "total": 1449,
-      "matched_pct": 99.9,
+      "matched_pct": 100.0,
       "decompiled_pct": 100.0
     },
     "overlay_gameplay/inside": {
@@ -1921,7 +1921,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/frontend/4DC90.c",
@@ -2426,11 +2426,11 @@
     {
       "path": "overlay_gameplay/outside/F9230.c",
       "segment": "overlay_gameplay/outside",
-      "matched": 40,
-      "non_matching": 1,
+      "matched": 41,
+      "non_matching": 0,
       "asm_stubs": 0,
       "total": 41,
-      "matched_pct": 97.6,
+      "matched_pct": 100.0,
       "contributor": "jaytheham"
     },
     {
@@ -2697,9 +2697,9 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 105,
-      "matched": 2602,
-      "non_matching": 1,
+      "files": 104,
+      "matched": 2528,
+      "non_matching": 0,
       "asm_stubs": 0
     },
     {
@@ -2711,8 +2711,8 @@
     },
     {
       "name": "LunarLaurus",
-      "files": 9,
-      "matched": 127,
+      "files": 10,
+      "matched": 202,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -2833,64 +2833,64 @@
     {
       "date": "2026-05-17",
       "commit": "5108678",
-      "matched": 1379,
-      "non_matching": 943,
+      "matched": 1380,
+      "non_matching": 942,
       "total": 2708
     },
     {
       "date": "2026-05-24",
       "commit": "54d4241",
-      "matched": 1385,
-      "non_matching": 1058,
+      "matched": 1387,
+      "non_matching": 1056,
       "total": 2707
     },
     {
       "date": "2026-05-31",
       "commit": "3365ed1",
-      "matched": 1407,
-      "non_matching": 1062,
+      "matched": 1409,
+      "non_matching": 1060,
       "total": 2707
     },
     {
       "date": "2026-06-07",
       "commit": "da91528",
-      "matched": 1451,
-      "non_matching": 1124,
+      "matched": 1453,
+      "non_matching": 1122,
       "total": 2710
     },
     {
       "date": "2026-06-14",
       "commit": "7df316c",
-      "matched": 1493,
-      "non_matching": 1083,
+      "matched": 1494,
+      "non_matching": 1082,
       "total": 2710
     },
     {
       "date": "2026-06-21",
       "commit": "59250dc",
-      "matched": 1495,
-      "non_matching": 1081,
+      "matched": 1496,
+      "non_matching": 1080,
       "total": 2710
     },
     {
       "date": "2026-06-28",
       "commit": "3986b2f",
-      "matched": 1495,
-      "non_matching": 1081,
+      "matched": 1496,
+      "non_matching": 1080,
       "total": 2710
     },
     {
       "date": "2026-07-05",
       "commit": "f238beb",
-      "matched": 1523,
-      "non_matching": 1108,
+      "matched": 1524,
+      "non_matching": 1107,
       "total": 2710
     },
     {
       "date": "2026-07-12",
       "commit": "38714cb",
-      "matched": 1569,
-      "non_matching": 1144,
+      "matched": 1570,
+      "non_matching": 1143,
       "total": 2716
     },
     {
@@ -3029,8 +3029,15 @@
     {
       "date": "2026-11-29",
       "commit": "3c8f8cc",
-      "matched": 3057,
-      "non_matching": 1,
+      "matched": 3058,
+      "non_matching": 0,
+      "total": 3058
+    },
+    {
+      "date": "2026-12-06",
+      "commit": "7bbd61a",
+      "matched": 3058,
+      "non_matching": 0,
       "total": 3058
     }
   ]
