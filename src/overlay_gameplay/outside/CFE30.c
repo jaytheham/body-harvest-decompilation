@@ -9714,7 +9714,8 @@ void func_800E00F4_EF0A4(u8 arg0, u8 arg1) {
 }
 
 // Init Special Effects?
-void func_800E0134_EF0E4(void) {
+// US func_800E0134_EF0E4 (src: GUESS, high)
+void InitSpecialEffects(void) {
 	u8 i;
 	u16 j;
 	u16 k;

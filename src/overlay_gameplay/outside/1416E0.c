@@ -84,7 +84,8 @@ s16 D_8013E410_14D3C0[] = {
 s16 func_80132730_1416E0(s32 arg0, s32 arg1) { return (s16)(arg1 - arg0); }
 
 // AI - Camera initialization
-void func_80132740_1416F0(CameraState *arg0) {
+// US func_80132740_1416F0 (src: GUESS, high)
+void InitGameCamera(CameraState *arg0) {
 	VehicleInstance *sp1C;
 	 f32 zero;
 

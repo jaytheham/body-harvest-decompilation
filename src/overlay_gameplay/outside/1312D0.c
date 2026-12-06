@@ -2900,7 +2900,7 @@ void func_8012B26C_13A21C(void)
         alive = 0;
         if (((projectile->bulletType == 0x1D) || (projectile->bulletType == 0x1A)) && (D_801591A8 == 0))
         {
-          func_800B8F30_C7EE0((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
+          CreateCrater((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
           func_800DFBA8_EEB58((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xB4, 6);
         }
       }
@@ -3096,7 +3096,7 @@ void func_8012B26C_13A21C(void)
           switch (projectile->bulletType)
           {
             case 0x39:
-              func_800B8F30_C7EE0((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
+              CreateCrater((s16) (((s16) projectile->unk0) >> 8), (s16) (((s16) projectile->unk8) >> 8), 1);
               break;
 
             case 0x0C:

@@ -767,7 +767,8 @@ s32 AddActiveObject(s32 arg0)
 	return D_8014ECCC - 1;
 }
 
-s32 func_8007A4F8_894A8(s32 arg0)
+// US func_8007A4F8_894A8 (src: GUESS, medium)
+s32 FreeActiveObject(s32 arg0)
 {
 	u8 alienIdx;
 	alienIdx = D_8014D510[arg0];
@@ -1760,7 +1761,7 @@ void func_8007D690_8C640(void) {
 
 			typeIndex = alienInstances[alienIndex].typeIndex;
 			if (typeIndex == 0) {
-				if (func_8007A4F8_894A8(activeIndex) != 0) {
+				if (FreeActiveObject(activeIndex) != 0) {
 					activeIndex = (activeIndex - 1) & 0xFF;
 				} else {
 					osSyncPrintf("Problems deleting active object because it is dead\n");
@@ -2070,7 +2071,7 @@ void func_8007D690_8C640(void) {
 								workValue = D_8014ECCC;
 								continue;
 							} else if (((deltaX < -0xA00) || (deltaX >= 0xA01) || (deltaZ < -0xA00) || (deltaZ >= 0xA01)) && !(D_80052A8C & 3)) {
-								if (func_8007A4F8_894A8(activeIndex) != 0) {
+								if (FreeActiveObject(activeIndex) != 0) {
 									activeIndex = (activeIndex - 1) & 0xFF;
 								} else {
 									osSyncPrintf("Problems deleting active object in off screen\n");
@@ -2884,7 +2885,7 @@ void func_8007FDD8_8ED88(void)
 		{
 			MoveAlienToScreenEdge(finalIndex);
 			alienInstances[finalIndex].collisionFlags &= 0xFF7F;
-			if (func_8007A4F8_894A8(i) != 0)
+			if (FreeActiveObject(i) != 0)
 			{
 				i--;
 			}

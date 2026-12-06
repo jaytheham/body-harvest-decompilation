@@ -1083,7 +1083,7 @@ void func_800F4DB0_103D60(void) {
 					if ((alienInstances[walker->alienIdx].typeIndex == 0) || !(alienInstances[walker->alienIdx].flags & 0x80000) || ((alienInstances[walker->alienIdx].flags & 0x80000) && (i != (u32)(alienInstances[walker->alienIdx].flags & 7)))) {
 						if (alienInstances[walker->alienIdx].typeIndex != 0) {
 							if (alienInstances[walker->alienIdx].flags & 0x600) {
-								func_8007A4F8_894A8(walker->alienIdx);
+								FreeActiveObject(walker->alienIdx);
 								func_800DF848_EE7F8(alienInstances[walker->alienIdx].posnX, alienInstances[walker->alienIdx].posnY, alienInstances[walker->alienIdx].posnZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
 								func_800F3038_101FE8(i);
 							} else {

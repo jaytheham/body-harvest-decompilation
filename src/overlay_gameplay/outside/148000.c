@@ -254,7 +254,8 @@ void func_801396A8_148658(s32 arg0) {
 	D_801601E4 = 0;
 }
 
-void func_80139778_148728(void) {
+// US func_80139778_148728 (src: GUESS, medium)
+void GiveVehicleWeapon(void) {
 	u8 temp_v1;
 	VehicleType *temp_v0;
 	
@@ -301,7 +302,8 @@ s16 GetHudWeaponAmmo(u8 arg0) {
 }
 
 // Initialize ammunition? guess_initInventory ?
-void func_80139984_148934(void) {
+// US func_80139984_148934 (src: GUESS, medium)
+void InitAmmunition(void) {
 	if (beaconsDeployed == 0) {
 		aAmmunition[0] = 0;
 		aAmmunition[1] = 0;

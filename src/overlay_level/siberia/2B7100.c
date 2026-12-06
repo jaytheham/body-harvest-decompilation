@@ -1105,7 +1105,8 @@ void func_802D6340_2B8770(void) {
 	EnqueueCallback(&func_802D62E4_2B8714);
 }
 
-void func_802D6364_2B8794(void) {
+// US func_802D6364_2B8794 (src: GUESS, high)
+void AddSnowbeast(void) {
 	u8 temp;
 
 	temp = func_8007956C_8851C(0x13);
@@ -1186,7 +1187,7 @@ void func_802D6674_2B8AA4(void) {
 		func_802D64DC_2B890C(0xA0, D_8014D17C - 0x14, 0xC8, 0x18, &D_802E0E48_2C3278, 6, 0x28, 1);
 		if (buildingInstances[160].hitPoints <= 0) {
 			DequeueCallback(func_802D6674_2B8AA4);
-			func_802D6364_2B8794();
+			AddSnowbeast();
 		}
 	}
 	D_8014D17C += 1;

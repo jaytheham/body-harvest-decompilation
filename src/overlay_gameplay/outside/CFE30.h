@@ -23,7 +23,7 @@ void KillFireBallEffect(s16 arg0);
 void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_800D6140_E50F0(u8 arg0);
 s16 func_800D951C_E84CC(void *, s16, s16, s16, s16, s16, s16, s16);
-void func_800E0134_EF0E4(void);
+void InitSpecialEffects(void);
 void func_800E0764_EF714(s16 arg0);
 void func_800E0AE0_EFA90(s16, s16, s16, u16);
 void func_800E0D28_EFCD8(s16, s16, s16);

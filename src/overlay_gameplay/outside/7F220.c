@@ -228,8 +228,8 @@ void func_80070440_7F3F0(void)
 	func_800F3670_102620();
 	func_800EA434_F93E4();
 	func_80124BA8_133B58();
-	func_80139984_148934();
-	func_800E0134_EF0E4();
+	InitAmmunition();
+	InitSpecialEffects();
 	func_8009BAC0_AAA70();
 	func_8001A500_1B100(0);
 	func_800A5D3C_B4CEC();

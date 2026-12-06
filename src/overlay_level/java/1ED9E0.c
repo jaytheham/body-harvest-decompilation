@@ -206,7 +206,8 @@ void func_802D50B0_1EDDC0(void) {
 	}
 }
 
-void func_802D513C_1EDE4C(s32 arg0) {
+// US func_802D513C_1EDE4C (src: GUESS, high)
+void OnBatteryBlobDestroyed(s32 arg0) {
 	osSyncPrintf("Destroyed battery blob\n");
 	func_800072CC_7ECC(0xC);
 }
@@ -223,7 +224,7 @@ void func_802D5170_1EDE80(void) {
 		alienInstances[alien_id].stage = 0;
 		callback_struct.triggerType = 3; // ties Jelly into event/trigger system
 		callback_struct.unk8 = alien_id;
-		callback_struct.unkC = func_802D513C_1EDE4C;
+		callback_struct.unkC = OnBatteryBlobDestroyed;
 		AddTrigger(&callback_struct);
 	}
 	func_800073B8_7FB8(0xCLL);

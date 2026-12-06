@@ -333,7 +333,8 @@ void ParseMissionCommand(void) {
 }
 
 // AI - Write terminator command (0xA9) to command buffer
-void func_800746F8_836A8(void) {
+// US func_800746F8_836A8 (src: GUESS, medium)
+void WriteMissionTerminator(void) {
 	u8 *temp_a1;
 
 	temp_a1 = &D_801497C8[D_80149B30].opcode;
@@ -606,7 +607,7 @@ void func_80075148_840F8(void)
 		ParseMissionCommand();
 	}
 
-	func_800746F8_836A8();
+	WriteMissionTerminator();
 }
 
 // AI - Link failure conditions to command sequences
@@ -632,7 +633,7 @@ void func_80075210_841C0(void)
 		ParseMissionCommand();
 	}
 
-	func_800746F8_836A8();
+	WriteMissionTerminator();
 }
 
 // AI - Link special conditions to command sequences
@@ -658,7 +659,7 @@ void func_800752D8_84288(void)
 		ParseMissionCommand();
 	}
 
-	func_800746F8_836A8();
+	WriteMissionTerminator();
 }
 
 // AI - Read dialogue condition entries from stream

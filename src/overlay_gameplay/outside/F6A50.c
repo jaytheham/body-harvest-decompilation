@@ -137,7 +137,7 @@ void func_800E7C28_F6BD8(void)
 }
 
 void func_800E8190_F7140(void) {
-	func_80132740_1416F0(&D_80160080);
+	InitGameCamera(&D_80160080);
 	D_8013B91C_14A8CC[0] = 0;
 	D_8013B91C_14A8CC[1] = 0xA;
 	D_8013B91C_14A8CC[2] = 0x32;
@@ -239,7 +239,7 @@ void func_800E87C8_F7778(void) {
 		return;
 	}
 	if ((cullDisabled == 0) && (D_80157F96 != 0)) {
-		func_80132740_1416F0(&D_80160080);
+		InitGameCamera(&D_80160080);
 	}
 	func_80132980_141930(&D_80160080, D_80052B2C);
 	if (cullDisabled != 0) {

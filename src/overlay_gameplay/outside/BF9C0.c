@@ -2521,7 +2521,8 @@ void func_800B8D80_C7D30(s16 worldX, s16 worldZ, s16 radius, s32 unused) {
 }
 
 /* Dispatch crater creation and the Greece terrain replacement. */
-void func_800B8F30_C7EE0(s16 tileX, s16 tileZ, u8 craterType) {
+// US func_800B8F30_C7EE0 (src: GUESS, high)
+void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 	s32 stackPadding[4];
 	s32 height;
 	s32 mode;

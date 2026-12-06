@@ -1400,7 +1400,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 		D_8013FD88_14ED38 = 1;
 		func_80001144_1D44(0x10, 0, 0);
 		QueueMessage(vehicleTypes[D_80052B34->typeIndex].unk1A);
-		func_80139778_148728();
+		GiveVehicleWeapon();
 	}
 
 	if (type->weapon1 != 0) {
@@ -1491,7 +1491,7 @@ void func_800FDB58_10CB08(VehicleInstance *arg0) {
 	func_80124170_133120(arg0->posnX, arg0->posnY, arg0->posnZ, 0x1D4C0, 0xDAC, arg0);
 	func_800FDD8C_10CD3C(arg0);
 	CreateNukeEffect(arg0->posnX, arg0->posnY, arg0->posnZ, 5);
-	func_800B8F30_C7EE0((s16)(arg0->posnX >> 8), (s16)(arg0->posnZ >> 8), 0);
+	CreateCrater((s16)(arg0->posnX >> 8), (s16)(arg0->posnZ >> 8), 0);
 	func_800072CC_7ECC(0x1C);
 	if (!(vehicleInstances[D_80159316].flags & 0x8000)) {
 		func_80006DAC_79AC(0x50, 0);
