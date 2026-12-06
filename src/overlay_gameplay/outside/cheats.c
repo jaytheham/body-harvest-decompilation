@@ -65,10 +65,10 @@ void CheatKillNearbyAliens(void)
 	{
 		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->flags & ALIEN_FLAG_DEAD)))
 		{
-			temp = alien->posnX - D_80052B34->posnX;
+			temp = alien->positionX - D_80052B34->positionX;
 			if (((temp >= 0) ? (temp) : (-temp)) < 0xA00)
 			{
-				new_var = alien->posnZ - D_80052B34->posnZ;
+				new_var = alien->positionZ - D_80052B34->positionZ;
 				temp = new_var;
 				adist = (temp >= 0) ? (temp) : (-temp);
 				if (adist < 0xA00)
@@ -138,8 +138,8 @@ void CheatRestorePlayerVehicle() {
 
 // doWanderingCheatEffect
 void func_800734AC_8245C() {
-	s32 var_v0 = D_80052B34->posnX;
-	s32 var_v1 = D_80052B34->posnZ;
+	s32 var_v0 = D_80052B34->positionX;
+	s32 var_v1 = D_80052B34->positionZ;
 
 	D_801591AC = 5;
 	var_v0 += currentControllerStates[0].stick_x * 4;
@@ -163,9 +163,9 @@ void func_800734AC_8245C() {
 	func_800FB484_10A434(D_80052B34, (f32) var_v1);
 	D_80052B34->unk6 = -0x4000;
 	D_80052B34->unk22 = 0;
-	D_80052B34->incX = 0.0f;
-	D_80052B34->incY = 0.0f;
-	D_80052B34->incZ = 0.0f;
+	D_80052B34->incrementX = 0.0f;
+	D_80052B34->incrementY = 0.0f;
+	D_80052B34->incrementZ = 0.0f;
 	D_80052B34->direction = -0x4000;
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
 	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
@@ -202,10 +202,10 @@ void CheatUnfreezeAliens() {
 // US func_8007368C_8263C (src: GUESS, high)
 // EU func_800736BC_8319C
 void CheatSpawnAlphaWeaponPowerUps(void) {
-	func_800A8A68_B7A18((s16) (D_80052B34->posnX + 0x64), (s16) (D_80052B34->posnY - 0xFA), D_80052B34->posnZ, 0x15); // 20 fragcannon
-	func_800A8A68_B7A18((s16) (D_80052B34->posnX + 0x64), (s16) (D_80052B34->posnY + 0xFA), D_80052B34->posnZ, 0x17); // 3 resonators
-	func_800A8A68_B7A18((s16) (D_80052B34->posnX - 0xC8), (s16) (D_80052B34->posnY - 0xC8), D_80052B34->posnZ, 0x18); // 5 plasma bombs
-	func_800A8A68_B7A18((s16) (D_80052B34->posnX - 0xC8), (s16) (D_80052B34->posnY + 0xC8), D_80052B34->posnZ, 0x19); // 30 laser missiles
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX + 0x64), (s16) (D_80052B34->positionY - 0xFA), D_80052B34->positionZ, 0x15); // 20 fragcannon
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX + 0x64), (s16) (D_80052B34->positionY + 0xFA), D_80052B34->positionZ, 0x17); // 3 resonators
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX - 0xC8), (s16) (D_80052B34->positionY - 0xC8), D_80052B34->positionZ, 0x18); // 5 plasma bombs
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX - 0xC8), (s16) (D_80052B34->positionY + 0xC8), D_80052B34->positionZ, 0x19); // 30 laser missiles
 }
 
 // Cheat Snuffle - Increase weapon power?
@@ -262,7 +262,7 @@ void CheatTurnHarvestersIntoMutants(void) {
 		if (alien->typeIndex == ALIEN_TYPE_HARVESTER) {
 			alien->unk24 = 6;
 			func_80087AAC_96A5C(index);
-			QueueMutantSpawn(alien->posnX, alien->posnZ);
+			QueueMutantSpawn(alien->positionX, alien->positionZ);
 			alien->unk26 = 4;
 		}
 	}

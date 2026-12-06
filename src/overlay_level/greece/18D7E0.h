@@ -3,6 +3,9 @@
 
 /* Functions defined in the greece level overlay (18D7E0.c). */
 void RunGreeceMissionFunction(s32, s32);
+/* Each level overlay defines its own mission function (RunGreeceMissionFunction, RunJavaMissionFunction, ...) at this
+ * same RAM address. Code outside the overlays calls whichever one is loaded, so it uses this name. */
+#define RunLevelMissionFunction RunGreeceMissionFunction
 void func_802D4ECC_18D9DC(void);
 void ExecuteAirportTraining(void);
 void ExecutePollsturaHouseFires(void);

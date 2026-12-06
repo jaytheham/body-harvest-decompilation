@@ -119,7 +119,7 @@ void func_800AE6CC_BD67C(void)
 
 		case 1:
 
-			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12 && ((-(triggers[i].unk1 - (D_80052B34->posnX >> 8))) < (triggers[i].unk1 - (D_80052B34->posnX >> 8)) ? (triggers[i].unk1 - (D_80052B34->posnX >> 8)) : (-(triggers[i].unk1 - (D_80052B34->posnX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->posnZ >> 8))) < (triggers[i].unk2 - (D_80052B34->posnZ >> 8)) ? (triggers[i].unk2 - (D_80052B34->posnZ >> 8)) : (-(triggers[i].unk2 - (D_80052B34->posnZ >> 8)))) < triggers[i].pad3)
+			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12 && ((-(triggers[i].unk1 - (D_80052B34->positionX >> 8))) < (triggers[i].unk1 - (D_80052B34->positionX >> 8)) ? (triggers[i].unk1 - (D_80052B34->positionX >> 8)) : (-(triggers[i].unk1 - (D_80052B34->positionX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->positionZ >> 8))) < (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) ? (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) : (-(triggers[i].unk2 - (D_80052B34->positionZ >> 8)))) < triggers[i].pad3)
 			{
 				waveId0 = alienWaves[triggers[i].unk9].unkD;
 				waveId1 = alienWaves[triggers[i].unk9].unkC;
@@ -432,12 +432,12 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 		alienInstances[followerIdx].waveIndex = arg3;
 		alienInstances[followerIdx].unk3D = alienWaves[arg3].unk13;
 		alienWaves[arg3].unk10++;
-		alienInstances[followerIdx].posnX = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
-		alienInstances[followerIdx].posnZ = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
-		alienInstances[followerIdx].previousX = alienInstances[followerIdx].posnX;
-		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].posnZ;
-		func_8011E6FC_12D6AC(alienInstances[followerIdx].posnX, alienInstances[followerIdx].posnZ, &alienInstances[followerIdx].posnY);
-		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].posnX, alienInstances[followerIdx].posnZ);
+		alienInstances[followerIdx].positionX = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
+		alienInstances[followerIdx].positionZ = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
+		alienInstances[followerIdx].previousX = alienInstances[followerIdx].positionX;
+		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].positionZ;
+		func_8011E6FC_12D6AC(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ, &alienInstances[followerIdx].positionY);
+		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
 		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
 		func_80080510_8F4C0(followerIdx);
 	}
@@ -660,15 +660,15 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 	if (alienIdx != 0xFF)
 	{
 		alienInstances[alienIdx].parentIndex = arg0->unk8;
-		alienInstances[alienIdx].posnX = (arg0->unk1 << 8) + 0x80;
-		alienInstances[alienIdx].posnZ = (arg0->unk2 << 8) + 0x80;
-		alienInstances[alienIdx].previousX = alienInstances[alienIdx].posnX;
-		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].posnZ;
-		alienInstances[alienIdx].stage = func_800B0F20_BFED0(alienInstances[alienIdx].posnX, alienInstances[alienIdx].posnZ);
+		alienInstances[alienIdx].positionX = (arg0->unk1 << 8) + 0x80;
+		alienInstances[alienIdx].positionZ = (arg0->unk2 << 8) + 0x80;
+		alienInstances[alienIdx].previousX = alienInstances[alienIdx].positionX;
+		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].positionZ;
+		alienInstances[alienIdx].stage = func_800B0F20_BFED0(alienInstances[alienIdx].positionX, alienInstances[alienIdx].positionZ);
 		func_8011E6FC_12D6AC(
-			alienInstances[alienIdx].posnX,
-			alienInstances[alienIdx].posnZ,
-			&alienInstances[alienIdx].posnY);
+			alienInstances[alienIdx].positionX,
+			alienInstances[alienIdx].positionZ,
+			&alienInstances[alienIdx].positionY);
 		if (arg0->unk8 != 0xFF)
 		{
 			alienInstances[alienIdx].direction = alienInstances[arg0->unk8].direction;
@@ -789,8 +789,8 @@ void func_800AFE68_BEE18(Unk80222A78 *arg0)
 	s16 sp22;
 	if (alienInstances[arg0->unk8].typeIndex == ALIEN_TYPE_HARVESTER)
 	{
-		sp24 = alienInstances[arg0->unk8].posnX;
-		sp20 = alienInstances[arg0->unk8].posnZ;
+		sp24 = alienInstances[arg0->unk8].positionX;
+		sp20 = alienInstances[arg0->unk8].positionZ;
 		sp24 -= (400.0 * ((((f32)coss(alienInstances[arg0->unk8].direction))) / 32768.0));
 		sp20 -= (400.0 * ((((f32)sins(alienInstances[arg0->unk8].direction))) / 32768.0));
 
@@ -834,7 +834,7 @@ void func_800B0068_BF018(void *arg0) {
 	tmp.unkC = func_800AFFF0_BEFA0;
 	func_800FDEA8_10CE58(D_80052B2C, 1);
 	D_801493E2 = 0;
-	func_800CF80C_DE7BC(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, -0x64, 0xA0, 0xFF, 0, 1);
+	func_800CF80C_DE7BC(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
 	func_800FB430_10A3E0(D_80052B34, 0);
 	AddTrigger(&tmp);
 }
@@ -844,7 +844,7 @@ void func_800B0110_BF0C0(s32 arg0) {
 	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
-	func_800CF80C_DE7BC(D_80052B34->posnX, D_80052B34->posnY, D_80052B34->posnZ, -0x64, 0xA0, 0xFF, 0, 0);
+	func_800CF80C_DE7BC(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
 	AddTrigger(&tmp);
 }
 
@@ -911,7 +911,7 @@ void func_800B034C_BF2FC(void) {
 void func_800B0390_BF340(Unk80222A78 *arg0) {
 	func_800AE2C0_BD270();
 	D_80157F94 = arg0->unk8;
-	RunGreeceMissionFunction(0x14, 0);
+	RunLevelMissionFunction(0x14, 0);
 }
 
 // https://decomp.me/scratch/67lnk
@@ -937,8 +937,8 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 		return 0xFF;
 	}
 
-	alienInstances[temp_v0].posnX = arg1;
-	alienInstances[temp_v0].posnZ = arg2;
+	alienInstances[temp_v0].positionX = arg1;
+	alienInstances[temp_v0].positionZ = arg2;
 	alienInstances[temp_v0].stage = (u8)func_800B0F20_BFED0(arg1, arg2);
 	alienInstances[temp_v0].unk2C = 0;
 	if (currentLevel == LEVEL_COMET)
@@ -971,8 +971,8 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 		}
 		else
 		{
-			alienInstances[followerId].posnX = D_8003CEC0_3DAC0[arg0].slots[i].relX + arg1;
-			alienInstances[followerId].posnZ = arg2 - D_8003CEC0_3DAC0[arg0].slots[i].relZ;
+			alienInstances[followerId].positionX = D_8003CEC0_3DAC0[arg0].slots[i].relX + arg1;
+			alienInstances[followerId].positionZ = arg2 - D_8003CEC0_3DAC0[arg0].slots[i].relZ;
 			alienInstances[followerId].parentIndex = temp_v0;
 			alienInstances[followerId].stage = alienInstances[temp_v0].stage;
 			sp60.unk2 = (s8)temp_v0;

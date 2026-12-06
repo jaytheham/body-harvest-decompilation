@@ -475,8 +475,8 @@ typedef struct {
 
 typedef struct {
 	/* 0x00 */ u8 pad0[0x8];
-	/* 0x08 */ s16 walkToXOff; // (US unk8) (src: EXE, high)
-	/* 0x0A */ s16 walkToZOff; // (US unkA) (src: EXE, high)
+	/* 0x08 */ s16 walkToXOffset; // (US unk8) (src: EXE, high)
+	/* 0x0A */ s16 walkToZOffset; // (US unkA) (src: EXE, high)
 } Unk80070464Obj; /* size = 0x0C */
 
 // AI - Animated state for a placed room object instance (per room entry, mirrors Unk800E66A8 offsets 0x14+)
@@ -501,12 +501,12 @@ typedef struct {
 		u8 pad0[8];
 		struct { Gfx *unk0; Gfx *unk4; };
 	};
-	/* 0x08 */ s16 walkToXOff; // AI - local offset X (spawn/entity placement within the room) (US unk8) (src: EXE, high)
-	/* 0x0A */ s16 walkToZOff; // AI - local offset Z (spawn/entity placement within the room) (US unkA) (src: EXE, high)
+	/* 0x08 */ s16 walkToXOffset; // AI - local offset X (spawn/entity placement within the room) (US unk8) (src: EXE, high)
+	/* 0x0A */ s16 walkToZOffset; // AI - local offset Z (spawn/entity placement within the room) (US unkA) (src: EXE, high)
 	/* 0x0C */ s16 unkC; // AI - spawned entity/object type
-	/* 0x0E */ s16 xOff; // AI - object-local X position (spawn/entity placement) (US unkE) (src: EXE, high)
-	/* 0x10 */ s16 yOff; // AI - object-local Y position (height) (US unk10) (src: EXE, high)
-	/* 0x12 */ s16 zOff; // AI - object-local Z position (US unk12) (src: EXE, high)
+	/* 0x0E */ s16 xOffset; // AI - object-local X position (spawn/entity placement) (US unkE) (src: EXE, high)
+	/* 0x10 */ s16 yOffset; // AI - object-local Y position (height) (US unk10) (src: EXE, high)
+	/* 0x12 */ s16 zOffset; // AI - object-local Z position (US unk12) (src: EXE, high)
 	/* 0x14 */ s16 unk14; // AI - object type in some reinterpretations
 	/* 0x16 */ u16 unk16; // AI - room-visit related value (copied to the instance's unkC)
 	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
@@ -987,9 +987,9 @@ typedef enum VehicleFlags {
 } VehicleFlags;
 
 typedef struct {
-	/* 0x00 */ s16 posnX; // X position (US unk0) (src: EXE, high)
-	/* 0x02 */ s16 posnY; // Y position (US unk2) (src: EXE, high)
-	/* 0x04 */ s16 posnZ; // Z position (US unk4) (src: EXE, high)
+	/* 0x00 */ s16 positionX; // X position (US unk0) (src: EXE, high)
+	/* 0x02 */ s16 positionY; // Y position (US unk2) (src: EXE, high)
+	/* 0x04 */ s16 positionZ; // Z position (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 unk6; // X rotation
 	/* 0x08 */ s16 unk8; // Y rotation
 	/* 0x0A */ s16 unkA; // Z rotation
@@ -1018,9 +1018,9 @@ typedef struct {
 	/* 0x2A */ s16 unk2A;
 	/* 0x2C */ u8 pad2C[2];
 	/* 0x2E */ s16 unk2E;
-	/* 0x30 */ f32 incX; // "Inc" X (US unk30) (src: EXE, high)
-	/* 0x34 */ f32 incY; // "Inc" Y (US unk34) (src: EXE, high)
-	/* 0x38 */ f32 incZ; // "Inc" Z (US unk38) (src: EXE, high)
+	/* 0x30 */ f32 incrementX; // "Inc" X (US unk30) (src: EXE, high)
+	/* 0x34 */ f32 incrementY; // "Inc" Y (US unk34) (src: EXE, high)
+	/* 0x38 */ f32 incrementZ; // "Inc" Z (US unk38) (src: EXE, high)
 	/* 0x3C */ s16 fuel; // fuel (US unk3C) (src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
 	/* 0x40 */ s16 unk40;
@@ -1038,7 +1038,7 @@ typedef struct {
 	/* 0x49 */ u8 pad49[3];
 	union {
 		struct {
-			/* 0x4C */ f32 realXPos; // X position as float (US unk4C) (src: EXE, high)
+			/* 0x4C */ f32 realXPosition; // X position as float (US unk4C) (src: EXE, high)
 			/* 0x50 */ f32 unk50; // Y position as float
 			/* 0x54 */ f32 unk54; // Z position as float
 		};
@@ -1165,9 +1165,9 @@ typedef enum AlienFlags {
 typedef struct {
 	  union {
 	struct {
-	/* 0x00 */ s16 posnX; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units) (US unk0) (src: EXE, high)
-	/* 0x02 */ s16 posnY; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120) (US unk2) (src: EXE, high)
-	/* 0x04 */ s16 posnZ; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416) (US unk4) (src: EXE, high)
+	/* 0x00 */ s16 positionX; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units) (US unk0) (src: EXE, high)
+	/* 0x02 */ s16 positionY; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120) (US unk2) (src: EXE, high)
+	/* 0x04 */ s16 positionZ; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416) (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 unk6; // X orientation
 		};
 	u8 alienIds[8];
@@ -2687,8 +2687,8 @@ typedef struct {
 typedef struct {
 	/* 0x00 */ u8 unk0; // AI - interaction/room mode
 	/* 0x01 */ u8 pad1[0x3];
-	/* 0x04 */ s32 walkToXPos; // AI - spawn coordinate X (US unk4) (src: EXE, high)
-	/* 0x08 */ s32 walkToZPos; // AI - spawn coordinate Z (US unk8) (src: EXE, high)
+	/* 0x04 */ s32 walkToXPosition; // AI - spawn coordinate X (US unk4) (src: EXE, high)
+	/* 0x08 */ s32 walkToZPosition; // AI - spawn coordinate Z (US unk8) (src: EXE, high)
 	/* 0x0C */ s32 unkC;
 	/* 0x10 */ f32 unk10; // AI - used as a divisor for animation/scroll progress
 	/* 0x14 */ f32 unk14; // AI - used as a divisor for animation/scroll progress

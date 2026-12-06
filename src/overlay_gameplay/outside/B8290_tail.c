@@ -29,8 +29,8 @@ s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 		return 1;
 	}
 	ptr = &alienInstances[arg0];
-	dx = D_80052B34->posnX - ptr->posnX;
-	dz = D_80052B34->posnZ - ptr->posnZ;
+	dx = D_80052B34->positionX - ptr->positionX;
+	dz = D_80052B34->positionZ - ptr->positionZ;
 	if (((s32) sqrtf((f32) ((dx * dx) + (dz * dz)))) < arg1)
 	{
 		ptr->flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
@@ -41,7 +41,7 @@ s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 
 // human behavior case 28
 void func_800AB32C_BA2DC(u8 arg0) {
-	if (waterLevel >= alienInstances[arg0].posnY) { // if human is in water
+	if (waterLevel >= alienInstances[arg0].positionY) { // if human is in water
 		func_80088760_97710(&alienInstances[arg0]); // human dies
 		alienInstances[arg0].unk2C = 0xA;
 	}
@@ -66,8 +66,8 @@ void func_800AB408_BA3B8(u8 arg0) {
 	temp_v0 = &alienInstances[arg0];
 	temp_v0->unk48 = 0xC0;
 	if (*(s16*) ((u8*) temp_v0 + 0x38) != 0x64) { // only follow Mr Lolly if not within range of the church
-		temp_v1 = vehicleInstances[13].posnX - temp_v0->posnX;
-		temp_a0 = vehicleInstances[13].posnZ - temp_v0->posnZ;
+		temp_v1 = vehicleInstances[13].positionX - temp_v0->positionX;
+		temp_a0 = vehicleInstances[13].positionZ - temp_v0->positionZ;
 		if (((temp_v1 * temp_v1) + (temp_a0 * temp_a0)) < 0x40000) {
 			func_800AD814_BC7C4(arg0, 0xB, 0xD, *((u8*) temp_v0 + 0x3F)); // if within 512 units of Mr Lolly, change behavior
 		}
@@ -81,8 +81,8 @@ void func_800AB4B4_BA464(u8 arg0) {
 	s32 absDx, lateral;
 
 	type = &vehicleInstances[alienInstances[arg0].targetIndex];
-	dx = alienInstances[arg0].posnX - type->posnX;
-	dz = alienInstances[arg0].posnZ - type->posnZ;
+	dx = alienInstances[arg0].positionX - type->positionX;
+	dz = alienInstances[arg0].positionZ - type->positionZ;
 	ndx = -dx;
 	absDx = (ndx < dx) ? dx : ndx;
 	ndz = -dz;
@@ -119,8 +119,8 @@ void func_800AB570_BA520(u8 arg0)
 	}
   // if within range of the church (building 0x64) set building as the target
 	func_8011B3F0_12A3A0(0x64, &targetX, &targetY, &targetZ);
-	dx = alienInstances[arg0].posnX - targetX;
-	dz = alienInstances[arg0].posnZ - targetZ;
+	dx = alienInstances[arg0].positionX - targetX;
+	dz = alienInstances[arg0].positionZ - targetZ;
 
 	absDx = -dx < dx ? dx : -dx;
 	lateral = -dz < dz ? dz : -dz;
@@ -161,8 +161,8 @@ void func_800AB730_BA6E0(u8 arg0) {
 	s32 neg_dz;
 	s32 abs_dx, abs_dz;
 
-	dx = alienInstances[arg0].posnX - D_80052B34->posnX;
-	dz = alienInstances[arg0].posnZ - D_80052B34->posnZ;
+	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
+	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 	neg_dx = -dx;
 	if (neg_dx < dx) {
 		abs_dx = dx;
@@ -222,29 +222,29 @@ void func_800AB8CC_BA87C(u8 arg0)
 	parentHeight = parent->typeIndex;
 	if (parentHeight == 2)
 	{
-		inst->posnX = parent->posnX;
-		inst->posnZ = parent->posnZ;
+		inst->positionX = parent->positionX;
+		inst->positionZ = parent->positionZ;
 		if (parent->flags & ALIEN_FLAG_UNKF)
 		{
-			parentHeight = parent->posnY;
+			parentHeight = parent->positionY;
 			func_8008FF54_9EF04(parent->parentIndex, &helper0, &helper1, &helper2);
-			inst->posnY = (parent->unk2C * (helper1 - parentHeight)) / 0xF;
-			inst->posnY += parentHeight;
+			inst->positionY = (parent->unk2C * (helper1 - parentHeight)) / 0xF;
+			inst->positionY += parentHeight;
 		}
 		else
 		{
-			inst->posnY = (((((f32)sins((arg0 + D_80052A8C) * 0x1388)) / 32768.0) * 4.0) + parent->posnY) - 4.0;
+			inst->positionY = (((((f32)sins((arg0 + D_80052A8C) * 0x1388)) / 32768.0) * 4.0) + parent->positionY) - 4.0;
 		}
 	}
 	else if (parentHeight == 0x19)
 	{
 		func_8008FF54_9EF04(parentIndex, &helper0, &helper1, &helper2);
-		inst->posnX = helper0;
-		inst->posnY = helper1;
-		inst->posnZ = helper2;
+		inst->positionX = helper0;
+		inst->positionY = helper1;
+		inst->positionZ = helper2;
 		if (parent->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 		{
-			inst->posnY += D_8014DD50[parent->unkC].unk2;
+			inst->positionY += D_8014DD50[parent->unkC].unk2;
 		}
 		inst->unk2C++;
 		if ((inst->unk2C % 0xC) == 0)
@@ -255,11 +255,11 @@ void func_800AB8CC_BA87C(u8 arg0)
 				rand1 = func_800038E0_44E0();
 				rand2[0] = func_800038E0_44E0();
 				parentHeight = func_800038E0_44E0();
-				CreateSpurtEffect(inst->posnX, inst->posnY, inst->posnZ, (parentIndex % 50) - 0x19, 0x50, (rand1 % 50) - 0x19, 0x19, 5, (rand2[0] % 8) + 0xC, (parentHeight % 0x23) + 0x69, 0, 0xFF, 0, 0xFF);
+				CreateSpurtEffect(inst->positionX, inst->positionY, inst->positionZ, (parentIndex % 50) - 0x19, 0x50, (rand1 % 50) - 0x19, 0x19, 5, (rand2[0] % 8) + 0xC, (parentHeight % 0x23) + 0x69, 0, 0xFF, 0, 0xFF);
 			}
 			else
 			{
-				func_800E05B4_EF564(inst->posnX, inst->posnY, inst->posnZ, 0xC8);
+				func_800E05B4_EF564(inst->positionX, inst->positionY, inst->positionZ, 0xC8);
 			}
 		}
 	}
@@ -286,7 +286,7 @@ void func_800ABC2C_BABDC(u8 arg0) {
 			return;
 		}
 		ptr->flags &= ~ALIEN_FLAG_UNKF;
-		func_800E0AE0_EFA90(ptr->posnX, ptr->posnY + 0x14, ptr->posnZ, 0);
+		func_800E0AE0_EFA90(ptr->positionX, ptr->positionY + 0x14, ptr->positionZ, 0);
 		return;
 	}
 	ptr->unk48 = 0x30;
@@ -397,8 +397,8 @@ s32 func_800ABCC8_BAC78(u8 arg0) {
 void func_800ABE7C_BAE2C(u8 arg0)
 {
 	u16 rnd;
-	s32 x = alienInstances[arg0].posnX >> 8;
-	s32 z = alienInstances[arg0].posnZ >> 8;
+	s32 x = alienInstances[arg0].positionX >> 8;
+	s32 z = alienInstances[arg0].positionZ >> 8;
 	s32 i;
 	Vec2_S16 *offsets;
 	s32 baseX;
@@ -430,8 +430,8 @@ void func_800ABFC0_BAF70(u8 arg0)
 	s32 sp28;
 	s32 sp24;
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
-	sp28 = alienInstances[arg0].posnX >> 8;
-	sp24 = alienInstances[arg0].posnZ >> 8;
+	sp28 = alienInstances[arg0].positionX >> 8;
+	sp24 = alienInstances[arg0].positionZ >> 8;
 	if ((func_80080840_8F7F0(arg0, 0xA) != 0) || (func_800B325C_C220C((s8)sp28, (s8)sp24, 0x800) != 0))
 	{
 		func_800ABE7C_BAE2C(arg0);
@@ -486,8 +486,8 @@ void func_800AC198_BB148(u8 arg0)
 	if (zoneIdx != (-1))
 	{
 		zone = &D_80146688_155638[currentLevel - 1][zoneIdx];
-		dx = zone->unk0 - (alien->posnX >> 8);
-		dz = zone->unk1 - (alien->posnZ >> 8);
+		dx = zone->unk0 - (alien->positionX >> 8);
+		dz = zone->unk1 - (alien->positionZ >> 8);
 
 		abs_dx = (-dx < dx) ? dx : -dx;
 		abs_dz = (-dz < dz) ? dz : -dz;
@@ -532,7 +532,7 @@ s32 func_800AC2FC_BB2AC(u8 arg0)
 		temp = alienTypes[alienInstances[(s32)arg0].typeIndex].unk51;
 		if (state20 != alienInstances[(s32)arg0].unk24)
 		{
-			buildingIndex = func_8011B6C0_12A670(alienInstances[(s32)arg0].posnX, alienInstances[(s32)arg0].posnZ, temp / 20, 1, 0x102C);
+			buildingIndex = func_8011B6C0_12A670(alienInstances[(s32)arg0].positionX, alienInstances[(s32)arg0].positionZ, temp / 20, 1, 0x102C);
 		}
 		else
 		{
@@ -556,7 +556,7 @@ s32 func_800AC2FC_BB2AC(u8 arg0)
 			return 0;
 		}
 
-		temp = func_800825E8_91598(alienInstances[(s32)arg0].posnX, alienInstances[(s32)arg0].posnZ, &distanceSq);
+		temp = func_800825E8_91598(alienInstances[(s32)arg0].positionX, alienInstances[(s32)arg0].positionZ, &distanceSq);
 		if (distanceSq < 0x77A10)
 		{
 			alienInstances[(s32)arg0].flags &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_TARGET_OBJ);
@@ -591,8 +591,8 @@ s32 func_800AC2FC_BB2AC(u8 arg0)
 	else if (alienInstances[(s32)arg0].flags & ALIEN_FLAG_AWAY)
 	{
 		targetIndex = alienInstances[(s32)arg0].targetIndex & 0xFF;
-		dx = alienInstances[targetIndex].posnX - alienInstances[(s32)arg0].posnX;
-		dz = alienInstances[targetIndex].posnZ - alienInstances[(s32)arg0].posnZ;
+		dx = alienInstances[targetIndex].positionX - alienInstances[(s32)arg0].positionX;
+		dz = alienInstances[targetIndex].positionZ - alienInstances[(s32)arg0].positionZ;
 		distanceSq = (dx * dx) + (dz * dz);
 		if (distanceSq >= 0x1DE841)
 		{
@@ -624,8 +624,8 @@ void func_800AC5BC_BB56C(u8 arg0)
 	{
 		speedAbs = (-D_80052B34->forwardSpeed < D_80052B34->forwardSpeed) ? D_80052B34->forwardSpeed : -D_80052B34->forwardSpeed;
 		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->typeIndex])->unk36 >> 1);
-		dx = alienInstances[arg0].posnX - D_80052B34->posnX;
-		dz = alienInstances[arg0].posnZ - D_80052B34->posnZ;
+		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
+		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 		temp = (-dx < dx) ? dx : -dx;
 		if (temp < limit)
 		{
@@ -679,8 +679,8 @@ void func_800AC5BC_BB56C(u8 arg0)
 	{
 		yaw += 0x8000;
 	}
-	forward = alienInstances[arg0].posnX + ((f32)coss(yaw) / 32768.0) * 1000.0;
-	dx = alienInstances[arg0].posnZ + ((f32)sins(yaw) / 32768.0) * 1000.0;
+	forward = alienInstances[arg0].positionX + ((f32)coss(yaw) / 32768.0) * 1000.0;
+	dx = alienInstances[arg0].positionZ + ((f32)sins(yaw) / 32768.0) * 1000.0;
 	alienInstances[arg0].flags = alienInstances[arg0].flags & ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
 	alienInstances[arg0].flags = alienInstances[arg0].flags | (ALIEN_FLAG_UNKD | ALIEN_FLAG_TARGET_PT);
 	alienInstances[arg0].targetX = forward;
@@ -714,11 +714,11 @@ s32 func_800ACA3C_BB9EC(u8 arg0) {
 	}
 
 	// if human is in water long enough eventually they drown
-	if ((flags & 0x600) && (ptr->posnY < waterLevel)) {
+	if ((flags & 0x600) && (ptr->positionY < waterLevel)) {
 		ptr->unk48 = 0x60;
 		return 1;
 	}
-	if ((ptr->speed == 0x60) && (waterLevel < ptr->posnY)) {
+	if ((ptr->speed == 0x60) && (waterLevel < ptr->positionY)) {
 		if (flags & 0x1000) {
 			ptr->unk48 = 0xA0;
 		} else {
@@ -757,7 +757,7 @@ void func_800ACC5C_BBC0C(u8 arg0)
 {
 	u32 sp24;
 	alienInstances[arg0].speed = alienInstances[arg0].unk48;
-	if (((alienInstances[arg0].posnX >> 8) != (alienInstances[arg0].previousX >> 8)) || ((alienInstances[arg0].posnZ >> 8) != (alienInstances[arg0].previousZ >> 8)))
+	if (((alienInstances[arg0].positionX >> 8) != (alienInstances[arg0].previousX >> 8)) || ((alienInstances[arg0].positionZ >> 8) != (alienInstances[arg0].previousZ >> 8)))
 	{
 		sp24 = 1;
 	}
@@ -880,8 +880,8 @@ void func_800ACF9C_BBF4C(u8 arg0)
 		{
 			if (alienInstances[alienIdx].unk24 == 0)
 			{
-				dx = x - alienInstances[alienIdx].posnX;
-				dz = z - alienInstances[alienIdx].posnZ;
+				dx = x - alienInstances[alienIdx].positionX;
+				dz = z - alienInstances[alienIdx].positionZ;
 				abs_dx = ((-dx) < dx) ? (dx) : (-dx);
 				abs_dz = ((-dz) < dz) ? (dz) : (-dz);
 				if (((abs_dz < abs_dx) ? (((-dx) < dx) ? (dx) : (-dx)) : (((-dz) < dz) ? (dz) : (-dz))) < 0x800)
@@ -900,8 +900,8 @@ void func_800AD0F0_BC0A0(u8 arg0) {
 	s16 xPos, zPos;
 	s16 xOff, zOff;
 
-	xPos = alienInstances[arg0].posnX;
-	zPos = alienInstances[arg0].posnZ;
+	xPos = alienInstances[arg0].positionX;
+	zPos = alienInstances[arg0].positionZ;
 	xOff = (xPos & 0xFF) - 0x80;
 	zOff = (zPos & 0xFF) - 0x80;
 
@@ -952,9 +952,9 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	{
 		buildingInstances[arg0].unk7--; // decrease building's "humans inside" value
 
-		alienInstances[alienIdx].posnX = sp2E;
-		alienInstances[alienIdx].posnZ = sp2C;
-		alienInstances[alienIdx].posnY = sp2A;
+		alienInstances[alienIdx].positionX = sp2E;
+		alienInstances[alienIdx].positionZ = sp2C;
+		alienInstances[alienIdx].positionY = sp2A;
 		alienInstances[alienIdx].pad46 = arg0;
 		alienInstances[alienIdx].flags |= ALIEN_FLAG_UNKE;
 		alienInstances[alienIdx].stage = func_800B0F20_BFED0(sp2E, sp2C);
@@ -984,9 +984,9 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 		buildingInstances[arg0].unk7--; // decrease this building instance's "humans inside" value
 
 		alienInstances[alienIdx].pad46 = arg0;
-		alienInstances[alienIdx].posnX = xPos;
-		alienInstances[alienIdx].posnZ = zPos;
-		alienInstances[alienIdx].posnY = yPos;
+		alienInstances[alienIdx].positionX = xPos;
+		alienInstances[alienIdx].positionZ = zPos;
+		alienInstances[alienIdx].positionY = yPos;
 		alienInstances[alienIdx].unk48 = 0xA0;
 		alienInstances[alienIdx].flags |= ALIEN_FLAG_UNKD;
 		alienInstances[alienIdx].stage = func_800B0F20_BFED0(xPos, zPos);
@@ -1019,8 +1019,8 @@ u8 func_800AD554_BC504(s32 arg0, s32 arg1, s32 arg2) {
 	idx = func_8007956C_8851C(1);
 	if (idx != 0xFF) {
 		ptr = &alienInstances[idx];
-		ptr->posnX = arg0;
-		ptr->posnZ = arg1;
+		ptr->positionX = arg0;
+		ptr->positionZ = arg1;
 		ptr->previousX = arg0;
 		ptr->previousZ = arg1;
 		ptr->unk48 = 0x40;
@@ -1053,8 +1053,8 @@ void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
 	sp3E += 0x24;
 	sp3C += 0x24;
 	angle = (arg0->unk6 + 0x4000);
-	*arg1 = ((arg0->posnX + ((((f32)coss(angle)) / 32768.0) * sp3E)) - ((((f32)sins(angle)) / 32768.0) * sp3C));
-	*arg2 = ((arg0->posnZ + ((((f32)sins(angle)) / 32768.0) * sp3E)) + ((((f32)coss(angle)) / 32768.0) * sp3C));
+	*arg1 = ((arg0->positionX + ((((f32)coss(angle)) / 32768.0) * sp3E)) - ((((f32)sins(angle)) / 32768.0) * sp3C));
+	*arg2 = ((arg0->positionZ + ((((f32)sins(angle)) / 32768.0) * sp3E)) + ((((f32)coss(angle)) / 32768.0) * sp3C));
 }
 
 // AI - Set behavior state
@@ -1167,8 +1167,8 @@ u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	idx = (u8) func_8007956C_8851C(1);
 	if (idx != 0xFF) {
 		ptr = &alienInstances[idx];
-		ptr->posnX = arg0;
-		ptr->posnZ = arg1;
+		ptr->positionX = arg0;
+		ptr->positionZ = arg1;
 		func_800AD814_BC7C4(idx, arg2, arg3, arg4);
 	}
 	return idx;
@@ -1207,8 +1207,8 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	switch (alienInstances[arg0].unk24 - 1)
 	{ // subtract 1 from actual unk24 value to determine case...
 	case 0:
-		dx = alienInstances[arg0].posnX - D_80052B34->posnX;
-		dz = alienInstances[arg0].posnZ - D_80052B34->posnZ;
+		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
+		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 
 		absDx = -dx < dx ? dx : -dx;
 		lateral = -dz < dz ? dz : -dz;
@@ -1276,7 +1276,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	case 5:
 		if (((D_80052A8C & 3) == 0) && ((gameState & 3) != 0))
 		{
-			CreateSpurtEffect(alienInstances[arg0].posnX, alienInstances[arg0].posnY + 0x28, alienInstances[arg0].posnZ, 0, -0x80, 0, 5, 6, 8, 0xFF, 0, 0xFF, 0, 0xFF);
+			CreateSpurtEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x28, alienInstances[arg0].positionZ, 0, -0x80, 0, 5, 6, 8, 0xFF, 0, 0xFF, 0, 0xFF);
 		}
 
 		if (alienInstances[arg0].unk2C != 0)
@@ -1359,8 +1359,8 @@ void func_800AE010_BCFC0(u8 arg0) {
 	s32 lateral;
 	s32 absDx;
 
-	dx = alienInstances[arg0].posnX - D_80052B34->posnX;
-	dz = alienInstances[arg0].posnZ - D_80052B34->posnZ;
+	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
+	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 	neg_dx = -dx;
 
 	if (neg_dx < dx) {
@@ -1378,8 +1378,8 @@ void func_800AE010_BCFC0(u8 arg0) {
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 
 	if ((s16)(lateral + absDx) < 0x190) {
-		alienInstances[arg0].targetX = D_80052B34->posnX;
-		alienInstances[arg0].targetZ = D_80052B34->posnZ;
+		alienInstances[arg0].targetX = D_80052B34->positionX;
+		alienInstances[arg0].targetZ = D_80052B34->positionZ;
 		if (alienInstances[arg0].speed < 0x140) {
 			alienInstances[arg0].speed += 0x20;
 		}
@@ -1387,7 +1387,7 @@ void func_800AE010_BCFC0(u8 arg0) {
 		if ((s16)(lateral + absDx) < 0x96) {
 			alienInstances[arg0].speed = 0x1C0;
 			if ((s16)(lateral + absDx) < 0x28) {
-				if (!(D_80052B34->posnX & 1)) {
+				if (!(D_80052B34->positionX & 1)) {
 					alienInstances[arg0].direction += 0x222;
 				} else {
 					alienInstances[arg0].direction -= 0x222;
