@@ -2687,8 +2687,8 @@ typedef struct {
 typedef struct {
 	/* 0x00 */ u8 unk0; // AI - interaction/room mode
 	/* 0x01 */ u8 pad1[0x3];
-	/* 0x04 */ s32 unk4; // AI - spawn coordinate X
-	/* 0x08 */ s32 unk8; // AI - spawn coordinate Z
+	/* 0x04 */ s32 walkToXPos; // AI - spawn coordinate X (US unk4) (src: EXE, high)
+	/* 0x08 */ s32 walkToZPos; // AI - spawn coordinate Z (US unk8) (src: EXE, high)
 	/* 0x0C */ s32 unkC;
 	/* 0x10 */ f32 unk10; // AI - used as a divisor for animation/scroll progress
 	/* 0x14 */ f32 unk14; // AI - used as a divisor for animation/scroll progress

@@ -5997,8 +5997,8 @@ u8 func_800703EC_1584AC(void) {
 
 // AI - Gets the spawn coordinates from the interior config
 void func_800703FC_1584BC(s32 *arg0, s32 *arg1) {
-	*arg0 = currentRoomConfig->unk4 + D_800E65CC;
-	*arg1 = currentRoomConfig->unk8;
+	*arg0 = currentRoomConfig->walkToXPos + D_800E65CC;
+	*arg1 = currentRoomConfig->walkToZPos;
 }
 
 // AI - Returns fade/scroll animation progress ratio
@@ -8180,7 +8180,7 @@ void func_8007568C_15D74C(void) {
 	}
 
 	if (D_800E65F0 == 5) {
-		func_80073714_15B7D4(5, 5, currentRoomConfig->unk4 + D_800E65CC, 2, currentRoomConfig->unk8, 0xFA, 0xFA, 0);
+		func_80073714_15B7D4(5, 5, currentRoomConfig->walkToXPos + D_800E65CC, 2, currentRoomConfig->walkToZPos, 0xFA, 0xFA, 0);
 	}
 
 	if (interiorStateFlags & 0x10) {
@@ -9597,26 +9597,26 @@ void func_80079658_161718(void) {
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	if (temp_v0 & BUTTON_D_LEFT) {
-		currentRoomConfig->unk4 -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
+		currentRoomConfig->walkToXPos -= 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPos, currentRoomConfig->walkToZPos);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_RIGHT) {
-		currentRoomConfig->unk4 += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
+		currentRoomConfig->walkToXPos += 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPos, currentRoomConfig->walkToZPos);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_UP) {
-		currentRoomConfig->unk8 -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
+		currentRoomConfig->walkToZPos -= 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPos, currentRoomConfig->walkToZPos);
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_DOWN) {
-		currentRoomConfig->unk8 += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->unk4, currentRoomConfig->unk8);
+		currentRoomConfig->walkToZPos += 1;
+		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPos, currentRoomConfig->walkToZPos);
 	}
 }
 
