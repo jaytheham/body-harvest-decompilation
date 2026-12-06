@@ -4071,7 +4071,7 @@ void func_802DF188_3232D8(void) {
 	func_80004214_4E14(D_802E7C58, func_80012000_12C00((s32)D_D040ED0));
 }
 
-// AI - Comet level boss-event handler; on the boss trigger (D_8014D17C==0xC7) spawns the boss via func_800B03CC_BF37C (leads to the credits).
+// AI - Comet level boss-event handler; on the boss trigger (D_8014D17C==0xC7) spawns the boss via AddBossComponent (leads to the credits).
 void func_802DF290_3233E0(void) {
 	s32 sp2C;
 	s32 sp28;
@@ -4104,7 +4104,7 @@ void func_802DF290_3233E0(void) {
 		alienInstances[D_8014D17E].unk24 = 3;
 	} else if (D_8014D17C == 0xC7) {
 		RemoveAlien(D_8014D17E);
-		D_802E7C5C = func_800B03CC_BF37C((u8)(currentLevel - 1), alienInstances[D_8014D17E].posnX, alienInstances[D_8014D17E].posnZ);
+		D_802E7C5C = AddBossComponent((u8)(currentLevel - 1), alienInstances[D_8014D17E].posnX, alienInstances[D_8014D17E].posnZ);
 		func_802DF188_3232D8();
 	} else if (D_8014D17C == 0x5A) {
 		D_802E7C5A = func_800D0DE4_DFD94(alienInstances[D_8014D17E].posnX, (s16)(alienInstances[D_8014D17E].posnY + 0x32), alienInstances[D_8014D17E].posnZ, 0xC8, 0, 0xFF, 0x6E);

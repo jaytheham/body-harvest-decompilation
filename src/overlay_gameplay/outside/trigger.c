@@ -916,7 +916,8 @@ void func_800B0390_BF340(Unk80222A78 *arg0) {
 
 // https://decomp.me/scratch/67lnk
 // AI - Spawns the level's boss alien with followers and schedules the follow-up end-of-level callback.
-u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
+// US func_800B03CC_BF37C (src: GUESS, medium)
+u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 {
 	Unk80222A78 sp60;
 	u8 temp_v0;
@@ -997,7 +998,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 }
 
 void func_800B06C4_BF674(Unk80222A78 *arg0) {
-	func_800B03CC_BF37C(arg0->unk8, (s16)((arg0->unk1 << 8) + 0x80), (s16)((arg0->unk2 << 8) + 0x80));
+	AddBossComponent(arg0->unk8, (s16)((arg0->unk1 << 8) + 0x80), (s16)((arg0->unk2 << 8) + 0x80));
 }
 
 // Spawn boss alien at position, kind of

@@ -2801,7 +2801,7 @@ D_802E7184_32B2D4 = 0x802E71C4; // rom:0x32BE34 size:0x2
 
 // C functions that generated asm calls; were aliases in undefined_syms
 func_800AFF9C_BEF4C = 0x800AFFCC; // type:func rom:0xBFAAC size:0x4C
-func_800B03CC_BF37C = 0x800B03FC; // type:func rom:0xBFEDC size:0x2F8
+AddBossComponent = 0x800B03FC; // type:func rom:0xBFEDC size:0x2F8
 func_800B0710_BF6C0 = 0x800B0740; // type:func rom:0xC0220 size:0x120
 func_800B0A10_BF9C0 = 0x800B0A40; // type:func rom:0xC0520 size:0x78
 func_800B0F20_BFED0 = 0x800B0F50; // type:func rom:0xC0A30 size:0x108
