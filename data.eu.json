@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T02:26:00Z",
+  "generated": "2026-12-06T02:29:57Z",
   "commit": "879b018a921534879ddcf4f5cb678ffa3b72ae30",
   "version": "eu",
   "segments": {
@@ -696,49 +696,49 @@
       "total": 4911,
       "typed": {
         "count": 1320,
-        "bytes": 94147
+        "bytes": 372086
       },
       "scalar": {
         "count": 1436,
-        "bytes": 3775
+        "bytes": 3803
       },
       "raw": {
         "count": 1285,
-        "bytes": 1058053
+        "bytes": 1073822
       },
       "undeclared": {
         "count": 870,
         "bytes": 0
       },
-      "unsized": 2266,
-      "sizes_from": "declarations"
+      "unsized": 1636,
+      "sizes_from": "build"
     },
     "defined_in_c": {
       "total": 2979,
       "typed": {
         "count": 986,
-        "bytes": 93779
+        "bytes": 312901
       },
       "scalar": {
         "count": 1174,
-        "bytes": 3165
+        "bytes": 3193
       },
       "raw": {
         "count": 819,
-        "bytes": 613565
+        "bytes": 629334
       },
       "undeclared": {
         "count": 0,
         "bytes": 0
       },
-      "unsized": 695,
-      "sizes_from": "declarations"
+      "unsized": 101,
+      "sizes_from": "build"
     },
     "extern_only": {
       "total": 1062,
       "typed": {
         "count": 334,
-        "bytes": 368
+        "bytes": 59185
       },
       "scalar": {
         "count": 262,
@@ -752,8 +752,8 @@
         "count": 0,
         "bytes": 0
       },
-      "unsized": 701,
-      "sizes_from": "declarations"
+      "unsized": 665,
+      "sizes_from": "build"
     },
     "symbol_only": {
       "total": 870,
@@ -774,7 +774,7 @@
         "bytes": 0
       },
       "unsized": 870,
-      "sizes_from": "declarations"
+      "sizes_from": "build"
     }
   },
   "history": [
