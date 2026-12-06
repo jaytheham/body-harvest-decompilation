@@ -8729,7 +8729,7 @@ void func_8007774C_15F80C(s32 arg0, s32 arg1) {
 	switch (objType) {
 		case 1:
 			// Small candle flame
-			entry->unkA = func_80084C68_16CD28(x, y, z, 0x50, 0xFFFF, 0xFF, 0xAA, 0x1E);
+			entry->unkA = StartInsideFireEffect(x, y, z, 0x50, 0xFFFF, 0xFF, 0xAA, 0x1E);
 			break;
 
 		case 2:
@@ -8747,12 +8747,12 @@ void func_8007774C_15F80C(s32 arg0, s32 arg1) {
 
 		case 7:
 			// Large candle flame
-			entry->unkA = func_80089648_171708(x, y, z, var_t3 * 0x14, 0, var_t2 * 0x14, 1);
+			entry->unkA = CreateInsideJetStreamEffect(x, y, z, var_t3 * 0x14, 0, var_t2 * 0x14, 1);
 			break;
 
 		case 8:
 			// Steam jet
-			entry->unkA = func_80089648_171708(x, y, z, 0, -0xA, 0, 2);
+			entry->unkA = CreateInsideJetStreamEffect(x, y, z, 0, -0xA, 0, 2);
 			break;
 	}
 }
@@ -10232,8 +10232,8 @@ void func_8007AE40_162F00(void)
 			x = D_800E66A8[D_800E662C].positionX - 0x60;
 			z = D_800E66A8[D_800E662C].positionZ - 0x60;
 
-			func_80089648_171708(x + 0x14, (s16)(y + 0x3C), z, 0xA, 0, 0, 2);
-			func_80089648_171708(x - 0x14, (s16)(y + 0x3C), z, -0xA, 0, 0, 2);
+			CreateInsideJetStreamEffect(x + 0x14, (s16)(y + 0x3C), z, 0xA, 0, 0, 2);
+			CreateInsideJetStreamEffect(x - 0x14, (s16)(y + 0x3C), z, -0xA, 0, 0, 2);
 			interiorStateFlags &= 0xFFFEFFFF;
 		}
 
