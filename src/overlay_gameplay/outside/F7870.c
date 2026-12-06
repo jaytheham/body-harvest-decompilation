@@ -87,7 +87,7 @@ void GenerateVehicleShadow(void) {
 		D_80052B34->unkA = 0;
 		D_80052B34->unk6 = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
-		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->unk18, D_800344B0_350B0[vehicleType->unk18].name);
+		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
 	} else {
 		D_801575A4 = D_802C4080;
 		if ((D_80052B34->typeIndex == 0) || (D_80052B34->typeIndex == 0x13)) {

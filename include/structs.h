@@ -1542,7 +1542,7 @@ typedef struct {
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
 	union {
-		/* 0x18 */ s32 unk18; // string table index for vehicle name
+		/* 0x18 */ s32 nameIndex; // string table index for vehicle name (US unk18) (src: EXE, high)
 		struct {
 			/* 0x18 */ s16 unk18High;
 			/* 0x1A */ s16 unk1A;
