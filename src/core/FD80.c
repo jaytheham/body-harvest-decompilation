@@ -147,11 +147,11 @@ void func_8000F368_FF68(void) {
 	vertexCursor = (Vtx *)(D_8005BB20 + 0xF500);
 	matrixCursor = (s32)(D_8005BB20 + 0x1E280);
 
-	D_8005BB24 = (s32)&D_80031B60_32760[D_80031B84_32784];
-	((Vp *)D_8005BB24)->vp.vscale[0] = displayWidth * 2;
-	((Vp *)D_8005BB24)->vp.vscale[1] = (s16)(screenHeight * 2);
-	((Vp *)D_8005BB24)->vp.vtrans[0] = (s16)(displayWidth * 2);
-	((Vp *)D_8005BB24)->vp.vtrans[1] = (s16)(screenHeight * 2);
+	currentViewport = &D_80031B60_32760[D_80031B84_32784];
+	currentViewport->vp.vscale[0] = displayWidth * 2;
+	currentViewport->vp.vscale[1] = (s16)(screenHeight * 2);
+	currentViewport->vp.vtrans[0] = (s16)(displayWidth * 2);
+	currentViewport->vp.vtrans[1] = (s16)(screenHeight * 2);
 }
 
 void func_8000F478_10078(BhGfxTask *arg0) {

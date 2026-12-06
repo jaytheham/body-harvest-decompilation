@@ -187,7 +187,7 @@ extern s16 D_80053BFE;
 extern s32 D_80053C8C;
 extern s16 D_80059CD0;
 extern u8* D_8005BB20;
-extern s32 D_8005BB24;
+extern Vp *currentViewport; // (US D_8005BB24) (src: GUESS, high)
 extern Gfx *displayListCursor; // (US D_8005BB2C) (src: GUESS, high)
 extern Gfx *D_8005BB30;
 extern Vtx *vertexCursor; // (US D_8005BB34) (src: GUESS, high)

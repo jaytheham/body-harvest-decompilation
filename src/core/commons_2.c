@@ -141,7 +141,7 @@ OSMesg siacs_bss_0000;
 u8 D_8005BB04[0x4];
 OSMesgQueue __osSiAccessQueue;
 u8 *D_8005BB20;
-s32 D_8005BB24;
+Vp *currentViewport; // (US D_8005BB24) (src: GUESS, high)
 s32 D_8005BB28;
 Gfx *displayListCursor;
 Gfx *D_8005BB30;
