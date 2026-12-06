@@ -8997,7 +8997,7 @@ void func_80077B94_15FC54(void) {
 						if ((objectEntry->unk40 & 0x200000) && (room->visitFlags & 1) && (room->unkE != -1)) {
 							room->unkE = -1;
 						}
-						func_800787E8_1608A8(typeId, objectIndex); objectEntry = &(*catalog)[typeId];
+						GiveObjectContents(typeId, objectIndex); objectEntry = &(*catalog)[typeId];
 					}
 				}
 
@@ -9024,14 +9024,14 @@ void func_80077B94_15FC54(void) {
 									if ((*level != LEVEL_GREECE) || (D_800E66A4 != 3) || (entryOffset != 0x3F0)) {
 										func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
 									}
-									func_800787E8_1608A8(typeId, objectIndex);
+									GiveObjectContents(typeId, objectIndex);
 								} else if (room->unkC < objectEntry->unk16) {
 									func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
 
 									room->unkC = room->unkC + 1;
 
 									if ((room->unkC + 1) == (*catalog)[typeId].unk16) {
-										func_800787E8_1608A8(typeId, objectIndex);
+										GiveObjectContents(typeId, objectIndex);
 										if (!((*catalog)[typeId].unk40 & 0x800000)) {
 											room->unkC = 0;
 											room->visitFlags &= ~1;
@@ -9042,15 +9042,15 @@ void func_80077B94_15FC54(void) {
 								if ((*level == LEVEL_GREECE) && (D_800E66A4 == 3U) && (entryOffset == 0x3F0)) {
 									func_80014A3C_1563C((s32)room, objectEntry->unk14, 0.0f, 0, -1.0f);
 								}
-								func_800787E8_1608A8(typeId, objectIndex);
+								GiveObjectContents(typeId, objectIndex);
 							}
 						}
 					} else if (room->visitFlags & 2) {
 						func_800153D8_15FD8(objectEntry->unk14);
-						func_800787E8_1608A8(typeId, objectIndex);
+						GiveObjectContents(typeId, objectIndex);
 					}
 				} else {
-					func_800787E8_1608A8(typeId, objectIndex);
+					GiveObjectContents(typeId, objectIndex);
 				}
 				count = D_800E668C;
 				room->visitFlags &= ~2;
@@ -9155,7 +9155,8 @@ void func_800784B8_160578(void) {
 }
 
 // AI - Handles room selection confirmation and building exit logic
-void func_800787E8_1608A8(u8 arg0, u8 arg1) {
+// US func_800787E8_1608A8 (src: GUESS, medium)
+void GiveObjectContents(u8 arg0, u8 arg1) {
 	s32 type;
 
 	if (interiorStateFlags & 0x20) {
@@ -9510,27 +9511,27 @@ void func_80079330_1613F0(void) {
 
 	switch (D_800E65F0 - 1) {
 		case 0:
-			func_80079C4C_161D0C();
+			DebugStatePad();
 			return;
 
 		case 1:
-			func_8007978C_16184C();
+			DebugStateMainBoxColl();
 			return;
 
 		case 2:
-			func_80079954_161A14();
+			DebugStateSubBoxColl();
 			return;
 
 		case 3:
-			func_80079E50_161F10();
+			DebugStateGfxOffChange();
 			return;
 
 		case 4:
-			func_80079658_161718();
+			DebugStateChangeDoorWalkToPos();
 			return;
 
 		case 5:
-			func_800794BC_16157C();
+			DebugStateChangeObjWalkToPos();
 			return;
 	}
 
@@ -9538,7 +9539,8 @@ void func_80079330_1613F0(void) {
 }
 
 // AI - Debug tool: adjusts room object offset values
-void func_800794BC_16157C(void) {
+// US func_800794BC_16157C (src: GUESS, high)
+void DebugStateChangeObjWalkToPos(void) {
 	s32 temp_v0;
 	u8 temp_s1;
 	s32 temp_v1;
@@ -9588,7 +9590,8 @@ void func_800794BC_16157C(void) {
 }
 
 // AI - Debug tool: adjusts interior spawn/exit coordinates
-void func_80079658_161718(void) {
+// US func_80079658_161718 (src: GUESS, high)
+void DebugStateChangeDoorWalkToPos(void) {
 	s32 temp_v0;
 
 	if (D_800E65F4 != 0) {
@@ -9621,7 +9624,8 @@ void func_80079658_161718(void) {
 }
 
 // AI - Debug tool: adjusts room object dimensions
-void func_8007978C_16184C(void) {
+// US func_8007978C_16184C (src: GUESS, high)
+void DebugStateMainBoxColl(void) {
 	s32 temp_v0;
 	u8 temp_s1;
 	s32 temp_v1;
@@ -9671,7 +9675,8 @@ void func_8007978C_16184C(void) {
 }
 
 // AI - Debug tool: adjusts door offset values
-void func_80079954_161A14(void) {
+// US func_80079954_161A14 (src: GUESS, high)
+void DebugStateSubBoxColl(void) {
 	s32 temp_v0;
 	u8 temp_s1;
 	s32 temp_v1;
@@ -9757,7 +9762,8 @@ void func_80079954_161A14(void) {
 }
 
 // AI - Debug tool: adjusts door selection highlight
-void func_80079C4C_161D0C(void) {
+// US func_80079C4C_161D0C (src: GUESS, high)
+void DebugStatePad(void) {
 	s32 temp_s1;
 	s32 temp_v0;
 
@@ -9804,7 +9810,8 @@ void func_80079C4C_161D0C(void) {
 }
 
 // AI - Debug tool: adjusts room visit state values
-void func_80079E50_161F10(void) {
+// US func_80079E50_161F10 (src: GUESS, high)
+void DebugStateGfxOffChange(void) {
 	s32 var_s2;
 	s32 temp_v1;
 	s32 temp_s0;
