@@ -1388,7 +1388,7 @@ void func_802D62A0_2559E0(u8 arg0)
 			(((f32)coss(sp38) / 32768.0) * 0));
 		func_80128428_1373D8(&alienInstances[arg0], sp6C, sp68, sp64, &sp60, &sp5C, &sp58);
 		func_80128428_1373D8(&alienInstances[arg0], -sp6C, sp68, sp64, &sp54, &sp50, &sp4C);
-		func_800D16BC_E066C(sp60, sp5C, sp58, sp54, sp50, sp4C, 1);
+		CreateLightningEffect(sp60, sp5C, sp58, sp54, sp50, sp4C, 1);
 	}
 	if (D_8014DD50[(u8)sp75].unkE == 0)
 	{
@@ -2898,7 +2898,7 @@ void func_802DAEDC_25A61C(u8 arg0) {
 		if ((u32)((s32)func_800038E0_44E0() % 8) < 1U) {
 			sp66 = func_800038E0_44E0();
 			random = func_800038E0_44E0();
-			func_800D16BC_E066C((s16)sp74, (s16)sp70, (s16)sp6C,
+			CreateLightningEffect((s16)sp74, (s16)sp70, (s16)sp6C,
 							   (s16)(((u16)sp66 % 2000) + sp74 - 1000),
 							   0xBB8,
 							   (s16)((random % 2000) + sp6C - 1000), 5);
@@ -2933,7 +2933,7 @@ void func_802DAEDC_25A61C(u8 arg0) {
 		data->unk8 = (s16)((f32)sins((u16)(D_80052A8C * 1600)) / 32768.0 * 1600.0);
 		data->unkA = (s16)((f32)coss((u16)(D_80052A8C * 1400)) / 32768.0 * 1400.0);
 
-		func_800D16BC_E066C(alienInstances[arg0].posnX, (s16)(alienInstances[arg0].posnY + 0x3C), alienInstances[arg0].posnZ,
+		CreateLightningEffect(alienInstances[arg0].posnX, (s16)(alienInstances[arg0].posnY + 0x3C), alienInstances[arg0].posnZ,
 						   alienInstances[arg0].posnX, alienInstances[arg0].posnY - 0x14, alienInstances[arg0].posnZ, 1);
 
 		if (((u32)D_80052A8C % (u32)(((alienInstances[arg0].hitPoints * 15) / alienTypes[sp8C].unk3A) + 8)) == 0) {
@@ -3604,7 +3604,7 @@ void func_802DD104_25C844(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 		sp7C[1] = (((f32)sp7C[1]) * D_802DF3A8_25EAE8);
 		sp7C[2] = (((f32)sp7C[2]) * D_802DF3A8_25EAE8);
 		func_80128428_1373D8(&alienInstances[arg0], sp7C[0], sp7C[1], sp7C[2], &sp6C, &sp68, &sp64);
-		func_800D16BC_E066C(sp78, sp74, sp70, sp6C, sp68, sp64, 1);
+		CreateLightningEffect(sp78, sp74, sp70, sp6C, sp68, sp64, 1);
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 		{
 			nodes[0] = D_8014DD50[tip].unkC;

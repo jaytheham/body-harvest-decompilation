@@ -447,7 +447,7 @@ void func_800AA340_B92F0(u8 arg0) {
 						randomY += ((((f32) sins(angle)) / 32768.0) * beamLength) * segment;
 						randomZ += ((-(((f32) coss(angle)) / 32768.0)) * beamLength) * segment;
 						randomX += (((f32) sins((u16) (segment * halfHeight))) / 32768.0) * beamHeight;
-						func_800D16BC_E066C(randomY, randomX, randomZ, halfDepth, previousY, previousZ, 1);
+						CreateLightningEffect(randomY, randomX, randomZ, halfDepth, previousY, previousZ, 1);
 						halfDepth = randomY;
 						previousY = randomX;
 						previousZ = randomZ;
@@ -495,7 +495,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			halfWidth = alien->posnY;
 			height = ((func_800038E0_44E0() % 400) + alien->posnZ) - 200;
 			sampleZ = (u16) func_800038E0_44E0();
-			func_800D16BC_E066C(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
+			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
 				func_800DF848_EE7F8(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);

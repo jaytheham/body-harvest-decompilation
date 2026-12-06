@@ -994,7 +994,7 @@ int func_802D68F4_1EF604(void) {
 		randomX = func_800038E0_44E0() >> 5;
 		randomZ = func_800038E0_44E0() >> 5;
 		if (D_80157F8E % 7 == 0) {
-			func_800D16BC_E066C(0x3980, 0xB3B, 0x1400, randomX + 0x3778, 0x1194, randomZ + 0x13EC, 10);
+			CreateLightningEffect(0x3980, 0xB3B, 0x1400, randomX + 0x3778, 0x1194, randomZ + 0x13EC, 10);
 		}
 		if (D_80157F8E++ >= 161) { D_80157F8E = 0; D_80157F8C += 1; }
 		break;
@@ -1002,7 +1002,7 @@ int func_802D68F4_1EF604(void) {
 		randomX = func_800038E0_44E0() >> 5;
 		randomZ = func_800038E0_44E0() >> 5;
 		if (D_80157F8E < 60 && D_80157F8E % 12 == 0) {
-			func_800D16BC_E066C(0x3980, 0xB3B, 0x1400, randomX + 0x3778, 0x1194, randomZ + 0x13EC, 10);
+			CreateLightningEffect(0x3980, 0xB3B, 0x1400, randomX + 0x3778, 0x1194, randomZ + 0x13EC, 10);
 		}
 		weight = 100 - D_80157F8E;
 		for (i = 0; i < 256; i++) {
@@ -1133,7 +1133,7 @@ void func_802D6E70_1EFB80(void) {
 				sp68 = D_80052B34->posnX;
 				sp66 = D_80052B34->posnY;
 				sp64 = D_80052B34->posnZ;
-				func_800D16BC_E066C(sp6E, sp6C, sp6A, sp68, sp66, sp64, 6);
+				CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 6);
 				CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x18, 2, 0xD2, 0xD2, 0xFA);
 				func_800D05A8_DF558(sp68, sp66, sp64, 0xC8, 0xC8, 0xC8, 0xFF);
 				func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
@@ -1159,7 +1159,7 @@ void func_802D6E70_1EFB80(void) {
 					sp64 = D_80052B34->posnZ + (randomZ / 2);
 
 					sp66 = func_800B84D0_C7480_4Args(sp68, sp64, sp6A, D_80052B34->posnX) >> 8;
-					func_800D16BC_E066C(sp6E, sp6C, sp6A, sp68, sp66, sp64, 5);
+					CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 5);
 					func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 					CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
 					func_80135D44_144CF4(sp68, sp66, sp64, 3.0f);
@@ -1176,7 +1176,7 @@ void func_802D6E70_1EFB80(void) {
 					sp64 = D_80052B34->posnZ + (randomZ * 2);
 
 					sp66 = func_800B84D0_C7480(sp68, sp64) >> 8;
-					func_800D16BC_E066C(sp6E, sp6C, sp6A, sp68, sp66, sp64, 4);
+					CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 4);
 					CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
 					func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 					func_80135D44_144CF4(sp68, sp66, sp64, 3.0f);
@@ -2787,7 +2787,7 @@ void func_802DC738_1F5448(u8 arg0) {
 		z = (s32)(((f64)D_8014DD50[jointId].unk4 + -166.0 * ((f64)(f32)cosine / 32768.0)) + ((f64)(f32)coss(angle) / 32768.0) * 0);
 		func_80128428_1373D8(alien, x, y, z, &x1, &y1, &z1);
 		func_80128428_1373D8(alien, -x, y, z, &x2, &y2, &z2);
-		func_800D16BC_E066C(x1, y1, z1, x2, y2, z2, 1);
+		CreateLightningEffect(x1, y1, z1, x2, y2, z2, 1);
 	}
 	if (D_8014DD50[jointId].unkE == 0) {
 		if (animation == 3) {
@@ -3222,13 +3222,13 @@ void func_802DDA64_1F6774(u8 arg0, u8 arg1, u8 arg2) {
 			coords[2] = 0x1B8;
 			func_800A931C_B82CC(secondNode, coords, transformed);
 			func_80128428_1373D8(&alienInstances[arg0], transformed[0], transformed[1], transformed[2], &x, &y, &z);
-			func_800D16BC_E066C(x, y, z, alienInstances[arg2].posnX, alienInstances[arg2].posnY, alienInstances[arg2].posnZ, 1);
+			CreateLightningEffect(x, y, z, alienInstances[arg2].posnX, alienInstances[arg2].posnY, alienInstances[arg2].posnZ, 1);
 			coords[0] = -0x50;
 			coords[1] = -0x19;
 			coords[2] = 0x1B8;
 			func_800A931C_B82CC(thirdNode, coords, transformed);
 			func_80128428_1373D8(&alienInstances[arg0], transformed[0], transformed[1], transformed[2], &x, &y, &z);
-			func_800D16BC_E066C(x, y, z, alienInstances[arg2].posnX, alienInstances[arg2].posnY, alienInstances[arg2].posnZ, 1);
+			CreateLightningEffect(x, y, z, alienInstances[arg2].posnX, alienInstances[arg2].posnY, alienInstances[arg2].posnZ, 1);
 		} else {
 			if (D_8014DD50[secondNode].unk6Unsigned != 0) {
 				D_8014DD50[secondNode].unk6Unsigned += 0x3E8;
@@ -4011,7 +4011,7 @@ void func_802E01A0_1F8EB0(u8 arg0) {
 		trigResult = sins(func_800038E0_44E0() % 0xFFFF);
 		sp64 = ((f32)trigResult / 32768.0) * (f64)sp68;
 		trigResult = coss(func_800038E0_44E0() % 0xFFFF);
-		func_800D16BC_E066C((s16)sp74, sp70, (s16)sp6C, sp74 + sp64, sp70, (u32)sp6C + (s32)(-((f32)trigResult / 32768.0) * (f64)sp68), 2);
+		CreateLightningEffect((s16)sp74, sp70, (s16)sp6C, sp74 + sp64, sp70, (u32)sp6C + (s32)(-((f32)trigResult / 32768.0) * (f64)sp68), 2);
 	}
 	if (self->unk2C == 1) {
 		func_800DF038_EDFE8(self->posnX, self->posnY, self->posnZ, 0x190, 0, 0);

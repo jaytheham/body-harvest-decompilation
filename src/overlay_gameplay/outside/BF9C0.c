@@ -4276,7 +4276,7 @@ void func_800BDDCC_CCD7C(void) {
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->posnZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			
-			func_800D16BC_E066C(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
+			CreateLightningEffect(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
 		}
 	}
 }

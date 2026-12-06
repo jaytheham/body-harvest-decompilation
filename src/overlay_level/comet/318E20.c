@@ -1547,9 +1547,9 @@ s32 func_802D67A8_31A8F8(void) {
 			if (D_80157F8E == 0x3D) {
 				func_80135D44_144CF4(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].yCoord, buildingInstances[D_80159DDF].zCoord, 3.0f);
 			}
-			func_800CD2E8_DC298(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].yCoord + D_80159DE2 * 4, buildingInstances[D_80159DDF].zCoord - 100, D_80157F9E);
-			func_800CD2E8_DC298(buildingInstances[D_80159DDF].xCoord + 120, buildingInstances[D_80159DDF].yCoord + D_80159DE2 * 4, buildingInstances[D_80159DDF].zCoord + 80, D_80157F9F);
-			func_800CD2E8_DC298(buildingInstances[D_80159DDF].xCoord - 120, buildingInstances[D_80159DDF].yCoord + D_80159DE2 * 4, buildingInstances[D_80159DDF].zCoord + 80, D_80157FA0);
+			UpdateJetStreamEffect(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].yCoord + D_80159DE2 * 4, buildingInstances[D_80159DDF].zCoord - 100, D_80157F9E);
+			UpdateJetStreamEffect(buildingInstances[D_80159DDF].xCoord + 120, buildingInstances[D_80159DDF].yCoord + D_80159DE2 * 4, buildingInstances[D_80159DDF].zCoord + 80, D_80157F9F);
+			UpdateJetStreamEffect(buildingInstances[D_80159DDF].xCoord - 120, buildingInstances[D_80159DDF].yCoord + D_80159DE2 * 4, buildingInstances[D_80159DDF].zCoord + 80, D_80157FA0);
 		}
 		func_800FB468_10A418(&vehicleInstances[0], 32000.0f);
 		if (D_80157F8E++ >= 0x79) {
@@ -1774,7 +1774,7 @@ void func_802D76B0_31B800(u8 arg0) {
 
 	if (inst->unk1E == 0x1E) {
 		CreateRadialSparksEffect((s16)worldX, (s16)(worldY - 10), (s16)worldZ, 0xB4, 0x1E, 0x32, 0x28);
-		func_800D16BC_E066C((s16)worldX, (s16)worldY, (s16)worldZ, (s16)worldX, (s16)worldY, (s16)worldZ, 0x1E);
+		CreateLightningEffect((s16)worldX, (s16)worldY, (s16)worldZ, (s16)worldX, (s16)worldY, (s16)worldZ, 0x1E);
 	}
 
 	if (inst->unk2C != 0) { inst->unk2C -= 0x100; }
@@ -2204,7 +2204,7 @@ void func_802D8B18_31CC68(u8 arg0) {
 			}
 		} else {
 			func_80137468_146418(actor, 0x1FA);
-			func_800D16BC_E066C((s16)sp58, (s16)sp54, (s16)sp50, D_80052B34->posnX, D_80052B34->posnY + 0x32, D_80052B34->posnZ, 1);
+			CreateLightningEffect((s16)sp58, (s16)sp54, (s16)sp50, D_80052B34->posnX, D_80052B34->posnY + 0x32, D_80052B34->posnZ, 1);
 			if (D_80052B34->hitPoints >= 9) {
 				D_80052B34->hitPoints -= 8;
 				D_8014ED46 = 8;
@@ -2558,7 +2558,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 					sp6C = func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8;
 				}
 				(void)sp6C;
-				func_800CD2E8_DC298((s16)sp70, (s16)sp6C, (s16)sp68, alienInstances[arg0].unk3C);
+				UpdateJetStreamEffect((s16)sp70, (s16)sp6C, (s16)sp68, alienInstances[arg0].unk3C);
 			}
 		}
 		if (alienInstances[arg0].unk3D != 0xFB) {
@@ -2570,7 +2570,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 					sp6C = func_800B84D0_C7480((s16)sp70, (s16)sp68) >> 8;
 				}
 				(void)sp6C;
-				func_800CD2E8_DC298((s16)sp70, (s16)sp6C, (s16)sp68, alienInstances[arg0].unk3D);
+				UpdateJetStreamEffect((s16)sp70, (s16)sp6C, (s16)sp68, alienInstances[arg0].unk3D);
 			}
 		}
 	}
@@ -3250,7 +3250,7 @@ void func_802DC2D4_320424(u8 arg0) {
 	}
 	if (alienInstances[arg0].unk2C < 50) {
 		if (alienInstances[arg0].targetIndex != -3) {
-			func_800C3D88_D2D38(alienInstances[arg0].posnX,
+			MoveFireEffect(alienInstances[arg0].posnX,
 				(s16)(alienInstances[arg0].posnY + (alienTypes[typeIndex].unk38 / 2)),
 				alienInstances[arg0].posnZ, alienInstances[arg0].targetIndex);
 		}
@@ -3393,7 +3393,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 		offset[2] = -0x28;
 		func_800A931C_B82CC((s8)spDA, offset, rotated);
 		func_80128428_1373D8(temp_s0, rotated[0], rotated[1], rotated[2], &spBC, &spB8, &spB4);
-		func_800D16BC_E066C((s16)spC8, (s16)spC4, (s16)spC0, (s16)spBC, (s16)spB8, (s16)spB4, 1);
+		CreateLightningEffect((s16)spC8, (s16)spC4, (s16)spC0, (s16)spBC, (s16)spB8, (s16)spB4, 1);
 		if (temp_s0->unk26 >= 0x6E) {
 			if (D_8014DD50[spDA].unk8) {} /* Keep both cache requests before the unsigned load. */
 			if (D_8014DD50[spDA].unk8) {}
@@ -3661,13 +3661,13 @@ void func_802DDC44_321D94(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 		sp50 = arg4;
 		sp4C = arg5;
 		sp38 = arg6;
-		func_800D16BC_E066C(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
+		CreateLightningEffect(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
 		func_802DDB08_321C58(arg0, 1, joints[5], &point[0]);
-		func_800D16BC_E066C(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
+		CreateLightningEffect(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
 		func_802DDB08_321C58(arg0, 2, joints[8], &point[0]);
-		func_800D16BC_E066C(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
+		CreateLightningEffect(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
 		func_802DDB08_321C58(arg0, 3, joints[11], &point[0]);
-		func_800D16BC_E066C(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
+		CreateLightningEffect(sp50, sp4C, sp38, (s16)point[0], point[1], point[2], 1);
 		func_80137468_146418(arg0, 0x261);
 		D_80256EE2 = 0x15E;
 	} else {
@@ -3803,7 +3803,7 @@ void func_802DE0F4_322244(u8 arg0) {
 			secondCoordinate = effectPosition[0];
 			sp4F = temp_s0->unk3C;
 			effectPosition[1] = var_t0;
-			func_800CD2E8_DC298(firstCoordinate, var_t0, secondCoordinate, sp4F);
+			UpdateJetStreamEffect(firstCoordinate, var_t0, secondCoordinate, sp4F);
 		}
 		if (temp_s0->unk3D != 0xFB && D_8014DD50[sp9E].unkAUnsigned < 0x1F41) {
 			jointScratch = D_8014DD50[sp9E].unk0 + 0x96;
@@ -3820,7 +3820,7 @@ void func_802DE0F4_322244(u8 arg0) {
 			secondCoordinate = effectPosition[0];
 			sp4F = temp_s0->unk3D;
 			effectPosition[1] = var_t0_2;
-			func_800CD2E8_DC298(firstCoordinate, var_t0_2, secondCoordinate, sp4F);
+			UpdateJetStreamEffect(firstCoordinate, var_t0_2, secondCoordinate, sp4F);
 		}
 	}
 
@@ -4032,20 +4032,20 @@ void func_802DE7C4_322914(u8 arg0) {
 
 	func_802DDB08_321C58(arg0, 0, chain.joints[2], sp88);
 	func_802DDB08_321C58(arg0, 2, chain.joints[8], sp7C);
-	func_800D16BC_E066C(sp88[0], sp88[1], sp88[2], sp7C[0], sp7C[1], sp7C[2], 1);
+	CreateLightningEffect(sp88[0], sp88[1], sp88[2], sp7C[0], sp7C[1], sp7C[2], 1);
 
 	if (alienInstances[arg0].animCounter < 6) {
 		func_802DDB08_321C58(arg0, 1, chain.joints[5], sp70);
-		func_800D16BC_E066C(sp88[0], sp88[1], sp88[2], sp70[0], sp70[1], sp70[2], 1);
-		func_800D16BC_E066C(sp7C[0], sp7C[1], sp7C[2], sp70[0], sp70[1], sp70[2], 1);
+		CreateLightningEffect(sp88[0], sp88[1], sp88[2], sp70[0], sp70[1], sp70[2], 1);
+		CreateLightningEffect(sp7C[0], sp7C[1], sp7C[2], sp70[0], sp70[1], sp70[2], 1);
 	}
 
 	if (alienInstances[arg0].animCounter < 7) {
 		func_802DDB08_321C58(arg0, 3, chain.joints[11], sp64);
-		func_800D16BC_E066C(sp88[0], sp88[1], sp88[2], sp64[0], sp64[1], sp64[2], 1);
-		func_800D16BC_E066C(sp7C[0], sp7C[1], sp7C[2], sp64[0], sp64[1], sp64[2], 1);
+		CreateLightningEffect(sp88[0], sp88[1], sp88[2], sp64[0], sp64[1], sp64[2], 1);
+		CreateLightningEffect(sp7C[0], sp7C[1], sp7C[2], sp64[0], sp64[1], sp64[2], 1);
 		if (alienInstances[arg0].animCounter < 6) {
-			func_800D16BC_E066C(sp70[0], sp70[1], sp70[2], sp64[0], sp64[1], sp64[2], 1);
+			CreateLightningEffect(sp70[0], sp70[1], sp70[2], sp64[0], sp64[1], sp64[2], 1);
 		}
 	}
 
@@ -4136,7 +4136,7 @@ void func_802DF290_3233E0(void) {
 		sp3A = sins(sp28);
 		sp3C = coss(sp2C);
 		pitchCos = coss(sp28);
-		sp40 = D_802E7C68; func_800D16BC_E066C(D_802E7C60 - sp30 % 15 + 0x1E,
+		sp40 = D_802E7C68; CreateLightningEffect(D_802E7C60 - sp30 % 15 + 0x1E,
 			 D_802E7C64 - sp32 % 15 + 0x1E,
 			 sp40 - sp34 % 15 + 0x1E,
 			 (s16)((f32)sp38 / 32768.0 * (1000.0 * ((f32)sp36 / 32768.0)) + (f64)D_802E7C60),
@@ -4211,7 +4211,7 @@ void func_802DF940_323A90(void) {
 			pitchCos = coss(pitch);
 			pitchSin = sins(pitch);
 			yawCos = coss(yaw);
-			func_800D16BC_E066C(shortX, shortY, shortZ, (s16)((f32)pitchCos / 32768.0 * (1000.0 * ((f32)yawSin / 32768.0)) + x), (s32)(((f32)pitchSin / 32768.0) * 1000.0 + y), (s32)(((f32)coss(pitch) / 32768.0) * (1000.0 * ((f32)yawCos / 32768.0)) + z), 1);
+			CreateLightningEffect(shortX, shortY, shortZ, (s16)((f32)pitchCos / 32768.0 * (1000.0 * ((f32)yawSin / 32768.0)) + x), (s32)(((f32)pitchSin / 32768.0) * 1000.0 + y), (s32)(((f32)coss(pitch) / 32768.0) * (1000.0 * ((f32)yawCos / 32768.0)) + z), 1);
 		} else if (D_8014D17C == 0x39) {
 			spawnResult = func_8007956C_8851C(0x12);
 			newAlienIndex = spawnResult;
@@ -4641,13 +4641,13 @@ s32 func_802E16A8_3257F8(u8 arg0, u8 arg1) {
 	if (alienInstances[arg0].unk4B < 8) {
 		func_80128428_1373D8(&alienInstances[arg1], 8, -0x2E, 0x44, &sp3C, &sp38, &sp34);
 		func_80128428_1373D8(&alienInstances[arg1], 8, -0x31, 0x89, &sp48, &sp44, &sp40);
-		func_800D16BC_E066C((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
+		CreateLightningEffect((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
 		func_80128428_1373D8(&alienInstances[arg1], 0x30, -0x51, 0x71, &sp48, &sp44, &sp40);
-		func_800D16BC_E066C((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
+		CreateLightningEffect((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
 		func_80128428_1373D8(&alienInstances[arg1], 7, -0x72, 0x58, &sp48, &sp44, &sp40);
-		func_800D16BC_E066C((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
+		CreateLightningEffect((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
 		func_80128428_1373D8(&alienInstances[arg1], -0x20, -0x51, 0x71, &sp48, &sp44, &sp40);
-		func_800D16BC_E066C((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
+		CreateLightningEffect((s16)sp48, (s16)sp44, (s16)sp40, (s16)sp3C, sp38, sp34, 1);
 	}
 	params[0] = func_802DFFC8_324118(arg0);
 	params[1] = D_8014DD50[params[0]].unkC;
@@ -5302,7 +5302,7 @@ void func_802E3A4C_327B9C(u8 arg0) {
 				(s32)((((f32)sins_val / 32768.0) * 45.0 + -20.0) * sp48),
 				(s32)(sp48 * 328.0f), &endX.word, &endY.word, &endZ.word);
 
-			func_800D16BC_E066C(startX.halves.low, startY.halves.low, startZ.halves.low, endX.halves.low, endY.word, endZ.word, 2);
+			CreateLightningEffect(startX.halves.low, startY.halves.low, startZ.halves.low, endX.halves.low, endY.word, endZ.word, 2);
 		}
 	}
 
@@ -5474,7 +5474,7 @@ void func_802E43FC_32854C(u8 arg0, s16 arg1) {
 	}
 	func_80128428_1373D8(&alienInstances[arg0], 0, 0, 100, &pad4C.word, &pad48.word, &pad44.word);
 	if (alienInstances[arg0].targetIndex != -3) {
-		func_800C3D88_D2D38(pad4C.halves.low, pad48.halves.low, pad44.halves.low, alienInstances[arg0].targetIndex);
+		MoveFireEffect(pad4C.halves.low, pad48.halves.low, pad44.halves.low, alienInstances[arg0].targetIndex);
 	}
 	if (alienInstances[arg0].unk2C == 0x50) {
 		alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;

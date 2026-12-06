@@ -655,9 +655,9 @@ s32 func_800F1134_1000E4(void) {
 			D_80157FA4->yCoord += D_80157F8E / 10;
 		}
 		y = D_80157FA4->yCoord;
-		func_800CD2E8_DC298(effectX0, y, effectZ0, (u8)D_80157FD2);
-		func_800CD2E8_DC298(effectX1, y, effectZ1, (u8)D_80157FD4);
-		func_800CD2E8_DC298(effectX2, y, effectZ2, (u8)D_80157FD6);
+		UpdateJetStreamEffect(effectX0, y, effectZ0, (u8)D_80157FD2);
+		UpdateJetStreamEffect(effectX1, y, effectZ1, (u8)D_80157FD4);
+		UpdateJetStreamEffect(effectX2, y, effectZ2, (u8)D_80157FD6);
 		if (D_80157F8E++ >= 0x60) {
 			D_80157F8E = 0;
 			D_80157F8C = D_80157F8C + 1;
@@ -681,9 +681,9 @@ s32 func_800F1134_1000E4(void) {
 			func_80135D44_144CF4(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].yCoord, buildingInstances[D_80159DDF].zCoord, 2.0f);
 		}
 		if (D_80157F8E < 0x64) {
-			func_800CD2E8_DC298(effectX0, y, effectZ0, (u8)D_80157FD2);
-			func_800CD2E8_DC298(effectX1, y, effectZ1, (u8)D_80157FD4);
-			func_800CD2E8_DC298(effectX2, y, effectZ2, (u8)D_80157FD6);
+			UpdateJetStreamEffect(effectX0, y, effectZ0, (u8)D_80157FD2);
+			UpdateJetStreamEffect(effectX1, y, effectZ1, (u8)D_80157FD4);
+			UpdateJetStreamEffect(effectX2, y, effectZ2, (u8)D_80157FD6);
 		}
 		if (D_80157F8E++ >= 0x6A) {
 			D_80157F8E = 0;
@@ -961,9 +961,9 @@ int func_800F1DDC_100D8C(void) {
 			D_80157FE4_Write = speed;
 		}
 
-		func_800CD2E8_DC298(p3X, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), p3Z, D_80157F9E);
-		func_800CD2E8_DC298(maxX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), maxZ, D_80157F9F);
-		func_800CD2E8_DC298(minX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), minZ, D_80157FA0);
+		UpdateJetStreamEffect(p3X, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), p3Z, D_80157F9E);
+		UpdateJetStreamEffect(maxX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), maxZ, D_80157F9F);
+		UpdateJetStreamEffect(minX, (s16)(buildingInstances[D_80159DDF].yCoord + (D_80159DE2 * 4)), minZ, D_80157FA0);
 
 		if (D_80157F8E++ >= 0x79) {
 			D_80157F8E = 0;

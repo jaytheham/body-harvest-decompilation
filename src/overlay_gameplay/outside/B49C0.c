@@ -956,7 +956,7 @@ void func_800A854C_B74FC(void)
 			alpha = (powerupItems[i].unkE < 0x10) ? (powerupItems[i].unkE * 4) : 0x40;
 			lod = (powerupItems[i].unkE < 0x64) ? (powerupItems[i].unkE / 0x32) + 1 : 0;
 
-			func_800CB23C_DA1EC((s16)(powerupItems[i].unk0 >> 2), (s16)(powerupItems[i].unk2 >> 2), (s16)(powerupItems[i].unk4 >> 2), alpha, powerupItems[i].unk10, lod);
+			UpdateBubbleEffect((s16)(powerupItems[i].unk0 >> 2), (s16)(powerupItems[i].unk2 >> 2), (s16)(powerupItems[i].unk4 >> 2), alpha, powerupItems[i].unk10, lod);
 
 			if ((powerupItems[i].unkC != 9) && ((u32)powerupItems[i].unkE-- <= 0))
 			{

@@ -2368,7 +2368,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		}
 		if (alienInstances[arg0].unk2C < 50) {
 			if (alienInstances[arg0].targetIndex != -3) {
-				func_800C3D88_D2D38(alien->posnX, (s16)(type->unk38 / 2 + alien->posnY), alien->posnZ, alien->targetIndex);
+				MoveFireEffect(alien->posnX, (s16)(type->unk38 / 2 + alien->posnY), alien->posnZ, alien->targetIndex);
 			}
 			if (func_800038E0_44E0() % 10 == 0) {
 				func_800DF848_EE7F8(alienInstances[arg0].posnX, alienInstances[arg0].posnY,
@@ -3057,7 +3057,7 @@ void func_802DBF54_2BE384(u8 arg0) {
 #line 10000
 			worldY = height;
 #line 9999
-			func_800CD2E8_DC298((s16)worldX, (s16)worldY, (s16)worldZ, (u8)alien->unk3C);
+			UpdateJetStreamEffect((s16)worldX, (s16)worldY, (s16)worldZ, (u8)alien->unk3C);
 #line 10001
 		}
 
@@ -3071,7 +3071,7 @@ void func_802DBF54_2BE384(u8 arg0) {
 #line 10000
 			worldY = height;
 #line 9999
-			func_800CD2E8_DC298((s16)worldX, (s16)worldY, (s16)worldZ, (u8)alien->unk3D);
+			UpdateJetStreamEffect((s16)worldX, (s16)worldY, (s16)worldZ, (u8)alien->unk3D);
 #line 10001
 		}
 	}
@@ -4471,14 +4471,14 @@ void func_802E02CC_2C26FC(u8 arg0) {
 		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].unk20, alienTypes[sp78].unk22 + 0x14, alienTypes[sp78].unk24 - 0x64, &sp74, &sp70.word, &sp6C);
 
 		tempValue = func_800B84D0_C7480(sp74, sp6C) >> 8;
-		func_800D16BC_E066C(sp74, sp70.halves.low, sp6C, sp74, tempValue, sp6C, 1);
+		CreateLightningEffect(sp74, sp70.halves.low, sp6C, sp74, tempValue, sp6C, 1);
 
 		func_80137468_146418(arg0, 0x261);
 
 		if ((func_800038E0_44E0() % 10) == 0) {
 			randomValue.halves.high = func_800038E0_44E0();
 			tempValue = func_800038E0_44E0();
-			func_800D16BC_E066C(sp74, sp70.halves.low, sp6C, ((u16)randomValue.halves.high % 2000) + sp74 - 1000, 0xBB8, (tempValue % 2000) + sp6C - 1000, 3);
+			CreateLightningEffect(sp74, sp70.halves.low, sp6C, ((u16)randomValue.halves.high % 2000) + sp74 - 1000, 0xBB8, (tempValue % 2000) + sp6C - 1000, 3);
 		}
 
 		alienInstances[arg0].unk3C--;

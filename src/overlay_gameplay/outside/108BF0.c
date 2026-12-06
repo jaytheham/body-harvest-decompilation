@@ -4005,7 +4005,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 				angle = vehicle->unk6 - D_80052B2C->heading;
 				func_80128504_1374B4((AlienInstance *)vehicle, 0, &worldX, &worldY, &worldZ);
 				if (D_801409F4_14F9A4[0] == 0) {
-					D_8015927C = func_800CE040_DCFF0(worldX, worldY, worldZ,
+					D_8015927C = CreateWaterJetEffect(worldX, worldY, worldZ,
 						((f32)coss(angle) / 32768.0) * 60.0, 30, ((f32)sins(angle) / 32768.0) * 60.0);
 					D_801409F4_14F9A4[0] = 1;
 				} else {

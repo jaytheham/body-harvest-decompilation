@@ -6464,7 +6464,7 @@ void func_80089FAC_98F5C(u8 arg0)
 	}
 	if (alienInstances[arg0].targetIndex != (-3))
 	{
-		func_800C3D88_D2D38(alienInstances[arg0].posnX, alienInstances[arg0].posnY + 0x1E, alienInstances[arg0].posnZ, alienInstances[arg0].targetIndex);
+		MoveFireEffect(alienInstances[arg0].posnX, alienInstances[arg0].posnY + 0x1E, alienInstances[arg0].posnZ, alienInstances[arg0].targetIndex);
 	}
 	func_80137468_146418(arg0, 0x1F);
 	func_80080510_8F4C0(arg0);

@@ -4207,7 +4207,7 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 	}
 
 	if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
-		func_800D16BC_E066C(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
+		CreateLightningEffect(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
 	}
 }
 

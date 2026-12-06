@@ -875,7 +875,8 @@ s32 func_800C2274_D1224(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // effect type 1
-void func_800C22EC_D129C(u8 arg0) {
+// US func_800C22EC_D129C (src: GUESS, high)
+void UpdateSmokeTrailEffect(u8 arg0) {
 	s16 unitId;
 	s16 nextUnit;
 	EffectParticlePayload* motion;
@@ -1192,7 +1193,8 @@ void func_800C2EE4_D1E94(u8 arg0) {
 }
 
 // Update photon effect?
-void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_800C31AC_D215C (src: GUESS, high)
+void UpdatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	EffectParticlePayload *sub;
 
 	if (arg3 >= 0x1E || D_80154088[arg3].type != 1 || D_80154088[arg3].type == 0xFA
@@ -1446,7 +1448,8 @@ s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg
 
 
 // Move fire effect?
-void func_800C3D88_D2D38(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800C3D88_D2D38 (src: GUESS, high)
+void MoveFireEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 	if (arg3 != -3) {
 		entry = &effectUnits[arg3];
@@ -3610,7 +3613,8 @@ s16 func_800CB19C_DA14C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // Update bubble effect?
-void func_800CB23C_DA1EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 arg5) {
+// US func_800CB23C_DA1EC (src: GUESS, high)
+void UpdateBubbleEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 arg5) {
 	u8 *base;
 
 	if (arg4 != -3 && arg4 < 0x190) {
@@ -4181,7 +4185,8 @@ u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 }
 
 // Update jet stream effect?
-void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_800CD2E8_DC298 (src: GUESS, high)
+void UpdateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	Unk80154318Entry *temp_v0;
 	s16 temp_v1;
 
@@ -4447,7 +4452,8 @@ void func_800CDDE4_DCD94(void) {
 }
 
 
-u8 func_800CE040_DCFF0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5)
+// US func_800CE040_DCFF0 (src: GUESS, high)
+u8 CreateWaterJetEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5)
 {
 	f32 dummy1;
 	f32 dummy2;
@@ -5198,7 +5204,7 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 					}
 
 					func_800C1024_CFFD4(&dir, &dir);
-					func_800D16BC_E066C(arg0, arg1, arg2, arg0 + (s16)(s32)(dir.x * spread), arg1 + (s16)(s32)(dir.y * spread), arg2 + (s16)(s32)(dir.z * spread), (func_800038E0_44E0() % 6) + 6);
+					CreateLightningEffect(arg0, arg1, arg2, arg0 + (s16)(s32)(dir.x * spread), arg1 + (s16)(s32)(dir.y * spread), arg2 + (s16)(s32)(dir.z * spread), (func_800038E0_44E0() % 6) + 6);
 				}
 			}
 		}
@@ -5432,7 +5438,8 @@ void func_800D10D0_E0080(void) {
 	}
 }
 
-s32 func_800D16BC_E066C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+// US func_800D16BC_E066C (src: GUESS, high)
+s32 CreateLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 var_s1;
 	s32 var_v1;
 	s32 magnitude;
@@ -6349,7 +6356,8 @@ void func_800D4A78_E3A28(s16 arg0) {
 }
 
 // Update ring weapon bullet?
-void func_800D4AB0_E3A60(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D4AB0_E3A60 (src: GUESS, high)
+void UpdateRingWeaponBullet(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (arg0 != -3) {
 		Unk80154318Entry *entry = &effectUnits[arg0];
 		if (entry->unk0 & 1) {
@@ -6558,7 +6566,8 @@ void func_800D5588_E4538(s16 arg0) {
 }
 
 // Update triple spinner?
-void func_800D55C0_E4570(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D55C0_E4570 (src: GUESS, high)
+void UpdateTripleSpinner(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 
 	if (arg0 != -3) {
@@ -7216,7 +7225,8 @@ void KillMiniPhotonEffect(s16 arg0) {
 }
 
 // Update mini photon effect?
-void func_800D76F4_E66A4(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D76F4_E66A4 (src: GUESS, high)
+void UpdateMiniPhotonEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u8 *temp_v1;
 	s16 *temp_v0;
 
@@ -7388,7 +7398,8 @@ void KillFireBallEffect(s16 arg0) {
 	FreeEffectUnit(arg0, 0x12, 1);
 }
 
-void func_800D8000_E6FB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D8000_E6FB0 (src: GUESS, high)
+void UpdateFireBallEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 	s16 *temp_v0;
 	s16 *temp_v1;
@@ -8132,7 +8143,7 @@ void func_800DA510_E94C0(s16 arg0, s16 arg1) {
 		return;
 	}
 	func_800C1024_CFFD4(&dir, &dir);
-	effect = func_800D16BC_E066C(srcPos->previousPosition[0], srcPos->previousPosition[1], srcPos->previousPosition[2],
+	effect = CreateLightningEffect(srcPos->previousPosition[0], srcPos->previousPosition[1], srcPos->previousPosition[2],
 		srcPos->previousPosition[0] + (400.0 * dir.x),
 		srcPos->previousPosition[1] + (400.0 * dir.y),
 		srcPos->previousPosition[2] + (400.0 * dir.z), 1);
@@ -8257,7 +8268,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 0:
-			func_800C22EC_D129C(i);
+			UpdateSmokeTrailEffect(i);
 			continue;
 
 		case 1:
