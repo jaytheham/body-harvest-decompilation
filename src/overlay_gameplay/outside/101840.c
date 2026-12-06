@@ -289,7 +289,8 @@ f32 D_801408B4_14F864[7][11] = {
 s32 D_801409E8_14F998 = 0;
 s16 D_801409EC_14F99C = 0;
 
-void func_800F2890_101840(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
+// US func_800F2890_101840 (src: GUESS, high)
+void GetWalkerInfo(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
 	s32 sp1C;
 	UnkF9230ShadowWalker *walker;
 
@@ -369,7 +370,8 @@ void func_800F2980_101930(UnkF9230ShadowWalker *walker) {
 	}
 }
 
-void func_800F2D48_101CF8(u8 arg0, s16 arg1, s16 arg2) {
+// US func_800F2D48_101CF8 (src: GUESS, medium)
+void ForceWalker(u8 arg0, s16 arg1, s16 arg2) {
 	UnkF9230ShadowWalker *walker;
 	u8 count;
 	s16 i;
@@ -427,7 +429,8 @@ void func_800F2D48_101CF8(u8 arg0, s16 arg1, s16 arg2) {
 	func_800F49A4_103954(walker);
 }
 
-void func_800F2ED8_101E88(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
+// US func_800F2ED8_101E88 (src: GUESS, medium)
+void MoveWalker(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
 {
 	UnkF9230ShadowWalker *new_var;
 	if (((s32)arg0) >= 9)

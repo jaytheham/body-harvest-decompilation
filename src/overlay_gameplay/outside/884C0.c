@@ -2430,7 +2430,7 @@ void func_8007ED9C_8DD4C(u8 arg0)
   alienInstances[arg0].posnZ = alienInstances[arg0].previousZ;
   if ((alienInstances[arg0].flags & ALIEN_FLAG_WALKER_SLOT) && (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)))
   {
-	func_800F2D48_101CF8(
+	ForceWalker(
 		alienInstances[arg0].flags & 7,
 		alienInstances[arg0].posnX,
 		alienInstances[arg0].posnZ);
@@ -2446,7 +2446,7 @@ void func_8007EE24_8DDD4(u8 arg0) {
 	if ((mode & 0x80000) && (mode & 0x600))
 	{
 		inst->posnZ = inst->previousZ;
-		func_800F2D48_101CF8(mode & 7, inst->posnX, inst->posnZ);
+		ForceWalker(mode & 7, inst->posnX, inst->posnZ);
 	}
 }
 
@@ -2915,8 +2915,8 @@ void func_800800E4_8F094(u8 arg0)
 	}
 	if (alienInstances[arg0].flags & ALIEN_FLAG_WALKER_SLOT)
 	{
-		func_800F2ED8_101E88(alienInstances[arg0].flags & 7, alienInstances[arg0].speed, alienInstances[arg0].direction, alienInstances[arg0].unk6, sp37);
-		func_800F2890_101840((u8)(alienInstances[arg0].flags & 7), &sp3C, &sp38, &sp37);
+		MoveWalker(alienInstances[arg0].flags & 7, alienInstances[arg0].speed, alienInstances[arg0].direction, alienInstances[arg0].unk6, sp37);
+		GetWalkerInfo((u8)(alienInstances[arg0].flags & 7), &sp3C, &sp38, &sp37);
 	}
 	else
 	{
@@ -4307,7 +4307,7 @@ void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 	}
 	if ((arg0->flags & ALIEN_FLAG_WALKER_SLOT) && (arg0->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)))
 	{
-		func_800F2D48_101CF8((u8)(arg0->flags & 7), arg0->posnX, arg0->posnZ);
+		ForceWalker((u8)(arg0->flags & 7), arg0->posnX, arg0->posnZ);
 	}
 	arg2 /= 2;
 	if ((alienTypes[typeIndex].unk32 * 4) <= arg2)
@@ -6060,7 +6060,7 @@ void func_80088760_97710(AlienInstance *alien) {
 	}
 
 	if ((alien->flags & ALIEN_FLAG_WALKER_SLOT) && (alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))) {
-		func_800F2ED8_101E88(alien->flags & 7, 0, alien->direction, alien->unk6, 0);
+		MoveWalker(alien->flags & 7, 0, alien->direction, alien->unk6, 0);
 	}
 
 	alien->flags |= ALIEN_FLAG_DEAD;
@@ -6821,7 +6821,7 @@ void func_8008B190_9A140(u8 arg0) {
 		}
 
 		if (alienInstances[arg0].unk2C >= 2) {
-			func_800F2D48_101CF8(alienInstances[arg0].flags & 7, alienInstances[arg0].posnX, alienInstances[arg0].posnZ);
+			ForceWalker(alienInstances[arg0].flags & 7, alienInstances[arg0].posnX, alienInstances[arg0].posnZ);
 		}
 
 		if (alienInstances[arg0].unk2C == 1) {

@@ -3496,7 +3496,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 			alienInstances[arg0].posnX = alienInstances[arg0].previousX;
 			alienInstances[arg0].previousZ = 0x4A03;
 			alienInstances[arg0].posnZ = alienInstances[arg0].previousZ;
-			func_800F2D48_101CF8(alienInstances[arg0].flags & 7, alienInstances[arg0].posnX, alienInstances[arg0].posnZ);
+			ForceWalker(alienInstances[arg0].flags & 7, alienInstances[arg0].posnX, alienInstances[arg0].posnZ);
 		} else {
 			alienInstances[arg0].unk48 = 0;
 			if (D_80052B34->typeIndex == 0 && playerDistance < 0x5DC) {
@@ -3568,7 +3568,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 			alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
 			func_800F34AC_10245C(alienInstances[arg0].flags & 7);
 		}
-		func_800F2D48_101CF8(alienInstances[arg0].flags & 7, alienInstances[arg0].posnX, alienInstances[arg0].posnZ);
+		ForceWalker(alienInstances[arg0].flags & 7, alienInstances[arg0].posnX, alienInstances[arg0].posnZ);
 		if (alienInstances[arg0].unk26 < 0x10) {
 			heightScale = (f32)((f64)(f32)sins(alienInstances[arg0].unk26 * 0x7D0) / 32768.0);
 			if (heightScale > 0.0f) {

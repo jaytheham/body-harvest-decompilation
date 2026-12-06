@@ -238,7 +238,7 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	if (alien->flags & ALIEN_FLAG_WALKER_SLOT)
 	{
 		temp = alien->flags & 7;
-		func_800F2D48_101CF8(temp, x, z);
+		ForceWalker(temp, x, z);
 	}
 	arg0->unk4 += 9;
 	arg0->unkC = func_800A9DC0_B8D70;
