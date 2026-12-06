@@ -437,7 +437,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 		alienInstances[followerIdx].previousX = alienInstances[followerIdx].unk0;
 		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].unk4;
 		func_8011E6FC_12D6AC(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4, &alienInstances[followerIdx].unk2);
-		alienInstances[followerIdx].unk1B = func_800B0F20_BFED0(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4);
+		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4);
 		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
 		func_80080510_8F4C0(followerIdx);
 	}
@@ -664,7 +664,7 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 		alienInstances[alienIdx].unk4 = (arg0->unk2 << 8) + 0x80;
 		alienInstances[alienIdx].previousX = alienInstances[alienIdx].unk0;
 		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].unk4;
-		alienInstances[alienIdx].unk1B = func_800B0F20_BFED0(alienInstances[alienIdx].unk0, alienInstances[alienIdx].unk4);
+		alienInstances[alienIdx].stage = func_800B0F20_BFED0(alienInstances[alienIdx].unk0, alienInstances[alienIdx].unk4);
 		func_8011E6FC_12D6AC(
 			alienInstances[alienIdx].unk0,
 			alienInstances[alienIdx].unk4,
@@ -938,7 +938,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 
 	alienInstances[temp_v0].unk0 = arg1;
 	alienInstances[temp_v0].unk4 = arg2;
-	alienInstances[temp_v0].unk1B = (u8)func_800B0F20_BFED0(arg1, arg2);
+	alienInstances[temp_v0].stage = (u8)func_800B0F20_BFED0(arg1, arg2);
 	alienInstances[temp_v0].unk2C = 0;
 	if (currentLevel == LEVEL_COMET)
 	{
@@ -973,7 +973,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 			alienInstances[followerId].unk0 = D_8003CEC0_3DAC0[arg0].slots[i].relX + arg1;
 			alienInstances[followerId].unk4 = arg2 - D_8003CEC0_3DAC0[arg0].slots[i].relZ;
 			alienInstances[followerId].parentIndex = temp_v0;
-			alienInstances[followerId].unk1B = alienInstances[temp_v0].unk1B;
+			alienInstances[followerId].stage = alienInstances[temp_v0].stage;
 			sp60.unk2 = (s8)temp_v0;
 			sp60.unk1 = i;
 			sp60.triggerType = 3;

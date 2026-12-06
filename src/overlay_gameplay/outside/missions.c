@@ -178,7 +178,7 @@ void func_80074204_831B4(void)
 		D_801494C0[i].unk1 = a1;
 		D_801494C0[i].unk2 = 0;
 		D_801494C0[i].unk3 = 0;
-		D_801494C0[i].unk4 = a1;
+		D_801494C0[i].dialogueIndex = a1;
 	}
 	i = 16;
 	while (i--)
@@ -554,7 +554,7 @@ void ParseMissionConditions(void) {
 		currentMissionEntry->unk1 = D_80149B48;
 		currentMissionEntry->unk2 = D_80149B2C;
 		currentMissionEntry->unk3 = 0;
-		currentMissionEntry->unk4 = 0xFF;
+		currentMissionEntry->dialogueIndex = 0xFF;
 
 		cmd = PeekMissionByte();
 		switch (cmd) {
@@ -596,7 +596,7 @@ void func_80075148_840F8(void)
 		{
 			if ((entry->unk1 == matchId) && (entry->unk0 == 1))
 			{
-				entry->unk4 = (u8)D_80149B30;
+				entry->dialogueIndex = (u8)D_80149B30;
 			}
 			entry--;
 		} while (count--);
@@ -622,7 +622,7 @@ void func_80075210_841C0(void)
 		{
 			if ((entry->unk1 == matchId) && (entry->unk0 == 2))
 			{
-				entry->unk4 = (u8)D_80149B30;
+				entry->dialogueIndex = (u8)D_80149B30;
 			}
 			entry--;
 		} while (count--);
@@ -648,7 +648,7 @@ void func_800752D8_84288(void)
 		{
 			if ((entry->unk1 == matchId) && (entry->unk0 == 3))
 			{
-				entry->unk4 = (u8)D_80149B30;
+				entry->dialogueIndex = (u8)D_80149B30;
 			}
 			entry--;
 		} while (count--);
@@ -694,12 +694,12 @@ void ParseDialogueConditions(void)
 					ReadMissionByte();
 					ReadMissionByte();
 					ReadMissionByte();
-					currentMissionEntry->unk5 = (u8)func_8007452C_834DC();
+					currentMissionEntry->delaySeconds = (u8)func_8007452C_834DC();
 					ReadMissionByte();
 				}
 				else
 				{
-					currentMissionEntry->unk5 = 3;
+					currentMissionEntry->delaySeconds = 3;
 				}
 				ParseGameConditions();
 				if ((currentMissionEntry->unk1 < 0x46) || (currentMissionEntry->unk1 >= 0x48))
@@ -718,7 +718,7 @@ void ParseDialogueConditions(void)
 			}
 			ReadMissionByte();
 			ReadMissionByte();
-			currentMissionEntry->unk4 = (u8)(func_8007452C_834DC() - 1);
+			currentMissionEntry->dialogueIndex = (u8)(func_8007452C_834DC() - 1);
 		} while (PeekMissionByte() == 0xB7);
 	}
 }
@@ -971,7 +971,7 @@ void func_80075AA4_84A54(void) {
 
 										__dummy();
 										func_800078CC_84CC(currentMissionEntry->unk1, &D_8004D150);
-										func_80073DC0_82D70(currentMissionEntry->unk4);
+										func_80073DC0_82D70(currentMissionEntry->dialogueIndex);
 										break;
 									case 2:
 										func_8007643C_853EC(currentMissionEntry->unk1);
@@ -1249,7 +1249,7 @@ s32 func_8007643C_853EC(s32 arg0)
 			func_8001A598_1B198(D_80149B60[arg0][1]);
 			break;
 		}
-		func_80073DC0_82D70(foundEntry->unk4);
+		func_80073DC0_82D70(foundEntry->dialogueIndex);
 	}
 
 	func_800078E4_84E4(arg0, &D_8004D150);
@@ -1296,7 +1296,7 @@ s32 func_800765C4_85574(s32 arg0)
 			func_8001A598_1B198(D_80149B60[arg0][2]);
 			break;
 		}
-		func_80073DC0_82D70(foundEntry->unk4);
+		func_80073DC0_82D70(foundEntry->dialogueIndex);
 	}
 
 	func_800078E4_84E4(arg0, &D_8004D150);
@@ -1327,7 +1327,7 @@ void func_8007679C_8574C(s16 arg0) {
 	i = 0x80;
 	while (i--) {
 		if (entry->unk1 == arg0 && entry->unk0 == 1) {
-			func_80073DC0_82D70(entry->unk4);
+			func_80073DC0_82D70(entry->dialogueIndex);
 			break;
 		}
 		entry++;

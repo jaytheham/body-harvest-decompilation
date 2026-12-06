@@ -1096,7 +1096,7 @@ void func_800F4DB0_103D60(void) {
 					}
 				}
 			}
-			if ((alienInstances[walker->alienIdx].unk1B != 0xFF) && (currentShieldWallIndex != alienInstances[walker->alienIdx].unk1B)) {
+			if ((alienInstances[walker->alienIdx].stage != 0xFF) && (currentShieldWallIndex != alienInstances[walker->alienIdx].stage)) {
 				walker->limbs[0].unk22 = 0;
 			}
 			if ((walker->limbs[0].unk22 == 0) || (walker->limbs[0].unk22 == 4)) {

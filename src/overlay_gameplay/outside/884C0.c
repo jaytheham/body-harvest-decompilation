@@ -321,7 +321,7 @@ void func_80079510_884C0(u8 arg0)
 	*((s32 *)&inst->targetX) = 0;
 	inst->typeIndex = 0;
 	inst->hitPoints = 0x32;
-	inst->unk1B = 0xFF;
+	inst->stage = 0xFF;
 	*((u8 *)&inst->unk1E) = 0xFF;
 }
 
@@ -887,7 +887,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 	alienInstances[arg0].previousX = x;
 	alienInstances[arg0].unk4 = z;
 	alienInstances[arg0].previousZ = z;
-	if (currentShieldWallIndex == alienInstances[arg0].unk1B)
+	if (currentShieldWallIndex == alienInstances[arg0].stage)
 	{
 		while (i < 10 && (IsPositionOutsideCurrentStageShieldWall(alienInstances[arg0].unk0, alienInstances[arg0].unk4, alienTypes[alienInstances[arg0].typeIndex].unkC) != 0 || IsAlienOnInvalidTile(arg0, alienInstances[arg0].typeIndex) != 0))
 		{
@@ -897,7 +897,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 			i++;
 		}
 	}
-	else if (alienInstances[arg0].unk1B == 0xFF)
+	else if (alienInstances[arg0].stage == 0xFF)
 	{
 		while (i < 10 && IsAlienOnInvalidTile(arg0, alienInstances[arg0].typeIndex) != 0)
 		{
@@ -1045,7 +1045,7 @@ void func_8007AAEC_89A9C(void)
 			osSyncPrintf("Target %d @ %d,%d,%d\n", (s32)alien->targetIndex, alien->targetX, alien->targetY, (s32)alien->targetZ);
 			osSyncPrintf("Last collision tile %d,%d\n", (s32)alien->lastCollisionTileX, (s32)alien->lastCollisionTileZ);
 			osSyncPrintf("Counters: %d coll %d anim %d hit %d wait %d water %d weapons %d\n", (s32)alien->unk2C, alien->collisionCounter, (s32)alien->animCounter, alien->hitCounter, alien->waitCounter, alien->waterCounter, (s32)alien->unk1E);
-			osSyncPrintf("Stage: %d\n", (s32)alien->unk1B);
+			osSyncPrintf("Stage: %d\n", (s32)alien->stage);
 			if ((alien->typeIndex == 0x19) || (alien->typeIndex == 0x1B))
 			{
 				AlienInstance *parent;
@@ -1055,7 +1055,7 @@ void func_8007AAEC_89A9C(void)
 				osSyncPrintf("Extra flags 0x%x\n", parent->flags);
 				if (alien->typeIndex == 0x19)
 				{
-					osSyncPrintf("Human %d, HCU %d\n", (s32)parent->unk1B, ((u8 *)parent)[0x1E]);
+					osSyncPrintf("Human %d, HCU %d\n", (s32)parent->stage, ((u8 *)parent)[0x1E]);
 				}
 			}
 		}
@@ -1698,7 +1698,7 @@ void ProcessAliens(void) {
 			}
 			if (flags & 0x600) break;
 			idxU8 = idx;
-			if ((inst->unk1B == 0xFF) || (currentShieldWallIndex == inst->unk1B)) {
+			if ((inst->stage == 0xFF) || (currentShieldWallIndex == inst->stage)) {
 				inst->previousX = inst->unk0;
 				inst->previousY = inst->unk2;
 				inst->previousZ = inst->unk4;
@@ -1818,7 +1818,7 @@ void func_8007D690_8C640(void) {
 						}
 					}
 
-					if ((alienInstances[alienIndex].unk1B == 0xFF) || (currentShieldWallIndex == alienInstances[alienIndex].unk1B) || (alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD)) {
+					if ((alienInstances[alienIndex].stage == 0xFF) || (currentShieldWallIndex == alienInstances[alienIndex].stage) || (alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD)) {
 
 						if (alienTypes[typeIndex].flags & 0x80000001) {
 							func_8011DE60_12CE10(1);
@@ -5804,7 +5804,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 	scratch = arg0->typeIndex;
 	originalTypeIndex = scratch;
 	scratch |= 0;
-	if ((currentShieldWallIndex != arg0->unk1B) && (arg0->unk1B != 0xFF)) {
+	if ((currentShieldWallIndex != arg0->stage) && (arg0->stage != 0xFF)) {
 		return 0;
 	}
 	if ((D_8004DCBC != 0) || (currentLevel == LEVEL_COMET)) {
@@ -6475,8 +6475,8 @@ void func_8008A32C_992DC(u8 arg0) {
 		func_80137468_146418(arg0, 0x10);
 		alienInstances[arg0].unk2C = 0x50;
 		alien = &alienInstances[alienInstances[arg0].parentIndex];
-		if (alien->unk1B != 0xFF) {
-			RemoveAlien(alien->unk1B);
+		if (alien->stage != 0xFF) {
+			RemoveAlien(alien->stage);
 		}
 		if (*(u8*)&alien->unk1E != 0xFF) {
 			RemoveAlien(*(u8*)&alien->unk1E);

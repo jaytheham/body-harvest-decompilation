@@ -686,7 +686,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 	count = 0xFE;
 	do {
 
-		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->unk1B == 0xFF) || (currentShieldWallIndex == entity.alien->unk1B)) && (entity.alien->typeIndex != 0)) {
+		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->stage == 0xFF) || (currentShieldWallIndex == entity.alien->stage)) && (entity.alien->typeIndex != 0)) {
 
 			dx = (arg0 - entity.alien->unk0) >> 2;
 			dy = (arg1 - entity.alien->unk2) >> 2;

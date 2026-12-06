@@ -304,7 +304,7 @@ void func_800A41B0_B3160(u8 arg0) {
 	}
 
 	if ((alienInstances[arg0].flags & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
-		if (!((currentLevel == LEVEL_SIBERIA) && (alienInstances[arg0].unk1B == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
+		if (!((currentLevel == LEVEL_SIBERIA) && (alienInstances[arg0].stage == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
 			if (((currentLevel < LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 0xC)) || ((currentLevel >= LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 6))) { // Greece and Java, max minions 12; America and Siberia, max minions 6
 				if ((alienInstances[arg0].unk26 == 0) && !(alienInstances[arg0].flags & 0x1000)) {
 					alienInstances[arg0].flags |= 0x1000;
@@ -327,7 +327,7 @@ void func_800A41B0_B3160(u8 arg0) {
 						alienInstances[arg0].unk3D = 3;
 						break;
 					case LEVEL_SIBERIA: // Siberia
-						if (alienInstances[arg0].unk1B == 2) { // stage 3 = 2 Sharks (lightning fish) - doesn't happen in finished game. branch explicitly skipped with check above
+						if (alienInstances[arg0].stage == 2) { // stage 3 = 2 Sharks (lightning fish) - doesn't happen in finished game. branch explicitly skipped with check above
 							alienInstances[arg0].unk3C = 7;
 							alienInstances[arg0].unk3D = 2;
 						} else { // stages 1, 2, 4 = 3 Doodlebugs (red flying kamikaze)

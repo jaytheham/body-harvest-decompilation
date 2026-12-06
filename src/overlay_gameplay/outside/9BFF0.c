@@ -884,7 +884,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 					}
 					else
 					{
-						target->unk1B = humanType;
+						target->stage = humanType;
 						alienInstances[idx].animCounter = 0;
 						other->parentIndex = idx;
 						other->unk2C = 0x1E;
@@ -1899,7 +1899,7 @@ void func_8009012C_9F0DC(u32 arg0)
 
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKG)
 	{
-		if (parent->unk1B != 0xFF)
+		if (parent->stage != 0xFF)
 		{
 			if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 			{
@@ -1912,8 +1912,8 @@ void func_8009012C_9F0DC(u32 arg0)
 			if (!(alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) || (pathResult == 8))
 			{
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKG;
-				RemoveAlien(parent->unk1B);
-				parent->unk1B = 0xFF;
+				RemoveAlien(parent->stage);
+				parent->stage = 0xFF;
 				if (alienInstances[arg0].unk24 >= (u8)D_80048168)
 				{
 					parent->flags |= ALIEN_FLAG_UNKG;

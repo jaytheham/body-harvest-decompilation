@@ -1480,7 +1480,7 @@ void func_802D775C_19026C(u8 arg0) {
 			alienInstances[arg0].unk3C = childId;
 			alienInstances[arg0].unk26 = 0;
 			alienInstances[childId].unk48 = sp64 + 0xA;
-			alienInstances[childId].unk1B = alienInstances[arg0].unk1B;
+			alienInstances[childId].stage = alienInstances[arg0].stage;
 			alienInstances[childId].previousX = sp68;
 			alienInstances[childId].unk0 = sp68;
 			alienInstances[childId].previousZ = sp60;

@@ -957,7 +957,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 		alienInstances[alienIdx].unk2 = sp2A;
 		alienInstances[alienIdx].pad46 = arg0;
 		alienInstances[alienIdx].flags |= ALIEN_FLAG_UNKE;
-		alienInstances[alienIdx].unk1B = func_800B0F20_BFED0(sp2E, sp2C);
+		alienInstances[alienIdx].stage = func_800B0F20_BFED0(sp2E, sp2C);
 
 		func_8011C680_12B630(alienIdx, buildingInstances[arg0].unk11);
 		func_800AD0F0_BC0A0(alienIdx);
@@ -989,7 +989,7 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 		alienInstances[alienIdx].unk2 = yPos;
 		alienInstances[alienIdx].unk48 = 0xA0;
 		alienInstances[alienIdx].flags |= ALIEN_FLAG_UNKD;
-		alienInstances[alienIdx].unk1B = func_800B0F20_BFED0(xPos, zPos);
+		alienInstances[alienIdx].stage = func_800B0F20_BFED0(xPos, zPos);
 		func_8011C680_12B630(alienIdx, buildingInstances[arg0].unk11);
 		targetBuilding = buildingInstances[arg0].unkE;
 		if (targetBuilding != 0xFF)
@@ -1025,7 +1025,7 @@ u8 func_800AD554_BC504(s32 arg0, s32 arg1, s32 arg2) {
 		ptr->previousZ = arg1;
 		ptr->unk48 = 0x40;
 		ptr->flags |= ALIEN_FLAG_UNKD;
-		ptr->unk1B = func_800B0F20_BFED0(arg0, arg1);
+		ptr->stage = func_800B0F20_BFED0(arg0, arg1);
 		v3 = buildingInstances[arg2].unk11;
 		if (v3 != -1) {
 			D_80146688_155638[currentLevel - 1][v3].unk0A += 1;

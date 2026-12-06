@@ -456,8 +456,8 @@ typedef struct {
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ u8 unk2;
 	/* 0x03 */ u8 unk3;
-	/* 0x04 */ u8 unk4;
-	/* 0x05 */ u8 unk5;
+	/* 0x04 */ u8 dialogueIndex; // (US unk4) (src: EXE, high)
+	/* 0x05 */ u8 delaySeconds; // (US unk5) (src: EXE, high)
 } MissionCondEntry; /* size = 0x06 */
 
 /* Two three-byte operands, two byte parameters, and an opcode. */
@@ -1199,7 +1199,7 @@ typedef struct {
 		};
 	};
 	/* 0x1A */ u8 typeIndex; // Types are the same every level? e.g. 0x19 is harvester, 0x1B is Boss
-	/* 0x1B */ u8 unk1B; // Stage this enemy is considered active part of (0 = stage 1; 1 = stage 2; etc)
+	/* 0x1B */ u8 stage; // Stage this enemy is considered active part of (0 = stage 1; 1 = stage 2; etc) (US unk1B) (src: EXE, high)
 	/* 0x1C */ s16 hitPoints;
 	union {
 		/* 0x1E */ s16 unk1E; // Weapons? 0x1F used as HCU count for harvester?

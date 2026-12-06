@@ -170,7 +170,7 @@ void CreateBlackAdam(void) {
 		(&alienInstances[javaBlackAdamId])->unk4 = -0x2258;
 		(&alienInstances[javaBlackAdamId])->unk2 = (s16) (position + 0xA);
 		(&alienInstances[javaBlackAdamId])->unk24 = 4; // behavior case 4 standing and shooting
-		(&alienInstances[javaBlackAdamId])->unk1B = 3;
+		(&alienInstances[javaBlackAdamId])->stage = 3;
 		callback_struct.triggerType = 3;
 		callback_struct.unk8 = javaBlackAdamId;
 		callback_struct.unkC = (void (*)(void *)) func_802D4F70_1EDC80;
@@ -198,7 +198,7 @@ void func_802D50B0_1EDDC0(void) {
 		alienInstances[alien_id].unk2 = 0x46B;
 		alienInstances[alien_id].unk4 = 0x43E0;
 		alienInstances[alien_id].direction = 0x4000;
-		alienInstances[alien_id].unk1B = 0;
+		alienInstances[alien_id].stage = 0;
 		callback_struct.triggerType = 3; // ties Mantosaur into event/trigger system to release cable car etc
 		callback_struct.unk8 = alien_id;
 		callback_struct.unkC = OnCableCarAlienDestroyed;
@@ -220,7 +220,7 @@ void func_802D5170_1EDE80(void) {
 	if (alien_id != 0xFF) {
 		alienInstances[alien_id].unk0 = -0x14D8; // spawn coords -5336, 10496
 		alienInstances[alien_id].unk4 = 0x2900;
-		alienInstances[alien_id].unk1B = 0;
+		alienInstances[alien_id].stage = 0;
 		callback_struct.triggerType = 3; // ties Jelly into event/trigger system
 		callback_struct.unk8 = alien_id;
 		callback_struct.unkC = func_802D513C_1EDE4C;
@@ -1404,7 +1404,7 @@ void func_802D7FCC_1F0CDC(u8 arg0) {
 			alienInstances[arg0].unk3C = childId;
 			alienInstances[arg0].unk26 = 0;
 			alienInstances[childId].unk48 = sp64 + 0xA;
-			alienInstances[childId].unk1B = alienInstances[arg0].unk1B;
+			alienInstances[childId].stage = alienInstances[arg0].stage;
 			alienInstances[childId].previousX = sp68;
 			alienInstances[childId].unk0 = sp68;
 			alienInstances[childId].previousZ = sp60;

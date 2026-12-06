@@ -1448,7 +1448,7 @@ void guess_checkMissions(void) {
 						if (count == 0) {
 							switch (D_8004DC40) {
 							case -1:
-								osSyncPrintf("Daisy message %d will be played in %d seconds because", entry->unk4 + 1, entry->unk5);
+								osSyncPrintf("Daisy message %d will be played in %d seconds because", entry->dialogueIndex + 1, entry->delaySeconds);
 								pending = 1;
 								count = entry->unk3;
 								item = &D_8004D348[entry->unk2];
@@ -1468,11 +1468,11 @@ void guess_checkMissions(void) {
 										}
 									} while (count--);
 								}
-								D_8004DC40 = entry->unk5 * 0x1E;
+								D_8004DC40 = entry->delaySeconds * 0x1E;
 								continue;
 							case 0:
-								osSyncPrintf("Playing daisy message %d\n", entry->unk4 + 1);
-								PlayDialogue(entry->unk4);
+								osSyncPrintf("Playing daisy message %d\n", entry->dialogueIndex + 1);
+								PlayDialogue(entry->dialogueIndex);
 								D_8004D348[entry->unk2][8] = 0xB2;
 								D_8004DC40 = -1;
 								entry->unk0 = 0;
