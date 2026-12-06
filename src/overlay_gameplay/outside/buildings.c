@@ -2846,7 +2846,8 @@ void func_8011D438_12C3E8(u8 arg0, s32 arg1) {
 	}
 }
 
-void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
+// US func_8011D4FC_12C4AC (src: GUESS, high)
+void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	Gfx *gfx;
 	BuildingType *type;
 	s32 value;
@@ -2984,7 +2985,7 @@ void func_8011DBA0_12CB50(void) {
 		} while (index != startIndex);
 
 		D_8015EB68 = index;
-		func_8011D4FC_12C4AC((u8)D_8015EB6E, maps[D_8015EB68 << 6]);
+		GenerateBuildingHeightmap((u8)D_8015EB6E, maps[D_8015EB68 << 6]);
 
 		pendingPtr = &D_8015EB70[0];
 		while (pendingPtr++ < &D_8015EB70[7]) {

@@ -6194,7 +6194,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
 				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
-				func_8007F668_167728(currentLevel, D_800E6630);
+				InitInteriorCharacter(currentLevel, D_800E6630);
 				break;
 
 			default:
@@ -6673,7 +6673,7 @@ void func_80071F08_159FC8(void) {
 
 	func_80082AA0_16AB60();
 	func_8007FBD0_167C90();
-	func_8007C7E0_1648A0();
+	InitInteriorPlayer();
 	inSetUpCollMap();
 	if (interiorStateFlags & 0x200) {
 		s32 value;

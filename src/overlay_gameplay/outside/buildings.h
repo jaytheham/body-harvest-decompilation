@@ -72,7 +72,7 @@ void func_8011C080_12B030(u8);
 // AI - the kill-nearby cheat, run each frame from the callback table with D-LEFT held: kills aliens of type 2 and above (and zombie humans) whose raw position is within 0xA00 of the player's, but it subtracts the alien's quarter-unit position from the player's world-unit one, so it reaches an alien only where the two coincide (measured: it killed a Processor with the player at world coordinates equal to its raw ones, and not from 10 units away)
 void func_801184E4_127494(s8 arg0);
 void func_8011BF7C_12AF2C(u8 arg0);
-void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1);
+void GenerateBuildingHeightmap(u8 arg0, u16 *arg1);
 void func_8011DBA0_12CB50(void);
 void FindBuildingDoorForInterior(void);
 void func_80117F34_126EE4(void);

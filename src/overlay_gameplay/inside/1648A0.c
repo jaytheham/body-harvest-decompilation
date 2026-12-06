@@ -1024,7 +1024,8 @@ Unk8007D62C_Entry D_800A08F0_1889B0[4] = {
 f32 D_800A08F8_1889B8 = 0.0f;
 
 // AI - Initialize player character state and animation
-void func_8007C7E0_1648A0(void) {
+// US func_8007C7E0_1648A0 (src: GUESS, medium)
+void InitInteriorPlayer(void) {
 	VehicleInstance *v0 = &D_800E6A78;
 
 	v0->speed = 0;
@@ -1300,7 +1301,8 @@ void func_8007D548_165608(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 // AI - Look up search animation ID for a given object
-s32 func_8007D62C_1656EC(Unk8007D62C_Entry *arg0, s32 arg1) {
+// US func_8007D62C_1656EC (src: GUESS, high)
+s32 FindSearchAnimation(Unk8007D62C_Entry *arg0, s32 arg1) {
 	s32 result;
 	s32 found;
 
@@ -1397,7 +1399,7 @@ void func_8007D69C_16575C(VehicleInstance *arg0) {
 			break;
 		}
 
-		searchAnim = func_8007D62C_1656EC(searchTable, D_800E6A28);
+		searchAnim = FindSearchAnimation(searchTable, D_800E6A28);
 		osSyncPrintf("For obj=%d style = %d,  search anim is %s\n", D_800E6A28, D_800E6A2C, D_8009E8DC_18699C[searchAnim].pad20);
 		func_8007DAA8_165B68(D_800E6F00, searchAnim, NULL, 0.0f, 0x10);
 		D_800E6A68 |= 0x100;
@@ -2480,7 +2482,8 @@ u8 D_800A2220_18A2E0[0x400] = {
 // ============================================================
 
 // AI - Initialize NPC entity and its animation
-void func_8007F668_167728(u8 arg0, u8 arg1) {
+// US func_8007F668_167728 (src: GUESS, medium)
+void InitInteriorCharacter(u8 arg0, u8 arg1) {
 
 	D_800E6AD8.unk425 = arg1;
 	D_800E6AD8.unk426 = arg0 - 1;
