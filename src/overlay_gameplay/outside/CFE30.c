@@ -450,11 +450,11 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 
 	if (arg0 < 0x1E) {
 		D_80154088[arg0].unk1 = 0;
-		D_80154088[arg0].unk0 = arg1;
+		D_80154088[arg0].type = arg1;
 		if (arg2 != 0) {
 			D_80154088[arg0].unk1 |= 8;
 		}
-		D_80154088[arg0].unk4 = 0;
+		D_80154088[arg0].numUints = 0;
 		D_80154088[arg0].unk6 = -6;
 		D_80154088[arg0].unk8 = -6;
 		D_80154088[arg0].unkA = -6;
@@ -463,7 +463,7 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 		var_v0 = arg0;
 		if (arg0 < 0x1E) {
 			do {
-				if (D_80154088[var_v0].unk0 == 0xFA) {
+				if (D_80154088[var_v0].type == 0xFA) {
 					D_8015430C = var_v0;
 					var_v0 = 0x1E;
 				}
@@ -478,11 +478,11 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 // US func_800C1384_D0334 (src: GUESS, high)
 // EU func_800C13B4_D0E94
 void FreeEffect(u8 arg0) {
-	if (D_80154088[arg0].unk0 == EFFECT_TYPE_FREE) {
+	if (D_80154088[arg0].type == EFFECT_TYPE_FREE) {
 		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
 		return;
 	}
-	D_80154088[arg0].unk0 = 0xFA;
+	D_80154088[arg0].type = 0xFA;
 	D_80154088[arg0].unk1 = 0;
 	D_80154304--;
 	if (arg0 < D_8015430C) {
@@ -503,12 +503,12 @@ void FreeAllEffectUnits(u8 arg0, s32 arg1)
 	{
 		entry = &D_80154088[arg0];
 	}
-	if (entry->unk0 == 0xFA)
+	if (entry->type == 0xFA)
 	{
 		osSyncPrintf("ERROR : freeing all effect units for unused effect\n");
 		return;
 	}
-	while (entry->unk4 > 0)
+	while (entry->numUints > 0)
 	{
 		FreeEffectUnit(entry->unk6, arg0, arg1);
 	}
@@ -574,7 +574,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 			entry = &D_80154088[arg0];
 		}
 
-		if (entry->unk4 == 0) {
+		if (entry->numUints == 0) {
 			entry->unk6 = arg2;
 					unit->unk6 = -4;
 		} else {
@@ -583,7 +583,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 		}
 
 		entry->unk8 = arg2;
-		entry->unk4++;
+		entry->numUints++;
 		D_8015430E++;
 		D_80154310 = 0x190;
 
@@ -618,10 +618,10 @@ s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	}
 	if (D_8015430E >= 0x190) {
 		if (arg1 != 0) {
-			osSyncPrintf("WARNING - New permanent effect unit (type %d) cannot be allocated - out of space.\n", D_801541F8[arg0].unk0);
+			osSyncPrintf("WARNING - New permanent effect unit (type %d) cannot be allocated - out of space.\n", D_801541F8[arg0].type);
 			var_a2 = -3;
 		} else {
-			osSyncPrintf("WARNING - New dynamic effect unit (type %d) cannot be allocated - out of space.\n", D_80154088[arg0].unk0);
+			osSyncPrintf("WARNING - New dynamic effect unit (type %d) cannot be allocated - out of space.\n", D_80154088[arg0].type);
 			var_a2 = -3;
 		}
 	} else {
@@ -717,7 +717,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 		effect = &D_80154088[arg1];
 	}
 
-	switch (effect->unk4) {
+	switch (effect->numUints) {
 		case 0:
 			osSyncPrintf("ERROR : Tried to kill unit from effect which has no units.\n");
 			effect->unk6 = -6;
@@ -759,7 +759,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 
 	unit->unk0 = 0;
 	unit->unk1 = 0xFF;
-	effect->unk4--;
+	effect->numUints--;
 	D_8015430E--;
 	if (arg0 < D_80154310) {
 		D_80154310 = arg0;
@@ -808,7 +808,7 @@ void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	SmokePuffState *puff;
 	s16 sp42;
 	if (arg3 < 0x1E) {
-		if (D_80154088[arg3].unk0 == 0) {
+		if (D_80154088[arg3].type == 0) {
 			if ((D_80156ED8 != 1) || ((func_800038E0_44E0() % 9) < 6)) {
 				if ((D_80156ED8 != 2) || ((func_800038E0_44E0() % 9) < 3)) {
 					sp42 = func_800C18D0_D0880(arg3);
@@ -882,7 +882,7 @@ void func_800C22EC_D129C(u8 arg0) {
 
 	unitId = D_80154088[arg0].unk6;
 
-	if ((arg0 == 0xFB) || (D_80154088[arg0].unk0 == 0xFA)) {
+	if ((arg0 == 0xFB) || (D_80154088[arg0].type == 0xFA)) {
 		osSyncPrintf("** WARNING: tried to update a smoke trail effect that doesn't exist! **\n");
 		return;
 	}
@@ -894,7 +894,7 @@ void func_800C22EC_D129C(u8 arg0) {
 	}
 
 	if (unitId != -5) {
-		if (D_80154088[arg0].unk4 > 0) {
+		if (D_80154088[arg0].numUints > 0) {
 		do {
 			motion = (EffectParticlePayload*)&effectUnits[unitId].unk8;
 			if (effectUnits[unitId].unk11 < 0x14) {
@@ -921,7 +921,7 @@ void func_800C22EC_D129C(u8 arg0) {
 			if (unitId == -5) {
 				break;
 			}
-			} while (D_80154088[arg0].unk4 > 0);
+			} while (D_80154088[arg0].numUints > 0);
 		}
 	}
 }
@@ -930,7 +930,7 @@ void func_800C22EC_D129C(u8 arg0) {
 // US func_800C2554_D1504 (src: GUESS, high)
 // EU func_800C2584_D2064
 void KillSmokePuffUnit(s16 arg0, u8 arg1) {
-	if (arg1 >= 0x1E || D_80154088[arg1].unk0 != 0) {
+	if (arg1 >= 0x1E || D_80154088[arg1].type != 0) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill smoke puff unit which does not exist!\n");
 		return;
 	}
@@ -969,7 +969,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 
 	gDPPipeSync(displayListCursor++);
 
-	if (effect->unk4 >= 2) {
+	if (effect->numUints >= 2) {
 		unitId = effect->unk8;
 		entry = &effectUnits[unitId];
 		nextId = entry->unk6;
@@ -988,7 +988,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 	}
 
 	i = 0;
-	if (D_80154088[arg0].unk4 > 0) {
+	if (D_80154088[arg0].numUints > 0) {
 		do {
 			entry = &effectUnits[unitId];
 			D_80153BB8.x = entry->unk8;
@@ -1000,7 +1000,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 			func_800DB350_EA300();
 			D_80156EDA += 4;
 
-			if ((D_80154088[arg0].unk1 & 2) && (i < (D_80154088[arg0].unk4 - 1))) {
+			if ((D_80154088[arg0].unk1 & 2) && (i < (D_80154088[arg0].numUints - 1))) {
 				if (dot < 0.0f) {
 					nextId = effectUnits[unitId].unk4;
 				} else {
@@ -1024,7 +1024,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 			} else {
 				unitId = effectUnits[unitId].unk6;
 			}
-		} while (i < D_80154088[arg0].unk4);
+		} while (i < D_80154088[arg0].numUints);
 	}
 }
 
@@ -1138,7 +1138,7 @@ void func_800C2EE4_D1E94(u8 arg0) {
 		if (((s8 *)p)[4] < 0 && p[0] < 0x19) {
 			if (root[9] == 2) {
 				nextUnitId = effectUnits[currentUnitId].unk4;
-				if (D_80154088[arg0].unk4 < 3) {
+				if (D_80154088[arg0].numUints < 3) {
 					FreeAllEffectUnits(arg0, 0);
 					FreeEffect(arg0);
 					return;
@@ -1195,7 +1195,7 @@ void func_800C2EE4_D1E94(u8 arg0) {
 void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	EffectParticlePayload *sub;
 
-	if (arg3 >= 0x1E || D_80154088[arg3].unk0 != 1 || D_80154088[arg3].unk0 == 0xFA
+	if (arg3 >= 0x1E || D_80154088[arg3].type != 1 || D_80154088[arg3].type == 0xFA
 		|| !(effectUnits[D_80154088[arg3].unkA].unk0 & 1)) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to update photon effect which does not exist!\n", arg1, arg2);
 		return;
@@ -1211,7 +1211,7 @@ void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 // US func_800C3288_D2238 (src: GUESS, high)
 // EU func_800C32B8_D2D98
 void KillPhotonEffect(u8 arg0) {
-	if (arg0 >= 0x1E || D_80154088[arg0].unk0 != 1) {
+	if (arg0 >= 0x1E || D_80154088[arg0].type != 1) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill photon effect which does not exist!\n");
 		return;
 	}
@@ -1245,7 +1245,7 @@ void func_800C3300_D22B0(u8 arg0) {
 	headIndex = effect->unkA;
 	entry = &effectUnits[headIndex];
 	baseSub = &entry->photonEmitter;
-	count = effect->unk4 - 1;
+	count = effect->numUints - 1;
 
 	if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)(entry->unk2 * 4), (s16)(D_80047954 * 4), (s32)(D_8004795C * 4),
 			0x4000 - cameraViewYaw) != 0) {
@@ -1979,7 +1979,7 @@ void func_800C5894_D4844(u8 arg0) {
 				continue;
 			} else {
 				if ((particle->unk9 < 0xF) || !(waterLevel < particle->unk2)) {
-					if (D_80154088[arg0].unk4 < 3) {
+					if (D_80154088[arg0].numUints < 3) {
 						FreeAllEffectUnits(effectId, 0);
 						FreeEffect(effectId);
 						return;
@@ -2080,8 +2080,8 @@ void func_800C5D14_D4CC4(u8 arg0) {
 			} while (index != -5 && index != -6);
 		}
 
-		D_80156EDA += D_80154088[arg0].unk4 * 2;
-		D_80153B88 += D_80154088[arg0].unk4;
+		D_80156EDA += D_80154088[arg0].numUints * 2;
+		D_80153B88 += D_80154088[arg0].numUints;
 	}
 }
 
@@ -2853,7 +2853,7 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 		return;
 	}
 
-	if (D_80154088[arg3].unk0 != 3)
+	if (D_80154088[arg3].type != 3)
 	{
 		return;
 	}
@@ -2908,7 +2908,7 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 		if (effectUnits[index].unk11 < 10) {
 			nextIndex = effectUnits[index].unk4;
 			FreeEffectUnit(index, arg0, 0);
-			if (effect->unk4 == 1) {
+			if (effect->numUints == 1) {
 				FreeEffectUnit(effect->unk6, arg0, 0);
 				FreeEffect(arg0);
 				return;
@@ -2959,7 +2959,7 @@ void func_800C927C_D822C(u8 arg0) {
 		} while ((index != -5) && (index != -6));
 	}
 
-	D_80156EDA_Draw += effect->unk4 * 4;
+	D_80156EDA_Draw += effect->numUints * 4;
 }
 
 // water surface splash effect generator?
@@ -3427,7 +3427,7 @@ void func_800CA848_D97F8(u8 arg0) {
 					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(waterLevel + 3), currentBytes->position[2], 0x32, 1);
 					func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
 						rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
-					if (effect->unk4 < 4 && leaderBytes->intensity == 0) {
+					if (effect->numUints < 4 && leaderBytes->intensity == 0) {
 						FreeAllEffectUnits(arg0, 0);
 						FreeEffect(arg0);
 						return;
@@ -3449,7 +3449,7 @@ void func_800CA848_D97F8(u8 arg0) {
 							func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
 								rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 						}
-						if (effect->unk4 < 4 && leaderBytes->intensity == 0) {
+						if (effect->numUints < 4 && leaderBytes->intensity == 0) {
 							FreeAllEffectUnits(arg0, 0);
 							FreeEffect(arg0);
 							return;
@@ -3476,7 +3476,7 @@ void func_800CA848_D97F8(u8 arg0) {
 		}
 	}
 	rootBytes = (EffectInterpolationState *)&root->unk8;
-	if (effect->unk4 < 3) {
+	if (effect->numUints < 3) {
 		FreeAllEffectUnits(arg0, 0);
 		FreeEffect(arg0);
 		return;
@@ -4186,7 +4186,7 @@ void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 temp_v1;
 
 	if (arg3 != 0xFB) {
-		if (D_80154088[arg3].unk0 != 0xFA) {
+		if (D_80154088[arg3].type != 0xFA) {
 			temp_v1 = D_80154088[arg3].unk6;
 			temp_v0 = &effectUnits[temp_v1];
 			temp_v0->unkA = arg1;
@@ -4202,8 +4202,8 @@ void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 // EU func_800CD3C0_DCEA0
 void StopJetStreamEffect(u8 arg0) {
 	if (arg0 < 0x1E) {
-		if (D_80154088[arg0].unk0 == 5) {
-			if (D_80154088[arg0].unk4 < 2) {
+		if (D_80154088[arg0].type == 5) {
+			if (D_80154088[arg0].numUints < 2) {
 				FreeAllEffectUnits(arg0, 0);
 				FreeEffect(arg0);
 				return;
@@ -4238,7 +4238,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 				entry = &effectUnits[index];
 				sub = (JetStreamParticleState *)&entry->unk8;
 				if (entry->unk11 < 0xD) {
-					if ((effect->unk4 < 3) && (effectUnits[effect->unk6].unk11 == 0)) {
+					if ((effect->numUints < 3) && (effectUnits[effect->unk6].unk11 == 0)) {
 						FreeAllEffectUnits(arg0, 0);
 						FreeEffect(arg0);
 						return;
@@ -4477,7 +4477,7 @@ s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	s32 temp_v0;
 	Unk80154318Entry *temp_v1;
 
-	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 9) {
+	if (arg0 < 0x1E && D_80154088[arg0].type == 9) {
 		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
 			temp_v1 = &effectUnits[temp_v0];
@@ -4540,7 +4540,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					}
 				}
 
-				if (D_80154088[groupIndex].unk4 < 3) {
+				if (D_80154088[groupIndex].numUints < 3) {
 					FreeAllEffectUnits(groupId, 0);
 					FreeEffect(groupId);
 					return;
@@ -4569,7 +4569,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					}
 				}
 
-				if (D_80154088[groupIndex].unk4 < 3) {
+				if (D_80154088[groupIndex].numUints < 3) {
 					FreeAllEffectUnits(groupId, 0);
 					FreeEffect(groupId);
 					return;
@@ -4586,7 +4586,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					}
 				}
 
-				if (D_80154088[groupIndex].unk4 < 3) {
+				if (D_80154088[groupIndex].numUints < 3) {
 					FreeAllEffectUnits(groupId, 0);
 					FreeEffect(groupId);
 					return;
@@ -5499,7 +5499,7 @@ void func_800D19DC_E098C(u8 arg0, u8 arg1) {
 // EU func_800D1A4C_E152C
 void KillLightningEffect(u8 arg0) {
 	if (arg0 != 0xFB) {
-		if (D_80154088[arg0].unk0 == 8) {
+		if (D_80154088[arg0].type == 8) {
 			FreeAllEffectUnits(arg0, 0);
 			FreeEffect(arg0);
 			return;
@@ -6734,7 +6734,7 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
 
-	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 6) {
+	if (arg0 < 0x1E && D_80154088[arg0].type == 6) {
 		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
 			temp_v1 = &effectUnits[temp_v0];
@@ -6768,7 +6768,7 @@ void func_800D6140_E50F0(u8 arg0) {
 		entry->unk11 -= 0xC;
 		if ((u8)entry->unk11 < 0x14) {
 			FreeEffectUnit(next, arg0, 0);
-			if (sfx->unk4 < 2) {
+			if (sfx->numUints < 2) {
 				FreeAllEffectUnits(arg0, 0);
 				FreeEffect(arg0);
 				return;
@@ -8249,7 +8249,7 @@ void func_800DABBC_E9B6C(void) {
 	s32 secondType;
 
 	for (i = 0; i < 0x1E; i++) {
-		type = D_80154088[i].unk0;
+		type = D_80154088[i].type;
 		// Preserve the selector copy used by the original switch.
 		switch (type ^ 0) {
 		case 2:
@@ -8304,7 +8304,7 @@ void func_800DABBC_E9B6C(void) {
 	}
 
 	for (i = 0; i < 0x16; i++) {
-		secondType = D_801541F8[i].unk0;
+		secondType = D_801541F8[i].type;
 		switch (secondType) {
 		case 22:
 			func_800C3E2C_D2DDC();
@@ -8414,7 +8414,7 @@ void func_800DAF24_E9ED4(u8 arg0) {
 	count = (func_800038E0_44E0() % 3) + 1;
 	entry = &D_80154088[arg0];
 	for (i = 0; i < count; i++) {
-		if (entry->unk4 < 0x96) {
+		if (entry->numUints < 0x96) {
 			func_800CA1B0_D9160(arg0);
 		}
 	}
@@ -8665,12 +8665,12 @@ void SortEffectsByDistance(void) {
 
 		effect = &D_80154088[i];
 		D_80157540[i] = 0xFE;
-		if (effect->unk0 != 0xFA) {
+		if (effect->type != 0xFA) {
 			if (!(effect->unk1 & 1)) {
 				distances[i] = -2;
 			} else {
 
-				switch (effect->unk0) {
+				switch (effect->type) {
 					case 0: {
 
 						position = effectUnits[effect->unkA].position;
@@ -9016,7 +9016,7 @@ void DrawZBufferedEffects(void) {
 			continue;
 		}
 
-		type = D_80154088[effect].unk0;
+		type = D_80154088[effect].type;
 		if (type == 0xFA) {
 			continue;
 		}
@@ -9077,7 +9077,7 @@ void DrawZBufferedEffects(void) {
 			continue;
 		}
 
-		type = D_801541F8[i].unk0;
+		type = D_801541F8[i].type;
 		switch (type) {
 			case 22:
 				func_800C4274_D3224();
@@ -9706,9 +9706,9 @@ void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
 void func_800E00F4_EF0A4(u8 arg0, u8 arg1) {
 	EffectSlot *entry = &D_801541F8[arg1];
 
-	entry->unk0 = arg0;
+	entry->type = arg0;
 	entry->unk1 = 0;
-	entry->unk4 = 0;
+	entry->numUints = 0;
 	entry->unk6 = -6;
 	entry->unk8 = -6;
 }
@@ -9741,13 +9741,13 @@ void func_800E0134_EF0E4(void) {
 	func_800DDB18_ECAC8();
 
 	for (i = 0; i < 0x1E; i++) {
-		D_80154088[i].unk0 = 0xFA;
-		D_80154088[i].unk4 = 0;
+		D_80154088[i].type = 0xFA;
+		D_80154088[i].numUints = 0;
 	}
 
 	for (i = 0; i < 0x16; i++) {
-		D_801541F8[i].unk0 = 0xFA;
-		D_801541F8[i].unk4 = 0;
+		D_801541F8[i].type = 0xFA;
+		D_801541F8[i].numUints = 0;
 	}
 
 	for (k = 0; k < 0x190; k++) {
@@ -9805,8 +9805,8 @@ void DumpSpecialEffectsInfo(void) {
 
 	osSyncPrintf("\n\nDUMP SPECIAL EFFECTS INFO\n\n");
 	for (i = 0; i < 0x1E; i++) {
-		if (D_80154088[i].unk0 != 0xFA) {
-			osSyncPrintf("Effect %d :  Type %d  numUints %d\n", i, D_80154088[i].unk0, D_80154088[i].unk4);
+		if (D_80154088[i].type != 0xFA) {
+			osSyncPrintf("Effect %d :  Type %d  numUints %d\n", i, D_80154088[i].type, D_80154088[i].numUints);
 		}
 	}
 }
@@ -9925,7 +9925,7 @@ void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
 
 	for (i = 0; i < 0x1E; i++) {
 		spEffect = &D_80154088[i];
-		if (spEffect->unk0 == 4) {
+		if (spEffect->type == 4) {
 			fxEntry = &effectUnits[spEffect->unk6];
 			if ((fxEntry->unk14 == 1) && (arg0 == fxEntry->unk8) && (arg1 == fxEntry->unkA) && (arg2 == fxEntry->unkC)) {
 				func_800DAF24_E9ED4(i);

@@ -155,8 +155,8 @@ u8 AllocateInsideEffect(u8 arg0)
 	{
 		slot = D_800FB7AD;
 		slotPtr = &D_800FB6F8[slot];
-		slotPtr->unk0 = arg0;
-		slotPtr->unk4 = 0;
+		slotPtr->type = arg0;
+		slotPtr->numUints = 0;
 		slotPtr->unk6 = -6;
 		slotPtr->unk8 = -6;
 		D_800FB7AC = count + 1;
@@ -166,7 +166,7 @@ u8 AllocateInsideEffect(u8 arg0)
 		{
 			do
 			{
-				if (D_800FB6F8[i].unk0 == 0xFA)
+				if (D_800FB6F8[i].type == 0xFA)
 				{
 					D_800FB7AD = i;
 					i = 0xF;
@@ -181,10 +181,10 @@ u8 AllocateInsideEffect(u8 arg0)
 // AI - Free/return an effect slot to the pool
 void func_80083300_16B3C0(u8 arg0) {
 
-	if (D_800FB6F8[arg0].unk0 == 0xFA) {
+	if (D_800FB6F8[arg0].type == 0xFA) {
 		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
 	} else {
-		D_800FB6F8[arg0].unk0 = 0xFA;
+		D_800FB6F8[arg0].type = 0xFA;
 		D_800FB7AC = D_800FB7AC - 1;
 		if (arg0 < D_800FB7AD) {
 			D_800FB7AD = arg0;
@@ -206,7 +206,7 @@ s16 func_80083390_16B450(u8 arg0) {
 		D_800FB7B0[effect].unk2 = 1;
 		D_800FB7B0[effect].unk4 = -5;
 
-		if (D_800FB6F8[arg0].unk4 == 0) {
+		if (D_800FB6F8[arg0].numUints == 0) {
 			D_800FB6F8[arg0].unk6 = effect;
 			D_800FB7B0[effect].unk6 = -4;
 		} else {
@@ -215,7 +215,7 @@ s16 func_80083390_16B450(u8 arg0) {
 		}
 
 		D_800FB6F8[arg0].unk8 = effect;
-		D_800FB6F8[arg0].unk4++;
+		D_800FB6F8[arg0].numUints++;
 		D_800FC8E0++;
 		D_800FC8E2 = 0xC8;
 
@@ -278,7 +278,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 		return;
 	}
 
-	switch (D_800FB6F8[arg1].unk4) {
+	switch (D_800FB6F8[arg1].numUints) {
 		case 0:
 			osSyncPrintf("ERROR : Tried to kill unit from effect which has no units.\n");
 			D_800FB6F8[arg1].unk6 = -6;
@@ -321,7 +321,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 	}
 
 	D_800FB7B0[arg0].unk0 = 0;
-	D_800FB6F8[arg1].unk4 = D_800FB6F8[arg1].unk4 - 1;
+	D_800FB6F8[arg1].numUints = D_800FB6F8[arg1].numUints - 1;
 	D_800FC8E0 = D_800FC8E0 - 1;
 	if (arg0 < D_800FC8E2) {
 		D_800FC8E2 = arg0;
@@ -340,7 +340,7 @@ void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
 	if ((arg0 < 0) ||
 		(arg0 >= 0xC8) ||
 		(arg1 >= 0xF) ||
-		(((*(D_800FB6F8 + arg1)).unk0 != 0xB) && (new_var2[arg1].unk0 != 0xC)))
+		(((*(D_800FB6F8 + arg1)).type != 0xB) && (new_var2[arg1].type != 0xC)))
 	{
 	}
 	else
@@ -373,10 +373,10 @@ void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 
 // AI - Remove all effects from a slot
 void func_800839B8_16BA78(u8 arg0) {
-	if (D_800FB6F8[arg0].unk4 > 0) {
+	if (D_800FB6F8[arg0].numUints > 0) {
 		do {
 			FreeInsideEffectUnit(D_800FB6F8[arg0].unk6, arg0);
-		} while (D_800FB6F8[arg0].unk4 > 0);
+		} while (D_800FB6F8[arg0].numUints > 0);
 	}
 }
 
@@ -586,7 +586,7 @@ void func_80084258_16C318(u8 arg0) {
 				if (dstPos->unk9 < 0xF) {
 					s16 nextEffect;
 
-					if (owner->unk4 < 3) {
+					if (owner->numUints < 3) {
 						func_800839B8_16BA78(arg0);
 						func_80083300_16B3C0(arg0);
 						return;
@@ -1107,7 +1107,7 @@ void func_80085D40_16DE00(u8 arg0) {
 	for (;;) {
 		temp_s0 = (Unk84EECEffectTailUpdate *)&D_800FB7B0[var_s3].unk8;
 		if (D_800FB7B0[var_s3].unk11 < 0x1E) {
-			if ((temp_s4->unk2 == 0xF1) && (temp_s4->unk4 == 1)) {
+			if ((temp_s4->unk2 == 0xF1) && (temp_s4->numUints == 1)) {
 				func_800839B8_16BA78(arg0);
 				func_80083300_16B3C0(arg0);
 				return;
@@ -1196,12 +1196,12 @@ void func_80085F28_16DFE8(u8 arg0) {
 		s16 slotIndex;
 
 		slotIndex = savedSlot[0]->unk2;
-		if (D_800FB6F8[slotIndex].unk4 < 0x23) {
+		if (D_800FB6F8[slotIndex].numUints < 0x23) {
 			func_80084980_16CA40(arg0, slotIndex);
 		}
 	}
 
-	if (((func_800038E0_44E0() % 2) == randomMatch) && (savedSlot[0]->unk4 < 0x14)) {
+	if (((func_800038E0_44E0() % 2) == randomMatch) && (savedSlot[0]->numUints < 0x14)) {
 		func_80084628_16C6E8(arg0);
 	}
 
@@ -1423,7 +1423,7 @@ void func_80086B34_16EBF4(u8 arg0) {
 			if (entryTail->unk2 < 2) {
 				func_8008568C_16D74C(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
 
-				if ((slot->unk4 < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
+				if ((slot->numUints < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
 					func_800839B8_16BA78(slotIdx);
 					func_80083300_16B3C0(slotIdx);
 					return;
@@ -1459,7 +1459,7 @@ void func_80086D88_16EE48(void) {
 	s32 i;
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
-		switch (D_800FB6F8[i].unk0) {
+		switch (D_800FB6F8[i].type) {
 			case 0:
 				func_80085F28_16DFE8(i);
 				break;
@@ -1494,7 +1494,7 @@ void func_80086D88_16EE48(void) {
 // Remove a slot and clean up its linked effects.
 void func_80086E90_16EF50(u8 arg0) {
 	if (arg0 < 0xF) {
-		if (D_800FB6F8[arg0].unk0 == 0) {
+		if (D_800FB6F8[arg0].type == 0) {
 			func_800839B8_16BA78(arg0);
 			if (D_800FB6F8[arg0].unk2 != 0xFB) {
 				D_800FB6F8[D_800FB6F8[arg0].unk2].unk2 = 0xF1;
@@ -2132,8 +2132,8 @@ void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 // AI - Handle cleanup for slot type 8 effects
 void func_80089794_171854(u8 arg0) {
-	if ((arg0 < 0xF) && (D_800FB6F8[arg0].unk0 == 8)) {
-		if ((s32)D_800FB6F8[arg0].unk4 < 2) {
+	if ((arg0 < 0xF) && (D_800FB6F8[arg0].type == 8)) {
+		if ((s32)D_800FB6F8[arg0].numUints < 2) {
 			func_800839B8_16BA78(arg0);
 			func_80083300_16B3C0(arg0);
 			return;
@@ -2172,7 +2172,7 @@ void func_80089834_1718F4(u8 arg0) {
 			temp_s0 = (Unk89834Pos *)&D_800FB7B0[var_s0].unk8;
 			if (D_800FB7B0[var_s0].unk11 < 0x34) {
 				s16 temp_s2;
-				if ((temp_s3->unk4 < 3) && (D_800FB7B0[temp_s3->unk6].unk11 == 0)) {
+				if ((temp_s3->numUints < 3) && (D_800FB7B0[temp_s3->unk6].unk11 == 0)) {
 					func_800839B8_16BA78(arg0);
 					func_80083300_16B3C0(arg0);
 					return;
@@ -2571,23 +2571,23 @@ void func_8008B0AC_17316C(void) {
 	D_800FC8E2 = 0;
 	D_800FC8E0 = 0;
 
-	D_800FB6F8[14].unk0 = 3;
-	D_800FB6F8[14].unk4 = 0;
+	D_800FB6F8[14].type = 3;
+	D_800FB6F8[14].numUints = 0;
 	D_800FB6F8[14].unk6 = -6;
 	D_800FB6F8[14].unk8 = -6;
 
-	D_800FB6F8[13].unk0 = 4;
-	D_800FB6F8[13].unk4 = 0;
+	D_800FB6F8[13].type = 4;
+	D_800FB6F8[13].numUints = 0;
 	D_800FB6F8[13].unk6 = -6;
 	D_800FB6F8[13].unk8 = -6;
 
-	D_800FB6F8[12].unk0 = 5;
-	D_800FB6F8[12].unk4 = 0;
+	D_800FB6F8[12].type = 5;
+	D_800FB6F8[12].numUints = 0;
 	D_800FB6F8[12].unk6 = -6;
 	D_800FB6F8[12].unk8 = -6;
 
-	D_800FB6F8[11].unk0 = 6;
-	D_800FB6F8[11].unk4 = 0;
+	D_800FB6F8[11].type = 6;
+	D_800FB6F8[11].numUints = 0;
 	D_800FB6F8[11].unk6 = -6;
 	D_800FB6F8[11].unk8 = -6;
 
@@ -2617,8 +2617,8 @@ void func_8008B1A8_173268(void) {
 	func_8008A704_1727C4();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
-		if (D_800FB6F8[i].unk0 != 0xFA) {
-			switch (D_800FB6F8[i].unk0) {
+		if (D_800FB6F8[i].type != 0xFA) {
+			switch (D_800FB6F8[i].type) {
 				case 0:
 					func_80086FC4_16F084(i);
 					break;
@@ -2646,7 +2646,7 @@ void func_8008B1A8_173268(void) {
 					func_80089BCC_171C8C(i);
 					break;
 				default:
-					osSyncPrintf("INSIDE FX WARNING : Call to draw an effect of unknown type %d.\n", D_800FB6F8[i].unk0);
+					osSyncPrintf("INSIDE FX WARNING : Call to draw an effect of unknown type %d.\n", D_800FB6F8[i].type);
 					break;
 			}
 		}

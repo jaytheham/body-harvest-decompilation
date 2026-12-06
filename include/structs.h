@@ -2753,10 +2753,10 @@ typedef struct {
 } UnkFC8E8Entry; /* stride 0x14 */
 
 typedef struct {
-	/* 0x00 */ u8 unk0; // type
+	/* 0x00 */ u8 type; // type (US unk0) (src: EXE, high)
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ s16 unk2;
-	/* 0x04 */ u8 unk4; // numUnits
+	/* 0x04 */ u8 numUints; // numUnits (US unk4) (src: EXE, high)
 	/* 0x05 */ u8 unk5;
 	/* 0x06 */ s16 unk6;
 	/* 0x08 */ s16 unk8;
