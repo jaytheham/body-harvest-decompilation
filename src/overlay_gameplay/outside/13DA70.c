@@ -508,7 +508,7 @@ void DrawEndOfLevelScreen(void)
 		break;
 
 	case 1:
-		language = D_800313D0_31FD0;
+		language = languageIndex;
 		switch (language) {
 		case 0:
 		default:
@@ -532,19 +532,19 @@ void DrawEndOfLevelScreen(void)
 		break;
 
 	case 4:
-		language = D_800313D0_31FD0;
+		language = languageIndex;
 		switch (language) {
 		case 0:
 		default:
-			levelName = D_800314F0_320F0[currentLevel];
+			levelName = levelNamesEnglish[currentLevel];
 			ConcatStrings(levelName, " stage ", levelText);
 			break;
 		case 2:
-			levelName = D_80031520_32120[currentLevel];
+			levelName = levelNamesGerman[currentLevel];
 			ConcatStrings(levelName, " level ", levelText);
 			break;
 		case 1:
-			levelName = D_80031508_32108[currentLevel];
+			levelName = levelNamesFrench[currentLevel];
 			ConcatStrings(levelName, " niveau ", levelText);
 			break;
 		}
@@ -561,7 +561,7 @@ void DrawEndOfLevelScreen(void)
 		return;
 
 	case 5:
-		language = D_800313D0_31FD0;
+		language = languageIndex;
 		switch (language) {
 		case 0:
 		default:
@@ -577,19 +577,19 @@ void DrawEndOfLevelScreen(void)
 		return;
 
 	case 6:
-		language = D_800313D0_31FD0;
+		language = languageIndex;
 		switch (language) {
 		case 0:
 		default:
-			levelName = D_800314F0_320F0[currentLevel];
+			levelName = levelNamesEnglish[currentLevel];
 			ConcatStrings(levelName, " complete", levelText);
 			break;
 		case 2:
-			levelName = D_80031520_32120[currentLevel];
+			levelName = levelNamesGerman[currentLevel];
 			ConcatStrings(levelName, " beendet", levelText);
 			break;
 		case 1:
-			levelName = D_80031508_32108[currentLevel];
+			levelName = levelNamesFrench[currentLevel];
 			ConcatStrings(levelName, " termin\xe9", levelText);
 			break;
 		}
@@ -637,7 +637,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 		D_80140C8C_14FC3C = 1;
 		if (temp != 0)
 		{
-			switch (D_800313D0_31FD0)
+			switch (languageIndex)
 			{
 			case 0:
 
@@ -666,7 +666,7 @@ void DrawEndOfLevelDestroyedBonus(u8 *arg0)
 	{
 		D_80140C98_14FC48 = DrawStretchyWord(arg0, 0xA, 0x14, 0x47, D_80140C70_14FC20, D_80140C98_14FC48 == 0, D_80140C8C_14FC3C == 0, 8);
 		D_80140C8C_14FC3C = 1;
-		switch (D_800313D0_31FD0)
+		switch (languageIndex)
 		{
 		case 0:
 
@@ -827,7 +827,7 @@ void DrawEndOfLevelPeopleBonus(void)
 				drawText("%a", 0xFF);
 			}
 		}
-		bonusScore = D_800313D0_31FD0; switch (bonusScore) {
+		bonusScore = languageIndex; switch (bonusScore) {
 		case 0:
 		default:
 			drawText("%@No people killed:\n", 2, 2);
@@ -859,7 +859,7 @@ void DrawEndOfLevelPeopleBonus(void)
 				drawText("%a", 0xFF);
 			}
 		}
-		bonusScore = D_800313D0_31FD0; switch (bonusScore) {
+		bonusScore = languageIndex; switch (bonusScore) {
 		case 0:
 		default:
 			drawText("%@No people harvested:\n", 2, 3);
@@ -890,7 +890,7 @@ void DrawEndOfLevelPeopleBonus(void)
 
 	func_8012EAC0_13DA70(StoreCurrentLevelScoreAndGetTotalScore(), scoreText);
 
-	bonusScore = D_800313D0_31FD0; switch (bonusScore) {
+	bonusScore = languageIndex; switch (bonusScore) {
 	case 0:
 	default:
 		DrawStretchyWord("score", 0x12, 0x18, 0x82, D_80140C70_14FC20, 0, 0, 0);
@@ -976,7 +976,7 @@ void DrawEndOfLevelTotalScore(u8 *arg0)
 		D_80140CC0_14FC70 = temp;
 		D_80140CBC_14FC6C = 1;
 		if (temp != 0) {
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				D_80140CC8_14FC78 = DrawStretchyWord("total", 0x12, 0x18, 0x50, D_80140C70_14FC20, D_80140CC8_14FC78 == 0, D_80140CC4_14FC74 == 0, 0x14);
@@ -992,7 +992,7 @@ void DrawEndOfLevelTotalScore(u8 *arg0)
 			D_80140CC4_14FC74 = 1;
 		}
 
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 		case 0:
 		default:
 			DrawStretchyWord("score", 0x12, 0x18, D_80140CDC_14FC8C, D_80140C70_14FC20, 0, 0, 0);
@@ -1012,7 +1012,7 @@ void DrawEndOfLevelTotalScore(u8 *arg0)
 			D_80140CC0_14FC70 = DrawStretchyWord(arg0, 0xA, 0x14, 0x28, D_80140C70_14FC20, *textDone == 0, D_80140CBC_14FC6C == 0, 8);
 			D_80140CBC_14FC6C = 1;
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				DrawStretchyWord("total", 0x12, 0x18, 0x50, D_80140C70_14FC20, 1, 0, 8);

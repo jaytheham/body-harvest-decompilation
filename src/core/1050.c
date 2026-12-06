@@ -624,7 +624,7 @@ void WriteHighScoresToSaveBuffer(void) {
 	u16 i;
 	u16 j, writeIdx;
 
-	D_800431C8 = D_800313D0_31FD0;
+	D_800431C8 = languageIndex;
 	writeIdx = 9;
 	for (i = 0; i < 5; i++) {
 		for (j = 0; j < 6; j++) {
@@ -676,7 +676,7 @@ void func_80001984_2584(void) {
 
     while (1) {
     if (validateSaveVersionAndChecksum(4, 0x47) != 0) {
-    D_800313D0_31FD0 = D_800431C8;
+    languageIndex = D_800431C8;
     offset = 9;
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 6; j++) {
@@ -970,7 +970,7 @@ void guess_loadSavedGame(s32 arg0) {
 			i += 8;
 			continue;
 		} while ((s32)i < 0x20);
-		if (D_800313D0_31FD0 == 2) {
+		if (languageIndex == 2) {
 			gameState &= ~2;
 		}
 		SetSfxVolumeLevel((s16)(((u32)gameState & 0x60) >> 5));

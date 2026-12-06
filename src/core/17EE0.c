@@ -184,7 +184,7 @@ void DrawDialogueText(u8 *text) {
 	u8 *word;
 	s16 x;
 
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 1:
 	case 2:
 	default:
@@ -425,7 +425,7 @@ s16 UpdateDialogue(void) {
 		}
 	} else if (D_8003447C_3507C != 0) {
 		if (queuedDialogueId == 0xFFFF) {
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			default:
 			case 0:
 				DrawDialogueText(D_80033CC0_348C0[0]);
@@ -438,7 +438,7 @@ s16 UpdateDialogue(void) {
 				break;
 			}
 		} else {
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			default:
 			case 0:
 				DrawDialogueText(D_80033CC0_348C0[1]);
@@ -917,7 +917,7 @@ void DrawYesNoPrompt(void) {
 	drawText("%X%Y", 0, 0);
 	drawText("%@", 0, 8);
 	if (D_80034490_35090 != 0) {
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 		default:
 		case 0:
 			SetRainbowTextColor();
@@ -936,7 +936,7 @@ void DrawYesNoPrompt(void) {
 			break;
 		}
 	} else {
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 		default:
 		case 0:
 			drawText("       %CYes      ", 0x32, 0x5A, 0x32);

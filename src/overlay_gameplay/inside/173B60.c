@@ -815,7 +815,7 @@ void func_8008CF2C_174FEC(void) {
 	} else {
 		if (shownItem != (u32) slotValue) {
 			shownItem = slotValue;
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				func_8001A54C_1B14C((u8 *) D_800A428C_18C34C[shownItem]); fade = D_800FCA92_W;
@@ -996,7 +996,7 @@ u8 pad_18C4C4[0xC] = {
 
 // AI - Play a sound effect for a given slot index (language-dependent lookup)
 void func_8008DC44_175D04(s32 arg0) {
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 0:
 		func_8001A598_1B198(D_800A26B0_18A770 + D_800A2EB0_18AF70[arg0]);
 		break;
@@ -1012,7 +1012,7 @@ void func_8008DC44_175D04(s32 arg0) {
 // AI - Play a level-indexed sound effect for menu selections (language-dependent)
 void func_8008DCF4_175DB4(s32 arg0) {
 	s32 temp_v1 = (currentLevel * 0xB) + arg0 + 0xA;
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 0:
 		func_8001A598_1B198(D_800A26B0_18A770 + D_800A2EB0_18AF70[temp_v1]);
 		break;

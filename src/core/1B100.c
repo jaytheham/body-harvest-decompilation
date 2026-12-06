@@ -372,7 +372,7 @@ void func_8001A598_1B198(u8 *arg0) {
 	c = *arg0;
 	if (c != 0) {
 		do {
-			if ((c & 0x80) && D_800313D0_31FD0 == 3) {
+			if ((c & 0x80) && languageIndex == 3) {
 				*dst++ = c;
 				arg0++;
 				c = *arg0;
@@ -404,7 +404,7 @@ void QueueMessage(s16 arg0) {
 		}
 		D_8006C6D4 = arg0;
 		if (arg0 < 0x19) {
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				func_8001A598_1B198(D_800344B0_350B0[arg0].name);
@@ -419,10 +419,10 @@ void QueueMessage(s16 arg0) {
 		} else {
 			if (arg0 == 0xD6) {
 				osSyncPrintf("broken index!\n");
-				if (D_800313D0_31FD0 == 1) {
+				if (languageIndex == 1) {
 					arg0 = 0xF0;
 				}
-				if (D_800313D0_31FD0 == 2) {
+				if (languageIndex == 2) {
 					arg0 = 0xF1;
 				}
 			}
@@ -433,7 +433,7 @@ void QueueMessage(s16 arg0) {
 
 s32 func_8001A7A0_1B3A0(s16 arg0) {
 	if (arg0 < 0x19) {
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 		case 0:
 		default:
 			return D_800344B0_350B0[arg0].name;

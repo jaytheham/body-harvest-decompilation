@@ -73,10 +73,10 @@ s16 D_800946E0_64B90[0x70] = {
 s32 D_800947C0_64C70[6] = {
 	0x01FF0000, 0x0007FFDB, 0x00150000, 0x00000000, 0xFFFF0000, (s32)"",
 };
-char *D_800947D8_64C88[3] = {
+char *fuelLabels[3] = { // (US D_800947D8_64C88) (src: GUESS, high)
 	"Fuel", "Carburant", "Sprit",
 };
-char *D_800947E4_64C94[3] = {
+char *vehicleWeapon1Labels[3] = { // (US D_800947E4_64C94) (src: GUESS, high)
 	"Vehicle Weapon 1", "Arme 1", "Waffe 1",
 };
 char *D_800947F0_64CA0[13] = {
@@ -221,7 +221,7 @@ void AddInterfaceItem(s16 arg0)
 	}
 	temp_a0->id = arg0;
 	temp_a0->fadeAlpha = -1;
-	switch (D_800313D0_31FD0)
+	switch (languageIndex)
 	{
 	case 0:
 
@@ -282,7 +282,7 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 	}
 	entry->id = arg0;
 	entry->fadeAlpha = source->fadeAlpha;
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 0:
 	default:
 		entry->drawXOffset = source->drawXOffset;
@@ -1453,7 +1453,7 @@ void DrawInterfaceItems(void)
 				spE8[0] = (s16)(s32)((f32)(temp_s6 << 0xA) / (f32)temp_v0_2);
 				drawText("%C%a", spE7, spE6, spE5, 0xFF);
 				drawText("%H%V%X%Y", bodyValue, spE8[0], temp_fp + var_s4->drawXOffset + D_8009485C_64D0C, temp_s3 + var_s4->yTextOffset);
-				switch (D_800313D0_31FD0)
+				switch (languageIndex)
 				{
 				default:
 				case 0x0:
@@ -1494,51 +1494,51 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[5]]);
 					break;
 				case 0x6:
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, D_800314F0_320F0[*D_800D6D90]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, levelNamesEnglish[*D_800D6D90]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, D_80031508_32108[*D_800D6D90]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, levelNamesFrench[*D_800D6D90]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 8, -1, D_80031520_32120[*D_800D6D90]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 8, -1, levelNamesGerman[*D_800D6D90]);
 						break;
 					}
 					textWidth = func_80071760_41C10(*D_800D6D98);
 					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, *D_800D6D98);
 					break;
 				case 0x7:
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, D_800314F0_320F0[D_800D6D90[1]]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, levelNamesEnglish[D_800D6D90[1]]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, D_80031508_32108[D_800D6D90[1]]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, levelNamesFrench[D_800D6D90[1]]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 8, -1, D_80031520_32120[D_800D6D90[1]]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 8, -1, levelNamesGerman[D_800D6D90[1]]);
 						break;
 					}
 					textWidth = func_80071760_41C10(D_800D6D98[1]);
 					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, D_800D6D98[1]);
 					break;
 				case 0x8:
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, D_800314F0_320F0[(u8)D_800D6D92]);
+						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, levelNamesEnglish[(u8)D_800D6D92]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, D_80031508_32108[(u8)D_800D6D92]);
+						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, levelNamesFrench[(u8)D_800D6D92]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 8, -1, D_80031520_32120[(u8)D_800D6D92]);
+						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 8, -1, levelNamesGerman[(u8)D_800D6D92]);
 						break;
 					}
 					textWidth = func_80071760_41C10(D_800D6DA0);
@@ -1733,7 +1733,7 @@ void DrawInterfaceItems(void)
 						var_t1_3 = 0x3B;
 						var_t2 = 0x3B;
 					}
-					if (D_800313D0_31FD0 == 1)
+					if (languageIndex == 1)
 					{
 						bodyValue = 0xF;
 					}
@@ -1773,7 +1773,7 @@ void DrawInterfaceItems(void)
 					{
 						drawText("%@%s %d:%d:%d", bodyValue, 0, &D_800AED70[D_800AED74[41]], var_t0_3, var_t1_3, var_t2);
 					}
-					if (D_800313D0_31FD0 == 1)
+					if (languageIndex == 1)
 					{
 						temp_lo_3 = (s32)(D_8004816A * 0x64) / (s32)(u8)D_800314C4;
 						drawText("%@%s %d%%", -2, 0, &D_800AED70[D_800AED74[42]], (temp_lo_3 > 0x64 ? 0x64 : temp_lo_3));
@@ -1784,17 +1784,17 @@ void DrawInterfaceItems(void)
 						drawText("%@%s %d%%", -1, 0, &D_800AED70[D_800AED74[42]], (temp_lo_4 > 0x64 ? 0x64 : temp_lo_4));
 					}
 					if (bodyValue) {}
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, D_800314F0_320F0[currentLevel]);
+						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, levelNamesEnglish[currentLevel]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, D_80031508_32108[currentLevel]);
+						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, levelNamesFrench[currentLevel]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, D_80047FA8, 8, -1, D_80031520_32120[currentLevel]);
+						drawText("%@%s%@%s", -1, -1, D_80047FA8, 8, -1, levelNamesGerman[currentLevel]);
 						break;
 					}
 					bodyValue = (s16)func_80071760_41C10(StoreCurrentLevelStatsAndGetTotalScore());
@@ -1828,32 +1828,32 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[48]]);
 					if (D_800D74AC == 0xC)
 					{
-						switch (D_800313D0_31FD0)
+						switch (languageIndex)
 						{
 						default:
 						case 0x0:
-							sp60 = D_800314F0_320F0[3];
-							sp5C = D_800314F0_320F0[4];
-							bodyValue = D_800314F0_320F0[1];
-							var_t0_4 = D_800314F0_320F0[2];
+							sp60 = levelNamesEnglish[3];
+							sp5C = levelNamesEnglish[4];
+							bodyValue = levelNamesEnglish[1];
+							var_t0_4 = levelNamesEnglish[2];
 							break;
 						case 0x1:
-							sp60 = D_80031508_32108[3];
-							sp5C = D_80031508_32108[4];
-							bodyValue = D_80031508_32108[1];
-							var_t0_4 = D_80031508_32108[2];
+							sp60 = levelNamesFrench[3];
+							sp5C = levelNamesFrench[4];
+							bodyValue = levelNamesFrench[1];
+							var_t0_4 = levelNamesFrench[2];
 							break;
 						case 0x2:
-							sp60 = D_80031520_32120[3];
-							sp5C = D_80031520_32120[4];
-							bodyValue = D_80031520_32120[1];
-							var_t0_4 = D_80031520_32120[2];
+							sp60 = levelNamesGerman[3];
+							sp5C = levelNamesGerman[4];
+							bodyValue = levelNamesGerman[1];
+							var_t0_4 = levelNamesGerman[2];
 							break;
 						}
 						sp64 = var_t0_4;
 						drawText("%C%a", 0, 0, 0, 0xFF);
 						temp_v1_14 = (alienArtefacts & 1) + (((s16)alienArtefacts >> 1) & 1) + (((s16)alienArtefacts >> 2) & 1);
-						if (D_800313D0_31FD0 == 2)
+						if (languageIndex == 2)
 						{
 							sp64 = var_t0_4;
 							drawText("%@%X%YGriechen.: %d:3", -1, -1, 0x5A, 0x17C, temp_v1_14);
@@ -1888,7 +1888,7 @@ void DrawInterfaceItems(void)
 					switch (temp_v0_15)
 					{
 					case 0x1:
-						var_s5 = (s32)D_800947D8_64C88[D_800313D0_31FD0];
+						var_s5 = (s32)fuelLabels[languageIndex];
 						break;
 					case 0x2:
 						var_s5 = (s32)&D_800AED70[D_800AED74[49]];
@@ -1933,10 +1933,10 @@ void DrawInterfaceItems(void)
 						}
 						break;
 					case 0xB:
-						var_s5 = (s32)D_800947E4_64C94[D_800313D0_31FD0];
+						var_s5 = (s32)vehicleWeapon1Labels[languageIndex];
 						break;
 					case 0xC:
-						var_s5 = (s32)D_800947F0_64CA0[D_800313D0_31FD0];
+						var_s5 = (s32)D_800947F0_64CA0[languageIndex];
 						break;
 					default:
 						weaponType = temp_v0_15;
@@ -2658,9 +2658,9 @@ s32 ShowLanguageSelectScreen(void) {
 	s32 result = 1;
 	s32 holdFrames = 0;
 
-	if (D_800313D0_31FD0 == 2) {
+	if (languageIndex == 2) {
 		windowSelection = 0x55;
-	} else if (D_800313D0_31FD0 == 1) {
+	} else if (languageIndex == 1) {
 		windowSelection = 0x57;
 	} else {
 		windowSelection = 0x56;
@@ -4055,7 +4055,7 @@ void DoBootToStartMenuSequence(void) {
 				optionArg = 6;
 				result = (D_80031420_Options[0] & 3) - 1;
 				if (result < 0) {
-					if (D_800313D0_31FD0 == 2) {
+					if (languageIndex == 2) {
 						result = 1;
 					} else {
 						result = 3;
@@ -4083,16 +4083,16 @@ void DoBootToStartMenuSequence(void) {
 				optionArg = 0;
 				switch (ShowLanguageSelectScreen()) {
 					case 2:
-						D_800313D0_31FD0 = 2;
+						languageIndex = 2;
 						currentFrontendState = FE_STATE_INTRO_MOVIE;
 						break;
 					case 0:
 					case 3:
-						D_800313D0_31FD0 = 0;
+						languageIndex = 0;
 						currentFrontendState = FE_STATE_INTRO_MOVIE;
 						break;
 					case 4:
-						D_800313D0_31FD0 = 1;
+						languageIndex = 1;
 						currentFrontendState = FE_STATE_INTRO_MOVIE;
 						break;
 				}
@@ -4224,7 +4224,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 		drawText("%C", 0xFF, 0, 0);
 		drawText("%a", 0xFF);
 
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 		case 0:
 		default:
 			drawText("%@TOP SCORES", 0x80, 0);
@@ -4261,7 +4261,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 				drawText("%a", (s32)(255.0f - (((f32)t / 300.0f) * 255.0f)));
 			}
 
-			drawText("%@%s", 0x80, 2, D_80031538_32138[4 - i]);
+			drawText("%@%s", 0x80, 2, levelNumberStrings[4 - i]);
 
 			if (fade >= 0x10) {
 				if (i == 4) {
@@ -4284,7 +4284,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 			entry = &D_80047FB8[4 - i];
 			drawText("%X", t);
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				drawText("%@Score:", -0x10, 4);
@@ -4304,7 +4304,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 
 			drawText("%X", t);
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				drawText("%@Humans killed:", -0x10, 5);
@@ -4335,7 +4335,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 
 			drawText("%X", t);
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				drawText("%@Time:", -0x10, 6);
@@ -4988,7 +4988,7 @@ void ShowIntroTextCrawl(void) {
 	lineOffsets[0] = 0;
 	lineCount = 1;
 
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 0:
 	default:
 		for (currentLine = 0; currentLine < 0x400U; currentLine++) {
@@ -5060,7 +5060,7 @@ void ShowIntroTextCrawl(void) {
 				}
 			}
 			if (((0xC - startIndex) + currentLine) < 9) {
-				switch (D_800313D0_31FD0) {
+				switch (languageIndex) {
 				case 0:
 				default:
 					lineText = &D_800933A0_63850[lineOffsets[currentLine - 1]];
@@ -5244,7 +5244,7 @@ void ShowMissionSuccessScreen(void) {
 		SetTextFadeInAlpha(0x19, fadeTimer);
 		SetRainbowTextColor();
 
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 			case 0:
 			default:
 #ifdef VERSION_EU

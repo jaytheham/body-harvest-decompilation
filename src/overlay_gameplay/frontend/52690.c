@@ -311,7 +311,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		if (spD0 != 0) {
 			spD8 = varV0;
 			ClearTextBuffer();
-			varV0_3 = D_800313D0_31FD0;
+			varV0_3 = languageIndex;
 
 			switch (varV0_3) {
 				case 0:
@@ -319,21 +319,21 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 					drawText("%@Primary objective complete.", 0x80, 2);
 					drawText("%@Co-ordinates for next", 0x80, 3);
 					drawText("%@objective selected:", 0x80, 4);
-					varV0_3 = D_800313D0_31FD0;
+					varV0_3 = languageIndex;
 					break;
 				case 1:
 					drawText("%C", 0x50, 0, 0);
 					drawText("%@Objectif principal atteint.", 0x80, 2);
 					drawText("%@Co-ordonn\351e selectionn\351e pour", 0x80, 3);
 					drawText("%@le prochain objectif:", 0x80, 4);
-					varV0_3 = D_800313D0_31FD0;
+					varV0_3 = languageIndex;
 					break;
 				case 2:
 					drawText("%C", 0x50, 0, 0);
 					drawText("%@Prim\344rziel erf\374llt.", 0x80, 2);
 					drawText("%@Koordinaten f\374r n\344chstes", 0x80, 3);
 					drawText("%@Ziel gew\344hlt:", 0x80, 4);
-					varV0_3 = D_800313D0_31FD0;
+					varV0_3 = languageIndex;
 					break;
 			}
 
@@ -4408,13 +4408,13 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 4:
-			if (D_800313D0_31FD0 != 2) {
+			if (languageIndex != 2) {
 				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 9, D_800AA998[arg0].unkE, 0xFA, 0x55, 1, 0, 0xDC, 1);
 			}
 			break;
 
 		case 5:
-			if (D_800313D0_31FD0 != 2) {
+			if (languageIndex != 2) {
 				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 7, D_800AA998[arg0].unkE, 0x8C, 0x73, 0, 0xA, 0xDC, 0);
 			}
 			break;

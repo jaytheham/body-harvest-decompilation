@@ -248,7 +248,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					break;
 				case 5:
 					arg = entry->unk5;
-					if ((D_800313D0_31FD0 == 2) && (arg == 0x13)) {
+					if ((languageIndex == 2) && (arg == 0x13)) {
 						break;
 					}
 					dst = &D_800D7A1C[arg];
@@ -263,7 +263,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					break;
 				case 6:
 					arg = entry->unk5;
-					if ((D_800313D0_31FD0 == 2) && (arg == 0x13)) {
+					if ((languageIndex == 2) && (arg == 0x13)) {
 						break;
 					}
 					dst = &D_800D7A1C[arg];
@@ -1465,7 +1465,7 @@ void func_80081290_51740(void) {
 
 	sp84 = D_800949C8_64E78;
 
-	if (D_800313D0_31FD0 == 2) {
+	if (languageIndex == 2) {
 		return;
 	}
 

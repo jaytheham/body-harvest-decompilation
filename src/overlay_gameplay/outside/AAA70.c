@@ -1171,7 +1171,7 @@ void func_8009F130_AE0E0(void) {
 	} else {
 		if (D_8013D734_14C6E4 != (selected | 0)) {
 			D_8013D734_14C6E4 = selected;
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				func_8001A54C_1B14C((u8 *) D_8013D67C_14C62C[D_8013D734_14C6E4_Text0]); alpha = D_8014ED56;

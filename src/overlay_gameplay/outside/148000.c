@@ -604,80 +604,80 @@ void func_8013B054_14A004(void) {
 		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}
 
-	if (D_800313D0_31FD0 == 0) {
+	if (languageIndex == 0) {
 		return;
 	}
 
 	switch (D_801601D8) {
 		case 0x19:
 			D_801601D8 = 0xD8;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x1A:
 			D_801601D8 = 0xD9;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x1B:
 			D_801601D8 = 0xDA;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x2C:
 			D_801601D8 = 0xDF;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x67:
 			D_801601D8 = 0xDE;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x63:
 			D_801601D8 = 0xDD;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x1C:
 			D_801601D8 = 0xDB;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x41:
 			D_801601D8 = 0xDC;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x76:
 			D_801601D8 = 0xE0;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x73:
 			D_801601D8 = 0xE1;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x72:
 			D_801601D8 = 0xE2;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;
 		case 0x74:
 			D_801601D8 = 0xE3;
-			if (D_800313D0_31FD0 == 2) {
+			if (languageIndex == 2) {
 				D_801601D8 += 0xC;
 			}
 			return;

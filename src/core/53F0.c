@@ -24,7 +24,7 @@ BitFlags64 D_8004DC48;
 Flags2x32 D_8004DC50;
 u8 weaponSlots[7];
 
-s16 D_800313D0_31FD0 = 0;    // Language
+s16 languageIndex = 0;    // Language (US D_800313D0_31FD0) (src: GUESS, high)
 s32 viRetraceCount = 0;
 s16 D_800313D8 = 0;
 s16 D_800313DC = 0;
@@ -353,7 +353,7 @@ Vp D_800314D0_320D0[] = {
 	640, 320, 511, 0, 640, 480, 511, 0
 };
 
-u8 *D_800314F0_320F0[] = {
+u8 *levelNamesEnglish[] = { // (US D_800314F0_320F0) (src: GUESS, high)
 	(u8 *)"Frontend",
 	(u8 *)"Greece",
 	(u8 *)"Java",
@@ -362,7 +362,7 @@ u8 *D_800314F0_320F0[] = {
 	(u8 *)"Comet",
 };
 
-u8 *D_80031508_32108[] = {
+u8 *levelNamesFrench[] = { // (US D_80031508_32108) (src: GUESS, high)
 	(u8 *)"Frontend",
 	(u8 *)"Gr\350ce",
 	(u8 *)"Java",
@@ -371,7 +371,7 @@ u8 *D_80031508_32108[] = {
 	(u8 *)"Com\350te",
 };
 
-u8 *D_80031520_32120[] = {
+u8 *levelNamesGerman[] = { // (US D_80031520_32120) (src: GUESS, high)
 	(u8 *)"Frontend",
 	(u8 *)"Griechenland",
 	(u8 *)"Java",
@@ -380,7 +380,7 @@ u8 *D_80031520_32120[] = {
 	(u8 *)"Komet",
 };
 
-u8 *D_80031538_32138[] = {
+u8 *levelNumberStrings[] = { // (US D_80031538_32138) (src: GUESS, high)
 	(u8 *)"-1-",
 	(u8 *)"-2-",
 	(u8 *)"-3-",

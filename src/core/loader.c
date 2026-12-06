@@ -329,7 +329,7 @@ s32 func_800105F0_111F0(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, u8 arg4, s32
 
 	var_v0 = func_800101F0_10DF0((s32)sp28, var_a1, 4);
 
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	default:
 	case 0:
 		var_a1_2 = func_800101F0_10DF0((s32)arg5, func_800101F0_10DF0((s32)arg1, var_v0, 0x3800), 0x100) + 0x7200;
@@ -511,8 +511,8 @@ void loadLevelData(u8 arg0)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	osSyncPrintf("      SignStrings:  %d version                              ", D_800313D0_31FD0);
-	switch (D_800313D0_31FD0)
+	osSyncPrintf("      SignStrings:  %d version                              ", languageIndex);
+	switch (languageIndex)
 	{
 	default:
 
@@ -533,7 +533,7 @@ void loadLevelData(u8 arg0)
 
 	osSyncPrintf("should be %6d, %s\n", 0xC00, (unpackedSize == 0xC00) ? okMessage : errorMessage);
 	osSyncPrintf("    signs_dialogue_offsets:    ");
-	switch (D_800313D0_31FD0)
+	switch (languageIndex)
 	{
 	default:
 
@@ -556,7 +556,7 @@ void loadLevelData(u8 arg0)
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("    commsMessages:                                ");
-	switch (D_800313D0_31FD0)
+	switch (languageIndex)
 	{
 	default:
 
@@ -577,7 +577,7 @@ void loadLevelData(u8 arg0)
 
 	osSyncPrintf("should be %6d, %s\n", 0x1800, (unpackedSize == 0x1800) ? okMessage : errorMessage);
 	osSyncPrintf("    comms_dialogue_offsets:    ");
-	switch (D_800313D0_31FD0)
+	switch (languageIndex)
 	{
 	default:
 
