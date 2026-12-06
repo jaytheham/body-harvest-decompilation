@@ -77,7 +77,7 @@ void func_802E4918_328A68(u8 arg0);
 void func_802E4ACC_328C1C(u8 arg0);
 void func_802E4CB4_328E04(u8 arg0);
 
-void func_802D4F4C_31909C(void);
+void CreateAlienEffects(void);
 void func_802D58BC_319A0C(void);
 void func_802D59BC_319B0C(void);
 void func_802D5C40_319D90(void);

@@ -2747,7 +2747,8 @@ void func_800B9954_C8904(u8 arg0) {
 }
 
 /* Spawn a particle/effect (light ring) at a position with color, radius, and duration */
-void func_800B99A8_C8958(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4, s16 arg5, s16 arg6, u16 arg7) {
+// US func_800B99A8_C8958 (src: GUESS, high)
+void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4, s16 arg5, s16 arg6, u16 arg7) {
 	u8 i;
 
 	if (D_8013DAE0_14CA90 == 0xF) {
@@ -2831,11 +2832,11 @@ void func_800B9C28_C8BD8(void) {
 	pos.x = D_80052B34->posnX;
 	pos.z = D_80052B34->posnZ;
 
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color2.r, 65, 7, 30);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color3.r, 65, 7, 45);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color4.r, 65, 7, 60);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color2.r, 65, 7, 30);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color3.r, 65, 7, 45);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color4.r, 65, 7, 60);
 }
 
 // US 800B9DB8_C8D68 - Draw the visible ground tile grid: 5×5 macro-tiles centered on the player
@@ -4257,7 +4258,7 @@ void func_800BDDCC_CCD7C(void) {
 			color.r = (func_800038E0_44E0() / 512) + 0x7F;
 			color.g = (func_800038E0_44E0() / 512) + 0x7F;
 			color.b = (func_800038E0_44E0() / 512) + 0x7F;
-			func_800B99A8_C8958(&position, 0x1E, 0x1F4, 0xFF, &color.r, 0x50, 0xA, 0);
+			CreateLandRingEffect(&position, 0x1E, 0x1F4, 0xFF, &color.r, 0x50, 0xA, 0);
 			value = D_80052A8C;
 		}
 

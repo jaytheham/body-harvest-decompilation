@@ -1525,7 +1525,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 					effectColor[0] = 0xC8;
 					effectColor[1] = 0xC8;
 					effectColor[2] = 0xC8;
-					func_800B99A8_C8958(&effectPosition, 0x25, 0xD3, 0x84, effectColor, 0x34, 7, 0);
+					CreateLandRingEffect(&effectPosition, 0x25, 0xD3, 0x84, effectColor, 0x34, 7, 0);
 				}
 				arg0->incX = 0.0f;
 				arg0->incY = 0.0f;
@@ -1595,7 +1595,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				effectColor[0] = 0xC8;
 				effectColor[1] = 0xC8;
 				effectColor[2] = 0xC8;
-				func_800B99A8_C8958(&effectPosition, 0x25, 0xD3, 0x84, effectColor, 0x34, 7, 0);
+				CreateLandRingEffect(&effectPosition, 0x25, 0xD3, 0x84, effectColor, 0x34, 7, 0);
 
 			}
 			arg0->incX = 0.0f;

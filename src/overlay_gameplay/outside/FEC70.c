@@ -726,7 +726,7 @@ s32 func_800F1134_1000E4(void) {
 			color[0] = 0xFA;
 			color[1] = 0x64;
 			color[2] = 0x14;
-			func_800B99A8_C8958(&particlePosition.xy, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
+			CreateLandRingEffect(&particlePosition.xy, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
 		}
 		if (D_80157F8E == 0x30) {
 			func_800DF9C8_EE978(focusX, y, focusZ, 0x190, 0, &palette);

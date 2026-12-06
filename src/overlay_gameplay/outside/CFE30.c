@@ -3971,7 +3971,7 @@ void func_800CC090_DB040(void) {
 			groundPosition.x = strip->x;
 			groundPosition.z = strip->z;
 			if (strip->phase == 5) {
-				func_800B99A8_C8958(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.r, 80, 20, 0);
+				CreateLandRingEffect(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.r, 80, 20, 0);
 			}
 
 			index = effectUnits[index].unk4;

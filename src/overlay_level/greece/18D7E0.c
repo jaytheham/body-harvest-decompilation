@@ -1735,7 +1735,7 @@ void func_802D84A0_190FB0(u8 arg0) {
 // AI - Alien patrol wander AI
 void func_802D852C_19103C(u8 arg0) {
 	AlienInstance *alien;
-	func_80091470_A0420(arg0);
+	DroneHunterStopTargetingBuilding(arg0);
 	alien = &alienInstances[arg0];
 	if (!(alien->flags & ALIEN_FLAG_UNKF)) {
 		func_8009170C_A06BC(arg0);

@@ -1418,7 +1418,7 @@ void func_802D65BC_255CFC(u8 arg0)
 {
 	s32 pad;
 	s32 flags;
-	func_80091470_A0420(arg0);
+	DroneHunterStopTargetingBuilding(arg0);
 	flags = alienInstances[arg0].flags;
 	if (!(flags & 0x4000))
 	{
@@ -2939,7 +2939,7 @@ void func_802DAEDC_25A61C(u8 arg0) {
 		if (((u32)D_80052A8C % (u32)(((alienInstances[arg0].hitPoints * 15) / alienTypes[sp8C].unk3A) + 8)) == 0) {
 			position.x = alienInstances[arg0].posnX;
 			position.z = alienInstances[arg0].posnZ;
-			func_800B99A8_C8958(&position, 0, 0xC8, 0xFF, (u8 *)&sp78, 0x96, 0xA, 0);
+			CreateLandRingEffect(&position, 0, 0xC8, 0xFF, (u8 *)&sp78, 0x96, 0xA, 0);
 			alienInstances[arg0].unk1E = 0;
 			func_80137468_146418(arg0, 0x13F);
 		} else {

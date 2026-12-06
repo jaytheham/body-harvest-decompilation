@@ -30,7 +30,7 @@
 s32 D_802E4E80_328FD0 = 0;
 
 void (*D_802E4E84_328FD4[21])(void) = {
-	func_802D4F4C_31909C, func_80076820_857D0, func_802D5F24_31A074, func_802D60B8_31A208,
+	CreateAlienEffects, func_80076820_857D0, func_802D5F24_31A074, func_802D60B8_31A208,
 	func_802D624C_31A39C, func_802D63E0_31A530, func_802D6428_31A578, func_802D6458_31A5A8,
 	func_802D6558_31A6A8, func_80076820_857D0, func_802D5C40_319D90, func_802D5C98_319DE8,
 	func_802D5CF0_319E40, func_802D5D48_319E98, func_802D5DA0_319EF0, func_802D657C_31A6CC,
@@ -945,7 +945,8 @@ void func_802D4EE4_319034(s16 arg0) {
 	}
 }
 
-void func_802D4F4C_31909C(void) {
+// US func_802D4F4C_31909C (src: GUESS, medium)
+void CreateAlienEffects(void) {
 
 	osSyncPrintf("create alien effects\n");
 	if (func_8000726C_7E6C(0x2D) == 0) {
@@ -1589,7 +1590,7 @@ s32 func_802D67A8_31A8F8(void) {
 			color[0] = 0xFA;
 			color[1] = 0x64;
 			color[2] = 0x14;
-			func_800B99A8_C8958((Vec2_S16 *)position, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
+			CreateLandRingEffect((Vec2_S16 *)position, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
 		}
 		if (D_80157F8E == 0x30) {
 			func_800DF9C8_EE978(x, y, z, 0x190, 0, &palette);
@@ -1618,7 +1619,7 @@ s32 func_802D67A8_31A8F8(void) {
 			color[0] = 0xFA;
 			color[1] = 0x64;
 			color[2] = 0x14;
-			func_800B99A8_C8958((Vec2_S16 *)position, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
+			CreateLandRingEffect((Vec2_S16 *)position, 0x1E, 0x1F4, 0xFF, color, 0x50, 0xA, 0);
 			func_800E35E0_F2590(0xFF);
 		}
 		if (D_80157F8E++ > 0) {

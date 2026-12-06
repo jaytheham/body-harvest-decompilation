@@ -4203,7 +4203,7 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 	if ((D_80052A8C % 35U) == 0) {
 		position.x = arg0->xCoord;
 		position.z = arg0->zCoord;
-		func_800B99A8_C8958(&position, 30, 500, 255, &color.r, 80, 10, 0);
+		CreateLandRingEffect(&position, 30, 500, 255, &color.r, 80, 10, 0);
 	}
 
 	if (gameplayMode == GAMEPLAY_MODE_NORMAL) {

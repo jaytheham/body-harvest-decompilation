@@ -833,7 +833,7 @@ void func_800A7C6C_B6C1C(void) {
 
 					position.x = beaconTable[currentLevel - 1][i].x << 8;
 					position.z = beaconTable[currentLevel - 1][i].z << 8;
-					func_800B99A8_C8958(&position, 0x1E, 0x1F4, 0xFF, &spA4.r, 0x50, 0xA, 0);
+					CreateLandRingEffect(&position, 0x1E, 0x1F4, 0xFF, &spA4.r, 0x50, 0xA, 0);
 					beaconTable[currentLevel - 1][i].state = 0xA;
 					beaconTable[currentLevel - 1][i].timer = 5;
 				}

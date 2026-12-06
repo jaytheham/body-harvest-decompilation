@@ -2248,7 +2248,8 @@ void func_80091220_A01D0(u8 arg0)
 }
 
 // AI - Building targeting / Drone Hunter AI
-void func_80091470_A0420(u8 arg0)
+// US func_80091470_A0420 (src: GUESS, medium)
+void DroneHunterStopTargetingBuilding(u8 arg0)
 {
 	u8 parentIdx;
 	u8 found;
@@ -2431,7 +2432,7 @@ s32 func_800919C0_A0970(u8 arg0, u8 arg1)
 		if (func_8009179C_A074C(arg0, 1) == 0)
 		{
 			func_8009170C_A06BC(arg0);
-			func_80091470_A0420(arg0);
+			DroneHunterStopTargetingBuilding(arg0);
 		}
 	}
 
@@ -3035,7 +3036,7 @@ void func_80093164_A2114(u8 arg0)
 	if (((func_8008E478_9D428(arg0) == 0) && (func_8008E30C_9D2BC(arg0, 0x80000000) == 0)) && (func_8008E3E8_9D398(arg0) == 0))
 	{
 		func_8009170C_A06BC(arg0);
-		func_80091470_A0420(arg0);
+		DroneHunterStopTargetingBuilding(arg0);
 		if (!(D_80052A8C & 0x3F))
 		{
 			s16 targetIdx = func_80082394_91344(alienInstances[arg0].posnX, alienInstances[arg0].posnZ, 3);
