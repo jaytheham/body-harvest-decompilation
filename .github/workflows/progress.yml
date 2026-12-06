@@ -9,6 +9,10 @@ on:
       - 'tools/progress.py'
       - 'tools/naming_report.py'
       - 'tools/naming_coverage/**'
+      - 'tools/data_report.py'
+      - 'tools/data_coverage/**'
+      - 'bh.us.yaml'
+      - 'bh.eu.yaml'
       - 'docs/index.html'
       - 'docs/*.html'
       - 'docs/*.js'
@@ -40,6 +44,15 @@ jobs:
 
       - name: Generate EU naming coverage data
         run: python3 tools/naming_report.py --version eu --output docs/naming.eu.json
+
+      - name: Install PyYAML for the data coverage report
+        run: python3 -m pip install pyyaml
+
+      - name: Generate data coverage data
+        run: python3 tools/data_report.py --output docs/data.json
+
+      - name: Generate EU data coverage data
+        run: python3 tools/data_report.py --version eu --output docs/data.eu.json
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

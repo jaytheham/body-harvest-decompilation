@@ -13,6 +13,7 @@ export const REGIONS = [
     cssClass: 'region-us',
     progressFile: 'progress.json',
     namingFile: 'naming.json',
+    dataFile: 'data.json',
   },
   {
     key: 'eu',
@@ -22,6 +23,7 @@ export const REGIONS = [
     cssClass: 'region-eu',
     progressFile: 'progress.eu.json',
     namingFile: 'naming.eu.json',
+    dataFile: 'data.eu.json',
   },
 ];
 

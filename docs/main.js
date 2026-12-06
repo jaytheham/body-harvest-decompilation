@@ -1,6 +1,7 @@
 import { renderHero, renderOverallBar, renderSegments, renderChartPanel, renderContributors } from './render.js';
 import { initHistoryChart } from './charts.js';
 import { loadNaming, renderNaming } from './naming.js';
+import { loadData, renderData, initDataHistoryChart } from './data.js';
 import { REGIONS, presentRegions } from './regions.js';
 import { initTabs } from './tabs.js';
 
@@ -62,17 +63,22 @@ function renderFooter(progress) {
 }
 
 async function load() {
-  // All four files load in parallel; every loader resolves to null on failure instead of rejecting.
-  const results = await Promise.all(REGIONS.flatMap((r) => [loadProgress(r.progressFile), loadNaming(r.namingFile)]));
+  // Every file loads in parallel; every loader resolves to null on failure instead of rejecting.
+  const results = await Promise.all(REGIONS.flatMap((r) => [
+    loadProgress(r.progressFile), loadNaming(r.namingFile), loadData(r.dataFile),
+  ]));
   const progress = {};
   const naming = {};
+  const dataCoverage = {};
   REGIONS.forEach((r, i) => {
-    progress[r.key] = results[i * 2];
-    naming[r.key] = results[i * 2 + 1];
+    progress[r.key] = results[i * 3];
+    naming[r.key] = results[i * 3 + 1];
+    dataCoverage[r.key] = results[i * 3 + 2];
   });
 
   const hasProgress = presentRegions(progress).length > 0;
   const hasNaming = presentRegions(naming).length > 0;
+  const hasData = presentRegions(dataCoverage).length > 0;
   const progressError = '<div class="error">Failed to load ' +
     REGIONS.map((r) => r.progressFile).join(' and ') + '.</div>';
 
@@ -82,14 +88,22 @@ async function load() {
   if (hasNaming) document.getElementById('panel-naming').innerHTML = renderNaming(naming);
   else document.getElementById('tab-naming').hidden = true;
 
+  if (hasData) document.getElementById('panel-data').innerHTML = renderData(dataCoverage);
+  else document.getElementById('tab-data').hidden = true;
+
   document.getElementById('loading').remove();
 
-  // The chart is drawn the first time Overview is visible: Chart.js sizes a hidden canvas to zero.
+  // Each chart is drawn the first time its tab is visible: Chart.js sizes a hidden canvas to zero.
   let chartDrawn = !hasProgress;
+  let dataChartDrawn = !hasData;
   initTabs(document.querySelector('[role="tablist"]'), (name) => {
     if (name === 'overview' && !chartDrawn) {
       chartDrawn = true;
       initHistoryChart(progress);
+    }
+    if (name === 'data' && !dataChartDrawn) {
+      dataChartDrawn = true;
+      initDataHistoryChart(dataCoverage);
     }
   });
 }
