@@ -620,11 +620,22 @@ segments:
     subsegments:
       - [0x1E6AF0, .data, overlay_level/greece/signposts]
 
+  - name: overlay_level_greece_strings
+    type: code
+    start: 0x1E6B50
+    vram: 0x802583C0
+    vram_symbol: D_80258390
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x1E6B50, .data, overlay_level/greece/sign_strings]
+      - [0x1E9250, .data, overlay_level/greece/comms_strings]
+
   - name: overlay_level_greece_data_tail
     type: bin
-    start: 0x1E6B50
+    start: 0x1EDD50
     subsegments:
-      - [0x1E6B50, bin]
+      - [0x1EDD50, bin]
 
   - name: overlay_level_greece_doors
     type: code
@@ -709,11 +720,22 @@ segments:
     subsegments:
       - [0x24D520, .data, overlay_level/java/signposts]
 
+  - name: overlay_level_java_strings
+    type: code
+    start: 0x24D580
+    vram: 0x802583C0
+    vram_symbol: D_80258390
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x24D580, .data, overlay_level/java/sign_strings]
+      - [0x24FC80, .data, overlay_level/java/comms_strings]
+
   - name: overlay_level_java_data_tail
     type: bin
-    start: 0x24D580
+    start: 0x254780
     subsegments:
-      - [0x24D580, bin]
+      - [0x254780, bin]
 
   - name: overlay_level_java_doors
     type: code
@@ -798,11 +820,22 @@ segments:
     subsegments:
       - [0x2B0210, .data, overlay_level/america/signposts]
 
+  - name: overlay_level_america_strings
+    type: code
+    start: 0x2B0270
+    vram: 0x802583C0
+    vram_symbol: D_80258390
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x2B0270, .data, overlay_level/america/sign_strings]
+      - [0x2B2970, .data, overlay_level/america/comms_strings]
+
   - name: overlay_level_america_data_tail
     type: bin
-    start: 0x2B0270
+    start: 0x2B7470
     subsegments:
-      - [0x2B0270, bin]
+      - [0x2B7470, bin]
 
   - name: overlay_level_america_doors
     type: code
@@ -887,11 +920,22 @@ segments:
     subsegments:
       - [0x311F30, .data, overlay_level/siberia/signposts]
 
+  - name: overlay_level_siberia_strings
+    type: code
+    start: 0x311F90
+    vram: 0x802583C0
+    vram_symbol: D_80258390
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x311F90, .data, overlay_level/siberia/sign_strings]
+      - [0x314690, .data, overlay_level/siberia/comms_strings]
+
   - name: overlay_level_siberia_data_tail
     type: bin
-    start: 0x311F90
+    start: 0x319190
     subsegments:
-      - [0x311F90, bin]
+      - [0x319190, bin]
 
   - name: overlay_level_siberia_doors
     type: code
@@ -974,11 +1018,22 @@ segments:
     subsegments:
       - [0x36F8D0, .data, overlay_level/comet/signposts]
 
+  - name: overlay_level_comet_strings
+    type: code
+    start: 0x36F930
+    vram: 0x802583C0
+    vram_symbol: D_80258390
+    exclusive_ram_id: level_strings
+    overlay: true
+    subsegments:
+      - [0x36F930, .data, overlay_level/comet/sign_strings]
+      - [0x372030, .data, overlay_level/comet/comms_strings]
+
   - name: overlay_level_comet_data_tail
     type: bin
-    start: 0x36F930
+    start: 0x376B30
     subsegments:
-      - [0x36F930, bin]
+      - [0x376B30, bin]
 
   - name: overlay_level_comet_doors
     type: code

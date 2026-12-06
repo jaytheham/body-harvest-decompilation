@@ -15,6 +15,16 @@ overlay_level/java/signposts.c
 overlay_level/america/signposts.c
 overlay_level/siberia/signposts.c
 overlay_level/comet/signposts.c
+overlay_level/greece/sign_strings.c
+overlay_level/greece/comms_strings.c
+overlay_level/java/sign_strings.c
+overlay_level/java/comms_strings.c
+overlay_level/america/sign_strings.c
+overlay_level/america/comms_strings.c
+overlay_level/siberia/sign_strings.c
+overlay_level/siberia/comms_strings.c
+overlay_level/comet/sign_strings.c
+overlay_level/comet/comms_strings.c
 overlay_level/java/doors.c
 overlay_level/java/bc_points.c
 overlay_level/america/doors.c
