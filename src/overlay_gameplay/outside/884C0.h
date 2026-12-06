@@ -156,7 +156,7 @@ void func_8008030C_8F2BC(u8 arg0);
 s32 func_80083060_92010(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
 extern u32 D_8013C2E0_14B290[];
-extern u32 D_8013C3F4_14B3A4[];
+extern Unk8014DD50 D_8013C3F4_14B3A4[];
 extern u32 D_8013C544_14B4F4[];
 extern u8 D_5041680[];
 extern u8 D_5041880[];
