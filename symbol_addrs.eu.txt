@@ -1231,7 +1231,7 @@ func_802E0D48_2C3178 = 0x802E0D88; // type:func rom:0x2C3CD8
 // overlay_gameplay_inside (shared from src): NTSC function names at their PAL addresses (the PAL overlay is 0x30 after the NTSC one in memory).
 func_800705E0_1586A0 = 0x80070610; // type:func rom:0x159200
 func_80071F08_159FC8 = 0x80071F38; // type:func rom:0x15AB28
-inSetUpCollMap = 0x80072330; // type:func rom:0x15AF20
+SetUpCollMap = 0x80072330; // type:func rom:0x15AF20
 func_80072E88_15AF48 = 0x80072EB8; // type:func rom:0x15BAA8
 func_80073A50_15BB10 = 0x80073A80; // type:func rom:0x15C670
 DrawOrCullRoomTile = 0x8007456C; // type:func rom:0x15D15C

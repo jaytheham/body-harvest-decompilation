@@ -6674,7 +6674,7 @@ void func_80071F08_159FC8(void) {
 	func_80082AA0_16AB60();
 	func_8007FBD0_167C90();
 	InitInteriorPlayer();
-	inSetUpCollMap();
+	SetUpCollMap();
 	if (interiorStateFlags & 0x200) {
 		s32 value;
 
@@ -6729,7 +6729,7 @@ void func_80071F08_159FC8(void) {
 
 // AI - Processes tile map to set up wall/collision boundaries
 // US func_80072300_15A3C0 (src: EXE, high)
-void inSetUpCollMap(void)
+void SetUpCollMap(void)
 {
 	s32 x;
 	s32 y;
@@ -10261,7 +10261,7 @@ void func_8007AE40_162F00(void)
 
 // AI - Handles room exit or triggers building exit logic
 // US func_8007B124_1631E4 (src: EXE, high)
-void inSearchObject(s32 arg0) {
+void SearchObject(s32 arg0) {
 	if (D_800E66A8[D_800E662C].typeIndex == 0x1F && !(interiorStateFlags & 0x10000)) {
 		interiorStateFlags |= 8;
 		D_800E65D8 = 1;
