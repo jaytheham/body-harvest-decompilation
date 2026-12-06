@@ -101,7 +101,7 @@ void func_80004918_5518(void)
 void func_80004948_5548(void) {
 	u16 temp_v0;
 
-	temp_v0 = (&D_80047748)[D_802CA8D0];
+	temp_v0 = (&D_80047748)[skyBackDrop];
 	D_80047740.unk0 = (s8) ((s32) (temp_v0 & 0xF800) >> 8);
 	D_80047740.unk1 = (s8) ((s32) (temp_v0 & 0x7C0) >> 3);
 	D_80047740.unk2 = (s8) ((temp_v0 & 0x3E) * 4);
@@ -127,9 +127,9 @@ void func_80004A38_5638(u8 arg0, s8 *arg1, s8 *arg2, s8 *arg3) {
 		*arg3 = 0xA;
 		return;
 	}
-	*arg1 = (s8) ((s32) (((u16 *)&D_802D48D0)[arg0] & 0xF800) >> 0xB);
-	*arg2 = (s8) ((s32) (((u16 *)&D_802D48D0)[arg0] & 0x7C0) >> 6);
-	*arg3 = (s8) ((s32) (((u16 *)&D_802D48D0)[arg0] & 0x3E) >> 1);
+	*arg1 = (s8) ((s32) (((u16 *)&skyBackDropCMAP)[arg0] & 0xF800) >> 0xB);
+	*arg2 = (s8) ((s32) (((u16 *)&skyBackDropCMAP)[arg0] & 0x7C0) >> 6);
+	*arg3 = (s8) ((s32) (((u16 *)&skyBackDropCMAP)[arg0] & 0x3E) >> 1);
 }
 
 void func_80004AEC_56EC(void)
@@ -155,7 +155,7 @@ void func_80004AEC_56EC(void)
 	{
 		for (i = 0; i < 0x100; i++)
 		{
-			temp_v1 = ((u16 *) (&D_802D48D0))[i];
+			temp_v1 = ((u16 *) (&skyBackDropCMAP))[i];
 			((u16 *) (&D_802D4AD0))[i] = temp_v1;
 			((u16 *) (&D_80047748))[i] = temp_v1;
 		}
@@ -689,8 +689,8 @@ void func_800069FC_75FC(void)
 		{
 		}
 	}
-	func_80005C5C_685C(&D_802CA8D0, 2, 1, 8, sp44, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, &D_80047748);
-	func_80005C5C_685C(&D_802CA8D0, 2, 1, 8, sp44 - 0x280, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, NULL);
+	func_80005C5C_685C(&skyBackDrop, 2, 1, 8, sp44, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, &D_80047748);
+	func_80005C5C_685C(&skyBackDrop, 2, 1, 8, sp44 - 0x280, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, NULL);
 }
 
 void func_80006C4C_784C(void) {

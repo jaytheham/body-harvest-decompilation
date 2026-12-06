@@ -3,7 +3,7 @@
 
 // The Comet sign texts, one block per language: the text, then a table of u16
 // offsets to the start of each message. The loader copies the chosen language's text and offsets to
-// D_80258390 and D_80258F90 (loader.c, "SignStrings").
+// signStrings and signsDialogueOffsets (loader.c, "SignStrings").
 // ';' ends a line; '@', '&', '%' and '^' are in-game markup.
 
 char cometSignTextEnglish[0xC00] = // new (src: EXE, high)

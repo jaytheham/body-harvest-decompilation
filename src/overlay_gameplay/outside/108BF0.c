@@ -1203,7 +1203,7 @@ void func_800FCA5C_10BA0C(void) {
 	scale = 0.01;
 	for (i = 128; i--;) {
 		vehicle = &vehicleInstances[i];
-		spawn = &D_80259490[i];
+		spawn = &vehicleStartInfos[i];
 		spawnValue = spawn->unk6;
 		type = &vehicleTypes[(u8)spawnValue & 0xFF];
 		vehicle->typeIndex = (u8)(spawnValue + type->unk14 * 0);
@@ -1464,7 +1464,7 @@ void func_800FD858_10C808(s16 arg0) {
 	vehicle = &vehicleInstances[arg0];
 	vehicle->flags |= (0x8000 | VEHICLE_FLAG_NEEDS_COLLISION);
 	func_800FAD10_109CC0();
-	spawnData = &D_80259490[arg0];
+	spawnData = &vehicleStartInfos[arg0];
 	vehicle->hitPoints = vehicleTypes[vehicle->typeIndex].hitPoints;
 	func_800FB44C_10A3FC(vehicle, (spawnData->unk0 << 8) + 0x80);
 	func_800FB484_10A434(vehicle, (spawnData->unk2 << 8) + 0x80);
@@ -7716,7 +7716,7 @@ s32 func_80110FB4_11FF64(VehicleInstance *arg0, s32 arg1) {
 
 		if ((building->statusFlags & 1) && !(building->statusFlags & 0x20000)) {
 			buildingType = &buildingTypes[building->buildingType];
-			spawn = D_80052560;
+			spawn = bcPoints;
 			spawn = &spawn[buildingType->unk1A[2]];
 
 			j = buildingType->unk1A[3];
@@ -8091,7 +8091,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 		i = 127;
 		do {
 			vehicle = &vehicleInstances[i];
-			spawnData = &D_80259490[i];
+			spawnData = &vehicleStartInfos[i];
 			spawnX = ((spawnData->unk0 << 8) + 0x80);
 			spawnZ = ((spawnData->unk2 << 8) + 0x80);
 
@@ -8129,7 +8129,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 					quarterRange = radius >> 2;
 
 					if (func_80112A64_121A14(centerX, centerZ, vehicle->unk0, vehicle->unk4) < (quarterRange * quarterRange)) {
-						spawnData = &D_80259490[vehicle->unk46 & 0x3F];
+						spawnData = &vehicleStartInfos[vehicle->unk46 & 0x3F];
 						spawnX = ((spawnData->unk0 << 8) + 0x80);
 						spawnZ = ((spawnData->unk2 << 8) + 0x80);
 

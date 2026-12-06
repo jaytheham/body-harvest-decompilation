@@ -598,7 +598,7 @@ segments:
     subsegments:
       - [0x197AD0, bin]
 
-  # The same table as NTSC's overlay_level_greece_doors (shared C), copied to D_800522C0 when the level loads.
+  # The same table as NTSC's overlay_level_greece_doors (shared C), copied to doors when the level loads.
   # The same table as NTSC's overlay_level_greece_vehicle_types (shared C), copied to vehicleTypes when the level loads.
   # The same table as NTSC's overlay_level_greece_alien_types (shared C): only the pointers to code differ, and the linker supplies PAL's.
   - name: overlay_level_greece_alien_types
@@ -625,7 +625,7 @@ segments:
     type: code
     start: 0x1E6AF0
     vram: 0x80258360
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -635,7 +635,7 @@ segments:
     type: code
     start: 0x1E6B50
     vram: 0x802583C0
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -652,7 +652,7 @@ segments:
     type: code
     start: 0x1EDD90
     vram: 0x800522F0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
@@ -662,7 +662,7 @@ segments:
     type: code
     start: 0x1EE010
     vram: 0x80052590
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -735,7 +735,7 @@ segments:
     type: code
     start: 0x24D520
     vram: 0x80258360
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -745,7 +745,7 @@ segments:
     type: code
     start: 0x24D580
     vram: 0x802583C0
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -762,7 +762,7 @@ segments:
     type: code
     start: 0x2547C0
     vram: 0x800522F0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
@@ -772,7 +772,7 @@ segments:
     type: code
     start: 0x254A40
     vram: 0x80052590
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -845,7 +845,7 @@ segments:
     type: code
     start: 0x2B0210
     vram: 0x80258360
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -855,7 +855,7 @@ segments:
     type: code
     start: 0x2B0270
     vram: 0x802583C0
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -872,7 +872,7 @@ segments:
     type: code
     start: 0x2B74B0
     vram: 0x800522F0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
@@ -882,7 +882,7 @@ segments:
     type: code
     start: 0x2B7730
     vram: 0x80052590
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -955,7 +955,7 @@ segments:
     type: code
     start: 0x311F30
     vram: 0x80258360
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -965,7 +965,7 @@ segments:
     type: code
     start: 0x311F90
     vram: 0x802583C0
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -982,7 +982,7 @@ segments:
     type: code
     start: 0x3191D0
     vram: 0x800522F0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
@@ -992,7 +992,7 @@ segments:
     type: code
     start: 0x319450
     vram: 0x80052590
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -1063,7 +1063,7 @@ segments:
     type: code
     start: 0x36F8D0
     vram: 0x80258360
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -1073,7 +1073,7 @@ segments:
     type: code
     start: 0x36F930
     vram: 0x802583C0
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -1090,7 +1090,7 @@ segments:
     type: code
     start: 0x376B70
     vram: 0x800522F0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
@@ -1100,7 +1100,7 @@ segments:
     type: code
     start: 0x376DF0
     vram: 0x80052590
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:

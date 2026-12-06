@@ -266,9 +266,9 @@ Unk800522C0 *func_801164C4_125474(s16 arg0, s16 arg1) {
 
 	i = 0x20;
 	while (i--) {
-		if (D_800522C0[i].unk13 != 0 && D_800522C0[i].unkC == buildingInstances[arg0].buildingType) {
+		if (doors[i].unk13 != 0 && doors[i].unkC == buildingInstances[arg0].buildingType) {
 			if (arg1-- == 0) {
-				return &D_800522C0[i];
+				return &doors[i];
 			}
 		}
 	}
@@ -394,7 +394,7 @@ s32 func_801168E8_125898(s16 arg0, s16 arg1) {
 	count = 0;
 	i = 0x20;
 	while (i--) {
-		if (arg0 == D_800522C0[i].unkC) {
+		if (arg0 == doors[i].unkC) {
 			if (arg1 == count) {
 				return 1;
 			}
@@ -405,7 +405,7 @@ s32 func_801168E8_125898(s16 arg0, s16 arg1) {
 }
 
 // guess_initBuildingsDoors
-// AI - Initializes buildingTypes, buildingInstances, D_800522C0 and D_80052A7C via func_80116784_125734.
+// AI - Initializes buildingTypes, buildingInstances, doors and D_80052A7C via func_80116784_125734.
 /* ====================== .bss ====================== */
 
 s32 D_8015EB80;
@@ -434,15 +434,15 @@ void func_8011694C_1258FC(void) {
 	type = buildingTypes;
 	count = 0x20;
 	while (count--) {
-		if (D_800522C0[count].unk13 != 0) {
+		if (doors[count].unk13 != 0) {
 			scanValue = 0x1F;
 			do {
-				if (!((u32)type[scanValue].model != (u32)D_800522C0[count].unkC)) {
-					D_800522C0[count].unkC = scanValue;
+				if (!((u32)type[scanValue].model != (u32)doors[count].unkC)) {
+					doors[count].unkC = scanValue;
 				}
 			} while (scanValue--);
 		} else {
-			D_800522C0[count].unkC = 0x3E8;
+			doors[count].unkC = 0x3E8;
 		}
 	}
 
@@ -454,12 +454,12 @@ void func_8011694C_1258FC(void) {
 
 	count = 0x6E;
 	while (count--) {
-		if (((UnkBuildDoorMap *)D_80052560)[count].unkA != ((UnkBuildDoorMap *)D_80052560)[count].unk8) {
+		if (((UnkBuildDoorMap *)bcPoints)[count].unkA != ((UnkBuildDoorMap *)bcPoints)[count].unk8) {
 			scanValue = 0x1F;
 			do {
 				type = &buildingTypes[scanValue];
-				if (!(((UnkBuildDoorMap *)D_80052560)[count].unk0 != (s32)type->model)) {
-					((UnkBuildDoorMap *)D_80052560)[count].unk0 = scanValue;
+				if (!(((UnkBuildDoorMap *)bcPoints)[count].unk0 != (s32)type->model)) {
+					((UnkBuildDoorMap *)bcPoints)[count].unk0 = scanValue;
 					type->unk1A[3]++;
 					if (type->unk1A[2] == 0xFF) {
 						type->unk1A[2] = count;
@@ -467,7 +467,7 @@ void func_8011694C_1258FC(void) {
 				}
 			} while (scanValue--);
 		} else {
-			((UnkBuildDoorMap *)D_80052560)[count].unk0 = 0x3E8;
+			((UnkBuildDoorMap *)bcPoints)[count].unk0 = 0x3E8;
 		}
 	}
 
@@ -1355,8 +1355,8 @@ renderBuilding:
 				}
 
 				doorIndex = -1;
-				for (i = ARRAY_COUNT(D_800522C0); i--;) {
-					doorRef = &D_800522C0[i];
+				for (i = ARRAY_COUNT(doors); i--;) {
+					doorRef = &doors[i];
 					prop = &D_80148390_157340[doorRef->propIndex];
 					if (doorRef->unkC != building->buildingType) {
 						continue;
@@ -1578,9 +1578,9 @@ renderBuilding:
 				gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 				for (i = 0x6E; i--;) {
-					if (D_80052560[i].unk0 == building->buildingType) {
-						D_80159DC8 = D_80052560[i].unk4;
-						D_80159DCC = D_80052560[i].unk6;
+					if (bcPoints[i].unk0 == building->buildingType) {
+						D_80159DC8 = bcPoints[i].unk4;
+						D_80159DCC = bcPoints[i].unk6;
 					}
 				}
 			}

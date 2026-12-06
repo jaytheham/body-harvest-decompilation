@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-// The Siberia building collision points, copied to D_80052560 when the level loads (loader.c, "BCPoints:").
+// The Siberia building collision points, copied to bcPoints when the level loads (loader.c, "BCPoints:").
 // unk0 is a segmented address in the level's model bank.
 BuildingCollisionVolume siberiaBCPoints[0x6E] = { // new (src: EXE, high)
 	{ 0x0C0133B8, -294, -148, 0, 109 },

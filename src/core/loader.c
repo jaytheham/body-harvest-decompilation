@@ -406,27 +406,27 @@ void loadLevelData(u8 arg0)
 	var_s0 = GetLevelDataRomAddress(arg0);
 	osWritebackDCacheAll();
 	osSyncPrintf("         postData:");
-	var_s0 = func_80010420_11020(&D_801FEA30, var_s0);
+	var_s0 = func_80010420_11020(&postData, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x20000, (unpackedSize == 0x20000) ? okMessage : errorMessage);
 	osSyncPrintf("      texBlockMap:");
-	var_s0 = func_80010420_11020(&D_8021EA30, var_s0);
+	var_s0 = func_80010420_11020(&texBlockMap, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x1000, (unpackedSize == 0x1000) ? okMessage : errorMessage);
 	osSyncPrintf(" landscapeColours:");
-	var_s0 = func_80010420_11020(&D_80260700, var_s0);
+	var_s0 = func_80010420_11020(&landscapeColours, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x4000, (unpackedSize == 0x4000) ? okMessage : errorMessage);
 	osSyncPrintf(" landscapePalette:");
-	var_s0 = func_80010420_11020(&D_80264700, var_s0);
+	var_s0 = func_80010420_11020(&landscapePalette, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x400, (unpackedSize == 0x400) ? okMessage : errorMessage);
 	osSetThreadPri(0, 4);
 	osSyncPrintf("      treeStructs:");
-	var_s0 = func_80010420_11020(&D_8021FA30, var_s0);
+	var_s0 = func_80010420_11020(&treeStructs, var_s0);
 	osSyncPrintf("should be %6d, Free structs:%d\n", 0x2000, (((u32)(0x2000 - unpackedSize)) >> 5) - 1);
 	osSyncPrintf("            trees:");
-	var_s0 = func_80010420_11020(&D_80221A30, var_s0);
+	var_s0 = func_80010420_11020(&trees, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x1000, (unpackedSize == 0x1000) ? okMessage : errorMessage);
 	osWritebackDCacheAll();
 	osSyncPrintf("          treeGfx:                                ");
-	var_s0 = func_800101F0_10DF0(&D_80222A30, var_s0, 0x40);
+	var_s0 = func_800101F0_10DF0(&treeGfx, var_s0, 0x40);
 	osSyncPrintf("should be %6d, %s\n", 0x40, (unpackedSize == 0x40) ? okMessage : errorMessage);
 	osSyncPrintf(" WaterTableHeight:                                ");
 	var_s0 = func_800101F0_10DF0(&waterLevel, var_s0, 8);
@@ -443,18 +443,18 @@ void loadLevelData(u8 arg0)
 	var_s0 = func_800101F0_10DF0(&triggers, var_s0, 0xC00);
 	osSyncPrintf("should be %6d, %s\n", 0xC00, (unpackedSize == 0xD00) ? okMessage : errorMessage);
 	osSyncPrintf("      nextTrigger:                                ");
-	var_s0 = func_800101F0_10DF0(&D_80223778, var_s0, 8);
+	var_s0 = func_800101F0_10DF0(&nextTrigger, var_s0, 8);
 	osSyncPrintf("should be %6d, %s\n", 8, (unpackedSize == 8) ? okMessage : errorMessage);
 	osSyncPrintf("    levelWaveData:                                ");
 	var_s0 = func_800101F0_10DF0(&alienWaves, var_s0, 0xF00);
 	osSyncPrintf("should be %6d, %s\n", 0xF00, (unpackedSize == 0xF00) ? okMessage : errorMessage);
 	osSyncPrintf("VehicleStartInfos:                                ");
-	var_s0 = func_800101F0_10DF0(D_80259490, var_s0, 0x900);
+	var_s0 = func_800101F0_10DF0(vehicleStartInfos, var_s0, 0x900);
 	osSyncPrintf("should be %6d, %s\n", 0x900, (unpackedSize == 0x900) ? okMessage : errorMessage);
 	osSyncPrintf("         Missions:                                ");
-	var_s0 = func_800101F0_10DF0(&D_80224680, var_s0, 0x800);
+	var_s0 = func_800101F0_10DF0(&missions, var_s0, 0x800);
 	osSyncPrintf("should be %6d, %s, ", 0x800, (unpackedSize == 0x800) ? okMessage : errorMessage);
-	if (((D_80224680 == 0xA8) || (D_80224680 == 0x90)) || (D_80224680 == 0xB0))
+	if (((missions == 0xA8) || (missions == 0x90)) || (missions == 0xB0))
 	{
 		osSyncPrintf("data verified\n");
 	}
@@ -467,20 +467,20 @@ void loadLevelData(u8 arg0)
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("  terrainTextures:");
-	var_s0 = func_80010420_11020(&D_80224E80, var_s0);
+	var_s0 = func_80010420_11020(&terrainTextures, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x30000, (unpackedSize == 0x30000) ? okMessage : errorMessage);
 	osSyncPrintf("      terrainCMAP:");
-	var_s0 = func_80010420_11020(&D_80254E80, var_s0);
+	var_s0 = func_80010420_11020(&terrainCMAP, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x1800, (unpackedSize == 0x1800) ? okMessage : errorMessage);
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("      skyBackDrop:");
-	var_s0 = func_80010420_11020(&D_802CA8D0, var_s0);
+	var_s0 = func_80010420_11020(&skyBackDrop, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0xA000, (unpackedSize == 0xA000) ? okMessage : errorMessage);
 	osSyncPrintf("  skyBackDropCMAP:");
-	var_s0 = func_80010420_11020(&D_802D48D0, var_s0);
+	var_s0 = func_80010420_11020(&skyBackDropCMAP, var_s0);
 	osSyncPrintf("should be %6d, %s\n", 0x200, (unpackedSize == 0x200) ? okMessage : errorMessage);
 	if (var_s0 & 0xF)
 	{
@@ -505,7 +505,7 @@ void loadLevelData(u8 arg0)
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("     SignPostData:                                ");
-	var_s0 = func_800101F0_10DF0(&D_80258330, var_s0, 0x60);
+	var_s0 = func_800101F0_10DF0(&signposts, var_s0, 0x60);
 	osSyncPrintf("should be %6d, %s\n", 0x60, (unpackedSize == 0x60) ? okMessage : errorMessage);
 	if (var_s0 & 0xF)
 	{
@@ -517,17 +517,17 @@ void loadLevelData(u8 arg0)
 	default:
 
 	case 0:
-		var_s0 = func_800101F0_10DF0(&D_80258390, var_s0, 0xC00);
+		var_s0 = func_800101F0_10DF0(&signStrings, var_s0, 0xC00);
 		break;
 
 	case 1:
 		var_s0 += 0xD00;
-		var_s0 = func_800101F0_10DF0(&D_80258390, var_s0, 0xC00);
+		var_s0 = func_800101F0_10DF0(&signStrings, var_s0, 0xC00);
 		break;
 
 	case 2:
 		var_s0 += 0x1A00;
-		var_s0 = func_800101F0_10DF0(&D_80258390, var_s0, 0xC00);
+		var_s0 = func_800101F0_10DF0(&signStrings, var_s0, 0xC00);
 		break;
 	}
 
@@ -538,15 +538,15 @@ void loadLevelData(u8 arg0)
 	default:
 
 	case 0:
-		var_s0 = func_800101F0_10DF0(&D_80258F90, var_s0, 0x100) + 0x1A00;
+		var_s0 = func_800101F0_10DF0(&signsDialogueOffsets, var_s0, 0x100) + 0x1A00;
 		break;
 
 	case 1:
-		var_s0 = func_800101F0_10DF0(&D_80258F90, var_s0, 0x100) + 0xD00;
+		var_s0 = func_800101F0_10DF0(&signsDialogueOffsets, var_s0, 0x100) + 0xD00;
 		break;
 
 	case 2:
-		var_s0 = func_800101F0_10DF0(&D_80258F90, var_s0, 0x100);
+		var_s0 = func_800101F0_10DF0(&signsDialogueOffsets, var_s0, 0x100);
 		break;
 	}
 
@@ -561,17 +561,17 @@ void loadLevelData(u8 arg0)
 	default:
 
 	case 0:
-		var_s0 = func_800101F0_10DF0(D_8006AC10, var_s0, 0x1800);
+		var_s0 = func_800101F0_10DF0(commsMessages, var_s0, 0x1800);
 		break;
 
 	case 1:
 		var_s0 += 0x1900;
-		var_s0 = func_800101F0_10DF0(D_8006AC10, var_s0, 0x1800);
+		var_s0 = func_800101F0_10DF0(commsMessages, var_s0, 0x1800);
 		break;
 
 	case 2:
 		var_s0 += 0x3200;
-		var_s0 = func_800101F0_10DF0(D_8006AC10, var_s0, 0x1800);
+		var_s0 = func_800101F0_10DF0(commsMessages, var_s0, 0x1800);
 		break;
 	}
 
@@ -582,15 +582,15 @@ void loadLevelData(u8 arg0)
 	default:
 
 	case 0:
-		var_s0 = func_800101F0_10DF0(D_8006C450, var_s0, 0x100) + 0x3200;
+		var_s0 = func_800101F0_10DF0(commsDialogueOffsets, var_s0, 0x100) + 0x3200;
 		break;
 
 	case 1:
-		var_s0 = func_800101F0_10DF0(D_8006C450, var_s0, 0x100) + 0x1900;
+		var_s0 = func_800101F0_10DF0(commsDialogueOffsets, var_s0, 0x100) + 0x1900;
 		break;
 
 	case 2:
-		var_s0 = func_800101F0_10DF0(D_8006C450, var_s0, 0x100);
+		var_s0 = func_800101F0_10DF0(commsDialogueOffsets, var_s0, 0x100);
 		break;
 	}
 
@@ -600,27 +600,27 @@ void loadLevelData(u8 arg0)
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("commsSentenceInfo:                                ");
-	var_s0 = func_800101F0_10DF0(D_8006C410, var_s0, 0x40);
+	var_s0 = func_800101F0_10DF0(commsSentenceInfo, var_s0, 0x40);
 	osSyncPrintf("should be %6d, %s\n", 0x40, (unpackedSize == 0x40) ? okMessage : errorMessage);
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
 	osSyncPrintf("            Doors:                                ");
-	var_s0 = func_800101F0_10DF0(&D_800522C0, var_s0, 0x280);
+	var_s0 = func_800101F0_10DF0(&doors, var_s0, 0x280);
 	osSyncPrintf("should be %6d, %s\n", 0x280, (unpackedSize == 0x280) ? okMessage : errorMessage);
 	osSyncPrintf("         BCPoints:                                ");
-	func_800101F0_10DF0(&D_80052560, var_s0, 0x528);
+	func_800101F0_10DF0(&bcPoints, var_s0, 0x528);
 	osSyncPrintf("should be %6d, %s\n", 0x528, (unpackedSize == 0x528) ? okMessage : errorMessage);
 
 	for (row = 0; row != 0xFF; row++)
 	{
 		for (j = 0; j != 0xFF; j++)
 		{
-			new_var = D_801FEA30[row][j];
+			new_var = postData[row][j];
 			new_var ^= (j % 2) << 14;
 			new_var ^= (row % 2) << 13;
-			D_801FEA30[row][j] = new_var;
+			postData[row][j] = new_var;
 		}
 	}
 }

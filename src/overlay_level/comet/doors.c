@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-// The Comet doors, copied to D_800522C0 when the level loads (loader.c, "Doors:").
+// The Comet doors, copied to doors when the level loads (loader.c, "Doors:").
 // unkC is a segmented address in the level's model bank.
 Unk800522C0 cometDoors[0x20] = { // new (src: EXE, high)
 	{ 0, 0, 495, 2, 20, { 0x00, 0x00, 0x00 }, 0x0D007170, 0x00, 0xC8, 0x00, 0x01 },

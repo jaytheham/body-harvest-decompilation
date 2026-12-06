@@ -776,7 +776,7 @@ void func_8007562C_845DC(void)
 void ParseMissionFile(void) {
 	u8 *missionStart;
 
-	D_801494B8 = &D_80224680;
+	D_801494B8 = &missions;
 	missionStart = D_801494B8;
 
 	func_80074204_831B4();
@@ -1013,7 +1013,7 @@ void func_80075E50_84E00(void)
 	u8 val;
 	u32 bitmask[8];
 
-	stream = &D_80224680;
+	stream = &missions;
 	cmd = D_801497C8;
 	count = D_80149B30;
 	has83After82 = 0;
@@ -1066,7 +1066,7 @@ void func_80075E50_84E00(void)
 	{
 		D_8014D1B8[count] &= bitmask[count];
 	}
-	stream = &D_80224680;
+	stream = &missions;
 	count = 0x800;
 	while (count--)
 	{

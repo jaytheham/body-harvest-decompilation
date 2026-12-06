@@ -743,10 +743,10 @@ void func_802D4F1C_2B734C(void) {
 	D_800313F0_31FF0 = D_80047745 = 0x2E;
 	for (i = 0; i < 0x26; i++) {
 		func_80004A38_5638((u8)i, (s8 *)&sp35, (s8 *)&sp34, (s8 *)&sp33);
-		D_802E30A0[i] = D_802D48D0[i];
-		D_802D48D0[i] = (sp35 - 12) << 11;
-		D_802D48D0[i] += (sp34 - 3) << 6;
-		D_802D48D0[i] += (sp33 - 12) << 1;
+		D_802E30A0[i] = skyBackDropCMAP[i];
+		skyBackDropCMAP[i] = (sp35 - 12) << 11;
+		skyBackDropCMAP[i] += (sp34 - 3) << 6;
+		skyBackDropCMAP[i] += (sp33 - 12) << 1;
 	}
 	func_80004948_5548();
 	leoInitUnit_atten();
@@ -804,10 +804,10 @@ void func_802D5058_2B7488(void) {
 			r = (f32)r + redAdjustment;
 			g = (f32)g + greenAdjustment;
 			b = (f32)b + redAdjustment;
-			D_802D48D0[i] = r << 11;
-			D_802D48D0[i] += g << 6;
-			D_802D48D0[i] += b << 1;
-			D_802D4AD0[i] = D_802D48D0[i];
+			skyBackDropCMAP[i] = r << 11;
+			skyBackDropCMAP[i] += g << 6;
+			skyBackDropCMAP[i] += b << 1;
+			D_802D4AD0[i] = skyBackDropCMAP[i];
 		}
 		leoInitUnit_atten();
 		func_80004C34_5834();
@@ -886,7 +886,7 @@ void func_802D5980_2B7DB0(void)
 	}
 	else
 	{
-		src = (u16 *)(&D_802D48D0);
+		src = (u16 *)(&skyBackDropCMAP);
 		dst = (u16 *)(&D_802E30A0);
 		for (i = 0; i < 0x26; i++)
 		{

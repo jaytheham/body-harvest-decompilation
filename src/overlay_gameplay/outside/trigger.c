@@ -27,19 +27,19 @@ void func_800AE2C0_BD270(void) {
 		triggers[i].triggerType = 0;
 	}
 	D_8014F820 = 0;
-	D_80223778 = 0;
+	nextTrigger = 0;
 }
 
 s16 func_800AE300_BD2B0(Unk80222A78 *arg0) {
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x6D);
 	}
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		return -1;
 	}
-	triggers[D_80223778] = *arg0;
-	D_80223778 = D_80223778 + 1;
-	return (s16)(D_80223778 - 1);
+	triggers[nextTrigger] = *arg0;
+	nextTrigger = nextTrigger + 1;
+	return (s16)(nextTrigger - 1);
 }
 
 void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
@@ -54,10 +54,10 @@ void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 // US func_800AE454_BD404 (src: GUESS, high)
 // EU func_800AE484_BDF64
 s32 AddTrigger(Unk80222A78 *arg0) {
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x8F);
 	}
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		return -1;
 	}
 	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
@@ -65,9 +65,9 @@ s32 AddTrigger(Unk80222A78 *arg0) {
 		arg0->unk1 = (s8)(alienWaves[arg0->unk9].xPosition >> 8);
 		arg0->unk2 = (s8)(alienWaves[arg0->unk9].yPosition >> 8);
 	}
-	triggers[D_80223778] = *arg0;
-	D_80223778 = D_80223778 + 1;
-	return (s16)(D_80223778 - 1);
+	triggers[nextTrigger] = *arg0;
+	nextTrigger = nextTrigger + 1;
+	return (s16)(nextTrigger - 1);
 }
 
 // guess_initAlienWaves
@@ -111,7 +111,7 @@ void func_800AE6CC_BD67C(void)
 	u8 waveId1;
 	u8 waveId0;
 
-	for (i = 0; i < D_80223778; i++)
+	for (i = 0; i < nextTrigger; i++)
 	{
 		shouldRun = 0;
 		switch (triggers[i].triggerType)
@@ -220,10 +220,10 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 0:
-			D_80223778--;
-			if (D_80223778 > i)
+			nextTrigger--;
+			if (nextTrigger > i)
 			{
-				triggers[i] = triggers[D_80223778];
+				triggers[i] = triggers[nextTrigger];
 				i--;
 			}
 			break;
@@ -237,10 +237,10 @@ void func_800AE6CC_BD67C(void)
 		}
 		{
 			tmp = triggers[i];
-			D_80223778--;
-			if (D_80223778 > i)
+			nextTrigger--;
+			if (nextTrigger > i)
 			{
-				triggers[i] = triggers[D_80223778];
+				triggers[i] = triggers[nextTrigger];
 				i--;
 			}
 			if (tmp.unkC != NULL)
@@ -1026,7 +1026,7 @@ void func_800B0830_BF7E0(s32 arg0)
 	AlienWaveInstance *new_var;
 	s32 v0;
 	Unk80222A78 *a0;
-	v0 = D_80223778;
+	v0 = nextTrigger;
 	while (v0--)
 	{
 		a0 = &triggers[v0];
@@ -1042,7 +1042,7 @@ void func_800B0830_BF7E0(s32 arg0)
 
 void func_800B08DC_BF88C(s32 arg0)
 {
-	s32 v0 = D_80223778;
+	s32 v0 = nextTrigger;
 	Unk80222A78 *a0;
 	while (v0--)
 	{

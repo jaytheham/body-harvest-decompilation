@@ -3,7 +3,7 @@
 
 // The Greece comms texts, one block per language: the text, then a table of u16
 // offsets to the start of each message. The loader copies the chosen language's text and offsets to
-// D_8006AC10 and D_8006C450 (loader.c, "comms_dialogue").
+// commsMessages and commsDialogueOffsets (loader.c, "comms_dialogue").
 // ';' ends a line; '@', '&', '%' and '^' are in-game markup.
 
 #ifdef VERSION_EU

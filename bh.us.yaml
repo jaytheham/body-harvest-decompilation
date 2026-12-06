@@ -644,12 +644,12 @@ segments:
     subsegments:
       - [0x1E5660, .data, overlay_level/greece/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
-  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
   - name: overlay_level_greece_signposts
     type: code
     start: 0x1E5F90
     vram: 0x80258330
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -661,7 +661,7 @@ segments:
     type: code
     start: 0x1E5FF0
     vram: 0x80258390
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -672,25 +672,25 @@ segments:
     type: bin
     start: 0x1ED1F0
     subsegments:
-      - [0x1ED1F0, bin, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> D_8006C410, per-sentence portrait index table (see UpdateDialogue/func_800190D4_19CD4)
+      - [0x1ED1F0, bin, overlay_level/greece/comms_sentence_info] # 0x40 bytes -> commsSentenceInfo, per-sentence portrait index table (see UpdateDialogue/func_800190D4_19CD4)
 
-  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_greece_doors
     type: code
     start: 0x1ED230
     vram: 0x800522C0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
       - [0x1ED230, .data, overlay_level/greece/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC (see func_8011694C_1258FC)
 
-  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
   - name: overlay_level_greece_bc_points
     type: code
     start: 0x1ED4B0
     vram: 0x80052560
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -779,12 +779,12 @@ segments:
     subsegments:
       - [0x24C090, .data, overlay_level/java/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
-  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
   - name: overlay_level_java_signposts
     type: code
     start: 0x24C9C0
     vram: 0x80258330
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -796,7 +796,7 @@ segments:
     type: code
     start: 0x24CA20
     vram: 0x80258390
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -809,23 +809,23 @@ segments:
     subsegments:
       - [0x253C20, bin, overlay_level/java/java_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
 
-  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_java_doors
     type: code
     start: 0x253C60
     vram: 0x800522C0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
       - [0x253C60, .data, overlay_level/java/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
 
-  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
   - name: overlay_level_java_bc_points
     type: code
     start: 0x253EE0
     vram: 0x80052560
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -916,12 +916,12 @@ segments:
     subsegments:
       - [0x2AED80, .data, overlay_level/america/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
-  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
   - name: overlay_level_america_signposts
     type: code
     start: 0x2AF6B0
     vram: 0x80258330
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -933,7 +933,7 @@ segments:
     type: code
     start: 0x2AF710
     vram: 0x80258390
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -946,23 +946,23 @@ segments:
     subsegments:
       - [0x2B6910, bin, overlay_level/america/america_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
 
-  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_america_doors
     type: code
     start: 0x2B6950
     vram: 0x800522C0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
       - [0x2B6950, .data, overlay_level/america/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
 
-  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
   - name: overlay_level_america_bc_points
     type: code
     start: 0x2B6BD0
     vram: 0x80052560
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -1053,12 +1053,12 @@ segments:
     subsegments:
       - [0x310AA0, .data, overlay_level/siberia/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
-  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
   - name: overlay_level_siberia_signposts
     type: code
     start: 0x3113D0
     vram: 0x80258330
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -1070,7 +1070,7 @@ segments:
     type: code
     start: 0x311430
     vram: 0x80258390
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -1083,23 +1083,23 @@ segments:
     subsegments:
       - [0x318630, bin, overlay_level/siberia/comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
 
-  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_siberia_doors
     type: code
     start: 0x318670
     vram: 0x800522C0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
       - [0x318670, .data, overlay_level/siberia/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
 
-  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
   - name: overlay_level_siberia_bc_points
     type: code
     start: 0x3188F0
     vram: 0x80052560
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:
@@ -1188,12 +1188,12 @@ segments:
     subsegments:
       - [0x36E440, .data, overlay_level/comet/vehicle_types] # 21 x VehicleType (0x70 bytes)
 
-  # Copied to D_80258330 when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
+  # Copied to signposts when the level loads (loader.c, "SignPostData:"): linked there, so it moves with the buffers.
   - name: overlay_level_comet_signposts
     type: code
     start: 0x36ED70
     vram: 0x80258330
-    vram_symbol: D_80258330
+    vram_symbol: signposts
     exclusive_ram_id: level_signposts
     overlay: true
     subsegments:
@@ -1205,7 +1205,7 @@ segments:
     type: code
     start: 0x36EDD0
     vram: 0x80258390
-    vram_symbol: D_80258390
+    vram_symbol: signStrings
     exclusive_ram_id: level_strings
     overlay: true
     subsegments:
@@ -1218,23 +1218,23 @@ segments:
     subsegments:
       - [0x375FD0, bin, overlay_level/comet/comet_comms_sentence_info] # 0x40 bytes -> per-sentence portrait index table
 
-  # Copied to D_800522C0 when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
+  # Copied to doors when the level loads (loader.c): linked there, so it moves with core's BSS. No relocations.
   - name: overlay_level_comet_doors
     type: code
     start: 0x376010
     vram: 0x800522C0
-    vram_symbol: D_800522C0
+    vram_symbol: doors
     exclusive_ram_id: level_doors
     overlay: true
     subsegments:
       - [0x376010, .data, overlay_level/comet/doors] # 32 x Unk800522C0 (0x14 bytes). Building type id at +0xC
 
-  # Copied to D_80052560 when the level loads (loader.c). No relocations.
+  # Copied to bcPoints when the level loads (loader.c). No relocations.
   - name: overlay_level_comet_bc_points
     type: code
     start: 0x376290
     vram: 0x80052560
-    vram_symbol: D_80052560
+    vram_symbol: bcPoints
     exclusive_ram_id: level_bc_points
     overlay: true
     subsegments:

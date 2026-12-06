@@ -128,14 +128,14 @@ extern f32 D_8004DD08;
 extern s32 D_80050AD0;
 extern s32 D_80050AD4; // AI - the pause menu's chosen item, also used as the selected weapon slot (stored in AAA70.c and 173B60.c); 101840.c turns 3, 0xD and 0xC into modes 0, 0x10 and 8 (read from the code)
 extern BuildingInstance buildingInstances[0xFF]; // 0x80050AD8
-extern Unk800522C0 D_800522C0[0x20];
+extern Unk800522C0 doors[0x20];
 extern s32 D_80052540;
 extern s32 D_80052544;
 extern u32 buildingInteriorToLoadId; // 0x80052548
 extern s32 D_8005254C;
 extern s32 D_80052550;
 extern s16 D_80052554; // value seems generally used for bridges being animated in Greece (lowering or being destroyed)
-extern BuildingCollisionVolume D_80052560[];
+extern BuildingCollisionVolume bcPoints[];
 extern u8 D_80052A7C[];
 extern s32 D_80052A88;
 extern s32 D_80052A8C;
@@ -222,9 +222,9 @@ extern SoundNode *D_8006AAC8;
 extern ALCSeq *D_8006AB28;
 extern s32 D_8006AB38;
 extern s32 D_8006AB88;
-extern u8 D_8006AC10[0x1800]; // english comms strings
-extern u8 D_8006C410[0x40];
-extern u8 D_8006C450[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
+extern u8 commsMessages[0x1800]; // english comms strings
+extern u8 commsSentenceInfo[0x40];
+extern u8 commsDialogueOffsets[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550)
 extern u16 *D_8006C550;
 extern u16 *D_8006C554;
 extern s16 D_8006C558;

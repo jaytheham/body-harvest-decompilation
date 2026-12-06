@@ -230,7 +230,7 @@ void func_80095D4C_A4CFC(s16 x, s16 y, u8 red, u8 green, u8 blue)
 	s16 zero;
 
 	if ((red != blue) || (green != 0)) {
-		if ((((u8 (*)[64])D_8021EA30)[((y >> 8) + 0x80) >> 2][((x >> 8) + 0x80) >> 2] & 0xF0) == 0) {
+		if ((((u8 (*)[64])texBlockMap)[((y >> 8) + 0x80) >> 2][((x >> 8) + 0x80) >> 2] & 0xF0) == 0) {
 			return;
 		}
 	}
@@ -349,7 +349,7 @@ void func_80095F08_A4EB8(void) {
 
 			if (terrainHeightmap[y].objects[x].flag11) {
 				u8 (*specialRow)[64];
-				specialRow = &((u8 (*)[64])D_8021EA30)[(y + 0x80) >> 2];
+				specialRow = &((u8 (*)[64])texBlockMap)[(y + 0x80) >> 2];
 				outColor = ((*specialRow)[(x + 0x80) >> 2] & 0xF0) ? 0xFFDF : 0;
 			} else {
 				height = terrainHeightmap[y].objects[x].height;
@@ -374,7 +374,7 @@ void func_80095F08_A4EB8(void) {
 					outColor = func_800959F0_A49A0((u16)(((intensity >> 3) * 0x10) >> 9), (u16)(((intensity >> 3) * 0x10) >> 9), (s16)((((intensity >> 2) * 0x10) + (intensity * 0xF0)) >> 9)) & 0xFFFF;
 				} else {
 					u8 (*maskRow)[64];
-					maskRow = &((u8 (*)[64])D_8021EA30)[(y + 0x80) >> 2];
+					maskRow = &((u8 (*)[64])texBlockMap)[(y + 0x80) >> 2];
 					maskX = x + 0x80;
 					if (terrainHeightmap[y].objects[x].terrainObject) {
 						tileType = terrainHeightmap[y].objects[x].terrainType;
@@ -1734,7 +1734,7 @@ void func_8009811C_A70CC(void)
           temp_a1 = vehicleInstances[index].unk4;
           mapDelta = vehicleInstances[index].unk0;
           var_a1 -= 1;
-          if (D_8021EA30[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((mapDelta >> 8) + 0x80) >> 2)] & 0xF0)
+          if (texBlockMap[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((mapDelta >> 8) + 0x80) >> 2)] & 0xF0)
           {
             var_a2 = SQ((temp_a1 >> 7) + activeCamera->targetY) + SQ((mapDelta >> 7) - activeCamera->targetX);
             if (((D_80052B34 != (&vehicleInstances[index])) && (var_a2 < boundsX)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[index].typeIndex != 0x12)))

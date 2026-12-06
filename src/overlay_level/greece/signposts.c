@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-// The Greece signposts, copied to D_80258330 when the level loads (loader.c, "SignPostData:").
+// The Greece signposts, copied to signposts when the level loads (loader.c, "SignPostData:").
 // x and y are in units of 0x100 world units; flags holds the sign direction.
 SignpostData greeceSignposts[0x20] = { // new (src: EXE, high)
 	{ -36, -41, 0x00 },

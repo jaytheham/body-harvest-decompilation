@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-// The Comet building collision points, copied to D_80052560 when the level loads (loader.c, "BCPoints:").
+// The Comet building collision points, copied to bcPoints when the level loads (loader.c, "BCPoints:").
 // unk0 is a segmented address in the level's model bank.
 BuildingCollisionVolume cometBCPoints[0x6E] = { // new (src: EXE, high)
 	{ 0x00000000, 0, 0, 0, 0 },

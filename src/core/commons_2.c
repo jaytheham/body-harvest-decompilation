@@ -38,7 +38,7 @@ VehicleInstance vehicleInstances[0x80];
 s32 D_80050AD0;
 s32 D_80050AD4;
 BuildingInstance buildingInstances[0xFF];
-Unk800522C0 D_800522C0[0x20];
+Unk800522C0 doors[0x20]; // (US D_800522C0) (src: EXE, high)
 s32 D_80052540;
 s32 D_80052544;
 u32 buildingInteriorToLoadId;
@@ -48,7 +48,7 @@ s16 D_80052554;
 u8 D_80052556[0x2];
 s32 D_80052558;
 u8 D_8005255C[0x4];
-BuildingCollisionVolume D_80052560[0x6D];
+BuildingCollisionVolume bcPoints[0x6D]; // (US D_80052560) (src: EXE, high)
 u8 D_80052AAC[0x4];
 u8 D_80052A80[0x8];
 s32 D_80052A88;

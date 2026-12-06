@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-// The Greece doors, copied to D_800522C0 when the level loads (loader.c, "Doors:").
+// The Greece doors, copied to doors when the level loads (loader.c, "Doors:").
 // unkC is a segmented address in the level's model bank.
 Unk800522C0 greeceDoors[0x20] = { // new (src: EXE, high)
 	{ 0, 0, 76, 2, 6, { 0x00, 0x00, 0x00 }, 0x05002D40, 0x64, 0x64, 0x64, 0x01 },

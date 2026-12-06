@@ -280,44 +280,44 @@ extern u8 D_801FEA10[];
    The heightmap (256x256) is stored across these rows; every second byte
    is non-height data.  The lower 6 bits encode four overlapping ranges:
    00-3f, 40-7f, 80-Bf, C0-FF. */
-extern u16 D_801FEA30[0x100][0x100]; // 256 rows of 512 bytes each (heightmap + texture data)
-extern u8 D_8021EA30[0x1000]; // Texture map
-extern u16 D_8021FA30[][0x10]; // Terrain objects 0x1f20 total size
-extern u8 D_80221A30[][0x40]; // Terrain object groups 0x1000 total size
-extern u32 D_80222A30[]; // terrain object model pointers
+extern u16 postData[0x100][0x100]; // 256 rows of 512 bytes each (heightmap + texture data) (US D_801FEA30) (src: EXE, high)
+extern u8 texBlockMap[0x1000]; // Texture map (US D_8021EA30) (src: EXE, high)
+extern u16 treeStructs[][0x10]; // Terrain objects 0x1f20 total size (US D_8021FA30) (src: EXE, high)
+extern u8 trees[][0x40]; // Terrain object groups 0x1000 total size (US D_80221A30) (src: EXE, high)
+extern u32 treeGfx[]; // terrain object model pointers (US D_80222A30) (src: EXE, high)
 extern s32 waterLevel; // AI - waterLevel: 448 in Greece; a swimming player's Y stays at it (measured) (US D_80222A70) (src: TRACE, high)
 extern Unk80222A78 triggers[0xD0]; // AI - trigger array (does it start at 70 or 74?): a kind 3 entry fires its callback once alienInstances[unk8] has ALIEN_FLAG_UNKL or ALIEN_FLAG_DESPAWNING set, i.e. the alien is dead or dying; see trigger.c (read) (US D_80222A78) (src: GUESS, high)
-extern s32 D_80223778;
+extern s32 nextTrigger; // (US D_80223778) (src: EXE, high)
 extern AlienWaveInstance alienWaves[0xC0]; // Alien Wave Instances 80223780 (US D_80223780) (src: GUESS, high)
-extern u8 D_80224680; // missions?
-extern u8 D_80224E80[];
-extern u8 D_80254E80[]; // Tile palette data
+extern u8 missions; // missions? (US D_80224680) (src: EXE, high)
+extern u8 terrainTextures[]; // (US D_80224E80) (src: EXE, high)
+extern u8 terrainCMAP[]; // Tile palette data (US D_80254E80) (src: EXE, high)
 extern AlienType alienTypes[0x30]; // 80256680
 extern u16 D_8025668C[]; // 8025668C (aliases alienTypes[0].unkC)
 extern u16 D_802566BA[]; // 802566BA
 extern s32 D_80256DEC;
 extern VehicleType vehicleTypes[0x14]; // 0x80257A00
-extern SignpostData D_80258330[0x20]; // signposts
-extern s32 D_80258390; // English sign strings
-extern s32 D_80258F90; // English sign string offsets (accessed as u16[] via D_8006C550)
+extern SignpostData signposts[0x20]; // signposts (US D_80258330) (src: EXE, high)
+extern s32 signStrings; // English sign strings (US D_80258390) (src: EXE, high)
+extern s32 signsDialogueOffsets; // English sign string offsets (accessed as u16[] via D_8006C550) (US D_80258F90) (src: EXE, high)
 extern BuildingType buildingTypes[0x20]; // 0x80259090
 extern u8 D_80259470[];
-extern Unk80259490 D_80259490[128]; // vehicle instances as loaded from ROM, how is different from 8004DCD0?
+extern Unk80259490 vehicleStartInfos[128]; // vehicle instances as loaded from ROM, how is different from 8004DCD0? (US D_80259490) (src: EXE, high)
 extern u8 D_80259D7E[];
 extern Unk80259D90 D_80259D90[0x97];
 extern u8 D_8025CCC0[];
 extern u8 D_8025F540;
 extern u8 D_8025F780;
 extern u8 D_80260500[];
-extern u8 D_80260700[128][128]; // Landscape colors
-extern TerrainPaletteColor D_80264700[256]; // Landscape palettes
+extern u8 landscapeColours[128][128]; // Landscape colors (US D_80260700) (src: EXE, high)
+extern TerrainPaletteColor landscapePalette[256]; // Landscape palettes (US D_80264700) (src: EXE, high)
 extern u8 D_80264B00[6][24][24];
 extern u16 D_80265880[256];
 extern s16 D_80267080[];
 extern u16 D_802B2080[];
-extern u8 D_802CA8D0;
+extern u8 skyBackDrop; // (US D_802CA8D0) (src: EXE, high)
 extern u8 D_802D48CF;
-extern u16 D_802D48D0[0x26];
+extern u16 skyBackDropCMAP[0x26]; // (US D_802D48D0) (src: EXE, high)
 extern u16 D_802D4AD0[256];
 extern u32 jtbl_801411A8[];
 

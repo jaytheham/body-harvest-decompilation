@@ -1560,8 +1560,8 @@ void func_80136570_145520(void) {
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
 	D_8006C554 = D_8006C550;
-	D_80034460_35060 = &D_80258390;
-	D_8006C550 = &D_80258F90;
+	D_80034460_35060 = &signStrings;
+	D_8006C550 = &signsDialogueOffsets;
 }
 
 // US func_801365E0_145590
@@ -1599,7 +1599,7 @@ void DisplaySignposts(void) {
 
 	var_fp = 0;
 	while (var_fp < 0x20) {
-		signpost = &D_80258330[var_fp];
+		signpost = &signposts[var_fp];
 		if (1) {
 			if ((signpost->unk0 != 0) || (signpost->unk1 != 0)) {
 				var_s0 = signpost->unk0 << 8;
@@ -1670,7 +1670,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	s16 temp_v0;
 	VehicleInstance *player;
 	temp_v0 = D_8015FAD0[arg1].unk1E - 0x2000;
-	sp1C = &D_80258330[temp_v0];
+	sp1C = &signposts[temp_v0];
 	sp32 = (s16)(sp1C->unk0 << 8) + 0x80;
 	sp30 = (s16)(sp1C->unk1 << 8) + 0x80;
 	sp28 = temp_v0;

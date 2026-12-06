@@ -395,7 +395,7 @@ void func_800A68CC_B587C(void) {
 			D_80149398 = 0x6F;
 			D_801493A4 = -0x6F;
 			D_8014939C = 0x6F;
-			func_800B4050_C3000((sp2E >> 8) + 0x77, (sp2C >> 8) + 0x77, D_801FEA30, 0);
+			func_800B4050_C3000((sp2E >> 8) + 0x77, (sp2C >> 8) + 0x77, postData, 0);
 
 			D_80052AE8.unk0 = sp2E;
 			D_80052AE8.unk4 = 4000.0f;

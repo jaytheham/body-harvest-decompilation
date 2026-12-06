@@ -136,7 +136,7 @@ void func_802D4E6C_1EDB7C(void) {
 	if (func_8000726C_7E6C((u64) 0x1E) != 0) {
 		func_800E2720_F16D0(0);
 		for (var_v1 = 0; var_v1 < 0x100; var_v1++) {
-			D_802D4AD0[var_v1] = D_802D48D0[var_v1];
+			D_802D4AD0[var_v1] = skyBackDropCMAP[var_v1];
 		}
 	} else {
 		func_802D4CD0_1ED9E0(0xC, 0);
@@ -1005,7 +1005,7 @@ int func_802D68F4_1EF604(void) {
 		weight = 100 - D_80157F8E;
 		for (i = 0; i < 256; i++) {
 
-			color = D_802D48D0[i];
+			color = skyBackDropCMAP[i];
 			red = ((s32)(color & 0xF800) >> 11) & 0xFF;
 			green = ((s32)(color & 0x7C0) >> 6) & 0xFF;
 			blue = ((s32)(color & 0x3E) >> 1) & 0xFF;
@@ -1020,7 +1020,7 @@ int func_802D68F4_1EF604(void) {
 		}
 		{
 
-		color1 = D_802D48D0[D_802CA8D0];
+		color1 = skyBackDropCMAP[skyBackDrop];
 		red = ((s32)(color1 & 0xF800) >> 11) & 0xFF;
 		green = ((s32)(color1 & 0x7C0) >> 6) & 0xFF;
 		blue = ((s32)(color1 & 0x3E) >> 1) & 0xFF;
@@ -1032,7 +1032,7 @@ int func_802D68F4_1EF604(void) {
 		}
 		{
 
-		color2 = D_802D48D0[D_802D48CF];
+		color2 = skyBackDropCMAP[D_802D48CF];
 		red = ((s32)(color2 & 0xF800) >> 11) & 0xFF;
 		green = ((s32)(color2 & 0x7C0) >> 6) & 0xFF;
 		blue = ((s32)(color2 & 0x3E) >> 1) & 0xFF;

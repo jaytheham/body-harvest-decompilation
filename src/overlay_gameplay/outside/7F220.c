@@ -148,9 +148,9 @@ void func_80070440_7F3F0(void)
 	D_801493A4 = -0x6F;
 	D_8014939C = 0x6F;
 	D_80052B2C = &D_80052AE8;
-	D_80259490[0].unk0 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk0;
-	D_80259490[0].unk2 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk2;
-	D_80259490[0].unk8 = temp_t5;
+	vehicleStartInfos[0].unk0 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk0;
+	vehicleStartInfos[0].unk2 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk2;
+	vehicleStartInfos[0].unk8 = temp_t5;
 	D_80052AD0 = 1;
 	D_80052A8C = 0;
 	D_80052B2C->unk30 = 0;
@@ -185,7 +185,7 @@ void func_80070440_7F3F0(void)
 	temp_f0 = 32767.0f;
 	D_80052AD8 = 0;
 	D_801493D4 = 0;
-	terrainHeightmap = (D_801FEA30_Row *)((u32)D_801FEA30 + ((0x100 << 8) | 0x100));
+	terrainHeightmap = (D_801FEA30_Row *)((u32)postData + ((0x100 << 8) | 0x100));
 	D_80152C90 = 0;
 	D_801493DC = 0;
 	D_801493CC = 0;
@@ -220,7 +220,7 @@ void func_80070440_7F3F0(void)
 	D_80047B70.unk0 = 0;
 	D_80047F80 = 0;
 	func_800A17EC_B079C();
-	func_800B41C8_C3178((u8)((spawnX >> 8) + 0x77), (u8)((spawnY >> 8) + 0x77), (u8 *)D_801FEA30, 0);
+	func_800B41C8_C3178((u8)((spawnX >> 8) + 0x77), (u8)((spawnY >> 8) + 0x77), (u8 *)postData, 0);
 	func_80076FCC_85F7C(spawnX, spawnY);
 	func_8007AA0C_899BC();
 	func_8011694C_1258FC();

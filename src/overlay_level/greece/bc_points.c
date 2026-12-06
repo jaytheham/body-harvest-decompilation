@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 
-// The Greece building collision points, copied to D_80052560 when the level loads (loader.c, "BCPoints:").
+// The Greece building collision points, copied to bcPoints when the level loads (loader.c, "BCPoints:").
 // unk0 is a segmented address in the level's model bank.
 BuildingCollisionVolume greeceBCPoints[0x6E] = { // new (src: EXE, high)
 	{ 0x0900BA30, -88, 5, 0, 294 },
