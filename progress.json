@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-06T00:44:40Z",
-  "commit": "1a2ccef99",
-  "commit_timestamp": "2026-12-06T13:42:38+13:00",
+  "generated": "2026-12-06T02:21:46Z",
+  "commit": "f1db9e219",
+  "commit_timestamp": "2026-12-06T15:19:44+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -221,7 +221,7 @@
       "asm_stubs": 0,
       "total": 13,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "core/camera_curve.c",
@@ -1921,7 +1921,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/frontend/4DC90.c",
@@ -2161,7 +2161,7 @@
       "asm_stubs": 0,
       "total": 78,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/inside/173B60.c",
@@ -2697,8 +2697,8 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 104,
-      "matched": 2528,
+      "files": 107,
+      "matched": 2694,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -2711,8 +2711,8 @@
     },
     {
       "name": "LunarLaurus",
-      "files": 10,
-      "matched": 202,
+      "files": 7,
+      "matched": 36,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3035,7 +3035,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "7bbd61a",
+      "commit": "f1db9e2",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058
