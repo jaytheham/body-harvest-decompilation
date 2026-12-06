@@ -805,7 +805,7 @@ void func_802D4DD4_254514(void) {
 }
 
 void func_802D4E70_2545B0(void) {
-	switch (D_80048030) {
+	switch (currentObjective) {
 	case 1:
 		if (func_8000726C_7E6C(0x2D) != 0) {
 			SetObjective(2);
@@ -2238,7 +2238,7 @@ void func_802D86D8_257E18(u8 arg0)
 		D_8014DD50[joints[10]].unkA = D_8014DD50[joints[10]].unkAUnsigned + 0x78;
 		alienInstances[arg0].speed = 0;
 		func_80137468_146418(arg0, 0x12);
-		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420 & 3))
+		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (gameState & 3))
 		{
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0x8000), D_8014DD50[joint0].unk4, &effectX, &effectY, &effectZ);
 			velocityX = (f32)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
@@ -2837,11 +2837,11 @@ void func_802DAAF0_25A230(u8 arg0) {
 	alien->unk2 = alien->unk48 + temp_v1 + 0x82;
 	if (alien->unk2C < 0x50) {
 		alien->unk48 -= 5;
-		if (!(D_80052A8C & 7) && (D_80031420 & 3)) {
+		if (!(D_80052A8C & 7) && (gameState & 3)) {
 			CreateSpurtEffect(alien->unk0, (s16)(temp_v1 - 0xA), alien->unk4, 0, 0, 0, 1, 0x1E, 8, 0xFF, 0xC8, 0x64, 0x1E, 0xFF);
 		}
 	}
-	if (!(D_80052A8C & 7) && (D_80031420 & 3)) {
+	if (!(D_80052A8C & 7) && (gameState & 3)) {
 		angle = alien->unk6 + 0x4000;
 		sp70 = (f32)((f32)sins(angle) / 32768.0);
 		angle = alien->unk6 + 0x4000;

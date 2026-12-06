@@ -610,7 +610,7 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	if ((((*tempPtr) < 0) && (currentControllerStates[0].stick_x > 0)) || (((*tempPtr) > 0) && (currentControllerStates[0].stick_x < 0)))
 	{
 		D_8014ECE0++;
-		if (D_80031420 & 3)
+		if (gameState & 3)
 		{
 			randVal = func_800038E0_44E0();
 			CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((func_800038E0_44E0() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
@@ -2222,7 +2222,7 @@ void func_80091220_A01D0(u8 arg0)
 	}
 
 	mask = 3;
-	if ((instance->unk24 != 0) && ((D_80031420 & mask) == mask))
+	if ((instance->unk24 != 0) && ((gameState & mask) == mask))
 	{
 		if (((u32)D_80052A8C % ((func_800038E0_44E0() % 0x28) + 0x14)) == 0)
 		{

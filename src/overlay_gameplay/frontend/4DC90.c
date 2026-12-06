@@ -296,7 +296,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					func_8007EE0C_4F2BC(&D_800D7A30[entry->unk5]);
 					break;
 				case 10:
-					D_800D7A86 = D_800D7A38[entry->unk5];
+					newAmbientLight = D_800D7A38[entry->unk5];
 					D_800D8530.unk14 = D_800D7A38[entry->unk5].r;
 					D_800D8530.unk15 = D_800D7A38[entry->unk5].g;
 					D_800D8530.unk16 = D_800D7A38[entry->unk5].b;
@@ -450,9 +450,9 @@ void func_8007EA0C_4EEBC(s32* arg0) {
 
 	func_8007EBB0_4F060();
 
-	D_800D7A86.r = 0;
-	D_800D7A86.g = 0;
-	D_800D7A86.b = 0;
+	newAmbientLight.r = 0;
+	newAmbientLight.g = 0;
+	newAmbientLight.b = 0;
 	D_80094934_64DE4 = 0;
 
 	for (; v1 < 10; v1++) {
@@ -741,17 +741,17 @@ void func_8007F580_4FA30(s32 arg0) {
 	if (arg0 != 0) {
 		func_8007F830_4FCE0(&D_800D8530);
 		source = &D_800D8530;
-		D_800D7A86.r = source->unk14;
-		D_800D7A86.g = source->unk15;
-		D_800D7A86.b = source->unk16;
+		newAmbientLight.r = source->unk14;
+		newAmbientLight.g = source->unk15;
+		newAmbientLight.b = source->unk16;
 	}
 
-	D_800D7A90.lights.a.l.col[0] = D_800D7A86.r;
-	D_800D7A90.lights.a.l.colc[0] = D_800D7A86.r;
-	D_800D7A90.lights.a.l.col[1] = D_800D7A86.g;
-	D_800D7A90.lights.a.l.colc[1] = D_800D7A86.g;
-	D_800D7A90.lights.a.l.col[2] = D_800D7A86.b;
-	D_800D7A90.lights.a.l.colc[2] = D_800D7A86.b;
+	D_800D7A90.lights.a.l.col[0] = newAmbientLight.r;
+	D_800D7A90.lights.a.l.colc[0] = newAmbientLight.r;
+	D_800D7A90.lights.a.l.col[1] = newAmbientLight.g;
+	D_800D7A90.lights.a.l.colc[1] = newAmbientLight.g;
+	D_800D7A90.lights.a.l.col[2] = newAmbientLight.b;
+	D_800D7A90.lights.a.l.colc[2] = newAmbientLight.b;
 
 	if (lightCount == 0) {
 		light = (Lights1*)&D_800D7A90.slots[lightCount];
@@ -1080,8 +1080,8 @@ void SetFrontendLighting(u8 arg0) {
 	selection = &D_800D7A28[arg0];
 	color = selection->unk0;
 	if (color != 0xFF) {
-		D_800D7A86 = D_800D7A38[color];
-		osSyncPrintf("newAmbientLight r: %d g: %d b: %d\n", D_800D7A86.r, D_800D7A86.g, D_800D7A86.b);
+		newAmbientLight = D_800D7A38[color];
+		osSyncPrintf("newAmbientLight r: %d g: %d b: %d\n", newAmbientLight.r, newAmbientLight.g, newAmbientLight.b);
 	}
 	for (i = 0; i < 3; i++) {
 		color = selection->lights[i];

@@ -302,15 +302,15 @@ void func_800AEC34_BDBE4(void *arg0)
 	switch (tmp)
 	{
 	case 0:
-		D_80048030 = 6;
+		currentObjective = 6;
 		break;
 
 	case 1:
-		D_80048030 = 0xB;
+		currentObjective = 0xB;
 		break;
 
 	case 2:
-		D_80048030 = 0x10;
+		currentObjective = 0x10;
 		break;
 
 	case 3:
@@ -323,19 +323,19 @@ void func_800AEC34_BDBE4(void *arg0)
 		break;
 
 	case 10:
-		D_80048030 = 2;
+		currentObjective = 2;
 		break;
 
 	case 11:
-		D_80048030 = 6;
+		currentObjective = 6;
 		break;
 
 	case 12:
-		D_80048030 = 0xA;
+		currentObjective = 0xA;
 		break;
 
 	case 13:
-		D_80048030 = 0xD;
+		currentObjective = 0xD;
 		break;
 
 	case 14:
@@ -347,15 +347,15 @@ void func_800AEC34_BDBE4(void *arg0)
 		break;
 
 	case 20:
-		D_80048030 = 2;
+		currentObjective = 2;
 		break;
 
 	case 21:
-		D_80048030 = 5;
+		currentObjective = 5;
 		break;
 
 	case 22:
-		D_80048030 = 7;
+		currentObjective = 7;
 		break;
 
 	case 23:
@@ -368,19 +368,19 @@ void func_800AEC34_BDBE4(void *arg0)
 		break;
 
 	case 30:
-		D_80048030 = 2;
+		currentObjective = 2;
 		break;
 
 	case 31:
-		D_80048030 = 4;
+		currentObjective = 4;
 		break;
 
 	case 32:
-		D_80048030 = 6;
+		currentObjective = 6;
 		break;
 
 	case 33:
-		D_80048030 = 9;
+		currentObjective = 9;
 		break;
 
 	default:

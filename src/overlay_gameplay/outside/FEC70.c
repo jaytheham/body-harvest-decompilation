@@ -529,7 +529,7 @@ void func_800F1004_FFFB4(void) {
 	s16 z;
 
 	D_80157FD0--;
-	if ((D_80157FD0 == 0x32) && (D_80047F9C != 5)) {
+	if ((D_80157FD0 == 0x32) && (warpPointNumber != 5)) {
 		switch (currentLevel) {
 			case LEVEL_GREECE:
 				PlayDialogue(0xFF);

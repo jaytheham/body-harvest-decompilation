@@ -346,7 +346,7 @@ s32 func_800105F0_111F0(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, u8 arg4, s32
 
 	var_v0 = func_800101F0_10DF0((s32)arg2, var_a1_2, 0x100);
 	var_s0 = arg3;
-	var_s2 = (s32)&D_803DA800;
+	var_s2 = (s32)&zBuffer;
 	for (var_s1 = 0; var_s1 < 0xC; var_s1 = (var_s1 + 1) & 0xFF) {
 		if (var_v0 & 0xF) {
 			var_v0 = (var_v0 - (var_v0 & 0xF)) + 0x10;
@@ -759,13 +759,13 @@ void debug_printModelSegmentStart(void *arg0) {
 s32 debug_printModelSegmentEnd(void *arg0) {
 	s32 sp18;
 
-	sp18 = (u8 *)&D_803DA800 - (u8 *)arg0;
+	sp18 = (u8 *)&zBuffer - (u8 *)arg0;
 	if (sp18 <= 0) {
 		sourceTaggedPrintF("free>0", "src/loader.c", 0x47A);
 	}
 	osSyncPrintf("------------------------------\n");
 	osSyncPrintf("End of model segment: %8x\n", arg0);
-	osSyncPrintf("    Start of ZBuffer: %8x\n", &D_803DA800);
+	osSyncPrintf("    Start of ZBuffer: %8x\n", &zBuffer);
 	osSyncPrintf("                Free: %x, (%.2fK)\n", sp18, (f64)sp18 * 0.0009765625);
 	osSyncPrintf("------------------------------\n");
 }

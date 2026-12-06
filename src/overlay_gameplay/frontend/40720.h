@@ -124,7 +124,7 @@ extern u8 D_800D6DA8[][7];
 extern u8 D_800D6DB6;
 extern InterfaceItem interfaceItems[42];
 extern u8 D_800D7490;
-extern s16 D_800D74A4;
+extern s16 windowSelection;
 extern volatile s16 frontendSelectedEntry;
 extern s16 D_800D74A6;
 extern s16 D_800D74A8;

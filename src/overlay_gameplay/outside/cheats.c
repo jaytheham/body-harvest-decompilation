@@ -281,7 +281,7 @@ void CheatToggleBlackAdamModel() {
 void CheatCollectAlienArtifacts() {
 	s32 temp_v0;
 
-	temp_v0 = (s16) D_80048026 >> ((currentLevel * 3) - 3);
+	temp_v0 = (s16) alienArtefacts >> ((currentLevel * 3) - 3);
 	if (!(temp_v0 & 1)) {
 		D_8004DC5E += 1;
 	}
@@ -291,7 +291,7 @@ void CheatCollectAlienArtifacts() {
 	if (!(temp_v0 & 4)) {
 		D_8004DC5E += 1;
 	}
-	D_80048026 |= 7 << ((currentLevel * 3) - 3);
+	alienArtefacts |= 7 << ((currentLevel * 3) - 3);
 }
 
 // Cheat Dwarf - Make Adam really short

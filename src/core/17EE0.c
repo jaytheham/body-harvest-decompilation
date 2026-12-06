@@ -84,10 +84,10 @@ u8 D_80034454_35054[] = {1, 13, 25, 37, 49};
 
 u8 commsMessages[0x1800]; // english comms strings (US D_8006AC10) (src: EXE, high)
 u8 commsSentenceInfo[0x40]; // (US D_8006C410) (src: EXE, high)
-u8 commsDialogueOffsets[0x100]; // english comms strings offsets (accessed as u16[] via D_8006C550) (US D_8006C450) (src: EXE, high)
-u16 *D_8006C550;
+u8 commsDialogueOffsets[0x100]; // english comms strings offsets (accessed as u16[] via dialogueOffsets) (US D_8006C450) (src: EXE, high)
+u16 *dialogueOffsets; // (US D_8006C550) (src: EXE, high)
 u16 *D_8006C554;
-s16 D_8006C558;
+s16 talkyIndex; // (US D_8006C558) (src: EXE, high)
 u16 D_8006C55A;
 u16 talkyFrameCounter;
 u16 talkyState;
@@ -98,9 +98,9 @@ u16 D_8006C566;
 u16 D_8006C568;
 u16 D_8006C56A;
 u8 D_8006C56C;
-s8 D_8006C56D;
-s8 D_8006C56E;
-s32 D_8006C570;
+s8 wayPointX; // (US D_8006C56D) (src: EXE, high)
+s8 wayPointZ; // (US D_8006C56E) (src: EXE, high)
+s32 keyNumber; // (US D_8006C570) (src: EXE, high)
 
 s32 D_8003445C_3505C = 0;
 u8 *D_80034460_35060 = NULL;
@@ -199,13 +199,13 @@ void DrawDialogueText(u8 *text) {
 	if (D_8003447C_3507C != 0) {
 		offset = (u16)D_8006C564;
 	} else {
-		offset = D_8006C550[D_8006C558] + (u16)D_8006C564;
+		offset = dialogueOffsets[talkyIndex] + (u16)D_8006C564;
 	}
 
 	if (D_8003447C_3507C != 0) {
 		width = MeasureDialogueTextWidth(&text[offset], 0);
 	} else {
-		width = MeasureDialogueTextWidth(&text[offset], (s16)(D_8006C550[D_8006C558 + 1] - offset));
+		width = MeasureDialogueTextWidth(&text[offset], (s16)(dialogueOffsets[talkyIndex + 1] - offset));
 	}
 
 	character = text[offset];
@@ -218,7 +218,7 @@ void DrawDialogueText(u8 *text) {
 		drawText("%i%@%X%Y", 0, line++, 0, screenHeight * 4 - 0x40C);
 	}
 
-	if (D_80034488_35088 != 0 || D_8006C558[D_80034468_35068] == 0xFF || D_8003447C_3507C == 1) {
+	if (D_80034488_35088 != 0 || talkyIndex[D_80034468_35068] == 0xFF || D_8003447C_3507C == 1) {
 		x = (-(width / 2) << 2) + 0x1C8;
 	} else {
 		x = (-(width / 2) << 2) + 0x154;
@@ -245,9 +245,9 @@ void DrawDialogueText(u8 *text) {
 			if (D_8003447C_3507C != 0) {
 				nextWidth = MeasureDialogueTextWidth(nextText, 0);
 			} else {
-				nextWidth = MeasureDialogueTextWidth(nextText, (s16)(D_8006C550[D_8006C558 + 1] - offset));
+				nextWidth = MeasureDialogueTextWidth(nextText, (s16)(dialogueOffsets[talkyIndex + 1] - offset));
 			}
-			if (D_80034488_35088 != 0 || D_8006C558[D_80034468_35068] == 0xFF || D_8003447C_3507C == 1) {
+			if (D_80034488_35088 != 0 || talkyIndex[D_80034468_35068] == 0xFF || D_8003447C_3507C == 1) {
 				x = (-(nextWidth / 2) << 2) + 0x1C8;
 			} else {
 				x = (-(nextWidth / 2) << 2) + 0x154;
@@ -282,7 +282,7 @@ void DrawDialogueText(u8 *text) {
 
 		character = text[offset];
 		if (D_8003447C_3507C == 0) {
-			if (offset >= D_8006C550[D_8006C558 + 1]) {
+			if (offset >= dialogueOffsets[talkyIndex + 1]) {
 				D_8006C55A++;
 				word[wordLength] = 0;
 				drawText(" %r%s", word); wordLength = 0; finished = 1;
@@ -297,7 +297,7 @@ void DrawDialogueText(u8 *text) {
 	} while (finished == 0);
 
 	if (character == 0x40) {
-		D_8006C566 = offset - D_8006C550[D_8006C558] + 1;
+		D_8006C566 = offset - dialogueOffsets[talkyIndex] + 1;
 	} else {
 		D_8006C566 = 0xFFFF;
 	}
@@ -305,7 +305,7 @@ void DrawDialogueText(u8 *text) {
 
 void func_80017AAC_186AC(void) {
 	talkyFrameCounter = 0;
-	D_8006C558 = -1;
+	talkyIndex = -1;
 	talkyState = 0xFFFF;
 	D_8006C568 = 0;
 	D_8006C56A = 0;
@@ -322,8 +322,8 @@ void func_80017AE0_186E0(void) {
 // EU func_80017B38_18738
 void SetTalkyIndex(s32 arg0) {
 	talkyFrameCounter = 0;
-	D_8006C558 = arg0;
-	osSyncPrintf("--------talkyIndex=%d\n", D_8006C558);
+	talkyIndex = arg0;
+	osSyncPrintf("--------talkyIndex=%d\n", talkyIndex);
 	talkyState = 1;
 	D_8006C564 = 0;
 	D_8006C566 = 0;
@@ -373,7 +373,7 @@ s16 UpdateDialogue(void) {
 	phase = talkyFrameCounter / 100;
 	if (phase) {}
 
-	if (D_8006C558 == -1) {
+	if (talkyIndex == -1) {
 		return -1;
 	}
 
@@ -387,7 +387,7 @@ s16 UpdateDialogue(void) {
 	} else if (D_80034488_35088 != 0) {
 		portrait = 0xFF;
 	} else {
-		portrait = D_80034468_35068[D_8006C558];
+		portrait = D_80034468_35068[talkyIndex];
 	}
 	portraitForArrow = portrait;
 
@@ -401,7 +401,7 @@ s16 UpdateDialogue(void) {
 	}
 
 	if (D_8006C564 == 0xFFFF) {
-		D_8006C558 = -1;
+		talkyIndex = -1;
 		talkyState = 0xFFFF;
 		if (D_80034488_35088 != 0) {
 			D_80034488_35088 = 0;
@@ -459,15 +459,15 @@ s16 UpdateDialogue(void) {
 		if ((D_80034494_35094 != 0) && ((func_8000C670_D270(D_8006C55A) != 0) || (IsTextFadeSkipped() != 0)) && (D_8006C566 == 0xFFFF)) {
 			if (D_80034498_35098 != 0) {
 				if (D_80034490_35090 != 0) {
-					if ((currentLevel == LEVEL_AMERICA) && (D_8006C570 == 2)) {
+					if ((currentLevel == LEVEL_AMERICA) && (keyNumber == 2)) {
 						func_800072CC_7ECC(0x3F);
 					} else {
-						func_800072CC_7ECC(D_8006C570);
+						func_800072CC_7ECC(keyNumber);
 					}
-				} else if ((currentLevel == LEVEL_AMERICA) && (D_8006C570 == 2)) {
+				} else if ((currentLevel == LEVEL_AMERICA) && (keyNumber == 2)) {
 					func_800073B8_7FB8(0x3F);
 				} else {
-					func_800073B8_7FB8(D_8006C570);
+					func_800073B8_7FB8(keyNumber);
 				}
 				D_80034494_35094 = 0;
 				SetTextFadeSkipped(0);
@@ -490,7 +490,7 @@ s16 UpdateDialogue(void) {
 		if ((D_80034484_35084 != 0) && (isButtonNewlyPressed(0, 0x20) != 0) && (D_8003449C_3509C == 0x18)) {
 			D_80034484_35084 = 0;
 			D_8003447C_3507C = 0;
-			D_8006C558 = -1;
+			talkyIndex = -1;
 			talkyState = 0xFFFF;
 			func_8001A024_1AC24();
 		}
@@ -636,7 +636,7 @@ s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2) {
 void func_80018D14_19914(void) {
 	D_80034484_35084 = 0;
 	D_8003447C_3507C = 0;
-	D_8006C558 = -1;
+	talkyIndex = -1;
 	talkyState = 0xFFFF;
 	func_8001A024_1AC24();
 }
@@ -659,7 +659,7 @@ void PlayDialogue(u16 arg0) {
 		if (arg0 >= 0xCD) {
 			InitCommsMessages();
 			dialogueIndex = arg0 - 0xCD;
-			character = D_80034460_35060[D_8006C550[dialogueIndex]];
+			character = D_80034460_35060[dialogueOffsets[dialogueIndex]];
 			switch (character) {
 			case 0x26:
 				D_80034484_35084 = 1;
@@ -677,40 +677,40 @@ void PlayDialogue(u16 arg0) {
 				return;
 			}
 
-			if (D_80034460_35060[D_8006C550[dialogueIndex]] == 0x5E) {
+			if (D_80034460_35060[dialogueOffsets[dialogueIndex]] == 0x5E) {
 				osSyncPrintf("----\n%c,%c,%c\n",
-					D_80034460_35060[D_8006C550[dialogueIndex]],
-					D_80034460_35060[D_8006C550[dialogueIndex] + 1],
-					D_80034460_35060[D_8006C550[dialogueIndex] + 2]);
-				D_8006C570 = ParseKeyNumber(&D_80034460_35060[D_8006C550[dialogueIndex]]);
+					D_80034460_35060[dialogueOffsets[dialogueIndex]],
+					D_80034460_35060[dialogueOffsets[dialogueIndex] + 1],
+					D_80034460_35060[dialogueOffsets[dialogueIndex] + 2]);
+				keyNumber = ParseKeyNumber(&D_80034460_35060[dialogueOffsets[dialogueIndex]]);
 				D_80034494_35094 = 1;
 				D_80034490_35090 = 1;
 				D_80034498_35098 = 0;
 				SetTalkyIndex(dialogueIndex);
 				return;
 			}
-			if (D_80034460_35060[D_8006C550[dialogueIndex] + 1] == 0x24) {
+			if (D_80034460_35060[dialogueOffsets[dialogueIndex] + 1] == 0x24) {
 				gzip_data_0000 = 1;
-				D_8006C56D = D_80034460_35060[D_8006C550[dialogueIndex] + 2];
-				D_8006C56E = D_80034460_35060[D_8006C550[dialogueIndex] + 3];
+				wayPointX = D_80034460_35060[dialogueOffsets[dialogueIndex] + 2];
+				wayPointZ = D_80034460_35060[dialogueOffsets[dialogueIndex] + 3];
 				osSyncPrintf("\n");
-				osSyncPrintf("wayPoint x: %d z: %d\n", D_8006C56D, D_8006C56E);
+				osSyncPrintf("wayPoint x: %d z: %d\n", wayPointX, wayPointZ);
 			}
 		} else {
 			osSyncPrintf("Index:%d\n", arg0);
-			osSyncPrintf("Offset:%d\n", D_8006C550[arg0]);
-			if (D_80034460_35060[D_8006C550[arg0]] == 0x5E) {
-				D_8006C570 = ParseKeyNumber(&D_80034460_35060[D_8006C550[arg0]]);
-				osSyncPrintf("keyNumber =%d\n", D_8006C570, &D_8006C570);
+			osSyncPrintf("Offset:%d\n", dialogueOffsets[arg0]);
+			if (D_80034460_35060[dialogueOffsets[arg0]] == 0x5E) {
+				keyNumber = ParseKeyNumber(&D_80034460_35060[dialogueOffsets[arg0]]);
+				osSyncPrintf("keyNumber =%d\n", keyNumber, &keyNumber);
 				D_80034498_35098 = 0;
 				D_80034494_35094 = 1;
 				D_80034490_35090 = 1;
-			} else if (D_80034460_35060[D_8006C550[arg0]] == 0x24) {
+			} else if (D_80034460_35060[dialogueOffsets[arg0]] == 0x24) {
 				gzip_data_0000 = 1;
-				D_8006C56D = D_80034460_35060[D_8006C550[arg0] + 1];
-				D_8006C56E = D_80034460_35060[D_8006C550[arg0] + 2];
+				wayPointX = D_80034460_35060[dialogueOffsets[arg0] + 1];
+				wayPointZ = D_80034460_35060[dialogueOffsets[arg0] + 2];
 				osSyncPrintf("\n");
-				osSyncPrintf("wayPoint x: %d z: %d\n", D_8006C56D, D_8006C56E);
+				osSyncPrintf("wayPoint x: %d z: %d\n", wayPointX, wayPointZ);
 			}
 			SetTalkyIndex(arg0);
 		}
@@ -848,7 +848,7 @@ void func_80019F08_1AB08(void) {
 	D_80034484_35084 = 1;
 	D_8003447C_3507C = 1;
 	talkyFrameCounter = 0;
-	D_8006C558 = 0;
+	talkyIndex = 0;
 	talkyState = 1;
 	D_8006C564 = 0;
 	D_8006C566 = 0;
@@ -863,19 +863,19 @@ void InitCommsMessages(void) {
 	D_80034464_35064 = D_80034460_35060;
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
-	D_8006C554 = D_8006C550;
+	D_8006C554 = dialogueOffsets;
 	D_80034460_35060 = commsMessages;
 	D_80034468_35068 = commsSentenceInfo;
 	D_80034470_35070 = (s32)dialoguePortraitsSegAddr;
-	D_8006C550 = (u16 *)commsDialogueOffsets;
-	osSyncPrintf("INSIDE InitCommsMessages,  dialogue_offsets=%d\n", D_8006C550, &D_80034468_35068, &D_80034470_35070);
+	dialogueOffsets = (u16 *)commsDialogueOffsets;
+	osSyncPrintf("INSIDE InitCommsMessages,  dialogue_offsets=%d\n", dialogueOffsets, &D_80034468_35068, &D_80034470_35070);
 }
 
 void func_8001A024_1AC24(void) {
 	D_80034460_35060 = D_80034464_35064;
 	D_80034468_35068 = D_8003446C_3506C;
 	D_80034470_35070 = D_80034474_35074;
-	D_8006C550 = D_8006C554;
+	dialogueOffsets = D_8006C554;
 }
 
 void func_8001A068_1AC68(void) {
@@ -894,7 +894,7 @@ void func_8001A068_1AC68(void) {
 }
 
 u8 func_8001A114_1AD14(void) {
-	return D_80034468_35068[D_8006C558];
+	return D_80034468_35068[talkyIndex];
 }
 
 void func_8001A130_1AD30() {

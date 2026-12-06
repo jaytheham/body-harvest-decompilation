@@ -1040,7 +1040,7 @@ void func_8007C7E0_1648A0(void) {
 	func_8007DAA8_165B68(D_800E6F00, 0x11, 0x7, 0, 0x10);
 	D_800E7328 = 0;
 	if (!(interiorStateFlags & 0x200)) {
-		D_800E6A70 = D_80047948;
+		D_800E6A70 = weaponSelect;
 	}
 }
 

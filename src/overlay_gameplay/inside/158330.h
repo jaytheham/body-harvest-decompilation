@@ -135,7 +135,7 @@ extern u8 D_800E65EC;
 extern u8 D_800E65ED;
 extern s32 D_800E65F0;
 extern s32 D_800E65F4;
-extern s32 D_800E65F8;
+extern s32 activeDebugObject;
 extern s32 D_800E65FC;
 extern s32 D_800E6600;
 extern s32 D_800E6604;
@@ -173,7 +173,7 @@ extern RoomObjectInstance D_800E66A8[];
 extern u8 D_800E69A7[];
 // AI - Tile map copied from the interior record (InteriorRoomData.tileMap)
 extern u8 D_800E69A8[100];
-extern s32 D_800EAE90;
+extern s32 startBookIndex;
 extern const f64 D_800A4AA0_18CB60[1];
 extern const f64 D_800A4AA8_18CB68[1];
 extern const f32 D_800A4AB8_18CB78[1];

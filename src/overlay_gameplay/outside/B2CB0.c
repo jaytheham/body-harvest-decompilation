@@ -359,7 +359,7 @@ void func_800A41B0_B3160(u8 arg0) {
 					z = (s32) ((f32) alienInstances[arg0].unk4 + (forward * node1));
 
 					if (alienInstances[arg0].flags & 0x600) {
-						if (D_80031420 & 3) {
+						if (gameState & 3) {
 							CreateSpurtEffect(
 								x,
 								y,

@@ -1274,7 +1274,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		break;
 
 	case 5:
-		if (((D_80052A8C & 3) == 0) && ((D_80031420 & 3) != 0))
+		if (((D_80052A8C & 3) == 0) && ((gameState & 3) != 0))
 		{
 			CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2 + 0x28, alienInstances[arg0].unk4, 0, -0x80, 0, 5, 6, 8, 0xFF, 0, 0xFF, 0, 0xFF);
 		}

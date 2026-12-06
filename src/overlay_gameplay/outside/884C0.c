@@ -3275,7 +3275,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 		if ((alienType == 1) && (alienInstances[arg0].unk24 == 1) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKF) && (target->typeIndex == 0) && (D_80052AD0 != 0) && !(D_80052A8C & 0xF)) {
 			func_80124118_1330C8(D_80052B34, 0x50);
 			playerStateFlags |= PLAYER_STATE_FLAG_HURT;
-			if ((D_80031420 & 3) == 3) {
+			if ((gameState & 3) == 3) {
 				randVal = func_800038E0_44E0();
 				randVal2 = func_800038E0_44E0();
 				CreateSpurtEffect(
@@ -6004,7 +6004,7 @@ void func_80088760_97710(AlienInstance *alien) {
 		alien->unk2C = (func_800038E0_44E0() % 0x28) + 0x3C; // random timer before stands up again
 
 		//random blood spurts?
-		if ((D_80031420 & 3) == 3) {
+		if ((gameState & 3) == 3) {
 			randomX = func_800038E0_44E0();
 			randomZ = func_800038E0_44E0();
 			randomSize = func_800038E0_44E0();
@@ -6201,7 +6201,7 @@ void OnDeathHandlerHuman(u8 arg0) {
 		if (temp_v0_2 & 0x600) {
 			temp_v0 = s0->unk24;
 			if ((temp_v0 == 1) || (temp_v0 == 0x1D)) {
-				if (D_80031420 & 3) {
+				if (gameState & 3) {
 					random[0] = func_800038E0_44E0();
 					random[1] = func_800038E0_44E0();
 					random[2] = func_800038E0_44E0();
@@ -6222,7 +6222,7 @@ void OnDeathHandlerHuman(u8 arg0) {
 				func_80137468_146418(arg0, 0x194);
 				temp_v0_2 = s0->flags;
 			} else {
-				if ((D_80031420 & 3) == 3) {
+				if ((gameState & 3) == 3) {
 					func_800E05B4_EF564(s0->unk0, s0->unk2, s0->unk4, 0xC8);
 					temp_v0 = s0->unk24;
 				}
@@ -6260,7 +6260,7 @@ void OnDeathHandlerHuman(u8 arg0) {
 		s0->unk2C = 0xFA0;
 	} else if ((s0->unk2C == 1) && (temp_v0_2 & 0x600)) {
 		temp_v0 = s0->unk24;
-		if (((temp_v0 == 1) || (temp_v0 == 0x1D)) && (D_80031420 & 3)) {
+		if (((temp_v0 == 1) || (temp_v0 == 0x1D)) && (gameState & 3)) {
 				random[0] = func_800038E0_44E0();
 				random[1] = func_800038E0_44E0();
 				random[2] = func_800038E0_44E0();
@@ -6277,7 +6277,7 @@ void OnDeathHandlerHuman(u8 arg0) {
 					0xFF,
 					0,
 					0xFF);
-		} else if ((D_80031420 & 3) == 3) {
+		} else if ((gameState & 3) == 3) {
 			func_800E05B4_EF564(s0->unk0, s0->unk2, s0->unk4, 0xC8);
 		}
 	}
@@ -6297,7 +6297,7 @@ void func_80089A2C_989DC(u8 arg0) {
 	s0 = &alienInstances[arg0];
 	temp_v0 = s0->flags;
 	if (!(temp_v0 & 0x100000)) {
-		if ((temp_v0 & 0x600) && (D_80031420 & 3)) {
+		if ((temp_v0 & 0x600) && (gameState & 3)) {
 			s32 temp_t1;
 
 			sp48 = func_800038E0_44E0();
@@ -6372,7 +6372,7 @@ void func_80089D04_98CB4(u8 arg0)
 		}
 		alienInstances[arg0].unk2C = 0x7D00; // set death timer 32000 - unnecessarily high, would last over 20 minutes if not for credits etc
 		s0->unk24 = 7;						 // falls to his knees
-		if ((alienInstances[arg0].unk26 == 0) && (D_80031420 & 3))
+		if ((alienInstances[arg0].unk26 == 0) && (gameState & 3))
 		{
 			CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2 + 0x28, alienInstances[arg0].unk4, 0, 0x7F, 0, 0x32, 3, 0x14, 0xFF, 0, 0xFF, 0, 0xFF);
 		}
@@ -6384,7 +6384,7 @@ void func_80089D04_98CB4(u8 arg0)
 	{
 		func_800BDDB4_CCD64(); // triggers visual effects - lightning, explosions, rings on ground
 	}
-	if ((!(D_80052A8C & 7)) && (D_80031420 & 3))
+	if ((!(D_80052A8C & 7)) && (gameState & 3))
 	{
 		new_var = 8;
 		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 5, 6, new_var, 0xFF, 0, 0xFF, 0, 0xFF);
@@ -6456,7 +6456,7 @@ void func_80089FAC_98F5C(u8 arg0)
 			}
 		}
 	}
-	if ((alienInstances[arg0].unk2C == 1) && (D_80031420 & 3))
+	if ((alienInstances[arg0].unk2C == 1) && (gameState & 3))
 	{
 		CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 1, 0, 0x50, 4, 0x14, 0x80, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 	}
@@ -6532,7 +6532,7 @@ void func_8008A3EC_9939C(u8 arg0) {
 
 	func_80137468_146418(arg0, 0x12);
 	if ((alienInstances[arg0].unk2C % 6) == 0) {
-		if (D_80031420 & 3) {
+		if (gameState & 3) {
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[typeEntry].unk0, D_8014DD50[typeEntry].unk2 - 0x8000, D_8014DD50[typeEntry].unk4, &sp84, &sp80, &sp7C);
 			tempF = (f32)((f64)(f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
 			pitch = coss(alienInstances[arg0].unk6 + 0x4000);
@@ -6791,7 +6791,7 @@ void func_8008B190_9A140(u8 arg0) {
 				alienInstances[arg0].unk2C = 1;
 			} else {
 				if (alienInstances[arg0].unk26 == 0) {
-					if (D_80031420 & 3) {
+					if (gameState & 3) {
 						CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4,
 							0, 1, 0, 0x3C, 8, 0x14, 0x80,
 							D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);

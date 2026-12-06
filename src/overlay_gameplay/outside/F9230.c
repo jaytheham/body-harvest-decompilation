@@ -164,7 +164,7 @@ Unk8009E8DC D_8013E5AC_14D55C[] = {
 
 f32 D_8013FC04_14EBB4[2] = {0.0f, 0.0f};
 
-void func_800EA280_F9230(void) { D_80047948 = 0; D_80157E7C = 4; }
+void func_800EA280_F9230(void) { weaponSelect = 0; D_80157E7C = 4; }
 
 void func_800EA298_F9248(s16 arg0) {
 	s16 temp = 0xC000 - arg0;
@@ -228,7 +228,7 @@ void func_800EA434_F93E4(void)
 	D_80157600.channels[0].posZ = 0.0f;
 	D_801575D0 = 0;
 	playerStateFlags = PLAYER_STATE_FLAG_MOVING;
-	D_801575DC = (s32)D_80047948;
+	D_801575DC = (s32)weaponSelect;
 	D_80157A38 = 2;
 	D_80157A3C = 0x40;
 	D_80157A48.unk404 = func_8000C6F4_D2F4();
@@ -1766,19 +1766,19 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_8001A068_1AC68();
 				playerStateFlags &= ~PLAYER_STATE_FLAG_COMM_LINK;
 			}
-		} else if (D_801575DC != D_80047948) {
+		} else if (D_801575DC != weaponSelect) {
 			if ((playerStateFlags & 4) != 4) {
 				func_800EB534_FA4E4(&D_80157600, ANIM_HOLSTER_OBJ, 0, 0);
 			}
 			if ((func_800EB9B4_FA964(&D_80157600) >= 2) && ((s32) func_800EB9BC_FA96C(&D_80157600) == 6)) {
-				osSyncPrintf("Selecting weapon:%d\n", D_80047948);
-				if ((D_80047948 >= 0xA) || (D_80047948 < 0)) {
-					D_80047948 = 1;
+				osSyncPrintf("Selecting weapon:%d\n", weaponSelect);
+				if ((weaponSelect >= 0xA) || (weaponSelect < 0)) {
+					weaponSelect = 1;
 				}
-				if ((D_80047948 == 1) && (func_800EF0B0_FE060(D_8013E45C_14D40C[1].modelDisplayList) == 0)) {
-					D_80047948 = 0;
+				if ((weaponSelect == 1) && (func_800EF0B0_FE060(D_8013E45C_14D40C[1].modelDisplayList) == 0)) {
+					weaponSelect = 0;
 				}
-				D_801575DC = (s32) D_80047948;
+				D_801575DC = (s32) weaponSelect;
 			}
 		}
 		if (D_8013E5AC_14D55C[D_80157600.unk40C].unk4 & 0x80) {

@@ -1113,7 +1113,7 @@ void func_8009811C_A70CC(void)
       interpolatedCamera.targetX = playerCamera.targetX;
       interpolatedCamera.targetY = playerCamera.targetY;
       interpolatedCamera.targetZ = playerCamera.targetZ;
-      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
+      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + currentObjective) & 0xFF;
       D_8014ED2E = 0; PlayDialogue(D_8013D3D4_14C384[sp2A0].music);
     }
     if (var_a1 == 0)
@@ -1345,7 +1345,7 @@ void func_8009811C_A70CC(void)
             D_8014ED1C = D_8014ED18;
             selectedZone = NULL;
             D_8014ED18 = 0.0f;
-            sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
+            sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + currentObjective) & 0xFF;
             PlayDialogue(D_8013D3D4_14C384[sp2A0].music);
             D_8004802C = 1;
           }
@@ -1902,7 +1902,7 @@ void func_8009811C_A70CC(void)
       gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
       gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
       gDPSetPrimColor(displayListCursor++, 0, 0, 0x80, 0xFF, 0xFF, 0xC8);
-      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + D_80048030) & 0xFF;
+      sp2A0 = (D_8013D3CC_14C37C[currentLevel - 1] + currentObjective) & 0xFF;
       func_800966EC_A569C(activeCamera, D_8013D3D4_14C384[sp2A0].x * 256, D_8013D3D4_14C384[sp2A0].z * 256, D_8013D3D4_14C384[sp2A0].size, 1);
       stageMarkerCamera.targetX = D_8013D3D4_14C384[sp2A0].x * 2;
       stageMarkerCamera.targetY = ((-D_8013D3D4_14C384[sp2A0].z) * 2) - 0x2E;

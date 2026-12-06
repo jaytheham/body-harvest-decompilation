@@ -1437,8 +1437,8 @@ D_80047722 = 0x80047722;
 D_80047724 = 0x80047724;
 D_80047726 = 0x80047726;
 D_80047728 = 0x80047728;
-D_80047948 = 0x80047948;
-D_8004794A = 0x8004794A;
+weaponSelect = 0x80047948;
+inventorySelect = 0x8004794A;
 D_8004794C = 0x8004794C;
 D_80047968 = 0x80047968;
 D_80047F80 = 0x80047F80;
@@ -1520,7 +1520,7 @@ frontendCamState = 0x800D7A18;
 linkedEffectPool = 0x800DE840;
 
 // overlay_gameplay_frontend BSS used by C or undefined_syms but not referenced from asm
-D_800D74A4 = 0x800D74A4;
+windowSelection = 0x800D74A4;
 D_800DE070 = 0x800DE070;
 
 // gameplay_buffers BSS (were absolute in undefined_syms.us.txt)

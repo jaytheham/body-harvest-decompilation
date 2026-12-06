@@ -299,7 +299,7 @@ extern s32 D_80256DEC;
 extern VehicleType vehicleTypes[0x14]; // 0x80257A00
 extern SignpostData signposts[0x20]; // signposts (US D_80258330) (src: EXE, high)
 extern s32 signStrings; // English sign strings (US D_80258390) (src: EXE, high)
-extern s32 signsDialogueOffsets; // English sign string offsets (accessed as u16[] via D_8006C550) (US D_80258F90) (src: EXE, high)
+extern s32 signsDialogueOffsets; // English sign string offsets (accessed as u16[] via dialogueOffsets) (US D_80258F90) (src: EXE, high)
 extern BuildingType buildingTypes[0x20]; // 0x80259090
 extern u8 D_80259470[];
 extern Unk80259490 vehicleStartInfos[128]; // vehicle instances as loaded from ROM, how is different from 8004DCD0? (US D_80259490) (src: EXE, high)

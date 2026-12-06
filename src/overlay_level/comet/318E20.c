@@ -1164,7 +1164,7 @@ void func_802D5BFC_319D4C(void) {
 
 void func_802D5C40_319D90(void) {
 	if (func_8000726C_7E6C(0x29) == 0) {
-		D_80047F9C = 1;
+		warpPointNumber = 1;
 		func_800072CC_7ECC(0x29);
 		D_802E7C3C = 0x28;
 		EnqueueCallback(&func_802D5BFC_319D4C);
@@ -1173,7 +1173,7 @@ void func_802D5C40_319D90(void) {
 
 void func_802D5C98_319DE8(void) {
 	if (func_8000726C_7E6C(0x2A) == 0) {
-		D_80047F9C = 2;
+		warpPointNumber = 2;
 		func_800072CC_7ECC(0x2A);
 		D_802E7C3C = 0x28;
 		EnqueueCallback(&func_802D5BFC_319D4C);
@@ -1182,7 +1182,7 @@ void func_802D5C98_319DE8(void) {
 
 void func_802D5CF0_319E40(void) {
 	if (func_8000726C_7E6C(0x2B) == 0) {
-		D_80047F9C = 3;
+		warpPointNumber = 3;
 		func_800072CC_7ECC(0x2B);
 		D_802E7C3C = 0x28;
 		EnqueueCallback(&func_802D5BFC_319D4C);
@@ -1193,14 +1193,14 @@ void func_802D5D48_319E98(void) {
 	if (func_8000726C_7E6C(0x2C) != 0) {
 		return;
 	}
-	D_80047F9C = 4;
+	warpPointNumber = 4;
 	func_800072CC_7ECC(0x2C);
 	D_802E7C3C = 0x28;
 	EnqueueCallback(&func_802D5BFC_319D4C);
 }
 
 void func_802D5DA0_319EF0(void) {
-	D_80047F9C = 5;
+	warpPointNumber = 5;
 	D_802E7C3C = 0;
 	EnqueueCallback(func_802D5BFC_319D4C);
 }
@@ -1664,26 +1664,26 @@ s32 func_802D67A8_31A8F8(void) {
 
 void func_802D7548_31B698(void) {
 	if (D_80052ACA != GAME_PHASE_BOSS) {
-		if ((IsPlayerWithinXTilesOf(0x5C, 0x1F, 0x0E) != 0) && (D_80048030 < 1)) {
+		if ((IsPlayerWithinXTilesOf(0x5C, 0x1F, 0x0E) != 0) && (currentObjective < 1)) {
 			SetObjective(1);
 		}
-		if ((IsPlayerWithinXTilesOf(-0x14, 0x52, 4) != 0) && (D_80048030 < 2)) {
+		if ((IsPlayerWithinXTilesOf(-0x14, 0x52, 4) != 0) && (currentObjective < 2)) {
 			SetObjective(2);
 		}
-		if ((IsPlayerWithinXTilesOf(0x2B, 0, 6) != 0) && (D_80048030 < 3)) {
+		if ((IsPlayerWithinXTilesOf(0x2B, 0, 6) != 0) && (currentObjective < 3)) {
 			SetObjective(3);
 		}
-		if ((func_8000726C_7E6C(0x1E) != 0) && (D_80048030 < 4)) {
+		if ((func_8000726C_7E6C(0x1E) != 0) && (currentObjective < 4)) {
 			SetObjective(4);
 		}
 		if ((func_8000726C_7E6C(0x2D) != 0) &&
 			(func_8000726C_7E6C(0x2E) != 0) &&
 			(func_8000726C_7E6C(0x2F) != 0) &&
 			(func_8000726C_7E6C(0x30) != 0) &&
-			(D_80048030 < 5)) {
+			(currentObjective < 5)) {
 			SetObjective(5);
 		}
-		if ((func_8000726C_7E6C(0x1F) != 0) && (D_80048030 < 6)) {
+		if ((func_8000726C_7E6C(0x1F) != 0) && (currentObjective < 6)) {
 			SetObjective(6);
 		}
 	}
@@ -1825,7 +1825,7 @@ void func_802D7C1C_31BD6C(u8 arg0) {
 		entry->unk2 = temp_v0 - (90 - alienInstances[arg0].unk2C * 2);
 	}
 
-	if (alienInstances[arg0].unk2C == 0x28 && (D_80031420 & 3)) {
+	if (alienInstances[arg0].unk2C == 0x28 && (gameState & 3)) {
 		CreateSpurtEffect(alienInstances[arg0].unk0, (s16)(alienInstances[arg0].unk2 + 70), alienInstances[arg0].unk4,
 			0, 1, 0, 0x46, 0xA, 0xC, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 80), 0x32, 0xFF);
 	}
@@ -2248,7 +2248,7 @@ void func_802D9128_31D278(u8 arg0) {
 		}
 	}
 
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		CreateSpurtEffect(inst->unk0, inst->unk2, inst->unk4, 0, 1, 0, 0x64, 0xC, 0xF, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 0x50), 0x32, 0xFF);
 	}
 
@@ -2955,7 +2955,7 @@ void func_802DB1D4_31F324(u8 arg0) {
 	} else {
 		alienInstances[arg0].speed = 0;
 		alienInstances[arg0].unkA += 0x4B;
-		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (D_80031420 & 3)) {
+		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (gameState & 3)) {
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[chain0].unk0, (s16)(D_8014DD50[chain0].unk2 - 0x8000), D_8014DD50[chain0].unk4, &effectX, &effectY, &effectZ);
 			sp78 = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 			sp74 = (f32)(-((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0));
@@ -5355,7 +5355,7 @@ void func_802E3E64_327FB4(u8 arg0) {
 
 	func_802E205C_3261AC(arg0);
 
-	if (D_8014D17C == 0 && !(D_80052A8C & 3) && (D_80031420 & 3)) {
+	if (D_8014D17C == 0 && !(D_80052A8C & 3) && (gameState & 3)) {
 		func_80128504_1374B4(inst, 0, &sp64, &sp60, &sp5C);
 
 		temp_ptr = &D_8014DD50[sp94];

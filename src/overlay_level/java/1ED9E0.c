@@ -1200,7 +1200,7 @@ void func_802D795C_1F066C(void) {
 }
 
 void func_802D7980_1F0690(void) {
-	switch (D_80048030) {
+	switch (currentObjective) {
 	case 0:
 		if (IsPlayerWithinXTilesOf(-0x11, 0x43, 2) != 0) {
 			SetObjective(1);
@@ -3456,7 +3456,7 @@ void func_802DE594_1F72A4(u8 arg0) {
 			func_802DDE04_1F6B14(arg0);
 		}
 		if ((alienInstances[arg0].flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) == (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) {
-			if (D_80031420 & 3) {
+			if (gameState & 3) {
 				func_80128428_1373D8(&alienInstances[arg0], 0, 0, 0xC6, &x, &y, &z);
 				sine = ((f64) (f32) sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
 				CreateSpurtEffect(x, y, z, (s8) (s32) (sine * 128.0f), 0, (s32) ((f32) -((f64) (f32) coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0) * 128.0f), 0x28, 0x14, 1, 0x96, D_8013E3C0_14D370[1].r, D_8013E3C0_14D370[1].g, D_8013E3C0_14D370[1].b, 0xFF);

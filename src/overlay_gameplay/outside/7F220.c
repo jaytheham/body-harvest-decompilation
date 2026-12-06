@@ -122,34 +122,34 @@ void func_80070440_7F3F0(void)
 	s16 sp26;
 	func_8001599C_1659C();
 	new_var = D_8003E000_3EC00;
-	osSyncPrintf("WarpPointNumber = %d\n", D_80047F9C);
+	osSyncPrintf("WarpPointNumber = %d\n", warpPointNumber);
 	if (beaconsDeployed == 0 || currentLevel == LEVEL_COMET)
 	{
 		currentShieldWallIndex = 0;
 	}
 	else
 	{
-		currentShieldWallIndex = D_80047F9C - 1;
+		currentShieldWallIndex = warpPointNumber - 1;
 	}
-	if (D_80047F9C == 5)
+	if (warpPointNumber == 5)
 	{
-		currentShieldWallIndex = new_var[currentLevel - 1][D_80047F9C].unk4;
+		currentShieldWallIndex = new_var[currentLevel - 1][warpPointNumber].unk4;
 		weaponSlots[0] = 2;
 		sp26 = (weaponSlots[1] = 0);
 		var_a0 = (weaponSlots[2] = (weaponSlots[3] = (weaponSlots[4] = (weaponSlots[5] = sp26))));
 		weaponSlots[6] = var_a0;
 	}
 
-	spawnX = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk0 << 8;
-	spawnY = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk2 << 8;
-	temp_t5 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk6;
+	spawnX = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk0 << 8;
+	spawnY = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk2 << 8;
+	temp_t5 = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk6;
 	D_801493A0 = -0x6F;
 	D_80149398 = 0x6F;
 	D_801493A4 = -0x6F;
 	D_8014939C = 0x6F;
 	D_80052B2C = &D_80052AE8;
-	vehicleStartInfos[0].unk0 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk0;
-	vehicleStartInfos[0].unk2 = D_8003E000_3EC00[currentLevel - 1][D_80047F9C].unk2;
+	vehicleStartInfos[0].unk0 = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk0;
+	vehicleStartInfos[0].unk2 = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk2;
 	vehicleStartInfos[0].unk8 = temp_t5;
 	D_80052AD0 = 1;
 	D_80052A8C = 0;
@@ -235,7 +235,7 @@ void func_80070440_7F3F0(void)
 	func_800A5D3C_B4CEC();
 	func_80073A74_82A24();
 	func_800AE588_BD538();
-	if ((D_80047F9C == 5) && (currentLevel != LEVEL_COMET))
+	if ((warpPointNumber == 5) && (currentLevel != LEVEL_COMET))
 	{
 		func_800AF348_BE2F8(0x32);
 	}
@@ -876,7 +876,7 @@ void doOutsideGameplayLoop(void)
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
-		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (D_8006C558 == (-1)))
+		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
 		{
 			currentControllerStates[0].button = 0;
 			currentControllerStates[0].stick_x = 0;

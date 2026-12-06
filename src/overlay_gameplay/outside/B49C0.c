@@ -58,7 +58,7 @@ void func_800A5A50_B4A00(s32 arg0, s32 arg1) {
 	D_8014F800 = 1;
 	osSyncPrintf("Activate beacon %d\n", arg0);
 	if (D_80151DD0 == 0) { // beacons disabled starting when human meter is 2 away from game over - set by func_800BDDCC
-		D_80047F9C = arg0 + 1;
+		warpPointNumber = arg0 + 1;
 		sp1C = func_80009F18_AB18(arg1);
 		func_80116784_125734();
 		if (sp1C == 1) {

@@ -764,7 +764,7 @@ void ExecuteAmbulanceOnBridge(void) {
 		DequeueCallback(ExecuteAmbulanceOnBridge);
 	}
 	greeceAmbulanceBridgeTimer = greeceAmbulanceBridgeTimer + 1;
-	if (greeceAmbulanceBridgeTimer == 0x9C4 && D_80048030 == 0xF) {
+	if (greeceAmbulanceBridgeTimer == 0x9C4 && currentObjective == 0xF) {
 		IncrementObjective();
 	}
 }
@@ -1171,7 +1171,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 // AI - Mission progression state machine
 // case 0x45 through mission dispatcher.. what is this?
 void func_802D6D20_18F830(void) {
-	switch (D_80048030) {
+	switch (currentObjective) {
 	case 0:
 		if (IsPlayerWithinXTilesOf(-0x25, -0x32, 1) != 0) {
 			SetObjective(1);
@@ -1948,7 +1948,7 @@ void func_802D8D84_191894(u8 arg0)
 		if ((alienInstances[arg0].unk2C % 6) == 0)
 		{
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[nodeId].unk0, D_8014DD50[nodeId].unk2 - 0x8000, D_8014DD50[nodeId].unk4, &sp60, &sp5C, &sp58);
-			if (D_80031420 & 3)
+			if (gameState & 3)
 			{
 				CreateSpurtEffect((s16)sp60, (s16)sp5C, (s16)sp58, 0, 1, 0, 0x32, 5, 6, 0x80, 0, 0xB4 - (func_800038E0_44E0() % 0x50), 0, 0xFF);
 			}
@@ -2586,11 +2586,11 @@ void func_802DA3EC_192EFC(u8 arg0)
 			alienTypes[27].unk12 = 0;
 		}
 		{
-			if ((((highAlert != 0) && (alienInstances[arg0].hitPoints < (alienTypes[27].unk3A >> 1))) && (!(D_80052A8C & 1))) && (D_80031420 & 3))
+			if ((((highAlert != 0) && (alienInstances[arg0].hitPoints < (alienTypes[27].unk3A >> 1))) && (!(D_80052A8C & 1))) && (gameState & 3))
 			{
 				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, -0x7F, 0, 0x14, 0xC, 8, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 			}
-			if ((alienInstances[arg0].flags & 0x80000000) && (D_80031420 & 3))
+			if ((alienInstances[arg0].flags & 0x80000000) && (gameState & 3))
 			{
 				CreateSpurtEffect(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, 0, 0x7F, 0, 0x78, 0xA, 0xA, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 			}
@@ -2979,7 +2979,7 @@ void func_802DC500_195010(u8 arg0)
 		sp8C[0] += alienInstances[arg0].unk0;
 		sp8C[1] += alienInstances[arg0].unk2;
 		sp8C[2] += alienInstances[arg0].unk4;
-		if (D_80031420 & 3)
+		if (gameState & 3)
 		{
 			rnd1 = func_800038E0_44E0();
 			rnd2 = func_800038E0_44E0();
@@ -3120,7 +3120,7 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 				func_80128504_1374B4(&alienInstances[arg0], 1, &sp6C, &sp68, &sp64);
 				angle = alienInstances[arg0].unk6;
 
-				if (D_80031420 & 3)
+				if (gameState & 3)
 				{
 					CreateSpurtEffect(
 						(s16)sp6C,

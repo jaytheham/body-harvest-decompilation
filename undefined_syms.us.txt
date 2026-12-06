@@ -23,7 +23,7 @@ D_040AAE40 = 0x040AAE40;
 D_040B1A40 = 0x040B1A40;
 D_D040F50 = 0x0D040F50;
 
-D_803DA800 = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
+zBuffer = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
 
 /* RSP and RDP commands take physical RDRAM addresses. */
 graphicsUcodeTextPhysical = (rsp_audioucode_s + 0xE20) - 0x80000000;
@@ -31,7 +31,7 @@ graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
 screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
 outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
 buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
-zBufferPhysical = D_803DA800 - 0x80000000;
+zBufferPhysical = zBuffer - 0x80000000;
 
 /* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
    sign-extended, so when its bit 15 is set the value it is given is 0x10000 lower. */
@@ -148,7 +148,7 @@ D_8013BCCC_Vector = D_8013BCCC_14AC7C;
 D_8013BCD4_Vector = D_8013BCD4_14AC84;
 /* Word-array views. */
 D_8004758B = currentControllerStates + 3;
-D_80031420_Options = D_80031420;
+D_80031420_Options = gameState;
 D_80068084_TextRead = displayWidth;
 CollisionHitRecord = D_8015F9D0;
 debugCameraDistanceX = D_8013E438_14D3E8; /* 0x8013E438 */
@@ -223,7 +223,7 @@ D_80052B44 = D_80052B40 + 0x4;
 /* 40720.c */
 D_80052B48_Reset = D_80052B48;
 D_800D7490 = interfaceItems + 0x6D0;
-frontendSelectedEntry = D_800D74A4;
+frontendSelectedEntry = windowSelection;
 /* animation_channels.c */
 D_80059C90_words = D_80059C90;
 /* 4DC90.c */

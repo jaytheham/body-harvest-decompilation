@@ -337,7 +337,7 @@ s32 D_80031410 = 0;
 s32 D_80031414 = 0;
 f32 D_80031418 = 1.8f;
 f32 D_8003141C = 0.6f; // Fraction of damage to Adam in easy mode
-s32 D_80031420 = 0x7B;
+s32 gameState = 0x7B; // (US D_80031420) (src: EXE, high)
 s32 D_80031424[] = {0, 0, 1, 2, 3, 4, 0x29, 0x4B, 0x4F, 0x14, 0};
 
 s32 D_80031450_32050 = 0;
@@ -881,7 +881,7 @@ s32 func_8000726C_7E6C(u64 key) {
 void func_800072CC_7ECC(u64 arg0) {
 	if (arg0 == 0x41) {
 		if (currentLevel != LEVEL_COMET) {
-			D_80047F9C = 5;
+			warpPointNumber = 5;
 		}
 		gameInfoFlags |= 1;
 		D_80052A98[currentLevel - 1].score = D_80052B2C->unk30;
@@ -971,7 +971,7 @@ void func_80007570_8170(void)
 	s32 temp;
 	s32 i;
 	beaconsDeployed = 0;
-	D_80047F9C = 0;
+	warpPointNumber = 0;
 	currentShieldWallIndex = 0;
 	weaponSlots[0] = 2;
 	for (i = 1; i < 7; i++)
@@ -986,7 +986,7 @@ void func_80007570_8170(void)
 	missionCompleteSet = 0;
 	D_8004D150 = 0;
 	missionFailSet = 0;
-	D_80048030 = 0;
+	currentObjective = 0;
 	D_8004DC5C = 0;
 	temp = D_80048028 >> ((currentLevel * 3) + 0x1D);
 	if (temp & 1)
@@ -1009,16 +1009,16 @@ void func_80007570_8170(void)
 // US func_80007690_8290 (src: GUESS, high)
 // EU func_800076C8_82C8
 void IncrementObjective(void) {
-	D_80048030 = D_80048030 + 1;
-	osSyncPrintf("Increment objective %d\n", D_80048030);
+	currentObjective = currentObjective + 1;
+	osSyncPrintf("Increment objective %d\n", currentObjective);
 	QueueMessage(1);
 }
 
 // US func_800076D4_82D4
 void SetObjective(s32 arg0) {
 	osSyncPrintf("Set objective %d\n", arg0);
-	if (D_80048030 < arg0) {
-		D_80048030 = (u8) arg0;
+	if (currentObjective < arg0) {
+		currentObjective = (u8) arg0;
 		QueueMessage(1);
 	}
 }

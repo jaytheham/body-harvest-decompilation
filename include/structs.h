@@ -41,7 +41,7 @@ typedef struct MissionInfo {
 } MissionInfo;
 
 typedef enum GameStateFlags {
-	GAME_STATE_FLAG_UNK1 = 1, // AI - D_80031420 is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
+	GAME_STATE_FLAG_UNK1 = 1, // AI - gameState is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
 	GAME_STATE_FLAG_BLACK_ADAM = 2, // AI - bit 1 is the upper bit of the blood setting (mask 3); no separate reader of it was found
 	GAME_STATE_FLAG_UNK3 = 4, // AI - the aim option: flips the sign the stick is added to the aim yaw with (101840.c); read from the code
 	GAME_STATE_FLAG_UNK4 = 8, // AI - low bit of the music volume (mask 0x18, shift 3)
@@ -1817,12 +1817,12 @@ typedef struct {
 	/* 0x00 */ SaveAreaStat areaStats[6]; // 48 bytes (6 areas)
 	/* 0x30 */ u8 levelAndArea;          // low nibble=level, high nibble=area stage
 	/* 0x31 */ u8 warpPoint;             // warp point number
-	/* 0x32 */ u8 gameStateFlags[4];     // D_80031420
+	/* 0x32 */ u8 gameStateFlags[4];     // gameState
 	/* 0x36 */ u8 saveData[6];           // D_80047FA8[0..5]
 	/* 0x3C */ u8 weaponSlots[7];        // weaponSlots[0..6]
 	/* 0x43 */ u8 keys[8];              // D_8004DC48 (64-bit flags)
 	/* 0x4B */ u8 dcPacked;              // (D_8004DC5C << 4) | D_8004DC5E
-	/* 0x4C */ u8 artifacts[2];          // D_80048026 (16-bit LE)
+	/* 0x4C */ u8 artifacts[2];          // alienArtefacts (16-bit LE)
 	/* 0x4E */ u8 unk48028[2];          // D_80048028 (16-bit LE)
 	/* 0x50 */ u8 flags2[8];            // D_8004DC50 (64-bit flags)
 	/* 0x58 */ u8 playTime[4];           // D_80052A90 (32-bit LE)
@@ -1830,7 +1830,7 @@ typedef struct {
 	/* 0x5D */ u8 d4d154[4];            // D_8004D154 (32-bit LE)
 	/* 0x61 */ u8 d4d158[4];            // D_8004D158 (32-bit LE)
 	/* 0x65 */ u8 weaponDamages[7];      // shifted weapon damage values
-	/* 0x6C */ u8 objective;             // D_80048030
+	/* 0x6C */ u8 objective;             // currentObjective
 	/* 0x6D */ u8 gamestateBitflags;     // D_80052ACD
 	/* 0x6E */ u8 unkValues[4];          // D_8004815C/E/60/62
 	/* 0x72 */ u8 pad[4];                // padding to 0x76 bytes

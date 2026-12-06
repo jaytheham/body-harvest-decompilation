@@ -269,13 +269,13 @@ D_040A6650 = 0x040A6650;
 D_040A8F70 = 0x040A8F70;
 
 
-D_80031420_Options = D_80031420; /* 0x80031450 */
+D_80031420_Options = gameState; /* 0x80031450 */
 
 
 
-D_800D74A8 = D_800D74A4 + 4;
+D_800D74A8 = windowSelection + 4;
 
-frontendSelectedEntry = D_800D74A4;
+frontendSelectedEntry = windowSelection;
 
 
 D_802E7C44_Write = D_802E7C44;
@@ -319,8 +319,8 @@ graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
 screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
 outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
 buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
-D_803DA800 = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
-zBufferPhysical = D_803DA800 - 0x80000000;
+zBuffer = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
+zBufferPhysical = zBuffer - 0x80000000;
 
 /* Auto symbols inside a larger label or a C file's data. */
 /* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
@@ -372,7 +372,7 @@ D_800D6D90 = D_800D6460 + 0x1460;
 D_800D6D98 = D_800D6460 + 0x1468;
 D_800D6DA8 = D_800D6460 + 0x1478;
 D_800D7490 = D_800D6460 + 0x1B60;
-D_800D74A4 = D_800D6460 + 0x1B74;
+windowSelection = D_800D6460 + 0x1B74;
 D_800D74A6 = D_800D6460 + 0x1B76;
 D_800D74AA = D_800D6460 + 0x1B7A;
 D_800D74AC = D_800D6460 + 0x1B7C;
@@ -406,7 +406,7 @@ D_800D7A5C = D_800D6460 + 0x212C;
 D_800D7A60 = D_800D6460 + 0x2130;
 D_800D7A68 = D_800D6460 + 0x2138;
 D_800D7A84 = D_800D6460 + 0x2154;
-D_800D7A86 = D_800D6460 + 0x2156;
+newAmbientLight = D_800D6460 + 0x2156;
 D_800D7A8D = D_800D6460 + 0x215D;
 D_800D7A90 = D_800D6460 + 0x2160;
 D_800D7B08 = D_800D6460 + 0x21D8;

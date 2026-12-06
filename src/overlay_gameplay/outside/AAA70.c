@@ -1307,9 +1307,9 @@ void func_8009FB58_AEB08(void) {
 		s32 centerX;
 		s32 centerZ;
 
-		centerX = (D_8006C56D << 8) + 0x80;
+		centerX = (wayPointX << 8) + 0x80;
 		player = D_80052B34;
-		centerZ = (D_8006C56E << 8) + 0x80;
+		centerZ = (wayPointZ << 8) + 0x80;
 		if ((player->unk0 >= centerX - 0x200) && (player->unk0 <= centerX + 0x200) &&
 			(player->unk4 >= centerZ - 0x200) && (player->unk4 <= centerZ + 0x200)) {
 			gzip_data_0000 = 0;
@@ -1789,7 +1789,7 @@ void OpenPauseMenuIfStartPressed(void) {
 		D_8014ED54 = 0;
 		D_80050AD0 = D_80050AD4;
 		D_801591D4 = D_80052B34->unk6;
-		D_8014ED40 = D_8004794A;
+		D_8014ED40 = inventorySelect;
 		func_800153D8_15FD8(0xC6);
 	}
 }

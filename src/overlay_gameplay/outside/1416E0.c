@@ -1559,9 +1559,9 @@ void func_80136570_145520(void) {
 	D_80034464_35064 = D_80034460_35060;
 	D_8003446C_3506C = D_80034468_35068;
 	D_80034474_35074 = D_80034470_35070;
-	D_8006C554 = D_8006C550;
+	D_8006C554 = dialogueOffsets;
 	D_80034460_35060 = &signStrings;
-	D_8006C550 = &signsDialogueOffsets;
+	dialogueOffsets = &signsDialogueOffsets;
 }
 
 // US func_801365E0_145590

@@ -2687,12 +2687,12 @@ void func_800C8294_D7244(void) {
 			if (entrySub->flags & 1) {
 				if (entrySub->flags & 0x18) {
 					if (effectUnits[linkedIndex].displayList == (Gfx *)&D_502D390) {
-						if ((D_80031420 & 3) == 3) {
-							if ((D_80031420 & 3) && (currentLevel == LEVEL_SIBERIA) &&
+						if ((gameState & 3) == 3) {
+							if ((gameState & 3) && (currentLevel == LEVEL_SIBERIA) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
 								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0, 0xFF, 0, 0xFF);
-							} else if ((D_80031420 & 3) == 3) {
+							} else if ((gameState & 3) == 3) {
 								func_800DF9C8_EE978(entrySub->position[0], entrySub->position[1], entrySub->position[2], 0x32, 0, &sp84);
 								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0xFF, 0, 0, 0xFF);
@@ -9697,7 +9697,7 @@ void func_800DFEE4_EEE94(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		func_800DEA08_ED9B8(arg0, arg1, arg2, 0x28, 8, 4, 0x14, 0xC8, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b);
 		CreateSpurtEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 4, func_800038E0_44E0() % 4, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 	}
@@ -9827,7 +9827,7 @@ void func_800E05B4_EF564(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u16 sp50;
 	u16 sp4E;
 
-	if ((D_80031420 & 3) == 3) {
+	if ((gameState & 3) == 3) {
 		arg3 = arg3 / 16;
 		if (arg3 <= 0) {
 			arg3 = 1;
@@ -9856,7 +9856,7 @@ void func_800E0764_EF714(s16 arg0) {
 	u16 sp4E;
 	u16 sp4C;
 
-	if ((D_80031420 & 3) == 3) {
+	if ((gameState & 3) == 3) {
 		arg0 = arg0 / 16;
 		if (arg0 <= 0) {
 			arg0 = 1;
@@ -9879,7 +9879,7 @@ void func_800E093C_EF8EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 	u16 rand1;
 	u16 rand2;
 
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		rand2 = func_800038E0_44E0();
 		rand1 = func_800038E0_44E0();
 		rand0 = func_800038E0_44E0();
@@ -9899,7 +9899,7 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 	u16 sp48;
 	u16 sp46;
 
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		sp46 = func_800038E0_44E0();
 		sp48 = func_800038E0_44E0();
 		sp4A = func_800038E0_44E0();

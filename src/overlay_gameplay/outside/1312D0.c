@@ -2140,9 +2140,9 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	}
 
 	if ((arg0 == (EntityInstance *)D_80052B34) && (D_801591A8 == 0)) {
-		if (D_80048140[weaponSlots[D_8004794A]] > 0) {
-			D_80048140[weaponSlots[D_8004794A]] -= 1;
-		} else if (D_80048140[weaponSlots[D_8004794A]] != -0x8000) {
+		if (aAmmunition[weaponSlots[inventorySelect]] > 0) {
+			aAmmunition[weaponSlots[inventorySelect]] -= 1;
+		} else if (aAmmunition[weaponSlots[inventorySelect]] != -0x8000) {
 			return NULL;
 		}
 	}

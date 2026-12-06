@@ -381,7 +381,7 @@ s16 D_800FCF46;
 u8 D_800FCF48[0x4];
 
 void func_8008BAA0_173B60(void) {
-	D_8004794A = 0;
+	inventorySelect = 0;
 	D_800FCF22 = 0x80;
 	D_800FCF24 = -1;
 	D_800FCF26 = 0x80;
