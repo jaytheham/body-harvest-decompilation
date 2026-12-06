@@ -1285,7 +1285,7 @@ void func_802D6F7C_18FA8C(void)
 	sp30 = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052A00);
 	sp2C = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052AC0);
 
-	sp58 = D_80052B34->unk4C + ((((f32)sins(D_80052B34->unk6)) / 32768.0) * sp5C);
+	sp58 = D_80052B34->realXPos + ((((f32)sins(D_80052B34->unk6)) / 32768.0) * sp5C);
 	sp54 = D_80052B34->unk54 - ((((f32)coss(D_80052B34->unk6)) / 32768.0) * sp5C);
 	sp48 = sqrtf(((D_8004DCAC - sp58) * (D_8004DCAC - sp58)) + ((sp54 - D_8004DCB0) * (sp54 - D_8004DCB0)));
 	temp_v0 = func_80003824_4424(sp58 - D_8004DCAC, sp54 - D_8004DCB0) - D_80052B34->unk6;
@@ -1306,7 +1306,7 @@ void func_802D6F7C_18FA8C(void)
 		sp30[i].unk8.unk0 -= temp_a1;
 	}
 
-	sp50 = D_80052B34->unk4C - ((((f32)sins(D_80052B34->unk6)) / 32768.0) * sp5C);
+	sp50 = D_80052B34->realXPos - ((((f32)sins(D_80052B34->unk6)) / 32768.0) * sp5C);
 	sp4C = D_80052B34->unk54 + ((((f32)coss(D_80052B34->unk6)) / 32768.0) * sp5C);
 	sp48 = sqrtf(((D_8004DCB4 - sp50) * (D_8004DCB4 - sp50)) + ((sp4C - D_8004DCB8) * (sp4C - D_8004DCB8)));
 	temp_v0 = func_80003824_4424(sp50 - D_8004DCB4, sp4C - D_8004DCB8) - D_80052B34->unk6;

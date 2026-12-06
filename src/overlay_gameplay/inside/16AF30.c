@@ -2664,12 +2664,12 @@ void func_8008B1A8_173268(void) {
 // AI - Main update and render entry point: update effects, then render
 void func_8008B474_173534(void) {
 	func_8008311C_16B1DC();
-	D_800FB6F0.x = (s16) D_800E6A78.unk4C - D_800FB6E8.x;
+	D_800FB6F0.x = (s16) D_800E6A78.realXPos - D_800FB6E8.x;
 	D_800FB6F0.y = (s16) D_800E6A78.unk50 - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.unk54 - D_800FB6E8.z;
 	func_80086D88_16EE48();
 	func_8008A5E4_1726A4();
-	D_800FB6E8.x = (s16) (s32) D_800E6A78.unk4C;
+	D_800FB6E8.x = (s16) (s32) D_800E6A78.realXPos;
 	D_800FB6E8.y = (s16) (s32) D_800E6A78.unk50;
 	D_800FB6E8.z = (s16) (s32) D_800E6A78.unk54;
 }

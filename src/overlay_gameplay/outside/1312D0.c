@@ -3795,7 +3795,7 @@ void func_8012E258_13D208(void) {
 										for (j = 4; j--;) {
 											f32 fx;
 											f32 fz;
-											fx = D_80159D78[j] + vehicle->unk4C;
+											fx = D_80159D78[j] + vehicle->realXPos;
 											fz = D_80159D98[j] + vehicle->unk54;
 											if ((f32)minX < fx) {
 												minX = (s16)fx;

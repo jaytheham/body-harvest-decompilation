@@ -1038,7 +1038,7 @@ typedef struct {
 	/* 0x49 */ u8 pad49[3];
 	union {
 		struct {
-			/* 0x4C */ f32 unk4C; // X position as float
+			/* 0x4C */ f32 realXPos; // X position as float (US unk4C) (src: EXE, high)
 			/* 0x50 */ f32 unk50; // Y position as float
 			/* 0x54 */ f32 unk54; // Z position as float
 		};
