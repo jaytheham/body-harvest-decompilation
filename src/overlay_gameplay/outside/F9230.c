@@ -487,13 +487,15 @@ void func_800EADF8_F9DA8(VehicleInstance *arg0, s16 arg1) {
 }
 
 // Set player swimming flag
-void func_800EB05C_FA00C(void) {
+// US func_800EB05C_FA00C (src: GUESS, high)
+void StartPlayerSwimming(void) {
 	osSyncPrintf("Player start swimming\n");
 	playerStateFlags |= PLAYER_STATE_FLAG_SWIMMING;
 }
 
 // Clear player swimming flag
-void func_800EB090_FA040(void) {
+// US func_800EB090_FA040 (src: GUESS, high)
+void StopPlayerSwimming(void) {
 	osSyncPrintf("Player stops swimming\n");
 	playerStateFlags &= ~PLAYER_STATE_FLAG_SWIMMING;
 }
@@ -856,10 +858,10 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		osSyncPrintf("attempt to exit to point %d,%d,%d\n", arg0, arg1, arg2);
 		D_80157600.channels[0].posY = 145.0f;
 		if ((waterLevel - 0x24) >= arg1) {
-			func_800EB05C_FA00C();
+			StartPlayerSwimming();
 			return;
 		}
-		func_800EB090_FA040();
+		StopPlayerSwimming();
 	}
 }
 
@@ -1105,7 +1107,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 				D_801575C2 = var_v1;
 				spBA = (s16)(func_800B84D0_C7480(D_801575C0, var_v1) >> 8);
 				if ((((waterLevel - 0x24) >= spBA) && (spBA < (func_800B84D0_C7480(arg0->unk0, arg0->unk4) >> 8))) || (D_80159320 & 0x1000)) {
-					func_800EB05C_FA00C();
+					StartPlayerSwimming();
 					func_800EB534_FA4E4(&D_80157600, ANIM_DIVING, 0, 0.0f);
 				}
 			}
@@ -1294,7 +1296,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 					D_801575C2 = var_v1;
 
 					if ((waterLevel - 0x24) < (s16)(func_800B84D0_C7480(D_801575C0, var_v1) >> 8)) {
-						func_800EB090_FA040();
+						StopPlayerSwimming();
 						if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 							func_800EB534_FA4E4(&D_80157600, ANIM_SWIMMING_STANDUP, 0, 0.0f);
 							osSyncPrintf("Animate player stop swimming\n");
@@ -1580,11 +1582,11 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_800FB468_10A418(arg0, (f32) D_801575E0.coordinates[1][((volatile Unk801575E0 *)&D_801575E0)->unk4]);
 				func_800FB484_10A434(arg0, (f32) D_801575E0.coordinates[2][D_801575E0.unk4]);
 				if ((waterLevel - 0x24) >= arg0->unk2) {
-					func_800EB05C_FA00C();
+					StartPlayerSwimming();
 					interactionProgress = 24.0f;
 					func_800EB534_FA4E4(&D_80157600, ANIM_TREAD_WATER, 4, 0);
 				} else {
-					func_800EB090_FA040();
+					StopPlayerSwimming();
 					func_800EB534_FA4E4(&D_80157600, ANIM_DEFAULT, 0, 0);
 				}
 				D_80048188 = 0;
@@ -1641,7 +1643,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 		} else {
 			spA4 = ANIM_WALKING;
 			if ((waterLevel - 0x24) >= arg0->unk2) {
-				func_800EB05C_FA00C();
+				StartPlayerSwimming();
 			}
 			if ((playerStateFlags & PLAYER_STATE_FLAG_LOW_HEALTH) == PLAYER_STATE_FLAG_LOW_HEALTH) {
 				spA0 = ANIM_TIRED;

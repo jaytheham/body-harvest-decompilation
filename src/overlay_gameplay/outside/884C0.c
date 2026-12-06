@@ -468,7 +468,7 @@ void RemoveAlien(s32 arg0)
 				alienWaves[waveIndex].unk10--;
 				if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS))
 				{
-					func_800AF52C_BE4DC(waveIndex);
+					SetWaveFailed(waveIndex);
 				}
 			}
 		}
@@ -477,7 +477,7 @@ void RemoveAlien(s32 arg0)
 	{
 		if (alien->hitPoints > 0)
 		{
-			func_800F375C_10270C(alien->flags & 7);
+			FreeWalker(alien->flags & 7);
 		}
 		else
 		{
@@ -784,7 +784,7 @@ s32 func_8007A4F8_894A8(s32 arg0)
 	alienInstances[alienIdx].flags &= ~(ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
 	if (alienInstances[alienIdx].flags & ALIEN_FLAG_WALKER_SLOT)
 	{
-		func_800F375C_10270C((s8)(alienInstances[alienIdx].flags & 7));
+		FreeWalker((s8)(alienInstances[alienIdx].flags & 7));
 		alienInstances[alienIdx].flags &= ~ALIEN_FLAG_WALKER_SLOT;
 	}
 	if (alienTypes[alienInstances[alienIdx].typeIndex].flags & 0x02000000)
@@ -2927,7 +2927,7 @@ void func_800800E4_8F094(u8 arg0)
 
 		if (alienInstances[arg0].flags & ALIEN_FLAG_WALKER_SLOT)
 		{
-			func_800F375C_10270C((s8)(alienInstances[arg0].flags & 7));
+			FreeWalker((s8)(alienInstances[arg0].flags & 7));
 			alienInstances[arg0].flags = (s32)(alienInstances[arg0].flags & (~7));
 			alienInstances[arg0].flags = (s32)(func_800F3990_102940(arg0, (u8)alienTypes[alienInstances[arg0].typeIndex].unk50) | alienInstances[arg0].flags);
 		}
@@ -5943,7 +5943,7 @@ void func_80088760_97710(AlienInstance *alien) {
 		if (waveIndex != 0xFF) {
 			alienWaves[waveIndex].unk10--;
 			if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS)) {
-				func_800AF52C_BE4DC(waveIndex);
+				SetWaveFailed(waveIndex);
 			}
 		}
 	}

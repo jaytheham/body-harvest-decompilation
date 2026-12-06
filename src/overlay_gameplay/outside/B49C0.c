@@ -52,7 +52,8 @@ PowerupItem* func_800A5A10_B49C0() {
 }
 
 // Activate save beacon, save level stats
-void func_800A5A50_B4A00(s32 arg0, s32 arg1) {
+// US func_800A5A50_B4A00 (src: GUESS, high)
+void ActivateBeacon(s32 arg0, s32 arg1) {
 	s32 sp1C;
 
 	D_8014F800 = 1;
@@ -80,7 +81,7 @@ void func_800A5B30_B4AE0(s32 arg0, s16 arg1) {
 		(D_80052B34->typeIndex == 0) &&
 		(D_8004794C == 0) &&
 		(D_80048188 != 1)) {
-		func_800A5A50_B4A00((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
+		ActivateBeacon((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
 	}
 }
 
@@ -1100,7 +1101,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 	switch (arg0)
 	{
 	case 0:
-		result = func_801391DC_14818C(9, -0x8000); // give infinite grenades
+		result = AddInventoryItem(9, -0x8000); // give infinite grenades
 		break;
 
 	case 1:	 // small heart
@@ -1149,39 +1150,39 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 2:
-		result = func_801391DC_14818C(1, -0x8000); // ??
+		result = AddInventoryItem(1, -0x8000); // ??
 		break;
 
 	case 3:
-		result = func_801391DC_14818C(2, -0x8000); // unlimited pistol
+		result = AddInventoryItem(2, -0x8000); // unlimited pistol
 		break;
 
 	case 4:
 		if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 0)) // if Siberia stage 1..
 		{
-			result = func_801391DC_14818C(3, 0); // give 0 shotgun ammo
+			result = AddInventoryItem(3, 0); // give 0 shotgun ammo
 		}
 		else
 		{
-			result = func_801391DC_14818C(3, 0xA); // else give 10 shotgun ammo
+			result = AddInventoryItem(3, 0xA); // else give 10 shotgun ammo
 		}
 		break;
 
 	case 5:
-		result = func_801391DC_14818C(4, 0xA); // give 10 rifle ammo
+		result = AddInventoryItem(4, 0xA); // give 10 rifle ammo
 		break;
 
 	case 6:
-		result = func_801391DC_14818C(5, 0x64); // give 100 machine gun ammo.. case 6 has no break and feeds directly into case 9 why?
+		result = AddInventoryItem(5, 0x64); // give 100 machine gun ammo.. case 6 has no break and feeds directly into case 9 why?
 	case 9:
 		break;
 
 	case 7:
-		result = func_801391DC_14818C(6, 5); // give 5 rockets
+		result = AddInventoryItem(6, 5); // give 5 rockets
 		break;
 
 	case 8:
-		result = func_801391DC_14818C(7, 3); // give 3 TNT
+		result = AddInventoryItem(7, 3); // give 3 TNT
 		break;
 
 	case 10: // creates small temporary shield used by the ZDefender cheat
@@ -1193,7 +1194,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		else
 		{
 			D_8014F7F4 = 0x258; // set effect timer to 600 units (~30 seconds)
-			func_800E5CF4_F4CA4(2, (u8)D_80052B2C->vehicleIndex);
+			AddShield(2, (u8)D_80052B2C->vehicleIndex);
 			result = 1;
 		}
 		break;
@@ -1230,7 +1231,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		D_8004DC5C++;		 // give 1 Weapon Crystal
 		if (D_8004DC5C == 3) // if now have 3 Weapon Crystals...
 		{
-			result = func_801391DC_14818C(0xA, 0x32); // ...give 50 Special Weapon ammo and gun
+			result = AddInventoryItem(0xA, 0x32); // ...give 50 Special Weapon ammo and gun
 			func_800DA994_E9944();
 			QueueMessage(0x15);
 		}

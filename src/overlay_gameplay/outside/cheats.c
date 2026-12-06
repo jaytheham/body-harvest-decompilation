@@ -93,38 +93,38 @@ void CheatCompleteLevel() {
 // US func_800732E0_82290 (src: GUESS, high)
 // EU func_80073310_82DF0
 void CheatGiveWeapons() {
-	func_801391DC_14818C(ITEM_MACHINE_GUN, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
+	AddInventoryItem(ITEM_MACHINE_GUN, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
 	if (currentLevel == LEVEL_GREECE) {
-		func_801391DC_14818C(7, 3); // 3 T. N. T.
-		func_801391DC_14818C(8, -0x8000); // unlimited Sunshield
-		func_801391DC_14818C(0xA, 0x64); // 100 Tri-Spinner
+		AddInventoryItem(7, 3); // 3 T. N. T.
+		AddInventoryItem(8, -0x8000); // unlimited Sunshield
+		AddInventoryItem(0xA, 0x64); // 100 Tri-Spinner
 		return;
 	}
 	if (currentLevel == LEVEL_JAVA) {
-		func_801391DC_14818C(3, 0x64); // 100 shotgun
-		func_801391DC_14818C(4, 0x32); // 50 rifle
-		func_801391DC_14818C(9, 0x14); // 20 grenades
-		func_801391DC_14818C(0xA, 0x64); // 100 Starburst
+		AddInventoryItem(3, 0x64); // 100 shotgun
+		AddInventoryItem(4, 0x32); // 50 rifle
+		AddInventoryItem(9, 0x14); // 20 grenades
+		AddInventoryItem(0xA, 0x64); // 100 Starburst
 		return;
 	}
 	if (currentLevel == LEVEL_AMERICA) {
-		func_801391DC_14818C(3, 0x64); // 100 shotgun
-		func_801391DC_14818C(4, 0x32); // 50 rifle
-		func_801391DC_14818C(0xA, 0x64); // 100 Lightning Gun
+		AddInventoryItem(3, 0x64); // 100 shotgun
+		AddInventoryItem(4, 0x32); // 50 rifle
+		AddInventoryItem(0xA, 0x64); // 100 Lightning Gun
 		return;
 	}
 	if (currentLevel == LEVEL_SIBERIA) {
-		func_801391DC_14818C(3, 0x64); // 100 shotgun
-		func_801391DC_14818C(4, 0x32); // 50 rifle
-		func_801391DC_14818C(6, 0x19); // 25 rockets
-		func_801391DC_14818C(0xA, 0x64); // 100 Disruptor
+		AddInventoryItem(3, 0x64); // 100 shotgun
+		AddInventoryItem(4, 0x32); // 50 rifle
+		AddInventoryItem(6, 0x19); // 25 rockets
+		AddInventoryItem(0xA, 0x64); // 100 Disruptor
 		return;
 	}
 	// else Comet
-	func_801391DC_14818C(3, 0x64); // 100 shotgun
-	func_801391DC_14818C(4, 0x32); // 50 rifle
-	func_801391DC_14818C(6, 0x19); // 25 rockets
-	func_801391DC_14818C(7, 3); // 3 TNT
+	AddInventoryItem(3, 0x64); // 100 shotgun
+	AddInventoryItem(4, 0x32); // 50 rifle
+	AddInventoryItem(6, 0x19); // 25 rockets
+	AddInventoryItem(7, 3); // 3 TNT
 }
 
 // Cheat Durable - Restore current vehicle health and fuel, and ???
@@ -234,7 +234,7 @@ void CheatToggleWobblingBuildings() {
 // EU func_800737EC_832CC
 void CheatToggleShield(void) {
 	if (!(D_80052B34->flags & VEHICLE_FLAG_SHIELDED)) {
-		func_800E5CF4_F4CA4(2, (u8)D_80149440);
+		AddShield(2, (u8)D_80149440);
 		return;
 	}
 	func_800E5E3C_F4DEC(2, (u8)D_80149440);

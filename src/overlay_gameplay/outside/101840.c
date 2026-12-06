@@ -657,7 +657,8 @@ void func_800F3670_102620(void) {
 }
 
 // Free walker
-void func_800F375C_10270C(s8 arg0) {
+// US func_800F375C_10270C (src: GUESS, high)
+void FreeWalker(s8 arg0) {
 	osSyncPrintf("FREE WALKER %d: %d walkers allocated\n", arg0, D_80157FF8);
 	if (arg0 >= 8 || arg0 < -1) {
 		osSyncPrintf("Error in walker index", arg0);
@@ -1087,7 +1088,7 @@ void func_800F4DB0_103D60(void) {
 								func_800F3038_101FE8(i);
 							} else {
 								RemoveAlien(walker->alienIdx);
-								func_800F375C_10270C(i);
+								FreeWalker(i);
 							}
 						}
 						osSyncPrintf("AARRGGH!! Alien buggered off leaving it's legs behind!\n");
@@ -1117,7 +1118,7 @@ void func_800F4DB0_103D60(void) {
 				switch (walker->limbs[0].unk22) {
 				case 2:
 					if (walker->unk168 == 0x28) {
-						func_800F375C_10270C(i);
+						FreeWalker(i);
 					}
 					break;
 				case 8:
@@ -1125,7 +1126,7 @@ void func_800F4DB0_103D60(void) {
 						walker->unk16C = walker->unk16C / 2;
 					}
 					if (walker->unk168 == 0x78) {
-						func_800F375C_10270C(i);
+						FreeWalker(i);
 					}
 					break;
 				case 4:
@@ -1135,7 +1136,7 @@ void func_800F4DB0_103D60(void) {
 						}
 					}
 					if (var_fp != 0) {
-						func_800F375C_10270C(i);
+						FreeWalker(i);
 					}
 					break;
 				}

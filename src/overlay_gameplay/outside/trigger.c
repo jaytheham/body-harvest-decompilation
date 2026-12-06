@@ -98,7 +98,7 @@ void func_800AE588_BD538(void) {
 	if (currentLevel != LEVEL_COMET) {
 		func_8007562C_845DC();
 		func_800B0830_BF7E0(beaconsDeployed);
-		func_800B08DC_BF88C(beaconsDeployed);
+		DeleteWaves(beaconsDeployed);
 	}
 }
 
@@ -548,7 +548,8 @@ void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 	alienWaves[arg0].unk13 = arg2;
 }
 
-void func_800AF52C_BE4DC(s32 arg0) {
+// US func_800AF52C_BE4DC (src: GUESS, high)
+void SetWaveFailed(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
 		osSyncPrintf("Wave failed %d\n", arg0); // Wave failed %d
 		D_80048038[arg0] = 3;
@@ -558,7 +559,8 @@ void func_800AF52C_BE4DC(s32 arg0) {
 	}
 }
 
-void func_800AF5B0_BE560(s32 arg0) {
+// US func_800AF5B0_BE560 (src: GUESS, high)
+void SetWaveSuccessful(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
 		osSyncPrintf("Wave successful %d\n", arg0); // Wave successful %d
 		D_80048038[arg0] = 2;
@@ -587,10 +589,10 @@ void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 			}
 		}
 		if ((parent->flags & ALIEN_FLAG_UNKG) != 0) {
-			func_800AF5B0_BE560(arg0->unk9);
+			SetWaveSuccessful(arg0->unk9);
 			QueueMutantSpawn(alienWaves[waveIndex].xPosition, alienWaves[waveIndex].yPosition);
 		} else {
-			func_800AF52C_BE4DC(arg0->unk9);
+			SetWaveFailed(arg0->unk9);
 		}
 	}
 }
@@ -1040,7 +1042,8 @@ void func_800B0830_BF7E0(s32 arg0)
 	}
 }
 
-void func_800B08DC_BF88C(s32 arg0)
+// US func_800B08DC_BF88C (src: GUESS, medium)
+void DeleteWaves(s32 arg0)
 {
 	s32 v0 = nextTrigger;
 	Unk80222A78 *a0;

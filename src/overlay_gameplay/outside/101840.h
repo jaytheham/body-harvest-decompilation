@@ -1,7 +1,7 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_101840_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_101840_H
 
-void func_800F375C_10270C(s8 arg0);
+void FreeWalker(s8 arg0);
 void func_800F2890_101840(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3);
 void func_800F2ED8_101E88(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4);
 void func_800F9118_1080C8(s32 arg0);

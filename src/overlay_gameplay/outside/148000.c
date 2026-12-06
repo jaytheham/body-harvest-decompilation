@@ -97,7 +97,8 @@ s32 func_80139150_148100(u8 arg0, u16 arg1) {
 }
 
 // guess_giveItem
-s32 func_801391DC_14818C(s32 arg0, s16 arg1)
+// US func_801391DC_14818C (src: GUESS, high)
+s32 AddInventoryItem(s32 arg0, s16 arg1)
 {
 	s32 pad1;
 	s32 pad2;
@@ -199,7 +200,7 @@ void func_801394DC_14848C(void)
 		bit = 1 << i;
 		if (bit & D_801601E8)
 		{
-			func_801391DC_14818C(i, 0);
+			AddInventoryItem(i, 0);
 			bit = 1 << i;
 			D_801601E8 &= ~bit;
 		}
@@ -263,11 +264,11 @@ void func_80139778_148728(void) {
 	temp_v1 = D_80052B34->typeIndex;
 	if (temp_v1 == 0x13) {
 		func_80139460_148410();
-		func_801391DC_14818C(0xD, -0x8000);
-		func_801391DC_14818C(0xE, 0);
-		func_801391DC_14818C(0x10, 0);
-		func_801391DC_14818C(0x11, 0);
-		func_801391DC_14818C(0xF, 0);
+		AddInventoryItem(0xD, -0x8000);
+		AddInventoryItem(0xE, 0);
+		AddInventoryItem(0x10, 0);
+		AddInventoryItem(0x11, 0);
+		AddInventoryItem(0xF, 0);
 		func_8013A1CC_14917C();
 	} else {
 		temp_v0 = &vehicleTypes[temp_v1];
@@ -275,9 +276,9 @@ void func_80139778_148728(void) {
 			osSyncPrintf("Give vehicle its weapon %d\n", temp_v0->weapon1);
 			func_80139460_148410();
 			if (D_80031424[11]) {
-				func_801391DC_14818C(0xB, -0x8000);
+				AddInventoryItem(0xB, -0x8000);
 				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->typeIndex != 8))) {
-					func_801391DC_14818C(0xC, -0x8000);
+					AddInventoryItem(0xC, -0x8000);
 				}
 
 				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 6) && !func_8000726C_7E6C(1)) {
@@ -330,9 +331,9 @@ void func_80139984_148934(void) {
 		aAmmunition[13] = -0x8000;
 	}
 	if (currentLevel == LEVEL_COMET) { // if reloading a save in comet, give tons of ammo...
-		func_801391DC_14818C(3, 0xA); // 10 shotgun ammo
-		func_801391DC_14818C(5, 0x64); // 100 machine gun
-		func_801391DC_14818C(6, 5); // 5 rockets
+		AddInventoryItem(3, 0xA); // 10 shotgun ammo
+		AddInventoryItem(5, 0x64); // 100 machine gun
+		AddInventoryItem(6, 5); // 5 rockets
 		if (gameInfoFlags & 0x10) { // not sure what sets this flag but would give various alpha1 ammo
 			func_800A8E18_B7DC8(0x15);
 			func_800A8E18_B7DC8(0x15);

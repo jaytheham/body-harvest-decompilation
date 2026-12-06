@@ -195,7 +195,7 @@ typedef enum {
 
 /* Value names only: no variable, field or parameter has these types, so the generated code does not change. */
 
-/* Item id: arg0 of func_801391DC_14818C (cheats.c "a0 = itemId"). 0xA is a different weapon per level. */
+/* Item id: arg0 of AddInventoryItem (cheats.c "a0 = itemId"). 0xA is a different weapon per level. */
 typedef enum ItemId {
 	ITEM_PISTOL = 2, // new (src: GUESS, medium)
 	ITEM_SHOTGUN = 3, // new (src: GUESS, high)

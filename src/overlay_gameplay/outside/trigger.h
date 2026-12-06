@@ -19,7 +19,7 @@ void func_800AF484_BE434(s32 arg0);
 void func_800AF48C_BE43C(s32 arg0);
 void func_800AF494_BE444(s32 arg0);
 void func_800AF49C_BE44C(s32 arg0);
-void func_800AF52C_BE4DC(s32 arg0);
+void SetWaveFailed(s32 arg0);
 void OnHarvesterWaveKilled(Unk80222A78 *arg0);
 void func_800AF764_BE714(s16 arg0);
 void func_800AF8C4_BE874(Unk80222A78 *);
@@ -40,7 +40,7 @@ void func_800B0390_BF340(Unk80222A78 *arg0);
 u8 func_800B03CC_BF37C(u8, s16, s16);
 void func_800B0710_BF6C0(s16 arg0, s16 arg1);
 void func_800B0830_BF7E0(s32);
-void func_800B08DC_BF88C(s32);
+void DeleteWaves(s32);
 s32 func_800B0A00_BF9B0(void);
 
 extern u8 D_8014CFF1[]; // AI - Overlaps D_8014CFF0, weight pair data

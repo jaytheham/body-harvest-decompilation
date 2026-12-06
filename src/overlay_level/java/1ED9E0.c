@@ -76,7 +76,7 @@ Unk802E04F8Entry D_802E04F8_1F9208[] = {
 
 s32 D_802E0568_1F9278 = 0x45284827;
 
-void func_802D6DF8_1EFB08(void);
+void KillLavaPools(void);
 
 // AI - Mission id dispatcher: calls D_802E04A4_1F91B4[arg0] for ids < 0x14, else the 0x14/0x15 cutscene and 0x44/0x45 cases.
 void func_802D4CD0_1ED9E0(s32 arg0, s32 arg1) {
@@ -89,7 +89,7 @@ void func_802D4CD0_1ED9E0(s32 arg0, s32 arg1) {
 
 	switch (arg1) {
 	case 0x14:
-		func_802D6DF8_1EFB08();
+		KillLavaPools();
 		func_800EFEB4_FEE64((void *)&func_800F1134_1000E4, 9, 0); // boss cutscene setup
 		break;
 	case 0x15:
@@ -1059,7 +1059,8 @@ void func_802D6DBC_1EFACC(void) {
 	func_800EFEB4_FEE64(&func_802D68F4_1EF604, 0xB, 1);
 }
 
-void func_802D6DF8_1EFB08(void) {
+// US func_802D6DF8_1EFB08 (src: GUESS, high)
+void KillLavaPools(void) {
 	s16 i;
 
 	osSyncPrintf("Lava pools killed\n");

@@ -10997,7 +10997,8 @@ void func_800E5B78_F4B28(void)
 }
 
 // Allocate shield (temporary shield around Adam, triggered by Defender cheat and by unused item pickup
-void func_800E5CF4_F4CA4(u8 arg0, u8 arg1) {
+// US func_800E5CF4_F4CA4 (src: GUESS, high)
+void AddShield(u8 arg0, u8 arg1) {
 	Unk80152CA0Entry *entry;
 	s16 count;
 
@@ -11069,7 +11070,8 @@ void func_800E5E3C_F4DEC(u8 arg0, u8 arg1) {
 	}
 }
 
-void func_800E6028_F4FD8(u8 arg0, u8 arg1) {
+// US func_800E6028_F4FD8 (src: GUESS, high)
+void RemoveShield(u8 arg0, u8 arg1) {
 	s16 i;
 
 	osSyncPrintf("removing shield : %d\n", (s32) arg1);

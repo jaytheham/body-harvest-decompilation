@@ -1410,7 +1410,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 	}
 
 	if (wasAudioActive != 0) {
-		func_800E5CF4_F4CA4(2, (u8)arg1);
+		AddShield(2, (u8)arg1);
 	}
 
 	D_80052B34->unkE = D_80052B34->unk6;
@@ -1825,7 +1825,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 		func_801396A8_148658(vehicle->typeIndex);
 		if (changedAudio != 0)
 		{
-			func_800E5CF4_F4CA4(2, 0);
+			AddShield(2, 0);
 		}
 		if (arg0 == (&D_80052AE8))
 		{

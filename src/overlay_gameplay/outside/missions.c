@@ -86,30 +86,30 @@ void func_80073DC0_82D70(s32 arg0) {
 				if ((cmd >= 0xA5) && (cmd < 0xAC)) {
 					variant = cmd - 0xA3;
 					if (variant == 3) {
-						func_801391DC_14818C(variant, 10);
+						AddInventoryItem(variant, 10);
 						break;
 					}
 					if (variant == 4) {
-						func_801391DC_14818C(variant, 10);
+						AddInventoryItem(variant, 10);
 						break;
 					}
 					if (variant == 5) {
-						func_801391DC_14818C(variant, 100);
+						AddInventoryItem(variant, 100);
 						break;
 					}
 					if (variant == 6) {
-						func_801391DC_14818C(variant, 5);
+						AddInventoryItem(variant, 5);
 						break;
 					}
 					if (variant == 7) {
-						func_801391DC_14818C(variant, 3);
+						AddInventoryItem(variant, 3);
 						break;
 					}
 					if (variant == 9) {
-						func_801391DC_14818C(variant, 8);
+						AddInventoryItem(variant, 8);
 						break;
 					}
-					func_801391DC_14818C(variant, -0x8000);
+					AddInventoryItem(variant, -0x8000);
 					break;
 				}
 
@@ -896,7 +896,7 @@ void func_80075AA4_84A54(void) {
 	switch (currentLevel) {
 	case LEVEL_GREECE:
 		if ((func_8000726C_7E6C(0x15) != 0) && (func_801393A0_148350(8) == 0)) {
-			func_801391DC_14818C(8, -0x8000);
+			AddInventoryItem(8, -0x8000);
 		}
 		break;
 	case LEVEL_JAVA:
@@ -1025,7 +1025,7 @@ void func_80075E50_84E00(void)
 			vehicleId = cmd->args[0];
 			if (vehicleInstances[vehicleId].fuel == 1)
 			{
-				func_800E5CF4_F4CA4(2, vehicleId);
+				AddShield(2, vehicleId);
 			}
 			else
 			{
