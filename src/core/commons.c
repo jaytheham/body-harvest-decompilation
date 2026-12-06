@@ -158,7 +158,7 @@ s32 currentLevel;
 s32 currentShieldWallIndex;
 s32 beaconsDeployed;
 s32 warpPointNumber; // (US D_80047F9C) (src: EXE, high)
-s32 D_80047FA0;
+s32 levelsCompleted; // (US D_80047FA0) (src: EXE, medium)
 u8 D_80047FA4[0x4];
 u8 D_80047FA8[6];
 u8 D_80047FAE;

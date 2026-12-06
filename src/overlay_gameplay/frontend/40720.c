@@ -3356,7 +3356,7 @@ s32 ShowReplayLevelScreen(void) {
 	frameCounter = 0;
 	state = 1;
 	windowSelection = D_800D74A6;
-	osSyncPrintf("locking windows %d to %d\n", D_80047FA0 + 0x10, 0x13);
+	osSyncPrintf("locking windows %d to %d\n", levelsCompleted + 0x10, 0x13);
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3365,8 +3365,8 @@ s32 ShowReplayLevelScreen(void) {
 
 		EnableInterfaceItemRange(0xF, 0x14);
 
-		if (D_80047FA0 > 0) {
-			DisableInterfaceItemRange((s16) (D_80047FA0 + 0x10), 0x13);
+		if (levelsCompleted > 0) {
+			DisableInterfaceItemRange((s16) (levelsCompleted + 0x10), 0x13);
 
 #ifdef VERSION_EU
 			if ((gameInfoFlags & 0x80) != 0) {
@@ -3375,13 +3375,13 @@ s32 ShowReplayLevelScreen(void) {
 #endif
 
 			if ((alienArtefacts & 7) != 7
-				&& ((alienArtefacts & 0x38) != 0x38 || D_80047FA0 < 2)
-				&& ((alienArtefacts & 0x1C0) != 0x1C0 || D_80047FA0 < 3)
-				&& ((alienArtefacts & 0xE00) != 0xE00 || D_80047FA0 < 4)) {
+				&& ((alienArtefacts & 0x38) != 0x38 || levelsCompleted < 2)
+				&& ((alienArtefacts & 0x1C0) != 0x1C0 || levelsCompleted < 3)
+				&& ((alienArtefacts & 0xE00) != 0xE00 || levelsCompleted < 4)) {
 				DisableInterfaceItem(0x14);
 			}
 		} else {
-			DisableInterfaceItemRange((s16) (D_80047FA0 + 0x10), 0x14);
+			DisableInterfaceItemRange((s16) (levelsCompleted + 0x10), 0x14);
 		}
 
 		if (frameCounter >= 0x41U) {
@@ -3454,7 +3454,7 @@ s32 func_80078110_485C0(void) {
 		D_800909B0_60E60[83].unk24 = 0x51;
 	}
 
-	if ((completionFlags & 0x1F8) == 0x1F8 && (firstGroupMask = completionFlags & 7, firstGroupMask != 7) && ((completionFlags & 0xE00) != 0xE00 || D_80047FA0 < 4)) {
+	if ((completionFlags & 0x1F8) == 0x1F8 && (firstGroupMask = completionFlags & 7, firstGroupMask != 7) && ((completionFlags & 0xE00) != 0xE00 || levelsCompleted < 4)) {
 		D_800909B0_60E60[81].unk25 = 0x52;
 		D_800909B0_60E60[82].unk24 = 0x51;
 	} else {
@@ -3483,7 +3483,7 @@ s32 func_80078110_485C0(void) {
 		}
 
 		EnableInterfaceItemRange(0x50, 0x54);
-		DisableInterfaceItemRange(D_80047FA0 + 0x50, 0x54);
+		DisableInterfaceItemRange(levelsCompleted + 0x50, 0x54);
 
 		completionFlags = *completedFlags;
 		if ((completionFlags & 7) != 7) {
@@ -5208,7 +5208,7 @@ void ShowMissionSuccessScreen(void) {
 	u32 hours;
 	u32 totalMinutes;
 
-	D_80047FA0 = 5;
+	levelsCompleted = 5;
 	currentFrontendState = FE_STATE_PRESS_START;
 	D_80052A98[4].score = D_80052B2C->unk30;
 	D_80052A98[4].humansKilled = 0;

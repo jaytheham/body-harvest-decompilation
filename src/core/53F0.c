@@ -799,8 +799,8 @@ void LoadAndPlayLevels(void) {
 			D_80052A98[currentLevel - 1].score = D_80052B2C->unk30;
 			D_80052A98[currentLevel - 1].humansKilled = D_8004816A;
 			D_80052A98[currentLevel - 1].secondsElapsed = D_80052A90 / 1000U;
-			if (D_80047FA0 < currentLevel) {
-				D_80047FA0 = currentLevel;
+			if (levelsCompleted < currentLevel) {
+				levelsCompleted = currentLevel;
 			}
 #if defined(VERSION_EU)
 			if (currentLevel == LEVEL_AMERICA && (gameInfoFlags & 0x80) != 0) {

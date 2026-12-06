@@ -219,7 +219,7 @@ void CheatToggleAlternateWeapons() {
 // US func_80073794_82744 (src: GUESS, high)
 // EU func_800737C4_832A4
 void CheatUnlockAllLevels() {
-	D_80047FA0 = 5;
+	levelsCompleted = 5;
 }
 
 // Cheat Surreal - Buildings change size

@@ -721,8 +721,8 @@ void guess_prepareToSaveGame(s32 arg0) {
 		saveFileBuffer[offset++] = (D_80052A98[i].secondsElapsed >> 16) & 0xFF;
 	}
 	osSyncPrintf("-----Save Info-------\n");
-	saveFileBuffer[offset++] = (u8)((D_80047FA0 * 0x10) | currentLevel);
-	osSyncPrintf("Level:%d, completed %d\n", currentLevel, D_80047FA0);
+	saveFileBuffer[offset++] = (u8)((levelsCompleted * 0x10) | currentLevel);
+	osSyncPrintf("Level:%d, completed %d\n", currentLevel, levelsCompleted);
 	saveFileBuffer[offset++] = warpPointNumber & 0xFF;
 	osSyncPrintf("WarpPointNumber :%d\n", warpPointNumber);
 	saveFileBuffer[offset] = gameState;
@@ -957,10 +957,10 @@ void guess_loadSavedGame(s32 arg0) {
 
 			b = saveFileBuffer[src];
 			currentLevel = b & 0xF;
-			D_80047FA0 = (s32)b >> 4;
+			levelsCompleted = (s32)b >> 4;
 			src++;
 		}
-		osSyncPrintf("Level:%d, completed %d\n", currentLevel, D_80047FA0, &currentLevel);
+		osSyncPrintf("Level:%d, completed %d\n", currentLevel, levelsCompleted, &currentLevel);
 		warpPointNumber = saveFileBuffer[src++] & 0xF;
 		osSyncPrintf("Warp point:%d\n", warpPointNumber);
 		gameState = 0;
