@@ -166,11 +166,11 @@ u64 D_80065F78;
 u8 D_80065F80[0x800];
 u64 D_80066780;
 u8 D_80066788[0xC00];
-OSThread D_80067388;
+OSThread idleThread; // (US D_80067388) (src: GUESS, high)
 OSThread D_80067538;
 OSThread D_800676E8;
 OSThread D_80067898;
-OSThread D_80067A48;
+OSThread loadingThread; // (US D_80067A48) (src: GUESS, medium)
 u8 D_80067BF8[0x1B0];
 OSThread D_80067DA8;
 OSMesgQueue D_80067F58;
@@ -179,15 +179,15 @@ OSMesgQueue D_80067F88;
 OSMesgQueue spEventMesgQueue; // (US D_80067FA0) (src: GUESS, high)
 OSMesgQueue viRetraceMesgQueue; // (US D_80067FB8) (src: GUESS, high)
 OSMesgQueue D_80067FD0;
-OSMesg D_80067FE8;
-OSMesg D_80067FEC;
-OSMesg D_80067FF0[0x10];
+OSMesg spEventMesgBuffer; // (US D_80067FE8) (src: GUESS, high)
+OSMesg viRetraceMesgBuffer; // (US D_80067FEC) (src: GUESS, high)
+OSMesg piDmaMesgBuffer[0x10]; // (US D_80067FF0) (src: GUESS, high)
 OSMesg D_80068030;
 OSMesg D_80068034;
 OSMesg D_80068038;
 u8 D_8006803C[0x4];
-OSMesg D_80068040[8];
-OSMesgQueue D_80068060;
+OSMesg piManagerCommandBuffer[8]; // (US D_80068040) (src: GUESS, high)
+OSMesgQueue piManagerCommandQueue; // (US D_80068060) (src: GUESS, high)
 s16 D_80068078;
 u8 D_8006807A[0x2];
 s32 D_8006807C;
