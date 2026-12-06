@@ -2695,6 +2695,7 @@ s32 ShowLanguageSelectScreen(void) {
 	return (s16) result;
 }
 #else
+// US func_80076FD8_47488 (src: GUESS, high)
 s32 ShowLanguageSelectScreen(void) {
 	return 3;
 }
