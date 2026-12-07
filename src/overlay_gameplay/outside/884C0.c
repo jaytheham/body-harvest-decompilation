@@ -5686,7 +5686,7 @@ void func_80087AFC_96AAC(u8 arg0)
 	}
 }
 
-void func_80087C50_96C00(u8 arg0) {
+void ResetAlienWaitCounter(u8 arg0) {
 	alienInstances[arg0].waitCounter = 0;
 }
 

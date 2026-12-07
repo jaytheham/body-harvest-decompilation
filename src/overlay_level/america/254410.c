@@ -2282,7 +2282,7 @@ void func_802D9038_258778(u8 arg0) {
 			alienInstances[idx].animCounter = 0;
 			alienInstances[idx].unk4B = 0;
 			alienInstances[idx].unk2C = 0x50;
-			func_80087C50_96C00(arg0);
+			ResetAlienWaitCounter(arg0);
 
 			alienInstances[idx].animCounter = 0;
 			alienInstances[idx].flags |= ALIEN_FLAG_UNKD;

@@ -2062,7 +2062,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 		alienInstances[arg0].animCounter = 0;
 		alienInstances[arg0].unk4B = 0;
 		alienInstances[arg0].unk2C = 0x64;
-		func_80087C50_96C00(arg0);
+		ResetAlienWaitCounter(arg0);
 		func_80137468_146418(arg0, 0x10);
 		func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ,
 			alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
@@ -2332,7 +2332,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		alienInstances[arg0].positionY = (s32)(((f64)(f32)sins(D_80052A8C * 1500) / 32768.0) * 20.0 + (f64)(terrainHeight + type->bodyHeight));
 		if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 			alienInstances[arg0].unk2C = 100;
-			func_80087C50_96C00(arg0);
+			ResetAlienWaitCounter(arg0);
 			func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, type->unkC, 6);
 			func_80137468_146418(savedIndex, 0x10);
 			return;

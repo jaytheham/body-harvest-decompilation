@@ -1910,7 +1910,7 @@ void func_802D8D84_191894(u8 arg0)
 		{
 			alienInstances[arg0].unk2C = 0x32;
 			func_80088E40_97DF0(arg0, nodeId, D_8014DD50[nodeId].unk0, D_8014DD50[nodeId].unk2, D_8014DD50[nodeId].unk4, 0, 0xA, 0);
-			func_80087C50_96C00(arg0);
+			ResetAlienWaitCounter(arg0);
 		}
 	}
 	else

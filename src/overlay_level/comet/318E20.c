@@ -3215,7 +3215,7 @@ void func_802DC2D4_320424(u8 arg0) {
 	alienInstances[arg0].positionY = (s16)(s32)((f64)(sp44 + alienTypes[typeIndex].bodyHeight) + ((f64)(f32)sins((u16)(D_80052A8C * 1500)) / 32768.0) * 20);
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].unk2C = 100;
-		func_80087C50_96C00(arg0);
+		ResetAlienWaitCounter(arg0);
 		func_800DF038_EDFE8(alienInstances[arg0].positionX, alienInstances[arg0].positionY,
 			alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC, 6, NULL);
 		if (parentId != 0xFF) {
