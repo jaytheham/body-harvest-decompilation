@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T04:00:00Z",
-  "commit": "4237ec6170f2c5b6ee41b08aa8782f3d2eb3c6e0",
+  "generated": "2026-12-07T08:52:29Z",
+  "commit": "33f19286cae24598a4cad7a8d228f2a14310e9ae",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1513744,
         "c_data": 568736,
-        "asset": 1332748,
+        "asset": 1416556,
         "asm_data": 48,
-        "raw": 9167636,
-        "other": 0
+        "raw": 8802748,
+        "other": 281080
       },
       "data": 11069168,
-      "defined": 1901484,
-      "defined_pct": 17.18
+      "defined": 1985292,
+      "defined_pct": 17.94
     },
     "segments": [
       {
@@ -820,13 +820,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 5216,
+          "asset": 89024,
           "asm_data": 0,
-          "raw": 365120,
-          "other": 0
+          "raw": 232,
+          "other": 281080
         },
         "data": 370336,
-        "defined": 5216
+        "defined": 89024
       },
       {
         "name": "item_models",
@@ -1165,11 +1165,14 @@
         "defined": 0
       }
     ],
-    "other_types": []
+    "other_types": [
+      "bh_gfx",
+      "vtx"
+    ]
   },
   "variables": {
     "all": {
-      "total": 5018,
+      "total": 5297,
       "typed": {
         "count": 1383,
         "bytes": 432726
@@ -1183,8 +1186,8 @@
         "bytes": 1411415
       },
       "undeclared": {
-        "count": 730,
-        "bytes": 14689
+        "count": 1009,
+        "bytes": 226785
       },
       "unsized": 778,
       "sizes_from": "build"
@@ -1232,7 +1235,7 @@
       "sizes_from": "build"
     },
     "symbol_only": {
-      "total": 730,
+      "total": 1009,
       "typed": {
         "count": 0,
         "bytes": 0
@@ -1246,8 +1249,8 @@
         "bytes": 0
       },
       "undeclared": {
-        "count": 730,
-        "bytes": 14689
+        "count": 1009,
+        "bytes": 226785
       },
       "unsized": 20,
       "sizes_from": "build"
@@ -1872,16 +1875,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "4237ec6",
+      "commit": "33f1928",
       "code_reachable": {
         "defined": 1542098,
         "data": 2121744,
         "defined_pct": 72.68
       },
       "whole_rom": {
-        "defined": 1901484,
+        "defined": 1985292,
         "data": 11069168,
-        "defined_pct": 17.18
+        "defined_pct": 17.94
       }
     }
   ]
