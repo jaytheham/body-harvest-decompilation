@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-07T03:08:34Z",
-  "commit": "a15fe513a",
-  "commit_timestamp": "2026-12-07T16:03:55+13:00",
+  "generated": "2026-12-07T03:56:32Z",
+  "commit": "4237ec617",
+  "commit_timestamp": "2026-12-07T16:55:33+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -121,7 +121,7 @@
       "asm_stubs": 0,
       "total": 92,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "core/17EE0.c",
@@ -161,7 +161,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "core/AD60.c",
@@ -1931,7 +1931,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/frontend/4DC90.c",
@@ -2141,7 +2141,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/inside/1648A0.c",
@@ -2281,7 +2281,7 @@
       "asm_stubs": 0,
       "total": 16,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/857E0.c",
@@ -2331,7 +2331,7 @@
       "asm_stubs": 0,
       "total": 14,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/AAA70.c",
@@ -2341,7 +2341,7 @@
       "asm_stubs": 0,
       "total": 39,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/B2CB0.c",
@@ -2361,7 +2361,7 @@
       "asm_stubs": 0,
       "total": 20,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/B8290.c",
@@ -2451,7 +2451,7 @@
       "asm_stubs": 0,
       "total": 15,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/bss_80149380.c",
@@ -2591,7 +2591,7 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/weaponData.c",
@@ -2611,7 +2611,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/america/alien_types.c",
@@ -2691,7 +2691,7 @@
       "asm_stubs": 0,
       "total": 122,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/comet/alien_types.c",
@@ -2771,7 +2771,7 @@
       "asm_stubs": 0,
       "total": 64,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/greece/alien_types.c",
@@ -2851,7 +2851,7 @@
       "asm_stubs": 0,
       "total": 103,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/java/alien_types.c",
@@ -2931,7 +2931,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/siberia/alien_types.c",
@@ -3007,8 +3007,15 @@
   "contributors": [
     {
       "name": "LunarLaurus",
-      "files": 86,
-      "matched": 2667,
+      "files": 71,
+      "matched": 1710,
+      "non_matching": 0,
+      "asm_stubs": 0
+    },
+    {
+      "name": "jaytheham",
+      "files": 74,
+      "matched": 1020,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3016,13 +3023,6 @@
       "name": "Jay",
       "files": 144,
       "matched": 324,
-      "non_matching": 0,
-      "asm_stubs": 0
-    },
-    {
-      "name": "jaytheham",
-      "files": 59,
-      "matched": 63,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3345,7 +3345,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "facfa9b",
+      "commit": "4237ec6",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

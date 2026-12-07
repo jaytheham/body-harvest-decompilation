@@ -1,31 +1,31 @@
 {
-  "generated": "2026-12-07T03:09:02Z",
-  "commit": "a15fe513a6c4aa0488f969e97321147f65d32ccc",
+  "generated": "2026-12-07T03:56:47Z",
+  "commit": "4237ec6170f2c5b6ee41b08aa8782f3d2eb3c6e0",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 2719,
-      "named": 482,
-      "unnamed": 2237,
+      "named": 497,
+      "unnamed": 2222,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
-        "GUESS": 312,
-        "untagged": 158
+        "GUESS": 329,
+        "untagged": 156
       },
       "by_tier": {
-        "high": 215,
+        "high": 232,
         "medium": 109,
         "low": 0,
-        "none": 158
+        "none": 156
       },
       "groups": {
         "core": {
           "total": 352,
-          "named": 116,
-          "unnamed": 236,
+          "named": 131,
+          "unnamed": 221,
           "segment_address": 0
         },
         "libultra": {
@@ -49,27 +49,27 @@
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 478,
-        "unnamed": 2237,
+        "named": 493,
+        "unnamed": 2222,
         "segment_address": 0
       },
-      "eu_marker_lines": 250,
+      "eu_marker_lines": 267,
       "auto_trace_names": 0
     },
     "globals": {
       "kind": "globals",
       "total": 4997,
-      "named": 609,
-      "unnamed": 4228,
+      "named": 614,
+      "unnamed": 4223,
       "segment_address": 160,
       "by_source": {
         "EXE": 123,
         "TRACE": 15,
-        "GUESS": 68,
+        "GUESS": 73,
         "untagged": 403
       },
       "by_tier": {
-        "high": 168,
+        "high": 173,
         "medium": 38,
         "low": 0,
         "none": 403
@@ -77,8 +77,8 @@
       "groups": {
         "core": {
           "total": 867,
-          "named": 92,
-          "unnamed": 771,
+          "named": 97,
+          "unnamed": 766,
           "segment_address": 4
         },
         "libultra": {
@@ -114,8 +114,8 @@
       },
       "excluding_libultra": {
         "total": 4717,
-        "named": 329,
-        "unnamed": 4228,
+        "named": 334,
+        "unnamed": 4223,
         "segment_address": 160
       },
       "symbol_file_only": {
