@@ -974,7 +974,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 	BuildingInstance *building;
 
 	doorData = D_8015FAD0[arg1].unk1E;
-	if (arg0->unk1A != 0) {
+	if (arg0->typeIndex != 0) {
 		return;
 	}
 

@@ -1278,7 +1278,7 @@ typedef struct {
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
-	/* 0x1A */ u8 unk1A; // typeIndex
+	/* 0x1A */ u8 typeIndex; // typeIndex (US unk1A)
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints;
 	/* 0x1E */ s16 unk1E;

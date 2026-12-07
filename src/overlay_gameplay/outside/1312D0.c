@@ -115,7 +115,7 @@ s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 	type = (EntityDamageType *)func_800FAFB8_109F68((VehicleInstance *)arg0);
 	damageDir = (func_80003824_4424((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2)) - arg0->unk6) + 0x2000;
 
-	if ((arg0->unkC == -2) && (arg0->unk1A == 0x12) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
+	if ((arg0->unkC == -2) && (arg0->typeIndex == 0x12) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
 		return 0;
 	}
 
@@ -773,7 +773,7 @@ void func_80124C40_133BF0(EntityInstance *arg0, s32 arg1, s16 arg2, s16 arg3)
 	func_80122524_1314D4(arg0, arg1, arg2, arg3);
 	return;
   }
-  if (arg0->unk1A != 0)
+  if (arg0->typeIndex != 0)
   {
 	arg1 *= (1.0 - (pct / 100.0));
 	if (arg1 != 0)

@@ -2168,22 +2168,22 @@ s32 func_8007E608_8D5B8(AlienInstance *arg0, EntityInstance *arg1) {
 	vehicleState = -2;
 	state = arg1->unkD;
 	if (vehicleState == (state ^ 0)) {
-		type1 = (EntityType *)&vehicleTypes[arg1->unk1A];
+		type1 = (EntityType *)&vehicleTypes[arg1->typeIndex];
 	} else {
-		type1 = (EntityType *)&alienTypes[arg1->unk1A];
+		type1 = (EntityType *)&alienTypes[arg1->typeIndex];
 	}
 	saved0 = type0->unk8;
 	saved1 = type1->unk8;
 	if (vehicleState != state) {
 		state = currentLevel;
 		if (state == 1) {
-			if (((arg0->typeIndex != 0xD) || (arg1->unk1A == 9)) && (new_var = arg1->unk1A == 0xD) && (arg0->typeIndex != 9)) {
+			if (((arg0->typeIndex != 0xD) || (arg1->typeIndex == 9)) && (new_var = arg1->typeIndex == 0xD) && (arg0->typeIndex != 9)) {
 			}
 		} else if (state == 2) {
 			if (arg0->typeIndex != 0xD) {
 				saved0 = (u64)saved0;
 			}
-			if (arg1->unk1A != 0xD) {
+			if (arg1->typeIndex != 0xD) {
 				saved1 = (u64)saved1;
 			}
 		}
