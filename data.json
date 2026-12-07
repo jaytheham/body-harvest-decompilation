@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T10:11:42Z",
-  "commit": "c42043231a51385739ac52bb19a85a69780b23be",
+  "generated": "2026-12-07T10:29:31Z",
+  "commit": "d4b7e492fb7d9628fa3b5fb0282e1ae400bb879a",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1513744,
         "c_data": 568736,
-        "asset": 1826716,
+        "asset": 1841276,
         "asm_data": 48,
-        "raw": 8063852,
-        "other": 609816
+        "raw": 7988124,
+        "other": 670984
       },
       "data": 11069168,
-      "defined": 2395452,
-      "defined_pct": 21.64
+      "defined": 2410012,
+      "defined_pct": 21.77
     },
     "segments": [
       {
@@ -932,13 +932,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 14560,
           "asm_data": 0,
-          "raw": 75744,
-          "other": 0
+          "raw": 16,
+          "other": 61168
         },
         "data": 75744,
-        "defined": 0
+        "defined": 14560
       },
       {
         "name": "greece_interior_models",
@@ -1875,16 +1875,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "c420432",
+      "commit": "d4b7e49",
       "code_reachable": {
         "defined": 1542098,
         "data": 2121744,
         "defined_pct": 72.68
       },
       "whole_rom": {
-        "defined": 2395452,
+        "defined": 2410012,
         "data": 11069168,
-        "defined_pct": 21.64
+        "defined_pct": 21.77
       }
     }
   ]
