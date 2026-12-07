@@ -169,7 +169,7 @@ u8 D_80066788[0xC00];
 OSThread idleThread; // (US D_80067388) (src: GUESS, high)
 OSThread D_80067538;
 OSThread D_800676E8;
-OSThread D_80067898;
+OSThread controllerThread; // (US D_80067898) (src: GUESS, high)
 OSThread loadingThread; // (US D_80067A48) (src: GUESS, medium)
 u8 D_80067BF8[0x1B0];
 OSThread D_80067DA8;

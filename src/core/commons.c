@@ -12,9 +12,9 @@
 
 Acmd *audioCmdBuffers[5]; /* two command lists, then three BhAudioTask */
 u8 D_8003FB34[0x4];
-OSThread D_8003FB38; /* the audio thread */
-OSMesgQueue D_8003FCE8;
-OSMesg D_8003FD00[8];
+OSThread audioThread; // (US D_8003FB38) (src: GUESS, high)
+OSMesgQueue audioSchedulerMesgQueue; // (US D_8003FCE8) (src: GUESS, high)
+OSMesg audioSchedulerMesgBuffer[8]; // (US D_8003FD00) (src: GUESS, high)
 OSMesgQueue D_8003FD20;
 OSMesg D_8003FD38[8];
 ALGlobals D_8003FD58;

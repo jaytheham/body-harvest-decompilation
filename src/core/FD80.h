@@ -34,7 +34,7 @@ extern u64 D_80066780;
 extern OSThread idleThread;
 extern OSThread D_80067538;
 extern OSThread D_800676E8;
-extern OSThread D_80067898;
+extern OSThread controllerThread;
 extern OSThread loadingThread;
 extern OSThread D_80067DA8;
 extern OSMesgQueue spEventMesgQueue;

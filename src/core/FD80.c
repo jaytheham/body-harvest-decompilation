@@ -90,14 +90,14 @@ void func_8000EFB8_FBB8(void *arg0) {
 	D_800676E8.next = NULL;
 	D_800676E8.queue = NULL;
 	osCreateThread(&D_800676E8, 3, func_8000FE50_10A50, arg0, &D_80064F70, 4);
-	D_80067898.next = NULL;
-	D_80067898.queue = NULL;
-	osCreateThread(&D_80067898, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
+	controllerThread.next = NULL;
+	controllerThread.queue = NULL;
+	osCreateThread(&controllerThread, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
 	CreateMessageQueues();
 	osCreatePiManager(0x96, &piManagerCommandQueue, piManagerCommandBuffer, 8);
 	func_800047D0_53D0(9, 5);
 	osStartThread(&D_80067538);
-	osStartThread(&D_80067898);
+	osStartThread(&controllerThread);
 	osStartThread(&D_800676E8);
 	osSetThreadPri(0, 0);
 	for (;;);
@@ -396,7 +396,7 @@ void func_8000F6B0_102B0(void *arg0) {
 			osViSetYScale(1.0f);
 			osViBlack(1);
 			osDestroyThread(&D_80067DA8);
-			osDestroyThread(&D_80067898);
+			osDestroyThread(&controllerThread);
 			osDestroyThread(&D_800676E8);
 			for (;;);
 			break;

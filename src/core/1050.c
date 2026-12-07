@@ -166,9 +166,9 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 	}
 
 	osCreateMesgQueue(&D_8003FD20, D_8003FD38, 8);
-	osCreateMesgQueue(&D_8003FCE8, D_8003FD00, 8);
-	osCreateThread(&D_8003FB38, 5, (void (*)(void *))func_80000730_1330, NULL, &D_80042DA8, arg1);
-	osStartThread(&D_8003FB38);
+	osCreateMesgQueue(&audioSchedulerMesgQueue, audioSchedulerMesgBuffer, 8);
+	osCreateThread(&audioThread, 5, (void (*)(void *))func_80000730_1330, NULL, &D_80042DA8, arg1);
+	osStartThread(&audioThread);
 }
 
 void func_80000730_1330(s32 arg0) {
@@ -181,9 +181,9 @@ void func_80000730_1330(s32 arg0) {
 
 	done = 0;
 	lastInfo = 0;
-	osScAddClient(&scheduler, &client, &D_8003FCE8);
+	osScAddClient(&scheduler, &client, &audioSchedulerMesgQueue);
 	while (done == 0) {
-		osRecvMesg(&D_8003FCE8, &message, OS_MESG_BLOCK);
+		osRecvMesg(&audioSchedulerMesgQueue, &message, OS_MESG_BLOCK);
 		switch (((OSScMsg *)message)->type) {
 		case OS_SC_RETRACE_MSG:
 			if ((u32)&D_800431A0 * 0) {}

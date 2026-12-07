@@ -129,7 +129,7 @@ extern s32 D_80031636[];
 extern Acmd *audioCmdBuffers[]; // (US D_8003FB20) (src: GUESS, medium)
 extern BhAudioTask *D_8003FB28[];
 extern Acmd *D_8003FB2C;
-extern OSThread D_8003FB38;
+extern OSThread audioThread;
 extern Unk8004773C D_8004773C;
 extern Unk8004773C D_80047740;
 extern u16 D_80047748;
