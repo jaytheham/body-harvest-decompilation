@@ -5973,7 +5973,7 @@ void func_80070294_158354(Unk8007CAA8_6A40 *arg0)
 	room = currentRoomConfig;
 	temp_v1 = room->unk28 + D_800E65CC;
 	x = D_800E6A78.realXPosition - 96.0f;
-	xx = D_800E6A78.unk54 - 96.0f;
+	xx = D_800E6A78.realZPosition - 96.0f;
 	halfWidth = room->unk2A / 2;
 	room = currentRoomConfig;
 	if (func_8007C3C0_164480(x, xx, temp_v1 - (room->unk2A / 2), temp_v1 + halfWidth, 0.0f, 30.0f) != 0)
@@ -6686,28 +6686,28 @@ void func_80071F08_159FC8(void) {
 				D_800E6A78.direction = 0x4000;
 				D_800E6A78.realXPosition = D_800E66A8[D_800E65EC].positionX;
 				
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ + (D_800E65BC[value].depth / 2) + 0xF;
+				D_800E6A78.realZPosition = D_800E66A8[D_800E65EC].positionZ + (D_800E65BC[value].depth / 2) + 0xF;
 				break;
 
 			case 2:
 				D_800E6A78.direction = -0x4000;
 				D_800E6A78.realXPosition = D_800E66A8[D_800E65EC].positionX;
 				
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ - (D_800E65BC[value].depth / 2) - 0xF;
+				D_800E6A78.realZPosition = D_800E66A8[D_800E65EC].positionZ - (D_800E65BC[value].depth / 2) - 0xF;
 				break;
 
 			case 1:
 				D_800E6A78.direction = 0;
 				
 				D_800E6A78.realXPosition = D_800E66A8[D_800E65EC].positionX + (D_800E65BC[value].depth / 2) + 0xF;
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
+				D_800E6A78.realZPosition = D_800E66A8[D_800E65EC].positionZ;
 				break;
 
 			case 3:
 				D_800E6A78.direction = -0x8000;
 				
 				D_800E6A78.realXPosition = D_800E66A8[D_800E65EC].positionX - (D_800E65BC[value].depth / 2) - 0xF;
-				D_800E6A78.unk54 = D_800E66A8[D_800E65EC].positionZ;
+				D_800E6A78.realZPosition = D_800E66A8[D_800E65EC].positionZ;
 				break;
 		}
 	} else {
@@ -7213,7 +7213,7 @@ void func_8007343C_15B4FC(void) {
 
 	D_800E6A78.direction = D_80047B70.unk1C4;
 	D_800E6A78.realXPosition = D_80047B70.unk1C8;
-	D_800E6A78.unk54 = D_80047B70.unk1CC;
+	D_800E6A78.realZPosition = D_80047B70.unk1CC;
 }
 
 // AI - Saves current room state for later restoration
@@ -7234,7 +7234,7 @@ void func_8007356C_15B62C(void) {
 
 	D_80047B70.unk1C4 = D_800E6A78.direction;
 	D_80047B70.unk1C8 = D_800E6A78.realXPosition;
-	D_80047B70.unk1CC = D_800E6A78.unk54;
+	D_80047B70.unk1CC = D_800E6A78.realZPosition;
 }
 
 // AI - Resets temporary room entry state
@@ -8843,7 +8843,7 @@ void func_80077B94_15FC54(void) {
 					s32 gridZ;
 
 					gridX = D_800E6A78.realXPosition / 96.0f;
-					gridZ = D_800E6A78.unk54 / 96.0f;
+					gridZ = D_800E6A78.realZPosition / 96.0f;
 					if ((gridX == room->positionX) && (gridZ == room->positionZ)) {
 						if (room->unk2C != 0) {
 
@@ -9353,7 +9353,7 @@ void func_80078D68_160E28(void) {
 			temp_t4 = D_800E65BC[temp_s6].unk40 & 0x01000006;
 			switch (temp_t4) {
 				case 4:
-					var_s1 = func_8007A414_1624D4(var_s3, (s32)D_800E6A78.realXPosition, (s32)D_800E6A78.unk54);
+					var_s1 = func_8007A414_1624D4(var_s3, (s32)D_800E6A78.realXPosition, (s32)D_800E6A78.realZPosition);
 					if (var_s1) {
 						var_s1 = func_8007A370_162430(D_800E66A8[var_s3].unk8,
 							(s32)((((f64)(f32)(D_800E6A78.direction & 0xFFFF)) * temp_f20) / temp_f22));
@@ -9363,10 +9363,10 @@ void func_80078D68_160E28(void) {
 				case 2:
 					if (temp_f22 != temp_f20) {}
 					var_s1 = func_8007A168_162228(var_s3, D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
-						(s32)D_800E6A78.realXPosition, (s32)D_800E6A78.unk54);
+						(s32)D_800E6A78.realXPosition, (s32)D_800E6A78.realZPosition);
 					if (var_s1) {
 						var_s1 = func_8007C2D0_164390(D_800E66A8[var_s3].positionX, D_800E66A8[var_s3].positionZ,
-							(s32)D_800E6A78.realXPosition, (s32)D_800E6A78.unk54,
+							(s32)D_800E6A78.realXPosition, (s32)D_800E6A78.realZPosition,
 							D_800E6A78.direction & 0xFFFF, 0x5555);
 					}
 					break;
@@ -10288,7 +10288,7 @@ void func_8007B1E0_1632A0(s32 arg0)
 	D_800E6650.z = (f32)(temp_a2 - 0x60);
 	D_800E6640.x = (D_800E6A78.realXPosition - ((f32)temp_v1)) / 7.0f;
 	D_800E6640.y = (f32)(((s32)(0x4B - temp_a1)) / 7);
-	D_800E6640.z = (D_800E6A78.unk54 - ((f32)temp_a2)) / 7.0f;
+	D_800E6640.z = (D_800E6A78.realZPosition - ((f32)temp_a2)) / 7.0f;
 	D_800E664C = 7;
 	D_800E664E = entry->unk2C;
 	D_800E6634 = 0;

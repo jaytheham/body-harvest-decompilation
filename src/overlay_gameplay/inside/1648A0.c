@@ -1031,8 +1031,8 @@ void InitInteriorPlayer(void) {
 	v0->speed = 0;
 	v0->direction = 0x4000;
 	v0->realXPosition = 200.0f;
-	v0->unk50 = 0.0f;
-	v0->unk54 = 116.0f;
+	v0->realYPosition = 0.0f;
+	v0->realZPosition = 116.0f;
 	osSyncPrintf("ALLOCATE 2 PLAYER BUFFERS:\n");
 	D_800E7304 = (s32)func_8000C6F4_D2F4();
 	((Unk80157600 *)D_800E6F00)->unk408 = func_8000C6F4_D2F4();
@@ -1199,13 +1199,13 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 				(((Unk80157600 *)D_800E6F00)->unk40C == 0x2E))
 			{
 				D_800E6A78.realXPosition += D_800E7340.x;
-				D_800E6A78.unk54 += D_800E7340.z;
+				D_800E6A78.realZPosition += D_800E7340.z;
 			}
 			else
 			{
 				D_800E6A10.x = D_800E6A78.realXPosition;
-				D_800E6A10.y = D_800E6A78.unk50;
-				D_800E6A10.z = D_800E6A78.unk54;
+				D_800E6A10.y = D_800E6A78.realYPosition;
+				D_800E6A10.z = D_800E6A78.realZPosition;
 				func_8007B65C_16371C(&D_800E6A10, &D_800E7340, 15.0f, &D_800E6A40);
 				func_80070294_158354(&D_800E6A40);
 				if (D_800E6A40.unk10 == 0.0f)
@@ -1229,12 +1229,12 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 				if (D_800E6A40.unkE != 0)
 				{
 					D_800E6A78.realXPosition = D_800E6A40.unk0;
-					D_800E6A78.unk54 = D_800E6A40.unk8;
+					D_800E6A78.realZPosition = D_800E6A40.unk8;
 				}
 				else
 				{
 					D_800E6A78.realXPosition += D_800E7340.x;
-					D_800E6A78.unk54 += D_800E7340.z;
+					D_800E6A78.realZPosition += D_800E7340.z;
 				}
 			}
 		}
@@ -1295,7 +1295,7 @@ void func_8007D548_165608(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	D_800E6A28 = arg3;
 	D_800E6A2C = arg4;
 	xDiff = D_800E6A78.realXPosition - (f32) D_800E6A20;
-	zDiff = D_800E6A78.unk54 - (f32) D_800E6A24;
+	zDiff = D_800E6A78.realZPosition - (f32) D_800E6A24;
 	D_800E6A30 = (func_80003824_4424(xDiff, zDiff) + 0x8000) & 0xFFFF;
 	D_800E6A68 |= 0x80;
 }
@@ -1557,8 +1557,8 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 				arg0->direction = (D_800A05FC_1886BC[D_800E6A34].unk14->headings[pathIndex] * 32768.0f / 180.0);
 				D_800E6A78.realXPosition = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][0];
-				D_800E6A78.unk50 = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][1];
-				D_800E6A78.unk54 = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][2];
+				D_800E6A78.realYPosition = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][1];
+				D_800E6A78.realZPosition = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][2];
 				D_800E6A38 = D_800A05FC_1886BC[D_800E6A34].unk14->unk34;
 				timelineIndex++;
 				speedIndex = 0;
@@ -1661,7 +1661,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 	} else if ((flags & 0x800) || (flags & 0x80)) {
 		func_8007D52C_1655EC();
 		dx = (D_800E6A78.realXPosition - 96.0f) - func_800703D0_158490();
-		dz = D_800E6A78.unk54;
+		dz = D_800E6A78.realZPosition;
 		targetYaw = (func_80003824_4424(dx, dz) + 0x8000) & 0xFFFF;
 
 		if ((arg0->direction & 0xFFFF) != (targetYaw & 0xFFFF)) {
@@ -1768,8 +1768,8 @@ void DrawPlayerShadow(void *arg0) {
 	s16 temp_t1;
 	u8 temp_v0;
 	sp2E = (s16) (s32) ((f64) (((VehicleInstance *)arg0)->realXPosition - 96.0f) + 0.5);
-	sp2C = (s16) (s32) (((VehicleInstance *)arg0)->unk50 + 2.0f);
-	sp2A = (s16) (s32) ((f64) (((VehicleInstance *)arg0)->unk54 - 96.0f) + 0.5);
+	sp2C = (s16) (s32) (((VehicleInstance *)arg0)->realYPosition + 2.0f);
+	sp2A = (s16) (s32) ((f64) (((VehicleInstance *)arg0)->realZPosition - 96.0f) + 0.5);
 	temp_v0 = func_800717A8_159868();
 	temp_y = sp2C;
 	temp_a2 = sp2E - 0x14;
@@ -1870,8 +1870,8 @@ void DrawPlayer(VehicleInstance *arg0) {
 		gSPFogPosition(displayListCursor++, 995, 1000);
 	}
 	position.unk0 = (s32) ((f64) (arg0->realXPosition - 96.0f) + 0.5);
-	position.unk2 = (s32) ((f64) arg0->unk50 + 0.5);
-	position.unk4 = (s32) ((f64) (arg0->unk54 - 96.0f) + 0.5);
+	position.unk2 = (s32) ((f64) arg0->realYPosition + 0.5);
+	position.unk4 = (s32) ((f64) (arg0->realZPosition - 96.0f) + 0.5);
 	rotation.unk0 = 0x4000 - arg0->direction;
 	rotation.unk2 = rotation.unk4 = 0;
 	scale.unk0 = 0x40;

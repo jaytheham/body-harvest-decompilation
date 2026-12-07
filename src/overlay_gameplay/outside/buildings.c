@@ -3721,7 +3721,7 @@ void func_801206B0_12F660(void) {
 
 		playerVehicle = func_80109960_118910();
 		D_8015EA34 = D_8015EA38;
-		D_8015EA38 = playerVehicle->unk54;
+		D_8015EA38 = playerVehicle->realZPosition;
 
 		idx = playerVehicle->positionX >> 8;
 		xCell = (s8)(idx & 0xFF);
