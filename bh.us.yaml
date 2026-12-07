@@ -1472,12 +1472,84 @@ segments:
   - name: detailed_adam_model  # data: asset
     type: group
     start: 0x4EBF80
+    vram: 0x1000000  # loaded as segment 0x01 (func_800119A8_125A8); general_gameplay_models follows it at 0x01014A80
+    subalign: 8
     subsegments:
-      - [0x4EBF80, bin, detailed_adam_model]
+      - [0x4EBF80, ci4, models/detailed_adam_model/tex_4EBF80, 16, 16]
+      - [0x4EC000, palette, models/detailed_adam_model/tex_4EBF80]
+      - [0x4EC020, ci4, models/detailed_adam_model/tex_4EC020, 16, 16]
+      - [0x4EC0A0, palette, models/detailed_adam_model/tex_4EC020]
+      - [0x4EC0C0, ci4, models/detailed_adam_model/tex_4EC0C0, 16, 16]
+      - [0x4EC140, palette, models/detailed_adam_model/tex_4EC0C0]
+      - [0x4EC160, ci4, models/detailed_adam_model/tex_4EC160, 16, 16]
+      - [0x4EC1E0, palette, models/detailed_adam_model/tex_4EC160]
+      - [0x4EC200, ci4, models/detailed_adam_model/tex_4EC200, 16, 16]
+      - [0x4EC280, palette, models/detailed_adam_model/tex_4EC200]
+      - [0x4EC2A0, ci4, models/detailed_adam_model/tex_4EC2A0, 16, 16]
+      - [0x4EC320, palette, models/detailed_adam_model/tex_4EC2A0]
+      - [0x4EC340, ci4, models/detailed_adam_model/tex_4EC340, 16, 16]
+      - [0x4EC3C0, palette, models/detailed_adam_model/tex_4EC340]
+      - [0x4EC3E0, vtx, models/detailed_adam_model/vtx_4EC3E0]
+      - [0x4EC4C0, bh_gfx, models/detailed_adam_model/dl_4EC4C0]
+      - [0x4EC660, vtx, models/detailed_adam_model/vtx_4EC660]
+      - [0x4EC7B0, bh_gfx, models/detailed_adam_model/dl_4EC7B0]
+      - [0x4EC9C0, vtx, models/detailed_adam_model/vtx_4EC9C0]
+      - [0x4ECB20, bh_gfx, models/detailed_adam_model/dl_4ECB20]
+      - [0x4ECCE0, vtx, models/detailed_adam_model/vtx_4ECCE0]
+      - [0x4ECDC0, bh_gfx, models/detailed_adam_model/dl_4ECDC0]
+      - [0x4ECF60, vtx, models/detailed_adam_model/vtx_4ECF60]
+      - [0x4ED0B0, bh_gfx, models/detailed_adam_model/dl_4ED0B0]
+      - [0x4ED2C0, vtx, models/detailed_adam_model/vtx_4ED2C0]
+      - [0x4ED420, bh_gfx, models/detailed_adam_model/dl_4ED420]
+      - [0x4ED5C0, vtx, models/detailed_adam_model/vtx_4ED5C0]
+      - [0x4ED760, bh_gfx, models/detailed_adam_model/dl_4ED760]
+      - [0x4ED960, vtx, models/detailed_adam_model/vtx_4ED960]
+      - [0x4ED9F0, bh_gfx, models/detailed_adam_model/dl_4ED9F0]
+      - [0x4EDA20, vtx, models/detailed_adam_model/vtx_4EDA20]
+      - [0x4EDAD0, bh_gfx, models/detailed_adam_model/dl_4EDAD0]  # D_1001B50: also set as segment 0x06 by A49A0.c, and D_8009D260[0]/[8] in 1648A0.c
+      - [0x4EDBD0, vtx, models/detailed_adam_model/vtx_4EDBD0]
+      - [0x4EDCB0, bh_gfx, models/detailed_adam_model/dl_4EDCB0]
+      - [0x4EDD00, vtx, models/detailed_adam_model/vtx_4EDD00]
+      - [0x4EDEB0, bh_gfx, models/detailed_adam_model/dl_4EDEB0]
+      - [0x4EDFF0, vtx, models/detailed_adam_model/vtx_4EDFF0]
+      - [0x4EE0A0, bh_gfx, models/detailed_adam_model/dl_4EE0A0]
+      - [0x4EE1A0, vtx, models/detailed_adam_model/vtx_4EE1A0]
+      - [0x4EE290, bh_gfx, models/detailed_adam_model/dl_4EE290]
+      - [0x4EE2E0, vtx, models/detailed_adam_model/vtx_4EE2E0]
+      - [0x4EE450, bh_gfx, models/detailed_adam_model/dl_4EE450]
+      - [0x4EE5F8, vtx, models/detailed_adam_model/vtx_4EE5F8]
+      - [0x4EEB58, bh_gfx, models/detailed_adam_model/dl_4EEB58]
+      - [0x4EEDC8, vtx, models/detailed_adam_model/vtx_4EEDC8]
+      - [0x4EEF88, bh_gfx, models/detailed_adam_model/dl_4EEF88]
+      - [0x4EF160, bh_gfx, models/detailed_adam_model/adam_root]  # root list D_10031E0 (A49A0.c, F9230.c, 1648A0.c): draws every part list above plus segment 0x06
       - [0x4EF2F0, ci4, models/detailed_adam_model/blue_globe, 32, 32]
       - [0x4EF4F0, palette, models/detailed_adam_model/blue_globe]
       - [0x4EF510, ia8, models/detailed_adam_model/bright_vertical_effect, 32, 32]
-      - [0x4EF910, bin]
+      - [0x4EF910, ia8, models/detailed_adam_model/static_frames, 16, 128]  # 8 frames of 16x16, D_1003990 (53F0.c, BF9C0.c)
+      - [0x4F0110, ci4, models/detailed_adam_model/tex_4F0110, 16, 16]
+      - [0x4F0190, palette, models/detailed_adam_model/tex_4F0110]
+      - [0x4F01B0, ci4, models/detailed_adam_model/tex_4F01B0, 32, 32]
+      - [0x4F03B0, palette, models/detailed_adam_model/tex_4F01B0]
+      - [0x4F03D0, ci4, models/detailed_adam_model/tex_4F03D0, 16, 16]
+      - [0x4F0450, palette, models/detailed_adam_model/tex_4F03D0]
+      - [0x4F0470, ci4, models/detailed_adam_model/tex_4F0470, 16, 16]
+      - [0x4F04F0, palette, models/detailed_adam_model/tex_4F0470]
+      - [0x4F0510, ci4, models/detailed_adam_model/tex_4F0510, 16, 16]
+      - [0x4F0590, palette, models/detailed_adam_model/tex_4F0510]
+      - [0x4F05B0, vtx, models/detailed_adam_model/vtx_4F05B0]
+      - [0x4F0970, bh_gfx, models/detailed_adam_model/dl_4F0970]  # D_8009D260[1] in 1648A0.c (per player/vehicle type)
+      - [0x4F0B30, vtx, models/detailed_adam_model/vtx_4F0B30]
+      - [0x4F0D30, bh_gfx, models/detailed_adam_model/dl_4F0D30]  # D_8009D260[2]/[3] in 1648A0.c (per player/vehicle type)
+      - [0x4F0E70, vtx, models/detailed_adam_model/vtx_4F0E70]
+      - [0x4F1020, bh_gfx, models/detailed_adam_model/dl_4F1020]  # D_8009D260[7] in 1648A0.c (per player/vehicle type)
+      - [0x4F1170, vtx, models/detailed_adam_model/vtx_4F1170]
+      - [0x4F1460, bh_gfx, models/detailed_adam_model/dl_4F1460]  # D_8009D260[4] in 1648A0.c (per player/vehicle type)
+      - [0x4F1618, vtx, models/detailed_adam_model/vtx_4F1618]
+      - [0x4F1848, bh_gfx, models/detailed_adam_model/dl_4F1848]  # D_8009D260[5] in 1648A0.c (per player/vehicle type)
+      - [0x4F1A68, vtx, models/detailed_adam_model/vtx_4F1A68]
+      - [0x4F1C48, bh_gfx, models/detailed_adam_model/dl_4F1C48]  # D_8009D260[6] in 1648A0.c (per player/vehicle type)
+      - [0x4F1E18, vtx, models/detailed_adam_model/vtx_4F1E18]
+      - [0x4F2218, bh_gfx, models/detailed_adam_model/dl_4F2218]  # D_8009D260[9] in 1648A0.c (per player/vehicle type)
       - [0x4F2470, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_a, 16, 16]
       - [0x4F2670, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_b, 16, 16]
       - [0x4F2870, rgba16, models/detailed_adam_model/shaded_sphere_quadrant_c, 16, 16]
@@ -1488,10 +1560,55 @@ segments:
       - [0x4F3330, ia8, models/detailed_adam_model/creature_icon, 24, 24]
       - [0x4F3570, ia8, models/detailed_adam_model/vehicle_icon, 24, 24]
       - [0x4F37B0, ia8, models/detailed_adam_model/building_icon, 24, 24]
-      - [0x4F39F0, bin]
+      - [0x4F39F0, i4, models/detailed_adam_model/flame_frames, 32, 512]  # 16 frames of 32x32, D_1007A70 (CFE30.c, 16AF30.c)
+      - [0x4F59F0, i4, models/detailed_adam_model/radar_arc, 32, 32]  # D_1009A70 (AAA70.c)
+      - [0x4F5BF0, i4, models/detailed_adam_model/hud_digits, 16, 240]  # 15 frames of 16x16, D_1009C70 (AAA70.c, 148000.c, 173B60.c)
+      - [0x4F6370, i4, models/detailed_adam_model/hud_reticle_sheet, 64, 64]  # not loaded by name; format from how it renders
+      - [0x4F6B70, vtx, models/detailed_adam_model/vtx_4F6B70]
+      - [0x4F6C30, bh_gfx, models/detailed_adam_model/dl_4F6C30]  # D_100ACB0 (AAA70.c)
+      - [0x4F6C68, bin]  # padding
+      - [0x4F6C70, i4, models/detailed_adam_model/small_sphere, 16, 16]  # D_100ACF0 (CFE30.c)
+      - [0x4F6CF0, i4, models/detailed_adam_model/glow_dot, 16, 16]  # D_100AD70 (CFE30.c)
+      - [0x4F6D70, i4, models/detailed_adam_model/rectangle_frame, 32, 16]  # D_100ADF0 (148000.c)
+      - [0x4F6E70, i4, models/detailed_adam_model/glow_frames, 16, 64]  # 4 frames of 16x16, D_100AEF0 (CFE30.c)
+      - [0x4F7070, i4, models/detailed_adam_model/noise, 32, 32]  # D_100B0F0 (CFE30.c)
+      - [0x4F7270, i4, models/detailed_adam_model/swirl, 32, 32]  # D_100B2F0 (CFE30.c)
+      - [0x4F7470, i4, models/detailed_adam_model/lightning_frames, 32, 128]  # 4 frames of 32x32, D_100B4F0 (52690.c, CFE30.c)
+      - [0x4F7C70, i4, models/detailed_adam_model/gradient_line, 32, 1]  # D_100BCF0 (CFE30.c)
+      - [0x4F7C80, i4, models/detailed_adam_model/streaks, 32, 32]  # D_100BD00 (CFE30.c)
+      - [0x4F7E80, i4, models/detailed_adam_model/bubble_frames, 32, 128]  # 4 frames of 32x32, D_100BF00 (CFE30.c, 16AF30.c)
+      - [0x4F8680, i4, models/detailed_adam_model/burst_frames, 32, 256]  # 8 frames of 32x32, D_100C700 (CFE30.c, particle types 7/8)
+      - [0x4F9680, ia8, models/detailed_adam_model/shaded_ball, 16, 16]  # D_100D700 (52690.c, 16AF30.c, CFE30.c)
+      - [0x4F9780, i4, models/detailed_adam_model/star_flash, 32, 32]  # D_100D800 (CFE30.c, particle types 0/6/17)
+      - [0x4F9980, i4, models/detailed_adam_model/filled_circle, 32, 32]  # D_100DA00 (16AF30.c, CFE30.c, particle type 15)
+      - [0x4F9B80, i4, models/detailed_adam_model/ring, 32, 32]  # D_100DC00 (52690.c, 16AF30.c, CFE30.c)
+      - [0x4F9D80, i4, models/detailed_adam_model/blob, 16, 16]  # D_100DE00 (16AF30.c)
+      - [0x4F9E00, i4, models/detailed_adam_model/soft_glow, 32, 32]  # D_100DE80 (52690.c, CFE30.c)
+      - [0x4FA000, i4, models/detailed_adam_model/smoke_puff, 32, 32]  # D_100E080 (52690.c, 16AF30.c, CFE30.c, most particle types)
+      - [0x4FA200, i4, models/detailed_adam_model/glowing_ring, 32, 32]  # D_100E280 (CFE30.c, particle types 3/5)
+      - [0x4FA400, i4, models/detailed_adam_model/ripple_frames, 16, 128]  # 8 frames of 16x16, D_100E480 (CFE30.c)
+      - [0x4FA800, i4, models/detailed_adam_model/spark_frames, 16, 128]  # 8 frames of 16x16, D_100E880 (16AF30.c, CFE30.c, particle type 13)
+      - [0x4FAC00, ci8, models/detailed_adam_model/pickup_orb_heart_red, 32, 32]  # CI8, all seven share the palette below; D_800A2620 (16AF30.c), D_8013DC80 (CFE30.c)
+      - [0x4FB000, ci8, models/detailed_adam_model/pickup_orb_heart_white, 32, 32, models/detailed_adam_model/pickup_orb_heart_red]
+      - [0x4FB400, ci8, models/detailed_adam_model/pickup_orb_stars, 32, 32, models/detailed_adam_model/pickup_orb_heart_red]
+      - [0x4FB800, ci8, models/detailed_adam_model/pickup_orb_sparkle, 32, 32, models/detailed_adam_model/pickup_orb_heart_red]
+      - [0x4FBC00, ci8, models/detailed_adam_model/pickup_orb_fire, 32, 32, models/detailed_adam_model/pickup_orb_heart_red]
+      - [0x4FC000, ci8, models/detailed_adam_model/pickup_orb_star, 32, 32, models/detailed_adam_model/pickup_orb_heart_red]
+      - [0x4FC400, ci8, models/detailed_adam_model/pickup_orb_shell, 32, 32, models/detailed_adam_model/pickup_orb_heart_red]
+      - [0x4FC800, palette, models/detailed_adam_model/pickup_orb_heart_red]  # 256 colours, D_1010880
+      - [0x4FCA00, i4, models/detailed_adam_model/ring_outline, 32, 32]  # D_1010A80 (A49A0.c)
+      - [0x4FCC00, rgba32, models/detailed_adam_model/ring_quadrants_1, 16, 64]  # four 16x16 quadrants, D_1010C80 (53F0.c)
+      - [0x4FDC00, rgba32, models/detailed_adam_model/ring_quadrants_2, 16, 64]  # four 16x16 quadrants, D_1011C80 (53F0.c)
+      - [0x4FEC00, i8, models/detailed_adam_model/ring_overlay_quadrants_1, 16, 64]  # four 16x16 quadrants, D_1012C80 (53F0.c)
+      - [0x4FF000, i8, models/detailed_adam_model/ring_overlay_quadrants_2, 16, 64]  # four 16x16 quadrants, D_1013080 (53F0.c)
       - [0x4FF400, rgba16, models/detailed_adam_model/curved_metallic_highlight, 16, 16]
       - [0x4FF600, rgba16, models/detailed_adam_model/mechanical_control_panel, 32, 32]
-      - [0x4FFE00, bin]
+      - [0x4FFE00, rgba16, models/detailed_adam_model/tex_4FFE00, 16, 16]  # D_1013E80 (101840.c)
+      - [0x500000, rgba16, models/detailed_adam_model/tex_500000, 16, 16]  # D_1014080 (101840.c)
+      - [0x500200, rgba16, models/detailed_adam_model/tex_500200, 16, 16]  # not loaded by name
+      - [0x500400, rgba16, models/detailed_adam_model/tex_500400, 16, 16]  # D_1014480 (101840.c)
+      - [0x500600, rgba16, models/detailed_adam_model/tex_500600, 16, 16]  # D_1014680 (101840.c)
+      - [0x500800, rgba16, models/detailed_adam_model/tex_500800, 16, 16]  # D_1014880 (101840.c)
   - name: general_gameplay_models  # data: asset
     type: group
     start: 0x500A00
@@ -1518,73 +1635,73 @@ segments:
       - [0x501860, ci4, models/general_gameplay_models/tex_501860, 16, 16]
       - [0x5018E0, palette, models/general_gameplay_models/tex_501860]
       - [0x501900, vtx, models/general_gameplay_models/vtx_501900]
-      - [0x503740, bh_gfx, models/general_gameplay_models/dl_503740]
-      - [0x504108, bin]
+      - [0x503740, bh_gfx, models/general_gameplay_models/alpha_1_spacecraft]
+      - [0x504108, bin]  # padding
       - [0x504110, vtx, models/general_gameplay_models/vtx_504110]
-      - [0x5046D0, bh_gfx, models/general_gameplay_models/dl_5046D0]
+      - [0x5046D0, bh_gfx, models/general_gameplay_models/human_walking_high_lod_1]
       - [0x504858, vtx, models/general_gameplay_models/vtx_504858]
-      - [0x504E18, bh_gfx, models/general_gameplay_models/dl_504E18]
+      - [0x504E18, bh_gfx, models/general_gameplay_models/human_walking_high_lod_2]
       - [0x504FA0, vtx, models/general_gameplay_models/vtx_504FA0]
-      - [0x505560, bh_gfx, models/general_gameplay_models/dl_505560]
+      - [0x505560, bh_gfx, models/general_gameplay_models/human_walking_high_lod_3]
       - [0x5056E8, vtx, models/general_gameplay_models/vtx_5056E8]
-      - [0x505CA8, bh_gfx, models/general_gameplay_models/dl_505CA8]
+      - [0x505CA8, bh_gfx, models/general_gameplay_models/human_walking_high_lod_4]
       - [0x505E30, vtx, models/general_gameplay_models/vtx_505E30]
-      - [0x5063F0, bh_gfx, models/general_gameplay_models/dl_5063F0]
+      - [0x5063F0, bh_gfx, models/general_gameplay_models/human_walking_high_lod_5]
       - [0x506578, vtx, models/general_gameplay_models/vtx_506578]
-      - [0x506B38, bh_gfx, models/general_gameplay_models/dl_506B38]
+      - [0x506B38, bh_gfx, models/general_gameplay_models/human_walking_high_lod_6]
       - [0x506CC0, vtx, models/general_gameplay_models/vtx_506CC0]
-      - [0x507280, bh_gfx, models/general_gameplay_models/dl_507280]
+      - [0x507280, bh_gfx, models/general_gameplay_models/human_walking_high_lod_7]
       - [0x507408, vtx, models/general_gameplay_models/vtx_507408]
-      - [0x5079C8, bh_gfx, models/general_gameplay_models/dl_5079C8]
+      - [0x5079C8, bh_gfx, models/general_gameplay_models/human_walking_high_lod_8]
       - [0x507B50, vtx, models/general_gameplay_models/vtx_507B50]
-      - [0x507FD0, bh_gfx, models/general_gameplay_models/dl_507FD0]
+      - [0x507FD0, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_1]
       - [0x5080C8, vtx, models/general_gameplay_models/vtx_5080C8]
-      - [0x508508, bh_gfx, models/general_gameplay_models/dl_508508]
+      - [0x508508, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_2]
       - [0x508600, vtx, models/general_gameplay_models/vtx_508600]
-      - [0x508A70, bh_gfx, models/general_gameplay_models/dl_508A70]
+      - [0x508A70, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_3]
       - [0x508B68, vtx, models/general_gameplay_models/vtx_508B68]
-      - [0x508FD8, bh_gfx, models/general_gameplay_models/dl_508FD8]
+      - [0x508FD8, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_4]
       - [0x5090D8, vtx, models/general_gameplay_models/vtx_5090D8]
-      - [0x509548, bh_gfx, models/general_gameplay_models/dl_509548]
+      - [0x509548, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_5]
       - [0x509640, vtx, models/general_gameplay_models/vtx_509640]
-      - [0x509AB0, bh_gfx, models/general_gameplay_models/dl_509AB0]
+      - [0x509AB0, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_6]
       - [0x509BA8, vtx, models/general_gameplay_models/vtx_509BA8]
-      - [0x50A018, bh_gfx, models/general_gameplay_models/dl_50A018]
+      - [0x50A018, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_7]
       - [0x50A118, vtx, models/general_gameplay_models/vtx_50A118]
-      - [0x50A588, bh_gfx, models/general_gameplay_models/dl_50A588]
-      - [0x50A688, bin]
+      - [0x50A588, bh_gfx, models/general_gameplay_models/human_walking_medium_lod_8]
+      - [0x50A688, bin]  # padding
       - [0x50A690, vtx, models/general_gameplay_models/vtx_50A690]
-      - [0x50A8A0, bh_gfx, models/general_gameplay_models/dl_50A8A0]
+      - [0x50A8A0, bh_gfx, models/general_gameplay_models/human_walking_low_lod_1]
       - [0x50A928, vtx, models/general_gameplay_models/vtx_50A928]
-      - [0x50AB38, bh_gfx, models/general_gameplay_models/dl_50AB38]
+      - [0x50AB38, bh_gfx, models/general_gameplay_models/human_walking_low_lod_2]
       - [0x50ABC0, vtx, models/general_gameplay_models/vtx_50ABC0]
-      - [0x50ADD0, bh_gfx, models/general_gameplay_models/dl_50ADD0]
+      - [0x50ADD0, bh_gfx, models/general_gameplay_models/human_walking_low_lod_3]
       - [0x50AE58, vtx, models/general_gameplay_models/vtx_50AE58]
-      - [0x50B068, bh_gfx, models/general_gameplay_models/dl_50B068]
+      - [0x50B068, bh_gfx, models/general_gameplay_models/human_walking_low_lod_4]
       - [0x50B0F0, vtx, models/general_gameplay_models/vtx_50B0F0]
-      - [0x50B300, bh_gfx, models/general_gameplay_models/dl_50B300]
+      - [0x50B300, bh_gfx, models/general_gameplay_models/human_walking_low_lod_5]
       - [0x50B388, vtx, models/general_gameplay_models/vtx_50B388]
-      - [0x50B598, bh_gfx, models/general_gameplay_models/dl_50B598]
+      - [0x50B598, bh_gfx, models/general_gameplay_models/human_walking_low_lod_6]
       - [0x50B620, vtx, models/general_gameplay_models/vtx_50B620]
-      - [0x50B830, bh_gfx, models/general_gameplay_models/dl_50B830]
+      - [0x50B830, bh_gfx, models/general_gameplay_models/human_walking_low_lod_7]
       - [0x50B8B8, vtx, models/general_gameplay_models/vtx_50B8B8]
-      - [0x50BAC8, bh_gfx, models/general_gameplay_models/dl_50BAC8]
+      - [0x50BAC8, bh_gfx, models/general_gameplay_models/human_walking_low_lod_8]
       - [0x50BB50, vtx, models/general_gameplay_models/vtx_50BB50]
-      - [0x50BC70, bh_gfx, models/general_gameplay_models/dl_50BC70]
+      - [0x50BC70, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_1]
       - [0x50BCC0, vtx, models/general_gameplay_models/vtx_50BCC0]
-      - [0x50BDE0, bh_gfx, models/general_gameplay_models/dl_50BDE0]
+      - [0x50BDE0, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_2]
       - [0x50BE30, vtx, models/general_gameplay_models/vtx_50BE30]
-      - [0x50BF50, bh_gfx, models/general_gameplay_models/dl_50BF50]
+      - [0x50BF50, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_3]
       - [0x50BFA0, vtx, models/general_gameplay_models/vtx_50BFA0]
-      - [0x50C0C0, bh_gfx, models/general_gameplay_models/dl_50C0C0]
+      - [0x50C0C0, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_4]
       - [0x50C110, vtx, models/general_gameplay_models/vtx_50C110]
-      - [0x50C230, bh_gfx, models/general_gameplay_models/dl_50C230]
+      - [0x50C230, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_5]
       - [0x50C280, vtx, models/general_gameplay_models/vtx_50C280]
-      - [0x50C3A0, bh_gfx, models/general_gameplay_models/dl_50C3A0]
+      - [0x50C3A0, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_6]
       - [0x50C3F0, vtx, models/general_gameplay_models/vtx_50C3F0]
-      - [0x50C510, bh_gfx, models/general_gameplay_models/dl_50C510]
+      - [0x50C510, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_7]
       - [0x50C560, vtx, models/general_gameplay_models/vtx_50C560]
-      - [0x50C680, bh_gfx, models/general_gameplay_models/dl_50C680]
+      - [0x50C680, bh_gfx, models/general_gameplay_models/human_walking_minimum_lod_8]
       - [0x50C6D0, vtx, models/general_gameplay_models/vtx_50C6D0]
       - [0x50CC90, bh_gfx, models/general_gameplay_models/dl_50CC90]
       - [0x50CE18, vtx, models/general_gameplay_models/vtx_50CE18]
@@ -1843,13 +1960,13 @@ segments:
       - [0x52D780, bh_gfx, models/general_gameplay_models/dl_52D780]
       - [0x52D7D0, vtx, models/general_gameplay_models/vtx_52D7D0]
       - [0x52DD90, bh_gfx, models/general_gameplay_models/dl_52DD90]
-      - [0x52DF18, bin]
+      - [0x52DF18, bin]  # padding
       - [0x52DF20, vtx, models/general_gameplay_models/vtx_52DF20]
       - [0x52E360, bh_gfx, models/general_gameplay_models/dl_52E360]
-      - [0x52E458, bin]
+      - [0x52E458, bin]  # padding
       - [0x52E460, vtx, models/general_gameplay_models/vtx_52E460]
       - [0x52E8A0, bh_gfx, models/general_gameplay_models/dl_52E8A0]
-      - [0x52E998, bin]
+      - [0x52E998, bin]  # padding
       - [0x52E9A0, vtx, models/general_gameplay_models/vtx_52E9A0]
       - [0x52EAC0, bh_gfx, models/general_gameplay_models/dl_52EAC0]
       - [0x52EB10, ia8, models/general_gameplay_models/hud_compass, 32, 32]  # AAA70.c (D_502E110)
@@ -1887,7 +2004,7 @@ segments:
       - [0x531098, bh_gfx, models/general_gameplay_models/dl_531098]
       - [0x531180, vtx, models/general_gameplay_models/vtx_531180]
       - [0x5313D0, bh_gfx, models/general_gameplay_models/dl_5313D0]
-      - [0x531498, bin]
+      - [0x531498, bin]  # padding
       - [0x5314A0, vtx, models/general_gameplay_models/vtx_5314A0]
       - [0x5315A0, bh_gfx, models/general_gameplay_models/dl_5315A0]
       - [0x5315E8, vtx, models/general_gameplay_models/vtx_5315E8]
@@ -1902,7 +2019,7 @@ segments:
       - [0x531AD8, bh_gfx, models/general_gameplay_models/dl_531AD8]
       - [0x531B18, vtx, models/general_gameplay_models/vtx_531B18]
       - [0x531CE8, bh_gfx, models/general_gameplay_models/dl_531CE8]
-      - [0x531D68, bin]
+      - [0x531D68, bin]  # padding
       - [0x531D70, vtx, models/general_gameplay_models/vtx_531D70]
       - [0x531EB0, bh_gfx, models/general_gameplay_models/dl_531EB0]
       - [0x531F50, vtx, models/general_gameplay_models/vtx_531F50]
@@ -1923,7 +2040,7 @@ segments:
       - [0x532A38, bh_gfx, models/general_gameplay_models/dl_532A38]
       - [0x532A90, vtx, models/general_gameplay_models/vtx_532A90]
       - [0x532B30, bh_gfx, models/general_gameplay_models/dl_532B30]
-      - [0x532B88, bin]
+      - [0x532B88, bin]  # padding
       - [0x532B90, ci4, models/general_gameplay_models/map_icon_waypoint, 32, 32]  # map marker, A49A0.c/AAA70.c (D_5032190)
       - [0x532D90, palette, models/general_gameplay_models/map_icon_waypoint]
       - [0x532DB0, ia4, models/general_gameplay_models/map_icon_harvester, 32, 32]  # A49A0.c, alien types 25/26
@@ -1956,7 +2073,7 @@ segments:
       - [0x5360D8, bh_gfx, models/general_gameplay_models/dl_5360D8]
       - [0x536130, vtx, models/general_gameplay_models/vtx_536130]
       - [0x5361F0, bh_gfx, models/general_gameplay_models/dl_5361F0]
-      - [0x536238, bin]
+      - [0x536238, bin]  # padding
       - [0x536240, ci4, models/general_gameplay_models/tex_536240, 32, 32]
       - [0x536440, palette, models/general_gameplay_models/tex_536240]
       - [0x536460, ci4, models/general_gameplay_models/tex_536460, 16, 16]
@@ -1977,7 +2094,7 @@ segments:
       - [0x538448, vtx, models/general_gameplay_models/vtx_538448]
       - [0x538628, bh_gfx, models/general_gameplay_models/dl_538628]
       - [0x538710, bh_gfx, models/general_gameplay_models/dl_538710]
-      - [0x538738, bin]
+      - [0x538738, bin]  # padding
       - [0x538740, ci4, models/general_gameplay_models/tex_538740, 32, 32]
       - [0x538940, palette, models/general_gameplay_models/tex_538740]
       - [0x538960, vtx, models/general_gameplay_models/vtx_538960]
@@ -1987,7 +2104,7 @@ segments:
       - [0x538B60, vtx, models/general_gameplay_models/vtx_538B60]
       - [0x538DA0, bh_gfx, models/general_gameplay_models/dl_538DA0]
       - [0x538F38, bh_gfx, models/general_gameplay_models/dl_538F38]
-      - [0x538F78, bin]
+      - [0x538F78, bin]  # padding
       - [0x538F80, ci4, models/general_gameplay_models/wooden_panel, 32, 32]
       - [0x539180, palette, models/general_gameplay_models/wooden_panel]
       - [0x5391A0, ci4, models/general_gameplay_models/tex_5391A0, 32, 32]
@@ -2035,11 +2152,11 @@ segments:
       - [0x53D0B0, bh_gfx, models/general_gameplay_models/dl_53D0B0]
       - [0x53D170, vtx, models/general_gameplay_models/vtx_53D170]
       - [0x53D1C0, bh_gfx, models/general_gameplay_models/dl_53D1C0]
-      - [0x53D2A8, bin]
+      - [0x53D2A8, bin]  # padding
       - [0x53D2B0, ia8, models/general_gameplay_models/compass_ring, 32, 32]  # AAA70.c (D_503C8B0)
       - [0x53D6B0, vtx, models/general_gameplay_models/vtx_53D6B0]
       - [0x53D820, bh_gfx, models/general_gameplay_models/dl_53D820]
-      - [0x53D958, bin]
+      - [0x53D958, bin]  # padding
       - [0x53D960, ia16, models/general_gameplay_models/speckled_effect_tile_1, 16, 16]  # 13DA70.c/884C0.c animate D_503CF60
       - [0x53DB60, ia16, models/general_gameplay_models/speckled_effect_tile_2, 16, 16]
       - [0x53DD60, ia16, models/general_gameplay_models/speckled_effect_tile_3, 16, 16]
@@ -2087,7 +2204,7 @@ segments:
       - [0x541048, vtx, models/general_gameplay_models/vtx_541048]
       - [0x5410F8, bh_gfx, models/general_gameplay_models/dl_5410F8]
       - [0x541170, bh_gfx, models/general_gameplay_models/dl_541170]
-      - [0x5412E8, bin]
+      - [0x5412E8, bin]  # padding
       - [0x5412F0, bh_gfx, models/general_gameplay_models/dl_5412F0]
       - [0x541480, rgba16, models/general_gameplay_models/alien_skin_0, 16, 16]  # 884C0.c picks one by alienId % 5
       - [0x541680, rgba16, models/general_gameplay_models/alien_skin_1, 16, 16]
@@ -2112,11 +2229,11 @@ segments:
       - [0x543820, palette, models/general_gameplay_models/tex_5437A0]
       - [0x543840, vtx, models/general_gameplay_models/vtx_543840]
       - [0x544FA0, bh_gfx, models/general_gameplay_models/dl_544FA0]
-      - [0x545AD8, bin]
+      - [0x545AD8, bin]  # padding
       - [0x545AE0, ia16, models/general_gameplay_models/tex_545AE0, 32, 32]
       - [0x5462E0, vtx, models/general_gameplay_models/vtx_5462E0]
       - [0x5465C0, bh_gfx, models/general_gameplay_models/dl_5465C0]
-      - [0x5466D8, bin]
+      - [0x5466D8, bin]  # padding
       - [0x5466E0, ci4, models/general_gameplay_models/tex_5466E0, 16, 32]
       - [0x5467E0, palette, models/general_gameplay_models/tex_5466E0]
       - [0x546800, ci4, models/general_gameplay_models/tex_546800, 16, 16]
@@ -2129,7 +2246,7 @@ segments:
       - [0x5472F0, bh_gfx, models/general_gameplay_models/dl_5472F0]
       - [0x547460, bh_gfx, models/general_gameplay_models/dl_547460]
       - [0x547468, rgba16, models/general_gameplay_models/blue_circular_surface, 32, 32]
-      - [0x547C68, bin]
+      - [0x547C68, bin]  # padding
       - [0x547C70, i4, models/general_gameplay_models/striped_texture, 32, 32]
       - [0x547E70, rgba16, models/general_gameplay_models/color_ramp, 32, 1]  # 101840.c (D_5047470)
       - [0x547EB0, rgba16, models/general_gameplay_models/dash_strip, 32, 1]
@@ -2137,7 +2254,7 @@ segments:
       - [0x549EF0, i4, models/general_gameplay_models/smoke_frames_b, 32, 512]  # 16 frames of 32x32, CFE30.c (D_50494F0)
       - [0x54BEF0, vtx, models/general_gameplay_models/vtx_54BEF0]
       - [0x54C040, bh_gfx, models/general_gameplay_models/dl_54C040]
-      - [0x54C0C8, bin]
+      - [0x54C0C8, bin]  # padding
       - [0x54C0D0, vtx, models/general_gameplay_models/vtx_54C0D0]
       - [0x54C170, bh_gfx, models/general_gameplay_models/dl_54C170]
       - [0x54C1B0, vtx, models/general_gameplay_models/vtx_54C1B0]
@@ -2151,13 +2268,13 @@ segments:
       - [0x54C9C0, rgba16, models/general_gameplay_models/tex_54C9C0, 32, 32]
       - [0x54D1C0, rgba16, models/general_gameplay_models/tex_54D1C0, 32, 32]
       - [0x54D9C0, vtx, models/general_gameplay_models/vtx_54D9C0]
-      - [0x54DBD0, bh_gfx, models/general_gameplay_models/dl_54DBD0]
-      - [0x54DCF8, bin]
+      - [0x54DBD0, bh_gfx, models/general_gameplay_models/signpost]
+      - [0x54DCF8, bin]  # padding
       - [0x54DD00, ci4, models/general_gameplay_models/tex_54DD00, 16, 16]
       - [0x54DD80, palette, models/general_gameplay_models/tex_54DD00]
       - [0x54DDA0, vtx, models/general_gameplay_models/vtx_54DDA0]
       - [0x54DE20, bh_gfx, models/general_gameplay_models/dl_54DE20]
-      - [0x54DEE8, bin]
+      - [0x54DEE8, bin]  # padding
       - [0x54DEF0, ci4, models/general_gameplay_models/tex_54DEF0, 32, 32]
       - [0x54E0F0, palette, models/general_gameplay_models/tex_54DEF0]
       - [0x54E110, ci4, models/general_gameplay_models/tex_54E110, 32, 32]
@@ -2177,7 +2294,7 @@ segments:
       - [0x54EC78, vtx, models/general_gameplay_models/vtx_54EC78]
       - [0x54EDB8, bh_gfx, models/general_gameplay_models/dl_54EDB8]
       - [0x54EEA8, vtx, models/general_gameplay_models/vtx_54EEA8]
-      - [0x54F288, bh_gfx, models/general_gameplay_models/dl_54F288]
+      - [0x54F288, bh_gfx, models/general_gameplay_models/three_wooden_boards]
       - [0x54F3B8, vtx, models/general_gameplay_models/vtx_54F3B8]
       - [0x54F558, bh_gfx, models/general_gameplay_models/dl_54F558]
       - [0x54F650, vtx, models/general_gameplay_models/vtx_54F650]
@@ -2204,13 +2321,13 @@ segments:
       - [0x5505C0, bh_gfx, models/general_gameplay_models/dl_5505C0]
       - [0x5505F8, vtx, models/general_gameplay_models/vtx_5505F8]
       - [0x550738, bh_gfx, models/general_gameplay_models/dl_550738]
-      - [0x550818, bin]
+      - [0x550818, bin]  # padding
       - [0x550820, ci4, models/general_gameplay_models/tex_550820, 32, 32]
       - [0x550A20, palette, models/general_gameplay_models/tex_550820]
       - [0x550A40, vtx, models/general_gameplay_models/vtx_550A40]
       - [0x551240, bh_gfx, models/general_gameplay_models/dl_551240]
       - [0x5513D8, bh_gfx, models/general_gameplay_models/dl_5513D8]
-      - [0x5513E8, bin]
+      - [0x5513E8, bin]  # padding
       - [0x5513F0, ci4, models/general_gameplay_models/tex_5513F0, 32, 32]
       - [0x5515F0, palette, models/general_gameplay_models/tex_5513F0]
       - [0x551610, ci4, models/general_gameplay_models/tex_551610, 32, 32]
@@ -2228,12 +2345,12 @@ segments:
       - [0x5527C8, vtx, models/general_gameplay_models/vtx_5527C8]
       - [0x552A28, bh_gfx, models/general_gameplay_models/dl_552A28]
       - [0x552C20, vtx, models/general_gameplay_models/vtx_552C20]
-      - [0x552DD0, bh_gfx, models/general_gameplay_models/dl_552DD0]
+      - [0x552DD0, bh_gfx, models/general_gameplay_models/alpha_1_hovercraft_turbine_blades]
       - [0x552E38, vtx, models/general_gameplay_models/vtx_552E38]
-      - [0x5557E8, bh_gfx, models/general_gameplay_models/dl_5557E8]
+      - [0x5557E8, bh_gfx, models/general_gameplay_models/alpha_1_hovercraft]
       - [0x556420, vtx, models/general_gameplay_models/vtx_556420]
       - [0x556600, bh_gfx, models/general_gameplay_models/dl_556600]
-      - [0x556698, bin]
+      - [0x556698, bin]  # padding
       - [0x5566A0, ia4, models/general_gameplay_models/font_glyphs, 32, 1056]  # 33 glyphs of 32x32 (A-Z, digits), 13DA70.c
       - [0x55A8A0, ia4, models/general_gameplay_models/glyph_ampersand, 32, 32]  # 13DA70.c, character '&'
       - [0x55AAA0, ia4, models/general_gameplay_models/glyph_e_acute, 32, 32]  # 13DA70.c, character e acute

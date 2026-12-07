@@ -139,7 +139,7 @@ CI8_O_FILES         = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(CI8_FILES)) $(C
 
 MODEL_IMAGES        = $(wildcard $(ASSET_DIR)/models/*/*.png)
 MODEL_IMAGE_O_FILES = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(MODEL_IMAGES)))
-MODEL_PAL_O_FILES   = $(addprefix $(BUILD_DIR)/,$(patsubst %.ci4.png,%.pal.o,$(filter %.ci4.png,$(MODEL_IMAGES))))
+MODEL_PAL_O_FILES   = $(addprefix $(BUILD_DIR)/,$(patsubst %.ci4.png,%.pal.o,$(filter %.ci4.png,$(MODEL_IMAGES))) $(patsubst %.ci8.png,%.pal.o,$(filter %.ci8.png,$(MODEL_IMAGES))))
 # Display lists and vertex arrays that splat writes as C (gfx/bh_gfx and vtx subsegments)
 MODEL_C_FILES       = $(wildcard $(ASSET_DIR)/models/*/*.inc.c)
 MODEL_C_O_FILES     = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(MODEL_C_FILES)))
@@ -463,6 +463,11 @@ $(BUILD_DIR)/%.rgba16.png: %.rgba16.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) rgba16 $< $@
 	$(PRINT) "[$(GREEN) rgba16 $(NO_COL)]  $<\n"
+
+$(BUILD_DIR)/%.rgba32.png: %.rgba32.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) rgba32 $< $@
+	$(PRINT) "[$(GREEN) rgba32 $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.i4.png: %.i4.png
 	@mkdir -p $$(dirname $@)
