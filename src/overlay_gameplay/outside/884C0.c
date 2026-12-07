@@ -480,8 +480,8 @@ void RemoveAlien(s32 arg0)
 			waveIndex = alien->waveIndex;
 			if (waveIndex != 0xFF)
 			{
-				alienWaves[waveIndex].unk10--;
-				if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS))
+				alienWaves[waveIndex].aliveAlienCount--;
+				if ((alienWaves[waveIndex].aliveAlienCount == 0) && (D_80052ACA != GAME_PHASE_BOSS))
 				{
 					SetWaveFailed(waveIndex);
 				}
@@ -5958,8 +5958,8 @@ void func_80088760_97710(AlienInstance *alien) {
 		waveIndex = alien->waveIndex;
 
 		if (waveIndex != 0xFF) {
-			alienWaves[waveIndex].unk10--;
-			if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS)) {
+			alienWaves[waveIndex].aliveAlienCount--;
+			if ((alienWaves[waveIndex].aliveAlienCount == 0) && (D_80052ACA != GAME_PHASE_BOSS)) {
 				SetWaveFailed(waveIndex);
 			}
 		}

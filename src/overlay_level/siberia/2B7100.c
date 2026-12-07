@@ -898,10 +898,10 @@ void func_802D5980_2B7DB0(void)
 
 	if (func_8000726C_7E6C(0x0D) != 0)
 	{
-		buildingInstances[69].unk7 = 0;
-		buildingInstances[80].unk7 = 0;
-		buildingInstances[65].unk7 = 0;
-		buildingInstances[86].unk7 = 0;
+		buildingInstances[69].humansInside = 0;
+		buildingInstances[80].humansInside = 0;
+		buildingInstances[65].humansInside = 0;
+		buildingInstances[86].humansInside = 0;
 		func_8011C080_12B030(0x45);
 		func_8011C080_12B030(0x50);
 		func_8011C080_12B030(0x41);
@@ -1283,7 +1283,7 @@ void func_802D6A70_2B8EA0(void) {
 			alienInstances[sp3F].targetZ = buildingInstances[D_802E30F8].zCoord + (s32)(temp_f6 * 415.0 + 130.0 * ((f64)(f32)sp26 / 32768.0));
 			func_80080510_8F4C0(sp3F);
 			osSyncPrintf("Add Person @ posn %d, %d, %d\n", alienInstances[sp3F].positionX, alienInstances[sp3F].positionY, alienInstances[sp3F].positionZ);
-			if (buildingInstances[D_802E30F8].unk7 == 0) {
+			if (buildingInstances[D_802E30F8].humansInside == 0) {
 				DequeueCallback(func_802D6A70_2B8EA0);
 				D_8014D17E++;
 				D_800476A2 = 1;
@@ -1315,7 +1315,7 @@ void func_802D6CA0_2B90D0(void) {
 			buildingType = func_8011D260_12C210((s8)gridX, (s8)gridZ);
 		}
 		if (buildingType == 0x45 || buildingType == 0x50 || buildingType == 0x41 || buildingType == 0x56) {
-			if (buildingInstances[buildingType].unk7 != 0) {
+			if (buildingInstances[buildingType].humansInside != 0) {
 				dx = D_80052B34->positionX - buildingInstances[buildingType].xCoord;
 				dz = D_80052B34->positionZ - buildingInstances[buildingType].zCoord;
 				angle = (buildingInstances[buildingType].unk8 & 3) << 14;

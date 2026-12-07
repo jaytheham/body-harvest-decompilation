@@ -86,7 +86,7 @@ void func_800AE588_BD538(void) {
 
 	for (i = 0; i < 0xC0; i++) {
 		D_80048038[i] = 0;
-		alienWaves[i].unk10 = 0;
+		alienWaves[i].aliveAlienCount = 0;
 		alienWaves[i].unk12 = func_800B0F20_BFED0(alienWaves[i].xPosition, alienWaves[i].yPosition);
 		alienWaves[i].unk13 = -1;
 	}
@@ -213,7 +213,7 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 10:
-			if (alienWaves[triggers[i].unk9].unk10 == 0)
+			if (alienWaves[triggers[i].unk9].aliveAlienCount == 0)
 			{
 				shouldRun = 1;
 			}
@@ -431,14 +431,14 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 
 		alienInstances[followerIdx].waveIndex = arg3;
 		alienInstances[followerIdx].unk3D = alienWaves[arg3].unk13;
-		alienWaves[arg3].unk10++;
+		alienWaves[arg3].aliveAlienCount++;
 		alienInstances[followerIdx].positionX = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
 		alienInstances[followerIdx].positionZ = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
 		alienInstances[followerIdx].previousX = alienInstances[followerIdx].positionX;
 		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].positionZ;
 		func_8011E6FC_12D6AC(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ, &alienInstances[followerIdx].positionY);
 		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
-		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
+		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].alienYRotation << 8);
 		func_80080510_8F4C0(followerIdx);
 	}
 
@@ -514,7 +514,7 @@ void func_800AF390_BE340(Unk80222A78 *arg0) {
 void QueuePositionalWaveRegeneration(Unk80222A78 *arg0) {
 	s32 sp1C;
 
-	sp1C = alienWaves[arg0->unk9].unkE * 200;
+	sp1C = alienWaves[arg0->unk9].respawnsWhenDestroyed * 200;
 	if (sp1C != 0) {
 		osSyncPrintf("Create positional %d in %d seconds\n", arg0->unk9, sp1C / 20, arg0); // Create positional %d in %d seconds
 		arg0->triggerType = 2;
@@ -584,8 +584,8 @@ void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 		waveIndex = alienInstances[alienIdx].waveIndex;
 
 		if ((parent->flags & ALIEN_FLAG_UNKF) != 0) {
-			if (alienWaves[waveIndex].unkE != 0) {
-				QueueWaveRegeneration(waveIndex, alienWaves[waveIndex].unkE * 0xC8, alienInstances[alienIdx].unk3D);
+			if (alienWaves[waveIndex].respawnsWhenDestroyed != 0) {
+				QueueWaveRegeneration(waveIndex, alienWaves[waveIndex].respawnsWhenDestroyed * 0xC8, alienInstances[alienIdx].unk3D);
 			}
 		}
 		if ((parent->flags & ALIEN_FLAG_UNKG) != 0) {
@@ -602,7 +602,7 @@ void func_800AF764_BE714(s16 arg0) {
 	s32 idx;
 	idx = arg0;
 	tmp.unk9 = idx;
-	tmp.unk4 = alienWaves[idx].unk8 + D_8014F820 + 0xA;
+	tmp.unk4 = alienWaves[idx].spawnDelaySeconds + D_8014F820 + 0xA;
 	tmp.triggerType = 2;
 	tmp.unkC = func_800AFD48_BECF8;
 	AddTrigger(&tmp);
@@ -614,7 +614,7 @@ void func_800AF7D4_BE784(Unk80222A78 *arg0) {
 	idx = arg0->unk9;
 	if (alienWaves[idx].waveTypeId != -1) {
 		tmp.unk9 = idx;
-		tmp.unk4 = alienWaves[idx].unk8 + D_8014F820;
+		tmp.unk4 = alienWaves[idx].spawnDelaySeconds + D_8014F820;
 		tmp.triggerType = 2;
 		tmp.unkC = func_800AFD48_BECF8;
 	} else {

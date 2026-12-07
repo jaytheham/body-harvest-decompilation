@@ -394,7 +394,7 @@ int func_802D57F4_1EE504(void) {
 			buildingInstances[38].unkE = 0x50;
 		}
 		D_80157F8E++;
-		if (buildingInstances[38].unk7 == 0) {
+		if (buildingInstances[38].humansInside == 0) {
 			D_80157F8E = 0;
 			D_80157F8C += 1;
 		}

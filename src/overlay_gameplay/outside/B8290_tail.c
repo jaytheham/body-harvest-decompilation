@@ -942,7 +942,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	s16 sp2C;
 	s16 sp2A;
 	u8 alienIdx;
-	if ((buildingInstances[arg0].unk7 == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
+	if ((buildingInstances[arg0].humansInside == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
 	{
 		return 0xFF;
 	}
@@ -950,7 +950,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	alienIdx = func_8007956C_8851C(1); // spawn enemy type 0x1 - human
 	if (alienIdx != 0xFF)
 	{
-		buildingInstances[arg0].unk7--; // decrease building's "humans inside" value
+		buildingInstances[arg0].humansInside--; // decrease building's "humans inside" value
 
 		alienInstances[alienIdx].positionX = sp2E;
 		alienInstances[alienIdx].positionZ = sp2C;
@@ -981,7 +981,7 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 	alienIdx = func_8007956C_8851C(1) & 0xFF; // spawn type 0x1 - human
 	if (alienIdx != 0xFF)
 	{
-		buildingInstances[arg0].unk7--; // decrease this building instance's "humans inside" value
+		buildingInstances[arg0].humansInside--; // decrease this building instance's "humans inside" value
 
 		alienInstances[alienIdx].pad46 = arg0;
 		alienInstances[alienIdx].positionX = xPos;

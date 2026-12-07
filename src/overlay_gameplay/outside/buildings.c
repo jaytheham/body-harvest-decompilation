@@ -1890,7 +1890,7 @@ void func_8011A604_1295B4(void) {
 						D_80048174++;
 					}
 					D_80048176++;
-					AddToHumanKilledCount(inst->unk7); // add "humans inside this building"
+					AddToHumanKilledCount(inst->humansInside); // add "humans inside this building"
 				}
 
 				for (compactIndex = i;
@@ -1900,11 +1900,11 @@ void func_8011A604_1295B4(void) {
 				}
 
 				if (inst->unk11 != -1) {
-					D_80146688_155638[currentLevel - 1][inst->unk11].unk0A -= inst->unk7;
+					D_80146688_155638[currentLevel - 1][inst->unk11].unk0A -= inst->humansInside;
 				}
 
 				flags = inst->statusFlags;
-				inst->unk7 = 0;
+				inst->humansInside = 0;
 				inst->unk8 = (((flags & ~1) ^ flags) << 12) ^ inst->unk8;
 				i--;
 				inst->yCoord = (s16) (func_800B84D0_C7480(inst->xCoord, inst->zCoord) >> 8);
@@ -1989,7 +1989,7 @@ void func_8011A604_1295B4(void) {
 		}
 
 		// spawn humans from building
-		if (((inst->statusFlags) & 0x20) && (inst->unk7 != 0) && (((u32) D_80052A8C % 12U) == 0)) {
+		if (((inst->statusFlags) & 0x20) && (inst->humansInside != 0) && (((u32) D_80052A8C % 12U) == 0)) {
 			func_800AD3BC_BC36C(entryId);
 		}
 
@@ -2064,9 +2064,9 @@ s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 		RemoveAlien(arg1);
 		return 0;
 	}
-	if (buildingInstances[arg0].unk7 < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
+	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
 		RemoveAlien(arg1);
-		buildingInstances[arg0].unk7++;
+		buildingInstances[arg0].humansInside++;
 		if (buildingInstances[arg0].unk11 == -1) {
 			D_8015EA18++;
 		} else {
@@ -2452,7 +2452,7 @@ s32 func_8011C42C_12B3DC(s8 *arg0) {
 	if (temp_v0 != -1) {
 		do {
 			var_s0 += 1;
-			var_s2 += buildingInstances[var_s1].unk7;
+			var_s2 += buildingInstances[var_s1].humansInside;
 			temp_v0_2 = func_8011C25C_12B20C(arg0, var_s0);
 			var_s1 = temp_v0_2;
 		} while (temp_v0_2 != -1);
@@ -2467,7 +2467,7 @@ s32 func_8011C4D4_12B484(void) {
 	count = 0;
 	for (i = 0; i < 0xFF; i++) {
 		if (buildingInstances[i].unk11 == -1) {
-			count += buildingInstances[i].unk7;
+			count += buildingInstances[i].humansInside;
 		}
 	}
 	return count;

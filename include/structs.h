@@ -1418,12 +1418,12 @@ typedef struct {
 	/* 0x02 */ s16 xPosition;
 	/* 0x04 */ s16 yPosition;
 	/* 0x06 */ u8 pad6[2];
-	/* 0x08 */ s32 unk8; // Seconds before wave spawns after triggered
+	/* 0x08 */ s32 spawnDelaySeconds; // Seconds before wave spawns after triggered (US unk8)
 	/* 0x0C */ u8 unkC;
 	/* 0x0D */ u8 unkD;
-	/* 0x0E */ u8 unkE; // 0xE = If != 0 wave respawns when destroyed
-	/* 0x0F */ s8 unkF; // Y axis rotation applied to aliens (0 = facing North, 63 = East)
-	/* 0x10 */ u8 unk10; // Count of aliens intially spawned still alive
+	/* 0x0E */ u8 respawnsWhenDestroyed; // 0xE = If != 0 wave respawns when destroyed (US unkE)
+	/* 0x0F */ s8 alienYRotation; // Y axis rotation applied to aliens (0 = facing North, 63 = East) (US unkF)
+	/* 0x10 */ u8 aliveAlienCount; // Count of aliens intially spawned still alive (US unk10)
 	/* 0x11 */ u8 unk11;
 	/* 0x12 */ u8 unk12; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions
 	/* 0x13 */ s8 unk13;
@@ -1631,7 +1631,7 @@ typedef struct {
 	/* 0x02 */ s16 yCoord;
 	/* 0x04 */ s16 zCoord;
 	/* 0x06 */ u8 buildingType;
-	/* 0x07 */ u8 unk7; // number of humans inside building
+	/* 0x07 */ u8 humansInside; // number of humans inside building (US unk7)
 	union {
 		struct {
 			/* 0x08 */ u8 isDestroyable;
