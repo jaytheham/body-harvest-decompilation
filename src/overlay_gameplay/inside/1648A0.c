@@ -600,7 +600,7 @@ Unk8009E8E0 D_8009E8E0_1869A0[117] = {
 };
 
 
-// AI - Path speed/scale curve (0.1..1.0, 2000 sentinel, 1.0..0.1, 2000 sentinel). Referenced via path->unk3C.
+// AI - Path speed/scale curve (0.1..1.0, 2000 sentinel, 1.0..0.1, 2000 sentinel). Referenced via path->speedCurve.
 f32 D_800A0124_188164[22] = {
 	0.1f,
 	0.2f,
@@ -1559,7 +1559,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 				D_800E6A78.realXPosition = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][0];
 				D_800E6A78.realYPosition = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][1];
 				D_800E6A78.realZPosition = D_800A05FC_1886BC[D_800E6A34].unk14->points[pathIndex][2];
-				D_800E6A38 = D_800A05FC_1886BC[D_800E6A34].unk14->unk34;
+				D_800E6A38 = D_800A05FC_1886BC[D_800E6A34].unk14->baseSpeed;
 				timelineIndex++;
 				speedIndex = 0;
 				func_8007DAA8_165B68(D_800E6F00, D_800A05FC_1886BC[D_800E6A34].unk14->frames[pathIndex], NULL, 0.0f, 0x10);
@@ -1598,12 +1598,12 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 				fadeOutPending = 0;
 			}
 
-			if ((cutsceneFrame >= D_800A05FC_1886BC[D_800E6A34].unk14->unk30) && (D_800A05FC_1886BC[D_800E6A34].unk14->unk32 >= cutsceneFrame)) {
+			if ((cutsceneFrame >= D_800A05FC_1886BC[D_800E6A34].unk14->minFrame) && (D_800A05FC_1886BC[D_800E6A34].unk14->maxFrame >= cutsceneFrame)) {
 				if (D_800A05FC_1886BC[D_800E6A34].unk14->unk2C != 0) {
 					D_800E6A70 = D_800A05FC_1886BC[D_800E6A34].unk14->unk2C;
-					if (cutsceneFrame >= D_800A05FC_1886BC[D_800E6A34].unk14->unk38) {
-						if (D_800A05FC_1886BC[D_800E6A34].unk14->unk3C[speedIndex] != 2000.0f) {
-							D_800E6A38 = D_800A05FC_1886BC[D_800E6A34].unk14->unk3C[speedIndex];
+					if (cutsceneFrame >= D_800A05FC_1886BC[D_800E6A34].unk14->speedCurveStartFrame) {
+						if (D_800A05FC_1886BC[D_800E6A34].unk14->speedCurve[speedIndex] != 2000.0f) {
+							D_800E6A38 = D_800A05FC_1886BC[D_800E6A34].unk14->speedCurve[speedIndex];
 							speedIndex++;
 						}
 					}

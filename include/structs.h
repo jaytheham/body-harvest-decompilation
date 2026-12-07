@@ -547,12 +547,12 @@ typedef struct {
 	/* 0x14 */ s32 headings[3];
 	/* 0x20 */ s32 frames[3];
 	/* 0x2C */ s32 unk2C; // character / vehicle id
-	/* 0x30 */ s16 unk30; // min frame
-	/* 0x32 */ s16 unk32; // max frame
-	/* 0x34 */ f32 unk34; // base speed
-	/* 0x38 */ s16 unk38; // speed-curve start frame
+	/* 0x30 */ s16 minFrame; // min frame (US unk30)
+	/* 0x32 */ s16 maxFrame; // max frame (US unk32)
+	/* 0x34 */ f32 baseSpeed; // base speed (US unk34)
+	/* 0x38 */ s16 speedCurveStartFrame; // speed-curve start frame (US unk38)
 	/* 0x3A */ s16 unk3A;
-	/* 0x3C */ f32 *unk3C; // speed curve pointer (2000.0f sentinel-terminated)
+	/* 0x3C */ f32 *speedCurve; // speed curve pointer (2000.0f sentinel-terminated) (US unk3C)
 } Unk165E60Path; /* size = 0x40 */
 
 typedef struct {
