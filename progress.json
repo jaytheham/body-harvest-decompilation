@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-06T09:47:07Z",
-  "commit": "879b018a9",
-  "commit_timestamp": "2026-12-06T15:24:42+13:00",
+  "generated": "2026-12-07T02:55:45Z",
+  "commit": "f81fd46a0",
+  "commit_timestamp": "2026-12-07T15:54:05+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -111,7 +111,7 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/12C80.c",
@@ -121,7 +121,7 @@
       "asm_stubs": 0,
       "total": 92,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/17EE0.c",
@@ -131,7 +131,7 @@
       "asm_stubs": 0,
       "total": 28,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/1B100.c",
@@ -141,7 +141,7 @@
       "asm_stubs": 0,
       "total": 6,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/53D0.c",
@@ -161,7 +161,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/AD60.c",
@@ -241,7 +241,7 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/commons_2.c",
@@ -251,7 +251,17 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "core/cutscene_camera_records.c",
+      "segment": "core",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/loader.c",
@@ -261,7 +271,7 @@
       "asm_stubs": 0,
       "total": 39,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/rsp_data.c",
@@ -1921,7 +1931,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/frontend/4DC90.c",
@@ -1931,7 +1941,7 @@
       "asm_stubs": 0,
       "total": 38,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/frontend/52690.c",
@@ -1941,7 +1951,7 @@
       "asm_stubs": 0,
       "total": 105,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/frontend/bss_800AED70.c",
@@ -1951,7 +1961,7 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/frontend/data_60E60.c",
@@ -2131,7 +2141,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/1648A0.c",
@@ -2141,7 +2151,7 @@
       "asm_stubs": 0,
       "total": 22,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/167C90.c",
@@ -2151,7 +2161,7 @@
       "asm_stubs": 0,
       "total": 28,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/16AF30.c",
@@ -2161,7 +2171,7 @@
       "asm_stubs": 0,
       "total": 78,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/173B60.c",
@@ -2171,7 +2181,7 @@
       "asm_stubs": 0,
       "total": 15,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/bss_800A5860.c",
@@ -2181,7 +2191,7 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/101840.c",
@@ -2191,7 +2201,7 @@
       "asm_stubs": 0,
       "total": 31,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/108BF0.c",
@@ -2201,7 +2211,7 @@
       "asm_stubs": 0,
       "total": 188,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/1312D0.c",
@@ -2211,7 +2221,7 @@
       "asm_stubs": 0,
       "total": 53,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/1312D0_rodata.c",
@@ -2231,7 +2241,7 @@
       "asm_stubs": 0,
       "total": 13,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/1416E0.c",
@@ -2241,7 +2251,7 @@
       "asm_stubs": 0,
       "total": 35,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/145D70.c",
@@ -2261,7 +2271,7 @@
       "asm_stubs": 0,
       "total": 32,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/7F220.c",
@@ -2271,7 +2281,7 @@
       "asm_stubs": 0,
       "total": 16,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/857E0.c",
@@ -2281,7 +2291,7 @@
       "asm_stubs": 0,
       "total": 23,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/884C0.c",
@@ -2291,7 +2301,7 @@
       "asm_stubs": 0,
       "total": 174,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/9BFF0.c",
@@ -2301,7 +2311,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/A40B0.c",
@@ -2321,7 +2331,7 @@
       "asm_stubs": 0,
       "total": 14,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/AAA70.c",
@@ -2331,7 +2341,7 @@
       "asm_stubs": 0,
       "total": 39,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/B2CB0.c",
@@ -2341,7 +2351,7 @@
       "asm_stubs": 0,
       "total": 10,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/B49C0.c",
@@ -2351,7 +2361,7 @@
       "asm_stubs": 0,
       "total": 20,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/B8290.c",
@@ -2371,7 +2381,7 @@
       "asm_stubs": 0,
       "total": 40,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/BF9C0.c",
@@ -2381,7 +2391,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/CFE30.c",
@@ -2391,7 +2401,7 @@
       "asm_stubs": 0,
       "total": 282,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/F6A50.c",
@@ -2401,7 +2411,7 @@
       "asm_stubs": 0,
       "total": 8,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/F7870.c",
@@ -2411,7 +2421,7 @@
       "asm_stubs": 0,
       "total": 8,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/F7870_empty.c",
@@ -2431,7 +2441,7 @@
       "asm_stubs": 0,
       "total": 41,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/FEC70.c",
@@ -2441,7 +2451,7 @@
       "asm_stubs": 0,
       "total": 15,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/bss_80149380.c",
@@ -2521,7 +2531,7 @@
       "asm_stubs": 0,
       "total": 106,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/cheats.c",
@@ -2531,7 +2541,7 @@
       "asm_stubs": 0,
       "total": 26,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/constData.c",
@@ -2561,7 +2571,7 @@
       "asm_stubs": 0,
       "total": 38,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/mutableData.c",
@@ -2581,7 +2591,7 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/weaponData.c",
@@ -2601,10 +2611,70 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/america/alien_types.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/bc_points.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/comms_strings.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/doors.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/sign_strings.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/signposts.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/vehicle_types.c",
       "segment": "overlay_level/america",
       "matched": 0,
       "non_matching": 0,
@@ -2621,7 +2691,7 @@
       "asm_stubs": 0,
       "total": 122,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/comet/alien_types.c",
@@ -2634,6 +2704,66 @@
       "contributor": "jaytheham"
     },
     {
+      "path": "overlay_level/comet/bc_points.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/comet/comms_strings.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/comet/doors.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/comet/sign_strings.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/comet/signposts.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/comet/vehicle_types.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
       "path": "overlay_level/greece/18D7E0.c",
       "segment": "overlay_level/greece",
       "matched": 64,
@@ -2641,10 +2771,70 @@
       "asm_stubs": 0,
       "total": 64,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/greece/alien_types.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/bc_points.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/comms_strings.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/doors.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/sign_strings.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/signposts.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/vehicle_types.c",
       "segment": "overlay_level/greece",
       "matched": 0,
       "non_matching": 0,
@@ -2661,10 +2851,70 @@
       "asm_stubs": 0,
       "total": 103,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/java/alien_types.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/bc_points.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/comms_strings.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/doors.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/sign_strings.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/signposts.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/vehicle_types.c",
       "segment": "overlay_level/java",
       "matched": 0,
       "non_matching": 0,
@@ -2681,10 +2931,70 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/siberia/alien_types.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/bc_points.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/comms_strings.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/doors.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/sign_strings.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/signposts.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/vehicle_types.c",
       "segment": "overlay_level/siberia",
       "matched": 0,
       "non_matching": 0,
@@ -2696,9 +3006,9 @@
   ],
   "contributors": [
     {
-      "name": "jaytheham",
-      "files": 107,
-      "matched": 2694,
+      "name": "LunarLaurus",
+      "files": 86,
+      "matched": 2667,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -2710,9 +3020,9 @@
       "asm_stubs": 0
     },
     {
-      "name": "LunarLaurus",
-      "files": 7,
-      "matched": 36,
+      "name": "jaytheham",
+      "files": 59,
+      "matched": 63,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3035,7 +3345,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "f1db9e2",
+      "commit": "facfa9b",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

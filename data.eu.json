@@ -1,33 +1,33 @@
 {
-  "generated": "2026-12-06T09:47:46Z",
-  "commit": "879b018a921534879ddcf4f5cb678ffa3b72ae30",
+  "generated": "2026-12-07T02:56:26Z",
+  "commit": "f81fd46a0baf79f78d56b20fddd30a8b3d442d96",
   "version": "eu",
   "segments": {
     "code_reachable": {
       "bytes": {
         "code": 1515728,
-        "c_data": 363504,
+        "c_data": 560912,
         "asset": 973362,
         "asm_data": 8800,
-        "raw": 777006,
+        "raw": 579598,
         "other": 0
       },
       "data": 2122672,
-      "defined": 1336866,
-      "defined_pct": 62.98
+      "defined": 1534274,
+      "defined_pct": 72.28
     },
     "whole_rom": {
       "bytes": {
         "code": 1515728,
-        "c_data": 363504,
+        "c_data": 560912,
         "asset": 1332204,
         "asm_data": 8800,
-        "raw": 9362676,
+        "raw": 9165268,
         "other": 0
       },
       "data": 11067184,
-      "defined": 1695708,
-      "defined_pct": 15.32
+      "defined": 1893116,
+      "defined_pct": 17.11
     },
     "segments": [
       {
@@ -150,11 +150,109 @@
           "c_data": 0,
           "asset": 196651,
           "asm_data": 0,
-          "raw": 158277,
+          "raw": 119621,
           "other": 0
         },
-        "data": 354928,
+        "data": 316272,
         "defined": 196651
+      },
+      {
+        "name": "overlay_level_greece_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_greece_vehicle_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 2352,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 2352,
+        "defined": 2352
+      },
+      {
+        "name": "overlay_level_greece_signposts",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 96,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 96,
+        "defined": 96
+      },
+      {
+        "name": "overlay_level_greece_strings",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 29184,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 29184,
+        "defined": 29184
+      },
+      {
+        "name": "overlay_level_greece_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 64,
+          "other": 0
+        },
+        "data": 64,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_greece_doors",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 640,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 640,
+        "defined": 640
+      },
+      {
+        "name": "overlay_level_greece_bc_points",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 1328,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 1328,
+        "defined": 1328
       },
       {
         "name": "overlay_level_java",
@@ -178,11 +276,109 @@
           "c_data": 0,
           "asset": 205719,
           "asm_data": 0,
-          "raw": 164793,
+          "raw": 126137,
           "other": 0
         },
-        "data": 370512,
+        "data": 331856,
         "defined": 205719
+      },
+      {
+        "name": "overlay_level_java_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_java_vehicle_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 2352,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 2352,
+        "defined": 2352
+      },
+      {
+        "name": "overlay_level_java_signposts",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 96,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 96,
+        "defined": 96
+      },
+      {
+        "name": "overlay_level_java_strings",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 29184,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 29184,
+        "defined": 29184
+      },
+      {
+        "name": "overlay_level_java_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 64,
+          "other": 0
+        },
+        "data": 64,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_java_doors",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 640,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 640,
+        "defined": 640
+      },
+      {
+        "name": "overlay_level_java_bc_points",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 1328,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 1328,
+        "defined": 1328
       },
       {
         "name": "overlay_level_america",
@@ -206,11 +402,109 @@
           "c_data": 0,
           "asset": 195669,
           "asm_data": 0,
-          "raw": 159547,
+          "raw": 120891,
           "other": 0
         },
-        "data": 355216,
+        "data": 316560,
         "defined": 195669
+      },
+      {
+        "name": "overlay_level_america_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_america_vehicle_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 2352,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 2352,
+        "defined": 2352
+      },
+      {
+        "name": "overlay_level_america_signposts",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 96,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 96,
+        "defined": 96
+      },
+      {
+        "name": "overlay_level_america_strings",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 29184,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 29184,
+        "defined": 29184
+      },
+      {
+        "name": "overlay_level_america_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 64,
+          "other": 0
+        },
+        "data": 64,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_america_doors",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 640,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 640,
+        "defined": 640
+      },
+      {
+        "name": "overlay_level_america_bc_points",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 1328,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 1328,
+        "defined": 1328
       },
       {
         "name": "overlay_level_siberia",
@@ -234,11 +528,109 @@
           "c_data": 0,
           "asset": 203311,
           "asm_data": 0,
-          "raw": 139057,
+          "raw": 100401,
           "other": 0
         },
-        "data": 342368,
+        "data": 303712,
         "defined": 203311
+      },
+      {
+        "name": "overlay_level_siberia_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 4992,
+        "defined": 4992
+      },
+      {
+        "name": "overlay_level_siberia_vehicle_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 2352,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 2352,
+        "defined": 2352
+      },
+      {
+        "name": "overlay_level_siberia_signposts",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 96,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 96,
+        "defined": 96
+      },
+      {
+        "name": "overlay_level_siberia_strings",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 29184,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 29184,
+        "defined": 29184
+      },
+      {
+        "name": "overlay_level_siberia_data_tail",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 0,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 64,
+          "other": 0
+        },
+        "data": 64,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_siberia_doors",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 640,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 640,
+        "defined": 640
+      },
+      {
+        "name": "overlay_level_siberia_bc_points",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 1328,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 1328,
+        "defined": 1328
       },
       {
         "name": "overlay_level_comet",
@@ -260,27 +652,111 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
+          "asset": 171948,
+          "asm_data": 0,
+          "raw": 95124,
+          "other": 0
+        },
+        "data": 267072,
+        "defined": 171948
+      },
+      {
+        "name": "overlay_level_comet_alien_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 4992,
           "asset": 0,
           "asm_data": 0,
           "raw": 0,
           "other": 0
         },
-        "data": 0,
-        "defined": 0
+        "data": 4992,
+        "defined": 4992
       },
       {
-        "name": "unknown",
+        "name": "overlay_level_comet_vehicle_types",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 2352,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 2352,
+        "defined": 2352
+      },
+      {
+        "name": "overlay_level_comet_signposts",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 96,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 96,
+        "defined": 96
+      },
+      {
+        "name": "overlay_level_comet_strings",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 29184,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 29184,
+        "defined": 29184
+      },
+      {
+        "name": "overlay_level_comet_data_tail",
         "asset": false,
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 171948,
+          "asset": 0,
           "asm_data": 0,
-          "raw": 133780,
+          "raw": 64,
           "other": 0
         },
-        "data": 305728,
-        "defined": 171948
+        "data": 64,
+        "defined": 0
+      },
+      {
+        "name": "overlay_level_comet_doors",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 640,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 640,
+        "defined": 640
+      },
+      {
+        "name": "overlay_level_comet_bc_points",
+        "asset": false,
+        "bytes": {
+          "code": 0,
+          "c_data": 1328,
+          "asset": 0,
+          "asm_data": 0,
+          "raw": 0,
+          "other": 0
+        },
+        "data": 1328,
+        "defined": 1328
       },
       {
         "name": "hud_icons",
@@ -623,14 +1099,14 @@
         "asset": false,
         "bytes": {
           "code": 0,
-          "c_data": 0,
+          "c_data": 4448,
           "asset": 0,
           "asm_data": 0,
-          "raw": 4448,
+          "raw": 0,
           "other": 0
         },
         "data": 4448,
-        "defined": 0
+        "defined": 4448
       },
       {
         "name": "dialogue_portraits",
@@ -693,52 +1169,52 @@
   },
   "variables": {
     "all": {
-      "total": 4911,
+      "total": 4997,
       "typed": {
-        "count": 1320,
-        "bytes": 372086
+        "count": 1346,
+        "bytes": 366619
       },
       "scalar": {
         "count": 1436,
         "bytes": 3803
       },
       "raw": {
-        "count": 1285,
-        "bytes": 1073822
+        "count": 1345,
+        "bytes": 1219742
       },
       "undeclared": {
         "count": 870,
         "bytes": 0
       },
-      "unsized": 1636,
+      "unsized": 1672,
       "sizes_from": "build"
     },
     "defined_in_c": {
-      "total": 2979,
+      "total": 3065,
       "typed": {
-        "count": 986,
-        "bytes": 312901
+        "count": 1012,
+        "bytes": 310861
       },
       "scalar": {
         "count": 1174,
         "bytes": 3193
       },
       "raw": {
-        "count": 819,
-        "bytes": 629334
+        "count": 879,
+        "bytes": 775254
       },
       "undeclared": {
         "count": 0,
         "bytes": 0
       },
-      "unsized": 101,
+      "unsized": 133,
       "sizes_from": "build"
     },
     "extern_only": {
       "total": 1062,
       "typed": {
         "count": 334,
-        "bytes": 59185
+        "bytes": 55758
       },
       "scalar": {
         "count": 262,
@@ -752,7 +1228,7 @@
         "count": 0,
         "bytes": 0
       },
-      "unsized": 665,
+      "unsized": 669,
       "sizes_from": "build"
     },
     "symbol_only": {
@@ -1256,16 +1732,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "879b018",
+      "commit": "7cb753a",
       "code_reachable": {
-        "defined": 1336866,
+        "defined": 1534274,
         "data": 2122672,
-        "defined_pct": 62.98
+        "defined_pct": 72.28
       },
       "whole_rom": {
-        "defined": 1695708,
+        "defined": 1893116,
         "data": 11067184,
-        "defined_pct": 15.32
+        "defined_pct": 17.11
       }
     }
   ]

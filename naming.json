@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-06T09:47:28Z",
-  "commit": "879b018a921534879ddcf4f5cb678ffa3b72ae30",
+  "generated": "2026-12-07T02:56:07Z",
+  "commit": "f81fd46a0baf79f78d56b20fddd30a8b3d442d96",
   "version": "us",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 3047,
-      "named": 736,
-      "unnamed": 2311,
+      "named": 810,
+      "unnamed": 2237,
       "segment_address": 0,
       "by_source": {
-        "EXE": 8,
+        "EXE": 12,
         "TRACE": 0,
-        "GUESS": 242,
+        "GUESS": 312,
         "untagged": 486
       },
       "by_tier": {
-        "high": 162,
-        "medium": 88,
+        "high": 215,
+        "medium": 109,
         "low": 0,
         "none": 486
       },
@@ -36,21 +36,21 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 264,
-          "unnamed": 1641,
+          "named": 327,
+          "unnamed": 1578,
           "segment_address": 0
         },
         "overlay_level": {
           "total": 458,
-          "named": 24,
-          "unnamed": 434,
+          "named": 35,
+          "unnamed": 423,
           "segment_address": 0
         }
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 404,
-        "unnamed": 2311,
+        "named": 478,
+        "unnamed": 2237,
         "segment_address": 0
       },
       "eu_marker_lines": 250,
@@ -58,27 +58,27 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 4937,
-      "named": 596,
-      "unnamed": 4181,
+      "total": 5018,
+      "named": 724,
+      "unnamed": 4134,
       "segment_address": 160,
       "by_source": {
-        "EXE": 5,
+        "EXE": 125,
         "TRACE": 15,
-        "GUESS": 60,
+        "GUESS": 68,
         "untagged": 516
       },
       "by_tier": {
-        "high": 43,
-        "medium": 37,
+        "high": 170,
+        "medium": 38,
         "low": 0,
         "none": 516
       },
       "groups": {
         "core": {
-          "total": 866,
-          "named": 68,
-          "unnamed": 794,
+          "total": 867,
+          "named": 92,
+          "unnamed": 771,
           "segment_address": 4
         },
         "libultra": {
@@ -95,14 +95,14 @@
         },
         "overlay_gameplay": {
           "total": 2452,
-          "named": 104,
-          "unnamed": 2233,
+          "named": 127,
+          "unnamed": 2210,
           "segment_address": 115
         },
         "overlay_level": {
-          "total": 475,
-          "named": 23,
-          "unnamed": 440,
+          "total": 555,
+          "named": 104,
+          "unnamed": 439,
           "segment_address": 12
         },
         "symbol_only": {
@@ -113,9 +113,9 @@
         }
       },
       "excluding_libultra": {
-        "total": 4557,
-        "named": 222,
-        "unnamed": 4175,
+        "total": 4638,
+        "named": 350,
+        "unnamed": 4128,
         "segment_address": 160
       },
       "symbol_file_only": {
@@ -209,18 +209,18 @@
     "fields": {
       "kind": "fields",
       "total": 4218,
-      "named": 2646,
-      "unnamed": 1572,
+      "named": 2676,
+      "unnamed": 1542,
       "segment_address": 0,
       "by_source": {
-        "EXE": 30,
+        "EXE": 60,
         "TRACE": 6,
         "GUESS": 56,
         "untagged": 2554
       },
       "by_tier": {
-        "high": 54,
-        "medium": 38,
+        "high": 82,
+        "medium": 40,
         "low": 0,
         "none": 2554
       },
@@ -1535,8 +1535,8 @@
         },
         "MissionCondEntry": {
           "total": 6,
-          "named": 0,
-          "unnamed": 6,
+          "named": 2,
+          "unnamed": 4,
           "segment_address": 0
         },
         "Cheat": {
@@ -1553,8 +1553,8 @@
         },
         "Unk80070464Obj": {
           "total": 3,
-          "named": 0,
-          "unnamed": 3,
+          "named": 2,
+          "unnamed": 1,
           "segment_address": 0
         },
         "Unk80070F7CState": {
@@ -1565,8 +1565,8 @@
         },
         "RoomObjectType": {
           "total": 32,
-          "named": 4,
-          "unnamed": 28,
+          "named": 9,
+          "unnamed": 23,
           "segment_address": 0
         },
         "Unk169EC8Entry": {
@@ -1763,8 +1763,8 @@
         },
         "SoundNode": {
           "total": 23,
-          "named": 4,
-          "unnamed": 19,
+          "named": 6,
+          "unnamed": 17,
           "segment_address": 0
         },
         "BhSeqEntry": {
@@ -1829,8 +1829,8 @@
         },
         "VehicleInstance": {
           "total": 46,
-          "named": 8,
-          "unnamed": 38,
+          "named": 17,
+          "unnamed": 29,
           "segment_address": 0
         },
         "Unk8007CAA8_6A40": {
@@ -1859,8 +1859,8 @@
         },
         "AlienInstance": {
           "total": 61,
-          "named": 28,
-          "unnamed": 33,
+          "named": 32,
+          "unnamed": 29,
           "segment_address": 0
         },
         "EntityInstance": {
@@ -1931,8 +1931,8 @@
         },
         "VehicleType": {
           "total": 67,
-          "named": 32,
-          "unnamed": 35,
+          "named": 33,
+          "unnamed": 34,
           "segment_address": 0
         },
         "VehicleAudioSpec": {
@@ -1979,8 +1979,8 @@
         },
         "Projectile": {
           "total": 24,
-          "named": 1,
-          "unnamed": 23,
+          "named": 2,
+          "unnamed": 22,
           "segment_address": 0
         },
         "Unk8015F790": {
@@ -2423,8 +2423,8 @@
         },
         "Unk9C804": {
           "total": 19,
-          "named": 1,
-          "unnamed": 18,
+          "named": 3,
+          "unnamed": 16,
           "segment_address": 0
         },
         "EffectParticleConfig": {
@@ -2447,8 +2447,8 @@
         },
         "EffectSlot": {
           "total": 8,
-          "named": 0,
-          "unnamed": 8,
+          "named": 2,
+          "unnamed": 6,
           "segment_address": 0
         },
         "Unk8015408EEntry": {
@@ -4074,8 +4074,8 @@
       },
       "excluding_libultra": {
         "total": 2569,
-        "named": 1044,
-        "unnamed": 1525,
+        "named": 1074,
+        "unnamed": 1495,
         "segment_address": 0
       }
     },
