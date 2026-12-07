@@ -6149,7 +6149,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				}
 				if (D_800E66A8[i].visitFlags & 1) {
 					func_800072CC_7ECC((u64)roomId);
-					func_80070F7C_15903C(D_800E65BC[objectType].unk1E, objectType, i);
+					func_80070F7C_15903C(D_800E65BC[objectType].animationDurationFrames, objectType, i);
 				} else {
 					func_80070F7C_15903C(0, objectType, i);
 				}
@@ -8898,7 +8898,7 @@ void func_80077B94_15FC54(void) {
 				if (objectEntry->unk40 & 0x7E00) {
 					if (room->visitFlags & 1) {
 
-						if (room->unk10 < objectEntry->unk1E) {
+						if (room->unk10 < objectEntry->animationDurationFrames) {
 							animationStep = objectEntry->unk20;
 							room->unk10 = room->unk10 + 1;
 						}
@@ -8915,7 +8915,7 @@ void func_80077B94_15FC54(void) {
 							room->unk10 = room->unk10 - 1;
 						}
 						if (objectEntry->unk40 & 0x40000) {
-							room->unk10 = objectEntry->unk1E;
+							room->unk10 = objectEntry->animationDurationFrames;
 						}
 						if (objectEntry->unk40 & 0x20000) {
 							animationStep = 0.0f;

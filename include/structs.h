@@ -512,7 +512,7 @@ typedef struct {
 	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
 	/* 0x1A */ u16 depth; // AI - object/room depth (dimension, halved for positioning & culling) (US unk1A) (src: GUESS, high)
 	/* 0x1C */ u8 pad1C[0x2]; // AI - pad1C[0] = signed height offset written to the instance's unk4
-	/* 0x1E */ u16 unk1E; // Animation duration in frames
+	/* 0x1E */ u16 animationDurationFrames; // Animation duration in frames (US unk1E)
 	/* 0x20 */ f32 unk20; // AI - animation speed/magnitude (float, e.g. 0.1 / 2.0 / 5.0 / 25.0)
 	/* 0x24 */ s16 unk24; // AI - interaction angle in degrees
 	/* 0x26 */ s16 unk26; // AI - base offset for animated geometry (X)
