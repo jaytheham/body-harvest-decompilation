@@ -3275,14 +3275,14 @@ typedef struct {
 } TileCoord; /* stride = 0x4 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
-	/* 0x06 */ s16 unk6; // X velocity
-	/* 0x08 */ s16 unk8; // Y velocity
-	/* 0x0A */ s16 unkA; // Z velocity
-	/* 0x0C */ s16 unkC; // Powerup type
-	/* 0x0E */ s16 unkE; // Remaining lifetime
+	/* 0x00 */ s16 positionX; // X position (US unk0)
+	/* 0x02 */ s16 positionY; // Y position (US unk2)
+	/* 0x04 */ s16 positionZ; // Z position (US unk4)
+	/* 0x06 */ s16 velocityX; // X velocity (US unk6)
+	/* 0x08 */ s16 velocityY; // Y velocity (US unk8)
+	/* 0x0A */ s16 velocityZ; // Z velocity (US unkA)
+	/* 0x0C */ s16 powerupType; // Powerup type, -1 for a free slot (US unkC)
+	/* 0x0E */ s16 remainingLifetime; // Remaining lifetime (US unkE)
 	/* 0x10 */ s16 unk10; // Effect slot index?
 } PowerupItem; /* stride = 0x12 */
 

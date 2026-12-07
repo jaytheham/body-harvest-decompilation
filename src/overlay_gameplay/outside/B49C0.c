@@ -43,7 +43,7 @@ PowerupItem* func_800A5A10_B49C0() {
 
 	i = 16;
 	while (i--) {
-		if (powerupItems[i].unkC == -1) {
+		if (powerupItems[i].powerupType == -1) {
 			return &powerupItems[i];
 		}
 	}
@@ -110,7 +110,7 @@ void func_800A5D3C_B4CEC(void)
 	PowerupItem *entry;
 	entry = &powerupItems[15];
 	j = 0xF; do {
-		powerupItems[j].unkC = -1;
+		powerupItems[j].powerupType = -1;
 	} while (j--);
 
 	D_8014F7F0 = 0;
@@ -875,51 +875,51 @@ void func_800A854C_B74FC(void)
 		{
 		}
 		entry = &powerupItems[i];
-		if (powerupItems[i].unkC != -1)
+		if (powerupItems[i].powerupType != -1)
 		{
-			powerupItems[i].unk0 += powerupItems[i].unk6;
-			powerupItems[i].unk2 += powerupItems[i].unk8;
-			powerupItems[i].unk4 += powerupItems[i].unkA;
-			func_800F9D60_108D10(powerupItems[i].unk0, powerupItems[i].unk4, &sp8C, &sp8A, &sp88);
+			powerupItems[i].positionX += powerupItems[i].velocityX;
+			powerupItems[i].positionY += powerupItems[i].velocityY;
+			powerupItems[i].positionZ += powerupItems[i].velocityZ;
+			func_800F9D60_108D10(powerupItems[i].positionX, powerupItems[i].positionZ, &sp8C, &sp8A, &sp88);
 			yLimit = (sp88 < sp8C) ? sp8C : sp88;
 
 			if ((currentLevel != LEVEL_SIBERIA || currentShieldWallIndex != 2) && yLimit < waterLevel) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
 			{
 				yLimit = waterLevel;
 			}
-			if (entry->unk2 < yLimit)
+			if (entry->positionY < yLimit)
 			{
-				entry->unk2 = yLimit;
-				entry->unk8 = 0;
+				entry->positionY = yLimit;
+				entry->velocityY = 0;
 
 				if (waterLevel < yLimit)
 				{
 					if (sp8C < sp88)
 					{
-						powerupItems[i].unk6 += (func_800038E0_44E0() & 0xF) - 8;
-						powerupItems[i].unkA += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].velocityX += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].velocityZ += (func_800038E0_44E0() & 0xF) - 8;
 					}
 					else
 					{
-						powerupItems[i].unk6 = ((powerupItems[i].unk6 + yLimit) - func_800F9FAC_108F5C((powerupItems[i].unk0 + 0x1E), powerupItems[i].unk4));
-						powerupItems[i].unkA = ((powerupItems[i].unkA + yLimit) - func_800F9FAC_108F5C(powerupItems[i].unk0, (powerupItems[i].unk4 + 0x1E)));
+						powerupItems[i].velocityX = ((powerupItems[i].velocityX + yLimit) - func_800F9FAC_108F5C((powerupItems[i].positionX + 0x1E), powerupItems[i].positionZ));
+						powerupItems[i].velocityZ = ((powerupItems[i].velocityZ + yLimit) - func_800F9FAC_108F5C(powerupItems[i].positionX, (powerupItems[i].positionZ + 0x1E)));
 					}
 					// horizontal velocities capped between -30 and 30
-					if (powerupItems[i].unk6 < (-0x1E))
+					if (powerupItems[i].velocityX < (-0x1E))
 					{
-						powerupItems[i].unk6 = -0x1E;
+						powerupItems[i].velocityX = -0x1E;
 					}
-					if (powerupItems[i].unk6 >= 0x1F)
+					if (powerupItems[i].velocityX >= 0x1F)
 					{
-						powerupItems[i].unk6 = 0x1E;
+						powerupItems[i].velocityX = 0x1E;
 					}
-					if (powerupItems[i].unkA < (-0x1E))
+					if (powerupItems[i].velocityZ < (-0x1E))
 					{
-						powerupItems[i].unkA = -0x1E;
+						powerupItems[i].velocityZ = -0x1E;
 					}
-					if (powerupItems[i].unkA >= 0x1F)
+					if (powerupItems[i].velocityZ >= 0x1F)
 					{
-						powerupItems[i].unkA = 0x1E;
+						powerupItems[i].velocityZ = 0x1E;
 					}
 				}
 			}
@@ -927,41 +927,41 @@ void func_800A854C_B74FC(void)
 
 			// horizontal damping - bugged? positive velocities keep drifting, negative velocities reach 0 and pickup stops moving
 			{
-				powerupItems[i].unk6 -= (powerupItems[i].unk6 >> 2);
-				if (waterLevel < powerupItems[i].unk2)
+				powerupItems[i].velocityX -= (powerupItems[i].velocityX >> 2);
+				if (waterLevel < powerupItems[i].positionY)
 				{
-					powerupItems[i].unk8 -= 3;
+					powerupItems[i].velocityY -= 3;
 				}
-				powerupItems[i].unkA -= (powerupItems[i].unkA >> 2);
+				powerupItems[i].velocityZ -= (powerupItems[i].velocityZ >> 2);
 			}
 
 			// attract the pickup to player if close enough
-			deltaX = (D_80052B34->positionX - powerupItems[i].unk0);
-			deltaZ = (D_80052B34->positionZ - powerupItems[i].unk4);
+			deltaX = (D_80052B34->positionX - powerupItems[i].positionX);
+			deltaZ = (D_80052B34->positionZ - powerupItems[i].positionZ);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
 			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
 
-			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].unk2))
+			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
 			{
 
 				if (D_80052B34->positionY == (func_800B84D0_C7480(D_80052B34->positionX, D_80052B34->positionZ) >> 8))
 				{
 					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
-					powerupItems[i].unk6 = (((f32)accel) * deltaX) / distCopy;
-					powerupItems[i].unkA = (((f32)accel) * deltaZ) / distCopy;
+					powerupItems[i].velocityX = (((f32)accel) * deltaX) / distCopy;
+					powerupItems[i].velocityZ = (((f32)accel) * deltaZ) / distCopy;
 				}
 			}
 
-			alpha = (powerupItems[i].unkE < 0x10) ? (powerupItems[i].unkE * 4) : 0x40;
-			lod = (powerupItems[i].unkE < 0x64) ? (powerupItems[i].unkE / 0x32) + 1 : 0;
+			alpha = (powerupItems[i].remainingLifetime < 0x10) ? (powerupItems[i].remainingLifetime * 4) : 0x40;
+			lod = (powerupItems[i].remainingLifetime < 0x64) ? (powerupItems[i].remainingLifetime / 0x32) + 1 : 0;
 
-			UpdateBubbleEffect((s16)(powerupItems[i].unk0 >> 2), (s16)(powerupItems[i].unk2 >> 2), (s16)(powerupItems[i].unk4 >> 2), alpha, powerupItems[i].unk10, lod);
+			UpdateBubbleEffect((s16)(powerupItems[i].positionX >> 2), (s16)(powerupItems[i].positionY >> 2), (s16)(powerupItems[i].positionZ >> 2), alpha, powerupItems[i].unk10, lod);
 
-			if ((powerupItems[i].unkC != 9) && ((u32)powerupItems[i].unkE-- <= 0))
+			if ((powerupItems[i].powerupType != 9) && ((u32)powerupItems[i].remainingLifetime-- <= 0))
 			{
 				func_800CBD1C_DACCC(powerupItems[i].unk10);
-				powerupItems[i].unkC = -1;
+				powerupItems[i].powerupType = -1;
 			}
 		}
 	}
@@ -1006,23 +1006,23 @@ void func_800A8A68_B7A18(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	if (arg3 != 9) {
 		entry->unk10 = func_800CB19C_DA14C((s16)(arg0 >> 2), (s16)(arg1 >> 2), (s16)(arg2 >> 2), (u8)arg3);
 		if (entry->unk10 == -3) {
-			entry->unkC = -1;
+			entry->powerupType = -1;
 			return;
 		}
 	}
 	if (arg1 < waterLevel) {
-		entry->unk2 = arg1;
-		entry->unk8 = -2;
+		entry->positionY = arg1;
+		entry->velocityY = -2;
 	} else {
-		entry->unk2 = (s16)((arg1 - (func_800038E0_44E0() % 128)) + 0x40);
-		entry->unk8 = (s16)((func_800038E0_44E0() % 16) + 0x14);
+		entry->positionY = (s16)((arg1 - (func_800038E0_44E0() % 128)) + 0x40);
+		entry->velocityY = (s16)((func_800038E0_44E0() % 16) + 0x14);
 	}
-	entry->unk0 = (s16)((arg0 - (func_800038E0_44E0() % 128)) + 0x40);
-	entry->unk4 = (s16)((arg2 - (func_800038E0_44E0() % 128)) + 0x40);
-	entry->unk6 = (s16)(0x20 - (func_800038E0_44E0() % 64));
-	entry->unkA = (s16)(0x20 - (func_800038E0_44E0() % 64));
-	entry->unkC = (s16)arg3;
-	entry->unkE = (s16)((func_800038E0_44E0() & 0x7F) + 0x1F4);
+	entry->positionX = (s16)((arg0 - (func_800038E0_44E0() % 128)) + 0x40);
+	entry->positionZ = (s16)((arg2 - (func_800038E0_44E0() % 128)) + 0x40);
+	entry->velocityX = (s16)(0x20 - (func_800038E0_44E0() % 64));
+	entry->velocityZ = (s16)(0x20 - (func_800038E0_44E0() % 64));
+	entry->powerupType = (s16)arg3;
+	entry->remainingLifetime = (s16)((func_800038E0_44E0() & 0x7F) + 0x1F4);
 }
 
 // AI - Spawn random PowerupItem item - func is not called anywhere in finished game
@@ -1301,6 +1301,6 @@ void func_800A92B0_B8260(void) {
 
 	i = 16;
 	while (i--) {
-		powerupItems[i].unkC = -1;
+		powerupItems[i].powerupType = -1;
 	} ;
 }

@@ -7308,13 +7308,13 @@ void func_801103B4_11F364(VehicleInstance *arg0, VehicleType *arg1) {
 		entry = &powerupItems[15] + 1;
 		i = 0x10;
 		while (entry--, i--) {
-			if (entry->unkC != -1) {
-				if ((arg0->positionY - 0xA) < entry->unk2 && entry->unk2 < (arg0->positionY + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->unk0, entry->unk4, 0x14) != 0) {
-					if (func_800A8E18_B7DC8(entry->unkC) != 0) {
+			if (entry->powerupType != -1) {
+				if ((arg0->positionY - 0xA) < entry->positionY && entry->positionY < (arg0->positionY + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->positionX, entry->positionZ, 0x14) != 0) {
+					if (func_800A8E18_B7DC8(entry->powerupType) != 0) {
 						func_800153D8_15FD8(0xC5);
 					}
 					func_800CBD1C_DACCC(entry->unk10);
-					entry->unkC = -1;
+					entry->powerupType = -1;
 				}
 			}
 		}
