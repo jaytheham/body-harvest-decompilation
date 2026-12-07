@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T10:32:37Z",
-  "commit": "d4b7e492fb7d9628fa3b5fb0282e1ae400bb879a",
+  "generated": "2026-12-07T10:39:32Z",
+  "commit": "af86ed480e5d95bffe83149437164469797ab03d",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -1875,7 +1875,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "d4b7e49",
+      "commit": "af86ed4",
       "code_reachable": {
         "defined": 1542098,
         "data": 2121744,
