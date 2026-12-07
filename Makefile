@@ -479,6 +479,11 @@ $(BUILD_DIR)/%.i8.png: %.i8.png
 	@$(IMG_CONVERT) i8 $< $@
 	$(PRINT) "[$(GREEN)   i8   $(NO_COL)]  $<\n"
 
+$(BUILD_DIR)/%.ia4.png: %.ia4.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) ia4 $< $@
+	$(PRINT) "[$(GREEN)  ia4   $(NO_COL)]  $<\n"
+
 $(BUILD_DIR)/%.ia8.png: %.ia8.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) ia8 $< $@

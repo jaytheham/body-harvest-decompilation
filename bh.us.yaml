@@ -2847,13 +2847,8 @@ segments:
     start: 0x5DCBB0
     subsegments:
       - [0x5DCBB0, bin, UNMAPPED_0x5DCBB0]
-#    5dcbb0                Java model bank
 #        63d1b0                Start of Kubelwagon display-list
 #        63e3e0                Start of landing craft display-list
-#    64edf0                America model bank
-#    6bfbb0                Siberia model bank
-#    72fda0                Comet model bank
-#    770c70                Boss monsters model bank
   - [0x64EDF0, bin, america_models]  # data: asset
   - [0x6BFBB0, bin, siberia_models]  # data: asset
   - name: comet_models  # data: asset
