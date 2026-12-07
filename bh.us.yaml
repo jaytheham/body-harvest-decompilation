@@ -2762,52 +2762,108 @@ segments:
 # 0x54CA20 signpost
 # 0x552E40 Alpha 1 hovercraft (vtx_552E40 / dl_5557E8)
   - name: item_models  # data: asset
-    type: bin
+    type: group
     start: 0x55B0A0
+    vram: 0xF000000  # loaded as segment 0x0F by func_80011AC8_126C8 (base D_8006AA74)
+    subalign: 8
     subsegments:
-      - [0x55B0A0, bin, item_models] # item textures, then models
-#        - [0x5610A0, 0x5612E0, "bin", "weapon_crystal"] // 0F006140
-#        - [0x, 0x, "bin", "alien_artifact"] // 0F006758?
-#        - [0x, 0x, "bin", "alien_artifact_2"] // 0F006E78?
-#        - [0x, 0x, "bin", "totem_part_a"] // 0F007F50
-#        - [0x, 0x, "bin", "totem_part_man"] // 0F009198
-#        - [0x, 0x, "bin", "totem_part_bird"] // 0F00A998
-#        - [0x, 0x, "bin", "headset"] // 0F00BD58
-#        - [0x, 0x, "bin", "page_of_binary"] // 0F00C148
-#        - [0x, 0x, "bin", "orange_key_card"] // 0F00C6F0 red
-#        - [0x, 0x, "bin", "gold_key_card"] // not actually real? is the red one
-#        - [0x, 0x, "bin", "key_card"] // 0F00CA28 green
-#        - [0x, 0x, "bin", "kris_knife"]
-#        - [0x, 0x, "bin", "medicine_bottle"] // 0F00D590
-#        - [0x, 0x, "bin", "howitzer_shell"] // ROM=569058 0F00DF98
-#        - [0x, 0x, "bin", "airboat_part"] // ROM=569778? 0F00E6B0
-#        - [0x, 0x, "bin", "grenade"] // ROM=56A140? // 0F00F068
-#        - [0x, 0x, "bin", "greece_puzzle_piece"] // 0F00F700
-#        - [0x, 0x, "bin", "gold_key_1a"] // 0F010EA8
-#        - [0x, 0x, "bin", "gold_key_1b"] // another not really a model entry?
-#        - [0x, 0x, "bin", "gold_key_2"] // 0F011B10
-#        - [0x, 0x, "bin", "silver_key_1"] // 0F013000
-#        - [0x, 0x, "bin", "silver_key_2"]
-#        - [0x, 0x, "bin", "gold_key_3"] // 0F013920? // 0F013D38
-#        - [0x, 0x, "bin", "nitro_icon"] # beta? 0F014748
-#        - [0x, 0x, "bin", "dynamite"] # unused? 0F015128
-#        - [0x, 0x, "bin", "rocket_launcher"] # unused? 0F015988
-#        - [0x, 0x, "bin", "scoped_pistol"] # unused? 0F016940
-#        - [0x, 0x, "bin", "machinegun"] # unused? 0F017B98
-#        - [0x, 0x, "bin", "shotgun"] # unused? 0F018490
-#        - [0x, 0x, "bin", "hunting_rifle"] # unused? 0F019538
-#        - [0x, 0x, "bin", "deflect_icon"] # beta? 0F019C40 (guessed offset)
-#        - [0x, 0x, "bin", "fuel_can"] // 0F01A6C8
-#        - [0x, 0x, "bin", "nitro_fuel_can"] // 0F01B130
-#        - [0x, 0x, "bin", "wrench"] # beta? 0F01BBF0 (guessed offset)
-#        - [0x, 0x, "bin", "ankh"] # beta? 0F01C670 (guessed offset)
-#        - [0x, 0x, "bin", "windmill_cog"] // 0F01D7E0 80310668?
-#        - [0x, 0x, "bin", "atlantis_crank"] // 0F01DCC0
-#        - [0x, 0x, "bin", "train_starting_handle"] // 0F01DF50
-#        - [0x, 0x, "bin", "kris_blade"] // 0F01E1C8
-#        - [0x, 0x, "bin", "kris_hilt"] // 0F01E358
-#        - [0x, 0x, "bin", "kris_handle"] // 0F01E588
-#        - [0x5796B0, 0x579D48, "rua_rua_idol"] // 80311500 0F01EA70
+      - [0x55B0A0, rgba16, models/item_models/tex_55B0A0, 32, 32]
+      - [0x55B8A0, rgba16, models/item_models/tex_55B8A0, 32, 32]
+      - [0x55C0A0, rgba16, models/item_models/tex_55C0A0, 32, 32]
+      - [0x55C8A0, rgba16, models/item_models/tex_55C8A0, 32, 32]
+      - [0x55D0A0, rgba16, models/item_models/tex_55D0A0, 32, 32]  # 0x0F002000 (18D7E0.c)
+      - [0x55D8A0, rgba16, models/item_models/tex_55D8A0, 32, 32]
+      - [0x55E0A0, rgba16, models/item_models/tex_55E0A0, 32, 32]
+      - [0x55E8A0, rgba16, models/item_models/tex_55E8A0, 32, 32]
+      - [0x55F0A0, rgba16, models/item_models/tex_55F0A0, 32, 32]
+      - [0x55F8A0, rgba16, models/item_models/tex_55F8A0, 32, 32]
+      - [0x5600A0, rgba16, models/item_models/tex_5600A0, 32, 32]
+      - [0x5608A0, rgba16, models/item_models/tex_5608A0, 32, 32]
+      - [0x5610A0, vtx, models/item_models/vtx_5610A0]
+      - [0x5611E0, bh_gfx, models/item_models/weapon_crystal]  # 0x0F006140 (158330.c, data_64750.c)
+      - [0x5612E0, vtx, models/item_models/vtx_5612E0]
+      - [0x561810, bh_gfx, models/item_models/alien_artifact]  # 0x0F006770 (data_64750.c)
+      - [0x5619E8, vtx, models/item_models/vtx_5619E8]
+      - [0x561F18, bh_gfx, models/item_models/alien_artifact_2]  # 0x0F006E78 (158330.c, data_64750.c)
+      - [0x5620F0, vtx, models/item_models/vtx_5620F0]
+      - [0x562FF0, bh_gfx, models/item_models/totem_part_a]  # 0x0F007F50 (158330.c, data_64750.c)
+      - [0x5633A8, vtx, models/item_models/vtx_5633A8]
+      - [0x564238, bh_gfx, models/item_models/totem_part_man]  # 0x0F009198 (158330.c, data_64750.c)
+      - [0x564598, vtx, models/item_models/vtx_564598]
+      - [0x565A38, bh_gfx, models/item_models/totem_part_bird]  # 0x0F00A998 (158330.c, data_64750.c)
+      - [0x565EB8, vtx, models/item_models/vtx_565EB8]
+      - [0x566DF8, bh_gfx, models/item_models/headset]  # 0x0F00BD58 (158330.c, data_64750.c)
+      - [0x567128, vtx, models/item_models/vtx_567128]
+      - [0x5671E8, bh_gfx, models/item_models/page_of_binary]  # 0x0F00C148 (158330.c, data_64750.c)
+      - [0x5672B8, vtx, models/item_models/vtx_5672B8]
+      - [0x567478, bh_gfx, models/item_models/dl_567478]
+      - [0x567590, vtx, models/item_models/vtx_567590]
+      - [0x567790, bh_gfx, models/item_models/orange_key_card]  # 0x0F00C6F0 (158330.c, data_64750.c)
+      - [0x5678D8, vtx, models/item_models/vtx_5678D8]
+      - [0x567AD8, bh_gfx, models/item_models/key_card]  # 0x0F00CA38 (158330.c, data_64750.c)
+      - [0x567BD8, vtx, models/item_models/vtx_567BD8]
+      - [0x567FF8, bh_gfx, models/item_models/kris_knife]  # 0x0F00CF58 (1648A0.c)
+      - [0x568120, vtx, models/item_models/vtx_568120]
+      - [0x568630, bh_gfx, models/item_models/medicine_bottle]  # 0x0F00D590 (158330.c, data_64750.c)
+      - [0x568788, vtx, models/item_models/vtx_568788]
+      - [0x569038, bh_gfx, models/item_models/howitzer_shell]  # 0x0F00DF98 (158330.c, data_64750.c)
+      - [0x569290, vtx, models/item_models/vtx_569290]
+      - [0x569750, bh_gfx, models/item_models/airboat_part]  # 0x0F00E6B0 (158330.c, data_64750.c)
+      - [0x569A30, vtx, models/item_models/vtx_569A30]
+      - [0x56A110, bh_gfx, models/item_models/grenade]  # 0x0F00F070 (158330.c)
+      - [0x56A3A0, vtx, models/item_models/vtx_56A3A0]
+      - [0x56A7A0, bh_gfx, models/item_models/greece_puzzle_piece]  # 0x0F00F700 (158330.c, 1648A0.c, data_64750.c)
+      - [0x56A918, vtx, models/item_models/vtx_56A918]
+      - [0x56B2C8, bh_gfx, models/item_models/dl_56B2C8]
+      - [0x56B598, vtx, models/item_models/vtx_56B598]
+      - [0x56BF48, bh_gfx, models/item_models/gold_key_1a]  # 0x0F010EA8 (158330.c, data_64750.c)
+      - [0x56C218, vtx, models/item_models/vtx_56C218]
+      - [0x56CBC8, bh_gfx, models/item_models/gold_key_2]
+      - [0x56CE98, vtx, models/item_models/vtx_56CE98]
+      - [0x56D6D8, bh_gfx, models/item_models/dl_56D6D8]
+      - [0x56D8F0, vtx, models/item_models/vtx_56D8F0]
+      - [0x56E0A0, bh_gfx, models/item_models/silver_key_1]
+      - [0x56E2D8, vtx, models/item_models/vtx_56E2D8]
+      - [0x56EDD8, bh_gfx, models/item_models/gold_key_3]  # 0x0F013D38 (158330.c, data_64750.c)
+      - [0x56F0C0, vtx, models/item_models/vtx_56F0C0]
+      - [0x56F820, bh_gfx, models/item_models/nitro_icon]  # 0x0F014780 (158330.c)
+      - [0x56F980, vtx, models/item_models/vtx_56F980]
+      - [0x5701D0, bh_gfx, models/item_models/dynamite]  # 0x0F015130 (158330.c)
+      - [0x570410, vtx, models/item_models/vtx_570410]
+      - [0x570D30, bh_gfx, models/item_models/rocket_launcher]  # 0x0F015C90 (158330.c)
+      - [0x570FD8, vtx, models/item_models/vtx_570FD8]
+      - [0x571A88, bh_gfx, models/item_models/scoped_pistol]  # 0x0F0169E8 (158330.c)
+      - [0x571D90, vtx, models/item_models/vtx_571D90]
+      - [0x572C40, bh_gfx, models/item_models/machinegun]  # 0x0F017BA0 (158330.c)
+      - [0x573028, vtx, models/item_models/vtx_573028]
+      - [0x5735A8, bh_gfx, models/item_models/shotgun]  # 0x0F018508 (158330.c)
+      - [0x5737F0, vtx, models/item_models/vtx_5737F0]
+      - [0x5745E0, bh_gfx, models/item_models/hunting_rifle]  # 0x0F019540 (158330.c, 1648A0.c, func_8007A8AC_16296C.c)
+      - [0x574940, vtx, models/item_models/vtx_574940]
+      - [0x574FA0, bh_gfx, models/item_models/deflect_icon]
+      - [0x5750C0, vtx, models/item_models/vtx_5750C0]
+      - [0x575770, bh_gfx, models/item_models/fuel_can]
+      - [0x5758C0, vtx, models/item_models/vtx_5758C0]
+      - [0x5761D0, bh_gfx, models/item_models/nitro_fuel_can]  # 0x0F01B130 (158330.c, data_64750.c)
+      - [0x576458, vtx, models/item_models/vtx_576458]
+      - [0x576CD8, bh_gfx, models/item_models/wrench]
+      - [0x576E58, vtx, models/item_models/vtx_576E58]
+      - [0x577718, bh_gfx, models/item_models/ankh]
+      - [0x577940, vtx, models/item_models/vtx_577940]
+      - [0x578880, bh_gfx, models/item_models/windmill_cog]  # 0x0F01D7E0 (158330.c, data_64750.c)
+      - [0x578BC0, vtx, models/item_models/vtx_578BC0]
+      - [0x578D60, bh_gfx, models/item_models/atlantis_crank]  # 0x0F01DCC0 (158330.c, 1648A0.c, data_64750.c)
+      - [0x578E50, vtx, models/item_models/vtx_578E50]
+      - [0x578FF0, bh_gfx, models/item_models/train_starting_handle]  # 0x0F01DF50 (158330.c, data_64750.c)
+      - [0x579158, vtx, models/item_models/vtx_579158]
+      - [0x579268, bh_gfx, models/item_models/kris_blade]  # 0x0F01E1C8 (158330.c, data_64750.c)
+      - [0x5792B8, vtx, models/item_models/vtx_5792B8]
+      - [0x5793F8, bh_gfx, models/item_models/kris_hilt]  # 0x0F01E358 (158330.c, data_64750.c)
+      - [0x579458, vtx, models/item_models/vtx_579458]
+      - [0x579628, bh_gfx, models/item_models/kris_handle]  # 0x0F01E588 (158330.c, data_64750.c)
+      - [0x5796B0, vtx, models/item_models/vtx_5796B0]
+      - [0x579B10, bh_gfx, models/item_models/rua_rua_idol]  # 0x0F01EA70 (158330.c, data_64750.c)
+      - [0x579D48, bin]  # padding
   - name: greece_models  # data: asset
     type: bin
     start: 0x579D50
