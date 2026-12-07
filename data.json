@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T19:56:24Z",
-  "commit": "58fa664fd122adaa71abcb52fe0050a5774f15a8",
+  "generated": "2026-12-07T19:59:25Z",
+  "commit": "0b9da571b55145b031548c3f878440f424487b44",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1513744,
         "c_data": 568736,
-        "asset": 2325388,
+        "asset": 4799700,
         "asm_data": 48,
         "raw": 5700684,
-        "other": 2474312
+        "other": 0
       },
       "data": 11069168,
-      "defined": 2894124,
-      "defined_pct": 26.15
+      "defined": 5368436,
+      "defined_pct": 48.5
     },
     "segments": [
       {
@@ -792,13 +792,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 418848,
+          "asset": 727416,
           "asm_data": 0,
           "raw": 712,
-          "other": 308568
+          "other": 0
         },
         "data": 728128,
-        "defined": 418848
+        "defined": 727416
       },
       {
         "name": "detailed_adam_model",
@@ -806,13 +806,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 64432,
+          "asset": 84600,
           "asm_data": 0,
           "raw": 8,
-          "other": 20168
+          "other": 0
         },
         "data": 84608,
-        "defined": 64432
+        "defined": 84600
       },
       {
         "name": "general_gameplay_models",
@@ -820,13 +820,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 89024,
+          "asset": 370104,
           "asm_data": 0,
           "raw": 232,
-          "other": 281080
+          "other": 0
         },
         "data": 370336,
-        "defined": 89024
+        "defined": 370104
       },
       {
         "name": "item_models",
@@ -834,13 +834,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 24576,
+          "asset": 126120,
           "asm_data": 0,
           "raw": 8,
-          "other": 101544
+          "other": 0
         },
         "data": 126128,
-        "defined": 24576
+        "defined": 126120
       },
       {
         "name": "greece_models",
@@ -848,13 +848,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 113712,
+          "asset": 400136,
           "asm_data": 0,
           "raw": 4952,
-          "other": 286424
+          "other": 0
         },
         "data": 405088,
-        "defined": 113712
+        "defined": 400136
       },
       {
         "name": "java_models",
@@ -862,13 +862,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 110880,
+          "asset": 460552,
           "asm_data": 0,
           "raw": 6968,
-          "other": 349672
+          "other": 0
         },
         "data": 467520,
-        "defined": 110880
+        "defined": 460552
       },
       {
         "name": "america_models",
@@ -876,13 +876,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 91840,
+          "asset": 458096,
           "asm_data": 0,
           "raw": 4176,
-          "other": 366256
+          "other": 0
         },
         "data": 462272,
-        "defined": 91840
+        "defined": 458096
       },
       {
         "name": "siberia_models",
@@ -890,13 +890,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 85952,
+          "asset": 455080,
           "asm_data": 0,
           "raw": 4168,
-          "other": 369128
+          "other": 0
         },
         "data": 459248,
-        "defined": 85952
+        "defined": 455080
       },
       {
         "name": "comet_models",
@@ -904,13 +904,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 49408,
+          "asset": 265696,
           "asm_data": 0,
           "raw": 240,
-          "other": 216288
+          "other": 0
         },
         "data": 265936,
-        "defined": 49408
+        "defined": 265696
       },
       {
         "name": "boss_models",
@@ -918,13 +918,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 8768,
+          "asset": 122784,
           "asm_data": 0,
           "raw": 12304,
-          "other": 114016
+          "other": 0
         },
         "data": 135088,
-        "defined": 8768
+        "defined": 122784
       },
       {
         "name": "misc_interior_models",
@@ -932,13 +932,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 14560,
+          "asset": 75728,
           "asm_data": 0,
           "raw": 16,
-          "other": 61168
+          "other": 0
         },
         "data": 75744,
-        "defined": 14560
+        "defined": 75728
       },
       {
         "name": "greece_interior_models",
@@ -1165,10 +1165,7 @@
         "defined": 0
       }
     ],
-    "other_types": [
-      "bh_gfx",
-      "vtx"
-    ]
+    "other_types": []
   },
   "variables": {
     "all": {
@@ -1882,9 +1879,9 @@
         "defined_pct": 72.68
       },
       "whole_rom": {
-        "defined": 2894124,
+        "defined": 5368436,
         "data": 11069168,
-        "defined_pct": 26.15
+        "defined_pct": 48.5
       }
     }
   ]
