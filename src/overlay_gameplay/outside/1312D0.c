@@ -671,7 +671,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 								func_800FB430_10A3E0(D_80052B34, 0);
 								D_80159320 |= 0x800;
 								D_80052B34->flags |= VEHICLE_FLAG_AIRBORNE;
-								func_800FB3E8_10A398(D_80052B34, 1.0f);
+								MoveVehicleY(D_80052B34, 1.0f);
 							} else {
 								func_80102D00_111CB0(entity.vehicle, (f32)(((f32)dx * pushScale) / 10.0), (f32)((f32)dy * pushScale), (f32)(((f32)dz * pushScale) / 10.0));
 							}
@@ -3924,16 +3924,16 @@ void func_8012E258_13D208(void) {
 											case 1:
 											func_800FB468_10A418(vehicle, (f32)top);
 											vehicle->incrementY = 0.0f;
-											func_800FB3C4_10A374(vehicle, (f32)((f64)entry->unkC / 65536.0));
-											func_800FB40C_10A3BC(vehicle, (f32)((f64)entry->unk14 / 65536.0));
+											MoveVehicleX(vehicle, (f32)((f64)entry->unkC / 65536.0));
+											MoveVehicleZ(vehicle, (f32)((f64)entry->unk14 / 65536.0));
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
 											}
 											break;
 											case 2:
 											func_800FB430_10A3E0(vehicle, 0.0f);
-											func_800FB3C4_10A374(vehicle, minForward);
-											func_800FB40C_10A3BC(vehicle, minStrafe);
+											MoveVehicleX(vehicle, minForward);
+											MoveVehicleZ(vehicle, minStrafe);
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
 											}
