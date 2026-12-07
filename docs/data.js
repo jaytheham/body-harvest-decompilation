@@ -252,7 +252,7 @@ export function initDataHistoryChart(byRegion) {
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: {
-          labels: { color: '#a6c3df', boxWidth: 24, boxHeight: 0, useBorderRadius: false, font: { size: 11 } },
+          labels: { color: '#a6c3df', boxWidth: 24, boxHeight: 0, useBorderRadius: false, font: { size: 15 } },
         },
         tooltip: {
           backgroundColor: '#0a0e1a', borderColor: '#1a2a4a', borderWidth: 1,
@@ -262,14 +262,14 @@ export function initDataHistoryChart(byRegion) {
       },
       scales: {
         x: {
-          ticks: { color: '#4a6a8a', maxTicksLimit: 8, font: { size: 10 } },
+          ticks: { color: '#4a6a8a', maxTicksLimit: 8, font: { size: 15 } },
           grid: { color: 'rgba(26,42,74,0.4)' },
           border: { color: '#1a2a4a' },
         },
         y: {
           min: 0,
           max: 100,
-          ticks: { color: '#4a6a8a', font: { size: 10 }, callback: (v) => v + '%' },
+          ticks: { color: '#4a6a8a', font: { size: 15 }, callback: (v) => v + '%' },
           grid: { color: 'rgba(26,42,74,0.4)' },
           border: { color: '#1a2a4a' },
         },
