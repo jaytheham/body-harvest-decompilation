@@ -71,9 +71,9 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	temp = parent->unkA;
 	rotY = parent->unk8;
 
-	alienInstances[arg0].unk0 = parent->unk0;
-	alienInstances[arg0].unk2 = parent->unk2;
-	alienInstances[arg0].unk4 = parent->unk4;
+	alienInstances[arg0].positionX = parent->positionX;
+	alienInstances[arg0].positionY = parent->positionY;
+	alienInstances[arg0].positionZ = parent->positionZ;
 	alienInstances[arg0].direction = parent->direction;
 	alienInstances[arg0].unk6 = rotX;
 	alienInstances[arg0].unkA = temp;
@@ -94,15 +94,15 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 	trig0 = sins(rotY);
 	trig1 = coss(rotY);
-	alienInstances[arg0].unk2 += (s16)(s32)((((f32)trig1 / 32768.0) * offA) + (temp * ((f32)trig0 / 32768.0)));
+	alienInstances[arg0].positionY += (s16)(s32)((((f32)trig1 / 32768.0) * offA) + (temp * ((f32)trig0 / 32768.0)));
 
 	trig0 = coss(rotX);
 	trig1 = sins(rotX);
-	alienInstances[arg0].unk0 = (s32)(alienInstances[arg0].unk0 + ((offC * ((f32)trig1 / 32768.0)) + (offB * ((f32)trig0 / 32768.0))));
+	alienInstances[arg0].positionX = (s32)(alienInstances[arg0].positionX + ((offC * ((f32)trig1 / 32768.0)) + (offB * ((f32)trig0 / 32768.0))));
 
 	trig0 = sins(rotX);
 	trig1 = coss(rotX);
-	alienInstances[arg0].unk4 = (s32)(alienInstances[arg0].unk4 + (((-offC) * ((f32)trig1 / 32768.0)) + (offB * ((f32)trig0 / 32768.0))));
+	alienInstances[arg0].positionZ = (s32)(alienInstances[arg0].positionZ + (((-offC) * ((f32)trig1 / 32768.0)) + (offB * ((f32)trig0 / 32768.0))));
 }
 
 // AI - Propagate flag set to squad
@@ -162,8 +162,8 @@ void func_800A99B8_B8968(u8 arg0)
 	int new_var2;
 	s16 step;
 	step = alienTypes[alienInstances[arg0].typeIndex].turnRate;
-	new_var = D_80052B34->unk0 - alienInstances[arg0].unk0;
-	new_var2 = D_80052B34->unk4 - alienInstances[arg0].unk4;
+	new_var = D_80052B34->positionX - alienInstances[arg0].positionX;
+	new_var2 = D_80052B34->positionZ - alienInstances[arg0].positionZ;
 	new_var = func_80003824_4424(new_var, new_var2);
 	if (-step >= (s16)(new_var - alienInstances[arg0].unk6))
 	{
@@ -231,20 +231,20 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	alien = &alienInstances[alienIdx];
 	x = (arg0->unk1 << 8) + 0x80;
 	z = (arg0->unk2 << 8) + 0x80;
-	alien->unk0 = x;
-	alien->unk4 = z;
-	alien->unk2 += 0x8000;
+	alien->positionX = x;
+	alien->positionZ = z;
+	alien->positionY += 0x8000;
 	alien->flags |= ALIEN_FLAG_NO_TERRAIN_SNAP;
 	if (alien->flags & ALIEN_FLAG_WALKER_SLOT)
 	{
 		temp = alien->flags & 7;
-		func_800F2D48_101CF8(temp, x, z);
+		ForceWalker(temp, x, z);
 	}
 	arg0->unk4 += 9;
 	arg0->unkC = func_800A9DC0_B8D70;
 	AddTrigger(arg0);
-	a1 = D_80052B34->unk0 - alien->unk0;
-	a2 = D_80052B34->unk4 - alien->unk4;
+	a1 = D_80052B34->positionX - alien->positionX;
+	a2 = D_80052B34->positionZ - alien->positionZ;
 	alien->direction = func_80003824_4424(a1, a2);
 }
 
@@ -269,8 +269,8 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 	parentIndex = alien->parentIndex;
 	if (!(alienInstances[parentIndex].flags & ALIEN_FLAG_UNKH)) {
 
-		x = alien->unk0;
-		z = alien->unk4;
+		x = alien->positionX;
+		z = alien->positionZ;
 		rndX = alienInstances[parentIndex].unk24Signed + (func_800038E0_44E0() % 1000) - 1000;
 		rndZ = alienInstances[parentIndex].unk26Signed + (func_800038E0_44E0() % 1000) - 1000;
 
@@ -292,8 +292,8 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 			lateral = (s32)(((f32)coss((u16)(alien->unk6 + 0x4000)) / 32768.0) * -256.0);
 		}
 
-		terrainHeight = func_800B84D0_C7480(alien->unk0 - absDx, alien->unk4 - lateral) >> 8;
-		if (terrainHeight > ((func_800B84D0_C7480(alien->unk0, alien->unk4) >> 8) + 5)) {
+		terrainHeight = func_800B84D0_C7480(alien->positionX - absDx, alien->positionZ - lateral) >> 8;
+		if (terrainHeight > ((func_800B84D0_C7480(alien->positionX, alien->positionZ) >> 8) + 5)) {
 			alienInstances[parentIndex].flags |= ALIEN_FLAG_UNKH;
 			alien->speed = 0;
 			if (1) {
@@ -308,7 +308,7 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 				AddTrigger(&callback);
 			}
 
-			func_800CF80C_DE7BC(alien->unk0, alien->unk2, alien->unk4, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);
+			func_800CF80C_DE7BC(alien->positionX, alien->positionY, alien->positionZ, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);
 
 			x = (s16)rndX;
 			z = (s16)rndZ;
@@ -397,14 +397,14 @@ void func_800AA340_B92F0(u8 arg0) {
 			halfWidth = width >> 1;
 			halfHeight = height >> 1;
 			halfDepth = depth >> 1;
-			emitDebris = func_800DDB60_ECB10(((sampleX % width) + alien->unk0) - halfWidth, ((sampleY % height) + alien->unk2) - halfHeight, ((sampleZ % depth) + alien->unk4) - halfDepth, 7, (func_800038E0_44E0() % 300) + 200);
+			emitDebris = func_800DDB60_ECB10(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, 7, (func_800038E0_44E0() % 300) + 200);
 			func_800DDE1C_ECDCC_S32(emitDebris, 255);
 			func_800DDEE0_ECE90(emitDebris, 1);
-			func_801371B8_146168(0, 232, alien->unk0, alien->unk2, alien->unk4, (f32) ((((f32) (func_800038E0_44E0() % 100)) / 500.0f) + 0.9));
+			func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, (f32) ((((f32) (func_800038E0_44E0() % 100)) / 500.0f) + 0.9));
 			sampleX = (u16) func_800038E0_44E0();
 			sampleY = (u16) func_800038E0_44E0();
 			sampleZ = (u16) func_800038E0_44E0();
-			func_800DFA34_EE9E4(((sampleX % width) + alien->unk0) - halfWidth, ((sampleY % height) + alien->unk2) - halfHeight, ((sampleZ % depth) + alien->unk4) - halfDepth, (u16) ((func_800038E0_44E0() % 50) + 30), 0);
+			func_800DFA34_EE9E4(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, (u16) ((func_800038E0_44E0() % 50) + 30), 0);
 			func_800E35E0_F2590(120);
 		}
 		outer = 0;
@@ -413,9 +413,9 @@ void func_800AA340_B92F0(u8 arg0) {
 			do
 			{
 				segment = 1;
-				halfDepth = alien->unk0;
-				previousY = alien->unk2 + 100;
-				previousZ = alien->unk4;
+				halfDepth = alien->positionX;
+				previousY = alien->positionY + 100;
+				previousZ = alien->positionZ;
 				beamLength = (s16) (((s16) ((func_800038E0_44E0() % 500) + 500)) / segmentCount);
 				switch (beamCount)
 				{
@@ -441,13 +441,13 @@ void func_800AA340_B92F0(u8 arg0) {
 					halfHeight = (s16) (32768 / segmentCount);
 					do
 					{
-						randomY = alien->unk0;
-						randomZ = alien->unk4;
+						randomY = alien->positionX;
+						randomZ = alien->positionZ;
 						randomX = func_800B84D0_C7480(randomY, randomZ) >> 8;
 						randomY += ((((f32) sins(angle)) / 32768.0) * beamLength) * segment;
 						randomZ += ((-(((f32) coss(angle)) / 32768.0)) * beamLength) * segment;
 						randomX += (((f32) sins((u16) (segment * halfHeight))) / 32768.0) * beamHeight;
-						func_800D16BC_E066C(randomY, randomX, randomZ, halfDepth, previousY, previousZ, 1);
+						CreateLightningEffect(randomY, randomX, randomZ, halfDepth, previousY, previousZ, 1);
 						halfDepth = randomY;
 						previousY = randomX;
 						previousZ = randomZ;
@@ -464,9 +464,9 @@ void func_800AA340_B92F0(u8 arg0) {
 	{
 		if (phase == 80)
 		{
-			func_800DF848_EE7F8(alienInstances[arg0].unk0, alien->unk2, alien->unk4, alienTypes[27].unkC, 0);
+			func_800DF848_EE7F8(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
 			func_800E35E0_F2590(255);
-			func_800C3BD8_D2B88(alien->unk0, alien->unk2, alien->unk4, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
+			func_800C3BD8_D2B88(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
 			phase = alien->unk2C;
 		}
 		if ((phase >= 41) && (phase < 70))
@@ -475,12 +475,12 @@ void func_800AA340_B92F0(u8 arg0) {
 			angle = (phase * 5000) - 400000;
 			for (outer = 0; outer < 2; outer++)
 			{
-				randomY = alien->unk0;
-				randomZ = alien->unk4;
+				randomY = alien->positionX;
+				randomZ = alien->positionZ;
 				func_800B84D0_C7480(randomY, randomZ);
 				randomY += ((((f32) sins(angle)) / 32768.0) * (alien->unk2C - 80)) * 30.0;
 				randomZ += ((-(((f32) coss(angle)) / 32768.0)) * (alien->unk2C - 80)) * 30.0;
-				func_801371B8_146168(0, 232, alien->unk0, alien->unk2, alien->unk4, volume);
+				func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, volume);
 				func_800DFA34_EE9E4(randomY, func_800B84D0_C7480(randomY, randomZ) >> 8, randomZ, 76, 0);
 				angle += 2500;
 			}
@@ -490,12 +490,12 @@ void func_800AA340_B92F0(u8 arg0) {
 		if ((phase < 40) && (((phase % 10) == 0) || (phase == 1)))
 		{
 			depth = func_800038E0_44E0() % 400;
-			depth += alien->unk0;
+			depth += alien->positionX;
 			depth -= 200;
-			halfWidth = alien->unk2;
-			height = ((func_800038E0_44E0() % 400) + alien->unk4) - 200;
+			halfWidth = alien->positionY;
+			height = ((func_800038E0_44E0() % 400) + alien->positionZ) - 200;
 			sampleZ = (u16) func_800038E0_44E0();
-			func_800D16BC_E066C(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
+			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
 				func_800DF848_EE7F8(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);

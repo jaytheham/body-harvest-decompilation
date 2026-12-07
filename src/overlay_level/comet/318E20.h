@@ -36,7 +36,7 @@ void func_802E21C4_326314(u8 arg0);
 s32 func_802E22A4_3263F4(u8 arg0);
 void func_802E3584_3276D4(u8 arg0, s16 arg1, s16 arg2, Unk802E71B8 *arg3);
 void func_802E43FC_32854C(u8 arg0, s16 arg1);
-void func_802E46B8_328808(u8 arg0, s32 arg1, s32 arg2);
+void CreateNewGun(u8 arg0, s32 arg1, s32 arg2);
 
 /* Alien type handlers defined in the comet level overlay (318E20.c). */
 void func_802D76B0_31B800(u8 arg0);
@@ -77,7 +77,7 @@ void func_802E4918_328A68(u8 arg0);
 void func_802E4ACC_328C1C(u8 arg0);
 void func_802E4CB4_328E04(u8 arg0);
 
-void func_802D4F4C_31909C(void);
+void CreateAlienEffects(void);
 void func_802D58BC_319A0C(void);
 void func_802D59BC_319B0C(void);
 void func_802D5C40_319D90(void);

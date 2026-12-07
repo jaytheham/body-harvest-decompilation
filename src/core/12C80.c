@@ -713,7 +713,7 @@ SoundNode *func_80012638_13238(u16 arg0, s32 arg1) {
 	if (var_v1 != NULL) {
 		do {
 			if (arg0 == var_v1->soundId) {
-				temp = arg1 - var_v1->unk28;
+				temp = arg1 - var_v1->ticks;
 				if (temp < 0x30D40) {
 					return var_v1;
 				}
@@ -810,7 +810,7 @@ void PrintActiveSounds(void) {
 		do {
 			if (node->slot >= 0) {
 				alSndpSetSound(sndPlayer, node->slot);
-				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume, node->unk28, (s32) node->unk0E);
+				osSyncPrintf(" ID%d obj %lx Slot%d State%d Vol %d T %ld Ct %d\n", node->soundId, node->sourceObject, node->slot, alSndpGetState(sndPlayer), (s32) node->volume, node->ticks, (s32) node->count);
 			}
 			node = node->unk34;
 		} while (node != NULL);
@@ -1263,10 +1263,10 @@ void func_80013818_14418(void)
 		if (D_80033C94_34894 == 0)
 		{
 			D_80033C94_34894 = -1;
-			pitch = D_800323BC_32FBC[func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4)];
-			dx = (f32)D_80052B34->unk0 / 4 - D_80047954;
-			dy = (f32)D_80052B34->unk2 / 4 - D_80047958;
-			dz = (f32)D_80052B34->unk4 / 4 - D_8004795C;
+			pitch = D_800323BC_32FBC[func_800056D0_62D0(D_80052B34->positionX, D_80052B34->positionZ)];
+			dx = (f32)D_80052B34->positionX / 4 - D_80047954;
+			dy = (f32)D_80052B34->positionY / 4 - D_80047958;
+			dz = (f32)D_80052B34->positionZ / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
 		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
@@ -1461,10 +1461,10 @@ void func_80013FC4_14BC4(s32 arg0) {
 					alSndpSetSound(arg0, unk6);
 					if (alSndpGetState(arg0) != 0) {
 						if (node->sourceObject != 0) {
-							if (node->unk0E >= 0) {
-								node->unk0E = node->unk0E - 1;
+							if (node->count >= 0) {
+								node->count = node->count - 1;
 							}
-							if (node->unk0E == 0) {
+							if (node->count == 0) {
 								StopSound(node->slot);
 							}
 						}
@@ -1534,7 +1534,7 @@ s32 func_80014278_14E78(void)
 	sp50.volume = D_80031F04_32B04[soundId];
 	sp50.unk0C = 0;
 	sp50.unk8 = 0;
-	sp50.unk0E = -1;
+	sp50.count = -1;
 	sp50.unk22 = 0x40;
 	sp50.unk0F = -1;
 	return func_800121B4_12DB4(sp50, &D_8006AA80, &D_8006AA84);
@@ -1563,8 +1563,8 @@ s32 func_800143C4_14FC4(s16 arg0)
 	sp58.volume = D_80031F04_32B04[soundId];
 	sp58.unk0C = 0;
 	sp58.unk8 = 0;
-	sp58.unk0E = -1;
-	sp58.unk28 = D_8006AB18[0]->unk1C;
+	sp58.count = -1;
+	sp58.ticks = D_8006AB18[0]->unk1C;
 	sp58.unk22 = 0x40;
 	sp58.unk0F = -1;
 	return func_800121B4_12DB4(sp58, &D_8006AA80, &D_8006AA84);
@@ -1593,7 +1593,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	{
 		if (arg0->speed < 0x14)
 		{
-			f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+			f32 dist = sqrtf(((((((f32)arg0->positionX) / 4) - D_80047954) * ((((f32)arg0->positionX) / 4) - D_80047954)) + (((((f32)arg0->positionY) / 4) - D_80047958) * ((((f32)arg0->positionY) / 4) - D_80047958))) + (((((f32)arg0->positionZ) / 4) - D_8004795C) * ((((f32)arg0->positionZ) / 4) - D_8004795C)));
 			s16 temp_v0 = arg0->speed;
 			s32 temp_v1;
 			if (temp_v0 >= 0)
@@ -1672,7 +1672,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		}
 		else
 		{
-			f32 spd = sqrtf((arg0->unk30 * arg0->unk30) + (arg0->unk38 * arg0->unk38));
+			f32 spd = sqrtf((arg0->incrementX * arg0->incrementX) + (arg0->incrementZ * arg0->incrementZ));
 			temp_f14 = (f32)(((f64)spd) / 60.0);
 			temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 			temp_f12 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].minPitch;
@@ -1691,7 +1691,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 		temp_f14 = 0.1f;
 	}
 	{
-		f32 dist = sqrtf(((((((f32)arg0->unk0) / 4) - D_80047954) * ((((f32)arg0->unk0) / 4) - D_80047954)) + (((((f32)arg0->unk2) / 4) - D_80047958) * ((((f32)arg0->unk2) / 4) - D_80047958))) + (((((f32)arg0->unk4) / 4) - D_8004795C) * ((((f32)arg0->unk4) / 4) - D_8004795C)));
+		f32 dist = sqrtf(((((((f32)arg0->positionX) / 4) - D_80047954) * ((((f32)arg0->positionX) / 4) - D_80047954)) + (((((f32)arg0->positionY) / 4) - D_80047958) * ((((f32)arg0->positionY) / 4) - D_80047958))) + (((((f32)arg0->positionZ) / 4) - D_8004795C) * ((((f32)arg0->positionZ) / 4) - D_8004795C)));
 		func_80014A3C_1563C((s32)(&vehicleTypes[arg0->typeIndex]), D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].soundId, dist, 0, temp_f14);
 	}
 }
@@ -1710,7 +1710,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		{
 			if (gameplayMode != GAMEPLAY_MODE_INSIDE)
 			{
-				func_800056D0_62D0(D_80052B34->unk0, D_80052B34->unk4);
+				func_800056D0_62D0(D_80052B34->positionX, D_80052B34->positionZ);
 			}
 			arg1 = 0x96;
 			if (((f64)D_80052B34->speed) < 26.0)
@@ -1843,7 +1843,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 									alSndpSetVol(sndPlayer, vol);
 								}
 							}
-							node->unk0E = 0xF;
+							node->count = 0xF;
 							return;
 						}
 						if (node->unk8 != 1)
@@ -1870,9 +1870,9 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 					sp6C.unk22 = (s8)pan_u32;
 					sp6C.unk24 = arg4;
 					sp6C.sourceObject = arg0;
-					sp6C.unk28 = D_8006AB18[0]->unk1C;
+					sp6C.ticks = D_8006AB18[0]->unk1C;
 					sp6C.unk0F = 0;
-					sp6C.unk0E = (arg0 != 0) ? (0xF) : (-1);
+					sp6C.count = (arg0 != 0) ? (0xF) : (-1);
 					sp6C.slot = -1;
 					sp6C.unk0C = 0;
 					func_800121B4_12DB4(sp6C, &D_8006AA80, &D_8006AA84);
@@ -1896,7 +1896,7 @@ void func_80015210_15E10(s16 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
 
 		sp50.soundId = arg0 & 0xFFFF;
 		sp50.volume = sp50.volume < 0x2FFF ? sp50.volume + 0x2FFF : 0x7FFF;
-		sp50.unk0E = -1;
+		sp50.count = -1;
 		sp50.unk22 = 0x40;
 		func_800121B4_12DB4(sp50, &D_8006AA80, &D_8006AA84);
 	}
@@ -1932,7 +1932,7 @@ void func_800153D8_15FD8(s16 arg0)
 		sp60.unk8 = 0;
 		sp60.volume = D_80031F04_32B04[arg0];
 		sp60.unk22 = 0x40;
-		sp60.unk0E = -1;
+		sp60.count = -1;
 		sp60.sourceObject = 0;
 		func_800121B4_12DB4(sp60, &D_8006AA80, &D_8006AA84);
 	}

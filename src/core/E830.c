@@ -198,14 +198,14 @@ void func_8000E4C4_F0C4(s32 arg0) {
 	D_80059CD0 = D_80059CDC->unk4;
 	D_80059CE0 = D_80059CDC->unk8;
 	D_80059CD8 = 0;
-	CopyFramebuffer((s32)&D_80267080, (s32)&D_803DA800);
+	CopyFramebuffer((s32)&D_80267080, (s32)&zBuffer);
 }
 
 s32 func_8000E52C_F12C(s32 arg0) {
 	return arg0 * arg0;
 }
 
-// AI - Builds 12x16 tiled textured background DL from D_803DA800, scrolling via D_80059CD0; returns 1 when done.
+// AI - Builds 12x16 tiled textured background DL from zBuffer, scrolling via D_80059CD0; returns 1 when done.
 // US func_8000E53C_F13C (src: GUESS, medium)
 // EU func_8000E56C_F16C
 s32 DrawFramebufferTransition(void) {
@@ -314,7 +314,7 @@ s32 DrawFramebufferTransition(void) {
 			temp_s2->v.tc[0] = (temp_s0->v.tc[0] = var_t3 << 6);
 			temp_s1->v.tc[1] = (temp_s2->v.tc[1] = 8 * (8 * temp_v1));
 			temp_s4->v.cn[0] = (temp_s4->v.cn[1] = (temp_s4->v.cn[2] = (temp_s4->v.cn[3] = 0xFF)));
-			sp74 = (u32) (&D_803DA800);
+			sp74 = (u32) (&zBuffer);
 			temp_s0->v.cn[0] = (temp_s0->v.cn[1] = (temp_s0->v.cn[2] = (temp_s0->v.cn[3] = 0xFF)));
 			temp_s0 = temp_s1;
 			temp_s1->v.cn[0] = (temp_s0->v.cn[1] = (temp_s0->v.cn[2] = (temp_s0->v.cn[3] = 0xFF)));

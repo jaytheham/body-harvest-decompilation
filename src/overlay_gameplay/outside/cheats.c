@@ -65,10 +65,10 @@ void CheatKillNearbyAliens(void)
 	{
 		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->flags & ALIEN_FLAG_DEAD)))
 		{
-			temp = alien->unk0 - D_80052B34->unk0;
+			temp = alien->positionX - D_80052B34->positionX;
 			if (((temp >= 0) ? (temp) : (-temp)) < 0xA00)
 			{
-				new_var = alien->unk4 - D_80052B34->unk4;
+				new_var = alien->positionZ - D_80052B34->positionZ;
 				temp = new_var;
 				adist = (temp >= 0) ? (temp) : (-temp);
 				if (adist < 0xA00)
@@ -93,38 +93,38 @@ void CheatCompleteLevel() {
 // US func_800732E0_82290 (src: GUESS, high)
 // EU func_80073310_82DF0
 void CheatGiveWeapons() {
-	func_801391DC_14818C(ITEM_MACHINE_GUN, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
+	AddInventoryItem(ITEM_MACHINE_GUN, 0x3E7); // a0 = itemId, a1 = quantity. 999 Machine gun all levels
 	if (currentLevel == LEVEL_GREECE) {
-		func_801391DC_14818C(7, 3); // 3 T. N. T.
-		func_801391DC_14818C(8, -0x8000); // unlimited Sunshield
-		func_801391DC_14818C(0xA, 0x64); // 100 Tri-Spinner
+		AddInventoryItem(7, 3); // 3 T. N. T.
+		AddInventoryItem(8, -0x8000); // unlimited Sunshield
+		AddInventoryItem(0xA, 0x64); // 100 Tri-Spinner
 		return;
 	}
 	if (currentLevel == LEVEL_JAVA) {
-		func_801391DC_14818C(3, 0x64); // 100 shotgun
-		func_801391DC_14818C(4, 0x32); // 50 rifle
-		func_801391DC_14818C(9, 0x14); // 20 grenades
-		func_801391DC_14818C(0xA, 0x64); // 100 Starburst
+		AddInventoryItem(3, 0x64); // 100 shotgun
+		AddInventoryItem(4, 0x32); // 50 rifle
+		AddInventoryItem(9, 0x14); // 20 grenades
+		AddInventoryItem(0xA, 0x64); // 100 Starburst
 		return;
 	}
 	if (currentLevel == LEVEL_AMERICA) {
-		func_801391DC_14818C(3, 0x64); // 100 shotgun
-		func_801391DC_14818C(4, 0x32); // 50 rifle
-		func_801391DC_14818C(0xA, 0x64); // 100 Lightning Gun
+		AddInventoryItem(3, 0x64); // 100 shotgun
+		AddInventoryItem(4, 0x32); // 50 rifle
+		AddInventoryItem(0xA, 0x64); // 100 Lightning Gun
 		return;
 	}
 	if (currentLevel == LEVEL_SIBERIA) {
-		func_801391DC_14818C(3, 0x64); // 100 shotgun
-		func_801391DC_14818C(4, 0x32); // 50 rifle
-		func_801391DC_14818C(6, 0x19); // 25 rockets
-		func_801391DC_14818C(0xA, 0x64); // 100 Disruptor
+		AddInventoryItem(3, 0x64); // 100 shotgun
+		AddInventoryItem(4, 0x32); // 50 rifle
+		AddInventoryItem(6, 0x19); // 25 rockets
+		AddInventoryItem(0xA, 0x64); // 100 Disruptor
 		return;
 	}
 	// else Comet
-	func_801391DC_14818C(3, 0x64); // 100 shotgun
-	func_801391DC_14818C(4, 0x32); // 50 rifle
-	func_801391DC_14818C(6, 0x19); // 25 rockets
-	func_801391DC_14818C(7, 3); // 3 TNT
+	AddInventoryItem(3, 0x64); // 100 shotgun
+	AddInventoryItem(4, 0x32); // 50 rifle
+	AddInventoryItem(6, 0x19); // 25 rockets
+	AddInventoryItem(7, 3); // 3 TNT
 }
 
 // Cheat Durable - Restore current vehicle health and fuel, and ???
@@ -138,8 +138,8 @@ void CheatRestorePlayerVehicle() {
 
 // doWanderingCheatEffect
 void func_800734AC_8245C() {
-	s32 var_v0 = D_80052B34->unk0;
-	s32 var_v1 = D_80052B34->unk4;
+	s32 var_v0 = D_80052B34->positionX;
+	s32 var_v1 = D_80052B34->positionZ;
 
 	D_801591AC = 5;
 	var_v0 += currentControllerStates[0].stick_x * 4;
@@ -163,10 +163,10 @@ void func_800734AC_8245C() {
 	func_800FB484_10A434(D_80052B34, (f32) var_v1);
 	D_80052B34->unk6 = -0x4000;
 	D_80052B34->unk22 = 0;
-	D_80052B34->unk30 = 0.0f;
-	D_80052B34->unk34 = 0.0f;
-	D_80052B34->unk38 = 0.0f;
-	D_80052B34->unkE = -0x4000;
+	D_80052B34->incrementX = 0.0f;
+	D_80052B34->incrementY = 0.0f;
+	D_80052B34->incrementZ = 0.0f;
+	D_80052B34->direction = -0x4000;
 	func_800FB430_10A3E0(D_80052B34, 0.0f);
 	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {
@@ -202,10 +202,10 @@ void CheatUnfreezeAliens() {
 // US func_8007368C_8263C (src: GUESS, high)
 // EU func_800736BC_8319C
 void CheatSpawnAlphaWeaponPowerUps(void) {
-	func_800A8A68_B7A18((s16) (D_80052B34->unk0 + 0x64), (s16) (D_80052B34->unk2 - 0xFA), D_80052B34->unk4, 0x15); // 20 fragcannon
-	func_800A8A68_B7A18((s16) (D_80052B34->unk0 + 0x64), (s16) (D_80052B34->unk2 + 0xFA), D_80052B34->unk4, 0x17); // 3 resonators
-	func_800A8A68_B7A18((s16) (D_80052B34->unk0 - 0xC8), (s16) (D_80052B34->unk2 - 0xC8), D_80052B34->unk4, 0x18); // 5 plasma bombs
-	func_800A8A68_B7A18((s16) (D_80052B34->unk0 - 0xC8), (s16) (D_80052B34->unk2 + 0xC8), D_80052B34->unk4, 0x19); // 30 laser missiles
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX + 0x64), (s16) (D_80052B34->positionY - 0xFA), D_80052B34->positionZ, 0x15); // 20 fragcannon
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX + 0x64), (s16) (D_80052B34->positionY + 0xFA), D_80052B34->positionZ, 0x17); // 3 resonators
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX - 0xC8), (s16) (D_80052B34->positionY - 0xC8), D_80052B34->positionZ, 0x18); // 5 plasma bombs
+	func_800A8A68_B7A18((s16) (D_80052B34->positionX - 0xC8), (s16) (D_80052B34->positionY + 0xC8), D_80052B34->positionZ, 0x19); // 30 laser missiles
 }
 
 // Cheat Snuffle - Increase weapon power?
@@ -219,7 +219,7 @@ void CheatToggleAlternateWeapons() {
 // US func_80073794_82744 (src: GUESS, high)
 // EU func_800737C4_832A4
 void CheatUnlockAllLevels() {
-	D_80047FA0 = 5;
+	levelsCompleted = 5;
 }
 
 // Cheat Surreal - Buildings change size
@@ -234,10 +234,10 @@ void CheatToggleWobblingBuildings() {
 // EU func_800737EC_832CC
 void CheatToggleShield(void) {
 	if (!(D_80052B34->flags & VEHICLE_FLAG_SHIELDED)) {
-		func_800E5CF4_F4CA4(2, (u8)D_80149440);
+		AddShield(2, (u8)D_80149440);
 		return;
 	}
-	func_800E5E3C_F4DEC(2, (u8)D_80149440);
+	DeleteShieldEntry(2, (u8)D_80149440);
 }
 
 // Cheat Bleed - Deal 0x7FFF damage to player vehicle
@@ -262,7 +262,7 @@ void CheatTurnHarvestersIntoMutants(void) {
 		if (alien->typeIndex == ALIEN_TYPE_HARVESTER) {
 			alien->unk24 = 6;
 			func_80087AAC_96A5C(index);
-			QueueMutantSpawn(alien->unk0, alien->unk4);
+			QueueMutantSpawn(alien->positionX, alien->positionZ);
 			alien->unk26 = 4;
 		}
 	}
@@ -281,7 +281,7 @@ void CheatToggleBlackAdamModel() {
 void CheatCollectAlienArtifacts() {
 	s32 temp_v0;
 
-	temp_v0 = (s16) D_80048026 >> ((currentLevel * 3) - 3);
+	temp_v0 = (s16) alienArtefacts >> ((currentLevel * 3) - 3);
 	if (!(temp_v0 & 1)) {
 		D_8004DC5E += 1;
 	}
@@ -291,7 +291,7 @@ void CheatCollectAlienArtifacts() {
 	if (!(temp_v0 & 4)) {
 		D_8004DC5E += 1;
 	}
-	D_80048026 |= 7 << ((currentLevel * 3) - 3);
+	alienArtefacts |= 7 << ((currentLevel * 3) - 3);
 }
 
 // Cheat Dwarf - Make Adam really short

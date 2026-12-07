@@ -3,7 +3,7 @@
 
 /* Functions defined in 1416E0.c. */
 s16 func_80132730_1416E0(s32 arg0, s32 arg1);
-void func_80132740_1416F0(CameraState *arg0);
+void InitGameCamera(CameraState *arg0);
 void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1);
 void SetupCameraMatrices(CameraState *arg0);
 void func_80133260_142210(CameraState *arg0);

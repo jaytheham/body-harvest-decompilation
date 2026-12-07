@@ -55,7 +55,7 @@ extern u16 D_8006C566;
 extern u16 D_8006C568;
 extern u16 D_8006C56A;
 extern u8 D_8006C56C;
-extern s32 D_8006C570;
+extern s32 keyNumber;
 extern u8 D_801FE810[];
 extern u8 D_80265A80[];
 extern u8 D_80266E80[];

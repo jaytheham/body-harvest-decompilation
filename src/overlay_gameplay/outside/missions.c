@@ -62,8 +62,8 @@ void func_80073DC0_82D70(s32 arg0) {
 				} else {
 					func_80007728_8328(&waveEntry->opcode, &sp5C, &sp5A);
 					alienIdx = func_8007956C_8851C(((u8 (*)[2])D_8004D160)[entry->args[0]][0]);
-					alienInstances[alienIdx].unk0 = sp5C - 0x104;
-					alienInstances[alienIdx].unk4 = sp5A;
+					alienInstances[alienIdx].positionX = sp5C - 0x104;
+					alienInstances[alienIdx].positionZ = sp5A;
 					((u8 (*)[2])D_8004D160)[entry->args[0]][1] = alienIdx;
 				}
 				break;
@@ -77,7 +77,7 @@ void func_80073DC0_82D70(s32 arg0) {
 				rand = func_800038E0_44E0();
 				r1 = func_800038E0_44E0();
 
-				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)D_80052B34->unk0 + (D_8003140C * 500.0f))) - 511.0f), D_80052B34->unk2 + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)D_80052B34->unk4 + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
+				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)D_80052B34->positionX + (D_8003140C * 500.0f))) - 511.0f), D_80052B34->positionY + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)D_80052B34->positionZ + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
 				break;
 			}
 
@@ -86,30 +86,30 @@ void func_80073DC0_82D70(s32 arg0) {
 				if ((cmd >= 0xA5) && (cmd < 0xAC)) {
 					variant = cmd - 0xA3;
 					if (variant == 3) {
-						func_801391DC_14818C(variant, 10);
+						AddInventoryItem(variant, 10);
 						break;
 					}
 					if (variant == 4) {
-						func_801391DC_14818C(variant, 10);
+						AddInventoryItem(variant, 10);
 						break;
 					}
 					if (variant == 5) {
-						func_801391DC_14818C(variant, 100);
+						AddInventoryItem(variant, 100);
 						break;
 					}
 					if (variant == 6) {
-						func_801391DC_14818C(variant, 5);
+						AddInventoryItem(variant, 5);
 						break;
 					}
 					if (variant == 7) {
-						func_801391DC_14818C(variant, 3);
+						AddInventoryItem(variant, 3);
 						break;
 					}
 					if (variant == 9) {
-						func_801391DC_14818C(variant, 8);
+						AddInventoryItem(variant, 8);
 						break;
 					}
-					func_801391DC_14818C(variant, -0x8000);
+					AddInventoryItem(variant, -0x8000);
 					break;
 				}
 
@@ -122,7 +122,7 @@ void func_80073DC0_82D70(s32 arg0) {
 			}
 
 			case 7:
-				func_802D4CD0_18D7E0((entry->args[0] - (currentLevel * 20)) + 0x14, 0);
+				RunLevelMissionFunction((entry->args[0] - (currentLevel * 20)) + 0x14, 0);
 				break;
 
 			case 9:
@@ -178,7 +178,7 @@ void func_80074204_831B4(void)
 		D_801494C0[i].unk1 = a1;
 		D_801494C0[i].unk2 = 0;
 		D_801494C0[i].unk3 = 0;
-		D_801494C0[i].unk4 = a1;
+		D_801494C0[i].dialogueIndex = a1;
 	}
 	i = 16;
 	while (i--)
@@ -333,7 +333,8 @@ void ParseMissionCommand(void) {
 }
 
 // AI - Write terminator command (0xA9) to command buffer
-void func_800746F8_836A8(void) {
+// US func_800746F8_836A8 (src: GUESS, medium)
+void WriteMissionTerminator(void) {
 	u8 *temp_a1;
 
 	temp_a1 = &D_801497C8[D_80149B30].opcode;
@@ -554,7 +555,7 @@ void ParseMissionConditions(void) {
 		currentMissionEntry->unk1 = D_80149B48;
 		currentMissionEntry->unk2 = D_80149B2C;
 		currentMissionEntry->unk3 = 0;
-		currentMissionEntry->unk4 = 0xFF;
+		currentMissionEntry->dialogueIndex = 0xFF;
 
 		cmd = PeekMissionByte();
 		switch (cmd) {
@@ -596,7 +597,7 @@ void func_80075148_840F8(void)
 		{
 			if ((entry->unk1 == matchId) && (entry->unk0 == 1))
 			{
-				entry->unk4 = (u8)D_80149B30;
+				entry->dialogueIndex = (u8)D_80149B30;
 			}
 			entry--;
 		} while (count--);
@@ -606,7 +607,7 @@ void func_80075148_840F8(void)
 		ParseMissionCommand();
 	}
 
-	func_800746F8_836A8();
+	WriteMissionTerminator();
 }
 
 // AI - Link failure conditions to command sequences
@@ -622,7 +623,7 @@ void func_80075210_841C0(void)
 		{
 			if ((entry->unk1 == matchId) && (entry->unk0 == 2))
 			{
-				entry->unk4 = (u8)D_80149B30;
+				entry->dialogueIndex = (u8)D_80149B30;
 			}
 			entry--;
 		} while (count--);
@@ -632,7 +633,7 @@ void func_80075210_841C0(void)
 		ParseMissionCommand();
 	}
 
-	func_800746F8_836A8();
+	WriteMissionTerminator();
 }
 
 // AI - Link special conditions to command sequences
@@ -648,7 +649,7 @@ void func_800752D8_84288(void)
 		{
 			if ((entry->unk1 == matchId) && (entry->unk0 == 3))
 			{
-				entry->unk4 = (u8)D_80149B30;
+				entry->dialogueIndex = (u8)D_80149B30;
 			}
 			entry--;
 		} while (count--);
@@ -658,7 +659,7 @@ void func_800752D8_84288(void)
 		ParseMissionCommand();
 	}
 
-	func_800746F8_836A8();
+	WriteMissionTerminator();
 }
 
 // AI - Read dialogue condition entries from stream
@@ -694,12 +695,12 @@ void ParseDialogueConditions(void)
 					ReadMissionByte();
 					ReadMissionByte();
 					ReadMissionByte();
-					currentMissionEntry->unk5 = (u8)func_8007452C_834DC();
+					currentMissionEntry->delaySeconds = (u8)func_8007452C_834DC();
 					ReadMissionByte();
 				}
 				else
 				{
-					currentMissionEntry->unk5 = 3;
+					currentMissionEntry->delaySeconds = 3;
 				}
 				ParseGameConditions();
 				if ((currentMissionEntry->unk1 < 0x46) || (currentMissionEntry->unk1 >= 0x48))
@@ -718,7 +719,7 @@ void ParseDialogueConditions(void)
 			}
 			ReadMissionByte();
 			ReadMissionByte();
-			currentMissionEntry->unk4 = (u8)(func_8007452C_834DC() - 1);
+			currentMissionEntry->dialogueIndex = (u8)(func_8007452C_834DC() - 1);
 		} while (PeekMissionByte() == 0xB7);
 	}
 }
@@ -776,7 +777,7 @@ void func_8007562C_845DC(void)
 void ParseMissionFile(void) {
 	u8 *missionStart;
 
-	D_801494B8 = &D_80224680;
+	D_801494B8 = &missions;
 	missionStart = D_801494B8;
 
 	func_80074204_831B4();
@@ -868,15 +869,15 @@ void ParseMissionFile(void) {
 doneParsing:
 	switch (currentLevel) {
 		case LEVEL_GREECE:
-			func_802D4CD0_18D7E0(0x12, 0);
+			RunLevelMissionFunction(0x12, 0);
 			break;
 		case LEVEL_JAVA:
-			func_802D4CD0_18D7E0(0x13, 0);
+			RunLevelMissionFunction(0x13, 0);
 			break;
 		case LEVEL_AMERICA:
 		case LEVEL_SIBERIA:
 		case LEVEL_COMET:
-			func_802D4CD0_18D7E0(0, 0);
+			RunLevelMissionFunction(0, 0);
 			break;
 	}
 }
@@ -889,14 +890,14 @@ void func_80075AA4_84A54(void) {
 	MissionCondEntry *cond;
 
 	if (D_8004771E == 10) {
-		func_802D4CD0_18D7E0(D_8004771C, 0);
+		RunLevelMissionFunction(D_8004771C, 0);
 		D_8004771E = 9;
 	}
 
 	switch (currentLevel) {
 	case LEVEL_GREECE:
 		if ((func_8000726C_7E6C(0x15) != 0) && (func_801393A0_148350(8) == 0)) {
-			func_801391DC_14818C(8, -0x8000);
+			AddInventoryItem(8, -0x8000);
 		}
 		break;
 	case LEVEL_JAVA:
@@ -971,7 +972,7 @@ void func_80075AA4_84A54(void) {
 
 										__dummy();
 										func_800078CC_84CC(currentMissionEntry->unk1, &D_8004D150);
-										func_80073DC0_82D70(currentMissionEntry->unk4);
+										func_80073DC0_82D70(currentMissionEntry->dialogueIndex);
 										break;
 									case 2:
 										func_8007643C_853EC(currentMissionEntry->unk1);
@@ -1013,7 +1014,7 @@ void func_80075E50_84E00(void)
 	u8 val;
 	u32 bitmask[8];
 
-	stream = &D_80224680;
+	stream = &missions;
 	cmd = D_801497C8;
 	count = D_80149B30;
 	has83After82 = 0;
@@ -1025,7 +1026,7 @@ void func_80075E50_84E00(void)
 			vehicleId = cmd->args[0];
 			if (vehicleInstances[vehicleId].fuel == 1)
 			{
-				func_800E5CF4_F4CA4(2, vehicleId);
+				AddShield(2, vehicleId);
 			}
 			else
 			{
@@ -1066,7 +1067,7 @@ void func_80075E50_84E00(void)
 	{
 		D_8014D1B8[count] &= bitmask[count];
 	}
-	stream = &D_80224680;
+	stream = &missions;
 	count = 0x800;
 	while (count--)
 	{
@@ -1249,7 +1250,7 @@ s32 func_8007643C_853EC(s32 arg0)
 			func_8001A598_1B198(D_80149B60[arg0][1]);
 			break;
 		}
-		func_80073DC0_82D70(foundEntry->unk4);
+		func_80073DC0_82D70(foundEntry->dialogueIndex);
 	}
 
 	func_800078E4_84E4(arg0, &D_8004D150);
@@ -1296,7 +1297,7 @@ s32 func_800765C4_85574(s32 arg0)
 			func_8001A598_1B198(D_80149B60[arg0][2]);
 			break;
 		}
-		func_80073DC0_82D70(foundEntry->unk4);
+		func_80073DC0_82D70(foundEntry->dialogueIndex);
 	}
 
 	func_800078E4_84E4(arg0, &D_8004D150);
@@ -1327,7 +1328,7 @@ void func_8007679C_8574C(s16 arg0) {
 	i = 0x80;
 	while (i--) {
 		if (entry->unk1 == arg0 && entry->unk0 == 1) {
-			func_80073DC0_82D70(entry->unk4);
+			func_80073DC0_82D70(entry->dialogueIndex);
 			break;
 		}
 		entry++;

@@ -266,9 +266,9 @@ Unk800522C0 *func_801164C4_125474(s16 arg0, s16 arg1) {
 
 	i = 0x20;
 	while (i--) {
-		if (D_800522C0[i].unk13 != 0 && D_800522C0[i].unkC == buildingInstances[arg0].buildingType) {
+		if (doors[i].unk13 != 0 && doors[i].unkC == buildingInstances[arg0].buildingType) {
 			if (arg1-- == 0) {
-				return &D_800522C0[i];
+				return &doors[i];
 			}
 		}
 	}
@@ -394,7 +394,7 @@ s32 func_801168E8_125898(s16 arg0, s16 arg1) {
 	count = 0;
 	i = 0x20;
 	while (i--) {
-		if (arg0 == D_800522C0[i].unkC) {
+		if (arg0 == doors[i].unkC) {
 			if (arg1 == count) {
 				return 1;
 			}
@@ -405,7 +405,7 @@ s32 func_801168E8_125898(s16 arg0, s16 arg1) {
 }
 
 // guess_initBuildingsDoors
-// AI - Initializes buildingTypes, buildingInstances, D_800522C0 and D_80052A7C via func_80116784_125734.
+// AI - Initializes buildingTypes, buildingInstances, doors and D_80052A7C via func_80116784_125734.
 /* ====================== .bss ====================== */
 
 s32 D_8015EB80;
@@ -434,15 +434,15 @@ void func_8011694C_1258FC(void) {
 	type = buildingTypes;
 	count = 0x20;
 	while (count--) {
-		if (D_800522C0[count].unk13 != 0) {
+		if (doors[count].unk13 != 0) {
 			scanValue = 0x1F;
 			do {
-				if (!((u32)type[scanValue].model != (u32)D_800522C0[count].unkC)) {
-					D_800522C0[count].unkC = scanValue;
+				if (!((u32)type[scanValue].model != (u32)doors[count].unkC)) {
+					doors[count].unkC = scanValue;
 				}
 			} while (scanValue--);
 		} else {
-			D_800522C0[count].unkC = 0x3E8;
+			doors[count].unkC = 0x3E8;
 		}
 	}
 
@@ -454,12 +454,12 @@ void func_8011694C_1258FC(void) {
 
 	count = 0x6E;
 	while (count--) {
-		if (((UnkBuildDoorMap *)D_80052560)[count].unkA != ((UnkBuildDoorMap *)D_80052560)[count].unk8) {
+		if (((UnkBuildDoorMap *)bcPoints)[count].unkA != ((UnkBuildDoorMap *)bcPoints)[count].unk8) {
 			scanValue = 0x1F;
 			do {
 				type = &buildingTypes[scanValue];
-				if (!(((UnkBuildDoorMap *)D_80052560)[count].unk0 != (s32)type->model)) {
-					((UnkBuildDoorMap *)D_80052560)[count].unk0 = scanValue;
+				if (!(((UnkBuildDoorMap *)bcPoints)[count].unk0 != (s32)type->model)) {
+					((UnkBuildDoorMap *)bcPoints)[count].unk0 = scanValue;
 					type->unk1A[3]++;
 					if (type->unk1A[2] == 0xFF) {
 						type->unk1A[2] = count;
@@ -467,7 +467,7 @@ void func_8011694C_1258FC(void) {
 				}
 			} while (scanValue--);
 		} else {
-			((UnkBuildDoorMap *)D_80052560)[count].unk0 = 0x3E8;
+			((UnkBuildDoorMap *)bcPoints)[count].unk0 = 0x3E8;
 		}
 	}
 
@@ -866,10 +866,10 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 			continue;
 		}
 		radius = alienTypes[cornerZ1].unkC;
-		if (alienInstances[alienId].unk0 < maxX + radius &&
-			minX - radius < alienInstances[alienId].unk0 &&
-			alienInstances[alienId].unk4 < maxZ + radius &&
-			minZ - radius < alienInstances[alienId].unk4 &&
+		if (alienInstances[alienId].positionX < maxX + radius &&
+			minX - radius < alienInstances[alienId].positionX &&
+			alienInstances[alienId].positionZ < maxZ + radius &&
+			minZ - radius < alienInstances[alienId].positionZ &&
 			!(alienInstances[alienId].flags & ALIEN_FLAG_DEAD)) {
 			RemoveAlien(alienId);
 		}
@@ -940,10 +940,10 @@ void func_80117F34_126EE4(void) {
 	}
 
 	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
-	D_80052B34->unkE = D_80052B34->unk6 = -0x4000 - sp40;
-	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->unkE) / 32768.0) * (f64)sp3A) + (f64)sp46));
+	D_80052B34->direction = D_80052B34->unk6 = -0x4000 - sp40;
+	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
 	func_800FB468_10A418(D_80052B34, (f32)sp44);
-	func_800FB484_10A434(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->unkE) / 32768.0) * (f64)sp3A) + (f64)sp42));
+	func_800FB484_10A434(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
 
 	if (D_80052544 == 0) {
 		sp38 = func_801176B0_126660();
@@ -1201,7 +1201,7 @@ void func_80118774_127724(void) {
 	firstIndex = func_80117508_1264B8(searchZ < -0x8000 ? -0x8000 : searchZ);
 	building = &buildingInstances[firstIndex];
 	specialBuildingSeen = 0;
-	firstBuilding = func_80115F20_124ED0(D_80052B34->unk0, D_80052B34->unk4, &neighborA, &neighborB);
+	firstBuilding = func_80115F20_124ED0(D_80052B34->positionX, D_80052B34->positionZ, &neighborA, &neighborB);
 	queueCount = 0;
 
 	if ((currentLevel == LEVEL_JAVA) && (D_80159320 & 0x800000)) {
@@ -1355,8 +1355,8 @@ renderBuilding:
 				}
 
 				doorIndex = -1;
-				for (i = ARRAY_COUNT(D_800522C0); i--;) {
-					doorRef = &D_800522C0[i];
+				for (i = ARRAY_COUNT(doors); i--;) {
+					doorRef = &doors[i];
 					prop = &D_80148390_157340[doorRef->propIndex];
 					if (doorRef->unkC != building->buildingType) {
 						continue;
@@ -1578,9 +1578,9 @@ renderBuilding:
 				gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
 				for (i = 0x6E; i--;) {
-					if (D_80052560[i].unk0 == building->buildingType) {
-						D_80159DC8 = D_80052560[i].unk4;
-						D_80159DCC = D_80052560[i].unk6;
+					if (bcPoints[i].unk0 == building->buildingType) {
+						D_80159DC8 = bcPoints[i].unk4;
+						D_80159DCC = bcPoints[i].unk6;
 					}
 				}
 			}
@@ -1708,8 +1708,8 @@ void func_8011A2A0_129250(void) {
 	s32 oldTimer;
 	s8 phaseLength;
 
-	if ((D_80052B34->unk0 >= 0x5701) && (D_80052B34->unk0 < 0x6000)) {
-		if ((D_80052B34->unk4 >= 0x5001) && (D_80052B34->unk4 < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
+	if ((D_80052B34->positionX >= 0x5701) && (D_80052B34->positionX < 0x6000)) {
+		if ((D_80052B34->positionZ >= 0x5001) && (D_80052B34->positionZ < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
 			index = func_8011D260_12C210(0x5B, 0x5C);
 			if (index != -1) {
 				building = &buildingInstances[index];
@@ -1728,8 +1728,8 @@ void func_8011A2A0_129250(void) {
 					func_800FB468_10A418(&vehicleInstances[vehicleId], building->yCoord + 0x1A8);
 					func_800FB484_10A434(&vehicleInstances[vehicleId], building->zCoord - 0x1D3);
 					oldTimer = (s8)D_80140A90_14FA40[timerIndex - 115];
-					vehicleInstances[vehicleId].unkE = -0x4000;
-					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].unkE;
+					vehicleInstances[vehicleId].direction = -0x4000;
+					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].direction;
 					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].flags |= 0x8000;
 					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
@@ -1744,8 +1744,8 @@ void func_8011A2A0_129250(void) {
 						phaseLength = D_8015EB88[index];
 						if ((u32)D_80052A8C % phaseLength < (phaseLength >> 1)) {
 							randomX = func_800038E0_44E0();
-							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + D_80052B34->unk0 + (randomX & 0x7F)) - 0x3F;
-							targetZ = D_80052B34->unk4;
+							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + D_80052B34->positionX + (randomX & 0x7F)) - 0x3F;
+							targetZ = D_80052B34->positionZ;
 							if (targetZ < 0x51A4) {
 								targetZ = 0x51A4;
 							}
@@ -1767,9 +1767,9 @@ void func_8011A2A0_129250(void) {
 // building instance updater
 // Keep the X delta live in the optimizer until it assigns registers.
 #define BUILDING_SOUND_DISTANCE_SQ(x, z) \
-	((s32)((u32)((D_80052B34->unk0 - (x)) * (D_80052B34->unk0 - (x))) + \
-		   (u32)((D_80052B34->unk4 - (z)) * (D_80052B34->unk4 - (z))) + \
-		   ((u32)(D_80052B34->unk0 - (x)) * 0U)))
+	((s32)((u32)((D_80052B34->positionX - (x)) * (D_80052B34->positionX - (x))) + \
+		   (u32)((D_80052B34->positionZ - (z)) * (D_80052B34->positionZ - (z))) + \
+		   ((u32)(D_80052B34->positionX - (x)) * 0U)))
 
 void func_8011A604_1295B4(void) {
 	s32 randomZ;
@@ -1824,7 +1824,7 @@ void func_8011A604_1295B4(void) {
 	// logic for triggering Atlantis raising?
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C((u64) 0x1A) != 0) && (func_8000726C_7E6C((u64) 0x19) != 0) &&
 		(func_8000726C_7E6C((u64) 0x17) == 0)) {
-		func_802D4CD0_18D7E0(0x16, 0); // send case 0x16 to mission/cutscene dispatcher - Atlantis raising cutscene
+		RunLevelMissionFunction(0x16, 0); // send case 0x16 to mission/cutscene dispatcher - Atlantis raising cutscene
 		func_800072CC_7ECC((u64) 0x17);
 	}
 
@@ -2846,7 +2846,8 @@ void func_8011D438_12C3E8(u8 arg0, s32 arg1) {
 	}
 }
 
-void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
+// US func_8011D4FC_12C4AC (src: GUESS, high)
+void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	Gfx *gfx;
 	BuildingType *type;
 	s32 value;
@@ -2899,16 +2900,16 @@ void func_8011D4FC_12C4AC(u8 arg0, u16 *arg1) {
 
 	if (value & 0x80) {
 		if ((s32) type->model == (s32) D_5002D40) {
-			gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) D_5002D40, 2));
+			gSPDisplayList(displayListCursor++, StripModelToBones((s32) D_5002D40, 2));
 		} else if (type->damagedModel != 0) {
-			gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) type->damagedModel, 2));
+			gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->damagedModel, 2));
 		} else {
-			gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) type->model, 2));
+			gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->model, 2));
 		}
 	} else if ((s32) type->model == (s32) D_5002D40) {
-		gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) D_5002D40, 2));
+		gSPDisplayList(displayListCursor++, StripModelToBones((s32) D_5002D40, 2));
 	} else {
-		gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32) type->model, 2));
+		gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->model, 2));
 	}
 
 	value = D_8015EA28 - value;
@@ -2984,7 +2985,7 @@ void func_8011DBA0_12CB50(void) {
 		} while (index != startIndex);
 
 		D_8015EB68 = index;
-		func_8011D4FC_12C4AC((u8)D_8015EB6E, maps[D_8015EB68 << 6]);
+		GenerateBuildingHeightmap((u8)D_8015EB6E, maps[D_8015EB68 << 6]);
 
 		pendingPtr = &D_8015EB70[0];
 		while (pendingPtr++ < &D_8015EB70[7]) {
@@ -3388,7 +3389,7 @@ void func_8011EFBC_12DF6C(void *arg0, s16 arg1) {
 		}
 
 		if (func_8000726C_7E6C(0x12) == 0) {
-			func_801371B8_146168(0, 0x177, D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0.83333f);
+			func_801371B8_146168(0, 0x177, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 0.83333f);
 		}
 
 		func_800072CC_7ECC(0x12);
@@ -3469,7 +3470,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 		}
 
 		if (func_8000726C_7E6C(0x14) != 0) {
-			if ((D_8015EA52 != 0) || ((distanceX = func_800F9C40_108BF0(D_80052B34->unk0 - arg0->xCoord), (u32)(func_800F9C40_108BF0(D_80052B34->unk4 - arg0->zCoord) + distanceX) < 0x258U))) {
+			if ((D_8015EA52 != 0) || ((distanceX = func_800F9C40_108BF0(D_80052B34->positionX - arg0->xCoord), (u32)(func_800F9C40_108BF0(D_80052B34->positionZ - arg0->zCoord) + distanceX) < 0x258U))) {
 				if ((s32)arg0->unkD < 0x78) {
 					arg0->unkD = (u8)(arg0->unkD + 4);
 					gateVelocity = 0x40000;
@@ -3722,9 +3723,9 @@ void func_801206B0_12F660(void) {
 		D_8015EA34 = D_8015EA38;
 		D_8015EA38 = playerVehicle->unk54;
 
-		idx = playerVehicle->unk0 >> 8;
+		idx = playerVehicle->positionX >> 8;
 		xCell = (s8)(idx & 0xFF);
-		zCell = playerVehicle->unk4 >> 8;
+		zCell = playerVehicle->positionZ >> 8;
 
 		do {
 			zCell++;
@@ -3732,7 +3733,7 @@ void func_801206B0_12F660(void) {
 			instA = &buildingInstances[idx];
 		} while (idx == -1 || buildingTypes[instA->buildingType].model != D_A01F868);
 
-		zCell = playerVehicle->unk4 >> 8;
+		zCell = playerVehicle->positionZ >> 8;
 		do {
 			zCell--;
 			idx = func_8011D260_12C210(xCell, zCell);
@@ -3774,9 +3775,9 @@ void func_801206B0_12F660(void) {
 		vertexCursor[2].v.cn[2] = 0;
 		vertexCursor[2].v.cn[3] = 0xFF;
 
-		vertexCursor[3].v.ob[0] = playerVehicle->unk0 + 0xF;
-		vertexCursor[3].v.ob[1] = playerVehicle->unk2 + 0x190;
-		vertexCursor[3].v.ob[2] = playerVehicle->unk4;
+		vertexCursor[3].v.ob[0] = playerVehicle->positionX + 0xF;
+		vertexCursor[3].v.ob[1] = playerVehicle->positionY + 0x190;
+		vertexCursor[3].v.ob[2] = playerVehicle->positionZ;
 		vertexCursor[3].v.flag = 0;
 		vertexCursor[3].v.tc[0] = 0;
 		vertexCursor[3].v.tc[1] = 0;
@@ -4203,11 +4204,11 @@ void func_80122244_1311F4(BuildingInstance *arg0) {
 	if ((D_80052A8C % 35U) == 0) {
 		position.x = arg0->xCoord;
 		position.z = arg0->zCoord;
-		func_800B99A8_C8958(&position, 30, 500, 255, &color.r, 80, 10, 0);
+		CreateLandRingEffect(&position, 30, 500, 255, &color.r, 80, 10, 0);
 	}
 
 	if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
-		func_800D16BC_E066C(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
+		CreateLightningEffect(arg0->xCoord, arg0->yCoord + 0x14E, arg0->zCoord, arg0->xCoord, arg0->yCoord + 0x7D0, arg0->zCoord, 1);
 	}
 }
 

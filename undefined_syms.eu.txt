@@ -40,30 +40,30 @@ vehicleTypes = eu_D_80257A30; /* 0x80257A30, gameplay_buffers BSS */
 /* core/loader (shared C): NA-named externs at their EU addresses, derived the same way. */
 D_801F1210 = eu_D_801F1240; /* 0x801F1240, gameplay_buffers BSS */
 D_801FEA10 = eu_D_801FEA40; /* 0x801FEA40, gameplay_buffers BSS */
-D_801FEA30 = eu_D_801FEA60; /* 0x801FEA60, gameplay_buffers BSS */
-D_8021EA30 = eu_D_8021EA60; /* 0x8021EA60, gameplay_buffers BSS */
-D_8021FA30 = eu_D_8021FA60; /* 0x8021FA60, gameplay_buffers BSS */
-D_80221A30 = eu_D_80221A60; /* 0x80221A60, gameplay_buffers BSS */
-D_80222A30 = eu_D_80222A60; /* 0x80222A60, gameplay_buffers BSS */
+postData = eu_D_801FEA60; /* 0x801FEA60, gameplay_buffers BSS */
+texBlockMap = eu_D_8021EA60; /* 0x8021EA60, gameplay_buffers BSS */
+treeStructs = eu_D_8021FA60; /* 0x8021FA60, gameplay_buffers BSS */
+trees = eu_D_80221A60; /* 0x80221A60, gameplay_buffers BSS */
+treeGfx = eu_D_80222A60; /* 0x80222A60, gameplay_buffers BSS */
 waterLevel = eu_D_80222AA0; /* 0x80222AA0, gameplay_buffers BSS */ /* (US D_80222A70) */
 triggers = eu_D_80222AA8; /* 0x80222AA8, gameplay_buffers BSS */ /* (US D_80222A78) */
-D_80223778 = eu_D_802237A8; /* 0x802237A8, gameplay_buffers BSS */
+nextTrigger = eu_D_802237A8; /* 0x802237A8, gameplay_buffers BSS */
 alienWaves = eu_D_802237B0; /* 0x802237B0, gameplay_buffers BSS */ /* (US D_80223780) */
-D_80224680 = eu_D_802246B0; /* 0x802246B0, gameplay_buffers BSS */
-D_80224E80 = eu_D_80224EB0; /* 0x80224EB0, gameplay_buffers BSS */
-D_80254E80 = eu_D_80254EB0; /* 0x80254EB0, gameplay_buffers BSS */
-D_80258330 = eu_D_80258360; /* 0x80258360, gameplay_buffers BSS */
-D_80258390 = eu_D_802583C0; /* 0x802583C0, gameplay_buffers BSS */
-D_80258F90 = eu_D_80258FC0; /* 0x80258FC0, gameplay_buffers BSS */
-D_80259490 = eu_D_802594C0; /* 0x802594C0, gameplay_buffers BSS */
+missions = eu_D_802246B0; /* 0x802246B0, gameplay_buffers BSS */
+terrainTextures = eu_D_80224EB0; /* 0x80224EB0, gameplay_buffers BSS */
+terrainCMAP = eu_D_80254EB0; /* 0x80254EB0, gameplay_buffers BSS */
+signposts = eu_D_80258360; /* 0x80258360, gameplay_buffers BSS */
+signStrings = eu_D_802583C0; /* 0x802583C0, gameplay_buffers BSS */
+signsDialogueOffsets = eu_D_80258FC0; /* 0x80258FC0, gameplay_buffers BSS */
+vehicleStartInfos = eu_D_802594C0; /* 0x802594C0, gameplay_buffers BSS */
 D_8025CCC0 = eu_D_8025CCF0; /* 0x8025CCF0, gameplay_buffers BSS */
 D_80260500 = eu_D_80260530; /* 0x80260530, gameplay_buffers BSS */
-D_80260700 = eu_D_80260730; /* 0x80260730, gameplay_buffers BSS */
-D_80264700 = eu_D_80264730; /* 0x80264730, gameplay_buffers BSS */
+landscapeColours = eu_D_80260730; /* 0x80260730, gameplay_buffers BSS */
+landscapePalette = eu_D_80264730; /* 0x80264730, gameplay_buffers BSS */
 D_80264B00 = eu_D_80264B30; /* 0x80264B30, gameplay_buffers BSS */
 D_80265880 = eu_D_802658B0; /* 0x802658B0, gameplay_buffers BSS */
-D_802CA8D0 = eu_D_802CA910; /* 0x802CA910, gameplay_buffers BSS */
-D_802D48D0 = eu_D_802D4910; /* 0x802D4910, gameplay_buffers BSS */
+skyBackDrop = eu_D_802CA910; /* 0x802CA910, gameplay_buffers BSS */
+skyBackDropCMAP = eu_D_802D4910; /* 0x802D4910, gameplay_buffers BSS */
 alienTypes = eu_D_802566B0; /* 0x802566B0, gameplay_buffers BSS */
 buildingTypes = eu_D_802590C0; /* 0x802590C0, gameplay_buffers BSS */
 
@@ -269,13 +269,13 @@ D_040A6650 = 0x040A6650;
 D_040A8F70 = 0x040A8F70;
 
 
-D_80031420_Options = D_80031420; /* 0x80031450 */
+D_80031420_Options = gameState; /* 0x80031450 */
 
 
 
-D_800D74A8 = D_800D74A4 + 4;
+D_800D74A8 = windowSelection + 4;
 
-frontendSelectedEntry = D_800D74A4;
+frontendSelectedEntry = windowSelection;
 
 
 D_802E7C44_Write = D_802E7C44;
@@ -319,8 +319,8 @@ graphicsUcodeDataPhysical = (D_8003F060_3FC60 + 0x2C0) - 0x80000000;
 screenViewportPhysical = D_800314D0_320D0 - 0x80000000;
 outsideViewportPhysical = (D_8013E43C_14D3EC + 0x4) - 0x80000000;
 buildingViewportPhysical = (D_80140A40_14F9F0 + 0x40) - 0x80000000;
-D_803DA800 = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
-zBufferPhysical = D_803DA800 - 0x80000000;
+zBuffer = 0x80400000 - 0x25800; /* Z-buffer: a 320x240 16-bit buffer at the top of 4 MB RDRAM (0x803DA800 in the original). */
+zBufferPhysical = zBuffer - 0x80000000;
 
 /* Auto symbols inside a larger label or a C file's data. */
 /* entry.s loads core's BSS size with lui %hi / ori %lo. %hi assumes the low half is added
@@ -372,7 +372,7 @@ D_800D6D90 = D_800D6460 + 0x1460;
 D_800D6D98 = D_800D6460 + 0x1468;
 D_800D6DA8 = D_800D6460 + 0x1478;
 D_800D7490 = D_800D6460 + 0x1B60;
-D_800D74A4 = D_800D6460 + 0x1B74;
+windowSelection = D_800D6460 + 0x1B74;
 D_800D74A6 = D_800D6460 + 0x1B76;
 D_800D74AA = D_800D6460 + 0x1B7A;
 D_800D74AC = D_800D6460 + 0x1B7C;
@@ -406,7 +406,7 @@ D_800D7A5C = D_800D6460 + 0x212C;
 D_800D7A60 = D_800D6460 + 0x2130;
 D_800D7A68 = D_800D6460 + 0x2138;
 D_800D7A84 = D_800D6460 + 0x2154;
-D_800D7A86 = D_800D6460 + 0x2156;
+newAmbientLight = D_800D6460 + 0x2156;
 D_800D7A8D = D_800D6460 + 0x215D;
 D_800D7A90 = D_800D6460 + 0x2160;
 D_800D7B08 = D_800D6460 + 0x21D8;

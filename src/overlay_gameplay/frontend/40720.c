@@ -73,10 +73,10 @@ s16 D_800946E0_64B90[0x70] = {
 s32 D_800947C0_64C70[6] = {
 	0x01FF0000, 0x0007FFDB, 0x00150000, 0x00000000, 0xFFFF0000, (s32)"",
 };
-char *D_800947D8_64C88[3] = {
+char *fuelLabels[3] = { // (US D_800947D8_64C88) (src: GUESS, high)
 	"Fuel", "Carburant", "Sprit",
 };
-char *D_800947E4_64C94[3] = {
+char *vehicleWeapon1Labels[3] = { // (US D_800947E4_64C94) (src: GUESS, high)
 	"Vehicle Weapon 1", "Arme 1", "Waffe 1",
 };
 char *D_800947F0_64CA0[13] = {
@@ -221,7 +221,7 @@ void AddInterfaceItem(s16 arg0)
 	}
 	temp_a0->id = arg0;
 	temp_a0->fadeAlpha = -1;
-	switch (D_800313D0_31FD0)
+	switch (languageIndex)
 	{
 	case 0:
 
@@ -239,13 +239,14 @@ void AddInterfaceItem(s16 arg0)
 	}
 
 	temp_a0->yTextOffset = D_800909B0_60E60[arg0].yTextOffset;
-	if (arg0 == D_800D74A4)
+	if (arg0 == windowSelection)
 	{
 		D_800909B0_60E60[arg0].itemState = 1;
 	}
 }
 
-InterfaceItem* func_800706E8_40B98(s16 arg0) {
+// US func_800706E8_40B98 (src: GUESS, medium)
+InterfaceItem* AllocateInterfaceWindow(s16 arg0) {
 	s32 index;
 	InterfaceItem* entry;
 	InterfaceItem* newSource;
@@ -282,7 +283,7 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 	}
 	entry->id = arg0;
 	entry->fadeAlpha = source->fadeAlpha;
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 0:
 	default:
 		entry->drawXOffset = source->drawXOffset;
@@ -295,7 +296,7 @@ InterfaceItem* func_800706E8_40B98(s16 arg0) {
 		break;
 	}
 	entry->yTextOffset = source->yTextOffset;
-	if (arg0 == D_800D74A4) {
+	if (arg0 == windowSelection) {
 		func_800704DC_4098C();
 		entry->itemState = 1;
 	}
@@ -357,7 +358,7 @@ InterfaceItem *func_80070970_40E20(InterfaceItem *entry, s32 hasSelection)
 	new_var = hasSelection != 0;
 	if (new_var)
 	{
-		selectedEntry = func_800706E8_40B98(D_800D74AA);
+		selectedEntry = AllocateInterfaceWindow(D_800D74AA);
 		new_var2 = selectedEntry->id != (currentSaveFileIndex + 2);
 		if (new_var2)
 		{
@@ -496,8 +497,8 @@ void func_80070CC4_41174(void)
 		D_80094830_64CE0 = 0x1E;
 	}
 
-	selectedFileData = &D_800909B0_60E60[D_800D74A4];
-	selectedFileIndex = D_800D74A4;
+	selectedFileData = &D_800909B0_60E60[windowSelection];
+	selectedFileIndex = windowSelection;
 
 	if (D_80094824_64CD4 || --horizontalRepeatDelay == 0) {
 		if ((currentControllerStates[0].stick_x < -0x14 || isButtonNewlyPressed(0, 0x200)) && selectedFileData->unk22 != 0) {
@@ -513,8 +514,8 @@ void func_80070CC4_41174(void)
 		}
 	}
 
-	if (selectedFileIndex != D_800D74A4 && selectedFileIndex != 0) {
-		D_800D74A4 = selectedFileIndex;
+	if (selectedFileIndex != windowSelection && selectedFileIndex != 0) {
+		windowSelection = selectedFileIndex;
 		D_80094824_64CD4 = 0;
 		if (horizontalRepeatDelay < 8) {
 			horizontalRepeatDelay = 8;
@@ -538,8 +539,8 @@ void func_80070CC4_41174(void)
 		}
 	}
 
-	if (selectedFileIndex != D_800D74A4 && selectedFileIndex != 0) {
-		D_800D74A4 = selectedFileIndex;
+	if (selectedFileIndex != windowSelection && selectedFileIndex != 0) {
+		windowSelection = selectedFileIndex;
 		D_80094828_64CD8 = 0;
 		if (D_80094830_64CE0 < 8) {
 			D_80094830_64CE0 = 8;
@@ -563,8 +564,8 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 	static s16 horizontalRepeatDelay = 0x1E;
 	static s16 verticalRepeatDelay = 0x1E;
 
-	D_800D74A8 = (D_800D74A4 - arg0) - 1;
-	selectedMissionBefore = D_800D74A4;
+	D_800D74A8 = (windowSelection - arg0) - 1;
+	selectedMissionBefore = windowSelection;
 
 	if (currentControllerStates[0].stick_x < 0x15 && currentControllerStates[0].stick_x >= -0x14 && !isButtonNewlyPressed(0, 0x300)) {
 		D_80094834_64CE4 = 1;
@@ -613,7 +614,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				break;
 			default:
 				func_800153D8_15FD8(0xC9);
-				D_800D74A4 = 0x48;
+				windowSelection = 0x48;
 				break;
 			}
 
@@ -655,7 +656,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				func_800153D8_15FD8(0xCB);
 				break;
 			default:
-				(D_800D74A4 = 0x49), func_800153D8_15FD8(0xC9);
+				(windowSelection = 0x49), func_800153D8_15FD8(0xC9);
 				break;
 			}
 
@@ -669,7 +670,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 	if (D_80094838_64CE8 || --verticalRepeatDelay == 0) {
 		if (currentControllerStates[0].stick_y >= 0x15 || isButtonNewlyPressed(0, 0x800)) {
 			if (arg1 == 0) {
-				D_800D74A4 = 0x48;
+				windowSelection = 0x48;
 			}
 
 			D_80094838_64CE8 = 0;
@@ -677,7 +678,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				verticalRepeatDelay = 8;
 			}
 
-			if (selectedMissionBefore != D_800D74A4) {
+			if (selectedMissionBefore != windowSelection) {
 				func_800153D8_15FD8(0xCA);
 			}
 		}
@@ -685,14 +686,14 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 		if (currentControllerStates[0].stick_y < -0x14 || isButtonNewlyPressed(0, 0x400)) {
 			D_80094838_64CE8 = 0;
 			if (arg1 == 0) {
-				D_800D74A4 = 0x4A;
+				windowSelection = 0x4A;
 			}
 
 			if (verticalRepeatDelay < 8) {
 				verticalRepeatDelay = 8;
 			}
 
-			if (selectedMissionBefore != D_800D74A4) {
+			if (selectedMissionBefore != windowSelection) {
 				func_800153D8_15FD8(0xC9);
 			}
 		}
@@ -707,12 +708,12 @@ void func_8007166C_41B1C(void)
 	InterfaceItem *entryA;
 	InterfaceItem *entryB;
 
-	entryA = GetInterfaceItemById(D_800D74A4);
+	entryA = GetInterfaceItemById(windowSelection);
 	entryB = GetInterfaceItemById(D_800D74A6);
 
 	if (entryA != NULL && ((entryA != entryB) || (entryB == NULL)) && entryA->itemState != 3)
 	{
-		D_800D74A6 = D_800D74A4;
+		D_800D74A6 = windowSelection;
 
 		if (entryB != NULL && entryB->windowState == 4)
 		{
@@ -1453,7 +1454,7 @@ void DrawInterfaceItems(void)
 				spE8[0] = (s16)(s32)((f32)(temp_s6 << 0xA) / (f32)temp_v0_2);
 				drawText("%C%a", spE7, spE6, spE5, 0xFF);
 				drawText("%H%V%X%Y", bodyValue, spE8[0], temp_fp + var_s4->drawXOffset + D_8009485C_64D0C, temp_s3 + var_s4->yTextOffset);
-				switch (D_800313D0_31FD0)
+				switch (languageIndex)
 				{
 				default:
 				case 0x0:
@@ -1494,51 +1495,51 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[5]]);
 					break;
 				case 0x6:
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, D_800314F0_320F0[*D_800D6D90]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, levelNamesEnglish[*D_800D6D90]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, D_80031508_32108[*D_800D6D90]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 0xA, -1, levelNamesFrench[*D_800D6D90]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 8, -1, D_80031520_32120[*D_800D6D90]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8, 8, -1, levelNamesGerman[*D_800D6D90]);
 						break;
 					}
 					textWidth = func_80071760_41C10(*D_800D6D98);
 					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, *D_800D6D98);
 					break;
 				case 0x7:
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, D_800314F0_320F0[D_800D6D90[1]]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, levelNamesEnglish[D_800D6D90[1]]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, D_80031508_32108[D_800D6D90[1]]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 0xA, -1, levelNamesFrench[D_800D6D90[1]]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 8, -1, D_80031520_32120[D_800D6D90[1]]);
+						drawText("%@%s%@%s", -1, -1, D_800D6DA8[1], 8, -1, levelNamesGerman[D_800D6D90[1]]);
 						break;
 					}
 					textWidth = func_80071760_41C10(D_800D6D98[1]);
 					drawText("%@%X%d", 0x14, -1, temp_fp + var_s4->drawXOffset + textWidth + 0x2C, D_800D6D98[1]);
 					break;
 				case 0x8:
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, D_800314F0_320F0[(u8)D_800D6D92]);
+						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, levelNamesEnglish[(u8)D_800D6D92]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, D_80031508_32108[(u8)D_800D6D92]);
+						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 0xA, -1, levelNamesFrench[(u8)D_800D6D92]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 8, -1, D_80031520_32120[(u8)D_800D6D92]);
+						drawText("%@%s%@%s", -1, -1, &D_800D6DB6, 8, -1, levelNamesGerman[(u8)D_800D6D92]);
 						break;
 					}
 					textWidth = func_80071760_41C10(D_800D6DA0);
@@ -1569,7 +1570,7 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[12]]);
 					break;
 				case 0x11:
-					temp_t6 = (u32)(D_80031420 & 0x60) >> 5;
+					temp_t6 = (u32)(gameState & 0x60) >> 5;
 					switch (temp_t6)
 					{
 					case 0x0:
@@ -1587,7 +1588,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x12:
-					temp_t9 = (u32)(D_80031420 & 0x18) >> 3;
+					temp_t9 = (u32)(gameState & 0x18) >> 3;
 					switch (temp_t9)
 					{
 					case 0x0:
@@ -1605,7 +1606,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x13:
-					if (D_80031420 & 4)
+					if (gameState & 4)
 					{
 						drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[21]]);
 					}
@@ -1615,7 +1616,7 @@ void DrawInterfaceItems(void)
 					}
 					break;
 				case 0x14:
-					temp_t7 = D_80031420 & 3;
+					temp_t7 = gameState & 3;
 					switch (temp_t7)
 					{
 					case 0x0:
@@ -1733,7 +1734,7 @@ void DrawInterfaceItems(void)
 						var_t1_3 = 0x3B;
 						var_t2 = 0x3B;
 					}
-					if (D_800313D0_31FD0 == 1)
+					if (languageIndex == 1)
 					{
 						bodyValue = 0xF;
 					}
@@ -1773,7 +1774,7 @@ void DrawInterfaceItems(void)
 					{
 						drawText("%@%s %d:%d:%d", bodyValue, 0, &D_800AED70[D_800AED74[41]], var_t0_3, var_t1_3, var_t2);
 					}
-					if (D_800313D0_31FD0 == 1)
+					if (languageIndex == 1)
 					{
 						temp_lo_3 = (s32)(D_8004816A * 0x64) / (s32)(u8)D_800314C4;
 						drawText("%@%s %d%%", -2, 0, &D_800AED70[D_800AED74[42]], (temp_lo_3 > 0x64 ? 0x64 : temp_lo_3));
@@ -1784,17 +1785,17 @@ void DrawInterfaceItems(void)
 						drawText("%@%s %d%%", -1, 0, &D_800AED70[D_800AED74[42]], (temp_lo_4 > 0x64 ? 0x64 : temp_lo_4));
 					}
 					if (bodyValue) {}
-					switch (D_800313D0_31FD0)
+					switch (languageIndex)
 					{
 					default:
 					case 0x0:
-						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, D_800314F0_320F0[currentLevel]);
+						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, levelNamesEnglish[currentLevel]);
 						break;
 					case 0x1:
-						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, D_80031508_32108[currentLevel]);
+						drawText("%@%s%@%s", -1, -1, D_80047FA8, 0xA, -1, levelNamesFrench[currentLevel]);
 						break;
 					case 0x2:
-						drawText("%@%s%@%s", -1, -1, D_80047FA8, 8, -1, D_80031520_32120[currentLevel]);
+						drawText("%@%s%@%s", -1, -1, D_80047FA8, 8, -1, levelNamesGerman[currentLevel]);
 						break;
 					}
 					bodyValue = (s16)func_80071760_41C10(StoreCurrentLevelStatsAndGetTotalScore());
@@ -1828,32 +1829,32 @@ void DrawInterfaceItems(void)
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[48]]);
 					if (D_800D74AC == 0xC)
 					{
-						switch (D_800313D0_31FD0)
+						switch (languageIndex)
 						{
 						default:
 						case 0x0:
-							sp60 = D_800314F0_320F0[3];
-							sp5C = D_800314F0_320F0[4];
-							bodyValue = D_800314F0_320F0[1];
-							var_t0_4 = D_800314F0_320F0[2];
+							sp60 = levelNamesEnglish[3];
+							sp5C = levelNamesEnglish[4];
+							bodyValue = levelNamesEnglish[1];
+							var_t0_4 = levelNamesEnglish[2];
 							break;
 						case 0x1:
-							sp60 = D_80031508_32108[3];
-							sp5C = D_80031508_32108[4];
-							bodyValue = D_80031508_32108[1];
-							var_t0_4 = D_80031508_32108[2];
+							sp60 = levelNamesFrench[3];
+							sp5C = levelNamesFrench[4];
+							bodyValue = levelNamesFrench[1];
+							var_t0_4 = levelNamesFrench[2];
 							break;
 						case 0x2:
-							sp60 = D_80031520_32120[3];
-							sp5C = D_80031520_32120[4];
-							bodyValue = D_80031520_32120[1];
-							var_t0_4 = D_80031520_32120[2];
+							sp60 = levelNamesGerman[3];
+							sp5C = levelNamesGerman[4];
+							bodyValue = levelNamesGerman[1];
+							var_t0_4 = levelNamesGerman[2];
 							break;
 						}
 						sp64 = var_t0_4;
 						drawText("%C%a", 0, 0, 0, 0xFF);
-						temp_v1_14 = (D_80048026 & 1) + (((s16)D_80048026 >> 1) & 1) + (((s16)D_80048026 >> 2) & 1);
-						if (D_800313D0_31FD0 == 2)
+						temp_v1_14 = (alienArtefacts & 1) + (((s16)alienArtefacts >> 1) & 1) + (((s16)alienArtefacts >> 2) & 1);
+						if (languageIndex == 2)
 						{
 							sp64 = var_t0_4;
 							drawText("%@%X%YGriechen.: %d:3", -1, -1, 0x5A, 0x17C, temp_v1_14);
@@ -1863,14 +1864,14 @@ void DrawInterfaceItems(void)
 							sp64 = var_t0_4;
 							drawText("%@%X%Y%s: %d:3", -1, -1, 0x5A, 0x17C, bodyValue, temp_v1_14);
 						}
-						temp_v1_14 = (((s16)D_80048026 >> 3) & 1) + (((s16)D_80048026 >> 4) & 1) + (((s16)D_80048026 >> 5) & 1);
+						temp_v1_14 = (((s16)alienArtefacts >> 3) & 1) + (((s16)alienArtefacts >> 4) & 1) + (((s16)alienArtefacts >> 5) & 1);
 						drawText("%@%X%Y%s: %d:3", -1, -1, 0x5A, 0x1C2, sp64, temp_v1_14);
-						temp_v1_14 = (((s16)D_80048026 >> 6) & 1) + (((s16)D_80048026 >> 7) & 1) + (((s16)D_80048026 >> 8) & 1);
+						temp_v1_14 = (((s16)alienArtefacts >> 6) & 1) + (((s16)alienArtefacts >> 7) & 1) + (((s16)alienArtefacts >> 8) & 1);
 						drawText("%@%X%Y%s: %d:3", -1, -1, 0x5A, 0x208, sp60, temp_v1_14);
 #if defined(VERSION_EU)
 						if (!(gameInfoFlags & 0x80)) {
 #endif
-						temp_v1_14 = (((s16)D_80048026 >> 9) & 1) + (((s16)D_80048026 >> 0xA) & 1) + (((s16)D_80048026 >> 0xB) & 1);
+						temp_v1_14 = (((s16)alienArtefacts >> 9) & 1) + (((s16)alienArtefacts >> 0xA) & 1) + (((s16)alienArtefacts >> 0xB) & 1);
 						drawText("%@%X%Y%s: %d:3", -1, -1, 0x5A, 0x24E, sp5C, temp_v1_14);
 #if defined(VERSION_EU)
 						}
@@ -1888,7 +1889,7 @@ void DrawInterfaceItems(void)
 					switch (temp_v0_15)
 					{
 					case 0x1:
-						var_s5 = (s32)D_800947D8_64C88[D_800313D0_31FD0];
+						var_s5 = (s32)fuelLabels[languageIndex];
 						break;
 					case 0x2:
 						var_s5 = (s32)&D_800AED70[D_800AED74[49]];
@@ -1933,10 +1934,10 @@ void DrawInterfaceItems(void)
 						}
 						break;
 					case 0xB:
-						var_s5 = (s32)D_800947E4_64C94[D_800313D0_31FD0];
+						var_s5 = (s32)vehicleWeapon1Labels[languageIndex];
 						break;
 					case 0xC:
-						var_s5 = (s32)D_800947F0_64CA0[D_800313D0_31FD0];
+						var_s5 = (s32)D_800947F0_64CA0[languageIndex];
 						break;
 					default:
 						weaponType = temp_v0_15;
@@ -2551,7 +2552,7 @@ s16 ShowSelectSlotScreen(void) {
 	s32 hasCorruptSave;
 
 	D_800D74A6 = currentSaveFileIndex + 2;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 	frameCounter = 0;
 	result = 1;
 	hasCorruptSave = 0;
@@ -2561,7 +2562,7 @@ s16 ShowSelectSlotScreen(void) {
 	D_800909B0_60E60[2].itemState = 0;
 	D_800909B0_60E60[3].itemState = 0;
 	D_800909B0_60E60[4].itemState = 0;
-	D_800909B0_60E60[D_800D74A4].itemState = 1;
+	D_800909B0_60E60[windowSelection].itemState = 1;
 
 	if (D_80094900_64DB0) { saveFile = 3; } else { saveFile = 3; }
 	if (saveFile--) {
@@ -2593,7 +2594,7 @@ s16 ShowSelectSlotScreen(void) {
 			func_80070CC4_41174();
 			func_8007166C_41B1C();
 			if (isButtonNewlyPressed(0, 0x9000) != 0) {
-				result = D_800D74A4;
+				result = windowSelection;
 			}
 			if (isButtonNewlyPressed(0, 0x4000) != 0) {
 				result = 0;
@@ -2610,7 +2611,7 @@ s16 ShowSelectSlotScreen(void) {
 		}
 	}
 
-	selectedFile = D_800D74A4 - 2;
+	selectedFile = windowSelection - 2;
 	if (selectedFile < 3) {
 		currentSaveFileIndex = selectedFile;
 	}
@@ -2628,7 +2629,7 @@ s16 ShowSelectSlotScreen(void) {
 			EndAndSubmitDisplayList();
 		}
 	} else {
-		if ((D_800D74A4 - 1) >= 4) {
+		if ((windowSelection - 1) >= 4) {
 			return result;
 		}
 		if (currentSaveFileIndex < 3) {
@@ -2658,15 +2659,15 @@ s32 ShowLanguageSelectScreen(void) {
 	s32 result = 1;
 	s32 holdFrames = 0;
 
-	if (D_800313D0_31FD0 == 2) {
-		D_800D74A4 = 0x55;
-	} else if (D_800313D0_31FD0 == 1) {
-		D_800D74A4 = 0x57;
+	if (languageIndex == 2) {
+		windowSelection = 0x55;
+	} else if (languageIndex == 1) {
+		windowSelection = 0x57;
 	} else {
-		D_800D74A4 = 0x56;
+		windowSelection = 0x56;
 	}
-	D_800D74A6 = D_800D74A4;
-	D_800909B0_60E60[D_800D74A4].itemState = 1;
+	D_800D74A6 = windowSelection;
+	D_800909B0_60E60[windowSelection].itemState = 1;
 	func_800132CC_13ECC();
 	do {
 		if (frames < 0x3E8U) {
@@ -2676,7 +2677,7 @@ s32 ShowLanguageSelectScreen(void) {
 			func_80070CC4_41174();
 			func_8007166C_41B1C();
 			if (isButtonNewlyPressed(0, 0x9000) != 0 || holdFrames >= 0xBB8) {
-				result = D_800D74A4 - 0x53;
+				result = windowSelection - 0x53;
 				StartScreenFadeOut(0, 0, 0, 0x40);
 				func_800153D8_15FD8(0xC8);
 			}
@@ -2749,7 +2750,7 @@ s32 ShowStartScreen(void) {
 
 	CloseAllInterfaceItems();
 	D_800D74A6 = 0x3F;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -2824,7 +2825,7 @@ s32 ShowAreYouSureScreen(void)
 	state = 1;
 	CloseAllInterfaceItems();
 	D_800D74A6 = 0x37;
-	selectedSaveSlot = &D_800D74A4;
+	selectedSaveSlot = &windowSelection;
 	*selectedSaveSlot = D_800D74A6;
 	while (state == 1)
 	{
@@ -2879,7 +2880,7 @@ s32 ShowSelectDifficultyScreen(void) {
 
 	CloseAllInterfaceItems();
 	D_800D74A6 = 0x5A;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -2892,7 +2893,7 @@ s32 ShowSelectDifficultyScreen(void) {
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A|BUTTON_START)) {
 				state = 2;
-				if (D_800D74A4 == 0x5A) {
+				if (windowSelection == 0x5A) {
 					gameInfoFlags |= 0x80;
 				}
 			}
@@ -3203,7 +3204,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 	}
 
 	D_800D74A6 = 0x3D;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 	temp = GetSaveFileLevel(currentSaveFileIndex);
 	D_800D6D90[currentSaveFileIndex] = temp;
 	temp = GetSaveFileTotalScore(currentSaveFileIndex);
@@ -3220,7 +3221,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 			func_8007166C_41B1C();
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-				state = D_800D74A4 - 0x3A;
+				state = windowSelection - 0x3A;
 				missionEntry = GetInterfaceItemById(0x39);
 				*((s16*) ((u8*) D_800909B0_60E60 + 0x95E)) = -0x20;
 				missionEntry->unk4 = (s16)(*((s16*) ((u8*) D_800909B0_60E60 + 0x95E)) << 2);
@@ -3283,7 +3284,7 @@ s32 ShowOptionsScreen(s32 arg0) {
 	state = 1;
 	selectedSlot = arg0 != 0 ? arg0 + 7 : 8;
 	D_800D74A6 = selectedSlot;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 	func_8007166C_41B1C();
 
 	while (state == 1) {
@@ -3298,7 +3299,7 @@ s32 ShowOptionsScreen(s32 arg0) {
 			func_8007166C_41B1C();
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-				state = D_800D74A4 - 6;
+				state = windowSelection - 6;
 			}
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_B)) {
@@ -3354,8 +3355,8 @@ s32 ShowReplayLevelScreen(void) {
 	D_800D74A6 = 0xF;
 	frameCounter = 0;
 	state = 1;
-	D_800D74A4 = D_800D74A6;
-	osSyncPrintf("locking windows %d to %d\n", D_80047FA0 + 0x10, 0x13);
+	windowSelection = D_800D74A6;
+	osSyncPrintf("locking windows %d to %d\n", levelsCompleted + 0x10, 0x13);
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3364,8 +3365,8 @@ s32 ShowReplayLevelScreen(void) {
 
 		EnableInterfaceItemRange(0xF, 0x14);
 
-		if (D_80047FA0 > 0) {
-			DisableInterfaceItemRange((s16) (D_80047FA0 + 0x10), 0x13);
+		if (levelsCompleted > 0) {
+			DisableInterfaceItemRange((s16) (levelsCompleted + 0x10), 0x13);
 
 #ifdef VERSION_EU
 			if ((gameInfoFlags & 0x80) != 0) {
@@ -3373,14 +3374,14 @@ s32 ShowReplayLevelScreen(void) {
 			}
 #endif
 
-			if ((D_80048026 & 7) != 7
-				&& ((D_80048026 & 0x38) != 0x38 || D_80047FA0 < 2)
-				&& ((D_80048026 & 0x1C0) != 0x1C0 || D_80047FA0 < 3)
-				&& ((D_80048026 & 0xE00) != 0xE00 || D_80047FA0 < 4)) {
+			if ((alienArtefacts & 7) != 7
+				&& ((alienArtefacts & 0x38) != 0x38 || levelsCompleted < 2)
+				&& ((alienArtefacts & 0x1C0) != 0x1C0 || levelsCompleted < 3)
+				&& ((alienArtefacts & 0xE00) != 0xE00 || levelsCompleted < 4)) {
 				DisableInterfaceItem(0x14);
 			}
 		} else {
-			DisableInterfaceItemRange((s16) (D_80047FA0 + 0x10), 0x14);
+			DisableInterfaceItemRange((s16) (levelsCompleted + 0x10), 0x14);
 		}
 
 		if (frameCounter >= 0x41U) {
@@ -3388,22 +3389,22 @@ s32 ShowReplayLevelScreen(void) {
 			func_8007166C_41B1C();
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-				selectedSlot = D_800D74A4;
-				if (D_800D74A4 == 0x14) {
+				selectedSlot = windowSelection;
+				if (windowSelection == 0x14) {
 					state = 3;
 				} else {
-					selectedSlot = D_800D74A4;
+					selectedSlot = windowSelection;
 					func_800153D8_15FD8(0xC8);
 					if (ShowAreYouSureScreen() == 2) {
-						D_80048030 = 0;
+						currentObjective = 0;
 						D_800D74A6 = selectedSlot;
 						state = 2;
-						D_800D74A4 = D_800D74A6;
-						currentLevel = D_800D74A4 - 0xE;
+						windowSelection = D_800D74A6;
+						currentLevel = windowSelection - 0xE;
 					} else {
 						D_800D74A6 = 0xF;
 						frameCounter = 0;
-						D_800D74A4 = D_800D74A6;
+						windowSelection = D_800D74A6;
 						AddInterfaceItemsOverTime(0xE, 7, 0);
 					}
 				}
@@ -3439,7 +3440,7 @@ s32 func_80078110_485C0(void) {
 	u32 frameCounter;
 	s16 completionFlags;
 	s32 firstGroupMask;
-	s16 *completedFlags = &D_80048026;
+	s16 *completedFlags = &alienArtefacts;
 
 	frameCounter = 0;
 	state = 1;
@@ -3453,7 +3454,7 @@ s32 func_80078110_485C0(void) {
 		D_800909B0_60E60[83].unk24 = 0x51;
 	}
 
-	if ((completionFlags & 0x1F8) == 0x1F8 && (firstGroupMask = completionFlags & 7, firstGroupMask != 7) && ((completionFlags & 0xE00) != 0xE00 || D_80047FA0 < 4)) {
+	if ((completionFlags & 0x1F8) == 0x1F8 && (firstGroupMask = completionFlags & 7, firstGroupMask != 7) && ((completionFlags & 0xE00) != 0xE00 || levelsCompleted < 4)) {
 		D_800909B0_60E60[81].unk25 = 0x52;
 		D_800909B0_60E60[82].unk24 = 0x51;
 	} else {
@@ -3462,19 +3463,19 @@ s32 func_80078110_485C0(void) {
 		firstGroupMask = completionFlags & 7;
 	}
 
-	D_800D74A4 = 0x50;
+	windowSelection = 0x50;
 	if (firstGroupMask != 7) {
-		D_800D74A4++;
+		windowSelection++;
 		if ((completionFlags & 0x38) != 0x38) {
-			D_800D74A4++;
+			windowSelection++;
 			if ((completionFlags & 0x1C0) != 0x1C0) {
-				D_800D74A4++;
+				windowSelection++;
 			}
 		}
 	}
 
-	D_800D74A6 = D_800D74A4;
-	D_800909B0_60E60[D_800D74A4].itemState = 1;
+	D_800D74A6 = windowSelection;
+	D_800909B0_60E60[windowSelection].itemState = 1;
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -3482,7 +3483,7 @@ s32 func_80078110_485C0(void) {
 		}
 
 		EnableInterfaceItemRange(0x50, 0x54);
-		DisableInterfaceItemRange(D_80047FA0 + 0x50, 0x54);
+		DisableInterfaceItemRange(levelsCompleted + 0x50, 0x54);
 
 		completionFlags = *completedFlags;
 		if ((completionFlags & 7) != 7) {
@@ -3514,9 +3515,9 @@ s32 func_80078110_485C0(void) {
 			func_8007166C_41B1C();
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-				D_80048030 = 0;
+				currentObjective = 0;
 				state = 2;
-				currentLevel = D_800D74A4 - 0x4F;
+				currentLevel = windowSelection - 0x4F;
 			}
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_B)) {
@@ -3551,7 +3552,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 	s32 i;
 
 	D_800D74A6 = 0x16;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 	frameCounter = 0;
 	state = 1;
 	nameLength = 0;
@@ -3594,7 +3595,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 			func_8007166C_41B1C();
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-				switch (D_800D74A4) {
+				switch (windowSelection) {
 				case 0x30:
 					if (nameLength > 0) {
 						D_80047FA8[--nameLength] = 0x20;
@@ -3603,7 +3604,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 
 					if (nameLength == 0) {
 						DisableInterfaceItemRange(0x30, 0x31);
-						D_800D74A4 = 0x16;
+						windowSelection = 0x16;
 					}
 
 					if (nameLength == 5) {
@@ -3629,7 +3630,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 
 				default:
 					if (nameLength < 6) {
-						D_80047FA8[nameLength++] = D_800D74A4 + 0x2B;
+						D_80047FA8[nameLength++] = windowSelection + 0x2B;
 						changed = 1;
 					}
 
@@ -3638,11 +3639,11 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					}
 
 					if (nameLength == 6) {
-						D_800D74A4 = 0x31;
+						windowSelection = 0x31;
 						DisableInterfaceItemRange(0x16, 0x2F);
 					}
 
-					entry = GetInterfaceItemById(D_800D74A4);
+					entry = GetInterfaceItemById(windowSelection);
 					entry->transitionProgress = 0x36B0;
 					entry->transitionStep = 0x100;
 					func_800153D8_15FD8(0xCB);
@@ -3758,7 +3759,7 @@ void DoBootToStartMenuSequence(void) {
 	D_800D6D89 = 0xB9;
 	D_800D6D8A = 0x20;
 	ClearTextBuffer();
-	D_800D74A4 = -1;
+	windowSelection = -1;
 	D_800D74A6 = -1;
 	currentSaveFileIndex = 0;
 	LoadFrontendModels();
@@ -3814,7 +3815,7 @@ void DoBootToStartMenuSequence(void) {
 					case 2:
 						currentLevel = LEVEL_GREECE;
 						currentFrontendState = FE_STATE_FILE_SELECT;
-						D_80048026 = 0;
+						alienArtefacts = 0;
 						D_80048028 = 0;
 						break;
 
@@ -3943,7 +3944,7 @@ void DoBootToStartMenuSequence(void) {
 				func_80007570_8170();
 				currentShieldWallIndex = 0;
 				weaponSlots[0] = 2;
-				D_80047F9C = 0;
+				warpPointNumber = 0;
 				D_8004DC48.unk0 = 0;
 				D_80048025 = 0;
 				D_80048024 = 0;
@@ -3994,7 +3995,7 @@ void DoBootToStartMenuSequence(void) {
 				switch (result) {
 					case 2:
 						func_80007570_8170();
-						D_80047F9C = 5;
+						warpPointNumber = 5;
 						beaconsDeployed = D_8003E0F0_3ECF0[currentLevel - 1];
 						currentShieldWallIndex = D_8003E0F0_3ECF0[currentLevel - 1];
 						if (currentLevel == LEVEL_COMET) {
@@ -4055,7 +4056,7 @@ void DoBootToStartMenuSequence(void) {
 				optionArg = 6;
 				result = (D_80031420_Options[0] & 3) - 1;
 				if (result < 0) {
-					if (D_800313D0_31FD0 == 2) {
+					if (languageIndex == 2) {
 						result = 1;
 					} else {
 						result = 3;
@@ -4083,16 +4084,16 @@ void DoBootToStartMenuSequence(void) {
 				optionArg = 0;
 				switch (ShowLanguageSelectScreen()) {
 					case 2:
-						D_800313D0_31FD0 = 2;
+						languageIndex = 2;
 						currentFrontendState = FE_STATE_INTRO_MOVIE;
 						break;
 					case 0:
 					case 3:
-						D_800313D0_31FD0 = 0;
+						languageIndex = 0;
 						currentFrontendState = FE_STATE_INTRO_MOVIE;
 						break;
 					case 4:
-						D_800313D0_31FD0 = 1;
+						languageIndex = 1;
 						currentFrontendState = FE_STATE_INTRO_MOVIE;
 						break;
 				}
@@ -4224,7 +4225,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 		drawText("%C", 0xFF, 0, 0);
 		drawText("%a", 0xFF);
 
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 		case 0:
 		default:
 			drawText("%@TOP SCORES", 0x80, 0);
@@ -4261,7 +4262,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 				drawText("%a", (s32)(255.0f - (((f32)t / 300.0f) * 255.0f)));
 			}
 
-			drawText("%@%s", 0x80, 2, D_80031538_32138[4 - i]);
+			drawText("%@%s", 0x80, 2, levelNumberStrings[4 - i]);
 
 			if (fade >= 0x10) {
 				if (i == 4) {
@@ -4284,7 +4285,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 			entry = &D_80047FB8[4 - i];
 			drawText("%X", t);
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				drawText("%@Score:", -0x10, 4);
@@ -4304,7 +4305,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 
 			drawText("%X", t);
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				drawText("%@Humans killed:", -0x10, 5);
@@ -4335,7 +4336,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 
 			drawText("%X", t);
 
-			switch (D_800313D0_31FD0) {
+			switch (languageIndex) {
 			case 0:
 			default:
 				drawText("%@Time:", -0x10, 6);
@@ -4988,7 +4989,7 @@ void ShowIntroTextCrawl(void) {
 	lineOffsets[0] = 0;
 	lineCount = 1;
 
-	switch (D_800313D0_31FD0) {
+	switch (languageIndex) {
 	case 0:
 	default:
 		for (currentLine = 0; currentLine < 0x400U; currentLine++) {
@@ -5060,7 +5061,7 @@ void ShowIntroTextCrawl(void) {
 				}
 			}
 			if (((0xC - startIndex) + currentLine) < 9) {
-				switch (D_800313D0_31FD0) {
+				switch (languageIndex) {
 				case 0:
 				default:
 					lineText = &D_800933A0_63850[lineOffsets[currentLine - 1]];
@@ -5207,7 +5208,7 @@ void ShowMissionSuccessScreen(void) {
 	u32 hours;
 	u32 totalMinutes;
 
-	D_80047FA0 = 5;
+	levelsCompleted = 5;
 	currentFrontendState = FE_STATE_PRESS_START;
 	D_80052A98[4].score = D_80052B2C->unk30;
 	D_80052A98[4].humansKilled = 0;
@@ -5244,7 +5245,7 @@ void ShowMissionSuccessScreen(void) {
 		SetTextFadeInAlpha(0x19, fadeTimer);
 		SetRainbowTextColor();
 
-		switch (D_800313D0_31FD0) {
+		switch (languageIndex) {
 			case 0:
 			default:
 #ifdef VERSION_EU
@@ -5471,7 +5472,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 	ClearTextBuffer();
 	RemoveAllInterfaceItems();
 	D_800D74A6 = 0x44;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 	frameCounter = 0;
 
 	while (timer != 0) {
@@ -5496,7 +5497,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 				func_8007166C_41B1C();
 
 				if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-					selection = D_800D74A4 - 0x42;
+					selection = windowSelection - 0x42;
 					CloseInterfaceItem(0x43);
 					CloseInterfaceItem(0x44);
 					CloseInterfaceItem(0x45);
@@ -5580,7 +5581,7 @@ s32 ShowInventoryScreen(void) {
 	RemoveAllInterfaceItems();
 
 	D_800D74A6 = 0x4A;
-	D_800D74A4 = D_800D74A6;
+	windowSelection = D_800D74A6;
 	frameCounter = 0;
 
 	menuWarmup = 0;
@@ -5632,8 +5633,8 @@ s32 ShowInventoryScreen(void) {
 			if (menuWarmup < 0x10) {
 				menuWarmup++;
 			} else if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
-				selection = D_800D74A4 - 0x47;
-				osSyncPrintf("WindowSelection=%d,  INVENTORY_WINDOW=%d, Done=%d\n", D_800D74A4, 0x47, selection);
+				selection = windowSelection - 0x47;
+				osSyncPrintf("WindowSelection=%d,  INVENTORY_WINDOW=%d, Done=%d\n", windowSelection, 0x47, selection);
 
 				switch (selection) {
 				case 0:
@@ -5641,7 +5642,7 @@ s32 ShowInventoryScreen(void) {
 
 				case 3:
 					timer = 0x10;
-					osSyncPrintf("*******************InventorySelect=%d, \n", D_8004794A);
+					osSyncPrintf("*******************InventorySelect=%d, \n", inventorySelect);
 					break;
 
 				case 1:
@@ -5650,7 +5651,7 @@ s32 ShowInventoryScreen(void) {
 					CloseInterfaceItem(0x4A);
 					AddInterfaceItem(0x4D);
 					AddInterfaceItem(0x4B);
-					D_800D74A4 = 0x4B;
+					windowSelection = 0x4B;
 					GetInterfaceItemById(0x48)->itemState = 2;
 					func_800153D8_15FD8(0xC8);
 					break;
@@ -5662,7 +5663,7 @@ s32 ShowInventoryScreen(void) {
 					AddInterfaceItem(0x4E);
 					AddInterfaceItem(0x4C);
 					GetInterfaceItemById(0x49)->itemState = 2;
-					D_800D74A4 = 0x4C;
+					windowSelection = 0x4C;
 					func_800153D8_15FD8(0xC8);
 					break;
 
@@ -5672,7 +5673,7 @@ s32 ShowInventoryScreen(void) {
 					CloseInterfaceItem(0x4B);
 					AddInterfaceItem(0x49);
 					AddInterfaceItem(0x4A);
-					D_800D74A4 = 0x48;
+					windowSelection = 0x48;
 					GetInterfaceItemById(0x48)->itemState = 1;
 					selection = 0;
 					func_800153D8_15FD8(0xC8);
@@ -5684,14 +5685,14 @@ s32 ShowInventoryScreen(void) {
 					CloseInterfaceItem(0x4C);
 					AddInterfaceItem(0x48);
 					AddInterfaceItem(0x4A);
-					D_800D74A4 = 0x49;
+					windowSelection = 0x49;
 					GetInterfaceItemById(0x49)->itemState = 1;
 					selection = 0;
 					func_800153D8_15FD8(0xC8);
 					break;
 
 				default:
-					D_800D74A4 = D_800D74A6;
+					windowSelection = D_800D74A6;
 					break;
 				}
 			}
@@ -5729,8 +5730,8 @@ s32 ShowInventoryScreen(void) {
 	}
 
 	ClearTextBuffer();
-	D_80047948 = D_800D74AE;
-	osSyncPrintf("INV>>>>WeaponSelect=%d\n", D_80047948);
+	weaponSelect = D_800D74AE;
+	osSyncPrintf("INV>>>>WeaponSelect=%d\n", weaponSelect);
 	return 0;
 }
 

@@ -17,7 +17,8 @@ s32 D_801575A0;
 void *D_801575A4;
 
 // StripModelToBones
-Gfx* func_800E88C0_F7870(s32 arg0, s32 arg1) {
+// US func_800E88C0_F7870 (src: EXE, high)
+Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 	ShadowModelCommand temp;
 	Gfx* src;
 	s8 opcode;
@@ -86,7 +87,7 @@ void GenerateVehicleShadow(void) {
 		D_80052B34->unkA = 0;
 		D_80052B34->unk6 = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
-		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->unk18, D_800344B0_350B0[vehicleType->unk18].name);
+		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
 	} else {
 		D_801575A4 = D_802C4080;
 		if ((D_80052B34->typeIndex == 0) || (D_80052B34->typeIndex == 0x13)) {
@@ -143,7 +144,7 @@ void GenerateVehicleShadow(void) {
 	}
 
 	if (D_80052B34->typeIndex != 0) {
-		gSPDisplayList(displayListCursor++, func_800E88C0_F7870(vehicleType->modelDL, 1));
+		gSPDisplayList(displayListCursor++, StripModelToBones(vehicleType->modelDL, 1));
 	} else {
 		gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 
@@ -192,7 +193,7 @@ void GenerateVehicleShadow(void) {
 					(model != D_5032038) && (model != D_5030BA0) && (model != D_5030CE8) &&
 					(model != D_5030E30) && (model != D_5030F18) && (model != D_5030FF8) &&
 					(model != D_50310D8) && (model != D_9043D50) && (model != D_50445A0)) {
-					gSPDisplayList(displayListCursor++, func_800E88C0_F7870((s32)model, 0));
+					gSPDisplayList(displayListCursor++, StripModelToBones((s32)model, 0));
 				}
 			}
 
@@ -354,7 +355,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		depth = arg1->unk36 >> 1;
 	}
 
-	if (func_800E95BC_F856C(arg0->unk0, (func_800B84D0_C7480(arg0->unk0, arg0->unk4) >> 8) + 5, arg0->unk4) != 0) {
+	if (func_800E95BC_F856C(arg0->positionX, (func_800B84D0_C7480(arg0->positionX, arg0->positionZ) >> 8) + 5, arg0->positionZ) != 0) {
 		return;
 	}
 
@@ -363,7 +364,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		sampleHeight = func_800E9868_F8818;
 	} else {
 		sampleHeight = func_800F9F00_108EB0;
-		if (waterLevel >= arg0->unk2) {
+		if (waterLevel >= arg0->positionY) {
 			data.height = func_800F9EC4_108E74;
 			sampleHeight = data.height;
 		} else {
@@ -410,8 +411,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	depthSine = (f32)depth * sine;
 	widthCosine = (f32)width * cosine;
 
-	vertexCursor->v.ob[0] = (arg0->unk0 + depthCosine + widthNegativeSine);
-	vertexCursor->v.ob[2] = (arg0->unk4 + depthSine + widthCosine);
+	vertexCursor->v.ob[0] = (arg0->positionX + depthCosine + widthNegativeSine);
+	vertexCursor->v.ob[2] = (arg0->positionZ + depthSine + widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[1] = 0x7DA;
 	vertexCursor->v.tc[0] = 0;
@@ -422,8 +423,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = ((arg0->unk0 - depthCosine) + widthNegativeSine);
-	vertexCursor->v.ob[2] = ((arg0->unk4 - depthSine) + widthCosine);
+	vertexCursor->v.ob[0] = ((arg0->positionX - depthCosine) + widthNegativeSine);
+	vertexCursor->v.ob[2] = ((arg0->positionZ - depthSine) + widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[0] = 0;
 	vertexCursor->v.tc[1] = 0;
@@ -434,8 +435,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = ((arg0->unk0 + depthCosine) - widthNegativeSine);
-	vertexCursor->v.ob[2] = ((arg0->unk4 + depthSine) - widthCosine);
+	vertexCursor->v.ob[0] = ((arg0->positionX + depthCosine) - widthNegativeSine);
+	vertexCursor->v.ob[2] = ((arg0->positionZ + depthSine) - widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[0] = 0x7DA;
 	vertexCursor->v.tc[1] = 0x7DA;
@@ -446,8 +447,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = ((arg0->unk0 - depthCosine) - widthNegativeSine);
-	vertexCursor->v.ob[2] = ((arg0->unk4 - depthSine) - widthCosine);
+	vertexCursor->v.ob[0] = ((arg0->positionX - depthCosine) - widthNegativeSine);
+	vertexCursor->v.ob[2] = ((arg0->positionZ - depthSine) - widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
 	vertexCursor->v.tc[0] = 0x7DA;
 	vertexCursor->v.tc[1] = 0;
@@ -458,9 +459,9 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	vertexCursor->v.ob[0] = arg0->unk0;
-	vertexCursor->v.ob[2] = arg0->unk4;
-	vertexCursor->v.ob[1] = sampleHeight(arg0->unk0, arg0->unk4);
+	vertexCursor->v.ob[0] = arg0->positionX;
+	vertexCursor->v.ob[2] = arg0->positionZ;
+	vertexCursor->v.ob[1] = sampleHeight(arg0->positionX, arg0->positionZ);
 	vertexCursor->v.tc[1] = 0x3ED;
 	vertexCursor->v.tc[0] = vertexCursor->v.tc[1];
 	vertexCursor->v.cn[2] = 0;
@@ -494,8 +495,8 @@ void DisplayVehicleShadows(void) {
 	if (i--) {
 		do {
 			VehicleInstance *v = &vehicleInstances[D_80158E80[i]];
-			if ((v->flags & 0x8000) && func_800703B0_7F360(v->unk0, v->unk4) != 0 &&
-				func_800B93AC_C835C(v->unk0, v->unk4, 0xA0, (s32)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
+			if ((v->flags & 0x8000) && func_800703B0_7F360(v->positionX, v->positionZ) != 0 &&
+				func_800B93AC_C835C(v->positionX, v->positionZ, 0xA0, (s32)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				do { } while (0);
 				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->typeIndex]);
 			}

@@ -35,8 +35,8 @@ void func_800E7AA0_F6A50(VehicleInstance *arg0) {
 	s32 dz;
 	s16 angle;
 
-	dx = arg0->unk0 - D_80052B34->unk0;
-	dz = arg0->unk4 - D_80052B34->unk4;
+	dx = arg0->positionX - D_80052B34->positionX;
+	dz = arg0->positionZ - D_80052B34->positionZ;
 	angle = func_80003824_4424((f32)dx, (f32)dz);
 	if (D_80052B34->typeIndex == 0) {
 		D_80052B34->unk6 = angle;
@@ -63,9 +63,9 @@ void func_800E7B20_F6AD0(s32 arg0, s32 arg1) {
 }
 
 void func_800E7BC4_F6B74(void) {
-	D_80157580 = D_80052B34->unk0 >> 2;
-	D_80157582 = (D_80052B34->unk2 >> 2) + 0x64;
-	D_80157584 = (D_80052B34->unk4 >> 2) - 0xC8;
+	D_80157580 = D_80052B34->positionX >> 2;
+	D_80157582 = (D_80052B34->positionY >> 2) + 0x64;
+	D_80157584 = (D_80052B34->positionZ >> 2) - 0xC8;
 	D_8015758C = D_80047710;
 	D_8015758E = D_80047712;
 }
@@ -137,7 +137,7 @@ void func_800E7C28_F6BD8(void)
 }
 
 void func_800E8190_F7140(void) {
-	func_80132740_1416F0(&D_80160080);
+	InitGameCamera(&D_80160080);
 	D_8013B91C_14A8CC[0] = 0;
 	D_8013B91C_14A8CC[1] = 0xA;
 	D_8013B91C_14A8CC[2] = 0x32;
@@ -159,7 +159,7 @@ void func_800E8190_F7140(void) {
 	D_801493DC = 0;
 	D_8014940E = 0;
 	if (D_80052B34->typeIndex == 0) {
-		D_80052B34->unk6 = D_80052B34->unkE;
+		D_80052B34->unk6 = D_80052B34->direction;
 	}
 	D_80157574 = 0xF;
 	D_80157576 = 0x500;
@@ -239,7 +239,7 @@ void func_800E87C8_F7778(void) {
 		return;
 	}
 	if ((cullDisabled == 0) && (D_80157F96 != 0)) {
-		func_80132740_1416F0(&D_80160080);
+		InitGameCamera(&D_80160080);
 	}
 	func_80132980_141930(&D_80160080, D_80052B2C);
 	if (cullDisabled != 0) {

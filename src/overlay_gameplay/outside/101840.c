@@ -289,7 +289,8 @@ f32 D_801408B4_14F864[7][11] = {
 s32 D_801409E8_14F998 = 0;
 s16 D_801409EC_14F99C = 0;
 
-void func_800F2890_101840(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
+// US func_800F2890_101840 (src: GUESS, high)
+void GetWalkerInfo(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
 	s32 sp1C;
 	UnkF9230ShadowWalker *walker;
 
@@ -369,7 +370,8 @@ void func_800F2980_101930(UnkF9230ShadowWalker *walker) {
 	}
 }
 
-void func_800F2D48_101CF8(u8 arg0, s16 arg1, s16 arg2) {
+// US func_800F2D48_101CF8 (src: GUESS, medium)
+void ForceWalker(u8 arg0, s16 arg1, s16 arg2) {
 	UnkF9230ShadowWalker *walker;
 	u8 count;
 	s16 i;
@@ -427,7 +429,8 @@ void func_800F2D48_101CF8(u8 arg0, s16 arg1, s16 arg2) {
 	func_800F49A4_103954(walker);
 }
 
-void func_800F2ED8_101E88(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
+// US func_800F2ED8_101E88 (src: GUESS, medium)
+void MoveWalker(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
 {
 	UnkF9230ShadowWalker *new_var;
 	if (((s32)arg0) >= 9)
@@ -617,7 +620,7 @@ void func_800F34AC_10245C(u8 arg0) {
 	walker->limbs[0].unk22 = 0x10;
 	walker->limbs[0].words[0] = walker->limbs[0].words[4];
 	walker->limbs[0].words[1] = walker->limbs[0].words[5];
-	walker->unk16A = alienInstances[walker->alienIdx].unk2 + D_8014DD50[alienInstances[walker->alienIdx].unkC].unk2;
+	walker->unk16A = alienInstances[walker->alienIdx].positionY + D_8014DD50[alienInstances[walker->alienIdx].unkC].unk2;
 }
 
 void func_800F3580_102530(u8 arg0) {
@@ -657,7 +660,8 @@ void func_800F3670_102620(void) {
 }
 
 // Free walker
-void func_800F375C_10270C(s8 arg0) {
+// US func_800F375C_10270C (src: GUESS, high)
+void FreeWalker(s8 arg0) {
 	osSyncPrintf("FREE WALKER %d: %d walkers allocated\n", arg0, D_80157FF8);
 	if (arg0 >= 8 || arg0 < -1) {
 		osSyncPrintf("Error in walker index", arg0);
@@ -731,8 +735,8 @@ s16 func_800F3990_102940(u8 arg0, u8 arg1) {
 
 	alienIdx = arg0;
 	inst = &alienInstances[alienIdx];
-	alienX = inst->unk0;
-	alienZ = inst->unk4;
+	alienX = inst->positionX;
+	alienZ = inst->positionZ;
 	alienY = inst->direction;
 	if (D_80157FF8 >= 8) {
 		osSyncPrintf("CANNOT ALLOCATE NEW WALKER!!!\n");
@@ -802,7 +806,7 @@ s16 func_800F3990_102940(u8 arg0, u8 arg1) {
 
 			an->unk14 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienX);
 			an->unk18 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienZ);
-			an->unk16 = D_8014DD50[inst->unkC].unk2 + inst->unk2;
+			an->unk16 = D_8014DD50[inst->unkC].unk2 + inst->positionY;
 			an->unk0 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienX);
 			an->unk4 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienZ);
 			an->unk2 = func_800F384C_1027FC((UnkF9230Arg0 *)walker, an->unk16, an->unk0, an->unk4);
@@ -815,7 +819,7 @@ s16 func_800F3990_102940(u8 arg0, u8 arg1) {
 
 			bn->unk14 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienX);
 			bn->unk18 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienZ);
-			bn->unk16 = D_8014DD50[inst->unkC].unk2 + inst->unk2;
+			bn->unk16 = D_8014DD50[inst->unkC].unk2 + inst->positionY;
 			bn->unk0 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienX);
 			bn->unk4 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienZ);
 			bn->unk2 = func_800F384C_1027FC((UnkF9230Arg0 *)walker, bn->unk16, bn->unk0, bn->unk4);
@@ -1025,7 +1029,7 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 		if (walker->limbs[0].unk22 == 0x10) {
 			entry->unk16 = walker->unk16A;
 		} else {
-			entry->unk16 = alienInstances[parentAlien].unk2 + D_8014DD50[alienInstances[parentAlien].unkC].unk2;
+			entry->unk16 = alienInstances[parentAlien].positionY + D_8014DD50[alienInstances[parentAlien].unkC].unk2;
 		}
 
 		spB2 = entry->unk16;
@@ -1082,12 +1086,12 @@ void func_800F4DB0_103D60(void) {
 					if ((alienInstances[walker->alienIdx].typeIndex == 0) || !(alienInstances[walker->alienIdx].flags & 0x80000) || ((alienInstances[walker->alienIdx].flags & 0x80000) && (i != (u32)(alienInstances[walker->alienIdx].flags & 7)))) {
 						if (alienInstances[walker->alienIdx].typeIndex != 0) {
 							if (alienInstances[walker->alienIdx].flags & 0x600) {
-								func_8007A4F8_894A8(walker->alienIdx);
-								func_800DF848_EE7F8(alienInstances[walker->alienIdx].unk0, alienInstances[walker->alienIdx].unk2, alienInstances[walker->alienIdx].unk4, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
+								FreeActiveObject(walker->alienIdx);
+								func_800DF848_EE7F8(alienInstances[walker->alienIdx].positionX, alienInstances[walker->alienIdx].positionY, alienInstances[walker->alienIdx].positionZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
 								func_800F3038_101FE8(i);
 							} else {
 								RemoveAlien(walker->alienIdx);
-								func_800F375C_10270C(i);
+								FreeWalker(i);
 							}
 						}
 						osSyncPrintf("AARRGGH!! Alien buggered off leaving it's legs behind!\n");
@@ -1095,13 +1099,13 @@ void func_800F4DB0_103D60(void) {
 					}
 				}
 			}
-			if ((alienInstances[walker->alienIdx].unk1B != 0xFF) && (currentShieldWallIndex != alienInstances[walker->alienIdx].unk1B)) {
+			if ((alienInstances[walker->alienIdx].stage != 0xFF) && (currentShieldWallIndex != alienInstances[walker->alienIdx].stage)) {
 				walker->limbs[0].unk22 = 0;
 			}
 			if ((walker->limbs[0].unk22 == 0) || (walker->limbs[0].unk22 == 4)) {
 				for (limb = 0; limb < D_801601F0[walker->limbs[0].unk23].unkC; limb = (limb + 1) & 0xFF) {
 					if (walker->limbs[limb + 1].unk23 == 0) {
-						walker->limbs[limb + 1].unk16 = alienInstances[walker->alienIdx].unk2 + D_8014DD50[alienInstances[walker->alienIdx].unkC].unk2;
+						walker->limbs[limb + 1].unk16 = alienInstances[walker->alienIdx].positionY + D_8014DD50[alienInstances[walker->alienIdx].unkC].unk2;
 					}
 				}
 				if (walker->limbs[0].unk22 == 0) {
@@ -1117,7 +1121,7 @@ void func_800F4DB0_103D60(void) {
 				switch (walker->limbs[0].unk22) {
 				case 2:
 					if (walker->unk168 == 0x28) {
-						func_800F375C_10270C(i);
+						FreeWalker(i);
 					}
 					break;
 				case 8:
@@ -1125,7 +1129,7 @@ void func_800F4DB0_103D60(void) {
 						walker->unk16C = walker->unk16C / 2;
 					}
 					if (walker->unk168 == 0x78) {
-						func_800F375C_10270C(i);
+						FreeWalker(i);
 					}
 					break;
 				case 4:
@@ -1135,7 +1139,7 @@ void func_800F4DB0_103D60(void) {
 						}
 					}
 					if (var_fp != 0) {
-						func_800F375C_10270C(i);
+						FreeWalker(i);
 					}
 					break;
 				}
@@ -2261,9 +2265,9 @@ void func_800F8B24_107AD4(s32 arg0) {
 		AlienInstance *alien;
 
 		alien = &alienInstances[i];
-		sp140.unk0 = alien->unk0;
-		sp140.unk2 = D_8014DD50[alien->unkC].unk2 + alien->unk2;
-		sp140.unk4 = alien->unk4;
+		sp140.unk0 = alien->positionX;
+		sp140.unk2 = D_8014DD50[alien->unkC].unk2 + alien->positionY;
+		sp140.unk4 = alien->positionZ;
 		func_800039D0_45D0(&sp140, NULL, NULL, matrixCursor);
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 		matrixCursor++;

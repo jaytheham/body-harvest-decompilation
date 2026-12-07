@@ -155,8 +155,8 @@ u8 AllocateInsideEffect(u8 arg0)
 	{
 		slot = D_800FB7AD;
 		slotPtr = &D_800FB6F8[slot];
-		slotPtr->unk0 = arg0;
-		slotPtr->unk4 = 0;
+		slotPtr->type = arg0;
+		slotPtr->numUints = 0;
 		slotPtr->unk6 = -6;
 		slotPtr->unk8 = -6;
 		D_800FB7AC = count + 1;
@@ -166,7 +166,7 @@ u8 AllocateInsideEffect(u8 arg0)
 		{
 			do
 			{
-				if (D_800FB6F8[i].unk0 == 0xFA)
+				if (D_800FB6F8[i].type == 0xFA)
 				{
 					D_800FB7AD = i;
 					i = 0xF;
@@ -179,12 +179,13 @@ u8 AllocateInsideEffect(u8 arg0)
 }
 
 // AI - Free/return an effect slot to the pool
-void func_80083300_16B3C0(u8 arg0) {
+// US func_80083300_16B3C0 (src: GUESS, high)
+void FreeInsideEffect(u8 arg0) {
 
-	if (D_800FB6F8[arg0].unk0 == 0xFA) {
+	if (D_800FB6F8[arg0].type == 0xFA) {
 		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
 	} else {
-		D_800FB6F8[arg0].unk0 = 0xFA;
+		D_800FB6F8[arg0].type = 0xFA;
 		D_800FB7AC = D_800FB7AC - 1;
 		if (arg0 < D_800FB7AD) {
 			D_800FB7AD = arg0;
@@ -193,7 +194,8 @@ void func_80083300_16B3C0(u8 arg0) {
 }
 
 // AI - Allocate a new visual effect instance (up to 200 max)
-s16 func_80083390_16B450(u8 arg0) {
+// US func_80083390_16B450 (src: GUESS, high)
+s16 AllocateInsideEffectUnit(u8 arg0) {
 	s16 i;
 	s16 effect;
 
@@ -206,7 +208,7 @@ s16 func_80083390_16B450(u8 arg0) {
 		D_800FB7B0[effect].unk2 = 1;
 		D_800FB7B0[effect].unk4 = -5;
 
-		if (D_800FB6F8[arg0].unk4 == 0) {
+		if (D_800FB6F8[arg0].numUints == 0) {
 			D_800FB6F8[arg0].unk6 = effect;
 			D_800FB7B0[effect].unk6 = -4;
 		} else {
@@ -215,7 +217,7 @@ s16 func_80083390_16B450(u8 arg0) {
 		}
 
 		D_800FB6F8[arg0].unk8 = effect;
-		D_800FB6F8[arg0].unk4++;
+		D_800FB6F8[arg0].numUints++;
 		D_800FC8E0++;
 		D_800FC8E2 = 0xC8;
 
@@ -239,13 +241,13 @@ s16 func_800834CC_16B58C(u8 arg0) {
 	s16 var_a2;
 	s16 sp24;
 
-	var_a2 = func_80083390_16B450(arg0);
+	var_a2 = AllocateInsideEffectUnit(arg0);
 	if (var_a2 != -3) {
-		sp24 = func_80083390_16B450(arg0);
+		sp24 = AllocateInsideEffectUnit(arg0);
 		if (sp24 == -3) {
 			FreeInsideEffectUnit(var_a2, arg0);
 			var_a2 = -3;
-		} else if (func_80083390_16B450(arg0) == -3) {
+		} else if (AllocateInsideEffectUnit(arg0) == -3) {
 			FreeInsideEffectUnit(var_a2, arg0);
 			FreeInsideEffectUnit(sp24, arg0);
 			var_a2 = -3;
@@ -258,9 +260,9 @@ s16 func_800834CC_16B58C(u8 arg0) {
 s16 func_80083584_16B644(u8 arg0) {
 	s16 sp1E;
 
-	sp1E = func_80083390_16B450(arg0);
+	sp1E = AllocateInsideEffectUnit(arg0);
 	if (sp1E != -3) {
-		if (func_80083390_16B450(arg0) == -3) {
+		if (AllocateInsideEffectUnit(arg0) == -3) {
 			FreeInsideEffectUnit(sp1E, arg0);
 			sp1E = -3;
 		}
@@ -278,7 +280,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 		return;
 	}
 
-	switch (D_800FB6F8[arg1].unk4) {
+	switch (D_800FB6F8[arg1].numUints) {
 		case 0:
 			osSyncPrintf("ERROR : Tried to kill unit from effect which has no units.\n");
 			D_800FB6F8[arg1].unk6 = -6;
@@ -321,7 +323,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 	}
 
 	D_800FB7B0[arg0].unk0 = 0;
-	D_800FB6F8[arg1].unk4 = D_800FB6F8[arg1].unk4 - 1;
+	D_800FB6F8[arg1].numUints = D_800FB6F8[arg1].numUints - 1;
 	D_800FC8E0 = D_800FC8E0 - 1;
 	if (arg0 < D_800FC8E2) {
 		D_800FC8E2 = arg0;
@@ -340,7 +342,7 @@ void FreeInsideTripleEffectUnit(s16 arg0, u8 arg1)
 	if ((arg0 < 0) ||
 		(arg0 >= 0xC8) ||
 		(arg1 >= 0xF) ||
-		(((*(D_800FB6F8 + arg1)).unk0 != 0xB) && (new_var2[arg1].unk0 != 0xC)))
+		(((*(D_800FB6F8 + arg1)).type != 0xB) && (new_var2[arg1].type != 0xC)))
 	{
 	}
 	else
@@ -373,10 +375,10 @@ void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 
 // AI - Remove all effects from a slot
 void func_800839B8_16BA78(u8 arg0) {
-	if (D_800FB6F8[arg0].unk4 > 0) {
+	if (D_800FB6F8[arg0].numUints > 0) {
 		do {
 			FreeInsideEffectUnit(D_800FB6F8[arg0].unk6, arg0);
-		} while (D_800FB6F8[arg0].unk4 > 0);
+		} while (D_800FB6F8[arg0].numUints > 0);
 	}
 }
 
@@ -391,7 +393,7 @@ void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	s16 spreadZ;
 
 	template = (Frontend52690Unk8Motion *)(s32)&D_800FB7B0[D_800FB6F8[arg0].unk6].unk8;
-	spawnIdx = func_80083390_16B450(arg0);
+	spawnIdx = AllocateInsideEffectUnit(arg0);
 	if (spawnIdx == -3) {
 		return;
 	}
@@ -445,7 +447,8 @@ void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 }
 
 // AI - Create a burst effect (explosion) with randomized particle positions
-void func_80083F08_16BFC8(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12) {
+// US func_80083F08_16BFC8 (src: GUESS, high)
+void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12) {
 	s16 effect;
 	u8 slot;
 	Unk84EECEffect *entry;
@@ -456,10 +459,10 @@ void func_80083F08_16BFC8(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg
 	i = AllocateInsideEffect(2);
 	slot = i;
 	if (i != 0xFB) {
-		effect = func_80083390_16B450(slot);
+		effect = AllocateInsideEffectUnit(slot);
 		if (effect == -3) {
 			osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
-			func_80083300_16B3C0(slot);
+			FreeInsideEffect(slot);
 			return;
 		}
 
@@ -507,10 +510,10 @@ void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 ar
 	slot = AllocateInsideEffect(2);
 	effect = slot;
 	if (effect != 0xFB) {
-		effect = func_80083390_16B450(slot);
+		effect = AllocateInsideEffectUnit(slot);
 		if (effect == -3) {
 			osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
-			func_80083300_16B3C0(slot);
+			FreeInsideEffect(slot);
 			return;
 		}
 
@@ -568,7 +571,7 @@ void func_80084258_16C318(u8 arg0) {
 				life = s2->unk9;
 				if (life == 0) {
 					func_800839B8_16BA78(arg0);
-					func_80083300_16B3C0(arg0);
+					FreeInsideEffect(arg0);
 					return;
 				}
 
@@ -586,9 +589,9 @@ void func_80084258_16C318(u8 arg0) {
 				if (dstPos->unk9 < 0xF) {
 					s16 nextEffect;
 
-					if (owner->unk4 < 3) {
+					if (owner->numUints < 3) {
 						func_800839B8_16BA78(arg0);
-						func_80083300_16B3C0(arg0);
+						FreeInsideEffect(arg0);
 						return;
 					}
 					nextEffect = D_800FB7B0[effect].unk4;
@@ -639,7 +642,7 @@ void func_80084628_16C6E8(u8 arg0) {
 	s32 third;
 	basePos = (Unk84EECEffectPositionView *)&D_800FB7B0[(s32)D_800FB6F8[arg0].unk6].unk8;
 	spread = D_800FB7B0[(s32)D_800FB6F8[arg0].unk6].unk2;
-	effect = func_80083390_16B450(arg0);
+	effect = AllocateInsideEffectUnit(arg0);
 	if (effect == -3) {
 		return;
 	}
@@ -681,7 +684,7 @@ void func_80084980_16CA40(u8 arg0, u8 arg1)
 	{
 		return;
 	}
-	effect = func_80083390_16B450(arg1);
+	effect = AllocateInsideEffectUnit(arg1);
 	if (effect == -3)
 	{
 		return;
@@ -719,7 +722,8 @@ s32 func_80084C18_16CCD8(u8 arg0)
 }
 
 // Create a fire effect
-u8 func_80084C68_16CD28(s16 arg0, volatile s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// US func_80084C68_16CD28 (src: GUESS, high)
+u8 StartInsideFireEffect(s16 arg0, volatile s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	Unk84EECEffect *entry;
 	Unk84EECEffectTailUpdate *data;
 	s16 effect;
@@ -730,7 +734,7 @@ u8 func_80084C68_16CD28(s16 arg0, volatile s16 arg1, s16 arg2, u16 arg3, u16 arg
 		effect = func_80083584_16B644(slot);
 		if (effect == -3) {
 			osSyncPrintf("EFFECTS WARNING : Cannot start fire effect - there are no units left\n");
-			func_80083300_16B3C0(slot);
+			FreeInsideEffect(slot);
 			return 0xFB;
 		}
 
@@ -851,7 +855,7 @@ s16 func_8008506C_16D12C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	Unk84EECEffectTailUpdate *temp_s0;
 	s16 effect;
-	effect = func_80083390_16B450(0xC);
+	effect = AllocateInsideEffectUnit(0xC);
 	if (effect != -3)
 	{
 		temp_s0 = (Unk84EECEffectTailUpdate *)&D_800FB7B0[effect].unk8;
@@ -884,7 +888,7 @@ void func_800852B8_16D378(u8 arg0) {
 	headIndex &= -1;
 	templateIndex = D_800FB7B0[headIndex].unk4;
 	head[0] = &D_800FB7B0[headIndex];
-	index = func_80083390_16B450(arg0);
+	index = AllocateInsideEffectUnit(arg0);
 	if (index == -3) {
 		return;
 	}
@@ -935,7 +939,7 @@ void func_8008568C_16D74C(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg
 	Unk84EECEffect *entry;
 
 	temp_arg0 = arg0;
-	effect = func_80083390_16B450(0xB);
+	effect = AllocateInsideEffectUnit(0xB);
 	if (effect != -3) {
 		entry = &D_800FB7B0[effect];
 			entry->unk8 = temp_arg0;
@@ -955,7 +959,8 @@ void func_8008568C_16D74C(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg
 }
 
 // AI - Create a multi-part debris/shatter effect with two linked entries
-u8 func_8008574C_16D80C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13) {
+// US func_8008574C_16D80C (src: GUESS, high)
+u8 CreateInsideSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13) {
 	s32 pad0;
 	s32 pad1;
 	s32 pad2;
@@ -978,7 +983,7 @@ u8 func_8008574C_16D80C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,
 		temp = arg10;
 		if (effect == -3) {
 			osSyncPrintf("INSIDE EFFECTS WARNING : Spurt effect not created - could not allocated any units\n");
-			func_80083300_16B3C0(ret);
+			FreeInsideEffect(ret);
 			return 0xFB;
 		} else {
 			entry = &D_800FB7B0[effect];
@@ -1036,7 +1041,7 @@ u8 func_8008574C_16D80C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,
 
 // AI - Wrapper to create a debris effect with preset parameters
 void func_800858F4_16D9B4(s16 arg0, s16 arg1, s16 arg2) {
-	func_8008574C_16D80C(arg0, arg1, arg2, 0, 0x78, 0, 0x28, 8, 0x1E, 0x96, 0xAA, 0xB4, 0xFF, 0x78);
+	CreateInsideSpurtEffect(arg0, arg1, arg2, 0, 0x78, 0, 0x28, 8, 0x1E, 0x96, 0xAA, 0xB4, 0xFF, 0x78);
 }
 
 // AI - Create a random scatter effect with sub-particle burst
@@ -1047,7 +1052,7 @@ s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg
 	s16 ret;
 	EffectRandomPair random;
 
-	ret = func_80083390_16B450(0xE);
+	ret = AllocateInsideEffectUnit(0xE);
 	if (ret != -3) {
 		D_800FB7B0[ret].unk2 = arg0;
 		scratch.data = (UnkScatterEffectTail *)&D_800FB7B0[ret].unk8;
@@ -1074,7 +1079,7 @@ s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg
 		random.values.first = func_800038E0_44E0();
 		random.values.second = func_800038E0_44E0();
 		scratch.randomValue = func_800038E0_44E0();
-		func_80083F08_16BFC8(arg3, arg4, arg5, dirX, (random.values.first % 60) + 0x41, dirY, 0x1E, (random.values.second % 60) + 0x46, (scratch.randomValue % 3) + 3, 0xA, 0xC8, 0xC8, 0xFF);
+		CreateInsideSparksSystem(arg3, arg4, arg5, dirX, (random.values.first % 60) + 0x41, dirY, 0x1E, (random.values.second % 60) + 0x46, (scratch.randomValue % 3) + 3, 0xA, 0xC8, 0xC8, 0xFF);
 	}
 
 	return ret;
@@ -1107,9 +1112,9 @@ void func_80085D40_16DE00(u8 arg0) {
 	for (;;) {
 		temp_s0 = (Unk84EECEffectTailUpdate *)&D_800FB7B0[var_s3].unk8;
 		if (D_800FB7B0[var_s3].unk11 < 0x1E) {
-			if ((temp_s4->unk2 == 0xF1) && (temp_s4->unk4 == 1)) {
+			if ((temp_s4->unk2 == 0xF1) && (temp_s4->numUints == 1)) {
 				func_800839B8_16BA78(arg0);
-				func_80083300_16B3C0(arg0);
+				FreeInsideEffect(arg0);
 				return;
 			}
 
@@ -1196,12 +1201,12 @@ void func_80085F28_16DFE8(u8 arg0) {
 		s16 slotIndex;
 
 		slotIndex = savedSlot[0]->unk2;
-		if (D_800FB6F8[slotIndex].unk4 < 0x23) {
+		if (D_800FB6F8[slotIndex].numUints < 0x23) {
 			func_80084980_16CA40(arg0, slotIndex);
 		}
 	}
 
-	if (((func_800038E0_44E0() % 2) == randomMatch) && (savedSlot[0]->unk4 < 0x14)) {
+	if (((func_800038E0_44E0() % 2) == randomMatch) && (savedSlot[0]->numUints < 0x14)) {
 		func_80084628_16C6E8(arg0);
 	}
 
@@ -1224,7 +1229,7 @@ void func_80085F28_16DFE8(u8 arg0) {
 					D_800FB6F8[expirationIndex].unk2 = 0xF1;
 				}
 				func_800839B8_16BA78(arg0);
-				func_80083300_16B3C0(arg0);
+				FreeInsideEffect(arg0);
 				return;
 			}
 		}
@@ -1423,9 +1428,9 @@ void func_80086B34_16EBF4(u8 arg0) {
 			if (entryTail->unk2 < 2) {
 				func_8008568C_16D74C(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
 
-				if ((slot->unk4 < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
+				if ((slot->numUints < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
 					func_800839B8_16BA78(slotIdx);
-					func_80083300_16B3C0(slotIdx);
+					FreeInsideEffect(slotIdx);
 					return;
 				}
 
@@ -1459,7 +1464,7 @@ void func_80086D88_16EE48(void) {
 	s32 i;
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
-		switch (D_800FB6F8[i].unk0) {
+		switch (D_800FB6F8[i].type) {
 			case 0:
 				func_80085F28_16DFE8(i);
 				break;
@@ -1494,12 +1499,12 @@ void func_80086D88_16EE48(void) {
 // Remove a slot and clean up its linked effects.
 void func_80086E90_16EF50(u8 arg0) {
 	if (arg0 < 0xF) {
-		if (D_800FB6F8[arg0].unk0 == 0) {
+		if (D_800FB6F8[arg0].type == 0) {
 			func_800839B8_16BA78(arg0);
 			if (D_800FB6F8[arg0].unk2 != 0xFB) {
 				D_800FB6F8[D_800FB6F8[arg0].unk2].unk2 = 0xF1;
 			}
-			func_80083300_16B3C0(arg0);
+			FreeInsideEffect(arg0);
 		}
 	}
 }
@@ -2052,7 +2057,7 @@ void func_80089408_1714C8(u8 arg0) {
 	s32 temp;
 
 	srcIndex = D_800FB6F8[arg0].unk6;
-	dstIndex = func_80083390_16B450(arg0);
+	dstIndex = AllocateInsideEffectUnit(arg0);
 	if (dstIndex != -3) {
 		srcPos = (EffectParticlePayload *)(s32)&D_800FB7B0[srcIndex].unk8;
 		temp = srcPos->unkA;
@@ -2091,7 +2096,8 @@ void func_80089408_1714C8(u8 arg0) {
 }
 
 // Create a large candle(?) flame effect
-u8 func_80089648_171708(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6)
+// US func_80089648_171708 (src: GUESS, high)
+u8 CreateInsideJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6)
 {
 	f32 dummy1;
 	f32 dummy2;
@@ -2099,11 +2105,11 @@ u8 func_80089648_171708(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,
 	s32 effect;
 	if (slot != 0xFB)
 	{
-		effect = func_80083390_16B450(slot);
+		effect = AllocateInsideEffectUnit(slot);
 		if (effect == (-3))
 		{
 			osSyncPrintf("EFFECTS WARNING: Failed to create a jet stream - could not allocate any units\n", (unsigned long)slot);
-			func_80083300_16B3C0(slot);
+			FreeInsideEffect(slot);
 			return 0xFB;
 		}
 		D_800FB7B0[effect].unk8 = arg0 * 4;
@@ -2132,10 +2138,10 @@ void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 // AI - Handle cleanup for slot type 8 effects
 void func_80089794_171854(u8 arg0) {
-	if ((arg0 < 0xF) && (D_800FB6F8[arg0].unk0 == 8)) {
-		if ((s32)D_800FB6F8[arg0].unk4 < 2) {
+	if ((arg0 < 0xF) && (D_800FB6F8[arg0].type == 8)) {
+		if ((s32)D_800FB6F8[arg0].numUints < 2) {
 			func_800839B8_16BA78(arg0);
-			func_80083300_16B3C0(arg0);
+			FreeInsideEffect(arg0);
 			return;
 		}
 		D_800FB7B0[D_800FB6F8[arg0].unk6].unk11 = 0;
@@ -2172,9 +2178,9 @@ void func_80089834_1718F4(u8 arg0) {
 			temp_s0 = (Unk89834Pos *)&D_800FB7B0[var_s0].unk8;
 			if (D_800FB7B0[var_s0].unk11 < 0x34) {
 				s16 temp_s2;
-				if ((temp_s3->unk4 < 3) && (D_800FB7B0[temp_s3->unk6].unk11 == 0)) {
+				if ((temp_s3->numUints < 3) && (D_800FB7B0[temp_s3->unk6].unk11 == 0)) {
 					func_800839B8_16BA78(arg0);
-					func_80083300_16B3C0(arg0);
+					FreeInsideEffect(arg0);
 					return;
 				}
 				temp_s2 = D_800FB7B0[var_s0].unk4;
@@ -2571,23 +2577,23 @@ void func_8008B0AC_17316C(void) {
 	D_800FC8E2 = 0;
 	D_800FC8E0 = 0;
 
-	D_800FB6F8[14].unk0 = 3;
-	D_800FB6F8[14].unk4 = 0;
+	D_800FB6F8[14].type = 3;
+	D_800FB6F8[14].numUints = 0;
 	D_800FB6F8[14].unk6 = -6;
 	D_800FB6F8[14].unk8 = -6;
 
-	D_800FB6F8[13].unk0 = 4;
-	D_800FB6F8[13].unk4 = 0;
+	D_800FB6F8[13].type = 4;
+	D_800FB6F8[13].numUints = 0;
 	D_800FB6F8[13].unk6 = -6;
 	D_800FB6F8[13].unk8 = -6;
 
-	D_800FB6F8[12].unk0 = 5;
-	D_800FB6F8[12].unk4 = 0;
+	D_800FB6F8[12].type = 5;
+	D_800FB6F8[12].numUints = 0;
 	D_800FB6F8[12].unk6 = -6;
 	D_800FB6F8[12].unk8 = -6;
 
-	D_800FB6F8[11].unk0 = 6;
-	D_800FB6F8[11].unk4 = 0;
+	D_800FB6F8[11].type = 6;
+	D_800FB6F8[11].numUints = 0;
 	D_800FB6F8[11].unk6 = -6;
 	D_800FB6F8[11].unk8 = -6;
 
@@ -2617,8 +2623,8 @@ void func_8008B1A8_173268(void) {
 	func_8008A704_1727C4();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
-		if (D_800FB6F8[i].unk0 != 0xFA) {
-			switch (D_800FB6F8[i].unk0) {
+		if (D_800FB6F8[i].type != 0xFA) {
+			switch (D_800FB6F8[i].type) {
 				case 0:
 					func_80086FC4_16F084(i);
 					break;
@@ -2646,7 +2652,7 @@ void func_8008B1A8_173268(void) {
 					func_80089BCC_171C8C(i);
 					break;
 				default:
-					osSyncPrintf("INSIDE FX WARNING : Call to draw an effect of unknown type %d.\n", D_800FB6F8[i].unk0);
+					osSyncPrintf("INSIDE FX WARNING : Call to draw an effect of unknown type %d.\n", D_800FB6F8[i].type);
 					break;
 			}
 		}
@@ -2658,12 +2664,12 @@ void func_8008B1A8_173268(void) {
 // AI - Main update and render entry point: update effects, then render
 void func_8008B474_173534(void) {
 	func_8008311C_16B1DC();
-	D_800FB6F0.x = (s16) D_800E6A78.unk4C - D_800FB6E8.x;
+	D_800FB6F0.x = (s16) D_800E6A78.realXPosition - D_800FB6E8.x;
 	D_800FB6F0.y = (s16) D_800E6A78.unk50 - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.unk54 - D_800FB6E8.z;
 	func_80086D88_16EE48();
 	func_8008A5E4_1726A4();
-	D_800FB6E8.x = (s16) (s32) D_800E6A78.unk4C;
+	D_800FB6E8.x = (s16) (s32) D_800E6A78.realXPosition;
 	D_800FB6E8.y = (s16) (s32) D_800E6A78.unk50;
 	D_800FB6E8.z = (s16) (s32) D_800E6A78.unk54;
 }

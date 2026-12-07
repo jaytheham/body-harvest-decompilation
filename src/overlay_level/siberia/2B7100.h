@@ -2,7 +2,7 @@
 #define SIBERIA_2B7100_H
 
 /* Functions defined in the siberia level overlay (2B7100.c). */
-void func_802D4CD0_2B7100(s32 arg0, s32 arg1);
+void RunSiberiaMissionFunction(s32 arg0, s32 arg1);
 void func_802D4DCC_2B71FC(void);
 void func_802D4F1C_2B734C(void);
 void func_802D5754_2B7B84(void);
@@ -59,7 +59,7 @@ void func_802E0298_2C26C8(u8 arg0);
 void func_802E0B08_2C2F38(u8);
 
 void func_802D5980_2B7DB0(void);
-void func_802D5B58_2B7F88(void);
+void MakeTrainVulnerable(void);
 void func_802D62B4_2B86E4(void);
 void func_802D6340_2B8770(void);
 void func_802D670C_2B8B3C(void);

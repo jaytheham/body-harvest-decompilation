@@ -445,16 +445,17 @@ void func_800C1150_D0100(void) {
 
 void func_800C1268_D0218(f32 arg0, f32 arg1, f32 arg2) { D_80153BA0.x = arg0; D_80153BA0.y = arg1; D_80153BA0.z = arg2; }
 
-void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
+// US func_800C1288_D0238 (src: GUESS, medium)
+void CreateEffectInSlot(u8 arg0, u8 arg1, s32 arg2) {
 	u8 var_v0;
 
 	if (arg0 < 0x1E) {
 		D_80154088[arg0].unk1 = 0;
-		D_80154088[arg0].unk0 = arg1;
+		D_80154088[arg0].type = arg1;
 		if (arg2 != 0) {
 			D_80154088[arg0].unk1 |= 8;
 		}
-		D_80154088[arg0].unk4 = 0;
+		D_80154088[arg0].numUints = 0;
 		D_80154088[arg0].unk6 = -6;
 		D_80154088[arg0].unk8 = -6;
 		D_80154088[arg0].unkA = -6;
@@ -463,7 +464,7 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 		var_v0 = arg0;
 		if (arg0 < 0x1E) {
 			do {
-				if (D_80154088[var_v0].unk0 == 0xFA) {
+				if (D_80154088[var_v0].type == 0xFA) {
 					D_8015430C = var_v0;
 					var_v0 = 0x1E;
 				}
@@ -478,11 +479,11 @@ void func_800C1288_D0238(u8 arg0, u8 arg1, s32 arg2) {
 // US func_800C1384_D0334 (src: GUESS, high)
 // EU func_800C13B4_D0E94
 void FreeEffect(u8 arg0) {
-	if (D_80154088[arg0].unk0 == EFFECT_TYPE_FREE) {
+	if (D_80154088[arg0].type == EFFECT_TYPE_FREE) {
 		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
 		return;
 	}
-	D_80154088[arg0].unk0 = 0xFA;
+	D_80154088[arg0].type = 0xFA;
 	D_80154088[arg0].unk1 = 0;
 	D_80154304--;
 	if (arg0 < D_8015430C) {
@@ -503,12 +504,12 @@ void FreeAllEffectUnits(u8 arg0, s32 arg1)
 	{
 		entry = &D_80154088[arg0];
 	}
-	if (entry->unk0 == 0xFA)
+	if (entry->type == 0xFA)
 	{
 		osSyncPrintf("ERROR : freeing all effect units for unused effect\n");
 		return;
 	}
-	while (entry->unk4 > 0)
+	while (entry->numUints > 0)
 	{
 		FreeEffectUnit(entry->unk6, arg0, arg1);
 	}
@@ -541,7 +542,7 @@ u8 AllocateDynamicEffect(u8 arg0) {
 		temp_slot = 0xFB;
 	} else {
 		temp_slot = D_8015430C;
-		func_800C1288_D0238(temp_slot, arg0, 0);
+		CreateEffectInSlot(temp_slot, arg0, 0);
 	}
 	result_slot = temp_slot;
 	return result_slot;
@@ -574,7 +575,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 			entry = &D_80154088[arg0];
 		}
 
-		if (entry->unk4 == 0) {
+		if (entry->numUints == 0) {
 			entry->unk6 = arg2;
 					unit->unk6 = -4;
 		} else {
@@ -583,7 +584,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 		}
 
 		entry->unk8 = arg2;
-		entry->unk4++;
+		entry->numUints++;
 		D_8015430E++;
 		D_80154310 = 0x190;
 
@@ -618,10 +619,10 @@ s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	}
 	if (D_8015430E >= 0x190) {
 		if (arg1 != 0) {
-			osSyncPrintf("WARNING - New permanent effect unit (type %d) cannot be allocated - out of space.\n", D_801541F8[arg0].unk0);
+			osSyncPrintf("WARNING - New permanent effect unit (type %d) cannot be allocated - out of space.\n", D_801541F8[arg0].type);
 			var_a2 = -3;
 		} else {
-			osSyncPrintf("WARNING - New dynamic effect unit (type %d) cannot be allocated - out of space.\n", D_80154088[arg0].unk0);
+			osSyncPrintf("WARNING - New dynamic effect unit (type %d) cannot be allocated - out of space.\n", D_80154088[arg0].type);
 			var_a2 = -3;
 		}
 	} else {
@@ -717,7 +718,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 		effect = &D_80154088[arg1];
 	}
 
-	switch (effect->unk4) {
+	switch (effect->numUints) {
 		case 0:
 			osSyncPrintf("ERROR : Tried to kill unit from effect which has no units.\n");
 			effect->unk6 = -6;
@@ -759,7 +760,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 
 	unit->unk0 = 0;
 	unit->unk1 = 0xFF;
-	effect->unk4--;
+	effect->numUints--;
 	D_8015430E--;
 	if (arg0 < D_80154310) {
 		D_80154310 = arg0;
@@ -808,7 +809,7 @@ void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	SmokePuffState *puff;
 	s16 sp42;
 	if (arg3 < 0x1E) {
-		if (D_80154088[arg3].unk0 == 0) {
+		if (D_80154088[arg3].type == 0) {
 			if ((D_80156ED8 != 1) || ((func_800038E0_44E0() % 9) < 6)) {
 				if ((D_80156ED8 != 2) || ((func_800038E0_44E0() % 9) < 3)) {
 					sp42 = func_800C18D0_D0880(arg3);
@@ -875,14 +876,15 @@ s32 func_800C2274_D1224(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // effect type 1
-void func_800C22EC_D129C(u8 arg0) {
+// US func_800C22EC_D129C (src: GUESS, high)
+void UpdateSmokeTrailEffect(u8 arg0) {
 	s16 unitId;
 	s16 nextUnit;
 	EffectParticlePayload* motion;
 
 	unitId = D_80154088[arg0].unk6;
 
-	if ((arg0 == 0xFB) || (D_80154088[arg0].unk0 == 0xFA)) {
+	if ((arg0 == 0xFB) || (D_80154088[arg0].type == 0xFA)) {
 		osSyncPrintf("** WARNING: tried to update a smoke trail effect that doesn't exist! **\n");
 		return;
 	}
@@ -894,7 +896,7 @@ void func_800C22EC_D129C(u8 arg0) {
 	}
 
 	if (unitId != -5) {
-		if (D_80154088[arg0].unk4 > 0) {
+		if (D_80154088[arg0].numUints > 0) {
 		do {
 			motion = (EffectParticlePayload*)&effectUnits[unitId].unk8;
 			if (effectUnits[unitId].unk11 < 0x14) {
@@ -921,7 +923,7 @@ void func_800C22EC_D129C(u8 arg0) {
 			if (unitId == -5) {
 				break;
 			}
-			} while (D_80154088[arg0].unk4 > 0);
+			} while (D_80154088[arg0].numUints > 0);
 		}
 	}
 }
@@ -930,7 +932,7 @@ void func_800C22EC_D129C(u8 arg0) {
 // US func_800C2554_D1504 (src: GUESS, high)
 // EU func_800C2584_D2064
 void KillSmokePuffUnit(s16 arg0, u8 arg1) {
-	if (arg1 >= 0x1E || D_80154088[arg1].unk0 != 0) {
+	if (arg1 >= 0x1E || D_80154088[arg1].type != 0) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill smoke puff unit which does not exist!\n");
 		return;
 	}
@@ -969,7 +971,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 
 	gDPPipeSync(displayListCursor++);
 
-	if (effect->unk4 >= 2) {
+	if (effect->numUints >= 2) {
 		unitId = effect->unk8;
 		entry = &effectUnits[unitId];
 		nextId = entry->unk6;
@@ -988,7 +990,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 	}
 
 	i = 0;
-	if (D_80154088[arg0].unk4 > 0) {
+	if (D_80154088[arg0].numUints > 0) {
 		do {
 			entry = &effectUnits[unitId];
 			D_80153BB8.x = entry->unk8;
@@ -1000,7 +1002,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 			func_800DB350_EA300();
 			D_80156EDA += 4;
 
-			if ((D_80154088[arg0].unk1 & 2) && (i < (D_80154088[arg0].unk4 - 1))) {
+			if ((D_80154088[arg0].unk1 & 2) && (i < (D_80154088[arg0].numUints - 1))) {
 				if (dot < 0.0f) {
 					nextId = effectUnits[unitId].unk4;
 				} else {
@@ -1024,7 +1026,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 			} else {
 				unitId = effectUnits[unitId].unk6;
 			}
-		} while (i < D_80154088[arg0].unk4);
+		} while (i < D_80154088[arg0].numUints);
 	}
 }
 
@@ -1138,7 +1140,7 @@ void func_800C2EE4_D1E94(u8 arg0) {
 		if (((s8 *)p)[4] < 0 && p[0] < 0x19) {
 			if (root[9] == 2) {
 				nextUnitId = effectUnits[currentUnitId].unk4;
-				if (D_80154088[arg0].unk4 < 3) {
+				if (D_80154088[arg0].numUints < 3) {
 					FreeAllEffectUnits(arg0, 0);
 					FreeEffect(arg0);
 					return;
@@ -1192,10 +1194,11 @@ void func_800C2EE4_D1E94(u8 arg0) {
 }
 
 // Update photon effect?
-void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_800C31AC_D215C (src: GUESS, high)
+void UpdatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	EffectParticlePayload *sub;
 
-	if (arg3 >= 0x1E || D_80154088[arg3].unk0 != 1 || D_80154088[arg3].unk0 == 0xFA
+	if (arg3 >= 0x1E || D_80154088[arg3].type != 1 || D_80154088[arg3].type == 0xFA
 		|| !(effectUnits[D_80154088[arg3].unkA].unk0 & 1)) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to update photon effect which does not exist!\n", arg1, arg2);
 		return;
@@ -1211,7 +1214,7 @@ void func_800C31AC_D215C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 // US func_800C3288_D2238 (src: GUESS, high)
 // EU func_800C32B8_D2D98
 void KillPhotonEffect(u8 arg0) {
-	if (arg0 >= 0x1E || D_80154088[arg0].unk0 != 1) {
+	if (arg0 >= 0x1E || D_80154088[arg0].type != 1) {
 		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill photon effect which does not exist!\n");
 		return;
 	}
@@ -1245,7 +1248,7 @@ void func_800C3300_D22B0(u8 arg0) {
 	headIndex = effect->unkA;
 	entry = &effectUnits[headIndex];
 	baseSub = &entry->photonEmitter;
-	count = effect->unk4 - 1;
+	count = effect->numUints - 1;
 
 	if (func_800B93AC_C835C(entry->unk8, entry->unkC, (u16)(entry->unk2 * 4), (s16)(D_80047954 * 4), (s32)(D_8004795C * 4),
 			0x4000 - cameraViewYaw) != 0) {
@@ -1446,7 +1449,8 @@ s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg
 
 
 // Move fire effect?
-void func_800C3D88_D2D38(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800C3D88_D2D38 (src: GUESS, high)
+void MoveFireEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 	if (arg3 != -3) {
 		entry = &effectUnits[arg3];
@@ -1979,7 +1983,7 @@ void func_800C5894_D4844(u8 arg0) {
 				continue;
 			} else {
 				if ((particle->unk9 < 0xF) || !(waterLevel < particle->unk2)) {
-					if (D_80154088[arg0].unk4 < 3) {
+					if (D_80154088[arg0].numUints < 3) {
 						FreeAllEffectUnits(effectId, 0);
 						FreeEffect(effectId);
 						return;
@@ -2080,8 +2084,8 @@ void func_800C5D14_D4CC4(u8 arg0) {
 			} while (index != -5 && index != -6);
 		}
 
-		D_80156EDA += D_80154088[arg0].unk4 * 2;
-		D_80153B88 += D_80154088[arg0].unk4;
+		D_80156EDA += D_80154088[arg0].numUints * 2;
+		D_80153B88 += D_80154088[arg0].numUints;
 	}
 }
 
@@ -2687,12 +2691,12 @@ void func_800C8294_D7244(void) {
 			if (entrySub->flags & 1) {
 				if (entrySub->flags & 0x18) {
 					if (effectUnits[linkedIndex].displayList == (Gfx *)&D_502D390) {
-						if ((D_80031420 & 3) == 3) {
-							if ((D_80031420 & 3) && (currentLevel == LEVEL_SIBERIA) &&
+						if ((gameState & 3) == 3) {
+							if ((gameState & 3) && (currentLevel == LEVEL_SIBERIA) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
 								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0, 0xFF, 0, 0xFF);
-							} else if ((D_80031420 & 3) == 3) {
+							} else if ((gameState & 3) == 3) {
 								func_800DF9C8_EE978(entrySub->position[0], entrySub->position[1], entrySub->position[2], 0x32, 0, &sp84);
 								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0xFF, 0, 0, 0xFF);
@@ -2853,7 +2857,7 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 		return;
 	}
 
-	if (D_80154088[arg3].unk0 != 3)
+	if (D_80154088[arg3].type != 3)
 	{
 		return;
 	}
@@ -2908,7 +2912,7 @@ void func_800C8F5C_D7F0C(u8 arg0) {
 		if (effectUnits[index].unk11 < 10) {
 			nextIndex = effectUnits[index].unk4;
 			FreeEffectUnit(index, arg0, 0);
-			if (effect->unk4 == 1) {
+			if (effect->numUints == 1) {
 				FreeEffectUnit(effect->unk6, arg0, 0);
 				FreeEffect(arg0);
 				return;
@@ -2959,7 +2963,7 @@ void func_800C927C_D822C(u8 arg0) {
 		} while ((index != -5) && (index != -6));
 	}
 
-	D_80156EDA_Draw += effect->unk4 * 4;
+	D_80156EDA_Draw += effect->numUints * 4;
 }
 
 // water surface splash effect generator?
@@ -3427,7 +3431,7 @@ void func_800CA848_D97F8(u8 arg0) {
 					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(waterLevel + 3), currentBytes->position[2], 0x32, 1);
 					func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
 						rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
-					if (effect->unk4 < 4 && leaderBytes->intensity == 0) {
+					if (effect->numUints < 4 && leaderBytes->intensity == 0) {
 						FreeAllEffectUnits(arg0, 0);
 						FreeEffect(arg0);
 						return;
@@ -3449,7 +3453,7 @@ void func_800CA848_D97F8(u8 arg0) {
 							func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
 								rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 						}
-						if (effect->unk4 < 4 && leaderBytes->intensity == 0) {
+						if (effect->numUints < 4 && leaderBytes->intensity == 0) {
 							FreeAllEffectUnits(arg0, 0);
 							FreeEffect(arg0);
 							return;
@@ -3476,7 +3480,7 @@ void func_800CA848_D97F8(u8 arg0) {
 		}
 	}
 	rootBytes = (EffectInterpolationState *)&root->unk8;
-	if (effect->unk4 < 3) {
+	if (effect->numUints < 3) {
 		FreeAllEffectUnits(arg0, 0);
 		FreeEffect(arg0);
 		return;
@@ -3610,7 +3614,8 @@ s16 func_800CB19C_DA14C(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // Update bubble effect?
-void func_800CB23C_DA1EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 arg5) {
+// US func_800CB23C_DA1EC (src: GUESS, high)
+void UpdateBubbleEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 arg5) {
 	u8 *base;
 
 	if (arg4 != -3 && arg4 < 0x190) {
@@ -3966,7 +3971,7 @@ void func_800CC090_DB040(void) {
 			groundPosition.x = strip->x;
 			groundPosition.z = strip->z;
 			if (strip->phase == 5) {
-				func_800B99A8_C8958(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.r, 80, 20, 0);
+				CreateLandRingEffect(&groundPosition, 30, 500, 255, &D_8013DF80_14CF30.r, 80, 20, 0);
 			}
 
 			index = effectUnits[index].unk4;
@@ -4181,12 +4186,13 @@ u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 }
 
 // Update jet stream effect?
-void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_800CD2E8_DC298 (src: GUESS, high)
+void UpdateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	Unk80154318Entry *temp_v0;
 	s16 temp_v1;
 
 	if (arg3 != 0xFB) {
-		if (D_80154088[arg3].unk0 != 0xFA) {
+		if (D_80154088[arg3].type != 0xFA) {
 			temp_v1 = D_80154088[arg3].unk6;
 			temp_v0 = &effectUnits[temp_v1];
 			temp_v0->unkA = arg1;
@@ -4202,8 +4208,8 @@ void func_800CD2E8_DC298(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 // EU func_800CD3C0_DCEA0
 void StopJetStreamEffect(u8 arg0) {
 	if (arg0 < 0x1E) {
-		if (D_80154088[arg0].unk0 == 5) {
-			if (D_80154088[arg0].unk4 < 2) {
+		if (D_80154088[arg0].type == 5) {
+			if (D_80154088[arg0].numUints < 2) {
 				FreeAllEffectUnits(arg0, 0);
 				FreeEffect(arg0);
 				return;
@@ -4238,7 +4244,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 				entry = &effectUnits[index];
 				sub = (JetStreamParticleState *)&entry->unk8;
 				if (entry->unk11 < 0xD) {
-					if ((effect->unk4 < 3) && (effectUnits[effect->unk6].unk11 == 0)) {
+					if ((effect->numUints < 3) && (effectUnits[effect->unk6].unk11 == 0)) {
 						FreeAllEffectUnits(arg0, 0);
 						FreeEffect(arg0);
 						return;
@@ -4447,7 +4453,8 @@ void func_800CDDE4_DCD94(void) {
 }
 
 
-u8 func_800CE040_DCFF0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5)
+// US func_800CE040_DCFF0 (src: GUESS, high)
+u8 CreateWaterJetEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5)
 {
 	f32 dummy1;
 	f32 dummy2;
@@ -4477,7 +4484,7 @@ s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	s32 temp_v0;
 	Unk80154318Entry *temp_v1;
 
-	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 9) {
+	if (arg0 < 0x1E && D_80154088[arg0].type == 9) {
 		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
 			temp_v1 = &effectUnits[temp_v0];
@@ -4540,7 +4547,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					}
 				}
 
-				if (D_80154088[groupIndex].unk4 < 3) {
+				if (D_80154088[groupIndex].numUints < 3) {
 					FreeAllEffectUnits(groupId, 0);
 					FreeEffect(groupId);
 					return;
@@ -4569,7 +4576,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					}
 				}
 
-				if (D_80154088[groupIndex].unk4 < 3) {
+				if (D_80154088[groupIndex].numUints < 3) {
 					FreeAllEffectUnits(groupId, 0);
 					FreeEffect(groupId);
 					return;
@@ -4586,7 +4593,7 @@ void func_800CE1C0_DD170(u8 groupIndex) {
 					}
 				}
 
-				if (D_80154088[groupIndex].unk4 < 3) {
+				if (D_80154088[groupIndex].numUints < 3) {
 					FreeAllEffectUnits(groupId, 0);
 					FreeEffect(groupId);
 					return;
@@ -5013,21 +5020,21 @@ void func_800CF948_DE8F8(void) {
 
 				maxDist = vehicleTypes[vehicle->typeIndex].unkC + absRadius + 0x64;
 
-				dx = flare->position[0] - vehicle->unk0;
+				dx = flare->position[0] - vehicle->positionX;
 				if (-dx < dx) {
 					distanceX = dx;
 				} else {
 					distanceX = -dx;
 				}
 
-				dy = flare->position[1] - vehicle->unk2;
+				dy = flare->position[1] - vehicle->positionY;
 				if (-dy < dy) {
 					distanceY = dy;
 				} else {
 					distanceY = -dy;
 				}
 
-				dz = flare->position[2] - vehicle->unk4;
+				dz = flare->position[2] - vehicle->positionZ;
 				if (-dz < dz) {
 					distanceZ = dz;
 				} else {
@@ -5046,9 +5053,9 @@ void func_800CF948_DE8F8(void) {
 			for (i = 0; i < D_8014ECCC; i++) {
 				AlienInstance *alien = &alienInstances[D_8014D510[i]];
 				s16 radius = entry->unk2;
-				distanceX = flare->position[0] - alien->unk0;
-				distanceY = flare->position[1] - alien->unk2;
-				distanceZ = flare->position[2] - alien->unk4;
+				distanceX = flare->position[0] - alien->positionX;
+				distanceY = flare->position[1] - alien->positionY;
+				distanceZ = flare->position[2] - alien->positionZ;
 
 				if ((distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ) < (s32)(alienTypes[alien->typeIndex].unk8 + (radius * radius))) {
 					func_80088760_97710(alien);
@@ -5198,7 +5205,7 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 					}
 
 					func_800C1024_CFFD4(&dir, &dir);
-					func_800D16BC_E066C(arg0, arg1, arg2, arg0 + (s16)(s32)(dir.x * spread), arg1 + (s16)(s32)(dir.y * spread), arg2 + (s16)(s32)(dir.z * spread), (func_800038E0_44E0() % 6) + 6);
+					CreateLightningEffect(arg0, arg1, arg2, arg0 + (s16)(s32)(dir.x * spread), arg1 + (s16)(s32)(dir.y * spread), arg2 + (s16)(s32)(dir.z * spread), (func_800038E0_44E0() % 6) + 6);
 				}
 			}
 		}
@@ -5432,7 +5439,8 @@ void func_800D10D0_E0080(void) {
 	}
 }
 
-s32 func_800D16BC_E066C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+// US func_800D16BC_E066C (src: GUESS, high)
+s32 CreateLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 var_s1;
 	s32 var_v1;
 	s32 magnitude;
@@ -5499,7 +5507,7 @@ void func_800D19DC_E098C(u8 arg0, u8 arg1) {
 // EU func_800D1A4C_E152C
 void KillLightningEffect(u8 arg0) {
 	if (arg0 != 0xFB) {
-		if (D_80154088[arg0].unk0 == 8) {
+		if (D_80154088[arg0].type == 8) {
 			FreeAllEffectUnits(arg0, 0);
 			FreeEffect(arg0);
 			return;
@@ -5837,8 +5845,8 @@ void func_800D25D0_E1580(void) {
 		visual = &entry->ringVisual;
 		if (entry->unkF != 0) {
 			vehicle = D_80052B34;
-			dx = (vehicle->unk0 - visual->positionVector.x) >> 2;
-			dz = (vehicle->unk4 - visual->positionVector.z) >> 2;
+			dx = (vehicle->positionX - visual->positionVector.x) >> 2;
+			dz = (vehicle->positionZ - visual->positionVector.z) >> 2;
 			distance = (dx * dx) + (dz * dz);
 			cachedDistance = distance;
 			ring = (RingEmitterState *)(s32)effectUnits[linkedIndex].payload;
@@ -5850,8 +5858,8 @@ void func_800D25D0_E1580(void) {
 			}
 			otherVehicle = D_8013FD78_14ED28;
 			if ((otherVehicle != vehicle) && (otherVehicle->flags & 0x8000)) {
-				dx = (otherVehicle->unk0 - visual->positionVector.x) >> 2;
-				dz = (otherVehicle->unk4 - visual->positionVector.z) >> 2;
+				dx = (otherVehicle->positionX - visual->positionVector.x) >> 2;
+				dz = (otherVehicle->positionZ - visual->positionVector.z) >> 2;
 
 				width = ring->width;
 				distance = (dx * dx) + (dz * dz);
@@ -6349,7 +6357,8 @@ void func_800D4A78_E3A28(s16 arg0) {
 }
 
 // Update ring weapon bullet?
-void func_800D4AB0_E3A60(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D4AB0_E3A60 (src: GUESS, high)
+void UpdateRingWeaponBullet(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (arg0 != -3) {
 		Unk80154318Entry *entry = &effectUnits[arg0];
 		if (entry->unk0 & 1) {
@@ -6558,7 +6567,8 @@ void func_800D5588_E4538(s16 arg0) {
 }
 
 // Update triple spinner?
-void func_800D55C0_E4570(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D55C0_E4570 (src: GUESS, high)
+void UpdateTripleSpinner(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 
 	if (arg0 != -3) {
@@ -6734,7 +6744,7 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
 
-	if (arg0 < 0x1E && D_80154088[arg0].unk0 == 6) {
+	if (arg0 < 0x1E && D_80154088[arg0].type == 6) {
 		temp_v0 = AllocateEffectUnit(arg0, 0);
 		if (temp_v0 != -3) {
 			temp_v1 = &effectUnits[temp_v0];
@@ -6768,7 +6778,7 @@ void func_800D6140_E50F0(u8 arg0) {
 		entry->unk11 -= 0xC;
 		if ((u8)entry->unk11 < 0x14) {
 			FreeEffectUnit(next, arg0, 0);
-			if (sfx->unk4 < 2) {
+			if (sfx->numUints < 2) {
 				FreeAllEffectUnits(arg0, 0);
 				FreeEffect(arg0);
 				return;
@@ -7216,7 +7226,8 @@ void KillMiniPhotonEffect(s16 arg0) {
 }
 
 // Update mini photon effect?
-void func_800D76F4_E66A4(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D76F4_E66A4 (src: GUESS, high)
+void UpdateMiniPhotonEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u8 *temp_v1;
 	s16 *temp_v0;
 
@@ -7388,7 +7399,8 @@ void KillFireBallEffect(s16 arg0) {
 	FreeEffectUnit(arg0, 0x12, 1);
 }
 
-void func_800D8000_E6FB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800D8000_E6FB0 (src: GUESS, high)
+void UpdateFireBallEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 	s16 *temp_v0;
 	s16 *temp_v1;
@@ -7995,7 +8007,7 @@ void func_800D9E38_E8DE8(s16 arg0, s16 arg1) {
 
 	vehicle = &vehicleInstances[temp];
 
-	effectUnits[arg0].previousPosition[0] = vehicle->unk0; effectUnits[arg0].previousPosition[1] = vehicle->unk2 + 0x3C; effectUnits[arg0].previousPosition[2] = vehicle->unk4;
+	effectUnits[arg0].previousPosition[0] = vehicle->positionX; effectUnits[arg0].previousPosition[1] = vehicle->positionY + 0x3C; effectUnits[arg0].previousPosition[2] = vehicle->positionZ;
 
 	if ((effectUnits[arg0].unkC % 3) == 0) {
 		s16 effectId;
@@ -8017,7 +8029,7 @@ void func_800D9F60_E8F10(s32 arg0) {
 	VehicleInstance *vehicle;
 
 	vehicle = &vehicleInstances[arg0];
-	vars.temp_v0 = CreateGroupEffect(&func_800D9E38_E8DE8, 0x10, vehicle->unk0, vehicle->unk2, (s32)vehicle->unk4);
+	vars.temp_v0 = CreateGroupEffect(&func_800D9E38_E8DE8, 0x10, vehicle->positionX, vehicle->positionY, (s32)vehicle->positionZ);
 	vars.sp26 = (s16)vars.temp_v0;
 	if (vars.temp_v0 != -3) {
 		func_800153D8_15FD8(0x183);
@@ -8132,7 +8144,7 @@ void func_800DA510_E94C0(s16 arg0, s16 arg1) {
 		return;
 	}
 	func_800C1024_CFFD4(&dir, &dir);
-	effect = func_800D16BC_E066C(srcPos->previousPosition[0], srcPos->previousPosition[1], srcPos->previousPosition[2],
+	effect = CreateLightningEffect(srcPos->previousPosition[0], srcPos->previousPosition[1], srcPos->previousPosition[2],
 		srcPos->previousPosition[0] + (400.0 * dir.x),
 		srcPos->previousPosition[1] + (400.0 * dir.y),
 		srcPos->previousPosition[2] + (400.0 * dir.z), 1);
@@ -8167,19 +8179,19 @@ void func_800DA7CC_E977C(s16 arg0, s16 arg1) {
 
 	entryUnk8Bytes = effectUnits[arg1].payload;
 	if (effectUnits[arg1].unk8 != 0xFB) {
-		func_800DDD30_ECCE0(entryUnk8Bytes[1], D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x50), D_80052B34->unk4);
+		func_800DDD30_ECCE0(entryUnk8Bytes[1], D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x50), D_80052B34->positionZ);
 		func_800DDDE4_ECD94(entryUnk8Bytes[1], (u8)(effectUnits[arg0].unkC * 3));
 	}
 
 	value = effectUnits[arg0].unkC;
 	if ((value % 3) == 0) {
 		if (value < 0xA) {
-			CreateDirectionalSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x3C, 0xFF, 0x28,
+			CreateDirectionalSparksEffect(D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x3C), D_80052B34->positionZ, 0, 0xA, 0, 0x3C, 0xFF, 0x28,
 				0x1E, 0xC8, 0xC8, 0xFF);
 			return;
 		}
 
-		CreateDirectionalSparksEffect(D_80052B34->unk0, (s16)(D_80052B34->unk2 + 0x3C), D_80052B34->unk4, 0, 0xA, 0, 0x28, 0xFF, 1,
+		CreateDirectionalSparksEffect(D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x3C), D_80052B34->positionZ, 0, 0xA, 0, 0x28, 0xFF, 1,
 			0x14, 0xC8, 0xC8, 0xFF);
 	}
 }
@@ -8195,9 +8207,9 @@ void func_800DA994_E9944(void) {
 	vars.sp26 = (s16) vars.temp_v0;
 	if (vars.temp_v0 != -3) {
 		func_800D9A8C_E8A3C(vars.sp26, 0,
-			func_800DDB60_ECB10(D_80052B34->unk0,
-				(s16)(D_80052B34->unk2 + 0x50),
-				D_80052B34->unk4,
+			func_800DDB60_ECB10(D_80052B34->positionX,
+				(s16)(D_80052B34->positionY + 0x50),
+				D_80052B34->positionZ,
 				9,
 				0x78));
 	}
@@ -8249,7 +8261,7 @@ void func_800DABBC_E9B6C(void) {
 	s32 secondType;
 
 	for (i = 0; i < 0x1E; i++) {
-		type = D_80154088[i].unk0;
+		type = D_80154088[i].type;
 		// Preserve the selector copy used by the original switch.
 		switch (type ^ 0) {
 		case 2:
@@ -8257,7 +8269,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 0:
-			func_800C22EC_D129C(i);
+			UpdateSmokeTrailEffect(i);
 			continue;
 
 		case 1:
@@ -8304,7 +8316,7 @@ void func_800DABBC_E9B6C(void) {
 	}
 
 	for (i = 0; i < 0x16; i++) {
-		secondType = D_801541F8[i].unk0;
+		secondType = D_801541F8[i].type;
 		switch (secondType) {
 		case 22:
 			func_800C3E2C_D2DDC();
@@ -8414,7 +8426,7 @@ void func_800DAF24_E9ED4(u8 arg0) {
 	count = (func_800038E0_44E0() % 3) + 1;
 	entry = &D_80154088[arg0];
 	for (i = 0; i < count; i++) {
-		if (entry->unk4 < 0x96) {
+		if (entry->numUints < 0x96) {
 			func_800CA1B0_D9160(arg0);
 		}
 	}
@@ -8665,12 +8677,12 @@ void SortEffectsByDistance(void) {
 
 		effect = &D_80154088[i];
 		D_80157540[i] = 0xFE;
-		if (effect->unk0 != 0xFA) {
+		if (effect->type != 0xFA) {
 			if (!(effect->unk1 & 1)) {
 				distances[i] = -2;
 			} else {
 
-				switch (effect->unk0) {
+				switch (effect->type) {
 					case 0: {
 
 						position = effectUnits[effect->unkA].position;
@@ -9016,7 +9028,7 @@ void DrawZBufferedEffects(void) {
 			continue;
 		}
 
-		type = D_80154088[effect].unk0;
+		type = D_80154088[effect].type;
 		if (type == 0xFA) {
 			continue;
 		}
@@ -9077,7 +9089,7 @@ void DrawZBufferedEffects(void) {
 			continue;
 		}
 
-		type = D_801541F8[i].unk0;
+		type = D_801541F8[i].type;
 		switch (type) {
 			case 22:
 				func_800C4274_D3224();
@@ -9448,11 +9460,11 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 	sp3B = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].type + arg0 / 4;
 	sp36 = sins(D_80052B34->unk6);
 	sp38 = coss(D_80052B34->unk6);
-	sp46 = (s16)(s32)(D_80052B34->unk0 + ((f32)sp38 / 32768.0) * sp3E + ((f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0);
-	sp44 = D_80052B34->unk2 + sp3C;
+	sp46 = (s16)(s32)(D_80052B34->positionX + ((f32)sp38 / 32768.0) * sp3E + ((f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0);
+	sp44 = D_80052B34->positionY + sp3C;
 	sp36 = coss(D_80052B34->unk6);
 	sp38 = sins(D_80052B34->unk6);
-	slot = func_800DDB60_ECB10(sp46, sp44, (s16)(s32)(D_80052B34->unk4 + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
+	slot = func_800DDB60_ECB10(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
 	if (slot != 0xFF) {
 		D_80156EF0[slot].unkD = (s8)(0xDC - arg1 / 2);
 		D_80156EF0[slot].unk6 = arg1;
@@ -9697,7 +9709,7 @@ void func_800DFEE4_EEE94(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		func_800DEA08_ED9B8(arg0, arg1, arg2, 0x28, 8, 4, 0x14, 0xC8, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b);
 		CreateSpurtEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 4, func_800038E0_44E0() % 4, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b, 0xFF);
 	}
@@ -9706,15 +9718,16 @@ void func_800DFFC4_EEF74(s16 arg0, s16 arg1, s16 arg2) {
 void func_800E00F4_EF0A4(u8 arg0, u8 arg1) {
 	EffectSlot *entry = &D_801541F8[arg1];
 
-	entry->unk0 = arg0;
+	entry->type = arg0;
 	entry->unk1 = 0;
-	entry->unk4 = 0;
+	entry->numUints = 0;
 	entry->unk6 = -6;
 	entry->unk8 = -6;
 }
 
 // Init Special Effects?
-void func_800E0134_EF0E4(void) {
+// US func_800E0134_EF0E4 (src: GUESS, high)
+void InitSpecialEffects(void) {
 	u8 i;
 	u16 j;
 	u16 k;
@@ -9741,13 +9754,13 @@ void func_800E0134_EF0E4(void) {
 	func_800DDB18_ECAC8();
 
 	for (i = 0; i < 0x1E; i++) {
-		D_80154088[i].unk0 = 0xFA;
-		D_80154088[i].unk4 = 0;
+		D_80154088[i].type = 0xFA;
+		D_80154088[i].numUints = 0;
 	}
 
 	for (i = 0; i < 0x16; i++) {
-		D_801541F8[i].unk0 = 0xFA;
-		D_801541F8[i].unk4 = 0;
+		D_801541F8[i].type = 0xFA;
+		D_801541F8[i].numUints = 0;
 	}
 
 	for (k = 0; k < 0x190; k++) {
@@ -9805,8 +9818,8 @@ void DumpSpecialEffectsInfo(void) {
 
 	osSyncPrintf("\n\nDUMP SPECIAL EFFECTS INFO\n\n");
 	for (i = 0; i < 0x1E; i++) {
-		if (D_80154088[i].unk0 != 0xFA) {
-			osSyncPrintf("Effect %d :  Type %d  numUints %d\n", i, D_80154088[i].unk0, D_80154088[i].unk4);
+		if (D_80154088[i].type != 0xFA) {
+			osSyncPrintf("Effect %d :  Type %d  numUints %d\n", i, D_80154088[i].type, D_80154088[i].numUints);
 		}
 	}
 }
@@ -9827,7 +9840,7 @@ void func_800E05B4_EF564(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u16 sp50;
 	u16 sp4E;
 
-	if ((D_80031420 & 3) == 3) {
+	if ((gameState & 3) == 3) {
 		arg3 = arg3 / 16;
 		if (arg3 <= 0) {
 			arg3 = 1;
@@ -9856,7 +9869,7 @@ void func_800E0764_EF714(s16 arg0) {
 	u16 sp4E;
 	u16 sp4C;
 
-	if ((D_80031420 & 3) == 3) {
+	if ((gameState & 3) == 3) {
 		arg0 = arg0 / 16;
 		if (arg0 <= 0) {
 			arg0 = 1;
@@ -9869,7 +9882,7 @@ void func_800E0764_EF714(s16 arg0) {
 		sp50 = func_800038E0_44E0();
 		sp52 = func_800038E0_44E0();
 		pad = func_800038E0_44E0();
-		CreateSpurtEffect(D_80052B34->unk0, (s16) (((s32) sp4C % 20) + D_80052B34->unk2 + 0x1E), D_80052B34->unk4, (s8) (((s32) sp4E % 120) - 0x3C), 0x7F, ((s32) sp50 % 120) - 0x3C, arg0 + 0xF, 4, ((s32) sp52 % arg0) + arg0, (pad % 90) + 0x28, 0xC8, 0, 0x14, 0xFF);
+		CreateSpurtEffect(D_80052B34->positionX, (s16) (((s32) sp4C % 20) + D_80052B34->positionY + 0x1E), D_80052B34->positionZ, (s8) (((s32) sp4E % 120) - 0x3C), 0x7F, ((s32) sp50 % 120) - 0x3C, arg0 + 0xF, 4, ((s32) sp52 % arg0) + arg0, (pad % 90) + 0x28, 0xC8, 0, 0x14, 0xFF);
 	}
 }
 
@@ -9879,7 +9892,7 @@ void func_800E093C_EF8EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 	u16 rand1;
 	u16 rand2;
 
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		rand2 = func_800038E0_44E0();
 		rand1 = func_800038E0_44E0();
 		rand0 = func_800038E0_44E0();
@@ -9899,7 +9912,7 @@ void func_800E0AE0_EFA90(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 	u16 sp48;
 	u16 sp46;
 
-	if (D_80031420 & 3) {
+	if (gameState & 3) {
 		sp46 = func_800038E0_44E0();
 		sp48 = func_800038E0_44E0();
 		sp4A = func_800038E0_44E0();
@@ -9925,7 +9938,7 @@ void func_800E0D28_EFCD8(s16 arg0, s16 arg1, s16 arg2) {
 
 	for (i = 0; i < 0x1E; i++) {
 		spEffect = &D_80154088[i];
-		if (spEffect->unk0 == 4) {
+		if (spEffect->type == 4) {
 			fxEntry = &effectUnits[spEffect->unk6];
 			if ((fxEntry->unk14 == 1) && (arg0 == fxEntry->unk8) && (arg1 == fxEntry->unkA) && (arg2 == fxEntry->unkC)) {
 				func_800DAF24_E9ED4(i);
@@ -9950,7 +9963,8 @@ void func_800E0E9C_EFE4C(s16 arg0, s16 arg1, u16 arg2)
 	func_801372B4_146264(arg0, (s16)(waterLevel + 4), arg1, 1);
 }
 
-void func_800E0F4C_EFEFC(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
+// US func_800E0F4C_EFEFC (src: EXE, high)
+void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	Unk800E0F4CEntry *entry;
 	u16 radius;
 	EffectColorPalette sp5C;
@@ -10045,9 +10059,9 @@ void func_800E1C10_F0BC0(void) {
 	D_80153B90.x = (f32)D_80153BAC - D_80153BA0.x;
 	D_80153B90.y = (f32)D_80153BAE - D_80153BA0.y;
 	D_80153B90.z = (f32)D_80153BB0 - D_80153BA0.z;
-	D_80156EE4.unk0 = D_80052B34->unk0 - D_80156EDC.unk0;
-	D_80156EE4.unk2 = D_80052B34->unk2 - D_80156EDC.unk2;
-	D_80156EE4.unk4 = D_80052B34->unk4 - D_80156EDC.unk4;
+	D_80156EE4.unk0 = D_80052B34->positionX - D_80156EDC.unk0;
+	D_80156EE4.unk2 = D_80052B34->positionY - D_80156EDC.unk2;
+	D_80156EE4.unk4 = D_80052B34->positionZ - D_80156EDC.unk4;
 	func_800DABBC_E9B6C();
 	func_800DE150_ED100();
 	if (D_8013E3F4_14D3A4 < (s32)D_80154304) {
@@ -10056,9 +10070,9 @@ void func_800E1C10_F0BC0(void) {
 	if (D_8013E3F8_14D3A8 < D_8015430E) {
 		D_8013E3F8_14D3A8 = D_8015430E;
 	}
-	D_80156EDC.unk0 = D_80052B34->unk0;
-	D_80156EDC.unk2 = D_80052B34->unk2;
-	D_80156EDC.unk4 = D_80052B34->unk4;
+	D_80156EDC.unk0 = D_80052B34->positionX;
+	D_80156EDC.unk2 = D_80052B34->positionY;
+	D_80156EDC.unk4 = D_80052B34->positionZ;
 }
 
 u32 D_pad14D3AA[3] = { 0 };
@@ -10154,25 +10168,25 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 	if (arg0->typeIndex == 0) {
 		if ((func_800038E0_44E0_U16() % 30) < (speed + 10)) {
 			func_800DEED0_EDE80(
-				D_80052B34->unk0 + (func_800038E0_44E0_U16() % 28) - 14,
+				D_80052B34->positionX + (func_800038E0_44E0_U16() % 28) - 14,
 				waterLevel + 3,
-				D_80052B34->unk4 + (func_800038E0_44E0_U16() % 28) - 14,
+				D_80052B34->positionZ + (func_800038E0_44E0_U16() % 28) - 14,
 				(func_800038E0_44E0_U16() % 5) + speed + 10,
 				(func_800038E0_44E0_U16() % 10) + speed + 45);
 		}
 	} else if ((func_800038E0_44E0_U16() % 40) < (speed + 10)) {
 		if (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000) {
 			func_800DEED0_EDE80(
-				arg0->unk0 + (func_800038E0_44E0_U16() % 40) - 20,
+				arg0->positionX + (func_800038E0_44E0_U16() % 40) - 20,
 				waterLevel + 3,
-				arg0->unk4 + (func_800038E0_44E0_U16() % 40) - 20,
+				arg0->positionZ + (func_800038E0_44E0_U16() % 40) - 20,
 				vehicleTypes[arg0->typeIndex].unkC + (func_800038E0_44E0_U16() % 40),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		} else {
 			func_800DEED0_EDE80(
-				arg0->unk0 + (func_800038E0_44E0_U16() % 40) - 20,
+				arg0->positionX + (func_800038E0_44E0_U16() % 40) - 20,
 				waterLevel + 3,
-				arg0->unk4 + (func_800038E0_44E0_U16() % 40) - 20,
+				arg0->positionZ + (func_800038E0_44E0_U16() % 40) - 20,
 				vehicleTypes[arg0->typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		}
@@ -10182,9 +10196,9 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 void func_800E24B8_F1468(u8 arg0) {
 	if ((func_800038E0_44E0_U16() % 40) < (BH_ABS(alienInstances[arg0].speed >> 5) + 10)) {
 		func_800DEED0_EDE80(
-			alienInstances[arg0].unk0 + (func_800038E0_44E0_U16() % 30) - 15,
+			alienInstances[arg0].positionX + (func_800038E0_44E0_U16() % 30) - 15,
 			waterLevel + 5,
-			alienInstances[arg0].unk4 + (func_800038E0_44E0_U16() % 30) - 15,
+			alienInstances[arg0].positionZ + (func_800038E0_44E0_U16() % 30) - 15,
 			alienTypes[alienInstances[arg0].typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
 			(func_800038E0_44E0_U16() % 10) + 50);
 	}
@@ -10910,9 +10924,9 @@ void func_800E5538_F44E8(void) {
 			temp_a0 = 0x40 - (temp_s5 / 2);
 			textureOffset = (((temp_s5 / 4) % 8) << 8) / 2;
 			if (entry->unk1 == 2) {
-				var_t0 = vehicleInstances[entry->unk0].unk0;
-				var_t1 = vehicleInstances[entry->unk0].unk2;
-				var_t2 = vehicleInstances[entry->unk0].unk4;
+				var_t0 = vehicleInstances[entry->unk0].positionX;
+				var_t1 = vehicleInstances[entry->unk0].positionY;
+				var_t2 = vehicleInstances[entry->unk0].positionZ;
 				var_a2 = vehicleTypes[vehicleInstances[entry->unk0].typeIndex].unkC * 28;
 			} else {
 				var_t0 = buildingInstances[entry->unk0].xCoord;
@@ -10997,7 +11011,8 @@ void func_800E5B78_F4B28(void)
 }
 
 // Allocate shield (temporary shield around Adam, triggered by Defender cheat and by unused item pickup
-void func_800E5CF4_F4CA4(u8 arg0, u8 arg1) {
+// US func_800E5CF4_F4CA4 (src: GUESS, high)
+void AddShield(u8 arg0, u8 arg1) {
 	Unk80152CA0Entry *entry;
 	s16 count;
 
@@ -11033,7 +11048,8 @@ void func_800E5CF4_F4CA4(u8 arg0, u8 arg1) {
 }
 
 // Remove a matching shield and compact its entry list.
-void func_800E5E3C_F4DEC(u8 arg0, u8 arg1) {
+// US func_800E5E3C_F4DEC (src: GUESS, high)
+void DeleteShieldEntry(u8 arg0, u8 arg1) {
 	s16 i;
 	s16 j;
 	s16 newCount;
@@ -11069,7 +11085,8 @@ void func_800E5E3C_F4DEC(u8 arg0, u8 arg1) {
 	}
 }
 
-void func_800E6028_F4FD8(u8 arg0, u8 arg1) {
+// US func_800E6028_F4FD8 (src: GUESS, high)
+void RemoveShield(u8 arg0, u8 arg1) {
 	s16 i;
 
 	osSyncPrintf("removing shield : %d\n", (s32) arg1);
@@ -11081,7 +11098,8 @@ void func_800E6028_F4FD8(u8 arg0, u8 arg1) {
 	}
 }
 
-s32 func_800E60CC_F507C(u8 arg0, u8 arg1) {
+// US func_800E60CC_F507C (src: GUESS, medium)
+s32 IsShieldActive(u8 arg0, u8 arg1) {
 	s16 i;
 
 	for (i = 0; i < D_80152C96; i++) {
@@ -11225,7 +11243,7 @@ void func_800E64B4_F5464(void) {
 					motion->velocityZ = (s32) (((f32) sins((u16) slot->unk1E4) / 32768.0) * 6000.0);
 				}
 
-				if (func_800047FC_53FC((s16) ((((motion->x >> 8) - D_80052B34->unk0) >> 8))) + func_800047FC_53FC((s16) ((((motion->z >> 8) - D_80052B34->unk4) >> 8))) >= 0x1F5) {
+				if (func_800047FC_53FC((s16) ((((motion->x >> 8) - D_80052B34->positionX) >> 8))) + func_800047FC_53FC((s16) ((((motion->z >> 8) - D_80052B34->positionZ) >> 8))) >= 0x1F5) {
 					slot->unk1E6 = 0;
 				} else {
 
@@ -11278,9 +11296,9 @@ void func_800E64B4_F5464(void) {
 		cosVal = coss((u16) func_800038E0_44E0());
 		sinVal = sins((u16) func_800038E0_44E0());
 		func_800E614C_F50FC(
-		(s16) (s32) (((((f32) cosVal / 32768.0) * 256.0) * 12.0) + D_80052B34->unk0),
+		(s16) (s32) (((((f32) cosVal / 32768.0) * 256.0) * 12.0) + D_80052B34->positionX),
 		0,
-		(s16) (s32) (((((f32) sinVal / 32768.0) * 256.0) * 12.0) + D_80052B34->unk4),
+		(s16) (s32) (((((f32) sinVal / 32768.0) * 256.0) * 12.0) + D_80052B34->positionZ),
 		(s16) ((func_800038E0_44E0() % 16) + 1));
 	}
 }
@@ -11498,8 +11516,8 @@ void func_800E7338_F62E8(void)
 	{
 		if (D_8015753C == 1)
 		{
-			D_80157536 = D_80052B34->unk0;
-			D_80157538 = D_80052B34->unk4;
+			D_80157536 = D_80052B34->positionX;
+			D_80157538 = D_80052B34->positionZ;
 		}
 		if (!(--D_80157534))
 		{

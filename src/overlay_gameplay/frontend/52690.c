@@ -311,7 +311,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		if (spD0 != 0) {
 			spD8 = varV0;
 			ClearTextBuffer();
-			varV0_3 = D_800313D0_31FD0;
+			varV0_3 = languageIndex;
 
 			switch (varV0_3) {
 				case 0:
@@ -319,21 +319,21 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 					drawText("%@Primary objective complete.", 0x80, 2);
 					drawText("%@Co-ordinates for next", 0x80, 3);
 					drawText("%@objective selected:", 0x80, 4);
-					varV0_3 = D_800313D0_31FD0;
+					varV0_3 = languageIndex;
 					break;
 				case 1:
 					drawText("%C", 0x50, 0, 0);
 					drawText("%@Objectif principal atteint.", 0x80, 2);
 					drawText("%@Co-ordonn\351e selectionn\351e pour", 0x80, 3);
 					drawText("%@le prochain objectif:", 0x80, 4);
-					varV0_3 = D_800313D0_31FD0;
+					varV0_3 = languageIndex;
 					break;
 				case 2:
 					drawText("%C", 0x50, 0, 0);
 					drawText("%@Prim\344rziel erf\374llt.", 0x80, 2);
 					drawText("%@Koordinaten f\374r n\344chstes", 0x80, 3);
 					drawText("%@Ziel gew\344hlt:", 0x80, 4);
-					varV0_3 = D_800313D0_31FD0;
+					varV0_3 = languageIndex;
 					break;
 			}
 
@@ -515,9 +515,9 @@ u8 func_80083A58_53F08(u8 arg0) {
 		orig = 0xFB;
 	} else {
 		orig = D_800DE839;
-		D_800DE130[orig].unk0 = arg0;
+		D_800DE130[orig].type = arg0;
 		D_800DE130[orig].unk1 = 0;
-		D_800DE130[orig].unk4 = 0;
+		D_800DE130[orig].numUints = 0;
 		D_800DE130[orig].unk6 = -6;
 		D_800DE130[orig].unk8 = -6;
 		D_800DE838++;
@@ -525,7 +525,7 @@ u8 func_80083A58_53F08(u8 arg0) {
 		j = orig;
 		if (orig < 0x96) {
 			do {
-				if (D_800DE130[j].unk0 == 0xFA) {
+				if (D_800DE130[j].type == 0xFA) {
 					D_800DE839 = j;
 					j = 0x96;
 				}
@@ -538,8 +538,8 @@ u8 func_80083A58_53F08(u8 arg0) {
 
 // AI - Marks a D_800DE130 entry as freed (0xFA), decrements count, updates min index
 void func_80083B14_53FC4(u8 arg0) {
-	if (D_800DE130[arg0].unk0 != 0xFA) {
-		D_800DE130[arg0].unk0 = 0xFA;
+	if (D_800DE130[arg0].type != 0xFA) {
+		D_800DE130[arg0].type = 0xFA;
 		D_800DE838--;
 		if (arg0 < D_800DE839) {
 			D_800DE839 = arg0;
@@ -560,7 +560,7 @@ s16 func_80083B7C_5402C(u8 arg0) {
 		linkedEffectPool[idx].unk2 = 1;
 		linkedEffectPool[idx].unk4 = -5;
 
-		if (D_800DE130[arg0].unk4 == 0) {
+		if (D_800DE130[arg0].numUints == 0) {
 			D_800DE130[arg0].unk6 = idx;
 			linkedEffectPool[idx].unk6 = -4;
 		} else {
@@ -569,7 +569,7 @@ s16 func_80083B7C_5402C(u8 arg0) {
 		}
 
 		D_800DE130[arg0].unk8 = idx;
-		D_800DE130[arg0].unk4++;
+		D_800DE130[arg0].numUints++;
 		D_800E1978++;
 		D_800E197A = 0x1C2;
 
@@ -636,7 +636,7 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 
 	temp_v1 = -6;
 	parent = &D_800DE130[arg1];
-	temp_a3 = parent->unk4;
+	temp_a3 = parent->numUints;
 	switch (temp_a3) {
 		case 0:
 			parent->unk6 = temp_v1;
@@ -646,7 +646,7 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 		case 1:
 			parent->unk6 = temp_v1;
 			parent->unk8 = temp_v1;
-			temp_a3 = ((volatile EffectSlot *)parent)->unk4;
+			temp_a3 = ((volatile EffectSlot *)parent)->numUints;
 			break;
 
 		case 2:
@@ -654,14 +654,14 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 			tail = -5;
 			temp_v1 = linkedEffectPool[arg0].unk6;
 			if (temp_v1 == head) {
-				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
+				temp_a3 = ((volatile EffectSlot *)parent)->numUints;
 				parent->unk6 = linkedEffectPool[arg0].unk4;
 				temp_a1 = &linkedEffectPool[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
 			} else if (linkedEffectPool[arg0].unk4 == tail) {
 				parent->unk8 = temp_v1;
-				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
+				temp_a3 = ((volatile EffectSlot *)parent)->numUints;
 				temp_a1 = &linkedEffectPool[parent->unk6];
 				temp_a1->unk6 = head;
 				temp_a1->unk4 = tail;
@@ -676,13 +676,13 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 				temp_idx = linkedEffectPool[arg0].unk4;
 				parent->unk6 = temp_idx;
 				linkedEffectPool[temp_idx].unk6 = head;
-				temp_a3 = ((volatile EffectSlot *)parent)->unk4;
+				temp_a3 = ((volatile EffectSlot *)parent)->numUints;
 			} else {
 				temp_idx = linkedEffectPool[arg0].unk4;
 				if (temp_idx == tail) {
 					parent->unk8 = temp_v1;
 					linkedEffectPool[temp_v1].unk4 = tail;
-					temp_a3 = ((volatile EffectSlot *)parent)->unk4;
+					temp_a3 = ((volatile EffectSlot *)parent)->numUints;
 				} else {
 					linkedEffectPool[temp_idx].unk6 = temp_v1;
 					linkedEffectPool[linkedEffectPool[arg0].unk6].unk4 = linkedEffectPool[arg0].unk4;
@@ -692,7 +692,7 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 	}
 
 	linkedEffectPool[arg0].unk0 = 0;
-	parent->unk4 = temp_a3 - 1;
+	parent->numUints = temp_a3 - 1;
 	D_800E1978 = D_800E1978 - 1;
 	if (arg0 < D_800E197A) {
 		D_800E197A = arg0;
@@ -725,10 +725,10 @@ void func_8008404C_544FC(s16 arg0, u8 arg1) {
 
 // AI - Frees all active linked entries for a given D_800DE130 parent
 void func_800840C4_54574(u8 arg0) {
-	if (D_800DE130[arg0].unk4 > 0) {
+	if (D_800DE130[arg0].numUints > 0) {
 		do {
 			func_80083DBC_5426C(D_800DE130[arg0].unk6, arg0);
-		} while (D_800DE130[arg0].unk4 > 0);
+		} while (D_800DE130[arg0].numUints > 0);
 	}
 }
 
@@ -922,7 +922,7 @@ void func_800847E4_54C94(u8 arg0) {
 
 	entry130 = &D_800DE130[arg0];
 	headIndex = entry130->unkA;
-	count = entry130->unk4 - 1; if (&count) {}
+	count = entry130->numUints - 1; if (&count) {}
 
 	if ((D_800DE0B8 == 1) || (D_800DE0B9 != 0)) {
 		color[0] = 0x82;
@@ -1382,7 +1382,7 @@ void func_80085FF0_564A0(u8 arg0) {
 
 			if (particle->unk9 < 0xF) {
 
-				if (D_800DE130[arg0].unk4 < 3) {
+				if (D_800DE130[arg0].numUints < 3) {
 					func_800840C4_54574(arg0);
 					func_80083B14_53FC4(arg0);
 					return;
@@ -2236,7 +2236,7 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	if (arg3 == 0xFB) {
 		return;
 	}
-	if (D_800DE130[arg3].unk0 != 4) {
+	if (D_800DE130[arg3].type != 4) {
 		return;
 	}
 	idx = func_80083B7C_5402C(arg3);
@@ -2291,7 +2291,7 @@ void func_800894A0_59950(u8 arg0) {
 
 			next = linkedEffectPool[idx].unk4;
 			func_80083DBC_5426C(idx, slot);
-			if (entry130->unk4 == 1) {
+			if (entry130->numUints == 1) {
 				func_80083DBC_5426C(entry130->unk6, slot);
 				func_80083B14_53FC4(slot);
 				return;
@@ -2651,7 +2651,7 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 
 				if ((visual->mode == 0) && (particle->position[1] <= 0)) {
 					func_800899F0_59EA0(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
-					if ((D_800DE130[effectId].unk4 < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
+					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						func_800840C4_54574(effectId);
 						func_80083B14_53FC4(effectId);
 						return;
@@ -2660,7 +2660,7 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 					func_80083DBC_5426C(idx, effectId);
 					idx = nextIdx;
 				} else if ((visual->mode == 1) && (particle->position[1] < -0x1F3)) {
-					if ((D_800DE130[effectId].unk4 < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
+					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						func_800840C4_54574(effectId);
 						func_80083B14_53FC4(effectId);
 						return;
@@ -2874,9 +2874,9 @@ void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
 
 	if (arg0 < 0x96) {
 		entry = &D_800DE130[arg0];
-		if (entry->unk0 == 7) {
+		if (entry->type == 7) {
 			if (arg1 == 0) {
-				if (entry->unk4 < 2) {
+				if (entry->numUints < 2) {
 					func_800840C4_54574(arg0);
 					func_80083B14_53FC4(arg0);
 					return;
@@ -2908,7 +2908,7 @@ void func_8008B264_5B714(u8 arg0) {
 		nodeSub = (Unk8008B264NodeSub *)&node->unk8;
 
 		if (node->unk11 < 0xB) {
-			if ((entry->unk4 < 3) && (linkedEffectPool[entry->unk6].unk11 == 0)) {
+			if ((entry->numUints < 3) && (linkedEffectPool[entry->unk6].unk11 == 0)) {
 				func_800840C4_54574(id);
 				func_80083B14_53FC4(id);
 				return;
@@ -3025,7 +3025,7 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 
 // AI - Frees a type-9 particle effect
 void func_8008BAD8_5BF88(u8 arg0) {
-	if (arg0 != 0xFB && D_800DE130[arg0].unk0 == 9) {
+	if (arg0 != 0xFB && D_800DE130[arg0].type == 9) {
 		func_800840C4_54574(arg0);
 		func_80083B14_53FC4(arg0);
 	}
@@ -3405,7 +3405,7 @@ void func_8008CC3C_5D0EC(void) {
 	u8 i;
 
 	for (i = 0; i < 0x96; i++) {
-		switch (D_800DE130[i].unk0) {
+		switch (D_800DE130[i].type) {
 			case 0:
 				func_80084508_549B8(i);
 				func_8008472C_54BDC(i);
@@ -3696,8 +3696,8 @@ void func_8008D98C_5DE3C(void) {
 	func_8008FA60_5FF10();
 
 	for (i = 0; i < 0x96; i++) {
-		if (0xFA != D_800DE130[i].unk0) {
-			switch (D_800DE130[i].unk0) {
+		if (0xFA != D_800DE130[i].type) {
+			switch (D_800DE130[i].type) {
 			case 0:
 				func_800847E4_54C94(i);
 				break;
@@ -4182,9 +4182,9 @@ void func_8008F1E0_5F690(void)
 
 // AI - Initializes a particle slot entry to default values
 void func_8008F534_5F9E4(u8 arg0, u8 arg1) {
-	D_800DE130[arg1].unk0 = arg0;
+	D_800DE130[arg1].type = arg0;
 	D_800DE130[arg1].unk1 = 0;
-	D_800DE130[arg1].unk4 = 0;
+	D_800DE130[arg1].numUints = 0;
 	D_800DE130[arg1].unk6 = -6;
 	D_800DE130[arg1].unk8 = -6;
 }
@@ -4212,7 +4212,7 @@ void func_8008F574_5FA24(void) {
 	func_8008DBEC_5E09C();
 
 	for (i = 0; i < 0x96; i++) {
-		D_800DE130[i].unk0 = 0xFA;
+		D_800DE130[i].type = 0xFA;
 	}
 
 	for (j = 0; j < 0x1C2; j++) {
@@ -4408,13 +4408,13 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 4:
-			if (D_800313D0_31FD0 != 2) {
+			if (languageIndex != 2) {
 				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 9, D_800AA998[arg0].unkE, 0xFA, 0x55, 1, 0, 0xDC, 1);
 			}
 			break;
 
 		case 5:
-			if (D_800313D0_31FD0 != 2) {
+			if (languageIndex != 2) {
 				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 7, D_800AA998[arg0].unkE, 0x8C, 0x73, 0, 0xA, 0xDC, 0);
 			}
 			break;
@@ -4577,9 +4577,9 @@ void func_80090648_60AF8(void) {
 	gDPPipeSync(displayListCursor++);
 
 	for (i = 0; i < 0x96; i++) {
-		if (D_800DE130[i].unk0 == 1) {
+		if (D_800DE130[i].type == 1) {
 			DrawCometTrailParticles((u8)i);
-		} else if (D_800DE130[i].unk0 == 0xA) {
+		} else if (D_800DE130[i].type == 0xA) {
 			func_8008C8E0_5CD90();
 		}
 	}

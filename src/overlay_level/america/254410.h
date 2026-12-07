@@ -2,7 +2,7 @@
 #define AMERICA_254410_H
 
 /* Functions defined in the america level overlay (254410.c). */
-void func_802D4CD0_254410(s32 arg0, s32 arg1);
+void RunAmericaMissionFunction(s32 arg0, s32 arg1);
 void func_802D4E70_2545B0(void);
 void func_802D5110_254850(void);
 void func_802D5190_2548D0(void);

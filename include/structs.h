@@ -41,7 +41,7 @@ typedef struct MissionInfo {
 } MissionInfo;
 
 typedef enum GameStateFlags {
-	GAME_STATE_FLAG_UNK1 = 1, // AI - D_80031420 is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
+	GAME_STATE_FLAG_UNK1 = 1, // AI - gameState is the saved options word, not a set of independent flags: bits 0-1 blood setting (0, 1 or 3 stored; a nonzero value shows blood, 3 shows full gore), bit 2 aim option, bits 3-4 music volume 0-3, bits 5-6 sound effect volume 0-3; read from the code (the options menu in 40720.c and the audio setters in 12C80.c)
 	GAME_STATE_FLAG_BLACK_ADAM = 2, // AI - bit 1 is the upper bit of the blood setting (mask 3); no separate reader of it was found
 	GAME_STATE_FLAG_UNK3 = 4, // AI - the aim option: flips the sign the stick is added to the aim yaw with (101840.c); read from the code
 	GAME_STATE_FLAG_UNK4 = 8, // AI - low bit of the music volume (mask 0x18, shift 3)
@@ -195,7 +195,7 @@ typedef enum {
 
 /* Value names only: no variable, field or parameter has these types, so the generated code does not change. */
 
-/* Item id: arg0 of func_801391DC_14818C (cheats.c "a0 = itemId"). 0xA is a different weapon per level. */
+/* Item id: arg0 of AddInventoryItem (cheats.c "a0 = itemId"). 0xA is a different weapon per level. */
 typedef enum ItemId {
 	ITEM_PISTOL = 2, // new (src: GUESS, medium)
 	ITEM_SHOTGUN = 3, // new (src: GUESS, high)
@@ -456,8 +456,8 @@ typedef struct {
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ u8 unk2;
 	/* 0x03 */ u8 unk3;
-	/* 0x04 */ u8 unk4;
-	/* 0x05 */ u8 unk5;
+	/* 0x04 */ u8 dialogueIndex; // (US unk4) (src: EXE, high)
+	/* 0x05 */ u8 delaySeconds; // (US unk5) (src: EXE, high)
 } MissionCondEntry; /* size = 0x06 */
 
 /* Two three-byte operands, two byte parameters, and an opcode. */
@@ -475,8 +475,8 @@ typedef struct {
 
 typedef struct {
 	/* 0x00 */ u8 pad0[0x8];
-	/* 0x08 */ s16 unk8;
-	/* 0x0A */ s16 unkA;
+	/* 0x08 */ s16 walkToXOffset; // (US unk8) (src: EXE, high)
+	/* 0x0A */ s16 walkToZOffset; // (US unkA) (src: EXE, high)
 } Unk80070464Obj; /* size = 0x0C */
 
 // AI - Animated state for a placed room object instance (per room entry, mirrors Unk800E66A8 offsets 0x14+)
@@ -501,12 +501,12 @@ typedef struct {
 		u8 pad0[8];
 		struct { Gfx *unk0; Gfx *unk4; };
 	};
-	/* 0x08 */ s16 unk8; // AI - local offset X (spawn/entity placement within the room)
-	/* 0x0A */ s16 unkA; // AI - local offset Z (spawn/entity placement within the room)
+	/* 0x08 */ s16 walkToXOffset; // AI - local offset X (spawn/entity placement within the room) (US unk8) (src: EXE, high)
+	/* 0x0A */ s16 walkToZOffset; // AI - local offset Z (spawn/entity placement within the room) (US unkA) (src: EXE, high)
 	/* 0x0C */ s16 unkC; // AI - spawned entity/object type
-	/* 0x0E */ s16 unkE; // AI - object-local X position (spawn/entity placement)
-	/* 0x10 */ s16 unk10; // AI - object-local Y position (height)
-	/* 0x12 */ s16 unk12; // AI - object-local Z position
+	/* 0x0E */ s16 xOffset; // AI - object-local X position (spawn/entity placement) (US unkE) (src: EXE, high)
+	/* 0x10 */ s16 yOffset; // AI - object-local Y position (height) (US unk10) (src: EXE, high)
+	/* 0x12 */ s16 zOffset; // AI - object-local Z position (US unk12) (src: EXE, high)
 	/* 0x14 */ s16 unk14; // AI - object type in some reinterpretations
 	/* 0x16 */ u16 unk16; // AI - room-visit related value (copied to the instance's unkC)
 	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
@@ -867,7 +867,7 @@ typedef struct SoundNode {
 	/* 0x06 */ s16 slot; // (US unk6) (src: EXE, high)
 	/* 0x08 */ s32 unk8;
 	/* 0x0C */ s16 unk0C;
-	/* 0x0E */ s8 unk0E;
+	/* 0x0E */ s8 count; // (US unk0E) (src: EXE, medium)
 	/* 0x0F */ s8 unk0F;
 	/* 0x10 */ s16 unk10;
 	/* 0x12 */ s16 unk12;
@@ -880,7 +880,7 @@ typedef struct SoundNode {
 	/* 0x22 */ s8 unk22;
 	/* 0x23 */ u8 pad23;
 	/* 0x24 */ f32 unk24;
-	/* 0x28 */ s32 unk28;
+	/* 0x28 */ s32 ticks; // (US unk28) (src: EXE, medium)
 	/* 0x2C */ s32 sourceObject; // (US unk2C) (src: EXE, high)
 	/* 0x30 */ struct SoundNode *unk30;
 	/* 0x34 */ struct SoundNode *unk34;
@@ -987,9 +987,9 @@ typedef enum VehicleFlags {
 } VehicleFlags;
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
+	/* 0x00 */ s16 positionX; // X position (US unk0) (src: EXE, high)
+	/* 0x02 */ s16 positionY; // Y position (US unk2) (src: EXE, high)
+	/* 0x04 */ s16 positionZ; // Z position (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 unk6; // X rotation
 	/* 0x08 */ s16 unk8; // Y rotation
 	/* 0x0A */ s16 unkA; // Z rotation
@@ -1000,8 +1000,8 @@ typedef struct {
 			/* 0x0D */ s8 unkD;
 		};
 	};
-	/* 0x0E */ s16 unkE; // "Direction"
-	/* 0x10 */ s16 unk10; // Elevation
+	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
+	/* 0x10 */ s16 elevation; // Elevation (US unk10) (src: EXE, high)
 	/* 0x12 */ s16 speed; // Speed (US unk12) (src: GUESS, high)
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
@@ -1018,9 +1018,9 @@ typedef struct {
 	/* 0x2A */ s16 unk2A;
 	/* 0x2C */ u8 pad2C[2];
 	/* 0x2E */ s16 unk2E;
-	/* 0x30 */ f32 unk30; // "Inc" X
-	/* 0x34 */ f32 unk34; // "Inc" Y
-	/* 0x38 */ f32 unk38; // "Inc" Z
+	/* 0x30 */ f32 incrementX; // "Inc" X (US unk30) (src: EXE, high)
+	/* 0x34 */ f32 incrementY; // "Inc" Y (US unk34) (src: EXE, high)
+	/* 0x38 */ f32 incrementZ; // "Inc" Z (US unk38) (src: EXE, high)
 	/* 0x3C */ s16 fuel; // fuel (US unk3C) (src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
 	/* 0x40 */ s16 unk40;
@@ -1038,7 +1038,7 @@ typedef struct {
 	/* 0x49 */ u8 pad49[3];
 	union {
 		struct {
-			/* 0x4C */ f32 unk4C; // X position as float
+			/* 0x4C */ f32 realXPosition; // X position as float (US unk4C) (src: EXE, high)
 			/* 0x50 */ f32 unk50; // Y position as float
 			/* 0x54 */ f32 unk54; // Z position as float
 		};
@@ -1165,9 +1165,9 @@ typedef enum AlienFlags {
 typedef struct {
 	  union {
 	struct {
-	/* 0x00 */ s16 unk0; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units)
-	/* 0x02 */ s16 unk2; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120)
-	/* 0x04 */ s16 unk4; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416)
+	/* 0x00 */ s16 positionX; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units) (US unk0) (src: EXE, high)
+	/* 0x02 */ s16 positionY; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120) (US unk2) (src: EXE, high)
+	/* 0x04 */ s16 positionZ; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416) (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 unk6; // X orientation
 		};
 	u8 alienIds[8];
@@ -1199,7 +1199,7 @@ typedef struct {
 		};
 	};
 	/* 0x1A */ u8 typeIndex; // Types are the same every level? e.g. 0x19 is harvester, 0x1B is Boss
-	/* 0x1B */ u8 unk1B; // Stage this enemy is considered active part of (0 = stage 1; 1 = stage 2; etc)
+	/* 0x1B */ u8 stage; // Stage this enemy is considered active part of (0 = stage 1; 1 = stage 2; etc) (US unk1B) (src: EXE, high)
 	/* 0x1C */ s16 hitPoints;
 	union {
 		/* 0x1E */ s16 unk1E; // Weapons? 0x1F used as HCU count for harvester?
@@ -1542,7 +1542,7 @@ typedef struct {
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
 	union {
-		/* 0x18 */ s32 unk18; // string table index for vehicle name
+		/* 0x18 */ s32 nameIndex; // string table index for vehicle name (US unk18) (src: EXE, high)
 		struct {
 			/* 0x18 */ s16 unk18High;
 			/* 0x1A */ s16 unk1A;
@@ -1750,7 +1750,7 @@ typedef struct {
 		};
 	};
 	/* 0x1E */ u8 pad1E[0x2];
-	/* 0x20 */ s32 unk20;
+	/* 0x20 */ s32 bulletType; // (US unk20) (src: EXE, high)
 	/* 0x24 */ s32 unk24;
 	/* 0x28 */ s16 unk28;
 	/* 0x2A */ s16 unk2A;
@@ -1817,12 +1817,12 @@ typedef struct {
 	/* 0x00 */ SaveAreaStat areaStats[6]; // 48 bytes (6 areas)
 	/* 0x30 */ u8 levelAndArea;          // low nibble=level, high nibble=area stage
 	/* 0x31 */ u8 warpPoint;             // warp point number
-	/* 0x32 */ u8 gameStateFlags[4];     // D_80031420
+	/* 0x32 */ u8 gameStateFlags[4];     // gameState
 	/* 0x36 */ u8 saveData[6];           // D_80047FA8[0..5]
 	/* 0x3C */ u8 weaponSlots[7];        // weaponSlots[0..6]
 	/* 0x43 */ u8 keys[8];              // D_8004DC48 (64-bit flags)
 	/* 0x4B */ u8 dcPacked;              // (D_8004DC5C << 4) | D_8004DC5E
-	/* 0x4C */ u8 artifacts[2];          // D_80048026 (16-bit LE)
+	/* 0x4C */ u8 artifacts[2];          // alienArtefacts (16-bit LE)
 	/* 0x4E */ u8 unk48028[2];          // D_80048028 (16-bit LE)
 	/* 0x50 */ u8 flags2[8];            // D_8004DC50 (64-bit flags)
 	/* 0x58 */ u8 playTime[4];           // D_80052A90 (32-bit LE)
@@ -1830,7 +1830,7 @@ typedef struct {
 	/* 0x5D */ u8 d4d154[4];            // D_8004D154 (32-bit LE)
 	/* 0x61 */ u8 d4d158[4];            // D_8004D158 (32-bit LE)
 	/* 0x65 */ u8 weaponDamages[7];      // shifted weapon damage values
-	/* 0x6C */ u8 objective;             // D_80048030
+	/* 0x6C */ u8 objective;             // currentObjective
 	/* 0x6D */ u8 gamestateBitflags;     // D_80052ACD
 	/* 0x6E */ u8 unkValues[4];          // D_8004815C/E/60/62
 	/* 0x72 */ u8 pad[4];                // padding to 0x76 bytes
@@ -2687,8 +2687,8 @@ typedef struct {
 typedef struct {
 	/* 0x00 */ u8 unk0; // AI - interaction/room mode
 	/* 0x01 */ u8 pad1[0x3];
-	/* 0x04 */ s32 unk4; // AI - spawn coordinate X
-	/* 0x08 */ s32 unk8; // AI - spawn coordinate Z
+	/* 0x04 */ s32 walkToXPosition; // AI - spawn coordinate X (US unk4) (src: EXE, high)
+	/* 0x08 */ s32 walkToZPosition; // AI - spawn coordinate Z (US unk8) (src: EXE, high)
 	/* 0x0C */ s32 unkC;
 	/* 0x10 */ f32 unk10; // AI - used as a divisor for animation/scroll progress
 	/* 0x14 */ f32 unk14; // AI - used as a divisor for animation/scroll progress
@@ -2753,10 +2753,10 @@ typedef struct {
 } UnkFC8E8Entry; /* stride 0x14 */
 
 typedef struct {
-	/* 0x00 */ u8 unk0; // type
+	/* 0x00 */ u8 type; // type (US unk0) (src: EXE, high)
 	/* 0x01 */ u8 unk1;
 	/* 0x02 */ s16 unk2;
-	/* 0x04 */ u8 unk4; // numUnits
+	/* 0x04 */ u8 numUints; // numUnits (US unk4) (src: EXE, high)
 	/* 0x05 */ u8 unk5;
 	/* 0x06 */ s16 unk6;
 	/* 0x08 */ s16 unk8;

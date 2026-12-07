@@ -127,8 +127,8 @@ u8 D_8004774A[0x3];
 u8 D_8004774D;
 u8 D_8004774E[0x2];
 u8 D_80047750[0x1F8];
-s16 D_80047948;
-s16 D_8004794A;
+s16 weaponSelect; // (US D_80047948) (src: EXE, high)
+s16 inventorySelect; // (US D_8004794A) (src: EXE, high)
 u8 D_8004794C;
 u8 D_8004794D;
 s16 D_8004794E;
@@ -157,8 +157,8 @@ s32 D_80047F8C;
 s32 currentLevel;
 s32 currentShieldWallIndex;
 s32 beaconsDeployed;
-s32 D_80047F9C;
-s32 D_80047FA0;
+s32 warpPointNumber; // (US D_80047F9C) (src: EXE, high)
+s32 levelsCompleted; // (US D_80047FA0) (src: EXE, medium)
 u8 D_80047FA4[0x4];
 u8 D_80047FA8[6];
 u8 D_80047FAE;
@@ -169,18 +169,18 @@ u8 D_8004801C[0x4];
 s32 D_80048020;
 u8 D_80048024;
 u8 D_80048025;
-s16 D_80048026;
+s16 alienArtefacts; // (US D_80048026) (src: EXE, high)
 s16 D_80048028;
 u8 D_8004802A[0x2];
 s32 D_8004802C;
-u8 D_80048030;
+u8 currentObjective; // (US D_80048030) (src: EXE, high)
 u8 D_80048031;
 u8 D_80048032[0x2];
 s32 showDemoText;
 u8 D_80048038[0x100];
 u8 weaponSlots[7];
 u8 D_8004813F;
-s16 D_80048140[0xB];
+s16 aAmmunition[0xB]; // (US D_80048140) (src: EXE, high)
 s16 D_80048156;
 u8 D_80048158[0x4];
 s16 D_8004815C;

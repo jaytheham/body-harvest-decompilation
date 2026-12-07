@@ -534,7 +534,7 @@ void func_800B165C_C060C(s32 arg0) {
 			}
 
 			for (x = minX >> 10; x < (maxX >> 10); x++) {
-				D_8021EA30[(z + 32) * 64 + x + 32] |= 0xF0;
+				texBlockMap[(z + 32) * 64 + x + 32] |= 0xF0;
 			}
 			maxZ = wall->main.maxZ >> 10;
 			z++;
@@ -552,26 +552,26 @@ void func_800B1814_C07C4(u8 arg0, u8 arg1, u8* arg2) {
 
 	tileX = (arg0 >> 1) - 1;
 	tileY = arg1 >> 1;
-	corners[0] = D_80260700[tileX][tileY];
-	corners[1] = D_80260700[tileX + 1][tileY];
-	corners[2] = D_80260700[tileX][tileY + 1];
-	corners[3] = D_80260700[tileX + 1][tileY + 1];
+	corners[0] = landscapeColours[tileX][tileY];
+	corners[1] = landscapeColours[tileX + 1][tileY];
+	corners[2] = landscapeColours[tileX][tileY + 1];
+	corners[3] = landscapeColours[tileX + 1][tileY + 1];
 	if (!(arg0 & 1)) {
-		top[0] = D_80264700[corners[0]].r;
-		top[1] = D_80264700[corners[0]].g;
-		top[2] = D_80264700[corners[0]].b;
+		top[0] = landscapePalette[corners[0]].r;
+		top[1] = landscapePalette[corners[0]].g;
+		top[2] = landscapePalette[corners[0]].b;
 
-		bot[0] = D_80264700[corners[2]].r;
-		bot[1] = D_80264700[corners[2]].g;
-		bot[2] = D_80264700[corners[2]].b;
+		bot[0] = landscapePalette[corners[2]].r;
+		bot[1] = landscapePalette[corners[2]].g;
+		bot[2] = landscapePalette[corners[2]].b;
 	} else {
-		top[0] = (D_80264700[corners[0]].r + D_80264700[corners[1]].r) >> 1;
-		top[1] = (D_80264700[corners[0]].g + D_80264700[corners[1]].g) >> 1;
-		top[2] = (D_80264700[corners[0]].b + D_80264700[corners[1]].b) >> 1;
+		top[0] = (landscapePalette[corners[0]].r + landscapePalette[corners[1]].r) >> 1;
+		top[1] = (landscapePalette[corners[0]].g + landscapePalette[corners[1]].g) >> 1;
+		top[2] = (landscapePalette[corners[0]].b + landscapePalette[corners[1]].b) >> 1;
 
-		bot[0] = (D_80264700[corners[2]].r + D_80264700[corners[3]].r) >> 1;
-		bot[1] = (D_80264700[corners[2]].g + D_80264700[corners[3]].g) >> 1;
-		bot[2] = (D_80264700[corners[2]].b + D_80264700[corners[3]].b) >> 1;
+		bot[0] = (landscapePalette[corners[2]].r + landscapePalette[corners[3]].r) >> 1;
+		bot[1] = (landscapePalette[corners[2]].g + landscapePalette[corners[3]].g) >> 1;
+		bot[2] = (landscapePalette[corners[2]].b + landscapePalette[corners[3]].b) >> 1;
 	}
 
 	if (!(arg1 & 1)) {
@@ -1914,7 +1914,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				continue;
 			}
 
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_80224E80[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 			for (x = 0; x <= counts[y]; x++) {
 				tile = tiles[y][x];
@@ -1971,7 +1971,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				continue;
 			}
 
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_80224E80[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 			for (x = 0; x <= counts[y]; x++) {
 				if (((u32)x << 16) == _SHIFTL(G_RDPTILESYNC, 24, 8)) {}
@@ -2027,7 +2027,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				continue;
 			}
 
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_80224E80[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 			for (x = 0; x <= counts[y]; x++) {
 				tile = tiles[y][x];
@@ -2083,7 +2083,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				continue;
 			}
 
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_80224E80[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 			for (x = 0; x <= counts[y]; x++) {
 				tile = tiles[y][x];
@@ -2139,7 +2139,7 @@ void func_800B753C_C64EC(void) {
 
 	for (group = 0; group < 8; group++) {
 		if (counts[group] != -1) {
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_80224E80[(group << 11) + 0x4000]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(group << 11) + 0x4000]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 			remaining = counts[group] + 1;
 			offset = 0;
@@ -2198,7 +2198,7 @@ void func_800B753C_C64EC(void) {
 
 	gDPPipeSync(displayListCursor++);
 	if (displayListCursor) {}
-	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80254E80));
+	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
 	gDPLoadSync(displayListCursor++);
 
 	for (i = 0; i < 8; i++) {
@@ -2215,7 +2215,7 @@ void func_800B753C_C64EC(void) {
 
 	for (group = 0; group < 8; group++) {
 		if (counts[group] != -1) {
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_80224E80[group << 11]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[group << 11]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
 			remaining = counts[group] + 1;
 			offset = 0;
@@ -2373,7 +2373,7 @@ void func_800B879C_C774C(void) {
 		if (count--) {
 			do {
 				vehicle = &vehicleInstances[D_80158E80[count]];
-				if ((((vehicle->unk0 >> 8) - D_8014F83C) < 0x60) && (((vehicle->unk4 >> 8) - D_8014F83E) < 0x60)) {
+				if ((((vehicle->positionX >> 8) - D_8014F83C) < 0x60) && (((vehicle->positionZ >> 8) - D_8014F83E) < 0x60)) {
 					vehicle->flags |= 1;
 				}
 			} while (count--);
@@ -2417,11 +2417,11 @@ void func_800B879C_C774C(void) {
 		D_8014F850 *= 1.022;
 		D_8014F830 += 1;
 
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		func_80076FCC_85F7C(loadWindowCenterX, loadWindowCenterZ);
 
 		if (D_8014F830 >= D_8014F832) {
-			func_800B32AC_C225C((u16 *)D_801FEA30);
+			func_800B32AC_C225C((u16 *)postData);
 			levelIndex = currentLevel - 1;
 			D_800313F8_31FF8 = D_80031634_32234[levelIndex * 2];
 			D_800313E8_31FE8 = D_80031620_32220[levelIndex].unk0;
@@ -2517,11 +2517,12 @@ void func_800B8D80_C7D30(s16 worldX, s16 worldZ, s16 radius, s32 unused) {
 			x += 1;
 		} while (maxX >= x);
 	}
-	func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+	func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 }
 
 /* Dispatch crater creation and the Greece terrain replacement. */
-void func_800B8F30_C7EE0(s16 tileX, s16 tileZ, u8 craterType) {
+// US func_800B8F30_C7EE0 (src: GUESS, high)
+void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 	s32 stackPadding[4];
 	s32 height;
 	s32 mode;
@@ -2559,11 +2560,11 @@ void func_800B8F30_C7EE0(s16 tileX, s16 tileZ, u8 craterType) {
 		terrainHeightmap[tileZ].objects[tileX + 1].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x100].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x101].height = 0x1B;
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		break;
 
 	case 2:
-		height = func_800B84D0_C7480(D_80052B34->unk0, D_80052B34->unk4);
+		height = func_800B84D0_C7480(D_80052B34->positionX, D_80052B34->positionZ);
 		func_800B8C2C_C7BDC(tileX, tileZ, (s16)(height >> 8));
 		D_8014F832 = 2;
 		D_8014F850 = 1.0f;
@@ -2746,7 +2747,8 @@ void func_800B9954_C8904(u8 arg0) {
 }
 
 /* Spawn a particle/effect (light ring) at a position with color, radius, and duration */
-void func_800B99A8_C8958(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4, s16 arg5, s16 arg6, u16 arg7) {
+// US func_800B99A8_C8958 (src: GUESS, high)
+void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4, s16 arg5, s16 arg6, u16 arg7) {
 	u8 i;
 
 	if (D_8013DAE0_14CA90 == 0xF) {
@@ -2827,14 +2829,14 @@ void func_800B9C28_C8BD8(void) {
 
 	color4 = D_8013DAF8_14CAA8;
 
-	pos.x = D_80052B34->unk0;
-	pos.z = D_80052B34->unk4;
+	pos.x = D_80052B34->positionX;
+	pos.z = D_80052B34->positionZ;
 
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color2.r, 65, 7, 30);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color3.r, 65, 7, 45);
-	func_800B99A8_C8958(&pos, 200, 500, 255, &color4.r, 65, 7, 60);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color2.r, 65, 7, 30);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color3.r, 65, 7, 45);
+	CreateLandRingEffect(&pos, 200, 500, 255, &color4.r, 65, 7, 60);
 }
 
 // US 800B9DB8_C8D68 - Draw the visible ground tile grid: 5×5 macro-tiles centered on the player
@@ -2882,7 +2884,7 @@ void DrawTileBuffer(u8 arg0)
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
-	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80254E80));
+	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
 	gfx = displayListCursor++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
 
 	tileSize = 4;
@@ -2910,7 +2912,7 @@ void DrawTileBuffer(u8 arg0)
 			scratch.rowIndex = row;
 			tileZ = mapZ / 4 + scratch.rowIndex;
 			firstTileX = mapX / 4;
-			textureRow = &((u8 (*)[64])D_8021EA30)[tileZ];
+			textureRow = &((u8 (*)[64])texBlockMap)[tileZ];
 			for (column = 0; column < 5; column++)
 			{
 				left = (column == 0) ? (mapX % 4) : 0;
@@ -2921,7 +2923,7 @@ void DrawTileBuffer(u8 arg0)
 				tileX = (u32)firstTileX + column;
 				palette = (*textureRow)[tileX];
 				palette &= 0xF;
-				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&D_80254E80[palette * 512]));
+				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
 				gfx = displayListCursor++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
 
 				tile = (*textureRow)[tileX];
@@ -3175,20 +3177,20 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				}
 			}
 
-			tileScratch = D_80052B34->unk0 - worldX;
+			tileScratch = D_80052B34->positionX - worldX;
 			if (tileScratch >= 0) {
 				tileBase = tileScratch;
 			} else {
 				tileBase = -tileScratch;
 			}
 			if (tileBase < 0x100) {
-				heightDiff = D_80052B34->unk4 - rowZ;
+				heightDiff = D_80052B34->positionZ - rowZ;
 				if (heightDiff >= 0) {
 					magnitude = heightDiff;
 				} else {
 					magnitude = -heightDiff;
 				}
-				if ((magnitude < 0x100) && (D_80052B34->unk2 < (waterLevel + 0x10))) {
+				if ((magnitude < 0x100) && (D_80052B34->positionY < (waterLevel + 0x10))) {
 					*flag = 1;
 					continue;
 				}
@@ -3619,7 +3621,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 		return;
 	}
 
-	if ((D_8021EA30[(tileZ / 4) * 0x40 + (tileX / 4)] & 0xF) != 7) {
+	if ((texBlockMap[(tileZ / 4) * 0x40 + (tileX / 4)] & 0xF) != 7) {
 		return;
 	}
 
@@ -3686,17 +3688,17 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 	u16 *tilePtr;
 	s16 (*tiles)[256];
 
-	sp36 = alienInstances[arg0].unk0;
-	sp34 = alienInstances[arg0].unk4;
+	sp36 = alienInstances[arg0].positionX;
+	sp34 = alienInstances[arg0].positionZ;
 	tiles = D_8014F8A0;
 	a1 = (sp34 >> 8) + 0x80;
 	a3 = (sp36 >> 8) + 0x80;
 	tilePtr = (u16 *)&tiles[a1][a3];
 	if (((s32)(((u32)*tilePtr << 0x16) >> 0x1C) >= 8) && ((s32)(((u32)*tilePtr << 0x16) >> 0x1C) < 0xD) &&
-		((D_8021EA30[(a1 / 4) * 0x40 + (a3 / 4)] & 0xF) == 7) && (((u32)*tilePtr >> 0xF) != 1)) {
+		((texBlockMap[(a1 / 4) * 0x40 + (a3 / 4)] & 0xF) == 7) && (((u32)*tilePtr >> 0xF) != 1)) {
 		*tilePtr = (*tilePtr & 0xFC3F) | 0x380;
 		func_800DF038_EDFE8(sp36, (func_800B84D0_C7480(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
-		func_800DF848_EE7F8(alienInstances[arg0].unk0, alienInstances[arg0].unk2, alienInstances[arg0].unk4, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+		func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
 		RemoveAlien(arg0);
 		return 1;
 	}
@@ -4050,7 +4052,7 @@ void func_800BD8B8_CC868(void) {
 	}
 
 	if (D_801591AC == 5) {
-		currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->unk0, D_80052B34->unk4);
+		currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->positionX, D_80052B34->positionZ);
 		SetCurrentShieldWallBounds();
 		func_800FAC90_109C40();
 	}
@@ -4070,7 +4072,7 @@ void func_800BD8B8_CC868(void) {
 
 		if (state >= 0x50) {
 			gateX = D_8003E0FC_3ECFC[currentLevel - 1][i].xPosition << 8;
-			diff = D_80052B34->unk0 - gateX;
+			diff = D_80052B34->positionX - gateX;
 			if (diff >= 0) {
 				absX = diff;
 			} else {
@@ -4078,7 +4080,7 @@ void func_800BD8B8_CC868(void) {
 			}
 			if (absX < 0xFA) {
 				gateZ = D_8003E0FC_3ECFC[currentLevel - 1][i].zPosition << 8;
-				diff = D_80052B34->unk4 - gateZ;
+				diff = D_80052B34->positionZ - gateZ;
 				if (diff >= 0) {
 					absZ = diff;
 				} else {
@@ -4086,12 +4088,12 @@ void func_800BD8B8_CC868(void) {
 				}
 				if (absZ < 0xFA) {
 					if (D_8003E0FC_3ECFC[currentLevel - 1][i].unk9 == 1) {
-						if (gateZ < D_80052B34->unk4) {
+						if (gateZ < D_80052B34->positionZ) {
 							currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk8;
 						} else {
 							currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk7;
 						}
-					} else if (gateX < D_80052B34->unk0) {
+					} else if (gateX < D_80052B34->positionX) {
 						currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk8;
 					} else {
 						currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk7;
@@ -4206,7 +4208,7 @@ void func_800BDDCC_CCD7C(void) {
 			func_80006DAC_79AC(0x64, 0); // start frontend/game over screen countdown ~5 seconds
 			func_80123AC4_132A74(D_80052B34); // kill active player vehicle
 			func_80123AC4_132A74(D_80052B34); // kill active player vehicle again ensuring Adam dies
-			func_800DFBA8_EEB58(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, 0xFA, 6); // player-centered explosion effects
+			func_800DFBA8_EEB58(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 0xFA, 6); // player-centered explosion effects
 			D_80151DD0 = 4;
 		}
 	}
@@ -4221,8 +4223,8 @@ void func_800BDDCC_CCD7C(void) {
 
 	// 2 away from max human count - random white splash visual effects on ground only
 	if ((D_80151DD0 == 1) && ((D_80052A8C % 5U) == 0)) {
-		x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-		z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+		x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
+		z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
 		value = func_800B84D0_C7480(x, z);
 		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
@@ -4232,8 +4234,8 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random white splash effects on the ground
 		if (((u32)value % 3U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
@@ -4242,8 +4244,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 9U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
 			func_800DF9C8_EE978(x, (s16)(func_800B84D0_C7480(x, z) >> 8), z, 0x32, 0, 0);
 		}
 	}
@@ -4251,19 +4253,19 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random expanding light ring visual effects on the ground
 		if ((value & 7) == 0) {
-			position.x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			position.z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			position.x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
+			position.z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
 			color.r = (func_800038E0_44E0() / 512) + 0x7F;
 			color.g = (func_800038E0_44E0() / 512) + 0x7F;
 			color.b = (func_800038E0_44E0() / 512) + 0x7F;
-			func_800B99A8_C8958(&position, 0x1E, 0x1F4, 0xFF, &color.r, 0x50, 0xA, 0);
+			CreateLandRingEffect(&position, 0x1E, 0x1F4, 0xFF, &color.r, 0x50, 0xA, 0);
 			value = D_80052A8C;
 		}
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 5U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			func_800DF9C8_EE978(x, (s16)(value >> 8), z, (func_800038E0_44E0() % 0x32) + 0x3C, 0, 0);
 			value = D_80052A8C;
@@ -4271,11 +4273,11 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random lightning visual effects
 		if (((u32)value % 10U) == 3) {
-			x = ((func_800038E0_44E0() / 32) + D_80052B34->unk0) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + D_80052B34->unk4) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
 			value = func_800B84D0_C7480(x, z);
 			
-			func_800D16BC_E066C(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
+			CreateLightningEffect(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
 		}
 	}
 }
@@ -4295,7 +4297,7 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if (D_80151DD0 == 2) {
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
@@ -4305,7 +4307,7 @@ void func_800BE5C0_CD570(void) {
 				colors[i] += (func_800B0A10_BF9C0(blue / 2, blue, D_8013D9AC_14C95C, 0x40) * 2);
 			}
 
-			func_80004A38_5638(D_802CA8D0, &red, &green, &blue);
+			func_80004A38_5638(skyBackDrop, &red, &green, &blue);
 			colorA = (func_800B0A10_BF9C0(red / 2, red, D_8013D9AC_14C95C - 1, 0x40) << 11);
 			colorA += (func_800B0A10_BF9C0(green / 2, green, D_8013D9AC_14C95C - 1, 0x40) << 6);
 			colorA += (func_800B0A10_BF9C0(blue / 2, blue, D_8013D9AC_14C95C - 1, 0x40) * 2);
@@ -4325,7 +4327,7 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if ((D_80151DD0 == 3) || (D_80151DD0 == 4)) {
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
@@ -4335,7 +4337,7 @@ void func_800BE5C0_CD570(void) {
 				colors[i] += (func_800B0A10_BF9C0(0, blue / 2, D_8013D9AC_14C95C, 0x96) * 2);
 			}
 
-			func_80004A38_5638(D_802CA8D0, &red, &green, &blue);
+			func_80004A38_5638(skyBackDrop, &red, &green, &blue);
 			colorA = (func_800B0A10_BF9C0(0, red / 2, D_8013D9AC_14C95C - 1, 0x96) << 11);
 			colorA += (func_800B0A10_BF9C0(0, green / 2, D_8013D9AC_14C95C - 1, 0x96) << 6);
 			colorA += (func_800B0A10_BF9C0(0, blue / 2, D_8013D9AC_14C95C - 1, 0x96) * 2);
@@ -4422,7 +4424,7 @@ void func_800BED30_CDCE0(void) {
 			}
 			lightFactor = ((((f32)coss((((timer / 60.0f) * 32768.0f))) / 32768.0) + 1.0) / 2);
 		}
-		func_80004A38_5638(D_802CA8D0, &red, &green, &blue);
+		func_80004A38_5638(skyBackDrop, &red, &green, &blue);
 		
 		if (D_8013D9B4_14C964 != 0) {
 			red = ((red >> 1) + ((lightFactor * (f32)(u32)red) / 2));
@@ -4463,7 +4465,7 @@ void func_800BED30_CDCE0(void) {
 			D_80047744 = (u32)((D_800313EC_31FEC >> 2) + (((f32)(u32)D_800313EC_31FEC * lightFactor) * 0.75));
 			D_80047745 = (u32)((D_800313F0_31FF0 >> 2) + (((f32)(u32)D_800313F0_31FF0 * lightFactor) * 0.75));
 		}
-		func_800B345C_C240C(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+		func_800B345C_C240C(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (((u32)D_8013D9B0_14C960 > 0U) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && ((D_8013D9B4_14C964 == 0) || (D_8013D9B0_14C960 >= 0x3D))) {
 			D_8013D9B0_14C960 -= 1;
 			if (D_8013D9B0_14C960 >= 0x24) {
@@ -4527,7 +4529,7 @@ void func_800C0678_CF628(void) {
 		remaining = 7 - delta[0];
 		D_800313F8_31FF8 = D_80152B7C - ((s16)(s32)((f64)(f32)remaining * (1.0 - (f64)sp30)) * 0x32);
 		D_8013D9C8_14C978 = 1;
-		func_800B345C_C240C_S16(D_8014F89C, (var_a1 = D_8014F89D), (u8 *)D_801FEA30, 0);
+		func_800B345C_C240C_S16(D_8014F89C, (var_a1 = D_8014F89D), (u8 *)postData, 0);
 		if ((remaining == 7) && (flashCount > 0U)) {
 			flashCount--;
 		}
@@ -4586,7 +4588,7 @@ void func_800C0678_CF628(void) {
 		func_80004948_5548();
 		D_8013DB04_14CAB4 = 0;
 		D_8013D9C8_14C978 = 0;
-		func_800B345C_C240C_S16(D_8014F89C, D_8014F89D, (u8 *)D_801FEA30, 0);
+		func_800B345C_C240C_S16(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 	}
 	remaining = D_8013D9C0_14C970[0];
 	if (remaining <= 0) {
@@ -4610,8 +4612,8 @@ s32 func_800C0D1C_CFCCC(s16 arg0, s16 arg1, s32 arg2) {
 
 	if ((D_8013D9C0_14C970[0] == 0) && ((u8)D_8013D9B0_14C960 == 0) && (D_8013D9AC_14C95C == 0)) {
 		D_8013D9CC_14C97C = arg2;
-		dx = BH_ABS((D_80052B34->unk0 >> 7) - arg0);
-		dz = BH_ABS((D_80052B34->unk4 >> 7) - arg1);
+		dx = BH_ABS((D_80052B34->positionX >> 7) - arg0);
+		dz = BH_ABS((D_80052B34->positionZ >> 7) - arg1);
 		D_8013D9C4_14C974[0] = (s32)sqrtf(dx * dx + dz * dz);
 		if (arg2 != 0) {
 			D_8013D9C0_14C970[0] = 0;

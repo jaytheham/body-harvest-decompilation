@@ -81,7 +81,7 @@ extern u8 D_1010C80[];
 extern u8 D_1011C80[];
 extern u8 D_1012C80[];
 extern u8 D_1013080[];
-extern s16 D_800313D0_31FD0; // Language
+extern s16 languageIndex; // Language
 extern s32 viRetraceCount; // (US D_800313D4_31FD4) (src: TRACE, high)
 extern s16 D_800313D8;
 extern s16 D_800313DC;
@@ -96,7 +96,7 @@ extern s32 D_80031410;
 extern s32 D_80031414;
 extern f32 D_80031418;
 extern f32 D_8003141C;
-extern s32 D_80031420; // AI - the saved options word: bits 0-1 blood setting, bit 2 aim option, bits 3-4 music volume, bits 5-6 sound effect volume; see GameStateFlags (read)
+extern s32 gameState; // AI - the saved options word: bits 0-1 blood setting, bit 2 aim option, bits 3-4 music volume, bits 5-6 sound effect volume; see GameStateFlags (read)
 extern u32 D_80031420_Options[1];
 extern s32 D_80031424[];
 extern s32 D_80031450_32050;
@@ -107,10 +107,10 @@ extern s8 D_800314C4; // Human Meter Game Over value - 40 easy mode, 25 hero mod
 extern s32 D_800314C8_320C8;
 extern OSMesg D_800314CC_320CC;
 extern Vp D_800314D0_320D0[];
-extern u8 *D_800314F0_320F0[];
-extern u8 *D_80031508_32108[];
-extern u8 *D_80031520_32120[];
-extern u8 *D_80031538_32138[]; // level number strings "-1-".."-5-"
+extern u8 *levelNamesEnglish[];
+extern u8 *levelNamesFrench[];
+extern u8 *levelNamesGerman[];
+extern u8 *levelNumberStrings[]; // level number strings "-1-".."-5-"
 extern u8 D_80031534[];
 extern u8 D_80031535[];
 extern u8 D_80031536[]; // is actually an array of beacon data

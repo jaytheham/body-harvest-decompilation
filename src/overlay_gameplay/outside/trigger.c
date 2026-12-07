@@ -27,19 +27,19 @@ void func_800AE2C0_BD270(void) {
 		triggers[i].triggerType = 0;
 	}
 	D_8014F820 = 0;
-	D_80223778 = 0;
+	nextTrigger = 0;
 }
 
 s16 func_800AE300_BD2B0(Unk80222A78 *arg0) {
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x6D);
 	}
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		return -1;
 	}
-	triggers[D_80223778] = *arg0;
-	D_80223778 = D_80223778 + 1;
-	return (s16)(D_80223778 - 1);
+	triggers[nextTrigger] = *arg0;
+	nextTrigger = nextTrigger + 1;
+	return (s16)(nextTrigger - 1);
 }
 
 void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
@@ -54,10 +54,10 @@ void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 // US func_800AE454_BD404 (src: GUESS, high)
 // EU func_800AE484_BDF64
 s32 AddTrigger(Unk80222A78 *arg0) {
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x8F);
 	}
-	if (D_80223778 >= 0xD0) {
+	if (nextTrigger >= 0xD0) {
 		return -1;
 	}
 	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
@@ -65,9 +65,9 @@ s32 AddTrigger(Unk80222A78 *arg0) {
 		arg0->unk1 = (s8)(alienWaves[arg0->unk9].xPosition >> 8);
 		arg0->unk2 = (s8)(alienWaves[arg0->unk9].yPosition >> 8);
 	}
-	triggers[D_80223778] = *arg0;
-	D_80223778 = D_80223778 + 1;
-	return (s16)(D_80223778 - 1);
+	triggers[nextTrigger] = *arg0;
+	nextTrigger = nextTrigger + 1;
+	return (s16)(nextTrigger - 1);
 }
 
 // guess_initAlienWaves
@@ -98,7 +98,7 @@ void func_800AE588_BD538(void) {
 	if (currentLevel != LEVEL_COMET) {
 		func_8007562C_845DC();
 		func_800B0830_BF7E0(beaconsDeployed);
-		func_800B08DC_BF88C(beaconsDeployed);
+		DeleteWaves(beaconsDeployed);
 	}
 }
 
@@ -111,7 +111,7 @@ void func_800AE6CC_BD67C(void)
 	u8 waveId1;
 	u8 waveId0;
 
-	for (i = 0; i < D_80223778; i++)
+	for (i = 0; i < nextTrigger; i++)
 	{
 		shouldRun = 0;
 		switch (triggers[i].triggerType)
@@ -119,7 +119,7 @@ void func_800AE6CC_BD67C(void)
 
 		case 1:
 
-			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12 && ((-(triggers[i].unk1 - (D_80052B34->unk0 >> 8))) < (triggers[i].unk1 - (D_80052B34->unk0 >> 8)) ? (triggers[i].unk1 - (D_80052B34->unk0 >> 8)) : (-(triggers[i].unk1 - (D_80052B34->unk0 >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->unk4 >> 8))) < (triggers[i].unk2 - (D_80052B34->unk4 >> 8)) ? (triggers[i].unk2 - (D_80052B34->unk4 >> 8)) : (-(triggers[i].unk2 - (D_80052B34->unk4 >> 8)))) < triggers[i].pad3)
+			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12 && ((-(triggers[i].unk1 - (D_80052B34->positionX >> 8))) < (triggers[i].unk1 - (D_80052B34->positionX >> 8)) ? (triggers[i].unk1 - (D_80052B34->positionX >> 8)) : (-(triggers[i].unk1 - (D_80052B34->positionX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->positionZ >> 8))) < (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) ? (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) : (-(triggers[i].unk2 - (D_80052B34->positionZ >> 8)))) < triggers[i].pad3)
 			{
 				waveId0 = alienWaves[triggers[i].unk9].unkD;
 				waveId1 = alienWaves[triggers[i].unk9].unkC;
@@ -220,10 +220,10 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 0:
-			D_80223778--;
-			if (D_80223778 > i)
+			nextTrigger--;
+			if (nextTrigger > i)
 			{
-				triggers[i] = triggers[D_80223778];
+				triggers[i] = triggers[nextTrigger];
 				i--;
 			}
 			break;
@@ -237,10 +237,10 @@ void func_800AE6CC_BD67C(void)
 		}
 		{
 			tmp = triggers[i];
-			D_80223778--;
-			if (D_80223778 > i)
+			nextTrigger--;
+			if (nextTrigger > i)
 			{
-				triggers[i] = triggers[D_80223778];
+				triggers[i] = triggers[nextTrigger];
 				i--;
 			}
 			if (tmp.unkC != NULL)
@@ -302,15 +302,15 @@ void func_800AEC34_BDBE4(void *arg0)
 	switch (tmp)
 	{
 	case 0:
-		D_80048030 = 6;
+		currentObjective = 6;
 		break;
 
 	case 1:
-		D_80048030 = 0xB;
+		currentObjective = 0xB;
 		break;
 
 	case 2:
-		D_80048030 = 0x10;
+		currentObjective = 0x10;
 		break;
 
 	case 3:
@@ -323,19 +323,19 @@ void func_800AEC34_BDBE4(void *arg0)
 		break;
 
 	case 10:
-		D_80048030 = 2;
+		currentObjective = 2;
 		break;
 
 	case 11:
-		D_80048030 = 6;
+		currentObjective = 6;
 		break;
 
 	case 12:
-		D_80048030 = 0xA;
+		currentObjective = 0xA;
 		break;
 
 	case 13:
-		D_80048030 = 0xD;
+		currentObjective = 0xD;
 		break;
 
 	case 14:
@@ -347,15 +347,15 @@ void func_800AEC34_BDBE4(void *arg0)
 		break;
 
 	case 20:
-		D_80048030 = 2;
+		currentObjective = 2;
 		break;
 
 	case 21:
-		D_80048030 = 5;
+		currentObjective = 5;
 		break;
 
 	case 22:
-		D_80048030 = 7;
+		currentObjective = 7;
 		break;
 
 	case 23:
@@ -368,19 +368,19 @@ void func_800AEC34_BDBE4(void *arg0)
 		break;
 
 	case 30:
-		D_80048030 = 2;
+		currentObjective = 2;
 		break;
 
 	case 31:
-		D_80048030 = 4;
+		currentObjective = 4;
 		break;
 
 	case 32:
-		D_80048030 = 6;
+		currentObjective = 6;
 		break;
 
 	case 33:
-		D_80048030 = 9;
+		currentObjective = 9;
 		break;
 
 	default:
@@ -432,12 +432,12 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 		alienInstances[followerIdx].waveIndex = arg3;
 		alienInstances[followerIdx].unk3D = alienWaves[arg3].unk13;
 		alienWaves[arg3].unk10++;
-		alienInstances[followerIdx].unk0 = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
-		alienInstances[followerIdx].unk4 = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
-		alienInstances[followerIdx].previousX = alienInstances[followerIdx].unk0;
-		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].unk4;
-		func_8011E6FC_12D6AC(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4, &alienInstances[followerIdx].unk2);
-		alienInstances[followerIdx].unk1B = func_800B0F20_BFED0(alienInstances[followerIdx].unk0, alienInstances[followerIdx].unk4);
+		alienInstances[followerIdx].positionX = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
+		alienInstances[followerIdx].positionZ = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
+		alienInstances[followerIdx].previousX = alienInstances[followerIdx].positionX;
+		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].positionZ;
+		func_8011E6FC_12D6AC(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ, &alienInstances[followerIdx].positionY);
+		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
 		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
 		func_80080510_8F4C0(followerIdx);
 	}
@@ -548,7 +548,8 @@ void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 	alienWaves[arg0].unk13 = arg2;
 }
 
-void func_800AF52C_BE4DC(s32 arg0) {
+// US func_800AF52C_BE4DC (src: GUESS, high)
+void SetWaveFailed(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
 		osSyncPrintf("Wave failed %d\n", arg0); // Wave failed %d
 		D_80048038[arg0] = 3;
@@ -558,7 +559,8 @@ void func_800AF52C_BE4DC(s32 arg0) {
 	}
 }
 
-void func_800AF5B0_BE560(s32 arg0) {
+// US func_800AF5B0_BE560 (src: GUESS, high)
+void SetWaveSuccessful(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
 		osSyncPrintf("Wave successful %d\n", arg0); // Wave successful %d
 		D_80048038[arg0] = 2;
@@ -587,10 +589,10 @@ void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 			}
 		}
 		if ((parent->flags & ALIEN_FLAG_UNKG) != 0) {
-			func_800AF5B0_BE560(arg0->unk9);
+			SetWaveSuccessful(arg0->unk9);
 			QueueMutantSpawn(alienWaves[waveIndex].xPosition, alienWaves[waveIndex].yPosition);
 		} else {
-			func_800AF52C_BE4DC(arg0->unk9);
+			SetWaveFailed(arg0->unk9);
 		}
 	}
 }
@@ -658,15 +660,15 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 	if (alienIdx != 0xFF)
 	{
 		alienInstances[alienIdx].parentIndex = arg0->unk8;
-		alienInstances[alienIdx].unk0 = (arg0->unk1 << 8) + 0x80;
-		alienInstances[alienIdx].unk4 = (arg0->unk2 << 8) + 0x80;
-		alienInstances[alienIdx].previousX = alienInstances[alienIdx].unk0;
-		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].unk4;
-		alienInstances[alienIdx].unk1B = func_800B0F20_BFED0(alienInstances[alienIdx].unk0, alienInstances[alienIdx].unk4);
+		alienInstances[alienIdx].positionX = (arg0->unk1 << 8) + 0x80;
+		alienInstances[alienIdx].positionZ = (arg0->unk2 << 8) + 0x80;
+		alienInstances[alienIdx].previousX = alienInstances[alienIdx].positionX;
+		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].positionZ;
+		alienInstances[alienIdx].stage = func_800B0F20_BFED0(alienInstances[alienIdx].positionX, alienInstances[alienIdx].positionZ);
 		func_8011E6FC_12D6AC(
-			alienInstances[alienIdx].unk0,
-			alienInstances[alienIdx].unk4,
-			&alienInstances[alienIdx].unk2);
+			alienInstances[alienIdx].positionX,
+			alienInstances[alienIdx].positionZ,
+			&alienInstances[alienIdx].positionY);
 		if (arg0->unk8 != 0xFF)
 		{
 			alienInstances[alienIdx].direction = alienInstances[arg0->unk8].direction;
@@ -787,8 +789,8 @@ void func_800AFE68_BEE18(Unk80222A78 *arg0)
 	s16 sp22;
 	if (alienInstances[arg0->unk8].typeIndex == ALIEN_TYPE_HARVESTER)
 	{
-		sp24 = alienInstances[arg0->unk8].unk0;
-		sp20 = alienInstances[arg0->unk8].unk4;
+		sp24 = alienInstances[arg0->unk8].positionX;
+		sp20 = alienInstances[arg0->unk8].positionZ;
 		sp24 -= (400.0 * ((((f32)coss(alienInstances[arg0->unk8].direction))) / 32768.0));
 		sp20 -= (400.0 * ((((f32)sins(alienInstances[arg0->unk8].direction))) / 32768.0));
 
@@ -832,7 +834,7 @@ void func_800B0068_BF018(void *arg0) {
 	tmp.unkC = func_800AFFF0_BEFA0;
 	func_800FDEA8_10CE58(D_80052B2C, 1);
 	D_801493E2 = 0;
-	func_800CF80C_DE7BC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -0x64, 0xA0, 0xFF, 0, 1);
+	func_800CF80C_DE7BC(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
 	func_800FB430_10A3E0(D_80052B34, 0);
 	AddTrigger(&tmp);
 }
@@ -842,7 +844,7 @@ void func_800B0110_BF0C0(s32 arg0) {
 	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
-	func_800CF80C_DE7BC(D_80052B34->unk0, D_80052B34->unk2, D_80052B34->unk4, -0x64, 0xA0, 0xFF, 0, 0);
+	func_800CF80C_DE7BC(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
 	AddTrigger(&tmp);
 }
 
@@ -909,12 +911,13 @@ void func_800B034C_BF2FC(void) {
 void func_800B0390_BF340(Unk80222A78 *arg0) {
 	func_800AE2C0_BD270();
 	D_80157F94 = arg0->unk8;
-	func_802D4CD0_18D7E0(0x14, 0);
+	RunLevelMissionFunction(0x14, 0);
 }
 
 // https://decomp.me/scratch/67lnk
 // AI - Spawns the level's boss alien with followers and schedules the follow-up end-of-level callback.
-u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
+// US func_800B03CC_BF37C (src: GUESS, medium)
+u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 {
 	Unk80222A78 sp60;
 	u8 temp_v0;
@@ -934,9 +937,9 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 		return 0xFF;
 	}
 
-	alienInstances[temp_v0].unk0 = arg1;
-	alienInstances[temp_v0].unk4 = arg2;
-	alienInstances[temp_v0].unk1B = (u8)func_800B0F20_BFED0(arg1, arg2);
+	alienInstances[temp_v0].positionX = arg1;
+	alienInstances[temp_v0].positionZ = arg2;
+	alienInstances[temp_v0].stage = (u8)func_800B0F20_BFED0(arg1, arg2);
 	alienInstances[temp_v0].unk2C = 0;
 	if (currentLevel == LEVEL_COMET)
 	{
@@ -968,10 +971,10 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 		}
 		else
 		{
-			alienInstances[followerId].unk0 = D_8003CEC0_3DAC0[arg0].slots[i].relX + arg1;
-			alienInstances[followerId].unk4 = arg2 - D_8003CEC0_3DAC0[arg0].slots[i].relZ;
+			alienInstances[followerId].positionX = D_8003CEC0_3DAC0[arg0].slots[i].relX + arg1;
+			alienInstances[followerId].positionZ = arg2 - D_8003CEC0_3DAC0[arg0].slots[i].relZ;
 			alienInstances[followerId].parentIndex = temp_v0;
-			alienInstances[followerId].unk1B = alienInstances[temp_v0].unk1B;
+			alienInstances[followerId].stage = alienInstances[temp_v0].stage;
 			sp60.unk2 = (s8)temp_v0;
 			sp60.unk1 = i;
 			sp60.triggerType = 3;
@@ -995,7 +998,7 @@ u8 func_800B03CC_BF37C(u8 arg0, s16 arg1, s16 arg2)
 }
 
 void func_800B06C4_BF674(Unk80222A78 *arg0) {
-	func_800B03CC_BF37C(arg0->unk8, (s16)((arg0->unk1 << 8) + 0x80), (s16)((arg0->unk2 << 8) + 0x80));
+	AddBossComponent(arg0->unk8, (s16)((arg0->unk1 << 8) + 0x80), (s16)((arg0->unk2 << 8) + 0x80));
 }
 
 // Spawn boss alien at position, kind of
@@ -1026,7 +1029,7 @@ void func_800B0830_BF7E0(s32 arg0)
 	AlienWaveInstance *new_var;
 	s32 v0;
 	Unk80222A78 *a0;
-	v0 = D_80223778;
+	v0 = nextTrigger;
 	while (v0--)
 	{
 		a0 = &triggers[v0];
@@ -1040,9 +1043,10 @@ void func_800B0830_BF7E0(s32 arg0)
 	}
 }
 
-void func_800B08DC_BF88C(s32 arg0)
+// US func_800B08DC_BF88C (src: GUESS, medium)
+void DeleteWaves(s32 arg0)
 {
-	s32 v0 = D_80223778;
+	s32 v0 = nextTrigger;
 	Unk80222A78 *a0;
 	while (v0--)
 	{
