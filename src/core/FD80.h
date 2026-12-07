@@ -43,7 +43,7 @@ extern OSMesgQueue audioRomDmaMesgQueue;
 extern OSMesg spEventMesgBuffer;
 extern OSMesg viRetraceMesgBuffer;
 extern OSMesg piDmaMesgBuffer[];
-extern OSMesg D_80068030;
+extern OSMesg levelLoadDoneMesgBuffer;
 extern OSMesg audioRomDmaMesgBuffer;
 extern OSMesg piManagerCommandBuffer[];
 extern OSMesgQueue piManagerCommandQueue;

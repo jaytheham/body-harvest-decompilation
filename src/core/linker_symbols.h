@@ -203,7 +203,7 @@ extern s32 D_80065F7C;
 extern s32 D_80066784;
 extern OSMesgQueue audioDmaMesgQueue;
 extern OSMesgQueue piDmaMesgQueue;
-extern OSMesgQueue D_80067F88;
+extern OSMesgQueue levelLoadDoneMesgQueue;
 extern OSMesg D_80068038;
 extern s16 D_80068078;
 extern s32 D_80068080;

@@ -40,10 +40,10 @@ u8 D_80043384[0x4];
 OSMesgQueue motorMesgQueue;
 OSMesg D_800433A0;
 OSMesg D_800433A4;
-OSMesgQueue D_800433A8;
-OSMesg D_800433C0;
+OSMesgQueue rumbleCommandMesgQueue; // (US D_800433A8) (src: GUESS, high)
+OSMesg rumbleCommandMesgBuffer; // (US D_800433C0) (src: GUESS, high)
 u8 D_800433C4[0x4];
-OSThread D_800433C8;
+OSThread rumbleThread; // (US D_800433C8) (src: GUESS, high)
 u8 D_80043578[0x4000];
 Unk80047578 D_80047578;
 u8 D_80047580[0x4];

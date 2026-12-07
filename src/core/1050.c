@@ -407,7 +407,7 @@ void func_80000ED4_1AD4(void) {
 	s32 idx;
 
 	while (1) {
-		osRecvMesg(&D_800433A8, (OSMesg *)&sp58, OS_MESG_BLOCK);
+		osRecvMesg(&rumbleCommandMesgQueue, (OSMesg *)&sp58, OS_MESG_BLOCK);
 		if (D_80047678 == 1) {
 			func_8000FF40_10B40();
 			cmd = sp58->unk0;
@@ -438,7 +438,7 @@ void func_80000ED4_1AD4(void) {
 void func_80001050_1C50(s32 arg0) {
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 1;
-	osSendMesg(&D_800433A8, &D_80047578, 1);
+	osSendMesg(&rumbleCommandMesgQueue, &D_80047578, 1);
 }
 
 // US func_8000108C_1C8C (src: GUESS, high)
@@ -446,14 +446,14 @@ void func_80001050_1C50(s32 arg0) {
 void QueueRumbleStop(s32 arg0) {
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 0;
-	osSendMesg(&D_800433A8, &D_80047578, 1);
+	osSendMesg(&rumbleCommandMesgQueue, &D_80047578, 1);
 }
 
 void func_800010C4_1CC4(s32 arg0) {
 	D_80047694 = 0;
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 2;
-	osSendMesg(&D_800433A8, &D_80047578, 1);
+	osSendMesg(&rumbleCommandMesgQueue, &D_80047578, 1);
 }
 
 // US func_80001108_1D08 (src: GUESS, medium)
@@ -546,9 +546,9 @@ void func_80001424_2024(void) {
 	D_800476A2 = 1;
 	__osActiveQueue2 = 1;
 	D_800475D0.button = 0x9000;
-	osCreateMesgQueue(&D_800433A8, &D_800433C0, 1);
-	osCreateThread(&D_800433C8, 0xA, (void (*)(void *))func_80000ED4_1AD4, 0, &D_80047578, 0xF);
-	osStartThread(&D_800433C8);
+	osCreateMesgQueue(&rumbleCommandMesgQueue, &rumbleCommandMesgBuffer, 1);
+	osCreateThread(&rumbleThread, 0xA, (void (*)(void *))func_80000ED4_1AD4, 0, &D_80047578, 0xF);
+	osStartThread(&rumbleThread);
 	osCreateMesgQueue(&motorMesgQueue, &D_800433A4, 1);
 	osSetEventMesg(5, &motorMesgQueue, D_800433A0);
 	osContInit(&motorMesgQueue, &bitpattern, contStatus);

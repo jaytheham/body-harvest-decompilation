@@ -175,14 +175,14 @@ u8 D_80067BF8[0x1B0];
 OSThread D_80067DA8;
 OSMesgQueue audioDmaMesgQueue; // (US D_80067F58) (src: GUESS, high)
 OSMesgQueue piDmaMesgQueue; // (US D_80067F70) (src: GUESS, high)
-OSMesgQueue D_80067F88;
+OSMesgQueue levelLoadDoneMesgQueue; // (US D_80067F88) (src: GUESS, high)
 OSMesgQueue spEventMesgQueue; // (US D_80067FA0) (src: GUESS, high)
 OSMesgQueue viRetraceMesgQueue; // (US D_80067FB8) (src: GUESS, high)
 OSMesgQueue audioRomDmaMesgQueue; // (US D_80067FD0) (src: GUESS, high)
 OSMesg spEventMesgBuffer; // (US D_80067FE8) (src: GUESS, high)
 OSMesg viRetraceMesgBuffer; // (US D_80067FEC) (src: GUESS, high)
 OSMesg piDmaMesgBuffer[0x10]; // (US D_80067FF0) (src: GUESS, high)
-OSMesg D_80068030;
+OSMesg levelLoadDoneMesgBuffer; // (US D_80068030) (src: GUESS, high)
 OSMesg audioRomDmaMesgBuffer; // (US D_80068034) (src: GUESS, high)
 OSMesg D_80068038;
 u8 D_8006803C[0x4];

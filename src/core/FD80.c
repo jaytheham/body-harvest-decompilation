@@ -124,7 +124,7 @@ void StopLoadingThread(void) {
 void CreateMessageQueues(void) {
 	osCreateMesgQueue(&audioDmaMesgQueue, audioDmaMesgBuffer, 0x32);
 	osCreateMesgQueue(&piDmaMesgQueue, piDmaMesgBuffer, 0x10);
-	osCreateMesgQueue(&D_80067F88, &D_80068030, 1);
+	osCreateMesgQueue(&levelLoadDoneMesgQueue, &levelLoadDoneMesgBuffer, 1);
 	osCreateMesgQueue(&spEventMesgQueue, &spEventMesgBuffer, 1);
 	osSetEventMesg(4, &spEventMesgQueue, D_80068038);
 	osCreateMesgQueue(&viRetraceMesgQueue, &viRetraceMesgBuffer, 1);

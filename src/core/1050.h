@@ -97,9 +97,9 @@ extern u8 D_8004337D;
 extern OSMesgQueue motorMesgQueue; // (US D_80043388) (src: GUESS, medium)
 extern OSMesg D_800433A0;
 extern OSMesg D_800433A4;
-extern OSMesgQueue D_800433A8;
-extern OSMesg D_800433C0;
-extern OSThread D_800433C8;
+extern OSMesgQueue rumbleCommandMesgQueue;
+extern OSMesg rumbleCommandMesgBuffer;
+extern OSThread rumbleThread;
 extern Unk80047578 D_80047578;
 extern OSContPad D_800475A0[4]; // When button is held these values sometimes reset to 0 next frame?
 extern OSContPad D_800475B8[4]; // AI - rawPadBuffer: the pad the SI thread filled last, buttons in the high halfword then stick X and Y (measured)
