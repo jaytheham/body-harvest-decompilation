@@ -1241,7 +1241,7 @@ s32 func_80007DE0_89E0(u8 *arg0) {
 			if (alien->flags & ALIEN_FLAG_DEAD) {
 				return 1;
 			}
-			return alien->hitPoints < alienTypes[alien->typeIndex].unk3A;
+			return alien->hitPoints < alienTypes[alien->typeIndex].healthMeterSize;
 		}
 		case 0xAF:
 			arg0 = &D_8004D180[arg0[1]].opcode;

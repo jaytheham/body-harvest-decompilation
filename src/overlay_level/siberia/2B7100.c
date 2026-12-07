@@ -2654,7 +2654,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 		if (distSq >= 0x127691 && distSq < 0x1312D0 &&
 			func_80084FE8_93F98(arg0, 0x400) &&
 			D_80052B34->positionY >= waterLevel &&
-			alienTypes[typeIndex].unk3A / 4 < alienInstances[arg0].hitPoints) {
+			alienTypes[typeIndex].healthMeterSize / 4 < alienInstances[arg0].hitPoints) {
 			if (func_800038E0_44E0() % 2) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
@@ -2717,7 +2717,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 			alienInstances[arg0].speed = distSq;
 		}
 		if (alienInstances[arg0].unk3C == 0 || (dx * dx + dz * dz) < 0x57E40 ||
-		alienTypes[typeIndex].unk3A / 4 >= alienInstances[arg0].hitPoints) {
+		alienTypes[typeIndex].healthMeterSize / 4 >= alienInstances[arg0].hitPoints) {
 			alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE);
 		}
 		clearance = 0xC8;
@@ -3458,7 +3458,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 	if (alienInstances[arg0].unk24 == 0) {
 		flags = alienInstances[arg0].flags;
 		if (!(flags & 0xC000)) {
-			if (alienInstances[arg0].hitPoints < alienTypes[typeIndex].unk3A / 4 ||
+			if (alienInstances[arg0].hitPoints < alienTypes[typeIndex].healthMeterSize / 4 ||
 				((playerCoordinate = D_80052B34->positionX) >= (s16)-0x171C && playerCoordinate < (s16)-0x1333 &&
 				 (playerCoordinate = D_80052B34->positionZ) >= 0x526C && playerCoordinate < 0x5655)) {
 				alienInstances[arg0].flags = flags | ALIEN_FLAG_UNKF;

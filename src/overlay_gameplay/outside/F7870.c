@@ -351,8 +351,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		width = vehicleTypes[arg0->typeIndex].shadowWidth << 1;
 		depth = vehicleTypes[arg0->typeIndex].shadowDepth << 1;
 	} else {
-		width = arg1->unk34 >> 1;
-		depth = arg1->unk36 >> 1;
+		width = arg1->shadowWidth >> 1;
+		depth = arg1->shadowDepth >> 1;
 	}
 
 	if (func_800E95BC_F856C(arg0->positionX, (func_800B84D0_C7480(arg0->positionX, arg0->positionZ) >> 8) + 5, arg0->positionZ) != 0) {
@@ -383,8 +383,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		if ((typeIndex == 0) || (typeIndex == 0x13)) {
 			data.texture = D_5000000;
 			if (typeIndex == 0) {
-				width = arg1->unk34 * 0.55;
-				depth = arg1->unk36 * 0.55;
+				width = arg1->shadowWidth * 0.55;
+				depth = arg1->shadowDepth * 0.55;
 			}
 		} else {
 			data.texture = D_802C4080;

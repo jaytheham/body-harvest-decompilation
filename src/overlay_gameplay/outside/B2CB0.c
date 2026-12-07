@@ -232,7 +232,7 @@ void func_800A41B0_B3160(u8 arg0) {
 				levelStep = 0xA;
 			}
 
-			if ((timer >= 0x10) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints) && ((timer % levelStep) == 0) && (alienInstances[arg0].unk3D != 0)) {
+			if ((timer >= 0x10) && (alienTypes[typeIndex].healthMeterSize / 10 < alienInstances[arg0].hitPoints) && ((timer % levelStep) == 0) && (alienInstances[arg0].unk3D != 0)) {
 
 				func_80137468_146418(arg0, 0x19);
 				cosDir = (f32) ((f32) coss((u16) alienInstances[arg0].unk6) / 32768.0);
@@ -304,7 +304,7 @@ void func_800A41B0_B3160(u8 arg0) {
 		alienInstances[arg0].unk26--;
 	}
 
-	if ((alienInstances[arg0].flags & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
+	if ((alienInstances[arg0].flags & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].healthMeterSize / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
 		if (!((currentLevel == LEVEL_SIBERIA) && (alienInstances[arg0].stage == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
 			if (((currentLevel < LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 0xC)) || ((currentLevel >= LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 6))) { // Greece and Java, max minions 12; America and Siberia, max minions 6
 				if ((alienInstances[arg0].unk26 == 0) && !(alienInstances[arg0].flags & 0x1000)) {

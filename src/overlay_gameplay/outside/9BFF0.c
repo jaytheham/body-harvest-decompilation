@@ -782,9 +782,9 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	case 0:
 		i = sins(alienInstances[arg0].unk6);
 		heading = alienInstances[arg0].unk6;
-		sp78 = (((f32)i / 32768.0) * alienTypes[typeIndex].unk34 * 2 +
+		sp78 = (((f32)i / 32768.0) * alienTypes[typeIndex].shadowWidth * 2 +
 						  inst->positionX);
-		sp76 = (inst->positionZ - (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].unk34 * 2));
+		sp76 = (inst->positionZ - (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].shadowWidth * 2));
 		break;
 
 	case 1:
@@ -795,8 +795,8 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	case 2:
 		i = sins(alienInstances[arg0].unk6);
 		heading = alienInstances[arg0].unk6;
-		sp78 = (inst->positionX - (((f32)i / 32768.0) * alienTypes[typeIndex].unk34 * 2));
-		sp76 = (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].unk34 * 2 +
+		sp78 = (inst->positionX - (((f32)i / 32768.0) * alienTypes[typeIndex].shadowWidth * 2));
+		sp76 = (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].shadowWidth * 2 +
 						  inst->positionZ);
 		break;
 	}
@@ -3005,7 +3005,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 	path2Index = D_8014DD50[pathNode].unkD;
 	pathNext = (s16)D_8014DD50[path2Index].unkD;
 
-	if ((alienInstances[arg0].hitPoints < (alienTypes[typeIndex].unk3A / 4)) && (waterLevel < alienInstances[arg0].positionY))
+	if ((alienInstances[arg0].hitPoints < (alienTypes[typeIndex].healthMeterSize / 4)) && (waterLevel < alienInstances[arg0].positionY))
 	{
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}

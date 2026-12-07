@@ -1250,7 +1250,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 			}
 			alienInstances[arg0].speed = 0;
 			alienInstances[arg0].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
-			if (alienInstances[arg0].hitPoints < ((s32)alienTypes[0x12].unk3A / 4))
+			if (alienInstances[arg0].hitPoints < ((s32)alienTypes[0x12].healthMeterSize / 4))
 			{
 				func_80087AAC_96A5C(arg0);
 			}

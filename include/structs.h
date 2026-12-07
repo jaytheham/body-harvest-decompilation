@@ -1371,10 +1371,10 @@ typedef struct {
 	/* 0x2E */ s16 unk2E;
 	/* 0x30 */ s16 unk30;
 	/* 0x32 */ u16 unk32;
-	/* 0x34 */ s16 unk34; // Width of main shadow
-	/* 0x36 */ s16 unk36; // Depth of main shadow
+	/* 0x34 */ s16 shadowWidth; // Width of main shadow (US unk34)
+	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
 	/* 0x38 */ s16 unk38;
-	/* 0x3A */ u16 unk3A; // Health meter size
+	/* 0x3A */ u16 healthMeterSize; // Health meter size (US unk3A)
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
 	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)

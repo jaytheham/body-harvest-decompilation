@@ -201,7 +201,7 @@ s32 func_800A9A90_B8A40(u8 arg0, s32 arg1, f32 arg2) {
 			}
 		}
 
-		if (((f32)alienTypes[typeIndex].unk3A * arg2) < (f32)hpDelta) {
+		if (((f32)alienTypes[typeIndex].healthMeterSize * arg2) < (f32)hpDelta) {
 			return 1;
 		}
 	}
@@ -388,8 +388,8 @@ void func_800AA340_B92F0(u8 arg0) {
 		}
 		if (emitDebris)
 		{
-			width = alienTypes[27].unk34 - 200;
-			depth = (s16) (alienTypes[27].unk36 - 200);
+			width = alienTypes[27].shadowWidth - 200;
+			depth = (s16) (alienTypes[27].shadowDepth - 200);
 			height = (s16) (alienTypes[27].unk38 - 200);
 			sampleX = (u16) func_800038E0_44E0();
 			sampleY = (u16) func_800038E0_44E0();

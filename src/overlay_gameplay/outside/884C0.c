@@ -376,7 +376,7 @@ s32 func_8007956C_8851C(u8 arg0)
 	alienInstances[slotIndex] = D_8013C1EC_14B19C;
 	alienInstances[slotIndex].typeIndex = arg0;
 	typeFlags = alienTypes[arg0].flags;
-	alienInstances[slotIndex].hitPoints = alienTypes[arg0].unk3A;
+	alienInstances[slotIndex].hitPoints = alienTypes[arg0].healthMeterSize;
 	if (typeFlags & 0x400)
 	{
 		alienInstances[slotIndex].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
@@ -5860,7 +5860,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 		D_80157E74 = (arg2 - arg0->unk6) + 0x2000;
 		scratch = arg0->typeIndex;
 	}
-	flagsOrDivisor = alienTypes[scratch].unk3A;
+	flagsOrDivisor = alienTypes[scratch].healthMeterSize;
 	originalType = &alienTypes[originalTypeIndex];
 	originalType = (&originalType)[0];
 	if (!(originalType->flags & 0x4000) || (arg0->flags & ALIEN_FLAG_FALL)) {
@@ -5929,7 +5929,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 		if (((currentLevel == LEVEL_GREECE) && (savedTypeIndex == 9)) || ((currentLevel == LEVEL_JAVA) && (savedTypeIndex == 0x26))) {
 			arg0->flags |= ALIEN_FLAG_UNKF;
 		}
-		if (((savedTypeIndex == 0xE) || ((savedTypeIndex | 0) == 0xD) || (savedTypeIndex == 4)) && ((s32)originalType->unk3A < arg1)) {
+		if (((savedTypeIndex == 0xE) || ((savedTypeIndex | 0) == 0xD) || (savedTypeIndex == 4)) && ((s32)originalType->healthMeterSize < arg1)) {
 			arg0->collisionFlags |= 0x20;
 		}
 		func_80088760_97710(arg0);

@@ -1822,7 +1822,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 	spBA = D_8014DD50[spBE].unkC;
 	spB8 = D_8014DD50[spBC].unkC;
 	sp54 = &alienTypes[sp6A];
-	if (alienInstances[arg0].hitPoints < (((s32)sp54->unk3A) / 4)) {
+	if (alienInstances[arg0].hitPoints < (((s32)sp54->healthMeterSize) / 4)) {
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}
 
@@ -2925,8 +2925,8 @@ void func_802DCE34_1F5B44(u8 arg0) {
 			u16 randomZ;
 			u16 randomY;
 			u16 randomX;
-			width = alienTypes[typeIndex].unk34;
-			depth = alienTypes[typeIndex].unk36;
+			width = alienTypes[typeIndex].shadowWidth;
+			depth = alienTypes[typeIndex].shadowDepth;
 			height = alienTypes[typeIndex].unk38;
 			randomX = func_800038E0_44E0();
 			randomY = func_800038E0_44E0();
@@ -3807,7 +3807,7 @@ void func_802DF8DC_1F85EC(u8 arg0, s32 arg1) {
 	type = &alienTypes[typeIndex];
 	*type = D_802E0CE4_1F99F4;
 	inst->flags = 0x8004500;
-	inst->hitPoints = type->unk3A;
+	inst->hitPoints = type->healthMeterSize;
 	type->unk0 = arg1;
 	alienInstances[inst->parentIndex].unk26++;
 }
