@@ -87,7 +87,7 @@ void func_800AE588_BD538(void) {
 	for (i = 0; i < 0xC0; i++) {
 		D_80048038[i] = 0;
 		alienWaves[i].aliveAlienCount = 0;
-		alienWaves[i].unk12 = func_800B0F20_BFED0(alienWaves[i].xPosition, alienWaves[i].yPosition);
+		alienWaves[i].stage = func_800B0F20_BFED0(alienWaves[i].xPosition, alienWaves[i].yPosition);
 		alienWaves[i].unk13 = -1;
 	}
 
@@ -119,7 +119,7 @@ void func_800AE6CC_BD67C(void)
 
 		case 1:
 
-			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12 && ((-(triggers[i].unk1 - (D_80052B34->positionX >> 8))) < (triggers[i].unk1 - (D_80052B34->positionX >> 8)) ? (triggers[i].unk1 - (D_80052B34->positionX >> 8)) : (-(triggers[i].unk1 - (D_80052B34->positionX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->positionZ >> 8))) < (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) ? (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) : (-(triggers[i].unk2 - (D_80052B34->positionZ >> 8)))) < triggers[i].pad3)
+			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].stage && ((-(triggers[i].unk1 - (D_80052B34->positionX >> 8))) < (triggers[i].unk1 - (D_80052B34->positionX >> 8)) ? (triggers[i].unk1 - (D_80052B34->positionX >> 8)) : (-(triggers[i].unk1 - (D_80052B34->positionX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->positionZ >> 8))) < (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) ? (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) : (-(triggers[i].unk2 - (D_80052B34->positionZ >> 8)))) < triggers[i].pad3)
 			{
 				waveId0 = alienWaves[triggers[i].unk9].unkD;
 				waveId1 = alienWaves[triggers[i].unk9].unkC;
@@ -136,7 +136,7 @@ void func_800AE6CC_BD67C(void)
 		case 2:
 			if ((triggers[i].unkC == ((void (*)(void *))func_800AFD48_BECF8)) || (triggers[i].unkC == NULL))
 			{
-				if (currentShieldWallIndex != alienWaves[triggers[i].unk9].unk12)
+				if (currentShieldWallIndex != alienWaves[triggers[i].unk9].stage)
 				{
 					triggers[i].unk4++;
 				}
@@ -150,7 +150,7 @@ void func_800AE6CC_BD67C(void)
 		case 9:
 			if ((triggers[i].unkC == ((void (*)(void *))func_800AFD48_BECF8)) || (triggers[i].unkC == NULL))
 			{
-				if (currentShieldWallIndex != alienWaves[triggers[i].unk9].unk12)
+				if (currentShieldWallIndex != alienWaves[triggers[i].unk9].stage)
 				{
 					triggers[i].unk4++;
 				}
@@ -274,7 +274,7 @@ void func_800AEC34_BDBE4(void *arg0)
 	s16 tmp;
 	for (i = 0; i < 0xD0; i++)
 	{
-		if (currentShieldWallIndex == alienWaves[triggers[i].unk9].unk12)
+		if (currentShieldWallIndex == alienWaves[triggers[i].unk9].stage)
 		{
 			triggers[i].triggerType = 0;
 		}
@@ -1035,7 +1035,7 @@ void func_800B0830_BF7E0(s32 arg0)
 		a0 = &triggers[v0];
 		if (((a0->unkC == (void (*)(void *))func_800AFD48_BECF8) || (a0->unkC == 0)) &&
 			(*(new_var = &alienWaves[a0->unk9])).waveTypeId == 0x1F &&
-			((*new_var).unk12 < arg0))
+			((*new_var).stage < arg0))
 		{
 			a0->triggerType = 0;
 			D_80048038[a0->unk9] = 0;
@@ -1053,7 +1053,7 @@ void DeleteWaves(s32 arg0)
 		a0 = &triggers[v0];
 		if (((a0->unkC == (void (*)(void *))func_800AFD48_BECF8) || (a0->unkC == 0)) &&
 			D_8003BCC0_3C8C0[alienWaves[a0->unk9].waveTypeId][0].alienTypeId != 0x18 &&
-			(alienWaves[a0->unk9].unk12 < arg0))
+			(alienWaves[a0->unk9].stage < arg0))
 		{
 			if (((!a0->unkC) && (!a0->unkC)) && (!a0->unkC))
 			{

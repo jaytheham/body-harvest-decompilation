@@ -1425,7 +1425,7 @@ typedef struct {
 	/* 0x0F */ s8 alienYRotation; // Y axis rotation applied to aliens (0 = facing North, 63 = East) (US unkF)
 	/* 0x10 */ u8 aliveAlienCount; // Count of aliens intially spawned still alive (US unk10)
 	/* 0x11 */ u8 unk11;
-	/* 0x12 */ u8 unk12; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions
+	/* 0x12 */ u8 stage; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions (US unk12)
 	/* 0x13 */ s8 unk13;
 } AlienWaveInstance; /* size = 0x14 */
 
