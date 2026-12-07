@@ -39,7 +39,7 @@ CODE_TYPES = frozenset({"c", "asm", "hasm", "lib"})
 C_DATA_TYPES = frozenset({".data", ".rodata", ".bss", ".c_bss", ".fixed_bss", "shared_bss", "gap_bss", "bss"})
 ASSET_TYPES = frozenset({
     "rgba16", "rgba32", "ci4", "ci8", "ia4", "ia8", "ia16", "i4", "i8", "palette", "bh_mio0_bank", "header", "rnc",
-    "sssv_vtx",
+    "sssv_vtx", "vtx", "bh_gfx",
 })
 ASM_DATA_TYPES = frozenset({"data", "rodata"})
 RAW_TYPES = frozenset({"bin", "databin"})
