@@ -165,7 +165,7 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 		((BhAudioTask *)audioCmdBuffers[s2 + 2])->outBuf = alHeapDBAlloc(0, 0, arg0->heap, 1, D_800431AC * 4);
 	}
 
-	osCreateMesgQueue(&D_8003FD20, D_8003FD38, 8);
+	osCreateMesgQueue(&audioTaskDoneMesgQueue, audioTaskDoneMesgBuffer, 8);
 	osCreateMesgQueue(&audioSchedulerMesgQueue, audioSchedulerMesgBuffer, 8);
 	osCreateThread(&audioThread, 5, (void (*)(void *))func_80000730_1330, NULL, &D_80042DA8, arg1);
 	osStartThread(&audioThread);
@@ -188,7 +188,7 @@ void func_80000730_1330(s32 arg0) {
 		case OS_SC_RETRACE_MSG:
 			if ((u32)&D_800431A0 * 0) {}
 			if (func_8000091C_151C(D_8003FB28[D_800431A0 % 3], lastInfo) != 0) {
-				osRecvMesg(&D_8003FD20, &message, OS_MESG_BLOCK);
+				osRecvMesg(&audioTaskDoneMesgQueue, &message, OS_MESG_BLOCK);
 				func_80000AD4_16D4(((BhAudioMsg *)message)->audioBuf);
 				lastInfo = ((BhAudioMsg *)message)->audioBuf;
 			}
@@ -232,7 +232,7 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 		return 0;
 	}
 	arg0->task.next = NULL;
-	arg0->task.msgQ = &D_8003FD20;
+	arg0->task.msgQ = &audioTaskDoneMesgQueue;
 	arg0->task.msg = (OSMesg)((u8 *)arg0 + 0x70);
 	arg0->task.flags = 2;
 	arg0->task.list.t.data_ptr = (u64 *)audioCmdBuffers[D_800312F4_31EF4];
@@ -313,7 +313,7 @@ s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
 	addr = addr - offset;
 	dmaBuffer->unk8 = addr;
 	dmaBuffer->unkC = D_800431A0;
-	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &D_80067F58);
+	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &audioDmaMesgQueue);
 	D_80031300_31F00 += 1;
 	addr = osVirtualToPhysical(buffer);
 	if (offset * 0) {}
@@ -341,7 +341,7 @@ void func_80000D0C_190C(void)
 	{
 		do
 		{
-			osRecvMesg(&D_80067F58, &sp40, OS_MESG_NOBLOCK);
+			osRecvMesg(&audioDmaMesgQueue, &sp40, OS_MESG_NOBLOCK);
 			var_s0 += 1;
 		}
 		while (var_s0 < ((u32) D_800312F0_31EF0));

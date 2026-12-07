@@ -81,8 +81,8 @@ extern s32 D_800313CC;
 extern s32 D_800313CC;
 extern OSMesgQueue audioSchedulerMesgQueue;
 extern OSMesg audioSchedulerMesgBuffer[8];
-extern OSMesgQueue D_8003FD20;
-extern OSMesg D_8003FD38[8];
+extern OSMesgQueue audioTaskDoneMesgQueue;
+extern OSMesg audioTaskDoneMesgBuffer[8];
 extern ALGlobals D_8003FD58;
 extern Unk80042DA8 D_80042DA8;
 extern Unk80042DB8 D_80042DB8[]; // actually ALLink[] ?

@@ -122,7 +122,7 @@ void StopLoadingThread(void) {
 // US func_8000F218_FE18 (src: GUESS, high)
 // EU func_8000F248_FE48
 void CreateMessageQueues(void) {
-	osCreateMesgQueue(&D_80067F58, D_8006A7E0, 0x32);
+	osCreateMesgQueue(&audioDmaMesgQueue, audioDmaMesgBuffer, 0x32);
 	osCreateMesgQueue(&piDmaMesgQueue, piDmaMesgBuffer, 0x10);
 	osCreateMesgQueue(&D_80067F88, &D_80068030, 1);
 	osCreateMesgQueue(&spEventMesgQueue, &spEventMesgBuffer, 1);
@@ -132,8 +132,8 @@ void CreateMessageQueues(void) {
 	osCreateMesgQueue(&D_8006A8D0, &D_8006A8C8, 1);
 	osCreateMesgQueue(&D_8006A8B0, &D_8006A8A8, 1);
 	osCreateMesgQueue(&D_8006A8F0, &D_8006A8E8, 1);
-	osCreateMesgQueue(&D_8006A908, D_8006A920, 8);
-	osCreateMesgQueue(&D_80067FD0, &D_80068034, 1);
+	osCreateMesgQueue(&gfxSchedulerMesgQueue, gfxSchedulerMesgBuffer, 8);
+	osCreateMesgQueue(&audioRomDmaMesgQueue, &audioRomDmaMesgBuffer, 1);
 	osCreateMesgQueue(&piManagerCommandQueue, piManagerCommandBuffer, 8);
 }
 
@@ -177,7 +177,7 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->list.t.yield_data_size = 0xC00;
 	task->next = NULL;
 	task->flags = 0x63;
-	task->msgQ = &D_8006A908;
+	task->msgQ = &gfxSchedulerMesgQueue;
 	task->msg = &task->unk68;
 	task->framebuffer = task->unk88;
 	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, 1);
@@ -189,8 +189,8 @@ void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2) {
 	OSIoMesg sp28;
 
 	osWritebackDCacheAll();
-	osPiStartDma(&sp28, 0, 0, arg0, arg1, arg2, &D_80067FD0);
-	osRecvMesg(&D_80067FD0, &D_80068038, OS_MESG_BLOCK);
+	osPiStartDma(&sp28, 0, 0, arg0, arg1, arg2, &audioRomDmaMesgQueue);
+	osRecvMesg(&audioRomDmaMesgQueue, &D_80068038, OS_MESG_BLOCK);
 }
 
 void func_8000F618_10218()
@@ -249,7 +249,7 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_8005BB48[0] = (s32)D_80267080;
 	D_8005BB48[1] = (s32)FrameBufferB;
 	D_80031B84_32784 = 0;
-	osScAddClient(&scheduler, &client, &D_8006A908);
+	osScAddClient(&scheduler, &client, &gfxSchedulerMesgQueue);
 
 	func_80012A74_13674();
 
@@ -300,7 +300,7 @@ void func_8000F6B0_102B0(void *arg0) {
 			osSyncPrintf("Load Level Stack Overflow\n");
 		}
 
-		osRecvMesg(&D_8006A908, (OSMesg *)&message, OS_MESG_BLOCK);
+		osRecvMesg(&gfxSchedulerMesgQueue, (OSMesg *)&message, OS_MESG_BLOCK);
 
 		switch (message->type) {
 		case OS_SC_RETRACE_MSG:

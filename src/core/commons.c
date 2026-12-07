@@ -15,8 +15,8 @@ u8 D_8003FB34[0x4];
 OSThread audioThread; // (US D_8003FB38) (src: GUESS, high)
 OSMesgQueue audioSchedulerMesgQueue; // (US D_8003FCE8) (src: GUESS, high)
 OSMesg audioSchedulerMesgBuffer[8]; // (US D_8003FD00) (src: GUESS, high)
-OSMesgQueue D_8003FD20;
-OSMesg D_8003FD38[8];
+OSMesgQueue audioTaskDoneMesgQueue; // (US D_8003FD20) (src: GUESS, high)
+OSMesg audioTaskDoneMesgBuffer[8]; // (US D_8003FD38) (src: GUESS, high)
 ALGlobals D_8003FD58;
 u8 D_8003FDA4[0x4];
 u8 D_8003FDA8[0x3000];
