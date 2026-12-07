@@ -692,7 +692,7 @@ void StartParenthosBridgeLoweringCutscene(void) {
 	func_800072CC_7ECC(0x2A);
 	D_80052554 = 0x38A4;
 	func_800EFEB4_FEE64(ExecuteParenthosBridgeLoweringCutscene, 1, 1);
-	func_80013468_14068(1);
+	PlayCutsceneMusic(1);
 	D_801493E0 = 0;
 }
 
@@ -803,7 +803,7 @@ void func_802D56E8_18E1F8(void) {
 void StartBlackAdamDestroysBridgeCutscene(void) {
 	D_80157F94 = 0xFF;
 	func_800EFEB4_FEE64(ExecuteBlackAdamDestroysBridgeCutscene, 6, 1);
-	func_80013468_14068(2);
+	PlayCutsceneMusic(2);
 }
 
 // called thru table D_802DDBF4 offset 6
@@ -811,7 +811,7 @@ void StartBlackAdamDestroysBridgeCutscene(void) {
 void StartBlackAdamDestroysAirplanesCutscene(void) {
 	D_80157F94 = 0xFF;
 	func_800EFEB4_FEE64(ExecuteBlackAdamDestroysAirplanesCutscene, 7, 1);
-	func_80013468_14068(3);
+	PlayCutsceneMusic(3);
 }
 
 // US func_802D57A0_18E2B0
@@ -841,7 +841,7 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 		D_80157F80 = 300.0f;
 		greeceAtlantisOffsetX = 0x4600;
 		greeceAtlantisOffsetZ = -0x2500;
-		func_80013468_14068(4);
+		PlayCutsceneMusic(4);
 		break;
 
 	case 1: // random water surface splashing

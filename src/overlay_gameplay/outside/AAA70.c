@@ -1464,10 +1464,10 @@ void DisplayScanner(void) {
 							func_800153D8_15FD8(0xF3);
 						}
 					} else {
-						func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
+						OnAlienSpottedMusic((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 					}
 				} else if (D_80052ACA == GAME_PHASE_BOSS) {
-					func_80015BCC_167CC((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
+					OnAlienSpottedMusic((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 				}
 
 				if (!(alien->flags & ALIEN_FLAG_DEAD) && (alien->typeIndex != 1)) {

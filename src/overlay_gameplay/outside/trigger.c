@@ -284,7 +284,7 @@ void func_800AEC34_BDBE4(void *arg0)
 	{
 		if (D_8004816A < ((u8)D_800314C4))
 		{
-			func_800136CC_142CC();
+			PlayLevelEndMusic();
 		}
 		func_80087E30_96DE0();
 
@@ -861,7 +861,7 @@ void func_800B018C_BF13C(s32 arg0) {
 // AI - End-of-level trigger callback; on the final level (currentLevel==LEVEL_COMET) requests the end-game credits via func_80006DAC_79AC(0x50, 2).
 void func_800B01E4_BF194(void *arg0) {
 	Unk80222A78 tmp;
-	func_800136CC_142CC();
+	PlayLevelEndMusic();
 	if (gameInfoFlags & 0x10) {
 		func_80006DAC_79AC(0x50, 1);
 		return;

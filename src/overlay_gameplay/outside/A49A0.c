@@ -2047,7 +2047,7 @@ void func_8009811C_A70CC(void)
   BeginDisplayList();
   D_80052ACC = 0;
   gameplayMode = GAMEPLAY_MODE_NORMAL;
-  func_80013324_13F24();
+  PlayNextOutsideMusic();
 }
 
 const f32 D_801424A8_151458[1] = { 7000.0f };

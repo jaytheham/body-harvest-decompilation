@@ -287,7 +287,7 @@ void func_80070440_7F3F0(void)
 		D_800313C8 = 2;
 		RunLevelMissionFunction(0x13, 0);
 	}
-	func_80013324_13F24();
+	PlayNextOutsideMusic();
 	if (beaconsDeployed != 0)
 	{
 		if (currentLevel != LEVEL_COMET)
@@ -984,7 +984,7 @@ void doOutsideGameplayLoop(void)
 			break;
 
 		case GAMEPLAY_MODE_LEVEL_MAP:
-			playMapMusic();
+			PlayMapMusic();
 			func_8009811C_A70CC();
 			UpdateLevelTimer((s16)1);
 			if (D_80052550 != 0)
@@ -1010,7 +1010,7 @@ void doOutsideGameplayLoop(void)
 			break;
 
 		case GAMEPLAY_MODE_INVENTORY:
-			playInventoryMusic();
+			PlayInventoryMusic();
 			guess_displayInventory();
 			if (D_80052550 != 0)
 			{

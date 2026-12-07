@@ -312,7 +312,7 @@ s32 func_802D51F8_1EDF08(void) {
 
 void func_802D5508_1EE218(void) {
 	if (javaEvacuationTimer-- <= 0) {
-		func_80013468_14068(6);
+		PlayCutsceneMusic(6);
 		func_800EFEB4_FEE64(&func_802D51F8_1EDF08, 0xC, 0);
 		DequeueCallback(func_802D5508_1EE218);
 	}
@@ -673,7 +673,7 @@ void func_802D5A78_1EE788(void) {
 	D_802E0FB2 = 0;
 	D_802E0FB4 = 0xA;
 	javaEvacuationTimer = 0;
-	func_80013468_14068(8);
+	PlayCutsceneMusic(8);
 	func_800EFEB4_FEE64(&func_802D57F4_1EE504, 0xE, 0);
 }
 
@@ -960,7 +960,7 @@ s32 func_802D6338_1EF048(void) {
 
 void func_802D6840_1EF550(void) {
 	D_802E0FB6 = 0;
-	func_80013468_14068(7);
+	PlayCutsceneMusic(7);
 	func_800EFEB4_FEE64(&func_802D6338_1EF048, 0xD, 0);
 }
 
@@ -1057,7 +1057,7 @@ int func_802D68F4_1EF604(void) {
 
 void func_802D6DBC_1EFACC(void) {
 	D_802E0FB8 = 0;
-	func_80013468_14068(5);
+	PlayCutsceneMusic(5);
 	func_800EFEB4_FEE64(&func_802D68F4_1EF604, 0xB, 1);
 }
 

@@ -713,10 +713,10 @@ void func_800A7C6C_B6C1C(void) {
 						PlayDialogue(0xDE);
 					} else if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
 						PlayDialogue(0xDD);
-						func_80013324_13F24();
+						PlayNextOutsideMusic();
 					} else {
 						PlayDialogue(0xD4);
-						func_80013324_13F24();
+						PlayNextOutsideMusic();
 					}
 				}
 

@@ -1195,7 +1195,7 @@ void func_802D6674_2B8AA4(void) {
 }
 
 void func_802D670C_2B8B3C(void) {
-	func_80013468_14068(0xA);
+	PlayCutsceneMusic(0xA);
 	func_80135D08_144CB8(1.0f, 0x28, 0x46, 0x32);
 	D_8014D17C = 0;
 	func_800EFEB4_FEE64(0, 0x17, 0);
@@ -1259,7 +1259,7 @@ s32 func_802D6768_2B8B98(void) {
 }
 
 void func_802D69EC_2B8E1C(void) {
-	func_80013468_14068(0xE);
+	PlayCutsceneMusic(0xE);
 	func_80135D08_144CB8(1.0f, 0x28, 0x46, 0x32);
 	D_8014D17C = 0;
 	func_800EFEB4_FEE64(&func_802D6768_2B8B98, 0x18, 0);
@@ -1388,7 +1388,7 @@ void func_802D7114_2B9544(void) {
 	s16 v1;
 
 	DequeueCallback(func_802D6CA0_2B90D0);
-	func_80013468_14068(0xB);
+	PlayCutsceneMusic(0xB);
 	D_8014D17C = 0;
 	EnqueueCallback(func_802D6FFC_2B942C);
 	DequeueCallback(func_802D6A70_2B8EA0);
@@ -1443,7 +1443,7 @@ void func_802D7350_2B9780(void) {
 
 s32 func_802D7398_2B97C8(void) {
 
-	func_80013468_14068(0xD);
+	PlayCutsceneMusic(0xD);
 	osSyncPrintf("%d,%d\n", D_80157F8C, D_80157F8E);
 
 	switch (D_80157F8C) {
@@ -1556,7 +1556,7 @@ void func_802D769C_2B9ACC(void) {
 
 void func_802D77BC_2B9BEC(void) {
 
-	func_80013468_14068(0xC);
+	PlayCutsceneMusic(0xC);
 	buildingInstances[150].door1InteriorId = 0x6E;
 	buildingInstances[150].stateAndRotation = (buildingInstances[150].stateAndRotation & 0xF03F) | 0x400;
 	D_8014D17C = 0;

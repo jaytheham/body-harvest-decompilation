@@ -2243,7 +2243,7 @@ void func_80075D58_46208(s32 arg0) {
 	static s32 D_80094860_64D10 = 0;
 	u16 perspectiveNormal;
 
-	func_800132CC_13ECC();
+	PlayTitleMusic();
 	if (currentFrontendState != FE_STATE_PRESS_START) {
 		func_800791A0_49650(3);
 		return;
@@ -2497,13 +2497,13 @@ s32 StartIntroCutscene(void) {
 
 		idx = startIndex;
 		if (movieFrame == timingA.frames[idx]) {
-			func_8001322C_13E2C(startIndex++);
+			PlayIntroMovieCueA(startIndex++);
 			D_800313E0++;
 		}
 
 		idx = stopIndex;
 		if (movieFrame == timingB.frames[idx]) {
-			func_800131A4_13DA4(stopIndex++);
+			PlayIntroMovieCueB(stopIndex++);
 			D_800313DC++;
 		}
 
@@ -2668,7 +2668,7 @@ s32 ShowLanguageSelectScreen(void) {
 	}
 	D_800D74A6 = windowSelection;
 	D_800909B0_60E60[windowSelection].itemState = 1;
-	func_800132CC_13ECC();
+	PlayTitleMusic();
 	do {
 		if (frames < 0x3E8U) {
 			AddInterfaceItemsOverTime(0x55, 3, frames);

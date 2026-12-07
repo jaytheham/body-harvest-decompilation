@@ -1403,7 +1403,7 @@ void func_802D659C_31A6EC(void) {
 	D_80052B34->incrementX = 0.0f;
 	D_80052B34->incrementY = 0.0f;
 	D_80052B34->incrementZ = 0.0f;
-	func_80013468_14068(9);
+	PlayCutsceneMusic(9);
 	func_802DFE68_323FB8();
 	func_800EFEB4_FEE64(0, 0x23, 0);
 	func_800072CC_7ECC(0xA);
@@ -1494,7 +1494,7 @@ s32 func_802D67A8_31A8F8(void) {
 	switch (D_80157F8C) {
 	case 0:
 		if (D_80157F8E == 0) {
-			func_80013468_14068(0);
+			PlayCutsceneMusic(0);
 		}
 		D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 		D_80159DDF = func_80120634_12F5E4();
