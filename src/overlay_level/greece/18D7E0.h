@@ -63,9 +63,8 @@ void StartBlackAdamDestroysBridgeCutscene(void);
 void StartBlackAdamDestroysAirplanesCutscene(void);
 
 extern Unk8014DD50 D_802DDE30_196940[];
-extern u32 D_802DDF18_196A28[];
-extern u32 D_802DE0CC_196BDC[];
-extern u32 D_802DE0F0_196C00[];
+extern Unk8014DD50 D_802DDF18_196A28[];
+extern Unk8014DD50 D_802DE0CC_196BDC[];
 extern u8 D_8004D1B9; // AI - Mission byte (initialized separately from D_8004D1B0)
 extern s16 D_8014D182; // AI - Alias/overlap with random object data
 extern s16 D_80157F76;
