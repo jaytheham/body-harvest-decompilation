@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T10:53:35Z",
-  "commit": "af86ed480e5d95bffe83149437164469797ab03d",
+  "generated": "2026-12-07T19:56:24Z",
+  "commit": "58fa664fd122adaa71abcb52fe0050a5774f15a8",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1513744,
         "c_data": 568736,
-        "asset": 1841276,
+        "asset": 2325388,
         "asm_data": 48,
-        "raw": 7988124,
-        "other": 670984
+        "raw": 5700684,
+        "other": 2474312
       },
       "data": 11069168,
-      "defined": 2410012,
-      "defined_pct": 21.77
+      "defined": 2894124,
+      "defined_pct": 26.15
     },
     "segments": [
       {
@@ -834,13 +834,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 24576,
           "asm_data": 0,
-          "raw": 126128,
-          "other": 0
+          "raw": 8,
+          "other": 101544
         },
         "data": 126128,
-        "defined": 0
+        "defined": 24576
       },
       {
         "name": "greece_models",
@@ -848,13 +848,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 113712,
           "asm_data": 0,
-          "raw": 405088,
-          "other": 0
+          "raw": 4952,
+          "other": 286424
         },
         "data": 405088,
-        "defined": 0
+        "defined": 113712
       },
       {
         "name": "java_models",
@@ -862,13 +862,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 110880,
           "asm_data": 0,
-          "raw": 467520,
-          "other": 0
+          "raw": 6968,
+          "other": 349672
         },
         "data": 467520,
-        "defined": 0
+        "defined": 110880
       },
       {
         "name": "america_models",
@@ -876,13 +876,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 91840,
           "asm_data": 0,
-          "raw": 462272,
-          "other": 0
+          "raw": 4176,
+          "other": 366256
         },
         "data": 462272,
-        "defined": 0
+        "defined": 91840
       },
       {
         "name": "siberia_models",
@@ -890,13 +890,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 85952,
           "asm_data": 0,
-          "raw": 459248,
-          "other": 0
+          "raw": 4168,
+          "other": 369128
         },
         "data": 459248,
-        "defined": 0
+        "defined": 85952
       },
       {
         "name": "comet_models",
@@ -904,13 +904,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 1024,
+          "asset": 49408,
           "asm_data": 0,
-          "raw": 264912,
-          "other": 0
+          "raw": 240,
+          "other": 216288
         },
         "data": 265936,
-        "defined": 1024
+        "defined": 49408
       },
       {
         "name": "boss_models",
@@ -918,13 +918,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 8768,
           "asm_data": 0,
-          "raw": 135088,
-          "other": 0
+          "raw": 12304,
+          "other": 114016
         },
         "data": 135088,
-        "defined": 0
+        "defined": 8768
       },
       {
         "name": "misc_interior_models",
@@ -1875,16 +1875,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "af86ed4",
+      "commit": "4a91662",
       "code_reachable": {
         "defined": 1542098,
         "data": 2121744,
         "defined_pct": 72.68
       },
       "whole_rom": {
-        "defined": 2410012,
+        "defined": 2894124,
         "data": 11069168,
-        "defined_pct": 21.77
+        "defined_pct": 26.15
       }
     }
   ]
