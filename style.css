@@ -28,7 +28,7 @@ body {
     radial-gradient(ellipse at 20% 100%, rgba(204,21,0,0.06) 0%, transparent 50%);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   min-height: 100vh;
 }
@@ -67,14 +67,14 @@ header h1 {
   color: #ffffff;
   text-shadow: 0 0 12px rgba(204,21,0,0.7), 0 0 24px rgba(204,21,0,0.3);
 }
-header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
-.header-links { margin-left: auto; display: flex; gap: 12px; font-size: 13px; }
+header .subtitle { color: var(--text-muted); font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+.header-links { margin-left: auto; display: flex; gap: 12px; font-size: 15px; }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
 
 /* Section headings -HUD label style */
 .panel h2, .progress-section h2 {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -108,7 +108,7 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 }
 .stat-card .label {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   margin-bottom: 10px;
@@ -120,7 +120,7 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
   font-family: "Courier New", "Consolas", monospace;
   letter-spacing: -1px;
 }
-.stat-card .sub { color: var(--text-muted); font-size: 12px; margin-top: 6px; }
+.stat-card .sub { color: var(--text-muted); font-size: 15px; margin-top: 6px; }
 .stat-card.matched .value { color: var(--matched-light); text-shadow: 0 0 8px rgba(40,168,40,0.4); }
 .stat-card.decomp .value { color: var(--nonmatch-light); text-shadow: 0 0 8px rgba(208,96,16,0.4); }
 .stat-card.nonmatch .value { color: var(--nonmatch-light); text-shadow: 0 0 8px rgba(208,96,16,0.4); }
@@ -156,7 +156,7 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
   display: flex;
   gap: 20px;
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 15px;
   color: var(--text-muted);
   letter-spacing: 0.5px;
 }
@@ -187,9 +187,9 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 
 /* Segment bars */
 .seg-row { margin-bottom: 14px; }
-.seg-header { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; }
+.seg-header { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 15px; }
 .seg-name { color: var(--text); letter-spacing: 0.3px; }
-.seg-pct { color: var(--text-muted); font-size: 12px; }
+.seg-pct { color: var(--text-muted); font-size: 15px; }
 .seg-bar {
   height: 6px;
   border-radius: 1px;
@@ -203,10 +203,10 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 
 /* Naming coverage panel (naming.js) */
 .naming-section { margin-bottom: 24px; }
-.naming-meta { color: var(--text-muted); font-size: 12px; margin-bottom: 14px; }
+.naming-meta { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; }
 .naming-split {
   display: flex; flex-wrap: wrap; gap: 4px 14px;
-  color: var(--text-muted); font-size: 11px; margin-top: 5px;
+  color: var(--text-muted); font-size: 15px; margin-top: 5px;
 }
 .naming-count { color: var(--text); font-family: "Courier New", monospace; }
 /* Segment-address placeholders: a hatched, lighter green slice after the named slice */
@@ -228,7 +228,7 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
   justify-content: center;
   text-align: center;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 15px;
   padding: 10px;
 }
 
@@ -248,12 +248,12 @@ header .subtitle { color: var(--text-muted); font-size: 12px; letter-spacing: 1p
 }
 .contrib-name {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 8px;
   letter-spacing: 0.5px;
   color: #d8e8f8;
 }
-.contrib-stat { color: var(--text-muted); font-size: 11px; margin-top: 3px; letter-spacing: 0.3px; }
+.contrib-stat { color: var(--text-muted); font-size: 15px; margin-top: 3px; letter-spacing: 0.3px; }
 .contrib-stat span { color: var(--text); font-family: "Courier New", monospace; }
 
 /* Footer */
@@ -261,7 +261,7 @@ footer {
   border-top: 1px solid var(--border);
   padding: 16px 24px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 15px;
   text-align: center;
   letter-spacing: 0.5px;
   font-family: "Courier New", monospace;
@@ -282,7 +282,7 @@ footer {
   color: var(--text-muted);
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -308,7 +308,7 @@ footer {
 .region-tag {
   display: inline-block;
   color: var(--region);
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -357,15 +357,15 @@ footer {
   gap: 10px;
   margin-top: 4px;
 }
-.seg-region .seg-pct { font-size: 11px; white-space: nowrap; }
+.seg-region .seg-pct { font-size: 15px; white-space: nowrap; }
 .seg-absent { color: var(--text-muted); }
 .naming-meta > div { margin-bottom: 2px; }
 .naming-split { margin-left: 90px; margin-bottom: 4px; }
-.load-warning { color: var(--nonmatch-light); font-size: 12px; margin-bottom: 16px; }
+.load-warning { color: var(--nonmatch-light); font-size: 15px; margin-bottom: 16px; }
 
 /* Contributors heading */
 .section-title {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -380,5 +380,5 @@ footer {
   .naming-split { margin-left: 0; }
 }
 
-.loading { color: var(--text-muted); padding: 40px; text-align: center; letter-spacing: 1px; text-transform: uppercase; font-size: 12px; }
+.loading { color: var(--text-muted); padding: 40px; text-align: center; letter-spacing: 1px; text-transform: uppercase; font-size: 15px; }
 .error { color: var(--accent-light); padding: 20px; font-family: monospace; }

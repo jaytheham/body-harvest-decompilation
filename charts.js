@@ -98,7 +98,7 @@ export function initHistoryChart(byRegion) {
       plugins: {
         // Line-style swatches so the legend shows the solid and dashed strokes themselves.
         legend: {
-          labels: { color: '#a6c3df', boxWidth: 24, boxHeight: 0, useBorderRadius: false, font: { size: 11 } },
+          labels: { color: '#a6c3df', boxWidth: 24, boxHeight: 0, useBorderRadius: false, font: { size: 15 } },
         },
         tooltip: {
           backgroundColor: '#0a0e1a',
@@ -111,13 +111,13 @@ export function initHistoryChart(byRegion) {
       },
       scales: {
         x: {
-          ticks: { color: '#4a6a8a', maxTicksLimit: 8, font: { size: 10 } },
+          ticks: { color: '#4a6a8a', maxTicksLimit: 8, font: { size: 15 } },
           grid: { color: 'rgba(26,42,74,0.4)' },
           border: { color: '#1a2a4a' },
         },
         y: {
           min: 0,
-          ticks: { color: '#4a6a8a', font: { size: 10 } },
+          ticks: { color: '#4a6a8a', font: { size: 15 } },
           grid: { color: 'rgba(26,42,74,0.4)' },
           border: { color: '#1a2a4a' },
         },
