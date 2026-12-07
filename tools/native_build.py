@@ -265,7 +265,7 @@ def build(args):
     # a different NON_MATCHING configuration on the first native build.
     marker = build_dir / ".native-config"
     tool_sources = (Path(__file__), ROOT / "tools/asm-processor/asm_processor.py",
-                    ROOT / "tools/asm-processor/prelude.inc", ROOT / "tools/image_converter.py",
+                    ROOT / "tools/asm-processor/prelude.inc", ROOT / "tools/image_converter.py", ROOT / "tools/trim_ido_data.py",
                     ROOT / "tools/rnc_propack_source/main.c")
     config = json.dumps([cflags, libultra_sources, ARCHIVES, [digest(p) for p in tool_sources]], sort_keys=True)
     force = args.rebuild or not marker.exists() or marker.read_text() != config
@@ -341,6 +341,9 @@ def build(args):
                 # Under load IDO can exit 0 without writing its object (seen at 4 workers); fail here, not at link time.
                 if not target.exists() or target.stat().st_size == 0:
                     raise RuntimeError(f"IDO reported success but wrote no object: {name}")
+                if source.name.endswith(".inc.c") and source.parts[0] == paths["assets"]:
+                    # Generated asset data (gfx/vtx): drop IDO's 16-byte padding of .data.
+                    run([sys.executable, "tools/trim_ido_data.py", target], quiet=args.quiet)
                 if libultra_config.get("isa") == "-mips3":
                     # IDO's -mips3 -32 output omits EF_MIPS_ABI_O32. The
                     # reference build sets this bit before modern GNU linking.
