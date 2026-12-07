@@ -342,6 +342,14 @@ extract: splat tools
 	$(PYTHON) $(SPLAT) $(BASENAME).$(VERSION).yaml
 	$(PYTHON) $(TOOLS_DIR)/fixup_tlut.py $(ASSET_DIR)
 
+# The model and texture segments (intro_models onwards) as one bin each (tools/fast_yaml.py):
+# far fewer files to extract, convert, compile and link. The ROM still matches.
+FAST_YAML = $(BUILD_DIR)/$(BASENAME).$(VERSION).fast.yaml
+extract-fast: splat tools
+	$(PYTHON) $(TOOLS_DIR)/fast_yaml.py $(BASENAME).$(VERSION).yaml $(FAST_YAML)
+	$(PYTHON) $(SPLAT) $(FAST_YAML)
+	$(PYTHON) $(TOOLS_DIR)/fixup_tlut.py $(ASSET_DIR)
+
 decompress: $(ALL_RNC_EXTRACTED)
 
 compress: dirs $(ALL_RNC_COMPRESSED)

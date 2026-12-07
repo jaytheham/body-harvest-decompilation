@@ -156,7 +156,7 @@ def layout(version):
     }
 
 
-def extract(version):
+def extract(version, fast=False):
     import yaml
     paths = layout(version)
     rom = ROOT / f"baserom.{version}.z64"
@@ -174,7 +174,12 @@ def extract(version):
             raise RuntimeError(f"Refusing to clean redirected directory: {directory}")
         if directory.exists():
             shutil.rmtree(directory)
-    run([sys.executable, "tools/splat/split.py", config.name])
+    split_config = config.name
+    if fast:
+        # The model and texture segments (intro_models onwards) as one bin each: see tools/fast_yaml.py.
+        split_config = f'{paths["build"]}/bh.{version}.fast.yaml'
+        run([sys.executable, "tools/fast_yaml.py", config.name, split_config])
+    run([sys.executable, "tools/splat/split.py", split_config])
     run([sys.executable, "tools/fixup_tlut.py", paths["assets"]])
     # Paths embedded in GAS string literals must use forward slashes too;
     # otherwise e.g. assets\rsp is interpreted as an escaped carriage return.
@@ -431,6 +436,8 @@ def main():
     parser.add_argument("--non-matching", action="store_true")
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--fast", action="store_true",
+                        help="extract: the model and texture segments from intro_models onwards as one bin each")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be at least 1")
@@ -441,7 +448,7 @@ def main():
     elif Path(sys.executable).resolve() != PYTHON.resolve():
         sys.exit(subprocess.call([str(PYTHON), __file__, *sys.argv[1:]], cwd=ROOT))
     elif args.action == "extract":
-        extract(args.version)
+        extract(args.version, args.fast)
     else:
         build(args)
 
