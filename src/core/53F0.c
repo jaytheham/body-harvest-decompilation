@@ -227,13 +227,13 @@ void func_80004F64_5B64(void) {
 void EndAndSubmitDisplayList(void) {
 	gDPFullSync(displayListCursor++);
 	gSPEndDisplayList(displayListCursor++);
-	osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+	osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 }
 
 // US func_800050C4_5CC4 (src: GUESS, medium)
 // EU func_800050C4_5CC4
 void BeginDisplayList(void) {
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14((u8)currentLevel);
 	func_80004CC8_58C8();
 	func_80004D38_5938();

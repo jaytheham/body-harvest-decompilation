@@ -206,15 +206,15 @@ u8 __osContPifRam[0x4];
 u8 D_800693C0[0xF70];
 OSIoMesg D_8006A330[0x32];
 OSMesg audioDmaMesgBuffer[0x32]; // (US D_8006A7E0) (src: GUESS, high)
-OSMesg D_8006A8A8;
+OSMesg displayListDoneMesgBuffer; // (US D_8006A8A8) (src: GUESS, high)
 u8 D_8006A8AC[0x4];
-OSMesgQueue D_8006A8B0;
-OSMesg D_8006A8C8;
+OSMesgQueue displayListDoneMesgQueue; // (US D_8006A8B0) (src: GUESS, high)
+OSMesg frameStartMesgBuffer; // (US D_8006A8C8) (src: GUESS, high)
 u8 D_8006A8CC[0x4];
-OSMesgQueue D_8006A8D0;
-OSMesg D_8006A8E8;
+OSMesgQueue frameStartMesgQueue; // (US D_8006A8D0) (src: GUESS, high)
+OSMesg controllerInitDoneMesgBuffer; // (US D_8006A8E8) (src: GUESS, medium)
 u8 D_8006A8EC[0x4];
-OSMesgQueue D_8006A8F0;
+OSMesgQueue controllerInitDoneMesgQueue; // (US D_8006A8F0) (src: GUESS, medium)
 OSMesgQueue gfxSchedulerMesgQueue; // (US D_8006A908) (src: GUESS, high)
 OSMesg gfxSchedulerMesgBuffer[8]; // (US D_8006A920) (src: GUESS, high)
 BhGfxTask D_8006A940[2];

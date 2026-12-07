@@ -560,7 +560,7 @@ void func_80001424_2024(void) {
 	D_800476A0 = 0;
 	osContSetCh(2);
 	guess_restoreSavedData();
-	osSendMesg(&D_8006A8F0, 0, 0);
+	osSendMesg(&controllerInitDoneMesgQueue, 0, 0);
 	D_800475E8 = 0;
 	D_800475EC = 1;
 	D_800475F0 = 0;

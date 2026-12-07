@@ -2362,7 +2362,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(1);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2389,7 +2389,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(2);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2456,7 +2456,7 @@ s32 StartIntroCutscene(void) {
 	IntroStartFrames timingA;
 	s32 elapsedSeconds;
 	IntroStopFrames timingB;
-	OSMesgQueue *messageQueue = &D_8006A8B0;
+	OSMesgQueue *messageQueue = &displayListDoneMesgQueue;
 	s32 framesPerSecond;
 
 	result = 1;
@@ -4112,7 +4112,7 @@ void DoBootToStartMenuSequence(void) {
 void func_800791A0_49650(s32 arg0) {
 	f32 one;
 
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14(0);
 	func_80004CC8_58C8();
 	func_80004D38_5938();
@@ -4377,7 +4377,7 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 		func_8000B044_BC44();
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 	} while (shouldExit == 0);
 
 	func_800153D8_15FD8(0xC8);
@@ -4426,7 +4426,7 @@ void ShowGameOverScreen(void) {
 
 	for (timer = 0x1F4; timer-- + D_80094900_64DB0 * 0; ) {
 		fade += 2;
-		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 		func_80011E14_12A14(0);
 		func_80004CC8_58C8();
 		func_80004D38_5938();

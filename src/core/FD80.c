@@ -129,9 +129,9 @@ void CreateMessageQueues(void) {
 	osSetEventMesg(4, &spEventMesgQueue, D_80068038);
 	osCreateMesgQueue(&viRetraceMesgQueue, &viRetraceMesgBuffer, 1);
 	osViSetEvent(&viRetraceMesgQueue, D_80068038, 1);
-	osCreateMesgQueue(&D_8006A8D0, &D_8006A8C8, 1);
-	osCreateMesgQueue(&D_8006A8B0, &D_8006A8A8, 1);
-	osCreateMesgQueue(&D_8006A8F0, &D_8006A8E8, 1);
+	osCreateMesgQueue(&frameStartMesgQueue, &frameStartMesgBuffer, 1);
+	osCreateMesgQueue(&displayListDoneMesgQueue, &displayListDoneMesgBuffer, 1);
+	osCreateMesgQueue(&controllerInitDoneMesgQueue, &controllerInitDoneMesgBuffer, 1);
 	osCreateMesgQueue(&gfxSchedulerMesgQueue, gfxSchedulerMesgBuffer, 8);
 	osCreateMesgQueue(&audioRomDmaMesgQueue, &audioRomDmaMesgBuffer, 1);
 	osCreateMesgQueue(&piManagerCommandQueue, piManagerCommandBuffer, 8);
@@ -253,7 +253,7 @@ void func_8000F6B0_102B0(void *arg0) {
 
 	func_80012A74_13674();
 
-	osSendMesg(&D_8006A8D0, D_80068038, 1);
+	osSendMesg(&frameStartMesgQueue, D_80068038, 1);
 
 	D_80068328 = 0xCEC;
 	D_8005BB50 = 0xCEC;
@@ -355,11 +355,11 @@ void func_8000F6B0_102B0(void *arg0) {
 						osViBlack(1);
 					}
 				}
-				osSendMesg(&D_8006A8D0, D_80068038, 1);
+				osSendMesg(&frameStartMesgQueue, D_80068038, 1);
 				if (D_8006809C == 2) {
 					D_8006809C--;
 				}
-				osRecvMesg(&D_8006A8B0, &D_80068038, OS_MESG_BLOCK);
+				osRecvMesg(&displayListDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 				cpuFramePrepTime = osGetCount() - frameStartCount;
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
 				func_8000F478_10078(&D_8006A940[taskIndex]);
@@ -405,13 +405,13 @@ void func_8000F6B0_102B0(void *arg0) {
 }
 
 void func_8000FE50_10A50(void *arg0) {
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
 	func_8000F618_10218();
 	D_80052ACA = GAME_PHASE_FRONTEND;
 	func_800056A8_62A8();
 	func_800056A8_62A8();
-	osRecvMesg(&D_8006A8F0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&controllerInitDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80001984_2584();
 	osSyncPrintf("level data %x\n", 0x28928);
 	loadFrontendData();

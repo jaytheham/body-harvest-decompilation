@@ -6564,7 +6564,7 @@ void func_800717B4_159874(void)
 
 // Sets up RDP state for interior rendering
 void func_80071854_159914(void) {
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14(currentLevel);
 
 	gSPViewport(displayListCursor++, screenViewportPhysical);

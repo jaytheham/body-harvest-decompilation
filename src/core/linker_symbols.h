@@ -213,9 +213,9 @@ extern s32 screenHeight; // (US D_80068088) (src: GUESS, high)
 extern OSSched scheduler; // (US D_800680A0) (src: GUESS, high)
 extern s32 D_8006832C;
 extern OSIoMesg D_8006A330[];
-extern OSMesgQueue D_8006A8B0;
-extern OSMesgQueue D_8006A8D0;
-extern OSMesgQueue D_8006A8F0;
+extern OSMesgQueue displayListDoneMesgQueue;
+extern OSMesgQueue frameStartMesgQueue;
+extern OSMesgQueue controllerInitDoneMesgQueue;
 extern s32 D_8006AA6C;
 extern s32 D_8006AA70;
 extern SoundNode *D_8006AAC8;
