@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T08:55:05Z",
-  "commit": "33f19286cae24598a4cad7a8d228f2a14310e9ae",
+  "generated": "2026-12-07T09:38:46Z",
+  "commit": "7ff4de11c13a2b6e7d23faed1b9ff5b2d7d5cc05",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1513744,
         "c_data": 568736,
-        "asset": 1416556,
+        "asset": 1471356,
         "asm_data": 48,
-        "raw": 8802748,
-        "other": 281080
+        "raw": 8727780,
+        "other": 301248
       },
       "data": 11069168,
-      "defined": 1985292,
-      "defined_pct": 17.94
+      "defined": 2040092,
+      "defined_pct": 18.43
     },
     "segments": [
       {
@@ -806,13 +806,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 9632,
+          "asset": 64432,
           "asm_data": 0,
-          "raw": 74976,
-          "other": 0
+          "raw": 8,
+          "other": 20168
         },
         "data": 84608,
-        "defined": 9632
+        "defined": 64432
       },
       {
         "name": "general_gameplay_models",
@@ -1875,16 +1875,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "33f1928",
+      "commit": "7ff4de1",
       "code_reachable": {
         "defined": 1542098,
         "data": 2121744,
         "defined_pct": 72.68
       },
       "whole_rom": {
-        "defined": 1985292,
+        "defined": 2040092,
         "data": 11069168,
-        "defined_pct": 17.94
+        "defined_pct": 18.43
       }
     }
   ]
