@@ -2863,7 +2863,166 @@ segments:
       - [0x72FDA0, bin, comet_models]
       - [0x770870, ia8, models/comet_models/vertical_symmetric_silhouette, 32, 32]
   - [0x770C70, bin, boss_models]  # data: asset
-  - [0x791C20, bin, misc_interior_models]  # data: asset
+  - name: misc_interior_models  # data: asset
+    type: group
+    start: 0x791C20
+    vram: 0x5000000  # loaded as segment 0x05 by func_80011B14_12714 (base D_8006AA6C) for interiors
+    subalign: 8
+    subsegments:
+      - [0x791C20, ci4, models/misc_interior_models/tex_791C20, 16, 16]
+      - [0x791CA0, palette, models/misc_interior_models/tex_791C20]
+      - [0x791CC0, ci4, models/misc_interior_models/tex_791CC0, 32, 32]
+      - [0x791EC0, palette, models/misc_interior_models/tex_791CC0]
+      - [0x791EE0, ci4, models/misc_interior_models/tex_791EE0, 32, 32]
+      - [0x7920E0, palette, models/misc_interior_models/tex_791EE0]
+      - [0x792100, ci4, models/misc_interior_models/tex_792100, 32, 32]
+      - [0x792300, palette, models/misc_interior_models/tex_792100]
+      - [0x792320, ci4, models/misc_interior_models/tex_792320, 32, 32]
+      - [0x792520, palette, models/misc_interior_models/tex_792320]
+      - [0x792540, ci4, models/misc_interior_models/tex_792540, 32, 32]
+      - [0x792740, palette, models/misc_interior_models/tex_792540]
+      - [0x792760, ci4, models/misc_interior_models/tex_792760, 32, 32]
+      - [0x792960, palette, models/misc_interior_models/tex_792760]
+      - [0x792980, ci4, models/misc_interior_models/tex_792980, 32, 32]
+      - [0x792B80, palette, models/misc_interior_models/tex_792980]
+      - [0x792BA0, ci4, models/misc_interior_models/tex_792BA0, 32, 32]
+      - [0x792DA0, palette, models/misc_interior_models/tex_792BA0]
+      - [0x792DC0, ci4, models/misc_interior_models/tex_792DC0, 32, 32]
+      - [0x792FC0, palette, models/misc_interior_models/tex_792DC0]
+      - [0x792FE0, ci4, models/misc_interior_models/tex_792FE0, 16, 16]
+      - [0x793060, palette, models/misc_interior_models/tex_792FE0]
+      - [0x793080, ci4, models/misc_interior_models/tex_793080, 16, 16]
+      - [0x793100, palette, models/misc_interior_models/tex_793080]
+      - [0x793120, ci4, models/misc_interior_models/tex_793120, 32, 32]
+      - [0x793320, palette, models/misc_interior_models/tex_793120]
+      - [0x793340, ci4, models/misc_interior_models/tex_793340, 32, 32]
+      - [0x793540, palette, models/misc_interior_models/tex_793340]
+      - [0x793560, ci4, models/misc_interior_models/tex_793560, 32, 32]
+      - [0x793760, palette, models/misc_interior_models/tex_793560]
+      - [0x793780, ci4, models/misc_interior_models/tex_793780, 32, 32]
+      - [0x793980, palette, models/misc_interior_models/tex_793780]
+      - [0x7939A0, ci4, models/misc_interior_models/tex_7939A0, 32, 32]
+      - [0x793BA0, palette, models/misc_interior_models/tex_7939A0]
+      - [0x793BC0, ci4, models/misc_interior_models/tex_793BC0, 32, 32]
+      - [0x793DC0, palette, models/misc_interior_models/tex_793BC0]
+      - [0x793DE0, ci4, models/misc_interior_models/tex_793DE0, 32, 32]
+      - [0x793FE0, palette, models/misc_interior_models/tex_793DE0]
+      - [0x794000, ci4, models/misc_interior_models/tex_794000, 32, 32]
+      - [0x794200, palette, models/misc_interior_models/tex_794000]
+      - [0x794220, ci4, models/misc_interior_models/tex_794220, 32, 32]
+      - [0x794420, palette, models/misc_interior_models/tex_794220]
+      - [0x794440, ci4, models/misc_interior_models/tex_794440, 32, 32]
+      - [0x794640, palette, models/misc_interior_models/tex_794440]
+      - [0x794660, ci4, models/misc_interior_models/tex_794660, 32, 32]
+      - [0x794860, palette, models/misc_interior_models/tex_794660]
+      - [0x794880, ci4, models/misc_interior_models/tex_794880, 32, 32]
+      - [0x794A80, palette, models/misc_interior_models/tex_794880]
+      - [0x794AA0, ci4, models/misc_interior_models/tex_794AA0, 32, 32]
+      - [0x794CA0, palette, models/misc_interior_models/tex_794AA0]
+      - [0x794CC0, ci4, models/misc_interior_models/tex_794CC0, 32, 32]
+      - [0x794EC0, palette, models/misc_interior_models/tex_794CC0]
+      - [0x794EE0, ci4, models/misc_interior_models/tex_794EE0, 16, 16]
+      - [0x794F60, palette, models/misc_interior_models/tex_794EE0]
+      - [0x794F80, ci4, models/misc_interior_models/tex_794F80, 32, 32]
+      - [0x795180, palette, models/misc_interior_models/tex_794F80]
+      - [0x7951A0, vtx, models/misc_interior_models/vtx_7951A0]
+      - [0x7951E0, bh_gfx, models/misc_interior_models/dl_7951E0]  # not referenced
+      - [0x7952A0, vtx, models/misc_interior_models/vtx_7952A0]
+      - [0x795320, bh_gfx, models/misc_interior_models/dl_795320]
+      - [0x795400, vtx, models/misc_interior_models/vtx_795400]
+      - [0x7955D0, bh_gfx, models/misc_interior_models/dl_7955D0]
+      - [0x795800, vtx, models/misc_interior_models/vtx_795800]
+      - [0x795A40, bh_gfx, models/misc_interior_models/dl_795A40]
+      - [0x795CB8, vtx, models/misc_interior_models/vtx_795CB8]
+      - [0x795EF8, bh_gfx, models/misc_interior_models/dl_795EF8]
+      - [0x7960A0, vtx, models/misc_interior_models/vtx_7960A0]
+      - [0x7963C0, bh_gfx, models/misc_interior_models/dl_7963C0]
+      - [0x796598, vtx, models/misc_interior_models/vtx_796598]
+      - [0x796B88, bh_gfx, models/misc_interior_models/dl_796B88]
+      - [0x796EA8, vtx, models/misc_interior_models/vtx_796EA8]
+      - [0x7977B8, bh_gfx, models/misc_interior_models/dl_7977B8]
+      - [0x797BB8, vtx, models/misc_interior_models/vtx_797BB8]
+      - [0x797CF8, bh_gfx, models/misc_interior_models/dl_797CF8]
+      - [0x797E38, vtx, models/misc_interior_models/vtx_797E38]
+      - [0x797EB8, bh_gfx, models/misc_interior_models/dl_797EB8]
+      - [0x797F98, vtx, models/misc_interior_models/vtx_797F98]
+      - [0x798098, bh_gfx, models/misc_interior_models/dl_798098]
+      - [0x798120, vtx, models/misc_interior_models/vtx_798120]
+      - [0x798760, bh_gfx, models/misc_interior_models/dl_798760]
+      - [0x798A38, vtx, models/misc_interior_models/vtx_798A38]
+      - [0x798D38, bh_gfx, models/misc_interior_models/dl_798D38]
+      - [0x798EE8, vtx, models/misc_interior_models/vtx_798EE8]
+      - [0x799268, bh_gfx, models/misc_interior_models/dl_799268]
+      - [0x799488, vtx, models/misc_interior_models/vtx_799488]
+      - [0x7999A8, bh_gfx, models/misc_interior_models/dl_7999A8]
+      - [0x799B58, vtx, models/misc_interior_models/vtx_799B58]
+      - [0x79A1E8, bh_gfx, models/misc_interior_models/dl_79A1E8]
+      - [0x79A548, vtx, models/misc_interior_models/vtx_79A548]
+      - [0x79B088, bh_gfx, models/misc_interior_models/dl_79B088]
+      - [0x79B610, vtx, models/misc_interior_models/vtx_79B610]
+      - [0x79BBB0, bh_gfx, models/misc_interior_models/dl_79BBB0]
+      - [0x79BDE8, vtx, models/misc_interior_models/vtx_79BDE8]
+      - [0x79C148, bh_gfx, models/misc_interior_models/dl_79C148]
+      - [0x79C368, vtx, models/misc_interior_models/vtx_79C368]
+      - [0x79C6C8, bh_gfx, models/misc_interior_models/dl_79C6C8]
+      - [0x79C8F0, vtx, models/misc_interior_models/vtx_79C8F0]
+      - [0x79D190, bh_gfx, models/misc_interior_models/dl_79D190]
+      - [0x79D560, vtx, models/misc_interior_models/vtx_79D560]
+      - [0x79DDC0, bh_gfx, models/misc_interior_models/dl_79DDC0]
+      - [0x79E490, vtx, models/misc_interior_models/vtx_79E490]
+      - [0x79E840, bh_gfx, models/misc_interior_models/dl_79E840]
+      - [0x79EA78, vtx, models/misc_interior_models/vtx_79EA78]
+      - [0x79F0D8, bh_gfx, models/misc_interior_models/dl_79F0D8]
+      - [0x79F340, vtx, models/misc_interior_models/vtx_79F340]
+      - [0x79F530, bh_gfx, models/misc_interior_models/dl_79F530]
+      - [0x79F698, vtx, models/misc_interior_models/vtx_79F698]
+      - [0x79FC88, bh_gfx, models/misc_interior_models/dl_79FC88]
+      - [0x79FF58, vtx, models/misc_interior_models/vtx_79FF58]
+      - [0x7A0AF8, bh_gfx, models/misc_interior_models/dl_7A0AF8]
+      - [0x7A1140, bh_gfx, models/misc_interior_models/dl_7A1140]  # 0x0500F520, interiorObjectCatalogue (158330.c)
+      - [0x7A1150, bh_gfx, models/misc_interior_models/dl_7A1150]  # 0x0500F530, interiorObjectCatalogue (158330.c)
+      - [0x7A1160, bh_gfx, models/misc_interior_models/dl_7A1160]  # 0x0500F540, interiorObjectCatalogue (158330.c)
+      - [0x7A1188, bh_gfx, models/misc_interior_models/dl_7A1188]  # 0x0500F568, interiorObjectCatalogue (158330.c)
+      - [0x7A1198, bh_gfx, models/misc_interior_models/dl_7A1198]  # 0x0500F578, interiorObjectCatalogue (158330.c)
+      - [0x7A11A8, bh_gfx, models/misc_interior_models/dl_7A11A8]  # 0x0500F588, interiorObjectCatalogue (158330.c)
+      - [0x7A11B8, bh_gfx, models/misc_interior_models/dl_7A11B8]  # 0x0500F598, interiorObjectCatalogue (158330.c)
+      - [0x7A11C8, bh_gfx, models/misc_interior_models/dl_7A11C8]  # 0x0500F5A8, interiorObjectCatalogue (158330.c)
+      - [0x7A11F0, bh_gfx, models/misc_interior_models/dl_7A11F0]  # 0x0500F5D0, interiorObjectCatalogue (158330.c)
+      - [0x7A1218, bh_gfx, models/misc_interior_models/dl_7A1218]  # 0x0500F5F8, interiorObjectCatalogue (158330.c)
+      - [0x7A1228, bh_gfx, models/misc_interior_models/dl_7A1228]  # 0x0500F608, interiorObjectCatalogue (158330.c)
+      - [0x7A1238, bh_gfx, models/misc_interior_models/dl_7A1238]  # 0x0500F618, interiorObjectCatalogue (158330.c)
+      - [0x7A1248, bh_gfx, models/misc_interior_models/dl_7A1248]  # 0x0500F628, interiorObjectCatalogue (158330.c)
+      - [0x7A1258, bh_gfx, models/misc_interior_models/dl_7A1258]  # 0x0500F638, interiorObjectCatalogue (158330.c)
+      - [0x7A1268, bh_gfx, models/misc_interior_models/dl_7A1268]  # 0x0500F648, interiorObjectCatalogue (158330.c)
+      - [0x7A1278, bh_gfx, models/misc_interior_models/dl_7A1278]  # 0x0500F658, interiorObjectCatalogue (158330.c)
+      - [0x7A1288, bh_gfx, models/misc_interior_models/dl_7A1288]  # 0x0500F668, interiorObjectCatalogue (158330.c)
+      - [0x7A1298, bh_gfx, models/misc_interior_models/dl_7A1298]  # 0x0500F678, interiorObjectCatalogue (158330.c)
+      - [0x7A12A8, bh_gfx, models/misc_interior_models/dl_7A12A8]  # 0x0500F688, interiorObjectCatalogue (158330.c)
+      - [0x7A12B8, bh_gfx, models/misc_interior_models/dl_7A12B8]  # 0x0500F698, interiorObjectCatalogue (158330.c)
+      - [0x7A12C8, bh_gfx, models/misc_interior_models/dl_7A12C8]  # 0x0500F6A8, interiorObjectCatalogue (158330.c)
+      - [0x7A12D8, bh_gfx, models/misc_interior_models/dl_7A12D8]  # 0x0500F6B8, interiorObjectCatalogue (158330.c)
+      - [0x7A12E8, bh_gfx, models/misc_interior_models/dl_7A12E8]  # 0x0500F6C8, interiorObjectCatalogue (158330.c)
+      - [0x7A12F8, bin]  # padding
+      - [0x7A1300, ci4, models/misc_interior_models/tex_7A1300, 32, 32]
+      - [0x7A1500, palette, models/misc_interior_models/tex_7A1300]
+      - [0x7A1520, ci4, models/misc_interior_models/tex_7A1520, 16, 16]
+      - [0x7A15A0, palette, models/misc_interior_models/tex_7A1520]
+      - [0x7A15C0, ci4, models/misc_interior_models/tex_7A15C0, 16, 16]
+      - [0x7A1640, palette, models/misc_interior_models/tex_7A15C0]
+      - [0x7A1660, vtx, models/misc_interior_models/vtx_7A1660]
+      - [0x7A1780, bh_gfx, models/misc_interior_models/dl_7A1780]
+      - [0x7A1830, vtx, models/misc_interior_models/vtx_7A1830]
+      - [0x7A1910, bh_gfx, models/misc_interior_models/dl_7A1910]
+      - [0x7A1998, vtx, models/misc_interior_models/vtx_7A1998]
+      - [0x7A19E8, bh_gfx, models/misc_interior_models/dl_7A19E8]
+      - [0x7A1A30, vtx, models/misc_interior_models/vtx_7A1A30]
+      - [0x7A1D40, bh_gfx, models/misc_interior_models/dl_7A1D40]
+      - [0x7A1F28, vtx, models/misc_interior_models/vtx_7A1F28]
+      - [0x7A2018, bh_gfx, models/misc_interior_models/dl_7A2018]
+      - [0x7A20A0, vtx, models/misc_interior_models/vtx_7A20A0]
+      - [0x7A3A10, bh_gfx, models/misc_interior_models/dl_7A3A10]
+      - [0x7A4370, bh_gfx, models/misc_interior_models/dl_7A4370]  # 0x05012750, D_8009E4C8_186588 (1648A0.c)
+      - [0x7A43F8, bin]  # padding
   - [0x7A4400, bin, greece_interior_models]  # data: asset
   - name: greece_interior_textures  # data: asset
     type: bh_mio0_bank
