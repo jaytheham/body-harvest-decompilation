@@ -80,7 +80,7 @@ u8 FindParentHarvester(void) {
 	return 0xFF;
 }
 
-// Spawn child alien of arg0 alien instance. Returns 1 if successful, 0 if not.
+// Spawn child alien of arg0 alien instance. Returns 1 if successful, 0 if not. Only called by processors?
 // US func_800A3E74_B2E24 (src: GUESS, medium)
 s32 SpawnChildAlien(u8 parentIndex)
 {

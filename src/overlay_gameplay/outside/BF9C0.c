@@ -3125,6 +3125,9 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			rowZ = (0 & (u32)rowFlags) + (waterZ - (s16)(row << 9) + 0x700);
 			flag = &rowFlags[scratch.column];
 			*flag = 4;
+
+			// depth check- the higher the water above current ground level, the higher the waves will be
+			// this calc has no limit, and extreme heights create extreme wave visuals (no effect on collision though)
 			waveDepth = waterLevel - (func_800B84D0_C7480(worldX, rowZ) >> 8);
 			if (waveDepth > 0) {
 				waveY = (s16)(((f32)coss((u16)(wavePhase[0] +

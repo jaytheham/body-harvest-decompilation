@@ -1606,7 +1606,7 @@ void func_8009012C_9F0DC(u32 arg0)
 	}
 }
 
-// AI - Decrement parent death timer or run standard AI
+// Harvester/"Drone King" behavior.updates specs.unkC levels 1-4
 void func_800908C4_9F874(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[alienInstances[arg0].parentIndex];
@@ -1822,7 +1822,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 	}
 }
 
-// Harvester/"Drone King" behavior func - alienspecs unk48
+// Harvester/"Drone King" behavior/updates specs.unk48 levels 1-4
 void func_80091220_A01D0(u8 arg0)
 {
 	AlienInstance *instance = &alienInstances[arg0];
@@ -2506,7 +2506,7 @@ void func_80092BBC_A1B6C(u8 arg0)
 	alienInstances[arg0].unk26++;
 }
 
-// AI - Patrol distance check and state transitions
+// distance check / state transition helper used by Doodlebugs and Torabugs
 void func_80092C40_A1BF0(u8 arg0)
 {
 	s32 dz;
@@ -2566,7 +2566,7 @@ void func_80092C40_A1BF0(u8 arg0)
 	}
 }
 
-// AI - Explosion/kill handling
+// Doodlebug behavior/updates specs.unk4C for Greece, Java and Siberia types
 void func_80092DFC_A1DAC(u8 arg0)
 {
 	AlienInstance *alien = &alienInstances[arg0];
@@ -2715,7 +2715,7 @@ void func_800932A8_A2258(u8 arg0)
 	}
 }
 
-// AI - Stop alien speed near player
+// "Drone" (ant) behavior/updates unk4C - reused in Greece, Java, Siberia
 void func_8009335C_A230C(u8 arg0)
 {
 	s32 dz;
@@ -2738,7 +2738,7 @@ void func_8009335C_A230C(u8 arg0)
 	}
 }
 
-// AI - Guard/aggressive alien AI
+// "Drone" (ant) behavior/updates specs.unk48 - reused for Greece, Java, Siberia
 void func_80093438_A23E8(u8 arg0)
 {
 	struct
@@ -2765,7 +2765,7 @@ void func_80093438_A23E8(u8 arg0)
 			   ? ((-dz < dz) ? dz : -dz)
 			   : ((-dx < dx) ? dx : -dx);
 
-	if (D_80052B34->typeIndex == 0)
+	if (D_80052B34->typeIndex == 0) // if player not in a vehicle
 	{
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 		{
@@ -2968,7 +2968,7 @@ void func_80093AE4_A2A94(u8 arg0, s32 arg1)
 	alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
 }
 
-// AI - Major pathfinding/movement AI
+// Mutant behavior/updates specs.unk48 for Greece, Java, America
 void func_80093C7C_A2C2C(u8 arg0)
 {
 	u8 typeIndex;
@@ -3363,7 +3363,8 @@ void func_8009490C_A38BC(u8 arg0)
 	}
 }
 
-// AI - Cooldown/phase management
+// State machine/invincibility flag for Shield Generator levels 1-4
+// Shield Generator instance's unk26 tracks number of remaining turrets; unk20 contains invincibility flag
 void func_80094AA0_A3A50(u8 arg0, s32 arg1)
 {
 	s32 pad1;
@@ -3386,14 +3387,14 @@ void func_80094AA0_A3A50(u8 arg0, s32 arg1)
 	}
 }
 
-// AI - Phase transition wrapper
+// Shield Generator behavior/updates specs.unk48 for levels 1-4
 void func_80094B4C_A3AFC(u8 arg0)
 {
 	func_80137468_146418(arg0, 0x1B);
 	func_80094AA0_A3A50(arg0, 1);
 }
 
-// AI - Parent check for despawn
+// Called thru Shield Generator turret behavior - check status of parent Shield Generator?
 void func_80094B80_A3B30(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[arg0];
@@ -3403,7 +3404,7 @@ void func_80094B80_A3B30(u8 arg0)
 	}
 }
 
-// AI - Rotation/position sync with parent
+// "Gun Emplacement" (Shield Generator turret) behavior/updates specs.unk48 - used in levels 1-4
 void func_80094BE0_A3B90(u8 arg0)
 {
 	u8 sp37;

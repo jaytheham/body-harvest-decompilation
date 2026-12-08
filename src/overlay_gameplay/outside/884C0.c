@@ -2913,9 +2913,11 @@ void func_8007FDD8_8ED88(void)
 	}
 }
 
+// behavior/update func in specs.unk4C for a lot of enemies; seems to be null/placeholder for stationary turret-like enemies
 void func_800800DC_8F08C(u8 arg0) {
 }
 
+// generic turret-type enemy behavior/updater used by enemies in multiple levels
 void func_800800E4_8F094(u8 arg0)
 {
 	s32 sp3C;
@@ -5456,12 +5458,13 @@ s32 func_800871CC_9617C(u8 arg0, s32 arg1, s32 arg2)
 	return 0;
 }
 
+// generic behavior/updater helper used by a lot of aliens in multiple levels
 void func_8008735C_9630C(u8 arg0) {
 	alienInstances[arg0].flags |= ALIEN_FLAG_TARGET_PT;
 	func_8008064C_8F5FC(arg0);
 }
 
-// Alien behavior/update func on specs for a lot of aliens in multiple levels
+// Alien behavior/update func for a lot of aliens in multiple levels
 void func_800873A8_96358(u8 arg0)
 {
   if (alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT)
@@ -5569,6 +5572,7 @@ void func_80087720_966D0(u8 arg0, s32 arg1)
 	inst->flags &= ~ALIEN_FLAG_CIRCLING;
 }
 
+// attack logic/behavior used by multiple enemies in different levels
 s32 func_800877E8_96798(u8 arg0, s16 arg1, s16 arg2) {
 	s16 typeVal = alienTypes[alienInstances[arg0].typeIndex].defaultSpeed;
 	s16 sp24 = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)&alienInstances[arg0]);
@@ -6408,6 +6412,7 @@ void func_80089D04_98CB4(u8 arg0)
 	}
 }
 
+// generic on-death state/transition helper? called for multiple enemy types
 void func_80089EB4_98E64(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
 	u8 new_var;
@@ -6427,6 +6432,7 @@ void func_80089EB4_98E64(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 	}
 }
 
+// "Drone" (ant) on-death function - reused in Greece, Java, Siberia
 void func_80089FAC_98F5C(u8 arg0)
 {
 	u8 typeIndex;
@@ -6501,6 +6507,7 @@ void func_8008A32C_992DC(u8 arg0) {
 	}
 }
 
+// Harvester/"Drone King" on-death functions levels 1-4
 void func_8008A3EC_9939C(u8 arg0) {
 	s32 i;
 	s32 sp84;
@@ -6731,6 +6738,8 @@ void func_8008B02C_99FDC(u8 arg0)
   }
 }
 
+// on-death function called directly by Doodlebugs in Greece and Java
+// also called as a helper thru Siberia Doodlebug's on-death function
 void func_8008B108_9A0B8(u8 arg0) {
 	AlienInstance *inst = &alienInstances[arg0];
 	s32 unk25 = inst->parentIndex;
@@ -7041,6 +7050,7 @@ void func_8008BC58_9AC08(u8 arg0)
 	}
 }
 
+// "Gun Emplacement" (Shield Generator turret) on-death function used levels 1-4
 void func_8008BF8C_9AF3C(u8 arg0)
 {
 	s8 typeEntry;
@@ -7191,6 +7201,7 @@ s8 func_8008C7B0_9B760(u8 arg0) {
 	return func_80081F18_90EC8(arg0, 0xC, 1, sp28, &D_8013C514_14B4C4);
 }
 
+//  Mutant on-death function for Greece, Java, America
 void func_8008C8B8_9B868(u8 arg0) {
 	s32 pad;
 	s16 nodes[2];
@@ -7290,6 +7301,7 @@ void func_8008C8B8_9B868(u8 arg0) {
 	}
 }
 
+// on-death function called by Piranha in Greece and Java
 void func_8008CF50_9BF00(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x1C, 1, 2, 2);
 }
