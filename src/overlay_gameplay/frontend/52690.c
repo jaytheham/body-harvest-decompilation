@@ -1977,14 +1977,14 @@ s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 ar
 
 		if (arg7 != 0) {
 			if (arg4 != -9) {
-				particle->childEffect = func_800891F8_596A8(arg0, arg1, arg2, ret, arg4);
+				particle->childEffect = CreateFrontendChunkTrailEffect(arg0, arg1, arg2, ret, arg4);
 				if (particle->childEffect != 0xFB) {
 					particle->flags |= 4;
 				}
 				particle->frame = 0;
 			}
 		} else if ((func_800038E0_44E0() % 100) >= 41) {
-			particle->childEffect = func_800891F8_596A8(arg0, arg1, arg2, ret, arg4);
+			particle->childEffect = CreateFrontendChunkTrailEffect(arg0, arg1, arg2, ret, arg4);
 			if (particle->childEffect != 0xFC) {
 				particle->flags |= 4;
 			}
@@ -2081,7 +2081,7 @@ void func_80088BDC_5908C(void) {
 			motion->rotation[2] += motion->angularVelocity[2];
 
 			if ((particle->flags & 4) && (particle->frame == 0)) {
-				func_80089388_59838(particle->position[0], particle->position[1], particle->position[2], particle->childEffect);
+				SpawnFrontendChunkTrailParticle(particle->position[0], particle->position[1], particle->position[2], particle->childEffect);
 			}
 
 			particle->frame++;
@@ -2183,7 +2183,8 @@ void func_80088E18_592C8(void) {
 }
 
 // AI - Allocates a child particle (type 4) linked to a parent; copies template data and returns allocation ID
-u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
+// US func_800891F8_596A8 (src: GUESS, high)
+u8 CreateFrontendChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
 {
 	s16 idx;
 	Unk800DE840 *dst;
@@ -2236,7 +2237,8 @@ u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
 }
 
 // AI - Spawns a single child particle from a type-4 parent with randomized size and inherited colors
-void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_80089388_59838 (src: GUESS, high)
+void SpawnFrontendChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 idx;
 
 	if (arg3 >= 0x96) {
@@ -2264,7 +2266,8 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // Updates child colors, growth, and lifetime; removes expired particles.
-void func_800894A0_59950(u8 arg0) {
+// US func_800894A0_59950 (src: GUESS, high)
+void UpdateFrontendChunkTrailEffect(u8 arg0) {
 	EffectSlot *entry130;
 	u8 *headBytes;
 	FrontendChildParticleState *pos;
@@ -3433,7 +3436,7 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 4:
-				func_800894A0_59950(i);
+				UpdateFrontendChunkTrailEffect(i);
 				break;
 
 			case 5:
