@@ -11,8 +11,9 @@ the segment symbols (_intro_modelsSegmentRomStart, ...) are the same and the ROM
 still matches. Symbols that code uses inside those segments become absolute
 addresses in undefined_syms_auto, which is right while the assets are not edited.
 
-Segments with code or C data (cutscene_camera_records) and groups of plain bins
-(audio_sequences) are kept as they are.
+Segments with code or C data (cutscene_camera_records) and groups of plain bins are
+kept as they are. Audio segments (bh_audio_seq, bh_audio_tbl) stay separate bins but
+are not converted to MIDI files and SoundFonts.
 
 usage: fast_yaml.py <config.yaml> <output.yaml> [--from intro_models]
 The output's base_path is set so that it can be written to another directory.
@@ -23,6 +24,8 @@ from pathlib import Path
 
 import yaml
 
+# Types that link as their ROM bytes and only add converted copies on extract.
+AS_BIN_TYPES = {"bh_audio_seq", "bh_audio_tbl"}
 KEEP_TYPES = {"code", "c", "asm", "hasm", "data", ".data", "rodata", ".rodata", "bss", ".bss",
               "c_bss", "fixed_bss", "gap_bss", "shared_bss", "textbin", "databin", "rodatabin"}
 
@@ -33,6 +36,24 @@ def sub_type(sub):
     if isinstance(sub, dict):
         return sub.get("type")
     return None
+
+
+def as_bin(seg):
+    """[start, bh_audio_seq, name, ...] -> [start, bin, name]; None if not such a segment."""
+    if isinstance(seg, list) and len(seg) > 2 and seg[1] in AS_BIN_TYPES:
+        return [seg[0], "bin", seg[2]]
+    return None
+
+
+def plain_audio(config):
+    for i, seg in enumerate(config["segments"]):
+        if as_bin(seg):
+            config["segments"][i] = as_bin(seg)
+        elif isinstance(seg, dict):
+            subs = seg.get("subsegments", [])
+            for j, sub in enumerate(subs):
+                if as_bin(sub):
+                    subs[j] = as_bin(sub)
 
 
 def collapsible(seg):
@@ -77,6 +98,7 @@ def main():
     args = parser.parse_args()
     source, output = Path(args.config).resolve(), Path(args.output).resolve()
     config = yaml.safe_load(source.read_text(encoding="utf-8"))
+    plain_audio(config)
     collapsed = make_fast(config, args.first)
     # base_path is relative to the config's directory.
     base = config["options"].get("base_path", ".")
