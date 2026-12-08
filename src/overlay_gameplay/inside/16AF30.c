@@ -1161,7 +1161,8 @@ void func_80085D40_16DE00(u8 arg0) {
 }
 
 // AI - Update effect slot type 0: random jitter, color, and lifecycle
-void func_80085F28_16DFE8(u8 arg0) {
+// US func_80085F28_16DFE8 (src: GUESS, high)
+void UpdateInsideFireEffect(u8 arg0) {
 	Unk84EECEffectTailUpdate *emitterData;
 	Unk84EECEffect *root;
 	s16 jitterDivisor;
@@ -1479,7 +1480,7 @@ void func_80086D88_16EE48(void) {
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 		switch (D_800FB6F8[i].type) {
 			case 0:
-				func_80085F28_16DFE8(i);
+				UpdateInsideFireEffect(i);
 				break;
 			case 1:
 				func_80085D40_16DE00(i);

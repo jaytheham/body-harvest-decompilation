@@ -19,7 +19,7 @@ void func_800852B8_16D378(u8 arg0);
 u8 CreateInsideSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13);
 void func_800858F4_16D9B4(s16 arg0, s16 arg1, s16 arg2);
 s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5);
-void func_80085F28_16DFE8(u8 arg0);
+void UpdateInsideFireEffect(u8 arg0);
 void UpdateInsideSpurtEffect(u8 arg0);
 void func_80086D88_16EE48(void);
 void func_80086E90_16EF50(u8 arg0);
