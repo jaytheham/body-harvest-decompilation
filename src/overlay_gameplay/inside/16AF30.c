@@ -1394,7 +1394,8 @@ void func_80086A34_16EAF4(void) {
 }
 
 // Move particles, handle impacts, and emit new particles.
-void func_80086B34_16EBF4(u8 arg0) {
+// US func_80086B34_16EBF4 (src: GUESS, high)
+void UpdateInsideSpurtEffect(u8 arg0) {
 	u8 slotIdx;
 	EffectSlot *slot;
 	Unk84EECEffect *head;
@@ -1499,7 +1500,7 @@ void func_80086D88_16EE48(void) {
 				func_80086A34_16EAF4();
 				break;
 			case 7:
-				func_80086B34_16EBF4(i);
+				UpdateInsideSpurtEffect(i);
 				break;
 			case 8:
 				func_80089834_1718F4(i);

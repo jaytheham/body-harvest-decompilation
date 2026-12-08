@@ -184,7 +184,7 @@ void func_800DFBA8_EEB58(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4);
 void func_800DAF24_E9ED4(u8 arg0);
 u8 CreateSpurtEffect(s16, s16, s16, s8, s8, s8, u8, u16, u8, u8, u8, u8, u8, u8);
 void func_800CA1B0_D9160(u8 arg0);
-void func_800CA848_D97F8(u8 arg0);
+void UpdateSpurtEffect(u8 arg0);
 s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, Gfx *arg6, u8 arg7);
 void CreateBridgeExplosionChunks(void);
 void func_800C80F0_D70A0(u16 arg0, u16 arg1, u16 arg2, s16 arg3);

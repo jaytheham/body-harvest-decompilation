@@ -3414,7 +3414,8 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 }
 
 // effect type 4 - update water spray particles?
-void func_800CA848_D97F8(u8 arg0) {
+// US func_800CA848_D97F8 (src: GUESS, high)
+void UpdateSpurtEffect(u8 arg0) {
 	s16 currentUnitId;
 	s16 nextUnitId;
 	s16 rootIndex;
@@ -8296,7 +8297,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 4:
-			func_800CA848_D97F8(i);
+			UpdateSpurtEffect(i);
 			continue;
 
 		case 5:

@@ -20,7 +20,7 @@ u8 CreateInsideSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 ar
 void func_800858F4_16D9B4(s16 arg0, s16 arg1, s16 arg2);
 s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5);
 void func_80085F28_16DFE8(u8 arg0);
-void func_80086B34_16EBF4(u8 arg0);
+void UpdateInsideSpurtEffect(u8 arg0);
 void func_80086D88_16EE48(void);
 void func_80086E90_16EF50(u8 arg0);
 void func_80086F24_16EFE4(s16 arg0);
