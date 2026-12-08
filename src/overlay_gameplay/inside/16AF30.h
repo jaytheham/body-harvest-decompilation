@@ -7,7 +7,7 @@ void FreeInsideEffect(u8 arg0);
 s16 AllocateInsideEffectUnit(u8 arg0);
 void FreeInsideEffectUnit(s16 arg0, u8 arg1);
 void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1);
-void func_800839B8_16BA78(u8 arg0);
+void FreeAllInsideEffectUnits(u8 arg0);
 void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);
 void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12);
 void func_80084628_16C6E8(u8 arg0);

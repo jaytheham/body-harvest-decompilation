@@ -242,8 +242,9 @@ s16 AllocateInsideEffectUnit(u8 arg0) {
 	return effect;
 }
 
-// AI - Allocate two visual effects for a slot
-s16 func_800834CC_16B58C(u8 arg0) {
+// AI - Allocate three effect units for a slot; frees any already taken and returns -3 if one fails
+// US func_800834CC_16B58C (src: GUESS, high)
+s16 AllocateInsideTripleEffectUnit(u8 arg0) {
 	s16 var_a2;
 	s16 sp24;
 
@@ -262,8 +263,9 @@ s16 func_800834CC_16B58C(u8 arg0) {
 	return var_a2;
 }
 
-// AI - Allocate a single visual effect for a slot
-s16 func_80083584_16B644(u8 arg0) {
+// AI - Allocate two effect units for a slot; frees the first and returns -3 if the second fails
+// US func_80083584_16B644 (src: GUESS, high)
+s16 AllocateInsideDoubleEffectUnit(u8 arg0) {
 	s16 sp1E;
 
 	sp1E = AllocateInsideEffectUnit(arg0);
@@ -380,7 +382,8 @@ void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 }
 
 // AI - Remove all effects from a slot
-void func_800839B8_16BA78(u8 arg0) {
+// US func_800839B8_16BA78 (src: GUESS, high)
+void FreeAllInsideEffectUnits(u8 arg0) {
 	if (D_800FB6F8[arg0].numUints > 0) {
 		do {
 			FreeInsideEffectUnit(D_800FB6F8[arg0].unk6, arg0);
@@ -576,7 +579,7 @@ void func_80084258_16C318(u8 arg0) {
 
 				life = s2->unk9;
 				if (life == 0) {
-					func_800839B8_16BA78(arg0);
+					FreeAllInsideEffectUnits(arg0);
 					FreeInsideEffect(arg0);
 					return;
 				}
@@ -596,7 +599,7 @@ void func_80084258_16C318(u8 arg0) {
 					s16 nextEffect;
 
 					if (owner->numUints < 3) {
-						func_800839B8_16BA78(arg0);
+						FreeAllInsideEffectUnits(arg0);
 						FreeInsideEffect(arg0);
 						return;
 					}
@@ -737,7 +740,7 @@ u8 StartInsideFireEffect(s16 arg0, volatile s16 arg1, s16 arg2, u16 arg3, u16 ar
 	u8 slot;
 
 	if ((slot = AllocateInsideEffect(0)) != 0xFB) {
-		effect = func_80083584_16B644(slot);
+		effect = AllocateInsideDoubleEffectUnit(slot);
 		if (effect == -3) {
 			osSyncPrintf("EFFECTS WARNING : Cannot start fire effect - there are no units left\n");
 			FreeInsideEffect(slot);
@@ -811,7 +814,7 @@ s16 func_80084EEC_16CFAC(s16 arg0, s16 arg1, s16 arg2, volatile s16 arg3, u8 arg
 	Unk84EECEffect *other;
 	Unk84EECEffectTailUpdate *entryTail;
 
-	effect = func_80083584_16B644(0xD);
+	effect = AllocateInsideDoubleEffectUnit(0xD);
 	if (effect != -3) {
 		D_800FB7B0[effect].unk2 = (f32)arg3 * 0.9;
 		entry = &D_800FB7B0[effect];
@@ -985,7 +988,7 @@ u8 CreateInsideSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 ar
 	pad2 = 0;
 
 	if ((ret = AllocateInsideEffect(7)) != 0xFB) {
-		effect = func_80083584_16B644(ret);
+		effect = AllocateInsideDoubleEffectUnit(ret);
 		temp = arg10;
 		if (effect == -3) {
 			osSyncPrintf("INSIDE EFFECTS WARNING : Spurt effect not created - could not allocated any units\n");
@@ -1119,7 +1122,7 @@ void func_80085D40_16DE00(u8 arg0) {
 		temp_s0 = (Unk84EECEffectTailUpdate *)&D_800FB7B0[var_s3].unk8;
 		if (D_800FB7B0[var_s3].unk11 < 0x1E) {
 			if ((temp_s4->unk2 == 0xF1) && (temp_s4->numUints == 1)) {
-				func_800839B8_16BA78(arg0);
+				FreeAllInsideEffectUnits(arg0);
 				FreeInsideEffect(arg0);
 				return;
 			}
@@ -1234,7 +1237,7 @@ void func_80085F28_16DFE8(u8 arg0) {
 				if (expirationIndex != 0xFB) {
 					D_800FB6F8[expirationIndex].unk2 = 0xF1;
 				}
-				func_800839B8_16BA78(arg0);
+				FreeAllInsideEffectUnits(arg0);
 				FreeInsideEffect(arg0);
 				return;
 			}
@@ -1435,7 +1438,7 @@ void func_80086B34_16EBF4(u8 arg0) {
 				func_8008568C_16D74C(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
 
 				if ((slot->numUints < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
-					func_800839B8_16BA78(slotIdx);
+					FreeAllInsideEffectUnits(slotIdx);
 					FreeInsideEffect(slotIdx);
 					return;
 				}
@@ -1506,7 +1509,7 @@ void func_80086D88_16EE48(void) {
 void func_80086E90_16EF50(u8 arg0) {
 	if (arg0 < 0xF) {
 		if (D_800FB6F8[arg0].type == 0) {
-			func_800839B8_16BA78(arg0);
+			FreeAllInsideEffectUnits(arg0);
 			if (D_800FB6F8[arg0].unk2 != 0xFB) {
 				D_800FB6F8[D_800FB6F8[arg0].unk2].unk2 = 0xF1;
 			}
@@ -2146,7 +2149,7 @@ void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 void func_80089794_171854(u8 arg0) {
 	if ((arg0 < 0xF) && (D_800FB6F8[arg0].type == 8)) {
 		if ((s32)D_800FB6F8[arg0].numUints < 2) {
-			func_800839B8_16BA78(arg0);
+			FreeAllInsideEffectUnits(arg0);
 			FreeInsideEffect(arg0);
 			return;
 		}
@@ -2185,7 +2188,7 @@ void func_80089834_1718F4(u8 arg0) {
 			if (D_800FB7B0[var_s0].unk11 < 0x34) {
 				s16 temp_s2;
 				if ((temp_s3->numUints < 3) && (D_800FB7B0[temp_s3->unk6].unk11 == 0)) {
-					func_800839B8_16BA78(arg0);
+					FreeAllInsideEffectUnits(arg0);
 					FreeInsideEffect(arg0);
 					return;
 				}
