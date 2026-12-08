@@ -31,7 +31,7 @@ void func_80087CB8_16FD78(u8 arg0);
 void func_80087E3C_16FEFC(void);
 void func_800881C0_170280(void);
 void func_80088654_170714(void);
-void func_80088B9C_170C5C(void);
+void DrawInsideSpurtImpacts(void);
 void func_80088DFC_170EBC(u8 arg0);
 void func_80089148_171208(f32 *arg0, u8 *arg1, u16 arg2, u8 arg3);
 void func_80089408_1714C8(u8 arg0);
