@@ -388,6 +388,42 @@ void func_800AEC34_BDBE4(void *arg0)
 	}
 }
 
+// MOD (double aliens): whether a spawn of this alien type also spawns a second copy. Never doubled: nothing,
+// humans, HCUs, Black Adam, the Shield Generator (0x18), Drone King (0x19), Processor (0x1A), and the bosses and
+// their parts (0x1B-0x1F, and the Tomegatherion's left arm, 0x22 on the Comet).
+s32 ModIsDoubledAlienType(u8 type)
+{
+	if (type <= ALIEN_TYPE_HCU) {
+		return 0;
+	}
+	if (type == ALIEN_TYPE_BLACK_ADAM) {
+		return 0;
+	}
+	if ((type >= 0x18) && (type <= 0x1F)) {
+		return 0;
+	}
+	if ((currentLevel == LEVEL_COMET) && (type == 0x22)) {
+		return 0;
+	}
+	return 1;
+}
+
+// MOD (double aliens): places a wave member and adds it to its wave
+static void InitWaveMember(u8 idx, s16 x, s16 z, s16 dir, u8 waveIndex)
+{
+	alienInstances[idx].waveIndex = waveIndex;
+	alienInstances[idx].unk3D = alienWaves[waveIndex].unk13;
+	alienWaves[waveIndex].unk10++;
+	alienInstances[idx].positionX = x;
+	alienInstances[idx].positionZ = z;
+	alienInstances[idx].previousX = alienInstances[idx].positionX;
+	alienInstances[idx].previousZ = alienInstances[idx].positionZ;
+	func_8011E6FC_12D6AC(alienInstances[idx].positionX, alienInstances[idx].positionZ, &alienInstances[idx].positionY);
+	alienInstances[idx].stage = func_800B0F20_BFED0(alienInstances[idx].positionX, alienInstances[idx].positionZ);
+	alienInstances[idx].direction = alienInstances[idx].unk6 = dir;
+	func_80080510_8F4C0(idx);
+}
+
 // spawn Alien Wave arg3 changes orientation?
 u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 {
@@ -395,24 +431,30 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 	u8 i;
 	u8 leaderId;
 	u8 followerIdx;
+	u8 extraIdx;
+	u8 typeId;
+	s16 x;
+	s16 z;
+	s16 dir;
 	AlienInstance *leaderGroup;
 
 	leaderId = 0xFF;
 	osSyncPrintf("Wave type %d\n", waveType); // Wave type %d
 	alienWaves[arg3].unk11 = 0;
 	for (i = 0; i < 0xC; i++) {
-		if (D_8003BCC0_3C8C0[waveType][i].alienTypeId == 0) {
+		typeId = D_8003BCC0_3C8C0[waveType][i].alienTypeId;
+		if (typeId == 0) {
 			break;
 		}
 		if (i != 0) {
-			followerIdx = func_8007956C_8851C(D_8003BCC0_3C8C0[waveType][i].alienTypeId);
+			followerIdx = func_8007956C_8851C(typeId);
 			if (followerIdx == 0xFF) {
 				break;
 			}
 			alienInstances[followerIdx].parentIndex = leaderId;
 			((u8 *)leaderGroup)[i - 1] = followerIdx;
 		} else {
-			leaderId = func_8007956C_8851C(D_8003BCC0_3C8C0[waveType][i].alienTypeId);
+			leaderId = func_8007956C_8851C(typeId);
 			if (leaderId == 0xFF) {
 				return 0;
 			}
@@ -429,17 +471,19 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 			followerIdx = leaderId;
 		}
 
-		alienInstances[followerIdx].waveIndex = arg3;
-		alienInstances[followerIdx].unk3D = alienWaves[arg3].unk13;
-		alienWaves[arg3].unk10++;
-		alienInstances[followerIdx].positionX = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
-		alienInstances[followerIdx].positionZ = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
-		alienInstances[followerIdx].previousX = alienInstances[followerIdx].positionX;
-		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].positionZ;
-		func_8011E6FC_12D6AC(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ, &alienInstances[followerIdx].positionY);
-		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
-		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
-		func_80080510_8F4C0(followerIdx);
+		x = D_8003BCC0_3C8C0[waveType][i].xOffset + arg0;
+		z = D_8003BCC0_3C8C0[waveType][i].zOffset + arg1;
+		dir = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].unkF << 8);
+		InitWaveMember(followerIdx, x, z, dir, arg3);
+
+		// MOD (double aliens): a second copy beside it, following the wave's leader
+		if (ModIsDoubledAlienType(typeId)) {
+			extraIdx = func_8007956C_8851C(typeId);
+			if (extraIdx != 0xFF) {
+				alienInstances[extraIdx].parentIndex = leaderId;
+				InitWaveMember(extraIdx, x + MOD_DOUBLE_ALIEN_OFFSET, z + MOD_DOUBLE_ALIEN_OFFSET, dir, arg3);
+			}
+		}
 	}
 
 	return leaderId;
@@ -652,7 +696,8 @@ void func_800AF95C_BE90C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
 	AddTrigger(&tmp);
 }
 
-void func_800AF9C0_BE970(Unk80222A78 *arg0)
+// MOD (double aliens): spawns one alien of a delayed spawn; offset moves it off the tile centre
+static void SpawnDelayedAlien(Unk80222A78 *arg0, s16 offset)
 {
 	u8 alienIdx;
 
@@ -660,8 +705,8 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 	if (alienIdx != 0xFF)
 	{
 		alienInstances[alienIdx].parentIndex = arg0->unk8;
-		alienInstances[alienIdx].positionX = (arg0->unk1 << 8) + 0x80;
-		alienInstances[alienIdx].positionZ = (arg0->unk2 << 8) + 0x80;
+		alienInstances[alienIdx].positionX = (arg0->unk1 << 8) + 0x80 + offset;
+		alienInstances[alienIdx].positionZ = (arg0->unk2 << 8) + 0x80 + offset;
 		alienInstances[alienIdx].previousX = alienInstances[alienIdx].positionX;
 		alienInstances[alienIdx].previousZ = alienInstances[alienIdx].positionZ;
 		alienInstances[alienIdx].stage = func_800B0F20_BFED0(alienInstances[alienIdx].positionX, alienInstances[alienIdx].positionZ);
@@ -673,6 +718,14 @@ void func_800AF9C0_BE970(Unk80222A78 *arg0)
 		{
 			alienInstances[alienIdx].direction = alienInstances[arg0->unk8].direction;
 		}
+	}
+}
+
+void func_800AF9C0_BE970(Unk80222A78 *arg0)
+{
+	SpawnDelayedAlien(arg0, 0);
+	if (ModIsDoubledAlienType(arg0->unk9)) { // MOD (double aliens)
+		SpawnDelayedAlien(arg0, MOD_DOUBLE_ALIEN_OFFSET);
 	}
 }
 

@@ -1361,6 +1361,23 @@ s32 func_8008FE18_9EDC8(u8 arg0)
 	s32 sp40;
 	s32 sp3C;
 
+	// Mod: Harvesters launch Mental HCUs (type 0x20) instead of HCUs. Only Greece, Java and America define
+	// type 0x20, so Siberia and the Comet keep normal HCUs.
+	if ((currentLevel != LEVEL_SIBERIA) && (currentLevel != LEVEL_COMET))
+	{
+		sp4F = func_8008FC78_9EC28(arg0); // speed 0xE0, "mental HCU" size in Greece/Java
+		if (sp4F != 0xFF)
+		{
+			func_80128428_1373D8(&alienInstances[arg0], 0, 0, -0x32, &sp44, &sp40, &sp3C);
+			alienInstances[sp4F].positionX = sp44;
+			alienInstances[sp4F].positionZ = sp3C;
+			alienInstances[sp4F].parentIndex = arg0;
+			alienInstances[sp4F].direction = alienInstances[arg0].direction;
+			return 1;
+		}
+		return 0;
+	}
+
 	sp4F = func_8007956C_8851C(2);
 	if (sp4F != 0xFF)
 	{

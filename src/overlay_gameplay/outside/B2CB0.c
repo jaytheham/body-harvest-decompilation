@@ -13,6 +13,7 @@
 #include "overlay_gameplay/outside/9BFF0.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "core/1050.h"
+#include "overlay_gameplay/outside/trigger.h"
 
 Unk8014DD50 D_8013D778_14C730[6] = {
 	{ 0, 0, 0, 0, 0, -0x72A, 0, 0x1, 0x6 },
@@ -81,8 +82,8 @@ u8 FindParentHarvester(void) {
 }
 
 // Spawn child alien of arg0 alien instance. Returns 1 if successful, 0 if not.
-// US func_800A3E74_B2E24 (src: GUESS, medium)
-s32 SpawnChildAlien(u8 parentIndex)
+// MOD (double aliens): offset moves the child sideways from where it would appear.
+static s32 SpawnChildAlienAt(u8 parentIndex, s16 offset)
 {
 	AlienInstance *parent;
 	u8 pad;
@@ -116,8 +117,8 @@ s32 SpawnChildAlien(u8 parentIndex)
 	}
 	alienInstances[childIndex].direction = dir;
 	alienInstances[childIndex].unk6 = dir;
-	alienInstances[childIndex].positionX = ((((f32)coss(parent->unk6)) / 32768.0) * 100.0) + parent->positionX;
-	alienInstances[childIndex].positionZ = ((((f32)sins(parent->unk6)) / 32768.0) * 100.0) + parent->positionZ;
+	alienInstances[childIndex].positionX = ((((f32)coss(parent->unk6)) / 32768.0) * 100.0) + parent->positionX + offset;
+	alienInstances[childIndex].positionZ = ((((f32)sins(parent->unk6)) / 32768.0) * 100.0) + parent->positionZ + offset;
 	alienInstances[childIndex].parentIndex = parentIndex;
 	alienInstances[childIndex].unk26 = FindParentHarvester();
 	alienInstances[childIndex].speed = 0x460;
@@ -134,6 +135,20 @@ s32 SpawnChildAlien(u8 parentIndex)
 	else
 	{
 		func_80080510_8F4C0(childIndex);
+	}
+	return 1;
+}
+
+// US func_800A3E74_B2E24 (src: GUESS, medium)
+s32 SpawnChildAlien(u8 parentIndex)
+{
+	if (SpawnChildAlienAt(parentIndex, 0) == 0)
+	{
+		return 0;
+	}
+	if (ModIsDoubledAlienType((u8)alienInstances[parentIndex].unk3C)) // MOD (double aliens)
+	{
+		SpawnChildAlienAt(parentIndex, MOD_DOUBLE_ALIEN_OFFSET);
 	}
 	return 1;
 }

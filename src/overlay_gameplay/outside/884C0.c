@@ -27,6 +27,7 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "overlay_gameplay/outside/trigger.h"
+#include "overlay_gameplay/outside/9BFF0.h"
 #include "857E0.h"
 
 s16 D_8013BB70_14AB20[14] = {
@@ -94,6 +95,11 @@ u8 D_8013BD40_14ACF0[0x10] = {
 	0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00,
 	0x28, 0x64, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
+
+// Mod: humans always draw with this LOD model (0 = most detailed, 3 = least) whatever their distance.
+// D-left on controller 1 cycles it. Both are initialised so they live in this file's .data.
+s32 gHumanForcedLod = 0;
+u16 gHumanLodPrevButtons = 0;
 
 u32 D_8013BD50_14AD00[4][65] = {
 	{
@@ -1471,6 +1477,13 @@ void DrawComplexObjects(void) {
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
+	// Mod: D-left on controller 1 cycles the human LOD model 0 -> 1 -> 2 -> 3 -> 0, once per press.
+	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_D_LEFT) && !(gHumanLodPrevButtons & BUTTON_D_LEFT)) {
+		gHumanForcedLod = (gHumanForcedLod + 1) & 3;
+		osSyncPrintf("human lod %d\n", gHumanForcedLod);
+	}
+	gHumanLodPrevButtons = currentControllerStates[CONTROLLER_ONE].button;
+
 	if (drewType1 != 0) {
 		gDPPipeSync(displayListCursor++);
 		gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
@@ -1533,17 +1546,8 @@ void DrawComplexObjects(void) {
 			position.unk4 = alienInstances[alienId].positionZ;
 			rotation.unk0 = 0x4000 - alienInstances[alienId].direction;
 
-			distance = sqrtf(SQ(position.unk0 - (D_80047954 * four)) + SQ(position.unk2 - (D_80047958 * four)) + SQ(position.unk4 - (D_8004795C * four)));
-
-			if (distance < 550.0f) {
-				lod = 0;
-			} else if (distance < 900.0f) {
-				lod = 1;
-			} else if (distance < 1300.0f) {
-				lod = 2;
-			} else {
-				lod = 3;
-			}
+			// Mod: fixed LOD instead of the original distance thresholds (550 / 900 / 1300).
+			lod = gHumanForcedLod;
 
 			if (alienInstances[alienId].flags & 0x100000) {
 				animIndex = 0x40;
@@ -3239,6 +3243,14 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 	u16 randVal;
 
 	alienType = alienInstances[arg0].typeIndex;
+	// Mod: a Mental HCU that touches the player's current vehicle detonates now. Type 0x20 shares the human/HCU contact
+	// path, which never sets collision bit 8, so its update function never saw the contact. Mark the contact and kill it
+	// here; the kill runs its death handler at once, which reads bit 8 and damages the vehicle.
+	if ((alienType == 0x20) && (target == D_80052B34)) {
+		alienInstances[arg0].collisionFlags |= 8;
+		func_80088760_97710(&alienInstances[arg0]);
+		return 0;
+	}
 	if (alienType == 1) {
 		if ((alienInstances[arg0].unk24 == 1) && (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)) {
 			alienInstances[arg0].unk2C++;
@@ -6368,6 +6380,11 @@ void func_80089C40_98BF0(u8 arg0) {
 			func_80124118_1330C8(D_80052B34, weaponTable[66 + alienInstances[arg0].unk26].unk2);
 		}
 		func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x28, 0);
+		// Mod: when shot (not when it hits the player), a big or normal Mental HCU splits into two of the next size down
+		// (big -> mental -> wee), using the original but uncalled split function.
+		if (!(alienInstances[arg0].collisionFlags & 8) && (alienInstances[arg0].unk26 < 2)) {
+			func_8008FD0C_9ECBC(arg0);
+		}
 		alienInstances[arg0].unk2C = 1;
 	} else {
 		func_800E0AE0_EFA90(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0);

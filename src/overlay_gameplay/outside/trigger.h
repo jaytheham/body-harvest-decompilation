@@ -38,6 +38,10 @@ void func_800B01E4_BF194(void *);
 void func_800B034C_BF2FC(void);
 void func_800B0390_BF340(Unk80222A78 *arg0);
 u8 AddBossComponent(u8, s16, s16);
+
+/* MOD (double aliens): spawns of most alien types also spawn a second copy this far away in X and Z. */
+#define MOD_DOUBLE_ALIEN_OFFSET 0x60
+s32 ModIsDoubledAlienType(u8 type);
 void func_800B0710_BF6C0(s16 arg0, s16 arg1);
 void func_800B0830_BF7E0(s32);
 void DeleteWaves(s32);
