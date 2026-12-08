@@ -1,32 +1,32 @@
 {
-  "generated": "2026-12-07T20:02:28Z",
-  "commit": "0b9da571b55145b031548c3f878440f424487b44",
+  "generated": "2026-12-08T01:50:39Z",
+  "commit": "5bf0477a7c6cc31eadfc78e124c2216dced1238c",
   "version": "us",
   "segments": {
     "code_reachable": {
       "bytes": {
         "code": 1513744,
-        "c_data": 568736,
+        "c_data": 569056,
         "asset": 973362,
         "asm_data": 48,
-        "raw": 579598,
+        "raw": 579278,
         "other": 0
       },
       "data": 2121744,
-      "defined": 1542098,
-      "defined_pct": 72.68
+      "defined": 1542418,
+      "defined_pct": 72.7
     },
     "whole_rom": {
       "bytes": {
         "code": 1513744,
-        "c_data": 568736,
+        "c_data": 569056,
         "asset": 4799700,
         "asm_data": 48,
-        "raw": 5700684,
+        "raw": 5700364,
         "other": 0
       },
       "data": 11069168,
-      "defined": 5368436,
+      "defined": 5368756,
       "defined_pct": 48.5
     },
     "segments": [
@@ -213,18 +213,18 @@
         "defined": 29184
       },
       {
-        "name": "overlay_level_greece_data_tail",
+        "name": "overlay_level_greece_comms_sentence_info",
         "asset": false,
         "bytes": {
           "code": 0,
-          "c_data": 0,
+          "c_data": 64,
           "asset": 0,
           "asm_data": 0,
-          "raw": 64,
+          "raw": 0,
           "other": 0
         },
         "data": 64,
-        "defined": 0
+        "defined": 64
       },
       {
         "name": "overlay_level_greece_doors",
@@ -339,18 +339,18 @@
         "defined": 29184
       },
       {
-        "name": "overlay_level_java_data_tail",
+        "name": "overlay_level_java_comms_sentence_info",
         "asset": false,
         "bytes": {
           "code": 0,
-          "c_data": 0,
+          "c_data": 64,
           "asset": 0,
           "asm_data": 0,
-          "raw": 64,
+          "raw": 0,
           "other": 0
         },
         "data": 64,
-        "defined": 0
+        "defined": 64
       },
       {
         "name": "overlay_level_java_doors",
@@ -465,18 +465,18 @@
         "defined": 29184
       },
       {
-        "name": "overlay_level_america_data_tail",
+        "name": "overlay_level_america_comms_sentence_info",
         "asset": false,
         "bytes": {
           "code": 0,
-          "c_data": 0,
+          "c_data": 64,
           "asset": 0,
           "asm_data": 0,
-          "raw": 64,
+          "raw": 0,
           "other": 0
         },
         "data": 64,
-        "defined": 0
+        "defined": 64
       },
       {
         "name": "overlay_level_america_doors",
@@ -591,18 +591,18 @@
         "defined": 29184
       },
       {
-        "name": "overlay_level_siberia_data_tail",
+        "name": "overlay_level_siberia_comms_sentence_info",
         "asset": false,
         "bytes": {
           "code": 0,
-          "c_data": 0,
+          "c_data": 64,
           "asset": 0,
           "asm_data": 0,
-          "raw": 64,
+          "raw": 0,
           "other": 0
         },
         "data": 64,
-        "defined": 0
+        "defined": 64
       },
       {
         "name": "overlay_level_siberia_doors",
@@ -717,18 +717,18 @@
         "defined": 29184
       },
       {
-        "name": "overlay_level_comet_data_tail",
+        "name": "overlay_level_comet_comms_sentence_info",
         "asset": false,
         "bytes": {
           "code": 0,
-          "c_data": 0,
+          "c_data": 64,
           "asset": 0,
           "asm_data": 0,
-          "raw": 64,
+          "raw": 0,
           "other": 0
         },
         "data": 64,
-        "defined": 0
+        "defined": 64
       },
       {
         "name": "overlay_level_comet_doors",
@@ -1169,45 +1169,45 @@
   },
   "variables": {
     "all": {
-      "total": 5297,
+      "total": 5283,
       "typed": {
-        "count": 1383,
-        "bytes": 432726
+        "count": 1417,
+        "bytes": 432136
       },
       "scalar": {
-        "count": 1501,
-        "bytes": 4002
+        "count": 1490,
+        "bytes": 3968
       },
       "raw": {
-        "count": 1404,
-        "bytes": 1411415
+        "count": 1367,
+        "bytes": 1408789
       },
       "undeclared": {
         "count": 1009,
         "bytes": 226785
       },
-      "unsized": 778,
+      "unsized": 797,
       "sizes_from": "build"
     },
     "defined_in_c": {
-      "total": 3342,
+      "total": 3328,
       "typed": {
-        "count": 1129,
-        "bytes": 398132
+        "count": 1163,
+        "bytes": 397542
       },
       "scalar": {
-        "count": 1269,
-        "bytes": 3369
+        "count": 1258,
+        "bytes": 3335
       },
       "raw": {
-        "count": 944,
-        "bytes": 966927
+        "count": 907,
+        "bytes": 964301
       },
       "undeclared": {
         "count": 0,
         "bytes": 0
       },
-      "unsized": 132,
+      "unsized": 151,
       "sizes_from": "build"
     },
     "extern_only": {
@@ -1872,14 +1872,14 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "4a91662",
+      "commit": "5bf0477",
       "code_reachable": {
-        "defined": 1542098,
+        "defined": 1542418,
         "data": 2121744,
-        "defined_pct": 72.68
+        "defined_pct": 72.7
       },
       "whole_rom": {
-        "defined": 5368436,
+        "defined": 5368756,
         "data": 11069168,
         "defined_pct": 48.5
       }

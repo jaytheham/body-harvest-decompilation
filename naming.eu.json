@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-07T20:02:21Z",
-  "commit": "0b9da571b55145b031548c3f878440f424487b44",
+  "generated": "2026-12-08T01:50:34Z",
+  "commit": "5bf0477a7c6cc31eadfc78e124c2216dced1238c",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 2719,
-      "named": 497,
-      "unnamed": 2222,
+      "named": 501,
+      "unnamed": 2218,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 329,
-        "untagged": 156
+        "untagged": 160
       },
       "by_tier": {
         "high": 232,
         "medium": 109,
         "low": 0,
-        "none": 156
+        "none": 160
       },
       "groups": {
         "core": {
@@ -36,8 +36,8 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 327,
-          "unnamed": 1578,
+          "named": 331,
+          "unnamed": 1574,
           "segment_address": 0
         },
         "overlay_level": {
@@ -49,8 +49,8 @@
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 493,
-        "unnamed": 2222,
+        "named": 497,
+        "unnamed": 2218,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
@@ -58,27 +58,27 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 4997,
-      "named": 614,
-      "unnamed": 4223,
+      "total": 4983,
+      "named": 630,
+      "unnamed": 4193,
       "segment_address": 160,
       "by_source": {
-        "EXE": 123,
+        "EXE": 128,
         "TRACE": 15,
-        "GUESS": 73,
+        "GUESS": 84,
         "untagged": 403
       },
       "by_tier": {
-        "high": 173,
-        "medium": 38,
+        "high": 188,
+        "medium": 39,
         "low": 0,
         "none": 403
       },
       "groups": {
         "core": {
-          "total": 867,
-          "named": 97,
-          "unnamed": 766,
+          "total": 861,
+          "named": 108,
+          "unnamed": 749,
           "segment_address": 4
         },
         "libultra": {
@@ -100,9 +100,9 @@
           "segment_address": 115
         },
         "overlay_level": {
-          "total": 555,
-          "named": 104,
-          "unnamed": 439,
+          "total": 547,
+          "named": 109,
+          "unnamed": 426,
           "segment_address": 12
         },
         "symbol_only": {
@@ -113,9 +113,9 @@
         }
       },
       "excluding_libultra": {
-        "total": 4717,
-        "named": 334,
-        "unnamed": 4223,
+        "total": 4703,
+        "named": 350,
+        "unnamed": 4193,
         "segment_address": 160
       },
       "symbol_file_only": {
@@ -209,20 +209,20 @@
     "fields": {
       "kind": "fields",
       "total": 4216,
-      "named": 2674,
-      "unnamed": 1542,
+      "named": 2676,
+      "unnamed": 1540,
       "segment_address": 0,
       "by_source": {
         "EXE": 60,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2552
+        "untagged": 2554
       },
       "by_tier": {
         "high": 82,
         "medium": 40,
         "low": 0,
-        "none": 2552
+        "none": 2554
       },
       "groups": {
         "IMAGE": {
@@ -1829,8 +1829,8 @@
         },
         "VehicleInstance": {
           "total": 46,
-          "named": 17,
-          "unnamed": 29,
+          "named": 19,
+          "unnamed": 27,
           "segment_address": 0
         },
         "Unk8007CAA8_6A40": {
@@ -4068,8 +4068,8 @@
       },
       "excluding_libultra": {
         "total": 2569,
-        "named": 1074,
-        "unnamed": 1495,
+        "named": 1076,
+        "unnamed": 1493,
         "segment_address": 0
       }
     },

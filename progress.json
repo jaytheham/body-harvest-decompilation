@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-07T20:01:59Z",
-  "commit": "0b9da571b",
-  "commit_timestamp": "2026-12-08T08:57:57+13:00",
+  "generated": "2026-12-08T01:50:08Z",
+  "commit": "5bf0477a7",
+  "commit_timestamp": "2026-12-08T14:48:36+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -191,7 +191,7 @@
       "asm_stubs": 0,
       "total": 18,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/alien_parts.c",
@@ -2141,7 +2141,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/1648A0.c",
@@ -2321,7 +2321,7 @@
       "asm_stubs": 0,
       "total": 4,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/A49A0.c",
@@ -2611,7 +2611,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/america/alien_types.c",
@@ -2625,6 +2625,16 @@
     },
     {
       "path": "overlay_level/america/bc_points.c",
+      "segment": "overlay_level/america",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/america/comms_sentence_info.c",
       "segment": "overlay_level/america",
       "matched": 0,
       "non_matching": 0,
@@ -2691,7 +2701,7 @@
       "asm_stubs": 0,
       "total": 122,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/comet/alien_types.c",
@@ -2705,6 +2715,16 @@
     },
     {
       "path": "overlay_level/comet/bc_points.c",
+      "segment": "overlay_level/comet",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/comet/comms_sentence_info.c",
       "segment": "overlay_level/comet",
       "matched": 0,
       "non_matching": 0,
@@ -2771,7 +2791,7 @@
       "asm_stubs": 0,
       "total": 64,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/greece/alien_types.c",
@@ -2785,6 +2805,16 @@
     },
     {
       "path": "overlay_level/greece/bc_points.c",
+      "segment": "overlay_level/greece",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/greece/comms_sentence_info.c",
       "segment": "overlay_level/greece",
       "matched": 0,
       "non_matching": 0,
@@ -2851,7 +2881,7 @@
       "asm_stubs": 0,
       "total": 103,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/java/alien_types.c",
@@ -2865,6 +2895,16 @@
     },
     {
       "path": "overlay_level/java/bc_points.c",
+      "segment": "overlay_level/java",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/java/comms_sentence_info.c",
       "segment": "overlay_level/java",
       "matched": 0,
       "non_matching": 0,
@@ -2931,7 +2971,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_level/siberia/alien_types.c",
@@ -2945,6 +2985,16 @@
     },
     {
       "path": "overlay_level/siberia/bc_points.c",
+      "segment": "overlay_level/siberia",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": "LunarLaurus"
+    },
+    {
+      "path": "overlay_level/siberia/comms_sentence_info.c",
       "segment": "overlay_level/siberia",
       "matched": 0,
       "non_matching": 0,
@@ -3007,15 +3057,15 @@
   "contributors": [
     {
       "name": "LunarLaurus",
-      "files": 71,
-      "matched": 1710,
+      "files": 84,
+      "matched": 2285,
       "non_matching": 0,
       "asm_stubs": 0
     },
     {
       "name": "jaytheham",
-      "files": 74,
-      "matched": 1020,
+      "files": 66,
+      "matched": 445,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3345,7 +3395,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "4237ec6",
+      "commit": "5bf0477",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058
