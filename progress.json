@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-08T12:43:11Z",
-  "commit": "3a47ae814",
-  "commit_timestamp": "2026-12-08T16:29:40+13:00",
+  "generated": "2026-12-08T18:44:58Z",
+  "commit": "962dd257b",
+  "commit_timestamp": "2026-12-09T07:43:21+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -161,7 +161,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "core/AD60.c",
@@ -1931,7 +1931,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/frontend/4DC90.c",
@@ -2281,7 +2281,7 @@
       "asm_stubs": 0,
       "total": 16,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/857E0.c",
@@ -2341,7 +2341,7 @@
       "asm_stubs": 0,
       "total": 39,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/B2CB0.c",
@@ -2361,7 +2361,7 @@
       "asm_stubs": 0,
       "total": 20,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/B8290.c",
@@ -2591,7 +2591,7 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/weaponData.c",
@@ -3057,15 +3057,8 @@
   "contributors": [
     {
       "name": "LunarLaurus",
-      "files": 84,
-      "matched": 2285,
-      "non_matching": 0,
-      "asm_stubs": 0
-    },
-    {
-      "name": "jaytheham",
-      "files": 66,
-      "matched": 445,
+      "files": 90,
+      "matched": 2568,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3073,6 +3066,13 @@
       "name": "Jay",
       "files": 144,
       "matched": 324,
+      "non_matching": 0,
+      "asm_stubs": 0
+    },
+    {
+      "name": "jaytheham",
+      "files": 60,
+      "matched": 162,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3395,7 +3395,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "5bf0477",
+      "commit": "8ed33e1",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

@@ -1,31 +1,31 @@
 {
-  "generated": "2026-12-08T12:43:34Z",
-  "commit": "3a47ae81478582c5fb0c18b7f239e091c524d51b",
+  "generated": "2026-12-08T18:45:24Z",
+  "commit": "962dd257bf160f536264a5db16389e6764fc0d8b",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 2719,
-      "named": 501,
-      "unnamed": 2218,
+      "named": 564,
+      "unnamed": 2155,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
-        "GUESS": 329,
+        "GUESS": 392,
         "untagged": 160
       },
       "by_tier": {
-        "high": 232,
-        "medium": 109,
+        "high": 293,
+        "medium": 111,
         "low": 0,
         "none": 160
       },
       "groups": {
         "core": {
           "total": 352,
-          "named": 131,
-          "unnamed": 221,
+          "named": 134,
+          "unnamed": 218,
           "segment_address": 0
         },
         "libultra": {
@@ -36,21 +36,21 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 331,
-          "unnamed": 1574,
+          "named": 390,
+          "unnamed": 1515,
           "segment_address": 0
         },
         "overlay_level": {
           "total": 458,
-          "named": 35,
-          "unnamed": 423,
+          "named": 36,
+          "unnamed": 422,
           "segment_address": 0
         }
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 497,
-        "unnamed": 2218,
+        "named": 560,
+        "unnamed": 2155,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
@@ -59,26 +59,26 @@
     "globals": {
       "kind": "globals",
       "total": 4983,
-      "named": 630,
-      "unnamed": 4193,
+      "named": 655,
+      "unnamed": 4168,
       "segment_address": 160,
       "by_source": {
         "EXE": 128,
         "TRACE": 15,
-        "GUESS": 84,
+        "GUESS": 109,
         "untagged": 403
       },
       "by_tier": {
-        "high": 188,
-        "medium": 39,
+        "high": 210,
+        "medium": 42,
         "low": 0,
         "none": 403
       },
       "groups": {
         "core": {
           "total": 861,
-          "named": 108,
-          "unnamed": 749,
+          "named": 133,
+          "unnamed": 724,
           "segment_address": 4
         },
         "libultra": {
@@ -114,8 +114,8 @@
       },
       "excluding_libultra": {
         "total": 4703,
-        "named": 350,
-        "unnamed": 4193,
+        "named": 375,
+        "unnamed": 4168,
         "segment_address": 160
       },
       "symbol_file_only": {
@@ -209,20 +209,20 @@
     "fields": {
       "kind": "fields",
       "total": 4216,
-      "named": 2676,
-      "unnamed": 1540,
+      "named": 2700,
+      "unnamed": 1516,
       "segment_address": 0,
       "by_source": {
         "EXE": 60,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2554
+        "untagged": 2578
       },
       "by_tier": {
         "high": 82,
         "medium": 40,
         "low": 0,
-        "none": 2554
+        "none": 2578
       },
       "groups": {
         "IMAGE": {
@@ -1565,8 +1565,8 @@
         },
         "RoomObjectType": {
           "total": 32,
-          "named": 9,
-          "unnamed": 23,
+          "named": 10,
+          "unnamed": 22,
           "segment_address": 0
         },
         "Unk169EC8Entry": {
@@ -1577,8 +1577,8 @@
         },
         "Unk165E60Path": {
           "total": 11,
-          "named": 3,
-          "unnamed": 8,
+          "named": 8,
+          "unnamed": 3,
           "segment_address": 0
         },
         "Unk165E60Timeline": {
@@ -1865,8 +1865,8 @@
         },
         "EntityInstance": {
           "total": 22,
-          "named": 7,
-          "unnamed": 15,
+          "named": 8,
+          "unnamed": 14,
           "segment_address": 0
         },
         "EntityType": {
@@ -1883,8 +1883,8 @@
         },
         "AlienType": {
           "total": 44,
-          "named": 11,
-          "unnamed": 33,
+          "named": 14,
+          "unnamed": 30,
           "segment_address": 0
         },
         "UnkF9230TypeView": {
@@ -1901,8 +1901,8 @@
         },
         "AlienWaveInstance": {
           "total": 14,
-          "named": 3,
-          "unnamed": 11,
+          "named": 8,
+          "unnamed": 6,
           "segment_address": 0
         },
         "Unk80052B2C": {
@@ -1949,8 +1949,8 @@
         },
         "BuildingInstance": {
           "total": 36,
-          "named": 25,
-          "unnamed": 11,
+          "named": 26,
+          "unnamed": 10,
           "segment_address": 0
         },
         "BuildingCollisionVolume": {
@@ -2771,8 +2771,8 @@
         },
         "PowerupItem": {
           "total": 9,
-          "named": 0,
-          "unnamed": 9,
+          "named": 8,
+          "unnamed": 1,
           "segment_address": 0
         },
         "Unk8003E290Entry": {
@@ -4068,8 +4068,8 @@
       },
       "excluding_libultra": {
         "total": 2569,
-        "named": 1076,
-        "unnamed": 1493,
+        "named": 1100,
+        "unnamed": 1469,
         "segment_address": 0
       }
     },
