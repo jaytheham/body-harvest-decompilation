@@ -39,6 +39,8 @@ The scripts locate the repository relative to themselves, so they also work when
 
 Native builds support both versions; pass `-Version eu` to both scripts for the EU ROM, which builds into `build.eu/`. The existing Linux/Docker workflow remains available, including `.\tools\extract.ps1 -Docker` and `.\tools\make.ps1 -Docker` for an already running `bh-container`. Other development scripts such as `diff.ps1` still use Docker.
 
+To skip splitting the model and texture segments (`intro_models` onwards) into thousands of textures, vertex arrays and display lists, run `.\tools\extract.ps1 -Fast` (or `make extract-fast`). Each of those segments is then extracted as a single bin, which cuts extraction and builds to well under a minute and still produces a matching ROM. Use a normal extraction when you want to edit those assets.
+
 The local tool cache is ignored by Git. To reset setup, remove `tools/windows` and run the commands again. The compiler is [IDO 5.3 v1.2](https://github.com/decompals/ido-static-recomp/releases/tag/v1.2), with [Windows binutils v0.10](https://github.com/decompals/binutils-mips-ps2-decompals/releases/tag/v0.10). A standalone [MSYS runtime](https://repo.msys2.org/msys/x86_64/) DLL supports IDO, and portable [Tiny C](https://download.savannah.gnu.org/releases/tinycc/) builds the repository's RNC tools; no MSYS installation, Bash, Make, WSL, Docker, Visual Studio, or system C compiler is needed.
 
 ## Linux / WSL

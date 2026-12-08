@@ -73,9 +73,11 @@ jobs:
       - name: Install Python dependencies
         run: pip3 install -r requirements.txt
 
+      # The model and texture segments (intro_models onwards) are extracted as one bin each (tools/fast_yaml.py): the ROM
+      # still matches, and extracting and linking their thousands of split files would take most of the job.
       - name: Extract ROM
         if: env.ROM_AVAILABLE == 'true'
-        run: make extract VERSION=${{ matrix.version }}
+        run: make extract-fast VERSION=${{ matrix.version }}
 
       - name: Cache build artifacts
         uses: actions/cache@v4

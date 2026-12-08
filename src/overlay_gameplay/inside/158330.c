@@ -7029,7 +7029,7 @@ void func_8007290C_15A9CC(void)
 
 	func_8007C8BC_16497C();
 	func_8007F724_1677E4();
-	func_800136F0_142F0();
+	ResumeOutsideMusic();
 
 	if (interiorStateFlags & 0x2000) {
 		D_80052550 = 1;

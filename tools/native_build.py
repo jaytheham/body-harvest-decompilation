@@ -156,7 +156,7 @@ def layout(version):
     }
 
 
-def extract(version):
+def extract(version, fast=False):
     import yaml
     paths = layout(version)
     rom = ROOT / f"baserom.{version}.z64"
@@ -174,7 +174,12 @@ def extract(version):
             raise RuntimeError(f"Refusing to clean redirected directory: {directory}")
         if directory.exists():
             shutil.rmtree(directory)
-    run([sys.executable, "tools/splat/split.py", config.name])
+    split_config = config.name
+    if fast:
+        # The model and texture segments (intro_models onwards) as one bin each: see tools/fast_yaml.py.
+        split_config = f'{paths["build"]}/bh.{version}.fast.yaml'
+        run([sys.executable, "tools/fast_yaml.py", config.name, split_config])
+    run([sys.executable, "tools/splat/split.py", split_config])
     run([sys.executable, "tools/fixup_tlut.py", paths["assets"]])
     # Paths embedded in GAS string literals must use forward slashes too;
     # otherwise e.g. assets\rsp is interpreted as an escaped carriage return.
@@ -265,7 +270,7 @@ def build(args):
     # a different NON_MATCHING configuration on the first native build.
     marker = build_dir / ".native-config"
     tool_sources = (Path(__file__), ROOT / "tools/asm-processor/asm_processor.py",
-                    ROOT / "tools/asm-processor/prelude.inc", ROOT / "tools/image_converter.py",
+                    ROOT / "tools/asm-processor/prelude.inc", ROOT / "tools/image_converter.py", ROOT / "tools/trim_ido_data.py",
                     ROOT / "tools/rnc_propack_source/main.c")
     config = json.dumps([cflags, libultra_sources, ARCHIVES, [digest(p) for p in tool_sources]], sort_keys=True)
     force = args.rebuild or not marker.exists() or marker.read_text() != config
@@ -341,6 +346,9 @@ def build(args):
                 # Under load IDO can exit 0 without writing its object (seen at 4 workers); fail here, not at link time.
                 if not target.exists() or target.stat().st_size == 0:
                     raise RuntimeError(f"IDO reported success but wrote no object: {name}")
+                if source.name.endswith(".inc.c") and source.parts[0] == paths["assets"]:
+                    # Generated asset data (gfx/vtx): drop IDO's 16-byte padding of .data.
+                    run([sys.executable, "tools/trim_ido_data.py", target], quiet=args.quiet)
                 if libultra_config.get("isa") == "-mips3":
                     # IDO's -mips3 -32 output omits EF_MIPS_ABI_O32. The
                     # reference build sets this bit before modern GNU linking.
@@ -428,6 +436,8 @@ def main():
     parser.add_argument("--non-matching", action="store_true")
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--fast", action="store_true",
+                        help="extract: the model and texture segments from intro_models onwards as one bin each")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be at least 1")
@@ -438,7 +448,7 @@ def main():
     elif Path(sys.executable).resolve() != PYTHON.resolve():
         sys.exit(subprocess.call([str(PYTHON), __file__, *sys.argv[1:]], cwd=ROOT))
     elif args.action == "extract":
-        extract(args.version)
+        extract(args.version, args.fast)
     else:
         build(args)
 

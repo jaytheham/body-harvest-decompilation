@@ -38,7 +38,7 @@ s32 D_8006ABB4;
 s32 D_8006ABB8[22];
 
 s32 D_80031CA0_328A0 = 0;
-s8 D_80031CA4_328A4 = -1;
+s8 currentMusicCategory = MUSIC_CAT_NONE; // (US D_80031CA4_328A4) (src: GUESS, high)
 s16 D_80031CA8_328A8 = 0;
 s16 D_80031CAC_328AC = -1;
 s16 D_80031CB0_328B0 = 0;
@@ -46,7 +46,7 @@ s8 D_80031CB4_328B4 = 0;
 s32 D_80031CB8_328B8 = 0;
 s32 D_80031CBC_328BC = 0;
 s32 D_80031CC0_328C0[] = {0, 0, 0, 0};
-s8 D_80031CD0_328D0[] = {-1, -1};
+s8 pendingSeq[] = {-1, -1}; // (US D_80031CD0_328D0) (src: GUESS, high)
 s16 D_80031CD4_328D4 = -1;
 s32 D_80031CD8_328D8 = 0;
 s16 D_80031CDC_328DC = 0;
@@ -64,9 +64,9 @@ s16 D_80031D14_32914 = 10;
 s16 D_80031D18_32918 = 20;
 s8 D_80031D1C_3291C[] = {-1, -1};
 s32 D_80031D20_32920[] = {0, 0};
-s8 D_80031D28_32928[] = {0, 0};
-f32 D_80031D2C_3292C[] = {0.0f, 0.0f};
-f32 D_80031D34_32934[] = {0.0f, 0.0f};
+s8 seqFadeState[] = {0, 0}; // (US D_80031D28_32928) (src: GUESS, high)
+f32 seqFadeFramesLeft[] = {0.0f, 0.0f}; // (US D_80031D2C_3292C) (src: GUESS, high)
+f32 seqFadeFramesTotal[] = {0.0f, 0.0f}; // (US D_80031D34_32934) (src: GUESS, high)
 f32 D_80031D3C_3293C[] = {0.0f, 0.0f};
 f32 D_80031D44_32944[] = {0.0f, 0.0f};
 s8 D_80031D4C_3294C = 0;
@@ -967,9 +967,9 @@ void func_80012EC4_13AC4(s8 arg0, s8 arg1)
 		alSeqpSetBank((ALSeqPlayer *) D_8006AB18[arg1], D_8006AB90);
 		alCSeqNew(D_8006AB20[arg1], (u8 *) D_8006AB30[arg1]);
 		alSeqpSetSeq((ALSeqPlayer *) D_8006AB18[arg1], (ALSeq *) D_8006AB20[arg1]);
-		if (D_80031D28_32928[arg1] == 0)
+		if (seqFadeState[arg1] == 0)
 		{
-			if (D_80031CA4_328A4 != 5)
+			if (currentMusicCategory != MUSIC_CAT_CUTSCENE)
 			{
 				var_a1 = D_80031D74_32974[arg0] * D_80031D64_32964;
 			}
@@ -978,13 +978,13 @@ void func_80012EC4_13AC4(s8 arg0, s8 arg1)
 				var_a1 = D_80031D74_32974[arg0] * D_80031D60_32960;
 			}
 		}
-		else if (D_80031CA4_328A4 != 5)
+		else if (currentMusicCategory != MUSIC_CAT_CUTSCENE)
 		{
-			var_a1 = ((((D_80031D3C_3293C[arg1] * D_80031D74_32974[arg0]) + ((D_80031D44_32944[arg1] * (D_80031D74_32974[arg0] * D_80031D2C_3292C[arg1])) / D_80031D34_32934[arg1])) * D_80031D64_32964));
+			var_a1 = ((((D_80031D3C_3293C[arg1] * D_80031D74_32974[arg0]) + ((D_80031D44_32944[arg1] * (D_80031D74_32974[arg0] * seqFadeFramesLeft[arg1])) / seqFadeFramesTotal[arg1])) * D_80031D64_32964));
 		}
 		else
 		{
-			var_a1 = ((D_80031D3C_3293C[arg1] * D_80031D74_32974[arg0]) + ((D_80031D44_32944[arg1] * (D_80031D74_32974[arg0] * D_80031D2C_3292C[arg1])) / D_80031D34_32934[arg1])) * D_80031D60_32960;
+			var_a1 = ((D_80031D3C_3293C[arg1] * D_80031D74_32974[arg0]) + ((D_80031D44_32944[arg1] * (D_80031D74_32974[arg0] * seqFadeFramesLeft[arg1])) / seqFadeFramesTotal[arg1])) * D_80031D60_32960;
 		}
 		D_80031D1C_3291C[arg1] = arg0;
 		alSeqpSetVol((ALSeqPlayer *) D_8006AB18[arg1], var_a1);
@@ -993,87 +993,101 @@ void func_80012EC4_13AC4(s8 arg0, s8 arg1)
 	}
 }
 
-void func_80013178_13D78(s8 arg0) {
-	func_80015C94_16894(arg0, 0x2);
+// US func_80013178_13D78 (src: GUESS, high)
+// EU func_800131A8_13DA8
+void PlayIntroCutsceneSeq(s8 seq) {
+	RequestMusic(seq, MUSIC_CAT_INTRO_CUTSCENE);
 }
 
-void func_800131A4_13DA4(s16 arg0) {
+// US func_800131A4_13DA4 (src: GUESS, high)
+// EU func_800131D4_13DD4
+void PlayIntroMovieCueB(s16 cue) {
 	if (D_80031B58_32758 == 1) {
-		if (arg0 == 0) {
-			func_80015C94_16894((s8)(arg0 + 0x3C), 2);
+		if (cue == 0) {
+			RequestMusic((s8)(cue + SEQ_INTRO_B_00_PAL), MUSIC_CAT_INTRO_CUTSCENE);
 		}
-		if (arg0 == 3) {
-			func_80015C94_16894(0x3D, 2);
+		if (cue == 3) {
+			RequestMusic(SEQ_INTRO_B_03_PAL, MUSIC_CAT_INTRO_CUTSCENE);
 		}
 	} else {
-		func_80015C94_16894((s8)(arg0 + 0x46), 2);
+		RequestMusic((s8)(cue + SEQ_INTRO_B_00_NTSC), MUSIC_CAT_INTRO_CUTSCENE);
 	}
 }
 
-void func_8001322C_13E2C(s16 arg0) {
+// US func_8001322C_13E2C (src: GUESS, high)
+// EU func_8001325C_13E5C
+void PlayIntroMovieCueA(s16 cue) {
 	if (D_80031B58_32758 == 1) {
-		if (arg0 == 0) {
-			func_80015C94_16894((s8)(arg0 + 0x3B), 2);
-			func_80015C94_16894(0x3B, 2);
+		if (cue == 0) {
+			RequestMusic((s8)(cue + SEQ_INTRO_A_PAL), MUSIC_CAT_INTRO_CUTSCENE);
+			RequestMusic(SEQ_INTRO_A_PAL, MUSIC_CAT_INTRO_CUTSCENE);
 		}
 	} else {
-		func_80015C94_16894((s8)(arg0 + 0x3B), 2);
-		if (arg0 + 0x3B == 0x3B) {
-			func_80015C94_16894((s8)(arg0 + 0x3B), 2);
+		RequestMusic((s8)(cue + SEQ_INTRO_A_00_NTSC), MUSIC_CAT_INTRO_CUTSCENE);
+		if (cue + 0x3B == 0x3B) {
+			RequestMusic((s8)(cue + SEQ_INTRO_A_00_NTSC), MUSIC_CAT_INTRO_CUTSCENE);
 		}
 	}
 }
 
-void func_800132CC_13ECC(void) {
+// US func_800132CC_13ECC (src: GUESS, high)
+// EU func_800132FC_13EFC
+void PlayTitleMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x3E, 0xB);
+		RequestMusic(SEQ_TITLE_PAL, MUSIC_CAT_TITLE);
 		return;
 	}
-	func_80015C94_16894(0x4E, 0xB);
+	RequestMusic(SEQ_TITLE_NTSC, MUSIC_CAT_TITLE);
 }
 
 void func_80013314_13F14(void) {
-	D_80031CA4_328A4 = -1;
+	currentMusicCategory = MUSIC_CAT_NONE;
 }
 
-void func_80013324_13F24(void)
+// US func_80013324_13F24 (src: GUESS, high)
+// EU func_80013354_13F54
+void PlayNextOutsideMusic(void)
 {
 	s8 arr_val;
 	if (D_8006AB88 == 0)
 	{
 		return;
 	}
-	if (D_80031CA4_328A4 != 3)
+	if (currentMusicCategory != MUSIC_CAT_OUTSIDE)
 	{
 		arr_val = D_80033C6C_3486C % 15;
 		arr_val = D_80033C5C_3485C[arr_val];
 		D_80033C6C_3486C_W = D_80033C6C_3486C + 1;
-		func_80015C94_16894(arr_val, 3);
+		RequestMusic(arr_val, MUSIC_CAT_OUTSIDE);
 	}
 }
 
-void func_80013398_13F98(void)
+// US func_80013398_13F98 (src: GUESS, high)
+// EU func_800133C8_13FC8
+void PlayNextAlienMusic(void)
 {
 	s8 arr_val;
 	s8 idx;
 	u8 newVal;
-	if (D_80031CA4_328A4 != 4)
+	if (currentMusicCategory != MUSIC_CAT_ALIEN)
 	{
 		arr_val = D_80033C80_34880 % 16;
 		idx = (s8)arr_val;
 		newVal = D_80033C80_34880 + 1;
-		arr_val = D_80033C70_34870[idx] + 0xF;
+		arr_val = D_80033C70_34870[idx] + SEQ_ALIEN_01;
 		D_80033C80_34880_W = newVal;
-		func_80015C94_16894(arr_val, 4);
+		RequestMusic(arr_val, MUSIC_CAT_ALIEN);
 	}
 }
 
-void func_80013410_14010(void) {
+// US func_80013410_14010 (src: GUESS, high)
+// EU func_80013440_14040
+void PlayBossAlienMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x46, 4);
+		RequestMusic(SEQ_BOSS_ALIEN_PAL, MUSIC_CAT_ALIEN);
 		return;
 	}
-	func_80015C94_16894(0x56, 4);
+	RequestMusic(SEQ_BOSS_ALIEN_NTSC, MUSIC_CAT_ALIEN);
 }
 
 void __dummy(void) {
@@ -1082,90 +1096,100 @@ void __dummy(void) {
 void func_80013460(void) {
 }
 
-void func_80013468_14068(s16 arg0) {
-	if (arg0 == 0) {
-		func_80015C94_16894((s8)(currentLevel + 0x24), 5);
+// US func_80013468_14068 (src: GUESS, high)
+// EU func_80013498_14098
+void PlayCutsceneMusic(s16 cutscene) {
+	if (cutscene == 0) {
+		RequestMusic((s8)(currentLevel + SEQ_LANDING_BASE), MUSIC_CAT_CUTSCENE);
 		return;
 	}
-	func_80015C94_16894((s8)(arg0 + 0x29), 5);
+	RequestMusic((s8)(cutscene + SEQ_CUTSCENE_BASE), MUSIC_CAT_CUTSCENE);
 }
 
 // US func_800134CC_140CC (src: GUESS, high)
 // EU func_800134FC_140FC
 void PlayHighScoresMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x3F, 0xC);
+		RequestMusic(SEQ_HIGH_SCORES_PAL, MUSIC_CAT_HIGH_SCORES);
 		return;
 	}
-	func_80015C94_16894(0x4F, 0xC);
+	RequestMusic(SEQ_HIGH_SCORES_NTSC, MUSIC_CAT_HIGH_SCORES);
 }
 
 // US func_80013514_14114 (src: GUESS, high)
 // EU func_80013544_14144
 void PlayIntroTextCrawlMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x40, 1);
+		RequestMusic(SEQ_INTRO_CRAWL_PAL, MUSIC_CAT_INTRO_CRAWL);
 		return;
 	}
-	func_80015C94_16894(0x50, 1);
+	RequestMusic(SEQ_INTRO_CRAWL_NTSC, MUSIC_CAT_INTRO_CRAWL);
 }
 
 // US func_8001355C_1415C (src: GUESS, high)
 // EU func_8001358C_1418C
 void PlayDmaLogoMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x41, 0);
+		RequestMusic(SEQ_DMA_LOGO_PAL, MUSIC_CAT_DMA_LOGO);
 		return;
 	}
-	func_80015C94_16894(0x51, 0);
+	RequestMusic(SEQ_DMA_LOGO_NTSC, MUSIC_CAT_DMA_LOGO);
 }
 
 static void func_800135A4_stub(void) {
 }
 
-void playMapMusic(void) {
+// US func_800135AC_141AC (src: GUESS, high)
+// EU func_800135DC_141DC
+void PlayMapMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x42, 8);
+		RequestMusic(SEQ_MAP_PAL, MUSIC_CAT_MAP);
 		return;
 	}
-	func_80015C94_16894(0x52, 8);
+	RequestMusic(SEQ_MAP_NTSC, MUSIC_CAT_MAP);
 }
 
-void playInventoryMusic(void) {
+// US func_800135F4_141F4 (src: GUESS, high)
+// EU func_80013624_14224
+void PlayInventoryMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x43, 0x9);
+		RequestMusic(SEQ_INVENTORY_PAL, MUSIC_CAT_INVENTORY);
 		return;
 	}
-	func_80015C94_16894(0x53, 0x9);
+	RequestMusic(SEQ_INVENTORY_NTSC, MUSIC_CAT_INVENTORY);
 }
 
 // US func_8001363C_1423C (src: GUESS, high)
 // EU func_8001366C_1426C
 void PlayLevelTransitionMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x44, 0xA);
+		RequestMusic(SEQ_LEVEL_TRANSITION_PAL, MUSIC_CAT_LEVEL_TRANSITION);
 		return;
 	}
-	func_80015C94_16894(0x54, 0xA);
+	RequestMusic(SEQ_LEVEL_TRANSITION_NTSC, MUSIC_CAT_LEVEL_TRANSITION);
 }
 
 // US func_80013684_14284 (src: GUESS, medium)
 // EU func_800136B4_142B4
 void PlayGameCompletedMusic(void) {
 	if (D_80031B58_32758 == 1) {
-		func_80015C94_16894(0x45, 0xD);
+		RequestMusic(SEQ_GAME_COMPLETED_PAL, MUSIC_CAT_GAME_COMPLETED);
 		return;
 	}
-	func_80015C94_16894(0x55, 0xD);
+	RequestMusic(SEQ_GAME_COMPLETED_NTSC, MUSIC_CAT_GAME_COMPLETED);
 }
 
-void func_800136CC_142CC(void) {
-	func_80015C94_16894(0x23, 0x10);
+// US func_800136CC_142CC (src: GUESS, high)
+// EU func_800136FC_142FC
+void PlayLevelEndMusic(void) {
+	RequestMusic(SEQ_LEVEL_END, MUSIC_CAT_LEVEL_END);
 }
 
-void func_800136F0_142F0(void) {
+// US func_800136F0_142F0 (src: GUESS, high)
+// EU func_80013720_14320
+void ResumeOutsideMusic(void) {
 	if (D_8006AB88 != 0) {
-		func_80013324_13F24();
+		PlayNextOutsideMusic();
 	}
 }
 
@@ -1182,8 +1206,8 @@ void PlayHouseMusic(void)
 		index = D_80033C88_34888 % 4;
 		D_80033C88_34888++;
 		osSyncPrintf("house offset %d\n", index);
-		index = D_80033C84_34884[index] + 0x1F;
-		func_80015C94_16894(index, 6);
+		index = D_80033C84_34884[index] + SEQ_HOUSE_01;
+		RequestMusic(index, MUSIC_CAT_HOUSE);
 	}
 }
 
@@ -1194,7 +1218,7 @@ s16 D_80033C90_34890 = 0;
 // US func_800137AC_143AC (src: GUESS, high)
 // EU func_800137DC_143DC
 void PlayGameOverMusic(void) {
-	func_80015C94_16894(0x24, 0xF);
+	RequestMusic(SEQ_GAME_OVER, MUSIC_CAT_GAME_OVER);
 }
 
 static void func_800137D0_stub(void) {
@@ -1236,7 +1260,7 @@ void func_80013818_14418(void)
 	func_80017224_17E24();
 	for (slot = 0; slot < 2; slot++)
 	{
-		if (D_80031D28_32928[slot] != 0)
+		if (seqFadeState[slot] != 0)
 		{
 			func_80016CD8_178D8(slot);
 		}
@@ -1251,7 +1275,7 @@ void func_80013818_14418(void)
 		D_80031CD4_328D4 -= 1;
 		if (D_80031CD4_328D4 == -1U)
 		{
-			func_80013324_13F24();
+			PlayNextOutsideMusic();
 		}
 	}
 	if ((D_80052ACA == NORMAL_GAMEPLAY || D_80052ACA == GAME_PHASE_UNKNOWN || D_80052ACA == GAME_PHASE_BOSS) && gameplayMode == GAMEPLAY_MODE_NORMAL)
@@ -1279,7 +1303,7 @@ void func_80013818_14418(void)
 		D_80031CD4_328D4 -= 1;
 		if (D_80031CD4_328D4 == -1U)
 		{
-			func_80013324_13F24();
+			PlayNextOutsideMusic();
 		}
 	}
 	func_80013FC4_14BC4(sndPlayer);
@@ -1407,12 +1431,12 @@ void StopSeqPlayer(s8 arg0) {
 			return;
 		}
 		alSeqpStop(D_8006AB18[arg0]);
-		D_80031CD0_328D0[arg0] = -1;
+		pendingSeq[arg0] = -1;
 		D_80031CE4_328E4[arg0] = 0;
 		D_80031D1C_3291C[arg0] = -1;
-		D_80031D28_32928[arg0] = 0;
-		D_80031D2C_3292C[arg0] = 0.0f;
-		D_80031D34_32934[arg0] = 0.0f;
+		seqFadeState[arg0] = 0;
+		seqFadeFramesLeft[arg0] = 0.0f;
+		seqFadeFramesTotal[arg0] = 0.0f;
 		D_80031D3C_3293C[arg0] = 0.0f;
 		D_80031D44_32944[arg0] = 0.0f;
 	}
@@ -2083,7 +2107,7 @@ void func_8001599C_1659C(void)
 		D_80031CF0_328F0 = 0;
 		D_80031CAC_328AC = -1;
 		D_80031CB0_328B0 = 0;
-		D_80031CA4_328A4 = -1;
+		currentMusicCategory = MUSIC_CAT_NONE;
 		for (var_s0 = 0; var_s0<0x10; var_s0++)
 		{
 			alSndpSetSound(sndPlayer, var_s0);
@@ -2107,20 +2131,22 @@ void func_8001599C_1659C(void)
 		{
 			D_80031CE4_328E4[var_s0] = 1;
 			StopSeqPlayer(var_s0);
-			D_80031CD0_328D0[var_s0] = -1;
+			pendingSeq[var_s0] = -1;
 			D_80031CD4_328D4 = -1;
 		}
 	}
 }
 
-void func_80015BCC_167CC(s32 arg0) {
+// US func_80015BCC_167CC (src: GUESS, high)
+// EU func_80015BFC_167FC
+void OnAlienSpottedMusic(s32 alienType) {
 	if ((D_8006AB88 != 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL)) {
-		if (D_80031CA4_328A4 != 4) {
+		if (currentMusicCategory != MUSIC_CAT_ALIEN) {
 			if (D_80052ACA == GAME_PHASE_BOSS) {
-				func_80013410_14010();
+				PlayBossAlienMusic();
 				return;
 			}
-			func_80013398_13F98();
+			PlayNextAlienMusic();
 			return;
 		}
 		D_80031CD4_328D4 = 0xFA;
@@ -2133,237 +2159,241 @@ void func_80015C58_16858(u8 arg0) {
 	}
 }
 
-void func_80015C94_16894(s8 arg0, s8 arg1) {
-	s8 sp1F;
+// US func_80015C94_16894 (src: GUESS, high)
+// EU func_80015CC4_168C4
+void RequestMusic(s8 seq, s8 category) {
+	s8 slot;
 
 	if (D_8006AB88 == 0) {
 		return;
 	}
-	if (arg1 != 0x10 && D_80031CA4_328A4 == 0x10) {
+	if (category != MUSIC_CAT_LEVEL_END && currentMusicCategory == MUSIC_CAT_LEVEL_END) {
 		return;
 	}
-	switch (arg1) {
-	case 0:
+	switch (category) {
+	case MUSIC_CAT_DMA_LOGO:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 0) {
+		if (currentMusicCategory == MUSIC_CAT_DMA_LOGO) {
 			return;
 		}
-		D_80031CA4_328A4 = 0;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_DMA_LOGO;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 1:
+	case MUSIC_CAT_INTRO_CRAWL:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 1) {
+		if (currentMusicCategory == MUSIC_CAT_INTRO_CRAWL) {
 			return;
 		}
-		D_80031CA4_328A4 = 1;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_INTRO_CRAWL;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 2:
+	case MUSIC_CAT_INTRO_CUTSCENE:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 != 2) {
-			D_80031CA4_328A4 = 2;
-			if (func_800164C4_170C4() == 1) {
-				sp1F = GetFreeSeqPlayer();
-				func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-				func_80016B38_17738(arg0, sp1F);
+		if (currentMusicCategory != MUSIC_CAT_INTRO_CUTSCENE) {
+			currentMusicCategory = MUSIC_CAT_INTRO_CUTSCENE;
+			if (FadeOutCurrentMusic() == 1) {
+				slot = GetFreeSeqPlayer();
+				StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+				QueueSeqOnPlayer(seq, slot);
 			} else {
-				func_80016B38_17738(arg0, GetFreeSeqPlayer());
+				QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 			}
 		} else {
 			if (D_80031B58_32758 == 1) {
-				if (arg0 >= 0x3C && arg0 < 0x3E) {
+				if (seq >= 0x3C && seq < 0x3E) {
 					func_80016B74_17774(0x3C, 0x3E);
-					D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
+					pendingSeq[GetFreeSeqPlayer()] = seq;
 					return;
 				}
 				func_80016B74_17774(0x3B, 0x3C);
-				D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
+				pendingSeq[GetFreeSeqPlayer()] = seq;
 				return;
 			}
-			if (arg0 >= 0x46 && arg0 < 0x4E) {
+			if (seq >= 0x46 && seq < 0x4E) {
 				func_80016B74_17774(0x46, 0x4E);
-				D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
+				pendingSeq[GetFreeSeqPlayer()] = seq;
 				return;
 			}
 			func_80016B74_17774(0x3B, 0x46);
-			D_80031CD0_328D0[GetFreeSeqPlayer()] = arg0;
+			pendingSeq[GetFreeSeqPlayer()] = seq;
 			return;
 		}
 		break;
-	case 11:
+	case MUSIC_CAT_TITLE:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 11) {
+		if (currentMusicCategory == MUSIC_CAT_TITLE) {
 			return;
 		}
-		D_80031CA4_328A4 = 11;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_TITLE;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 5:
+	case MUSIC_CAT_CUTSCENE:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 5) {
+		if (currentMusicCategory == MUSIC_CAT_CUTSCENE) {
 			return;
 		}
-		D_80031CA4_328A4 = 5;
-		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer());
+		currentMusicCategory = MUSIC_CAT_CUTSCENE;
+		FadeOutCurrentMusic();
+		QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		break;
-	case 3:
-		if (D_80031CA4_328A4 == 3) {
+	case MUSIC_CAT_OUTSIDE:
+		if (currentMusicCategory == MUSIC_CAT_OUTSIDE) {
 			return;
 		}
-		D_80031CA4_328A4 = 3;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_OUTSIDE;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 4:
-		if (D_80031CA4_328A4 == 4) {
+	case MUSIC_CAT_ALIEN:
+		if (currentMusicCategory == MUSIC_CAT_ALIEN) {
 			return;
 		}
-		D_80031CA4_328A4 = 4;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_ALIEN;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 6:
+	case MUSIC_CAT_HOUSE:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 6) {
+		if (currentMusicCategory == MUSIC_CAT_HOUSE) {
 			return;
 		}
-		D_80031CA4_328A4 = 6;
-		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer());
+		currentMusicCategory = MUSIC_CAT_HOUSE;
+		FadeOutCurrentMusic();
+		QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		break;
-	case 8:
+	case MUSIC_CAT_MAP:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 8) {
+		if (currentMusicCategory == MUSIC_CAT_MAP) {
 			return;
 		}
-		D_80031CA4_328A4 = 8;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_MAP;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 9:
+	case MUSIC_CAT_INVENTORY:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 9) {
+		if (currentMusicCategory == MUSIC_CAT_INVENTORY) {
 			return;
 		}
-		D_80031CA4_328A4 = 9;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_INVENTORY;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 10:
+	case MUSIC_CAT_LEVEL_TRANSITION:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 10) {
+		if (currentMusicCategory == MUSIC_CAT_LEVEL_TRANSITION) {
 			return;
 		}
-		D_80031CA4_328A4 = 10;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_LEVEL_TRANSITION;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 12:
+	case MUSIC_CAT_HIGH_SCORES:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 12) {
+		if (currentMusicCategory == MUSIC_CAT_HIGH_SCORES) {
 			return;
 		}
-		D_80031CA4_328A4 = 12;
-		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer());
+		currentMusicCategory = MUSIC_CAT_HIGH_SCORES;
+		FadeOutCurrentMusic();
+		QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		break;
-	case 13:
+	case MUSIC_CAT_GAME_COMPLETED:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 13) {
+		if (currentMusicCategory == MUSIC_CAT_GAME_COMPLETED) {
 			return;
 		}
-		D_80031CA4_328A4 = 13;
-		if (func_800164C4_170C4() == 1) {
-			sp1F = GetFreeSeqPlayer();
-			func_80016C14_17814(sp1F, 60.0f, 0.0f, 20.0f);
-			func_80016B38_17738(arg0, sp1F);
+		currentMusicCategory = MUSIC_CAT_GAME_COMPLETED;
+		if (FadeOutCurrentMusic() == 1) {
+			slot = GetFreeSeqPlayer();
+			StartSeqPlayerFade(slot, 60.0f, 0.0f, 20.0f);
+			QueueSeqOnPlayer(seq, slot);
 		} else {
-			func_80016B38_17738(arg0, GetFreeSeqPlayer());
+			QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		}
 		break;
-	case 15:
+	case MUSIC_CAT_GAME_OVER:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 15) {
+		if (currentMusicCategory == MUSIC_CAT_GAME_OVER) {
 			return;
 		}
-		D_80031CA4_328A4 = 15;
-		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer());
+		currentMusicCategory = MUSIC_CAT_GAME_OVER;
+		FadeOutCurrentMusic();
+		QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		break;
-	case 16:
+	case MUSIC_CAT_LEVEL_END:
 		D_80031CD4_328D4 = -1;
-		if (D_80031CA4_328A4 == 16) {
+		if (currentMusicCategory == MUSIC_CAT_LEVEL_END) {
 			return;
 		}
-		D_80031CA4_328A4 = 16;
-		func_800164C4_170C4();
-		func_80016B38_17738(arg0, GetFreeSeqPlayer());
+		currentMusicCategory = MUSIC_CAT_LEVEL_END;
+		FadeOutCurrentMusic();
+		QueueSeqOnPlayer(seq, GetFreeSeqPlayer());
 		break;
-	case 7:
-	case 14:
+	case MUSIC_CAT_UNUSED_7:
+	case MUSIC_CAT_UNUSED_14:
 		break;
 	}
 }
 
-s32 func_800164C4_170C4(void) {
-	s32 var_s1;
-	s8 var_s0;
+// US func_800164C4_170C4 (src: GUESS, high)
+// EU func_800164F4_170F4
+s32 FadeOutCurrentMusic(void) {
+	s32 wasPlaying;
+	s8 slot;
 
-	var_s1 = 0;
-	for (var_s0 = 0; var_s0 < 2; var_s0++) {
-		if (D_80031CE4_328E4[var_s0] == 1) {
-			if ((f64)D_80031D44_32944[var_s0] > 0.0 && D_80031D28_32928[var_s0] >= 2) {
+	wasPlaying = 0;
+	for (slot = 0; slot < 2; slot++) {
+		if (D_80031CE4_328E4[slot] == 1) {
+			if ((f64)D_80031D44_32944[slot] > 0.0 && seqFadeState[slot] >= 2) {
 				return 1;
 			}
-			func_80016C14_17814(var_s0, 60.0f, 20.0f, 0.0f), var_s1 = 1;
+			StartSeqPlayerFade(slot, 60.0f, 20.0f, 0.0f), wasPlaying = 1;
 		}
 	}
-	return var_s1;
+	return wasPlaying;
 }
 
 // Picks an available slot, activating or releasing slots as needed.
@@ -2382,11 +2412,11 @@ s8 GetFreeSeqPlayer(void)
 	selectedSlot = -1;
 	unavailableCount = 0;
 	minimumScore = 0x7FFF;
-	if (D_80031CA4_328A4 != 2)
+	if (currentMusicCategory != MUSIC_CAT_INTRO_CUTSCENE)
 	{
 		for (i = 0; i < 2; i++)
 		{
-			if ((D_80031CD0_328D0[i] != (-1)) && (D_80031CE4_328E4[i] == 0))
+			if ((pendingSeq[i] != (-1)) && (D_80031CE4_328E4[i] == 0))
 			{
 				ClearSeqPlayerSlot(i);
 			}
@@ -2398,12 +2428,12 @@ s8 GetFreeSeqPlayer(void)
 	}
 	for (i = 0; i < 2; i++)
 	{
-		if ((D_80031CD0_328D0[i] != (-1)) && (D_80031CA4_328A4 != 2))
+		if ((pendingSeq[i] != (-1)) && (currentMusicCategory != MUSIC_CAT_INTRO_CUTSCENE))
 		{
 			ClearSeqPlayerSlot(i);
 			return i;
 		}
-		if (((func_80012E88_13A88(i) == 0) && (D_80031CE4_328E4[i] == 0)) && (D_80031CD0_328D0[i] == (-1)))
+		if (((func_80012E88_13A88(i) == 0) && (D_80031CE4_328E4[i] == 0)) && (pendingSeq[i] == (-1)))
 		{
 			ClearSeqPlayerSlot(i);
 			return i;
@@ -2435,9 +2465,9 @@ s8 GetFreeSeqPlayer(void)
 		{
 			if ((D_80031CE4_328E4[i] == 1) && (func_80012E88_13A88(i) == 1U))
 			{
-				if (D_80031D28_32928[i] == 1)
+				if (seqFadeState[i] == 1)
 				{
-					score = (((D_80031D3C_3293C[i] * (D_80031D74_32974[D_80031D1C_3291C[i]])) + ((D_80031D44_32944[i] * ((D_80031D74_32974[D_80031D1C_3291C[i]]) * D_80031D2C_3292C[i])) / D_80031D34_32934[i])) * D_80031D64_32964);
+					score = (((D_80031D3C_3293C[i] * (D_80031D74_32974[D_80031D1C_3291C[i]])) + ((D_80031D44_32944[i] * ((D_80031D74_32974[D_80031D1C_3291C[i]]) * seqFadeFramesLeft[i])) / seqFadeFramesTotal[i])) * D_80031D64_32964);
 				}
 				else
 				{
@@ -2494,19 +2524,21 @@ s8 GetFreeSeqPlayer(void)
 // US func_80016ABC_176BC (src: GUESS, medium)
 // EU func_80016AEC_176EC
 void ClearSeqPlayerSlot(s8 arg0) {
-	D_80031CD0_328D0[arg0] = -1;
+	pendingSeq[arg0] = -1;
 	D_80031CE4_328E4[arg0] = 0;
 	D_80031D1C_3291C[arg0] = -1;
-	D_80031D28_32928[arg0] = 0;
-	D_80031D2C_3292C[arg0] = 0.0f;
-	D_80031D34_32934[arg0] = 0.0f;
+	seqFadeState[arg0] = 0;
+	seqFadeFramesLeft[arg0] = 0.0f;
+	seqFadeFramesTotal[arg0] = 0.0f;
 	D_80031D3C_3293C[arg0] = 0.0f;
 	D_80031D44_32944[arg0] = 0.0f;
 }
 
-void func_80016B38_17738(s8 arg0, s8 arg1) {
-	D_80031D20_32920[arg1] = D_8006AB18[0]->unk1C;
-	D_80031CD0_328D0[arg1] = arg0;
+// US func_80016B38_17738 (src: GUESS, high)
+// EU func_80016B68_17768
+void QueueSeqOnPlayer(s8 seq, s8 slot) {
+	D_80031D20_32920[slot] = D_8006AB18[0]->unk1C;
+	pendingSeq[slot] = seq;
 }
 
 void func_80016B74_17774(s8 arg0, s8 arg1) {
@@ -2519,12 +2551,14 @@ void func_80016B74_17774(s8 arg0, s8 arg1) {
 	}
 }
 
-void func_80016C14_17814(s8 arg0, f32 arg1, f32 arg2, f32 arg3) {
-	D_80031D2C_3292C[arg0] = arg1;
-	D_80031D34_32934[arg0] = arg1;
-	D_80031D3C_3293C[arg0] = arg3 / 20.0f;
-	D_80031D44_32944[arg0] = (arg2 - arg3) / 20.0f;
-	D_80031D28_32928[arg0] = 1;
+// US func_80016C14_17814 (src: GUESS, high)
+// EU func_80016C44_17844
+void StartSeqPlayerFade(s8 slot, f32 frames, f32 fromLevel, f32 toLevel) {
+	seqFadeFramesLeft[slot] = frames;
+	seqFadeFramesTotal[slot] = frames;
+	D_80031D3C_3293C[slot] = toLevel / 20.0f;
+	D_80031D44_32944[slot] = (fromLevel - toLevel) / 20.0f;
+	seqFadeState[slot] = 1;
 }
 
 void func_80016C8C_1788C(f32 arg0, f32 arg1, f32 arg2) {
@@ -2538,18 +2572,18 @@ void func_80016C8C_1788C(f32 arg0, f32 arg1, f32 arg2) {
 void func_80016CD8_178D8(s8 arg0) {
 	f32 temp_f0;
 
-	if (D_80031CE4_328E4[arg0] == 1 && D_80031D28_32928[arg0] == 1) {
+	if (D_80031CE4_328E4[arg0] == 1 && seqFadeState[arg0] == 1) {
 		temp_f0 = (f32)D_80031D74_32974[D_80031D1C_3291C[arg0]];
 		alSeqpSetVol((ALSeqPlayer *)D_8006AB18[arg0],
-			(s16)(s32)((D_80031D3C_3293C[arg0] * temp_f0 + D_80031D44_32944[arg0] * (temp_f0 * D_80031D2C_3292C[arg0]) / D_80031D34_32934[arg0]) * D_80031D64_32964));
+			(s16)(s32)((D_80031D3C_3293C[arg0] * temp_f0 + D_80031D44_32944[arg0] * (temp_f0 * seqFadeFramesLeft[arg0]) / seqFadeFramesTotal[arg0]) * D_80031D64_32964));
 	}
-	D_80031D2C_3292C[arg0] = D_80031D2C_3292C[arg0] - 1.0f;
-	if (D_80031D2C_3292C[arg0] == 0.0f) {
+	seqFadeFramesLeft[arg0] = seqFadeFramesLeft[arg0] - 1.0f;
+	if (seqFadeFramesLeft[arg0] == 0.0f) {
 		if ((f64)D_80031D44_32944[arg0] > 0.0) {
 			StopSeqPlayer(arg0);
 			return;
 		}
-		D_80031D28_32928[arg0] = 0;
+		seqFadeState[arg0] = 0;
 	}
 }
 
@@ -2616,7 +2650,7 @@ void SetMusicVolumeLevel(s16 arg0) {
 
 	D_80031D64_32964 = D_80033CAC_348AC[arg0];
 	for (var_s0 = 0; var_s0 < 2; var_s0++) {
-		if (D_80031CE4_328E4[var_s0] == 1 && D_80031D28_32928[var_s0] == 0) {
+		if (D_80031CE4_328E4[var_s0] == 1 && seqFadeState[var_s0] == 0) {
 			temp_vol = (s16)(s32)((f32)D_80031D74_32974[D_80031D1C_3291C[var_s0]] * D_80031D64_32964);
 			alSeqpSetVol((ALSeqPlayer *)D_8006AB18[var_s0], temp_vol);
 		}
@@ -2627,9 +2661,9 @@ void func_80017224_17E24(void) {
 	s8 i;
 
 	for (i = 0; i < 2; i++) {
-		if (D_80031CD0_328D0[i] != -1 && D_80031CE4_328E4[i] == 0 && func_80012E88_13A88(i) == 0) {
-			func_80012EC4_13AC4(D_80031CD0_328D0[i], i);
-			D_80031CD0_328D0[i] = -1;
+		if (pendingSeq[i] != -1 && D_80031CE4_328E4[i] == 0 && func_80012E88_13A88(i) == 0) {
+			func_80012EC4_13AC4(pendingSeq[i], i);
+			pendingSeq[i] = -1;
 		}
 	}
 }

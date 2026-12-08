@@ -1742,6 +1742,6 @@ s32 guess_displayInventory(void) {
 	}
 	gameplayMode = GAMEPLAY_MODE_NORMAL;
 	BeginDisplayList();
-	func_80013324_13F24();
+	PlayNextOutsideMusic();
 	return sp1C;
 }

@@ -139,7 +139,10 @@ CI8_O_FILES         = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(CI8_FILES)) $(C
 
 MODEL_IMAGES        = $(wildcard $(ASSET_DIR)/models/*/*.png)
 MODEL_IMAGE_O_FILES = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(MODEL_IMAGES)))
-MODEL_PAL_O_FILES   = $(addprefix $(BUILD_DIR)/,$(patsubst %.ci4.png,%.pal.o,$(filter %.ci4.png,$(MODEL_IMAGES))))
+MODEL_PAL_O_FILES   = $(addprefix $(BUILD_DIR)/,$(patsubst %.ci4.png,%.pal.o,$(filter %.ci4.png,$(MODEL_IMAGES))) $(patsubst %.ci8.png,%.pal.o,$(filter %.ci8.png,$(MODEL_IMAGES))))
+# Display lists and vertex arrays that splat writes as C (gfx/bh_gfx and vtx subsegments)
+MODEL_C_FILES       = $(wildcard $(ASSET_DIR)/models/*/*.inc.c)
+MODEL_C_O_FILES     = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(MODEL_C_FILES)))
 
 # All Images
 
@@ -339,6 +342,14 @@ extract: splat tools
 	$(PYTHON) $(SPLAT) $(BASENAME).$(VERSION).yaml
 	$(PYTHON) $(TOOLS_DIR)/fixup_tlut.py $(ASSET_DIR)
 
+# The model and texture segments (intro_models onwards) as one bin each (tools/fast_yaml.py):
+# far fewer files to extract, convert, compile and link. The ROM still matches.
+FAST_YAML = $(BUILD_DIR)/$(BASENAME).$(VERSION).fast.yaml
+extract-fast: splat tools
+	$(PYTHON) $(TOOLS_DIR)/fast_yaml.py $(BASENAME).$(VERSION).yaml $(FAST_YAML)
+	$(PYTHON) $(SPLAT) $(FAST_YAML)
+	$(PYTHON) $(TOOLS_DIR)/fixup_tlut.py $(ASSET_DIR)
+
 decompress: $(ALL_RNC_EXTRACTED)
 
 compress: dirs $(ALL_RNC_COMPRESSED)
@@ -361,7 +372,7 @@ $(UNDEFINED_SYMS_AUTO_LINKED): $(UNDEFINED_SYMS_AUTO) undefined_syms.$(VERSION).
 	@$(PYTHON) $(TOOLS_DIR)/common_symbols.py common_symbols.txt $(LD_SCRIPT)
 	@$(PYTHON) $(TOOLS_DIR)/filter_undefined_syms.py $(UNDEFINED_SYMS_AUTO) $(LD_SCRIPT) $@ undefined_syms.$(VERSION).txt
 
-$(TARGET).elf: $(LD_SCRIPT) $(UNDEFINED_SYMS_AUTO_LINKED) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(RNC_O_FILES)
+$(TARGET).elf: $(LD_SCRIPT) $(UNDEFINED_SYMS_AUTO_LINKED) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(MODEL_C_O_FILES) $(RNC_O_FILES)
 	@$(LD) $(LD_FLAGS) $(LD_FLAGS_EXTRA) -o $@
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
@@ -388,6 +399,13 @@ $(BUILD_DIR)/%.c.o: %.c Makefile
 # use modern gcc or IDO for data
 $(BUILD_DIR)/$(SRC_DIR)/data/%.c.o: $(SRC_DIR)/data/%.c
 	$(call RUN,$(DCC) -c $(DCC_CFLAGS) -o $@ $<)
+	$(PRINT) "[$(GREEN)  data  $(NO_COL)]  $<\n"
+
+# Generated asset data: IDO, then drop its 16-byte padding of .data (the banks pack at 8 bytes)
+$(BUILD_DIR)/$(ASSET_DIR)/%.inc.c.o: $(ASSET_DIR)/%.inc.c
+	@mkdir -p $(@D)
+	$(call RUN,$(CC) -c $(CFLAGS) $(OPT_FLAGS) $(MIPSISET) -o $@ $<)
+	@$(PYTHON) $(TOOLS_DIR)/trim_ido_data.py $@
 	$(PRINT) "[$(GREEN)  data  $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.s.o: %.s
@@ -454,6 +472,11 @@ $(BUILD_DIR)/%.rgba16.png: %.rgba16.png
 	@$(IMG_CONVERT) rgba16 $< $@
 	$(PRINT) "[$(GREEN) rgba16 $(NO_COL)]  $<\n"
 
+$(BUILD_DIR)/%.rgba32.png: %.rgba32.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) rgba32 $< $@
+	$(PRINT) "[$(GREEN) rgba32 $(NO_COL)]  $<\n"
+
 $(BUILD_DIR)/%.i4.png: %.i4.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) i4 $< $@
@@ -463,6 +486,11 @@ $(BUILD_DIR)/%.i8.png: %.i8.png
 	@mkdir -p $$(dirname $@)
 	@$(IMG_CONVERT) i8 $< $@
 	$(PRINT) "[$(GREEN)   i8   $(NO_COL)]  $<\n"
+
+$(BUILD_DIR)/%.ia4.png: %.ia4.png
+	@mkdir -p $$(dirname $@)
+	@$(IMG_CONVERT) ia4 $< $@
+	$(PRINT) "[$(GREEN)  ia4   $(NO_COL)]  $<\n"
 
 $(BUILD_DIR)/%.ia8.png: %.ia8.png
 	@mkdir -p $$(dirname $@)

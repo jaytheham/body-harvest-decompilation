@@ -163,7 +163,7 @@ void func_800F0094_FF044(void) {
 		cullDisabled = 0;
 		D_8004DC60 = 0;
 	}
-	func_80013324_13F24();
+	PlayNextOutsideMusic();
 	{
 		s16 temp_a0;
 		s16 temp_a1;
@@ -585,7 +585,7 @@ s32 func_800F1134_1000E4(void) {
 	s16 effectZ2;
 	EffectColorPalette palette = {{-136, 0x78789696, 0x963C3C3C}};
 
-	func_80013468_14068(0x11);
+	PlayCutsceneMusic(0x11);
 	D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 	D_80159DDF = func_80120634_12F5E4();
 	focusX = alienInstances[D_80157F94].positionX;
@@ -898,7 +898,7 @@ int func_800F1DDC_100D8C(void) {
 	case 0:
 		D_801493E0 = 0;
 		if (D_80157F8E == 0) {
-			func_80013468_14068(0);
+			PlayCutsceneMusic(0);
 		}
 
 		D_80159DE0 = 0;

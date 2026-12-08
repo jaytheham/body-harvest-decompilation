@@ -855,7 +855,7 @@ void func_802D4FBC_2546FC(void) {
 		return;
 	}
 	SetObjective(1);
-	func_80013468_14068(0x10);
+	PlayCutsceneMusic(0x10);
 	func_800EFEB4_FEE64(NULL, 0x14, 0); // play cutscene
 	func_800072CC_7ECC(0x1E);
 	D_801493E0 = 0;
@@ -1057,7 +1057,7 @@ s32 func_802D563C_254D7C(void) {
 	switch (D_80157F8C) {
 	case 0:
 		if (D_80157F8E == 0) {
-			func_80013468_14068(0xF);
+			PlayCutsceneMusic(0xF);
 		}
 		func_800072CC_7ECC(0x26);
 		if (D_80157F8E++ >= 0x29) {
