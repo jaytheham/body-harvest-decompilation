@@ -54,7 +54,8 @@ LD_SCRIPT = bh.ld
 ASSET_DIR = assets
 UNDEFINED_SYMS_AUTO = undefined_syms_auto.txt
 endif
-BIN_DIRS += $(ASSET_DIR)/audio/sequences
+BIN_DIRS += $(ASSET_DIR)/audio \
+			$(ASSET_DIR)/audio/sequences
 SRC_DIR   = src
 
 SRC_DIRS  = $(SRC_DIR) \
