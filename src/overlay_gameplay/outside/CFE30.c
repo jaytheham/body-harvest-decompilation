@@ -6550,7 +6550,8 @@ void func_800D4C10_E3BC0(void) {
 	}
 }
 
-s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
+// US func_800D5424_E43D4 (src: GUESS, high)
+s16 CreateTripleSpinner(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 	u8 *base;
 	s32 pad;
 	s16 sp2E;
@@ -6567,9 +6568,9 @@ s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5)
 		effectUnits[sp2E].unkA = arg1;
 		effectUnits[sp2E].unkC = arg2;
 		base = (u8 *)(s32)effectUnits[sp2E].payload;
-		base[9] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
-		base[10] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
-		base[11] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
+		base[9] = CreateSpinnerTrailEffect(arg0, arg1, arg2, arg3, arg4, arg5);
+		base[10] = CreateSpinnerTrailEffect(arg0, arg1, arg2, arg3, arg4, arg5);
+		base[11] = CreateSpinnerTrailEffect(arg0, arg1, arg2, arg3, arg4, arg5);
 		base = (u8 *)(s32)&effectUnits[sp2C].spinnerState;
 		((SpinnerParentState *)base)->angle = 0;
 		((SpinnerParentState *)base)->color[0] = arg3;
@@ -6579,7 +6580,8 @@ s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5)
 	return sp2E;
 }
 
-void func_800D5588_E4538(s16 arg0) {
+// US func_800D5588_E4538 (src: GUESS, high)
+void KillTripleSpinner(s16 arg0) {
 	if (arg0 != -3) {
 		FreeDoubleEffectUnit(arg0, 0x10, 1);
 	}
@@ -6653,11 +6655,11 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 
 	parentState = &effectUnits[parent].spinnerState;
 	if (selector == 0) {
-		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[0], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
+		AddSpinnerTrailPoint(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[0], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	} else if (selector == 1) {
-		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[1], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
+		AddSpinnerTrailPoint(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[1], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	} else {
-		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[2], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
+		AddSpinnerTrailPoint(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[2], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	}
 
 	if (entry[0]->unk4 == -5) {
@@ -6748,18 +6750,20 @@ void DrawTripleSpinnerEffects(void) {
 	}
 }
 
-u8 func_800D5FD4_E4F84(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
+// US func_800D5FD4_E4F84 (src: GUESS, high)
+u8 CreateSpinnerTrailEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 	u8 slot;
 
 	slot = AllocateDynamicEffect(6);
 	if (slot != 0xFB) {
-		func_800D6084_E5034(slot, arg0, arg1, arg2, arg3, arg4, arg5);
-		func_800D6084_E5034(slot, arg0 + 2, arg1, arg2 + 2, arg3, arg4, arg5);
+		AddSpinnerTrailPoint(slot, arg0, arg1, arg2, arg3, arg4, arg5);
+		AddSpinnerTrailPoint(slot, arg0 + 2, arg1, arg2 + 2, arg3, arg4, arg5);
 	}
 	return slot;
 }
 
-void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_800D6084_E5034 (src: GUESS, high)
+void AddSpinnerTrailPoint(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
 
@@ -6779,7 +6783,8 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 }
 
 // effect type 8
-void func_800D6140_E50F0(u8 arg0) {
+// US func_800D6140_E50F0 (src: GUESS, high)
+void UpdateSpinnerTrailEffect(u8 arg0) {
 	EffectSlot *sfx = &D_80154088[arg0];
 	s16 next = sfx->unk6;
 	Unk80154318Entry *entry;
@@ -6807,7 +6812,8 @@ void func_800D6140_E50F0(u8 arg0) {
 	}
 }
 
-void func_800D6290_E5240(u8 arg0) {
+// US func_800D6290_E5240 (src: GUESS, high)
+void DrawSpinnerTrailEffect(u8 arg0) {
 	s16 index;
 	s16 nextIndex;
 	s16 deltaZ;
@@ -8316,7 +8322,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 6:
-			func_800D6140_E50F0(i);
+			UpdateSpinnerTrailEffect(i);
 			continue;
 
 		case 7:
@@ -9078,7 +9084,7 @@ void DrawZBufferedEffects(void) {
 				func_800D1C24_E0BD4(effect);
 				continue;
 			case 6:
-				func_800D6290_E5240(effect);
+				DrawSpinnerTrailEffect(effect);
 				continue;
 			case 7:
 				func_800D7284_E6234(effect);

@@ -323,7 +323,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		if (entry->bulletType == 0x5C) {
 			entry->unk2C = func_800D49CC_E397C((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if ((entry->bulletType == 0x5E) || (entry->bulletType == 0x6F)) {
-			entry->unk2C = func_800D5424_E43D4((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
+			entry->unk2C = CreateTripleSpinner((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
 		} else if (entry->bulletType == 0x61) {
 			entry->unk2C = func_800D7624_E65D4((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if (entry->bulletType == 0x60) {
@@ -429,7 +429,7 @@ void func_801238DC_13288C(s16 arg0) {
 				break;
 			case 2:
 			case 0x13:
-				func_800D5588_E4538(D_8015EB90[arg0].unk2C);
+				KillTripleSpinner(D_8015EB90[arg0].unk2C);
 				break;
 			case 3:
 			case 0xA:
