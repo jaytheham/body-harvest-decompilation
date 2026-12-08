@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08T01:53:10Z",
-  "commit": "5bf0477a7c6cc31eadfc78e124c2216dced1238c",
+  "generated": "2026-12-08T03:31:31Z",
+  "commit": "3a47ae81478582c5fb0c18b7f239e091c524d51b",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1513744,
         "c_data": 569056,
-        "asset": 4799700,
+        "asset": 7397471,
         "asm_data": 48,
-        "raw": 5700364,
+        "raw": 3102593,
         "other": 0
       },
       "data": 11069168,
-      "defined": 5368756,
-      "defined_pct": 48.5
+      "defined": 7966527,
+      "defined_pct": 71.97
     },
     "segments": [
       {
@@ -1123,7 +1123,7 @@
         "defined": 28160
       },
       {
-        "name": "audio_bank_control",
+        "name": "audio/bank_control",
         "asset": true,
         "bytes": {
           "code": 0,
@@ -1137,18 +1137,18 @@
         "defined": 0
       },
       {
-        "name": "audio_samples",
+        "name": "audio/samples",
         "asset": true,
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 2457408,
           "asm_data": 0,
-          "raw": 2457408,
+          "raw": 0,
           "other": 0
         },
         "data": 2457408,
-        "defined": 0
+        "defined": 2457408
       },
       {
         "name": "audio_sequences",
@@ -1156,13 +1156,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 140363,
           "asm_data": 0,
-          "raw": 280144,
+          "raw": 139781,
           "other": 0
         },
         "data": 280144,
-        "defined": 0
+        "defined": 140363
       }
     ],
     "other_types": []
@@ -1872,16 +1872,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "5bf0477",
+      "commit": "02d43c2",
       "code_reachable": {
         "defined": 1542418,
         "data": 2121744,
         "defined_pct": 72.7
       },
       "whole_rom": {
-        "defined": 5368756,
+        "defined": 7966527,
         "data": 11069168,
-        "defined_pct": 48.5
+        "defined_pct": 71.97
       }
     }
   ]

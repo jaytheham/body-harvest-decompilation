@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08T01:53:21Z",
-  "commit": "5bf0477a7c6cc31eadfc78e124c2216dced1238c",
+  "generated": "2026-12-08T03:31:40Z",
+  "commit": "3a47ae81478582c5fb0c18b7f239e091c524d51b",
   "version": "eu",
   "segments": {
     "code_reachable": {
@@ -20,14 +20,14 @@
       "bytes": {
         "code": 1515728,
         "c_data": 561232,
-        "asset": 1332204,
+        "asset": 3928711,
         "asm_data": 8800,
-        "raw": 9164948,
+        "raw": 6568441,
         "other": 0
       },
       "data": 11067184,
-      "defined": 1893436,
-      "defined_pct": 17.11
+      "defined": 4489943,
+      "defined_pct": 40.57
     },
     "segments": [
       {
@@ -1123,7 +1123,7 @@
         "defined": 28160
       },
       {
-        "name": "audio_bank_control",
+        "name": "audio/bank_control",
         "asset": true,
         "bytes": {
           "code": 0,
@@ -1137,18 +1137,18 @@
         "defined": 0
       },
       {
-        "name": "audio_samples",
+        "name": "audio/samples",
         "asset": true,
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 2457408,
           "asm_data": 0,
-          "raw": 2457408,
+          "raw": 0,
           "other": 0
         },
         "data": 2457408,
-        "defined": 0
+        "defined": 2457408
       },
       {
         "name": "audio_sequences",
@@ -1156,13 +1156,13 @@
         "bytes": {
           "code": 0,
           "c_data": 0,
-          "asset": 0,
+          "asset": 139099,
           "asm_data": 0,
-          "raw": 292592,
+          "raw": 153493,
           "other": 0
         },
         "data": 292592,
-        "defined": 0
+        "defined": 139099
       }
     ],
     "other_types": []
@@ -1732,16 +1732,16 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "5bf0477",
+      "commit": "02d43c2",
       "code_reachable": {
         "defined": 1534594,
         "data": 2122672,
         "defined_pct": 72.3
       },
       "whole_rom": {
-        "defined": 1893436,
+        "defined": 4489943,
         "data": 11067184,
-        "defined_pct": 17.11
+        "defined_pct": 40.57
       }
     }
   ]
