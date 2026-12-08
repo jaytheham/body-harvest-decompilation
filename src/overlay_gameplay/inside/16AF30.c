@@ -946,7 +946,7 @@ void func_800852B8_16D378(u8 arg0) {
 
 // AI - Create a simple effect instance with position and color data
 // US func_8008568C_16D74C (src: GUESS, high)
-void CreateInsideSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+void CreateInsideWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 temp_arg0;
 	s16 effect;
 	Unk84EECEffect *entry;
@@ -1372,7 +1372,7 @@ void func_8008688C_16E94C(void) {
 
 // AI - Update effect slot type 6: manage shrinking/lifetime
 // US func_80086A34_16EAF4 (src: GUESS, high)
-void UpdateInsideSpurtImpacts(void) {
+void UpdateInsideWaterSplashEffects(void) {
 	s16 effect;
 	s16 nextEffect;
 
@@ -1442,7 +1442,7 @@ void UpdateInsideSpurtEffect(u8 arg0) {
 			}
 
 			if (entryTail->unk2 < 2) {
-				CreateInsideSpurtImpact(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
+				CreateInsideWaterSplashEffect(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
 
 				if ((slot->numUints < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
 					FreeAllInsideEffectUnits(slotIdx);
@@ -1500,7 +1500,7 @@ void func_80086D88_16EE48(void) {
 				func_8008688C_16E94C();
 				break;
 			case 6:
-				UpdateInsideSpurtImpacts();
+				UpdateInsideWaterSplashEffects();
 				break;
 			case 7:
 				UpdateInsideSpurtEffect(i);
@@ -1929,7 +1929,7 @@ void func_80088654_170714(void) {
 
 // AI - Render slot type 6 effects: shrinking sprites
 // US func_80088B9C_170C5C (src: GUESS, high)
-void DrawInsideSpurtImpacts(void) {
+void DrawInsideWaterSplashEffects(void) {
 	s16 effect;
 
 	D_800FB6E5 = 0x20;
@@ -2636,7 +2636,7 @@ void func_8008B1A8_173268(void) {
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPPipeSync(displayListCursor++);
 
-	DrawInsideSpurtImpacts();
+	DrawInsideWaterSplashEffects();
 	func_8008A704_1727C4();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {

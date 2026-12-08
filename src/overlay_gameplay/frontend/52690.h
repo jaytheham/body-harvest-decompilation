@@ -40,9 +40,9 @@ u8 CreateFrontendChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 ar
 void SpawnFrontendChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
 void UpdateFrontendChunkTrailEffect(u8 arg0);
 void func_80089764_59C14(u8);
-void CreateFrontendSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
-void UpdateFrontendSpurtImpacts(void);
-void DrawFrontendSpurtImpacts(void);
+void CreateFrontendWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
+void UpdateFrontendWaterSplashEffects(void);
+void DrawFrontendWaterSplashEffects(void);
 void func_8008A094_5A544(u8 arg0);
 u8 CreateFrontendSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8,
 								 u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14);

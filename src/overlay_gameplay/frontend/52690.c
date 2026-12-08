@@ -2356,7 +2356,7 @@ void func_80089764_59C14(u8 arg0) {
 
 // AI - Creates a type-5 particle entry with position, color, size, and alpha
 // US func_800899F0_59EA0 (src: GUESS, high)
-void CreateFrontendSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+void CreateFrontendWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 idx;
 	u8* ptr;
 
@@ -2385,7 +2385,7 @@ void CreateFrontendSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u
 
 // AI - Updates type-5 particles: grows size over time and increments frame counter
 // US func_80089AB4_59F64 (src: GUESS, high)
-void UpdateFrontendSpurtImpacts(void) {
+void UpdateFrontendWaterSplashEffects(void) {
 	s16 idx;
 	u8 *ptr;
 
@@ -2402,7 +2402,7 @@ void UpdateFrontendSpurtImpacts(void) {
 
 // Renders expanding ground particles as colored quads.
 // US func_80089B38_59FE8 (src: GUESS, high)
-void DrawFrontendSpurtImpacts(void) {
+void DrawFrontendWaterSplashEffects(void) {
 	s16 idx;
 	s16 one;
 	Unk800DE840 *entry;
@@ -2667,7 +2667,7 @@ void UpdateFrontendSpurtEffect(u8 arg0) {
 				}
 
 				if ((visual->mode == 0) && (particle->position[1] <= 0)) {
-					CreateFrontendSpurtImpact(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
+					CreateFrontendWaterSplashEffect(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
 					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						FreeAllFrontendEffectUnits(effectId);
 						FreeFrontendEffect(effectId);
@@ -3445,7 +3445,7 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 5:
-				UpdateFrontendSpurtImpacts();
+				UpdateFrontendWaterSplashEffects();
 				break;
 
 			case 6:
@@ -3724,7 +3724,7 @@ void func_8008D98C_5DE3C(void) {
 				break;
 
 			case 5:
-				DrawFrontendSpurtImpacts();
+				DrawFrontendWaterSplashEffects();
 				break;
 
 			case 6:
