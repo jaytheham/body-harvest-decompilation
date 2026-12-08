@@ -1087,7 +1087,7 @@ void func_800F4DB0_103D60(void) {
 						if (alienInstances[walker->alienIdx].typeIndex != 0) {
 							if (alienInstances[walker->alienIdx].flags & 0x600) {
 								FreeActiveObject(walker->alienIdx);
-								func_800DF848_EE7F8(alienInstances[walker->alienIdx].positionX, alienInstances[walker->alienIdx].positionY, alienInstances[walker->alienIdx].positionZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
+								CreateColoredExplosionEffect(alienInstances[walker->alienIdx].positionX, alienInstances[walker->alienIdx].positionY, alienInstances[walker->alienIdx].positionZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
 								func_800F3038_101FE8(i);
 							} else {
 								RemoveAlien(walker->alienIdx);
@@ -2198,7 +2198,7 @@ void func_800F842C_1073DC(s32 arg0) {
 					func_800DF038_EDFE8((s16)(spAC[0] + sp8C.unk0), (s16)(spAC[1] + sp8C.unk2), (s16)(spAC[2] + sp8C.unk4), 0x46, 0, 0);
 				}
 
-				func_800C1ECC_D0E7C((s16)(spAC[0] + sp8C.unk0), (s16)(spAC[1] + sp8C.unk2), (s16)(spAC[2] + sp8C.unk4), nextEntry->unk22, 0);
+				CreateSmokePuffEffect((s16)(spAC[0] + sp8C.unk0), (s16)(spAC[1] + sp8C.unk2), (s16)(spAC[2] + sp8C.unk4), nextEntry->unk22, 0);
 				func_8011E6FC_12D6AC(sp8C.unk0, sp8C.unk4, &sp80);
 				if (sp80 >= sp8C.unk2) {
 					nextEntry->unk23 = 2;

@@ -314,10 +314,10 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_800C1128_D00D8`](../src/overlay_gameplay/outside/CFE30.c#L414) | 3 | `0x0D00D8` | `0x0D0C38` | `func_800C3300_D22B0` |
 | [`func_800C1268_D0218`](../src/overlay_gameplay/outside/CFE30.c#L443) | 1 | `0x0D0218` | `0x0D0D78` | `func_800E82AC_F725C` |
 | [`func_800C1598_D0548`](../src/overlay_gameplay/outside/CFE30.c#L541) | 1 | `0x0D0548` | `0x0D10A8` | `func_800C21F0_D11A0` |
-| [`func_800C18D0_D0880`](../src/overlay_gameplay/outside/CFE30.c#L625) | 1 | `0x0D0880` | `0x0D13E0` | `func_800C1ECC_D0E7C` |
+| [`func_800C18D0_D0880`](../src/overlay_gameplay/outside/CFE30.c#L625) | 1 | `0x0D0880` | `0x0D13E0` | `CreateSmokePuffEffect` |
 | [`func_800C4900_D38B0`](../src/overlay_gameplay/outside/CFE30.c#L1603) | 2 | `0x0D38B0` | `0x0D4410` | `func_802E43FC_32854C` |
 | [`func_800CDD7C_DCD2C`](../src/overlay_gameplay/outside/CFE30.c#L4348) | 3 | `0x0DCD2C` | `0x0DD88C` | `ExecuteBlackAdamDestroysBridgeCutscene` |
-| [`func_800D05A8_DF558`](../src/overlay_gameplay/outside/CFE30.c#L5093) | 1 | `0x0DF558` | `0x0E00B8` | `openCurrentStageGate` |
+| [`CreateLightningWithImpactBubbleEffect`](../src/overlay_gameplay/outside/CFE30.c#L5093) | 1 | `0x0DF558` | `0x0E00B8` | `openCurrentStageGate` |
 | [`func_800D0FE0_DFF90`](../src/overlay_gameplay/outside/CFE30.c#L5283) | 3 | `0x0DFF90` | `0x0E0AF0` | `func_800D9FF8_E8FA8` |
 | [`func_800D19DC_E098C`](../src/overlay_gameplay/outside/CFE30.c#L5449) | 2 | `0x0E098C` | `0x0E14EC` | `func_800DA510_E94C0` |
 | [`func_800D25A4_E1554`](../src/overlay_gameplay/outside/CFE30.c#L5750) | 1 | `0x0E1554` | `0x0E20B4` | `func_802D4DA8_318EF8` |
@@ -329,7 +329,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_800D9A8C_E8A3C`](../src/overlay_gameplay/outside/CFE30.c#L7855) | 3 | `0x0E8A3C` | `0x0E959C` | `func_800D9F60_E8F10` |
 | [`func_800D9AD4_E8A84`](../src/overlay_gameplay/outside/CFE30.c#L7861) | 3 | `0x0E8A84` | `0x0E95E4` | `func_800DA450_E9400` |
 | [`func_800D9C60_E8C10`](../src/overlay_gameplay/outside/CFE30.c#L7910) | 2 | `0x0E8C10` | `0x0E9770` | `func_800DA260_E9210` |
-| [`func_800D9DD8_E8D88`](../src/overlay_gameplay/outside/CFE30.c#L7931) | 2 | `0x0E8D88` | `0x0E98E8` | `func_80129864_138814` |
+| [`CreateResonatorEffect`](../src/overlay_gameplay/outside/CFE30.c#L7931) | 2 | `0x0E8D88` | `0x0E98E8` | `func_80129864_138814` |
 | [`DrawNonZBufferedEffects`](../src/overlay_gameplay/outside/CFE30.c#L8918) | 1 | `0x0EC590` | `0x0ED0F0` | `DrawScene` |
 | [`func_800DDDE4_ECD94`](../src/overlay_gameplay/outside/CFE30.c#L9176) | 3 | `0x0ECD94` | `0x0ED8F4` | `func_800D0FE0_DFF90` |
 | [`func_800DDE1C_ECDCC`](../src/overlay_gameplay/outside/CFE30.c#L9183) | 2 | `0x0ECDCC` | `0x0ED92C` | `func_800AA340_B92F0` |

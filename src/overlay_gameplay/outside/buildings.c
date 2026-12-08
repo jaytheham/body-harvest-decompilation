@@ -1948,7 +1948,7 @@ void func_8011A604_1295B4(void) {
 						inst->unk8 = (((flags | 0x210) ^ flags) << 12) ^ inst->unk8;
 						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
 							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
-							func_800D249C_E144C(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
+							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
 												 inst->zCoord, 0xC8, 0x55, 0x55, (s32) entryId, 0);
 						}
 					}
@@ -2285,7 +2285,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 		return;
 	}
 	// fire/smoke effect on top of building?
-	func_800D249C_E144C(
+	CreateBuildingFireAndSmokeRingEffect(
 		inst->xCoord,
 		inst->yCoord + type->unk14 * 0.4,
 		inst->zCoord,

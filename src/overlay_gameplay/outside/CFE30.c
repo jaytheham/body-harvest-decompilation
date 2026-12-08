@@ -816,7 +816,8 @@ void FreeDoubleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid double effect unit.\n");
 }
 
-void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
+// US (func_800C1ECC_D0E7C)
+void CreateSmokePuffEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	SmokePuffState *puff;
 	s16 sp42;
 	if (arg3 < 0x1E) {
@@ -869,7 +870,7 @@ s32 func_800C21F0_D11A0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
   if (sp27 != 0xFB)
   {
 	D_80154088[sp27].unk1 |= 1;
-	func_800C1ECC_D0E7C(arg0, arg1, arg2, sp27, arg3);
+	CreateSmokePuffEffect(arg0, arg1, arg2, sp27, arg3);
   }
   return sp27;
 }
@@ -1383,7 +1384,7 @@ void func_800C3300_D22B0(u8 arg0) {
 	}
 }
 
-// Create a fire effect; MoveFireEffect takes the returned unit
+// Create a small fire + smoke effect; MoveFireEffect takes the returned unit
 // US func_800C3BD8_D2B88 (src: GUESS, high)
 s16 StartFireEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 slot;
@@ -1652,8 +1653,8 @@ void func_800C4900_D38B0(s16 arg0) {
 	}
 }
 
-// Draws ripples on shield wall when hit?
-void func_800C4938_D38E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
+// US (func_800C4938_D38E8)
+void CreateShieldWallRippleEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	s16 val;
 	s16 idx;
 	s32 mod;
@@ -1828,7 +1829,7 @@ void SpawnSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 }
 
 
-// Spark emitter allocation.
+// Sparks jump outwards from a point, then fade out.
 // US func_800C541C_D43CC (src: GUESS, high)
 // EU func_800C544C_D4F2C
 void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
@@ -1891,7 +1892,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 	}
 }
 
-// Radial spark emitter allocation.
+// Sparks move into a central point, then fade out.
 // US func_800C56A4_D4654 (src: GUESS, high)
 // EU func_800C56D4_D51B4
 void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
@@ -2984,8 +2985,8 @@ void func_800C927C_D822C(u8 arg0) {
 	D_80156EDA_Draw += effect->numUints * 4;
 }
 
-// water surface splash effect generator?
-void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US (func_800C9530_D84E0)
+void CreateWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s32 pad;
 	s16 sp1A;
 	s16 temp_a2;
@@ -3328,7 +3329,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 }
 
 
-// spurt/blood visual effect?
+// spurt/blood droplet visual effect
 // US func_800CA5EC_D959C (src: GUESS, high)
 // EU func_800CA61C_DA0FC
 u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8,
@@ -3448,7 +3449,7 @@ void UpdateSpurtEffect(u8 arg0) {
 				currentBytes = (JetStreamParticleState *)&current->unk8;
 				if (waterLevel >= currentBytes->position[1]) { // if particle reaches current water height
 					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(waterLevel + 3), currentBytes->position[2], 0x32, 1);
-					func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
+					CreateWaterSplashEffect(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
 						rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 					if (effect->numUints < 4 && leaderBytes->intensity == 0) {
 						FreeAllEffectUnits(arg0, 0);
@@ -3469,7 +3470,7 @@ void UpdateSpurtEffect(u8 arg0) {
 					}
 					if ((s16)(func_800B84D0_C7480(currentBytes->position[0], currentBytes->position[2]) >> 8) >= currentBytes->position[1]) {
 						if (rootBytes->bytes[0xC] == 0) {
-							func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
+							CreateWaterSplashEffect(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
 								rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 						}
 						if (effect->numUints < 4 && leaderBytes->intensity == 0) {
@@ -3805,7 +3806,8 @@ void func_800CBD1C_DACCC(s16 arg0) {
 
 }
 
-void func_800CBDE0_DAD90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// US (func_800CBDE0_DAD90)
+void CreateAlienTransporterBeamEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
@@ -4003,7 +4005,8 @@ void func_800CC090_DB040(void) {
 	D_80156EDA += D_80154238 * 4;
 }
 
-s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
+// US (func_800CC7B0_DB760)
+s32 CreateWaterDropletsEffect(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
 	struct { s16 pad; s8 value; } zVelocity;
 	s32 randomSize;
 	s16 unitId;
@@ -4043,7 +4046,7 @@ s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 ar
 void func_800CCAD4_DBA84(s16 arg0, s16 arg1, s16 arg2) {
 	s32 temp_v0;
 
-	temp_v0 = func_800CC7B0_DB760(0xF, 0x14, (func_800038E0_44E0() % 5 + 5) & 0xFF, arg0, (s32)arg1, (s32)arg2);
+	temp_v0 = CreateWaterDropletsEffect(0xF, 0x14, (func_800038E0_44E0() % 5 + 5) & 0xFF, arg0, (s32)arg1, (s32)arg2);
 	if (temp_v0 != -3) {
 		effectUnits[temp_v0].unk12 |= 0x80;
 	}
@@ -4175,7 +4178,7 @@ void func_800CD0B0_DC060(u8 arg0) {
 	}
 }
 
-// Create jet stream effect? - used by Alpha 1 building takeoff/landing, some enemy visual effects
+// Alpha 1 building takeoff/landing steam/smoke jet effect, some enemy visual effects
 // US func_800CD1F8_DC1A8 (src: GUESS, high)
 // EU func_800CD228_DCD08
 u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5) {
@@ -4336,7 +4339,8 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	}
 }
 
-void func_800CDA98_DCA48(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US (func_800CDA98_DCA48)
+void CreateTntBurningWickAndExplosionEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
@@ -4593,7 +4597,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 				if (playedEffect == 0) {
 					playedEffect = 1;
 					if ((func_800038E0_44E0() % 3) == 0) {
-						func_800C9530_D84E0(particle->position.x, particle->position.z, 0x28, 0xBE, 0xC8, 0xFF, 0xAA);
+						CreateWaterSplashEffect(particle->position.x, particle->position.z, 0x28, 0xBE, 0xC8, 0xFF, 0xAA);
 					}
 				}
 
@@ -4610,7 +4614,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 				if (playedEffect == 0) {
 					playedEffect = 1;
 					if (!(func_800038E0_44E0() & 1)) {
-						func_800C9530_D84E0(particle->position.x, particle->position.z, 0x28, 0x96, 0xA0, 0xFF, 0x96);
+						CreateWaterSplashEffect(particle->position.x, particle->position.z, 0x28, 0x96, 0xA0, 0xFF, 0x96);
 					}
 				}
 
@@ -4788,7 +4792,9 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 	}
 }
 
-void func_800CEE00_DDDB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US (func_800CEE00_DDDB0)
+// floating numbers
+void CreateAlienKilledScoreEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 idx;
 	s16 temp;
 	s16 rem;
@@ -4966,7 +4972,8 @@ void func_800CF2E0_DE290(void) {
 	}
 }
 
-void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// US (func_800CF80C_DE7BC)
+void CreateAlienSpawningBeamEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 idx;
 	Unk80154318Entry *entry;
 
@@ -4991,7 +4998,7 @@ void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 			func_801372B4_146264(arg0, arg1, arg2, 4);
 		}
 
-		func_800CBDE0_DAD90(arg3, arg0, arg1, arg2, arg4, arg5, arg6, arg7);
+		CreateAlienTransporterBeamEffect(arg3, arg0, arg1, arg2, arg4, arg5, arg6, arg7);
 	}
 }
 
@@ -5161,7 +5168,8 @@ void func_800CFD84_DED34(void) {
 	}
 }
 
-void func_800D05A8_DF558(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US (func_800D05A8_DF558)
+void CreateLightningWithImpactBubbleEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	func_800D0614_DF5C4(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 1);
 }
 
@@ -5661,7 +5669,7 @@ void DrawLightningEffect(u8 arg0)
 			/* This discarded test reserves an FP register during IDO allocation. */
 			curY = position->unk2 + spread; \
 				if (((f32)position->unk2 * spread < 0.0f) + \
-				    ((f32)position->unk2 * spread > curY2)) {}
+					((f32)position->unk2 * spread > curY2)) {}
 			spread = ((func_800038E0_44E0() % 5) * 4) + 0x14;
 			if ((func_800038E0_44E0() % 11) < 6)
 			{
@@ -5791,7 +5799,8 @@ void DrawLightningEffect(u8 arg0)
 	}
 }
 
-s16 func_800D249C_E144C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u8 arg7) {
+// US (func_800D249C_E144C)
+s16 CreateBuildingFireAndSmokeRingEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u8 arg7) {
 	Unk80154318Entry *child;
 	Unk80154318Entry *entry;
 	s16 sp26;
@@ -6163,7 +6172,8 @@ void func_800D36EC_E269C(void) {
 	}
 }
 
-s16 func_800D3C88_E2C38(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
+// US (func_800D3C88_E2C38)
+s16 CreateColoredLightningWithContactSparkEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
 	s32 dummy;
 	s16 slot;
 
@@ -6352,7 +6362,8 @@ void func_800D45B4_E3564(void) {
 	}
 }
 
-s16 func_800D49CC_E397C(s16 arg0, s16 arg1, s16 arg2) {
+// US (func_800D49CC_E397C)
+s16 CreateLargeGlowingSparkEffect(s16 arg0, s16 arg1, s16 arg2) {
 	s32 padStack;
 	s16 slot;
 	Unk80154318Entry *entry;
@@ -7230,7 +7241,8 @@ void func_800D7284_E6234(u8 effectId) {
 	}
 }
 
-s16 func_800D7624_E65D4(s16 arg0, s16 arg1, s16 arg2) {
+// US (func_800D7624_E65D4)
+s16 CreateSmallEnergyBallEffect(s16 arg0, s16 arg1, s16 arg2) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
@@ -7400,7 +7412,8 @@ void func_800D7870_E6820(void) {
 	} while ((idx != -5) && (idx != -6));
 }
 
-s16 func_800D7EF8_E6EA8(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
+// US (func_800D7EF8_E6EA8)
+s16 CreateJetEngineExhaustEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	s32 dummy;
 	s16 dummy2;
@@ -7462,7 +7475,7 @@ void func_800D80B4_E7064(void) {
 		return;
 	}
 	while (s1 != -5 && s1 != -6) {
-		func_800C1ECC_D0E7C(effectUnits[s1].unk8, effectUnits[s1].unkA, effectUnits[s1].unkC, effectUnits[s1].unk14, 0);
+		CreateSmokePuffEffect(effectUnits[s1].unk8, effectUnits[s1].unkA, effectUnits[s1].unkC, effectUnits[s1].unk14, 0);
 		coordinates = (s16 *)(s32)effectUnits[s1].coordinates;
 		func_80137368_146318(coordinates[0], coordinates[1], coordinates[2], 0xA, s1);
 		s1 = effectUnits[s1].unk4;
@@ -8027,7 +8040,8 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 	}
 }
 
-void func_800D9DD8_E8D88(s16 arg0, s16 arg1, s16 arg2) {
+// US (func_800D9DD8_E8D88)
+void CreateResonatorEffect(s16 arg0, s16 arg1, s16 arg2) {
 	if (CreateGroupEffect(&func_800D9C98_E8C48, 0x10, arg0, arg1, (s32) arg2) != -3) {
 		func_800153D8_15FD8(0x183);
 	}
@@ -9639,7 +9653,8 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 	return -3;
 }
 
-s16 func_800DF848_EE7F8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4) {
+// US (func_800DF848_EE7F8)
+s16 CreateColoredExplosionEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4) {
 	s32 randVal;
 	s16 colorRow;
 	u8 tempColors[4][3];
@@ -9673,7 +9688,7 @@ s32 func_800DF9C8_EE978(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, void *a
 
 void func_800DFA34_EE9E4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4) {
 	D_80153B87 = 1;
-	func_800DF848_EE7F8(arg0, arg1, arg2, arg3, (s32) arg4);
+	CreateColoredExplosionEffect(arg0, arg1, arg2, arg3, (s32) arg4);
 	D_80153B87 = 0;
 }
 
@@ -10020,10 +10035,10 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		func_800DDB60_ECB10(arg0, waterLevel + 0xD, arg2, 0, 0x19);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 4, arg2, 0x32, 1);
 	} else if (arg3 == 4) {
-		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
 		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
 	} else if (arg3 == 5) {
-		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 1, 0x50);
 		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
 	} else if (arg3 == 6) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
@@ -10039,11 +10054,11 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if (arg3 == 0xB) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
-		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
 	} else if (arg3 == 0xC) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
-		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 1, 0x50);
 	} else if (arg3 == 0xD) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
 	} else if (arg3 == 0xE) {
@@ -10058,11 +10073,11 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if (arg3 == 0x12) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
-		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
 	} else if (arg3 == 0x13) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
-		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 1, 0x50);
 	} else if (arg3 == 0x14) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
 	} else if ((arg1 < waterLevel) && (waterLevel < (arg1 + 0xC8))) {
@@ -11471,16 +11486,16 @@ void func_800E6A38_F59E8(void)
 
 		/* These discarded tests preserve IDO's vertex and packet register lifetimes. */
 		if (((u32)vtx1 & 0x20) |
-		    ((angle & 1) + (angle & 2)) |
-		    (((u32)vtx3 & 0x20) + ((u32)vtx3 & 0x40) + ((u32)vtx3 & 0x80) +
-		     ((u32)vtx3 & 0x100) + ((u32)vtx3 & 0x200)) |
-		    (((u32)vtx5 & 0x20) + ((u32)vtx5 & 0x40) + ((u32)vtx5 & 0x80)) |
-		    (((u32)vertexCursor & 2) + ((u32)vertexCursor & 4) + ((u32)vertexCursor & 8)) |
-		    ((baseX & 1) + (baseX & 2) + (baseX & 4)) |
-		    (zOff == 0x0800) | ((zOff & 1) + (zOff & 2) + (zOff & 4))) {}
+			((angle & 1) + (angle & 2)) |
+			(((u32)vtx3 & 0x20) + ((u32)vtx3 & 0x40) + ((u32)vtx3 & 0x80) +
+			 ((u32)vtx3 & 0x100) + ((u32)vtx3 & 0x200)) |
+			(((u32)vtx5 & 0x20) + ((u32)vtx5 & 0x40) + ((u32)vtx5 & 0x80)) |
+			(((u32)vertexCursor & 2) + ((u32)vertexCursor & 4) + ((u32)vertexCursor & 8)) |
+			((baseX & 1) + (baseX & 2) + (baseX & 4)) |
+			(zOff == 0x0800) | ((zOff & 1) + (zOff & 2) + (zOff & 4))) {}
 		vtx0->v.cn[3] = vtx1->v.cn[3] = vtx2->v.cn[3] = vtx3->v.cn[3] = vtx4->v.cn[3] = vtx5->v.cn[3] = 0xFF;
 		if (((displayListCursor != 0) + ((u32)displayListCursor & 8) + ((u32)displayListCursor & 16)) |
-		    (xOff == 0x0800) | (remain & 8)) {}
+			(xOff == 0x0800) | (remain & 8)) {}
 		/* Keep the vertex upload on one source line for IDO's schedule. */
 		packet = displayListCursor++; packet->words.w0 = _SHIFTL(G_VTX, 24, 8) | (6 << 10) | (6 * sizeof(Vtx) - 1); packet->words.w1 = K0_TO_PHYS(vtx0);
 		if ((entry->unk0 & 1) | (entry->unk4 & 2) | (entry->unk8 & 4)) {}
@@ -11581,7 +11596,7 @@ void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2) {
 		return;
 	}
 	if (currentLevel == LEVEL_JAVA) {
-		func_800C9530_D84E0(arg0, arg1, 0xF, 0x96, 0x96, 0xC8, (arg2 / 4) + 0x3C);
+		CreateWaterSplashEffect(arg0, arg1, 0xF, 0x96, 0x96, 0xC8, (arg2 / 4) + 0x3C);
 	}
 }
 
