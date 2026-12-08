@@ -5536,7 +5536,8 @@ void KillLightningEffect(u8 arg0) {
 }
 
 // effect type 7
-void func_800D1A94_E0A44(u8 arg0) {
+// US func_800D1A94_E0A44 (src: GUESS, high)
+void UpdateLightningEffect(u8 arg0) {
 	s32 lastIndex;
 	Vec2_S16 sp40;
 	Vec2_S16 sp3C;
@@ -5581,7 +5582,8 @@ void func_800D1A94_E0A44(u8 arg0) {
 	func_80137368_146318(sp34->position[0], sp34->position[1], sp34->position[2], 7, arg0);
 }
 
-void func_800D1C24_E0BD4(u8 arg0)
+// US func_800D1C24_E0BD4 (src: GUESS, high)
+void DrawLightningEffect(u8 arg0)
 {
 	f32 spread;
 	f32 curZ;
@@ -8321,7 +8323,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 8:
-			func_800D1A94_E0A44(i);
+			UpdateLightningEffect(i);
 			continue;
 
 		case 6:
@@ -9084,7 +9086,7 @@ void DrawZBufferedEffects(void) {
 				func_800CE6E8_DD698(effect);
 				continue;
 			case 8:
-				func_800D1C24_E0BD4(effect);
+				DrawLightningEffect(effect);
 				continue;
 			case 6:
 				DrawSpinnerTrailEffect(effect);
