@@ -167,8 +167,8 @@ u8 D_80065F80[0x800];
 u64 D_80066780;
 u8 D_80066788[0xC00];
 OSThread idleThread; // (US D_80067388) (src: GUESS, high)
-OSThread D_80067538;
-OSThread D_800676E8;
+OSThread graphicsThread; // (US D_80067538) (src: GUESS, high)
+OSThread gameThread; // (US D_800676E8) (src: GUESS, medium)
 OSThread controllerThread; // (US D_80067898) (src: GUESS, high)
 OSThread loadingThread; // (US D_80067A48) (src: GUESS, medium)
 u8 D_80067BF8[0x1B0];
