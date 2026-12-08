@@ -187,7 +187,7 @@ extern s16 D_80053BFE;
 extern s32 D_80053C8C;
 extern s16 D_80059CD0;
 extern u8* D_8005BB20;
-extern s32 D_8005BB24;
+extern Vp *currentViewport; // (US D_8005BB24) (src: GUESS, high)
 extern Gfx *displayListCursor; // (US D_8005BB2C) (src: GUESS, high)
 extern Gfx *D_8005BB30;
 extern Vtx *vertexCursor; // (US D_8005BB34) (src: GUESS, high)
@@ -202,7 +202,7 @@ extern s32 D_80064F74;
 extern s32 D_80065F7C;
 extern s32 D_80066784;
 extern OSMesgQueue D_80067F58;
-extern OSMesgQueue D_80067F70;
+extern OSMesgQueue piDmaMesgQueue;
 extern OSMesgQueue D_80067F88;
 extern OSMesg D_80068038;
 extern s16 D_80068078;

@@ -177,7 +177,7 @@ s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 func_800101F0_10DF0(s32 arg0, s32 arg1, s32 arg2) {
-	return ReadRomData(&D_80067F70, arg0, arg1, arg2);
+	return ReadRomData(&piDmaMesgQueue, arg0, arg1, arg2);
 }
 
 // US func_80010228_10E28 (src: GUESS, high)
@@ -186,8 +186,8 @@ void ReadMio0Header(u32 rom_addr, void *dest_buffer) {
 	OSIoMesg io_msg;
 
 	osWritebackDCacheAll();
-	osPiStartDma(&io_msg, 0, 0, rom_addr, dest_buffer, 0x18, &D_80067F70);
-	osRecvMesg(&D_80067F70, NULL, OS_MESG_BLOCK);
+	osPiStartDma(&io_msg, 0, 0, rom_addr, dest_buffer, 0x18, &piDmaMesgQueue);
+	osRecvMesg(&piDmaMesgQueue, NULL, OS_MESG_BLOCK);
 }
 
 #define MIO0_MAGIC 0x4D494F30

@@ -63,17 +63,16 @@ void StartBlackAdamDestroysBridgeCutscene(void);
 void StartBlackAdamDestroysAirplanesCutscene(void);
 
 extern Unk8014DD50 D_802DDE30_196940[];
-extern u32 D_802DDF18_196A28[];
-extern u32 D_802DE0CC_196BDC[];
-extern u32 D_802DE0F0_196C00[];
+extern Unk8014DD50 D_802DDF18_196A28[];
+extern Unk8014DD50 D_802DE0CC_196BDC[];
 extern u8 D_8004D1B9; // AI - Mission byte (initialized separately from D_8004D1B0)
 extern s16 D_8014D182; // AI - Alias/overlap with random object data
 extern s16 D_80157F76;
 extern s16 greeceTntExplosionA; // (US D_80157F98) (src: GUESS, medium)
 extern s16 greeceTntExplosionB; // (US D_80157F9A) (src: GUESS, medium)
 extern void (*greeceMissionEventTable[])(void); // (US D_802DDBF4_196704) (src: GUESS, high)
-extern Unk8014DD50 *D_802DDC88_196798;
-extern Unk8014DD50 *D_802DDCD0_1967E0;
+extern Unk8014DD50 *D_802DDC88_196798[2];
+extern Unk8014DD50 *D_802DDCD0_1967E0[2];
 extern s32 D_802DDCD8_1967E8;
 extern Unk8014DD50 D_802DDCF8_196808[];
 extern Unk8014DD50 *D_802DDE18_196928;

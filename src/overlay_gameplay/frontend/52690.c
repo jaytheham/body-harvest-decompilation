@@ -42,9 +42,9 @@ u32 D_80094AB8_64F68 = 0;
 u32 D_80094ABC_64F6C = 0;
 
 void func_800821E0_52690(u8 arg0, u8 arg1, u8 arg2) {
-	((Frontend52690Viewport *)D_8005BB24)->unk2 = 0x140;
+	((Frontend52690Viewport *)currentViewport)->unk2 = 0x140;
 
-	gSPViewport(displayListCursor++, OS_PHYSICAL_TO_K0(D_8005BB24));
+	gSPViewport(displayListCursor++, OS_PHYSICAL_TO_K0(currentViewport));
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
 	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311A8));
@@ -355,7 +355,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 				varS4++;
 			}
 
-			{ gfx = displayListCursor++; gfx->words.w0 = _SHIFTL(G_MOVEMEM, 24, 8) | _SHIFTL(G_MV_VIEWPORT, 16, 8) | sizeof(Vp); gfx->words.w1 = (u32)OS_PHYSICAL_TO_K0(D_8005BB24); }
+			{ gfx = displayListCursor++; gfx->words.w0 = _SHIFTL(G_MOVEMEM, 24, 8) | _SHIFTL(G_MV_VIEWPORT, 16, 8) | sizeof(Vp); gfx->words.w1 = (u32)OS_PHYSICAL_TO_K0(currentViewport); }
 			func_8000B044_BC44();
 		} else if ((varS4 == tempS6) && !(currentControllerStates[0].button & (BUTTON_A | BUTTON_START))) {
 			spD0 = 1;

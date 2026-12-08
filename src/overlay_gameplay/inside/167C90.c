@@ -175,8 +175,8 @@ void func_80080190_168250(Vec3f *arg0, Vec3f *arg1, s16 arg2, s16 arg3, f32 arg4
 
 	if (D_800A0964_188A24 != 0) {
 		arg4 = arg0->x;
-		if (((sp74 < arg4) && (func_8007C698_164758(D_800E6A78.realXPosition + 96.0f, D_800E6A78.unk54) != 0)) ||
-			(((arg4 = arg0->x) < sp74) && (func_8007C698_164758(D_800E6A78.realXPosition - 96.0f, D_800E6A78.unk54) != 0))) {
+		if (((sp74 < arg4) && (func_8007C698_164758(D_800E6A78.realXPosition + 96.0f, D_800E6A78.realZPosition) != 0)) ||
+			(((arg4 = arg0->x) < sp74) && (func_8007C698_164758(D_800E6A78.realXPosition - 96.0f, D_800E6A78.realZPosition) != 0))) {
 			if (D_800E7390 == 0) {
 				D_800E7430.x = D_800E73F0.x;
 			} else {
@@ -242,7 +242,7 @@ void CameraFocusOnNpc(void) {
 
 	D_800E659C = (((f32) (u32) D_800E73D8 + D_800E6A78.realXPosition) * (f64)0.5f) - scale;
 	D_800E65A0 = 50.0f;
-	D_800E65A4 = (((f32) (u32) D_800E73DA + D_800E6A78.unk54) * (f64)0.5f) - scale;
+	D_800E65A4 = (((f32) (u32) D_800E73DA + D_800E6A78.realZPosition) * (f64)0.5f) - scale;
 }
 
 // US func_800806F8_1687B8
@@ -252,20 +252,20 @@ void CameraTrackPlayerEnteringExitingRoom(void) {
 	temp_f0 = D_800E6A78.realXPosition - 96.0f;
 	D_8008DDF4_175EB4 = temp_f0 - 96.0f;
 	D_8008DDF8_175EB8 = 75.0f;
-	D_8008DDFC_175EBC = (D_800E6A78.unk54 + 48.0f) - 96.0f;
+	D_8008DDFC_175EBC = (D_800E6A78.realZPosition + 48.0f) - 96.0f;
 	D_800E659C = temp_f0;
 	D_800E65A0 = 50.0f;
-	D_800E65A4 = D_800E6A78.unk54 - 96.0f;
+	D_800E65A4 = D_800E6A78.realZPosition - 96.0f;
 }
 
 // AI - Normal chase-cam: position camera behind the player based on yaw
 void func_80080770_168830(void) {
 	D_800E659C = D_800E6A78.realXPosition - 96.0f;
 	D_800E65A0 = 50.0f;
-	D_800E65A4 = D_800E6A78.unk54 - 96.0f;
+	D_800E65A4 = D_800E6A78.realZPosition - 96.0f;
 	D_8008DDF4_175EB4 = (f32) (((f64) D_800E6A78.realXPosition - (((f64) (f32) coss((u16) (D_800E6A78.direction + 0x2000)) / 32768.0) * 130.0)) - 96.0);
 	D_8008DDF8_175EB8 = 75.0f;
-	D_8008DDFC_175EBC = (f32) (((f64) D_800E6A78.unk54 - (((f64) (f32) sins((u16) (D_800E6A78.direction + 0x2000)) / 32768.0) * 130.0)) - 96.0);
+	D_8008DDFC_175EBC = (f32) (((f64) D_800E6A78.realZPosition - (((f64) (f32) sins((u16) (D_800E6A78.direction + 0x2000)) / 32768.0) * 130.0)) - 96.0);
 }
 
 // AI - Set view mode to talking-to-NPC
@@ -284,7 +284,7 @@ void InitInsideCamera(void) {
 	D_800E73E4 = func_80003680_4280(D_800A0980_188A40 / D_800E73E8);
 	D_800E73F0.x = D_800E6A78.realXPosition - 96.0f;
 	D_800E73F0.y = 40.0f;
-	D_800E73F0.z = D_800E6A78.unk54 - 96.0f;
+	D_800E73F0.z = D_800E6A78.realZPosition - 96.0f;
 	osSyncPrintf("PlayerInside.RealXpos=%f\n", &D_800E73F0, (f64) D_800E6A78.realXPosition);
 	D_800E7400.x = 0.0f;
 	D_800E7400.y = 0.0f;
@@ -320,7 +320,7 @@ void CameraTrackPlayer(void) {
 		D_800E73F0.x = D_800E6A78.realXPosition - 96.0f;
 	}
 
-	D_800E73F0.z = D_800E6A78.unk54 - 96.0f;
+	D_800E73F0.z = D_800E6A78.realZPosition - 96.0f;
 	D_800E73F0.y = 40.0f;
 	temp_f14 = D_800E73F0.x - D_800E7410.x;
 	temp_f0 = D_800E73F0.y - D_800E7410.y;
@@ -481,8 +481,8 @@ void func_80080FD8_169098(void) {
 			sp70 = (f32) ((f64) D_800E7410.z - (f64) (f32) coss(angle) / 32768.0);
 			origin.x = D_800E6A78.realXPosition;
 			delta.x = (sp68 + 96.0f) - D_800E6A78.realXPosition;
-			origin.z = D_800E6A78.unk54;
-			delta.z = (sp70 + 96.0f) - D_800E6A78.unk54;
+			origin.z = D_800E6A78.realZPosition;
+			delta.z = (sp70 + 96.0f) - D_800E6A78.realZPosition;
 			func_8007B65C_16371C(&origin, &delta, 10.0f, &collision);
 			if (collision.unk1C == 0) {
 				D_800E7410.x = sp68;
@@ -568,7 +568,7 @@ s32 func_800813B4_169474(s16 arg0, s16 arg1, f32 arg2) {
 	temp_v0 = func_800811DC_16929C(arg1, var_s0);
 
 	temp_x = (s16)(D_800E6A78.realXPosition / 96.0f);
-	temp_y = (s16)(D_800E6A78.unk54 / 96.0f);
+	temp_y = (s16)(D_800E6A78.realZPosition / 96.0f);
 
 	sp58 = 1;
 	count = 0;
@@ -884,7 +884,7 @@ void PrintInsideDebugMap(void) {
 
 	mapRows = (u8 (*)[0xC8]) sp58;
 	playerX = (s16) (D_800E6A78.realXPosition / 96.0f);
-	playerY = (s16) (D_800E6A78.unk54 / 96.0f);
+	playerY = (s16) (D_800E6A78.realZPosition / 96.0f);
 	mapRows[playerY][playerX] = 0x50;
 	markerYaw = 0x4000 - D_800E6A78.direction;
 
@@ -988,9 +988,9 @@ void CameraAvoidWalls(void) {
 	}
 
 	sp5C.x = D_800E6A78.realXPosition;
-	sp5C.z = D_800E6A78.unk54;
+	sp5C.z = D_800E6A78.realZPosition;
 	sp50.x = (D_800E7410.x + 96.0f) - D_800E6A78.realXPosition;
-	sp50.z = (D_800E7410.z + 96.0f) - D_800E6A78.unk54;
+	sp50.z = (D_800E7410.z + 96.0f) - D_800E6A78.realZPosition;
 	func_8007B65C_16371C(&sp5C, &sp50, 10.0f, &sp2C);
 
 	if (sp2C.unk1C != 0) {

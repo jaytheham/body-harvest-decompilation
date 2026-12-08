@@ -184,7 +184,7 @@ void func_80004C8C_588C(void) {
 }
 
 void func_80004CC8_58C8(void) {
-	gSPViewport(displayListCursor++, OS_PHYSICAL_TO_K0(D_8005BB24));
+	gSPViewport(displayListCursor++, OS_PHYSICAL_TO_K0(currentViewport));
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
 }

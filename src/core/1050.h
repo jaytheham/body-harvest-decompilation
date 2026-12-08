@@ -135,10 +135,6 @@ extern u8 D_800431C8;
 extern u8 D_80043243;
 extern s32 D_800476C8_words[16]; // Word view of the same matrix scratch buffer.
 extern s32 D_800476F0; // Scratch matrix entry at byte offset 0x28.
-extern s16 D_8004815C;
-extern s16 D_8004815E;
-extern s16 D_80048160;
-extern s16 D_80048162;
 extern s32 __osActiveQueue2;
 /* Scalar reads preserve the original IDO access and register-allocation patterns. */
 

@@ -802,11 +802,11 @@ void guess_prepareToSaveGame(s32 arg0) {
 	osSyncPrintf("current objective:%d\n", (s32)currentObjective);
 	saveFileBuffer[offset++] = gameInfoFlags;
 	osSyncPrintf("game info:%d\n", (s32)gameInfoFlags);
-	saveFileBuffer[offset++] = D_8004815C;
-	saveFileBuffer[offset++] = D_80048160;
-	saveFileBuffer[offset++] = D_80048162;
-	saveFileBuffer[offset] = D_8004815E;
-	osSyncPrintf("alpha tank ammos: %d,%d,%d,%d\n", D_8004815C, D_80048160, D_80048162, D_8004815E);
+	saveFileBuffer[offset++] = aAmmunition[14];
+	saveFileBuffer[offset++] = aAmmunition[16];
+	saveFileBuffer[offset++] = aAmmunition[17];
+	saveFileBuffer[offset] = aAmmunition[15];
+	osSyncPrintf("alpha tank ammos: %d,%d,%d,%d\n", aAmmunition[14], aAmmunition[16], aAmmunition[17], aAmmunition[15]);
 	osSyncPrintf("}\n");
 	func_800015B4_21B4(stride + 0x4F, 0x76);
 	osSyncPrintf("------------------------------\n");

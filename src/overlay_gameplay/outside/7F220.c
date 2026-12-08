@@ -761,7 +761,7 @@ void DrawScene(void)
 		return;
 	}
 
-	gSPViewport(displayListCursor++, K0_TO_PHYS(D_8005BB24));
+	gSPViewport(displayListCursor++, K0_TO_PHYS(currentViewport));
 	guPerspective((void *)(D_8005BB20 + 0x140), &D_801493D6, (f32)D_80149404, 1.3333334f, 10.0f, 10000.0f, 1.0f);
 	gSPPerspNormalize(displayListCursor++, D_801493D6);
 	gSPDisplayList(displayListCursor++, D_800311D0);

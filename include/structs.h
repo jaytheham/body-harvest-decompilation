@@ -1039,8 +1039,8 @@ typedef struct {
 	union {
 		struct {
 			/* 0x4C */ f32 realXPosition; // X position as float (US unk4C) (src: EXE, high)
-			/* 0x50 */ f32 unk50; // Y position as float
-			/* 0x54 */ f32 unk54; // Z position as float
+			/* 0x50 */ f32 realYPosition; // Y position as float (US unk50)
+			/* 0x54 */ f32 realZPosition; // Z position as float (US unk54)
 		};
 		/* 0x4C */ f32 worldPosition[3];
 	};

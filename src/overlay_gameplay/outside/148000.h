@@ -30,7 +30,6 @@ void UpdateWeaponSelection(void);
 s32 func_8013B8C8_14A878(void);
 
 extern u8 D_100ADF0[];
-extern s16 D_80048156;
 extern s16 D_80140D40_14FCF0[];
 extern u8 D_80140D68_14FD18[][3];
 extern u8 D_80140D74_14FD24[][3];

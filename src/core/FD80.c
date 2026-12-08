@@ -50,10 +50,10 @@ void BootGame(s32 arg0) {
 	D_80068078 = 0;
 	bzero(&audioCmdBuffers, 0x803FFFFF - (s32)(&audioCmdBuffers));
 	osInitialize();
-	D_80067388.next = NULL;
-	D_80067388.queue = NULL;
-	osCreateThread(&D_80067388, 1, func_8000EFB8_FBB8, NULL, &D_8005C760, 0xA);
-	osStartThread(&D_80067388);
+	idleThread.next = NULL;
+	idleThread.queue = NULL;
+	osCreateThread(&idleThread, 1, func_8000EFB8_FBB8, NULL, &D_8005C760, 0xA);
+	osStartThread(&idleThread);
 }
 
 void func_8000EF98_FB98(void) {
@@ -94,7 +94,7 @@ void func_8000EFB8_FBB8(void *arg0) {
 	D_80067898.queue = NULL;
 	osCreateThread(&D_80067898, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
 	CreateMessageQueues();
-	osCreatePiManager(0x96, &D_80068060, D_80068040, 8);
+	osCreatePiManager(0x96, &piManagerCommandQueue, piManagerCommandBuffer, 8);
 	func_800047D0_53D0(9, 5);
 	osStartThread(&D_80067538);
 	osStartThread(&D_80067898);
@@ -106,35 +106,35 @@ void func_8000EFB8_FBB8(void *arg0) {
 // US func_8000F190_FD90 (src: GUESS, medium)
 // EU func_8000F1C0_FDC0
 void StartLoadingThread(void (*arg0)(void *)) {
-	D_80067A48.next = NULL;
-	D_80067A48.queue = NULL;
-	osCreateThread(&D_80067A48, 8, arg0, NULL, &D_80067388, 3);
-	osStartThread(&D_80067A48);
+	loadingThread.next = NULL;
+	loadingThread.queue = NULL;
+	osCreateThread(&loadingThread, 8, arg0, NULL, &idleThread, 3);
+	osStartThread(&loadingThread);
 }
 
 // US func_8000F1E8_FDE8 (src: GUESS, medium)
 // EU func_8000F218_FE18
 void StopLoadingThread(void) {
-	osStopThread(&D_80067A48);
-	osDestroyThread(&D_80067A48);
+	osStopThread(&loadingThread);
+	osDestroyThread(&loadingThread);
 }
 
 // US func_8000F218_FE18 (src: GUESS, high)
 // EU func_8000F248_FE48
 void CreateMessageQueues(void) {
 	osCreateMesgQueue(&D_80067F58, D_8006A7E0, 0x32);
-	osCreateMesgQueue(&D_80067F70, D_80067FF0, 0x10);
+	osCreateMesgQueue(&piDmaMesgQueue, piDmaMesgBuffer, 0x10);
 	osCreateMesgQueue(&D_80067F88, &D_80068030, 1);
-	osCreateMesgQueue(&D_80067FA0, &D_80067FE8, 1);
-	osSetEventMesg(4, &D_80067FA0, D_80068038);
-	osCreateMesgQueue(&D_80067FB8, &D_80067FEC, 1);
-	osViSetEvent(&D_80067FB8, D_80068038, 1);
+	osCreateMesgQueue(&spEventMesgQueue, &spEventMesgBuffer, 1);
+	osSetEventMesg(4, &spEventMesgQueue, D_80068038);
+	osCreateMesgQueue(&viRetraceMesgQueue, &viRetraceMesgBuffer, 1);
+	osViSetEvent(&viRetraceMesgQueue, D_80068038, 1);
 	osCreateMesgQueue(&D_8006A8D0, &D_8006A8C8, 1);
 	osCreateMesgQueue(&D_8006A8B0, &D_8006A8A8, 1);
 	osCreateMesgQueue(&D_8006A8F0, &D_8006A8E8, 1);
 	osCreateMesgQueue(&D_8006A908, D_8006A920, 8);
 	osCreateMesgQueue(&D_80067FD0, &D_80068034, 1);
-	osCreateMesgQueue(&D_80068060, D_80068040, 8);
+	osCreateMesgQueue(&piManagerCommandQueue, piManagerCommandBuffer, 8);
 }
 
 void func_8000F368_FF68(void) {
@@ -147,11 +147,11 @@ void func_8000F368_FF68(void) {
 	vertexCursor = (Vtx *)(D_8005BB20 + 0xF500);
 	matrixCursor = (s32)(D_8005BB20 + 0x1E280);
 
-	D_8005BB24 = (s32)&D_80031B60_32760[D_80031B84_32784];
-	((Vp *)D_8005BB24)->vp.vscale[0] = displayWidth * 2;
-	((Vp *)D_8005BB24)->vp.vscale[1] = (s16)(screenHeight * 2);
-	((Vp *)D_8005BB24)->vp.vtrans[0] = (s16)(displayWidth * 2);
-	((Vp *)D_8005BB24)->vp.vtrans[1] = (s16)(screenHeight * 2);
+	currentViewport = &D_80031B60_32760[D_80031B84_32784];
+	currentViewport->vp.vscale[0] = displayWidth * 2;
+	currentViewport->vp.vscale[1] = (s16)(screenHeight * 2);
+	currentViewport->vp.vtrans[0] = (s16)(displayWidth * 2);
+	currentViewport->vp.vtrans[1] = (s16)(screenHeight * 2);
 }
 
 void func_8000F478_10078(BhGfxTask *arg0) {

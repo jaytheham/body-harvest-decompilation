@@ -2282,7 +2282,7 @@ void func_802D9038_258778(u8 arg0) {
 			alienInstances[idx].animCounter = 0;
 			alienInstances[idx].unk4B = 0;
 			alienInstances[idx].unk2C = 0x50;
-			func_80087C50_96C00(arg0);
+			ResetAlienWaitCounter(arg0);
 
 			alienInstances[idx].animCounter = 0;
 			alienInstances[idx].flags |= ALIEN_FLAG_UNKD;
@@ -4060,7 +4060,7 @@ void func_802DE5E8_25DD28(u8 arg0) {
 	func_80137468_146418(soundId, 0x28);
 }
 
-void func_802DE990_25E0D0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, Unk8014DD50 *arg4) {
+void func_802DE990_25E0D0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, Unk8014DD50 **arg4) {
 	s32 sp64;
 	s32 sp60;
 	s32 sp5C;
@@ -4120,12 +4120,12 @@ void func_802DE990_25E0D0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, Unk8014DD50 *ar
 
 void func_802DEC0C_25E34C(u8 arg0) {
 	func_800A93A4_B8354(arg0, (s16)(s32)(-124.0f * D_802DF3A4_25EAE4), (s16)(s32)(18.0f * D_802DF3A4_25EAE4), (s16)(s32)(21.0f * D_802DF3A4_25EAE4));
-	func_802DE990_25E0D0(arg0, -0x80, 0, 0, (Unk8014DD50 *)&D_802E0B44_260284);
+	func_802DE990_25E0D0(arg0, -0x80, 0, 0, D_802E0B44_260284);
 }
 
 void func_802DECAC_25E3EC(u8 arg0) {
 	func_800A93A4_B8354(arg0, (s16)(s32)(124.0f * D_802DF3A4_25EAE4), (s16)(s32)(18.0f * D_802DF3A4_25EAE4), (s16)(s32)(21.0f * D_802DF3A4_25EAE4));
-	func_802DE990_25E0D0(arg0, 0x80, 0, 0, (Unk8014DD50 *)&D_802E0CD0_260410);
+	func_802DE990_25E0D0(arg0, 0x80, 0, 0, D_802E0CD0_260410);
 }
 
 void func_802DED4C_25E48C(u8 arg0) {

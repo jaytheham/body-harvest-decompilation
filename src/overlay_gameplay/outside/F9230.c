@@ -589,11 +589,11 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 				if ((f32)absDelta < temp) {
 					finalZ = pathZ;
 				} else {
-					finalZ = arg0->unk54 + zStep;
+					finalZ = arg0->realZPosition + zStep;
 				}
 			} else {
 				finalX = arg0->realXPosition + xStep;
-				finalZ = arg0->unk54 + zStep;
+				finalZ = arg0->realZPosition + zStep;
 			}
 		}
 		func_800FB44C_10A3FC(arg0, finalX);
@@ -1265,7 +1265,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 					}
 				}
 				if (D_80157600.unk40C == 0x10) {
-					func_800DEA08_ED9B8((s16)(s32)arg0->realXPosition, (s16)(s32)arg0->unk50, (s16)(s32)arg0->unk54, 0xA, 2, 1, 0x1E, 0xC1, 0xB4, 0x96,
+					func_800DEA08_ED9B8((s16)(s32)arg0->realXPosition, (s16)(s32)arg0->realYPosition, (s16)(s32)arg0->realZPosition, 0xA, 2, 1, 0x1E, 0xC1, 0xB4, 0x96,
 										0x64);
 				}
 
