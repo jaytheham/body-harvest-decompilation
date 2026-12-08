@@ -4499,7 +4499,8 @@ u8 CreateWaterJetEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 	return sp1F;
 }
 
-s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+// US func_800CE100_DD0B0 (src: GUESS, high)
+s32 AddWaterJetParticle(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 temp_v0;
 	Unk80154318Entry *temp_v1;
 
@@ -4520,7 +4521,8 @@ s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 }
 
 // effect type 6
-void func_800CE1C0_DD170(u8 groupIndex) {
+// US func_800CE1C0_DD170 (src: GUESS, high)
+void UpdateWaterJetEffect(u8 groupIndex) {
 	s16 buildingIndex;
 	s16 value;
 	s16 index;
@@ -8319,7 +8321,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 9:
-			func_800CE1C0_DD170(i);
+			UpdateWaterJetEffect(i);
 			continue;
 
 		case 8:

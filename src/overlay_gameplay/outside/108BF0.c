@@ -4009,7 +4009,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 						((f32)coss(angle) / 32768.0) * 60.0, 30, ((f32)sins(angle) / 32768.0) * 60.0);
 					D_801409F4_14F9A4[0] = 1;
 				} else {
-					if (func_800CE100_DD0B0(D_8015927C, worldX, worldY, worldZ,
+					if (AddWaterJetParticle(D_8015927C, worldX, worldY, worldZ,
 						((f32)coss(angle) / 32768.0) * 60.0, 30, ((f32)sins(angle) / 32768.0) * 60.0) == -13) D_801409F4_14F9A4[0] = 0;
 				}
 				continue;

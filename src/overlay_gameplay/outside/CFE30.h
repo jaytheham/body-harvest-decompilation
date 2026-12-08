@@ -161,7 +161,7 @@ void UpdateSparksEffect(u8 arg0);
 void UpdateSmokeTrailEffect(u8 arg0);
 void UpdateChunkTrailEffect(u8 arg0);
 void func_800CD42C_DC3DC(u8 arg0);
-void func_800CE1C0_DD170(u8 arg0);
+void UpdateWaterJetEffect(u8 arg0);
 void UpdateLightningEffect(u8 arg0);
 void func_800C3E2C_D2DDC(void);
 void func_800C4AA0_D3A50(void);
@@ -243,7 +243,7 @@ void func_800C6D80_D5D30(void);
 void func_800D10D0_E0080(void);
 void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4);
 u8 CreateWaterJetEffect(s16, s16, s16, s16, s16, s16);
-s32 func_800CE100_DD0B0(u8, s16, s16, s16, s16, s16, s16);
+s32 AddWaterJetParticle(u8, s16, s16, s16, s16, s16, s16);
 
 extern u8 D_100ACF0[];
 extern u8 D_100AD70[];
