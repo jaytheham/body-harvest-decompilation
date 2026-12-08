@@ -2854,7 +2854,8 @@ void func_8008AEC8_5B378(u8 arg0) {
 }
 
 // AI - Allocates a type-7 particle entry with position, color, and size
-u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u8 arg6) {
+// US func_8008B08C_5B53C (src: GUESS, high)
+u8 CreateFrontendJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u8 arg6) {
 	s16 idx;
 	s32 new_var;
 	u8 allocId;
@@ -2878,7 +2879,8 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u
 }
 
 // AI - Sets the 3D position of a type-7 particle
-void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_8008B148_5B5F8 (src: GUESS, high)
+void UpdateFrontendJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 idx = D_800DE130[arg3].unk6;
 	linkedEffectPool[idx].unk8 = arg0;
 	linkedEffectPool[idx].unkA = arg1;
@@ -2886,7 +2888,8 @@ void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // AI - Controls type-7 particle lifecycle: stop updates or free entirely
-void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
+// US func_8008B19C_5B64C (src: GUESS, high)
+void StopFrontendJetStreamEffect(u8 arg0, u8 arg1) {
 	EffectSlot *entry;
 
 	if (arg0 < 0x96) {
@@ -4412,11 +4415,11 @@ void func_8008FE98_60348(u8 arg0) {
 
 	switch (D_800AA998[arg0].type) {
 		case 0:
-			D_800AA998[arg0].unk1 = func_8008B08C_5B53C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
+			D_800AA998[arg0].unk1 = CreateFrontendJetStreamEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
 			break;
 
 		case 1:
-			func_8008B19C_5B64C(D_800AA998[D_800AA998[arg0].unk8].unk1, D_800AA998[arg0].unkA);
+			StopFrontendJetStreamEffect(D_800AA998[D_800AA998[arg0].unk8].unk1, D_800AA998[arg0].unkA);
 			break;
 
 		case 2:

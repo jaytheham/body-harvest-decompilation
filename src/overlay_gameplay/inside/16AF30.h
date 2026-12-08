@@ -36,7 +36,7 @@ void func_80088DFC_170EBC(u8 arg0);
 void func_80089148_171208(f32 *arg0, u8 *arg1, u16 arg2, u8 arg3);
 void func_80089408_1714C8(u8 arg0);
 u8 CreateInsideJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6);
-void func_80089794_171854(u8 arg0);
+void StopInsideJetStreamEffect(u8 arg0);
 void func_80089834_1718F4(u8 arg0);
 void func_80089BCC_171C8C(u8 arg0);
 void func_80089E54_171F14(void);

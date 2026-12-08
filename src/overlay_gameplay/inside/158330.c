@@ -8775,7 +8775,7 @@ void func_80077A5C_15FB1C(s32 arg0, s32 arg1) {
 		break;
 	case 7:
 	case 8:
-		func_80089794_171854(D_800E66A8[arg0].handleBytes[1]);
+		StopInsideJetStreamEffect(D_800E66A8[arg0].handleBytes[1]);
 		break;
 	case 4:
 	case 5:

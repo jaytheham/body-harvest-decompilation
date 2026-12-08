@@ -49,8 +49,8 @@ u8 CreateFrontendSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 
 void UpdateFrontendSpurtEffect(u8 arg0);
 void func_8008A928_5ADD8(u8);
 void func_8008AEC8_5B378(u8 arg0);
-u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6);
-void func_8008B19C_5B64C(u8 arg0, u8 arg1);
+u8 CreateFrontendJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6);
+void StopFrontendJetStreamEffect(u8 arg0, u8 arg1);
 void func_8008B264_5B714(u8 arg0);
 void func_8008B534_5B9E4(u8);
 u8 CreateFrontendLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);

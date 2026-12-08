@@ -2142,7 +2142,8 @@ u8 CreateInsideJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s
 }
 
 // AI - Update an effect's position data
-void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_8008972C_1717EC (src: GUESS, high)
+void UpdateInsideJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 temp_v0;
 	s8 *temp_v1;
 
@@ -2154,7 +2155,8 @@ void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // AI - Handle cleanup for slot type 8 effects
-void func_80089794_171854(u8 arg0) {
+// US func_80089794_171854 (src: GUESS, high)
+void StopInsideJetStreamEffect(u8 arg0) {
 	if ((arg0 < 0xF) && (D_800FB6F8[arg0].type == 8)) {
 		if ((s32)D_800FB6F8[arg0].numUints < 2) {
 			FreeAllInsideEffectUnits(arg0);
