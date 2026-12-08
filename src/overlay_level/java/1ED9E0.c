@@ -41,7 +41,7 @@ void (*javaMissionFuncTable[])(void) = {
 	func_802D5A78_1EE788,
 	EndJavaEvacuation,
 	func_802D5DDC_stub,
-	func_802D5DE4_1EEAF4,
+	ReleaseJavaVehicle79FromPath,
 	func_80076820_857D0,
 	func_802D60DC_1EEDEC,
 	func_802D6840_1EF550,
@@ -729,7 +729,8 @@ void func_802D5BF8_1EE908(void) {
 static void func_802D5DDC_stub(void) {
 }
 
-void func_802D5DE4_1EEAF4(void) {
+// US func_802D5DE4_1EEAF4 (src: GUESS, high)
+void ReleaseJavaVehicle79FromPath(void) {
 	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }
 
