@@ -616,10 +616,10 @@ void DrawStatusBars(void)
 					lengthValue = (f32) (((f64) ((f32) selectedAlien->hitPoints)) / 100.0);
 				}
 
-				barWidth = (s16) ((((f64) alienTypes[selectedAlien->typeIndex].unk3A) / 100.0) * 50.0);
+				barWidth = (s16) ((((f64) alienTypes[selectedAlien->typeIndex].healthMeterSize) / 100.0) * 50.0);
 				ClampStatusBarWidth(&barWidth, &lengthValue, 0xB4);
 
-				healthFraction = ((f32) selectedAlien->hitPoints) / ((f32) alienTypes[selectedAlien->typeIndex].unk3A);
+				healthFraction = ((f32) selectedAlien->hitPoints) / ((f32) alienTypes[selectedAlien->typeIndex].healthMeterSize);
 				texture = &D_8025EC40;
 				flashTimer = D_8014ED44;
 				entityId = (s32) selectedAlien;
@@ -2308,7 +2308,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 
 		dx = D_80052B2C->unk0 - arg0->positionX;
 		dz = D_80052B2C->unk8 - arg0->positionZ;
-		distance = sqrtf(func_800047FC_53FC(D_80052B2C->unk4 - arg0->positionY) + (dx * dx) + (dz * dz));
+		distance = sqrtf(SquareS16(D_80052B2C->unk4 - arg0->positionY) + (dx * dx) + (dz * dz));
 		value = D_8013D774_14C724;
 		distance = ((distance - value) / 2) + value;
 		D_8013D774_14C724 = distance;

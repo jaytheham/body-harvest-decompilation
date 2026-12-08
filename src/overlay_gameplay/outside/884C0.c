@@ -376,7 +376,7 @@ s32 func_8007956C_8851C(u8 arg0)
 	alienInstances[slotIndex] = D_8013C1EC_14B19C;
 	alienInstances[slotIndex].typeIndex = arg0;
 	typeFlags = alienTypes[arg0].flags;
-	alienInstances[slotIndex].hitPoints = alienTypes[arg0].unk3A;
+	alienInstances[slotIndex].hitPoints = alienTypes[arg0].healthMeterSize;
 	if (typeFlags & 0x400)
 	{
 		alienInstances[slotIndex].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
@@ -480,8 +480,8 @@ void RemoveAlien(s32 arg0)
 			waveIndex = alien->waveIndex;
 			if (waveIndex != 0xFF)
 			{
-				alienWaves[waveIndex].unk10--;
-				if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS))
+				alienWaves[waveIndex].aliveAlienCount--;
+				if ((alienWaves[waveIndex].aliveAlienCount == 0) && (D_80052ACA != GAME_PHASE_BOSS))
 				{
 					SetWaveFailed(waveIndex);
 				}
@@ -2168,22 +2168,22 @@ s32 func_8007E608_8D5B8(AlienInstance *arg0, EntityInstance *arg1) {
 	vehicleState = -2;
 	state = arg1->unkD;
 	if (vehicleState == (state ^ 0)) {
-		type1 = (EntityType *)&vehicleTypes[arg1->unk1A];
+		type1 = (EntityType *)&vehicleTypes[arg1->typeIndex];
 	} else {
-		type1 = (EntityType *)&alienTypes[arg1->unk1A];
+		type1 = (EntityType *)&alienTypes[arg1->typeIndex];
 	}
 	saved0 = type0->unk8;
 	saved1 = type1->unk8;
 	if (vehicleState != state) {
 		state = currentLevel;
 		if (state == 1) {
-			if (((arg0->typeIndex != 0xD) || (arg1->unk1A == 9)) && (new_var = arg1->unk1A == 0xD) && (arg0->typeIndex != 9)) {
+			if (((arg0->typeIndex != 0xD) || (arg1->typeIndex == 9)) && (new_var = arg1->typeIndex == 0xD) && (arg0->typeIndex != 9)) {
 			}
 		} else if (state == 2) {
 			if (arg0->typeIndex != 0xD) {
 				saved0 = (u64)saved0;
 			}
-			if (arg1->unk1A != 0xD) {
+			if (arg1->typeIndex != 0xD) {
 				saved1 = (u64)saved1;
 			}
 		}
@@ -5860,7 +5860,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 		D_80157E74 = (arg2 - arg0->unk6) + 0x2000;
 		scratch = arg0->typeIndex;
 	}
-	flagsOrDivisor = alienTypes[scratch].unk3A;
+	flagsOrDivisor = alienTypes[scratch].healthMeterSize;
 	originalType = &alienTypes[originalTypeIndex];
 	originalType = (&originalType)[0];
 	if (!(originalType->flags & 0x4000) || (arg0->flags & ALIEN_FLAG_FALL)) {
@@ -5929,7 +5929,7 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 		if (((currentLevel == LEVEL_GREECE) && (savedTypeIndex == 9)) || ((currentLevel == LEVEL_JAVA) && (savedTypeIndex == 0x26))) {
 			arg0->flags |= ALIEN_FLAG_UNKF;
 		}
-		if (((savedTypeIndex == 0xE) || ((savedTypeIndex | 0) == 0xD) || (savedTypeIndex == 4)) && ((s32)originalType->unk3A < arg1)) {
+		if (((savedTypeIndex == 0xE) || ((savedTypeIndex | 0) == 0xD) || (savedTypeIndex == 4)) && ((s32)originalType->healthMeterSize < arg1)) {
 			arg0->collisionFlags |= 0x20;
 		}
 		func_80088760_97710(arg0);
@@ -5958,8 +5958,8 @@ void func_80088760_97710(AlienInstance *alien) {
 		waveIndex = alien->waveIndex;
 
 		if (waveIndex != 0xFF) {
-			alienWaves[waveIndex].unk10--;
-			if ((alienWaves[waveIndex].unk10 == 0) && (D_80052ACA != GAME_PHASE_BOSS)) {
+			alienWaves[waveIndex].aliveAlienCount--;
+			if ((alienWaves[waveIndex].aliveAlienCount == 0) && (D_80052ACA != GAME_PHASE_BOSS)) {
 				SetWaveFailed(waveIndex);
 			}
 		}
@@ -6439,7 +6439,7 @@ void func_80089FAC_98F5C(u8 arg0)
 			func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(alienTypes[typeIndex].unkC * 2), 0);
 			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD))
 			{
-				alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x1E, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[typeIndex].unkC) * 1.5), 0x3C, 0xF0, 0x78, 0);
+				alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x1E, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[typeIndex].unkC) * 1.5), 0x3C, 0xF0, 0x78, 0);
 			}
 			alienInstances[arg0].unk2C = 0x3C;
 			alienInstances[arg0].desiredDirection = alienInstances[arg0].direction + 0x8000;

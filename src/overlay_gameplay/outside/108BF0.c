@@ -4009,7 +4009,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 						((f32)coss(angle) / 32768.0) * 60.0, 30, ((f32)sins(angle) / 32768.0) * 60.0);
 					D_801409F4_14F9A4[0] = 1;
 				} else {
-					if (func_800CE100_DD0B0(D_8015927C, worldX, worldY, worldZ,
+					if (AddWaterJetParticle(D_8015927C, worldX, worldY, worldZ,
 						((f32)coss(angle) / 32768.0) * 60.0, 30, ((f32)sins(angle) / 32768.0) * 60.0) == -13) D_801409F4_14F9A4[0] = 0;
 				}
 				continue;
@@ -5304,7 +5304,7 @@ void func_80109B34_118AE4(VehicleInstance *arg0, f32 arg1, f32 arg2) {
 void func_80109B74_118B24(VehicleInstance *arg0) {
 	if ((gameplayMode != GAMEPLAY_MODE_UNKB) && (D_8015922C->unk8 == 0x1F5) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 		if (!(D_80052A8C & 3) && (arg0->typeIndex == 0)) {
-			func_800C3BD8_D2B88(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, 2, 0xFF, 0xEE, 0);
+			StartFireEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, 2, 0xFF, 0xEE, 0);
 		}
 		if ((currentLevel == LEVEL_JAVA) && ((arg0->typeIndex == 0x10) || (arg0->typeIndex == 2))) {
 			func_80123E90_132E40(arg0, 4);
@@ -7308,13 +7308,13 @@ void func_801103B4_11F364(VehicleInstance *arg0, VehicleType *arg1) {
 		entry = &powerupItems[15] + 1;
 		i = 0x10;
 		while (entry--, i--) {
-			if (entry->unkC != -1) {
-				if ((arg0->positionY - 0xA) < entry->unk2 && entry->unk2 < (arg0->positionY + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->unk0, entry->unk4, 0x14) != 0) {
-					if (func_800A8E18_B7DC8(entry->unkC) != 0) {
+			if (entry->powerupType != -1) {
+				if ((arg0->positionY - 0xA) < entry->positionY && entry->positionY < (arg0->positionY + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->positionX, entry->positionZ, 0x14) != 0) {
+					if (func_800A8E18_B7DC8(entry->powerupType) != 0) {
 						func_800153D8_15FD8(0xC5);
 					}
 					func_800CBD1C_DACCC(entry->unk10);
-					entry->unkC = -1;
+					entry->powerupType = -1;
 				}
 			}
 		}

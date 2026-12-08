@@ -41,7 +41,7 @@ void (*javaMissionFuncTable[])(void) = {
 	func_802D5A78_1EE788,
 	EndJavaEvacuation,
 	func_802D5DDC_stub,
-	func_802D5DE4_1EEAF4,
+	ReleaseJavaVehicle79FromPath,
 	func_80076820_857D0,
 	func_802D60DC_1EEDEC,
 	func_802D6840_1EF550,
@@ -394,7 +394,7 @@ int func_802D57F4_1EE504(void) {
 			buildingInstances[38].unkE = 0x50;
 		}
 		D_80157F8E++;
-		if (buildingInstances[38].unk7 == 0) {
+		if (buildingInstances[38].humansInside == 0) {
 			D_80157F8E = 0;
 			D_80157F8C += 1;
 		}
@@ -729,7 +729,8 @@ void func_802D5BF8_1EE908(void) {
 static void func_802D5DDC_stub(void) {
 }
 
-void func_802D5DE4_1EEAF4(void) {
+// US func_802D5DE4_1EEAF4 (src: GUESS, high)
+void ReleaseJavaVehicle79FromPath(void) {
 	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }
 
@@ -1359,7 +1360,7 @@ void func_802D7EAC_1F0BBC(u8 arg0) {
 		alienInstances[arg0].unk24 = func_800C2274_D1224(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x64, alienInstances[arg0].positionZ, 2);
 		alienInstances[arg0].unk2C = 0x5A;
 		alienInstances[arg0].unk3D = 0;
-		func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC + 0x32, 0x5A, 0xF0, 0x78, 0);
+		StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC + 0x32, 0x5A, 0xF0, 0x78, 0);
 	}
 }
 
@@ -1822,7 +1823,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 	spBA = D_8014DD50[spBE].unkC;
 	spB8 = D_8014DD50[spBC].unkC;
 	sp54 = &alienTypes[sp6A];
-	if (alienInstances[arg0].hitPoints < (((s32)sp54->unk3A) / 4)) {
+	if (alienInstances[arg0].hitPoints < (((s32)sp54->healthMeterSize) / 4)) {
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}
 
@@ -2925,8 +2926,8 @@ void func_802DCE34_1F5B44(u8 arg0) {
 			u16 randomZ;
 			u16 randomY;
 			u16 randomX;
-			width = alienTypes[typeIndex].unk34;
-			depth = alienTypes[typeIndex].unk36;
+			width = alienTypes[typeIndex].shadowWidth;
+			depth = alienTypes[typeIndex].shadowDepth;
 			height = alienTypes[typeIndex].unk38;
 			randomX = func_800038E0_44E0();
 			randomY = func_800038E0_44E0();
@@ -3807,7 +3808,7 @@ void func_802DF8DC_1F85EC(u8 arg0, s32 arg1) {
 	type = &alienTypes[typeIndex];
 	*type = D_802E0CE4_1F99F4;
 	inst->flags = 0x8004500;
-	inst->hitPoints = type->unk3A;
+	inst->hitPoints = type->healthMeterSize;
 	type->unk0 = arg1;
 	alienInstances[inst->parentIndex].unk26++;
 }

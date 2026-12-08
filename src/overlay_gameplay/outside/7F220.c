@@ -875,7 +875,7 @@ void doOutsideGameplayLoop(void)
 	do
 	{
 		UpdateLevelTimer(0);
-		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
 		{
 			currentControllerStates[0].button = 0;
@@ -1250,7 +1250,7 @@ void doOutsideGameplayLoop(void)
 			}
 			UpdateDebugMenu();
 		}
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 	} while (exitFlag == 0);
 	D_80052ACA = GAME_PHASE_FRONTEND;
 	gameplayMode = GAMEPLAY_MODE_LEVEL_ENDED;

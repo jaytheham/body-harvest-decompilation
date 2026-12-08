@@ -353,33 +353,38 @@ u8 D_8013E3DC_14D38C[0x0C] = {
 };
 EffectColorPalette D_8013E3E8_14D398 = { { 0xF0FFFA64, 0xFFF000E6, 0x9600C864 } };
 
-void func_800C0E80_CFE30(f32 *mat, f32 *vec, f32 *out) {
+// US func_800C0E80_CFE30 (src: GUESS, high)
+void MultiplyOutsideMatrixWithVec3f(f32 *mat, f32 *vec, f32 *out) {
 	out[0] = vec[0] * mat[0] + vec[1] * mat[3] + vec[2] * mat[6];
 	out[1] = vec[0] * mat[1] + vec[1] * mat[4] + vec[2] * mat[7];
 	out[2] = vec[0] * mat[2] + vec[1] * mat[5] + vec[2] * mat[8];
 }
 
-void func_800C0F14_CFEC4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C0F14_CFEC4 (src: GUESS, high)
+void GetOutsideVec3fCrossProduct(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = (arg0->y * arg1->z) - (arg0->z * arg1->y);
 	arg2->y = (arg0->z * arg1->x) - (arg0->x * arg1->z);
 	arg2->z = (arg0->x * arg1->y) - (arg0->y * arg1->x);
 }
 
-void func_800C0F84_CFF34(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C0F84_CFF34 (src: GUESS, high)
+void DivideOutsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x / arg0;
 	arg2->y = arg1->y / arg0;
 	arg2->z = arg1->z / arg0;
 }
 
-f32 func_800C0FAC_CFF5C(Vec3f *arg0) {
+// US func_800C0FAC_CFF5C (src: GUESS, high)
+f32 GetOutsideVec3fSquaredMagnitude(Vec3f *arg0) {
 	return (arg0->x * arg0->x) + (arg0->y * arg0->y) + (arg0->z * arg0->z);
 }
 
-f32 func_800C0FD4_CFF84(Vec3f *arg0) {
+// US func_800C0FD4_CFF84 (src: GUESS, high)
+f32 GetOutsideVec3fMagnitude(Vec3f *arg0) {
 	f32 temp_f0;
 	f32 var_f12;
 
-	temp_f0 = func_800C0FAC_CFF5C(arg0);
+	temp_f0 = GetOutsideVec3fSquaredMagnitude(arg0);
 	var_f12 = temp_f0;
 	if ((f64) temp_f0 != 0.0) {
 		var_f12 = sqrtf(var_f12);
@@ -387,40 +392,46 @@ f32 func_800C0FD4_CFF84(Vec3f *arg0) {
 	return var_f12;
 }
 
-void func_800C1024_CFFD4(Vec3f *arg0, Vec3f *arg1) {
+// US func_800C1024_CFFD4 (src: GUESS, high)
+void NormalizeOutsideVec3f(Vec3f *arg0, Vec3f *arg1) {
 	f32 temp_f0;
 
-	temp_f0 = func_800C0FD4_CFF84(arg0);
+	temp_f0 = GetOutsideVec3fMagnitude(arg0);
 	if ((f64) temp_f0 == 0.0) {
 		*arg1 = *arg0;
 		return;
 	}
-	func_800C0F84_CFF34(temp_f0, arg0, arg1);
+	DivideOutsideVec3fByScalar(temp_f0, arg0, arg1);
 }
 
-f32 func_800C1090_D0040(Vec3f *arg0, Vec3f *arg1) {
+// US func_800C1090_D0040 (src: GUESS, high)
+f32 GetOutsideDotProductVec3f(Vec3f *arg0, Vec3f *arg1) {
 	return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
 
-void func_800C10C0_D0070(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C10C0_D0070 (src: GUESS, high)
+void SubtractOutsideVec3f(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->x - arg1->x;
 	arg2->y = arg0->y - arg1->y;
 	arg2->z = arg0->z - arg1->z;
 }
 
-void func_800C10F4_D00A4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C10F4_D00A4 (src: GUESS, high)
+void AddOutsideVec3f(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->x + arg1->x;
 	arg2->y = arg0->y + arg1->y;
 	arg2->z = arg0->z + arg1->z;
 }
 
-void func_800C1128_D00D8(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C1128_D00D8 (src: GUESS, high)
+void MultiplyOutsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x * arg0;
 	arg2->y = arg1->y * arg0;
 	arg2->z = arg1->z * arg0;
 }
 
-void func_800C1150_D0100(void) {
+// US func_800C1150_D0100 (src: GUESS, medium)
+void ComputeOutsideBillboardAxes(void) {
 	f32 sp58[4][4];
 	f32 sp34[3][3];
 	s16 var_a1;
@@ -436,11 +447,11 @@ void func_800C1150_D0100(void) {
 	spvec[0] = -0.5f;
 	spvec[1] = 0.5f;
 	spvec[2] = 0.0f;
-	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AB8);
+	MultiplyOutsideMatrixWithVec3f((f32 *)sp34, spvec, (f32 *)&D_80153AB8);
 	spvec[0] = -spvec[0];
-	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AB8.right);
-	func_800C0F14_CFEC4(&D_80153AB8.up, &D_80153AB8.right, &D_80153AD0);
-	func_800C1024_CFFD4(&D_80153AD0, &D_80153AD0);
+	MultiplyOutsideMatrixWithVec3f((f32 *)sp34, spvec, (f32 *)&D_80153AB8.right);
+	GetOutsideVec3fCrossProduct(&D_80153AB8.up, &D_80153AB8.right, &D_80153AD0);
+	NormalizeOutsideVec3f(&D_80153AD0, &D_80153AD0);
 }
 
 void func_800C1268_D0218(f32 arg0, f32 arg1, f32 arg2) { D_80153BA0.x = arg0; D_80153BA0.y = arg1; D_80153BA0.z = arg2; }
@@ -978,7 +989,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 		delta.x = effectUnits[unitId].unk8 - effectUnits[nextId].unk8;
 		delta.y = effectUnits[unitId].unkA - effectUnits[nextId].unkA;
 		delta.z = effectUnits[unitId].unkC - effectUnits[nextId].unkC;
-		dot = func_800C1090_D0040(&D_80153AD0, &delta);
+		dot = GetOutsideDotProductVec3f(&D_80153AD0, &delta);
 	} else {
 		dot = 1.0f;
 	}
@@ -1282,25 +1293,25 @@ void func_800C3300_D22B0(u8 arg0) {
 
 				distZ = distBias * ((f32)(u32)sub->extent * (1.0 / 256.0));
 
-				func_800C1128_D00D8(distZ, &D_80153AB8.up, &left);
-				func_800C1128_D00D8(distZ, &D_80153AB8.right, &right);
+				MultiplyOutsideVec3fByScalar(distZ, &D_80153AB8.up, &left);
+				MultiplyOutsideVec3fByScalar(distZ, &D_80153AB8.right, &right);
 
 				stepScale = (f32)(u32)sub->phase / 256;
 				finalScale = (f32)(sub->phase + 10) / 256;
 				mode = sub->quadrant;
 
 				if (mode == 0) {
-					func_800C10F4_D00A4(&basePos, &left, &point0);
-					func_800C10F4_D00A4(&basePos, &right, &point1);
+					AddOutsideVec3f(&basePos, &left, &point0);
+					AddOutsideVec3f(&basePos, &right, &point1);
 				} else if (mode == 1) {
-					func_800C10F4_D00A4(&basePos, &right, &point0);
-					func_800C10C0_D0070(&basePos, &left, &point1);
+					AddOutsideVec3f(&basePos, &right, &point0);
+					SubtractOutsideVec3f(&basePos, &left, &point1);
 				} else if (mode == 2) {
-					func_800C10C0_D0070(&basePos, &left, &point0);
-					func_800C10C0_D0070(&basePos, &right, &point1);
+					SubtractOutsideVec3f(&basePos, &left, &point0);
+					SubtractOutsideVec3f(&basePos, &right, &point1);
 				} else {
-					func_800C10C0_D0070(&basePos, &right, &point0);
-					func_800C10F4_D00A4(&basePos, &left, &point1);
+					SubtractOutsideVec3f(&basePos, &right, &point0);
+					AddOutsideVec3f(&basePos, &left, &point1);
 				}
 
 				inner.x = ((point1.x - point0.x) * stepScale) + point0.x;
@@ -1372,7 +1383,9 @@ void func_800C3300_D22B0(u8 arg0) {
 	}
 }
 
-s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// Create a fire effect; MoveFireEffect takes the returned unit
+// US func_800C3BD8_D2B88 (src: GUESS, high)
+s16 StartFireEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 slot;
 	s32 linkedIndex;
 	u16 color;
@@ -1572,8 +1585,8 @@ void func_800C4274_D3224(void) {
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1007A70[((u8 *)&effectUnits[nextUnit].unkC)[0]]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.up, &spAC);
-				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.right, &spA0);
+				MultiplyOutsideVec3fByScalar((f32)entry->unk2, &D_80153AB8.up, &spAC);
+				MultiplyOutsideVec3fByScalar((f32)entry->unk2, &D_80153AB8.right, &spA0);
 
 				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 + spAC.x);
 				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 + spAC.y);
@@ -1750,7 +1763,8 @@ void func_800C4CB8_D3C68(void) {
 }
 
 // Spark particle allocation.
-void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
+// US func_800C4F48_D3EF8 (src: GUESS, high)
+void SpawnSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	SparkEmitterState *effectUnit;
 	SparkParticleState *newUnit;
 	Vec3f velocity;
@@ -1789,7 +1803,7 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 		}
 		velocity.z += arg1->z;
 
-		func_800C1024_CFFD4(&velocity, &velocity);
+		NormalizeOutsideVec3f(&velocity, &velocity);
 		newUnit->velocity[0] = (f32)(arg2 / 4) * velocity.x;
 		newUnit->velocity[1] = (f32)(arg2 / 4) * velocity.y;
 		newUnit->velocity[2] = (f32)(arg2 / 4) * velocity.z;
@@ -1868,11 +1882,11 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 	sp44.x = arg3;
 	sp44.y = arg4;
 	sp44.z = arg5;
-	func_800C1024_CFFD4(&sp44, &sp44);
+	NormalizeOutsideVec3f(&sp44, &sp44);
 
 	i = 0;
 	while (i < spawnCount) {
-		func_800C4F48_D3EF8(effect, &sp44, arg6, arg7);
+		SpawnSparkParticle(effect, &sp44, arg6, arg7);
 		i++;
 	}
 }
@@ -1936,14 +1950,15 @@ void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u
 	effectUnits[unitId].sparkEmitter.kind = (i = 0) + 2;
 	effectUnits[unitId].sparkEmitter.lifetime = arg4;
 	while (i < count) {
-		func_800C4F48_D3EF8(effect, 0, 0, 0);
+		SpawnSparkParticle(effect, 0, 0, 0);
 		i++;
 	}
 }
 
 
 // effect type 0
-void func_800C5894_D4844(u8 arg0) {
+// US func_800C5894_D4844 (src: GUESS, high)
+void UpdateSparksEffect(u8 arg0) {
 	EffectParticlePayload *particle;
 	EffectParticlePayload *emitter;
 	s16 nextOrGroundHeight;
@@ -2515,7 +2530,7 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 			sp40.z = sp40.z / 2;
 		}
 
-		func_800C1024_CFFD4(&sp40, &sp40);
+		NormalizeOutsideVec3f(&sp40, &sp40);
 		motion = (ChunkMotionState *)(s32)&effectUnits[linkedIdx].chunkMotion;
 
 		motion->velocity[0] = (u8)((s8)((f32)(u32)arg5 * sp40.x));
@@ -2544,14 +2559,14 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 
 		if (arg7 != 0) {
 			if ((s16)arg4 != -9) {
-				chunk->effectId = func_800C8C7C_D7C2C(arg0, arg1, arg2, idx, (s16)arg4);
+				chunk->effectId = CreateChunkTrailEffect(arg0, arg1, arg2, idx, (s16)arg4);
 				if (chunk->effectId != 0xFB) {
 					chunk->flags |= 4;
 				}
 				chunk->timer = 0;
 			}
 		} else if ((func_800038E0_44E0() % 100) >= 0x29) {
-			chunk->effectId = func_800C8C7C_D7C2C(arg0, arg1, arg2, idx, (s16)arg4);
+			chunk->effectId = CreateChunkTrailEffect(arg0, arg1, arg2, idx, (s16)arg4);
 			if (chunk->effectId != 0xFC) {
 				chunk->flags |= 4;
 			}
@@ -2666,7 +2681,7 @@ void func_800C8294_D7244(void) {
 		motion->rotation[2] += motion->angularVelocity[2];
 
 		if ((entrySub->flags & 4) && (entrySub->timer == 0)) {
-			func_800C8E10_D7DC0(entrySub->position[0], entrySub->position[1], entrySub->position[2], entrySub->effectId);
+			SpawnChunkTrailParticle(entrySub->position[0], entrySub->position[1], entrySub->position[2], entrySub->effectId);
 		}
 
 		entrySub->timer++;
@@ -2797,7 +2812,8 @@ void func_800C8814_D77C4(void) {
 	}
 }
 
-u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+// US func_800C8C7C_D7C2C (src: GUESS, high)
+u8 CreateChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 idx;
 	u8 effect;
 	Unk80154318Entry *source;
@@ -2838,7 +2854,8 @@ u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	return effect;
 }
 
-void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
+// US func_800C8E10_D7DC0 (src: GUESS, high)
+void SpawnChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 {
 	s16 idx;
 	if (D_80156ED8 == 2)
@@ -2877,7 +2894,8 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 }
 
 // effect type 3
-void func_800C8F5C_D7F0C(u8 arg0) {
+// US func_800C8F5C_D7F0C (src: GUESS, high)
+void UpdateChunkTrailEffect(u8 arg0) {
 	EffectSlot *effect;
 	Unk80154318Entry *entry;
 	Unk80052B40 *source;
@@ -3275,7 +3293,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 		sp44.x = pointers.parent->velocity[0];
 		sp44.y = pointers.parent->velocity[1];
 		sp44.z = pointers.parent->velocity[2];
-		func_800C1024_CFFD4(&sp44, &sp44);
+		NormalizeOutsideVec3f(&sp44, &sp44);
 
 		cache.value = func_800038E0_44E0();
 		sp38.x = (f32)((f64)(f32)(cache.value % pointers.parent->kind) / 255.0);
@@ -3301,7 +3319,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 		}
 		sp38.z += sp44.z;
 
-		func_800C1024_CFFD4(&sp38, &sp38);
+		NormalizeOutsideVec3f(&sp38, &sp38);
 
 		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[0] = (s8)((f32)(pointers.parent->size / 4) * sp38.x);
 		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[1] = (s8)((f32)(pointers.parent->size / 4) * sp38.y);
@@ -3399,7 +3417,8 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 }
 
 // effect type 4 - update water spray particles?
-void func_800CA848_D97F8(u8 arg0) {
+// US func_800CA848_D97F8 (src: GUESS, high)
+void UpdateSpurtEffect(u8 arg0) {
 	s16 currentUnitId;
 	s16 nextUnitId;
 	s16 rootIndex;
@@ -4105,7 +4124,7 @@ void func_800CCD54_DBD04(void) {
 			dir.x = (D_80153BA0.x * 4.0f) - spark->x;
 			dir.y = (D_80153BA0.y * 4.0f) - spark->y;
 			dir.z = (D_80153BA0.z * 4.0f) - spark->z;
-			func_800C1024_CFFD4(&dir, &dir);
+			NormalizeOutsideVec3f(&dir, &dir);
 
 			D_80153BB8.x = spark->x + (dir.x * spark->width);
 			D_80153BB8.y = spark->y + (dir.y * spark->width);
@@ -4480,7 +4499,8 @@ u8 CreateWaterJetEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 	return sp1F;
 }
 
-s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+// US func_800CE100_DD0B0 (src: GUESS, high)
+s32 AddWaterJetParticle(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 temp_v0;
 	Unk80154318Entry *temp_v1;
 
@@ -4501,7 +4521,8 @@ s32 func_800CE100_DD0B0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 }
 
 // effect type 6
-void func_800CE1C0_DD170(u8 groupIndex) {
+// US func_800CE1C0_DD170 (src: GUESS, high)
+void UpdateWaterJetEffect(u8 groupIndex) {
 	s16 buildingIndex;
 	s16 value;
 	s16 index;
@@ -4894,8 +4915,8 @@ void func_800CF2E0_DE290(void) {
 				extent = effectUnits[index].unk2 * 3.0;
 				D_80153BCC = ribbon->unkC;
 				D_80153BC4 = &ribbon->unk6;
-				func_800C1128_D00D8(extent, &D_80153AB8.up, &left);
-				func_800C1128_D00D8(extent, &D_80153AB8.right, &right);
+				MultiplyOutsideVec3fByScalar(extent, &D_80153AB8.up, &left);
+				MultiplyOutsideVec3fByScalar(extent, &D_80153AB8.right, &right);
 
 				point0.x = ((left.x - right.x) * 0.5) + (f32)ribbon->unk0;
 				point0.y = ((left.y - right.y) * 0.5) + (f32)ribbon->unk2;
@@ -4909,8 +4930,8 @@ void func_800CF2E0_DE290(void) {
 				point2.y = (point3.y - point0.y) * scale;
 				point2.z = (point3.z - point0.z) * scale;
 
-				func_800C10F4_D00A4(&point0, &point2, &point1);
-				func_800C10C0_D0070(&point3, &point2, &point2);
+				AddOutsideVec3f(&point0, &point2, &point1);
+				SubtractOutsideVec3f(&point3, &point2, &point2);
 
 				firstTexture = ribbon->unk9;
 				lastTexture = ribbon->unkA;
@@ -5204,7 +5225,7 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 						dir.z = 0.0f - dir.z;
 					}
 
-					func_800C1024_CFFD4(&dir, &dir);
+					NormalizeOutsideVec3f(&dir, &dir);
 					CreateLightningEffect(arg0, arg1, arg2, arg0 + (s16)(s32)(dir.x * spread), arg1 + (s16)(s32)(dir.y * spread), arg2 + (s16)(s32)(dir.z * spread), (func_800038E0_44E0() % 6) + 6);
 				}
 			}
@@ -5517,7 +5538,8 @@ void KillLightningEffect(u8 arg0) {
 }
 
 // effect type 7
-void func_800D1A94_E0A44(u8 arg0) {
+// US func_800D1A94_E0A44 (src: GUESS, high)
+void UpdateLightningEffect(u8 arg0) {
 	s32 lastIndex;
 	Vec2_S16 sp40;
 	Vec2_S16 sp3C;
@@ -5562,7 +5584,8 @@ void func_800D1A94_E0A44(u8 arg0) {
 	func_80137368_146318(sp34->position[0], sp34->position[1], sp34->position[2], 7, arg0);
 }
 
-void func_800D1C24_E0BD4(u8 arg0)
+// US func_800D1C24_E0BD4 (src: GUESS, high)
+void DrawLightningEffect(u8 arg0)
 {
 	f32 spread;
 	f32 curZ;
@@ -6433,9 +6456,9 @@ void func_800D4C10_E3BC0(void) {
 			(((f32)sins(0x4000) / 32768.0) * spFC.x));
 
 		spE4.y = 0.0f;
-		func_800C1024_CFFD4(&spE4, &spE4);
-		func_800C1024_CFFD4(&spFC, &spF0);
-		func_800C1128_D00D8(40.0f, &spF0, &spF0);
+		NormalizeOutsideVec3f(&spE4, &spE4);
+		NormalizeOutsideVec3f(&spFC, &spF0);
+		MultiplyOutsideVec3fByScalar(40.0f, &spF0, &spF0);
 		segLen = sqrtf((spF0.x * spF0.x) + (spF0.y * spF0.y) + (spF0.z * spF0.z));
 
 		x = ((EffectPositionPair *)(s32)&effectUnits[index].positionPair)->previousPosition[0];
@@ -6531,7 +6554,8 @@ void func_800D4C10_E3BC0(void) {
 	}
 }
 
-s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
+// US func_800D5424_E43D4 (src: GUESS, high)
+s16 CreateTripleSpinner(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 	u8 *base;
 	s32 pad;
 	s16 sp2E;
@@ -6548,9 +6572,9 @@ s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5)
 		effectUnits[sp2E].unkA = arg1;
 		effectUnits[sp2E].unkC = arg2;
 		base = (u8 *)(s32)effectUnits[sp2E].payload;
-		base[9] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
-		base[10] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
-		base[11] = func_800D5FD4_E4F84(arg0, arg1, arg2, arg3, arg4, arg5);
+		base[9] = CreateSpinnerTrailEffect(arg0, arg1, arg2, arg3, arg4, arg5);
+		base[10] = CreateSpinnerTrailEffect(arg0, arg1, arg2, arg3, arg4, arg5);
+		base[11] = CreateSpinnerTrailEffect(arg0, arg1, arg2, arg3, arg4, arg5);
 		base = (u8 *)(s32)&effectUnits[sp2C].spinnerState;
 		((SpinnerParentState *)base)->angle = 0;
 		((SpinnerParentState *)base)->color[0] = arg3;
@@ -6560,7 +6584,8 @@ s16 func_800D5424_E43D4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5)
 	return sp2E;
 }
 
-void func_800D5588_E4538(s16 arg0) {
+// US func_800D5588_E4538 (src: GUESS, high)
+void KillTripleSpinner(s16 arg0) {
 	if (arg0 != -3) {
 		FreeDoubleEffectUnit(arg0, 0x10, 1);
 	}
@@ -6634,11 +6659,11 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 
 	parentState = &effectUnits[parent].spinnerState;
 	if (selector == 0) {
-		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[0], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
+		AddSpinnerTrailPoint(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[0], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	} else if (selector == 1) {
-		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[1], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
+		AddSpinnerTrailPoint(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[1], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	} else {
-		func_800D6084_E5034(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[2], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
+		AddSpinnerTrailPoint(((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->unit[2], angleX, y, z, parentState->color[0], parentState->color[1], parentState->color[2]);
 	}
 
 	if (entry[0]->unk4 == -5) {
@@ -6729,18 +6754,20 @@ void DrawTripleSpinnerEffects(void) {
 	}
 }
 
-u8 func_800D5FD4_E4F84(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
+// US func_800D5FD4_E4F84 (src: GUESS, high)
+u8 CreateSpinnerTrailEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 	u8 slot;
 
 	slot = AllocateDynamicEffect(6);
 	if (slot != 0xFB) {
-		func_800D6084_E5034(slot, arg0, arg1, arg2, arg3, arg4, arg5);
-		func_800D6084_E5034(slot, arg0 + 2, arg1, arg2 + 2, arg3, arg4, arg5);
+		AddSpinnerTrailPoint(slot, arg0, arg1, arg2, arg3, arg4, arg5);
+		AddSpinnerTrailPoint(slot, arg0 + 2, arg1, arg2 + 2, arg3, arg4, arg5);
 	}
 	return slot;
 }
 
-void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_800D6084_E5034 (src: GUESS, high)
+void AddSpinnerTrailPoint(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
 
@@ -6760,7 +6787,8 @@ void func_800D6084_E5034(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5
 }
 
 // effect type 8
-void func_800D6140_E50F0(u8 arg0) {
+// US func_800D6140_E50F0 (src: GUESS, high)
+void UpdateSpinnerTrailEffect(u8 arg0) {
 	EffectSlot *sfx = &D_80154088[arg0];
 	s16 next = sfx->unk6;
 	Unk80154318Entry *entry;
@@ -6788,7 +6816,8 @@ void func_800D6140_E50F0(u8 arg0) {
 	}
 }
 
-void func_800D6290_E5240(u8 arg0) {
+// US func_800D6290_E5240 (src: GUESS, high)
+void DrawSpinnerTrailEffect(u8 arg0) {
 	s16 index;
 	s16 nextIndex;
 	s16 deltaZ;
@@ -6941,7 +6970,8 @@ void func_800D6290_E5240(u8 arg0) {
 	}
 }
 
-void func_800D6A84_E5A34(u8 arg0)
+// US func_800D6A84_E5A34 (src: GUESS, high)
+void InitNukePart(u8 arg0)
 {
 	D_80153AE0[arg0].unk13 = 0;
 	D_80153AE0[arg0].unk14 = 0;
@@ -6978,16 +7008,17 @@ void CreateNukeEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	entry->unk8 = arg0;
 	entry->unkA = arg1;
 	entry->unkC = arg2;
-	func_800D6A84_E5A34(0);
-	func_800D6A84_E5A34(1);
-	func_800D6A84_E5A34(2);
-	func_800D6A84_E5A34(3);
-	func_800D6A84_E5A34(4);
+	InitNukePart(0);
+	InitNukePart(1);
+	InitNukePart(2);
+	InitNukePart(3);
+	InitNukePart(4);
 	func_80014A3C_1563C(0, 0xE8, 0.0f, 0, 0.4f);
 	func_80135D08_144CB8(3.0f, 1, 0x3C, 1);
 }
 
-void func_800D6C18_E5BC8(s16 arg0, u8 arg1) {
+// US func_800D6C18_E5BC8 (src: GUESS, high)
+void StepNukePartKeyframe(s16 arg0, u8 arg1) {
 	Unk80153AE0Entry *entry;
 	NukeKeyframe *data;
 	s32 phase;
@@ -7036,7 +7067,8 @@ void func_800D6C18_E5BC8(s16 arg0, u8 arg1) {
 }
 
 // effect type 9
-void func_800D6EAC_E5E5C(u8 arg0) {
+// US func_800D6EAC_E5E5C (src: GUESS, high)
+void UpdateNukeEffect(u8 arg0) {
 	s16 next;
 	s16 *entryData;
 	Unk80154318Entry *entry;
@@ -7058,11 +7090,11 @@ void func_800D6EAC_E5E5C(u8 arg0) {
 	}
 
 	((u8 *) entryData)[6]++;
-	func_800D6C18_E5BC8(next, 0);
-	func_800D6C18_E5BC8(next, 1);
-	func_800D6C18_E5BC8(next, 2);
-	func_800D6C18_E5BC8(next, 3);
-	func_800D6C18_E5BC8(next, 4);
+	StepNukePartKeyframe(next, 0);
+	StepNukePartKeyframe(next, 1);
+	StepNukePartKeyframe(next, 2);
+	StepNukePartKeyframe(next, 3);
+	StepNukePartKeyframe(next, 4);
 	if (!(D_80052A8C & 1)) {
 		func_80135D08_144CB8(10.0f, 1, 1, 1);
 		func_80014A3C_1563C(0, 0xEB, 0.0f, 0, 0.8f);
@@ -7487,8 +7519,8 @@ void func_800D8190_E7140(void) {
 			current = effectUnits[current].unk4;
 			continue;
 		}
-		func_800C1024_CFFD4(&direction, &direction);
-		func_800C1128_D00D8((f32) radius, &direction, &direction);
+		NormalizeOutsideVec3f(&direction, &direction);
+		MultiplyOutsideVec3fByScalar((f32) radius, &direction, &direction);
 		alpha = 0xD2;
 		halfZ = (s16) (direction.z / 2);
 		halfX = (s16) (direction.x / 2);
@@ -8143,7 +8175,7 @@ void func_800DA510_E94C0(s16 arg0, s16 arg1) {
 	if ((dir.x == 0.0f) && (dir.y == 0.0f) && (dir.z == 0.0f)) {
 		return;
 	}
-	func_800C1024_CFFD4(&dir, &dir);
+	NormalizeOutsideVec3f(&dir, &dir);
 	effect = CreateLightningEffect(srcPos->previousPosition[0], srcPos->previousPosition[1], srcPos->previousPosition[2],
 		srcPos->previousPosition[0] + (400.0 * dir.x),
 		srcPos->previousPosition[1] + (400.0 * dir.y),
@@ -8265,7 +8297,7 @@ void func_800DABBC_E9B6C(void) {
 		// Preserve the selector copy used by the original switch.
 		switch (type ^ 0) {
 		case 2:
-			func_800C5894_D4844(i);
+			UpdateSparksEffect(i);
 			continue;
 
 		case 0:
@@ -8277,11 +8309,11 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 3:
-			func_800C8F5C_D7F0C(i);
+			UpdateChunkTrailEffect(i);
 			continue;
 
 		case 4:
-			func_800CA848_D97F8(i);
+			UpdateSpurtEffect(i);
 			continue;
 
 		case 5:
@@ -8289,19 +8321,19 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 9:
-			func_800CE1C0_DD170(i);
+			UpdateWaterJetEffect(i);
 			continue;
 
 		case 8:
-			func_800D1A94_E0A44(i);
+			UpdateLightningEffect(i);
 			continue;
 
 		case 6:
-			func_800D6140_E50F0(i);
+			UpdateSpinnerTrailEffect(i);
 			continue;
 
 		case 7:
-			func_800D6EAC_E5E5C(i);
+			UpdateNukeEffect(i);
 			continue;
 
 		case 0xFA: continue;
@@ -8856,13 +8888,13 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 	viewDir.x = D_80153B90.x;
 	viewDir.y = D_80153B90.y;
 	viewDir.z = D_80153B90.z;
-	func_800C1024_CFFD4(&viewDir, &viewDir);
+	NormalizeOutsideVec3f(&viewDir, &viewDir);
 
 	toTarget.x = (D_80153BA0.x * four) - arg0->x; toTarget.y = (D_80153BA0.y * four) - arg0->y; toTarget.z = (D_80153BA0.z * four) - arg0->z;
-	beamLen = func_800C0FD4_CFF84(&toTarget);
-	func_800C1024_CFFD4(&toTarget, &toTarget);
+	beamLen = GetOutsideVec3fMagnitude(&toTarget);
+	NormalizeOutsideVec3f(&toTarget, &toTarget);
 
-	facing = func_800C1090_D0040(&toTarget, &viewDir);
+	facing = GetOutsideDotProductVec3f(&toTarget, &viewDir);
 
 	if ((((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0) <= (halfTurn = (f64)180.0f)) {
 		angleDelta = (halfTurn - (((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0));
@@ -8900,9 +8932,9 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 	}
 
 	if ((angleDelta < 22.0f) && (angleDelta > 2.5) && (arg1 < 3000.0f)) {
-		func_800C1128_D00D8(2 * facing, &viewDir, &pos);
-		func_800C10C0_D0070(&toTarget, &pos, &toTarget);
-		func_800C1128_D00D8(beamLen, &toTarget, &beamVec);
+		MultiplyOutsideVec3fByScalar(2 * facing, &viewDir, &pos);
+		SubtractOutsideVec3f(&toTarget, &pos, &toTarget);
+		MultiplyOutsideVec3fByScalar(beamLen, &toTarget, &beamVec);
 
 		pos.x = (D_80153BA0.x * four) + beamVec.x; pos.y = (D_80153BA0.y * four) + beamVec.y; pos.z = (D_80153BA0.z * four) + beamVec.z;
 
@@ -9056,10 +9088,10 @@ void DrawZBufferedEffects(void) {
 				func_800CE6E8_DD698(effect);
 				continue;
 			case 8:
-				func_800D1C24_E0BD4(effect);
+				DrawLightningEffect(effect);
 				continue;
 			case 6:
-				func_800D6290_E5240(effect);
+				DrawSpinnerTrailEffect(effect);
 				continue;
 			case 7:
 				func_800D7284_E6234(effect);
@@ -10049,7 +10081,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	}
 
 	if ((entry->unk9 != 0) && (waterLevel < arg1)) {
-		func_800C3BD8_D2B88(arg0, arg1, arg2, entry->unk9, (func_800038E0_44E0() % 50) + 0x78, 0xFF, 0xAA, 0x1E);
+		StartFireEffect(arg0, arg1, arg2, entry->unk9, (func_800038E0_44E0() % 50) + 0x78, 0xFF, 0xAA, 0x1E);
 	}
 }
 
@@ -11243,7 +11275,7 @@ void func_800E64B4_F5464(void) {
 					motion->velocityZ = (s32) (((f32) sins((u16) slot->unk1E4) / 32768.0) * 6000.0);
 				}
 
-				if (func_800047FC_53FC((s16) ((((motion->x >> 8) - D_80052B34->positionX) >> 8))) + func_800047FC_53FC((s16) ((((motion->z >> 8) - D_80052B34->positionZ) >> 8))) >= 0x1F5) {
+				if (SquareS16((s16) ((((motion->x >> 8) - D_80052B34->positionX) >> 8))) + SquareS16((s16) ((((motion->z >> 8) - D_80052B34->positionZ) >> 8))) >= 0x1F5) {
 					slot->unk1E6 = 0;
 				} else {
 

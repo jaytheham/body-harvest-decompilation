@@ -79,10 +79,10 @@ extern s16 D_800313C8;
 extern s16 D_800313C8;
 extern s32 D_800313CC;
 extern s32 D_800313CC;
-extern OSMesgQueue D_8003FCE8;
-extern OSMesg D_8003FD00[8];
-extern OSMesgQueue D_8003FD20;
-extern OSMesg D_8003FD38[8];
+extern OSMesgQueue audioSchedulerMesgQueue;
+extern OSMesg audioSchedulerMesgBuffer[8];
+extern OSMesgQueue audioTaskDoneMesgQueue;
+extern OSMesg audioTaskDoneMesgBuffer[8];
 extern ALGlobals D_8003FD58;
 extern Unk80042DA8 D_80042DA8;
 extern Unk80042DB8 D_80042DB8[]; // actually ALLink[] ?
@@ -97,9 +97,9 @@ extern u8 D_8004337D;
 extern OSMesgQueue motorMesgQueue; // (US D_80043388) (src: GUESS, medium)
 extern OSMesg D_800433A0;
 extern OSMesg D_800433A4;
-extern OSMesgQueue D_800433A8;
-extern OSMesg D_800433C0;
-extern OSThread D_800433C8;
+extern OSMesgQueue rumbleCommandMesgQueue;
+extern OSMesg rumbleCommandMesgBuffer;
+extern OSThread rumbleThread;
 extern Unk80047578 D_80047578;
 extern OSContPad D_800475A0[4]; // When button is held these values sometimes reset to 0 next frame?
 extern OSContPad D_800475B8[4]; // AI - rawPadBuffer: the pad the SI thread filled last, buttons in the high halfword then stick X and Y (measured)

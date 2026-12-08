@@ -143,12 +143,14 @@ void func_800AB570_BA520(u8 arg0)
 }
 
 // AI - Gradual yaw rotation
-void func_800AB6D0_BA680(u8 arg0) {
+// US func_800AB6D0_BA680 (src: GUESS, high)
+void TurnAlienSlowly(u8 arg0) {
 	alienInstances[arg0].direction += 0x100;
 }
 
 // AI - Fast yaw rotation
-void func_800AB700_BA6B0(u8 arg0) {
+// US func_800AB700_BA6B0 (src: GUESS, high)
+void TurnAlienQuickly(u8 arg0) {
 	alienInstances[arg0].direction += 0x400;
 }
 
@@ -942,7 +944,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	s16 sp2C;
 	s16 sp2A;
 	u8 alienIdx;
-	if ((buildingInstances[arg0].unk7 == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
+	if ((buildingInstances[arg0].humansInside == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
 	{
 		return 0xFF;
 	}
@@ -950,7 +952,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	alienIdx = func_8007956C_8851C(1); // spawn enemy type 0x1 - human
 	if (alienIdx != 0xFF)
 	{
-		buildingInstances[arg0].unk7--; // decrease building's "humans inside" value
+		buildingInstances[arg0].humansInside--; // decrease building's "humans inside" value
 
 		alienInstances[alienIdx].positionX = sp2E;
 		alienInstances[alienIdx].positionZ = sp2C;
@@ -981,7 +983,7 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 	alienIdx = func_8007956C_8851C(1) & 0xFF; // spawn type 0x1 - human
 	if (alienIdx != 0xFF)
 	{
-		buildingInstances[arg0].unk7--; // decrease this building instance's "humans inside" value
+		buildingInstances[arg0].humansInside--; // decrease this building instance's "humans inside" value
 
 		alienInstances[alienIdx].pad46 = arg0;
 		alienInstances[alienIdx].positionX = xPos;
@@ -1250,7 +1252,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 			}
 			alienInstances[arg0].speed = 0;
 			alienInstances[arg0].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
-			if (alienInstances[arg0].hitPoints < ((s32)alienTypes[0x12].unk3A / 4))
+			if (alienInstances[arg0].hitPoints < ((s32)alienTypes[0x12].healthMeterSize / 4))
 			{
 				func_80087AAC_96A5C(arg0);
 			}

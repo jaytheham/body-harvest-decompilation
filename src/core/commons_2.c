@@ -167,23 +167,23 @@ u8 D_80065F80[0x800];
 u64 D_80066780;
 u8 D_80066788[0xC00];
 OSThread idleThread; // (US D_80067388) (src: GUESS, high)
-OSThread D_80067538;
-OSThread D_800676E8;
-OSThread D_80067898;
+OSThread graphicsThread; // (US D_80067538) (src: GUESS, high)
+OSThread gameThread; // (US D_800676E8) (src: GUESS, medium)
+OSThread controllerThread; // (US D_80067898) (src: GUESS, high)
 OSThread loadingThread; // (US D_80067A48) (src: GUESS, medium)
 u8 D_80067BF8[0x1B0];
 OSThread D_80067DA8;
-OSMesgQueue D_80067F58;
+OSMesgQueue audioDmaMesgQueue; // (US D_80067F58) (src: GUESS, high)
 OSMesgQueue piDmaMesgQueue; // (US D_80067F70) (src: GUESS, high)
-OSMesgQueue D_80067F88;
+OSMesgQueue levelLoadDoneMesgQueue; // (US D_80067F88) (src: GUESS, high)
 OSMesgQueue spEventMesgQueue; // (US D_80067FA0) (src: GUESS, high)
 OSMesgQueue viRetraceMesgQueue; // (US D_80067FB8) (src: GUESS, high)
-OSMesgQueue D_80067FD0;
+OSMesgQueue audioRomDmaMesgQueue; // (US D_80067FD0) (src: GUESS, high)
 OSMesg spEventMesgBuffer; // (US D_80067FE8) (src: GUESS, high)
 OSMesg viRetraceMesgBuffer; // (US D_80067FEC) (src: GUESS, high)
 OSMesg piDmaMesgBuffer[0x10]; // (US D_80067FF0) (src: GUESS, high)
-OSMesg D_80068030;
-OSMesg D_80068034;
+OSMesg levelLoadDoneMesgBuffer; // (US D_80068030) (src: GUESS, high)
+OSMesg audioRomDmaMesgBuffer; // (US D_80068034) (src: GUESS, high)
 OSMesg D_80068038;
 u8 D_8006803C[0x4];
 OSMesg piManagerCommandBuffer[8]; // (US D_80068040) (src: GUESS, high)
@@ -205,18 +205,18 @@ u8 D_80068330[0x108C];
 u8 __osContPifRam[0x4];
 u8 D_800693C0[0xF70];
 OSIoMesg D_8006A330[0x32];
-OSMesg D_8006A7E0[0x32];
-OSMesg D_8006A8A8;
+OSMesg audioDmaMesgBuffer[0x32]; // (US D_8006A7E0) (src: GUESS, high)
+OSMesg displayListDoneMesgBuffer; // (US D_8006A8A8) (src: GUESS, high)
 u8 D_8006A8AC[0x4];
-OSMesgQueue D_8006A8B0;
-OSMesg D_8006A8C8;
+OSMesgQueue displayListDoneMesgQueue; // (US D_8006A8B0) (src: GUESS, high)
+OSMesg frameStartMesgBuffer; // (US D_8006A8C8) (src: GUESS, high)
 u8 D_8006A8CC[0x4];
-OSMesgQueue D_8006A8D0;
-OSMesg D_8006A8E8;
+OSMesgQueue frameStartMesgQueue; // (US D_8006A8D0) (src: GUESS, high)
+OSMesg controllerInitDoneMesgBuffer; // (US D_8006A8E8) (src: GUESS, medium)
 u8 D_8006A8EC[0x4];
-OSMesgQueue D_8006A8F0;
-OSMesgQueue D_8006A908;
-OSMesg D_8006A920[8];
+OSMesgQueue controllerInitDoneMesgQueue; // (US D_8006A8F0) (src: GUESS, medium)
+OSMesgQueue gfxSchedulerMesgQueue; // (US D_8006A908) (src: GUESS, high)
+OSMesg gfxSchedulerMesgBuffer[8]; // (US D_8006A920) (src: GUESS, high)
 BhGfxTask D_8006A940[2];
 s32 unpackedSize;
 s32 D_8006AA64;

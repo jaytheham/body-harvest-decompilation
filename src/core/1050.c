@@ -165,10 +165,10 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 		((BhAudioTask *)audioCmdBuffers[s2 + 2])->outBuf = alHeapDBAlloc(0, 0, arg0->heap, 1, D_800431AC * 4);
 	}
 
-	osCreateMesgQueue(&D_8003FD20, D_8003FD38, 8);
-	osCreateMesgQueue(&D_8003FCE8, D_8003FD00, 8);
-	osCreateThread(&D_8003FB38, 5, (void (*)(void *))func_80000730_1330, NULL, &D_80042DA8, arg1);
-	osStartThread(&D_8003FB38);
+	osCreateMesgQueue(&audioTaskDoneMesgQueue, audioTaskDoneMesgBuffer, 8);
+	osCreateMesgQueue(&audioSchedulerMesgQueue, audioSchedulerMesgBuffer, 8);
+	osCreateThread(&audioThread, 5, (void (*)(void *))func_80000730_1330, NULL, &D_80042DA8, arg1);
+	osStartThread(&audioThread);
 }
 
 void func_80000730_1330(s32 arg0) {
@@ -181,14 +181,14 @@ void func_80000730_1330(s32 arg0) {
 
 	done = 0;
 	lastInfo = 0;
-	osScAddClient(&scheduler, &client, &D_8003FCE8);
+	osScAddClient(&scheduler, &client, &audioSchedulerMesgQueue);
 	while (done == 0) {
-		osRecvMesg(&D_8003FCE8, &message, OS_MESG_BLOCK);
+		osRecvMesg(&audioSchedulerMesgQueue, &message, OS_MESG_BLOCK);
 		switch (((OSScMsg *)message)->type) {
 		case OS_SC_RETRACE_MSG:
 			if ((u32)&D_800431A0 * 0) {}
 			if (func_8000091C_151C(D_8003FB28[D_800431A0 % 3], lastInfo) != 0) {
-				osRecvMesg(&D_8003FD20, &message, OS_MESG_BLOCK);
+				osRecvMesg(&audioTaskDoneMesgQueue, &message, OS_MESG_BLOCK);
 				func_80000AD4_16D4(((BhAudioMsg *)message)->audioBuf);
 				lastInfo = ((BhAudioMsg *)message)->audioBuf;
 			}
@@ -232,7 +232,7 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 		return 0;
 	}
 	arg0->task.next = NULL;
-	arg0->task.msgQ = &D_8003FD20;
+	arg0->task.msgQ = &audioTaskDoneMesgQueue;
 	arg0->task.msg = (OSMesg)((u8 *)arg0 + 0x70);
 	arg0->task.flags = 2;
 	arg0->task.list.t.data_ptr = (u64 *)audioCmdBuffers[D_800312F4_31EF4];
@@ -313,7 +313,7 @@ s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
 	addr = addr - offset;
 	dmaBuffer->unk8 = addr;
 	dmaBuffer->unkC = D_800431A0;
-	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &D_80067F58);
+	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &audioDmaMesgQueue);
 	D_80031300_31F00 += 1;
 	addr = osVirtualToPhysical(buffer);
 	if (offset * 0) {}
@@ -341,7 +341,7 @@ void func_80000D0C_190C(void)
 	{
 		do
 		{
-			osRecvMesg(&D_80067F58, &sp40, OS_MESG_NOBLOCK);
+			osRecvMesg(&audioDmaMesgQueue, &sp40, OS_MESG_NOBLOCK);
 			var_s0 += 1;
 		}
 		while (var_s0 < ((u32) D_800312F0_31EF0));
@@ -407,7 +407,7 @@ void func_80000ED4_1AD4(void) {
 	s32 idx;
 
 	while (1) {
-		osRecvMesg(&D_800433A8, (OSMesg *)&sp58, OS_MESG_BLOCK);
+		osRecvMesg(&rumbleCommandMesgQueue, (OSMesg *)&sp58, OS_MESG_BLOCK);
 		if (D_80047678 == 1) {
 			func_8000FF40_10B40();
 			cmd = sp58->unk0;
@@ -438,7 +438,7 @@ void func_80000ED4_1AD4(void) {
 void func_80001050_1C50(s32 arg0) {
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 1;
-	osSendMesg(&D_800433A8, &D_80047578, 1);
+	osSendMesg(&rumbleCommandMesgQueue, &D_80047578, 1);
 }
 
 // US func_8000108C_1C8C (src: GUESS, high)
@@ -446,14 +446,14 @@ void func_80001050_1C50(s32 arg0) {
 void QueueRumbleStop(s32 arg0) {
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 0;
-	osSendMesg(&D_800433A8, &D_80047578, 1);
+	osSendMesg(&rumbleCommandMesgQueue, &D_80047578, 1);
 }
 
 void func_800010C4_1CC4(s32 arg0) {
 	D_80047694 = 0;
 	D_80047578.unk4 = arg0;
 	D_80047578.unk0 = 2;
-	osSendMesg(&D_800433A8, &D_80047578, 1);
+	osSendMesg(&rumbleCommandMesgQueue, &D_80047578, 1);
 }
 
 // US func_80001108_1D08 (src: GUESS, medium)
@@ -546,9 +546,9 @@ void func_80001424_2024(void) {
 	D_800476A2 = 1;
 	__osActiveQueue2 = 1;
 	D_800475D0.button = 0x9000;
-	osCreateMesgQueue(&D_800433A8, &D_800433C0, 1);
-	osCreateThread(&D_800433C8, 0xA, (void (*)(void *))func_80000ED4_1AD4, 0, &D_80047578, 0xF);
-	osStartThread(&D_800433C8);
+	osCreateMesgQueue(&rumbleCommandMesgQueue, &rumbleCommandMesgBuffer, 1);
+	osCreateThread(&rumbleThread, 0xA, (void (*)(void *))func_80000ED4_1AD4, 0, &D_80047578, 0xF);
+	osStartThread(&rumbleThread);
 	osCreateMesgQueue(&motorMesgQueue, &D_800433A4, 1);
 	osSetEventMesg(5, &motorMesgQueue, D_800433A0);
 	osContInit(&motorMesgQueue, &bitpattern, contStatus);
@@ -560,7 +560,7 @@ void func_80001424_2024(void) {
 	D_800476A0 = 0;
 	osContSetCh(2);
 	guess_restoreSavedData();
-	osSendMesg(&D_8006A8F0, 0, 0);
+	osSendMesg(&controllerInitDoneMesgQueue, 0, 0);
 	D_800475E8 = 0;
 	D_800475EC = 1;
 	D_800475F0 = 0;

@@ -1540,7 +1540,7 @@ void func_802D6890_255FD0(u8 arg0)
 	spBA = D_8014DD50[spBE].unkC;
 	spB8 = D_8014DD50[spBC].unkC;
 	sp54 = &alienTypes[sp6A];
-	if (alienInstances[arg0].hitPoints < (((s32)sp54->unk3A) / 4))
+	if (alienInstances[arg0].hitPoints < (((s32)sp54->healthMeterSize) / 4))
 	{
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}
@@ -2356,7 +2356,7 @@ void func_802D9510_258C50(u8 arg0) {
 		if ((dx * dx + dz * dz) >= 0xC5C11 && (dx * dx + dz * dz) < 0xCF850 &&
 			func_80084FE8_93F98(arg0, 0x400) &&
 			alienInstances[arg0].positionY >= D_80052B34->positionY &&
-			(alienTypes[typeIndex].unk3A / 4) < alienInstances[arg0].hitPoints) {
+			(alienTypes[typeIndex].healthMeterSize / 4) < alienInstances[arg0].hitPoints) {
 			if (func_800038E0_44E0() % 2) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
@@ -2405,7 +2405,7 @@ void func_802D9510_258C50(u8 arg0) {
 		if (alienInstances[arg0].unk3C == 0 ||
 			dx * dx + dz * dz < 0x57E40 ||
 			alienInstances[arg0].positionY < D_80052B34->positionY - 0x32 ||
-			(alienTypes[typeIndex].unk3A / 4) >= alienInstances[arg0].hitPoints) {
+			(alienTypes[typeIndex].healthMeterSize / 4) >= alienInstances[arg0].hitPoints) {
 			alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKF);
 		}
 		a3 = 0x12C;
@@ -2936,7 +2936,7 @@ void func_802DAEDC_25A61C(u8 arg0) {
 		CreateLightningEffect(alienInstances[arg0].positionX, (s16)(alienInstances[arg0].positionY + 0x3C), alienInstances[arg0].positionZ,
 						   alienInstances[arg0].positionX, alienInstances[arg0].positionY - 0x14, alienInstances[arg0].positionZ, 1);
 
-		if (((u32)D_80052A8C % (u32)(((alienInstances[arg0].hitPoints * 15) / alienTypes[sp8C].unk3A) + 8)) == 0) {
+		if (((u32)D_80052A8C % (u32)(((alienInstances[arg0].hitPoints * 15) / alienTypes[sp8C].healthMeterSize) + 8)) == 0) {
 			position.x = alienInstances[arg0].positionX;
 			position.z = alienInstances[arg0].positionZ;
 			CreateLandRingEffect(&position, 0, 0xC8, 0xFF, (u8 *)&sp78, 0x96, 0xA, 0);
@@ -3140,8 +3140,8 @@ void func_802DB7B8_25AEF8(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 void func_802DBD08_25B448(u8 arg0, s32 arg1, s32 arg2) {
 	f32 scale = D_802DF3A4_25EAE4;
 	
-	alienTypes[alienInstances[arg0].typeIndex].unk34 = (s16)(s32)((f32)arg1 * scale);
-	alienTypes[alienInstances[arg0].typeIndex].unk36 = (s16)(s32)((f32)arg2 * scale);
+	alienTypes[alienInstances[arg0].typeIndex].shadowWidth = (s16)(s32)((f32)arg1 * scale);
+	alienTypes[alienInstances[arg0].typeIndex].shadowDepth = (s16)(s32)((f32)arg2 * scale);
 }
 
 void func_802DBD84_25B4C4(u8 arg0) {

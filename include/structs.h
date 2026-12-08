@@ -512,7 +512,7 @@ typedef struct {
 	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
 	/* 0x1A */ u16 depth; // AI - object/room depth (dimension, halved for positioning & culling) (US unk1A) (src: GUESS, high)
 	/* 0x1C */ u8 pad1C[0x2]; // AI - pad1C[0] = signed height offset written to the instance's unk4
-	/* 0x1E */ u16 unk1E; // Animation duration in frames
+	/* 0x1E */ u16 animationDurationFrames; // Animation duration in frames (US unk1E)
 	/* 0x20 */ f32 unk20; // AI - animation speed/magnitude (float, e.g. 0.1 / 2.0 / 5.0 / 25.0)
 	/* 0x24 */ s16 unk24; // AI - interaction angle in degrees
 	/* 0x26 */ s16 unk26; // AI - base offset for animated geometry (X)
@@ -547,12 +547,12 @@ typedef struct {
 	/* 0x14 */ s32 headings[3];
 	/* 0x20 */ s32 frames[3];
 	/* 0x2C */ s32 unk2C; // character / vehicle id
-	/* 0x30 */ s16 unk30; // min frame
-	/* 0x32 */ s16 unk32; // max frame
-	/* 0x34 */ f32 unk34; // base speed
-	/* 0x38 */ s16 unk38; // speed-curve start frame
+	/* 0x30 */ s16 minFrame; // min frame (US unk30)
+	/* 0x32 */ s16 maxFrame; // max frame (US unk32)
+	/* 0x34 */ f32 baseSpeed; // base speed (US unk34)
+	/* 0x38 */ s16 speedCurveStartFrame; // speed-curve start frame (US unk38)
 	/* 0x3A */ s16 unk3A;
-	/* 0x3C */ f32 *unk3C; // speed curve pointer (2000.0f sentinel-terminated)
+	/* 0x3C */ f32 *speedCurve; // speed curve pointer (2000.0f sentinel-terminated) (US unk3C)
 } Unk165E60Path; /* size = 0x40 */
 
 typedef struct {
@@ -1278,7 +1278,7 @@ typedef struct {
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
-	/* 0x1A */ u8 unk1A; // typeIndex
+	/* 0x1A */ u8 typeIndex; // typeIndex (US unk1A)
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints;
 	/* 0x1E */ s16 unk1E;
@@ -1371,10 +1371,10 @@ typedef struct {
 	/* 0x2E */ s16 unk2E;
 	/* 0x30 */ s16 unk30;
 	/* 0x32 */ u16 unk32;
-	/* 0x34 */ s16 unk34; // Width of main shadow
-	/* 0x36 */ s16 unk36; // Depth of main shadow
+	/* 0x34 */ s16 shadowWidth; // Width of main shadow (US unk34)
+	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
 	/* 0x38 */ s16 unk38;
-	/* 0x3A */ u16 unk3A; // Health meter size
+	/* 0x3A */ u16 healthMeterSize; // Health meter size (US unk3A)
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
 	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)
@@ -1418,14 +1418,14 @@ typedef struct {
 	/* 0x02 */ s16 xPosition;
 	/* 0x04 */ s16 yPosition;
 	/* 0x06 */ u8 pad6[2];
-	/* 0x08 */ s32 unk8; // Seconds before wave spawns after triggered
+	/* 0x08 */ s32 spawnDelaySeconds; // Seconds before wave spawns after triggered (US unk8)
 	/* 0x0C */ u8 unkC;
 	/* 0x0D */ u8 unkD;
-	/* 0x0E */ u8 unkE; // 0xE = If != 0 wave respawns when destroyed
-	/* 0x0F */ s8 unkF; // Y axis rotation applied to aliens (0 = facing North, 63 = East)
-	/* 0x10 */ u8 unk10; // Count of aliens intially spawned still alive
+	/* 0x0E */ u8 respawnsWhenDestroyed; // 0xE = If != 0 wave respawns when destroyed (US unkE)
+	/* 0x0F */ s8 alienYRotation; // Y axis rotation applied to aliens (0 = facing North, 63 = East) (US unkF)
+	/* 0x10 */ u8 aliveAlienCount; // Count of aliens intially spawned still alive (US unk10)
 	/* 0x11 */ u8 unk11;
-	/* 0x12 */ u8 unk12; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions
+	/* 0x12 */ u8 stage; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions (US unk12)
 	/* 0x13 */ s8 unk13;
 } AlienWaveInstance; /* size = 0x14 */
 
@@ -1631,7 +1631,7 @@ typedef struct {
 	/* 0x02 */ s16 yCoord;
 	/* 0x04 */ s16 zCoord;
 	/* 0x06 */ u8 buildingType;
-	/* 0x07 */ u8 unk7; // number of humans inside building
+	/* 0x07 */ u8 humansInside; // number of humans inside building (US unk7)
 	union {
 		struct {
 			/* 0x08 */ u8 isDestroyable;
@@ -3275,14 +3275,14 @@ typedef struct {
 } TileCoord; /* stride = 0x4 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
-	/* 0x06 */ s16 unk6; // X velocity
-	/* 0x08 */ s16 unk8; // Y velocity
-	/* 0x0A */ s16 unkA; // Z velocity
-	/* 0x0C */ s16 unkC; // Powerup type
-	/* 0x0E */ s16 unkE; // Remaining lifetime
+	/* 0x00 */ s16 positionX; // X position (US unk0)
+	/* 0x02 */ s16 positionY; // Y position (US unk2)
+	/* 0x04 */ s16 positionZ; // Z position (US unk4)
+	/* 0x06 */ s16 velocityX; // X velocity (US unk6)
+	/* 0x08 */ s16 velocityY; // Y velocity (US unk8)
+	/* 0x0A */ s16 velocityZ; // Z velocity (US unkA)
+	/* 0x0C */ s16 powerupType; // Powerup type, -1 for a free slot (US unkC)
+	/* 0x0E */ s16 remainingLifetime; // Remaining lifetime (US unkE)
 	/* 0x10 */ s16 unk10; // Effect slot index?
 } PowerupItem; /* stride = 0x12 */
 

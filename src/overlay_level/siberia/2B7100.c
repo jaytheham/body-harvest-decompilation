@@ -898,10 +898,10 @@ void func_802D5980_2B7DB0(void)
 
 	if (func_8000726C_7E6C(0x0D) != 0)
 	{
-		buildingInstances[69].unk7 = 0;
-		buildingInstances[80].unk7 = 0;
-		buildingInstances[65].unk7 = 0;
-		buildingInstances[86].unk7 = 0;
+		buildingInstances[69].humansInside = 0;
+		buildingInstances[80].humansInside = 0;
+		buildingInstances[65].humansInside = 0;
+		buildingInstances[86].humansInside = 0;
 		func_8011C080_12B030(0x45);
 		func_8011C080_12B030(0x50);
 		func_8011C080_12B030(0x41);
@@ -1283,7 +1283,7 @@ void func_802D6A70_2B8EA0(void) {
 			alienInstances[sp3F].targetZ = buildingInstances[D_802E30F8].zCoord + (s32)(temp_f6 * 415.0 + 130.0 * ((f64)(f32)sp26 / 32768.0));
 			func_80080510_8F4C0(sp3F);
 			osSyncPrintf("Add Person @ posn %d, %d, %d\n", alienInstances[sp3F].positionX, alienInstances[sp3F].positionY, alienInstances[sp3F].positionZ);
-			if (buildingInstances[D_802E30F8].unk7 == 0) {
+			if (buildingInstances[D_802E30F8].humansInside == 0) {
 				DequeueCallback(func_802D6A70_2B8EA0);
 				D_8014D17E++;
 				D_800476A2 = 1;
@@ -1315,7 +1315,7 @@ void func_802D6CA0_2B90D0(void) {
 			buildingType = func_8011D260_12C210((s8)gridX, (s8)gridZ);
 		}
 		if (buildingType == 0x45 || buildingType == 0x50 || buildingType == 0x41 || buildingType == 0x56) {
-			if (buildingInstances[buildingType].unk7 != 0) {
+			if (buildingInstances[buildingType].humansInside != 0) {
 				dx = D_80052B34->positionX - buildingInstances[buildingType].xCoord;
 				dz = D_80052B34->positionZ - buildingInstances[buildingType].zCoord;
 				angle = (buildingInstances[buildingType].unk8 & 3) << 14;
@@ -2355,7 +2355,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 				D_8014DD50[limbJoint].unk4 + branch->unk4,
 				(s32)velocityX, 0xF,
 				(s32)velocityZ);
-			alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX,
+			alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX,
 				alienInstances[arg0].positionY + 0x46, alienInstances[arg0].positionZ,
 				type->unkC, alienInstances[arg0].unk2C, 0xF0, 0x78, 0);
 		}
@@ -2654,7 +2654,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 		if (distSq >= 0x127691 && distSq < 0x1312D0 &&
 			func_80084FE8_93F98(arg0, 0x400) &&
 			D_80052B34->positionY >= waterLevel &&
-			alienTypes[typeIndex].unk3A / 4 < alienInstances[arg0].hitPoints) {
+			alienTypes[typeIndex].healthMeterSize / 4 < alienInstances[arg0].hitPoints) {
 			if (func_800038E0_44E0() % 2) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
@@ -2717,7 +2717,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 			alienInstances[arg0].speed = distSq;
 		}
 		if (alienInstances[arg0].unk3C == 0 || (dx * dx + dz * dz) < 0x57E40 ||
-		alienTypes[typeIndex].unk3A / 4 >= alienInstances[arg0].hitPoints) {
+		alienTypes[typeIndex].healthMeterSize / 4 >= alienInstances[arg0].hitPoints) {
 			alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE);
 		}
 		clearance = 0xC8;
@@ -3458,7 +3458,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 	if (alienInstances[arg0].unk24 == 0) {
 		flags = alienInstances[arg0].flags;
 		if (!(flags & 0xC000)) {
-			if (alienInstances[arg0].hitPoints < alienTypes[typeIndex].unk3A / 4 ||
+			if (alienInstances[arg0].hitPoints < alienTypes[typeIndex].healthMeterSize / 4 ||
 				((playerCoordinate = D_80052B34->positionX) >= (s16)-0x171C && playerCoordinate < (s16)-0x1333 &&
 				 (playerCoordinate = D_80052B34->positionZ) >= 0x526C && playerCoordinate < 0x5655)) {
 				alienInstances[arg0].flags = flags | ALIEN_FLAG_UNKF;

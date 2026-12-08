@@ -237,7 +237,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 	tempS6 = tempS6 * 10 + 0x10; sp80 = ((spFC - sp100) * 0xA) + 0xA; do {
 		sp70 = (tempS6 - varS4) * 4;
 
-		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 		func_80011E14_12A14(0);
 		func_80004CC8_58C8();
 		func_80004D38_5938();
@@ -507,7 +507,8 @@ void func_800839F0_53EA0(f32 *arg0, f32 *arg1) {
 }
 
 // AI - Allocates an entry in the D_800DE130 pool; returns index or 0xFB if full
-u8 func_80083A58_53F08(u8 arg0) {
+// US func_80083A58_53F08 (src: GUESS, high)
+u8 AllocateFrontendEffect(u8 arg0) {
 	u8 orig;
 	u8 j;
 
@@ -537,7 +538,8 @@ u8 func_80083A58_53F08(u8 arg0) {
 }
 
 // AI - Marks a D_800DE130 entry as freed (0xFA), decrements count, updates min index
-void func_80083B14_53FC4(u8 arg0) {
+// US func_80083B14_53FC4 (src: GUESS, high)
+void FreeFrontendEffect(u8 arg0) {
 	if (D_800DE130[arg0].type != 0xFA) {
 		D_800DE130[arg0].type = 0xFA;
 		D_800DE838--;
@@ -548,7 +550,8 @@ void func_80083B14_53FC4(u8 arg0) {
 }
 
 // AI - Allocates an entry in the D_800DE840 linked list pool; returns index or -3 if full
-s16 func_80083B7C_5402C(u8 arg0) {
+// US func_80083B7C_5402C (src: GUESS, high)
+s16 AllocateFrontendEffectUnit(u8 arg0) {
 	s16 idx;
 	s16 i;
 
@@ -588,18 +591,19 @@ s16 func_80083B7C_5402C(u8 arg0) {
 }
 
 // AI - Allocate 3 linked entries for arg0; free on failure, return first idx or -3
-s16 func_80083C98_54148(u8 arg0) {
+// US func_80083C98_54148 (src: GUESS, high)
+s16 AllocateFrontendTripleEffectUnit(u8 arg0) {
 	s16 result, idx2;
 
-	result = func_80083B7C_5402C(arg0);
+	result = AllocateFrontendEffectUnit(arg0);
 	if (result != -3) {
-		idx2 = func_80083B7C_5402C(arg0);
+		idx2 = AllocateFrontendEffectUnit(arg0);
 		if (idx2 == -3) {
-			func_80083DBC_5426C(result, arg0);
+			FreeFrontendEffectUnit(result, arg0);
 			result = -3;
-		} else if (func_80083B7C_5402C(arg0) == -3) {
-			func_80083DBC_5426C(result, arg0);
-			func_80083DBC_5426C(idx2, arg0);
+		} else if (AllocateFrontendEffectUnit(arg0) == -3) {
+			FreeFrontendEffectUnit(result, arg0);
+			FreeFrontendEffectUnit(idx2, arg0);
 			result = -3;
 		}
 	}
@@ -607,13 +611,14 @@ s16 func_80083C98_54148(u8 arg0) {
 }
 
 // AI - Allocates two linked entries; rolls back both on allocation failure
-s16 func_80083D50_54200(u8 arg0) {
+// US func_80083D50_54200 (src: GUESS, high)
+s16 AllocateFrontendDoubleEffectUnit(u8 arg0) {
 	s16 result;
 
-	result = func_80083B7C_5402C(arg0);
+	result = AllocateFrontendEffectUnit(arg0);
 	if (result != -3) {
-		if (func_80083B7C_5402C(arg0) == -3) {
-			func_80083DBC_5426C(result, arg0);
+		if (AllocateFrontendEffectUnit(arg0) == -3) {
+			FreeFrontendEffectUnit(result, arg0);
 			result = -3;
 		}
 	}
@@ -621,7 +626,8 @@ s16 func_80083D50_54200(u8 arg0) {
 }
 
 // Frees a D_800DE840 linked-list entry and updates its parent chain.
-void func_80083DBC_5426C(s16 arg0, u8 arg1) {
+// US func_80083DBC_5426C (src: GUESS, high)
+void FreeFrontendEffectUnit(s16 arg0, u8 arg1) {
 	EffectSlot *parent;
 	s32 temp_a3;
 	s16 temp_v1;
@@ -700,34 +706,37 @@ void func_80083DBC_5426C(s16 arg0, u8 arg1) {
 }
 
 // AI - Frees three linked entries from the D_800DE840 pool chain
-void func_80083F8C_5443C(s16 arg0, u8 arg1) {
+// US func_80083F8C_5443C (src: GUESS, high)
+void FreeFrontendTripleEffectUnit(s16 arg0, u8 arg1) {
 	s16 sp1E;
 	u8 sp27;
 
 	if (arg0 >= 0 && arg0 < 450 && arg1 < 150) {
 		sp1E = linkedEffectPool[arg0].unk4;
 		sp27 = arg1;
-		func_80083DBC_5426C(arg0 & 0xFFFFFFFFu, arg1);
+		FreeFrontendEffectUnit(arg0 & 0xFFFFFFFFu, arg1);
 		arg0 = linkedEffectPool[sp1E].unk4;
-		func_80083DBC_5426C(sp1E, sp27);
-		func_80083DBC_5426C(arg0, sp27);
+		FreeFrontendEffectUnit(sp1E, sp27);
+		FreeFrontendEffectUnit(arg0, sp27);
 	}
 }
 
 // AI - Frees two linked entries from the D_800DE840 pool
-void func_8008404C_544FC(s16 arg0, u8 arg1) {
+// US func_8008404C_544FC (src: GUESS, high)
+void FreeFrontendDoubleEffectUnit(s16 arg0, u8 arg1) {
 	if (arg0 >= 0 && arg0 < 0x1C2 && arg1 < 0x96) {
 		s16 val = linkedEffectPool[arg0].unk4;
-		func_80083DBC_5426C(arg0, arg1);
-		func_80083DBC_5426C(val, arg1);
+		FreeFrontendEffectUnit(arg0, arg1);
+		FreeFrontendEffectUnit(val, arg1);
 	}
 }
 
 // AI - Frees all active linked entries for a given D_800DE130 parent
-void func_800840C4_54574(u8 arg0) {
+// US func_800840C4_54574 (src: GUESS, high)
+void FreeAllFrontendEffectUnits(u8 arg0) {
 	if (D_800DE130[arg0].numUints > 0) {
 		do {
-			func_80083DBC_5426C(D_800DE130[arg0].unk6, arg0);
+			FreeFrontendEffectUnit(D_800DE130[arg0].unk6, arg0);
 		} while (D_800DE130[arg0].numUints > 0);
 	}
 }
@@ -739,7 +748,7 @@ void func_8008412C_545DC(u8 arg0, u8 arg1) {
 	s16 index;
 	u8 *temp_s0;
 
-	if ((arg0 != 0xFB) && ((index = func_80083B7C_5402C(arg0)) != -3)) {
+	if ((arg0 != 0xFB) && ((index = AllocateFrontendEffectUnit(arg0)) != -3)) {
 		temp_s0 = (u8 *)&linkedEffectPool[index].unk8;
 		temp_s0[1] = (func_800038E0_44E0() % 4);
 		temp_s0[2] = (func_800038E0_44E0() % 10) + 1;
@@ -778,12 +787,12 @@ u8 func_80084324_547D4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	u8 var_s0;
 	Frontend52690InterpolationParticle *temp_v1;
 
-	temp_s2 = func_80083A58_53F08(0);
+	temp_s2 = AllocateFrontendEffect(0);
 	if (temp_s2 != 0xFB) {
-		temp_v0_2 = func_80083B7C_5402C(temp_s2);
+		temp_v0_2 = AllocateFrontendEffectUnit(temp_s2);
 		sp2A = temp_v0_2;
 		if (temp_v0_2 == -3) {
-			func_80083B14_53FC4(temp_s2);
+			FreeFrontendEffect(temp_s2);
 		} else {
 			D_800DE130[temp_s2].unkA = temp_v0_2;
 			temp_v1 = (Frontend52690InterpolationParticle *)&linkedEffectPool[temp_v0_2];
@@ -827,7 +836,7 @@ void func_80084508_549B8(u8 arg0) {
 			if (((u8 *)view)[0] < 0x19) {
 				s16 next = linkedEffectPool[cur].unk4;
 
-				func_80083DBC_5426C(cur, arg0);
+				FreeFrontendEffectUnit(cur, arg0);
 				func_8008412C_545DC(arg0, 0);
 				cur = next;
 				continue;
@@ -887,8 +896,8 @@ void func_8008472C_54BDC(u8 arg0) {
 	ptr = (s16 *)((u8 *)&linkedEffectPool[D_800DE130[arg0].unkA] + 8);
 	ptr[6]--;
 	if (ptr[6] == 0) {
-		func_800840C4_54574(arg0);
-		func_80083B14_53FC4(arg0);
+		FreeAllFrontendEffectUnits(arg0);
+		FreeFrontendEffect(arg0);
 	} else {
 		ptr[0] += ptr[3];
 		ptr[1] += ptr[4];
@@ -1185,7 +1194,7 @@ void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	s16 spreadZ;
 
 	template = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[D_800DE130[arg0].unk6].unk8;
-	spawnIdx = func_80083B7C_5402C(arg0);
+	spawnIdx = AllocateFrontendEffectUnit(arg0);
 	if (spawnIdx == -3) {
 		return;
 	}
@@ -1261,15 +1270,15 @@ void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 	} state;
 	Vec3f direction;
 
-	temp_s5 = func_80083A58_53F08(1);
+	temp_s5 = AllocateFrontendEffect(1);
 	if (temp_s5 == 0xFB) {
 		return;
 	}
 
-	state.value = func_80083B7C_5402C(temp_s5);
+	state.value = AllocateFrontendEffectUnit(temp_s5);
 	temp_v0 = state.value;
 	if (state.value == -3) {
-		func_80083B14_53FC4(temp_s5);
+		FreeFrontendEffect(temp_s5);
 		return;
 	}
 
@@ -1309,14 +1318,14 @@ void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 	u8 temp_a0;
 	u8 var_s0;
 
-	temp_s2 = func_80083A58_53F08(1);
+	temp_s2 = AllocateFrontendEffect(1);
 	if (temp_s2 == 0xFB) {
 		return;
 	}
 
-	temp_v0 = func_80083B7C_5402C(temp_s2);
+	temp_v0 = AllocateFrontendEffectUnit(temp_s2);
 	if (temp_v0 == -3) {
-		func_80083B14_53FC4(temp_s2);
+		FreeFrontendEffect(temp_s2);
 		return;
 	}
 
@@ -1358,8 +1367,8 @@ void func_80085FF0_564A0(u8 arg0) {
 	while ((currentIdx != -5) && (currentIdx != -6)) {
 		if (startUnk8->unkA == 2) {
 			if (startUnk8->unk9 == 0) {
-				func_800840C4_54574(arg0);
-				func_80083B14_53FC4(arg0);
+				FreeAllFrontendEffectUnits(arg0);
+				FreeFrontendEffect(arg0);
 				return;
 			}
 			particle = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[currentIdx].unk8;
@@ -1383,13 +1392,13 @@ void func_80085FF0_564A0(u8 arg0) {
 			if (particle->unk9 < 0xF) {
 
 				if (D_800DE130[arg0].numUints < 3) {
-					func_800840C4_54574(arg0);
-					func_80083B14_53FC4(arg0);
+					FreeAllFrontendEffectUnits(arg0);
+					FreeFrontendEffect(arg0);
 					return;
 				}
 
 				next = linkedEffectPool[currentIdx].unk4;
-				func_80083DBC_5426C(currentIdx, arg0);
+				FreeFrontendEffectUnit(currentIdx, arg0);
 				currentIdx = next;
 				continue;
 			}
@@ -1546,7 +1555,7 @@ s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg
 	u8 localColors[4][3];
 	s32 strength;
 
-	ret = func_80083C98_54148(0x95);
+	ret = AllocateFrontendTripleEffectUnit(0x95);
 	if (ret != -3) {
 		parentIndex = linkedEffectPool[ret].unk4;
 		parent.address = (u32)&linkedEffectPool[parentIndex];
@@ -1675,7 +1684,7 @@ void func_800870AC_5755C(void) {
 
 		if (entryBytes->bytes[0xC] >= (0x23 / linkedBytes->bytes[0xB])) {
 			nextIdx = linkedEffectPool[linkedIdx].unk4;
-			func_80083F8C_5443C(idx, 0x95);
+			FreeFrontendTripleEffectUnit(idx, 0x95);
 			idx = nextIdx;
 			continue;
 		}
@@ -1914,7 +1923,7 @@ s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 ar
 		return -3;
 	}
 
-	ret = func_80083C98_54148(0x94);
+	ret = AllocateFrontendTripleEffectUnit(0x94);
 	if (ret != -3) {
 		parentIndex = linkedEffectPool[ret].unk4;
 		parentIndex &= -1;
@@ -2088,7 +2097,7 @@ void func_80088BDC_5908C(void) {
 				}
 
 				nextIndex = motionNode->unk4;
-				func_80083F8C_5443C(index, 0x94);
+				FreeFrontendTripleEffectUnit(index, 0x94);
 				index = nextIndex;
 			} else {
 				index = motionNode->unk4;
@@ -2186,13 +2195,13 @@ u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
 	{
 		return 0xFB;
 	}
-	allocId = func_80083A58_53F08(4);
+	allocId = AllocateFrontendEffect(4);
 	if (allocId != 0xFB)
 	{
-		idx = func_80083B7C_5402C(allocId);
+		idx = AllocateFrontendEffectUnit(allocId);
 		if (idx == 0xFB)
 		{
-			func_80083B14_53FC4(allocId);
+			FreeFrontendEffect(allocId);
 			allocId = 0xFB;
 		}
 		else
@@ -2239,7 +2248,7 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	if (D_800DE130[arg3].type != 4) {
 		return;
 	}
-	idx = func_80083B7C_5402C(arg3);
+	idx = AllocateFrontendEffectUnit(arg3);
 	if (idx == -3) {
 		return;
 	}
@@ -2290,10 +2299,10 @@ void func_800894A0_59950(u8 arg0) {
 			s16 next;
 
 			next = linkedEffectPool[idx].unk4;
-			func_80083DBC_5426C(idx, slot);
+			FreeFrontendEffectUnit(idx, slot);
 			if (entry130->numUints == 1) {
-				func_80083DBC_5426C(entry130->unk6, slot);
-				func_80083B14_53FC4(slot);
+				FreeFrontendEffectUnit(entry130->unk6, slot);
+				FreeFrontendEffect(slot);
 				return;
 			}
 			idx = next;
@@ -2348,7 +2357,7 @@ void func_800899F0_59EA0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 	u8* ptr;
 
 	if (D_800DE818 < 0x41) {
-		idx = func_80083B7C_5402C(0x93);
+		idx = AllocateFrontendEffectUnit(0x93);
 		if (idx != -3) {
 			linkedEffectPool[idx].unkA = 0;
 			linkedEffectPool[idx].unk11 = 0;
@@ -2500,7 +2509,7 @@ void func_8008A094_5A544(u8 arg0) {
 	headIndex &= -1;
 	templateIndex = linkedEffectPool[headIndex].unk4;
 	head[0] = &linkedEffectPool[headIndex];
-	index = func_80083B7C_5402C(arg0);
+	index = AllocateFrontendEffectUnit(arg0);
 	if (index == -3) {
 		return;
 	}
@@ -2555,11 +2564,11 @@ u8 func_8008A460_5A910(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, 
 	s16 temp;
 	u8 slot;
 
-	slot = func_80083A58_53F08(6);
+	slot = AllocateFrontendEffect(6);
 	if (slot != 0xFB) {
-		idx = func_80083D50_54200(slot);
+		idx = AllocateFrontendDoubleEffectUnit(slot);
 		if (idx == -3) {
-			func_80083B14_53FC4(slot);
+			FreeFrontendEffect(slot);
 			return 0xFB;
 		}
 
@@ -2652,21 +2661,21 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 				if ((visual->mode == 0) && (particle->position[1] <= 0)) {
 					func_800899F0_59EA0(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
 					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
-						func_800840C4_54574(effectId);
-						func_80083B14_53FC4(effectId);
+						FreeAllFrontendEffectUnits(effectId);
+						FreeFrontendEffect(effectId);
 						return;
 					}
 					nextIdx = linkedEffectPool[idx].unk4;
-					func_80083DBC_5426C(idx, effectId);
+					FreeFrontendEffectUnit(idx, effectId);
 					idx = nextIdx;
 				} else if ((visual->mode == 1) && (particle->position[1] < -0x1F3)) {
 					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
-						func_800840C4_54574(effectId);
-						func_80083B14_53FC4(effectId);
+						FreeAllFrontendEffectUnits(effectId);
+						FreeFrontendEffect(effectId);
 						return;
 					}
 					nextIdx = linkedEffectPool[idx].unk4;
-					func_80083DBC_5426C(idx, effectId);
+					FreeFrontendEffectUnit(idx, effectId);
 					idx = nextIdx;
 				} else {
 					idx = linkedEffectPool[idx].unk4;
@@ -2817,7 +2826,7 @@ void func_8008AEC8_5B378(u8 arg0) {
 	Frontend52690Unk8Motion *source;
 
 	srcIdx = D_800DE130[arg0].unk6;
-	dstIdx = func_80083B7C_5402C(arg0);
+	dstIdx = AllocateFrontendEffectUnit(arg0);
 	if (dstIdx != -3) {
 		destination = (Unk8008B264NodeSub *)(s32)&linkedEffectPool[dstIdx].unk8;
 		linkedEffectPool[dstIdx].unk2 = (func_800038E0_44E0() % 0x1C) + 0x1C;
@@ -2841,11 +2850,11 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u
 	s16 idx;
 	s32 new_var;
 	u8 allocId;
-	allocId = func_80083A58_53F08(7);
+	allocId = AllocateFrontendEffect(7);
 	if (allocId != 0xFB) {
-		idx = func_80083B7C_5402C(allocId);
+		idx = AllocateFrontendEffectUnit(allocId);
 		if (idx == (-3)) {
-			func_80083B14_53FC4(allocId);
+			FreeFrontendEffect(allocId);
 			return 0xFB;
 		}
 		linkedEffectPool[idx].unk8 = arg0;
@@ -2877,14 +2886,14 @@ void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
 		if (entry->type == 7) {
 			if (arg1 == 0) {
 				if (entry->numUints < 2) {
-					func_800840C4_54574(arg0);
-					func_80083B14_53FC4(arg0);
+					FreeAllFrontendEffectUnits(arg0);
+					FreeFrontendEffect(arg0);
 					return;
 				}
 				linkedEffectPool[entry->unk6].unk11 = 0;
 			} else if (arg1 == 1) {
-				func_800840C4_54574(arg0);
-				func_80083B14_53FC4(arg0);
+				FreeAllFrontendEffectUnits(arg0);
+				FreeFrontendEffect(arg0);
 			}
 		}
 	}
@@ -2909,13 +2918,13 @@ void func_8008B264_5B714(u8 arg0) {
 
 		if (node->unk11 < 0xB) {
 			if ((entry->numUints < 3) && (linkedEffectPool[entry->unk6].unk11 == 0)) {
-				func_800840C4_54574(id);
-				func_80083B14_53FC4(id);
+				FreeAllFrontendEffectUnits(id);
+				FreeFrontendEffect(id);
 				return;
 			}
 
 			nextIdx = node->unk4;
-			func_80083DBC_5426C(idx, id);
+			FreeFrontendEffectUnit(idx, id);
 			idx = nextIdx;
 		} else {
 			if (nodeSub->unkD == 0) {
@@ -2980,7 +2989,7 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	u8 i;
 	Frontend52690LineParticle *entry;
 
-	effectId = func_80083A58_53F08(9);
+	effectId = AllocateFrontendEffect(9);
 	if (effectId != 0xFB) {
 		delta.x = arg3 - arg0;
 		delta.y = arg4 - arg1;
@@ -3004,10 +3013,10 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 		step.z = delta.z / stepCount;
 
 		for (i = 0; i <= stepCount; i++) {
-			idx = func_80083B7C_5402C(effectId);
+			idx = AllocateFrontendEffectUnit(effectId);
 			if (idx == -3) {
-				func_800840C4_54574(effectId);
-				func_80083B14_53FC4(effectId);
+				FreeAllFrontendEffectUnits(effectId);
+				FreeFrontendEffect(effectId);
 				return 0xFB;
 			}
 
@@ -3026,8 +3035,8 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 // AI - Frees a type-9 particle effect
 void func_8008BAD8_5BF88(u8 arg0) {
 	if (arg0 != 0xFB && D_800DE130[arg0].type == 9) {
-		func_800840C4_54574(arg0);
-		func_80083B14_53FC4(arg0);
+		FreeAllFrontendEffectUnits(arg0);
+		FreeFrontendEffect(arg0);
 	}
 }
 
@@ -3049,8 +3058,8 @@ void func_8008BB38_5BFE8(u8 arg0) {
 			idx = linkedEffectPool[idx].unk4;
 		} else {
 			if (ptrA1[3] == 0) {
-				func_800840C4_54574(arg0);
-				func_80083B14_53FC4(arg0);
+				FreeAllFrontendEffectUnits(arg0);
+				FreeFrontendEffect(arg0);
 				return;
 			}
 			ptrA0[3]--;
@@ -3291,7 +3300,7 @@ void func_8008BC00_5C0B0(u8 arg0) {
 void func_8008C73C_5CBEC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, s16 arg6, s16 arg7, s16 arg8, u8 arg9) {
 	s32 idx;
 
-	idx = func_80083B7C_5402C(0x92);
+	idx = AllocateFrontendEffectUnit(0x92);
 	if (idx != -3) {
 		linkedEffectPool[idx].unk8 = arg0;
 		linkedEffectPool[idx].unkA = arg1;
@@ -3326,7 +3335,7 @@ void func_8008C7E4_5CC94(void) {
 				var_s0 = linkedEffectPool[var_s0].unk4;
 			} else {
 				var_s1 = linkedEffectPool[var_s0].unk4;
-				func_80083DBC_5426C(var_s0, 0x92);
+				FreeFrontendEffectUnit(var_s0, 0x92);
 				var_s0 = var_s1;
 			}
 		} while ((var_s0 != -5) && (var_s0 != -6));
@@ -4420,7 +4429,7 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 6:
-			func_800840C4_54574(0x93);
+			FreeAllFrontendEffectUnits(0x93);
 			break;
 
 		case 7:
