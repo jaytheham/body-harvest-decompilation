@@ -6966,7 +6966,8 @@ void DrawSpinnerTrailEffect(u8 arg0) {
 	}
 }
 
-void func_800D6A84_E5A34(u8 arg0)
+// US func_800D6A84_E5A34 (src: GUESS, high)
+void InitNukePart(u8 arg0)
 {
 	D_80153AE0[arg0].unk13 = 0;
 	D_80153AE0[arg0].unk14 = 0;
@@ -7003,16 +7004,17 @@ void CreateNukeEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	entry->unk8 = arg0;
 	entry->unkA = arg1;
 	entry->unkC = arg2;
-	func_800D6A84_E5A34(0);
-	func_800D6A84_E5A34(1);
-	func_800D6A84_E5A34(2);
-	func_800D6A84_E5A34(3);
-	func_800D6A84_E5A34(4);
+	InitNukePart(0);
+	InitNukePart(1);
+	InitNukePart(2);
+	InitNukePart(3);
+	InitNukePart(4);
 	func_80014A3C_1563C(0, 0xE8, 0.0f, 0, 0.4f);
 	func_80135D08_144CB8(3.0f, 1, 0x3C, 1);
 }
 
-void func_800D6C18_E5BC8(s16 arg0, u8 arg1) {
+// US func_800D6C18_E5BC8 (src: GUESS, high)
+void StepNukePartKeyframe(s16 arg0, u8 arg1) {
 	Unk80153AE0Entry *entry;
 	NukeKeyframe *data;
 	s32 phase;
@@ -7061,7 +7063,8 @@ void func_800D6C18_E5BC8(s16 arg0, u8 arg1) {
 }
 
 // effect type 9
-void func_800D6EAC_E5E5C(u8 arg0) {
+// US func_800D6EAC_E5E5C (src: GUESS, high)
+void UpdateNukeEffect(u8 arg0) {
 	s16 next;
 	s16 *entryData;
 	Unk80154318Entry *entry;
@@ -7083,11 +7086,11 @@ void func_800D6EAC_E5E5C(u8 arg0) {
 	}
 
 	((u8 *) entryData)[6]++;
-	func_800D6C18_E5BC8(next, 0);
-	func_800D6C18_E5BC8(next, 1);
-	func_800D6C18_E5BC8(next, 2);
-	func_800D6C18_E5BC8(next, 3);
-	func_800D6C18_E5BC8(next, 4);
+	StepNukePartKeyframe(next, 0);
+	StepNukePartKeyframe(next, 1);
+	StepNukePartKeyframe(next, 2);
+	StepNukePartKeyframe(next, 3);
+	StepNukePartKeyframe(next, 4);
 	if (!(D_80052A8C & 1)) {
 		func_80135D08_144CB8(10.0f, 1, 1, 1);
 		func_80014A3C_1563C(0, 0xEB, 0.0f, 0, 0.8f);
@@ -8326,7 +8329,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 7:
-			func_800D6EAC_E5E5C(i);
+			UpdateNukeEffect(i);
 			continue;
 
 		case 0xFA: continue;
