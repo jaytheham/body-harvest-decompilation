@@ -1360,7 +1360,7 @@ void func_802D7EAC_1F0BBC(u8 arg0) {
 		alienInstances[arg0].unk24 = func_800C2274_D1224(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x64, alienInstances[arg0].positionZ, 2);
 		alienInstances[arg0].unk2C = 0x5A;
 		alienInstances[arg0].unk3D = 0;
-		func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC + 0x32, 0x5A, 0xF0, 0x78, 0);
+		StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC + 0x32, 0x5A, 0xF0, 0x78, 0);
 	}
 }
 

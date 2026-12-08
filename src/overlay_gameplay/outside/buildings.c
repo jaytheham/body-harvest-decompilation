@@ -3419,7 +3419,7 @@ void func_8011F094_12E044(BuildingInstance *arg0) {
 			func_8011EFBC_12DF6C);
 		break;
 	case 1:
-		func_800C3BD8_D2B88(
+		StartFireEffect(
 			(s16)(arg0->xCoord + D_80159DC8),
 			(s16)(arg0->yCoord + D_80159DCA),
 			(s16)(arg0->zCoord + D_80159DCC),

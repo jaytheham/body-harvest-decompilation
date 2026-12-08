@@ -1383,7 +1383,9 @@ void func_800C3300_D22B0(u8 arg0) {
 	}
 }
 
-s16 func_800C3BD8_D2B88(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// Create a fire effect; MoveFireEffect takes the returned unit
+// US func_800C3BD8_D2B88 (src: GUESS, high)
+s16 StartFireEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 slot;
 	s32 linkedIndex;
 	u16 color;
@@ -10061,7 +10063,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	}
 
 	if ((entry->unk9 != 0) && (waterLevel < arg1)) {
-		func_800C3BD8_D2B88(arg0, arg1, arg2, entry->unk9, (func_800038E0_44E0() % 50) + 0x78, 0xFF, 0xAA, 0x1E);
+		StartFireEffect(arg0, arg1, arg2, entry->unk9, (func_800038E0_44E0() % 50) + 0x78, 0xFF, 0xAA, 0x1E);
 	}
 }
 

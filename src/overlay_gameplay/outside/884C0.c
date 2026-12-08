@@ -6439,7 +6439,7 @@ void func_80089FAC_98F5C(u8 arg0)
 			func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(alienTypes[typeIndex].unkC * 2), 0);
 			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD))
 			{
-				alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x1E, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[typeIndex].unkC) * 1.5), 0x3C, 0xF0, 0x78, 0);
+				alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x1E, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[typeIndex].unkC) * 1.5), 0x3C, 0xF0, 0x78, 0);
 			}
 			alienInstances[arg0].unk2C = 0x3C;
 			alienInstances[arg0].desiredDirection = alienInstances[arg0].direction + 0x8000;

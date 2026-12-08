@@ -5304,7 +5304,7 @@ void func_80109B34_118AE4(VehicleInstance *arg0, f32 arg1, f32 arg2) {
 void func_80109B74_118B24(VehicleInstance *arg0) {
 	if ((gameplayMode != GAMEPLAY_MODE_UNKB) && (D_8015922C->unk8 == 0x1F5) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 		if (!(D_80052A8C & 3) && (arg0->typeIndex == 0)) {
-			func_800C3BD8_D2B88(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, 2, 0xFF, 0xEE, 0);
+			StartFireEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, 2, 0xFF, 0xEE, 0);
 		}
 		if ((currentLevel == LEVEL_JAVA) && ((arg0->typeIndex == 0x10) || (arg0->typeIndex == 2))) {
 			func_80123E90_132E40(arg0, 4);

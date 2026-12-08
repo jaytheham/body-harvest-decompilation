@@ -3244,7 +3244,7 @@ void func_802DC2D4_320424(u8 arg0) {
 			D_8014DD50[sp38_val].unk4 + D_8014DD50[sp72].unk4,
 			(s8)(s32)sp50, 0xF,
 			(s8)(s32)((f32)(((f64)(f32)val / 32768.0) * -15.0)));
-		alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX,
+		alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX,
 			(s16)(alienInstances[arg0].positionY + 0x46), alienInstances[arg0].positionZ,
 			alienTypes[typeIndex].unkC, alienInstances[arg0].unk2C, 0xF0, 0x78, 0);
 	}
@@ -5529,7 +5529,7 @@ void func_802E4774_3288C4(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		parent->flags &= ~ALIEN_FLAG_UNKF;
 		parent->alienIds[2] = 0xFF;
-		alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0xF0, 0x78, 0);
+		alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0xF0, 0x78, 0);
 	}
 	}
 	{
@@ -5566,7 +5566,7 @@ void func_802E4918_328A68(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		parent->flags &= ~ALIEN_FLAG_UNKE;
 		parent->alienIds[1] = 0xFF;
-		alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0xF0, 0x78, 0);
+		alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0xF0, 0x78, 0);
 	}
 	}
 	{
@@ -5606,7 +5606,7 @@ void func_802E4ACC_328C1C(u8 arg0)
 		{
 			parent->flags &= ~ALIEN_FLAG_UNKH;
 			parent->alienIds[2] = 0xFF;
-			alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0xF0, 0x78, 0);
+			alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0xF0, 0x78, 0);
 			if (parent->flags & ALIEN_FLAG_FOLLOWER_SLOT)
 			{
 				alienInstances[parent->alienIds[0]].flags &= ~ALIEN_FLAG_INVINCIBLE;
@@ -5651,7 +5651,7 @@ void func_802E4CB4_328E04(u8 arg0)
 		{
 			parent->alienIds[1] = 0xFF;
 			parent->flags &= ~ALIEN_FLAG_UNKG;
-			alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0x4C, 0xA9, 0xF5);
+			alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xC8, 0xFFFF, 0x4C, 0xA9, 0xF5);
 			if (parent->flags & ALIEN_FLAG_FOLLOWER_SLOT)
 			{
 				alienInstances[parent->alienIds[0]].flags &= ~ALIEN_FLAG_INVINCIBLE;

@@ -466,7 +466,7 @@ void func_800AA340_B92F0(u8 arg0) {
 		{
 			func_800DF848_EE7F8(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
 			func_800E35E0_F2590(255);
-			func_800C3BD8_D2B88(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
+			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
 			phase = alien->unk2C;
 		}
 		if ((phase >= 41) && (phase < 70))

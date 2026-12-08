@@ -2355,7 +2355,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 				D_8014DD50[limbJoint].unk4 + branch->unk4,
 				(s32)velocityX, 0xF,
 				(s32)velocityZ);
-			alienInstances[arg0].targetIndex = func_800C3BD8_D2B88(alienInstances[arg0].positionX,
+			alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX,
 				alienInstances[arg0].positionY + 0x46, alienInstances[arg0].positionZ,
 				type->unkC, alienInstances[arg0].unk2C, 0xF0, 0x78, 0);
 		}

@@ -207,7 +207,7 @@ void func_800E35E0_F2590(u8);
 void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_800DEADC_EDA8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 s32 func_800C2274_D1224(s16, s16, s16, u8);
-s16 func_800C3BD8_D2B88(s16, s16, s16, u16, u16, u8, u8, u8);
+s16 StartFireEffect(s16, s16, s16, u16, u16, u8, u8, u8);
 void MoveFireEffect(s16, s16, s16, s16);
 void func_800E0E9C_EFE4C(s16, s16, u16);
 void CreateExplosion(s16, s16, s16, s32);

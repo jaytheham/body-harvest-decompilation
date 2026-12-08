@@ -2553,12 +2553,12 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if (spE6 == 0x4F) {
-			func_800C3BD8_D2B88(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x28, 5, 0xFF, 0xEE, 0);
+			StartFireEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x28, 5, 0xFF, 0xEE, 0);
 			return NULL;
 		}
 
 		if (spE6 == 0x67) {
-			func_800C3BD8_D2B88(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x78, 5, 0xFF, 0xEE, 0);
+			StartFireEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x78, 5, 0xFF, 0xEE, 0);
 			effectPos[0] = D_8015F9D0.unk0;
 			((volatile s16 *)effectPos)[2] = D_8015F9D0.unk4;
 			rgb[0] = 0xFF;
@@ -2569,7 +2569,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if (entry == &weaponTable[16]) {
-			func_800C3BD8_D2B88(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x64, 0x28, 0xFF, 0xEE, 0);
+			StartFireEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x64, 0x28, 0xFF, 0xEE, 0);
 			spAC = 0x17;
 		}
 
