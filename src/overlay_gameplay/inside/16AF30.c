@@ -392,7 +392,8 @@ void FreeAllInsideEffectUnits(u8 arg0) {
 }
 
 // Spawn a child particle from its template.
-void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
+// US func_80083A20_16BAE0 (src: GUESS, high)
+void SpawnInsideSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	Frontend52690Unk8Motion *template;
 	Frontend52690Unk8Motion *spawn;
 	Vec3f random;
@@ -501,7 +502,7 @@ void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8
 		i = 0;
 		if (count > 0) {
 			do {
-				func_80083A20_16BAE0(slot, &dir, arg6, arg7);
+				SpawnInsideSparkParticle(slot, &dir, arg6, arg7);
 				i = (i + 1) & 0xFF;
 			} while (i < count);
 		}
@@ -509,7 +510,8 @@ void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8
 }
 
 // AI - Create a particle burst with specified parameters
-void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_800840F0_16C1B0 (src: GUESS, high)
+void CreateInsideRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	u8 slot;
 	s32 effect;
 	Unk84EECEffect *entry;
@@ -552,7 +554,7 @@ void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 ar
 		i = 0;
 		if (count > 0) {
 			do {
-				func_80083A20_16BAE0(slot, 0, 0, 0);
+				SpawnInsideSparkParticle(slot, 0, 0, 0);
 				i = (i + 1) & 0xFF;
 			} while (i < count);
 		}

@@ -1761,7 +1761,8 @@ void func_800C4CB8_D3C68(void) {
 }
 
 // Spark particle allocation.
-void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
+// US func_800C4F48_D3EF8 (src: GUESS, high)
+void SpawnSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	SparkEmitterState *effectUnit;
 	SparkParticleState *newUnit;
 	Vec3f velocity;
@@ -1883,7 +1884,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 
 	i = 0;
 	while (i < spawnCount) {
-		func_800C4F48_D3EF8(effect, &sp44, arg6, arg7);
+		SpawnSparkParticle(effect, &sp44, arg6, arg7);
 		i++;
 	}
 }
@@ -1947,7 +1948,7 @@ void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u
 	effectUnits[unitId].sparkEmitter.kind = (i = 0) + 2;
 	effectUnits[unitId].sparkEmitter.lifetime = arg4;
 	while (i < count) {
-		func_800C4F48_D3EF8(effect, 0, 0, 0);
+		SpawnSparkParticle(effect, 0, 0, 0);
 		i++;
 	}
 }
