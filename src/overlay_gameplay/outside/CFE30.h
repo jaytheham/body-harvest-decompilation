@@ -1,7 +1,7 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_CFE30_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_CFE30_H
 
-u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+u8 CreateChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_800CEE00_DDDB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800E1D48_F0CF8(u16 arg0, u8 arg1);
 void func_800E1F70_F0F20(VehicleInstance *arg0);
@@ -159,7 +159,7 @@ void func_800DB714_EA6C4(void);
 void func_800DBA9C_EAA4C(void);
 void UpdateSparksEffect(u8 arg0);
 void UpdateSmokeTrailEffect(u8 arg0);
-void func_800C8F5C_D7F0C(u8 arg0);
+void UpdateChunkTrailEffect(u8 arg0);
 void func_800CD42C_DC3DC(u8 arg0);
 void func_800CE1C0_DD170(u8 arg0);
 void func_800D1A94_E0A44(u8 arg0);
@@ -190,7 +190,7 @@ void CreateBridgeExplosionChunks(void);
 void func_800C80F0_D70A0(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
 void func_800C8184_D7134(s8 arg0, s8 arg1, s8 arg2, s16 arg3);
 void func_800C820C_D71BC(s8 arg0, s8 arg1, s8 arg2, s16 arg3);
-void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
+void SpawnChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
 void func_800E093C_EF8EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
 s16 func_800D249C_E144C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u8 arg7);
 void func_800D25A4_E1554(s16 arg0);

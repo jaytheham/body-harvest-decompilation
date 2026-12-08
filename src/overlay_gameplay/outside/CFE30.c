@@ -2559,14 +2559,14 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 
 		if (arg7 != 0) {
 			if ((s16)arg4 != -9) {
-				chunk->effectId = func_800C8C7C_D7C2C(arg0, arg1, arg2, idx, (s16)arg4);
+				chunk->effectId = CreateChunkTrailEffect(arg0, arg1, arg2, idx, (s16)arg4);
 				if (chunk->effectId != 0xFB) {
 					chunk->flags |= 4;
 				}
 				chunk->timer = 0;
 			}
 		} else if ((func_800038E0_44E0() % 100) >= 0x29) {
-			chunk->effectId = func_800C8C7C_D7C2C(arg0, arg1, arg2, idx, (s16)arg4);
+			chunk->effectId = CreateChunkTrailEffect(arg0, arg1, arg2, idx, (s16)arg4);
 			if (chunk->effectId != 0xFC) {
 				chunk->flags |= 4;
 			}
@@ -2681,7 +2681,7 @@ void func_800C8294_D7244(void) {
 		motion->rotation[2] += motion->angularVelocity[2];
 
 		if ((entrySub->flags & 4) && (entrySub->timer == 0)) {
-			func_800C8E10_D7DC0(entrySub->position[0], entrySub->position[1], entrySub->position[2], entrySub->effectId);
+			SpawnChunkTrailParticle(entrySub->position[0], entrySub->position[1], entrySub->position[2], entrySub->effectId);
 		}
 
 		entrySub->timer++;
@@ -2812,7 +2812,8 @@ void func_800C8814_D77C4(void) {
 	}
 }
 
-u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+// US func_800C8C7C_D7C2C (src: GUESS, high)
+u8 CreateChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 idx;
 	u8 effect;
 	Unk80154318Entry *source;
@@ -2853,7 +2854,8 @@ u8 func_800C8C7C_D7C2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	return effect;
 }
 
-void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
+// US func_800C8E10_D7DC0 (src: GUESS, high)
+void SpawnChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 {
 	s16 idx;
 	if (D_80156ED8 == 2)
@@ -2892,7 +2894,8 @@ void func_800C8E10_D7DC0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
 }
 
 // effect type 3
-void func_800C8F5C_D7F0C(u8 arg0) {
+// US func_800C8F5C_D7F0C (src: GUESS, high)
+void UpdateChunkTrailEffect(u8 arg0) {
 	EffectSlot *effect;
 	Unk80154318Entry *entry;
 	Unk80052B40 *source;
@@ -8293,7 +8296,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 3:
-			func_800C8F5C_D7F0C(i);
+			UpdateChunkTrailEffect(i);
 			continue;
 
 		case 4:
