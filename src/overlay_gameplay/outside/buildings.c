@@ -366,8 +366,8 @@ void func_80116784_125734(void) {
 			i = 0xFF;
 			while (i--) {
 				building--;
-				distance = func_800047FC_53FC(entry->unk0 - (building->xCoord >> 8)) +
-					func_800047FC_53FC(entry->unk2 - (building->zCoord >> 8));
+				distance = SquareS16(entry->unk0 - (building->xCoord >> 8)) +
+					SquareS16(entry->unk2 - (building->zCoord >> 8));
 				if (distance < nearestDistance) {
 					nearestDistance = distance;
 					nearestIndex = i;

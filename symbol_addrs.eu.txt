@@ -430,7 +430,7 @@ func_8000E048_EC48 = 0x8000E078;
 func_8000E3DC_EFDC = 0x8000E40C;
 setProjectionDimensions = 0x8000E4E0;
 func_8000E4C4_F0C4 = 0x8000E4F4;
-func_8000E52C_F12C = 0x8000E55C;
+SquareS32 = 0x8000E55C;
 DrawFramebufferTransition = 0x8000E56C;
 // core/17EE0 (shared from src/core/17EE0.c): NA names at EU addresses (NA + 0x30).
 func_800172E0_17EE0 = 0x80017310;
@@ -559,8 +559,8 @@ func_800044D4_50D4 = 0x800044D4;
 jtbl_80036C8C_3788C = 0x80036CBC;
 // core/53F0 (shared from src/core/53F0.c): NA names at EU addresses (the same address up to and including
 // LoadAndPlayLevels, which is 0x38 bytes longer in EU; NA + 0x38 after it).
-func_800047F0_53F0 = 0x800047F0;
-func_800047FC_53FC = 0x800047FC;
+SquareF32 = 0x800047F0;
+SquareS16 = 0x800047FC;
 IsPlayerWithinXTilesOf = 0x80004818;
 func_800048B8_54B8 = 0x800048B8;
 func_800048E8_54E8 = 0x800048E8;

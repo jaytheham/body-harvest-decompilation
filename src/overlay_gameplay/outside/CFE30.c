@@ -11243,7 +11243,7 @@ void func_800E64B4_F5464(void) {
 					motion->velocityZ = (s32) (((f32) sins((u16) slot->unk1E4) / 32768.0) * 6000.0);
 				}
 
-				if (func_800047FC_53FC((s16) ((((motion->x >> 8) - D_80052B34->positionX) >> 8))) + func_800047FC_53FC((s16) ((((motion->z >> 8) - D_80052B34->positionZ) >> 8))) >= 0x1F5) {
+				if (SquareS16((s16) ((((motion->x >> 8) - D_80052B34->positionX) >> 8))) + SquareS16((s16) ((((motion->z >> 8) - D_80052B34->positionZ) >> 8))) >= 0x1F5) {
 					slot->unk1E6 = 0;
 				} else {
 

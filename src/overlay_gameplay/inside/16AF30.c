@@ -38,14 +38,16 @@ s32 D_800A269C_18A75C[1] = {
 u8 D_800A26A0_18A760 = 0;
 
 // AI - 3x3 matrix-by-vector multiplication
-void func_80082E70_16AF30(f32 *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_80082E70_16AF30 (src: GUESS, high)
+void MultiplyInsideMatrixWithVec3f(f32 *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x * arg0[0] + arg1->y * arg0[3] + arg0[6] * arg1->z;
 	arg2->y = arg1->x * arg0[1] + arg1->y * arg0[4] + arg0[7] * arg1->z;
 	arg2->z = arg1->x * arg0[2] + arg1->y * arg0[5] + arg0[8] * arg1->z;
 }
 
 // AI - 3D vector cross product
-void func_80082F04_16AFC4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_80082F04_16AFC4 (src: GUESS, high)
+void GetInsideVec3fCrossProduct(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->y * arg1->z - arg0->z * arg1->y;
 	arg2->y = arg0->z * arg1->x - arg0->x * arg1->z;
 	arg2->z = arg0->x * arg1->y - arg0->y * arg1->x;
@@ -95,19 +97,22 @@ void ieNormVecF3(Vec3f *arg0, Vec3f *arg1) {
 }
 
 // AI - Dot product of two 3D vectors
-f32 func_80083090_16B150(Vec3f *arg0, Vec3f *arg1) {
+// US func_80083090_16B150 (src: GUESS, high)
+f32 GetInsideDotProductVec3f(Vec3f *arg0, Vec3f *arg1) {
 	return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
 
 // AI - Subtract two 3D vectors (arg0 - arg1)
-void func_800830C0_16B180(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800830C0_16B180 (src: GUESS, high)
+void SubtractInsideVec3f(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->x - arg1->x;
 	arg2->y = arg0->y - arg1->y;
 	arg2->z = arg0->z - arg1->z;
 }
 
 // AI - Multiply vector by scalar
-void func_800830F4_16B1B4(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800830F4_16B1B4 (src: GUESS, high)
+void MultiplyInsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x * arg0;
 	arg2->y = arg1->y * arg0;
 	arg2->z = arg1->z * arg0;
@@ -129,10 +134,10 @@ void func_8008311C_16B1DC(void) {
 	sp24.x = -0.5f;
 	sp24.y = 0.5f;
 	sp24.z = 0.0f;
-	func_80082E70_16AF30(&sp34[0][0], &sp24, (Vec3f *)D_800FB6A8);
+	MultiplyInsideMatrixWithVec3f(&sp34[0][0], &sp24, (Vec3f *)D_800FB6A8);
 	sp24.x = -sp24.x;
-	func_80082E70_16AF30(&sp34[0][0], &sp24, &D_800FB6B4);
-	func_80082F04_16AFC4((Vec3f *)D_800FB6A8, &D_800FB6B4, &D_800FB6C0);
+	MultiplyInsideMatrixWithVec3f(&sp34[0][0], &sp24, &D_800FB6B4);
+	GetInsideVec3fCrossProduct((Vec3f *)D_800FB6A8, &D_800FB6B4, &D_800FB6C0);
 	ieNormVecF3(&D_800FB6C0, &D_800FB6C0);
 }
 

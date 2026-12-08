@@ -38,11 +38,13 @@ s16 D_800313F8_31FF8 = 0x03CF;
 s16 D_800313FC_31FFC = 0x03E8;
 
 
-f32 func_800047F0_53F0(f32 arg0) {
+// US func_800047F0_53F0 (src: GUESS, high)
+f32 SquareF32(f32 arg0) {
 	return arg0 * arg0;
 }
 
-s32 func_800047FC_53FC(s16 arg0) {
+// US func_800047FC_53FC (src: GUESS, high)
+s32 SquareS16(s16 arg0) {
 	return arg0 * arg0;
 }
 
