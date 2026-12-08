@@ -119,7 +119,8 @@ void MultiplyInsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 }
 
 // AI - Initialize effect billboard orientation matrix
-void func_8008311C_16B1DC(void) {
+// US func_8008311C_16B1DC (src: GUESS, medium)
+void ComputeInsideBillboardAxes(void) {
 	f32 sp34[3][3];
 	s16 i;
 	s16 j;
@@ -2668,7 +2669,7 @@ void func_8008B1A8_173268(void) {
 
 // AI - Main update and render entry point: update effects, then render
 void func_8008B474_173534(void) {
-	func_8008311C_16B1DC();
+	ComputeInsideBillboardAxes();
 	D_800FB6F0.x = (s16) D_800E6A78.realXPosition - D_800FB6E8.x;
 	D_800FB6F0.y = (s16) D_800E6A78.realYPosition - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.realZPosition - D_800FB6E8.z;

@@ -353,33 +353,38 @@ u8 D_8013E3DC_14D38C[0x0C] = {
 };
 EffectColorPalette D_8013E3E8_14D398 = { { 0xF0FFFA64, 0xFFF000E6, 0x9600C864 } };
 
-void func_800C0E80_CFE30(f32 *mat, f32 *vec, f32 *out) {
+// US func_800C0E80_CFE30 (src: GUESS, high)
+void MultiplyOutsideMatrixWithVec3f(f32 *mat, f32 *vec, f32 *out) {
 	out[0] = vec[0] * mat[0] + vec[1] * mat[3] + vec[2] * mat[6];
 	out[1] = vec[0] * mat[1] + vec[1] * mat[4] + vec[2] * mat[7];
 	out[2] = vec[0] * mat[2] + vec[1] * mat[5] + vec[2] * mat[8];
 }
 
-void func_800C0F14_CFEC4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C0F14_CFEC4 (src: GUESS, high)
+void GetOutsideVec3fCrossProduct(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = (arg0->y * arg1->z) - (arg0->z * arg1->y);
 	arg2->y = (arg0->z * arg1->x) - (arg0->x * arg1->z);
 	arg2->z = (arg0->x * arg1->y) - (arg0->y * arg1->x);
 }
 
-void func_800C0F84_CFF34(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C0F84_CFF34 (src: GUESS, high)
+void DivideOutsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x / arg0;
 	arg2->y = arg1->y / arg0;
 	arg2->z = arg1->z / arg0;
 }
 
-f32 func_800C0FAC_CFF5C(Vec3f *arg0) {
+// US func_800C0FAC_CFF5C (src: GUESS, high)
+f32 GetOutsideVec3fSquaredMagnitude(Vec3f *arg0) {
 	return (arg0->x * arg0->x) + (arg0->y * arg0->y) + (arg0->z * arg0->z);
 }
 
-f32 func_800C0FD4_CFF84(Vec3f *arg0) {
+// US func_800C0FD4_CFF84 (src: GUESS, high)
+f32 GetOutsideVec3fMagnitude(Vec3f *arg0) {
 	f32 temp_f0;
 	f32 var_f12;
 
-	temp_f0 = func_800C0FAC_CFF5C(arg0);
+	temp_f0 = GetOutsideVec3fSquaredMagnitude(arg0);
 	var_f12 = temp_f0;
 	if ((f64) temp_f0 != 0.0) {
 		var_f12 = sqrtf(var_f12);
@@ -387,40 +392,46 @@ f32 func_800C0FD4_CFF84(Vec3f *arg0) {
 	return var_f12;
 }
 
-void func_800C1024_CFFD4(Vec3f *arg0, Vec3f *arg1) {
+// US func_800C1024_CFFD4 (src: GUESS, high)
+void NormalizeOutsideVec3f(Vec3f *arg0, Vec3f *arg1) {
 	f32 temp_f0;
 
-	temp_f0 = func_800C0FD4_CFF84(arg0);
+	temp_f0 = GetOutsideVec3fMagnitude(arg0);
 	if ((f64) temp_f0 == 0.0) {
 		*arg1 = *arg0;
 		return;
 	}
-	func_800C0F84_CFF34(temp_f0, arg0, arg1);
+	DivideOutsideVec3fByScalar(temp_f0, arg0, arg1);
 }
 
-f32 func_800C1090_D0040(Vec3f *arg0, Vec3f *arg1) {
+// US func_800C1090_D0040 (src: GUESS, high)
+f32 GetOutsideDotProductVec3f(Vec3f *arg0, Vec3f *arg1) {
 	return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
 
-void func_800C10C0_D0070(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C10C0_D0070 (src: GUESS, high)
+void SubtractOutsideVec3f(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->x - arg1->x;
 	arg2->y = arg0->y - arg1->y;
 	arg2->z = arg0->z - arg1->z;
 }
 
-void func_800C10F4_D00A4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C10F4_D00A4 (src: GUESS, high)
+void AddOutsideVec3f(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->x + arg1->x;
 	arg2->y = arg0->y + arg1->y;
 	arg2->z = arg0->z + arg1->z;
 }
 
-void func_800C1128_D00D8(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800C1128_D00D8 (src: GUESS, high)
+void MultiplyOutsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x * arg0;
 	arg2->y = arg1->y * arg0;
 	arg2->z = arg1->z * arg0;
 }
 
-void func_800C1150_D0100(void) {
+// US func_800C1150_D0100 (src: GUESS, medium)
+void ComputeOutsideBillboardAxes(void) {
 	f32 sp58[4][4];
 	f32 sp34[3][3];
 	s16 var_a1;
@@ -436,11 +447,11 @@ void func_800C1150_D0100(void) {
 	spvec[0] = -0.5f;
 	spvec[1] = 0.5f;
 	spvec[2] = 0.0f;
-	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AB8);
+	MultiplyOutsideMatrixWithVec3f((f32 *)sp34, spvec, (f32 *)&D_80153AB8);
 	spvec[0] = -spvec[0];
-	func_800C0E80_CFE30((f32 *)sp34, spvec, (f32 *)&D_80153AB8.right);
-	func_800C0F14_CFEC4(&D_80153AB8.up, &D_80153AB8.right, &D_80153AD0);
-	func_800C1024_CFFD4(&D_80153AD0, &D_80153AD0);
+	MultiplyOutsideMatrixWithVec3f((f32 *)sp34, spvec, (f32 *)&D_80153AB8.right);
+	GetOutsideVec3fCrossProduct(&D_80153AB8.up, &D_80153AB8.right, &D_80153AD0);
+	NormalizeOutsideVec3f(&D_80153AD0, &D_80153AD0);
 }
 
 void func_800C1268_D0218(f32 arg0, f32 arg1, f32 arg2) { D_80153BA0.x = arg0; D_80153BA0.y = arg1; D_80153BA0.z = arg2; }
@@ -978,7 +989,7 @@ void func_800C25F8_D15A8(u8 arg0) {
 		delta.x = effectUnits[unitId].unk8 - effectUnits[nextId].unk8;
 		delta.y = effectUnits[unitId].unkA - effectUnits[nextId].unkA;
 		delta.z = effectUnits[unitId].unkC - effectUnits[nextId].unkC;
-		dot = func_800C1090_D0040(&D_80153AD0, &delta);
+		dot = GetOutsideDotProductVec3f(&D_80153AD0, &delta);
 	} else {
 		dot = 1.0f;
 	}
@@ -1282,25 +1293,25 @@ void func_800C3300_D22B0(u8 arg0) {
 
 				distZ = distBias * ((f32)(u32)sub->extent * (1.0 / 256.0));
 
-				func_800C1128_D00D8(distZ, &D_80153AB8.up, &left);
-				func_800C1128_D00D8(distZ, &D_80153AB8.right, &right);
+				MultiplyOutsideVec3fByScalar(distZ, &D_80153AB8.up, &left);
+				MultiplyOutsideVec3fByScalar(distZ, &D_80153AB8.right, &right);
 
 				stepScale = (f32)(u32)sub->phase / 256;
 				finalScale = (f32)(sub->phase + 10) / 256;
 				mode = sub->quadrant;
 
 				if (mode == 0) {
-					func_800C10F4_D00A4(&basePos, &left, &point0);
-					func_800C10F4_D00A4(&basePos, &right, &point1);
+					AddOutsideVec3f(&basePos, &left, &point0);
+					AddOutsideVec3f(&basePos, &right, &point1);
 				} else if (mode == 1) {
-					func_800C10F4_D00A4(&basePos, &right, &point0);
-					func_800C10C0_D0070(&basePos, &left, &point1);
+					AddOutsideVec3f(&basePos, &right, &point0);
+					SubtractOutsideVec3f(&basePos, &left, &point1);
 				} else if (mode == 2) {
-					func_800C10C0_D0070(&basePos, &left, &point0);
-					func_800C10C0_D0070(&basePos, &right, &point1);
+					SubtractOutsideVec3f(&basePos, &left, &point0);
+					SubtractOutsideVec3f(&basePos, &right, &point1);
 				} else {
-					func_800C10C0_D0070(&basePos, &right, &point0);
-					func_800C10F4_D00A4(&basePos, &left, &point1);
+					SubtractOutsideVec3f(&basePos, &right, &point0);
+					AddOutsideVec3f(&basePos, &left, &point1);
 				}
 
 				inner.x = ((point1.x - point0.x) * stepScale) + point0.x;
@@ -1572,8 +1583,8 @@ void func_800C4274_D3224(void) {
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1007A70[((u8 *)&effectUnits[nextUnit].unkC)[0]]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 				gDPPipeSync(displayListCursor++);
 
-				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.up, &spAC);
-				func_800C1128_D00D8((f32)entry->unk2, &D_80153AB8.right, &spA0);
+				MultiplyOutsideVec3fByScalar((f32)entry->unk2, &D_80153AB8.up, &spAC);
+				MultiplyOutsideVec3fByScalar((f32)entry->unk2, &D_80153AB8.right, &spA0);
 
 				vertexCursor->v.ob[0] = (s16)((f32)sub->unk0 + spAC.x);
 				vertexCursor->v.ob[1] = (s16)((f32)sub->unk2 + spAC.y);
@@ -1789,7 +1800,7 @@ void func_800C4F48_D3EF8(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 		}
 		velocity.z += arg1->z;
 
-		func_800C1024_CFFD4(&velocity, &velocity);
+		NormalizeOutsideVec3f(&velocity, &velocity);
 		newUnit->velocity[0] = (f32)(arg2 / 4) * velocity.x;
 		newUnit->velocity[1] = (f32)(arg2 / 4) * velocity.y;
 		newUnit->velocity[2] = (f32)(arg2 / 4) * velocity.z;
@@ -1868,7 +1879,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 	sp44.x = arg3;
 	sp44.y = arg4;
 	sp44.z = arg5;
-	func_800C1024_CFFD4(&sp44, &sp44);
+	NormalizeOutsideVec3f(&sp44, &sp44);
 
 	i = 0;
 	while (i < spawnCount) {
@@ -2515,7 +2526,7 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 			sp40.z = sp40.z / 2;
 		}
 
-		func_800C1024_CFFD4(&sp40, &sp40);
+		NormalizeOutsideVec3f(&sp40, &sp40);
 		motion = (ChunkMotionState *)(s32)&effectUnits[linkedIdx].chunkMotion;
 
 		motion->velocity[0] = (u8)((s8)((f32)(u32)arg5 * sp40.x));
@@ -3275,7 +3286,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 		sp44.x = pointers.parent->velocity[0];
 		sp44.y = pointers.parent->velocity[1];
 		sp44.z = pointers.parent->velocity[2];
-		func_800C1024_CFFD4(&sp44, &sp44);
+		NormalizeOutsideVec3f(&sp44, &sp44);
 
 		cache.value = func_800038E0_44E0();
 		sp38.x = (f32)((f64)(f32)(cache.value % pointers.parent->kind) / 255.0);
@@ -3301,7 +3312,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 		}
 		sp38.z += sp44.z;
 
-		func_800C1024_CFFD4(&sp38, &sp38);
+		NormalizeOutsideVec3f(&sp38, &sp38);
 
 		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[0] = (s8)((f32)(pointers.parent->size / 4) * sp38.x);
 		((JetStreamParticleState *)(s32)effectUnits[newUnitIdx].payload)->velocity[1] = (s8)((f32)(pointers.parent->size / 4) * sp38.y);
@@ -4105,7 +4116,7 @@ void func_800CCD54_DBD04(void) {
 			dir.x = (D_80153BA0.x * 4.0f) - spark->x;
 			dir.y = (D_80153BA0.y * 4.0f) - spark->y;
 			dir.z = (D_80153BA0.z * 4.0f) - spark->z;
-			func_800C1024_CFFD4(&dir, &dir);
+			NormalizeOutsideVec3f(&dir, &dir);
 
 			D_80153BB8.x = spark->x + (dir.x * spark->width);
 			D_80153BB8.y = spark->y + (dir.y * spark->width);
@@ -4894,8 +4905,8 @@ void func_800CF2E0_DE290(void) {
 				extent = effectUnits[index].unk2 * 3.0;
 				D_80153BCC = ribbon->unkC;
 				D_80153BC4 = &ribbon->unk6;
-				func_800C1128_D00D8(extent, &D_80153AB8.up, &left);
-				func_800C1128_D00D8(extent, &D_80153AB8.right, &right);
+				MultiplyOutsideVec3fByScalar(extent, &D_80153AB8.up, &left);
+				MultiplyOutsideVec3fByScalar(extent, &D_80153AB8.right, &right);
 
 				point0.x = ((left.x - right.x) * 0.5) + (f32)ribbon->unk0;
 				point0.y = ((left.y - right.y) * 0.5) + (f32)ribbon->unk2;
@@ -4909,8 +4920,8 @@ void func_800CF2E0_DE290(void) {
 				point2.y = (point3.y - point0.y) * scale;
 				point2.z = (point3.z - point0.z) * scale;
 
-				func_800C10F4_D00A4(&point0, &point2, &point1);
-				func_800C10C0_D0070(&point3, &point2, &point2);
+				AddOutsideVec3f(&point0, &point2, &point1);
+				SubtractOutsideVec3f(&point3, &point2, &point2);
 
 				firstTexture = ribbon->unk9;
 				lastTexture = ribbon->unkA;
@@ -5204,7 +5215,7 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 						dir.z = 0.0f - dir.z;
 					}
 
-					func_800C1024_CFFD4(&dir, &dir);
+					NormalizeOutsideVec3f(&dir, &dir);
 					CreateLightningEffect(arg0, arg1, arg2, arg0 + (s16)(s32)(dir.x * spread), arg1 + (s16)(s32)(dir.y * spread), arg2 + (s16)(s32)(dir.z * spread), (func_800038E0_44E0() % 6) + 6);
 				}
 			}
@@ -6433,9 +6444,9 @@ void func_800D4C10_E3BC0(void) {
 			(((f32)sins(0x4000) / 32768.0) * spFC.x));
 
 		spE4.y = 0.0f;
-		func_800C1024_CFFD4(&spE4, &spE4);
-		func_800C1024_CFFD4(&spFC, &spF0);
-		func_800C1128_D00D8(40.0f, &spF0, &spF0);
+		NormalizeOutsideVec3f(&spE4, &spE4);
+		NormalizeOutsideVec3f(&spFC, &spF0);
+		MultiplyOutsideVec3fByScalar(40.0f, &spF0, &spF0);
 		segLen = sqrtf((spF0.x * spF0.x) + (spF0.y * spF0.y) + (spF0.z * spF0.z));
 
 		x = ((EffectPositionPair *)(s32)&effectUnits[index].positionPair)->previousPosition[0];
@@ -7487,8 +7498,8 @@ void func_800D8190_E7140(void) {
 			current = effectUnits[current].unk4;
 			continue;
 		}
-		func_800C1024_CFFD4(&direction, &direction);
-		func_800C1128_D00D8((f32) radius, &direction, &direction);
+		NormalizeOutsideVec3f(&direction, &direction);
+		MultiplyOutsideVec3fByScalar((f32) radius, &direction, &direction);
 		alpha = 0xD2;
 		halfZ = (s16) (direction.z / 2);
 		halfX = (s16) (direction.x / 2);
@@ -8143,7 +8154,7 @@ void func_800DA510_E94C0(s16 arg0, s16 arg1) {
 	if ((dir.x == 0.0f) && (dir.y == 0.0f) && (dir.z == 0.0f)) {
 		return;
 	}
-	func_800C1024_CFFD4(&dir, &dir);
+	NormalizeOutsideVec3f(&dir, &dir);
 	effect = CreateLightningEffect(srcPos->previousPosition[0], srcPos->previousPosition[1], srcPos->previousPosition[2],
 		srcPos->previousPosition[0] + (400.0 * dir.x),
 		srcPos->previousPosition[1] + (400.0 * dir.y),
@@ -8856,13 +8867,13 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 	viewDir.x = D_80153B90.x;
 	viewDir.y = D_80153B90.y;
 	viewDir.z = D_80153B90.z;
-	func_800C1024_CFFD4(&viewDir, &viewDir);
+	NormalizeOutsideVec3f(&viewDir, &viewDir);
 
 	toTarget.x = (D_80153BA0.x * four) - arg0->x; toTarget.y = (D_80153BA0.y * four) - arg0->y; toTarget.z = (D_80153BA0.z * four) - arg0->z;
-	beamLen = func_800C0FD4_CFF84(&toTarget);
-	func_800C1024_CFFD4(&toTarget, &toTarget);
+	beamLen = GetOutsideVec3fMagnitude(&toTarget);
+	NormalizeOutsideVec3f(&toTarget, &toTarget);
 
-	facing = func_800C1090_D0040(&toTarget, &viewDir);
+	facing = GetOutsideDotProductVec3f(&toTarget, &viewDir);
 
 	if ((((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0) <= (halfTurn = (f64)180.0f)) {
 		angleDelta = (halfTurn - (((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0));
@@ -8900,9 +8911,9 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 	}
 
 	if ((angleDelta < 22.0f) && (angleDelta > 2.5) && (arg1 < 3000.0f)) {
-		func_800C1128_D00D8(2 * facing, &viewDir, &pos);
-		func_800C10C0_D0070(&toTarget, &pos, &toTarget);
-		func_800C1128_D00D8(beamLen, &toTarget, &beamVec);
+		MultiplyOutsideVec3fByScalar(2 * facing, &viewDir, &pos);
+		SubtractOutsideVec3f(&toTarget, &pos, &toTarget);
+		MultiplyOutsideVec3fByScalar(beamLen, &toTarget, &beamVec);
 
 		pos.x = (D_80153BA0.x * four) + beamVec.x; pos.y = (D_80153BA0.y * four) + beamVec.y; pos.z = (D_80153BA0.z * four) + beamVec.z;
 

@@ -812,7 +812,7 @@ void func_80124D60_133D10(void) {
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
-	func_800C1150_D0100();
+	ComputeOutsideBillboardAxes();
 
 	gDPSetCombineMode(D_8005BB30++, G_CC_SHADE, G_CC_SHADE);
 	gSPClearGeometryMode(D_8005BB30++, G_FOG);
