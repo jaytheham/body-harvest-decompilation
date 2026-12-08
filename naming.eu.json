@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-08T19:04:04Z",
-  "commit": "1ea53f40baf2ae43ccd7859f8c9c2dd60301919e",
+  "generated": "2026-12-08T19:52:13Z",
+  "commit": "71ae92d479eb0233b60d081aa2b51abc8d47ca1c",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 2719,
-      "named": 564,
-      "unnamed": 2155,
+      "named": 580,
+      "unnamed": 2139,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 392,
-        "untagged": 160
+        "untagged": 176
       },
       "by_tier": {
         "high": 293,
         "medium": 111,
         "low": 0,
-        "none": 160
+        "none": 176
       },
       "groups": {
         "core": {
@@ -36,8 +36,8 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 390,
-          "unnamed": 1515,
+          "named": 406,
+          "unnamed": 1499,
           "segment_address": 0
         },
         "overlay_level": {
@@ -49,8 +49,8 @@
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 560,
-        "unnamed": 2155,
+        "named": 576,
+        "unnamed": 2139,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
