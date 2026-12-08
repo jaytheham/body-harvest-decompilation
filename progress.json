@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-08T18:47:55Z",
-  "commit": "962dd257b",
-  "commit_timestamp": "2026-12-09T07:43:21+13:00",
+  "generated": "2026-12-08T18:49:20Z",
+  "commit": "1ea53f40b",
+  "commit_timestamp": "2026-12-09T07:48:23+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -2301,7 +2301,7 @@
       "asm_stubs": 0,
       "total": 174,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/9BFF0.c",
@@ -2311,7 +2311,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/A40B0.c",
@@ -2351,7 +2351,7 @@
       "asm_stubs": 0,
       "total": 10,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B49C0.c",
@@ -2381,7 +2381,7 @@
       "asm_stubs": 0,
       "total": 40,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/BF9C0.c",
@@ -2391,7 +2391,7 @@
       "asm_stubs": 0,
       "total": 75,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/CFE30.c",
@@ -2611,7 +2611,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/america/alien_types.c",
@@ -2971,7 +2971,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/siberia/alien_types.c",
@@ -3057,8 +3057,15 @@
   "contributors": [
     {
       "name": "LunarLaurus",
-      "files": 90,
-      "matched": 2568,
+      "files": 83,
+      "matched": 2026,
+      "non_matching": 0,
+      "asm_stubs": 0
+    },
+    {
+      "name": "goliath2526",
+      "files": 7,
+      "matched": 542,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3395,7 +3402,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "8ed33e1",
+      "commit": "1ea53f4",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058
