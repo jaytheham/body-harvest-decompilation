@@ -143,12 +143,14 @@ void func_800AB570_BA520(u8 arg0)
 }
 
 // AI - Gradual yaw rotation
-void func_800AB6D0_BA680(u8 arg0) {
+// US func_800AB6D0_BA680 (src: GUESS, high)
+void TurnAlienSlowly(u8 arg0) {
 	alienInstances[arg0].direction += 0x100;
 }
 
 // AI - Fast yaw rotation
-void func_800AB700_BA6B0(u8 arg0) {
+// US func_800AB700_BA6B0 (src: GUESS, high)
+void TurnAlienQuickly(u8 arg0) {
 	alienInstances[arg0].direction += 0x400;
 }
 
