@@ -745,6 +745,7 @@ void func_802D4F1C_2B734C(void) {
 	leoInitUnit_atten();
 }
 
+// green sky effect for stage 1 based on player coords
 void func_802D5058_2B7488(void) {
 	f32 redAdjustment, greenAdjustment;
 	f32 blend;
@@ -811,6 +812,8 @@ void func_802D5058_2B7488(void) {
 	}
 }
 
+// this func stays in the Callback queue throughout entire level until boss fight
+// controls thickness of snow at different terrain heights, changes water height for stage 3, checks other flags
 void func_802D5754_2B7B84(void) {
 	s32 snowThickness;
 
@@ -820,12 +823,15 @@ void func_802D5754_2B7B84(void) {
 	if (currentShieldWallIndex != 0) {
 		D_800313F8_31FF8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
 	}
+
+    // when in stage 3, water is temporarily moved much higher than other stages
 	if (currentShieldWallIndex == 2) {
 		waterLevel = 0x400;
 		func_800E2720_F16D0(0x4B0);
 	} else {
 		waterLevel = 0xC0;
 	}
+
 	if (func_8000726C_7E6C(0x20ULL) != 0) {
 		func_800E2720_F16D0(0x4B0);
 	}
@@ -837,10 +843,13 @@ void func_802D5754_2B7B84(void) {
 		func_800073B8_7FB8(0x20ULL);
 		func_800073B8_7FB8(0x1AULL);
 	}
+
+    // this is set during the boss fight setup cutscene, removes this func from callback queue
 	if (D_80157FA8 == 1) {
 		DequeueCallback(func_802D5754_2B7B84);
 		func_800E2720_F16D0(0);
 	}
+
 	if (D_802E3094 == 1) {
 		D_802E3098 = func_8012D700_13C6B0(5, 0xFFF,
 			vehicleInstances[30].positionX + 0xB4,
@@ -862,13 +871,13 @@ void func_802D5980_2B7DB0(void)
 	func_800072CC_7ECC(0x18);
 	if (func_8000726C_7E6C(0x0B) == 0)
 	{
-		vehicleInstances[29].flags |= VEHICLE_FLAG_SHIELDED;
+		vehicleInstances[29].flags |= VEHICLE_FLAG_SHIELDED; // the locomov bottom of stage 1
 	}
 	else
 	{
 		func_8011C080_12B030(0x67);
 	}
-	vehicleInstances[30].flags |= VEHICLE_FLAG_SHIELDED;
+	vehicleInstances[30].flags |= VEHICLE_FLAG_SHIELDED; // the locomov Black Adam steals
 	D_80157FA8 = 0;
 	D_801591C4 = 0;
 	osSyncPrintf("Add set snow thickness\n");
@@ -888,6 +897,8 @@ void func_802D5980_2B7DB0(void)
 	}
 	D_802E3094 = 1;
 	D_802E309C = -1;
+
+	// destroy any buildings in the level above height 10001 - mysterious buildinginstance 129 is caught by this; why??
 	for (j = 0; j < 0xFF; j++)
 	{
 		if (buildingInstances[j].yCoord >= 0x2711)
@@ -896,6 +907,7 @@ void func_802D5980_2B7DB0(void)
 		}
 	}
 
+	// set the four oil rigs to 0 humans inside, then destroy the buildings
 	if (func_8000726C_7E6C(0x0D) != 0)
 	{
 		buildingInstances[69].humansInside = 0;
@@ -907,10 +919,13 @@ void func_802D5980_2B7DB0(void)
 		func_8011C080_12B030(0x41);
 		func_8011C080_12B030(0x56);
 	}
+
 	if (func_8000726C_7E6C(0x14) != 0)
 	{
-		buildingInstances[150].door1InteriorId = 0x6E;
+		buildingInstances[150].door1InteriorId = 0x6E; // change Alpha 1's interior room to the ruined version
 	}
+
+	// set the scud truck state to missile launch complete; truck can be destroyed without gameover
 	if (func_8000726C_7E6C(0x1C) != 0)
 	{
 		vehicleInstances[36].flags |= VEHICLE_FLAG_SCUD_LAUNCHED;

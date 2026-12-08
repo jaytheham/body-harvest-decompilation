@@ -19,6 +19,7 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
+// no apparent callers anywhere?
 s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 	AlienInstance *ptr;
 	s32 dx;
@@ -814,7 +815,6 @@ block_12:
 	}
 }
 
-// AI - Update free-roam AI
 // Human behavior func- alienspecs unk48
 void func_800ACE40_BBDF0(u8 arg0) {
 	AlienInstance *inst;
@@ -1162,6 +1162,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 // AI - Spawn and transition state
+// no apparent callers?
 u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	u8 idx;
 	AlienInstance *ptr;
@@ -1176,7 +1177,7 @@ u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	return idx;
 }
 
-// AI - Cleanup alien
+// Black Adam behavior/update specs.unk4C
 void func_800ADAF8_BCAA8(u8 arg0) {
 	func_800873A8_96358(arg0);
 	if (alienInstances[arg0].unk24 == 4) {
@@ -1206,8 +1207,8 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		alienInstances[arg0].speed = 0;
 	}
 
-	switch (alienInstances[arg0].unk24 - 1)
-	{ // subtract 1 from actual unk24 value to determine case...
+	switch (alienInstances[arg0].unk24 - 1) // subtract 1 from actual unk24 value to determine case...
+	{
 	case 0:
 		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
 		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
@@ -1242,6 +1243,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	case 2:
 		break;
 
+	// unk 24 = 4 - stand and shoot at player, warp away if HP gets low - used in Java/America encounters
 	case 3:
 		if ((alienInstances[arg0].flags << 0xA) >= 0)
 		{
@@ -1275,6 +1277,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		}
 		break;
 
+	// unk 24 = 6 - standing in place bleeding until timer runs out or otherwise killed
 	case 5:
 		if (((D_80052A8C & 3) == 0) && ((gameState & 3) != 0))
 		{
