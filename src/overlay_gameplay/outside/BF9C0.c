@@ -3701,7 +3701,7 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 		((texBlockMap[(a1 / 4) * 0x40 + (a3 / 4)] & 0xF) == 7) && (((u32)*tilePtr >> 0xF) != 1)) {
 		*tilePtr = (*tilePtr & 0xFC3F) | 0x380;
 		func_800DF038_EDFE8(sp36, (func_800B84D0_C7480(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
-		func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
 		RemoveAlien(arg0);
 		return 1;
 	}
@@ -4149,7 +4149,7 @@ void openCurrentStageGate(void) {
 		z = gate[-8].zPosition << 8;
 		func_800DEE5C_EDE0C(x, y, z, 0x64, 3);
 		func_800DEE5C_EDE0C(x, y, z, 0x32, 3);
-		func_800D05A8_DF558(x, y, z, 0x1F4, 0xC8, 0xC8, 0xFA);
+		CreateLightningWithImpactBubbleEffect(x, y, z, 0x1F4, 0xC8, 0xC8, 0xFA);
 	}
 }
 

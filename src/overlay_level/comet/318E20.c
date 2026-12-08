@@ -917,11 +917,11 @@ s16 func_802D4DA8_318EF8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 temp_v0_3;
 
 	temp_v0 = arg4;
-	temp_v0 = func_800D249C_E144C(arg0, arg1, arg2, (s16) (arg3 / 2), temp_v0, temp_v0, -0xB, 1);
+	temp_v0 = CreateBuildingFireAndSmokeRingEffect(arg0, arg1, arg2, (s16) (arg3 / 2), temp_v0, temp_v0, -0xB, 1);
 	if (temp_v0 != -3) {
 		func_800D25A4_E1554(temp_v0);
 		temp_v0_2 = (arg4 / 3) * 2;
-		temp_v0_3 = func_800D249C_E144C(arg0, arg1, arg2, arg3, temp_v0_2, temp_v0_2, -0xB, 2);
+		temp_v0_3 = CreateBuildingFireAndSmokeRingEffect(arg0, arg1, arg2, arg3, temp_v0_2, temp_v0_2, -0xB, 2);
 		if (temp_v0_3 != -3) {
 			effectUnits[temp_v0].radialRadius = temp_v0_3;
 			effectUnits[temp_v0_3].radialRadius = temp_v0;
@@ -1580,7 +1580,7 @@ s32 func_802D67A8_31A8F8(void) {
 		z = D_80157FA4->zCoord;
 		CreateRadialSparksEffect(0x6280, 0x292, 0x6966, 0x190, 0x14, 0x5, 0x2);
 		if (D_80157F8E % 0x12 == 0) {
-			func_800D05A8_DF558(x, y, z, 0x3E8, 0xFA, 0x64, 0x14);
+			CreateLightningWithImpactBubbleEffect(x, y, z, 0x3E8, 0xFA, 0x64, 0x14);
 			func_800DEE5C_EDE0C(x, y + 0x1E, z, 0xA, 0x2);
 			func_800DEE5C_EDE0C(x, y + 0x1E, z, 0xD, 0x1);
 			position[0] = x;
@@ -1816,7 +1816,7 @@ void func_802D7C1C_31BD6C(u8 arg0) {
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].unk2C = 0x2D;
-		func_800D05A8_DF558(alienInstances[arg0].positionX, (s16)(alienInstances[arg0].positionY + 100), alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].unkC * 5), 0xFF, 0xFF, 0xFF);
+		CreateLightningWithImpactBubbleEffect(alienInstances[arg0].positionX, (s16)(alienInstances[arg0].positionY + 100), alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].unkC * 5), 0xFF, 0xFF, 0xFF);
 		return;
 	}
 
@@ -1832,7 +1832,7 @@ void func_802D7C1C_31BD6C(u8 arg0) {
 	}
 
 	if (alienInstances[arg0].unk2C == 1) {
-		func_800D05A8_DF558(alienInstances[arg0].positionX, (s16)(alienInstances[arg0].positionY + 100), alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].unkC * 10), 0xFF, 0xFF, 0xFF);
+		CreateLightningWithImpactBubbleEffect(alienInstances[arg0].positionX, (s16)(alienInstances[arg0].positionY + 100), alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].unkC * 10), 0xFF, 0xFF, 0xFF);
 		func_80088E40_97DF0(arg0, entryIndex, entry->unk0, entry->unk2, entry->unk4, 0, 0x1E, 0);
 	}
 }
@@ -2344,7 +2344,7 @@ void func_802D9658_31D7A8(u8 arg0) {
 			alienInstances[arg0].targetIndex = 0;
 			alienInstances[arg0].targetX = arg0 & 1;
 			if (alienInstances[arg0].flags & 0x600) {
-				func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[alienInstances[arg0].typeIndex].unkC) * 0.75), 0);
+				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[alienInstances[arg0].typeIndex].unkC) * 0.75), 0);
 			}
 			func_80137468_146418(arg0, 0xF);
 			return;
@@ -3080,7 +3080,7 @@ void func_802DBDD0_31FF20(u8 arg0) {
 	s16 y;
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
-		func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x96, 8);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x96, 8);
 		alienInstances[arg0].unk2C = 0xA;
 		func_80137468_146418(arg0, 0xF);
 		return;
@@ -3455,7 +3455,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 		func_80089200_981B0(arg0, 4, 0x20);
 		if ((u32)D_80052A8C % ((func_800038E0_44E0() % 5) + 4) == 0) {
 			func_80128428_1373D8(temp_s0, 0, 0x32, 0, &spC8, &spC4, &spC0);
-			func_800CC7B0_DB760(0x28, 0x55, 2, (s16)spC8, spC4, spC0);
+			CreateWaterDropletsEffect(0x28, 0x55, 2, (s16)spC8, spC4, spC0);
 		}
 		if ((u32)D_80052A8C % 3 == 0) { CreateSpurtEffect(temp_s0->positionX, temp_s0->positionY, temp_s0->positionZ, 0, -1, 0, 0x2D, 5, 8, 0x80, 0, 0, 0, 0xFF); }
 		if (temp_s0->hitPoints < 0xB) {
@@ -3677,7 +3677,7 @@ void func_802DDC44_321D94(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	event = sp7B;
 	if (sp7B == 3) {
 		sp40 = arg0;
-		func_800D05A8_DF558(arg4, arg5, arg6, 0x3E8, 0xFF, 0xFF, 0xFF);
+		CreateLightningWithImpactBubbleEffect(arg4, arg5, arg6, 0x3E8, 0xFF, 0xFF, 0xFF);
 		for (var_s0 = 0; var_s0 < 3; var_s0++) {
 			temp_s3->unk1E = 0;
 			func_80087188_96138(arg0, 0, func_800038E0_44E0() % 40);
@@ -4414,8 +4414,8 @@ s32 func_802E0234_324384(u8 arg0) {
 	trigger.unk4 = D_8014F820 + 8;
 	trigger.unkC = (void (*)(void *))func_802E015C_3242AC;
 	AddTrigger(&trigger);
-	func_800CF80C_DE7BC(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (s16)(s32)(type->unkC * 1.5), 0xC8, 0xC8, 0xDC, 3);
-	func_800CF80C_DE7BC((s16)targetX, (s16)height, (s16)targetZ, (s16)(s32)(type->unkC * 1.5), 0xC8, 0xC8, 0xDC, 2);
+	CreateAlienSpawningBeamEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (s16)(s32)(type->unkC * 1.5), 0xC8, 0xC8, 0xDC, 3);
+	CreateAlienSpawningBeamEffect((s16)targetX, (s16)height, (s16)targetZ, (s16)(s32)(type->unkC * 1.5), 0xC8, 0xC8, 0xDC, 2);
 	return 1;
 }
 

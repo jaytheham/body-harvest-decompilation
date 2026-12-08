@@ -308,12 +308,12 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 				AddTrigger(&callback);
 			}
 
-			func_800CF80C_DE7BC(alien->positionX, alien->positionY, alien->positionZ, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);
+			CreateAlienSpawningBeamEffect(alien->positionX, alien->positionY, alien->positionZ, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);
 
 			x = (s16)rndX;
 			z = (s16)rndZ;
 			effectY = func_800B84D0_C7480(x, z) >> (alienTypes[27].bodyHeight + 8);
-			func_800CF80C_DE7BC(x, effectY, z, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 2);
+			CreateAlienSpawningBeamEffect(x, effectY, z, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 2);
 			return 1;
 		}
 
@@ -464,7 +464,7 @@ void func_800AA340_B92F0(u8 arg0) {
 	{
 		if (phase == 80)
 		{
-			func_800DF848_EE7F8(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
 			func_800E35E0_F2590(255);
 			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
 			phase = alien->unk2C;
@@ -498,13 +498,13 @@ void func_800AA340_B92F0(u8 arg0) {
 			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
-				func_800DF848_EE7F8(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);
 				func_800B8D80_C7D30(depth, height, 1, 2);
 				func_800BED24_CDCD4();
 			}
 			else
 			{
-				func_800DF848_EE7F8(depth, halfWidth, height, alienTypes[27].unkC, 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, alienTypes[27].unkC, 8);
 			}
 			func_800E35E0_F2590(255);
 		}

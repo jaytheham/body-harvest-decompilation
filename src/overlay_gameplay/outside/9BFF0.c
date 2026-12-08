@@ -1773,7 +1773,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 		{
 			route = &D_8014DD50[typeSlot];
 			func_80128428_1373D8(&alienInstances[arg0], route->unk0, route->unk2 + 0xA, route->unk4 + 0x14, &pos2, &pos1, &pos0);
-			func_800CC7B0_DB760(0x28, 0x32, (u8)((func_800038E0_44E0() % 6) + 6), (s16)pos2, pos1, pos0);
+			CreateWaterDropletsEffect(0x28, 0x32, (u8)((func_800038E0_44E0() % 6) + 6), (s16)pos2, pos1, pos0);
 			func_801371B8_146168((s32)(&alienInstances[arg0]), 0x13F, (&alienInstances[arg0])->positionX, (&alienInstances[arg0])->positionY, (s32)(&alienInstances[arg0])->positionZ, -1.0f);
 		}
 	}
@@ -2647,7 +2647,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 			else
 			{
 				func_80124B5C_133B0C(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x320, 0x100);
-				func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC * 4, 0);
+				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC * 4, 0);
 			}
 		}
 	}

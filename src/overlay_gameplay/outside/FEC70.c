@@ -717,7 +717,7 @@ s32 func_800F1134_1000E4(void) {
 			CreateRadialSparksEffect(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		}
 		if ((D_80157F8E % 0x12) == 0) {
-			func_800D05A8_DF558(focusX, y, focusZ, 0x3E8, 0xFA, 0x64, 0x14);
+			CreateLightningWithImpactBubbleEffect(focusX, y, focusZ, 0x3E8, 0xFA, 0x64, 0x14);
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xA, 2);
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xD, 1);
 			particlePosition.xy.x = focusX;

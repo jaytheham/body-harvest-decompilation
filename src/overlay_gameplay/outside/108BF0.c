@@ -6883,7 +6883,7 @@ void func_8010F218_11E1C8(void) {
 				}
 
 				if (vehicle->typeIndex == 0) {
-					func_800CC7B0_DB760(5, 0x28, 5, vehicle->positionX, vehicle->positionY, vehicle->positionZ);
+					CreateWaterDropletsEffect(5, 0x28, 5, vehicle->positionX, vehicle->positionY, vehicle->positionZ);
 
 					if (currentLevel == LEVEL_COMET) {
 						if (!(D_80052A8C & 7)) {
@@ -7288,7 +7288,7 @@ s32 func_80110144_11F0F4(VehicleInstance *arg0, s32 arg1) {
 
 				if ((arg0 == D_80052B34) && (D_80158F80 == 0)) {
 					D_80158F80 = 6;
-					func_800C4938_D38E8((s16) (s32) (D_80159D78[i] + arg0->realXPosition), (s16) (arg0->positionY + 0x2D), (s16) (s32) (D_80159D98[i] + arg0->realZPosition), var_s4, 0x78);
+					CreateShieldWallRippleEffect((s16) (s32) (D_80159D78[i] + arg0->realXPosition), (s16) (arg0->positionY + 0x2D), (s16) (s32) (D_80159D98[i] + arg0->realZPosition), var_s4, 0x78);
 					func_800EBD5C_FAD0C((s16) (s32) temp_v0);
 				}
 			}
@@ -8558,7 +8558,7 @@ void func_80113CEC_122C9C(void) {
 					if (D_8013FD84_14ED34 == 0x1E) {
 						func_800E0E9C_EFE4C(D_80052B34->positionX, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].unkC);
 					}
-					func_800CC7B0_DB760(5, 0x28, 5, D_80052B34->positionX, (s32) D_80052B34->positionY, (s32) D_80052B34->positionZ);
+					CreateWaterDropletsEffect(5, 0x28, 5, D_80052B34->positionX, (s32) D_80052B34->positionY, (s32) D_80052B34->positionZ);
 					D_8013FD84_14ED34 -= 1;
 				}
 			} else {

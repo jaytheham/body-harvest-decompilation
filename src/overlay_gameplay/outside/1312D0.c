@@ -321,15 +321,15 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
 		if (entry->bulletType == 0x5C) {
-			entry->unk2C = func_800D49CC_E397C((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
+			entry->unk2C = CreateLargeGlowingSparkEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if ((entry->bulletType == 0x5E) || (entry->bulletType == 0x6F)) {
 			entry->unk2C = CreateTripleSpinner((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
 		} else if (entry->bulletType == 0x61) {
-			entry->unk2C = func_800D7624_E65D4((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
+			entry->unk2C = CreateSmallEnergyBallEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if (entry->bulletType == 0x60) {
-			entry->unk2C = func_800D7EF8_E6EA8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x46);
+			entry->unk2C = CreateJetEngineExhaustEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x46);
 		} else if (entry->bulletType == 0x63) {
-			entry->unk2C = func_800D7EF8_E6EA8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x8C);
+			entry->unk2C = CreateJetEngineExhaustEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x8C);
 		} else if (entry->bulletType == 0x5F) {
 			entry->unk2C = func_800DA6F0_E96A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 1);
 		} else if (entry->bulletType == 0x68) {
@@ -860,12 +860,12 @@ void func_80124D60_133D10(void) {
 				if ((weaponEntry->weaponFlags << 15) < 0) {
 					if ((bullet->bulletType == 0x1D) || (bullet->bulletType == 0x2A) || (bullet->bulletType == 0x0C)) {
 						if (((u32)D_80052A8C % 3) == 0) {
-							func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 2);
+							CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 2);
 						}
 					} else if (bullet->bulletType == 0x5B) {
-						func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 1);
+						CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 1);
 					} else {
-						func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 0);
+						CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 0);
 					}
 				}
 
@@ -2353,14 +2353,14 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 	if (D_801591A8 == 0) {
 		if (spE6 == 0x4B) {
-			func_800CDA98_DCA48((s16)x, (s16)y, (s16)z, 0x96);
+			CreateTntBurningWickAndExplosionEffect((s16)x, (s16)y, (s16)z, 0x96);
 			return NULL;
 		}
 
 		if ((spE6 == 0x6B) || (spE6 == 0x6E)) {
 			func_80124170_133120(arg0->posX, arg0->posY, arg0->posZ, entry->unk2, entry->unk4, ((AlienInstance *)arg0));
 			if (spE6 == 0x6B) {
-				func_800D9DD8_E8D88(arg0->posX, arg0->posY, arg0->posZ);
+				CreateResonatorEffect(arg0->posX, arg0->posY, arg0->posZ);
 				return NULL;
 			}
 			func_800D9F60_E8F10((VehicleInstance *)arg0 - vehicleInstances);
@@ -2368,7 +2368,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if ((entry->unk8 >> 8) & 0x100000) {
-			func_800D3C88_E2C38((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
+			CreateColoredLightningWithContactSparkEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 			func_801372B4_146264((s16)x, (s16)y, (s16)z, 7);
 
 		} else if ((entry == &weaponTable[56]) || (entry == &weaponTable[112])) {
@@ -2592,7 +2592,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->unk2, entry->unk4, NULL);
 		if ((entry->unk8 >> 8) & 0x40000) {
-			func_800D05A8_DF558(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
+			CreateLightningWithImpactBubbleEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
 			CreateExplosion(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
 		}
@@ -3188,23 +3188,23 @@ void func_8012B26C_13A21C(void)
             case 0x4A:
 
             case 0x1000:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x2BC, 0xFF, 0xFF, 0xFF);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x2BC, 0xFF, 0xFF, 0xFF);
               break;
 
             case 0x20:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x1F4, 0xFF, 0x96, 0x96);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x1F4, 0xFF, 0x96, 0x96);
               break;
 
             case 0x21:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0xC8, 0x96, 0xFF, 0x96);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0xC8, 0x96, 0xFF, 0x96);
               break;
 
             case 0x22:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x15E, 0x96, 0x96, 0xFF);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x15E, 0x96, 0x96, 0xFF);
               break;
 
             case 0x5D:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x96, 0xFF, 0x96, 0xFF);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x96, 0xFF, 0x96, 0xFF);
               break;
 
             case 0x0B:
@@ -3227,11 +3227,11 @@ void func_8012B26C_13A21C(void)
               break;
 
             case 0x5F:
-              func_800D05A8_DF558((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0xAA, 0x32, 0xC8, 0xF5);
+              CreateLightningWithImpactBubbleEffect((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0xAA, 0x32, 0xC8, 0xF5);
               break;
 
             case 0x68:
-              func_800D05A8_DF558((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x320, 0xFF, 0x64, 0x78);
+              CreateLightningWithImpactBubbleEffect((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x320, 0xFF, 0x64, 0x78);
               break;
 
             case 0x1D:
@@ -3242,7 +3242,7 @@ void func_8012B26C_13A21C(void)
 
             case 0x66:
             {
-              func_800D05A8_DF558((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x258, 0x32, 0xC8, 0xF5);
+              CreateLightningWithImpactBubbleEffect((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x258, 0x32, 0xC8, 0xF5);
               height = func_800B84D0_C7480((s16) projectile->unk0, (s16) projectile->unk8) >> 8;
               if (height < D_8015EB90[i].unk4)
               {
