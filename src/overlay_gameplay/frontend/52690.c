@@ -2355,7 +2355,8 @@ void func_80089764_59C14(u8 arg0) {
 }
 
 // AI - Creates a type-5 particle entry with position, color, size, and alpha
-void func_800899F0_59EA0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_800899F0_59EA0 (src: GUESS, high)
+void CreateFrontendSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 idx;
 	u8* ptr;
 
@@ -2383,7 +2384,8 @@ void func_800899F0_59EA0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 }
 
 // AI - Updates type-5 particles: grows size over time and increments frame counter
-void func_80089AB4_59F64(void) {
+// US func_80089AB4_59F64 (src: GUESS, high)
+void UpdateFrontendSpurtImpacts(void) {
 	s16 idx;
 	u8 *ptr;
 
@@ -2399,7 +2401,8 @@ void func_80089AB4_59F64(void) {
 }
 
 // Renders expanding ground particles as colored quads.
-void func_80089B38_59FE8(void) {
+// US func_80089B38_59FE8 (src: GUESS, high)
+void DrawFrontendSpurtImpacts(void) {
 	s16 idx;
 	s16 one;
 	Unk800DE840 *entry;
@@ -2557,7 +2560,8 @@ void func_8008A094_5A544(u8 arg0) {
 }
 
 // Creates an emitter and initializes its visual and control nodes.
-u8 func_8008A460_5A910(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14) {
+// US func_8008A460_5A910 (src: GUESS, high)
+u8 CreateFrontendSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14) {
 	s16 idx;
 	s32 nextIdx;
 	Unk800DE840 *entry;
@@ -2629,7 +2633,8 @@ u8 func_8008A460_5A910(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, 
 }
 
 // Updates the emitter's children, applies gravity, and spawns new particles.
-void func_8008A5F8_5AAA8(u8 arg0) {
+// US func_8008A5F8_5AAA8 (src: GUESS, high)
+void UpdateFrontendSpurtEffect(u8 arg0) {
 	s16 headIdx;
 	s16 templateIdx;
 	s16 idx;
@@ -2662,7 +2667,7 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 				}
 
 				if ((visual->mode == 0) && (particle->position[1] <= 0)) {
-					func_800899F0_59EA0(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
+					CreateFrontendSpurtImpact(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
 					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						FreeAllFrontendEffectUnits(effectId);
 						FreeFrontendEffect(effectId);
@@ -3440,11 +3445,11 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 5:
-				func_80089AB4_59F64();
+				UpdateFrontendSpurtImpacts();
 				break;
 
 			case 6:
-				func_8008A5F8_5AAA8(i);
+				UpdateFrontendSpurtEffect(i);
 				break;
 
 			case 7:
@@ -3719,7 +3724,7 @@ void func_8008D98C_5DE3C(void) {
 				break;
 
 			case 5:
-				func_80089B38_59FE8();
+				DrawFrontendSpurtImpacts();
 				break;
 
 			case 6:
@@ -4421,13 +4426,13 @@ void func_8008FE98_60348(u8 arg0) {
 
 		case 4:
 			if (languageIndex != 2) {
-				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 9, D_800AA998[arg0].unkE, 0xFA, 0x55, 1, 0, 0xDC, 1);
+				CreateFrontendSpurtEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 9, D_800AA998[arg0].unkE, 0xFA, 0x55, 1, 0, 0xDC, 1);
 			}
 			break;
 
 		case 5:
 			if (languageIndex != 2) {
-				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 7, D_800AA998[arg0].unkE, 0x8C, 0x73, 0, 0xA, 0xDC, 0);
+				CreateFrontendSpurtEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 7, D_800AA998[arg0].unkE, 0x8C, 0x73, 0, 0xA, 0xDC, 0);
 			}
 			break;
 
@@ -4498,7 +4503,7 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 19:
-			func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0xFA, 0x1D, D_800AA998[arg0].unkE, 0x1E, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+			CreateFrontendSpurtEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0xFA, 0x1D, D_800AA998[arg0].unkE, 0x1E, 0xFF, 0xFF, 0xFF, 0xFF, 0);
 			break;
 
 		case 20:
