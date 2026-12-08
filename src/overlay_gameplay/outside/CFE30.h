@@ -157,7 +157,7 @@ void func_800E05B4_EF564(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800CD0B0_DC060(u8 arg0);
 void func_800DB714_EA6C4(void);
 void func_800DBA9C_EAA4C(void);
-void func_800C5894_D4844(u8 arg0);
+void UpdateSparksEffect(u8 arg0);
 void UpdateSmokeTrailEffect(u8 arg0);
 void func_800C8F5C_D7F0C(u8 arg0);
 void func_800CD42C_DC3DC(u8 arg0);

@@ -562,7 +562,8 @@ void CreateInsideRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 a
 }
 
 // AI - Update effect state: movement, aging, and spawning sub-effects
-void func_80084258_16C318(u8 arg0) {
+// US func_80084258_16C318 (src: GUESS, high)
+void UpdateInsideSparksEffect(u8 arg0) {
 	EffectSlot *owner;
 	s16 effect;
 	EffectParticlePayload *s2;
@@ -1483,7 +1484,7 @@ void func_80086D88_16EE48(void) {
 				func_80085D40_16DE00(i);
 				break;
 			case 2:
-				func_80084258_16C318(i);
+				UpdateInsideSparksEffect(i);
 				break;
 			case 3:
 				func_80086550_16E610();

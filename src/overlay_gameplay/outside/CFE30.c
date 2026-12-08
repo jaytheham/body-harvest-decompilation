@@ -1957,7 +1957,8 @@ void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u
 
 
 // effect type 0
-void func_800C5894_D4844(u8 arg0) {
+// US func_800C5894_D4844 (src: GUESS, high)
+void UpdateSparksEffect(u8 arg0) {
 	EffectParticlePayload *particle;
 	EffectParticlePayload *emitter;
 	s16 nextOrGroundHeight;
@@ -8279,7 +8280,7 @@ void func_800DABBC_E9B6C(void) {
 		// Preserve the selector copy used by the original switch.
 		switch (type ^ 0) {
 		case 2:
-			func_800C5894_D4844(i);
+			UpdateSparksEffect(i);
 			continue;
 
 		case 0:
