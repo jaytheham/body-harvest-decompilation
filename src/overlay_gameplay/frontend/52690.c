@@ -2985,7 +2985,8 @@ void func_8008B534_5B9E4(u8 arg0) {
 	}
 }
 
-u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+// US func_8008B7BC_5BC6C (src: GUESS, high)
+u8 CreateFrontendLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 pad0;
 	s32 pad1;
 	Vec3s delta;
@@ -3041,7 +3042,8 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 }
 
 // AI - Frees a type-9 particle effect
-void func_8008BAD8_5BF88(u8 arg0) {
+// US func_8008BAD8_5BF88 (src: GUESS, high)
+void KillFrontendLightningEffect(u8 arg0) {
 	if (arg0 != 0xFB && D_800DE130[arg0].type == 9) {
 		FreeAllFrontendEffectUnits(arg0);
 		FreeFrontendEffect(arg0);
@@ -3049,7 +3051,8 @@ void func_8008BAD8_5BF88(u8 arg0) {
 }
 
 // AI - Updates type-8 particles: decrements lifespan timer, frees when expired
-void func_8008BB38_5BFE8(u8 arg0) {
+// US func_8008BB38_5BFE8 (src: GUESS, high)
+void UpdateFrontendLightningEffect(u8 arg0) {
 	s16 idx;
 	s16 *ptrA1;
 	s16 *ptrA0;
@@ -3078,7 +3081,8 @@ void func_8008BB38_5BFE8(u8 arg0) {
 }
 
 // Renders ribbon segments between sequential particles with fading alpha.
-void func_8008BC00_5C0B0(u8 arg0) {
+// US func_8008BC00_5C0B0 (src: GUESS, high)
+void DrawFrontendLightningEffect(u8 arg0) {
 	f32 spread;
 	f32 curZ;
 	f32 curY;
@@ -3457,7 +3461,7 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 9:
-				func_8008BB38_5BFE8(i);
+				UpdateFrontendLightningEffect(i);
 				break;
 
 			case 10:
@@ -3736,7 +3740,7 @@ void func_8008D98C_5DE3C(void) {
 				break;
 
 			case 9:
-				func_8008BC00_5C0B0(i);
+				DrawFrontendLightningEffect(i);
 				break;
 
 			case 1:
@@ -4499,7 +4503,7 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 18:
-			func_8008B7BC_5BC6C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
+			CreateFrontendLightningEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
 			break;
 
 		case 19:

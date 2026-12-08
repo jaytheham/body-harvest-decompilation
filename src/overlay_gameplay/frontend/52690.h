@@ -53,9 +53,9 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, 
 void func_8008B19C_5B64C(u8 arg0, u8 arg1);
 void func_8008B264_5B714(u8 arg0);
 void func_8008B534_5B9E4(u8);
-u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
-void func_8008BB38_5BFE8(u8 arg0);
-void func_8008BC00_5C0B0(u8);
+u8 CreateFrontendLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
+void UpdateFrontendLightningEffect(u8 arg0);
+void DrawFrontendLightningEffect(u8);
 void func_8008C73C_5CBEC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, s16 arg6, s16 arg7, s16 arg8, u8 arg9);
 void func_8008C7E4_5CC94(void);
 void func_8008C8E0_5CD90(void);
