@@ -18,6 +18,7 @@
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "core/1050.h"
+#include "core/FD80.h"
 #include "constData.h"
 
 #pragma weak func_800B345C_C240C_S16 = func_800B345C_C240C
@@ -1012,13 +1013,40 @@ void func_800B32AC_C225C(u16 *arg0) {
 	arg0[0] = 0;
 }
 
+/*
+ * Widescreen cull cone half-angles (degrees), tuned by eye at the near and far camera pitches (C-Up toggles,
+ * see func_801358E8_144898). Pitches in between are blended so the near/far camera transition doesn't snap.
+ * The 4:3 original is a fixed 33 degrees.
+ */
+#define WIDESCREEN_CULL_NEAR_PITCH 0x71C
+#define WIDESCREEN_CULL_FAR_PITCH 0x1555
+#define WIDESCREEN_CULL_NEAR_HALF_ANGLE 36.0f
+#define WIDESCREEN_CULL_FAR_HALF_ANGLE 40.0f
+
 /* Update fog distance based on camera pitch angle */
 void func_800B33BC_C236C(s32 arg0) {
 	s16 coss_val;
 	f32 sp20;
 	f32 sp1C;
 
-	sp1C = cosf(0.5759139f); sp20 = sinf(0.5759139f);
+	if (widescreenEnabled) {
+		f32 halfAngle;
+		s16 pitch = arg0;
+
+		if (pitch <= WIDESCREEN_CULL_NEAR_PITCH) {
+			halfAngle = WIDESCREEN_CULL_NEAR_HALF_ANGLE;
+		} else if (pitch >= WIDESCREEN_CULL_FAR_PITCH) {
+			halfAngle = WIDESCREEN_CULL_FAR_HALF_ANGLE;
+		} else {
+			halfAngle = WIDESCREEN_CULL_NEAR_HALF_ANGLE +
+				(WIDESCREEN_CULL_FAR_HALF_ANGLE - WIDESCREEN_CULL_NEAR_HALF_ANGLE) *
+				(f32)(pitch - WIDESCREEN_CULL_NEAR_PITCH) / (f32)(WIDESCREEN_CULL_FAR_PITCH - WIDESCREEN_CULL_NEAR_PITCH);
+		}
+		halfAngle *= 3.1415927f / 180.0f;
+		sp1C = cosf(halfAngle); sp20 = sinf(halfAngle);
+	} else {
+		sp1C = cosf(0.5759139f); sp20 = sinf(0.5759139f);
+	}
 	coss_val = coss(arg0);
 	cullConeAngle = func_80003740_4340((f32)((f64)(sp20 / sp1C) / ((f64)(f32)coss_val / 32768.0))) * 2;
 	if ((s16)arg0 >= 0x2E39) {
