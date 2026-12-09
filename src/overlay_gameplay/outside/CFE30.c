@@ -3021,7 +3021,8 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 	}
 }
 
-void func_800C9668_D8618(void) {
+// US func_800C9668_D8618 (src: GUESS, high)
+void UpdateWaterSplashEffects(void) {
 	s16 var_s0;
 	s16 temp_s1;
 	u8 *p;
@@ -3049,7 +3050,8 @@ void func_800C9668_D8618(void) {
 }
 
 // DrawNonZBufferedEffects?
-void func_800C978C_D873C(void) {
+// US func_800C978C_D873C (src: GUESS, high)
+void DrawWaterSplashEffects(void) {
 #define WATER_SPLASH_PIPE_WORD ((u32)G_RDPPIPESYNC << 24)
 #define WATER_SPLASH_STATE(index) ((WaterSplashState *)(s32)(s64)(s32)&effectUnits[(index)].waterSplash)
 	s16 unitId;
@@ -8367,7 +8369,7 @@ void func_800DABBC_E9B6C(void) {
 			continue;
 
 		case 13:
-			func_800C9668_D8618();
+			UpdateWaterSplashEffects();
 			continue;
 
 		case 14:
@@ -9016,7 +9018,7 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 }
 
 // US func_800DD5E0_EC590
-void DrawNonZBufferedEffects(void) { D_80156EDA = 0; func_800C978C_D873C(); }
+void DrawNonZBufferedEffects(void) { D_80156EDA = 0; DrawWaterSplashEffects(); }
 
 // US func_800DD604_EC5B4 (src: GUESS, high)
 // EU func_800DD634_ED114
