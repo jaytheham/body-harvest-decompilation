@@ -37,12 +37,12 @@ void func_800E7AA0_F6A50(VehicleInstance *arg0) {
 
 	dx = arg0->positionX - D_80052B34->positionX;
 	dz = arg0->positionZ - D_80052B34->positionZ;
-	angle = func_80003824_4424((f32)dx, (f32)dz);
+	angle = Atan2s((f32)dx, (f32)dz);
 	if (D_80052B34->typeIndex == 0) {
-		D_80052B34->unk6 = angle;
+		D_80052B34->facing = angle;
 		return;
 	}
-	D_801493DC = (angle - D_80052B34->unk6 + 0x1000) >> 13;
+	D_801493DC = (angle - D_80052B34->facing + 0x1000) >> 13;
 }
 
 void func_800E7B20_F6AD0(s32 arg0, s32 arg1) {
@@ -159,7 +159,7 @@ void func_800E8190_F7140(void) {
 	D_801493DC = 0;
 	D_8014940E = 0;
 	if (D_80052B34->typeIndex == 0) {
-		D_80052B34->unk6 = D_80052B34->direction;
+		D_80052B34->facing = D_80052B34->direction;
 	}
 	D_80157574 = 0xF;
 	D_80157576 = 0x500;
@@ -200,8 +200,8 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 		temp_f0 = ((f32)D_80157586) - ((f32)D_80157580);
 		sp30 = ((f32)D_80157588) - ((f32)D_80157582);
 		temp_f2 = ((f32)D_8015758A) - ((f32)D_80157584);
-		D_8004794E = -func_80003824_4424(sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2)), -sp30);
-		D_80047964 = func_80003824_4424((f32)(D_8015758A - D_80157584), (f32)(D_80157586 - D_80157580));
+		D_8004794E = -Atan2s(sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2)), -sp30);
+		D_80047964 = Atan2s((f32)(D_8015758A - D_80157584), (f32)(D_80157586 - D_80157580));
 		D_80047960 = (f32)D_80157588;
 		break;
 

@@ -6384,7 +6384,7 @@ void func_80071304_1593C4(void)
 		D_800E6618 = D_800E6618 + D_800E661C;
 		if (D_800E6618 >= 0xDD)
 		{
-			func_800153D8_15FD8(0x17D);
+			PlaySound2D(0x17D);
 			D_800E6618 = 0xDC;
 
 			D_800E661C = -D_800E661C;
@@ -6715,7 +6715,7 @@ void func_80071F08_159FC8(void) {
 			interiorStateFlags = 0x40;
 			musicId = currentRoomConfig->musicId;
 			if (musicId != -1) {
-				func_800153D8_15FD8(musicId);
+				PlaySound2D(musicId);
 			}
 			D_800E65DC = -(currentRoomConfig->unk20 * currentRoomConfig->unk10);
 			D_800A0964_188A24 = 1;
@@ -6866,7 +6866,7 @@ void func_8007279C_15A85C(void)
 			interiorStateFlags = 1;
 			if (currentRoomConfig->musicId != (-1))
 			{
-				func_800153D8_15FD8(currentRoomConfig->unk36);
+				PlaySound2D(currentRoomConfig->unk36);
 			}
 			D_800E65E0 = 0.0f;
 			osSyncPrintf("Enter Finished\n", &D_800E65E0);
@@ -6887,7 +6887,7 @@ void func_8007279C_15A85C(void)
 		}
 		if (D_800E65E0 == 0.0f)
 		{
-			func_800153D8_15FD8(currentRoomConfig->unk32);
+			PlaySound2D(currentRoomConfig->unk32);
 		}
 		D_800E65DC += currentRoomConfig->unk24;
 		D_800E65E0 += 1.0f;
@@ -7338,7 +7338,7 @@ void func_80073A50_15BB10(void) {
 
 	dx = (s32)(D_8008DDF4_175EB4 - D_800E659C);
 	dz = (s32)(D_8008DDFC_175EBC - D_800E65A4);
-	angle = func_80003824_4424((f32)(s16)(s32)sqrtf((f32)((dx * dx) + (dz * dz))), D_8008DDF8_175EB8 - D_800E65A0);
+	angle = Atan2s((f32)(s16)(s32)sqrtf((f32)((dx * dx) + (dz * dz))), D_8008DDF8_175EB8 - D_800E65A0);
 
 	baseY.value = 0x32;
 	if ((currentLevel == LEVEL_GREECE) || (currentLevel == LEVEL_AMERICA)) {
@@ -9046,7 +9046,7 @@ void func_80077B94_15FC54(void) {
 							}
 						}
 					} else if (room->visitFlags & 2) {
-						func_800153D8_15FD8(objectEntry->unk14);
+						PlaySound2D(objectEntry->unk14);
 						GiveObjectContents(typeId, objectIndex);
 					}
 				} else {
@@ -9070,7 +9070,7 @@ void func_800784B8_160578(void) {
 		interiorId = buildingInteriorToLoadId;
 		if ((interiorId == 0x7E) || (interiorId == 0x81) || (interiorId == 0x89)) {
 			if (!(D_800E65AC % 4)) {
-				func_800153D8_15FD8(0xB3);
+				PlaySound2D(0xB3);
 			}
 		}
 	}
@@ -10182,7 +10182,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 
 	if (arg0 != 0) {
 		if (changed != 0) {
-			func_800153D8_15FD8(0xC5);
+			PlaySound2D(0xC5);
 		} else {
 			func_800137E0();
 		}
@@ -10643,7 +10643,7 @@ s32 func_8007C2D0_164390(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 a
 		arg5 = temp_v0;
 	}
 
-	temp_v0_2 = func_80003824_4424((f32) (arg0 - arg2), (f32) (arg1 - arg3));
+	temp_v0_2 = Atan2s((f32) (arg0 - arg2), (f32) (arg1 - arg3));
 	temp_v1_2 = arg5 / 2;
 	temp_a0 = (temp_v1_2 + arg4) & 0xFFFF;
 	temp_a1 = (arg4 - temp_v1_2) & 0xFFFF;
@@ -10695,7 +10695,7 @@ s32 func_8007C428_1644E8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 a
 	radius = sqrtf((f32)((xProj * xProj) + (yProj * yProj)));
 
 	if (yProj != 0) {}
-	baseAngle = func_80003824_4424((f32)yProj, (f32)xProj);
+	baseAngle = Atan2s((f32)yProj, (f32)xProj);
 	angle = (arg8 / 2) + baseAngle;
 	xLimit = ((f32)coss(angle) / 32768.0) * radius;
 	yProj = ((f32)sins(angle) / 32768.0) * radius;

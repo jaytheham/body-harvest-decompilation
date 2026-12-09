@@ -665,7 +665,7 @@ s32 func_800F1134_1000E4(void) {
 		break;
 
 	case 3:
-		y = func_800B84D0_C7480(focusX, focusZ) >> 8;
+		y = GetTerrainHeightFixed(focusX, focusZ) >> 8;
 		if (D_80157F8E == 0) {
 			D_80157FA4->xCoord = focusX;
 			D_80157FA4->zCoord = focusZ;
@@ -717,7 +717,7 @@ s32 func_800F1134_1000E4(void) {
 			CreateRadialSparksEffect(focusX, y + 0x32, focusZ, 0x190, 0x14, 5, 2);
 		}
 		if ((D_80157F8E % 0x12) == 0) {
-			func_800D05A8_DF558(focusX, y, focusZ, 0x3E8, 0xFA, 0x64, 0x14);
+			CreateLightningWithImpactBubbleEffect(focusX, y, focusZ, 0x3E8, 0xFA, 0x64, 0x14);
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xA, 2);
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xD, 1);
 			particlePosition.xy.x = focusX;
@@ -759,7 +759,7 @@ s32 func_800F1134_1000E4(void) {
 
 			D_8013FD78_14ED28->unkA = 0;
 			func_800FAD10_109CC0();
-			D_80052B34->unk6 = -0x41E3;
+			D_80052B34->facing = -0x41E3;
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xD, 2);
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xF, 1);
 			func_800E35E0_F2590(0xFF);
@@ -840,7 +840,7 @@ int func_800F1DDC_100D8C(void) {
   // cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
 	if ((currentControllerStates[0].button & (BUTTON_A | BUTTON_START)) && (D_80157F8C > 0) && (D_80031B50_32750 == flag)) {
 		buildingInstances[D_80159DDF].yCoord =
-			func_800B84D0_C7480(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
+			GetTerrainHeightFixed(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
 
 		StopJetStreamEffect(D_80157F9E);
@@ -848,21 +848,21 @@ int func_800F1DDC_100D8C(void) {
 		StopJetStreamEffect(D_80157FA0);
 
 		if (currentLevel == LEVEL_GREECE) {
-			func_800FB44C_10A3FC(D_80052B34, -5296.0f);
-			func_800FB484_10A434(D_80052B34, -7936.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
+			SetVehiclePositionX(D_80052B34, -5296.0f);
+			SetVehiclePositionZ(D_80052B34, -7936.0f);
+			SetVehiclePositionY(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		} else if (currentLevel == LEVEL_JAVA) {
-			func_800FB44C_10A3FC(D_80052B34, -256.0f);
-			func_800FB484_10A434(D_80052B34, 26624.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
+			SetVehiclePositionX(D_80052B34, -256.0f);
+			SetVehiclePositionZ(D_80052B34, 26624.0f);
+			SetVehiclePositionY(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		} else if (currentLevel == LEVEL_AMERICA) {
-			func_800FB44C_10A3FC(D_80052B34, -19712.0f);
-			func_800FB484_10A434(D_80052B34, 13312.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
+			SetVehiclePositionX(D_80052B34, -19712.0f);
+			SetVehiclePositionZ(D_80052B34, 13312.0f);
+			SetVehiclePositionY(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		} else {
-			func_800FB44C_10A3FC(D_80052B34, 14336.0f);
-			func_800FB484_10A434(D_80052B34, 24576.0f);
-			func_800FB468_10A418(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
+			SetVehiclePositionX(D_80052B34, 14336.0f);
+			SetVehiclePositionZ(D_80052B34, 24576.0f);
+			SetVehiclePositionY(D_80052B34, (f32)func_800F9F00_108EB0(D_80052B34->positionX, D_80052B34->positionZ));
 		}
 
 		f12 = 0.0f;
@@ -915,9 +915,9 @@ int func_800F1DDC_100D8C(void) {
 			D_80052B34->direction = -0x8000;
 		}
 
-		func_800FB44C_10A3FC(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);
-		func_800FB468_10A418(D_80052B34, f12);
-		func_800FB484_10A434(D_80052B34, (f32)buildingInstances[D_80159DDF].zCoord);
+		SetVehiclePositionX(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);
+		SetVehiclePositionY(D_80052B34, f12);
+		SetVehiclePositionZ(D_80052B34, (f32)buildingInstances[D_80159DDF].zCoord);
 
 		D_80157F8E = 0;
 		D_80157F9E = D_80157F9F = D_80157FA0 = 0xFF;
@@ -1000,9 +1000,9 @@ int func_800F1DDC_100D8C(void) {
 		func_800EC484_FB434(D_80052B34, currentControllerStates);
 		func_800EB0C8_FA078(D_80052B34);
 
-		temp = func_800B84D0_C7480(D_80052B34->positionX, D_80052B34->positionZ) >> 8;
+		temp = GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ) >> 8;
 		if (D_80157F8E < 0x17) {
-			func_800FB468_10A418(D_80052B34, ((f32)temp + 44.0f) - ((f32)(D_80157F8E * 2)));
+			SetVehiclePositionY(D_80052B34, ((f32)temp + 44.0f) - ((f32)(D_80157F8E * 2)));
 		} else {
 			if (D_8015EA2C >= 0.0) {
 				D_8015EA2C -= 0.022;
@@ -1010,7 +1010,7 @@ int func_800F1DDC_100D8C(void) {
 				D_8015EA2C = 0.0f;
 				D_8005254C = -1;
 			}
-			func_800FB468_10A418(D_80052B34, (f32)temp);
+			SetVehiclePositionY(D_80052B34, (f32)temp);
 		}
 
 		if (D_80157F8E++ >= 0xB5) {

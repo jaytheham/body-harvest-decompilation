@@ -113,14 +113,14 @@ s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s32 dirBucket;
 
 	type = (EntityDamageType *)func_800FAFB8_109F68((VehicleInstance *)arg0);
-	damageDir = (func_80003824_4424((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2)) - arg0->unk6) + 0x2000;
+	damageDir = (Atan2s((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2)) - arg0->unk6) + 0x2000;
 
 	if ((arg0->unkC == -2) && (arg0->typeIndex == 0x12) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
 		return 0;
 	}
 
 	if (((VehicleInstance *)arg0 == D_80052B34) && (D_80052B34->typeIndex == 0)) {
-		D_80157A2C = func_80003824_4424((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2));
+		D_80157A2C = Atan2s((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2));
 		playerStateFlags |= PLAYER_STATE_FLAG_HURT;
 		func_800E0764_EF714(arg3);
 		D_8014ED42 = 8;
@@ -205,7 +205,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	
 	negArg7 = (negArg5 < arg5) ? arg5 : negArg5;
 	if ((negArg7 > 0) || ((negArg5 = (-arg7 < arg7) ? arg7 : -arg7), (negArg5 > 0))) {
-		sp74 = func_80003824_4424(arg5, arg7);
+		sp74 = Atan2s(arg5, arg7);
 	} else {
 		sp74 = 0;
 	}
@@ -217,7 +217,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		arg6 = (f32)((((f32)sinPitch / 32768.0) * negArg7) / ((f32)sp5C / 32768.0));
 	} else {
 		negArg7 = sqrtf((arg5 * arg5) + (arg7 * arg7));
-		sp72 = func_80003824_4424(negArg7, arg6);
+		sp72 = Atan2s(negArg7, arg6);
 	}
 
 	if (D_8015F9E4 < 0x40) {
@@ -321,15 +321,15 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
 		if (entry->bulletType == 0x5C) {
-			entry->unk2C = func_800D49CC_E397C((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
+			entry->unk2C = CreateLargeGlowingSparkEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if ((entry->bulletType == 0x5E) || (entry->bulletType == 0x6F)) {
 			entry->unk2C = CreateTripleSpinner((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
 		} else if (entry->bulletType == 0x61) {
-			entry->unk2C = func_800D7624_E65D4((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
+			entry->unk2C = CreateSmallEnergyBallEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if (entry->bulletType == 0x60) {
-			entry->unk2C = func_800D7EF8_E6EA8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x46);
+			entry->unk2C = CreateJetEngineExhaustEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x46);
 		} else if (entry->bulletType == 0x63) {
-			entry->unk2C = func_800D7EF8_E6EA8((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x8C);
+			entry->unk2C = CreateJetEngineExhaustEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x8C);
 		} else if (entry->bulletType == 0x5F) {
 			entry->unk2C = func_800DA6F0_E96A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 1);
 		} else if (entry->bulletType == 0x68) {
@@ -369,7 +369,7 @@ void func_801236F0_1326A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 	WeaponType *building;
 	sp64[0] = arg0;
 	sp64[2] = arg2;
-	height = func_800B84D0_C7480(sp64[0], sp64[2]) >> 8;
+	height = GetTerrainHeightFixed(sp64[0], sp64[2]) >> 8;
 	if (arg1 < height)
 	{
 		sp64[1] = height;
@@ -665,10 +665,10 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 								func_80102D00_111CB0(entity.vehicle, (f32)(((f32)dx * pushScale) / 100.0), (f32)(-pushScale / 10.0), (f32)(((f32)dz * pushScale) / 100.0));
 								D_80052B34->unkA = 0x7FFF;
 								D_80052B34->unk8 = 0;
-								D_80052B34->unk22 = 0;
+								D_80052B34->yawVelocity = 0;
 								D_80052B34->unk26 = 0;
 								D_80052B34->unk24 = 0;
-								func_800FB430_10A3E0(D_80052B34, 0);
+								SetVehicleForwardSpeed(D_80052B34, 0);
 								D_80159320 |= 0x800;
 								D_80052B34->flags |= VEHICLE_FLAG_AIRBORNE;
 								MoveVehicleY(D_80052B34, 1.0f);
@@ -778,7 +778,7 @@ void func_80124C40_133BF0(EntityInstance *arg0, s32 arg1, s16 arg2, s16 arg3)
 	arg1 *= (1.0 - (pct / 100.0));
 	if (arg1 != 0)
 	{
-	  pct = func_80003824_4424(arg0->posX - arg2, arg0->posZ - arg3); do { func_80088154_97104(arg0, arg1, pct); D_8014ED44 = 8; } while (0);
+	  pct = Atan2s(arg0->posX - arg2, arg0->posZ - arg3); do { func_80088154_97104(arg0, arg1, pct); D_8014ED44 = 8; } while (0);
 	}
   }
 }
@@ -860,12 +860,12 @@ void func_80124D60_133D10(void) {
 				if ((weaponEntry->weaponFlags << 15) < 0) {
 					if ((bullet->bulletType == 0x1D) || (bullet->bulletType == 0x2A) || (bullet->bulletType == 0x0C)) {
 						if (((u32)D_80052A8C % 3) == 0) {
-							func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 2);
+							CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 2);
 						}
 					} else if (bullet->bulletType == 0x5B) {
-						func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 1);
+						CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 1);
 					} else {
-						func_800C1ECC_D0E7C((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 0);
+						CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 0);
 					}
 				}
 
@@ -948,7 +948,7 @@ void func_80124D60_133D10(void) {
 
 						if (weaponTable[bullet->bulletType].unkE != 0) {
 							D_80052B48.unk0 = 0x4000 - bullet->unk10S16;
-							D_80052B48.unk4 = -func_80003824_4424(bullet->unk14S16, bullet->unk12S16);
+							D_80052B48.unk4 = -Atan2s(bullet->unk14S16, bullet->unk12S16);
 							D_80052B48.unk2 = 0;
 						} else {
 							D_80052B48.unk0 = bullet->unk1C_u8 << 8;
@@ -1072,10 +1072,10 @@ void func_80125CA0_134C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	temp_t0 = arg5 - arg2;
 	sp2C = temp_v1;
 	sp28 = temp_t0;
-	sp3A = func_80003824_4424((f32) temp_t0, (f32) temp_v1);
+	sp3A = Atan2s((f32) temp_t0, (f32) temp_v1);
 
 	func_800D951C_E84CC(D_D03E780, (s16) arg0, (s16) arg1, (s16) arg2, sp3A, 0,
-		func_80003824_4424(sqrtf((f32) ((sp2C * (0,sp2C)) + (sp28 * sp28))), (f32) -(arg4 - arg1)),	1);
+		Atan2s(sqrtf((f32) ((sp2C * (0,sp2C)) + (sp28 * sp28))), (f32) -(arg4 - arg1)),	1);
 }
 
 Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32 *arg5, f32 *arg6) {
@@ -1156,7 +1156,7 @@ Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *
 							temp_f20 = (f32)((f64)((s16 (*)[2][6])D_8013BB14_14AAC4)[currentLevel - 1][temp_s0->unk0 - 14][3]
 								* (-(temp_f2 - (f32)(s32)temp_f2) * 32.0));
 							temp_s1 = (s16)(temp_s0->unk22 - temp_s0->unk12);
-							temp_f2 = (f32)(((f64)(temp_f22 - (f32)(func_800B84D0_C7480((s16)(s32)spCC, (s16)(s32)spC4) >> 8))
+							temp_f2 = (f32)(((f64)(temp_f22 - (f32)(GetTerrainHeightFixed((s16)(s32)spCC, (s16)(s32)spC4) >> 8))
 								* (32.0 / (f64)temp_s1)) + 31.0);
 
 							if (((temp_f2 >= 0.0f) || ((f64)temp_f2 <= 31.0))
@@ -1181,7 +1181,7 @@ Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *
 	return NULL;
 }
 
-// AI - Steps a fixed-point segment from (arg0,arg1,arg2) toward (*arg3,*arg4,*arg5), shortening it with func_80125D70_134D20 and checking func_800B84D0_C7480 terrain
+// AI - Steps a fixed-point segment from (arg0,arg1,arg2) toward (*arg3,*arg4,*arg5), shortening it with func_80125D70_134D20 and checking GetTerrainHeightFixed terrain
 s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 arg6, s32 arg7) {
 	s32 xFixed;
 	s32 yFixed;
@@ -1271,7 +1271,7 @@ s32 func_80126268_135218(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32
 
 		tileX = xFixed >> 8;
 		tileZ = zFixed >> 8;
-		mapY = func_800B84D0_C7480((s16)tileX, (s16)tileZ) >> 8;
+		mapY = GetTerrainHeightFixed((s16)tileX, (s16)tileZ) >> 8;
 		groundY = mapY;
 		savedDy.hitZ = &D_8015F9D0.unk4;
 		savedDx.hitY = &D_8015F9D0.unk2;
@@ -1460,7 +1460,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 				if ((entity.vehicle == arg0) || (entity.vehicle->positionX < minX) || (entity.vehicle->positionX > maxX) || (entity.vehicle->positionZ < minZ) || (entity.vehicle->positionZ > maxZ)) { continue; }
 					if (dx == 0 && dz == 0) {
 						if ((entity.vehicle->positionY + data.vehicle->height) >= *arg5) {
-							func_8010C4EC_11B49C(entity.vehicle);
+							UpdateVehicleCornerOffsets(entity.vehicle);
 							if (func_8010CF7C_11BF2C((s16)x, (s16)z) != 0) {
 								hit.bits += x * 0;
 								hit.pointer->unk0 = (s16)x;
@@ -1820,8 +1820,8 @@ void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
 	}
 	func_80102DDC_111D8C(arg0, arg1, arg2, value);
 
-	arg0->unk26 = -(((f32)coss((s16)((arg0->unk6 - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
-	arg0->unk24 = -(((f32)sins((s16)((arg0->unk6 - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
+	arg0->unk26 = -(((f32)coss((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
+	arg0->unk24 = -(((f32)sins((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
 	arg0->flags |= 1;
 }
 
@@ -1919,7 +1919,7 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 			arg0->unk14 = 100.0f;
 		}
 
-		floorY = (s16)(func_800B84D0_C7480((s16)(s32)arg0->unk0, (s16)(s32)arg0->unk8) >> 8);
+		floorY = (s16)(GetTerrainHeightFixed((s16)(s32)arg0->unk0, (s16)(s32)arg0->unk8) >> 8);
 		if (arg0->unk4 < floorY) {
 			arg0->unk4 = floorY;
 			D_8015F9D0.unk8 = 1;
@@ -2353,14 +2353,14 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 	if (D_801591A8 == 0) {
 		if (spE6 == 0x4B) {
-			func_800CDA98_DCA48((s16)x, (s16)y, (s16)z, 0x96);
+			CreateTntBurningWickAndExplosionEffect((s16)x, (s16)y, (s16)z, 0x96);
 			return NULL;
 		}
 
 		if ((spE6 == 0x6B) || (spE6 == 0x6E)) {
 			func_80124170_133120(arg0->posX, arg0->posY, arg0->posZ, entry->unk2, entry->unk4, ((AlienInstance *)arg0));
 			if (spE6 == 0x6B) {
-				func_800D9DD8_E8D88(arg0->posX, arg0->posY, arg0->posZ);
+				CreateResonatorEffect(arg0->posX, arg0->posY, arg0->posZ);
 				return NULL;
 			}
 			func_800D9F60_E8F10((VehicleInstance *)arg0 - vehicleInstances);
@@ -2368,7 +2368,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if ((entry->unk8 >> 8) & 0x100000) {
-			func_800D3C88_E2C38((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
+			CreateColoredLightningWithContactSparkEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 			func_801372B4_146264((s16)x, (s16)y, (s16)z, 7);
 
 		} else if ((entry == &weaponTable[56]) || (entry == &weaponTable[112])) {
@@ -2483,8 +2483,8 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 		angleX = x - D_8015F9D0.unk0;
 		angleZ = z - D_8015F9D0.unk4;
-		yaw = func_80003824_4424((f32)angleX, (f32)angleZ) + 0x8000;
-		pitch = func_80003824_4424((f32)(y - D_8015F9D0.unk2), sqrtf((f32)(angleX * angleX + angleZ * angleZ))) - 0x4000;
+		yaw = Atan2s((f32)angleX, (f32)angleZ) + 0x8000;
+		pitch = Atan2s((f32)(y - D_8015F9D0.unk2), sqrtf((f32)(angleX * angleX + angleZ * angleZ))) - 0x4000;
 		impactDamage = entry->unk2;
 		switch (D_8015F9D0.unk8 - 2) {
 			case 0:
@@ -2592,7 +2592,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->unk2, entry->unk4, NULL);
 		if ((entry->unk8 >> 8) & 0x40000) {
-			func_800D05A8_DF558(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
+			CreateLightningWithImpactBubbleEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
 			CreateExplosion(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
 		}
@@ -2630,10 +2630,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			if (arg0 == (EntityInstance *)D_80052B34) {
 				s16 c;
 
-				c = coss((u16)(D_80052B34->unk6 - D_80052B2C->heading));
+				c = coss((u16)(D_80052B34->facing - D_80052B2C->heading));
 				spawned->unk10 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->unk13);
 				spawned->unk14 = (f32)((f64)(f32)sins((u16)(D_80159318 + 0x1770)) / 32768.0 * (f64)entry->unk13);
-				c = sins((u16)(D_80052B34->unk6 - D_80052B2C->heading));
+				c = sins((u16)(D_80052B34->facing - D_80052B2C->heading));
 				spawned->unk18F32 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->unk13);
 			} else {
 				spawned->unk10 = len;
@@ -2818,7 +2818,7 @@ void func_8012B26C_13A21C(void)
           data.ctrl->unk0 = (f32) (((f64) data.ctrl->unk0) + 0.1);
         }
         entity.target = data.ctrl->unkC.asPos;
-        turnDelta = func_800F9C50_108C00(data.ctrl->unk4, func_80003824_4424(projectile->unk0 - ((f32) entity.target->x), projectile->unk8 - ((f32) entity.target->z)));
+        turnDelta = func_800F9C50_108C00(data.ctrl->unk4, Atan2s(projectile->unk0 - ((f32) entity.target->x), projectile->unk8 - ((f32) entity.target->z)));
         if (turnDelta > turnSpeed)
         {
           turnDelta = turnSpeed;
@@ -2831,7 +2831,7 @@ void func_8012B26C_13A21C(void)
         if (data.ctrl->unk0 >= 1.0)
         {
           distance = SquareS16((s16) (projectile->unk0 - entity.target->x)) + SquareS16((s16) (projectile->unk8 - entity.target->z));
-          height = (func_800B84D0_C7480((s16) projectile->unk0, (s16) projectile->unk8) >> 8) + 0x32;
+          height = (GetTerrainHeightFixed((s16) projectile->unk0, (s16) projectile->unk8) >> 8) + 0x32;
           groundY = entity.target->y;
           if (groundY < height)
           {
@@ -2893,7 +2893,7 @@ void func_8012B26C_13A21C(void)
         projectile->unk14 = 100.0f;
       }
       if ((f32) deltaX) {}
-      groundY = (s16) (func_800B84D0_C7480((s16) projectile->unk0, (s16) projectile->unk8) >> 8);
+      groundY = (s16) (GetTerrainHeightFixed((s16) projectile->unk0, (s16) projectile->unk8) >> 8);
       if (projectile->unk4 < ((f32) groundY))
       {
         projectile->unk4 = (f32) groundY;
@@ -2930,11 +2930,11 @@ void func_8012B26C_13A21C(void)
             {
               distance += SquareS16((s16) (entity.vehicle->positionY - projectile->unk4));
             }
-            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((func_8010C4EC_11B49C(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
+            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((UpdateVehicleCornerOffsets(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
             {
-              hitAngleOrTop = (s16) (func_80003824_4424(current, (f32) deltaZ) + 0x8000);
+              hitAngleOrTop = (s16) (Atan2s(current, (f32) deltaZ) + 0x8000);
               alive = 0;
-              func_80128288_137238(entity.vehicle, hitAngleOrTop, (s16) (func_80003824_4424(travel, sqrtf((f32) ((deltaX * deltaX) + (deltaZ * deltaZ)))) + 0x4000), entry->unk6);
+              func_80128288_137238(entity.vehicle, hitAngleOrTop, (s16) (Atan2s(travel, sqrtf((f32) ((deltaX * deltaX) + (deltaZ * deltaZ)))) + 0x4000), entry->unk6);
               func_80124C40_133BF0((EntityInstance *) entity.vehicle, impactDamage, (s16) projectile->unk0, (s16) projectile->unk8);
               break;
             }
@@ -3188,23 +3188,23 @@ void func_8012B26C_13A21C(void)
             case 0x4A:
 
             case 0x1000:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x2BC, 0xFF, 0xFF, 0xFF);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x2BC, 0xFF, 0xFF, 0xFF);
               break;
 
             case 0x20:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x1F4, 0xFF, 0x96, 0x96);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x1F4, 0xFF, 0x96, 0x96);
               break;
 
             case 0x21:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0xC8, 0x96, 0xFF, 0x96);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0xC8, 0x96, 0xFF, 0x96);
               break;
 
             case 0x22:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x15E, 0x96, 0x96, 0xFF);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x15E, 0x96, 0x96, 0xFF);
               break;
 
             case 0x5D:
-              func_800D05A8_DF558((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x96, 0xFF, 0x96, 0xFF);
+              CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x96, 0xFF, 0x96, 0xFF);
               break;
 
             case 0x0B:
@@ -3227,11 +3227,11 @@ void func_8012B26C_13A21C(void)
               break;
 
             case 0x5F:
-              func_800D05A8_DF558((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0xAA, 0x32, 0xC8, 0xF5);
+              CreateLightningWithImpactBubbleEffect((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0xAA, 0x32, 0xC8, 0xF5);
               break;
 
             case 0x68:
-              func_800D05A8_DF558((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x320, 0xFF, 0x64, 0x78);
+              CreateLightningWithImpactBubbleEffect((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x320, 0xFF, 0x64, 0x78);
               break;
 
             case 0x1D:
@@ -3242,8 +3242,8 @@ void func_8012B26C_13A21C(void)
 
             case 0x66:
             {
-              func_800D05A8_DF558((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x258, 0x32, 0xC8, 0xF5);
-              height = func_800B84D0_C7480((s16) projectile->unk0, (s16) projectile->unk8) >> 8;
+              CreateLightningWithImpactBubbleEffect((s16) D_8015EB90[i].unk0, (s16) (D_8015EB90[i].unk4 + 10.0f), (s16) D_8015EB90[i].unk8, 0x258, 0x32, 0xC8, 0xF5);
+              height = GetTerrainHeightFixed((s16) projectile->unk0, (s16) projectile->unk8) >> 8;
               if (height < D_8015EB90[i].unk4)
               {
                 height = projectile->unk4;
@@ -3785,7 +3785,7 @@ void func_8012E258_13D208(void) {
 									side = 0;
 									if (!cornersReady) {
 										cornersReady = 1;
-										func_8010C4EC_11B49C(vehicle);
+										UpdateVehicleCornerOffsets(vehicle);
 									}
 									minZ = 0x7FFF;
 									maxZ = -0x8000;
@@ -3795,8 +3795,8 @@ void func_8012E258_13D208(void) {
 										for (j = 4; j--;) {
 											f32 fx;
 											f32 fz;
-											fx = D_80159D78[j] + vehicle->realXPosition;
-											fz = D_80159D98[j] + vehicle->realZPosition;
+											fx = vehicleCornerOffsetX[j] + vehicle->realXPosition;
+											fz = vehicleCornerOffsetZ[j] + vehicle->realZPosition;
 											if ((f32)minX < fx) {
 												minX = (s16)fx;
 											}
@@ -3837,7 +3837,7 @@ void func_8012E258_13D208(void) {
 										}
 										if ((side > 0) && (entry->unk2C == 2)) {
 											osSyncPrintf(D_801453B0_154360);
-											func_800FB468_10A418(vehicle, (f32)top);
+											SetVehiclePositionY(vehicle, (f32)top);
 											vehicle->incrementY = 0.0f;
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
@@ -3922,7 +3922,7 @@ void func_8012E258_13D208(void) {
 									if (behavior != 0) {
 										switch (behavior) {
 											case 1:
-											func_800FB468_10A418(vehicle, (f32)top);
+											SetVehiclePositionY(vehicle, (f32)top);
 											vehicle->incrementY = 0.0f;
 											MoveVehicleX(vehicle, (f32)((f64)entry->unkC / 65536.0));
 											MoveVehicleZ(vehicle, (f32)((f64)entry->unk14 / 65536.0));
@@ -3931,7 +3931,7 @@ void func_8012E258_13D208(void) {
 											}
 											break;
 											case 2:
-											func_800FB430_10A3E0(vehicle, 0.0f);
+											SetVehicleForwardSpeed(vehicle, 0.0f);
 											MoveVehicleX(vehicle, minForward);
 											MoveVehicleZ(vehicle, minStrafe);
 											if (entry->unk20 != NULL) {

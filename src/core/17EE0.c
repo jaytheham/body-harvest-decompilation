@@ -610,7 +610,7 @@ s32 func_80018AEC_196EC(s32 arg0, s32 arg1, s32 arg2) {
 				D_8006C560 = gameplayMode;
 				gameplayMode = GAMEPLAY_MODE_DIALOGUE;
 				if ((D_80034484_35084 != 0) && (D_8003447C_3507C == 0) && (D_80034488_35088 == 0)) {
-					func_800153D8_15FD8(0x156);
+					PlaySound2D(0x156);
 				}
 			}
 			result = 1;
@@ -816,7 +816,7 @@ s32 arg1;
 	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80265880));
 
 	if (D_8003445C_3505C != 0) {
-		func_800153D8_15FD8(0x156);
+		PlaySound2D(0x156);
 		D_8003445C_3505C = 0;
 		D_800344A8_350A8 = 0;
 	}

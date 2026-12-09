@@ -1,13 +1,13 @@
 `incorrect ASM`: In `func_8010D4EC_11C49C`, all instructions and registers match, but IDO caches the closest-corner array pointers at `sp+0x50/0x4C` and the center coordinates at `sp+0x58/0x54`. The target uses `sp+0x58/0x54` and `sp+0x60/0x5C`, respectively. Padding shifts other correct stack homes.
 
--> `code changed`: After `func_8010C4EC_11B49C(arg4)`, before reading the query coordinates, add empty tests to establish expression ordering:
+-> `code changed`: After `UpdateVehicleCornerOffsets(arg4)`, before reading the query coordinates, add empty tests to establish expression ordering:
 
 ```c
 if (arg4->unk54 + arg4->unk4C) {}
 if (closestCorner >= 0)
 {
-    if (D_80159D78[closestCorner]) {}
-    if (D_80159D98[closestCorner]) {}
+    if (vehicleCornerOffsetX[closestCorner]) {}
+    if (vehicleCornerOffsetZ[closestCorner]) {}
 }
 ```
 

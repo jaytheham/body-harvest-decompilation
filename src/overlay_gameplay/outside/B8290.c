@@ -164,7 +164,7 @@ void func_800A99B8_B8968(u8 arg0)
 	step = alienTypes[alienInstances[arg0].typeIndex].turnRate;
 	new_var = D_80052B34->positionX - alienInstances[arg0].positionX;
 	new_var2 = D_80052B34->positionZ - alienInstances[arg0].positionZ;
-	new_var = func_80003824_4424(new_var, new_var2);
+	new_var = Atan2s(new_var, new_var2);
 	if (-step >= (s16)(new_var - alienInstances[arg0].unk6))
 	{
 		alienInstances[arg0].unk6 -= step;
@@ -245,7 +245,7 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	AddTrigger(arg0);
 	a1 = D_80052B34->positionX - alien->positionX;
 	a2 = D_80052B34->positionZ - alien->positionZ;
-	alien->direction = func_80003824_4424(a1, a2);
+	alien->direction = Atan2s(a1, a2);
 }
 
 // AI - Detect stuck and teleport
@@ -292,8 +292,8 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 			lateral = (s32)(((f32)coss((u16)(alien->unk6 + 0x4000)) / 32768.0) * -256.0);
 		}
 
-		terrainHeight = func_800B84D0_C7480(alien->positionX - absDx, alien->positionZ - lateral) >> 8;
-		if (terrainHeight > ((func_800B84D0_C7480(alien->positionX, alien->positionZ) >> 8) + 5)) {
+		terrainHeight = GetTerrainHeightFixed(alien->positionX - absDx, alien->positionZ - lateral) >> 8;
+		if (terrainHeight > ((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 5)) {
 			alienInstances[parentIndex].flags |= ALIEN_FLAG_UNKH;
 			alien->speed = 0;
 			if (1) {
@@ -308,12 +308,12 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 				AddTrigger(&callback);
 			}
 
-			func_800CF80C_DE7BC(alien->positionX, alien->positionY, alien->positionZ, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);
+			CreateAlienSpawningBeamEffect(alien->positionX, alien->positionY, alien->positionZ, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 3);
 
 			x = (s16)rndX;
 			z = (s16)rndZ;
-			effectY = func_800B84D0_C7480(x, z) >> (alienTypes[27].bodyHeight + 8);
-			func_800CF80C_DE7BC(x, effectY, z, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 2);
+			effectY = GetTerrainHeightFixed(x, z) >> (alienTypes[27].bodyHeight + 8);
+			CreateAlienSpawningBeamEffect(x, effectY, z, ((SignedWord *)D_8013D8C0_14C870)[currentLevel + 1].halves.low, 0xA0, 0xFF, 0, 2);
 			return 1;
 		}
 
@@ -443,7 +443,7 @@ void func_800AA340_B92F0(u8 arg0) {
 					{
 						randomY = alien->positionX;
 						randomZ = alien->positionZ;
-						randomX = func_800B84D0_C7480(randomY, randomZ) >> 8;
+						randomX = GetTerrainHeightFixed(randomY, randomZ) >> 8;
 						randomY += ((((f32) sins(angle)) / 32768.0) * beamLength) * segment;
 						randomZ += ((-(((f32) coss(angle)) / 32768.0)) * beamLength) * segment;
 						randomX += (((f32) sins((u16) (segment * halfHeight))) / 32768.0) * beamHeight;
@@ -464,7 +464,7 @@ void func_800AA340_B92F0(u8 arg0) {
 	{
 		if (phase == 80)
 		{
-			func_800DF848_EE7F8(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
 			func_800E35E0_F2590(255);
 			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
 			phase = alien->unk2C;
@@ -477,11 +477,11 @@ void func_800AA340_B92F0(u8 arg0) {
 			{
 				randomY = alien->positionX;
 				randomZ = alien->positionZ;
-				func_800B84D0_C7480(randomY, randomZ);
+				GetTerrainHeightFixed(randomY, randomZ);
 				randomY += ((((f32) sins(angle)) / 32768.0) * (alien->unk2C - 80)) * 30.0;
 				randomZ += ((-(((f32) coss(angle)) / 32768.0)) * (alien->unk2C - 80)) * 30.0;
 				func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, volume);
-				func_800DFA34_EE9E4(randomY, func_800B84D0_C7480(randomY, randomZ) >> 8, randomZ, 76, 0);
+				func_800DFA34_EE9E4(randomY, GetTerrainHeightFixed(randomY, randomZ) >> 8, randomZ, 76, 0);
 				angle += 2500;
 			}
 
@@ -498,13 +498,13 @@ void func_800AA340_B92F0(u8 arg0) {
 			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
-				func_800DF848_EE7F8(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);
 				func_800B8D80_C7D30(depth, height, 1, 2);
 				func_800BED24_CDCD4();
 			}
 			else
 			{
-				func_800DF848_EE7F8(depth, halfWidth, height, alienTypes[27].unkC, 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, alienTypes[27].unkC, 8);
 			}
 			func_800E35E0_F2590(255);
 		}

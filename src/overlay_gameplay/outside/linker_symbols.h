@@ -136,14 +136,14 @@ extern s16 D_8014ED46;
 extern s16 D_8014ED48;
 extern s16 D_8014ED4A;
 extern s16 D_8014ED50;
-extern s16 D_8014ED54;
-extern s16 D_8014ED56;
+extern s16 pauseMenuQuitConfirm;
+extern s16 pauseMenuAlpha;
 extern Mtx D_8014ED98;
 extern s16 D_8014EDD8;
 extern u16 D_8014EDDC;
 extern u16 D_8014EDDE;
-extern s16 D_8014ED56_Text2;
-extern s16 D_8014ED56_Write;
+extern s16 pauseMenuAlpha_Text2;
+extern s16 pauseMenuAlpha_Write;
 extern ScannerTexture D_8014EDE0;
 extern f32 D_8014F1E4;
 extern f32 D_8014F1E8;
@@ -248,8 +248,8 @@ extern s16 D_8015930E;
 extern s16 D_80159318;
 extern s16 drowningCounter; // (US D_8015931A) (src: TRACE, high)
 extern s32 D_80159320; // Bitflags? 0x80=Surreal cheat mode enabled.
-extern f32 D_80159D78[8]; // X corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
-extern f32 D_80159D98[8]; // Z corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
+extern f32 vehicleCornerOffsetX[8]; // US D_80159D78, X corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
+extern f32 vehicleCornerOffsetZ[8]; // US D_80159D98, Z corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
 extern u8 D_80159DDF;
 extern s16 D_80159DE0;
 extern s16 D_80159DE4;

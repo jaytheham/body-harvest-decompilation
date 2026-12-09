@@ -172,9 +172,9 @@ D_80033C80_34880_W = D_80033C80_34880;
 D_800FCA92_W = interiorMenuPhase;
 D_8013D50C = D_8013D50C_14C4BC;
 D_8013D510 = D_8013D510_14C4C0;
-D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Text2 = D_8013D734_14C6E4;
+pauseMenuShownItem_Text0 = pauseMenuShownItem;
+pauseMenuShownItem_Text1 = pauseMenuShownItem;
+pauseMenuShownItem_Text2 = pauseMenuShownItem;
 D_80140C84_W = D_80140C84_14FC34; /* 0x80140C84 */
 D_80140CF8_Reset = D_80140CF8_14FCA8;
 D_80140CFC_Reset = D_80140CFC_14FCAC;
@@ -229,8 +229,8 @@ D_80059C90_words = D_80059C90;
 /* 4DC90.c */
 D_800DE070_words = D_800DE070;
 /* AAA70.c */
-D_8014ED56_Text2 = D_8014ED56;
-D_8014ED56_Write = D_8014ED56;
+pauseMenuAlpha_Text2 = pauseMenuAlpha;
+pauseMenuAlpha_Write = pauseMenuAlpha;
 D_8014F1E0_Set = D_8014F1E0;
 /* 9BFF0.c, 1ED9E0.c; the other files read D_8014DD50[i].unkC and .unkD. */
 D_8014DD5C = D_8014DD50 + 0xC;

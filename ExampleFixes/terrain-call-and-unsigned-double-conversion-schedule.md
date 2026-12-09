@@ -5,7 +5,7 @@
 The target converts the scaled alien-type size directly from double to unsigned halfword. Passing an intermediate float changes `cvt.w.d` to `cvt.w.s`, changes the 2^31 fallback constant, and adds rounding. Keep the double expression directly in the effect call:
 
 ```c
-tmp32 = func_800B84D0_C7480((s32)posX, (s32)posZ) >> 8; func_800DF848_EE7F8((s32)posX, (s16)tmp32, (s32)posZ, (f64)alienTypes[alienInstances[alienIdx].typeIndex].unkC * 0.75, 2);
+tmp32 = GetTerrainHeightFixed((s32)posX, (s32)posZ) >> 8; func_800DF848_EE7F8((s32)posX, (s16)tmp32, (s32)posZ, (f64)alienTypes[alienInstances[alienIdx].typeIndex].unkC * 0.75, 2);
 ```
 
 `posX` and `posZ` remain signed halfwords. Their explicit word promotions preserve the target's repeated sign extension and word-sized argument caches at `sp+0x44/0x40`. Plain halfword arguments remove those caches; word locals reserve different stack homes.

@@ -1,4 +1,4 @@
-`incorrect ASM` in `func_80110FB4_11FF64`: reusing the general result local for the building's upper-height snapshot takes `s3`, displacing the two rotation-output pointers. The later promoted upper bound also takes `a3` before the lower bound.
+`incorrect ASM` in `CheckVehicleCollision`: reusing the general result local for the building's upper-height snapshot takes `s3`, displacing the two rotation-output pointers. The later promoted upper bound also takes `a3` before the lower bound.
 
 ```asm
 addiu   s5,sp,0xc8

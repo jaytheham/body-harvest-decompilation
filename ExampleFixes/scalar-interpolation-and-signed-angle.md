@@ -25,7 +25,7 @@ factor = (f64)(f32)sins((u32)(D_80144C34_153BE4 +
 Normalize the relative angle with a signed 16-bit cast. Remove the inner unsigned cast on the atan result:
 
 ```c
-integerScratch = (s16)(func_80003824_4424(velocityX, velocityZ) - vehicle->unk6);
+integerScratch = (s16)(Atan2s(velocityX, velocityZ) - vehicle->unk6);
 ```
 
 ## Correct ASM

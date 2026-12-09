@@ -816,7 +816,8 @@ void FreeDoubleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 	osSyncPrintf("EFFECTS WARNING : Call to free up invalid double effect unit.\n");
 }
 
-void func_800C1ECC_D0E7C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
+// US (func_800C1ECC_D0E7C)
+void CreateSmokePuffEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	SmokePuffState *puff;
 	s16 sp42;
 	if (arg3 < 0x1E) {
@@ -869,7 +870,7 @@ s32 func_800C21F0_D11A0(s16 arg0, s16 arg1, s16 arg2, u8 arg3)
   if (sp27 != 0xFB)
   {
 	D_80154088[sp27].unk1 |= 1;
-	func_800C1ECC_D0E7C(arg0, arg1, arg2, sp27, arg3);
+	CreateSmokePuffEffect(arg0, arg1, arg2, sp27, arg3);
   }
   return sp27;
 }
@@ -1383,7 +1384,7 @@ void func_800C3300_D22B0(u8 arg0) {
 	}
 }
 
-// Create a fire effect; MoveFireEffect takes the returned unit
+// Create a small fire + smoke effect; MoveFireEffect takes the returned unit
 // US func_800C3BD8_D2B88 (src: GUESS, high)
 s16 StartFireEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 slot;
@@ -1652,8 +1653,8 @@ void func_800C4900_D38B0(s16 arg0) {
 	}
 }
 
-// Draws ripples on shield wall when hit?
-void func_800C4938_D38E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
+// US (func_800C4938_D38E8)
+void CreateShieldWallRippleEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	s16 val;
 	s16 idx;
 	s32 mod;
@@ -1828,7 +1829,7 @@ void SpawnSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 }
 
 
-// Spark emitter allocation.
+// Sparks jump outwards from a point, then fade out.
 // US func_800C541C_D43CC (src: GUESS, high)
 // EU func_800C544C_D4F2C
 void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
@@ -1891,7 +1892,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 	}
 }
 
-// Radial spark emitter allocation.
+// Sparks move into a central point, then fade out.
 // US func_800C56A4_D4654 (src: GUESS, high)
 // EU func_800C56D4_D51B4
 void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
@@ -2012,7 +2013,7 @@ void UpdateSparksEffect(u8 arg0) {
 					particle->unk0 += particle->unk6;
 					particle->unk4 += particle->unk8;
 					particle->unk2 += particle->unk7;
-					nextOrGroundHeight = func_800B84D0_C7480(particle->unk0, particle->unk4) >> 8;
+					nextOrGroundHeight = GetTerrainHeightFixed(particle->unk0, particle->unk4) >> 8;
 					particle->unkA++;
 					if (particle->unkA >= 0xB) {
 						if (particle->unk9 - 0x14 < 0) {
@@ -2390,9 +2391,9 @@ void func_800C6D80_D5D30(void) {
 			spin.unk0 = 0;
 			spin.unk2 = (((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->rotation) << 8;
 			spin.unk4 = 0;
-			rotation.unk0 = func_80003824_4424(D_80153B90.z, D_80153B90.x) + 0x8000;
+			rotation.unk0 = Atan2s(D_80153B90.z, D_80153B90.x) + 0x8000;
 			rotation.unk2Unsigned = 0x8000;
-			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA0.y * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
+			rotation.unk4 = 0x4000 - Atan2s((D_80153BA0.y * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
 
 			if (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age < 3) {
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -2668,7 +2669,7 @@ void func_800C8294_D7244(void) {
 
 		func_80137368_146318(effectUnits[effectIdx].unk8, effectUnits[effectIdx].unkA, effectUnits[effectIdx].unkC, 0xD, effectIdx);
 
-		hitY = (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8);
+		hitY = (s16)(GetTerrainHeightFixed(entrySub->position[0], entrySub->position[2]) >> 8);
 
 		if (motion->velocity[1] >= -0x13) {
 			motion->velocity[1]--;
@@ -2709,11 +2710,11 @@ void func_800C8294_D7244(void) {
 						if ((gameState & 3) == 3) {
 							if ((gameState & 3) && (currentLevel == LEVEL_SIBERIA) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
-								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
+								CreateSpurtEffect(entrySub->position[0], (s16)(GetTerrainHeightFixed(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0, 0xFF, 0, 0xFF);
 							} else if ((gameState & 3) == 3) {
 								func_800DF9C8_EE978(entrySub->position[0], entrySub->position[1], entrySub->position[2], 0x32, 0, &sp84);
-								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
+								CreateSpurtEffect(entrySub->position[0], (s16)(GetTerrainHeightFixed(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0xFF, 0, 0, 0xFF);
 							}
 
@@ -2984,8 +2985,8 @@ void func_800C927C_D822C(u8 arg0) {
 	D_80156EDA_Draw += effect->numUints * 4;
 }
 
-// water surface splash effect generator?
-void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US (func_800C9530_D84E0)
+void CreateWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s32 pad;
 	s16 sp1A;
 	s16 temp_a2;
@@ -2995,7 +2996,7 @@ void func_800C9530_D84E0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 	if (D_80154220 < 0x41) {
 		sp1A = AllocateEffectUnit(3, 1);
 		if (sp1A != -3) {
-			temp_a2 = func_800B84D0_C7480(arg0, arg1) >> 8;
+			temp_a2 = GetTerrainHeightFixed(arg0, arg1) >> 8;
 			entry = &effectUnits[sp1A];
 			var_v0 = (EffectParticlePayload *)&entry->unk8;
 			if (waterLevel >= temp_a2) {
@@ -3150,10 +3151,10 @@ void func_800C978C_D873C(void) {
 						height3 = waterLevel;
 						height4 = waterLevel;
 					} else {
-						corner1.unk2 = (func_800B84D0_C7480(corner1.unk0, corner1.unk4) >> 8) + 1;
-						height2 = (func_800B84D0_C7480(corner2.unk0, corner2.unk4) >> 8) + 1;
-						height3 = (func_800B84D0_C7480(corner3.unk0, corner3.unk4) >> 8) + 1;
-						height4 = (func_800B84D0_C7480(corner4.unk0, corner4.unk4) >> 8) + 1;
+						corner1.unk2 = (GetTerrainHeightFixed(corner1.unk0, corner1.unk4) >> 8) + 1;
+						height2 = (GetTerrainHeightFixed(corner2.unk0, corner2.unk4) >> 8) + 1;
+						height3 = (GetTerrainHeightFixed(corner3.unk0, corner3.unk4) >> 8) + 1;
+						height4 = (GetTerrainHeightFixed(corner4.unk0, corner4.unk4) >> 8) + 1;
 					}
 
 					vertexCursor->v.ob[0] = (f32)corner1.unk0;
@@ -3328,7 +3329,7 @@ void func_800CA1B0_D9160(u8 arg0) {
 }
 
 
-// spurt/blood visual effect?
+// spurt/blood droplet visual effect
 // US func_800CA5EC_D959C (src: GUESS, high)
 // EU func_800CA61C_DA0FC
 u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8,
@@ -3448,7 +3449,7 @@ void UpdateSpurtEffect(u8 arg0) {
 				currentBytes = (JetStreamParticleState *)&current->unk8;
 				if (waterLevel >= currentBytes->position[1]) { // if particle reaches current water height
 					func_800DEF2C_EDEDC(currentBytes->position[0], (s16)(waterLevel + 3), currentBytes->position[2], 0x32, 1);
-					func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
+					CreateWaterSplashEffect(currentBytes->position[0], currentBytes->position[2], (u16)current->unk2, rootBytes->bytes[6],
 						rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 					if (effect->numUints < 4 && leaderBytes->intensity == 0) {
 						FreeAllEffectUnits(arg0, 0);
@@ -3467,9 +3468,9 @@ void UpdateSpurtEffect(u8 arg0) {
 					} else {
 						currentBytes->velocity[1] = -0x14;
 					}
-					if ((s16)(func_800B84D0_C7480(currentBytes->position[0], currentBytes->position[2]) >> 8) >= currentBytes->position[1]) {
+					if ((s16)(GetTerrainHeightFixed(currentBytes->position[0], currentBytes->position[2]) >> 8) >= currentBytes->position[1]) {
 						if (rootBytes->bytes[0xC] == 0) {
-							func_800C9530_D84E0(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
+							CreateWaterSplashEffect(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
 								rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
 						}
 						if (effect->numUints < 4 && leaderBytes->intensity == 0) {
@@ -3731,7 +3732,7 @@ void func_800CB4F8_DA4A8(void) {
 				gDPPipeSync(displayListCursor++);
 
 				D_80153BB8.x = bubble->x * 4;
-				D_80153BB8.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
+				D_80153BB8.y = (GetTerrainHeightFixed(bubble->x * 4, bubble->z * 4) >> 8) + 2;
 				D_80153BB8.z = bubble->z * 4;
 				D_80153BC4 = &D_80153B84;
 				D_80153BC8 = entry->unk2 >> 2;
@@ -3805,7 +3806,8 @@ void func_800CBD1C_DACCC(s16 arg0) {
 
 }
 
-void func_800CBDE0_DAD90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// US (func_800CBDE0_DAD90)
+void CreateAlienTransporterBeamEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
@@ -4003,7 +4005,8 @@ void func_800CC090_DB040(void) {
 	D_80156EDA += D_80154238 * 4;
 }
 
-s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
+// US (func_800CC7B0_DB760)
+s32 CreateWaterDropletsEffect(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
 	struct { s16 pad; s8 value; } zVelocity;
 	s32 randomSize;
 	s16 unitId;
@@ -4043,7 +4046,7 @@ s32 func_800CC7B0_DB760(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 ar
 void func_800CCAD4_DBA84(s16 arg0, s16 arg1, s16 arg2) {
 	s32 temp_v0;
 
-	temp_v0 = func_800CC7B0_DB760(0xF, 0x14, (func_800038E0_44E0() % 5 + 5) & 0xFF, arg0, (s32)arg1, (s32)arg2);
+	temp_v0 = CreateWaterDropletsEffect(0xF, 0x14, (func_800038E0_44E0() % 5 + 5) & 0xFF, arg0, (s32)arg1, (s32)arg2);
 	if (temp_v0 != -3) {
 		effectUnits[temp_v0].unk12 |= 0x80;
 	}
@@ -4175,7 +4178,7 @@ void func_800CD0B0_DC060(u8 arg0) {
 	}
 }
 
-// Create jet stream effect? - used by Alpha 1 building takeoff/landing, some enemy visual effects
+// Alpha 1 building takeoff/landing steam/smoke jet effect, some enemy visual effects
 // US func_800CD1F8_DC1A8 (src: GUESS, high)
 // EU func_800CD228_DCD08
 u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5) {
@@ -4288,7 +4291,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 					sub->color[1] -= 4;
 					sub->color[2] -= 4;
 
-					temp = func_800B84D0_C7480(sub->position[0], sub->position[2]) >> 8;
+					temp = GetTerrainHeightFixed(sub->position[0], sub->position[2]) >> 8;
 					if (sub->position[1] < temp) {
 						sub->position[1] = temp;
 						if (sub->bounced == 0) {
@@ -4336,7 +4339,8 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	}
 }
 
-void func_800CDA98_DCA48(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US (func_800CDA98_DCA48)
+void CreateTntBurningWickAndExplosionEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
@@ -4558,7 +4562,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 			particle->position.y += particle->velocity.y;
 			particle->position.z += particle->velocity.z;
 			buildingIndex = func_8011D260_12C210((particle->position.x >> 8), (particle->position.z >> 8));
-			func_800F9D60_108D10(particle->position.x, particle->position.z, &heights[0], &heights[2], &heights[1]);
+			GetSurfaceHeightsAt(particle->position.x, particle->position.z, &heights[0], &heights[2], &heights[1]);
 			value = particle->position.y;
 			if ((value >= heights[2]) && (heights[1] >= value)) {
 				if (playedEffect == 0) {
@@ -4593,7 +4597,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 				if (playedEffect == 0) {
 					playedEffect = 1;
 					if ((func_800038E0_44E0() % 3) == 0) {
-						func_800C9530_D84E0(particle->position.x, particle->position.z, 0x28, 0xBE, 0xC8, 0xFF, 0xAA);
+						CreateWaterSplashEffect(particle->position.x, particle->position.z, 0x28, 0xBE, 0xC8, 0xFF, 0xAA);
 					}
 				}
 
@@ -4610,7 +4614,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 				if (playedEffect == 0) {
 					playedEffect = 1;
 					if (!(func_800038E0_44E0() & 1)) {
-						func_800C9530_D84E0(particle->position.x, particle->position.z, 0x28, 0x96, 0xA0, 0xFF, 0x96);
+						CreateWaterSplashEffect(particle->position.x, particle->position.z, 0x28, 0x96, 0xA0, 0xFF, 0x96);
 					}
 				}
 
@@ -4788,7 +4792,9 @@ void func_800CE6E8_DD698(u8 groupIndex) {
 	}
 }
 
-void func_800CEE00_DDDB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US (func_800CEE00_DDDB0)
+// floating numbers
+void CreateAlienKilledScoreEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 idx;
 	s16 temp;
 	s16 rem;
@@ -4966,7 +4972,8 @@ void func_800CF2E0_DE290(void) {
 	}
 }
 
-void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+// US (func_800CF80C_DE7BC)
+void CreateAlienSpawningBeamEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
 	s16 idx;
 	Unk80154318Entry *entry;
 
@@ -4991,7 +4998,7 @@ void func_800CF80C_DE7BC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 			func_801372B4_146264(arg0, arg1, arg2, 4);
 		}
 
-		func_800CBDE0_DAD90(arg3, arg0, arg1, arg2, arg4, arg5, arg6, arg7);
+		CreateAlienTransporterBeamEffect(arg3, arg0, arg1, arg2, arg4, arg5, arg6, arg7);
 	}
 }
 
@@ -5065,7 +5072,7 @@ void func_800CF948_DE8F8(void) {
 				if (distanceX < maxDist && distanceY < maxDist && distanceZ < maxDist) {
 					u32 distSq = (distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ);
 					if ((s32)sqrtf((f32)distSq) < maxDist && entry->unk2 > 0 && !(vehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
-						func_80102DDC_111D8C(vehicle, func_80003824_4424((f32)-distanceX, (f32)-distanceZ), 0, 9.0f);
+						func_80102DDC_111D8C(vehicle, Atan2s((f32)-distanceX, (f32)-distanceZ), 0, 9.0f);
 					}
 				}
 			}
@@ -5161,7 +5168,8 @@ void func_800CFD84_DED34(void) {
 	}
 }
 
-void func_800D05A8_DF558(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US (func_800D05A8_DF558)
+void CreateLightningWithImpactBubbleEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	func_800D0614_DF5C4(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 1);
 }
 
@@ -5418,9 +5426,9 @@ void func_800D10D0_E0080(void) {
 			distance += ((D_80153BA0.z * 4.0f) - puff->position[2]) * ((D_80153BA0.z * 4.0f) - puff->position[2]);
 			distance = sqrtf(distance);
 
-			rotation[0] = func_80003824_4424(D_80153B90.z, D_80153B90.x) + 0x8000;
+			rotation[0] = Atan2s(D_80153B90.z, D_80153B90.x) + 0x8000;
 			rotation[1] = 0x8000;
-			rotation[2] = 0x4000 - func_80003824_4424((D_80153BA0.y * 4.0f) - puff->position[1], distance);
+			rotation[2] = 0x4000 - Atan2s((D_80153BA0.y * 4.0f) - puff->position[1], distance);
 
 			{
 				Gfx *packet = displayListCursor++;
@@ -5661,7 +5669,7 @@ void DrawLightningEffect(u8 arg0)
 			/* This discarded test reserves an FP register during IDO allocation. */
 			curY = position->unk2 + spread; \
 				if (((f32)position->unk2 * spread < 0.0f) + \
-				    ((f32)position->unk2 * spread > curY2)) {}
+					((f32)position->unk2 * spread > curY2)) {}
 			spread = ((func_800038E0_44E0() % 5) * 4) + 0x14;
 			if ((func_800038E0_44E0() % 11) < 6)
 			{
@@ -5791,7 +5799,8 @@ void DrawLightningEffect(u8 arg0)
 	}
 }
 
-s16 func_800D249C_E144C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u8 arg7) {
+// US (func_800D249C_E144C)
+s16 CreateBuildingFireAndSmokeRingEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u8 arg7) {
 	Unk80154318Entry *child;
 	Unk80154318Entry *entry;
 	s16 sp26;
@@ -6163,7 +6172,8 @@ void func_800D36EC_E269C(void) {
 	}
 }
 
-s16 func_800D3C88_E2C38(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
+// US (func_800D3C88_E2C38)
+s16 CreateColoredLightningWithContactSparkEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
 	s32 dummy;
 	s16 slot;
 
@@ -6352,7 +6362,8 @@ void func_800D45B4_E3564(void) {
 	}
 }
 
-s16 func_800D49CC_E397C(s16 arg0, s16 arg1, s16 arg2) {
+// US (func_800D49CC_E397C)
+s16 CreateLargeGlowingSparkEffect(s16 arg0, s16 arg1, s16 arg2) {
 	s32 padStack;
 	s16 slot;
 	Unk80154318Entry *entry;
@@ -7230,7 +7241,8 @@ void func_800D7284_E6234(u8 effectId) {
 	}
 }
 
-s16 func_800D7624_E65D4(s16 arg0, s16 arg1, s16 arg2) {
+// US (func_800D7624_E65D4)
+s16 CreateSmallEnergyBallEffect(s16 arg0, s16 arg1, s16 arg2) {
 	s16 temp_v0;
 	Unk80154318Entry *entry;
 
@@ -7400,7 +7412,8 @@ void func_800D7870_E6820(void) {
 	} while ((idx != -5) && (idx != -6));
 }
 
-s16 func_800D7EF8_E6EA8(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
+// US (func_800D7EF8_E6EA8)
+s16 CreateJetEngineExhaustEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	s32 dummy;
 	s16 dummy2;
@@ -7462,7 +7475,7 @@ void func_800D80B4_E7064(void) {
 		return;
 	}
 	while (s1 != -5 && s1 != -6) {
-		func_800C1ECC_D0E7C(effectUnits[s1].unk8, effectUnits[s1].unkA, effectUnits[s1].unkC, effectUnits[s1].unk14, 0);
+		CreateSmokePuffEffect(effectUnits[s1].unk8, effectUnits[s1].unkA, effectUnits[s1].unkC, effectUnits[s1].unk14, 0);
 		coordinates = (s16 *)(s32)effectUnits[s1].coordinates;
 		func_80137368_146318(coordinates[0], coordinates[1], coordinates[2], 0xA, s1);
 		s1 = effectUnits[s1].unk4;
@@ -8027,9 +8040,10 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 	}
 }
 
-void func_800D9DD8_E8D88(s16 arg0, s16 arg1, s16 arg2) {
+// US (func_800D9DD8_E8D88)
+void CreateResonatorEffect(s16 arg0, s16 arg1, s16 arg2) {
 	if (CreateGroupEffect(&func_800D9C98_E8C48, 0x10, arg0, arg1, (s32) arg2) != -3) {
-		func_800153D8_15FD8(0x183);
+		PlaySound2D(0x183);
 	}
 }
 
@@ -8064,7 +8078,7 @@ void func_800D9F60_E8F10(s32 arg0) {
 	vars.temp_v0 = CreateGroupEffect(&func_800D9E38_E8DE8, 0x10, vehicle->positionX, vehicle->positionY, (s32)vehicle->positionZ);
 	vars.sp26 = (s16)vars.temp_v0;
 	if (vars.temp_v0 != -3) {
-		func_800153D8_15FD8(0x183);
+		PlaySound2D(0x183);
 		func_800D9A8C_E8A3C(vars.sp26, 0, (s16)arg0);
 	}
 }
@@ -9500,12 +9514,12 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 	sp3E = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].xOffset * 2;
 	sp3C = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].yOffset * 2;
 	sp3B = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].type + arg0 / 4;
-	sp36 = sins(D_80052B34->unk6);
-	sp38 = coss(D_80052B34->unk6);
+	sp36 = sins(D_80052B34->facing);
+	sp38 = coss(D_80052B34->facing);
 	sp46 = (s16)(s32)(D_80052B34->positionX + ((f32)sp38 / 32768.0) * sp3E + ((f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0);
 	sp44 = D_80052B34->positionY + sp3C;
-	sp36 = coss(D_80052B34->unk6);
-	sp38 = sins(D_80052B34->unk6);
+	sp36 = coss(D_80052B34->facing);
+	sp38 = sins(D_80052B34->facing);
 	slot = AllocateGenericFlatEffect(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
 	if (slot != 0xFF) {
 		D_80156EF0[slot].unkD = (s8)(0xDC - arg1 / 2);
@@ -9649,7 +9663,8 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 	return -3;
 }
 
-s16 func_800DF848_EE7F8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4) {
+// US (func_800DF848_EE7F8)
+s16 CreateColoredExplosionEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4) {
 	s32 randVal;
 	s16 colorRow;
 	u8 tempColors[4][3];
@@ -9683,7 +9698,7 @@ s32 func_800DF9C8_EE978(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, void *a
 
 void func_800DFA34_EE9E4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4) {
 	D_80153B87 = 1;
-	func_800DF848_EE7F8(arg0, arg1, arg2, arg3, (s32) arg4);
+	CreateColoredExplosionEffect(arg0, arg1, arg2, arg3, (s32) arg4);
 	D_80153B87 = 0;
 }
 
@@ -10030,10 +10045,10 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		AllocateGenericFlatEffect(arg0, waterLevel + 0xD, arg2, 0, 0x19);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 4, arg2, 0x32, 1);
 	} else if (arg3 == 4) {
-		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
 		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
 	} else if (arg3 == 5) {
-		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 1, 0x50);
 		CreateDirectionalSparksEffect(arg0, arg1, arg2, 0, 0x7F, 0, 0x32, 0xFA, (func_800038E0_44E0() % 4) + 4, 3, 0xBE, 0xFF, 0xE6);
 	} else if (arg3 == 6) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
@@ -10049,11 +10064,11 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if (arg3 == 0xB) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
-		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
 	} else if (arg3 == 0xC) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
-		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 1, 0x50);
 	} else if (arg3 == 0xD) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
 	} else if (arg3 == 0xE) {
@@ -10068,11 +10083,11 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if (arg3 == 0x12) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
-		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
 	} else if (arg3 == 0x13) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
-		func_800C4938_D38E8(arg0, arg1, arg2, 1, 0x50);
+		CreateShieldWallRippleEffect(arg0, arg1, arg2, 1, 0x50);
 	} else if (arg3 == 0x14) {
 		func_800DFFC4_EEF74(arg0, arg1, arg2);
 	} else if ((arg1 < waterLevel) && (waterLevel < (arg1 + 0xC8))) {
@@ -10310,7 +10325,7 @@ void func_800E2830_F17E0(void) {
 		*timer = value + 1;
 	}
 
-	D_80154080 = (s8)(func_80003824_4424(D_80153B90.z, D_80153B90.x) / 2048);
+	D_80154080 = (s8)(Atan2s(D_80153B90.z, D_80153B90.x) / 2048);
 	if ((D_80154080 >= 8) && (D_80154080 < 16)) {
 		D_80154080 = 15 - D_80154080;
 	} else if ((D_80154080 < -7) && (D_80154080 >= -15)) {
@@ -10561,7 +10576,7 @@ void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	s32 difference;
 	Gfx *gfx;
 
-	rot = func_80003824_4424((f32)(arg3 - arg0), (f32)(arg5 - arg2)) + 0x4000;
+	rot = Atan2s((f32)(arg3 - arg0), (f32)(arg5 - arg2)) + 0x4000;
 
 	stepScale = (f32)(0xFF / D_8013DD18_14CCC8[arg8]);
 
@@ -11189,7 +11204,7 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 				entry->unk0 = (func_800038E0_44E0() * 2) + (arg0 << 8);
 				z = (func_800038E0_44E0() * 2) + (arg2 << 8);
 				entry->unk8 = z;
-				entry->unk4 = func_800B84D0_C7480(entry->unk0 >> 8, z >> 8);
+				entry->unk4 = GetTerrainHeightFixed(entry->unk0 >> 8, z >> 8);
 				if (entry->unk4 < ((waterLevel + 0xC8) << 8)) {
 					entry->unk4 = (((func_800038E0_44E0() % hundred) + waterLevel) + 0xC8) << 8;
 				}
@@ -11248,7 +11263,7 @@ void func_800E64B4_F5464(void) {
 				slot->motion.x += slot->motion.velocityX;
 				slot->motion.z += slot->motion.velocityZ;
 				slot->unk1DC += slot->unk1E0;
-				motion->y = func_800B84D0_C7480((s16) (slot->motion.x >> 8), (s16) (slot->motion.z >> 8));
+				motion->y = GetTerrainHeightFixed((s16) (slot->motion.x >> 8), (s16) (slot->motion.z >> 8));
 				if (motion->y < (waterLevel << 8)) {
 					motion->y = waterLevel << 8;
 				}
@@ -11398,7 +11413,7 @@ void func_800E6A38_F59E8(void)
 		baseX = entry->unk0 >> 8;
 		baseY = (D_8013DF00_14CEB0[entry->unk18] + entry->unk4) >> 8;
 		baseZ = entry->unk8 >> 8;
-		angle = func_80003824_4424((f32) entry->unk14, (f32) entry->unkC);
+		angle = Atan2s((f32) entry->unk14, (f32) entry->unkC);
 		if ((entry->unk18 >= 0x1B) || (entry->unk18 < 0xB))
 		{
 		  radius = entry->unk18 & 3;
@@ -11481,16 +11496,16 @@ void func_800E6A38_F59E8(void)
 
 		/* These discarded tests preserve IDO's vertex and packet register lifetimes. */
 		if (((u32)vtx1 & 0x20) |
-		    ((angle & 1) + (angle & 2)) |
-		    (((u32)vtx3 & 0x20) + ((u32)vtx3 & 0x40) + ((u32)vtx3 & 0x80) +
-		     ((u32)vtx3 & 0x100) + ((u32)vtx3 & 0x200)) |
-		    (((u32)vtx5 & 0x20) + ((u32)vtx5 & 0x40) + ((u32)vtx5 & 0x80)) |
-		    (((u32)vertexCursor & 2) + ((u32)vertexCursor & 4) + ((u32)vertexCursor & 8)) |
-		    ((baseX & 1) + (baseX & 2) + (baseX & 4)) |
-		    (zOff == 0x0800) | ((zOff & 1) + (zOff & 2) + (zOff & 4))) {}
+			((angle & 1) + (angle & 2)) |
+			(((u32)vtx3 & 0x20) + ((u32)vtx3 & 0x40) + ((u32)vtx3 & 0x80) +
+			 ((u32)vtx3 & 0x100) + ((u32)vtx3 & 0x200)) |
+			(((u32)vtx5 & 0x20) + ((u32)vtx5 & 0x40) + ((u32)vtx5 & 0x80)) |
+			(((u32)vertexCursor & 2) + ((u32)vertexCursor & 4) + ((u32)vertexCursor & 8)) |
+			((baseX & 1) + (baseX & 2) + (baseX & 4)) |
+			(zOff == 0x0800) | ((zOff & 1) + (zOff & 2) + (zOff & 4))) {}
 		vtx0->v.cn[3] = vtx1->v.cn[3] = vtx2->v.cn[3] = vtx3->v.cn[3] = vtx4->v.cn[3] = vtx5->v.cn[3] = 0xFF;
 		if (((displayListCursor != 0) + ((u32)displayListCursor & 8) + ((u32)displayListCursor & 16)) |
-		    (xOff == 0x0800) | (remain & 8)) {}
+			(xOff == 0x0800) | (remain & 8)) {}
 		/* Keep the vertex upload on one source line for IDO's schedule. */
 		packet = displayListCursor++; packet->words.w0 = _SHIFTL(G_VTX, 24, 8) | (6 << 10) | (6 * sizeof(Vtx) - 1); packet->words.w1 = K0_TO_PHYS(vtx0);
 		if ((entry->unk0 & 1) | (entry->unk4 & 2) | (entry->unk8 & 4)) {}
@@ -11563,7 +11578,7 @@ void func_800E7338_F62E8(void)
 		}
 		if (!(--D_80157534))
 		{
-			sp28 = (sp26 = func_800038E0_44E0(), func_800B84D0_C7480(D_80157536, D_80157538));
+			sp28 = (sp26 = func_800038E0_44E0(), GetTerrainHeightFixed(D_80157536, D_80157538));
 			sp2C = func_800038E0_44E0();
 			func_800DF038_EDFE8((s16)((((sp26 % (D_8015753A * 2)) & 0xFFFFFFFF) + D_80157536) - D_8015753A), new_var = (s16)((sp28 >> 8) + 0x28), (s16)(((sp2C % (D_8015753A * 2)) + D_80157538) - D_8015753A), (u16)((func_800038E0_44E0() % 50) + 0x32), 0, 0);
 			D_80157534 = *((u8 *)(&D_80157533));
@@ -11587,11 +11602,11 @@ void func_800E74DC_F648C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5
 
 void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2) {
 	if (currentLevel == LEVEL_GREECE || currentLevel == LEVEL_AMERICA) {
-		func_800DEADC_EDA8C(arg0, (s16)(func_800B84D0_C7480(arg0, arg1) >> 8), arg1, arg2);
+		func_800DEADC_EDA8C(arg0, (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8), arg1, arg2);
 		return;
 	}
 	if (currentLevel == LEVEL_JAVA) {
-		func_800C9530_D84E0(arg0, arg1, 0xF, 0x96, 0x96, 0xC8, (arg2 / 4) + 0x3C);
+		CreateWaterSplashEffect(arg0, arg1, 0xF, 0x96, 0x96, 0xC8, (arg2 / 4) + 0x3C);
 	}
 }
 

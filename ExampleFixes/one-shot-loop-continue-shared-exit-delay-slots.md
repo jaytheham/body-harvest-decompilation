@@ -1,7 +1,7 @@
 ### Incorrect ASM
 
 ```asm
-/* func_80110FB4_11FF64: exits from the general collision checks. */
+/* CheckVehicleCollision: exits from the general collision checks. */
 120f98: beqz    at,120fb0
 120f9c: nop
 121134: bnez    at,1215f8
@@ -19,7 +19,7 @@
 do {
     if (ceiling < bottom && (vehicle->unk20 & VEHICLE_FLAG_AIRBORNE)) {
         if (D_80222A70 < vehicle->unk2 && arg1 == 0) {
-            func_8010FAC8_11EA78(2, 0x808);
+            QueueVehicleCollisionEvent(2, 0x808);
         }
         break;
     }
@@ -31,7 +31,7 @@ gridX = func_8010FF84_11EF34(vehicle, arg1);
 do {
     if (ceiling < bottom && (vehicle->unk20 & VEHICLE_FLAG_AIRBORNE)) {
         if (D_80222A70 < vehicle->unk2 && arg1 == 0) {
-            func_8010FAC8_11EA78(2, 0x808);
+            QueueVehicleCollisionEvent(2, 0x808);
         }
         continue;
     }

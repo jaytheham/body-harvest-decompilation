@@ -1449,7 +1449,8 @@ s16 func_80003740_4340(f32 arg0) {
 	return (s16) (D_8003D800_3E400[(s32) (arg0 * 1024.0f)] * var_v1);
 }
 
-s16 func_80003824_4424(f32 arg0, f32 arg1) {
+// US func_80003824_4424
+s16 Atan2s(f32 arg0, f32 arg1) {
 	s32 sign;
 
 	if (arg0 == 0.0f) {

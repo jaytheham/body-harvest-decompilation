@@ -15,6 +15,7 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 
 ## Powershell Tools
 
+- Extract the ROM: `.\tools\extract.ps1`, this extracts everything defined in the yaml, file which takes minutes to build. Use `.\tools\extract.ps1 -Fast` to skip extracting most non-code assets.
 - Build the ROM: `.\tools\make.ps1`. Important: This is the only correct way to build your C code, it ensures all symbols are correctly linked and produces a true comparison of the current vs the target.
 - Compare target and your current assembly for a specific function after building:
  `.\tools\diff.ps1 <target function name> <next function name>"`.

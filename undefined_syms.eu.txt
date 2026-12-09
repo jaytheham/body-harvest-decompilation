@@ -299,11 +299,11 @@ D_800D6DB6 = D_800D7916;
 
 D_80052B40_HudX = D_80052B40;
 
-D_8013D734_14C6E4_Text0 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Text1 = D_8013D734_14C6E4;
-D_8013D734_14C6E4_Text2 = D_8013D734_14C6E4;
-D_8014ED56_Text2 = D_8014ED56;
-D_8014ED56_Write = D_8014ED56;
+pauseMenuShownItem_Text0 = pauseMenuShownItem;
+pauseMenuShownItem_Text1 = pauseMenuShownItem;
+pauseMenuShownItem_Text2 = pauseMenuShownItem;
+pauseMenuAlpha_Text2 = pauseMenuAlpha;
+pauseMenuAlpha_Write = pauseMenuAlpha;
 D_8014F1E0_Set = D_8014F1E0;
 
 /* Segment 3 addresses consumed by the animation DMA and graphics code. */

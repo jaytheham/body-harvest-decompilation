@@ -2,15 +2,15 @@
 #define CORE_FD80_H
 
 /* Functions defined in FD80.c. */
-void func_8000EFB8_FBB8(void *);
+void InitVideoAndStartThreads(void *);
 void StartLoadingThread(void (*arg0)(void *));
 void StopLoadingThread(void);
 void CreateMessageQueues(void);
 void func_8000F478_10078(BhGfxTask *arg0);
 void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2);
-void func_8000F618_10218(void);
+void InitTextAndViFeatures(void);
 void func_8000F6B0_102B0(void *);
-void func_8000FE50_10A50(void *);
+void GameThreadMain(void *);
 void func_8000FF40_10B40(void);
 void func_8000FF88_10B88(void);
 void setVideoInterfaceXSize(s32 width);

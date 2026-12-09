@@ -39,7 +39,7 @@ CODE_TYPES = frozenset({"c", "asm", "hasm", "lib"})
 C_DATA_TYPES = frozenset({".data", ".rodata", ".bss", ".c_bss", ".fixed_bss", "shared_bss", "gap_bss", "bss"})
 ASSET_TYPES = frozenset({
     "rgba16", "rgba32", "ci4", "ci8", "ia4", "ia8", "ia16", "i4", "i8", "palette", "bh_mio0_bank", "header", "rnc",
-    "sssv_vtx", "vtx", "bh_gfx",
+    "sssv_vtx", "vtx", "bh_gfx", "bh_audio_tbl", "bh_audio_seq",
 })
 ASM_DATA_TYPES = frozenset({"data", "rodata"})
 RAW_TYPES = frozenset({"bin", "databin"})
@@ -49,7 +49,7 @@ DATA_CLASSES = tuple(c for c in CLASSES if c != "code")
 
 MIO0_BANK_TYPE = "bh_mio0_bank"
 ASSET_TAG = "# data: asset"
-RE_TOP_LEVEL = re.compile(r"^  - (?:name:\s*([A-Za-z_]\w*)|\[\s*0x[0-9A-Fa-f]+\s*,\s*\w+\s*,\s*([A-Za-z_]\w*))")
+RE_TOP_LEVEL = re.compile(r"^  - (?:name:\s*([A-Za-z_]\w*)|\[\s*0x[0-9A-Fa-f]+\s*,\s*\w+\s*,\s*([A-Za-z_][\w/]*))")
 
 
 def class_of(segment_type: str) -> str:

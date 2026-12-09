@@ -454,13 +454,13 @@ void func_800AF0C0_BE070(s16 arg0, s16 arg1, u8 arg2)
 		return;
 	}
 
-	var_a1 = func_800B84D0_C7480(arg0, arg1) / 0x100;
+	var_a1 = GetTerrainHeightFixed(arg0, arg1) / 0x100;
 	if ((alienTypes[arg2].flags & 0x81) != 0 && var_a1 < waterLevel)
 	{
 		var_a1 = waterLevel;
 	}
 	var_a1 += alienTypes[arg2].bodyHeight;
-	func_800CF80C_DE7BC(arg0, var_a1, arg1, alienTypes[arg2].unkC * 1.5, 0xA0, 0xFF, 0, 0);
+	CreateAlienSpawningBeamEffect(arg0, var_a1, arg1, alienTypes[arg2].unkC * 1.5, 0xA0, 0xFF, 0, 0);
 }
 
 void func_800AF1F8_BE1A8(s16 arg0, s16 arg1, u8 arg2)
@@ -834,8 +834,8 @@ void func_800B0068_BF018(void *arg0) {
 	tmp.unkC = func_800AFFF0_BEFA0;
 	func_800FDEA8_10CE58(D_80052B2C, 1);
 	D_801493E2 = 0;
-	func_800CF80C_DE7BC(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
-	func_800FB430_10A3E0(D_80052B34, 0);
+	CreateAlienSpawningBeamEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
+	SetVehicleForwardSpeed(D_80052B34, 0);
 	AddTrigger(&tmp);
 }
 
@@ -844,7 +844,7 @@ void func_800B0110_BF0C0(s32 arg0) {
 	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
-	func_800CF80C_DE7BC(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
+	CreateAlienSpawningBeamEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
 	AddTrigger(&tmp);
 }
 
@@ -1012,8 +1012,8 @@ void func_800B0710_BF6C0(s16 arg0, s16 arg1)
 
 	levelIdx = (currentLevel - 1);
 	alienTypeId = D_8003CEC0_3DAC0[levelIdx].slots[0].type;
-	y = (func_800B84D0_C7480(arg0, arg1) >> 8) + alienTypes[alienTypeId].bodyHeight;
-	func_800CF80C_DE7BC(arg0, y, arg1, D_8013D91C[currentLevel].unk2, 0xA0, 0xFF, 0, 0);
+	y = (GetTerrainHeightFixed(arg0, arg1) >> 8) + alienTypes[alienTypeId].bodyHeight;
+	CreateAlienSpawningBeamEffect(arg0, y, arg1, D_8013D91C[currentLevel].unk2, 0xA0, 0xFF, 0, 0);
 	func_800BECF0_CDCA0();
 	tmp.unk1 = arg0 >> 8;
 	tmp.unk2 = arg1 >> 8;

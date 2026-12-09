@@ -24,7 +24,7 @@ z = vehicleInstances[arg1].unk4 + (s32)(cosYaw * zOff + xOff * temp_f0);
 D_801575E0.unkE = z;
 deltaX = (s16)(arg3->unk0 - (vehicleInstances[arg1].unk0 + rotatedX));
 deltaZ = (s16)(arg3->unk4 - z);
-D_801575E0.unk12 = func_80003824_4424(deltaX, deltaZ) + 0x8000;
+D_801575E0.unk12 = Atan2s(deltaX, deltaZ) + 0x8000;
 ```
 
 -> The argument pointer and difference registers now agree with the target, without increasing the `0x58` frame or changing the floating-point sequence:

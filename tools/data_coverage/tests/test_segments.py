@@ -47,6 +47,7 @@ class ClassTests(unittest.TestCase):
     def test_every_known_type_has_its_class(self):
         for segment_type, expected in (("c", "code"), ("hasm", "code"), (".data", "c_data"), (".c_bss", "c_data"),
                                        ("rgba16", "asset"), ("bh_mio0_bank", "asset"), ("header", "asset"),
+                                       ("bh_audio_tbl", "asset"), ("bh_audio_seq", "asset"),
                                        ("rodata", "asm_data"), ("data", "asm_data"), ("bin", "raw"),
                                        ("databin", "raw")):
             self.assertEqual(segments.class_of(segment_type), expected, segment_type)
@@ -61,6 +62,11 @@ class ClassTests(unittest.TestCase):
 class TagTests(unittest.TestCase):
     def test_tags_on_dict_and_list_lines(self):
         self.assertEqual(segments.asset_tags(FIXTURE), frozenset({"models", "audio"}))
+
+    def test_tags_keep_slashes_in_list_segment_names(self):
+        text = FIXTURE.replace("[0x800, bin, audio]", "[0x800, bin, audio/bank_control]")
+        self.assertIn("audio/bank_control", segments.asset_tags(text))
+        self.assertIn((0x800, 0xC00), segments.asset_ranges(text))
 
     def test_no_tag_is_an_error(self):
         with self.assertRaises(ValueError):

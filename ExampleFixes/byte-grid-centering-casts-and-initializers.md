@@ -11,11 +11,11 @@ Code changed:
 
 ```c
 /* Before */
-alien->unk2A = func_80003824_4424(
+alien->unk2A = Atan2s(
     (f32)(targetX - alien->unk0), (f32)(targetZ - alien->unk4));
 
 /* After: read the current position through the global array after the helper. */
-alien->unk2A = func_80003824_4424(
+alien->unk2A = Atan2s(
     (f32)(targetX - alienInstances[arg0].unk0),
     (f32)(targetZ - alienInstances[arg0].unk4));
 ```

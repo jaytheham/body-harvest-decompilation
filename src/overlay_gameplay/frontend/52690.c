@@ -1811,9 +1811,9 @@ void func_800878A4_57D54(void) {
 		zeroVec.unk2 = motion->rotation << 8;
 		zeroVec.unk4 = 0;
 
-		rot.unk0 = func_80003824_4424(D_800DE0F0[2], D_800DE0F0[0]) + 0x8000;
+		rot.unk0 = Atan2s(D_800DE0F0[2], D_800DE0F0[0]) + 0x8000;
 		rot.unk2Unsigned = 0x8000;
-		rot.unk4 = 0x4000 - func_80003824_4424((D_800DE100[1] * 4.0f) - particle->position[1], len);
+		rot.unk4 = 0x4000 - Atan2s((D_800DE100[1] * 4.0f) - particle->position[1], len);
 
 		if (shape->mode == 1) {
 			scale.array[1] = scale.array[2] = scale.array[0] = (f32)linkedEffectPool[linkIdx].unk2 * (((f32)(u32)shape->size) * 0.03125) * 6.0;

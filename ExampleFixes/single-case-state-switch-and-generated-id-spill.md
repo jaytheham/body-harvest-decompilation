@@ -28,7 +28,7 @@ Load the two child IDs into separate `u8` locals before calling
 the `arg0` byte reload until after the preceding state branch; the byte
 locals put it before the branch, matching the target.
 
-Keep the angle returned by `func_80003824_4424` in an `s16`, and put
+Keep the angle returned by `Atan2s` in an `s16`, and put
 `MAX((s16)(angle - heading), -(s16)(angle - heading))` in the combined
 attack condition. A word angle changed the result register and constant
 scheduling. Separate nested conditions with duplicated fallback calls

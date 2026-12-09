@@ -1,4 +1,4 @@
-Incorrect ASM in the slope section of `func_80113CEC_122C9C`: the heading
+Incorrect ASM in the slope section of `UpdateVehicles`: the heading
 `sh ...,0x10(s0)` occurs before the height load, leaving a `nop` between
 `mtc1 t1,$f16` and `cvt.d.w $f0,$f16`.
 
