@@ -1108,9 +1108,9 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 			}
 			else
 			{
-				if (stickInput >= 8.0f)
+				if (stickInput >= 13.0f)
 				{
-					trig = 8.0f;
+					trig = 13.0f;
 				}
 				else
 				{
