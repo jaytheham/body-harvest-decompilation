@@ -30,18 +30,6 @@ void func_800AE2C0_BD270(void) {
 	nextTrigger = 0;
 }
 
-s16 func_800AE300_BD2B0(Unk80222A78 *arg0) {
-	if (nextTrigger >= 0xD0) {
-		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x6D);
-	}
-	if (nextTrigger >= 0xD0) {
-		return -1;
-	}
-	triggers[nextTrigger] = *arg0;
-	nextTrigger = nextTrigger + 1;
-	return (s16)(nextTrigger - 1);
-}
-
 void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
 		(arg0->unkC == (void (*)(void *))func_800AFD48_BECF8 || arg0->unkC == 0)) {
@@ -480,17 +468,6 @@ void func_800AF1F8_BE1A8(s16 arg0, s16 arg1, u8 arg2)
 	}
 }
 
-void func_800AF2BC_BE26C(void *arg0) { SetTalkyIndex(((u8 *)arg0)[8]); }
-
-void func_800AF2DC_BE28C(s32 arg0, s32 arg1) {
-	Unk80222A78 tmp;
-	tmp.unk8 = arg0;
-	tmp.triggerType = 2;
-	tmp.unk4 = arg1 + D_8014F820;
-	tmp.unkC = func_800AF2BC_BE26C;
-	AddTrigger(&tmp);
-}
-
 void func_800AF324_BE2D4(s32 arg0) { func_80088000_96FB0(-1); }
 
 // guess_initTriggers
@@ -525,13 +502,6 @@ void QueuePositionalWaveRegeneration(Unk80222A78 *arg0) {
 	}
 	osSyncPrintf("Do not regenerate %d\n", arg0->unk9); // Do not regenerate %d
 }
-
-void func_800AF474_BE424(s32 arg0) {}
-void func_800AF47C_BE42C(s32 arg0) {}
-void func_800AF484_BE434(s32 arg0) {}
-void func_800AF48C_BE43C(s32 arg0) {}
-void func_800AF494_BE444(s32 arg0) {}
-void func_800AF49C_BE44C(s32 arg0) {}
 
 // US func_800AF4A4_BE454 (src: GUESS, high)
 // EU func_800AF4D4_BEFB4
@@ -605,50 +575,6 @@ void func_800AF764_BE714(s16 arg0) {
 	tmp.unk4 = alienWaves[idx].spawnDelaySeconds + D_8014F820 + 0xA;
 	tmp.triggerType = 2;
 	tmp.unkC = func_800AFD48_BECF8;
-	AddTrigger(&tmp);
-}
-
-void func_800AF7D4_BE784(Unk80222A78 *arg0) {
-	Unk80222A78 tmp;
-	s32 idx;
-	idx = arg0->unk9;
-	if (alienWaves[idx].waveTypeId != -1) {
-		tmp.unk9 = idx;
-		tmp.unk4 = alienWaves[idx].spawnDelaySeconds + D_8014F820;
-		tmp.triggerType = 2;
-		tmp.unkC = func_800AFD48_BECF8;
-	} else {
-		tmp.unkC = func_800AFFE8_BEF98;
-		tmp.triggerType = 2;
-		tmp.unk4 = D_8014F820 + 0x32;
-	}
-	AddTrigger(&tmp);
-}
-
-void func_800AF870_BE820(Unk80222A78 *arg0) {
-	func_800AEE5C_BDE0C((s16)((arg0->unk1 << 8) + 0x80), (s16)((arg0->unk2 << 8) + 0x80), arg0->unk9, 0xFF);
-}
-
-void func_800AF8C4_BE874(Unk80222A78 *arg0) {
-	Unk80222A78 tmp;
-	func_800AF1F8_BE1A8((s16)((arg0->unk1 << 8) + 0x80), (s16)((arg0->unk2 << 8) + 0x80), arg0->unk9);
-	tmp.unk1 = arg0->unk1;
-	tmp.unk2 = arg0->unk2;
-	tmp.unk9 = arg0->unk9;
-	tmp.unk4 = D_8014F820 + 0x12;
-	tmp.triggerType = 2;
-	tmp.unkC = func_800AF870_BE820;
-	AddTrigger(&tmp);
-}
-
-void func_800AF95C_BE90C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
-	Unk80222A78 tmp;
-	tmp.unk1 = arg0 >> 8;
-	tmp.unk2 = arg1 >> 8;
-	tmp.unk9 = arg2;
-	tmp.unk4 = arg3 + D_8014F820;
-	tmp.triggerType = 2;
-	tmp.unkC = func_800AF8C4_BE874;
 	AddTrigger(&tmp);
 }
 
@@ -808,23 +734,8 @@ void func_800AFF9C_BEF4C(s32 arg0, s32 arg1, s32 arg2) {
 	AddTrigger(&tmp);
 }
 
-void func_800AFFE8_BEF98(s32 arg0) {}
-
 void func_800AFFF0_BEFA0(s32 arg0) {
 	D_801493E0 = 0;
-}
-
-void func_800B0000_BEFB0(s32 arg0) {
-	D_801493E0 = 1;
-	D_801493E2 = 1;
-}
-
-void func_800B001C_BEFCC(u16 arg0) {
-	Unk80222A78 tmp;
-	tmp.triggerType = 2;
-	tmp.unk4 = arg0 + D_8014F820;
-	tmp.unkC = func_800B0068_BF018;
-	AddTrigger(&tmp);
 }
 
 void func_800B0068_BF018(void *arg0) {
@@ -836,15 +747,6 @@ void func_800B0068_BF018(void *arg0) {
 	D_801493E2 = 0;
 	CreateAlienSpawningBeamEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
 	func_800FB430_10A3E0(D_80052B34, 0);
-	AddTrigger(&tmp);
-}
-
-void func_800B0110_BF0C0(s32 arg0) {
-	Unk80222A78 tmp;
-	tmp.triggerType = 2;
-	tmp.unk4 = D_8014F820 + 0x23;
-	tmp.unkC = func_800B0000_BEFB0;
-	CreateAlienSpawningBeamEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
 	AddTrigger(&tmp);
 }
 
@@ -1064,4 +966,3 @@ void DeleteWaves(s32 arg0)
 	}
 }
 
-s32 func_800B0A00_BF9B0(void) { return beaconsDeployed; }

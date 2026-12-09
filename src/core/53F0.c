@@ -38,11 +38,6 @@ s16 D_800313F8_31FF8 = 0x03CF;
 s16 D_800313FC_31FFC = 0x03E8;
 
 
-// US func_800047F0_53F0 (src: GUESS, high)
-f32 SquareF32(f32 arg0) {
-	return arg0 * arg0;
-}
-
 // US func_800047FC_53FC (src: GUESS, high)
 s32 SquareS16(s16 arg0) {
 	return arg0 * arg0;
@@ -286,32 +281,6 @@ void func_80005110_5D10(s16 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4) {
 	gSPVertex(displayListCursor++, OS_PHYSICAL_TO_K0(vertexCursor), 4, 0);
 	gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 1, 3, 2, 0);
 	vertexCursor += 4;
-}
-
-void func_800053A0_5FA0(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u8 arg4) {
-	Unk80052B40 sp60;
-	Unk80052B40 sp58;
-
-	sp60 = D_800315C4_321C4;
-	sp58 = D_800315CC_321CC;
-	sp60.unk0 = arg0;
-	sp60.unk2 = arg1;
-	sp58.unk0 = arg2;
-	sp58.unk2 = arg3;
-	guOrtho(matrixCursor, 0.0f, 320.0f, 240.0f, 0.0f, -10000.0f, 10000.0f, 1.0f);
-	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BACK | G_FOG | G_LIGHTING);
-	gDPPipeSync(displayListCursor++);
-	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
-	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
-	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-	gDPSetPrimColor(displayListCursor++, 0, 0, 0x1E, 0x1E, 0x1E, arg4 * 2);
-	gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
-	gDPPipeSync(displayListCursor++);
-	func_800039D0_45D0(&sp60, 0, &sp58, matrixCursor);
-	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-	func_80005110_5D10(0x3C, 0x3C, 0x1E, 0x1E, 0x1E);
-	gDPPipeSync(displayListCursor++);
 }
 
 void func_80005654_6254(u8 arg0, u8 arg1, u8 arg2) {
@@ -625,20 +594,6 @@ s16 func_800065A4_71A4(s16 arg0, s16 arg1, u16 arg2)
 	return (f32) arg0 + ((arg1 - arg0) * ((f32) ((((f32) sins_val / 32768.0) * 0.5f) + 0.5)));
 }
 
-s16 func_80006654_7254(s16 arg0, s16 arg1, u16 arg2) {
-	s32 diff = arg1 - arg0;
-	f32 temp_f0 = (f32)(((f32)sins(((s32)arg2 >> 1) - 0x4000) / 32768.0) + 1.0);
-	if ((s32)arg2 < 0x8000) {
-		return (s16)(s32)((f32)arg0 + (f32)diff * temp_f0);
-	}
-	return arg1;
-}
-
-s16 func_80006710_7310(s16 arg0, s16 arg1, u16 arg2) {
-	s32 sins_val = sins((arg2 >> 2) + 0xC000);
-	return (s16) (s32) ((f32) arg0 + ((f32) (arg1 - arg0) * (f32) (((f32) sins_val / 32768.0) + 1.0)));
-}
-
 s16 func_800067B4_73B4(s16 arg0, s16 arg1, u16 arg2, s16 arg3, s16 arg4)
 {
 	f32 sins_if;
@@ -693,16 +648,6 @@ void func_800069FC_75FC(void)
 	}
 	func_80005C5C_685C(&skyBackDrop, 2, 1, 8, sp44, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, &D_80047748);
 	func_80005C5C_685C(&skyBackDrop, 2, 1, 8, sp44 - 0x280, temp_f4, 0x140, 0x80, 2.0f, D_80031618_32218, NULL);
-}
-
-void func_80006C4C_784C(void) {
-	gDPSetCycleType(displayListCursor++, G_CYC_FILL);
-	gDPSetFillColor(displayListCursor++, 0);
-	gDPPipeSync(displayListCursor++);
-	gDPFillRectangle(displayListCursor++, 0, 0, displayWidth - 1, 0x24);
-	gDPFillRectangle(displayListCursor++, 0, screenHeight - 0x26, displayWidth - 1, screenHeight - 1);
-	gDPPipeSync(displayListCursor++);
-	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
 }
 
 void setFullResolution(void) {
@@ -1183,31 +1128,6 @@ void PrintGameCondition(u8 *arg0) {
 		default:
 			break;
 	}
-}
-
-// US func_80007C78_8878 (src: GUESS, high)
-// EU func_80007CB0_88B0
-void PrintConditionReasons(u8 *arg0) {
-	s32 i;
-	u8 *ptr;
-
-	i = arg0[3];
-	ptr = D_8004D348[arg0[2]];
-	osSyncPrintf(" because");
-	if (i--) {
-		do {
-			u8 *p = ptr;
-			ptr += 9;
-			PrintGameCondition(p);
-			if (i >= 2) {
-				osSyncPrintf(",");
-			}
-			if (i == 1) {
-				osSyncPrintf(" and");
-			}
-		} while (i--);
-	}
-	osSyncPrintf("\n");
 }
 
 s32 func_80007D44_8944(u8 *arg0) {

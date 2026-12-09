@@ -2,7 +2,6 @@
 #define CORE_1050_H
 
 /* Functions defined in 1050.c. */
-OSThread *__osGetActiveQueue(void);
 void checkForRumblePak(void);
 void func_80000450_1050(ALSynConfig *arg0, s32 arg1);
 void func_80000730_1330(s32 arg0);
@@ -18,7 +17,6 @@ void func_800010C4_1CC4(s32);
 void StopRumbleOnReset(void);
 void func_80001144_1D44(u8 arg0, u8 arg1, u8 arg2);
 void func_80001190_1D90(void);
-void func_8000140C_200C(OSThread *arg0);
 void func_80001424_2024(void);
 void func_800015B4_21B4(s32 arg0, s32 arg1);
 void WriteHighScoresToSaveBuffer(void);
@@ -37,10 +35,7 @@ s16 func_80003680_4280(f32 arg0);
 s16 func_80003740_4340(f32 arg0);
 s16 func_80003824_4424(f32, f32);
 s32 func_800038E0_44E0();
-f32 func_80003910_4510(f32 arg0, s32 arg1);
-f32 func_8000393C_453C(f32 arg0, s32 arg1);
 void func_800039D0_45D0(Unk80052B40 *, Unk80052B40 *, Unk80052B40 *, Mtx *);
-void func_80003DE8_49E8(TransformRow *, s16 *, s16 *, Mtx *);
 void func_80004214_4E14(s16 arg0, s32 arg1);
 s32 func_80004254_4E54(f32 arg0, s32 arg1, s32 *arg2, s32 *arg3);
 extern s32 func_80004498_5098(f32 arg0);

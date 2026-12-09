@@ -26,7 +26,6 @@ void AddMissionCallback(s32 arg0);
 void func_800762A8_85258();
 s32 func_8007643C_853EC(s32 arg0);
 s32 func_800765C4_85574(s32 arg0);
-void func_8007679C_8574C(s16);
 void func_80076820_857D0(void);
 
 extern s32 D_8004D15C; // AI - Mission tile-data-complete set bitmask/pointer

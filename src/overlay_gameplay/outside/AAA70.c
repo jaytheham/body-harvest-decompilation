@@ -259,30 +259,6 @@ void ShowVehicleHudPanel(void) {
 	}
 }
 
-void func_8009C4D8_AB488(void) {
-	D_8014F1F8 = 0x10;
-}
-
-void func_8009C4E8_AB498(void) {
-	D_8014F1F8 = -0x10;
-}
-
-// AI - Draws a 16x16 I4 tile (D_1009C70 + arg1<<7) as a screen-relative rectangle at arg0 via gSPTextureRectangle.
-void func_8009C4F8_AB4A8(u8 arg0, u8 arg1) {
-	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_1009C70 + (arg1 << 7)), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-	gSPTextureRectangle(displayListCursor++,
-		(s32)arg0 * 4,
-		(screenHeight - 0x24) << 2,
-		(arg0 + 0xB) << 2,
-		(screenHeight - 0x19) << 2,
-		G_TX_RENDERTILE,
-		0,
-		0,
-		0x0600,
-		0x0600);
-	gDPPipeSync(displayListCursor++);
-}
-
 // Additional params
 // sp10 Pointer to icon
 // sp14 Type, 2=Vertical, 3=Horizontal ...
@@ -971,95 +947,9 @@ u32 D_8013D6F4_14C6A4[15] = { (u32)"Change Weapon",
 	(u32)"Tanken", (u32)"Unhitch", (u32)"Karte", (u32)"Auto", (u32)"Unload", (u32)"Load", (u32)"Exit",
 	(u32)"Spielen", (u32)"Print", (u32)"Save", (u32)"Nowt 2", (u32)"Clue Screen", (u32)"Inventar", (u32)"Verlassen",
 };
-void func_8009EC90_ADC40(s16 arg0, f32 *arg1, f32 *arg2) {
-	s32 var_v0;
-
-	if (((arg0 >= 0x2001) && (arg0 < 0x6000)) || ((arg0 < -0x2000) && (arg0 >= -0x5FFF))) {
-		if (arg0 > 0) {
-			*arg1 = 1.0f;
-		} else {
-			if (arg0 < 0) {
-				var_v0 = -1;
-			} else {
-				var_v0 = 0;
-			}
-			*arg1 = (f32) var_v0;
-		}
-		*arg2 = (f32) (((f64) *arg1 * ((f64) (f32) coss(arg0) / 32768.0)) / ((f64) (f32) sins(arg0) / 32768.0));
-		return;
-	}
-	if (arg0 >= 0) {
-		var_v0 = arg0;
-	} else {
-		var_v0 = -(s32) arg0;
-	}
-	if (var_v0 < 0x4000) {
-		*arg2 = 1.0f;
-	} else {
-		*arg2 = -1.0f;
-	}
-	*arg1 = (f32) (((f64) *arg2 * ((f64) (f32) sins(arg0) / 32768.0)) / ((f64) (f32) coss(arg0) / 32768.0));
-}
 
 /* Blank menu label, also used by AE0E0.c. */
 const char D_801426B8_151668[] = " ";
-
-// AI - Draws a 10-vertex arc sized by vehicleTypes[D_80052B34->unk1A].arcOfFire via func_8009EC90_ADC40 and four gSP1Quadrangle.
-void func_8009EE30_ADDE0(void)
-{
-	s32 var_s0;
-	s32 var_s2;
-	f32 sp7C;
-	f32 sp78;
-	s32 var_s1;
-	s32 var_v1;
-	s16 var_s4;
-
-	var_s4 = vehicleTypes[D_80052B34->typeIndex].arcOfFire;
-	if (var_s4 == 0) {
-		return;
-	}
-
-	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, SHADE, SHADE, 0, TEXEL0, 0, 0, 0, 0, SHADE, SHADE, 0, TEXEL0, 0);
-	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor), 10, 0);
-
-	vertexCursor->v.ob[0] = 0;
-	vertexCursor->v.ob[1] = 0;
-	vertexCursor->v.ob[2] = 0;
-	vertexCursor->v.flag = 0;
-	vertexCursor->v.tc[0] = 0x400;
-	vertexCursor->v.tc[1] = 0x400;
-	vertexCursor->v.cn[0] = 0xFF;
-	vertexCursor->v.cn[1] = 0xA0;
-	vertexCursor->v.cn[2] = 0xA0;
-	vertexCursor->v.cn[3] = 0x80;
-	vertexCursor++;
-
-	for (var_s1 = 0, var_s2 = 0; var_s1 != 9; var_s1++, var_s2 += var_s4) {
-		var_s0 = var_s2 / 4;
-
-		func_8009EC90_ADC40((s16)(var_s0 - var_s4), &sp7C, &sp78);
-		var_s0 = (s32)(sp7C * 32.0f);
-		var_v1 = (s32)(sp78 * 32.0f);
-
-		vertexCursor->v.ob[0] = (s16)((f64)var_s0 * 0.75);
-		vertexCursor->v.ob[1] = (s16)((f64)var_v1 * 0.75);
-		vertexCursor->v.ob[2] = 0;
-		vertexCursor->v.flag = 0;
-		vertexCursor->v.tc[0] = (s16)((var_s0 + 0x20) << 5);
-		vertexCursor->v.tc[1] = (s16)((0x20 - var_v1) << 5);
-		vertexCursor->v.cn[0] = 0xFF;
-		vertexCursor->v.cn[1] = 0xFF;
-		vertexCursor->v.cn[2] = 0xFF;
-		vertexCursor->v.cn[3] = 0x80;
-		vertexCursor++;
-	}
-
-	gSP1Quadrangle(displayListCursor++, 0, 1, 2, 3, 0);
-	gSP1Quadrangle(displayListCursor++, 0, 3, 4, 5, 0);
-	gSP1Quadrangle(displayListCursor++, 0, 5, 6, 7, 0);
-	gSP1Quadrangle(displayListCursor++, 0, 7, 8, 9, 0);
-}
 
 /* Formerly AE0E0.c (0xAE0E0): the original file continues here. */
 void func_8009F130_AE0E0(void) {
@@ -1272,11 +1162,6 @@ s32 D_8013D734_14C6E4 = 0;
 s16 D_8013D738_14C6E8[6] = { 0, 0, 0, 0, 0, 0 };
 Unk80052B40 D_8013D744_14C6F4 = { 0, 0, 0 };
 Unk80052B40 D_8013D74C_14C6FC = { 0, 0, 0 };
-
-void func_8009FB1C_AEACC(s16 arg0, s16 arg1) {
-	D_8014F1EC = (f32) arg0;
-	D_8014F1F0 = (f32) arg1;
-}
 
 void func_8009FB58_AEB08(void) {
 	AlienInstance *alien;
@@ -1640,22 +1525,6 @@ s32 D_8013D760_14C710 = 0;
 s32 D_8013D764_14C714 = 0;
 u8 D_8013D768_14C718 = 0;
 
-void func_800A1364_B0314(void)
-{
-	D_8013D758_14C708 = D_8013D75C_14C70C;
-	D_8013D75C_14C70C = osGetCount();
-	D_8014F210[D_8014F20C][D_8014F610] = D_8013D75C_14C70C - D_8013D758_14C708;
-	D_8014F20C++;
-	if (D_8014F20C >= 0x20)
-	{
-		D_8014F20C = 0;
-	}
-}
-
-void func_800A13E8_B0398(void) {
-	D_8013D75C_14C70C = osGetCount();
-}
-
 // drawDebugTimingGraphs
 void func_800A140C_B03BC(void) {
 	s32 i;
@@ -1903,79 +1772,6 @@ void func_800A1A18_B09C8(void) {
 	}
 
 	D_8013D768_14C718 = var_v1;
-}
-
-void func_800A1DD8_B0D88(u8 arg0) {
-	f32 tempF0;
-	f32 tempF2;
-	f32 tempF12;
-	f32 tempF10;
-	f32 tempF14;
-	f32 tempF16;
-	f32 tempF18;
-
-	tempF0 = (f32)((u32)D_8014F618.unk60 * 0.03125);
-	tempF2 = tempF0 * D_80153AB8.up.x;
-	tempF12 = tempF0 * D_80153AB8.up.y;
-	tempF14 = tempF0 * D_80153AB8.up.z;
-	tempF16 = tempF0 * D_80153AB8.right.x;
-	tempF18 = tempF0 * D_80153AB8.right.y;
-	tempF10 = tempF0 * D_80153AB8.right.z;
-
-	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_1009C70[D_8014F618.textureIndices[arg0] << 7]), G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(displayListCursor++);
-
-	vertexCursor->v.ob[0] = (D_8014F618.positions[arg0].x + tempF2);
-	vertexCursor->v.ob[1] = (D_8014F618.positions[arg0].y + tempF12);
-	vertexCursor->v.ob[2] = (D_8014F618.positions[arg0].z + tempF14);
-	vertexCursor->v.flag = 0;
-	vertexCursor->v.tc[0] = 0;
-	vertexCursor->v.tc[1] = 0;
-	vertexCursor->v.cn[0] = 0;
-	vertexCursor->v.cn[1] = 0;
-	vertexCursor->v.cn[2] = 0;
-	vertexCursor->v.cn[3] = 0;
-	vertexCursor++;
-
-	vertexCursor->v.ob[0] = (D_8014F618.positions[arg0].x + tempF16);
-	vertexCursor->v.ob[1] = (D_8014F618.positions[arg0].y + tempF18);
-	vertexCursor->v.ob[2] = (D_8014F618.positions[arg0].z + tempF10);
-	vertexCursor->v.flag = 0;
-	vertexCursor->v.tc[0] = 0x400;
-	vertexCursor->v.tc[1] = 0;
-	vertexCursor->v.cn[0] = 0;
-	vertexCursor->v.cn[1] = 0;
-	vertexCursor->v.cn[2] = 0;
-	vertexCursor->v.cn[3] = 0;
-	vertexCursor++;
-
-	vertexCursor->v.ob[0] = (D_8014F618.positions[arg0].x - tempF2);
-	vertexCursor->v.ob[1] = (D_8014F618.positions[arg0].y - tempF12);
-	vertexCursor->v.ob[2] = (D_8014F618.positions[arg0].z - tempF14);
-	vertexCursor->v.flag = 0;
-	vertexCursor->v.tc[0] = 0x400;
-	vertexCursor->v.tc[1] = 0x400;
-	vertexCursor->v.cn[0] = 0;
-	vertexCursor->v.cn[1] = 0;
-	vertexCursor->v.cn[2] = 0;
-	vertexCursor->v.cn[3] = 0;
-	vertexCursor++;
-
-	vertexCursor->v.ob[0] = (D_8014F618.positions[arg0].x - tempF16);
-	vertexCursor->v.ob[1] = (D_8014F618.positions[arg0].y - tempF18);
-	vertexCursor->v.ob[2] = (D_8014F618.positions[arg0].z - tempF10);
-	vertexCursor->v.flag = 0;
-	vertexCursor->v.tc[0] = 0;
-	vertexCursor->v.tc[1] = 0x400;
-	vertexCursor->v.cn[0] = 0;
-	vertexCursor->v.cn[1] = 0;
-	vertexCursor->v.cn[2] = 0;
-	vertexCursor->v.cn[3] = 0;
-	vertexCursor++;
-
-	gSPVertex(displayListCursor++, K0_TO_PHYS(vertexCursor - 4), 4, 0);
-	gSP1Quadrangle(displayListCursor++, 0, 1, 2, 3, 0);
-	gDPPipeSync(displayListCursor++);
 }
 
 void func_800A2260_B1210(void)

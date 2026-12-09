@@ -5995,53 +5995,6 @@ u8 func_800703EC_1584AC(void) {
 	return currentRoomConfig->unk0;
 }
 
-// AI - Gets the spawn coordinates from the interior config
-void func_800703FC_1584BC(s32 *arg0, s32 *arg1) {
-	*arg0 = currentRoomConfig->walkToXPosition + D_800E65CC;
-	*arg1 = currentRoomConfig->walkToZPosition;
-}
-
-// AI - Returns fade/scroll animation progress ratio
-f32 func_8007042C_1584EC(void) {
-	return D_800E65E0 / currentRoomConfig->unk10;
-}
-
-// AI - Returns secondary fade/scroll animation progress
-f32 func_80070448_158508(void) {
-	return D_800E65E0 / currentRoomConfig->unk14;
-}
-
-// AI - Adjusts room coordinates based on orientation direction
-void func_80070464_158524(s32 *arg0, s32 *arg1, s32 arg2)
-{
-	u8 temp_v0;
-	temp_v0 = D_800E66A8[arg2].typeIndex;
-	*arg0 = D_800E66A8[arg2].positionX;
-	*arg1 = D_800E66A8[arg2].positionZ;
-	switch (D_800E66A8[arg2].unk8)
-	{
-	case 0:
-		*arg0 += D_800E65BC[temp_v0].walkToXOffset;
-		*arg1 += D_800E65BC[temp_v0].walkToZOffset;
-		return;
-
-	case 1:
-		*arg0 += D_800E65BC[temp_v0].walkToZOffset;
-		*arg1 -= D_800E65BC[temp_v0].walkToXOffset;
-		return;
-
-	case 2:
-		*arg0 -= D_800E65BC[temp_v0].walkToXOffset;
-		*arg1 -= D_800E65BC[temp_v0].walkToZOffset;
-		return;
-
-	case 3:
-		*arg0 -= D_800E65BC[temp_v0].walkToZOffset;
-		*arg1 += D_800E65BC[temp_v0].walkToXOffset;
-		return;
-	}
-}
-
 // Spawns objects/characters in the current room
 void func_800705E0_1586A0(InteriorRoomData *arg0) {
 	s32 roomIndex;
@@ -7196,8 +7149,6 @@ void func_80073200_15B2C0(void) {
 	}
 }
 
-void func_80073434_stub(void) {}
-
 void func_8007343C_15B4FC(void) {
 	s32 i;
 
@@ -7319,10 +7270,6 @@ void func_80073714_15B7D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	gDPPipeSync(displayListCursor++);
 	gSPSetGeometryMode(displayListCursor++, 0x00020000);
 	vertexCursor += 4;
-}
-
-// AI - Empty stub function
-void func_80073A48_15BB08(void) {
 }
 
 // AI - Renders the top-of-screen HUD gradient bar with level-specific colors
@@ -9186,7 +9133,6 @@ void GiveObjectContents(u8 arg0, u8 arg1) {
 	}
 }
 
-static void func_80078994_stub(void) {}
 
 // AI - Remaps button directions based on room orientation
 u8 func_8007899C_160A5C(s32 arg0, s32 arg1)
@@ -9474,11 +9420,6 @@ void func_80078D68_160E28(void) {
 // AI - Returns the current building exit target ID
 s32 func_80079304_1613C4(void) {
 	return D_800E65B4;
-}
-
-// AI - Clears the building exit flag
-void func_80079310_1613D0(void) {
-	interiorStateFlags &= ~0x8000;
 }
 
 // AI - Debug room selection tool (controller 2 input)
@@ -10670,10 +10611,6 @@ s32 func_8007C3C0_164480(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
 	}
 
 	return 0;
-}
-
-// AI - Empty stub function
-void func_8007C420_1644E0(void) {
 }
 
 // AI - Frustum culling check for room objects

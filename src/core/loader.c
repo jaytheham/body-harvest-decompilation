@@ -257,16 +257,6 @@ s32 func_80010420_11020(s32 arg0, s32 arg1) {
 	return LoadMio0Block(arg0, arg1, (s32)&D_802B2080);
 }
 
-s32 func_80010444_11044(s32 arg0, s32 arg1, s32 arg2) {
-	s32 temp_v0;
-
-	temp_v0 = func_80010420_11020(arg0, arg1);
-	if (temp_v0 == 0) {
-		return func_800101F0_10DF0(arg0, arg1, arg2);
-	}
-	return temp_v0;
-}
-
 // US func_80010490_11090 (src: GUESS, high)
 // EU func_800104C0_110C0
 s32 GetLevelDataRomAddress(u8 arg0) {

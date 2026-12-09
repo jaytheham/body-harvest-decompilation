@@ -55,7 +55,6 @@ void func_802E0958_2C2D88(u8 arg0);
 void func_802E0CF8_2C3128(u8 arg0);
 void func_802E0D20_2C3150(u8 arg0);
 void func_802E0D48_2C3178(u8 arg0);
-void func_802E0298_2C26C8(u8 arg0);
 void func_802E0B08_2C2F38(u8);
 
 void func_802D5980_2B7DB0(void);

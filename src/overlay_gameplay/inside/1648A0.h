@@ -15,7 +15,6 @@ void func_8007C8FC_1649BC(void);
 void func_8007F778_167838(void);
 void func_8007F878_167938(void);
 void InitInteriorCharacter(u8 arg0, u8 arg1);
-f32 func_8007C96C_164A2C(OSContPad *arg0);
 void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1);
 void func_8007D37C_16543C(VehicleInstance *arg0, s16 arg1, s32 arg2);
 void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1);

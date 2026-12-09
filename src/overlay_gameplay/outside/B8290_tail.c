@@ -19,27 +19,6 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
-// no apparent callers anywhere?
-s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
-	AlienInstance *ptr;
-	s32 dx;
-	s32 dz;
-	ptr = &alienInstances[arg0];
-	if (ptr->flags & ALIEN_FLAG_PLAYER)
-	{
-		return 1;
-	}
-	ptr = &alienInstances[arg0];
-	dx = D_80052B34->positionX - ptr->positionX;
-	dz = D_80052B34->positionZ - ptr->positionZ;
-	if (((s32) sqrtf((f32) ((dx * dx) + (dz * dz)))) < arg1)
-	{
-		ptr->flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
-		return 1;
-	}
-	return 0;
-}
-
 // human behavior case 28
 void func_800AB32C_BA2DC(u8 arg0) {
 	if (waterLevel >= alienInstances[arg0].positionY) { // if human is in water
@@ -141,18 +120,6 @@ void func_800AB570_BA520(u8 arg0)
 		alienInstances[arg0].flags |= ALIEN_FLAG_TARGET_PT;
 		alienInstances[arg0].unk48 = 0xA0;
 	}
-}
-
-// AI - Gradual yaw rotation
-// US func_800AB6D0_BA680 (src: GUESS, high)
-void TurnAlienSlowly(u8 arg0) {
-	alienInstances[arg0].direction += 0x100;
-}
-
-// AI - Fast yaw rotation
-// US func_800AB700_BA6B0 (src: GUESS, high)
-void TurnAlienQuickly(u8 arg0) {
-	alienInstances[arg0].direction += 0x400;
 }
 
 // AI - Evade player proximity
@@ -453,25 +420,6 @@ void func_800AC064_BB014(u8 arg0) {
 	if (++alienInstances[arg0].unk26 >= 2) {
 		alienInstances[arg0].unk26 = 0;
 	}
-}
-
-// AI - Vehicle passenger AI
-void func_800AC0E4_BB094(u8 arg0)
-{
-	AlienInstance *alien;
-	alienInstances[arg0].unk48 = 0;
-	alien = &alienInstances[arg0];
-	if (((alienInstances[alien->targetIndex].flags) << 11) < 0)
-	{
-		alien->flags &= ~ALIEN_FLAG_TARGET_OBJ;
-		alien->unk48 = 0x40;
-		return;
-	}
-	if (alien->animCounter == 0x10)
-	{
-		alien->unk1E = 0;
-	}
-	func_8012B110_13A0C0((s32)alien, 0, (Vec3s *)&alienInstances[alien->targetIndex]);
 }
 
 // AI - Enforce zone boundary
@@ -1042,23 +990,6 @@ u8 func_800AD554_BC504(s32 arg0, s32 arg1, s32 arg2) {
 	return idx;
 }
 
-// AI - Compute vehicle offset
-void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
-{
-	s16 sp3E;
-	s16 sp3C;
-	s16 angle;
-	sp3E = vehicleTypes[arg0->typeIndex].unk36;
-	sp3C = vehicleTypes[arg0->typeIndex].unk34;
-	sp3E >>= 1;
-	sp3C >>= 1;
-	sp3E += 0x24;
-	sp3C += 0x24;
-	angle = (arg0->unk6 + 0x4000);
-	*arg1 = ((arg0->positionX + ((((f32)coss(angle)) / 32768.0) * sp3E)) - ((((f32)sins(angle)) / 32768.0) * sp3C));
-	*arg2 = ((arg0->positionZ + ((((f32)sins(angle)) / 32768.0) * sp3E)) + ((((f32)coss(angle)) / 32768.0) * sp3C));
-}
-
 // AI - Set behavior state
 void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	AlienInstance *ptr;
@@ -1159,22 +1090,6 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 		default:
 			break;
 	}
-}
-
-// AI - Spawn and transition state
-// no apparent callers?
-u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-	u8 idx;
-	AlienInstance *ptr;
-
-	idx = (u8) func_8007956C_8851C(1);
-	if (idx != 0xFF) {
-		ptr = &alienInstances[idx];
-		ptr->positionX = arg0;
-		ptr->positionZ = arg1;
-		func_800AD814_BC7C4(idx, arg2, arg3, arg4);
-	}
-	return idx;
 }
 
 // Black Adam behavior/update specs.unk4C
@@ -1354,59 +1269,6 @@ void func_800ADFC0_BCF70(u8 arg0) {
 // AI - Cleanup wrapper
 void func_800ADFE8_BCF98(u8 arg0) {
 	func_800873A8_96358(arg0);
-}
-
-// AI - Escalate player proximity
-void func_800AE010_BCFC0(u8 arg0) {
-	s16 dx;
-	s16 dz;
-	s32 neg_dx;
-	s32 lateral;
-	s32 absDx;
-
-	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
-	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
-	neg_dx = -dx;
-
-	if (neg_dx < dx) {
-		absDx = dx;
-	} else {
-		absDx = neg_dx;
-	}
-
-	if (-dz < dz) {
-		lateral = dz;
-	} else {
-		lateral = -dz;
-	}
-
-	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
-
-	if ((s16)(lateral + absDx) < 0x190) {
-		alienInstances[arg0].targetX = D_80052B34->positionX;
-		alienInstances[arg0].targetZ = D_80052B34->positionZ;
-		if (alienInstances[arg0].speed < 0x140) {
-			alienInstances[arg0].speed += 0x20;
-		}
-		alienInstances[arg0].flags |= (ALIEN_FLAG_TARGET_OBJ | ALIEN_FLAG_AWAY);
-		if ((s16)(lateral + absDx) < 0x96) {
-			alienInstances[arg0].speed = 0x1C0;
-			if ((s16)(lateral + absDx) < 0x28) {
-				if (!(D_80052B34->positionX & 1)) {
-					alienInstances[arg0].direction += 0x222;
-				} else {
-					alienInstances[arg0].direction -= 0x222;
-				}
-				alienInstances[arg0].speed = 0x280;
-			}
-		}
-		return;
-	}
-	if (alienInstances[arg0].speed > 0) {
-		alienInstances[arg0].speed -= 8;
-		return;
-	}
-	alienInstances[arg0].flags &= ~(ALIEN_FLAG_TARGET_OBJ | ALIEN_FLAG_AWAY);
 }
 
 // US func_800AE190_BD140

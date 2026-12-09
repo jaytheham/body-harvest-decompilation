@@ -299,18 +299,6 @@ void func_80095530_A44E0(s16 arg0) {
 		}
 }
 
-// Debug - display menu items
-void func_8009594C_A48FC(s16 arg0, s16 arg1)
-{
-	s32 var_s0;
-
-	for (var_s0 = 0; var_s0 < arg1; var_s0++)
-	{
-		func_80095100_A40B0(arg0 + var_s0, var_s0 + 1);
-	}
-	D_8014ECF4 = arg1;
-}
-
 // Debug - main method (stubbed)
 // US func_800959DC_A498C (src: GUESS, high)
 // EU func_80095A0C_A54EC

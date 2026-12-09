@@ -27,16 +27,13 @@ void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);
 s32 ClampBetween1And80(s16 arg0);
 void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
 				 u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13);
-void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_80085FF0_564A0(u8 arg0);
 void DrawCometTrailParticles(u8 arg0);
 s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg5);
 void func_800870AC_5755C(void);
 void func_800878A4_57D54(void);
-s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7);
 void func_80088BDC_5908C(void);
 void func_80088E18_592C8(void);
-u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
 void func_800894A0_59950(u8 arg0);
 void func_80089764_59C14(u8);

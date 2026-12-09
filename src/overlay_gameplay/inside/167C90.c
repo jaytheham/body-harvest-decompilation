@@ -268,12 +268,6 @@ void func_80080770_168830(void) {
 	D_8008DDFC_175EBC = (f32) (((f64) D_800E6A78.realZPosition - (((f64) (f32) sins((u16) (D_800E6A78.direction + 0x2000)) / 32768.0) * 130.0)) - 96.0);
 }
 
-// AI - Set view mode to talking-to-NPC
-void func_800808AC_16896C(void) { D_800E73DF = 2; }
-
-// AI - Reset view mode to default
-void func_800808BC_16897C(void) { D_800E73DF = D_80047F80; }
-
 // AI - Initialize camera orbit parameters (yaw, pitch, distance) and position
 // US func_800808D0_168990 (src: GUESS, high)
 // EU func_80080900_1694F0
@@ -832,121 +826,6 @@ void func_80081E90_169F50(s16 arg0, s16 arg1, s16 arg2) {
 	D_800E7464 = a3->unkC;
 	D_800E7468 = a3->unk10;
 	D_800E746A = a3->unk12;
-}
-
-// AI - Render an ASCII debug map showing collision grid, player position, and camera markers
-// US func_80081F98_16A058 (src: GUESS, high)
-// EU func_80081FC8_16ABB8
-void PrintInsideDebugMap(void) {
-	s16 playerX;
-	s16 playerY;
-	s32 row;
-	s16 x;
-	s16 y;
-	s32 col;
-	s8 markerCol;
-	s32 width;
-	u8 sp58[0x9C38];
-	u8 (*mapRows)[0xC8];
-	s32 secondMarker;
-	u8 pad4F;
-	u8 firstMarker;
-	s32 height;
-	s16 markerYaw;
-	const UnkS8Pair *markerOffsets;
-	s32 cell;
-
-	height = D_800E6464 + 2;
-	row = 0;
-	if (height > 0) {
-	do {
-		width = roomGridWidth + 2;
-		col = 0;
-		if (width > 0) {
-			do {
-				cell = D_800E6468[width * row + col];
-				cell |= 0;
-				if (cell == 0xFF) {
-				((u8 (*)[0xC8]) sp58)[row][col] = 0x5F;
-			} else if (cell == 1) {
-				((u8 (*)[0xC8]) sp58)[row][col] = 0x31;
-			} else {
-				((u8 (*)[0xC8]) sp58)[row][col] = 0x2E;
-			}
-				col++;
-				col--;
-				col++;
-			} while (col < width);
-		}
-		row++;
-	} while (row < (D_800E6464 + 2));
-	}
-
-	mapRows = (u8 (*)[0xC8]) sp58;
-	playerX = (s16) (D_800E6A78.realXPosition / 96.0f);
-	playerY = (s16) (D_800E6A78.realZPosition / 96.0f);
-	mapRows[playerY][playerX] = 0x50;
-	markerYaw = 0x4000 - D_800E6A78.direction;
-
-	if (D_800E73E8 > 155.0f) {
-		markerOffsets = D_800A09A4_188A64;
-		for (markerCol = 0; markerCol < 0x18; markerCol += 2) {
-			x = ((const s8 *) markerOffsets)[markerCol] + playerX;
-			y = ((const s8 *) markerOffsets)[markerCol + 1] + playerY;
-			if ((x >= 0) && (y >= 0)) {
-				mapRows[y][x] = 0x4F;
-			}
-		}
-
-		firstMarker = func_800811DC_16929C(D_800E73E0, 1);
-		secondMarker = func_800811DC_16929C(markerYaw, 1);
-
-		x = markerOffsets[firstMarker].unk0 + playerX;
-		y = markerOffsets[firstMarker].unk1 + playerY;
-		if ((x >= 0) && (y >= 0)) {
-			mapRows[y][x] = 0x5E;
-		}
-
-		x = markerOffsets[secondMarker].unk0 + playerX;
-		y = markerOffsets[secondMarker].unk1 + playerY;
-		if ((x >= 0) && (y >= 0)) {
-			mapRows[y][x] = 0x21;
-		}
-	} else {
-		markerOffsets = D_800A09BC_188A7C;
-		for (markerCol = 0; markerCol < 0x10; markerCol += 2) {
-			x = ((const s8 *) markerOffsets)[markerCol] + playerX;
-			y = ((const s8 *) markerOffsets)[markerCol + 1] + playerY;
-			mapRows[y][x] = 0x2A;
-		}
-
-		firstMarker = func_800811DC_16929C(D_800E73E0, 0);
-		secondMarker = func_800811DC_16929C(markerYaw, 0);
-
-		x = markerOffsets[firstMarker].unk0 + playerX;
-		y = markerOffsets[firstMarker].unk1 + playerY;
-		if ((x >= 0) && (y >= 0)) {
-			mapRows[y][x] = 0x5E;
-		}
-
-		x = markerOffsets[secondMarker].unk0 + playerX;
-		y = markerOffsets[secondMarker].unk1 + playerY;
-		if ((x >= 0) && (y >= 0)) {
-			mapRows[y][x] = 0x21;
-		}
-	}
-
-	osSyncPrintf("--MAP\n");
-	for (row = 0; row < (D_800E6464 + 2); row++) {
-		if ((roomGridWidth + 2) > 0) {
-			col = 0;
-			do {
-				osSyncPrintf("%d ", D_800E6468[(row * D_800E6464) + col]);
-				col++;
-			} while (col < (roomGridWidth + 2));
-		}
-		osSyncPrintf("\n");
-	}
 }
 
 // AI - Camera wall avoidance: detect collisions and rotate camera to prevent clipping

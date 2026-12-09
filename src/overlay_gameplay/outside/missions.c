@@ -1176,41 +1176,6 @@ void func_800762A8_85258(void(*callback))
 	}
 }
 
-// AI - Activate all secondary mission entries
-void func_800762E0_85290(void)
-{
-	s32 *ptr154 = &missionCompleteSet;
-	s32 *ptr150 = &D_8004D150;
-	{ u8 *entry = &D_801497BA; s32 i = 0x7F; do {
-			if ((entry[0] == 2) && (func_80076208_851B8(entry[1]) != 0))
-			{
-				func_800078E4_84E4(entry[1], ptr150);
-				func_800078CC_84CC(entry[1], ptr154);
-				func_80073DC0_82D70(entry[4]);
-			}
-			entry -= 6;
-		} while (i--);
-	}
-	D_80149474 = 0xFF;
-}
-
-// AI - Activate all special mission entries
-void func_80076390_85340(void)
-{
-  s32 *ptr158 = &missionFailSet;
-  s32 *ptr150 = &D_8004D150;
- { u8 *entry = &D_801497BA; s32 i = 0x7F; do { if ((entry[0] == 3) && (func_80076208_851B8(entry[1]) != 0)) {
-		func_800078E4_84E4(entry[1], ptr150);
-		func_800078CC_84CC(entry[1], ptr158);
-		func_80073DC0_82D70(entry[4]);
-	  }
-	  entry -= 6;
-	}
-	while (i--);
-  }
-  func_80013460();
-}
-
 // AI - Handle mission failure with effects
 s32 func_8007643C_853EC(s32 arg0)
 {
@@ -1304,36 +1269,6 @@ s32 func_800765C4_85574(s32 arg0)
 	func_800078CC_84CC(arg0, &missionFailSet);
 	func_80013460();
 	return 0;
-}
-
-// AI - Fail all active missions
-void func_80076754_85704(void)
-{
-	s32 var_s0;
-	var_s0 = 0x17;
-	do
-	{
-		func_8007643C_853EC(var_s0);
-	} while (var_s0--);
-	missionFailSet = 0;
-	missionCompleteSet = -1;
-}
-
-// AI - Mark a specific mission as completed
-void func_8007679C_8574C(s16 arg0) {
-	MissionCondEntry *entry;
-	s32 i;
-
-	entry = D_801494C0;
-	i = 0x80;
-	while (i--) {
-		if (entry->unk1 == arg0 && entry->unk0 == 1) {
-			func_80073DC0_82D70(entry->dialogueIndex);
-			break;
-		}
-		entry++;
-	}
-	func_800078CC_84CC(arg0, &D_8004D150);
 }
 
 void func_80076820_857D0() {}

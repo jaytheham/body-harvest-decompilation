@@ -9,8 +9,6 @@ void func_80080190_168250(Vec3f *arg0, Vec3f *arg1, s16 arg2, s16 arg3, f32 arg4
 void CameraFocusOnNpc(void);
 void CameraTrackPlayerEnteringExitingRoom(void);
 void func_80080770_168830(void);
-void func_800808AC_16896C(void);
-void func_800808BC_16897C(void);
 void InitInsideCamera(void);
 void CameraTrackPlayer(void);
 void func_80080E28_168EE8(void);

@@ -67,11 +67,3 @@ void guMtxIdentF(float mf[4][4])
 		else mf[i][j] = 0.0;
 }
 
-void guMtxIdent(Mtx *m)
-{
-        float	mf[4][4];
-
-	guMtxIdentF(mf);
-
-	guMtxF2L(mf, m);
-}

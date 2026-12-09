@@ -443,11 +443,6 @@ void NormalizeVec3f(Vec3f *source, Vec3f *normalized) {
 	}
 }
 
-// US func_80083820_53CD0
-f32 GetDotProductVec3f(Vec3f *arg0, Vec3f *arg1) {
-	return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
-}
-
 // US func_80083850_53D00
 void SubtractVec3f(Vec3f *source, Vec3f *subtracted, Vec3f *out) {
 	out->x = source->x - subtracted->x;
@@ -718,16 +713,6 @@ void FreeFrontendTripleEffectUnit(s16 arg0, u8 arg1) {
 		arg0 = linkedEffectPool[sp1E].unk4;
 		FreeFrontendEffectUnit(sp1E, sp27);
 		FreeFrontendEffectUnit(arg0, sp27);
-	}
-}
-
-// AI - Frees two linked entries from the D_800DE840 pool
-// US func_8008404C_544FC (src: GUESS, high)
-void FreeFrontendDoubleEffectUnit(s16 arg0, u8 arg1) {
-	if (arg0 >= 0 && arg0 < 0x1C2 && arg1 < 0x96) {
-		s16 val = linkedEffectPool[arg0].unk4;
-		FreeFrontendEffectUnit(arg0, arg1);
-		FreeFrontendEffectUnit(val, arg1);
 	}
 }
 
@@ -1310,48 +1295,6 @@ void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 	}
 }
 
-// AI - Creates a simpler particle effect: allocates parent entry and spawns child particles
-void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
-	u8 temp_s2;
-	s16 temp_v0;
-	s32 temp_v0_2;
-	u8 temp_a0;
-	u8 var_s0;
-
-	temp_s2 = AllocateFrontendEffect(1);
-	if (temp_s2 == 0xFB) {
-		return;
-	}
-
-	temp_v0 = AllocateFrontendEffectUnit(temp_s2);
-	if (temp_v0 == -3) {
-		FreeFrontendEffect(temp_s2);
-		return;
-	}
-
-	D_800DE130[temp_s2].unkA = temp_v0;
-	linkedEffectPool[temp_v0].unk8 = arg0;
-	linkedEffectPool[temp_v0].unkA = arg1;
-	linkedEffectPool[temp_v0].unkE = 0xFF;
-	linkedEffectPool[temp_v0].unkF = 0xFF;
-	linkedEffectPool[temp_v0].unk10 = 0xFF;
-	linkedEffectPool[temp_v0].unk2 = arg6;
-	linkedEffectPool[temp_v0].unkC = arg2;
-	linkedEffectPool[temp_v0].unk14 = arg3;
-	*((u8*) &linkedEffectPool[temp_v0].unk12) = 2;
-	linkedEffectPool[temp_v0].unk11 = arg4;
-
-	temp_v0_2 = ClampBetween1And80(arg5);
-	temp_a0 = temp_v0_2 & 0xFF;
-	var_s0 = 0;
-	if (temp_a0 > 0) {
-		do {
-			func_800857D4_55C84(temp_s2, 0, 0, 0);
-			var_s0++;
-		} while (var_s0 < temp_a0);
-	}
-}
-
 // Updates particle interpolation, motion, fading, and rotation.
 void func_80085FF0_564A0(u8 arg0) {
 	Frontend52690Unk8Motion *startUnk8;
@@ -1904,137 +1847,6 @@ void func_800878A4_57D54(void) {
 	}
 }
 
-// Spawns a solid particle with randomized motion and an optional child effect.
-s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7) {
-	s32 parentIndex;
-	FrontendSolidParticleState *particle;
-	FrontendSolidParticleMotion *motion;
-	Vec3f direction;
-	s16 padRet;
-	s16 ret;
-	s16 padLink;
-	s16 linkIdx;
-
-	if (D_800DE824 >= 0x23) {
-		return -3;
-	}
-
-	if (arg4 == -3) {
-		return -3;
-	}
-
-	ret = AllocateFrontendTripleEffectUnit(0x94);
-	if (ret != -3) {
-		parentIndex = linkedEffectPool[ret].unk4;
-		parentIndex &= -1;
-		linkIdx = linkedEffectPool[parentIndex].unk4;
-		linkedEffectPool[ret].unk2 = arg3 * 4;
-		linkedEffectPool[ret].unk8 = arg0;
-		linkedEffectPool[ret].unkA = arg1;
-		linkedEffectPool[ret].unkC = arg2;
-
-		particle = (FrontendSolidParticleState *)&linkedEffectPool[ret].unk8;
-		particle->color[0] = (u8)((func_800038E0_44E0() % 80) + 20);
-		particle->color[1] = (u8)((func_800038E0_44E0() % 80) + 20);
-		particle->color[2] = (u8)((func_800038E0_44E0() % 80) + 20);
-		((FrontendSolidParticleModel *)&linkedEffectPool[parentIndex].unk8)->displayList = arg6;
-
-		arg5 = ((func_800038E0_44E0() % 6) + (arg5 / 7)) - 3;
-		direction.x = (f32)((func_800038E0_44E0() % 20) - 10);
-
-		parentIndex = (func_800038E0_44E0() % 6) + 6;
-		if (parentIndex >= 0) {
-			direction.y = (f32)((func_800038E0_44E0() % 6) + 6);
-		} else {
-			direction.y = (f32)(-6 - (func_800038E0_44E0() % 6));
-		}
-
-		direction.z = (f32)((func_800038E0_44E0() % 20) - 10);
-		NormalizeVec3f(&direction, &direction);
-
-		motion = (FrontendSolidParticleMotion *)(s32)&linkedEffectPool[linkIdx].unk8;
-		motion->velocity[0] = (u8)((s8)((f32)(u32)arg5 * direction.x));
-
-		motion->velocity[1] = (s16)((f32)(u32)arg5 * direction.y) >= 0 ? (s16)((f32)(u32)arg5 * direction.y) : -(s16)((f32)(u32)arg5 * direction.y);
-
-		motion->velocity[2] = (u8)((s8)((f32)(u32)arg5 * direction.z));
-		motion->rotation[0] = (u8)(func_800038E0_44E0() % 255);
-		motion->rotation[1] = (u8)(func_800038E0_44E0() % 255);
-		motion->rotation[2] = (u8)(func_800038E0_44E0() % 255);
-		motion->angularVelocity[0] = (u8)((func_800038E0_44E0() % 20) - 10);
-		motion->angularVelocity[1] = (u8)((func_800038E0_44E0() % 20) - 10);
-		motion->angularVelocity[2] = (u8)((func_800038E0_44E0() % 20) - 10);
-
-		if (arg7 == 0) {
-			particle->flags = 0;
-		} else {
-			particle->flags = 8;
-		}
-
-		if (((u8)(func_800038E0_44E0() % 100) < 40) || (arg7 != 0)) {
-			particle->flags |= 1;
-		}
-
-		if (arg7 != 0) {
-			if (arg4 != -9) {
-				particle->childEffect = func_800891F8_596A8(arg0, arg1, arg2, ret, arg4);
-				if (particle->childEffect != 0xFB) {
-					particle->flags |= 4;
-				}
-				particle->frame = 0;
-			}
-		} else if ((func_800038E0_44E0() % 100) >= 41) {
-			particle->childEffect = func_800891F8_596A8(arg0, arg1, arg2, ret, arg4);
-			if (particle->childEffect != 0xFC) {
-				particle->flags |= 4;
-			}
-			particle->frame = 0;
-		}
-
-		if (arg7 == 2) {
-			particle->flags |= 0x80;
-		}
-	}
-
-	return ret;
-}
-
-// AI - Sets color values (from u16 args) into a particle's third linked entry
-void func_80088A38_58EE8(u16 arg0, u16 arg1, u16 arg2, s16 arg3) {
-	u8 *ptr;
-
-	if (arg3 != -3) {
-		ptr = (u8 *)&linkedEffectPool[linkedEffectPool[linkedEffectPool[arg3].unk4].unk4] + 8;
-		ptr[3] = arg0 >> 8;
-		ptr[4] = arg1 >> 8;
-		ptr[5] = arg2 >> 8;
-	}
-}
-
-// AI - Sets velocity offsets (s8 x,y,z) into a particle's third linked entry
-void func_80088ACC_58F7C(s8 arg0, s8 arg1, s8 arg2, s16 arg3) {
-	s8 *dst;
-
-	if (arg3 != -3) {
-		dst = (s8*)&linkedEffectPool[linkedEffectPool[linkedEffectPool[arg3].unk4].unk4] + 8;
-		dst[0] = arg0;
-		dst[1] = arg1;
-		dst[2] = arg2;
-	}
-}
-
-// AI - Sets alternate velocity values (s8) into a particle's third linked entry
-void func_80088B54_59004(s8 arg0, s8 arg1, s8 arg2, s16 arg3) {
-	s8 *dst;
-
-	if (arg3 != -3) {
-		dst = (s8*)&linkedEffectPool[linkedEffectPool[linkedEffectPool[arg3].unk4].unk4] + 8;
-		dst[6] = arg0;
-		dst[7] = arg1;
-		dst[8] = arg2;
-	}
-}
-
 // Updates solid particle motion, gravity, linked effects, and expiry.
 void func_80088BDC_5908C(void) {
 	s16 height;
@@ -2180,59 +1992,6 @@ void func_80088E18_592C8(void) {
 
 		cur = nextLink->unk4;
 	}
-}
-
-// AI - Allocates a child particle (type 4) linked to a parent; copies template data and returns allocation ID
-u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
-{
-	s16 idx;
-	Unk800DE840 *dst;
-	Unk800DE840 *src;
-	u8 *dstBytes;
-	u8 *srcBytes;
-	u8 allocId;
-	if (arg4 == (-3))
-	{
-		return 0xFB;
-	}
-	allocId = AllocateFrontendEffect(4);
-	if (allocId != 0xFB)
-	{
-		idx = AllocateFrontendEffectUnit(allocId);
-		if (idx == 0xFB)
-		{
-			FreeFrontendEffect(allocId);
-			allocId = 0xFB;
-		}
-		else
-		{
-			if (arg4 == (-8))
-			{
-				((u8 *)(&linkedEffectPool[idx]))[0xE] = 0xC8;
-				((u8 *)(&linkedEffectPool[idx]))[0xF] = 0xC8;
-				((u8 *)(&linkedEffectPool[idx]))[0x10] = 0xC8;
-				((u8 *)(&linkedEffectPool[idx]))[0x11] = 0x64;
-				((u8 *)(&linkedEffectPool[idx]))[0x12] = 0x64;
-				((u8 *)(&linkedEffectPool[idx]))[0x13] = 0x64;
-			}
-			else
-			{
-				src = &linkedEffectPool[arg4];
-				srcBytes = (u8 *)src;
-				((u8 *)(&linkedEffectPool[idx]))[0xE] = srcBytes[0xE] ^ 0;
-				((u8 *)(&linkedEffectPool[idx]))[0xF] = srcBytes[0xF];
-				((u8 *)(&linkedEffectPool[idx]))[0x10] = srcBytes[0x10];
-				((u8 *)(&linkedEffectPool[idx]))[0x11] = ((u8 *)(&linkedEffectPool[src->unk4]))[8];
-				((u8 *)(&linkedEffectPool[idx]))[0x12] = ((u8 *)(&linkedEffectPool[src->unk4]))[9];
-				((u8 *)(&linkedEffectPool[idx]))[0x13] = ((u8 *)(&linkedEffectPool[src->unk4]))[0xA];
-			}
-			(&linkedEffectPool[idx])->unk8 = arg0;
-			(&linkedEffectPool[idx])->unkA = arg1;
-			(&linkedEffectPool[idx])->unkC = arg2;
-			((s16 *)(&D_800DE130[allocId]))[1] = arg3;
-		}
-	}
-	return allocId;
 }
 
 // AI - Spawns a single child particle from a type-4 parent with randomized size and inherited colors
@@ -2869,14 +2628,6 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u
 	return allocId;
 }
 
-// AI - Sets the 3D position of a type-7 particle
-void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
-	s16 idx = D_800DE130[arg3].unk6;
-	linkedEffectPool[idx].unk8 = arg0;
-	linkedEffectPool[idx].unkA = arg1;
-	linkedEffectPool[idx].unkC = arg2;
-}
-
 // AI - Controls type-7 particle lifecycle: stop updates or free entirely
 void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
 	EffectSlot *entry;
@@ -3030,14 +2781,6 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 	}
 
 	return effectId;
-}
-
-// AI - Frees a type-9 particle effect
-void func_8008BAD8_5BF88(u8 arg0) {
-	if (arg0 != 0xFB && D_800DE130[arg0].type == 9) {
-		FreeAllFrontendEffectUnits(arg0);
-		FreeFrontendEffect(arg0);
-	}
 }
 
 // AI - Updates type-8 particles: decrements lifespan timer, frees when expired
@@ -4064,13 +3807,6 @@ s16 func_8008EB20_5EFD0(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 *arg
 	return ret;
 }
 
-// AI - Wrapper for explosion effect that temporarily sets a global flag
-void func_8008ED44_5F1F4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 *arg5) {
-	D_800DE0EB = 1;
-	func_8008EB20_5EFD0(arg0, arg1, arg2, arg3, arg4, arg5, 0);
-	D_800DE0EB = 0;
-}
-
 // AI - Generates randomized color sets from a base color lookup table
 void func_8008EDB4_5F264(u8 arg0[][3]) {
 	s32 i;
@@ -4350,30 +4086,6 @@ void MoveIntroCutsceneDebugBillboard(void) {
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_DOWN) {
 		D_800DE0B0.unk4 -= 0x28;
 	}
-}
-
-// US func_8008FBD4_60084
-void DrawIntroCutsceneDebugBillboard(void) {
-	u8 pad;
-	struct { u8 unk0; u8 unk1; u8 unk2; } sp44;
-
-	gDPPipeSync(displayListCursor++);
-	gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100DC00), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(displayListCursor++);
-
-	D_800DE12D = 0x20;
-	D_800DE12E = 0x20;
-	D_800DE118.x = D_800DE0B0.unk0;
-	D_800DE118.y = D_800DE0B0.unk2;
-	D_800DE118.z = D_800DE0B0.unk4;
-	sp44.unk0 = 0x19;
-	sp44.unk1 = 0xFF;
-	sp44.unk2 = 0x28;
-	pad = 0;
-	D_800DE124 = &sp44.unk0;
-	D_800DE12C = 0xF0;
-	D_800DE128 = 450.0f;
-	func_8008D14C_5D5FC();
 }
 
 // AI - Main particle render entry point: loads identity matrix and calls render dispatcher

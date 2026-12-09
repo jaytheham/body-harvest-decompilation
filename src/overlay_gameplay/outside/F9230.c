@@ -184,32 +184,6 @@ void PlayScottishDanceAnimation(void)
 	}
 }
 
-void func_800EA2FC_F92AC(s16 arg0)
-{
-	if (arg0 >= 0x6E)
-	{
-		func_8000CDFC_D9FC(D_80157600.unk404, D_80157600.channels, 0x10, D_8013E5AC_14D55C[35].unk0, 1);
-		return;
-	}
-	if ((arg0 == D_80157600.unk40C) && (((Unk8007F878_404 *)D_80157600.unk404)->unkE50 != 0))
-	{
-		return;
-	}
-	D_80157600.unk40C = arg0;
-	func_8000CDFC_D9FC(D_80157600.unk404, D_80157600.channels, 0x10, D_8013E5AC_14D55C[arg0].unk0, 1);
-	if (D_8013E5AC_14D55C[arg0].unk4 & 1)
-	{
-		func_8000D278_DE78(D_80157600.unk404, D_80157600.channels, 0x10, D_8013E5AC_14D55C[arg0].unk8);
-	}
-}
-
-void *func_800EA3E8_F9398(s16 arg0) {
-	if (arg0 >= 0x6E) {
-		return "NO ANIM STORED";
-	}
-	return D_8013E5AC_14D55C[arg0].pad20;
-}
-
 // guess_initAnimations
 void func_800EA434_F93E4(void)
 {
@@ -1022,8 +996,6 @@ void func_800EC3A0_FB350(s16 arg0) {
 	}
 }
 
-static void func_800EC448_stub(void) {
-}
 
 void func_800EC450_FB400(void) { playerStateFlags |= PLAYER_STATE_FLAG_WARPING; }
 
@@ -2077,16 +2049,3 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	gSPDisplayList(displayListCursor++, modelDisplayList);
 }
 
-void func_800EFC28_FEBD8(u8 arg0) {
-	s16 idx;
-	AlienInstance *alien;
-
-	idx = func_8007956C_8851C(0x12);
-	alien = &alienInstances[idx];
-	alien->positionX = D_80052B34->positionX;
-	alien->positionZ = D_80052B34->positionZ + 0x50;
-	if (arg0 == 0) {
-		alienTypes[arg0].unk0 = (s32)&D_5040770;
-		alien->unk24 = 0x10;
-	}
-}

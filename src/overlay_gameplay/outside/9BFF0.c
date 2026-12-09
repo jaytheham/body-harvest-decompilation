@@ -210,31 +210,6 @@ Unk8014DD50 D_8013CB4C_14BAFC[] = {
 // First word of a record that continues in D_8013CB70_14BB20 (A40B0.c)
 u32 D_8013CB6C_14BB1C = 0x00000034;
 
-// AI - Busy-state handler for parent-child flag handshake
-void func_8008D040_9BFF0(u8 arg0)
-{
-	u8 new_var;
-	s32 parentUnk20;
-	AlienInstance *parent;
-	AlienInstance *inst;
-	arg0 = arg0;
-	inst = &alienInstances[arg0];
-	new_var = inst->parentIndex;
-	parent = &alienInstances[new_var];
-	parentUnk20 = parent->flags;
-	if ((parentUnk20 & 0x1000) && (inst->flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)))
-	{
-		parent->flags = parentUnk20 & (~ALIEN_FLAG_UNKD);
-		do
-		{
-		} while (0);
-		do
-		{
-			osSyncPrintf("%s says I'm busy\n", *((s32 *)(&alienTypes[inst->typeIndex].name)), parent, parentUnk20);
-		} while (0);
-	}
-}
-
 // Free Adam from HCU if stick is wiggled
 s32 func_8008D0E0_9C090(u8 arg0)
 {
@@ -704,29 +679,6 @@ s32 func_8008E30C_9D2BC(u8 arg0, s32 arg1)
 	return 0;
 }
 
-// AI - Check own UNKP flag for player targeting
-s32 func_8008E3E8_9D398(u8 arg0)
-{
-	AlienInstance *inst = &alienInstances[arg0];
-	s32 unk20 = inst->flags;
-	if (unk20 & ALIEN_FLAG_HIT_FLASH)
-	{
-		inst->flags = unk20 | (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
-		inst->waitCounter = 0xC8;
-		return 1;
-	}
-	if (inst->waitCounter != 0)
-	{
-		inst->waitCounter -= 1;
-		if (inst->waitCounter <= 0)
-		{
-			inst->flags &= ~ALIEN_FLAG_PLAYER;
-		}
-		return 1;
-	}
-	return 0;
-}
-
 // AI - Detach from non-harvester parent and re-target
 s32 func_8008E478_9D428(u8 arg0)
 {
@@ -962,33 +914,6 @@ void func_8008EF1C_9DECC(u8 arg0)
 {
 	s8 tmp = D_8014DD50[alienInstances[arg0].unkC].unkC;
 	func_8008EE5C_9DE0C(arg0, tmp, D_8014DD50[tmp].unkD);
-}
-
-// AI - Create chain of 4 decals on path nodes
-void func_8008EF7C_9DF2C(u8 arg0)
-{
-	s16 sp2E;
-	s16 sp2C;
-	s16 sp2A;
-	s16 sp28;
-
-	sp2E = D_8014DD50[alienInstances[arg0].unkC].unkC;
-	sp2C = D_8014DD50[sp2E].unkD;
-	sp2A = D_8014DD50[sp2C].unkD;
-	sp28 = D_8014DD50[sp2A].unkD;
-	func_80081E5C_90E0C(sp2E);
-	func_80081E5C_90E0C(sp2C);
-	func_80081E5C_90E0C(sp2A);
-	func_80081E5C_90E0C(sp28);
-	if (D_8014DD50[sp2E].unkE == 0)
-	{
-		func_80081C84_90C34((u8)sp2E, &D_8013C658_14B608[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34((u8)sp2C, &D_8013C678_14B628[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34((u8)sp2A, &D_8013C698_14B648[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34((u8)sp28, &D_8013C6B8_14B668[alienInstances[arg0].unk4B]);
-		alienInstances[arg0].unk4B++;
-		alienInstances[arg0].unk4B &= 1;
-	}
 }
 
 // Scout (flying mosquito bug type 0x03, also 0x0D and 0x22 in Siberia) movement/state machine
@@ -1299,57 +1224,6 @@ void func_8008F9E4_9E994(u8 arg0)
 	tmpB = func_8008E524_9D4D4(arg0, sp24, 2);
 	func_8008E978_9D928(arg0, tmpB);
 	func_8008EF1C_9DECC(arg0);
-}
-
-// AI - Spawn a new alien instance from pool
-u8 func_8008FC78_9EC28(u8 arg0)
-{
-	u8 result = func_8007956C_8851C(0x20) & 0xFF;
-	if (result != 0xFF)
-	{
-		AlienInstance *newInst = &alienInstances[result];
-		AlienInstance *srcInst = &alienInstances[arg0];
-		newInst->speed = 0xE0;
-		newInst->positionX = srcInst->positionX;
-		newInst->positionZ = srcInst->positionZ;
-		if (currentLevel < LEVEL_AMERICA)
-		{
-			newInst->unk26 = 1;
-		}
-	}
-	return result;
-}
-
-// AI - Spawn two aliens in opposite directions
-void func_8008FD0C_9ECBC(u8 arg0)
-{
-	u8 sp1F;
-	u8 temp_v0;
-	AlienInstance *v1;
-
-	sp1F = func_8008FC78_9EC28(arg0);
-	temp_v0 = func_8008FC78_9EC28(arg0);
-
-	if (sp1F != 0xFF)
-	{
-		v1 = &alienInstances[sp1F];
-		v1->speed = 0x380;
-		v1->unk26 = alienInstances[arg0].unk26 + 1;
-		v1->flags |= ALIEN_FLAG_FALL;
-		v1->velocityY = 0x320;
-		v1->unk6 = alienInstances[arg0].unk6;
-		v1->direction = alienInstances[arg0].unk6 + 0x4000;
-	}
-	if (temp_v0 != 0xFF)
-	{
-		v1 = &alienInstances[temp_v0];
-		v1->speed = 0x380;
-		v1->unk26 = alienInstances[arg0].unk26 + 1;
-		v1->flags |= ALIEN_FLAG_FALL;
-		v1->velocityY = 0x320;
-		v1->unk6 = alienInstances[arg0].unk6;
-		v1->direction = alienInstances[arg0].unk6 - 0x4000;
-	}
 }
 
 // AI - Spawn projectile/child alien
@@ -2671,50 +2545,6 @@ void func_80092EF4_A1EA4(u8 arg0)
 	}
 }
 
-// AI - Support alien update
-void func_80093164_A2114(u8 arg0)
-{
-	func_8008076C_8F71C(arg0);
-	if (((func_8008E478_9D428(arg0) == 0) && (func_8008E30C_9D2BC(arg0, 0x80000000) == 0)) && (func_8008E3E8_9D398(arg0) == 0))
-	{
-		func_8009170C_A06BC(arg0);
-		DroneHunterStopTargetingBuilding(arg0);
-		if (!(D_80052A8C & 0x3F))
-		{
-			s16 targetIdx = func_80082394_91344(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, 3);
-			if ((targetIdx < 0xFF) && (!(alienInstances[targetIdx].flags & ALIEN_FLAG_UNKF)))
-			{
-				func_800E52E8_F4298(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienInstances[targetIdx].positionX, alienInstances[targetIdx].positionY, alienInstances[targetIdx].positionZ, 0);
-				alienInstances[targetIdx].flags |= ALIEN_FLAG_UNKD | ALIEN_FLAG_UNKF;
-				alienInstances[targetIdx].speed = 0;
-				alienInstances[targetIdx].unk2C = 0xC8;
-			}
-		}
-	}
-}
-
-// AI - Support + patrol hybrid update
-void func_800932A8_A2258(u8 arg0)
-{
-	func_8008EDFC_9DDAC(arg0);
-	func_8008EF1C_9DECC(arg0);
-	func_80093164_A2114(arg0);
-	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
-	{
-		if (func_80084FE8_93F98(arg0, 0x1000) != 0)
-		{
-			if (func_80087188_96138(arg0, 0, 0x10) != 0)
-			{
-				alienInstances[arg0].unk1E = 0x32;
-			}
-		}
-	}
-	if (alienInstances[arg0].unk1E != 0)
-	{
-		alienInstances[arg0].unk1E = alienInstances[arg0].unk1E - 1;
-	}
-}
-
 // "Drone" (ant) behavior/updates unk4C - reused in Greece, Java, Siberia
 void func_8009335C_A230C(u8 arg0)
 {
@@ -2830,58 +2660,6 @@ void func_80093438_A23E8(u8 arg0)
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKG;
 		}
 	}
-
-	if (alienInstances[arg0].unk1E != 0)
-	{
-		alienInstances[arg0].unk1E--;
-	}
-}
-
-// AI - Turret/sentry AI
-void func_8009377C_A272C(u8 arg0)
-{
-	s16 dx;
-	s16 nextNode;
-	s16 dist;
-	s16 dz;
-	s32 abs_dx;
-	s32 abs_dz;
-	s8 temp_a1;
-
-	temp_a1 = D_8014DD50[alienInstances[arg0].unkC].unkC;
-	nextNode = D_8014DD50[temp_a1].unkD;
-	func_80086230_951E0(arg0, temp_a1, 0x4000);
-	func_800877E8_96798(arg0, 0x12C, 0x190);
-
-	dx = alienInstances[arg0].positionX - alienInstances[arg0].targetX;
-	dz = alienInstances[arg0].positionZ - alienInstances[arg0].targetZ;
-	abs_dx = -dx < dx ? dx : -dx;
-	abs_dz = -dz < dz ? dz : -dz;
-	dist = (abs_dz < abs_dx
-				? -dx < dx
-					? dx
-					: -dx
-				: -dz < dz
-					? dz
-					: -dz);
-
-	if (alienInstances[arg0].unk4E != 0)
-	{
-		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (dist < 0x3E8) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
-		{
-			if (func_800871CC_9617C(arg0, 0, 0x28) != 0)
-			{
-				alienInstances[arg0].unk4B = 0;
-				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
-				if (1)
-				{
-				}
-				alienInstances[arg0].unk1E = 0x14;
-			}
-		}
-	}
-
-	func_800A3D00_B2CB0(arg0, nextNode, 2, &D_8013CA24_14B9D4);
 
 	if (alienInstances[arg0].unk1E != 0)
 	{
@@ -3252,117 +3030,6 @@ void func_800946A4_A3654(u8 arg0)
 	func_8008735C_9630C(arg0);
 }
 
-// AI - Fall/jump state control
-s32 func_800946CC_A367C(u8 arg0, s32 arg1, s32 arg2)
-{
-	s32 result;
-
-	result = 0;
-	alienInstances[arg0].unkA = func_8009395C_A290C(arg0, alienInstances[arg0].unk6);
-	alienInstances[arg0].unk8 = func_8009395C_A290C(arg0, (s16)(alienInstances[arg0].unk6 + 0x4000));
-	if (alienInstances[arg0].flags & ALIEN_FLAG_FALL)
-	{
-		alienInstances[arg0].unk6 = alienInstances[arg0].direction;
-		if (waterLevel < alienInstances[arg0].positionY)
-		{
-			alienInstances[arg0].velocityY += 0x30;
-		}
-		if (alienInstances[arg0].collisionFlags & 4)
-		{
-			alienInstances[arg0].speed = 0;
-		}
-	}
-	else
-	{
-		alienInstances[arg0].speed = 0;
-		if (alienInstances[arg0].unk2C != 0)
-		{
-			alienInstances[arg0].unk2C--;
-		}
-		else
-		{
-			alienInstances[arg0].flags |= ALIEN_FLAG_UNKD | ALIEN_FLAG_FALL;
-			alienInstances[arg0].animCounter = 0;
-			alienInstances[arg0].velocityY = (s16)arg2;
-			alienInstances[arg0].unk2C = (s16)arg1;
-			result = 1;
-		}
-		if (alienInstances[arg0].collisionFlags & 1)
-		{
-			alienInstances[arg0].collisionCounter++;
-		}
-	}
-	return result;
-}
-
-// AI - Vehicle collision check
-void func_80094808_A37B8(u8 arg0)
-{
-	s32 sp24;
-	AlienInstance *alien;
-
-	alien = &alienInstances[arg0];
-	if ((alien->flags & ALIEN_FLAG_UNKE) && (alien->unk2C >= 0xF))
-	{
-		func_80088760_97710(alien);
-	}
-	if (alien->unk2C == 0xE)
-	{
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].unkC - alienTypes[alien->typeIndex].unkC;
-		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C))
-		{
-			alien->flags |= ALIEN_FLAG_UNKE;
-		}
-	}
-}
-
-// AI - Fall/vehicle eject handling
-void func_8009490C_A38BC(u8 arg0)
-{
-	s16 sp3C[2];
-	AlienInstance *alien;
-	s32 sp34;
-	s16 tempc;
-
-	alien = &alienInstances[arg0];
-	if (alien->unk48 != 0)
-	{
-		alien->positionY = alien->unk48;
-		alien->unk48 = 0;
-	}
-	sp34 = func_800946CC_A367C(arg0, 0x14, 0x180);
-	if (alien->collisionFlags & 8)
-	{
-		func_80088760_97710(alien);
-	}
-	if (alien->flags & ALIEN_FLAG_FALL)
-	{
-		if (sp34 != 0 && !(alien->collisionFlags & 1))
-		{
-			alien->speed = alienTypes[alien->typeIndex].defaultSpeed;
-		}
-		func_800808F0_8F8A0(arg0, &alien->direction);
-		if (alien->flags & ALIEN_FLAG_UNKD)
-		{
-			tempc = D_8014DD50[alien->unkC].unkC;
-			sp3C[0] = tempc;
-			sp3C[1] = D_8014DD50[tempc].unkD;
-			if (func_80081F18_90EC8(arg0, 2, 2, sp3C, &D_8013CB40_14BAF0) == 2)
-			{
-				alien->flags &= ~ALIEN_FLAG_UNKD;
-			}
-		}
-	}
-	else
-	{
-		func_80094808_A37B8(arg0);
-	}
-	if ((alien->flags & ALIEN_FLAG_UNKE) && (D_80052A8C & 1))
-	{
-		alien->flags |= ALIEN_FLAG_HIT_FLASH;
-	}
-}
-
 // State machine/invincibility flag for Shield Generator levels 1-4
 // Shield Generator instance's unk26 tracks number of remaining turrets; unk20 contains invincibility flag
 void func_80094AA0_A3A50(u8 arg0, s32 arg1)
@@ -3433,110 +3100,6 @@ void func_80094BE0_A3B90(u8 arg0)
 	{
 		alienInstances[arg0].unk1E--;
 	}
-}
-
-// AI - Boss/mech animation sync
-void func_80094DE0_A3D90(u8 arg0)
-{
-	s16 sp5E;
-	s16 sp5C;
-	s16 sp5A;
-	s16 sp58;
-	s16 sp56;
-	s16 sp50[3];
-	s32 sp44[3];
-	s32 sp40;
-	 s16 sp3E;
-	s16 sp38[2];
-	s16 sp36;
-	s16 sp34;
-	sp3E = alienInstances[arg0].typeIndex;
-	sp5E = alienInstances[arg0].unkC;
-	sp5C = D_8014DD50[sp5E].unkC;
-	sp58 = D_8014DD50[sp5C].unkC;
-	sp5A = D_8014DD50[sp58].unkD;
-	sp56 = D_8014DD50[sp5A].unkD;
-	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
-	D_8014DD50[sp5E].unk6Unsigned = alienInstances[arg0].unk6;
-	D_8014DD50[sp5C].unk6 = -D_8014DD50[sp5E].unk6Unsigned;
-	func_80086164_95114(arg0, sp5C);
-	sp50[0] = 0x3C;
-	sp50[1] = -8;
-	sp50[2] = 0x70;
-	func_800A931C_B82CC(sp5C, sp50, sp44);
-	sp50[0] = sp44[0];
-	sp50[1] = sp44[1];
-	sp50[2] = sp44[2];
-	func_800A931C_B82CC(sp5E, sp50, sp44);
-	alienTypes[sp3E].unk20 = sp44[0];
-	alienTypes[sp3E].unk22 = sp44[1];
-	alienTypes[sp3E].unk24 = sp44[2];
-	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
-	if (currentLevel == LEVEL_GREECE)
-	{
-		sp34 = 0x3C;
-	}
-	else
-	{
-		sp34 = 0x1E;
-	}
-	if (func_80084FE8_93F98(arg0, 0x1000) != 0 && sp40 < 0x7D0)
-	{
-		alienInstances[arg0].unk26++;
-		if ((sp34 + 0x28) < alienInstances[arg0].unk26)
-		{
-			alienInstances[arg0].unk1E = 0x28;
-			alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKE;
-			alienInstances[arg0].unk26 = 0;
-		}
-		if (func_80087188_96138(arg0, 0, 0x28) != 0)
-		{
-			alienInstances[arg0].animCounter = 0;
-			alienInstances[arg0].flags |= (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKE);
-			alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
-			alienInstances[arg0].unk1E = 6;
-		}
-	}
-	else
-	{
-		if (alienInstances[arg0].unk1E < 0x28)
-		{
-			alienInstances[arg0].unk1E = 0x28;
-		}
-		alienInstances[arg0].unk26 = 0x28;
-	}
-	if (alienInstances[arg0].flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKD))
-	{
-		if (alienInstances[arg0].flags & ALIEN_FLAG_Z)
-		{
-			sp38[0] = sp58;
-		}
-		else
-		{
-			sp38[0] = sp5A;
-		}
-		sp38[1] = sp56;
-		if (func_80081F18_90EC8(arg0, 2, 2, sp38, &D_8013CB8C_14BB3C) == 2)
-		{
-			alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKG;
-		}
-	}
-	if (alienInstances[arg0].unk1E != 0)
-	{
-		alienInstances[arg0].unk1E--;
-	}
-}
-
-// AI - Standard update wrapper
-void func_800950A8_A4058(u8 arg0)
-{
-	func_8008E0D8_9D088(arg0);
-}
-
-// AI - Interaction update wrapper
-void func_800950D0_A4080(u8 arg0)
-{
-	func_8008E16C_9D11C(arg0);
 }
 
 #pragma weak func_80092A50_A1A00_WordArgs = func_80092A50_A1A00

@@ -1,7 +1,6 @@
 #ifndef OVERLAY_GAMEPLAY_FRONTEND_4DC90_H
 #define OVERLAY_GAMEPLAY_FRONTEND_4DC90_H
 
-void SetFrontendLighting(u8 arg0);
 void func_8007D7E0_4DC90();
 s32 func_8007D91C_4DDCC(u8 arg0);
 void func_8007EA0C_4EEBC(s32* arg0);
