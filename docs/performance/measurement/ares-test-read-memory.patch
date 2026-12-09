@@ -1,0 +1,47 @@
+--- a/test-runner/js-host.cpp	2026-11-26 04:43:20.474478800 +0000
++++ b/test-runner/js-host.cpp	2026-12-09 09:26:09.189667160 +0000
+@@ -408,6 +408,21 @@
+   return JS_NewString(c, string{hash.digest()}.downcase());
+ }
+ 
++auto js_readMem(JSContext* c, int argc, JSValueConst* argv, int size) -> JSValue {
++  if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
++  int64_t addr = 0;
++  if(argc < 1 || JS_ToInt64(c, &addr, argv[0]) < 0) return throwError(c, "read(addr) requires an address");
++  u64 vaddr = (u64)(s64)(s32)(u32)addr;
++  u64 v = 0;
++  if(size == 1) v = ares::Nintendo64::cpu.readDebug<ares::Nintendo64::Byte>(vaddr);
++  if(size == 2) v = ares::Nintendo64::cpu.readDebug<ares::Nintendo64::Half>(vaddr);
++  if(size == 4) v = ares::Nintendo64::cpu.readDebug<ares::Nintendo64::Word>(vaddr);
++  return JS_NewFloat64(c, (double)(u32)v);
++}
++auto js_read8(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue { return js_readMem(c, argc, argv, 1); }
++auto js_read16(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue { return js_readMem(c, argc, argv, 2); }
++auto js_read32(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue { return js_readMem(c, argc, argv, 4); }
++
+ auto js_cpuCacheStats(JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue {
+   if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
+   auto& p = ares::Nintendo64::cpu.profile;
+@@ -1318,6 +1333,9 @@
+   setFn(g_ctx, ares, "cpuTraceStart", js_cpuTraceStart, 2);
+   setFn(g_ctx, ares, "cpuTraceStop", js_cpuTraceStop, 0);
+   setFn(g_ctx, ares, "cpuCacheStats", js_cpuCacheStats, 0);
++  setFn(g_ctx, ares, "read8", js_read8, 1);
++  setFn(g_ctx, ares, "read16", js_read16, 1);
++  setFn(g_ctx, ares, "read32", js_read32, 1);
+   setFn(g_ctx, ares, "writeFile", js_writeFile, 2);
+   setFn(g_ctx, ares, "fileSha256", js_fileSha256, 1);
+   setFn(g_ctx, ares, "controller", js_controller, 1);
+--- a/ares/n64/angrylion/angrylion.cpp	2026-11-26 04:43:20.109609200 +0000
++++ b/ares/n64/angrylion/angrylion.cpp	2026-12-09 09:42:19.172722407 +0000
+@@ -94,8 +94,8 @@
+   //multithreaded rendering: workers partition the framebuffer by scanline, so this is
+   //the same configuration real angrylion frontends ship. num_workers = 0 auto-selects
+   //based on core count. n64video_process_list still blocks until the frame is rendered.
+-  config.parallel    = true;
+-  config.num_workers = 0;
++  config.parallel    = !getenv("ARES_AL_SERIAL");
++  config.num_workers = getenv("ARES_AL_WORKERS") ? atoi(getenv("ARES_AL_WORKERS")) : 0;
+   config.busyloop    = false;
+   config.dp.compat   = DP_COMPAT_HIGH;
+ 
