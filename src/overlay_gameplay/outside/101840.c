@@ -707,7 +707,7 @@ s32 func_800F384C_1027FC(UnkF9230Arg0 *arg0, s16 arg1, volatile s16 arg2, s16 ar
 
 	if (arg1 < sp36_s32) {
 		sp36 = (s16)sp36_s32;
-		sp36_s32 = (s16)(func_800B84D0_C7480(arg2, arg3) >> 8);
+		sp36_s32 = (s16)(GetTerrainHeightFixed(arg2, arg3) >> 8);
 	}
 
 	return sp36_s32;
@@ -912,7 +912,7 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 		distSq = D_801449E8_153998[0];
 	}
 	angleOffset = (((f32)((s16)(0x4000 - func_80003680_4280(distSq)))) * D_801449F0_1539A0.value) / 32768.0;
-	dx = ((((((f32)func_80003824_4424(dx, dz))) * D_801449F8_1539A8.value) / 32768.0));
+	dx = ((((((f32)Atan2s(dx, dz))) * D_801449F8_1539A8.value) / 32768.0));
 	angle[1] = dx;
 	*arg5 = (cosf(((((f32)(s16)dx) + angleOffset) * 3.14) / 180.0) * baseX) + arg1;
 	*arg6 = (sinf(((((f32)angle[1]) + angleOffset) * 3.14) / 180.0) * baseX) + arg2;
@@ -1052,7 +1052,7 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 		currZ = entry->unkC;
 		rootY = entry->unk2;
 
-		yawDeg = (s16)(((f64)(f32)func_80003824_4424((f32)(currX - footX), (f32)(currZ - footZ)) * 180.0) / 32768.0);
+		yawDeg = (s16)(((f64)(f32)Atan2s((f32)(currX - footX), (f32)(currZ - footZ)) * 180.0) / 32768.0);
 
 		distA = (s16)sqrtf((f32)(((currX - posX) * (currX - posX)) + ((currZ - posZ) * (currZ - posZ))));
 		distB = (s16)sqrtf((f32)(((footX - posX) * (footX - posX)) + ((footZ - posZ) * (footZ - posZ))));
@@ -1257,7 +1257,7 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   {
     radius *= 2;
   }
-  angleA = func_80003824_4424(arg0[2] - arg2[2], arg0[0] - arg2[0]);
+  angleA = Atan2s(arg0[2] - arg2[2], arg0[0] - arg2[0]);
   sinA = ((f32) sins(angleA + 0x4000)) / 32768.0;
   cosA = ((f32) coss(angleA + 0x4000)) / 32768.0;
   sinB = ((f32) sins(angleA)) / 32768.0;
@@ -1537,7 +1537,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	direction.vector.y = joint[1] - start[1];
 	direction.vector.z = joint[2] - start[2];
 	func_800F54AC_10445C(&direction.vector, &direction.vector);
-	phase = func_80003824_4424(start[2] - end[2], start[0] - end[0]);
+	phase = Atan2s(start[2] - end[2], start[0] - end[0]);
 	sinAngle = (f32)sins(phase + 0x4000) / 32768.0;
 	rawCosine = coss(phase + 0x4000);
 	gDPPipeSync(displayListCursor++);
@@ -1904,7 +1904,7 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   direction.vector.y = ((s32 *)arg1)[1] - arg0[1];
   direction.vector.z = ((s32 *)arg1)[2] - arg0[2];
   func_800F54AC_10445C(&direction.vector, &direction.vector);
-  trigResult = func_80003824_4424(arg0[2] - arg2[2], arg0[0] - arg2[0]);
+  trigResult = Atan2s(arg0[2] - arg2[2], arg0[0] - arg2[0]);
   angle = trigResult;
   phase = trigResult + 0x4000;
   sinAngle = (f32) sins(phase) / 32768.0;
@@ -2387,7 +2387,7 @@ void func_800F9118_1080C8(s32 arg0) {
 					(u16)D_801601F0[walker->limbs[0].unk23].unk6, (s16)D_80052B2C->unk0,
 					(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				if (func_800E95BC_F856C(walker->limbs[0].words[4],
-						func_800B84D0_C7480(walker->limbs[0].unk12, walker->limbs[0].unk16) >> 8,
+						GetTerrainHeightFixed(walker->limbs[0].unk12, walker->limbs[0].unk16) >> 8,
 						walker->limbs[0].words[5]) == 0) {
 					
 					for (setup.index = 0; setup.index < count; setup.index++) {
@@ -2408,7 +2408,7 @@ void func_800F9118_1080C8(s32 arg0) {
 								sinOffset = (s16)(s32)((((f64)(f32)sins(terrain.value)) / 32768.0) * (f64)radius);
 								oldX = limb->unkA;
 								oldZ = limb->unkC;
-								centerX = func_800B84D0_C7480(oldX, oldZ) >> 8;
+								centerX = GetTerrainHeightFixed(oldX, oldZ) >> 8;
 								terrain.value = 3;
 								
 

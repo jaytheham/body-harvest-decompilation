@@ -10,7 +10,7 @@ s32 diffX;
 s32 diffZ;
 
 /* Compute targetAngle, then the player coordinate differences. */
-playerAngle = func_80003824_4424(diffX, diffZ);
+playerAngle = Atan2s(diffX, diffZ);
 if (BH_ABS(targetAngle - playerAngle) < 0x4000)
 {
     targetAngle += 0x8000;

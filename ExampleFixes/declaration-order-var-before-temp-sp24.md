@@ -19,6 +19,6 @@ s32 var_v1;   // first → sp+0x24 ✓
 s32 temp_a3;  // second → sp+0x1C ✓
 ```
 
-This was observed in `func_80115824_1247D4` (F9230.c). The frame is 0x28, ra is at sp+0x14, and the two locals end up 8 bytes apart (not 4 bytes) because of this allocation pattern. Reversing the declaration order fixes a score-8 diff where the only differences were `sw/lw v1, 0x20(sp)` vs `sw/lw v1, 0x24(sp)`.
+This was observed in `HasVehicleCornerGroundRisen` (F9230.c). The frame is 0x28, ra is at sp+0x14, and the two locals end up 8 bytes apart (not 4 bytes) because of this allocation pattern. Reversing the declaration order fixes a score-8 diff where the only differences were `sw/lw v1, 0x20(sp)` vs `sw/lw v1, 0x24(sp)`.
 
 **Key rule**: In IDO -O2, for the specific case where there are exactly 2 s32 locals that both need stack slots in a 0x28 frame, the FIRST declared variable gets the HIGHER stack address (closer to sp+0x24), the SECOND gets the LOWER address (near sp+0x1C). Declare the variable you want at sp+0x24 FIRST.

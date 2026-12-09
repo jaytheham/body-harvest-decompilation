@@ -7338,7 +7338,7 @@ void func_80073A50_15BB10(void) {
 
 	dx = (s32)(D_8008DDF4_175EB4 - D_800E659C);
 	dz = (s32)(D_8008DDFC_175EBC - D_800E65A4);
-	angle = func_80003824_4424((f32)(s16)(s32)sqrtf((f32)((dx * dx) + (dz * dz))), D_8008DDF8_175EB8 - D_800E65A0);
+	angle = Atan2s((f32)(s16)(s32)sqrtf((f32)((dx * dx) + (dz * dz))), D_8008DDF8_175EB8 - D_800E65A0);
 
 	baseY.value = 0x32;
 	if ((currentLevel == LEVEL_GREECE) || (currentLevel == LEVEL_AMERICA)) {
@@ -10643,7 +10643,7 @@ s32 func_8007C2D0_164390(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 a
 		arg5 = temp_v0;
 	}
 
-	temp_v0_2 = func_80003824_4424((f32) (arg0 - arg2), (f32) (arg1 - arg3));
+	temp_v0_2 = Atan2s((f32) (arg0 - arg2), (f32) (arg1 - arg3));
 	temp_v1_2 = arg5 / 2;
 	temp_a0 = (temp_v1_2 + arg4) & 0xFFFF;
 	temp_a1 = (arg4 - temp_v1_2) & 0xFFFF;
@@ -10695,7 +10695,7 @@ s32 func_8007C428_1644E8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 a
 	radius = sqrtf((f32)((xProj * xProj) + (yProj * yProj)));
 
 	if (yProj != 0) {}
-	baseAngle = func_80003824_4424((f32)yProj, (f32)xProj);
+	baseAngle = Atan2s((f32)yProj, (f32)xProj);
 	angle = (arg8 / 2) + baseAngle;
 	xLimit = ((f32)coss(angle) / 32768.0) * radius;
 	yProj = ((f32)sins(angle) / 32768.0) * radius;

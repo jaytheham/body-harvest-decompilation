@@ -1123,7 +1123,7 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 		movementWord = D_8009E8E0_1869A0[((Unk80157600 *)D_800E6F00)->unk40C].unk0;
 		if (!(movementWord & 0x40) && ((D_800E6A68 & 0x200) != 0x200))
 		{
-			arg0->unk22 = 0;
+			arg0->yawVelocity = 0;
 			stickX = (s16)((f64)arg1->stick_x / 5.0);
 			stickY = (s16)(-((f64)arg1->stick_y / 5.0));
 			stickInput = sqrtf((f32)((stickX * stickX) + (stickY * stickY)));
@@ -1147,12 +1147,12 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 			{
 				D_800A08F8_1889B8 = 0.0f;
 			}
-			stickInput = (f32)((arg0->unk6 - D_800E6A74) + 0x4000);
+			stickInput = (f32)((arg0->facing - D_800E6A74) + 0x4000);
 			trig = cosf(PLAYER_ANGLE_TO_RADIANS(stickInput));
 			rotatedStickX = (f32)arg1->stick_x * trig - sinf(PLAYER_ANGLE_TO_RADIANS(stickInput)) * (f32)arg1->stick_y;
 			trig = sinf(PLAYER_ANGLE_TO_RADIANS(stickInput));
 			movementWord = (cosf(PLAYER_ANGLE_TO_RADIANS(stickInput)) * (f32)arg1->stick_y) + ((f32)arg1->stick_x * trig);
-			D_800E6A64 = func_80003824_4424((f32)-rotatedStickX, (f32)(movementWord ^ 0));
+			D_800E6A64 = Atan2s((f32)-rotatedStickX, (f32)(movementWord ^ 0));
 			heading = &D_800E6A64;
 			if (D_800A08F8_1889B8 > 0.0f)
 			{
@@ -1296,7 +1296,7 @@ void func_8007D548_165608(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	D_800E6A2C = arg4;
 	xDiff = D_800E6A78.realXPosition - (f32) D_800E6A20;
 	zDiff = D_800E6A78.realZPosition - (f32) D_800E6A24;
-	D_800E6A30 = (func_80003824_4424(xDiff, zDiff) + 0x8000) & 0xFFFF;
+	D_800E6A30 = (Atan2s(xDiff, zDiff) + 0x8000) & 0xFFFF;
 	D_800E6A68 |= 0x80;
 }
 
@@ -1662,7 +1662,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		func_8007D52C_1655EC();
 		dx = (D_800E6A78.realXPosition - 96.0f) - func_800703D0_158490();
 		dz = D_800E6A78.realZPosition;
-		targetYaw = (func_80003824_4424(dx, dz) + 0x8000) & 0xFFFF;
+		targetYaw = (Atan2s(dx, dz) + 0x8000) & 0xFFFF;
 
 		if ((arg0->direction & 0xFFFF) != (targetYaw & 0xFFFF)) {
 			if ((D_800E730C != 0x11) && (D_800E730C != 0xB) && (D_800E730C != 0xA)) {

@@ -132,7 +132,7 @@ void func_802D4E34_1EDB44(s16 arg0) {
 void func_802D4E6C_1EDB7C(void) {
 	s16 var_v1;
 
-	func_800FB468_10A418(&vehicleInstances[8], 675.0f); // Gryphon plane on aircraft carrier spawns at height 675 - is later moved higher so it falls cleanly onto roof/not clipped into building
+	SetVehiclePositionY(&vehicleInstances[8], 675.0f); // Gryphon plane on aircraft carrier spawns at height 675 - is later moved higher so it falls cleanly onto roof/not clipped into building
 	vehicleInstances[8].flags = (u16) (vehicleInstances[8].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	if (func_8000726C_7E6C((u64) 0x1E) != 0) {
 		func_800E2720_F16D0(0);
@@ -239,7 +239,7 @@ s32 func_802D51F8_1EDF08(void) {
 	switch (D_80157F8C) {
 	case 0:
 		if (D_80157F8E >= 0x10) {
-			vehicleInstances[58].unk6 += 0x28A;
+			vehicleInstances[58].facing += 0x28A;
 		}
 		if (D_80157F8E++ >= 0x29) {
 			D_80157F8E = 0;
@@ -712,17 +712,17 @@ void EndJavaEvacuation(void) {
 // AI - Level 2 placement: func_802D4DB0_1EDAC0 and func_800DF038_EDFE8 at fixed coords, then schedules func_800072CC_7ECC(0x15).
 void func_802D5BF8_1EE908(void) {
 	if (currentLevel == LEVEL_JAVA) {
-		func_802D4DB0_1EDAC0(0x2CB7, (s16) (func_800B84D0_C7480(0x2CB7, -0x42FA) >> 8), -0x42FA, 0x8C);
-		func_802D4DB0_1EDAC0(0x25C3, (s16) (func_800B84D0_C7480(0x25C3, -0x40E6) >> 8), -0x40E6, 0x64);
-		func_802D4DB0_1EDAC0(0x2751, (s16) (func_800B84D0_C7480(0x2751, -0x4D1F) >> 8), -0x4D1F, 0xAA);
-		func_802D4DB0_1EDAC0(0x2779, (s16) (func_800B84D0_C7480(0x2779, -0x307D) >> 8), -0x307D, 0x5A);
-		func_802D4DB0_1EDAC0(0x2EAA, (s16) (func_800B84D0_C7480(0x2EA7, -0x4E6E) >> 8), -0x4E6E, 0x64);
+		func_802D4DB0_1EDAC0(0x2CB7, (s16) (GetTerrainHeightFixed(0x2CB7, -0x42FA) >> 8), -0x42FA, 0x8C);
+		func_802D4DB0_1EDAC0(0x25C3, (s16) (GetTerrainHeightFixed(0x25C3, -0x40E6) >> 8), -0x40E6, 0x64);
+		func_802D4DB0_1EDAC0(0x2751, (s16) (GetTerrainHeightFixed(0x2751, -0x4D1F) >> 8), -0x4D1F, 0xAA);
+		func_802D4DB0_1EDAC0(0x2779, (s16) (GetTerrainHeightFixed(0x2779, -0x307D) >> 8), -0x307D, 0x5A);
+		func_802D4DB0_1EDAC0(0x2EAA, (s16) (GetTerrainHeightFixed(0x2EA7, -0x4E6E) >> 8), -0x4E6E, 0x64);
 	}
 	func_80135D08_144CB8(1.0f, 1, 0x3C, 1);
-	func_800DF038_EDFE8(0x2CB7, (s16) ((func_800B84D0_C7480(0x2CB7, -0x42FA) >> 8) + 0x32), -0x42FA, 0x1F4, 0, 0);
-	func_800DF038_EDFE8(0x2751, (s16) ((func_800B84D0_C7480(0x2751, -0x4D1F) >> 8) + 0x32), -0x4D1F, 0x1F4, 0, 0);
-	func_800DF038_EDFE8(0x25C3, (s16) ((func_800B84D0_C7480(0x25C3, -0x40E6) >> 8) + 0x1E), -0x40E6, 0x12C, 0, 0);
-	func_800DF038_EDFE8(0x2EAA, (s16) ((func_800B84D0_C7480(0x2EA7, -0x4E6E) >> 8) + 0x1E), -0x4E6E, 0x12C, 0, 0);
+	func_800DF038_EDFE8(0x2CB7, (s16) ((GetTerrainHeightFixed(0x2CB7, -0x42FA) >> 8) + 0x32), -0x42FA, 0x1F4, 0, 0);
+	func_800DF038_EDFE8(0x2751, (s16) ((GetTerrainHeightFixed(0x2751, -0x4D1F) >> 8) + 0x32), -0x4D1F, 0x1F4, 0, 0);
+	func_800DF038_EDFE8(0x25C3, (s16) ((GetTerrainHeightFixed(0x25C3, -0x40E6) >> 8) + 0x1E), -0x40E6, 0x12C, 0, 0);
+	func_800DF038_EDFE8(0x2EAA, (s16) ((GetTerrainHeightFixed(0x2EA7, -0x4E6E) >> 8) + 0x1E), -0x4E6E, 0x12C, 0, 0);
 	func_800072CC_7ECC((u64)0x15);
 }
 
@@ -734,7 +734,7 @@ void ReleaseJavaVehicle79FromPath(void) {
 	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }
 
-// AI - Maps arg0 tile coords to world space, samples the floor via func_800B84D0_C7480, then func_80124B5C_133B0C and func_800DF038_EDFE8.
+// AI - Maps arg0 tile coords to world space, samples the floor via GetTerrainHeightFixed, then func_80124B5C_133B0C and func_800DF038_EDFE8.
 void func_802D5DFC_1EEB0C(Unk8004773C *arg0) {
 	s32 sp24;
 	s32 sp30;
@@ -743,7 +743,7 @@ void func_802D5DFC_1EEB0C(Unk8004773C *arg0) {
 	sp28 = ((s16)arg0->unk1 << 8) + 0x80;
 	sp24 = ((s16)arg0->unk2 << 8) + 0x80;
 
-	sp30 = func_800B84D0_C7480((s16)sp28, (s16)sp24) >> 8;
+	sp30 = GetTerrainHeightFixed((s16)sp28, (s16)sp24) >> 8;
 
 	func_80124B5C_133B0C((s16)sp28, (s16)sp30, (s16)sp24, 1000, 150);
 	func_800DF038_EDFE8((s16)sp28, (s16)sp30, (s16)sp24, 200, 0, 0);
@@ -1105,7 +1105,7 @@ void func_802D6E70_1EFB80(void) {
 		if (currentShieldWallIndex == 2) {
 			do {
 				if (D_802E04F8_1F9208[var_v1_2].unk0 == -3) {
-					D_802E04F8_1F9208[var_v1_2].unk0 = func_802D4DB0_1EDAC0(D_802E04F8_1F9208[var_v1_2].unk2, (s16) (func_800B84D0_C7480(D_802E04F8_1F9208[var_v1_2].unk2, D_802E04F8_1F9208[var_v1_2].unk4) >> 8), D_802E04F8_1F9208[var_v1_2].unk4, D_802E04F8_1F9208[var_v1_2].unk6);
+					D_802E04F8_1F9208[var_v1_2].unk0 = func_802D4DB0_1EDAC0(D_802E04F8_1F9208[var_v1_2].unk2, (s16) (GetTerrainHeightFixed(D_802E04F8_1F9208[var_v1_2].unk2, D_802E04F8_1F9208[var_v1_2].unk4) >> 8), D_802E04F8_1F9208[var_v1_2].unk4, D_802E04F8_1F9208[var_v1_2].unk6);
 				}
 				var_v1_2 += 1;
 			} while (var_v1_2 < 0xE);
@@ -1158,7 +1158,7 @@ void func_802D6E70_1EFB80(void) {
 					sp68 = D_80052B34->positionX + (sp62 / 2);
 					sp64 = D_80052B34->positionZ + (randomZ / 2);
 
-					sp66 = func_800B84D0_C7480_4Args(sp68, sp64, sp6A, D_80052B34->positionX) >> 8;
+					sp66 = GetTerrainHeightFixed_4Args(sp68, sp64, sp6A, D_80052B34->positionX) >> 8;
 					CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 5);
 					func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 					CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
@@ -1175,7 +1175,7 @@ void func_802D6E70_1EFB80(void) {
 					sp68 = D_80052B34->positionX + (sp62 * 2);
 					sp64 = D_80052B34->positionZ + (randomZ * 2);
 
-					sp66 = func_800B84D0_C7480(sp68, sp64) >> 8;
+					sp66 = GetTerrainHeightFixed(sp68, sp64) >> 8;
 					CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 4);
 					CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
 					func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
@@ -1472,7 +1472,7 @@ s32 func_802D8578_1F1288(u8 arg0, s32 arg1, s32 arg2) {
 	alien->unkA = func_8009395C_A290C(arg0, alien->unk6);
 	alien->unk8 = func_8009395C_A290C(arg0, alien->unk6 + 0x4000);
 
-	if (((func_800B84D0_C7480(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
+	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
 		func_80088760_97710(alien);
 	}
 
@@ -2051,7 +2051,7 @@ void func_802D9CB8_1F29C8(u8 alienIdx) {
 	if ((alien->unk2C % 25 == 0) && (alien->unk2C >= 0x19)) {
 		posX = (s16)alien->positionX;
 		posZ = (s16)alien->positionZ;
-		tmp32 = func_800B84D0_C7480(posX, posZ) >> 8,
+		tmp32 = GetTerrainHeightFixed(posX, posZ) >> 8,
 		CreateColoredExplosionEffect(posX, (s16)tmp32, posZ, (u16)(alienTypes[alien->typeIndex].unkC * 0.75), 2);
 	}
 
@@ -2483,7 +2483,7 @@ void func_802DB468_1F4178(u8 arg0) {
 				alien->flags &= ~ALIEN_FLAG_UNKE;
 			}
 		} else {
-			func_800B84D0_C7480(alien->positionX, alien->positionZ);
+			GetTerrainHeightFixed(alien->positionX, alien->positionZ);
 			if ((sp6C < 0x190) && (alien->unk1E == 0)) {
 				alien->flags |= ALIEN_FLAG_UNKE;
 				alien->unk2C = 0x20;
@@ -2910,7 +2910,7 @@ void func_802DCE34_1F5B44(u8 arg0) {
 		s16 offset;
 		x = alienInstances[arg0].positionX;
 		z = alienInstances[arg0].positionZ;
-		result = func_800B84D0_C7480(x, z);
+		result = GetTerrainHeightFixed(x, z);
 		if ((alienTypes[typeIndex].bodyHeight + (result >> 8)) < alienInstances[arg0].positionY) {
 			alienInstances[arg0].velocityY += 24.0;
 			offset = (s16)(((f32)sins((D_80052A8C & 31) << 11) / 32768.0) * 512.0);
@@ -2918,7 +2918,7 @@ void func_802DCE34_1F5B44(u8 arg0) {
 			offset = (s16)(((f32)coss(((D_80052A8C + 12) & 31) << 11) / 32768.0) * 512.0);
 			alienInstances[arg0].unkA += offset;
 		} else {
-			result = func_800B84D0_C7480(x, z);
+			result = GetTerrainHeightFixed(x, z);
 			alienInstances[arg0].positionY = alienTypes[typeIndex].bodyHeight + (result >> 8);
 		}
 
@@ -3347,7 +3347,7 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 	parentAlien = &alienInstances[alienInstances[arg0].parentIndex];
 
 	if (!(parentAlien->flags & (ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKF)) && ((alienInstances[arg0].flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) != (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) && (alienInstances[arg0].unk1E == 0)) {
-		angle = func_80003824_4424(
+		angle = Atan2s(
 			(f32)(D_80052B34->positionX - alienInstances[arg0].positionX),
 			(f32)(D_80052B34->positionZ - alienInstances[arg0].positionZ)
 		);
@@ -3394,7 +3394,7 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 				dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 				func_80102DDC_111D8C(
 					D_80052B34,
-					func_80003824_4424(
+					Atan2s(
 						-dx,
 						-dz
 					),
@@ -3402,7 +3402,7 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 					(f32)(distanceScale * 0x32) / 2250000.0f
 				);
 
-				D_80052B34->unk22 = 0x3E8 - (func_800038E0_44E0() % 2000);
+				D_80052B34->yawVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
 				D_80052B34->unk24 = 0x3E8 - (func_800038E0_44E0() % 2000);
 				D_80052B34->unk26 = 0x3E8 - (func_800038E0_44E0() % 2000);
 			}
@@ -3437,7 +3437,7 @@ void func_802DE594_1F72A4(u8 arg0) {
 		}
 		if (!(parentAlien->flags & ALIEN_FLAG_UNKD)) {
 			distance = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)&alienInstances[arg0]);
-			angle = func_80003824_4424((f32) (D_80052B34->positionX - alienInstances[arg0].positionX), (f32) (D_80052B34->positionZ - alienInstances[arg0].positionZ));
+			angle = Atan2s((f32) (D_80052B34->positionX - alienInstances[arg0].positionX), (f32) (D_80052B34->positionZ - alienInstances[arg0].positionZ));
 			if (((alienInstances[arg0].flags & 0xF000) != 0xF000) && (alienInstances[arg0].flags & 0x8000) && (distance < 0x7D0) &&
 				(MAX((s16)(angle - alienInstances[arg0].direction), -(s16)(angle - alienInstances[arg0].direction)) >= 0x4001)) {
 				func_8008751C_964CC(arg0, 0x1F4, 0x258);
@@ -3689,8 +3689,8 @@ void func_802DF1F8_1F7F08(u8 arg0) {
 	func_80128428_1373D8(alien, position.x, position.y, position.z, &x, &y, &z);
 	dx = D_80052B34->positionX - x;
 	dz = D_80052B34->positionZ - z;
-	yaw = func_80003824_4424(dx, dz) - alien->unk6;
-	pitch = (s16)(func_80003824_4424(sqrtf(dx * dx + dz * dz), (alien->positionY + position.y) - D_80052B34->positionY) - D_80047710 - 0x2000) / 2;
+	yaw = Atan2s(dx, dz) - alien->unk6;
+	pitch = (s16)(Atan2s(sqrtf(dx * dx + dz * dz), (alien->positionY + position.y) - D_80052B34->positionY) - D_80047710 - 0x2000) / 2;
 	if (pitch < -0x2000) {
 		pitch = -0x2000;
 	} else if (pitch >= 0x801) {
@@ -3848,7 +3848,7 @@ void func_802DF99C_1F86AC(u8 arg0) {
 		func_8008E978_9D928(arg0, 0xFA);
 
 		{
-			s32 val = func_800B84D0_C7480(inst->positionX, inst->positionZ);
+			s32 val = GetTerrainHeightFixed(inst->positionX, inst->positionZ);
 			s32 threshold = (val >> 8) + 0xC8;
 			if (inst->positionY < threshold) {
 				inst->positionY = threshold;
@@ -3999,7 +3999,7 @@ void func_802E01A0_1F8EB0(u8 arg0) {
 	sp74 = self->positionX;
 	sp6C = self->positionZ;
 	sp70 = self->positionY;
-	groundHeight = func_800B84D0_C7480(sp74, sp6C) >> 8;
+	groundHeight = GetTerrainHeightFixed(sp74, sp6C) >> 8;
 	if (groundHeight < sp70) {
 		self->positionY = self->positionY - 0x70;
 		if (groundHeight >= self->positionY) {

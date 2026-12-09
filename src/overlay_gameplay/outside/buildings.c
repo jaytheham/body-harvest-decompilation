@@ -889,10 +889,10 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_800FAE84_109E34(vehicle);
 	vehicle->flags |= 0x8049;
 	func_801165FC_1255AC((u8)D_80052540, 0, &x, &y, &z, &yaw);
-	func_800FB44C_10A3FC(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
-	func_800FB468_10A418(vehicle, y);
-	func_800FB484_10A434(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
-	vehicle->unk6 = 0x4000 - yaw;
+	SetVehiclePositionX(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
+	SetVehiclePositionY(vehicle, y);
+	SetVehiclePositionZ(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
+	vehicle->facing = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);
 	D_8015EA2C = 0.95f;
@@ -912,8 +912,8 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_801176F4_1266A4((u8)D_80052540, 0, entry->vehicleIndex);
 	if (currentLevel == LEVEL_GREECE && entry - D_80148620_1575D0 == 3) {
 		D_80159262 = 1;
-		func_800FB44C_10A3FC(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
-		func_800FB484_10A434(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
+		SetVehiclePositionX(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
+		SetVehiclePositionZ(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
 	}
 	func_800EFEB4_FEE64(0, 3, 0);
 }
@@ -940,10 +940,10 @@ void func_80117F34_126EE4(void) {
 	}
 
 	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
-	D_80052B34->direction = D_80052B34->unk6 = -0x4000 - sp40;
-	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
-	func_800FB468_10A418(D_80052B34, (f32)sp44);
-	func_800FB484_10A434(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
+	D_80052B34->direction = D_80052B34->facing = -0x4000 - sp40;
+	SetVehiclePositionX(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
+	SetVehiclePositionY(D_80052B34, (f32)sp44);
+	SetVehiclePositionZ(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
 
 	if (D_80052544 == 0) {
 		sp38 = func_801176B0_126660();
@@ -1721,15 +1721,15 @@ void func_8011A2A0_129250(void) {
 					vehicleInstances[vehicleId].typeIndex = 0x12;
 					func_800FAE84_109E34(&vehicleInstances[vehicleId]);
 					if (firingIndex == 0) {
-						func_800FB44C_10A3FC(&vehicleInstances[vehicleId], building->xCoord + 0x11B);
+						SetVehiclePositionX(&vehicleInstances[vehicleId], building->xCoord + 0x11B);
 					} else {
-						func_800FB44C_10A3FC(&vehicleInstances[vehicleId], building->xCoord - 0x11F);
+						SetVehiclePositionX(&vehicleInstances[vehicleId], building->xCoord - 0x11F);
 					}
-					func_800FB468_10A418(&vehicleInstances[vehicleId], building->yCoord + 0x1A8);
-					func_800FB484_10A434(&vehicleInstances[vehicleId], building->zCoord - 0x1D3);
+					SetVehiclePositionY(&vehicleInstances[vehicleId], building->yCoord + 0x1A8);
+					SetVehiclePositionZ(&vehicleInstances[vehicleId], building->zCoord - 0x1D3);
 					oldTimer = (s8)D_80140A90_14FA40[timerIndex - 115];
 					vehicleInstances[vehicleId].direction = -0x4000;
-					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].direction;
+					vehicleInstances[vehicleId].facing = vehicleInstances[vehicleId].direction;
 					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].flags |= 0x8000;
 					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
@@ -1755,7 +1755,7 @@ void func_8011A2A0_129250(void) {
 							} else {
 								D_80158E78 = &vehicleInstances[127];
 							}
-							func_80129354_138304((EntityInstance *)&vehicleInstances[vehicleId], 0, targetX, func_800F9FAC_108F5C(targetX, targetZ), targetZ);
+							func_80129354_138304((EntityInstance *)&vehicleInstances[vehicleId], 0, targetX, GetSurfaceHeightAboveWater(targetX, targetZ), targetZ);
 						}
 					}
 				}
@@ -1853,7 +1853,7 @@ void func_8011A604_1295B4(void) {
 				z = inst->zCoord;
 				xPos = x;
 				zPos = z;
-				yTerrain = func_800B84D0_C7480(xPos, zPos) >> 8;
+				yTerrain = GetTerrainHeightFixed(xPos, zPos) >> 8;
 				if (type->unk12 < type->unk10) {
 					maxSize = type->unk10;
 				} else {
@@ -1907,7 +1907,7 @@ void func_8011A604_1295B4(void) {
 				inst->humansInside = 0;
 				inst->unk8 = (((flags & ~1) ^ flags) << 12) ^ inst->unk8;
 				i--;
-				inst->yCoord = (s16) (func_800B84D0_C7480(inst->xCoord, inst->zCoord) >> 8);
+				inst->yCoord = (s16) (GetTerrainHeightFixed(inst->xCoord, inst->zCoord) >> 8);
 
 				if (currentLevel == LEVEL_AMERICA) {
 					if (type->model == D_B00D230) {
@@ -2195,7 +2195,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 	radius = sqrtf(radius);
 	x = building->xCoord;
 	z = building->zCoord;
-	y = (func_800B84D0_C7480(x, z) >> 8) + 0x32;
+	y = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
 	if ((s8)building->unk10 >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
 		building->unkC = 0xA;
 		if (func_80117464_126414(arg0)) {
@@ -3022,7 +3022,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	s32 cellY;
 	BuildingType *type;
 
-	cellY = func_800B84D0_C7480(arg0, arg1) >> 8;
+	cellY = GetTerrainHeightFixed(arg0, arg1) >> 8;
 	inst = &buildingInstances[arg3];
 	if (inst->buildingType == 0x1F) {
 		buildingType = D_8015EA28;
@@ -3184,7 +3184,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		return arg3;
 	}
 
-	*arg2 = (s16)(func_800B84D0_C7480(arg0, arg1) >> 8);
+	*arg2 = (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8);
 	return -1;
 }
 
@@ -3193,7 +3193,7 @@ s32 func_8011E6FC_12D6AC(s16 arg0, s16 arg1, s16 *arg2) {
 
 	temp_v0 = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if (temp_v0 == -1) {
-		*arg2 = (s16)(func_800B84D0_C7480(arg0, arg1) >> 8);
+		*arg2 = (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8);
 		return -1;
 	}
 

@@ -270,7 +270,7 @@ void func_80070440_7F3F0(void)
 	ParseMissionFile();
 	func_80075E50_84E00();
 	func_800BDDA0_CCD50();
-	D_80052B34->unk6 = sp26;
+	D_80052B34->facing = sp26;
 	D_80052B2C->unk1C = 0x12C;
 	D_80052B2C->unk1E = 0x71C;
 	c0 = coss(D_80052B2C->unk1E);
@@ -808,7 +808,7 @@ void func_80071F28_80ED8(void)
 	func_800BD8B8_CC868();
 	func_800E72A0_F6250();
 	func_8012B26C_13A21C();
-	func_80113CEC_122C9C();
+	UpdateVehicles();
 	func_80112F98_121F48();
 	if ((D_8004D148 != 0) && (D_80159260 == 0))
 	{
@@ -1238,7 +1238,7 @@ void doOutsideGameplayLoop(void)
 					dx = ((D_80052B2C->unk0 - D_80158FF4[0]) / 4);
 					dz = ((D_80052B2C->unk8 - D_80158FF4[2]) / 4);
 					dz = (s32)sqrtf((f32)((dx * dx) + (dz * dz)));
-					angle = func_80003824_4424(dz, D_80052B2C->unk4 - ((f32)D_80158FF4[1]));
+					angle = Atan2s(dz, D_80052B2C->unk4 - ((f32)D_80158FF4[1]));
 					D_801493DA = -((gfxUsed * ((f64)(f32)sins((u16)angle) / 32768)) / ((f64)(f32)sins((u16)(0x4000 - angle)) / 32768));
 					D_801493D0 = 1;
 				}

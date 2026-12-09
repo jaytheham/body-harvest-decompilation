@@ -99,7 +99,7 @@ void func_8007FC74_167D34(void) {
 		D_800E65A0 = 50.0f - (temp_f0 / 6.0f);
 	}
 
-	D_8008DDF0_175EB0 = ((((f32)func_80003824_4424(sp4C, sp50)) * 180.0) / 32768.0);
+	D_8008DDF0_175EB0 = ((((f32)Atan2s(sp4C, sp50)) * 180.0) / 32768.0);
 	if (D_8008DDF0_175EB0 < 0.0f) {
 		D_8008DDF0_175EB0 += 360.0f;
 	}
@@ -368,7 +368,7 @@ void CameraTrackPlayer(void) {
 	if (D_800A0964_188A24 != 0) {
 		D_800E73E0 = D_800E739C;
 	} else {
-		D_800E73E0 = func_80003824_4424(temp_f2, temp_f14);
+		D_800E73E0 = Atan2s(temp_f2, temp_f14);
 	}
 
 	D_800E73E4 = func_80003680_4280(D_800A0980_188A40 / D_800E73E8);
@@ -475,7 +475,7 @@ void func_80080FD8_169098(void) {
 		sp80 = D_800E73F0.y - D_800E7410.y;
 		sp7C = D_800E73F0.z - D_800E7410.z;
 		sp78 = sqrtf((sp84 * sp84) + (sp80 * sp80) + (sp7C * sp7C));
-		angle = func_80003824_4424(sp7C, sp84);
+		angle = Atan2s(sp7C, sp84);
 		if (sp78 < 192.0f) {
 			sp68 = (f32) ((f64) D_800E7410.x - (f64) (f32) sins(angle) / 32768.0);
 			sp70 = (f32) ((f64) D_800E7410.z - (f64) (f32) coss(angle) / 32768.0);

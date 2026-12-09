@@ -481,7 +481,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 	switch (arg4) {
 	case 4:
 		wave = (((((f32) arg0->distance / 850.0f) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
-		trig = coss(-D_80052B34->unk6);
+		trig = coss(-D_80052B34->facing);
 		if (wave >= 0) {
 			absWave = wave;
 		} else {
@@ -489,7 +489,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 		}
 		D_80052B40.unk0 = (arg1 - (((f32) absWave + arg3) * ((f32)trig / 32768.0)));
 
-		trig = sins(-D_80052B34->unk6);
+		trig = sins(-D_80052B34->facing);
 		if (wave >= 0) {
 			absWave = wave;
 		} else {
@@ -499,7 +499,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 		D_80052B40.unk4 = 0;
 		D_80052B48.unk0 = 0;
 		D_80052B40.unk2 = (-arg2 - (((f32) absWave + arg3) * ((f32)trig / 32768.0)));
-		D_80052B48.unk2 = (-0x4000 - D_80052B34->unk6);
+		D_80052B48.unk2 = (-0x4000 - D_80052B34->facing);
 		D_80052B48.unk4 = 0;
 		func_800039D0_45D0(&D_80052B40, (Unk80052B40 *)&D_80052B48, NULL, matrixCursor);
 		D_8013D50C = (s16)D_8013D50C_14C4BC + 0x300;
@@ -1046,7 +1046,7 @@ void func_8009811C_A70CC(void)
     overviewCamera.targetY = mapRecord.bounds->unk2;
   }
   playerCamera.distance = 0x50;
-  playerCamera.yaw = 0x8000 - D_80052B34->unk6;
+  playerCamera.yaw = 0x8000 - D_80052B34->facing;
   playerCamera.pitch = 0x2710;
   activeCamera = &playerCamera;
   playerCamera.targetX = D_80052B34->positionX >> 7;
@@ -1785,7 +1785,7 @@ void func_8009811C_A70CC(void)
         gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
         if (temp_f22 <= D_8014ED20)
         {
-          func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].positionX >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].positionZ >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].unk6);
+          func_80097B74_A6B24(sp2A0, (s32) ((vehicleInstances[sp2A0].positionX >> 5) / D_8014ED20), (s32) ((-(vehicleInstances[sp2A0].positionZ >> 5)) / D_8014ED20), 0, 0x4000 - vehicleInstances[sp2A0].facing);
         }
         SetupMapCameraMatrices(activeCamera);
       }
@@ -1798,7 +1798,7 @@ void func_8009811C_A70CC(void)
           vec2DC.unk0 = vec2DC.unk2 = vec2DC.unk4 = mapCursor;
           func_800039D0_45D0(NULL, NULL, &vec2DC, matrixCursor);
           gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-          func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].positionX >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].positionZ >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
+          func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].positionX >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].positionZ >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].facing);
           SetupMapCameraMatrices(activeCamera);
         }
       }
@@ -1848,7 +1848,7 @@ void func_8009811C_A70CC(void)
           vec2D4.unk2 = (-D_80052B34->positionZ) >> 7;
           mapCursor = (s32) (12.0f * blend);
           vec2D4.unk4 = (s32) (7.0f * blend);
-          vec2CC.unk0 = 0x4000 - D_80052B34->unk6;
+          vec2CC.unk0 = 0x4000 - D_80052B34->facing;
           vec2CC.unk2 = 0;
           vec2CC.unk4 = 0;
           vec2DC.unk4 = mapCursor;
@@ -1874,7 +1874,7 @@ void func_8009811C_A70CC(void)
           gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
           if (blend > 0.0f)
           {
-            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->positionX >> 5) / blend), (s32) (((-D_80052B34->positionZ) >> 5) / blend), 0, 0x4000 - D_80052B34->unk6);
+            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->positionX >> 5) / blend), (s32) (((-D_80052B34->positionZ) >> 5) / blend), 0, 0x4000 - D_80052B34->facing);
           }
         }
       }

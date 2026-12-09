@@ -2013,7 +2013,7 @@ void UpdateSparksEffect(u8 arg0) {
 					particle->unk0 += particle->unk6;
 					particle->unk4 += particle->unk8;
 					particle->unk2 += particle->unk7;
-					nextOrGroundHeight = func_800B84D0_C7480(particle->unk0, particle->unk4) >> 8;
+					nextOrGroundHeight = GetTerrainHeightFixed(particle->unk0, particle->unk4) >> 8;
 					particle->unkA++;
 					if (particle->unkA >= 0xB) {
 						if (particle->unk9 - 0x14 < 0) {
@@ -2391,9 +2391,9 @@ void func_800C6D80_D5D30(void) {
 			spin.unk0 = 0;
 			spin.unk2 = (((FrontendInterpolatedParticleMotion *)((u32)&motionEntry->interpolation & -1))->rotation) << 8;
 			spin.unk4 = 0;
-			rotation.unk0 = func_80003824_4424(D_80153B90.z, D_80153B90.x) + 0x8000;
+			rotation.unk0 = Atan2s(D_80153B90.z, D_80153B90.x) + 0x8000;
 			rotation.unk2Unsigned = 0x8000;
-			rotation.unk4 = 0x4000 - func_80003824_4424((D_80153BA0.y * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
+			rotation.unk4 = 0x4000 - Atan2s((D_80153BA0.y * 4.0f) - (f32)((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->position[1], distance);
 
 			if (((FrontendInterpolatedParticleState *)(s32)&effectUnits[effectIndex].interpolation)->age < 3) {
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -2669,7 +2669,7 @@ void func_800C8294_D7244(void) {
 
 		func_80137368_146318(effectUnits[effectIdx].unk8, effectUnits[effectIdx].unkA, effectUnits[effectIdx].unkC, 0xD, effectIdx);
 
-		hitY = (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8);
+		hitY = (s16)(GetTerrainHeightFixed(entrySub->position[0], entrySub->position[2]) >> 8);
 
 		if (motion->velocity[1] >= -0x13) {
 			motion->velocity[1]--;
@@ -2710,11 +2710,11 @@ void func_800C8294_D7244(void) {
 						if ((gameState & 3) == 3) {
 							if ((gameState & 3) && (currentLevel == LEVEL_SIBERIA) &&
 								((func_8000726C_7E6C((u64)0xB) == 0) || (func_8000726C_7E6C((u64)0xC) != 0))) {
-								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
+								CreateSpurtEffect(entrySub->position[0], (s16)(GetTerrainHeightFixed(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0, 0xFF, 0, 0xFF);
 							} else if ((gameState & 3) == 3) {
 								func_800DF9C8_EE978(entrySub->position[0], entrySub->position[1], entrySub->position[2], 0x32, 0, &sp84);
-								CreateSpurtEffect(entrySub->position[0], (s16)(func_800B84D0_C7480(entrySub->position[0], entrySub->position[2]) >> 8),
+								CreateSpurtEffect(entrySub->position[0], (s16)(GetTerrainHeightFixed(entrySub->position[0], entrySub->position[2]) >> 8),
 									entrySub->position[2], 0, 0x7F, 0, 0x28, 5, 0x19, 0xFF, 0xFF, 0, 0, 0xFF);
 							}
 
@@ -2996,7 +2996,7 @@ void CreateWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 
 	if (D_80154220 < 0x41) {
 		sp1A = AllocateEffectUnit(3, 1);
 		if (sp1A != -3) {
-			temp_a2 = func_800B84D0_C7480(arg0, arg1) >> 8;
+			temp_a2 = GetTerrainHeightFixed(arg0, arg1) >> 8;
 			entry = &effectUnits[sp1A];
 			var_v0 = (EffectParticlePayload *)&entry->unk8;
 			if (waterLevel >= temp_a2) {
@@ -3151,10 +3151,10 @@ void func_800C978C_D873C(void) {
 						height3 = waterLevel;
 						height4 = waterLevel;
 					} else {
-						corner1.unk2 = (func_800B84D0_C7480(corner1.unk0, corner1.unk4) >> 8) + 1;
-						height2 = (func_800B84D0_C7480(corner2.unk0, corner2.unk4) >> 8) + 1;
-						height3 = (func_800B84D0_C7480(corner3.unk0, corner3.unk4) >> 8) + 1;
-						height4 = (func_800B84D0_C7480(corner4.unk0, corner4.unk4) >> 8) + 1;
+						corner1.unk2 = (GetTerrainHeightFixed(corner1.unk0, corner1.unk4) >> 8) + 1;
+						height2 = (GetTerrainHeightFixed(corner2.unk0, corner2.unk4) >> 8) + 1;
+						height3 = (GetTerrainHeightFixed(corner3.unk0, corner3.unk4) >> 8) + 1;
+						height4 = (GetTerrainHeightFixed(corner4.unk0, corner4.unk4) >> 8) + 1;
 					}
 
 					vertexCursor->v.ob[0] = (f32)corner1.unk0;
@@ -3468,7 +3468,7 @@ void UpdateSpurtEffect(u8 arg0) {
 					} else {
 						currentBytes->velocity[1] = -0x14;
 					}
-					if ((s16)(func_800B84D0_C7480(currentBytes->position[0], currentBytes->position[2]) >> 8) >= currentBytes->position[1]) {
+					if ((s16)(GetTerrainHeightFixed(currentBytes->position[0], currentBytes->position[2]) >> 8) >= currentBytes->position[1]) {
 						if (rootBytes->bytes[0xC] == 0) {
 							CreateWaterSplashEffect(currentBytes->position[0], currentBytes->position[2], effectUnits[currentUnitId].unk2, rootBytes->bytes[6],
 								rootBytes->bytes[7], rootBytes->bytes[8], currentBytes->opacity);
@@ -3732,7 +3732,7 @@ void func_800CB4F8_DA4A8(void) {
 				gDPPipeSync(displayListCursor++);
 
 				D_80153BB8.x = bubble->x * 4;
-				D_80153BB8.y = (func_800B84D0_C7480(bubble->x * 4, bubble->z * 4) >> 8) + 2;
+				D_80153BB8.y = (GetTerrainHeightFixed(bubble->x * 4, bubble->z * 4) >> 8) + 2;
 				D_80153BB8.z = bubble->z * 4;
 				D_80153BC4 = &D_80153B84;
 				D_80153BC8 = entry->unk2 >> 2;
@@ -4291,7 +4291,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 					sub->color[1] -= 4;
 					sub->color[2] -= 4;
 
-					temp = func_800B84D0_C7480(sub->position[0], sub->position[2]) >> 8;
+					temp = GetTerrainHeightFixed(sub->position[0], sub->position[2]) >> 8;
 					if (sub->position[1] < temp) {
 						sub->position[1] = temp;
 						if (sub->bounced == 0) {
@@ -4562,7 +4562,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 			particle->position.y += particle->velocity.y;
 			particle->position.z += particle->velocity.z;
 			buildingIndex = func_8011D260_12C210((particle->position.x >> 8), (particle->position.z >> 8));
-			func_800F9D60_108D10(particle->position.x, particle->position.z, &heights[0], &heights[2], &heights[1]);
+			GetSurfaceHeightsAt(particle->position.x, particle->position.z, &heights[0], &heights[2], &heights[1]);
 			value = particle->position.y;
 			if ((value >= heights[2]) && (heights[1] >= value)) {
 				if (playedEffect == 0) {
@@ -5072,7 +5072,7 @@ void func_800CF948_DE8F8(void) {
 				if (distanceX < maxDist && distanceY < maxDist && distanceZ < maxDist) {
 					u32 distSq = (distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ);
 					if ((s32)sqrtf((f32)distSq) < maxDist && entry->unk2 > 0 && !(vehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
-						func_80102DDC_111D8C(vehicle, func_80003824_4424((f32)-distanceX, (f32)-distanceZ), 0, 9.0f);
+						func_80102DDC_111D8C(vehicle, Atan2s((f32)-distanceX, (f32)-distanceZ), 0, 9.0f);
 					}
 				}
 			}
@@ -5426,9 +5426,9 @@ void func_800D10D0_E0080(void) {
 			distance += ((D_80153BA0.z * 4.0f) - puff->position[2]) * ((D_80153BA0.z * 4.0f) - puff->position[2]);
 			distance = sqrtf(distance);
 
-			rotation[0] = func_80003824_4424(D_80153B90.z, D_80153B90.x) + 0x8000;
+			rotation[0] = Atan2s(D_80153B90.z, D_80153B90.x) + 0x8000;
 			rotation[1] = 0x8000;
-			rotation[2] = 0x4000 - func_80003824_4424((D_80153BA0.y * 4.0f) - puff->position[1], distance);
+			rotation[2] = 0x4000 - Atan2s((D_80153BA0.y * 4.0f) - puff->position[1], distance);
 
 			{
 				Gfx *packet = displayListCursor++;
@@ -9504,12 +9504,12 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 	sp3E = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].xOffset * 2;
 	sp3C = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].yOffset * 2;
 	sp3B = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].type + arg0 / 4;
-	sp36 = sins(D_80052B34->unk6);
-	sp38 = coss(D_80052B34->unk6);
+	sp36 = sins(D_80052B34->facing);
+	sp38 = coss(D_80052B34->facing);
 	sp46 = (s16)(s32)(D_80052B34->positionX + ((f32)sp38 / 32768.0) * sp3E + ((f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0);
 	sp44 = D_80052B34->positionY + sp3C;
-	sp36 = coss(D_80052B34->unk6);
-	sp38 = sins(D_80052B34->unk6);
+	sp36 = coss(D_80052B34->facing);
+	sp38 = sins(D_80052B34->facing);
 	slot = func_800DDB60_ECB10(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
 	if (slot != 0xFF) {
 		D_80156EF0[slot].unkD = (s8)(0xDC - arg1 / 2);
@@ -10315,7 +10315,7 @@ void func_800E2830_F17E0(void) {
 		*timer = value + 1;
 	}
 
-	D_80154080 = (s8)(func_80003824_4424(D_80153B90.z, D_80153B90.x) / 2048);
+	D_80154080 = (s8)(Atan2s(D_80153B90.z, D_80153B90.x) / 2048);
 	if ((D_80154080 >= 8) && (D_80154080 < 16)) {
 		D_80154080 = 15 - D_80154080;
 	} else if ((D_80154080 < -7) && (D_80154080 >= -15)) {
@@ -10566,7 +10566,7 @@ void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	s32 difference;
 	Gfx *gfx;
 
-	rot = func_80003824_4424((f32)(arg3 - arg0), (f32)(arg5 - arg2)) + 0x4000;
+	rot = Atan2s((f32)(arg3 - arg0), (f32)(arg5 - arg2)) + 0x4000;
 
 	stepScale = (f32)(0xFF / D_8013DD18_14CCC8[arg8]);
 
@@ -11194,7 +11194,7 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 				entry->unk0 = (func_800038E0_44E0() * 2) + (arg0 << 8);
 				z = (func_800038E0_44E0() * 2) + (arg2 << 8);
 				entry->unk8 = z;
-				entry->unk4 = func_800B84D0_C7480(entry->unk0 >> 8, z >> 8);
+				entry->unk4 = GetTerrainHeightFixed(entry->unk0 >> 8, z >> 8);
 				if (entry->unk4 < ((waterLevel + 0xC8) << 8)) {
 					entry->unk4 = (((func_800038E0_44E0() % hundred) + waterLevel) + 0xC8) << 8;
 				}
@@ -11253,7 +11253,7 @@ void func_800E64B4_F5464(void) {
 				slot->motion.x += slot->motion.velocityX;
 				slot->motion.z += slot->motion.velocityZ;
 				slot->unk1DC += slot->unk1E0;
-				motion->y = func_800B84D0_C7480((s16) (slot->motion.x >> 8), (s16) (slot->motion.z >> 8));
+				motion->y = GetTerrainHeightFixed((s16) (slot->motion.x >> 8), (s16) (slot->motion.z >> 8));
 				if (motion->y < (waterLevel << 8)) {
 					motion->y = waterLevel << 8;
 				}
@@ -11403,7 +11403,7 @@ void func_800E6A38_F59E8(void)
 		baseX = entry->unk0 >> 8;
 		baseY = (D_8013DF00_14CEB0[entry->unk18] + entry->unk4) >> 8;
 		baseZ = entry->unk8 >> 8;
-		angle = func_80003824_4424((f32) entry->unk14, (f32) entry->unkC);
+		angle = Atan2s((f32) entry->unk14, (f32) entry->unkC);
 		if ((entry->unk18 >= 0x1B) || (entry->unk18 < 0xB))
 		{
 		  radius = entry->unk18 & 3;
@@ -11568,7 +11568,7 @@ void func_800E7338_F62E8(void)
 		}
 		if (!(--D_80157534))
 		{
-			sp28 = (sp26 = func_800038E0_44E0(), func_800B84D0_C7480(D_80157536, D_80157538));
+			sp28 = (sp26 = func_800038E0_44E0(), GetTerrainHeightFixed(D_80157536, D_80157538));
 			sp2C = func_800038E0_44E0();
 			func_800DF038_EDFE8((s16)((((sp26 % (D_8015753A * 2)) & 0xFFFFFFFF) + D_80157536) - D_8015753A), new_var = (s16)((sp28 >> 8) + 0x28), (s16)(((sp2C % (D_8015753A * 2)) + D_80157538) - D_8015753A), (u16)((func_800038E0_44E0() % 50) + 0x32), 0, 0);
 			D_80157534 = *((u8 *)(&D_80157533));
@@ -11592,7 +11592,7 @@ void func_800E74DC_F648C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5
 
 void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2) {
 	if (currentLevel == LEVEL_GREECE || currentLevel == LEVEL_AMERICA) {
-		func_800DEADC_EDA8C(arg0, (s16)(func_800B84D0_C7480(arg0, arg1) >> 8), arg1, arg2);
+		func_800DEADC_EDA8C(arg0, (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8), arg1, arg2);
 		return;
 	}
 	if (currentLevel == LEVEL_JAVA) {

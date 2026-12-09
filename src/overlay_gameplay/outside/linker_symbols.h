@@ -248,8 +248,8 @@ extern s16 D_8015930E;
 extern s16 D_80159318;
 extern s16 drowningCounter; // (US D_8015931A) (src: TRACE, high)
 extern s32 D_80159320; // Bitflags? 0x80=Surreal cheat mode enabled.
-extern f32 D_80159D78[8]; // X corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
-extern f32 D_80159D98[8]; // Z corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
+extern f32 vehicleCornerOffsetX[8]; // US D_80159D78, X corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
+extern f32 vehicleCornerOffsetZ[8]; // US D_80159D98, Z corner offsets (vehicle 1: 0-3, vehicle 2: 4-7)
 extern u8 D_80159DDF;
 extern s16 D_80159DE0;
 extern s16 D_80159DE4;

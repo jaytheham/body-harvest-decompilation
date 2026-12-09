@@ -11,7 +11,7 @@ move    a1,t5
 ### Code changed
 
 ```c
-/* Before, in func_80110FB4_11FF64: */
+/* Before, in CheckVehicleCollision: */
 minZ = (minZ & ~0x7F) | 0x40;
 minX = (minX & ~0x7F) | 0x40;
 gridX = minX;

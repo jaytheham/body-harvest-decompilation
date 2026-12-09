@@ -158,16 +158,16 @@ void func_800734AC_8245C() {
 		var_v1 = 0x6C00;
 	}
 
-	func_800FB44C_10A3FC(D_80052B34, (f32) var_v0);
-	func_800FB468_10A418(D_80052B34, (f32) (func_800F9FAC_108F5C((s16) var_v0, (s16) var_v1) + 0xC8));
-	func_800FB484_10A434(D_80052B34, (f32) var_v1);
-	D_80052B34->unk6 = -0x4000;
-	D_80052B34->unk22 = 0;
+	SetVehiclePositionX(D_80052B34, (f32) var_v0);
+	SetVehiclePositionY(D_80052B34, (f32) (GetSurfaceHeightAboveWater((s16) var_v0, (s16) var_v1) + 0xC8));
+	SetVehiclePositionZ(D_80052B34, (f32) var_v1);
+	D_80052B34->facing = -0x4000;
+	D_80052B34->yawVelocity = 0;
 	D_80052B34->incrementX = 0.0f;
 	D_80052B34->incrementY = 0.0f;
 	D_80052B34->incrementZ = 0.0f;
 	D_80052B34->direction = -0x4000;
-	func_800FB430_10A3E0(D_80052B34, 0.0f);
+	SetVehicleForwardSpeed(D_80052B34, 0.0f);
 	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {
 		D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_NEEDS_COLLISION);

@@ -93,7 +93,7 @@ void func_800A5BD0_B4B80(s32 beaconIndex)
 	s32 yPosition;
 	xPosition = beaconTable[currentLevel - 1][beaconIndex].x << 8;
 	zPosition = beaconTable[currentLevel - 1][beaconIndex].z << 8;
-	yPosition = func_800B84D0_C7480((s16)xPosition, (s16)zPosition) >> 8;
+	yPosition = GetTerrainHeightFixed((s16)xPosition, (s16)zPosition) >> 8;
 	if (currentLevel == LEVEL_AMERICA && beaconIndex == 0) // America stage 1
 	{
 		yPosition = 0x7D0; // This beacon appears on top of a building (hospital)
@@ -383,14 +383,14 @@ void func_800A68CC_B587C(void) {
 
 			SetCurrentShieldWallBounds();
 
-			func_800FB44C_10A3FC(D_80052B34, sp2E);
-			func_800FB484_10A434(D_80052B34, sp2C);
+			SetVehiclePositionX(D_80052B34, sp2E);
+			SetVehiclePositionZ(D_80052B34, sp2C);
 
-			temp = func_800B84D0_C7480(sp2E, sp2C) >> 8;
+			temp = GetTerrainHeightFixed(sp2E, sp2C) >> 8;
 			if ((currentLevel == LEVEL_AMERICA) && (D_8013D894_14C844 == 1)) {
 				temp = 0x7D0;
 			}
-			func_800FB468_10A418(D_80052B34, temp);
+			SetVehiclePositionY(D_80052B34, temp);
 			D_80052B34->direction = sp28;
 
 			D_801493A0 = -0x6F;
@@ -409,7 +409,7 @@ void func_800A68CC_B587C(void) {
 			D_80052AE8.unk1A = sp2C;
 			D_80052AE8.unk3C = sp2E;
 			D_80052AE8.unk3E = sp2C;
-			D_80052B34->unk6 = sp28;
+			D_80052B34->facing = sp28;
 
 			sp26 = coss(D_80052B2C->unk1E);
 			D_80052B2C->unk0 = (((f32)coss(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unkC;
@@ -523,7 +523,7 @@ void DisplayBeacons(void) {
 			D_8014F80C = D_8013D898_14C848.levels[currentLevel - 1].z;
 			beaconBaseDl = (u32)D_5046250;
 			beaconRingDl = (u32)D_5046470;
-			j = func_800B84D0_C7480(D_8014F80A, D_8014F80C) >> 8;
+			j = GetTerrainHeightFixed(D_8014F80A, D_8014F80C) >> 8;
 
 			D_80052B40.unk0 = D_8014F80A >> 2;
 			D_80052B40.unk4 = D_8014F80C >> 2;
@@ -571,7 +571,7 @@ void DisplayBeacons(void) {
 				beaconBaseDl = (u32)D_5046250;
 				beaconCoreDl = (u32)D_50468F0;
 				beaconRingDl = (u32)D_5046470;
-				D_8014F810 = func_800B84D0_C7480(D_8014F80A, D_8014F80C) / 256 + 0x18;
+				D_8014F810 = GetTerrainHeightFixed(D_8014F80A, D_8014F80C) / 256 + 0x18;
 				if ((currentLevel == LEVEL_AMERICA) && (i == 0)) {
 					D_8014F810 = 0x7D0;
 				}
@@ -664,7 +664,7 @@ void func_800A7B84_B6B34(s32 beaconX, s32 beaconZ)
 	while (i--)
 	{
 		vehicleIndex = D_80158E80[i];
-		func_8010C4EC_11B49C(&vehicleInstances[vehicleIndex]);
+		UpdateVehicleCornerOffsets(&vehicleInstances[vehicleIndex]);
 
 		if (func_8010CF7C_11BF2C(beaconX, beaconZ) != 0)
 		{
@@ -732,14 +732,14 @@ void func_800A7C6C_B6C1C(void) {
 			case 2:
 				D_8014F7F8.unk0 = beaconTable[currentLevel - 1][i].x << 8;
 				D_8014F7F8.unk4 = beaconTable[currentLevel - 1][i].z << 8;
-				D_8014F7F8.unk2 = func_800B84D0_C7480(D_8014F7F8.unk0, D_8014F7F8.unk4) >> 8;
+				D_8014F7F8.unk2 = GetTerrainHeightFixed(D_8014F7F8.unk0, D_8014F7F8.unk4) >> 8;
 
 				beaconTable[currentLevel - 1][i].state = 3;
 				beaconTable[currentLevel - 1][i].timer = 0x64;
 
 				levelX = D_8013D898_14C848.levels[currentLevel - 1].x;
 				levelZ = D_8013D898_14C848.levels[currentLevel - 1].z;
-				terrainY = (func_800B84D0_C7480(levelX, levelZ) >> 8) + 0x8C;
+				terrainY = (GetTerrainHeightFixed(levelX, levelZ) >> 8) + 0x8C;
 
 				func_800DF038_EDFE8(D_8013D898_14C848.levels[currentLevel - 1].x, terrainY, D_8013D898_14C848.levels[currentLevel - 1].z, 0x46, 0, NULL);
 				D_8014F7FE = func_800C21F0_D11A0(D_8014F80A, 0x2710, D_8014F80C, 0);
@@ -768,7 +768,7 @@ void func_800A7C6C_B6C1C(void) {
 						continue;
 					}
 					if ((s32) sqrtf((f32) (u32) ((absX * absX) + (absZ * absZ))) < range) {
-						func_80102DDC_111D8C(vehicle, func_80003824_4424((f32) absX, (f32) absZ), 0, 6.0f);
+						func_80102DDC_111D8C(vehicle, Atan2s((f32) absX, (f32) absZ), 0, 6.0f);
 					}
 				}
 				if (beaconTable[currentLevel - 1][i].timer == 0) {
@@ -779,7 +779,7 @@ void func_800A7C6C_B6C1C(void) {
 
 					tempX = beaconTable[currentLevel - 1][i].x << 8;
 					tempZ = beaconTable[currentLevel - 1][i].z << 8;
-					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
+					terrainY = GetTerrainHeightFixed(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x181, tempX, terrainY, tempZ, 0.5f);
 					func_800A7B84_B6B34(tempX, tempZ);
 					if ((currentLevel == LEVEL_GREECE) && (currentShieldWallIndex == 0)) {
@@ -795,7 +795,7 @@ void func_800A7C6C_B6C1C(void) {
 
 					tempX = beaconTable[currentLevel - 1][i].x << 8;
 					tempZ = beaconTable[currentLevel - 1][i].z << 8;
-					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
+					terrainY = GetTerrainHeightFixed(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x17C, tempX, terrainY, tempZ, 0.25f);
 				}
 				break;
@@ -828,7 +828,7 @@ void func_800A7C6C_B6C1C(void) {
 				if (beaconTable[currentLevel - 1][i].timer == 0) {
 					tempX = beaconTable[currentLevel - 1][i].x << 8;
 					tempZ = beaconTable[currentLevel - 1][i].z << 8;
-					terrainY = func_800B84D0_C7480(tempX, tempZ) >> 8;
+					terrainY = GetTerrainHeightFixed(tempX, tempZ) >> 8;
 					func_801371B8_146168(0, 0x17D, tempX, terrainY, tempZ, 0.3f);
 
 					position.x = beaconTable[currentLevel - 1][i].x << 8;
@@ -880,7 +880,7 @@ void func_800A854C_B74FC(void)
 			powerupItems[i].positionX += powerupItems[i].velocityX;
 			powerupItems[i].positionY += powerupItems[i].velocityY;
 			powerupItems[i].positionZ += powerupItems[i].velocityZ;
-			func_800F9D60_108D10(powerupItems[i].positionX, powerupItems[i].positionZ, &sp8C, &sp8A, &sp88);
+			GetSurfaceHeightsAt(powerupItems[i].positionX, powerupItems[i].positionZ, &sp8C, &sp8A, &sp88);
 			yLimit = (sp88 < sp8C) ? sp8C : sp88;
 
 			if ((currentLevel != LEVEL_SIBERIA || currentShieldWallIndex != 2) && yLimit < waterLevel) // underwater height check for Siberia 3 pickups allowed to spawn and rest underwater
@@ -901,8 +901,8 @@ void func_800A854C_B74FC(void)
 					}
 					else
 					{
-						powerupItems[i].velocityX = ((powerupItems[i].velocityX + yLimit) - func_800F9FAC_108F5C((powerupItems[i].positionX + 0x1E), powerupItems[i].positionZ));
-						powerupItems[i].velocityZ = ((powerupItems[i].velocityZ + yLimit) - func_800F9FAC_108F5C(powerupItems[i].positionX, (powerupItems[i].positionZ + 0x1E)));
+						powerupItems[i].velocityX = ((powerupItems[i].velocityX + yLimit) - GetSurfaceHeightAboveWater((powerupItems[i].positionX + 0x1E), powerupItems[i].positionZ));
+						powerupItems[i].velocityZ = ((powerupItems[i].velocityZ + yLimit) - GetSurfaceHeightAboveWater(powerupItems[i].positionX, (powerupItems[i].positionZ + 0x1E)));
 					}
 					// horizontal velocities capped between -30 and 30
 					if (powerupItems[i].velocityX < (-0x1E))
@@ -945,7 +945,7 @@ void func_800A854C_B74FC(void)
 			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
 			{
 
-				if (D_80052B34->positionY == (func_800B84D0_C7480(D_80052B34->positionX, D_80052B34->positionZ) >> 8))
+				if (D_80052B34->positionY == (GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ) >> 8))
 				{
 					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
 					powerupItems[i].velocityX = (((f32)accel) * deltaX) / distCopy;

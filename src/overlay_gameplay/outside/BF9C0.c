@@ -2276,7 +2276,8 @@ void func_800B753C_C64EC(void) {
 }
 
 // Get height of terrain at given position
-s32 func_800B84D0_C7480(s16 xPosition, s16 zPosition)
+// US func_800B84D0_C7480
+s32 GetTerrainHeightFixed(s16 xPosition, s16 zPosition)
 {
 	u32 xPosInTile;
 	u32 zPosInTile;
@@ -2307,14 +2308,14 @@ s32 func_800B84D0_C7480(s16 xPosition, s16 zPosition)
 }
 
 /* Legacy callers prepare two additional words; terrain height ignores them. */
-#pragma weak func_800B84D0_C7480_4Args = func_800B84D0_C7480
+#pragma weak GetTerrainHeightFixed_4Args = GetTerrainHeightFixed
 
 /* Get terrain height with random variation (roughness) */
 s32 func_800B85CC_C757C(s16 arg0, s16 arg1) {
 	Unk8003E290Entry *sp1C;
 
 	sp1C = &D_8003E290_3EE90[func_800056D0_62D0(arg0, arg1)];
-	return func_800B84D0_C7480(arg0, arg1) +
+	return GetTerrainHeightFixed(arg0, arg1) +
 		   (s32)((s32)((arg0 >> (((s32)(arg1 >> 4) << 16) + 4)) * 0x41C64E6D + 0x3039) >> 16) % sp1C->unk8 -
 		   sp1C->unkA;
 }
@@ -2564,7 +2565,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 		break;
 
 	case 2:
-		height = func_800B84D0_C7480(D_80052B34->positionX, D_80052B34->positionZ);
+		height = GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ);
 		func_800B8C2C_C7BDC(tileX, tileZ, (s16)(height >> 8));
 		D_8014F832 = 2;
 		D_8014F850 = 1.0f;
@@ -2594,7 +2595,7 @@ s32 func_800B9228_C81D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	}
 
 	dx = arg0 - arg2;
-	tempV1 = func_80003824_4424((f32)dx, (f32)(arg1 - arg3));
+	tempV1 = Atan2s((f32)dx, (f32)(arg1 - arg3));
 
 	if ((arg4 < -0x4000) || (arg4 >= 0x4001)) {
 		tempV1 += 0x8000;
@@ -2644,7 +2645,7 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	diffX = arg0 - arg3;
 	diffZ = arg1 - (s16)arg4;
 	dist = sqrtf((f32)(((s16)diffX * (s16)diffX) + ((s16)diffZ * (s16)diffZ)));
-	angle = func_80003824_4424((f32)(s16)diffX, (f32)(s16)diffZ) - arg5;
+	angle = Atan2s((f32)(s16)diffX, (f32)(s16)diffZ) - arg5;
 	angle += cullConeAngle / 2;
 
 	if ((s16)((((f32)sins(angle) / 32768.0) * dist)) < -(u16)arg2) {
@@ -3128,7 +3129,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 			// depth check- the higher the water above current ground level, the higher the waves will be
 			// this calc has no limit, and extreme heights create extreme wave visuals (no effect on collision though)
-			waveDepth = waterLevel - (func_800B84D0_C7480(worldX, rowZ) >> 8);
+			waveDepth = waterLevel - (GetTerrainHeightFixed(worldX, rowZ) >> 8);
 			if (waveDepth > 0) {
 				waveY = (s16)(((f32)coss((u16)(wavePhase[0] +
 					((((waterX / 0x200) + scratch.column) % 2) * 0x58AC) +
@@ -3199,7 +3200,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				}
 			}
 
-			if ((waterLevel + 0x20) < (func_800B84D0_C7480(worldX, rowZ) >> 8)) {
+			if ((waterLevel + 0x20) < (GetTerrainHeightFixed(worldX, rowZ) >> 8)) {
 				*flag |= 2;
 			}
 			if (func_800B9228_C81D8(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
@@ -3426,7 +3427,7 @@ void DrawShieldWalls(void) {
 
 					for (t = 0; t < 9; t++) {
 
-						sampleYOrEndS = func_800B84D0_C7480((s16)(s32)((f32)segStartX + ((segmentDx / 8) * t)),
+						sampleYOrEndS = GetTerrainHeightFixed((s16)(s32)((f32)segStartX + ((segmentDx / 8) * t)),
 												 (s16)(s32)((f32)segStartZ + ((segmentDz / 8) * t)))
 									  >> 8;
 						if (sampleYOrEndS < minY) {
@@ -3662,7 +3663,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 
 	*tilePtr = (tile & 0xFC3F) | 0x380;
 	playerZCopy = playerZ;
-	func_800DF9C8_EE978(playerX, (func_800B84D0_C7480(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x78, 0, 0);
+	func_800DF9C8_EE978(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x78, 0, 0);
 
 	if ((D_80052B34->typeIndex != 7) || !(D_80052B34->forwardSpeed < 0.0f)) {
 		randVal = func_800038E0_44E0();
@@ -3674,11 +3675,11 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 
 	D_80159320 |= 0x800;
 	D_80052B34->unk26 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	D_80052B34->unk22 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	D_80052B34->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->unk24 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 
 	if (D_80052B34->typeIndex == 0) {
-		func_80124170_133120(playerX, (func_800B84D0_C7480(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
+		func_80124170_133120(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
 		func_80124118_1330C8(D_80052B34, 0x96);
 	}
 }
@@ -3700,7 +3701,7 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 	if (((s32)(((u32)*tilePtr << 0x16) >> 0x1C) >= 8) && ((s32)(((u32)*tilePtr << 0x16) >> 0x1C) < 0xD) &&
 		((texBlockMap[(a1 / 4) * 0x40 + (a3 / 4)] & 0xF) == 7) && (((u32)*tilePtr >> 0xF) != 1)) {
 		*tilePtr = (*tilePtr & 0xFC3F) | 0x380;
-		func_800DF038_EDFE8(sp36, (func_800B84D0_C7480(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
+		func_800DF038_EDFE8(sp36, (GetTerrainHeightFixed(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
 		RemoveAlien(arg0);
 		return 1;
@@ -3722,7 +3723,7 @@ void func_800BC760_CB710(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 	s32 outerRadius;
 
 	D_80052B58 = 0x80;
-	groundHeight = func_800B84D0_C7480(arg0, arg2) >> 8;
+	groundHeight = GetTerrainHeightFixed(arg0, arg2) >> 8;
 	if (groundHeight < waterLevel) {
 		groundHeight = waterLevel;
 	}
@@ -3957,7 +3958,7 @@ void DisplayGates(void)
 				s32 absAnim;
 				s16 gateY;
 
-				func_800B84D0_C7480(
+				GetTerrainHeightFixed(
 					D_8003E0FC_3ECFC[currentLevel - 1][i].xPosition << 8,
 					D_8003E0FC_3ECFC[currentLevel - 1][i].zPosition << 8);
 
@@ -4000,7 +4001,7 @@ s32 func_800BD688_CC638(s16 targetX, s16 targetY, s16 targetZ, VehicleInstance *
 	s32 absZ;
 	s32 height;
 	u32 distSq;
-	height = func_800B84D0_C7480(targetX, targetZ) >> 8;
+	height = GetTerrainHeightFixed(targetX, targetZ) >> 8;
 	if (height < waterLevel)
 	{
 		height = waterLevel;
@@ -4228,7 +4229,7 @@ void func_800BDDCC_CCD7C(void) {
 	if ((D_80151DD0 == 1) && ((D_80052A8C % 5U) == 0)) {
 		x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
 		z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
-		value = func_800B84D0_C7480(x, z);
+		value = GetTerrainHeightFixed(x, z);
 		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
 	}
@@ -4239,7 +4240,7 @@ void func_800BDDCC_CCD7C(void) {
 		if (((u32)value % 3U) == 0) {
 			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
-			value = func_800B84D0_C7480(x, z);
+			value = GetTerrainHeightFixed(x, z);
 			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
 			value = D_80052A8C;
@@ -4249,7 +4250,7 @@ void func_800BDDCC_CCD7C(void) {
 		if (((u32)value % 9U) == 0) {
 			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
-			func_800DF9C8_EE978(x, (s16)(func_800B84D0_C7480(x, z) >> 8), z, 0x32, 0, 0);
+			func_800DF9C8_EE978(x, (s16)(GetTerrainHeightFixed(x, z) >> 8), z, 0x32, 0, 0);
 		}
 	}
 	if ((D_80151DD0 == 3) || (D_80151DD0 == 4)) { // at max human meter and after Black Adam death
@@ -4269,7 +4270,7 @@ void func_800BDDCC_CCD7C(void) {
 		if (((u32)value % 5U) == 0) {
 			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
-			value = func_800B84D0_C7480(x, z);
+			value = GetTerrainHeightFixed(x, z);
 			func_800DF9C8_EE978(x, (s16)(value >> 8), z, (func_800038E0_44E0() % 0x32) + 0x3C, 0, 0);
 			value = D_80052A8C;
 		}
@@ -4278,7 +4279,7 @@ void func_800BDDCC_CCD7C(void) {
 		if (((u32)value % 10U) == 3) {
 			x = ((func_800038E0_44E0() / 32) + D_80052B34->positionX) - 0x404;
 			z = ((func_800038E0_44E0() / 32) + D_80052B34->positionZ) - 0x404;
-			value = func_800B84D0_C7480(x, z);
+			value = GetTerrainHeightFixed(x, z);
 			
 			CreateLightningEffect(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
 		}

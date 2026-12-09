@@ -2,7 +2,7 @@
 
 ## Incorrect ASM
 
-Inlining both coordinate differences into `func_80003824_4424` evaluated the Z loads first and used temporary registers for the differences:
+Inlining both coordinate differences into `Atan2s` evaluated the Z loads first and used temporary registers for the differences:
 
 ```asm
 subu t3,t1,t2
@@ -16,7 +16,7 @@ mtc1 t3,f6
 ```c
 dx = inst->unk0 - D_80052B34->unk0;
 dz = inst->unk4 - D_80052B34->unk4;
-inst->unk6 = func_80003824_4424((f32)dx, (f32)dz) + 0x8000;
+inst->unk6 = Atan2s((f32)dx, (f32)dz) + 0x8000;
 ```
 
 ## Correct ASM
@@ -29,6 +29,6 @@ subu a2,t1,t2
 mtc1 a2,f6
 mtc1 a1,f4
 cvt.s.w f14,f6
-jal func_80003824_4424
+jal Atan2s
 cvt.s.w f12,f4
 ```

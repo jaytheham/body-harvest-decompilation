@@ -59,7 +59,7 @@ sh    t5,0x12(s1)
 -> Interpret the angle return as an unsigned halfword before applying the half-turn:
 
 ```c
-D_801575E0.unk12 = (u16)func_80003824_4424(deltaX, deltaZ) + 0x8000;
+D_801575E0.unk12 = (u16)Atan2s(deltaX, deltaZ) + 0x8000;
 ```
 
 -> No mask instruction remains, but the late conversion changes the temporary allocation to the exact target:

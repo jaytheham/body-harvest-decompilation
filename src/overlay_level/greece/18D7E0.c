@@ -897,7 +897,7 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 		break;
 
 	case 3: // snap the building instance actual position up to new ground level
-		buildingInstances[D_80159DDF].yCoord = func_800B84D0_C7480(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
+		buildingInstances[D_80159DDF].yCoord = GetTerrainHeightFixed(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
 		D_8015273E = 0;
 		D_80159DDF = 0xFF;
@@ -1255,10 +1255,10 @@ void func_802D6F7C_18FA8C(void)
 	sp30 = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052A00);
 	sp2C = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052AC0);
 
-	sp58 = D_80052B34->realXPosition + ((((f32)sins(D_80052B34->unk6)) / 32768.0) * sp5C);
-	sp54 = D_80052B34->realZPosition - ((((f32)coss(D_80052B34->unk6)) / 32768.0) * sp5C);
+	sp58 = D_80052B34->realXPosition + ((((f32)sins(D_80052B34->facing)) / 32768.0) * sp5C);
+	sp54 = D_80052B34->realZPosition - ((((f32)coss(D_80052B34->facing)) / 32768.0) * sp5C);
 	sp48 = sqrtf(((D_8004DCAC - sp58) * (D_8004DCAC - sp58)) + ((sp54 - D_8004DCB0) * (sp54 - D_8004DCB0)));
-	temp_v0 = func_80003824_4424(sp58 - D_8004DCAC, sp54 - D_8004DCB0) - D_80052B34->unk6;
+	temp_v0 = Atan2s(sp58 - D_8004DCAC, sp54 - D_8004DCB0) - D_80052B34->facing;
 	temp_a1 =
 		((f32)(-(
 				   (f32)coss((u16)temp_v0) / 32768.0) *
@@ -1276,10 +1276,10 @@ void func_802D6F7C_18FA8C(void)
 		sp30[i].unk8.unk0 -= temp_a1;
 	}
 
-	sp50 = D_80052B34->realXPosition - ((((f32)sins(D_80052B34->unk6)) / 32768.0) * sp5C);
-	sp4C = D_80052B34->realZPosition + ((((f32)coss(D_80052B34->unk6)) / 32768.0) * sp5C);
+	sp50 = D_80052B34->realXPosition - ((((f32)sins(D_80052B34->facing)) / 32768.0) * sp5C);
+	sp4C = D_80052B34->realZPosition + ((((f32)coss(D_80052B34->facing)) / 32768.0) * sp5C);
 	sp48 = sqrtf(((D_8004DCB4 - sp50) * (D_8004DCB4 - sp50)) + ((sp4C - D_8004DCB8) * (sp4C - D_8004DCB8)));
-	temp_v0 = func_80003824_4424(sp50 - D_8004DCB4, sp4C - D_8004DCB8) - D_80052B34->unk6;
+	temp_v0 = Atan2s(sp50 - D_8004DCB4, sp4C - D_8004DCB8) - D_80052B34->facing;
 	temp_a1 = (((f32)(-((((f32)
 							  coss((u16)temp_v0))) /
 						32768.0) *
@@ -1517,7 +1517,7 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	alien->unkA = func_8009395C_A290C(arg0, alien->unk6);
 	alien->unk8 = func_8009395C_A290C(arg0, alien->unk6 + 0x4000);
 
-	if (((func_800B84D0_C7480(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
+	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
 		func_80088760_97710(alien);
 	}
 
@@ -2641,10 +2641,10 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 						sp90 = alienInstances[alienInstances[arg0].parentIndex].positionZ - D_80052B34->positionZ;
 						func_80102DDC_111D8C(
 							D_80052B34,
-							func_80003824_4424(-sp94, -sp90),
+							Atan2s(-sp94, -sp90),
 							(sp8C / 295.41015625f) + 8192.0f,
 							(sp8C * 0x32) / 1210000.0f);
-						D_80052B34->unk22 = 1000 - (func_800038E0_44E0() % 2000);
+						D_80052B34->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
 						D_80052B34->unk24 = 1000 - (func_800038E0_44E0() % 2000);
 						D_80052B34->unk26 = 1000 - (func_800038E0_44E0() % 2000);
 					}
@@ -2688,7 +2688,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				sp70 = ((f32)sins(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
 				randomBase = -(((f32)coss(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
-				D_80052B34->unk22 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				D_80052B34->yawVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				D_80052B34->unk24 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				D_80052B34->unk26 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				alienInstances[arg0].animCounter = 0;

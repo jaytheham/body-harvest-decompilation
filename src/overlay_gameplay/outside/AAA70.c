@@ -193,7 +193,7 @@ void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2)
 	s16 sp34;
 	s16 var_v1;
 
-	sp36 = func_80003824_4424((f32)(D_80052B34->positionZ - arg1), (f32)(D_80052B34->positionX - arg0)) - cameraViewYaw;
+	sp36 = Atan2s((f32)(D_80052B34->positionZ - arg1), (f32)(D_80052B34->positionX - arg0)) - cameraViewYaw;
 	sp34 = ((150.0 * ((f32)sins(sp36) / 32768.0)) + (displayWidth >> 1));
 	var_v1 = ((150.0 * ((f32)coss(sp36) / 32768.0)) + (screenHeight >> 1));
 	if (sp34 > 0x117)
@@ -1251,7 +1251,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 		D_801591AC = D_801591B0;
 		gameplayMode = D_80052AE0;
-		D_80052B34->unk6 = D_801591D4;
+		D_80052B34->facing = D_801591D4;
 		pauseMenuAlpha_Write = pauseMenuAlpha - 1;
 		pendingSelection = selectedIndex.word;
 	}
@@ -1787,7 +1787,7 @@ void OpenPauseMenuIfStartPressed(void) {
 		pauseMenuAlpha = 0xFF;
 		pauseMenuQuitConfirm = 0;
 		D_80050AD0 = D_80050AD4;
-		D_801591D4 = D_80052B34->unk6;
+		D_801591D4 = D_80052B34->facing;
 		D_8014ED40 = inventorySelect;
 		PlaySound2D(0xC6);
 	}
@@ -2250,8 +2250,8 @@ void func_800A2D98_B1D48(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
   D_80052B40.unk0 = arg0;
   D_80052B40.unk2 = arg1;
   D_80052B40.unk4 = arg2;
-  D_80052B48.unk0 = func_80003824_4424(D_80052B2C->unk14 - D_80052B2C->unk8, D_80052B2C->unkC - D_80052B2C->unk0);
- D_80052B48.unk2 = D_8014F618.unk6D << 8; D_80052B48.unk4 = 0x4000 - func_80003824_4424(D_80052B2C->unk4 - pointY, flatDistI); if (!D_8004795C) { } pulse = (s16) (((f32) D_8014F618.unk6F) + distScale); D_80052B50.unk4 = pulse; D_80052B50.unk2 = pulse; D_80052B50.unk0 = pulse;
+  D_80052B48.unk0 = Atan2s(D_80052B2C->unk14 - D_80052B2C->unk8, D_80052B2C->unkC - D_80052B2C->unk0);
+ D_80052B48.unk2 = D_8014F618.unk6D << 8; D_80052B48.unk4 = 0x4000 - Atan2s(D_80052B2C->unk4 - pointY, flatDistI); if (!D_8004795C) { } pulse = (s16) (((f32) D_8014F618.unk6F) + distScale); D_80052B50.unk4 = pulse; D_80052B50.unk2 = pulse; D_80052B50.unk0 = pulse;
   func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
   gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
   gSPDisplayList(displayListCursor++, (u32) D_100ACB0);

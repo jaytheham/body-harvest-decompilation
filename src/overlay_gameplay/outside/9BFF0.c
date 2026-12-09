@@ -244,10 +244,10 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	AlienInstance *inst;
 
 	inst = &alienInstances[arg0];
-	func_800FB44C_10A3FC(D_80052B34, inst->positionX);
-	func_800FB468_10A418(D_80052B34, inst->positionY + 0xA);
-	func_800FB484_10A434(D_80052B34, inst->positionZ);
-	func_800FB430_10A3E0(D_80052B34, 0.0f);
+	SetVehiclePositionX(D_80052B34, inst->positionX);
+	SetVehiclePositionY(D_80052B34, inst->positionY + 0xA);
+	SetVehiclePositionZ(D_80052B34, inst->positionZ);
+	SetVehicleForwardSpeed(D_80052B34, 0.0f);
 	tempPtr = &D_8014ECE4;
 	if ((((*tempPtr) < 0) && (currentControllerStates[0].stick_x > 0)) || (((*tempPtr) > 0) && (currentControllerStates[0].stick_x < 0)))
 	{
@@ -1674,10 +1674,10 @@ void func_80090C14_9FBC4(u8 arg0)
 
 	diffX = alienInstances[arg0].targetX - alienInstances[arg0].positionX;
 	diffZ = alienInstances[arg0].targetZ - alienInstances[arg0].positionZ;
-	targetAngle = func_80003824_4424(-diffZ, diffX);
+	targetAngle = Atan2s(-diffZ, diffX);
 	diffX = D_80052B34->positionX - alienInstances[arg0].positionX;
 	diffZ = D_80052B34->positionZ - alienInstances[arg0].positionZ;
-	playerAngle = func_80003824_4424(diffX, diffZ);
+	playerAngle = Atan2s(diffX, diffZ);
 	if (BH_ABS(targetAngle - playerAngle) < 0x4000)
 	{
 		targetAngle += 0x8000;
@@ -2152,7 +2152,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp5A].unk0, D_8014DD50[sp5A].unk2, D_8014DD50[sp5A].unk4 + 0x1E,
 					 &sp74.value, &sp70.value, &sp6C.value);
 			func_800DE9B8_ED968(sp74.half[1], sp70.half[1], sp6C.half[1], 0xFF);
-			func_800DEE5C_EDE0C(sp74.half[1], (func_800B84D0_C7480(sp74.half[1], sp6C.half[1]) >> 8) + 5, sp6C.half[1], 0x78, 0x10);
+			func_800DEE5C_EDE0C(sp74.half[1], (GetTerrainHeightFixed(sp74.half[1], sp6C.half[1]) >> 8) + 5, sp6C.half[1], 0x78, 0x10);
 			CreateDirectionalSparksEffect(sp74.half[1], sp70.half[1], sp6C.half[1], (s8)(s32)(sp60 * 127.0f), 0x50,
 								(s32)(sp5C * 127.0f), 0x3C, 0xFF, 0x50, 0x28, 0xFF, 0xFF, 0x80);
 			func_800DEA08_ED9B8(sp74.half[1], sp70.half[1], sp6C.half[1], 0x96, 8, 6, 0x28, 0xC8, 0x1E, 0x1E, 0x1E);
@@ -2898,14 +2898,14 @@ s16 func_8009395C_A290C(u8 arg0, s16 arg1)
 	s16 sp1F;
 	sp24 = ((f32)coss(arg1) / 32768.0) * 30.0;
 	sp20 = ((f32)sins(arg1) / 32768.0) * 30.0;
-	sp1E = func_800B84D0_C7480((alienInstances[arg0].positionX - sp24),
+	sp1E = GetTerrainHeightFixed((alienInstances[arg0].positionX - sp24),
 							   (alienInstances[arg0].positionZ - sp20)) >>
 		   8;
-	sp1F = func_800B84D0_C7480(
+	sp1F = GetTerrainHeightFixed(
 			   (alienInstances[arg0].positionX + sp24),
 			   (alienInstances[arg0].positionZ + sp20)) >>
 		   8;
-	return func_80003824_4424(100.0f, (sp1E - sp1F));
+	return Atan2s(100.0f, (sp1E - sp1F));
 }
 
 // AI - Speed control from distance parameter
@@ -3050,14 +3050,14 @@ void func_80093C7C_A2C2C(u8 arg0)
 
 			if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 			{
-				height = (func_800B84D0_C7480(x, z) >> 8) + 0x32;
+				height = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
 				func_800DEA08_ED9B8(x, height, z, 0xC8, 0x14, 0, 0x32, 0xC8, 0x88, 0x67, 0x11);
 				func_800DEE5C_EDE0C(x, (s16)(height - 0x28), z, 0x50, 0x14);
 				func_80135D44_144CF4(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 3.0f);
 			}
 			else
 			{
-				sign = (func_800B84D0_C7480(x, z) >> 8) + 0x14;
+				sign = (GetTerrainHeightFixed(x, z) >> 8) + 0x14;
 				func_800DEA08_ED9B8(x, sign, z, 0x64, 0xA, 0, 0x1E, 0xC8, 0x88, 0x67, 0x11);
 				func_80135D44_144CF4(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 2.0f);
 			}
