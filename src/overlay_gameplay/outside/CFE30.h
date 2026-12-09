@@ -57,7 +57,7 @@ void func_800E5520_F44D0(s32 arg0, s32 arg1);
 void func_800E552C_F44DC(void);
 void func_800CBD1C_DACCC(s16);
 void func_800E75A0_F6550(s16 arg0, s16 arg1, s16 arg2);
-void DrawWaterSplashEffects(void);
+void func_800C978C_D873C(void);
 void func_800C1268_D0218(f32 arg0, f32 arg1, f32 arg2);
 void CreateEffectInSlot(u8 arg0, u8 arg1, s32 arg2);
 void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3);
