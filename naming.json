@@ -1,31 +1,31 @@
 {
-  "generated": "2026-12-09T04:03:24Z",
-  "commit": "c132edaf0f0d9b7152c3de753a38cb2767966ee5",
+  "generated": "2026-12-09T05:09:22Z",
+  "commit": "f1ac1bfe9622bb36f2205fa709eb603a8ecafd46",
   "version": "us",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 3047,
-      "named": 908,
-      "unnamed": 2139,
+      "named": 916,
+      "unnamed": 2131,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 392,
-        "untagged": 504
+        "untagged": 512
       },
       "by_tier": {
         "high": 293,
         "medium": 111,
         "low": 0,
-        "none": 504
+        "none": 512
       },
       "groups": {
         "core": {
           "total": 352,
-          "named": 134,
-          "unnamed": 218,
+          "named": 141,
+          "unnamed": 211,
           "segment_address": 0
         },
         "libultra": {
@@ -36,8 +36,8 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 406,
-          "unnamed": 1499,
+          "named": 407,
+          "unnamed": 1498,
           "segment_address": 0
         },
         "overlay_level": {
@@ -49,8 +49,8 @@
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 576,
-        "unnamed": 2139,
+        "named": 584,
+        "unnamed": 2131,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
@@ -59,20 +59,20 @@
     "globals": {
       "kind": "globals",
       "total": 5283,
-      "named": 770,
-      "unnamed": 4353,
+      "named": 777,
+      "unnamed": 4346,
       "segment_address": 160,
       "by_source": {
         "EXE": 130,
         "TRACE": 15,
         "GUESS": 109,
-        "untagged": 516
+        "untagged": 523
       },
       "by_tier": {
         "high": 212,
         "medium": 42,
         "low": 0,
-        "none": 516
+        "none": 523
       },
       "groups": {
         "core": {
@@ -95,8 +95,8 @@
         },
         "overlay_gameplay": {
           "total": 2452,
-          "named": 127,
-          "unnamed": 2210,
+          "named": 134,
+          "unnamed": 2203,
           "segment_address": 115
         },
         "overlay_level": {
@@ -114,8 +114,8 @@
       },
       "excluding_libultra": {
         "total": 4903,
-        "named": 396,
-        "unnamed": 4347,
+        "named": 403,
+        "unnamed": 4340,
         "segment_address": 160
       },
       "symbol_file_only": {
