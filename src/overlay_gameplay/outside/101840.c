@@ -713,7 +713,8 @@ s32 func_800F384C_1027FC(UnkF9230Arg0 *arg0, s16 arg1, volatile s16 arg2, s16 ar
 	return sp36_s32;
 }
 
-s16 func_800F3990_102940(u8 arg0, u8 arg1) {
+// US func_800F3990_102940 (src: GUESS, high)
+s16 AllocateWalker(u8 arg0, u8 arg1) {
 	UnkF9230ShadowWalker *walker;
 	s16 angleStep;
 	u8 slot;
