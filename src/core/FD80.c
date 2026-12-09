@@ -6,6 +6,7 @@
 #include "core/AD60.h"
 #include "overlay_gameplay/entry.h"
 #include "core/FD80.h"
+#include "libultra/include/PRinternal/viint.h"
 #include "core/53F0.h"
 #include "core/53D0.h"
 #include "core/12C80.h"
@@ -417,6 +418,7 @@ void GameThreadMain(void *arg0) {
 	func_800056A8_62A8();
 	osRecvMesg(&controllerInitDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80001984_2584();
+	LoadDisplaySettings();
 	osSyncPrintf("level data %x\n", 0x28928);
 	loadFrontendData();
 	func_80070270(1);
@@ -441,6 +443,28 @@ void func_8000FF88_10B88(void) {
 	osSendMesg(&__osSiAccessQueue, 0, 0);
 }
 
-// Widescreen (anamorphic 16:9) projection for outside gameplay, toggled from the pause menu. Starts off.
+// Widescreen (anamorphic 16:9) projection for outside gameplay, toggled from the pause menu and saved with the
+// other display options (displaySettings in 1050.c). Starts off.
 // Lives in core so the setting survives gameplay overlay reloads.
 s32 widescreenEnabled = 0;
+
+#ifndef VI_CTRL_ANTIALIAS_MODE_2
+#define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
+#endif
+
+// Push displaySettings (1050.c) to the VI and widescreenEnabled. The VI change takes effect on the next VI
+// context swap, like osViSetSpecialFeatures; mode 0 AA + dither filter on is the game's default.
+void ApplyDisplaySettings(void) {
+	u32 saveMask = __osDisableInt();
+
+	__osViNext->control &= ~(VI_CTRL_ANTIALIAS_MASK | VI_CTRL_DITHER_FILTER_ON);
+	if (displaySettings & DISPLAY_SETTING_ANTIALIAS_OFF) {
+		__osViNext->control |= VI_CTRL_ANTIALIAS_MODE_2; /* AA disabled, resampling enabled */
+	}
+	if (!(displaySettings & DISPLAY_SETTING_DITHER_OFF)) {
+		__osViNext->control |= VI_CTRL_DITHER_FILTER_ON;
+	}
+	__osViNext->state |= VI_STATE_CTRL_UPDATED;
+	__osRestoreInt(saveMask);
+	widescreenEnabled = (displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0;
+}

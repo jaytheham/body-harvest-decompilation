@@ -18,7 +18,6 @@
 #include "core/1B100.h"
 #include "core/12C80.h"
 #include "core/FD80.h"
-#include "libultra/include/PRinternal/viint.h"
 
 u32 D_8013D540_14C4F0[16] = {
 	0xFFFFFFFF, 0xFFFFFF00, 0xFFFFFFFF, 0xFFFFFF00,
@@ -963,46 +962,6 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_ITEM_DITHER 0x11
 #define PAUSE_ITEM_WIDESCREEN 0x12
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
-#ifndef VI_CTRL_ANTIALIAS_MODE_2
-#define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
-#endif
-
-// True when the VI is set to an anti-aliasing mode (mode 0 or 1).
-static s32 IsViAntialiasEnabled(void) {
-	return (__osViNext->control & VI_CTRL_ANTIALIAS_MASK) < VI_CTRL_ANTIALIAS_MODE_2;
-}
-
-// Switch VI anti-aliasing on (mode 0, as set by OS_VI_DITHER_FILTER_ON) or off (mode 2, resample only).
-// Applied on the next VI context swap, like osViSetSpecialFeatures.
-static void SetViAntialias(s32 enable) {
-	u32 saveMask = __osDisableInt();
-
-	__osViNext->control &= ~VI_CTRL_ANTIALIAS_MASK;
-	if (!enable) {
-		__osViNext->control |= VI_CTRL_ANTIALIAS_MODE_2;
-	}
-	__osViNext->state |= VI_STATE_CTRL_UPDATED;
-	__osRestoreInt(saveMask);
-}
-
-// True when the VI dither filter is enabled (only applied by the hardware while VI anti-aliasing is on).
-static s32 IsViDitherFilterEnabled(void) {
-	return (__osViNext->control & VI_CTRL_DITHER_FILTER_ON) != 0;
-}
-
-// Switch the VI dither filter on or off without touching the anti-aliasing mode
-// (unlike OS_VI_DITHER_FILTER_ON/OFF, which also rewrite the AA bits).
-static void SetViDitherFilter(s32 enable) {
-	u32 saveMask = __osDisableInt();
-
-	if (enable) {
-		__osViNext->control |= VI_CTRL_DITHER_FILTER_ON;
-	} else {
-		__osViNext->control &= ~VI_CTRL_DITHER_FILTER_ON;
-	}
-	__osViNext->state |= VI_STATE_CTRL_UPDATED;
-	__osRestoreInt(saveMask);
-}
 
 /* Blank menu label, also used by AE0E0.c. */
 const char D_801426B8_151668[] = " ";
@@ -1183,9 +1142,9 @@ void UpdateAndDrawPauseMenu(void) {
 			icon = pauseMenuItemIcons[item];
 
 			iconAlpha = pauseMenuAlpha;
-			if (((item == PAUSE_ITEM_ANTIALIAS) && !IsViAntialiasEnabled()) ||
-				((item == PAUSE_ITEM_DITHER) && !IsViDitherFilterEnabled()) ||
-				((item == PAUSE_ITEM_WIDESCREEN) && !widescreenEnabled)) {
+			if (((item == PAUSE_ITEM_ANTIALIAS) && (displaySettings & DISPLAY_SETTING_ANTIALIAS_OFF)) ||
+				((item == PAUSE_ITEM_DITHER) && (displaySettings & DISPLAY_SETTING_DITHER_OFF)) ||
+				((item == PAUSE_ITEM_WIDESCREEN) && !(displaySettings & DISPLAY_SETTING_WIDESCREEN))) {
 				iconAlpha = (iconAlpha * PAUSE_TOGGLE_OFF_ALPHA) / 0xFF;
 			}
 
@@ -1212,12 +1171,13 @@ void UpdateAndDrawPauseMenu(void) {
 	} while (i--);
 
 	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (pauseMenuAlpha == 0xFF)) {
+		// Applied immediately and saved to EEPROM (global, not per slot).
 		if (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) {
-			widescreenEnabled = !widescreenEnabled;
+			ToggleDisplaySetting(DISPLAY_SETTING_WIDESCREEN);
 		} else if (selectedIndex.word == PAUSE_SLOT_DITHER) {
-			SetViDitherFilter(!IsViDitherFilterEnabled());
+			ToggleDisplaySetting(DISPLAY_SETTING_DITHER_OFF);
 		} else {
-			SetViAntialias(!IsViAntialiasEnabled());
+			ToggleDisplaySetting(DISPLAY_SETTING_ANTIALIAS_OFF);
 		}
 		PlaySound2D(0xC6);
 		gDPPipeSync(displayListCursor++);

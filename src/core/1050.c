@@ -1130,6 +1130,42 @@ void func_80002D58_3958(void) {
 	}
 }
 
+/*
+ * Global display options from the pause menu (anti-aliasing, dither filter, widescreen), shared by all save slots.
+ * Stored in global EEPROM byte 0x005, which vanilla never writes (see docs/save-format.md). 0 = vanilla defaults,
+ * so existing saves load unchanged.
+ */
+u8 displaySettings = 0;
+s32 displaySettingsSavePending = 0;
+
+// Game thread: flip a DISPLAY_SETTING_* bit, apply it and queue the EEPROM write on the controller thread.
+void ToggleDisplaySetting(s32 bit) {
+	displaySettings ^= bit;
+	ApplyDisplaySettings();
+	displaySettingsSavePending = 1;
+}
+
+// Game thread, after guess_restoreSavedData has validated (or wiped) the buffer.
+void LoadDisplaySettings(void) {
+	displaySettings = saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] & DISPLAY_SETTINGS_MASK;
+	ApplyDisplaySettings();
+}
+
+// Controller thread: byte 0x005 and the global checksum (0x002) are both in EEPROM block 0, so patch the
+// checksum by the difference and write just that block.
+static void SaveDisplaySettings(void) {
+	u8 settings = displaySettings; /* read once: the game thread may toggle again meanwhile */
+	u16 checksum = saveFileBuffer[2] + (saveFileBuffer[3] << 8);
+
+	checksum += settings - saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET];
+	saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = settings;
+	saveFileBuffer[2] = checksum & 0xFF;
+	saveFileBuffer[3] = checksum >> 8;
+	if (D_80047608 != 0) {
+		osEepromLongWrite(&motorMesgQueue, 0, saveFileBuffer, EEPROM_BLOCK_SIZE);
+	}
+}
+
 void guess_deleteSavedData(void)
 {
 	u8 *var_v0;
@@ -1139,6 +1175,7 @@ void guess_deleteSavedData(void)
 		osSyncPrintf("SCRUB GAMENOTE\n");
 		var_v0 = &saveFileBuffer; new_var = 0; var_v1 = &D_8004337D;
 		do { var_v0++; *(var_v0 - 1) = new_var; } while (((u32) var_v0) < ((u32) var_v1));
+		saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = displaySettings; // display options survive a wipe
 		WriteDefaultHighScoresToSaveBuffer();
 		func_800021CC_2DCC(new_var);
 		func_800021CC_2DCC(1);
@@ -1209,6 +1246,11 @@ void func_80002EF8_3AF8(void *arg0)
 		func_800020E0_2CE0(D_80047F88, D_80047F8C);
 		D_800476A0 = 0;
 		break;
+	}
+
+	if (displaySettingsSavePending) {
+		displaySettingsSavePending = 0;
+		SaveDisplaySettings();
 	}
 
 	func_8000FF40_10B40();

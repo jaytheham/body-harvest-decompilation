@@ -42,6 +42,9 @@ extern s32 func_80004498_5098(f32 arg0);
 void func_800044D4_50D4(s16 *arg0, s32 *arg1, s16 *arg2);
 void getSaveFileName(s32, u8*);
 void guess_deleteSavedData(void);
+void ApplyDisplaySettings(void);
+void ToggleDisplaySetting(s32 bit);
+void LoadDisplaySettings(void);
 void guess_loadSavedGame(s32 arg0);
 void guess_prepareToSaveGame(s32 arg0);
 void guess_restoreSavedData(void);
@@ -127,6 +130,14 @@ extern s32 D_800476C0;
 extern Unk800476C8 D_800476C8[2];
 extern s32 D_80047708;
 extern u8 D_800431C8;
+
+/* Global display options (pause menu), saved in global EEPROM byte 0x005. Bits set = changed from default. */
+#define SAVE_DISPLAY_SETTINGS_OFFSET 5
+#define DISPLAY_SETTING_ANTIALIAS_OFF 0x01
+#define DISPLAY_SETTING_DITHER_OFF 0x02
+#define DISPLAY_SETTING_WIDESCREEN 0x04
+#define DISPLAY_SETTINGS_MASK 0x07
+extern u8 displaySettings;
 extern u8 D_80043243;
 extern s32 D_800476C8_words[16]; // Word view of the same matrix scratch buffer.
 extern s32 D_800476F0; // Scratch matrix entry at byte offset 0x28.
