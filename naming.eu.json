@@ -1,31 +1,31 @@
 {
-  "generated": "2026-12-09T05:12:39Z",
-  "commit": "f1ac1bfe9622bb36f2205fa709eb603a8ecafd46",
+  "generated": "2026-12-09T06:23:51Z",
+  "commit": "ba67e0b4638b7d712744f20d4fcbf6ae68690828",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 2719,
-      "named": 588,
-      "unnamed": 2131,
+      "named": 615,
+      "unnamed": 2104,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 392,
-        "untagged": 184
+        "untagged": 211
       },
       "by_tier": {
         "high": 293,
         "medium": 111,
         "low": 0,
-        "none": 184
+        "none": 211
       },
       "groups": {
         "core": {
           "total": 352,
-          "named": 141,
-          "unnamed": 211,
+          "named": 142,
+          "unnamed": 210,
           "segment_address": 0
         },
         "libultra": {
@@ -36,8 +36,8 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 407,
-          "unnamed": 1498,
+          "named": 433,
+          "unnamed": 1472,
           "segment_address": 0
         },
         "overlay_level": {
@@ -49,8 +49,8 @@
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 584,
-        "unnamed": 2131,
+        "named": 611,
+        "unnamed": 2104,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
@@ -59,20 +59,20 @@
     "globals": {
       "kind": "globals",
       "total": 4983,
-      "named": 662,
-      "unnamed": 4161,
+      "named": 674,
+      "unnamed": 4149,
       "segment_address": 160,
       "by_source": {
         "EXE": 128,
         "TRACE": 15,
         "GUESS": 109,
-        "untagged": 410
+        "untagged": 422
       },
       "by_tier": {
         "high": 210,
         "medium": 42,
         "low": 0,
-        "none": 410
+        "none": 422
       },
       "groups": {
         "core": {
@@ -95,8 +95,8 @@
         },
         "overlay_gameplay": {
           "total": 2391,
-          "named": 134,
-          "unnamed": 2142,
+          "named": 146,
+          "unnamed": 2130,
           "segment_address": 115
         },
         "overlay_level": {
@@ -114,8 +114,8 @@
       },
       "excluding_libultra": {
         "total": 4703,
-        "named": 382,
-        "unnamed": 4161,
+        "named": 394,
+        "unnamed": 4149,
         "segment_address": 160
       },
       "symbol_file_only": {
@@ -209,20 +209,20 @@
     "fields": {
       "kind": "fields",
       "total": 4216,
-      "named": 2700,
-      "unnamed": 1516,
+      "named": 2704,
+      "unnamed": 1512,
       "segment_address": 0,
       "by_source": {
         "EXE": 60,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2578
+        "untagged": 2582
       },
       "by_tier": {
         "high": 82,
         "medium": 40,
         "low": 0,
-        "none": 2578
+        "none": 2582
       },
       "groups": {
         "IMAGE": {
@@ -1829,8 +1829,8 @@
         },
         "VehicleInstance": {
           "total": 46,
-          "named": 19,
-          "unnamed": 27,
+          "named": 23,
+          "unnamed": 23,
           "segment_address": 0
         },
         "Unk8007CAA8_6A40": {
@@ -4068,8 +4068,8 @@
       },
       "excluding_libultra": {
         "total": 2569,
-        "named": 1100,
-        "unnamed": 1469,
+        "named": 1104,
+        "unnamed": 1465,
         "segment_address": 0
       }
     },
