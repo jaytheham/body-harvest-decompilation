@@ -8129,16 +8129,163 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 	}
 }
 
+// Sum the uphill terrain gradient at each of the vehicle's corners that sits on steep ground.
+// Returns 0 if none of the corners are on steep ground.
+static s32 GetSteepCornerGradient(VehicleInstance *arg0, f32 *gradX, f32 *gradZ) {
+	s32 i;
+	s32 found;
+	s16 cornerX;
+	s16 cornerZ;
+
+	found = 0;
+	*gradX = 0.0f;
+	*gradZ = 0.0f;
+	for (i = 0; i < 4; i++) {
+		cornerX = (s16)(s32)(D_80159D78[i] + arg0->realXPosition);
+		cornerZ = (s16)(s32)(D_80159D98[i] + arg0->realZPosition);
+		if (func_800FAA08_1099B8(cornerX, cornerZ) >= 0xA) {
+			*gradX += (f32)((func_800B84D0_C7480(cornerX + 0x80, cornerZ) >> 8) - (func_800B84D0_C7480(cornerX - 0x80, cornerZ) >> 8));
+			*gradZ += (f32)((func_800B84D0_C7480(cornerX, cornerZ + 0x80) >> 8) - (func_800B84D0_C7480(cornerX, cornerZ - 0x80) >> 8));
+			found = 1;
+		}
+	}
+	return found;
+}
+
+// When a grounded vehicle is blocked by terrain too steep to climb, remove the uphill part of
+// its movement so it slides along the edge of the slope instead of stopping dead.
+// Head-on hits are left to the normal stop.
+// Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
+static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
+	f32 gradX;
+	f32 gradZ;
+	f32 len;
+	f32 into;
+	f32 slideX;
+	f32 slideZ;
+	f32 ratio;
+	s32 attempt;
+
+	if (!GetSteepCornerGradient(arg0, &gradX, &gradZ)) {
+		return 0;
+	}
+	len = sqrtf((gradX * gradX) + (gradZ * gradZ));
+	if (len < 1.0f) {
+		return 0;
+	}
+	gradX /= len;
+	gradZ /= len;
+
+	// Only handle movement going up the slope.
+	into = (moveX * gradX) + (moveZ * gradZ);
+	if (into <= 0.0f) {
+		return 0;
+	}
+
+	slideX = moveX - (gradX * into);
+	slideZ = moveZ - (gradZ * into);
+	ratio = sqrtf((slideX * slideX) + (slideZ * slideZ)) / sqrtf((moveX * moveX) + (moveZ * moveZ));
+	// Nearly head-on: just stop like before.
+	if (ratio < 0.17f) {
+		return 0;
+	}
+
+	for (attempt = 0; attempt < 2; attempt++) {
+		// Nudge slightly away from the slope so the blocked corner doesn't keep catching on it.
+		func_800FB44C_10A3FC(arg0, D_80159194 + slideX - (gradX * into * 0.2f));
+		func_800FB484_10A434(arg0, D_80159198 + slideZ - (gradZ * into * 0.2f));
+		if (func_80110FB4_11FF64(arg0, 1) == 0) {
+			return ratio;
+		}
+		slideX *= 0.5f;
+		slideZ *= 0.5f;
+		ratio *= 0.5f;
+	}
+	return 0.0f;
+}
+
+// When a grounded vehicle is blocked by a building (or anything else), keep only the X or Z part
+// of its movement so it slides along the wall. Building footprints are aligned to the map grid,
+// so their walls run along X or Z. The axis with the most movement is tried first, at full and
+// then half distance. Head-on hits are left to the normal stop.
+// Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
+static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
+	f32 absX;
+	f32 absZ;
+	f32 moveLen;
+	f32 scale;
+	f32 kept;
+	s32 attempt;
+	s32 axis;
+	s32 useX;
+
+	absX = (moveX < 0.0f) ? -moveX : moveX;
+	absZ = (moveZ < 0.0f) ? -moveZ : moveZ;
+	moveLen = sqrtf((moveX * moveX) + (moveZ * moveZ));
+	if (moveLen <= 0.0f) {
+		return 0.0f;
+	}
+
+	for (attempt = 0; attempt < 2; attempt++) {
+		scale = (attempt == 0) ? 1.0f : 0.5f;
+		for (axis = 0; axis < 2; axis++) {
+			useX = ((axis == 0) == (absX >= absZ));
+			kept = ((useX ? absX : absZ) * scale) / moveLen;
+			// Nearly head-on: just stop like before.
+			if (kept < 0.17f) {
+				continue;
+			}
+			if (useX) {
+				func_800FB44C_10A3FC(arg0, D_80159194 + (moveX * scale));
+				func_800FB484_10A434(arg0, D_80159198);
+			} else {
+				func_800FB44C_10A3FC(arg0, D_80159194);
+				func_800FB484_10A434(arg0, D_80159198 + (moveZ * scale));
+			}
+			if (func_80110FB4_11FF64(arg0, 1) == 0) {
+				return kept;
+			}
+		}
+	}
+	return 0.0f;
+}
+
+// When a grounded vehicle is blocked, keep this frame's turning (at the previous position) so the
+// player can steer away from the obstacle instead of having to reverse. Returns 1 if that worked.
+static s32 TryTurnInPlace(VehicleInstance *arg0) {
+	s16 facing;
+
+	facing = arg0->unk6;
+	if (facing == D_801591A0) {
+		return 0;
+	}
+	func_801131D4_122184(arg0);
+	arg0->unk6 = facing;
+	return func_80110FB4_11FF64(arg0, 1) == 0;
+}
+
 s32 func_80113808_1227B8(VehicleInstance *arg0) {
 	f32 temp_f0;
 	f32 sp28;
 	f32 temp_f2;
 	s32 var_a2;
+	s32 slid;
+	s32 turnedInPlace;
+	f32 slideKept;
+	f32 savedSpeed;
+	f32 savedIncrementX;
+	f32 savedIncrementZ;
 
 	var_a2 = 0;
+	slid = 0;
+	turnedInPlace = 0;
 	func_8010FABC_11EA6C();
 
 	if (arg0->flags & VEHICLE_FLAG_NEEDS_COLLISION) {
+		// Building hits halve these inside the collision check; a vehicle that slides gets them back.
+		savedSpeed = arg0->forwardSpeed;
+		savedIncrementX = arg0->incrementX;
+		savedIncrementZ = arg0->incrementZ;
 		var_a2 = func_80110FB4_11FF64(arg0, 0);
 		if (var_a2 != 0) {
 			if ((arg0 == D_80052B34) && (D_801591AC == 6)) {
@@ -8166,13 +8313,23 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 				sp28 = arg0->realZPosition - D_80159198;
 				if ((var_a2 == 5) || (var_a2 == 6) || (var_a2 == 8) || (var_a2 == 9)) {
 					if (arg0 == D_80052B34) {
-						func_800FB44C_10A3FC(arg0, (temp_f2 / 2) + temp_f0);
-						func_800FB484_10A434(arg0, D_80159198);
-						var_a2 = func_80110FB4_11FF64(arg0, 1);
-						if (var_a2 != 0) {
-							func_800FB44C_10A3FC(arg0, D_80159194);
-							func_800FB484_10A434(arg0, (sp28 / 2) + D_80159198);
-							var_a2 = func_80110FB4_11FF64(arg0, 1);
+						slideKept = 0.0f;
+						if (var_a2 == 6) {
+							slideKept = TrySlideAlongSteepSlope(arg0, temp_f2, sp28);
+						}
+						if (slideKept <= 0.0f) {
+							slideKept = TrySlideAlongAxis(arg0, temp_f2, sp28);
+						}
+						if (slideKept > 0.0f) {
+							var_a2 = 0;
+							slid = 1;
+							// Scrape off speed in proportion to how directly the vehicle hit.
+							func_800FB430_10A3E0(arg0, savedSpeed * (0.5f + (slideKept * 0.5f)));
+							arg0->incrementX = savedIncrementX;
+							arg0->incrementZ = savedIncrementZ;
+						} else if (TryTurnInPlace(arg0)) {
+							var_a2 = 0;
+							turnedInPlace = 1;
 						}
 					}
 				}
@@ -8188,7 +8345,7 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 							func_800FDE00_10CDB0();
 						}
 					}
-				} else {
+				} else if (!slid) {
 					temp_f0 = arg0->forwardSpeed;
 					if (temp_f0 > 8.0f) {
 						D_80158C52 = (s16)(s32)((f32)D_80158C52 + (temp_f0 * 121.0f));
@@ -8196,6 +8353,13 @@ s32 func_80113808_1227B8(VehicleInstance *arg0) {
 						func_800FB430_10A3E0(arg0, (f32)((f64)temp_f0 * 0.73));
 					}
 				}
+			}
+
+			if (turnedInPlace) {
+				func_800FB430_10A3E0(arg0, 0.0f);
+				arg0->incrementX = 0.0f;
+				arg0->incrementY = 0.0f;
+				arg0->incrementZ = 0.0f;
 			}
 		}
 	}
