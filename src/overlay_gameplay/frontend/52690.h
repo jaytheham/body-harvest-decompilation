@@ -23,12 +23,12 @@ void func_80084508_549B8(u8 arg0);
 void func_8008472C_54BDC(u8 arg0);
 void func_800847E4_54C94(u8);
 void func_800853A8_55858(Vec3f *arg0, u8 *arg1, u8 *arg2, u16 arg3, u8 arg4);
-void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);
+void SpawnFrontendSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3);
 s32 ClampBetween1And80(s16 arg0);
-void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
+void CreateFrontendDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
 				 u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13);
-void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6);
-void func_80085FF0_564A0(u8 arg0);
+void CreateFrontendRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6);
+void UpdateFrontendSparksEffect(u8 arg0);
 void DrawCometTrailParticles(u8 arg0);
 s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg5);
 void func_800870AC_5755C(void);

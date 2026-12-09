@@ -1184,7 +1184,8 @@ void func_800853A8_55858(Vec3f *arg0, u8 *arg1, u8 *arg2, u16 arg3, u8 arg4) {
 }
 
 // Spawns a child particle with randomized direction or a radial position offset.
-void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
+// US func_800857D4_55C84 (src: GUESS, high)
+void SpawnFrontendSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	Frontend52690Unk8Motion *template;
 	Frontend52690Unk8Motion *spawn;
 	Vec3f random;
@@ -1258,7 +1259,8 @@ s32 ClampBetween1And80(s16 arg0) {
 }
 
 // Creates a particle system: allocates a parent entry and spawns multiple child particles
-void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
+// US func_80085CEC_5619C (src: GUESS, high)
+void CreateFrontendDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
 					 u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13) {
 	u8 temp_s5;
 	u8 i;
@@ -1304,14 +1306,15 @@ void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 	i = 0;
 	if (state.value > 0) {
 		do {
-			func_800857D4_55C84(temp_s5, &direction, arg6, arg7);
+			SpawnFrontendSparkParticle(temp_s5, &direction, arg6, arg7);
 			i++;
 		} while (i < arg8);
 	}
 }
 
 // AI - Creates a simpler particle effect: allocates parent entry and spawns child particles
-void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_80085EA8_56358 (src: GUESS, high)
+void CreateFrontendRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	u8 temp_s2;
 	s16 temp_v0;
 	s32 temp_v0_2;
@@ -1346,14 +1349,15 @@ void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 	var_s0 = 0;
 	if (temp_a0 > 0) {
 		do {
-			func_800857D4_55C84(temp_s2, 0, 0, 0);
+			SpawnFrontendSparkParticle(temp_s2, 0, 0, 0);
 			var_s0++;
 		} while (var_s0 < temp_a0);
 	}
 }
 
 // Updates particle interpolation, motion, fading, and rotation.
-void func_80085FF0_564A0(u8 arg0) {
+// US func_80085FF0_564A0 (src: GUESS, high)
+void UpdateFrontendSparksEffect(u8 arg0) {
 	Frontend52690Unk8Motion *startUnk8;
 	Frontend52690Unk8Motion *particle;
 	s16 currentIdx;
@@ -3436,7 +3440,7 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 1:
-				func_80085FF0_564A0(i);
+				UpdateFrontendSparksEffect(i);
 				break;
 
 			case 2:
@@ -4118,7 +4122,7 @@ void func_8008EEC4_5F374(void) {
 			sp60.z = (f32) ((func_800038E0_44E0() % 1000) - 1000);
 			NormalizeVec3f(&sp60, &sp60);
 			MultiplyVec3fByScalar(80.0f, &sp60, &sp60);
-			func_80085CEC_5619C((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, -1, 0, 0, 0x46, 0x19, 3,
+			CreateFrontendDirectionalSparksEffect((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, -1, 0, 0, 0x46, 0x19, 3,
 							0x6E, 0xFF, 0xFF, 0xFF, 3);
 			var_s1 = (var_s1 + 1) & 0xFF;
 		} while (var_s1 < 3);
@@ -4198,7 +4202,7 @@ void func_8008F1E0_5F690(void)
 			}
 			NormalizeVec3f(&sp90, &sp90);
 			MultiplyVec3fByScalar(250.0f, &sp90, &sp90);
-			func_80085CEC_5619C((s32)sp90.x, (s32)sp90.y, (s32)sp90.z, 0, 0, -1, 0x46, 0x1E, 3, 0x6E, 0xFF, 0xFF, 0xFF, 4);
+			CreateFrontendDirectionalSparksEffect((s32)sp90.x, (s32)sp90.y, (s32)sp90.z, 0, 0, -1, 0x46, 0x1E, 3, 0x6E, 0xFF, 0xFF, 0xFF, 4);
 			var_s1++;
 		} while (var_s1 < 3);
 	}
@@ -4423,7 +4427,7 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 2:
-			func_80085CEC_5619C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xA0, 0xF, 0x32, 0xFF, 0xFF, 0xFF, 1);
+			CreateFrontendDirectionalSparksEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xA0, 0xF, 0x32, 0xFF, 0xFF, 0xFF, 1);
 			break;
 
 		case 3:
@@ -4490,7 +4494,7 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 14:
-			func_80085CEC_5619C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xF0, 0xF, 0x32, 0xC8, 0xA0, 0xA, 1);
+			CreateFrontendDirectionalSparksEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xF0, 0xF, 0x32, 0xC8, 0xA0, 0xA, 1);
 			break;
 
 		case 15:
@@ -4556,7 +4560,7 @@ void func_8008FE98_60348(u8 arg0) {
 
 		case 29:
 			D_800DE0BD = 1;
-			func_80085CEC_5619C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0x8C, 0x28, 0x64, 0xFF, 0xFF, 0xFF, 1);
+			CreateFrontendDirectionalSparksEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0x8C, 0x28, 0x64, 0xFF, 0xFF, 0xFF, 1);
 			break;
 	}
 }
