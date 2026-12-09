@@ -33,7 +33,7 @@ void DrawCometTrailParticles(u8 arg0);
 s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg5);
 void func_800870AC_5755C(void);
 void func_800878A4_57D54(void);
-s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7);
+s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7);
 void func_80088BDC_5908C(void);
 void func_80088E18_592C8(void);
 u8 CreateFrontendChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);

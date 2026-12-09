@@ -1909,7 +1909,8 @@ void func_800878A4_57D54(void) {
 }
 
 // Spawns a solid particle with randomized motion and an optional child effect.
-s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7) {
+// US func_800885A0_58A50 (src: GUESS, high)
+s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7) {
 	s32 parentIndex;
 	FrontendSolidParticleState *particle;
 	FrontendSolidParticleMotion *motion;
