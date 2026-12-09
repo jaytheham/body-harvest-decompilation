@@ -440,3 +440,7 @@ void func_8000FF40_10B40(void) {
 void func_8000FF88_10B88(void) {
 	osSendMesg(&__osSiAccessQueue, 0, 0);
 }
+
+// Widescreen (anamorphic 16:9) projection for outside gameplay, toggled from the pause menu. Starts off.
+// Lives in core so the setting survives gameplay overlay reloads.
+s32 widescreenEnabled = 0;

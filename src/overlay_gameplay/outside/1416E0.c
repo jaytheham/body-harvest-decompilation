@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 #include "core/53F0.h"
+#include "core/FD80.h"
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
 #include "overlay_gameplay/outside/mutableData.h"
@@ -291,7 +292,7 @@ void SetupCameraMatrices(CameraState *arg0) {
 	{
 		s16 near = 0xF;
 		s16 far = 0x500;
-		guPerspective((Mtx *)(D_8005BB20 + 0x180), &sp46, (f32)D_80149404, 1.3333334f, (f32)near, (f32)far, 1.0f);
+		guPerspective((Mtx *)(D_8005BB20 + 0x180), &sp46, (f32)D_80149404, GAMEPLAY_ASPECT_RATIO, (f32)near, (f32)far, 1.0f);
 	}
 	gSPPerspNormalize(displayListCursor++, sp46);
 	guLookAt((Mtx *)(D_8005BB20 + 0x200),

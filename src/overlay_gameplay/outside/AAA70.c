@@ -17,6 +17,7 @@
 #include "overlay_gameplay/outside/missions.h"
 #include "core/1B100.h"
 #include "core/12C80.h"
+#include "core/FD80.h"
 #include "libultra/include/PRinternal/viint.h"
 
 u32 D_8013D540_14C4F0[16] = {
@@ -928,12 +929,13 @@ void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
 	entityId = arg4;
 }
 
-u8 pauseMenuItemIcons[18] = {
+u8 pauseMenuItemIcons[19] = {
 	0x00, 0x05, 0x00, 0x02,
 	0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00,
 	0x0F, 0x11, 0x04, 0x00,
 	0x14, // PAUSE_ITEM_ANTIALIAS
 	0x14, // PAUSE_ITEM_DITHER
+	0x14, // PAUSE_ITEM_WIDESCREEN
 };
 // English menu strings
 u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
@@ -951,13 +953,15 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 	(u32)"Spielen", (u32)"Print", (u32)"Save", (u32)"Nowt 2", (u32)"Clue Screen", (u32)"Inventar", (u32)"Verlassen",
 };
 
-/* Pause menu VI toggles: extra slots to the right of the Map slot (5): Anti-aliasing, then Dithering. */
+/* Pause menu display toggles: extra slots to the right of the Map slot (5): Anti-aliasing, Dithering, Widescreen. */
 #define PAUSE_SLOT_MAP 5
 #define PAUSE_SLOT_ANTIALIAS 9
 #define PAUSE_SLOT_DITHER 10
-#define PAUSE_SLOT_COUNT 11
+#define PAUSE_SLOT_WIDESCREEN 11
+#define PAUSE_SLOT_COUNT 12
 #define PAUSE_ITEM_ANTIALIAS 0x10
 #define PAUSE_ITEM_DITHER 0x11
+#define PAUSE_ITEM_WIDESCREEN 0x12
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
 #ifndef VI_CTRL_ANTIALIAS_MODE_2
 #define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
@@ -1047,6 +1051,7 @@ void UpdateAndDrawPauseMenu(void) {
 			menuVals[5] = 3;
 			menuVals[PAUSE_SLOT_ANTIALIAS] = PAUSE_ITEM_ANTIALIAS;
 			menuVals[PAUSE_SLOT_DITHER] = PAUSE_ITEM_DITHER;
+			menuVals[PAUSE_SLOT_WIDESCREEN] = PAUSE_ITEM_WIDESCREEN;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
 				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
@@ -1081,16 +1086,17 @@ void UpdateAndDrawPauseMenu(void) {
 	}
 
 	if (D_8014F1E0 == 1) {
-		// Middle row continues past Map: Map (5) <-> Anti-aliasing (9) <-> Dithering (10).
+		// Middle row continues past Map: Map (5) <-> Anti-aliasing (9) <-> Dithering (10) <-> Widescreen (11).
 		if ((stickX < -0x1E) && (selectedIndex.word >= PAUSE_SLOT_ANTIALIAS)) {
-			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_DITHER) ? PAUSE_SLOT_ANTIALIAS : PAUSE_SLOT_MAP;
+			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_ANTIALIAS) ? PAUSE_SLOT_MAP : (selectedIndex.word - 1);
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
 			stickX = 0;
 		} else if ((stickX >= 0x1F) && (D_8013D738_14C6E8[0] == 0) &&
 				   (((selectedIndex.word == PAUSE_SLOT_MAP) && (menuVals[PAUSE_SLOT_ANTIALIAS] != 0xF)) ||
-					((selectedIndex.word == PAUSE_SLOT_ANTIALIAS) && (menuVals[PAUSE_SLOT_DITHER] != 0xF)))) {
-			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_MAP) ? PAUSE_SLOT_ANTIALIAS : PAUSE_SLOT_DITHER;
+					((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (selectedIndex.word < PAUSE_SLOT_COUNT - 1) &&
+					 (menuVals[selectedIndex.word + 1] != 0xF)))) {
+			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_MAP) ? PAUSE_SLOT_ANTIALIAS : (selectedIndex.word + 1);
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
 			stickX = 0;
@@ -1132,7 +1138,8 @@ void UpdateAndDrawPauseMenu(void) {
 	} else {
 		if ((pauseMenuShownItem != (selected | 0)) && (selected >= PAUSE_ITEM_ANTIALIAS)) {
 			pauseMenuShownItem = selected;
-			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
+			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
+									  (selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
 			alpha = pauseMenuAlpha;
 		} else if (pauseMenuShownItem != (selected | 0)) {
 			pauseMenuShownItem = selected;
@@ -1168,7 +1175,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 		if (item != 0xF) {
 			if (i >= PAUSE_SLOT_ANTIALIAS) {
-				// Columns 3 and 4 of the middle row.
+				// Columns 3, 4 and 5 of the middle row.
 				x = (s16) (((i - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
 			} else {
 				x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
@@ -1177,7 +1184,8 @@ void UpdateAndDrawPauseMenu(void) {
 
 			iconAlpha = pauseMenuAlpha;
 			if (((item == PAUSE_ITEM_ANTIALIAS) && !IsViAntialiasEnabled()) ||
-				((item == PAUSE_ITEM_DITHER) && !IsViDitherFilterEnabled())) {
+				((item == PAUSE_ITEM_DITHER) && !IsViDitherFilterEnabled()) ||
+				((item == PAUSE_ITEM_WIDESCREEN) && !widescreenEnabled)) {
 				iconAlpha = (iconAlpha * PAUSE_TOGGLE_OFF_ALPHA) / 0xFF;
 			}
 
@@ -1204,7 +1212,9 @@ void UpdateAndDrawPauseMenu(void) {
 	} while (i--);
 
 	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (pauseMenuAlpha == 0xFF)) {
-		if (selectedIndex.word == PAUSE_SLOT_DITHER) {
+		if (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) {
+			widescreenEnabled = !widescreenEnabled;
+		} else if (selectedIndex.word == PAUSE_SLOT_DITHER) {
 			SetViDitherFilter(!IsViDitherFilterEnabled());
 		} else {
 			SetViAntialias(!IsViAntialiasEnabled());
