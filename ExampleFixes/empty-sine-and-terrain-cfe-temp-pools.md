@@ -13,15 +13,15 @@ sh      v0,0x6e(sp)      # target 0x66
 /* Hoist both sine calls, not just one. */
 random[3] = coss(angle);
 forwardAngle = sins(angle);
-forwardAngle = func_800B84D0_C7480(/* cosine X, forwardAngle sine Z */) >> 8;
+forwardAngle = GetTerrainHeightFixed(/* cosine X, forwardAngle sine Z */) >> 8;
 
 random[3] = coss(angle);
 angle = sins(angle);
-angle = func_800B84D0_C7480(/* cosine X, angle sine Z */) >> 8;
-alienInstances[arg0].unk38 = func_80003824_4424(50.0f, forwardAngle - angle);
+angle = GetTerrainHeightFixed(/* cosine X, angle sine Z */) >> 8;
+alienInstances[arg0].unk38 = Atan2s(50.0f, forwardAngle - angle);
 
 /* Also hoist the terrain call used by the later compound condition. */
-forwardAngle = func_800B84D0_C7480(alienInstances[arg0].unk0,
+forwardAngle = GetTerrainHeightFixed(alienInstances[arg0].unk0,
     alienInstances[arg0].unk4) >> 8;
 if ((forwardAngle < alienInstances[arg0].unk2) &&
     (alienInstances[arg0].unk2C >= 2)) { /* ... */ }

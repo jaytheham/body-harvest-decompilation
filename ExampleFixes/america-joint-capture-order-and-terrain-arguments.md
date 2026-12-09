@@ -24,7 +24,7 @@ sp50[1] = 0xFF;
 sp50[2] = 0xFF;
 sp4C.x = x;
 sp4C.z = z;
-ratio = (f32)((func_800B84D0_C7480_4Args(x, z, spA6, spA2) >> 8)
+ratio = (f32)((GetTerrainHeightFixed_4Args(x, z, spA6, spA2) >> 8)
     - alienInstances[alienIdx].unk2 + 0x4B0) / 600.0f;
 ```
 

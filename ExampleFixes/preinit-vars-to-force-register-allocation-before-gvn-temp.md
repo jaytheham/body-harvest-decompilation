@@ -1,6 +1,6 @@
 ### Pre-initialize variables to force register allocation before GVN temp
 
-**Problem:** In `func_800B84D0_C7480`, three named variables (`var_t0`, `var_t1`, `var_t2`) needed registers t0/t1/t2, while a compiler-generated GVN temporary (for a common subexpression base address) also needed a t-register. Without intervention, IDO allocated the GVN temp to t1, shifting var_t1→t2 and var_t2→t3, causing a cascade of register differences throughout the function.
+**Problem:** In `GetTerrainHeightFixed`, three named variables (`var_t0`, `var_t1`, `var_t2`) needed registers t0/t1/t2, while a compiler-generated GVN temporary (for a common subexpression base address) also needed a t-register. Without intervention, IDO allocated the GVN temp to t1, shifting var_t1→t2 and var_t2→t3, causing a cascade of register differences throughout the function.
 
 **Fix:** Initialize the three variables to `0` before any expression that creates the GVN temp:
 

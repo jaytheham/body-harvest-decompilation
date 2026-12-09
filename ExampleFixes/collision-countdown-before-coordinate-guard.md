@@ -22,8 +22,8 @@ slopeMain[0] = slopeMain[0];
 interceptMain = arg1 - slopeMain[0] * arg0;
 while (i--) {
     sideFlags[i] = interceptMain <
-        ((D_80159D5C->unk54 + D_80159D98[i]) -
-         slopeMain[0] * (D_80159D78[i] + D_80159D5C->unk4C));
+        ((cornerOffsetsVehicle->unk54 + vehicleCornerOffsetZ[i]) -
+         slopeMain[0] * (vehicleCornerOffsetX[i] + cornerOffsetsVehicle->unk4C));
 }
 ```
 

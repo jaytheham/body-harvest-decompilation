@@ -17,7 +17,7 @@ addu    t2,t5,t1
 Replace the named integer X cache and wide height cast with an unnamed X expression. Narrow the floating height offset to `s16`, as in the earlier matching height calculation:
 
 ```c
-func_800FB44C_10A3FC(arg0, (f32)(temp_v0_3->unk0 +
+SetVehiclePositionX(arg0, (f32)(temp_v0_3->unk0 +
     (sp92 = temp_v0_3->unk2 + 6 * vehicleTypes[temp_v0_3->unk1A].unk38,
      sp90 = (s16)D_80157600.unkC + arg0->unk2, 0)));
 ```
@@ -51,7 +51,7 @@ Keep the shared address as a register candidate immediately before the existing 
 
 ```c
 if (&D_801575E0 && (s32)&D_801575E0) {}
-func_800FB468_10A418(arg0,
+SetVehiclePositionY(arg0,
     (f32)D_801575E0.coordinates[1][((volatile Unk801575E0 *)&D_801575E0)->unk4]);
 ```
 

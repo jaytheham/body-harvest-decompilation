@@ -1,4 +1,4 @@
-incorrect ASM (`func_80110FB4_11FF64`, ROM 0x1208A8):
+incorrect ASM (`CheckVehicleCollision`, ROM 0x1208A8):
 
 ```asm
 li      s8,-1

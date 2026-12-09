@@ -1,6 +1,6 @@
 ## Incorrect ASM
 
-`func_80110FB4_11FF64`, ROM `0x1211F8`: the logging guard jumps directly to the shared helper and gains a likely delay slot.
+`CheckVehicleCollision`, ROM `0x1211F8`: the logging guard jumps directly to the shared helper and gains a likely delay slot.
 
 ```asm
 bnezl   t2, .Lshared_1215FC
@@ -19,8 +19,8 @@ if ((spDA < spD6) &&
     (gridX = func_80108138_1170E8(arg0->unk0, arg0->unk2, arg0->unk4),
      var_f0 = D_80144D60_153D10.value, gridX != 0)) {
     if (arg1 == 0) {
-        func_8010FAC8_11EA78(3, 0x800);
-        func_8010FAC8_11EA78(2, 2);
+        QueueVehicleCollisionEvent(3, 0x800);
+        QueueVehicleCollisionEvent(2, 2);
     }
 } else {
     /* Remaining collision checks. */

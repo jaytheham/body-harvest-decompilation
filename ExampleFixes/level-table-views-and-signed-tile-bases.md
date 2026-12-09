@@ -93,7 +93,7 @@ sh      v0,0xb8(sp)
 Code changed:
 
 ```c
-minAngle = func_80003824_4424((f32)dx, (f32)dz);
+minAngle = Atan2s((f32)dx, (f32)dz);
 hit = 1;
 maxAngle = minAngle;
 ```
@@ -101,7 +101,7 @@ maxAngle = minAngle;
 to:
 
 ```c
-minAngle = func_80003824_4424((f32)dx, (f32)dz);
+minAngle = Atan2s((f32)dx, (f32)dz);
 maxAngle = minAngle;
 hit = 1;
 ```

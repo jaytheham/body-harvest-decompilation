@@ -4,11 +4,11 @@ Incorrect ASM (`func_801081F0_1171A0`, sound-query setup): a separate `sp44 = fu
 
 -> Correct ASM: `li a0,2; sh v0,0x44(sp); jal func_800E60CC_F507C; andi a1,v0,0xFF`.
 
-Incorrect ASM: `func_800FB430_10A3E0(arg0, arg0->unk58 * 1.0f)` loses the target's single-precision multiply and passes the field directly.
+Incorrect ASM: `SetVehicleForwardSpeed(arg0, arg0->unk58 * 1.0f)` loses the target's single-precision multiply and passes the field directly.
 
 -> Code changed: spell the multiplier as `(f32) 1.0`.
 
--> Correct ASM: `lwc1 f18,0x58(s0); mtc1 at,f8; mul.s f4,f18,f8; mfc1 a1,f4; jal func_800FB430_10A3E0`, with the target's intervening velocity stores preserved.
+-> Correct ASM: `lwc1 f18,0x58(s0); mtc1 at,f8; mul.s f4,f18,f8; mfc1 a1,f4; jal SetVehicleForwardSpeed`, with the target's intervening velocity stores preserved.
 
 Incorrect ASM: putting normal control in `case 0` of the state switch leaves clamp constants inside their branches, adds a redundant absolute-value copy, and delays three global-address loads.
 

@@ -33,7 +33,7 @@ void func_8000345C_405C(u16 arg0);
 void func_800035D8_41D8(s16 arg0);
 s16 func_80003680_4280(f32 arg0);
 s16 func_80003740_4340(f32 arg0);
-s16 func_80003824_4424(f32, f32);
+s16 Atan2s(f32, f32);
 s32 func_800038E0_44E0();
 void func_800039D0_45D0(Unk80052B40 *, Unk80052B40 *, Unk80052B40 *, Mtx *);
 void func_80004214_4E14(s16 arg0, s32 arg1);

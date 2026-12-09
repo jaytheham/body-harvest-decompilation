@@ -1,4 +1,4 @@
-`incorrect ASM` in `func_80110FB4_11FF64`, before the corner calls to `func_800F9D60_108D10`:
+`incorrect ASM` in `CheckVehicleCollision`, before the corner calls to `GetSurfaceHeightsAt`:
 
 ```asm
 li      s3,2

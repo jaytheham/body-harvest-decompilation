@@ -16,7 +16,7 @@ Verified with a zero function diff and `build/bh.us.z64: OK`.
 
 ## Collision response: aggregate constant and reused double local
 
-func_80113808_1227B8 matches all 313 instructions and passes the full ROM checksum. Represent its existing 0.73 constant with ShadowGeometryConstant and use .value. An array element swaps the constant load and converted speed between f4 and f16 even when multiplication operands are reversed. A separate named double fixes that region but changes the earlier float variables from f0/f2 to f2/f0. The aggregate expression preserves both regions.
+ResolveVehicleCollision matches all 313 instructions and passes the full ROM checksum. Represent its existing 0.73 constant with ShadowGeometryConstant and use .value. An array element swaps the constant load and converted speed between f4 and f16 even when multiplication operands are reversed. A separate named double fixes that region but changes the earlier float variables from f0/f2 to f2/f0. The aggregate expression preserves both regions.
 
 In case 3, use one block-local f64 damping. Load the first 0.9 constant before the speed helper, then overwrite damping with the second 0.9 constant before scaling all three velocities. Reusing that local retains both original rodata addresses, assigns the constant to f0, and prevents repeated loads across velocity stores. No new translation unit is required.
 
@@ -42,7 +42,7 @@ Inside the negative-velocity clamp, read the flags through a volatile VehicleIns
 
 ## Cached collision geometry and interleaved corner assignments
 
-`func_8010C4EC_11B49C` matches all 339 instructions and the full ROM checksum. Assign the cached vehicle-type pointer before the cached vehicle pointer; this retains the target reload of the type pointer. Read the radius branch vehicle index from the argument rather than the cached vehicle global. Negate the signed dimension before shifting without narrowing it back to s16.
+`UpdateVehicleCornerOffsets` matches all 339 instructions and the full ROM checksum. Assign the cached vehicle-type pointer before the cached vehicle pointer; this retains the target reload of the type pointer. Read the radius branch vehicle index from the argument rather than the cached vehicle global. Negate the signed dimension before shifting without narrowing it back to s16.
 
 Write positive X/Z corner assignments first (indices 0 and 1), followed by the negated X/Z assignments (indices 2 and 3). Initialize the four slope globals with one chained zero assignment afterward. IDO schedules the resulting stores in the target order; writing the C statements in assembly store order produces substantially different scheduling.
 

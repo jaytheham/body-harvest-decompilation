@@ -85,12 +85,12 @@ Cache the second result in an existing, no-longer-needed word local, and put
 the discarded read after that call:
 
 ```c
-savedHeading = func_80003824_4424((f32)dx, (f32)dz);
-value = func_80003824_4424((f32)dx, (f32)dz); if (savedHeading) {}
+savedHeading = Atan2s((f32)dx, (f32)dz);
+value = Atan2s((f32)dx, (f32)dz); if (savedHeading) {}
 func_80102DDC_111D8C(D_80052B34,
     savedHeading > -value
-        ? func_80003824_4424((f32)dx, (f32)dz)
-        : -func_80003824_4424((f32)dx, (f32)dz), 0, 50.0f);
+        ? Atan2s((f32)dx, (f32)dz)
+        : -Atan2s((f32)dx, (f32)dz), 0, 50.0f);
 ```
 
 The second result must be a word: a halfword local adds an unnecessary sll/sra

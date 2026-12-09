@@ -12,7 +12,7 @@ In `func_801073FC_1163AC`, inlining both cosine calls in the X difference and bo
 
 ## Preserve the dispatcher conversion before calls
 
-In `func_8010FAFC_11EAAC`, assigning the float-to-integer conversion back to the weight local before copying it to the shared word temporary kept that calculation before later calls and removed an extra saved floating register. A nested scope around the weight calculation restored the target weight-test register. `if (i--)` and `do { ... } while (i--)` retained the old-counter copies and decrement delay slots.
+In `ProcessVehicleCollisionEvents`, assigning the float-to-integer conversion back to the weight local before copying it to the shared word temporary kept that calculation before later calls and removed an extra saved floating register. A nested scope around the weight calculation restored the target weight-test register. `if (i--)` and `do { ... } while (i--)` retained the old-counter copies and decrement delay slots.
 
 ## Reuse paired trig expression temporaries
 

@@ -80,7 +80,7 @@ sra     a0,t8,0x10
 
 ```c
 func_800DEA08_ED9B8(worldX, worldY, worldZ, /* ... */);
-func_800B84D0_C7480(worldX, worldZ);
+GetTerrainHeightFixed(worldX, worldZ);
 ```
 
 Remove the `>> 16` expressions. These callees take signed halfword

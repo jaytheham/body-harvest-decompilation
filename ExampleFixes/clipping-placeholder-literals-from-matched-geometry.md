@@ -4,7 +4,7 @@
 ldc1 $f6, 0x4A20($at)
 ```
 
--> `code changed`: Generate the constants at their actual C uses. In `func_8010C4EC_11B49C` and `func_8010CA38_11B9E8`, replace `D_80144CF8_153CA8.value` and `D_80144D00_153CB0.value` with `1.2`. In `func_8010D4EC_11C49C`, replace `D_80144D08_153CB8[0]` and `D_80144D10_153CC0[0]` with `32767.0`. Remove the four `.late_rodata` definitions from the clipping fallback support and their now-unused header declarations. Retain the unchanged clipping reference instructions while that function remains unmatched.
+-> `code changed`: Generate the constants at their actual C uses. In `UpdateVehicleCornerOffsets` and `func_8010CA38_11B9E8`, replace `D_80144CF8_153CA8.value` and `D_80144D00_153CB0.value` with `1.2`. In `func_8010D4EC_11C49C`, replace `D_80144D08_153CB8[0]` and `D_80144D10_153CC0[0]` with `32767.0`. Remove the four `.late_rodata` definitions from the clipping fallback support and their now-unused header declarations. Retain the unchanged clipping reference instructions while that function remains unmatched.
 
 -> `correct ASM`: The compiler emits the two `1.2` literals and the two `32767.0` literals in the original order. The first radius load is restored:
 

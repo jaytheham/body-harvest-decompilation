@@ -1,7 +1,7 @@
 ### Incorrect ASM
 
 ```asm
-/* func_80110FB4_11FF64, aircraft height comparisons */
+/* CheckVehicleCollision, aircraft height comparisons */
 lh      a1,0xd4(sp)
 lh      v1,0xd2(sp)
 ```

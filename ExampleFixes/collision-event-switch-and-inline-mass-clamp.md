@@ -1,4 +1,4 @@
-`incorrect ASM` (`func_8010FAFC_11EAAC`, clamped mass shares the impact register):
+`incorrect ASM` (`ProcessVehicleCollisionEvents`, clamped mass shares the impact register):
 
 ```asm
 li      s0,0x1770
@@ -19,7 +19,7 @@ mtc1    s0,$f10
 
 ```c
 /* Replace the clamped weight local, its overwrite, and speed = weight. */
-speedF = func_800FB11C_10A0CC(arg0);
+speedF = GetVehicleGroundSpeed(arg0);
 speed = (s32)((f64)((f32)(vtype[arg0->unk1A].unk32 >= 0x1771 ?
     vtype[arg0->unk1A].unk32 : 0x1770) * speedF) / scale);
 other = (AlienInstance *)entry->unk4;
@@ -71,7 +71,7 @@ lw      t7,0x4d20(at)
 
 ```asm
 # Event 2 dispatches to coordinate copying rather than clearing flags.
-.word   func_8010FAFC_11EAAC + 0xE0
+.word   ProcessVehicleCollisionEvents + 0xE0
 ```
 
 -> `code changed`:
@@ -86,5 +86,5 @@ lw      t7,0x4d20(at)
 
 ```asm
 # Event 2 dispatches to the flag-clearing body.
-.word   func_8010FAFC_11EAAC + 0x148
+.word   ProcessVehicleCollisionEvents + 0x148
 ```

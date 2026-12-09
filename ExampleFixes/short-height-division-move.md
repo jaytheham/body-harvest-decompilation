@@ -12,9 +12,9 @@ sra a1,t7,16
 Code changed:
 ```c
 /* Before */
-func_800D6ADC_E5A8C(x, func_800B84D0_C7480(x, z) / 256 + 100, z, 7);
+func_800D6ADC_E5A8C(x, GetTerrainHeightFixed(x, z) / 256 + 100, z, 7);
 /* After: x, y, z are s16 locals */
-y = func_800B84D0_C7480(x, z) / 256;
+y = GetTerrainHeightFixed(x, z) / 256;
 func_800D6ADC_E5A8C(x, y + 100, z, 7);
 ```
 
