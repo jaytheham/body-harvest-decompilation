@@ -8,6 +8,7 @@ void func_800A17EC_B079C(void);
 void OpenPauseMenuIfStartPressed(void);
 void func_800A1A18_B09C8(void);
 void DisplayScanner(void);
+void DrawFpsCounter(void);
 void func_800A2260_B1210();
 s32 func_800A2A88_B1A38(void);
 void DrawGhostTarget(void);

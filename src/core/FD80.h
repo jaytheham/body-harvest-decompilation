@@ -22,6 +22,9 @@ extern s32 widescreenEnabled;
 #define ASPECT_RATIO_16_9 (16.0f / 9.0f)
 #define GAMEPLAY_ASPECT_RATIO (widescreenEnabled ? ASPECT_RATIO_16_9 : ASPECT_RATIO_4_3)
 
+/* FPS counter in the top left of outside gameplay (pause menu option, not saved). */
+extern s32 showFpsEnabled;
+
 /* 640x480 output with an Expansion Pak (pause menu option). */
 extern s32 hiresEnabled;
 extern s32 gameplayResolutionActive;

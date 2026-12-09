@@ -928,7 +928,7 @@ void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
 	entityId = arg4;
 }
 
-u8 pauseMenuItemIcons[20] = {
+u8 pauseMenuItemIcons[21] = {
 	0x00, 0x05, 0x00, 0x02,
 	0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00,
 	0x0F, 0x11, 0x04, 0x00,
@@ -936,6 +936,7 @@ u8 pauseMenuItemIcons[20] = {
 	0x14, // PAUSE_ITEM_DITHER
 	0x14, // PAUSE_ITEM_WIDESCREEN
 	0x14, // PAUSE_ITEM_HIRES
+	0x14, // PAUSE_ITEM_FPS
 };
 // English menu strings
 u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
@@ -955,18 +956,20 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 
 /*
  * Pause menu display toggles: extra slots to the right of the Map slot (5): Anti-aliasing, Dithering, Widescreen,
- * and 640x480 beneath Widescreen (only with an Expansion Pak).
+ * 640x480 beneath Widescreen (only with an Expansion Pak) and Show FPS above Widescreen.
  */
 #define PAUSE_SLOT_MAP 5
 #define PAUSE_SLOT_ANTIALIAS 9
 #define PAUSE_SLOT_DITHER 10
 #define PAUSE_SLOT_WIDESCREEN 11
 #define PAUSE_SLOT_HIRES 12
-#define PAUSE_SLOT_COUNT 13
+#define PAUSE_SLOT_FPS 13
+#define PAUSE_SLOT_COUNT 14
 #define PAUSE_ITEM_ANTIALIAS 0x10
 #define PAUSE_ITEM_DITHER 0x11
 #define PAUSE_ITEM_WIDESCREEN 0x12
 #define PAUSE_ITEM_HIRES 0x13
+#define PAUSE_ITEM_FPS 0x14
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
 
 /* Blank menu label, also used by AE0E0.c. */
@@ -1017,6 +1020,7 @@ void UpdateAndDrawPauseMenu(void) {
 			menuVals[PAUSE_SLOT_ANTIALIAS] = PAUSE_ITEM_ANTIALIAS;
 			menuVals[PAUSE_SLOT_DITHER] = PAUSE_ITEM_DITHER;
 			menuVals[PAUSE_SLOT_WIDESCREEN] = PAUSE_ITEM_WIDESCREEN;
+			menuVals[PAUSE_SLOT_FPS] = PAUSE_ITEM_FPS;
 			if (IsHiresAvailable()) {
 				menuVals[PAUSE_SLOT_HIRES] = PAUSE_ITEM_HIRES;
 			}
@@ -1055,7 +1059,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 	if (D_8014F1E0 == 1) {
 		// Middle row continues past Map: Map (5) <-> Anti-aliasing (9) <-> Dithering (10) <-> Widescreen (11).
-		// 640x480 (12) sits beneath Widescreen and is reached only up and down.
+		// 640x480 (12) sits beneath Widescreen and Show FPS (13) above it; both are reached only up and down.
 		if ((stickX < -0x1E) && (selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (selectedIndex.word <= PAUSE_SLOT_WIDESCREEN)) {
 			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_ANTIALIAS) ? PAUSE_SLOT_MAP : (selectedIndex.word - 1);
 			D_8014F1E0 = 0;
@@ -1097,11 +1101,21 @@ void UpdateAndDrawPauseMenu(void) {
 			PlaySound2D(0xC7);
 		}
 
-		if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) && (menuVals[PAUSE_SLOT_HIRES] != 0xF)) {
+		if (D_8014F1E0 != 1) {
+			// Already moved this frame.
+		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) && (menuVals[PAUSE_SLOT_HIRES] != 0xF)) {
 			selectedIndex.word = PAUSE_SLOT_HIRES;
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
 		} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_HIRES)) {
+			selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
+			D_8014F1E0 = 0;
+			PlaySound2D(0xC7);
+		} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) && (menuVals[PAUSE_SLOT_FPS] != 0xF)) {
+			selectedIndex.word = PAUSE_SLOT_FPS;
+			D_8014F1E0 = 0;
+			PlaySound2D(0xC7);
+		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_FPS)) {
 			selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
@@ -1117,7 +1131,8 @@ void UpdateAndDrawPauseMenu(void) {
 	} else {
 		if ((pauseMenuShownItem != (selected | 0)) && (selected >= PAUSE_ITEM_ANTIALIAS)) {
 			pauseMenuShownItem = selected;
-			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_HIRES) ? "640x480" :
+			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_FPS) ? "Show FPS" :
+									  (selected == PAUSE_ITEM_HIRES) ? "640x480" :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
 									  (selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
 			alpha = pauseMenuAlpha;
@@ -1154,8 +1169,8 @@ void UpdateAndDrawPauseMenu(void) {
 		u8 item = menuVals[i];
 
 		if (item != 0xF) {
-			if (i == PAUSE_SLOT_HIRES) {
-				// Column 5, beneath Widescreen.
+			if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_FPS)) {
+				// Column 5, beneath (640x480) or above (Show FPS) Widescreen.
 				x = (s16) (((PAUSE_SLOT_WIDESCREEN - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
 			} else if (i >= PAUSE_SLOT_ANTIALIAS) {
 				// Columns 3, 4 and 5 of the middle row.
@@ -1169,7 +1184,8 @@ void UpdateAndDrawPauseMenu(void) {
 			if (((item == PAUSE_ITEM_ANTIALIAS) && (displaySettings & DISPLAY_SETTING_ANTIALIAS_OFF)) ||
 				((item == PAUSE_ITEM_DITHER) && (displaySettings & DISPLAY_SETTING_DITHER_OFF)) ||
 				((item == PAUSE_ITEM_WIDESCREEN) && !(displaySettings & DISPLAY_SETTING_WIDESCREEN)) ||
-				((item == PAUSE_ITEM_HIRES) && !(displaySettings & DISPLAY_SETTING_HIRES))) {
+				((item == PAUSE_ITEM_HIRES) && !(displaySettings & DISPLAY_SETTING_HIRES)) ||
+				((item == PAUSE_ITEM_FPS) && !showFpsEnabled)) {
 				iconAlpha = (iconAlpha * PAUSE_TOGGLE_OFF_ALPHA) / 0xFF;
 			}
 
@@ -1188,6 +1204,8 @@ void UpdateAndDrawPauseMenu(void) {
 
 			if (i == PAUSE_SLOT_HIRES) {
 				y = (PAUSE_SLOT_MAP / 3 + 1) * 0x1E + 0x38;
+			} else if (i == PAUSE_SLOT_FPS) {
+				y = (PAUSE_SLOT_MAP / 3 - 1) * 0x1E + 0x38;
 			} else if (i >= PAUSE_SLOT_ANTIALIAS) {
 				y = (PAUSE_SLOT_MAP / 3) * 0x1E + 0x38;
 			} else {
@@ -1198,8 +1216,10 @@ void UpdateAndDrawPauseMenu(void) {
 	} while (i--);
 
 	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (pauseMenuAlpha == 0xFF)) {
-		// Applied immediately and saved to EEPROM (global, not per slot).
-		if (selectedIndex.word == PAUSE_SLOT_HIRES) {
+		// Applied immediately and saved to EEPROM (global, not per slot), except Show FPS which is not saved.
+		if (selectedIndex.word == PAUSE_SLOT_FPS) {
+			showFpsEnabled = !showFpsEnabled;
+		} else if (selectedIndex.word == PAUSE_SLOT_HIRES) {
 			ToggleDisplaySetting(DISPLAY_SETTING_HIRES);
 		} else if (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) {
 			ToggleDisplaySetting(DISPLAY_SETTING_WIDESCREEN);
@@ -1384,6 +1404,102 @@ void func_8009FB58_AEB08(void) {
 			}
 		}
 	}
+}
+
+/*
+ * Show FPS pause menu option: frames drawn per second, measured on the CPU counter over roughly one second windows,
+ * drawn in the top left with the dialogue font.
+ */
+#define FPS_COUNTER_HZ 46875000U /* OS_CPU_COUNTER, as u32 */
+#define FPS_X 24
+#define FPS_Y 14
+
+static s32 DrawFpsGlyph(s32 x, s32 c) {
+	s32 glyph = c + 0x130;
+
+	if (c != ' ') {
+		s32 y = FPS_Y + D_80031720_32320[glyph * 2];
+
+		gDPLoadTextureBlock_4b(displayListCursor++, &D_801F1210[glyph * 128], G_IM_FMT_CI, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		gDPSetPrimColor(displayListCursor++, 0, 0, 0, 0, 0, 0xC0);
+		gSPTextureRectangle(displayListCursor++, (x + 1) << 2, (y + 1) << 2, (x + 17) << 2, (y + 17) << 2, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+		gDPPipeSync(displayListCursor++);
+		gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0x60, 0xFF);
+		gSPTextureRectangle(displayListCursor++, x << 2, y << 2, (x + 16) << 2, (y + 16) << 2, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+		gDPPipeSync(displayListCursor++);
+	}
+	return x + D_80031720_32320[glyph * 2 + 1];
+}
+
+void DrawFpsCounter(void) {
+	static u32 windowStart;
+	static s32 windowFrames = -1;
+	static s32 fps;
+	u32 now = osGetCount();
+	u32 elapsed;
+	char digits[4];
+	s32 count;
+	s32 value;
+	s32 x;
+
+	if (!showFpsEnabled) {
+		windowFrames = -1;
+		fps = 0;
+		return;
+	}
+
+	elapsed = now - windowStart;
+	if ((windowFrames < 0) || (elapsed >= FPS_COUNTER_HZ * 2)) {
+		// Just switched on, or this HUD wasn't drawn for a while: start a fresh window.
+		windowStart = now;
+		windowFrames = 0;
+	} else {
+		windowFrames++;
+		if (elapsed >= FPS_COUNTER_HZ) {
+			u32 hundredths = elapsed / (FPS_COUNTER_HZ / 100);
+
+			fps = (windowFrames * 100 + hundredths / 2) / hundredths;
+			windowStart = now;
+			windowFrames = 0;
+		}
+	}
+
+	if (fps <= 0) {
+		return; // No full window measured yet.
+	}
+
+	value = (fps > 999) ? 999 : fps;
+	count = 0;
+	do {
+		digits[count++] = '0' + (value % 10);
+		value /= 10;
+	} while (value != 0);
+
+	gDPPipeSync(displayListCursor++);
+	gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+	gDPSetTextureLUT(displayListCursor++, G_TT_IA16);
+	gDPLoadTLUT_pal16(displayListCursor++, 0, D_801FEA10);
+	gDPTileSync(displayListCursor++);
+
+	x = FPS_X;
+	while (count--) {
+		x = DrawFpsGlyph(x, digits[count]);
+	}
+	x = DrawFpsGlyph(x, ' ');
+	x = DrawFpsGlyph(x, 'F');
+	x = DrawFpsGlyph(x, 'P');
+	DrawFpsGlyph(x, 'S');
+
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+	gDPPipeSync(displayListCursor++);
 }
 
 // US func_800A03FC_AF3AC
@@ -1617,6 +1733,8 @@ void DisplayScanner(void) {
 		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 		gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	}
+
+	DrawFpsCounter();
 }
 
 s32 D_8013D758_14C708 = 0;

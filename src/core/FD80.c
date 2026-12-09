@@ -447,6 +447,10 @@ void func_8000FF88_10B88(void) {
 // Lives in core so the setting survives gameplay overlay reloads.
 s32 widescreenEnabled = 0;
 
+// Show FPS counter (outside gameplay), toggled from the pause menu. Not saved: starts off each boot.
+// Lives in core so the setting survives gameplay overlay reloads.
+s32 showFpsEnabled = 0;
+
 #ifndef VI_CTRL_ANTIALIAS_MODE_2
 #define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
 #endif
