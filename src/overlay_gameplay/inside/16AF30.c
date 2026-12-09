@@ -2399,7 +2399,8 @@ void func_8008A1D8_172298(void) {
 }
 
 // AI - Initialize/clear the UnkFC8E8Entry sprite table
-void func_8008A59C_17265C(void) {
+// US func_8008A59C_17265C (src: GUESS, high)
+void ClearInsideGenericFlatEffects(void) {
 	u8 i;
 
 	for (i = 0; i < 0x14; i++) {
@@ -2410,7 +2411,8 @@ void func_8008A59C_17265C(void) {
 }
 
 // AI - Update UnkFC8E8Entry animated sprite entries (advance animation frames)
-void func_8008A5E4_1726A4(void) {
+// US func_8008A5E4_1726A4 (src: GUESS, high)
+void UpdateInsideGenericFlatEffects(void) {
 	u8 activeCount;
 	u8 i;
 	UnkFC8E8Entry *entry;
@@ -2432,7 +2434,7 @@ void func_8008A5E4_1726A4(void) {
 						if (!entry->unk12){}
 						entry->unk2 += entry->unk11;
 					} else {
-						func_8008B058_173118(i);
+						FreeInsideGenericFlatEffect(i);
 					}
 				} else {
 					entry->unkF--;
@@ -2446,7 +2448,8 @@ void func_8008A5E4_1726A4(void) {
 }
 
 // AI - Render animated sprite entries from UnkFC8E8Entry table
-void func_8008A704_1727C4(void) {
+// US func_8008A704_1727C4 (src: GUESS, high)
+void DrawInsideGenericFlatEffects(void) {
 	u8 count;
 	s32 i;
 
@@ -2496,7 +2499,8 @@ void func_8008A704_1727C4(void) {
 }
 
 // AI - Allocate a new animated sprite slot in UnkFC8E8Entry table
-s32 func_8008AD40_172E00(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
+// US func_8008AD40_172E00 (src: GUESS, high)
+s32 AllocateInsideGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	u8 slot;
 	u8 i;
 
@@ -2533,7 +2537,8 @@ s32 func_8008AD40_172E00(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 }
 
 // AI - Set sprite entry color values
-void func_8008AF08_172FC8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+// US func_8008AF08_172FC8 (src: GUESS, high)
+void SetInsideGenericFlatEffectColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	if (arg0 != 0xFF) {
 		D_800FC8E8[arg0].unk6 = arg1;
 		D_800FC8E8[arg0].unk7 = arg2;
@@ -2542,21 +2547,24 @@ void func_8008AF08_172FC8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 // AI - Set sprite entry unkF field
-void func_8008AF5C_17301C(u8 arg0, u8 arg1) {
+// US func_8008AF5C_17301C (src: GUESS, high)
+void SetInsideGenericFlatEffectAlpha(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		D_800FC8E8[arg0].unkD = arg1;
 	}
 }
 
 // AI - Set sprite entry unk10 field
-void func_8008AF94_173054(u8 arg0, s8 arg1) {
+// US func_8008AF94_173054 (src: GUESS, high)
+void SetInsideGenericFlatEffectFadeStep(u8 arg0, s8 arg1) {
 	if (arg0 != 0xFF) {
 		D_800FC8E8[arg0].unk12 = arg1;
 	}
 }
 
 // AI - Set sprite entry velocity values
-void func_8008AFD0_173090(u8 arg0, s8 arg1, s8 arg2) {
+// US func_8008AFD0_173090 (src: GUESS, high)
+void SetInsideGenericFlatEffectSteps(u8 arg0, s8 arg1, s8 arg2) {
 	if (arg0 != 0xFF) {
 		D_800FC8E8[arg0].unk10 = arg1;
 		D_800FC8E8[arg0].unk11 = arg2;
@@ -2564,14 +2572,16 @@ void func_8008AFD0_173090(u8 arg0, s8 arg1, s8 arg2) {
 }
 
 // AI - Set sprite entry unkD field
-void func_8008B020_1730E0(u8 arg0, u8 arg1) {
+// US func_8008B020_1730E0 (src: GUESS, high)
+void SetInsideGenericFlatEffectDelay(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		D_800FC8E8[arg0].unkF = arg1;
 	}
 }
 
 // AI - Free a sprite entry in the UnkFC8E8Entry table
-void func_8008B058_173118(u8 arg0) {
+// US func_8008B058_173118 (src: GUESS, high)
+void FreeInsideGenericFlatEffect(u8 arg0) {
 	D_800FC8E8[arg0].unkA = 0;
 	if (arg0 < D_800FCA79) {
 		D_800FCA79 = arg0;
@@ -2585,7 +2595,7 @@ void InitInsideSpecialEffects(void) {
 	s32 i;
 	s32 j;
 
-	func_8008A59C_17265C();
+	ClearInsideGenericFlatEffects();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 		*(((u8 *) &D_800FB6F8) + (i * 0xC)) = 0xFA;
@@ -2642,7 +2652,7 @@ void DrawInsideEffects(void) {
 	gDPPipeSync(displayListCursor++);
 
 	DrawInsideWaterSplashEffects();
-	func_8008A704_1727C4();
+	DrawInsideGenericFlatEffects();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 		if (D_800FB6F8[i].type != 0xFA) {
@@ -2690,7 +2700,7 @@ void func_8008B474_173534(void) {
 	D_800FB6F0.y = (s16) D_800E6A78.realYPosition - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.realZPosition - D_800FB6E8.z;
 	UpdateInsideEffects();
-	func_8008A5E4_1726A4();
+	UpdateInsideGenericFlatEffects();
 	D_800FB6E8.x = (s16) (s32) D_800E6A78.realXPosition;
 	D_800FB6E8.y = (s16) (s32) D_800E6A78.realYPosition;
 	D_800FB6E8.z = (s16) (s32) D_800E6A78.realZPosition;

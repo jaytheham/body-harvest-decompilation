@@ -23,7 +23,7 @@
  * (common_symbols.txt), as the original link had them. */
 Vec3f D_80153BB8;
 
-#pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
+#pragma weak func_800DDE1C_ECDCC_S32 = SetGenericFlatEffectAlpha
 
 VehicleSpawnOffset D_8013DB10_14CAC0[4][23] = {
 	/* Greece */
@@ -1515,7 +1515,7 @@ void func_800C3E2C_D2DDC(void) {
 				temp = func_800038E0_44E0();
 				sizeQuarter = effectUnits[idx].unk2 / 4;
 
-				color = func_800DDB60_ECB10(
+				color = AllocateGenericFlatEffect(
 					(s16)(((randA % effectUnits[idx].unk2) / 2) + entrySub->visual.position[0] - sizeQuarter),
 					(s16)(entrySub->visual.position[1] + (randB % (effectUnits[idx].unk2 / 2))),
 					(s16)(((temp % effectUnits[idx].unk2) / 2) + entrySub->visual.position[2] - sizeQuarter),
@@ -1525,7 +1525,7 @@ void func_800C3E2C_D2DDC(void) {
 				randA = func_800038E0_44E0() & 0xFFFF;
 				randB = func_800038E0_44E0() & 0xFFFF;
 				temp = func_800038E0_44E0();
-				func_800DDD90_ECD40(
+				SetGenericFlatEffectColor(
 					color,
 					(u8)((randA % 50) + 0x46),
 					(u8)((randB % 50) + 0x46),
@@ -4348,7 +4348,7 @@ void func_800CDA98_DCA48(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		entry->unkC = arg2;
 		*((u8 *)&entry->unk10 + 1) = 0;
 		*(s16*)&entry->unkE = arg3;
-		*(u8 *)&entry->unk10 = func_800DDB60_ECB10(arg0, (s16)(arg1 + 0x12), arg2, 8, 0x19);
+		*(u8 *)&entry->unk10 = AllocateGenericFlatEffect(arg0, (s16)(arg1 + 0x12), arg2, 8, 0x19);
 	}
 }
 
@@ -4364,7 +4364,7 @@ s16 func_800CDB40_DCAF0(s16 arg0, s16 arg1, s16 arg2) {
 		entry->unkC = arg2;
 		*(s16*)&entry->unkE = 0;
 		*((u8 *)&entry->unk10 + 1) = 1;
-		*(u8 *)&entry->unk10 = func_800DDB60_ECB10(arg0, (s16)(arg1 - 0x1E), arg2, 8, 0x19);
+		*(u8 *)&entry->unk10 = AllocateGenericFlatEffect(arg0, (s16)(arg1 - 0x1E), arg2, 8, 0x19);
 	}
 
 	return index;
@@ -4582,7 +4582,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 					randomY = func_800038E0_44E0();
 					randomZ = func_800038E0_44E0();
 					value = 0x32;
-					func_800DDB60_ECB10(
+					AllocateGenericFlatEffect(
 						((scratch % value) + savedParticle->position.x) - 0x19,
 						((randomY % value) + savedParticle->position.y) - 0x19,
 						((randomZ % value) + savedParticle->position.z) - 0x19,
@@ -5186,8 +5186,8 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 			((SmokePuffState *)(s32)effectUnits[effectId].payload)->color[2] = arg6;
 			((SmokePuffState *)(s32)effectUnits[effectId].payload)->kind = 0;
 			((SmokePuffState *)(s32)effectUnits[effectId].payload)->opacity = 0xFF;
-			((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect = func_800DDB60_ECB10(arg0, arg1, arg2, 9, arg3 / 6);
-			func_800DDE90_ECE40(((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect, (s8)(arg3 / 30), 0);
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect = AllocateGenericFlatEffect(arg0, arg1, arg2, 9, arg3 / 6);
+			SetGenericFlatEffectSteps(((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect, (s8)(arg3 / 30), 0);
 
 			if (D_80156ED8 == 1) {
 				burstCount = 2;
@@ -5269,7 +5269,7 @@ void func_800D0C00_DFBB0(void) {
 
 		checkedAge = age;
 		if (soundAge == checkedAge) {
-			func_800DDE54_ECE04(puff->childEffect, 0x28);
+			SetGenericFlatEffectFadeStep(puff->childEffect, 0x28);
 			age = puff->kind;
 			checkedAge = age;
 		}
@@ -5332,9 +5332,9 @@ s16 func_800D0DE4_DFD94(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 			effectUnits[sp2E].unkF = arg5;
 			effectUnits[sp2E].unk10 = arg6;
 			sp24 = (u8 *)&effectUnits[sp2E].unk8;
-			sp24[0xB] = func_800DDB60_ECB10(arg0, arg1, arg2, 9, (s32)arg3 / 2);
-			func_800DDE90_ECE40(sp24[0xB], 0, 0);
-			func_800DDE54_ECE04(sp24[0xB], 0);
+			sp24[0xB] = AllocateGenericFlatEffect(arg0, arg1, arg2, 9, (s32)arg3 / 2);
+			SetGenericFlatEffectSteps(sp24[0xB], 0, 0);
+			SetGenericFlatEffectFadeStep(sp24[0xB], 0);
 		}
 		return sp2E;
 	}
@@ -5347,14 +5347,14 @@ void func_800D0F5C_DFF0C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		entry->unk8 = arg1;
 		entry->unkA = arg2;
 		entry->unkC = arg3;
-		func_800DDD30_ECCE0(*(u8 *)((u8 *)entry + 0x13), arg1, arg2, arg3);
+		SetGenericFlatEffectPosition(*(u8 *)((u8 *)entry + 0x13), arg1, arg2, arg3);
 	}
 }
 
 void func_800D0FE0_DFF90(s16 arg0, u16 arg1) {
 	if (arg0 != -3) {
 		effectUnits[arg0].unk2 = arg1;
-		func_800DDDE4_ECD94(*(u8 *)((u8 *)&effectUnits[arg0] + 0x13), (arg1 / 2));
+		SetGenericFlatEffectSize(*(u8 *)((u8 *)&effectUnits[arg0] + 0x13), (arg1 / 2));
 	}
 }
 
@@ -5362,8 +5362,8 @@ void func_800D1054_E0004(s16 arg0) {
 	Unk80154318Entry *entry;
 	if (arg0 != -3) {
 		entry = &effectUnits[arg0];
-		func_800DDE90_ECE40(*(u8 *)((u8 *)entry + 0x13), -0x1E, 0);
-		func_800DDE54_ECE04(*(u8 *)((u8 *)entry + 0x13), 0x28);
+		SetGenericFlatEffectSteps(*(u8 *)((u8 *)entry + 0x13), -0x1E, 0);
+		SetGenericFlatEffectFadeStep(*(u8 *)((u8 *)entry + 0x13), 0x28);
 		FreeEffectUnit(arg0, 7, 1);
 	}
 }
@@ -5927,7 +5927,7 @@ void func_800D25D0_E1580(void) {
 			randomLife = func_800038E0_44E0();
 			width = ring->width;
 			height = ring->height;
-			func_800DDB60_ECB10(((randomX % (width * 2)) + visual->positionVector.x) - width,
+			AllocateGenericFlatEffect(((randomX % (width * 2)) + visual->positionVector.x) - width,
 				((linkedEntry->unk2 / 2) + visual->positionVector.y),
 				((randomZ % (height * 2)) + visual->positionVector.z) - height,
 				0xB,
@@ -6126,7 +6126,7 @@ void func_800D36EC_E269C(void) {
 						lastRandom = func_800038E0_44E0();
 						position = (Unk80052B40 *)(s32)effectUnits[var_v0].payload;
 						temp_v1 = temp_s3 / 2;
-						temp_v0 = func_800DDB60_ECB10((((temp_s2 % temp_s3) + position->unk0) - temp_v1), (position->unk2 + 0xA),
+						temp_v0 = AllocateGenericFlatEffect((((temp_s2 % temp_s3) + position->unk0) - temp_v1), (position->unk2 + 0xA),
 							(((temp_s1 % temp_s3) + position->unk4) - temp_v1), 3,
 							((lastRandom % temp_s3) / 4) + 0x28);
 						if (temp_v0 != 0xFF) {
@@ -6177,7 +6177,7 @@ s16 func_800D3C88_E2C38(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 		*(s16*)&effectUnits[slot].unkE = arg3;
 		*(s16*)&effectUnits[slot].unk10 = arg4;
 		effectUnits[slot].unk12 = arg5;
-		func_800DDB60_ECB10(arg0, arg1, arg2, 0xD, 0x19);
+		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xD, 0x19);
 	}
 	return slot;
 }
@@ -6368,7 +6368,7 @@ s16 func_800D49CC_E397C(s16 arg0, s16 arg1, s16 arg2) {
 		*(s16 *)&entry->unk10 = arg1;
 		entry->unk12 = arg2;
 		entry->unk14 = 0;
-		func_800DDB60_ECB10(arg0, arg1, arg2, 0xD, 0x1E);
+		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xD, 0x1E);
 	}
 	return slot;
 }
@@ -8022,7 +8022,7 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 		sp2C = func_800DEE5C_EDE0C(entryData[3], (s16)((s32)(entryData[4] + (300.0 * (((f64)((f32)sins(0x4000 - (entryData[2] << 10)))) / 32768.0)))), entryData[5], 0x46, 0x18 - entryData[2]);
 		rnd = func_800038E0_44E0() % 128;
 		rnd += 0x40;
-		func_800DDD90_ECD40((u8)sp2C, 0xFF, rnd, 0);
+		SetGenericFlatEffectColor((u8)sp2C, 0xFF, rnd, 0);
 		func_80135D44_144CF4(entryData[3], entryData[4], entryData[5], (f32)(entryData[2] >> 1));
 	}
 }
@@ -8047,7 +8047,7 @@ void func_800D9E38_E8DE8(s16 arg0, s16 arg1) {
 		effectId = func_800DEE5C_EDE0C(entryData[3], entryData[4], entryData[5], 0x32, 0x18 - entryData[2]);
 		temp = func_800038E0_44E0() & 0x7F;
 		temp += 0x80;
-		func_800DDD90_ECD40(effectId, (u8)temp, 0, 0xFF);
+		SetGenericFlatEffectColor(effectId, (u8)temp, 0, 0xFF);
 		func_80135D44_144CF4(entryData[3], entryData[4], entryData[5], (f32)(entryData[2] >> 1));
 	}
 }
@@ -8211,8 +8211,8 @@ void func_800DA7CC_E977C(s16 arg0, s16 arg1) {
 
 	entryUnk8Bytes = effectUnits[arg1].payload;
 	if (effectUnits[arg1].unk8 != 0xFB) {
-		func_800DDD30_ECCE0(entryUnk8Bytes[1], D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x50), D_80052B34->positionZ);
-		func_800DDDE4_ECD94(entryUnk8Bytes[1], (u8)(effectUnits[arg0].unkC * 3));
+		SetGenericFlatEffectPosition(entryUnk8Bytes[1], D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x50), D_80052B34->positionZ);
+		SetGenericFlatEffectSize(entryUnk8Bytes[1], (u8)(effectUnits[arg0].unkC * 3));
 	}
 
 	value = effectUnits[arg0].unkC;
@@ -8239,7 +8239,7 @@ void func_800DA994_E9944(void) {
 	vars.sp26 = (s16) vars.temp_v0;
 	if (vars.temp_v0 != -3) {
 		func_800D9A8C_E8A3C(vars.sp26, 0,
-			func_800DDB60_ECB10(D_80052B34->positionX,
+			AllocateGenericFlatEffect(D_80052B34->positionX,
 				(s16)(D_80052B34->positionY + 0x50),
 				D_80052B34->positionZ,
 				9,
@@ -9203,7 +9203,8 @@ void DrawZBufferedEffects(void) {
 	}
 }
 
-void func_800DDB18_ECAC8(void) {
+// US func_800DDB18_ECAC8 (src: GUESS, high)
+void ClearGenericFlatEffects(void) {
 	u8 i;
 
 	for (i = 0; i < 0x50; i++) {
@@ -9213,7 +9214,8 @@ void func_800DDB18_ECAC8(void) {
 	D_80157531 = 0;
 }
 
-u8 func_800DDB60_ECB10(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
+// US func_800DDB60_ECB10 (src: GUESS, high)
+u8 AllocateGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	u8 slot;
 	u8 i;
 	EffectParticleConfig *params;
@@ -9258,7 +9260,8 @@ u8 func_800DDB60_ECB10(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	return slot;
 }
 
-void func_800DDD30_ECCE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800DDD30_ECCE0 (src: GUESS, high)
+void SetGenericFlatEffectPosition(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (arg0 != 0xFF) {
 		UnkFC8E8Entry *entry = &D_80156EF0[arg0];
 		entry->unk0 = arg1;
@@ -9267,7 +9270,8 @@ void func_800DDD30_ECCE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	}
 }
 
-void func_800DDD90_ECD40(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+// US func_800DDD90_ECD40 (src: GUESS, high)
+void SetGenericFlatEffectColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	if (arg0 != 0xFF) {
 		UnkFC8E8Entry *entry = &D_80156EF0[arg0];
 		entry->unk6 = arg1;
@@ -9276,14 +9280,16 @@ void func_800DDD90_ECD40(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	}
 }
 
-void func_800DDDE4_ECD94(u8 arg0, u8 arg1) {
+// US func_800DDDE4_ECD94 (src: GUESS, high)
+void SetGenericFlatEffectSize(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		UnkFC8E8Entry *entry = &D_80156EF0[arg0];
 		entry->unkA = arg1;
 	}
 }
 
-void func_800DDE1C_ECDCC(u8 arg0, u8 arg1)
+// US func_800DDE1C_ECDCC (src: GUESS, high)
+void SetGenericFlatEffectAlpha(u8 arg0, u8 arg1)
 {
 	if (arg0 != 0xFF)
 	{
@@ -9291,20 +9297,23 @@ void func_800DDE1C_ECDCC(u8 arg0, u8 arg1)
 	}
 }
 
-void func_800DDE54_ECE04(u8 arg0, s8 arg1) {
+// US func_800DDE54_ECE04 (src: GUESS, high)
+void SetGenericFlatEffectFadeStep(u8 arg0, s8 arg1) {
 	if (arg0 != 0xFF) {
 		D_80156EF0[arg0].unk12 = arg1;
 	}
 }
 
-void func_800DDE90_ECE40(u8 arg0, s8 arg1, s8 arg2) {
+// US func_800DDE90_ECE40 (src: GUESS, high)
+void SetGenericFlatEffectSteps(u8 arg0, s8 arg1, s8 arg2) {
 	if (arg0 != 0xFF) {
 		D_80156EF0[arg0].unk10 = arg1;
 		D_80156EF0[arg0].unk11 = arg2;
 	}
 }
 
-void func_800DDEE0_ECE90(u8 arg0, u8 arg1) {
+// US func_800DDEE0_ECE90 (src: GUESS, high)
+void SetGenericFlatEffectDelay(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		D_80156EF0[arg0].unkF = arg1;
 	}
@@ -9344,7 +9353,8 @@ void func_800DDF78_ECF28(s16 arg0)
 	osSyncPrintf("---------------------------\n");
 }
 
-void func_800DE150_ED100(void) {
+// US func_800DE150_ED100 (src: GUESS, high)
+void UpdateGenericFlatEffects(void) {
 	s32 i;
 	s16 activeCount;
 	UnkFC8E8Entry *entry;
@@ -9442,14 +9452,14 @@ void DrawGenericFlatEffects(void) {
 }
 
 void func_800DE9B8_ED968(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
-	func_800DDB60_ECB10(arg0, arg1, arg2, 1, (s32) arg3);
+	AllocateGenericFlatEffect(arg0, arg1, arg2, 1, (s32) arg3);
 }
 
 void func_800DEA08_ED9B8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10) {
 	u8 slot;
 	UnkFC8E8Entry *entry;
 
-	slot = func_800DDB60_ECB10(arg0, arg1, arg2, 3, (s32) arg3);
+	slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 3, (s32) arg3);
 	if (slot != 0xFF) {
 		entry = &D_80156EF0[slot];
 		entry->unkD = arg7;
@@ -9466,7 +9476,7 @@ void func_800DEADC_EDA8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u32 slot;
 	s16 val;
 
-	slot = func_800DDB60_ECB10(arg0, arg1, arg2, 2, (func_800038E0_44E0() % 15) + 0x19);
+	slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 2, (func_800038E0_44E0() % 15) + 0x19);
 	if (slot != 0xFF) {
 		val = arg3 + 0x78;
 		if (val >= 0x100) {
@@ -9496,7 +9506,7 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 	sp44 = D_80052B34->positionY + sp3C;
 	sp36 = coss(D_80052B34->unk6);
 	sp38 = sins(D_80052B34->unk6);
-	slot = func_800DDB60_ECB10(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
+	slot = AllocateGenericFlatEffect(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
 	if (slot != 0xFF) {
 		D_80156EF0[slot].unkD = (s8)(0xDC - arg1 / 2);
 		D_80156EF0[slot].unk6 = arg1;
@@ -9510,14 +9520,14 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 u8 func_800DEE5C_EDE0C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s8 arg4) {
 	u8 slot;
 
-	slot = func_800DDB60_ECB10(arg0, arg1, arg2, 6, 0xA);
-	func_800DDE54_ECE04(slot, arg4);
-	func_800DDE90_ECE40(slot, arg3, 0);
+	slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 6, 0xA);
+	SetGenericFlatEffectFadeStep(slot, arg4);
+	SetGenericFlatEffectSteps(slot, arg3, 0);
 	return slot;
 }
 
 void func_800DEED0_EDE80(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
-	func_800DDE1C_ECDCC(func_800DDB60_ECB10(arg0, arg1, arg2, 5, (s32) arg3), arg4);
+	SetGenericFlatEffectAlpha(AllocateGenericFlatEffect(arg0, arg1, arg2, 5, (s32) arg3), arg4);
 }
 
 void func_800DEF2C_EDEDC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
@@ -9528,9 +9538,9 @@ void func_800DEF2C_EDEDC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	var_s0 = 0;
 	var_s1 = 0;
 	for (var_s1 = 0; var_s1 < arg4; var_s1++) {
-			slot = func_800DDB60_ECB10(arg0, arg1, arg2, 4, 2);
-			func_800DDE1C_ECDCC(slot, arg3);
-			func_800DDEE0_ECE90(slot, var_s0);
+			slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 4, 2);
+			SetGenericFlatEffectAlpha(slot, arg3);
+			SetGenericFlatEffectDelay(slot, var_s0);
 			var_s0 += 0xC;
 	}
 }
@@ -9599,11 +9609,11 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 				func_80137234_1461E4(0x15F, arg0, arg1, arg2, (arg3 / 10));
 			}
 
-			slot = func_800DDB60_ECB10(arg0, arg1, arg2, 7, arg3 * 8);
-			func_800DDE1C_ECDCC(slot, 0xB4);
-			slot = func_800DDB60_ECB10(arg0, arg1, arg2, 7, arg3 * 6);
-			func_800DDE1C_ECDCC(slot, 0x6E);
-			func_800DDEE0_ECE90(slot, 1);
+			slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 7, arg3 * 8);
+			SetGenericFlatEffectAlpha(slot, 0xB4);
+			slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 7, arg3 * 6);
+			SetGenericFlatEffectAlpha(slot, 0x6E);
+			SetGenericFlatEffectDelay(slot, 1);
 
 			if (D_80153B87 == 0) {
 				temp = arg3 / 6;
@@ -9783,7 +9793,7 @@ void InitSpecialEffects(void) {
 
 	func_800A1764_B0714();
 	func_800E2668_F1618();
-	func_800DDB18_ECAC8();
+	ClearGenericFlatEffects();
 
 	for (i = 0; i < 0x1E; i++) {
 		D_80154088[i].type = 0xFA;
@@ -9990,7 +10000,7 @@ void func_800E0E9C_EFE4C(s16 arg0, s16 arg1, u16 arg2)
 {
 	u16 *new_var;
 	new_var = &arg2;
-	func_800DDB60_ECB10(arg0, (s16)((((s32)arg2) / 2) + waterLevel), arg1, 0, (s32)(*new_var));
+	AllocateGenericFlatEffect(arg0, (s16)((((s32)arg2) / 2) + waterLevel), arg1, 0, (s32)(*new_var));
 	func_800DEF2C_EDEDC(arg0, (s16)(waterLevel + 4), arg1, 0x64, 2);
 	func_801372B4_146264(arg0, (s16)(waterLevel + 4), arg1, 1);
 }
@@ -10017,7 +10027,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if ((arg3 == 2) || (arg3 == 3)) {
 		func_800DFEE4_EEE94(arg0, arg1, arg2);
 	} else if (arg3 == 1) {
-		func_800DDB60_ECB10(arg0, waterLevel + 0xD, arg2, 0, 0x19);
+		AllocateGenericFlatEffect(arg0, waterLevel + 0xD, arg2, 0, 0x19);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 4, arg2, 0x32, 1);
 	} else if (arg3 == 4) {
 		func_800C4938_D38E8(arg0, arg1, arg2, 0, 0x50);
@@ -10031,7 +10041,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
 	} else if (arg3 == 8) {
-		func_800DDB60_ECB10(arg0, waterLevel + 0x12, arg2, 0, 0x23);
+		AllocateGenericFlatEffect(arg0, waterLevel + 0x12, arg2, 0, 0x23);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 3, arg2, 0x32, 2);
 	} else if ((arg3 == 9) || (arg3 == 0xA)) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
@@ -10050,7 +10060,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
 	} else if (arg3 == 0xF) {
-		func_800DDB60_ECB10(arg0, waterLevel + 0x12, arg2, 0, 0x23);
+		AllocateGenericFlatEffect(arg0, waterLevel + 0x12, arg2, 0, 0x23);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 3, arg2, 0x32, 2);
 	} else if ((arg3 == 0x10) || (arg3 == 0x11)) {
 		radius = (func_800038E0_44E0() % 8) + 8;
@@ -10072,7 +10082,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if (arg3 == 0x1D) {
 		func_800DF038_EDFE8(arg0, arg1, arg2, 0x96, 0, (s8 *)D_8013E3DC_14D38C);
 	} else if (arg3 == 0x1E) {
-		func_800DDB60_ECB10(arg0, arg1, arg2, 0xE, 0x18);
+		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xE, 0x18);
 	} else {
 		if (arg3 != 0x1F) {
 			osSyncPrintf("EFFECTS WARNING : Call to CreateExplosion with an unknown type %d.\n", arg3);
@@ -10095,7 +10105,7 @@ void func_800E1C10_F0BC0(void) {
 	D_80156EE4.unk2 = D_80052B34->positionY - D_80156EDC.unk2;
 	D_80156EE4.unk4 = D_80052B34->positionZ - D_80156EDC.unk4;
 	func_800DABBC_E9B6C();
-	func_800DE150_ED100();
+	UpdateGenericFlatEffects();
 	if (D_8013E3F4_14D3A4 < (s32)D_80154304) {
 		D_8013E3F4_14D3A4 = D_80154304;
 	}

@@ -3721,7 +3721,7 @@ void func_8008D98C_5DE3C(void) {
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPPipeSync(displayListCursor++);
 
-	func_8008E158_5E608();
+	DrawFrontendGenericFlatEffects();
 	func_8008FA60_5FF10();
 
 	for (i = 0; i < 0x96; i++) {
@@ -3768,7 +3768,8 @@ void func_8008D98C_5DE3C(void) {
 }
 
 // AI - Clears sprite slot tracking state and resets globals
-void func_8008DBEC_5E09C(void) {
+// US func_8008DBEC_5E09C (src: GUESS, high)
+void ClearFrontendGenericFlatEffects(void) {
 	u8 i;
 
 	for (i = 0; i < 50; i++) {
@@ -3779,7 +3780,8 @@ void func_8008DBEC_5E09C(void) {
 }
 
 // Allocates a 2D sprite slot and advances the free-slot cursor.
-u8 func_8008DC34_5E0E4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
+// US func_8008DC34_5E0E4 (src: GUESS, high)
+u8 AllocateFrontendGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	u8 index;
 	u8 slot;
 
@@ -3818,7 +3820,8 @@ u8 func_8008DC34_5E0E4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 }
 
 // AI - Sets color values for a sprite slot
-void func_8008DDF0_5E2A0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+// US func_8008DDF0_5E2A0 (src: GUESS, high)
+void SetFrontendGenericFlatEffectColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	if (arg0 != 0xFF) {
 		D_800E1980[arg0].unk6 = arg1;
 		D_800E1980[arg0].unk7 = arg2;
@@ -3827,21 +3830,24 @@ void func_8008DDF0_5E2A0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 // AI - Sets a field value in a sprite slot
-void func_8008DE44_5E2F4(u8 arg0, u8 arg1) {
+// US func_8008DE44_5E2F4 (src: GUESS, high)
+void SetFrontendGenericFlatEffectAlpha(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		(&D_800E1980[0].unkD)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Sets a signed byte value in a sprite slot
-void func_8008DE7C_5E32C(u8 arg0, s8 arg1) {
+// US func_8008DE7C_5E32C (src: GUESS, high)
+void SetFrontendGenericFlatEffectFadeStep(u8 arg0, s8 arg1) {
 	if (arg0 != 0xFF) {
 		(&D_800E1980[0].unk12)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Sets velocity values for a sprite slot
-void func_8008DEB8_5E368(u8 arg0, s8 arg1, s8 arg2) {
+// US func_8008DEB8_5E368 (src: GUESS, high)
+void SetFrontendGenericFlatEffectSteps(u8 arg0, s8 arg1, s8 arg2) {
 	if (arg0 != 0xFF) {
 		D_800E1980[arg0].unk10 = arg1;
 		D_800E1980[arg0].unk11 = arg2;
@@ -3849,14 +3855,16 @@ void func_8008DEB8_5E368(u8 arg0, s8 arg1, s8 arg2) {
 }
 
 // AI - Sets a flag in a sprite slot
-void func_8008DF08_5E3B8(u8 arg0, u8 arg1) {
+// US func_8008DF08_5E3B8 (src: GUESS, high)
+void SetFrontendGenericFlatEffectDelay(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		(&D_800E1980[0].unkF)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Frees a sprite slot and updates the free index
-void func_8008DF40_5E3F0(u8 arg0) {
+// US func_8008DF40_5E3F0 (src: GUESS, high)
+void FreeFrontendGenericFlatEffect(u8 arg0) {
 	if (arg0 != 0xFF) {
 		D_800E1980[arg0].unkA = 0;
 		if (arg0 < D_800E1D69) {
@@ -3867,7 +3875,8 @@ void func_8008DF40_5E3F0(u8 arg0) {
 }
 
 // Updates sprite animation and releases finished slots.
-void func_8008DFA0_5E450(void)
+// US func_8008DFA0_5E450 (src: GUESS, high)
+void UpdateFrontendGenericFlatEffects(void)
 {
 	u8 remaining;
 	u8 i;
@@ -3907,9 +3916,9 @@ void func_8008DFA0_5E450(void)
 					{
 						if (ten == kind)
 						{
-							func_8008DC34_5E0E4(entry->unk0, entry->unk2, entry->unk4, 0xB, life);
+							AllocateFrontendGenericFlatEffect(entry->unk0, entry->unk2, entry->unk4, 0xB, life);
 						}
-						func_8008DF40_5E3F0(i);
+						FreeFrontendGenericFlatEffect(i);
 					}
 				}
 				else
@@ -3924,7 +3933,8 @@ void func_8008DFA0_5E450(void)
 }
 
 // Renders active 2D sprites using their texture format and quad renderer.
-void func_8008E158_5E608(void) {
+// US func_8008E158_5E608 (src: GUESS, high)
+void DrawFrontendGenericFlatEffects(void) {
 	s32 pad0;
 	s32 pad1;
 	u8 i;
@@ -4010,7 +4020,7 @@ void func_8008E158_5E608(void) {
 void func_8008E9DC_5EE8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10) {
 	u8 slot;
 
-	slot = func_8008DC34_5E0E4(arg0, arg1, arg2, 2, arg3);
+	slot = AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 2, arg3);
 	if (slot != 0xFF) {
 		D_800E1980[slot].unkD = arg7;
 		D_800E1980[slot].unk12 = arg7 / arg6;
@@ -4026,9 +4036,9 @@ void func_8008E9DC_5EE8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg
 void func_8008EAB0_5EF60(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s8 arg4) {
 	u8 slot;
 
-	slot = func_8008DC34_5E0E4(arg0, arg1, arg2, 5, 10);
-	func_8008DE7C_5E32C(slot, arg4);
-	func_8008DEB8_5E368(slot, arg3, 0);
+	slot = AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 5, 10);
+	SetFrontendGenericFlatEffectFadeStep(slot, arg4);
+	SetFrontendGenericFlatEffectSteps(slot, arg3, 0);
 }
 
 // AI - Creates a full explosion effect: particle + sprites + child effects based on strength
@@ -4056,10 +4066,10 @@ s16 func_8008EB20_5EFD0(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 *arg
 		{
 			func_8008EAB0_5EF60(arg0, arg1, arg2, (u8)((arg3 / 10) + 0x14), 6);
 		}
-		func_8008DE44_5E2F4(func_8008DC34_5E0E4(arg0, arg1, arg2, 6, arg3 * 8), 0xB4);
-		slot = func_8008DC34_5E0E4(arg0, arg1, arg2, 6, arg3 * 6);
-		func_8008DE44_5E2F4(slot, 0x6E);
-		func_8008DF08_5E3B8(slot, 1);
+		SetFrontendGenericFlatEffectAlpha(AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 6, arg3 * 8), 0xB4);
+		slot = AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 6, arg3 * 6);
+		SetFrontendGenericFlatEffectAlpha(slot, 0x6E);
+		SetFrontendGenericFlatEffectDelay(slot, 1);
 		i = 0;
 		if (arg4 > 0)
 		{
@@ -4133,7 +4143,7 @@ void func_8008EEC4_5F374(void) {
 		sp60.z = (f32) ((func_800038E0_44E0() % 1000) - 500);
 		NormalizeVec3f(&sp60, &sp60);
 		MultiplyVec3fByScalar(340.0f, &sp60, &sp60);
-		func_8008DC34_5E0E4((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, 0xD,
+		AllocateFrontendGenericFlatEffect((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, 0xD,
 						  (func_800038E0_44E0() % 0xF) + 0xF);
 	}
 }
@@ -4238,7 +4248,7 @@ void func_8008F574_5FA24(void) {
 	color[0] = 0x28;
 	color[1] = 0x28;
 	color[2] = 0x28;
-	func_8008DBEC_5E09C();
+	ClearFrontendGenericFlatEffects();
 
 	for (i = 0; i < 0x96; i++) {
 		D_800DE130[i].type = 0xFA;
@@ -4408,7 +4418,7 @@ void func_8008FDF0_602A0(void) {
 	D_800DE0F0[1] = (f32)D_800DE10E - D_800DE100[1];
 	D_800DE0F0[2] = (f32)D_800DE110 - D_800DE100[2];
 	func_8008CC3C_5D0EC();
-	func_8008DFA0_5E450();
+	UpdateFrontendGenericFlatEffects();
 	func_8008EEC4_5F374();
 	func_8008F1E0_5F690();
 	MoveIntroCutsceneDebugBillboard();
@@ -4473,8 +4483,8 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 9:
-			slot = func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0, D_800AA998[arg0].unk8);
-			func_8008DDF0_5E2A0(slot, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
+			slot = AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0, D_800AA998[arg0].unk8);
+			SetFrontendGenericFlatEffectColor(slot, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
 			break;
 
 		case 10:
@@ -4487,11 +4497,11 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 12:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xA, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xA, D_800AA998[arg0].unk8);
 			break;
 
 		case 13:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xC, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xC, D_800AA998[arg0].unk8);
 			break;
 
 		case 14:
@@ -4507,7 +4517,7 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 17:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xE, 0x46);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xE, 0x46);
 			break;
 
 		case 18:
@@ -4519,11 +4529,11 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 20:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xF, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xF, D_800AA998[arg0].unk8);
 			break;
 
 		case 21:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x10, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x10, D_800AA998[arg0].unk8);
 			break;
 
 		case 22:
@@ -4536,11 +4546,11 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 24:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x11, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x11, D_800AA998[arg0].unk8);
 			break;
 
 		case 25:
-			func_8008DBEC_5E09C();
+			ClearFrontendGenericFlatEffects();
 			break;
 
 		case 26:
