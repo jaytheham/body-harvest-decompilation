@@ -1476,7 +1476,8 @@ void UpdateInsideSpurtEffect(u8 arg0) {
 }
 
 // Update each of the fifteen effect slots.
-void func_80086D88_16EE48(void) {
+// US func_80086D88_16EE48 (src: GUESS, high)
+void UpdateInsideEffects(void) {
 	s32 i;
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
@@ -2579,7 +2580,8 @@ void func_8008B058_173118(u8 arg0) {
 }
 
 // AI - Initialize the entire effect system (clear all slots and effects)
-void func_8008B0AC_17316C(void) {
+// US func_8008B0AC_17316C (src: GUESS, high)
+void InitInsideSpecialEffects(void) {
 	s32 i;
 	s32 j;
 
@@ -2621,7 +2623,8 @@ void func_8008B0AC_17316C(void) {
 }
 
 // AI - Main render dispatcher: set up RDP state and render all active slots
-void func_8008B1A8_173268(void) {
+// US func_8008B1A8_173268 (src: GUESS, high)
+void DrawInsideEffects(void) {
 	s32 i;
 
 	gSPMatrix(displayListCursor++, ((u32)&D_80031160 & 0x1FFFFFFF), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
@@ -2686,7 +2689,7 @@ void func_8008B474_173534(void) {
 	D_800FB6F0.x = (s16) D_800E6A78.realXPosition - D_800FB6E8.x;
 	D_800FB6F0.y = (s16) D_800E6A78.realYPosition - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.realZPosition - D_800FB6E8.z;
-	func_80086D88_16EE48();
+	UpdateInsideEffects();
 	func_8008A5E4_1726A4();
 	D_800FB6E8.x = (s16) (s32) D_800E6A78.realXPosition;
 	D_800FB6E8.y = (s16) (s32) D_800E6A78.realYPosition;

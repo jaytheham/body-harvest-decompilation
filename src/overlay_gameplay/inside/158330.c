@@ -6636,7 +6636,7 @@ void func_80071F08_159FC8(void) {
 	s32 i;
 	s32 musicId;
 
-	func_8008B0AC_17316C();
+	InitInsideSpecialEffects();
 	D_800E65AC = 0;
 	D_800E65D4 = buildingInteriorToLoadId;
 	D_800E65F0 = 0;
@@ -6943,7 +6943,7 @@ void func_8007290C_15A9CC(void)
 		func_8007568C_15D74C();
 		DrawPlayerAndShadow();
 		func_80074FF0_15D0B0();
-		func_8008B1A8_173268();
+		DrawInsideEffects();
 		func_80082B50_16AC10();
 		func_8008D900_1759C0();
 		func_8000B044_BC44();
