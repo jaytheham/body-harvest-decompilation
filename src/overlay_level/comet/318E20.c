@@ -893,11 +893,11 @@ void RunCometMissionFunction(s32 arg0, s32 arg1) {
 
 	switch (arg1) {
 	case 0x16:
-		func_802DFE68_323FB8();
+		func_802DFE68_323FB8(); // final boss fight setup
 		return;
 	case 0x15:
 		osSyncPrintf("hello there\n", arg0);
-		func_800EFEB4_FEE64((void *)&func_802D67A8_31A8F8, 0x24, 0);
+		func_800EFEB4_FEE64((void *)&func_802D67A8_31A8F8, 0x24, 0); // level beginning cutscene
 		return;
 	case 0x45:
 		func_802D7548_31B698();
@@ -1397,8 +1397,9 @@ void func_802D657C_31A6CC(void) {
 	func_8011C080_12B030(0x86);
 }
 
+// mission/event table offset 19 - final boss fight setup
 void func_802D659C_31A6EC(void) {
-	func_800FB430_10A3E0(D_80052B34, 0.0f);
+	func_800FB430_10A3E0(D_80052B34, 0.0f); // freeze active player vehicle.. but what if player wasnt in alpha 1? hmm
 	D_80052B34->incrementX = 0.0f;
 	D_80052B34->incrementY = 0.0f;
 	D_80052B34->incrementZ = 0.0f;
@@ -1690,6 +1691,7 @@ void func_802D7548_31B698(void) {
 	}
 }
 
+// "Brain Gun" behavior/updates specs.unk48
 void func_802D76B0_31B800(u8 arg0) {
 	s16 jointIndex;
 	s32 worldX;
@@ -1781,6 +1783,7 @@ void func_802D76B0_31B800(u8 arg0) {
 	if (inst->unk1E != 0) { inst->unk1E--; }
 }
 
+// "Brain Gun" behavior/updates specs.unk4C
 void func_802D7B4C_31BC9C(u8 arg0) {
 	AlienInstance *inst;
 	s16 countdown;
@@ -1806,6 +1809,7 @@ void func_802D7B4C_31BC9C(u8 arg0) {
 	}
 }
 
+// "Brain Gun" on-death function
 void func_802D7C1C_31BD6C(u8 arg0) {
 	s16 entryIndex;
 	s32 pad0, pad1;
@@ -1850,6 +1854,7 @@ void func_802D7E7C_31BFCC(u8 arg0, s16 arg1) {
 	}
 }
 
+// "Monopede" (unicycle-ish ground enemy) behavior/updates specs.unk48
 void func_802D7F10_31C060(u8 arg0) {
 	s32 sp84;
 	s16 joint;
@@ -2037,6 +2042,7 @@ void func_802D7F10_31C060(u8 arg0) {
 	inst->unk3C = 0;
 }
 
+// "Monopede" (unicycle-ish ground enemy) behavior/updates specs.unk4C
 void func_802D897C_31CACC(u8 arg0) {
 	AlienInstance *inst = &alienInstances[arg0];
 
@@ -2048,12 +2054,14 @@ void func_802D897C_31CACC(u8 arg0) {
 	func_80137468_146418(arg0, 0x266);
 }
 
+// "Monopede" (unicycle-ish ground enemy) on-death function
 void func_802D89F0_31CB40(u8 arg0) {
 
 	func_800DF038_EDFE8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)((f64)alienTypes[alienInstances[arg0].typeIndex].unkC * 1.5), 6, 0);
 	alienInstances[arg0].unk2C = 0;
 }
 
+// "Leech" (flying lightning dragon) behavior/updates specs.unk48
 void func_802D8B18_31CC68(u8 arg0) {
 	s32 val;
 	s32 limit;
@@ -2224,11 +2232,12 @@ void func_802D8B18_31CC68(u8 arg0) {
 	if (&actor) {}
 }
 
+// "Leech" (flying lightning dragon) behavior/updates specs.unk4C
 void func_802D9100_31D250(u8 arg0) {
 	func_8008735C_9630C(arg0);
 }
 
-// AI - Alien hit/death handler over type table D_8025668C: func_800DF038_EDFE8, func_80137468_146418(0xD), parent type 0x1B unk26-- and CreateSpurtEffect.
+// "Leech" (flying lightning dragon) on-death function
 void func_802D9128_31D278(u8 arg0) {
 	s16 parentId;
 	AlienInstance *inst;
@@ -2279,6 +2288,7 @@ void func_802D92A8_31D3F8(u8 arg0) {
 	}
 }
 
+// "Raptor" (flying laser glider bug) behavior/updates specs.unk48
 void func_802D93D8_31D528(u8 arg0) {
 	s32 pad0;
 	s16 pad2;
@@ -2327,14 +2337,14 @@ void func_802D93D8_31D528(u8 arg0) {
 	}
 }
 
-// AI - Alien-type callback that calls func_8008735C_9630C; reads alienInstances and alienTypes.
+// "Raptor" (flying laser glider bug) behavior/updates specs.unk4C
 void func_802D95F8_31D748(u8 arg0) {
 	alienInstances[arg0].flags &= ~ALIEN_FLAG_UNK5;
 	func_80137468_146418(arg0, 0x1FB);
 	func_8008735C_9630C(arg0);
 }
 
-// AI - Alien death/spin handler: unk20 0x600 sets unk2C=0x7FFF, ramps unk38/unk10 fall, emits func_800DEA08_ED9B8 dust and func_80137468_146418(0x66).
+// "Raptor" (flying laser glider bug) on-death function
 void func_802D9658_31D7A8(u8 arg0) {
 	if (alienInstances[arg0].flags & 0x600) {
 		if (!(alienInstances[arg0].flags & 0x100000)) {
@@ -2380,6 +2390,7 @@ void func_802D9658_31D7A8(u8 arg0) {
 	}
 }
 
+// movement/state helper used by Suppressor and Scorpio
 void func_802D997C_31DACC(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, f32 arg8) {
 	s32 sp64;
 	u8 sp63;
@@ -2501,6 +2512,7 @@ void func_802D9ECC_31E01C(u8 arg0, s16 arg1) {
 	}
 }
 
+// "Rhinosaur" / Suppressor behavior/updates specs.unk48
 void func_802D9F60_31E0B0(u8 arg0) {
 	s16 pad;
 	s16 sp8C;
@@ -2632,11 +2644,13 @@ void func_802D9F60_31E0B0(u8 arg0) {
 	}
 }
 
+// "Rhinosaur" (Suppressor) behavior/updates specs.unk4C
 void func_802DA6A4_31E7F4(u8 arg0) {
 	func_80137468_146418(arg0, 0x1E);
 	func_8008735C_9630C(arg0);
 }
 
+// "Rhinosaur" / (Suppressor) on-death function
 void func_802DA6D4_31E824(u8 arg0) {
 	s16 joint[2];
 	s32 padNode;
@@ -2692,6 +2706,7 @@ void func_802DA6D4_31E824(u8 arg0) {
 	}
 }
 
+// helper behavior called thru manticore's behavior funcs
 s32 func_802DA9C0_31EB10(u8 arg0, s16 arg1) {
 	s16 s0;
 	s16 buf[5];
@@ -2767,6 +2782,7 @@ void func_802DAC0C_31ED5C(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 a
 s32 func_802DA9C0_31EB10(u8 arg0, s16 arg1);
 void func_802DAC0C_31ED5C(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5);
 
+// Manticore behavior/updates specs.unk48
 void func_802DAD78_31EEC8(u8 arg0) {
 	s16 rootJoint;
 	s16 sp5C;
@@ -2847,7 +2863,7 @@ void func_802DAD78_31EEC8(u8 arg0) {
 	}
 }
 
-// AI - Updates an alien instance via alienInstances, D_8014DD50 joint data, and alienTypes: returning early on ALIEN_FLAG_UNKA/UNKB without ALIEN_FLAG_UNKL
+// Manticore on-death function
 void func_802DB1D4_31F324(u8 arg0) {
 	s16 rootJoint;
 	s16 chain0;
@@ -2973,6 +2989,7 @@ void func_802DB1D4_31F324(u8 arg0) {
 	}
 }
 
+// "Sentinel" (purple stationary bug with pulse ball gun) behavior/updates specs.unk48
 void func_802DB9FC_31FB4C(u8 arg0) {
 	s16 sp8E;
 	u8 sp8D;
@@ -3050,7 +3067,7 @@ void func_802DB9FC_31FB4C(u8 arg0) {
 	}
 }
 
-// AI - Alien attack check: func_80084E54_93E04/func_80084FE8_93F98(0x8000) gates func_800871CC_9617C and a random unk1E timer, else func_800800DC_8F08C.
+// "Sentinel" (purple stationary bug with pulse ball gun) behavior/updates specs.unk4C
 void func_802DBD18_31FE68(u8 arg0) {
 	AlienInstance *inst;
 	s16 countdown;
@@ -3070,6 +3087,7 @@ void func_802DBD18_31FE68(u8 arg0) {
 	}
 }
 
+// "Sentinel" (purple stationary bug with pulse ball gun) on-death function
 void func_802DBDD0_31FF20(u8 arg0) {
 	s32 pad0;
 	s32 pad1;
@@ -3092,6 +3110,7 @@ void func_802DBDD0_31FF20(u8 arg0) {
 	}
 }
 
+// behavior helper called thru Hoveros behavior func
 void func_802DBEA4_31FFF4(u8 arg0, s16 arg1, s16 arg2) {
 	s16 params[2];
 	s32 pad0;
@@ -3112,6 +3131,7 @@ void func_802DBEA4_31FFF4(u8 arg0, s16 arg1, s16 arg2) {
 		}	}
 }
 
+// Hoveros/"Warrior3" behavior/updates specs.unk48
 void func_802DBF88_3200D8(u8 arg0) {
 	s16 padTop;
 	s16 sp44;
@@ -3179,11 +3199,13 @@ void func_802DBF88_3200D8(u8 arg0) {
 	}
 }
 
+// Hoveros/"Warrior3" behavior/updates specs.unk4C
 void func_802DC2A4_3203F4(u8 arg0) {
 	func_8008735C_9630C(arg0);
 	func_80137468_146418(arg0, 0x26A);
 }
 
+// Warrior3 / Hoveros on-death function
 void func_802DC2D4_320424(u8 arg0) {
 	s32 pad0;
 	s16 sp72;
@@ -3218,6 +3240,7 @@ void func_802DC2D4_320424(u8 arg0) {
 		ResetAlienWaitCounter(arg0);
 		func_800DF038_EDFE8(alienInstances[arg0].positionX, alienInstances[arg0].positionY,
 			alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC, 6, NULL);
+		// if parent is Tomegatherion, decrement his minion counter (used for tracking waves during final boss fight)
 		if (parentId != 0xFF) {
 			if (alienInstances[parentId].typeIndex == 0x1B) {
 				alienInstances[parentId].unk26--;
@@ -3269,6 +3292,7 @@ void func_802DC2D4_320424(u8 arg0) {
 	}
 }
 
+// fight boundary coordinates check for "BAD" (Black Adam Driving prison miniboss)
 s32 func_802DC874_3209C4(u8 arg0) {
 	AlienInstance *inst;
 	s16 val;
@@ -3291,6 +3315,7 @@ s32 func_802DC874_3209C4(u8 arg0) {
 	return 1;
 }
 
+// "BAD" (Black Adam Driving prison miniboss) behavior/updates specs.unk48 and unk4C both
 void func_802DC8F4_320A44(u8 arg0) {
 	u8 spDF;
 	s16 spDC;
@@ -3529,6 +3554,8 @@ void func_802DD554_3216A4(u8 arg0) {
 	}
 }
 
+// "BAD" (Black Adam Driving? prison encounter) on-death function
+// his health is clamped to 10 in the main enemy damage func_80088154_97104... cant actually die?
 void func_802DD748_321898(s32 arg0) { }
 
 void func_802DD750_3218A0(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
@@ -3712,6 +3739,7 @@ void func_802DDFFC_32214C(u8 arg0, s16 arg1, s16 arg2) {
 	}
 }
 
+// Scorpio/"ScorpionKing" behavior/updates specs.unk4C
 void func_802DE0F4_322244(u8 arg0) {
 	s16 jointScratch; /* Preserve the joint-index stack layout. */
 	s16 spA4;
@@ -3891,6 +3919,7 @@ void func_802DE0F4_322244(u8 arg0) {
 }
 void func_802DE7BC_32290C(s32 arg0) { }
 
+// Scorpio/"ScorpionKing" on-death function
 void func_802DE7C4_322914(u8 arg0) {
 	CometJointChain chain;
 	SignedWord animationResult;
@@ -4059,6 +4088,7 @@ void func_802DE7C4_322914(u8 arg0) {
 	}
 }
 
+// helps set up spawning Tomegatherion (alientype 27 (0x1B) is his main body)
 void func_802DF188_3232D8(void) {
 	D_802E6814_32A964 = (f32)((f64)D_802E7C58 / 256.0);
 	alienTypes[27].unkC = (s16)(250.0f * D_802E6814_32A964);
@@ -4070,7 +4100,7 @@ void func_802DF188_3232D8(void) {
 	func_80004214_4E14(D_802E7C58, func_80012000_12C00((s32)D_D040ED0));
 }
 
-// AI - Comet level boss-event handler; on the boss trigger (D_8014D17C==0xC7) spawns the boss via AddBossComponent (leads to the credits).
+// called thru final boss cutscene setup's Black Adam spawn func - seems to create Tomegatherion
 void func_802DF290_3233E0(void) {
 	s32 sp2C;
 	s32 sp28;
@@ -4099,10 +4129,10 @@ void func_802DF290_3233E0(void) {
 	    ((D_8014D17C ^ 9) == 0x50) |
 	    ((D_8014D17C ^ 10) == 0x50)) {}
 	if ((f64)D_802E7C64 + 0.0) {}
-	if (D_8014D17C == 0x50) {
-		alienInstances[D_8014D17E].unk24 = 3;
+	if (D_8014D17C == 0x50) { // at timer 0x50 (counts up from 0, about 4 seconds)
+		alienInstances[D_8014D17E].unk24 = 3; // change Black Adam behavior - floating w arms spread
 	} else if (D_8014D17C == 0xC7) {
-		RemoveAlien(D_8014D17E);
+		RemoveAlien(D_8014D17E); // despawn Black Adam
 		D_802E7C5C = AddBossComponent((u8)(currentLevel - 1), alienInstances[D_8014D17E].positionX, alienInstances[D_8014D17E].positionZ);
 		func_802DF188_3232D8();
 	} else if (D_8014D17C == 0x5A) {
@@ -4168,6 +4198,7 @@ void func_802DF290_3233E0(void) {
 	D_8014D17C++;
 }
 
+// called thru Tomegatherion on-death function - remove and spawn Black Adam at Tomegatherion's position
 void func_802DF940_323A90(void) {
 	s32 randomYaw;
 	s32 randomPitch;
@@ -4213,7 +4244,7 @@ void func_802DF940_323A90(void) {
 			yawCos = coss(yaw);
 			CreateLightningEffect(shortX, shortY, shortZ, (s16)((f32)pitchCos / 32768.0 * (1000.0 * ((f32)yawSin / 32768.0)) + x), (s32)(((f32)pitchSin / 32768.0) * 1000.0 + y), (s32)(((f32)coss(pitch) / 32768.0) * (1000.0 * ((f32)yawCos / 32768.0)) + z), 1);
 		} else if (D_8014D17C == 0x39) {
-			spawnResult = func_8007956C_8851C(0x12);
+			spawnResult = func_8007956C_8851C(0x12); // spawn Black Adam type 0x12
 			newAlienIndex = spawnResult;
 			if (spawnResult != 0xFF) {
 				shortX = (s16)x;
@@ -4225,7 +4256,7 @@ void func_802DF940_323A90(void) {
 				alienInstances[newAlienIndex].previousX = x;
 				alienInstances[newAlienIndex].previousY = y;
 				alienInstances[newAlienIndex].previousZ = z;
-				alienInstances[newAlienIndex].unk24 = 5;
+				alienInstances[newAlienIndex].unk24 = 5; // Black Adam behavior case 4 - starts countdown timer
 				alienInstances[newAlienIndex].flags = ALIEN_FLAG_FALL;
 				alienInstances[newAlienIndex].unk6 = alienInstances[D_8014D17E].unk6;
 				func_800D1054_E0004(D_802E7C6C);
@@ -4243,13 +4274,14 @@ void func_802DF940_323A90(void) {
 	D_8014D17C++;
 }
 
+// final boss fight cutscene/setup
 void func_802DFE68_323FB8() {
 	AlienInstance *inst;
 	s32 alien_index;
 
 	func_80088000_96FB0(-1);
 	func_800AE2C0_BD270();
-	alien_index = func_8007956C_8851C(0x12);
+	alien_index = func_8007956C_8851C(0x12); // spawn Black Adam; position, running state 2 etc
 	if (alien_index != 0xFF) {
 		inst = &alienInstances[alien_index];
 		inst->positionX = -0x2AD8;
@@ -4294,6 +4326,7 @@ s16 func_802DFFC8_324118(u8 arg0) {
 	return D_8014DD50[chain].unkD;
 }
 
+// boundary coordinates check for Tomegatherion behavior
 s32 func_802E0018_324168(u8 arg0) {
 	AlienInstance *inst;
 	s16 val;
@@ -4790,6 +4823,7 @@ int func_802E1EFC_32604C(u8 arg0, u8 arg1) {
 	}
 }
 
+// only one call thru Tomegatherion main body behavior/update func
 s32 func_802E1FE0_326130(u8 arg0) {
 	AlienInstance *alien = &alienInstances[arg0];
 	AlienInstance *parent = &alienInstances[alien->parentIndex];
@@ -4832,6 +4866,7 @@ void func_802E205C_3261AC(u8 arg0) {
 	alienTypes[typeIndex].unk30 = output[2];
 }
 
+// only one call from func_802E22A4 below this
 void func_802E21C4_326314(u8 arg0) {
 	s16 joint[1];
 	s32 pad;
@@ -4846,6 +4881,7 @@ void func_802E21C4_326314(u8 arg0) {
 	}
 }
 
+// one call only thru Tomegatherion's main body behavior/update func
 s32 func_802E22A4_3263F4(u8 arg0) {
 	s16 val;
 	s8 result;
@@ -4870,10 +4906,12 @@ s32 func_802E22A4_3263F4(u8 arg0) {
 	return 1;
 }
 
-void func_802E1630_325780(u8 arg0);
-void func_802E19EC_325B3C(u8 arg0);
-void func_802E1CC0_325E10(u8 arg0);
 
+void func_802E1630_325780(u8 arg0); // no callers? noted in short-called-functions.md
+void func_802E19EC_325B3C(u8 arg0); // has a call from a branch in Tomagetherion fight event controller
+void func_802E1CC0_325E10(u8 arg0); // no callers?
+
+// Tomegatherion fight event controller - minion waves, invincibility flags
 void func_802E2390_3264E0(u8 arg0) {
 	AlienInstance *parent;
 	s16 sp7C[7];
@@ -4906,7 +4944,7 @@ void func_802E2390_3264E0(u8 arg0) {
 		if (sp7B == 1) {
 			func_80137468_146418(arg0, 0x11);
 
-			if (alienInstances[arg0].unk26 == 0) {
+			if (alienInstances[arg0].unk26 == 0) { // when Tom's minion count is zero, proceed to next spawn wave- tracked on his 0x3C
 				switch (alienInstances[arg0].unk3C) {
 				case 0:
 					temp_s3 = (s32)((f64)(f32)sins(alienInstances[arg0].unk6) / 32768.0 * 800.0);
@@ -4914,42 +4952,42 @@ void func_802E2390_3264E0(u8 arg0) {
 					temp_s0 = alienInstances[arg0].positionX + temp_s3;
 					temp_s1 = alienInstances[arg0].positionZ + temp_s1;
 					if (func_802E00D0_324220(temp_s0, temp_s1) != 0) {
-						func_800AFB38_BEAE8(temp_s0, temp_s1, 0xC, arg0, 0);
-						alienInstances[arg0].unk26++;
+						func_800AFB38_BEAE8(temp_s0, temp_s1, 0xC, arg0, 0); // spawn alien type 0xC - Manticore
+						alienInstances[arg0].unk26++; // increment Tom minion count
 					}
 					temp_s3 = (s32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x8000)) / 32768.0 * 800.0);
 					temp_s1 = (s32)((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x8000)) / 32768.0 * -800.0);
 					temp_s0 = alienInstances[arg0].positionX + temp_s3;
 					temp_s1 = alienInstances[arg0].positionZ + temp_s1;
 					if (func_802E00D0_324220(temp_s0, temp_s1) != 0) {
-						func_800AFB38_BEAE8(temp_s0, temp_s1, 0xC, arg0, 0);
-						alienInstances[arg0].unk26++;
+						func_800AFB38_BEAE8(temp_s0, temp_s1, 0xC, arg0, 0); // spawn alien type 0xC - Manticore
+						alienInstances[arg0].unk26++; // increment Tom minion count
 					}
 					alienInstances[arg0].unk3C = 1;
 				break;
 				case 1:
-					for (temp_s2 = 0; temp_s2 < 3; temp_s2++) {
+					for (temp_s2 = 0; temp_s2 < 3; temp_s2++) { // spawn count 3
 						temp_s3 = (s32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + (temp_s2 << 0xD) + 0x2000)) / 32768.0 * 800.0);
 						temp_s1 = (s32)((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + (temp_s2 << 0xD) + 0x2000)) / 32768.0 * -800.0);
 						temp_s0 = alienInstances[arg0].positionX + temp_s3;
 						temp_s1 = alienInstances[arg0].positionZ + temp_s1;
 						if (func_802E00D0_324220(temp_s0, temp_s1) != 0) {
-							func_800AFB38_BEAE8(temp_s0, temp_s1, 9, arg0, 0);
-							alienInstances[arg0].unk26++;
+							func_800AFB38_BEAE8(temp_s0, temp_s1, 9, arg0, 0); // spawn alien type 9 - Hoveros
+							alienInstances[arg0].unk26++; // increment Tom minion count
 						}
 					}
 					alienInstances[arg0].unk3C = 2;
 				break;
 				case 2:
-					for (temp_s2 = 0; temp_s2 < 6; temp_s2++) {
+					for (temp_s2 = 0; temp_s2 < 6; temp_s2++) { // spawn count 6
 						temp_s0 = (u16)(temp_s2 * 0x2AAA);
 					temp_s3 = (s32)((f64)(f32)sins((u16)temp_s0) / 32768.0 * 800.0);
 						temp_s1 = (s32)((f64)(f32)coss((u16)temp_s0) / 32768.0 * 800.0);
 						temp_s0 = alienInstances[arg0].positionX + temp_s3;
 						temp_s1 = alienInstances[arg0].positionZ + temp_s1;
 						if (func_802E00D0_324220(temp_s0, temp_s1) != 0) {
-							func_800AFB38_BEAE8(temp_s0, temp_s1, 0xA, arg0, 0);
-							alienInstances[arg0].unk26++;
+							func_800AFB38_BEAE8(temp_s0, temp_s1, 0xA, arg0, 0); // spawn alien type 0xA - lightning dragons
+							alienInstances[arg0].unk26++; // increment Tom minion count
 						}
 					}
 					alienInstances[arg0].unk3C = 0;
@@ -4959,12 +4997,12 @@ void func_802E2390_3264E0(u8 arg0) {
 		}
 
 		if (sp7B == 5) {
-			if (alienInstances[parent->alienIds[1]].typeIndex == 0x1D) {
+			if (alienInstances[parent->alienIds[1]].typeIndex == 0x1D) { // right arm #1
 				func_802E1630_325780(parent->alienIds[1]);
 			} else {
 				func_802E1CC0_325E10(parent->alienIds[1]);
 			}
-			if (alienInstances[parent->alienIds[2]].typeIndex == 0x1E) {
+			if (alienInstances[parent->alienIds[2]].typeIndex == 0x1E) { // left arm #1
 				func_802E1324_325474(parent->alienIds[2]);
 			} else {
 				func_802E19EC_325B3C(parent->alienIds[2]);
@@ -4996,6 +5034,7 @@ void func_802E2390_3264E0(u8 arg0) {
 	}
 }
 
+// Tomegatherion main body behavior/updates (specs.unk48 and unk4C both)
 void func_802E2B78_326CC8(u8 arg0) {
 	AlienInstance *parent;
 	s16 sp3A;
@@ -5120,6 +5159,7 @@ void func_802E2B78_326CC8(u8 arg0) {
 	}
 }
 
+// Tomegatherion visor behavior/updates specs.unk48 and unk4C both
 void func_802E33B0_327500(u8 arg0) {
 	u8 pad;
 	u8 parentIndex;
@@ -5148,10 +5188,12 @@ void func_802E33B0_327500(u8 arg0) {
 	alienInstances[arg0].unk6 = alienInstances[arg0].unk6 - D_8014DD50[temp_v0].unk6Unsigned - D_8014DD50[temp_v1].unk6Unsigned;
 }
 
+// unreferenced? there are a few similar funcs below, best guess an unused rotation or position parameter for Tom's arms
 void func_802E3550_3276A0(u8 arg0) {
 	func_800A93A4_B8354(arg0, -0x3B, 0x117, 0xA9);
 }
 
+// called thru Tomegatherion's arms - position/animation transformer/handler?
 void func_802E3584_3276D4(u8 arg0, s16 arg1, s16 arg2, Unk802E71B8 *arg3) {
 	s16 pad;
 	s16 sp34;
@@ -5186,6 +5228,7 @@ void func_802E3584_3276D4(u8 arg0, s16 arg1, s16 arg2, Unk802E71B8 *arg3) {
 	alienInstances[arg0].unk6 = alienInstances[arg0].unk6 - D_8014DD50[arg1].unk6Unsigned - D_8014DD50[arg2].unk6Unsigned - D_8014DD50[sp34].unk6Unsigned;
 }
 
+// Tomegatherion left arm #1 behavior/updates specs.unk48 and unk4C both
 void func_802E3744_327894(u8 arg0) {
 	Unk802E71B8 sp20;
 	s32 temp_v0;
@@ -5198,10 +5241,12 @@ void func_802E3744_327894(u8 arg0) {
 	func_802E3584_3276D4(arg0, temp_v0, temp, &sp20);
 }
 
+// unreferenced?
 void func_802E37D4_327924(u8 arg0) {
 	func_800A93A4_B8354(arg0, -0x96, -0x25, 0xD4);
 }
 
+// Tomegatherion right arm #1 behavior/updates specs.unk48 and unk4C both
 void func_802E3808_327958(u8 arg0) {
 	Unk802E71B8 sp20;
 	s32 temp_v0;
@@ -5218,10 +5263,12 @@ void func_802E3808_327958(u8 arg0) {
 	func_802E3584_3276D4(arg0, temp_v0, temp, &sp20);
 }
 
+// unreferenced?
 void func_802E38A4_3279F4(u8 arg0) {
 	func_800A93A4_B8354(arg0, 0x91, -0x25, 0xBB);
 }
 
+// Tomegatherion left arm #2 behavior/updates specs.unk48 and unk4C both
 void func_802E38D8_327A28(u8 arg0) {
 	Unk802E71B8 sp38;
 	s32 temp_v0;
@@ -5248,10 +5295,12 @@ void func_802E38D8_327A28(u8 arg0) {
 	func_80004214_4E14(D_802E7C54, temp_v0);
 }
 
+// unreferenced?
 void func_802E3A18_327B68(u8 arg0) {
 	func_800A93A4_B8354(arg0, -0x96, -0x25, 0xD4);
 }
 
+// Tomegatherion right arm #2 behavior/updates specs.unk48 and unk4C both
 void func_802E3A4C_327B9C(u8 arg0) {
 	Unk802E71B8 sp70;
 	s32 rnd;
@@ -5320,10 +5369,12 @@ void func_802E3A4C_327B9C(u8 arg0) {
 	func_80004214_4E14(D_802E7C52, rnd);
 }
 
+// unreferenced?
 void func_802E3E30_327F80(u8 arg0) {
 	func_800A93A4_B8354(arg0, 0x91, -0x25, 0xBB);
 }
 
+// Tomegatherion main body on-death function
 void func_802E3E64_327FB4(u8 arg0) {
 	s16 pad;
 	s16 sp94;
@@ -5402,7 +5453,7 @@ void func_802E3E64_327FB4(u8 arg0) {
 		if (result == 4) {
 			D_8014D17C = 0;
 			D_8014D17E = arg0;
-			EnqueueCallback(&func_802DF940_323A90);
+			EnqueueCallback(&func_802DF940_323A90); // leads to final Black Adam spawn
 		}
 
 		if (result == 9) {
@@ -5411,6 +5462,7 @@ void func_802E3E64_327FB4(u8 arg0) {
 	}
 }
 
+// Tomegatherion visor on-death function
 void func_802E4214_328364(u8 arg0) {
 	u8 temp = alienInstances[arg0].parentIndex;
 	s16 sp3C;
@@ -5436,6 +5488,7 @@ void func_802E4214_328364(u8 arg0) {
 	}
 }
 
+// only called thru Tomegatherion's four arms on-death funcs - death animation handling?
 void func_802E43FC_32854C(u8 arg0, s16 arg1) {
 	u8 sp5F;
 	s16 params[4];
@@ -5496,6 +5549,7 @@ void func_802E43FC_32854C(u8 arg0, s16 arg1) {
 }
 
 // US func_802E46B8_328808 (src: GUESS, high)
+// called thru on-death funcs for Tomegatherion left/right arms #1 - spawn new arm and update gun type
 void CreateNewGun(u8 arg0, s32 arg1, s32 arg2)
 {
 	unsigned char new_var3;
@@ -5508,15 +5562,16 @@ void CreateNewGun(u8 arg0, s32 arg1, s32 arg2)
 	new_var2 = &alienInstances[arg0];
 	old_unk25 = new_var2->parentIndex;
 	new_var3 = arg2;
-	new_idx = func_8007956C_8851C(new_var3);
+	new_idx = func_8007956C_8851C(new_var3); // spawn new arm - arg comes from the left/right arm #1 on-death funcs
 	new_inst = &alienInstances[new_idx];
 	new_inst->parentIndex = old_unk25;
-	parent = &alienInstances[alienInstances[old_unk25].parentIndex];
+	parent = &alienInstances[alienInstances[old_unk25].parentIndex]; // new arm has same parent Tomegatherion main body
 	parent->alienIds[arg1 - 1] = new_idx;
 	D_80140AB0_14FA60[arg1] = new_inst;
 	osSyncPrintf("Create new gun %d type %d\n", new_idx, arg2);
 }
 
+// Tomegatherion left arm #1 on-death function
 void func_802E4774_3288C4(u8 arg0) {
 	u8 sp47;
 	AlienInstance *parent;
@@ -5554,6 +5609,7 @@ void func_802E4774_3288C4(u8 arg0) {
 	}
 }
 
+// Tomegatherion right arm #1 on-death function
 void func_802E4918_328A68(u8 arg0) {
 	u8 sp47;
 	AlienInstance *parent;
@@ -5591,6 +5647,7 @@ void func_802E4918_328A68(u8 arg0) {
 	}
 }
 
+// Tomegatherion left arm #2 on-death function
 void func_802E4ACC_328C1C(u8 arg0)
 {
 	u8 sp47;
@@ -5636,6 +5693,7 @@ void func_802E4ACC_328C1C(u8 arg0)
 	}
 }
 
+// Tomegatherion right arm #2 on-death function
 void func_802E4CB4_328E04(u8 arg0)
 {
 	u8 sp47;
