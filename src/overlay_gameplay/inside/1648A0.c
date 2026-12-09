@@ -1620,7 +1620,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 
 			if (cutsceneFrame == D_800A05FC_1886BC[D_800E6A34].unk8) {
-				func_800153D8_15FD8(D_800A05FC_1886BC[D_800E6A34].unkE);
+				PlaySound2D(D_800A05FC_1886BC[D_800E6A34].unkE);
 			}
 
 			cutsceneFrame++;
@@ -1741,7 +1741,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 	if (animState->unk40C == 0) {
 		flags = animState->unk18;
 		if (((flags == 3) || (flags == 8)) && (animState->unk1C == 1.0f)) {
-			func_800153D8_15FD8(0x96);
+			PlaySound2D(0x96);
 			randomFrame = ((func_800038E0_44E0() & 1) * 0.1) + 0.2;
 			func_80014A3C_1563C(D_800E6F00, 0x97, 0, 0, randomFrame);
 		}

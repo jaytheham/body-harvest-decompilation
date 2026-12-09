@@ -8043,7 +8043,7 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 // US (func_800D9DD8_E8D88)
 void CreateResonatorEffect(s16 arg0, s16 arg1, s16 arg2) {
 	if (CreateGroupEffect(&func_800D9C98_E8C48, 0x10, arg0, arg1, (s32) arg2) != -3) {
-		func_800153D8_15FD8(0x183);
+		PlaySound2D(0x183);
 	}
 }
 
@@ -8078,7 +8078,7 @@ void func_800D9F60_E8F10(s32 arg0) {
 	vars.temp_v0 = CreateGroupEffect(&func_800D9E38_E8DE8, 0x10, vehicle->positionX, vehicle->positionY, (s32)vehicle->positionZ);
 	vars.sp26 = (s16)vars.temp_v0;
 	if (vars.temp_v0 != -3) {
-		func_800153D8_15FD8(0x183);
+		PlaySound2D(0x183);
 		func_800D9A8C_E8A3C(vars.sp26, 0, (s16)arg0);
 	}
 }

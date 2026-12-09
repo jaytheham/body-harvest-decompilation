@@ -1442,7 +1442,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			} else if ((func_80118114_1270C4((s16)D_80052540) != 0) && (D_80052544 == 0)) {
 				if (D_8015EA30 == 0.0) {
 					if ((((Unk8007F878_404 *)D_80157600.unk404)->unkE50 == 0) || (func_800EB9B4_FA964(&D_80157600) == 3)) {
-						func_800153D8_15FD8(0x33);
+						PlaySound2D(0x33);
 						D_8015EA30 = 0.03f;
 					}
 				} else {
@@ -1487,7 +1487,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 					func_800EB534_FA4E4(&D_80157600, ANIM_ENTER_VEHICLE, 0, 0);
 				}
 				if ((D_801575C8 == 0) && (func_800EB9B4_FA964(&D_80157600) == 5)) {
-					func_800153D8_15FD8(0xF6);
+					PlaySound2D(0xF6);
 					D_801575C8 = 1;
 				}
 				if (func_800EB9B4_FA964(&D_80157600) >= 5) {
@@ -1548,7 +1548,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				}
 			}
 			if ((D_801575C8 == 0) && (func_800EB9B4_FA964(&D_80157600) == 5)) {
-				func_800153D8_15FD8(0xF6);
+				PlaySound2D(0xF6);
 				D_801575C8 = 1;
 			}
 			if (func_800EB9B4_FA964(&D_80157600) >= 5) {

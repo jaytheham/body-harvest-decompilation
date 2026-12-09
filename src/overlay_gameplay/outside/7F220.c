@@ -1006,7 +1006,7 @@ void doOutsideGameplayLoop(void)
 					}
 				}
 			}
-			D_8014ED56 = 0;
+			pauseMenuAlpha = 0;
 			break;
 
 		case GAMEPLAY_MODE_INVENTORY:
@@ -1021,7 +1021,7 @@ void doOutsideGameplayLoop(void)
 			{
 				func_80116784_125734();
 			}
-			D_8014ED56 = 0;
+			pauseMenuAlpha = 0;
 			break;
 
 		case GAMEPLAY_MODE_INSIDE:

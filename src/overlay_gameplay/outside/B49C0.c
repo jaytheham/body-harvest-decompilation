@@ -148,7 +148,7 @@ void func_800A5EE8_B4E98(u8 arg0) {
 	D_8013D890_14C840 = 4;
 	D_80157A3C = 0;
 	func_800EC450_FB400();
-	func_800153D8_15FD8(0xD7);
+	PlaySound2D(0xD7);
 }
 
 // AI - Find next beacon to warp to
@@ -332,7 +332,7 @@ void func_800A68CC_B587C(void) {
 
 	case 1:
 		func_800EC450_FB400();
-		func_800153D8_15FD8(0xD7);
+		PlaySound2D(0xD7);
 		D_8013D890_14C840 = 2;
 		break;
 
@@ -416,7 +416,7 @@ void func_800A68CC_B587C(void) {
 			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) / 32768.0) * D_80052B2C->unk1C) + D_80052B34->positionY;
 			sp26 = coss(D_80052B2C->unk1E);
 			D_80052B2C->unk8 = (((f32)sins(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unk14;
-			func_800153D8_15FD8(0xD7);
+			PlaySound2D(0xD7);
 		}
 
 		if (warpTimer == 0x12) {

@@ -1143,7 +1143,7 @@ void func_800FCA5C_10BA0C(void) {
 	D_80159246 = 0;
 	D_80159248 = 0;
 	D_8015926C = 0x7D0;
-	D_8014ED54 = 0;
+	pauseMenuQuitConfirm = 0;
 	D_8015930E = 0;
 	D_80158E64 = 0;
 	D_80050AD4 = D_80050AD0 = 0;
@@ -1176,7 +1176,7 @@ void func_800FCA5C_10BA0C(void) {
 	D_80158C50 = 0;
 	D_80158C52 = 0;
 	D_801591C0 = 0;
-	D_8014ED56 = 0;
+	pauseMenuAlpha = 0;
 	D_80158F80 = 0;
 	D_801493D8 = 1;
 	D_80159240 = 0x125C;
@@ -5903,7 +5903,7 @@ void func_8010C14C_11B0FC(void) {
 			D_80159312 = 0;
 			QueueMessage(8);
 			D_8013B934_14A8E4 = 1000;
-			func_800153D8_15FD8(0xD0);
+			PlaySound2D(0xD0);
 			state++;
 			timer = 0;
 			break;
@@ -5913,7 +5913,7 @@ void func_8010C14C_11B0FC(void) {
 			timer += 0x2C8;
 			if (timer >= 0x10000) {
 				func_800156C8_162C8(0xD0);
-				func_800153D8_15FD8(0xD1);
+				PlaySound2D(0xD1);
 				state++;
 				timer = 0;
 			}
@@ -5921,7 +5921,7 @@ void func_8010C14C_11B0FC(void) {
 
 		case 2:
 			if (timer++ >= 10) {
-				func_800153D8_15FD8(0x63);
+				PlaySound2D(0x63);
 				state++;
 				timer = 0;
 				func_80128428_1373D8((AlienInstance *) D_80052B34, 0, 0x64, -0xD8, &sp3C, &sp38, &sp34);
@@ -7311,7 +7311,7 @@ void func_801103B4_11F364(VehicleInstance *arg0, VehicleType *arg1) {
 			if (entry->powerupType != -1) {
 				if ((arg0->positionY - 0xA) < entry->positionY && entry->positionY < (arg0->positionY + arg1->height + 0xA) && func_8010DC00_11CBB0(entry->positionX, entry->positionZ, 0x14) != 0) {
 					if (func_800A8E18_B7DC8(entry->powerupType) != 0) {
-						func_800153D8_15FD8(0xC5);
+						PlaySound2D(0xC5);
 					}
 					func_800CBD1C_DACCC(entry->unk10);
 					entry->powerupType = -1;

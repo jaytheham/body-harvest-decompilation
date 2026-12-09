@@ -1276,7 +1276,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 			temp_f0 = D_80160128;
 			if (temp_f0 >= 1.0) {
 				if (D_8016015E == 0) {
-					func_800153D8_15FD8(0xC3);
+					PlaySound2D(0xC3);
 				}
 				var_f14 = 0.1f;
 				D_8016015E = 1;

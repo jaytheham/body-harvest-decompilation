@@ -3255,7 +3255,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 			if (((alienFlags & ALIEN_FLAG_TARGET_VEHICLE) && !(alienFlags & ALIEN_FLAG_FOLLOWER_SLOT)) || (alienInstances[arg0].unk24 == 0x1B)) {
 				osSyncPrintf("Human enters\n");
 				if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
-					func_800153D8_15FD8(0xC5);
+					PlaySound2D(0xC5);
 				}
 				RemoveAlien(arg0);
 				D_801591C4++;

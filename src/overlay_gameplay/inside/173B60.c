@@ -783,26 +783,26 @@ void func_8008CF2C_174FEC(void) {
 		if ((stickX < -0x1E) && (selectedIndex.word >= 4) && (slots[selectedIndex.word - 1] != 0xF)) {
 			selectedIndex.word = selectedIndex.word - 1;
 			D_800FCF20 = 0;
-			func_800153D8_15FD8(0xC7); stickX = currentControllerStates[0].stick_x;
+			PlaySound2D(0xC7); stickX = currentControllerStates[0].stick_x;
 		}
 
 		if ((stickX >= 0x1F) && (selectedIndex.word < 5) && (slots[selectedIndex.word + 1] != 0xF) && (navLocked == 0)) {
 			selectedIndex.word = selectedIndex.word + 1;
 			D_800FCF20 = 0;
-			func_800153D8_15FD8(0xC7);
+			PlaySound2D(0xC7);
 		}
 
 		stickY = D_8004758B;
 		if ((stickY >= 0x1F) && (selectedIndex.word >= 2) && (slots[selectedIndex.word - 3] != 0xF)) {
 			selectedIndex.word = selectedIndex.word - 3;
 			D_800FCF20 = 0;
-			func_800153D8_15FD8(0xC7); stickY = D_8004758B;
+			PlaySound2D(0xC7); stickY = D_8004758B;
 		}
 
 		if ((stickY < -0x1E) && (selectedIndex.word < 7) && (slots[selectedIndex.word + 3] != 0xF)) {
 			selectedIndex.word = selectedIndex.word + 3;
 			D_800FCF20 = 0;
-			func_800153D8_15FD8(0xC7);
+			PlaySound2D(0xC7);
 		}
 	}
 
@@ -810,7 +810,7 @@ void func_8008CF2C_174FEC(void) {
 	slotValue = slots[selectedIndex.word];
 	if (fade != 0xFF) {
 		shownItem = -1;
-		func_8001A54C_1B14C(" ");
+		SetPauseMenuLabel(" ");
 		fade = (D_800FCA92_W = interiorMenuPhase - 0x20);
 	} else {
 		if (shownItem != (u32) slotValue) {
@@ -818,13 +818,13 @@ void func_8008CF2C_174FEC(void) {
 			switch (languageIndex) {
 			case 0:
 			default:
-				func_8001A54C_1B14C((u8 *) D_800A428C_18C34C[shownItem]); fade = D_800FCA92_W;
+				SetPauseMenuLabel((u8 *) D_800A428C_18C34C[shownItem]); fade = D_800FCA92_W;
 				break;
 			case 2:
-				func_8001A54C_1B14C((u8 *) D_800A4304_18C3C4[shownItem]); fade = D_800FCA92_W;
+				SetPauseMenuLabel((u8 *) D_800A4304_18C3C4[shownItem]); fade = D_800FCA92_W;
 				break;
 			case 1:
-				func_8001A54C_1B14C((u8 *) D_800A42C8_18C388[shownItem]); fade = D_800FCA92_W;
+				SetPauseMenuLabel((u8 *) D_800A42C8_18C388[shownItem]); fade = D_800FCA92_W;
 				break;
 			}
 		}
@@ -853,7 +853,7 @@ void func_8008CF2C_174FEC(void) {
 		if (i == selectedIndex.word) {
 			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0xC8, 0xFF, interiorMenuPhase);
 			if (selectedIndex.word != D_800FCB1E) {
-				func_80013810_14410(selectedIndex.signedBytes[3]);
+				OnPauseSelectionChanged(selectedIndex.signedBytes[3]);
 				D_800FCB1E = selectedIndex.word;
 			}
 		} else {
@@ -868,10 +868,10 @@ void func_8008CF2C_174FEC(void) {
 	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START | BUTTON_A) != 0) && (interiorMenuPhase == 0xFF) && (interiorMenuJustOpened == 0)) {
 		D_800FCA80 = 1;
 		if (D_800FCA90 == 0) {
-			func_800153D8_15FD8(0xC6);
+			PlaySound2D(0xC6);
 		}
 
-		func_8001A54C_1B14C(" ");
+		SetPauseMenuLabel(" ");
 		switch (slots[selectedIndex.word]) {
 		case 6:
 			interiorStateFlags |= 0x100;
@@ -975,7 +975,7 @@ void func_8008D900_1759C0(void) {
 					D_800FCA90 = 0;
 					interiorMenuJustOpened = 1;
 					interiorStateFlags |= 2;
-					func_800153D8_15FD8(0xC6);
+					PlaySound2D(0xC6);
 				}
 			}
 		}
