@@ -17,6 +17,7 @@
 #include "overlay_gameplay/outside/missions.h"
 #include "core/1B100.h"
 #include "core/12C80.h"
+#include "libultra/include/PRinternal/viint.h"
 
 u32 D_8013D540_14C4F0[16] = {
 	0xFFFFFFFF, 0xFFFFFF00, 0xFFFFFFFF, 0xFFFFFF00,
@@ -927,10 +928,12 @@ void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
 	entityId = arg4;
 }
 
-u8 D_8013D66C_14C61C[16] = {
+u8 D_8013D66C_14C61C[18] = {
 	0x00, 0x05, 0x00, 0x02,
 	0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00,
 	0x0F, 0x11, 0x04, 0x00,
+	0x14, // PAUSE_ITEM_ANTIALIAS
+	0x14, // PAUSE_ITEM_DITHER
 };
 // English menu strings
 u32 D_8013D67C_14C62C[15] = { (u32)"Change Weapon",
@@ -948,6 +951,55 @@ u32 D_8013D6F4_14C6A4[15] = { (u32)"Change Weapon",
 	(u32)"Spielen", (u32)"Print", (u32)"Save", (u32)"Nowt 2", (u32)"Clue Screen", (u32)"Inventar", (u32)"Verlassen",
 };
 
+/* Pause menu VI toggles: extra slots to the right of the Map slot (5): Anti-aliasing, then Dithering. */
+#define PAUSE_SLOT_MAP 5
+#define PAUSE_SLOT_ANTIALIAS 9
+#define PAUSE_SLOT_DITHER 10
+#define PAUSE_SLOT_COUNT 11
+#define PAUSE_ITEM_ANTIALIAS 0x10
+#define PAUSE_ITEM_DITHER 0x11
+#define PAUSE_TOGGLE_OFF_ALPHA 0x60
+#ifndef VI_CTRL_ANTIALIAS_MODE_2
+#define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
+#endif
+
+// True when the VI is set to an anti-aliasing mode (mode 0 or 1).
+static s32 IsViAntialiasEnabled(void) {
+	return (__osViNext->control & VI_CTRL_ANTIALIAS_MASK) < VI_CTRL_ANTIALIAS_MODE_2;
+}
+
+// Switch VI anti-aliasing on (mode 0, as set by OS_VI_DITHER_FILTER_ON) or off (mode 2, resample only).
+// Applied on the next VI context swap, like osViSetSpecialFeatures.
+static void SetViAntialias(s32 enable) {
+	u32 saveMask = __osDisableInt();
+
+	__osViNext->control &= ~VI_CTRL_ANTIALIAS_MASK;
+	if (!enable) {
+		__osViNext->control |= VI_CTRL_ANTIALIAS_MODE_2;
+	}
+	__osViNext->state |= VI_STATE_CTRL_UPDATED;
+	__osRestoreInt(saveMask);
+}
+
+// True when the VI dither filter is enabled (only applied by the hardware while VI anti-aliasing is on).
+static s32 IsViDitherFilterEnabled(void) {
+	return (__osViNext->control & VI_CTRL_DITHER_FILTER_ON) != 0;
+}
+
+// Switch the VI dither filter on or off without touching the anti-aliasing mode
+// (unlike OS_VI_DITHER_FILTER_ON/OFF, which also rewrite the AA bits).
+static void SetViDitherFilter(s32 enable) {
+	u32 saveMask = __osDisableInt();
+
+	if (enable) {
+		__osViNext->control |= VI_CTRL_DITHER_FILTER_ON;
+	} else {
+		__osViNext->control &= ~VI_CTRL_DITHER_FILTER_ON;
+	}
+	__osViNext->state |= VI_STATE_CTRL_UPDATED;
+	__osRestoreInt(saveMask);
+}
+
 /* Blank menu label, also used by AE0E0.c. */
 const char D_801426B8_151668[] = " ";
 
@@ -956,7 +1008,8 @@ void func_8009F130_AE0E0(void) {
 	static SignedWord selectedIndex = { 4 };
 	static s32 pendingSelection;
 	s16 alpha;
-	u8 menuVals[9];
+	u8 menuVals[PAUSE_SLOT_COUNT];
+	u8 iconAlpha;
 	s16 pad;
 	s16 x;
 	s16 y;
@@ -974,7 +1027,7 @@ void func_8009F130_AE0E0(void) {
 	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
 	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 
-	i = 9;
+	i = PAUSE_SLOT_COUNT;
 	while (i--) {
 		menuVals[i] = 0xF;
 	}
@@ -991,6 +1044,8 @@ void func_8009F130_AE0E0(void) {
 		menuVals[4] = 8;
 		if (D_80052ACA != GAME_PHASE_BOSS) {
 			menuVals[5] = 3;
+			menuVals[PAUSE_SLOT_ANTIALIAS] = PAUSE_ITEM_ANTIALIAS;
+			menuVals[PAUSE_SLOT_DITHER] = PAUSE_ITEM_DITHER;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
 				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
@@ -1025,7 +1080,22 @@ void func_8009F130_AE0E0(void) {
 	}
 
 	if (D_8014F1E0 == 1) {
-		if ((stickX < -0x1E) && (selectedIndex.word >= 4) && (menuVals[selectedIndex.word - 1] != 0xF)) {
+		// Middle row continues past Map: Map (5) <-> Anti-aliasing (9) <-> Dithering (10).
+		if ((stickX < -0x1E) && (selectedIndex.word >= PAUSE_SLOT_ANTIALIAS)) {
+			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_DITHER) ? PAUSE_SLOT_ANTIALIAS : PAUSE_SLOT_MAP;
+			D_8014F1E0 = 0;
+			func_800153D8_15FD8(0xC7);
+			stickX = 0;
+		} else if ((stickX >= 0x1F) && (D_8013D738_14C6E8[0] == 0) &&
+				   (((selectedIndex.word == PAUSE_SLOT_MAP) && (menuVals[PAUSE_SLOT_ANTIALIAS] != 0xF)) ||
+					((selectedIndex.word == PAUSE_SLOT_ANTIALIAS) && (menuVals[PAUSE_SLOT_DITHER] != 0xF)))) {
+			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_MAP) ? PAUSE_SLOT_ANTIALIAS : PAUSE_SLOT_DITHER;
+			D_8014F1E0 = 0;
+			func_800153D8_15FD8(0xC7);
+			stickX = 0;
+		}
+
+		if ((stickX < -0x1E) && (selectedIndex.word >= 4) && (selectedIndex.word < PAUSE_SLOT_ANTIALIAS) && (menuVals[selectedIndex.word - 1] != 0xF)) {
 			selectedIndex.word--;
 			D_8014F1E0 = 0;
 			func_800153D8_15FD8(0xC7);
@@ -1038,7 +1108,7 @@ void func_8009F130_AE0E0(void) {
 			func_800153D8_15FD8(0xC7);
 		}
 		stickY = D_8004758B;
-		if ((stickY >= 0x1F) && (selectedIndex.word >= 2) && (menuVals[selectedIndex.word - 3] != 0xF)) {
+		if ((stickY >= 0x1F) && (selectedIndex.word >= 2) && (selectedIndex.word < PAUSE_SLOT_ANTIALIAS) && (menuVals[selectedIndex.word - 3] != 0xF)) {
 			selectedIndex.word -= 3;
 			D_8014F1E0 = 0;
 			func_800153D8_15FD8(0xC7);
@@ -1059,7 +1129,11 @@ void func_8009F130_AE0E0(void) {
 		func_8001A54C_1B14C(D_801426B8_151668);
 		alpha = (D_8014ED56_Write = D_8014ED56 - 0x20);
 	} else {
-		if (D_8013D734_14C6E4 != (selected | 0)) {
+		if ((D_8013D734_14C6E4 != (selected | 0)) && (selected >= PAUSE_ITEM_ANTIALIAS)) {
+			D_8013D734_14C6E4 = selected;
+			func_8001A54C_1B14C((u8 *) ((selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
+			alpha = D_8014ED56;
+		} else if (D_8013D734_14C6E4 != (selected | 0)) {
 			D_8013D734_14C6E4 = selected;
 			switch (languageIndex) {
 			case 0:
@@ -1087,31 +1161,57 @@ void func_8009F130_AE0E0(void) {
 		gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 	}
 
-	i = 8;
+	i = PAUSE_SLOT_COUNT - 1;
 	do {
 		u8 item = menuVals[i];
 
 		if (item != 0xF) {
-			x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
+			if (i >= PAUSE_SLOT_ANTIALIAS) {
+				// Columns 3 and 4 of the middle row.
+				x = (s16) (((i - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
+			} else {
+				x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
+			}
 			icon = D_8013D66C_14C61C[item];
 
+			iconAlpha = D_8014ED56;
+			if (((item == PAUSE_ITEM_ANTIALIAS) && !IsViAntialiasEnabled()) ||
+				((item == PAUSE_ITEM_DITHER) && !IsViDitherFilterEnabled())) {
+				iconAlpha = (iconAlpha * PAUSE_TOGGLE_OFF_ALPHA) / 0xFF;
+			}
+
 			if (i == selectedIndex.word) {
-				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, D_8014ED56);
+				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, iconAlpha);
 
 				if (selectedIndex.word != D_8014EDDE) {
 					func_80013810_14410(selectedIndex.signedBytes[3]);
 					D_8014EDDE = selectedIndex.word;
 				}
 			} else {
-				gDPSetPrimColor(displayListCursor++, 1, 0, 0x5C, 0x7F, 0x7F, D_8014ED56);
+				gDPSetPrimColor(displayListCursor++, 1, 0, 0x5C, 0x7F, 0x7F, iconAlpha);
 			}
 
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_8025CCC0[icon * 0x240]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-			y = ((i / 3) * 0x1E) + 0x38;
+			if (i >= PAUSE_SLOT_ANTIALIAS) {
+				y = (PAUSE_SLOT_MAP / 3) * 0x1E + 0x38;
+			} else {
+				y = ((i / 3) * 0x1E) + 0x38;
+			}
 			gSPTextureRectangle(displayListCursor++, x << 2, y << 2, (x + 0x18) << 2, (y + 0x18) << 2, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
 		}
 	} while (i--);
+
+	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (D_8014ED56 == 0xFF)) {
+		if (selectedIndex.word == PAUSE_SLOT_DITHER) {
+			SetViDitherFilter(!IsViDitherFilterEnabled());
+		} else {
+			SetViAntialias(!IsViAntialiasEnabled());
+		}
+		func_800153D8_15FD8(0xC6);
+		gDPPipeSync(displayListCursor++);
+		return;
+	}
 
 	if ((isButtonNewlyPressed(0, 0x9000) != 0) && (D_8014ED56 == 0xFF)) {
 		if (D_8014ED54 == 0) {
@@ -1134,7 +1234,7 @@ void func_8009F130_AE0E0(void) {
 
 		if (selectedIndex.word != 3) {
 			selected = menuVals[selectedIndex.word];
-			if ((selected != 0xF) && (selected != 8)) {
+			if ((selected != 0xF) && (selected != 8) && (selected < PAUSE_ITEM_ANTIALIAS)) {
 				D_80050AD4 = selected;
 			}
 		}

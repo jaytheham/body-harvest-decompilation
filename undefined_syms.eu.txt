@@ -23,6 +23,7 @@ func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x800702A0 */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DF10 */
 rspbootTextStart = rsp_rspboot_s; /* 0x8002DE40 */
 osViModeTable = libultra_vidata_data__s; /* 0x80035660 */
+__osViNext = D_80036764_37364; /* 0x80036764, used by the outside pause menu anti-aliasing toggle (AAA70.c) */
 
 /* core/12C80 (shared C): NA-named externs at their EU addresses, derived from the
    NA object relocations against both baseroms. */
