@@ -12,6 +12,7 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "core/loader.h"
+#include "linker/rom_assets.h"
 
 /* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
  * defined in the same file); commons_2.c holds the variable. Made common symbols before linking
@@ -77,6 +78,7 @@ void InitVideoAndStartThreads(void *arg0) {
 			break;
 		}
 	}
+	ClearHiresFramebuffers();
 	osCreateViManager(OS_PRIORITY_VIMGR);
 	if (osTvType == 0) {
 		AdjustPalViMode();
@@ -160,6 +162,7 @@ void func_8000F368_FF68(void) {
 void func_8000F478_10078(BhGfxTask *arg0) {
 	BhGfxTask *task;
 
+	PrepareFrameForSubmit(arg0->unk88);
 	osWritebackDCacheAll();
 	arg0->list.t.data_ptr = (u64 *)&D_8005BB20[0x280];
 	task = arg0;
@@ -452,6 +455,8 @@ s32 widescreenEnabled = 0;
 #define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
 #endif
 
+static void ApplyHiresSetting(void);
+
 // Push displaySettings (1050.c) to the VI and widescreenEnabled. The VI change takes effect on the next VI
 // context swap, like osViSetSpecialFeatures; mode 0 AA + dither filter on is the game's default.
 void ApplyDisplaySettings(void) {
@@ -467,4 +472,284 @@ void ApplyDisplaySettings(void) {
 	__osViNext->state |= VI_STATE_CTRL_UPDATED;
 	__osRestoreInt(saveMask);
 	widescreenEnabled = (displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0;
+	ApplyHiresSetting();
+}
+
+/*
+ * 640x480 output (Expansion Pak only), toggled from the pause menu and saved with the other display options.
+ *
+ * The game keeps building its display lists for a 320x240 logical screen in the retail framebuffers. When a
+ * frame is submitted in 640x480 mode its lists are rewritten to draw into larger color and depth images in the
+ * Expansion Pak: the viewports, scissors and screen rectangles are doubled, and the retail framebuffer and
+ * Z-buffer addresses are mapped onto the new images. The UI sprites keep their source detail; geometry gains
+ * resolution. The VI switches between the retail low-resolution mode and the interlaced high-resolution one when
+ * a buffer rendered in the other mode is swapped in, so the toggle takes effect on the next frame.
+ *
+ * Only US: EU's scheduler is still assembly, so its buffer swap (SwapFramebuffer) is not hooked.
+ */
+#define HIRES_WIDTH 640
+#define HIRES_HEIGHT 480
+typedef u16 HiresScreen[HIRES_HEIGHT][HIRES_WIDTH];
+/* Two color images, then the depth image: 1800 KiB from the start of the Expansion Pak (0x80400000). */
+#define HIRES_COLOR(index) ((HiresScreen *)(0x80400000 + (index) * sizeof(HiresScreen)))
+#define HIRES_DEPTH HIRES_COLOR(2)
+#define HIRES_UNCACHED(screen) ((HiresScreen *)OS_PHYSICAL_TO_K1(OS_K0_TO_PHYSICAL(screen)))
+#define HIRES_VI_MODE_OFFSET (OS_VI_NTSC_HAF1 - OS_VI_NTSC_LAN1)
+
+s32 hiresEnabled = 0; // Read when each frame is submitted.
+s32 gameplayResolutionActive = 0; // setGameplayResolution (53F0.c) is in effect, rather than setFullResolution.
+static u8 framebufferHires[2]; // Mode each retail framebuffer's last submitted frame was rendered in.
+static s32 viHires = 0; // Mode the VI is set to.
+
+/* Doubled copies of the static viewports (D_800314D0_320D0) and of the Z-buffer setup list (D_800311D0). */
+static Vp hiresScreenViewports[2] = {
+	{ { { 1280, 960, 511, 0 }, { 1280, 960, 511, 0 } } },
+	{ { { 1280, 640, 511, 0 }, { 1280, 960, 511, 0 } } },
+};
+static Gfx hiresDepthSetup[] = {
+	gsDPPipeSync(),
+	gsSPSetGeometryMode(G_ZBUFFER),
+	gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
+	gsDPSetDepthImage(0x0052C000), /* K0_TO_PHYS(HIRES_DEPTH) */
+	gsDPPipeSync(),
+	gsSPEndDisplayList(),
+};
+
+s32 IsHiresAvailable(void) {
+#if defined(VERSION_US)
+	return osMemSize >= 0x800000;
+#else
+	return 0;
+#endif
+}
+
+static s32 FramebufferIndex(void *framebuffer) {
+	return framebuffer == (void *)FrameBufferB;
+}
+
+// Whether a retail framebuffer's current contents were rendered at 640x480.
+s32 IsHiresFramebuffer(void *framebuffer) {
+	if ((framebuffer != (void *)D_80267080) && (framebuffer != (void *)FrameBufferB)) {
+		return 0;
+	}
+	return framebufferHires[FramebufferIndex(framebuffer)];
+}
+
+// Called from ApplyDisplaySettings (game thread).
+static void ApplyHiresSetting(void) {
+	s32 hires = (displaySettings & DISPLAY_SETTING_HIRES) && IsHiresAvailable();
+
+	if (hires != hiresEnabled) {
+		hiresEnabled = hires;
+		// Outdoor gameplay renders 304x230 and scales it up in the VI; 640x480 uses the whole screen.
+		if (gameplayResolutionActive) {
+			setGameplayResolution();
+		}
+	}
+}
+
+// Scheduler thread. Switch the VI between the retail and high-resolution modes, keeping the game's
+// special features, scale and blanking.
+static void SetViHires(s32 hires) {
+	u32 keepControl = VI_CTRL_GAMMA_DITHER_ON | VI_CTRL_GAMMA_ON | VI_CTRL_DIVOT_ON | VI_CTRL_DITHER_FILTER_ON |
+					  VI_CTRL_ANTIALIAS_MASK;
+	u32 keepState = VI_STATE_BLACK | VI_STATE_REPEATLINE | VI_STATE_FADE;
+	u32 saveMask = __osDisableInt();
+	u32 control = __osViNext->control;
+	u32 state = __osViNext->state;
+	s32 mode;
+
+	if (osTvType == OS_TV_PAL) {
+		mode = OS_VI_PAL_LAN1;
+	} else if (osTvType == OS_TV_MPAL) {
+		mode = OS_VI_MPAL_LAN1;
+	} else {
+		mode = OS_VI_NTSC_LAN1;
+	}
+	if (hires) {
+		mode += HIRES_VI_MODE_OFFSET;
+	}
+	osViSetMode(&osViModeTable[mode]);
+	// The scale registers are relative to the mode's own scale, so recompute them.
+	osViSetXScale(videoInterfaceXScale);
+	osViSetYScale(videoInterfaceYScale);
+	__osViNext->control = (__osViNext->control & ~keepControl) | (control & keepControl);
+	__osViNext->state |= (state & keepState) | VI_STATE_CTRL_UPDATED;
+	viHires = hires;
+	__osRestoreInt(saveMask);
+}
+
+// Replaces osViSwapBuffer in the scheduler (libultra/sched.c).
+void SwapFramebuffer(void *framebuffer) {
+	s32 index = FramebufferIndex(framebuffer);
+	s32 hires = IsHiresFramebuffer(framebuffer);
+
+	if (hires != viHires) {
+		SetViHires(hires);
+	}
+	osViSwapBuffer(hires ? (void *)HIRES_COLOR(index) : framebuffer);
+}
+
+// Rectangle coordinates are two 12-bit fields in quarter pixels. Double each separately so a carry out of Y
+// cannot reach X.
+static u32 ScaleRectWord(u32 word) {
+	return (word & 0xFF000000) | ((word & 0x007FF7FF) << 1);
+}
+
+static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
+	s32 toScreen = 1; // The current color image is a framebuffer or the depth image, not an offscreen texture.
+	u32 address;
+	u32 steps;
+
+	for (; gfx < end; gfx++) {
+		switch (gfx->words.w0 >> 24) {
+		case G_DL:
+			address = gfx->words.w1 & 0x0FFFFFFF;
+			if (address == K0_TO_PHYS(D_800311D0)) {
+				gfx->words.w1 = K0_TO_PHYS(hiresDepthSetup);
+			} else if ((gfx->words.w0 == ((G_DL << 24) | (G_DL_NOPUSH << 16))) && ((gfx->words.w1 >> 24) == 7)) {
+				// The inside overlay branches over segment 7 matrices stored inline in the list. Their values can
+				// look like RDP commands.
+				steps = (gfx->words.w1 & 0x00FFFFFF) / sizeof(Gfx);
+				if (steps < (u32)(end - gfx)) {
+					gfx += steps;
+				}
+			}
+			break;
+		case G_MOVEMEM:
+			if (((gfx->words.w0 >> 16) & 0xFF) == G_MV_VIEWPORT) {
+				address = gfx->words.w1 & 0x0FFFFFFF;
+				if (address == K0_TO_PHYS(&D_800314D0_320D0[0])) {
+					gfx->words.w1 = K0_TO_PHYS(&hiresScreenViewports[0]);
+				} else if (address == K0_TO_PHYS(&D_800314D0_320D0[1])) {
+					gfx->words.w1 = K0_TO_PHYS(&hiresScreenViewports[1]);
+				}
+			}
+			break;
+		case G_SETCIMG:
+			address = gfx->words.w1 & 0x1FFFFFFF;
+			toScreen = 1;
+			if (address == K0_TO_PHYS(D_80267080)) {
+				address = K0_TO_PHYS(HIRES_COLOR(0));
+			} else if (address == K0_TO_PHYS(FrameBufferB)) {
+				address = K0_TO_PHYS(HIRES_COLOR(1));
+			} else if (address == (u32)&zBufferPhysical) {
+				address = K0_TO_PHYS(HIRES_DEPTH);
+			} else {
+				toScreen = 0;
+				break;
+			}
+			gDPSetColorImage(gfx, G_IM_FMT_RGBA, G_IM_SIZ_16b, HIRES_WIDTH, address);
+			break;
+		case G_SETZIMG:
+			if (gfx->words.w1 == (u32)&zBufferPhysical) {
+				gDPSetDepthImage(gfx, K0_TO_PHYS(HIRES_DEPTH));
+			}
+			break;
+		case G_SETSCISSOR:
+			// The shadow (32x32) and building heightmap (64x64) passes set their scissor before their color image.
+			if ((gfx->words.w1 == ((32 * 4 << 12) | (32 * 4))) || (gfx->words.w1 == ((64 * 4 << 12) | (64 * 4)))) {
+				break;
+			}
+			gfx->words.w0 = ScaleRectWord(gfx->words.w0);
+			gfx->words.w1 = ScaleRectWord(gfx->words.w1);
+			break;
+		case G_FILLRECT:
+			if (toScreen) {
+				// Fill mode includes the last pixel, so extend the far corner by the extra pixel.
+				gfx->words.w0 = ScaleRectWord(gfx->words.w0) + (4 << 12) + 4;
+				gfx->words.w1 = ScaleRectWord(gfx->words.w1);
+			}
+			break;
+		case G_TEXRECT:
+		case G_TEXRECTFLIP:
+			if (toScreen && ((end - gfx) >= 3)) {
+				gfx->words.w0 = ScaleRectWord(gfx->words.w0);
+				gfx->words.w1 = ScaleRectWord(gfx->words.w1);
+				// Halve the texture steps so the texture keeps its size on screen.
+				steps = gfx[2].words.w1;
+				gfx[2].words.w1 = ((u32)((s16)(steps >> 16) >> 1) << 16) | (u16)((s16)steps >> 1);
+				gfx += 2;
+			}
+			break;
+		}
+	}
+}
+
+// Graphics thread, before a frame's task is submitted: record the mode it renders in and, at 640x480, rewrite
+// its lists for the larger images.
+void PrepareFrameForSubmit(void *framebuffer) {
+	s32 hires = hiresEnabled;
+
+	framebufferHires[FramebufferIndex(framebuffer)] = hires;
+	if (hires) {
+		currentViewport->vp.vscale[0] *= 2;
+		currentViewport->vp.vscale[1] *= 2;
+		currentViewport->vp.vtrans[0] *= 2;
+		currentViewport->vp.vtrans[1] *= 2;
+		ScaleDisplayListToHires(((BhGfxBuffer *)D_8005BB20)->displayList, displayListCursor);
+		ScaleDisplayListToHires((Gfx *)(D_8005BB20 + 0xE380), D_8005BB30);
+	}
+}
+
+// CPU copies of a framebuffer (CopyFramebuffer). A copy to the other framebuffer copies the whole 640x480 image;
+// a copy anywhere else (the Z-buffer, for transitions) is sampled down to 320x240. Returns 0 when the source is
+// a retail 320x240 frame.
+s32 CopyHiresFramebuffer(void *from, void *to) {
+	HiresScreen *src;
+	u16 (*dst)[320];
+	s32 x;
+	s32 y;
+
+	if (!IsHiresFramebuffer(from)) {
+		return 0;
+	}
+	// The RDP wrote these pixels: read them uncached so stale cache lines can't hide them.
+	src = HIRES_UNCACHED(HIRES_COLOR(FramebufferIndex(from)));
+	if ((to == (void *)D_80267080) || (to == (void *)FrameBufferB)) {
+		bcopy(src, HIRES_COLOR(FramebufferIndex(to)), sizeof(HiresScreen));
+	} else {
+		dst = to;
+		for (y = 0; y < 240; y++) {
+			for (x = 0; x < 320; x++) {
+				dst[y][x] = (*src)[y * 2][x * 2];
+			}
+		}
+	}
+	osWritebackDCacheAll();
+	return 1;
+}
+
+// Cut a 640x480 framebuffer into rows of ten 32x32 tiles, sampled down to the retail layout (title logo and
+// menu backgrounds). Returns 0 when the source is a retail 320x240 frame.
+s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows) {
+	HiresScreen *src;
+	s32 tileX;
+	s32 tileY;
+	s32 x;
+	s32 y;
+	s32 srcY;
+
+	if (!IsHiresFramebuffer(from)) {
+		return 0;
+	}
+	src = HIRES_UNCACHED(HIRES_COLOR(FramebufferIndex(from)));
+	for (tileY = 0; tileY < rows; tileY++) {
+		for (tileX = 0; tileX < 10; tileX++) {
+			for (y = 0; y < 32; y++) {
+				srcY = (tileY * 32 + y) * 2;
+				for (x = 0; x < 32; x++) {
+					tiles[tileY * 10 + tileX][y][x] = (srcY < HIRES_HEIGHT) ? (*src)[srcY][(tileX * 32 + x) * 2] : 0;
+				}
+			}
+		}
+	}
+	return 1;
+}
+
+// Boot: the Expansion Pak isn't cleared by BootGame, so blank the 640x480 color images before first use.
+void ClearHiresFramebuffers(void) {
+	if (IsHiresAvailable()) {
+		bzero(HIRES_UNCACHED(HIRES_COLOR(0)), 2 * sizeof(HiresScreen));
+	}
 }

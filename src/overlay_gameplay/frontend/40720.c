@@ -2708,6 +2708,9 @@ void func_80076FE0_47490(s32 arg0, s32 arg1) {
 	s32 *dst;
 	s32 outer;
 
+	if (TileHiresFramebuffer((void *)arg0, (void *)arg1, 8)) {
+		return;
+	}
 	src = (s32 *)arg0;
 	dst = (s32 *)arg1;
 	outer = 7;

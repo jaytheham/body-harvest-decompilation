@@ -1131,7 +1131,7 @@ void func_80002D58_3958(void) {
 }
 
 /*
- * Global display options from the pause menu (anti-aliasing, dither filter, widescreen), shared by all save slots.
+ * Global display options from the pause menu (anti-aliasing, dither filter, widescreen, 640x480), shared by all save slots.
  * Stored in global EEPROM byte 0x005, which vanilla never writes (see docs/save-format.md). 0 = vanilla defaults,
  * so existing saves load unchanged.
  */

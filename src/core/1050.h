@@ -136,7 +136,8 @@ extern u8 D_800431C8;
 #define DISPLAY_SETTING_ANTIALIAS_OFF 0x01
 #define DISPLAY_SETTING_DITHER_OFF 0x02
 #define DISPLAY_SETTING_WIDESCREEN 0x04
-#define DISPLAY_SETTINGS_MASK 0x07
+#define DISPLAY_SETTING_HIRES 0x08 /* 640x480; only applied with an Expansion Pak */
+#define DISPLAY_SETTINGS_MASK 0x0F
 extern u8 displaySettings;
 extern u8 D_80043243;
 extern s32 D_800476C8_words[16]; // Word view of the same matrix scratch buffer.

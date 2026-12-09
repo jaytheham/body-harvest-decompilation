@@ -112,7 +112,8 @@ Modded builds keep the pause-menu display toggles here, shared by every slot: `d
 | 0 | Anti-aliasing off (VI AA mode 2) |
 | 1 | VI dither filter off |
 | 2 | Widescreen (16:9) on |
-| 3-7 | Free |
+| 3 | 640x480 on (applied only with an Expansion Pak, US build) |
+| 4-7 | Free |
 
 * Load: `LoadDisplaySettings` in `GameThreadMain`, after the boot restore and `InitTextAndViFeatures`, applies them with `ApplyDisplaySettings` (`FD80.c`).
 * Save: a toggle sets `displaySettingsSavePending`; the controller thread then patches the global checksum by the byte's difference and writes only EEPROM block 0 (bytes 0x000-0x007, which hold both the byte and the checksum). Full-image saves keep it because the buffer copy is up to date.
@@ -136,7 +137,7 @@ Old saves stay valid, and the vanilla game loads and re-saves these bits without
 | `warpPointNumber` high nibble (data 0x31) | 4 | per slot | Load masks it off, so read the raw buffer; vanilla re-saves zero it |
 | Stats byte 7 of each entry (data 0x07, 0x0F, … 0x2F) | 8 ×6 | per slot | Load discards it (u16); vanilla re-saves zero it |
 | Global 0x001 | 8 | global | No checksum |
-| Global 0x005 bits 3-7 | 5 | global | Global checksum only. Bits 0-2 are the display options |
+| Global 0x005 bits 4-7 | 4 | global | Global checksum only. Bits 0-3 are the display options |
 | EEPROM 0x1C0-0x1FF | **512** | global | Never touched by vanilla, so it is the place for anything big. Give it its own version byte and checksum. Extend the buffer to 0x200 and the transfer length to 0x200; requests 3, 4 and 5 must reset, wipe and copy your per-slot parts |
 | EEPROM 0x1BD-0x1BF | 24 | global | Already persisted through `D_8004337D/E`, with no checksum; old saves hold garbage. Fold them into the extended block instead of relying on BSS placement |
 

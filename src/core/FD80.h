@@ -22,6 +22,17 @@ extern s32 widescreenEnabled;
 #define ASPECT_RATIO_16_9 (16.0f / 9.0f)
 #define GAMEPLAY_ASPECT_RATIO (widescreenEnabled ? ASPECT_RATIO_16_9 : ASPECT_RATIO_4_3)
 
+/* 640x480 output with an Expansion Pak (pause menu option). */
+extern s32 hiresEnabled;
+extern s32 gameplayResolutionActive;
+s32 IsHiresAvailable(void);
+s32 IsHiresFramebuffer(void *framebuffer);
+void SwapFramebuffer(void *framebuffer);
+void PrepareFrameForSubmit(void *framebuffer);
+s32 CopyHiresFramebuffer(void *from, void *to);
+s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows);
+void ClearHiresFramebuffers(void);
+
 extern s16 D_80031B50_32750; // if this is set to 1, cutscenes at start of levels are skippable by holding A or Start; but this is never set in final game
 extern u8 D_80031B58_32758;
 extern Vp D_80031B60_32760[];

@@ -5,6 +5,7 @@
 #include "overlay_level/linker_symbols.h"
 #include "core/E830.h"
 #include "core/1050.h"
+#include "core/FD80.h"
 
 void func_8000DEFC_EAFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000E3DC_EFDC(s32 arg0, void *arg1, s16 arg2, s16 arg3);
@@ -26,6 +27,9 @@ void func_8000DC30_E830(s32 arg0, s32 arg1) {
 	s16 *dst;
 	s32 outer;
 
+	if (TileHiresFramebuffer((void *)arg0, (void *)arg1, 7)) {
+		return;
+	}
 	src = (s16 *)arg0;
 	dst = (s16 *)arg1;
 	outer = 6;
@@ -66,6 +70,9 @@ void CopyFramebuffer(s32 arg0, s32 arg1)
 	s32 *dst = (s32 *) arg1;
 	s32 new_var;
 	s32 count = 0x95FF;
+	if (CopyHiresFramebuffer((void *)arg0, (void *)arg1)) {
+		return;
+	}
 	do
 	{
 	dst += 1;

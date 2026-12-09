@@ -651,11 +651,19 @@ void func_800069FC_75FC(void)
 }
 
 void setFullResolution(void) {
+	gameplayResolutionActive = 0;
 	setVideoInterfaceXSize(0x140);
 	setVideoInterfaceYSize(0xF0);
 }
 
+// Retail outdoor play renders 304x230 and the VI scales it up. At 640x480 (FD80.c) it uses the whole screen.
 void setGameplayResolution(void) {
+	gameplayResolutionActive = 1;
+	if (hiresEnabled) {
+		setVideoInterfaceXSize(0x140);
+		setVideoInterfaceYSize(0xF0);
+		return;
+	}
 	setVideoInterfaceXSize(0x130);
 	setVideoInterfaceYSize(0xE6);
 }
