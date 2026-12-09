@@ -656,16 +656,10 @@ void setFullResolution(void) {
 	setVideoInterfaceYSize(0xF0);
 }
 
-// Retail outdoor play renders 304x230 and the VI scales it up. At 640x480 (FD80.c) it uses the whole screen.
 void setGameplayResolution(void) {
 	gameplayResolutionActive = 1;
-	if (hiresEnabled) {
-		setVideoInterfaceXSize(0x140);
-		setVideoInterfaceYSize(0xF0);
-		return;
-	}
-	setVideoInterfaceXSize(0x130);
-	setVideoInterfaceYSize(0xE6);
+	setVideoInterfaceXSize(0x140);
+	setVideoInterfaceYSize(0xF0);
 }
 
 // AI - Requests a gameplay/frontend mode transition by setting D_80052AC8 (2=level complete) once a transition is pending.
