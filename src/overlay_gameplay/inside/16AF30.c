@@ -38,14 +38,16 @@ s32 D_800A269C_18A75C[1] = {
 u8 D_800A26A0_18A760 = 0;
 
 // AI - 3x3 matrix-by-vector multiplication
-void func_80082E70_16AF30(f32 *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_80082E70_16AF30 (src: GUESS, high)
+void MultiplyInsideMatrixWithVec3f(f32 *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x * arg0[0] + arg1->y * arg0[3] + arg0[6] * arg1->z;
 	arg2->y = arg1->x * arg0[1] + arg1->y * arg0[4] + arg0[7] * arg1->z;
 	arg2->z = arg1->x * arg0[2] + arg1->y * arg0[5] + arg0[8] * arg1->z;
 }
 
 // AI - 3D vector cross product
-void func_80082F04_16AFC4(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_80082F04_16AFC4 (src: GUESS, high)
+void GetInsideVec3fCrossProduct(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->y * arg1->z - arg0->z * arg1->y;
 	arg2->y = arg0->z * arg1->x - arg0->x * arg1->z;
 	arg2->z = arg0->x * arg1->y - arg0->y * arg1->x;
@@ -95,26 +97,30 @@ void ieNormVecF3(Vec3f *arg0, Vec3f *arg1) {
 }
 
 // AI - Dot product of two 3D vectors
-f32 func_80083090_16B150(Vec3f *arg0, Vec3f *arg1) {
+// US func_80083090_16B150 (src: GUESS, high)
+f32 GetInsideDotProductVec3f(Vec3f *arg0, Vec3f *arg1) {
 	return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
 
 // AI - Subtract two 3D vectors (arg0 - arg1)
-void func_800830C0_16B180(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800830C0_16B180 (src: GUESS, high)
+void SubtractInsideVec3f(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg0->x - arg1->x;
 	arg2->y = arg0->y - arg1->y;
 	arg2->z = arg0->z - arg1->z;
 }
 
 // AI - Multiply vector by scalar
-void func_800830F4_16B1B4(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
+// US func_800830F4_16B1B4 (src: GUESS, high)
+void MultiplyInsideVec3fByScalar(f32 arg0, Vec3f *arg1, Vec3f *arg2) {
 	arg2->x = arg1->x * arg0;
 	arg2->y = arg1->y * arg0;
 	arg2->z = arg1->z * arg0;
 }
 
 // AI - Initialize effect billboard orientation matrix
-void func_8008311C_16B1DC(void) {
+// US func_8008311C_16B1DC (src: GUESS, medium)
+void ComputeInsideBillboardAxes(void) {
 	f32 sp34[3][3];
 	s16 i;
 	s16 j;
@@ -129,10 +135,10 @@ void func_8008311C_16B1DC(void) {
 	sp24.x = -0.5f;
 	sp24.y = 0.5f;
 	sp24.z = 0.0f;
-	func_80082E70_16AF30(&sp34[0][0], &sp24, (Vec3f *)D_800FB6A8);
+	MultiplyInsideMatrixWithVec3f(&sp34[0][0], &sp24, (Vec3f *)D_800FB6A8);
 	sp24.x = -sp24.x;
-	func_80082E70_16AF30(&sp34[0][0], &sp24, &D_800FB6B4);
-	func_80082F04_16AFC4((Vec3f *)D_800FB6A8, &D_800FB6B4, &D_800FB6C0);
+	MultiplyInsideMatrixWithVec3f(&sp34[0][0], &sp24, &D_800FB6B4);
+	GetInsideVec3fCrossProduct((Vec3f *)D_800FB6A8, &D_800FB6B4, &D_800FB6C0);
 	ieNormVecF3(&D_800FB6C0, &D_800FB6C0);
 }
 
@@ -236,8 +242,9 @@ s16 AllocateInsideEffectUnit(u8 arg0) {
 	return effect;
 }
 
-// AI - Allocate two visual effects for a slot
-s16 func_800834CC_16B58C(u8 arg0) {
+// AI - Allocate three effect units for a slot; frees any already taken and returns -3 if one fails
+// US func_800834CC_16B58C (src: GUESS, high)
+s16 AllocateInsideTripleEffectUnit(u8 arg0) {
 	s16 var_a2;
 	s16 sp24;
 
@@ -256,8 +263,9 @@ s16 func_800834CC_16B58C(u8 arg0) {
 	return var_a2;
 }
 
-// AI - Allocate a single visual effect for a slot
-s16 func_80083584_16B644(u8 arg0) {
+// AI - Allocate two effect units for a slot; frees the first and returns -3 if the second fails
+// US func_80083584_16B644 (src: GUESS, high)
+s16 AllocateInsideDoubleEffectUnit(u8 arg0) {
 	s16 sp1E;
 
 	sp1E = AllocateInsideEffectUnit(arg0);
@@ -374,7 +382,8 @@ void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 }
 
 // AI - Remove all effects from a slot
-void func_800839B8_16BA78(u8 arg0) {
+// US func_800839B8_16BA78 (src: GUESS, high)
+void FreeAllInsideEffectUnits(u8 arg0) {
 	if (D_800FB6F8[arg0].numUints > 0) {
 		do {
 			FreeInsideEffectUnit(D_800FB6F8[arg0].unk6, arg0);
@@ -383,7 +392,8 @@ void func_800839B8_16BA78(u8 arg0) {
 }
 
 // Spawn a child particle from its template.
-void func_80083A20_16BAE0(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
+// US func_80083A20_16BAE0 (src: GUESS, high)
+void SpawnInsideSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	Frontend52690Unk8Motion *template;
 	Frontend52690Unk8Motion *spawn;
 	Vec3f random;
@@ -492,7 +502,7 @@ void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8
 		i = 0;
 		if (count > 0) {
 			do {
-				func_80083A20_16BAE0(slot, &dir, arg6, arg7);
+				SpawnInsideSparkParticle(slot, &dir, arg6, arg7);
 				i = (i + 1) & 0xFF;
 			} while (i < count);
 		}
@@ -500,7 +510,8 @@ void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8
 }
 
 // AI - Create a particle burst with specified parameters
-void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_800840F0_16C1B0 (src: GUESS, high)
+void CreateInsideRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	u8 slot;
 	s32 effect;
 	Unk84EECEffect *entry;
@@ -543,7 +554,7 @@ void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 ar
 		i = 0;
 		if (count > 0) {
 			do {
-				func_80083A20_16BAE0(slot, 0, 0, 0);
+				SpawnInsideSparkParticle(slot, 0, 0, 0);
 				i = (i + 1) & 0xFF;
 			} while (i < count);
 		}
@@ -551,7 +562,8 @@ void func_800840F0_16C1B0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 ar
 }
 
 // AI - Update effect state: movement, aging, and spawning sub-effects
-void func_80084258_16C318(u8 arg0) {
+// US func_80084258_16C318 (src: GUESS, high)
+void UpdateInsideSparksEffect(u8 arg0) {
 	EffectSlot *owner;
 	s16 effect;
 	EffectParticlePayload *s2;
@@ -570,7 +582,7 @@ void func_80084258_16C318(u8 arg0) {
 
 				life = s2->unk9;
 				if (life == 0) {
-					func_800839B8_16BA78(arg0);
+					FreeAllInsideEffectUnits(arg0);
 					FreeInsideEffect(arg0);
 					return;
 				}
@@ -590,7 +602,7 @@ void func_80084258_16C318(u8 arg0) {
 					s16 nextEffect;
 
 					if (owner->numUints < 3) {
-						func_800839B8_16BA78(arg0);
+						FreeAllInsideEffectUnits(arg0);
 						FreeInsideEffect(arg0);
 						return;
 					}
@@ -731,7 +743,7 @@ u8 StartInsideFireEffect(s16 arg0, volatile s16 arg1, s16 arg2, u16 arg3, u16 ar
 	u8 slot;
 
 	if ((slot = AllocateInsideEffect(0)) != 0xFB) {
-		effect = func_80083584_16B644(slot);
+		effect = AllocateInsideDoubleEffectUnit(slot);
 		if (effect == -3) {
 			osSyncPrintf("EFFECTS WARNING : Cannot start fire effect - there are no units left\n");
 			FreeInsideEffect(slot);
@@ -805,7 +817,7 @@ s16 func_80084EEC_16CFAC(s16 arg0, s16 arg1, s16 arg2, volatile s16 arg3, u8 arg
 	Unk84EECEffect *other;
 	Unk84EECEffectTailUpdate *entryTail;
 
-	effect = func_80083584_16B644(0xD);
+	effect = AllocateInsideDoubleEffectUnit(0xD);
 	if (effect != -3) {
 		D_800FB7B0[effect].unk2 = (f32)arg3 * 0.9;
 		entry = &D_800FB7B0[effect];
@@ -933,7 +945,8 @@ void func_800852B8_16D378(u8 arg0) {
 }
 
 // AI - Create a simple effect instance with position and color data
-void func_8008568C_16D74C(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_8008568C_16D74C (src: GUESS, high)
+void CreateInsideSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 temp_arg0;
 	s16 effect;
 	Unk84EECEffect *entry;
@@ -979,7 +992,7 @@ u8 CreateInsideSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 ar
 	pad2 = 0;
 
 	if ((ret = AllocateInsideEffect(7)) != 0xFB) {
-		effect = func_80083584_16B644(ret);
+		effect = AllocateInsideDoubleEffectUnit(ret);
 		temp = arg10;
 		if (effect == -3) {
 			osSyncPrintf("INSIDE EFFECTS WARNING : Spurt effect not created - could not allocated any units\n");
@@ -1113,7 +1126,7 @@ void func_80085D40_16DE00(u8 arg0) {
 		temp_s0 = (Unk84EECEffectTailUpdate *)&D_800FB7B0[var_s3].unk8;
 		if (D_800FB7B0[var_s3].unk11 < 0x1E) {
 			if ((temp_s4->unk2 == 0xF1) && (temp_s4->numUints == 1)) {
-				func_800839B8_16BA78(arg0);
+				FreeAllInsideEffectUnits(arg0);
 				FreeInsideEffect(arg0);
 				return;
 			}
@@ -1149,7 +1162,8 @@ void func_80085D40_16DE00(u8 arg0) {
 }
 
 // AI - Update effect slot type 0: random jitter, color, and lifecycle
-void func_80085F28_16DFE8(u8 arg0) {
+// US func_80085F28_16DFE8 (src: GUESS, high)
+void UpdateInsideFireEffect(u8 arg0) {
 	Unk84EECEffectTailUpdate *emitterData;
 	Unk84EECEffect *root;
 	s16 jitterDivisor;
@@ -1228,7 +1242,7 @@ void func_80085F28_16DFE8(u8 arg0) {
 				if (expirationIndex != 0xFB) {
 					D_800FB6F8[expirationIndex].unk2 = 0xF1;
 				}
-				func_800839B8_16BA78(arg0);
+				FreeAllInsideEffectUnits(arg0);
 				FreeInsideEffect(arg0);
 				return;
 			}
@@ -1357,7 +1371,8 @@ void func_8008688C_16E94C(void) {
 }
 
 // AI - Update effect slot type 6: manage shrinking/lifetime
-void func_80086A34_16EAF4(void) {
+// US func_80086A34_16EAF4 (src: GUESS, high)
+void UpdateInsideSpurtImpacts(void) {
 	s16 effect;
 	s16 nextEffect;
 
@@ -1382,7 +1397,8 @@ void func_80086A34_16EAF4(void) {
 }
 
 // Move particles, handle impacts, and emit new particles.
-void func_80086B34_16EBF4(u8 arg0) {
+// US func_80086B34_16EBF4 (src: GUESS, high)
+void UpdateInsideSpurtEffect(u8 arg0) {
 	u8 slotIdx;
 	EffectSlot *slot;
 	Unk84EECEffect *head;
@@ -1426,10 +1442,10 @@ void func_80086B34_16EBF4(u8 arg0) {
 			}
 
 			if (entryTail->unk2 < 2) {
-				func_8008568C_16D74C(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
+				CreateInsideSpurtImpact(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
 
 				if ((slot->numUints < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
-					func_800839B8_16BA78(slotIdx);
+					FreeAllInsideEffectUnits(slotIdx);
 					FreeInsideEffect(slotIdx);
 					return;
 				}
@@ -1466,13 +1482,13 @@ void func_80086D88_16EE48(void) {
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 		switch (D_800FB6F8[i].type) {
 			case 0:
-				func_80085F28_16DFE8(i);
+				UpdateInsideFireEffect(i);
 				break;
 			case 1:
 				func_80085D40_16DE00(i);
 				break;
 			case 2:
-				func_80084258_16C318(i);
+				UpdateInsideSparksEffect(i);
 				break;
 			case 3:
 				func_80086550_16E610();
@@ -1484,10 +1500,10 @@ void func_80086D88_16EE48(void) {
 				func_8008688C_16E94C();
 				break;
 			case 6:
-				func_80086A34_16EAF4();
+				UpdateInsideSpurtImpacts();
 				break;
 			case 7:
-				func_80086B34_16EBF4(i);
+				UpdateInsideSpurtEffect(i);
 				break;
 			case 8:
 				func_80089834_1718F4(i);
@@ -1500,7 +1516,7 @@ void func_80086D88_16EE48(void) {
 void func_80086E90_16EF50(u8 arg0) {
 	if (arg0 < 0xF) {
 		if (D_800FB6F8[arg0].type == 0) {
-			func_800839B8_16BA78(arg0);
+			FreeAllInsideEffectUnits(arg0);
 			if (D_800FB6F8[arg0].unk2 != 0xFB) {
 				D_800FB6F8[D_800FB6F8[arg0].unk2].unk2 = 0xF1;
 			}
@@ -1912,7 +1928,8 @@ void func_80088654_170714(void) {
 }
 
 // AI - Render slot type 6 effects: shrinking sprites
-void func_80088B9C_170C5C(void) {
+// US func_80088B9C_170C5C (src: GUESS, high)
+void DrawInsideSpurtImpacts(void) {
 	s16 effect;
 
 	D_800FB6E5 = 0x20;
@@ -2140,7 +2157,7 @@ void func_8008972C_1717EC(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 void func_80089794_171854(u8 arg0) {
 	if ((arg0 < 0xF) && (D_800FB6F8[arg0].type == 8)) {
 		if ((s32)D_800FB6F8[arg0].numUints < 2) {
-			func_800839B8_16BA78(arg0);
+			FreeAllInsideEffectUnits(arg0);
 			FreeInsideEffect(arg0);
 			return;
 		}
@@ -2179,7 +2196,7 @@ void func_80089834_1718F4(u8 arg0) {
 			if (D_800FB7B0[var_s0].unk11 < 0x34) {
 				s16 temp_s2;
 				if ((temp_s3->numUints < 3) && (D_800FB7B0[temp_s3->unk6].unk11 == 0)) {
-					func_800839B8_16BA78(arg0);
+					FreeAllInsideEffectUnits(arg0);
 					FreeInsideEffect(arg0);
 					return;
 				}
@@ -2619,7 +2636,7 @@ void func_8008B1A8_173268(void) {
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPPipeSync(displayListCursor++);
 
-	func_80088B9C_170C5C();
+	DrawInsideSpurtImpacts();
 	func_8008A704_1727C4();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
@@ -2663,7 +2680,7 @@ void func_8008B1A8_173268(void) {
 
 // AI - Main update and render entry point: update effects, then render
 void func_8008B474_173534(void) {
-	func_8008311C_16B1DC();
+	ComputeInsideBillboardAxes();
 	D_800FB6F0.x = (s16) D_800E6A78.realXPosition - D_800FB6E8.x;
 	D_800FB6F0.y = (s16) D_800E6A78.realYPosition - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.realZPosition - D_800FB6E8.z;

@@ -363,7 +363,7 @@ s32 func_800105F0_111F0(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, u8 arg4, s32
 s32 destroyThreadIfMessageInQueue(void) {
 	s32 result;
 
-	result = osRecvMesg(&D_80067F88, NULL, OS_MESG_NOBLOCK);
+	result = osRecvMesg(&levelLoadDoneMesgQueue, NULL, OS_MESG_NOBLOCK);
 	if (result != -1) {
 		StopLoadingThread();
 		return 1;
@@ -387,7 +387,7 @@ void loadLevel(s32 arg0) {
 	osSyncPrintf("    End of anim data: %x\n", _audio_bank_controlSegmentRomStart);
 	temp_a1 = _audio_bank_controlSegmentRomStart - _animation_dataSegmentRomStart;
 	osSyncPrintf("                Size: %x (%.2fK)\n", temp_a1, (f64)temp_a1 * 0.0009765625);
-	osSendMesg(&D_80067F88, 0, 0);
+	osSendMesg(&levelLoadDoneMesgQueue, 0, 0);
 	osSetThreadPri(0, 0);
 	for (;;);
 }

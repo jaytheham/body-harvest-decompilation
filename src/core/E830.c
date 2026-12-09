@@ -201,7 +201,8 @@ void func_8000E4C4_F0C4(s32 arg0) {
 	CopyFramebuffer((s32)&D_80267080, (s32)&zBuffer);
 }
 
-s32 func_8000E52C_F12C(s32 arg0) {
+// US func_8000E52C_F12C (src: GUESS, high)
+s32 SquareS32(s32 arg0) {
 	return arg0 * arg0;
 }
 

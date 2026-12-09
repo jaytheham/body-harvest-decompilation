@@ -65,7 +65,7 @@ void func_802D5560_1EE270(void);
 void func_802D5A78_1EE788(void);
 void EndJavaEvacuation(void);
 void func_802D5BF8_1EE908(void);
-void func_802D5DE4_1EEAF4(void);
+void ReleaseJavaVehicle79FromPath(void);
 void func_802D5F98_1EECA8(void);
 void func_802D5FBC_1EECCC(void);
 void func_802D60DC_1EEDEC(void);

@@ -244,10 +244,10 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	AlienInstance *inst;
 
 	inst = &alienInstances[arg0];
-	func_800FB44C_10A3FC(D_80052B34, inst->positionX);
-	func_800FB468_10A418(D_80052B34, inst->positionY + 0xA);
-	func_800FB484_10A434(D_80052B34, inst->positionZ);
-	func_800FB430_10A3E0(D_80052B34, 0.0f);
+	SetVehiclePositionX(D_80052B34, inst->positionX);
+	SetVehiclePositionY(D_80052B34, inst->positionY + 0xA);
+	SetVehiclePositionZ(D_80052B34, inst->positionZ);
+	SetVehicleForwardSpeed(D_80052B34, 0.0f);
 	tempPtr = &D_8014ECE4;
 	if ((((*tempPtr) < 0) && (currentControllerStates[0].stick_x > 0)) || (((*tempPtr) > 0) && (currentControllerStates[0].stick_x < 0)))
 	{
@@ -782,9 +782,9 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	case 0:
 		i = sins(alienInstances[arg0].unk6);
 		heading = alienInstances[arg0].unk6;
-		sp78 = (((f32)i / 32768.0) * alienTypes[typeIndex].unk34 * 2 +
+		sp78 = (((f32)i / 32768.0) * alienTypes[typeIndex].shadowWidth * 2 +
 						  inst->positionX);
-		sp76 = (inst->positionZ - (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].unk34 * 2));
+		sp76 = (inst->positionZ - (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].shadowWidth * 2));
 		break;
 
 	case 1:
@@ -795,8 +795,8 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	case 2:
 		i = sins(alienInstances[arg0].unk6);
 		heading = alienInstances[arg0].unk6;
-		sp78 = (inst->positionX - (((f32)i / 32768.0) * alienTypes[typeIndex].unk34 * 2));
-		sp76 = (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].unk34 * 2 +
+		sp78 = (inst->positionX - (((f32)i / 32768.0) * alienTypes[typeIndex].shadowWidth * 2));
+		sp76 = (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].shadowWidth * 2 +
 						  inst->positionZ);
 		break;
 	}
@@ -1606,7 +1606,7 @@ void func_8009012C_9F0DC(u32 arg0)
 	}
 }
 
-// AI - Decrement parent death timer or run standard AI
+// Harvester/"Drone King" behavior.updates specs.unkC levels 1-4
 void func_800908C4_9F874(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[alienInstances[arg0].parentIndex];
@@ -1674,10 +1674,10 @@ void func_80090C14_9FBC4(u8 arg0)
 
 	diffX = alienInstances[arg0].targetX - alienInstances[arg0].positionX;
 	diffZ = alienInstances[arg0].targetZ - alienInstances[arg0].positionZ;
-	targetAngle = func_80003824_4424(-diffZ, diffX);
+	targetAngle = Atan2s(-diffZ, diffX);
 	diffX = D_80052B34->positionX - alienInstances[arg0].positionX;
 	diffZ = D_80052B34->positionZ - alienInstances[arg0].positionZ;
-	playerAngle = func_80003824_4424(diffX, diffZ);
+	playerAngle = Atan2s(diffX, diffZ);
 	if (BH_ABS(targetAngle - playerAngle) < 0x4000)
 	{
 		targetAngle += 0x8000;
@@ -1773,7 +1773,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 		{
 			route = &D_8014DD50[typeSlot];
 			func_80128428_1373D8(&alienInstances[arg0], route->unk0, route->unk2 + 0xA, route->unk4 + 0x14, &pos2, &pos1, &pos0);
-			func_800CC7B0_DB760(0x28, 0x32, (u8)((func_800038E0_44E0() % 6) + 6), (s16)pos2, pos1, pos0);
+			CreateWaterDropletsEffect(0x28, 0x32, (u8)((func_800038E0_44E0() % 6) + 6), (s16)pos2, pos1, pos0);
 			func_801371B8_146168((s32)(&alienInstances[arg0]), 0x13F, (&alienInstances[arg0])->positionX, (&alienInstances[arg0])->positionY, (s32)(&alienInstances[arg0])->positionZ, -1.0f);
 		}
 	}
@@ -1822,7 +1822,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 	}
 }
 
-// Harvester/"Drone King" behavior func - alienspecs unk48
+// Harvester/"Drone King" behavior/updates specs.unk48 levels 1-4
 void func_80091220_A01D0(u8 arg0)
 {
 	AlienInstance *instance = &alienInstances[arg0];
@@ -2152,7 +2152,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp5A].unk0, D_8014DD50[sp5A].unk2, D_8014DD50[sp5A].unk4 + 0x1E,
 					 &sp74.value, &sp70.value, &sp6C.value);
 			func_800DE9B8_ED968(sp74.half[1], sp70.half[1], sp6C.half[1], 0xFF);
-			func_800DEE5C_EDE0C(sp74.half[1], (func_800B84D0_C7480(sp74.half[1], sp6C.half[1]) >> 8) + 5, sp6C.half[1], 0x78, 0x10);
+			func_800DEE5C_EDE0C(sp74.half[1], (GetTerrainHeightFixed(sp74.half[1], sp6C.half[1]) >> 8) + 5, sp6C.half[1], 0x78, 0x10);
 			CreateDirectionalSparksEffect(sp74.half[1], sp70.half[1], sp6C.half[1], (s8)(s32)(sp60 * 127.0f), 0x50,
 								(s32)(sp5C * 127.0f), 0x3C, 0xFF, 0x50, 0x28, 0xFF, 0xFF, 0x80);
 			func_800DEA08_ED9B8(sp74.half[1], sp70.half[1], sp6C.half[1], 0x96, 8, 6, 0x28, 0xC8, 0x1E, 0x1E, 0x1E);
@@ -2506,7 +2506,7 @@ void func_80092BBC_A1B6C(u8 arg0)
 	alienInstances[arg0].unk26++;
 }
 
-// AI - Patrol distance check and state transitions
+// distance check / state transition helper used by Doodlebugs and Torabugs
 void func_80092C40_A1BF0(u8 arg0)
 {
 	s32 dz;
@@ -2566,7 +2566,7 @@ void func_80092C40_A1BF0(u8 arg0)
 	}
 }
 
-// AI - Explosion/kill handling
+// Doodlebug behavior/updates specs.unk4C for Greece, Java and Siberia types
 void func_80092DFC_A1DAC(u8 arg0)
 {
 	AlienInstance *alien = &alienInstances[arg0];
@@ -2647,7 +2647,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 			else
 			{
 				func_80124B5C_133B0C(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x320, 0x100);
-				func_800DF848_EE7F8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC * 4, 0);
+				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC * 4, 0);
 			}
 		}
 	}
@@ -2715,7 +2715,7 @@ void func_800932A8_A2258(u8 arg0)
 	}
 }
 
-// AI - Stop alien speed near player
+// "Drone" (ant) behavior/updates unk4C - reused in Greece, Java, Siberia
 void func_8009335C_A230C(u8 arg0)
 {
 	s32 dz;
@@ -2738,7 +2738,7 @@ void func_8009335C_A230C(u8 arg0)
 	}
 }
 
-// AI - Guard/aggressive alien AI
+// "Drone" (ant) behavior/updates specs.unk48 - reused for Greece, Java, Siberia
 void func_80093438_A23E8(u8 arg0)
 {
 	struct
@@ -2765,7 +2765,7 @@ void func_80093438_A23E8(u8 arg0)
 			   ? ((-dz < dz) ? dz : -dz)
 			   : ((-dx < dx) ? dx : -dx);
 
-	if (D_80052B34->typeIndex == 0)
+	if (D_80052B34->typeIndex == 0) // if player not in a vehicle
 	{
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 		{
@@ -2898,14 +2898,14 @@ s16 func_8009395C_A290C(u8 arg0, s16 arg1)
 	s16 sp1F;
 	sp24 = ((f32)coss(arg1) / 32768.0) * 30.0;
 	sp20 = ((f32)sins(arg1) / 32768.0) * 30.0;
-	sp1E = func_800B84D0_C7480((alienInstances[arg0].positionX - sp24),
+	sp1E = GetTerrainHeightFixed((alienInstances[arg0].positionX - sp24),
 							   (alienInstances[arg0].positionZ - sp20)) >>
 		   8;
-	sp1F = func_800B84D0_C7480(
+	sp1F = GetTerrainHeightFixed(
 			   (alienInstances[arg0].positionX + sp24),
 			   (alienInstances[arg0].positionZ + sp20)) >>
 		   8;
-	return func_80003824_4424(100.0f, (sp1E - sp1F));
+	return Atan2s(100.0f, (sp1E - sp1F));
 }
 
 // AI - Speed control from distance parameter
@@ -2968,7 +2968,7 @@ void func_80093AE4_A2A94(u8 arg0, s32 arg1)
 	alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
 }
 
-// AI - Major pathfinding/movement AI
+// Mutant behavior/updates specs.unk48 for Greece, Java, America
 void func_80093C7C_A2C2C(u8 arg0)
 {
 	u8 typeIndex;
@@ -3005,7 +3005,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 	path2Index = D_8014DD50[pathNode].unkD;
 	pathNext = (s16)D_8014DD50[path2Index].unkD;
 
-	if ((alienInstances[arg0].hitPoints < (alienTypes[typeIndex].unk3A / 4)) && (waterLevel < alienInstances[arg0].positionY))
+	if ((alienInstances[arg0].hitPoints < (alienTypes[typeIndex].healthMeterSize / 4)) && (waterLevel < alienInstances[arg0].positionY))
 	{
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}
@@ -3050,14 +3050,14 @@ void func_80093C7C_A2C2C(u8 arg0)
 
 			if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 			{
-				height = (func_800B84D0_C7480(x, z) >> 8) + 0x32;
+				height = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
 				func_800DEA08_ED9B8(x, height, z, 0xC8, 0x14, 0, 0x32, 0xC8, 0x88, 0x67, 0x11);
 				func_800DEE5C_EDE0C(x, (s16)(height - 0x28), z, 0x50, 0x14);
 				func_80135D44_144CF4(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 3.0f);
 			}
 			else
 			{
-				sign = (func_800B84D0_C7480(x, z) >> 8) + 0x14;
+				sign = (GetTerrainHeightFixed(x, z) >> 8) + 0x14;
 				func_800DEA08_ED9B8(x, sign, z, 0x64, 0xA, 0, 0x1E, 0xC8, 0x88, 0x67, 0x11);
 				func_80135D44_144CF4(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 2.0f);
 			}
@@ -3363,7 +3363,8 @@ void func_8009490C_A38BC(u8 arg0)
 	}
 }
 
-// AI - Cooldown/phase management
+// State machine/invincibility flag for Shield Generator levels 1-4
+// Shield Generator instance's unk26 tracks number of remaining turrets; unk20 contains invincibility flag
 void func_80094AA0_A3A50(u8 arg0, s32 arg1)
 {
 	s32 pad1;
@@ -3386,14 +3387,14 @@ void func_80094AA0_A3A50(u8 arg0, s32 arg1)
 	}
 }
 
-// AI - Phase transition wrapper
+// Shield Generator behavior/updates specs.unk48 for levels 1-4
 void func_80094B4C_A3AFC(u8 arg0)
 {
 	func_80137468_146418(arg0, 0x1B);
 	func_80094AA0_A3A50(arg0, 1);
 }
 
-// AI - Parent check for despawn
+// Called thru Shield Generator turret behavior - check status of parent Shield Generator?
 void func_80094B80_A3B30(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[arg0];
@@ -3403,7 +3404,7 @@ void func_80094B80_A3B30(u8 arg0)
 	}
 }
 
-// AI - Rotation/position sync with parent
+// "Gun Emplacement" (Shield Generator turret) behavior/updates specs.unk48 - used in levels 1-4
 void func_80094BE0_A3B90(u8 arg0)
 {
 	u8 sp37;

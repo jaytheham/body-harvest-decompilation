@@ -512,7 +512,7 @@ typedef struct {
 	/* 0x18 */ u16 width; // AI - object/room width (dimension, halved for positioning & culling) (US unk18) (src: GUESS, high)
 	/* 0x1A */ u16 depth; // AI - object/room depth (dimension, halved for positioning & culling) (US unk1A) (src: GUESS, high)
 	/* 0x1C */ u8 pad1C[0x2]; // AI - pad1C[0] = signed height offset written to the instance's unk4
-	/* 0x1E */ u16 unk1E; // Animation duration in frames
+	/* 0x1E */ u16 animationDurationFrames; // Animation duration in frames (US unk1E)
 	/* 0x20 */ f32 unk20; // AI - animation speed/magnitude (float, e.g. 0.1 / 2.0 / 5.0 / 25.0)
 	/* 0x24 */ s16 unk24; // AI - interaction angle in degrees
 	/* 0x26 */ s16 unk26; // AI - base offset for animated geometry (X)
@@ -547,12 +547,12 @@ typedef struct {
 	/* 0x14 */ s32 headings[3];
 	/* 0x20 */ s32 frames[3];
 	/* 0x2C */ s32 unk2C; // character / vehicle id
-	/* 0x30 */ s16 unk30; // min frame
-	/* 0x32 */ s16 unk32; // max frame
-	/* 0x34 */ f32 unk34; // base speed
-	/* 0x38 */ s16 unk38; // speed-curve start frame
+	/* 0x30 */ s16 minFrame; // min frame (US unk30)
+	/* 0x32 */ s16 maxFrame; // max frame (US unk32)
+	/* 0x34 */ f32 baseSpeed; // base speed (US unk34)
+	/* 0x38 */ s16 speedCurveStartFrame; // speed-curve start frame (US unk38)
 	/* 0x3A */ s16 unk3A;
-	/* 0x3C */ f32 *unk3C; // speed curve pointer (2000.0f sentinel-terminated)
+	/* 0x3C */ f32 *speedCurve; // speed curve pointer (2000.0f sentinel-terminated) (US unk3C)
 } Unk165E60Path; /* size = 0x40 */
 
 typedef struct {
@@ -968,7 +968,7 @@ typedef struct {
 } VehicleSpawnOffset; /* size = 0x04 */
 
 typedef enum VehicleFlags {
-	VEHICLE_FLAG_NEEDS_COLLISION = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver func_80110FB4_11FF64 runs only while it is set (read) (US VEHICLE_FLAG_UNK1) (src: GUESS, medium)
+	VEHICLE_FLAG_NEEDS_COLLISION = 1, // AI - set whenever the vehicle is moved or pushed (it still needs physics/collision) and cleared once it is grounded with every velocity zero; the collision resolver CheckVehicleCollision runs only while it is set (read) (US VEHICLE_FLAG_UNK1) (src: GUESS, medium)
 	VEHICLE_FLAG_AIRBORNE = 2,
 	VEHICLE_FLAG_HALF_ON_BUILDING = 4,
 	VEHICLE_FLAG_UNDER_BUILDING = 8,
@@ -986,13 +986,25 @@ typedef enum VehicleFlags {
 	VEHICLE_FLAG_ACTIVE = 0x8000 // AI - the vehicle slot is live: the active-vehicle list is built from it, the death handler returns at once when it is clear, and the main update requires it (read); the on-foot entity loses it while the player drives another vehicle (measured)
 } VehicleFlags;
 
+/* Results of CheckVehicleCollision */
+#define VEHICLE_COLLISION_NONE 0
+#define VEHICLE_COLLISION_BOUNCE 2 // ResolveVehicleCollision bounces the vehicle back; no check found that returns it
+#define VEHICLE_COLLISION_SMASHED_TERRAIN_OBJECT 3 // hit a terrain object hard enough to destroy it
+#define VEHICLE_COLLISION_AIRBORNE_ALIEN 4 // came down on an alien while airborne
+#define VEHICLE_COLLISION_BUILDING_LEDGE 5 // building surface too high to drive up onto
+#define VEHICLE_COLLISION_BLOCKED 6 // stopped by terrain too steep to climb, an object, an alien or a step that is too high
+#define VEHICLE_COLLISION_VEHICLE 7 // hit another vehicle
+#define VEHICLE_COLLISION_SMASHED_OBJECT 8 // hit a scenery object hard enough to destroy it
+#define VEHICLE_COLLISION_BUILDING 9 // hit the side of a building
+#define VEHICLE_COLLISION_SHIELD_WALL 10 // pushed back by the stage shield wall
+
 typedef struct {
 	/* 0x00 */ s16 positionX; // X position (US unk0) (src: EXE, high)
 	/* 0x02 */ s16 positionY; // Y position (US unk2) (src: EXE, high)
 	/* 0x04 */ s16 positionZ; // Z position (US unk4) (src: EXE, high)
-	/* 0x06 */ s16 unk6; // X rotation
-	/* 0x08 */ s16 unk8; // Y rotation
-	/* 0x0A */ s16 unkA; // Z rotation
+	/* 0x06 */ s16 facing; // yaw the vehicle faces (direction is the travel heading)
+	/* 0x08 */ s16 unk8; // roll
+	/* 0x0A */ s16 unkA; // pitch
 	union {
 		/* 0x0C */ s16 unkC;
 		struct {
@@ -1011,11 +1023,11 @@ typedef struct {
 	/* 0x1C */ s16 hitPoints; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured) (US unk1C) (src: TRACE, high)
 	/* 0x1E */ s16 unk1E;
 	/* 0x20 */ u16 flags; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured) (US unk20) (src: TRACE, high)
-	/* 0x22 */ s16 unk22;
+	/* 0x22 */ s16 yawVelocity;
 	/* 0x24 */ s16 unk24;
 	/* 0x26 */ s16 unk26;
-	/* 0x28 */ s16 unk28;
-	/* 0x2A */ s16 unk2A;
+	/* 0x28 */ s16 targetRoll; // roll springs towards (ground slope or helicopter stick)
+	/* 0x2A */ s16 targetPitch; // pitch springs towards (ground slope or helicopter stick)
 	/* 0x2C */ u8 pad2C[2];
 	/* 0x2E */ s16 unk2E;
 	/* 0x30 */ f32 incrementX; // "Inc" X (US unk30) (src: EXE, high)
@@ -1278,7 +1290,7 @@ typedef struct {
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ s16 unk16;
 	/* 0x18 */ s16 unk18;
-	/* 0x1A */ u8 unk1A; // typeIndex
+	/* 0x1A */ u8 typeIndex; // typeIndex (US unk1A)
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints;
 	/* 0x1E */ s16 unk1E;
@@ -1371,10 +1383,10 @@ typedef struct {
 	/* 0x2E */ s16 unk2E;
 	/* 0x30 */ s16 unk30;
 	/* 0x32 */ u16 unk32;
-	/* 0x34 */ s16 unk34; // Width of main shadow
-	/* 0x36 */ s16 unk36; // Depth of main shadow
+	/* 0x34 */ s16 shadowWidth; // Width of main shadow (US unk34)
+	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
 	/* 0x38 */ s16 unk38;
-	/* 0x3A */ u16 unk3A; // Health meter size
+	/* 0x3A */ u16 healthMeterSize; // Health meter size (US unk3A)
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
 	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)
@@ -1418,14 +1430,14 @@ typedef struct {
 	/* 0x02 */ s16 xPosition;
 	/* 0x04 */ s16 yPosition;
 	/* 0x06 */ u8 pad6[2];
-	/* 0x08 */ s32 unk8; // Seconds before wave spawns after triggered
+	/* 0x08 */ s32 spawnDelaySeconds; // Seconds before wave spawns after triggered (US unk8)
 	/* 0x0C */ u8 unkC;
 	/* 0x0D */ u8 unkD;
-	/* 0x0E */ u8 unkE; // 0xE = If != 0 wave respawns when destroyed
-	/* 0x0F */ s8 unkF; // Y axis rotation applied to aliens (0 = facing North, 63 = East)
-	/* 0x10 */ u8 unk10; // Count of aliens intially spawned still alive
+	/* 0x0E */ u8 respawnsWhenDestroyed; // 0xE = If != 0 wave respawns when destroyed (US unkE)
+	/* 0x0F */ s8 alienYRotation; // Y axis rotation applied to aliens (0 = facing North, 63 = East) (US unkF)
+	/* 0x10 */ u8 aliveAlienCount; // Count of aliens intially spawned still alive (US unk10)
 	/* 0x11 */ u8 unk11;
-	/* 0x12 */ u8 unk12; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions
+	/* 0x12 */ u8 stage; // Must equal the s32 at 80047f94 for trigger type(spec) 1 to check its conditions (US unk12)
 	/* 0x13 */ s8 unk13;
 } AlienWaveInstance; /* size = 0x14 */
 
@@ -1631,7 +1643,7 @@ typedef struct {
 	/* 0x02 */ s16 yCoord;
 	/* 0x04 */ s16 zCoord;
 	/* 0x06 */ u8 buildingType;
-	/* 0x07 */ u8 unk7; // number of humans inside building
+	/* 0x07 */ u8 humansInside; // number of humans inside building (US unk7)
 	union {
 		struct {
 			/* 0x08 */ u8 isDestroyable;
@@ -3275,14 +3287,14 @@ typedef struct {
 } TileCoord; /* stride = 0x4 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0; // X position
-	/* 0x02 */ s16 unk2; // Y position
-	/* 0x04 */ s16 unk4; // Z position
-	/* 0x06 */ s16 unk6; // X velocity
-	/* 0x08 */ s16 unk8; // Y velocity
-	/* 0x0A */ s16 unkA; // Z velocity
-	/* 0x0C */ s16 unkC; // Powerup type
-	/* 0x0E */ s16 unkE; // Remaining lifetime
+	/* 0x00 */ s16 positionX; // X position (US unk0)
+	/* 0x02 */ s16 positionY; // Y position (US unk2)
+	/* 0x04 */ s16 positionZ; // Z position (US unk4)
+	/* 0x06 */ s16 velocityX; // X velocity (US unk6)
+	/* 0x08 */ s16 velocityY; // Y velocity (US unk8)
+	/* 0x0A */ s16 velocityZ; // Z velocity (US unkA)
+	/* 0x0C */ s16 powerupType; // Powerup type, -1 for a free slot (US unkC)
+	/* 0x0E */ s16 remainingLifetime; // Remaining lifetime (US unkE)
 	/* 0x10 */ s16 unk10; // Effect slot index?
 } PowerupItem; /* stride = 0x12 */
 

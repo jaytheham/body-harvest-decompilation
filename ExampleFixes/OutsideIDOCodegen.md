@@ -1,8 +1,8 @@
 ## Float constants and automatic spills
 
-In func_800FA7F0_1097A0, multiplying by `2.0f` is reduced to addition, while multiplying by `(f32)2.0` produces the target `mul.s`. The explicit conversion is necessary here. A named scale initialized before the calls also preserves multiplication, but reserves a local slot and moves the angle spill.
+In GetTerrainSlopeAngleAhead, multiplying by `2.0f` is reduced to addition, while multiplying by `(f32)2.0` produces the target `mul.s`. The explicit conversion is necessary here. A named scale initialized before the calls also preserves multiplication, but reserves a local slot and moves the angle spill.
 
-In func_800FA40C_1093BC and func_800FA7F0_1097A0, repeat `(f64)(distance >> 1)` in the two trig expressions instead of declaring a double temporary. IDO identifies the common conversion and spills it automatically into the target slot. The same approach applies to `(f64)arg2` in func_80102600_1115B0.
+In GetTerrainSlopeAngle and GetTerrainSlopeAngleAhead, repeat `(f64)(distance >> 1)` in the two trig expressions instead of declaring a double temporary. IDO identifies the common conversion and spills it automatically into the target slot. The same approach applies to `(f64)arg2` in func_80102600_1115B0.
 
 func_80107EBC_116E6C matches with natural locals, no padding, and inline `(f64)offset` conversions. Compound assignments for the final coordinate additions preserve the target floating-point operand order.
 

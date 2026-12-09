@@ -193,7 +193,7 @@ void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2)
 	s16 sp34;
 	s16 var_v1;
 
-	sp36 = func_80003824_4424((f32)(D_80052B34->positionZ - arg1), (f32)(D_80052B34->positionX - arg0)) - cameraViewYaw;
+	sp36 = Atan2s((f32)(D_80052B34->positionZ - arg1), (f32)(D_80052B34->positionX - arg0)) - cameraViewYaw;
 	sp34 = ((150.0 * ((f32)sins(sp36) / 32768.0)) + (displayWidth >> 1));
 	var_v1 = ((150.0 * ((f32)coss(sp36) / 32768.0)) + (screenHeight >> 1));
 	if (sp34 > 0x117)
@@ -616,10 +616,10 @@ void DrawStatusBars(void)
 					lengthValue = (f32) (((f64) ((f32) selectedAlien->hitPoints)) / 100.0);
 				}
 
-				barWidth = (s16) ((((f64) alienTypes[selectedAlien->typeIndex].unk3A) / 100.0) * 50.0);
+				barWidth = (s16) ((((f64) alienTypes[selectedAlien->typeIndex].healthMeterSize) / 100.0) * 50.0);
 				ClampStatusBarWidth(&barWidth, &lengthValue, 0xB4);
 
-				healthFraction = ((f32) selectedAlien->hitPoints) / ((f32) alienTypes[selectedAlien->typeIndex].unk3A);
+				healthFraction = ((f32) selectedAlien->hitPoints) / ((f32) alienTypes[selectedAlien->typeIndex].healthMeterSize);
 				texture = &D_8025EC40;
 				flashTimer = D_8014ED44;
 				entityId = (s32) selectedAlien;
@@ -951,23 +951,23 @@ void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
 	entityId = arg4;
 }
 
-u8 D_8013D66C_14C61C[16] = {
+u8 pauseMenuItemIcons[16] = {
 	0x00, 0x05, 0x00, 0x02,
 	0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00,
 	0x0F, 0x11, 0x04, 0x00,
 };
 // English menu strings
-u32 D_8013D67C_14C62C[15] = { (u32)"Change Weapon",
+u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
 	(u32)"Use Fuel", (u32)"Unhitch", (u32)"Map", (u32)"Auto", (u32)"Unload", (u32)"Load", (u32)"Exit",
 	(u32)"Play", (u32)"Print", (u32)"Save", (u32)"Nowt 2", (u32)"Clue Screen", (u32)"Inventory", (u32)"Quit",
 };
 // French menu strings
-u32 D_8013D6B8_14C668[15] = { (u32)"Change Weapon",
+u32 pauseMenuLabelsFr[15] = { (u32)"Change Weapon",
 	(u32)"Carburant", (u32)"Unhitch", (u32)"Carte", (u32)"Auto", (u32)"Unload", (u32)"Load", (u32)"Exit",
 	(u32)"Jouer", (u32)"Print", (u32)"Save", (u32)"Nowt 2", (u32)"Clue Screen", (u32)"Inventaire", (u32)"Quitter",
 };
 // German menu strings
-u32 D_8013D6F4_14C6A4[15] = { (u32)"Change Weapon",
+u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 	(u32)"Tanken", (u32)"Unhitch", (u32)"Karte", (u32)"Auto", (u32)"Unload", (u32)"Load", (u32)"Exit",
 	(u32)"Spielen", (u32)"Print", (u32)"Save", (u32)"Nowt 2", (u32)"Clue Screen", (u32)"Inventar", (u32)"Verlassen",
 };
@@ -1061,8 +1061,8 @@ void func_8009EE30_ADDE0(void)
 	gSP1Quadrangle(displayListCursor++, 0, 7, 8, 9, 0);
 }
 
-/* Formerly AE0E0.c (0xAE0E0): the original file continues here. */
-void func_8009F130_AE0E0(void) {
+// US func_8009F130_AE0E0
+void UpdateAndDrawPauseMenu(void) {
 	static SignedWord selectedIndex = { 4 };
 	static s32 pendingSelection;
 	s16 alpha;
@@ -1089,11 +1089,11 @@ void func_8009F130_AE0E0(void) {
 		menuVals[i] = 0xF;
 	}
 
-	if (D_8013D734_14C6E4 == -1) {
+	if (pauseMenuShownItem == -1) {
 		selectedIndex.word = 4;
 	}
 
-	if (D_8014ED54 != 0) {
+	if (pauseMenuQuitConfirm != 0) {
 		menuVals[1] = 8;
 		menuVals[4] = 0xE;
 	} else {
@@ -1138,49 +1138,49 @@ void func_8009F130_AE0E0(void) {
 		if ((stickX < -0x1E) && (selectedIndex.word >= 4) && (menuVals[selectedIndex.word - 1] != 0xF)) {
 			selectedIndex.word--;
 			D_8014F1E0 = 0;
-			func_800153D8_15FD8(0xC7);
+			PlaySound2D(0xC7);
 			stickX = currentControllerStates[0].stick_x;
 		}
 
 		if ((stickX >= 0x1F) && (selectedIndex.word < 5) && (menuVals[selectedIndex.word + 1] != 0xF) && (D_8013D738_14C6E8[0] == 0)) {
 			selectedIndex.word++;
 			D_8014F1E0 = 0;
-			func_800153D8_15FD8(0xC7);
+			PlaySound2D(0xC7);
 		}
 		stickY = D_8004758B;
 		if ((stickY >= 0x1F) && (selectedIndex.word >= 2) && (menuVals[selectedIndex.word - 3] != 0xF)) {
 			selectedIndex.word -= 3;
 			D_8014F1E0 = 0;
-			func_800153D8_15FD8(0xC7);
+			PlaySound2D(0xC7);
 			stickY = D_8004758B;
 		}
 
 		if ((stickY < -0x1E) && (selectedIndex.word < 7) && (menuVals[selectedIndex.word + 3] != 0xF)) {
 			selectedIndex.word += 3;
 			D_8014F1E0 = 0;
-			func_800153D8_15FD8(0xC7);
+			PlaySound2D(0xC7);
 		}
 	}
 
-	alpha = D_8014ED56;
+	alpha = pauseMenuAlpha;
 	selected = menuVals[selectedIndex.word];
 	if ((alpha != 0xFF) || (D_80052AD0 == 0)) {
-		D_8013D734_14C6E4 = -1;
-		func_8001A54C_1B14C(D_801426B8_151668);
-		alpha = (D_8014ED56_Write = D_8014ED56 - 0x20);
+		pauseMenuShownItem = -1;
+		SetPauseMenuLabel(D_801426B8_151668);
+		alpha = (pauseMenuAlpha_Write = pauseMenuAlpha - 0x20);
 	} else {
-		if (D_8013D734_14C6E4 != (selected | 0)) {
-			D_8013D734_14C6E4 = selected;
+		if (pauseMenuShownItem != (selected | 0)) {
+			pauseMenuShownItem = selected;
 			switch (languageIndex) {
 			case 0:
 			default:
-				func_8001A54C_1B14C((u8 *) D_8013D67C_14C62C[D_8013D734_14C6E4_Text0]); alpha = D_8014ED56;
+				SetPauseMenuLabel((u8 *) pauseMenuLabelsEn[pauseMenuShownItem_Text0]); alpha = pauseMenuAlpha;
 				break;
 			case 2:
-				func_8001A54C_1B14C((u8 *) D_8013D6F4_14C6A4[D_8013D734_14C6E4_Text2]); alpha = D_8014ED56_Text2;
+				SetPauseMenuLabel((u8 *) pauseMenuLabelsDe[pauseMenuShownItem_Text2]); alpha = pauseMenuAlpha_Text2;
 				break;
 			case 1:
-				func_8001A54C_1B14C((u8 *) D_8013D6B8_14C668[D_8013D734_14C6E4_Text1]); alpha = D_8014ED56;
+				SetPauseMenuLabel((u8 *) pauseMenuLabelsFr[pauseMenuShownItem_Text1]); alpha = pauseMenuAlpha;
 				break;
 			}
 		}
@@ -1203,17 +1203,17 @@ void func_8009F130_AE0E0(void) {
 
 		if (item != 0xF) {
 			x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
-			icon = D_8013D66C_14C61C[item];
+			icon = pauseMenuItemIcons[item];
 
 			if (i == selectedIndex.word) {
-				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, D_8014ED56);
+				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, pauseMenuAlpha);
 
 				if (selectedIndex.word != D_8014EDDE) {
-					func_80013810_14410(selectedIndex.signedBytes[3]);
+					OnPauseSelectionChanged(selectedIndex.signedBytes[3]);
 					D_8014EDDE = selectedIndex.word;
 				}
 			} else {
-				gDPSetPrimColor(displayListCursor++, 1, 0, 0x5C, 0x7F, 0x7F, D_8014ED56);
+				gDPSetPrimColor(displayListCursor++, 1, 0, 0x5C, 0x7F, 0x7F, pauseMenuAlpha);
 			}
 
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_8025CCC0[icon * 0x240]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -1223,14 +1223,14 @@ void func_8009F130_AE0E0(void) {
 		}
 	} while (i--);
 
-	if ((isButtonNewlyPressed(0, 0x9000) != 0) && (D_8014ED56 == 0xFF)) {
-		if (D_8014ED54 == 0) {
-			func_800153D8_15FD8(0xC6);
+	if ((isButtonNewlyPressed(0, 0x9000) != 0) && (pauseMenuAlpha == 0xFF)) {
+		if (pauseMenuQuitConfirm == 0) {
+			PlaySound2D(0xC6);
 		}
 
 		if (menuVals[selectedIndex.word] == 0xE) {
-			if (D_8014ED54 == 0) {
-				D_8014ED54 = 1;
+			if (pauseMenuQuitConfirm == 0) {
+				pauseMenuQuitConfirm = 1;
 				return;
 			}
 			func_80006DAC_79AC(0, 1);
@@ -1251,8 +1251,8 @@ void func_8009F130_AE0E0(void) {
 
 		D_801591AC = D_801591B0;
 		gameplayMode = D_80052AE0;
-		D_80052B34->unk6 = D_801591D4;
-		D_8014ED56_Write = D_8014ED56 - 1;
+		D_80052B34->facing = D_801591D4;
+		pauseMenuAlpha_Write = pauseMenuAlpha - 1;
 		pendingSelection = selectedIndex.word;
 	}
 
@@ -1261,14 +1261,14 @@ void func_8009F130_AE0E0(void) {
 		D_800476A0 = 3;
 	}
 
-	if (D_8014ED56 < 0x21) {
+	if (pauseMenuAlpha < 0x21) {
 		selectedIndex.word = 4;
 	}
 
 	gDPPipeSync(displayListCursor++);
 }
 
-s32 D_8013D734_14C6E4 = 0;
+s32 pauseMenuShownItem = 0;
 s16 D_8013D738_14C6E8[6] = { 0, 0, 0, 0, 0, 0 };
 Unk80052B40 D_8013D744_14C6F4 = { 0, 0, 0 };
 Unk80052B40 D_8013D74C_14C6FC = { 0, 0, 0 };
@@ -1461,7 +1461,7 @@ void DisplayScanner(void) {
 				if (func_8009BC48_AABF8(mapX, mapZ, 1) != 0) {
 					if ((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF) == 1) {
 						if (func_800038E0_44E0() < 0x64) {
-							func_800153D8_15FD8(0xF3);
+							PlaySound2D(0xF3);
 						}
 					} else {
 						OnAlienSpottedMusic((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
@@ -1617,10 +1617,10 @@ void DisplayScanner(void) {
 		}
 
 		DrawEndOfLevelScreen();
-		if (D_8014ED56 >= 0x21) {
-			func_8009F130_AE0E0();
+		if (pauseMenuAlpha >= 0x21) {
+			UpdateAndDrawPauseMenu();
 		} else {
-			D_8014ED54 = 0;
+			pauseMenuQuitConfirm = 0;
 		}
 
 		DrawMessages();
@@ -1770,7 +1770,6 @@ s32 func_800A18CC_B087C(void) {
 	return (D_8014D1B8[index >> 5] & (1 << (index & 0x1F))) != 0;
 }
 
-// checkIfShouldOpenPauseMenu
 // US func_800A1924_B08D4 (src: GUESS, high)
 // EU func_800A1954_B1434
 void OpenPauseMenuIfStartPressed(void) {
@@ -1785,12 +1784,12 @@ void OpenPauseMenuIfStartPressed(void) {
 		D_80052AE0 = gameplayMode;
 		D_801591AC = 3;
 		gameplayMode = GAMEPLAY_MODE_PAUSE_MENU;
-		D_8014ED56 = 0xFF;
-		D_8014ED54 = 0;
+		pauseMenuAlpha = 0xFF;
+		pauseMenuQuitConfirm = 0;
 		D_80050AD0 = D_80050AD4;
-		D_801591D4 = D_80052B34->unk6;
+		D_801591D4 = D_80052B34->facing;
 		D_8014ED40 = inventorySelect;
-		func_800153D8_15FD8(0xC6);
+		PlaySound2D(0xC6);
 	}
 }
 
@@ -2251,8 +2250,8 @@ void func_800A2D98_B1D48(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
   D_80052B40.unk0 = arg0;
   D_80052B40.unk2 = arg1;
   D_80052B40.unk4 = arg2;
-  D_80052B48.unk0 = func_80003824_4424(D_80052B2C->unk14 - D_80052B2C->unk8, D_80052B2C->unkC - D_80052B2C->unk0);
- D_80052B48.unk2 = D_8014F618.unk6D << 8; D_80052B48.unk4 = 0x4000 - func_80003824_4424(D_80052B2C->unk4 - pointY, flatDistI); if (!D_8004795C) { } pulse = (s16) (((f32) D_8014F618.unk6F) + distScale); D_80052B50.unk4 = pulse; D_80052B50.unk2 = pulse; D_80052B50.unk0 = pulse;
+  D_80052B48.unk0 = Atan2s(D_80052B2C->unk14 - D_80052B2C->unk8, D_80052B2C->unkC - D_80052B2C->unk0);
+ D_80052B48.unk2 = D_8014F618.unk6D << 8; D_80052B48.unk4 = 0x4000 - Atan2s(D_80052B2C->unk4 - pointY, flatDistI); if (!D_8004795C) { } pulse = (s16) (((f32) D_8014F618.unk6F) + distScale); D_80052B50.unk4 = pulse; D_80052B50.unk2 = pulse; D_80052B50.unk0 = pulse;
   func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
   gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_MODELVIEW);
   gSPDisplayList(displayListCursor++, (u32) D_100ACB0);
@@ -2308,7 +2307,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 
 		dx = D_80052B2C->unk0 - arg0->positionX;
 		dz = D_80052B2C->unk8 - arg0->positionZ;
-		distance = sqrtf(func_800047FC_53FC(D_80052B2C->unk4 - arg0->positionY) + (dx * dx) + (dz * dz));
+		distance = sqrtf(SquareS16(D_80052B2C->unk4 - arg0->positionY) + (dx * dx) + (dz * dz));
 		value = D_8013D774_14C724;
 		distance = ((distance - value) / 2) + value;
 		D_8013D774_14C724 = distance;

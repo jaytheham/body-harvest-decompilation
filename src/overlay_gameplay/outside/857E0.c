@@ -93,7 +93,7 @@ void func_800769A8_85958(s32 arg0) {
 	D_8014D298[arg0] = D_8014D298[D_8014D2EC = D_8014D2EC - 1];
 }
 
-// AI - Spawns D_80259D90 entries from trees/treeStructs patterns via func_80076830_857E0 and func_800B84D0_C7480.
+// AI - Spawns D_80259D90 entries from trees/treeStructs patterns via func_80076830_857E0 and GetTerrainHeightFixed.
 void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 {
 	s32 pattern;
@@ -167,7 +167,7 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 					D_80259D90[obj].unk6 = spA8.unk4;
 					if (type < 0xE)
 					{
-						spA8.unk2 = func_800B84D0_C7480(spA8.unk0, spA8.unk4) >> 8;
+						spA8.unk2 = GetTerrainHeightFixed(spA8.unk0, spA8.unk4) >> 8;
 						entry = &D_80259D90[obj];
 						entry->unk8 = (void *)treeGfx[type];
 						temp = (((spA8.unk4 * spA8.unk0 * 0x41C64E6D) + 0x3039) >> 16) / 256;
@@ -199,7 +199,7 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 					entry->unk8 = (void *)style->texture;
 					vertexX = D_801416B0_150660[inner][0] + baseX;
 					vertexZ = D_801416C0_150670[inner][0] + baseZ;
-					temp = func_800B84D0_C7480(vertexX, vertexZ) >> 8;
+					temp = GetTerrainHeightFixed(vertexX, vertexZ) >> 8;
 
 					entry->vertices[0].v.ob[0] = vertexX;
 					entry->vertices[0].v.ob[1] = style->height + temp;
@@ -225,7 +225,7 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 
 					vertexX = D_801416B0_150660[inner][1] + baseX;
 					vertexZ = D_801416C0_150670[inner][1] + baseZ;
-					temp = func_800B84D0_C7480(vertexX, vertexZ) >> 8;
+					temp = GetTerrainHeightFixed(vertexX, vertexZ) >> 8;
 
 					entry->vertices[2].v.ob[0] = vertexX;
 					entry->vertices[2].v.ob[1] = style->height + temp;
@@ -790,14 +790,14 @@ s32 func_80078828_877D8(s16 arg0, s16 arg1, u16 arg2, s32 arg3)
 		}
 	}
 
-	sp2E = (s16)(func_800B84D0_C7480(arg0, arg1) >> 8);
+	sp2E = (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8);
 	cosine = coss(arg2);
 	sine = sins(arg2);
-	style = (s16)(func_800B84D0_C7480(
+	style = (s16)(GetTerrainHeightFixed(
 					  (s16)((((f64)(f32)cosine / 32768.0) * 100.0) + (f64)arg0),
 					  (s16)((((f64)(f32)sine / 32768.0) * 100.0) + (f64)arg1)) >>
 				  8);
-	sp2A = (s16)(90.0 - ((((f64)(f32)func_80003824_4424(100.0f, (f32)(style - sp2E))) * 180.0) / 32768));
+	sp2A = (s16)(90.0 - ((((f64)(f32)Atan2s(100.0f, (f32)(style - sp2E))) * 180.0) / 32768));
 
 	if (D_80259D90[sp30].unk0 < 0xE)
 	{
@@ -906,7 +906,7 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 	}
 
 	if (arg1->unkD == -2) {
-		speedFactor = func_800FB11C_10A0CC(arg1);
+		speedFactor = GetVehicleGroundSpeed(arg1);
 	} else {
 		if ((-(s32)arg1->speed) < arg1->speed) {
 			speedFactor = (f32)arg1->speed;
@@ -967,11 +967,11 @@ s32 func_800792E0_88290(u8 *arg0, s32 arg1) {
 	s1 = (u16)arg1;
 	sp44 = ((Unk80259D90*)arg0)->unk22;
 	sp34 = coss(s1);
-	sp3C = 0x4000 - func_80003824_4424(100.0f, (f32)((func_800B84D0_C7480((s16)(s32)((((f64)(f32)sp34 / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk20), (s16)(s32)((((f64)(f32)sins(s1) / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk24)) >> 8) - sp44));
+	sp3C = 0x4000 - Atan2s(100.0f, (f32)((GetTerrainHeightFixed((s16)(s32)((((f64)(f32)sp34 / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk20), (s16)(s32)((((f64)(f32)sins(s1) / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk24)) >> 8) - sp44));
 
 	sp44 = ((Unk80259D90*)arg0)->unk42;
 	sp34 = coss(s1);
-	sp44 = 0x4000 - func_80003824_4424(100.0f, (f32)((func_800B84D0_C7480((s16)(s32)((((f64)(f32)sp34 / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk40), (s16)(s32)((((f64)(f32)sins(s1) / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk44)) >> 8) - sp44));
+	sp44 = 0x4000 - Atan2s(100.0f, (f32)((GetTerrainHeightFixed((s16)(s32)((((f64)(f32)sp34 / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk40), (s16)(s32)((((f64)(f32)sins(s1) / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk44)) >> 8) - sp44));
 
 	if (sp3C >= sp44) {
 		sp3C = sp44;

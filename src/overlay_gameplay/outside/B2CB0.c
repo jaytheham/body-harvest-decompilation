@@ -80,7 +80,7 @@ u8 FindParentHarvester(void) {
 	return 0xFF;
 }
 
-// Spawn child alien of arg0 alien instance. Returns 1 if successful, 0 if not.
+// Spawn child alien of arg0 alien instance. Returns 1 if successful, 0 if not. Only called by processors?
 // US func_800A3E74_B2E24 (src: GUESS, medium)
 s32 SpawnChildAlien(u8 parentIndex)
 {
@@ -127,7 +127,7 @@ s32 SpawnChildAlien(u8 parentIndex)
 	alienInstances[childIndex].unk2C = 0x1E;
 	if (alienTypes[alienInstances[childIndex].typeIndex].flags & 1)
 	{
-		groundY = func_800B84D0_C7480(alienInstances[childIndex].positionX, alienInstances[childIndex].positionZ) >> 8;
+		groundY = GetTerrainHeightFixed(alienInstances[childIndex].positionX, alienInstances[childIndex].positionZ) >> 8;
 		func_8011E6FC_12D6AC(alienInstances[childIndex].positionX, alienInstances[childIndex].positionZ, &groundY);
 		alienInstances[childIndex].positionY = groundY + 0x19;
 	}
@@ -232,7 +232,7 @@ void func_800A41B0_B3160(u8 arg0) {
 				levelStep = 0xA;
 			}
 
-			if ((timer >= 0x10) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints) && ((timer % levelStep) == 0) && (alienInstances[arg0].unk3D != 0)) {
+			if ((timer >= 0x10) && (alienTypes[typeIndex].healthMeterSize / 10 < alienInstances[arg0].hitPoints) && ((timer % levelStep) == 0) && (alienInstances[arg0].unk3D != 0)) {
 
 				func_80137468_146418(arg0, 0x19);
 				cosDir = (f32) ((f32) coss((u16) alienInstances[arg0].unk6) / 32768.0);
@@ -304,7 +304,7 @@ void func_800A41B0_B3160(u8 arg0) {
 		alienInstances[arg0].unk26--;
 	}
 
-	if ((alienInstances[arg0].flags & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].unk3A / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
+	if ((alienInstances[arg0].flags & ALIEN_FLAG_HIT_FLASH) && (alienTypes[typeIndex].healthMeterSize / 10 < alienInstances[arg0].hitPoints)) { // minions only spawn when processor is damaged
 		if (!((currentLevel == LEVEL_SIBERIA) && (alienInstances[arg0].stage == 2))) { // if Siberia stage 3, disallow minion spawning in case 3 below
 			if (((currentLevel < LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 0xC)) || ((currentLevel >= LEVEL_AMERICA) && (alienInstances[arg0].unk24 < 6))) { // Greece and Java, max minions 12; America and Siberia, max minions 6
 				if ((alienInstances[arg0].unk26 == 0) && !(alienInstances[arg0].flags & 0x1000)) {
@@ -637,7 +637,7 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 		alienInstances[arg0].unkA = 0x1F40;
 	}
 	{
-		terrainHeight = func_800B84D0_C7480(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8;
+		terrainHeight = GetTerrainHeightFixed(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8;
 		if (terrainHeight < waterLevel) {
 			terrainHeight = waterLevel;
 		}
@@ -673,11 +673,11 @@ void func_800A57E4_B4794(u8 arg0) {
 
 	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
 	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
-	angleDifference = func_80003824_4424(dx, dz) - D_80052B34->unk6;
+	angleDifference = Atan2s(dx, dz) - D_80052B34->facing;
 	if (!(alienInstances[arg0].collisionFlags & 1)) {
 		if ((-angleDifference < angleDifference ? angleDifference : -angleDifference) < 0x4000) {
 			alienInstances[arg0].flags &= 0xF7FF7FFF;
-			angle = (s16)(angleDifference > 0 ? D_80052B34->unk6 + 0x6000 : D_80052B34->unk6 - 0x6000);
+			angle = (s16)(angleDifference > 0 ? D_80052B34->facing + 0x6000 : D_80052B34->facing - 0x6000);
 			alienInstances[arg0].targetX = (s16)(s32)(((f32)coss(angle) / 32768.0) * 600.0 + D_80052B34->positionX);
 			alienInstances[arg0].targetZ = (s16)(s32)(((f32)sins(angle) / 32768.0) * 600.0 + D_80052B34->positionZ);
 			alienInstances[arg0].targetY = D_80052B34->positionY;

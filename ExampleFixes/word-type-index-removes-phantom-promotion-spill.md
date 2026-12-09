@@ -1,4 +1,4 @@
-Incorrect ASM in `func_80113CEC_122C9C`: all instructions and registers agree,
+Incorrect ASM in `UpdateVehicles`: all instructions and registers agree,
 but a byte-sized cached vehicle type creates an anonymous word-promotion spill.
 The resulting frame rounds up by eight bytes:
 

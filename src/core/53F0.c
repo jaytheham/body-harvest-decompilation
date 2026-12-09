@@ -38,11 +38,13 @@ s16 D_800313F8_31FF8 = 0x03CF;
 s16 D_800313FC_31FFC = 0x03E8;
 
 
-f32 func_800047F0_53F0(f32 arg0) {
+// US func_800047F0_53F0 (src: GUESS, high)
+f32 SquareF32(f32 arg0) {
 	return arg0 * arg0;
 }
 
-s32 func_800047FC_53FC(s16 arg0) {
+// US func_800047FC_53FC (src: GUESS, high)
+s32 SquareS16(s16 arg0) {
 	return arg0 * arg0;
 }
 
@@ -227,13 +229,13 @@ void func_80004F64_5B64(void) {
 void EndAndSubmitDisplayList(void) {
 	gDPFullSync(displayListCursor++);
 	gSPEndDisplayList(displayListCursor++);
-	osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+	osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 }
 
 // US func_800050C4_5CC4 (src: GUESS, medium)
 // EU func_800050C4_5CC4
 void BeginDisplayList(void) {
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14((u8)currentLevel);
 	func_80004CC8_58C8();
 	func_80004D38_5938();
@@ -1241,7 +1243,7 @@ s32 func_80007DE0_89E0(u8 *arg0) {
 			if (alien->flags & ALIEN_FLAG_DEAD) {
 				return 1;
 			}
-			return alien->hitPoints < alienTypes[alien->typeIndex].unk3A;
+			return alien->hitPoints < alienTypes[alien->typeIndex].healthMeterSize;
 		}
 		case 0xAF:
 			arg0 = &D_8004D180[arg0[1]].opcode;

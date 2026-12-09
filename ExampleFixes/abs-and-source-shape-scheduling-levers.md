@@ -163,4 +163,4 @@ Scope the circle-path dx/dz floats inside its conditional and keep two unused wo
 
 ### Terrain slope query: direct indexed accesses resolve the register swap
 
-`func_800FAA08_1099B8` now matches exactly. Removing the named cell-pointer local and expressing each height read directly through `D_80052A94[row].cells[column + offset].height` lets IDO share the address expression while keeping the signed delta as a named local. The shared cell address moves from a2 to the target a3, and the delta moves from a3 to the target a2. All 101 target instructions match, with no stack frame.
+`GetTerrainCellSteepness` now matches exactly. Removing the named cell-pointer local and expressing each height read directly through `D_80052A94[row].cells[column + offset].height` lets IDO share the address expression while keeping the signed delta as a named local. The shared cell address moves from a2 to the target a3, and the delta moves from a3 to the target a2. All 101 target instructions match, with no stack frame.

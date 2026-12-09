@@ -11,7 +11,7 @@ move    a1,t4
 
 ```c
 spA8.unk0 = x, spA8.unk4 = z,
-spA8.unk2 = (s16)(func_800B84D0_C7480_4Args(x, z, zOff, z) >> 8);
+spA8.unk2 = (s16)(GetTerrainHeightFixed_4Args(x, z, zOff, z) >> 8);
 ```
 
 -> correct ASM for the argument/store ordering:
@@ -62,7 +62,7 @@ sh      s1,0(t7)
 ```c
 spA8.halfwords[0] = x,
 spA8.plain.unk4 = z,
-spA8.halfwords[1] = func_800B84D0_C7480(x, z) >> 8;
+spA8.halfwords[1] = GetTerrainHeightFixed(x, z) >> 8;
 ```
 
 -> `correct ASM` for the direct store encoding:
@@ -83,7 +83,7 @@ The direct store still needs to move into the height call's delay slot.
 
 ```c
 spA8.plain.unk4 = z,
-temp = func_800B84D0_C7480(x, z) >> 8,
+temp = GetTerrainHeightFixed(x, z) >> 8,
 spA8.halfwords[0] = x,
 spA8.halfwords[1] = temp;
 ```
@@ -119,7 +119,7 @@ entry->vertices[1].v.tc[1] = (tempTable->scale << 0xB) - 0x20; entry->vertices[1
 `incorrect ASM` for the model height call:
 
 ```asm
-85bd4: jal     func_800B84D0_C7480
+85bd4: jal     GetTerrainHeightFixed
 85bd8: sw      v0,0x90(sp)
 85bdc: sh      s1,0xa8(sp)
 ```
@@ -131,13 +131,13 @@ entry->vertices[1].v.tc[1] = (tempTable->scale << 0xB) - 0x20; entry->vertices[1
 spA8.plain.unk4 = z;
 spA8.halfwords[0] = x;
 #line 177
-spA8.halfwords[1] = func_800B84D0_C7480(x, z) >> 8;
+spA8.halfwords[1] = GetTerrainHeightFixed(x, z) >> 8;
 ```
 
 -> `correct ASM` at all three addresses:
 
 ```asm
 85bd4: sw      v0,0x90(sp)
-85bd8: jal     func_800B84D0_C7480
+85bd8: jal     GetTerrainHeightFixed
 85bdc: sh      s1,0xa8(sp)
 ```

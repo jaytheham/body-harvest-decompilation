@@ -19,6 +19,7 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
+// no apparent callers anywhere?
 s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 	AlienInstance *ptr;
 	s32 dx;
@@ -143,12 +144,14 @@ void func_800AB570_BA520(u8 arg0)
 }
 
 // AI - Gradual yaw rotation
-void func_800AB6D0_BA680(u8 arg0) {
+// US func_800AB6D0_BA680 (src: GUESS, high)
+void TurnAlienSlowly(u8 arg0) {
 	alienInstances[arg0].direction += 0x100;
 }
 
 // AI - Fast yaw rotation
-void func_800AB700_BA6B0(u8 arg0) {
+// US func_800AB700_BA6B0 (src: GUESS, high)
+void TurnAlienQuickly(u8 arg0) {
 	alienInstances[arg0].direction += 0x400;
 }
 
@@ -418,7 +421,7 @@ void func_800ABE7C_BAE2C(u8 arg0)
 	{
 		alienInstances[arg0].targetX = x;
 		alienInstances[arg0].targetZ = z;
-		alienInstances[arg0].targetY = func_800B84D0_C7480(x, z) >> 8;
+		alienInstances[arg0].targetY = GetTerrainHeightFixed(x, z) >> 8;
 		alienInstances[arg0].flags |= ALIEN_FLAG_TARGET_PT;
 	}
 }
@@ -502,7 +505,7 @@ void func_800AC198_BB148(u8 arg0)
 			alien->flags &= ~ALIEN_FLAG_AWAY;
 			alien->targetX = (s16)(zone->unk0 << 8);
 			alien->targetZ = (s16)(zone->unk1 << 8);
-			alien->targetY = (s16)((func_800B84D0_C7480(alien->targetX, alien->targetZ) >> 8) + 0x64);
+			alien->targetY = (s16)((GetTerrainHeightFixed(alien->targetX, alien->targetZ) >> 8) + 0x64);
 			alien->unk2C = 0xC8;
 			alien->targetIndex = 0xFF;
 		}
@@ -639,10 +642,10 @@ void func_800AC5BC_BB56C(u8 arg0)
 			}
 			if (lateral < limit)
 			{
-				trig = coss(D_80052B34->unk6);
-				forward = (((f32)sins(D_80052B34->unk6) / 32768.0) * dz) + (dx * ((f32)trig / 32768.0));
-				trig = sins(D_80052B34->unk6);
-				lateral = (((f32)coss(D_80052B34->unk6) / 32768.0) * dz) + (-dx * ((f32)trig / 32768.0));
+				trig = coss(D_80052B34->facing);
+				forward = (((f32)sins(D_80052B34->facing) / 32768.0) * dz) + (dx * ((f32)trig / 32768.0));
+				trig = sins(D_80052B34->facing);
+				lateral = (((f32)coss(D_80052B34->facing) / 32768.0) * dz) + (-dx * ((f32)trig / 32768.0));
 				if ((forward < limit && D_80052B34->forwardSpeed > 0.0f) || (-limit < forward && D_80052B34->forwardSpeed < 0.0f))
 				{
 					if (-lateral < lateral)
@@ -665,7 +668,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 	{
 		return;
 	}
-	yaw = D_80052B34->unk6 - D_80052B2C->heading + 0x4000;
+	yaw = D_80052B34->facing - D_80052B2C->heading + 0x4000;
 	delta = alienInstances[arg0].direction - yaw;
 	if (-delta < delta)
 	{
@@ -685,7 +688,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 	alienInstances[arg0].flags = alienInstances[arg0].flags | (ALIEN_FLAG_UNKD | ALIEN_FLAG_TARGET_PT);
 	alienInstances[arg0].targetX = forward;
 	alienInstances[arg0].targetZ = dx;
-	alienInstances[arg0].targetY = (func_800B84D0_C7480(alienInstances[arg0].targetX, alienInstances[arg0].targetZ) >> 8) + 0x64;
+	alienInstances[arg0].targetY = (GetTerrainHeightFixed(alienInstances[arg0].targetX, alienInstances[arg0].targetZ) >> 8) + 0x64;
 	alienInstances[arg0].unk2C = 0x32;
 	alienInstances[arg0].targetIndex = 0xFF;
 	alienInstances[arg0].unk48 = 0xA0;
@@ -812,7 +815,6 @@ block_12:
 	}
 }
 
-// AI - Update free-roam AI
 // Human behavior func- alienspecs unk48
 void func_800ACE40_BBDF0(u8 arg0) {
 	AlienInstance *inst;
@@ -928,7 +930,7 @@ void func_800AD0F0_BC0A0(u8 arg0) {
 	zPos = ((zPos >> 8) << 8) + 0x80;
 	alienInstances[arg0].targetX = xPos;
 	alienInstances[arg0].targetZ = zPos;
-	alienInstances[arg0].targetY = func_800B84D0_C7480(xPos, zPos) >> 8;
+	alienInstances[arg0].targetY = GetTerrainHeightFixed(xPos, zPos) >> 8;
 
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 		alienInstances[arg0].unk48 = 0x40;
@@ -942,7 +944,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	s16 sp2C;
 	s16 sp2A;
 	u8 alienIdx;
-	if ((buildingInstances[arg0].unk7 == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
+	if ((buildingInstances[arg0].humansInside == 0) || ((currentLevel == LEVEL_AMERICA) && (arg0 == 0x3E))) // if spawned from school in America 1, return (special handling in func_800AD3BC )
 	{
 		return 0xFF;
 	}
@@ -950,7 +952,7 @@ u8 func_800AD240_BC1F0(u8 arg0)
 	alienIdx = func_8007956C_8851C(1); // spawn enemy type 0x1 - human
 	if (alienIdx != 0xFF)
 	{
-		buildingInstances[arg0].unk7--; // decrease building's "humans inside" value
+		buildingInstances[arg0].humansInside--; // decrease building's "humans inside" value
 
 		alienInstances[alienIdx].positionX = sp2E;
 		alienInstances[alienIdx].positionZ = sp2C;
@@ -981,7 +983,7 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 	alienIdx = func_8007956C_8851C(1) & 0xFF; // spawn type 0x1 - human
 	if (alienIdx != 0xFF)
 	{
-		buildingInstances[arg0].unk7--; // decrease this building instance's "humans inside" value
+		buildingInstances[arg0].humansInside--; // decrease this building instance's "humans inside" value
 
 		alienInstances[alienIdx].pad46 = arg0;
 		alienInstances[alienIdx].positionX = xPos;
@@ -1052,7 +1054,7 @@ void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
 	sp3C >>= 1;
 	sp3E += 0x24;
 	sp3C += 0x24;
-	angle = (arg0->unk6 + 0x4000);
+	angle = (arg0->facing + 0x4000);
 	*arg1 = ((arg0->positionX + ((((f32)coss(angle)) / 32768.0) * sp3E)) - ((((f32)sins(angle)) / 32768.0) * sp3C));
 	*arg2 = ((arg0->positionZ + ((((f32)sins(angle)) / 32768.0) * sp3E)) + ((((f32)coss(angle)) / 32768.0) * sp3C));
 }
@@ -1160,6 +1162,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 // AI - Spawn and transition state
+// no apparent callers?
 u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	u8 idx;
 	AlienInstance *ptr;
@@ -1174,7 +1177,7 @@ u8 func_800ADA70_BCA20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	return idx;
 }
 
-// AI - Cleanup alien
+// Black Adam behavior/update specs.unk4C
 void func_800ADAF8_BCAA8(u8 arg0) {
 	func_800873A8_96358(arg0);
 	if (alienInstances[arg0].unk24 == 4) {
@@ -1204,8 +1207,8 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		alienInstances[arg0].speed = 0;
 	}
 
-	switch (alienInstances[arg0].unk24 - 1)
-	{ // subtract 1 from actual unk24 value to determine case...
+	switch (alienInstances[arg0].unk24 - 1) // subtract 1 from actual unk24 value to determine case...
+	{
 	case 0:
 		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
 		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
@@ -1240,6 +1243,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	case 2:
 		break;
 
+	// unk 24 = 4 - stand and shoot at player, warp away if HP gets low - used in Java/America encounters
 	case 3:
 		if ((alienInstances[arg0].flags << 0xA) >= 0)
 		{
@@ -1250,7 +1254,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 			}
 			alienInstances[arg0].speed = 0;
 			alienInstances[arg0].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
-			if (alienInstances[arg0].hitPoints < ((s32)alienTypes[0x12].unk3A / 4))
+			if (alienInstances[arg0].hitPoints < ((s32)alienTypes[0x12].healthMeterSize / 4))
 			{
 				func_80087AAC_96A5C(arg0);
 			}
@@ -1273,6 +1277,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		}
 		break;
 
+	// unk 24 = 6 - standing in place bleeding until timer runs out or otherwise killed
 	case 5:
 		if (((D_80052A8C & 3) == 0) && ((gameState & 3) != 0))
 		{

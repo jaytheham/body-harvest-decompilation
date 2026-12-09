@@ -21,7 +21,7 @@ var_v1 = func_800F9C50_108C00(arg0->unk28, arg0->unk8);
 arg0->unk24 += var_v1 / arg1->unk44;
 /* ... */
 temp_f0 = sqrtf(sp74 * sp74 + sp70 * sp70);
-func_800FB430_10A3E0(arg0, temp_f0);
+SetVehicleForwardSpeed(arg0, temp_f0);
 ```
 
 Keep the later pitch square root inside its expression, with the old pitch read inside the subtraction operand. That preserves its return-first multiplication. Removing all remaining nested short-result calls frees the needed frontend temporary quantum without changing the emitted instruction sequence.

@@ -520,7 +520,7 @@ void func_80070CC4_41174(void)
 		if (horizontalRepeatDelay < 8) {
 			horizontalRepeatDelay = 8;
 		}
-		func_800153D8_15FD8(0xC9);
+		PlaySound2D(0xC9);
 		return;
 	}
 
@@ -546,9 +546,9 @@ void func_80070CC4_41174(void)
 			D_80094830_64CE0 = 8;
 		}
 		if (playAltMoveSfx != 0) {
-			func_800153D8_15FD8(0xCA);
+			PlaySound2D(0xCA);
 		} else {
-			func_800153D8_15FD8(0xC9);
+			PlaySound2D(0xC9);
 		}
 	}
 }
@@ -596,7 +596,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 
 					if (D_800D74AC != 0) {
 						GetInterfaceItemById(0x4E)->fadeAlpha = 0x64;
-						func_800153D8_15FD8(0xCB);
+						PlaySound2D(0xCB);
 					}
 				break;
 			case 1:
@@ -610,10 +610,10 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				}
 
 				GetInterfaceItemById(0x4D)->fadeAlpha = 0x64;
-				func_800153D8_15FD8(0xCB);
+				PlaySound2D(0xCB);
 				break;
 			default:
-				func_800153D8_15FD8(0xC9);
+				PlaySound2D(0xC9);
 				windowSelection = 0x48;
 				break;
 			}
@@ -641,7 +641,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 
 					if (D_800D74AC != 0) {
 						GetInterfaceItemById(0x4E)->fadeAlpha = 0x64;
-						func_800153D8_15FD8(0xCB);
+						PlaySound2D(0xCB);
 					}
 				break;
 			case 1:
@@ -653,10 +653,10 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 				} while (weaponSlots[D_800D74AE] == 0 && --i >= 0);
 
 				GetInterfaceItemById(0x4D)->fadeAlpha = 0x64;
-				func_800153D8_15FD8(0xCB);
+				PlaySound2D(0xCB);
 				break;
 			default:
-				(windowSelection = 0x49), func_800153D8_15FD8(0xC9);
+				(windowSelection = 0x49), PlaySound2D(0xC9);
 				break;
 			}
 
@@ -679,7 +679,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 			}
 
 			if (selectedMissionBefore != windowSelection) {
-				func_800153D8_15FD8(0xCA);
+				PlaySound2D(0xCA);
 			}
 		}
 
@@ -694,7 +694,7 @@ void MoveInventoryCursor(s16 arg0, s16 arg1) {
 			}
 
 			if (selectedMissionBefore != windowSelection) {
-				func_800153D8_15FD8(0xC9);
+				PlaySound2D(0xC9);
 			}
 		}
 	}
@@ -2362,7 +2362,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(1);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2389,7 +2389,7 @@ s32 DoGameCompletedSequence(void)
 		fadeResult = func_8007D91C_4DDCC(2);
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 		if (fadeResult != 0)
 		{
 			result = 2;
@@ -2456,7 +2456,7 @@ s32 StartIntroCutscene(void) {
 	IntroStartFrames timingA;
 	s32 elapsedSeconds;
 	IntroStopFrames timingB;
-	OSMesgQueue *messageQueue = &D_8006A8B0;
+	OSMesgQueue *messageQueue = &displayListDoneMesgQueue;
 	s32 framesPerSecond;
 
 	result = 1;
@@ -2616,7 +2616,7 @@ s16 ShowSelectSlotScreen(void) {
 		currentSaveFileIndex = selectedFile;
 	}
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	if (result == 0) {
 		CloseAllInterfaceItems();
 		fade = 0xA0;
@@ -2679,7 +2679,7 @@ s32 ShowLanguageSelectScreen(void) {
 			if (isButtonNewlyPressed(0, 0x9000) != 0 || holdFrames >= 0xBB8) {
 				result = windowSelection - 0x53;
 				StartScreenFadeOut(0, 0, 0, 0x40);
-				func_800153D8_15FD8(0xC8);
+				PlaySound2D(0xC8);
 			}
 		}
 		func_800791A0_49650(0);
@@ -2778,7 +2778,7 @@ s32 ShowStartScreen(void) {
 		}
 	}
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 
 	if (state == 2) {
 		CloseAllInterfaceItems();
@@ -2865,7 +2865,7 @@ s32 ShowAreYouSureScreen(void)
 	}
 
 	ClearTextBuffer();
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	CloseAllInterfaceItems();
 	return state;
 }
@@ -2914,7 +2914,7 @@ s32 ShowSelectDifficultyScreen(void) {
 	}
 
 	ClearTextBuffer();
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	CloseAllInterfaceItems();
 
 	return state;
@@ -3002,7 +3002,7 @@ s32 ShowDeleteSaveSlotScreen(void)
 		}
 	}
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 
 	currentSaveFileIndex = frontendSelectedEntry - 2;
 	if ((state != 0) && (ShowAreYouSureScreen() == 2))
@@ -3109,7 +3109,7 @@ s32 ShowCopySaveSlotScreen(void)
 	}
 
 	EnableInterfaceItemRange(2, 4);
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	DisableInterfaceItem(frontendSelectedEntry);
 
 	if (frontendSelectedEntry == 2)
@@ -3157,7 +3157,7 @@ s32 ShowCopySaveSlotScreen(void)
 			frameCounter++;
 		} while (state == 1);
 
-		func_800153D8_15FD8(0xC8);
+		PlaySound2D(0xC8);
 		if ((state == 2) && (ShowAreYouSureScreen() == 2))
 		{
 			D_800476A0 = 5;
@@ -3258,7 +3258,7 @@ s32 ShowSaveSlotDetailsScreen(void) {
 		}
 	}
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	ClearTextBuffer();
 	CloseInterfaceItem(0x3A);
 	CloseInterfaceItem(0x3B);
@@ -3321,13 +3321,13 @@ s32 ShowOptionsScreen(s32 arg0) {
 
 	switch (state) {
 	case 3: // View Scores
-		func_800153D8_15FD8(0xC8);
+		PlaySound2D(0xC8);
 		RemoveAllInterfaceItems();
 		D_800476A0 = 1;
 		break;
 	case 0:
 	case 2: // Replay Level
-		func_800153D8_15FD8(0xC8);
+		PlaySound2D(0xC8);
 		CloseAllInterfaceItems();
 		D_800476A0 = 1;
 		break;
@@ -3335,7 +3335,7 @@ s32 ShowOptionsScreen(s32 arg0) {
 	case 5: // Music
 	case 6: // Aim
 	case 7: // Blood
-		func_800153D8_15FD8(0xCB);
+		PlaySound2D(0xCB);
 		break;
 	}
 
@@ -3394,7 +3394,7 @@ s32 ShowReplayLevelScreen(void) {
 					state = 3;
 				} else {
 					selectedSlot = windowSelection;
-					func_800153D8_15FD8(0xC8);
+					PlaySound2D(0xC8);
 					if (ShowAreYouSureScreen() == 2) {
 						currentObjective = 0;
 						D_800D74A6 = selectedSlot;
@@ -3426,7 +3426,7 @@ s32 ShowReplayLevelScreen(void) {
 	}
 
 	if (state != 2) {
-		func_800153D8_15FD8(0xC8);
+		PlaySound2D(0xC8);
 	}
 
 	ClearTextBuffer();
@@ -3535,7 +3535,7 @@ s32 func_80078110_485C0(void) {
 		}
 	}
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	ClearTextBuffer();
 	CloseAllInterfaceItems();
 
@@ -3614,7 +3614,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					entry = GetInterfaceItemById(0x30);
 					entry->transitionProgress = 0x36B0;
 					entry->transitionStep = 0x100;
-					func_800153D8_15FD8(0xCB);
+					PlaySound2D(0xCB);
 					break;
 
 				case 0x31:
@@ -3646,7 +3646,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 					entry = GetInterfaceItemById(windowSelection);
 					entry->transitionProgress = 0x36B0;
 					entry->transitionStep = 0x100;
-					func_800153D8_15FD8(0xCB);
+					PlaySound2D(0xCB);
 					break;
 				}
 			}
@@ -3695,7 +3695,7 @@ s32 ShowEnterSaveSlotNameScreen(void) {
 		}
 	}
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	if (state != 0) {
 		if (ShowSelectDifficultyScreen() == 2) {
 			D_800476A0 = 1;
@@ -4112,7 +4112,7 @@ void DoBootToStartMenuSequence(void) {
 void func_800791A0_49650(s32 arg0) {
 	f32 one;
 
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80011E14_12A14(0);
 	func_80004CC8_58C8();
 	func_80004D38_5938();
@@ -4377,10 +4377,10 @@ void ShowHighScores(s32 arg0, u16 arg1) {
 		func_8000B044_BC44();
 		gDPFullSync(displayListCursor++);
 		gSPEndDisplayList(displayListCursor++);
-		osSendMesg(&D_8006A8B0, &D_800314CC_320CC, 1);
+		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 	} while (shouldExit == 0);
 
-	func_800153D8_15FD8(0xC8);
+	PlaySound2D(0xC8);
 	drawText("%C", 0xFF, 0xFF, 0xFE);
 }
 
@@ -4426,7 +4426,7 @@ void ShowGameOverScreen(void) {
 
 	for (timer = 0x1F4; timer-- + D_80094900_64DB0 * 0; ) {
 		fade += 2;
-		osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 		func_80011E14_12A14(0);
 		func_80004CC8_58C8();
 		func_80004D38_5938();
@@ -5501,7 +5501,7 @@ s32 ShowSaveBeaconScreen(s32 isWarpEnabled) {
 					CloseInterfaceItem(0x43);
 					CloseInterfaceItem(0x44);
 					CloseInterfaceItem(0x45);
-					func_800153D8_15FD8(0xC8);
+					PlaySound2D(0xC8);
 					if (selection == 1) {
 						AddInterfaceItemsOverTime(0x46, 1, 0);
 						timer = 0x50;
@@ -5653,7 +5653,7 @@ s32 ShowInventoryScreen(void) {
 					AddInterfaceItem(0x4B);
 					windowSelection = 0x4B;
 					GetInterfaceItemById(0x48)->itemState = 2;
-					func_800153D8_15FD8(0xC8);
+					PlaySound2D(0xC8);
 					break;
 
 				case 2:
@@ -5664,7 +5664,7 @@ s32 ShowInventoryScreen(void) {
 					AddInterfaceItem(0x4C);
 					GetInterfaceItemById(0x49)->itemState = 2;
 					windowSelection = 0x4C;
-					func_800153D8_15FD8(0xC8);
+					PlaySound2D(0xC8);
 					break;
 
 				case 4:
@@ -5676,7 +5676,7 @@ s32 ShowInventoryScreen(void) {
 					windowSelection = 0x48;
 					GetInterfaceItemById(0x48)->itemState = 1;
 					selection = 0;
-					func_800153D8_15FD8(0xC8);
+					PlaySound2D(0xC8);
 					break;
 
 				case 5:
@@ -5688,7 +5688,7 @@ s32 ShowInventoryScreen(void) {
 					windowSelection = 0x49;
 					GetInterfaceItemById(0x49)->itemState = 1;
 					selection = 0;
-					func_800153D8_15FD8(0xC8);
+					PlaySound2D(0xC8);
 					break;
 
 				default:
@@ -5709,7 +5709,7 @@ s32 ShowInventoryScreen(void) {
 		}
 
 		if (timer == 0x10) {
-			func_800153D8_15FD8(0xC8);
+			PlaySound2D(0xC8);
 			CloseInterfaceItem(0x47);
 			CloseInterfaceItem(0x48);
 			CloseInterfaceItem(0x49);

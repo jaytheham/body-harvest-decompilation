@@ -12,11 +12,11 @@
 
 Acmd *audioCmdBuffers[5]; /* two command lists, then three BhAudioTask */
 u8 D_8003FB34[0x4];
-OSThread D_8003FB38; /* the audio thread */
-OSMesgQueue D_8003FCE8;
-OSMesg D_8003FD00[8];
-OSMesgQueue D_8003FD20;
-OSMesg D_8003FD38[8];
+OSThread audioThread; // (US D_8003FB38) (src: GUESS, high)
+OSMesgQueue audioSchedulerMesgQueue; // (US D_8003FCE8) (src: GUESS, high)
+OSMesg audioSchedulerMesgBuffer[8]; // (US D_8003FD00) (src: GUESS, high)
+OSMesgQueue audioTaskDoneMesgQueue; // (US D_8003FD20) (src: GUESS, high)
+OSMesg audioTaskDoneMesgBuffer[8]; // (US D_8003FD38) (src: GUESS, high)
 ALGlobals D_8003FD58;
 u8 D_8003FDA4[0x4];
 u8 D_8003FDA8[0x3000];
@@ -40,10 +40,10 @@ u8 D_80043384[0x4];
 OSMesgQueue motorMesgQueue;
 OSMesg D_800433A0;
 OSMesg D_800433A4;
-OSMesgQueue D_800433A8;
-OSMesg D_800433C0;
+OSMesgQueue rumbleCommandMesgQueue; // (US D_800433A8) (src: GUESS, high)
+OSMesg rumbleCommandMesgBuffer; // (US D_800433C0) (src: GUESS, high)
 u8 D_800433C4[0x4];
-OSThread D_800433C8;
+OSThread rumbleThread; // (US D_800433C8) (src: GUESS, high)
 u8 D_80043578[0x4000];
 Unk80047578 D_80047578;
 u8 D_80047580[0x4];

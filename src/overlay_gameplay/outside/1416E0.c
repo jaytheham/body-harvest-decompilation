@@ -180,8 +180,8 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			sp34 = (f32)D_80157588 - (f32)D_80157582;
 			sp30 = (f32)D_8015758A - (f32)D_80157584;
 			sp3C = sqrtf((sp38 * sp38) + (sp30 * sp30));
-			arg0->yaw = func_80003824_4424(sp30, sp38);
-			arg0->pitch = func_80003824_4424(sp3C, -sp34);
+			arg0->yaw = Atan2s(sp30, sp38);
+			arg0->pitch = Atan2s(sp3C, -sp34);
 			sp38 = sqrtf((sp3C * sp3C) + (sp34 * sp34));
 			sp3C = 0.05f;
 			arg0->radius = (s16)sp38;
@@ -217,7 +217,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 				} else {
 					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5D * 0x10);
 				}
-				arg0->unk60 = D_80052B34->unk6;
+				arg0->unk60 = D_80052B34->facing;
 			}
 			sp3C = 0.1f;
 			D_8016011C = 0.0f;
@@ -262,7 +262,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		D_80153BAE = (s16)D_801601A4;
 		D_80153BB0 = (s16)D_801601A8;
 		func_800C1268_D0218(viewEyeQuarterUnits, D_80160198, D_8016019C);
-		D_80047964 = func_80003824_4424(D_801601A8 - D_8016019C, viewTargetQuarterUnits - viewEyeQuarterUnits);
+		D_80047964 = Atan2s(D_801601A8 - D_8016019C, viewTargetQuarterUnits - viewEyeQuarterUnits);
 		D_80047960 = D_801601A4;
 		D_8004794E = -arg0->pitch;
 		if ((D_80160198 * 4.0f) < (f32)waterLevel) {
@@ -436,7 +436,7 @@ void func_801336CC_14267C(CameraState *arg0, Vec3f *arg1) {
 	temp_f2 = sp20 - arg1->z;
 	temp_f12 = sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
 	if ((D_801600F0 == 0) || ((var_v1 = D_80140CFC_14FCAC) != 0)) {
-		temp_v0 = func_80003824_4424(temp_f12, sp44);
+		temp_v0 = Atan2s(temp_f12, sp44);
 		var_v1 = D_80140CFC_14FCAC;
 		arg0->unk5C = -temp_v0;
 		arg0->unk5A = D_80159318;
@@ -526,10 +526,10 @@ void func_80133A54_142A04(CameraState *arg0) {
 		D_80160130 = 0.1f;
 		D_80160134.value = 0.1f;
 		D_80160138.value = 0.1f;
-		arg0->unk58 = D_80052B34->unk6;
+		arg0->unk58 = D_80052B34->facing;
 	}
 
-	temp_v0 = func_80132730_1416E0(D_80052B34->unk6 - D_80052B2C->heading, arg0->unk58);
+	temp_v0 = func_80132730_1416E0(D_80052B34->facing - D_80052B2C->heading, arg0->unk58);
 	if (temp_v0 >= 0xE39) {
 		step = ((temp_v0 - 0xE38 < D_8015929C) ? temp_v0 - 0xE38 : D_8015929C);
 		arg0->unk58 -= step;
@@ -776,7 +776,7 @@ void func_801343D8_143388(CameraState *arg0) {
 	sp50 = (s32)arg0->unk34;
 	sp4C = (s32)arg0->unk38;
 	func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
-	temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
+	temp_v0 = GetTerrainHeightFixed((s32)sp6C.x, (s32)sp6C.z);
 	temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 	temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 	if (((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
@@ -793,7 +793,7 @@ void func_801343D8_143388(CameraState *arg0) {
 			sp50 = (s32)arg0->unk34;
 			sp4C = (s32)arg0->unk38;
 			func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
-			temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
+			temp_v0 = GetTerrainHeightFixed((s32)sp6C.x, (s32)sp6C.z);
 			temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 			temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 		} while (((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
@@ -820,7 +820,7 @@ void func_801343D8_143388(CameraState *arg0) {
 		sp54 = (s32)arg0->unk30;
 		sp50 = (s32)arg0->unk34;
 		sp4C = (s32)arg0->unk38;
-		temp_v0 = func_800B84D0_C7480((s32)sp6C.x, (s32)sp6C.z);
+		temp_v0 = GetTerrainHeightFixed((s32)sp6C.x, (s32)sp6C.z);
 		temp_s0 = vehicleTypes[D_80052B34->typeIndex].height;
 		temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 		if ((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
@@ -861,7 +861,7 @@ void func_8013493C_1438EC(CameraState *arg0, Unk80052B2C *arg1) {
 	s32 *temp_a3;
 	s32 *temp_t0;
 
-	temp_v0 = func_80003824_4424(arg0->unk14 - arg0->unk8, arg0->unkC - arg0->unk0);
+	temp_v0 = Atan2s(arg0->unk14 - arg0->unk8, arg0->unkC - arg0->unk0);
 	temp_a0 = &cameraViewYaw;
 	*temp_a0 = temp_v0;
 	var_s0 = (s16) ((s16) arg1->unk3C >> 8);
@@ -1184,9 +1184,9 @@ void func_801354C0_144470(CameraState *arg0) {
 	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->positionY;
 	arg0->unk38 = (f32)v1->positionZ;
 	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
-	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
+	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->facing) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
 	arg0->unk28 = arg0->unk34;
-	arg0->unk2C = (f32)(((f64)(f32)sins((u16)v1->unk6) / 32768.0) * (f64)var_f2 + (f64)arg0->unk38);
+	arg0->unk2C = (f32)(((f64)(f32)sins((u16)v1->facing) / 32768.0) * (f64)var_f2 + (f64)arg0->unk38);
 }
 
 // AI - Vehicle camera yaw interpolation
@@ -1195,7 +1195,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 	s32 temp_v0;
 	s32 var_v1;
 
-	sp1E = D_80052B34->unk6 + cameraRotationVelocity;
+	sp1E = D_80052B34->facing + cameraRotationVelocity;
 	temp_v0 = func_80132730_1416E0(sp1E, arg0->unk60);
 	if (temp_v0 >= 0) {
 		var_v1 = temp_v0;
@@ -1276,7 +1276,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 			temp_f0 = D_80160128;
 			if (temp_f0 >= 1.0) {
 				if (D_8016015E == 0) {
-					func_800153D8_15FD8(0xC3);
+					PlaySound2D(0xC3);
 				}
 				var_f14 = 0.1f;
 				D_8016015E = 1;

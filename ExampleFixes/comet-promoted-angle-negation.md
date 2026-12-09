@@ -16,7 +16,7 @@ Casting the result to `s16` also introduces narrowing shifts absent from the tar
 Keep the comparison and result as promoted integers and express the negative candidate as:
 
 ```c
--(func_80003824_4424((f32)dx, (f32)dz) - sp5E - 0x4000)
+-(Atan2s((f32)dx, (f32)dz) - sp5E - 0x4000)
 ```
 
 Likewise express the initial base angle as:

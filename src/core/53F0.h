@@ -3,7 +3,7 @@
 
 /* Functions defined in 53F0.c. */
 void debug_drawTimingGraphBars(void);
-s32 func_800047FC_53FC(s16 arg0);
+s32 SquareS16(s16 arg0);
 s32 IsPlayerWithinXTilesOf(s8, s8, u8);
 void func_800048B8_54B8(void);
 void func_800048E8_54E8(void);
@@ -129,7 +129,7 @@ extern s32 D_80031636[];
 extern Acmd *audioCmdBuffers[]; // (US D_8003FB20) (src: GUESS, medium)
 extern BhAudioTask *D_8003FB28[];
 extern Acmd *D_8003FB2C;
-extern OSThread D_8003FB38;
+extern OSThread audioThread;
 extern Unk8004773C D_8004773C;
 extern Unk8004773C D_80047740;
 extern u16 D_80047748;

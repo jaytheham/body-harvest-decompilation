@@ -52,16 +52,18 @@ void BootGame(s32 arg0) {
 	osInitialize();
 	idleThread.next = NULL;
 	idleThread.queue = NULL;
-	osCreateThread(&idleThread, 1, func_8000EFB8_FBB8, NULL, &D_8005C760, 0xA);
+	osCreateThread(&idleThread, 1, InitVideoAndStartThreads, NULL, &D_8005C760, 0xA);
 	osStartThread(&idleThread);
 }
 
-void func_8000EF98_FB98(void) {
+// US func_8000EF98_FB98
+void AdjustPalViMode(void) {
 	osViModeTable[16].fldRegs[0].vStart = 0x330251;
 	osViModeTable[16].fldRegs[0].yScale = 0x36D;
 }
 
-void func_8000EFB8_FBB8(void *arg0) {
+// US func_8000EFB8_FBB8
+void InitVideoAndStartThreads(void *arg0) {
 	s16 *ptr;
 
 	for (ptr = D_80267080;;) {
@@ -76,7 +78,7 @@ void func_8000EFB8_FBB8(void *arg0) {
 	}
 	osCreateViManager(OS_PRIORITY_VIMGR);
 	if (osTvType == 0) {
-		func_8000EF98_FB98();
+		AdjustPalViMode();
 		osViSetMode(&osViModeTable[16]);
 	} else if (osTvType == 2) {
 		osViSetMode(&osViModeTable[30]);
@@ -84,21 +86,21 @@ void func_8000EFB8_FBB8(void *arg0) {
 		osViSetMode(&osViModeTable[2]);
 	}
 	osViSwapBuffer(D_80267080);
-	D_80067538.next = NULL;
-	D_80067538.queue = NULL;
-	osCreateThread(&D_80067538, 6, func_8000F6B0_102B0, arg0, &D_8005CF68, 8);
-	D_800676E8.next = NULL;
-	D_800676E8.queue = NULL;
-	osCreateThread(&D_800676E8, 3, func_8000FE50_10A50, arg0, &D_80064F70, 4);
-	D_80067898.next = NULL;
-	D_80067898.queue = NULL;
-	osCreateThread(&D_80067898, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
+	graphicsThread.next = NULL;
+	graphicsThread.queue = NULL;
+	osCreateThread(&graphicsThread, 6, func_8000F6B0_102B0, arg0, &D_8005CF68, 8);
+	gameThread.next = NULL;
+	gameThread.queue = NULL;
+	osCreateThread(&gameThread, 3, GameThreadMain, arg0, &D_80064F70, 4);
+	controllerThread.next = NULL;
+	controllerThread.queue = NULL;
+	osCreateThread(&controllerThread, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
 	CreateMessageQueues();
 	osCreatePiManager(0x96, &piManagerCommandQueue, piManagerCommandBuffer, 8);
 	func_800047D0_53D0(9, 5);
-	osStartThread(&D_80067538);
-	osStartThread(&D_80067898);
-	osStartThread(&D_800676E8);
+	osStartThread(&graphicsThread);
+	osStartThread(&controllerThread);
+	osStartThread(&gameThread);
 	osSetThreadPri(0, 0);
 	for (;;);
 }
@@ -122,18 +124,18 @@ void StopLoadingThread(void) {
 // US func_8000F218_FE18 (src: GUESS, high)
 // EU func_8000F248_FE48
 void CreateMessageQueues(void) {
-	osCreateMesgQueue(&D_80067F58, D_8006A7E0, 0x32);
+	osCreateMesgQueue(&audioDmaMesgQueue, audioDmaMesgBuffer, 0x32);
 	osCreateMesgQueue(&piDmaMesgQueue, piDmaMesgBuffer, 0x10);
-	osCreateMesgQueue(&D_80067F88, &D_80068030, 1);
+	osCreateMesgQueue(&levelLoadDoneMesgQueue, &levelLoadDoneMesgBuffer, 1);
 	osCreateMesgQueue(&spEventMesgQueue, &spEventMesgBuffer, 1);
 	osSetEventMesg(4, &spEventMesgQueue, D_80068038);
 	osCreateMesgQueue(&viRetraceMesgQueue, &viRetraceMesgBuffer, 1);
 	osViSetEvent(&viRetraceMesgQueue, D_80068038, 1);
-	osCreateMesgQueue(&D_8006A8D0, &D_8006A8C8, 1);
-	osCreateMesgQueue(&D_8006A8B0, &D_8006A8A8, 1);
-	osCreateMesgQueue(&D_8006A8F0, &D_8006A8E8, 1);
-	osCreateMesgQueue(&D_8006A908, D_8006A920, 8);
-	osCreateMesgQueue(&D_80067FD0, &D_80068034, 1);
+	osCreateMesgQueue(&frameStartMesgQueue, &frameStartMesgBuffer, 1);
+	osCreateMesgQueue(&displayListDoneMesgQueue, &displayListDoneMesgBuffer, 1);
+	osCreateMesgQueue(&controllerInitDoneMesgQueue, &controllerInitDoneMesgBuffer, 1);
+	osCreateMesgQueue(&gfxSchedulerMesgQueue, gfxSchedulerMesgBuffer, 8);
+	osCreateMesgQueue(&audioRomDmaMesgQueue, &audioRomDmaMesgBuffer, 1);
 	osCreateMesgQueue(&piManagerCommandQueue, piManagerCommandBuffer, 8);
 }
 
@@ -177,7 +179,7 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->list.t.yield_data_size = 0xC00;
 	task->next = NULL;
 	task->flags = 0x63;
-	task->msgQ = &D_8006A908;
+	task->msgQ = &gfxSchedulerMesgQueue;
 	task->msg = &task->unk68;
 	task->framebuffer = task->unk88;
 	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, 1);
@@ -189,11 +191,12 @@ void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2) {
 	OSIoMesg sp28;
 
 	osWritebackDCacheAll();
-	osPiStartDma(&sp28, 0, 0, arg0, arg1, arg2, &D_80067FD0);
-	osRecvMesg(&D_80067FD0, &D_80068038, OS_MESG_BLOCK);
+	osPiStartDma(&sp28, 0, 0, arg0, arg1, arg2, &audioRomDmaMesgQueue);
+	osRecvMesg(&audioRomDmaMesgQueue, &D_80068038, OS_MESG_BLOCK);
 }
 
-void func_8000F618_10218()
+// US func_8000F618_10218
+void InitTextAndViFeatures()
 {
 	InitTextRenderer();
 	osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
@@ -249,11 +252,11 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_8005BB48[0] = (s32)D_80267080;
 	D_8005BB48[1] = (s32)FrameBufferB;
 	D_80031B84_32784 = 0;
-	osScAddClient(&scheduler, &client, &D_8006A908);
+	osScAddClient(&scheduler, &client, &gfxSchedulerMesgQueue);
 
 	func_80012A74_13674();
 
-	osSendMesg(&D_8006A8D0, D_80068038, 1);
+	osSendMesg(&frameStartMesgQueue, D_80068038, 1);
 
 	D_80068328 = 0xCEC;
 	D_8005BB50 = 0xCEC;
@@ -300,7 +303,7 @@ void func_8000F6B0_102B0(void *arg0) {
 			osSyncPrintf("Load Level Stack Overflow\n");
 		}
 
-		osRecvMesg(&D_8006A908, (OSMesg *)&message, OS_MESG_BLOCK);
+		osRecvMesg(&gfxSchedulerMesgQueue, (OSMesg *)&message, OS_MESG_BLOCK);
 
 		switch (message->type) {
 		case OS_SC_RETRACE_MSG:
@@ -355,11 +358,11 @@ void func_8000F6B0_102B0(void *arg0) {
 						osViBlack(1);
 					}
 				}
-				osSendMesg(&D_8006A8D0, D_80068038, 1);
+				osSendMesg(&frameStartMesgQueue, D_80068038, 1);
 				if (D_8006809C == 2) {
 					D_8006809C--;
 				}
-				osRecvMesg(&D_8006A8B0, &D_80068038, OS_MESG_BLOCK);
+				osRecvMesg(&displayListDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 				cpuFramePrepTime = osGetCount() - frameStartCount;
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
 				func_8000F478_10078(&D_8006A940[taskIndex]);
@@ -396,22 +399,23 @@ void func_8000F6B0_102B0(void *arg0) {
 			osViSetYScale(1.0f);
 			osViBlack(1);
 			osDestroyThread(&D_80067DA8);
-			osDestroyThread(&D_80067898);
-			osDestroyThread(&D_800676E8);
+			osDestroyThread(&controllerThread);
+			osDestroyThread(&gameThread);
 			for (;;);
 			break;
 		}
 	}
 }
 
-void func_8000FE50_10A50(void *arg0) {
-	osRecvMesg(&D_8006A8D0, &D_80068038, OS_MESG_BLOCK);
+// US func_8000FE50_10A50
+void GameThreadMain(void *arg0) {
+	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
-	func_8000F618_10218();
+	InitTextAndViFeatures();
 	D_80052ACA = GAME_PHASE_FRONTEND;
 	func_800056A8_62A8();
 	func_800056A8_62A8();
-	osRecvMesg(&D_8006A8F0, &D_80068038, OS_MESG_BLOCK);
+	osRecvMesg(&controllerInitDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80001984_2584();
 	osSyncPrintf("level data %x\n", 0x28928);
 	loadFrontendData();

@@ -65,7 +65,7 @@ union {
 s32 flags;
 
 /* The initial probe uses scratch.unused before volume is assigned. */
-func_8010FAC8_11EA78(0xB, scratch.unused);
+QueueVehicleCollisionEvent(0xB, scratch.unused);
 /* The subsequent loop uses the pointer member. */
 scratch.volume = &D_8015FAD0[var_s6];
 ```

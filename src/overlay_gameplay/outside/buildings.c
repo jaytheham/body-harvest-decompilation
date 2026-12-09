@@ -366,8 +366,8 @@ void func_80116784_125734(void) {
 			i = 0xFF;
 			while (i--) {
 				building--;
-				distance = func_800047FC_53FC(entry->unk0 - (building->xCoord >> 8)) +
-					func_800047FC_53FC(entry->unk2 - (building->zCoord >> 8));
+				distance = SquareS16(entry->unk0 - (building->xCoord >> 8)) +
+					SquareS16(entry->unk2 - (building->zCoord >> 8));
 				if (distance < nearestDistance) {
 					nearestDistance = distance;
 					nearestIndex = i;
@@ -889,10 +889,10 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_800FAE84_109E34(vehicle);
 	vehicle->flags |= 0x8049;
 	func_801165FC_1255AC((u8)D_80052540, 0, &x, &y, &z, &yaw);
-	func_800FB44C_10A3FC(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
-	func_800FB468_10A418(vehicle, y);
-	func_800FB484_10A434(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
-	vehicle->unk6 = 0x4000 - yaw;
+	SetVehiclePositionX(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
+	SetVehiclePositionY(vehicle, y);
+	SetVehiclePositionZ(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
+	vehicle->facing = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);
 	D_8015EA2C = 0.95f;
@@ -912,8 +912,8 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_801176F4_1266A4((u8)D_80052540, 0, entry->vehicleIndex);
 	if (currentLevel == LEVEL_GREECE && entry - D_80148620_1575D0 == 3) {
 		D_80159262 = 1;
-		func_800FB44C_10A3FC(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
-		func_800FB484_10A434(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
+		SetVehiclePositionX(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
+		SetVehiclePositionZ(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
 	}
 	func_800EFEB4_FEE64(0, 3, 0);
 }
@@ -940,10 +940,10 @@ void func_80117F34_126EE4(void) {
 	}
 
 	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
-	D_80052B34->direction = D_80052B34->unk6 = -0x4000 - sp40;
-	func_800FB44C_10A3FC(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
-	func_800FB468_10A418(D_80052B34, (f32)sp44);
-	func_800FB484_10A434(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
+	D_80052B34->direction = D_80052B34->facing = -0x4000 - sp40;
+	SetVehiclePositionX(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
+	SetVehiclePositionY(D_80052B34, (f32)sp44);
+	SetVehiclePositionZ(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
 
 	if (D_80052544 == 0) {
 		sp38 = func_801176B0_126660();
@@ -974,7 +974,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 	BuildingInstance *building;
 
 	doorData = D_8015FAD0[arg1].unk1E;
-	if (arg0->unk1A != 0) {
+	if (arg0->typeIndex != 0) {
 		return;
 	}
 
@@ -1721,15 +1721,15 @@ void func_8011A2A0_129250(void) {
 					vehicleInstances[vehicleId].typeIndex = 0x12;
 					func_800FAE84_109E34(&vehicleInstances[vehicleId]);
 					if (firingIndex == 0) {
-						func_800FB44C_10A3FC(&vehicleInstances[vehicleId], building->xCoord + 0x11B);
+						SetVehiclePositionX(&vehicleInstances[vehicleId], building->xCoord + 0x11B);
 					} else {
-						func_800FB44C_10A3FC(&vehicleInstances[vehicleId], building->xCoord - 0x11F);
+						SetVehiclePositionX(&vehicleInstances[vehicleId], building->xCoord - 0x11F);
 					}
-					func_800FB468_10A418(&vehicleInstances[vehicleId], building->yCoord + 0x1A8);
-					func_800FB484_10A434(&vehicleInstances[vehicleId], building->zCoord - 0x1D3);
+					SetVehiclePositionY(&vehicleInstances[vehicleId], building->yCoord + 0x1A8);
+					SetVehiclePositionZ(&vehicleInstances[vehicleId], building->zCoord - 0x1D3);
 					oldTimer = (s8)D_80140A90_14FA40[timerIndex - 115];
 					vehicleInstances[vehicleId].direction = -0x4000;
-					vehicleInstances[vehicleId].unk6 = vehicleInstances[vehicleId].direction;
+					vehicleInstances[vehicleId].facing = vehicleInstances[vehicleId].direction;
 					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].flags |= 0x8000;
 					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
@@ -1755,7 +1755,7 @@ void func_8011A2A0_129250(void) {
 							} else {
 								D_80158E78 = &vehicleInstances[127];
 							}
-							func_80129354_138304((EntityInstance *)&vehicleInstances[vehicleId], 0, targetX, func_800F9FAC_108F5C(targetX, targetZ), targetZ);
+							func_80129354_138304((EntityInstance *)&vehicleInstances[vehicleId], 0, targetX, GetSurfaceHeightAboveWater(targetX, targetZ), targetZ);
 						}
 					}
 				}
@@ -1853,7 +1853,7 @@ void func_8011A604_1295B4(void) {
 				z = inst->zCoord;
 				xPos = x;
 				zPos = z;
-				yTerrain = func_800B84D0_C7480(xPos, zPos) >> 8;
+				yTerrain = GetTerrainHeightFixed(xPos, zPos) >> 8;
 				if (type->unk12 < type->unk10) {
 					maxSize = type->unk10;
 				} else {
@@ -1890,7 +1890,7 @@ void func_8011A604_1295B4(void) {
 						D_80048174++;
 					}
 					D_80048176++;
-					AddToHumanKilledCount(inst->unk7); // add "humans inside this building"
+					AddToHumanKilledCount(inst->humansInside); // add "humans inside this building"
 				}
 
 				for (compactIndex = i;
@@ -1900,14 +1900,14 @@ void func_8011A604_1295B4(void) {
 				}
 
 				if (inst->unk11 != -1) {
-					D_80146688_155638[currentLevel - 1][inst->unk11].unk0A -= inst->unk7;
+					D_80146688_155638[currentLevel - 1][inst->unk11].unk0A -= inst->humansInside;
 				}
 
 				flags = inst->statusFlags;
-				inst->unk7 = 0;
+				inst->humansInside = 0;
 				inst->unk8 = (((flags & ~1) ^ flags) << 12) ^ inst->unk8;
 				i--;
-				inst->yCoord = (s16) (func_800B84D0_C7480(inst->xCoord, inst->zCoord) >> 8);
+				inst->yCoord = (s16) (GetTerrainHeightFixed(inst->xCoord, inst->zCoord) >> 8);
 
 				if (currentLevel == LEVEL_AMERICA) {
 					if (type->model == D_B00D230) {
@@ -1948,7 +1948,7 @@ void func_8011A604_1295B4(void) {
 						inst->unk8 = (((flags | 0x210) ^ flags) << 12) ^ inst->unk8;
 						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
 							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
-							func_800D249C_E144C(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
+							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
 												 inst->zCoord, 0xC8, 0x55, 0x55, (s32) entryId, 0);
 						}
 					}
@@ -1989,7 +1989,7 @@ void func_8011A604_1295B4(void) {
 		}
 
 		// spawn humans from building
-		if (((inst->statusFlags) & 0x20) && (inst->unk7 != 0) && (((u32) D_80052A8C % 12U) == 0)) {
+		if (((inst->statusFlags) & 0x20) && (inst->humansInside != 0) && (((u32) D_80052A8C % 12U) == 0)) {
 			func_800AD3BC_BC36C(entryId);
 		}
 
@@ -2064,9 +2064,9 @@ s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 		RemoveAlien(arg1);
 		return 0;
 	}
-	if (buildingInstances[arg0].unk7 < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
+	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
 		RemoveAlien(arg1);
-		buildingInstances[arg0].unk7++;
+		buildingInstances[arg0].humansInside++;
 		if (buildingInstances[arg0].unk11 == -1) {
 			D_8015EA18++;
 		} else {
@@ -2195,7 +2195,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 	radius = sqrtf(radius);
 	x = building->xCoord;
 	z = building->zCoord;
-	y = (func_800B84D0_C7480(x, z) >> 8) + 0x32;
+	y = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
 	if ((s8)building->unk10 >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
 		building->unkC = 0xA;
 		if (func_80117464_126414(arg0)) {
@@ -2285,7 +2285,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 		return;
 	}
 	// fire/smoke effect on top of building?
-	func_800D249C_E144C(
+	CreateBuildingFireAndSmokeRingEffect(
 		inst->xCoord,
 		inst->yCoord + type->unk14 * 0.4,
 		inst->zCoord,
@@ -2452,7 +2452,7 @@ s32 func_8011C42C_12B3DC(s8 *arg0) {
 	if (temp_v0 != -1) {
 		do {
 			var_s0 += 1;
-			var_s2 += buildingInstances[var_s1].unk7;
+			var_s2 += buildingInstances[var_s1].humansInside;
 			temp_v0_2 = func_8011C25C_12B20C(arg0, var_s0);
 			var_s1 = temp_v0_2;
 		} while (temp_v0_2 != -1);
@@ -2467,7 +2467,7 @@ s32 func_8011C4D4_12B484(void) {
 	count = 0;
 	for (i = 0; i < 0xFF; i++) {
 		if (buildingInstances[i].unk11 == -1) {
-			count += buildingInstances[i].unk7;
+			count += buildingInstances[i].humansInside;
 		}
 	}
 	return count;
@@ -3022,7 +3022,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	s32 cellY;
 	BuildingType *type;
 
-	cellY = func_800B84D0_C7480(arg0, arg1) >> 8;
+	cellY = GetTerrainHeightFixed(arg0, arg1) >> 8;
 	inst = &buildingInstances[arg3];
 	if (inst->buildingType == 0x1F) {
 		buildingType = D_8015EA28;
@@ -3184,7 +3184,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		return arg3;
 	}
 
-	*arg2 = (s16)(func_800B84D0_C7480(arg0, arg1) >> 8);
+	*arg2 = (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8);
 	return -1;
 }
 
@@ -3193,7 +3193,7 @@ s32 func_8011E6FC_12D6AC(s16 arg0, s16 arg1, s16 *arg2) {
 
 	temp_v0 = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if (temp_v0 == -1) {
-		*arg2 = (s16)(func_800B84D0_C7480(arg0, arg1) >> 8);
+		*arg2 = (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8);
 		return -1;
 	}
 
@@ -3419,7 +3419,7 @@ void func_8011F094_12E044(BuildingInstance *arg0) {
 			func_8011EFBC_12DF6C);
 		break;
 	case 1:
-		func_800C3BD8_D2B88(
+		StartFireEffect(
 			(s16)(arg0->xCoord + D_80159DC8),
 			(s16)(arg0->yCoord + D_80159DCA),
 			(s16)(arg0->zCoord + D_80159DCC),
