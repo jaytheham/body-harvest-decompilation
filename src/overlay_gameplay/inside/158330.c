@@ -6337,7 +6337,7 @@ void func_80071304_1593C4(void)
 		D_800E6618 = D_800E6618 + D_800E661C;
 		if (D_800E6618 >= 0xDD)
 		{
-			func_800153D8_15FD8(0x17D);
+			PlaySound2D(0x17D);
 			D_800E6618 = 0xDC;
 
 			D_800E661C = -D_800E661C;
@@ -6668,7 +6668,7 @@ void func_80071F08_159FC8(void) {
 			interiorStateFlags = 0x40;
 			musicId = currentRoomConfig->musicId;
 			if (musicId != -1) {
-				func_800153D8_15FD8(musicId);
+				PlaySound2D(musicId);
 			}
 			D_800E65DC = -(currentRoomConfig->unk20 * currentRoomConfig->unk10);
 			D_800A0964_188A24 = 1;
@@ -6819,7 +6819,7 @@ void func_8007279C_15A85C(void)
 			interiorStateFlags = 1;
 			if (currentRoomConfig->musicId != (-1))
 			{
-				func_800153D8_15FD8(currentRoomConfig->unk36);
+				PlaySound2D(currentRoomConfig->unk36);
 			}
 			D_800E65E0 = 0.0f;
 			osSyncPrintf("Enter Finished\n", &D_800E65E0);
@@ -6840,7 +6840,7 @@ void func_8007279C_15A85C(void)
 		}
 		if (D_800E65E0 == 0.0f)
 		{
-			func_800153D8_15FD8(currentRoomConfig->unk32);
+			PlaySound2D(currentRoomConfig->unk32);
 		}
 		D_800E65DC += currentRoomConfig->unk24;
 		D_800E65E0 += 1.0f;
@@ -8993,7 +8993,7 @@ void func_80077B94_15FC54(void) {
 							}
 						}
 					} else if (room->visitFlags & 2) {
-						func_800153D8_15FD8(objectEntry->unk14);
+						PlaySound2D(objectEntry->unk14);
 						GiveObjectContents(typeId, objectIndex);
 					}
 				} else {
@@ -9017,7 +9017,7 @@ void func_800784B8_160578(void) {
 		interiorId = buildingInteriorToLoadId;
 		if ((interiorId == 0x7E) || (interiorId == 0x81) || (interiorId == 0x89)) {
 			if (!(D_800E65AC % 4)) {
-				func_800153D8_15FD8(0xB3);
+				PlaySound2D(0xB3);
 			}
 		}
 	}
@@ -10123,7 +10123,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 
 	if (arg0 != 0) {
 		if (changed != 0) {
-			func_800153D8_15FD8(0xC5);
+			PlaySound2D(0xC5);
 		} else {
 			func_800137E0();
 		}

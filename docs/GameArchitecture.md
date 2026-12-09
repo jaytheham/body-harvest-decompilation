@@ -9,7 +9,7 @@
    [BootGame](src/core/FD80.c).
 2. `BootGame` clears the remaining working-memory region, calls
    `osInitialize`, then creates and starts thread 1 at
-   [func_8000EFB8_FBB8](src/core/FD80.c), initially at priority 10.
+   [InitVideoAndStartThreads](src/core/FD80.c), initially at priority 10.
 3. Thread 1 clears the framebuffer, creates the libultra VI manager, selects a
    TV-system-dependent video mode, and sets the initial framebuffer. It creates
    three application threads, initializes their message queues through
@@ -26,10 +26,10 @@ Higher numeric priorities take precedence. These are CPU threads, not RCP tasks.
 
 | Thread | Priority | Entry / role |
 |---|---:|---|
-| 1 | 10, then 0 | Boot setup, then the idle loop in [func_8000EFB8_FBB8](src/core/FD80.c). |
+| 1 | 10, then 0 | Boot setup, then the idle loop in [InitVideoAndStartThreads](src/core/FD80.c). |
 | 6 | 8 | Application frame coordinator, [func_8000F6B0_102B0](src/core/FD80.c). Receives retrace, graphics-completion, and pre-reset messages. |
 | 7 | 5 | Controller/EEPROM service, [func_80002EF8_3AF8](src/core/1050.c). Repeatedly reads controllers and services save-data requests. |
-| 3 | 4 | Frontend/gameplay execution, starting at [func_8000FE50_10A50](src/core/10A20.c). Runs the active overlay's loops. |
+| 3 | 4 | Frontend/gameplay execution, starting at [GameThreadMain](src/core/10A20.c). Runs the active overlay's loops. |
 | 10 | 15 | Controller accessory/rumble service, [func_80000ED4_1AD4](src/core/1050.c), created during thread 7's initialization. Waits for commands. |
 | 4 | 12 | Libultra RCP scheduler, created by [osCreateScheduler](src/libultra/sched.c). Handles VI, SP, and DP events and schedules audio/graphics tasks. |
 | 5 | 10 | Audio service, [func_80000730_1330](src/core/1050.c). Receives scheduler retraces and generates/submits audio work. |

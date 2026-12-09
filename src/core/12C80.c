@@ -1142,7 +1142,8 @@ void func_800137F0_143F0(s32 arg0) {
 	}
 }
 
-void func_80013810_14410(s8 arg0) {
+// US func_80013810_14410
+void OnPauseSelectionChanged(s8 arg0) {
 }
 
 /* Advance audio fades and timers, then process queued sounds. */
@@ -1420,7 +1421,7 @@ void func_80014180_14D80(s8 arg0)
 {
 	if (D_8006AB88) {
 		arg0 /= 3.0f;
-		func_800153D8_15FD8(D_80033A88_34688[currentLevel - 1][arg0]);
+		PlaySound2D(D_80033A88_34688[currentLevel - 1][arg0]);
 	}
 }
 
@@ -1787,7 +1788,8 @@ void func_80015388_15F88(s16 arg0) {
 }
 
 // Play sound effect
-void func_800153D8_15FD8(s16 arg0)
+// US func_800153D8_15FD8
+void PlaySound2D(s16 arg0)
 {
 	SoundNode sp60;
 	s32 pad1;
@@ -1815,7 +1817,7 @@ void func_800153D8_15FD8(s16 arg0)
 
 void func_80015674_16274(s16 arg0) {
 	if ((D_8006AB88 != 0) && (arg0 != -1) && (arg0 < 0x74)) {
-		func_800153D8_15FD8(D_80033B28_34728[arg0 - 90]);
+		PlaySound2D(D_80033B28_34728[arg0 - 90]);
 	}
 }
 

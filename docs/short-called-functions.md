@@ -39,7 +39,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`isButtonNewlyPressed`](../src/core/1050.c#L1370) | 3 | `0x004184` | `0x004184` | `UpdateDialogue` |
 | [`setRandomSeed`](../src/core/1050.c#L1455) | 1 | `0x0044D4` | `0x0044D4` | `doOutsideGameplayLoop` |
 | [`func_800038E0_44E0`](../src/core/1050.c#L1460) | 4 | `0x0044E0` | `0x0044E0` | `func_80013B48_14748` |
-| [`func_800047D0_53D0`](../src/core/53D0.c#L6) | 0 | `0x0053D0` | `0x0053D0` | `func_8000EFB8_FBB8` |
+| [`func_800047D0_53D0`](../src/core/53D0.c#L6) | 0 | `0x0053D0` | `0x0053D0` | `InitVideoAndStartThreads` |
 | [`func_800047FC_53FC`](../src/core/53F0.c#L44) | 1 | `0x0053FC` | `0x0053FC` | `func_800A3490_B2440` |
 | [`func_800048B8_54B8`](../src/core/53F0.c#L74) | 3 | `0x0054B8` | `0x0054B8` | `func_80070440_7F3F0` |
 | [`func_800048E8_54E8`](../src/core/53F0.c#L82) | 3 | `0x0054E8` | `0x0054E8` | `func_80070440_7F3F0` |
@@ -73,11 +73,11 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_8000C764_D364`](../src/core/AD60.c#L831) | 1 | `0x00D364` | `0x00D394` | `func_8007C8BC_16497C` |
 | [`setProjectionDimensions`](../src/core/E830.c#L188) | 2 | `0x00F0B0` | `0x00F0E0` | `func_80009F18_AB18` |
 | [`sourceTaggedPrintF`](../src/core/FD80.c#L42) | 0 | `0x00FB00` | `0x00FB30` | `debug_printModelSegmentEnd` |
-| [`func_8000EF98_FB98`](../src/core/FD80.c#L55) | 2 | `0x00FB98` | `0x00FBC8` | `func_8000EFB8_FBB8` |
+| [`AdjustPalViMode`](../src/core/FD80.c#L55) | 2 | `0x00FB98` | `0x00FBC8` | `InitVideoAndStartThreads` |
 | [`StartLoadingThread`](../src/core/FD80.c#L100) | 4 | `0x00FD90` | `0x00FDC0` | `LoadAndPlayLevels` |
 | [`StopLoadingThread`](../src/core/FD80.c#L107) | 2 | `0x00FDE8` | `0x00FE18` | `destroyThreadIfMessageInQueue` |
 | [`ReadAudioRomData`](../src/core/FD80.c#L174) | 4 | `0x0101A8` | `0x0101D8` | `func_800129FC_135FC` |
-| [`func_8000F618_10218`](../src/core/FD80.c#L182) | 3 | `0x010218` | `0x010248` | `func_8000FE50_10A50` |
+| [`InitTextAndViFeatures`](../src/core/FD80.c#L182) | 3 | `0x010218` | `0x010248` | `GameThreadMain` |
 | [`setVideoInterfaceXSize`](../src/core/FD80.c#L189) | 3 | `0x010248` | `0x010278` | `setFullResolution` |
 | [`setVideoInterfaceYSize`](../src/core/FD80.c#L195) | 3 | `0x01027C` | `0x0102AC` | `setFullResolution` |
 | [`func_8000FEF0_10AF0`](../src/core/FD80.c#L408) | 3 | `0x010AF0` | `0x010B20` | `func_8000FF40_10B40` |
@@ -124,7 +124,7 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`func_800137E0`](../src/core/12C80.c#L1162) | 0 | `0x0143E0` | `0x014410` | `func_80078D68_160E28` |
 | [`n_alSynFreeFX`](../src/core/12C80.c#L1165) | 0 | `0x0143E8` | `0x014418` | `DrawVtxBufferWater` |
 | [`func_800137F0_143F0`](../src/core/12C80.c#L1168) | 2 | `0x0143F0` | `0x014420` | `func_800EC484_FB434` |
-| [`func_80013810_14410`](../src/core/12C80.c#L1174) | 0 | `0x014410` | `0x014440` | `func_8008CF2C_174FEC` |
+| [`OnPauseSelectionChanged`](../src/core/12C80.c#L1174) | 0 | `0x014410` | `0x014440` | `func_8008CF2C_174FEC` |
 | [`func_80013E44_14A44`](../src/core/12C80.c#L1342) | 2 | `0x014A44` | `0x014A74` | `func_80013FC4_14BC4` |
 | [`func_80014180_14D80`](../src/core/12C80.c#L1441) | 3 | `0x014D80` | `0x014DB0` | `func_8010B804_11A7B4` |
 | [`func_80015380_15F80`](../src/core/12C80.c#L1854) | 0 | `0x015F80` | `0x015FB0` | `PlayDialogue` |

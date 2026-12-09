@@ -52,16 +52,18 @@ void BootGame(s32 arg0) {
 	osInitialize();
 	idleThread.next = NULL;
 	idleThread.queue = NULL;
-	osCreateThread(&idleThread, 1, func_8000EFB8_FBB8, NULL, &D_8005C760, 0xA);
+	osCreateThread(&idleThread, 1, InitVideoAndStartThreads, NULL, &D_8005C760, 0xA);
 	osStartThread(&idleThread);
 }
 
-void func_8000EF98_FB98(void) {
+// US func_8000EF98_FB98
+void AdjustPalViMode(void) {
 	osViModeTable[16].fldRegs[0].vStart = 0x330251;
 	osViModeTable[16].fldRegs[0].yScale = 0x36D;
 }
 
-void func_8000EFB8_FBB8(void *arg0) {
+// US func_8000EFB8_FBB8
+void InitVideoAndStartThreads(void *arg0) {
 	s16 *ptr;
 
 	for (ptr = D_80267080;;) {
@@ -76,7 +78,7 @@ void func_8000EFB8_FBB8(void *arg0) {
 	}
 	osCreateViManager(OS_PRIORITY_VIMGR);
 	if (osTvType == 0) {
-		func_8000EF98_FB98();
+		AdjustPalViMode();
 		osViSetMode(&osViModeTable[16]);
 	} else if (osTvType == 2) {
 		osViSetMode(&osViModeTable[30]);
@@ -89,7 +91,7 @@ void func_8000EFB8_FBB8(void *arg0) {
 	osCreateThread(&graphicsThread, 6, func_8000F6B0_102B0, arg0, &D_8005CF68, 8);
 	gameThread.next = NULL;
 	gameThread.queue = NULL;
-	osCreateThread(&gameThread, 3, func_8000FE50_10A50, arg0, &D_80064F70, 4);
+	osCreateThread(&gameThread, 3, GameThreadMain, arg0, &D_80064F70, 4);
 	controllerThread.next = NULL;
 	controllerThread.queue = NULL;
 	osCreateThread(&controllerThread, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
@@ -193,7 +195,8 @@ void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2) {
 	osRecvMesg(&audioRomDmaMesgQueue, &D_80068038, OS_MESG_BLOCK);
 }
 
-void func_8000F618_10218()
+// US func_8000F618_10218
+void InitTextAndViFeatures()
 {
 	InitTextRenderer();
 	osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
@@ -404,10 +407,11 @@ void func_8000F6B0_102B0(void *arg0) {
 	}
 }
 
-void func_8000FE50_10A50(void *arg0) {
+// US func_8000FE50_10A50
+void GameThreadMain(void *arg0) {
 	osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
-	func_8000F618_10218();
+	InitTextAndViFeatures();
 	D_80052ACA = GAME_PHASE_FRONTEND;
 	func_800056A8_62A8();
 	func_800056A8_62A8();

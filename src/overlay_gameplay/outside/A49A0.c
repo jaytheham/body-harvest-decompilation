@@ -1166,7 +1166,7 @@ void func_8009811C_A70CC(void)
           selectedZone = NULL;
           mapLock.state = 1;
           D_8014ED2E = 0;
-          func_800153D8_15FD8(0x3C);
+          PlaySound2D(0x3C);
           if ((D_8014ED30 == 5) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5].unk8 == 0))
           {
             D_8014ED30 = -1;
@@ -1305,7 +1305,7 @@ void func_8009811C_A70CC(void)
           {
             D_8014ED2C[0] = 0;
           }
-          func_800153D8_15FD8(0xC3);
+          PlaySound2D(0xC3);
           interpolatedCamera.distance = activeCamera->distance;
           temp_a1 = D_8014ED2C[0];
           interpolatedCamera.yaw = activeCamera->yaw;
@@ -1365,7 +1365,7 @@ void func_8009811C_A70CC(void)
         D_8014ED08 = ((s16) ((s32) (-activeCamera->targetY))) * 128;
         mapFlags |= 0x20;
       }
-      func_800153D8_15FD8(0x14F);
+      PlaySound2D(0x14F);
     }
     BeginDisplayList();
     if (framesRemaining < 0x32)
@@ -1596,7 +1596,7 @@ void func_8009811C_A70CC(void)
           }
           if (D_8014ED18 == 0.5)
           {
-            func_800153D8_15FD8(0x91);
+            PlaySound2D(0x91);
           }
           switch (selectedZone->unk3)
           {
@@ -2028,7 +2028,7 @@ void func_8009811C_A70CC(void)
       {
         func_80018D58_19958();
       }
-      D_8014ED56 = 0;
+      pauseMenuAlpha = 0;
       break;
     }
   }

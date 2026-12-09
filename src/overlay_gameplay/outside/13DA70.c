@@ -289,7 +289,7 @@ s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5,
 							}
 
 							if (((arg7 & 4) != 0) && (arg5 != 0) && (alpha == 0x5A) && ((arg7 & 4) != 0) && ((arg7 & 0x10) != 0) && (band == 6)) {
-								func_800153D8_15FD8(0xCD);
+								PlaySound2D(0xCD);
 							}
 
 							if (alpha != ((arg7 & 4) ? 0 : 100)) {
@@ -806,7 +806,7 @@ void DrawEndOfLevelPeopleBonus(void)
 		} else {
 			player->unk30 = stageScore;
 		}
-		func_800153D8_15FD8(0xCD);
+		PlaySound2D(0xCD);
 		D_8016006C = 0;
 	}
 
@@ -1119,7 +1119,7 @@ s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 
 			{
 				if (D_80140CE0_14FC90 == 0x46)
 				{
-					func_800153D8_15FD8(0x185);
+					PlaySound2D(0x185);
 				}
 
 				gDPPipeSync(displayListCursor++);
@@ -1169,7 +1169,7 @@ s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 
 	{
 		if (((D_80140CE0_14FC90 - 0x5F) % (s32)six) == 0)
 		{
-			func_800153D8_15FD8((s16)((((D_80140CE0_14FC90 - 0x5F) % 12) / (s32)six) + 0xAC));
+			PlaySound2D((s16)((((D_80140CE0_14FC90 - 0x5F) % 12) / (s32)six) + 0xAC));
 		}
 	}
 

@@ -339,7 +339,8 @@ void func_8001A500_1B100(s32 arg0)
 	D_8006C6D4 = -1;
 }
 
-void func_8001A54C_1B14C(u8 *arg0) {
+// US func_8001A54C_1B14C
+void SetPauseMenuLabel(u8 *arg0) {
 	u8 *dst;
 	u8 c;
 

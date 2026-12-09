@@ -1429,7 +1429,7 @@ void func_802D6670_31A7C0(void) {
 		func_800FD510_10C4C0(0, 0x72);
 		func_800FDC30_10CBE0(0);
 		D_801493E0 = 1;
-		func_800153D8_15FD8(0xD7);
+		PlaySound2D(0xD7);
 	}
 
 	if (cometFadeStep == 0xA) {
