@@ -75,3 +75,7 @@ Commits that only changed `docs/outside-frame-time.md` have no document here: `9
 ## Measurement
 
 `measurement/` has the demo script, the stats script, a run wrapper and a small patch to `ares-hailtododongo`'s headless `ares-test` runner. The patch adds `ares.read8/16/32` (reads through the emulated data cache) and an `ARES_AL_SERIAL` switch for single-threaded Angrylion, which ran about 6× faster than the threaded default in a 4-core VM. Runs are deterministic: the same ROM gives identical samples. The demo itself isn't bit-identical between builds, because QoL's variable frame cap changes how many video fields each frame spans, and actor animation drifts later in the demo. See each document's Method section.
+
+## Follow-up: Kaze's findings
+
+[kaze-findings/](kaze-findings/README.md) applies the build, layout, maths and frame-pacing advice from Kaze Emanuar's N64 optimisation findings to outdoor gameplay, using the same demo measurement. Two build-flag changes and a switch from double to single precision in game code were kept (normal-gameplay CPU mean -2.4 ms in total, about 0.7 ms of it attributable to changed code, the rest instruction-cache layout). Link-order grouping and a polynomial sine were rejected, and the RDP findings can't be measured in ares.
