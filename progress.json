@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-11T18:53:02Z",
-  "commit": "b276c08ba",
-  "commit_timestamp": "2026-12-12T07:49:08+13:00",
+  "generated": "2026-12-11T19:01:18Z",
+  "commit": "6c39da95a",
+  "commit_timestamp": "2026-12-12T07:59:38+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -2141,7 +2141,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/inside/1648A0.c",
@@ -2201,7 +2201,7 @@
       "asm_stubs": 0,
       "total": 31,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/108BF0.c",
@@ -2301,7 +2301,7 @@
       "asm_stubs": 0,
       "total": 174,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "LunarLaurus"
     },
     {
       "path": "overlay_gameplay/outside/9BFF0.c",
@@ -3057,15 +3057,15 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 96,
-      "matched": 2280,
+      "files": 93,
+      "matched": 1980,
       "non_matching": 0,
       "asm_stubs": 0
     },
     {
       "name": "LunarLaurus",
-      "files": 53,
-      "matched": 328,
+      "files": 56,
+      "matched": 628,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3402,7 +3402,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "009bf19",
+      "commit": "6c39da9",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058
