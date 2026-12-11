@@ -35,6 +35,7 @@ progress*.csv
 *.ply
 ctx.c
 ctx.c.m2c
+*.eeprom
 
 # generated
 reference_index.json

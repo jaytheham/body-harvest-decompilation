@@ -1399,8 +1399,7 @@ void func_802D657C_31A6CC(void) {
 
 // mission/event table offset 19 - final boss fight setup
 void func_802D659C_31A6EC(void) {
-	func_800FB430_10A3E0(D_80052B34, 0.0f); // freeze active player vehicle.. but what if player wasnt in alpha 1? hmm
-	SetVehicleForwardSpeed(D_80052B34, 0.0f);
+	SetVehicleForwardSpeed(D_80052B34, 0.0f); // freeze active player vehicle.. but what if player wasnt in alpha 1? hmm
 	D_80052B34->incrementX = 0.0f;
 	D_80052B34->incrementY = 0.0f;
 	D_80052B34->incrementZ = 0.0f;
