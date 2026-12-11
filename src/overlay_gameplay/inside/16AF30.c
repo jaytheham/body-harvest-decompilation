@@ -823,7 +823,7 @@ void func_800852B8_16D378(u8 arg0) {
 
 // AI - Create a simple effect instance with position and color data
 // US func_8008568C_16D74C (src: GUESS, high)
-void CreateInsideSpurtImpact(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+void CreateInsideWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 temp_arg0;
 	s16 effect;
 	Unk84EECEffect *entry;
@@ -1239,7 +1239,7 @@ void func_8008688C_16E94C(void) {
 
 // AI - Update effect slot type 6: manage shrinking/lifetime
 // US func_80086A34_16EAF4 (src: GUESS, high)
-void UpdateInsideSpurtImpacts(void) {
+void UpdateInsideWaterSplashEffects(void) {
 	s16 effect;
 	s16 nextEffect;
 
@@ -1309,7 +1309,7 @@ void UpdateInsideSpurtEffect(u8 arg0) {
 			}
 
 			if (entryTail->unk2 < 2) {
-				CreateInsideSpurtImpact(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
+				CreateInsideWaterSplashEffect(entryTail->unk0, entryTail->unk4, entry->unk2, headTail->unk6, headTail->unk7, headTail->unk8, entryTail->unk9);
 
 				if ((slot->numUints < 4) && (((Unk84EECEffectBytes *)emitterHeader[0])->unkD == 0)) {
 					FreeAllInsideEffectUnits(slotIdx);
@@ -1343,7 +1343,8 @@ void UpdateInsideSpurtEffect(u8 arg0) {
 }
 
 // Update each of the fifteen effect slots.
-void func_80086D88_16EE48(void) {
+// US func_80086D88_16EE48 (src: GUESS, high)
+void UpdateInsideEffects(void) {
 	s32 i;
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
@@ -1367,7 +1368,7 @@ void func_80086D88_16EE48(void) {
 				func_8008688C_16E94C();
 				break;
 			case 6:
-				UpdateInsideSpurtImpacts();
+				UpdateInsideWaterSplashEffects();
 				break;
 			case 7:
 				UpdateInsideSpurtEffect(i);
@@ -1796,7 +1797,7 @@ void func_80088654_170714(void) {
 
 // AI - Render slot type 6 effects: shrinking sprites
 // US func_80088B9C_170C5C (src: GUESS, high)
-void DrawInsideSpurtImpacts(void) {
+void DrawInsideWaterSplashEffects(void) {
 	s16 effect;
 
 	D_800FB6E5 = 0x20;
@@ -2009,7 +2010,8 @@ u8 CreateInsideJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s
 }
 
 // AI - Handle cleanup for slot type 8 effects
-void func_80089794_171854(u8 arg0) {
+// US func_80089794_171854 (src: GUESS, high)
+void StopInsideJetStreamEffect(u8 arg0) {
 	if ((arg0 < 0xF) && (D_800FB6F8[arg0].type == 8)) {
 		if ((s32)D_800FB6F8[arg0].numUints < 2) {
 			FreeAllInsideEffectUnits(arg0);
@@ -2251,7 +2253,8 @@ void func_8008A1D8_172298(void) {
 }
 
 // AI - Initialize/clear the UnkFC8E8Entry sprite table
-void func_8008A59C_17265C(void) {
+// US func_8008A59C_17265C (src: GUESS, high)
+void ClearInsideGenericFlatEffects(void) {
 	u8 i;
 
 	for (i = 0; i < 0x14; i++) {
@@ -2262,7 +2265,8 @@ void func_8008A59C_17265C(void) {
 }
 
 // AI - Update UnkFC8E8Entry animated sprite entries (advance animation frames)
-void func_8008A5E4_1726A4(void) {
+// US func_8008A5E4_1726A4 (src: GUESS, high)
+void UpdateInsideGenericFlatEffects(void) {
 	u8 activeCount;
 	u8 i;
 	UnkFC8E8Entry *entry;
@@ -2284,7 +2288,7 @@ void func_8008A5E4_1726A4(void) {
 						if (!entry->unk12){}
 						entry->unk2 += entry->unk11;
 					} else {
-						func_8008B058_173118(i);
+						FreeInsideGenericFlatEffect(i);
 					}
 				} else {
 					entry->unkF--;
@@ -2298,7 +2302,8 @@ void func_8008A5E4_1726A4(void) {
 }
 
 // AI - Render animated sprite entries from UnkFC8E8Entry table
-void func_8008A704_1727C4(void) {
+// US func_8008A704_1727C4 (src: GUESS, high)
+void DrawInsideGenericFlatEffects(void) {
 	u8 count;
 	s32 i;
 
@@ -2348,7 +2353,8 @@ void func_8008A704_1727C4(void) {
 }
 
 // AI - Free a sprite entry in the UnkFC8E8Entry table
-void func_8008B058_173118(u8 arg0) {
+// US func_8008B058_173118 (src: GUESS, high)
+void FreeInsideGenericFlatEffect(u8 arg0) {
 	D_800FC8E8[arg0].unkA = 0;
 	if (arg0 < D_800FCA79) {
 		D_800FCA79 = arg0;
@@ -2357,11 +2363,12 @@ void func_8008B058_173118(u8 arg0) {
 }
 
 // AI - Initialize the entire effect system (clear all slots and effects)
-void func_8008B0AC_17316C(void) {
+// US func_8008B0AC_17316C (src: GUESS, high)
+void InitInsideSpecialEffects(void) {
 	s32 i;
 	s32 j;
 
-	func_8008A59C_17265C();
+	ClearInsideGenericFlatEffects();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 		*(((u8 *) &D_800FB6F8) + (i * 0xC)) = 0xFA;
@@ -2399,7 +2406,8 @@ void func_8008B0AC_17316C(void) {
 }
 
 // AI - Main render dispatcher: set up RDP state and render all active slots
-void func_8008B1A8_173268(void) {
+// US func_8008B1A8_173268 (src: GUESS, high)
+void DrawInsideEffects(void) {
 	s32 i;
 
 	gSPMatrix(displayListCursor++, ((u32)&D_80031160 & 0x1FFFFFFF), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
@@ -2416,8 +2424,8 @@ void func_8008B1A8_173268(void) {
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPPipeSync(displayListCursor++);
 
-	DrawInsideSpurtImpacts();
-	func_8008A704_1727C4();
+	DrawInsideWaterSplashEffects();
+	DrawInsideGenericFlatEffects();
 
 	for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 		if (D_800FB6F8[i].type != 0xFA) {
@@ -2464,8 +2472,8 @@ void func_8008B474_173534(void) {
 	D_800FB6F0.x = (s16) D_800E6A78.realXPosition - D_800FB6E8.x;
 	D_800FB6F0.y = (s16) D_800E6A78.realYPosition - D_800FB6E8.y;
 	D_800FB6F0.z = (s16) D_800E6A78.realZPosition - D_800FB6E8.z;
-	func_80086D88_16EE48();
-	func_8008A5E4_1726A4();
+	UpdateInsideEffects();
+	UpdateInsideGenericFlatEffects();
 	D_800FB6E8.x = (s16) (s32) D_800E6A78.realXPosition;
 	D_800FB6E8.y = (s16) (s32) D_800E6A78.realYPosition;
 	D_800FB6E8.z = (s16) (s32) D_800E6A78.realZPosition;

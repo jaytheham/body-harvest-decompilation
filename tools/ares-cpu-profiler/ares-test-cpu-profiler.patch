@@ -1,0 +1,214 @@
+diff --git a/ares/n64/angrylion/angrylion.cpp b/ares/n64/angrylion/angrylion.cpp
+index 9313e64ab..7aeb10bd0 100644
+--- a/ares/n64/angrylion/angrylion.cpp
++++ b/ares/n64/angrylion/angrylion.cpp
+@@ -94,8 +94,8 @@ Angrylion::Implementation::Implementation(u8* rdram, u32 rdramSize, u8* dmem) {
+   //multithreaded rendering: workers partition the framebuffer by scanline, so this is
+   //the same configuration real angrylion frontends ship. num_workers = 0 auto-selects
+   //based on core count. n64video_process_list still blocks until the frame is rendered.
+-  config.parallel    = true;
+-  config.num_workers = 0;
++  config.parallel    = !getenv("ARES_AL_SERIAL");
++  config.num_workers = getenv("ARES_AL_WORKERS") ? atoi(getenv("ARES_AL_WORKERS")) : 0;
+   config.busyloop    = false;
+   config.dp.compat   = DP_COMPAT_HIGH;
+ 
+diff --git a/test-runner/js-host.cpp b/test-runner/js-host.cpp
+index b5edf5e1d..c1bf91701 100644
+--- a/test-runner/js-host.cpp
++++ b/test-runner/js-host.cpp
+@@ -408,6 +408,21 @@ auto js_fileSha256(JSContext* c, JSValueConst, int argc, JSValueConst* argv) ->
+   return JS_NewString(c, string{hash.digest()}.downcase());
+ }
+ 
++auto js_readMem(JSContext* c, int argc, JSValueConst* argv, int size) -> JSValue {
++  if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
++  int64_t addr = 0;
++  if(argc < 1 || JS_ToInt64(c, &addr, argv[0]) < 0) return throwError(c, "read(addr) requires an address");
++  u64 vaddr = (u64)(s64)(s32)(u32)addr;
++  u64 v = 0;
++  if(size == 1) v = ares::Nintendo64::cpu.readDebug<ares::Nintendo64::Byte>(vaddr);
++  if(size == 2) v = ares::Nintendo64::cpu.readDebug<ares::Nintendo64::Half>(vaddr);
++  if(size == 4) v = ares::Nintendo64::cpu.readDebug<ares::Nintendo64::Word>(vaddr);
++  return JS_NewFloat64(c, (double)(u32)v);
++}
++auto js_read8(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue { return js_readMem(c, argc, argv, 1); }
++auto js_read16(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue { return js_readMem(c, argc, argv, 2); }
++auto js_read32(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue { return js_readMem(c, argc, argv, 4); }
++
+ auto js_cpuCacheStats(JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue {
+   if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
+   auto& p = ares::Nintendo64::cpu.profile;
+@@ -418,6 +433,101 @@ auto js_cpuCacheStats(JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue
+   return obj;
+ }
+ 
++
++
++//ares.readRdram(addr, length) -> ArrayBuffer of big-endian RDRAM bytes (physical
++//or KSEG0/1 address). Side-effect free debug read.
++auto js_readRdram(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue {
++  if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
++  if(argc < 2) return throwError(c, "readRdram(addr, length)");
++  double a = 0, l = 0;
++  JS_ToFloat64(c, &a, argv[0]); JS_ToFloat64(c, &l, argv[1]);
++  u32 addr = (u32)(u64)a & 0x1fff'ffff, len = (u32)l;
++  auto& ram = ares::Nintendo64::rdram.ram;
++  if(len > ram.size || addr + len > ram.size) return throwError(c, "readRdram: out of range");
++  std::vector<u8> buf(len);
++  for(u32 i = 0; i < len; i++) buf[i] = (u8)static_cast<ares::Nintendo64::Memory::Writable&>(ram).read<ares::Nintendo64::Byte>(addr + i);
++  return JS_NewArrayBufferCopy(c, buf.data(), len);
++}
++
++//--- CPU function profiler ----------------------------------------------------
++//ares.cpuProfileStart(): enable the per-instruction profiler hook and clear all
++//aggregates. ares.cpuProfileStop(): disable it (JIT back to full speed).
++//ares.cpuProfile({source}) -> { frames, symbolsLoaded, ticksPerUs, totalExcl, rows }
++//  source: "swaps" (default; sums over completed framebuffer swaps, divide by
++//  frames for per-frame), "total" (continuous incl. partial frames), "lastFrame".
++//  Times are master-clock ticks (187.5 MHz = 2 per CPU cycle).
++auto js_cpuProfileStart(JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue {
++  if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
++#if !ARES_DEBUG_TOOLS
++  return throwError(c, "ares was built without ARES_ENABLE_DEBUG_TOOLS");
++#else
++  auto& prof = ares::Nintendo64::cpu.profiler;
++  prof.setEnabled(true);
++  prof.clearStats();
++  return JS_UNDEFINED;
++#endif
++}
++
++auto js_cpuProfileStop(JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue {
++  if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
++#if ARES_DEBUG_TOOLS
++  ares::Nintendo64::cpu.profiler.setEnabled(false);
++#endif
++  return JS_UNDEFINED;
++}
++
++auto js_cpuProfile(JSContext* c, JSValueConst, int argc, JSValueConst* argv) -> JSValue {
++  if(!emulatorRunner.loaded()) return throwError(c, "no ROM loaded");
++#if !ARES_DEBUG_TOOLS
++  return throwError(c, "ares was built without ARES_ENABLE_DEBUG_TOOLS");
++#else
++  string source = "swaps";
++  if(argc >= 1 && JS_IsObject(argv[0])) {
++    JSValue v = JS_GetPropertyStr(c, argv[0], "source");
++    if(JS_IsString(v)) source = jsStr(c, v);
++    JS_FreeValue(c, v);
++  }
++  auto& prof = ares::Nintendo64::cpu.profiler;
++  using Prof = ares::Nintendo64::CPU::Profiler;
++  if(prof.enabled.load(std::memory_order_relaxed)) prof.flushFrames();
++  auto& src = source == "total" ? prof.stats : source == "lastFrame" ? prof.frameStats : prof.swapTotals;
++
++  JSValue obj = JS_NewObject(c);
++  auto num = [&](JSValue o, const char* name, double value) { JS_SetPropertyStr(c, o, name, JS_NewFloat64(c, value)); };
++  num(obj, "frames", (double)prof.frameCount);
++  num(obj, "ticksPerUs", 187.5);
++  JS_SetPropertyStr(c, obj, "symbolsLoaded", JS_NewBool(c, prof.symbolsLoaded));
++  JS_SetPropertyStr(c, obj, "source", JS_NewString(c, source.data()));
++  JSValue rows = JS_NewArray(c);
++  u32 i = 0; u64 totalExcl = 0;
++  for(auto& [addr, st] : src) {
++    JSValue r = JS_NewObject(c);
++    bool isExc = prof.isExceptionAddr(addr);
++    JS_SetPropertyStr(c, r, "addr", JS_NewFloat64(c, (double)addr));
++    JS_SetPropertyStr(c, r, "name", JS_NewString(c, prof.labelFor(addr).data()));
++    JS_SetPropertyStr(c, r, "isException", JS_NewBool(c, isExc));
++    JS_SetPropertyStr(c, r, "isSpin", JS_NewBool(c, !isExc && st.isSpin));
++    num(r, "calls", (double)st.callCount);
++    num(r, "excl", (double)st.exclCycles);
++    num(r, "incl", (double)st.inclCycles);
++    num(r, "wait", (double)st.waitCycles);
++    num(r, "bytesIn", (double)st.exclBytesIn);
++    num(r, "bytesOut", (double)st.exclBytesOut);
++    num(r, "inclBytesIn", (double)st.inclBytesIn);
++    num(r, "inclBytesOut", (double)st.inclBytesOut);
++    num(r, "icacheFillBytes", (double)st.exclCacheBytes[Prof::CacheIFill]);
++    num(r, "dcacheFillBytes", (double)st.exclCacheBytes[Prof::CacheDFill]);
++    num(r, "dcacheWriteBytes", (double)st.exclCacheBytes[Prof::CacheDWrite]);
++    JS_SetPropertyUint32(c, rows, i++, r);
++    totalExcl += st.exclCycles;
++  }
++  num(obj, "totalExcl", (double)totalExcl);
++  JS_SetPropertyStr(c, obj, "rows", rows);
++  return obj;
++#endif
++}
++
+ //--- RSP profiling ----------------------------------------------------------
+ 
+ auto js_rspProfileStart(JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue {
+@@ -1318,6 +1428,13 @@ auto jsHostInit(const std::vector<string>& scriptArgs) -> bool {
+   setFn(g_ctx, ares, "cpuTraceStart", js_cpuTraceStart, 2);
+   setFn(g_ctx, ares, "cpuTraceStop", js_cpuTraceStop, 0);
+   setFn(g_ctx, ares, "cpuCacheStats", js_cpuCacheStats, 0);
++  setFn(g_ctx, ares, "cpuProfileStart", js_cpuProfileStart, 0);
++  setFn(g_ctx, ares, "cpuProfileStop", js_cpuProfileStop, 0);
++  setFn(g_ctx, ares, "cpuProfile", js_cpuProfile, 1);
++  setFn(g_ctx, ares, "readRdram", js_readRdram, 2);
++  setFn(g_ctx, ares, "read8", js_read8, 1);
++  setFn(g_ctx, ares, "read16", js_read16, 1);
++  setFn(g_ctx, ares, "read32", js_read32, 1);
+   setFn(g_ctx, ares, "writeFile", js_writeFile, 2);
+   setFn(g_ctx, ares, "fileSha256", js_fileSha256, 1);
+   setFn(g_ctx, ares, "controller", js_controller, 1);
+diff --git a/test-runner/runner.cpp b/test-runner/runner.cpp
+index 680336351..e61acef28 100644
+--- a/test-runner/runner.cpp
++++ b/test-runner/runner.cpp
+@@ -78,7 +78,15 @@ auto EmulatorRunner::loadRom(const string& path) -> string {
+   rspFrozen = false;
+   rspLostRows = 0;
+   rspAgg.clear();
++  lastViAddr = 0;
+   root->power();
++#if ARES_DEBUG_TOOLS
++  //function names for the CPU profiler: <rom>.elf / build/<rom>.elf next to the ROM
++  if(ares::Nintendo64::cpu.profiler.loadSymbols(romPath))
++    print("[cpu-profiler] loaded ", ares::Nintendo64::cpu.profiler.symbolCount, " function symbols\n");
++  else
++    print("[cpu-profiler] no ELF found next to the ROM; functions will show as addresses\n");
++#endif
+   return {};
+ }
+ 
+@@ -125,6 +133,19 @@ auto EmulatorRunner::runSlice() -> void {
+   root->run();
+   ++frameCount;
+   ares::Nintendo64::cpu.execTrace.onFrame(frameCount.load());
++  cpuProfilerFrameCheck();
++}
++
++//same rule as desktop-ui Program::main: a profiler frame ends when the VI
++//origin moves to a different framebuffer (a presented frame), not per VI tick
++auto EmulatorRunner::cpuProfilerFrameCheck() -> void {
++#if ARES_DEBUG_TOOLS
++  u32 viAddr = (u32)ares::Nintendo64::vi.io.dramAddress;
++  if(viAddr != 0 && viAddr != lastViAddr) {
++    lastViAddr = viAddr;
++    ares::Nintendo64::cpu.profiler.onFrame();
++  }
++#endif
+ }
+ 
+ auto EmulatorRunner::runFrames(u32 frames) -> void {
+diff --git a/test-runner/runner.hpp b/test-runner/runner.hpp
+index 5028eea1d..b4437ef4e 100644
+--- a/test-runner/runner.hpp
++++ b/test-runner/runner.hpp
+@@ -139,6 +139,12 @@ struct EmulatorRunner : ares::Platform {
+   auto cpuTraceStart(const nall::string& path, u64 maxBytes) -> nall::string;
+   auto cpuTraceStop(ares::Nintendo64::CPU::ExecTrace::Stats& out) -> nall::string;
+ 
++  //--- CPU function profiler -----------------------------------------------
++  //Drives CPU::Profiler (the desktop "CPU Profiler" window) headlessly. The
++  //profiler's "frame" is a VI framebuffer swap, detected after each VI tick.
++  u32 lastViAddr = 0;
++  auto cpuProfilerFrameCheck() -> void;
++
+   //--- ISViewer log --------------------------------------------------------
+   nall::string logText;  //accumulated (main thread only); echoed to stdout live
+   //called with each completed line (newline stripped) as the ROM prints it, from

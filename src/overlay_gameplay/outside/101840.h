@@ -8,7 +8,7 @@ void func_800F9118_1080C8(s32 arg0);
 void func_800F2980_101930(UnkF9230ShadowWalker *arg0);
 void ForceWalker(u8, s16, s16);
 void func_800F3670_102620(void);
-s16 func_800F3990_102940(u8 arg0, u8 arg1);
+s16 AllocateWalker(u8 arg0, u8 arg1);
 void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 *arg5, s16 *arg6);
 void func_800F4748_1036F8(UnkF9230ShadowWalker *arg0, u8 arg1, u8 arg2);
 void func_800F49A4_103954(UnkF9230ShadowWalker *arg0);
