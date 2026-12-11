@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-11T17:30:54Z",
-  "commit": "ba67e0b46",
-  "commit_timestamp": "2026-12-09T19:22:31+13:00",
+  "generated": "2026-12-11T18:50:48Z",
+  "commit": "b276c08ba",
+  "commit_timestamp": "2026-12-12T07:49:08+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -2701,7 +2701,7 @@
       "asm_stubs": 0,
       "total": 122,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/comet/alien_types.c",
@@ -3057,8 +3057,8 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 97,
-      "matched": 2402,
+      "files": 96,
+      "matched": 2280,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3073,6 +3073,13 @@
       "name": "Jay",
       "files": 144,
       "matched": 324,
+      "non_matching": 0,
+      "asm_stubs": 0
+    },
+    {
+      "name": "goliath2526",
+      "files": 1,
+      "matched": 122,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3395,7 +3402,7 @@
     },
     {
       "date": "2026-12-06",
-      "commit": "ba67e0b",
+      "commit": "009bf19",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

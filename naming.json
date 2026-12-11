@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T17:31:17Z",
-  "commit": "ba67e0b4638b7d712744f20d4fcbf6ae68690828",
+  "generated": "2026-12-11T18:51:11Z",
+  "commit": "b276c08bae085bf4e507b2e28675366bee477df2",
   "version": "us",
   "kinds": {
     "functions": {
@@ -12,14 +12,14 @@
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
-        "GUESS": 392,
-        "untagged": 539
+        "GUESS": 391,
+        "untagged": 540
       },
       "by_tier": {
-        "high": 293,
+        "high": 292,
         "medium": 111,
         "low": 0,
-        "none": 539
+        "none": 540
       },
       "groups": {
         "core": {
