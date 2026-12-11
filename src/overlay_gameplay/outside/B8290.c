@@ -397,9 +397,9 @@ void func_800AA340_B92F0(u8 arg0) {
 			halfWidth = width >> 1;
 			halfHeight = height >> 1;
 			halfDepth = depth >> 1;
-			emitDebris = func_800DDB60_ECB10(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, 7, (func_800038E0_44E0() % 300) + 200);
+			emitDebris = AllocateGenericFlatEffect(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, 7, (func_800038E0_44E0() % 300) + 200);
 			func_800DDE1C_ECDCC_S32(emitDebris, 255);
-			func_800DDEE0_ECE90(emitDebris, 1);
+			SetGenericFlatEffectDelay(emitDebris, 1);
 			func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, (f32) ((((f32) (func_800038E0_44E0() % 100)) / 500.0f) + 0.9));
 			sampleX = (u16) func_800038E0_44E0();
 			sampleY = (u16) func_800038E0_44E0();

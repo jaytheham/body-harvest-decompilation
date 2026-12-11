@@ -64,7 +64,7 @@ s32 func_8007A634_1626F4(s32 arg0);
 s32 func_8007A6DC_16279C(s32 arg0);
 void func_8007B1E0_1632A0(s32 arg0);
 s32 func_8007B2F0_1633B0(s32 arg0);
-void func_80071510_1595D0(void);
+void UpdateInsideLightingMode(void);
 void func_80079330_1613F0(void);
 void DrawOrCullRoomTile(s32 arg0, s32 arg1);
 void func_80074D98_15CE58(s32 arg0);

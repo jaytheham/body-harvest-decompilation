@@ -1184,7 +1184,8 @@ void func_800853A8_55858(Vec3f *arg0, u8 *arg1, u8 *arg2, u16 arg3, u8 arg4) {
 }
 
 // Spawns a child particle with randomized direction or a radial position offset.
-void func_800857D4_55C84(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
+// US func_800857D4_55C84 (src: GUESS, high)
+void SpawnFrontendSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 	Frontend52690Unk8Motion *template;
 	Frontend52690Unk8Motion *spawn;
 	Vec3f random;
@@ -1258,7 +1259,8 @@ s32 ClampBetween1And80(s16 arg0) {
 }
 
 // Creates a particle system: allocates a parent entry and spawns multiple child particles
-void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
+// US func_80085CEC_5619C (src: GUESS, high)
+void CreateFrontendDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, s16 arg8,
 					 u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13) {
 	u8 temp_s5;
 	u8 i;
@@ -1304,14 +1306,15 @@ void func_80085CEC_5619C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 	i = 0;
 	if (state.value > 0) {
 		do {
-			func_800857D4_55C84(temp_s5, &direction, arg6, arg7);
+			SpawnFrontendSparkParticle(temp_s5, &direction, arg6, arg7);
 			i++;
 		} while (i < arg8);
 	}
 }
 
 // AI - Creates a simpler particle effect: allocates parent entry and spawns child particles
-void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_80085EA8_56358 (src: GUESS, high)
+void CreateFrontendRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	u8 temp_s2;
 	s16 temp_v0;
 	s32 temp_v0_2;
@@ -1346,14 +1349,15 @@ void func_80085EA8_56358(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg
 	var_s0 = 0;
 	if (temp_a0 > 0) {
 		do {
-			func_800857D4_55C84(temp_s2, 0, 0, 0);
+			SpawnFrontendSparkParticle(temp_s2, 0, 0, 0);
 			var_s0++;
 		} while (var_s0 < temp_a0);
 	}
 }
 
 // Updates particle interpolation, motion, fading, and rotation.
-void func_80085FF0_564A0(u8 arg0) {
+// US func_80085FF0_564A0 (src: GUESS, high)
+void UpdateFrontendSparksEffect(u8 arg0) {
 	Frontend52690Unk8Motion *startUnk8;
 	Frontend52690Unk8Motion *particle;
 	s16 currentIdx;
@@ -1905,7 +1909,8 @@ void func_800878A4_57D54(void) {
 }
 
 // Spawns a solid particle with randomized motion and an optional child effect.
-s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7) {
+// US func_800885A0_58A50 (src: GUESS, high)
+s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, s32 arg6, u8 arg7) {
 	s32 parentIndex;
 	FrontendSolidParticleState *particle;
 	FrontendSolidParticleMotion *motion;
@@ -1977,14 +1982,14 @@ s16 func_800885A0_58A50(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 ar
 
 		if (arg7 != 0) {
 			if (arg4 != -9) {
-				particle->childEffect = func_800891F8_596A8(arg0, arg1, arg2, ret, arg4);
+				particle->childEffect = CreateFrontendChunkTrailEffect(arg0, arg1, arg2, ret, arg4);
 				if (particle->childEffect != 0xFB) {
 					particle->flags |= 4;
 				}
 				particle->frame = 0;
 			}
 		} else if ((func_800038E0_44E0() % 100) >= 41) {
-			particle->childEffect = func_800891F8_596A8(arg0, arg1, arg2, ret, arg4);
+			particle->childEffect = CreateFrontendChunkTrailEffect(arg0, arg1, arg2, ret, arg4);
 			if (particle->childEffect != 0xFC) {
 				particle->flags |= 4;
 			}
@@ -2081,7 +2086,7 @@ void func_80088BDC_5908C(void) {
 			motion->rotation[2] += motion->angularVelocity[2];
 
 			if ((particle->flags & 4) && (particle->frame == 0)) {
-				func_80089388_59838(particle->position[0], particle->position[1], particle->position[2], particle->childEffect);
+				SpawnFrontendChunkTrailParticle(particle->position[0], particle->position[1], particle->position[2], particle->childEffect);
 			}
 
 			particle->frame++;
@@ -2183,7 +2188,8 @@ void func_80088E18_592C8(void) {
 }
 
 // AI - Allocates a child particle (type 4) linked to a parent; copies template data and returns allocation ID
-u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
+// US func_800891F8_596A8 (src: GUESS, high)
+u8 CreateFrontendChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
 {
 	s16 idx;
 	Unk800DE840 *dst;
@@ -2236,7 +2242,8 @@ u8 func_800891F8_596A8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
 }
 
 // AI - Spawns a single child particle from a type-4 parent with randomized size and inherited colors
-void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_80089388_59838 (src: GUESS, high)
+void SpawnFrontendChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 idx;
 
 	if (arg3 >= 0x96) {
@@ -2264,7 +2271,8 @@ void func_80089388_59838(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // Updates child colors, growth, and lifetime; removes expired particles.
-void func_800894A0_59950(u8 arg0) {
+// US func_800894A0_59950 (src: GUESS, high)
+void UpdateFrontendChunkTrailEffect(u8 arg0) {
 	EffectSlot *entry130;
 	u8 *headBytes;
 	FrontendChildParticleState *pos;
@@ -2352,7 +2360,8 @@ void func_80089764_59C14(u8 arg0) {
 }
 
 // AI - Creates a type-5 particle entry with position, color, size, and alpha
-void func_800899F0_59EA0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+// US func_800899F0_59EA0 (src: GUESS, high)
+void CreateFrontendWaterSplashEffect(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 	s16 idx;
 	u8* ptr;
 
@@ -2380,7 +2389,8 @@ void func_800899F0_59EA0(s16 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5
 }
 
 // AI - Updates type-5 particles: grows size over time and increments frame counter
-void func_80089AB4_59F64(void) {
+// US func_80089AB4_59F64 (src: GUESS, high)
+void UpdateFrontendWaterSplashEffects(void) {
 	s16 idx;
 	u8 *ptr;
 
@@ -2396,7 +2406,8 @@ void func_80089AB4_59F64(void) {
 }
 
 // Renders expanding ground particles as colored quads.
-void func_80089B38_59FE8(void) {
+// US func_80089B38_59FE8 (src: GUESS, high)
+void DrawFrontendWaterSplashEffects(void) {
 	s16 idx;
 	s16 one;
 	Unk800DE840 *entry;
@@ -2554,7 +2565,8 @@ void func_8008A094_5A544(u8 arg0) {
 }
 
 // Creates an emitter and initializes its visual and control nodes.
-u8 func_8008A460_5A910(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14) {
+// US func_8008A460_5A910 (src: GUESS, high)
+u8 CreateFrontendSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14) {
 	s16 idx;
 	s32 nextIdx;
 	Unk800DE840 *entry;
@@ -2626,7 +2638,8 @@ u8 func_8008A460_5A910(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, 
 }
 
 // Updates the emitter's children, applies gravity, and spawns new particles.
-void func_8008A5F8_5AAA8(u8 arg0) {
+// US func_8008A5F8_5AAA8 (src: GUESS, high)
+void UpdateFrontendSpurtEffect(u8 arg0) {
 	s16 headIdx;
 	s16 templateIdx;
 	s16 idx;
@@ -2659,7 +2672,7 @@ void func_8008A5F8_5AAA8(u8 arg0) {
 				}
 
 				if ((visual->mode == 0) && (particle->position[1] <= 0)) {
-					func_800899F0_59EA0(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
+					CreateFrontendWaterSplashEffect(particle->position[0], particle->position[2], ((FrontendJetStreamNode *)&linkedEffectPool[idx])->size, visual->visual.color[0], visual->visual.color[1], visual->visual.color[2], particle->opacity);
 					if ((D_800DE130[effectId].numUints < 4) && (((FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8)->remaining == 0)) {
 						FreeAllFrontendEffectUnits(effectId);
 						FreeFrontendEffect(effectId);
@@ -2846,7 +2859,8 @@ void func_8008AEC8_5B378(u8 arg0) {
 }
 
 // AI - Allocates a type-7 particle entry with position, color, and size
-u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u8 arg6) {
+// US func_8008B08C_5B53C (src: GUESS, high)
+u8 CreateFrontendJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u8 arg6) {
 	s16 idx;
 	s32 new_var;
 	u8 allocId;
@@ -2870,7 +2884,8 @@ u8 func_8008B08C_5B53C(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5,u
 }
 
 // AI - Sets the 3D position of a type-7 particle
-void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
+// US func_8008B148_5B5F8 (src: GUESS, high)
+void UpdateFrontendJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	s16 idx = D_800DE130[arg3].unk6;
 	linkedEffectPool[idx].unk8 = arg0;
 	linkedEffectPool[idx].unkA = arg1;
@@ -2878,7 +2893,8 @@ void func_8008B148_5B5F8(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 }
 
 // AI - Controls type-7 particle lifecycle: stop updates or free entirely
-void func_8008B19C_5B64C(u8 arg0, u8 arg1) {
+// US func_8008B19C_5B64C (src: GUESS, high)
+void StopFrontendJetStreamEffect(u8 arg0, u8 arg1) {
 	EffectSlot *entry;
 
 	if (arg0 < 0x96) {
@@ -2977,7 +2993,8 @@ void func_8008B534_5B9E4(u8 arg0) {
 	}
 }
 
-u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+// US func_8008B7BC_5BC6C (src: GUESS, high)
+u8 CreateFrontendLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 pad0;
 	s32 pad1;
 	Vec3s delta;
@@ -3033,7 +3050,8 @@ u8 func_8008B7BC_5BC6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 }
 
 // AI - Frees a type-9 particle effect
-void func_8008BAD8_5BF88(u8 arg0) {
+// US func_8008BAD8_5BF88 (src: GUESS, high)
+void KillFrontendLightningEffect(u8 arg0) {
 	if (arg0 != 0xFB && D_800DE130[arg0].type == 9) {
 		FreeAllFrontendEffectUnits(arg0);
 		FreeFrontendEffect(arg0);
@@ -3041,7 +3059,8 @@ void func_8008BAD8_5BF88(u8 arg0) {
 }
 
 // AI - Updates type-8 particles: decrements lifespan timer, frees when expired
-void func_8008BB38_5BFE8(u8 arg0) {
+// US func_8008BB38_5BFE8 (src: GUESS, high)
+void UpdateFrontendLightningEffect(u8 arg0) {
 	s16 idx;
 	s16 *ptrA1;
 	s16 *ptrA0;
@@ -3070,7 +3089,8 @@ void func_8008BB38_5BFE8(u8 arg0) {
 }
 
 // Renders ribbon segments between sequential particles with fading alpha.
-void func_8008BC00_5C0B0(u8 arg0) {
+// US func_8008BC00_5C0B0 (src: GUESS, high)
+void DrawFrontendLightningEffect(u8 arg0) {
 	f32 spread;
 	f32 curZ;
 	f32 curY;
@@ -3421,7 +3441,7 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 1:
-				func_80085FF0_564A0(i);
+				UpdateFrontendSparksEffect(i);
 				break;
 
 			case 2:
@@ -3433,15 +3453,15 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 4:
-				func_800894A0_59950(i);
+				UpdateFrontendChunkTrailEffect(i);
 				break;
 
 			case 5:
-				func_80089AB4_59F64();
+				UpdateFrontendWaterSplashEffects();
 				break;
 
 			case 6:
-				func_8008A5F8_5AAA8(i);
+				UpdateFrontendSpurtEffect(i);
 				break;
 
 			case 7:
@@ -3449,7 +3469,7 @@ void func_8008CC3C_5D0EC(void) {
 				break;
 
 			case 9:
-				func_8008BB38_5BFE8(i);
+				UpdateFrontendLightningEffect(i);
 				break;
 
 			case 10:
@@ -3701,7 +3721,7 @@ void func_8008D98C_5DE3C(void) {
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPPipeSync(displayListCursor++);
 
-	func_8008E158_5E608();
+	DrawFrontendGenericFlatEffects();
 	func_8008FA60_5FF10();
 
 	for (i = 0; i < 0x96; i++) {
@@ -3716,7 +3736,7 @@ void func_8008D98C_5DE3C(void) {
 				break;
 
 			case 5:
-				func_80089B38_59FE8();
+				DrawFrontendWaterSplashEffects();
 				break;
 
 			case 6:
@@ -3728,7 +3748,7 @@ void func_8008D98C_5DE3C(void) {
 				break;
 
 			case 9:
-				func_8008BC00_5C0B0(i);
+				DrawFrontendLightningEffect(i);
 				break;
 
 			case 1:
@@ -3748,7 +3768,8 @@ void func_8008D98C_5DE3C(void) {
 }
 
 // AI - Clears sprite slot tracking state and resets globals
-void func_8008DBEC_5E09C(void) {
+// US func_8008DBEC_5E09C (src: GUESS, high)
+void ClearFrontendGenericFlatEffects(void) {
 	u8 i;
 
 	for (i = 0; i < 50; i++) {
@@ -3759,7 +3780,8 @@ void func_8008DBEC_5E09C(void) {
 }
 
 // Allocates a 2D sprite slot and advances the free-slot cursor.
-u8 func_8008DC34_5E0E4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
+// US func_8008DC34_5E0E4 (src: GUESS, high)
+u8 AllocateFrontendGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	u8 index;
 	u8 slot;
 
@@ -3798,7 +3820,8 @@ u8 func_8008DC34_5E0E4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 }
 
 // AI - Sets color values for a sprite slot
-void func_8008DDF0_5E2A0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+// US func_8008DDF0_5E2A0 (src: GUESS, high)
+void SetFrontendGenericFlatEffectColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	if (arg0 != 0xFF) {
 		D_800E1980[arg0].unk6 = arg1;
 		D_800E1980[arg0].unk7 = arg2;
@@ -3807,21 +3830,24 @@ void func_8008DDF0_5E2A0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 // AI - Sets a field value in a sprite slot
-void func_8008DE44_5E2F4(u8 arg0, u8 arg1) {
+// US func_8008DE44_5E2F4 (src: GUESS, high)
+void SetFrontendGenericFlatEffectAlpha(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		(&D_800E1980[0].unkD)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Sets a signed byte value in a sprite slot
-void func_8008DE7C_5E32C(u8 arg0, s8 arg1) {
+// US func_8008DE7C_5E32C (src: GUESS, high)
+void SetFrontendGenericFlatEffectFadeStep(u8 arg0, s8 arg1) {
 	if (arg0 != 0xFF) {
 		(&D_800E1980[0].unk12)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Sets velocity values for a sprite slot
-void func_8008DEB8_5E368(u8 arg0, s8 arg1, s8 arg2) {
+// US func_8008DEB8_5E368 (src: GUESS, high)
+void SetFrontendGenericFlatEffectSteps(u8 arg0, s8 arg1, s8 arg2) {
 	if (arg0 != 0xFF) {
 		D_800E1980[arg0].unk10 = arg1;
 		D_800E1980[arg0].unk11 = arg2;
@@ -3829,14 +3855,16 @@ void func_8008DEB8_5E368(u8 arg0, s8 arg1, s8 arg2) {
 }
 
 // AI - Sets a flag in a sprite slot
-void func_8008DF08_5E3B8(u8 arg0, u8 arg1) {
+// US func_8008DF08_5E3B8 (src: GUESS, high)
+void SetFrontendGenericFlatEffectDelay(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		(&D_800E1980[0].unkF)[(s32)arg0 * 20] = arg1;
 	}
 }
 
 // AI - Frees a sprite slot and updates the free index
-void func_8008DF40_5E3F0(u8 arg0) {
+// US func_8008DF40_5E3F0 (src: GUESS, high)
+void FreeFrontendGenericFlatEffect(u8 arg0) {
 	if (arg0 != 0xFF) {
 		D_800E1980[arg0].unkA = 0;
 		if (arg0 < D_800E1D69) {
@@ -3847,7 +3875,8 @@ void func_8008DF40_5E3F0(u8 arg0) {
 }
 
 // Updates sprite animation and releases finished slots.
-void func_8008DFA0_5E450(void)
+// US func_8008DFA0_5E450 (src: GUESS, high)
+void UpdateFrontendGenericFlatEffects(void)
 {
 	u8 remaining;
 	u8 i;
@@ -3887,9 +3916,9 @@ void func_8008DFA0_5E450(void)
 					{
 						if (ten == kind)
 						{
-							func_8008DC34_5E0E4(entry->unk0, entry->unk2, entry->unk4, 0xB, life);
+							AllocateFrontendGenericFlatEffect(entry->unk0, entry->unk2, entry->unk4, 0xB, life);
 						}
-						func_8008DF40_5E3F0(i);
+						FreeFrontendGenericFlatEffect(i);
 					}
 				}
 				else
@@ -3904,7 +3933,8 @@ void func_8008DFA0_5E450(void)
 }
 
 // Renders active 2D sprites using their texture format and quad renderer.
-void func_8008E158_5E608(void) {
+// US func_8008E158_5E608 (src: GUESS, high)
+void DrawFrontendGenericFlatEffects(void) {
 	s32 pad0;
 	s32 pad1;
 	u8 i;
@@ -3990,7 +4020,7 @@ void func_8008E158_5E608(void) {
 void func_8008E9DC_5EE8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10) {
 	u8 slot;
 
-	slot = func_8008DC34_5E0E4(arg0, arg1, arg2, 2, arg3);
+	slot = AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 2, arg3);
 	if (slot != 0xFF) {
 		D_800E1980[slot].unkD = arg7;
 		D_800E1980[slot].unk12 = arg7 / arg6;
@@ -4006,9 +4036,9 @@ void func_8008E9DC_5EE8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg
 void func_8008EAB0_5EF60(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s8 arg4) {
 	u8 slot;
 
-	slot = func_8008DC34_5E0E4(arg0, arg1, arg2, 5, 10);
-	func_8008DE7C_5E32C(slot, arg4);
-	func_8008DEB8_5E368(slot, arg3, 0);
+	slot = AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 5, 10);
+	SetFrontendGenericFlatEffectFadeStep(slot, arg4);
+	SetFrontendGenericFlatEffectSteps(slot, arg3, 0);
 }
 
 // AI - Creates a full explosion effect: particle + sprites + child effects based on strength
@@ -4036,10 +4066,10 @@ s16 func_8008EB20_5EFD0(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 *arg
 		{
 			func_8008EAB0_5EF60(arg0, arg1, arg2, (u8)((arg3 / 10) + 0x14), 6);
 		}
-		func_8008DE44_5E2F4(func_8008DC34_5E0E4(arg0, arg1, arg2, 6, arg3 * 8), 0xB4);
-		slot = func_8008DC34_5E0E4(arg0, arg1, arg2, 6, arg3 * 6);
-		func_8008DE44_5E2F4(slot, 0x6E);
-		func_8008DF08_5E3B8(slot, 1);
+		SetFrontendGenericFlatEffectAlpha(AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 6, arg3 * 8), 0xB4);
+		slot = AllocateFrontendGenericFlatEffect(arg0, arg1, arg2, 6, arg3 * 6);
+		SetFrontendGenericFlatEffectAlpha(slot, 0x6E);
+		SetFrontendGenericFlatEffectDelay(slot, 1);
 		i = 0;
 		if (arg4 > 0)
 		{
@@ -4103,7 +4133,7 @@ void func_8008EEC4_5F374(void) {
 			sp60.z = (f32) ((func_800038E0_44E0() % 1000) - 1000);
 			NormalizeVec3f(&sp60, &sp60);
 			MultiplyVec3fByScalar(80.0f, &sp60, &sp60);
-			func_80085CEC_5619C((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, -1, 0, 0, 0x46, 0x19, 3,
+			CreateFrontendDirectionalSparksEffect((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, -1, 0, 0, 0x46, 0x19, 3,
 							0x6E, 0xFF, 0xFF, 0xFF, 3);
 			var_s1 = (var_s1 + 1) & 0xFF;
 		} while (var_s1 < 3);
@@ -4113,7 +4143,7 @@ void func_8008EEC4_5F374(void) {
 		sp60.z = (f32) ((func_800038E0_44E0() % 1000) - 500);
 		NormalizeVec3f(&sp60, &sp60);
 		MultiplyVec3fByScalar(340.0f, &sp60, &sp60);
-		func_8008DC34_5E0E4((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, 0xD,
+		AllocateFrontendGenericFlatEffect((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, 0xD,
 						  (func_800038E0_44E0() % 0xF) + 0xF);
 	}
 }
@@ -4183,7 +4213,7 @@ void func_8008F1E0_5F690(void)
 			}
 			NormalizeVec3f(&sp90, &sp90);
 			MultiplyVec3fByScalar(250.0f, &sp90, &sp90);
-			func_80085CEC_5619C((s32)sp90.x, (s32)sp90.y, (s32)sp90.z, 0, 0, -1, 0x46, 0x1E, 3, 0x6E, 0xFF, 0xFF, 0xFF, 4);
+			CreateFrontendDirectionalSparksEffect((s32)sp90.x, (s32)sp90.y, (s32)sp90.z, 0, 0, -1, 0x46, 0x1E, 3, 0x6E, 0xFF, 0xFF, 0xFF, 4);
 			var_s1++;
 		} while (var_s1 < 3);
 	}
@@ -4218,7 +4248,7 @@ void func_8008F574_5FA24(void) {
 	color[0] = 0x28;
 	color[1] = 0x28;
 	color[2] = 0x28;
-	func_8008DBEC_5E09C();
+	ClearFrontendGenericFlatEffects();
 
 	for (i = 0; i < 0x96; i++) {
 		D_800DE130[i].type = 0xFA;
@@ -4388,7 +4418,7 @@ void func_8008FDF0_602A0(void) {
 	D_800DE0F0[1] = (f32)D_800DE10E - D_800DE100[1];
 	D_800DE0F0[2] = (f32)D_800DE110 - D_800DE100[2];
 	func_8008CC3C_5D0EC();
-	func_8008DFA0_5E450();
+	UpdateFrontendGenericFlatEffects();
 	func_8008EEC4_5F374();
 	func_8008F1E0_5F690();
 	MoveIntroCutsceneDebugBillboard();
@@ -4400,15 +4430,15 @@ void func_8008FE98_60348(u8 arg0) {
 
 	switch (D_800AA998[arg0].type) {
 		case 0:
-			D_800AA998[arg0].unk1 = func_8008B08C_5B53C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
+			D_800AA998[arg0].unk1 = CreateFrontendJetStreamEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
 			break;
 
 		case 1:
-			func_8008B19C_5B64C(D_800AA998[D_800AA998[arg0].unk8].unk1, D_800AA998[arg0].unkA);
+			StopFrontendJetStreamEffect(D_800AA998[D_800AA998[arg0].unk8].unk1, D_800AA998[arg0].unkA);
 			break;
 
 		case 2:
-			func_80085CEC_5619C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xA0, 0xF, 0x32, 0xFF, 0xFF, 0xFF, 1);
+			CreateFrontendDirectionalSparksEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xA0, 0xF, 0x32, 0xFF, 0xFF, 0xFF, 1);
 			break;
 
 		case 3:
@@ -4418,13 +4448,13 @@ void func_8008FE98_60348(u8 arg0) {
 
 		case 4:
 			if (languageIndex != 2) {
-				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 9, D_800AA998[arg0].unkE, 0xFA, 0x55, 1, 0, 0xDC, 1);
+				CreateFrontendSpurtEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 9, D_800AA998[arg0].unkE, 0xFA, 0x55, 1, 0, 0xDC, 1);
 			}
 			break;
 
 		case 5:
 			if (languageIndex != 2) {
-				func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 7, D_800AA998[arg0].unkE, 0x8C, 0x73, 0, 0xA, 0xDC, 0);
+				CreateFrontendSpurtEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0x1E, 7, D_800AA998[arg0].unkE, 0x8C, 0x73, 0, 0xA, 0xDC, 0);
 			}
 			break;
 
@@ -4453,8 +4483,8 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 9:
-			slot = func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0, D_800AA998[arg0].unk8);
-			func_8008DDF0_5E2A0(slot, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
+			slot = AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0, D_800AA998[arg0].unk8);
+			SetFrontendGenericFlatEffectColor(slot, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
 			break;
 
 		case 10:
@@ -4467,15 +4497,15 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 12:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xA, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xA, D_800AA998[arg0].unk8);
 			break;
 
 		case 13:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xC, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xC, D_800AA998[arg0].unk8);
 			break;
 
 		case 14:
-			func_80085CEC_5619C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xF0, 0xF, 0x32, 0xC8, 0xA0, 0xA, 1);
+			CreateFrontendDirectionalSparksEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0xF0, 0xF, 0x32, 0xC8, 0xA0, 0xA, 1);
 			break;
 
 		case 15:
@@ -4487,23 +4517,23 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 17:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xE, 0x46);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xE, 0x46);
 			break;
 
 		case 18:
-			func_8008B7BC_5BC6C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
+			CreateFrontendLightningEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE);
 			break;
 
 		case 19:
-			func_8008A460_5A910(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0xFA, 0x1D, D_800AA998[arg0].unkE, 0x1E, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+			CreateFrontendSpurtEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, 0xFA, 0x1D, D_800AA998[arg0].unkE, 0x1E, 0xFF, 0xFF, 0xFF, 0xFF, 0);
 			break;
 
 		case 20:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xF, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0xF, D_800AA998[arg0].unk8);
 			break;
 
 		case 21:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x10, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x10, D_800AA998[arg0].unk8);
 			break;
 
 		case 22:
@@ -4516,11 +4546,11 @@ void func_8008FE98_60348(u8 arg0) {
 			break;
 
 		case 24:
-			func_8008DC34_5E0E4(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x11, D_800AA998[arg0].unk8);
+			AllocateFrontendGenericFlatEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, 0x11, D_800AA998[arg0].unk8);
 			break;
 
 		case 25:
-			func_8008DBEC_5E09C();
+			ClearFrontendGenericFlatEffects();
 			break;
 
 		case 26:
@@ -4541,7 +4571,7 @@ void func_8008FE98_60348(u8 arg0) {
 
 		case 29:
 			D_800DE0BD = 1;
-			func_80085CEC_5619C(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0x8C, 0x28, 0x64, 0xFF, 0xFF, 0xFF, 1);
+			CreateFrontendDirectionalSparksEffect(D_800AA998[arg0].unk2, D_800AA998[arg0].unk4, D_800AA998[arg0].unk6, D_800AA998[arg0].unk8, D_800AA998[arg0].unkA, D_800AA998[arg0].unkC, D_800AA998[arg0].unkE, 0x8C, 0x28, 0x64, 0xFF, 0xFF, 0xFF, 1);
 			break;
 	}
 }
