@@ -15,6 +15,7 @@ tools/windows/
 .decomp-workbench-tool/
 .cache
 music-midi
+docs/profiles/
 
 # symlinks
 
