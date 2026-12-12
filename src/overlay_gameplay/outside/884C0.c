@@ -3883,6 +3883,13 @@ s32 func_80083060_92010(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 }
 
 s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
+	/* coss and sins at i << 13, including the table's diagonal asymmetry. */
+	static const s16 directions[8][2] = {
+		{ 32767,      0}, { 23151,  23187},
+		{     0,  32767}, {-23187,  23151},
+		{-32767,      0}, {-23151, -23187},
+		{     0, -32767}, { 23187, -23151},
+	};
 	s32 x;
 	s32 z;
 	AlienInstance *alien;
@@ -3919,8 +3926,8 @@ s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
 
 	for (i = 0; i < 8; i++) {
 		angle = (s16)(i << 13);
-		x = (s32)((((f32)coss((u16)angle) / 32768.0) * radius) + alien->positionX);
-		z = (s32)((((f32)sins((u16)angle) / 32768.0) * radius) + alien->positionZ);
+		x = (s32)((((f32)directions[i][0] / 32768.0) * radius) + alien->positionX);
+		z = (s32)((((f32)directions[i][1] / 32768.0) * radius) + alien->positionZ);
 
 		if (func_80083060_92010(x, z, arg0, &hitBuilding) != 0) {
 			if ((hitBuilding != 0xFF) && (func_80082E38_91DE8(arg0, buildingInstances[hitBuilding].yCoord) == 0) &&
