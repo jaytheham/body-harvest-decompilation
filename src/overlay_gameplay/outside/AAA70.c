@@ -1505,7 +1505,6 @@ void DrawFpsCounter(void) {
 // US func_800A03FC_AF3AC
 void DisplayScanner(void) {
 	static u16 D_8013D754_14C704 = 0;
-	u32 *clearWords;
 	VehicleInstance *firstPlayer;
 	s16 mapX;
 	Unk80052B40 sp170;
@@ -1519,7 +1518,6 @@ void DisplayScanner(void) {
 	s16 mapZ;
 	s16 i;
 
-	clearWords = D_8014EDE0.words;
 	sp168 = D_8013D744_14C6F4;
 	sp160 = D_8013D74C_14C6FC;
 	temp = (++D_8013D754_14C704 % 8) / 2;
@@ -1537,14 +1535,7 @@ void DisplayScanner(void) {
 		D_8013D590_14C540.colors[1] = (((temp * 8) + 0x19) << 8 & 0xF800) | ((((temp * 0x19) + 0x64) << 3) & 0x7C0) | (((temp * 2 + 0xA) >> 2) & 0x3E) | 1;
 		D_8013D590_14C540.colors[3] = (((temp * 4) + 0xC) << 8 & 0xF800) | ((((temp * 0xC) + 0x32) << 3) & 0x7C0) | (((temp + 5) >> 2) & 0x3E) | 1;
 
-		{
-			s32 count;
-			count = 0xFF;
-			do {
-				clearWords[0] = 0;
-				clearWords = &clearWords[1];
-			} while (count--);
-		}
+		bzero(D_8014EDE0.words, 256 * sizeof(u32));
 
 		i = 0;
 		while (i < 0xFF) {
@@ -1571,7 +1562,9 @@ void DisplayScanner(void) {
 					OnAlienSpottedMusic((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF));
 				}
 
-				if (!(alien->flags & ALIEN_FLAG_DEAD) && (alien->typeIndex != 1)) {
+				/* Marker arms extend one pixel beyond their center. */
+				if (!(alien->flags & ALIEN_FLAG_DEAD) && alien->typeIndex != 1 &&
+				    (u32)(mapX + 1) < 34 && (u32)(mapZ + 1) < 34) {
 					SetScannerPixel(mapX, mapZ, 2);
 					SetScannerPixel(mapX, mapZ - 1, 4);
 					SetScannerPixel(mapX - 1, mapZ, 4);
