@@ -325,7 +325,11 @@ void func_8000F6B0_102B0(void *arg0) {
 			func_80013818_14418();
 			func_80004C34_5834();
 			if (D_80052ACA == NORMAL_GAMEPLAY || D_80052ACA == GAME_PHASE_BOSS || D_80052ACA == GAME_PHASE_LEVEL_LOADING || D_80052ACA == GAME_PHASE_BETWEEN_LEVELS) {
-				retraceInterval = 2;
+				if (gameplayMode == GAMEPLAY_MODE_INSIDE) {
+					retraceInterval = 2;
+				} else {
+					retraceInterval = 3;
+				}
 			} else {
 				retraceInterval = 1;
 			}
