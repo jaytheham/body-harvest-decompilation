@@ -2688,6 +2688,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	s16 waterZ;
 	s16 waveY;
 	s16 waveDepth;
+	s32 terrainHeight;
 	s32 rowZ;
 	s32 maxAlpha;
 	s32 rowTexZ;
@@ -2826,9 +2827,9 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			flag = &rowFlags[scratch.column];
 			*flag = 4;
 
-			// depth check- the higher the water above current ground level, the higher the waves will be
-			// this calc has no limit, and extreme heights create extreme wave visuals (no effect on collision though)
-			waveDepth = waterLevel - (GetTerrainHeightFixed(worldX, rowZ) >> 8);
+			/* Each water vertex lands on an exact terrain corner. */
+			terrainHeight = (terrainHeightmap[(s16)rowZ >> 8].col[(s16)worldX >> 8] & 0x3F) * 32;
+			waveDepth = waterLevel - terrainHeight;
 			waveY = 0;
 			if (waveDepth > 0) {
 				waveY = wave[rows[row].phase + 1][xSample->phase + 1] * (waveDepth / 10) / 32768;
@@ -2860,7 +2861,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				continue;
 			}
 
-			if ((waterLevel + 0x20) < (GetTerrainHeightFixed(worldX, rowZ) >> 8)) {
+			if ((waterLevel + 0x20) < terrainHeight) {
 				*flag |= 2;
 			}
 			if (func_800B9228_C81D8(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
