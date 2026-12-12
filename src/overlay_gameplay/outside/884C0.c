@@ -1665,7 +1665,9 @@ void DrawComplexObjects(void) {
 	}
 
 	for (i = 0xFF; i--; ) {
-		alienInstances[i].flags &= ~ALIEN_FLAG_HIT_FLASH;
+		if (alienInstances[i].flags & ALIEN_FLAG_HIT_FLASH) {
+			alienInstances[i].flags &= ~ALIEN_FLAG_HIT_FLASH;
+		}
 	}
 }
 
