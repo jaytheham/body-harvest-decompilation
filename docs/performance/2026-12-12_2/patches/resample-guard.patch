@@ -1,0 +1,19 @@
+--- a/src/libultra/resample.c
++++ b/src/libultra/resample.c
+@@ -72,12 +72,13 @@
+ 	incr = f->pitchStep;
+ 	/* One audio chunk has at most 160 samples. The sum of Q15 units
+ 	 * fits the original float significand and is exact as an integer. */
+-	if ((u32)incr <= 65535 && (u32)outCnt <= AL_MAX_RSP_SAMPLES && f->fraction.voice >= 0) {
+-	    total = f->fraction.voice + incr * outCnt;
++	total = f->fraction.voice;
++	if (((u32)incr | (u32)total) <= 65535 && (u32)outCnt <= AL_MAX_RSP_SAMPLES) {
++	    total += incr * outCnt;
+ 	    inCount = total >> 15;
+ 	    f->fraction.voice = total & (UNITY_PITCH - 1);
+ 	} else {
+-	    f32 samples = (f32)f->fraction.voice / UNITY_PITCH +
++	    f32 samples = (f32)total / UNITY_PITCH +
+ 	                  ((f32)incr / UNITY_PITCH) * outCnt;
+ 	    inCount = (s32)samples;
+ 	    f->fraction.voice = (s32)((samples - (f32)inCount) * UNITY_PITCH);

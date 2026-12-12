@@ -1,0 +1,53 @@
+--- a/src/overlay_gameplay/outside/BF9C0.c
++++ b/src/overlay_gameplay/outside/BF9C0.c
+@@ -2052,32 +2052,24 @@
+ // US func_800B84D0_C7480
+ s32 GetTerrainHeightFixed(s16 xPosition, s16 zPosition)
+ {
+-	u32 xPosInTile;
+-	u32 zPosInTile;
+-	s32 var_t0;
+-	s32 var_t1;
+-	s32 var_t2;
+-
+-	xPosInTile = xPosition & 0xFF;
+-	zPosInTile = zPosition & 0xFF;
+-	var_t0 = 0;
+-	var_t1 = 0;
+-	var_t2 = 0;
+-	if ((xPosInTile + zPosInTile) < 0x100U)
+-	{
+-		var_t0 = terrainHeightmap[zPosition >> 8].col[xPosition >> 8] & 0x3F;
+-		var_t1 = ((&terrainHeightmap[zPosition >> 8].col[xPosition >> 8])[1] & 0x3F) - var_t0;
+-		var_t2 = ((&terrainHeightmap[zPosition >> 8])[1].col[xPosition >> 8] & 0x3F) - var_t0;
+-	}
+-	else
+-	{
+-		xPosInTile = 0x100 - xPosInTile;
+-		zPosInTile = 0x100 - zPosInTile;
+-		var_t0 = (&terrainHeightmap[zPosition >> 8])[1].col[(xPosition >> 8) + 1] & 0x3F;
+-		var_t1 = ((&terrainHeightmap[zPosition >> 8])[1].col[xPosition >> 8] & 0x3F) - var_t0;
+-		var_t2 = ((&terrainHeightmap[zPosition >> 8].col[xPosition >> 8])[1] & 0x3F) - var_t0;
+-	}
+-	return (((var_t0 << 8) + (var_t1 * xPosInTile)) + (var_t2 * zPosInTile)) << 5;
++	s32 x = xPosition >> 8;
++	s32 z = zPosition >> 8;
++	u32 fracX = xPosition & 255;
++	u32 fracZ = zPosition & 255;
++	u32 eastWeight = fracX;
++	u32 southWeight = fracZ;
++	s32 base;
++	s32 east = terrainHeightmap[z].col[x + 1] & 63;
++	s32 south = terrainHeightmap[z + 1].col[x] & 63;
++
++	if (fracX + fracZ < 256) {
++		base = terrainHeightmap[z].col[x] & 63;
++	} else {
++		base = terrainHeightmap[z + 1].col[x + 1] & 63;
++		eastWeight = 256 - fracZ;
++		southWeight = 256 - fracX;
++	}
++	return ((base << 8) + (east - base) * eastWeight + (south - base) * southWeight) << 5;
+ }
+ 
+ /* Legacy callers prepare two additional words; terrain height ignores them. */

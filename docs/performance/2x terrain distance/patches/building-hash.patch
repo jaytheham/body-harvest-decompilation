@@ -1,0 +1,36 @@
+--- a/src/overlay_gameplay/outside/buildings.c
++++ b/src/overlay_gameplay/outside/buildings.c
+@@ -2616,12 +2616,32 @@
+ 	}
+ }
+ 
++/* The column contribution is independent of the row. A single subtraction
++ * reduces its sum with the row contribution modulo the same table size. */
++#define BUILDING_HASH_COLUMN(x) (((x) * 0x4BADU) % 6500U)
++#define BUILDING_HASH_COLUMNS(x) \
++	BUILDING_HASH_COLUMN(x), BUILDING_HASH_COLUMN((x) + 1), BUILDING_HASH_COLUMN((x) + 2), BUILDING_HASH_COLUMN((x) + 3), \
++	BUILDING_HASH_COLUMN((x) + 4), BUILDING_HASH_COLUMN((x) + 5), BUILDING_HASH_COLUMN((x) + 6), BUILDING_HASH_COLUMN((x) + 7), \
++	BUILDING_HASH_COLUMN((x) + 8), BUILDING_HASH_COLUMN((x) + 9), BUILDING_HASH_COLUMN((x) + 10), BUILDING_HASH_COLUMN((x) + 11), \
++	BUILDING_HASH_COLUMN((x) + 12), BUILDING_HASH_COLUMN((x) + 13), BUILDING_HASH_COLUMN((x) + 14), BUILDING_HASH_COLUMN((x) + 15)
++static const u16 buildingHashColumns[256] = {
++	BUILDING_HASH_COLUMNS(0), BUILDING_HASH_COLUMNS(16), BUILDING_HASH_COLUMNS(32), BUILDING_HASH_COLUMNS(48),
++	BUILDING_HASH_COLUMNS(64), BUILDING_HASH_COLUMNS(80), BUILDING_HASH_COLUMNS(96), BUILDING_HASH_COLUMNS(112),
++	BUILDING_HASH_COLUMNS(128), BUILDING_HASH_COLUMNS(144), BUILDING_HASH_COLUMNS(160), BUILDING_HASH_COLUMNS(176),
++	BUILDING_HASH_COLUMNS(192), BUILDING_HASH_COLUMNS(208), BUILDING_HASH_COLUMNS(224), BUILDING_HASH_COLUMNS(240)
++};
++#undef BUILDING_HASH_COLUMNS
++#undef BUILDING_HASH_COLUMN
++
+ s32 func_8011D260_12C210(s8 x, s8 z) {
+ 	u16 key = ((u8)x << 8) | (u8)z;
+-	u32 slot = ((u8)x * 0x4BAD + (u8)z * 0xD) % 6500U;
++	u32 slot = buildingHashColumns[(u8)x] + (u8)z * 0xD;
+ 	u32 step = 0x17;
+ 	u8 id;
+ 
++	if (slot >= 6500U) {
++		slot -= 6500U;
++	}
+ 	while ((id = D_8015D0B0[slot]) != 0xFF) {
+ 		if (key == D_80159DE8[slot]) {
+ 			return (buildingInstances[id].unk8 & 0x1000) ? id : -1;

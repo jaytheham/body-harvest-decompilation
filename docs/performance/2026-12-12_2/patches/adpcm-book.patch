@@ -1,0 +1,30 @@
+--- a/src/libultra/load.c
++++ b/src/libultra/load.c
+@@ -68,8 +68,7 @@
+         return ptr;
+ 
+     inp = AL_DECODER_IN;
+-    aLoadADPCM(ptr++, f->bookSize,
+-               K0_TO_PHYS(f->table->waveInfo.adpcmWave.book->book));
++    aLoadADPCM(ptr++, f->bookSize, f->bookPhysical);
+ 
+     looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);
+     if (looped)
+@@ -382,6 +381,7 @@
+                     
+                     a->bookSize = 2*a->table->waveInfo.adpcmWave.book->order*
+                     a->table->waveInfo.adpcmWave.book->npredictors*ADPCMVSIZE;
++                    a->bookPhysical = K0_TO_PHYS(a->table->waveInfo.adpcmWave.book->book);
+                     if (a->table->waveInfo.adpcmWave.loop) {
+                         a->loop.start = a->table->waveInfo.adpcmWave.loop->start;
+                         a->loop.end = a->table->waveInfo.adpcmWave.loop->end;
+--- a/src/libultra/synthInternals.h
++++ b/src/libultra/synthInternals.h
+@@ -157,6 +157,7 @@
+     ALRawLoop                   loop;
+     struct ALWaveTable_s        *table;
+     s32                         bookSize;
++    u32                         bookPhysical;
+     ALDMAproc                   dma;
+     void                        *dmaState;
+     s32                         sample;

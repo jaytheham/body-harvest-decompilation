@@ -1,0 +1,11 @@
+--- a/src/overlay_gameplay/outside/BF9C0.c
++++ b/src/overlay_gameplay/outside/BF9C0.c
+@@ -635,7 +635,7 @@
+ 	if (sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE) {
+ 		bzero(D_80152740, RETAIL_TERRAIN_RING_SIZE * RETAIL_TERRAIN_RING_SIZE * sizeof(EffectRgb));
+ 	} else {
+-		bzero(TERRAIN_EXPANSION->light, sizeof(TERRAIN_EXPANSION->light));
++		bzero(TERRAIN_EXPANSION->light, sTerrainRingSize * sizeof(TERRAIN_EXPANSION->light[0]));
+ 	}
+ }
+ 
