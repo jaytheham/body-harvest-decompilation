@@ -111,9 +111,8 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
 
 	if (d->ffcoef) {
 	    aMix(ptr++, 0, (u16)d->ffcoef, buff1, buff2);
-	    if (!d->rs && !d->lp) {
-		ptr = _saveBuffer(r, out_ptr, buff2, outCount, ptr);
-	    }
+	    /* The final non-resampled store writes this same buffer.
+	     * Feedback between the two stores modifies only buff1. */
 	}
 	
 	if (d->fbcoef) {
