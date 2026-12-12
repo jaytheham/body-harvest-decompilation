@@ -340,5 +340,11 @@ ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
 void            _init_lpfilter(ALLowPass *lp);
 
+/* Audio state normally resides in direct-mapped RDRAM. Preserve the SDK's
+ * TLB lookup for other addresses. Pass a side-effect-free buffer address. */
+#define AL_BUFFER_PHYSICAL(buffer) \
+    ((((u32)(buffer) & 0xC0000000U) == 0x80000000U) ? \
+        ((u32)(buffer) & 0x1FFFFFFFU) : osVirtualToPhysical(buffer))
+
 #endif
 
