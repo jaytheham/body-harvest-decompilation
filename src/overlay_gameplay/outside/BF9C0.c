@@ -32,7 +32,6 @@
 #define TERRAIN_MAX_BLOCKS ((TERRAIN_MAX_WIDTH + 6) / 4)
 /* One spare entry keeps the two road lists from crossing at their shared boundary. */
 #define TERRAIN_MAX_ROADS (TERRAIN_MAX_WIDTH * TERRAIN_MAX_WIDTH + 1)
-#define TERRAIN_WATER_SIDE (TERRAIN_MAX_WIDTH / 2 + 2)
 
 /* A block uses up to 25 vertices plus four per road. Reserving 128 commands per block
  * covers palette setup, eight texture loads, and the triangles and tile setup for
@@ -41,8 +40,6 @@
 typedef struct {
 	Gfx list[TERRAIN_MAX_BLOCKS * TERRAIN_MAX_BLOCKS * 128 + 256];
 	Vtx vertices[TERRAIN_MAX_PATCH * TERRAIN_MAX_PATCH + TERRAIN_MAX_ROADS * 4];
-	Gfx waterList[2048];
-	Vtx waterVertices[TERRAIN_WATER_SIDE][TERRAIN_WATER_SIDE];
 } TerrainFrame;
 
 typedef struct {
@@ -2859,113 +2856,6 @@ static void prepareWaterAxis(WaterAxisSample *axis, s32 origin, s32 step, s32 ph
 	}
 }
 
-static void DrawExtendedWater(void) {
-	TerrainFrame *frame = &TERRAIN_EXPANSION->frames[D_80031B84_32784];
-	Gfx *gfx = frame->waterList;
-	Vtx (*vertices)[TERRAIN_WATER_SIDE] = frame->waterVertices;
-	u8 dry[TERRAIN_WATER_SIDE][TERRAIN_WATER_SIDE];
-	s32 startX = (D_80151DD8.mapPosX & ~1) - 0x80;
-	s32 startZ = (D_80151DD8.mapPosY & ~1) - 0x80;
-	s32 cols = ((D_80151DD8.mapPosX & 1) + sTerrainPatchSize) / 2 + 1;
-	s32 rows = ((D_80151DD8.mapPosY & 1) + sTerrainPatchSize) / 2 + 1;
-	Unk80052B2C *camera = D_80052B2C;
-	s32 maxAlpha = currentLevel == LEVEL_GREECE ? 0xC8 : 0x64;
-	u32 wavePhase = D_80052A8C * 700U;
-	s32 alphaSquareX[TERRAIN_WATER_SIDE];
-	s32 alphaSquareZ[TERRAIN_WATER_SIDE];
-	s16 wave[2][2];
-	s32 distanceMultiplier = terrainDistanceMultiplier;
-	s16 delta;
-	s32 x;
-	s32 z;
-	s32 tx;
-	s32 tz;
-	s32 col;
-	s32 row;
-	s32 depth;
-	s32 alpha;
-	s32 batch;
-	s32 cells;
-	s32 i;
-	Vtx *vertex;
-
-	if (gameplayMode == GAMEPLAY_MODE_UNKB || gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) {
-		camera = &D_80157F08;
-	}
-	for (col = 0; col < cols; col++) {
-		delta = ((startX + 2 * col) * 256 - (s32)camera->unk0) / distanceMultiplier;
-		alphaSquareX[col] = delta * delta;
-	}
-	for (row = 0; row < rows; row++) {
-		delta = ((startZ + 2 * (rows - row - 1)) * 256 - (s32)camera->unk8) / distanceMultiplier;
-		alphaSquareZ[row] = delta * delta;
-	}
-	for (row = 0; row < 2; row++) {
-		for (col = 0; col < 2; col++) {
-			wave[row][col] = coss(wavePhase + col * 0x58AC + row * 0x9B14);
-		}
-	}
-	for (row = 0; row < rows; row++) {
-		tz = startZ + 2 * (rows - row - 1);
-		z = tz * 256;
-		for (col = 0; col < cols; col++) {
-			tx = startX + 2 * col;
-			x = tx * 256;
-			depth = waterLevel - (terrainHeightmap[(s16)z >> 8].col[(s16)x >> 8] & 0x3F) * 32;
-			dry[row][col] = depth < -0x20;
-			vertex = &vertices[row][col];
-			vertex->v.ob[0] = x;
-			vertex->v.ob[1] = waterLevel;
-			vertex->v.ob[2] = z;
-			if (depth > 0) {
-				vertex->v.ob[1] += (wave[(tz / 2) & 1][(tx / 2) & 1] * (depth / 10)) / 32768;
-			}
-			vertex->v.flag = 0;
-			vertex->v.tc[0] = (cols / 2 - col) * 1024;
-			vertex->v.tc[1] = (rows / 2 - row) * 1024;
-			vertex->v.cn[0] = vertex->v.cn[1] = vertex->v.cn[2] = 0;
-			alpha = 200 - (s32)((u32)alphaSquareX[col] + alphaSquareZ[row]) / 75000;
-			if (alpha > maxAlpha) {
-				alpha = maxAlpha;
-			}
-			if (alpha < 0) {
-				alpha = 0;
-			}
-			vertex->v.cn[3] = alpha;
-		}
-	}
-
-	gSPDisplayList(displayListCursor++, K0_TO_PHYS(frame->waterList));
-	for (row = 0; row < rows - 1; row++) {
-		for (batch = 0; batch < cols - 1; batch += 15) {
-			cells = (cols - 1 - batch < 15) ? cols - 1 - batch : 15;
-			for (i = 0; i < cells; i++) {
-				col = batch + i;
-				if (!(dry[row][col] && dry[row][col + 1] && dry[row + 1][col] && dry[row + 1][col + 1])) {
-					break;
-				}
-			}
-			if (i == cells) {
-				continue;
-			}
-			gSPVertex(gfx++, &vertices[row][batch], cells + 1, 0);
-			gSPVertex(gfx++, &vertices[row + 1][batch], cells + 1, 16);
-			for (; i < cells; i++) {
-				col = batch + i;
-				if (dry[row][col] && dry[row][col + 1] && dry[row + 1][col] && dry[row + 1][col + 1]) {
-					continue;
-				}
-				if ((col + startX / 2) & 1) {
-					gSP2Triangles(gfx++, i, i + 1, i + 16, 0, i + 1, i + 17, i + 16, 0);
-				} else {
-					gSP2Triangles(gfx++, i, i + 1, i + 17, 0, i, i + 17, i + 16, 0);
-				}
-			}
-		}
-	}
-	gSPEndDisplayList(gfx++);
-}
-
 /* Draw water surfaces: textured quads with scrolling UV animation */
 // US func_800BA5B0_C9560
 void DrawVtxBufferWater(u8 arg0, s32 unused) {
@@ -3076,11 +2966,6 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 	gDPPipeSync(displayListCursor++);
-
-	if (terrainDistanceMultiplier > 1) {
-		DrawExtendedWater();
-		return;
-	}
 
 	texXBase = waterX % 0x200;
 	waterX -= texXBase;
