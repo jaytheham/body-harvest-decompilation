@@ -2448,6 +2448,26 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	return 1;
 }
 
+static s32 ClassifyExtendedConePoint(s32 dx, s32 dz, s16 yaw, s32 halfCone)
+{
+	s32 left = terrainConePlanes.leftX * dz - terrainConePlanes.leftZ * dx;
+	s32 right = terrainConePlanes.rightZ * dx - terrainConePlanes.rightX * dz;
+	s16 angle;
+
+	if (left < -(1 << 23) || right < -(1 << 23)) {
+		return 0;
+	}
+	if (left > (1 << 23) && right > (1 << 23)) {
+		return 1;
+	}
+	angle = Atan2s(dx, dz);
+	if (yaw < -0x4000 || yaw > 0x4000) {
+		angle += 0x8000;
+		yaw += 0x8000;
+	}
+	return yaw - halfCone < angle && angle < yaw + halfCone;
+}
+
 /* World-space bounding box frustum cull: checks tile against camera position + angle */
 s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 	s16 objX;
@@ -2477,6 +2497,22 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 		}
 	}
 
+	if (sDrawingExtendedTerrain && cullConeAngle > 0 && cullConeAngle <= 0x8000 &&
+	    terrainConePlanes.yaw == (s16)angleOffset && terrainConePlanes.cone == cullConeAngle &&
+	    arg0 + arg2 <= 32767 && arg1 + arg3 <= 32767) {
+		s32 dx = arg0 - objX;
+		s32 dz = arg1 - objZ;
+		if (dx >= -32767 && dz >= -32767 && dx + arg2 <= 32767 && dz + arg3 <= 32767) {
+			s32 halfCone = cullConeAngle >> 1;
+			D_8014F854 =
+				ClassifyExtendedConePoint(dx + (arg2 >> 1), dz + (arg3 >> 1), angleOffset, halfCone) ||
+				ClassifyExtendedConePoint(dx, dz, angleOffset, halfCone) ||
+				ClassifyExtendedConePoint(dx + arg2, dz, angleOffset, halfCone) ||
+				ClassifyExtendedConePoint(dx, dz + arg3, angleOffset, halfCone) ||
+				ClassifyExtendedConePoint(dx + arg2, dz + arg3, angleOffset, halfCone);
+			return D_8014F854;
+		}
+	}
 	D_8014F854 =
 		func_800B9228_C81D8(arg0 + (arg2 >> 1), arg1 + (arg3 >> 1), objX, objZ, angleOffset) ||
 		func_800B9228_C81D8(arg0, arg1, objX, objZ, angleOffset) ||
