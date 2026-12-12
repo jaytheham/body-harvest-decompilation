@@ -2413,6 +2413,35 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 
 	diffX = arg0 - arg3;
 	diffZ = arg1 - (s16)arg4;
+	/* Stay on the original path near either cone edge or on wrapped
+	 * distances. The dead band covers the angle and sine table errors. */
+	if ((u32)(diffX + 8192) <= 16384 && (u32)(diffZ + 8192) <= 16384 &&
+		(u32)arg2 <= 1024 && cullConeAngle > 0 && cullConeAngle <= 0x8000) {
+		s32 halfCone = cullConeAngle >> 1;
+		s32 left;
+		s32 right;
+		s32 margin = arg2 * 32768 + (1 << 23);
+
+		if (diffX * diffX + diffZ * diffZ >= 4000 * 4000) {
+			return 0;
+		}
+		if (terrainConePlanes.yaw != (s16)arg5 || terrainConePlanes.cone != cullConeAngle) {
+			terrainConePlanes.yaw = arg5;
+			terrainConePlanes.cone = cullConeAngle;
+			terrainConePlanes.leftX = coss(arg5 - halfCone);
+			terrainConePlanes.leftZ = sins(arg5 - halfCone);
+			terrainConePlanes.rightX = coss(arg5 + halfCone);
+			terrainConePlanes.rightZ = sins(arg5 + halfCone);
+		}
+		left = terrainConePlanes.leftX * diffZ - terrainConePlanes.leftZ * diffX;
+		right = terrainConePlanes.rightZ * diffX - terrainConePlanes.rightX * diffZ;
+		if (left < -margin || right < -margin) {
+			return 0;
+		}
+		if (left > (1 << 23) && right > (1 << 23)) {
+			return 1;
+		}
+	}
 	dist = sqrtf((f32)(((s16)diffX * (s16)diffX) + ((s16)diffZ * (s16)diffZ)));
 	angle = Atan2s((f32)(s16)diffX, (f32)(s16)diffZ) - arg5;
 	angle += cullConeAngle / 2;
