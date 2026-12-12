@@ -2153,7 +2153,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 	} sp100;
 	s32 spF4[3];
 	s32 spE8[3];
-	Mtx spA8;
+	static const LookAt reflection = gdSPDefLookAt(-128, 0, 0, 0, 127, 0);
 
 	if (D_80157FF0[arg0] != -1) {
 		return;
@@ -2175,7 +2175,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 		work.gfx = displayListCursor++;
 		work.gfx->words.w1 = 0;
 		work.gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
-		guLookAtReflect(&spA8, &walker->lookAt, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 50.0f, 0.0f, 1.0f, 0.0f);
+		walker->lookAt = reflection;
 		gSPLookAt(displayListCursor++, &walker->lookAt);
 		gDPPipeSync(displayListCursor++);
 	}
