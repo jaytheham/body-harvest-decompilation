@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
+#include "core/terrain_lookup.h"
 #include "core/surface_properties.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/101840.h"
@@ -7984,12 +7985,40 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 	func_800FAD10_109CC0();
 }
 
+static u32 vehicleSurfaceMasks[4];
+
+static s32 vehicleTerrainCanDamage(void) {
+	s32 level = currentLevel - 1;
+	s32 i;
+	u32 mask, surface;
+
+	if (gameplayMode == GAMEPLAY_MODE_UNKB) return 0;
+	if ((u32)level >= 4 || D_8003E3A0_3EFA0.unk8 == 0x1F5) return 1;
+	mask = vehicleSurfaceMasks[level];
+	if (!mask) {
+		mask = 1; /* The no-material tile selects surface zero. */
+		for (i = 0; i < 256; i++) {
+			surface = D_8003E460_3F060[level * 192 + i];
+			if (surface >= 29) return 1;
+			mask |= 1U << surface;
+		}
+		vehicleSurfaceMasks[level] = mask;
+	}
+	/* Surface properties are editable, even while a level is loaded. */
+	for (i = 0; mask; i++, mask >>= 1) {
+		if ((mask & 1) && D_8003E290_3EE90[i].unk8 == 0x1F5) return 1;
+	}
+	return 0;
+}
+
 void func_80112F98_121F48(void)
 {
 	s32 i;
 	f64 scale;
 	u16 angle;
 	s16 yawCos;
+	VehicleInstance *lastSurface = NULL;
+	s32 canDamage = vehicleTerrainCanDamage();
 	scale = 1.1;
 	i = 0x80;
 	while (i--)
@@ -8017,8 +8046,15 @@ void func_80112F98_121F48(void)
 			yawCos = sins(angle);
 			MoveVehicleZ(vehicle, (f32)((((((f32)coss((u16)vehicle->elevation))) / 32768.0) * ((((f32)yawCos)) / 32768.0)) * ((f64)vehicle->forwardSpeed)));
 		}
-		func_801098E8_118898(vehicle);
-		func_80109B74_118B24(vehicle);
+		if (canDamage) {
+			func_801098E8_118898(vehicle);
+			func_80109B74_118B24(vehicle);
+		} else {
+			lastSurface = vehicle;
+		}
+	}
+	if (lastSurface != NULL) {
+		func_801098E8_118898(lastSurface);
 	}
 }
 
