@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include <stddef.h>
 #include "common.h"
 #include "core/FD80.h"
 #include "core/linker_symbols.h"
@@ -3782,9 +3783,24 @@ void DoBootToStartMenuSequence(void) {
 			ShowNoControllerScreen();
 		}
 		ShowClearSaveScreen();
-		ShowCopyrightScreen();
-		ShowPublisherLogoScreen();
-		ShowDmaLogoScreen();
+		// The clear-save screen has polled the controller. Let any pending erase take priority.
+		if (D_800476A0 != 4 && currentControllerStates[CONTROLLER_ONE].errno == 0 &&
+			(currentControllerStates[CONTROLLER_ONE].button & BUTTON_Z) &&
+			validateSaveVersionAndChecksum(offsetof(SaveData, slots), sizeof(SaveSlotData))) {
+			u8 saveFileName[7];
+
+			getSaveFileName(0, saveFileName);
+			if (saveFileName[1] != 'm') {
+				guess_loadSavedGame(0);
+				D_80052AE8.unk30 = GetSaveFileTotalScore(0);
+				currentFrontendState = FE_STATE_START_GAMEPLAY;
+			}
+		}
+		if (currentFrontendState != FE_STATE_START_GAMEPLAY) {
+			ShowCopyrightScreen();
+			ShowPublisherLogoScreen();
+			ShowDmaLogoScreen();
+		}
 	}
 
 	fileSelectCycle = 0;
