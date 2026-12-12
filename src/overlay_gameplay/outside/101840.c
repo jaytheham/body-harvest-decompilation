@@ -1141,6 +1141,10 @@ void func_800F54AC_10445C(Vec3f *arg0, Vec3f *arg1) {
 	}
 }
 
+/* A single DrawLegs pass owns these two TMEM slots. Each material's
+ * first texture starts at word 0 and its second starts at word 256. */
+static s32 activeLimbMaterial;
+
 void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 {
   f32 sinA;
@@ -1387,15 +1391,18 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   vertexCursor->v.cn[3] = 0xFF;
   vertexCursor++;
 
-  gDPPipeSync(displayListCursor++);
-  gSPSetGeometryMode(displayListCursor++, 0x00010000);
-  gSPClearGeometryMode(displayListCursor++, 0x00020000);
-  gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);
-  gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
-  gDPPipeSync(displayListCursor++);
+  if (activeLimbMaterial != 0) {
+    gDPPipeSync(displayListCursor++);
+    gSPSetGeometryMode(displayListCursor++, G_FOG);
+    gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+    gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
+  }
+  gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
   gSPVertex(displayListCursor++, ((u32) (&vertexCursor[-14])) & 0x1FFFFFFF, 14, 0);
-  gDPLoadTextureBlock(displayListCursor++, D_1014080, 0, G_IM_SIZ_16b, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-  gDPPipeSync(displayListCursor++);
+  if (activeLimbMaterial != 0) {
+		gDPLoadMultiBlock(displayListCursor++, D_1014080, 0, 0, 0, G_IM_SIZ_16b, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
+	}
+
   gSP1Triangle(displayListCursor++, 3, 8, 5, 0);
   gSP1Triangle(displayListCursor++, 4, 8, 3, 0);
   gSP1Triangle(displayListCursor++, 8, 9, 5, 0);
@@ -1404,8 +1411,12 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   gSP1Triangle(displayListCursor++, 0, 4, 3, 0);
   gSP1Triangle(displayListCursor++, 0, 5, 2, 0);
   gSP1Triangle(displayListCursor++, 0, 3, 5, 0);
-  gDPLoadTextureBlock(displayListCursor++, D_1013E80, 0, G_IM_SIZ_16b, 16, 16, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
-  gDPPipeSync(displayListCursor++);
+  if (activeLimbMaterial != 0) {
+		gDPLoadMultiBlock(displayListCursor++, D_1013E80, 256, 1, 0, G_IM_SIZ_16b, 16, 16, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
+		activeLimbMaterial = 0;
+	}
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
+
   gSP1Triangle(displayListCursor++, 11, 10, 6, 0);
   gSP1Triangle(displayListCursor++, 11, 6, 12, 0);
   gSP1Triangle(displayListCursor++, 11, 10, 7, 0);
@@ -1466,7 +1477,6 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	phase = Atan2s(start[2] - end[2], start[0] - end[0]);
 	sinAngle = (f32)sins(phase + 0x4000) / 32768.0;
 	rawCosine = coss(phase + 0x4000);
-	gDPPipeSync(displayListCursor++);
 
 	projectionScale = radius * 2;
 	stepX = (s16)(direction.vector.x * projectionScale);
@@ -1750,22 +1760,29 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	vertexCursor->v.cn[3] = 0xFF;
 	vertexCursor++;
 
-	gDPPipeSync(displayListCursor++);
-	gSPSetGeometryMode(displayListCursor++, G_FOG);
-	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+	if (activeLimbMaterial != 1) {
+		gDPPipeSync(displayListCursor++);
+		gSPSetGeometryMode(displayListCursor++, G_FOG);
+		gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
+	}
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
-	gDPPipeSync(displayListCursor++);
 	gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-19]), 19, 0);
-	gDPPipeSync(displayListCursor++);
-	gDPLoadTextureBlock(displayListCursor++, D_1014880, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
+
+	if (activeLimbMaterial != 1) {
+		gDPLoadMultiBlock(displayListCursor++, D_1014880, 0, 0, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
+	}
 	gSP1Triangle(displayListCursor++, 0, 1, 4, 0);
 	gSP1Triangle(displayListCursor++, 0, 4, 3, 0);
 	gSP1Triangle(displayListCursor++, 0, 3, 5, 0);
 	gSP1Triangle(displayListCursor++, 0, 5, 2, 0);
-	gDPLoadTextureBlock(displayListCursor++, D_1014080, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16,
+	if (activeLimbMaterial != 1) {
+		gDPLoadMultiBlock(displayListCursor++, D_1014080, 256, 1, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16,
 		0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	gDPPipeSync(displayListCursor++);
+		activeLimbMaterial = 1;
+	}
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
+
 	gSP1Triangle(displayListCursor++, 18, 6, 8, 0);
 	gSP1Triangle(displayListCursor++, 18, 8, 7, 0);
 	gSP1Triangle(displayListCursor++, 18, 7, 6, 0);
@@ -1997,23 +2014,30 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   } while (0);
   if (sideX) {}
   vertexCursor++;
-  gDPPipeSync(displayListCursor++);
-  gSPSetGeometryMode(displayListCursor++, G_FOG);
-  gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+  if (activeLimbMaterial != 2) {
+    gDPPipeSync(displayListCursor++);
+    gSPSetGeometryMode(displayListCursor++, G_FOG);
+    gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+    gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
+  }
   gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-  gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
-  gDPPipeSync(displayListCursor++);
-  gDPLoadTextureBlock(displayListCursor++, D_1014480, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
+  if (activeLimbMaterial != 2) {
+		gDPLoadMultiBlock(displayListCursor++, D_1014480, 0, 0, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                       G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+	}
   gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-10]), 10, 0);
   gSP1Triangle(displayListCursor++, 0, 1, 3, 0);
   gSP1Triangle(displayListCursor++, 0, 3, 2, 0);
   gSP1Triangle(displayListCursor++, 0, 2, 1, 0);
   gSP1Triangle(displayListCursor++, 1, 2, 3, 0);
   if (arg2) {}
-  gDPLoadTextureBlock(displayListCursor++, D_1014680, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
+  if (activeLimbMaterial != 2) {
+		gDPLoadMultiBlock(displayListCursor++, D_1014680, 256, 1, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                       G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-  gDPPipeSync(displayListCursor++);
+		activeLimbMaterial = 2;
+	}
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
+
   gSP1Triangle(displayListCursor++, 6, 9, 7, 0);
   gSP1Triangle(displayListCursor++, 6, 7, 4, 0);
   gSP1Triangle(displayListCursor++, 4, 7, 8, 0);
@@ -2475,12 +2499,16 @@ void DrawLegs(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPTileSync(displayListCursor++);
 
+	activeLimbMaterial = -1;
 	i = 0;
 	do {
 		func_800F8B24_107AD4(i);
 		i++;
 	} while (i != 8);
 
+	if (activeLimbMaterial == 0 || activeLimbMaterial == 1) {
+		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+	}
 	gDPPipeSync(displayListCursor++);
 	gSPClearGeometryMode(displayListCursor++, G_TEXTURE_GEN);
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING);
