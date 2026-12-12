@@ -2252,51 +2252,32 @@ void func_800B91C8_C8178(s16 arg0, s16 arg1, s32 arg2) {
 	D_8014F838 = 1;
 }
 
-s32 func_800B9228_C81D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
-	s16 tempV1;
-	s16 tempT0;
-	s32 n0;
-	s32 n2;
-	s32 abs0;
-	s32 dx;
+s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
+	s32 dx, dz, distanceSquared;
+	s32 halfCone;
+	s16 angle;
 
-	tempT0 = cullConeAngle >> 1;
-	if ((cullDisabled != 0) || (cullConeAngle == -0x8000U)) {
+	if (cullDisabled != 0 || cullConeAngle == -0x8000U) {
 		return 1;
 	}
-
-	dx = arg0 - arg2;
-	tempV1 = Atan2s((f32)dx, (f32)(arg1 - arg3));
-
-	if ((arg4 < -0x4000) || (arg4 >= 0x4001)) {
-		tempV1 += 0x8000;
-		arg4 += 0x8000;
+	dx = x - eyeX;
+	dz = z - eyeZ;
+	/* Retail treats a nonpositive wrapped 32-bit sum as distance zero. The
+	 * two integers immediately below 4500 squared cannot be sums of squares
+	 * (residues 6 and 7 modulo 8), so float rounding cannot move a valid
+	 * integer distance across this threshold. */
+	distanceSquared = (u32)dx * dx + (u32)dz * dz;
+	if (distanceSquared >= 4500 * 4500) {
+		return 0;
 	}
 
-	if ((arg4 - tempT0) < tempV1) {
-		if (tempV1 < (arg4 + tempT0)) {
-			n0 = -dx;
-			if (n0 < dx)
-				abs0 = dx;
-			else
-				abs0 = n0;
-			n2 = -(arg1 - arg3);
-			if (n2 < (arg1 - arg3))
-				n0 = (arg1 - arg3);
-			else
-				n0 = n2;
-			n2 = (abs0 * abs0) + (n0 * n0);
-			if (!(n2 <= 0)) {
-				n0 = sqrtf((f32) n2);
-			} else {
-				n0 = 0;
-			}
-			if (n0 < 0x1194)
-				return 1;
-		}
+	halfCone = cullConeAngle >> 1;
+	angle = Atan2s(dx, dz);
+	if (yaw < -0x4000 || yaw > 0x4000) {
+		angle += 0x8000;
+		yaw += 0x8000;
 	}
-
-	return 0;
+	return yaw - halfCone < angle && angle < yaw + halfCone;
 }
 
 s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
