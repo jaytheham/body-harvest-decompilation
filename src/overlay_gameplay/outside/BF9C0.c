@@ -1685,252 +1685,69 @@ s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg
 }
 
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
-void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, u8 arg6) {
-	Vtx *v;
-	s16 width;
-	s16 height;
-	s16 stackPad;
-	s16 y;
-	s16 cols;
-	s16 rows;
-	u16 tile;
-	u16 orders[8][16];
+void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette) {
+	s32 width = right - left;
+	s32 height = bottom - top;
+	s32 stride = width + 1;
+	u8 counts[8] = {0};
 	u16 tiles[8][16];
-	s16 counts[8];
-	s32 order;
-	s16 b;
-	s16 x;
-	u8 modeByte;
+	u8 orders[8][16];
+	s32 bucket, index, x, y, order, mapIndex;
+	u16 tile;
+	s32 tileState;
+	s32 visibilityMode;
+	Vtx *v;
 
-	for (y = 0; y < 8; y++) {
-		counts[y] = -1;
+	/* The source grid stays in the graphics task's vertex buffer. Load each
+	 * row directly into the same consecutive RSP slots as the packed copy. */
+	for (y = 0; y <= height; y++) {
+		gSPVertex(displayListCursor++, &vertices[y * 18], stride, 4 + y * stride);
 	}
-
-	if ((arg1 == 0) && (arg2 == 0) && (arg3 == 4) && (arg4 == 4)) {
-		y = 0;
-		do {
-			vertexCursor[0] = arg0[y * 18 + 0];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 1];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 2];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 3];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 4];
-			vertexCursor++;
-			y++;
-		} while (y < 5);
-
-		gSPVertex(displayListCursor++, &vertexCursor[-0x19], 25, 4);
-
-		modeByte = (u8)D_8014F854;
-
-		for (y = 0; y < 4; y++) {
-			for (x = 0; x < 4; x++) {
-				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
-				v = &(&(&vertexCursor[-0x19])[y * 5])[x];
-
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
-					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
-						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
-						++counts[b];
-
-						tiles[b][counts[b]] = tile;
-						orders[b][counts[b]] = (y * 5) + x;
-					}
-				}
-			}
-		}
-
-		for (y = 0; y < 8; y++) {
-			if (counts[y] == -1) {
+	visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
+	for (y = 0; y < height; y++) {
+		for (x = 0; x < width; x++) {
+			v = &vertices[y * 18 + x];
+			mapIndex = firstTile + y * 256 + x;
+			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
+			if (visibilityMode == 1 && !func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 256, 256)) {
 				continue;
 			}
-
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
-			for (x = 0; x <= counts[y]; x++) {
-				tile = tiles[y][x];
-
-				gDPTileSync(displayListCursor++);
-				gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((((u8)((tile & 0x3C0) >> 6)) % 2) << 7), G_TX_RENDERTILE, 0,
-					(((tile & 0x2000) >> 13) & 3), 5, G_TX_NOLOD,
-					(((tile & 0x4000) >> 14) & 3), 5, G_TX_NOLOD);
-				order = (s16)(orders[y][x] + 4);
-				gSP2Triangles(displayListCursor++, order + 1, order, order + 5, 0, order + 1, order + 5, order + 6, 0);
+			if ((tile & 0x8000) && !func_800B5EE4_C4E94(tile, vertices, y, x, y, palette)) {
+				continue;
 			}
+			bucket = (tile >> 7) & 7;
+			index = counts[bucket]++;
+			tiles[bucket][index] = tile;
+			orders[bucket][index] = 4 + y * stride + x;
 		}
-		return;
 	}
-
-	if (((arg3 - arg1) * (arg4 - arg2)) < 0xC) {
-		width = arg3 - arg1;
-		height = arg4 - arg2;
-		cols = width + 1;
-		rows = height + 1;
-
-		for (y = 0; y < rows; y++) {
-			for (x = 0; x < cols; x++) {
-				vertexCursor[0] = arg0[(y * 0x12) + x];
-				vertexCursor++;
-			}
+	for (bucket = 0; bucket < 8; bucket++) {
+		if (!counts[bucket]) {
+			continue;
 		}
-
-		gSPVertex(displayListCursor++, vertexCursor - rows * cols, rows * cols, 4);
-		modeByte = D_8014F854;
-
-		for (y = 0; y < height; y++) {
-			for (x = 0; x < width; x++) {
-				if ((y << 8) == arg5) {}
-				if ((((height + 1) * (width + 1)) << 4) == x) {}
-				if (((y * (width + 1)) << 4) == x) {}
-				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
-				v = &(&(vertexCursor - (height + 1) * (width + 1))[y * (width + 1)])[x];
-
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
-					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
-						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
-						++counts[b];
-
-						tiles[b][counts[b]] = tile;
-						orders[b][counts[b]] = (y * cols) + x;
-					}
-				}
-			}
-		}
-
-		for (y = 0; y < 8; y++) {
-			if (counts[y] == -1) {
-				continue;
-			}
-
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
-			for (x = 0; x <= counts[y]; x++) {
-				if (((u32)x << 16) == _SHIFTL(G_RDPTILESYNC, 24, 8)) {}
-				tile = tiles[y][x];
-
-				gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((((u8)((tile & 0x3C0) >> 6)) % 2) << 7), G_TX_RENDERTILE, 0,
-					(((tile & 0x2000) >> 13) & 3), 5, G_TX_NOLOD,
-					(((tile & 0x4000) >> 14) & 3), 5, G_TX_NOLOD);
-				order = (s16)(orders[y][x] + 4);
-				gSP2Triangles(displayListCursor++, order + 1, order, order + cols, 0, order + 1, order + cols, order + 1 + cols, 0);
-			}
-		}
-		return;
-	}
-
-	if ((arg4 - arg2) == 4) {
-		cols = 4;
-		rows = 5;
-
-		for (y = 0; y < 5; y++) {
-			vertexCursor[0] = arg0[y * 18 + 0];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 1];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 2];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 3];
-			vertexCursor++;
-		}
-
-		gSPVertex(displayListCursor++, &vertexCursor[-(rows * cols)], (rows * cols), 4);
-		modeByte = D_8014F854;
-
-		for (y = 0; y < 4; y++) {
-			for (x = 0; x < 3; x++) {
-				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
-				v = &(&(&vertexCursor[-(rows * cols)])[y * cols])[x];
-
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
-					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
-						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
-						++counts[b];
-
-						tiles[b][counts[b]] = tile;
-						orders[b][counts[b]] = (y * cols) + x;
-					}
-				}
-			}
-		}
-
-		for (y = 0; y < 8; y++) {
-			if (counts[y] == -1) {
-				continue;
-			}
-
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
-			for (x = 0; x <= counts[y]; x++) {
-				tile = tiles[y][x];
-
+		gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(palette * 8 + bucket) * 2048]),
+		                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
+		                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		tileState = -1;
+		for (index = 0; index < counts[bucket]; index++) {
+			tile = tiles[bucket][index];
+			if ((tile & 0x6040) != tileState) {
 				gDPTileSync(displayListCursor++);
-				gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((((u8)((tile & 0x3C0) >> 6)) % 2) << 7), G_TX_RENDERTILE, 0,
-					(((tile & 0x2000) >> 13) & 3), 5, G_TX_NOLOD,
-					(((tile & 0x4000) >> 14) & 3), 5, G_TX_NOLOD);
-				order = (s16)(orders[y][x] + 4);
-				gSP2Triangles(displayListCursor++, order + 1, order, order + 4, 0, order + 1, order + 4, order + 5, 0);
+				gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((tile >> 6) & 1) * 128,
+				           G_TX_RENDERTILE, 0, (tile >> 13) & 1, 5, G_TX_NOLOD,
+				           (tile >> 14) & 1, 5, G_TX_NOLOD);
+				tileState = tile & 0x6040;
+			}
+			order = orders[bucket][index];
+			/* The 4x3 edge block uses a different leading vertex. */
+			if (width == 4 && height == 3) {
+				gSP2Triangles(displayListCursor++, order, order + stride, order + 1, 0,
+				              order + 1, order + stride, order + stride + 1, 0);
+			} else {
+				gSP2Triangles(displayListCursor++, order + 1, order, order + stride, 0,
+				              order + 1, order + stride, order + stride + 1, 0);
 			}
 		}
-		return;
-	} else {
-		cols = 5;
-		rows = 4;
-
-		for (y = 0; y < 4; y++) {
-			vertexCursor[0] = arg0[y * 18 + 0];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 1];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 2];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 3];
-			vertexCursor++;
-			vertexCursor[0] = arg0[y * 18 + 4];
-			vertexCursor++;
-		}
-
-		gSPVertex(displayListCursor++, &vertexCursor[-(rows * cols)], (rows * cols), 4);
-		modeByte = D_8014F854;
-
-		for (y = 0; y < 3; y++) {
-			for (x = 0; x < 4; x++) {
-				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
-				v = &(&(&vertexCursor[-(rows * cols)])[y * cols])[x];
-
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
-					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
-						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
-						++counts[b];
-
-						tiles[b][counts[b]] = tile;
-						orders[b][counts[b]] = (y * cols) + x;
-					}
-				}
-			}
-		}
-
-		for (y = 0; y < 8; y++) {
-			if (counts[y] == -1) {
-				continue;
-			}
-
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(((arg6 * 8) + y) << 11)]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
-			for (x = 0; x <= counts[y]; x++) {
-				tile = tiles[y][x];
-
-				gDPTileSync(displayListCursor++);
-				gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((((u8)((tile & 0x3C0) >> 6)) % 2) << 7), G_TX_RENDERTILE, 0,
-					(((tile & 0x2000) >> 13) & 3), 5, G_TX_NOLOD,
-					(((tile & 0x4000) >> 14) & 3), 5, G_TX_NOLOD);
-				order = (s16)(orders[y][x] + 4);
-				gSP2Triangles(displayListCursor++, order, order + 5, order + 1, 0, order + 1, order + 5, order + 6, 0);
-			}
-		}
-		return;
 	}
 }
 
