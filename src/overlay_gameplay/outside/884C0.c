@@ -2158,43 +2158,16 @@ s32 func_8007E500_8D4B0(EntityInstance *arg0, EntityType *arg1, EntityInstance *
 
 // AI - Picks alienTypes/vehicleTypes via arg1->unkD/unk1A, saves/restores unk8, calls func_8007E500_8D4B0.
 s32 func_8007E608_8D5B8(AlienInstance *arg0, EntityInstance *arg1) {
-	AlienType *type0;
+	EntityType *type0 = (EntityType *)&alienTypes[arg0->typeIndex];
 	EntityType *type1;
-	u32 saved0;
-	u32 saved1;
-	s32 result;
-	s32 vehicleState;
-	int new_var;
-	s32 state;
 
-	type0 = &alienTypes[arg0->typeIndex];
-	vehicleState = -2;
-	state = arg1->unkD;
-	if (vehicleState == (state ^ 0)) {
+	if (arg1->unkD == -2) {
 		type1 = (EntityType *)&vehicleTypes[arg1->typeIndex];
 	} else {
 		type1 = (EntityType *)&alienTypes[arg1->typeIndex];
 	}
-	saved0 = type0->unk8;
-	saved1 = type1->unk8;
-	if (vehicleState != state) {
-		state = currentLevel;
-		if (state == 1) {
-			if (((arg0->typeIndex != 0xD) || (arg1->typeIndex == 9)) && (new_var = arg1->typeIndex == 0xD) && (arg0->typeIndex != 9)) {
-			}
-		} else if (state == 2) {
-			if (arg0->typeIndex != 0xD) {
-				saved0 = (u64)saved0;
-			}
-			if (arg1->typeIndex != 0xD) {
-				saved1 = (u64)saved1;
-			}
-		}
-	}
-	result = func_8007E500_8D4B0((EntityInstance *)arg0, (EntityType *)type0, arg1, type1);
-	type0->unk8 = (u64) saved0;
-	type1->unk8 = saved1;
-	return result;
+
+	return func_8007E500_8D4B0((EntityInstance *)arg0, type0, arg1, type1);
 }
 
 s32 func_8007E734_8D6E4(AlienInstance *arg0, s16 arg1)
