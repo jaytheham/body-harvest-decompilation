@@ -2252,6 +2252,14 @@ void func_800B91C8_C8178(s16 arg0, s16 arg1, s32 arg2) {
 	D_8014F838 = 1;
 }
 
+typedef struct TerrainConePlanes {
+	s16 yaw;
+	u16 cone;
+	s16 leftX, leftZ, rightX, rightZ;
+} TerrainConePlanes;
+
+static TerrainConePlanes terrainConePlanes;
+
 s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	s32 dx, dz, distanceSquared;
 	s32 halfCone;
@@ -2262,6 +2270,35 @@ s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	}
 	dx = x - eyeX;
 	dz = z - eyeZ;
+	/* For the ordinary cone, classify points well away from either edge
+	 * with two integer half-plane tests. Near an edge use the retail angle:
+	 * its atan ratio is truncated to 1/1024, and sine phases to 1/4096.
+	 * At radius 4500 the combined directional error is below 1<<20 in
+	 * Q15 cross-product units. Keep wrapped long distances on the old path. */
+	if ((u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000 &&
+	    cullConeAngle > 0 && cullConeAngle <= 0x8000) {
+		s32 left, right;
+		if (dx * dx + dz * dz >= 4500 * 4500) {
+			return 0;
+		}
+		if (terrainConePlanes.yaw != yaw || terrainConePlanes.cone != cullConeAngle) {
+			halfCone = cullConeAngle >> 1;
+			terrainConePlanes.yaw = yaw;
+			terrainConePlanes.cone = cullConeAngle;
+			terrainConePlanes.leftX = coss(yaw - halfCone);
+			terrainConePlanes.leftZ = sins(yaw - halfCone);
+			terrainConePlanes.rightX = coss(yaw + halfCone);
+			terrainConePlanes.rightZ = sins(yaw + halfCone);
+		}
+		left = terrainConePlanes.leftX * dz - terrainConePlanes.leftZ * dx;
+		right = terrainConePlanes.rightZ * dx - terrainConePlanes.rightX * dz;
+		if (left < -(1 << 20) || right < -(1 << 20)) {
+			return 0;
+		}
+		if (left > (1 << 20) && right > (1 << 20)) {
+			return 1;
+		}
+	}
 	/* Retail treats a nonpositive wrapped 32-bit sum as distance zero. The
 	 * two integers immediately below 4500 squared cannot be sums of squares
 	 * (residues 6 and 7 modulo 8), so float rounding cannot move a valid
