@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
+#include "core/terrain_lookup.h"
 #include "core/surface_properties.h"
 #include "core/world_tables.h"
 #include "linker/segmented_assets.h"
@@ -1721,6 +1722,9 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	s32 red, green, blue;
 	u16 phase;
 	u8 material;
+	s32 materialRow;
+	s32 terrainGroup;
+	u16 tileType;
 	s16 height, texS, texT;
 	RingEntry *ringRow, *center;
 	EffectRgb *lights;
@@ -1744,6 +1748,7 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	for (z = 0; z < sTerrainPatchSize; z++) {
 		ringRow = &TERRAIN_TILE(rows[z].ring, 0);
 		lights = &TERRAIN_LIGHT(rows[z].ring, 0);
+		materialRow = (rows[z].position >> 10) * 64;
 		begin = sDrawingExtendedTerrain ? extendedVertexSpans[z].begin : 0;
 		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : sTerrainPatchSize;
 		for (x = begin; x < end; x++) {
@@ -1767,7 +1772,13 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 				distance = (s16)((waterLevel - height - 60) / 20);
 				height -= distance * waveCos[x];
 			}
-			material = func_800056D0_62D0(cols[x].position, rows[z].position);
+			if (sDrawingExtendedTerrain) {
+				tileType = terrainHeightmap[rows[z].position >> 8].col[cols[x].position >> 8];
+				terrainGroup = (D_8021F250[materialRow + (cols[x].position >> 10)] & 15) + (currentLevel - 1) * 12;
+				material = tileType & 0x8000 ? 0 : D_8003E460_3F060[((tileType >> 6) & 15) | (terrainGroup * 16)];
+			} else {
+				material = func_800056D0_62D0(cols[x].position, rows[z].position);
+			}
 			amplitude = 0;
 			if (material == 0x10) {
 				amplitude = currentLevel == LEVEL_COMET ? 40 : 30;
