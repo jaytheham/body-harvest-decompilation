@@ -1705,6 +1705,13 @@ static void prepareVertexAxis(TerrainVertexAxis *axis, u8 map, u8 ring, s16 scro
 	}
 }
 
+typedef struct TerrainVertexSpan {
+	u8 begin;
+	u8 end;
+} TerrainVertexSpan;
+
+static TerrainVertexSpan extendedVertexSpans[TERRAIN_MAX_PATCH];
+
 /* Build the terrain vertex patch from the active tile ring. */
 void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	TerrainVertexAxis cols[TERRAIN_MAX_PATCH], rows[TERRAIN_MAX_PATCH];
@@ -1718,6 +1725,8 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	RingEntry *ringRow, *center;
 	EffectRgb *lights;
 	Vtx *vertices = *output;
+	s32 begin;
+	s32 end;
 
 	D_8014F89A = 0;
 	D_8014F899 = D_80151DD8.ringX;
@@ -1735,7 +1744,9 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	for (z = 0; z < sTerrainPatchSize; z++) {
 		ringRow = &TERRAIN_TILE(rows[z].ring, 0);
 		lights = &TERRAIN_LIGHT(rows[z].ring, 0);
-		for (x = 0; x < sTerrainPatchSize; x++) {
+		begin = sDrawingExtendedTerrain ? extendedVertexSpans[z].begin : 0;
+		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : sTerrainPatchSize;
+		for (x = begin; x < end; x++) {
 			Vtx *v = &vertices[z * sTerrainPatchSize + x];
 
 			center = &ringRow[cols[x].ring];
@@ -2548,6 +2559,49 @@ void func_800B9AC8_C8A78(void) {
 	}
 }
 
+/* Each block shares its edge vertices with the next block. Include both edges. */
+static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS],
+									   s32 mapX, s32 mapZ, s32 width)
+{
+	s32 blockX, blockZ;
+	s32 startX, endX, row;
+	s32 firstX = mapX / 4;
+	s32 firstZ = mapZ / 4;
+	s32 lastX = (mapX + width - 1) / 4;
+	s32 lastZ = (mapZ + width - 1) / 4;
+	s32 savedVisibility = D_8014F854;
+	TerrainVertexSpan *span;
+
+	for (row = 0; row <= width; row++) {
+		extendedVertexSpans[row].begin = width + 1;
+		extendedVertexSpans[row].end = 0;
+	}
+	for (blockZ = firstZ; blockZ <= lastZ; blockZ++) {
+		for (blockX = firstX; blockX <= lastX; blockX++) {
+			if (!visibleTerrainRect(NULL, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
+				blockVisibility[blockZ - firstZ][blockX - firstX] = 0;
+				continue;
+			}
+			blockVisibility[blockZ - firstZ][blockX - firstX] = 1;
+			startX = blockX * 4 - mapX;
+			endX = startX + 5;
+			for (row = blockZ * 4 - mapZ; row <= blockZ * 4 - mapZ + 4; row++) {
+				if (row < 0 || row > width) {
+					continue;
+				}
+				span = &extendedVertexSpans[row];
+				if (startX < span->begin) {
+					span->begin = startX < 0 ? 0 : startX;
+				}
+				if (endX > span->end) {
+					span->end = endX > width + 1 ? width + 1 : endX;
+				}
+			}
+		}
+	}
+	D_8014F854 = savedVisibility;
+}
+
 // US 800B9DB8_C8D68
 void DrawTileBuffer(u8 arg0) {
 	Gfx *mainList = NULL;
@@ -2569,6 +2623,7 @@ void DrawTileBuffer(u8 arg0) {
 	u8 *textureBlock;
 	u8 palette;
 	u8 *visibility;
+	u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
 
 	if (sTerrainPatchSize != width + 1) {
 		sTerrainPatchSize = width + 1;
@@ -2589,6 +2644,7 @@ void DrawTileBuffer(u8 arg0) {
 		mainList = displayListCursor;
 		displayListCursor = frame->list;
 		vertexCursor = frame->vertices;
+		PrepareExtendedVertexSpans(blockVisibility, D_80151DD8.mapPosX, D_80151DD8.mapPosY, width);
 	} else {
 		prepareTerrainVisibility();
 	}
@@ -2636,7 +2692,17 @@ void DrawTileBuffer(u8 arg0) {
 			}
 			visibility = sDrawingExtendedTerrain ? NULL :
 				terrainVisibilityGrid.patches[(blockZ - mapZ / 4) * 5 + blockX - mapX / 4];
-			if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
+			if (sDrawingExtendedTerrain) {
+				if (!blockVisibility[blockZ - mapZ / 4][blockX - mapX / 4]) {
+					if (!cullDisabled) {
+						D_8014F854 = 0;
+					}
+					continue;
+				}
+				if (!cullDisabled) {
+					D_8014F854 = 1;
+				}
+			} else if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
 				continue;
 			}
 			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
