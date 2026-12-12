@@ -2616,19 +2616,20 @@ s32 func_8011D19C_12C14C(s8 arg0, s8 arg1) {
 	}
 }
 
-s32 func_8011D260_12C210(s8 arg0, s8 arg1) {
-	s32 temp_v0;
+s32 func_8011D260_12C210(s8 x, s8 z) {
+	u16 key = ((u8)x << 8) | (u8)z;
+	u32 slot = ((u8)x * 0x4BAD + (u8)z * 0xD) % 6500U;
+	u32 step = 0x17;
+	u8 id;
 
-	temp_v0 = func_8011D19C_12C14C(arg0, arg1);
-	if (temp_v0 == -1) {
-		return -1;
+	while ((id = D_8015D0B0[slot]) != 0xFF) {
+		if (key == D_80159DE8[slot]) {
+			return (buildingInstances[id].unk8 & 0x1000) ? id : -1;
+		}
+		slot = (slot + step) % 6500U;
+		step++;
 	}
-
-	if (((buildingInstances[temp_v0].unk8 >> 12) & 1) == 0) {
-		return -1;
-	}
-
-	return temp_v0;
+	return -1;
 }
 
 s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
