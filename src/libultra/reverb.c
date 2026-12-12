@@ -260,13 +260,13 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
         delta = delta / UNITY_PITCH;
         fratio = 1.0 - delta;  /* pitch ratio needs to be centered around 1, not zero */
       
-        /* d->rs->delta is the difference between the fractional and integer value
-         * of the samples needed. fratio * incount + rs->delta gives the number of samples 
+        /* d->rs->fraction.effect is the difference between the fractional and integer value
+         * of the samples needed. fratio * incount + rs->fraction.effect gives the number of samples
          * needed for this frame.
          */
-        fincount = d->rs->delta + (fratio * (f32)incount);
+        fincount = d->rs->fraction.effect + (fratio * (f32)incount);
         count = (s32) fincount; /* quantize to s32 */
-        d->rs->delta = fincount - (f32)count; /* calculate the round off and store */
+        d->rs->fraction.effect = fincount - (f32)count; /* calculate the round off and store */
 
         /*
          * d->rsdelta is amount the out_ptr has deviated from its starting position. 

@@ -45,7 +45,7 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
     s32         inCount;
     ALFilter    *source = f->filter.source;
     s32		incr;
-    f32         finCount;
+    s32         total;
     
 #ifdef AUD_PROFILE
     lastCnt[++cnt_index] = osGetCount();
@@ -69,9 +69,19 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 	/*
 	 * determine how many samples to generate
 	 */
-	finCount = f->delta + (f->ratio * (f32) outCnt);
-	inCount = (s32) finCount;
-	f->delta = finCount - (f32)inCount;
+	incr = f->pitchStep;
+	/* One audio chunk has at most 160 samples. The sum of Q15 units
+	 * fits the original float significand and is exact as an integer. */
+	if ((u32)incr <= 65535 && (u32)outCnt <= AL_MAX_RSP_SAMPLES && f->fraction.voice >= 0) {
+	    total = f->fraction.voice + incr * outCnt;
+	    inCount = total >> 15;
+	    f->fraction.voice = total & (UNITY_PITCH - 1);
+	} else {
+	    f32 samples = (f32)f->fraction.voice / UNITY_PITCH +
+	                  ((f32)incr / UNITY_PITCH) * outCnt;
+	    inCount = (s32)samples;
+	    f->fraction.voice = (s32)((samples - (f32)inCount) * UNITY_PITCH);
+	}
 
 	/*
 	 * ask all filters upstream from us to build their command
@@ -82,7 +92,7 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 	/*
 	 * construct our portion of the command list
 	 */
-	incr = (s32)(f->ratio * UNITY_PITCH);
+	incr = f->pitchStep;
 	aSetBuffer(ptr++, 0, inp, *outp, outCnt<<1);
 	aResample(ptr++, f->first, incr, AL_BUFFER_PHYSICAL(f->state));
 	f->first = 0;
@@ -110,7 +120,7 @@ s32 alResampleParam(void *filter, s32 paramID, void *param)
             break;
 	  
         case (AL_FILTER_RESET):
-            r->delta  = 0.0;
+            r->fraction.voice = 0;
             r->first  = 1;
             r->motion = AL_STOPPED;
             r->upitch = 0;
@@ -129,7 +139,7 @@ s32 alResampleParam(void *filter, s32 paramID, void *param)
             if (data.f > MAX_RATIO) {
                 data.f = MAX_RATIO;
             }
-            r->ratio = (f32)(s32)(data.f * UNITY_PITCH) / UNITY_PITCH;
+            r->pitchStep = (s32)(data.f * UNITY_PITCH);
             break;
             
 	case (AL_FILTER_SET_UNITY_PITCH):
