@@ -588,16 +588,7 @@ void func_800B1814_C07C4(u8 arg0, u8 arg1, u8* arg2) {
 
 // US 800B19F8_C09A8 - Clear the dynamic lighting buffer (19x19 grid of RGB values)
 void ClearDynamicLightBuffer(void) {
-	s32 i = 0;
-	s32 j;
-	do {
-		for (j = 0; j < 0x13; j = (j + 1) & 0xFF) {
-			D_80152740[i * 0x39 + j * 3] = 0;
-			D_80152740[i * 0x39 + j * 3 + 1] = 0;
-			D_80152740[i * 0x39 + j * 3 + 2] = 0;
-		}
-		i = (i + 1) & 0xFF;
-	} while (i < 0x13);
+	bzero(D_80152740, 19 * 19 * 3);
 }
 
 void func_800B1A68_C0A18(Vec2_S16 *arg0, Vec2_S16 *arg1, EffectRgb *arg2) {
