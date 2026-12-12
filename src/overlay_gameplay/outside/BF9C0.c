@@ -636,7 +636,7 @@ void ClearDynamicLightBuffer(void) {
 	if (sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE) {
 		bzero(D_80152740, RETAIL_TERRAIN_RING_SIZE * RETAIL_TERRAIN_RING_SIZE * sizeof(EffectRgb));
 	} else {
-		bzero(TERRAIN_EXPANSION->light, sizeof(TERRAIN_EXPANSION->light));
+		bzero(TERRAIN_EXPANSION->light, sTerrainRingSize * sizeof(TERRAIN_EXPANSION->light[0]));
 	}
 }
 
