@@ -1684,8 +1684,56 @@ s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg
 	return 1;
 }
 
+typedef struct TerrainVisibilityGrid {
+	s16 eyeX, eyeZ, yaw;
+	u16 cone;
+	s16 scrollX, scrollZ, mapX, mapZ;
+	/* Each patch has one parent and at most sixteen single-tile tests. */
+	u8 patches[25][17];
+} TerrainVisibilityGrid;
+
+static TerrainVisibilityGrid terrainVisibilityGrid;
+
+/* Grid positions depend only on the two scroll offsets and the map origin.
+ * Rectangle visibility depends only on those positions and the camera. */
+static void prepareTerrainVisibility(void) {
+	TerrainVisibilityGrid *grid = &terrainVisibilityGrid;
+	s16 eyeX = D_80052B2C->unk0;
+	s16 eyeZ = D_80052B2C->unk8;
+
+	if (grid->eyeX != eyeX || grid->eyeZ != eyeZ || grid->yaw != cameraViewYaw ||
+	    grid->cone != cullConeAngle || grid->scrollX != loadWindowCenterX ||
+	    grid->scrollZ != loadWindowCenterZ || grid->mapX != D_80151DD8.mapPosX ||
+	    grid->mapZ != D_80151DD8.mapPosY) {
+		bzero(grid->patches, sizeof(grid->patches));
+		grid->eyeX = eyeX;
+		grid->eyeZ = eyeZ;
+		grid->yaw = cameraViewYaw;
+		grid->cone = cullConeAngle;
+		grid->scrollX = loadWindowCenterX;
+		grid->scrollZ = loadWindowCenterZ;
+		grid->mapX = D_80151DD8.mapPosX;
+		grid->mapZ = D_80151DD8.mapPosY;
+	}
+}
+
+static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
+	s32 visible;
+
+	if (cullDisabled != 0) {
+		return 1;
+	}
+	if (*slot) {
+		D_8014F854 = *slot - 1;
+		return D_8014F854;
+	}
+	visible = func_800B960C_C85BC(x, z, size, size);
+	*slot = visible + 1;
+	return visible;
+}
+
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
-void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette) {
+void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility) {
 	s32 width = right - left;
 	s32 height = bottom - top;
 	s32 stride = width + 1;
@@ -1709,7 +1757,7 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 			v = &vertices[y * 18 + x];
 			mapIndex = firstTile + y * 256 + x;
 			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (visibilityMode == 1 && !func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 256, 256)) {
+			if (visibilityMode == 1 && !visibleTerrainRect(&visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2], 256)) {
 				continue;
 			}
 			if ((tile & 0x8000) && !func_800B5EE4_C4E94(tile, vertices, y, x, y, palette)) {
@@ -2482,6 +2530,7 @@ void DrawTileBuffer(u8 arg0)
 	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
 	gfx = displayListCursor++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
 
+	prepareTerrainVisibility();
 	tileSize = 4;
 	if (D_801493CC != 0)
 	{
@@ -2501,6 +2550,7 @@ void DrawTileBuffer(u8 arg0)
 		u8 palette;
 		u8 tileX;
 		u8 tile;
+		u8 *visibility;
 		for (row = 0; row < 5; row++)
 		{
 			s32 firstTileX;
@@ -2528,13 +2578,14 @@ void DrawTileBuffer(u8 arg0)
 					(*textureRow)[tileX] = tile + 0x10;
 				}
 				gfx = displayListCursor++; gfx->words.w0 = (u32)G_CLEARGEOMETRYMODE << 24; gfx->words.w1 = G_LIGHTING;
-				if (func_800B960C_C85BC((s16)(((tileX << 10) + (u32)tileX * 0) + 0x8000),
-				                       (s16)((tileZ << 10) + 0x8000), 0x400, 0x400) != 0)
+				visibility = terrainVisibilityGrid.patches[row * 5 + column];
+				if (visibleTerrainRect(visibility, (s16)((tileX << 10) + 0x8000),
+				                       (s16)((tileZ << 10) + 0x8000), 0x400) != 0)
 				{
 					visibleCount += 1;
 					func_800B604C_C4FFC(vertices.column, left, top, right, bottom,
 					                   (u16)((u16)(tileX * 4 + ((tileZ & 0x3F) * 0x400)) + top * 0x100) + left,
-					                   palette);
+					                   palette, visibility);
 				}
 				else
 				{
