@@ -338,8 +338,30 @@ void func_80070CC0_7FC70(void) {
 // US func_80070FB8_7FF68 (src: GUESS, high)
 // EU func_80070FE8_80AC8
 void SetWorldFog(void) {
+	f32 depthScale;
+	f32 end;
+	s32 factor;
+	s32 offset;
+	s32 near = cullDisabled ? D_80157574 : 15;
+	s32 far = cullDisabled ? D_80157576 : 0x500;
+
 	gDPSetFogColor(displayListCursor++, D_80047743, D_80047744, D_80047745, D_800313F4_31FF4);
-	gSPFogPosition(displayListCursor++, D_800313F8_31FF8, D_800313FC_31FFC);
+	if (terrainDistanceMultiplier == 1 || D_800313FC_31FFC <= D_800313F8_31FF8 || far <= near) {
+		gSPFogPosition(displayListCursor++, D_800313F8_31FF8, D_800313FC_31FFC);
+		return;
+	}
+	/* Convert the original projected fog distances to the extended projection.
+	 * Scaling both camera-space fog distances and the far plane shrinks their
+	 * projected offsets from 1000 by this ratio.
+	 */
+	depthScale = (f32)(far - near) / (far * terrainDistanceMultiplier - near);
+	end = 1000.0f - (1000 - D_800313FC_31FFC) * depthScale;
+	factor = 128000.0f / ((D_800313FC_31FFC - D_800313F8_31FF8) * depthScale);
+	if (factor > 32767) {
+		factor = 32767;
+	}
+	offset = 256.0f - (end - 500.0f) * factor / 500.0f;
+	gSPFogFactor(displayListCursor++, factor, offset);
 }
 
 // Set object fog
@@ -1118,7 +1140,8 @@ void doOutsideGameplayLoop(void)
 		SetWorldFog();
 		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
 		gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_LINE2);
-		guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, GAMEPLAY_ASPECT_RATIO, D_80157574, D_80157576, 1.0f);
+		guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, GAMEPLAY_ASPECT_RATIO,
+			D_80157574, D_80157576 * terrainDistanceMultiplier, 1.0f);
 		gSPPerspNormalize(displayListCursor++, D_801493D6);
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);

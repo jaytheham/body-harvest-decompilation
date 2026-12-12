@@ -23,6 +23,50 @@
 
 #pragma weak func_800B345C_C240C_S16 = func_800B345C_C240C
 
+#define RETAIL_TERRAIN_RING_SIZE 19
+#define RETAIL_TERRAIN_WIDTH 17
+#define TERRAIN_MAX_WIDTH (RETAIL_TERRAIN_RING_SIZE * TERRAIN_DISTANCE_MAX)
+#define TERRAIN_MAX_PATCH (TERRAIN_MAX_WIDTH + 1)
+#define TERRAIN_MAX_RING (TERRAIN_MAX_PATCH + 1)
+#define TERRAIN_MAX_BLOCKS ((TERRAIN_MAX_WIDTH + 6) / 4)
+/* One spare entry keeps the two road lists from crossing at their shared boundary. */
+#define TERRAIN_MAX_ROADS (TERRAIN_MAX_WIDTH * TERRAIN_MAX_WIDTH + 1)
+#define TERRAIN_WATER_SIDE (TERRAIN_MAX_WIDTH / 2 + 2)
+
+/* A block uses up to 25 vertices plus four per road. Reserving 128 commands per block
+ * covers palette setup, eight texture loads, and the triangles and tile setup for
+ * all 16 cells, including deferred roads. The extra commands cover list-wide setup.
+ */
+typedef struct {
+	Gfx list[TERRAIN_MAX_BLOCKS * TERRAIN_MAX_BLOCKS * 128 + 256];
+	Vtx vertices[TERRAIN_MAX_PATCH * TERRAIN_MAX_PATCH + TERRAIN_MAX_ROADS * 4];
+	Gfx waterList[2048];
+	Vtx waterVertices[TERRAIN_WATER_SIDE][TERRAIN_WATER_SIDE];
+} TerrainFrame;
+
+typedef struct {
+	TerrainFrame frames[2];
+	RingEntry ring[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
+	EffectRgb light[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
+	Unk800B753CEntry roads[TERRAIN_MAX_ROADS];
+	s16 roadIndices[TERRAIN_MAX_ROADS];
+} TerrainExpansion;
+
+typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) <= 0x80800000) ? 1 : -1];
+
+#define TERRAIN_EXPANSION ((TerrainExpansion *)EXPANSION_GFX_END)
+#define TERRAIN_TILE(z, x) (*(sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE ? \
+	&D_80151DD8.tiles[z][x] : &TERRAIN_EXPANSION->ring[z][x]))
+#define TERRAIN_LIGHT(z, x) (*(sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE ? \
+	&((EffectRgb (*)[RETAIL_TERRAIN_RING_SIZE])D_80152740)[z][x] : &TERRAIN_EXPANSION->light[z][x]))
+
+static s32 sTerrainRingSize = RETAIL_TERRAIN_RING_SIZE;
+static s32 sTerrainPatchSize = RETAIL_TERRAIN_WIDTH + 1;
+/* Track the original window origin so changes in draw distance do not move the camera. */
+static u8 sTerrainBaseX;
+static u8 sTerrainBaseZ;
+static s32 sDrawingExtendedTerrain;
+
 /* Water palette color bytes, each stored in an aligned data slot. */
 u8 D_8013D940_14C8F0 = 0;
 u8 D_8013D944_14C8F4 = 0;
@@ -588,7 +632,11 @@ void func_800B1814_C07C4(u8 arg0, u8 arg1, u8* arg2) {
 
 // US 800B19F8_C09A8 - Clear the dynamic lighting buffer (19x19 grid of RGB values)
 void ClearDynamicLightBuffer(void) {
-	bzero(D_80152740, 19 * 19 * 3);
+	if (sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE) {
+		bzero(D_80152740, RETAIL_TERRAIN_RING_SIZE * RETAIL_TERRAIN_RING_SIZE * sizeof(EffectRgb));
+	} else {
+		bzero(TERRAIN_EXPANSION->light, sizeof(TERRAIN_EXPANSION->light));
+	}
 }
 
 void func_800B1A68_C0A18(Vec2_S16 *arg0, Vec2_S16 *arg1, EffectRgb *arg2) {
@@ -675,22 +723,22 @@ void func_800B1A68_C0A18(Vec2_S16 *arg0, Vec2_S16 *arg1, EffectRgb *arg2) {
 		while (end >= x) {
 			if (x >= baseX) {
 				neighborLow = z - 1;
-				if ((s16)(baseX + 0x13) >= x) {
+				if ((s16)(baseX + sTerrainRingSize - 1) >= x) {
 					neighborHigh = z + 1;
-					if ((neighborLow >= baseZ) && ((s16)(baseZ + 0x13) >= neighborLow)) {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(s8)((ringOffsetZ + z - 1) % 0x13)][(s8)((ringOffsetX + x) % 0x13)];
+					if ((neighborLow >= baseZ) && ((s16)(baseZ + sTerrainRingSize - 1) >= neighborLow)) {
+						pixel = &TERRAIN_LIGHT((s8)((ringOffsetZ + z - 1) % sTerrainRingSize), (s8)((ringOffsetX + x) % sTerrainRingSize));
 						pixel->r = (u16)(quarterColor[0] + pixel->r);
 						pixel->g = (quarterColor[1] + pixel->g) & 0xFF;
 						pixel->b = (quarterColor[2] + pixel->b) & 0xFF;
 					}
-					if ((z >= baseZ) && ((s16)(baseZ + 0x13) >= z)) {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(s8)((ringOffsetZ + z) % 0x13)][(s8)((ringOffsetX + x) % 0x13)];
+					if ((z >= baseZ) && ((s16)(baseZ + sTerrainRingSize - 1) >= z)) {
+						pixel = &TERRAIN_LIGHT((s8)((ringOffsetZ + z) % sTerrainRingSize), (s8)((ringOffsetX + x) % sTerrainRingSize));
 						pixel->r = (u16)(quarterColor[0] + pixel->r);
 						pixel->g = arg2->g;
 						pixel->b = (quarterColor[2] + pixel->b) & 0xFF;
 					}
-					if ((neighborHigh >= baseZ) && ((s16)(baseZ + 0x13) >= neighborHigh)) {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(s8)((ringOffsetZ + z + 1) % 0x13)][(s8)((ringOffsetX + x) % 0x13)];
+					if ((neighborHigh >= baseZ) && ((s16)(baseZ + sTerrainRingSize - 1) >= neighborHigh)) {
+						pixel = &TERRAIN_LIGHT((s8)((ringOffsetZ + z + 1) % sTerrainRingSize), (s8)((ringOffsetX + x) % sTerrainRingSize));
 						pixel->r = (u16)(quarterColor[0] + pixel->r);
 						pixel->g = (quarterColor[1] + pixel->g) & 0xFF;
 						pixel->b = (quarterColor[2] + pixel->b) & 0xFF;
@@ -720,22 +768,22 @@ void func_800B1A68_C0A18(Vec2_S16 *arg0, Vec2_S16 *arg1, EffectRgb *arg2) {
 		while (end >= z) {
 			if (z >= baseZ) {
 				neighborLow = x - 1;
-				if ((s16)(baseZ + 0x13) >= z) {
+				if ((s16)(baseZ + sTerrainRingSize - 1) >= z) {
 					neighborHigh = x + 1;
-					if ((neighborLow >= baseX) && ((s16)(baseX + 0x13) >= neighborHigh)) {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(s8)((ringOffsetZ + z) % 0x13)][(s8)((ringOffsetX + x - 1) % 0x13)];
+					if ((neighborLow >= baseX) && ((s16)(baseX + sTerrainRingSize - 1) >= neighborHigh)) {
+						pixel = &TERRAIN_LIGHT((s8)((ringOffsetZ + z) % sTerrainRingSize), (s8)((ringOffsetX + x - 1) % sTerrainRingSize));
 						pixel->r = (u16)(quarterColor[0] + pixel->r);
 						pixel->g = (quarterColor[1] + pixel->g) & 0xFF;
 						pixel->b = (quarterColor[2] + pixel->b) & 0xFF;
 					}
-					if ((x >= baseX) && ((s16)(baseX + 0x13) >= x)) {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(s8)((ringOffsetZ + z) % 0x13)][(s8)((ringOffsetX + x) % 0x13)];
+					if ((x >= baseX) && ((s16)(baseX + sTerrainRingSize - 1) >= x)) {
+						pixel = &TERRAIN_LIGHT((s8)((ringOffsetZ + z) % sTerrainRingSize), (s8)((ringOffsetX + x) % sTerrainRingSize));
 						pixel->r = (u16)(quarterColor[0] + pixel->r);
 						pixel->g = (quarterColor[1] + pixel->g) & 0xFF;
 						pixel->b = (quarterColor[2] + pixel->b) & 0xFF;
 					}
-					if ((neighborHigh >= baseX) && ((s16)(baseX + 0x13) >= neighborLow)) {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(s8)((ringOffsetZ + z) % 0x13)][(s8)((ringOffsetX + x + 1) % 0x13)];
+					if ((neighborHigh >= baseX) && ((s16)(baseX + sTerrainRingSize - 1) >= neighborLow)) {
+						pixel = &TERRAIN_LIGHT((s8)((ringOffsetZ + z) % sTerrainRingSize), (s8)((ringOffsetX + x + 1) % sTerrainRingSize));
 						pixel->r = (u16)(quarterColor[0] + pixel->r);
 						pixel->g = (quarterColor[1] + pixel->g) & 0xFF;
 						pixel->b = (quarterColor[2] + pixel->b) & 0xFF;
@@ -811,15 +859,15 @@ void func_800B2354_C1304(s16 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 			}
 			{
 				s16 color;
-				if ((s16)(x + tileX) < baseX || (s16)(x + tileX) > (s16)(baseX + 19)) {
+				if ((s16)(x + tileX) < baseX || (s16)(x + tileX) > (s16)(baseX + sTerrainRingSize - 1)) {
 					continue;
 				}
 				{
-					if ((s16)(y + tileY) < baseY || (s16)(y + tileY) > (s16)(baseY + 19)) {
+					if ((s16)(y + tileY) < baseY || (s16)(y + tileY) > (s16)(baseY + sTerrainRingSize - 1)) {
 						continue;
 					}
 					{
-						pixel = &((EffectRgb (*)[19])D_80152740)[(u16)((y + ringY) % 19)][(u16)((x + ringX) % 19)];
+						pixel = &TERRAIN_LIGHT((u16)((y + ringY) % sTerrainRingSize), (u16)((x + ringX) % sTerrainRingSize));
 						color = ((arg1[0] * intensity) >> 8) + pixel->r;
 						if (color >= 256) color = 255;
 						pixel->r = color;
@@ -890,11 +938,11 @@ void func_800B2854_C1804(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 {
 				distance = ((f32)distance / arg3) * 255.0f;
 				if (distance >= 256) distance = 255;
-				if ((s16)(x + tileX) < baseX || (s16)(x + tileX) > (s16)(baseX + 19)) { continue; }
+				if ((s16)(x + tileX) < baseX || (s16)(x + tileX) > (s16)(baseX + sTerrainRingSize - 1)) { continue; }
 {
-					if ((s16)(y + tileY) < baseY || (s16)(y + tileY) > (s16)(baseY + 19)) { continue; }
+					if ((s16)(y + tileY) < baseY || (s16)(y + tileY) > (s16)(baseY + sTerrainRingSize - 1)) { continue; }
 {
-						pixel = &((EffectRgb (*)[19])D_80152740)[(u16)(s16)((y + ringY) % 19)][(u16)(s16)((x + ringX) % 19)];
+						pixel = &TERRAIN_LIGHT((u16)(s16)((y + ringY) % sTerrainRingSize), (u16)(s16)((x + ringX) % sTerrainRingSize));
 						color = ((s32)arg1[0] * distance) >> 8;
 						if (color >= 256) color = 255;
 						pixel->r = color;
@@ -1156,7 +1204,7 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		}
 	}
 
-	cachedColors = prepareTerrainBaseColors(sp94, baseY);
+	cachedColors = sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE && prepareTerrainBaseColors(sp94, baseY);
 	for (i = 0; i < 256; i++) {
 		u8 value = i;
 		if (D_80151DD0 == 2) {
@@ -1176,9 +1224,8 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		tint[i] = D_8013D9C8_14C978 ? 255 : value;
 	}
 
-	for (row = 0; row < 0x13; row++) {
-
-		for (col = 0; col < 0x13; col++) {
+	for (row = 0; row < sTerrainRingSize; row++) {
+		for (col = 0; col < sTerrainRingSize; col++) {
 			mapIndex = (u16)(sp94 + col + ((baseY + row) << 8));
 
 			spAC[0] = ((u16 *)arg2)[mapIndex - 0x100] & 0x3F;
@@ -1203,9 +1250,9 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 				terrainLightScale(dx, dz, underwater, scale);
 				lighting[slot].key = key;
 			}
-			mapIndex = (D_80151DD8.ringX + col) % 19;
-			ringY = (D_80151DD8.ringY + row) % 19;
-			entry = &D_80151DD8.tiles[ringY][mapIndex];
+			mapIndex = (D_80151DD8.ringX + col) % sTerrainRingSize;
+			ringY = (D_80151DD8.ringY + row) % sTerrainRingSize;
+			entry = &TERRAIN_TILE(ringY, mapIndex);
 			entry->r = (u32)(tint[color[0]] * scale[0]);
 			entry->g = (u32)(tint[color[1]] * scale[1]);
 			entry->b = (u32)(tint[color[2]] * scale[2]);
@@ -1216,8 +1263,8 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	for (i = 0; i < 64; i++) {
 		effectX = D_8014FD48[2 * i];
 		effectZ = D_8014FD48[2 * i + 1];
-		if ((u32)(effectX - sp94) < 19 && (u32)(effectZ - baseY) < 19) {
-			entry = &D_80151DD8.tiles[effectZ - baseY][effectX - sp94];
+		if ((u32)(effectX - sp94) < sTerrainRingSize && (u32)(effectZ - baseY) < sTerrainRingSize) {
+			entry = &TERRAIN_TILE(effectZ - baseY, effectX - sp94);
 			effectColor = (effectX * effectZ) % 60;
 			entry->r = effectColor + 20;
 			entry->g = effectColor > 5 ? effectColor - 5 : 0;
@@ -1226,27 +1273,48 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	}
 }
 
-/* Copy a 19x19 tile region from the world map into the ring buffer and compute vertex colors */
-void func_800B4050_C3000(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
+/* Copy the active region from the world map and compute its vertex colors. */
+static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 row;
 	u8 column;
-	s32 rowOffset;
-	s32 tileIndex;
+	u16 (*map)[256] = (u16 (*)[256])arg2;
 
 	D_8014F8A0 = (s16(*)[256])arg2;
 	D_8014F89C = arg0;
 	D_8014F89D = arg1;
 	D_80151DD8.mapPosX = D_8014F89C;
 	D_80151DD8.mapPosY = D_8014F89D;
-	for (row = 0; row < 19; row++) {
-		rowOffset = (D_8014F89D + row) << 8; for (column = 0; column < 19; column++) {
-			tileIndex = D_8014F89C + column + rowOffset;
-			D_80151DD8.tiles[row][column].tileType = ((u16 *)arg2)[(u16)tileIndex];
+	for (row = 0; row < sTerrainRingSize; row++) {
+		for (column = 0; column < sTerrainRingSize; column++) {
+			TERRAIN_TILE(row, column).tileType = map[(u8)(arg1 + row)][(u8)(arg0 + column)];
 		}
 	}
-	D_80151DD8.ringY = 0;
-	D_80151DD8.ringX = 0;
+	D_80151DD8.ringY = D_8014F898 = 0;
+	D_80151DD8.ringX = D_8014F899 = 0;
 	func_800B345C_C240C(arg0, arg1, arg2, arg3);
+}
+
+/* Leave a border for the color and normal samples at the edge of the world map. */
+static u8 GetTerrainRingOrigin(u8 retailOrigin) {
+	s32 origin;
+
+	if (sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE) {
+		return retailOrigin;
+	}
+	origin = retailOrigin - (sTerrainRingSize - RETAIL_TERRAIN_RING_SIZE) / 2;
+	if (origin < 2) {
+		origin = 2;
+	}
+	if (origin > 254 - sTerrainRingSize) {
+		origin = 254 - sTerrainRingSize;
+	}
+	return origin;
+}
+
+void func_800B4050_C3000(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
+	sTerrainBaseX = arg0;
+	sTerrainBaseZ = arg1;
+	ReloadTerrainRing(GetTerrainRingOrigin(arg0), GetTerrainRingOrigin(arg1), arg2, arg3);
 }
 
 /* Register a tile coordinate for special lighting treatment */
@@ -1299,6 +1367,11 @@ void func_800B42B0_C3260(s32 arg0) {
 
 
 	sp5C = (u16 *)D_8014F8A0;
+	sTerrainBaseX++;
+	if (GetTerrainRingOrigin(sTerrainBaseX) == D_80151DD8.mapPosX) {
+		return;
+	}
+
 	D_8014F89C = D_80151DD8.mapPosX++;
 	D_8014F89D = D_80151DD8.mapPosY;
 	D_8014F899 = D_80151DD8.ringX;
@@ -1306,8 +1379,8 @@ void func_800B42B0_C3260(s32 arg0) {
 	sp59 = D_8014F898;
 	D_8014F89C++;
 
-	for (sp6F = 0; sp6F < 0x13; sp6F++) {
-		temp_t9 = D_8014F89C + ((D_8014F89D + sp6F) << 8) + 0x12;
+	for (sp6F = 0; sp6F < sTerrainRingSize; sp6F++) {
+		temp_t9 = D_8014F89C + ((D_8014F89D + sp6F) << 8) + (sTerrainRingSize - 1);
 
 		sp60[0] = (&sp5C[(s32)temp_t9])[-0x100] & 0x3F;
 		sp60[1] = (&sp5C[(s32)temp_t9])[-1] & 0x3F;
@@ -1315,12 +1388,12 @@ void func_800B42B0_C3260(s32 arg0) {
 		sp60[3] = (&sp5C[(s32)temp_t9])[1] & 0x3F;
 		sp60[4] = (&sp5C[(s32)temp_t9])[0x100] & 0x3F;
 
-		func_800B1814_C07C4((D_8014F89D + sp6F), (D_8014F89C + 0x12), sp54);
+		func_800B1814_C07C4((D_8014F89D + sp6F), (D_8014F89C + (sTerrainRingSize - 1)), sp54);
 		func_800B2CF0_C1CA0(sp60, sp54, sp68);
 
 		var_s0 = 0;
 		while (var_s0 < 0x40) {
-			if (((D_8014F89C + 0x12) == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + sp6F) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
+			if (((D_8014F89C + (sTerrainRingSize - 1)) == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + sp6F) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
 				temp_t8 = func_800038E0_44E0() % 60;
 				if ((temp_t8 + 0x14) < 0) {
 					sp68[0] = 0;
@@ -1341,21 +1414,21 @@ void func_800B42B0_C3260(s32 arg0) {
 			var_s0++;
 		}
 
-		D_80151DD8.tiles[sp59][D_8014F899].tileType = sp5C[temp_t9];
+		TERRAIN_TILE(sp59, D_8014F899).tileType = sp5C[temp_t9];
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
-			D_80151DD8.tiles[sp59][D_8014F899].r = (sp68[0] / 4) * 3;
-			D_80151DD8.tiles[sp59][D_8014F899].b = (sp68[2] / 4) * 3;
-			D_80151DD8.tiles[sp59][D_8014F899].g = (sp68[1] / 4) * 3;
+			TERRAIN_TILE(sp59, D_8014F899).r = (sp68[0] / 4) * 3;
+			TERRAIN_TILE(sp59, D_8014F899).b = (sp68[2] / 4) * 3;
+			TERRAIN_TILE(sp59, D_8014F899).g = (sp68[1] / 4) * 3;
 		} else {
-			D_80151DD8.tiles[sp59][D_8014F899].r = sp68[0];
-			D_80151DD8.tiles[sp59][D_8014F899].g = sp68[1];
-			D_80151DD8.tiles[sp59][D_8014F899].b = sp68[2];
+			TERRAIN_TILE(sp59, D_8014F899).r = sp68[0];
+			TERRAIN_TILE(sp59, D_8014F899).g = sp68[1];
+			TERRAIN_TILE(sp59, D_8014F899).b = sp68[2];
 		}
 
-		sp59 = (sp59 + 1) % 19;
+		sp59 = (sp59 + 1) % sTerrainRingSize;
 	}
 
-	D_8014F899 = (D_8014F899 + 1) % 19;
+	D_8014F899 = (D_8014F899 + 1) % sTerrainRingSize;
 	D_80151DD8.ringX = D_8014F899;
 }
 
@@ -1372,15 +1445,20 @@ void func_800B4660_C3610(s32 arg0) {
 	u8 sp54[3];
 
 	sp5C = (u16 *)D_8014F8A0;
+	sTerrainBaseX--;
+	if (GetTerrainRingOrigin(sTerrainBaseX) == D_80151DD8.mapPosX) {
+		return;
+	}
+
 	D_8014F89C = D_80151DD8.mapPosX--;
 	D_8014F89D = D_80151DD8.mapPosY;
 	D_8014F899 = D_80151DD8.ringX;
 	D_8014F898 = D_80151DD8.ringY;
-	D_8014F899 = (D_8014F899 + 0x12) % 19;
+	D_8014F899 = (D_8014F899 + (sTerrainRingSize - 1)) % sTerrainRingSize;
 	sp59 = D_8014F898;
 	D_8014F89C--;
 
-	for (sp6F = 0; sp6F < 0x13; sp6F++) {
+	for (sp6F = 0; sp6F < sTerrainRingSize; sp6F++) {
 		temp_t9 = D_8014F89C + ((D_8014F89D + sp6F) << 8);
 
 		sp60[0] = (&sp5C[(s32)temp_t9])[-0x100] & 0x3F;
@@ -1415,18 +1493,18 @@ void func_800B4660_C3610(s32 arg0) {
 			var_s0++;
 		}
 
-		D_80151DD8.tiles[sp59][D_8014F899].tileType = sp5C[temp_t9];
+		TERRAIN_TILE(sp59, D_8014F899).tileType = sp5C[temp_t9];
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
-			D_80151DD8.tiles[sp59][D_8014F899].r = (sp68[0] / 4) * 3;
-			D_80151DD8.tiles[sp59][D_8014F899].b = (sp68[2] / 4) * 3;
-			D_80151DD8.tiles[sp59][D_8014F899].g = (sp68[1] / 4) * 3;
+			TERRAIN_TILE(sp59, D_8014F899).r = (sp68[0] / 4) * 3;
+			TERRAIN_TILE(sp59, D_8014F899).b = (sp68[2] / 4) * 3;
+			TERRAIN_TILE(sp59, D_8014F899).g = (sp68[1] / 4) * 3;
 		} else {
-			D_80151DD8.tiles[sp59][D_8014F899].r = sp68[0];
-			D_80151DD8.tiles[sp59][D_8014F899].g = sp68[1];
-			D_80151DD8.tiles[sp59][D_8014F899].b = sp68[2];
+			TERRAIN_TILE(sp59, D_8014F899).r = sp68[0];
+			TERRAIN_TILE(sp59, D_8014F899).g = sp68[1];
+			TERRAIN_TILE(sp59, D_8014F899).b = sp68[2];
 		}
 
-		sp59 = (sp59 + 1) % 19;
+		sp59 = (sp59 + 1) % sTerrainRingSize;
 	}
 
 	D_80151DD8.ringX = D_8014F899;
@@ -1446,6 +1524,11 @@ void func_800B49A4_C3954(s32 arg0) {
 
 
 	sp5C = (u16 *)D_8014F8A0;
+	sTerrainBaseZ++;
+	if (GetTerrainRingOrigin(sTerrainBaseZ) == D_80151DD8.mapPosY) {
+		return;
+	}
+
 	D_8014F89C = D_80151DD8.mapPosX;
 	D_8014F89D = D_80151DD8.mapPosY++;
 	D_8014F899 = D_80151DD8.ringX;
@@ -1453,8 +1536,8 @@ void func_800B49A4_C3954(s32 arg0) {
 	sp59 = D_8014F899;
 	D_8014F89D++;
 
-	for (sp6F = 0; sp6F < 0x13; sp6F++) {
-		temp_t9 = (D_8014F89C + sp6F) + ((D_8014F89D + 0x12) << 8);
+	for (sp6F = 0; sp6F < sTerrainRingSize; sp6F++) {
+		temp_t9 = (D_8014F89C + sp6F) + ((D_8014F89D + (sTerrainRingSize - 1)) << 8);
 
 		sp60[0] = (&sp5C[(s32)temp_t9])[-0x100] & 0x3F;
 		sp60[1] = (&sp5C[(s32)temp_t9])[-1] & 0x3F;
@@ -1462,12 +1545,12 @@ void func_800B49A4_C3954(s32 arg0) {
 		sp60[3] = (&sp5C[(s32)temp_t9])[1] & 0x3F;
 		sp60[4] = (&sp5C[(s32)temp_t9])[0x100] & 0x3F;
 
-		func_800B1814_C07C4((D_8014F89D + 0x12), (D_8014F89C + sp6F), sp54);
+		func_800B1814_C07C4((D_8014F89D + (sTerrainRingSize - 1)), (D_8014F89C + sp6F), sp54);
 		func_800B2CF0_C1CA0(sp60, sp54, sp68);
 
 		var_s0 = 0;
 		while (var_s0 < 0x40) {
-			if (((D_8014F89C + sp6F) == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + 0x12) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
+			if (((D_8014F89C + sp6F) == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + (sTerrainRingSize - 1)) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
 				temp_t8 = func_800038E0_44E0() % 60;
 				if ((temp_t8 + 0x14) < 0) {
 					sp68[0] = 0;
@@ -1488,21 +1571,21 @@ void func_800B49A4_C3954(s32 arg0) {
 			var_s0++;
 		}
 
-		D_80151DD8.tiles[D_8014F898][sp59].tileType = sp5C[temp_t9];
+		TERRAIN_TILE(D_8014F898, sp59).tileType = sp5C[temp_t9];
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
-			D_80151DD8.tiles[D_8014F898][sp59].r = (sp68[0] / 4) * 3;
-			D_80151DD8.tiles[D_8014F898][sp59].b = (sp68[2] / 4) * 3;
-			D_80151DD8.tiles[D_8014F898][sp59].g = (sp68[1] / 4) * 3;
+			TERRAIN_TILE(D_8014F898, sp59).r = (sp68[0] / 4) * 3;
+			TERRAIN_TILE(D_8014F898, sp59).b = (sp68[2] / 4) * 3;
+			TERRAIN_TILE(D_8014F898, sp59).g = (sp68[1] / 4) * 3;
 		} else {
-			D_80151DD8.tiles[D_8014F898][sp59].r = sp68[0];
-			D_80151DD8.tiles[D_8014F898][sp59].g = sp68[1];
-			D_80151DD8.tiles[D_8014F898][sp59].b = sp68[2];
+			TERRAIN_TILE(D_8014F898, sp59).r = sp68[0];
+			TERRAIN_TILE(D_8014F898, sp59).g = sp68[1];
+			TERRAIN_TILE(D_8014F898, sp59).b = sp68[2];
 		}
 
-		sp59 = (sp59 + 1) % 19;
+		sp59 = (sp59 + 1) % sTerrainRingSize;
 	}
 
-	D_8014F898 = (D_8014F898 + 1) % 19;
+	D_8014F898 = (D_8014F898 + 1) % sTerrainRingSize;
 	D_80151DD8.ringY = D_8014F898;
 }
 
@@ -1519,15 +1602,20 @@ void func_800B4D4C_C3CFC(s32 arg0) {
 
 
 	sp5C = (u16 *)D_8014F8A0;
+	sTerrainBaseZ--;
+	if (GetTerrainRingOrigin(sTerrainBaseZ) == D_80151DD8.mapPosY) {
+		return;
+	}
+
 	D_8014F89C = D_80151DD8.mapPosX;
 	D_8014F89D = D_80151DD8.mapPosY--;
 	D_8014F899 = D_80151DD8.ringX;
 	D_8014F898 = D_80151DD8.ringY;
-	D_8014F898 = (D_8014F898 + 0x12) % 19;
+	D_8014F898 = (D_8014F898 + (sTerrainRingSize - 1)) % sTerrainRingSize;
 	sp59 = D_8014F899;
 	D_8014F89D--;
 
-	for (sp6F = 0; sp6F < 0x13; sp6F++) {
+	for (sp6F = 0; sp6F < sTerrainRingSize; sp6F++) {
 		temp_t9 = (D_8014F89C + sp6F) + (D_8014F89D << 8);
 
 		sp60[0] = (&sp5C[(s32)temp_t9])[-0x100] & 0x3F;
@@ -1562,18 +1650,18 @@ void func_800B4D4C_C3CFC(s32 arg0) {
 			var_s0++;
 		}
 
-		D_80151DD8.tiles[D_8014F898][sp59].tileType = sp5C[temp_t9];
+		TERRAIN_TILE(D_8014F898, sp59).tileType = sp5C[temp_t9];
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
-			D_80151DD8.tiles[D_8014F898][sp59].r = (sp68[0] / 4) * 3;
-			D_80151DD8.tiles[D_8014F898][sp59].b = (sp68[2] / 4) * 3;
-			D_80151DD8.tiles[D_8014F898][sp59].g = (sp68[1] / 4) * 3;
+			TERRAIN_TILE(D_8014F898, sp59).r = (sp68[0] / 4) * 3;
+			TERRAIN_TILE(D_8014F898, sp59).b = (sp68[2] / 4) * 3;
+			TERRAIN_TILE(D_8014F898, sp59).g = (sp68[1] / 4) * 3;
 		} else {
-			D_80151DD8.tiles[D_8014F898][sp59].r = sp68[0];
-			D_80151DD8.tiles[D_8014F898][sp59].g = sp68[1];
-			D_80151DD8.tiles[D_8014F898][sp59].b = sp68[2];
+			TERRAIN_TILE(D_8014F898, sp59).r = sp68[0];
+			TERRAIN_TILE(D_8014F898, sp59).g = sp68[1];
+			TERRAIN_TILE(D_8014F898, sp59).b = sp68[2];
 		}
 
-		sp59 = (sp59 + 1) % 19;
+		sp59 = (sp59 + 1) % sTerrainRingSize;
 	}
 
 	D_80151DD8.ringY = D_8014F898;
@@ -1587,40 +1675,41 @@ typedef struct TerrainVertexAxis {
 } TerrainVertexAxis;
 
 /* Projection and edge blending depend on one axis at a time. Calculate
- * each of the 18 positions once and share it across the opposite axis. */
+ * each position once and share it across the opposite axis. */
 static void prepareVertexAxis(TerrainVertexAxis *axis, u8 map, u8 ring, s16 scroll,
                               s16 oddTexture, s16 evenTexture) {
 	s32 i, offset, texture;
 	s16 position;
 
 	offset = scroll < 0 ? 255 - ((scroll + 1) % 256) : scroll % 256;
-	for (i = 0; i < 18; i++, map++) {
+	for (i = 0; i < sTerrainPatchSize; i++, map++) {
 		position = (map - 128) * 256;
 		texture = (map & 1) ? oddTexture : evenTexture;
 		axis[i].ring = ring;
 		axis[i].neighbor = ring;
 		axis[i].neighborWeight = 0;
-		if (position > scroll + 0x701) {
+		if (!sDrawingExtendedTerrain && position > scroll + 0x701) {
 			position += offset - 256;
-			axis[i].neighbor = ring ? ring - 1 : 18;
+			axis[i].neighbor = ring ? ring - 1 : RETAIL_TERRAIN_RING_SIZE - 1;
 			axis[i].neighborWeight = 256 - offset;
 			texture = (map & 1) ? offset : 255 - offset;
-		} else if (position < scroll - 0x901) {
+		} else if (!sDrawingExtendedTerrain && position < scroll - 0x901) {
 			position += offset;
-			axis[i].neighbor = ring == 18 ? 0 : ring + 1;
+			axis[i].neighbor = ring == RETAIL_TERRAIN_RING_SIZE - 1 ? 0 : ring + 1;
 			axis[i].neighborWeight = offset;
 			texture = (map & 1) ? 255 - offset : offset;
 		}
 		axis[i].position = position;
 		axis[i].texture = texture * 8 + D_8013DADC_14CA8C[0];
-		ring = ring == 18 ? 0 : ring + 1;
+		ring = ring == sTerrainRingSize - 1 ? 0 : ring + 1;
 	}
 }
 
-/* Build the 18x18 terrain vertex patch from the 19x19 tile ring. */
+/* Build the terrain vertex patch from the active tile ring. */
 void func_800B5090_C4040(Vtx **output, s32 scratch) {
-	TerrainVertexAxis cols[18], rows[18];
-	f64 waveSin[18], waveCos[18];
+	TerrainVertexAxis cols[TERRAIN_MAX_PATCH], rows[TERRAIN_MAX_PATCH];
+	f64 waveSin[TERRAIN_MAX_PATCH], waveCos[TERRAIN_MAX_PATCH];
+	s32 waveStart;
 	s32 x, z, amplitude, distance, weight;
 	s32 red, green, blue;
 	u16 phase;
@@ -1637,16 +1726,17 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 	D_8014F89D = D_80151DD8.mapPosY;
 	prepareVertexAxis(cols, D_8014F89C, D_8014F899, loadWindowCenterX, D_8013DACC_14CA7C[0], D_8013DAD4_14CA84[0]);
 	prepareVertexAxis(rows, D_8014F89D, D_8014F898, loadWindowCenterZ, D_8013DAD0_14CA80[0], D_8013DAD8_14CA88[0]);
-	for (x = 0; x < 18; x++) {
-		phase = D_80052A8C * 900U + ((loadWindowCenterX >> 8) + x) * 0x58AC;
+	waveStart = sDrawingExtendedTerrain ? D_8014F89C - 0x77 : loadWindowCenterX >> 8;
+	for (x = 0; x < sTerrainPatchSize; x++) {
+		phase = D_80052A8C * 900U + (waveStart + x) * 0x58AC;
 		waveSin[x] = (f32)sins(phase) / 32768.0f;
 		waveCos[x] = (f32)coss(phase) / 32768.0f;
 	}
-	for (z = 0; z < 18; z++) {
-		ringRow = D_80151DD8.tiles[rows[z].ring];
-		lights = ((EffectRgb (*)[19])D_80152740)[rows[z].ring];
-		for (x = 0; x < 18; x++) {
-			Vtx *v = &vertices[z * 18 + x];
+	for (z = 0; z < sTerrainPatchSize; z++) {
+		ringRow = &TERRAIN_TILE(rows[z].ring, 0);
+		lights = &TERRAIN_LIGHT(rows[z].ring, 0);
+		for (x = 0; x < sTerrainPatchSize; x++) {
+			Vtx *v = &vertices[z * sTerrainPatchSize + x];
 
 			center = &ringRow[cols[x].ring];
 			height = (center->tileType & 63) << 5;
@@ -1657,7 +1747,7 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 			weight = rows[z].neighborWeight;
 			if (weight) {
 				height = ((256 - weight) * height + weight *
-				          ((D_80151DD8.tiles[rows[z].neighbor][cols[x].ring].tileType & 63) << 5)) / 256;
+				          ((TERRAIN_TILE(rows[z].neighbor, cols[x].ring).tileType & 63) << 5)) / 256;
 			}
 			if (D_801493CC == 0 && height < waterLevel - 70) {
 				distance = (s16)((waterLevel - height - 70) / 10);
@@ -1704,17 +1794,24 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 			v->v.cn[3] = 255;
 		}
 	}
-	*output = &vertices[18 * 18];
+	*output = &vertices[sTerrainPatchSize * sTerrainPatchSize];
+}
+
+static Unk800B753CEntry *TerrainRoads(void) {
+	return sDrawingExtendedTerrain ? TERRAIN_EXPANSION->roads : D_8014F8A8;
 }
 
 s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg5) {
 
 	if (arg0 & 0x8000) {
+		if (D_8014F89A >= D_8014FD28) {
+			return 1;
+		}
 		if (arg0 & 0x400) {
-			D_8014F8A8[D_8014FD28].unk0 = &(&arg1[arg4 * 18])[arg3];
-			D_8014F8A8[D_8014FD28].unk4 = (arg0 & 0x3C0) >> 6;
-			D_8014F8A8[D_8014FD28].unk5 = (arg0 & 0x4000) >> 14;
-			D_8014F8A8[D_8014FD28].unk6 = (arg0 & 0x2000) >> 13;
+			TerrainRoads()[D_8014FD28].unk0 = &(&arg1[arg4 * sTerrainPatchSize])[arg3];
+			TerrainRoads()[D_8014FD28].unk4 = (arg0 & 0x3C0) >> 6;
+			TerrainRoads()[D_8014FD28].unk5 = (arg0 & 0x4000) >> 14;
+			TerrainRoads()[D_8014FD28].unk6 = (arg0 & 0x2000) >> 13;
 			D_8014FD28--;
 			if (D_8014F89A == D_8014FD28) {
 				osSyncPrintf("Road entry overflow : Contact John W.\n");
@@ -1722,10 +1819,10 @@ s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg
 			return 0;
 		}
 
-		D_8014F8A8[D_8014F89A].unk0 = &(&arg1[arg4 * 18])[arg3];
-		D_8014F8A8[D_8014F89A].unk4 = (arg0 & 0x3C0) >> 6;
-		D_8014F8A8[D_8014F89A].unk5 = (arg0 & 0x4000) >> 14;
-		D_8014F8A8[D_8014F89A].unk6 = (arg0 & 0x2000) >> 13;
+		TerrainRoads()[D_8014F89A].unk0 = &(&arg1[arg4 * sTerrainPatchSize])[arg3];
+		TerrainRoads()[D_8014F89A].unk4 = (arg0 & 0x3C0) >> 6;
+		TerrainRoads()[D_8014F89A].unk5 = (arg0 & 0x4000) >> 14;
+		TerrainRoads()[D_8014F89A].unk6 = (arg0 & 0x2000) >> 13;
 		if (D_8014FD28 == ++D_8014F89A) {
 			osSyncPrintf("Road entry overflow : Contact John W.\n");
 		}
@@ -1774,6 +1871,9 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 	if (cullDisabled != 0) {
 		return 1;
 	}
+	if (slot == NULL) {
+		return func_800B960C_C85BC(x, z, size, size);
+	}
 	if (*slot) {
 		D_8014F854 = *slot - 1;
 		return D_8014F854;
@@ -1800,15 +1900,16 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 	/* The source grid stays in the graphics task's vertex buffer. Load each
 	 * row directly into the same consecutive RSP slots as the packed copy. */
 	for (y = 0; y <= height; y++) {
-		gSPVertex(displayListCursor++, &vertices[y * 18], stride, 4 + y * stride);
+		gSPVertex(displayListCursor++, &vertices[y * sTerrainPatchSize], stride, 4 + y * stride);
 	}
 	visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
-			v = &vertices[y * 18 + x];
+			v = &vertices[y * sTerrainPatchSize + x];
 			mapIndex = firstTile + y * 256 + x;
 			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (visibilityMode == 1 && !visibleTerrainRect(&visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2], 256)) {
+			if (visibilityMode == 1 && !visibleTerrainRect(visibility ? &visibility[1 + y * 4 + x] : NULL,
+			                                                v->v.ob[0], v->v.ob[2], 256)) {
 				continue;
 			}
 			if ((tile & 0x8000) && !func_800B5EE4_C4E94(tile, vertices, y, x, y, palette)) {
@@ -1852,177 +1953,71 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 
 /* Emit rotated/angled tile geometry from the road draw buffer (grouped by texture bucket) */
 void func_800B753C_C64EC(void) {
-	s32 more;
-	s32 group;
-	s32 i;
-	s16 indices[8][0x121];
-	s16 counts[8];
-	s16 emittedQuads;
-	s16 bucket;
-	s16 remaining;
-	s16 offset;
-	s32 count;
-	s16 index;
-	s32 type;
+	s16 retailIndices[0x90];
+	s16 *indices = sDrawingExtendedTerrain ? TERRAIN_EXPANSION->roadIndices : retailIndices;
+	s32 roadLimit = sDrawingExtendedTerrain ? TERRAIN_MAX_ROADS : 0x90;
+	Unk800B753CEntry *roads = TerrainRoads();
 	Unk800B753CEntry *entry;
-	Gfx *tile;
-	s32 pad;
+	s32 palette;
+	s32 group;
+	s32 first;
+	s32 end;
+	s32 index;
+	s32 count;
+	s32 batch;
+	s32 offset;
+	s32 i;
+	Vtx *vertices;
 
-	emittedQuads = 0;
-
-	for (i = 0; i < 8; i++) {
-		counts[i] = -1;
-	}
-
-	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80255080));
-	gDPLoadSync(displayListCursor++);
-
-	for (i = D_8014FD28 + 1; i < 0x90; i++) {
-		type = D_8014F8A8[i].unk4;
-		bucket = type / 2;
-
-		counts[bucket]++;
-		indices[bucket][counts[bucket]] = i;
-	}
-
-	gDPTileSync(displayListCursor++);
-
-	for (group = 0; group < 8; group++) {
-		if (counts[group] != -1) {
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(group << 11) + 0x4000]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
-			remaining = counts[group] + 1;
-			offset = 0;
-
-			while (remaining > 0) {
-				if (remaining >= 9) {
-					count = 8;
-				} else {
-					count = remaining;
+	for (palette = 1; palette >= 0; palette--) {
+		if (palette) {
+			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80255080));
+			first = D_8014FD28 + 1;
+			end = roadLimit;
+		} else {
+			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
+			first = 0;
+			end = D_8014F89A;
+		}
+		gDPLoadSync(displayListCursor++);
+		for (group = 0; group < 8; group++) {
+			count = 0;
+			for (index = first; index < end; index++) {
+				if (roads[index].unk4 / 2 == group) {
+					indices[count++] = index;
 				}
+			}
+			if (count == 0) {
+				continue;
+			}
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(group + palette * 8) * 2048]),
+				G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP,
+				G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-				for (i = 0; i < count; i++) {
-					index = indices[group][i + offset];
-					entry = &D_8014F8A8[index];
-
-					vertexCursor[0] = entry->unk0[0];
-					vertexCursor++;
-					vertexCursor[0] = entry->unk0[1];
-					vertexCursor++;
-					vertexCursor[0] = entry->unk0[0x12];
-					vertexCursor++;
-					vertexCursor[0] = entry->unk0[0x13];
-					vertexCursor++;
+			for (offset = 0; offset < count; offset += 8) {
+				batch = (count - offset < 8) ? count - offset : 8;
+				vertices = vertexCursor;
+				for (i = 0; i < batch; i++) {
+					entry = &roads[indices[offset + i]];
+					*vertexCursor++ = entry->unk0[0];
+					*vertexCursor++ = entry->unk0[1];
+					*vertexCursor++ = entry->unk0[sTerrainPatchSize];
+					*vertexCursor++ = entry->unk0[sTerrainPatchSize + 1];
 				}
-
-				if (remaining != 0) {
-					gSPVertex(displayListCursor++, vertexCursor - count * 4, count * 4, 0);
+				gSPVertex(displayListCursor++, vertices, batch * 4, 0);
+				for (i = 0; i < batch; i++) {
+					entry = &roads[indices[offset + i]];
+					gDPTileSync(displayListCursor++);
+					gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, (entry->unk4 % 2) << 7,
+						G_TX_RENDERTILE, 0, entry->unk6, 5, G_TX_NOLOD, entry->unk5, 5, G_TX_NOLOD);
+					gDPPipeSync(displayListCursor++);
+					gSP2Triangles(displayListCursor++, i * 4, i * 4 + 2, i * 4 + 1, 0,
+						i * 4 + 1, i * 4 + 2, i * 4 + 3, 0);
 				}
-
-				if (count > 0) {
-					for (i = 0, more = TRUE; more; i++, more = i != count) {
-						index = indices[group][i + offset];
-						entry = &D_8014F8A8[index];
-						type = entry->unk4;
-
-						gDPTileSync(displayListCursor++);
-						tile = displayListCursor++;
-						tile->words.w0 = _SHIFTL(G_SETTILE, 24, 8) | _SHIFTL(G_IM_FMT_CI, 21, 3) | _SHIFTL(G_IM_SIZ_8b, 19, 2) | _SHIFTL(4, 9, 9) | _SHIFTL((type % 2) << 7, 0, 9);
-						tile->words.w1 = _SHIFTL(entry->unk5, 8, 2) | _SHIFTL(entry->unk6, 18, 2) | _SHIFTL(5, 14, 4) | _SHIFTL(5, 4, 4);
-						gDPPipeSync(displayListCursor++);
-						gSP2Triangles(displayListCursor++, i * 4, i * 4 + 2, i * 4 + 1, 0, i * 4 + 1, i * 4 + 2, i * 4 + 3, 0);
-						emittedQuads++;
-					}
-				}
-
-				if (remaining >= 9) {
-					remaining -= 8;
-				} else {
-					remaining = 0;
-				}
-
-				offset += 8;
 			}
 		}
+		gDPPipeSync(displayListCursor++);
 	}
-
-	gDPPipeSync(displayListCursor++);
-	if (displayListCursor) {}
-	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
-	gDPLoadSync(displayListCursor++);
-
-	for (i = 0; i < 8; i++) {
-		counts[i] = -1;
-	}
-
-	for (i = 0; i < D_8014F89A; i++) {
-		type = D_8014F8A8[i].unk4;
-		bucket = type / 2;
-
-		counts[bucket]++;
-		indices[bucket][counts[bucket]] = i;
-	}
-
-	for (group = 0; group < 8; group++) {
-		if (counts[group] != -1) {
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[group << 11]), G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
-			remaining = counts[group] + 1;
-			offset = 0;
-
-			while (remaining > 0) {
-				if (remaining >= 9) {
-					count = 8;
-				} else {
-					count = remaining;
-				}
-
-				for (i = 0; i < count; i++) {
-					index = indices[group][i + offset];
-					entry = &D_8014F8A8[index];
-
-					vertexCursor[0] = entry->unk0[0];
-					vertexCursor++;
-					vertexCursor[0] = entry->unk0[1];
-					vertexCursor++;
-					vertexCursor[0] = entry->unk0[0x12];
-					vertexCursor++;
-					vertexCursor[0] = entry->unk0[0x13];
-					vertexCursor++;
-				}
-
-				if (remaining != 0) {
-					gSPVertex(displayListCursor++, vertexCursor - count * 4, count * 4, 0);
-				}
-
-				if (count > 0) {
-					for (i = 0, more = TRUE; more; i++, more = i != count) {
-						index = indices[group][i + offset];
-						entry = &D_8014F8A8[index];
-						type = entry->unk4;
-
-						gDPTileSync(displayListCursor++);
-						tile = displayListCursor++;
-						tile->words.w0 = _SHIFTL(G_SETTILE, 24, 8) | _SHIFTL(G_IM_FMT_CI, 21, 3) | _SHIFTL(G_IM_SIZ_8b, 19, 2) | _SHIFTL(4, 9, 9) | _SHIFTL((type % 2) << 7, 0, 9);
-						tile->words.w1 = _SHIFTL(entry->unk5, 8, 2) | _SHIFTL(entry->unk6, 18, 2) | _SHIFTL(5, 14, 4) | _SHIFTL(5, 4, 4);
-						gDPPipeSync(displayListCursor++);
-						gSP2Triangles(displayListCursor++, i * 4, i * 4 + 2, i * 4 + 1, 0, i * 4 + 1, i * 4 + 2, i * 4 + 3, 0);
-						emittedQuads++;
-					}
-				}
-
-				if (remaining >= 9) {
-					remaining -= 8;
-				} else {
-					remaining = 0;
-				}
-
-				offset += 8;
-			}
-		}
-	}
-
-	gDPPipeSync(displayListCursor++);
 }
 
 // Get height of terrain at given position
@@ -2140,7 +2135,7 @@ void func_800B879C_C774C(void) {
 		D_8014F850 *= 1.022;
 		D_8014F830 += 1;
 
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		func_80076FCC_85F7C(loadWindowCenterX, loadWindowCenterZ);
 
 		if (D_8014F830 >= D_8014F832) {
@@ -2240,7 +2235,7 @@ void func_800B8D80_C7D30(s16 worldX, s16 worldZ, s16 radius, s32 unused) {
 			x += 1;
 		} while (maxX >= x);
 	}
-	func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+	ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 }
 
 /* Dispatch crater creation and the Greece terrain replacement. */
@@ -2283,7 +2278,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 		terrainHeightmap[tileZ].objects[tileX + 1].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x100].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x101].height = 0x1B;
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		break;
 
 	case 2:
@@ -2326,7 +2321,7 @@ s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	 * its atan ratio is truncated to 1/1024, and sine phases to 1/4096.
 	 * At radius 4500 the combined directional error is below 1<<20 in
 	 * Q15 cross-product units. Keep wrapped long distances on the old path. */
-	if ((u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000 &&
+	if (!sDrawingExtendedTerrain && (u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000 &&
 	    cullConeAngle > 0 && cullConeAngle <= 0x8000) {
 		s32 left, right;
 		if (dx * dx + dz * dz >= 4500 * 4500) {
@@ -2354,9 +2349,11 @@ s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	 * two integers immediately below 4500 squared cannot be sums of squares
 	 * (residues 6 and 7 modulo 8), so float rounding cannot move a valid
 	 * integer distance across this threshold. */
-	distanceSquared = (u32)dx * dx + (u32)dz * dz;
-	if (distanceSquared >= 4500 * 4500) {
-		return 0;
+	if (!sDrawingExtendedTerrain) {
+		distanceSquared = (u32)dx * dx + (u32)dz * dz;
+		if (distanceSquared >= 4500 * 4500) {
+			return 0;
+		}
 	}
 
 	halfCone = cullConeAngle >> 1;
@@ -2551,56 +2548,64 @@ void func_800B9AC8_C8A78(void) {
 	}
 }
 
-// US 800B9DB8_C8D68 - Draw the visible ground tile grid: 5×5 macro-tiles centered on the player
-void DrawTileBuffer(u8 arg0)
-{
-	u8 row;
-	s16 tileSize;
-	union {
-		Vtx *startVertices;
-		s32 rowIndex;
-	} scratch;
-	s16 pad;
-	s16 mapX;
-	s16 mapZ;
-	Gfx *gfx;
-	u8 (*textureRow)[64];
-	struct {
-		Vtx *column;
-		Vtx *row;
-	} vertices;
-	u8 tileZ;
-	s16 visibleCount;
-	s16 culledCount;
+// US 800B9DB8_C8D68
+void DrawTileBuffer(u8 arg0) {
+	Gfx *mainList = NULL;
+	Vtx *mainVertices = vertexCursor;
+	Vtx *patch;
+	TerrainFrame *frame;
+	s32 width = terrainDistanceMultiplier == 1 ? RETAIL_TERRAIN_WIDTH :
+		RETAIL_TERRAIN_RING_SIZE * terrainDistanceMultiplier;
+	s32 mapX;
+	s32 mapZ;
+	s32 endX;
+	s32 endZ;
+	s32 blockX;
+	s32 blockZ;
+	s32 left;
+	s32 right;
+	s32 top;
+	s32 bottom;
+	u8 *textureBlock;
+	u8 palette;
+	u8 *visibility;
 
-	visibleCount = 0;
-	culledCount = 0;
+	if (sTerrainPatchSize != width + 1) {
+		sTerrainPatchSize = width + 1;
+		sTerrainRingSize = width + 2;
+		ReloadTerrainRing(GetTerrainRingOrigin(sTerrainBaseX), GetTerrainRingOrigin(sTerrainBaseZ),
+			(u8 *)postData, 0);
+		ClearDynamicLightBuffer();
+	}
 	func_800B9AC8_C8A78();
-	if (D_8014F838 != 0)
-	{
+	if (D_8014F838 != 0) {
 		func_800B879C_C774C();
 	}
-	scratch.startVertices = vertexCursor;
-	func_800B5090_C4040(&vertexCursor, arg0 & 0xFF);
+
+	sDrawingExtendedTerrain = terrainDistanceMultiplier > 1;
+	if (sDrawingExtendedTerrain) {
+		frame = &TERRAIN_EXPANSION->frames[D_80031B84_32784];
+		gSPDisplayList(displayListCursor++, K0_TO_PHYS(frame->list));
+		mainList = displayListCursor;
+		displayListCursor = frame->list;
+		vertexCursor = frame->vertices;
+	} else {
+		prepareTerrainVisibility();
+	}
+	patch = vertexCursor;
+	func_800B5090_C4040(&vertexCursor, arg0);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
 	D_8014F89A = 0;
-	D_8014FD28 = 0x8F;
-	mapX = D_80151DD8.mapPosX;
-	mapZ = D_80151DD8.mapPosY;
-	vertices.column = scratch.startVertices;
-	vertices.row = scratch.startVertices;
-	gfx = displayListCursor++;
-	gDPSetRenderMode(gfx, G_RM_FOG_SHADE_A, G_RM_ZB_OPA_SURF2);
+	D_8014FD28 = (sDrawingExtendedTerrain ? TERRAIN_MAX_ROADS : 0x90) - 1;
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_ZB_OPA_SURF2);
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
 	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
-	gfx = displayListCursor++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
+	gDPLoadSync(displayListCursor++);
 
-	prepareTerrainVisibility();
-	tileSize = 4;
 	if (D_801493CC != 0)
 	{
 		gSPSetLights1(displayListCursor++, D_8013D970_14C920);
@@ -2610,68 +2615,47 @@ void DrawTileBuffer(u8 arg0)
 		gSPSetLights1(displayListCursor++, D_8013D958_14C908);
 	}
 
-	{
-		s16 bottom;
-		s16 left;
-		s16 top;
-		s16 right;
-		u8 column;
-		u8 palette;
-		u8 tileX;
-		u8 tile;
-		u8 *visibility;
-		for (row = 0; row < 5; row++)
-		{
-			s32 firstTileX;
-			scratch.rowIndex = row;
-			tileZ = mapZ / 4 + scratch.rowIndex;
-			firstTileX = mapX / 4;
-			textureRow = &((u8 (*)[64])texBlockMap)[tileZ];
-			for (column = 0; column < 5; column++)
-			{
-				left = (column == 0) ? (mapX % 4) : 0;
-				right = (column == tileSize) ? (mapX % 4) + 1 : tileSize;
-				top = (row == 0) ? (mapZ % 4) : 0;
-				bottom = (row == tileSize) ? (mapZ % 4) + 1 : tileSize;
+	mapX = D_80151DD8.mapPosX;
+	mapZ = D_80151DD8.mapPosY;
+	endX = mapX + width;
+	endZ = mapZ + width;
+	for (blockZ = mapZ / 4; blockZ * 4 < endZ; blockZ++) {
+		top = (blockZ == mapZ / 4) ? mapZ % 4 : 0;
+		bottom = (endZ - blockZ * 4 < 4) ? endZ - blockZ * 4 : 4;
+		for (blockX = mapX / 4; blockX * 4 < endX; blockX++) {
+			left = (blockX == mapX / 4) ? mapX % 4 : 0;
+			right = (endX - blockX * 4 < 4) ? endX - blockX * 4 : 4;
+			textureBlock = &texBlockMap[blockZ * 64 + blockX];
+			palette = *textureBlock & 0xF;
 
-				tileX = (u32)firstTileX + column;
-				palette = (*textureRow)[tileX];
-				palette &= 0xF;
-				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
-				gfx = displayListCursor++; gfx->words.w0 = (u32)G_RDPLOADSYNC << 24; gfx->words.w1 = 0;
-
-				tile = (*textureRow)[tileX];
-				/* The zero products here and in the cull call preserve IDO register allocation. */
-				if (((tile & 0xF0) + (u32)tile * 0 + (u32)&(*textureRow)[tileX] * 0) != 0xF0)
-				{
-					(*textureRow)[tileX] = tile + 0x10;
-				}
-				gfx = displayListCursor++; gfx->words.w0 = (u32)G_CLEARGEOMETRYMODE << 24; gfx->words.w1 = G_LIGHTING;
-				visibility = terrainVisibilityGrid.patches[row * 5 + column];
-				if (visibleTerrainRect(visibility, (s16)((tileX << 10) + 0x8000),
-				                       (s16)((tileZ << 10) + 0x8000), 0x400) != 0)
-				{
-					visibleCount += 1;
-					func_800B604C_C4FFC(vertices.column, left, top, right, bottom,
-					                   (u16)((u16)(tileX * 4 + ((tileZ & 0x3F) * 0x400)) + top * 0x100) + left,
-					                   palette, visibility);
-				}
-				else
-				{
-					culledCount += 1;
-				}
-
-				vertices.column = &vertices.column[tileSize - left];
+			/* The upper nibble tracks explored blocks for the map and overview camera. */
+			if (blockZ >= sTerrainBaseZ / 4 && blockZ <= (sTerrainBaseZ + RETAIL_TERRAIN_WIDTH - 1) / 4 &&
+				blockX >= sTerrainBaseX / 4 && blockX <= (sTerrainBaseX + RETAIL_TERRAIN_WIDTH - 1) / 4 &&
+				(*textureBlock & 0xF0) != 0xF0) {
+				*textureBlock += 0x10;
 			}
-
-			vertices.row = &vertices.row[(tileSize - top) * 18];
-			vertices.column = vertices.row;
+			visibility = sDrawingExtendedTerrain ? NULL :
+				terrainVisibilityGrid.patches[(blockZ - mapZ / 4) * 5 + blockX - mapX / 4];
+			if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
+				continue;
+			}
+			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
+			gDPLoadSync(displayListCursor++);
+			gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+			func_800B604C_C4FFC(&patch[(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX],
+				left, top, right, bottom, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility);
 		}
 	}
 	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI, G_CC_PASS2);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	func_800B753C_C64EC();
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	if (sDrawingExtendedTerrain) {
+		gSPEndDisplayList(displayListCursor++);
+		displayListCursor = mainList;
+		vertexCursor = mainVertices;
+		sDrawingExtendedTerrain = 0;
+	}
 }
 
 /* Compute water opacity based on distance from camera */
@@ -2715,6 +2699,91 @@ static void prepareWaterAxis(WaterAxisSample *axis, s32 origin, s32 step, s32 ph
 		axis[i].nearEye = eyeDelta > -128.0f && eyeDelta < 128.0f;
 		axis[i].nearPlayer = delta > -256 && delta < 256;
 	}
+}
+
+static void DrawExtendedWater(void) {
+	TerrainFrame *frame = &TERRAIN_EXPANSION->frames[D_80031B84_32784];
+	Gfx *gfx = frame->waterList;
+	Vtx (*vertices)[TERRAIN_WATER_SIDE] = frame->waterVertices;
+	u8 dry[TERRAIN_WATER_SIDE][TERRAIN_WATER_SIDE];
+	s32 startX = (D_80151DD8.mapPosX & ~1) - 0x80;
+	s32 startZ = (D_80151DD8.mapPosY & ~1) - 0x80;
+	s32 cols = ((D_80151DD8.mapPosX & 1) + sTerrainPatchSize) / 2 + 1;
+	s32 rows = ((D_80151DD8.mapPosY & 1) + sTerrainPatchSize) / 2 + 1;
+	Unk80052B2C *camera = D_80052B2C;
+	s32 maxAlpha = currentLevel == LEVEL_GREECE ? 0xC8 : 0x64;
+	s32 wavePhase = D_80052A8C * 0x2BC;
+	s32 x;
+	s32 z;
+	s32 tx;
+	s32 tz;
+	s32 col;
+	s32 row;
+	s32 depth;
+	s32 alpha;
+	s32 batch;
+	s32 cells;
+	s32 i;
+	Vtx *vertex;
+
+	if (gameplayMode == GAMEPLAY_MODE_UNKB || gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) {
+		camera = &D_80157F08;
+	}
+	for (row = 0; row < rows; row++) {
+		tz = startZ + 2 * (rows - row - 1);
+		z = tz * 256;
+		for (col = 0; col < cols; col++) {
+			tx = startX + 2 * col;
+			x = tx * 256;
+			depth = waterLevel - (GetTerrainHeightFixed(x, z) >> 8);
+			dry[row][col] = depth < -0x20;
+			vertex = &vertices[row][col];
+			vertex->v.ob[0] = x;
+			vertex->v.ob[1] = waterLevel;
+			vertex->v.ob[2] = z;
+			if (depth > 0) {
+				vertex->v.ob[1] += (coss(wavePhase + ((tx / 2) & 1) * 0x58AC +
+					((tz / 2) & 1) * 0x9B14) * (depth / 10)) / 32768;
+			}
+			vertex->v.flag = 0;
+			vertex->v.tc[0] = (cols / 2 - col) * 1024;
+			vertex->v.tc[1] = (rows / 2 - row) * 1024;
+			vertex->v.cn[0] = vertex->v.cn[1] = vertex->v.cn[2] = 0;
+			alpha = GetDistanceFadedAlpha((x - (s32)camera->unk0) / terrainDistanceMultiplier,
+				(z - (s32)camera->unk8) / terrainDistanceMultiplier, 0, maxAlpha);
+			vertex->v.cn[3] = alpha;
+		}
+	}
+
+	gSPDisplayList(displayListCursor++, K0_TO_PHYS(frame->waterList));
+	for (row = 0; row < rows - 1; row++) {
+		for (batch = 0; batch < cols - 1; batch += 15) {
+			cells = (cols - 1 - batch < 15) ? cols - 1 - batch : 15;
+			for (i = 0; i < cells; i++) {
+				col = batch + i;
+				if (!(dry[row][col] && dry[row][col + 1] && dry[row + 1][col] && dry[row + 1][col + 1])) {
+					break;
+				}
+			}
+			if (i == cells) {
+				continue;
+			}
+			gSPVertex(gfx++, &vertices[row][batch], cells + 1, 0);
+			gSPVertex(gfx++, &vertices[row + 1][batch], cells + 1, 16);
+			for (; i < cells; i++) {
+				col = batch + i;
+				if (dry[row][col] && dry[row][col + 1] && dry[row + 1][col] && dry[row + 1][col + 1]) {
+					continue;
+				}
+				if ((col + startX / 2) & 1) {
+					gSP2Triangles(gfx++, i, i + 1, i + 16, 0, i + 1, i + 17, i + 16, 0);
+				} else {
+					gSP2Triangles(gfx++, i, i + 1, i + 17, 0, i, i + 17, i + 16, 0);
+				}
+			}
+		}
+	}
+	gSPEndDisplayList(gfx++);
 }
 
 /* Draw water surfaces: textured quads with scrolling UV animation */
@@ -2827,6 +2896,11 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 	gDPPipeSync(displayListCursor++);
+
+	if (terrainDistanceMultiplier > 1) {
+		DrawExtendedWater();
+		return;
+	}
 
 	texXBase = waterX % 0x200;
 	waterX -= texXBase;
@@ -3994,7 +4068,7 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if (D_80151DD0 == 2) {
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
@@ -4024,7 +4098,7 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if ((D_80151DD0 == 3) || (D_80151DD0 == 4)) {
-		func_800B4050_C3000(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {

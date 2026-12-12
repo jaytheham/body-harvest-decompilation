@@ -25,6 +25,13 @@ extern s32 widescreenEnabled;
 /* FPS counter in the top left of outside gameplay (pause menu option, not saved). */
 extern s32 showFpsEnabled;
 
+/* Outdoor terrain distance, saved globally and limited by available RDRAM. */
+extern s32 terrainDistanceMultiplier;
+#define TERRAIN_DISTANCE_MAX 2
+
+/* First Expansion Pak address after the two 640x480 color buffers and the depth buffer. */
+#define EXPANSION_GFX_END 0x805C2000
+
 /* 640x480 output with an Expansion Pak (pause menu option). */
 extern s32 hiresEnabled;
 extern s32 gameplayResolutionActive;

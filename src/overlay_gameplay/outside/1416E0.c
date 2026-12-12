@@ -291,7 +291,7 @@ void SetupCameraMatrices(CameraState *arg0) {
 	}
 	{
 		s16 near = 0xF;
-		s16 far = 0x500;
+		s16 far = 0x500 * terrainDistanceMultiplier;
 		guPerspective((Mtx *)(D_8005BB20 + 0x180), &sp46, (f32)D_80149404, GAMEPLAY_ASPECT_RATIO, (f32)near, (f32)far, 1.0f);
 	}
 	gSPPerspNormalize(displayListCursor++, sp46);

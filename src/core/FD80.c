@@ -451,13 +451,16 @@ s32 widescreenEnabled = 0;
 // Lives in core so the setting survives gameplay overlay reloads.
 s32 showFpsEnabled = 0;
 
+// Outside terrain distance, applied from the saved display settings.
+s32 terrainDistanceMultiplier = 1;
+
 #ifndef VI_CTRL_ANTIALIAS_MODE_2
 #define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
 #endif
 
 static void ApplyHiresSetting(void);
 
-// Push displaySettings (1050.c) to the VI and widescreenEnabled. The VI change takes effect on the next VI
+// Apply displaySettings (1050.c). The VI change takes effect on the next VI
 // context swap, like osViSetSpecialFeatures; mode 0 AA + dither filter on is the game's default.
 void ApplyDisplaySettings(void) {
 	u32 saveMask = __osDisableInt();
@@ -472,6 +475,8 @@ void ApplyDisplaySettings(void) {
 	__osViNext->state |= VI_STATE_CTRL_UPDATED;
 	__osRestoreInt(saveMask);
 	widescreenEnabled = (displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0;
+	terrainDistanceMultiplier =
+		((displaySettings & DISPLAY_SETTING_TERRAIN_2X) && osMemSize >= 0x800000) ? TERRAIN_DISTANCE_MAX : 1;
 	ApplyHiresSetting();
 }
 

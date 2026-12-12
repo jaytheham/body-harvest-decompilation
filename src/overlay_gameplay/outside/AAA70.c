@@ -928,7 +928,7 @@ void func_8009E994_AD944(f32 arg0, u8 *arg1, s16 arg2, s16 arg3, s32 arg4) {
 	entityId = arg4;
 }
 
-u8 pauseMenuItemIcons[21] = {
+u8 pauseMenuItemIcons[] = {
 	0x00, 0x05, 0x00, 0x02,
 	0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00,
 	0x0F, 0x11, 0x04, 0x00,
@@ -937,6 +937,7 @@ u8 pauseMenuItemIcons[21] = {
 	0x14, // PAUSE_ITEM_WIDESCREEN
 	0x14, // PAUSE_ITEM_HIRES
 	0x14, // PAUSE_ITEM_FPS
+	0x14, // PAUSE_ITEM_TERRAIN_DISTANCE
 };
 // English menu strings
 u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
@@ -956,7 +957,7 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 
 /*
  * Pause menu display toggles: extra slots to the right of the Map slot (5): Anti-aliasing, Dithering, Widescreen,
- * 640x480 beneath Widescreen (only with an Expansion Pak) and Show FPS above Widescreen.
+ * 640x480 below Widescreen, Show FPS above Widescreen, and Terrain Distance above Dithering.
  */
 #define PAUSE_SLOT_MAP 5
 #define PAUSE_SLOT_ANTIALIAS 9
@@ -964,13 +965,20 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_SLOT_WIDESCREEN 11
 #define PAUSE_SLOT_HIRES 12
 #define PAUSE_SLOT_FPS 13
-#define PAUSE_SLOT_COUNT 14
+#define PAUSE_SLOT_TERRAIN_DISTANCE 14
+#define PAUSE_SLOT_COUNT 15
 #define PAUSE_ITEM_ANTIALIAS 0x10
 #define PAUSE_ITEM_DITHER 0x11
 #define PAUSE_ITEM_WIDESCREEN 0x12
 #define PAUSE_ITEM_HIRES 0x13
 #define PAUSE_ITEM_FPS 0x14
+#define PAUSE_ITEM_TERRAIN_DISTANCE 0x15
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
+
+static const char *terrainDistanceLabels[TERRAIN_DISTANCE_MAX] = {
+	"Terrain Distance 1x",
+	"Terrain Distance 2x",
+};
 
 /* Blank menu label, also used by AE0E0.c. */
 const char D_801426B8_151668[] = " ";
@@ -1023,6 +1031,9 @@ void UpdateAndDrawPauseMenu(void) {
 			menuVals[PAUSE_SLOT_FPS] = PAUSE_ITEM_FPS;
 			if (IsHiresAvailable()) {
 				menuVals[PAUSE_SLOT_HIRES] = PAUSE_ITEM_HIRES;
+			}
+			if (osMemSize >= 0x800000) {
+				menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] = PAUSE_ITEM_TERRAIN_DISTANCE;
 			}
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
@@ -1119,6 +1130,15 @@ void UpdateAndDrawPauseMenu(void) {
 			selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
+		} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_DITHER) &&
+				   (menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] == PAUSE_ITEM_TERRAIN_DISTANCE)) {
+			selectedIndex.word = PAUSE_SLOT_TERRAIN_DISTANCE;
+			D_8014F1E0 = 0;
+			PlaySound2D(0xC7);
+		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE)) {
+			selectedIndex.word = PAUSE_SLOT_DITHER;
+			D_8014F1E0 = 0;
+			PlaySound2D(0xC7);
 		}
 	}
 
@@ -1131,7 +1151,9 @@ void UpdateAndDrawPauseMenu(void) {
 	} else {
 		if ((pauseMenuShownItem != (selected | 0)) && (selected >= PAUSE_ITEM_ANTIALIAS)) {
 			pauseMenuShownItem = selected;
-			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_FPS) ? "Show FPS" :
+			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_TERRAIN_DISTANCE) ?
+							  terrainDistanceLabels[terrainDistanceMultiplier - 1] :
+							  (selected == PAUSE_ITEM_FPS) ? "Show FPS" :
 									  (selected == PAUSE_ITEM_HIRES) ? "640x480" :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
 									  (selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
@@ -1172,6 +1194,8 @@ void UpdateAndDrawPauseMenu(void) {
 			if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_FPS)) {
 				// Column 5, beneath (640x480) or above (Show FPS) Widescreen.
 				x = (s16) (((PAUSE_SLOT_WIDESCREEN - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
+			} else if (i == PAUSE_SLOT_TERRAIN_DISTANCE) {
+				x = (s16) (((PAUSE_SLOT_DITHER - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
 			} else if (i >= PAUSE_SLOT_ANTIALIAS) {
 				// Columns 3, 4 and 5 of the middle row.
 				x = (s16) (((i - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
@@ -1185,6 +1209,7 @@ void UpdateAndDrawPauseMenu(void) {
 				((item == PAUSE_ITEM_DITHER) && (displaySettings & DISPLAY_SETTING_DITHER_OFF)) ||
 				((item == PAUSE_ITEM_WIDESCREEN) && !(displaySettings & DISPLAY_SETTING_WIDESCREEN)) ||
 				((item == PAUSE_ITEM_HIRES) && !(displaySettings & DISPLAY_SETTING_HIRES)) ||
+				((item == PAUSE_ITEM_TERRAIN_DISTANCE) && terrainDistanceMultiplier == 1) ||
 				((item == PAUSE_ITEM_FPS) && !showFpsEnabled)) {
 				iconAlpha = (iconAlpha * PAUSE_TOGGLE_OFF_ALPHA) / 0xFF;
 			}
@@ -1204,7 +1229,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 			if (i == PAUSE_SLOT_HIRES) {
 				y = (PAUSE_SLOT_MAP / 3 + 1) * 0x1E + 0x38;
-			} else if (i == PAUSE_SLOT_FPS) {
+			} else if ((i == PAUSE_SLOT_FPS) || (i == PAUSE_SLOT_TERRAIN_DISTANCE)) {
 				y = (PAUSE_SLOT_MAP / 3 - 1) * 0x1E + 0x38;
 			} else if (i >= PAUSE_SLOT_ANTIALIAS) {
 				y = (PAUSE_SLOT_MAP / 3) * 0x1E + 0x38;
@@ -1216,8 +1241,10 @@ void UpdateAndDrawPauseMenu(void) {
 	} while (i--);
 
 	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (pauseMenuAlpha == 0xFF)) {
-		// Applied immediately and saved to EEPROM (global, not per slot), except Show FPS which is not saved.
-		if (selectedIndex.word == PAUSE_SLOT_FPS) {
+		if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
+			ToggleDisplaySetting(DISPLAY_SETTING_TERRAIN_2X);
+			SetPauseMenuLabel((u8 *) terrainDistanceLabels[terrainDistanceMultiplier - 1]);
+		} else if (selectedIndex.word == PAUSE_SLOT_FPS) {
 			showFpsEnabled = !showFpsEnabled;
 		} else if (selectedIndex.word == PAUSE_SLOT_HIRES) {
 			ToggleDisplaySetting(DISPLAY_SETTING_HIRES);

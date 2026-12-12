@@ -113,7 +113,8 @@ Modded builds keep the pause-menu display toggles here, shared by every slot: `d
 | 1 | VI dither filter off |
 | 2 | Widescreen (16:9) on |
 | 3 | 640x480 on (applied only with an Expansion Pak, US build) |
-| 4-7 | Free |
+| 4 | 2× terrain distance (applied only with an Expansion Pak) |
+| 5-7 | Free |
 
 * Load: `LoadDisplaySettings` in `GameThreadMain`, after the boot restore and `InitTextAndViFeatures`, applies them with `ApplyDisplaySettings` (`FD80.c`).
 * Save: a toggle sets `displaySettingsSavePending`; the controller thread then patches the global checksum by the byte's difference and writes only EEPROM block 0 (bytes 0x000-0x007, which hold both the byte and the checksum). Full-image saves keep it because the buffer copy is up to date.
