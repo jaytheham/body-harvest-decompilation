@@ -691,6 +691,8 @@ s32 func_800F384C_1027FC(UnkF9230Arg0 *arg0, s16 arg1, volatile s16 arg2, s16 ar
 }
 
 // US func_800F3990_102940 (src: GUESS, high)
+static u8 walkerDetail[8];
+
 s16 AllocateWalker(u8 arg0, u8 arg1) {
 	UnkF9230ShadowWalker *walker;
 	s16 angleStep;
@@ -723,6 +725,7 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 
 	for (slot = 0; ; ) {
 		if (D_80157FF0[slot] != -1) {
+			walkerDetail[slot] = 0;
 			D_80157FF0[slot] = -1;
 			resultSlot.words[0] = slot;
 			break;
@@ -2161,6 +2164,24 @@ void func_800F842C_1073DC(s32 arg0) {
 	}
 }
 
+/* A narrower return threshold prevents toggling around the distance boundary. */
+static s32 UseDistantWalkerDetail(UnkF9230ShadowWalker *walker, s32 slot, s32 bit, s32 range)
+{
+	s32 dx = walker->limbs[0].unk12 - (s16)D_80052B2C->unk0;
+	s32 dz = walker->limbs[0].unk16 - (s16)D_80052B2C->unk8;
+
+	if (walkerDetail[slot] & bit) {
+		range -= 128;
+	}
+	if (dx < -range || dx > range || dz < -range || dz > range ||
+	    dx * dx + dz * dz > range * range) {
+		walkerDetail[slot] |= bit;
+		return 1;
+	}
+	walkerDetail[slot] &= ~bit;
+	return 0;
+}
+
 void func_800F8B24_107AD4(s32 arg0) {
 	Unk80052B40 sp140;
 	Unk80052B40 sp138;
@@ -2169,6 +2190,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 	s32 x0, y0, z0, z1, x2, y2, z2;
 	u8 count;
 	u8 renderType;
+	s32 simpleLimbs;
 	s16 y1;
 	int i;
 	union {
@@ -2239,6 +2261,8 @@ void func_800F8B24_107AD4(s32 arg0) {
 
 	}
 
+	simpleLimbs = !(walker->limbs[0].unk22 & 0x1E) &&
+		UseDistantWalkerDetail(walker, arg0, 1, 1750);
 	count = D_801601F0[walker->limbs[0].unk23].unkC;
 	i = 0;
 	if (count > 0) {
@@ -2279,7 +2303,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 				}
 
 				renderType = walker->limbs[0].unk23;
-				switch (D_801601F0[renderType].unk14) {
+				switch (simpleLimbs ? 0 : D_801601F0[renderType].unk14) {
 				case 0:
 					func_800F7790_106740(sp100.coordinates, (u32)spE8, spF4, renderType);
 					break;
@@ -2325,6 +2349,9 @@ void func_800F9118_1080C8(s32 arg0) {
 
 	if (D_80157FF0[arg0] == -1) {
 		walker = &D_80158000[arg0];
+		if (UseDistantWalkerDetail(walker, arg0, 2, 1500)) {
+			return;
+		}
 		if ((func_8011E6FC_12D6AC(walker->limbs[0].unk12, walker->limbs[0].unk16, &groundY) == -1) &&
 			(walker->limbs[0].unk22 != 0x10)) {
 			setup.descriptor = &D_801601F0[walker->limbs[0].unk23];
