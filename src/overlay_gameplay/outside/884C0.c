@@ -3856,32 +3856,49 @@ s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
 	}
 }
 
-s32 func_80083060_92010(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
-{
-	s32 sp24;
-	s16 sp22;
-	s16 var_v1;
-	sp24 = alienInstances[arg2].typeIndex;
+typedef struct AlienProbeCell {
+	s8 x;
+	s8 z;
+	s16 building;
+} AlienProbeCell;
 
-	*arg3 = func_8011E6FC_12D6AC((s16)arg0, (s16)arg1, &sp22);
+static s32 checkAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, s16 height) {
+	s32 type = alienInstances[alienIndex].typeIndex;
+	s16 terrainHeight = *hitBuilding != 0xFF ? GetTerrainHeightFixed(x, z) >> 8 : height;
 
-	var_v1 = (*arg3) != 0xFF
-				 ? (GetTerrainHeightFixed((s16)arg0, (s16)arg1) >> 8)
-				 : sp22;
-
-	if ((var_v1 != sp22) && (!(alienTypes[sp24].flags & 0x80000041)))
-	{
+	if (terrainHeight != height && !(alienTypes[type].flags & 0x80000041)) {
 		return 1;
 	}
-	if (((*arg3) == 0xFF) && (alienTypes[sp24].flags & 0x20000000))
-	{
+	if (*hitBuilding == 0xFF && (alienTypes[type].flags & 0x20000000)) {
 		return 0;
 	}
-	if (func_80082EB4_91E64(arg2, sp22) != 0)
-	{
-		return 1;
+	return func_80082EB4_91E64(alienIndex, height) != 0;
+}
+
+s32 func_80083060_92010(s32 x, s32 z, s32 alienIndex, u8 *hitBuilding) {
+	s16 height;
+
+	*hitBuilding = func_8011E6FC_12D6AC(x, z, &height);
+	return checkAlienObstacle(x, z, alienIndex, hitBuilding, height);
+}
+
+static s32 probeAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, AlienProbeCell *cell) {
+	s8 cellX = x >> 8;
+	s8 cellZ = z >> 8;
+	s16 height;
+
+	if (cell->building == -2 || cell->x != cellX || cell->z != cellZ) {
+		cell->x = cellX;
+		cell->z = cellZ;
+		cell->building = func_8011D260_12C210(cellX, cellZ);
 	}
-	return 0;
+	if (cell->building < 0) {
+		*hitBuilding = 0xFF;
+		height = GetTerrainHeightFixed(x, z) >> 8;
+	} else {
+		*hitBuilding = func_8011DE6C_12CE1C(x, z, &height, cell->building);
+	}
+	return checkAlienObstacle(x, z, alienIndex, hitBuilding, height);
 }
 
 s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
@@ -3895,6 +3912,7 @@ s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
 	s32 x;
 	s32 z;
 	AlienInstance *alien;
+	AlienProbeCell cell = {0, 0, -2};
 	s32 pad2;
 	s32 pad3;
 	s32 i;
@@ -3931,7 +3949,7 @@ s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
 		x = (s32)((((f32)directions[i][0] / 32768.0) * radius) + alien->positionX);
 		z = (s32)((((f32)directions[i][1] / 32768.0) * radius) + alien->positionZ);
 
-		if (func_80083060_92010(x, z, arg0, &hitBuilding) != 0) {
+		if (probeAlienObstacle(x, z, arg0, &hitBuilding, &cell) != 0) {
 			if ((hitBuilding != 0xFF) && (func_80082E38_91DE8(arg0, buildingInstances[hitBuilding].yCoord) == 0) &&
 				((typeIndex != 0x16) || ((buildingInstances[hitBuilding].buildingType != D_8015EA28) && (buildingInstances[hitBuilding].buildingType != 0x1F)))) {
 				chosenBuilding = hitBuilding;
@@ -3980,7 +3998,7 @@ s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
 		angle = (s16)(lowAngle - (i << 10));
 		x = (s32)((((f32)coss((u16)angle) / 32768.0) * radius) + alien->positionX);
 		z = (s32)((((f32)sins((u16)angle) / 32768.0) * radius) + alien->positionZ);
-		if ((func_80083060_92010(x, z, arg0, &hitBuilding) != 0) &&
+		if ((probeAlienObstacle(x, z, arg0, &hitBuilding, &cell) != 0) &&
 			((hitBuilding == 0xFF) || (func_80082E38_91DE8(arg0, buildingInstances[hitBuilding].yCoord) != 0))) {
 			leftAngle = angle;
 		}
@@ -3988,7 +4006,7 @@ s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
 		angle = (s16)(highAngle + (i << 10));
 		x = (s32)((((f32)coss((u16)angle) / 32768.0) * radius) + alien->positionX);
 		z = (s32)((((f32)sins((u16)angle) / 32768.0) * radius) + alien->positionZ);
-		if ((func_80083060_92010(x, z, arg0, &hitBuilding) != 0) &&
+		if ((probeAlienObstacle(x, z, arg0, &hitBuilding, &cell) != 0) &&
 			((hitBuilding == 0xFF) || (func_80082E38_91DE8(arg0, buildingInstances[hitBuilding].yCoord) != 0))) {
 			rightAngle = angle;
 		}
