@@ -1517,6 +1517,44 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 	u32 mask;
 	s32 *src;
 
+	/* A zero angle uses the sine table's rounded cosine. NULL rotation
+	 * uses exact identity, so it has a different fixed-point diagonal. */
+	if (arg1 == NULL || (arg1->unk0 == 0 && arg1->unk2 == 0 && arg1->unk4 == 0)) {
+		s32 diagonal = arg1 == NULL ? 0x10000 : 0xFFFC;
+		s32 x = diagonal;
+		s32 y = diagonal;
+		s32 z = diagonal;
+		u32 tx = 0, ty = 0, tz = 0;
+
+		if (arg2 != NULL) {
+			x = (diagonal * arg2->unk0) >> 8;
+			y = (diagonal * arg2->unk2) >> 8;
+			z = (diagonal * arg2->unk4) >> 8;
+		}
+		if (arg0 != NULL) {
+			tx = (u16)arg0->unk0;
+			ty = (u16)arg0->unk2;
+			tz = (u16)arg0->unk4;
+		}
+		arg3->m[0][0] = x & 0xFFFF0000;
+		arg3->m[0][1] = 0;
+		arg3->m[0][2] = (u16)(y >> 16);
+		arg3->m[0][3] = 0;
+		arg3->m[1][0] = 0;
+		arg3->m[1][1] = z & 0xFFFF0000;
+		arg3->m[1][2] = tx << 16 | ty;
+		arg3->m[1][3] = tz << 16 | 1;
+		arg3->m[2][0] = (u32)x << 16;
+		arg3->m[2][1] = 0;
+		arg3->m[2][2] = (u16)y;
+		arg3->m[2][3] = 0;
+		arg3->m[3][0] = 0;
+		arg3->m[3][1] = (u32)z << 16;
+		arg3->m[3][2] = 0;
+		arg3->m[3][3] = 0;
+		return;
+	}
+
 	D_800476C8[0].unkC = 0;
 	D_800476C8[0].unk1C = 0;
 	D_800476C8[1].unkC = 0;
