@@ -2105,6 +2105,18 @@ s32 func_8007E500_8D4B0(EntityInstance *arg0, EntityType *arg1, EntityInstance *
 	s32 var_v1;
 	s32 var_a2;
 	s32 dist;
+	s32 dx = arg0->posX - arg2->posX;
+	s32 dy = arg0->posY - arg2->posY;
+	s32 dz = arg0->posZ - arg2->posZ;
+	s32 limit = arg1->unkC + arg3->unkC + 2;
+
+	/* Distance drops the low bit of each axis before taking the square root.
+	 * Keep the original calculation if the squared sum could overflow. */
+	if ((dx > limit || dx < -limit || dz > limit || dz < -limit) &&
+	    (u32)(dx + 0xD100) <= 0x1A200 && (u32)(dy + 0xD100) <= 0x1A200 &&
+	    (u32)(dz + 0xD100) <= 0x1A200) {
+		return 0;
+	}
 	if ((arg1->unk16 & 0xF) != 1 && (arg3->unk16 & 0xF) != 1)
 	{
 		dist = func_80084F00_93EB0(arg0, arg2);
