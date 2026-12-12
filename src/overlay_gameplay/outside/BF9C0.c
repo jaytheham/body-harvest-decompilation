@@ -2785,7 +2785,7 @@ static void DrawExtendedWater(void) {
 		for (col = 0; col < cols; col++) {
 			tx = startX + 2 * col;
 			x = tx * 256;
-			depth = waterLevel - (GetTerrainHeightFixed(x, z) >> 8);
+			depth = waterLevel - (terrainHeightmap[(s16)z >> 8].col[(s16)x >> 8] & 0x3F) * 32;
 			dry[row][col] = depth < -0x20;
 			vertex = &vertices[row][col];
 			vertex->v.ob[0] = x;
