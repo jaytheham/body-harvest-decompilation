@@ -157,6 +157,7 @@ typedef struct {
     ALRawLoop                   loop;
     struct ALWaveTable_s        *table;
     s32                         bookSize;
+    u32                         bookPhysical;
     ALDMAproc                   dma;
     void                        *dmaState;
     s32                         sample;

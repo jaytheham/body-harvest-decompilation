@@ -68,8 +68,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
         return ptr;
 
     inp = AL_DECODER_IN;
-    aLoadADPCM(ptr++, f->bookSize,
-               K0_TO_PHYS(f->table->waveInfo.adpcmWave.book->book));
+    aLoadADPCM(ptr++, f->bookSize, f->bookPhysical);
 
     looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);
     if (looped)
@@ -382,6 +381,7 @@ alLoadParam(void *filter, s32 paramID, void *param)
                     
                     a->bookSize = 2*a->table->waveInfo.adpcmWave.book->order*
                     a->table->waveInfo.adpcmWave.book->npredictors*ADPCMVSIZE;
+                    a->bookPhysical = K0_TO_PHYS(a->table->waveInfo.adpcmWave.book->book);
                     if (a->table->waveInfo.adpcmWave.loop) {
                         a->loop.start = a->table->waveInfo.adpcmWave.loop->start;
                         a->loop.end = a->table->waveInfo.adpcmWave.loop->end;
