@@ -2504,6 +2504,28 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 		s32 dz = arg1 - objZ;
 		if (dx >= -32767 && dz >= -32767 && dx + arg2 <= 32767 && dz + arg3 <= 32767) {
 			s32 halfCone = cullConeAngle >> 1;
+
+			if (arg2 == arg3 && (arg2 == 256 || arg2 == 1024)) {
+				s32 size = arg2;
+				s32 rightX = terrainConePlanes.rightZ;
+				s32 rightZ = -terrainConePlanes.rightX;
+				s32 leftX = -terrainConePlanes.leftZ;
+				s32 leftZ = terrainConePlanes.leftX;
+				s32 left = leftX * dx + leftZ * dz;
+				s32 right = rightX * dx + rightZ * dz;
+				s32 leftMax = left + ((leftX > 0 ? leftX : 0) + (leftZ > 0 ? leftZ : 0)) * size;
+				s32 rightMax = right + ((rightX > 0 ? rightX : 0) + (rightZ > 0 ? rightZ : 0)) * size;
+				s32 leftMin = left + ((leftX < 0 ? leftX : 0) + (leftZ < 0 ? leftZ : 0)) * size;
+				s32 rightMin = right + ((rightX < 0 ? rightX : 0) + (rightZ < 0 ? rightZ : 0)) * size;
+
+				if (leftMax < -(1 << 23) || rightMax < -(1 << 23)) {
+					D_8014F854 = 0;
+					return 0;
+				}
+				if (leftMin > (1 << 23) && rightMin > (1 << 23)) {
+					return 1;
+				}
+			}
 			D_8014F854 =
 				ClassifyExtendedConePoint(dx + (arg2 >> 1), dz + (arg3 >> 1), angleOffset, halfCone) ||
 				ClassifyExtendedConePoint(dx, dz, angleOffset, halfCone) ||
