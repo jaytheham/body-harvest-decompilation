@@ -2617,6 +2617,7 @@ void DrawTileBuffer(u8 arg0) {
 	s32 bottom;
 	u8 *textureBlock;
 	u8 palette;
+	s32 previousPalette = -1;
 	u8 *visibility;
 	u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
 
@@ -2700,9 +2701,12 @@ void DrawTileBuffer(u8 arg0) {
 			} else if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
 				continue;
 			}
-			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
-			gDPLoadSync(displayListCursor++);
-			gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+			if (previousPalette != palette || !sDrawingExtendedTerrain) {
+				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
+				gDPLoadSync(displayListCursor++);
+				gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+				previousPalette = palette;
+			}
 			func_800B604C_C4FFC(&patch[(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX],
 				left, top, right, bottom, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility);
 		}
