@@ -2436,8 +2436,6 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 	s16 objX;
 	s16 objZ;
 	s32 angleOffset;
-	s16 hit;
-	s16 i;
 
 	if (cullDisabled != 0 || cullConeAngle == -0x8000U) {
 		return 1;
@@ -2462,30 +2460,12 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 		}
 	}
 
-	D_8014F854 = 0;
-	for (i = 0; i < 5; i++) {
-		switch (i) {
-		case 0:
-			hit = func_800B9228_C81D8((s16)(arg0 + (arg2 >> 1)), (s16)(arg1 + (arg3 >> 1)), objX, objZ, angleOffset);
-			break;
-		case 1:
-			hit = func_800B9228_C81D8(arg0, arg1, objX, objZ, angleOffset);
-			break;
-		case 2:
-			hit = func_800B9228_C81D8((s16)(arg0 + arg2), arg1, objX, objZ, angleOffset);
-			break;
-		case 3:
-			hit = func_800B9228_C81D8(arg0, (s16)(arg1 + arg3), objX, objZ, angleOffset);
-			break;
-		case 4:
-			hit = func_800B9228_C81D8((s16)(arg0 + arg2), (s16)(arg1 + arg3), objX, objZ, angleOffset);
-			break;
-		}
-		if (hit != 0) {
-			D_8014F854 = 1;
-			break;
-		}
-	}
+	D_8014F854 =
+		func_800B9228_C81D8(arg0 + (arg2 >> 1), arg1 + (arg3 >> 1), objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0, arg1, objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0 + arg2, arg1, objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0, arg1 + arg3, objX, objZ, angleOffset) ||
+		func_800B9228_C81D8(arg0 + arg2, arg1 + arg3, objX, objZ, angleOffset);
 
 	return D_8014F854;
 }
