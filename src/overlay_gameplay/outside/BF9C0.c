@@ -2332,10 +2332,14 @@ s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	 * its atan ratio is truncated to 1/1024, and sine phases to 1/4096.
 	 * At radius 4500 the combined directional error is below 1<<20 in
 	 * Q15 cross-product units. Keep wrapped long distances on the old path. */
-	if (!sDrawingExtendedTerrain && (u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000 &&
+	/* A wider dead band covers table and sine quantization error for the larger window. */
+	if ((sDrawingExtendedTerrain ?
+	    ((u32)(dx + 32767) <= 65534 && (u32)(dz + 32767) <= 65534) :
+	    ((u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000)) &&
 	    cullConeAngle > 0 && cullConeAngle <= 0x8000) {
 		s32 left, right;
-		if (dx * dx + dz * dz >= 4500 * 4500) {
+		s32 deadBand = sDrawingExtendedTerrain ? 1 << 23 : 1 << 20;
+		if (!sDrawingExtendedTerrain && dx * dx + dz * dz >= 4500 * 4500) {
 			return 0;
 		}
 		if (terrainConePlanes.yaw != yaw || terrainConePlanes.cone != cullConeAngle) {
@@ -2349,10 +2353,10 @@ s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 		}
 		left = terrainConePlanes.leftX * dz - terrainConePlanes.leftZ * dx;
 		right = terrainConePlanes.rightZ * dx - terrainConePlanes.rightX * dz;
-		if (left < -(1 << 20) || right < -(1 << 20)) {
+		if (left < -deadBand || right < -deadBand) {
 			return 0;
 		}
-		if (left > (1 << 20) && right > (1 << 20)) {
+		if (left > deadBand && right > deadBand) {
 			return 1;
 		}
 	}
