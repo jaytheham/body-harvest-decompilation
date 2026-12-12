@@ -1050,6 +1050,66 @@ void func_800B33BC_C236C(s32 arg0) {
 	}
 }
 
+typedef struct TerrainBaseColors {
+	u8 valid;
+	u8 x, z;
+	u8 indices[11][11];
+	TerrainPaletteColor palette[256];
+	u8 rgb[19][19][3];
+} TerrainBaseColors;
+
+static TerrainBaseColors terrainBaseColors;
+
+static s32 terrainBytesEqual(const void *a, const void *b, s32 count) {
+	const u8 *left = a;
+	const u8 *right = b;
+	s32 i;
+	for (i = 0; i < count; i++) {
+		if (left[i] != right[i]) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* Snapshot the inputs as well as the decoded colors. A level reload or
+ * palette edit at the same address invalidates the cached window. */
+static s32 prepareTerrainBaseColors(s32 x, s32 z) {
+	TerrainBaseColors *cache = &terrainBaseColors;
+	s32 left = x >> 1;
+	s32 top = (z >> 1) - 1;
+	s32 row, col;
+
+	/* At the map edge retail samples wrapped byte coordinates. */
+	if (x > 235 || z < 2 || z > 237) {
+		return 0;
+	}
+	if (cache->valid && cache->x == x && cache->z == z &&
+	    terrainBytesEqual(cache->palette, landscapePalette, sizeof(cache->palette))) {
+		for (row = 0; row < 11; row++) {
+			if (!terrainBytesEqual(cache->indices[row], &landscapeColours[top + row][left], 11)) {
+				break;
+			}
+		}
+		if (row == 11) {
+			return 1;
+		}
+	}
+	bcopy(landscapePalette, cache->palette, sizeof(cache->palette));
+	for (row = 0; row < 11; row++) {
+		bcopy(&landscapeColours[top + row][left], cache->indices[row], 11);
+	}
+	for (row = 0; row < 19; row++) {
+		for (col = 0; col < 19; col++) {
+			func_800B1814_C07C4(z + row, x + col, cache->rgb[row][col]);
+		}
+	}
+	cache->x = x;
+	cache->z = z;
+	cache->valid = 1;
+	return 1;
+}
+
 /* Compute terrain vertex colors with dynamic lighting and per-level tints into the 19x19 ring buffer */
 /* The word return value is intentionally unspecified; every caller discards it. */
 s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
@@ -1067,7 +1127,10 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 col;
 	u8 spAC[5];
 	s32 i;
-	u8 spA0[3];
+	u8 sampled[3];
+	u8 *color;
+	u8 tint[256];
+	s32 cachedColors;
 	u16 mapIndex;
 	u16 ringY;
 	f32 f0;
@@ -1093,6 +1156,26 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		}
 	}
 
+	cachedColors = prepareTerrainBaseColors(sp94, baseY);
+	for (i = 0; i < 256; i++) {
+		u8 value = i;
+		if (D_80151DD0 == 2) {
+			value = (((64 - D_8013D9AC_14C95C) * (i / 2)) + i * D_8013D9AC_14C95C) / 64;
+		} else if (D_80151DD0 == 3) {
+			value = (i / 2) * D_8013D9AC_14C95C / 150;
+		} else if (D_80151DD0 == 4) {
+			value = 0;
+		}
+		if (D_8013D9B0_14C960 != 0) {
+			if (D_8013D9B4_14C964 != 0) {
+				value = (value >> 1) + (value * f0) / 2;
+			} else {
+				value = (value >> 2) + (value * f0) * 0.75;
+			}
+		}
+		tint[i] = D_8013D9C8_14C978 ? 255 : value;
+	}
+
 	for (row = 0; row < 0x13; row++) {
 
 		for (col = 0; col < 0x13; col++) {
@@ -1104,44 +1187,12 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 			spAC[3] = ((u16 *)arg2)[mapIndex + 1] & 0x3F;
 			spAC[4] = ((u16 *)arg2)[mapIndex + 0x100] & 0x3F;
 
-			func_800B1814_C07C4(baseY + row, (sp94 + col), spA0);
-
-			if (D_80151DD0 == 2) {
-				spA0[0] = func_800B0A10_BF9C0(spA0[0] / 2, spA0[0], D_8013D9AC_14C95C, 0x40);
-				spA0[1] = func_800B0A10_BF9C0(spA0[1] / 2, spA0[1], D_8013D9AC_14C95C, 0x40);
-				spA0[2] = func_800B0A10_BF9C0(spA0[2] / 2, spA0[2], D_8013D9AC_14C95C, 0x40);
-
+			if (cachedColors) {
+				color = terrainBaseColors.rgb[row][col];
+			} else {
+				func_800B1814_C07C4(baseY + row, sp94 + col, sampled);
+				color = sampled;
 			}
-
-			if (D_80151DD0 == 3) {
-				spA0[0] = func_800B0A10_BF9C0(0, spA0[0] / 2, D_8013D9AC_14C95C, 0x96);
-				spA0[1] = func_800B0A10_BF9C0(0, spA0[1] / 2, D_8013D9AC_14C95C, 0x96);
-				spA0[2] = func_800B0A10_BF9C0(0, spA0[2] / 2, D_8013D9AC_14C95C, 0x96);
-
-			}
-
-			if (D_80151DD0 == 4) {
-				spA0[0] = spA0[1] = spA0[2] = 0;
-			}
-
-			if (D_8013D9B0_14C960 != 0) {
-				if (D_8013D9B4_14C964 != 0) {
-					spA0[0] = (spA0[0] >> 1) + (((f32)(u32)spA0[0] * f0) / 2);
-					spA0[1] = (spA0[1] >> 1) + (((f32)(u32)spA0[1] * f0) / 2);
-					spA0[2] = (spA0[2] >> 1) + (((f32)(u32)spA0[2] * f0) / 2);
-				} else {
-					spA0[0] = (spA0[0] >> 2) + (((f32)(u32)spA0[0] * f0) * 0.75);
-					spA0[1] = (spA0[1] >> 2) + (((f32)(u32)spA0[1] * f0) * 0.75);
-					spA0[2] = (spA0[2] >> 2) + (((f32)(u32)spA0[2] * f0) * 0.75);
-				}
-			}
-
-			if (D_8013D9C8_14C978 != 0) {
-				spA0[0] = 0xFF;
-				spA0[1] = 0xFF;
-				spA0[2] = 0xFF;
-			}
-
 			dx = spAC[3] - spAC[1];
 			dz = spAC[4] - spAC[0];
 			underwater = (spAC[2] * 32 < waterLevel);
@@ -1155,9 +1206,9 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 			mapIndex = (D_80151DD8.ringX + col) % 19;
 			ringY = (D_80151DD8.ringY + row) % 19;
 			entry = &D_80151DD8.tiles[ringY][mapIndex];
-			entry->r = (u32)(spA0[0] * scale[0]);
-			entry->g = (u32)(spA0[1] * scale[1]);
-			entry->b = (u32)(spA0[2] * scale[2]);
+			entry->r = (u32)(tint[color[0]] * scale[0]);
+			entry->g = (u32)(tint[color[1]] * scale[1]);
+			entry->b = (u32)(tint[color[2]] * scale[2]);
 		}
 	}
 
