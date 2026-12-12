@@ -2050,7 +2050,9 @@ void func_800C5D14_D4CC4(u8 arg0) {
 	Unk80154318Entry *entry;
 	TrailParticleState *sub;
 	s32 blue;
-	s32 padding[2];
+	Gfx *load;
+	Vtx *batchStart;
+	s32 vertexCount;
 	u8 red;
 	u8 green;
 
@@ -2069,7 +2071,12 @@ void func_800C5D14_D4CC4(u8 arg0) {
 		}
 
 		if (index != -5 && index != -6) {
+			vertexCount = 0;
 			do {
+				if (vertexCount == 0) {
+					load = D_8005BB30++;
+					batchStart = vertexCursor;
+				}
 				entry = &effectUnits[index];
 				vertexCursor->v.ob[0] = (s16)((f32)entry->unk8);
 				vertexCursor->v.ob[1] = (s16)((f32)entry->unkA);
@@ -2093,11 +2100,15 @@ void func_800C5D14_D4CC4(u8 arg0) {
 				vertexCursor->v.cn[2] = blue;
 				vertexCursor->v.cn[3] = 0x14;
 				vertexCursor++;
-				gSPVertex(D_8005BB30++, K0_TO_PHYS(vertexCursor - 2), 2, 0);
-				gSPLineW3D(D_8005BB30++, 0, 1, entry->unk2, 0);
-				gDPPipeSync(D_8005BB30++);
+				gSPLineW3D(D_8005BB30++, vertexCount, vertexCount + 1, entry->unk2, 0);
+				vertexCount += 2;
 				index = entry->unk4;
+				if (vertexCount == 32 || index == -5 || index == -6) {
+					gSPVertex(load, K0_TO_PHYS(batchStart), vertexCount, 0);
+					vertexCount = 0;
+				}
 			} while (index != -5 && index != -6);
+			gDPPipeSync(D_8005BB30++);
 		}
 
 		D_80156EDA += D_80154088[arg0].numUints * 2;
