@@ -2475,6 +2475,14 @@ s32 func_8011CC20_12BBD0(u16 arg0, u8 arg1) {
 	return ((arg0 << 8) + arg1) & 0xFFFF;
 }
 
+typedef struct {
+	u16 key;
+	u8 index;
+	u8 valid;
+} BuildingCellCacheEntry;
+
+static BuildingCellCacheEntry buildingCellCache[256];
+
 void func_8011CC40_12BBF0(u8 arg0, u8 arg1, u8 arg2) {
 	u16 hashValues[3];
 	s32 step;
@@ -2489,6 +2497,7 @@ void func_8011CC40_12BBF0(u8 arg0, u8 arg1, u8 arg2) {
 	while (1) {
 		slotValue = &D_8015D0B0[slot];
 		if (*slotValue == 0xFF) {
+			buildingCellCache[(arg0 + 23 * arg1) & 255].valid = 0;
 			*slotValue = arg2;
 			D_80159DE8[slot] = hashValues[1];
 			func_800B316C_C211C((s8) arg0, (s8) arg1, 0x800, 1);
@@ -2521,6 +2530,7 @@ void func_8011CDA4_12BD54(void) {
 	s16 zCell;
 	s32 count;
 
+	bzero(buildingCellCache, sizeof(buildingCellCache));
 	count = 6499; do {
 		D_80159DE8[count] = 0xFFFF;
 		D_8015D0B0[count] = 0xFF;
@@ -2618,18 +2628,23 @@ s32 func_8011D19C_12C14C(s8 arg0, s8 arg1) {
 
 s32 func_8011D260_12C210(s8 x, s8 z) {
 	u16 key = ((u8)x << 8) | (u8)z;
-	u32 slot = ((u8)x * 0x4BAD + (u8)z * 0xD) % 6500U;
-	u32 step = 0x17;
+	BuildingCellCacheEntry *entry = &buildingCellCache[((u8)x + 23 * (u8)z) & 255];
 	u8 id;
 
-	while ((id = D_8015D0B0[slot]) != 0xFF) {
-		if (key == D_80159DE8[slot]) {
-			return (buildingInstances[id].unk8 & 0x1000) ? id : -1;
+	if (entry->valid && entry->key == key) {
+		id = entry->index;
+	} else {
+		u32 slot = ((u8)x * 0x4BAD + (u8)z * 0xD) % 6500U;
+		u32 step = 0x17;
+
+		while ((id = D_8015D0B0[slot]) != 0xFF && key != D_80159DE8[slot]) {
+			slot = (slot + step++) % 6500U;
 		}
-		slot = (slot + step) % 6500U;
-		step++;
+		entry->key = key;
+		entry->index = id;
+		entry->valid = 1;
 	}
-	return -1;
+	return id != 0xFF && (buildingInstances[id].unk8 & 0x1000) ? id : -1;
 }
 
 s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
