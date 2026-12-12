@@ -1490,10 +1490,6 @@ void DrawFpsCounter(void) {
 	while (count--) {
 		x = DrawFpsGlyph(x, digits[count]);
 	}
-	x = DrawFpsGlyph(x, ' ');
-	x = DrawFpsGlyph(x, 'F');
-	x = DrawFpsGlyph(x, 'P');
-	DrawFpsGlyph(x, 'S');
 
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
