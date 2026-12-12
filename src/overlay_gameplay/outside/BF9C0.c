@@ -1858,8 +1858,9 @@ typedef struct TerrainVisibilityGrid {
 	s16 eyeX, eyeZ, yaw;
 	u16 cone;
 	s16 scrollX, scrollZ, mapX, mapZ;
+	u8 ringSize;
 	/* Each patch has one parent and at most sixteen single-tile tests. */
-	u8 patches[25][17];
+	u8 patches[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS][17];
 } TerrainVisibilityGrid;
 
 static TerrainVisibilityGrid terrainVisibilityGrid;
@@ -1874,8 +1875,13 @@ static void prepareTerrainVisibility(void) {
 	if (grid->eyeX != eyeX || grid->eyeZ != eyeZ || grid->yaw != cameraViewYaw ||
 	    grid->cone != cullConeAngle || grid->scrollX != loadWindowCenterX ||
 	    grid->scrollZ != loadWindowCenterZ || grid->mapX != D_80151DD8.mapPosX ||
-	    grid->mapZ != D_80151DD8.mapPosY) {
-		bzero(grid->patches, sizeof(grid->patches));
+	    grid->mapZ != D_80151DD8.mapPosY || grid->ringSize != sTerrainRingSize) {
+		if (sDrawingExtendedTerrain) {
+			bzero(grid->patches, ((sTerrainPatchSize + 5) / 4) * sizeof(grid->patches[0]));
+		} else {
+			bzero(grid->patches, 5 * sizeof(grid->patches[0]));
+		}
+		grid->ringSize = sTerrainRingSize;
 		grid->eyeX = eyeX;
 		grid->eyeZ = eyeZ;
 		grid->yaw = cameraViewYaw;
@@ -2566,6 +2572,7 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 	s32 lastZ = (mapZ + width - 1) / 4;
 	s32 savedVisibility = D_8014F854;
 	TerrainVertexSpan *span;
+	u8 *visibility;
 
 	for (row = 0; row <= width; row++) {
 		extendedVertexSpans[row].begin = width + 1;
@@ -2573,7 +2580,8 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 	}
 	for (blockZ = firstZ; blockZ <= lastZ; blockZ++) {
 		for (blockX = firstX; blockX <= lastX; blockX++) {
-			if (!visibleTerrainRect(NULL, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
+			visibility = terrainVisibilityGrid.patches[blockZ - firstZ][blockX - firstX];
+			if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
 				blockVisibility[blockZ - firstZ][blockX - firstX] = 0;
 				continue;
 			}
@@ -2634,6 +2642,7 @@ void DrawTileBuffer(u8 arg0) {
 	}
 
 	sDrawingExtendedTerrain = terrainDistanceMultiplier > 1;
+	prepareTerrainVisibility();
 	if (sDrawingExtendedTerrain) {
 		frame = &TERRAIN_EXPANSION->frames[D_80031B84_32784];
 		gSPDisplayList(displayListCursor++, K0_TO_PHYS(frame->list));
@@ -2641,8 +2650,6 @@ void DrawTileBuffer(u8 arg0) {
 		displayListCursor = frame->list;
 		vertexCursor = frame->vertices;
 		PrepareExtendedVertexSpans(blockVisibility, D_80151DD8.mapPosX, D_80151DD8.mapPosY, width);
-	} else {
-		prepareTerrainVisibility();
 	}
 	patch = vertexCursor;
 	func_800B5090_C4040(&vertexCursor, arg0);
@@ -2686,8 +2693,7 @@ void DrawTileBuffer(u8 arg0) {
 				(*textureBlock & 0xF0) != 0xF0) {
 				*textureBlock += 0x10;
 			}
-			visibility = sDrawingExtendedTerrain ? NULL :
-				terrainVisibilityGrid.patches[(blockZ - mapZ / 4) * 5 + blockX - mapX / 4];
+			visibility = terrainVisibilityGrid.patches[blockZ - mapZ / 4][blockX - mapX / 4];
 			if (sDrawingExtendedTerrain) {
 				if (!blockVisibility[blockZ - mapZ / 4][blockX - mapX / 4]) {
 					if (!cullDisabled) {
