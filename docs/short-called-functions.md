@@ -151,7 +151,6 @@ Both built ROMs matched their respective baseroms byte for byte. A dash means th
 | [`_timeToSamples`](../src/libultra/synthesizer.c#L300) | 1 | `0x01C8F8` | — | `alSynSetVol` |
 | [`_freePVoice`](../src/libultra/synthesizer.c#L279) | 2 | `0x01C950` | — | `alEnvmixerPull` |
 | [`__freeParam`](../src/libultra/synthesizer.c#L257) | 3 | `0x01C9E8` | — | `alEnvmixerPull` |
-| [`osSyncPrintf`](../src/libultra/syncprintf.c#L93) | 2 | `0x01D86C` | — | `checkForRumblePak` |
 | [`__ull_rshift`](../src/libultra/ll.c#L5) | 1 | `0x01DDA0` | — | `guess_prepareToSaveGame` |
 | [`__ull_div`](../src/libultra/ll.c#L13) | 1 | `0x01DE08` | — | `debug_drawTimingGraphBars` |
 | [`__ll_lshift`](../src/libultra/ll.c#L17) | 1 | `0x01DE44` | — | `guess_loadSavedGame` |

@@ -11018,6 +11018,7 @@ void DeleteShieldEntry(u8 arg0, u8 arg1) {
 	
 	count = D_80152C96;
 	type = arg0;
+	id[0] = arg1;
 
 	for (i = 0; i <= count; i++) {
 		if (type == D_80152CA0[i].unk1) {
