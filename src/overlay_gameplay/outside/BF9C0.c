@@ -31,24 +31,33 @@
 #define TERRAIN_MAX_PATCH (TERRAIN_MAX_WIDTH + 1)
 #define TERRAIN_MAX_RING (TERRAIN_MAX_PATCH + 1)
 #define TERRAIN_MAX_BLOCKS ((TERRAIN_MAX_WIDTH + 6) / 4)
-/* One spare entry keeps the two road lists from crossing at their shared boundary. */
-#define TERRAIN_MAX_ROADS (TERRAIN_MAX_WIDTH * TERRAIN_MAX_WIDTH + 1)
+#define TERRAIN_PALETTE_COUNT 16
+#define TERRAIN_TEXTURES_PER_PALETTE 8
+#define TERRAIN_TILE_TOP_LEFT_FIRST 0x8000
+#define TERRAIN_TILE_STATE_MASK 0x6040
 
-/* A block uses up to 25 vertices plus four per road. Reserving 128 commands per block
- * covers palette setup, eight texture loads, and the triangles and tile setup for
- * all 16 cells, including deferred roads. The extra commands cover list-wide setup.
- */
+typedef struct {
+	s16 next;
+	u16 vertex;
+	u16 flags;
+} TerrainDrawTile;
+
+typedef struct {
+	s16 first;
+	s16 last;
+} TerrainTextureBatch;
+
+/* Each tile needs at most two vertex loads, two tile setup commands and a triangle pair. */
 typedef struct {
 	Gfx list[TERRAIN_MAX_BLOCKS * TERRAIN_MAX_BLOCKS * 128 + 256];
-	Vtx vertices[TERRAIN_MAX_PATCH * TERRAIN_MAX_PATCH + TERRAIN_MAX_ROADS * 4];
+	Vtx vertices[TERRAIN_MAX_PATCH * TERRAIN_MAX_PATCH];
 } TerrainFrame;
 
 typedef struct {
 	TerrainFrame frames[2];
 	RingEntry ring[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
 	EffectRgb light[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
-	Unk800B753CEntry roads[TERRAIN_MAX_ROADS];
-	s16 roadIndices[TERRAIN_MAX_ROADS];
+	TerrainDrawTile drawTiles[TERRAIN_MAX_WIDTH * TERRAIN_MAX_WIDTH + 1];
 } TerrainExpansion;
 
 typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) <= 0x80800000) ? 1 : -1];
@@ -61,6 +70,7 @@ typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) 
 
 static s32 sTerrainRingSize = RETAIL_TERRAIN_RING_SIZE;
 static s32 sTerrainPatchSize = RETAIL_TERRAIN_WIDTH + 1;
+static TerrainDrawTile retailDrawTiles[RETAIL_TERRAIN_WIDTH * RETAIL_TERRAIN_WIDTH + 1];
 /* Track the original window origin so changes in draw distance do not move the camera. */
 static u8 sTerrainBaseX;
 static u8 sTerrainBaseZ;
@@ -1734,7 +1744,6 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	s32 begin;
 	s32 end;
 
-	D_8014F89A = 0;
 	D_8014F899 = D_80151DD8.ringX;
 	D_8014F898 = D_80151DD8.ringY;
 	D_8014F89C = D_80151DD8.mapPosX;
@@ -1821,42 +1830,6 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	*output = &vertices[sTerrainPatchSize * sTerrainPatchSize];
 }
 
-static Unk800B753CEntry *TerrainRoads(void) {
-	return sDrawingExtendedTerrain ? TERRAIN_EXPANSION->roads : D_8014F8A8;
-}
-
-// US func_800B5EE4_C4E94
-s32 BufferOrClassifyTerrainTile(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg5) {
-
-	if (arg0 & 0x8000) {
-		if (D_8014F89A >= D_8014FD28) {
-			return 1;
-		}
-		if (arg0 & 0x400) {
-			TerrainRoads()[D_8014FD28].unk0 = &(&arg1[arg4 * sTerrainPatchSize])[arg3];
-			TerrainRoads()[D_8014FD28].unk4 = (arg0 & 0x3C0) >> 6;
-			TerrainRoads()[D_8014FD28].unk5 = (arg0 & 0x4000) >> 14;
-			TerrainRoads()[D_8014FD28].unk6 = (arg0 & 0x2000) >> 13;
-			D_8014FD28--;
-			if (D_8014F89A == D_8014FD28) {
-				osSyncPrintf("Road entry overflow : Contact John W.\n");
-			}
-			return 0;
-		}
-
-		TerrainRoads()[D_8014F89A].unk0 = &(&arg1[arg4 * sTerrainPatchSize])[arg3];
-		TerrainRoads()[D_8014F89A].unk4 = (arg0 & 0x3C0) >> 6;
-		TerrainRoads()[D_8014F89A].unk5 = (arg0 & 0x4000) >> 14;
-		TerrainRoads()[D_8014F89A].unk6 = (arg0 & 0x2000) >> 13;
-		if (D_8014FD28 == ++D_8014F89A) {
-			osSyncPrintf("Road entry overflow : Contact John W.\n");
-		}
-		return 0;
-	}
-
-	return 1;
-}
-
 typedef struct TerrainVisibilityGrid {
 	s16 eyeX, eyeZ, yaw;
 	u16 cone;
@@ -1914,140 +1887,120 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 	return visible;
 }
 
-/* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
-void DrawTerrainTileRegion(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility) {
-	s32 width = right - left;
-	s32 height = bottom - top;
-	s32 stride = width + 1;
-	u8 counts[8] = {0};
-	u16 tiles[8][16];
-	u8 orders[8][16];
-	s32 bucket, index, x, y, order, mapIndex;
-	u16 tile;
-	s32 tileState;
-	s32 visibilityMode;
-	Vtx *v;
+typedef struct {
+	TerrainTextureBatch batches[TERRAIN_PALETTE_COUNT][TERRAIN_TEXTURES_PER_PALETTE];
+	TerrainDrawTile *tiles;
+	s32 tileCount;
+	s32 roadCount;
+	s32 roadLimit;
+} TerrainDrawQueue;
 
-	/* The source grid stays in the graphics task's vertex buffer. Load each
-	 * row directly into the same consecutive RSP slots as the packed copy. */
-	for (y = 0; y <= height; y++) {
-		gSPVertex(displayListCursor++, &vertices[y * sTerrainPatchSize], stride, 4 + y * stride);
-	}
-	visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
+/* Keep the visibility and road-capacity checks in their original traversal order. */
+static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32 firstVertex,
+                                     s32 width, s32 height, u16 firstTile, u8 palette, u8 *visibility) {
+	s32 x, y, vertex, mapIndex, tilePalette, bucket, index;
+	s32 visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
+	u16 leadingCorner = width == 4 && height == 3 ? TERRAIN_TILE_TOP_LEFT_FIRST : 0;
+	u16 tile, flags;
+	Vtx *v;
+	TerrainTextureBatch *batch;
+	TerrainDrawTile *entry;
+
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
-			v = &vertices[y * sTerrainPatchSize + x];
+			vertex = firstVertex + y * sTerrainPatchSize + x;
+			v = &vertices[vertex];
 			mapIndex = firstTile + y * 256 + x;
 			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (visibilityMode == 1 && !visibleTerrainRect(visibility ? &visibility[1 + y * 4 + x] : NULL,
+			if (visibilityMode == 1 && !visibleTerrainRect(&visibility[1 + y * 4 + x],
 			                                                v->v.ob[0], v->v.ob[2], 256)) {
 				continue;
 			}
-			if ((tile & 0x8000) && !BufferOrClassifyTerrainTile(tile, vertices, y, x, y, palette)) {
-				continue;
+
+			tilePalette = palette;
+			flags = (tile & TERRAIN_TILE_STATE_MASK) | leadingCorner;
+			if ((tile & 0x8000) && queue->roadCount < queue->roadLimit) {
+				tilePalette = (tile >> 10) & 1;
+				flags |= TERRAIN_TILE_TOP_LEFT_FIRST;
+				if (++queue->roadCount == queue->roadLimit) {
+					osSyncPrintf("Road entry overflow : Contact John W.\n");
+				}
 			}
 			bucket = (tile >> 7) & 7;
-			index = counts[bucket]++;
-			tiles[bucket][index] = tile;
-			orders[bucket][index] = 4 + y * stride + x;
-		}
-	}
-	for (bucket = 0; bucket < 8; bucket++) {
-		if (!counts[bucket]) {
-			continue;
-		}
-		gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(palette * 8 + bucket) * 2048]),
-		                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
-		                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-		tileState = -1;
-		for (index = 0; index < counts[bucket]; index++) {
-			tile = tiles[bucket][index];
-			if ((tile & 0x6040) != tileState) {
-				gDPTileSync(displayListCursor++);
-				gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((tile >> 6) & 1) * 128,
-				           G_TX_RENDERTILE, 0, (tile >> 13) & 1, 5, G_TX_NOLOD,
-				           (tile >> 14) & 1, 5, G_TX_NOLOD);
-				tileState = tile & 0x6040;
-			}
-			order = orders[bucket][index];
-			/* The 4x3 edge block uses a different leading vertex. */
-			if (width == 4 && height == 3) {
-				gSP2Triangles(displayListCursor++, order, order + stride, order + 1, 0,
-				              order + 1, order + stride, order + stride + 1, 0);
+			batch = &queue->batches[tilePalette][bucket];
+			index = ++queue->tileCount;
+			entry = &queue->tiles[index];
+			entry->vertex = vertex;
+			entry->flags = flags;
+			entry->next = 0;
+			if (batch->first) {
+				queue->tiles[batch->last].next = index;
 			} else {
-				gSP2Triangles(displayListCursor++, order + 1, order, order + stride, 0,
-				              order + 1, order + stride, order + stride + 1, 0);
+				batch->first = index;
 			}
+			batch->last = index;
 		}
 	}
 }
 
-/* Emit rotated/angled tile geometry from the road draw buffer (grouped by texture bucket) */
-void DrawBufferedRoadTiles(void) {
-	s16 retailIndices[0x90];
-	s16 *indices = sDrawingExtendedTerrain ? TERRAIN_EXPANSION->roadIndices : retailIndices;
-	s32 roadLimit = sDrawingExtendedTerrain ? TERRAIN_MAX_ROADS : 0x90;
-	Unk800B753CEntry *roads = TerrainRoads();
-	Unk800B753CEntry *entry;
-	s32 palette;
-	s32 group;
-	s32 first;
-	s32 end;
-	s32 index;
-	s32 count;
-	s32 batch;
-	s32 offset;
-	s32 i;
-	Vtx *vertices;
+static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
+	TerrainDrawTile *tiles = queue->tiles;
+	TerrainDrawTile *tile;
+	s32 palette, bucket, texture, index, next;
+	s32 vertex, count, i, stride;
+	s32 tileState, state;
+	s32 loadedPalette = -1;
 
-	for (palette = 1; palette >= 0; palette--) {
-		if (palette) {
-			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(D_80255080));
-			first = D_8014FD28 + 1;
-			end = roadLimit;
-		} else {
-			gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
-			first = 0;
-			end = D_8014F89A;
-		}
-		gDPLoadSync(displayListCursor++);
-		for (group = 0; group < 8; group++) {
-			count = 0;
-			for (index = first; index < end; index++) {
-				if (roads[index].unk4 / 2 == group) {
-					indices[count++] = index;
-				}
-			}
-			if (count == 0) {
+	for (palette = 0; palette < TERRAIN_PALETTE_COUNT; palette++) {
+		for (bucket = 0; bucket < TERRAIN_TEXTURES_PER_PALETTE; bucket++) {
+			index = queue->batches[palette][bucket].first;
+			if (index == 0) {
 				continue;
 			}
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[(group + palette * 8) * 2048]),
-				G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP,
-				G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+			if (loadedPalette != palette) {
+				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
+				loadedPalette = palette;
+			}
+			texture = palette * TERRAIN_TEXTURES_PER_PALETTE + bucket;
+			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[texture * 2048]),
+			                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
+			                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-			for (offset = 0; offset < count; offset += 8) {
-				batch = (count - offset < 8) ? count - offset : 8;
-				vertices = vertexCursor;
-				for (i = 0; i < batch; i++) {
-					entry = &roads[indices[offset + i]];
-					*vertexCursor++ = entry->unk0[0];
-					*vertexCursor++ = entry->unk0[1];
-					*vertexCursor++ = entry->unk0[sTerrainPatchSize];
-					*vertexCursor++ = entry->unk0[sTerrainPatchSize + 1];
+			tileState = -1;
+			while (index) {
+				vertex = tiles[index].vertex;
+				next = tiles[index].next;
+				count = 1;
+				/* Adjacent tiles share vertices. Two rows of up to 16 fit the RSP cache. */
+				while (count < 15 && next && tiles[next].vertex == vertex + count) {
+					count++;
+					next = tiles[next].next;
 				}
-				gSPVertex(displayListCursor++, vertices, batch * 4, 0);
-				for (i = 0; i < batch; i++) {
-					entry = &roads[indices[offset + i]];
-					gDPTileSync(displayListCursor++);
-					gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, (entry->unk4 % 2) << 7,
-						G_TX_RENDERTILE, 0, entry->unk6, 5, G_TX_NOLOD, entry->unk5, 5, G_TX_NOLOD);
-					gDPPipeSync(displayListCursor++);
-					gSP2Triangles(displayListCursor++, i * 4, i * 4 + 2, i * 4 + 1, 0,
-						i * 4 + 1, i * 4 + 2, i * 4 + 3, 0);
+				stride = count + 1;
+				gSPVertex(displayListCursor++, &vertices[vertex], stride, 0);
+				gSPVertex(displayListCursor++, &vertices[vertex + sTerrainPatchSize], stride, stride);
+
+				for (i = 0; i < count; i++) {
+					tile = &tiles[index];
+					state = tile->flags & TERRAIN_TILE_STATE_MASK;
+					if (state != tileState) {
+						gDPTileSync(displayListCursor++);
+						gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((state >> 6) & 1) * 128,
+						           G_TX_RENDERTILE, 0, (state >> 13) & 1, 5, G_TX_NOLOD,
+						           (state >> 14) & 1, 5, G_TX_NOLOD);
+						tileState = state;
+					}
+					if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
+						gSP2Triangles(displayListCursor++, i, i + stride, i + 1, 0,
+						              i + 1, i + stride, i + stride + 1, 0);
+					} else {
+						gSP2Triangles(displayListCursor++, i + 1, i, i + stride, 0,
+						              i + 1, i + stride, i + stride + 1, 0);
+					}
+					index = tile->next;
 				}
 			}
 		}
-		gDPPipeSync(displayListCursor++);
 	}
 }
 
@@ -2712,6 +2665,7 @@ void DrawTileBuffer(u8 arg0) {
 	Vtx *mainVertices = vertexCursor;
 	Vtx *patch;
 	TerrainFrame *frame;
+	TerrainDrawQueue queue;
 	s32 width = terrainDistanceMultiplier == 1 ? RETAIL_TERRAIN_WIDTH :
 		RETAIL_TERRAIN_RING_SIZE * terrainDistanceMultiplier;
 	s32 mapX;
@@ -2726,7 +2680,6 @@ void DrawTileBuffer(u8 arg0) {
 	s32 bottom;
 	u8 *textureBlock;
 	u8 palette;
-	s32 previousPalette = -1;
 	u8 *visibility;
 	u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
 
@@ -2743,6 +2696,11 @@ void DrawTileBuffer(u8 arg0) {
 	}
 
 	sDrawingExtendedTerrain = terrainDistanceMultiplier > 1;
+	bzero(queue.batches, sizeof(queue.batches));
+	queue.tiles = sDrawingExtendedTerrain ? TERRAIN_EXPANSION->drawTiles : retailDrawTiles;
+	queue.tileCount = 0;
+	queue.roadCount = 0;
+	queue.roadLimit = sDrawingExtendedTerrain ? width * width : 0x90 - 1;
 	prepareTerrainVisibility();
 	if (sDrawingExtendedTerrain) {
 		frame = &TERRAIN_EXPANSION->frames[D_80031B84_32784];
@@ -2756,15 +2714,11 @@ void DrawTileBuffer(u8 arg0) {
 	GenerateTerrainVertexRing(&vertexCursor, arg0);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
-	D_8014F89A = 0;
-	D_8014FD28 = (sDrawingExtendedTerrain ? TERRAIN_MAX_ROADS : 0x90) - 1;
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_ZB_OPA_SURF2);
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
-	gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(terrainCMAP));
-	gDPLoadSync(displayListCursor++);
 
 	if (D_801493CC != 0)
 	{
@@ -2808,19 +2762,15 @@ void DrawTileBuffer(u8 arg0) {
 			} else if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
 				continue;
 			}
-			if (previousPalette != palette || !sDrawingExtendedTerrain) {
-				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
-				gDPLoadSync(displayListCursor++);
-				gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
-				previousPalette = palette;
-			}
-			DrawTerrainTileRegion(&patch[(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX],
-				left, top, right, bottom, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility);
+			CollectTerrainTileRegion(&queue, patch,
+				(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX,
+				right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility);
 		}
 	}
+	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI, G_CC_PASS2);
-	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
-	DrawBufferedRoadTiles();
+	DrawTerrainTextureBatches(&queue, patch);
+	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	if (sDrawingExtendedTerrain) {
 		gSPEndDisplayList(displayListCursor++);
