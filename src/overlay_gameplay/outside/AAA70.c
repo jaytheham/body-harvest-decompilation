@@ -957,7 +957,7 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 };
 
 /*
- * Pause menu display toggles occupy the extra slots to the right of Map (5); the input curve sits below Anti-aliasing.
+ * The display settings form a vertical column to the right of Map, with Analog Input Curve beside Dithering.
  */
 #define PAUSE_SLOT_MAP 5
 #define PAUSE_SLOT_ANTIALIAS 9
@@ -1048,6 +1048,7 @@ void UpdateAndDrawPauseMenu(void) {
 	s32 selected;
 	s32 stickX;
 	s32 stickY;
+	s32 oldSelectedIndex;
 	register s16 *stickReady;
 
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
@@ -1162,18 +1163,17 @@ void UpdateAndDrawPauseMenu(void) {
 	}
 
 	if (D_8014F1E0 == 1) {
-		// Middle row continues past Map: Map (5) <-> Anti-aliasing (9) <-> Dithering (10) <-> Widescreen (11).
-		// 640x480 (12) sits beneath Widescreen and Show FPS (13) above it; both are reached only up and down.
-		if ((stickX < -0x1E) && (selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (selectedIndex.word <= PAUSE_SLOT_WIDESCREEN)) {
-			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_ANTIALIAS) ? PAUSE_SLOT_MAP : (selectedIndex.word - 1);
+		if ((stickX < -0x1E) &&
+			((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS && selectedIndex.word <= PAUSE_SLOT_TERRAIN_DISTANCE) ||
+			 (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE))) {
+			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE) ? PAUSE_SLOT_DITHER : PAUSE_SLOT_MAP;
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
 			stickX = 0;
 		} else if ((stickX >= 0x1F) && (D_8013D738_14C6E8[0] == 0) &&
-				   (((selectedIndex.word == PAUSE_SLOT_MAP) && (menuVals[PAUSE_SLOT_ANTIALIAS] != 0xF)) ||
-					((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (selectedIndex.word < PAUSE_SLOT_WIDESCREEN) &&
-					 (menuVals[selectedIndex.word + 1] != 0xF)))) {
-			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_MAP) ? PAUSE_SLOT_ANTIALIAS : (selectedIndex.word + 1);
+				   (((selectedIndex.word == PAUSE_SLOT_MAP) && (menuVals[PAUSE_SLOT_DITHER] != 0xF)) ||
+					((selectedIndex.word == PAUSE_SLOT_DITHER) && (menuVals[PAUSE_SLOT_INPUT_CURVE] != 0xF)))) {
+			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_MAP) ? PAUSE_SLOT_DITHER : PAUSE_SLOT_INPUT_CURVE;
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
 			stickX = 0;
@@ -1206,45 +1206,40 @@ void UpdateAndDrawPauseMenu(void) {
 		}
 
 		if (D_8014F1E0 == 1) {
-			if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE)) {
+			oldSelectedIndex = selectedIndex.word;
+			if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_ANTIALIAS)) {
+				selectedIndex.word = PAUSE_SLOT_FPS;
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_FPS)) {
 				selectedIndex.word = PAUSE_SLOT_ANTIALIAS;
-				D_8014F1E0 = 0;
-				PlaySound2D(0xC7);
-			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_ANTIALIAS) &&
-					   (menuVals[PAUSE_SLOT_INPUT_CURVE] != 0xF)) {
-				selectedIndex.word = PAUSE_SLOT_INPUT_CURVE;
+			} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_DITHER)) {
+				selectedIndex.word = PAUSE_SLOT_ANTIALIAS;
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_ANTIALIAS)) {
+				selectedIndex.word = PAUSE_SLOT_DITHER;
+			} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN)) {
+				selectedIndex.word = PAUSE_SLOT_DITHER;
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_DITHER)) {
+				selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
+			} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE)) {
+				selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) &&
+					   (menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] != 0xF)) {
+				selectedIndex.word = PAUSE_SLOT_TERRAIN_DISTANCE;
+			} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_HIRES)) {
+				selectedIndex.word = (menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] != 0xF) ?
+					PAUSE_SLOT_TERRAIN_DISTANCE : PAUSE_SLOT_WIDESCREEN;
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) &&
+					   (menuVals[PAUSE_SLOT_HIRES] != 0xF)) {
+				selectedIndex.word = PAUSE_SLOT_HIRES;
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) &&
+					   (menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] == 0xF) &&
+					   (menuVals[PAUSE_SLOT_HIRES] != 0xF)) {
+				selectedIndex.word = PAUSE_SLOT_HIRES;
+			}
+
+			if (selectedIndex.word != oldSelectedIndex) {
 				D_8014F1E0 = 0;
 				PlaySound2D(0xC7);
 			}
-		}
-
-		if (D_8014F1E0 != 1) {
-			// Already moved this frame.
-		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) && (menuVals[PAUSE_SLOT_HIRES] != 0xF)) {
-			selectedIndex.word = PAUSE_SLOT_HIRES;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-		} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_HIRES)) {
-			selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-		} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) && (menuVals[PAUSE_SLOT_FPS] != 0xF)) {
-			selectedIndex.word = PAUSE_SLOT_FPS;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_FPS)) {
-			selectedIndex.word = PAUSE_SLOT_WIDESCREEN;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-		} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_DITHER) &&
-				   (menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] == PAUSE_ITEM_TERRAIN_DISTANCE)) {
-			selectedIndex.word = PAUSE_SLOT_TERRAIN_DISTANCE;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE)) {
-			selectedIndex.word = PAUSE_SLOT_DITHER;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
 		}
 	}
 
@@ -1259,7 +1254,7 @@ void UpdateAndDrawPauseMenu(void) {
 			pauseMenuShownItem = selected;
 			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_TERRAIN_DISTANCE) ?
 							  terrainDistanceLabels[terrainDistanceMultiplier - 1] :
-							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Input Curve" :
+							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Analog Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? "Show FPS" :
 									  (selected == PAUSE_ITEM_HIRES) ? "640x480" :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
@@ -1298,16 +1293,8 @@ void UpdateAndDrawPauseMenu(void) {
 		u8 item = menuVals[i];
 
 		if (item != 0xF) {
-			if (i == PAUSE_SLOT_INPUT_CURVE) {
-				x = (s16) ((3 << 5) + (displayWidth / 2) - 0x2C);
-			} else if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_FPS)) {
-				// Column 5, beneath (640x480) or above (Show FPS) Widescreen.
-				x = (s16) (((PAUSE_SLOT_WIDESCREEN - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
-			} else if (i == PAUSE_SLOT_TERRAIN_DISTANCE) {
-				x = (s16) (((PAUSE_SLOT_DITHER - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
-			} else if (i >= PAUSE_SLOT_ANTIALIAS) {
-				// Columns 3, 4 and 5 of the middle row.
-				x = (s16) (((i - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
+			if (i >= PAUSE_SLOT_ANTIALIAS) {
+				x = (s16) (((i == PAUSE_SLOT_INPUT_CURVE ? 4 : 3) << 5) + (displayWidth / 2) - 0x2C);
 			} else {
 				x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
 			}
@@ -1336,12 +1323,28 @@ void UpdateAndDrawPauseMenu(void) {
 
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_8025CCC0[icon * 0x240]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-			if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_INPUT_CURVE)) {
-				y = (PAUSE_SLOT_MAP / 3 + 1) * 0x1E + 0x38;
-			} else if ((i == PAUSE_SLOT_FPS) || (i == PAUSE_SLOT_TERRAIN_DISTANCE)) {
-				y = (PAUSE_SLOT_MAP / 3 - 1) * 0x1E + 0x38;
-			} else if (i >= PAUSE_SLOT_ANTIALIAS) {
-				y = (PAUSE_SLOT_MAP / 3) * 0x1E + 0x38;
+			if (i >= PAUSE_SLOT_ANTIALIAS) {
+				switch (item) {
+				case PAUSE_ITEM_FPS:
+					y = 34;
+					break;
+				case PAUSE_ITEM_ANTIALIAS:
+					y = 60;
+					break;
+				case PAUSE_ITEM_DITHER:
+				case PAUSE_ITEM_INPUT_CURVE:
+					y = 86;
+					break;
+				case PAUSE_ITEM_WIDESCREEN:
+					y = 112;
+					break;
+				case PAUSE_ITEM_TERRAIN_DISTANCE:
+					y = 138;
+					break;
+				default:
+					y = 164;
+					break;
+				}
 			} else {
 				y = ((i / 3) * 0x1E) + 0x38;
 			}
@@ -1352,7 +1355,7 @@ void UpdateAndDrawPauseMenu(void) {
 	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (pauseMenuAlpha == 0xFF)) {
 		if (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE) {
 			stickCurveEditor = 1;
-			SetPauseMenuLabel((u8 *)"Input Curve");
+			SetPauseMenuLabel((u8 *)"Analog Input Curve");
 		} else if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
 			ToggleDisplaySetting(DISPLAY_SETTING_TERRAIN_2X);
 			SetPauseMenuLabel((u8 *) terrainDistanceLabels[terrainDistanceMultiplier - 1]);
