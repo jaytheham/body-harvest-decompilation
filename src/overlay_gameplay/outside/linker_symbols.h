@@ -263,7 +263,6 @@ extern f32 D_8015EA2C;
 extern f32 D_8015EA30;
 extern f32 D_8015EA34;
 extern f32 D_8015EA38;
-extern u8 D_8015EB67;
 extern u16 D_8015EB84;
 extern s8 D_8015EB87;
 extern s32 D_8015F9EC;

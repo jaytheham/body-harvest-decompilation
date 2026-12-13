@@ -77,8 +77,11 @@ u16 D_8015EA58;
 u8 D_8015EA60[0xFE];
 u8 D_8015EB5E;
 u8 D_8015EB5F;
-u8 D_8015EB60[7];
-u8 D_8015EB67;
+/* Repeated probes against the same building share the height map slot.
+ * Invalidate hits and misses whenever the eight resident maps change. */
+static s32 lastHeightMapKey = -1;
+static s32 lastHeightMapSlot = -1;
+u8 D_8015EB60[8];
 s16 D_8015EB68;
 s16 D_8015EB6A;
 s16 D_8015EB6C;
@@ -602,6 +605,7 @@ void func_8011694C_1258FC(void) {
 	D_8015EB68 = D_8015EB6C;
 	D_8015EB6E = 0xFF;
 
+	lastHeightMapKey = -1;
 	i = 0x8;
 	while (i--) {
 		D_8015EB60[i] = 0xFF;
@@ -2822,6 +2826,7 @@ void func_8011DBA0_12CB50(void) {
 
 			startIndex = D_8015EB68;
 			D_8015EB60[startIndex] = D_8015EB6E;
+			lastHeightMapKey = -1;
 			D_8015EB68 = startIndex + 1;
 			if (D_8015EB68 >= 8) {
 				D_8015EB68 = 0;
@@ -2868,6 +2873,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	f32 localX;
 	f32 localZ;
 	s32 searchIndex;
+	s32 mapKey;
 	s32 buildingType;
 	f32 temp;
 	s32 needSeamFix;
@@ -2888,12 +2894,6 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	} else {
 		buildingType = inst->buildingType;
 	}
-	for (searchIndex = 8; searchIndex--;) {
-		if (D_8015EB60[searchIndex] == (((inst->statusFlags) & 4) ? 0x80 : 0) + buildingType) {
-			break;
-		}
-	}
-
 	if ((inst->buildingType == D_8015EA28) && (D_80052554 >= 0x401)) {
 		*arg2 = 1000;
 		return arg3;
@@ -2962,6 +2962,18 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		localZ = 63.0f;
 	}
 
+	mapKey = ((inst->statusFlags & 4) ? 0x80 : 0) + buildingType;
+	if (mapKey == lastHeightMapKey) {
+		searchIndex = lastHeightMapSlot;
+	} else {
+		for (searchIndex = 8; searchIndex--;) {
+			if (D_8015EB60[searchIndex] == mapKey) {
+				break;
+			}
+		}
+		lastHeightMapKey = mapKey;
+		lastHeightMapSlot = searchIndex;
+	}
 	if (searchIndex == -1) {
 		*arg2 = inst->yCoord + type->unk14;
 		if (*arg2 < cellY) {

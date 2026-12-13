@@ -129,7 +129,7 @@ extern u8 D_8015EA55;
 extern u8 D_8015EA56;
 extern u16 D_8015EA58;
 extern u8 D_8015EA60[0xFE];
-extern u8 D_8015EB60[7];
+extern u8 D_8015EB60[8];
 extern s16 D_8015EB68;
 extern s16 D_8015EB6A;
 extern s16 D_8015EB6C;
