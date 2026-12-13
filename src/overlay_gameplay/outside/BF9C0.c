@@ -1112,10 +1112,10 @@ void func_800B33BC_C236C(s32 arg0) {
 
 typedef struct TerrainBaseColors {
 	u8 valid;
-	u8 x, z;
-	u8 indices[11][11];
+	u8 x, z, size;
+	u8 indices[TERRAIN_MAX_RING / 2 + 2][TERRAIN_MAX_RING / 2 + 2];
 	TerrainPaletteColor palette[256];
-	u8 rgb[19][19][3];
+	u8 rgb[TERRAIN_MAX_RING][TERRAIN_MAX_RING][3];
 } TerrainBaseColors;
 
 static TerrainBaseColors terrainBaseColors;
@@ -1139,33 +1139,37 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 	s32 left = x >> 1;
 	s32 top = (z >> 1) - 1;
 	s32 row, col;
+	s32 size = sTerrainRingSize;
+	s32 columns = ((x + size - 1) >> 1) - left + 2;
+	s32 rows = (((z + size - 1) >> 1) - 1) - top + 2;
 
 	/* At the map edge retail samples wrapped byte coordinates. */
-	if (x > 235 || z < 2 || z > 237) {
+	if (x + size > 254 || z < 2 || z + size > 256) {
 		return 0;
 	}
-	if (cache->valid && cache->x == x && cache->z == z &&
+	if (cache->valid && cache->x == x && cache->z == z && cache->size == size &&
 	    terrainBytesEqual(cache->palette, landscapePalette, sizeof(cache->palette))) {
-		for (row = 0; row < 11; row++) {
-			if (!terrainBytesEqual(cache->indices[row], &landscapeColours[top + row][left], 11)) {
+		for (row = 0; row < rows; row++) {
+			if (!terrainBytesEqual(cache->indices[row], &landscapeColours[top + row][left], columns)) {
 				break;
 			}
 		}
-		if (row == 11) {
+		if (row == rows) {
 			return 1;
 		}
 	}
 	bcopy(landscapePalette, cache->palette, sizeof(cache->palette));
-	for (row = 0; row < 11; row++) {
-		bcopy(&landscapeColours[top + row][left], cache->indices[row], 11);
+	for (row = 0; row < rows; row++) {
+		bcopy(&landscapeColours[top + row][left], cache->indices[row], columns);
 	}
-	for (row = 0; row < 19; row++) {
-		for (col = 0; col < 19; col++) {
+	for (row = 0; row < size; row++) {
+		for (col = 0; col < size; col++) {
 			func_800B1814_C07C4(z + row, x + col, cache->rgb[row][col]);
 		}
 	}
 	cache->x = x;
 	cache->z = z;
+	cache->size = size;
 	cache->valid = 1;
 	return 1;
 }
@@ -1194,6 +1198,7 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	s32 cachedColors;
 	u16 mapIndex;
 	u16 ringY;
+	u16 ringColumns[TERRAIN_MAX_RING];
 	f32 f0;
 	s16 baseY;
 	s16 sp94;
@@ -1217,7 +1222,7 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		}
 	}
 
-	cachedColors = sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE && prepareTerrainBaseColors(sp94, baseY);
+	cachedColors = prepareTerrainBaseColors(sp94, baseY);
 	for (i = 0; i < 256; i++) {
 		u8 value = i;
 		if (D_80151DD0 == 2) {
@@ -1237,7 +1242,11 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		tint[i] = D_8013D9C8_14C978 ? 255 : value;
 	}
 
+	for (col = 0; col < sTerrainRingSize; col++) {
+		ringColumns[col] = (D_80151DD8.ringX + col) % sTerrainRingSize;
+	}
 	for (row = 0; row < sTerrainRingSize; row++) {
+		ringY = (D_80151DD8.ringY + row) % sTerrainRingSize;
 		for (col = 0; col < sTerrainRingSize; col++) {
 			mapIndex = (u16)(sp94 + col + ((baseY + row) << 8));
 
@@ -1263,9 +1272,7 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 				terrainLightScale(dx, dz, underwater, scale);
 				lighting[slot].key = key;
 			}
-			mapIndex = (D_80151DD8.ringX + col) % sTerrainRingSize;
-			ringY = (D_80151DD8.ringY + row) % sTerrainRingSize;
-			entry = &TERRAIN_TILE(ringY, mapIndex);
+			entry = &TERRAIN_TILE(ringY, ringColumns[col]);
 			entry->r = (u32)(tint[color[0]] * scale[0]);
 			entry->g = (u32)(tint[color[1]] * scale[1]);
 			entry->b = (u32)(tint[color[2]] * scale[2]);
