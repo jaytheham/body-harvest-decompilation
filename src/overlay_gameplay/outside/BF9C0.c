@@ -1178,12 +1178,13 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 // US func_800B345C_C240C
 /* The word return value is intentionally unspecified; every caller discards it. */
 s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
-	/* Lighting inputs are constant during one grid rebuild. Height differences
-	 * and the water plane select the exact three multipliers for each cell. */
-	struct {
+	/* Keep slope lighting across ring refreshes. The light direction is fixed,
+	 * and the level selects the tint pair. Level IDs start at one, so a
+	 * zero-initialized entry cannot match a valid key. */
+	static struct {
 		s32 key;
 		f32 scale[3];
-	} lighting[64];
+	} lighting[128];
 	s32 dx, dz, underwater, key, slot;
 	s32 effectX, effectZ, effectColor;
 	f32 *scale;
@@ -1209,9 +1210,6 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	sp94 = D_8014F89C;
 	baseY = D_8014F89D;
 
-	for (i = 0; i < 64; i++) {
-		lighting[i].key = -1;
-	}
 	if (D_8013D9B0_14C960 != 0) {
 		if (D_8013D9B0_14C960 >= 0x3D) {
 			timer = D_8013D9B0_14C960 - 0x3C;
@@ -1265,8 +1263,8 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 			dx = spAC[3] - spAC[1];
 			dz = spAC[4] - spAC[0];
 			underwater = (spAC[2] * 32 < waterLevel);
-			key = ((dx + 63) * 128 + dz + 63) * 2 + underwater;
-			slot = ((dx * 7 + dz * 11) * 2 + underwater) & 63;
+			key = (currentLevel << 15) | ((dx + 63) << 8) | ((dz + 63) << 1) | underwater;
+			slot = (dx * 7 + dz * 11 + underwater * 64) & 127;
 			scale = lighting[slot].scale;
 			if (lighting[slot].key != key) {
 				terrainLightScale(dx, dz, underwater, scale);
