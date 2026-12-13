@@ -93,15 +93,15 @@ void func_800EFFB4_FEF64(void) {
 
 	switch (currentLevel) {
 		case LEVEL_GREECE:
-			if (func_8011D260_12C210(0x46, -0x25) == -1) {
+			if (FindActiveBuildingAtTile(0x46, -0x25) == -1) {
 				osSyncPrintf("**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n");
 			}
 
-			if (func_8011D260_12C210(0x4A, -7) == -1) {
+			if (FindActiveBuildingAtTile(0x4A, -7) == -1) {
 				osSyncPrintf("**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n");
 			}
 
-			if (func_8011D260_12C210(-0x13, -0x1F) == -1) {
+			if (FindActiveBuildingAtTile(-0x13, -0x1F) == -1) {
 				osSyncPrintf("**** ERROR: Cutscenes: AlphaTransmute: Building not present ****\n");
 			}
 			/* fallthrough */
@@ -162,7 +162,7 @@ void func_800F0094_FF044(void) {
 		temp_a1 = D_80052B2C->unk3E;
 		temp_v1_2 = (temp_a0 >> 8) + 0x77;
 		temp_t0 = (temp_a1 >> 8) + 0x77;
-		func_800B4050_C3000((u8)temp_v1_2, (u8)temp_t0, (u8 *)postData, 0);
+		ReloadTerrainRingBuffer((u8)temp_v1_2, (u8)temp_t0, (u8 *)postData, 0);
 	}
 	D_800476A2 = 1;
 	return;
@@ -479,12 +479,12 @@ s32 func_800F066C_FF61C(void) {
 	D_80157F08.unk8 = (f32)(D_80157584 * 4);
 
 	if (((D_80157FCE >> 8) != (targetZ >> 8)) || ((D_80157FCC >> 8) != (targetX >> 8))) {
-		func_80076FCC_85F7C(targetX, targetZ);
+		ResetNearbyTreeInstances(targetX, targetZ);
 		D_80157FCE = targetZ = D_8015758A;
 		D_80157FCC = targetX = D_80157586;
 	}
 
-	func_800B4050_C3000((targetX >> 6) + 0x77, (targetZ >> 6) + 0x77, (u8 *)postData, 0);
+	ReloadTerrainRingBuffer((targetX >> 6) + 0x77, (targetZ >> 6) + 0x77, (u8 *)postData, 0);
 	return finished;
 }
 

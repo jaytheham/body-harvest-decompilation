@@ -23,7 +23,7 @@ void BeginDisplayList(void);
 void func_80005110_5D10(s16 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4);
 void func_80005654_6254(u8, u8, u8);
 void func_800056A8_62A8(void);
-s32 func_800056D0_62D0(s16 arg0, s16 arg1);
+s32 GetTerrainSurfaceType(s16 arg0, s16 arg1);
 void SetRainbowTextColor(void);
 void DrawFullScreenColorQuad(u8, u8, u8, u8);
 void StartScreenFadeOut(u8, u8, u8, u8);

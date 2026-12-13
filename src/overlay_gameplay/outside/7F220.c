@@ -217,7 +217,7 @@ void func_80070440_7F3F0(void)
 	D_80047F80 = 0;
 	func_800A17EC_B079C();
 	func_800B41C8_C3178((u8)((spawnX >> 8) + 0x77), (u8)((spawnY >> 8) + 0x77), (u8 *)postData, 0);
-	func_80076FCC_85F7C(spawnX, spawnY);
+	ResetNearbyTreeInstances(spawnX, spawnY);
 	func_8007AA0C_899BC();
 	func_8011694C_1258FC();
 	func_800EA280_F9230();

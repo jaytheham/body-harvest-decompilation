@@ -293,7 +293,8 @@ void func_800056A8_62A8(void) {
 	func_80005654_6254(0, 0, 0);
 }
 
-s32 func_800056D0_62D0(s16 arg0, s16 arg1) {
+// US func_800056D0_62D0
+s32 GetTerrainSurfaceType(s16 arg0, s16 arg1) {
 	u16 *p;
 
 	p = (u16 *)((u8 *)terrainHeightmap + ((arg1 >> 8) << 9) + ((arg0 >> 8) << 1));

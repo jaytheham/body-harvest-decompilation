@@ -22,7 +22,8 @@
 #include "core/FD80.h"
 #include "constData.h"
 
-#pragma weak func_800B345C_C240C_S16 = func_800B345C_C240C
+// US func_800B345C_C240C_S16
+#pragma weak UpdateTerrainRingColors_S16 = UpdateTerrainRingColors
 
 #define RETAIL_TERRAIN_RING_SIZE 19
 #define RETAIL_TERRAIN_WIDTH 17
@@ -156,8 +157,9 @@ EffectRgb D_8013DAF8_14CAA8 = {0xFF, 0xE6, 0xC8};
 /* Unused sprite/pointer */
 s16 D_8013DAFC_14CAAC[2] = { -1, 0 };
 
+// US func_800B0A10_BF9C0
 // AI- Linear interpolation helper: ((arg3-arg2)*arg0 + arg1*arg2) / arg3
-s32 func_800B0A10_BF9C0(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
+s32 InterpolateFixedS32(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
 	return (((arg3 - arg2) * arg0) + (arg1 * arg2)) / arg3;
 }
 
@@ -882,7 +884,8 @@ void func_800B2354_C1304(s16 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 	}
 }
 
-void func_800B2854_C1804(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
+// US func_800B2854_C1804
+void ApplyLandRingEffectShade(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 	s16 baseY;
 	s16 baseX;
 	s16 x;
@@ -1024,7 +1027,8 @@ s32 func_800B325C_C220C(s8 arg0, s8 arg1, u16 arg2)
 }
 
 /* Set "underwater" flag (bit 12) on tiles below the water level */
-void func_800B32AC_C225C(u16 *arg0) {
+// US func_800B32AC_C225C
+void UpdateUnderwaterTileFlags(u16 *arg0) {
 	s32 x;
 	u8 y;
 	s32 level;
@@ -1157,8 +1161,9 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 }
 
 /* Compute terrain vertex colors with dynamic lighting and per-level tints into the 19x19 ring buffer */
+// US func_800B345C_C240C
 /* The word return value is intentionally unspecified; every caller discards it. */
-s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
+s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	/* Lighting inputs are constant during one grid rebuild. Height differences
 	 * and the water plane select the exact three multipliers for each cell. */
 	struct {
@@ -1272,7 +1277,7 @@ s32 func_800B345C_C240C(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 }
 
 /* Copy the active region from the world map and compute its vertex colors. */
-static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
+void ReloadTerrainRingBuffer(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 row;
 	u8 column;
 	u16 (*map)[256] = (u16 (*)[256])arg2;
@@ -1289,7 +1294,7 @@ static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	}
 	D_80151DD8.ringY = D_8014F898 = 0;
 	D_80151DD8.ringX = D_8014F899 = 0;
-	func_800B345C_C240C(arg0, arg1, arg2, arg3);
+	UpdateTerrainRingColors(arg0, arg1, arg2, arg3);
 }
 
 /* Leave a border for the color and normal samples at the edge of the world map. */
@@ -1312,7 +1317,7 @@ static u8 GetTerrainRingOrigin(u8 retailOrigin) {
 void func_800B4050_C3000(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	sTerrainBaseX = arg0;
 	sTerrainBaseZ = arg1;
-	ReloadTerrainRing(GetTerrainRingOrigin(arg0), GetTerrainRingOrigin(arg1), arg2, arg3);
+	ReloadTerrainRingBuffer(GetTerrainRingOrigin(arg0), GetTerrainRingOrigin(arg1), arg2, arg3);
 }
 
 /* Register a tile coordinate for special lighting treatment */
@@ -1332,8 +1337,8 @@ void func_800B41C8_C3178(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	s16 i;
 
 	SetCurrentShieldWallBounds();
-	func_800B32AC_C225C(arg2);
-	func_800B4050_C3000(arg0, arg1, arg2, arg3);
+	UpdateUnderwaterTileFlags(arg2);
+	ReloadTerrainRingBuffer(arg0, arg1, arg2, arg3);
 	func_800B0B94_BFB44();
 	D_8014FDC8 = 0;
 	for (i = 0; i < 0x40; i++) {
@@ -1774,7 +1779,7 @@ void func_800B5090_C4040(Vtx **output, s32 scratch) {
 				terrainGroup = (D_8021F250[materialRow + (cols[x].position >> 10)] & 15) + (currentLevel - 1) * 12;
 				material = tileType & 0x8000 ? 0 : D_8003E460_3F060[((tileType >> 6) & 15) | (terrainGroup * 16)];
 			} else {
-				material = func_800056D0_62D0(cols[x].position, rows[z].position);
+				material = GetTerrainSurfaceType(cols[x].position, rows[z].position);
 			}
 			amplitude = 0;
 			if (material == 0x10) {
@@ -1820,7 +1825,8 @@ static Unk800B753CEntry *TerrainRoads(void) {
 	return sDrawingExtendedTerrain ? TERRAIN_EXPANSION->roads : D_8014F8A8;
 }
 
-s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg5) {
+// US func_800B5EE4_C4E94
+s32 BufferOrClassifyTerrainTile(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg5) {
 
 	if (arg0 & 0x8000) {
 		if (D_8014F89A >= D_8014FD28) {
@@ -1897,13 +1903,13 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 		return 1;
 	}
 	if (slot == NULL) {
-		return func_800B960C_C85BC(x, z, size, size);
+		return IsRectangleVisibleFromCamera(x, z, size, size);
 	}
 	if (*slot) {
 		D_8014F854 = *slot - 1;
 		return D_8014F854;
 	}
-	visible = func_800B960C_C85BC(x, z, size, size);
+	visible = IsRectangleVisibleFromCamera(x, z, size, size);
 	*slot = visible + 1;
 	return visible;
 }
@@ -1937,7 +1943,7 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 			                                                v->v.ob[0], v->v.ob[2], 256)) {
 				continue;
 			}
-			if ((tile & 0x8000) && !func_800B5EE4_C4E94(tile, vertices, y, x, y, palette)) {
+			if ((tile & 0x8000) && !BufferOrClassifyTerrainTile(tile, vertices, y, x, y, palette)) {
 				continue;
 			}
 			bucket = (tile >> 7) & 7;
@@ -2084,14 +2090,15 @@ s32 GetTerrainHeightFixed(s16 xPosition, s16 zPosition)
 s32 func_800B85CC_C757C(s16 arg0, s16 arg1) {
 	Unk8003E290Entry *sp1C;
 
-	sp1C = &D_8003E290_3EE90[func_800056D0_62D0(arg0, arg1)];
+	sp1C = &D_8003E290_3EE90[GetTerrainSurfaceType(arg0, arg1)];
 	return GetTerrainHeightFixed(arg0, arg1) +
 		   (s32)((s32)((arg0 >> (((s32)(arg1 >> 4) << 16) + 4)) * 0x41C64E6D + 0x3039) >> 16) % sp1C->unk8 -
 		   sp1C->unkA;
 }
 
 /* Animate crater expansion (destroyed ground tiles with expanding bright ring) */
-void func_800B879C_C774C(void) {
+// US func_800B879C_C774C
+void AnimateActiveCrater(void) {
 	s16 radiusLimit;
 	s32 distanceSquared;
 	s32 levelIndex;
@@ -2141,9 +2148,9 @@ void func_800B879C_C774C(void) {
 							if (((f32)radiusLimit - (D_8014F850 * two)) < (f32)distanceSquared) {
 								tile->height = (u32)(D_8014F834 + ((0x3F - D_8014F834) * ((f32)D_8014F830 / (f32)D_8014F832)));
 							} else {
-								terrainObject = func_8011D260_12C210(craterX, craterZ);
+								terrainObject = FindActiveBuildingAtTile(craterX, craterZ);
 								if (terrainObject != -1) {
-									func_8011C080_12B030(terrainObject);
+									DestroyBuilding(terrainObject);
 								}
 								height = tile->height;
 								tile->height = height - (height >> 2);
@@ -2160,11 +2167,11 @@ void func_800B879C_C774C(void) {
 		D_8014F850 *= 1.022;
 		D_8014F830 += 1;
 
-		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
-		func_80076FCC_85F7C(loadWindowCenterX, loadWindowCenterZ);
+		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ResetNearbyTreeInstances(loadWindowCenterX, loadWindowCenterZ);
 
 		if (D_8014F830 >= D_8014F832) {
-			func_800B32AC_C225C((u16 *)postData);
+			UpdateUnderwaterTileFlags((u16 *)postData);
 			levelIndex = currentLevel - 1;
 			D_800313F8_31FF8 = D_80031634_32234[levelIndex * 2];
 			D_800313E8_31FE8 = D_80031620_32220[levelIndex].unk0;
@@ -2260,7 +2267,7 @@ void func_800B8D80_C7D30(s16 worldX, s16 worldZ, s16 radius, s32 unused) {
 			x += 1;
 		} while (maxX >= x);
 	}
-	ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+	ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 }
 
 /* Dispatch crater creation and the Greece terrain replacement. */
@@ -2290,7 +2297,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 			return;
 		}
 
-		if (func_800056D0_62D0(tileX << 8, tileZ << 8) != 0x12) {
+		if (GetTerrainSurfaceType(tileX << 8, tileZ << 8) != 0x12) {
 			return;
 		}
 
@@ -2303,7 +2310,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 		terrainHeightmap[tileZ].objects[tileX + 1].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x100].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x101].height = 0x1B;
-		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		break;
 
 	case 2:
@@ -2331,7 +2338,7 @@ typedef struct TerrainConePlanes {
 
 static TerrainConePlanes terrainConePlanes;
 
-s32 func_800B9228_C81D8(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
+s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	s32 dx, dz, distanceSquared;
 	s32 halfCone;
 	s16 angle;
@@ -2495,7 +2502,8 @@ static s32 ClassifyExtendedConePoint(s32 dx, s32 dz, s16 yaw, s32 halfCone)
 }
 
 /* World-space bounding box frustum cull: checks tile against camera position + angle */
-s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
+// US func_800B960C_C85BC
+s32 IsRectangleVisibleFromCamera(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 	s16 objX;
 	s16 objZ;
 	s32 angleOffset;
@@ -2562,17 +2570,18 @@ s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 		}
 	}
 	D_8014F854 =
-		func_800B9228_C81D8(arg0 + (arg2 >> 1), arg1 + (arg3 >> 1), objX, objZ, angleOffset) ||
-		func_800B9228_C81D8(arg0, arg1, objX, objZ, angleOffset) ||
-		func_800B9228_C81D8(arg0 + arg2, arg1, objX, objZ, angleOffset) ||
-		func_800B9228_C81D8(arg0, arg1 + arg3, objX, objZ, angleOffset) ||
-		func_800B9228_C81D8(arg0 + arg2, arg1 + arg3, objX, objZ, angleOffset);
+		IsPointInsideCameraCone(arg0 + (arg2 >> 1), arg1 + (arg3 >> 1), objX, objZ, angleOffset) ||
+		IsPointInsideCameraCone(arg0, arg1, objX, objZ, angleOffset) ||
+		IsPointInsideCameraCone(arg0 + arg2, arg1, objX, objZ, angleOffset) ||
+		IsPointInsideCameraCone(arg0, arg1 + arg3, objX, objZ, angleOffset) ||
+		IsPointInsideCameraCone(arg0 + arg2, arg1 + arg3, objX, objZ, angleOffset);
 
 	return D_8014F854;
 }
 
 /* Deactivate a particle/effect slot */
-void func_800B9954_C8904(u8 arg0) {
+// US func_800B9954_C8904
+void DeactivateLandRingEffect(u8 arg0) {
 	D_80152B80[arg0].unk8 = 0;
 	if (arg0 < D_8013DAE4_14CA94) {
 		D_8013DAE4_14CA94 = arg0;
@@ -2611,7 +2620,8 @@ void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4,
 }
 
 /* Update all active particle/effects: interpolate brightness and position */
-void func_800B9AC8_C8A78(void) {
+// US func_800B9AC8_C8A78
+void UpdateActiveLandRingEffects(void) {
 	s32 brightness;
 	u8 color[3];
 	s32 i;
@@ -2626,11 +2636,11 @@ void func_800B9AC8_C8A78(void) {
 					color[0] = (s8) ((s32) (D_80152B80[i].unk9 * D_80152B80[i].unk8) >> 8);
 					color[1] = (s8) ((s32) (D_80152B80[i].unkA * D_80152B80[i].unk8) >> 8);
 					color[2] = (s8) ((s32) (D_80152B80[i].unkB * D_80152B80[i].unk8) >> 8);
-					func_800B2854_C1804(&D_80152B80[i], color, D_80152B80[i].unk4, D_80152B80[i].unk6);
+					ApplyLandRingEffectShade(&D_80152B80[i], color, D_80152B80[i].unk4, D_80152B80[i].unk6);
 					if ((s16) (D_80152B80[i].unk8 - D_80152B80[i].unkE) <= 0) {
-						func_800B9954_C8904((u8) i);
+						DeactivateLandRingEffect((u8) i);
 					} else if ((s16) (D_80152B80[i].unk8 - D_80152B80[i].unkE) >= 0x100) {
-						func_800B9954_C8904((u8) i);
+						DeactivateLandRingEffect((u8) i);
 					} else {
 						D_80152B80[i].unk8 = (u8) (s16) (D_80152B80[i].unk8 - D_80152B80[i].unkE);
 					}
@@ -2723,13 +2733,13 @@ void DrawTileBuffer(u8 arg0) {
 	if (sTerrainPatchSize != width + 1) {
 		sTerrainPatchSize = width + 1;
 		sTerrainRingSize = width + 2;
-		ReloadTerrainRing(GetTerrainRingOrigin(sTerrainBaseX), GetTerrainRingOrigin(sTerrainBaseZ),
+		ReloadTerrainRingBuffer(GetTerrainRingOrigin(sTerrainBaseX), GetTerrainRingOrigin(sTerrainBaseZ),
 			(u8 *)postData, 0);
 		ClearDynamicLightBuffer();
 	}
-	func_800B9AC8_C8A78();
+	UpdateActiveLandRingEffects();
 	if (D_8014F838 != 0) {
-		func_800B879C_C774C();
+		AnimateActiveCrater();
 	}
 
 	sDrawingExtendedTerrain = terrainDistanceMultiplier > 1;
@@ -3052,7 +3062,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			if ((waterLevel + 0x20) < terrainHeight) {
 				*flag |= 2;
 			}
-			if (func_800B9228_C81D8(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
+			if (IsPointInsideCameraCone(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				hiddenCount++;
 				*flag &= ~4;
 				*flag |= 1;
@@ -4140,62 +4150,62 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if (D_80151DD0 == 2) {
-		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
 				func_80004A38_5638(i, &red, &green, &blue);
-				colors[i] = (func_800B0A10_BF9C0(red / 2, red, D_8013D9AC_14C95C, 0x40) << 11);
-				colors[i] += (func_800B0A10_BF9C0(green / 2, green, D_8013D9AC_14C95C, 0x40) << 6);
-				colors[i] += (func_800B0A10_BF9C0(blue / 2, blue, D_8013D9AC_14C95C, 0x40) * 2);
+				colors[i] = (InterpolateFixedS32(red / 2, red, D_8013D9AC_14C95C, 0x40) << 11);
+				colors[i] += (InterpolateFixedS32(green / 2, green, D_8013D9AC_14C95C, 0x40) << 6);
+				colors[i] += (InterpolateFixedS32(blue / 2, blue, D_8013D9AC_14C95C, 0x40) * 2);
 			}
 
 			func_80004A38_5638(skyBackDrop, &red, &green, &blue);
-			colorA = (func_800B0A10_BF9C0(red / 2, red, D_8013D9AC_14C95C - 1, 0x40) << 11);
-			colorA += (func_800B0A10_BF9C0(green / 2, green, D_8013D9AC_14C95C - 1, 0x40) << 6);
-			colorA += (func_800B0A10_BF9C0(blue / 2, blue, D_8013D9AC_14C95C - 1, 0x40) * 2);
+			colorA = (InterpolateFixedS32(red / 2, red, D_8013D9AC_14C95C - 1, 0x40) << 11);
+			colorA += (InterpolateFixedS32(green / 2, green, D_8013D9AC_14C95C - 1, 0x40) << 6);
+			colorA += (InterpolateFixedS32(blue / 2, blue, D_8013D9AC_14C95C - 1, 0x40) * 2);
 
 			func_80004A38_5638(D_802D48CF, &red, &green, &blue);
-			colorB = (func_800B0A10_BF9C0(red / 2, red, D_8013D9AC_14C95C - 1, 0x40) << 11);
-			colorB += (func_800B0A10_BF9C0(green / 2, green, D_8013D9AC_14C95C - 1, 0x40) << 6);
-			colorB += (func_800B0A10_BF9C0(blue / 2, blue, D_8013D9AC_14C95C - 1, 0x40) * 2);
+			colorB = (InterpolateFixedS32(red / 2, red, D_8013D9AC_14C95C - 1, 0x40) << 11);
+			colorB += (InterpolateFixedS32(green / 2, green, D_8013D9AC_14C95C - 1, 0x40) << 6);
+			colorB += (InterpolateFixedS32(blue / 2, blue, D_8013D9AC_14C95C - 1, 0x40) * 2);
 
 			func_800049D4_55D4(colorA, colorB);
 			leoInitUnit_atten();
 
-			D_80047743 = func_800B0A10_BF9C0(D_800313E8_31FE8 / 2, D_800313E8_31FE8, D_8013D9AC_14C95C, 0x40);
-			D_80047744 = func_800B0A10_BF9C0(D_800313EC_31FEC / 2, D_800313EC_31FEC, D_8013D9AC_14C95C, 0x40);
-			D_80047745 = func_800B0A10_BF9C0(D_800313F0_31FF0 / 2, D_800313F0_31FF0, D_8013D9AC_14C95C, 0x40);
+			D_80047743 = InterpolateFixedS32(D_800313E8_31FE8 / 2, D_800313E8_31FE8, D_8013D9AC_14C95C, 0x40);
+			D_80047744 = InterpolateFixedS32(D_800313EC_31FEC / 2, D_800313EC_31FEC, D_8013D9AC_14C95C, 0x40);
+			D_80047745 = InterpolateFixedS32(D_800313F0_31FF0 / 2, D_800313F0_31FF0, D_8013D9AC_14C95C, 0x40);
 		}
 	}
 
 	if ((D_80151DD0 == 3) || (D_80151DD0 == 4)) {
-		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
 				func_80004A38_5638(i, &red, &green, &blue);
-				colors[i] = (func_800B0A10_BF9C0(0, red / 2, D_8013D9AC_14C95C, 0x96) << 11);
-				colors[i] += (func_800B0A10_BF9C0(0, green / 2, D_8013D9AC_14C95C, 0x96) << 6);
-				colors[i] += (func_800B0A10_BF9C0(0, blue / 2, D_8013D9AC_14C95C, 0x96) * 2);
+				colors[i] = (InterpolateFixedS32(0, red / 2, D_8013D9AC_14C95C, 0x96) << 11);
+				colors[i] += (InterpolateFixedS32(0, green / 2, D_8013D9AC_14C95C, 0x96) << 6);
+				colors[i] += (InterpolateFixedS32(0, blue / 2, D_8013D9AC_14C95C, 0x96) * 2);
 			}
 
 			func_80004A38_5638(skyBackDrop, &red, &green, &blue);
-			colorA = (func_800B0A10_BF9C0(0, red / 2, D_8013D9AC_14C95C - 1, 0x96) << 11);
-			colorA += (func_800B0A10_BF9C0(0, green / 2, D_8013D9AC_14C95C - 1, 0x96) << 6);
-			colorA += (func_800B0A10_BF9C0(0, blue / 2, D_8013D9AC_14C95C - 1, 0x96) * 2);
+			colorA = (InterpolateFixedS32(0, red / 2, D_8013D9AC_14C95C - 1, 0x96) << 11);
+			colorA += (InterpolateFixedS32(0, green / 2, D_8013D9AC_14C95C - 1, 0x96) << 6);
+			colorA += (InterpolateFixedS32(0, blue / 2, D_8013D9AC_14C95C - 1, 0x96) * 2);
 
 			func_80004A38_5638(D_802D48CF, &red, &green, &blue);
-			colorB = (func_800B0A10_BF9C0(0, red / 2, D_8013D9AC_14C95C - 1, 0x96) << 11);
-			colorB += (func_800B0A10_BF9C0(0, green / 2, D_8013D9AC_14C95C - 1, 0x96) << 6);
-			colorB += (func_800B0A10_BF9C0(0, blue / 2, D_8013D9AC_14C95C - 1, 0x96) * 2);
+			colorB = (InterpolateFixedS32(0, red / 2, D_8013D9AC_14C95C - 1, 0x96) << 11);
+			colorB += (InterpolateFixedS32(0, green / 2, D_8013D9AC_14C95C - 1, 0x96) << 6);
+			colorB += (InterpolateFixedS32(0, blue / 2, D_8013D9AC_14C95C - 1, 0x96) * 2);
 
 			func_800049D4_55D4(colorA, colorB);
 			leoInitUnit_atten();
 
-			D_80047743 = func_800B0A10_BF9C0(0, D_800313E8_31FE8 / 2, D_8013D9AC_14C95C, 0x96);
-			D_80047744 = func_800B0A10_BF9C0(0, D_800313EC_31FEC / 2, D_8013D9AC_14C95C, 0x96);
-			D_80047745 = func_800B0A10_BF9C0(0, D_800313F0_31FF0 / 2, D_8013D9AC_14C95C, 0x96);
+			D_80047743 = InterpolateFixedS32(0, D_800313E8_31FE8 / 2, D_8013D9AC_14C95C, 0x96);
+			D_80047744 = InterpolateFixedS32(0, D_800313EC_31FEC / 2, D_8013D9AC_14C95C, 0x96);
+			D_80047745 = InterpolateFixedS32(0, D_800313F0_31FF0 / 2, D_8013D9AC_14C95C, 0x96);
 		}
 	}
 }
@@ -4308,7 +4318,7 @@ void func_800BED30_CDCE0(void) {
 			D_80047744 = (u32)((D_800313EC_31FEC >> 2) + (((f32)(u32)D_800313EC_31FEC * lightFactor) * 0.75));
 			D_80047745 = (u32)((D_800313F0_31FF0 >> 2) + (((f32)(u32)D_800313F0_31FF0 * lightFactor) * 0.75));
 		}
-		func_800B345C_C240C(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		UpdateTerrainRingColors(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (((u32)D_8013D9B0_14C960 > 0U) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && ((D_8013D9B4_14C964 == 0) || (D_8013D9B0_14C960 >= 0x3D))) {
 			D_8013D9B0_14C960 -= 1;
 			if (D_8013D9B0_14C960 >= 0x24) {
@@ -4372,7 +4382,7 @@ void func_800C0678_CF628(void) {
 		remaining = 7 - delta[0];
 		D_800313F8_31FF8 = D_80152B7C - ((s16)(s32)((f64)(f32)remaining * (1.0 - (f64)sp30)) * 0x32);
 		D_8013D9C8_14C978 = 1;
-		func_800B345C_C240C_S16(D_8014F89C, (var_a1 = D_8014F89D), (u8 *)postData, 0);
+		UpdateTerrainRingColors_S16(D_8014F89C, (var_a1 = D_8014F89D), (u8 *)postData, 0);
 		if ((remaining == 7) && (flashCount > 0U)) {
 			flashCount--;
 		}
@@ -4431,7 +4441,7 @@ void func_800C0678_CF628(void) {
 		func_80004948_5548();
 		D_8013DB04_14CAB4 = 0;
 		D_8013D9C8_14C978 = 0;
-		func_800B345C_C240C_S16(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		UpdateTerrainRingColors_S16(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 	}
 	remaining = D_8013D9C0_14C970[0];
 	if (remaining <= 0) {

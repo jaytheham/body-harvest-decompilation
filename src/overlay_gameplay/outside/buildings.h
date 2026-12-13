@@ -54,7 +54,7 @@ void func_80121A64_130A14(BuildingInstance *arg0);
 void func_80121EB4_130E64(s16 *arg0);
 void func_8011FA90_12EA40(BuildingInstance *, u8, s16, s16, s16, s16, s16, s16, s32);
 s32 func_8011D19C_12C14C(s8, s8);
-s32 func_8011D260_12C210(s8, s8);
+s32 FindActiveBuildingAtTile(s8, s8);
 s32 func_8011D2DC_12C28C(s16, s16);
 void func_8011CC40_12BBF0(u8, u8, u8);
 s32 func_80120634_12F5E4(void);
@@ -66,7 +66,7 @@ s32 func_8011C338_12B2E8(s8 *, s32);
 s32 func_8011E6FC_12D6AC(s16 arg0, s16 arg1, s16 *arg2);
 void func_8011EFBC_12DF6C(void *arg0, s16 arg1);
 void func_8011D438_12C3E8(u8 arg0, s32 arg1);
-void func_8011C080_12B030(u8);
+void DestroyBuilding(u8);
 // AI - the kill-nearby cheat, run each frame from the callback table with D-LEFT held: kills aliens of type 2 and above (and zombie humans) whose raw position is within 0xA00 of the player's, but it subtracts the alien's quarter-unit position from the player's world-unit one, so it reaches an alien only where the two coincide (measured: it killed a Processor with the player at world coordinates equal to its raw ones, and not from 10 units away)
 void func_801184E4_127494(s8 arg0);
 void func_8011BF7C_12AF2C(u8 arg0);

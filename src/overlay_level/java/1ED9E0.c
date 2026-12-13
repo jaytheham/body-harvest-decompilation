@@ -144,8 +144,8 @@ void func_802D4E6C_1EDB7C(void) {
 	}
 	buildingInstances[38].statusFlags |= 0x10000;
 	if (func_8000726C_7E6C((u64) 0x11) != 0) {
-		func_8011C080_12B030(0x31);
-		func_8011C080_12B030(0x32);
+		DestroyBuilding(0x31);
+		DestroyBuilding(0x32);
 	}
 	vehicleInstances[58].flags = (u16) (vehicleInstances[58].flags | VEHICLE_FLAG_SHIELDED);
 }
@@ -806,8 +806,8 @@ void func_802D614C_1EEE5C(void)
 	}
 	if (temp_v0 == 0)
 	{
-		func_8011C080_12B030(0x32);
-		func_8011C080_12B030(0x31);
+		DestroyBuilding(0x32);
+		DestroyBuilding(0x31);
 		CreateExplosion(buildingInstances[49].xCoord, (s16)(waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
 		DequeueCallback((void *)func_802D614C_1EEE5C);
 		func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16)(waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
@@ -909,12 +909,12 @@ s32 func_802D6338_1EF048(void) {
 		/* Announce; at frame 1 trigger display callbacks; at frame 0x1E trigger second callback */
 		osSyncPrintf("5:%d\n", D_80157F8E);
 		if (D_80157F8E == 1) {
-			func_8011C080_12B030(0x32);
+			DestroyBuilding(0x32);
 			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
 			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
 		}
 		if (D_80157F8E == 0x1E) {
-			func_8011C080_12B030(0x31);
+			DestroyBuilding(0x31);
 		}
 		if (D_80157F8E++ >= 0x29) {
 			D_80157F8E = 0;

@@ -179,7 +179,7 @@ extern s16 D_80157584; // outside camera z?
 extern s16 D_80157586;
 extern s16 D_80157588;
 extern s16 D_8015758A;
-extern s16 cullDisabled; // AI - cullDisabled: non-zero makes the culls report everything visible (read in func_800B960C_C85BC); it held 3 during the Greece opening cutscene and 0 after, so it is not a boolean (measured) (US D_80157590) (src: TRACE, high)
+extern s16 cullDisabled; // AI - cullDisabled: non-zero makes the culls report everything visible (read in IsRectangleVisibleFromCamera / func_800B960C_C85BC); it held 3 during the Greece opening cutscene and 0 after, so it is not a boolean (measured) (US D_80157590) (src: TRACE, high)
 extern Gfx* D_801575A8;
 extern Gfx* D_801575AC;
 extern f32 D_801575C4;

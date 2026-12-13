@@ -588,7 +588,7 @@ void func_8008DEF4_9CEA4(u8 arg0)
 		func_8008D71C_9C6CC(arg0);
 		if ((alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT) && (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD)))
 		{
-			temp_v0 = func_8011D260_12C210((s8)(alienInstances[arg0].positionX >> 8), (s8)(alienInstances[arg0].positionZ >> 8));
+			temp_v0 = FindActiveBuildingAtTile((s8)(alienInstances[arg0].positionX >> 8), (s8)(alienInstances[arg0].positionZ >> 8));
 			if ((temp_v0 != 0xFF) && (!((buildingInstances[temp_v0].unk8 >> 12) & 1)))
 			{
 				func_8008D3F4_9C3A4(arg0);
@@ -1996,7 +1996,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 
 	temp_s0 = &alienInstances[arg0];
 	sp5A = D_8014DD50[temp_s0->unkC].unkC;
-	sp7B = func_8011D260_12C210(arg1, arg2);
+	sp7B = FindActiveBuildingAtTile(arg1, arg2);
 	if (sp7B == 0xFF)
 	{
 		return 0;

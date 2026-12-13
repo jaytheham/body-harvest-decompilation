@@ -3695,7 +3695,7 @@ s32 func_80082B30_91AE0(u8 arg0)
 	xPos = alien->positionX;
 	zPos = alien->positionZ;
 	threshold = ((u32)(alienTypes[typeIndex].flags & 0x180000)) >> 19;
-	terrainIndex = func_800056D0_62D0(xPos, zPos);
+	terrainIndex = GetTerrainSurfaceType(xPos, zPos);
 	if (D_8003E290_3EE90[terrainIndex].unkC <= threshold)
 	{
 		return -1;
@@ -3863,7 +3863,7 @@ static s32 probeAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, Ali
 	if (cell->building == -2 || cell->x != cellX || cell->z != cellZ) {
 		cell->x = cellX;
 		cell->z = cellZ;
-		cell->building = func_8011D260_12C210(cellX, cellZ);
+		cell->building = FindActiveBuildingAtTile(cellX, cellZ);
 	}
 	if (cell->building < 0) {
 		*hitBuilding = 0xFF;
