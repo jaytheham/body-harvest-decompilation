@@ -196,7 +196,7 @@ void AddInterfaceItem(s16 arg0)
 	new_var2 = &interfaceItems[var_v1];
 	if (var_v1 == -1)
 	{
-		osSyncPrintf("ERROR: No free windows\n");
+		
 		return;
 	}
 	temp_a0 = new_var2;
@@ -259,7 +259,7 @@ InterfaceItem* AllocateInterfaceWindow(s16 arg0) {
 	}
 	newSource = &D_800909B0_60E60[arg0];
 	if (index == -1) {
-		osSyncPrintf("ERROR: No free windows\n");
+		
 		return NULL;
 	}
 	entry = &interfaceItems[index];
@@ -2354,7 +2354,7 @@ s32 DoGameCompletedSequence(void)
 	gDPSetColorDither(displayListCursor++, G_CD_BAYER);
 	drawText("%C%a", 0xE6, 0xE6, 0xE6, 0xFF);
 	func_8007D7E0_4DC90();
-	osSyncPrintf("startup\n");
+	
 	PlayGameCompletedMusic();
 	do
 	{
@@ -2382,7 +2382,7 @@ s32 DoGameCompletedSequence(void)
 	gDPSetAlphaDither(displayListCursor++, G_AD_NOISE);
 	gDPSetColorDither(displayListCursor++, G_CD_BAYER);
 	func_8007D7E0_4DC90();
-	osSyncPrintf("kiss sequence\n");
+	
 	do
 	{
 		func_800791A0_49650(1);
@@ -2636,10 +2636,10 @@ s16 ShowSelectSlotScreen(void) {
 		if (currentSaveFileIndex < 3) {
 			guess_loadSavedGame(currentSaveFileIndex);
 			getSaveFileName(currentSaveFileIndex, saveFileName);
-			osSyncPrintf("slot name: %s\n", saveFileName);
+			
 			if (saveFileName[1] == 'm') {
 				result = 1;
-				osSyncPrintf("empty slot!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+				
 			}
 
 			if (result < 5) {
@@ -3356,7 +3356,7 @@ s32 ShowReplayLevelScreen(void) {
 	frameCounter = 0;
 	state = 1;
 	windowSelection = D_800D74A6;
-	osSyncPrintf("locking windows %d to %d\n", levelsCompleted + 0x10, 0x13);
+	
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
@@ -5599,7 +5599,7 @@ s32 ShowInventoryScreen(void) {
 	D_800AED78[0xC] = D_8004DC5E;
 
 	for (i = 0; i < 14; i++) {
-		osSyncPrintf("Tesking key %d,  result = %d \n", i, func_8000726C_7E6C((s64)i));
+		
 		if (D_800AED78[i] != 0) {
 			if (((FrontendItemRenderData(*)[13])D_80094278_64728)[currentLevel][i].displayList != NULL) {
 				D_800D74AC = i;
@@ -5634,7 +5634,7 @@ s32 ShowInventoryScreen(void) {
 				menuWarmup++;
 			} else if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A | BUTTON_START)) {
 				selection = windowSelection - 0x47;
-				osSyncPrintf("WindowSelection=%d,  INVENTORY_WINDOW=%d, Done=%d\n", windowSelection, 0x47, selection);
+				
 
 				switch (selection) {
 				case 0:
@@ -5642,7 +5642,7 @@ s32 ShowInventoryScreen(void) {
 
 				case 3:
 					timer = 0x10;
-					osSyncPrintf("*******************InventorySelect=%d, \n", inventorySelect);
+					
 					break;
 
 				case 1:
@@ -5731,7 +5731,7 @@ s32 ShowInventoryScreen(void) {
 
 	ClearTextBuffer();
 	weaponSelect = D_800D74AE;
-	osSyncPrintf("INV>>>>WeaponSelect=%d\n", weaponSelect);
+	
 	return 0;
 }
 

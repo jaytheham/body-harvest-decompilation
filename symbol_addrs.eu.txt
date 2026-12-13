@@ -26,7 +26,6 @@ alSynNew = 0x8001C100; // type:func
 osSendMesg = 0x8001C400; // type:func
 osPiStartDma = 0x8001C550; // type:func
 rmonPrintf = 0x8001CC80; // type:func
-osSyncPrintf = 0x8001CC9C; // type:func
 osSetEventMesg = 0x8001CCC0; // type:func
 osContInit = 0x8001CD30; // type:func
 __osContGetInitData = 0x8001CF28; // type:func

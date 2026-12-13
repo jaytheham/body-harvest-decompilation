@@ -8906,7 +8906,7 @@ void UpdateVehicles(void) {
 						value = type->typeFlags;
 						if ((value & 0x20000000) && !(value & 0x20000) && (vehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
 							if ((vehicle->positionX == (s32) vehiclePrevX) && (vehicle->positionY == (s32) vehiclePrevY) && (vehicle->positionZ == (s32) vehiclePrevZ)) {
-								osSyncPrintf("Max static count %d\n", D_80159306);
+								
 								if (++D_80159306 > 20) {
 									D_80159306 = 0;
 									func_80123AC4_132A74(vehicle);

@@ -93,7 +93,6 @@ extern void     bzero(void *, size_t);
 /* Printf */
 
 extern int		sprintf(char *s, const char *fmt, ...);
-extern void		osSyncPrintf(const char *fmt, ...);
 
 
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */

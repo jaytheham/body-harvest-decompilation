@@ -92,7 +92,7 @@ void InitGameCamera(CameraState *arg0) {
 
 	zero = 0.0f;
 	sp1C = D_80052B34;
-	osSyncPrintf("-------- GAME CAMERA INITIALISED --------\n", arg0);
+	
 	arg0->unkC = zero;
 	arg0->unk10 = zero;
 	arg0->unk14 = zero;

@@ -94,15 +94,15 @@ void func_800EFFB4_FEF64(void) {
 	switch (currentLevel) {
 		case LEVEL_GREECE:
 			if (FindActiveBuildingAtTile(0x46, -0x25) == -1) {
-				osSyncPrintf("**** ERROR: Cutscenes: RaiseAtlantis: Building not present ****\n");
+				
 			}
 
 			if (FindActiveBuildingAtTile(0x4A, -7) == -1) {
-				osSyncPrintf("**** ERROR: Cutscenes: BridgeBlowerUpper: Building not present ****\n");
+				
 			}
 
 			if (FindActiveBuildingAtTile(-0x13, -0x1F) == -1) {
-				osSyncPrintf("**** ERROR: Cutscenes: AlphaTransmute: Building not present ****\n");
+				
 			}
 			/* fallthrough */
 		case LEVEL_JAVA:

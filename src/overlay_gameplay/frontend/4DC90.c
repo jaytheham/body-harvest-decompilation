@@ -402,7 +402,7 @@ s32 ProcessFrontendMovieEvents(void) {
 					D_80094950_64E00 = 0.0f;
 					break;
 				default:
-					osSyncPrintf("INVALID MOVIE EVENT!!!!!\n");
+					
 					break;
 			}
 
@@ -497,7 +497,7 @@ void SetupFrontendCamera(void) {
 
 	if ((((FrontendCamState*)frontendCamState)->unk10.x == ((FrontendCamState*)frontendCamState)->unk1C.x)
 		&& (((FrontendCamState*)frontendCamState)->unk10.z == ((FrontendCamState*)frontendCamState)->unk1C.z)) {
-		osSyncPrintf("ERROR: guLookAt is going to CRASH.\n");
+		
 	}
 
 	guPerspective(matrixCursor, &perspNorm, (f32)((FrontendCamState*)frontendCamState)->unk3A, D_800D7974, D_800D8510, 4000.0f, 1.0f);
@@ -1036,7 +1036,7 @@ void* LoadAnimationBuffer(FrontendStreamSlot* arg0, AnimChannelState* arg1, Fron
 			state->keyframeIndex = 0;
 			state->keyframeCount = arg0->header.channels[i].count;
 			if (state->keyframeCount >= 0x65) {
-				osSyncPrintf("ERROR: Too many keyframes for buffers! 100 KF Maximum!\n");
+				
 			}
 
 			func_80080AD4_50F84(arg0, state, i);
@@ -1170,7 +1170,7 @@ FrontendStreamSlot* AllocateAnimationBuffer(s32 arg0) {
 			return slot;
 		}
 	}
-	osSyncPrintf("ERROR: No free animation buffers! See Frank. \n");
+	
 }
 
 // US func_80080A84_50F34 (src: GUESS, high)

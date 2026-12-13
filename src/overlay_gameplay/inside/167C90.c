@@ -279,7 +279,7 @@ void InitInsideCamera(void) {
 	D_800E73F0.x = D_800E6A78.realXPosition - 96.0f;
 	D_800E73F0.y = 40.0f;
 	D_800E73F0.z = D_800E6A78.realZPosition - 96.0f;
-	osSyncPrintf("PlayerInside.RealXpos=%f\n", &D_800E73F0, (f64) D_800E6A78.realXPosition);
+	
 	D_800E7400.x = 0.0f;
 	D_800E7400.y = 0.0f;
 	D_800E7400.z = 0.0f;
@@ -713,10 +713,10 @@ void UpdateInsideDebugCamera(void)
 
 	if (currentControllerStates[CONTROLLER_TWO].button & BUTTON_L)
 	{
-		osSyncPrintf("\n\n");
-		osSyncPrintf("lookAt, cameraYaw, cameraPitch, cameraViewDistance\n");
-		osSyncPrintf("%f, %f, %f, %d, %d, %f,\n", (f64)D_800E73F0.x, (f64)D_800E73F0.y, (f64)D_800E73F0.z, D_800E73E0, D_800E73E4, (f64)D_800E73E8);
-		osSyncPrintf("\n\n");
+		
+		
+		
+		
 	}
 
 	func_80080190_168250(&D_800E7410, &D_800E73F0, D_800E73E0, D_800E73E4, D_800E73E8);
@@ -875,7 +875,7 @@ void CameraAvoidWalls(void) {
 	if (sp2C.unk1C != 0) {
 		sp6B = sp2C.unkC;
 		sp6A = sp2C.unkD;
-		osSyncPrintf("Camera Collision Occured x: %d z: %d\n", sp6B, sp6A);
+		
 
 		switch (sp2C.unkE) {
 				case 1:
@@ -891,7 +891,7 @@ void CameraAvoidWalls(void) {
 					} else {
 						D_800E7484 = 0x7FFF;
 					}
-					osSyncPrintf("Left Face Hit\n");
+					
 					return;
 
 				case 2:
@@ -907,7 +907,7 @@ void CameraAvoidWalls(void) {
 					} else {
 						D_800E7484 = 0;
 					}
-					osSyncPrintf("Right Face Hit\n");
+					
 					return;
 
 				case 3:
@@ -924,7 +924,7 @@ void CameraAvoidWalls(void) {
 					} else {
 						D_800E7484 = -0x4000;
 					}
-					osSyncPrintf("Front Face Hit\n");
+					
 					return;
 
 				case 4:
@@ -941,18 +941,18 @@ void CameraAvoidWalls(void) {
 					} else {
 						D_800E7484 = 0x4000;
 					}
-					osSyncPrintf("Back Face Hit\n");
+					
 					return;
 
 				case 0:
-					osSyncPrintf("ERROR: NO FACES HIT\n");
+					
 					return;
 		}
 	} else if (D_800E73E0 == D_800E7484) {
 		if (func_8007C698_164758((s32) D_800E7410.x, (s32) D_800E7410.z) != 0) {
 			D_800E7480 = 1;
 			D_800E7484 = (D_800E73E0 + 0x4000) % 0x10000;
-			osSyncPrintf("CAMERA IS OUTSIDE ROOM,  RESETTING YAW inWallYaw=%d, cameraYaw=%d\n", D_800E7484, D_800E73E0);
+			
 		}
 	}
 }

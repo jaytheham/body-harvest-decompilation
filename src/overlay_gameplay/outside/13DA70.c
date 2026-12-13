@@ -279,7 +279,7 @@ s32 DrawStretchyWord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5,
 					for (band = 7; band >= 0; band--) {
 						if (band) {}
 						if ((i * 2) + band >= 0x30) {
-							osSyncPrintf("*** DrawStretchyWord() needs a bigger stretch array!! (see John G) ***\n");
+							
 						} else {
 
 							if ((arg7 & 0x10) != 0) {

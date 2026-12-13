@@ -89,7 +89,7 @@ void ieNormVecF3(Vec3f *arg0, Vec3f *arg1) {
 	f32 temp_f0;
 	temp_f0 = GetInsideVec3fMagnitude(arg0);
 	if ((f64) temp_f0 == 0.0) {
-		osSyncPrintf("ieNormVecF3()  {0,0,0} -> {0,0,0}\n");
+		
 		*arg1 = *arg0;
 	} else {
 		DivideInsideVec3fByScalar(temp_f0, arg0, arg1);
@@ -132,7 +132,7 @@ u8 AllocateInsideEffect(u8 arg0)
 	count = D_800FB7AC;
 	if (count >= 0xF)
 	{
-		osSyncPrintf("WARNING : Out of space to create a new special effect of type %d.\n", arg0);
+		
 		slot = 0xFB;
 	}
 	else
@@ -167,7 +167,7 @@ u8 AllocateInsideEffect(u8 arg0)
 void FreeInsideEffect(u8 arg0) {
 
 	if (D_800FB6F8[arg0].type == 0xFA) {
-		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
+		
 	} else {
 		D_800FB6F8[arg0].type = 0xFA;
 		D_800FB7AC = D_800FB7AC - 1;
@@ -184,7 +184,7 @@ s16 AllocateInsideEffectUnit(u8 arg0) {
 	s16 effect;
 
 	if (D_800FC8E0 >= 0xC8) {
-		osSyncPrintf("WARNING - New special effect unit cannot be allocated - out of space.\n");
+		
 		effect = -3;
 	} else {
 		effect = D_800FC8E2;
@@ -241,13 +241,13 @@ s16 AllocateInsideDoubleEffectUnit(u8 arg0) {
 void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 
 	if (D_800FB7B0[arg0].unk0 == 0) {
-		osSyncPrintf("UNIT POOL CRITICAL ERROR - Call to free unused unit %d from effect %d\n", arg0, arg1);
+		
 		return;
 	}
 
 	switch (D_800FB6F8[arg1].numUints) {
 		case 0:
-			osSyncPrintf("ERROR : Tried to kill unit from effect which has no units.\n");
+			
 			D_800FB6F8[arg1].unk6 = -6;
 			D_800FB6F8[arg1].unk8 = -6;
 			return;
@@ -267,7 +267,7 @@ void FreeInsideEffectUnit(s16 arg0, u8 arg1) {
 				D_800FB7B0[D_800FB6F8[arg1].unk6].unk6 = (-4);
 				D_800FB7B0[D_800FB6F8[arg1].unk6].unk4 = (-5);
 			} else {
-				osSyncPrintf("ERROR : Unit list inconsistency occurred with 2 units left.\n");
+				
 			}
 			break;
 
@@ -307,7 +307,7 @@ void FreeInsideDoubleEffectUnit(s16 arg0, u8 arg1) {
 		FreeInsideEffectUnit(sp1E, arg1);
 		return;
 	}
-	osSyncPrintf("EFFECTS WARNING : Call to free up invalid double effect unit.\n");
+	
 }
 
 // AI - Remove all effects from a slot
@@ -400,7 +400,7 @@ void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8
 	if (i != 0xFB) {
 		effect = AllocateInsideEffectUnit(slot);
 		if (effect == -3) {
-			osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
+			
 			FreeInsideEffect(slot);
 			return;
 		}
@@ -424,7 +424,7 @@ void CreateInsideSparksSystem(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8
 		if (count >= 0x33) {
 			count = 0x32;
 		} else if (count == 0) {
-			osSyncPrintf("SPECIAL FX WARNING : Call to create particle system with no sparks : 1 created\n");
+			
 			count = 1;
 		}
 
@@ -622,7 +622,7 @@ u8 StartInsideFireEffect(s16 arg0, volatile s16 arg1, s16 arg2, u16 arg3, u16 ar
 	if ((slot = AllocateInsideEffect(0)) != 0xFB) {
 		effect = AllocateInsideDoubleEffectUnit(slot);
 		if (effect == -3) {
-			osSyncPrintf("EFFECTS WARNING : Cannot start fire effect - there are no units left\n");
+			
 			FreeInsideEffect(slot);
 			return 0xFB;
 		}
@@ -872,7 +872,7 @@ u8 CreateInsideSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 ar
 		effect = AllocateInsideDoubleEffectUnit(ret);
 		temp = arg10;
 		if (effect == -3) {
-			osSyncPrintf("INSIDE EFFECTS WARNING : Spurt effect not created - could not allocated any units\n");
+			
 			FreeInsideEffect(ret);
 			return 0xFB;
 		} else {
@@ -1993,7 +1993,7 @@ u8 CreateInsideJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s
 		effect = AllocateInsideEffectUnit(slot);
 		if (effect == (-3))
 		{
-			osSyncPrintf("EFFECTS WARNING: Failed to create a jet stream - could not allocate any units\n", (unsigned long)slot);
+			
 			FreeInsideEffect(slot);
 			return 0xFB;
 		}
@@ -2341,7 +2341,7 @@ void DrawInsideGenericFlatEffects(void) {
 						func_80089E54_171F14();
 						break;
 					default:
-						osSyncPrintf("Call to draw generic flat effect with unknown render type.\n");
+						
 						break;
 					}
 				}
@@ -2457,7 +2457,7 @@ void DrawInsideEffects(void) {
 					func_80089BCC_171C8C(i);
 					break;
 				default:
-					osSyncPrintf("INSIDE FX WARNING : Call to draw an effect of unknown type %d.\n", D_800FB6F8[i].type);
+					
 					break;
 			}
 		}

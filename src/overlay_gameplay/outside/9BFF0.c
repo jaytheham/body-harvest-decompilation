@@ -1374,7 +1374,7 @@ void func_8009012C_9F0DC(u32 arg0)
 			target = func_80082394_91344(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, 8);
 			if (target < 0xFF)
 			{
-				osSyncPrintf("nearest human %d @ %d,%d\n", target, alienInstances[target].positionX, alienInstances[target].positionZ);
+				
 				alienInstances[arg0].targetX = alienInstances[target].positionX;
 				alienInstances[arg0].targetY = alienInstances[target].positionY;
 				alienInstances[arg0].targetZ = alienInstances[target].positionZ;
@@ -1794,7 +1794,7 @@ void DroneHunterStopTargetingBuilding(u8 arg0)
 		buildingIdx = (u8)alienInstances[parentIdx].targetIndex;
 		if (buildingInstances[buildingIdx].hitPoints < (buildingTypes[buildingInstances[buildingIdx].buildingType].unk19 / 2))
 		{
-			osSyncPrintf("Drone Hunter stops targeting building %d\n", buildingIdx);
+			
 			found = (u8)func_8011B6C0_12A670(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unk51 / 20, 1, 0x100C);
 			if (found != 0xFF)
 			{

@@ -496,7 +496,7 @@ void RemoveAlien(s32 arg0)
 		}
 		else
 		{
-			osSyncPrintf("explode walker\n");
+			
 			func_800F3038_101FE8(alien->flags & 7);
 		}
 		alien->flags &= ~ALIEN_FLAG_WALKER_SLOT;
@@ -558,7 +558,7 @@ s32 AddActiveObjectComponent(s32 arg0) {
 	D_8014D300 = 0;
 	if (D_8014ECD0 == 0x78) {
 		alienInstances[arg0].unkC = -1;
-		osSyncPrintf("No mode active components\n");
+		
 		return 0;
 	}
 
@@ -726,18 +726,18 @@ s32 AddActiveObject(s32 arg0)
 	sp34 = alienInstances[arg0].typeIndex;
 	if (D_8014ECCC == 0x40)
 	{
-		osSyncPrintf("Too many objects onscreen\n");
+		
 		return -1;
 	}
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 	{
-		osSyncPrintf("%d already active\n", arg0);
+		
 		return -1;
 	}
 	D_8014D510[D_8014ECCC] = arg0;
 	if (SetActiveObjectYPos(arg0) != 0)
 	{
-		osSyncPrintf("Can't add active obj: SetActiveObjectYPos set\n");
+		
 		return -1;
 	}
 	if (alienTypes[alienInstances[arg0].typeIndex].flags & 0x3E)
@@ -745,13 +745,13 @@ s32 AddActiveObject(s32 arg0)
 		D_8014D304 = 0;
 		if (ResolveAlienCollisions((u8)arg0, 0, 0) != 0)
 		{
-			osSyncPrintf("Can't add active obj: CheckWithOthers set\n");
+			
 			return -1;
 		}
 	}
 	if (AddActiveObjectComponent(arg0) == 0)
 	{
-		osSyncPrintf("Can't add active obj: AddActiveObjectComponent set\n");
+		
 		return -1;
 	}
 	if ((s8)alienTypes[sp34].unk50 != (-1))
@@ -762,7 +762,7 @@ s32 AddActiveObject(s32 arg0)
 		slot = (s8)AllocateWalker((u8)arg0, (u8)alienTypes[sp34].unk50);
 		if (slot == (-1))
 		{
-			osSyncPrintf("Too many walkers on screen\n");
+			
 			FreeActiveObjectComponentTree(alienInstances[arg0].unkC);
 			return -1;
 		}
@@ -789,12 +789,12 @@ s32 FreeActiveObject(s32 arg0)
 	alienIdx = D_8014D510[arg0];
 	if (((u32)arg0) >= D_8014ECCC)
 	{
-		osSyncPrintf("Object %d is not active %d\n", alienIdx, arg0);
+		
 		return 0;
 	}
 	if (!(alienInstances[alienIdx].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)))
 	{
-		osSyncPrintf("Trying to free already freed obj %d active %d\n", alienIdx, arg0);
+		
 		return 0;
 	}
 	alienInstances[alienIdx].flags &= ~(ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
@@ -909,7 +909,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 		{
 			alienInstances[arg0].positionX -= stepX;
 			alienInstances[arg0].positionZ -= stepZ;
-			osSyncPrintf("Is %d,%d in shield wall/on invalid tile, Screen centre %d,%d, offset %d,%d\n", alienInstances[arg0].positionX, alienInstances[arg0].positionZ, loadWindowCenterX, loadWindowCenterZ, stepX, stepZ);
+			
 			i++;
 		}
 	}
@@ -919,7 +919,7 @@ void MoveAlienToScreenEdge(u8 arg0)
 		{
 			alienInstances[arg0].positionX -= stepX;
 			alienInstances[arg0].positionZ -= stepZ;
-			osSyncPrintf("Is %d,%d on invalid tile, Screen centre %d,%d, offset %d,%d\n", alienInstances[arg0].positionX, alienInstances[arg0].positionZ, loadWindowCenterX, loadWindowCenterZ, stepX, stepZ);
+			
 			if (!stepX)
 			{
 			}
@@ -985,93 +985,93 @@ void func_8007AAEC_89A9C(void)
 	{
 		if (vehicle != NULL)
 		{
-			osSyncPrintf("Object %d\n", vehicle - vehicleInstances);
-			osSyncPrintf("Type %s\n", D_800344B0_350B0[vehicleTypes[vehicle->typeIndex].nameIndex].name);
-			osSyncPrintf("Posn %d,%d,%d\n", (s32)vehicle->positionX, vehicle->positionY, vehicle->positionZ);
-			osSyncPrintf("Orien %d,%d,%d\n", (s32)vehicle->facing, vehicle->unkA, vehicle->unk8);
-			osSyncPrintf("Direction %d\n", (s32)vehicle->direction);
-			osSyncPrintf("Elevation %d\n", (s32)vehicle->elevation);
-			osSyncPrintf("Speed %d\n", (s32)vehicle->speed);
-			osSyncPrintf("Inc %f,%f,%f\n", (double)vehicle->incrementX, (double)vehicle->incrementY, (double)vehicle->incrementZ);
-			osSyncPrintf("Flags 0x%x:", (s32)vehicle->flags);
+			
+			
+			
+			
+			
+			
+			
+			
+			
 			if (vehicle->flags & VEHICLE_FLAG_AIRBORNE)
 			{
-				osSyncPrintf("AIRBORNE ");
+				
 			}
 			if (vehicle->flags & VEHICLE_FLAG_ON_BUILDING)
 			{
-				osSyncPrintf("ON BRIDGE ");
+				
 			}
 			if (vehicle->flags & VEHICLE_FLAG_HALF_ON_BUILDING)
 			{
-				osSyncPrintf("HALF ON BRIDGE ");
+				
 			}
 			if (vehicle->flags & VEHICLE_FLAG_UNDER_BUILDING)
 			{
-				osSyncPrintf("UNDER BRIDGE ");
+				
 			}
-			osSyncPrintf("\n");
+			
 		}
 		if (alien != NULL)
 		{
-			osSyncPrintf("Object %d\n", alien - alienInstances);
-			osSyncPrintf("Type %s\n", alienTypes[alien->typeIndex].name);
+			
+			
 			if (alien->typeIndex == 1)
 			{
-				osSyncPrintf("Human type %d\n", (s32)alien->unk24);
+				
 			}
-			osSyncPrintf("Posn %d,%d,%d\n", (s32)alien->positionX, alien->positionY, alien->positionZ);
-			osSyncPrintf("Orien %d,%d,%d\n", (s32)alien->unk6, alien->unkA, alien->unk8);
-			osSyncPrintf("Direction %d\n", (s32)alien->direction);
-			osSyncPrintf("Desired Direction %d\n", (s32)alien->desiredDirection);
-			osSyncPrintf("Speed %d\n", (s32)alien->speed);
-			osSyncPrintf("Y Velocity %d\n", (s32)alien->velocityY);
-			osSyncPrintf("Flags 0x%x: ", alien->flags);
+			
+			
+			
+			
+			
+			
+			
 			if (alien->flags & ALIEN_FLAG_TARGET_OBJ)
 			{
-				osSyncPrintf(" TARGET OBJ");
+				
 			}
 			if (alien->flags & ALIEN_FLAG_TARGET_VEHICLE)
 			{
-				osSyncPrintf(" TARGET VEHICLE");
+				
 			}
 			if (alien->flags & ALIEN_FLAG_TARGET_PT)
 			{
-				osSyncPrintf(" TARGET PT");
+				
 			}
 			if (alien->flags & ALIEN_FLAG_PLAYER)
 			{
-				osSyncPrintf(" PLAYER");
+				
 			}
 			if (alien->flags & ALIEN_FLAG_AWAY)
 			{
-				osSyncPrintf(" AWAY");
+				
 			}
 			if (alien->flags & ALIEN_FLAG_FALL)
 			{
-				osSyncPrintf(" FALL");
+				
 			}
 			if (alien->flags & ALIEN_FLAG_INVINCIBLE)
 			{
-				osSyncPrintf(" INVINCIBLE");
+				
 			}
-			osSyncPrintf("\n");
-			osSyncPrintf("Hit points %d\n", (s32)alien->hitPoints);
-			osSyncPrintf("Collision flags 0x%x\n", (s32)alien->collisionFlags);
-			osSyncPrintf("Target %d @ %d,%d,%d\n", (s32)alien->targetIndex, alien->targetX, alien->targetY, (s32)alien->targetZ);
-			osSyncPrintf("Last collision tile %d,%d\n", (s32)alien->lastCollisionTileX, (s32)alien->lastCollisionTileZ);
-			osSyncPrintf("Counters: %d coll %d anim %d hit %d wait %d water %d weapons %d\n", (s32)alien->unk2C, alien->collisionCounter, (s32)alien->animCounter, alien->hitCounter, alien->waitCounter, alien->waterCounter, (s32)alien->unk1E);
-			osSyncPrintf("Stage: %d\n", (s32)alien->stage);
+			
+			
+			
+			
+			
+			
+			
 			if ((alien->typeIndex == 0x19) || (alien->typeIndex == 0x1B))
 			{
 				AlienInstance *parent;
 				parent = &alienInstances[alien->parentIndex];
-				osSyncPrintf("King Drone/Boss extra parameters\n");
-				osSyncPrintf("Counter1 %d, Counter2 %d\n", *((s32 *)(&parent->velocityY)), *((s32 *)(&parent->targetX)));
-				osSyncPrintf("Extra flags 0x%x\n", parent->flags);
+				
+				
+				
 				if (alien->typeIndex == 0x19)
 				{
-					osSyncPrintf("Human %d, HCU %d\n", (s32)parent->stage, ((u8 *)parent)[0x1E]);
+					
 				}
 			}
 		}
@@ -1559,7 +1559,7 @@ void DrawComplexObjects(void) {
 							alienInstances[alienId].animCounter = 0x10;
 						}
 						animIndex = (alienInstances[alienId].animCounter / 2) + 0x18;
-						osSyncPrintf("Draw a gun\n");
+						
 						drawId = alienInstances[alienId].unk24;
 					} else if (alienInstances[alienId].speed == 0) {
 						animIndex = 0;
@@ -1716,8 +1716,7 @@ void ProcessAliens(void) {
 					inst->desiredDirection = func_80081390_90340(idxU8);
 				}
 				tickCallback = alienTypes[typeIndex].tickCallback;
-				if (tickCallback == NULL) osSyncPrintf("ERROR: trying to process alien type %d\n", typeIndex);
-				else tickCallback(idxU8);
+				if (tickCallback != NULL) tickCallback(idxU8);
 			}
 			dx = inst->positionX - loadWindowCenterX;
 			dz = inst->positionZ - loadWindowCenterZ;
@@ -1770,7 +1769,7 @@ void func_8007D690_8C640(void) {
 				if (FreeActiveObject(activeIndex) != 0) {
 					activeIndex = (activeIndex - 1) & 0xFF;
 				} else {
-					osSyncPrintf("Problems deleting active object because it is dead\n");
+					
 				}
 				workValue = D_8014ECCC;
 				continue;
@@ -2080,7 +2079,7 @@ void func_8007D690_8C640(void) {
 								if (FreeActiveObject(activeIndex) != 0) {
 									activeIndex = (activeIndex - 1) & 0xFF;
 								} else {
-									osSyncPrintf("Problems deleting active object in off screen\n");
+									
 								}
 								alienInstances[alienIndex].positionX = alienInstances[alienIndex].previousX;
 								alienInstances[alienIndex].positionY = alienInstances[alienIndex].previousY;
@@ -2477,7 +2476,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 	D_8014D304++;
 	if (D_8014D304 >= 9) {
 		alienInstances[arg0].collisionFlags |= 0x80;
-		osSyncPrintf("%s deleted because of function recursion\n", alienTypes[typeIndex].name);
+		
 	}
 
 
@@ -2568,7 +2567,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 							return 1;
 						}
 					} else if (D_8014ECD8 == vehIndex) {
-						osSyncPrintf("Vehicle %s force offscreen %s\n", D_800344B0_350B0[vehicleTypes[vehicleInstances[vehIndex].typeIndex].nameIndex].name, alienTypes[typeIndex].name);
+						
 						alienInstances[arg0].collisionFlags |= 0x80;
 					} else {
 						D_8014ECD8 = vehIndex;
@@ -2646,7 +2645,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 			D_8014ECD4 = -1;
 			if (i) { }
 			if (D_8014ECD4 == i) {
-				osSyncPrintf("Alien %s force offscreen %s\n", otherType->name, alienTypes[typeIndex].name);
+				
 				alienInstances[arg0].collisionFlags |= 0x80;
 			}
 			}
@@ -2833,7 +2832,7 @@ void func_8007FDD8_8ED88(void)
 			}
 			else
 			{
-				osSyncPrintf("Problems deleting active object to force off screen\n");
+				
 			}
 		}
 		if (alienTypes[alienInstances[finalIndex].typeIndex].flags) { }
@@ -3114,7 +3113,7 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 		if (arg1 == alienInstances[arg0].targetIndex) {
 			alienFlags = alienInstances[arg0].flags;
 			if (((alienFlags & ALIEN_FLAG_TARGET_VEHICLE) && !(alienFlags & ALIEN_FLAG_FOLLOWER_SLOT)) || (alienInstances[arg0].unk24 == 0x1B)) {
-				osSyncPrintf("Human enters\n");
+				
 				if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
 					PlaySound2D(0xC5);
 				}
@@ -5830,7 +5829,7 @@ void OnDeathHandlerHuman(u8 arg0) {
 		temp_v0 = s0->unk24;
 		if ((temp_v0 == 0xF) || (temp_v0 == 0x10)) {
 			D_8014D180--;
-			osSyncPrintf("Rioter %d Dead\n", D_8014D180);
+			
 		}
 		s0->unk2C = 0xFA0;
 	} else if ((s0->unk2C == 1) && (temp_v0_2 & 0x600)) {
@@ -6448,11 +6447,11 @@ void OnDeathHandlerProcessor(u8 arg0)
 	route = &D_8014DD50[new_var];
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
-		osSyncPrintf("PROCESSOR DYING:\n");
+		
 		StartProcessorDeath(arg0);
 		return;
 	}
-	osSyncPrintf("doing processor death\n");
+	
 	nodes[0] = D_8014DD50[alienInstances[arg0].unkC].unkC;
 	if (nodes[0] != (-1))
 	{
@@ -6507,7 +6506,7 @@ void OnDeathHandlerProcessor(u8 arg0)
 	}
 	if (alienInstances[arg0].unk2C == 0x2A)
 	{
-		osSyncPrintf("**change to skeleton model**\n");
+		
 		new_var = alienInstances[arg0].unkC;
 		route = &D_8014DD50[new_var];
 		FreeActiveObjectComponentTree(route->unkC);

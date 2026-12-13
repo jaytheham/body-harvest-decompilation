@@ -283,28 +283,28 @@ void func_8000F6B0_102B0(void *arg0) {
 
 	for (;;) {
 		if (D_80068328 != 0xCEC) {
-			osSyncPrintf("Schedule Stack Overflow\n");
+			
 		}
 		if (D_8005BB50 != 0xCEC) {
-			osSyncPrintf("Boot Stack Overflow\n");
+			
 		}
 		if (D_8005BF58 != 0xCEC) {
-			osSyncPrintf("Idle Stack Overflow\n");
+			
 		}
 		if (D_8005C760 != 0xCEC) {
-			osSyncPrintf("IO Stack Overflow\n");
+			
 		}
 		if (D_8005CF68 != 0xCEC) {
-			osSyncPrintf("Main Stack Overflow\n");
+			
 		}
 		if (D_80064F70 != 0xCEC) {
-			osSyncPrintf("Rmon Stack Overflow\n");
+			
 		}
 		if (D_80065F78 != 0xCEC) {
-			osSyncPrintf("Controller Stack Overflow\n");
+			
 		}
 		if (D_80066780 != 0xCEC) {
-			osSyncPrintf("Load Level Stack Overflow\n");
+			
 		}
 
 		osRecvMesg(&gfxSchedulerMesgQueue, (OSMesg *)&message, OS_MESG_BLOCK);
@@ -319,7 +319,7 @@ void func_8000F6B0_102B0(void *arg0) {
 				hangCount++;
 			}
 			if (hangCount >= 0xB) {
-				osSyncPrintf("RCP hang detected\n");
+				
 				hangCount = 0;
 			}
 			func_80013818_14418();
@@ -350,13 +350,13 @@ void func_8000F6B0_102B0(void *arg0) {
 				}
 				if (D_8006807C != 0) {
 					if (D_80068080 == 0) {
-						osSyncPrintf("black screen off\n");
+						
 						osViBlack(0);
 						osViModeTable[16].fldRegs[0].yScale = 0x36D;
 						osViSetYScale(videoInterfaceYScale);
 						D_8006807C = 0;
 					} else {
-						osSyncPrintf("black screen on\n");
+						
 						osViModeTable[16].fldRegs[0].yScale = 0x400;
 						osViSetYScale(1.0f);
 						osViBlack(1);
@@ -422,7 +422,7 @@ void GameThreadMain(void *arg0) {
 	osRecvMesg(&controllerInitDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80001984_2584();
 	LoadDisplaySettings();
-	osSyncPrintf("level data %x\n", 0x28928);
+	
 	loadFrontendData();
 	func_80070270(1);
 }

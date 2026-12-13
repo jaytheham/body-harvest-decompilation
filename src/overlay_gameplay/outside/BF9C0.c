@@ -541,7 +541,7 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 		}
 		return var_t3;
 	} while (0);
-	osSyncPrintf("ERROR in ClipLineToShieldWalls\n");
+	
 	*arg3 = arg0;
 	*arg4 = arg1;
 	*arg5 = arg2;
@@ -1923,7 +1923,7 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 				tilePalette = (tile >> 10) & 1;
 				flags |= TERRAIN_TILE_TOP_LEFT_FIRST;
 				if (++queue->roadCount == queue->roadLimit) {
-					osSyncPrintf("Road entry overflow : Contact John W.\n");
+					
 				}
 			}
 			bucket = (tile >> 7) & 7;
@@ -2235,7 +2235,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 	}
 
 	mode = craterType;
-	osSyncPrintf("Create crater %d\n", mode);
+	
 
 	switch (mode) {
 	case 0:
@@ -2548,7 +2548,7 @@ void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4,
 	u8 i;
 
 	if (D_8013DAE0_14CA90 == 0xF) {
-		osSyncPrintf("WARNING : Cannot create new land ring effect - out of storage space - blame it on Westy.\n");
+		
 		return;
 	}
 	D_80152B80[D_8013DAE4_14CA94].unk0 = arg0->x;
@@ -3935,12 +3935,12 @@ void openCurrentStageGate(void) {
 	s16 y;
 
 	for (stage = 0; stage < 0x10; stage++) {
-		osSyncPrintf("%d,%d : %d\n", currentLevel, currentShieldWallIndex, D_80147F00_156EB0[currentLevel][currentShieldWallIndex - 6]);
+		
 		if (!(D_80147F00_156EB0[currentLevel][currentShieldWallIndex - 6] & (1 << stage))) {
 			continue;
 		}
 
-		osSyncPrintf("try to open gate: %d\n", stage);
+		
 		gate = &D_8003E0FC_3ECFC[currentLevel][stage];
 		gateState = gate[-8].openness;
 		if (gateState == 0x50) {

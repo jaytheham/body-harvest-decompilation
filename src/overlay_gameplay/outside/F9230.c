@@ -463,14 +463,14 @@ void func_800EADF8_F9DA8(VehicleInstance *arg0, s16 arg1) {
 // Set player swimming flag
 // US func_800EB05C_FA00C (src: GUESS, high)
 void StartPlayerSwimming(void) {
-	osSyncPrintf("Player start swimming\n");
+	
 	playerStateFlags |= PLAYER_STATE_FLAG_SWIMMING;
 }
 
 // Clear player swimming flag
 // US func_800EB090_FA040 (src: GUESS, high)
 void StopPlayerSwimming(void) {
-	osSyncPrintf("Player stops swimming\n");
+	
 	playerStateFlags &= ~PLAYER_STATE_FLAG_SWIMMING;
 }
 
@@ -586,7 +586,7 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 	s32 turnOffset = 0;
 
 	if (player == &D_80157A48) {
-		osSyncPrintf("START ANIM %d\n", arg1);
+		
 	}
 
 	switch (player->unk40C) {
@@ -829,7 +829,7 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		D_80157600.channels[0].posX = 0.0f;
 		D_80157600.channels[0].posZ = 0.0f;
 		D_801575E0.unkA = arg1;
-		osSyncPrintf("attempt to exit to point %d,%d,%d\n", arg0, arg1, arg2);
+		
 		D_80157600.channels[0].posY = 145.0f;
 		if ((waterLevel - 0x24) >= arg1) {
 			StartPlayerSwimming();
@@ -948,7 +948,7 @@ void func_800EC0D0_FB080(s32 arg0) {
 					break;
 
 				default:
-					osSyncPrintf("UNKNOWN DOOR YAW! = %3.2f\n", temp_f6);
+					
 					break;
 			}
 			temp_f6 = sp44;
@@ -1271,7 +1271,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 						StopPlayerSwimming();
 						if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 							func_800EB534_FA4E4(&D_80157600, ANIM_SWIMMING_STANDUP, 0, 0.0f);
-							osSyncPrintf("Animate player stop swimming\n");
+							
 						}
 					}
 				}
@@ -1587,7 +1587,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 			func_800EB534_FA4E4(&D_80157600, D_8013E59C_14D54C[D_80157A38], 0, 0);
 			playerStateFlags |= PLAYER_STATE_FLAG_DYING;
-			osSyncPrintf("PLAYER IS DYING\n");
+			
 			temp_v1 = playerStateFlags & PLAYER_STATE_FLAG_DYING;
 		}
 		if (temp_v1 == PLAYER_STATE_FLAG_DYING) {
@@ -1745,7 +1745,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_800EB534_FA4E4(&D_80157600, ANIM_HOLSTER_OBJ, 0, 0);
 			}
 			if ((func_800EB9B4_FA964(&D_80157600) >= 2) && ((s32) func_800EB9BC_FA96C(&D_80157600) == 6)) {
-				osSyncPrintf("Selecting weapon:%d\n", weaponSelect);
+				
 				if ((weaponSelect >= 0xA) || (weaponSelect < 0)) {
 					weaponSelect = 1;
 				}
@@ -1953,7 +1953,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 
 	if ((arg0->flags & 0x80000000) && (D_80157E78 == 0)) {
 			if (((arg0->flags & 0x40000000) == 0) && (D_80157E70 == 0)) {
-				osSyncPrintf("play shot anim\n");
+				
 				func_800EB534_FA4E4(&D_80157A48, (D_80157E74 >> 0xE) + 0x14, 0, 0);
 			}
 			D_80157E78 = 0x1E;

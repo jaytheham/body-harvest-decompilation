@@ -323,7 +323,7 @@ void func_80017AE0_186E0(void) {
 void SetTalkyIndex(s32 arg0) {
 	talkyFrameCounter = 0;
 	talkyIndex = arg0;
-	osSyncPrintf("--------talkyIndex=%d\n", talkyIndex);
+	
 	talkyState = 1;
 	D_8006C564 = 0;
 	D_8006C566 = 0;
@@ -410,7 +410,7 @@ s16 UpdateDialogue(void) {
 		if (D_8003447C_3507C != 0) {
 			D_8003447C_3507C = 0;
 			if (D_8004771C == -1) {
-				osSyncPrintf("Playing dialogue for testing\n");
+				
 				PlayDialogue(D_8004771A);
 				queuedDialogueId = 0xFFFF;
 			} else if (queuedDialogueId != 0xFFFF) {
@@ -654,7 +654,7 @@ void PlayDialogue(u16 arg0) {
 	s32 character;
 
 	D_80034494_35094 = 0;
-	osSyncPrintf("PlayDialogue: %d\n", arg0);
+	
 	if (!(D_800313C8 & 8) && !(gameInfoFlags & 0x10)) {
 		if (arg0 >= 0xCD) {
 			InitCommsMessages();
@@ -678,10 +678,7 @@ void PlayDialogue(u16 arg0) {
 			}
 
 			if (D_80034460_35060[dialogueOffsets[dialogueIndex]] == 0x5E) {
-				osSyncPrintf("----\n%c,%c,%c\n",
-					D_80034460_35060[dialogueOffsets[dialogueIndex]],
-					D_80034460_35060[dialogueOffsets[dialogueIndex] + 1],
-					D_80034460_35060[dialogueOffsets[dialogueIndex] + 2]);
+				
 				keyNumber = ParseKeyNumber(&D_80034460_35060[dialogueOffsets[dialogueIndex]]);
 				D_80034494_35094 = 1;
 				D_80034490_35090 = 1;
@@ -693,15 +690,15 @@ void PlayDialogue(u16 arg0) {
 				gzip_data_0000 = 1;
 				wayPointX = D_80034460_35060[dialogueOffsets[dialogueIndex] + 2];
 				wayPointZ = D_80034460_35060[dialogueOffsets[dialogueIndex] + 3];
-				osSyncPrintf("\n");
-				osSyncPrintf("wayPoint x: %d z: %d\n", wayPointX, wayPointZ);
+				
+				
 			}
 		} else {
-			osSyncPrintf("Index:%d\n", arg0);
-			osSyncPrintf("Offset:%d\n", dialogueOffsets[arg0]);
+			
+			
 			if (D_80034460_35060[dialogueOffsets[arg0]] == 0x5E) {
 				keyNumber = ParseKeyNumber(&D_80034460_35060[dialogueOffsets[arg0]]);
-				osSyncPrintf("keyNumber =%d\n", keyNumber, &keyNumber);
+				
 				D_80034498_35098 = 0;
 				D_80034494_35094 = 1;
 				D_80034490_35090 = 1;
@@ -709,8 +706,8 @@ void PlayDialogue(u16 arg0) {
 				gzip_data_0000 = 1;
 				wayPointX = D_80034460_35060[dialogueOffsets[arg0] + 1];
 				wayPointZ = D_80034460_35060[dialogueOffsets[arg0] + 2];
-				osSyncPrintf("\n");
-				osSyncPrintf("wayPoint x: %d z: %d\n", wayPointX, wayPointZ);
+				
+				
 			}
 			SetTalkyIndex(arg0);
 		}
@@ -837,7 +834,6 @@ s32 arg1;
 void SetMailMessageIndex(u8 arg0) {
 	D_80034478_35078 = 1;
 	queuedDialogueId = arg0;
-	osSyncPrintf("3)Changing mailMessageIndex=%d\n", queuedDialogueId, arg0);
 	D_8003447C_3507C = 0;
 	D_8006C56C = 0;
 	D_8003445C_3505C = 1;
@@ -868,7 +864,7 @@ void InitCommsMessages(void) {
 	D_80034468_35068 = commsSentenceInfo;
 	D_80034470_35070 = (s32)dialoguePortraitsSegAddr;
 	dialogueOffsets = (u16 *)commsDialogueOffsets;
-	osSyncPrintf("INSIDE InitCommsMessages,  dialogue_offsets=%d\n", dialogueOffsets, &D_80034468_35068, &D_80034470_35070);
+	
 }
 
 void func_8001A024_1AC24(void) {
@@ -968,18 +964,18 @@ s32 ParseKeyNumber(char *arg0) {
 
 	sp20 = (u8) arg0[1];
 	var_s0 = 0;
-	osSyncPrintf("%c\n", sp20);
+	
 	if (sp20 >= 0x30 && sp20 < 0x3A) {
 		var_s0 = (sp20 * 0xA - 0x1E0) & 0xFF;
 	} else {
-		osSyncPrintf("Character read as key number was not a digit\n", sp20);
+		
 	}
 	sp20 = (u8) arg0[2];
-	osSyncPrintf("%c\n", sp20); // %c
+	 // %c
 	if (sp20 >= 0x30 && sp20 < 0x3A) {
 		var_s0 = (var_s0 + sp20 - 0x30) & 0xFF;
 	} else {
-		osSyncPrintf("Character read as key number was not a digit\n", sp20);
+		
 	}
 	return var_s0;
 }

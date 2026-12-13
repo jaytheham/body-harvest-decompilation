@@ -419,7 +419,7 @@ void QueueMessage(s16 arg0) {
 			}
 		} else {
 			if (arg0 == 0xD6) {
-				osSyncPrintf("broken index!\n");
+				
 				if (languageIndex == 1) {
 					arg0 = 0xF0;
 				}

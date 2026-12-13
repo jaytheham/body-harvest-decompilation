@@ -6146,7 +6146,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				D_800E65BC[objectType].width = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].width;
 				D_800E65BC[objectType].depth = D_8009CD7C_184E3C[currentLevel - 1][D_800E6630].height;
 
-				osSyncPrintf("Char in the house:%d, x = %d, z = %d\n", D_800E6630, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
+				
 				InitInteriorCharacter(currentLevel, D_800E6630);
 				break;
 
@@ -6186,7 +6186,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 					D_800E66A8[i].positionZ = (roomY * 8) + 0x60;
 				}
 
-				osSyncPrintf("Object in the house:%d, x = %d, z = %d\n", objectType, D_800E66A8[i].positionX, D_800E66A8[i].positionZ);
+				
 				break;
 			}
 
@@ -6411,7 +6411,7 @@ void UpdateInsideLightingMode(void)
 	{
 		if ((D_800E6628 & 8) == 0)
 		{
-			osSyncPrintf("RED FLASH Light Activated\n");
+			
 			D_800E6628 = 8;
 			D_800E6618 = 0x28;
 			D_800E661C = 0xF;
@@ -6786,7 +6786,7 @@ void SetUpCollMap(void)
 					case 18:
 					case 19:
 					default:
-						osSyncPrintf("ERROR: inSetUpCollMap(): Invalid MapEntry %d\n", a1);
+						
 												break;
 
 					case 12:
@@ -6823,7 +6823,7 @@ void func_8007279C_15A85C(void)
 				PlaySound2D(currentRoomConfig->unk36);
 			}
 			D_800E65E0 = 0.0f;
-			osSyncPrintf("Enter Finished\n", &D_800E65E0);
+			
 			return;
 		}
 		D_800E65DC += currentRoomConfig->unk20;
@@ -6835,7 +6835,7 @@ void func_8007279C_15A85C(void)
 		if (D_800E65E0 == currentRoomConfig->unk14)
 		{
 			interiorStateFlags = 0x100;
-			osSyncPrintf("Exit Finished\n", &D_800E65E0);
+			
 			D_80068080 = 7;
 			return;
 		}
@@ -7630,7 +7630,7 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 					break;
 
 				default:
-					osSyncPrintf("Invalid Door Animation Type\n");
+					
 					break;
 			}
 
@@ -9109,7 +9109,7 @@ void GiveObjectContents(u8 arg0, u8 arg1) {
 
 	if (interiorStateFlags & 0x20) {
 		if (D_800E662C == arg1) {
-			osSyncPrintf("Give Obj Contents\n");
+			
 			if (D_800E65BC[arg0].unk40 & 0x10000) {
 				interiorStateFlags &= ~0x20;
 				interiorStateFlags |= 0x200;
@@ -9121,7 +9121,7 @@ void GiveObjectContents(u8 arg0, u8 arg1) {
 			} else {
 				interiorStateFlags &= ~0x20;
 				if (D_800E65BC[arg0].unk40 & 0x02000000) {
-					osSyncPrintf("startBookIndex = %d\n", startBookIndex);
+					
 					PlayDialogue(((D_800E66A8[arg1].unk2C & 0xFC) >> 2) + startBookIndex - 2);
 					interiorStateFlags |= 0x400;
 				} else {
@@ -9335,7 +9335,7 @@ void func_80078D68_160E28(void) {
 				temp_t4 = D_800E65BC[temp_s6].unk40;
 				if ((((temp_t4 & 0x800000) != 0) && ((D_800E66A8[var_s3].visitFlags & 1) != 0)) ||
 					(((temp_t4 & 0x02000000) != 0) && ((((s32)(D_800E66A8[var_s3].unk2C & 0xFC)) >> 2) == 0))) {
-					osSyncPrintf("NO SEARCH\n");
+					
 					func_800137E0();
 					return;
 				}
@@ -9432,7 +9432,7 @@ void func_80079330_1613F0(void) {
 		} else {
 			activeDebugObject = 0;
 		}
-		osSyncPrintf("Active Debug Object:%d\n", activeDebugObject);
+		
 	}
 
 	func_8000345C_405C(0x10);
@@ -9441,7 +9441,7 @@ void func_80079330_1613F0(void) {
 		if (activeDebugObject < 0) {
 			activeDebugObject = D_800E668C - 1;
 		}
-		osSyncPrintf("Active Debug Object:%d\n", activeDebugObject);
+		
 	}
 
 	D_800E65F4 = 0;
@@ -9489,7 +9489,7 @@ void DebugStateChangeObjWalkToPos(void) {
 	Unk80070464Obj *temp_v0_2;
 
 	if (D_800E65F4 != 0) {
-		osSyncPrintf("Changed Debug State To CHANGE OBJ WALKTO POS\n");
+		
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
@@ -9500,7 +9500,7 @@ void DebugStateChangeObjWalkToPos(void) {
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->walkToXOffset += 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOffset, temp_v0_2->walkToZOffset);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9509,7 +9509,7 @@ void DebugStateChangeObjWalkToPos(void) {
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->walkToXOffset -= 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOffset, temp_v0_2->walkToZOffset);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9518,7 +9518,7 @@ void DebugStateChangeObjWalkToPos(void) {
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->walkToZOffset += 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOffset, temp_v0_2->walkToZOffset);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9527,7 +9527,7 @@ void DebugStateChangeObjWalkToPos(void) {
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->walkToZOffset -= 1;
 		temp_v0_2 = (Unk80070464Obj *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("WalkToXOff:%d WalkToZOff:%d\n", temp_v0_2->walkToXOffset, temp_v0_2->walkToZOffset);
+		
 	}
 }
 
@@ -9537,31 +9537,31 @@ void DebugStateChangeDoorWalkToPos(void) {
 	s32 temp_v0;
 
 	if (D_800E65F4 != 0) {
-		osSyncPrintf("Changed Debug State To CHANGE DOOR WALKTO POS\n");
+		
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	if (temp_v0 & BUTTON_D_LEFT) {
 		currentRoomConfig->walkToXPosition -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPosition, currentRoomConfig->walkToZPosition);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_RIGHT) {
 		currentRoomConfig->walkToXPosition += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPosition, currentRoomConfig->walkToZPosition);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_UP) {
 		currentRoomConfig->walkToZPosition -= 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPosition, currentRoomConfig->walkToZPosition);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
 	if (temp_v0 & BUTTON_D_DOWN) {
 		currentRoomConfig->walkToZPosition += 1;
-		osSyncPrintf("WalkToXPos:%d WalkToZPos:%d\n", currentRoomConfig->walkToXPosition, currentRoomConfig->walkToZPosition);
+		
 	}
 }
 
@@ -9574,7 +9574,7 @@ void DebugStateMainBoxColl(void) {
 	RoomObjectType *temp_v0_2;
 
 	if (D_800E65F4 != 0) {
-		osSyncPrintf("Changed Debug State To MAIN BOX COLL\n");
+		
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
@@ -9585,7 +9585,7 @@ void DebugStateMainBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->width -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", activeDebugObject, temp_v0_2->width, temp_v0_2->depth);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9594,7 +9594,7 @@ void DebugStateMainBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->width += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", activeDebugObject, temp_v0_2->width, temp_v0_2->depth);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9603,7 +9603,7 @@ void DebugStateMainBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->depth += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", activeDebugObject, temp_v0_2->width, temp_v0_2->depth);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9612,7 +9612,7 @@ void DebugStateMainBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->depth -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d Width:%d Depth:%d\n", activeDebugObject, temp_v0_2->width, temp_v0_2->depth);
+		
 	}
 }
 
@@ -9625,7 +9625,7 @@ void DebugStateSubBoxColl(void) {
 	RoomObjectType *temp_v0_2;
 
 	if (D_800E65F4 != 0) {
-		osSyncPrintf("Changed Debug State To SUB BOX COLL\n");
+		
 	}
 
 	temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
@@ -9636,7 +9636,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3A -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", activeDebugObject, temp_v0_2->unk3A, temp_v0_2->unk3B);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9645,7 +9645,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3A += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", activeDebugObject, temp_v0_2->unk3A, temp_v0_2->unk3B);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9654,7 +9654,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3B += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", activeDebugObject, temp_v0_2->unk3A, temp_v0_2->unk3B);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9663,7 +9663,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->unk3B -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubWidth:%d SubDepth:%d\n", activeDebugObject, temp_v0_2->unk3A, temp_v0_2->unk3B);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9672,7 +9672,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->doorOffsetX -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", activeDebugObject, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9681,7 +9681,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->doorOffsetX += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", activeDebugObject, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9690,7 +9690,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->doorOffsetZ += 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", activeDebugObject, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
+		
 		temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 	}
 
@@ -9699,7 +9699,7 @@ void DebugStateSubBoxColl(void) {
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
 		temp_v0_2->doorOffsetZ -= 1;
 		temp_v0_2 = (RoomObjectType *) ((u8 *) D_800E65BC + temp_v1);
-		osSyncPrintf("Obj:%d SubXOff:%d SubZOff:%d\n", activeDebugObject, temp_v0_2->doorOffsetX, temp_v0_2->doorOffsetZ);
+		
 	}
 }
 
@@ -9710,7 +9710,7 @@ void DebugStatePad(void) {
 	s32 temp_v0;
 
 	if (D_800E65F4 != 0) {
-		osSyncPrintf("Changed Debug State To PAD\n");
+		
 	}
 
 	temp_s1 = D_800E66A8[activeDebugObject].typeIndex;
@@ -9722,31 +9722,31 @@ void DebugStatePad(void) {
 		if (temp_v0 & 0x1000U) {
 			D_800E65BC[temp_s1].unk34 = D_800E65BC[temp_s1].width;
 			D_800E65BC[temp_s1].unk32 = 0;
-			osSyncPrintf("Obj:%d PAD RESET\n", activeDebugObject);
+			
 			temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v0 & 0x200U) {
 			D_800E65BC[temp_s1].unk34 -= 1;
-			osSyncPrintf("Obj:%d Offset:%d Width:%d\n", activeDebugObject, D_800E65BC[temp_s1].unk32, D_800E65BC[temp_s1].unk34);
+			
 			temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v0 & 0x100U) {
 			D_800E65BC[temp_s1].unk34 += 1;
-			osSyncPrintf("Obj:%d Offset:%d Width:%d\n", activeDebugObject, D_800E65BC[temp_s1].unk32, D_800E65BC[temp_s1].unk34);
+			
 			temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v0 & 0x800U) {
 			D_800E65BC[temp_s1].unk32 += 1;
-			osSyncPrintf("Obj:%d Offset:%d Width:%d\n", activeDebugObject, D_800E65BC[temp_s1].unk32, D_800E65BC[temp_s1].unk34);
+			
 			temp_v0 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v0 & 0x400U) {
 			D_800E65BC[temp_s1].unk32 -= 1;
-			osSyncPrintf("Obj:%d Offset:%d Width:%d\n", activeDebugObject, D_800E65BC[temp_s1].unk32, D_800E65BC[temp_s1].unk34);
+			
 		}
 	}
 }
@@ -9760,7 +9760,7 @@ void DebugStateGfxOffChange(void) {
 
 	var_s2 = 0;
 	if (D_800E65F4 != 0) {
-		osSyncPrintf("Changed Debug State To GFX Off Change\n");
+		
 	}
 
 	if (D_800E66A8[activeDebugObject].visitFlags & 1) {
@@ -9770,42 +9770,42 @@ void DebugStateGfxOffChange(void) {
 		if (temp_v1 & BUTTON_C_UP) {
 			var_s2 = 1;
 			D_800E65BC[temp_s0].yOffset += 1;
-			osSyncPrintf("Obj:%d ID:%d YOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].yOffset);
+			
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_C_DOWN) {
 			var_s2 = 1;
 			D_800E65BC[temp_s0].yOffset -= 1;
-			osSyncPrintf("Obj:%d ID:%d YOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].yOffset);
+			
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_LEFT) {
 			var_s2 = 1;
 			D_800E65BC[temp_s0].xOffset += 1;
-			osSyncPrintf("Obj:%d ID:%d XOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].xOffset);
+			
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_RIGHT) {
 			var_s2 = 1;
 			D_800E65BC[temp_s0].xOffset -= 1;
-			osSyncPrintf("Obj:%d ID:%d XOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].xOffset);
+			
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_UP) {
 			var_s2 = 1;
 			D_800E65BC[temp_s0].zOffset += 1;
-			osSyncPrintf("Obj:%d ID:%d ZOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].zOffset);
+			
 			temp_v1 = currentControllerStates[CONTROLLER_TWO].button;
 		}
 
 		if (temp_v1 & BUTTON_D_DOWN) {
 			var_s2 = 1;
 			D_800E65BC[temp_s0].zOffset -= 1;
-			osSyncPrintf("Obj:%d ID:%d ZOff:%d\n", activeDebugObject, temp_s0, D_800E65BC[temp_s0].zOffset);
+			
 		}
 
 		if ((var_s2 != 0) && (D_800E65BC[temp_s0].unk40 & 0x20000000)) {
@@ -9921,7 +9921,7 @@ s32 func_8007A414_1624D4(s32 arg0, s32 arg1, s32 arg2) {
 			break;
 
 		default:
-			osSyncPrintf("ERROR: Invalid Base Rot\n");
+			
 			break;
 
 	}
@@ -10061,9 +10061,9 @@ void func_8007A8AC_16296C(s32 arg0) {
 				eventId = (D_800E66A8[D_800E662C].unk2C & 0xFC) >> 2;
 				if (!(D_80047970[buildingInteriorToLoadId] & (1 << D_800E662C))) {
 					if ((func_8007A634_1626F4(eventId) == 0) && (func_8007A6DC_16279C(eventId) == 0)) {
-						osSyncPrintf("PowerUp:%d, ObjSearchIndex=%d \n", eventId, D_800E662C);
-						osSyncPrintf("AlienArtefacts=%d \n", alienArtefacts);
-						osSyncPrintf("EnteredRoom=%d \n", buildingInteriorToLoadId);
+						
+						
+						
 						func_8007A784_162844(eventId);
 						func_8007A818_1628D8(eventId);
 
@@ -10089,7 +10089,7 @@ void func_8007A8AC_16296C(s32 arg0) {
 							}
 						} else {
 							QueueDelayedPowerUp(eventId);
-							osSyncPrintf("\n\n\n GIVING DELAYED POWERUP TYPE=%d\n", eventId);
+							
 						}
 
 						func_8008DC44_175D04(eventId);
@@ -10140,7 +10140,7 @@ void func_8007AE40_162F00(void)
 	s32 y;
 	s32 six;
 
-	osSyncPrintf("Get Contents\n");
+	
 	if (interiorStateFlags & 0x400)
 	{
 		interiorStateFlags &= ~0x400;
@@ -10149,7 +10149,7 @@ void func_8007AE40_162F00(void)
 
 	if (IsCutsceneDue() != 0)
 	{
-		osSyncPrintf("Going Into Cutscene\n");
+		
 		interiorStateFlags |= 0x100;
 		D_800E65B8 = 1;
 	}
@@ -10278,7 +10278,7 @@ s32 func_8007B2F0_1633B0(s32 arg0) {
 			break;
 
 		default:
-			osSyncPrintf("Invalid Switch ID\n");
+			
 			break;
 	}
 

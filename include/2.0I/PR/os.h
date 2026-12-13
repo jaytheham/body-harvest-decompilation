@@ -986,7 +986,6 @@ extern u32 		osGetMemSize(void);
 /* Printf */
 
 extern int		sprintf(char *s, const char *fmt, ...);
-extern void		osSyncPrintf(const char *fmt, ...);
 extern void		osAsyncPrintf(const char *fmt, ...);
 extern int		osSyncGetChars(char *buf);
 extern int		osAsyncGetChars(char *buf);

@@ -317,7 +317,7 @@ void ParseMissionCommand(void) {
 
 	entry = &D_801497C8[D_80149B30].opcode;
 	if (++D_80149B30 >= 0xFE) {
-		osSyncPrintf("**** ERROR: MISSION COMMANDS OVERFLOW ****\n");
+		
 		D_80149B4A = 1;
 	}
 	entry[0] = ReadMissionByte();
@@ -339,7 +339,7 @@ void WriteMissionTerminator(void) {
 
 	temp_a1 = &D_801497C8[D_80149B30].opcode;
 	if (++D_80149B30 >= 0xFE) {
-		osSyncPrintf("**** ERROR: MISSION COMMANDS OVERFLOW ****\n", temp_a1);
+		
 		D_80149B4A = 1;
 	}
 	*temp_a1 = 0xA9;
@@ -369,7 +369,7 @@ void ParseRandomObject(void)
 		sum += randomValue;
 		if (selectedIndex >= 16)
 		{
-			osSyncPrintf("ERROR: SCRATCH SPACE OVERFLOW\n");
+			
 		}
 		D_80149B50[selectedIndex] = randomValue;
 		ReadMissionObject(&D_80149AC8[selectedIndex++].opcode);
@@ -383,7 +383,7 @@ void ParseRandomObject(void)
 	}
 	if (D_80149B38 >= 0x10)
 	{
-		osSyncPrintf("ERROR: RANDOM OBJECT OVERFLOW\n");
+		
 		D_80149B4A = 1;
 	}
 	D_8004D180[D_80149B38] = D_80149AC8[selectedIndex];
@@ -448,7 +448,7 @@ void ParseMissionInfo(void) {
 
 		ReadMissionByte();
 		if (D_80149B34 >= 0x3F) {
-			osSyncPrintf("**** ERROR: MISSION INFO OVERFLOW ****\n");
+			
 			D_80149B4A = 1;
 		}
 
@@ -478,7 +478,7 @@ void ParseGameConditions(void) {
 
 	for (;;) {
 		if (D_80149B2C >= 0xFE) {
-			osSyncPrintf("**** ERROR: GAME CONDITION OVERFLOW ****\n");
+			
 			D_80149B4A = 1;
 		}
 
@@ -495,7 +495,7 @@ void ParseGameConditions(void) {
 			if (((*D_801497C4)[8] == 0x89) || ((*D_801497C4)[8] == 0x8A)) {
 				(*D_801497C4)[6] = func_8007452C_834DC();
 				if (ReadMissionByte() != 0x8B) {
-					osSyncPrintf("**** ERROR: TILES_FROM EXPECTED ****\n");
+					
 				}
 
 				ReadMissionObject(&(*D_801497C4)[3]);
@@ -516,11 +516,11 @@ void ParseGameConditions(void) {
 					(*D_801497C4)[8] = 0xA7;
 					(*D_801497C4)[7] = func_8007452C_834DC();
 				} else {
-					osSyncPrintf("**** ERROR: TIMER COMPARATOR EXPECTED ****\n");
+					
 				}
 
 				if (ReadMissionByte() != 0x97) {
-					osSyncPrintf("**** ERROR: SECONDS EXPECTED ****\n");
+					
 				}
 			}
 		}
@@ -546,7 +546,7 @@ void ParseMissionConditions(void) {
 	while (1) {
 		count = D_80149B28;
 		if (count >= 0x7F) {
-			osSyncPrintf("**** ERROR: MISSION CONDITION OVERFLOW ****\n");
+			
 			D_80149B4A = 1;
 			count = D_80149B28;
 		}
@@ -705,7 +705,7 @@ void ParseDialogueConditions(void)
 				ParseGameConditions();
 				if ((currentMissionEntry->unk1 < 0x46) || (currentMissionEntry->unk1 >= 0x48))
 				{
-					osSyncPrintf("**** WARNING: UNKNOWN MESSAGE FORMAT IN MISSION %d\n", D_80149B48);
+					
 				}
 			}
 			else
@@ -784,7 +784,7 @@ void ParseMissionFile(void) {
 
 	if (PeekMissionByte() != 0xA8) {
 		if ((D_801494BC != 0x90) && (D_801494BC != 0xB0)) {
-			osSyncPrintf("**** ERROR: NOT A MISSION FILE ****\n");
+			
 			goto doneParsing;
 		}
 	}
@@ -841,7 +841,7 @@ void ParseMissionFile(void) {
 
 			D_80149B48 += 1;
 			if (D_80149B48 >= 0x19) {
-				osSyncPrintf("**** ERROR: TOO MANY MISSIONS ****\n");
+				
 				D_80149B4A = 1;
 			}
 		} while (PeekMissionByte() != 0x87);
@@ -853,17 +853,17 @@ void ParseMissionFile(void) {
 	ParseFollowUpWaves();
 
 	if (D_80149B4A != 0) {
-		osSyncPrintf("\n");
-		osSyncPrintf("  Number of Missions: %4d out of %d\n", D_80149B48, 0x18);
-		osSyncPrintf("  Mission Conditions: %4d out of %d\n", D_80149B28, 0x80);
-		osSyncPrintf(" Dialogue Conditions: %4d out of %d\n", D_80149B3C, 0x40);
-		osSyncPrintf("     Game Conditions: %4d out of %d\n", D_80149B2C, 0xFF);
-		osSyncPrintf("            Commands: %4d out of %d\n", D_80149B30, 0xFE);
-		osSyncPrintf("     Map information: %4d out of %d\n", D_80149B34, 0x40);
-		osSyncPrintf("      Random objects: %4d out of %d\n", D_80149B38, 0x10);
-		osSyncPrintf("     Command objects: %4d out of %d\n", D_80149B40, 0x10);
-		osSyncPrintf("          Characters: %4d out of %d\n", D_80149B44, 0x10);
-		osSyncPrintf("Size of mission data: %4d out of %d\n", (s32)(D_801494B8 - missionStart), 0x800);
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	}
 
 doneParsing:

@@ -63,11 +63,11 @@ void func_80139050_148000(void) {
 	for (var_s1 = weaponSlots, var_s0 = 0; var_s0 != 7; var_s0 += 1, var_s1 += 1){
 	
 		if (var_s0 == inventorySelect) {
-			osSyncPrintf("select ");
+			
 		}
-		osSyncPrintf("%d,", *var_s1);
+		
 	}
-	osSyncPrintf("\n");
+	
 }
 
 void func_801390F4_1480A4(s16 arg0) {
@@ -116,7 +116,7 @@ s32 AddInventoryItem(s32 arg0, s16 arg1)
 	{
 		if (weaponSlots[0] != 1)
 		{
-			osSyncPrintf("No space left in inventory for the new item.\n");
+			
 			return 0;
 		}
 		for (i = 1; i < 7; i++)
@@ -274,7 +274,7 @@ void GiveVehicleWeapon(void) {
 	} else {
 		temp_v0 = &vehicleTypes[temp_v1];
 		if (!(temp_v0->typeFlags & 0x04000000)) {
-			osSyncPrintf("Give vehicle its weapon %d\n", temp_v0->weapon1);
+			
 			func_80139460_148410();
 			if (D_80031424[11]) {
 				AddInventoryItem(0xB, -0x8000);
@@ -360,7 +360,7 @@ void InitAmmunition(void) {
 		D_80031424[6] = 0x29;
 		D_80031424[9] = 0x14;
 	}
-	osSyncPrintf("Initialise Ammunition\n");
+	
 }
 
 void func_80139B34_148AE4(void) {
@@ -798,7 +798,7 @@ s32 IsSelectedWeaponValid(void) {
 			return 1;
 		}
 	}
-	osSyncPrintf("Weapon %d not valid\n", D_801601D0);
+	
 	return 0;
 }
 
@@ -814,7 +814,7 @@ s32 EnsureSelectedWeaponValid(s32 arg0) {
 		return 1;
 	}
 
-	osSyncPrintf("Weapon %d not valid\n", D_801601D0);
+	
 	if (arg0 == 0) {
 		SelectPreviousWeapon();
 	} else {
@@ -861,7 +861,7 @@ void UpdateWeaponSelection(void) {
 
 		if (isButtonNewlyPressed(0, 0x400) != 0) {
 			if (D_801601DC == 3) {
-				osSyncPrintf("New weapon down\n");
+				
 				SelectNextWeapon();
 				EnsureSelectedWeaponValid(1);
 				D_801601E0 = 0x23;

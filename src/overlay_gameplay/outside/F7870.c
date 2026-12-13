@@ -56,7 +56,7 @@ Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 		}
 	} while (opcode != -0x48);
 	if (count >= 0x145) {
-		osSyncPrintf("ERROR: StripModelToBones array overflow, size %d, max %d\n", count, 0x145);
+		
 	}
 	return result;
 }
@@ -87,7 +87,7 @@ void GenerateVehicleShadow(void) {
 		D_80052B34->unkA = 0;
 		D_80052B34->facing = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
-		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
+		
 	} else {
 		D_801575A4 = D_802C4080;
 		if ((D_80052B34->typeIndex == 0) || (D_80052B34->typeIndex == 0x13)) {
@@ -140,7 +140,7 @@ void GenerateVehicleShadow(void) {
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
 	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
-		osSyncPrintf(".");
+		
 	}
 
 	if (D_80052B34->typeIndex != 0) {
@@ -154,7 +154,7 @@ void GenerateVehicleShadow(void) {
 	}
 
 	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
-		osSyncPrintf(".");
+		
 	}
 
 	remainingParts = vehicleType->unk54;
@@ -223,7 +223,7 @@ void GenerateVehicleShadow(void) {
 	D_80052B34->typeIndex = savedVehicleType;
 
 	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
-		osSyncPrintf(".OK\n");
+		
 	}
 }
 

@@ -354,11 +354,6 @@ char __voiceNeedsNoteKill (ALSeqPlayer *seqp, ALVoice *voice, ALMicroTime killTi
     }
 
 #if VOICENEEDSNOTEKILL_DEBUG 
-    if (thisNode)
-	osSyncPrintf("vox 0x%0x: end time %d  kill time %d\n\n", voice, itemTime, killTime);
-    else
-	osSyncPrintf("vox 0x%0x: not found\n\n", voice);
-
     alEvtqPrintAllocEvts (&seqp->evtq);
 #endif
 

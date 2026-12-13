@@ -295,11 +295,11 @@ void GetWalkerInfo(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
 	UnkF9230ShadowWalker *walker;
 
 	if (arg0 >= 9) {
-		osSyncPrintf("Error in walker index");
+		
 	}
 
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf("Attempt to get info on unallocated walker ID");
+		
 	}
 
 	if (arg0 < 8 && D_80157FF0[arg0] == -1) {
@@ -378,11 +378,11 @@ void ForceWalker(u8 arg0, s16 arg1, s16 arg2) {
 	s16 temp;
 
 	if ((s32)arg0 >= 9) {
-		osSyncPrintf("Error in walker index");
+		
 	}
 
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf("Attempt to force unallocated walker ID");
+		
 	}
 
 	walker = &D_80158000[arg0];
@@ -435,12 +435,12 @@ void MoveWalker(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
 	UnkF9230ShadowWalker *new_var;
 	if (((s32)arg0) >= 9)
 	{
-		osSyncPrintf("Error in walker index");
+		
 	}
 	new_var = &D_80158000[arg0];
 	if (D_80157FF0[arg0] != (-1))
 	{
-		osSyncPrintf("Attempt to move unallocated walker ID");
+		
 	}
 	{
 		s32 negArg1;
@@ -481,11 +481,11 @@ void func_800F3038_101FE8(u8 arg0)
 	u8 i;
 	if (arg0 >= 9)
 	{
-		osSyncPrintf("Error in walker index");
+		
 	}
 	if (D_80157FF0[arg0] != (-1))
 	{
-		osSyncPrintf("Attempt to move unallocated walker ID");
+		
 	}
 	walker = &D_80158000[arg0];
 	count = D_801601F0[walker->limbs[0].unk23].unkC;
@@ -527,11 +527,11 @@ void func_800F3190_102140(u8 arg0)
 	u8 i;
 	if (arg0 >= 9)
 	{
-		osSyncPrintf("Error in walker index");
+		
 	}
 	if (D_80157FF0[arg0] != (-1))
 	{
-		osSyncPrintf("Attempt to move unallocated walker ID");
+		
 	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 8;
@@ -570,11 +570,11 @@ void func_800F32EC_10229C(u8 arg0, u8 arg1)
 
 	if (arg0 >= 9)
 	{
-		osSyncPrintf("Error in walker index");
+		
 	}
 	if (D_80157FF0[arg0] != -1)
 	{
-		osSyncPrintf("Attempt to move unallocated walker ID");
+		
 	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 4;
@@ -611,10 +611,10 @@ void func_800F34AC_10245C(u8 arg0) {
 	UnkF9230ShadowWalker *walker;
 	
 	if (arg0 >= 9) {
-		osSyncPrintf("Error in walker index");
+		
 	}
 	if (D_80157FF0[arg0] != -1) {
-		osSyncPrintf("Attempt to move unallocated walker ID");
+		
 	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 0x10;
@@ -639,13 +639,13 @@ void func_800F3670_102620(void) {
 // Free walker
 // US func_800F375C_10270C (src: GUESS, high)
 void FreeWalker(s8 arg0) {
-	osSyncPrintf("FREE WALKER %d: %d walkers allocated\n", arg0, D_80157FF8);
+	
 	if (arg0 >= 8 || arg0 < -1) {
-		osSyncPrintf("Error in walker index", arg0);
+		
 		return;
 	}
 	if (D_80157FF0[arg0] != -1 && arg0 != -1) {
-		osSyncPrintf("Attempt to free unallocated walker ID %d\n", arg0);
+		
 		return;
 	}
 	if (arg0 == -1) {
@@ -719,7 +719,7 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 	alienZ = inst->positionZ;
 	alienY = inst->direction;
 	if (D_80157FF8 >= 8) {
-		osSyncPrintf("CANNOT ALLOCATE NEW WALKER!!!\n");
+		
 		return -1;
 	}
 
@@ -745,7 +745,7 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 	}
 	if (alienY) {}
 	if (inst) {}
-	activeCount = D_80157FF8; osSyncPrintf("ALLOCATE WALKER %d: %d walkers allocated\n", resultSlot.words[0], activeCount);
+	activeCount = D_80157FF8; 
 
 	walker = &D_80158000[slot];
 
@@ -1023,7 +1023,7 @@ void func_800F4DB0_103D60(void) {
 								FreeWalker(i);
 							}
 						}
-						osSyncPrintf("AARRGGH!! Alien buggered off leaving it's legs behind!\n");
+						
 						continue;
 					}
 				}

@@ -483,7 +483,7 @@ void CreateEffectInSlot(u8 arg0, u8 arg1, s32 arg2) {
 			} while (var_v0 < 0x1E);
 		}
 	} else {
-		osSyncPrintf("ERROR: tried to create a new effect at %d\n", arg0);
+		
 	}
 }
 
@@ -491,7 +491,7 @@ void CreateEffectInSlot(u8 arg0, u8 arg1, s32 arg2) {
 // EU func_800C13B4_D0E94
 void FreeEffect(u8 arg0) {
 	if (D_80154088[arg0].type == EFFECT_TYPE_FREE) {
-		osSyncPrintf("EFFECTS WARNING : Call to free up an effect which does not exist\n");
+		
 		return;
 	}
 	D_80154088[arg0].type = 0xFA;
@@ -517,7 +517,7 @@ void FreeAllEffectUnits(u8 arg0, s32 arg1)
 	}
 	if (entry->type == 0xFA)
 	{
-		osSyncPrintf("ERROR : freeing all effect units for unused effect\n");
+		
 		return;
 	}
 	while (entry->numUints > 0)
@@ -534,7 +534,7 @@ u8 AllocateDynamicEffect(u8 arg0) {
 	s32 temp;
 
 	if ((gameplayMode == GAMEPLAY_MODE_PAUSE_MENU) || (gameplayMode == GAMEPLAY_MODE_DIALOGUE)) {
-		osSyncPrintf("Do not allocate because in pause\n");
+		
 	}
 
 	if (arg0 >= 0xA) {
@@ -544,12 +544,12 @@ u8 AllocateDynamicEffect(u8 arg0) {
 	}
 
 	if (temp != 0) {
-		osSyncPrintf("ERROR: tried to allocate a permanent effect\n", arg0);
+		
 		return 0xFB;
 	}
 
 	if (D_80154304 >= 0x1E) {
-		osSyncPrintf("WARNING : Out of space to create a new dynamic effect of type %d.\n", arg0);
+		
 		temp_slot = 0xFB;
 	} else {
 		temp_slot = D_8015430C;
@@ -616,7 +616,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 		return;
 	}
 
-	osSyncPrintf("ERROR: tried to create a unit at %d (firstEmpty = %d, used=%d)\n", arg2, D_80154310, D_8015430E);
+	
 }
 
 // AI - Allocate effect slot
@@ -626,20 +626,20 @@ s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	s16 var_a2;
 
 	if (gameplayMode == GAMEPLAY_MODE_PAUSE_MENU || gameplayMode == GAMEPLAY_MODE_DIALOGUE) {
-		osSyncPrintf("Do not allocate because in pause\n");
+		
 	}
 	if (D_8015430E >= 0x190) {
 		if (arg1 != 0) {
-			osSyncPrintf("WARNING - New permanent effect unit (type %d) cannot be allocated - out of space.\n", D_801541F8[arg0].type);
+			
 			var_a2 = -3;
 		} else {
-			osSyncPrintf("WARNING - New dynamic effect unit (type %d) cannot be allocated - out of space.\n", D_80154088[arg0].type);
+			
 			var_a2 = -3;
 		}
 	} else {
 		var_a2 = D_80154310;
 		if (effectUnits[var_a2].unk0 & 1) {
-			osSyncPrintf("*** Tried to allocate a unit that is already being used!! ***\n");
+			
 		}
 		CreateEffectUnit(arg0, arg1, var_a2, 0);
 	}
@@ -706,9 +706,9 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 	EffectSlot* effect;
 	if ((arg0 < 0) || (arg0 >= 0x190)) {
 		if (arg2 != 0) {
-			osSyncPrintf("ERROR - call to free invalid unit: index %d from permanent effect %d\n", arg0, arg1);
+			
 		} else {
-			osSyncPrintf("ERROR - call to free invalid unit: index %d from effect %d\n", arg0, arg1);
+			
 		}
 		return;
 	}
@@ -716,9 +716,9 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 	unit = &effectUnits[arg0];
 	if ((unit->unk0 & 1) == 0) {
 		if (arg2 != 0) {
-			osSyncPrintf("UNIT POOL CRITICAL ERROR - Call to free unused unit %d from permanent effect %d\n", arg0, arg1);
+			
 		} else {
-			osSyncPrintf("UNIT POOL CRITICAL ERROR - Call to free unused unit %d from effect %d\n", arg0, arg1);
+			
 		}
 		return;
 	}
@@ -731,7 +731,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 
 	switch (effect->numUints) {
 		case 0:
-			osSyncPrintf("ERROR : Tried to kill unit from effect which has no units.\n");
+			
 			effect->unk6 = -6;
 			effect->unk8 = -6;
 			return;
@@ -751,7 +751,7 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 				((Unk80154318Link*) &effectUnits[effect->unk6])->unk6 = -4;
 				((Unk80154318Link*) &effectUnits[effect->unk6])->unk4 = -5;
 			} else {
-				osSyncPrintf("ERROR : Unit list inconsistency occurred with 2 units left.\n");
+				
 			}
 			break;
 
@@ -795,7 +795,7 @@ void FreeTripleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 		FreeEffectUnit(arg0, arg1, arg2);
 		return;
 	}
-	osSyncPrintf("EFFECTS WARNING : Call to free up invalid triple effect unit.\n");
+	
 }
 
 // US func_800C1E24_D0DD4 (src: GUESS, high)
@@ -813,7 +813,7 @@ void FreeDoubleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
 		FreeEffectUnit(sp1E, sp27, arg2);
 		return;
 	}
-	osSyncPrintf("EFFECTS WARNING : Call to free up invalid double effect unit.\n");
+	
 }
 
 // US (func_800C1ECC_D0E7C)
@@ -897,7 +897,7 @@ void UpdateSmokeTrailEffect(u8 arg0) {
 	unitId = D_80154088[arg0].unk6;
 
 	if ((arg0 == 0xFB) || (D_80154088[arg0].type == 0xFA)) {
-		osSyncPrintf("** WARNING: tried to update a smoke trail effect that doesn't exist! **\n");
+		
 		return;
 	}
 
@@ -945,7 +945,7 @@ void UpdateSmokeTrailEffect(u8 arg0) {
 // EU func_800C2584_D2064
 void KillSmokePuffUnit(s16 arg0, u8 arg1) {
 	if (arg1 >= 0x1E || D_80154088[arg1].type != 0) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill smoke puff unit which does not exist!\n");
+		
 		return;
 	}
 	if (arg0 == D_80154088[arg1].unkA) {
@@ -1101,7 +1101,7 @@ s32 CreatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) 
 		if (unitId == -3) {
 			FreeEffect(effectId);
 			effectId = 0xFB;
-			osSyncPrintf("DYNAMIC EFFECTS : Cancelled new photon effect - couldn't allocated any effect units\n");
+			
 		} else {
 			D_80154088[effectId].unkA = unitId;
 			D_80154088[effectId].unk1 |= 1;
@@ -1212,7 +1212,7 @@ void UpdatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 
 	if (arg3 >= 0x1E || D_80154088[arg3].type != 1 || D_80154088[arg3].type == 0xFA
 		|| !(effectUnits[D_80154088[arg3].unkA].unk0 & 1)) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to update photon effect which does not exist!\n", arg1, arg2);
+		
 		return;
 	}
 	sub = (EffectParticlePayload *)&effectUnits[D_80154088[arg3].unkA].unk8;
@@ -1227,7 +1227,7 @@ void UpdatePhotonEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 // EU func_800C32B8_D2D98
 void KillPhotonEffect(u8 arg0) {
 	if (arg0 >= 0x1E || D_80154088[arg0].type != 1) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill photon effect which does not exist!\n");
+		
 		return;
 	}
 	FreeAllEffectUnits(arg0, 0);
@@ -1475,7 +1475,7 @@ void MoveFireEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 			return;
 		}
 	}
-	osSyncPrintf("EFFECTS WARNING : Call to move a fire effect which doesn't exist\n");
+	
 }
 
 void func_800C3E2C_D2DDC(void) {
@@ -1860,7 +1860,7 @@ void CreateDirectionalSparksEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg
 
 	idx = AllocateEffectUnit(effect, 0);
 	if (idx == -3) {
-		osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
+		
 		FreeEffect(effect);
 		return;
 	}
@@ -1930,7 +1930,7 @@ void CreateRadialSparksEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u
 	allocation = AllocateEffectUnit(effect, 0);
 	unitId = allocation;
 	if (allocation == -3) {
-		osSyncPrintf("EFFECTS WARNING : Failed to create sparks system - cannot allocate any units\n");
+		
 		FreeEffect(effect);
 		return;
 	}
@@ -2503,7 +2503,7 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 	}
 
 	if (arg4 == -3) {
-		osSyncPrintf("EFFECTS WARNING : Trapped call to create chunk for explosion which does not exist.\n");
+		
 		return -3;
 	}
 
@@ -3368,7 +3368,7 @@ u8 CreateSpurtEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5, u8
 	if (effect != 0xFB) {
 		unitIdx = AllocateDoubleEffectUnit(effect, 0);
 		if (unitIdx == -3) {
-			osSyncPrintf("EFFECTS WARNING : Spurt effect not created - could not allocated any units\n");
+			
 			FreeEffect(effect);
 			return 0xFB;
 		}
@@ -3673,7 +3673,7 @@ void UpdateBubbleEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4, s32 arg
 			return;
 		}
 	}
-	osSyncPrintf("** WARNING: tried to update a bubble effect that doesn't exist! **\n");
+	
 }
 
 void func_800CB394_DA344(void) {
@@ -4193,7 +4193,7 @@ u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 		D_80154088[sp1F].unk1 |= 1;
 		temp_v0 = AllocateEffectUnit(sp1F, 0);
 		if (temp_v0 == -3) {
-			osSyncPrintf("EFFECTS WARNING: Failed to create a jet stream - could not allocate any units\n");
+			
 			FreeEffect(sp1F);
 			return 0xFB;
 		}
@@ -4225,7 +4225,7 @@ void UpdateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 			return;
 		}
 	}
-	osSyncPrintf("** WARNING: tried to update a jet stream effect that doesn't exist! **\n");
+	
 }
 
 // US func_800CD390_DC340 (src: GUESS, medium)
@@ -4491,7 +4491,7 @@ u8 CreateWaterJetEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 		temp_v0 = func_800C18D0_D0880(sp1F);
 		if (temp_v0 == (-3))
 		{
-			osSyncPrintf("EFFECTS WARNING: Failed to create a water jet - could not allocate any units\n", (unsigned long)sp1F);
+			
 			FreeEffect(sp1F);
 			return 0xFBU;
 		}
@@ -5510,7 +5510,7 @@ s32 CreateLightningEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 				entryIndex = func_800C18D0_D0880(effectIndex);
 				if (var_s1) {}
 				if (entryIndex == -3) {
-					osSyncPrintf("EFFECTS WARNING: Failed to create lightning - could not allocate enough units\n");
+					
 					FreeAllEffectUnits(effectIndex, 0);
 					FreeEffect(effectIndex);
 					return 0xFB;
@@ -6390,7 +6390,7 @@ void UpdateRingWeaponBullet(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 			return;
 		}
 	}
-	osSyncPrintf("** WARNING: tried to update a ring weapon bullet that doesn't exist! **\n");
+	
 }
 
 void func_800D4B44_E3AF4(void) {
@@ -6607,7 +6607,7 @@ void UpdateTripleSpinner(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 			return;
 		}
 	}
-	osSyncPrintf("** WARNING: tried to update a triple spinner that doesn't exist! **\n", arg1, arg2, arg3);
+	
 }
 
 void func_800D5684_E4634(void) {
@@ -6738,7 +6738,7 @@ void DrawTripleSpinnerEffects(void) {
 			} else if (yStep < 0) {
 				next = -0x8000;
 			} else {
-				osSyncPrintf("TRIPLESPINNER draw warning : trajection is zero.\n");
+				
 				return;
 			}
 		}
@@ -6988,7 +6988,7 @@ void CreateNukeEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	Unk80154318Entry *entry;
 
 	if (D_80153AB0 == 1) {
-		osSyncPrintf("Can't create a nuke - one already in progress\n");
+		
 		return;
 	}
 	temp_a0 = AllocateDynamicEffect(7);
@@ -7251,7 +7251,7 @@ s16 CreateSmallEnergyBallEffect(s16 arg0, s16 arg1, s16 arg2) {
 // EU func_800D76D8_E71B8
 void KillMiniPhotonEffect(s16 arg0) {
 	if (arg0 == -3) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill minin photon effect which does not exist!\n");
+		
 		return;
 	}
 	FreeEffectUnit(arg0, 0x11, 1);
@@ -7264,7 +7264,7 @@ void UpdateMiniPhotonEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 *temp_v0;
 
 	if ((arg3 == -3) || (temp_v1 = (u8 *)&effectUnits[arg3], temp_v0 = (s16 *)(temp_v1 + 8), ((*temp_v1 & 1) == 0))) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to update mini photon effect which does not exist!\n", arg1, arg2);
+		
 		return;
 	}
 	temp_v0[0] = arg0;
@@ -7426,7 +7426,7 @@ s16 CreateJetEngineExhaustEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 // EU func_800D7FE4_E7AC4
 void KillFireBallEffect(s16 arg0) {
 	if (arg0 == -3) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to kill fire ball effect which does not exist!\n");
+		
 		return;
 	}
 	FreeEffectUnit(arg0, 0x12, 1);
@@ -7439,7 +7439,7 @@ void UpdateFireBallEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 *temp_v1;
 
 	if ((arg3 == -3) || (entry = &effectUnits[arg3], temp_v0 = (s16 *)(s32)entry->coordinates, ((entry->unk0 & 1) == 0))) {
-		osSyncPrintf("DYNAMIC EFFECTS : Tried to update fire ball effect which does not exist!\n"); // DYNAMIC EFFECTS : Tried to update fire ball effect which does not exist!
+		 // DYNAMIC EFFECTS : Tried to update fire ball effect which does not exist!
 	} else {
 
 		temp_v1 = (s16 *)(s32)entry->previousPosition;
@@ -7939,7 +7939,7 @@ s32 CreateGroupEffect(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
 
-	osSyncPrintf("Create group effect\n");
+	
 	temp_v0 = AllocateDoubleEffectUnit(0x15, 1);
 	if (temp_v0 != -3) {
 		temp_v1 = &effectUnits[temp_v0];
@@ -8342,9 +8342,9 @@ void func_800DABBC_E9B6C(void) {
 		default:
 			temp = (type >= 10) ? 1 : 0;
 			if (temp != 0) {
-				osSyncPrintf("ERROR : Tried to update a dynamic effect with permanent type %d!\n", type);
+				
 			} else {
-				osSyncPrintf("ERROR : Tried to update a dynamic effect with invalid type!\n");
+				
 			}
 		}
 	}
@@ -8443,9 +8443,9 @@ void func_800DABBC_E9B6C(void) {
 		case 0xFA: continue;
 		default:
 			if ((i < 10) && ((temp = i) >= 0)) {
-				osSyncPrintf("ERROR : Tried to update a permanent effect with a normal type %d!\n", temp);
+				
 			} else {
-				osSyncPrintf("ERROR : Tried to update a permanent effect with invalid type!\n");
+				
 			}
 		}
 
@@ -8736,7 +8736,7 @@ void SortEffectsByDistance(void) {
 						break;
 					}
 					default:
-						osSyncPrintf("EFFECTS WARNING : Trying to sort unsortable effect\n");
+						
 						break;
 				}
 			}
@@ -9049,12 +9049,12 @@ void DrawZBufferedEffects(void) {
 		effect = D_80157540[i];
 
 		if (D_80156EDA >= 0x321) {
-			osSyncPrintf("AAARRRGH! EFFECTS HAVE REACHED MAX VERTICES - ABORT DRAWING THIS FRAME\n");
+			
 			continue;
 		}
 
 		if (D_80052ACB != 0) {
-			osSyncPrintf("AAARRRGH! CAN'T DRAW EFFECTS - ABOUT TO OVERFLOW\n");
+			
 			continue;
 		}
 
@@ -9106,20 +9106,20 @@ void DrawZBufferedEffects(void) {
 			invalid = 0;
 		}
 		if (invalid != 0) {
-			osSyncPrintf("ERROR : Call to draw an effect of permanent type %d.\n", type);
+			
 		} else {
-			osSyncPrintf("ERROR : Call to draw an effect of unknown type %d.\n", type);
+			
 		}
 	}
 
 	for (i = 0; i < 0x16; i++) {
 		if (D_80156EDA >= 0x321) {
-			osSyncPrintf("AAARRRGH! EFFECTS HAVE REACHED MAX VERTICES - ABORT DRAWING THIS FRAME\n");
+			
 			continue;
 		}
 
 		if (D_80052ACB != 0) {
-			osSyncPrintf("AAARRRGH! CAN'T DRAW EFFECTS - ABOUT TO OVERFLOW\n");
+			
 			continue;
 		}
 
@@ -9177,9 +9177,9 @@ void DrawZBufferedEffects(void) {
 		}
 
 		if ((type >= 0) && (type < 10)) {
-			osSyncPrintf("ERROR : Call to draw a permanent effect of normal type %d.\n", type);
+			
 		} else {
-			osSyncPrintf("ERROR : Call to draw a permanent effect of unknown type %d.\n", type);
+			
 		}
 	}
 
@@ -9422,7 +9422,7 @@ void DrawGenericFlatEffects(void) {
 					break;
 
 				default:
-					osSyncPrintf("Call to draw generic flat effect with unknown render type.\n");
+					
 					break;
 			}
 		}
@@ -9758,7 +9758,7 @@ void InitSpecialEffects(void) {
 	u8 tempA3;
 	u8 tempA0;
 
-	osSyncPrintf("Initialise special effects\n");
+	
 	D_80153AB0 = 0;
 	D_80153B87 = 0;
 	D_80156ED9 = 0;
@@ -10048,7 +10048,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xE, 0x18);
 	} else {
 		if (arg3 != 0x1F) {
-			osSyncPrintf("EFFECTS WARNING : Call to CreateExplosion with an unknown type %d.\n", arg3);
+			
 		}
 		return;
 	}
@@ -10988,7 +10988,7 @@ void AddShield(u8 arg0, u8 arg1) {
 	entry->unk2 = 0;
 
 	if (count >= 0x20) {
-		osSyncPrintf("Error: too many shields allocated\n");
+		
 		return;
 	}
 
@@ -11015,7 +11015,7 @@ void DeleteShieldEntry(u8 arg0, u8 arg1) {
 	s32 id[1];
 	s32 type;
 
-	osSyncPrintf("removing shield : %d\n", id[0] = arg1);
+	
 	count = D_80152C96;
 	type = arg0;
 
@@ -11037,7 +11037,6 @@ void DeleteShieldEntry(u8 arg0, u8 arg1) {
 				D_80152CA0[j + 1].unk2 = 0;
 				D_80152CA0[j + 1].unk0 = 0;
 				D_80152CA0[j + 1].unk1 = 0;
-				osSyncPrintf("shield remove\n"), count = D_80152C96;
 			}
 		}
 	}

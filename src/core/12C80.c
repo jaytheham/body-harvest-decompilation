@@ -1110,7 +1110,7 @@ void PlayHouseMusic(void)
 	{
 		index = D_80033C88_34888 % 4;
 		D_80033C88_34888++;
-		osSyncPrintf("house offset %d\n", index);
+		
 		index = D_80033C84_34884[index] + SEQ_HOUSE_01;
 		RequestMusic(index, MUSIC_CAT_HOUSE);
 	}
@@ -2320,11 +2320,11 @@ s8 GetFreeSeqPlayer(void)
 			StopSeqPlayer(selectedSlot);
 			return selectedSlot;
 		}
-		osSyncPrintf("Error:GetFreeSeqPlayer - Tell Ciaran\n");
+		
 	}
 	else
 	{
-		osSyncPrintf("Error: GetFreeSeqPlayer2 - Tell Ciaran\n");
+		
 	}
 }
 

@@ -421,7 +421,6 @@ osSpTaskYield = 0x80023F30; // type:func
 osSpTaskYielded = 0x80023A90; // type:func
 osStartThread = 0x8001AFE0; // type:func
 osStopThread = 0x8001F0B0; // type:func
-osSyncPrintf = 0x8001CC6C; // type:func
 osTvType = 0x80000300;
 osViBlack = 0x8001F4D0; // type:func
 osViClock = 0x80035618;

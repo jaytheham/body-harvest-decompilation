@@ -878,7 +878,7 @@ void EnqueueCallback(void *arg0) {
 	}
 
 	if (i == -1) {
-		osSyncPrintf("**** ERROR: ALWAYS FUNCTION LIST OVERFLOW ****\n");
+		
 		return;
 	}
 	callbackFunctions[i] = (s32)arg0;
@@ -960,13 +960,13 @@ void func_80007570_8170(void)
 // EU func_800076C8_82C8
 void IncrementObjective(void) {
 	currentObjective = currentObjective + 1;
-	osSyncPrintf("Increment objective %d\n", currentObjective);
+	
 	QueueMessage(1);
 }
 
 // US func_800076D4_82D4
 void SetObjective(s32 arg0) {
-	osSyncPrintf("Set objective %d\n", arg0);
+	
 	if (currentObjective < arg0) {
 		currentObjective = (u8) arg0;
 		QueueMessage(1);
@@ -1030,24 +1030,22 @@ void func_800078E4_84E4(s32 arg0, s32 *arg1) {
 void PrintGameConditionObject(u8 *arg0) {
 	switch (arg0[0]) {
 		case 0x98:
-			osSyncPrintf(" player");
+			
 			break;
 		case 0x9A:
-			osSyncPrintf(" vehicle %d", arg0[1]);
+			
 			break;
 		case 0x9B:
-			osSyncPrintf(" character %d", arg0[1]);
+			
 			break;
 		case 0x99:
-			osSyncPrintf(" building %d (%d,%d)", arg0[1], buildingInstances[arg0[1]].xCoord, buildingInstances[arg0[1]].zCoord);
+			
 			break;
 		case 0xAD:
-			osSyncPrintf(" location (%d,%d)", arg0[1], arg0[2]);
+			
 			break;
 		case 0xAF:
-			osSyncPrintf(" random object %d (", arg0[1]);
-			PrintGameConditionObject(&D_8004D180[arg0[1]].opcode);
-			osSyncPrintf(" )");
+			
 			break;
 		default:
 			break;
@@ -1059,74 +1057,74 @@ void PrintGameConditionObject(u8 *arg0) {
 void PrintGameCondition(u8 *arg0) {
 	switch (arg0[8]) {
 		case 0xB3:
-			osSyncPrintf(" it's always so");
+			
 			break;
 		case 0xB2:
-			osSyncPrintf(" it's never so");
+			
 			break;
 		case 0x89:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is less than %d tiles from", arg0[6]);
+			
 			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x8A:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is less than %d tiles from", arg0[6]);
+			
 			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x8C:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is damaged");
+			
 			break;
 		case 0x8D:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is not damaged");
+			
 			break;
 		case 0xB1:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is not burning");
+			
 			break;
 		case 0x8E:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is destroyed");
+			
 			break;
 		case 0x8F:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is not destroyed");
+			
 			break;
 		case 0x91:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is inside");
+			
 			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x92:
 			PrintGameConditionObject(arg0);
-			osSyncPrintf(" is not inside");
+			
 			PrintGameConditionObject(&arg0[3]);
 			break;
 		case 0x95:
-			osSyncPrintf(" mission %d has been completed", arg0[6]);
+			
 			break;
 		case 0x96:
-			osSyncPrintf(" mission %d has been failed", arg0[6]);
+			
 			break;
 		case 0xAA:
-			osSyncPrintf(" wave %d has mutated", arg0[6]);
+			
 			break;
 		case 0xAB:
-			osSyncPrintf(" wave %d has been destroyed", arg0[6]);
+			
 			break;
 		case 0xA6:
-			osSyncPrintf(" timer %d is less than %d seconds", arg0[6], arg0[7]);
+			
 			break;
 		case 0xA7:
-			osSyncPrintf(" timer %d is more than %d seconds", arg0[6], arg0[7]);
+			
 			break;
 		case 0xB9:
-			osSyncPrintf(" player has key %d", arg0[6]);
+			
 			break;
 		case 0xBA:
-			osSyncPrintf(" player doesn't have key %d", arg0[6]);
+			
 			break;
 		default:
 			break;
@@ -1291,7 +1289,7 @@ s32 IsCutsceneDue(void) {
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C(0xB) != 0) && (D_80052554 >= 0x401)) {
 		return 1;
 	}
-	osSyncPrintf("checkin for cutscenes\n");
+	
 	if ((currentLevel == LEVEL_AMERICA) && (func_8000726C_7E6C(0x31) != 0) && (func_8000726C_7E6C(0x26) == 0)) {
 		return 1;
 	}
@@ -1327,7 +1325,7 @@ u8 GetCharacterDialogueResponse(s16 arg0) {
 				}
 				item = D_8004D348[entry[2]];
 				count = entry[3];
-				osSyncPrintf("Playing dialog %d because", entry[4] + 1);
+				
 				if (count--) {
 					do {
 						u8 *cur2 = item;
@@ -1335,7 +1333,7 @@ u8 GetCharacterDialogueResponse(s16 arg0) {
 						PrintGameCondition(cur2);
 					} while (count--);
 				}
-				osSyncPrintf("\n");
+				
 				return entry[4];
 				loop_1_check:
 				if (count--) {
@@ -1346,7 +1344,7 @@ u8 GetCharacterDialogueResponse(s16 arg0) {
 next:
 		entry += 6;
 	}
-	osSyncPrintf("**** ERROR: Character %d has no valid responses ****\n", arg0);
+	
 	return 1;
 }
 
@@ -1373,7 +1371,7 @@ void guess_checkMissions(void) {
 						if (count == 0) {
 							switch (D_8004DC40) {
 							case -1:
-								osSyncPrintf("Daisy message %d will be played in %d seconds because", entry->dialogueIndex + 1, entry->delaySeconds);
+								
 								pending = 1;
 								count = entry->unk3;
 								item = &D_8004D348[entry->unk2];
@@ -1382,13 +1380,13 @@ void guess_checkMissions(void) {
 										PrintGameCondition(*item++);
 										switch (count) {
 										case 1:
-											osSyncPrintf(" and");
+											
 											break;
 										case 0:
-											osSyncPrintf(".\n");
+											
 											break;
 										default:
-											osSyncPrintf(",");
+											
 											break;
 										}
 									} while (count--);
@@ -1396,7 +1394,7 @@ void guess_checkMissions(void) {
 								D_8004DC40 = entry->delaySeconds * 0x1E;
 								continue;
 							case 0:
-								osSyncPrintf("Playing daisy message %d\n", entry->dialogueIndex + 1);
+								
 								PlayDialogue(entry->dialogueIndex);
 								D_8004D348[entry->unk2][8] = 0xB2;
 								D_8004DC40 = -1;
@@ -1413,7 +1411,7 @@ void guess_checkMissions(void) {
 			entry++;
 		}
 		if (D_8004DC40 != -1 && pending == 0) {
-			osSyncPrintf("Pending daisy message is no longer valid.\n");
+			
 			D_8004DC40 = -1;
 		}
 	}
@@ -1468,7 +1466,7 @@ s32 QueueDelayedPowerUp(s32 arg0) {
 	while (a1--) {
 		if (*v1 == -1) {
 			*v1 = arg0;
-			osSyncPrintf("Remember to give power up %d\n", arg0);
+			
 			break;
 		}
 		v1--;

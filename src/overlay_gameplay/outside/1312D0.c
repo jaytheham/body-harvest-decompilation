@@ -342,13 +342,13 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	}
 
 	if (entry->unk2E == 0xFB) {
-		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->bulletType);
+		
 		D_8015F9E4--;
 		return NULL;
 	}
 
 	if (entry->unk2C == -3) {
-		osSyncPrintf("Couldn't create a bullet of type %d\n", entry->bulletType);
+		
 		D_8015F9E4--;
 		return NULL;
 	}
@@ -467,7 +467,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			arg0->fuel = 0;
 			D_801591AC = 6;
 			D_801591B8 = 2;
-			osSyncPrintf("Aeroplane is crashing\n");
+			
 			return;
 		}
 		if ((arg0->typeIndex == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
@@ -502,7 +502,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
 	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
-		osSyncPrintf("Destroy scud END THE GAME\n");
+		
 		// Create nuke
 		CreateNukeEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 5);
 		// If player is in a vehicle
@@ -523,7 +523,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// If player is in the destroyed vehicle
 	if ((arg0 == D_80052B34) && (arg0->typeIndex != 0))
 	{
-		osSyncPrintf("Disembark force because destroyed vehicle is not human\n");
+		
 		// Eject player from vehicle
 		func_800FDEA8_10CE58(D_80052B2C, 1);
 		D_8015F9EC = 0xA;
@@ -1625,7 +1625,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 										D_80158FF0 = (s32)entity.alien;
 									}
 									CollisionHitRecord.unk8 = 8;
-									osSyncPrintf("hit weakpoint!\n");
+									
 								}
 							}
 						}
@@ -2193,7 +2193,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		if (data.weapon == &D_801465B8_155568) {
 			func_80001144_1D44((u8)((power * 3) / 4 < 0xC8 ? (power * 3) / 4 : 0xC8), 5, (u8)(0x64 - (power / 16 > 0x50 ? 0x50 : power / 16)));
-			osSyncPrintf("alpha chaingun\n");
+			
 		} else {
 			func_80001144_1D44((u8)(power * 3 < 0xC8 ? power * 3 : 0xC8), 5, (u8)(0x64 - (power / 4 > 0x50 ? 0x50 : power / 4)));
 		}
@@ -2924,7 +2924,7 @@ void func_8012B26C_13A21C(void)
           {
             if (D_8015FAD0[hitSlot].unk2C != 0xA)
             {
-              osSyncPrintf("shoot force here\n");
+              
               func_8012E204_13D1B4(hitSlot, (s32) entry);
             }
             if (D_8015FAD0[hitSlot].unk2C == 0xD)
@@ -3784,7 +3784,7 @@ void func_8012E258_13D208(void) {
 											side = 4;
 										}
 										if ((side > 0) && (entry->unk2C == 2)) {
-											osSyncPrintf(D_801453B0_154360);
+											
 											SetVehiclePositionY(vehicle, (f32)top);
 											vehicle->incrementY = 0.0f;
 											if (entry->unk20 != NULL) {

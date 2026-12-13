@@ -79,9 +79,9 @@ void func_800AE588_BD538(void) {
 		alienWaves[i].unk13 = -1;
 	}
 
-	osSyncPrintf("*********************\n");
-	osSyncPrintf("proc states:%d\n", beaconsDeployed);
-	osSyncPrintf("********************\n");
+	
+	
+	
 
 	if (currentLevel != LEVEL_COMET) {
 		func_8007562C_845DC();
@@ -195,7 +195,7 @@ void func_800AE6CC_BD67C(void)
 		case 8:
 			if (D_80052540 == triggers[i].unk8)
 			{
-				osSyncPrintf("trigger: entered building\n");
+				
 				shouldRun = 1;
 			}
 			break;
@@ -386,7 +386,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 	AlienInstance *leaderGroup;
 
 	leaderId = 0xFF;
-	osSyncPrintf("Wave type %d\n", waveType); // Wave type %d
+	 // Wave type %d
 	alienWaves[arg3].unk11 = 0;
 	for (i = 0; i < 0xC; i++) {
 		if (D_8003BCC0_3C8C0[waveType][i].alienTypeId == 0) {
@@ -493,21 +493,21 @@ void QueuePositionalWaveRegeneration(Unk80222A78 *arg0) {
 
 	sp1C = alienWaves[arg0->unk9].respawnsWhenDestroyed * 200;
 	if (sp1C != 0) {
-		osSyncPrintf("Create positional %d in %d seconds\n", arg0->unk9, sp1C / 20, arg0); // Create positional %d in %d seconds
+		 // Create positional %d in %d seconds
 		arg0->triggerType = 2;
 		arg0->unk4 = sp1C + D_8014F820;
 		arg0->unkC = func_800AF390_BE340;
 		AddTrigger(arg0);
 		return;
 	}
-	osSyncPrintf("Do not regenerate %d\n", arg0->unk9); // Do not regenerate %d
+	 // Do not regenerate %d
 }
 
 // US func_800AF4A4_BE454 (src: GUESS, high)
 // EU func_800AF4D4_BEFB4
 void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 	Unk80222A78 tmp;
-	osSyncPrintf("Wave regenerated %d in %d seconds\n", arg0, arg2); // Wave regenerated %d in %d seconds
+	 // Wave regenerated %d in %d seconds
 	tmp.triggerType = 9;
 	tmp.unk1 = 0;
 	tmp.unk2 = 0;
@@ -521,7 +521,7 @@ void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 // US func_800AF52C_BE4DC (src: GUESS, high)
 void SetWaveFailed(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
-		osSyncPrintf("Wave failed %d\n", arg0); // Wave failed %d
+		 // Wave failed %d
 		D_80048038[arg0] = 3;
 		if (D_8014CFF0[arg0 * 2] != 0x93) {
 			func_800AF764_BE714((s16)D_8014CFF0[arg0 * 2]);
@@ -532,7 +532,7 @@ void SetWaveFailed(s32 arg0) {
 // US func_800AF5B0_BE560 (src: GUESS, high)
 void SetWaveSuccessful(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
-		osSyncPrintf("Wave successful %d\n", arg0); // Wave successful %d
+		 // Wave successful %d
 		D_80048038[arg0] = 2;
 		if (D_8014CFF1[arg0 * 2] != 0x93) {
 			func_800AF764_BE714((s16)D_8014CFF1[arg0 * 2]);
@@ -548,7 +548,7 @@ void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 	AlienInstance *parent;
 	s32 waveIndex;
 
-	osSyncPrintf("\n\nWAVE %d KILLED\n\n", alienInstances[alienIdx].waveIndex);
+	
 	if (alienInstances[alienIdx].typeIndex == ALIEN_TYPE_HARVESTER) {
 		parent = alienInstances + alienInstances[alienIdx].parentIndex;
 		waveIndex = alienInstances[alienIdx].waveIndex;
@@ -857,7 +857,7 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 	*((s16 *)&parentAlien->unk24) = arg1;
 	*((s16 *)&parentAlien->unk26) = arg2;
 	D_80140AC4_14FA74 = &alienInstances[temp_v0];
-	osSyncPrintf("Add boss %d, %d\n", temp_v0, alienInstances[temp_v0].parentIndex);
+	
 	D_80140AB0_14FA60[0] = &alienInstances[temp_v0];
 
 	for (i = 1; i < 5; i++)
@@ -883,7 +883,7 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 			sp60.unk8 = followerId;
 			sp60.unkC = func_800B02FC_BF2AC;
 			AddTrigger(&sp60);
-			osSyncPrintf("Add boss component %d\n", followerId);
+			
 			((u8 *)parentAlien)[i - 1] = followerId;
 			D_80140AB0_14FA60[i] = &alienInstances[followerId];
 		}
@@ -961,7 +961,7 @@ void DeleteWaves(s32 arg0)
 			{
 			}
 			a0->triggerType = 0;
-			osSyncPrintf("deleting wave %d\n", v0);
+			
 		}
 	}
 }

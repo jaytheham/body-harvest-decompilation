@@ -118,7 +118,7 @@ void func_80070440_7F3F0(void)
 	s16 sp26;
 	func_8001599C_1659C();
 	new_var = D_8003E000_3EC00;
-	osSyncPrintf("WarpPointNumber = %d\n", warpPointNumber);
+	
 	if (beaconsDeployed == 0 || currentLevel == LEVEL_COMET)
 	{
 		currentShieldWallIndex = 0;
@@ -160,12 +160,12 @@ void func_80070440_7F3F0(void)
 	}
 	if (gameInfoFlags & 0x80)
 	{
-		osSyncPrintf("Easy mode activated\n");
+		
 		gameInfoFlags |= D_80052ACD_FLAG_EASY_MODE;
 	}
 	else
 	{
-		osSyncPrintf("Easy mode disactivated\n");
+		
 		gameInfoFlags &= ~D_80052ACD_FLAG_EASY_MODE;
 	}
 	if (gameInfoFlags & D_80052ACD_FLAG_EASY_MODE)
@@ -417,12 +417,12 @@ void DrawScene(void)
 	DrawTileBuffer(0);
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DrawTileBuffer OK\n");
+		
 	}
 	ClearDynamicLightBuffer();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("ClearDynamicLightBuffer OK\n");
+		
 	}
 
 	if (D_80052ACB == 0)
@@ -430,42 +430,42 @@ void DrawScene(void)
 		SetupForShadows();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("SetupForShadows OK\n");
+			
 		}
 
 		DrawComplexObjectShadows();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("DrawComplexObjectShadows OK\n");
+			
 		}
 
 		DisplayVehicleShadows();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("DisplayVehicleShadows OK\n");
+			
 		}
 
 		DrawLegsShadows();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("DrawLegsShadows OK\n");
+			
 		}
 
 		DrawNonZBufferedEffects();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("DrawNonZBufferedEffects OK\n");
+			
 		}
 
 		StopDrawingShadows();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("StopDrawingShadows OK\n");
+			
 		}
 	}
 	else
 	{
-		osSyncPrintf("SHADOWS NOT DRAWN - overflow\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -481,7 +481,7 @@ void DrawScene(void)
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DrawLegs OK\n");
+		
 	}
 
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
@@ -492,7 +492,7 @@ void DrawScene(void)
 	func_80124D60_133D10();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayBullets OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -505,7 +505,7 @@ void DrawScene(void)
 		DisplayTrees();
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("DisplayTrees OK\n");
+			
 		}
 	}
 
@@ -517,7 +517,7 @@ void DrawScene(void)
 	DisplayVehicles(0);
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayVehicles(0) OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -533,7 +533,7 @@ void DrawScene(void)
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayDeadVehicles OK\n");
+		
 	}
 
 	if (cullDisabled != 0)
@@ -543,7 +543,7 @@ void DrawScene(void)
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayVehicles(1) OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -577,7 +577,7 @@ void DrawScene(void)
 
 		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 		{
-			osSyncPrintf("DisplayBuildings OK\n");
+			
 		}
 	}
 
@@ -589,7 +589,7 @@ void DrawScene(void)
 	DrawComplexObjects();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DrawComplexObjects OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -600,7 +600,7 @@ void DrawScene(void)
 	DisplayForces();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayForces OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -625,7 +625,7 @@ void DrawScene(void)
 	DisplayBeacons();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayBeacons OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -636,11 +636,11 @@ void DrawScene(void)
 	DisplaySignposts();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplaySignposts OK\n");
+		
 	}
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DoEndGameStuff OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -676,7 +676,7 @@ void DrawScene(void)
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayVehicles\t(1) OK\n");
+		
 	}
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
@@ -691,7 +691,7 @@ void DrawScene(void)
 	DisplayFXUnderWater();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayFXUnderWater OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -702,7 +702,7 @@ void DrawScene(void)
 	DrawVtxBufferWater(0, 1);
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DrawVtxBufferWater OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -713,7 +713,7 @@ void DrawScene(void)
 	DisplayGates();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayGates OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -728,7 +728,7 @@ void DrawScene(void)
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DrawShieldWalls OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -742,12 +742,12 @@ void DrawScene(void)
 	}
 	else
 	{
-		osSyncPrintf("SFX NOT DRAWN - overflow\n");
+		
 	}
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayFXOnWater OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -760,7 +760,7 @@ void DrawScene(void)
 	DisplayLasers();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayLasers OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -771,7 +771,7 @@ void DrawScene(void)
 	DrawGhostTarget();
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DrawGhostTarget OK\n");
+		
 	}
 
 	if (D_80052ACB == 2)
@@ -790,7 +790,7 @@ void DrawScene(void)
 
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
-		osSyncPrintf("DisplayScanner OK\n");
+		
 	}
 }
 
@@ -913,7 +913,7 @@ void doOutsideGameplayLoop(void)
 		func_800BC2F8_CB2A8(D_80052B34->positionX, D_80052B34->positionZ);
 		if (currentControllerStates[0].button & BUTTON_D_LEFT)
 		{
-			osSyncPrintf("Position %d, %d, %d\n", D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ);
+			
 		}
 		if (D_801493E6 != 0)
 		{
@@ -1153,12 +1153,12 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)displayListCursor) - ((u32)D_8005BB20)) - 0x280)) >> 3;
 		if (gfxUsed >= 0x1C21)
 		{
-			osSyncPrintf("GfxList overflowed by %d\n", gfxUsed - 0x1C20);
+			
 			D_80052ACB = 2;
 		}
 		else if (gfxUsed >= 0x1AB9)
 		{
-			osSyncPrintf("GfxList about to overflow!\n");
+			
 			D_80052ACB = 1;
 		}
 		if (D_80149380 != 0)
@@ -1172,7 +1172,7 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)D_8005BB30) - ((u32)D_8005BB20)) + ((s32)0xFFFF1C80))) >> 3;
 		if (gfxUsed >= 0x231)
 		{
-			osSyncPrintf("LineList overflowed by %d\n", gfxUsed - 0x230);
+			
 		}
 		if (D_80149380 != 0)
 		{
@@ -1185,12 +1185,12 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)vertexCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFF0B00))) >> 4;
 		if (gfxUsed >= 0xED9)
 		{
-			osSyncPrintf("VtxList overflowed by %d\n", gfxUsed - 0xED8);
+			
 			D_80052ACB = 2;
 		}
 		else if (gfxUsed >= 0xE1B)
 		{
-			osSyncPrintf("VtxList about to overflow!\n");
+			
 			D_80052ACB = 1;
 		}
 		if (D_80149380 != 0)
@@ -1204,12 +1204,12 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)matrixCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFE1D80))) >> 6;
 		if (gfxUsed >= 0x123)
 		{
-			osSyncPrintf("MtxList overflowed by %d\n", gfxUsed - 0x122);
+			
 			D_80052ACB = 2;
 		}
 		else if (gfxUsed >= 0x115)
 		{
-			osSyncPrintf("MtxList about to overflow!\n");
+			
 			D_80052ACB = 1;
 		}
 		if (D_80149380 != 0)

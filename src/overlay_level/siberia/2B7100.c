@@ -673,7 +673,7 @@ void RunSiberiaMissionFunction(s32 arg0, s32 arg1) {
 		IncrementObjective();
 		break;
 	default:
-		osSyncPrintf("Unwritten Siberia Function %d\n", arg0);
+		
 		break;
 	}
 }
@@ -880,7 +880,7 @@ void func_802D5980_2B7DB0(void)
 	vehicleInstances[30].flags |= VEHICLE_FLAG_SHIELDED; // the locomov Black Adam steals
 	D_80157FA8 = 0;
 	D_801591C4 = 0;
-	osSyncPrintf("Add set snow thickness\n");
+	
 	EnqueueCallback(&func_802D5754_2B7B84);
 	if (currentShieldWallIndex == 0)
 	{
@@ -938,7 +938,7 @@ void MakeTrainVulnerable(void)
 	u8 new_var;
 	s32 i;
 	vehicleInstances[29].flags &= ~VEHICLE_FLAG_SHIELDED;
-	osSyncPrintf("Train vunerable\n");
+	
 	for (i = 0; i < D_8014D507; i++)
 	{
 		AlienInstance *alien;
@@ -1009,7 +1009,7 @@ void func_802D5F28_2B8358(void) {
 			}
 	}
 
-	osSyncPrintf("cut: %d,%d\n", siberiaCutsceneStep, D_8014D17C);
+	
 
 	switch (siberiaCutsceneStep) {
 	case 0:
@@ -1119,7 +1119,7 @@ void AddSnowbeast(void) {
 
 	temp = func_8007956C_8851C(0x13);
 	if (temp != 0xFF) {
-		osSyncPrintf("Add snowbeast\n");
+		
 		alienInstances[temp].positionX = buildingInstances[0xA0].xCoord + 0x320;
 		alienInstances[temp].direction = 0;
 		alienInstances[temp].positionZ = buildingInstances[0xA0].zCoord;
@@ -1161,7 +1161,7 @@ void func_802D64DC_2B890C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	}
 	if (arg2 == ((*(new_var2 = &arg1)) + 24))
 	{
-		osSyncPrintf("big bang\n");
+		
 		var_s0 = 0;
 		var_s1 = arg4;
 		if (arg5 > 0)
@@ -1178,7 +1178,7 @@ void func_802D64DC_2B890C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	}
 	if ((arg1 % arg3) == 0)
 	{
-		osSyncPrintf("little bang\n");
+		
 		var_s1 = (func_800038E0_44E0() % arg5) * 6;
 		func_802D63E8_2B8818(arg0, (s16 *)(arg4 + var_s1));
 	}
@@ -1297,7 +1297,7 @@ void func_802D6A70_2B8EA0(void) {
 			alienInstances[sp3F].targetX = buildingInstances[D_802E30F8].xCoord + sp38;
 			alienInstances[sp3F].targetZ = buildingInstances[D_802E30F8].zCoord + (s32)(temp_f6 * 415.0 + 130.0 * ((f64)(f32)sp26 / 32768.0));
 			func_80080510_8F4C0(sp3F);
-			osSyncPrintf("Add Person @ posn %d, %d, %d\n", alienInstances[sp3F].positionX, alienInstances[sp3F].positionY, alienInstances[sp3F].positionZ);
+			
 			if (buildingInstances[D_802E30F8].humansInside == 0) {
 				DequeueCallback(func_802D6A70_2B8EA0);
 				D_8014D17E++;
@@ -1451,7 +1451,7 @@ void func_802D7350_2B9780(void) {
 s32 func_802D7398_2B97C8(void) {
 
 	PlayCutsceneMusic(0xD);
-	osSyncPrintf("%d,%d\n", D_80157F8C, D_80157F8E);
+	
 
 	switch (D_80157F8C) {
 	case 0:
@@ -1511,7 +1511,7 @@ void LaunchBeaconAfterWarriorsKilled(void) {
 // EU func_802D75D8_2BA528
 void OnAllThreeWarriorsKilled(void) {
 	buildingInstances[150].stateAndRotation &= 0xF03F;
-	osSyncPrintf("Killed all three warriors\n");
+	
 	D_8014D17C = 0;
 	EnqueueCallback(LaunchBeaconAfterWarriorsKilled);
 }
