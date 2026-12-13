@@ -10,118 +10,457 @@
 
 /* weapon entries (written at runtime, so not const) */
 WeaponType weaponTable[] =	{
+		// Name: none (zero/sentinel entry)
+		// Vehicles using: none
+		// Aliens using: none
 		{ 0 },
+		// Name: Pistol
+		// Vehicles using: Scud launcher
+		// Aliens using: none
 		{  1200,    15,     0,    10, 0x02004200,    93,     0,     0,   0,   0,   7,   3,   0,   0 },
+		// Name: Shotgun
+		// Vehicles using: none
+		// Aliens using: none
 		{  1200,    35,     0,    15, 0x02004200,    95,     0,     0,   0,   0,  35,  10,   0,   0 },
+		// Name: Rifle
+		// Vehicles using: none
+		// Aliens using: none
 		{  3600,    90,     0,    20, 0x02004200,    94,     0,     0,   0,   0,  30,  10,   0,   0 },
+		// Name: Machine gun
+		// Vehicles using: Hugh's 500, Locomov, Miller J3P, Polokov 3850
+		// Aliens using: Daisy
 		{  1800,    14,     0,     5, 0x02004200,   130,     0,   180,   0,   0,   2,   0,   0,   0 },
+		// Name: 7.62mm GPMG
+		// Vehicles using: APC, Bulldog, Gunboat N-64, Panzerkampfwagen
+		// Aliens using: Black Adam
 		{  1800,    20,     0,     7, 0x00004400,   131,     0,   160,   0,   0,   3,   0,   0,   0 },
+		// Name: 12.7mm minigun
+		// Vehicles using: Adler DR1, Huey, Mk.3 Halo, Sapworth Camel, Sapworth Trainer, Undefined, Zero
+		// Aliens using: none
 		{  2400,    35,     0,    12, 0x00004400,   132,     0,   150,   0,   0,   3,   0,   0,   0 },
+		// Name: 25mm cannonette
+		// Vehicles using: Mk.I Crocodile
+		// Aliens using: none
 		{  3000,   520,     0,  1000, 0x00000400,    90,     0,     0,   0,   0,  25,  10,   0,   0 },
+		// Name: mega tank gun
+		// Vehicles using: Ack Ack, Lifeboat
+		// Aliens using: none
 		{  4200,   256,     0,  1000, 0x00000400,    90,     0,     0,   0,   0,   5,   0,   0,   0 },
+		// Name: flak cannon
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   200,     0,     1, 0x00000400,    90,     0,     0,   0,   0,  15,  10,   0,   0 },
+		// Name: 76.2mm cannon
+		// Vehicles using: Jagdpanther, RGM Paton, T-341 'Fist', Tiger
+		// Aliens using: none
 		{  3000,   300,     0,  1285, 0x00000400,    91,     0,     0,   0,   0,  35,  10,   0,   0 },
+		// Name: 155mm howitzer
+		// Vehicles using: none
+		// Aliens using: none
 		{  3600,  4000,   500,  4200, 0x00000400,    92,     0,     0,   0,   0,  45,  10,   0,   0 },
+		// Name: 240mm mortar
+		// Vehicles using: Trekker ATJ
+		// Aliens using: none
 		{  3600,   150,   250,     0, 0x01A90800,   100,     0,     0,   0,  50,  10,   0,   1,   0 },
+		// Name: wee laser
+		// Vehicles using: none
+		// Aliens using: Boss3, Mutant, Scout, Sniper, Warrior1, Warrior2
 		{  3600,    50,    25,    40, 0x00808400,   116,     0,   150,   0,   0,   5,   0,   0,   0 },
+		// Name: laser
+		// Vehicles using: none
+		// Aliens using: Raptor, Tomegatherion left arm
 		{  3600,   200,    75,   100, 0x00808400,   117,     0,   150,   0,   0,  10,   0,   0,   0 },
+		// Name: big laser
+		// Vehicles using: none
+		// Aliens using: Manticore, Mutant
 		{  3600,   200,   250,   250, 0x00808400,   118,     0,   150,   0,   0,  12,   0,   0,   0 },
+		// Name: huge laser
+		// Vehicles using: none
+		// Aliens using: Tomegatherion left arm, Tomegatherion visor
 		{  3600,   250,   300,   500, 0x00808400,   119,     0,   150,   0,   0,  14,   0,   0,   0 },
+		// Name: satellite beam
+		// Vehicles using: none
+		// Aliens using: none
 		{  3600, 30000,  1000,     1, 0x00000500,   107,     0,     0,   0,   0,  82,  15,   0,   0 },
+		// Name: 7.62mm GPMG
+		// Vehicles using: none
+		// Aliens using: none
 		{  1800,    60,     0,     7, 0x00205000,   131,     0,     0,   0, 175,   3,   0,   0,   0 },
+		// Name: 76.2mm shell
+		// Vehicles using: none
+		// Aliens using: none
 		{  4500,  3000,     0,  1285, 0x00201000,    -1,     0,     0,   0, 135,   3,   0,   4,   0 },
+		// Name: Grenades
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   250,   400,     1, 0x00280800,   106,     0,     0,   0,  50,  32,   0,   1,   0 },
+		// Name: wee slow rocket
+		// Vehicles using: none
+		// Aliens using: none
 		{  7500,   220,   250,   450, 0x01013038,    96,     1,     0,   0,  60,  23,   0,   4,   0 },
+		// Name: wee fast rocket
+		// Vehicles using: none
+		// Aliens using: none
 		{  7500,   300,   250,   740, 0x01013038,    98,     1,     0,   0, 150,  17,   0,   4,   0 },
+		// Name: big slow rocket
+		// Vehicles using: none
+		// Aliens using: none
 		{  7500,   220,   370,   550, 0x01013048,    97,     1,     0,   0,  60,  29,   0,   4,   0 },
+		// Name: big fast rocket
+		// Vehicles using: Gyrocopter, P38 Gryphon, Swordfish MTB, Zero
+		// Aliens using: none
 		{  7500,   400,   400,     0, 0x01013048,    99,     1,     0,   0, 200,  10,   0,   4,   0 },
+		// Name: wee bomb
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   250,   245,     1, 0x00200800,    -1,     0,     0,   0,   1,  14,   0,   5,   0 },
+		// Name: Big bomb
+		// Vehicles using: Adler DR1, B25 Eagle
+		// Aliens using: none
 		{  3600,  5000,   400,     1, 0x00200800,   140,     0,     0,   0,   1,  14,   0,   5,   0 },
+		// Name: wee projectile
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   255,   245,    10, 0x00200800,    -1,     0,     0,   0, 200,  13,   0,   5,   0 },
+		// Name: big projectile
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   355,   340,    10, 0x00200800,    -1,     0,     0,   0, 200,  15,   0,   5,   0 },
+		// Name: cluster bomb
+		// Vehicles using: Howitzer
+		// Aliens using: none
 		{  3600,   800,   500,   800, 0x01290800,    92,     0,     0,   0,  85,  60,  10,   1,   0 },
+		// Name: fire blob
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,     1,  2000,     1, 0x00240800,    -1,     0,     0,   0,   1,   1,   0,   1,   0 },
+		// Name: fire bomb
+		// Vehicles using: none
+		// Aliens using: none
 		{  2100,     1,     0,   530, 0x00290800,    -1,     0,     0,   0,  50,  28,   0,   1,   0 },
+		// Name: photon torp R
+		// Vehicles using: none
+		// Aliens using: BAD, Sentinel
 		{  7500,   480,   250,   600, 0x00303061,   120,     0,     0,   0,  50,  29,   0,   3,   0 },
+		// Name: photon torp G
+		// Vehicles using: none
+		// Aliens using: Processor, Warrior3
 		{  7500,   200,   100,   250, 0x00303062,   121,     0,     0,   0,  50,  29,   0,   1,   0 },
+		// Name: photon torp B
+		// Vehicles using: none
+		// Aliens using: Processor, Warrior3
 		{  7500,   360,   175,   400, 0x00303063,   122,     0,     0,   0,  50,  29,   0,   2,   0 },
+		// Name: photon torp W
+		// Vehicles using: none
+		// Aliens using: none
 		{  7500,   640,   350,  1000, 0x00303060,   123,     0,     0,   0,  50,  29,   0,   4,   0 },
+		// Name: wee torpedo
+		// Vehicles using: Proto-RNV
+		// Aliens using: none
 		{  3900,   150,   250,    95, 0x00023100,   104,   800,   100,   3,  60,  10,   5,   6,   0 },
+		// Name: big torpedo
+		// Vehicles using: none
+		// Aliens using: none
 		{  3900,   280,   370,   135, 0x00023100,   105,   300,   250,   8,  40,  33,  10,   6,   0 },
+		// Name: missile I
+		// Vehicles using: Skorpion RAV
+		// Aliens using: none
 		{  9000,   400,   200,   400, 0x40013048,    97,   500,   250,  10, 150,  16,   0,   3,   0 },
+		// Name: missile II
+		// Vehicles using: Rapier launcher
+		// Aliens using: none
 		{  9000,   400,   200,   400, 0x40013048,    97,   500,   250,  16, 150,  16,   0,   3,   0 },
+		// Name: missile III
+		// Vehicles using: Spectre VTOL
+		// Aliens using: none
 		{ 15000,   200,   200,   200, 0x40013048,    99,     1,   500,  16, 255,   5,   0,   2,   0 },
+		// Name: Rocket Launcher
+		// Vehicles using: none
+		// Aliens using: none
 		{  3900,   650,   560,   200, 0x01013048,    99,   400,   250,  19, 110,  15,   0,   2,   0 },
+		// Name: alien grenade
+		// Vehicles using: none
+		// Aliens using: Piranha
 		{  1500,   200,   150,     1, 0x01280800,   106,     0,     0,   0,  40,  30,   0,  12,   0 },
+		// Name: wee alien bomb
+		// Vehicles using: none
+		// Aliens using: Bomber
 		{  2400,   300,   150,     0, 0x00408500,    -1,     0,     0,   0,   0,  12,   0,   0,   0 },
+		// Name: big alien bomb
+		// Vehicles using: none
+		// Aliens using: none
 		{  2400,   600,   300,     0, 0x00408500,    -1,     0,     0,   0,   0,  12,   0,   0,   0 },
+		// Name: wee alien rocket
+		// Vehicles using: none
+		// Aliens using: none
 		{  3600,   700,   300,     1, 0x00200800,    -1,     0,     0,   0,   1,  31,   0,  13,   0 },
+		// Name: alien rocket
+		// Vehicles using: none
+		// Aliens using: none
 		{ 12000,   170,   150,   740, 0x01213000,    98,     1,     0,   0,  65,  17,   0,  14,   0 },
+		// Name: big alien rocket
+		// Vehicles using: none
+		// Aliens using: Gun enplacement, Processor, Scorpion2
 		{ 12000,   240,   200,   550, 0x01213038,    97,     1,     0,   0,  60,  29,   0,  13,   0 },
+		// Name: wee alien torpedo
+		// Vehicles using: none
+		// Aliens using: Crab Boss
 		{ 12000,   400,   300,   860, 0x01213048,    99,     1,     0,   0, 100,  19,   0,  15,   0 },
+		// Name: big alien torpedo
+		// Vehicles using: none
+		// Aliens using: Drone Cruiser
 		{  3900,    50,   200,   100, 0x00023148,   104,   200,   100,  20,  30,  33,  20,  16,   0 },
+		// Name: alien missile I
+		// Vehicles using: none
+		// Aliens using: none
 		{  3900,   100,   250,   200, 0x00023148,   104,   200,   100,  20,  30,  33,  20,  16,   0 },
+		// Name: alien missile II
+		// Vehicles using: none
+		// Aliens using: none
 		{  3900,   250,   300,   500, 0x00023100,   105,     1,     0,   0,  40,  33,  20,  14,   0 },
+		// Name: wee alien projectile
+		// Vehicles using: none
+		// Aliens using: none
 		{  6000,   800,   300,  1200, 0x01213000,    99,    50,   100,  20, 140,   5,   0,  17,   0 },
+		// Name: big alien projectile
+		// Vehicles using: none
+		// Aliens using: Rhinosaur, Scorpion3
 		{  6000,   400,   300,   860, 0x01213048,    99,     1,   100,  20, 100,  18,   0,  17,   0 },
+		// Name: 7.62mm GPMG
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   380,   150,    10, 0x00200848,    -1,     0,     0,   0,  20,  13,   0,  13,   0 },
+		// Name: artillery strike
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   600,   300,    10, 0x00200800,    -1,     0,     0,   0,  20,  15,   0,  13,   0 },
+		// Name: wee bite
+		// Vehicles using: none
+		// Aliens using: Hornet, Torabug, Warrior1
 		{  2400,    30,     0,     7, 0x00004400,   131,     0,     0,   0, 175,   3,   2,   0,   0 },
+		// Name: big bite
+		// Vehicles using: none
+		// Aliens using: none
 		{   300,     1,     1,  1630, 0x00001000,   100,     0,     0,   0,   1,  30,   0,   1,   0 },
+		// Name: wee stab
+		// Vehicles using: none
+		// Aliens using: Drone
 		{     1,    60,     0,     1, 0x00000000,    -1,     0,     0,   0,   0,  28,   0,   0,   0 },
+		// Name: big stab
+		// Vehicles using: none
+		// Aliens using: Spyder
 		{     1,   400,     0,     1, 0x00000000,    -1,     0,     0,   0,   0,  10,   0,   0,   0 },
+		// Name: thump
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,    80,     0,     1, 0x00000000,    -1,     0,     0,   0,   0,  10,   0,   0,   0 },
+		// Name: fire breath
+		// Vehicles using: none
+		// Aliens using: Scorpion1, Snowbeast
 		{     1,   125,     0,     1, 0x00000000,    -1,     0,     0,   0,   0,  10,   0,   0,   0 },
+		// Name: bee sting
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,  2000,     0,     1, 0x00000000,    -1,     0,     0,   0,   0,   1,   0,   0,   0 },
+		// Name: tow-point
+		// Vehicles using: none
+		// Aliens using: none
 		{  1200,   700,     0,     1, 0x00043000,    -1,     0,     0,   0,  50,  60,   0,   0,   0 },
+		// Name: big mental HCU
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,   400,     0,     1, 0x00000000,    -1,     0,     0,   0,  50,  60,   0,   0,   0 },
+		// Name: mental HCU
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,   120,     0,     1, 0x00000000,    -1,     0,     0,   0,  50,  60,   0,   0,   0 },
+		// Name: wee mental HCU
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,   600,     0,     1, 0x00000000,    -1,     0,     0,   0,  50,  60,   0,   0,   0 },
+		// Name: doodlebug explosion
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,   300,     0,     1, 0x00000000,    -1,     0,     0,   0,  50,  60,   0,   0,   0 },
+		// Name: sidekick pistol
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,   150,     0,     1, 0x00000000,    -1,     0,     0,   0,  50,  60,   0,   0,   0 },
+		// Name: Khephra Breath
+		// Vehicles using: none
+		// Aliens using: none
 		{   600,  1000,   300,     1, 0x00240800,    -1,     0,     0,   0,   1,  60,   0,   5,   0 },
+		// Name: Kraken Photon
+		// Vehicles using: none
+		// Aliens using: Human
 		{  1200,    15,     0,    10, 0x00004200,    93,     0,     0,   0,   0,   7,   3,   0,   0 },
+		// Name: bomb
+		// Vehicles using: none
+		// Aliens using: Brain blob, Doombomb, Drone King
 		{  4500,   120,   100,   450, 0x04000400,   111,     0,     0,   0,   0,  20,   0,   0,   0 },
+		// Name: dynamic gun type
+		// Vehicles using: none
+		// Aliens using: Brain Gun, Cerberus Sphere, ScorpionKing, Shield Generator
 		{  4500,   240,   200,   450, 0x04000400,   112,     0,     0,   0,   0,  20,   0,   0,   0 },
+		// Name: Chaingun
+		// Vehicles using: none
+		// Aliens using: none
 		{  4500,   500,   200,   450, 0x04000400,   112,     0,     0,   0,   0,  20,   0,   0,   0 },
+		// Name: Fragcannon
+		// Vehicles using: none
+		// Aliens using: Cerberus, Tomegatherion right arm
 		{  7500,   640,   470,   250, 0x00303160,   123,   300,   250,  20,  80,  29,   0,   3,   0 },
+		// Name: T.N.T.
+		// Vehicles using: none
+		// Aliens using: none
 		{     1,     0,     0,     1, 0x20000000,    -1,     0,     0,   0,   0,   1,   0,   0,   0 },
+		// Name: Lazer Missiles
+		// Vehicles using: none
+		// Aliens using: none
 		{  1500,     0,     0,     1, 0x00000400,    -1,     0,     0,   0,   0,   0,   0,   0,   0 },
+		// Name: Resonator
+		// Vehicles using: none
+		// Aliens using: none
 		{  1500,     0,     0,     1, 0x00000400,    -1,     0,     0,   0,   0,   0,   0,   0,   0 },
+		// Name: Plasma Bombs
+		// Vehicles using: none
+		// Aliens using: none
 		{   300,    20,     0,     0, 0x00000500,    -1,     0,     0,   0,   0,   2,   0,   0,   0 },
+		// Name: Sunshield
+		// Vehicles using: none
+		// Aliens using: none
 		{  2400,    20,     0,     1, 0x00008500,    -1,     0,     0,   0,   0,   2,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  1500,    50,   100,     1, 0x00000800,    -1,     0,     0,   0,  30,  50,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: LavaTick
 		{  1500,   100,   100,     1, 0x00000800,    -1,     0,     0,   0,  30,  50,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  1500,   150,   150,     1, 0x00000800,    -1,     0,     0,   0,  30,  50,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  1500,  2000,   500,     1, 0x00000800,    -1,     0,     0,   0,  30,  50,   0,   0,   0 },
+		// Name: 84
+		// Vehicles using: none
+		// Aliens using: Hornet, Scout, Sniper
 		{  3600,    80,     0,    10, 0x00203139,   117,     0,     0,   0,  35,   4,   0, 128,   0 },
+		// Name: 85
+		// Vehicles using: none
+		// Aliens using: CrabThug, Cruiser, Gun Flea, Mutant, Scout
 		{  3600,   100,     0,    30, 0x00203139,   117,     0,     0,   0,  45,   4,   0, 128,   0 },
+		// Name: 86
+		// Vehicles using: none
+		// Aliens using: Cerberus Left Head, Cerberus Right Head, Scout
 		{  3600,   120,     0,    60, 0x00203139,   117,     0,     0,   0,  55,   4,   0, 128,   0 },
+		// Name: 87
+		// Vehicles using: Alien Tank
+		// Aliens using: none
 		{  3600,   200,     0,   100, 0x00203139,   117,     0,     0,   0,  65,   4,   0, 128,   0 },
+		// Name: 88
+		// Vehicles using: none
+		// Aliens using: none
 		{  1800,    20,     0,     1, 0x00203139,   117,     0,     0,   0, 120,   6,   0, 128,   0 },
+		// Name: 89
+		// Vehicles using: none
+		// Aliens using: none
 		{ 15000,   400,     0,   200, 0x00203100,    -1,     0,     0,   0,  40,   4,   0,  19,   0 },
+		// Name: Lightning Gun
+		// Vehicles using: none
+		// Aliens using: none
 		{  3000,   800,   350,    20, 0x10008200,    -1,     0,   150,   0,   0,  10,   0,   0,   0 },
+		// Name: Starburst
+		// Vehicles using: none
+		// Aliens using: none
 		{ 12000,   800,   350,   150, 0x01003038,    96,   150,     0,   0,  60,   5,   0,   0,   0 },
+		// Name: Disruptor
+		// Vehicles using: none
+		// Aliens using: none
 		{ 12000,   800,   350,   150, 0x00003100,   110,   100,     0,   0,  60,  23,   0,   0,   0 },
+		// Name: 93
+		// Vehicles using: none
+		// Aliens using: Locust, Processor
 		{  9000,   140,   100,   150, 0x00103160,   121,     0,     0,   0,  50,  29,   0,   0,   0 },
+		// Name: Tri-Spinner
+		// Vehicles using: none
+		// Aliens using: none
 		{  9000,   800,   200,   500, 0x00003060,   110,   200,     0,   0,  50,  29,   0,   0,   0 },
+		// Name: Smart Bomb
+		// Vehicles using: none
+		// Aliens using: Leech, Shark
 		{  4500,   150,   100,    50, 0x00003138,   111,     0,     0,   0, 170,  10,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Boss3 left arm, Boss3 right arm
 		{  4500,   400,   300,   500, 0x00003048,    97,   100,     0,   0,  80,  20,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  4500,   100,     0,    50, 0x00003128,    -1,   100,     0,   0,  60,   5,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Cerberus Front Body, DoodleBug, Mutant, Warrior2
 		{  3600,    50,     0,    10, 0x00808500,   116,     0,   150,   0,   0,   5,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  4500,   600,   300,   500, 0x00003048,    97,   100,     0,   0,  80,  20,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  4500,   400,     0,  1000, 0x00203100,    -1,     0,     0,   0, 144,   0,   0,  22,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Burrower
 		{  4500,   200,     0,   300, 0x00203100,    -1,     0,     0,   0,  60,   4,   0,  23,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Tomegatherion right arm
 		{  4500,  1000,   300,  1500, 0x00003160,   112,     0,     0,   0, 170,   5,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Tomegatherion
 		{  1200,    50,     0,     0, 0x00000460,    -1,     0,     0,   0,   0,   2,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Beelzebub left arm, Beelzebub right arm
 		{  4500,   600,   350,  3000, 0x00003138,   112,     0,     0,   0, 200,  10,   0,   0,   0 },
+		// Name:
+		// Vehicles using: Alpha I
+		// Aliens using: none
 		{  1800,   300,     0,     7, 0x00004400,   131,     0,   160,   0,   0,   3,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  6000,   650,     0,  1000, 0x00203100,    91,     0,     0,   0, 144,  13,   0,   4,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{     1, 32000,  2000,     1, 0x20000000,    -1,     0,     0,   0,   0,  40,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  2400,     0,   768,     1, 0x00280800,   100,     0,     0,   0,  60,  30,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  6000,  2500,     0,     1, 0x40203160,    99,   800,   400,  20, 100,   5,   0,  21,   0 },
+		// Name:
+		// Vehicles using: UFO
+		// Aliens using: none
 		{     1,  5000,  1000,     1, 0x20000000,    -1,     0,     0,   0,   0,  10,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: none
 		{  9000,   300,   100,   500, 0x00003060,   110,   200,     0,   0,  50,  29,   0,   0,   0 },
+		// Name:
+		// Vehicles using: none
+		// Aliens using: Monopede
 		{  2400,    60,     0,     7, 0x00004400,   131,     0,     0,   0, 175,   3,   2,   0,   0 }
 	};
 
