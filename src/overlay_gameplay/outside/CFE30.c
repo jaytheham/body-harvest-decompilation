@@ -9184,9 +9184,9 @@ void DrawZBufferedEffects(void) {
 	}
 
 	if ((currentLevel == LEVEL_JAVA) && (func_8000726C_7E6C(0x1EULL) == 0)) {
-		func_800E2ED4_F1E84();
+		DrawRain();
 	} else if ((currentLevel == LEVEL_SIBERIA) && (D_80052ACA != GAME_PHASE_BOSS)) {
-		func_800E32C4_F2274();
+		DrawSnow();
 	}
 
 	func_800C6D80_D5D30();
@@ -9773,7 +9773,7 @@ void InitSpecialEffects(void) {
 	*(&D_80153B84 + 2) = tempA0;
 
 	func_800A1764_B0714();
-	func_800E2668_F1618();
+	InitPrecipitation();
 	ClearGenericFlatEffects();
 
 	for (i = 0; i < 0x1E; i++) {
@@ -10081,7 +10081,7 @@ void func_800E1C10_F0BC0(void) {
 }
 
 u32 D_pad14D3AA[3] = { 0 };
-u8 D_8013E408_14D3B8 = 0;
+u8 precipitationSpawnTimer = 0; // US D_8013E408_14D3B8
 EffectRgb D_8013E40C_14D3BC = { 0xFF, 0x80, 0x80 };
 
 void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
@@ -10209,131 +10209,146 @@ void func_800E24B8_F1468(u8 arg0) {
 	}
 }
 
-void func_800E2668_F1618(void) {
+// US func_800E2668_F1618
+void InitPrecipitation(void) {
 
 	if (currentLevel == LEVEL_JAVA) {
-		D_801541F0.r = 0x96;
-		D_801541F0.g = 0xDC;
-		D_801541F0.b = 0xF0;
-		D_80154082.r = 0x96;
-		D_80154082.g = 0xDC;
-		D_80154082.b = 0xF0;
+		precipitationColor.r = 0x96;
+		precipitationColor.g = 0xDC;
+		precipitationColor.b = 0xF0;
+		precipitationTargetColor.r = 0x96;
+		precipitationTargetColor.g = 0xDC;
+		precipitationTargetColor.b = 0xF0;
 	} else if (currentLevel == LEVEL_SIBERIA) {
-		D_801541F0.r = 0xF0;
-		D_801541F0.g = 0xF0;
-		D_801541F0.b = 0xF0;
-		D_80154082.r = 0xF0;
-		D_80154082.g = 0xF0;
-		D_80154082.b = 0xF0;
+		precipitationColor.r = 0xF0;
+		precipitationColor.g = 0xF0;
+		precipitationColor.b = 0xF0;
+		precipitationTargetColor.r = 0xF0;
+		precipitationTargetColor.g = 0xF0;
+		precipitationTargetColor.b = 0xF0;
 	}
-	D_80154300 = 0;
-	D_80154308 = 0x34;
+	precipitationParticleCount = 0;
+	precipitationTargetCount = 0x34;
 }
 
-void func_800E2720_F16D0(s32 arg0) {
-	D_80154308 = arg0 / 6;
-	if (D_80154308 >= 0xC9) {
-		D_80154308 = 0xC8;
+// US func_800E26FC_F16AC
+void SetPrecipitationTargetColor(
+	s8 red,
+	s8 green,
+	s8 blue
+) {
+	precipitationTargetColor.r = red;
+	precipitationTargetColor.g = green;
+	precipitationTargetColor.b = blue;
+}
+
+// US func_800E2720_F16D0
+void SetPrecipitationIntensity(s32 intensity) {
+	precipitationTargetCount = intensity / 6;
+	if (precipitationTargetCount >= 0xC9) {
+		precipitationTargetCount = 0xC8;
 	}
 }
 
-void func_800E2750_F1700(u8 arg0) {
-	D_80153BD0[arg0].unk0 = (s16)((func_800038E0_44E0() % displayWidth) * 0x10);
-	D_80153BD0[arg0].unk2 = 0;
+// US func_800E2750_F1700
+void ResetPrecipitationParticle(u8 particleIndex) {
+	precipitationParticles[particleIndex].x = (s16)((func_800038E0_44E0() % displayWidth) * 0x10);
+	precipitationParticles[particleIndex].y = 0;
 	if (currentLevel == LEVEL_JAVA) {
-		D_80153BD0[arg0].unk4 = (s16)((func_800038E0_44E0() % 125) + 75);
+		precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 125) + 75);
 	} else if (currentLevel == LEVEL_SIBERIA) {
-		D_80153BD0[arg0].unk4 = (s16)((func_800038E0_44E0() % 75) + 25);
+		precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 75) + 25);
 	}
 }
 
-void func_800E2830_F17E0(void) {
-	u8 i;
-	s16 value;
-	s32 velocity;
-	s16 didShrink;
+// US func_800E2830_F17E0
+void UpdatePrecipitation(void) {
+	u8 particleIndex;
+	s16 timerOrSway;
+	s32 fallSpeed;
+	s16 removedParticle;
 	s32 xOffset;
-	u8 *timer;
-	didShrink = 0;
-	timer = &D_8013E408_14D3B8;
-	value = *timer;
-	if (value == 5) {
-		if (D_80154300 < D_80154308) {
-			func_800E2750_F1700(D_80154300);
-			D_80154300++;
+	u8 *spawnTimer;
+	removedParticle = 0;
+	spawnTimer = &precipitationSpawnTimer;
+	timerOrSway = *spawnTimer;
+	if (timerOrSway == 5) {
+		if (precipitationParticleCount < precipitationTargetCount) {
+			ResetPrecipitationParticle(precipitationParticleCount);
+			precipitationParticleCount++;
 		}
-		*timer = 0;
+		*spawnTimer = 0;
 	} else {
-		*timer = value + 1;
+		*spawnTimer = timerOrSway + 1;
 	}
 
-	D_80154080 = (s8)(Atan2s(D_80153B90.z, D_80153B90.x) / 2048);
-	if ((D_80154080 >= 8) && (D_80154080 < 16)) {
-		D_80154080 = 15 - D_80154080;
-	} else if ((D_80154080 < -7) && (D_80154080 >= -15)) {
-		D_80154080 = -15 - D_80154080;
-	} else if ((D_80154080 == 16) || (D_80154080 == -16)) {
-		D_80154080 = 0;
+	precipitationSlant = (s8)(Atan2s(D_80153B90.z, D_80153B90.x) / 2048);
+	if ((precipitationSlant >= 8) && (precipitationSlant < 16)) {
+		precipitationSlant = 15 - precipitationSlant;
+	} else if ((precipitationSlant < -7) && (precipitationSlant >= -15)) {
+		precipitationSlant = -15 - precipitationSlant;
+	} else if ((precipitationSlant == 16) || (precipitationSlant == -16)) {
+		precipitationSlant = 0;
 	}
 
-	if ((D_80154082.r < D_801541F0.r) && (D_801541F0.r >= 3)) {
-		D_801541F0.r -= 3;
-	} else if ((D_801541F0.r < D_80154082.r) && (D_801541F0.r < 0xFD)) {
-		D_801541F0.r += 3;
+	if ((precipitationTargetColor.r < precipitationColor.r) && (precipitationColor.r >= 3)) {
+		precipitationColor.r -= 3;
+	} else if ((precipitationColor.r < precipitationTargetColor.r) && (precipitationColor.r < 0xFD)) {
+		precipitationColor.r += 3;
 	}
 
-	if ((D_80154082.g < D_801541F0.g) && (D_801541F0.g >= 3)) {
-		D_801541F0.g -= 3;
-	} else if ((D_801541F0.g < D_80154082.g) && (D_801541F0.g < 0xFD)) {
-		D_801541F0.g += 3;
+	if ((precipitationTargetColor.g < precipitationColor.g) && (precipitationColor.g >= 3)) {
+		precipitationColor.g -= 3;
+	} else if ((precipitationColor.g < precipitationTargetColor.g) && (precipitationColor.g < 0xFD)) {
+		precipitationColor.g += 3;
 	}
 
-	if ((D_80154082.b < D_801541F0.b) && (D_801541F0.b >= 3)) {
-		D_801541F0.b -= 3;
-	} else if ((D_801541F0.b < D_80154082.b) && (D_801541F0.b < 0xFD)) {
-		D_801541F0.b += 3;
+	if ((precipitationTargetColor.b < precipitationColor.b) && (precipitationColor.b >= 3)) {
+		precipitationColor.b -= 3;
+	} else if ((precipitationColor.b < precipitationTargetColor.b) && (precipitationColor.b < 0xFD)) {
+		precipitationColor.b += 3;
 	}
 
-	for (i = 0; i < D_80154300; i++) {
+	for (particleIndex = 0; particleIndex < precipitationParticleCount; particleIndex++) {
 
 		if (currentLevel == LEVEL_SIBERIA) {
-			value = sins((u16)(i + D_80052A8C) << 11);
-			velocity = (u16)D_80153BD0[i].unk4;
-			xOffset = (s16)((((f32)value / 32768.0) * (D_80154300 / 5 + 0x10)) + ((D_80154080 * velocity * 2) >> 4));
+			timerOrSway = sins((u16)(particleIndex + D_80052A8C) << 11);
+			fallSpeed = (u16)precipitationParticles[particleIndex].fallSpeed;
+			xOffset = (s16)((((f32)timerOrSway / 32768.0) * (precipitationParticleCount / 5 + 0x10)) + ((precipitationSlant * fallSpeed * 2) >> 4));
 		} else {
-			velocity = (u16)D_80153BD0[i].unk4;
-			xOffset = (s16)((s32)((u32)velocity * D_80154080 * 2) >> 4);
+			fallSpeed = (u16)precipitationParticles[particleIndex].fallSpeed;
+			xOffset = (s16)((s32)((u32)fallSpeed * precipitationSlant * 2) >> 4);
 		}
 
 		xOffset &= 0xFFFF;
-		D_80153BD0[i].unk0 += xOffset;
-		D_80153BD0[i].unk2 += velocity;
+		precipitationParticles[particleIndex].x += xOffset;
+		precipitationParticles[particleIndex].y += fallSpeed;
 
-		if (screenHeight * 0x10 < D_80153BD0[i].unk2) {
-			if ((D_80154308 < D_80154300) && (didShrink == 0)) {
-				didShrink = 1;
-				D_80154300--;
-				if (D_80154300 != i) {
-					D_80153BD0[i] = D_80153BD0[D_80154300];
-					i--;
+		if (screenHeight * 0x10 < precipitationParticles[particleIndex].y) {
+			if ((precipitationTargetCount < precipitationParticleCount) && (removedParticle == 0)) {
+				removedParticle = 1;
+				precipitationParticleCount--;
+				if (precipitationParticleCount != particleIndex) {
+					precipitationParticles[particleIndex] = precipitationParticles[precipitationParticleCount];
+					particleIndex--;
 				}
 			} else {
-				func_800E2750_F1700(i);
+				ResetPrecipitationParticle(particleIndex);
 			}
 		} else {
-			if ((displayWidth * 0x10) < D_80153BD0[i].unk0) {
-				D_80153BD0[i].unk0 = 0;
+			if ((displayWidth * 0x10) < precipitationParticles[particleIndex].x) {
+				precipitationParticles[particleIndex].x = 0;
 				if (currentLevel == LEVEL_JAVA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 100) + 0x4B);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 100) + 0x4B);
 				} else if (currentLevel == LEVEL_SIBERIA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 75) + 0x19);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 75) + 0x19);
 				}
-			} else if (D_80153BD0[i].unk0 < 0) {
-				D_80153BD0[i].unk0 = displayWidth * 0x10;
+			} else if (precipitationParticles[particleIndex].x < 0) {
+				precipitationParticles[particleIndex].x = displayWidth * 0x10;
 				if (currentLevel == LEVEL_JAVA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 100) + 0x4B);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 100) + 0x4B);
 				} else if (currentLevel == LEVEL_SIBERIA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 75) + 0x19);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 75) + 0x19);
 				}
 			}
 		}
@@ -10341,7 +10356,8 @@ void func_800E2830_F17E0(void) {
 	}
 }
 
-void func_800E2DB4_F1D64(void) {
+// US func_800E2DB4_F1D64
+void SetPrecipitationRenderState(void) {
 	gDPPipeSync(displayListCursor++);
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
@@ -10353,31 +10369,31 @@ void func_800E2DB4_F1D64(void) {
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
 }
 
-void func_800E2ED4_F1E84(void) {
-	Unk800311A0 *entry;
-	s32 scroll;
-	u8 i;
+// US func_800E2ED4_F1E84
+void DrawRain(void) {
+	s32 textureS;
+	u8 particleIndex;
 
 	if (D_801493CC == 0) {
-		func_800E2DB4_F1D64();
+		SetPrecipitationRenderState();
 
-		if (D_80154080 < 0) {
-			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E480[0 - D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
-			scroll = 0x200;
+		if (precipitationSlant < 0) {
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(rainStreakTextures[0 - precipitationSlant]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+			textureS = 0x200;
 		} else {
-			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E480[D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
-			scroll = 0;
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(rainStreakTextures[precipitationSlant]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+			textureS = 0;
 		}
 
 		gDPPipeSync(displayListCursor++);
 
-		for (i = 0; i < D_80154300; i++) {
+		for (particleIndex = 0; particleIndex < precipitationParticleCount; particleIndex++) {
 
-			gDPSetPrimColor(displayListCursor++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0x23);
+			gDPSetPrimColor(displayListCursor++, 0, 0, precipitationColor.r, precipitationColor.g, precipitationColor.b, 0x23);
 
 			gDPPipeSync(displayListCursor++);
 
-			gSPTextureRectangle(displayListCursor++, ((D_80153BD0[i].unk0 >> 4) * 4), ((D_80153BD0[i].unk2 >> 4) * 4), (((D_80153BD0[i].unk0 >> 4) + 0x10) << 2), (((D_80153BD0[i].unk2 >> 4) + 0x10) << 2), G_TX_RENDERTILE, scroll, 0, 0x0400, 0x0400);
+			gSPTextureRectangle(displayListCursor++, ((precipitationParticles[particleIndex].x >> 4) * 4), ((precipitationParticles[particleIndex].y >> 4) * 4), (((precipitationParticles[particleIndex].x >> 4) + 0x10) << 2), (((precipitationParticles[particleIndex].y >> 4) + 0x10) << 2), G_TX_RENDERTILE, textureS, 0, 0x0400, 0x0400);
 
 			gDPPipeSync(displayListCursor++);
 
@@ -10385,51 +10401,52 @@ void func_800E2ED4_F1E84(void) {
 	}
 }
 
-void func_800E32C4_F2274(void) {
-	Unk800311A0 *entry;
-	u16 tileSize;
-	s32 temp;
+// US func_800E32C4_F2274
+void DrawSnow(void) {
+	PrecipitationParticle *particles;
+	u16 fallSpeed;
+	s32 textureStep;
 	s32 widthShift;
 	s32 heightShift;
-	s32 scale;
-	s32 i;
+	s32 spriteSize;
+	s32 particleIndex;
 
 	if (D_801493CC == 0) {
-		func_800E2DB4_F1D64();
+		SetPrecipitationRenderState();
 
 		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100AD70), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
 		gDPPipeSync(displayListCursor++);
 
-		entry = D_80153BD0;
-		for (i = 0; i < D_80154300; i++) {
-			gDPSetPrimColor(displayListCursor++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0xDC);
+		particles = precipitationParticles;
+		for (particleIndex = 0; particleIndex < precipitationParticleCount; particleIndex++) {
+			gDPSetPrimColor(displayListCursor++, 0, 0, precipitationColor.r, precipitationColor.g, precipitationColor.b, 0xDC);
 			gDPPipeSync(displayListCursor++);
 
-			tileSize = entry[i].unk4;
+			fallSpeed = particles[particleIndex].fallSpeed;
 			widthShift = 4;
-			if (tileSize < 0x28) {
+			if (fallSpeed < 0x28) {
 				heightShift = 0xB;
-				scale = 2;
-			} else if (tileSize < 0x41) {
+				spriteSize = 2;
+			} else if (fallSpeed < 0x41) {
 				widthShift = 3;
 				heightShift = 0xB;
-				scale = 3;
-			} else if (tileSize < 0x50) {
+				spriteSize = 3;
+			} else if (fallSpeed < 0x50) {
 				widthShift = 2;
 				heightShift = 0xB;
-				scale = 4;
-			} else if (tileSize < 0x5F) {
+				spriteSize = 4;
+			} else if (fallSpeed < 0x5F) {
 				widthShift = 3;
 				heightShift = 0xA;
-				scale = 5;
+				spriteSize = 5;
 			} else {
 				widthShift = 1;
 				heightShift = 0xB;
-				scale = 8;
+				spriteSize = 8;
 			}
 
-			temp = widthShift << heightShift;
-			gSPTextureRectangle(displayListCursor++, (entry[i].unk0 >> 4) * 4, (entry[i].unk2 >> 4) * 4, ((entry[i].unk0 >> 4) + scale) * 4, ((entry[i].unk2 >> 4) + scale) * 4, G_TX_RENDERTILE, 0, 0, temp, temp);
+			textureStep = widthShift << heightShift;
+			gSPTextureRectangle(displayListCursor++, (particles[particleIndex].x >> 4) * 4, (particles[particleIndex].y >> 4) * 4, ((particles[particleIndex].x >> 4) + spriteSize) * 4, ((particles[particleIndex].y >> 4) + spriteSize) * 4, G_TX_RENDERTILE, 0, 0, textureStep, textureStep);
 			gDPPipeSync(displayListCursor++);
 
 		}
@@ -11436,11 +11453,11 @@ void func_800E72A0_F6250(void)
 {
 	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x1E) == 0)
 	{
-		func_800E2830_F17E0();
+		UpdatePrecipitation();
 	}
 	else if (currentLevel == LEVEL_SIBERIA)
 	{
-		func_800E2830_F17E0();
+		UpdatePrecipitation();
 	}
 	func_800E1C10_F0BC0();
 	if (D_80052ACB == 0)

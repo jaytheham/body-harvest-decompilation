@@ -451,6 +451,13 @@ typedef union {
 	u16 unsignedComponents[3];
 } Unk800311A0; /* size = 0x06 */
 
+/* Screen coordinates and fall speed in sixteenths of a pixel. */
+typedef struct {
+	s16 x;
+	s16 y;
+	s16 fallSpeed;
+} PrecipitationParticle; /* size = 0x06 */
+
 typedef struct {
 	/* 0x00 */ u8 unk0;
 	/* 0x01 */ u8 unk1;

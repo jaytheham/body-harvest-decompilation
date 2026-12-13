@@ -778,7 +778,7 @@ void func_802D5058_2B7488(void) {
 
 	if ((f64)blend != -1.0) {
 		Unk80031620 *levelColors;
-		lighting = (s32)((f64)(200 - D_80154300) * 0.3 + 920.0);
+		lighting = (s32)((f64)(200 - precipitationParticleCount) * 0.3 + 920.0);
 		D_800313F8_31FF8 = (s32)((f32)lighting + ((f32)(0x3B6 - lighting)) * blend);
 		levelColors = D_80031620_32220;
 		levelColors = &levelColors[currentLevel - 1];
@@ -819,24 +819,24 @@ void func_802D5754_2B7B84(void) {
 
 	snowThickness = (GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ) >> 8) - waterLevel;
 	snowThickness = (snowThickness >> 2) >= 11 ? (snowThickness >> 2) : 10;
-	func_800E2720_F16D0(snowThickness);
+	SetPrecipitationIntensity(snowThickness);
 	if (currentShieldWallIndex != 0) {
-		D_800313F8_31FF8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
+		D_800313F8_31FF8 = (s32)((f64)(200 - precipitationParticleCount) * 0.2 + 940.0);
 	}
 
     // when in stage 3, water is temporarily moved much higher than other stages
 	if (currentShieldWallIndex == 2) {
 		waterLevel = 0x400;
-		func_800E2720_F16D0(0x4B0);
+		SetPrecipitationIntensity(0x4B0);
 	} else {
 		waterLevel = 0xC0;
 	}
 
 	if (func_8000726C_7E6C(0x20ULL) != 0) {
-		func_800E2720_F16D0(0x4B0);
+		SetPrecipitationIntensity(0x4B0);
 	}
 	if (func_8000726C_7E6C(0x1AULL) != 0) {
-		func_800E2720_F16D0(8);
+		SetPrecipitationIntensity(8);
 	}
 	if (func_8000726C_7E6C(0x1BULL) != 0) {
 		func_800073B8_7FB8(0x1BULL);
@@ -847,7 +847,7 @@ void func_802D5754_2B7B84(void) {
     // this is set during the boss fight setup cutscene, removes this func from callback queue
 	if (D_80157FA8 == 1) {
 		DequeueCallback(func_802D5754_2B7B84);
-		func_800E2720_F16D0(0);
+		SetPrecipitationIntensity(0);
 	}
 
 	if (D_802E3094 == 1) {

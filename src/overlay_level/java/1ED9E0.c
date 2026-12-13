@@ -45,9 +45,9 @@ void (*javaMissionFuncTable[])(void) = {
 	func_80076820_857D0,
 	func_802D60DC_1EEDEC,
 	func_802D6840_1EF550,
-	func_802D6DBC_1EFACC,
-	func_802D7938_1F0648,
-	func_802D795C_1F066C,
+	StartJavaStormCutscene,
+	EnableJavaStorm,
+	DisableJavaStorm,
 	func_802D5F98_1EECA8,
 	func_802D5FBC_1EECCC,
 	CreateBlackAdam,
@@ -135,7 +135,7 @@ void func_802D4E6C_1EDB7C(void) {
 	SetVehiclePositionY(&vehicleInstances[8], 675.0f); // Gryphon plane on aircraft carrier spawns at height 675 - is later moved higher so it falls cleanly onto roof/not clipped into building
 	vehicleInstances[8].flags = (u16) (vehicleInstances[8].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	if (func_8000726C_7E6C((u64) 0x1E) != 0) {
-		func_800E2720_F16D0(0);
+		SetPrecipitationIntensity(0);
 		for (var_v1 = 0; var_v1 < 0x100; var_v1++) {
 			D_802D4AD0[var_v1] = skyBackDropCMAP[var_v1];
 		}
@@ -943,7 +943,8 @@ s32 func_802D687C_1EF58C(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
 	return (s32) (((arg3 - arg2) * arg0) + (arg1 * arg2)) / arg3;
 }
 
-int func_802D68F4_1EF604(void) {
+// US func_802D68F4_1EF604
+int UpdateJavaStormCutscene(void) {
 	s16 randomX;
 	s16 randomZ;
 	s16 weight;
@@ -959,7 +960,7 @@ int func_802D68F4_1EF604(void) {
 
 	switch (D_80157F8C) {
 	case 0:
-		func_800E2720_F16D0(500 - D_80157F8E * 10);
+		SetPrecipitationIntensity(500 - D_80157F8E * 10);
 		if (D_80157F8E++ >= 31) {
 			D_80157F8E = 0;
 			D_80157F8C += 1;
@@ -1030,10 +1031,11 @@ int func_802D68F4_1EF604(void) {
 	return 0;
 }
 
-void func_802D6DBC_1EFACC(void) {
+// US func_802D6DBC_1EFACC
+void StartJavaStormCutscene(void) {
 	D_802E0FB8 = 0;
 	PlayCutsceneMusic(5);
-	func_800EFEB4_FEE64(&func_802D68F4_1EF604, 0xB, 1);
+	func_800EFEB4_FEE64(&UpdateJavaStormCutscene, 0xB, 1);
 }
 
 // US func_802D6DF8_1EFB08 (src: GUESS, high)
@@ -1047,73 +1049,72 @@ void KillLavaPools(void) {
 	}
 }
 
-// AI - Lightning controller
-void func_802D6E70_1EFB80(void) {
-	s16 sp6E;
-	s16 sp6C;
-	s16 sp6A;
-	s16 sp68;
-	s16 sp66;
-	s16 sp64;
-	s16 sp62;
-	s16 temp_v0;
-	s16 var_v1;
-	s16 zoneZ;
-	s16 var_v1_2;
+// US func_802D6E70_1EFB80
+void UpdateJavaStorm(void) {
+	s16 boltStartX;
+	s16 boltStartY;
+	s16 boltStartZ;
+	s16 strikeX;
+	s16 strikeY;
+	s16 strikeZ;
+	s16 randomX;
+	s16 defaultFogDistance;
+	s16 targetFogDistance;
+	s16 zoneZ; /* Preserves the stack slot for poolIndexOrPlayerZ with IDO. */
+	s16 poolIndexOrPlayerZ;
 	s16 randomZ;
-	f64 temp_f0;
-	f32 sp4C;
+	f64 volumeJitterDouble;
+	f32 volumeJitter;
 
-	temp_v0 = D_80031634_32234[(currentLevel - 1) << 1];
+	defaultFogDistance = D_80031634_32234[(currentLevel - 1) << 1];
 	if ((currentShieldWallIndex == 2) && (beaconTable[currentLevel - 1][2].state == 0)) {
-		var_v1 = (s16) (s32) ((f32) temp_v0 - ((f32) (D_80052B34->positionY - waterLevel) / 15.0f));
+		targetFogDistance = (s16) (s32) ((f32) defaultFogDistance - ((f32) (D_80052B34->positionY - waterLevel) / 15.0f));
 	} else {
-		var_v1 = temp_v0;
+		targetFogDistance = defaultFogDistance;
 	}
-	if (D_800313F8_31FF8 < var_v1) {
+	if (D_800313F8_31FF8 < targetFogDistance) {
 		D_800313F8_31FF8 += 1;
-	} else if (var_v1 < D_800313F8_31FF8) {
+	} else if (targetFogDistance < D_800313F8_31FF8) {
 		D_800313F8_31FF8 -= 1;
 	}
 	if (D_802E04F8_1F9208[0].unk0 == -3) {
-		var_v1_2 = 0;
+		poolIndexOrPlayerZ = 0;
 		if (currentShieldWallIndex == 2) {
 			do {
-				if (D_802E04F8_1F9208[var_v1_2].unk0 == -3) {
-					D_802E04F8_1F9208[var_v1_2].unk0 = func_802D4DB0_1EDAC0(D_802E04F8_1F9208[var_v1_2].unk2, (s16) (GetTerrainHeightFixed(D_802E04F8_1F9208[var_v1_2].unk2, D_802E04F8_1F9208[var_v1_2].unk4) >> 8), D_802E04F8_1F9208[var_v1_2].unk4, D_802E04F8_1F9208[var_v1_2].unk6);
+				if (D_802E04F8_1F9208[poolIndexOrPlayerZ].unk0 == -3) {
+					D_802E04F8_1F9208[poolIndexOrPlayerZ].unk0 = func_802D4DB0_1EDAC0(D_802E04F8_1F9208[poolIndexOrPlayerZ].unk2, (s16) (GetTerrainHeightFixed(D_802E04F8_1F9208[poolIndexOrPlayerZ].unk2, D_802E04F8_1F9208[poolIndexOrPlayerZ].unk4) >> 8), D_802E04F8_1F9208[poolIndexOrPlayerZ].unk4, D_802E04F8_1F9208[poolIndexOrPlayerZ].unk6);
 				}
-				var_v1_2 += 1;
-			} while (var_v1_2 < 0xE);
+				poolIndexOrPlayerZ += 1;
+			} while (poolIndexOrPlayerZ < 0xE);
 		}
 	}
-	func_800E2720_F16D0(0x1F4);
-	sp4C = (f32) (func_800038E0_44E0() % 100) / 2000.0f;
+	SetPrecipitationIntensity(0x1F4);
+	volumeJitter = (f32) (func_800038E0_44E0() % 100) / 2000.0f;
 	if (currentShieldWallIndex != 3) {
-		func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0xFA0), D_80052B34->positionZ, (f32) (0.325 + (f64) sp4C));
+		func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0xFA0), D_80052B34->positionZ, (f32) (0.325 + (f64) volumeJitter));
 		if ((((u32) D_80052A8C % 400U) == 0) && (((u32) D_80052A8C == 400U) || (((u32) D_80052A8C >= 0x191U) && ((func_800038E0_44E0() % 10) == 0)))) {
 			func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 		}
 	}
 	if (currentShieldWallIndex == 3) {
-		var_v1_2 = D_80052B34->positionZ;
-		if (var_v1_2 >= 0x3C01) {
-			
+		poolIndexOrPlayerZ = D_80052B34->positionZ;
+		if (poolIndexOrPlayerZ >= 0x3C01) {
 			func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0x5DC), D_80052B34->positionZ, 0.4f);
 			if ((((u32) D_80052A8C % 10U) == 0) && !(func_800038E0_44E0() % 4) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
-				sp62 = 0x400 - (func_800038E0_44E0_U16() >> 5);
+				randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 				randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
-				sp6E = D_80052B34->positionX + sp62;
-				sp6C = D_80052B34->positionY + 0x5DC;
-				sp6A = D_80052B34->positionZ + randomZ;
-				sp68 = D_80052B34->positionX;
-				sp66 = D_80052B34->positionY;
-				sp64 = D_80052B34->positionZ;
-				CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 6);
-				CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x18, 2, 0xD2, 0xD2, 0xFA);
-				CreateLightningWithImpactBubbleEffect(sp68, sp66, sp64, 0xC8, 0xC8, 0xC8, 0xFF);
-				func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
+				boltStartX = D_80052B34->positionX + randomX;
+				boltStartY = D_80052B34->positionY + 0x5DC;
+				boltStartZ = D_80052B34->positionZ + randomZ;
+				strikeX = D_80052B34->positionX;
+				strikeY = D_80052B34->positionY;
+				strikeZ = D_80052B34->positionZ;
+				CreateLightningEffect(boltStartX, boltStartY, boltStartZ, strikeX, strikeY, strikeZ, 6);
+				CreateDirectionalSparksEffect(strikeX, strikeY, strikeZ, 0, 0x7F, 0, 0x64, 0xFF, 0x18, 2, 0xD2, 0xD2, 0xFA);
+				CreateLightningWithImpactBubbleEffect(strikeX, strikeY, strikeZ, 0xC8, 0xC8, 0xC8, 0xFF);
+				func_800DEA08_ED9B8(strikeX, strikeY, strikeZ, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 				func_800E35E0_F2590(0xFF);
-				func_80135D44_144CF4(sp68, sp66, sp64, 3.0f);
+				func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
 				if (D_80052B34->typeIndex != 0) {
 					func_80123E90_132E40(D_80052B34, 0xC8);
 					return;
@@ -1121,43 +1122,43 @@ void func_802D6E70_1EFB80(void) {
 				func_80123E90_132E40(D_80052B34, 0x4B);
 			}
 		} else {
-			temp_f0 = (f64) sp4C;
-			if (var_v1_2 >= 0x2301) {
-				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - var_v1_2) / 12800.0f)) + 1500.0f)), var_v1_2, (f32) (((f64) (1.0f - ((f32) (0x3C00 - var_v1_2) / 12800.0f)) * 0.075) + 0.325 + temp_f0));
+			volumeJitterDouble = (f64) volumeJitter;
+			if (poolIndexOrPlayerZ >= 0x2301) {
+				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
 				if ((((u32) D_80052A8C % 10U) == 0) && !(func_800038E0_44E0() % 8) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
-					sp62 = 0x400 - (func_800038E0_44E0_U16() >> 5);
+					randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
-					sp6E = D_80052B34->positionX + sp62;
-					sp6C = D_80052B34->positionY + 0x5DC;
-					sp6A = D_80052B34->positionZ + randomZ;
-					sp68 = D_80052B34->positionX + (sp62 / 2);
-					sp64 = D_80052B34->positionZ + (randomZ / 2);
+					boltStartX = D_80052B34->positionX + randomX;
+					boltStartY = D_80052B34->positionY + 0x5DC;
+					boltStartZ = D_80052B34->positionZ + randomZ;
+					strikeX = D_80052B34->positionX + (randomX / 2);
+					strikeZ = D_80052B34->positionZ + (randomZ / 2);
 
-					sp66 = GetTerrainHeightFixed_4Args(sp68, sp64, sp6A, D_80052B34->positionX) >> 8;
-					CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 5);
-					func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
-					CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
-					func_80135D44_144CF4(sp68, sp66, sp64, 3.0f);
+					strikeY = GetTerrainHeightFixed_4Args(strikeX, strikeZ, boltStartZ, D_80052B34->positionX) >> 8;
+					CreateLightningEffect(boltStartX, boltStartY, boltStartZ, strikeX, strikeY, strikeZ, 5);
+					func_800DEA08_ED9B8(strikeX, strikeY, strikeZ, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
+					CreateDirectionalSparksEffect(strikeX, strikeY, strikeZ, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
+					func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
 				}
-			} else if (var_v1_2 >= 0xA01) {
-				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - var_v1_2) / 12800.0f)) + 1500.0f)), var_v1_2, (f32) (((f64) (1.0f - ((f32) (0x3C00 - var_v1_2) / 12800.0f)) * 0.075) + 0.325 + temp_f0));
+			} else if (poolIndexOrPlayerZ >= 0xA01) {
+				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
 				if ((((u32) D_80052A8C % 10U) == 0) && ((func_800038E0_44E0() % 12) == 0) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
-					sp62 = 0x400 - (func_800038E0_44E0_U16() >> 5);
+					randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
-					sp6E = D_80052B34->positionX + sp62;
-					sp6C = D_80052B34->positionY + 0x5DC;
-					sp6A = D_80052B34->positionZ + randomZ;
-					sp68 = D_80052B34->positionX + (sp62 * 2);
-					sp64 = D_80052B34->positionZ + (randomZ * 2);
+					boltStartX = D_80052B34->positionX + randomX;
+					boltStartY = D_80052B34->positionY + 0x5DC;
+					boltStartZ = D_80052B34->positionZ + randomZ;
+					strikeX = D_80052B34->positionX + (randomX * 2);
+					strikeZ = D_80052B34->positionZ + (randomZ * 2);
 
-					sp66 = GetTerrainHeightFixed(sp68, sp64) >> 8;
-					CreateLightningEffect(sp6E, sp6C, sp6A, sp68, sp66, sp64, 4);
-					CreateDirectionalSparksEffect(sp68, sp66, sp64, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
-					func_800DEA08_ED9B8(sp68, sp66, sp64, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
-					func_80135D44_144CF4(sp68, sp66, sp64, 3.0f);
+					strikeY = GetTerrainHeightFixed(strikeX, strikeZ) >> 8;
+					CreateLightningEffect(boltStartX, boltStartY, boltStartZ, strikeX, strikeY, strikeZ, 4);
+					CreateDirectionalSparksEffect(strikeX, strikeY, strikeZ, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
+					func_800DEA08_ED9B8(strikeX, strikeY, strikeZ, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
+					func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
 				}
 			} else {
-				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0xFA0), var_v1_2, (f32) (temp_f0 + 0.325));
+				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0xFA0), poolIndexOrPlayerZ, (f32) (volumeJitterDouble + 0.325));
 				if ((((u32) D_80052A8C % 100U) == 0) && ((func_800038E0_44E0() % 10) == 0)) {
 					
 					func_800C0D1C_CFCCC(-0x50, 0x50, 0);
@@ -1168,13 +1169,15 @@ void func_802D6E70_1EFB80(void) {
 }
 
 // 0xC cutscene/mission called thru level overlay table
-void func_802D7938_1F0648(void) {
-	EnqueueCallback(&func_802D6E70_1EFB80); // add lightning to callback list
+// US func_802D7938_1F0648
+void EnableJavaStorm(void) {
+	EnqueueCallback(&UpdateJavaStorm); // add lightning to callback list
 }
 
 // 0xD cutscene/mission called thru level overlay table
-void func_802D795C_1F066C(void) {
-	DequeueCallback(&func_802D6E70_1EFB80); // remove lightning from callback list
+// US func_802D795C_1F066C
+void DisableJavaStorm(void) {
+	DequeueCallback(&UpdateJavaStorm); // remove lightning from callback list
 }
 
 void func_802D7980_1F0690(void) {
