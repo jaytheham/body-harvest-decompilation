@@ -1110,7 +1110,7 @@ void func_802D58BC_319A0C(void) {
 	gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
 	for (i = 0; i < 9; i++) {
 		if (cometSparkEmitterTable[i].unkA == 1) {
-			if (func_800B960C_C85BC(cometSparkEmitterTable[i].unk0, cometSparkEmitterTable[i].unk4, 0x190, 0x190) != 0) {
+			if (IsRectangleVisibleFromCamera(cometSparkEmitterTable[i].unk0, cometSparkEmitterTable[i].unk4, 0x190, 0x190) != 0) {
 				func_802D522C_31937C(i);
 			}
 		}

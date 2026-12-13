@@ -1258,7 +1258,7 @@ void func_80118774_127724(void) {
 				halfZ = buildingTypes[typeIndex].unk12;
 			}
 
-			visible = (s16)func_800B960C_C85BC(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2);
+			visible = (s16)IsRectangleVisibleFromCamera(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2);
 			if (func_801184F4_1274A4(building)) {
 				visible = 1;
 			}

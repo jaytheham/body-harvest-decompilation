@@ -1513,7 +1513,8 @@ void func_800B4D4C_C3CFC(s32 arg0) {
 }
 
 /* Build the 18x18 terrain vertex patch from the 19x19 tile ring. */
-void func_800B5090_C4040(Vtx **arg0, s32 scratch)
+// US func_800B5090_C4040
+void GenerateTerrainVertexRing(Vtx **arg0, s32 scratch)
 {
   u8 rowWrap;
   u8 ringCol;
@@ -1851,7 +1852,8 @@ s32 func_800B5EE4_C4E94(u16 arg0, Vtx *arg1, u32 arg2, u8 arg3, u8 arg4, s32 arg
 }
 
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
-void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, u8 arg6) {
+// US func_800B604C_C4FFC
+void DrawTerrainTileRegion(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 arg5, u8 arg6) {
 	Vtx *v;
 	s16 width;
 	s16 height;
@@ -1897,7 +1899,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
 				v = &(&(&vertexCursor[-0x19])[y * 5])[x];
 
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
+				if ((modeByte != 1) || IsRectangleVisibleFromCamera(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
 					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
 						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
 						++counts[b];
@@ -1954,7 +1956,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
 				v = &(&(vertexCursor - (height + 1) * (width + 1))[y * (width + 1)])[x];
 
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
+				if ((modeByte != 1) || IsRectangleVisibleFromCamera(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
 					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
 						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
 						++counts[b];
@@ -2010,7 +2012,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
 				v = &(&(&vertexCursor[-(rows * cols)])[y * cols])[x];
 
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
+				if ((modeByte != 1) || IsRectangleVisibleFromCamera(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
 					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
 						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
 						++counts[b];
@@ -2066,7 +2068,7 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 				tile = ((u16 *)D_8014F8A0)[arg5 + (y << 8) + x];
 				v = &(&(&vertexCursor[-(rows * cols)])[y * cols])[x];
 
-				if ((modeByte != 1) || func_800B960C_C85BC(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
+				if ((modeByte != 1) || IsRectangleVisibleFromCamera(v->v.ob[0], v->v.ob[2], 0x100, 0x100)) {
 					if (func_800B5EE4_C4E94(tile, arg0, (u8)y, x, y, arg6)) {
 						b = ((u8)((tile & 0x3C0) >> 6)) / 2;
 						++counts[b];
@@ -2101,7 +2103,8 @@ void func_800B604C_C4FFC(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 
 }
 
 /* Emit rotated/angled tile geometry from the road draw buffer (grouped by texture bucket) */
-void func_800B753C_C64EC(void) {
+// US func_800B753C_C64EC
+void DrawBufferedRoadTiles(void) {
 	s32 more;
 	s32 group;
 	s32 i;
@@ -2349,7 +2352,8 @@ s16 func_800B8688_C7638(s8 arg0, s8 arg1) {
 }
 
 /* Animate crater expansion (destroyed ground tiles with expanding bright ring) */
-void func_800B879C_C774C(void) {
+// US func_800B879C_C774C
+void AnimateActiveCrater(void) {
 	s16 radiusLimit;
 	s32 distanceSquared;
 	s32 levelIndex;
@@ -2680,7 +2684,8 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 }
 
 /* World-space bounding box frustum cull: checks tile against camera position + angle */
-s32 func_800B960C_C85BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
+// US func_800B960C_C85BC
+s32 IsRectangleVisibleFromCamera(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 	s16 objX;
 	s16 objZ;
 	s32 angleOffset;
@@ -2778,7 +2783,8 @@ void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4,
 }
 
 /* Update all active particle/effects: interpolate brightness and position */
-void func_800B9AC8_C8A78(void) {
+// US func_800B9AC8_C8A78
+void UpdateActiveLandRingEffects(void) {
 	s32 brightness;
 	u8 color[3];
 	s32 i;
@@ -2864,13 +2870,13 @@ void DrawTileBuffer(u8 arg0)
 
 	visibleCount = 0;
 	culledCount = 0;
-	func_800B9AC8_C8A78();
+	UpdateActiveLandRingEffects();
 	if (D_8014F838 != 0)
 	{
-		func_800B879C_C774C();
+		AnimateActiveCrater();
 	}
 	scratch.startVertices = vertexCursor;
-	func_800B5090_C4040(&vertexCursor, arg0 & 0xFF);
+	GenerateTerrainVertexRing(&vertexCursor, arg0 & 0xFF);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
 	D_8014F89A = 0;
@@ -2934,11 +2940,11 @@ void DrawTileBuffer(u8 arg0)
 					(*textureRow)[tileX] = tile + 0x10;
 				}
 				gfx = displayListCursor++; gfx->words.w0 = (u32)G_CLEARGEOMETRYMODE << 24; gfx->words.w1 = G_LIGHTING;
-				if (func_800B960C_C85BC((s16)(((tileX << 10) + (u32)tileX * 0) + 0x8000),
+				if (IsRectangleVisibleFromCamera((s16)(((tileX << 10) + (u32)tileX * 0) + 0x8000),
 				                       (s16)((tileZ << 10) + 0x8000), 0x400, 0x400) != 0)
 				{
 					visibleCount += 1;
-					func_800B604C_C4FFC(vertices.column, left, top, right, bottom,
+					DrawTerrainTileRegion(vertices.column, left, top, right, bottom,
 					                   (u16)((u16)(tileX * 4 + ((tileZ & 0x3F) * 0x400)) + top * 0x100) + left,
 					                   palette);
 				}
@@ -2956,7 +2962,7 @@ void DrawTileBuffer(u8 arg0)
 	}
 	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI, G_CC_PASS2);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
-	func_800B753C_C64EC();
+	DrawBufferedRoadTiles();
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 }
 
