@@ -473,3 +473,6 @@ D_800E1D6C = D_800D6460 + 0xC43C;
 frontendCamState = D_800D6460 + 0x20E8;
 interfaceItems = D_800D6460 + 0x1490;
 linkedEffectPool = D_800D6460 + 0x8F10;
+
+/* Java rain streak textures in the detailed Adam asset bank. */
+rainStreakTextures = 0x0100E480; /* US D_100E480 */

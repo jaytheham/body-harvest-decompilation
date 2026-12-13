@@ -10,7 +10,8 @@ void UnloadJavaEvacuees(void);
 void func_802D5E98_1EEBA8(void);
 void func_802D5FE4_1EECF4(void);
 s32 func_802D6338_1EF048(void);
-void func_802D6E70_1EFB80();
+// US func_802D6E70_1EFB80
+void UpdateJavaStorm(void);
 void func_802D7EAC_1F0BBC(u8);
 void func_802DA844_1F3554(u8);
 void func_802DD140_1F5E50(u8 arg0, u8 arg1);
@@ -70,9 +71,12 @@ void func_802D5F98_1EECA8(void);
 void func_802D5FBC_1EECCC(void);
 void func_802D60DC_1EEDEC(void);
 void func_802D6840_1EF550(void);
-void func_802D6DBC_1EFACC(void);
-void func_802D7938_1F0648(void);
-void func_802D795C_1F066C(void);
+// US func_802D6DBC_1EFACC
+void StartJavaStormCutscene(void);
+// US func_802D7938_1F0648
+void EnableJavaStorm(void);
+// US func_802D795C_1F066C
+void DisableJavaStorm(void);
 void func_802DF99C_1F86AC(u8 arg0);
 void func_802DFC28_1F8938(u8 arg0);
 void func_802DEFC0_1F7CD0(u8 arg0, s16 arg1, s16 arg2, s16 arg3);
@@ -81,7 +85,8 @@ void func_802DDA64_1F6774(u8 arg0, u8 arg1, u8 arg2);
 void func_802DDE04_1F6B14(u8 arg0);
 void func_802DE0C8_1F6DD8(u8 arg0);
 int func_802D57F4_1EE504(void);
-int func_802D68F4_1EF604(void);
+// US func_802D68F4_1EF604
+int UpdateJavaStormCutscene(void);
 
 extern u8 javaBlackAdamId; // (US D_802E04A0_1F91B0) (src: GUESS, high)
 extern void (*javaMissionFuncTable[])(void); // (US D_802E04A4_1F91B4) (src: GUESS, high)

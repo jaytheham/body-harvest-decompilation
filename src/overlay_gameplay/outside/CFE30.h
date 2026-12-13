@@ -35,7 +35,8 @@ void DeleteShieldEntry(u8, u8);
 s32 IsShieldActive(u8, u8);
 void DisplayLasers(void);
 void func_800E1C10_F0BC0(void);
-void func_800E2830_F17E0(void);
+// US func_800E2830_F17E0
+void UpdatePrecipitation(void);
 void func_800E520C_F41BC(void);
 void func_800E5B78_F4B28(void);
 void func_800E64B4_F5464(void);
@@ -176,7 +177,8 @@ void func_800D36EC_E269C(void);
 void func_800D80B4_E7064(void);
 void func_800D90A4_E8054(void);
 void func_800D9B54_E8B04(void);
-void func_800E2668_F1618(void);
+// US func_800E2668_F1618
+void InitPrecipitation(void);
 s16 func_800CDB40_DCAF0(s16 arg0, s16 arg1, s16 arg2);
 void func_800CDBF4_DCBA4(void);
 void func_800CDD7C_DCD2C(s16 arg0);
@@ -211,7 +213,8 @@ s16 StartFireEffect(s16, s16, s16, u16, u16, u8, u8, u8);
 void MoveFireEffect(s16, s16, s16, s16);
 void func_800E0E9C_EFE4C(s16, s16, u16);
 void CreateExplosion(s16, s16, s16, s32);
-void func_800E2720_F16D0(s32);
+// US func_800E2720_F16D0
+void SetPrecipitationIntensity(s32 intensity);
 u8 CreateSpinnerTrailEffect(s16, s16, s16, u8, u8, u8);
 void func_800D9B14_E8AC4(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800C8814_D77C4(void);
@@ -237,8 +240,10 @@ void DrawTripleSpinnerEffects(void);
 void func_800D7870_E6820(void);
 void func_800D8190_E7140(void);
 void func_800D978C_E873C(void);
-void func_800E2ED4_F1E84(void);
-void func_800E32C4_F2274(void);
+// US func_800E2ED4_F1E84
+void DrawRain(void);
+// US func_800E32C4_F2274
+void DrawSnow(void);
 void func_800C6D80_D5D30(void);
 void func_800D10D0_E0080(void);
 void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4);
@@ -255,7 +260,7 @@ extern u8 D_100BD00[];
 extern u8 D_100C700;
 extern u8 D_100D800[];
 extern u16 D_100E280[];
-extern u8 D_100E480[][0x80];
+extern u8 rainStreakTextures[][0x80]; // US D_100E480
 extern u8 D_5039AB0[];
 extern u8 D_5039EB0[];
 extern u8 D_50474F0[];
@@ -289,13 +294,13 @@ extern f32 D_80153BC8;
 extern u8 D_80153BCC;
 extern s8 D_80153BCD;
 extern s8 D_80153BCE;
-extern Unk800311A0 D_80153BD0[];
-extern u8 D_8013E408_14D3B8;
+extern PrecipitationParticle precipitationParticles[]; // US D_80153BD0
+extern u8 precipitationSpawnTimer; // US D_8013E408_14D3B8
 extern VehicleSpawnOffset D_8013DB10_14CAC0[4][23];
-extern s8 D_80154080;
-extern EffectRgb D_80154082;
+extern s8 precipitationSlant; // US D_80154080
+extern EffectRgb precipitationTargetColor; // US D_80154082
 extern EffectSlot D_80154088[]; // Special effects
-extern EffectRgb D_801541F0;
+extern EffectRgb precipitationColor; // US D_801541F0
 extern EffectSlot D_801541F8[];
 extern s16 D_8015420A;
 extern u8 D_80154214;
@@ -323,7 +328,7 @@ extern s16 D_801542E2;
 extern s16 D_801542EE;
 extern s16 D_801542FA;
 extern u8 D_80154304;
-extern s32 D_80154308;
+extern s32 precipitationTargetCount; // US D_80154308
 extern u8 D_8015430C;
 extern s16 D_8015430E;
 extern s16 D_80154310;

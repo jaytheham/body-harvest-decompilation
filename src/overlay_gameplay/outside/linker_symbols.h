@@ -167,7 +167,7 @@ extern CameraBasis D_80153AB8;
 extern s16 D_80153BAC;
 extern s16 D_80153BAE;
 extern s16 D_80153BB0;
-extern s32 D_80154300;
+extern s32 precipitationParticleCount; // US D_80154300
 extern Unk80154318Entry effectUnits[]; // (US D_80154318) (src: GUESS, high)
 extern s32 D_80157570;
 extern s16 D_80157574;

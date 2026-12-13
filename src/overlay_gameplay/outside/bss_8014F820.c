@@ -104,16 +104,16 @@ u8 D_80153BCC;
 s8 D_80153BCD;
 s8 D_80153BCE;
 u8 D_80153BCF;
-Unk800311A0 D_80153BD0[0xC8];
-s8 D_80154080;
+PrecipitationParticle precipitationParticles[0xC8]; // US D_80153BD0
+s8 precipitationSlant; // US D_80154080
 u8 D_80154081;
-EffectRgb D_80154082;
+EffectRgb precipitationTargetColor; // US D_80154082
 u8 D_80154085;
 u8 D_80154086[0x2];
 EffectSlot D_80154088[1];
 u8 D_80154094[0x4];
 u8 D_80154098[0x158];
-EffectRgb D_801541F0;
+EffectRgb precipitationColor; // US D_801541F0
 u8 D_801541F3;
 u8 D_801541F4[0x4];
 EffectSlot D_801541F8[1];
@@ -179,11 +179,11 @@ s16 D_801542EE;
 u8 D_801542F0[0xA];
 s16 D_801542FA;
 u8 D_801542FC[0x4];
-s32 D_80154300;
+s32 precipitationParticleCount; // US D_80154300
 u8 D_80154304;
 u8 D_80154305;
 u8 D_80154306[0x2];
-s32 D_80154308;
+s32 precipitationTargetCount; // US D_80154308
 u8 D_8015430C;
 u8 D_8015430D;
 s16 D_8015430E;
