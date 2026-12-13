@@ -938,6 +938,7 @@ u8 pauseMenuItemIcons[] = {
 	0x14, // PAUSE_ITEM_HIRES
 	0x14, // PAUSE_ITEM_FPS
 	0x14, // PAUSE_ITEM_TERRAIN_DISTANCE
+	0x14, // PAUSE_ITEM_INPUT_CURVE
 };
 // English menu strings
 u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
@@ -956,8 +957,7 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 };
 
 /*
- * Pause menu display toggles: extra slots to the right of the Map slot (5): Anti-aliasing, Dithering, Widescreen,
- * 640x480 below Widescreen, Show FPS above Widescreen, and Terrain Distance above Dithering.
+ * Pause menu display toggles occupy the extra slots to the right of Map (5); the input curve sits below Anti-aliasing.
  */
 #define PAUSE_SLOT_MAP 5
 #define PAUSE_SLOT_ANTIALIAS 9
@@ -966,19 +966,66 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_SLOT_HIRES 12
 #define PAUSE_SLOT_FPS 13
 #define PAUSE_SLOT_TERRAIN_DISTANCE 14
-#define PAUSE_SLOT_COUNT 15
+#define PAUSE_SLOT_COUNT 16
 #define PAUSE_ITEM_ANTIALIAS 0x10
 #define PAUSE_ITEM_DITHER 0x11
 #define PAUSE_ITEM_WIDESCREEN 0x12
 #define PAUSE_ITEM_HIRES 0x13
 #define PAUSE_ITEM_FPS 0x14
 #define PAUSE_ITEM_TERRAIN_DISTANCE 0x15
+#define PAUSE_SLOT_INPUT_CURVE 15
+#define PAUSE_ITEM_INPUT_CURVE 0x16
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
 
 static const char *terrainDistanceLabels[TERRAIN_DISTANCE_MAX] = {
 	"Terrain Distance 1x",
 	"Terrain Distance 2x",
 };
+
+static void DrawStickInputCurveGraph(void) {
+	s32 left = (displayWidth / 2) - 64;
+	s32 top = (screenHeight / 2) - 64;
+	u32 fillColor;
+	s32 i;
+	s32 x;
+	s32 y;
+
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_FILL);
+	gDPSetRenderMode(displayListCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+	fillColor = GPACK_RGBA5551(8, 12, 20, 1);
+	gDPSetFillColor(displayListCursor++, (fillColor << 16) | fillColor);
+	gDPFillRectangle(displayListCursor++, left - 8, top - 8, left + 135, top + 135);
+
+	gDPPipeSync(displayListCursor++);
+	fillColor = GPACK_RGBA5551(56, 64, 76, 1);
+	gDPSetFillColor(displayListCursor++, (fillColor << 16) | fillColor);
+	gDPFillRectangle(displayListCursor++, left, top + 63, left + 127, top + 65);
+	gDPFillRectangle(displayListCursor++, left + 63, top, left + 65, top + 127);
+
+	gDPPipeSync(displayListCursor++);
+	fillColor = GPACK_RGBA5551(112, 112, 112, 1);
+	gDPSetFillColor(displayListCursor++, (fillColor << 16) | fillColor);
+	for (i = 0; i <= 127; i++) {
+		x = left + i;
+		y = top + 127 - i;
+		gDPFillRectangle(displayListCursor++, x, y, x + 2, y + 2);
+	}
+
+	gDPPipeSync(displayListCursor++);
+	fillColor = GPACK_RGBA5551(32, 208, 255, 1);
+	gDPSetFillColor(displayListCursor++, (fillColor << 16) | fillColor);
+	for (i = 0; i <= 127; i++) {
+		x = left + i;
+		y = top + 127 - ApplyStickInputCurve(i);
+		gDPFillRectangle(displayListCursor++, x, y, x + 2, y + 2);
+	}
+
+	gDPPipeSync(displayListCursor++);
+	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+	gDPPipeSync(displayListCursor++);
+}
 
 /* Blank menu label, also used by AE0E0.c. */
 const char D_801426B8_151668[] = " ";
@@ -988,6 +1035,8 @@ const char D_801426B8_151668[] = " ";
 void UpdateAndDrawPauseMenu(void) {
 	static SignedWord selectedIndex = { 4 };
 	static s32 pendingSelection;
+	static s32 stickCurveEditor;
+	static s32 stickCurveReady = 1;
 	s16 alpha;
 	u8 menuVals[PAUSE_SLOT_COUNT];
 	u8 iconAlpha;
@@ -1035,6 +1084,7 @@ void UpdateAndDrawPauseMenu(void) {
 			if (osMemSize >= 0x800000) {
 				menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] = PAUSE_ITEM_TERRAIN_DISTANCE;
 			}
+			menuVals[PAUSE_SLOT_INPUT_CURVE] = PAUSE_ITEM_INPUT_CURVE;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
 				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
@@ -1042,6 +1092,49 @@ void UpdateAndDrawPauseMenu(void) {
 				}
 			}
 		}
+	}
+
+	if (stickCurveEditor) {
+		s32 adjustment = GetStickInputCurve();
+		s32 stickX = currentControllerStates[0].stick_x;
+		s32 moved = 0;
+
+		if ((isButtonNewlyPressed(0, BUTTON_A) != 0) ||
+			(isButtonNewlyPressed(0, BUTTON_B) != 0) ||
+			(isButtonNewlyPressed(0, BUTTON_START) != 0)) {
+			stickCurveEditor = 0;
+			stickCurveReady = 1;
+			PlaySound2D(0xC6);
+		} else {
+			if (stickX > -0x14 && stickX < 0x15) {
+				stickCurveReady = 1;
+			}
+			if ((isButtonNewlyPressed(0, BUTTON_D_LEFT) != 0) ||
+				((stickX < -0x1E) && stickCurveReady)) {
+				adjustment--;
+				moved = 1;
+			} else if ((isButtonNewlyPressed(0, BUTTON_D_RIGHT) != 0) ||
+					   ((stickX >= 0x1F) && stickCurveReady)) {
+				adjustment++;
+				moved = 1;
+			}
+			if (moved) {
+				if (adjustment > 3) {
+					adjustment = 3;
+				} else if (adjustment < -3) {
+					adjustment = -3;
+				}
+				stickCurveReady = 0;
+				if (adjustment != GetStickInputCurve()) {
+					SetStickInputCurve(adjustment);
+					PlaySound2D(0xC6);
+				}
+			}
+		}
+
+		gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
+		DrawStickInputCurveGraph();
+		return;
 	}
 
 	stickX = currentControllerStates[0].stick_x;
@@ -1112,6 +1205,19 @@ void UpdateAndDrawPauseMenu(void) {
 			PlaySound2D(0xC7);
 		}
 
+		if (D_8014F1E0 == 1) {
+			if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE)) {
+				selectedIndex.word = PAUSE_SLOT_ANTIALIAS;
+				D_8014F1E0 = 0;
+				PlaySound2D(0xC7);
+			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_ANTIALIAS) &&
+					   (menuVals[PAUSE_SLOT_INPUT_CURVE] != 0xF)) {
+				selectedIndex.word = PAUSE_SLOT_INPUT_CURVE;
+				D_8014F1E0 = 0;
+				PlaySound2D(0xC7);
+			}
+		}
+
 		if (D_8014F1E0 != 1) {
 			// Already moved this frame.
 		} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) && (menuVals[PAUSE_SLOT_HIRES] != 0xF)) {
@@ -1153,6 +1259,7 @@ void UpdateAndDrawPauseMenu(void) {
 			pauseMenuShownItem = selected;
 			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_TERRAIN_DISTANCE) ?
 							  terrainDistanceLabels[terrainDistanceMultiplier - 1] :
+							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? "Show FPS" :
 									  (selected == PAUSE_ITEM_HIRES) ? "640x480" :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
@@ -1191,7 +1298,9 @@ void UpdateAndDrawPauseMenu(void) {
 		u8 item = menuVals[i];
 
 		if (item != 0xF) {
-			if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_FPS)) {
+			if (i == PAUSE_SLOT_INPUT_CURVE) {
+				x = (s16) ((3 << 5) + (displayWidth / 2) - 0x2C);
+			} else if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_FPS)) {
 				// Column 5, beneath (640x480) or above (Show FPS) Widescreen.
 				x = (s16) (((PAUSE_SLOT_WIDESCREEN - PAUSE_SLOT_ANTIALIAS + 3) << 5) + (displayWidth / 2) - 0x2C);
 			} else if (i == PAUSE_SLOT_TERRAIN_DISTANCE) {
@@ -1227,7 +1336,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&D_8025CCC0[icon * 0x240]), G_IM_FMT_CI, G_IM_SIZ_8b, 24, 24, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-			if (i == PAUSE_SLOT_HIRES) {
+			if ((i == PAUSE_SLOT_HIRES) || (i == PAUSE_SLOT_INPUT_CURVE)) {
 				y = (PAUSE_SLOT_MAP / 3 + 1) * 0x1E + 0x38;
 			} else if ((i == PAUSE_SLOT_FPS) || (i == PAUSE_SLOT_TERRAIN_DISTANCE)) {
 				y = (PAUSE_SLOT_MAP / 3 - 1) * 0x1E + 0x38;
@@ -1241,7 +1350,10 @@ void UpdateAndDrawPauseMenu(void) {
 	} while (i--);
 
 	if ((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS) && (isButtonNewlyPressed(0, BUTTON_A) != 0) && (pauseMenuAlpha == 0xFF)) {
-		if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
+		if (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE) {
+			stickCurveEditor = 1;
+			SetPauseMenuLabel((u8 *)"Input Curve");
+		} else if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
 			ToggleDisplaySetting(DISPLAY_SETTING_TERRAIN_2X);
 			SetPauseMenuLabel((u8 *) terrainDistanceLabels[terrainDistanceMultiplier - 1]);
 		} else if (selectedIndex.word == PAUSE_SLOT_FPS) {

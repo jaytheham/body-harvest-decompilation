@@ -1131,7 +1131,7 @@ void func_80002D58_3958(void) {
 }
 
 /*
- * Global display options from the pause menu, shared by all save slots.
+ * Global pause-menu display and controller options, shared by all save slots.
  * Stored in global EEPROM byte 0x005, which vanilla never writes (see docs/save-format.md). 0 = vanilla defaults,
  * so existing saves load unchanged.
  */
@@ -1143,6 +1143,67 @@ void ToggleDisplaySetting(s32 bit) {
 	displaySettings ^= bit;
 	ApplyDisplaySettings();
 	displaySettingsSavePending = 1;
+}
+
+// Curve codes 1-3 are above linear; codes 4-6 are below linear. Zero is the default straight line.
+void SetStickInputCurve(s32 adjustment) {
+	u8 curveCode;
+
+	if (adjustment > 3) {
+		adjustment = 3;
+	} else if (adjustment < -3) {
+		adjustment = -3;
+	}
+
+	if (adjustment > 0) {
+		curveCode = adjustment;
+	} else if (adjustment < 0) {
+		curveCode = -adjustment + 3;
+	} else {
+		curveCode = 0;
+	}
+
+	displaySettings = (displaySettings & ~DISPLAY_SETTING_STICK_CURVE_MASK) | (curveCode << 5);
+	displaySettingsSavePending = 1;
+}
+
+s32 GetStickInputCurve(void) {
+	u8 curveCode = (displaySettings & DISPLAY_SETTING_STICK_CURVE_MASK) >> 5;
+
+	if (curveCode == 0) {
+		return 0;
+	}
+	if (curveCode <= 3) {
+		return curveCode;
+	}
+	if (curveCode > 6) {
+		return 0;
+	}
+	return -(curveCode - 3);
+}
+
+s16 ApplyStickInputCurve(s16 value) {
+	s32 range;
+	s32 magnitude;
+	s32 adjustment;
+	s32 delta;
+
+	adjustment = GetStickInputCurve();
+	if (adjustment == 0 || value == 0) {
+		return value;
+	}
+
+	range = (value < 0) ? 128 : 127;
+	magnitude = (value < 0) ? -value : value;
+	delta = (magnitude * (range - magnitude) * (adjustment < 0 ? -adjustment : adjustment) +
+			 (range * 3) / 2) / (range * 3);
+	if (adjustment > 0) {
+		magnitude += delta;
+	} else {
+		magnitude -= delta;
+	}
+
+	return (value < 0) ? -magnitude : magnitude;
 }
 
 // Game thread, after guess_restoreSavedData has validated (or wiped) the buffer.
@@ -1290,6 +1351,8 @@ void func_80003064_3C64(void)
 				if (D_800476A2)
 				{
 					currentControllerStates[controller] = D_800475B8[controller];
+					currentControllerStates[controller].stick_x = ApplyStickInputCurve(currentControllerStates[controller].stick_x);
+					currentControllerStates[controller].stick_y = ApplyStickInputCurve(currentControllerStates[controller].stick_y);
 				}
 				else
 				{
@@ -1335,6 +1398,8 @@ void func_80003064_3C64(void)
 			currentControllerStates[0].stick_x = ((D_800475F8 & 0xFF000000) >> 24);
 			currentControllerStates[0].stick_y = ((D_800475F8 & 0xFF0000) >> 16);
 			currentControllerStates[0].button = D_800475F8 & 0xFFFF;
+			currentControllerStates[0].stick_x = ApplyStickInputCurve(currentControllerStates[0].stick_x);
+			currentControllerStates[0].stick_y = ApplyStickInputCurve(currentControllerStates[0].stick_y);
 
 			previousControllerButtonStates[0] = controllerButtonStates[0];
 			controllerButtonStates[0] = currentControllerStates[0].button;

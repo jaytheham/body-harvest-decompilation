@@ -105,7 +105,7 @@ Bits 42, 50 and 53 are the only ones unreferenced in every level by scripts, the
 
 ### Display options (global 0x005)
 
-Modded builds keep the pause-menu display toggles here, shared by every slot: `displaySettings` in `1050.c`, bits `DISPLAY_SETTING_*` in `1050.h`. A set bit means changed from the default, so 0 (every vanilla or wiped save) gives vanilla behaviour.
+Modded builds keep the pause-menu display and controller settings here, shared by every save slot: `displaySettings` in `1050.c`, bits `DISPLAY_SETTING_*` in `1050.h`. Zero (every vanilla or wiped save) gives vanilla display and input behaviour.
 
 | Bit | Meaning |
 |---|---|
@@ -114,10 +114,10 @@ Modded builds keep the pause-menu display toggles here, shared by every slot: `d
 | 2 | Widescreen (16:9) on |
 | 3 | 640x480 on (applied only with an Expansion Pak, US build) |
 | 4 | 2× terrain distance (applied only with an Expansion Pak) |
-| 5-7 | Free |
+| 5-7 | Analog stick curve: 0 is the default straight line, 1-3 bow above linear, 4-6 bow below linear; 7 is reserved |
 
 * Load: `LoadDisplaySettings` in `GameThreadMain`, after the boot restore and `InitTextAndViFeatures`, applies them with `ApplyDisplaySettings` (`FD80.c`).
-* Save: a toggle sets `displaySettingsSavePending`; the controller thread then patches the global checksum by the byte's difference and writes only EEPROM block 0 (bytes 0x000-0x007, which hold both the byte and the checksum). Full-image saves keep it because the buffer copy is up to date.
+* Save: a setting change sets `displaySettingsSavePending`; the controller thread then patches the global checksum by the byte's difference and writes only EEPROM block 0 (bytes 0x000-0x007, which hold both the byte and the checksum). Full-image saves keep it because the buffer copy is up to date.
 * `guess_deleteSavedData` re-stamps the current value after zeroing, so the options survive an "erase all" (request 4).
 * The vanilla game loads such a save fine: the byte is inside the global checksum, which stays valid.
 
@@ -138,7 +138,7 @@ Old saves stay valid, and the vanilla game loads and re-saves these bits without
 | `warpPointNumber` high nibble (data 0x31) | 4 | per slot | Load masks it off, so read the raw buffer; vanilla re-saves zero it |
 | Stats byte 7 of each entry (data 0x07, 0x0F, … 0x2F) | 8 ×6 | per slot | Load discards it (u16); vanilla re-saves zero it |
 | Global 0x001 | 8 | global | No checksum |
-| Global 0x005 bits 4-7 | 4 | global | Global checksum only. Bits 0-3 are the display options |
+| Global 0x005 bits 4-7 | 4 | Global | Global checksum only. Bit 4 is terrain distance; bits 5-7 are the analog stick curve |
 | EEPROM 0x1C0-0x1FF | **512** | global | Never touched by vanilla, so it is the place for anything big. Give it its own version byte and checksum. Extend the buffer to 0x200 and the transfer length to 0x200; requests 3, 4 and 5 must reset, wipe and copy your per-slot parts |
 | EEPROM 0x1BD-0x1BF | 24 | global | Already persisted through `D_8004337D/E`, with no checksum; old saves hold garbage. Fold them into the extended block instead of relying on BSS placement |
 
