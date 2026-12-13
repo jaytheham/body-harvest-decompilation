@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-13T01:56:59Z",
-  "commit": "a77b211961c804f8a9d5a6b083ab6a3590a08152",
+  "generated": "2026-12-13T03:46:01Z",
+  "commit": "2032a868b0a5e29bb02d01caa04156996a8a6de1",
   "version": "us",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 3047,
-      "named": 1019,
-      "unnamed": 2028,
+      "named": 1032,
+      "unnamed": 2015,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 448,
-        "untagged": 559
+        "untagged": 572
       },
       "by_tier": {
         "high": 348,
         "medium": 112,
         "low": 0,
-        "none": 559
+        "none": 572
       },
       "groups": {
         "core": {
@@ -36,21 +36,21 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 508,
-          "unnamed": 1397,
+          "named": 516,
+          "unnamed": 1389,
           "segment_address": 0
         },
         "overlay_level": {
           "total": 458,
-          "named": 36,
-          "unnamed": 422,
+          "named": 41,
+          "unnamed": 417,
           "segment_address": 0
         }
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 687,
-        "unnamed": 2028,
+        "named": 700,
+        "unnamed": 2015,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
@@ -59,20 +59,20 @@
     "globals": {
       "kind": "globals",
       "total": 5283,
-      "named": 789,
-      "unnamed": 4334,
-      "segment_address": 160,
+      "named": 797,
+      "unnamed": 4327,
+      "segment_address": 159,
       "by_source": {
         "EXE": 130,
         "TRACE": 15,
         "GUESS": 109,
-        "untagged": 535
+        "untagged": 543
       },
       "by_tier": {
         "high": 212,
         "medium": 42,
         "low": 0,
-        "none": 535
+        "none": 543
       },
       "groups": {
         "core": {
@@ -95,9 +95,9 @@
         },
         "overlay_gameplay": {
           "total": 2452,
-          "named": 146,
-          "unnamed": 2191,
-          "segment_address": 115
+          "named": 154,
+          "unnamed": 2184,
+          "segment_address": 114
         },
         "overlay_level": {
           "total": 547,
@@ -114,9 +114,9 @@
       },
       "excluding_libultra": {
         "total": 4903,
-        "named": 415,
-        "unnamed": 4328,
-        "segment_address": 160
+        "named": 423,
+        "unnamed": 4321,
+        "segment_address": 159
       },
       "symbol_file_only": {
         "total": 999,
@@ -127,21 +127,21 @@
     },
     "types": {
       "kind": "types",
-      "total": 742,
-      "named": 626,
+      "total": 743,
+      "named": 627,
       "unnamed": 116,
       "segment_address": 0,
       "by_source": {
         "EXE": 1,
         "TRACE": 0,
         "GUESS": 10,
-        "untagged": 615
+        "untagged": 616
       },
       "by_tier": {
         "high": 6,
         "medium": 5,
         "low": 0,
-        "none": 615
+        "none": 616
       },
       "groups": {
         "libultra": {
@@ -157,8 +157,8 @@
           "segment_address": 0
         },
         "include/structs.h": {
-          "total": 361,
-          "named": 247,
+          "total": 362,
+          "named": 248,
           "unnamed": 114,
           "segment_address": 0
         },
@@ -200,29 +200,29 @@
         }
       },
       "excluding_libultra": {
-        "total": 368,
-        "named": 252,
+        "total": 369,
+        "named": 253,
         "unnamed": 116,
         "segment_address": 0
       }
     },
     "fields": {
       "kind": "fields",
-      "total": 4218,
-      "named": 2706,
+      "total": 4221,
+      "named": 2709,
       "unnamed": 1512,
       "segment_address": 0,
       "by_source": {
         "EXE": 60,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2584
+        "untagged": 2587
       },
       "by_tier": {
         "high": 82,
         "medium": 40,
         "low": 0,
-        "none": 2584
+        "none": 2587
       },
       "groups": {
         "IMAGE": {
@@ -1531,6 +1531,12 @@
           "total": 7,
           "named": 2,
           "unnamed": 5,
+          "segment_address": 0
+        },
+        "PrecipitationParticle": {
+          "total": 3,
+          "named": 3,
+          "unnamed": 0,
           "segment_address": 0
         },
         "MissionCondEntry": {
@@ -4073,8 +4079,8 @@
         }
       },
       "excluding_libultra": {
-        "total": 2569,
-        "named": 1104,
+        "total": 2572,
+        "named": 1107,
         "unnamed": 1465,
         "segment_address": 0
       }

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T01:57:10Z",
-  "commit": "a77b211961c804f8a9d5a6b083ab6a3590a08152",
+  "generated": "2026-12-13T03:46:19Z",
+  "commit": "2032a868b0a5e29bb02d01caa04156996a8a6de1",
   "version": "us",
   "segments": {
     "code_reachable": {
@@ -1172,7 +1172,7 @@
       "total": 5283,
       "typed": {
         "count": 1417,
-        "bytes": 436382
+        "bytes": 435176
       },
       "scalar": {
         "count": 1490,
@@ -1186,14 +1186,14 @@
         "count": 1009,
         "bytes": 226785
       },
-      "unsized": 778,
+      "unsized": 781,
       "sizes_from": "build"
     },
     "defined_in_c": {
       "total": 3328,
       "typed": {
         "count": 1163,
-        "bytes": 401788
+        "bytes": 400582
       },
       "scalar": {
         "count": 1258,
@@ -1207,7 +1207,7 @@
         "count": 0,
         "bytes": 0
       },
-      "unsized": 132,
+      "unsized": 135,
       "sizes_from": "build"
     },
     "extern_only": {
