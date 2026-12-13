@@ -2663,6 +2663,11 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 		extendedVertexSpans[row].end = 0;
 	}
 	for (blockZ = firstZ; blockZ <= lastZ; blockZ++) {
+		s32 bandBegin = width + 1;
+		s32 bandEnd = 0;
+		s32 firstRow = blockZ * 4 - mapZ;
+		s32 lastRow = firstRow + 4;
+
 		for (blockX = firstX; blockX <= lastX; blockX++) {
 			visibility = terrainVisibilityGrid.patches[blockZ - firstZ][blockX - firstX];
 			if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
@@ -2672,17 +2677,19 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 			blockVisibility[blockZ - firstZ][blockX - firstX] = 1;
 			startX = blockX * 4 - mapX;
 			endX = startX + 5;
-			for (row = blockZ * 4 - mapZ; row <= blockZ * 4 - mapZ + 4; row++) {
-				if (row < 0 || row > width) {
-					continue;
-				}
-				span = &extendedVertexSpans[row];
-				if (startX < span->begin) {
-					span->begin = startX < 0 ? 0 : startX;
-				}
-				if (endX > span->end) {
-					span->end = endX > width + 1 ? width + 1 : endX;
-				}
+			if (startX < bandBegin) {
+				bandBegin = startX < 0 ? 0 : startX;
+			}
+			bandEnd = endX > width + 1 ? width + 1 : endX;
+		}
+
+		for (row = firstRow < 0 ? 0 : firstRow; row <= lastRow && row <= width; row++) {
+			span = &extendedVertexSpans[row];
+			if (bandBegin < span->begin) {
+				span->begin = bandBegin;
+			}
+			if (bandEnd > span->end) {
+				span->end = bandEnd;
 			}
 		}
 	}
