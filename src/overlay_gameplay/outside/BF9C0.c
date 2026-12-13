@@ -1277,7 +1277,7 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 }
 
 /* Copy the active region from the world map and compute its vertex colors. */
-void ReloadTerrainRingBuffer(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
+static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 row;
 	u8 column;
 	u16 (*map)[256] = (u16 (*)[256])arg2;
@@ -1314,10 +1314,10 @@ static u8 GetTerrainRingOrigin(u8 retailOrigin) {
 	return origin;
 }
 
-void func_800B4050_C3000(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
+void ReloadTerrainRingBuffer(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	sTerrainBaseX = arg0;
 	sTerrainBaseZ = arg1;
-	ReloadTerrainRingBuffer(GetTerrainRingOrigin(arg0), GetTerrainRingOrigin(arg1), arg2, arg3);
+	ReloadTerrainRing(GetTerrainRingOrigin(arg0), GetTerrainRingOrigin(arg1), arg2, arg3);
 }
 
 /* Register a tile coordinate for special lighting treatment */
@@ -1716,7 +1716,7 @@ typedef struct TerrainVertexSpan {
 static TerrainVertexSpan extendedVertexSpans[TERRAIN_MAX_PATCH];
 
 /* Build the terrain vertex patch from the active tile ring. */
-void func_800B5090_C4040(Vtx **output, s32 scratch) {
+void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	TerrainVertexAxis cols[TERRAIN_MAX_PATCH], rows[TERRAIN_MAX_PATCH];
 	f64 waveSin[TERRAIN_MAX_PATCH], waveCos[TERRAIN_MAX_PATCH];
 	s32 waveStart;
@@ -1915,7 +1915,7 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 }
 
 /* Emit ground quad geometry: vertices + sorted-by-texture-bucket triangles */
-void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility) {
+void DrawTerrainTileRegion(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom, u16 firstTile, u8 palette, u8 *visibility) {
 	s32 width = right - left;
 	s32 height = bottom - top;
 	s32 stride = width + 1;
@@ -1983,7 +1983,7 @@ void func_800B604C_C4FFC(Vtx *vertices, s16 left, s16 top, s16 right, s16 bottom
 }
 
 /* Emit rotated/angled tile geometry from the road draw buffer (grouped by texture bucket) */
-void func_800B753C_C64EC(void) {
+void DrawBufferedRoadTiles(void) {
 	s16 retailIndices[0x90];
 	s16 *indices = sDrawingExtendedTerrain ? TERRAIN_EXPANSION->roadIndices : retailIndices;
 	s32 roadLimit = sDrawingExtendedTerrain ? TERRAIN_MAX_ROADS : 0x90;
@@ -2167,7 +2167,7 @@ void AnimateActiveCrater(void) {
 		D_8014F850 *= 1.022;
 		D_8014F830 += 1;
 
-		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		ResetNearbyTreeInstances(loadWindowCenterX, loadWindowCenterZ);
 
 		if (D_8014F830 >= D_8014F832) {
@@ -2267,7 +2267,7 @@ void func_800B8D80_C7D30(s16 worldX, s16 worldZ, s16 radius, s32 unused) {
 			x += 1;
 		} while (maxX >= x);
 	}
-	ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+	ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 }
 
 /* Dispatch crater creation and the Greece terrain replacement. */
@@ -2310,7 +2310,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 		terrainHeightmap[tileZ].objects[tileX + 1].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x100].height = 0x1B;
 		terrainHeightmap[tileZ].objects[tileX + 0x101].height = 0x1B;
-		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		break;
 
 	case 2:
@@ -2733,7 +2733,7 @@ void DrawTileBuffer(u8 arg0) {
 	if (sTerrainPatchSize != width + 1) {
 		sTerrainPatchSize = width + 1;
 		sTerrainRingSize = width + 2;
-		ReloadTerrainRingBuffer(GetTerrainRingOrigin(sTerrainBaseX), GetTerrainRingOrigin(sTerrainBaseZ),
+		ReloadTerrainRing(GetTerrainRingOrigin(sTerrainBaseX), GetTerrainRingOrigin(sTerrainBaseZ),
 			(u8 *)postData, 0);
 		ClearDynamicLightBuffer();
 	}
@@ -2753,7 +2753,7 @@ void DrawTileBuffer(u8 arg0) {
 		PrepareExtendedVertexSpans(blockVisibility, D_80151DD8.mapPosX, D_80151DD8.mapPosY, width);
 	}
 	patch = vertexCursor;
-	func_800B5090_C4040(&vertexCursor, arg0);
+	GenerateTerrainVertexRing(&vertexCursor, arg0);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
 	D_8014F89A = 0;
@@ -2814,13 +2814,13 @@ void DrawTileBuffer(u8 arg0) {
 				gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 				previousPalette = palette;
 			}
-			func_800B604C_C4FFC(&patch[(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX],
+			DrawTerrainTileRegion(&patch[(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX],
 				left, top, right, bottom, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility);
 		}
 	}
 	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI, G_CC_PASS2);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
-	func_800B753C_C64EC();
+	DrawBufferedRoadTiles();
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	if (sDrawingExtendedTerrain) {
 		gSPEndDisplayList(displayListCursor++);
@@ -4150,7 +4150,7 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if (D_80151DD0 == 2) {
-		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
@@ -4180,7 +4180,7 @@ void func_800BE5C0_CD570(void) {
 	}
 
 	if ((D_80151DD0 == 3) || (D_80151DD0 == 4)) {
-		ReloadTerrainRingBuffer(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 		if (D_8013D9AC_14C95C != 0) {
 			colors = D_802D4AD0;
 			for (i = 0; i < 0x100; i++) {
