@@ -4561,7 +4561,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 			particle->position.x += particle->velocity.x;
 			particle->position.y += particle->velocity.y;
 			particle->position.z += particle->velocity.z;
-			buildingIndex = func_8011D260_12C210((particle->position.x >> 8), (particle->position.z >> 8));
+			buildingIndex = FindActiveBuildingAtTile((particle->position.x >> 8), (particle->position.z >> 8));
 			GetSurfaceHeightsAt(particle->position.x, particle->position.z, &heights[0], &heights[2], &heights[1]);
 			value = particle->position.y;
 			if ((value >= heights[2]) && (heights[1] >= value)) {
@@ -9427,7 +9427,7 @@ void DrawGenericFlatEffects(void) {
 		s32 texOffset;
 
 		entry = &D_80156EF0[i];
-		if ((entry->unkA != 0) && (func_800B9228_C81D8(entry->unk0, entry->unk4, (s16)(s32)(D_80047954 * 4.0f), (s16)(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) && (entry->unkF == 0)) {
+		if ((entry->unkA != 0) && (IsPointInsideCameraCone(entry->unk0, entry->unk4, (s16)(s32)(D_80047954 * 4.0f), (s16)(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) && (entry->unkF == 0)) {
 			type = entry->unkC;
 
 			if ((type != 0xFF) || (entry->unkE != 0xFF)) {

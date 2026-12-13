@@ -5252,7 +5252,7 @@ void func_801095BC_11856C(VehicleInstance *vehicle) {
 }
 
 void func_801098E8_118898(VehicleInstance *vehicle) {
-	D_8015922C = &D_8003E290_3EE90[func_800056D0_62D0(vehicle->positionX, vehicle->positionZ)];
+	D_8015922C = &D_8003E290_3EE90[GetTerrainSurfaceType(vehicle->positionX, vehicle->positionZ)];
 	if ((vehicle->flags & VEHICLE_FLAG_ON_BUILDING) && (currentLevel != LEVEL_COMET)) {
 		D_8015922C = &D_8003E3A0_3EFA0;
 	}
@@ -5610,8 +5610,8 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	u32 temp_t8;
 
 	temp_t8 = (s8)(arg0->positionX >> 8);
-	sp84 = (s16)func_8011D260_12C210(temp_t8, 0x4D);
-	sp82 = (s16)func_8011D260_12C210(temp_t8, 0x42);
+	sp84 = (s16)FindActiveBuildingAtTile(temp_t8, 0x4D);
+	sp82 = (s16)FindActiveBuildingAtTile(temp_t8, 0x42);
 	sp76 = buildingInstances[sp84].xCoord + 0xC;
 	temp_a2 = buildingInstances[sp82].zCoord + 0x202;
 	sp72 = buildingInstances[sp84].zCoord - 0x204;
@@ -5620,7 +5620,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	sp60 = (f32)(sp72 - arg0->positionZ) / (f32)(sp72 - temp_a2);
 	func_800FAE60_109E10(arg0);
 
-	temp_v0 = func_8011D260_12C210((s8) (D_80052B34->positionX >> 8), (s8) (D_80052B34->positionZ >> 8));
+	temp_v0 = FindActiveBuildingAtTile((s8) (D_80052B34->positionX >> 8), (s8) (D_80052B34->positionZ >> 8));
 	sp50 = arg0->forwardSpeed;
 
 	if ((((f64)sp60) != 0.0) && (((f64)sp60) != 1.0)) {
@@ -6983,7 +6983,7 @@ int func_8010F72C_11E6DC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	BuildingInstance *building;
 	s32 selected;
 
-	idx = (s16)func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg2 >> 8));
+	idx = (s16)FindActiveBuildingAtTile((s8)(arg0 >> 8), (s8)(arg2 >> 8));
 	if (idx == -1) {
 		return 0;
 	}
@@ -7762,7 +7762,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 						arg0->incrementZ = arg0->incrementZ / 2;
 						if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 2) && (arg0->speed >= 0xB) && !(((u32) building->unk8 >> 0xC) & 0x1000) &&
 							((buildingType->unk10 * buildingType->unk12) < 0x10000)) {
-							func_8011C080_12B030((u8)(building - buildingInstances));
+							DestroyBuilding((u8)(building - buildingInstances));
 						}
 					}
 					IDO_HEIGHT_COLD_SPAN(height); return VEHICLE_COLLISION_BUILDING;
@@ -7822,7 +7822,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 		spD8 = spCE;
 		spD6 = spD0;
 		sp7C = sp94;
-		building = &buildingInstances[func_8011D260_12C210(bestX >> 8, sp7C >> 8)];
+		building = &buildingInstances[FindActiveBuildingAtTile(bestX >> 8, sp7C >> 8)];
 		sp70 = building->buildingType;
 	}
 
@@ -7978,11 +7978,11 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 						}
 
 						if ((isRetest == 0) && (currentLevel == LEVEL_SIBERIA) && (((arg0->typeIndex == 2) && (arg0->speed >= 0xB)) || ((arg0->typeIndex == 0x11) && (arg0->speed >= 0x10)))) {
-							building = &buildingInstances[func_8011D260_12C210(bestX >> 8, sp7C >> 8)];
+							building = &buildingInstances[FindActiveBuildingAtTile(bestX >> 8, sp7C >> 8)];
 							buildingType = &buildingTypes[building->buildingType];
 
 							if (!(((u32) building->unk8 >> 0xC) & 0x1000) && (((buildingType->unk10 * buildingType->unk12) < 0x10000) || (buildingType->model == &D_C0067F0))) {
-								func_8011C080_12B030((u8)(building - buildingInstances));
+								DestroyBuilding((u8)(building - buildingInstances));
 							}
 						}
 

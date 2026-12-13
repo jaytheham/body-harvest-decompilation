@@ -875,7 +875,7 @@ void func_802D5980_2B7DB0(void)
 	}
 	else
 	{
-		func_8011C080_12B030(0x67);
+		DestroyBuilding(0x67);
 	}
 	vehicleInstances[30].flags |= VEHICLE_FLAG_SHIELDED; // the locomov Black Adam steals
 	D_80157FA8 = 0;
@@ -903,7 +903,7 @@ void func_802D5980_2B7DB0(void)
 	{
 		if (buildingInstances[j].yCoord >= 0x2711)
 		{
-			func_8011C080_12B030(j);
+			DestroyBuilding(j);
 		}
 	}
 
@@ -914,10 +914,10 @@ void func_802D5980_2B7DB0(void)
 		buildingInstances[80].humansInside = 0;
 		buildingInstances[65].humansInside = 0;
 		buildingInstances[86].humansInside = 0;
-		func_8011C080_12B030(0x45);
-		func_8011C080_12B030(0x50);
-		func_8011C080_12B030(0x41);
-		func_8011C080_12B030(0x56);
+		DestroyBuilding(0x45);
+		DestroyBuilding(0x50);
+		DestroyBuilding(0x41);
+		DestroyBuilding(0x56);
 	}
 
 	if (func_8000726C_7E6C(0x14) != 0)
@@ -1155,7 +1155,7 @@ void func_802D64DC_2B890C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	{
 		if (buildingInstances[arg0].hitPoints > 0)
 		{
-			func_8011C080_12B030(arg0);
+			DestroyBuilding(arg0);
 			goto end;
 		}
 	}
@@ -1327,7 +1327,7 @@ void func_802D6CA0_2B90D0(void) {
 		{
 			gridX = D_80052B34->positionX >> 8;
 			gridZ = D_80052B34->positionZ >> 8;
-			buildingType = func_8011D260_12C210((s8)gridX, (s8)gridZ);
+			buildingType = FindActiveBuildingAtTile((s8)gridX, (s8)gridZ);
 		}
 		if (buildingType == 0x45 || buildingType == 0x50 || buildingType == 0x41 || buildingType == 0x56) {
 			if (buildingInstances[buildingType].humansInside != 0) {
@@ -1462,7 +1462,7 @@ s32 func_802D7398_2B97C8(void) {
 		break;
 	case 1:
 		if (D_80157F8E == 5) {
-			func_8011C080_12B030(0x96);
+			DestroyBuilding(0x96);
 		}
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;

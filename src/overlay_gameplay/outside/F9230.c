@@ -1067,7 +1067,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 	s8 var_a0;
 	s8 var_v0;
 
-	func_800056D0_62D0(arg0->positionX, arg0->positionZ);
+	GetTerrainSurfaceType(arg0->positionX, arg0->positionZ);
 	func_800FA690_109640(arg0->positionX, arg0->positionZ, arg0->direction);
 	D_80157600.unk410 = 1.0f;
 

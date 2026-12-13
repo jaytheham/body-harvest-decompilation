@@ -717,7 +717,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 
 	/* Keep setup and the threshold comparison on one line for IDO scheduling. */
 	entity.building = &buildingInstances[0xFE]; count = 0xFE; do { if ((s8)entity.building->hitPoints > 0) { dx = (arg0 - entity.building->xCoord) >> 2; dy = (arg1 - entity.building->yCoord) >> 2; dz = (arg2 - entity.building->zCoord) >> 2; distSq = (dx * dx) + (dy * dy) + (dz * dz); if ((u32)radiusSq >= distSq) { if (arg3 >= limit) {
-					func_8011C080_12B030((u8)count);
+					DestroyBuilding((u8)count);
 				} else {
 					dist = (u32)sqrtf((f32)distSq);
 					damage = (s32)(((f32)(arg4 - dist) * scale) * (f32)(arg4 - dist)) >> 7;
@@ -1794,7 +1794,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 			}
 		}
 	}
-	bldg = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
+	bldg = FindActiveBuildingAtTile((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if ((bldg != (-1)) && (D_80158FE8 == (&buildingInstances[bldg])))
 	{
 		if (func_8011BEA0_12AE50(bldg, weaponTable[arg2].unk2 >> 7) != 0)

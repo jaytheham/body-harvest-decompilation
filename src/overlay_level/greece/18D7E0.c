@@ -706,19 +706,19 @@ void StartPollsturaHouseFires(void) {
 // US func_802D54AC_18DFBC
 void FailPollsturaHouseFires(void) {
 	if ((buildingInstances[55].unk8 >> 0xC) & 0x10) {
-		func_8011C080_12B030(0x37);
+		DestroyBuilding(0x37);
 		AddToHumanKilledCount(3);
 	}
 	if ((buildingInstances[63].unk8 >> 0xC) & 0x10) {
-		func_8011C080_12B030(0x3F);
+		DestroyBuilding(0x3F);
 		AddToHumanKilledCount(3);
 	}
 	if ((buildingInstances[57].unk8 >> 0xC) & 0x10) {
-		func_8011C080_12B030(0x39);
+		DestroyBuilding(0x39);
 		AddToHumanKilledCount(3);
 	}
 	if ((buildingInstances[62].unk8 >> 0xC) & 0x10) {
-		func_8011C080_12B030(0x3E);
+		DestroyBuilding(0x3E);
 		AddToHumanKilledCount(3);
 	}
 	DequeueCallback(ExecutePollsturaHouseFires);
@@ -796,7 +796,7 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 
 	switch (D_80157F8C) {
 	case 0:
-		v = func_8011D260_12C210(0x46, -0x25); // find the building at this map coordinate (Atlantis)
+		v = FindActiveBuildingAtTile(0x46, -0x25); // find the building at this map coordinate (Atlantis)
 		D_80159DDF = v;
 		osSyncPrintf("OffsetBuildingNumber %d\n", v & 0xFF);
 		D_80159DE0 = 0;
@@ -927,7 +927,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 
 	switch (D_80157F8C) {
 	case 0:
-		D_80159DDF = func_8011D260_12C210(0x4A, -7);
+		D_80159DDF = FindActiveBuildingAtTile(0x4A, -7);
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
 		D_80159DE4 = 0;

@@ -3874,7 +3874,7 @@ s32 func_80082B30_91AE0(u8 arg0)
 	xPos = alien->positionX;
 	zPos = alien->positionZ;
 	threshold = ((u32)(alienTypes[typeIndex].flags & 0x180000)) >> 19;
-	terrainIndex = func_800056D0_62D0(xPos, zPos);
+	terrainIndex = GetTerrainSurfaceType(xPos, zPos);
 	if (D_8003E290_3EE90[terrainIndex].unkC <= threshold)
 	{
 		return -1;
