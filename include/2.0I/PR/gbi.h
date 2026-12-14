@@ -21,6 +21,11 @@
 #ifndef _GBI_H_
 #define	_GBI_H_
 
+
+#ifdef BH_F3DEX3
+#include <f3dex3/body_harvest_gbi.h>
+#else
+
 /*
  * To use the F3DEX ucodes, define F3DEX_GBI before include this file.
  *
@@ -4374,5 +4379,7 @@ ERROR!! gSPInsertMatrix is no longer supported.
 
 #endif /* _LANGUAGE_C */
 
+
+#endif /* BH_F3DEX3 */
 
 #endif /* _GBI_H_ */

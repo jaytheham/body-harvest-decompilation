@@ -1121,10 +1121,14 @@ void doOutsideGameplayLoop(void)
 			gameplayMode = GAMEPLAY_MODE_LEVEL_ENDING;
 		}
 		func_8011DBA0_12CB50();
+#ifdef BH_F3DEX3
+		BeginLegacyLinePass();
+#else
 		gSPLoadUcode(displayListCursor++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
+#endif
 		func_80070BFC_7FBAC();
 		gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
-		gSPSetGeometryMode(displayListCursor++, 0x00000004 | 0x00000200);
+		gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
 		gDPPipeSync(displayListCursor++);
 		if (D_8004DC60 != 0)
 		{

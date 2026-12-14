@@ -49,12 +49,12 @@ Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 		temp.words = src->words;
 		src++;
 		opcode = temp.bytes[0];
-		if (opcode == -0x41 || opcode == -0x4F || opcode == -0x48 || opcode == 4) {
+		if (opcode == (s8)G_TRI1 || opcode == (s8)G_TRI2 || opcode == (s8)G_ENDDL || opcode == G_VTX) {
 			dst->words = temp.words;
 			dst++;
 			count++;
 		}
-	} while (opcode != -0x48);
+	} while (opcode != (s8)G_ENDDL);
 	if (count >= 0x145) {
 		
 	}

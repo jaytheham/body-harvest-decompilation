@@ -228,6 +228,8 @@ def compiler_env():
 
 
 def build(args):
+    if args.f3dex3 and args.version != "us":
+        raise RuntimeError("F3DEX3 requires the native US build.")
     paths = layout(args.version)
     if not (ROOT / paths["ld"]).exists() or not (ROOT / paths["assets"] / "boot.bin").exists():
         raise RuntimeError("Run .\\tools\\extract.ps1 before building.")
@@ -263,8 +265,10 @@ def build(args):
         if sources_file.exists():
             libultra_sources = json.loads(sources_file.read_text(encoding="utf-8"))
             libultra_includes = ["-Isrc/libultra/include", "-Isrc/libultra/include/PR", "-Isrc/libultra"]
-    if args.non_matching:
+    if args.non_matching or args.f3dex3:
         cflags.append("-DNON_MATCHING")
+    if args.f3dex3:
+        cflags.append("-DBH_F3DEX3")
     env = compiler_env()
     # A separate fingerprint prevents reuse of Docker objects or objects from
     # a different NON_MATCHING configuration on the first native build.
@@ -331,6 +335,8 @@ def build(args):
                 libultra_config = libultra_sources.get(source.stem, {}) if source.parent.as_posix() == "src/libultra" else {}
                 optimization = libultra_config.get("optimization", "-O2")
                 source_cflags = [*libultra_includes, *cflags] if libultra_config else cflags
+                if args.f3dex3 and source.name.endswith(".gfx.inc.c"):
+                    source_cflags = [flag for flag in source_cflags if flag != "-DBH_F3DEX3"]
                 if libultra_config.get("signed_char") is False:
                     source_cflags = [flag for flag in source_cflags if flag != "-signed"]
                 global_asm = "GLOBAL_ASM" in source.read_text(encoding="utf-8")
@@ -414,11 +420,16 @@ def build(args):
     run([binutils / "mips-ps2-decompals-objcopy.exe", "-O", "binary", elf, f'{paths["build"]}/bh.{args.version}.bin'], quiet=args.quiet)
     rom = build_dir / f"bh.{args.version}.z64"
     shutil.copyfile(build_dir / f"bh.{args.version}.bin", rom)
+    if args.f3dex3:
+        from f3dex3_assets import convert_rom_model_lists
+        link_map = elf.replace(".elf", ".map")
+        convert_rom_model_lists(rom, (ROOT / link_map).read_text(encoding="utf-8"),
+                                ROOT / f"bh.{args.version}.yaml")
     marker.write_text(config)
     # The header CRC is recomputed for every build, so a build of changed code boots. For the
     # original code it is the CRC the ROM already has.
     run([sys.executable, "tools/n64crc.py", rom], quiet=True)
-    if args.non_matching:
+    if args.non_matching or args.f3dex3:
         print("Skipping SHA1 check (NON_MATCHING).")
     else:
         expected = (ROOT / f"bh.{args.version}.sha1").read_text().split()[0].lower()
@@ -434,6 +445,7 @@ def main():
     parser.add_argument("--version", choices=("us", "eu"), default="us")
     parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 4))
     parser.add_argument("--non-matching", action="store_true")
+    parser.add_argument("--f3dex3", action="store_true")
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--fast", action="store_true",

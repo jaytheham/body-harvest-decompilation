@@ -321,8 +321,13 @@ s32 D_800314C8_320C8 = 0;
 OSMesg D_800314CC_320CC = 1;
 
 Vp D_800314D0_320D0[] = {
+#ifdef BH_F3DEX3
+    640, -480, G_NEW_MAXZ / 2, 0, 640, 480, G_NEW_MAXZ / 2, 0,
+    640, -320, G_NEW_MAXZ / 2, 0, 640, 480, G_NEW_MAXZ / 2, 0
+#else
 	640, 480, 511, 0, 640, 480, 511, 0,
 	640, 320, 511, 0, 640, 480, 511, 0
+#endif
 };
 
 u8 *levelNamesEnglish[] = { // (US D_800314F0_320F0) (src: GUESS, high)

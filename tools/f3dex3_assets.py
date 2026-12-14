@@ -1,0 +1,164 @@
+"""Translate US model-bank commands in place, preserving segmented addresses."""
+
+import re
+from struct import Struct
+
+import yaml
+
+GFX = Struct(">II")
+GEOMETRY_MODES = {0x200: 0x200000, 0x1000: 0x200, 0x2000: 0x400}
+UNUSED_GEOMETRY_MODES = 0x2 | 0x100000 | 0x800000
+INTERIOR_MODELS = {
+    "greece_interior_models": (9, 273),
+    "java_interior_models": (10, 265),
+    "america_interior_models": (11, 320),
+    "siberia_interior_models": (12, 309),
+    "comet_interior_models": (13, 60),
+}
+
+
+def geometry_mode(flags):
+    new = flags & ~UNUSED_GEOMETRY_MODES
+    new &= ~sum(GEOMETRY_MODES)
+    for old_bit, new_bit in GEOMETRY_MODES.items():
+        if flags & old_bit:
+            new |= new_bit
+    return new
+
+
+def convert_command(w0, w1):
+    op = w0 >> 24
+    param = w0 & 0xFFFFFF
+    if op == 0x01 and param & 0xFFFF == 64 and param >> 16 <= 7:
+        flags = param >> 16
+        return 0xDA380000 | ((flags & 1) << 2) | ((flags & 2) ^ 2) | ((flags >> 2) ^ 1), w1
+    if op == 0x03:
+        index = param >> 16
+        if 0x86 <= index <= 0x94 and index % 2 == 0 and param & 0xFFFF == 16:
+            light = (index - 0x86) // 2
+            return 0xDC08000A | ((2 + light * 2) << 8), w1
+    if op == 0x04:
+        count = (param >> 10) & 0x3F
+        first = param >> 17
+        if count and first + count <= 56 and (param & 0x3FF) == count * 16 - 1:
+            return 0x01000000 | (count << 12) | ((first + count) << 1), w1
+    if op == 0x06 and param in (0, 0x10000):
+        return 0xDE000000 | param, w1
+    if op == 0xB1 and (param | w1) & ~0x3E3E3E == 0:
+        return 0x06000000 | param, w1
+    if op in (0xB6, 0xB7) and param == 0:
+        # RSP geometry mode commands carry the keep mask in the low 24 bits.
+        flags = geometry_mode(w1)
+        return (0xD9000000 | (0xFFFFFF ^ flags), 0) if op == 0xB6 else (0xD9FFFFFF, flags)
+    if op == 0xB8 and param == 0 and w1 == 0:
+        return 0xDF000000, 0
+    if op in (0xB9, 0xBA):
+        shift, bits = param >> 8, param & 0xFF
+        if bits and shift + bits <= 32:
+            return ((op + 0x29) << 24) | ((32 - shift - bits) << 8) | (bits - 1), w1
+    if op == 0xBB and (param & 0xFF) <= 1 and param < 0x4000:
+        return 0xD7000000 | (param & ~0xFF) | ((param & 1) << 1), w1
+    if op == 0xBC:
+        index, offset = param & 0xFF, param >> 8
+        if index == 2 and offset == 0 and 0x80000020 <= w1 <= 0x80000100:
+            return 0xDB020000, (w1 - 0x80000020) // 2
+        if index == 0x0A and offset % 32 in (0, 4):
+            return 0xDB0A0000 | (offset // 32 * 16 + offset % 32), w1 & ~0xFF
+        if index in (6, 8) and offset <= 0x3C:
+            return 0xDB000000 | (index << 16) | offset, w1
+        if index == 4:
+            return 0xE0000000, 0  # Clip-ratio commands are no-ops in F3DEX3.
+        if index == 14 and offset == 0:
+            return 0xDB008006, w1 & 0xFFFF
+    if op == 0xBD and param == 0 and w1 == 0:
+        return 0xD8380000, 64
+    if op == 0xBE and (param | w1) & ~0x7E == 0:
+        return 0x03000000 | param, w1
+    if op == 0xBF and param == 0 and w1 & ~0x3E3E3E == 0:
+        return 0x05000000 | w1, 0
+    if op in (0x00, 0xE6, 0xE7, 0xE8) and param == 0 and w1 == 0:
+        return w0, w1
+    if op in (0xF0, 0xF2, 0xF3, 0xF4, 0xF5, 0xF7, 0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD):
+        return w0, w1
+    raise ValueError(f"Unsupported F3DEX command {w0:08X} {w1:08X}")
+
+
+def patch_range(rom, start, end):
+    for offset in range(start, end, GFX.size):
+        w0, w1 = GFX.unpack_from(rom, offset)
+        try:
+            GFX.pack_into(rom, offset, *convert_command(w0, w1))
+        except ValueError as error:
+            raise ValueError(f"ROM offset {offset:#x}: {error}") from error
+
+
+def interior_display_lists(bank, segment, list_count):
+    # Interior banks interleave textures, vertices, and terminated display lists.
+    # Walk backward from each terminator and validate the complete set of call targets
+    # before editing. Lists and texture/vertex data must retain their bank offsets.
+    commands = list(GFX.iter_unpack(bank))
+    terminator = (0xB8000000, 0)
+    ranges = []
+    for last, command in enumerate(commands):
+        if command != terminator:
+            continue
+        first = last
+        while first > 0 and commands[first - 1] != terminator:
+            w0, w1 = commands[first - 1]
+            opcode = w0 >> 24
+            if opcode in (0x01, 0x03, 0x04, 0x06, 0xFD) and (w1 & 3 or not 1 <= w1 >> 24 <= 15):
+                break
+            try:
+                convert_command(w0, w1)
+            except ValueError:
+                break
+            first -= 1
+        if not any(w0 >> 24 in (0x04, 0x06) for w0, _ in commands[first:last]):
+            raise ValueError(f"Unexpected interior list at bank offset {last * GFX.size:#x}")
+        ranges.append((first, last + 1))
+
+    if len(ranges) != list_count:
+        raise ValueError(f"Interior segment {segment:#x} has {len(ranges)} lists, expected {list_count}")
+
+    for first, last in ranges:
+        for w0, w1 in commands[first:last]:
+            if w0 >> 24 != 0x06:
+                continue
+            index = (w1 & 0xFFFFFF) // GFX.size
+            if w1 >> 24 != segment or w1 % GFX.size or not any(lo <= index < hi for lo, hi in ranges):
+                raise ValueError(f"Invalid display-list call target {w1:#x} in interior segment {segment:#x}")
+
+    return ranges
+
+
+def convert_rom_model_lists(rom, link_map, config):
+    segments = yaml.safe_load(config.read_text(encoding="utf-8"))["segments"]
+    linked_starts = {
+        name: int(address, 16) for address, name in
+        re.findall(r"(?m)^\s+(0x[0-9a-f]+)\s+_(\w+)SegmentRomStart = __romPos", link_map)
+    }
+    data = bytearray(rom.read_bytes())
+    for segment, following_segment in zip(segments, segments[1:]):
+        if isinstance(segment, list) and len(segment) > 2 and segment[2] in INTERIOR_MODELS:
+            name = segment[2]
+            start = linked_starts[name]
+            end = linked_starts[name.replace("_models", "_textures")]
+            segment_number, list_count = INTERIOR_MODELS[name]
+            for first, last in interior_display_lists(data[start:end], segment_number, list_count):
+                patch_range(data, start + first * GFX.size, start + last * GFX.size)
+            continue
+        if not isinstance(segment, dict) or "subsegments" not in segment:
+            continue
+        name = segment.get("name")
+        chunks = segment["subsegments"]
+        if not any(isinstance(chunk, list) and chunk[1:2] == ["bh_gfx"] for chunk in chunks):
+            continue
+        # The next bank bounds the final child of this bank.
+        bank_end = following_segment["start"] if isinstance(following_segment, dict) else following_segment[0]
+        chunks = [*chunks, [bank_end]]
+        for chunk, following in zip(chunks, chunks[1:]):
+            if not isinstance(chunk, list) or chunk[1:2] != ["bh_gfx"]:
+                continue
+            displacement = linked_starts[name] - segment["start"]
+            patch_range(data, chunk[0] + displacement, following[0] + displacement)
+    rom.write_bytes(data)

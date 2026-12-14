@@ -5681,13 +5681,13 @@ s32 func_80088FFC_97FAC(s8 **arg0, s16 arg1, s16 arg2)
 	depth = 0;
 	while (arg2 != -1) {
 		do {
-			if (**arg0 == 1) {
+			if (**arg0 == (s8)G_MTX) {
 				depth += 1;
-			} else if (**arg0 == -0x43) {
+			} else if (**arg0 == (s8)G_POPMTX) {
 				depth -= 1;
 			}
 			*arg0 += 8;
-		} while (depth != 1 || **arg0 != 6);
+		} while (depth != 1 || **arg0 != (s8)G_DL);
 		if (arg2 == arg1) {
 			a3 = *(s32 *)(*arg0 + 4);
 		} else if (D_8014DD50[arg2].unkC != -1) {
@@ -5699,9 +5699,9 @@ s32 func_80088FFC_97FAC(s8 **arg0, s16 arg1, s16 arg2)
 		arg2 = D_8014DD50[arg2].unkD;
 	}
 	do {
-		if (**arg0 == 1) {
+		if (**arg0 == (s8)G_MTX) {
 			depth += 1;
-		} else if (**arg0 == -0x43) {
+		} else if (**arg0 == (s8)G_POPMTX) {
 			depth -= 1;
 		}
 		*arg0 += 8;

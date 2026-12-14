@@ -511,7 +511,11 @@ void DisplayBeacons(void) {
 	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
 	gfx = displayListCursor++;
+#ifdef BH_F3DEX3
+	gSPClearGeometryMode(gfx, 0xFFFFFFFF);
+#else
 	gfx->words.w0 = _SHIFTL(G_CLEARGEOMETRYMODE, 24, 8); gfx->words.w1 = 0xFFFFFFFF;
+#endif
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);

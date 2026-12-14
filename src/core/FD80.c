@@ -26,6 +26,220 @@ u64 D_80065F78;
 u64 D_80066780;
 u64 D_80068328;
 
+#ifdef BH_F3DEX3
+#define VIEWPORT_Y_SCALE(y) (-(y))
+#define VIEWPORT_Z (G_NEW_MAXZ / 2)
+
+typedef struct LegacyLineFrame {
+	BhGfxTask task;
+	Vp viewports[3];
+	Gfx setup[6][18];
+} LegacyLineFrame;
+
+static LegacyLineFrame legacyLineFrames[2];
+static Gfx *linePassStart;
+static Gfx hiresDepthSetup[6];
+static Vp hiresScreenViewports[2];
+
+typedef struct LegacyLineSetup {
+	Gfx *list;
+	s32 count;
+} LegacyLineSetup;
+
+static const LegacyLineSetup lineSetupLists[] = {
+	{ D_800311A8, 5 },
+	{ D_800311D0, 6 },
+	{ D_80031200, 6 },
+	{ D_80031230, 6 },
+	{ D_80031260, 17 },
+	{ hiresDepthSetup, 6 },
+};
+
+void BeginLegacyLinePass(void) {
+	if (linePassStart == NULL) {
+		gSPNoOp(displayListCursor++);
+		gSPNoOp(displayListCursor++);
+		linePassStart = displayListCursor;
+	}
+}
+
+static s32 HasLegacyLines(const Gfx *list, const Gfx *end) {
+	for (; list < end; list++) {
+		if (list->words.w0 == (G_BH_LINE3D << 24)) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+static u32 LegacyGeometryMode(u32 flags) {
+	return (flags & ~(G_CULL_BOTH | G_SHADING_SMOOTH)) |
+	       ((flags & G_CULL_BOTH) << 3) | ((flags & G_SHADING_SMOOTH) >> 12);
+}
+
+/* The legacy line task keeps the same RDP commands and mesh data. Its RSP
+ * commands use F3DEX encoding and its viewport uses the original Z range.
+ */
+static void EncodeLegacyLines(Gfx *list, const Gfx *end, LegacyLineFrame *frame) {
+	u32 word;
+	u32 op;
+	u32 bits;
+	u32 index;
+	u32 count;
+	const Vp *viewport;
+
+	for (; list < end; list++) {
+		word = list->words.w0;
+		op = word >> 24;
+		switch (op) {
+		case G_BH_LINE3D:
+			list->words.w0 = 0xB5000000;
+			break;
+		case G_VTX:
+			count = (word >> 12) & 0xFF;
+			index = ((word & 0xFE) >> 1) - count;
+			list->words.w0 = 0x04000000 | (index << 17) | (count << 10) | (count * sizeof(Vtx) - 1);
+			break;
+		case G_TRI1:
+			list->words.w0 = 0xBF000000;
+			list->words.w1 = word & 0xFFFFFF;
+			break;
+		case G_TRI2:
+			list->words.w0 = 0xB1000000 | (word & 0xFFFFFF);
+			break;
+		case G_MTX:
+			bits = ((word & 4) >> 2) | ((word & 2) ^ 2) | (((word & 1) ^ 1) << 2);
+			list->words.w0 = 0x01000000 | (bits << 16) | sizeof(Mtx);
+			break;
+		case G_POPMTX:
+			list->words.w0 = 0xBD000000;
+			list->words.w1 = 0;
+			break;
+		case G_MOVEWORD:
+			index = (word >> 16) & 0xFF;
+			if (word == 0xDB008006) {
+				list->words.w0 = 0xBC00000E;
+			} else {
+				list->words.w0 = 0xBC000000 | ((word & 0xFFFF) << 8) | index;
+			}
+			break;
+		case G_MOVEMEM:
+			if ((word & 0xFF) != G_MV_VIEWPORT) {
+				list->words.w0 = 0xC0000000;
+				break;
+			}
+			viewport = OS_PHYSICAL_TO_K0(K0_TO_PHYS(list->words.w1));
+			index = 0;
+			if (viewport == &D_800314D0_320D0[0] || viewport == &hiresScreenViewports[0]) {
+				index = 1;
+			} else if (viewport == &D_800314D0_320D0[1] || viewport == &hiresScreenViewports[1]) {
+				index = 2;
+			}
+			frame->viewports[index] = *viewport;
+			frame->viewports[index].vp.vscale[1] = -viewport->vp.vscale[1];
+			frame->viewports[index].vp.vscale[2] = frame->viewports[index].vp.vtrans[2] = 511;
+			list->words.w0 = 0x03800000 | sizeof(Vp);
+			list->words.w1 = K0_TO_PHYS(&frame->viewports[index]);
+			break;
+		case G_GEOMETRYMODE:
+			if (list->words.w1) {
+				list->words.w0 = 0xB7000000;
+				list->words.w1 = LegacyGeometryMode(list->words.w1);
+			} else {
+				list->words.w0 = 0xB6000000;
+				list->words.w1 = LegacyGeometryMode(~word & 0xFFFFFF);
+			}
+			break;
+		case G_TEXTURE:
+			list->words.w0 = 0xBB000000 | (word & 0xFFFF00) | ((word >> 1) & 0x7F);
+			break;
+		case G_SETOTHERMODE_H:
+		case G_SETOTHERMODE_L:
+			count = (word & 0xFF) + 1;
+			index = 32 - ((word >> 8) & 0xFF) - count;
+			list->words.w0 = (op == G_SETOTHERMODE_H ? 0xBA000000 : 0xB9000000) | (index << 8) | count;
+			break;
+		case G_DL:
+			for (index = 0; index < ARRAY_COUNT(lineSetupLists); index++) {
+				if (K0_TO_PHYS(list->words.w1) == K0_TO_PHYS(lineSetupLists[index].list)) {
+					list->words.w1 = K0_TO_PHYS(frame->setup[index]);
+					break;
+				}
+			}
+			list->words.w0 = 0x06000000 | (word & 0x10000);
+			break;
+		case G_ENDDL:
+			list->words.w0 = 0xB8000000;
+			break;
+		case G_RDPHALF_1:
+			list->words.w0 = 0xB4000000;
+			break;
+		case G_RDPHALF_2:
+			list->words.w0 = 0xB3000000;
+			break;
+		case G_NOOP:
+		case G_SPNOOP:
+			list->words.w0 = 0xC0000000;
+			break;
+		}
+	}
+}
+
+static BhGfxTask *PrepareLegacyLineTask(BhGfxTask *task) {
+	LegacyLineFrame *frame;
+	Gfx *secondary;
+	s32 index;
+	s32 count;
+
+	secondary = (Gfx *)&D_8005BB20[0xE380];
+	if (linePassStart == NULL ||
+	    (!HasLegacyLines(linePassStart, displayListCursor) && !HasLegacyLines(secondary, D_8005BB30))) {
+		return NULL;
+	}
+
+	frame = &legacyLineFrames[D_80031B84_32784];
+	for (index = 0; index < ARRAY_COUNT(lineSetupLists); index++) {
+		count = lineSetupLists[index].count;
+		bcopy(lineSetupLists[index].list, frame->setup[index], count * sizeof(Gfx));
+		EncodeLegacyLines(frame->setup[index], &frame->setup[index][count], frame);
+	}
+
+	EncodeLegacyLines(linePassStart, displayListCursor, frame);
+	EncodeLegacyLines(secondary, D_8005BB30, frame);
+	gDPFullSync(&linePassStart[-2]);
+	gSPEndDisplayList(&linePassStart[-1]);
+
+	frame->task = *task;
+	frame->task.list.t.data_ptr = (u64 *)linePassStart;
+	frame->task.list.t.data_size = (displayListCursor - linePassStart) * sizeof(Gfx);
+	frame->task.list.t.ucode = OS_PHYSICAL_TO_K0(&graphicsUcodeTextPhysical);
+	frame->task.list.t.ucode_data = OS_PHYSICAL_TO_K0(&graphicsUcodeDataPhysical);
+
+	task->list.t.data_size -= frame->task.list.t.data_size;
+	task->flags &= ~(OS_SC_SWAPBUFFER | OS_SC_LAST_TASK);
+	task->msgQ = NULL;
+	return &frame->task;
+}
+
+void EmitF3dex3LookAt(Gfx *gfx, const LookAt *lookAt) {
+	Vtx *storage = vertexCursor++;
+	s8 packed[2][4];
+	s32 axis;
+
+	for (axis = 0; axis < 2; axis++) {
+		packed[axis][0] = lookAt->l[axis].l.dir[0];
+		packed[axis][1] = lookAt->l[axis].l.dir[1];
+		packed[axis][2] = lookAt->l[axis].l.dir[2];
+		packed[axis][3] = 0;
+	}
+	bcopy(packed, storage, sizeof(packed));
+	gDma2p(gfx, G_MOVEMEM, storage, sizeof(packed), G_MV_LIGHT, 8);
+}
+#else
+#define VIEWPORT_Y_SCALE(y) (y)
+#define VIEWPORT_Z 511
+#endif
+
 s16 D_80031B50_32750 = 0;
 s32 __osSiAccessQueueEnabled = 0;
 #if defined(VERSION_US)
@@ -37,8 +251,8 @@ u8 D_80031B58_32758 = 1;
 #endif
 
 Vp D_80031B60_32760[] = {
-	{ {{640, 480, 511, 0}, {640, 480, 511, 0}} },
-	{ {{640, 480, 511, 0}, {640, 480, 511, 0}} },
+	{ {{640, VIEWPORT_Y_SCALE(480), VIEWPORT_Z, 0}, {640, 480, VIEWPORT_Z, 0}} },
+	{ {{640, VIEWPORT_Y_SCALE(480), VIEWPORT_Z, 0}, {640, 480, VIEWPORT_Z, 0}} },
 };
 s32 D_80031B80_32780 = 0;
 s32 D_80031B84_32784 = 0;
@@ -147,6 +361,9 @@ void func_8000F368_FF68(void) {
 	D_8005BB28 = (s32)D_8005BB20;
 	D_8005BB3C = (s32)(D_8005BB20 + 0x180);
 	D_8005BB40 = (s32)(D_8005BB20 + 0x200);
+#ifdef BH_F3DEX3
+	linePassStart = NULL;
+#endif
 	displayListCursor = (Gfx *)(D_8005BB20 + 0x280);
 	D_8005BB30 = (Gfx *)(D_8005BB20 + 0xE380);
 	vertexCursor = (Vtx *)(D_8005BB20 + 0xF500);
@@ -154,24 +371,38 @@ void func_8000F368_FF68(void) {
 
 	currentViewport = &D_80031B60_32760[D_80031B84_32784];
 	currentViewport->vp.vscale[0] = displayWidth * 2;
-	currentViewport->vp.vscale[1] = (s16)(screenHeight * 2);
+	currentViewport->vp.vscale[1] = VIEWPORT_Y_SCALE(screenHeight * 2);
 	currentViewport->vp.vtrans[0] = (s16)(displayWidth * 2);
 	currentViewport->vp.vtrans[1] = (s16)(screenHeight * 2);
 }
 
 void func_8000F478_10078(BhGfxTask *arg0) {
 	BhGfxTask *task;
+#ifdef BH_F3DEX3
+	BhGfxTask *lineTask;
+#endif
 
 	PrepareFrameForSubmit(arg0->unk88);
+#ifndef BH_F3DEX3
 	osWritebackDCacheAll();
+#endif
 	arg0->list.t.data_ptr = (u64 *)&D_8005BB20[0x280];
 	task = arg0;
 	task->list.t.data_size = (u32)(((s32)displayListCursor - (s32)D_8005BB20 - 0x280) >> 3) * 8;
 	task->list.t.type = 1;
+#ifdef BH_F3DEX3
+	task->list.t.flags = OS_TASK_DP_WAIT;
+#else
 	task->list.t.flags = 6;
+#endif
 	task->list.t.ucode_boot_size = (u32)((u8 *)rspbootTextEnd - (u8 *)rspbootTextStart);
+#ifdef BH_F3DEX3
+	task->list.t.ucode = (u64 *)f3dex3Text;
+	task->list.t.ucode_data = (u64 *)f3dex3Data;
+#else
 	task->list.t.ucode = D_8002DEE0_2EAE0;
 	task->list.t.ucode_data = (u64 *)D_8003E860_3F460;
+#endif
 	task->list.t.ucode_size = 0x1000;
 	task->list.t.ucode_data_size = 0x800;
 	task->list.t.ucode_boot = (u64 *)rspbootTextStart;
@@ -186,7 +417,16 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->msgQ = &gfxSchedulerMesgQueue;
 	task->msg = &task->unk68;
 	task->framebuffer = task->unk88;
+#ifdef BH_F3DEX3
+	lineTask = PrepareLegacyLineTask(task);
+	osWritebackDCacheAll();
+#endif
 	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, 1);
+#ifdef BH_F3DEX3
+	if (lineTask != NULL) {
+		osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)lineTask, 1);
+	}
+#endif
 }
 
 // US func_8000F5A8_101A8 (src: GUESS, medium)
@@ -512,8 +752,8 @@ static s32 viHires = 0; // Mode the VI is set to.
 
 /* Doubled copies of the static viewports (D_800314D0_320D0) and of the Z-buffer setup list (D_800311D0). */
 static Vp hiresScreenViewports[2] = {
-	{ { { 1280, 960, 511, 0 }, { 1280, 960, 511, 0 } } },
-	{ { { 1280, 640, 511, 0 }, { 1280, 960, 511, 0 } } },
+	{ { { 1280, VIEWPORT_Y_SCALE(960), VIEWPORT_Z, 0 }, { 1280, 960, VIEWPORT_Z, 0 } } },
+	{ { { 1280, VIEWPORT_Y_SCALE(640), VIEWPORT_Z, 0 }, { 1280, 960, VIEWPORT_Z, 0 } } },
 };
 static Gfx hiresDepthSetup[] = {
 	gsDPPipeSync(),
@@ -626,7 +866,11 @@ static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
 			}
 			break;
 		case G_MOVEMEM:
+#ifdef BH_F3DEX3
+			if ((gfx->words.w0 & 0xFF) == G_MV_VIEWPORT) {
+#else
 			if (((gfx->words.w0 >> 16) & 0xFF) == G_MV_VIEWPORT) {
+#endif
 				address = gfx->words.w1 & 0x0FFFFFFF;
 				if (address == K0_TO_PHYS(&D_800314D0_320D0[0])) {
 					gfx->words.w1 = K0_TO_PHYS(&hiresScreenViewports[0]);

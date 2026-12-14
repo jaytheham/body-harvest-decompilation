@@ -1837,8 +1837,34 @@ s32 func_800EF0B0_FE060(s32 arg0)
 	{
 		buf = *ptr++;
 		count++;
+#ifdef BH_F3DEX3
+		/* The weapon check uses the sum of original F3DEX opcode bytes. */
+		switch ((u8)buf.command.opcode) {
+		case G_VTX: sum += 4; break;
+		case G_DL: sum += 6; break;
+		case G_MTX: sum += 1; break;
+		case G_MOVEMEM: sum += 3; break;
+		case G_TRI1: sum -= 0x41; break;
+		case G_TRI2: sum -= 0x4F; break;
+		case G_CULLDL: sum -= 0x42; break;
+		case G_POPMTX: sum -= 0x43; break;
+		case G_MOVEWORD: sum -= 0x44; break;
+		case G_TEXTURE: sum -= 0x45; break;
+		case G_SETOTHERMODE_H: sum -= 0x46; break;
+		case G_SETOTHERMODE_L: sum -= 0x47; break;
+		case G_ENDDL: sum -= 0x48; break;
+		case G_GEOMETRYMODE:
+			sum -= buf.words.w1 ? 0x49 : 0x4A;
+			break;
+		default:
+			sum += buf.command.opcode;
+			break;
+		}
+	} while (buf.command.opcode != (s8)G_ENDDL && count < 0x39);
+#else
 		sum += buf.command.opcode;
-	} while (buf.command.opcode != -0x48 || count >= 0x39);
+	} while (buf.command.opcode != (s8)G_ENDDL || count >= 0x39);
+#endif
 
 	if (currentControllerStates[1].button & BUTTON_Z)
 	{

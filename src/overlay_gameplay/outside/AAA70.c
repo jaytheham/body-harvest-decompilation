@@ -2286,7 +2286,7 @@ void DrawGhostTarget(void)
 	}
 	gSPMatrix(displayListCursor++, K0_TO_PHYS((u32)(&D_80031160)), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
 	gDPPipeSync(displayListCursor++);
-	gSPClearGeometryMode(displayListCursor++, ((0x00000001 | 0x00002000) | 0x00010000) | 0x00020000);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BACK | G_FOG | G_LIGHTING);
 	gDPPipeSync(displayListCursor++);
 	gSPSetGeometryMode(displayListCursor++, 0x00000004);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);
@@ -2321,7 +2321,7 @@ void func_800A2D98_B1D48(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
   D_8014F618.head.unk8 = dz;
   gSPMatrix(displayListCursor++, ((u32) (&D_80031160)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
   gDPPipeSync(displayListCursor++);
-  gSPClearGeometryMode(displayListCursor++, ((0x00000001 | 0x00002000) | 0x00010000) | 0x00020000);
+  gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BACK | G_FOG | G_LIGHTING);
   gDPPipeSync(displayListCursor++);
   gSPSetGeometryMode(displayListCursor++, 0x00000004);
   gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);

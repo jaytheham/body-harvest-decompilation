@@ -1948,6 +1948,12 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 	}
 }
 
+#ifdef BH_F3DEX3
+#define TERRAIN_VERTEX_BATCH_LIMIT (G_MAX_VERTS / 2 - 1)
+#else
+#define TERRAIN_VERTEX_BATCH_LIMIT 15
+#endif
+
 static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *tile;
@@ -1976,8 +1982,8 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 				vertex = tiles[index].vertex;
 				next = tiles[index].next;
 				count = 1;
-				/* Adjacent tiles share vertices. Two rows of up to 16 fit the RSP cache. */
-				while (count < 15 && next && tiles[next].vertex == vertex + count) {
+				/* A strip loads two rows, with one extra vertex at each row's end. */
+				while (count < TERRAIN_VERTEX_BATCH_LIMIT && next && tiles[next].vertex == vertex + count) {
 					count++;
 					next = tiles[next].next;
 				}
@@ -1995,6 +2001,21 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 						           (state >> 14) & 1, 5, G_TX_NOLOD);
 						tileState = state;
 					}
+#ifdef BH_F3DEX3
+					/* The four triangles of two adjacent tiles fit in one command.
+					 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
+					 */
+					if (i + 1 < count && (tiles[tile->next].flags & TERRAIN_TILE_STATE_MASK) == state) {
+						gSPTriSnake(displayListCursor++, i, i + stride, i + 1,
+						            i + stride + 1, G_SNAKE_RIGHT,
+						            i + 2, G_SNAKE_LEFT,
+						            (i + stride + 2) | G_SNAKE_LAST, G_SNAKE_RIGHT,
+						            0, 0);
+						index = tiles[tile->next].next;
+						i++;
+						continue;
+					}
+#endif
 					if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
 						gSP2Triangles(displayListCursor++, i, i + stride, i + 1, 0,
 						              i + 1, i + stride, i + stride + 1, 0);
@@ -3027,6 +3048,42 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 	n_alSynFreeFX(hiddenCount);
 
+#ifdef BH_F3DEX3
+	/* Two cache loads cover the 9x9 grid, sharing the row at the seam. */
+	{
+		Vtx *vertices = &vertexCursor[-81];
+		s32 startRow;
+		s32 endRow;
+		s32 column;
+
+		for (startRow = 0; startRow < 8; startRow = endRow) {
+			endRow = startRow == 0 ? 5 : 8;
+			gSPVertex(displayListCursor++, &vertices[startRow * 9], (endRow - startRow + 1) * 9, 0);
+			for (row = startRow; row < endRow; row++) {
+				for (column = 0; column < 8; column++) {
+					if ((flags[row][column] & flags[row][column + 1] &
+					     flags[row + 1][column] & flags[row + 1][column + 1]) & (2 | 4)) {
+						continue;
+					}
+					tileBase = (row - startRow) * 9 + column;
+					if ((column + waterX / 512) & 1) {
+						gSP2Triangles(displayListCursor++, tileBase, tileBase + 1, tileBase + 9, 0,
+						              tileBase + 1, tileBase + 10, tileBase + 9, 0);
+					} else {
+						gSP2Triangles(displayListCursor++, tileBase, tileBase + 1, tileBase + 10, 0,
+						              tileBase, tileBase + 10, tileBase + 9, 0);
+					}
+				}
+
+				/* The phase counts the original two-row groups from far to near. */
+				rowPhase = 0x40 - (((6 - (row & ~1) + (row & 1) + D_80052A8C) * 3U) & 0x7F);
+				color = 0x78 - BH_ABS((u32)rowPhase);
+				gDPSetKeyR(displayListCursor++, 0x80, color, 0);
+				gDPSetKeyGB(displayListCursor++, 0x80, color, 0, 0x80, color, 0);
+			}
+		}
+	}
+#else
 	for (batch = 3; batch >= 0; batch--) {
 		gSPVertex(displayListCursor++, OS_K0_TO_PHYSICAL(&vertexCursor[-0x1B] - batch * 0x12), 0x1B, 0);
 
@@ -3060,6 +3117,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			gDPSetKeyGB(displayListCursor++, 0x80, color, 0, 0x80, color, 0);
 		}
 	}
+#endif
 }
 
 /* Rectangle bounding overlap test with parameter extraction */
@@ -3205,11 +3263,19 @@ void DrawShieldWalls(void) {
 	gDPSetEnvColor(displayListCursor++, 0x47, 0xA, 0xD4, 0x64);
 	gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, 0x62, 0xEF, 0xFF, 0xC8);
 	gfx = displayListCursor++;
+#ifdef BH_F3DEX3
+	gDPSetTextureFilter(gfx, G_TF_BILERP);
+#else
 	gfx->words.w0 = _SHIFTL(G_SETOTHERMODE_H, 24, 8) | _SHIFTL(G_MDSFT_TEXTFILT, 8, 8) | 2; \
 	gfx->words.w1 = G_TF_BILERP;
+#endif
 	gfx = displayListCursor++;
+#ifdef BH_F3DEX3
+	gSPTexture(gfx, 0x8000, 0x8000, 0, 0, G_ON);
+#else
 	gfx->words.w0 = _SHIFTL(G_TEXTURE, 24, 8) | G_ON; \
 	gfx->words.w1 = 0x80008000;
+#endif
 	gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_1003990), G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
 	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); \
@@ -3392,9 +3458,14 @@ void DrawShieldWalls(void) {
 
 					vertexCursor = &vertexCursor[8];
 
+#ifdef BH_F3DEX3
+					gfx = displayListCursor++;
+					gSP1Triangle(gfx, 0, 1, 2, 0);
+#else
 					gfx = displayListCursor++; \
 					gfx->words.w1 = __gsSP1Triangle_w1f(0, 1, 2, 0); \
 	gfx->words.w0 = _SHIFTL(G_TRI1,24,8);
+#endif
 					gSP1Triangle(displayListCursor++, 1, 2, 3, 0);
 					gSP1Triangle(displayListCursor++, 4, 5, 6, 0);
 					gSP1Triangle(displayListCursor++, 5, 6, 7, 0);

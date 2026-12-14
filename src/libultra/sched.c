@@ -356,6 +356,10 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
 
     if ((t->state & OS_SC_RCP_MASK) == 0) { /* none of the needs bits set */
 
+#ifdef BH_F3DEX3
+        /* Only the last graphics task in a split frame notifies the client. */
+        if (t->msgQ == NULL) return 1;
+#endif
         assert (t->msgQ);
 
 #ifndef _FINALROM

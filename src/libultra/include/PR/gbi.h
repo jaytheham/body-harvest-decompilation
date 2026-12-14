@@ -20,6 +20,11 @@
 #ifndef _GBI_H_
 #define	_GBI_H_
 
+
+#ifdef BH_F3DEX3
+#include <f3dex3/body_harvest_gbi.h>
+#else
+
 #include <PR/ultratypes.h>
 
 /*
@@ -4568,5 +4573,7 @@ typedef union {
 
 #endif /* _LANGUAGE_C */
 
+
+#endif /* BH_F3DEX3 */
 
 #endif /* _GBI_H_ */

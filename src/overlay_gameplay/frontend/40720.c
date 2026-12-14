@@ -1113,7 +1113,11 @@ void DrawLargeSelectedInventoryItemModel(s32 arg0, s32 arg1, s32 arg2, f32 arg3)
 
 	packet = displayListCursor++; gDPPipeSync(packet);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+#ifdef BH_F3DEX3
+	gSPTexture(packet = displayListCursor++, 0x8000, 0x8000, 0, 0, G_OFF);
+#else
 	packet=displayListCursor++; packet->words.w0=0xBB000000; packet->words.w1=0x80008000;
+#endif
 	func_800039D0_45D0(NULL, NULL, &D_800311A0, matrixCursor);
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);

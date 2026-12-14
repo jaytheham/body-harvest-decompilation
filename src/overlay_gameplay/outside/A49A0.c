@@ -440,7 +440,9 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 	Vtx_t *vtx2;
 	Vtx_t *vtx3;
 	s16 wave;
+#ifndef BH_F3DEX3
 	MapMarkerScratch *scratch;
+#endif
 	s32 absWave;
 	s16 trig = 0;
 	s32 mode;
@@ -517,7 +519,13 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 	vtx0->tc[1] = vtx3->tc[0] = vtx1->tc[0] = vtx1->tc[1] = 0x800;
 
 	gDPPipeSync(displayListCursor++);
+#ifdef BH_F3DEX3
+	gDPSetRenderMode(displayListCursor++,
+	                 IM_RD | CVG_DST_FULL | FORCE_BL | GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
+	                 GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
+#else
 	scratch = (MapMarkerScratch *)displayListCursor++; scratch->command[0] = (s32)0xB900031D; scratch->command[1] = 0x00504240;
+#endif
 	gSPVertex(displayListCursor++, K0_TO_PHYS(vtx0), 4, 0);
 	gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 2, 1, 3, 0);
 	gDPPipeSync(displayListCursor++);
@@ -653,7 +661,7 @@ void func_800970C0_A6070(void)
 	s32 y1;
 	Gfx *gfx;
 	gDPPipeSync(displayListCursor++);
-	gSPClearGeometryMode(displayListCursor++, (0x00000001 | 0x00003000) | 0x00020000);
+	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
 	gDPSetRenderMode(displayListCursor++, (((((((0x8 | 0x40) | 0) | 0) | 0x2000) | (0 << 30)) | (0 << 26)) | (1 << 22)) | (1 << 18), (((((((0x8 | 0x40) | 0) | 0) | 0x2000) | (0 << 28)) | (0 << 24)) | (1 << 20)) | (1 << 16));
 	gDPSetCombineMode(displayListCursor++, G_CC_DECALRGBA, G_CC_DECALRGBA);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 0, 1);
@@ -907,15 +915,28 @@ void SetupMapCameraMatrices(OrbitCam *cam) {
 	mapEyeZ = (f32)((((f32)coss(cam->pitch) / 32768.0) * cam->distance));
 
 	guPerspective(matrixCursor, &perspNorm, (f32)D_80149404, 1.0f, 25.0f, 2000.0f, 1.0f);
+#ifdef BH_F3DEX3
+	gSPPerspNormalize(normalize = displayListCursor++, perspNorm);
+	gSPMatrix(projection0 = displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_LOAD | G_MTX_PROJECTION | G_MTX_NOPUSH);
+	gSPMatrix(projection1 = D_8005BB30++, K0_TO_PHYS(matrixCursor++), G_MTX_LOAD | G_MTX_PROJECTION | G_MTX_NOPUSH);
+#else
 	normalize = displayListCursor++; normalize->words.w0 = 0xBC00000E; normalize->words.w1 = (u32)&perspNorm;
 	projection0 = displayListCursor++; projection0->words.w0 = 0x01030040; projection0->words.w1 = K0_TO_PHYS(matrixCursor);
 	projection1 = D_8005BB30++; projection1->words.w0 = 0x01030040; projection1->words.w1 = K0_TO_PHYS(matrixCursor++);
+#endif
 
 	guLookAt(matrixCursor, D_8014ED0C, mapEyeY, mapEyeZ, cam->targetX, cam->targetY, cam->targetZ, 0.0f, 0.0f, 1.0f);
+#ifdef BH_F3DEX3
+	gSPMatrix(view0 = displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_MUL | G_MTX_PROJECTION | G_MTX_NOPUSH);
+	gSPMatrix(view1 = D_8005BB30++, K0_TO_PHYS(matrixCursor++), G_MTX_MUL | G_MTX_PROJECTION | G_MTX_NOPUSH);
+	gSPMatrix(model0 = displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_LOAD | G_MTX_MODELVIEW | G_MTX_NOPUSH);
+	gSPMatrix(model1 = D_8005BB30++, K0_TO_PHYS(&D_80031160), G_MTX_LOAD | G_MTX_MODELVIEW | G_MTX_NOPUSH);
+#else
 	view0 = displayListCursor++; view0->words.w0 = 0x01010040; view0->words.w1 = K0_TO_PHYS(matrixCursor);
 	view1 = D_8005BB30++; view1->words.w0 = 0x01010040; view1->words.w1 = K0_TO_PHYS(matrixCursor++);
 	model0 = displayListCursor++; model0->words.w0 = 0x01020040; model0->words.w1 = K0_TO_PHYS(&D_80031160);
 	model1 = D_8005BB30++; model1->words.w0 = 0x01020040; model1->words.w1 = K0_TO_PHYS(&D_80031160);
+#endif
 }
 
 void func_8009811C_A70CC(void)

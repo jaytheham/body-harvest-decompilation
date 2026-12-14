@@ -1590,12 +1590,16 @@ void DisplaySignposts(void) {
 	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPSetColorDither(displayListCursor++, G_CD_NOISE);
+#ifdef BH_F3DEX3
+	gSPLightColor(displayListCursor++, LIGHT_1, 0xFFFFFFFF);
+#else
 	scratch.packet = displayListCursor++;
 	scratch.packet->words.w1 = 0xFFFFFFFF;
 	scratch.packet->words.w0 = 0xBC00000A;
 	scratch.packet = displayListCursor++;
 	scratch.packet->words.w1 = 0xFFFFFFFF;
 	scratch.packet->words.w0 = 0xBC00040A;
+#endif
 	gSPLightColor(displayListCursor++, LIGHT_2, 0x808080FF);
 	if (((s32)scratch.packet < (s32)displayListCursor) && ((s32)displayListCursor < (s32)scratch.packet)) {}
 
