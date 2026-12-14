@@ -730,6 +730,8 @@ static void func_802D5DDC_stub(void) {
 }
 
 // US func_802D5DE4_1EEAF4 (src: GUESS, high)
+// mission/event table offset 7 - vehicleinstance 79 is the Javanese Queen in stage 3 
+// this func would remove the GUIDED flag - simply used to unlock the boat, or does this suggest a planned auto-scroller section? hmm
 void ReleaseJavaVehicle79FromPath(void) {
 	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }

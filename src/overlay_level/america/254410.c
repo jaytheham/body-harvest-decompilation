@@ -913,12 +913,14 @@ void func_802D5190_2548D0(void) {
 	buildingInstances[0x3E].statusFlags |= 0x20;
 }
 
+// america mission table offset 5 - runs every frame thru func_80113CEC_122C9C - Nitro Fuel handler for Miller Jeep
 void func_802D51B8_2548F8(void) {
-	if (D_80052B34->typeIndex != 0xA) {
+	if (D_80052B34->typeIndex != 0xA) { // if player is not in jeep, return
 		return;
 	}
 
-	if (func_8000726C_7E6C(4) != 0) {
+	// if nitro fuel has been collected, update jeep's vehiclespecs table for higher max speed + explosion visuals
+	if (func_8000726C_7E6C(4) != 0) { 
 		if (45.0 <= D_80052B34->forwardSpeed) {
 			vehicleTypes[0xA].unk3E = 0x42;
 			vehicleTypes[0xA].maxSpeed = 0x82;

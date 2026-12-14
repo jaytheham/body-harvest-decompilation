@@ -493,9 +493,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		div = 1000.0;
 		for (i = 0; i < 2; i++)
 		{
-			// Play sound effect at vehicle position
-			func_801371B8_146168(0, 0x185, arg0->positionX, arg0->positionY, arg0->positionZ, x + ((f32)(func_800038E0_44E0() % 100) / div));
-			// Spawn particle effect at vehicle position
+			func_801371B8_146168(0, 0x185, arg0->positionX, arg0->positionY, arg0->positionZ, x + ((f32)(func_800038E0_44E0() % 100) / div)); // Play scream sound effect?
 			CreateExplosionChunk(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].unk36 * 2, slot, 1);
 		}
 	}
@@ -503,7 +501,6 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
 		osSyncPrintf("Destroy scud END THE GAME\n");
-		// Create nuke
 		CreateNukeEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 5);
 		// If player is in a vehicle
 		if (D_80052B34->typeIndex != 0)
