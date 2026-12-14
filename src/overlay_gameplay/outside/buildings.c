@@ -862,7 +862,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 
 	for (alienId = 0; alienId != 0xFF; alienId++) {
 		cornerZ1 = alienInstances[alienId].typeIndex;
-		if (cornerZ1 < 3 || cornerZ1 == 0x20) {
+		if (cornerZ1 < ALIEN_FIRST_COMBAT_TYPE || cornerZ1 == ALIEN_MENTAL_HCU) {
 			continue;
 		}
 		radius = alienTypes[cornerZ1].unkC;
@@ -974,7 +974,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 	BuildingInstance *building;
 
 	doorData = D_8015FAD0[arg1].unk1E;
-	if (arg0->typeIndex != 0) {
+	if (arg0->typeIndex != VEHICLE_ADAM) {
 		return;
 	}
 

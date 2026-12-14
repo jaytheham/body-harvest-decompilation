@@ -115,11 +115,11 @@ s32 func_801223B0_131360(EntityInstance *arg0, s16 arg1, s16 arg2, s16 arg3) {
 	type = (EntityDamageType *)func_800FAFB8_109F68((VehicleInstance *)arg0);
 	damageDir = (Atan2s((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2)) - arg0->unk6) + 0x2000;
 
-	if ((arg0->unkC == -2) && (arg0->typeIndex == 0x12) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
+	if ((arg0->unkC == -2) && (arg0->typeIndex == VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC) && (currentLevel == LEVEL_GREECE) && (D_8015FA38 != 0)) {
 		return 0;
 	}
 
-	if (((VehicleInstance *)arg0 == D_80052B34) && (D_80052B34->typeIndex == 0)) {
+	if (((VehicleInstance *)arg0 == D_80052B34) && (D_80052B34->typeIndex == VEHICLE_ADAM)) {
 		D_80157A2C = Atan2s((f32)(arg0->posX - arg1), (f32)(arg0->posZ - arg2));
 		playerStateFlags |= PLAYER_STATE_FLAG_HURT;
 		func_800E0764_EF714(arg3);
@@ -455,14 +455,14 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	{
 		return;
 	}
-	if (arg0->typeIndex != 0)
+	if (arg0->typeIndex != VEHICLE_ADAM)
 	{
 		sp44 = func_800DF038_EDFE8(arg0->positionX, arg0->positionY, arg0->positionZ, vehicleTypes[arg0->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
 	}
 	arg0->hitPoints = 0;
 	if (arg0 == D_80052B34)
 	{
-		if (((arg0->flags & VEHICLE_FLAG_AIRBORNE) && (arg0->typeIndex != 0)) && (gameplayMode == GAMEPLAY_MODE_NORMAL))
+		if (((arg0->flags & VEHICLE_FLAG_AIRBORNE) && (arg0->typeIndex != VEHICLE_ADAM)) && (gameplayMode == GAMEPLAY_MODE_NORMAL))
 		{
 			arg0->fuel = 0;
 			D_801591AC = 6;
@@ -470,7 +470,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			osSyncPrintf("Aeroplane is crashing\n");
 			return;
 		}
-		if ((arg0->typeIndex == 0) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
+		if ((arg0->typeIndex == VEHICLE_ADAM) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
 		{
 			if (waterLevel < D_80052B34->positionY) // if above water, scream?
 			{
@@ -498,12 +498,12 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
-	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xD)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
+	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == VEHICLE_SIBERIA_SCUD_LAUNCHER)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
 		osSyncPrintf("Destroy scud END THE GAME\n");
 		CreateNukeEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 5);
 		// If player is in a vehicle
-		if (D_80052B34->typeIndex != 0)
+		if (D_80052B34->typeIndex != VEHICLE_ADAM)
 		{
 			// Create explosion at vehicle position
 			func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
@@ -518,7 +518,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// Mark target vehicle as destroyed
 	func_800FDD8C_10CD3C(arg0);
 	// If player is in the destroyed vehicle
-	if ((arg0 == D_80052B34) && (arg0->typeIndex != 0))
+	if ((arg0 == D_80052B34) && (arg0->typeIndex != VEHICLE_ADAM))
 	{
 		osSyncPrintf("Disembark force because destroyed vehicle is not human\n");
 		// Eject player from vehicle
@@ -558,7 +558,7 @@ void func_80123E90_132E40(VehicleInstance *arg0, s16 arg1) {
 		damage = ((arg1 * 5) >= 0x100) ? 0xFF : (arg1 * 5);
 
 		func_80001144_1D44(damage, 0xA, 0x14);
-		if (D_80052B34->typeIndex == 0) {
+		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 			D_8014ED42 = 8;
 		} else {
 			D_8014ED46 = 8;
@@ -570,7 +570,7 @@ void func_80123E90_132E40(VehicleInstance *arg0, s16 arg1) {
 		D_8014ED4A = 8;
 	}
 
-	if ((arg0 == D_80052B34) && (D_80052B34->typeIndex == 0) && (playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) && (drowningCounter < 0xC8)) {
+	if ((arg0 == D_80052B34) && (D_80052B34->typeIndex == VEHICLE_ADAM) && (playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) && (drowningCounter < 0xC8)) {
 		drowningCounter = (s16) (s32) ((f32) drowningCounter + (((f32) arg1 / (f32) arg0->hitPoints) * 200.0f));
 		if (drowningCounter >= 0x190) {
 			arg0->hitPoints = 0;
@@ -645,7 +645,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 						}
 
 						if (result != 8) {
-							if ((arg3 == 0x2711) && (entity.vehicle->typeIndex == 0x12) && (currentLevel == LEVEL_GREECE)) {
+							if ((arg3 == 0x2711) && (entity.vehicle->typeIndex == VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC) && (currentLevel == LEVEL_GREECE)) {
 								D_8015FA38 = 1;
 							} else {
 								D_8015FA38 = 0;
@@ -658,7 +658,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 								func_80122524_1314D4(entity.vehicle, (s16)damage, arg0, arg2);
 							}
 							pushScale = -(((f32)(damage << 5) / (f32)(dist + 1)) * 2) / (f32)vehicleTypes[entity.vehicle->typeIndex].unk32;
-							if (entity.vehicle->typeIndex == 0) {
+							if (entity.vehicle->typeIndex == VEHICLE_ADAM) {
 								func_80102D00_111CB0(entity.vehicle, (f32)(((f32)dx * pushScale) / 100.0), (f32)(-pushScale / 10.0), (f32)(((f32)dz * pushScale) / 100.0));
 								D_80052B34->unkA = 0x7FFF;
 								D_80052B34->unk8 = 0;
@@ -683,7 +683,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 	count = 0xFE;
 	do {
 
-		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != 0x12)) && ((entity.alien->stage == 0xFF) || (currentShieldWallIndex == entity.alien->stage)) && (entity.alien->typeIndex != 0)) {
+		if (((u32)arg5 != (u32)entity.alien) && ((currentLevel == LEVEL_COMET) || (entity.alien->typeIndex != ALIEN_BLACK_ADAM)) && ((entity.alien->stage == 0xFF) || (currentShieldWallIndex == entity.alien->stage)) && (entity.alien->typeIndex != ALIEN_NULL)) {
 
 			dx = (arg0 - entity.alien->positionX) >> 2;
 			dy = (arg1 - entity.alien->positionY) >> 2;
@@ -770,7 +770,7 @@ void func_80124C40_133BF0(EntityInstance *arg0, s32 arg1, s16 arg2, s16 arg3)
 	func_80122524_1314D4(arg0, arg1, arg2, arg3);
 	return;
   }
-  if (arg0->typeIndex != 0)
+  if (arg0->typeIndex != ALIEN_NULL)
   {
 	arg1 *= (1.0 - (pct / 100.0));
 	if (arg1 != 0)
@@ -1807,7 +1807,7 @@ void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	s16 value;
 	value = arg3 / ((vehicleTypes[arg0->typeIndex].unk32 >> 6) + 1);
-	if (arg0->typeIndex == 0)
+	if (arg0->typeIndex == VEHICLE_ADAM)
 	{
 		value = value >> 2;
 	}
@@ -1855,7 +1855,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 
 	type = func_800FAFB8_109F68((VehicleInstance *)arg0);
 	if (arg1 == 0) {
-		if (D_801591A8 == 0 && currentLevel == LEVEL_SIBERIA && arg0->typeIndex == 0xC) {
+		if (D_801591A8 == 0 && currentLevel == LEVEL_SIBERIA && arg0->typeIndex == VEHICLE_SIBERIA_SKORPION_RAV) {
 			x = (f32)((func_800038E0_44E0() % 8) * 5 - 0x14);
 		} else {
 			x = (f32)type->unk20;
@@ -2184,7 +2184,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	}
 
 	if ((D_801591A8 == 0) && (arg0 == (EntityInstance *)D_80052B34)) {
-		if (D_80052B34->typeIndex != 0) {
+		if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 			power /= 2;
 		}
 
@@ -2396,7 +2396,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		}
 
-		if (((entry->unk8 >> 8) & 0x20000) && (D_80052B34->typeIndex == 0)) {
+		if (((entry->unk8 >> 8) & 0x20000) && (D_80052B34->typeIndex == VEHICLE_ADAM)) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0x32);
 		}
 	}
@@ -3022,7 +3022,7 @@ void func_8012B26C_13A21C(void)
           if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->positionY + data.alien->unk38))))
           {
             type = entity.alien->typeIndex;
-            if (((type >= 0x1B) && (type < 0x20)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))
+            if (((type >= ALIEN_BOSS) && (type < ALIEN_MENTAL_HCU)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))
             {
               deferredAlien = index;
               continue;
@@ -3761,7 +3761,7 @@ void func_8012E258_13D208(void) {
 	if (activeCount--) {
 		do {
 			vehicle = &vehicleInstances[D_80158E80[activeCount]];
-			if ((currentLevel != LEVEL_JAVA) || (vehicle->typeIndex != 5)) {
+			if ((currentLevel != LEVEL_JAVA) || (vehicle->typeIndex != VEHICLE_JAVA_CABLE_CAR)) {
 				cornersReady = 0;
 				for (i = 0x19; i--;) {
 					entry = &D_8015FAD0[i];

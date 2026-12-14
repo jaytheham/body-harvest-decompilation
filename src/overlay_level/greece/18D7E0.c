@@ -529,7 +529,7 @@ void func_802D4ECC_18D9DC(void) {
 		PlayDialogue(0x100);
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
-	if (D_80052B34->typeIndex != 0) {
+	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
 }
@@ -547,10 +547,10 @@ void ExecuteAirportTraining(void) {
 	}
 
 	if ((D_8004DC58 != 7) && (D_8004DC58 != 6) && (D_8004DC58 != 5)) {
-		if (D_80052B34->typeIndex == 2) { // if player is in green plane, switch to case 7 - ends training missions immediately
+		if (D_80052B34->typeIndex == VEHICLE_GREECE_SAPWORTH_CAMEL) { // if player is in green plane, switch to case 7 - ends training missions immediately
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
-		} else if ((D_80052B34->typeIndex != 3) && (greeceAirportTrainingTimer >= 0x1F5)) { // if player exits training plane, switch to case 7 (ends mission)
+		} else if ((D_80052B34->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) && (greeceAirportTrainingTimer >= 0x1F5)) { // if player exits training plane, switch to case 7 (ends mission)
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
 			vehicleLockCategory[greeceTrainingVehicleIndex] = 2; // lock the training plane
@@ -618,7 +618,7 @@ void ExecuteAirportTraining(void) {
 		break;
 
 	case 6: // move to case 7 (ending mission) after player exits training plane
-		if (D_80052B34->typeIndex != 3) {
+		if (D_80052B34->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) {
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
 		}
@@ -1038,7 +1038,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 	osSyncPrintf("(%d,%d)\n", D_80157F8C, D_80157F8E);
 
 	if (D_80157F94 != 0xFF) {
-		if (alienInstances[D_80157F94].typeIndex == 0) {
+		if (alienInstances[D_80157F94].typeIndex == ALIEN_NULL) {
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
@@ -1170,7 +1170,7 @@ void func_802D6D20_18F830(void) {
 		break;
 
 	case 0x5:
-		if (D_80052B34->typeIndex == 7) {
+		if (D_80052B34->typeIndex == VEHICLE_GREECE_PANZERKAMPFWAGEN) {
 			SetObjective(6);
 		}
 		break;
@@ -1635,7 +1635,7 @@ void func_802D8150_190C60(u8 arg0)
 		if (parentAlienIndex != 0xFF)
 		{
 			parentAlien = &alienInstances[parentAlienIndex];
-			if (parentAlien->typeIndex == 0x1A)
+			if (parentAlien->typeIndex == ALIEN_PROCESSOR)
 			{
 				parentAlien->unk24 = (u8)(parentAlien->unk24 - 1);
 			}
@@ -2193,7 +2193,7 @@ void func_802D9964_192474(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802D962C_19213C(arg0, sp4A, sp4C);
-	if (D_80052B34->typeIndex == 0) // if player is not in a vehicle
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) // if player is not in a vehicle
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}
@@ -2668,7 +2668,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 			{
 				sp94 = D_80052B34->positionX - alienInstances[arg0].positionX;
 				sp90 = D_80052B34->positionZ - alienInstances[arg0].positionZ;
-				if ((sp9F == 0x1D) || (sp9F == 0x1F))
+				if ((sp9F == ALIEN_GREECE_CRAB_UPPER_LEFT_ARM) || (sp9F == ALIEN_GREECE_CRAB_UPPER_RIGHT_ARM))
 				{
 					sp98 = 0x3C;
 				}
@@ -2676,7 +2676,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				{
 					sp98 = 0x2A;
 				}
-				if (D_80052B34->typeIndex == 0)
+				if (D_80052B34->typeIndex == VEHICLE_ADAM)
 				{
 					func_80123AC4_132A74(D_80052B34);
 				}

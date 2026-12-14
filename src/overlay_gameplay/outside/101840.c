@@ -1084,8 +1084,8 @@ void func_800F4DB0_103D60(void) {
 			walker = &D_80158000[i];
 			if (((i + (u32)D_80052A8C) & 0xF) == 0) {
 				if ((((walker->limbs[0].unk22 == 2) || (walker->limbs[0].unk22 == 4) || (walker->limbs[0].unk22 == 8)) ? 1 : 0) == 0 && walker->limbs[0].unk22 != 0x10) {
-					if ((alienInstances[walker->alienIdx].typeIndex == 0) || !(alienInstances[walker->alienIdx].flags & 0x80000) || ((alienInstances[walker->alienIdx].flags & 0x80000) && (i != (u32)(alienInstances[walker->alienIdx].flags & 7)))) {
-						if (alienInstances[walker->alienIdx].typeIndex != 0) {
+					if ((alienInstances[walker->alienIdx].typeIndex == ALIEN_NULL) || !(alienInstances[walker->alienIdx].flags & 0x80000) || ((alienInstances[walker->alienIdx].flags & 0x80000) && (i != (u32)(alienInstances[walker->alienIdx].flags & 7)))) {
+						if (alienInstances[walker->alienIdx].typeIndex != ALIEN_NULL) {
 							if (alienInstances[walker->alienIdx].flags & 0x600) {
 								FreeActiveObject(walker->alienIdx);
 								CreateColoredExplosionEffect(alienInstances[walker->alienIdx].positionX, alienInstances[walker->alienIdx].positionY, alienInstances[walker->alienIdx].positionZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);

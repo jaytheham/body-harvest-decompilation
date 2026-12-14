@@ -78,7 +78,7 @@ void ActivateBeacon(s32 arg0, s32 arg1) {
 // Check A-button press to activate beacon
 void func_800A5B30_B4AE0(s32 arg0, s16 arg1) {
 	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) != 0) &&
-		(D_80052B34->typeIndex == 0) &&
+		(D_80052B34->typeIndex == VEHICLE_ADAM) &&
 		(D_8004794C == 0) &&
 		(D_80048188 != 1)) {
 		ActivateBeacon((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
@@ -940,7 +940,7 @@ void func_800A854C_B74FC(void)
 			deltaZ = (D_80052B34->positionZ - powerupItems[i].positionZ);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
-			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
+			sp78 = (D_80052B34->typeIndex == VEHICLE_ADAM) ? 0x96 : 0x12C;
 
 			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
 			{

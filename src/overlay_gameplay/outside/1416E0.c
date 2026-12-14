@@ -200,8 +200,8 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		}
 
 		vehicleType = D_80052B34->typeIndex;
-		if (((vehicleType == 0) && (D_80160104 != 0)) || ((vehicleType != 0) && (D_80160104 == 0))) {
-			if (vehicleType == 0) {
+		if (((vehicleType == VEHICLE_ADAM) && (D_80160104 != 0)) || ((vehicleType != VEHICLE_ADAM) && (D_80160104 == 0))) {
+			if (vehicleType == VEHICLE_ADAM) {
 				if (arg0->nearFarMode == 1) {
 					arg0->radiusTarget = 0x12C;
 				} else if (arg0->nearFarMode == 2) {
@@ -233,7 +233,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			vehicleType = D_80052B34->typeIndex;
 		}
 
-		if (vehicleType == 0) {
+		if (vehicleType == VEHICLE_ADAM) {
 			func_80133288_142238(arg0);
 		} else {
 			func_80133934_1428E4(arg0);
@@ -1256,7 +1256,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	f32 temp_f0;
 	s16 temp_s0;
 
-	if ((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == 0xF)) {
+	if ((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == VEHICLE_SIBERIA_PROTO_RNV)) {
 		arg0->nearFarMode = 1;
 		arg0->pitchTarget = 0x71C;
 		arg0->radiusTarget = arg1;
@@ -1681,7 +1681,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 		return;
 	}
 	player = D_80052B34;
-	if (player->typeIndex != 0)
+	if (player->typeIndex != VEHICLE_ADAM)
 	{
 		return;
 	}
@@ -1736,7 +1736,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	}
 
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) &&
-		D_80052B34->typeIndex == 0 &&
+		D_80052B34->typeIndex == VEHICLE_ADAM &&
 		func_800A3CD0_B2C80() != 0)
 	{
 		func_80136570_145520();

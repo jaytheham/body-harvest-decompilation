@@ -241,11 +241,6 @@ typedef enum MessageId {
 	MESSAGE_BROKEN_INDEX = 0xD6 // new (src: EXE, medium)
 } MessageId; // new (src: GUESS, medium)
 
-/* Index into vehicleTypes. */
-typedef enum VehicleTypeIndex {
-	VEHICLE_TYPE_ON_FOOT = 0 // new (src: GUESS, high)
-} VehicleTypeIndex; // new (src: GUESS, high)
-
 typedef struct {
 	/* 0x00 */ f32 v0;
 	/* 0x04 */ f32 v1;

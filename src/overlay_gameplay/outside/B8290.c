@@ -115,7 +115,7 @@ void func_800A9738_B86E8(u8 arg0, s32 arg1)
 	for (i = 0; i < 4; i++)
 	{
 		idx = a->alienIds[i];
-		if (alienInstances[idx].typeIndex != 0)
+		if (alienInstances[idx].typeIndex != ALIEN_NULL)
 		{
 			alienInstances[idx].flags |= arg1;
 		}
@@ -132,7 +132,7 @@ void func_800A9820_B87D0(u8 arg0, s32 arg1)
 	for (i = 0; i < 4; i++)
 	{
 		idx = a->alienIds[i];
-		if (alienInstances[idx].typeIndex != 0)
+		if (alienInstances[idx].typeIndex != ALIEN_NULL)
 		{
 			alienInstances[idx].flags &= ~arg1;
 		}

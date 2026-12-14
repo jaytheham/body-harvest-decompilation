@@ -90,7 +90,7 @@ void GenerateVehicleShadow(void) {
 		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
 	} else {
 		D_801575A4 = D_802C4080;
-		if ((D_80052B34->typeIndex == 0) || (D_80052B34->typeIndex == 0x13)) {
+		if ((D_80052B34->typeIndex == VEHICLE_ADAM) || (D_80052B34->typeIndex == VEHICLE_ALPHA_I)) {
 			return;
 		}
 	}
@@ -143,7 +143,7 @@ void GenerateVehicleShadow(void) {
 		osSyncPrintf(".");
 	}
 
-	if (D_80052B34->typeIndex != 0) {
+	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		gSPDisplayList(displayListCursor++, StripModelToBones(vehicleType->modelDL, 1));
 	} else {
 		gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
@@ -343,7 +343,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		return;
 	}
 
-	if ((arg0->unkC != -2) && (arg0->typeIndex == 2)) {
+	if ((arg0->unkC != -2) && (arg0->typeIndex == ALIEN_HCU)) {
 		return;
 	}
 
@@ -380,9 +380,9 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	if ((void*)arg0 == D_80052B34) {
 		typeIndex = D_80052B34->typeIndex;
 
-		if ((typeIndex == 0) || (typeIndex == 0x13)) {
+		if ((typeIndex == VEHICLE_ADAM) || (typeIndex == VEHICLE_ALPHA_I)) {
 			data.texture = D_5000000;
-			if (typeIndex == 0) {
+			if (typeIndex == VEHICLE_ADAM) {
 				width = arg1->shadowWidth * 0.55;
 				depth = arg1->shadowDepth * 0.55;
 			}
@@ -392,7 +392,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	} else if (arg0->unkC == -2) {
 		typeIndex = arg0->typeIndex;
 
-		if (typeIndex == 0x13) {
+		if (typeIndex == VEHICLE_ALPHA_I) {
 			data.texture = D_5000000;
 		} else {
 			data.texture = &D_802C4080[typeIndex << 10];

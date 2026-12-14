@@ -10148,20 +10148,20 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 	if ((func_800038E0_44E0() % 100) < (arg0 + 30)) {
 		switch (currentLevel) {
 			case LEVEL_GREECE:
-				if ((D_80052B34->typeIndex == 4) || (D_80052B34->typeIndex == 7) || (D_80052B34->typeIndex == 8) || (D_80052B34->typeIndex == 0x10)) {
+				if ((D_80052B34->typeIndex == VEHICLE_GREECE_CRUISER) || (D_80052B34->typeIndex == VEHICLE_GREECE_PANZERKAMPFWAGEN) || (D_80052B34->typeIndex == VEHICLE_GREECE_MK_I_CROCODILE) || (D_80052B34->typeIndex == VEHICLE_GREECE_LIFEBOAT)) {
 					shouldClamp = 1;
 				}
 				break;
 
 			case LEVEL_JAVA:
 				switch (D_80052B34->typeIndex) {
-					case 5:
+					case VEHICLE_JAVA_CABLE_CAR:
 						return;
 
-					case 7:
-					case 8:
-					case 0xE:
-					case 0x10:
+					case VEHICLE_JAVA_HOWITZER:
+					case VEHICLE_JAVA_JAGDPANTHER:
+					case VEHICLE_JAVA_TIGER:
+					case VEHICLE_JAVA_LIFEBOAT:
 						shouldClamp = 1;
 						break;
 
@@ -10173,7 +10173,7 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 			case LEVEL_AMERICA: {
 				s32 vehicleType;
 				vehicleType = D_80052B34->typeIndex;
-				if ((vehicleType == 1) || (vehicleType == 5) || (vehicleType == 0xE)) {
+				if ((vehicleType == VEHICLE_AMERICA_SAND_MINX) || (vehicleType == VEHICLE_AMERICA_DUSTY) || (vehicleType == VEHICLE_AMERICA_RGM_PATON)) {
 					shouldClamp = 1;
 				}
 				break;
@@ -10181,11 +10181,11 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 
 			case LEVEL_SIBERIA:
 				switch (D_80052B34->typeIndex) {
-					case 2:
+					case VEHICLE_SIBERIA_DOZER:
 						skipSecondCall = 1;
 						shouldClamp = 1;
 						break;
-					case 0x11:
+					case VEHICLE_SIBERIA_LOCOMOV:
 						shouldClamp = 1;
 						break;
 					default:
@@ -10222,7 +10222,7 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 		speed = -arg0->forwardSpeed;
 	}
 
-	if (arg0->typeIndex == 0) {
+	if (arg0->typeIndex == VEHICLE_ADAM) {
 		if ((func_800038E0_44E0_U16() % 30) < (speed + 10)) {
 			func_800DEED0_EDE80(
 				D_80052B34->positionX + (func_800038E0_44E0_U16() % 28) - 14,

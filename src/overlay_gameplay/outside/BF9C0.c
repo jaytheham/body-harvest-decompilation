@@ -3680,7 +3680,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	playerZCopy = playerZ;
 	func_800DF9C8_EE978(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x78, 0, 0);
 
-	if ((D_80052B34->typeIndex != 7) || !(D_80052B34->forwardSpeed < 0.0f)) {
+	if ((D_80052B34->typeIndex != VEHICLE_DEBUG_BUMP_TYPE_SLOT_7) || !(D_80052B34->forwardSpeed < 0.0f)) {
 		randVal = func_800038E0_44E0();
 		func_80102D00_111CB0(D_80052B34,
 			(f32)(0x10 - ((randVal & 0xFF) / 8)),
@@ -3693,7 +3693,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	D_80052B34->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->unk24 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 
-	if (D_80052B34->typeIndex == 0) {
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		func_80124170_133120(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
 		func_80124118_1330C8(D_80052B34, 0x96);
 	}
