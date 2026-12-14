@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-14T18:49:09Z",
-  "commit": "0df8b449b",
-  "commit_timestamp": "2026-12-15T07:44:48+13:00",
+  "generated": "2026-12-14T19:09:04Z",
+  "commit": "2edc65a2d",
+  "commit_timestamp": "2026-12-15T08:07:47+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -2201,7 +2201,7 @@
       "asm_stubs": 0,
       "total": 31,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/108BF0.c",
@@ -2211,7 +2211,7 @@
       "asm_stubs": 0,
       "total": 188,
       "matched_pct": 100.0,
-      "contributor": "goliath2526"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/1312D0.c",
@@ -2221,7 +2221,7 @@
       "asm_stubs": 0,
       "total": 53,
       "matched_pct": 100.0,
-      "contributor": "goliath2526"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/1312D0_rodata.c",
@@ -2271,7 +2271,7 @@
       "asm_stubs": 0,
       "total": 32,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/7F220.c",
@@ -2281,7 +2281,7 @@
       "asm_stubs": 0,
       "total": 16,
       "matched_pct": 100.0,
-      "contributor": "goliath2526"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_gameplay/outside/857E0.c",
@@ -2611,7 +2611,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "goliath2526"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/america/alien_types.c",
@@ -2791,7 +2791,7 @@
       "asm_stubs": 0,
       "total": 64,
       "matched_pct": 100.0,
-      "contributor": "goliath2526"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/greece/alien_types.c",
@@ -2881,7 +2881,7 @@
       "asm_stubs": 0,
       "total": 103,
       "matched_pct": 100.0,
-      "contributor": "goliath2526"
+      "contributor": "jaytheham"
     },
     {
       "path": "overlay_level/java/alien_types.c",
@@ -3057,22 +3057,8 @@
   "contributors": [
     {
       "name": "jaytheham",
-      "files": 90,
-      "matched": 1853,
-      "non_matching": 0,
-      "asm_stubs": 0
-    },
-    {
-      "name": "goliath2526",
-      "files": 6,
-      "matched": 498,
-      "non_matching": 0,
-      "asm_stubs": 0
-    },
-    {
-      "name": "LunarLaurus",
-      "files": 54,
-      "matched": 379,
+      "files": 98,
+      "matched": 2414,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3080,6 +3066,13 @@
       "name": "Jay",
       "files": 144,
       "matched": 324,
+      "non_matching": 0,
+      "asm_stubs": 0
+    },
+    {
+      "name": "LunarLaurus",
+      "files": 52,
+      "matched": 316,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3409,7 +3402,7 @@
     },
     {
       "date": "2026-12-13",
-      "commit": "0df8b44",
+      "commit": "2edc65a",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

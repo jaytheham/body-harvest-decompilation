@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14T18:49:40Z",
-  "commit": "0df8b449bd71686fe8a184d6129b2f91c6a7d81e",
+  "generated": "2026-12-14T19:09:25Z",
+  "commit": "2edc65a2db21d9888370dd40d43bbb6efd6103eb",
   "version": "eu",
   "kinds": {
     "functions": {
@@ -127,18 +127,18 @@
     },
     "types": {
       "kind": "types",
-      "total": 742,
-      "named": 626,
+      "total": 741,
+      "named": 625,
       "unnamed": 116,
       "segment_address": 0,
       "by_source": {
         "EXE": 1,
         "TRACE": 0,
-        "GUESS": 10,
+        "GUESS": 9,
         "untagged": 615
       },
       "by_tier": {
-        "high": 6,
+        "high": 5,
         "medium": 5,
         "low": 0,
         "none": 615
@@ -157,8 +157,8 @@
           "segment_address": 0
         },
         "include/structs.h": {
-          "total": 362,
-          "named": 248,
+          "total": 361,
+          "named": 247,
           "unnamed": 114,
           "segment_address": 0
         },
@@ -200,8 +200,8 @@
         }
       },
       "excluding_libultra": {
-        "total": 369,
-        "named": 253,
+        "total": 368,
+        "named": 252,
         "unnamed": 116,
         "segment_address": 0
       }
@@ -4081,18 +4081,18 @@
     },
     "enum_members": {
       "kind": "enum_members",
-      "total": 332,
-      "named": 312,
+      "total": 331,
+      "named": 311,
       "unnamed": 20,
       "segment_address": 0,
       "by_source": {
         "EXE": 3,
         "TRACE": 1,
-        "GUESS": 29,
+        "GUESS": 28,
         "untagged": 279
       },
       "by_tier": {
-        "high": 17,
+        "high": 16,
         "medium": 16,
         "low": 0,
         "none": 279
@@ -4194,12 +4194,6 @@
           "unnamed": 0,
           "segment_address": 0
         },
-        "VehicleTypeIndex": {
-          "total": 1,
-          "named": 1,
-          "unnamed": 0,
-          "segment_address": 0
-        },
         "VehicleFlags": {
           "total": 16,
           "named": 12,
@@ -4232,8 +4226,8 @@
         }
       },
       "excluding_libultra": {
-        "total": 236,
-        "named": 216,
+        "total": 235,
+        "named": 215,
         "unnamed": 20,
         "segment_address": 0
       }
