@@ -1084,6 +1084,7 @@ void func_800FC7E0_10B790(s8 arg0, s8 arg1, s16 *arg2, s16 *arg3) {
 	}
 }
 
+// initialize NPC vehicle path following during level/vehicle initialization
 void func_800FC90C_10B8BC(VehicleInstance *arg0, s16 *arg1) {
 	s16 sp36;
 	s16 sp34;
@@ -1114,6 +1115,7 @@ void func_800FC90C_10B8BC(VehicleInstance *arg0, s16 *arg1) {
 	}
 }
 
+// vehicleinstances initialization when file loads; only one call through func_80070440_7F3F0
 void func_800FCA5C_10BA0C(void) {
 	VehicleInstance *vehicle;
 	VehicleType *type;
@@ -1236,11 +1238,13 @@ void func_800FCA5C_10BA0C(void) {
 		if ((spawn->unk6 != 0) || (i == 0)) {
 			vehicle->flags |= 0x8000 | VEHICLE_FLAG_NEEDS_COLLISION;
 		}
+		// type 0x12 = the boulder blocking Red Mountain; meaning if stage 1 has been beaten, do not spawn the boulder 
 		if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0x12) && (beaconsDeployed > 0)) {
 			vehicle->flags &= 0x7FFF;
 		}
+		// america type 0xD is the unused Alien Tank- meaning the NPC pathing func runs for every vehicle EXCEPT that, probably just to avoid bugs
 		if ((spawn->unkC & 0x400) && ((currentLevel != LEVEL_AMERICA) || (vehicle->typeIndex != 0xD))) {
-			func_800FC90C_10B8BC(vehicle, &spawn->unk0);
+			func_800FC90C_10B8BC(vehicle, &spawn->unk0); // initialize NPC pathing; func immediately above this one
 		}
 		spawnValue = spawn->unkA;
 		if ((s32)(u32)spawnValue == 1) {
@@ -1305,6 +1309,7 @@ void func_800FD218_10C1C8(void) {
 	D_80159304 = func_800065A4_71A4(0, 0x6E, D_80159310 * 2978);
 }
 
+// case 1 from func_800FD410_10C3C0
 void func_800FD2AC_10C25C(void) {
 	if (D_80052B34->fuel != 0 && D_8015920C == 0) {
 		D_8015930E = 1;
@@ -1313,6 +1318,7 @@ void func_800FD2AC_10C25C(void) {
 	}
 }
 
+// case 3 from func_800FD410_10C3C0
 void func_800FD2F8_10C2A8(void) {
 	if (D_80052B34->fuel != 0 && D_8015920C == 0) {
 		D_8015930E = 1;
@@ -1321,6 +1327,7 @@ void func_800FD2F8_10C2A8(void) {
 	}
 }
 
+// case 7 from func_800FD410_10C3C0
 void func_800FD344_10C2F4(void) {
 	if (D_80052B34->fuel != 0 && D_8015920C == 0) {
 		D_8015930E = 1;
@@ -1331,6 +1338,7 @@ void func_800FD344_10C2F4(void) {
 
 extern void func_800FD218_10C1C8(void);
 
+// case 5 from func_800FD410_10C3C0 ; notably, doesnt check for fuel like other cases, and immediately flags vehicle airborne
 void func_800FD390_10C340(void) {
 	if (D_8015920C == 0) {
 		D_8015930E = 1;
@@ -1342,22 +1350,24 @@ void func_800FD390_10C340(void) {
 	}
 }
 
+// called as part of vehicle activation when player enters a new vehicle
+// check vehicle's 0x58 value in vehicletypes table; seem to all be flying vehicles; many vehicles have 0 so no case happens
 void func_800FD410_10C3C0(VehicleType *type) {
 	switch (type->unk58) {
-	case 1:
+	case 1: // greece green plane, training plane, red plane; java b25 eagle, p48 gryphon, zero plane
 		func_800FD2AC_10C25C();
 		break;
-	case 3:
+	case 3: // java gyrocopter; america hughes, huey; siberia hangman b, vtol, mk3 halo
 		func_800FD2F8_10C2A8();
 		break;
-	case 5:
+	case 5: // america alien tank
 		func_800FD390_10C340();
 		break;
-	case 7:
+	case 7: // america ufo
 		func_800FD344_10C2F4();
 		break;
 	}
-
+	// java type 7 is the Howitzer (only one instance in the Shield Generator area); set its default aiming pitch slightly elevated above normal
 	if ((currentLevel == LEVEL_JAVA) && (((s32) (type - vehicleTypes)) == 7)) {   
 		D_80159318 = -0xFB4;
 	}
@@ -1523,24 +1533,24 @@ void func_800FDC30_10CBE0(s16 arg0) {
 	switch (currentLevel) {
 	case LEVEL_GREECE:
 		switch (v->typeIndex) {
-		case 0x11:
+		case 0x11: // plane training target balloons
 			i = 127;
 			v2 = &vehicleInstances[127];
 			do {
-				if ((v2->typeIndex == 0x11) && (v2->flags & 0x8000)) {// if Plane Training Target?
+				if ((v2->typeIndex == 0x11) && (v2->flags & 0x8000)) {
 					return;
 				}
 				v2--;
 			} while (i--);
-			D_8004DC58 = 5;
+			D_8004DC58 = 5; // sets case 5 in Greece's ExecuteAirportTraining- targets destroyed and waiting for player to land plane
 			break;
-		case 0xC:
-			AddToHumanKilledCount(0xA);// ambulance dying
+		case 0xC: // Ambulance
+			AddToHumanKilledCount(0xA); // failing ambulance mission adds 10 to human counter; 2 more are added by a different func since ambulance is an NPC vehicle
 			return;
 		}
 		break;
 	case LEVEL_SIBERIA:
-		if (v->typeIndex == 0xE) {
+		if (v->typeIndex == 0xE) { // scud missile!
 			func_800FDB00_10CAB0();
 		}
 		break;
@@ -4952,6 +4962,7 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 	}
 }
 
+// destroyed vehicle handler for airborne Hangman B, MK3 Halo, Hugh's 500, Huey, and Gyrocopter - spiraling/rotating crash
 void func_80108B48_117AF8(VehicleInstance *arg0) {
 	s16 temp_a1;
 	s16 temp;
@@ -5005,6 +5016,7 @@ void func_80108B48_117AF8(VehicleInstance *arg0) {
 	}
 }
 
+// airborne destroyed vehicle physics handler for most vehicles; separate spiraling crash for helicopter types is in func_80108B48_117AF8
 void func_80108CA8_117C58(VehicleInstance *arg0) {
 	arg0->unk8 = arg0->unk8 + arg0->unk24;
 	arg0->unkA = arg0->unkA + arg0->unk26;
@@ -5258,6 +5270,7 @@ void func_801098E8_118898(VehicleInstance *vehicle) {
 	}
 }
 
+// used to return the vehicleinstances address of the java cable car (vehicletype 5 - only one single instance exists)
 VehicleInstance *func_80109960_118910(void)
 {
   s32 i;
@@ -5589,6 +5602,7 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->yawVeloci
 	}
 }
 
+// Cable Car handling for java - only call is thru func_80113CEC_122C9C
 void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	s16 temp_a2;
 	s16 sp84;
@@ -5725,6 +5739,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	D_80159250 = 0;
 }
 
+// updater for greece vehicle type 0x11 - plane targets used during airplane training - holds them completely stationary
 void func_8010B5C8_11A578(VehicleInstance *arg0, VehicleType *arg1) {
 	SetVehicleForwardSpeed(arg0, 0.0f);
 	arg0->incrementX = 0.0f;
@@ -5793,6 +5808,7 @@ s32 func_8010B970_11A920(u8 *arg0, VehicleInstance *arg1) {
 	return 0;
 }
 
+// case 0 from a switch in func_80113CEC_122C9C
 void func_8010BA04_11A9B4(void) {
 	VehicleType *type;
 	s32 pad1;
@@ -5896,6 +5912,7 @@ void func_8010BA04_11A9B4(void) {
 		}
 	}
 
+	// America type 3 is Mr Lolly; special handling for the truck music when pressing Z?
 	if ((D_80050AD4 >= 2) && ((currentLevel != LEVEL_AMERICA) || (D_80052B34->typeIndex != 3))) {
 		func_8000345C_405C(0x2000);
 	}
@@ -5905,6 +5922,7 @@ void func_8010BA04_11A9B4(void) {
 	}
 }
 
+// case 2 from a switch in func_80113CEC_122C9C
 void func_8010C14C_11B0FC(void) {
 	static s32 state = 0;
 	static s32 timer;
@@ -5979,6 +5997,7 @@ void func_8010C14C_11B0FC(void) {
 	}
 }
 
+// case 4 from a switch in func_80113CEC_122C9C
 void func_8010C454_11B404(void) {
 	VehicleInstance *vehicle;
 
@@ -8428,7 +8447,7 @@ s32 ResolveVehicleCollision(VehicleInstance *arg0) {
 	}
 
 	if (var_a2 != 0) {
-		if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xE)) {
+		if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == 0xE)) { // if scud missile
 			func_800FDB58_10CB08(arg0);
 			return 1;
 		}
@@ -8473,8 +8492,8 @@ s32 ResolveVehicleCollision(VehicleInstance *arg0) {
 	return 0;
 }
 
-
 // US func_80113CEC_122C9C
+// part of main doGameplay loop - substantial vehicleinstances updater function with some level-specific handling
 void UpdateVehicles(void) {
 	s32 remainingVehicles;
 	u32 vehicleIndex;
@@ -8508,9 +8527,12 @@ void UpdateVehicles(void) {
 	if (D_80159300 != 0) {
 		D_80159300 -= 1;
 	}
+
+	// Nitro Fuel speed/visual handler for Miller Jeep - calls func_802D51B8_2548F8
 	if (currentLevel == LEVEL_AMERICA) {
 		RunLevelMissionFunction(5, 0);
 	}
+
 	D_801591F0 = (f32)((f64)D_80047726 / 1000.0);
 	D_801591EC = (f32)((f64)D_80047728 / 1000.0);
 	cornerOffsetsVehicle = 0;
@@ -8552,17 +8574,24 @@ void UpdateVehicles(void) {
 				SetVehiclePositionZ(D_80052B34, (f32) ((((f64) (f32) shortValue / 32768.0) * 2 * (f64)radius) + (f64) z));
 			}
 		}
+
+		// if player is in UFO, massive forward speed adjustment
 		if ((D_80052B34->typeIndex == 0x11) && (currentLevel == LEVEL_AMERICA)) {
 			SetVehicleForwardSpeed(D_80052B34, 40.0f);
 		} else {
 			SetVehicleForwardSpeed(D_80052B34, 8.0f);
 		}
+
 		D_80052B34->incrementX = 0.0f;
 		D_80052B34->incrementZ = 0.0f;
 	}
+
+	// if in Croc Tank, run visual updates for the tank tread animation - calls func_802D6F7C_18FA8C
 	if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 8)) {
 		RunLevelMissionFunction(0x17, 0);
 	}
+
+	// height check to flag vehicle as underwater or not
 	value = func_800F9D24_108CD4(D_80052B34->positionX, D_80052B34->positionZ);
 	waterHeight = waterLevel;
 	if (((waterHeight - 0x24) >= value) && (waterHeight >= D_80052B34->positionY)) {
@@ -8570,6 +8599,7 @@ void UpdateVehicles(void) {
 	} else {
 		D_80159320 &= ~0x1000;
 	}
+
 	if (gameplayMode != GAMEPLAY_MODE_UNKB) {
 		playerType = D_80052B34->typeIndex;
 		if ((playerType == 0) && (D_80159300 == 0)) {
@@ -8725,6 +8755,7 @@ void UpdateVehicles(void) {
 						func_80015674_16274(weaponTable[D_80159236].unkC);
 					}
 				}
+				// Greece vehicletype 0xC Ambulance takes 32767 damage from touching water; failsafe for the bridge mission?
 				if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == 0xC) && (waterLevel >= vehicle->positionY)) {
 					func_80123E90_132E40(vehicle, 0x7FFF);
 				}
@@ -8749,12 +8780,13 @@ void UpdateVehicles(void) {
 				}
 				D_80159244 = 0;
 				typeIndex = vehicle->typeIndex;
-				if ((typeIndex == 5) && (currentLevel == LEVEL_JAVA)) {
+				// java vehicletype 5 is Cable Car
+				if ((typeIndex == 5) && (currentLevel == LEVEL_JAVA)) { 
 					func_8010ADA4_119D54(vehicle, type);
 					vehiclePrevFacing = vehicle->facing;
 					vehiclePrevPitch = vehicle->unkA;
 					vehiclePrevRoll = vehicle->unk8;
-
+				// greece vehicletype 0x11 is the target balloon used during airplane training - holds them stationary
 				} else if ((typeIndex == 0x11) && (currentLevel == LEVEL_GREECE)) {
 					func_8010B5C8_11A578(vehicle, type);
 					vehiclePrevFacing = vehicle->facing;
@@ -8808,6 +8840,7 @@ void UpdateVehicles(void) {
 					if ((vehicle == D_80052B34) && (D_801591AC == 6)) {
 						destroyedType = vehicle->typeIndex;
 						if (vehicleTypes[destroyedType].typeFlags & 0x20000000) {
+							// airborne crash handler branch for Hangman B, MK3 Halo, Hugh's 500, Huey, and Gyrocopter
 							if (((currentLevel == LEVEL_SIBERIA) && (destroyedType == 5)) || ((currentLevel == LEVEL_SIBERIA) && (destroyedType == 9)) || ((currentLevel == LEVEL_AMERICA) && (destroyedType == 8)) || ((currentLevel == LEVEL_AMERICA) && (destroyedType == 7)) || ((currentLevel == LEVEL_JAVA) && (destroyedType == 6))) {
 								func_80108B48_117AF8(vehicle);
 							} else {
@@ -8892,7 +8925,7 @@ void UpdateVehicles(void) {
 					}
 				}
 				if (ResolveVehicleCollision(vehicle) == 0) {
-					if ((currentLevel == LEVEL_JAVA) && (vehicle->typeIndex == 1)) {
+					if ((currentLevel == LEVEL_JAVA) && (vehicle->typeIndex == 1)) { // java type 1 = Ack Ack turret
 						SetVehiclePositionX(vehicle, vehiclePrevX);
 						SetVehiclePositionZ(vehicle, vehiclePrevZ);
 						vehicle->facing = vehiclePrevFacing;
@@ -8922,6 +8955,7 @@ void UpdateVehicles(void) {
 			}
 		}
 	}
+	// run the Locomov + Poison Tank Car updater when in Siberia
 	if (currentLevel == LEVEL_SIBERIA) {
 		func_80115CC0_124C70();
 	}
@@ -9012,9 +9046,9 @@ void func_80115A74_124A24(void) {
 	s32 xRange;
 	s32 zRange;
 
-	if ((currentLevel == LEVEL_GREECE) && !(D_80159320 & 0x400000) && (D_80052B34->typeIndex == 3)) {
+	if ((currentLevel == LEVEL_GREECE) && !(D_80159320 & 0x400000) && (D_80052B34->typeIndex == 3)) { // type 3 is training plane
 		D_80159320 |= 0x400000;
-		RunLevelMissionFunction(7, 0);
+		RunLevelMissionFunction(7, 0); // calls Greece func StartAirportTraining
 		setRandomSeed(0xFEEDABED);
 		xRange = 12;
 		zRange = 10;
@@ -9022,7 +9056,7 @@ void func_80115A74_124A24(void) {
 			VehicleInstance *vehicle;
 
 			vehicle = &vehicleInstances[i];
-			vehicle->typeIndex = 0x11;
+			vehicle->typeIndex = 0x11; // type 0x11 = training target balloons
 			func_800FAE84_109E34(vehicle);
 			do {
 				SetVehiclePositionX(vehicle, (f32)(((func_800038E0_44E0() % xRange) + 0x4B) << 8));
@@ -9043,6 +9077,8 @@ void func_80115A74_124A24(void) {
 	func_800FAD10_109CC0();
 }
 
+// called per frame, only when in Siberia, thru vehicleinstance updater func_80113CEC_122C9C 
+// movement/orientation for Locomov and poison tank cars following (vehicletypes 0x11 and 0x12)
 void func_80115CC0_124C70(void)
 {
 	VehicleInstance *var_s0;

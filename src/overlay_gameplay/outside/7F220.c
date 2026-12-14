@@ -107,7 +107,7 @@ void func_80070420_7F3D0(func_80070420_7F3D0_UnkArg0* arg0) {
 	func_8007679C_8574C(arg0->unk9);
 }
 
-/// Inits data after save file started
+/// Inits data after save file started; suggest "initializeLevelRuntime"
 void func_80070440_7F3F0(void)
 {
 	s16 spawnX;
