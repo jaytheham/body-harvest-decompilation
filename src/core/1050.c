@@ -262,6 +262,10 @@ void func_80000AD4_16D4(BhAudioBuf *arg0)
 	}
 }
 
+/* osVirtualToPhysical() without the call: the sample buffers are in KSEG0, where it
+ * returns K0_TO_PHYS(). Any other address still goes through it. */
+#define AUDIO_DMA_PHYSICAL(ptr) (IS_KSEG0(ptr) ? (u32)K0_TO_PHYS(ptr) : osVirtualToPhysical(ptr))
+
 s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
 	u8 *buffer;
 	Unk80042DB8 *dmaBuffer;
@@ -283,7 +287,7 @@ s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
 			previous = dmaBuffer;
 			if (bufferEnd >= addr + len) {
 				dmaBuffer->unkC = D_800431A0;
-				return osVirtualToPhysical(&dmaBuffer->unk10[addr - dmaBuffer->unk8]);
+				return AUDIO_DMA_PHYSICAL(&dmaBuffer->unk10[addr - dmaBuffer->unk8]);
 			}
 			dmaBuffer = dmaBuffer->unk0;
 		} while (dmaBuffer != NULL);
@@ -315,7 +319,7 @@ s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
 	dmaBuffer->unkC = D_800431A0;
 	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &audioDmaMesgQueue);
 	D_80031300_31F00 += 1;
-	addr = osVirtualToPhysical(buffer);
+	addr = AUDIO_DMA_PHYSICAL(buffer);
 	if (offset * 0) {}
 	return addr + offset;
 }
