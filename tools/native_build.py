@@ -403,7 +403,13 @@ def build(args):
     run([sys.executable, "tools/filter_undefined_syms.py", paths["undefined_auto"], paths["ld"], undefined_auto,
          paths["undefined"]],
         quiet=args.quiet)
-    ldflags = ["-T", paths["ld"], "-T", paths["undefined"], "-T", undefined_auto,
+    # Arrange code for the instruction cache when the version has a link order (tools/link_order.py).
+    linker_script = paths["ld"]
+    order_file = ROOT / f"link_order.{args.version}.txt"
+    if order_file.exists():
+        linker_script = f'{paths["build"]}/bh.{args.version}.ordered.ld'
+        run([sys.executable, "tools/link_order.py", paths["ld"], order_file, linker_script], quiet=args.quiet)
+    ldflags = ["-T", linker_script, "-T", paths["undefined"], "-T", undefined_auto,
                "-Map", f'{paths["build"]}/bh.{args.version}.map', "--no-check-sections"]
     if args.version == "us":
         # Only bh.ld selects sections from libultra_rom.a; bh.eu.ld links libultra from extracted asm.
