@@ -195,8 +195,8 @@ void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2)
 	s16 var_v1;
 
 	sp36 = Atan2s((f32)(D_80052B34->positionZ - arg1), (f32)(D_80052B34->positionX - arg0)) - cameraViewYaw;
-	sp34 = ((150.0 * ((f32)sins(sp36) / 32768.0)) + (displayWidth >> 1));
-	var_v1 = ((150.0 * ((f32)coss(sp36) / 32768.0)) + (screenHeight >> 1));
+	sp34 = ((150.0 * ((f32)sins(sp36) * (1.0 / 32768.0))) + (displayWidth >> 1));
+	var_v1 = ((150.0 * ((f32)coss(sp36) * (1.0 / 32768.0))) + (screenHeight >> 1));
 	if (sp34 > 0x117)
 	{
 		sp34 = 0x117;

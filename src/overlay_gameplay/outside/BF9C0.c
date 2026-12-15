@@ -1104,7 +1104,7 @@ void func_800B33BC_C236C(s32 arg0) {
 		sp1C = cosf(0.5759139f); sp20 = sinf(0.5759139f);
 	}
 	coss_val = coss(arg0);
-	cullConeAngle = func_80003740_4340((f32)((f64)(sp20 / sp1C) / ((f64)(f32)coss_val / 32768.0))) * 2;
+	cullConeAngle = func_80003740_4340((f32)((f64)(sp20 / sp1C) / ((f64)(f32)coss_val * (1.0 / 32768.0)))) * 2;
 	if ((s16)arg0 >= 0x2E39) {
 		cullConeAngle = 0x8000;
 	}
@@ -1213,10 +1213,10 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	if (D_8013D9B0_14C960 != 0) {
 		if (D_8013D9B0_14C960 >= 0x3D) {
 			timer = D_8013D9B0_14C960 - 0x3C;
-			f0 = (f32)((1.0 - ((f32)coss((u16)((u32)(((f32)timer / 15.0f) * 32768.0f))) / 32768.0)) / 2);
+			f0 = (f32)((1.0 - ((f32)coss((u16)((u32)(((f32)timer / 15.0f) * 32768.0f))) * (1.0 / 32768.0))) / 2);
 		} else {
 			timer = D_8013D9B0_14C960;
-			f0 = (f32)((((f32)coss((u16)((u32)(((f32)timer / 60.0f) * 32768.0f))) / 32768.0) + 1.0) / 2);
+			f0 = (f32)((((f32)coss((u16)((u32)(((f32)timer / 60.0f) * 32768.0f))) * (1.0 / 32768.0)) + 1.0) / 2);
 		}
 	}
 
@@ -1758,8 +1758,8 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	waveStart = sDrawingExtendedTerrain ? D_8014F89C - 0x77 : loadWindowCenterX >> 8;
 	for (x = 0; x < sTerrainPatchSize; x++) {
 		phase = D_80052A8C * 900U + (waveStart + x) * 0x58AC;
-		waveSin[x] = (f32)sins(phase) / 32768.0f;
-		waveCos[x] = (f32)coss(phase) / 32768.0f;
+		waveSin[x] = (f32)sins(phase) * (1.0f / 32768.0f);
+		waveCos[x] = (f32)coss(phase) * (1.0f / 32768.0f);
 	}
 	for (z = 0; z < sTerrainPatchSize; z++) {
 		ringRow = &TERRAIN_TILE(rows[z].ring, 0);
@@ -2429,12 +2429,12 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	angle = Atan2s((f32)(s16)diffX, (f32)(s16)diffZ) - arg5;
 	angle += cullConeAngle / 2;
 
-	if ((s16)((((f32)sins(angle) / 32768.0) * dist)) < -(u16)arg2) {
+	if ((s16)((((f32)sins(angle) * (1.0 / 32768.0)) * dist)) < -(u16)arg2) {
 		return 0;
 	}
 
 	angle -= cullConeAngle;
-	if ((s16)((((f32)sins(angle) / 32768.0) * dist)) > (u16)arg2) {
+	if ((s16)((((f32)sins(angle) * (1.0 / 32768.0)) * dist)) > (u16)arg2) {
 		return 0;
 	}
 
@@ -3656,10 +3656,10 @@ void func_800BC760_CB710(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 
 	for (; vertexIndex < 10; vertexIndex++) {
 
-		x = (s16)(s32)((((f32)coss(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) / 32768.0) * (f64)innerRadius) + arg4);
-		x = (s16)(s32)((((f32)coss((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) / 32768.0) * 14.0) + (f64)x);
-		y = (s16)(s32)((((f32)sins(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) / 32768.0) * (f64)innerRadius) + arg4);
-		y = (s16)(s32)((((f32)sins((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) / 32768.0) * 14.0) + (f64)y);
+		x = (s16)(s32)((((f32)coss(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) * (1.0 / 32768.0)) * (f64)innerRadius) + arg4);
+		x = (s16)(s32)((((f32)coss((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) * (1.0 / 32768.0)) * 14.0) + (f64)x);
+		y = (s16)(s32)((((f32)sins(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) * (1.0 / 32768.0)) * (f64)innerRadius) + arg4);
+		y = (s16)(s32)((((f32)sins((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) * (1.0 / 32768.0)) * 14.0) + (f64)y);
 
 		if (D_80052B58 < (phase * 4) + 0x64) {
 			alpha = D_80052B58;
@@ -3682,10 +3682,10 @@ void func_800BC760_CB710(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 
 	for (vertexIndex = 0; vertexIndex < 10; vertexIndex++) {
 
-		x = (s16)(s32)((((f32)coss(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) / 32768.0) * (f64)outerRadius) + arg4);
-		x = (s16)(s32)((((f32)coss((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) / 32768.0) * 7.0) + (f64)x);
-		y = (s16)(s32)((((f32)sins(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) / 32768.0) * (f64)outerRadius) + arg4);
-		y = (s16)(s32)((((f32)sins((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) / 32768.0) * 7.0) + (f64)y);
+		x = (s16)(s32)((((f32)coss(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) * (1.0 / 32768.0)) * (f64)outerRadius) + arg4);
+		x = (s16)(s32)((((f32)coss((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) * (1.0 / 32768.0)) * 7.0) + (f64)x);
+		y = (s16)(s32)((((f32)sins(((D_80052A8C * 0x64) + ((vertexIndex << 0x10) / 10))) * (1.0 / 32768.0)) * (f64)outerRadius) + arg4);
+		y = (s16)(s32)((((f32)sins((((vertexIndex << 0x10) / 3) + (D_80052A8C * 0x708))) * (1.0 / 32768.0)) * 7.0) + (f64)y);
 
 		if (D_80052B58 < 0xB4 - (phase * 6)) {
 			alpha = D_80052B58;
@@ -4267,10 +4267,10 @@ void func_800BED30_CDCE0(void) {
 	if ((u32)D_8013D9B0_14C960 > 0U) {
 		if (D_8013D9B0_14C960 >= 0x3D) {
 			timer = D_8013D9B0_14C960 - 0x3C;
-			lightFactor = ((1.0 - ((f32)coss((((timer / 15.0f) * 32768.0f))) / 32768.0)) / 2);
+			lightFactor = ((1.0 - ((f32)coss((((timer / 15.0f) * 32768.0f))) * (1.0 / 32768.0))) / 2);
 		} else {
 			work.timer = D_8013D9B0_14C960;
-			lightFactor = ((((f32)coss((((work.timer / 60.0f) * 32768.0f))) / 32768.0) + 1.0) / 2);
+			lightFactor = ((((f32)coss((((work.timer / 60.0f) * 32768.0f))) * (1.0 / 32768.0)) + 1.0) / 2);
 		}
 
 		for (paletteIndex = 0; paletteIndex < 0x100; paletteIndex++) {
@@ -4294,14 +4294,14 @@ void func_800BED30_CDCE0(void) {
 
 		if ((D_8013D9B0_14C960 - 1) >= 0x3D) {
 			work.timer = D_8013D9B0_14C960 - 0x3D;
-			lightFactor = ((1.0 - ((f32)coss((((work.timer / 15.0f) * 32768.0f))) / 32768.0)) / 2);
+			lightFactor = ((1.0 - ((f32)coss((((work.timer / 15.0f) * 32768.0f))) * (1.0 / 32768.0))) / 2);
 		} else {
 			if (D_8013D9B0_14C960 > 0) {
 				timer = (D_8013D9B0_14C960 - 1);
 			} else {
 				timer = (s16)D_8013D9B0_14C960;
 			}
-			lightFactor = ((((f32)coss((((timer / 60.0f) * 32768.0f))) / 32768.0) + 1.0) / 2);
+			lightFactor = ((((f32)coss((((timer / 60.0f) * 32768.0f))) * (1.0 / 32768.0)) + 1.0) / 2);
 		}
 		func_80004A38_5638(skyBackDrop, &red, &green, &blue);
 		

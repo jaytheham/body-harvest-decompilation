@@ -597,7 +597,7 @@ s16 LerpS16(s16 arg0, s16 arg1, u16 arg2) {
 s16 func_800065A4_71A4(s16 arg0, s16 arg1, u16 arg2)
 {
 	s32 sins_val = sins(((short) ((s32) arg2 >> 1)) - 0x4000);
-	return (f32) arg0 + ((arg1 - arg0) * ((f32) ((((f32) sins_val / 32768.0) * 0.5f) + 0.5)));
+	return (f32) arg0 + ((arg1 - arg0) * ((f32) ((((f32) sins_val * (1.0 / 32768.0)) * 0.5f) + 0.5)));
 }
 
 s16 func_800067B4_73B4(s16 arg0, s16 arg1, u16 arg2, s16 arg3, s16 arg4)
@@ -608,11 +608,11 @@ s16 func_800067B4_73B4(s16 arg0, s16 arg1, u16 arg2, s16 arg3, s16 arg4)
 	if (arg2 < 0x4001)
 	{
 		sins_if = sins(arg2 - 0x4000);
-		return (arg0 + (temp_f0 * ((f32)((sins_if / 32768.0) + 1.0))));
+		return (arg0 + (temp_f0 * ((f32)((sins_if * (1.0 / 32768.0)) + 1.0))));
 	}
 
-	sins_if = (((((f32)sins((((arg2 - 0x4000) * 1.5) - 16384.0))) / 32768.0) + 1.0) * 0.5);
-	return (arg1 + (arg4 * (sins_if * (((f32)sins(arg2 * arg3)) / 32768.0))));
+	sins_if = (((((f32)sins((((arg2 - 0x4000) * 1.5) - 16384.0))) * (1.0 / 32768.0)) + 1.0) * 0.5);
+	return (arg1 + (arg4 * (sins_if * (((f32)sins(arg2 * arg3)) * (1.0 / 32768.0)))));
 }
 
 void func_800069FC_75FC(void)

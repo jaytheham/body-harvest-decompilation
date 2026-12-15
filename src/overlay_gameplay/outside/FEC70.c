@@ -758,8 +758,8 @@ s32 func_800F1134_1000E4(void) {
 			if (D_80157F8E == 0) {
 				D_80157FDC[i] = func_800DA6F0_E96A0(focusX, ringY, focusZ, 1);
 			} else {
-				xOffset = ((f32)coss(i * 0x2AAA) / 32768.0) * (D_80157F8E * 40);
-				zOffset = ((f32)sins(i * 0x2AAA) / 32768.0) * (D_80157F8E * 40);
+				xOffset = ((f32)coss(i * 0x2AAA) * (1.0 / 32768.0)) * (D_80157F8E * 40);
+				zOffset = ((f32)sins(i * 0x2AAA) * (1.0 / 32768.0)) * (D_80157F8E * 40);
 				func_800D9B14_E8AC4(focusX + xOffset, ringY, focusZ + zOffset, D_80157FDC[i]);
 			}
 		}

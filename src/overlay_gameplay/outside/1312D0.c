@@ -214,7 +214,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		
 		negArg7 = sqrtf((arg5 * arg5) + (arg7 * arg7));
 		sinPitch = sins(sp72); sp5C = sins((u16)(0x4000 - sp72));
-		arg6 = (f32)((((f32)sinPitch / 32768.0) * negArg7) / ((f32)sp5C / 32768.0));
+		arg6 = (f32)((((f32)sinPitch * (1.0 / 32768.0)) * negArg7) / ((f32)sp5C * (1.0 / 32768.0)));
 	} else {
 		negArg7 = sqrtf((arg5 * arg5) + (arg7 * arg7));
 		sp72 = Atan2s(negArg7, arg6);
@@ -250,12 +250,12 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		if ((arg0 == D_80052B34) && (arg1->unk13 < 0x32)) {
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = coss(D_80052B34->direction);
-			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementX));
+			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch * (1.0 / 32768.0)) * ((f32)sp5C * (1.0 / 32768.0)) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementX));
 			sinPitch = sins(D_80052B34->elevation);
-			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch / 32768.0) * D_80052B34->forwardSpeed) + D_80052B34->incrementY));
+			entry->unk14 = (f32)(entry->unk14 + ((((f32)sinPitch * (1.0 / 32768.0)) * D_80052B34->forwardSpeed) + D_80052B34->incrementY));
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = sins(D_80052B34->direction);
-			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementZ));
+			entry->unk18F32 = (f32)(entry->unk18F32 + ((((f32)sinPitch * (1.0 / 32768.0)) * ((f32)sp5C * (1.0 / 32768.0)) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementZ));
 		}
 	}
 
@@ -1820,8 +1820,8 @@ void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
 	}
 	func_80102DDC_111D8C(arg0, arg1, arg2, value);
 
-	arg0->unk26 = -(((f32)coss((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
-	arg0->unk24 = -(((f32)sins((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
+	arg0->unk26 = -(((f32)coss((s16)((arg0->facing - arg1) + 0x7FFF))) * (1.0 / 32768.0)) * (value << 8);
+	arg0->unk24 = -(((f32)sins((s16)((arg0->facing - arg1) + 0x7FFF))) * (1.0 / 32768.0)) * (value << 8);
 	arg0->flags |= 1;
 }
 
@@ -2631,10 +2631,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				s16 c;
 
 				c = coss((u16)(D_80052B34->facing - D_80052B2C->heading));
-				spawned->unk10 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->unk13);
-				spawned->unk14 = (f32)((f64)(f32)sins((u16)(D_80159318 + 0x1770)) / 32768.0 * (f64)entry->unk13);
+				spawned->unk10 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) * (1.0 / 32768.0)) * ((f64)(f32)c * (1.0 / 32768.0))) * (f64)entry->unk13);
+				spawned->unk14 = (f32)((f64)(f32)sins((u16)(D_80159318 + 0x1770)) * (1.0 / 32768.0) * (f64)entry->unk13);
 				c = sins((u16)(D_80052B34->facing - D_80052B2C->heading));
-				spawned->unk18F32 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->unk13);
+				spawned->unk18F32 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) * (1.0 / 32768.0)) * ((f64)(f32)c * (1.0 / 32768.0))) * (f64)entry->unk13);
 			} else {
 				spawned->unk10 = len;
 				spawned->unk18F32 = normZ;
@@ -2833,9 +2833,9 @@ void func_8012B26C_13A21C(void)
           }
         }
         if (D_8015EB90[i].unk0) {} if (D_8015EB90[i].unk8) {} /* Preserve X/Z/Y reload order. */
-        deltaX = (s32) (((((f32) coss((u16) data.ctrl->unk4)) / 32768.0) * data.ctrl->unk8) * data.ctrl->unk0);
+        deltaX = (s32) (((((f32) coss((u16) data.ctrl->unk4)) * (1.0 / 32768.0)) * data.ctrl->unk8) * data.ctrl->unk0);
         height = (s32) (((f32) data.ctrl->unk6) * data.ctrl->unk0);
-        deltaZ = (s32) (((((f32) sins((u16) data.ctrl->unk4)) / 32768.0) * data.ctrl->unk8) * data.ctrl->unk0);
+        deltaZ = (s32) (((((f32) sins((u16) data.ctrl->unk4)) * (1.0 / 32768.0)) * data.ctrl->unk8) * data.ctrl->unk0);
       }
       else
       {
@@ -3230,7 +3230,7 @@ void func_8012B26C_13A21C(void)
                 spawnAngle = (s16) (func_800038E0_44E0() & 0xFFFF);
                 cosValue = coss((u16) spawnAngle);
                 height = sins((u16) spawnAngle);
-                spawned = func_801226F8_1316A8((VehicleInstance *) spawnPos, &weaponTable[95], 0, 0, 0, (f32) ((((f64) ((f32) cosValue)) / 32768.0) * 100.0), 0.0f, (f32) ((((f64) ((f32) height)) / 32768.0) * 100.0));
+                spawned = func_801226F8_1316A8((VehicleInstance *) spawnPos, &weaponTable[95], 0, 0, 0, (f32) ((((f64) ((f32) cosValue)) * (1.0 / 32768.0)) * 100.0), 0.0f, (f32) ((((f64) ((f32) height)) * (1.0 / 32768.0)) * 100.0));
                 if (spawned != NULL)
                 {
                   spawned->unk24 = D_8015EB90[i].unk24;
@@ -3872,8 +3872,8 @@ void func_8012E258_13D208(void) {
 											case 1:
 											SetVehiclePositionY(vehicle, (f32)top);
 											vehicle->incrementY = 0.0f;
-											MoveVehicleX(vehicle, (f32)((f64)entry->unkC / 65536.0));
-											MoveVehicleZ(vehicle, (f32)((f64)entry->unk14 / 65536.0));
+											MoveVehicleX(vehicle, (f32)((f64)entry->unkC * (1.0 / 65536.0)));
+											MoveVehicleZ(vehicle, (f32)((f64)entry->unk14 * (1.0 / 65536.0)));
 											if (entry->unk20 != NULL) {
 												entry->unk20(vehicle, (s16)i);
 											}

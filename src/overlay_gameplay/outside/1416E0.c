@@ -409,9 +409,9 @@ void func_801333D0_142380(CameraState *arg0) {
 	D_80157578 = arg0->unk58;
 	arg0->radiusTarget = 0xB9;
 	temp_f20 = 30.0f;
-	sp3C.x = (f32)(vehicle->positionX - (((f32)coss((u16)arg0->unk58) / 32768.0) * temp_f20));
+	sp3C.x = (f32)(vehicle->positionX - (((f32)coss((u16)arg0->unk58) * (1.0 / 32768.0)) * temp_f20));
 	sp3C.y = (f32)(vehicle->positionY + 0x4B);
-	sp3C.z = (f32)(vehicle->positionZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * temp_f20));
+	sp3C.z = (f32)(vehicle->positionZ - (((f32)sins((u16)arg0->unk58) * (1.0 / 32768.0)) * temp_f20));
 	func_801336CC_14267C(arg0, &sp3C);
 }
 
@@ -474,9 +474,9 @@ void func_801336CC_14267C(CameraState *arg0, Vec3f *arg1) {
 	arg0->yawTarget = 0x4000 - temp_s0;
 	arg0->pitchTarget = arg0->unk5C;
 	sp20 = 100.0f;
-	arg0->unk24 = (f32) ((((f32) coss((u16) temp_s0) / 32768.0) * sp20) + arg1->x);
-	arg0->unk28 = (f32) ((((f32) sins((u16) -arg0->unk5C) / 32768.0) * sp20) + arg1->y);
-	arg0->unk2C = (f32) ((((f32) sins((u16) arg0->unk58) / 32768.0) * sp20) + arg1->z);
+	arg0->unk24 = (f32) ((((f32) coss((u16) temp_s0) * (1.0 / 32768.0)) * sp20) + arg1->x);
+	arg0->unk28 = (f32) ((((f32) sins((u16) -arg0->unk5C) * (1.0 / 32768.0)) * sp20) + arg1->y);
+	arg0->unk2C = (f32) ((((f32) sins((u16) arg0->unk58) * (1.0 / 32768.0)) * sp20) + arg1->z);
 }
 
 // AI - Vehicle camera update
@@ -542,9 +542,9 @@ void func_80133A54_142A04(CameraState *arg0) {
 
 	arg0->radiusTarget = 0x73;
 	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].unkC * 2);
-	sp44.x = (f32)(vehicle->positionX - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
+	sp44.x = (f32)(vehicle->positionX - (((f32)coss(arg0->unk58) * (1.0 / 32768.0)) * sp40));
 	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->positionY + 0x32);
-	sp44.z = (f32)(vehicle->positionZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
+	sp44.z = (f32)(vehicle->positionZ - (((f32)sins((u16)arg0->unk58) * (1.0 / 32768.0)) * sp40));
 
 	func_801336CC_14267C(arg0, &sp44);
 }
@@ -559,10 +559,10 @@ void func_80133C9C_142C4C(Vec3f *arg0, Vec3f *arg1, void *arg2, s16 arg3, u32 ar
 	s32 sp28;
 	s32 var_v0;
 
-	sp38 = (f32)((f32)sins(arg3) / 32768.0);
-	sp34 = (f32)((f32)coss(arg3) / 32768.0);
-		sp40 = (f32)((f32)sins(arg4) / 32768.0);
-		temp_f0 = (f32)((f32)coss(arg4) / 32768.0);
+	sp38 = (f32)((f32)sins(arg3) * (1.0 / 32768.0));
+	sp34 = (f32)((f32)coss(arg3) * (1.0 / 32768.0));
+		sp40 = (f32)((f32)sins(arg4) * (1.0 / 32768.0));
+		temp_f0 = (f32)((f32)coss(arg4) * (1.0 / 32768.0));
 
 	sp44.x = 0.0f;
 	sp44.y = 0.0f;
@@ -681,7 +681,7 @@ void func_80133F28_142ED8(CameraState *arg0) {
 			} else {
 				var_a0 = -temp_v0;
 			}
-			arg0->unk62 = (s16)(((f32)var_a0 / 32768.0f) * 1024.0f);
+			arg0->unk62 = (s16)(((f32)var_a0 * (1.0f / 32768.0f)) * 1024.0f);
 		} else {
 			if (arg0->unk64 < 0x320) {
 				arg0->unk64 = 0x320;
@@ -867,8 +867,8 @@ void func_8013493C_1438EC(CameraState *arg0, Unk80052B2C *arg1) {
 	*temp_a0 = temp_v0;
 	var_s0 = (s16) ((s16) arg1->unk3C >> 8);
 	var_s1 = (s16) ((s16) arg1->unk3E >> 8);
-	var_f2 = (f32) ((((f32) sins(*temp_a0) / 32768.0) * D_801493A8) + arg0->unkC + 256.0);
-	var_f0 = (f32) ((((f32) coss(cameraViewYaw) / 32768.0) * D_801493A8) + arg0->unk14 + 256.0);
+	var_f2 = (f32) ((((f32) sins(*temp_a0) * (1.0 / 32768.0)) * D_801493A8) + arg0->unkC + 256.0);
+	var_f0 = (f32) ((((f32) coss(cameraViewYaw) * (1.0 / 32768.0)) * D_801493A8) + arg0->unk14 + 256.0);
 	temp_f12 = 30719.0f;
 	if (temp_f12 < var_f2) {
 		var_f2 = temp_f12;
@@ -910,8 +910,8 @@ void func_8013493C_1438EC(CameraState *arg0, Unk80052B2C *arg1) {
 			var_s1 -= 1;
 		} while (temp_s3 < var_s1);
 	}
-	D_80031404 = (f32) ((f32) sins((u16)(cameraViewYaw + 0x4000)) / 32768.0);
-	D_8003140C = (f32) ((f32) coss((u16)(cameraViewYaw + 0x4000)) / 32768.0);
+	D_80031404 = (f32) ((f32) sins((u16)(cameraViewYaw + 0x4000)) * (1.0 / 32768.0));
+	D_8003140C = (f32) ((f32) coss((u16)(cameraViewYaw + 0x4000)) * (1.0 / 32768.0));
 	temp_a1 = &D_801493C0;
 	temp_a3 = &D_801493BC;
 	temp_a2 = &D_801493C8;
@@ -1185,9 +1185,9 @@ void func_801354C0_144470(CameraState *arg0) {
 	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->positionY;
 	arg0->unk38 = (f32)v1->positionZ;
 	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
-	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->facing) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
+	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->facing) * (1.0 / 32768.0)) * (f64)var_f2 + (f64)arg0->unk30);
 	arg0->unk28 = arg0->unk34;
-	arg0->unk2C = (f32)(((f64)(f32)sins((u16)v1->facing) / 32768.0) * (f64)var_f2 + (f64)arg0->unk38);
+	arg0->unk2C = (f32)(((f64)(f32)sins((u16)v1->facing) * (1.0 / 32768.0)) * (f64)var_f2 + (f64)arg0->unk38);
 }
 
 // AI - Vehicle camera yaw interpolation

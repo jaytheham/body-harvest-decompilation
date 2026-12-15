@@ -720,8 +720,8 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 		return arg1;
 	}
 
-	f26 = (f32)(((f32)sins((u16)(alienInstances[arg0].unk6 - 0x4000)) / 32768.0) * 256.0);
-	f24 = (f32)(((f32)coss((u16)(alienInstances[arg0].unk6 - 0x4000)) / 32768.0) * -256.0);
+	f26 = (f32)(((f32)sins((u16)(alienInstances[arg0].unk6 - 0x4000)) * (1.0 / 32768.0)) * 256.0);
+	f24 = (f32)(((f32)coss((u16)(alienInstances[arg0].unk6 - 0x4000)) * (1.0 / 32768.0)) * -256.0);
 
 	if (alienInstances[arg0].speed < 0)
 	{
@@ -734,9 +734,9 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	case 0:
 		i = sins(alienInstances[arg0].unk6);
 		heading = alienInstances[arg0].unk6;
-		sp78 = (((f32)i / 32768.0) * alienTypes[typeIndex].shadowWidth * 2 +
+		sp78 = (((f32)i * (1.0 / 32768.0)) * alienTypes[typeIndex].shadowWidth * 2 +
 						  inst->positionX);
-		sp76 = (inst->positionZ - (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].shadowWidth * 2));
+		sp76 = (inst->positionZ - (((f32)coss(heading) * (1.0 / 32768.0)) * alienTypes[typeIndex].shadowWidth * 2));
 		break;
 
 	case 1:
@@ -747,8 +747,8 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 	case 2:
 		i = sins(alienInstances[arg0].unk6);
 		heading = alienInstances[arg0].unk6;
-		sp78 = (inst->positionX - (((f32)i / 32768.0) * alienTypes[typeIndex].shadowWidth * 2));
-		sp76 = (((f32)coss(heading) / 32768.0) * alienTypes[typeIndex].shadowWidth * 2 +
+		sp78 = (inst->positionX - (((f32)i * (1.0 / 32768.0)) * alienTypes[typeIndex].shadowWidth * 2));
+		sp76 = (((f32)coss(heading) * (1.0 / 32768.0)) * alienTypes[typeIndex].shadowWidth * 2 +
 						  inst->positionZ);
 		break;
 	}
@@ -827,7 +827,7 @@ void func_8008E978_9D928(u8 arg0, s32 arg1)
 	{
 		sp2C = 0x300;
 	}
-	alienInstances[arg0].velocityY = -((s16)(((f32)sins(alienInstances[arg0].unkA) / 32768.0) * sp2C));
+	alienInstances[arg0].velocityY = -((s16)(((f32)sins(alienInstances[arg0].unkA) * (1.0 / 32768.0)) * sp2C));
 }
 
 // AI - Gravity with type-driven height offset
@@ -886,7 +886,7 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 	{
 		temp2 = 0x100;
 	}
-	alienInstances[arg0].velocityY = -((s16)((((f32)sins(alienInstances[arg0].unkA)) / 32768.0) * temp2));
+	alienInstances[arg0].velocityY = -((s16)((((f32)sins(alienInstances[arg0].unkA)) * (1.0 / 32768.0)) * temp2));
 }
 
 // AI - Apply gravity using type height offset
@@ -1279,9 +1279,9 @@ void func_8008FF54_9EF04(u8 arg0, s32 *arg1, s32 *arg2, s32 *arg3)
 	z = D_8014DD50[root].unk4 + D_8014DD50[child].unk4;
 	angle = D_8014DD50[child].unkA;
 
-	y += ((-50.0 * ((f32)coss(angle) / 32768.0)) - (65.0 * ((f32)sins(angle) / 32768.0)));
+	y += ((-50.0 * ((f32)coss(angle) * (1.0 / 32768.0))) - (65.0 * ((f32)sins(angle) * (1.0 / 32768.0))));
 
-	z += ((-50.0 * ((f32)sins(angle) / 32768.0)) + (65.0 * ((f32)coss(angle) / 32768.0)));
+	z += ((-50.0 * ((f32)sins(angle) * (1.0 / 32768.0))) + (65.0 * ((f32)coss(angle) * (1.0 / 32768.0))));
 
 	func_80128428_1373D8(&alienInstances[arg0], (s16)x, (s16)y, (s16)z, arg1, arg2, arg3);
 }
@@ -2021,8 +2021,8 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 
 		if ((&alienInstances[arg0])->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 		{
-			sp60 = (f32)((f64)(f32)sins(temp_s0->unk6 - 0x4000) / 32768.0);
-			sp5C = (f32)-((f64)(f32)coss(temp_s0->unk6 - 0x4000) / 32768.0);
+			sp60 = (f32)((f64)(f32)sins(temp_s0->unk6 - 0x4000) * (1.0 / 32768.0));
+			sp5C = (f32)-((f64)(f32)coss(temp_s0->unk6 - 0x4000) * (1.0 / 32768.0));
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp5A].unk0, D_8014DD50[sp5A].unk2, D_8014DD50[sp5A].unk4 + 0x1E,
 					 &sp74.value, &sp70.value, &sp6C.value);
 			func_800DE9B8_ED968(sp74.half[1], sp70.half[1], sp6C.half[1], 0xFF);
@@ -2181,7 +2181,7 @@ void func_800920C0_A1070(u8 arg0)
 
 				func_80128288_137238(D_80052B34, alienInstances[arg0].unk6, (s16)(scale * 1000.0), (s16)(scale * 1500.0));
 
-				sp6C = (f32)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+				sp6C = (f32)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) * (1.0 / 32768.0));
 				fx = coss((u16)(alienInstances[arg0].unk6 + 0x4000));
 				CreateDirectionalSparksEffect(
 				D_80052B34->positionX,
@@ -2189,7 +2189,7 @@ void func_800920C0_A1070(u8 arg0)
 				D_80052B34->positionZ,
 				(s8)(sp6C * 127.0f),
 				0x50,
-				(s8)((f32)-((f64)(f32)fx / 32768.0) * 127.0f),
+				(s8)((f32)-((f64)(f32)fx * (1.0 / 32768.0)) * 127.0f),
 				0x3C,
 				0x80,
 				0x14,
@@ -2240,7 +2240,7 @@ void func_800920C0_A1070(u8 arg0)
 			}
 
 			angle = alienInstances[arg0].unk2C * 0x17E8;
-			D_8014DD50[sp86].unk6 = (s16)(((f32)sins(angle) / 32768.0) * 50.0);
+			D_8014DD50[sp86].unk6 = (s16)(((f32)sins(angle) * (1.0 / 32768.0)) * 50.0);
 		}
 		else
 		{
@@ -2270,7 +2270,7 @@ void func_800920C0_A1070(u8 arg0)
 
 				if (((alienInstances[arg0].unk2C + 5) % 10) == 0)
 				{
-					sp6C = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+					sp6C = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) * (1.0 / 32768.0));
 					fx = coss((u16)(alienInstances[arg0].unk6 + 0x4000));
 					CreateSpurtEffect(
 					(s16)sp78,
@@ -2278,7 +2278,7 @@ void func_800920C0_A1070(u8 arg0)
 					(s16)sp70,
 					(s8)(sp6C * 127.0f),
 					0,
-					(s8)((f32)-((f64)(f32)fx / 32768.0) * 127.0f),
+					(s8)((f32)-((f64)(f32)fx * (1.0 / 32768.0)) * 127.0f),
 					0x28,
 					3,
 					0xC,
@@ -2674,8 +2674,8 @@ s16 func_8009395C_A290C(u8 arg0, s16 arg1)
 	f32 sp20;
 	s16 sp1E;
 	s16 sp1F;
-	sp24 = ((f32)coss(arg1) / 32768.0) * 30.0;
-	sp20 = ((f32)sins(arg1) / 32768.0) * 30.0;
+	sp24 = ((f32)coss(arg1) * (1.0 / 32768.0)) * 30.0;
+	sp20 = ((f32)sins(arg1) * (1.0 / 32768.0)) * 30.0;
 	sp1E = GetTerrainHeightFixed((alienInstances[arg0].positionX - sp24),
 							   (alienInstances[arg0].positionZ - sp20)) >>
 		   8;
@@ -3082,8 +3082,8 @@ void func_80094BE0_A3B90(u8 arg0)
 	if ((func_80085E2C_94DDC(arg0, sp37, 0x4000) == 0) && (alienInstances[arg0].unk1E == 0))
 	{
 		typeIndex = alienInstances[arg0].typeIndex;
-		alienTypes[typeIndex].unk20 = ((((f32)sins(D_8014DD50[sp37].unk6))) / 32768.0) * 50.0;
-		alienTypes[typeIndex].unk24 = ((((f32)coss(D_8014DD50[sp37].unk6))) / 32768.0) * 50.0;
+		alienTypes[typeIndex].unk20 = ((((f32)sins(D_8014DD50[sp37].unk6))) * (1.0 / 32768.0)) * 50.0;
+		alienTypes[typeIndex].unk24 = ((((f32)coss(D_8014DD50[sp37].unk6))) * (1.0 / 32768.0)) * 50.0;
 		func_80086A34_959E4(arg0, 0, (func_800870D8_96088(0x80, 0x18) - (u16)D_8014DD50[sp37].unk6));
 		alienInstances[arg0].unk24++;
 		if (alienInstances[arg0].unk24 == 3)

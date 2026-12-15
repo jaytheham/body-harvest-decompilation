@@ -303,7 +303,7 @@ void AnimateFallingTree(s32 arg0) {
 		sp88 = *(u32*)&((Unk857E0Obj*)D_80259D90)[treeIndex].unk2C;
 
 		mtx = (Mtx*)&((Unk857E0Obj*)D_80259D90)[treeIndex].unk10;
-		guRotate(mtx, (f32)(u32)temp_s1, (f32)((f64)(f32)sins(entry->unk4) / 32768.0), 0.0f, (f32)-((f64)(f32)coss(entry->unk4) / 32768.0));
+		guRotate(mtx, (f32)(u32)temp_s1, (f32)((f64)(f32)sins(entry->unk4) * (1.0 / 32768.0)), 0.0f, (f32)-((f64)(f32)coss(entry->unk4) * (1.0 / 32768.0)));
 
 		value = (f32)(s32)((((s32)((((s16)(sp8C >> 0x10) * (s16)(sp88 >> 0x10)) * 0x41C64E6D + 0x3039) >> 0x10) % 0x40) + 0xE0) / 0x100);
 
@@ -346,15 +346,15 @@ void func_800772EC_8629C(s32 arg0) {
 		sp68 = temp_s0->unk24;
 		angle = timer * 2000;
 		temp_s1 = &((s32*)sp44.direction)[sp66 * 2];
-		temp_s0->unk10 = (((temp_s1[0] * temp_s2->height) * ((f32)sins(angle) / 32768.0)) + sp70);
-		temp_s0->unk14 = (((temp_s1[1] * temp_s2->height) * ((f32)sins(angle) / 32768.0)) + sp68);
-		temp_s0->unk12 = ((((f32)coss(angle) / 32768.0) * temp_s2->height) + sp6C);
+		temp_s0->unk10 = (((temp_s1[0] * temp_s2->height) * ((f32)sins(angle) * (1.0 / 32768.0))) + sp70);
+		temp_s0->unk14 = (((temp_s1[1] * temp_s2->height) * ((f32)sins(angle) * (1.0 / 32768.0))) + sp68);
+		temp_s0->unk12 = ((((f32)coss(angle) * (1.0 / 32768.0)) * temp_s2->height) + sp6C);
 		sp70 = temp_s0->unk40;
 		sp6C = temp_s0->unk42;
 		sp68 = temp_s0->unk44;
-		temp_s0->unk30 = (((temp_s1[0] * temp_s2->height) * ((f32)sins(angle) / 32768.0)) + sp70);
-		temp_s0->unk34 = (((temp_s1[1] * temp_s2->height) * ((f32)sins(angle) / 32768.0)) + sp68);
-		temp_s0->unk32 = ((((f32)coss(angle) / 32768.0) * temp_s2->height) + sp6C);
+		temp_s0->unk30 = (((temp_s1[0] * temp_s2->height) * ((f32)sins(angle) * (1.0 / 32768.0))) + sp70);
+		temp_s0->unk34 = (((temp_s1[1] * temp_s2->height) * ((f32)sins(angle) * (1.0 / 32768.0))) + sp68);
+		temp_s0->unk32 = ((((f32)coss(angle) * (1.0 / 32768.0)) * temp_s2->height) + sp6C);
 	}
 }
 
@@ -787,8 +787,8 @@ s32 func_80078828_877D8(s16 arg0, s16 arg1, u16 arg2, s32 arg3)
 	cosine = coss(arg2);
 	sine = sins(arg2);
 	style = (s16)(GetTerrainHeightFixed(
-					  (s16)((((f64)(f32)cosine / 32768.0) * 100.0) + (f64)arg0),
-					  (s16)((((f64)(f32)sine / 32768.0) * 100.0) + (f64)arg1)) >>
+					  (s16)((((f64)(f32)cosine * (1.0 / 32768.0)) * 100.0) + (f64)arg0),
+					  (s16)((((f64)(f32)sine * (1.0 / 32768.0)) * 100.0) + (f64)arg1)) >>
 				  8);
 	sp2A = (s16)(90.0 - ((((f64)(f32)Atan2s(100.0f, (f32)(style - sp2E))) * 180.0) / 32768));
 
@@ -899,10 +899,10 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 	ctx14 = ((Unk857E0Obj*)arg0)->unk14;
 
 	if ((((Unk857E0Obj*)arg0)->unk3 == 1) || (((Unk857E0Obj*)arg0)->unk3 == 2)) {
-		if (((f64)(f32)coss((u16)arg1->direction) / 32768.0) >= 0.0) {
-			direction = (f64)(f32)coss((u16)arg1->direction) / 32768.0;
+		if (((f64)(f32)coss((u16)arg1->direction) * (1.0 / 32768.0)) >= 0.0) {
+			direction = (f64)(f32)coss((u16)arg1->direction) * (1.0 / 32768.0);
 		} else {
-			direction = -((f64)(f32)coss((u16)arg1->direction) / 32768.0);
+			direction = -((f64)(f32)coss((u16)arg1->direction) * (1.0 / 32768.0));
 		}
 
 		if (arg1->positionX < ctx10) {
@@ -911,10 +911,10 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 			*arg2 = 0x8000;
 		}
 	} else {
-		if (((f64)(f32)sins((u16)arg1->direction) / 32768.0) >= 0.0) {
-			direction = (f64)(f32)sins((u16)arg1->direction) / 32768.0;
+		if (((f64)(f32)sins((u16)arg1->direction) * (1.0 / 32768.0)) >= 0.0) {
+			direction = (f64)(f32)sins((u16)arg1->direction) * (1.0 / 32768.0);
 		} else {
-			direction = -((f64)(f32)sins((u16)arg1->direction) / 32768.0);
+			direction = -((f64)(f32)sins((u16)arg1->direction) * (1.0 / 32768.0));
 		}
 
 		if (arg1->positionZ < ctx14) {
@@ -945,11 +945,11 @@ s32 func_800792E0_88290(u8 *arg0, s32 arg1) {
 	s1 = (u16)arg1;
 	sp44 = ((Unk80259D90*)arg0)->unk22;
 	sp34 = coss(s1);
-	sp3C = 0x4000 - Atan2s(100.0f, (f32)((GetTerrainHeightFixed((s16)(s32)((((f64)(f32)sp34 / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk20), (s16)(s32)((((f64)(f32)sins(s1) / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk24)) >> 8) - sp44));
+	sp3C = 0x4000 - Atan2s(100.0f, (f32)((GetTerrainHeightFixed((s16)(s32)((((f64)(f32)sp34 * (1.0 / 32768.0)) * 100.0) + (f64)((Unk80259D90*)arg0)->unk20), (s16)(s32)((((f64)(f32)sins(s1) * (1.0 / 32768.0)) * 100.0) + (f64)((Unk80259D90*)arg0)->unk24)) >> 8) - sp44));
 
 	sp44 = ((Unk80259D90*)arg0)->unk42;
 	sp34 = coss(s1);
-	sp44 = 0x4000 - Atan2s(100.0f, (f32)((GetTerrainHeightFixed((s16)(s32)((((f64)(f32)sp34 / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk40), (s16)(s32)((((f64)(f32)sins(s1) / 32768.0) * 100.0) + (f64)((Unk80259D90*)arg0)->unk44)) >> 8) - sp44));
+	sp44 = 0x4000 - Atan2s(100.0f, (f32)((GetTerrainHeightFixed((s16)(s32)((((f64)(f32)sp34 * (1.0 / 32768.0)) * 100.0) + (f64)((Unk80259D90*)arg0)->unk40), (s16)(s32)((((f64)(f32)sins(s1) * (1.0 / 32768.0)) * 100.0) + (f64)((Unk80259D90*)arg0)->unk44)) >> 8) - sp44));
 
 	if (sp3C >= sp44) {
 		sp3C = sp44;

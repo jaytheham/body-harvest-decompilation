@@ -482,14 +482,14 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 
 	switch (arg4) {
 	case 4:
-		wave = (((((f32) arg0->distance / 850.0f) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
+		wave = (((((f32) arg0->distance / 850.0f) * ((f32)sins(D_8013D50C_14C4BC) * (1.0 / 32768.0))) * 200.0));
 		trig = coss(-D_80052B34->facing);
 		if (wave >= 0) {
 			absWave = wave;
 		} else {
 			absWave = -wave;
 		}
-		D_80052B40.unk0 = (arg1 - (((f32) absWave + arg3) * ((f32)trig / 32768.0)));
+		D_80052B40.unk0 = (arg1 - (((f32) absWave + arg3) * ((f32)trig * (1.0 / 32768.0))));
 
 		trig = sins(-D_80052B34->facing);
 		if (wave >= 0) {
@@ -500,7 +500,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 
 		D_80052B40.unk4 = 0;
 		D_80052B48.unk0 = 0;
-		D_80052B40.unk2 = (-arg2 - (((f32) absWave + arg3) * ((f32)trig / 32768.0)));
+		D_80052B40.unk2 = (-arg2 - (((f32) absWave + arg3) * ((f32)trig * (1.0 / 32768.0))));
 		D_80052B48.unk2 = (-0x4000 - D_80052B34->facing);
 		D_80052B48.unk4 = 0;
 		func_800039D0_45D0(&D_80052B40, (Unk80052B40 *)&D_80052B48, NULL, matrixCursor);
@@ -907,12 +907,12 @@ void SetupMapCameraMatrices(OrbitCam *cam) {
 	s16 temp;
 
 	temp = coss(cam->yaw);
-	D_8014ED0C = (f32)(((((f32)sins(cam->pitch) / 32768.0) * ((f32)temp / 32768.0)) * cam->distance) + cam->targetX);
+	D_8014ED0C = (f32)(((((f32)sins(cam->pitch) * (1.0 / 32768.0)) * ((f32)temp * (1.0 / 32768.0))) * cam->distance) + cam->targetX);
 
 	temp = sins(cam->yaw);
-	mapEyeY = (f32)(((((f32)sins(cam->pitch) / 32768.0) * ((f32)temp / 32768.0)) * cam->distance) + cam->targetY);
+	mapEyeY = (f32)(((((f32)sins(cam->pitch) * (1.0 / 32768.0)) * ((f32)temp * (1.0 / 32768.0))) * cam->distance) + cam->targetY);
 
-	mapEyeZ = (f32)((((f32)coss(cam->pitch) / 32768.0) * cam->distance));
+	mapEyeZ = (f32)((((f32)coss(cam->pitch) * (1.0 / 32768.0)) * cam->distance));
 
 	guPerspective(matrixCursor, &perspNorm, (f32)D_80149404, 1.0f, 25.0f, 2000.0f, 1.0f);
 #ifdef BH_F3DEX3
@@ -1144,7 +1144,7 @@ void func_8009811C_A70CC(void)
       {
         boundsY = sins(D_8014ED2E);
         nextCamera = cameraTransition->destination;
-        func_80097CB4_A6C64(cameraTransition->source, nextCamera, &interpolatedCamera, ((f32) boundsY) / 32768.0);
+        func_80097CB4_A6C64(cameraTransition->source, nextCamera, &interpolatedCamera, ((f32) boundsY) * (1.0 / 32768.0));
         if ((D_8014ED2E += 0x200) >= 0x3FFF)
         {
           activeCamera = nextCamera;
@@ -1212,8 +1212,8 @@ void func_8009811C_A70CC(void)
             sp2A0 = activeCamera->distance * 2;
             panX = (currentControllerStates->stick_x * sp2A0) / 4000.0;
             panY = (currentControllerStates->stick_y * sp2A0) / 4000.0;
-            sp2C8 = ((f32) coss(activeCamera->yaw)) / 32768.0;
-            var_f12 = ((f32) sins(activeCamera->yaw)) / 32768.0;
+            sp2C8 = ((f32) coss(activeCamera->yaw)) * (1.0 / 32768.0);
+            var_f12 = ((f32) sins(activeCamera->yaw)) * (1.0 / 32768.0);
             temp_f2 = activeCamera->targetX;
             temp_a1 = D_8014ED2C[0];
             proposed.x = temp_f2 - ((var_f12 * panX) - (sp2C8 * panY));
@@ -1691,7 +1691,7 @@ void func_8009811C_A70CC(void)
       }
       if (framesRemaining < 0x32)
       {
-        var_f12 = ((((f32) coss(D_8013D534_14C4E4)) / 32768.0) + 1.0) * 128.0;
+        var_f12 = ((((f32) coss(D_8013D534_14C4E4)) * (1.0 / 32768.0)) + 1.0) * 128.0;
         gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, var_f12, var_f12, 0xFF);
         gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
         gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);

@@ -717,8 +717,8 @@ void func_800AFE68_BEE18(Unk80222A78 *arg0)
 	{
 		sp24 = alienInstances[arg0->unk8].positionX;
 		sp20 = alienInstances[arg0->unk8].positionZ;
-		sp24 -= (400.0 * ((((f32)coss(alienInstances[arg0->unk8].direction))) / 32768.0));
-		sp20 -= (400.0 * ((((f32)sins(alienInstances[arg0->unk8].direction))) / 32768.0));
+		sp24 -= (400.0 * ((((f32)coss(alienInstances[arg0->unk8].direction))) * (1.0 / 32768.0)));
+		sp20 -= (400.0 * ((((f32)sins(alienInstances[arg0->unk8].direction))) * (1.0 / 32768.0)));
 
 		func_800AFB38_BEAE8((s16)sp24, sp20, arg0->unk9, arg0->unk8, 0);
 	}

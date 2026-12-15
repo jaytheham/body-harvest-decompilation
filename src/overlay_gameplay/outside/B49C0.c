@@ -214,10 +214,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
+			vertexCursor->v.ob[0] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionX);
 			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -229,10 +229,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
+			vertexCursor->v.ob[0] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionX);
 			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -248,10 +248,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
+			vertexCursor->v.ob[0] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionX);
 			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -263,10 +263,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
+			vertexCursor->v.ob[0] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionX);
 			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig * (1.0 / 32768.0)) * radius) + D_80052B34->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -412,10 +412,10 @@ void func_800A68CC_B587C(void) {
 			D_80052B34->facing = sp28;
 
 			sp26 = coss(D_80052B2C->unk1E);
-			D_80052B2C->unk0 = (((f32)coss(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unkC;
-			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) / 32768.0) * D_80052B2C->unk1C) + D_80052B34->positionY;
+			D_80052B2C->unk0 = (((f32)coss(0xFA0) * (1.0 / 32768.0)) * D_80052B2C->unk1C * ((f32)sp26 * (1.0 / 32768.0))) + D_80052B2C->unkC;
+			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) * (1.0 / 32768.0)) * D_80052B2C->unk1C) + D_80052B34->positionY;
 			sp26 = coss(D_80052B2C->unk1E);
-			D_80052B2C->unk8 = (((f32)sins(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unk14;
+			D_80052B2C->unk8 = (((f32)sins(0xFA0) * (1.0 / 32768.0)) * D_80052B2C->unk1C * ((f32)sp26 * (1.0 / 32768.0))) + D_80052B2C->unk14;
 			PlaySound2D(0xD7);
 		}
 

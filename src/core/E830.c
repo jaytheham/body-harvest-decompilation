@@ -104,7 +104,7 @@ void func_8000DCCC_E8CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 	angle = (D_80059CD0 * 2 * (screenRadiusSquared - radiusSquared) + D_80059CD0 * radiusSquared) / 1296;
 
 	trig = coss(angle);
-	rotatedX = ((f32)sins(angle) / 32768.0) * y + ((f32)trig / 32768.0) * x;
+	rotatedX = ((f32)sins(angle) * (1.0 / 32768.0)) * y + ((f32)trig * (1.0 / 32768.0)) * x;
 	trig = sins(angle);
 	cosine = coss(angle);
 	if (angle >= 0x8000)
@@ -113,7 +113,7 @@ void func_8000DCCC_E8CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 	}
 	scale = (32767.0 - (f32)angle) / 32767.0;
 	effectOffsetX = rotatedX * scale;
-	effectOffsetY = (s32)(((f32)cosine / 32768.0) * y + -((f32)trig / 32768.0) * x) * scale;
+	effectOffsetY = (s32)(((f32)cosine * (1.0 / 32768.0)) * y + -((f32)trig * (1.0 / 32768.0)) * x) * scale;
 }
 
 // AI - Rotate (D_80059CD2, D_80059CD4) by angle derived from D_80059CD0, update spin rate.
@@ -122,10 +122,10 @@ void func_8000DEFC_EAFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 	s16 sp1E;
 	sp1E = coss(D_80059CD0 << 5);
 	effectOffsetX = ((D_80059CD0 / 10) *
-				  (((f32)sins(D_80059CD0 * 0x10)) / 32768.0)) +
-				 (effectOffsetX * (((f32)sp1E) / 32768.0));
+				  (((f32)sins(D_80059CD0 * 0x10)) * (1.0 / 32768.0))) +
+				 (effectOffsetX * (((f32)sp1E) * (1.0 / 32768.0)));
 	effectOffsetY = ((D_80059CD0 / 10) *
-				  (((f32)coss(D_80059CD0 * 0x10)) / 32768.0)) +
+				  (((f32)coss(D_80059CD0 * 0x10)) * (1.0 / 32768.0))) +
 				 ((0, effectOffsetY));
 	D_80059CD6 = (-D_80059CD0) * 2;
 }

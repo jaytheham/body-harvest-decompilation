@@ -190,9 +190,9 @@ void PulseColorToWhite(u8 *src, u8 *dst, s32 increment)
 	f32 cosVal;
 	u8 i;
 
-	cosVal = ((f32)coss((u16)(D_80140C78_14FC28 * 1000)) / 32768.0 >= 0.0)
-		? (f32)coss((u16)(D_80140C78_14FC28 * 1000)) / 32768.0
-		: -((f32)coss((u16)(D_80140C78_14FC28 * 1000)) / 32768.0);
+	cosVal = ((f32)coss((u16)(D_80140C78_14FC28 * 1000)) * (1.0 / 32768.0) >= 0.0)
+		? (f32)coss((u16)(D_80140C78_14FC28 * 1000)) * (1.0 / 32768.0)
+		: -((f32)coss((u16)(D_80140C78_14FC28 * 1000)) * (1.0 / 32768.0));
 
 	for (i = 0; i < 3; i++) {
 		dst[i] = src[i] + (u8)(u32)((0xFF - src[i]) * cosVal);
@@ -1184,7 +1184,7 @@ s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 
 
 		if ((glyphThreshold < D_80140CE0_14FC90) && (charScreenX >= 0) && (D_80068084_TextRead >= charScreenX))
 		{
-			currentSway = (s32)((f32)(((f32)sins((((D_80140CE0_14FC90 + charIndex) % 8) * 8192)) / 32768.0) * 32.0) / 2);
+			currentSway = (s32)((f32)(((f32)sins((((D_80140CE0_14FC90 + charIndex) % 8) * 8192)) * (1.0 / 32768.0)) * 32.0) / 2);
 			gDPPipeSync(displayListCursor++);
 			gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH | G_FOG);
 			gSPSetGeometryMode(displayListCursor++, G_LIGHTING);

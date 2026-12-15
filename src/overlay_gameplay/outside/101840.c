@@ -344,8 +344,8 @@ void func_800F2980_101930(UnkF9230ShadowWalker *walker) {
 	if (walker->limbs[0].unk22 == 0x10) {
 		sp68 = 0;
 	}
-	sp7C = (s32)(walker->limbs[0].position.x + (walker->limbs[0].unk1C * ((f32)coss(var_v0) / 32768.0)));
-	sp78 = (s32)(walker->limbs[0].position.z + (walker->limbs[0].unk1C * ((f32)sins(walker->limbs[0].unk18) / 32768.0)));
+	sp7C = (s32)(walker->limbs[0].position.x + (walker->limbs[0].unk1C * ((f32)coss(var_v0) * (1.0 / 32768.0))));
+	sp78 = (s32)(walker->limbs[0].position.z + (walker->limbs[0].unk1C * ((f32)sins(walker->limbs[0].unk18) * (1.0 / 32768.0))));
 	walker->limbs[0].position.anchorX = sp7C;
 	walker->limbs[0].position.anchorZ = sp78;
 	var_s3 = 0;
@@ -354,15 +354,15 @@ void func_800F2980_101930(UnkF9230ShadowWalker *walker) {
 			s32 pre_angle = sp68 - var_s4;
 			if (walker->limbs[var_s3 + 1].unk23 == 0) {
 				var_v0 = pre_angle - 0x4000;
-				walker->limbs[var_s3 + 1].unk6 = (s32) ((((f32) coss(var_v0) / 32768.0) * sp6C) + sp7C);
-				walker->limbs[var_s3 + 1].unk8 = (s32) ((((f32) sins(var_v0) / 32768.0) * sp6C) + sp78);
-				walker->limbs[var_s3 + 1].unk1A = (s32) ((((f32) coss(var_v0) / 32768.0) * sp6A) + sp7C);
-				walker->limbs[var_s3 + 1].unk1C = (s32) ((((f32) sins(var_v0) / 32768.0) * sp6A) + sp78);
+				walker->limbs[var_s3 + 1].unk6 = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6C) + sp7C);
+				walker->limbs[var_s3 + 1].unk8 = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6C) + sp78);
+				walker->limbs[var_s3 + 1].unk1A = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6A) + sp7C);
+				walker->limbs[var_s3 + 1].unk1C = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6A) + sp78);
 				var_v0 = sp68 + var_s4 + 0x4000;
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk6 = (s32) ((((f32) coss(var_v0) / 32768.0) * sp6C) + sp7C);
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk8 = (s32) ((((f32) sins(var_v0) / 32768.0) * sp6C) + sp78);
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk1A = (s32) ((((f32) coss(var_v0) / 32768.0) * sp6A) + sp7C);
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk1C = (s32) ((((f32) sins(var_v0) / 32768.0) * sp6A) + sp78);
+				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk6 = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6C) + sp7C);
+				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk8 = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6C) + sp78);
+				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk1A = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6A) + sp7C);
+				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk1C = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6A) + sp78);
 				var_s4 += sp6E;
 			}
 			var_s3 += 1;
@@ -785,11 +785,11 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 			a->unk23 = 0;
 			an = &walker->limbs[index + 1];
 
-			an->unk14 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienX);
-			an->unk18 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienZ);
+			an->unk14 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) * (1.0 / 32768.0)) * (f64)innerRadius) + (f64)alienX);
+			an->unk18 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) * (1.0 / 32768.0)) * (f64)innerRadius) + (f64)alienZ);
 			an->unk16 = D_8014DD50[inst->unkC].unk2 + inst->positionY;
-			an->unk0 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienX);
-			an->unk4 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienZ);
+			an->unk0 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) * (1.0 / 32768.0)) * (f64)outerRadius) + (f64)alienX);
+			an->unk4 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 - baseAngle) - 0x4000)) * (1.0 / 32768.0)) * (f64)outerRadius) + (f64)alienZ);
 			an->unk2 = func_800F384C_1027FC((UnkF9230Arg0 *)walker, an->unk16, an->unk0, an->unk4);
 			an->unkA = an->unk0;
 			an->unkC = an->unk4;
@@ -798,11 +798,11 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 			b->unk23 = 0;
 			bn = &walker->limbs[i + 1 + halfCount];
 
-			bn->unk14 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienX);
-			bn->unk18 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)innerRadius) + (f64)alienZ);
+			bn->unk14 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) * (1.0 / 32768.0)) * (f64)innerRadius) + (f64)alienX);
+			bn->unk18 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) * (1.0 / 32768.0)) * (f64)innerRadius) + (f64)alienZ);
 			bn->unk16 = D_8014DD50[inst->unkC].unk2 + inst->positionY;
-			bn->unk0 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienX);
-			bn->unk4 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) / 32768.0) * (f64)outerRadius) + (f64)alienZ);
+			bn->unk0 = (s32)((((f32)coss((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) * (1.0 / 32768.0)) * (f64)outerRadius) + (f64)alienX);
+			bn->unk4 = (s32)((((f32)sins((u16)((walker->limbs[0].unk18 + baseAngle) + 0x4000)) * (1.0 / 32768.0)) * (f64)outerRadius) + (f64)alienZ);
 			bn->unk2 = func_800F384C_1027FC((UnkF9230Arg0 *)walker, bn->unk16, bn->unk0, bn->unk4);
 			bn->unkA = bn->unk0;
 			bn->unkC = bn->unk4;
@@ -868,8 +868,8 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 	{
 		distSq = D_801449E8_153998[0];
 	}
-	angleOffset = (((f32)((s16)(0x4000 - func_80003680_4280(distSq)))) * D_801449F0_1539A0.value) / 32768.0;
-	dx = ((((((f32)Atan2s(dx, dz))) * D_801449F8_1539A8.value) / 32768.0));
+	angleOffset = (((f32)((s16)(0x4000 - func_80003680_4280(distSq)))) * D_801449F0_1539A0.value) * (1.0 / 32768.0);
+	dx = ((((((f32)Atan2s(dx, dz))) * D_801449F8_1539A8.value) * (1.0 / 32768.0)));
 	angle[1] = dx;
 	*arg5 = (cosf(((((f32)(s16)dx) + angleOffset) * 3.14) / 180.0) * baseX) + arg1;
 	*arg6 = (sinf(((((f32)angle[1]) + angleOffset) * 3.14) / 180.0) * baseX) + arg2;
@@ -981,7 +981,7 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 		currZ = entry->unkC;
 		rootY = entry->unk2;
 
-		yawDeg = (s16)(((f64)(f32)Atan2s((f32)(currX - footX), (f32)(currZ - footZ)) * 180.0) / 32768.0);
+		yawDeg = (s16)(((f64)(f32)Atan2s((f32)(currX - footX), (f32)(currZ - footZ)) * 180.0) * (1.0 / 32768.0));
 
 		distA = (s16)sqrtf((f32)(((currX - posX) * (currX - posX)) + ((currZ - posZ) * (currZ - posZ))));
 		distB = (s16)sqrtf((f32)(((footX - posX) * (footX - posX)) + ((footZ - posZ) * (footZ - posZ))));
@@ -1192,9 +1192,9 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
     radius *= 2;
   }
   angleA = Atan2s(arg0[2] - arg2[2], arg0[0] - arg2[0]);
-  sinA = ((f32) sins(angleA + 0x4000)) / 32768.0;
-  cosA = ((f32) coss(angleA + 0x4000)) / 32768.0;
-  sinB = ((f32) sins(angleA)) / 32768.0;
+  sinA = ((f32) sins(angleA + 0x4000)) * (1.0 / 32768.0);
+  cosA = ((f32) coss(angleA + 0x4000)) * (1.0 / 32768.0);
+  sinB = ((f32) sins(angleA)) * (1.0 / 32768.0);
   rawCosine = (f32) coss(angleA);
   colorA = D_8013FCD4_14EC84[1][currentLevel - 1][0].r;
   colorB = D_8013FCD4_14EC84[1][currentLevel - 1][0].g;
@@ -1228,7 +1228,7 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   sideX = radiusThird * sinA;
   forwardX = radiusThird * sinB;
   sideZ = radiusThird * cosA;
-  forwardZ = ((f32) radiusThird) * ((f32) (rawCosine / 32768.0));
+  forwardZ = ((f32) radiusThird) * ((f32) (rawCosine * (1.0 / 32768.0)));
   vtx->v.ob[0] = (sideX + arg0[0]) - forwardX;
   vtx->v.ob[1] = arg0[1];
   vtx->v.ob[2] = (sideZ + arg0[2]) - forwardZ;
@@ -1264,7 +1264,7 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   vtx->v.cn[3] = 0xFF;
   vtx++;
   cosAComp = (s32) (radius * cosA);
-  forwardZ = (2 * radiusThird) * ((f32) (rawCosine / 32768.0));
+  forwardZ = (2 * radiusThird) * ((f32) (rawCosine * (1.0 / 32768.0)));
   forwardX = (2 * radiusThird) * sinB;
   sinAOffset = radius * sinA;
   vtx->v.ob[0] = (arg1[0] + sinAOffset) - forwardX;
@@ -1482,7 +1482,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	direction.vector.z = joint[2] - start[2];
 	func_800F54AC_10445C(&direction.vector, &direction.vector);
 	phase = Atan2s(start[2] - end[2], start[0] - end[0]);
-	sinAngle = (f32)sins(phase + 0x4000) / 32768.0;
+	sinAngle = (f32)sins(phase + 0x4000) * (1.0 / 32768.0);
 	rawCosine = coss(phase + 0x4000);
 
 	projectionScale = radius * 2;
@@ -1524,7 +1524,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 
 	vtx->v.ob[0] = (x = (s16)(wideWidth * sinAngle)) + start[0] + stepX;
 	vtx->v.ob[1] = start[1];
-	vtx->v.ob[2] = (wideZ = (f32)(width * 1.2) * (f32)(rawCosine / 32768.0)) + start[2] + stepZ;
+	vtx->v.ob[2] = (wideZ = (f32)(width * 1.2) * (f32)(rawCosine * (1.0 / 32768.0))) + start[2] + stepZ;
 	vtx->v.flag = 0;
 	vtx->v.tc[0] = 0x180;
 	vtx->v.tc[1] = 0;
@@ -1581,7 +1581,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 		/* Preserve the IDO block boundary before the remaining vertex writes. */
 	}
 	vtx->v.ob[1] = joint[1];
-	vtx->v.ob[2] = joint[2] - (s16)(wideWidth * (f32)(rawCosine / 32768.0)) + stepZ;
+	vtx->v.ob[2] = joint[2] - (s16)(wideWidth * (f32)(rawCosine * (1.0 / 32768.0))) + stepZ;
 	vtx->v.flag = 0;
 	vtx->v.tc[0] = 0;
 	vtx->v.tc[1] = 0x480;
@@ -1599,7 +1599,7 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	stepZ = direction.components[2] * radius;
 	vtx->v.ob[0] = joint[0] + widthX + stepX * 3;
 	vtx->v.ob[1] = joint[1] + stepY;
-	vtx->v.ob[2] = (widthZ = (f32)width * (f32)(rawCosine / 32768.0)) + joint[2] + stepZ * 3;
+	vtx->v.ob[2] = (widthZ = (f32)width * (f32)(rawCosine * (1.0 / 32768.0))) + joint[2] + stepZ * 3;
 	vtx->v.flag = 0;
 	vtx->v.tc[0] = texU;
 	vtx->v.tc[1] = texV;
@@ -1860,14 +1860,14 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   trigResult = Atan2s(arg0[2] - arg2[2], arg0[0] - arg2[0]);
   angle = trigResult;
   phase = trigResult + 0x4000;
-  sinAngle = (f32) sins(phase) / 32768.0;
+  sinAngle = (f32) sins(phase) * (1.0 / 32768.0);
   rawCosine = coss(angle + 0x4000);
   gDPPipeSync(displayListCursor++);
   for (work.index = 0; work.index != 3; work.index++)
   {
     scaledDirection[work.index] = direction.components[work.index] * 127.0f;
   }
-  cosTerm = (f32) width * (f32) (rawCosine / 32768.0);
+  cosTerm = (f32) width * (f32) (rawCosine * (1.0 / 32768.0));
   endR = D_8013FCD4_14EC84[0][currentLevel - 1][0].r;
   endG = D_8013FCD4_14EC84[0][currentLevel - 1][0].g;
   endB = D_8013FCD4_14EC84[0][currentLevel - 1][0].b;
@@ -2114,10 +2114,10 @@ void func_800F842C_1073DC(s32 arg0) {
 					  0xFFFF & 0xFFFF & 0xFFFF & 0xFFFF;
 			trig = coss(heading & 0xFFFF);
 			reach = (i % 3) * sp82;
-			sp8C.unk0 = (s16)(s32)((f64)walker->limbs[0].words[4] - (((f64)trig) / 32768.0) * (f64)(walker->unk168 * (reach + 10)));
+			sp8C.unk0 = (s16)(s32)((f64)walker->limbs[0].words[4] - (((f64)trig) * (1.0 / 32768.0)) * (f64)(walker->unk168 * (reach + 10)));
 			func_8011E6FC_12D6AC(walker->limbs[0].unk12, walker->limbs[0].unk16, &sp80);
 			sp8C.unk2 = sp80 + walker->unk16A;
-			sp8C.unk4 = (s16)(s32)((f64)walker->limbs[0].words[5] - (((f64)(f32)sins(heading & 0xFFFF)) / 32768.0) * (f64)(walker->unk168 * (reach + 10)));
+			sp8C.unk4 = (s16)(s32)((f64)walker->limbs[0].words[5] - (((f64)(f32)sins(heading & 0xFFFF)) * (1.0 / 32768.0)) * (f64)(walker->unk168 * (reach + 10)));
 
 			if (walker->limbs[0].unk22 == 8) {
 
@@ -2130,15 +2130,15 @@ void func_800F842C_1073DC(s32 arg0) {
 			func_800039D0_45D0(&sp8C, &sp84, NULL, matrixCursor);
 			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-			spAC[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * (((f64) ((f32) coss(heading & 0xFFFF))) / 32768.0));
-			spAC[2] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * (((f64) ((f32) sins(heading & 0xFFFF))) / 32768.0));
+			spAC[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * (((f64) ((f32) coss(heading & 0xFFFF))) * (1.0 / 32768.0)));
+			spAC[2] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * (((f64) ((f32) sins(heading & 0xFFFF))) * (1.0 / 32768.0)));
 			spAC[1] = D_801601F0[walker->limbs[0].unk23].unkA;
-			spB8.coordinates[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk6) * (((f64) ((f32) coss(heading & 0xFFFF))) / 32768.0));
-			spB8.coordinates[2] = (s32)((f64)D_801601F0[walker->limbs[0].unk23].unk6 * (((f64)(f32)sins(heading & 0xFFFF)) / 32768.0));
+			spB8.coordinates[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk6) * (((f64) ((f32) coss(heading & 0xFFFF))) * (1.0 / 32768.0)));
+			spB8.coordinates[2] = (s32)((f64)D_801601F0[walker->limbs[0].unk23].unk6 * (((f64)(f32)sins(heading & 0xFFFF)) * (1.0 / 32768.0)));
 			spB8.coordinates[1] = 0;
 			func_800F4258_103208(walker, D_801601F0[walker->limbs[0].unk23].unk4, spAC[1], D_801601F0[walker->limbs[0].unk23].unk6, 0, &spD2, &spD0);
-			spC4[2] = (s32)((((f64)(f32)sins(heading & 0xFFFF)) / 32768.0) * (f64)spD2);
-			spC4[0] = (s32)((((f64)(f32)coss(heading & 0xFFFF)) / 32768.0) * (f64)spD2);
+			spC4[2] = (s32)((((f64)(f32)sins(heading & 0xFFFF)) * (1.0 / 32768.0)) * (f64)spD2);
+			spC4[0] = (s32)((((f64)(f32)coss(heading & 0xFFFF)) * (1.0 / 32768.0)) * (f64)spD2);
 			spC4[1] = spD0;
 
 			switch (D_801601F0[walker->limbs[0].unk23].unk14) {
@@ -2402,8 +2402,8 @@ void func_800F9118_1080C8(s32 arg0) {
 										heading += 0x8000;
 									}
 									terrain.value = heading & 0xFFFF;
-									halfCos[side] = (s16)(s32)((((f64)(f32)coss(terrain.value)) / 32768.0) * (f64)radius);
-									halfSin[side] = (s16)(s32)((((f64)(f32)sins(terrain.value)) / 32768.0) * (f64)radius);
+									halfCos[side] = (s16)(s32)((((f64)(f32)coss(terrain.value)) * (1.0 / 32768.0)) * (f64)radius);
+									halfSin[side] = (s16)(s32)((((f64)(f32)sins(terrain.value)) * (1.0 / 32768.0)) * (f64)radius);
 									haveOffsets[side] = 1;
 								}
 								cosOffset = halfCos[side];

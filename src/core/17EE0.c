@@ -534,7 +534,7 @@ s16 UpdateDialogue(void) {
 		gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 		gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
-		gDPSetPrimColor(displayListCursor++, 0, 0, D_80053BF8, D_80053BFA, D_80053BFC, (u32)(128.0 - (((f32)coss(arrowPhase) / 32768.0) * 128.0)));
+		gDPSetPrimColor(displayListCursor++, 0, 0, D_80053BF8, D_80053BFA, D_80053BFC, (u32)(128.0 - (((f32)coss(arrowPhase) * (1.0 / 32768.0)) * 128.0)));
 		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
 		gDPSetTextureLUT(displayListCursor++, G_TT_IA16);

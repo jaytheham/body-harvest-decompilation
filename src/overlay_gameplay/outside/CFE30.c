@@ -1292,7 +1292,7 @@ void func_800C3300_D22B0(u8 arg0) {
 				headIndex = effectUnits[headIndex].unk4;
 				sub = &effectUnits[headIndex].photonRing;
 
-				distZ = distBias * ((f32)(u32)sub->extent * (1.0 / 256.0));
+				distZ = distBias * ((f32)(u32)sub->extent * (1.0 * (1.0 / 256.0)));
 
 				MultiplyOutsideVec3fByScalar(distZ, &D_80153AB8.up, &left);
 				MultiplyOutsideVec3fByScalar(distZ, &D_80153AB8.right, &right);
@@ -6325,10 +6325,10 @@ void func_800D45B4_E3564(void) {
 		stepZ = (dz / 4);
 		stepX = (dx / 4);
 
-		scaleX = ((((f32)sinVal / 32768.0) * stepZ) + (stepX * ((f32)cosVal / 32768.0)));
+		scaleX = ((((f32)sinVal * (1.0 / 32768.0)) * stepZ) + (stepX * ((f32)cosVal * (1.0 / 32768.0))));
 		cosVal = coss(0x888);
 		sinVal = sins(0x888);
-		scaleZ = ((stepZ * ((f32)cosVal / 32768.0)) - (((f32)sinVal / 32768.0) * stepX));
+		scaleZ = ((stepZ * ((f32)cosVal * (1.0 / 32768.0))) - (((f32)sinVal * (1.0 / 32768.0)) * stepX));
 
 		func_800D3E3C_E2DEC(points->positionVector.x, points->positionVector.y, points->positionVector.z, points->previousPositionVector.x, points->previousPositionVector.y, points->previousPositionVector.z, alpha);
 
@@ -6338,10 +6338,10 @@ void func_800D45B4_E3564(void) {
 
 		cosVal = coss(0xF778);
 		sinVal = sins(0xF778);
-		scaleX = ((((f32)sinVal / 32768.0) * stepZ) + (stepX * ((f32)cosVal / 32768.0)));
+		scaleX = ((((f32)sinVal * (1.0 / 32768.0)) * stepZ) + (stepX * ((f32)cosVal * (1.0 / 32768.0))));
 		cosVal = coss(0xF778);
 		sinVal = sins(0xF778);
-		scaleZ = ((stepZ * ((f32)cosVal / 32768.0)) - (((f32)sinVal / 32768.0) * stepX));
+		scaleZ = ((stepZ * ((f32)cosVal * (1.0 / 32768.0))) - (((f32)sinVal * (1.0 / 32768.0)) * stepX));
 
 		func_800D3E3C_E2DEC(points->positionVector.x, points->positionVector.y, points->positionVector.z, scaleX + points->positionVector.x, quarterY + points->positionVector.y, scaleZ + points->positionVector.z, alpha);
 		func_800D3E3C_E2DEC(points->previousPositionVector.x, points->previousPositionVector.y, points->previousPositionVector.z, scaleX + points->positionVector.x, quarterY + points->positionVector.y, scaleZ + points->positionVector.z, alpha);
@@ -6448,11 +6448,11 @@ void func_800D4C10_E3BC0(void) {
 		}
 
 		cosVal = coss(0x4000);
-		spE4.x = (f32)((((f32)sins(0x4000) / 32768.0) * spFC.z) +
-			((spFC.x) * ((f32)cosVal / 32768.0)));
+		spE4.x = (f32)((((f32)sins(0x4000) * (1.0 / 32768.0)) * spFC.z) +
+			((spFC.x) * ((f32)cosVal * (1.0 / 32768.0))));
 		cosVal = coss(0x4000);
-		spE4.z = (f32)(((spFC.z) * ((f32)cosVal / 32768.0)) -
-			(((f32)sins(0x4000) / 32768.0) * spFC.x));
+		spE4.z = (f32)(((spFC.z) * ((f32)cosVal * (1.0 / 32768.0))) -
+			(((f32)sins(0x4000) * (1.0 / 32768.0)) * spFC.x));
 
 		spE4.y = 0.0f;
 		NormalizeOutsideVec3f(&spE4, &spE4);
@@ -6646,14 +6646,14 @@ void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4) {
 	parent = effectUnits[arg0].unk4;
 	
 	dist = arg1;
-	scaleSin = (entry[0] = &effectUnits[arg0], (f32)(((f32)sins(angleX) / 32768.0) * dist));
-	scaleCos = (f32)(((f32)coss(angleX) / 32768.0) * dist);
-	angleX = ((f32)coss(arg3) / 32768.0) * scaleSin;
+	scaleSin = (entry[0] = &effectUnits[arg0], (f32)(((f32)sins(angleX) * (1.0 / 32768.0)) * dist));
+	scaleCos = (f32)(((f32)coss(angleX) * (1.0 / 32768.0)) * dist);
+	angleX = ((f32)coss(arg3) * (1.0 / 32768.0)) * scaleSin;
 	sine = (f32)sins(arg3);
 	angleX += ((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->position[0];
 	y = (s32)scaleCos;
 	y += ((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->position[1];
-	z = (s32)((sine / 32768.0) * -scaleSin);
+	z = (s32)((sine * (1.0 / 32768.0)) * -scaleSin);
 	z += ((SpinnerMotionState *)(s32)&entry[0]->spinnerMotion)->position[2];
 
 	parentState = &effectUnits[parent].spinnerState;
@@ -8032,7 +8032,7 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 	if (entryData[2] & 1)
 	{
 		s32 rnd;
-		sp2C = func_800DEE5C_EDE0C(entryData[3], (s16)((s32)(entryData[4] + (300.0 * (((f64)((f32)sins(0x4000 - (entryData[2] << 10)))) / 32768.0)))), entryData[5], 0x46, 0x18 - entryData[2]);
+		sp2C = func_800DEE5C_EDE0C(entryData[3], (s16)((s32)(entryData[4] + (300.0 * (((f64)((f32)sins(0x4000 - (entryData[2] << 10)))) * (1.0 / 32768.0))))), entryData[5], 0x46, 0x18 - entryData[2]);
 		rnd = func_800038E0_44E0() % 128;
 		rnd += 0x40;
 		SetGenericFlatEffectColor((u8)sp2C, 0xFF, rnd, 0);
@@ -8104,7 +8104,7 @@ void func_800D9FF8_E8FA8(s16 arg0, s16 arg1) {
 	entryData1 = (s16 *)(s32)effectUnits[arg0].coordinates;
 	if (entryData0[1] != -3) {
 		func_800D0F5C_DFF0C(entryData0[1], entryData1[3], entryData1[4] + 0x1E, entryData1[5]);
-		func_800D0FE0_DFF90(entryData0[1], (u16)((((f64)(f32)sins((u16)(entryData1[2] << 12)) / 32768.0) * 40.0) + 100.0));
+		func_800D0FE0_DFF90(entryData0[1], (u16)((((f64)(f32)sins((u16)(entryData1[2] << 12)) * (1.0 / 32768.0)) * 40.0) + 100.0));
 	}
 
 	if (entryData1[2] == 8) {
@@ -8910,10 +8910,10 @@ void func_800DC5B8_EB568(Vec3f *arg0, f32 arg1, s8 arg2, s32 arg3) {
 
 	facing = GetOutsideDotProductVec3f(&toTarget, &viewDir);
 
-	if ((((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0) <= (halfTurn = (f64)180.0f)) {
-		angleDelta = (halfTurn - (((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0));
+	if ((((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) * (1.0 / 32768.0)) <= (halfTurn = (f64)180.0f)) {
+		angleDelta = (halfTurn - (((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) * (1.0 / 32768.0)));
 	} else {
-		angleDelta = -(halfTurn - (((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) / 32768.0));
+		angleDelta = -(halfTurn - (((f32)(s16)(0x4000 - func_80003680_4280(facing)) * 180.0) * (1.0 / 32768.0)));
 	}
 
 	if (angleDelta < 2.5) {
@@ -9494,11 +9494,11 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 	sp3B = D_8013DB10_14CAC0[currentLevel - 1][D_80052B34->typeIndex].type + arg0 / 4;
 	sp36 = sins(D_80052B34->facing);
 	sp38 = coss(D_80052B34->facing);
-	sp46 = (s16)(s32)(D_80052B34->positionX + ((f32)sp38 / 32768.0) * sp3E + ((f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0);
+	sp46 = (s16)(s32)(D_80052B34->positionX + ((f32)sp38 * (1.0 / 32768.0)) * sp3E + ((f32)sp36 * (1.0 / 32768.0)) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0);
 	sp44 = D_80052B34->positionY + sp3C;
 	sp36 = coss(D_80052B34->facing);
 	sp38 = sins(D_80052B34->facing);
-	slot = AllocateGenericFlatEffect(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
+	slot = AllocateGenericFlatEffect(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 * (1.0 / 32768.0)) * (f64)sp3E - ((f64)(f32)sp36 * (1.0 / 32768.0)) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
 	if (slot != 0xFF) {
 		D_80156EF0[slot].unkD = (s8)(0xDC - arg1 / 2);
 		D_80156EF0[slot].unk6 = arg1;
@@ -10326,7 +10326,7 @@ void UpdatePrecipitation(void) {
 		if (currentLevel == LEVEL_SIBERIA) {
 			timerOrSway = sins((u16)(particleIndex + D_80052A8C) << 11);
 			fallSpeed = (u16)precipitationParticles[particleIndex].fallSpeed;
-			xOffset = (s16)((((f32)timerOrSway / 32768.0) * (precipitationParticleCount / 5 + 0x10)) + ((precipitationSlant * fallSpeed * 2) >> 4));
+			xOffset = (s16)((((f32)timerOrSway * (1.0 / 32768.0)) * (precipitationParticleCount / 5 + 0x10)) + ((precipitationSlant * fallSpeed * 2) >> 4));
 		} else {
 			fallSpeed = (u16)precipitationParticles[particleIndex].fallSpeed;
 			xOffset = (s16)((s32)((u32)fallSpeed * precipitationSlant * 2) >> 4);
@@ -10603,10 +10603,10 @@ void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 		x2 = (s16)((f32)(D_8013DD18_14CCC8[arg8] - arg7 + size) * D_80153AB8.right.x);
 		z2 = (s16)((f32)(D_8013DD18_14CCC8[arg8] - arg7 + size) * D_80153AB8.right.z);
 	} else {
-		x1 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)coss((u16)rot) / 32768.0);
-		z1 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)sins((u16)rot) / 32768.0);
-		x2 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)coss((u16)rot) / 32768.0);
-		z2 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)sins((u16)rot) / 32768.0);
+		x1 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)coss((u16)rot) * (1.0 / 32768.0));
+		z1 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)sins((u16)rot) * (1.0 / 32768.0));
+		x2 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)coss((u16)rot) * (1.0 / 32768.0));
+		z2 = (size + D_8013DD18_14CCC8[arg8] - arg7) * ((f32)sins((u16)rot) * (1.0 / 32768.0));
 	}
 
 	vertexCursor->v.ob[0] = arg0;
@@ -11146,8 +11146,8 @@ void func_800E614C_F50FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 		{
 			motion = &slot->motion;
-			motion->velocityX = (((f32)coss(angle) / 32768.0) * (f32)(D_800313F4_31FF4 * hundred));
-			motion->velocityZ = (((f32)sins(angle) / 32768.0) * (f32)(D_800313F4_31FF4 * hundred));
+			motion->velocityX = (((f32)coss(angle) * (1.0 / 32768.0)) * (f32)(D_800313F4_31FF4 * hundred));
+			motion->velocityZ = (((f32)sins(angle) * (1.0 / 32768.0)) * (f32)(D_800313F4_31FF4 * hundred));
 		}
 
 		motion->velocityY = 0;
@@ -11217,8 +11217,8 @@ void func_800E64B4_F5464(void) {
 					slot->unk1E8 = func_800038E0_44E0() & 0x24;
 					slot->unk1E0 = 0;
 					slot->unk1E4 += (func_800038E0_44E0() & 0x1FFF) - 0xFFF;
-					motion->velocityX = (s32) (((f32) coss((u16) slot->unk1E4) / 32768.0) * 6000.0);
-					motion->velocityZ = (s32) (((f32) sins((u16) slot->unk1E4) / 32768.0) * 6000.0);
+					motion->velocityX = (s32) (((f32) coss((u16) slot->unk1E4) * (1.0 / 32768.0)) * 6000.0);
+					motion->velocityZ = (s32) (((f32) sins((u16) slot->unk1E4) * (1.0 / 32768.0)) * 6000.0);
 				}
 
 				if (SquareS16((s16) ((((motion->x >> 8) - D_80052B34->positionX) >> 8))) + SquareS16((s16) ((((motion->z >> 8) - D_80052B34->positionZ) >> 8))) >= 0x1F5) {
@@ -11274,9 +11274,9 @@ void func_800E64B4_F5464(void) {
 		cosVal = coss((u16) func_800038E0_44E0());
 		sinVal = sins((u16) func_800038E0_44E0());
 		func_800E614C_F50FC(
-		(s16) (s32) (((((f32) cosVal / 32768.0) * 256.0) * 12.0) + D_80052B34->positionX),
+		(s16) (s32) (((((f32) cosVal * (1.0 / 32768.0)) * 256.0) * 12.0) + D_80052B34->positionX),
 		0,
-		(s16) (s32) (((((f32) sinVal / 32768.0) * 256.0) * 12.0) + D_80052B34->positionZ),
+		(s16) (s32) (((((f32) sinVal * (1.0 / 32768.0)) * 256.0) * 12.0) + D_80052B34->positionZ),
 		(s16) ((func_800038E0_44E0() % 16) + 1));
 	}
 }
@@ -11348,10 +11348,10 @@ void func_800E6A38_F59E8(void)
 		  radius = 2;
 		}
 		radius *= 20;
-		xOff = (((f32) coss(-angle)) / 32768.0) * (radius + 20);
+		xOff = (((f32) coss(-angle)) * (1.0 / 32768.0)) * (radius + 20);
 		/* Both trig calls have read the angle. Reuse it for the sine result. */
 		angle = sins(-angle);
-		zOff = (((f32) angle) / 32768.0) * (radius + 20);
+		zOff = (((f32) angle) * (1.0 / 32768.0)) * (radius + 20);
 
 		/* Store the first coordinate before advancing the vertex cursor. */
 		vtx0 = vertexCursor;

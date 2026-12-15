@@ -98,10 +98,10 @@ void func_800E7C28_F6BD8(void)
 			D_80157588 = sp38;
 			D_8015758A = sp34;
 			sp32 = coss(D_8015758C);
-			D_80157580 = ((f32)coss(D_8015758E) / 32768.0) * (((f32)sp32 / 32768.0) * debugCameraDistanceX) + D_80157586;
-			D_80157582 = ((((f32) sins(D_8015758C)) / 32768.0) * debugCameraDistanceY) + D_80157588;
+			D_80157580 = ((f32)coss(D_8015758E) * (1.0 / 32768.0)) * (((f32)sp32 * (1.0 / 32768.0)) * debugCameraDistanceX) + D_80157586;
+			D_80157582 = ((((f32) sins(D_8015758C)) * (1.0 / 32768.0)) * debugCameraDistanceY) + D_80157588;
 			sp32 = coss(D_8015758C);
-			D_80157584 = ((((f32) sins(D_8015758E)) / 32768.0) * ((((f32) sp32) / 32768.0) * debugCameraDistanceZ)) + D_8015758A;
+			D_80157584 = ((((f32) sins(D_8015758E)) * (1.0 / 32768.0)) * ((((f32) sp32) * (1.0 / 32768.0)) * debugCameraDistanceZ)) + D_8015758A;
 		}
 		else {
 			if (currentControllerStates[1].button & BUTTON_R)
@@ -112,9 +112,9 @@ void func_800E7C28_F6BD8(void)
 			else
 			{
 				sp30 = sins(D_8015758E);
-				D_80157580 += (((-(currentControllerStates[1].stick_y >> 2)) * (((f32) coss(D_8015758E)) / 32768.0)) + ((currentControllerStates[1].stick_x >> 2) * (((f32) sp30) / 32768.0)));
+				D_80157580 += (((-(currentControllerStates[1].stick_y >> 2)) * (((f32) coss(D_8015758E)) * (1.0 / 32768.0))) + ((currentControllerStates[1].stick_x >> 2) * (((f32) sp30) * (1.0 / 32768.0))));
 				sp30 = coss(D_8015758E);
-				D_80157584 += (((-(currentControllerStates[1].stick_y >> 2)) * (((f32) sins(D_8015758E)) / 32768.0)) - ((currentControllerStates[1].stick_x >> 2) * (((f32) sp30) / 32768.0)));
+				D_80157584 += (((-(currentControllerStates[1].stick_y >> 2)) * (((f32) sins(D_8015758E)) * (1.0 / 32768.0))) - ((currentControllerStates[1].stick_x >> 2) * (((f32) sp30) * (1.0 / 32768.0))));
 			}
 			if (currentControllerStates[1].button & BUTTON_C_UP)
 			{
@@ -125,10 +125,10 @@ void func_800E7C28_F6BD8(void)
 				D_80157582 -= 1;
 			}
 			sp32 = coss(D_8015758C);
-			D_80157586 = D_80157580 - ((((f32) coss(D_8015758E)) / 32768.0) * ((((f32) sp32) / 32768.0) * 10000.0));
-			D_80157588 = D_80157582 - ((((f32) sins(D_8015758C)) / 32768.0) * 10000.0);
+			D_80157586 = D_80157580 - ((((f32) coss(D_8015758E)) * (1.0 / 32768.0)) * ((((f32) sp32) * (1.0 / 32768.0)) * 10000.0));
+			D_80157588 = D_80157582 - ((((f32) sins(D_8015758C)) * (1.0 / 32768.0)) * 10000.0);
 			sp32 = coss(D_8015758C);
-			D_8015758A = D_80157584 - ((((f32) sins(D_8015758E)) / 32768.0) * ((((f32) sp32) / 32768.0) * 10000.0));
+			D_8015758A = D_80157584 - ((((f32) sins(D_8015758E)) * (1.0 / 32768.0)) * ((((f32) sp32) * (1.0 / 32768.0)) * 10000.0));
 			if (currentControllerStates[1].button & BUTTON_C_RIGHT)
 			{
 				
@@ -219,8 +219,8 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 	gSPPerspNormalize(displayListCursor++, D_801493D6);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-	D_80031404 = (((f32)sins(cameraViewYaw + 0x4000))) / 32768.0;
-	D_8003140C = (((f32)coss(cameraViewYaw + 0x4000))) / 32768.0;
+	D_80031404 = (((f32)sins(cameraViewYaw + 0x4000))) * (1.0 / 32768.0);
+	D_8003140C = (((f32)coss(cameraViewYaw + 0x4000))) * (1.0 / 32768.0);
 
 	D_801493C0 = ((s32)arg0->unk3C - 0x780) >> 8;
 	D_801493C8 = ((s32)arg0->unk3E - 0x780) >> 8;

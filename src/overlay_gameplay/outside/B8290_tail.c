@@ -203,7 +203,7 @@ void func_800AB8CC_BA87C(u8 arg0)
 		}
 		else
 		{
-			inst->positionY = (((((f32)sins((arg0 + D_80052A8C) * 0x1388)) / 32768.0) * 4.0) + parent->positionY) - 4.0;
+			inst->positionY = (((((f32)sins((arg0 + D_80052A8C) * 0x1388)) * (1.0 / 32768.0)) * 4.0) + parent->positionY) - 4.0;
 		}
 	}
 	else if (parentHeight == 0x19)
@@ -591,9 +591,9 @@ void func_800AC5BC_BB56C(u8 arg0)
 			if (lateral < limit)
 			{
 				trig = coss(D_80052B34->facing);
-				forward = (((f32)sins(D_80052B34->facing) / 32768.0) * dz) + (dx * ((f32)trig / 32768.0));
+				forward = (((f32)sins(D_80052B34->facing) * (1.0 / 32768.0)) * dz) + (dx * ((f32)trig * (1.0 / 32768.0)));
 				trig = sins(D_80052B34->facing);
-				lateral = (((f32)coss(D_80052B34->facing) / 32768.0) * dz) + (-dx * ((f32)trig / 32768.0));
+				lateral = (((f32)coss(D_80052B34->facing) * (1.0 / 32768.0)) * dz) + (-dx * ((f32)trig * (1.0 / 32768.0)));
 				if ((forward < limit && D_80052B34->forwardSpeed > 0.0f) || (-limit < forward && D_80052B34->forwardSpeed < 0.0f))
 				{
 					if (-lateral < lateral)
@@ -630,8 +630,8 @@ void func_800AC5BC_BB56C(u8 arg0)
 	{
 		yaw += 0x8000;
 	}
-	forward = alienInstances[arg0].positionX + ((f32)coss(yaw) / 32768.0) * 1000.0;
-	dx = alienInstances[arg0].positionZ + ((f32)sins(yaw) / 32768.0) * 1000.0;
+	forward = alienInstances[arg0].positionX + ((f32)coss(yaw) * (1.0 / 32768.0)) * 1000.0;
+	dx = alienInstances[arg0].positionZ + ((f32)sins(yaw) * (1.0 / 32768.0)) * 1000.0;
 	alienInstances[arg0].flags = alienInstances[arg0].flags & ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_AWAY | ALIEN_FLAG_TARGET_OBJ);
 	alienInstances[arg0].flags = alienInstances[arg0].flags | (ALIEN_FLAG_UNKD | ALIEN_FLAG_TARGET_PT);
 	alienInstances[arg0].targetX = forward;

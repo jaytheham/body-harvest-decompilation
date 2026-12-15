@@ -270,10 +270,10 @@ void func_80070440_7F3F0(void)
 	D_80052B2C->unk1C = 0x12C;
 	D_80052B2C->unk1E = 0x71C;
 	c0 = coss(D_80052B2C->unk1E);
-	D_80052B2C->unk0 = ((((((f32)coss(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unkC);
-	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->positionY));
+	D_80052B2C->unk0 = ((((((f32)coss(0xFA0)) * (1.0 / 32768.0)) * (D_80052B2C->unk1C)) * (((f32)c0) * (1.0 / 32768.0))) + D_80052B2C->unkC);
+	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) * (1.0 / 32768.0)) * (D_80052B2C->unk1C)) + (D_80052B34->positionY));
 	c0 = coss(D_80052B2C->unk1E);
-	D_80052B2C->unk8 = ((((((f32)sins(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unk14);
+	D_80052B2C->unk8 = ((((((f32)sins(0xFA0)) * (1.0 / 32768.0)) * (D_80052B2C->unk1C)) * (((f32)c0) * (1.0 / 32768.0))) + D_80052B2C->unk14);
 	cullDisabled = 0;
 	D_8004DC60 = 0;
 	SetCurrentShieldWallBounds();
@@ -560,7 +560,7 @@ void DrawScene(void)
 			saved[1] = D_800311A0.unk2;
 			saved[2] = D_800311A0.unk4;
 
-			offset = (s32)(((f32)sins((u16)(D_80052A8C << 12)) / 32768.0) * 32.0);
+			offset = (s32)(((f32)sins((u16)(D_80052A8C << 12)) * (1.0 / 32768.0)) * 32.0);
 			D_800311A0.unk2 += offset;
 			D_800311A0.unk0 -= offset >> 1;
 			D_800311A0.unk4 -= offset >> 1;

@@ -81,28 +81,28 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 	trig0 = coss(temp);
 	trig1 = sins(temp);
-	offA = (s32)((arg2 * ((f32)trig0 / 32768.0)) - (((f32)trig1 / 32768.0) * arg3));
+	offA = (s32)((arg2 * ((f32)trig0 * (1.0 / 32768.0))) - (((f32)trig1 * (1.0 / 32768.0)) * arg3));
 
 	trig0 = sins(temp);
 	trig1 = coss(temp);
-	offB = (s32)((((f32)trig1 / 32768.0) * arg3) + (arg3 * ((f32)trig0 / 32768.0)));
+	offB = (s32)((((f32)trig1 * (1.0 / 32768.0)) * arg3) + (arg3 * ((f32)trig0 * (1.0 / 32768.0))));
 
 	temp = arg1;
 	trig0 = coss(rotY);
 	trig1 = sins(rotY);
-	offC = (s32)((temp * ((f32)trig0 / 32768.0)) - (((f32)trig1 / 32768.0) * offA));
+	offC = (s32)((temp * ((f32)trig0 * (1.0 / 32768.0))) - (((f32)trig1 * (1.0 / 32768.0)) * offA));
 
 	trig0 = sins(rotY);
 	trig1 = coss(rotY);
-	alienInstances[arg0].positionY += (s16)(s32)((((f32)trig1 / 32768.0) * offA) + (temp * ((f32)trig0 / 32768.0)));
+	alienInstances[arg0].positionY += (s16)(s32)((((f32)trig1 * (1.0 / 32768.0)) * offA) + (temp * ((f32)trig0 * (1.0 / 32768.0))));
 
 	trig0 = coss(rotX);
 	trig1 = sins(rotX);
-	alienInstances[arg0].positionX = (s32)(alienInstances[arg0].positionX + ((offC * ((f32)trig1 / 32768.0)) + (offB * ((f32)trig0 / 32768.0))));
+	alienInstances[arg0].positionX = (s32)(alienInstances[arg0].positionX + ((offC * ((f32)trig1 * (1.0 / 32768.0))) + (offB * ((f32)trig0 * (1.0 / 32768.0)))));
 
 	trig0 = sins(rotX);
 	trig1 = coss(rotX);
-	alienInstances[arg0].positionZ = (s32)(alienInstances[arg0].positionZ + (((-offC) * ((f32)trig1 / 32768.0)) + (offB * ((f32)trig0 / 32768.0))));
+	alienInstances[arg0].positionZ = (s32)(alienInstances[arg0].positionZ + (((-offC) * ((f32)trig1 * (1.0 / 32768.0))) + (offB * ((f32)trig0 * (1.0 / 32768.0)))));
 }
 
 // AI - Propagate flag set to squad
@@ -236,11 +236,11 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 		sqrtf((f32)((absDx * absDx) + (lateral * lateral)));
 
 		if (alien->speed >= 0) {
-			absDx = (s32)(((f32)sins((u16)(alien->unk6 - 0x4000)) / 32768.0) * 256.0);
-			lateral = (s32)(((f32)coss((u16)(alien->unk6 - 0x4000)) / 32768.0) * -256.0);
+			absDx = (s32)(((f32)sins((u16)(alien->unk6 - 0x4000)) * (1.0 / 32768.0)) * 256.0);
+			lateral = (s32)(((f32)coss((u16)(alien->unk6 - 0x4000)) * (1.0 / 32768.0)) * -256.0);
 		} else {
-			absDx = (s32)(((f32)sins((u16)(alien->unk6 + 0x4000)) / 32768.0) * 256.0);
-			lateral = (s32)(((f32)coss((u16)(alien->unk6 + 0x4000)) / 32768.0) * -256.0);
+			absDx = (s32)(((f32)sins((u16)(alien->unk6 + 0x4000)) * (1.0 / 32768.0)) * 256.0);
+			lateral = (s32)(((f32)coss((u16)(alien->unk6 + 0x4000)) * (1.0 / 32768.0)) * -256.0);
 		}
 
 		terrainHeight = GetTerrainHeightFixed(alien->positionX - absDx, alien->positionZ - lateral) >> 8;
@@ -311,7 +311,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 1;
 			segmentCount = 6;
 			beamHeight = ((-phase) * 4) + 680;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 200.0);
+			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) * (1.0 / 32768.0)) * 200.0);
 			if ((func_800038E0_44E0() % (-4)) == 0)
 			{
 				emitDebris = 1;
@@ -323,7 +323,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 2;
 			segmentCount = 4;
 			beamHeight = ((-phase) * 4) + 680;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 400.0);
+			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) * (1.0 / 32768.0)) * 400.0);
 			if ((func_800038E0_44E0() % (-2)) == 0)
 			{
 				emitDebris = 1;
@@ -334,7 +334,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 4;
 			segmentCount = 3;
 			beamHeight = 320;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 800.0);
+			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) * (1.0 / 32768.0)) * 800.0);
 			emitDebris = 1;
 		}
 		if (emitDebris)
@@ -395,9 +395,9 @@ void func_800AA340_B92F0(u8 arg0) {
 						randomY = alien->positionX;
 						randomZ = alien->positionZ;
 						randomX = GetTerrainHeightFixed(randomY, randomZ) >> 8;
-						randomY += ((((f32) sins(angle)) / 32768.0) * beamLength) * segment;
-						randomZ += ((-(((f32) coss(angle)) / 32768.0)) * beamLength) * segment;
-						randomX += (((f32) sins((u16) (segment * halfHeight))) / 32768.0) * beamHeight;
+						randomY += ((((f32) sins(angle)) * (1.0 / 32768.0)) * beamLength) * segment;
+						randomZ += ((-(((f32) coss(angle)) * (1.0 / 32768.0))) * beamLength) * segment;
+						randomX += (((f32) sins((u16) (segment * halfHeight))) * (1.0 / 32768.0)) * beamHeight;
 						CreateLightningEffect(randomY, randomX, randomZ, halfDepth, previousY, previousZ, 1);
 						halfDepth = randomY;
 						previousY = randomX;
@@ -429,8 +429,8 @@ void func_800AA340_B92F0(u8 arg0) {
 				randomY = alien->positionX;
 				randomZ = alien->positionZ;
 				GetTerrainHeightFixed(randomY, randomZ);
-				randomY += ((((f32) sins(angle)) / 32768.0) * (alien->unk2C - 80)) * 30.0;
-				randomZ += ((-(((f32) coss(angle)) / 32768.0)) * (alien->unk2C - 80)) * 30.0;
+				randomY += ((((f32) sins(angle)) * (1.0 / 32768.0)) * (alien->unk2C - 80)) * 30.0;
+				randomZ += ((-(((f32) coss(angle)) * (1.0 / 32768.0))) * (alien->unk2C - 80)) * 30.0;
 				func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, volume);
 				func_800DFA34_EE9E4(randomY, GetTerrainHeightFixed(randomY, randomZ) >> 8, randomZ, 76, 0);
 				angle += 2500;

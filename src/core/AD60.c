@@ -752,7 +752,7 @@ void func_8000B044_BC44(void) {
 			case 27: { /* call func, scale x */
 				s32 val;
 				glyph_y_off = i++ + 1; val = func_8000A43C_B03C((s8 *)&((u8 *)D_80052BE0)[glyph_y_off]);
-				D_80053BE8 = (f32)((f64)val * (1.0 / 1024.0));
+				D_80053BE8 = (f32)((f64)val * (1.0 * (1.0 / 1024.0)));
 				if ((f64)D_80053BE8 < 0.01) {
 					D_80053BE8 = minimum;
 				}
@@ -762,7 +762,7 @@ void func_8000B044_BC44(void) {
 			case 28: { /* call func, scale y */
 				s32 val;
 				glyph_y_off = i++ + 1; val = func_8000A43C_B03C((s8 *)&((u8 *)D_80052BE0)[glyph_y_off]);
-				D_80053BEC = (f32)((f64)val * (1.0 / 1024.0));
+				D_80053BEC = (f32)((f64)val * (1.0 * (1.0 / 1024.0)));
 				if ((f64)D_80053BEC < 0.01) {
 					D_80053BEC = minimum;
 				}
