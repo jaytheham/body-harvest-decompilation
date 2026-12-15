@@ -127,7 +127,6 @@ s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	if (D_80068078 == 1U) {
 		return 0;
 	}
-#ifdef NON_MATCHING
 	/* Only the destination's cache lines need to go before the DMA writes it: osInvalDCache
 	 * writes back the partly covered lines at its ends and drops the rest. It only works on a
 	 * range in KSEG0 smaller than the cache, so anything else still flushes the whole cache. */
@@ -136,9 +135,6 @@ s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	} else {
 		osWritebackDCacheAll();
 	}
-#else
-	osWritebackDCacheAll();
-#endif
 	var_s1 = arg1;
 	var_s2 = arg2;
 	var_s0 = arg3 / 2048 - 1;

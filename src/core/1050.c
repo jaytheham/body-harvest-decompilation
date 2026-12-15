@@ -1284,9 +1284,7 @@ void func_80002ED4_3AD4(void) { osContGetReadData(&D_800475B8); }
  * keeps that cadence. Without one, a step only counts towards the next Rumble Pak check, so the steps
  * due are caught up from the elapsed time after each read.
  */
-#ifndef INPUT_READ_LEAD_USEC
 #define INPUT_READ_LEAD_USEC 2500   /* start a read this long before the expected retrace */
-#endif
 #define INPUT_FIELD_USEC 16715      /* NTSC field; updated from the measured retrace interval */
 #define RUMBLE_STEP_USEC 1300       /* former interval between back-to-back reads */
 #define INPUT_MSG_READ ((OSMesg)1)

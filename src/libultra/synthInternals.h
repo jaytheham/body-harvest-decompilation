@@ -358,12 +358,8 @@ void            _init_lpfilter(ALLowPass *lp);
  * NULL. src/core/audiocmdlines.s */
 extern void *audioCmdLimit;
 void AudioCmdCreateLines(Acmd *cmd, s32 bytes);
-#ifndef AUDIO_CMD_VOICE_BYTES
 #define AUDIO_CMD_VOICE_BYTES 96 /* one voice's commands for one chunk */
-#endif
-#ifndef AUDIO_CMD_FX_BYTES
 #define AUDIO_CMD_FX_BYTES 1024 /* the effect's own commands for one chunk */
-#endif
 
 #endif
 
