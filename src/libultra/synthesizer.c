@@ -216,6 +216,7 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
          * the head of the filter chain.
          */
         cmdPtr = cmdlEnd;
+        AudioCmdCreateLines(cmdPtr, 16);
         aSegment(cmdPtr++, 0, 0);
         output = drvr->outputFilter;
         (*output->setParam)(output, AL_FILTER_SET_DRAM, lOutBuf);

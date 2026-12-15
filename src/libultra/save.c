@@ -40,6 +40,7 @@ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
 
     
     ptr = (*source->handler)(source, outp, outCount, sampleOffset, ptr);
+    AudioCmdCreateLines(ptr, 32);
     
     aSetBuffer (ptr++, 0, 0, 0, outCount<<1);
     aInterleave(ptr++, AL_MAIN_L_OUT, AL_MAIN_R_OUT);

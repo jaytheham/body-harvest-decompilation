@@ -350,5 +350,20 @@ void            _init_lpfilter(ALLowPass *lp);
     ((((u32)(buffer) & 0xC0000000U) == 0x80000000U) ? \
         ((u32)(buffer) & 0x1FFFFFFFU) : osVirtualToPhysical(buffer))
 
+/* Allocate the data cache lines for the next `bytes` of an audio command list
+ * without reading them from RDRAM first (Create Dirty Exclusive). The list
+ * overwrites them, so the fill a store miss would do is wasted. Lines are only
+ * created inside the buffer that ends at audioCmdLimit (src/core/1050.c), and
+ * never for the partly written line at `cmd`. Does nothing if audioCmdLimit is
+ * NULL. src/core/audiocmdlines.s */
+extern void *audioCmdLimit;
+void AudioCmdCreateLines(Acmd *cmd, s32 bytes);
+#ifndef AUDIO_CMD_VOICE_BYTES
+#define AUDIO_CMD_VOICE_BYTES 96 /* one voice's commands for one chunk */
+#endif
+#ifndef AUDIO_CMD_FX_BYTES
+#define AUDIO_CMD_FX_BYTES 1024 /* the effect's own commands for one chunk */
+#endif
+
 #endif
 

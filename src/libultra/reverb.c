@@ -83,6 +83,7 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
      * pull channels going into this effect first
      */
     ptr = (*source->handler)(source, outp, outCount, sampleOffset, p);
+    AudioCmdCreateLines(ptr, AUDIO_CMD_FX_BYTES);
 
     input  = AL_AUX_L_OUT;
     output = AL_AUX_R_OUT;

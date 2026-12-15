@@ -18,6 +18,12 @@
  */
 #ifndef __clang__
 #pragma GLOBAL_ASM("src/core/entry.s")
+/* AudioCmdCreateLines (declared in src/libultra/synthInternals.h). */
+#pragma GLOBAL_ASM("src/core/audiocmdlines.s")
+#define AUDIO_CMD_BUFFER_SIZE 0x8000 /* each of audioCmdBuffers, allocated in func_80000450_1050 */
+/* End of the command buffer alAudioFrame is filling, NULL otherwise. Initialised, so it is
+ * in .data: core .bss before audioCmdBuffers is not cleared at boot. */
+void *audioCmdLimit = NULL;
 #endif
 
 /* Shared graphics state (ROM 0x31D20 - 0x31EF0) */
@@ -227,7 +233,9 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	if (arg0->outLen < D_800431A4) {
 		arg0->outLen = (s16)D_800431A4;
 	}
+	audioCmdLimit = (u8 *)audioCmdBuffers[D_800312F4_31EF4] + AUDIO_CMD_BUFFER_SIZE;
 	temp_v1 = alAudioFrame(audioCmdBuffers[D_800312F4_31EF4], &sp34, (s16 *)sp3C, arg0->outLen);
+	audioCmdLimit = NULL;
 	if (sp34 == 0) {
 		return 0;
 	}

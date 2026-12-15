@@ -33,6 +33,7 @@ Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
     ALFilter    **sources = m->sources;
     s32         i;
 
+    AudioCmdCreateLines(ptr, 32);
     /*
      * clear the output buffers here
      */

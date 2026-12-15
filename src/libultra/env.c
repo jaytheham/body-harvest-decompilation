@@ -96,6 +96,8 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
      * Force the input to be the resampler output
      */
     inp = AL_RESAMPLER_OUT;
+    /* This voice's decoder, resampler and mixer commands for the chunk. */
+    AudioCmdCreateLines(ptr, AUDIO_CMD_VOICE_BYTES);
 
     /* Consume the wake on entry. An update queued during this pull can
      * set the slot again, even if the envelope stops before returning. */
