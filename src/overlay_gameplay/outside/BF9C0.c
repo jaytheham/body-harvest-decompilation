@@ -1792,13 +1792,10 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 				distance = (s16)((waterLevel - height - 60) / 20);
 				height -= distance * waveCos[x];
 			}
-			if (sDrawingExtendedTerrain) {
-				tileType = terrainHeightmap[rows[z].position >> 8].col[cols[x].position >> 8];
-				terrainGroup = (D_8021F250[materialRow + (cols[x].position >> 10)] & 15) + (currentLevel - 1) * 12;
-				material = tileType & 0x8000 ? 0 : D_8003E460_3F060[((tileType >> 6) & 15) | (terrainGroup * 16)];
-			} else {
-				material = GetTerrainSurfaceType(cols[x].position, rows[z].position);
-			}
+			/* GetTerrainSurfaceType(cols[x].position, rows[z].position), without the call. */
+			tileType = terrainHeightmap[rows[z].position >> 8].col[cols[x].position >> 8];
+			terrainGroup = (D_8021F250[materialRow + (cols[x].position >> 10)] & 15) + (currentLevel - 1) * 12;
+			material = tileType & 0x8000 ? 0 : D_8003E460_3F060[((tileType >> 6) & 15) | (terrainGroup * 16)];
 			amplitude = 0;
 			if (material == 0x10) {
 				amplitude = currentLevel == LEVEL_COMET ? 40 : 30;
