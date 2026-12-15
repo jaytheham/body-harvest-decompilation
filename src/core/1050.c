@@ -1264,19 +1264,116 @@ void guess_restoreSavedData(void) {
 
 void func_80002ED4_3AD4(void) { osContGetReadData(&D_800475B8); }
 
-// Background controller/EEPROM thread: polls input and services pending requests.
+/*
+ * The controllers used to be read back to back, about 13 times per video field, but the game only
+ * copies the latest read once per frame, at a retrace (func_80003064_3C64). Now they are read once per
+ * field, timed to finish shortly before the retrace, so the copied state is about as recent as before.
+ *
+ * The rumble state machine (func_80001190_1D90) used to step once per read, about every 1.3 ms. With a
+ * Rumble Pak it switches the motor on and off at that rate to set the strength, so a repeating timer
+ * keeps that cadence. Without one, a step only counts towards the next Rumble Pak check, so the steps
+ * due are caught up from the elapsed time after each read.
+ */
+#ifndef INPUT_READ_LEAD_USEC
+#define INPUT_READ_LEAD_USEC 2500   /* start a read this long before the expected retrace */
+#endif
+#define INPUT_FIELD_USEC 16715      /* NTSC field; updated from the measured retrace interval */
+#define RUMBLE_STEP_USEC 1300       /* former interval between back-to-back reads */
+#define INPUT_MSG_READ ((OSMesg)1)
+#define INPUT_MSG_RUMBLE ((OSMesg)2)
+
+/* Initialised, so they are in .data: core .bss before audioCmdBuffers is not cleared at boot. */
+static OSMesg inputMesgBuffer[8] = { NULL };
+static OSMesgQueue inputMesgQueue = { NULL };
+static OSTimer inputReadTimer = { NULL };
+static OSTimer inputRumbleTimer = { NULL };
+
 void func_80002EF8_3AF8(void *arg0)
 {
   OSMesg message;
+  OSScClient client;
+  u32 now;
+  u32 lastRetrace;
+  u32 fieldCycles;
+  u32 lastRumbleStep;
+  s32 readPending;  /* the read timer is armed or its message is queued */
+  s32 rumblePending;  /* the same for the rumble timer */
+
   func_80001424_2024();
-  func_8000FF40_10B40();
-  osContStartReadData(&motorMesgQueue);
+  osCreateMesgQueue(&inputMesgQueue, inputMesgBuffer, ARRAY_COUNT(inputMesgBuffer));
+  osScAddClient(&scheduler, &client, &inputMesgQueue);
+  fieldCycles = OS_USEC_TO_CYCLES(INPUT_FIELD_USEC);
+  lastRetrace = lastRumbleStep = osGetCount();
+  readPending = rumblePending = 0;
   while (1)
   {
+	osRecvMesg(&inputMesgQueue, &message, OS_MESG_BLOCK);
+	if (message == INPUT_MSG_RUMBLE)
+	{
+	  rumblePending = 0;
+	  if (D_80047678 == 1)
+	  {
+		/* Steps stay on a fixed 1.3 ms grid, whenever this thread gets to run. */
+		lastRumbleStep += OS_USEC_TO_CYCLES(RUMBLE_STEP_USEC);
+		func_80001190_1D90();
+		if (D_80047678 == 1)
+		{
+		  now = osGetCount() - lastRumbleStep;
+		  if (now >= OS_USEC_TO_CYCLES(RUMBLE_STEP_USEC))
+		  {
+			lastRumbleStep = osGetCount();
+			now = 0;
+		  }
+		  osSetTimer(&inputRumbleTimer, OS_USEC_TO_CYCLES(RUMBLE_STEP_USEC) - now, 0, &inputMesgQueue, INPUT_MSG_RUMBLE);
+		  rumblePending = 1;
+		}
+	  }
+	  continue;
+	}
+	if (message != INPUT_MSG_READ)
+	{
+	  if (((OSScMsg *)message)->type == OS_SC_RETRACE_MSG)
+	  {
+		now = osGetCount();
+		if (now - lastRetrace > fieldCycles / 2 && now - lastRetrace < fieldCycles * 2)
+		{
+		  fieldCycles = now - lastRetrace;
+		}
+		lastRetrace = now;
+		if (!readPending)
+		{
+		  osSetTimer(&inputReadTimer, fieldCycles - OS_USEC_TO_CYCLES(INPUT_READ_LEAD_USEC), 0, &inputMesgQueue, INPUT_MSG_READ);
+		  readPending = 1;
+		}
+	  }
+	  continue;
+	}
+
+	readPending = 0;
+	func_8000FF40_10B40();
+	osContStartReadData(&motorMesgQueue);
 	osRecvMesg(&motorMesgQueue, &message, OS_MESG_BLOCK);
 	func_80002ED4_3AD4();
 	func_8000FF88_10B88();
-	func_80001190_1D90();
+	if (!rumblePending)
+	{
+	  now = osGetCount();
+	  while (now - lastRumbleStep >= OS_USEC_TO_CYCLES(RUMBLE_STEP_USEC))
+	  {
+		lastRumbleStep += OS_USEC_TO_CYCLES(RUMBLE_STEP_USEC);
+		func_80001190_1D90();
+		if (D_80047678 == 1)
+		{
+		  break;
+		}
+	  }
+	  if (D_80047678 == 1)
+	  {
+		lastRumbleStep = osGetCount();
+		osSetTimer(&inputRumbleTimer, OS_USEC_TO_CYCLES(RUMBLE_STEP_USEC), 0, &inputMesgQueue, INPUT_MSG_RUMBLE);
+		rumblePending = 1;
+	  }
+	}
 	func_800035D8_41D8(0xA);
 	switch (D_800476A0)
 	{
@@ -1318,8 +1415,6 @@ void func_80002EF8_3AF8(void *arg0)
 		SaveDisplaySettings();
 	}
 
-	func_8000FF40_10B40();
-	osContStartReadData(&motorMesgQueue);
   }
 }
 
