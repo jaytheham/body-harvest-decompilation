@@ -894,6 +894,7 @@ void doOutsideGameplayLoop(void)
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
+		sceneryScanGeneration++;
 		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
 		{
 			currentControllerStates[0].button = 0;

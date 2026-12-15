@@ -69,4 +69,8 @@ extern AlienType D_80256DD0; // aliases alienTypes[18]
 extern u8 D_D03E780[];
 extern const f64 D_801451B8_154168[1];
 
+/* Changes whenever the D_80259D90 slots func_80125D70_134D20 looks for may have changed:
+ * at the start of each outdoor frame and on each write of a slot's unk0. */
+extern s32 sceneryScanGeneration;
+
 #endif

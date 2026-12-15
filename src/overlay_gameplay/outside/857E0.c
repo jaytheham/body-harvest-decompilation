@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 #include "core/linker_symbols.h"
+#include "overlay_gameplay/outside/1312D0.h"
 #include "overlay_gameplay/outside/884C0.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
 #include "overlay_gameplay/outside/108BF0.h"
@@ -156,6 +157,7 @@ void CreateNearbyTreeFromPattern(s16 arg0, s16 arg1, s16 arg2)
 						break;
 					}
 					D_80259D90[obj].unk0 = type;
+					sceneryScanGeneration++;
 					D_80259D90[obj].tileIndex = outer;
 					D_80259D90[obj].chunkIndex = arg0;
 					D_80259D90[obj].pad3 = inner;

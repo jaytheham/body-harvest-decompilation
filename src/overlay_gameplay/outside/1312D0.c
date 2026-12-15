@@ -1078,6 +1078,16 @@ void func_80125CA0_134C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 		Atan2s(sqrtf((f32) ((sp2C * (0,sp2C)) + (sp28 * sp28))), (f32) -(arg4 - arg1)),	1);
 }
 
+/* Slots of D_80259D90 with unk0 >= 0xE, highest first, the order func_80125D70_134D20 visits
+ * them in. The full scan reads one cache line per slot (150 slots of 0x50 bytes), so it now
+ * runs once per sceneryScanGeneration and later calls walk this list. The table shares
+ * memory with the other gameplay overlays, which only run between outdoor frames, and
+ * both counters start unequal whenever this overlay is loaded. */
+s32 sceneryScanGeneration = 1;
+static s32 sceneryListGeneration = 0;
+static s32 sceneryListCount = 0;
+static u8 sceneryList[0x96] = { 0 };
+
 Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s32 *arg5, f32 *arg6) {
 
 	s32 var_v0_2;
@@ -1108,9 +1118,18 @@ Unk80259D90 *func_80125D70_134D20(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *
 	temp_s1 = SquareS16((s16)(arg0 - var_s4));
 	var_f30 = sqrtf((f32)(SquareS16((s16)(arg2 - var_s5)) + temp_s1));
 
-	while (i--) {
-		Unk80259D90 *temp_s0 = &D_80259D90[i];
-		if (temp_s0->unk0 >= 0xE) {
+	if (sceneryListGeneration != sceneryScanGeneration) {
+		sceneryListCount = 0;
+		while (i--) {
+			if (D_80259D90[i].unk0 >= 0xE) {
+				sceneryList[sceneryListCount++] = i;
+			}
+		}
+		sceneryListGeneration = sceneryScanGeneration;
+	}
+	for (i = 0; i < sceneryListCount; i++) {
+		Unk80259D90 *temp_s0 = &D_80259D90[sceneryList[i]];
+		{
 			spD0 = temp_s0;
 			temp_f20 = (f32)arg0;
 			temp_f22 = (f32)arg2;
