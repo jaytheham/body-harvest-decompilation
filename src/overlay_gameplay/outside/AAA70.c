@@ -1738,7 +1738,10 @@ void DisplayScanner(void) {
 			i = i + 1;
 		}
 
-		osWritebackDCacheAll();
+		/* The RDP reads the scanner texture and palette drawn above. (The whole cache is written
+		 * back again before the frame's task is sent, in func_8000F478_10078.) */
+		osWritebackDCache(D_8014EDE0.bytes, sizeof(D_8014EDE0.bytes));
+		osWritebackDCache(D_8013D590_14C540.colors, sizeof(D_8013D590_14C540.colors));
 
 		gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
 		gSPPerspNormalize(displayListCursor++, 0xFFFF);
