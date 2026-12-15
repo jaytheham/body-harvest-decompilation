@@ -690,6 +690,10 @@ s32 SetActiveObjectYPos(s32 arg0) {
 	return 0;
 }
 
+/* Counts the aliens added to the active-object list D_8014D510, so a scan that only visits the
+ * aliens listed at its start can tell when one has been added since. */
+u32 alienActivationCount = 0;
+
 // US func_8007A198_89148 (src: GUESS, medium)
 // EU func_8007A1C8_89CA8
 s32 ForceAddActiveObject(s32 arg0)
@@ -709,6 +713,7 @@ s32 ForceAddActiveObject(s32 arg0)
 	AddActiveObjectComponent(arg0);
 	InitActiveHuman(arg0);
 	alienInstances[arg0].flags |= (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
+	alienActivationCount++;
 	alienInstances[arg0].flags &= ~ALIEN_FLAG_ACTIVATION_PENDING;
 	D_8014D510[D_8014ECCC] = arg0;
 	D_8014ECCC++;
@@ -777,6 +782,7 @@ s32 AddActiveObject(s32 arg0)
 	}
 	InitActiveHuman(arg0);
 	alienInstances[arg0].flags |= (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
+	alienActivationCount++;
 	D_8014D510[D_8014ECCC] = arg0;
 	D_8014ECCC++;
 	return D_8014ECCC - 1;

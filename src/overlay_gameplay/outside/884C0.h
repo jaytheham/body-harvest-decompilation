@@ -193,4 +193,6 @@ extern s32 D_8014ECD0;
 extern s32 D_8014ECD4;
 extern s32 D_8014ECD8;
 
+extern u32 alienActivationCount;
+
 #endif

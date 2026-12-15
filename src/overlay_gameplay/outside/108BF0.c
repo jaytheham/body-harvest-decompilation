@@ -7027,10 +7027,26 @@ s32 func_8010FF84_11EF34(VehicleInstance *arg0, s32 arg1)
 	s32 i;
 	s32 *noLog;
 	AlienType *type;
+	/* Only aliens with ALIEN_FLAG_ACTIVATION_PENDING or ALIEN_FLAG_IN_ACTIVE_LIST pass the test
+	 * below, and those are all in D_8014D510, so the others are skipped without reading them
+	 * while no alien has been added to the list since the scan started. */
+	u32 listed[8];
+	u32 activations = alienActivationCount;
+	u32 k;
+
+	for (k = 0; k < 8; k++) {
+		listed[k] = 0;
+	}
+	for (k = 0; k < D_8014ECCC; k++) {
+		listed[D_8014D510[k] >> 5] |= 1U << (D_8014D510[k] & 31);
+	}
 	i = 0xFF;
 	noLog = &arg1;
 	while (i--)
 	{
+		if (!(listed[i >> 5] & (1U << (i & 31))) && alienActivationCount == activations) {
+			continue;
+		}
 		alien = &alienInstances[i];
 		if (alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST) &&
 			(((!(alien->flags & ALIEN_FLAG_DEAD)) || (alien->typeIndex == 0x1A)) || (alien->typeIndex == 0x1B)))
