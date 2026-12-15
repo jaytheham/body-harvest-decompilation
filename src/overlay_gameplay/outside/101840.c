@@ -2350,6 +2350,10 @@ void func_800F9118_1080C8(s32 arg0) {
 	s16 centerZ;
 	s16 groundY;
 	s16 rearZ;
+	s32 side;
+	s32 haveOffsets[2];
+	s16 halfCos[2];
+	s16 halfSin[2];
 
 	if (D_80157FF0[arg0] == -1) {
 		walker = &D_80158000[arg0];
@@ -2371,22 +2375,30 @@ void func_800F9118_1080C8(s32 arg0) {
 						GetTerrainHeightFixed(walker->limbs[0].unk12, walker->limbs[0].unk16) >> 8,
 						walker->limbs[0].words[5]) == 0) {
 					
+					/* Every leg in a half shares one heading, so its offsets are computed
+					 * once per half, the first time a visible leg needs them. */
+					haveOffsets[0] = haveOffsets[1] = 0;
 					for (setup.index = 0; setup.index < count; setup.index++) {
 							UnkF9230ShadowLimb *limb = &walker->limbs[setup.index + 1];
 
 							if (limb->unk23 == 0) {
-								terrain.value = count / 2;
-								if (walker->limbs[0].unk22 & 0x80) {
-									heading = walker->limbs[0].unk1A;
-								} else {
-									heading = walker->limbs[0].unk18;
+								side = setup.index >= count / 2;
+								if (!haveOffsets[side]) {
+									if (walker->limbs[0].unk22 & 0x80) {
+										heading = walker->limbs[0].unk1A;
+									} else {
+										heading = walker->limbs[0].unk18;
+									}
+									if (side) {
+										heading += 0x8000;
+									}
+									terrain.value = heading & 0xFFFF;
+									halfCos[side] = (s16)(s32)((((f64)(f32)coss(terrain.value)) / 32768.0) * (f64)radius);
+									halfSin[side] = (s16)(s32)((((f64)(f32)sins(terrain.value)) / 32768.0) * (f64)radius);
+									haveOffsets[side] = 1;
 								}
-								if (setup.index >= terrain.value) {
-									heading += 0x8000;
-								}
-								terrain.value = heading & 0xFFFF;
-								cosOffset = (s16)(s32)((((f64)(f32)coss(terrain.value)) / 32768.0) * (f64)radius);
-								sinOffset = (s16)(s32)((((f64)(f32)sins(terrain.value)) / 32768.0) * (f64)radius);
+								cosOffset = halfCos[side];
+								sinOffset = halfSin[side];
 								oldX = limb->unkA;
 								oldZ = limb->unkC;
 								centerX = GetTerrainHeightFixed(oldX, oldZ) >> 8;
@@ -2461,19 +2473,8 @@ void func_800F9118_1080C8(s32 arg0) {
 								vertexCursor->v.cn[0] = 0;
 								vertexCursor->v.cn[1] = 0;
 								vertexCursor->v.cn[2] = 0;
-								terrain.value = heading - 0x4000;
 								vertexCursor->v.cn[3] = 0x80;
 								vertexCursor++;
-								terrain.value = (u16)terrain.value;
-								if (setup.index >= ((s32)D_801601F0[walker->limbs[0].unk23].unkC / 2)) {
-									terrain.value = heading + 0x4000; if (terrain.value) {}
-									terrain.value &= 0xFFFF;
-									coss(terrain.value & 0xFFFF);
-									sins(terrain.value & 0xFFFF);
-								} else {
-									coss(terrain.value);
-									sins(terrain.value);
-								}
 
 								terrain.value = 8; if (terrain.value == count) {}
 								if (terrain.value != count) {
