@@ -1848,6 +1848,28 @@ static TerrainVisibilityGrid terrainVisibilityGrid;
 
 /* Grid positions depend only on the two scroll offsets and the map origin.
  * Rectangle visibility depends only on those positions and the camera. */
+typedef struct TerrainConePlanes {
+	s16 yaw;
+	u16 cone;
+	s16 leftX, leftZ, rightX, rightZ;
+} TerrainConePlanes;
+
+static TerrainConePlanes terrainConePlanes;
+
+/* The camera values the terrain rectangle tests read, captured once per terrain draw.
+ * IsRectangleVisibleFromCamera and IsPointInsideCameraCone reload them from scattered
+ * globals on every call, and the vertex data streaming through the cache between tests
+ * keeps evicting those lines. None of them change while the terrain is drawn. */
+typedef struct TerrainCamera {
+	s16 eyeX;
+	s16 eyeZ;
+	s16 yaw;       /* 0x4000 - cameraViewYaw, the yaw IsRectangleVisibleFromCamera passes on */
+	s16 usePlanes; /* the cone is in (0, 0x8000], so IsPointInsideCameraCone's plane test applies */
+	s16 leftX, leftZ, rightX, rightZ;
+} TerrainCamera;
+
+static TerrainCamera terrainCamera;
+
 static void prepareTerrainVisibility(void) {
 	TerrainVisibilityGrid *grid = &terrainVisibilityGrid;
 	s16 eyeX = D_80052B2C->unk0;
@@ -1872,6 +1894,69 @@ static void prepareTerrainVisibility(void) {
 		grid->mapX = D_80151DD8.mapPosX;
 		grid->mapZ = D_80151DD8.mapPosY;
 	}
+
+	terrainCamera.eyeX = eyeX;
+	terrainCamera.eyeZ = eyeZ;
+	terrainCamera.yaw = 0x4000 - cameraViewYaw;
+	terrainCamera.usePlanes = cullConeAngle > 0 && cullConeAngle <= 0x8000;
+	if (terrainCamera.usePlanes) {
+		/* The same values IsPointInsideCameraCone caches for this yaw and cone. */
+		s32 halfCone = cullConeAngle >> 1;
+		terrainConePlanes.yaw = terrainCamera.yaw;
+		terrainConePlanes.cone = cullConeAngle;
+		terrainConePlanes.leftX = terrainCamera.leftX = coss(terrainCamera.yaw - halfCone);
+		terrainConePlanes.leftZ = terrainCamera.leftZ = sins(terrainCamera.yaw - halfCone);
+		terrainConePlanes.rightX = terrainCamera.rightX = coss(terrainCamera.yaw + halfCone);
+		terrainConePlanes.rightZ = terrainCamera.rightZ = sins(terrainCamera.yaw + halfCone);
+	}
+}
+
+/* IsPointInsideCameraCone(x, z, eyeX, eyeZ, yaw) for the retail terrain, with the camera
+ * values from terrainCamera. Points it cannot classify exactly go to the original. */
+static s32 terrainPointVisible(s16 x, s16 z) {
+	s32 dx = x - terrainCamera.eyeX;
+	s32 dz = z - terrainCamera.eyeZ;
+
+	if (terrainCamera.usePlanes && (u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000) {
+		s32 left, right;
+
+		if (dx * dx + dz * dz >= 4500 * 4500) {
+			return 0;
+		}
+		left = terrainCamera.leftX * dz - terrainCamera.leftZ * dx;
+		right = terrainCamera.rightZ * dx - terrainCamera.rightX * dz;
+		if (left < -(1 << 20) || right < -(1 << 20)) {
+			return 0;
+		}
+		if (left > (1 << 20) && right > (1 << 20)) {
+			return 1;
+		}
+	}
+	return IsPointInsideCameraCone(x, z, terrainCamera.eyeX, terrainCamera.eyeZ, terrainCamera.yaw);
+}
+
+/* IsRectangleVisibleFromCamera(x, z, size, size) for the retail terrain. */
+static s32 terrainRectVisible(s16 x, s16 z, u16 size) {
+	s32 diff;
+
+	if (cullDisabled != 0 || cullConeAngle == -0x8000U) {
+		return 1;
+	}
+	D_8014F854 = 1;
+	diff = terrainCamera.eyeX - x - (size / 2);
+	if ((diff >= 0 ? diff : -diff) < size) {
+		diff = terrainCamera.eyeZ - z - (size / 2);
+		if ((diff >= 0 ? diff : -diff) < size) {
+			return 1;
+		}
+	}
+	D_8014F854 =
+		terrainPointVisible(x + (size >> 1), z + (size >> 1)) ||
+		terrainPointVisible(x, z) ||
+		terrainPointVisible(x + size, z) ||
+		terrainPointVisible(x, z + size) ||
+		terrainPointVisible(x + size, z + size);
+	return D_8014F854;
 }
 
 static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
@@ -1881,13 +1966,13 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 		return 1;
 	}
 	if (slot == NULL) {
-		return IsRectangleVisibleFromCamera(x, z, size, size);
+		return sDrawingExtendedTerrain ? IsRectangleVisibleFromCamera(x, z, size, size) : terrainRectVisible(x, z, size);
 	}
 	if (*slot) {
 		D_8014F854 = *slot - 1;
 		return D_8014F854;
 	}
-	visible = IsRectangleVisibleFromCamera(x, z, size, size);
+	visible = sDrawingExtendedTerrain ? IsRectangleVisibleFromCamera(x, z, size, size) : terrainRectVisible(x, z, size);
 	*slot = visible + 1;
 	return visible;
 }
@@ -2308,14 +2393,6 @@ void func_800B91C8_C8178(s16 arg0, s16 arg1, s32 arg2) {
 	D_8014F832 = 0x46;
 	D_8014F838 = 1;
 }
-
-typedef struct TerrainConePlanes {
-	s16 yaw;
-	u16 cone;
-	s16 leftX, leftZ, rightX, rightZ;
-} TerrainConePlanes;
-
-static TerrainConePlanes terrainConePlanes;
 
 s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	s32 dx, dz, distanceSquared;
