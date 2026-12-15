@@ -1710,6 +1710,8 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 			ty = (u16)arg0->unk2;
 			tz = (u16)arg0->unk4;
 		}
+		/* All 64 bytes of the matrix are written below; the inputs have been read. */
+		CacheCreateLines(arg3, sizeof(Mtx));
 		arg3->m[0][0] = x & 0xFFFF0000;
 		arg3->m[0][1] = 0;
 		arg3->m[0][2] = (u16)(y >> 16);
@@ -1800,6 +1802,8 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 		D_800476C8[1].unk8 >>= 8;
 	}
 
+	/* The loop below writes all 64 bytes of the matrix. */
+	CacheCreateLines(arg3, sizeof(Mtx));
 	/* Keep this setup together to preserve the address scheduling. */
 	mask = 0xFFFF0000; arg0 = (Unk80052B40 *)arg3; src = D_800476C8_words; do { ((s32 *)arg0)[0] = (src[0] & mask) + ((src[1] & mask) >> 0x10);
 		arg0 = (Unk80052B40 *)&((s32 *)arg0)[4];
