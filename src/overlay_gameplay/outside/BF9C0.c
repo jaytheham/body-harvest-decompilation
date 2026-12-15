@@ -1767,6 +1767,10 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 		materialRow = (rows[z].position >> 10) * 64;
 		begin = sDrawingExtendedTerrain ? extendedVertexSpans[z].begin : 0;
 		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : sTerrainPatchSize;
+		/* Every vertex of the row is written in full below. */
+		if (end > begin) {
+			CacheCreateLines(&vertices[z * sTerrainPatchSize + begin], (end - begin) * sizeof(Vtx));
+		}
 		for (x = begin; x < end; x++) {
 			Vtx *v = &vertices[z * sTerrainPatchSize + x];
 

@@ -2078,6 +2078,7 @@ void func_800C5D14_D4CC4(u8 arg0) {
 					batchStart = vertexCursor;
 				}
 				entry = &effectUnits[index];
+				CacheCreateLines(vertexCursor, 2 * sizeof(Vtx)); /* both written in full */
 				vertexCursor->v.ob[0] = (s16)((f32)entry->unk8);
 				vertexCursor->v.ob[1] = (s16)((f32)entry->unkA);
 				vertexCursor->v.ob[2] = (s16)((f32)entry->unkC);
@@ -3567,6 +3568,7 @@ void func_800CABC8_D9B78(u8 arg0) {
 				rightY = effectUnits[index].unk2 * D_80153AB8.right.y;
 				rightZ = effectUnits[index].unk2 * D_80153AB8.right.z;
 
+				CacheCreateLines(vertexCursor, 4 * sizeof(Vtx)); /* all four written in full */
 				vertexCursor->v.ob[0] = (x + leftX); vertexCursor->v.ob[1] = (y + leftY); vertexCursor->v.ob[2] = (z + leftZ);
 				vertexCursor->v.flag = 0;
 				vertexCursor->v.tc[0] = 0;

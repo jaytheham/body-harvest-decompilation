@@ -152,4 +152,10 @@ extern s32 D_800476F0; // Scratch matrix entry at byte offset 0x28.
 extern s32 __osActiveQueue2;
 /* Scalar reads preserve the original IDO access and register-allocation patterns. */
 
+/* Allocate every 16-byte data cache line that lies entirely inside [start, start + bytes)
+ * without reading it from RDRAM (Create Dirty Exclusive). Only for KSEG0 memory that the
+ * caller then overwrites completely, such as a run of Vtx (one line each): a store miss would
+ * otherwise read each line first. src/core/cachelines.s */
+void CacheCreateLines(void *start, s32 bytes);
+
 #endif

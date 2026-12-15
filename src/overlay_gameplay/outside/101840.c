@@ -1212,6 +1212,8 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   textureT = 0x80;
   radiusThird = radius / 3.0f;
   vtx = vertexCursor; /* a local cursor saves reloading the global after every store */
+  /* The 14 vertices below are written in full. */
+  CacheCreateLines(vtx, 14 * sizeof(Vtx));
   vtx->v.ob[0] = arg0[0];
   vtx->v.ob[1] = arg0[1];
   vtx->v.ob[2] = arg0[2];
@@ -1505,6 +1507,10 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	tipB = D_8013FCD4_14EC84[2][currentLevel - 1][2].b;
 
 	vtx = vertexCursor; /* a local cursor saves reloading the global after every store */
+
+	/* The 19 vertices below are written in full. */
+
+	CacheCreateLines(vtx, 19 * sizeof(Vtx));
 	vtx->v.ob[0] = start[0] - direction.vector.x * 4.0f;
 	vtx->v.ob[1] = start[1];
 	vtx->v.ob[2] = start[2] - direction.vector.z * 4.0f;
@@ -1884,6 +1890,10 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
   baseB = D_8013FCD4_14EC84[0][currentLevel - 1][1].b;
 
   vtx = vertexCursor; /* a local cursor saves reloading the global after every store */
+
+  /* The 10 vertices below are written in full. */
+
+  CacheCreateLines(vtx, 10 * sizeof(Vtx));
   vtx->v.ob[0] = arg0[0];
   vtx->v.ob[1] = arg0[1];
   vtx->v.ob[2] = arg0[2];
@@ -2408,6 +2418,8 @@ void func_800F9118_1080C8(s32 arg0) {
 								}
 								cosOffset = halfCos[side];
 								sinOffset = halfSin[side];
+								/* This leg's five shadow vertices are written in full. */
+								CacheCreateLines(vertexCursor, 5 * sizeof(Vtx));
 								oldX = limb->unkA;
 								oldZ = limb->unkC;
 								centerX = GetTerrainHeightFixed(oldX, oldZ) >> 8;
