@@ -2228,7 +2228,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 		UnkF9230ShadowWalker *cullWalker = &D_80158000[arg0];
 
 		i = cullWalker->alienIdx;
-		if (func_800B93AC_C835C(cullWalker->limbs[0].unk12, cullWalker->limbs[0].unk16,
+		if (IsAlienInCameraCone(cullWalker->limbs[0].unk12, cullWalker->limbs[0].unk16,
 			(u16)D_801601F0[cullWalker->limbs[0].unk23].unk6, (s16)D_80052B2C->unk0,
 			(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0 && cullWalker->limbs[0].unk22 != 8) {
 			return;
@@ -2387,7 +2387,7 @@ void func_800F9118_1080C8(s32 arg0) {
 			if (D_8013FCD0_14EC80 != 0) {
 				radius *= 2;
 			}
-			if (func_800B93AC_C835C(walker->limbs[0].unk12, walker->limbs[0].unk16,
+			if (IsAlienInCameraCone(walker->limbs[0].unk12, walker->limbs[0].unk16,
 					(u16)D_801601F0[walker->limbs[0].unk23].unk6, (s16)D_80052B2C->unk0,
 					(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				if (func_800E95BC_F856C(walker->limbs[0].words[4],

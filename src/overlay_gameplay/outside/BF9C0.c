@@ -2395,10 +2395,17 @@ void func_800B91C8_C8178(s16 arg0, s16 arg1, s32 arg2) {
 	D_8014F838 = 1;
 }
 
+/* Distance past which IsPointInsideCameraCone rejects points when not drawing the extended terrain
+ * (retail 4500). Raised while the buildings are tested, to match the object draw distance. */
+static s32 sPointConeMaxDistance = 4500;
+
 s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
-	s32 dx, dz, distanceSquared;
+	s32 dx, dz;
+	u32 distanceSquared;
 	s32 halfCone;
 	s16 angle;
+	s32 maxDistance = sPointConeMaxDistance;
+	s32 wide = sDrawingExtendedTerrain || maxDistance > 4500;
 
 	if (cullDisabled != 0 || cullConeAngle == -0x8000U) {
 		return 1;
@@ -2411,13 +2418,13 @@ s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	 * At radius 4500 the combined directional error is below 1<<20 in
 	 * Q15 cross-product units. Keep wrapped long distances on the old path. */
 	/* A wider dead band covers table and sine quantization error for the larger window. */
-	if ((sDrawingExtendedTerrain ?
+	if ((wide ?
 	    ((u32)(dx + 32767) <= 65534 && (u32)(dz + 32767) <= 65534) :
 	    ((u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000)) &&
 	    cullConeAngle > 0 && cullConeAngle <= 0x8000) {
 		s32 left, right;
-		s32 deadBand = sDrawingExtendedTerrain ? 1 << 23 : 1 << 20;
-		if (!sDrawingExtendedTerrain && dx * dx + dz * dz >= 4500 * 4500) {
+		s32 deadBand = wide ? 1 << 23 : 1 << 20;
+		if (!sDrawingExtendedTerrain && (u32)dx * dx + (u32)dz * dz >= (u32)maxDistance * maxDistance) {
 			return 0;
 		}
 		if (terrainConePlanes.yaw != yaw || terrainConePlanes.cone != cullConeAngle) {
@@ -2444,7 +2451,7 @@ s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	 * integer distance across this threshold. */
 	if (!sDrawingExtendedTerrain) {
 		distanceSquared = (u32)dx * dx + (u32)dz * dz;
-		if (distanceSquared >= 4500 * 4500) {
+		if (distanceSquared >= (u32)maxDistance * maxDistance) {
 			return 0;
 		}
 	}
@@ -2458,7 +2465,7 @@ s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	return yaw - halfCone < angle && angle < yaw + halfCone;
 }
 
-s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
+static s32 IsInCameraConeWithin(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5, s32 maxDistance) {
 	s32 pad0;
 	s32 pad1;
 	s32 dist;
@@ -2483,7 +2490,7 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 		s32 right;
 		s32 margin = arg2 * 32768 + (1 << 23);
 
-		if (diffX * diffX + diffZ * diffZ >= 4000 * 4000) {
+		if (diffX * diffX + diffZ * diffZ >= maxDistance * maxDistance) {
 			return 0;
 		}
 		if (terrainConePlanes.yaw != (s16)arg5 || terrainConePlanes.cone != cullConeAngle) {
@@ -2532,10 +2539,25 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	angle += absZ * absZ;
 	absZ = angle > 0 ? (s32)sqrtf((f32)angle) : 0;
 
-	if (absZ >= 0xFA0) {
+	if (absZ >= maxDistance) {
 		return 0;
 	}
 	return 1;
+}
+
+s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
+	return IsInCameraConeWithin(arg0, arg1, arg2, arg3, arg4, arg5, 4000);
+}
+
+/* How far past each side of the retail 17 tile window buildings and aliens are kept, in world units.
+ * The 2x terrain ring starts 10 tiles before the retail origin. */
+s32 GetObjectExtraDistance(void) {
+	return (terrainDistanceMultiplier - 1) * 0xA00;
+}
+
+/* Aliens draw out to the same distance past the retail cutoff as they are kept active. */
+s32 IsAlienInCameraCone(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
+	return IsInCameraConeWithin(arg0, arg1, arg2, arg3, arg4, arg5, 4000 + GetObjectExtraDistance() * 2);
 }
 
 static s32 ClassifyExtendedConePoint(s32 dx, s32 dz, s16 yaw, s32 halfCone)
@@ -2556,6 +2578,16 @@ static s32 ClassifyExtendedConePoint(s32 dx, s32 dz, s16 yaw, s32 halfCone)
 		yaw += 0x8000;
 	}
 	return yaw - halfCone < angle && angle < yaw + halfCone;
+}
+
+/* IsRectangleVisibleFromCamera with the point distance cutoff moved to maxDistance. */
+s32 IsRectangleVisibleFromCameraWithin(s16 x, s16 z, u16 width, u16 depth, s32 maxDistance) {
+	s32 visible;
+
+	sPointConeMaxDistance = maxDistance;
+	visible = IsRectangleVisibleFromCamera(x, z, width, depth);
+	sPointConeMaxDistance = 4500;
+	return visible;
 }
 
 /* World-space bounding box frustum cull: checks tile against camera position + angle */

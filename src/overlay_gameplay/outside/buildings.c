@@ -1081,7 +1081,19 @@ s32 func_801184F4_1274A4(BuildingInstance *building) {
 	return 0;
 }
 
-s32 func_8011853C_1274EC(BuildingInstance *arg0, s16 arg1) {
+/* Off while drawing a building that only the extended terrain distance brings in, so its doors and
+ * actions don't take trigger slots from the buildings around the player. */
+static s32 sBuildingTriggersEnabled = 1;
+
+static void RegisterBuildingTrigger(u8 arg0, u16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6, s32 arg7,
+									s16 arg8, s16 arg9, s16 arg10, void *arg11, void *arg12) {
+	if (sBuildingTriggersEnabled) {
+		func_8012D700_13C6B0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
+	}
+}
+
+/* extra widens the window past its retail end (the caller takes extra off the start too). */
+s32 func_8011853C_1274EC(BuildingInstance *arg0, s32 arg1, s32 extra) {
 	if (arg0 != NULL) {
 		if (func_801184F4_1274A4(arg0) != 0) {
 			s32 lo;
@@ -1091,13 +1103,13 @@ s32 func_8011853C_1274EC(BuildingInstance *arg0, s16 arg1) {
 				lo = arg1 - 0x4B0;
 			}
 			if (arg0->xCoord >= lo) {
-				if (arg0->xCoord < ((arg1 + 0x15B0) >= 0x8001 ? (s32)0x8000 : (s32)(arg1 + 0x15B0))) {
+				if (arg0->xCoord < ((arg1 + 0x15B0 + extra * 2) >= 0x8001 ? (s32)0x8000 : (s32)(arg1 + 0x15B0 + extra * 2))) {
 					return 1;
 				}
 			}
 		} else {
 			if (arg0->xCoord >= arg1) {
-				if (arg0->xCoord < arg1 + 0x1100) {
+				if (arg0->xCoord < arg1 + 0x1100 + extra * 2) {
 					return 1;
 				}
 			}
@@ -1106,7 +1118,7 @@ s32 func_8011853C_1274EC(BuildingInstance *arg0, s16 arg1) {
 	return 0;
 }
 
-s32 func_801185F8_1275A8(BuildingInstance *arg0, s16 arg1) {
+s32 func_801185F8_1275A8(BuildingInstance *arg0, s32 arg1, s32 extra) {
 	s32 buildingIndex;
 	s32 maxY;
 	s32 maxYClamped;
@@ -1116,7 +1128,7 @@ s32 func_801185F8_1275A8(BuildingInstance *arg0, s16 arg1) {
 		return 0;
 	}
 
-	maxY = arg1 + 0x15B0;
+	maxY = arg1 + 0x15B0 + extra * 2;
 	if (arg0 != NULL) {
 		if (maxY >= 0x8001) {
 			maxYClamped = 0x8000;
@@ -1167,8 +1179,9 @@ s32 func_80118670_127620(s32 arg0, s32 arg1) {
 
 // DisplayBuildings
 void func_80118774_127724(void) {
-	s16 minX;
-	s16 minZ;
+	s32 minX;
+	s32 minZ;
+	s32 extra = GetObjectExtraDistance();
 	s32 cacheSlot;
 	s32 searchZ;
 	s32 typeIndex;
@@ -1199,8 +1212,8 @@ void func_80118774_127724(void) {
 	s32 triggerType;
 	s32 firstIndex;
 
-	minX = loadWindowCenterX - 0x900;
-	minZ = loadWindowCenterZ - 0x900;
+	minX = loadWindowCenterX - 0x900 - extra;
+	minZ = loadWindowCenterZ - 0x900 - extra;
 	searchZ = minZ - 0x4B0;
 	firstIndex = func_80117508_1264B8(searchZ < -0x8000 ? -0x8000 : searchZ);
 	building = &buildingInstances[firstIndex];
@@ -1237,7 +1250,7 @@ void func_80118774_127724(void) {
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 
 	revisiting = 0;
-	while (func_801185F8_1275A8(building, minZ)) {
+	while (func_801185F8_1275A8(building, minZ, extra)) {
 		if (!(building->statusFlags & 1)) {
 			building++;
 			continue;
@@ -1252,7 +1265,7 @@ void func_80118774_127724(void) {
 		}
 
 		currentIndex = building - buildingInstances;
-		if (func_8011853C_1274EC(building, minX)) {
+		if (func_8011853C_1274EC(building, minX, extra)) {
 			typeIndex = building->buildingType;
 			if (building->quarterTurn & 1) {
 				halfX = buildingTypes[typeIndex].unk12;
@@ -1262,7 +1275,8 @@ void func_80118774_127724(void) {
 				halfZ = buildingTypes[typeIndex].unk12;
 			}
 
-			visible = (s16)IsRectangleVisibleFromCamera(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2);
+			visible = (s16)IsRectangleVisibleFromCameraWithin(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2,
+				4500 + extra * 2);
 			if (func_801184F4_1274A4(building)) {
 				visible = 1;
 			}
@@ -1275,7 +1289,8 @@ prepareBuilding:
 					SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 				}
 
-				if (typeIndex == D_8015EA28) {
+				/* visited holds 16; the wider window can see more bridge pieces. */
+				if (typeIndex == D_8015EA28 && queueCount < ARRAY_COUNT(visited)) {
 					visited[queueCount] = building - buildingInstances;
 
 					queueCount++;
@@ -1292,6 +1307,11 @@ prepareBuilding:
 					func_8011D438_12C3E8(typeIndex, (building->statusFlags & 4));
 				}
 renderBuilding:
+				/* Only the buildings in the retail window register triggers. */
+				sBuildingTriggersEnabled = extra == 0 ||
+					(func_801185F8_1275A8(building, minZ + extra, 0) &&
+					 (func_801184F4_1274A4(building) || building->zCoord >= minZ + extra) &&
+					 func_8011853C_1274EC(building, minX + extra, 0));
 				if (firstBuilding == (building - buildingInstances)) {
 					firstBuilding = -1;
 				}
@@ -1394,10 +1414,10 @@ renderBuilding:
 					if ((building->doorInteriorIds[doorIndex] != 0xF0) && !(building->statusFlags & 4)) {
 						doorKey = currentIndex * 0x10 + doorIndex;
 						if (doorFlags & 0x20) {
-							func_8012D700_13C6B0(triggerType, doorKey, building->xCoord + x, building->yCoord + y, building->zCoord + z,
+							RegisterBuildingTrigger(triggerType, doorKey, building->xCoord + x, building->yCoord + y, building->zCoord + z,
 								0, 0, 0, radiusX, radiusZ, prop->unk10 >> 1, func_801183EC_12739C, 0);
 						} else {
-							func_8012D700_13C6B0(triggerType, doorKey, building->xCoord + x, building->yCoord + y, building->zCoord + z,
+							RegisterBuildingTrigger(triggerType, doorKey, building->xCoord + x, building->yCoord + y, building->zCoord + z,
 								0, 0, 0, radiusX, radiusZ, prop->unk10 >> 1, func_80118418_1273C8, 0);
 						}
 					}
@@ -1690,6 +1710,7 @@ revisitBuildings:
 		type--;
 	} while (i--);
 
+	sBuildingTriggersEnabled = 1;
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	gDPTileSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
@@ -3159,7 +3180,7 @@ void func_8011EB40_12DAF0(BuildingInstance *arg0) {
 		if (D_8015EA4A == 1) {
 			varS0 = 4;
 			if (1) { while (varS0--) {
-					tempS1 = sins(rotorAngle); func_8012D700_13C6B0(
+					tempS1 = sins(rotorAngle); RegisterBuildingTrigger(
 						1,
 						((arg0 - buildingInstances) * 0x10) + varS0,
 						(s16)(arg0->xCoord + D_80159DC8 - 0x62),
@@ -3177,7 +3198,7 @@ void func_8011EB40_12DAF0(BuildingInstance *arg0) {
 			}
 			}
 
-			func_8012D700_13C6B0(
+			RegisterBuildingTrigger(
 				1,
 				((arg0 - buildingInstances) * 0x10) + 5,
 				(s16)(arg0->xCoord - 0x8E),
@@ -3222,7 +3243,7 @@ void func_8011F094_12E044(BuildingInstance *arg0) {
 
 	switch (arg0->unkD) {
 	case 0:
-		func_8012D700_13C6B0(
+		RegisterBuildingTrigger(
 			0xD,
 			((arg0 - buildingInstances) * 0x10),
 			(s16)(arg0->xCoord + D_80159DC8),
@@ -3311,7 +3332,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 		}
 
 		if (arg0->lowFlags & 1) {
-			func_8012D700_13C6B0(1,
+			RegisterBuildingTrigger(1,
 				((arg0 - buildingInstances) * 0x10) + 2,
 				arg0->xCoord,
 				(s16)(arg0->yCoord + 0xF1),
@@ -3324,7 +3345,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 				0x93,
 				func_8011F22C_12E1DC,
 				func_8012E1F8_13D1A8);
-			func_8012D700_13C6B0(1,
+			RegisterBuildingTrigger(1,
 				((arg0 - buildingInstances) * 0x10) + 1,
 				arg0->xCoord,
 				(s16)(arg0->yCoord + 0xF1),
@@ -3338,7 +3359,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 				func_8011F22C_12E1DC,
 				func_8012E1F8_13D1A8);
 		} else {
-			func_8012D700_13C6B0(1,
+			RegisterBuildingTrigger(1,
 				((arg0 - buildingInstances) * 0x10),
 				(s16)(arg0->xCoord + arg0->unkD + 0x49),
 				(s16)(arg0->yCoord + 0xF1),
@@ -3351,7 +3372,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 				0x93,
 				func_8011F22C_12E1DC,
 				func_8012E1F8_13D1A8);
-			func_8012D700_13C6B0(1,
+			RegisterBuildingTrigger(1,
 				((arg0 - buildingInstances) * 0x10) + 1,
 				(s16)(arg0->xCoord - arg0->unkD - 0x49),
 				(s16)(arg0->yCoord + 0xF1),
@@ -3413,7 +3434,7 @@ void func_8011F9A0_12E950(s32 arg0)
 void func_8011FA90_12EA40(BuildingInstance *arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8) {
 	func_80116554_125504((s16)(arg0->unk8 & 3), &arg2, &arg4);
 	func_80116554_125504((s16)(arg0->unk8 & 3), &arg5, &arg7);
-	func_8012D700_13C6B0(arg1, ((arg0 - buildingInstances) * 0x10 + arg8), (s16)(arg0->xCoord + arg2), (s16)(arg0->yCoord + arg3), arg0->zCoord + arg4, 0, 0, 0, (s32)arg5, (s32)arg7, (s32)arg6, func_8011E9F4_12D9A4, 0);
+	RegisterBuildingTrigger(arg1, ((arg0 - buildingInstances) * 0x10 + arg8), (s16)(arg0->xCoord + arg2), (s16)(arg0->yCoord + arg3), arg0->zCoord + arg4, 0, 0, 0, (s32)arg5, (s32)arg7, (s32)arg6, func_8011E9F4_12D9A4, 0);
 }
 
 void func_8011FB98_12EB48(BuildingInstance *arg0) {
@@ -3495,7 +3516,7 @@ void func_801202DC_12F28C(s32 arg0, s32 arg1) {
 
 void func_80120334_12F2E4(BuildingInstance *arg0) {
 	func_8011FA90_12EA40(arg0, 5, -0xDB, 0, -0x9C, 0x1CC, 0xB8, 0x98, 0xF);
-	func_8012D700_13C6B0(4, ((arg0 - buildingInstances) << 4) + 5, arg0->xCoord, (s16)(arg0->yCoord + 0x15), arg0->zCoord - 0xC0, 0, 0, 0, 0x64, 0x64, 0x64, func_801202DC_12F28C, 0);
+	RegisterBuildingTrigger(4, ((arg0 - buildingInstances) << 4) + 5, arg0->xCoord, (s16)(arg0->yCoord + 0x15), arg0->zCoord - 0xC0, 0, 0, 0, 0x64, 0x64, 0x64, func_801202DC_12F28C, 0);
 }
 
 void func_80120414_12F3C4(BuildingInstance *arg0) {
@@ -3827,25 +3848,25 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 	}
 
 	if (doorMask & 1) {
-		func_8012D700_13C6B0(1, ((arg0 - buildingInstances) << 4) + 1,
+		RegisterBuildingTrigger(1, ((arg0 - buildingInstances) << 4) + 1,
 			arg0->xCoord + doorOffset + 0x60, arg0->yCoord + 0x8C, arg0->zCoord + 0x1A1,
 			0, 0, 0, 0x60, 0x26, 0x8C, 0, func_8012101C_12FFCC);
 	}
 
 	if (doorMask & 2) {
-		func_8012D700_13C6B0(1, ((arg0 - buildingInstances) << 4) + 2,
+		RegisterBuildingTrigger(1, ((arg0 - buildingInstances) << 4) + 2,
 			arg0->xCoord - doorOffset - 0x60, arg0->yCoord + 0x8C, arg0->zCoord + 0x1A1,
 			0, 0, 0, 0x60, 0x26, 0x8C, 0, func_8012101C_12FFCC);
 	}
 
 	if (doorMask & 4) {
-		func_8012D700_13C6B0(1, ((arg0 - buildingInstances) << 4) + 4,
+		RegisterBuildingTrigger(1, ((arg0 - buildingInstances) << 4) + 4,
 			arg0->xCoord + doorOffset + 0x60, arg0->yCoord + 0x8C, arg0->zCoord - 0x1A1,
 			0, 0, 0, 0x60, 0x26, 0x8C, 0, func_8012101C_12FFCC);
 	}
 
 	if (doorMask & 8) {
-		func_8012D700_13C6B0(1, ((arg0 - buildingInstances) << 4) + 8,
+		RegisterBuildingTrigger(1, ((arg0 - buildingInstances) << 4) + 8,
 			arg0->xCoord - doorOffset - 0x60, arg0->yCoord + 0x8C, arg0->zCoord - 0x1A1,
 			0, 0, 0, 0x60, 0x26, 0x8C, 0, func_8012101C_12FFCC);
 	}
@@ -3933,7 +3954,7 @@ void func_80121A64_130A14(BuildingInstance *arg0) {
 		gSPDisplayList(displayListCursor++, D_A002120);
 	}
 
-	func_8012D700_13C6B0(0xD,
+	RegisterBuildingTrigger(0xD,
 		((arg0 - buildingInstances) << 4) + 1,
 		arg0->xCoord + D_80159DC8,
 		arg0->yCoord + D_80159DCA,
@@ -3946,7 +3967,7 @@ void func_80121A64_130A14(BuildingInstance *arg0) {
 		0x20,
 		NULL,
 		func_801219F4_1309A4);
-	func_8012D700_13C6B0(0xD,
+	RegisterBuildingTrigger(0xD,
 		((arg0 - buildingInstances) << 4) + 2,
 		arg0->xCoord + D_80159DC8,
 		arg0->yCoord + D_80159DCA,

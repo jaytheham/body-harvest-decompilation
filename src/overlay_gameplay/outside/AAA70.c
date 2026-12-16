@@ -978,8 +978,8 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
 
 static const char *terrainDistanceLabels[TERRAIN_DISTANCE_MAX] = {
-	"Terrain Distance 1x",
-	"Terrain Distance 2x",
+	"Render Distance 1x",
+	"Render Distance 2x",
 };
 
 static void DrawStickInputCurveGraph(void) {

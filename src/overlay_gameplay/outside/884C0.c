@@ -897,13 +897,13 @@ void MoveAlienToScreenEdge(u8 arg0)
 	}
 	if (stepX != 0)
 	{
-		x = cameraX + stepX * 18 * 0.5;
+		x = cameraX + stepX * (18 * 0.5 + GetObjectExtraDistance() / 0x100);
 		z = startZ;
 	}
 	else if (stepZ != 0)
 	{
 		x = alienInstances[arg0].positionX;
-		z = loadWindowCenterZ + stepZ * 18 * 0.5;
+		z = loadWindowCenterZ + stepZ * (18 * 0.5 + GetObjectExtraDistance() / 0x100);
 	}
 	alienInstances[arg0].positionX = x;
 	alienInstances[arg0].previousX = x;
@@ -1409,7 +1409,7 @@ void DrawComplexObjects(void) {
 			}
 
 			if ((D_80052ACA != GAME_PHASE_BOSS) &&
-				(func_800B93AC_C835C(alienInstances[alienId].positionX, alienInstances[alienId].positionZ, (alienTypes[typeIndex].unkC + 0x100) & 0xFFFF,
+				(IsAlienInCameraCone(alienInstances[alienId].positionX, alienInstances[alienId].positionZ, (alienTypes[typeIndex].unkC + 0x100) & 0xFFFF,
 				(s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0)) {
 				alienInstances[alienId].flags &= ~ALIEN_FLAG_IN_VIEW;
 				continue;
@@ -1726,7 +1726,8 @@ void ProcessAliens(void) {
 			}
 			dx = inst->positionX - loadWindowCenterX;
 			dz = inst->positionZ - loadWindowCenterZ;
-			if ((dx < -0x8FF) || (dx >= 0x900) || (dz < -0x8FF) || (dz >= 0x900)) {
+			if ((dx < -0x8FF - GetObjectExtraDistance()) || (dx >= 0x900 + GetObjectExtraDistance()) ||
+				(dz < -0x8FF - GetObjectExtraDistance()) || (dz >= 0x900 + GetObjectExtraDistance())) {
 				if ((D_80052ACA != GAME_PHASE_BOSS) || (typeIndex < 0x1B)) {
 					if (!(alienTypes[typeIndex].flags & 0x08000000)) break;
 				}
@@ -2081,7 +2082,8 @@ void func_8007D690_8C640(void) {
 							if (alienTypes[typeIndex].flags & 0x08000000) {
 								workValue = D_8014ECCC;
 								continue;
-							} else if (((deltaX < -0xA00) || (deltaX >= 0xA01) || (deltaZ < -0xA00) || (deltaZ >= 0xA01)) && !(D_80052A8C & 3)) {
+							} else if (((deltaX < -0xA00 - GetObjectExtraDistance()) || (deltaX >= 0xA01 + GetObjectExtraDistance()) ||
+										(deltaZ < -0xA00 - GetObjectExtraDistance()) || (deltaZ >= 0xA01 + GetObjectExtraDistance())) && !(D_80052A8C & 3)) {
 								if (FreeActiveObject(activeIndex) != 0) {
 									activeIndex = (activeIndex - 1) & 0xFF;
 								} else {

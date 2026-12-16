@@ -15,14 +15,13 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 
 ## Powershell Tools
 
-- Extract the ROM: `.\tools\extract.ps1`, this extracts everything defined in the yaml, file which takes minutes to build. Use `.\tools\extract.ps1 -Fast` to skip extracting most non-code assets.
+- Extract the ROM: `.\tools\extract.ps1`, this extracts everything defined in the yaml, file which takes many minutes to build, avoid it. Use `.\tools\extract.ps1 -Fast` to extract only what is needed for building.
 - Build the ROM: `.\tools\make.ps1`. Important: This is the only correct way to build your C code, it ensures all symbols are correctly linked and produces a true comparison of the current vs the target.
 - Compare target and your current assembly for a specific function after building:
  `.\tools\diff.ps1 <target function name> <next function name>"`.
  E.g. `.\tools\diff.ps1 func_80092ADC_A1A8C func_80092BBC_A1B6C`. Functions are named like `func_<RAM address>_<ROM address>`.
  Diff output skips matching instructions except for 3 either side of differences.
 - You can get the full assembly of a function after building by adding param `--show=target` or `--show=current` to the above diff command.
-- You can see structural-only differences (skip register & stack-only differences) in the diff output by adding param `--structural` to the above diff command.
 - The workbench will help resolve any tricky compiler behaviour `https://github.com/akratch/n64-decomp-workbench/blob/main/docs/START_HERE.md`
 - Compiler debug tools are available, read `DebugCompiler.md`
 - Per-function CPU time and calls per frame (headless ares profiler, runs in the Linux shell): `bash tools/ares-cpu-profiler/run.sh build/bh.us.z64 build/bh.us.elf build/cpuprof/greece 10`, read `docs/cpu-profiling.md`
