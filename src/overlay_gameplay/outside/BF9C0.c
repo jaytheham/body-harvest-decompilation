@@ -1690,6 +1690,8 @@ typedef struct TerrainVertexAxis {
 	s16 texture;
 	s16 neighborWeight;
 	u8 ring, neighbor;
+	s8 tile;
+	s8 materialTile;
 } TerrainVertexAxis;
 
 /* Projection and edge blending depend on one axis at a time. Calculate
@@ -1719,6 +1721,8 @@ static void prepareVertexAxis(TerrainVertexAxis *axis, u8 map, u8 ring, s16 scro
 		}
 		axis[i].position = position;
 		axis[i].texture = texture * 8 + D_8013DADC_14CA8C[0];
+		axis[i].tile = position >> 8;
+		axis[i].materialTile = position >> 10;
 		ring = ring == sTerrainRingSize - 1 ? 0 : ring + 1;
 	}
 }
@@ -1729,6 +1733,8 @@ typedef struct TerrainVertexSpan {
 } TerrainVertexSpan;
 
 static TerrainVertexSpan extendedVertexSpans[TERRAIN_MAX_PATCH];
+
+static u8 terrainWaveAmplitudes[256];
 
 /* Build the terrain vertex patch from the active tile ring. */
 void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
@@ -1744,6 +1750,8 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	u16 tileType;
 	s16 height, texS, texT;
 	RingEntry *ringRow, *center;
+	const D_801FEA30_Row *heightRow;
+	const u8 *materials = &D_8003E460_3F060[(currentLevel - 1) * 12 * 16];
 	EffectRgb *lights;
 	Vtx *vertices = *output;
 	s32 begin;
@@ -1753,6 +1761,10 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	D_8014F898 = D_80151DD8.ringY;
 	D_8014F89C = D_80151DD8.mapPosX;
 	D_8014F89D = D_80151DD8.mapPosY;
+	/* Only these materials animate. Set their level-dependent amplitudes once per patch. */
+	terrainWaveAmplitudes[0x10] = currentLevel == LEVEL_COMET ? 40 : 30;
+	terrainWaveAmplitudes[0x14] = currentLevel == LEVEL_COMET ? 40 : 0;
+	terrainWaveAmplitudes[0x15] = currentLevel == LEVEL_JAVA ? 80 : 0;
 	prepareVertexAxis(cols, D_8014F89C, D_8014F899, loadWindowCenterX, D_8013DACC_14CA7C[0], D_8013DAD4_14CA84[0]);
 	prepareVertexAxis(rows, D_8014F89D, D_8014F898, loadWindowCenterZ, D_8013DAD0_14CA80[0], D_8013DAD8_14CA88[0]);
 	waveStart = sDrawingExtendedTerrain ? D_8014F89C - 0x77 : loadWindowCenterX >> 8;
@@ -1764,7 +1776,8 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	for (z = 0; z < sTerrainPatchSize; z++) {
 		ringRow = &TERRAIN_TILE(rows[z].ring, 0);
 		lights = &TERRAIN_LIGHT(rows[z].ring, 0);
-		materialRow = (rows[z].position >> 10) * 64;
+		materialRow = rows[z].materialTile * 64;
+		heightRow = &terrainHeightmap[rows[z].tile];
 		begin = sDrawingExtendedTerrain ? extendedVertexSpans[z].begin : 0;
 		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : sTerrainPatchSize;
 		/* Every vertex of the row is written in full below. */
@@ -1793,17 +1806,10 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 				height -= distance * waveCos[x];
 			}
 			/* GetTerrainSurfaceType(cols[x].position, rows[z].position), without the call. */
-			tileType = terrainHeightmap[rows[z].position >> 8].col[cols[x].position >> 8];
-			terrainGroup = (D_8021F250[materialRow + (cols[x].position >> 10)] & 15) + (currentLevel - 1) * 12;
-			material = tileType & 0x8000 ? 0 : D_8003E460_3F060[((tileType >> 6) & 15) | (terrainGroup * 16)];
-			amplitude = 0;
-			if (material == 0x10) {
-				amplitude = currentLevel == LEVEL_COMET ? 40 : 30;
-			} else if (currentLevel == LEVEL_JAVA && material == 0x15) {
-				amplitude = 80;
-			} else if (currentLevel == LEVEL_COMET && material == 0x14) {
-				amplitude = 40;
-			}
+			tileType = heightRow->col[cols[x].tile];
+			terrainGroup = D_8021F250[materialRow + cols[x].materialTile] & 15;
+			material = tileType & 0x8000 ? 0 : materials[((tileType >> 6) & 15) | (terrainGroup * 16)];
+			amplitude = terrainWaveAmplitudes[material];
 			texS = cols[x].texture;
 			texT = rows[z].texture;
 			if (amplitude) {
