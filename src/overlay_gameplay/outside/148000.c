@@ -71,7 +71,7 @@ void func_80139050_148000(void) {
 }
 
 void func_801390F4_1480A4(s16 arg0) {
-	if (D_80052B34->typeIndex == 0) {
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		weaponSelect = arg0 - 1;
 	}
 	vehicleTypes[D_80052B34->typeIndex].weapon1 = D_80031424[arg0];
@@ -263,7 +263,7 @@ void GiveVehicleWeapon(void) {
 	D_80031424[11] = (s32) vehicleTypes[D_80052B34->typeIndex].weapon1;
 	D_80031424[12] = (s32) vehicleTypes[D_80052B34->typeIndex].weapon2;
 	temp_v1 = D_80052B34->typeIndex;
-	if (temp_v1 == 0x13) {
+	if (temp_v1 == VEHICLE_ALPHA_I) {
 		func_80139460_148410();
 		AddInventoryItem(0xD, -0x8000);
 		AddInventoryItem(0xE, 0);
@@ -278,11 +278,11 @@ void GiveVehicleWeapon(void) {
 			func_80139460_148410();
 			if (D_80031424[11]) {
 				AddInventoryItem(0xB, -0x8000);
-				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->typeIndex != 8))) {
+				if (D_80031424[12] && ((currentLevel != LEVEL_GREECE) || (D_80052B34->typeIndex != VEHICLE_GREECE_MK_I_CROCODILE))) {
 					AddInventoryItem(0xC, -0x8000);
 				}
 
-				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 6) && !func_8000726C_7E6C(1)) {
+				if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == VEHICLE_GREECE_HOWITZER) && !func_8000726C_7E6C(1)) {
 					aAmmunition[11] = 0;
 				}
 			}
@@ -416,7 +416,7 @@ void func_80139D58_148D08(void)
 	s32 i;
 
 	D_801601CC = 0;
-	if (D_80052B34->typeIndex == 0x13)
+	if (D_80052B34->typeIndex == VEHICLE_ALPHA_I)
 	{
 		for (i = 0; i < 7; i++)
 		{
@@ -452,7 +452,7 @@ void func_80139D58_148D08(void)
 }
 
 void func_8013A1CC_14917C(void) {
-	if (D_80052B34->typeIndex == 0) {
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		func_80139BF8_148BA8();
 	} else {
 		func_80139D58_148D08();
@@ -766,11 +766,11 @@ int CanCurrentVehicleUseWeapon(s16 arg0)
 		return 0;
 	}
 	type = D_80052B34->typeIndex;
-	if (type == 0)
+	if (type == VEHICLE_ADAM)
 	{
 		return arg0 < 0xB;
 	}
-	if (type == 0x13)
+	if (type == VEHICLE_ALPHA_I)
 	{
 		return arg0 >= 0xD && arg0 < 0x14;
 	}
@@ -832,7 +832,7 @@ void UpdateWeaponSelection(void) {
 	VehicleInstance* temp_v0;
 
 	temp_v0 = D_80052B34;
-	if ((temp_v0->typeIndex == 0)
+	if ((temp_v0->typeIndex == VEHICLE_ADAM)
 		&& ((temp_v0->flags & 0x1000)
 			|| ((temp_v0->flags & VEHICLE_FLAG_AIRBORNE) && ((D_80159320 << 8) >= 0)))) {
 		D_801601DC = 0;

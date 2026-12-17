@@ -913,12 +913,14 @@ void func_802D5190_2548D0(void) {
 	buildingInstances[0x3E].statusFlags |= 0x20;
 }
 
+// america mission table offset 5 - runs every frame thru func_80113CEC_122C9C - Nitro Fuel handler for Miller Jeep
 void func_802D51B8_2548F8(void) {
-	if (D_80052B34->typeIndex != 0xA) {
+	if (D_80052B34->typeIndex != VEHICLE_AMERICA_MILLER_J3P) {
 		return;
 	}
 
-	if (func_8000726C_7E6C(4) != 0) {
+	// if nitro fuel has been collected, update jeep's vehiclespecs table for higher max speed + explosion visuals
+	if (func_8000726C_7E6C(4) != 0) { 
 		if (45.0 <= D_80052B34->forwardSpeed) {
 			vehicleTypes[0xA].unk3E = 0x42;
 			vehicleTypes[0xA].maxSpeed = 0x82;
@@ -1004,7 +1006,7 @@ void func_802D546C_254BAC(void) {
 
 	for (i = 0; i < 0xFF; i++) {
 		temp = &alienInstances[i];
-		if (temp->typeIndex == 0x24) {
+		if (temp->typeIndex == ALIEN_AMERICA_DOOMBOMB) {
 			temp->flags |= ALIEN_FLAG_INVINCIBLE | ALIEN_FLAG_UNKD;
 			temp->unk2C = 200;
 		}
@@ -1347,7 +1349,7 @@ void func_802D6138_255878(u8 arg0)
 	// if parent is a Processor, decrement parent's unk24 (Processor active minion count)
 	if (!isAlive && (parentInstanceId != 0xFF))
 	{
-		if (alienInstances[parentInstanceId].typeIndex == 0x1A)
+		if (alienInstances[parentInstanceId].typeIndex == ALIEN_PROCESSOR)
 		{
 			alienInstances[parentInstanceId].unk24--;
 		}
@@ -1736,7 +1738,7 @@ void func_802D6890_255FD0(u8 arg0)
 				if (func_800879A4_96954(arg0, 0x87, 1) != 0)
 				{
 					func_80102DDC_111D8C(D_80052B34, sp92, 0, 30.0f);
-					if (D_80052B34->typeIndex != 0)
+					if (D_80052B34->typeIndex != VEHICLE_ADAM)
 					{
 						func_80137468_146418(arg0, 0x258);
 						sp7C = (f32)(((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000))) / 32768.0);
@@ -1876,7 +1878,7 @@ void func_802D7968_2570A8(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	}
 	if (sp5F == 2) {
 		if (func_800879A4_96954(arg0, 0x64, 0) != 0) {
-			if (D_80052B34->typeIndex != 0) {
+			if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 				func_80137468_146418(arg0, 0x258);
 				sp58 = (f32)((f32)sins((alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
@@ -2020,8 +2022,8 @@ void func_802D803C_25777C(u8 arg0) {
 		distanceSquared = (D_80052B34->positionX - alienInstances[arg0].positionX) * (D_80052B34->positionX - alienInstances[arg0].positionX);
 		distanceSquared += (D_80052B34->positionZ - alienInstances[arg0].positionZ) * (D_80052B34->positionZ - alienInstances[arg0].positionZ);
 		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) &&
-			((D_80052B34->typeIndex == 0 && (distanceSquared) < 0x186A0) ||
-			 (D_80052B34->typeIndex != 0 && (distanceSquared) < 0x493E0))) {
+			((D_80052B34->typeIndex == VEHICLE_ADAM && (distanceSquared) < 0x186A0) ||
+			 (D_80052B34->typeIndex != VEHICLE_ADAM && (distanceSquared) < 0x493E0))) {
 			if (alienInstances[arg0].desiredDirection < alienInstances[arg0].direction) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 			} else {
@@ -2710,7 +2712,7 @@ void func_802DA878_259FB8(u8 arg0) {
 	switch (alien->unk26) {
 	case 0:
 		alien->flags |= ALIEN_FLAG_INVINCIBLE;
-		if (alien->typeIndex == 9) {
+		if (alien->typeIndex == ALIEN_AMERICA_BURROWER_2) {
 			FreeActiveObjectComponentTree(alien->unkC);
 			alien->unkC = -1;
 			alien->typeIndex = 8;
@@ -2728,7 +2730,7 @@ void func_802DA878_259FB8(u8 arg0) {
 		break;
 	case 1:
 		alien->flags |= ALIEN_FLAG_INVINCIBLE;
-		if (alien->typeIndex == 9) {
+		if (alien->typeIndex == ALIEN_AMERICA_BURROWER_2) {
 			FreeActiveObjectComponentTree(alien->unkC);
 			alien->typeIndex = 8;
 			AddActiveObjectComponent(arg0);
@@ -2742,7 +2744,7 @@ void func_802DA878_259FB8(u8 arg0) {
 		}
 		break;
 	case 2:
-		if (alien->typeIndex == 8) {
+		if (alien->typeIndex == ALIEN_AMERICA_BURROWER_1) {
 			FreeActiveObjectComponentTree(alien->unkC);
 			alien->typeIndex = 9;
 			AddActiveObjectComponent(arg0);
@@ -3938,7 +3940,7 @@ void func_802DDF50_25D690(u8 arg0) {
 			(s16)(player->positionX - (((f32)cosAngle / 32768.0) * 50.0)),
 			(s16)(player->positionZ - (((f32)sp5E / 32768.0) * 50.0)));
 
-		if ((D_80052B34->typeIndex != 0) && (alien->unk24 == 0)) {
+		if ((D_80052B34->typeIndex != VEHICLE_ADAM) && (alien->unk24 == 0)) {
 			func_80137468_146418(arg0, 0x264);
 			alien->unk24 = 1;
 		}

@@ -461,7 +461,6 @@ u8 D_802DE280_196D90[] = {
 
 Unk800311A0 D_802DE2C0_196DD0 = {0, 0x1E, 0x50};
 
-// AI - Mission dispatcher routing commands to handlers
 // US func_802D4CD0_18D7E0 (src: GUESS, high)
 void RunGreeceMissionFunction(s32 arg0, s32 arg1) {
 	arg1 = arg0;
@@ -502,7 +501,7 @@ void RunGreeceMissionFunction(s32 arg0, s32 arg1) {
 	}
 }
 
-// AI - Mission flag cleanup and callback setup
+// event/mission table offset 0x12
 void func_802D4E28_18D938(void) {
 	if (func_8000726C_7E6C(0x17) != 0) {
 		func_800073B8_7FB8(0x17);
@@ -530,13 +529,13 @@ void func_802D4ECC_18D9DC(void) {
 		PlayDialogue(0x100);
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
-	if (D_80052B34->typeIndex != 0) {
+	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
 }
 
 // AI - Video start extension
-// no apparent callers anywhere
+// event/mission table offset 0x13
 void func_802D4F50_18DA60(void) {
 	osViExtendVStart((s32) &D_802DD170);
 }
@@ -548,13 +547,13 @@ void ExecuteAirportTraining(void) {
 	}
 
 	if ((D_8004DC58 != 7) && (D_8004DC58 != 6) && (D_8004DC58 != 5)) {
-		if (D_80052B34->typeIndex == 2) {
+		if (D_80052B34->typeIndex == VEHICLE_GREECE_SAPWORTH_CAMEL) { // if player is in green plane, switch to case 7 - ends training missions immediately
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
-		} else if ((D_80052B34->typeIndex != 3) && (greeceAirportTrainingTimer >= 0x1F5)) {
+		} else if ((D_80052B34->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) && (greeceAirportTrainingTimer >= 0x1F5)) { // if player exits training plane, switch to case 7 (ends mission)
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
-			vehicleLockCategory[greeceTrainingVehicleIndex] = 2;
+			vehicleLockCategory[greeceTrainingVehicleIndex] = 2; // lock the training plane
 		}
 	}
 
@@ -564,10 +563,10 @@ void ExecuteAirportTraining(void) {
 			greeceTrainingVehicleIndex = D_80052B34 - vehicleInstances;
 		}
 		if (greeceAirportTrainingTimer == 0x48) {
-			PlayDialogue(0xE8);
-			buildingInstances[12].door2InteriorId = 0x77; // change hangar building door to empty room without trainer
+			PlayDialogue(0xE8); // "First, the takeoff..."
+			buildingInstances[12].door2InteriorId = 0x77; // change hangar building to empty room without trainer
 		}
-		if (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) { // advance mission when plane lifts off
+		if (D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) { // advance mission to case 1 when plane lifts off
 			D_8004DC58 = 1;
 			greeceAirportTrainingTimer = 0;
 		}
@@ -594,7 +593,7 @@ void ExecuteAirportTraining(void) {
 		break;
 
 	case 3:
-		PlayDialogue(0xEA);// trainer dialogue
+		PlayDialogue(0xEA);
 		D_8004DC58 = 2;
 		break;
 
@@ -605,21 +604,21 @@ void ExecuteAirportTraining(void) {
 		}
 		break;
 
-	case 5:
+	case 5: // after targets have been destroyed, waiting for player to land
 		if (greeceAirportTrainingTimer == 1) {
-			vehicleLockCategory[greeceTrainingVehicleIndex] = 2;
+			vehicleLockCategory[greeceTrainingVehicleIndex] = 2; // lock the training plane
 		}
 		if (greeceAirportTrainingTimer == 0x14) {
 			PlayDialogue(0xEB);
 		}
-		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
+		if (!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) { // after landing, move to case 6
 			D_8004DC58 = 6;
 			greeceAirportTrainingTimer = 0;
 		}
 		break;
 
-	case 6:
-		if (D_80052B34->typeIndex != 3) {
+	case 6: // move to case 7 (ending mission) after player exits training plane
+		if (D_80052B34->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) {
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
 		}
@@ -627,8 +626,8 @@ void ExecuteAirportTraining(void) {
 
 	case 7:
 		if (greeceAirportTrainingTimer == 0x14) {
-			PlayDialogue(0xEC); // dialogue
-			DequeueCallback(ExecuteAirportTraining); // end mission
+			PlayDialogue(0xEC);
+			DequeueCallback(ExecuteAirportTraining);
 			func_800072CC_7ECC(0x1E);
 			D_80159320 &= ~0x400000;
 			greeceAirportTrainingTimer = 0;
@@ -726,10 +725,13 @@ void FailPollsturaHouseFires(void) {
 }
 
 // US func_802D5578_18E088
+// Ambulance mission per frame callback
 void ExecuteAmbulanceOnBridge(void) {
+	// if ambulance is destroyed, mission ends immediately
 	if (!(vehicleInstances[84].flags & 0x8000)) {
 		DequeueCallback(ExecuteAmbulanceOnBridge);
 	}
+	// if ambulance reaches final goal spot near the artifact church, remove NPC vehicle flag
 	if ((vehicleInstances[84].positionX < 0x1000) && (vehicleInstances[84].positionZ < -0x6B00)) {
 		vehicleInstances[84].flags = (u16)(vehicleInstances[84].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 		DequeueCallback(ExecuteAmbulanceOnBridge);
@@ -740,7 +742,7 @@ void ExecuteAmbulanceOnBridge(void) {
 	}
 }
 
-// Ambulance/bridge attack event -called thru table D_802DDBF4 offset 2
+// Start Ambulance/bridge attack event -called thru table D_802DDBF4 offset 2
 // US func_802D562C_18E13C
 void StartAmbulanceOnBridge(void) {
 	SpawnBridgeDoodlebugs(); // spawns the 5 Doodlebugs that target the bridge
@@ -748,7 +750,7 @@ void StartAmbulanceOnBridge(void) {
 	EnqueueCallback(ExecuteAmbulanceOnBridge);
 }
 
-// AI - Vehicle damage and destruction
+// ambulance mission failure per frame callback
 void func_802D5660_18E170(void) {
 	D_8014D182 += 1;
 	D_80052554 -= D_8014D182 * 8;
@@ -761,7 +763,7 @@ void func_802D5660_18E170(void) {
 	}
 }
 
-// ambulance/bridge mission/event? - called thru table D_802DDBF4 offset 4
+//  ambulance mission failure- called thru table D_802DDBF4 offset 4
 void func_802D56E8_18E1F8(void) {
 	D_8014D182 = 0;
 	func_800072CC_7ECC(0x2A);
@@ -1036,7 +1038,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 	
 
 	if (D_80157F94 != 0xFF) {
-		if (alienInstances[D_80157F94].typeIndex == 0) {
+		if (alienInstances[D_80157F94].typeIndex == ALIEN_NULL) {
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
@@ -1140,7 +1142,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 }
 
 // AI - Mission progression state machine
-// case 0x45 through mission dispatcher.. what is this?
+// case 0x45 through mission dispatcher.. level objectives ?
 void func_802D6D20_18F830(void) {
 	switch (currentObjective) {
 	case 0:
@@ -1168,7 +1170,7 @@ void func_802D6D20_18F830(void) {
 		break;
 
 	case 0x5:
-		if (D_80052B34->typeIndex == 7) {
+		if (D_80052B34->typeIndex == VEHICLE_GREECE_PANZERKAMPFWAGEN) {
 			SetObjective(6);
 		}
 		break;
@@ -1235,7 +1237,8 @@ void func_802D6D20_18F830(void) {
 	}
 }
 
-// AI - Screen shake rotation effects
+// mission dispatcher case 0x17 - runs per frame thru func_80113CEC_122C9C when in Croc Tank
+// vehicle type 0x8 is Croc Tank - visual updates for tank treads 
 void func_802D6F7C_18FA8C(void)
 {
 	f32 sp5C;
@@ -1298,17 +1301,17 @@ void func_802D6F7C_18FA8C(void)
 	}
 }
 
-// AI - Render display list
+// case 0x18 from Greece mission/event dispatcher
 void func_802D7334_18FE44(void) {
 	gSPDisplayList(displayListCursor++, D_9052C10);
 }
 
-// AI - Render display list
+// case 0x19 from Greece mission/event dispatcher
 void func_802D7360_18FE70(void) {
 	gSPDisplayList(displayListCursor++, D_9052C70);
 }
 
-// AI - Primary alien AI skeleton setup and attack cooldown
+// "Sniper" / Turret behavior/updates specs.unk48
 void func_802D738C_18FE9C(u8 arg0)
 {
 	s16 sp5E;
@@ -1398,7 +1401,7 @@ void func_802D738C_18FE9C(u8 arg0)
 	}
 }
 
-// AI - Alien weapon projectile spawning
+// "Sniper" / turret behavior helper func
 void func_802D763C_19014C(u8 arg0) {
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x14, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
@@ -1409,7 +1412,7 @@ void func_802D763C_19014C(u8 arg0) {
 	}
 }
 
-// AI - Alien damage death reaction and sub-alien spawning
+// "Sniper" / turret on-death function with child Flea spawn
 void func_802D775C_19026C(u8 arg0) {
 	u8 rootId;
 	u8 bodyId;
@@ -1446,7 +1449,7 @@ void func_802D775C_19026C(u8 arg0) {
 			}
 		} else if (alienInstances[arg0].unk2C == 0x48) {
 			D_8014DD50[sp73].unk2 += 0xA;
-			childId = func_8007956C_8851C(0xD);
+			childId = func_8007956C_8851C(0xD); // spawn type 0xD Flea
 			alienInstances[arg0].unk3C = childId;
 			alienInstances[arg0].unk26 = 0;
 			alienInstances[childId].unk48 = sp64 + 0xA;
@@ -1506,7 +1509,7 @@ void func_802D775C_19026C(u8 arg0) {
 	}
 }
 
-// AI - Alien jump movement logic
+// Flea behavior helper
 s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	s32 sp24;
 	AlienInstance *alien;
@@ -1556,7 +1559,7 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	return sp24;
 }
 
-// AI - Alien proximity alert check
+// Flea behavior helper
 void func_802D7EBC_1909CC(u8 arg0) {
 	s32 sp24;
 	AlienInstance *alien;
@@ -1572,7 +1575,7 @@ void func_802D7EBC_1909CC(u8 arg0) {
 	}
 }
 
-// AI - Alien ground combat AI with loot drops
+// Flea behavior/updates specs.unk48
 void func_802D7FC0_190AD0(u8 arg0) {
 	s16 sp3C[2];
 	AlienInstance *alien;
@@ -1613,7 +1616,7 @@ void func_802D7FC0_190AD0(u8 arg0) {
 	}
 }
 
-// Flea onDeath handler
+// Flea on-death function
 void func_802D8150_190C60(u8 arg0)
 {
 	u8 alienTypeIndex;
@@ -1628,11 +1631,11 @@ void func_802D8150_190C60(u8 arg0)
 	{
 		// bookkeep against flea parent's "minion" counter unk24 ONLY if parent is a Processor
 		// possible bug: only decrements if flea self-exploded, not if killed by player or enemy friendly fire
-		// this leads to processor reaching Max minion count (and stopping new flea spawns
+		// this leads to processor reaching Max minion count (and stopping new flea spawns) earlier than intended
 		if (parentAlienIndex != 0xFF)
 		{
 			parentAlien = &alienInstances[parentAlienIndex];
-			if (parentAlien->typeIndex == 0x1A)
+			if (parentAlien->typeIndex == ALIEN_PROCESSOR)
 			{
 				parentAlien->unk24 = (u8)(parentAlien->unk24 - 1);
 			}
@@ -1688,7 +1691,7 @@ void func_802D8150_190C60(u8 arg0)
 	}
 }
 
-// AI - Alien ranged attack AI
+// Behavior helper used by Bomber (type 0x06)
 void func_802D84A0_190FB0(u8 arg0) {
 	s32 sp18;
 	AlienInstance *alien;
@@ -1702,7 +1705,7 @@ void func_802D84A0_190FB0(u8 arg0) {
 	}
 }
 
-// AI - Alien patrol wander AI
+// Behavior helper used by Bomber (enemy 0x06)
 void func_802D852C_19103C(u8 arg0) {
 	AlienInstance *alien;
 	DroneHunterStopTargetingBuilding(arg0);
@@ -1716,8 +1719,7 @@ void func_802D852C_19103C(u8 arg0) {
 	}
 }
 
-// AI - Alien behavior dispatcher choosing attack or patrol
-// Bomber (Greece green glider enemy) behavior specs.unk4C
+// Bomber (Greece green glider enemy 0x06) behavior specs.unk4C
 void func_802D85F8_191108(u8 arg0)
 {
 	u8 new_var;
@@ -1752,8 +1754,7 @@ void func_802D85F8_191108(u8 arg0)
 	}
 }
 
-// AI - Alien AI with projectile attacks
-// Bomber (Greece green glider enemy) behavior specs.unk48
+// Bomber (Greece green glider enemy 0x06) behavior specs.unk48
 void func_802D8724_191234(u8 arg0)
 {
 	s16 new_var2;
@@ -1789,8 +1790,7 @@ void func_802D8724_191234(u8 arg0)
 	func_80137468_146418(arg0, 7);
 }
 
-// AI - Flying alien AI with vertical movement
-// Bomber (Greece green glider enemy) on-death function
+// Bomber (Greece green glider enemy 0x06) on-death function
 void func_802D8898_1913A8(u8 arg0)
 {
 	if (alienInstances[arg0].flags & 0x600)
@@ -1852,7 +1852,7 @@ void func_802D8898_1913A8(u8 arg0)
 	}
 }
 
-// AI - Alien chase attack AI
+// "Gun Flea" (mini mantis enemy type 0x15 and 0x22) behavior/updates specs.unk48
 void func_802D8BAC_1916BC(u8 arg0)
 {
 	s8 temp_a1;
@@ -1892,7 +1892,7 @@ void func_802D8BAC_1916BC(u8 arg0)
 	}
 }
 
-// AI - Alien combat ranged attack behavior
+// "Gun Flea" (mini mantis enemy type 0x15 and 0x22) on-death function
 void func_802D8D84_191894(u8 arg0)
 {
 	s16 nodeId;
@@ -1942,13 +1942,13 @@ void func_802D8D84_191894(u8 arg0)
 	}
 }
 
-// AI - Alien state reset
+// Piranha (red fish) behavior/updates specs.unk4C
 void func_802D90C8_191BD8(u8 arg0) {
 	alienInstances[arg0].flags &= ~(ALIEN_FLAG_FALL | ALIEN_FLAG_UNKD);
 	func_800873A8_96358(arg0);
 }
 
-// AI - Alien idle wander AI
+// "Piranha" (red fish) behavior/updates specs.unk48
 void func_802D911C_191C2C(u8 arg0)
 {
 	s32 temp_v0;
@@ -2077,7 +2077,7 @@ void func_802D911C_191C2C(u8 arg0)
 	}
 }
 
-// AI - Alien target selection
+// Attack behavior/logic used by Mantosaur
 void func_802D95A8_1920B8(u8 arg0, s16 arg1, s16 arg2) {
 	alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 	if ((func_800038E0_44E0() & 1) && arg2 != -1) {
@@ -2088,7 +2088,7 @@ void func_802D95A8_1920B8(u8 arg0, s16 arg1, s16 arg2) {
 	alienInstances[arg0].animCounter = 0;
 }
 
-// AI - Alien charged special attack with explosions
+// Attack behavior/logic used by Mantosaur
 void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 {
 	u8 currentNode;
@@ -2170,7 +2170,7 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 	}
 }
 
-// AI - Alien combat distance evaluation AI
+// Mantosaur (enemy 0x7 and 0xC) behavior/updates specs.unk48
 void func_802D9964_192474(u8 arg0)
 {
 	s16 sp4E;
@@ -2193,7 +2193,7 @@ void func_802D9964_192474(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802D962C_19213C(arg0, sp4A, sp4C);
-	if (D_80052B34->typeIndex == 0)
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) // if player is not in a vehicle
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}
@@ -2240,7 +2240,7 @@ void func_802D9964_192474(u8 arg0)
 	}
 }
 
-// AI - Alien skeleton joint animation system
+// called thru Mantosaur on-death function - animation/joint handling?
 void func_802D9C60_192770(u8 arg0) {
 	s32 sp6C;
 	s32 sp68;
@@ -2313,6 +2313,7 @@ void func_802D9C60_192770(u8 arg0) {
 }
 
 // US func_802DA378_192E88
+// Mantosaur (enemy 0x7 and 0xC) on-death function
 void OnDeathHandlerWarrior2(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		func_80137468_146418(arg0, 0xF);
@@ -2321,7 +2322,7 @@ void OnDeathHandlerWarrior2(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x3C, 0, 6, 3);
 }
 
-// AI - Alien swarm formation flying AI
+// Leviathan/"Crab Boss" behavior.updates specs.unk48 and unk4C both
 void func_802DA3EC_192EFC(u8 arg0)
 {
 	AlienInstance *parent;
@@ -2575,7 +2576,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 	func_800A9F34_B8EE4(arg0);
 }
 
-// AI - Alien attack retreat decision AI
+// Attack logic/behavior? used by all 4 Crab arms
 s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 {
 	u8 sp9F;
@@ -2667,7 +2668,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 			{
 				sp94 = D_80052B34->positionX - alienInstances[arg0].positionX;
 				sp90 = D_80052B34->positionZ - alienInstances[arg0].positionZ;
-				if ((sp9F == 0x1D) || (sp9F == 0x1F))
+				if ((sp9F == ALIEN_GREECE_CRAB_UPPER_LEFT_ARM) || (sp9F == ALIEN_GREECE_CRAB_UPPER_RIGHT_ARM))
 				{
 					sp98 = 0x3C;
 				}
@@ -2675,7 +2676,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				{
 					sp98 = 0x2A;
 				}
-				if (D_80052B34->typeIndex == 0)
+				if (D_80052B34->typeIndex == VEHICLE_ADAM)
 				{
 					func_80123AC4_132A74(D_80052B34);
 				}
@@ -2711,7 +2712,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 	return 0;
 }
 
-// AI - Alien type 1 behavior with patrol and pursuit
+// Crab Lower Left Arm (type 0x1C) behavior/updates specs.unk48 and unk4C both
 void func_802DBA00_194510(u8 arg0) {
 	s32 pad0;
 	u8 otherIndex;
@@ -2736,7 +2737,7 @@ void func_802DBA00_194510(u8 arg0) {
 	}
 }
 
-// AI - Alien type 2 behavior with formation logic
+// Crab Upper Left Arm (type 0x1D) behavior/updates specs.unk48 and unk4C both
 void func_802DBBBC_1946CC(u8 arg0) {
 	s32 pad0;
 	u8 otherIndex;
@@ -2775,7 +2776,7 @@ void func_802DBBBC_1946CC(u8 arg0) {
 	}
 }
 
-// AI - Alien type 3 behavior
+// Crab Lower Right Arm (type 0x1E) behavior/updates specs.unk48 and unk4C both
 void func_802DBDDC_1948EC(u8 arg0) {
 	u8 otherIndex;
 	AlienInstance *alien;
@@ -2798,7 +2799,7 @@ void func_802DBDDC_1948EC(u8 arg0) {
 	}
 }
 
-// AI - Alien type 4 behavior
+// Crab Upper Right Arm (type 0x1F) behavior/updates specs.unk48 and unk4C both
 void func_802DBF98_194AA8(u8 arg0)
 {
 	s32 pad0;
@@ -2842,7 +2843,7 @@ void func_802DBF98_194AA8(u8 arg0)
 	}
 }
 
-// AI - Alien death sequence with particles
+// Death effects for all 4 Crab arms
 void func_802DC2E4_194DF4(u8 arg0)
 {
 	s16 unkC;
@@ -2875,7 +2876,7 @@ void func_802DC2E4_194DF4(u8 arg0)
 	func_80137468_146418(arg0, 0x11);
 }
 
-// AI - Alien death spawn visual effects
+// Crab Arm death effects - called by all 4 arms on-death funcs
 void func_802DC500_195010(u8 arg0)
 {
 	s16 sp9E;
@@ -2947,6 +2948,7 @@ void func_802DC500_195010(u8 arg0)
 }
 
 // US func_802DC91C_19542C
+// Crab Lower Left Arm (enemy type 0x1C) on-death function
 void OnDeathHandlerCrabBossLowerLeftArm(u8 arg0) {
 	alienInstances[arg0].targetX = -0x8D;
 	alienInstances[arg0].targetY = -0x7;
@@ -2955,7 +2957,7 @@ void OnDeathHandlerCrabBossLowerLeftArm(u8 arg0) {
 	func_800A93A4_B8354(arg0, -0xBB, 0x22, 0x147);
 }
 
-// AI - Alien type 2 setup with offsets
+// Crab Upper Left Arm (type 0x1D) on-death function
 void func_802DC98C_19549C(u8 arg0) {
 	alienInstances[arg0].targetX = -0xA8;
 	alienInstances[arg0].targetY = 0xB6;
@@ -2964,7 +2966,7 @@ void func_802DC98C_19549C(u8 arg0) {
 	func_800A93A4_B8354(arg0, -0x88, 0x32, 0xD4);
 }
 
-// AI - Alien type 3 setup with offsets
+// Crab Lower Right Arm (type 0x1E) on-death function
 void func_802DC9FC_19550C(u8 arg0) {
 	alienInstances[arg0].targetX = 0x9B;
 	alienInstances[arg0].targetY = -0x11;
@@ -2973,7 +2975,7 @@ void func_802DC9FC_19550C(u8 arg0) {
 	func_800A93A4_B8354(arg0, 0xBB, 0x24, 0x145);
 }
 
-// AI - Alien type 4 setup with offsets
+// Crab Upper Right Arm (type 0x1F) on-death function
 void func_802DCA6C_19557C(u8 arg0) {
 	alienInstances[arg0].targetX = 0x9C;
 	alienInstances[arg0].targetY = 0xCA;
@@ -2983,6 +2985,7 @@ void func_802DCA6C_19557C(u8 arg0) {
 }
 
 // US func_802DCADC_1955EC
+// Leviathan/"Crab Boss" on-death function
 void OnDeathHandlerCrabBoss(u8 arg0)
 {
 	s16 tmpB;

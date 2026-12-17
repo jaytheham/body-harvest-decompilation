@@ -720,14 +720,14 @@ s32 func_800F1134_1000E4(void) {
 		func_8012D84C_13C7FC();
 		if (D_80157F8E == 0) {
 			D_801493E0 = 1;
-			if (D_80052B34->typeIndex != 0) {
+			if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 				func_800FDEA8_10CE58(D_80052B2C, 1);
 			}
 			func_8011592C_1248DC(focusX, focusZ);
 			func_800FD510_10C4C0(0, 0x72);
 			for (i = 0; i < D_80158FD8; i++) {
 				vehicle = &vehicleInstances[D_80158E80[i]];
-				if (vehicle->typeIndex != 0x13) {
+				if (vehicle->typeIndex != VEHICLE_ALPHA_I) {
 					vehicle->flags &= ~0x8000;
 				}
 			}

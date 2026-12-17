@@ -147,7 +147,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 			abs_dz = neg_dz;
 		}
 		if (abs_dz < 0xC9) {
-			if (alienInstances[arg0].unk24 != 0xE || D_80052B34->typeIndex == 0) {
+			if (alienInstances[arg0].unk24 != 0xE || D_80052B34->typeIndex == VEHICLE_ADAM) {
 				return;
 			}
 		}
@@ -162,7 +162,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 void func_800AB80C_BA7BC(u8 arg0) {
 	s32 dummy1, dummy2, dummy3, dummy4;
 	alienInstances[arg0].unk48 = 0xC0;
-	if (alienInstances[arg0].unk24 == 0xD && D_80052B34->typeIndex != 0) {
+	if (alienInstances[arg0].unk24 == 0xD && D_80052B34->typeIndex != VEHICLE_ADAM) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_FOLLOWER_SLOT;
 		alienInstances[arg0].unk24 = 0x15;
 		return;
@@ -190,7 +190,7 @@ void func_800AB8CC_BA87C(u8 arg0)
 	parentIndex = inst->parentIndex;
 	parent = &alienInstances[parentIndex];
 	parentHeight = parent->typeIndex;
-	if (parentHeight == 2)
+	if (parentHeight == ALIEN_HCU)
 	{
 		inst->positionX = parent->positionX;
 		inst->positionZ = parent->positionZ;
@@ -206,7 +206,7 @@ void func_800AB8CC_BA87C(u8 arg0)
 			inst->positionY = (((((f32)sins((arg0 + D_80052A8C) * 0x1388)) * (1.0 / 32768.0)) * 4.0) + parent->positionY) - 4.0;
 		}
 	}
-	else if (parentHeight == 0x19)
+	else if (parentHeight == ALIEN_DRONE_KING)
 	{
 		func_8008FF54_9EF04(parentIndex, &helper0, &helper1, &helper2);
 		inst->positionX = helper0;
@@ -571,7 +571,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 	s16 trig;
 
 	triggered = 0;
-	if ((D_80052B34->typeIndex != 0) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && (D_80052B34->speed != 0))
+	if ((D_80052B34->typeIndex != VEHICLE_ADAM) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && (D_80052B34->speed != 0))
 	{
 		speedAbs = (-D_80052B34->forwardSpeed < D_80052B34->forwardSpeed) ? D_80052B34->forwardSpeed : -D_80052B34->forwardSpeed;
 		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->typeIndex])->unk36 >> 1);
@@ -1212,7 +1212,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 
 		if (alienInstances[arg0].unk2C == 0x1CC)
 		{
-			if (D_80052B34->typeIndex != 0)
+			if (D_80052B34->typeIndex != VEHICLE_ADAM)
 			{
 				func_800FDEA8_10CE58(D_80052B2C, 0);
 			}

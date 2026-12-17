@@ -241,11 +241,6 @@ typedef enum MessageId {
 	MESSAGE_BROKEN_INDEX = 0xD6 // new (src: EXE, medium)
 } MessageId; // new (src: GUESS, medium)
 
-/* Index into vehicleTypes. */
-typedef enum VehicleTypeIndex {
-	VEHICLE_TYPE_ON_FOOT = 0 // new (src: GUESS, high)
-} VehicleTypeIndex; // new (src: GUESS, high)
-
 typedef struct {
 	/* 0x00 */ f32 v0;
 	/* 0x04 */ f32 v1;
@@ -3611,23 +3606,31 @@ typedef struct {
 
 /* WeaponType flags
 0x1	Allows a projectile to pass below the water plane; without it, crossing below the plane ends the projectile.
-0x2, 0x4	Select ray/collision-trace handling instead of the usual projectile path. 0x4 also selects impact-effect code 7.
-0x8	In the aim/preview path, allows projectile spawning; also initializes the projectile’s acceleration ramp as complete.
-0x40	Enables extra impact sounds in certain collision cases.
+0x2	Selects ray/collision-trace handling instead of the usual moving-projectile path.
+0x4	Also selects ray/collision-trace handling; selects impact-effect code 7.
+0x8	Allows projectile spawning in the aim/preview path, starts homing acceleration at full ramp, and applies downward acceleration during flight.
+0x10	Allows history-based trail allocation; a trail is requested separately by 0x100.
+0x20	Set in some weapon entries, but no reader was found.
+0x40	Enables extra impact sounds for certain collision outcomes.
 0x80	Selects special impact handling/effects.
-0x100	Creates a projectile trail.
-0x200	Clamps a projectile to the water plane and ends it on contact from above.
-0x400	Suppresses the usual impact-effect switch when the projectile ends.
-0x800	Alters the launch trajectory to add spread.
-0x1000	Creates a photon-style dynamic effect at projectile spawn.
-0x2000	Starts the projectile with its acceleration ramp complete.
+0x100	Requests projectile-trail registration; allocation also requires 0x10 and an available trail slot.
+0x200	Clamps a projectile to the water plane from above; the trace path treats this as a water-plane collision.
+0x400	Suppresses the usual weapon-specific projectile-end effect switch; other collision and damage handling still runs.
+0x800	Adds spread to the launch trajectory.
+0x1000	Creates and updates a photon-style projectile effect.
+0x2000	Starts a non-homing projectile with its acceleration ramp at full strength.
 0x4000	Replaces the aim target with the launch X/Z and Y=0, producing a special trajectory.
-0x8000	Records the impact position in a small effect-position list.
-0x10000	Creates a position-based dynamic effect; the effect variant depends on the weapon.
-0x20000	Adds an extra impact effect in a player-on-foot case; it is temporarily toggled during one weapon’s pellet-spread handling.
-0x40000	Creates a line/lightning-style effect between two positions.
-0x100000	Creates a dynamic effect connecting the shot’s start and collision positions.
-0x400000	Creates another special projectile-associated effect, with its own cleanup path.
+0x8000	Records impact positions in a rotating eight-slot list and draws short-lived markers.
+0x10000	Creates a weapon-specific positional effect when the projectile spawns.
+0x20000	Adds an impact effect when the player is on foot; temporarily toggled during shotgun pellet spread.
+0x40000	Creates lightning-style effects at collision/impact.
+0x80000	Not set in the current weapon table; no dedicated reader was found.
+0x100000	Creates a colored lightning/contact-spark effect linking launch and impact positions.
+0x200000	Suppresses ghost-target/aim-assistance drawing for the weapon.
+0x400000	Creates a special projectile-associated effect with its own update and cleanup path.
+0x800000	Not set in the current weapon table; no dedicated handling was identified.
+
+High-bit sign tests also select projectile-effect rendering: 0x400000 uses the special effect path, and flags at or above 0x10000 enable smoke-puff rendering.
 */
 
 typedef struct {

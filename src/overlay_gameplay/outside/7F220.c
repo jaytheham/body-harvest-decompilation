@@ -1013,7 +1013,7 @@ void doOutsideGameplayLoop(void)
 			}
 			else
 			{
-				if (D_80052B34->typeIndex == 0)
+				if (D_80052B34->typeIndex == VEHICLE_ADAM)
 				{
 					if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)
 					{

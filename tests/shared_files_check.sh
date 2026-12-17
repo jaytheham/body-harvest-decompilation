@@ -1,8 +1,8 @@
 #!/bin/bash
 # Run from the repository root with PY set (PyYAML needed). Needs no extraction, no build and no baserom.
-# shared_overlay_files.txt lists the files of src outside core that the PAL build compiles too. It is the one list that
-# the Makefile and progress tools read, and bh.eu.yaml must name each file in it, and no other file of
-# src outside core, as <file without .c>. A file that is in one place and not another is a PAL build that
+# shared_overlay_files.txt lists the files of src outside core and libultra (which PAL compiles whole) that the PAL build
+# compiles too. It is the one list that the Makefile and progress tools read, and bh.eu.yaml must name each file in it,
+# and no other file of src outside core and libultra, as <file without .c>. A file that is in one place and not another is a PAL build that
 # fails (a missing build directory, an unmapped asm directory) or a progress page that counts the wrong files.
 set -u
 : "${PY:?set PY to a Python 3.10 or 3.12 interpreter with PyYAML (no 3.11: the vendored tree-sitter has no build for it)}"
@@ -43,7 +43,7 @@ named = set()
 for sub in subsegments():
     if len(sub) > 2 and isinstance(sub[2], str) and sub[1] in ("c", ".data", ".rodata", ".bss"):
         path = sub[2]
-        if not path.startswith("core/"):
+        if not path.startswith(("core/", "libultra/")):
             named.add(path + ".c")
 print("yaml_only", sorted(named - set(listed)))
 print("list_only", sorted(set(listed) - named))
@@ -66,7 +66,7 @@ have = set(re.findall(r"asm\.eu(?:/[A-Za-z0-9_]+)*", eu_block))
 print("asm_dirs_missing", sorted(needed - have))
 
 import progress, decomp_common
-print("progress", sorted(progress.eu_source_roots(str(root))[1:]) == sorted("src/" + f for f in listed))
+print("progress", sorted(progress.eu_source_roots(str(root))[len(progress.EU_SOURCE_ROOTS):]) == sorted("src/" + f for f in listed))
 print("decomp_common", sorted(decomp_common.shared_overlay_files()) == sorted("src/" + f for f in listed))
 PYEOF
 )

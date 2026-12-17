@@ -240,7 +240,7 @@ void HideHudPanels(void) {
 // US func_8009C470_AB420 (src: GUESS, medium)
 // EU func_8009C4A0_ABF80
 void ShowHudPanels(void) {
-	if (D_80052B34->typeIndex != 0) {
+	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		D_8014F1F6 = -0x10;
 	}
 	D_8014F1F8 = -0x10;
@@ -255,7 +255,7 @@ void HideVehicleHudPanel(void) {
 // US func_8009C4B0_AB460 (src: GUESS, medium)
 // EU func_8009C4E0_ABFC0
 void ShowVehicleHudPanel(void) {
-	if (D_80052B34->typeIndex != 0) {
+	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		D_8014F1F6 = -0x10;
 	}
 }
@@ -471,7 +471,7 @@ void func_8009C6CC_AB67C(s16 arg0, s16 arg1, f32 arg2, s32 arg3, u8 *arg4, s32 a
 		tempT2 = 0xFF;
 		vtx0->v.cn[2] = vtx1->v.cn[2] = vtx3->v.cn[2] = vtx2->v.cn[2] = vtx0->v.cn[1] = vtx1->v.cn[1] = vtx3->v.cn[1] = vtx2->v.cn[1] = tempT2;
 
-		if ((arg5 == 2) && (arg4 == &D_8025CCC0[0x1F80]) && (D_80158FEC != NULL) && (D_80158FEC->typeIndex == 1)) {
+		if ((arg5 == 2) && (arg4 == &D_8025CCC0[0x1F80]) && (D_80158FEC != NULL) && (D_80158FEC->typeIndex == ALIEN_HUMAN)) {
 			arg4 = &D_8025F780;
 			D_8013D5E0_14C590 = &D_8025F780;
 			iconSwap = 1;
@@ -581,7 +581,7 @@ void DrawStatusBars(void)
 	{
 		if (selectedAlien != 0)
 		{
-			if (selectedAlien->typeIndex != 0)
+			if (selectedAlien->typeIndex != ALIEN_NULL)
 			{
 
 				if (selectedAlien->flags & ALIEN_FLAG_DEAD)
@@ -615,7 +615,7 @@ void DrawStatusBars(void)
 				if (D_80158FE4 != 0)
 				{
 
-					if ((currentLevel != LEVEL_GREECE) || (D_80158FE4->typeIndex != 0x12))
+					if ((currentLevel != LEVEL_GREECE) || (D_80158FE4->typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC))
 					{
 						lengthValue = (f32) (((f64) ((f32) D_80158FE4->hitPoints)) / 500.0);
 
@@ -728,7 +728,7 @@ void DrawStatusBars(void)
 	if (D_8014F1F4 != 0x80)
 	{
 
-		if ((vehicleType = D_80052B34->typeIndex) != 0)
+		if ((vehicleType = D_80052B34->typeIndex) != VEHICLE_ADAM)
 		{
 			if (transitionRequest != 2)
 			{
@@ -759,7 +759,7 @@ void DrawStatusBars(void)
 			D_8014ED4E = D_8014ED46;
 		}
 		func_8009C6CC_AB67C((s16) (displayWidth - 0x20), (s16) (screenHeight - 0x1E), ((f32) health) / ((f32) maxHealth), 1, &D_8025EE80, 1, 0, D_8014ED4E, barWidth);
-		if (D_80052B34->typeIndex != 0x13)
+		if (D_80052B34->typeIndex != VEHICLE_ALPHA_I)
 		{
 			func_8009C6CC_AB67C((s16) (displayWidth - 0x20), (s16) (screenHeight - 0x32), (f32) (((f64) ((f32) fuel)) / 20224.0), 1, &D_8025D800, 1, 0, D_8014ED50, 0x30);
 		}
@@ -1088,7 +1088,7 @@ void UpdateAndDrawPauseMenu(void) {
 			menuVals[PAUSE_SLOT_INPUT_CURVE] = PAUSE_ITEM_INPUT_CURVE;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
-				if ((D_80052B34->typeIndex != 0) && (weaponSlots[0] == 1)) {
+				if ((D_80052B34->typeIndex != VEHICLE_ADAM) && (weaponSlots[0] == 1)) {
 					menuVals[3] = 1;
 				}
 			}
@@ -1529,7 +1529,7 @@ void func_8009FB58_AEB08(void) {
 		s32 i;
 		i = 0xFE;
 		for (;;) {
-		if ((alien->typeIndex == 0x19) && ((alien->flags & ALIEN_FLAG_DEAD) == 0)) {
+		if ((alien->typeIndex == ALIEN_DRONE_KING) && ((alien->flags & ALIEN_FLAG_DEAD) == 0)) {
 			if ((void *)alien == &D_80052B34) {}
 			if ((void *)alien == &D_80052A8C) {}
 			if ((void *)alien == &D_80052B34) {}
@@ -1682,7 +1682,7 @@ void DisplayScanner(void) {
 		while (i < 0xFF) {
 			alien = &alienInstances[i];
 
-			if ((alien->typeIndex >= 3) || ((alien->typeIndex == 1) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {
+			if ((alien->typeIndex >= ALIEN_FIRST_COMBAT_TYPE) || ((alien->typeIndex == ALIEN_HUMAN) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {
 				firstPlayer = D_80052B34;
 				mapX = alien->positionX;
 				mapZ = alien->positionZ;
@@ -1692,7 +1692,7 @@ void DisplayScanner(void) {
 				mapZ = (mapZ + 0x1000) >> 8;
 
 				if (func_8009BC48_AABF8(mapX, mapZ, 1) != 0) {
-					if ((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF) == 1) {
+					if ((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF) == ALIEN_HUMAN) {
 						if (func_800038E0_44E0() < 0x64) {
 							PlaySound2D(0xF3);
 						}
@@ -1704,7 +1704,7 @@ void DisplayScanner(void) {
 				}
 
 				/* Marker arms extend one pixel beyond their center. */
-				if (!(alien->flags & ALIEN_FLAG_DEAD) && alien->typeIndex != 1 &&
+				if (!(alien->flags & ALIEN_FLAG_DEAD) && alien->typeIndex != ALIEN_HUMAN &&
 				    (u32)(mapX + 1) < 34 && (u32)(mapZ + 1) < 34) {
 					SetScannerPixel(mapX, mapZ, 2);
 					SetScannerPixel(mapX, mapZ - 1, 4);
@@ -1723,7 +1723,7 @@ void DisplayScanner(void) {
 			vehicle = &vehicleInstances[D_80158E80[i]];
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &displayWidth)) && (player == vehicle)) {}
 
-			if ((player != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->typeIndex != 0x12))) {
+			if ((player != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC))) {
 				mapX = vehicle->positionX;
 				mapZ = vehicle->positionZ;
 				mapX -= player->positionX;
@@ -1824,7 +1824,7 @@ void DisplayScanner(void) {
 		DrawStatusBars();
 		func_8001A130_1AD30(0x4A - D_8014F1FA, screenHeight - 0x50);
 
-		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->typeIndex != 0)) {
+		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->typeIndex != VEHICLE_ADAM)) {
 			func_8001A068_1AC68();
 		}
 
@@ -2021,7 +2021,7 @@ void func_800A1A18_B09C8(void) {
 	s16 var_v0;
 	s16 var_v1;
 
-	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_R) || (D_80052B34->typeIndex != 0)) {
+	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_R) || (D_80052B34->typeIndex != VEHICLE_ADAM)) {
 		var_v0 = D_8013D5B4_14C564;
 		if (var_v0 != 3) {
 			D_8013D5B4_14C564 = 1;

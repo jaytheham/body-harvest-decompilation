@@ -279,7 +279,7 @@ s32 func_802D51F8_1EDF08(void) {
 				result->unk28 = 100;
 			}
 			for (i = 0; i < 0xFF; i++) {
-				if (alienInstances[i].typeIndex == 7 &&
+				if (alienInstances[i].typeIndex == ALIEN_JAVA_WARRIOR1 &&
 					alienInstances[i].positionX < 0x4ADC &&
 					alienInstances[i].positionX >= 0x3F25 &&
 					alienInstances[i].positionZ < 0x2DDC &&
@@ -730,6 +730,8 @@ static void func_802D5DDC_stub(void) {
 }
 
 // US func_802D5DE4_1EEAF4 (src: GUESS, high)
+// mission/event table offset 7 - vehicleinstance 79 is the Javanese Queen in stage 3 
+// this func would remove the GUIDED flag - simply used to unlock the boat, or does this suggest a planned auto-scroller section? hmm
 void ReleaseJavaVehicle79FromPath(void) {
 	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }
@@ -1115,7 +1117,7 @@ void UpdateJavaStorm(void) {
 				func_800DEA08_ED9B8(strikeX, strikeY, strikeZ, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 				func_800E35E0_F2590(0xFF);
 				func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
-				if (D_80052B34->typeIndex != 0) {
+				if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 					func_80123E90_132E40(D_80052B34, 0xC8);
 					return;
 				}
@@ -1571,7 +1573,7 @@ void func_802D89C4_1F16D4(u8 arg0)
 		if (parentAlienIndex != 0xFF)
 		{
 			parentAlien = &alienInstances[parentAlienIndex];
-			if (parentAlien->typeIndex == 0x1A)
+			if (parentAlien->typeIndex == ALIEN_PROCESSOR)
 			{
 				parentAlien->unk24 = (u8)(parentAlien->unk24 - 1);
 			}
@@ -1955,7 +1957,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 				if (func_800879A4_96954(arg0, 0x87, 1) != 0)
 				{
 					func_80102DDC_111D8C(D_80052B34, sp92, 0, 30.0f);
-					if (D_80052B34->typeIndex != 0)
+					if (D_80052B34->typeIndex != VEHICLE_ADAM)
 					{
 						func_80137468_146418(arg0, 0x258);
 						sp7C = (f32)(((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000))) / 32768.0);
@@ -2173,7 +2175,7 @@ void func_802DA548_1F3258(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802DA210_1F2F20(arg0, sp4A, sp4C);
-	if (D_80052B34->typeIndex == 0)
+	if (D_80052B34->typeIndex == VEHICLE_ADAM)
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}

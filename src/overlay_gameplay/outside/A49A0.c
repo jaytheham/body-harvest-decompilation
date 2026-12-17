@@ -864,7 +864,7 @@ void func_80097B74_A6B24(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	gDPPipeSync(displayListCursor++);
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 
-	if (currentLevel != LEVEL_JAVA || vehicleInstances[arg0].typeIndex != 0x12) {
+	if (currentLevel != LEVEL_JAVA || vehicleInstances[arg0].typeIndex != VEHICLE_JAVA_ZERO_STATIC) {
 		func_80101EF4_110EA4(vehicleInstances[arg0].typeIndex, arg1, arg2, arg3, 0, 0x4000, (s32)arg4);
 	}
 }
@@ -1668,7 +1668,7 @@ void func_8009811C_A70CC(void)
       while (var_a1--)
       {
         mapObject.alien = &alienInstances[var_a1];
-        if ((((mapObject.alien->typeIndex >= 2) && (mapObject.alien->hitPoints > 0)) && (mapObject.alien->typeIndex != 0x1A)) && (mapObject.alien->typeIndex != 0x18))
+        if ((((mapObject.alien->typeIndex >= ALIEN_HCU) && (mapObject.alien->hitPoints > 0)) && (mapObject.alien->typeIndex != ALIEN_PROCESSOR)) && (mapObject.alien->typeIndex != ALIEN_SHIELD_GENERATOR))
         {
           func_80095D4C_A4CFC(mapObject.alien->positionX, mapObject.alien->positionZ, 0xE6, 0xF, 0xF);
         }
@@ -1682,7 +1682,7 @@ void func_8009811C_A70CC(void)
           temp_a1 = D_80158E80[var_a1];
           temp_a1 &= 0xFF;
           mapObject.vehicle = &vehicleInstances[temp_a1];
-          if ((D_80052B34 != mapObject.vehicle) && ((currentLevel != LEVEL_GREECE) || (mapObject.vehicle->typeIndex != 0x12)))
+          if ((D_80052B34 != mapObject.vehicle) && ((currentLevel != LEVEL_GREECE) || (mapObject.vehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC)))
           {
             func_80095D4C_A4CFC(mapObject.vehicle->positionX, mapObject.vehicle->positionZ, 0xF, 0xE6, 0xF);
           }
@@ -1708,19 +1708,19 @@ void func_8009811C_A70CC(void)
             {
               switch (alienInstances[index].typeIndex)
               {
-                case 25:
+                case ALIEN_DRONE_KING:
                   gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
                   func_800966EC_A569C(NULL, alienInstances[index].positionX, alienInstances[index].positionZ, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
-                case 26:
+                case ALIEN_PROCESSOR:
                   gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_50323B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
                   func_800966EC_A569C(NULL, alienInstances[index].positionX, alienInstances[index].positionZ, 4.0f, 1);
                   temp_a1 = D_8014D50A;
                   break;
 
-                case 24:
+                case ALIEN_SHIELD_GENERATOR:
                   gDPLoadTextureBlock_4b(displayListCursor++, (u32) D_50325B0, 3, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
                   func_800966EC_A569C(NULL, alienInstances[index].positionX, alienInstances[index].positionZ, 4.0f, 1);
                   temp_a1 = D_8014D50A;
@@ -1758,7 +1758,7 @@ void func_8009811C_A70CC(void)
           if (texBlockMap[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((mapDelta >> 8) + 0x80) >> 2)] & 0xF0)
           {
             var_a2 = SQ((temp_a1 >> 7) + activeCamera->targetY) + SQ((mapDelta >> 7) - activeCamera->targetX);
-            if (((D_80052B34 != (&vehicleInstances[index])) && (var_a2 < boundsX)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[index].typeIndex != 0x12)))
+            if (((D_80052B34 != (&vehicleInstances[index])) && (var_a2 < boundsX)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[index].typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC)))
             {
               boundsX = var_a2;
               var_t0 = index;
@@ -1863,7 +1863,7 @@ void func_8009811C_A70CC(void)
             blend = 0.0f;
           }
         }
-        if (D_80052B34->typeIndex == 0)
+        if (D_80052B34->typeIndex == VEHICLE_ADAM)
         {
           vec2D4.unk0 = D_80052B34->positionX >> 7;
           vec2D4.unk2 = (-D_80052B34->positionZ) >> 7;

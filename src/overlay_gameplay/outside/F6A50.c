@@ -39,7 +39,7 @@ void func_800E7AA0_F6A50(VehicleInstance *arg0) {
 	dx = arg0->positionX - D_80052B34->positionX;
 	dz = arg0->positionZ - D_80052B34->positionZ;
 	angle = Atan2s((f32)dx, (f32)dz);
-	if (D_80052B34->typeIndex == 0) {
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		D_80052B34->facing = angle;
 		return;
 	}
@@ -159,7 +159,7 @@ void func_800E8190_F7140(void) {
 	D_8013B910_14A8C0[5] = 0x3E8;
 	D_801493DC = 0;
 	D_8014940E = 0;
-	if (D_80052B34->typeIndex == 0) {
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		D_80052B34->facing = D_80052B34->direction;
 	}
 	D_80157574 = 0xF;
