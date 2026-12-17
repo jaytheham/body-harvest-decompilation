@@ -6,7 +6,7 @@ void InitVideoAndStartThreads(void *);
 void StartLoadingThread(void (*arg0)(void *));
 void StopLoadingThread(void);
 void CreateMessageQueues(void);
-void func_8000F478_10078(BhGfxTask *arg0);
+void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer);
 void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2);
 void InitTextAndViFeatures(void);
 void func_8000F6B0_102B0(void *);
@@ -29,10 +29,11 @@ extern s32 showFpsEnabled;
 extern s32 terrainDistanceMultiplier;
 #define TERRAIN_DISTANCE_MAX 2
 
-/* Keep the expanded terrain buffers between the two banks used for normal framebuffers. */
+/* Keep the expanded terrain buffers below the normal framebuffers in banks 6 and 7. */
 #define EXPANSION_GFX_END 0x805C2000
 #define EXPANSION_FRAMEBUFFER_A 0x804C0000
 #define EXPANSION_FRAMEBUFFER_B 0x80700000
+#define EXPANSION_FRAMEBUFFER_C 0x80680000
 
 /* Hi-res mode (480x270) with an Expansion Pak (pause menu option). */
 extern s32 hiresEnabled;

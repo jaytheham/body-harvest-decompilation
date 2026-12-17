@@ -71,6 +71,7 @@ typedef struct OSScTask_s {
 #define OS_SC_PARALLEL_TASK     0x0010	/* must be first gfx task on list */
 #define OS_SC_LAST_TASK	        0x0020	/* last task in queue for frame */
 #define OS_SC_SWAPBUFFER        0x0040	/* swapbuffers when gfx task done */
+#define OS_SC_FREE_FRAMEBUFFER  0x0080  /* may render while a swap is pending */
 
 #define OS_SC_RCP_MASK		0x0003	/* mask for needs bits */
 #define OS_SC_TYPE_MASK		0x0007	/* complete type mask */

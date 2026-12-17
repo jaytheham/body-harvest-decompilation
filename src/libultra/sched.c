@@ -212,6 +212,7 @@ static void __scMain(void *arg)
  */
 static int dp_busy = 0;
 static int dpCount = 0;
+static OSScTask *deferredSwapTask;
 
 void __scHandleRetrace(OSSched *sc)
 {
@@ -223,6 +224,11 @@ void __scHandleRetrace(OSSched *sc)
     OSScTask    *dp = 0;
     
     sc->frameCount++;
+    if (deferredSwapTask && osViGetCurrentFramebuffer() == osViGetNextFramebuffer()) {
+        OSScTask *task = deferredSwapTask;
+        deferredSwapTask = NULL;
+        __scTaskComplete(sc, task);
+    }
     
 #ifdef SC_LOGGING
     osLogEvent(l, 500, 4, sc->frameCount, sc->curRSPTask, sc->curRDPTask);
@@ -345,11 +351,19 @@ OSScTask *__scTaskReady(OSScTask *t)
     void *b;    
 
     if (t) {    
+        if (deferredSwapTask) {
+            return 0;
+        }
+        a = osViGetCurrentFramebuffer();
+        b = osViGetNextFramebuffer();
+        if (t->flags & OS_SC_FREE_FRAMEBUFFER) {
+            return t->framebuffer != a && t->framebuffer != b ? t : NULL;
+        }
         /*
          * If there is a pending swap bail out til later (next
          * retrace).
          */
-        if ((a=osViGetCurrentFramebuffer()) != (b=osViGetNextFramebuffer())) {
+        if (a != b) {
 #ifdef SC_LOGGING
             osLogEvent(l, 513, 2, a, b);
 #endif            
@@ -373,6 +387,13 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
     static int firsttime = 1;
 
     if ((t->state & OS_SC_RCP_MASK) == 0) { /* none of the needs bits set */
+        /* Keep the older pending presentation ahead of a completed third buffer. */
+        if ((t->flags & (OS_SC_FREE_FRAMEBUFFER | OS_SC_SWAPBUFFER | OS_SC_LAST_TASK)) ==
+            (OS_SC_FREE_FRAMEBUFFER | OS_SC_SWAPBUFFER | OS_SC_LAST_TASK) &&
+            osViGetCurrentFramebuffer() != osViGetNextFramebuffer()) {
+            deferredSwapTask = t;
+            return 0;
+        }
 
         assert (t->msgQ);
 

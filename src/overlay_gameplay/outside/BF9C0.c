@@ -60,7 +60,7 @@ typedef struct {
 	TerrainDrawTile drawTiles[TERRAIN_MAX_WIDTH * TERRAIN_MAX_WIDTH + 1];
 } TerrainExpansion;
 
-typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) <= EXPANSION_FRAMEBUFFER_B) ? 1 : -1];
+typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) <= EXPANSION_FRAMEBUFFER_C) ? 1 : -1];
 
 #define TERRAIN_EXPANSION ((TerrainExpansion *)EXPANSION_GFX_END)
 #define TERRAIN_TILE(z, x) (*(sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE ? \

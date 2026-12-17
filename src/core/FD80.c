@@ -16,6 +16,30 @@
 
 extern void osScNotifyTaskReady(OSSched *sc);
 
+static s32 CanUseThirdFramebuffer(void) {
+	return IsHiresAvailable() && !IsHiresSettingActive() && !hiresEnabled &&
+	       D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL;
+}
+
+static void *FindFreeFramebuffer(s32 taskIndex) {
+	static void *const buffers[] = {
+		(void *)EXPANSION_FRAMEBUFFER_A, (void *)EXPANSION_FRAMEBUFFER_B,
+		(void *)EXPANSION_FRAMEBUFFER_C,
+	};
+	void *current = osViGetCurrentFramebuffer();
+	void *next = osViGetNextFramebuffer();
+	/* The other slot may still be rendering and retains the previous frame for copies. */
+	void *other = D_8006A940[taskIndex ^ 1].unk88;
+	s32 i;
+
+	for (i = 0; i < ARRAY_COUNT(buffers); i++) {
+		if (buffers[i] != current && buffers[i] != next && buffers[i] != other) {
+			return buffers[i];
+		}
+	}
+	return NULL;
+}
+
 /* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
  * defined in the same file); commons_2.c holds the variable. Made common symbols before linking
  * (common_symbols.txt), as the original link had them. */
@@ -389,7 +413,7 @@ void func_8000F368_FF68(void) {
 	currentViewport->vp.vtrans[1] = (s16)(screenHeight * 2);
 }
 
-void func_8000F478_10078(BhGfxTask *arg0) {
+void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	BhGfxTask *task;
 #ifdef BH_F3DEX3
 	BhGfxTask *lineTask;
@@ -430,6 +454,9 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->msgQ = &gfxSchedulerMesgQueue;
 	task->msg = &task->unk68;
 	task->framebuffer = HiresDisplayImage(task->unk88);
+	if (hasFreeFramebuffer && task->framebuffer == task->unk88) {
+		task->flags |= OS_SC_FREE_FRAMEBUFFER;
+	}
 #ifdef BH_F3DEX3
 	lineTask = PrepareLegacyLineTask(task);
 	osWritebackDCacheAll();
@@ -605,6 +632,16 @@ void func_8000F6B0_102B0(void *arg0) {
 				retraceInterval = 2;
 			}
 			if (pendingTasks < 2 && retraceCount >= retraceInterval) {
+				s32 useThirdFramebuffer = CanUseThirdFramebuffer();
+
+				if (useThirdFramebuffer) {
+					void *buffer = FindFreeFramebuffer(taskIndex);
+					if (buffer == NULL) {
+						break;
+					}
+					D_8006A940[taskIndex].unk88 = buffer;
+					D_8005BB48[taskIndex] = (s32)buffer;
+				}
 				retraceCount = 0;
 				func_8000F368_FF68();
 				func_80003064_3C64();
@@ -634,7 +671,7 @@ void func_8000F6B0_102B0(void *arg0) {
 				osRecvMesg(&displayListDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 				cpuFramePrepTime = osGetCount() - frameStartCount;
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
-				func_8000F478_10078(&D_8006A940[taskIndex]);
+				func_8000F478_10078(&D_8006A940[taskIndex], useThirdFramebuffer);
 				taskStartCounts[taskIndex] = osGetCount();
 				D_80031B84_32784 = 1U - D_80031B84_32784;
 				taskIndex ^= 1;
@@ -1072,5 +1109,6 @@ void ClearHiresFramebuffers(void) {
 		bzero(HIRES_UNCACHED(HIRES_COLOR(0)), 2 * sizeof(HiresScreen));
 		bzero((void *)OS_PHYSICAL_TO_K1(K0_TO_PHYS(EXPANSION_FRAMEBUFFER_A)), 320 * 240 * sizeof(s16));
 		bzero((void *)OS_PHYSICAL_TO_K1(K0_TO_PHYS(EXPANSION_FRAMEBUFFER_B)), 320 * 240 * sizeof(s16));
+		bzero((void *)OS_PHYSICAL_TO_K1(K0_TO_PHYS(EXPANSION_FRAMEBUFFER_C)), 320 * 240 * sizeof(s16));
 	}
 }
