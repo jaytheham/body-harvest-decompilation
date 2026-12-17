@@ -407,7 +407,13 @@ def build(args):
     if order_file.exists():
         linker_script = f'{paths["build"]}/bh.{args.version}.ordered.ld'
         run([sys.executable, "tools/link_order.py", paths["ld"], order_file, linker_script], quiet=args.quiet)
-    ldflags = ["-T", linker_script, "-T", paths["undefined"], "-T", undefined_auto,
+    # Keep follows_classes VRAM classes at their retail alignment (tools/class_alignment.py).
+    from class_alignment import keep_class_alignment
+    aligned_script = f'{paths["build"]}/bh.{args.version}.aligned.ld'
+    (ROOT / aligned_script).write_text(keep_class_alignment((ROOT / linker_script).read_text(encoding="utf-8"),
+                                                            (ROOT / f"bh.{args.version}.yaml").read_text(encoding="utf-8")),
+                                       encoding="utf-8")
+    ldflags = ["-T", aligned_script, "-T", paths["undefined"], "-T", undefined_auto,
                "-Map", f'{paths["build"]}/bh.{args.version}.map', "--no-check-sections"]
     if args.version == "us":
         # Only bh.ld selects sections from libultra_rom.a; bh.eu.ld links libultra from extracted asm.

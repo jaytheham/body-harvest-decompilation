@@ -131,6 +131,52 @@ def interior_display_lists(bank, segment, list_count):
     return ranges
 
 
+def gfx_chunks(segments):
+    """Display-list ranges of each model bank that names them, as offsets from the bank start."""
+    banks = {}
+    for segment, following_segment in zip(segments, segments[1:]):
+        if not isinstance(segment, dict) or "subsegments" not in segment:
+            continue
+        chunks = segment["subsegments"]
+        if not any(isinstance(chunk, list) and chunk[1:2] == ["bh_gfx"] for chunk in chunks):
+            continue
+        # The next bank bounds the final child of this bank.
+        bank_end = following_segment["start"] if isinstance(following_segment, dict) else following_segment[0]
+        chunks = [*chunks, [bank_end]]
+        banks[segment["name"]] = [(chunk[0] - segment["start"], following[0] - segment["start"])
+                                  for chunk, following in zip(chunks, chunks[1:])
+                                  if isinstance(chunk, list) and chunk[1:2] == ["bh_gfx"]]
+    return banks
+
+
+def us_gfx_chunks(config, linked_starts, data, known):
+    """Borrow the US display-list layout for banks this version's config extracts as one blob.
+
+    The EU config extracts every model bank as a single bin. The banks hold the same display lists
+    at the same offsets as US (all are byte-identical except the end of intro_models, past its last
+    list), so the US layout applies once each borrowed range is checked against the US baserom.
+    """
+    us_config = config.with_name("bh.us.yaml")
+    us_baserom = config.with_name("baserom.us.z64")
+    if us_config == config:
+        return {}
+    if not us_baserom.exists():
+        raise FileNotFoundError(f"{us_baserom} is needed to find the display lists of this version's model banks")
+    us_segments = yaml.safe_load(us_config.read_text(encoding="utf-8"))["segments"]
+    us_starts = {segment["name"]: segment["start"] for segment in us_segments if isinstance(segment, dict) and "start" in segment}
+    us_rom = us_baserom.read_bytes()
+    borrowed = {}
+    for name, ranges in gfx_chunks(us_segments).items():
+        if name in known or name not in linked_starts:
+            continue
+        start, us_start = linked_starts[name], us_starts[name]
+        for first, last in ranges:
+            if data[start + first:start + last] != us_rom[us_start + first:us_start + last]:
+                raise ValueError(f"{name}: bytes at bank offset {first:#x} differ from US; its display lists are unknown")
+        borrowed[name] = ranges
+    return borrowed
+
+
 def convert_rom_model_lists(rom, link_map, config):
     segments = yaml.safe_load(config.read_text(encoding="utf-8"))["segments"]
     linked_starts = {
@@ -138,7 +184,7 @@ def convert_rom_model_lists(rom, link_map, config):
         re.findall(r"(?m)^\s+(0x[0-9a-f]+)\s+_(\w+)SegmentRomStart = __romPos", link_map)
     }
     data = bytearray(rom.read_bytes())
-    for segment, following_segment in zip(segments, segments[1:]):
+    for segment in segments:
         if isinstance(segment, list) and len(segment) > 2 and segment[2] in INTERIOR_MODELS:
             name = segment[2]
             start = linked_starts[name]
@@ -146,19 +192,10 @@ def convert_rom_model_lists(rom, link_map, config):
             segment_number, list_count = INTERIOR_MODELS[name]
             for first, last in interior_display_lists(data[start:end], segment_number, list_count):
                 patch_range(data, start + first * GFX.size, start + last * GFX.size)
-            continue
-        if not isinstance(segment, dict) or "subsegments" not in segment:
-            continue
-        name = segment.get("name")
-        chunks = segment["subsegments"]
-        if not any(isinstance(chunk, list) and chunk[1:2] == ["bh_gfx"] for chunk in chunks):
-            continue
-        # The next bank bounds the final child of this bank.
-        bank_end = following_segment["start"] if isinstance(following_segment, dict) else following_segment[0]
-        chunks = [*chunks, [bank_end]]
-        for chunk, following in zip(chunks, chunks[1:]):
-            if not isinstance(chunk, list) or chunk[1:2] != ["bh_gfx"]:
-                continue
-            displacement = linked_starts[name] - segment["start"]
-            patch_range(data, chunk[0] + displacement, following[0] + displacement)
+    banks = gfx_chunks(segments)
+    banks.update(us_gfx_chunks(config, linked_starts, data, banks))
+    for name, ranges in banks.items():
+        start = linked_starts[name]
+        for first, last in ranges:
+            patch_range(data, start + first, start + last)
     rom.write_bytes(data)
