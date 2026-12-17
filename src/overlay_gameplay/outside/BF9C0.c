@@ -2065,11 +2065,28 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 				loadedPalette = palette;
 			}
 			texture = palette * TERRAIN_TEXTURES_PER_PALETTE + bucket;
+#ifdef BH_F3DEX3
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[texture * 2048]),
 			                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
 			                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-
 			tileState = -1;
+#else
+			/* Load both halves, then set the render tile directly to the first tile's state.
+			 * The load's pipe sync already makes the descriptor safe to change. */
+			gDPSetTextureImage(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1,
+			                   K0_TO_PHYS(&terrainTextures[texture * 2048]));
+			gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, G_TX_LOADTILE,
+			           0, G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD, G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD);
+			gDPLoadSync(displayListCursor++);
+			gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 1023, CALC_DXT(32, G_IM_SIZ_8b_BYTES));
+			gDPPipeSync(displayListCursor++);
+			tileState = tiles[index].flags & TERRAIN_TILE_STATE_MASK;
+			gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((tileState >> 6) & 1) * 128,
+			           G_TX_RENDERTILE, 0, (tileState >> 13) & 1, 5, G_TX_NOLOD,
+			           (tileState >> 14) & 1, 5, G_TX_NOLOD);
+			gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0,
+			               31 << G_TEXTURE_IMAGE_FRAC, 63 << G_TEXTURE_IMAGE_FRAC);
+#endif
 			while (index) {
 				vertex = tiles[index].vertex;
 				next = tiles[index].next;
