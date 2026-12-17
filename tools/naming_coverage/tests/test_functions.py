@@ -179,13 +179,13 @@ class FunctionEuFixtureTest(unittest.TestCase):
     def test_eu_reads_the_pal_source_set(self) -> None:
         self.assertIn("GreeceShared", self.eu_items)
         self.assertNotIn("GreeceUsOnly", self.eu_items)
-        self.assertNotIn("osAiFoo", self.eu_items)
+        self.assertIn("osAiFoo", self.eu_items)  # PAL compiles all of src/libultra
         self.assertIn("GreeceUsOnly", self.us_items)
         self.assertIn("osAiFoo", self.us_items)
 
     def test_eu_totals(self) -> None:
-        self.assertEqual(self.eu["total"], 6)
-        self.assertEqual(self.eu["named"], 5)
+        self.assertEqual(self.eu["total"], 7)
+        self.assertEqual(self.eu["named"], 6)
         self.assertEqual(self.eu["unnamed"], 1)
 
     def test_pal_only_body_is_eu_not_us(self) -> None:

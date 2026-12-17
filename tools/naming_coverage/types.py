@@ -13,7 +13,7 @@ branches are blanked, so line numbers stay true. A condition the evaluator canno
 `#if X == 2`) keeps its first branch. Such conditions are not counted or reported.
 
 Sources, EU: every .h file under include/ and src/ and every .c file under include/, except files whose name
-contains ".us."; of src/'s .c files, only the PAL source set (src/core and shared_overlay_files.txt, from
+contains ".us."; of src/'s .c files, only the PAL source set (src/core, src/libultra and shared_overlay_files.txt, from
 tools/progress.py via versions.py). Preprocessing defines VERSION_EU and _LANGUAGE_C instead. This module keeps its
 own #if evaluator (with the macro set as a parameter) rather than progress.py's, because progress.py reads only
 VERSION_US/VERSION_EU/NON_MATCHING conditions and this one also evaluates _LANGUAGE_C and compound expressions;
