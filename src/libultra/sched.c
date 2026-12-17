@@ -22,8 +22,6 @@
 #include <ultralog.h>
 #include <assert.h>
 #include <sched.h>
-
-void SwapFramebuffer(void *framebuffer);
 // TODO: this comes from a header
 #ident "$Revision: 1.17 $"
 
@@ -373,8 +371,7 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
     		    osViBlack(FALSE);
 		    firsttime = 0;
 		}
-                /* Body Harvest: picks the 640x480 image and VI mode when the frame was rendered at that size (core/FD80.c). */
-                SwapFramebuffer(t->framebuffer);
+                osViSwapBuffer(t->framebuffer);
 #ifdef SC_LOGGING
             osLogEvent(l, 525, 1, t->framebuffer);
 #endif

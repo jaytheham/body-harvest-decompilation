@@ -427,7 +427,7 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	task->flags = 0x63;
 	task->msgQ = &gfxSchedulerMesgQueue;
 	task->msg = &task->unk68;
-	task->framebuffer = task->unk88;
+	task->framebuffer = HiresDisplayImage(task->unk88);
 #ifdef BH_F3DEX3
 	lineTask = PrepareLegacyLineTask(task);
 	osWritebackDCacheAll();
@@ -635,6 +635,7 @@ void func_8000F6B0_102B0(void *arg0) {
 		case OS_SC_DONE_MSG:
 			hangCount = 0;
 			gfxTaskLatency = osGetCount() - taskStartCounts[completedTaskIndex];
+			SyncViToDisplayedImage(D_8006A940[completedTaskIndex].framebuffer);
 			pendingTasks--;
 			completedTaskIndex ^= 1;
 			if (D_8006809C == 1 && D_8006807C == 0) {
@@ -702,7 +703,7 @@ void func_8000FF88_10B88(void) {
 }
 
 // Widescreen (anamorphic 16:9) projection for outside gameplay, toggled from the pause menu and saved with the
-// other display options (displaySettings in 1050.c). Starts off.
+// other display options (displaySettings in 1050.c). Starts off. Hi-res mode forces it on (ApplyDisplaySettings).
 // Lives in core so the setting survives gameplay overlay reloads.
 s32 widescreenEnabled = 0;
 
@@ -733,65 +734,77 @@ void ApplyDisplaySettings(void) {
 	}
 	__osViNext->state |= VI_STATE_CTRL_UPDATED;
 	__osRestoreInt(saveMask);
-	widescreenEnabled = (displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0;
+	// Hi-res mode (480x270) is always 16:9, so it forces widescreen on; the saved widescreen choice applies again
+	// when hi-res is off. Set before ApplyHiresSetting, which can rebuild the gameplay resolution.
+	widescreenEnabled = ((displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0) || IsHiresSettingActive();
 	terrainDistanceMultiplier =
 		((displaySettings & DISPLAY_SETTING_TERRAIN_2X) && osMemSize >= 0x800000) ? TERRAIN_DISTANCE_MAX : 1;
 	ApplyHiresSetting();
 }
 
 /*
- * 640x480 output (Expansion Pak only), toggled from the pause menu and saved with the other display options.
+ * Hi-res mode: 480x270 output (Expansion Pak only), toggled from the pause menu and saved with the other display
+ * options (DISPLAY_SETTING_HIRES).
  *
  * The game keeps building its display lists for a 320x240 logical screen in the retail framebuffers. When a
- * frame is submitted in 640x480 mode its lists are rewritten to draw into larger color and depth images in the
- * Expansion Pak: the viewports, scissors and screen rectangles are doubled, and the retail framebuffer and
- * Z-buffer addresses are mapped onto the new images. The UI sprites keep their source detail; geometry gains
- * resolution. The VI switches between the retail low-resolution mode and the interlaced high-resolution one when
- * a buffer rendered in the other mode is swapped in, so the toggle takes effect on the next frame.
+ * frame is submitted in hi-res mode its lists are rewritten to draw into larger color and depth images in the
+ * Expansion Pak: the viewports, scissors and screen rectangles are scaled by 3/2 across and 9/8 down, and the
+ * retail framebuffer and Z-buffer addresses are mapped onto the new images. The UI sprites keep their source
+ * detail; geometry gains resolution. The VI shows the larger image over the same screen area as the retail
+ * low-resolution mode (a copy of that mode, 480 pixels wide, its line step stretched by 270/240), so the picture
+ * keeps its shape and is not interlaced. The VI switches mode when a buffer rendered in the other mode is swapped
+ * in, so the toggle takes effect on the next frame.
  *
- * Only US: EU's scheduler is still assembly, so its buffer swap (SwapFramebuffer) is not hooked.
+ * The stock libultra scheduler swaps to each frame's task->framebuffer, so a hi-res frame's task names its large
+ * image (HiresDisplayImage), and the scheduler client switches the VI mode when the frame's done message arrives
+ * (SyncViToDisplayedImage). No libultra change is needed, so US (C scheduler) and EU (assembly) work the same.
  */
-#define HIRES_WIDTH 640
-#define HIRES_HEIGHT 480
+#define HIRES_WIDTH 480
+#define HIRES_HEIGHT 270
+#define HIRES_X(value) ((value) * HIRES_WIDTH / 320) /* retail screen x (any unit) to hi-res */
+#define HIRES_Y(value) ((value) * HIRES_HEIGHT / 240)
 typedef u16 HiresScreen[HIRES_HEIGHT][HIRES_WIDTH];
-/* Two color images, then the depth image: 1800 KiB from the start of the Expansion Pak (0x80400000). */
+/* Two color images, then the depth image, from the start of the Expansion Pak (0x80400000). Each image is a
+ * multiple of 64 bytes, so all three stay 64-byte aligned for the RDP. */
 #define HIRES_COLOR(index) ((HiresScreen *)(0x80400000 + (index) * sizeof(HiresScreen)))
 #define HIRES_DEPTH HIRES_COLOR(2)
+#define HIRES_DEPTH_PHYSICAL (0x00400000 + 2 * sizeof(HiresScreen))
 #define HIRES_UNCACHED(screen) ((HiresScreen *)OS_PHYSICAL_TO_K1(OS_K0_TO_PHYSICAL(screen)))
-#define HIRES_VI_MODE_OFFSET (OS_VI_NTSC_HAF1 - OS_VI_NTSC_LAN1)
 
 s32 hiresEnabled = 0; // Read when each frame is submitted.
 s32 gameplayResolutionActive = 0; // setGameplayResolution (53F0.c) is in effect, rather than setFullResolution.
 static u8 framebufferHires[2]; // Mode each retail framebuffer's last submitted frame was rendered in.
 static s32 viHires = 0; // Mode the VI is set to.
+static OSViMode hiresViMode; // The VI mode for hi-res images, built from the retail one (SetViHires).
 
-/* Doubled copies of the static viewports (D_800314D0_320D0) and of the Z-buffer setup list (D_800311D0). */
+/* Hi-res copies of the static viewports (D_800314D0_320D0) and of the Z-buffer setup list (D_800311D0). */
 static Vp hiresScreenViewports[2] = {
-	{ { { 1280, VIEWPORT_Y_SCALE(960), VIEWPORT_Z, 0 }, { 1280, 960, VIEWPORT_Z, 0 } } },
-	{ { { 1280, VIEWPORT_Y_SCALE(640), VIEWPORT_Z, 0 }, { 1280, 960, VIEWPORT_Z, 0 } } },
+	{ { { HIRES_X(640), VIEWPORT_Y_SCALE(HIRES_Y(480)), VIEWPORT_Z, 0 }, { HIRES_X(640), HIRES_Y(480), VIEWPORT_Z, 0 } } },
+	{ { { HIRES_X(640), VIEWPORT_Y_SCALE(HIRES_Y(320)), VIEWPORT_Z, 0 }, { HIRES_X(640), HIRES_Y(480), VIEWPORT_Z, 0 } } },
 };
 static Gfx hiresDepthSetup[] = {
 	gsDPPipeSync(),
 	gsSPSetGeometryMode(G_ZBUFFER),
 	gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
-	gsDPSetDepthImage(0x0052C000), /* K0_TO_PHYS(HIRES_DEPTH) */
+	gsDPSetDepthImage(HIRES_DEPTH_PHYSICAL),
 	gsDPPipeSync(),
 	gsSPEndDisplayList(),
 };
 
 s32 IsHiresAvailable(void) {
-#if defined(VERSION_US)
 	return osMemSize >= 0x800000;
-#else
-	return 0;
-#endif
+}
+
+// Hi-res mode is selected and can be used.
+s32 IsHiresSettingActive(void) {
+	return (displaySettings & DISPLAY_SETTING_HIRES) && IsHiresAvailable();
 }
 
 static s32 FramebufferIndex(void *framebuffer) {
 	return framebuffer == (void *)FrameBufferB;
 }
 
-// Whether a retail framebuffer's current contents were rendered at 640x480.
+// Whether a retail framebuffer's current contents were rendered in hi-res mode.
 s32 IsHiresFramebuffer(void *framebuffer) {
 	if ((framebuffer != (void *)D_80267080) && (framebuffer != (void *)FrameBufferB)) {
 		return 0;
@@ -801,18 +814,18 @@ s32 IsHiresFramebuffer(void *framebuffer) {
 
 // Called from ApplyDisplaySettings (game thread).
 static void ApplyHiresSetting(void) {
-	s32 hires = (displaySettings & DISPLAY_SETTING_HIRES) && IsHiresAvailable();
+	s32 hires = IsHiresSettingActive();
 
 	if (hires != hiresEnabled) {
 		hiresEnabled = hires;
-		// Outdoor gameplay renders 304x230 and scales it up in the VI; 640x480 uses the whole screen.
+		// Outdoor gameplay renders 304x230 and scales it up in the VI; hi-res mode uses the whole screen.
 		if (gameplayResolutionActive) {
 			setGameplayResolution();
 		}
 	}
 }
 
-// Scheduler thread. Switch the VI between the retail and high-resolution modes, keeping the game's
+// Graphics thread (SyncViToDisplayedImage). Switch the VI between the retail and hi-res modes, keeping the game's
 // special features, scale and blanking.
 static void SetViHires(s32 hires) {
 	u32 keepControl = VI_CTRL_GAMMA_DITHER_ON | VI_CTRL_GAMMA_ON | VI_CTRL_DIVOT_ON | VI_CTRL_DITHER_FILTER_ON |
@@ -822,6 +835,7 @@ static void SetViHires(s32 hires) {
 	u32 control = __osViNext->control;
 	u32 state = __osViNext->state;
 	s32 mode;
+	s32 field;
 
 	if (osTvType == OS_TV_PAL) {
 		mode = OS_VI_PAL_LAN1;
@@ -831,9 +845,20 @@ static void SetViHires(s32 hires) {
 		mode = OS_VI_NTSC_LAN1;
 	}
 	if (hires) {
-		mode += HIRES_VI_MODE_OFFSET;
+		// The retail low-resolution mode as it stands (PAL's is adjusted by AdjustPalViMode), widened to the hi-res
+		// image: the same screen area, with the pixel and line steps scaled to the larger image.
+		hiresViMode = osViModeTable[mode];
+		hiresViMode.comRegs.width = HIRES_WIDTH;
+		hiresViMode.comRegs.xScale = (hiresViMode.comRegs.xScale & ~0xFFF) | HIRES_X(hiresViMode.comRegs.xScale & 0xFFF);
+		for (field = 0; field < 2; field++) {
+			hiresViMode.fldRegs[field].origin = HIRES_WIDTH * sizeof(u16);
+			hiresViMode.fldRegs[field].yScale = (hiresViMode.fldRegs[field].yScale & ~0xFFF) |
+												HIRES_Y(hiresViMode.fldRegs[field].yScale & 0xFFF);
+		}
+		osViSetMode(&hiresViMode);
+	} else {
+		osViSetMode(&osViModeTable[mode]);
 	}
-	osViSetMode(&osViModeTable[mode]);
 	// The scale registers are relative to the mode's own scale, so recompute them.
 	osViSetXScale(videoInterfaceXScale);
 	osViSetYScale(videoInterfaceYScale);
@@ -843,21 +868,33 @@ static void SetViHires(s32 hires) {
 	__osRestoreInt(saveMask);
 }
 
-// Replaces osViSwapBuffer in the scheduler (libultra/sched.c).
-void SwapFramebuffer(void *framebuffer) {
-	s32 index = FramebufferIndex(framebuffer);
-	s32 hires = IsHiresFramebuffer(framebuffer);
+// Graphics thread, when a frame is submitted: the image the scheduler swaps to for this retail framebuffer, its
+// hi-res image when the frame was rendered in hi-res mode.
+void *HiresDisplayImage(void *framebuffer) {
+	return IsHiresFramebuffer(framebuffer) ? (void *)HIRES_COLOR(FramebufferIndex(framebuffer)) : framebuffer;
+}
+
+// Graphics thread, on a frame's done message: the scheduler thread (higher priority) has just swapped to the
+// frame's image, so set the VI mode to match before the next retrace shows it.
+void SyncViToDisplayedImage(void *image) {
+	s32 hires = (image == (void *)HIRES_COLOR(0)) || (image == (void *)HIRES_COLOR(1));
 
 	if (hires != viHires) {
 		SetViHires(hires);
 	}
-	osViSwapBuffer(hires ? (void *)HIRES_COLOR(index) : framebuffer);
 }
 
-// Rectangle coordinates are two 12-bit fields in quarter pixels. Double each separately so a carry out of Y
-// cannot reach X.
+// Rectangle coordinates are two 12-bit fields in quarter pixels, x then y. Scale each separately.
 static u32 ScaleRectWord(u32 word) {
-	return (word & 0xFF000000) | ((word & 0x007FF7FF) << 1);
+	return (word & 0xFF000000) | ((HIRES_X((word >> 12) & 0xFFF) & 0xFFF) << 12) | (HIRES_Y(word & 0xFFF) & 0xFFF);
+}
+
+// Fill mode includes the far corner's pixel: keep the far edge after the last covered pixel.
+static u32 ScaleFillCornerWord(u32 word) {
+	u32 x = ((word >> 12) & 0xFFF) >> 2;
+	u32 y = (word & 0xFFF) >> 2;
+
+	return (word & 0xFF000000) | (((HIRES_X(x + 1) - 1) & 0x3FF) << 14) | (((HIRES_Y(y + 1) - 1) & 0x3FF) << 2);
 }
 
 static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
@@ -924,8 +961,7 @@ static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
 			break;
 		case G_FILLRECT:
 			if (toScreen) {
-				// Fill mode includes the last pixel, so extend the far corner by the extra pixel.
-				gfx->words.w0 = ScaleRectWord(gfx->words.w0) + (4 << 12) + 4;
+				gfx->words.w0 = ScaleFillCornerWord(gfx->words.w0);
 				gfx->words.w1 = ScaleRectWord(gfx->words.w1);
 			}
 			break;
@@ -934,9 +970,10 @@ static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
 			if (toScreen && ((end - gfx) >= 3)) {
 				gfx->words.w0 = ScaleRectWord(gfx->words.w0);
 				gfx->words.w1 = ScaleRectWord(gfx->words.w1);
-				// Halve the texture steps so the texture keeps its size on screen.
+				// Scale the texture steps down so the texture keeps its size on screen.
 				steps = gfx[2].words.w1;
-				gfx[2].words.w1 = ((u32)((s16)(steps >> 16) >> 1) << 16) | (u16)((s16)steps >> 1);
+				gfx[2].words.w1 = ((u32)(u16)((s16)(steps >> 16) * 320 / HIRES_WIDTH) << 16) |
+								  (u16)((s16)steps * 240 / HIRES_HEIGHT);
 				gfx += 2;
 			}
 			break;
@@ -944,23 +981,23 @@ static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
 	}
 }
 
-// Graphics thread, before a frame's task is submitted: record the mode it renders in and, at 640x480, rewrite
+// Graphics thread, before a frame's task is submitted: record the mode it renders in and, in hi-res mode, rewrite
 // its lists for the larger images.
 void PrepareFrameForSubmit(void *framebuffer) {
 	s32 hires = hiresEnabled;
 
 	framebufferHires[FramebufferIndex(framebuffer)] = hires;
 	if (hires) {
-		currentViewport->vp.vscale[0] *= 2;
-		currentViewport->vp.vscale[1] *= 2;
-		currentViewport->vp.vtrans[0] *= 2;
-		currentViewport->vp.vtrans[1] *= 2;
+		currentViewport->vp.vscale[0] = HIRES_X(currentViewport->vp.vscale[0]);
+		currentViewport->vp.vscale[1] = HIRES_Y(currentViewport->vp.vscale[1]);
+		currentViewport->vp.vtrans[0] = HIRES_X(currentViewport->vp.vtrans[0]);
+		currentViewport->vp.vtrans[1] = HIRES_Y(currentViewport->vp.vtrans[1]);
 		ScaleDisplayListToHires(((BhGfxBuffer *)D_8005BB20)->displayList, displayListCursor);
 		ScaleDisplayListToHires((Gfx *)(D_8005BB20 + 0xE380), D_8005BB30);
 	}
 }
 
-// CPU copies of a framebuffer (CopyFramebuffer). A copy to the other framebuffer copies the whole 640x480 image;
+// CPU copies of a framebuffer (CopyFramebuffer). A copy to the other framebuffer copies the whole hi-res image;
 // a copy anywhere else (the Z-buffer, for transitions) is sampled down to 320x240. Returns 0 when the source is
 // a retail 320x240 frame.
 s32 CopyHiresFramebuffer(void *from, void *to) {
@@ -980,7 +1017,7 @@ s32 CopyHiresFramebuffer(void *from, void *to) {
 		dst = to;
 		for (y = 0; y < 240; y++) {
 			for (x = 0; x < 320; x++) {
-				dst[y][x] = (*src)[y * 2][x * 2];
+				dst[y][x] = (*src)[HIRES_Y(y)][HIRES_X(x)];
 			}
 		}
 	}
@@ -988,7 +1025,7 @@ s32 CopyHiresFramebuffer(void *from, void *to) {
 	return 1;
 }
 
-// Cut a 640x480 framebuffer into rows of ten 32x32 tiles, sampled down to the retail layout (title logo and
+// Cut a hi-res framebuffer into rows of ten 32x32 tiles, sampled down to the retail layout (title logo and
 // menu backgrounds). Returns 0 when the source is a retail 320x240 frame.
 s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows) {
 	HiresScreen *src;
@@ -1005,9 +1042,9 @@ s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows) {
 	for (tileY = 0; tileY < rows; tileY++) {
 		for (tileX = 0; tileX < 10; tileX++) {
 			for (y = 0; y < 32; y++) {
-				srcY = (tileY * 32 + y) * 2;
+				srcY = HIRES_Y(tileY * 32 + y);
 				for (x = 0; x < 32; x++) {
-					tiles[tileY * 10 + tileX][y][x] = (srcY < HIRES_HEIGHT) ? (*src)[srcY][(tileX * 32 + x) * 2] : 0;
+					tiles[tileY * 10 + tileX][y][x] = (srcY < HIRES_HEIGHT) ? (*src)[srcY][HIRES_X(tileX * 32 + x)] : 0;
 				}
 			}
 		}
@@ -1015,7 +1052,7 @@ s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows) {
 	return 1;
 }
 
-// Boot: the Expansion Pak isn't cleared by BootGame, so blank the 640x480 color images before first use.
+// Boot: the Expansion Pak isn't cleared by BootGame, so blank the hi-res color images before first use.
 void ClearHiresFramebuffers(void) {
 	if (IsHiresAvailable()) {
 		bzero(HIRES_UNCACHED(HIRES_COLOR(0)), 2 * sizeof(HiresScreen));

@@ -1256,7 +1256,7 @@ void UpdateAndDrawPauseMenu(void) {
 							  terrainDistanceLabels[terrainDistanceMultiplier - 1] :
 							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Analog Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? "Show FPS" :
-									  (selected == PAUSE_ITEM_HIRES) ? "640x480" :
+									  (selected == PAUSE_ITEM_HIRES) ? "Hi-res mode" :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
 									  (selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
 			alpha = pauseMenuAlpha;
@@ -1303,7 +1303,7 @@ void UpdateAndDrawPauseMenu(void) {
 			iconAlpha = pauseMenuAlpha;
 			if (((item == PAUSE_ITEM_ANTIALIAS) && (displaySettings & DISPLAY_SETTING_ANTIALIAS_OFF)) ||
 				((item == PAUSE_ITEM_DITHER) && (displaySettings & DISPLAY_SETTING_DITHER_OFF)) ||
-				((item == PAUSE_ITEM_WIDESCREEN) && !(displaySettings & DISPLAY_SETTING_WIDESCREEN)) ||
+				((item == PAUSE_ITEM_WIDESCREEN) && !widescreenEnabled) || /* lit while hi-res forces it on */
 				((item == PAUSE_ITEM_HIRES) && !(displaySettings & DISPLAY_SETTING_HIRES)) ||
 				((item == PAUSE_ITEM_TERRAIN_DISTANCE) && terrainDistanceMultiplier == 1) ||
 				((item == PAUSE_ITEM_FPS) && !showFpsEnabled)) {
@@ -1364,7 +1364,10 @@ void UpdateAndDrawPauseMenu(void) {
 		} else if (selectedIndex.word == PAUSE_SLOT_HIRES) {
 			ToggleDisplaySetting(DISPLAY_SETTING_HIRES);
 		} else if (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) {
-			ToggleDisplaySetting(DISPLAY_SETTING_WIDESCREEN);
+			// Hi-res mode forces widescreen on; the saved choice is kept for when hi-res is off.
+			if (!IsHiresSettingActive()) {
+				ToggleDisplaySetting(DISPLAY_SETTING_WIDESCREEN);
+			}
 		} else if (selectedIndex.word == PAUSE_SLOT_DITHER) {
 			ToggleDisplaySetting(DISPLAY_SETTING_DITHER_OFF);
 		} else {

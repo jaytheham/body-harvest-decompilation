@@ -29,15 +29,18 @@ extern s32 showFpsEnabled;
 extern s32 terrainDistanceMultiplier;
 #define TERRAIN_DISTANCE_MAX 2
 
-/* First Expansion Pak address after the two 640x480 color buffers and the depth buffer. */
+/* First Expansion Pak address after the space reserved for hi-res mode's two color images and depth image (room
+ * for up to 640x480 each; the 480x270 images use the start of it). Later Expansion Pak buffers start here. */
 #define EXPANSION_GFX_END 0x805C2000
 
-/* 640x480 output with an Expansion Pak (pause menu option). */
+/* Hi-res mode (480x270) with an Expansion Pak (pause menu option). */
 extern s32 hiresEnabled;
 extern s32 gameplayResolutionActive;
 s32 IsHiresAvailable(void);
+s32 IsHiresSettingActive(void);
 s32 IsHiresFramebuffer(void *framebuffer);
-void SwapFramebuffer(void *framebuffer);
+void *HiresDisplayImage(void *framebuffer);
+void SyncViToDisplayedImage(void *image);
 void PrepareFrameForSubmit(void *framebuffer);
 #ifdef BH_F3DEX3
 void BeginLegacyLinePass(void);
