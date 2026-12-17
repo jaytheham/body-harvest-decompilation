@@ -205,7 +205,7 @@ void func_8000E4C4_F0C4(s32 arg0) {
 	D_80059CD0 = D_80059CDC->unk4;
 	D_80059CE0 = D_80059CDC->unk8;
 	D_80059CD8 = 0;
-	CopyFramebuffer((s32)&D_80267080, (s32)&zBuffer);
+	CopyFramebuffer(D_8005BB48[0], (s32)&zBuffer);
 }
 
 // AI - Builds 12x16 tiled textured background DL from zBuffer, scrolling via D_80059CD0; returns 1 when done.

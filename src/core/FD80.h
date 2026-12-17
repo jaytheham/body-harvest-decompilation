@@ -29,9 +29,10 @@ extern s32 showFpsEnabled;
 extern s32 terrainDistanceMultiplier;
 #define TERRAIN_DISTANCE_MAX 2
 
-/* First Expansion Pak address after the space reserved for hi-res mode's two color images and depth image (room
- * for up to 640x480 each; the 480x270 images use the start of it). Later Expansion Pak buffers start here. */
+/* Keep the expanded terrain buffers between the two banks used for normal framebuffers. */
 #define EXPANSION_GFX_END 0x805C2000
+#define EXPANSION_FRAMEBUFFER_A 0x804C0000
+#define EXPANSION_FRAMEBUFFER_B 0x80700000
 
 /* Hi-res mode (480x270) with an Expansion Pak (pause menu option). */
 extern s32 hiresEnabled;

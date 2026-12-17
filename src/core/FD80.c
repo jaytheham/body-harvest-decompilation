@@ -509,8 +509,13 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_8006A940[1].unk68 = 2;
 	D_8006A940[0].unk88 = D_80267080;
 	D_8006A940[1].unk88 = FrameBufferB;
-	D_8005BB48[0] = (s32)D_80267080;
-	D_8005BB48[1] = (s32)FrameBufferB;
+	if (IsHiresAvailable()) {
+		/* Put VI reads, RDP color writes and depth writes in separate RDRAM banks. */
+		D_8006A940[0].unk88 = (void *)EXPANSION_FRAMEBUFFER_A;
+		D_8006A940[1].unk88 = (void *)EXPANSION_FRAMEBUFFER_B;
+	}
+	D_8005BB48[0] = (s32)D_8006A940[0].unk88;
+	D_8005BB48[1] = (s32)D_8006A940[1].unk88;
 	D_80031B84_32784 = 0;
 	osScAddClient(&scheduler, &client, &gfxSchedulerMesgQueue);
 
@@ -769,6 +774,7 @@ void ApplyDisplaySettings(void) {
 #define HIRES_X(value) ((value) * HIRES_WIDTH / 320) /* retail screen x (any unit) to hi-res */
 #define HIRES_Y(value) ((value) * HIRES_HEIGHT / 240)
 typedef u16 HiresScreen[HIRES_HEIGHT][HIRES_WIDTH];
+typedef char HiresBankFits[(0x80400000 + 3 * sizeof(HiresScreen) <= EXPANSION_FRAMEBUFFER_A) ? 1 : -1];
 /* Two color images, then the depth image, from the start of the Expansion Pak (0x80400000). Each image is a
  * multiple of 64 bytes, so all three stay 64-byte aligned for the RDP. */
 #define HIRES_COLOR(index) ((HiresScreen *)(0x80400000 + (index) * sizeof(HiresScreen)))
@@ -805,13 +811,16 @@ s32 IsHiresSettingActive(void) {
 	return (displaySettings & DISPLAY_SETTING_HIRES) && IsHiresAvailable();
 }
 
+#define GAME_FRAMEBUFFER_A ((void *)D_8005BB48[0])
+#define GAME_FRAMEBUFFER_B ((void *)D_8005BB48[1])
+
 static s32 FramebufferIndex(void *framebuffer) {
-	return framebuffer == (void *)FrameBufferB;
+	return framebuffer == GAME_FRAMEBUFFER_B;
 }
 
 // Whether a retail framebuffer's current contents were rendered in hi-res mode.
 s32 IsHiresFramebuffer(void *framebuffer) {
-	if ((framebuffer != (void *)D_80267080) && (framebuffer != (void *)FrameBufferB)) {
+	if (framebuffer != GAME_FRAMEBUFFER_A && framebuffer != GAME_FRAMEBUFFER_B) {
 		return 0;
 	}
 	return framebufferHires[FramebufferIndex(framebuffer)];
@@ -939,9 +948,9 @@ static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
 		case G_SETCIMG:
 			address = gfx->words.w1 & 0x1FFFFFFF;
 			toScreen = 1;
-			if (address == K0_TO_PHYS(D_80267080)) {
+			if (address == K0_TO_PHYS(GAME_FRAMEBUFFER_A)) {
 				address = K0_TO_PHYS(HIRES_COLOR(0));
-			} else if (address == K0_TO_PHYS(FrameBufferB)) {
+			} else if (address == K0_TO_PHYS(GAME_FRAMEBUFFER_B)) {
 				address = K0_TO_PHYS(HIRES_COLOR(1));
 			} else if (address == (u32)&zBufferPhysical) {
 				address = K0_TO_PHYS(HIRES_DEPTH);
@@ -1016,7 +1025,7 @@ s32 CopyHiresFramebuffer(void *from, void *to) {
 	}
 	// The RDP wrote these pixels: read them uncached so stale cache lines can't hide them.
 	src = HIRES_UNCACHED(HIRES_COLOR(FramebufferIndex(from)));
-	if ((to == (void *)D_80267080) || (to == (void *)FrameBufferB)) {
+	if (to == GAME_FRAMEBUFFER_A || to == GAME_FRAMEBUFFER_B) {
 		bcopy(src, HIRES_COLOR(FramebufferIndex(to)), sizeof(HiresScreen));
 	} else {
 		dst = to;
@@ -1061,5 +1070,7 @@ s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows) {
 void ClearHiresFramebuffers(void) {
 	if (IsHiresAvailable()) {
 		bzero(HIRES_UNCACHED(HIRES_COLOR(0)), 2 * sizeof(HiresScreen));
+		bzero((void *)OS_PHYSICAL_TO_K1(K0_TO_PHYS(EXPANSION_FRAMEBUFFER_A)), 320 * 240 * sizeof(s16));
+		bzero((void *)OS_PHYSICAL_TO_K1(K0_TO_PHYS(EXPANSION_FRAMEBUFFER_B)), 320 * 240 * sizeof(s16));
 	}
 }
