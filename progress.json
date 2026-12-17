@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-17T10:16:36Z",
-  "commit": "0f957ce26",
-  "commit_timestamp": "2026-12-17T23:13:13+13:00",
+  "generated": "2026-12-17T11:10:49Z",
+  "commit": "3b11a1934",
+  "commit_timestamp": "2026-12-18T00:09:26+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,

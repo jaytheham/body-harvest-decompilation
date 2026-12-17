@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-17T10:16:51Z",
-  "commit": "0f957ce26",
-  "commit_timestamp": "2026-12-17T23:13:13+13:00",
+  "generated": "2026-12-17T11:11:08Z",
+  "commit": "3b11a1934",
+  "commit_timestamp": "2026-12-18T00:09:26+13:00",
   "version": "eu",
-  "note": "This page counts the PAL (EU) build. Counted: the core and every gameplay and level overlay file in shared_overlay_files.txt, which are the same C as on the US page, so the two pages count the same functions and must not be summed; and libultra/sl.c, which is shared with NTSC as well. Not counted: the rest of libultra, which has no tracked EU source.\nWhere PAL differs, a shared function has a PAL body under `#ifdef VERSION_EU` beside the NTSC one, and each page counts the body its build compiles; a PAL body still written as a GLOBAL_ASM pragma is an ASM stub here only.",
+  "note": "This page counts the PAL (EU) build. Counted: the core and every gameplay and level overlay file in shared_overlay_files.txt, which are the same C as on the US page, so the two pages count the same functions and must not be summed; and libultra, which PAL compiles from the same C as NTSC.\nWhere PAL differs, a shared function has a PAL body under `#ifdef VERSION_EU` beside the NTSC one, and each page counts the body its build compiles; a PAL body still written as a GLOBAL_ASM pragma is an ASM stub here only.",
   "overall": {
-    "total_functions": 2721,
-    "matched": 2721,
+    "total_functions": 3058,
+    "matched": 3058,
     "non_matching": 0,
     "asm_stubs": 0,
     "matched_pct": 100.0,
@@ -96,10 +96,10 @@
     },
     "libultra": {
       "display_name": "libultra",
-      "matched": 4,
+      "matched": 341,
       "non_matching": 0,
       "asm_stubs": 0,
-      "total": 4,
+      "total": 341,
       "matched_pct": 100.0,
       "decompiled_pct": 100.0
     }
@@ -326,12 +326,1602 @@
       "contributor": ""
     },
     {
+      "path": "libultra/ai.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/aigetlen.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/aisetfreq.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/aisetnextbuf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/align.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/auxbus.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/bnkf.c",
+      "segment": "libultra",
+      "matched": 6,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 6,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/bss_800700C0.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/cartrominit.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/cents2ratio.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/conteeplongread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/conteeplongwrite.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/conteepprobe.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/conteepread.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/conteepwrite.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/contram.c",
+      "segment": "libultra",
+      "matched": 6,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 6,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/contreaddata.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/controller.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/contsetch.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/copy.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/cosf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/coss.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/crc.c",
+      "segment": "libultra",
+      "matched": 4,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 4,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/createmesgqueue.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/createthread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/cseq.c",
+      "segment": "libultra",
+      "matched": 12,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 12,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/csplayer.c",
+      "segment": "libultra",
+      "matched": 8,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 8,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/destroythread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/devmgr.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/dp.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/dpsetnextbuf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/drvrNew.c",
+      "segment": "libultra",
+      "matched": 8,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 8,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/env.c",
+      "segment": "libultra",
+      "matched": 7,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 7,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/epirawdma.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/epirawread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/epirawwrite.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/event.c",
+      "segment": "libultra",
+      "matched": 8,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 8,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/exceptasm_data.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/exceptasm_rodata.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/filter.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/getthreadpri.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/gettime.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/heapalloc.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/heapinit.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/initialize.c",
+      "segment": "libultra",
+      "matched": 6,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 6,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/jammesg.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/leodiskinit.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/leointerrupt.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/libm_qnan_rodata.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/ll.c",
+      "segment": "libultra",
+      "matched": 10,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 10,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/load.c",
+      "segment": "libultra",
+      "matched": 4,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 4,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/lookat.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/lookatref.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/mainbus.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/motor.c",
+      "segment": "libultra",
+      "matched": 7,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 7,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/mtxcatf.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/mtxcatl.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/mtxutil.c",
+      "segment": "libultra",
+      "matched": 4,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 4,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/normalize.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/ortho.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/perspective.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pfsgetstatus.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pfsisplug.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/piacs.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pidma.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pigetcmdq.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pigetstat.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pimgr.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pirawdma.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/pirawread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/recvmesg.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/resample.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/resetglobalintmask.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/reverb.c",
+      "segment": "libultra",
+      "matched": 8,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 8,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/rotate.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/rotateRPY.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/save.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/scale.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sched.c",
+      "segment": "libultra",
+      "matched": 14,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 14,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sendmesg.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seq.c",
+      "segment": "libultra",
+      "matched": 13,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 13,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqplayer.c",
+      "segment": "libultra",
+      "matched": 22,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 22,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqpplay.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqpsetbank.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqpsetchlvol.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqpsetseq.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqpsetvol.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seqpstop.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/seteventmesg.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/setglobalintmask.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/setthreadpri.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/settimer.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/si.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/siacs.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sinf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sins.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sirawdma.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sirawread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sirawwrite.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
       "path": "libultra/sl.c",
       "segment": "libultra",
       "matched": 4,
       "non_matching": 0,
       "asm_stubs": 0,
       "total": 4,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpallocate.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpdeallocate.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpgetstate.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndplayer.c",
+      "segment": "libultra",
+      "matched": 5,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 5,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpplay.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpsetfxmix.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpsetpan.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpsetpitch.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpsetpriority.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpsetsound.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpsetvol.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sndpstop.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sp.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/spgetstat.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sprawdma.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/spsetpc.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/spsetstat.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sptask.c",
+      "segment": "libultra",
+      "matched": 3,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 3,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sptaskyield.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/sptaskyielded.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/startthread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/stopthread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synaddplayer.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synallocfx.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synallocvoice.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/syncprintf.c",
+      "segment": "libultra",
+      "matched": 8,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 8,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/syndelete.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synfreevoice.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synsetfxmix.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synsetpan.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synsetpitch.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synsetpriority.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synsetvol.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synstartvoice.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synstartvoiceparam.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synstopvoice.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/synthesizer.c",
+      "segment": "libultra",
+      "matched": 9,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 9,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/thread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/thread_data.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/timerintr.c",
+      "segment": "libultra",
+      "matched": 4,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 4,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/translate.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vi.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/viblack.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vidata.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vigetcurrcontext.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vigetcurrframebuf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vigetnextframebuf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vimgr.c",
+      "segment": "libultra",
+      "matched": 2,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 2,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vimodempallan1.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vimodentsclan1.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/vimodepallan1.c",
+      "segment": "libultra",
+      "matched": 0,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 0,
+      "matched_pct": 0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/virtualtophysical.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/visetevent.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/visetmode.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/visetspecial.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/visetxscale.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/visetyscale.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/viswapbuf.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/viswapcontext.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
+      "matched_pct": 100.0,
+      "contributor": ""
+    },
+    {
+      "path": "libultra/yieldthread.c",
+      "segment": "libultra",
+      "matched": 1,
+      "non_matching": 0,
+      "asm_stubs": 0,
+      "total": 1,
       "matched_pct": 100.0,
       "contributor": ""
     },
@@ -1451,72 +3041,72 @@
     {
       "date": "2026-10-11",
       "commit": "3ac1dd1",
-      "matched": 2265,
+      "matched": 2604,
       "non_matching": 449,
-      "total": 2723
+      "total": 3062
     },
     {
       "date": "2026-10-18",
       "commit": "26f495e",
-      "matched": 2392,
+      "matched": 2731,
       "non_matching": 322,
-      "total": 2723
+      "total": 3062
     },
     {
       "date": "2026-10-25",
       "commit": "5aeed38",
-      "matched": 2541,
+      "matched": 2876,
       "non_matching": 181,
-      "total": 2722
+      "total": 3057
     },
     {
       "date": "2026-11-01",
       "commit": "d3f282d",
-      "matched": 2650,
+      "matched": 2985,
       "non_matching": 72,
-      "total": 2722
+      "total": 3057
     },
     {
       "date": "2026-11-08",
       "commit": "491e152",
-      "matched": 2669,
+      "matched": 3004,
       "non_matching": 54,
-      "total": 2723
+      "total": 3058
     },
     {
       "date": "2026-11-15",
       "commit": "4ee6881",
-      "matched": 2684,
+      "matched": 3019,
       "non_matching": 18,
-      "total": 2702
+      "total": 3037
     },
     {
       "date": "2026-11-22",
       "commit": "e26826e",
-      "matched": 2697,
+      "matched": 3032,
       "non_matching": 4,
-      "total": 2701
+      "total": 3036
     },
     {
       "date": "2026-11-29",
-      "commit": "d01e793",
-      "matched": 2721,
+      "commit": "3c8f8cc",
+      "matched": 3058,
       "non_matching": 0,
-      "total": 2721
+      "total": 3058
     },
     {
       "date": "2026-12-06",
       "commit": "eaf8292",
-      "matched": 2721,
+      "matched": 3058,
       "non_matching": 0,
-      "total": 2721
+      "total": 3058
     },
     {
       "date": "2026-12-13",
       "commit": "2edc65a",
-      "matched": 2721,
+      "matched": 3058,
       "non_matching": 0,
-      "total": 2721
+      "total": 3058
     }
   ]
 }

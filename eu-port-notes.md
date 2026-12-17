@@ -368,3 +368,10 @@ NTSC recompiles identically for the EU shape.
   stores 3, and PAL keeps that 3 in one register with the level checks. The boot entry moved into `src.us/core/entry.s`,
   included by the save code's file so both stay one object (see `ExampleFixes`); `tools/progress.py` counts it as
   handwritten, not as a stub.
+- 2026-12-17: PAL links libultra from the same C as NTSC. Its libultra code, data, rodata and BSS are NTSC's instruction for
+  instruction and word for word, 0x30 higher in ROM and RAM, so `bh.eu.yaml` lists the NTSC subsegments at +0x30 (the
+  `lib` entries from `libultra_rom.a` included, with `lib_path: build.eu/lib`). The Makefile and `tools/native_build.py`
+  compile `src/libultra` for EU with the flags of `src/libultra/sources.json` and link `libultra_rom.a` for both versions;
+  `libultra/sl.c` left `shared_overlay_files.txt`. `symbol_addrs.eu.txt` takes the NTSC libultra names at +0x30, and
+  `undefined_syms.eu.txt` lost its aliases onto EU libultra labels and gained the NTSC libultra block. EU now assembles
+  only what NTSC does: the MIO0 decoder (hasm), `exceptasm`, `parameters` and the boot entry.

@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-17T10:16:59Z",
-  "commit": "0f957ce26cdafc7861889615c4344eccce212ea6",
+  "generated": "2026-12-17T11:11:17Z",
+  "commit": "3b11a1934f56049fd2d7cb79a0267cf63e10131e",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
-      "total": 2719,
-      "named": 704,
+      "total": 3047,
+      "named": 1032,
       "unnamed": 2015,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 447,
-        "untagged": 245
+        "untagged": 573
       },
       "by_tier": {
         "high": 347,
         "medium": 112,
         "low": 0,
-        "none": 245
+        "none": 573
       },
       "groups": {
         "core": {
@@ -29,8 +29,8 @@
           "segment_address": 0
         },
         "libultra": {
-          "total": 4,
-          "named": 4,
+          "total": 332,
+          "named": 332,
           "unnamed": 0,
           "segment_address": 0
         },
@@ -58,21 +58,21 @@
     },
     "globals": {
       "kind": "globals",
-      "total": 4983,
-      "named": 682,
-      "unnamed": 4142,
+      "total": 5134,
+      "named": 785,
+      "unnamed": 4190,
       "segment_address": 159,
       "by_source": {
         "EXE": 128,
         "TRACE": 15,
         "GUESS": 109,
-        "untagged": 430
+        "untagged": 533
       },
       "by_tier": {
         "high": 210,
         "medium": 42,
         "low": 0,
-        "none": 430
+        "none": 533
       },
       "groups": {
         "core": {
@@ -82,9 +82,9 @@
           "segment_address": 4
         },
         "libultra": {
-          "total": 280,
-          "named": 280,
-          "unnamed": 0,
+          "total": 380,
+          "named": 374,
+          "unnamed": 6,
           "segment_address": 0
         },
         "linker": {
@@ -106,47 +106,47 @@
           "segment_address": 12
         },
         "symbol_only": {
-          "total": 870,
-          "named": 1,
-          "unnamed": 869,
+          "total": 921,
+          "named": 10,
+          "unnamed": 911,
           "segment_address": 0
         }
       },
       "excluding_libultra": {
-        "total": 4703,
-        "named": 402,
-        "unnamed": 4142,
+        "total": 4754,
+        "named": 411,
+        "unnamed": 4184,
         "segment_address": 159
       },
       "symbol_file_only": {
-        "total": 870,
-        "named": 1,
-        "unnamed": 869,
+        "total": 915,
+        "named": 4,
+        "unnamed": 911,
         "segment_address": 0
       }
     },
     "types": {
       "kind": "types",
-      "total": 741,
-      "named": 625,
+      "total": 742,
+      "named": 626,
       "unnamed": 116,
       "segment_address": 0,
       "by_source": {
         "EXE": 1,
         "TRACE": 0,
         "GUESS": 9,
-        "untagged": 615
+        "untagged": 616
       },
       "by_tier": {
         "high": 5,
         "medium": 5,
         "low": 0,
-        "none": 615
+        "none": 616
       },
       "groups": {
         "libultra": {
-          "total": 373,
-          "named": 373,
+          "total": 374,
+          "named": 374,
           "unnamed": 0,
           "segment_address": 0
         },
@@ -208,21 +208,21 @@
     },
     "fields": {
       "kind": "fields",
-      "total": 4219,
-      "named": 2707,
+      "total": 4221,
+      "named": 2709,
       "unnamed": 1512,
       "segment_address": 0,
       "by_source": {
         "EXE": 60,
         "TRACE": 6,
         "GUESS": 56,
-        "untagged": 2585
+        "untagged": 2587
       },
       "by_tier": {
         "high": 82,
         "medium": 40,
         "low": 0,
-        "none": 2585
+        "none": 2587
       },
       "groups": {
         "IMAGE": {
@@ -4044,6 +4044,12 @@
         "PVoice": {
           "total": 7,
           "named": 7,
+          "unnamed": 0,
+          "segment_address": 0
+        },
+        "ThreadQueueTail": {
+          "total": 2,
+          "named": 2,
           "unnamed": 0,
           "segment_address": 0
         },
