@@ -1,4 +1,4 @@
-"""Translate US model-bank commands in place, preserving segmented addresses."""
+"""Translate model-bank commands (US and EU) to F3DEX3 in place, preserving segmented addresses."""
 
 import re
 from struct import Struct

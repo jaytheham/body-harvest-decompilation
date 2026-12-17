@@ -9,8 +9,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if ($F3dex3 -and ($Version -ne 'us' -or $Docker)) {
-    throw 'F3DEX3 requires the native US build.'
+if ($F3dex3 -and $Docker) {
+    throw 'F3DEX3 requires the native build.'
 }
 if ($Docker) {
     $matching = if ($NonMatching) { 'NON_MATCHING=1' } else { 'NON_MATCHING=0' }

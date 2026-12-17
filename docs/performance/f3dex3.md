@@ -1,6 +1,6 @@
 # F3DEX3 renderer
 
-Build the native US custom ROM with `.\tools\make.ps1 -F3dex3`. It writes `build/bh.us.z64` and implies `-NonMatching`. The renderer uses the BrZ_NOC_B build of upstream revision `91a85284821181af627d838e47d245718804f388`. The game's original L3DEX microcode still draws its line effects in a separate task on frames that need it. [F3DEX3 Microcode - Sauraen](https://github.com/HackerN64/F3DEX3)
+Build a native custom ROM with `.\tools\make.ps1 -F3dex3` (US, `build/bh.us.z64`) or `.\tools\make.ps1 -F3dex3 -Version eu` (EU, `build.eu/bh.eu.z64`). It implies `-NonMatching`. The renderer uses the BrZ_NOC_B build of upstream revision `91a85284821181af627d838e47d245718804f388`. The game's original L3DEX microcode still draws its line effects in a separate task on frames that need it. The first task of such a split frame reports completion to its own queue, which the scheduler client drains, so both versions use the unmodified libultra scheduler (EU links it from assembly). [F3DEX3 Microcode - Sauraen](https://github.com/HackerN64/F3DEX3)
 
 - Terrain uses the 56-vertex cache to batch up to 27 adjacent tiles per load, up from 15. Two tiles with the same texture state can emit their four triangles with one TriSnake command.
 - The 9×9 water grid requires two vertex loads and 90 vertex transformations, down from four loads and 108 transformations. Each visible quad uses one two-triangle command.

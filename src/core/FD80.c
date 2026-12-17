@@ -37,6 +37,13 @@ typedef struct LegacyLineFrame {
 } LegacyLineFrame;
 
 static LegacyLineFrame legacyLineFrames[2];
+
+/* Completion messages for the first task of a split frame. The scheduler sends them with a
+ * blocking send, so they go to their own queue, which the scheduler client drains every loop
+ * (at most two graphics tasks are pending, so it never fills). This works with the unmodified
+ * libultra scheduler, which the EU build still links from assembly. */
+static OSMesgQueue partialFrameDoneQueue;
+static OSMesg partialFrameDoneBuffer[4];
 static Gfx *linePassStart;
 static Gfx hiresDepthSetup[6];
 static Vp hiresScreenViewports[2];
@@ -217,7 +224,8 @@ static BhGfxTask *PrepareLegacyLineTask(BhGfxTask *task) {
 
 	task->list.t.data_size -= frame->task.list.t.data_size;
 	task->flags &= ~(OS_SC_SWAPBUFFER | OS_SC_LAST_TASK);
-	task->msgQ = NULL;
+	/* Only the line task (the last one) reports OS_SC_DONE_MSG to the scheduler client. */
+	task->msgQ = &partialFrameDoneQueue;
 	return &frame->task;
 }
 
@@ -352,6 +360,9 @@ void CreateMessageQueues(void) {
 	osCreateMesgQueue(&displayListDoneMesgQueue, &displayListDoneMesgBuffer, 1);
 	osCreateMesgQueue(&controllerInitDoneMesgQueue, &controllerInitDoneMesgBuffer, 1);
 	osCreateMesgQueue(&gfxSchedulerMesgQueue, gfxSchedulerMesgBuffer, 8);
+#ifdef BH_F3DEX3
+	osCreateMesgQueue(&partialFrameDoneQueue, partialFrameDoneBuffer, ARRAY_COUNT(partialFrameDoneBuffer));
+#endif
 	osCreateMesgQueue(&audioRomDmaMesgQueue, &audioRomDmaMesgBuffer, 1);
 	osCreateMesgQueue(&piManagerCommandQueue, piManagerCommandBuffer, 8);
 }
@@ -547,6 +558,10 @@ void func_8000F6B0_102B0(void *arg0) {
 			
 		}
 
+#ifdef BH_F3DEX3
+		while (osRecvMesg(&partialFrameDoneQueue, NULL, OS_MESG_NOBLOCK) == 0) {
+		}
+#endif
 		osRecvMesg(&gfxSchedulerMesgQueue, (OSMesg *)&message, OS_MESG_BLOCK);
 
 		switch (message->type) {

@@ -36,7 +36,7 @@ A successful matching build prints `build/bh.us.z64: OK`. Builds are incremental
 .\tools\make.ps1 -VerboseBuild
 ```
 
-`-F3dex3` selects the F3DEX3 renderer for the native US custom build and writes `build/bh.us.z64`. See the [renderer notes and performance results](docs/performance/f3dex3.md).
+`-F3dex3` selects the F3DEX3 renderer for a native custom build of either version: `build/bh.us.z64`, or `build.eu/bh.eu.z64` with `-Version eu`. See the [renderer notes and performance results](docs/performance/f3dex3.md).
 
 The scripts locate the repository relative to themselves, so they also work when launched from another directory or from a checkout with spaces in its name. If PowerShell blocks scripts, invoke them with `powershell -ExecutionPolicy Bypass -File .\tools\extract.ps1` (and similarly for `make.ps1`); this applies only to that process.
 

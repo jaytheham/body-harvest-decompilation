@@ -228,8 +228,6 @@ def compiler_env():
 
 
 def build(args):
-    if args.f3dex3 and args.version != "us":
-        raise RuntimeError("F3DEX3 requires the native US build.")
     paths = layout(args.version)
     if not (ROOT / paths["ld"]).exists() or not (ROOT / paths["assets"] / "boot.bin").exists():
         raise RuntimeError("Run .\\tools\\extract.ps1 before building.")
