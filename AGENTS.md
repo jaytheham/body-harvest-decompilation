@@ -9,7 +9,8 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 - `asm/matchings`: Readonly - target assembly of matched functions.
 - `src/`: C source tree for all versions.
 - `src/core/`: C source files in this directory are also compiled into the EU build, so an edit there changes both ROMs.
-- The files in `shared_overlay_files.txt` (every file of the frontend, inside and outside overlays, the data-only ones included, and the C file of each level overlay, and libultra/sl.c) are also compiled into the EU build, so an edit to one changes both ROMs.
+- `src/libultra/`: also compiled into the EU build (PAL's libultra is the same code and data as NTSC's, 0x30 bytes later), so an edit there changes both ROMs.
+- The files in `shared_overlay_files.txt` (every file of the frontend, inside and outside overlays, the data-only ones included, and the C file of each level overlay) are also compiled into the EU build, so an edit to one changes both ROMs.
 - `include/`: Headers for variables, functions, structs, library types, and macros.
 - `build/`: Readonly - compiled object files and the built ROM image.
 

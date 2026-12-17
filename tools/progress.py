@@ -3,10 +3,10 @@
 progress.py - Body Harvest decompilation progress tracker.
 
 Walks the NTSC build's C sources (src/**/*.c, which includes the core that
-the PAL build compiles too), counts matched / NON_MATCHING / GLOBAL_ASM functions
+the PAL build compiles too, as it does libultra), counts matched / NON_MATCHING / GLOBAL_ASM functions
 per file and segment, reads git log for history, and emits progress.json.
 
-With --version eu it walks the PAL build instead (the shared src/core/**/*.c and the shared
+With --version eu it walks the PAL build instead (the shared src/core/**/*.c, src/libultra/*.c and the shared
 files of shared_overlay_files.txt, keeping only the branches the EU build
 compiles) and emits progress.eu.json. The default, --version us, is the NTSC count described above.
 
@@ -100,7 +100,7 @@ SEGMENT_DISPLAY = {
 SEGMENT_ORDER = list(SEGMENT_DISPLAY.keys())
 
 SOURCE_ROOTS = ("src",)
-EU_SOURCE_ROOTS = ("src/core",)
+EU_SOURCE_ROOTS = ("src/core", "src/libultra")
 
 
 def eu_source_roots(repo_root: str) -> tuple:
@@ -118,8 +118,7 @@ RE_PP_COMMENT = re.compile(r'/\*.*?\*/|//.*$')
 EU_NOTE = (
     "This page counts the PAL (EU) build. Counted: the core and every gameplay and level overlay file in "
     "shared_overlay_files.txt, which are the same C as on the US page, so the two pages count the same functions and "
-    "must not be summed; and libultra/sl.c, which is shared with NTSC as well. Not counted: the rest of libultra, "
-    "which has no tracked EU source.\n"
+    "must not be summed; and libultra, which PAL compiles from the same C as NTSC.\n"
     "Where PAL differs, a shared function has a PAL body under `#ifdef VERSION_EU` beside the NTSC one, and each page "
     "counts the body its build compiles; a PAL body still written as a GLOBAL_ASM pragma is an ASM stub here only."
 )

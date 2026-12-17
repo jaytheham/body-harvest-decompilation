@@ -22,19 +22,12 @@ func_80070270 = gameplay_frontend_CLASS_VRAM; /* 0x800702A0 */
 /* The SDK name for the end of rspboot, where the graphics microcode starts. */
 rspbootTextEnd = rsp_gfxucode_s; /* 0x8002DF10 */
 rspbootTextStart = rsp_rspboot_s; /* 0x8002DE40 */
-osViModeTable = libultra_vidata_data__s; /* 0x80035660 */
 
 /* core/12C80 (shared C): NA-named externs at their EU addresses, derived from the
    NA object relocations against both baseroms. */
 D_80033C6C_3486C_W = D_80033C6C_3486C;
 D_80033C80_34880_W = D_80033C80_34880;
 D_80165710 = eu_D_80165740; /* 0x80165740, gameplay_buffers BSS */
-alSeqpPlay = func_80021FE0_22BE0; /* 0x80021FE0 */
-alSeqpSetBank = func_80021460_22060; /* 0x80021460 */
-alSeqpSetChlVol = func_800223A0_22FA0; /* 0x800223A0 */
-alSeqpSetSeq = func_80021F60_22B60; /* 0x80021F60 */
-alSeqpSetVol = func_80021FA0_22BA0; /* 0x80021FA0 */
-alSeqpStop = func_800222D0_22ED0; /* 0x800222D0 */
 vehicleTypes = eu_D_80257A30; /* 0x80257A30, gameplay_buffers BSS */
 
 /* core/loader (shared C): NA-named externs at their EU addresses, derived the same way. */
@@ -95,13 +88,9 @@ D_8003FB28 = audioCmdBuffers + 0x8; /* the three BhAudioTask entries */
 
 /* core/53F0 (shared C): NA-named externs at their EU addresses, from the NA and EU disassembly of the same
    instructions. */
-osClockRate = libultra_parameters_data_data__s; /* 0x80035640 */
 D_8021F250 = eu_D_8021F280; /* 0x8021F280, gameplay_buffers BSS */
 D_802D48CF = eu_D_802D490F; /* 0x802D490F, gameplay_buffers BSS */
 D_802D4AD0 = eu_D_802D4B10; /* 0x802D4B10, gameplay_buffers BSS */
-
-/* libultra/sl (shared C): the EU label of the file's own data (ROM 0x35A00), still named by the EU assembly of
-   the other libultra files now that the shared object owns the data under its NTSC name. */
 
 /* Names that the NA symbol files gained for the functions matched in src/core since this port began:
    the NA name at its EU address (NA + 0x30 in the core), or an alias of a name that is already here. */
@@ -185,7 +174,6 @@ D_8025F780 = eu_D_8025F7B0; /* 0x8025F7B0, gameplay_buffers BSS */
 
 /* overlay_gameplay_outside (shared C): the NTSC names the files use, at their PAL addresses (derived by pairing the NTSC functions with
    their PAL stubs instruction by instruction; the files' own functions are not listed). */
-guMtxXFML = func_80022FC0_23BC0; /* 0x80022FC0 */
 D_8003E0FC_3ECFC = D_8003E0FC_3ECFC_initial; /* 0x8003E12C */
 D_8003E290_3EE90 = D_8003E290_3EE90_initial; /* 0x8003E2C0 */
 D_8003E3A0_3EFA0 = D_8003E3A0_3EFA0_initial; /* 0x8003E3D0 */
@@ -476,3 +464,10 @@ linkedEffectPool = D_800D6460 + 0x8F10;
 
 /* Java rain streak textures in the detailed Adam asset bank. */
 rainStreakTextures = 0x0100E480; /* US D_100E480 */
+
+/* libultra (the same C as NTSC): globals referenced by the prebuilt libultra_rom objects and the
+ * libultra asm under names other than the ones their data has. Same as undefined_syms.us.txt. */
+__osThreadTail = D_800363A0_36FA0; /* thread_data.c, under the type osint.h gives it */
+__osRcpImTable = D_80039C40_3A840;
+D_8006F0C0 = leoDiskStack; /* 0x8006F0F0 */
+D_8006F270 = leoDiskStack + 0x1B0; /* 0x8006F2A0 */

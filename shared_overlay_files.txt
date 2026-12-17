@@ -91,7 +91,6 @@ overlay_gameplay/outside/buildingPropertyData.c
 overlay_gameplay/outside/mutableData.c
 overlay_gameplay/frontend/40720.c
 overlay_gameplay/frontend/4DC90.c
-libultra/sl.c
 overlay_gameplay/frontend/data_60E60.c
 overlay_gameplay/frontend/data_61D50.c
 overlay_gameplay/frontend/data_62550.c
