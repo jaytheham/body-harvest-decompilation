@@ -14,6 +14,8 @@
 #include "core/loader.h"
 #include "linker/rom_assets.h"
 
+extern void osScNotifyTaskReady(OSSched *sc);
+
 /* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
  * defined in the same file); commons_2.c holds the variable. Made common symbols before linking
  * (common_symbols.txt), as the original link had them. */
@@ -438,6 +440,9 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 		osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)lineTask, 1);
 	}
 #endif
+	if (D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
+		osScNotifyTaskReady(&scheduler);
+	}
 }
 
 // US func_8000F5A8_101A8 (src: GUESS, medium)

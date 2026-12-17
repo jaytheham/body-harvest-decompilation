@@ -32,6 +32,7 @@
 #define RSP_DONE_MSG    667
 #define RDP_DONE_MSG    668
 #define PRE_NMI_MSG     669
+#define TASK_READY_MSG  670
 
 /*
  * OSScTask state
@@ -141,6 +142,12 @@ OSMesgQueue *osScGetCmdQ(OSSched *sc)
     return &sc->cmdQ;
 }
 
+void osScNotifyTaskReady(OSSched *sc)
+{
+    /* If the interrupt queue is full, the next retrace will drain cmdQ. */
+    osSendMesg(&sc->interruptQ, (OSMesg)TASK_READY_MSG, OS_MESG_NOBLOCK);
+}
+
 /***********************************************************************
  * Scheduler implementation
  **********************************************************************/
@@ -162,6 +169,19 @@ static void __scMain(void *arg)
         
 
         switch ((int) msg) {
+          case (TASK_READY_MSG): {
+              OSScTask *task, *sp = 0, *dp = 0;
+              s32 state;
+
+              while (osRecvMesg(&sc->cmdQ, (OSMesg *)&task, OS_MESG_NOBLOCK) != -1) {
+                  __scAppendList(sc, task);
+              }
+              state = ((sc->curRSPTask == 0) << 1) | (sc->curRDPTask == 0);
+              if (__scSchedule(sc, &sp, &dp, state) != state) {
+                  __scExec(sc, sp, dp);
+              }
+              break;
+          }
           case (VIDEO_MSG):
               __scHandleRetrace(sc);
               break;
