@@ -1274,19 +1274,49 @@ void guess_restoreSavedData(void) {
 
 void func_80002ED4_3AD4(void) { osContGetReadData(&D_800475B8); }
 
+#define CONTROLLER_READ_TICKS ((u32)OS_USEC_TO_CYCLES(5000))
+#define CONTROLLER_RUMBLE_TICKS ((u32)OS_USEC_TO_CYCLES(1300))
+
 // Background controller/EEPROM thread: polls input and services pending requests.
 void func_80002EF8_3AF8(void *arg0)
 {
   OSMesg message;
+  OSMesgQueue pollQueue;
+  OSMesg pollMessage;
+  OSTimer pollTimer;
+  u32 lastReadStart;
+  u32 lastRumbleStep;
+  u32 now;
+  u32 elapsed;
+  s32 paced = 0;
+
+  osCreateMesgQueue(&pollQueue, &pollMessage, 1);
   func_80001424_2024();
   func_8000FF40_10B40();
+  lastReadStart = lastRumbleStep = osGetCount();
   osContStartReadData(&motorMesgQueue);
   while (1)
   {
 	osRecvMesg(&motorMesgQueue, &message, OS_MESG_BLOCK);
 	func_80002ED4_3AD4();
 	func_8000FF88_10B88();
-	func_80001190_1D90();
+	now = osGetCount();
+	if (paced && D_80047678 != 1) {
+		/* Keep accessory detection close to the original polling cadence. */
+		if (now - lastRumbleStep > CONTROLLER_RUMBLE_TICKS * 16) {
+			lastRumbleStep = now - CONTROLLER_RUMBLE_TICKS * 16;
+		}
+		while (now - lastRumbleStep >= CONTROLLER_RUMBLE_TICKS) {
+			lastRumbleStep += CONTROLLER_RUMBLE_TICKS;
+			func_80001190_1D90();
+			if (D_80047678 == 1) {
+				break;
+			}
+		}
+	} else {
+		lastRumbleStep = now;
+		func_80001190_1D90();
+	}
 	func_800035D8_41D8(0xA);
 	switch (D_800476A0)
 	{
@@ -1328,7 +1358,16 @@ void func_80002EF8_3AF8(void *arg0)
 		SaveDisplaySettings();
 	}
 
+	/* Use the fast poll loop with a Rumble Pak and during other gameplay modes. */
+	paced = D_80047678 != 1 && D_80052ACA == NORMAL_GAMEPLAY &&
+		gameplayMode == GAMEPLAY_MODE_NORMAL;
+	elapsed = osGetCount() - lastReadStart;
+	if (paced && elapsed < CONTROLLER_READ_TICKS) {
+		osSetTimer(&pollTimer, CONTROLLER_READ_TICKS - elapsed, 0, &pollQueue, NULL);
+		osRecvMesg(&pollQueue, NULL, OS_MESG_BLOCK);
+	}
 	func_8000FF40_10B40();
+	lastReadStart = osGetCount();
 	osContStartReadData(&motorMesgQueue);
   }
 }
