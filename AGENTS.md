@@ -26,6 +26,7 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 - The workbench will help resolve any tricky compiler behaviour `https://github.com/akratch/n64-decomp-workbench/blob/main/docs/START_HERE.md`
 - Compiler debug tools are available, read `DebugCompiler.md`
 - Per-function CPU time and calls per frame (headless ares profiler, runs in the Linux shell): `bash tools/ares-cpu-profiler/run.sh build/bh.us.z64 build/bh.us.elf build/cpuprof/greece 10`, read `docs/cpu-profiling.md`
+- Frame timings on the real N64 (SummerCart64 over USB, bridge must be running): `tools/sc64-profile.sh -b 60 build.eu/sc64prof/<name>`, read `docs/summercart64.md` first
 
 `#ifdef NON_MATCHING` wrapped code is not included in the normal build.
 
