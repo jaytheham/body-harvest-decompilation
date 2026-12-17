@@ -465,8 +465,8 @@ The EU ROM builds and matches byte-for-byte on Windows:
 build.eu/bh.eu.z64: OK   sha1 67750E2E7AB46FEDF65A271AB7F4C7AAD92AE355
 ```
 
-Both builds compile core from `src/core/`. The EU build also compiles the
-files in `shared_overlay_files.txt`, including the overlays and `libultra/sl.c`.
+Both builds compile core from `src/core/` and libultra from `src/libultra/`. The EU build also compiles the
+files in `shared_overlay_files.txt`, including the overlays.
 
 ## Tooling notes
 

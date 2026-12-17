@@ -6,8 +6,8 @@
 #   - total = matched + non_matching + asm_stubs for every file, every segment and overall; segments and overall are
 #     the sums of their files
 #   - the EU core segment has the NTSC core segment's total and no more matched functions
-#   - the EU files outside core match the shared source manifest
-#   - libultra/sl.c, which NTSC and PAL share, has the same counts on both pages
+#   - the EU files outside core and libultra match the shared source manifest
+#   - libultra, which NTSC and PAL share whole, has the same files and counts on both pages
 #   - the history is empty or a weekly series of at least two points
 #   - the preprocessor evaluation of ifdef / ifndef / [!]defined() on VERSION_US, VERSION_EU and NON_MATCHING gives
 #     the PAL build's reading of small synthetic files
@@ -210,15 +210,16 @@ if eu_core is not None and us_core is not None:
 
 shared = {line.strip() for line in (repo / "shared_overlay_files.txt").read_text().splitlines()
           if line.strip() and not line.startswith("#")}
-check({f["path"] for f in eu["files"] if not f["path"].startswith("core/")} == shared,
-      "PAL files outside core agree with the source manifest")
+check({f["path"] for f in eu["files"] if not f["path"].startswith(("core/", "libultra/"))} == shared,
+      "PAL files outside core and libultra agree with the source manifest")
 
-# libultra/sl.c is a file of the NTSC tree that the PAL build compiles, with no version branch: both pages count it
-# alike.
-sl_counts = {name: [{k: f[k] for k in COUNTS} for f in doc["files"] if f["path"].endswith("libultra/sl.c")]
-             for name, doc in (("eu", eu), ("us", us))}
-check(len(sl_counts["eu"]) == 1 and sl_counts["eu"] == sl_counts["us"],
-      f"libultra/sl.c is counted once on the EU page, with the NTSC page's counts ({sl_counts})")
+# libultra is the NTSC tree's, compiled whole by the PAL build with no version branch: both pages count it alike.
+libultra_counts = {name: sorted((f["path"], tuple(f[k] for k in COUNTS)) for f in doc["files"]
+                                if f["path"].startswith("libultra/"))
+                   for name, doc in (("eu", eu), ("us", us))}
+check(len(libultra_counts["eu"]) > 0 and libultra_counts["eu"] == libultra_counts["us"],
+      f"libultra has the same files and counts on the EU and NTSC pages ({len(libultra_counts['eu'])} EU files, "
+      f"{len(libultra_counts['us'])} NTSC files)")
 
 # The PAL reading of small files: (description, source, matched, non_matching, asm_stubs).
 sys.path.insert(0, str(repo / "tools"))

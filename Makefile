@@ -76,7 +76,7 @@ SRC_DIRS  = $(SRC_DIR) \
 SHARED_OVERLAY_FILES = $(shell grep -v '^\#' shared_overlay_files.txt)
 SHARED_C_FILES = $(addprefix $(SRC_DIR)/,$(SHARED_OVERLAY_FILES))
 ifneq ($(VERSION),us)
-SRC_DIRS = $(SRC_DIR)/core
+SRC_DIRS = $(SRC_DIR)/core $(SRC_DIR)/libultra
 endif
 
 TOOLS_DIR = tools
@@ -269,9 +269,7 @@ CC_CHECK := $(HOSTCC) $(HOSTCC_CHECK_FLAGS) -fsyntax-only -fno-builtin -fsigned-
 CC_DEPFLAGS = -MMD -MP -MF $@.d -MT $@
 -include $(addprefix $(BUILD_DIR)/,$(addsuffix .o.d,$(C_FILES)))
 
-ifeq ($(VERSION),us)
 -include $(SRC_DIR)/libultra/compiler_flags.mk
-endif
 
 GCC_FLAGS := $(INCLUDE_CFLAGS) $(DEFINES)
 GCC_FLAGS += -G0 -mno-shared -march=vr4300 -mfix4300 -mabi=32 -mhard-float
@@ -285,12 +283,8 @@ UNDEFINED_SYMS_AUTO_LINKED = $(BUILD_DIR)/$(notdir $(UNDEFINED_SYMS_AUTO))
 LD_FLAGS   = -T $(LD_SCRIPT) -T undefined_syms.$(VERSION).txt -T $(UNDEFINED_SYMS_AUTO_LINKED)
 LD_FLAGS  += -Map $(TARGET).map --no-check-sections
 
-ifeq ($(VERSION),us)
-LD_FLAGS_EXTRA  = -Lbuild/lib -lultra_rom
+LD_FLAGS_EXTRA  = -L$(BUILD_DIR)/lib -lultra_rom
 LD_FLAGS_EXTRA += $(foreach sym,$(UNDEFINED_SYMS),-u $(sym))
-else
-LD_FLAGS_EXTRA  =
-endif
 
 ASM_PROCESSOR_DIR := $(TOOLS_DIR)/asm-processor
 ASM_PROCESSOR      = $(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py --version $(VERSION)
