@@ -839,9 +839,14 @@ s32 func_800F41E0_103190(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
 	return (s32) (((arg3 - arg2) * arg0) + (arg1 * arg2)) / arg3;
 }
 
+// Binary angle units per degree of the original leg angle. The original turned degrees into
+// radians with 3.14 rather than pi before calling cosf and sinf, so the same factor is kept.
+#define WALKER_LEG_DEGREES_TO_BINARY (3.14f * 65536.0f / (180.0f * 6.2831853f))
+
+// Knee position of a walker leg (two-bone IK in the leg's vertical plane), for drawing only.
+// Single precision with the sine table; the original used double precision cosf and sinf.
 void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 *arg5, s16 *arg6)
 {
-	s16 angle[2];
 	f32 angleOffset;
 	s32 dx;
 	s32 dz;
@@ -849,6 +854,8 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 	f32 distSq;
 	s16 baseX;
 	s16 baseR;
+	s32 angleDeg;
+	u16 angle;
 
 	dx = arg3 - arg1;
 	dz = arg4 - arg2;
@@ -864,15 +871,15 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 		dist = sqrtf(distSq);
 	}
 	distSq = (-(((baseR * baseR) - (dist * dist)) - (baseX * baseX))) / ((2 * dist) * baseX);
-	if (distSq > D_801449E0_153990.value)
+	if (distSq > 0.99f)
 	{
-		distSq = D_801449E8_153998[0];
+		distSq = 0.99f;
 	}
-	angleOffset = (((f32)((s16)(0x4000 - func_80003680_4280(distSq)))) * D_801449F0_1539A0.value) * (1.0 / 32768.0);
-	dx = ((((((f32)Atan2s(dx, dz))) * D_801449F8_1539A8.value) * (1.0 / 32768.0)));
-	angle[1] = dx;
-	*arg5 = (cosf(((((f32)(s16)dx) + angleOffset) * 3.14) / 180.0) * baseX) + arg1;
-	*arg6 = (sinf(((((f32)angle[1]) + angleOffset) * 3.14) / 180.0) * baseX) + arg2;
+	angleOffset = (f32)(s16)(0x4000 - func_80003680_4280(distSq)) * (180.0f / 32768.0f);
+	angleDeg = (s32)((f32)Atan2s(dx, dz) * (180.0f / 32768.0f));
+	angle = (s32)(((f32)(s16)angleDeg + angleOffset) * WALKER_LEG_DEGREES_TO_BINARY);
+	*arg5 = (f32)coss(angle) * (1.0f / 32768.0f) * baseX + arg1;
+	*arg6 = (f32)sins(angle) * (1.0f / 32768.0f) * baseX + arg2;
 }
 
 void func_800F4748_1036F8(UnkF9230ShadowWalker *arg0, u8 arg1, u8 arg2)
@@ -981,15 +988,16 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 		currZ = entry->unkC;
 		rootY = entry->unk2;
 
-		yawDeg = (s16)(((f64)(f32)Atan2s((f32)(currX - footX), (f32)(currZ - footZ)) * 180.0) * (1.0 / 32768.0));
+		yawDeg = (s16)((f32)Atan2s((f32)(currX - footX), (f32)(currZ - footZ)) * (180.0f / 32768.0f));
 
 		distA = (s16)sqrtf((f32)(((currX - posX) * (currX - posX)) + ((currZ - posZ) * (currZ - posZ))));
 		distB = (s16)sqrtf((f32)(((footX - posX) * (footX - posX)) + ((footZ - posZ) * (footZ - posZ))));
 
 		func_800F4258_103208(walker, distB, spB2, distA, rootY, &spA8, &spA6);
 
-		legRadius = (s16)(sinf((f32)(((f64)yawDeg * 3.141592654) / 180.0f)) * (f32)spA8);
-		spA8 = (s16)(cosf((f32)(((f64)yawDeg * 3.141592654) / 180.0f)) * (f32)spA8);
+		/* Whole degrees to binary angle units, for the sine table. */
+		legRadius = (s16)((f32)sins((u16)(s32)(yawDeg * (65536.0f / 360.0f))) * (1.0f / 32768.0f) * (f32)spA8);
+		spA8 = (s16)((f32)coss((u16)(s32)(yawDeg * (65536.0f / 360.0f))) * (1.0f / 32768.0f) * (f32)spA8);
 
 		entry->unkE = posX + spA8;
 		entry->unk10 = spA6;
