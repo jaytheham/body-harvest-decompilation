@@ -75,6 +75,10 @@ static TerrainDrawTile retailDrawTiles[RETAIL_TERRAIN_WIDTH * RETAIL_TERRAIN_WID
 static u8 sTerrainBaseX;
 static u8 sTerrainBaseZ;
 static s32 sDrawingExtendedTerrain;
+/* Nonzero while every entry of the dynamic terrain light buffer is zero: set when it is cleared,
+ * reset by everything that adds light. (In F7870_empty.c, last in the overlay's BSS, so that it
+ * moves no other data.) */
+extern s32 terrainLightsClear;
 
 /* Water palette color bytes, each stored in an aligned data slot. */
 u8 D_8013D940_14C8F0 = 0;
@@ -642,6 +646,11 @@ void func_800B1814_C07C4(u8 arg0, u8 arg1, u8* arg2) {
 
 // US 800B19F8_C09A8 - Clear the dynamic lighting buffer (19x19 grid of RGB values)
 void ClearDynamicLightBuffer(void) {
+	/* Nothing has added light since the last clear, so the buffer is still zero. */
+	if (terrainLightsClear) {
+		return;
+	}
+	terrainLightsClear = 1;
 	if (sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE) {
 		bzero(D_80152740, RETAIL_TERRAIN_RING_SIZE * RETAIL_TERRAIN_RING_SIZE * sizeof(EffectRgb));
 	} else {
@@ -676,6 +685,7 @@ void func_800B1A68_C0A18(Vec2_S16 *arg0, Vec2_S16 *arg1, EffectRgb *arg2) {
 	s8 x;
 	s8 z;
 
+	terrainLightsClear = 0;
 	direction = 0;
 	baseX = D_8014F89C - 0x7F;
 	baseZ = D_8014F89D - 0x7F;
@@ -830,6 +840,7 @@ void func_800B2354_C1304(s16 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 	s16 ringX;
 	s16 ringY;
 
+	terrainLightsClear = 0;
 	baseX = D_8014F89C - 127;
 	baseY = D_8014F89D - 127;
 	tileX = (arg0[0] >> 8) + 1;
@@ -917,6 +928,7 @@ void ApplyLandRingEffectShade(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
 	s16 ringY;
 	EffectRgb *pixel;
 
+	terrainLightsClear = 0;
 	baseX = D_8014F89C - 127;
 	baseY = D_8014F89D - 127;
 	tileX = (arg0->unk0 >> 8) + 1;
@@ -1784,7 +1796,7 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	}
 	for (z = 0, row = rows; z < patchSize; z++, row++) {
 		ringRow = &TERRAIN_TILE(row->ring, 0);
-		lights = &TERRAIN_LIGHT(row->ring, 0);
+		lights = terrainLightsClear ? NULL : &TERRAIN_LIGHT(row->ring, 0);
 		groups = &D_8021F250[row->materialTile * 64];
 		heightRow = &terrainHeightmap[row->tile];
 		rowWeight = row->neighborWeight;
@@ -1835,7 +1847,7 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 			red = center->r;
 			green = center->g;
 			blue = center->b;
-			if (lights[col->ring].r) {
+			if (lights != NULL && lights[col->ring].r) {
 				red += lights[col->ring].r;
 				green += lights[col->ring].g;
 				blue += lights[col->ring].b;
@@ -2957,6 +2969,8 @@ void DrawTileBuffer(u8 arg0) {
 		sTerrainRingSize = width + 2;
 		ReloadTerrainRing(GetTerrainRingOrigin(sTerrainBaseX), GetTerrainRingOrigin(sTerrainBaseZ),
 			(u8 *)postData, 0);
+		/* The light buffer for the new size has not been cleared since the old one was in use. */
+		terrainLightsClear = 0;
 		ClearDynamicLightBuffer();
 	}
 	UpdateActiveLandRingEffects();

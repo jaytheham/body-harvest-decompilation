@@ -9,3 +9,5 @@ u8 D_8013E43C_14D3EC[0x14] = {
 	0x00, 0x3E, 0x00, 0x3E,
 	0x3F, 0xFF, 0x00, 0x00,
 };
+/* Whether the terrain light buffer is all zero (BF9C0.c). Last in the overlay's BSS. */
+s32 terrainLightsClear;
