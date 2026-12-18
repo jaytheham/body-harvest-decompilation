@@ -7527,10 +7527,33 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 	}
 
 	if ((currentLevel != LEVEL_AMERICA) || (arg0->typeIndex != VEHICLE_AMERICA_ALIEN_TANK)) {
+		s16 cornerX = cornerOffsetsVehicle->positionX;
+		s16 cornerZ = cornerOffsetsVehicle->positionZ;
+		s32 reach = (D_80159D64->unkC * 2) + 0x200;
+
 		gridX = 0x95;
 		entry = &D_80259D90[0x95];
 		do {
-			if ((entry->unk0 >= 0xE) && (func_80078B58_87B08(entry->unk4, entry->unk6) != 0) &&
+			s32 dx;
+			s32 dz;
+
+			if (entry->unk0 < 0xE) {
+				goto nextEntry;
+			}
+			/* func_8010EA54_11DA04's distance rejection, tested before the tile lookup. Both are
+			 * free of side effects, and a rejected entry would fail that call anyway. */
+			dx = (s16)(((entry->unk20 - entry->unk40) >> 1) + entry->unk20) - cornerX;
+			dz = (s16)(((entry->unk24 - entry->unk44) >> 1) + entry->unk24) - cornerZ;
+			if (dx < 0) {
+				dx = -dx;
+			}
+			if (dz < 0) {
+				dz = -dz;
+			}
+			if ((dz + dx) >= reach) {
+				goto nextEntry;
+			}
+			if ((func_80078B58_87B08(entry->unk4, entry->unk6) != 0) &&
 				(func_8010EA54_11DA04(entry->unk20, entry->unk24, entry->unk40, entry->unk44, &spD6) != 0) &&
 				(((spD6 + entry->unk12) - entry->unk22) >= spD2)) {
 				if (func_8010B970_11A920((u8 *) entry, arg0) != 0) {
@@ -7541,7 +7564,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 				}
 				return VEHICLE_COLLISION_BLOCKED;
 			}
-		
+		nextEntry:
 			entry--;
 		} while (gridX--);
 	}
@@ -7721,9 +7744,6 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 				} else {
 					if (((spD8 < ((s16)topHeight.raw[0])) && (((s16)topHeight.raw[0]) < spD6)) || ((spD8 < spD2) && (((s16)topHeight.raw[0]) < spD6)) || ((spD2 < spD8) && (spD8 < ((s16)topHeight.raw[0]))) ||
 						((spD2 < spD6) && (spD6 < ((s16)topHeight.raw[0])))) {
-						if (isRetest != 0) return VEHICLE_COLLISION_BUILDING_LEDGE;
-						bestY = (s32)(vehicleType->height + vehiclePrevY);
-						if ((spD8 >= bestY) && (spD8 < ((s16)topHeight.raw[0])) && (((s16)topHeight.raw[0]) < spD6)) return VEHICLE_COLLISION_BUILDING_LEDGE;
 						return VEHICLE_COLLISION_BUILDING_LEDGE;
 					}
 
