@@ -270,68 +270,6 @@ void func_80000AD4_16D4(BhAudioBuf *arg0)
 	}
 }
 
-/* osVirtualToPhysical() without the call: the sample buffers are in KSEG0, where it
- * returns K0_TO_PHYS(). Any other address still goes through it. */
-#define AUDIO_DMA_PHYSICAL(ptr) (IS_KSEG0(ptr) ? (u32)K0_TO_PHYS(ptr) : osVirtualToPhysical(ptr))
-
-s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
-	u8 *buffer;
-	Unk80042DB8 *dmaBuffer;
-	Unk80042DB8 *firstBuffer;
-	u32 offset;
-	s32 bufferEnd;
-	Unk80042DB8 *previous;
-
-	previous = NULL;
-	firstBuffer = D_80042DA8.unk4;
-	D_800312FC_31EFC += 1;
-	dmaBuffer = firstBuffer;
-	if (dmaBuffer != NULL) {
-		do {
-			bufferEnd = dmaBuffer->unk8 + 0x400;
-			if (addr < dmaBuffer->unk8) {
-				break;
-			}
-			previous = dmaBuffer;
-			if (bufferEnd >= addr + len) {
-				dmaBuffer->unkC = D_800431A0;
-				return AUDIO_DMA_PHYSICAL(&dmaBuffer->unk10[addr - dmaBuffer->unk8]);
-			}
-			dmaBuffer = dmaBuffer->unk0;
-		} while (dmaBuffer != NULL);
-	}
-	dmaBuffer = D_80042DA8.unk8;
-	if (dmaBuffer == NULL) {
-		return osVirtualToPhysical(firstBuffer);
-	}
-	D_80042DA8.unk8 = dmaBuffer->unk0;
-	alUnlink((ALLink *)dmaBuffer);
-	if (previous != NULL) {
-		alLink((ALLink *)dmaBuffer, (ALLink *)previous);
-	} else {
-		firstBuffer = D_80042DA8.unk4;
-		if (firstBuffer != NULL) {
-			D_80042DA8.unk4 = dmaBuffer;
-			dmaBuffer->unk0 = firstBuffer;
-			dmaBuffer->unk4 = NULL;
-			firstBuffer->unk4 = dmaBuffer;
-		} else {
-			D_80042DA8.unk4 = dmaBuffer;
-			dmaBuffer->unk0 = NULL;
-			dmaBuffer->unk4 = NULL;
-		}
-	}
-	offset = addr & 1;
-	addr = addr - offset;
-	dmaBuffer->unk8 = addr;
-	dmaBuffer->unkC = D_800431A0;
-	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &audioDmaMesgQueue);
-	D_80031300_31F00 += 1;
-	addr = AUDIO_DMA_PHYSICAL(buffer);
-	if (offset * 0) {}
-	return addr + offset;
-}
-
 void* (*func_80000CD4_18D4(Unk80042DA8** arg0))(void) {
 	if (D_80042DA8.unk0 == 0) {
 		D_80042DA8.unk4 = 0;
@@ -671,6 +609,68 @@ void WriteDefaultHighScoresToSaveBuffer(void) {
 		saveFileBuffer[writeIdx++] = (D_80031310_31F10[i].secondsTaken >> 16) & 0xFF;
 	}
 	func_800015B4_21B4(4, 0x47);
+}
+
+/* osVirtualToPhysical() without the call: the sample buffers are in KSEG0, where it
+ * returns K0_TO_PHYS(). Any other address still goes through it. */
+#define AUDIO_DMA_PHYSICAL(ptr) (IS_KSEG0(ptr) ? (u32)K0_TO_PHYS(ptr) : osVirtualToPhysical(ptr))
+
+s32 func_80000B14_1714(s32 addr, s32 len, void *state) {
+	u8 *buffer;
+	Unk80042DB8 *dmaBuffer;
+	Unk80042DB8 *firstBuffer;
+	u32 offset;
+	s32 bufferEnd;
+	Unk80042DB8 *previous;
+
+	previous = NULL;
+	firstBuffer = D_80042DA8.unk4;
+	D_800312FC_31EFC += 1;
+	dmaBuffer = firstBuffer;
+	if (dmaBuffer != NULL) {
+		do {
+			bufferEnd = dmaBuffer->unk8 + 0x400;
+			if (addr < dmaBuffer->unk8) {
+				break;
+			}
+			previous = dmaBuffer;
+			if (bufferEnd >= addr + len) {
+				dmaBuffer->unkC = D_800431A0;
+				return AUDIO_DMA_PHYSICAL(&dmaBuffer->unk10[addr - dmaBuffer->unk8]);
+			}
+			dmaBuffer = dmaBuffer->unk0;
+		} while (dmaBuffer != NULL);
+	}
+	dmaBuffer = D_80042DA8.unk8;
+	if (dmaBuffer == NULL) {
+		return osVirtualToPhysical(firstBuffer);
+	}
+	D_80042DA8.unk8 = dmaBuffer->unk0;
+	alUnlink((ALLink *)dmaBuffer);
+	if (previous != NULL) {
+		alLink((ALLink *)dmaBuffer, (ALLink *)previous);
+	} else {
+		firstBuffer = D_80042DA8.unk4;
+		if (firstBuffer != NULL) {
+			D_80042DA8.unk4 = dmaBuffer;
+			dmaBuffer->unk0 = firstBuffer;
+			dmaBuffer->unk4 = NULL;
+			firstBuffer->unk4 = dmaBuffer;
+		} else {
+			D_80042DA8.unk4 = dmaBuffer;
+			dmaBuffer->unk0 = NULL;
+			dmaBuffer->unk4 = NULL;
+		}
+	}
+	offset = addr & 1;
+	addr = addr - offset;
+	dmaBuffer->unk8 = addr;
+	dmaBuffer->unkC = D_800431A0;
+	osPiStartDma(&D_8006A330[D_800312F0_31EF0++], 0, 0, addr, buffer = dmaBuffer->unk10, 0x400, &audioDmaMesgQueue);
+	D_80031300_31F00 += 1;
+	addr = AUDIO_DMA_PHYSICAL(buffer);
+	if (offset * 0) {}
+	return addr + offset;
 }
 
 void func_80001984_2584(void) {
