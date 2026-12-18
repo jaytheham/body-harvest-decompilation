@@ -373,6 +373,22 @@ void func_800AEC34_BDBE4(void *arg0)
 	}
 }
 
+#ifdef DEMO_ALIEN_STRESS
+// Profiling aid: in the attract demo, spawn extra copies of every ordinary alien wave around
+// the original so the alien code runs with a crowd. -DDEMO_ALIEN_STRESS=n gives n copies in total
+// (default 4). The copies belong to the same wave.
+#if DEMO_ALIEN_STRESS > 1
+#define DEMO_ALIEN_STRESS_COPIES DEMO_ALIEN_STRESS
+#else
+#define DEMO_ALIEN_STRESS_COPIES 4
+#endif
+static u8 demoAlienStressSpawning;
+static const s16 demoAlienStressOffsets[8][2] = {
+	{ 0x300, 0 }, { -0x300, 0 }, { 0, 0x300 }, { 0, -0x300 },
+	{ 0x220, 0x220 }, { -0x220, 0x220 }, { 0x220, -0x220 }, { -0x220, -0x220 },
+};
+#endif
+
 // spawn Alien Wave arg3 changes orientation?
 u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 {
@@ -382,6 +398,19 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 	u8 followerIdx;
 	AlienInstance *leaderGroup;
 
+#ifdef DEMO_ALIEN_STRESS
+	if (showDemoText && !demoAlienStressSpawning && waveType != ALIEN_WAVE_TYPE_PROCESSOR &&
+		D_8003BCC0_3C8C0[waveType][0].alienTypeId != 0x1B) {
+		s32 copy;
+
+		demoAlienStressSpawning = 1;
+		for (copy = 1; copy < DEMO_ALIEN_STRESS_COPIES; copy++) {
+			func_800AEE5C_BDE0C(arg0 + demoAlienStressOffsets[(copy - 1) & 7][0] * (1 + ((copy - 1) >> 3)),
+				arg1 + demoAlienStressOffsets[(copy - 1) & 7][1] * (1 + ((copy - 1) >> 3)), waveType, arg3);
+		}
+		demoAlienStressSpawning = 0;
+	}
+#endif
 	leaderId = 0xFF;
 	 // Wave type %d
 	alienWaves[arg3].unk11 = 0;
