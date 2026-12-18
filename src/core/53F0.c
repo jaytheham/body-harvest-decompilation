@@ -421,9 +421,9 @@ Unk80031620 D_80031620_32220[] = {
  * the load offset, which doesn't match. */
 s16 D_80031634_32234[10] = {
 	986, 993, /* Greece */
-	968, 992, /* Java */
+	850, 992, /* Java */
 	986, 996, /* America */
-	980, 995, /* Siberia */
+	950, 995, /* Siberia */
 	988, 992, /* Comet */
 };
 
