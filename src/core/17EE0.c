@@ -665,7 +665,6 @@ void PlayDialogue(u16 arg0) {
 				D_80034484_35084 = 1;
 				D_8003447C_3507C = 0;
 				SetTalkyIndex(dialogueIndex);
-				func_80015380_15F80(dialogueIndex);
 				if (dialogueIndex < 0x26) {
 					queuedDialogueId = dialogueIndex;
 				}

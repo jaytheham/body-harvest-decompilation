@@ -746,56 +746,33 @@ s32 func_80011BE8_127E8(s32 arg0) {
 	return (_detailed_adam_modelSegmentRomStart - _intro_modelsSegmentRomStart) + arg0;
 }
 
-void debug_printModelSegmentStart(void *arg0) {
-	
-	
-}
-
-s32 debug_printModelSegmentEnd(void *arg0) {
-	s32 sp18;
-
-	sp18 = (u8 *)&zBuffer - (u8 *)arg0;
-	if (sp18 <= 0) {
-		sourceTaggedPrintF("free>0", "src/loader.c", 0x47A);
-	}
-	
-	
-	
-	
-	
-}
-
 // US func_80011D24_12924 (src: GUESS, medium)
 // EU func_80011D54_12954
 void LoadFrontendModels(void) {
 	s32 temp_v0;
 
-	debug_printModelSegmentStart(__printfunc);
 	temp_v0 = func_800119A8_125A8(__printfunc);
 	temp_v0 = func_80011AC8_126C8(temp_v0);
-	temp_v0 = func_80011BE8_127E8(temp_v0);
-	debug_printModelSegmentEnd(temp_v0);
+	func_80011BE8_127E8(temp_v0);
 }
 
 s32 func_80011D6C_1296C(s32 arg0) {
 	s32 temp_v0;
 
-	debug_printModelSegmentStart(__printfunc);
 	temp_v0 = func_800119A8_125A8(__printfunc);
 	temp_v0 = func_800119F4_125F4(temp_v0);
 	temp_v0 = func_80011A40_12640((u8)arg0, temp_v0);
-	return debug_printModelSegmentEnd((void *)temp_v0);
+	return temp_v0;
 }
 
 s32 func_80011DBC_129BC(s32 arg0) {
 	s32 temp_v0;
 
-	debug_printModelSegmentStart(__printfunc);
 	temp_v0 = func_800119A8_125A8(__printfunc);
 	temp_v0 = func_80011B14_12714(temp_v0);
 	temp_v0 = func_80011B60_12760((u8)arg0, temp_v0);
 	temp_v0 = func_80011AC8_126C8(temp_v0);
-	return debug_printModelSegmentEnd((void *)temp_v0);
+	return temp_v0;
 }
 
 void func_80011E14_12A14(u8 arg0) {

@@ -61,15 +61,6 @@ void func_800821E0_52690(u8 arg0, u8 arg1, u8 arg2) {
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 }
 
-// AI - Empty stub function
-void func_800823C0_52870(void) {
-}
-
-/* Empty stub - stores three arguments and returns */
-// AI - Empty stub that stores three arguments and returns
-void func_800823C8_52878(Unk80052B40 *arg0, Unk80052B40 *arg1, s32 arg2) {
-}
-
 // AI - Renders a frontend menu entry with two textures and fade-in/out animation
 void func_800823D8_52888(s32 arg0, s32 arg1) {
 	Unk80052B40 spA8;
@@ -231,7 +222,6 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 
 	PlayLevelTransitionMusic();
 	ClearTextBuffer();
-	func_800823C0_52870();
 
 	varV0_4 = (spFC + sp100 + 1) / 2;
 	tempS6 = varV0_4 - sp100;
@@ -279,7 +269,6 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 			sp10C.unk0 = -0xFA - ((coss((u16)(((tempS6 - varS4) << 0x10) / 0xC8)) * 0x1F4) / 0xFFFF);
 		}
 
-		func_800823C8_52878(&sp10C, &sp104, varFp);
 		guPerspective((Mtx *)matrixCursor, &sp132, 55.0f, 1.3333334f, 1.0f, 2000.0f, 1.0f);
 
 		gSPPerspNormalize(normalizeGfx = displayListCursor++, sp132);

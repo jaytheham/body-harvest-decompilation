@@ -10230,17 +10230,6 @@ void InitPrecipitation(void) {
 	precipitationTargetCount = 0x34;
 }
 
-// US func_800E26FC_F16AC
-void SetPrecipitationTargetColor(
-	s8 red,
-	s8 green,
-	s8 blue
-) {
-	precipitationTargetColor.r = red;
-	precipitationTargetColor.g = green;
-	precipitationTargetColor.b = blue;
-}
-
 // US func_800E2720_F16D0
 void SetPrecipitationIntensity(s32 intensity) {
 	precipitationTargetCount = intensity / 6;

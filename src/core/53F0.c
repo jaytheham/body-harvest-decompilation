@@ -471,12 +471,10 @@ s32 UpdateScreenFadeOut(void) {
 void DrawScreenFade(void) {
 	if (D_80047734 != 0) {
 		DrawFullScreenColorQuad(D_80047738, D_80047739, D_8004773A, (u8)D_8004772C);
-		func_8001593C_1653C((void *)((0xFF - D_8004772C) << 7));
 		return;
 	}
 	if (D_8004772C != 0) {
 		DrawFullScreenColorQuad(D_80047738, D_80047739, D_8004773A, (u8)D_8004772C);
-		func_8001593C_1653C((void *)((0xFF - D_8004772C) << 7));
 		D_8004772C = D_8004772C - D_80047730;
 		if (D_8004772C <= 0) {
 			D_8004772C = 0;
@@ -1025,112 +1023,6 @@ void func_800078E4_84E4(s32 arg0, s32 *arg1) {
 	*arg1 &= ~(1 << arg0);
 }
 
-// US func_80007900_8500 (src: GUESS, high)
-// EU func_80007938_8538
-void PrintGameConditionObject(u8 *arg0) {
-	switch (arg0[0]) {
-		case 0x98:
-			
-			break;
-		case 0x9A:
-			
-			break;
-		case 0x9B:
-			
-			break;
-		case 0x99:
-			
-			break;
-		case 0xAD:
-			
-			break;
-		case 0xAF:
-			
-			break;
-		default:
-			break;
-	}
-}
-
-// US func_80007A20_8620 (src: GUESS, high)
-// EU func_80007A58_8658
-void PrintGameCondition(u8 *arg0) {
-	switch (arg0[8]) {
-		case 0xB3:
-			
-			break;
-		case 0xB2:
-			
-			break;
-		case 0x89:
-			PrintGameConditionObject(arg0);
-			
-			PrintGameConditionObject(&arg0[3]);
-			break;
-		case 0x8A:
-			PrintGameConditionObject(arg0);
-			
-			PrintGameConditionObject(&arg0[3]);
-			break;
-		case 0x8C:
-			PrintGameConditionObject(arg0);
-			
-			break;
-		case 0x8D:
-			PrintGameConditionObject(arg0);
-			
-			break;
-		case 0xB1:
-			PrintGameConditionObject(arg0);
-			
-			break;
-		case 0x8E:
-			PrintGameConditionObject(arg0);
-			
-			break;
-		case 0x8F:
-			PrintGameConditionObject(arg0);
-			
-			break;
-		case 0x91:
-			PrintGameConditionObject(arg0);
-			
-			PrintGameConditionObject(&arg0[3]);
-			break;
-		case 0x92:
-			PrintGameConditionObject(arg0);
-			
-			PrintGameConditionObject(&arg0[3]);
-			break;
-		case 0x95:
-			
-			break;
-		case 0x96:
-			
-			break;
-		case 0xAA:
-			
-			break;
-		case 0xAB:
-			
-			break;
-		case 0xA6:
-			
-			break;
-		case 0xA7:
-			
-			break;
-		case 0xB9:
-			
-			break;
-		case 0xBA:
-			
-			break;
-		default:
-			break;
-	}
-}
-
 s32 func_80007D44_8944(u8 *arg0) {
 	s16 sp1E;
 	s16 sp1C;
@@ -1323,17 +1215,6 @@ u8 GetCharacterDialogueResponse(s16 arg0) {
 				if (count != 0) {
 					goto loop_1_check;
 				}
-				item = D_8004D348[entry[2]];
-				count = entry[3];
-				
-				if (count--) {
-					do {
-						u8 *cur2 = item;
-						item += 9;
-						PrintGameCondition(cur2);
-					} while (count--);
-				}
-				
 				return entry[4];
 				loop_1_check:
 				if (count--) {
@@ -1377,18 +1258,7 @@ void guess_checkMissions(void) {
 								item = &D_8004D348[entry->unk2];
 								if (count--) {
 									do {
-										PrintGameCondition(*item++);
-										switch (count) {
-										case 1:
-											
-											break;
-										case 0:
-											
-											break;
-										default:
-											
-											break;
-										}
+										item++;
 									} while (count--);
 								}
 								D_8004DC40 = entry->delaySeconds * 0x1E;

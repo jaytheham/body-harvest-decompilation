@@ -939,9 +939,6 @@ void func_80117F34_126EE4(void) {
 	sp34 = func_801164C4_125474(*(s16 *)((u8 *)&D_80052540 + 2), (s16)D_80052544);
 	func_801165FC_1255AC(*((u8 *)&D_80052540 + 3), (u8)D_80052544, &sp46, &sp44, &sp42, &sp40);
 	func_80117F10_126EC0();
-	if (sp40 == -1) {
-		sourceTaggedPrintF("Yaw != -1", "src/buildings.c", 0x469);
-	}
 
 	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
 	D_80052B34->direction = D_80052B34->facing = -0x4000 - sp40;
@@ -2629,29 +2626,6 @@ void func_8011D030_12BFE0(u8 arg0) {
 	}
 }
 
-s32 func_8011D19C_12C14C(s8 arg0, s8 arg1) {
-	u16 pad;
-	u16 key;
-	u32 var_v1;
-	u32 var_a0;
-
-	key = func_8011CC20_12BBD0((u8)arg0, (u8)arg1);
-	var_v1 = func_8011CBD8_12BB88((u8)arg0, (u8)arg1);
-	var_a0 = 0x17;
-
-	while (1) {
-	
-		if (D_8015D0B0[var_v1] == 0xFF) {
-			return -1;
-		}
-		if (key == D_80159DE8[var_v1]) {
-			return D_8015D0B0[var_v1];
-		}
-		var_v1 = (var_a0 + var_v1) % 6500;
-		var_a0++;
-	}
-}
-
 s32 FindActiveBuildingAtTile(s8 x, s8 z) {
 	u16 key = ((u8)x << 8) | (u8)z;
 	BuildingCellCacheEntry *entry = &buildingCellCache[((u8)x + 23 * (u8)z) & 255];
@@ -3858,13 +3832,6 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 			arg0->xCoord - doorOffset - 0x60, arg0->yCoord + 0x8C, arg0->zCoord - 0x1A1,
 			0, 0, 0, 0x60, 0x26, 0x8C, 0, func_8012101C_12FFCC);
 	}
-}
-
-void func_801219A4_130954(VehicleInstance *arg0, s16 arg1) {
-	FindActiveBuildingAtTile(0x45, 0x12);
-	func_80102D00_111CB0(arg0, -50.0f, 30.0f, 0.0f);
-	func_8012D808_13C7B8(arg1);
-	D_80048178 = -10;
 }
 
 void func_801219F4_1309A4(void* arg0, s16 arg1) {

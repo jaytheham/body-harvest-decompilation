@@ -448,7 +448,6 @@ void func_8007EA0C_4EEBC(s32* arg0) {
 	D_800D7B08.b = 0;
 	D_80094908_64DB8 = 7;
 
-	func_8007EBB0_4F060();
 
 	newAmbientLight.r = 0;
 	newAmbientLight.g = 0;
@@ -471,9 +470,6 @@ void func_8007EA0C_4EEBC(s32* arg0) {
 
 void func_8007EB98_4F048(void) {
 	D_80094900_64DB0++;
-}
-
-void func_8007EBB0_4F060(void) {
 }
 
 // US func_8007EBB8_4F068 (src: GUESS, high)

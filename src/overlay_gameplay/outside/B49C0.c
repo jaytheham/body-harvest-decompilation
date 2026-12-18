@@ -1201,10 +1201,6 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		result = func_80139150_148100(3, 2); // give 2 shotgun ammo
 		break;
 	}
-	if (result != 0)
-	{
-		func_80139020_147FD0(arg0);
-	}
 	return result;
 }
 

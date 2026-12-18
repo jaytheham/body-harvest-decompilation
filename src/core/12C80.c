@@ -997,12 +997,6 @@ void PlayBossAlienMusic(void) {
 	RequestMusic(SEQ_BOSS_ALIEN_NTSC, MUSIC_CAT_ALIEN);
 }
 
-void __dummy(void) {
-}
-
-void func_80013460(void) {
-}
-
 // US func_80013468_14068 (src: GUESS, high)
 // EU func_80013498_14098
 void PlayCutsceneMusic(s16 cutscene) {
@@ -1127,23 +1121,10 @@ void PlayGameOverMusic(void) {
 }
 
 
-void func_800137D8(void) {
-}
-
-void func_800137E0(void) {
-}
-
-void n_alSynFreeFX(s32 arg0) {
-}
-
 void func_800137F0_143F0(s32 arg0) {
 	if (D_8006AB88 != 0) {
 		D_8006ABA8 = arg0;
 	}
-}
-
-// US func_80013810_14410
-void OnPauseSelectionChanged(s8 arg0) {
 }
 
 /* Advance audio fades and timers, then process queued sounds. */
@@ -1778,9 +1759,6 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 	}
 }
 
-void func_80015380_15F80(u8 arg0) {
-}
-
 void func_80015388_15F88(s16 arg0) {
 	void *sp24;
 	sp24 = (void **)&sp24 + arg0;
@@ -1892,9 +1870,6 @@ void func_800158C8_164C8(s16 arg0) {
 		}
 		node->slot = -2;
 	}
-}
-
-void func_8001593C_1653C(void *arg0) {
 }
 
 void func_8001599C_1659C(void)

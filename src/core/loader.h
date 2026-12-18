@@ -3,7 +3,6 @@
 
 /* Functions defined in loader.c. */
 void __osInitialize_emu(void);
-s32 debug_printModelSegmentEnd(void *arg0);
 s32 destroyThreadIfMessageInQueue(void);
 s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_800101F0_10DF0(s32 arg0, s32 arg1, s32 arg2);

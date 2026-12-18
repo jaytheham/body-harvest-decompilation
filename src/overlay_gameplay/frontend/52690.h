@@ -2,7 +2,6 @@
 #define OVERLAY_GAMEPLAY_FRONTEND_52690_H
 
 /* Functions defined in 52690.c. */
-void func_800823C8_52878(Unk80052B40 *arg0, Unk80052B40 *arg1, s32 arg2);
 void func_800823D8_52888(s32 arg0, s32 arg1);
 void func_800829E4_52E94(s32 arg0);
 s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1);

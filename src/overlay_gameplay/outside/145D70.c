@@ -112,10 +112,6 @@ void func_80137130_1460E0(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	}
 }
 
-void func_801371B0_146160(s32 arg0) {
-
-}
-
 // AI - Play a 3D positional sound effect (ID arg1) at world position (arg2,arg3,arg4) when audio is enabled
 void func_801371B8_146168(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, f32 arg5) {
 	f32 temp_f1;
@@ -589,8 +585,4 @@ case 0x1FB:
 }
 
 u8 D_80140D30_14FCE0[16] = {0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
-
-void func_80139020_147FD0(s16 arg0) {
-
-}
 

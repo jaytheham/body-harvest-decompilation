@@ -1268,7 +1268,6 @@ void doOutsideGameplayLoop(void)
 					D_801493D0 = 0;
 				}
 			}
-			UpdateDebugMenu();
 		}
 		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 	} while (exitFlag == 0);

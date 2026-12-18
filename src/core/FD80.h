@@ -15,7 +15,6 @@ void func_8000FF40_10B40(void);
 void func_8000FF88_10B88(void);
 void setVideoInterfaceXSize(s32 width);
 void setVideoInterfaceYSize(s32 height);
-void sourceTaggedPrintF(char *arg0, char *arg1, s32 arg2);
 
 extern s32 widescreenEnabled;
 #define ASPECT_RATIO_4_3 1.3333334f

@@ -52,8 +52,6 @@ u8 func_8000789C_849C(s32 arg0);
 s32 func_800078B8_84B8(s32, s32*);
 void func_800078CC_84CC(s32, s32*);
 void func_800078E4_84E4(s32 arg0, s32 *arg1);
-void PrintGameConditionObject(u8 *arg0);
-void PrintGameCondition(u8 *arg0);
 s32 func_80007D44_8944(u8 *arg0);
 s32 func_80007DE0_89E0(u8 *arg0);
 s32 func_80007F60_8B60(u8 *arg0);

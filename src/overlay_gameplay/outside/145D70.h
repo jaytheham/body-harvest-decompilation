@@ -10,7 +10,6 @@ void func_80137234_1461E4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 unused);
 void func_801372B4_146264(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
 void func_80137368_146318(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4);
 void func_80137468_146418(s32, s32);
-void func_80139020_147FD0(s16 arg0);
 
 extern Struct_80140D00 D_80140D00_14FCB0;
 extern Struct_80140D10 D_80140D10_14FCC0;

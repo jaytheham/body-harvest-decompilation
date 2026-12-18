@@ -53,7 +53,6 @@ void func_80121128_1300D8(BuildingInstance *arg0);
 void func_80121A64_130A14(BuildingInstance *arg0);
 void func_80121EB4_130E64(s16 *arg0);
 void func_8011FA90_12EA40(BuildingInstance *, u8, s16, s16, s16, s16, s16, s16, s32);
-s32 func_8011D19C_12C14C(s8, s8);
 s32 FindActiveBuildingAtTile(s8, s8);
 s32 func_8011D2DC_12C28C(s16, s16);
 void func_8011CC40_12BBF0(u8, u8, u8);

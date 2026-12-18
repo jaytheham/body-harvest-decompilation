@@ -1314,7 +1314,6 @@ void UpdateAndDrawPauseMenu(void) {
 				gDPSetPrimColor(displayListCursor++, 1, 0, 0xB9, 0xFF, 0xFF, iconAlpha);
 
 				if (selectedIndex.word != D_8014EDDE) {
-					OnPauseSelectionChanged(selectedIndex.signedBytes[3]);
 					D_8014EDDE = selectedIndex.word;
 				}
 			} else {
@@ -2082,7 +2081,6 @@ void func_800A1A18_B09C8(void) {
 			D_8013D5C0_14C570[0] -= 1;
 			if (D_8013D5C0_14C570[0] == 0) {
 				D_8013D5BC_14C56C = 2;
-				func_801371B0_146160(0);
 				D_8014F618.unk6E = 0xFF;
 				D_8014F618.unk70 = 1;
 			}

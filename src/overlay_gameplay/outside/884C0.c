@@ -3855,13 +3855,6 @@ static s32 checkAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, s16
 	return func_80082EB4_91E64(alienIndex, height) != 0;
 }
 
-s32 func_80083060_92010(s32 x, s32 z, s32 alienIndex, u8 *hitBuilding) {
-	s16 height;
-
-	*hitBuilding = func_8011E6FC_12D6AC(x, z, &height);
-	return checkAlienObstacle(x, z, alienIndex, hitBuilding, height);
-}
-
 static s32 probeAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, AlienProbeCell *cell) {
 	s8 cellX = x >> 8;
 	s8 cellZ = z >> 8;

@@ -3107,7 +3107,6 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	s32 rowTexZ;
 	u8 flags[9][9];
 	u8 *flag;
-	s32 hiddenCount;
 	WaterAxisSample columns[9], rows[9];
 	WaterAxisSample *xSample;
 	Unk80052B2C *alphaEye;
@@ -3128,7 +3127,6 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	water = &(&D_80052AE8)[arg0];
 	waterX = water->unk3C;
 	waterZ = water->unk3E;
-	hiddenCount = 0;
 	if (((u32)gameplayMode == GAMEPLAY_MODE_UNKB) || ((u32)gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE)) {
 		waterX = D_80157F08.unk3C;
 		waterZ = D_80157F08.unk3E;
@@ -3278,14 +3276,11 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				*flag |= 2;
 			}
 			if (IsPointInsideCameraCone(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
-				hiddenCount++;
 				*flag &= ~4;
 				*flag |= 1;
 			}
 		}
 	}
-
-	n_alSynFreeFX(hiddenCount);
 
 	/* Two cache loads cover the 9x9 grid, sharing the row at the seam. */
 	{

@@ -286,9 +286,6 @@ Vp D_80031B60_32760[] = {
 s32 D_80031B80_32780 = 0;
 s32 D_80031B84_32784 = 0;
 
-void sourceTaggedPrintF(char *arg0, char *arg1, s32 arg2) {
-}
-
 // US func_8000EF10_FB10 (src: GUESS, medium)
 // EU func_8000EF40_FB40
 void BootGame(s32 arg0) {
@@ -343,7 +340,6 @@ void InitVideoAndStartThreads(void *arg0) {
 	osCreateThread(&controllerThread, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
 	CreateMessageQueues();
 	osCreatePiManager(0x96, &piManagerCommandQueue, piManagerCommandBuffer, 8);
-	func_800047D0_53D0(9, 5);
 	osStartThread(&graphicsThread);
 	osStartThread(&controllerThread);
 	osStartThread(&gameThread);

@@ -836,7 +836,6 @@ void func_8008CF2C_174FEC(void) {
 		if (i == selectedIndex.word) {
 			gDPSetPrimColor(displayListCursor++, 1, 0, 0, 0xC8, 0xFF, interiorMenuPhase);
 			if (selectedIndex.word != D_800FCB1E) {
-				OnPauseSelectionChanged(selectedIndex.signedBytes[3]);
 				D_800FCB1E = selectedIndex.word;
 			}
 		} else {

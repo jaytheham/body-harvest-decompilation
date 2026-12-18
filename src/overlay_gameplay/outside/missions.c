@@ -970,7 +970,6 @@ void func_80075AA4_84A54(void) {
 											func_8001A598_1B198(D_80149B60[currentMissionEntry->unk1][0]);
 										}
 
-										__dummy();
 										func_800078CC_84CC(currentMissionEntry->unk1, &D_8004D150);
 										func_80073DC0_82D70(currentMissionEntry->dialogueIndex);
 										break;
@@ -1267,7 +1266,6 @@ s32 func_800765C4_85574(s32 arg0)
 
 	func_800078E4_84E4(arg0, &D_8004D150);
 	func_800078CC_84CC(arg0, &missionFailSet);
-	func_80013460();
 	return 0;
 }
 

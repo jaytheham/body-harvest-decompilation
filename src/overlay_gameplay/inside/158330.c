@@ -9335,7 +9335,6 @@ void func_80078D68_160E28(void) {
 				if ((((temp_t4 & 0x800000) != 0) && ((D_800E66A8[var_s3].visitFlags & 1) != 0)) ||
 					(((temp_t4 & 0x02000000) != 0) && ((((s32)(D_800E66A8[var_s3].unk2C & 0xFC)) >> 2) == 0))) {
 					
-					func_800137E0();
 					return;
 				}
 				var_v0 = D_800E66A8[var_s3].unk2D;
@@ -9412,7 +9411,6 @@ void func_80078D68_160E28(void) {
 				return;
 			}
 		}
-		func_800137D8();
 		var_s3++;
 	} while (var_s3 < D_800E668C);
 }
@@ -10124,8 +10122,6 @@ void func_8007A8AC_16296C(s32 arg0) {
 	if (arg0 != 0) {
 		if (changed != 0) {
 			PlaySound2D(0xC5);
-		} else {
-			func_800137E0();
 		}
 	}
 }

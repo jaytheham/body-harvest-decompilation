@@ -43,9 +43,6 @@ void func_800AE3AC_BD35C(Unk80222A78 *arg0) {
 // EU func_800AE484_BDF64
 s32 AddTrigger(Unk80222A78 *arg0) {
 	if (nextTrigger >= 0xD0) {
-		sourceTaggedPrintF("nextTrigger < MAX_GAME_TRIGGERS", "src/trigger.c", 0x8F);
-	}
-	if (nextTrigger >= 0xD0) {
 		return -1;
 	}
 	if (arg0->triggerType == 2 && (u32)(arg0->unk4 - D_80052A8C) >= 0x3Du &&
