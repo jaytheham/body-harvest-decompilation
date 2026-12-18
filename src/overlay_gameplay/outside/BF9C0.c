@@ -1863,6 +1863,11 @@ typedef struct TerrainConePlanes {
 
 static TerrainConePlanes terrainConePlanes;
 
+/* Q15 margins for the sine and atan table errors. The wide terrain tests
+ * allow both deltas up to 32767, while the object test limits each to 8192. */
+#define TERRAIN_WIDE_CONE_MARGIN (1 << 22)
+#define OBJECT_CONE_MARGIN (1 << 21)
+
 /* The camera values the terrain rectangle tests read, captured once per terrain draw.
  * IsRectangleVisibleFromCamera and IsPointInsideCameraCone reload them from scattered
  * globals on every call, and the vertex data streaming through the cache between tests
@@ -2446,7 +2451,7 @@ s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 	    ((u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000)) &&
 	    cullConeAngle > 0 && cullConeAngle <= 0x8000) {
 		s32 left, right;
-		s32 deadBand = wide ? 1 << 23 : 1 << 20;
+		s32 deadBand = wide ? TERRAIN_WIDE_CONE_MARGIN : 1 << 20;
 		if (!sDrawingExtendedTerrain && (u32)dx * dx + (u32)dz * dz >= (u32)maxDistance * maxDistance) {
 			return 0;
 		}
@@ -2511,7 +2516,7 @@ static s32 IsInCameraConeWithin(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4
 		s32 halfCone = cullConeAngle >> 1;
 		s32 left;
 		s32 right;
-		s32 margin = arg2 * 32768 + (1 << 23);
+		s32 margin = arg2 * 32768 + OBJECT_CONE_MARGIN;
 
 		if (diffX * diffX + diffZ * diffZ >= maxDistance * maxDistance) {
 			return 0;
@@ -2529,7 +2534,7 @@ static s32 IsInCameraConeWithin(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4
 		if (left < -margin || right < -margin) {
 			return 0;
 		}
-		if (left > (1 << 23) && right > (1 << 23)) {
+		if (left > OBJECT_CONE_MARGIN && right > OBJECT_CONE_MARGIN) {
 			return 1;
 		}
 	}
@@ -2589,10 +2594,10 @@ static s32 ClassifyExtendedConePoint(s32 dx, s32 dz, s32 left, s32 right)
 	s32 halfCone;
 	s16 angle;
 
-	if (left < -(1 << 23) || right < -(1 << 23)) {
+	if (left < -TERRAIN_WIDE_CONE_MARGIN || right < -TERRAIN_WIDE_CONE_MARGIN) {
 		return 0;
 	}
-	if (left > (1 << 23) && right > (1 << 23)) {
+	if (left > TERRAIN_WIDE_CONE_MARGIN && right > TERRAIN_WIDE_CONE_MARGIN) {
 		return 1;
 	}
 	yaw = terrainConePlanes.yaw;
@@ -2671,11 +2676,11 @@ s32 IsRectangleVisibleFromCamera(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 				s32 leftMin = left + (leftWidth < 0 ? leftWidth : 0) + (leftDepth < 0 ? leftDepth : 0);
 				s32 rightMin = right + (rightWidth < 0 ? rightWidth : 0) + (rightDepth < 0 ? rightDepth : 0);
 
-				if (leftMax < -(1 << 23) || rightMax < -(1 << 23)) {
+				if (leftMax < -TERRAIN_WIDE_CONE_MARGIN || rightMax < -TERRAIN_WIDE_CONE_MARGIN) {
 					D_8014F854 = 0;
 					return 0;
 				}
-				if (leftMin > (1 << 23) && rightMin > (1 << 23)) {
+				if (leftMin > TERRAIN_WIDE_CONE_MARGIN && rightMin > TERRAIN_WIDE_CONE_MARGIN) {
 					return 1;
 				}
 				leftCenter = left + (leftWidth >> 1) + (leftDepth >> 1);
