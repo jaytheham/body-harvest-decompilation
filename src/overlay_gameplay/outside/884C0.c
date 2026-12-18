@@ -3790,9 +3790,10 @@ s32 func_80082E38_91DE8(u8 arg0, s16 arg1) {
 	return 1;
 }
 
-s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
+// Vertical span an alien occupies at its own position: an obstacle at height h is clear when
+// bottom < h <= top. Grounded aliens take it from the building or terrain under them.
+static void GetAlienObstacleSpan(s32 arg0, s16 *top, s16 *bottom)
 {
-	s16 pad;
 	s16 sp34;
 	s16 var_v0;
 	s16 var_t1;
@@ -3807,7 +3808,7 @@ s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
 	{
 		var_t1 = alienTypes[typeIndex].bodyHeight + alienTypes[typeIndex].unk38;
 	}
-	if (((alienInstances[arg0].flags & (ALIEN_FLAG_FALL | ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_DEAD)) || (alienTypes[typeIndex].flags & 0xC1)) && (((var_v0 = -1, currentLevel != LEVEL_AMERICA)) || ((typeIndex != ALIEN_AMERICA_BURROWER_2) && (typeIndex != ALIEN_AMERICA_BURROWER_1))))
+	if (((alienInstances[arg0].flags & (ALIEN_FLAG_FALL | ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_DEAD)) || (alienTypes[typeIndex].flags & 0xC1)) && ((currentLevel != LEVEL_AMERICA) || ((typeIndex != ALIEN_AMERICA_BURROWER_2) && (typeIndex != ALIEN_AMERICA_BURROWER_1))))
 	{
 		sp34 = alienInstances[arg0].positionY;
 		var_v0 = -1;
@@ -3822,27 +3823,33 @@ s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
 				sp34 = GetTerrainHeightFixed(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8;
 			}
 		}
-		var_v0 = (u16)sp34;
+		var_v0 = sp34;
 		sp34 += var_t1;
 		var_v0 = var_v0 - (var_t1 * 2);
 	}
-	if ((sp34 >= arg1) && (var_v0 < arg1))
-	{
-		return 0;
-	}
-	else
-	{
-		return 1;
-	}
+	*top = sp34;
+	*bottom = var_v0;
+}
+
+s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
+{
+	s16 top;
+	s16 bottom;
+
+	GetAlienObstacleSpan(arg0, &top, &bottom);
+	return !((top >= arg1) && (bottom < arg1));
 }
 
 typedef struct AlienProbeCell {
 	s8 x;
 	s8 z;
 	s16 building;
+	s16 spanTop; // the alien's own vertical span, worked out on first use (spanValid)
+	s16 spanBottom;
+	s32 spanValid;
 } AlienProbeCell;
 
-static s32 checkAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, s16 height) {
+static s32 checkAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, s16 height, AlienProbeCell *cell) {
 	s32 type = alienInstances[alienIndex].typeIndex;
 	s16 terrainHeight = *hitBuilding != 0xFF ? GetTerrainHeightFixed(x, z) >> 8 : height;
 
@@ -3852,7 +3859,12 @@ static s32 checkAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, s16
 	if (*hitBuilding == 0xFF && (alienTypes[type].flags & 0x20000000)) {
 		return 0;
 	}
-	return func_80082EB4_91E64(alienIndex, height) != 0;
+	// The span depends only on the alien, which does not move during one obstacle test.
+	if (!cell->spanValid) {
+		GetAlienObstacleSpan(alienIndex, &cell->spanTop, &cell->spanBottom);
+		cell->spanValid = 1;
+	}
+	return !((cell->spanTop >= height) && (cell->spanBottom < height));
 }
 
 static s32 probeAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, AlienProbeCell *cell) {
@@ -3871,7 +3883,7 @@ static s32 probeAlienObstacle(s16 x, s16 z, s32 alienIndex, u8 *hitBuilding, Ali
 	} else {
 		*hitBuilding = func_8011DE6C_12CE1C(x, z, &height, cell->building);
 	}
-	return checkAlienObstacle(x, z, alienIndex, hitBuilding, height);
+	return checkAlienObstacle(x, z, alienIndex, hitBuilding, height, cell);
 }
 
 s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
@@ -3885,7 +3897,7 @@ s32 func_800831A4_92154(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3) {
 	s32 x;
 	s32 z;
 	AlienInstance *alien;
-	AlienProbeCell cell = {0, 0, -2};
+	AlienProbeCell cell = {0, 0, -2, 0, 0, 0};
 	s32 pad2;
 	s32 pad3;
 	s32 i;
