@@ -26,7 +26,7 @@ You will be given a C file to target, follow this process:
  - `symbol_addrs.us.txt`
  - `undefined_syms.us.txt`
 5. Move any variables, structs, or function definitions the subagent added to a C file in `src/` into the appropriate header file in `include/` (e.g. variables to `variables.us.h`, structs to `structs.h`, and function prototypes to `functions.us.h`).
-6. Make sure the function is not wrapped with `NON_MATCHING`, then build, if build returns `build/bh.us.z64: OK` then the decompilation is matching, commit the remaining changes with a message like `Matched func_80092ADC_A1A8C` and then return to step 3 and process the next function.
+6. Make sure the function is not wrapped with `NON_MATCHING`, then build. The ROM never matches the original on this branch (F3DEX3), so if `.\tools\diff.ps1` shows no differences for the function then the decompilation is matching, commit the remaining changes with a message like `Matched func_80092ADC_A1A8C` and then return to step 3 and process the next function.
 7. If the build returns `FAILED`, check the function's CURRENT difference value with `diff.ps1`. If the difference value is lower than the original value that's good, restore the `NON_MATCHING` wrapper, update the comment above the wrapper with the new value `CURRENT(X)`, and commit the changes. If the difference value is the same or higher, undo all changes - including the removal of `NON_MATCHING` and check the build is OK before moving on to the next function.
 
 Tell the subagents to resolve the differences in assembly as much as possible, they should keep going after they make a positive improvement, and only stop when they can no longer find any changes that reduce the number of assembly differences.

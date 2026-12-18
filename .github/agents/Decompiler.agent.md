@@ -82,7 +82,7 @@ Build the ROM: `.\tools\make.ps1` Important: This is the only correct way to bui
 
 Fix any build errors that occur.
 
-If build completes with `build/bh.us.z64: OK` the function is matched and you can stop work. If you see `FAILED` the current assembly does not match the target, proceed to the next steps for analysis and iteration.
+This branch draws with F3DEX3, so the ROM never matches the original. If `.\tools\diff.ps1` shows no differences for the function, it is matched and you can stop work. Otherwise the current assembly does not match the target: proceed to the next steps for analysis and iteration.
 
 ## Step 4: Compare with target and find similar functions
 

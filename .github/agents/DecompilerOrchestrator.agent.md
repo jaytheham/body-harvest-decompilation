@@ -21,7 +21,7 @@ You will be given a list of functions to decompile, follow this process:
 - `symbol_addrs.us.txt`
 - `undefined_syms.us.txt`
 4. Move any variables, structs, or function definitions the subagent added from the C file into the appropriate header file in `include/` (e.g. variables to `variables.us.h`, structs to `structs.h`, and function prototypes to `functions.us.h`).
-5. Then build the ROM, if it returns `build/bh.us.z64: OK` in the terminal output then the decompilation is successful, commit the remaining changes with a message like `Decompile func_80092ADC_A1A8C` and then return to step 2 and process the next function.
+5. Then build the ROM. The ROM never matches the original on this branch (F3DEX3), so if `.\tools\diff.ps1` shows no differences for the function then the decompilation is successful, commit the remaining changes with a message like `Decompile func_80092ADC_A1A8C` and then return to step 2 and process the next function.
 If the build fails, add or update a comment above the non-matching function showing the current score like `CURRENT(500)`, add the NON_MATCHING wrapper, then git commit with a message like `Non-matching decomp of func_80092ADC_A1A8C` before moving on to the next function.
 
 ## Project Structure

@@ -1837,7 +1837,6 @@ s32 func_800EF0B0_FE060(s32 arg0)
 	{
 		buf = *ptr++;
 		count++;
-#ifdef BH_F3DEX3
 		/* The weapon check uses the sum of original F3DEX opcode bytes. */
 		switch ((u8)buf.command.opcode) {
 		case G_VTX: sum += 4; break;
@@ -1861,10 +1860,6 @@ s32 func_800EF0B0_FE060(s32 arg0)
 			break;
 		}
 	} while (buf.command.opcode != (s8)G_ENDDL && count < 0x39);
-#else
-		sum += buf.command.opcode;
-	} while (buf.command.opcode != (s8)G_ENDDL || count >= 0x39);
-#endif
 
 	if (currentControllerStates[1].button & BUTTON_Z)
 	{

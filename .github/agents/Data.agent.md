@@ -57,4 +57,4 @@ Do not cheat by adding all the remaining bin data as a variable in the last defi
 
 Don't skip any data, if unable to determine where some data belongs, add it as a variable in the first C file you find with a reference to the same section of data, and then move it later if needed.
 
-If the build script returns `build/bh.us.z64: OK` then the built ROM perfectly matches the original ROM.
+This branch draws with F3DEX3, so the ROM never matches the original. Check data changes with `.\tools\diff.ps1` on the functions that use them.

@@ -5,7 +5,6 @@
 #
 # An agent drops .agent/queue/<id>.req containing one line, e.g.
 #   make
-#   make -NonMatching
 #   make -Version eu -Rebuild
 #   extract
 #   diff func_80092ADC_A1A8C func_80092BBC_A1B6C --show=target

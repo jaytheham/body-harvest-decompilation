@@ -61,7 +61,7 @@ jobs:
             cp rom-assets/baserom.${{ matrix.version }}.z64 baserom.${{ matrix.version }}.z64
             echo "ROM_AVAILABLE=true" >> $GITHUB_ENV
           else
-            echo "::warning::BH_ROM_ASSETS_PAT not set - skipping ROM fetch and build verification (pull requests from forks never receive it)"
+            echo "::warning::BH_ROM_ASSETS_PAT not set - skipping the ROM fetch and build (pull requests from forks never receive it)"
             echo "ROM_AVAILABLE=false" >> $GITHUB_ENV
           fi
 
@@ -73,8 +73,8 @@ jobs:
       - name: Install Python dependencies
         run: pip3 install -r requirements.txt
 
-      # The model and texture segments (intro_models onwards) are extracted as one bin each (tools/fast_yaml.py): the ROM
-      # still matches, and extracting and linking their thousands of split files would take most of the job.
+      # The model and texture segments (intro_models onwards) are extracted as one bin each (tools/fast_yaml.py): extracting
+      # and linking their thousands of split files would take most of the job.
       - name: Extract ROM
         if: env.ROM_AVAILABLE == 'true'
         run: make extract-fast VERSION=${{ matrix.version }}
@@ -87,7 +87,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ matrix.version }}-
 
-      - name: Build and verify ROM
+      - name: Build ROM
         if: env.ROM_AVAILABLE == 'true'
         run: make --jobs VERSION=${{ matrix.version }}
 

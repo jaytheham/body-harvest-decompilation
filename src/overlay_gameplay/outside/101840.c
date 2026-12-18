@@ -2341,12 +2341,7 @@ void func_800F8B24_107AD4(s32 arg0) {
 
 	if (walker->limbs[0].unk22 & 0x10) {
 		work.gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 		gSPPopMatrix(work.gfx, G_MTX_MODELVIEW);
-#else
-		work.gfx->words.w1 = G_MTX_MODELVIEW;
-		work.gfx->words.w0 = _SHIFTL(G_POPMTX, 24, 8);
-#endif
 	}
 }
 
@@ -2500,11 +2495,7 @@ void func_800F9118_1080C8(s32 arg0) {
 								terrain.value = 8; if (terrain.value == count) {}
 								if (terrain.value != count) {
 									gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-5]), 5, 0);
-#ifdef BH_F3DEX3
 									gSP1Triangle(terrain.gfx = displayListCursor++, 0, 1, 3, 0);
-#else
-									terrain.gfx = displayListCursor++; terrain.gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8); terrain.gfx->words.w1 = __gsSP1Triangle_w1f(0, 1, 3, 0);
-#endif
 									gSP1Triangle(displayListCursor++, 1, 4, 3, 0);
 									gSP1Triangle(displayListCursor++, 2, 3, 4, 0);
 								}

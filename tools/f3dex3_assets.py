@@ -1,6 +1,11 @@
-"""Translate model-bank commands (US and EU) to F3DEX3 in place, preserving segmented addresses."""
+"""Translate model-bank commands (US and EU) to F3DEX3 in place, preserving segmented addresses.
+
+Usage: f3dex3_assets.py <rom.z64> <link map> <bh.<version>.yaml>
+"""
 
 import re
+import sys
+from pathlib import Path
 from struct import Struct
 
 import yaml
@@ -199,3 +204,10 @@ def convert_rom_model_lists(rom, link_map, config):
         for first, last in ranges:
             patch_range(data, start + first, start + last)
     rom.write_bytes(data)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    rom, link_map, config = (Path(arg) for arg in sys.argv[1:])
+    convert_rom_model_lists(rom, link_map.read_text(encoding="utf-8"), config)

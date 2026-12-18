@@ -15,13 +15,13 @@ The Linux device shell **cannot see USB**. All cart access goes through a bridge
 tools/sc64req.sh deployer list                    # is the cart there?
 tools/sc64req.sh deployer info                    # boot mode, save type, firmware
 tools/sc64req.sh build eu                         # matching build, run on Windows
-tools/sc64req.sh build eu nonmatching SC64_PROFILE   # build with profiling + remote reboot support
+tools/sc64req.sh build eu SC64_PROFILE   # build with profiling + remote reboot support
 TIMEOUT=60 tools/sc64req.sh deployer upload --reboot build.eu/bh.eu.z64 --save-type eeprom4k
 TIMEOUT=30 tools/sc64req.sh deployer debug --no-writeback   # read the game's USB output for 30 s
 tools/sc64req.sh stop                             # close the bridge (it must be restarted by double-click)
 ```
 
-- **Use the EU build** (`build.eu/`). The console is PAL. Exception: F3DEX3 (`f3dex3` build token, `tools/sc64-profile.sh -f`) is US-only; the US ROM boots fine on the PAL console and runs its PAL video path (`osTvType` 0, 50 Hz), so its timings compare with EU, not with a US console.
+- **Use the EU build** (`build.eu/`). The console is PAL. A US ROM boots fine on the PAL console and runs its PAL video path (`osTvType` 0, 50 Hz), so its timings compare with EU, not with a US console.
 - **Always pass `--save-type eeprom4k`.**
 - `TIMEOUT` = seconds the command may run on Windows. Long-running commands like `debug` are killed at the timeout and their output so far is kept.
 - `WAIT` = seconds the script waits (default 150; the device shell's limit is 180). If it says `still running`, fetch later with `tools/sc64req.sh result <id>`.

@@ -249,13 +249,8 @@ DEFINES += -DVERSION_EU
 ASFLAGS += --defsym GLOBAL_JLABELS=1
 endif
 
-VERIFY = verify
-
-ifeq ($(NON_MATCHING),1)
+# The game draws with F3DEX3, so no build matches the retail ROM.
 DEFINES += -DNON_MATCHING
-VERIFY = no_verify
-PROGRESS_NONMATCHING = --non-matching
-endif
 
 CFLAGS := -G0 -fullwarn -Xcpluscomm -signed -nostdinc -non_shared -Wab,-r4300_mul
 CFLAGS += $(DEFINES)
@@ -316,20 +311,14 @@ endif
 
 default: all
 
-all: dirs $(VERIFY)
+all: dirs $(TARGET).z64
 
 dirs:
 	$(foreach dir,$(SRC_DIRS) $(ASM_DIRS) $(BIN_DIRS) $(if $(filter-out us,$(VERSION)),$(dir $(SHARED_C_FILES))),$(shell mkdir -p $(BUILD_DIR)/$(dir)))
 
 tools: $(RNC64) $(LIBRNCU)
 
-verify: $(TARGET).z64
-	@sha1sum --check $(BASENAME).$(VERSION).sha1
-
-no_verify: $(TARGET).z64
-	@echo "Skipping SHA1SUM check"
-
-progress: dirs $(VERIFY) progress.csv
+progress: dirs $(TARGET).z64 progress.csv
 
 splat: $(SPLAT)
 
@@ -396,6 +385,9 @@ $(BUILD_DIR)/$(SRC_DIR)/data/%.c.o: $(SRC_DIR)/data/%.c
 	$(call RUN,$(DCC) -c $(DCC_CFLAGS) -o $@ $<)
 	$(PRINT) "[$(GREEN)  data  $(NO_COL)]  $<\n"
 
+# Model display lists keep the original encoding; the ROM rule translates them to F3DEX3.
+$(BUILD_DIR)/$(ASSET_DIR)/%.gfx.inc.c.o: CFLAGS += -DBH_ASSET_GBI
+
 # Generated asset data: IDO, then drop its 16-byte padding of .data (the banks pack at 8 bytes)
 $(BUILD_DIR)/$(ASSET_DIR)/%.inc.c.o: $(ASSET_DIR)/%.inc.c
 	@mkdir -p $(@D)
@@ -417,10 +409,11 @@ $(TARGET).bin: $(TARGET).elf
 	@$(OBJCOPY) $(OBJCOPYFLAGS) $< $@
 	$(PRINT) "[$(CYAN) objcpy $(NO_COL)]  $<\n"
 
-# The header CRC is recomputed for every build, so a build of changed code boots. For the
-# original code it is the CRC the ROM already has.
-$(TARGET).z64: $(TARGET).bin
+# Translate the model display lists to F3DEX3 in the linked ROM (tools/f3dex3_assets.py), then
+# recompute the header CRC so the changed ROM boots.
+$(TARGET).z64: $(TARGET).bin $(TOOLS_DIR)/f3dex3_assets.py
 	@cp $< $@
+	@$(PYTHON) $(TOOLS_DIR)/f3dex3_assets.py $@ $(TARGET).map $(BASENAME).$(VERSION).yaml
 	@$(PYTHON) $(N64CRC) $@ > /dev/null
 
 $(BUILD_DIR)/$(LIBULTRA): $(LIBULTRA)
@@ -550,13 +543,13 @@ progress.csv: progress.main.csv progress.overlay1.csv
 	@rm $^
 
 progress.main.csv: $(TARGET).elf
-	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map _mainSegmentTextStart main_libultra_start_OFFSET main --version $(VERSION) $(PROGRESS_NONMATCHING) > $@
+	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map _mainSegmentTextStart main_libultra_start_OFFSET main --version $(VERSION) > $@
 #progress.lib.csv: $(TARGET).elf
-#	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map main_libultra_start_OFFSET _mainSegmentTextEnd lib --version $(VERSION) $(PROGRESS_NONMATCHING) > $@
+#	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map main_libultra_start_OFFSET _mainSegmentTextEnd lib --version $(VERSION) > $@
 progress.overlay_frontend.csv: $(TARGET).elf
-	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map _overlay1SegmentTextStart _overlay1SegmentTextEnd overlay_frontend --version $(VERSION) $(PROGRESS_NONMATCHING) > $@
+	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map _overlay1SegmentTextStart _overlay1SegmentTextEnd overlay_frontend --version $(VERSION) > $@
 #progress.overlay2.csv: $(TARGET).elf
-#	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map _overlay2SegmentTextStart _overlay2SegmentTextEnd overlay2 --version $(VERSION) $(PROGRESS_NONMATCHING) > $@
+#	$(PYTHON) $(TOOLS_DIR)/progress.py . $(TARGET).map _overlay2SegmentTextStart _overlay2SegmentTextEnd overlay2 --version $(VERSION) > $@
 
 # fake targets for better error handling
 $(SPLAT):

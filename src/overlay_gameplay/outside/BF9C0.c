@@ -2045,11 +2045,7 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 	}
 }
 
-#ifdef BH_F3DEX3
 #define TERRAIN_VERTEX_BATCH_LIMIT (G_MAX_VERTS / 2 - 1)
-#else
-#define TERRAIN_VERTEX_BATCH_LIMIT 15
-#endif
 
 static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
@@ -2070,28 +2066,10 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 				loadedPalette = palette;
 			}
 			texture = palette * TERRAIN_TEXTURES_PER_PALETTE + bucket;
-#ifdef BH_F3DEX3
 			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[texture * 2048]),
 			                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
 			                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 			tileState = -1;
-#else
-			/* Load both halves, then set the render tile directly to the first tile's state.
-			 * The load's pipe sync already makes the descriptor safe to change. */
-			gDPSetTextureImage(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1,
-			                   K0_TO_PHYS(&terrainTextures[texture * 2048]));
-			gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, G_TX_LOADTILE,
-			           0, G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD, G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD);
-			gDPLoadSync(displayListCursor++);
-			gDPLoadBlock(displayListCursor++, G_TX_LOADTILE, 0, 0, 1023, CALC_DXT(32, G_IM_SIZ_8b_BYTES));
-			gDPPipeSync(displayListCursor++);
-			tileState = tiles[index].flags & TERRAIN_TILE_STATE_MASK;
-			gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((tileState >> 6) & 1) * 128,
-			           G_TX_RENDERTILE, 0, (tileState >> 13) & 1, 5, G_TX_NOLOD,
-			           (tileState >> 14) & 1, 5, G_TX_NOLOD);
-			gDPSetTileSize(displayListCursor++, G_TX_RENDERTILE, 0, 0,
-			               31 << G_TEXTURE_IMAGE_FRAC, 63 << G_TEXTURE_IMAGE_FRAC);
-#endif
 			while (index) {
 				vertex = tiles[index].vertex;
 				next = tiles[index].next;
@@ -2115,7 +2093,6 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 						           (state >> 14) & 1, 5, G_TX_NOLOD);
 						tileState = state;
 					}
-#ifdef BH_F3DEX3
 					/* The four triangles of two adjacent tiles fit in one command.
 					 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
 					 */
@@ -2129,7 +2106,6 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 						i++;
 						continue;
 					}
-#endif
 					if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
 						gSP2Triangles(displayListCursor++, i, i + stride, i + 1, 0,
 						              i + 1, i + stride, i + stride + 1, 0);
@@ -3200,7 +3176,6 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 
 	n_alSynFreeFX(hiddenCount);
 
-#ifdef BH_F3DEX3
 	/* Two cache loads cover the 9x9 grid, sharing the row at the seam. */
 	{
 		Vtx *vertices = &vertexCursor[-81];
@@ -3235,41 +3210,6 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			}
 		}
 	}
-#else
-	for (batch = 3; batch >= 0; batch--) {
-		gSPVertex(displayListCursor++, OS_K0_TO_PHYSICAL(&vertexCursor[-0x1B] - batch * 0x12), 0x1B, 0);
-
-		for (row = 0; row < 2; row++) {
-			scratch.column = (u32)&flags[(s16)(6 - (batch * 2)) + row][0] * 0U;
-			do {
-				flag = &flags[(s16)(6 - (batch * 2)) + row][scratch.column];
-				if ((flag[0] & 2) && (flag[1] & 2) && (flags[(s16)(6 - (batch * 2)) + row + 1][scratch.column] & 2) && (flags[(s16)(6 - (batch * 2)) + row + 1][scratch.column + 1] & 2)) {
-					continue;
-				}
-				if ((flag[0] & 4) && (flag[1] & 4) && (flags[(s16)(6 - (batch * 2)) + row + 1][scratch.column] & 4) && (flags[(s16)(6 - (batch * 2)) + row + 1][scratch.column + 1] & 4)) {
-					continue;
-				}
-
-				tileBase = (s16)(row * 9);
-				if (((scratch.column % 2) + ((waterX / 0x200) % 2)) % 2) {
-					gSP1Triangle(displayListCursor++, (scratch.column + tileBase), (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 9, 0);
-					gSP1Triangle(displayListCursor++, (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 10, (scratch.column + tileBase) + 9, 0);
-				} else {
-					gSP1Triangle(displayListCursor++, (scratch.column + tileBase), (scratch.column + tileBase) + 1, (scratch.column + tileBase) + 10, 0);
-					gSP1Triangle(displayListCursor++, (scratch.column + tileBase), (scratch.column + tileBase) + 10, (scratch.column + tileBase) + 9, 0);
-				}
-			} while ((scratch.column = (s16)(scratch.column + 1)) < 8);
-
-			rowPhase = 0x40 - ((((batch * 2) + row + D_80052A8C) * (u16)3) & 0x7F);
-			worldX = BH_ABS((u32)rowPhase);
-			color = (0x78 - worldX) & 0xFF;
-
-			gDPSetKeyR(displayListCursor++, 0x80, color, 0);
-			if (((u32)displayListCursor & 1U) + ((u32)displayListCursor & 2U)) {}
-			gDPSetKeyGB(displayListCursor++, 0x80, color, 0, 0x80, color, 0);
-		}
-	}
-#endif
 }
 
 /* Rectangle bounding overlap test with parameter extraction */
@@ -3415,19 +3355,9 @@ void DrawShieldWalls(void) {
 	gDPSetEnvColor(displayListCursor++, 0x47, 0xA, 0xD4, 0x64);
 	gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, 0x62, 0xEF, 0xFF, 0xC8);
 	gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 	gDPSetTextureFilter(gfx, G_TF_BILERP);
-#else
-	gfx->words.w0 = _SHIFTL(G_SETOTHERMODE_H, 24, 8) | _SHIFTL(G_MDSFT_TEXTFILT, 8, 8) | 2; \
-	gfx->words.w1 = G_TF_BILERP;
-#endif
 	gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 	gSPTexture(gfx, 0x8000, 0x8000, 0, 0, G_ON);
-#else
-	gfx->words.w0 = _SHIFTL(G_TEXTURE, 24, 8) | G_ON; \
-	gfx->words.w1 = 0x80008000;
-#endif
 	gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(D_1003990), G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
 	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); \
@@ -3610,14 +3540,8 @@ void DrawShieldWalls(void) {
 
 					vertexCursor = &vertexCursor[8];
 
-#ifdef BH_F3DEX3
 					gfx = displayListCursor++;
 					gSP1Triangle(gfx, 0, 1, 2, 0);
-#else
-					gfx = displayListCursor++; \
-					gfx->words.w1 = __gsSP1Triangle_w1f(0, 1, 2, 0); \
-	gfx->words.w0 = _SHIFTL(G_TRI1,24,8);
-#endif
 					gSP1Triangle(displayListCursor++, 1, 2, 3, 0);
 					gSP1Triangle(displayListCursor++, 4, 5, 6, 0);
 					gSP1Triangle(displayListCursor++, 5, 6, 7, 0);

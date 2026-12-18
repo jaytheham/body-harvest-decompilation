@@ -22,7 +22,12 @@
 #define	_GBI_H_
 
 
-#ifdef BH_F3DEX3
+/*
+ * The game draws with F3DEX3. Only the extracted model display lists (the generated .gfx.inc.c files) are
+ * compiled with BH_ASSET_GBI, which keeps the original F3DEX encoding below: the build translates
+ * them to F3DEX3 in the linked ROM (tools/f3dex3_assets.py), preserving their segmented addresses.
+ */
+#ifndef BH_ASSET_GBI
 #include <f3dex3/body_harvest_gbi.h>
 #else
 
@@ -4380,6 +4385,6 @@ ERROR!! gSPInsertMatrix is no longer supported.
 #endif /* _LANGUAGE_C */
 
 
-#endif /* BH_F3DEX3 */
+#endif /* BH_ASSET_GBI */
 
 #endif /* _GBI_H_ */

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Send a request to the Windows SC64 bridge and wait for the result.
 # Usage: tools/sc64req.sh deployer <args...>      (TIMEOUT=sec env, default 60)
-#        tools/sc64req.sh build <us|eu> [nonmatching|matching] [DEFINE...]   (e.g. build eu nonmatching SC64_PROFILE; add f3dex3 for the US F3DEX3 renderer)
+#        tools/sc64req.sh build <us|eu> [DEFINE...]   (e.g. build eu SC64_PROFILE)
 #        tools/sc64req.sh power on|off|status   (N64 smart plug, tools/tuya_plug.py)
 #        tools/sc64req.sh result <id>            (fetch a request that outlived WAIT)
 # WAIT=sec limits how long this script waits (default 150, under the device shell's 180 s cap).
@@ -11,7 +11,7 @@ d=tools/windows/sc64/bridge; mkdir -p $d
 id=$(date +%s%N); t=${TIMEOUT:-60}
 case "$1" in
   deployer) shift; python3 -c 'import json,sys;print(json.dumps({"action":"deployer","args":sys.argv[2:],"timeout":int(sys.argv[1])}))' "$t" "$@" > $d/$id.tmp ;;
-  build) python3 -c 'import json,sys;print(json.dumps({"action":"build","version":sys.argv[2],"nonMatching":sys.argv[3]=="nonmatching","defines":[d for d in sys.argv[4:] if d!="f3dex3"],"f3dex3":"f3dex3" in sys.argv[4:],"timeout":int(sys.argv[1])}))' "${TIMEOUT:-900}" "$2" "${3:-matching}" "${@:4}" > $d/$id.tmp ;;
+  build) python3 -c 'import json,sys;print(json.dumps({"action":"build","version":sys.argv[2],"defines":sys.argv[3:],"timeout":int(sys.argv[1])}))' "${TIMEOUT:-900}" "$2" "${@:3}" > $d/$id.tmp ;;
   result) id=$2 ;;
   power) echo "{\"action\":\"power\",\"state\":\"$2\",\"timeout\":30}" > $d/$id.tmp ;;
   stop) echo '{"action":"stop"}' > $d/$id.tmp ;;

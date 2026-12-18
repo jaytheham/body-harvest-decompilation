@@ -107,11 +107,7 @@ Gfx *D_80140A28_14F9D8[6] = {
 BuildingHeightDecode D_80140A40_14F9F0[10] = {
 	{6, 0}, {5, 0x20000}, {4, 0x30000}, {3, 0x38000},
 	{2, 0x3C000}, {1, 0x3E000}, {0, 0x3F000}, {0, 0x3F800},
-#ifdef BH_F3DEX3
 	{0x80FF80, 0x3FFF0000}, {0x800080, 0x3FFF0000},
-#else
-	{0x800080, 0x1FF0000}, {0x800080, 0x1FF0000},
-#endif
 };
 
 u8 D_80140A90_14FA40[4] = {
@@ -2779,20 +2775,12 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
 
 	gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 	gSPMatrix(gfx, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-#else
-	gfx->words.w0 = (_SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW, 16, 8) | _SHIFTL(sizeof(Mtx), 0, 16)); gfx->words.w1 = K0_TO_PHYS(matrixCursor++);
-#endif
 
 	guOrtho(matrixCursor, -64.0f, 64.0f, 64.0f, -64.0f, 0.0f, (f32) type->unk14, 1.0f);
 
 	gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 	gSPMatrix(gfx, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-#else
-	gfx->words.w0 = (_SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION, 16, 8) | _SHIFTL(sizeof(Mtx), 0, 16)); gfx->words.w1 = K0_TO_PHYS(matrixCursor++);
-#endif
 
 	if (value & 0x80) {
 		if ((s32) type->model == (s32) D_5002D40) {

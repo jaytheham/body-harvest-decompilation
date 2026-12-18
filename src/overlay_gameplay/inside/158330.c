@@ -8320,11 +8320,7 @@ void func_80076A58_15EB18(u8 arg0, u16 *arg1, s32 *arg2, s16 *arg3, Gfx *arg4) {
 	s16 *scale;
 
 	matrices = (u8 *)&displayListCursor[2];
-#ifdef BH_F3DEX3
 	gSPSegment(cursor.gfx = displayListCursor++, 7, osVirtualToPhysical(matrices));
-#else
-	cursor.gfx = displayListCursor++; cursor.gfx->words.w0 = (_SHIFTL(G_MOVEWORD, 24, 8) | _SHIFTL(7 * 4, 8, 16) | G_MW_SEGMENT); cursor.gfx->words.w1 = osVirtualToPhysical(matrices);
-#endif
 
 	index = ((arg0 << 6) + 5) & ~5;
 	gSPBranchList(displayListCursor++, (void *)(0x07000000 + index));
@@ -8333,12 +8329,7 @@ void func_80076A58_15EB18(u8 arg0, u16 *arg1, s32 *arg2, s16 *arg3, Gfx *arg4) {
 	limit.count = arg0;
 	func_80076C08_15ECC8(arg2, arg1, arg3, matrixCursor);
 	cursor.gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 	gSPMatrix(cursor.gfx, K0_TO_PHYS(matrixCursor), G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-#else
-	cursor.gfx->words.w0 = (_SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW, 16, 8) | sizeof(Mtx));
-	cursor.gfx->words.w1 = K0_TO_PHYS(matrixCursor);
-#endif
 	matrixCursor++;
 
 	if (limit.count > 0) {

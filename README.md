@@ -26,23 +26,19 @@ Place your **US** ROM at `baserom.us.z64` in the repository root, then run:
 
 The first command automatically downloads pinned, SHA256-checked Windows tools and installs the extraction libraries in `tools/windows/venv`. Nothing is installed globally and no environment activation is needed. Initial setup needs internet access; subsequent extractions and builds work offline. You can also run `.\tools\setup.ps1` separately to prepare the tools before supplying the ROM.
 
-A successful matching build prints `build/bh.us.z64: OK`. Builds are incremental and use up to four workers. Options:
+A successful build prints `Built build/bh.us.z64`. This branch draws with the F3DEX3 renderer in both versions, so its ROMs do not match the retail cartridges and no build checks them against `bh.<version>.sha1`. See the [renderer notes and performance results](docs/performance/f3dex3.md). Builds are incremental and use up to four workers. Options:
 
 ```powershell
 .\tools\make.ps1 -Jobs 4
 .\tools\make.ps1 -Rebuild
-.\tools\make.ps1 -NonMatching
-.\tools\make.ps1 -F3dex3
 .\tools\make.ps1 -VerboseBuild
 ```
-
-`-F3dex3` selects the F3DEX3 renderer for a native custom build of either version: `build/bh.us.z64`, or `build.eu/bh.eu.z64` with `-Version eu`. See the [renderer notes and performance results](docs/performance/f3dex3.md).
 
 The scripts locate the repository relative to themselves, so they also work when launched from another directory or from a checkout with spaces in its name. If PowerShell blocks scripts, invoke them with `powershell -ExecutionPolicy Bypass -File .\tools\extract.ps1` (and similarly for `make.ps1`); this applies only to that process.
 
 Native builds support both versions; pass `-Version eu` to both scripts for the EU ROM, which builds into `build.eu/`. The existing Linux/Docker workflow remains available, including `.\tools\extract.ps1 -Docker` and `.\tools\make.ps1 -Docker` for an already running `bh-container`. Other development scripts such as `diff.ps1` still use Docker.
 
-To skip splitting the model and texture segments (`intro_models` onwards) into thousands of textures, vertex arrays and display lists, run `.\tools\extract.ps1 -Fast` (or `make extract-fast`). Each of those segments is then extracted as a single bin, which cuts extraction and builds to well under a minute and still produces a matching ROM. Use a normal extraction when you want to edit those assets.
+To skip splitting the model and texture segments (`intro_models` onwards) into thousands of textures, vertex arrays and display lists, run `.\tools\extract.ps1 -Fast` (or `make extract-fast`). Each of those segments is then extracted as a single bin, which cuts extraction and builds to well under a minute and builds the same ROM. Use a normal extraction when you want to edit those assets.
 
 The local tool cache is ignored by Git. To reset setup, remove `tools/windows` and run the commands again. The compiler is [IDO 5.3 v1.2](https://github.com/decompals/ido-static-recomp/releases/tag/v1.2), with [Windows binutils v0.10](https://github.com/decompals/binutils-mips-ps2-decompals/releases/tag/v0.10). A standalone [MSYS runtime](https://repo.msys2.org/msys/x86_64/) DLL supports IDO, and portable [Tiny C](https://download.savannah.gnu.org/releases/tinycc/) builds the repository's RNC tools; no MSYS installation, Bash, Make, WSL, Docker, Visual Studio, or system C compiler is needed.
 
@@ -77,11 +73,7 @@ Now build the ROM:
 make --jobs
 ```
 
-If you did everything correctly, you'll be greeted with the following:
-
-```sh
-build/bh.us.z64: OK
-```
+If you did everything correctly, the ROM is at `build/bh.us.z64`.
 
 On Ubuntu 24.04, or wherever `clang` 16 or newer is on the PATH, the Makefile's syntax check rejects code that IDO accepts. Use gcc for that check instead: `make --jobs HOSTCC=gcc "HOSTCC_CHECK_FLAGS=-m32 -D__clang__"`. The `-D__clang__` makes gcc skip the boot assembly block in `src/core/1050.c`, which is guarded with `#ifndef __clang__` for IDO alone to read; without it gcc stops there.
 
@@ -103,7 +95,7 @@ From here you can run the `make extract` and `make --jobs` commands.
 
 ## Building `EU` Version
 
-Place `baserom.eu.z64` in the root of the repository, and suffix each `make` command with `VERSION=eu` (`make extract VERSION=eu`, then `make --jobs VERSION=eu`). The EU build uses its own `asm.eu`, `assets.eu` and `build.eu` directories, so both versions can be extracted side by side; a matching build prints `build.eu/bh.eu.z64: OK`. The EU build also compiles the C files in `src/core` and the files listed in `shared_overlay_files.txt` (with `-DVERSION_EU`), so that code is shared by both versions.
+Place `baserom.eu.z64` in the root of the repository, and suffix each `make` command with `VERSION=eu` (`make extract VERSION=eu`, then `make --jobs VERSION=eu`). The EU build uses its own `asm.eu`, `assets.eu` and `build.eu` directories, so both versions can be extracted side by side; the ROM is built at `build.eu/bh.eu.z64`. The EU build also compiles the C files in `src/core` and the files listed in `shared_overlay_files.txt` (with `-DVERSION_EU`), so that code is shared by both versions.
 
 # ROM Versions
 

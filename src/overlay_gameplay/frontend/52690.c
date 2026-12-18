@@ -244,11 +244,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		func_80004D38_5938();
 		func_800821E0_52690(0xFF, 0, 0);
 
-#ifdef BH_F3DEX3
 		gDPSetRenderMode(displayListCursor++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
-#else
-		{ gfx = displayListCursor++; gfx->words.w0 = _SHIFTL(G_SETOTHERMODE_L, 24, 8) | _SHIFTL(G_MDSFT_RENDERMODE, 8, 8) | (32 - G_MDSFT_RENDERMODE); gfx->words.w1 = G_RM_AA_XLU_SURF | G_RM_AA_XLU_SURF2; }
-#endif
 
 		sp104.unk4 = (u16)varFp * 0x190;
 		sp104.unk2 = (u16)varFp * 0x64;
@@ -271,15 +267,9 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		spB8 = matrixCursor;
 		func_800039D0_45D0(NULL, &sp114, NULL, matrixCursor);
 
-#ifdef BH_F3DEX3
 		gSPPerspNormalize(normalizeGfx = displayListCursor++, sp132);
 		gSPMatrix(projectionGfx = displayListCursor++, K0_TO_PHYS(D_8005BB3C), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 		gSPMatrix(modelviewGfx = displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-#else
-		{ normalizeGfx = displayListCursor++; normalizeGfx->words.w0 = _SHIFTL(G_MOVEWORD, 24, 8) | G_MW_PERSPNORM; normalizeGfx->words.w1 = sp132; }
-		{ projectionGfx = displayListCursor++; projectionGfx->words.w0 = _SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION, 16, 8) | sizeof(Mtx); projectionGfx->words.w1 = K0_TO_PHYS(D_8005BB3C); }
-		{ modelviewGfx = displayListCursor++; modelviewGfx->words.w0 = _SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW, 16, 8) | sizeof(Mtx); modelviewGfx->words.w1 = K0_TO_PHYS(matrixCursor++); }
-#endif
 
 		func_80082868_52D18(varFp & 0xF);
 		func_800823D8_52888(varS4, arg0);
@@ -292,23 +282,13 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 		func_800823C8_52878(&sp10C, &sp104, varFp);
 		guPerspective((Mtx *)matrixCursor, &sp132, 55.0f, 1.3333334f, 1.0f, 2000.0f, 1.0f);
 
-#ifdef BH_F3DEX3
 		gSPPerspNormalize(normalizeGfx = displayListCursor++, sp132);
 		gSPMatrix(projectionGfx = displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 		gSPMatrix(projectionGfx = displayListCursor++, K0_TO_PHYS(spB8), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
-#else
-		{ normalizeGfx = displayListCursor++; normalizeGfx->words.w0 = _SHIFTL(G_MOVEWORD, 24, 8) | G_MW_PERSPNORM; normalizeGfx->words.w1 = sp132; }
-		{ projectionGfx = displayListCursor++; projectionGfx->words.w0 = _SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION, 16, 8) | sizeof(Mtx); projectionGfx->words.w1 = K0_TO_PHYS(matrixCursor++); }
-		{ projectionGfx = displayListCursor++; projectionGfx->words.w0 = _SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION, 16, 8) | sizeof(Mtx); projectionGfx->words.w1 = K0_TO_PHYS(spB8); }
-#endif
 
 		func_800039D0_45D0(&sp124, &sp11C, NULL, matrixCursor);
 
-#ifdef BH_F3DEX3
 		gSPMatrix(modelviewGfx = displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-#else
-		{ modelviewGfx = displayListCursor++; modelviewGfx->words.w0 = _SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW, 16, 8) | sizeof(Mtx); modelviewGfx->words.w1 = K0_TO_PHYS(matrixCursor++); }
-#endif
 
 		func_800039D0_45D0(&sp12C, NULL, NULL, matrixCursor);
 
@@ -322,11 +302,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 
 		for (varS0 = varV0_2; varS0 < varS1; varS0++) {
 			func_800829E4_52E94(varS0);
-#ifdef BH_F3DEX3
 			gSPMatrix(digitGfx = displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-#else
-			{ digitGfx = displayListCursor++; digitGfx->words.w0 = _SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW, 16, 8) | sizeof(Mtx); digitGfx->words.w1 = K0_TO_PHYS(matrixCursor); }
-#endif
 		}
 
 		matrixCursor++;
@@ -380,11 +356,7 @@ s32 ShowTransitionToNextLevel(s32 arg0, s32* arg1) {
 				varS4++;
 			}
 
-#ifdef BH_F3DEX3
 			gSPViewport(gfx = displayListCursor++, OS_PHYSICAL_TO_K0(currentViewport));
-#else
-			{ gfx = displayListCursor++; gfx->words.w0 = _SHIFTL(G_MOVEMEM, 24, 8) | _SHIFTL(G_MV_VIEWPORT, 16, 8) | sizeof(Vp); gfx->words.w1 = (u32)OS_PHYSICAL_TO_K0(currentViewport); }
-#endif
 			func_8000B044_BC44();
 		} else if ((varS4 == tempS6) && !(currentControllerStates[0].button & (BUTTON_A | BUTTON_START))) {
 			spD0 = 1;
@@ -4318,11 +4290,7 @@ void func_80090648_60AF8(void) {
 	u16 perspNorm;
 
 	gDPPipeSync(displayListCursor++);
-#ifdef BH_F3DEX3
 	BeginLegacyLinePass();
-#else
-	gSPLoadUcode(displayListCursor++, &graphicsUcodeTextPhysical, &graphicsUcodeDataPhysical);
-#endif
 
 	func_80011E14_12A14(0);
 	func_80004CC8_58C8();

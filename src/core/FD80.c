@@ -52,7 +52,6 @@ u64 D_80065F78;
 u64 D_80066780;
 u64 D_80068328;
 
-#ifdef BH_F3DEX3
 #define VIEWPORT_Y_SCALE(y) (-(y))
 #define VIEWPORT_Z (G_NEW_MAXZ / 2)
 
@@ -269,10 +268,6 @@ void EmitF3dex3LookAt(Gfx *gfx, const LookAt *lookAt) {
 	bcopy(packed, storage, sizeof(packed));
 	gDma2p(gfx, G_MOVEMEM, storage, sizeof(packed), G_MV_LIGHT, 8);
 }
-#else
-#define VIEWPORT_Y_SCALE(y) (y)
-#define VIEWPORT_Z 511
-#endif
 
 s16 D_80031B50_32750 = 0;
 s32 __osSiAccessQueueEnabled = 0;
@@ -386,9 +381,7 @@ void CreateMessageQueues(void) {
 	osCreateMesgQueue(&displayListDoneMesgQueue, &displayListDoneMesgBuffer, 1);
 	osCreateMesgQueue(&controllerInitDoneMesgQueue, &controllerInitDoneMesgBuffer, 1);
 	osCreateMesgQueue(&gfxSchedulerMesgQueue, gfxSchedulerMesgBuffer, 8);
-#ifdef BH_F3DEX3
 	osCreateMesgQueue(&partialFrameDoneQueue, partialFrameDoneBuffer, ARRAY_COUNT(partialFrameDoneBuffer));
-#endif
 	osCreateMesgQueue(&audioRomDmaMesgQueue, &audioRomDmaMesgBuffer, 1);
 	osCreateMesgQueue(&piManagerCommandQueue, piManagerCommandBuffer, 8);
 }
@@ -398,9 +391,7 @@ void func_8000F368_FF68(void) {
 	D_8005BB28 = (s32)D_8005BB20;
 	D_8005BB3C = (s32)(D_8005BB20 + 0x180);
 	D_8005BB40 = (s32)(D_8005BB20 + 0x200);
-#ifdef BH_F3DEX3
 	linePassStart = NULL;
-#endif
 	displayListCursor = (Gfx *)(D_8005BB20 + 0x280);
 	D_8005BB30 = (Gfx *)(D_8005BB20 + 0xE380);
 	vertexCursor = (Vtx *)(D_8005BB20 + 0xF500);
@@ -415,31 +406,17 @@ void func_8000F368_FF68(void) {
 
 void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	BhGfxTask *task;
-#ifdef BH_F3DEX3
 	BhGfxTask *lineTask;
-#endif
 
 	PrepareFrameForSubmit(arg0->unk88);
-#ifndef BH_F3DEX3
-	osWritebackDCacheAll();
-#endif
 	arg0->list.t.data_ptr = (u64 *)&D_8005BB20[0x280];
 	task = arg0;
 	task->list.t.data_size = (u32)(((s32)displayListCursor - (s32)D_8005BB20 - 0x280) >> 3) * 8;
 	task->list.t.type = 1;
-#ifdef BH_F3DEX3
 	task->list.t.flags = OS_TASK_DP_WAIT;
-#else
-	task->list.t.flags = 6;
-#endif
 	task->list.t.ucode_boot_size = (u32)((u8 *)rspbootTextEnd - (u8 *)rspbootTextStart);
-#ifdef BH_F3DEX3
 	task->list.t.ucode = (u64 *)f3dex3Text;
 	task->list.t.ucode_data = (u64 *)f3dex3Data;
-#else
-	task->list.t.ucode = D_8002DEE0_2EAE0;
-	task->list.t.ucode_data = (u64 *)D_8003E860_3F460;
-#endif
 	task->list.t.ucode_size = 0x1000;
 	task->list.t.ucode_data_size = 0x800;
 	task->list.t.ucode_boot = (u64 *)rspbootTextStart;
@@ -457,16 +434,12 @@ void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	if (hasFreeFramebuffer && task->framebuffer == task->unk88) {
 		task->flags |= OS_SC_FREE_FRAMEBUFFER;
 	}
-#ifdef BH_F3DEX3
 	lineTask = PrepareLegacyLineTask(task);
 	osWritebackDCacheAll();
-#endif
 	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, 1);
-#ifdef BH_F3DEX3
 	if (lineTask != NULL) {
 		osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)lineTask, 1);
 	}
-#endif
 	if (D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
 		osScNotifyTaskReady(&scheduler);
 	}
@@ -595,10 +568,8 @@ void func_8000F6B0_102B0(void *arg0) {
 			
 		}
 
-#ifdef BH_F3DEX3
 		while (osRecvMesg(&partialFrameDoneQueue, NULL, OS_MESG_NOBLOCK) == 0) {
 		}
-#endif
 		osRecvMesg(&gfxSchedulerMesgQueue, (OSMesg *)&message, OS_MESG_BLOCK);
 
 		switch (message->type) {
@@ -969,11 +940,7 @@ static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end) {
 			}
 			break;
 		case G_MOVEMEM:
-#ifdef BH_F3DEX3
 			if ((gfx->words.w0 & 0xFF) == G_MV_VIEWPORT) {
-#else
-			if (((gfx->words.w0 >> 16) & 0xFF) == G_MV_VIEWPORT) {
-#endif
 				address = gfx->words.w1 & 0x0FFFFFFF;
 				if (address == K0_TO_PHYS(&D_800314D0_320D0[0])) {
 					gfx->words.w1 = K0_TO_PHYS(&hiresScreenViewports[0]);

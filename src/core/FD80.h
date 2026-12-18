@@ -44,9 +44,7 @@ s32 IsHiresFramebuffer(void *framebuffer);
 void *HiresDisplayImage(void *framebuffer);
 void SyncViToDisplayedImage(void *image);
 void PrepareFrameForSubmit(void *framebuffer);
-#ifdef BH_F3DEX3
 void BeginLegacyLinePass(void);
-#endif
 s32 CopyHiresFramebuffer(void *from, void *to);
 s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows);
 void ClearHiresFramebuffers(void);

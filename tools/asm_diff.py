@@ -29,10 +29,8 @@ target is control flow.
 Running the differ as a subprocess rather than importing it keeps this tool
 free of the vendored tool's dependency set and its import-time side effects.
 
-The differ compares the base ROM with the built ROM. A default build assembles
-every nonmatching function from its original ``.s``, so it matches by
-construction and a batch finds no differences; diff C bodies with a
-``--non-matching`` build.
+The differ compares the base ROM with the built ROM. Every build defines
+NON_MATCHING, so C bodies are compiled in place of their original ``.s``.
 """
 import argparse
 import collections
@@ -246,10 +244,7 @@ def main():
             lines += [f"- `{n}`" for n in failures[:20]]
             lines.append("")
         if not totals and not failures:
-            lines += ["No differences: the build assembles every nonmatching "
-                      "function from its original .s, so it matches by "
-                      "construction. Diff C bodies with a --non-matching build.",
-                      ""]
+            lines += ["No differences.", ""]
         lines += ["| class | differing instructions |", "|---|---:|"]
         order = ("BRANCH", "OPCODE", "IMMEDIATE", "STACK", "REGISTER",
                  "REGISTER_CATEGORY", "REMOVED", "ADDED")

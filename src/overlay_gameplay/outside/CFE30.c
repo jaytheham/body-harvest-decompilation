@@ -7707,26 +7707,11 @@ void func_800D8190_E7140(void) {
 		alpha = entry->unk4;
 		tailHeight = entry->unk2;
 		gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 		gSP1Triangle(gfx, 4, 0, 2, 0);
-#else
-		gfx->words.w1 = __gsSP1Triangle_w1f(4, 0, 2, 0);
-		gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8);
-#endif
 		gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 		gSP1Triangle(gfx, 4, 2, 3, 0);
-#else
-		gfx->words.w1 = __gsSP1Triangle_w1f(4, 2, 3, 0);
-		gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8);
-#endif
 		gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 		gSP1Triangle(gfx, 4, 3, 1, 0);
-#else
-		gfx->words.w1 = __gsSP1Triangle_w1f(4, 3, 1, 0);
-		gfx->words.w0 = _SHIFTL(G_TRI1, 24, 8);
-#endif
 		/* These zero-code uses set the register lifetime for the last triangle words. */
 		if ((alpha & 1) + (tailHeight & 1) + (alpha & 2) + (tailHeight & 2)) {
 		}
@@ -10904,11 +10889,7 @@ void func_800E5538_F44E8(void) {
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
 	gDPSetRenderMode(displayListCursor++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
 	gfx = displayListCursor++;
-#ifdef BH_F3DEX3
 	gSPSetGeometryMode(gfx, G_LIGHTING);
-#else
-	gfx->words.w0 = _SHIFTL(G_SETGEOMETRYMODE, 24, 8); gfx->words.w1 = G_LIGHTING;
-#endif
 
 	for (var_s2 = 0; var_s2 < D_80152C96; var_s2++) {
 		entry = &D_80152CA0[var_s2];
@@ -11430,11 +11411,7 @@ void func_800E6A38_F59E8(void)
 		if (((displayListCursor != 0) + ((u32)displayListCursor & 8) + ((u32)displayListCursor & 16)) |
 			(xOff == 0x0800) | (remain & 8)) {}
 		/* Keep the vertex upload on one source line for IDO's schedule. */
-#ifdef BH_F3DEX3
 		gSPVertex(packet = displayListCursor++, K0_TO_PHYS(vtx0), 6, 0);
-#else
-		packet = displayListCursor++; packet->words.w0 = _SHIFTL(G_VTX, 24, 8) | (6 << 10) | (6 * sizeof(Vtx) - 1); packet->words.w1 = K0_TO_PHYS(vtx0);
-#endif
 		if ((entry->unk0 & 1) | (entry->unk4 & 2) | (entry->unk8 & 4)) {}
 		packet = displayListCursor;
 		displayListCursor = &packet[1];

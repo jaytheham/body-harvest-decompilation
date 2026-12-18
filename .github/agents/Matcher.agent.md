@@ -62,7 +62,7 @@ Ignore git history, the current state is the best version of the code found so f
 
 `/ExampleFixes` folder contains .md files with examples of fixes that have been applied previously to solve specific patterns, search in here for specific cases.
 
-If build returns `build/bh.us.z64: OK` the function is matched and you can stop work. If you see `FAILED` the current assembly does not match the target, continue iterating.
+This branch draws with F3DEX3, so the ROM never matches the original. If `.\tools\diff.ps1` shows no differences for the function, it is matched and you can stop work. Otherwise the current assembly does not match the target: continue iterating.
 
 ## Finalize
 

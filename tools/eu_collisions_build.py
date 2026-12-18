@@ -11,14 +11,12 @@ requires a fixed, order-sensitive sequence:
       -> scan and write eu_ tags + NA aliases
       -> extract (apply the renamed labels)
       -> build
-      -> verify
 
 The clean/extract before the scan is the subtle part: an extraction that already
 carries eu_ tags renames the very labels the scan looks for, so scanning it finds
 nothing (or the wrong set).  Running the whole sequence here keeps it correct.
 
-    python tools/eu_collisions_build.py             # full pipeline + verify
-    python tools/eu_collisions_build.py --no-verify # stop after the build
+    python tools/eu_collisions_build.py
 """
 from __future__ import annotations
 
@@ -39,8 +37,6 @@ def run(*args: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--jobs", type=int, default=4, help="build parallelism")
-    ap.add_argument("--no-verify", action="store_true",
-                    help="skip the byte-exactness check after building")
     args = ap.parse_args()
 
     steps = [
@@ -51,8 +47,6 @@ def main() -> int:
         (PY, "tools/native_build.py", "build", "--version", "eu",
          "--jobs", str(args.jobs)),
     ]
-    if not args.no_verify:
-        steps.append((PY, "tools/verify_build.py", "--version", "eu"))
 
     for step in steps:
         rc = run(*step)

@@ -493,11 +493,7 @@ void DisplayTrees(void) {
 		CreateNearbyTreeFromPattern(0x18, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 4));
 	}
 
-#ifdef BH_F3DEX3
 	gSPMatrix(phasePacket = displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_LOAD | G_MTX_MODELVIEW | G_MTX_NOPUSH);
-#else
-	phasePacket = displayListCursor++; phasePacket->words.w0 = 0x01020040; phasePacket->words.w1 = K0_TO_PHYS(&D_80031160);
-#endif
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);

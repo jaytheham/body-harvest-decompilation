@@ -262,13 +262,11 @@ def build(args):
     if sources_file.exists():
         libultra_sources = json.loads(sources_file.read_text(encoding="utf-8"))
         libultra_includes = ["-Isrc/libultra/include", "-Isrc/libultra/include/PR", "-Isrc/libultra"]
-    if args.non_matching or args.f3dex3:
-        cflags.append("-DNON_MATCHING")
-    if args.f3dex3:
-        cflags.append("-DBH_F3DEX3")
+    # The game draws with F3DEX3, so no build matches the retail ROM.
+    cflags.append("-DNON_MATCHING")
     env = compiler_env()
-    # A separate fingerprint prevents reuse of Docker objects or objects from
-    # a different NON_MATCHING configuration on the first native build.
+    # A separate fingerprint prevents reuse of Docker objects or objects built
+    # with different flags on the first native build.
     marker = build_dir / ".native-config"
     tool_sources = (Path(__file__), ROOT / "tools/asm-processor/asm_processor.py",
                     ROOT / "tools/asm-processor/prelude.inc", ROOT / "tools/image_converter.py", ROOT / "tools/trim_ido_data.py",
@@ -332,8 +330,9 @@ def build(args):
                 libultra_config = libultra_sources.get(source.stem, {}) if source.parent.as_posix() == "src/libultra" else {}
                 optimization = libultra_config.get("optimization", "-O2")
                 source_cflags = [*libultra_includes, *cflags] if libultra_config else cflags
-                if args.f3dex3 and source.name.endswith(".gfx.inc.c"):
-                    source_cflags = [flag for flag in source_cflags if flag != "-DBH_F3DEX3"]
+                if source.name.endswith(".gfx.inc.c"):
+                    # Model display lists keep the original encoding; convert_rom_model_lists translates them below.
+                    source_cflags = [*source_cflags, "-DBH_ASSET_GBI"]
                 if libultra_config.get("signed_char") is False:
                     source_cflags = [flag for flag in source_cflags if flag != "-signed"]
                 global_asm = "GLOBAL_ASM" in source.read_text(encoding="utf-8")
@@ -428,23 +427,14 @@ def build(args):
     run([binutils / "mips-ps2-decompals-objcopy.exe", "-O", "binary", elf, f'{paths["build"]}/bh.{args.version}.bin'], quiet=args.quiet)
     rom = build_dir / f"bh.{args.version}.z64"
     shutil.copyfile(build_dir / f"bh.{args.version}.bin", rom)
-    if args.f3dex3:
-        from f3dex3_assets import convert_rom_model_lists
-        link_map = elf.replace(".elf", ".map")
-        convert_rom_model_lists(rom, (ROOT / link_map).read_text(encoding="utf-8"),
-                                ROOT / f"bh.{args.version}.yaml")
+    from f3dex3_assets import convert_rom_model_lists
+    link_map = elf.replace(".elf", ".map")
+    convert_rom_model_lists(rom, (ROOT / link_map).read_text(encoding="utf-8"),
+                            ROOT / f"bh.{args.version}.yaml")
     marker.write_text(config)
-    # The header CRC is recomputed for every build, so a build of changed code boots. For the
-    # original code it is the CRC the ROM already has.
+    # The header CRC is recomputed for every build, so the changed ROM boots.
     run([sys.executable, "tools/n64crc.py", rom], quiet=True)
-    if args.non_matching or args.f3dex3:
-        print("Skipping SHA1 check (NON_MATCHING).")
-    else:
-        expected = (ROOT / f"bh.{args.version}.sha1").read_text().split()[0].lower()
-        actual = hashlib.sha1(rom.read_bytes()).hexdigest()
-        print(f'{paths["build"]}/bh.{args.version}.z64: {"OK" if actual == expected else "FAILED"}', flush=True)
-        if actual != expected:
-            raise RuntimeError(f"bh.{args.version}.z64 does not match bh.{args.version}.sha1 (built {actual}, expected {expected})")
+    print(f'Built {paths["build"]}/bh.{args.version}.z64', flush=True)
 
 
 def main():
@@ -452,8 +442,6 @@ def main():
     parser.add_argument("action", choices=("setup", "extract", "build"))
     parser.add_argument("--version", choices=("us", "eu"), default="us")
     parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 4))
-    parser.add_argument("--non-matching", action="store_true")
-    parser.add_argument("--f3dex3", action="store_true")
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--fast", action="store_true",

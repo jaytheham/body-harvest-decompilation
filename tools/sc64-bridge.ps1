@@ -3,7 +3,7 @@
 # tools\windows\sc64\bridge\*.req.json and writes <id>.out.txt + <id>.done.json.
 #
 # Request JSON: {"action":"deployer","args":["upload","build.eu\\bh.eu.z64"],"timeout":60}
-#               {"action":"build","version":"eu","nonMatching":false,"defines":["SC64_PROFILE"],"f3dex3":false,"timeout":900}
+#               {"action":"build","version":"eu","defines":["SC64_PROFILE"],"timeout":900}
 #               {"action":"power","state":"on|off|status"}
 #               {"action":"stop"}
 # Paths in args are relative to the repo root. Long-running commands (e.g. "debug")
@@ -46,8 +46,6 @@ while ($true) {
                 }
                 'build' {
                     $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $repo 'tools\make.ps1'), '-Version', $r.version)
-                    if ($r.nonMatching) { $a += '-NonMatching' }
-                    if ($r.f3dex3) { $a += '-F3dex3' }
                     if ($r.defines) { $a += '-Define'; $a += ($r.defines -join ',') }
                     $res = Invoke-Logged 'powershell.exe' $a $out $timeout
                 }

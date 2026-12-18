@@ -30,7 +30,7 @@ These do not depend on where anything is linked:
 
 ## Custom builds
 
-A build of changed code uses the same sources, Makefile, linker script and symbol files as the matching build: there is no separate mode. `.\tools\make.ps1` (or `make`) builds it and reports `FAILED` only because the ROM is no longer the original; the ROM is complete, and its header CRC is recomputed on every build so it boots. `-NonMatching` just skips the SHA1 check.
+Every build on this branch is a custom build: the game draws with F3DEX3, so `.\tools\make.ps1` (or `make`) builds a ROM that does not match the original and checks no SHA1. The ROM is complete, and its header CRC is recomputed on every build so it boots.
 
 Every variable is defined where it lives. Where IDO's layout rules get in the way, the C works around them rather than the build: in F9230.c, `D_801575C8` and `D_801575CC` follow a function static, and IDO lays out BSS in order of first use, so they are defined after that function, and the function before it reaches `D_801575CC` through a second name, `D_801575CC_Turn` (undefined_syms).
 

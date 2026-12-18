@@ -17,7 +17,7 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 ## Powershell Tools
 
 - Extract the ROM: `.\tools\extract.ps1`, this extracts everything defined in the yaml, file which takes many minutes to build, avoid it. Use `.\tools\extract.ps1 -Fast` to extract only what is needed for building.
-- Build the ROM: `.\tools\make.ps1`. Important: This is the only correct way to build your C code, it ensures all symbols are correctly linked and produces a true comparison of the current vs the target.
+- Build the ROM: `.\tools\make.ps1`. Important: This is the only correct way to build your C code, it ensures all symbols are correctly linked.
 - Compare target and your current assembly for a specific function after building:
  `.\tools\diff.ps1 <target function name> <next function name>"`.
  E.g. `.\tools\diff.ps1 func_80092ADC_A1A8C func_80092BBC_A1B6C`. Functions are named like `func_<RAM address>_<ROM address>`.
@@ -28,7 +28,7 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 - Per-function CPU time and calls per frame (headless ares profiler, runs in the Linux shell): `bash tools/ares-cpu-profiler/run.sh build/bh.us.z64 build/bh.us.elf build/cpuprof/greece 10`, read `docs/cpu-profiling.md`
 - Frame timings on the real N64 (SummerCart64 over USB, bridge must be running): `tools/sc64-profile.sh -b 60 build.eu/sc64prof/<name>`, read `docs/summercart64.md` first
 
-`#ifdef NON_MATCHING` wrapped code is not included in the normal build.
+Every build defines `NON_MATCHING`, so `#ifdef NON_MATCHING` wrapped code is included.
 
 C files are UTF-8
 Line endings are LF
@@ -37,4 +37,4 @@ Line endings are LF
 - Remove unnecessary casts.
 - Prefer using existing gfx macros (gSP...) instead of manual gfx property setting (gfx->words.w0 = ...) where they produce the same, matching output.
 
-If build returns `build/bh.us.z64: OK` all code is matching the original. If you see `FAILED` the current assembly does not match the target.
+This branch draws with the F3DEX3 renderer, so the built ROM never matches the original and the build does not check it. Use `.\tools\diff.ps1` to compare individual functions.
