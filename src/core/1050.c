@@ -18,8 +18,6 @@
  */
 #ifndef __clang__
 #pragma GLOBAL_ASM("src/core/entry.s")
-/* AudioCmdCreateLines (declared in src/libultra/synthInternals.h). */
-#pragma GLOBAL_ASM("src/core/audiocmdlines.s")
 /* CacheCreateLines (declared in src/core/1050.h). */
 #pragma GLOBAL_ASM("src/core/cachelines.s")
 #define AUDIO_CMD_BUFFER_SIZE 0x8000 /* each of audioCmdBuffers, allocated in func_80000450_1050 */
