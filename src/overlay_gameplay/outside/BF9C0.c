@@ -1997,6 +1997,79 @@ typedef struct {
 	s32 roadLimit;
 } TerrainDrawQueue;
 
+/* IsRectangleVisibleFromCamera's plane bounds for 256-unit extended terrain tiles, set up once
+ * per region. valid is 0 when its plane test would not apply. */
+typedef struct TerrainTileCone {
+	s32 valid;
+	s32 eyeX, eyeZ;
+	s32 leftX, leftZ, rightX, rightZ;
+	s32 leftMin, leftMax, rightMin, rightMax;
+} TerrainTileCone;
+
+static void prepareTerrainTileCone(TerrainTileCone *cone) {
+	s32 a, b;
+
+	cone->valid = sDrawingExtendedTerrain && cullDisabled == 0 && cullConeAngle > 0 && cullConeAngle <= 0x8000 &&
+		terrainConePlanes.yaw == (s16)(0x4000 - cameraViewYaw) && terrainConePlanes.cone == cullConeAngle;
+	if (!cone->valid) {
+		return;
+	}
+	cone->eyeX = D_80052B2C->unk0;
+	cone->eyeZ = D_80052B2C->unk8;
+	cone->leftX = -terrainConePlanes.leftZ;
+	cone->leftZ = terrainConePlanes.leftX;
+	cone->rightX = terrainConePlanes.rightZ;
+	cone->rightZ = -terrainConePlanes.rightX;
+	a = cone->leftX * 256;
+	b = cone->leftZ * 256;
+	cone->leftMax = (a > 0 ? a : 0) + (b > 0 ? b : 0);
+	cone->leftMin = (a < 0 ? a : 0) + (b < 0 ? b : 0);
+	a = cone->rightX * 256;
+	b = cone->rightZ * 256;
+	cone->rightMax = (a > 0 ? a : 0) + (b > 0 ? b : 0);
+	cone->rightMin = (a < 0 ? a : 0) + (b < 0 ? b : 0);
+}
+
+/* visibleTerrainRect(slot, x, z, 256) for extended terrain. Tiles wholly inside or outside the
+ * cone are decided here with IsRectangleVisibleFromCamera's own arithmetic; the rest go to it. */
+static s32 extendedTileVisible(TerrainTileCone *cone, u8 *slot, s16 x, s16 z) {
+	s32 visible, diff, dx, dz, left, right;
+
+	if (*slot) {
+		D_8014F854 = *slot - 1;
+		return D_8014F854;
+	}
+	dx = x - cone->eyeX;
+	dz = z - cone->eyeZ;
+	diff = -dx - 128;
+	if ((diff >= 0 ? diff : -diff) < 256) {
+		diff = -dz - 128;
+		if ((diff >= 0 ? diff : -diff) < 256) {
+			/* The camera is over the tile. */
+			D_8014F854 = 1;
+			*slot = 2;
+			return 1;
+		}
+	}
+	if (x + 256 <= 32767 && z + 256 <= 32767 && dx >= -32767 && dz >= -32767 && dx + 256 <= 32767 && dz + 256 <= 32767) {
+		left = cone->leftX * dx + cone->leftZ * dz;
+		right = cone->rightX * dx + cone->rightZ * dz;
+		if (left + cone->leftMax < -TERRAIN_WIDE_CONE_MARGIN || right + cone->rightMax < -TERRAIN_WIDE_CONE_MARGIN) {
+			D_8014F854 = 0;
+			*slot = 1;
+			return 0;
+		}
+		if (left + cone->leftMin > TERRAIN_WIDE_CONE_MARGIN && right + cone->rightMin > TERRAIN_WIDE_CONE_MARGIN) {
+			D_8014F854 = 1;
+			*slot = 2;
+			return 1;
+		}
+	}
+	visible = IsRectangleVisibleFromCamera(x, z, 256, 256);
+	*slot = visible + 1;
+	return visible;
+}
+
 /* Keep the visibility and road-capacity checks in their original traversal order. */
 static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32 firstVertex,
                                      s32 width, s32 height, u16 firstTile, u8 palette, u8 *visibility) {
@@ -2007,15 +2080,21 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 	Vtx *v;
 	TerrainTextureBatch *batch;
 	TerrainDrawTile *entry;
+	TerrainTileCone cone;
 
+	cone.valid = 0;
+	if (visibilityMode == 1) {
+		prepareTerrainTileCone(&cone);
+	}
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
 			vertex = firstVertex + y * sTerrainPatchSize + x;
 			v = &vertices[vertex];
 			mapIndex = firstTile + y * 256 + x;
 			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (visibilityMode == 1 && !visibleTerrainRect(&visibility[1 + y * 4 + x],
-			                                                v->v.ob[0], v->v.ob[2], 256)) {
+			if (visibilityMode == 1 && !(cone.valid ?
+				extendedTileVisible(&cone, &visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2]) :
+				visibleTerrainRect(&visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2], 256))) {
 				continue;
 			}
 
