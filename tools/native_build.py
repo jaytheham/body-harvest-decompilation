@@ -409,7 +409,8 @@ def build(args):
     from class_alignment import keep_class_alignment
     aligned_script = f'{paths["build"]}/bh.{args.version}.aligned.ld'
     (ROOT / aligned_script).write_text(keep_class_alignment((ROOT / linker_script).read_text(encoding="utf-8"),
-                                                            (ROOT / f"bh.{args.version}.yaml").read_text(encoding="utf-8")),
+                                                            (ROOT / f"bh.{args.version}.yaml").read_text(encoding="utf-8"),
+                                                            f"bh.{args.version}.yaml"),
                                        encoding="utf-8")
     ldflags = ["-T", aligned_script, "-T", paths["undefined"], "-T", undefined_auto,
                "-Map", f'{paths["build"]}/bh.{args.version}.map', "--no-check-sections"]

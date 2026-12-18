@@ -12,6 +12,11 @@ audio heap, whose voice states and command lists the audio thread reads alongsid
 globals, DMA buffer list and audio stack, and every change in the size of the gameplay overlays used
 to move it to a new set of data cache conflicts with them. CACHE_PHASE gives its offset from core's
 BSS modulo the 8 KiB data cache, chosen by measuring the Greece demo on hardware.
+
+The outside gameplay overlay's data, rodata and BSS follow its code, so every change in the size of that
+code moved all of them to new data cache indexes. Outdoor gameplay reads them together with core's data
+and the gameplay buffers, and a 0x50-byte change in code size alone changed CPU time per frame by 0.3 ms.
+Padding the end of the code keeps the data at DATA_PHASE from core's BSS start modulo the data cache.
 """
 import re
 
@@ -19,8 +24,24 @@ ALIGN = 0x40
 DCACHE_SIZE = 0x2000
 CACHE_PHASE = {"gameplay_buffers": ("_coreSegmentBssStart", 0x670)}
 
+# Offset of the outside gameplay overlay's data from the start of core's BSS, modulo the 8 KiB data
+# cache, by version (yaml file name). EU's was chosen by measuring the Greece demo on hardware; US's is
+# where its data started when this was added.
+DATA_PHASE = {"bh.eu.yaml": 0xA20, "bh.us.yaml": 0x1680}
 
-def keep_class_alignment(ld_text, yaml_text):
+
+def keep_data_phase(lines, phase):
+    """Pad the end of the outside overlay's code so that its data starts at phase from core's BSS."""
+    end = "_overlay_gameplay_outsideSegmentTextEnd"
+    for i, line in enumerate(lines):
+        if re.match(rf"\s*{end} = \.;", line):
+            indent = re.match(r"\s*", line).group(0)
+            lines.insert(i + 1, f"{indent}. += ({phase:#x} - (ABSOLUTE({end}) - ABSOLUTE(_coreSegmentBssStart))) & "
+                                f"{DCACHE_SIZE - 1:#x};")
+            return
+
+
+def keep_class_alignment(ld_text, yaml_text, yaml_name=None):
     classes = re.findall(r"-\s*\{name:\s*(\w+),\s*vram:\s*(0x[0-9A-Fa-f]+),\s*follows_classes:", yaml_text)
     lines = ld_text.split("\n")
     for name, vram in classes:
@@ -39,4 +60,6 @@ def keep_class_alignment(ld_text, yaml_text):
             last += 1
         expr = f"ALIGN({start}, {ALIGN:#x})" if offset == 0 else f"ALIGN({start} - {offset:#x}, {ALIGN:#x}) + {offset:#x}"
         lines.insert(last + 1, f"{indent}{start} = {expr};")
+    if yaml_name in DATA_PHASE:
+        keep_data_phase(lines, DATA_PHASE[yaml_name])
     return "\n".join(lines)
