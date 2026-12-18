@@ -8138,245 +8138,10 @@ void func_80113248_1221F8(VehicleInstance *arg0) {
 	}
 }
 
-// Sets vehicle is airborne flag, and other things?
-// AI - Updates vehicle physics flags (airborne, bridge, water) based on terrain and height checks
-void func_80113310_1222C0(VehicleInstance *arg0) {
-	VehicleType *type;
-	WeaponSpecEntry *tableEntry;
-	s16 sp4E;
-	s16 sp4C;
-	s16 sp4A;
-	s16 varA2;
-	s32 pad;
-	s32 wasAboveWater;
+static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ);
+static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ);
+static s32 TryTurnInPlace(VehicleInstance *arg0);
 
-	type = &vehicleTypes[arg0->typeIndex];
-	tableEntry = &D_80140768_14F718[type->weaponIndex];
-	wasAboveWater = waterLevel < arg0->positionY;
-
-	if ((arg0->typeIndex == VEHICLE_ADAM) || (type->typeFlags & 0x20000000)) {
-		func_8011DE60_12CE10(1);
-	}
-
-	GetSurfaceHeightsAt(arg0->positionX, arg0->positionZ, &sp4E, &sp4C, &sp4A);
-
-	if ((arg0->typeIndex == VEHICLE_ADAM) || (type->typeFlags & 0x20000000)) {
-		func_8011DE60_12CE10(0);
-	}
-
-	if (arg0->typeIndex == VEHICLE_ADAM) {
-		sp4E = func_800F9D24_108CD4(arg0->positionX, arg0->positionZ);
-	}
-
-	if (!(type->typeFlags & 0x100) && (sp4E < waterLevel)) {
-		sp4E = waterLevel;
-	}
-
-	varA2 = sp4E;
-	if ((arg0->flags & VEHICLE_FLAG_ON_BUILDING) && (sp4A >= sp4E)) {
-		varA2 = sp4A;
-	}
-
-	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
-		if ((varA2 + 0x32) < arg0->positionY) {
-			arg0->flags |= VEHICLE_FLAG_AIRBORNE;
-		} else if ((arg0->typeIndex != VEHICLE_ADAM) || ((varA2 - 0x20) < arg0->positionY) || (varA2 == sp4E)) {
-			SetVehiclePositionY(arg0, (f32)varA2);
-		}
-	} else {
-		if (arg0->positionY < varA2) {
-			func_80107890_116840(arg0);
-			func_80107970_116920(arg0, varA2);
-			SetVehiclePositionY(arg0, (f32)varA2);
-		} else if ((type->typeFlags & 0x20000000) && (arg0->positionY < waterLevel) && ((arg0 != D_80052B34) || (D_801591AC != 6))) {
-			if (arg0->unkA < tableEntry->unk8) {
-				if (!(type->typeFlags & 0x100)) {
-					func_80107890_116840(arg0);
-					func_80107970_116920(arg0, waterLevel);
-				} else if ((f32)tableEntry->unk2 < arg0->forwardSpeed) {
-					if (type->typeFlags & 0x20000) {
-						arg0->positionY = (type->height >> 1) + waterLevel + 1;
-					} else {
-						arg0->positionY = waterLevel + 1;
-						if (arg0->elevation < 0) {
-							arg0->elevation = 0;
-						}
-						if (arg0->unkA > 0) {
-							arg0->unkA -= 0x800;
-						}
-					}
-
-					if (arg0->incrementY < 0.0f) {
-						arg0->incrementY = 0.0f;
-					}
-				}
-			} else {
-				func_80123E90_132E40(arg0, (arg0->unkA - tableEntry->unk8) >> 3);
-			}
-		} else if ((type->typeFlags & 0x20000000) && (D_8015926C < (arg0->positionY - func_800F9F00_108EB0(arg0->positionX, arg0->positionZ)))) {
-			if (arg0->incrementY > 0.0f) {
-				arg0->incrementY = 0.0f;
-			}
-
-			if (!(type->typeFlags & 0x20000)) {
-				if (arg0->elevation > 0) {
-					arg0->elevation = 0;
-				}
-				if (arg0->unkA < 0) {
-					arg0->unkA += 0x800;
-				}
-			}
-
-			SetVehiclePositionY(arg0, (f32)(func_800F9F00_108EB0(arg0->positionX, arg0->positionZ) + D_8015926C));
-		}
-	}
-
-	if ((waterLevel >= arg0->positionY) && (arg0->typeIndex != VEHICLE_ADAM) && (arg0 == D_80052B34) && !(type->typeFlags & 0x10000000)) {
-		if (wasAboveWater) {
-			func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
-		} else if (((f64)arg0->forwardSpeed > 5.0) && (D_80052A8C & 1)) {
-			func_800E1F70_F0F20(arg0);
-			func_801372B4_146264(arg0->positionX, arg0->positionY, arg0->positionZ, 1);
-		}
-	}
-}
-
-// Sum the uphill terrain gradient at each of the vehicle's corners that sits on steep ground.
-// Returns 0 if none of the corners are on steep ground.
-static s32 GetSteepCornerGradient(VehicleInstance *arg0, f32 *gradX, f32 *gradZ) {
-	s32 i;
-	s32 found;
-	s16 cornerX;
-	s16 cornerZ;
-
-	found = 0;
-	*gradX = 0.0f;
-	*gradZ = 0.0f;
-	for (i = 0; i < 4; i++) {
-		cornerX = (s16)(s32)(vehicleCornerOffsetX[i] + arg0->realXPosition);
-		cornerZ = (s16)(s32)(vehicleCornerOffsetZ[i] + arg0->realZPosition);
-		if (GetTerrainCellSteepness(cornerX, cornerZ) >= 0xA) {
-			*gradX += (f32)((GetTerrainHeightFixed(cornerX + 0x80, cornerZ) >> 8) - (GetTerrainHeightFixed(cornerX - 0x80, cornerZ) >> 8));
-			*gradZ += (f32)((GetTerrainHeightFixed(cornerX, cornerZ + 0x80) >> 8) - (GetTerrainHeightFixed(cornerX, cornerZ - 0x80) >> 8));
-			found = 1;
-		}
-	}
-	return found;
-}
-
-// When a grounded vehicle is blocked by terrain too steep to climb, remove the uphill part of
-// its movement so it slides along the edge of the slope instead of stopping dead.
-// Head-on hits are left to the normal stop.
-// Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
-static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
-	f32 gradX;
-	f32 gradZ;
-	f32 len;
-	f32 into;
-	f32 slideX;
-	f32 slideZ;
-	f32 ratio;
-	s32 attempt;
-
-	if (!GetSteepCornerGradient(arg0, &gradX, &gradZ)) {
-		return 0;
-	}
-	len = sqrtf((gradX * gradX) + (gradZ * gradZ));
-	if (len < 1.0f) {
-		return 0;
-	}
-	gradX /= len;
-	gradZ /= len;
-
-	// Only handle movement going up the slope.
-	into = (moveX * gradX) + (moveZ * gradZ);
-	if (into <= 0.0f) {
-		return 0;
-	}
-
-	slideX = moveX - (gradX * into);
-	slideZ = moveZ - (gradZ * into);
-	ratio = sqrtf((slideX * slideX) + (slideZ * slideZ)) / sqrtf((moveX * moveX) + (moveZ * moveZ));
-	// Nearly head-on: just stop like before.
-	if (ratio < 0.17f) {
-		return 0;
-	}
-
-	for (attempt = 0; attempt < 2; attempt++) {
-		// Nudge slightly away from the slope so the blocked corner doesn't keep catching on it.
-		SetVehiclePositionX(arg0, vehiclePrevX + slideX - (gradX * into * 0.2f));
-		SetVehiclePositionZ(arg0, vehiclePrevZ + slideZ - (gradZ * into * 0.2f));
-		if (CheckVehicleCollision(arg0, 1) == 0) {
-			return ratio;
-		}
-		slideX *= 0.5f;
-		slideZ *= 0.5f;
-		ratio *= 0.5f;
-	}
-	return 0.0f;
-}
-
-// When a grounded vehicle is blocked by a building (or anything else), keep only the X or Z part
-// of its movement so it slides along the wall. Building footprints are aligned to the map grid,
-// so their walls run along X or Z. The axis with the most movement is tried first, at full and
-// then half distance. Head-on hits are left to the normal stop.
-// Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
-static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
-	f32 absX;
-	f32 absZ;
-	f32 moveLen;
-	f32 scale;
-	f32 kept;
-	s32 attempt;
-	s32 axis;
-	s32 useX;
-
-	absX = (moveX < 0.0f) ? -moveX : moveX;
-	absZ = (moveZ < 0.0f) ? -moveZ : moveZ;
-	moveLen = sqrtf((moveX * moveX) + (moveZ * moveZ));
-	if (moveLen <= 0.0f) {
-		return 0.0f;
-	}
-
-	for (attempt = 0; attempt < 2; attempt++) {
-		scale = (attempt == 0) ? 1.0f : 0.5f;
-		for (axis = 0; axis < 2; axis++) {
-			useX = ((axis == 0) == (absX >= absZ));
-			kept = ((useX ? absX : absZ) * scale) / moveLen;
-			// Nearly head-on: just stop like before.
-			if (kept < 0.17f) {
-				continue;
-			}
-			if (useX) {
-				SetVehiclePositionX(arg0, vehiclePrevX + (moveX * scale));
-				SetVehiclePositionZ(arg0, vehiclePrevZ);
-			} else {
-				SetVehiclePositionX(arg0, vehiclePrevX);
-				SetVehiclePositionZ(arg0, vehiclePrevZ + (moveZ * scale));
-			}
-			if (CheckVehicleCollision(arg0, 1) == 0) {
-				return kept;
-			}
-		}
-	}
-	return 0.0f;
-}
-
-// When a grounded vehicle is blocked, keep this frame's turning (at the previous position) so the
-// player can steer away from the obstacle instead of having to reverse. Returns 1 if that worked.
-static s32 TryTurnInPlace(VehicleInstance *arg0) {
-	s16 facing;
-
-	facing = arg0->facing;
-	if (facing == vehiclePrevFacing) {
-		return 0;
-	}
-	RevertVehicleMove(arg0);
-	arg0->facing = facing;
-	return CheckVehicleCollision(arg0, 1) == 0;
-}
-
-// US func_80113808_1227B8
 s32 ResolveVehicleCollision(VehicleInstance *arg0) {
 	f32 temp_f0;
 	f32 sp28;
@@ -9041,6 +8806,246 @@ s32 HasVehicleCornerGroundRisen(VehicleInstance *arg0, s32 arg1) {
 	}
 	return 0;
 }
+
+// Sets vehicle is airborne flag, and other things?
+// AI - Updates vehicle physics flags (airborne, bridge, water) based on terrain and height checks
+void func_80113310_1222C0(VehicleInstance *arg0) {
+	VehicleType *type;
+	WeaponSpecEntry *tableEntry;
+	s16 sp4E;
+	s16 sp4C;
+	s16 sp4A;
+	s16 varA2;
+	s32 pad;
+	s32 wasAboveWater;
+
+	type = &vehicleTypes[arg0->typeIndex];
+	tableEntry = &D_80140768_14F718[type->weaponIndex];
+	wasAboveWater = waterLevel < arg0->positionY;
+
+	if ((arg0->typeIndex == VEHICLE_ADAM) || (type->typeFlags & 0x20000000)) {
+		func_8011DE60_12CE10(1);
+	}
+
+	GetSurfaceHeightsAt(arg0->positionX, arg0->positionZ, &sp4E, &sp4C, &sp4A);
+
+	if ((arg0->typeIndex == VEHICLE_ADAM) || (type->typeFlags & 0x20000000)) {
+		func_8011DE60_12CE10(0);
+	}
+
+	if (arg0->typeIndex == VEHICLE_ADAM) {
+		sp4E = func_800F9D24_108CD4(arg0->positionX, arg0->positionZ);
+	}
+
+	if (!(type->typeFlags & 0x100) && (sp4E < waterLevel)) {
+		sp4E = waterLevel;
+	}
+
+	varA2 = sp4E;
+	if ((arg0->flags & VEHICLE_FLAG_ON_BUILDING) && (sp4A >= sp4E)) {
+		varA2 = sp4A;
+	}
+
+	if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
+		if ((varA2 + 0x32) < arg0->positionY) {
+			arg0->flags |= VEHICLE_FLAG_AIRBORNE;
+		} else if ((arg0->typeIndex != VEHICLE_ADAM) || ((varA2 - 0x20) < arg0->positionY) || (varA2 == sp4E)) {
+			SetVehiclePositionY(arg0, (f32)varA2);
+		}
+	} else {
+		if (arg0->positionY < varA2) {
+			func_80107890_116840(arg0);
+			func_80107970_116920(arg0, varA2);
+			SetVehiclePositionY(arg0, (f32)varA2);
+		} else if ((type->typeFlags & 0x20000000) && (arg0->positionY < waterLevel) && ((arg0 != D_80052B34) || (D_801591AC != 6))) {
+			if (arg0->unkA < tableEntry->unk8) {
+				if (!(type->typeFlags & 0x100)) {
+					func_80107890_116840(arg0);
+					func_80107970_116920(arg0, waterLevel);
+				} else if ((f32)tableEntry->unk2 < arg0->forwardSpeed) {
+					if (type->typeFlags & 0x20000) {
+						arg0->positionY = (type->height >> 1) + waterLevel + 1;
+					} else {
+						arg0->positionY = waterLevel + 1;
+						if (arg0->elevation < 0) {
+							arg0->elevation = 0;
+						}
+						if (arg0->unkA > 0) {
+							arg0->unkA -= 0x800;
+						}
+					}
+
+					if (arg0->incrementY < 0.0f) {
+						arg0->incrementY = 0.0f;
+					}
+				}
+			} else {
+				func_80123E90_132E40(arg0, (arg0->unkA - tableEntry->unk8) >> 3);
+			}
+		} else if ((type->typeFlags & 0x20000000) && (D_8015926C < (arg0->positionY - func_800F9F00_108EB0(arg0->positionX, arg0->positionZ)))) {
+			if (arg0->incrementY > 0.0f) {
+				arg0->incrementY = 0.0f;
+			}
+
+			if (!(type->typeFlags & 0x20000)) {
+				if (arg0->elevation > 0) {
+					arg0->elevation = 0;
+				}
+				if (arg0->unkA < 0) {
+					arg0->unkA += 0x800;
+				}
+			}
+
+			SetVehiclePositionY(arg0, (f32)(func_800F9F00_108EB0(arg0->positionX, arg0->positionZ) + D_8015926C));
+		}
+	}
+
+	if ((waterLevel >= arg0->positionY) && (arg0->typeIndex != VEHICLE_ADAM) && (arg0 == D_80052B34) && !(type->typeFlags & 0x10000000)) {
+		if (wasAboveWater) {
+			func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+		} else if (((f64)arg0->forwardSpeed > 5.0) && (D_80052A8C & 1)) {
+			func_800E1F70_F0F20(arg0);
+			func_801372B4_146264(arg0->positionX, arg0->positionY, arg0->positionZ, 1);
+		}
+	}
+}
+
+// Sum the uphill terrain gradient at each of the vehicle's corners that sits on steep ground.
+// Returns 0 if none of the corners are on steep ground.
+static s32 GetSteepCornerGradient(VehicleInstance *arg0, f32 *gradX, f32 *gradZ) {
+	s32 i;
+	s32 found;
+	s16 cornerX;
+	s16 cornerZ;
+
+	found = 0;
+	*gradX = 0.0f;
+	*gradZ = 0.0f;
+	for (i = 0; i < 4; i++) {
+		cornerX = (s16)(s32)(vehicleCornerOffsetX[i] + arg0->realXPosition);
+		cornerZ = (s16)(s32)(vehicleCornerOffsetZ[i] + arg0->realZPosition);
+		if (GetTerrainCellSteepness(cornerX, cornerZ) >= 0xA) {
+			*gradX += (f32)((GetTerrainHeightFixed(cornerX + 0x80, cornerZ) >> 8) - (GetTerrainHeightFixed(cornerX - 0x80, cornerZ) >> 8));
+			*gradZ += (f32)((GetTerrainHeightFixed(cornerX, cornerZ + 0x80) >> 8) - (GetTerrainHeightFixed(cornerX, cornerZ - 0x80) >> 8));
+			found = 1;
+		}
+	}
+	return found;
+}
+
+// When a grounded vehicle is blocked by terrain too steep to climb, remove the uphill part of
+// its movement so it slides along the edge of the slope instead of stopping dead.
+// Head-on hits are left to the normal stop.
+// Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
+static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
+	f32 gradX;
+	f32 gradZ;
+	f32 len;
+	f32 into;
+	f32 slideX;
+	f32 slideZ;
+	f32 ratio;
+	s32 attempt;
+
+	if (!GetSteepCornerGradient(arg0, &gradX, &gradZ)) {
+		return 0;
+	}
+	len = sqrtf((gradX * gradX) + (gradZ * gradZ));
+	if (len < 1.0f) {
+		return 0;
+	}
+	gradX /= len;
+	gradZ /= len;
+
+	// Only handle movement going up the slope.
+	into = (moveX * gradX) + (moveZ * gradZ);
+	if (into <= 0.0f) {
+		return 0;
+	}
+
+	slideX = moveX - (gradX * into);
+	slideZ = moveZ - (gradZ * into);
+	ratio = sqrtf((slideX * slideX) + (slideZ * slideZ)) / sqrtf((moveX * moveX) + (moveZ * moveZ));
+	// Nearly head-on: just stop like before.
+	if (ratio < 0.17f) {
+		return 0;
+	}
+
+	for (attempt = 0; attempt < 2; attempt++) {
+		// Nudge slightly away from the slope so the blocked corner doesn't keep catching on it.
+		SetVehiclePositionX(arg0, vehiclePrevX + slideX - (gradX * into * 0.2f));
+		SetVehiclePositionZ(arg0, vehiclePrevZ + slideZ - (gradZ * into * 0.2f));
+		if (CheckVehicleCollision(arg0, 1) == 0) {
+			return ratio;
+		}
+		slideX *= 0.5f;
+		slideZ *= 0.5f;
+		ratio *= 0.5f;
+	}
+	return 0.0f;
+}
+
+// When a grounded vehicle is blocked by a building (or anything else), keep only the X or Z part
+// of its movement so it slides along the wall. Building footprints are aligned to the map grid,
+// so their walls run along X or Z. The axis with the most movement is tried first, at full and
+// then half distance. Head-on hits are left to the normal stop.
+// Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
+static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
+	f32 absX;
+	f32 absZ;
+	f32 moveLen;
+	f32 scale;
+	f32 kept;
+	s32 attempt;
+	s32 axis;
+	s32 useX;
+
+	absX = (moveX < 0.0f) ? -moveX : moveX;
+	absZ = (moveZ < 0.0f) ? -moveZ : moveZ;
+	moveLen = sqrtf((moveX * moveX) + (moveZ * moveZ));
+	if (moveLen <= 0.0f) {
+		return 0.0f;
+	}
+
+	for (attempt = 0; attempt < 2; attempt++) {
+		scale = (attempt == 0) ? 1.0f : 0.5f;
+		for (axis = 0; axis < 2; axis++) {
+			useX = ((axis == 0) == (absX >= absZ));
+			kept = ((useX ? absX : absZ) * scale) / moveLen;
+			// Nearly head-on: just stop like before.
+			if (kept < 0.17f) {
+				continue;
+			}
+			if (useX) {
+				SetVehiclePositionX(arg0, vehiclePrevX + (moveX * scale));
+				SetVehiclePositionZ(arg0, vehiclePrevZ);
+			} else {
+				SetVehiclePositionX(arg0, vehiclePrevX);
+				SetVehiclePositionZ(arg0, vehiclePrevZ + (moveZ * scale));
+			}
+			if (CheckVehicleCollision(arg0, 1) == 0) {
+				return kept;
+			}
+		}
+	}
+	return 0.0f;
+}
+
+// When a grounded vehicle is blocked, keep this frame's turning (at the previous position) so the
+// player can steer away from the obstacle instead of having to reverse. Returns 1 if that worked.
+static s32 TryTurnInPlace(VehicleInstance *arg0) {
+	s16 facing;
+
+	facing = arg0->facing;
+	if (facing == vehiclePrevFacing) {
+		return 0;
+	}
+	RevertVehicleMove(arg0);
+	arg0->facing = facing;
+	return CheckVehicleCollision(arg0, 1) == 0;
+}
+
+// US func_80113808_1227B8
 
 void func_8011592C_1248DC(s16 arg0, s16 arg1) {
 	D_80159274 = 0;

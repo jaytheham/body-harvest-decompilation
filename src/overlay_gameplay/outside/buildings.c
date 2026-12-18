@@ -1137,40 +1137,8 @@ s32 func_801185F8_1275A8(BuildingInstance *arg0, s32 arg1, s32 extra) {
 	return 0;
 }
 
-s32 func_80118670_127620(s32 arg0, s32 arg1) {
-	s32 result;
+s32 func_80118670_127620(s32 arg0, s32 arg1);
 
-	if (currentLevel != LEVEL_GREECE) {
-		return 0x400;
-	}
-	if (func_80118460_127410((s16)arg0, (s16)arg1, 0x4B, -6) < 0x14) {
-		if (func_8000726C_7E6C(0x28)) {
-			result = -0x2570;
-		} else {
-			result = 0x400;
-		}
-		return result;
-	}
-	if (func_80118460_127410((s16)arg0, (s16)arg1, 0x27, -0x41) < 0x14) {
-		if (func_8000726C_7E6C(0x29)) {
-			result = -0x2970;
-		} else {
-			result = 0x400;
-		}
-		return result;
-	}
-	if (func_80118460_127410((s16)arg0, (s16)arg1, -0x23, -0x2E) < 0x14) {
-		if (func_8000726C_7E6C(0xB)) {
-			result = 0x400;
-		} else {
-			result = 0x38A4;
-		}
-		return result;
-	}
-	return 0x400;
-}
-
-// DisplayBuildings
 void func_80118774_127724(void) {
 	s32 minX;
 	s32 minZ;
@@ -2072,6 +2040,41 @@ s32 func_8011B454_12A404(s32 arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
 	*arg3 = (s16) (s32) ((f64) *arg3 + (-50.0 * ((f64) (f32) temp * (1.0 / 32768.0))));
 	return 1;
 }
+
+s32 func_80118670_127620(s32 arg0, s32 arg1) {
+	s32 result;
+
+	if (currentLevel != LEVEL_GREECE) {
+		return 0x400;
+	}
+	if (func_80118460_127410((s16)arg0, (s16)arg1, 0x4B, -6) < 0x14) {
+		if (func_8000726C_7E6C(0x28)) {
+			result = -0x2570;
+		} else {
+			result = 0x400;
+		}
+		return result;
+	}
+	if (func_80118460_127410((s16)arg0, (s16)arg1, 0x27, -0x41) < 0x14) {
+		if (func_8000726C_7E6C(0x29)) {
+			result = -0x2970;
+		} else {
+			result = 0x400;
+		}
+		return result;
+	}
+	if (func_80118460_127410((s16)arg0, (s16)arg1, -0x23, -0x2E) < 0x14) {
+		if (func_8000726C_7E6C(0xB)) {
+			result = 0x400;
+		} else {
+			result = 0x38A4;
+		}
+		return result;
+	}
+	return 0x400;
+}
+
+// DisplayBuildings
 
 s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 	if (!((buildingInstances[arg0].unk8 >> 12) & 1) || alienInstances[arg1].targetIndex == 0xFF) {

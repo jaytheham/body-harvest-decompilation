@@ -1305,44 +1305,7 @@ s32 D_8013FC14_14EBC4[9] = {0x640, 0x1F40, 0, 0xDAC0, 0xBB80, 0x9C40, 0x7D00, 0x
 s32 D_8013FC38_14EBE8[9] = {0x1A, 0x1F, 0x1B, 0x20, 0x19, 0x1E, 0x1C, 0x1D, 0x1B};
 s32 D_8013FC5C_14EC0C[9] = {0x12, 0x12, 0x15, 0x14, 0x14, 0x14, 0x13, 0x12, 0x15};
 
-s32 func_800ED55C_FC50C(VehicleInstance *arg0, s32 arg1) {
-	s32 compareAngle;
-	s32 bestDiff;
-	s32 bestResult;
-	s32 angleDiff;
-	s32 i;
-	s32 localThresholds[9];
-	s32 localHighResults[9];
-	s32 localLowResults[9];
-	s32 pad0;
-	s32 playerAngle;
-
-	*(AnimationDirectionTable *)localThresholds = *(AnimationDirectionTable *)D_8013FC14_14EBC4;
-	*(AnimationDirectionTable *)localHighResults = *(AnimationDirectionTable *)D_8013FC38_14EBE8;
-	*(AnimationDirectionTable *)localLowResults = *(AnimationDirectionTable *)D_8013FC5C_14EC0C;
-
-	playerAngle = (arg0->direction + 0x10000) % 0x10000;
-	bestDiff = 0xFA00;
-	bestResult = 0x1A;
-	compareAngle = ((arg1 + 0x18000) % 0x10000) - playerAngle;
-	compareAngle = (compareAngle + 0x14000) % 0x10000;
-	for (i = 0; i < 9; i++) {
-		if (localThresholds[i] - compareAngle >= 0) {
-			angleDiff = localThresholds[i] - compareAngle;
-		} else {
-			angleDiff = -(localThresholds[i] - compareAngle);
-		}
-		if (angleDiff < bestDiff) {
-			bestDiff = angleDiff;
-			if (D_80157A3E >= 0x46) {
-				bestResult = localHighResults[i];
-			} else {
-				bestResult = localLowResults[i];
-			}
-		}
-	}
-	return bestResult;
-}
+s32 func_800ED55C_FC50C(VehicleInstance *arg0, s32 arg1);
 
 void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 	/* Local-static storage preserves the original progress register lifetime. */
@@ -1818,6 +1781,46 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 		D_8013FC04_14EBB4[0] = 0.0f;
 	}
 }
+
+s32 func_800ED55C_FC50C(VehicleInstance *arg0, s32 arg1) {
+	s32 compareAngle;
+	s32 bestDiff;
+	s32 bestResult;
+	s32 angleDiff;
+	s32 i;
+	s32 localThresholds[9];
+	s32 localHighResults[9];
+	s32 localLowResults[9];
+	s32 pad0;
+	s32 playerAngle;
+
+	*(AnimationDirectionTable *)localThresholds = *(AnimationDirectionTable *)D_8013FC14_14EBC4;
+	*(AnimationDirectionTable *)localHighResults = *(AnimationDirectionTable *)D_8013FC38_14EBE8;
+	*(AnimationDirectionTable *)localLowResults = *(AnimationDirectionTable *)D_8013FC5C_14EC0C;
+
+	playerAngle = (arg0->direction + 0x10000) % 0x10000;
+	bestDiff = 0xFA00;
+	bestResult = 0x1A;
+	compareAngle = ((arg1 + 0x18000) % 0x10000) - playerAngle;
+	compareAngle = (compareAngle + 0x14000) % 0x10000;
+	for (i = 0; i < 9; i++) {
+		if (localThresholds[i] - compareAngle >= 0) {
+			angleDiff = localThresholds[i] - compareAngle;
+		} else {
+			angleDiff = -(localThresholds[i] - compareAngle);
+		}
+		if (angleDiff < bestDiff) {
+			bestDiff = angleDiff;
+			if (D_80157A3E >= 0x46) {
+				bestResult = localHighResults[i];
+			} else {
+				bestResult = localLowResults[i];
+			}
+		}
+	}
+	return bestResult;
+}
+
 
 s32 D_801575C8;
 s32 D_801575CC;
