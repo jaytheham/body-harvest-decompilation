@@ -1739,23 +1739,32 @@ static u8 terrainWaveAmplitudes[256];
 /* Build the terrain vertex patch from the active tile ring. */
 void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	TerrainVertexAxis cols[TERRAIN_MAX_PATCH], rows[TERRAIN_MAX_PATCH];
-	f64 waveSin[TERRAIN_MAX_PATCH], waveCos[TERRAIN_MAX_PATCH];
+	/* The waves' sine and cosine in Q15 (the value divided by 32768). Products with them are
+	 * exact in integers, as they were in double precision, and division truncates the same way. */
+	s16 waveSin[TERRAIN_MAX_PATCH], waveCos[TERRAIN_MAX_PATCH];
 	s32 waveStart;
-	s32 x, z, amplitude, distance, weight;
+	s32 x, z, amplitude, distance, weight, rowWeight;
 	s32 red, green, blue;
 	u16 phase;
 	u8 material;
-	s32 materialRow;
 	s32 terrainGroup;
 	u16 tileType;
-	s16 height, texS, texT;
-	RingEntry *ringRow, *center;
+	s16 height, texT;
+	RingEntry *ringRow, *rowNeighbor, *center;
 	const D_801FEA30_Row *heightRow;
 	const u8 *materials = &D_8003E460_3F060[(currentLevel - 1) * 12 * 16];
+	const u8 *groups;
 	EffectRgb *lights;
+	TerrainVertexAxis *col, *row;
 	Vtx *vertices = *output;
+	Vtx *v;
 	s32 begin;
 	s32 end;
+	/* Loop invariants the vertex stores would otherwise make the compiler reload. */
+	s32 patchSize = sTerrainPatchSize;
+	s32 level = waterLevel;
+	s32 raised = D_801493CC;
+	s32 heightOffset = D_8015273E * 4;
 
 	D_8014F899 = D_80151DD8.ringX;
 	D_8014F898 = D_80151DD8.ringY;
@@ -1768,67 +1777,68 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	prepareVertexAxis(cols, D_8014F89C, D_8014F899, loadWindowCenterX, D_8013DACC_14CA7C[0], D_8013DAD4_14CA84[0]);
 	prepareVertexAxis(rows, D_8014F89D, D_8014F898, loadWindowCenterZ, D_8013DAD0_14CA80[0], D_8013DAD8_14CA88[0]);
 	waveStart = sDrawingExtendedTerrain ? D_8014F89C - 0x77 : loadWindowCenterX >> 8;
-	for (x = 0; x < sTerrainPatchSize; x++) {
+	for (x = 0; x < patchSize; x++) {
 		phase = D_80052A8C * 900U + (waveStart + x) * 0x58AC;
-		waveSin[x] = (f32)sins(phase) * (1.0f / 32768.0f);
-		waveCos[x] = (f32)coss(phase) * (1.0f / 32768.0f);
+		waveSin[x] = sins(phase);
+		waveCos[x] = coss(phase);
 	}
-	for (z = 0; z < sTerrainPatchSize; z++) {
-		ringRow = &TERRAIN_TILE(rows[z].ring, 0);
-		lights = &TERRAIN_LIGHT(rows[z].ring, 0);
-		materialRow = rows[z].materialTile * 64;
-		heightRow = &terrainHeightmap[rows[z].tile];
+	for (z = 0, row = rows; z < patchSize; z++, row++) {
+		ringRow = &TERRAIN_TILE(row->ring, 0);
+		lights = &TERRAIN_LIGHT(row->ring, 0);
+		groups = &D_8021F250[row->materialTile * 64];
+		heightRow = &terrainHeightmap[row->tile];
+		rowWeight = row->neighborWeight;
+		rowNeighbor = &TERRAIN_TILE(row->neighbor, 0);
+		texT = row->texture;
 		begin = sDrawingExtendedTerrain ? extendedVertexSpans[z].begin : 0;
-		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : sTerrainPatchSize;
-		/* Every vertex of the row is written in full below. */
-		if (end > begin) {
-			CacheCreateLines(&vertices[z * sTerrainPatchSize + begin], (end - begin) * sizeof(Vtx));
+		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : patchSize;
+		if (end <= begin) {
+			continue;
 		}
-		for (x = begin; x < end; x++) {
-			Vtx *v = &vertices[z * sTerrainPatchSize + x];
-
-			center = &ringRow[cols[x].ring];
+		v = &vertices[z * patchSize + begin];
+		/* Every vertex of the row is written in full below. */
+		CacheCreateLines(v, (end - begin) * sizeof(Vtx));
+		for (x = begin, col = &cols[begin]; x < end; x++, col++, v++) {
+			center = &ringRow[col->ring];
 			height = (center->tileType & 63) << 5;
-			weight = cols[x].neighborWeight;
+			weight = col->neighborWeight;
 			if (weight) {
-				height = ((256 - weight) * height + weight * ((ringRow[cols[x].neighbor].tileType & 63) << 5)) / 256;
+				height = ((256 - weight) * height + weight * ((ringRow[col->neighbor].tileType & 63) << 5)) / 256;
 			}
-			weight = rows[z].neighborWeight;
-			if (weight) {
-				height = ((256 - weight) * height + weight *
-				          ((TERRAIN_TILE(rows[z].neighbor, cols[x].ring).tileType & 63) << 5)) / 256;
+			if (rowWeight) {
+				height = ((256 - rowWeight) * height + rowWeight *
+				          ((rowNeighbor[col->ring].tileType & 63) << 5)) / 256;
 			}
-			if (D_801493CC == 0 && height < waterLevel - 70) {
-				distance = (s16)((waterLevel - height - 70) / 10);
-				height -= distance * waveCos[x];
-			} else if (D_801493CC && height > waterLevel + 60) {
-				distance = (s16)((waterLevel - height - 60) / 20);
-				height -= distance * waveCos[x];
+			if (raised == 0 && height < level - 70) {
+				distance = (s16)((level - height - 70) / 10);
+				height = (height * 32768 - distance * waveCos[x]) / 32768;
+			} else if (raised && height > level + 60) {
+				distance = (s16)((level - height - 60) / 20);
+				height = (height * 32768 - distance * waveCos[x]) / 32768;
 			}
-			/* GetTerrainSurfaceType(cols[x].position, rows[z].position), without the call. */
-			tileType = heightRow->col[cols[x].tile];
-			terrainGroup = D_8021F250[materialRow + cols[x].materialTile] & 15;
+			/* GetTerrainSurfaceType(col->position, row->position), without the call. */
+			tileType = heightRow->col[col->tile];
+			terrainGroup = groups[col->materialTile] & 15;
 			material = tileType & 0x8000 ? 0 : materials[((tileType >> 6) & 15) | (terrainGroup * 16)];
 			amplitude = terrainWaveAmplitudes[material];
-			texS = cols[x].texture;
-			texT = rows[z].texture;
-			if (amplitude) {
-				texS -= amplitude * waveCos[x];
-				texT -= amplitude * waveSin[x];
-			}
-			v->v.ob[0] = cols[x].position;
-			v->v.ob[1] = height + D_8015273E * 4;
-			v->v.ob[2] = rows[z].position;
+			v->v.ob[0] = col->position;
+			v->v.ob[1] = height + heightOffset;
+			v->v.ob[2] = row->position;
 			v->v.flag = 0;
-			v->v.tc[0] = texS;
-			v->v.tc[1] = texT;
+			if (amplitude) {
+				v->v.tc[0] = (s16)((col->texture * 32768 - amplitude * waveCos[x]) / 32768);
+				v->v.tc[1] = (s16)((texT * 32768 - amplitude * waveSin[x]) / 32768);
+			} else {
+				v->v.tc[0] = col->texture;
+				v->v.tc[1] = texT;
+			}
 			red = center->r;
 			green = center->g;
 			blue = center->b;
-			if (lights[cols[x].ring].r) {
-				red += lights[cols[x].ring].r;
-				green += lights[cols[x].ring].g;
-				blue += lights[cols[x].ring].b;
+			if (lights[col->ring].r) {
+				red += lights[col->ring].r;
+				green += lights[col->ring].g;
+				blue += lights[col->ring].b;
 				if (red > 255) red = 255;
 				if (green > 255) green = 255;
 				if (blue > 255) blue = 255;
@@ -1839,7 +1849,7 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 			v->v.cn[3] = 255;
 		}
 	}
-	*output = &vertices[sTerrainPatchSize * sTerrainPatchSize];
+	*output = &vertices[patchSize * patchSize];
 }
 
 typedef struct TerrainVisibilityGrid {
