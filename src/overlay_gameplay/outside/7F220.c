@@ -724,7 +724,11 @@ void DrawScene(void)
 		return;
 	}
 
-	DrawVtxBufferWater(0, 1);
+	/* No boss arena shows the water surface. */
+	if (D_80052ACA != GAME_PHASE_BOSS)
+	{
+		DrawVtxBufferWater(0, 1);
+	}
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
 		
