@@ -2019,8 +2019,7 @@ typedef struct {
 	s32 roadLimit;
 } TerrainDrawQueue;
 
-/* IsRectangleVisibleFromCamera's plane bounds for 256-unit extended terrain tiles, set up once
- * per region. valid is 0 when its plane test would not apply. */
+/* Shared plane bounds for squares of one size during an extended terrain draw. */
 typedef struct TerrainTileCone {
 	s32 valid;
 	s32 eyeX, eyeZ;
@@ -2028,7 +2027,7 @@ typedef struct TerrainTileCone {
 	s32 leftMin, leftMax, rightMin, rightMax;
 } TerrainTileCone;
 
-static void prepareTerrainTileCone(TerrainTileCone *cone) {
+static void prepareTerrainTileCone(TerrainTileCone *cone, s32 size) {
 	s32 a, b;
 
 	cone->valid = sDrawingExtendedTerrain && cullDisabled == 0 && cullConeAngle > 0 && cullConeAngle <= 0x8000 &&
@@ -2042,19 +2041,19 @@ static void prepareTerrainTileCone(TerrainTileCone *cone) {
 	cone->leftZ = terrainConePlanes.leftX;
 	cone->rightX = terrainConePlanes.rightZ;
 	cone->rightZ = -terrainConePlanes.rightX;
-	a = cone->leftX * 256;
-	b = cone->leftZ * 256;
+	a = cone->leftX * size;
+	b = cone->leftZ * size;
 	cone->leftMax = (a > 0 ? a : 0) + (b > 0 ? b : 0);
 	cone->leftMin = (a < 0 ? a : 0) + (b < 0 ? b : 0);
-	a = cone->rightX * 256;
-	b = cone->rightZ * 256;
+	a = cone->rightX * size;
+	b = cone->rightZ * size;
 	cone->rightMax = (a > 0 ? a : 0) + (b > 0 ? b : 0);
 	cone->rightMin = (a < 0 ? a : 0) + (b < 0 ? b : 0);
 }
 
 /* visibleTerrainRect(slot, x, z, 256) for extended terrain. Tiles wholly inside or outside the
  * cone are decided here with IsRectangleVisibleFromCamera's own arithmetic; the rest go to it. */
-static s32 extendedTileVisible(TerrainTileCone *cone, u8 *slot, s16 x, s16 z) {
+static s32 extendedTileVisible(const TerrainTileCone *cone, u8 *slot, s16 x, s16 z) {
 	s32 visible, diff, dx, dz, left, right;
 
 	if (*slot) {
@@ -2094,7 +2093,8 @@ static s32 extendedTileVisible(TerrainTileCone *cone, u8 *slot, s16 x, s16 z) {
 
 /* Keep the visibility and road-capacity checks in their original traversal order. */
 static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32 firstVertex,
-                                     s32 width, s32 height, u16 firstTile, u8 palette, u8 *visibility) {
+                                     s32 width, s32 height, u16 firstTile, u8 palette, u8 *visibility,
+                                     const TerrainTileCone *cone) {
 	s32 x, y, vertex, mapIndex, tilePalette, bucket, index;
 	s32 visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
 	u16 leadingCorner = width == 4 && height == 3 ? TERRAIN_TILE_TOP_LEFT_FIRST : 0;
@@ -2102,20 +2102,15 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 	Vtx *v;
 	TerrainTextureBatch *batch;
 	TerrainDrawTile *entry;
-	TerrainTileCone cone;
 
-	cone.valid = 0;
-	if (visibilityMode == 1) {
-		prepareTerrainTileCone(&cone);
-	}
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
 			vertex = firstVertex + y * sTerrainPatchSize + x;
 			v = &vertices[vertex];
 			mapIndex = firstTile + y * 256 + x;
 			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (visibilityMode == 1 && !(cone.valid ?
-				extendedTileVisible(&cone, &visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2]) :
+			if (visibilityMode == 1 && !(cone->valid ?
+				extendedTileVisible(cone, &visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2]) :
 				visibleTerrainRect(&visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2], 256))) {
 				continue;
 			}
@@ -2869,14 +2864,37 @@ void UpdateActiveLandRingEffects(void) {
 
 /* visibleTerrainRect for an extended terrain block, returning 2 when the whole block is inside the
  * cone. The block's slot is only read here, so it can keep that state as 3. */
-static s32 classifyTerrainBlock(u8 *slot, s16 x, s16 z) {
+static s32 classifyTerrainBlock(const TerrainTileCone *cone, u8 *slot, s16 x, s16 z) {
 	s32 visible;
+	s32 dx, dz, left, right;
 
 	if (cullDisabled != 0) {
 		return 1;
 	}
 	if (*slot) {
 		return *slot - 1;
+	}
+	if (cone->valid) {
+		dx = x - cone->eyeX;
+		dz = z - cone->eyeZ;
+		/* Preserve the rectangle test's unconditional near-camera acceptance. */
+		if ((u32)(dx + 1535) < 2047 && (u32)(dz + 1535) < 2047) {
+			*slot = 2;
+			return 1;
+		}
+		if (x <= 32767 - 1024 && z <= 32767 - 1024 &&
+			(u32)(dx + 32767) <= 65534 - 1024 && (u32)(dz + 32767) <= 65534 - 1024) {
+			left = cone->leftX * dx + cone->leftZ * dz;
+			right = cone->rightX * dx + cone->rightZ * dz;
+			if (left + cone->leftMax < -TERRAIN_WIDE_CONE_MARGIN || right + cone->rightMax < -TERRAIN_WIDE_CONE_MARGIN) {
+				*slot = 1;
+				return 0;
+			}
+			if (left + cone->leftMin > TERRAIN_WIDE_CONE_MARGIN && right + cone->rightMin > TERRAIN_WIDE_CONE_MARGIN) {
+				*slot = 3;
+				return 2;
+			}
+		}
 	}
 	sRectInsideCone = 0;
 	visible = IsRectangleVisibleFromCamera(x, z, 0x400, 0x400);
@@ -2901,7 +2919,9 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 	s32 visible;
 	TerrainVertexSpan *span;
 	u8 *visibility;
+	TerrainTileCone cone;
 
+	prepareTerrainTileCone(&cone, 1024);
 	for (row = 0; row <= width; row++) {
 		extendedVertexSpans[row].begin = width + 1;
 		extendedVertexSpans[row].end = 0;
@@ -2914,7 +2934,7 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 
 		for (blockX = firstX; blockX <= lastX; blockX++) {
 			visibility = terrainVisibilityGrid.patches[blockZ - firstZ][blockX - firstX];
-			visible = classifyTerrainBlock(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000);
+			visible = classifyTerrainBlock(&cone, visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000);
 			blockVisibility[blockZ - firstZ][blockX - firstX] = visible;
 			if (!visible) {
 				continue;
@@ -2963,6 +2983,7 @@ void DrawTileBuffer(u8 arg0) {
 	u8 palette;
 	u8 *visibility;
 	u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
+	TerrainTileCone cone;
 
 	if (sTerrainPatchSize != width + 1) {
 		sTerrainPatchSize = width + 1;
@@ -2995,6 +3016,7 @@ void DrawTileBuffer(u8 arg0) {
 	}
 	patch = vertexCursor;
 	GenerateTerrainVertexRing(&vertexCursor, arg0);
+	prepareTerrainTileCone(&cone, 256);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_ZB_OPA_SURF2);
@@ -3049,7 +3071,7 @@ void DrawTileBuffer(u8 arg0) {
 			}
 			CollectTerrainTileRegion(&queue, patch,
 				(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX,
-				right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility);
+				right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility, &cone);
 			if (D_8014F854 == 2) {
 				/* What the skipped tile tests would have left. */
 				D_8014F854 = 1;
