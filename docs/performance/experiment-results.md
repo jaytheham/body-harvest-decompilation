@@ -509,3 +509,7 @@ In isolation, PAL Greece CPU preparation fell from 27.05 to 26.85–26.87 ms acr
 ### Rejected - Fixed-point alien obstacle probes without layout padding
 Replace the double-precision probe coordinate calculation with equivalent Q15 arithmetic. The shorter function shifted downstream code in the outdoor overlay.\
 In ares, the probe's self time fell from 0.247 to 0.153 ms/frame, with identical sampled alien trajectories and framebuffer. On the PAL N64, mean CPU preparation rose from 48.56 to 50.02 ms and presentation fell from 15.62 to 15.39 FPS in the 8× alien demo.
+
+### Rejected - Packed building cell cache entries
+Store the cell key and cached building index in one word to avoid separate reads and writes on the lookup path.\
+In the 600-frame 8× PAL alien window, mean CPU preparation rose from 48.56 to 50.33 ms and presentation fell from 15.62 to 15.34 FPS. The shorter lookup also shifted code later in the outdoor overlay.
