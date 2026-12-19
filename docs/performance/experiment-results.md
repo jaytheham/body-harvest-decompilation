@@ -557,3 +557,7 @@ Against `e6a5ff1a9` in two 600-update PAL Greece stress runs, CPU preparation ro
 ### Applied - Reuse ground heights for shadow rays
 Reuse the ground height from the building check for alien and walker shadow rays. Skip ray-step divisions when the ray is too short to sample terrain. The ares start and end frames differed from the control by at most one color value per channel.
 Against `1ae2079a4` in two 600-update PAL Greece demos with 8× aliens, 2× terrain distance, and widescreen, mean CPU preparation fell from 51.29–51.30 to 51.15–51.18 ms/frame and RDP pipeline busy time fell from 55.48–55.55 to 55.35–55.43 ms/frame. Presentation was 15.31–15.33 FPS.
+
+### Rejected - Skip interpolation on flat terrain triangles
+Use direct row and column indexing and return the vertex height when all three vertices have equal height. The height sampler fell from 1.13 to 1.10 µs per call in ares.
+Against `1ae2079a4` in the 600-update PAL Greece stress window, the first and third boots measured 51.27 and 51.36 ms/frame of CPU preparation and 15.27 and 15.29 FPS. The second boot measured 47.62 ms/frame and 15.69 FPS on the same ROM. The result did not reproduce against the control's 51.29–51.30 ms/frame and 15.31–15.34 FPS.
