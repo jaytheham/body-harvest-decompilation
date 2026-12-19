@@ -513,3 +513,7 @@ In ares, the probe's self time fell from 0.247 to 0.153 ms/frame, with identical
 ### Rejected - Packed building cell cache entries
 Store the cell key and cached building index in one word to avoid separate reads and writes on the lookup path.\
 In the 600-frame 8× PAL alien window, mean CPU preparation rose from 48.56 to 50.33 ms and presentation fell from 15.62 to 15.34 FPS. The shorter lookup also shifted code later in the outdoor overlay.
+
+### Rejected - Fixed-point alien obstacle probes with layout padding
+Pad the shortened Q15 probe to keep downstream symbol addresses identical to the baseline.\
+Two cold boots of the same 8× PAL stress ROM measured 46.38 and 49.93 ms of mean CPU preparation, against 48.56 ms in the control. The standard demo stayed at 26.81 ms. Alien positions also diverged late in the full-window ares check, so the first stress gain did not qualify as a repeatable improvement.
