@@ -561,3 +561,11 @@ Against `1ae2079a4` in two 600-update PAL Greece demos with 8× aliens, 2× terr
 ### Rejected - Skip interpolation on flat terrain triangles
 Use direct row and column indexing and return the vertex height when all three vertices have equal height. The height sampler fell from 1.13 to 1.10 µs per call in ares.
 Against `1ae2079a4` in the 600-update PAL Greece stress window, the first and third boots measured 51.27 and 51.36 ms/frame of CPU preparation and 15.27 and 15.29 FPS. The second boot measured 47.62 ms/frame and 15.69 FPS on the same ROM. The result did not reproduce against the control's 51.29–51.30 ms/frame and 15.31–15.34 FPS.
+
+### Rejected - Remove zero-scale alien bob writes
+Remove two component-height writes that applied a zero scale and use an equivalent integer render offset. Existing symbol addresses and the two sampled ares images matched the control. Alien update self time fell from 37.3 to 29.5 µs per swap in ares.
+Against `61d0312d2` in two 600-update PAL Greece stress runs, CPU preparation was 51.15–51.27 ms/frame versus 51.15–51.18, and presentation was 15.28–15.29 FPS versus 15.31–15.33.
+
+### Rejected - Reuse alien activation distances
+Calculate the radius once per activation or removal check and skip removal distance checks between eligible updates. Linked addresses and boundary decisions were preserved, but sampled alien types or positions diverged in 15 of 61 ares snapshots late in the demo.
+Against `61d0312d2` in two 600-update PAL Greece stress runs, CPU preparation was 51.12 ms/frame versus 51.15–51.18, and presentation was 15.29–15.34 FPS versus 15.31–15.33.

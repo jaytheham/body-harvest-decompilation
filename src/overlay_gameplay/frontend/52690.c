@@ -43,7 +43,8 @@ u32 D_80094AB8_64F68 = 0;
 u32 D_80094ABC_64F6C = 0;
 
 void func_800821E0_52690(u8 arg0, u8 arg1, u8 arg2) {
-	((Frontend52690Viewport *)currentViewport)->unk2 = 0x140;
+	/* F3DEX3 viewports use a negated Y scale; a positive one draws the scene upside down. */
+	currentViewport->vp.vscale[1] = -0x140;
 
 	gSPViewport(displayListCursor++, OS_PHYSICAL_TO_K0(currentViewport));
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
