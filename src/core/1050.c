@@ -1212,28 +1212,56 @@ s32 GetStickInputCurve(void) {
 	return -(curveCode - 3);
 }
 
-s16 ApplyStickInputCurve(s16 value) {
-	s32 range;
-	s32 magnitude;
-	s32 adjustment;
-	s32 delta;
+/*
+ * Original N64 sticks top out around +/-80, so the curve only bends magnitudes inside that radius and
+ * leaves anything further out unchanged. 0 and the original full deflection map to themselves, so the
+ * usable range stays the same; sticks that reach further keep their extra travel as a straight line.
+ * Within the radius the output is m + m(R - m)k / 3R: k = +3 is 2m - m^2/R, k = -3 is m^2/R.
+ */
+#define STICK_CURVE_RADIUS 80.0f
 
-	adjustment = GetStickInputCurve();
+static f32 CurveStickMagnitude(f32 magnitude, s32 adjustment) {
+	if (magnitude >= STICK_CURVE_RADIUS) {
+		return magnitude;
+	}
+	return magnitude + magnitude * (STICK_CURVE_RADIUS - magnitude) * adjustment / (3.0f * STICK_CURVE_RADIUS);
+}
+
+static s8 RoundStickAxis(f32 value) {
+	return (value < 0.0f) ? (s32)(value - 0.5f) : (s32)(value + 0.5f);
+}
+
+/* One axis on its own: what the curve does to a stick pushed straight along an axis (the menu graph). */
+s16 ApplyStickInputCurve(s16 value) {
+	s32 adjustment = GetStickInputCurve();
+	s32 magnitude;
+
 	if (adjustment == 0 || value == 0) {
 		return value;
 	}
-
-	range = (value < 0) ? 128 : 127;
 	magnitude = (value < 0) ? -value : value;
-	delta = (magnitude * (range - magnitude) * (adjustment < 0 ? -adjustment : adjustment) +
-			 (range * 3) / 2) / (range * 3);
-	if (adjustment > 0) {
-		magnitude += delta;
-	} else {
-		magnitude -= delta;
-	}
-
+	magnitude = (s32)(CurveStickMagnitude(magnitude, adjustment) + 0.5f);
 	return (value < 0) ? -magnitude : magnitude;
+}
+
+/* Curves the stick's distance from center and keeps its direction, so diagonals aren't pulled toward the axes. */
+void ApplyStickInputCurveToPad(OSContPad *pad) {
+	s32 adjustment = GetStickInputCurve();
+	f32 x = pad->stick_x;
+	f32 y = pad->stick_y;
+	f32 magnitude;
+	f32 scale;
+
+	if (adjustment == 0) {
+		return;
+	}
+	magnitude = sqrtf(x * x + y * y);
+	if (magnitude == 0.0f || magnitude >= STICK_CURVE_RADIUS) {
+		return;
+	}
+	scale = CurveStickMagnitude(magnitude, adjustment) / magnitude;
+	pad->stick_x = RoundStickAxis(x * scale);
+	pad->stick_y = RoundStickAxis(y * scale);
 }
 
 // Game thread, after guess_restoreSavedData has validated (or wiped) the buffer.
@@ -1436,8 +1464,7 @@ void func_80003064_3C64(void)
 				if (D_800476A2)
 				{
 					currentControllerStates[controller] = D_800475B8[controller];
-					currentControllerStates[controller].stick_x = ApplyStickInputCurve(currentControllerStates[controller].stick_x);
-					currentControllerStates[controller].stick_y = ApplyStickInputCurve(currentControllerStates[controller].stick_y);
+					ApplyStickInputCurveToPad(&currentControllerStates[controller]);
 				}
 				else
 				{
@@ -1483,8 +1510,7 @@ void func_80003064_3C64(void)
 			currentControllerStates[0].stick_x = ((D_800475F8 & 0xFF000000) >> 24);
 			currentControllerStates[0].stick_y = ((D_800475F8 & 0xFF0000) >> 16);
 			currentControllerStates[0].button = D_800475F8 & 0xFFFF;
-			currentControllerStates[0].stick_x = ApplyStickInputCurve(currentControllerStates[0].stick_x);
-			currentControllerStates[0].stick_y = ApplyStickInputCurve(currentControllerStates[0].stick_y);
+			ApplyStickInputCurveToPad(&currentControllerStates[0]);
 
 			previousControllerButtonStates[0] = controllerButtonStates[0];
 			controllerButtonStates[0] = currentControllerStates[0].button;

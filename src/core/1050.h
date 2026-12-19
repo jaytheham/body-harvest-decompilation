@@ -148,6 +148,7 @@ extern u16 displaySettings;
 void SetStickInputCurve(s32 adjustment);
 s32 GetStickInputCurve(void);
 s16 ApplyStickInputCurve(s16 value);
+void ApplyStickInputCurveToPad(OSContPad *pad);
 extern u8 D_80043243;
 extern s32 D_800476C8_words[16]; // Word view of the same matrix scratch buffer.
 extern s32 D_800476F0; // Scratch matrix entry at byte offset 0x28.
