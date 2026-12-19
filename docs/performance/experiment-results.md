@@ -533,3 +533,15 @@ The two control runs measured 48.56 and 50.11 ms of mean CPU preparation and 15.
 ### Rejected - Shared terrain height interpolation
 Interpolate both terrain triangles from their shared diagonal, with padding to hold the baseline code and data addresses.\
 In ares, height sampling fell from 0.927 to 0.883 ms/frame while the sampled alien trajectory and framebuffer matched. Mean CPU preparation stayed at 26.81 ms in the standard PAL demo. The 8× trial measured 50.17 ms against the 50.11 ms repeated control, with 15.37 presented FPS in both.
+
+### Control repeat - Current-branch PAL Greece stress demo
+Cold-booted `d9b868050` twice with `SC64_PROFILE`, `BOOT_TO_DEMO`, `DEMO_ALIEN_STRESS=8`, `SC64_TRACE_CPU_SPLIT`, and `SC64_TRACE_SIMULATION`. Both 600-update windows (651 through 1250) verified 320×240, widescreen, and 2× terrain distance.
+Mean CPU preparation was 51.44–51.53 ms/frame, graphics task latency was 69.21–69.28 ms, RDP pipeline busy time was 55.60–55.71 ms/frame, and presentation was 15.22–15.25 FPS. Scene preparation and simulation consumed about 25.05 and 24.24 ms/frame respectively. The simulation stage containing walker, trigger, and alien updates took 15.30–15.32 ms/frame.
+
+### Rejected - ROM page hints for audio sample DMA
+Cache a starting point in the sorted DMA buffer list by ROM page. In ares, `func_80000B14_1714` self time fell from 1.160 to 0.906 ms per swap.
+Across two 600-update PAL stress runs, CPU preparation rose to 53.14–53.29 ms/frame and presentation fell to 15.07–15.10 FPS. The trial also shifted linked code and data addresses.
+
+### Applied - Reuse the RDP material across consecutive entity shadows
+Reuse the shadow texture and combiner state until the texture changes, keeping draw order and synchronizing before the next material. Both endpoint screenshots matched pixel for pixel in ares.
+In two 600-update PAL stress runs, RDP pipeline busy time fell to 55.52–55.54 ms/frame from 55.60–55.71 ms/frame in the controls. Graphics task latency was 69.12–69.20 ms, CPU preparation was 51.49 ms/frame, and presentation was 15.24–15.27 FPS.

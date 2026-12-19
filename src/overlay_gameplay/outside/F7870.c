@@ -228,8 +228,13 @@ void GenerateVehicleShadow(void) {
 }
 
 
+/* The entity passes share a material until the next texture change. */
+static void *entityShadowTexture;
+static s32 entityShadowMaterialSet;
+
 // US func_800E94B8_F8468
 void SetupForShadows(void) {
+	entityShadowMaterialSet = 0;
 	gDPPipeSync(displayListCursor++);
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_PRIM_A, G_RM_AA_XLU_SURF2);
 	gDPSetBlendColor(displayListCursor++, 0, 0, 0, 0x96);
@@ -399,11 +404,18 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		}
 	}
 
-	if (data.texture != NULL) {
-		gDPSetCombineLERP(displayListCursor++, TEXEL0, 0, SHADE, 0, 0, TEXEL0, SHADE, TEXEL0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
-		gDPLoadTextureBlock(displayListCursor++, data.texture, G_IM_FMT_IA, G_IM_SIZ_8b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-	} else {
-		gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PASS2);
+	if (!entityShadowMaterialSet || data.texture != entityShadowTexture) {
+		if (entityShadowMaterialSet) {
+			gDPPipeSync(displayListCursor++);
+		}
+		entityShadowMaterialSet = 1;
+		entityShadowTexture = data.texture;
+		if (data.texture != NULL) {
+			gDPSetCombineLERP(displayListCursor++, TEXEL0, 0, SHADE, 0, 0, TEXEL0, SHADE, TEXEL0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
+			gDPLoadTextureBlock(displayListCursor++, data.texture, G_IM_FMT_IA, G_IM_SIZ_8b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		} else {
+			gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PASS2);
+		}
 	}
 
 	depthCosine = (f32)depth * cosine;
@@ -474,7 +486,6 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-5]), 5, 0);
 	gSP2Triangles(displayListCursor++, 1, 0, 4, 0, 3, 1, 4, 0);
 	gSP2Triangles(displayListCursor++, 2, 3, 4, 0, 0, 2, 4, 0);
-	gDPPipeSync(displayListCursor++);
 }
 
 
@@ -501,5 +512,9 @@ void DisplayVehicleShadows(void) {
 				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->typeIndex]);
 			}
 		} while (i--);
+	}
+	/* Walker leg shadows may change the RDP material next. */
+	if (entityShadowMaterialSet) {
+		gDPPipeSync(displayListCursor++);
 	}
 }
