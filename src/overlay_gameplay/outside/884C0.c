@@ -3571,20 +3571,17 @@ s32 func_800825E8_91598(s16 arg0, s16 arg1, s32 *arg2)
   return result;
 }
 
-s32 func_800826E4_91694(u8 arg0, u16 arg1, u16 arg2) {
+/* Mask of the 3x3 tiles around an alien that lie within its type's reach (bit row * 3 + col).
+ * The tile-flag filters this once took were always passed as 0, which accepts every tile. */
+s32 func_800826E4_91694(u8 arg0) {
 	s32 distSq[3][3];
 	u32 threshold;
-	s16 baseX;
-	s16 baseZ;
 	s32 row;
 	s32 col;
 	s32 mask;
 	s32 result;
 
 	threshold = alienTypes[alienInstances[arg0].typeIndex].unk8;
-
-	baseX = (alienInstances[arg0].positionX >> 8) - 1;
-	baseZ = (alienInstances[arg0].positionZ >> 8) - 1;
 
 	distSq[0][1] = (alienInstances[arg0].positionZ & 0xFF);
 	distSq[2][1] = (~alienInstances[arg0].positionZ & 0xFF);
@@ -3605,9 +3602,7 @@ s32 func_800826E4_91694(u8 arg0, u16 arg1, u16 arg2) {
 	for (row = 0; row < 3; row++) {
 		for (col = 0; col < 3; col++) {
 			if (distSq[row][col] < threshold) {
-				if (((func_800B325C_C220C((s8)(baseX + col), (s8)(baseZ + row), arg1) != 0) || (arg1 == 0)) && (func_800B325C_C220C((s8)(baseX + col), (s8)(baseZ + row), arg2) == 0)) {
-					result |= mask;
-				}
+				result |= mask;
 			}
 			mask <<= 1;
 		}
@@ -3831,15 +3826,6 @@ static void GetAlienObstacleSpan(s32 arg0, s16 *top, s16 *bottom)
 	*bottom = var_v0;
 }
 
-s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
-{
-	s16 top;
-	s16 bottom;
-
-	GetAlienObstacleSpan(arg0, &top, &bottom);
-	return !((top >= arg1) && (bottom < arg1));
-}
-
 typedef struct AlienProbeCell {
 	s8 x;
 	s8 z;
@@ -4048,7 +4034,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 	speed = alienInstances[arg0].speed;
 	maxDistSq = BH_ABS(speed) * alienTypes[ownTypeIndex].unk32;
 	foundAny = 0;
-	list = func_800826E4_91694(arg0, 0, 0);
+	list = func_800826E4_91694(arg0);
 
 	for (row = 0; row != 3U; row++) {
 		for (col = 0; col != 3U; col++) {
@@ -4164,6 +4150,11 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 	}
 	return 0;
 }
+
+/* Never called: nops that keep the code linked after this point at the addresses the
+ * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad.s")
 
 void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 {
@@ -6876,3 +6867,7 @@ void func_8008CF8C_9BF3C(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x28, 2, 4, 3);
 }
 
+/* Never called: nops that keep the code linked after this point at the addresses the
+ * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad_tail.s")

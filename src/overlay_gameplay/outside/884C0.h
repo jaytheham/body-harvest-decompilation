@@ -27,10 +27,9 @@ s32 func_80082B30_91AE0(u8 arg0);
 s32 func_80082990_91940(s16 arg0, s16 arg1);
 s16 func_800829EC_9199C(u8 arg0, s32 arg1);
 s32 func_80082C04_91BB4(u8 arg0);
-s32 func_800826E4_91694(u8 arg0, u16 arg1, u16 arg2);
+s32 func_800826E4_91694(u8 arg0);
 s32 func_80082CA0_91C50(u8 arg0);
 s32 func_80082E38_91DE8(u8 arg0, s16 arg1);
-s32 func_80082EB4_91E64(u8 arg0, s16 arg1);
 s32 func_8007956C_8851C(u8);
 void RemoveAlien(s32); // AI - removes an alien: leaves its wave, drops an item only if ALIEN_FLAG_UNKL is set and DESPAWNING is not, clears typeIndex and decrements D_8014ECC8 (read from the code)
 s32 FreeActiveObject(s32 arg0);

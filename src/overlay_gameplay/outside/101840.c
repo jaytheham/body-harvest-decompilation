@@ -1005,6 +1005,11 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 	}
 }
 
+/* Never called: nops that keep the code linked after this point at the addresses the
+ * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/101840_pad.s")
+
 void func_800F4DB0_103D60(void) {
 	s32 var_fp;
 	UnkF9230ShadowWalker *walker;
@@ -2577,3 +2582,11 @@ const f32 D_801449E8_153998[1] = {0.99};
 const ShadowGeometryConstant D_801449F0_1539A0 = {180};
 
 const ShadowGeometryConstant D_801449F8_1539A8 = {180};
+
+/* Never called: nops that keep the code linked after this point at the addresses the
+ * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/101840_pad_tail.s")
+/* Takes the place of the double-precision constants the knee placement no longer uses, so the
+ * outdoor BSS that follows keeps its data cache placement. */
+const u32 rodataPad101840[8] = { 1 };
