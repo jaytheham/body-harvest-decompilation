@@ -597,3 +597,7 @@ Boss benchmark RDP busy time was 54.82 ms/frame against 54.86 ms after `d818a40d
 ### Rejected - Non-antialiased alien and boss models
 Draw complex objects with `G_RM_ZB_OPA_SURF2` instead of `G_RM_AA_ZB_OPA_SURF2`. Left out because model edges lose RDP coverage antialiasing; it remains an option if that is acceptable.\
 Boss benchmark RDP busy time fell from 54.86 to 51.86 ms/frame and presentation rose from 15.39 to 15.84 FPS.
+
+### Applied - Skip the water surface in boss fights
+Skip `DrawVtxBufferWater` in the boss phase, where no arena shows water. (`7c0546d2f`)\
+Over two boss-benchmark boots, presentation rose from 15.38–15.39 to 15.49 FPS, CPU preparation fell from 40.0 to 38.3 ms/frame and RDP busy time from 54.9 to 54.3 ms/frame.
