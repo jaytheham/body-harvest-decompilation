@@ -1027,6 +1027,11 @@ void func_802D5530_254C70(void) {
 
 	SetObjective(9);
 	openCurrentStageGate();
+	// This stage has no save beacon, but gates are reopened on load from beaconsDeployed,
+	// so count its beacon as deployed to keep the gate to the shield generator open.
+	if (beaconsDeployed == currentShieldWallIndex) {
+		beaconsDeployed++;
+	}
 	DequeueCallback(func_802D536C_254AAC); // remove from callback
 
 	// despawn Black Adam

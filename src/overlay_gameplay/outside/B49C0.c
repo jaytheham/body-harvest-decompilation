@@ -118,7 +118,8 @@ void func_800A5D3C_B4CEC(void)
 	
 	for (i = 0; i < 6; i++)
 	{
-		if (i < beaconsDeployed)
+		// America's doomsday stage counts as deployed for its gate, but has no beacon to spawn
+		if (i < beaconsDeployed && !(currentLevel == LEVEL_AMERICA && i == 3))
 		{
 			beaconTable[currentLevel - 1][i].timer = 0;
 			beaconTable[currentLevel - 1][i].state = 8;
