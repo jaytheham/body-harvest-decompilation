@@ -2381,8 +2381,7 @@ void func_800F9118_1080C8(s32 arg0) {
 					(u16)D_801601F0[walker->limbs[0].unk23].unk6, (s16)D_80052B2C->unk0,
 					(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				if (func_800E95BC_F856C(walker->limbs[0].words[4],
-						GetTerrainHeightFixed(walker->limbs[0].unk12, walker->limbs[0].unk16) >> 8,
-						walker->limbs[0].words[5]) == 0) {
+						groundY, walker->limbs[0].words[5]) == 0) {
 					
 					/* Every leg in a half shares one heading, so its offsets are computed
 					 * once per half, the first time a visible leg needs them. */

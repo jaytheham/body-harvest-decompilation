@@ -248,61 +248,36 @@ void SetupForShadows(void) {
 
 // AI - Line-of-sight ground raycast: steps from the camera toward a target point checking terrain height
 s32 func_800E95BC_F856C(s32 arg0, s32 arg1, s32 arg2) {
-	s32 pad[4]; /* Preserves the original unused stack space. */
 	s32 stepX;
 	s32 stepY;
 	s32 stepZ;
 	Vec3i base;
-	s32 deltaX;
-	s32 negativeX;
-	s32 deltaZ;
-	s32 negativeZ;
-	s32 absDeltaX;
-	s32 absDeltaZ;
-	s32 scratch;
-	s32 nSteps;
+	s32 deltaX, deltaZ;
+	s32 absDeltaX, absDeltaZ;
+	s32 distance, nSteps;
 
 	base.x = (s32)D_80052B2C->unk0 << 8;
-	base.y = (s32)D_80052B2C->unk4 << 8;
 	base.z = (s32)D_80052B2C->unk8 << 8;
-
 	deltaX = (arg0 << 8) - base.x;
-	negativeX = -deltaX;
-	absDeltaX = (negativeX < deltaX) ? deltaX : negativeX;
-
 	deltaZ = (arg2 << 8) - base.z;
-	negativeZ = -deltaZ;
-	if (negativeZ < deltaZ) {
-		absDeltaZ = deltaZ;
-	} else {
-		absDeltaZ = negativeZ;
+	absDeltaX = deltaX < 0 ? -deltaX : deltaX;
+	absDeltaZ = deltaZ < 0 ? -deltaZ : deltaZ;
+	distance = (absDeltaZ < absDeltaX ? absDeltaX : absDeltaZ) >> 8;
+	nSteps = distance >> 8;
+	if (nSteps == 0) {
+		return 0;
 	}
 
+	base.y = (s32)D_80052B2C->unk4 << 8;
+	stepY = (((arg1 << 8) - base.y) << 8) / distance;
 	if (absDeltaZ < absDeltaX) {
-		if (negativeX < deltaX) {
-			scratch = deltaX;
-		} else {
-			scratch = negativeX;
-		}
-		nSteps = scratch >> 8;
-		if (nSteps != 0) {
-			scratch = (deltaX < 0) ? -0x100 : 0x100;
-
-			stepX = scratch << 8;
-			stepY = (((arg1 << 8) - base.y) << 8) / nSteps;
-			stepZ = (deltaZ << 8) / nSteps;
-		}
+		stepX = deltaX < 0 ? -0x10000 : 0x10000;
+		stepZ = (deltaZ << 8) / distance;
 	} else {
-		nSteps = ((negativeZ < deltaZ) ? deltaZ : negativeZ) >> 8;
-		if (nSteps != 0) {
-			stepX = (deltaX << 8) / nSteps;
-			stepY = (((arg1 << 8) - base.y) << 8) / nSteps;
-			scratch = (deltaZ < 0) ? -0x100 : 0x100;
-			stepZ = scratch << 8;
-		}
+		stepX = (deltaX << 8) / distance;
+		stepZ = deltaZ < 0 ? -0x10000 : 0x10000;
 	}
 
-	nSteps = nSteps >> 8;
 	while (nSteps--) {
 		base.z += stepZ;
 		base.x += stepX;
@@ -321,7 +296,7 @@ s16 func_800E9868_F8818(s16 arg0, s16 arg1) {
 }
 
 // Draw an entity shadow using the selected terrain-height sampler.
-void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
+void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1, const s16 *groundY) {
 	f32 sine;
 	f32 cosine;
 	s16 width;
@@ -331,6 +306,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		void *texture;
 	} data;
 	s32 typeIndex;
+	s32 centerY;
 	s16 depthCosine;
 	s16 widthNegativeSine;
 	s16 (*sampleHeight)(s16, s16);
@@ -360,7 +336,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		depth = arg1->shadowDepth >> 1;
 	}
 
-	if (func_800E95BC_F856C(arg0->positionX, (GetTerrainHeightFixed(arg0->positionX, arg0->positionZ) >> 8) + 5, arg0->positionZ) != 0) {
+	centerY = groundY == NULL ? GetTerrainHeightFixed(arg0->positionX, arg0->positionZ) >> 8 : *groundY;
+	if (func_800E95BC_F856C(arg0->positionX, centerY + 5, arg0->positionZ) != 0) {
 		return;
 	}
 
@@ -509,7 +486,7 @@ void DisplayVehicleShadows(void) {
 			if ((v->flags & 0x8000) && func_800703B0_7F360(v->positionX, v->positionZ) != 0 &&
 				func_800B93AC_C835C(v->positionX, v->positionZ, 0xA0, (s32)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
 				do { } while (0);
-				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->typeIndex]);
+				func_800E988C_F883C((AlienInstance *)v, (AlienType *)&vehicleTypes[v->typeIndex], NULL);
 			}
 		} while (i--);
 	}

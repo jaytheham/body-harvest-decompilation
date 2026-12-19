@@ -1357,7 +1357,7 @@ void DrawComplexObjectShadows(void)
 			if (inst->flags & ALIEN_FLAG_IN_VIEW)
 			{
 				typeIndex = inst->typeIndex;
-				func_800E988C_F883C(inst, &alienTypes[typeIndex]);
+				func_800E988C_F883C(inst, &alienTypes[typeIndex], &sp58Buf);
 			}
 		}
 	}
