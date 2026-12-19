@@ -118,27 +118,31 @@ s32 func_8009BC48_AABF8(s32 arg0, s32 arg1, s32 arg2)
 // US func_8009BCC0_AAC70 (src: GUESS, medium)
 // EU func_8009BCF0_AB7D0
 s32 SetScannerPixel(s32 arg0, s32 arg1, u8 arg2) {
+	/* Inclusive left and exclusive right edge of (x - 16)^2 + (z - 16)^2 < 256. */
+	static const u8 rowLimits[32][2] = {
+		{ 0,  0}, {11, 22}, { 9, 24}, { 7, 26},
+		{ 6, 27}, { 5, 28}, { 4, 29}, { 3, 30},
+		{ 3, 30}, { 2, 31}, { 2, 31}, { 1, 32},
+		{ 1, 32}, { 1, 32}, { 1, 32}, { 1, 32},
+		{ 1, 32}, { 1, 32}, { 1, 32}, { 1, 32},
+		{ 1, 32}, { 1, 32}, { 2, 31}, { 2, 31},
+		{ 3, 30}, { 3, 30}, { 4, 29}, { 5, 28},
+		{ 6, 27}, { 7, 26}, { 9, 24}, {11, 22},
+	};
 	u8 *ptr;
 
-	if (func_8009BC48_AABF8(arg0, arg1, 0) != 0) {
-		if (arg0 & 1) {
-			if (D_8014EDD8 != 0) {
-				return 1;
-			}
-			ptr = &D_8014EDE0.bytes[(arg1 << 4) + arg0 / 2];
-			*ptr &= 0xF0;
-			*ptr |= arg2;
-			return 1;
-		}
-		if (D_8014EDD8 != 0) {
-			return 1;
-		}
-		ptr = &D_8014EDE0.bytes[(arg1 << 4) + arg0 / 2];
-		*ptr &= 0xF;
-		*ptr |= (arg2 << 4);
-		return 1;
+	if ((u32)arg1 >= ARRAY_COUNT(rowLimits) || arg0 < rowLimits[arg1][0] || arg0 >= rowLimits[arg1][1]) {
+		return 0;
 	}
-	return 0;
+	if (D_8014EDD8 == 0) {
+		ptr = &D_8014EDE0.bytes[(arg1 << 4) + (arg0 >> 1)];
+		if (arg0 & 1) {
+			*ptr = (*ptr & 0xF0) | arg2;
+		} else {
+			*ptr = (*ptr & 0x0F) | (arg2 << 4);
+		}
+	}
+	return 1;
 }
 
 // Draw letter ?
@@ -1730,11 +1734,12 @@ void DisplayScanner(void) {
 				mapX = (mapX + 0x1000) >> 8;
 				mapZ = (mapZ + 0x1000) >> 8;
 
-				SetScannerPixel(mapX, mapZ, 1);
-				SetScannerPixel(mapX, mapZ + 1, 3);
-				SetScannerPixel(mapX - 1, mapZ, 3);
-				SetScannerPixel(mapX + 1, mapZ, 3);
-				SetScannerPixel(mapX, mapZ + 1, 3);
+				if ((u32)(mapX + 1) < 34 && (u32)(mapZ + 1) < 34) {
+					SetScannerPixel(mapX, mapZ, 1);
+					SetScannerPixel(mapX, mapZ + 1, 3);
+					SetScannerPixel(mapX - 1, mapZ, 3);
+					SetScannerPixel(mapX + 1, mapZ, 3);
+				}
 			}
 
 			i = i + 1;
