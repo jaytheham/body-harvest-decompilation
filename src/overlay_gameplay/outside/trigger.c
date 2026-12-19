@@ -375,13 +375,9 @@ void func_800AEC34_BDBE4(void *arg0)
 
 #ifdef DEMO_ALIEN_STRESS
 // Profiling aid: in the attract demo, spawn extra copies of every ordinary alien wave around
-// the original so the alien code runs with a crowd. -DDEMO_ALIEN_STRESS=n gives n copies in total
-// (default 4). The copies belong to the same wave.
-#if DEMO_ALIEN_STRESS > 1
+// the original so the alien code runs with a crowd. -DDEMO_ALIEN_STRESS=n gives n copies in total;
+// n = 1 adds none, as a control. The copies belong to the same wave.
 #define DEMO_ALIEN_STRESS_COPIES DEMO_ALIEN_STRESS
-#else
-#define DEMO_ALIEN_STRESS_COPIES 4
-#endif
 static u8 demoAlienStressSpawning;
 static const s16 demoAlienStressOffsets[8][2] = {
 	{ 0x300, 0 }, { -0x300, 0 }, { 0, 0x300 }, { 0, -0x300 },
