@@ -525,3 +525,7 @@ In ares, `sins` self time was 1.027 ms/frame at baseline and 1.039 ms/frame in t
 ### Control repeat - PAL 8× alien stress demo
 Cold-boot the same unmodified control ROM used for the alien probe, building cache and sine trials.\
 The two control runs measured 48.56 and 50.11 ms of mean CPU preparation and 15.62 and 15.37 presented FPS. The difference spans the packed cache and branchless sine timings, so neither trial demonstrated a repeatable hardware regression or gain.
+
+### Rejected - Shared terrain height interpolation
+Interpolate both terrain triangles from their shared diagonal, with padding to hold the baseline code and data addresses.\
+In ares, height sampling fell from 0.927 to 0.883 ms/frame while the sampled alien trajectory and framebuffer matched. Mean CPU preparation stayed at 26.81 ms in the standard PAL demo. The 8× trial measured 50.17 ms against the 50.11 ms repeated control, with 15.37 presented FPS in both.
