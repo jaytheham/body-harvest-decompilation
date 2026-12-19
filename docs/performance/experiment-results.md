@@ -485,3 +485,23 @@ In the 8× PAL demo, alien stage time fell 0.15 ms/frame and whole-frame CPU tim
 ### Rejected - Deferred scenery height lookup
 Delay scenery height sampling until the object is in range, on top of the walker anchor trial. (`7135bffeb`)\
 The PAL stress report found no additional timing change.
+
+### Rejected - Global one-cycle rendering
+The trial converted two-cycle materials in the renderer and model banks, dropping distance fog and simplifying two-pass effects while retaining copy and fill modes.
+Over matched 600-frame windows on a PAL N64 at 320×240, widescreen, and 2× terrain distance, mean RDP busy time fell from 26.03 to 25.42 ms in the standard Greece demo (16.6 presented FPS in both builds) and from 55.28 to 54.52 ms in the 8× alien demo (15.31 to 15.43 presented FPS).
+
+### Rejected - Persistent terrain tile descriptors
+Preloaded six terrain texture descriptors and selected them per tile instead of rewriting the active descriptor on most texture-state changes.\
+In the 600-frame PAL Greece window, mean RDP busy time fell from 26.02 to 25.71 ms, CPU preparation rose from 27.05 to 27.27 ms, and presentation stayed at 16.6 FPS.
+
+### Rejected - Shorter cache-line creation loops
+Used the aligned end address to shorten the loop in the audio-command and general-purpose cache-line creation helpers.\
+In the 600-frame PAL Greece window, mean CPU preparation moved from 27.05 to 27.02 ms and graphics task latency from 34.15 to 34.28 ms, with presentation at 16.6 FPS.
+
+### Applied - Scanner row bounds and vehicle marker clipping
+Skip off-scanner vehicle markers and use precomputed row limits for the circular pixel mask. (`1464def8f`)\
+In the 600-frame PAL Greece window, mean CPU preparation fell from 27.05 to 26.73 ms, and in the 8× alien window it fell from 50.99 to 50.40 ms. In the ares gameplay sample, `SetScannerPixel` calls fell from 432.8 to 8.9 per frame and the sampled framebuffer matched the baseline.
+
+### Applied - Reuse terrain frustum bounds
+Compute square cone bounds once per size during terrain drawing and keep the general rectangle test at the boundaries. (`642984862`)\
+In isolation, PAL Greece CPU preparation fell from 27.05 to 26.85–26.87 ms across two cold boots. With scanner clipping already enabled, adding frustum reuse raised standard-demo CPU preparation from 26.73 to 26.81 ms at 16.6 FPS. In the 8× alien demo it lowered CPU preparation from 50.40 to 48.56 ms and raised presentation from 15.36 to 15.62 FPS.
