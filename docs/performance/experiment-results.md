@@ -601,3 +601,7 @@ Boss benchmark RDP busy time fell from 54.86 to 51.86 ms/frame and presentation 
 ### Applied - Skip the water surface in boss fights
 Skip `DrawVtxBufferWater` in the boss phase, where no arena shows water. (`7c0546d2f`)\
 Over two boss-benchmark boots, presentation rose from 15.38–15.39 to 15.49 FPS, CPU preparation fell from 40.0 to 38.3 ms/frame and RDP busy time from 54.9 to 54.3 ms/frame.
+
+### Rejected - LUT-free folded polynomial sine
+Replace the `sins` table lookup with a quadrant fold and a three-term odd polynomial in single precision (maximum error 3.6 LSB against the true sine; `coss` still calls `sins`).\
+In the PAL boss benchmark against `7c0546d2f`, CPU preparation was 38.52 ms/frame against 38.34–38.38 ms and presentation 15.46 FPS against 15.49. The changed values also altered the fight (RDP busy 53.1 against 54.3 ms/frame).
