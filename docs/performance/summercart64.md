@@ -89,8 +89,6 @@ tools/sc64-profile.sh -b -P -d -D SC64_TRACE_CPU_SPLIT -D SC64_TRACE_SIMULATION 
 
 Each `DEMO_WINDOW` marker gives the normal-gameplay update, capture frame index, widescreen state, terrain distance multiplier, hi-res state, demo state and playback bit in hexadecimal. Verify `1 2 0 1 8` on both markers. Compare CPU preparation from the first marker up to the second and graphics latency and RDP counters over the following rows, since they include work from the preceding frame.
 
-The local `TEST_OUTDOOR_UNCAPPED` define lets normal outdoor demo updates start on any VI retrace as graphics tasks and framebuffers become available. Use the same setting in every run in a comparison.
-
 ## How it works
 
 The profiling ROM is a build with `-DSC64_PROFILE` (`.\tools\make.ps1 -Version eu -Define SC64_PROFILE`, or `tools/sc64req.sh build eu SC64_PROFILE`). The code is in [src/core/sc64_profile.h](../src/core/sc64_profile.h), included only by `src/core/FD80.c`. Without the define, two macros in the scheduler expand to nothing and the ROM is unchanged.

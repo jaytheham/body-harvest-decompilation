@@ -598,22 +598,12 @@ void func_8000F6B0_102B0(void *arg0) {
 			} else {
 				retraceInterval = 1;
 			}
-#ifdef TEST_OUTDOOR_TWO_FIELDS
-			if (D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
-				retraceInterval = 2;
-			}
-#endif
 			if (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP || gameplayMode == GAMEPLAY_MODE_UNKE || gameplayMode == GAMEPLAY_MODE_LOADING_LEVEL || gameplayMode == GAMEPLAY_MODE_SAVE_BEACON || gameplayMode == GAMEPLAY_MODE_INVENTORY) {
 				retraceInterval = 1;
 			}
 			if (D_80052ACC != 0) {
 				retraceInterval = 2;
 			}
-#if defined(SC64_PROFILE) && defined(BOOT_TO_DEMO) && defined(TEST_OUTDOOR_UNCAPPED)
-			if (showDemoText && D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
-				retraceInterval = 1;
-			}
-#endif
 			if (pendingTasks < 2 && retraceCount >= retraceInterval) {
 				s32 useThirdFramebuffer = CanUseThirdFramebuffer();
 
@@ -742,11 +732,7 @@ s32 widescreenEnabled = 0;
 
 // Show FPS counter (outside gameplay), toggled from the pause menu. Not saved: starts off each boot.
 // Lives in core so the setting survives gameplay overlay reloads.
-#ifdef SHOW_FPS
-s32 showFpsEnabled = 1;
-#else
 s32 showFpsEnabled = 0;
-#endif
 
 // Outside terrain distance, applied from the saved display settings.
 s32 terrainDistanceMultiplier = 1;

@@ -5,7 +5,7 @@
 # Usage: tools/sc64-profile.sh [-b] [-v us|eu] [-d] [-D DEFINE]... [-n|-P] <seconds> <output prefix>
 #   -b  rebuild the SC64_PROFILE ROM first      -v  version (default eu)
 #   -d  build with BOOT_TO_DEMO: boot straight into the looping Greece attract demo (no controller needed)
-#   -D  extra C define for the build, e.g. -D SHOW_FPS (repeatable)
+#   -D  extra C define for the build (repeatable)
 #   -P  upload, then power-cycle the N64 (smart plug) instead of a soft reboot: a clean start for the
 #       video hardware and RDP, which a soft reboot does not reset
 #   -n  don't upload/reboot; capture from the build that is already running
