@@ -521,3 +521,7 @@ Two cold boots of the same 8× PAL stress ROM measured 46.38 and 49.93 ms of mea
 ### Rejected - Branchless fixed-angle sine lookup
 Fold the quarter-wave index and apply its sign with bit operations, keeping downstream symbol addresses fixed. All 65,536 angle inputs selected the original table index and sign.\
 In ares, `sins` self time was 1.027 ms/frame at baseline and 1.039 ms/frame in the trial, with identical alien trajectories. The PAL 8× demo measured 50.01 ms of CPU preparation and 15.41 presented FPS, against 48.56 ms and 15.62 FPS in the original control.
+
+### Control repeat - PAL 8× alien stress demo
+Cold-boot the same unmodified control ROM used for the alien probe, building cache and sine trials.\
+The two control runs measured 48.56 and 50.11 ms of mean CPU preparation and 15.62 and 15.37 presented FPS. The difference spans the packed cache and branchless sine timings, so neither trial demonstrated a repeatable hardware regression or gain.
