@@ -2,9 +2,10 @@
 # Profile Body Harvest on real hardware through a SummerCart64 (docs/sc64-hardware-profiling.md).
 # Needs the Windows bridge running (double-click tools/sc64-bridge.cmd).
 #
-# Usage: tools/sc64-profile.sh [-b] [-v us|eu] [-d] [-D DEFINE]... [-n|-P] <seconds> <output prefix>
+# Usage: tools/sc64-profile.sh [-b] [-v us|eu] [-d|-B level] [-D DEFINE]... [-n|-P] <seconds> <output prefix>
 #   -b  rebuild the SC64_PROFILE ROM first      -v  version (default eu)
 #   -d  build with BOOT_TO_DEMO: boot straight into the looping Greece attract demo (no controller needed)
+#   -B  build with BOOT_TO_BOSS=level: boot straight into that level's boss fight with scripted input
 #   -D  extra C define for the build (repeatable)
 #   -P  upload, then power-cycle the N64 (smart plug) instead of a soft reboot: a clean start for the
 #       video hardware and RDP, which a soft reboot does not reset
@@ -13,7 +14,7 @@
 set -e
 cd "$(dirname "$0")/.."
 build=0; version=eu; upload=1; extra=; powercycle=0
-while getopts "bv:dD:nP" o; do case $o in b) build=1;; v) version=$OPTARG;; d) extra="$extra BOOT_TO_DEMO";; D) extra="$extra $OPTARG";; n) upload=0;; P) powercycle=1;; *) exit 2;; esac; done
+while getopts "bv:dB:D:nP" o; do case $o in b) build=1;; v) version=$OPTARG;; d) extra="$extra BOOT_TO_DEMO";; B) extra="$extra BOOT_TO_BOSS=$OPTARG";; D) extra="$extra $OPTARG";; n) upload=0;; P) powercycle=1;; *) exit 2;; esac; done
 shift $((OPTIND - 1))
 secs=${1:?seconds}; prefix=${2:?output prefix}
 dir=$([ "$version" = us ] && echo build || echo build.eu)

@@ -3770,8 +3770,10 @@ void DoBootToStartMenuSequence(void) {
 
 	setFullResolution();
 
-#ifdef BOOT_TO_DEMO
+#if defined(BOOT_TO_DEMO)
 	currentFrontendState = FE_STATE_START_DEMO;
+#elif defined(BOOT_TO_BOSS)
+	currentFrontendState = FE_STATE_REPLAY_BOSS_SELECT;
 #else
 	if (currentFrontendState != FE_STATE_PRESS_START) {
 #ifdef VERSION_EU
@@ -3924,7 +3926,11 @@ void DoBootToStartMenuSequence(void) {
 			case FE_STATE_START_GAMEPLAY:
 				showDemoText = 0;
 				RunGameplay();
+#ifdef BOOT_TO_BOSS
+				currentFrontendState = FE_STATE_REPLAY_BOSS_SELECT;
+#else
 				currentFrontendState = FE_STATE_PRESS_START;
+#endif
 				break;
 
 			case FE_STATE_FILE_OPTIONS:
@@ -4018,7 +4024,25 @@ void DoBootToStartMenuSequence(void) {
 
 			case FE_STATE_REPLAY_BOSS_SELECT:
 				optionArg = 0;
+#ifdef BOOT_TO_BOSS
+				/* Boss benchmark: replay the boss of level BOOT_TO_BOSS at 320x240 with widescreen and
+				 * 2x terrain distance. The outdoor loop scripts the input (see BossBenchmarkInput). */
+				displaySettings = DISPLAY_SETTING_WIDESCREEN | DISPLAY_SETTING_TERRAIN_2X;
+				ApplyDisplaySettings();
+				currentLevel = BOOT_TO_BOSS;
+				currentObjective = 0;
+				weaponSlots[0] = 2;
+				D_80048025 = 0;
+				D_80048024 = 0;
+				gameInfoFlags = 0;
+				missionCompleteSet = 0;
+				D_8004D150 = 0;
+				missionFailSet = 0;
+				setRandomSeed(0x00FACADE);
+				result = 2;
+#else
 				result = func_80078110_485C0();
+#endif
 				switch (result) {
 					case 2:
 						func_80007570_8170();

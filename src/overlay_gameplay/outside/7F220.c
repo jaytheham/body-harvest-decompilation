@@ -908,6 +908,35 @@ void func_800720B8_81068(void)
 	DrawScene();
 }
 
+#ifdef BOOT_TO_BOSS
+/*
+ * Boss benchmark input (BOOT_TO_BOSS=<level>). The script runs once per game frame, so a build
+ * replays the same fight on every boot: hold fire, steer in a slow circle, page through dialogue
+ * with A and keep the player vehicle at full hit points.
+ */
+u32 bossBenchmarkFrame;
+
+static void BossBenchmarkInput(void) {
+	static u16 previousButtons;
+	OSContPad *pad = &currentControllerStates[CONTROLLER_ONE];
+	u32 frame = bossBenchmarkFrame++;
+	s16 angle = frame * 0xC0;
+
+	if (gameplayMode == GAMEPLAY_MODE_NORMAL && talkyIndex == -1) {
+		pad->button = BUTTON_Z;
+	} else {
+		pad->button = (frame & 8) ? BUTTON_A : 0;
+	}
+	pad->stick_x = (coss(angle) * 60) >> 15;
+	pad->stick_y = (sins(angle) * 60) >> 15;
+	previousControllerButtonStates[CONTROLLER_ONE] = previousButtons;
+	controllerButtonStates[CONTROLLER_ONE] = previousButtons = pad->button;
+	if (D_80052B34 != NULL) {
+		D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+	}
+}
+#endif
+
 // US 800720F4_810A4
 void doOutsideGameplayLoop(void)
 {
@@ -942,6 +971,9 @@ void doOutsideGameplayLoop(void)
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
+#ifdef BOOT_TO_BOSS
+		BossBenchmarkInput();
+#endif
 		sceneryScanGeneration++;
 		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
 		{

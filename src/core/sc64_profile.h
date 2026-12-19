@@ -88,6 +88,14 @@ static volatile u32 sc64LateFrames;
 static s32 sc64DemoSettingsRecorded;
 static u32 sc64DemoGameplayFrame;
 #endif
+#ifdef BOOT_TO_BOSS
+/* BOSS_WINDOW markers bracket 600 boss-fight updates, counted from the first normal-mode update in
+ * the boss phase. */
+#ifndef SC64_BOSS_WINDOW_START
+#define SC64_BOSS_WINDOW_START 100
+#endif
+static u32 sc64BossGameplayFrame;
+#endif
 
 /* Wait for the PI to go idle. Called with interrupts disabled. */
 static void sc64PiWait(void) {
@@ -416,6 +424,22 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
         sc64AppendHex(IsHiresSettingActive());
         sc64Append("\n");
         sc64DemoSettingsRecorded = 1;
+    }
+#endif
+#ifdef BOOT_TO_BOSS
+    if (phase == GAME_PHASE_BOSS && mode == GAMEPLAY_MODE_NORMAL) {
+        sc64BossGameplayFrame++;
+        if ((sc64BossGameplayFrame == SC64_BOSS_WINDOW_START || sc64BossGameplayFrame == SC64_BOSS_WINDOW_START + 600) &&
+            sc64TextLen <= SC64_TEXT_SIZE - 96) {
+            sc64Append("BOSS_WINDOW ");
+            sc64AppendHex(sc64BossGameplayFrame);
+            sc64AppendHex(sc64FrameCount);
+            sc64AppendHex(widescreenEnabled);
+            sc64AppendHex(terrainDistanceMultiplier);
+            sc64AppendHex(IsHiresSettingActive());
+            sc64AppendHex(currentLevel);
+            sc64Append("\n");
+        }
     }
 #endif
     if (sc64TextLen > SC64_TEXT_SIZE - SC64_FRAME_LINE_SIZE) {

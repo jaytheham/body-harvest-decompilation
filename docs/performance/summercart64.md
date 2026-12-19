@@ -89,6 +89,16 @@ tools/sc64-profile.sh -b -P -d -D SC64_TRACE_CPU_SPLIT -D SC64_TRACE_SIMULATION 
 
 Each `DEMO_WINDOW` marker gives the normal-gameplay update, capture frame index, widescreen state, terrain distance multiplier, hi-res state, demo state and playback bit in hexadecimal. Verify `1 2 0 1 8` on both markers. Compare CPU preparation from the first marker up to the second and graphics latency and RDP counters over the following rows, since they include work from the preceding frame.
 
+### Boss fight benchmark
+
+Build with `SC64_PROFILE` and `BOOT_TO_BOSS=<level>` (1 Greece … 5 Comet) to boot straight into that level's boss replay at 320×240 with widescreen and 2× terrain distance. The outdoor loop scripts the input once per game frame (hold fire, steer in a slow circle, page through dialogue with A) and keeps the player at full hit points, so every boot replays the same fight. No controller is needed.
+
+```sh
+tools/sc64-profile.sh -b -P -B 1 -D SC64_TRACE_CPU_SPLIT -D SC64_TRACE_SIMULATION 135 build.eu/sc64prof/greece-boss
+```
+
+Two `BOSS_WINDOW` markers bracket 600 boss-phase updates in normal mode, starting at the 100th. Each gives the boss update, capture frame index, widescreen state, terrain distance multiplier, hi-res state and level in hexadecimal; verify `1 2 0 1` for Greece. On the PAL console the Greece window ends well inside a 135 s capture from a cold boot.
+
 ## How it works
 
 The profiling ROM is a build with `-DSC64_PROFILE` (`.\tools\make.ps1 -Version eu -Define SC64_PROFILE`, or `tools/sc64req.sh build eu SC64_PROFILE`). The code is in [src/core/sc64_profile.h](../src/core/sc64_profile.h), included only by `src/core/FD80.c`. Without the define, two macros in the scheduler expand to nothing and the ROM is unchanged.
