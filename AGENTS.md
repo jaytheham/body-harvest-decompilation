@@ -22,6 +22,10 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 - Compiler debug tools are available, read `DebugCompiler.md`
 - Per-function CPU time and calls per frame (headless ares profiler, runs in the Linux shell): `bash tools/ares-cpu-profiler/run.sh build/bh.us.z64 build/bh.us.elf build/cpuprof/greece 10`, read `docs/performance/emulator-cpu-profiling.md`
 - Frame timings on the real N64 (SummerCart64 over USB, bridge must be running): `tools/sc64-profile.sh -b 60 build.eu/sc64prof/<name>`, read `docs/performance/summercart64.md` first
+- Run on the real N64 (PAL, SummerCart64 on COM5) from the Linux shell, with the bridge running (start it by double-clicking `tools\sc64-bridge.cmd`, see `docs/performance/summercart64.md`):
+  - Build: `tools/sc64req.sh build eu SC64_PROFILE SC64_PC_INPUT`. `SC64_PROFILE` lets `upload --reboot` restart the console with no reset press; adding `SC64_PC_INPUT` skips the no controller screen and reads the pad from the PC.
+  - Deploy: `TIMEOUT=60 tools/sc64req.sh deployer upload --reboot build.eu/bh.eu.z64 --save-type eeprom4k`. If it warns `no response for [Reboot]`, the running ROM wasn't an `SC64_PROFILE` build: ask the user to press reset once.
+  - Xbox controller relay: double-click `tools\sc64-xbox.cmd` (runs `tools/sc64-xbox.ps1`, XInput pad 0 to the cart over USB). It holds COM5, so close it before using the bridge to upload again.
 - Record performance experiment results in `docs\performance\experiment-results.md`
 
 C files are UTF-8
