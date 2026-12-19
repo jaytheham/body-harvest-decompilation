@@ -19,9 +19,13 @@
 #endif
 extern void osScNotifyTaskReady(OSSched *sc);
 
+/* Outdoor gameplay with control, including boss fights, which run the same outdoor loop. */
+static s32 IsOutdoorGameplayFrame(void) {
+	return (D_80052ACA == NORMAL_GAMEPLAY || D_80052ACA == GAME_PHASE_BOSS) && gameplayMode == GAMEPLAY_MODE_NORMAL;
+}
+
 static s32 CanUseThirdFramebuffer(void) {
-	return IsHiresAvailable() && !IsHiresSettingActive() && !hiresEnabled &&
-	       D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL;
+	return IsHiresAvailable() && !IsHiresSettingActive() && !hiresEnabled && IsOutdoorGameplayFrame();
 }
 
 static void *FindFreeFramebuffer(s32 taskIndex) {
@@ -455,7 +459,7 @@ void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	if (lineTask != NULL) {
 		osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)lineTask, 1);
 	}
-	if (D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
+	if (IsOutdoorGameplayFrame()) {
 		osScNotifyTaskReady(&scheduler);
 	}
 }
