@@ -15,4 +15,19 @@ extern Struct_80140D00 D_80140D00_14FCB0;
 extern Struct_80140D10 D_80140D10_14FCC0;
 extern u8 D_80140D30_14FCE0[16];
 
+/* Nearest-sources limit for looping positional sounds (CFE30.c). Lives in the overlay's last BSS
+ * object (F7870_empty.c) so that no other variable moves. */
+#define LOOP_SOUND_VOICE_CAP 3
+#define LOOP_SOUND_CAP_IDS 6
+typedef struct LoopSoundCap {
+	s32 soundIdPlusOne; /* 0: unused */
+	s32 frame;          /* update the nearest list belongs to */
+	s32 count;          /* requests seen on that update */
+	s32 limit;          /* cap-th nearest distance on the update before */
+	s32 nearest[LOOP_SOUND_VOICE_CAP]; /* ascending */
+} LoopSoundCap;
+extern LoopSoundCap loopSoundCaps[LOOP_SOUND_CAP_IDS];
+void PlayAlienPositionalSound(s32 source, s16 soundId, f32 dist, s16 pan, f32 pitch);
+void PlayCappedLoopSound(s32 source, s16 soundId, f32 dist, s16 pan, f32 pitch);
+
 #endif

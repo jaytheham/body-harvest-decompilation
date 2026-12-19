@@ -118,7 +118,7 @@ void func_801371B8_146168(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, f3
 
 	if (D_8006AB88 != 0) {
 		temp_f1 = func_80136DC0_145D70(arg2, arg3, arg4);
-		func_80014A3C_1563C(arg0, (s16)arg1, temp_f1, func_80136ECC_145E7C(arg2, arg3, arg4), arg5);
+		PlayAlienPositionalSound((s32)arg0, (s16)arg1, temp_f1, func_80136ECC_145E7C(arg2, arg3, arg4), arg5);
 	}
 }
 
@@ -155,7 +155,7 @@ void func_80137368_146318(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 		sp44 = (s32)&sp44 + arg4 * 4 + 4;
 		sp4C = func_80136DC0_145D70(arg0, arg1, arg2);
 		sp48 = func_80136ECC_145E7C(arg0, arg1, arg2);
-		func_80014A3C_1563C(sp44, sp28.values[arg3], sp4C, sp48, -1.0f);
+		PlayCappedLoopSound(sp44, sp28.values[arg3], sp4C, sp48, -1.0f);
 	}
 }
 

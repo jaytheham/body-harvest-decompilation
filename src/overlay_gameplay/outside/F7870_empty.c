@@ -1,4 +1,6 @@
 #include <ultra64.h>
+#include "common.h"
+#include "overlay_gameplay/outside/145D70.h"
 
 u8 D_8013E430_14D3E0[8] = {0x06, 0xD6, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 s32 D_8013E438_14D3E8 = 100;
@@ -11,3 +13,5 @@ u8 D_8013E43C_14D3EC[0x14] = {
 };
 /* Whether the terrain light buffer is all zero (BF9C0.c). Last in the overlay's BSS. */
 s32 terrainLightsClear;
+/* Looping sound voice limit state (CFE30.c). */
+LoopSoundCap loopSoundCaps[LOOP_SOUND_CAP_IDS];

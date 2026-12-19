@@ -11482,3 +11482,87 @@ void SetZBufferedEffectRenderState(void) {
 	gDPPipeSync(displayListCursor++);
 }
 
+/* Each voice costs RSP and CPU time to mix, and a swarm can fill all 16 sound slots with copies of
+ * one looping sound: every scout buzzes every update, and the fires left by dead aliens crackle.
+ * Only the LOOP_SOUND_VOICE_CAP sources nearest the listener may play a given tracked sound: a
+ * request is allowed when it is no farther than the cap-th nearest request for that sound on the
+ * previous update (an eighth farther for a voice that is already playing, so voices near the limit
+ * do not flicker), and a playing voice that falls outside is stopped.
+ * These functions are last in the overlay's code so that adding them moves no other code. */
+#define LOOP_SOUND_NO_LIMIT 0x7FFFFFFF
+
+extern SoundNode *func_800127CC_133CC(s32 arg0, s16 arg1);
+
+static s32 AllowLoopSound(s32 source, s16 soundId, f32 distance) {
+	LoopSoundCap *cap;
+	SoundNode *node;
+	s32 dist;
+	s32 i;
+
+	if (distance >= D_80032430_33030[soundId]) {
+		return 1; /* out of earshot: the request does nothing */
+	}
+	dist = distance;
+
+	/* This sound's entry, or else an unused one or one not requested on the last update. */
+	cap = NULL;
+	for (i = 0; i < LOOP_SOUND_CAP_IDS; i++) {
+		if (loopSoundCaps[i].soundIdPlusOne == soundId + 1) {
+			cap = &loopSoundCaps[i];
+			break;
+		}
+		if (cap == NULL && (loopSoundCaps[i].soundIdPlusOne == 0 || D_80052A8C - loopSoundCaps[i].frame > 1)) {
+			cap = &loopSoundCaps[i];
+		}
+	}
+	if (cap == NULL) {
+		return 1;
+	}
+	if (cap->soundIdPlusOne != soundId + 1 || cap->frame != D_80052A8C) {
+		cap->limit = (cap->soundIdPlusOne == soundId + 1 && cap->frame == D_80052A8C - 1 && cap->count >= LOOP_SOUND_VOICE_CAP)
+			? cap->nearest[LOOP_SOUND_VOICE_CAP - 1] : LOOP_SOUND_NO_LIMIT;
+		cap->soundIdPlusOne = soundId + 1;
+		cap->frame = D_80052A8C;
+		cap->count = 0;
+	}
+
+	/* Insert into this update's nearest list. */
+	i = (cap->count < LOOP_SOUND_VOICE_CAP) ? cap->count : LOOP_SOUND_VOICE_CAP;
+	cap->count++;
+	while (i > 0 && cap->nearest[i - 1] > dist) {
+		if (i < LOOP_SOUND_VOICE_CAP) {
+			cap->nearest[i] = cap->nearest[i - 1];
+		}
+		i--;
+	}
+	if (i < LOOP_SOUND_VOICE_CAP) {
+		cap->nearest[i] = dist;
+	}
+
+	if (dist <= cap->limit) {
+		return 1;
+	}
+	node = func_800127CC_133CC(source, soundId);
+	if (node != NULL && node->slot >= 0) {
+		if (dist <= cap->limit + (cap->limit >> 3)) {
+			return 1;
+		}
+		StopSound(node->slot);
+	}
+	return 0;
+}
+
+/* func_80014A3C_1563C for a sound that follows an object, limited as above when the object is an
+ * alien. Other objects' sounds are passed straight through. */
+void PlayAlienPositionalSound(s32 source, s16 soundId, f32 dist, s16 pan, f32 pitch) {
+	if ((u32)((u8 *)source - (u8 *)alienInstances) >= sizeof(alienInstances) || AllowLoopSound(source, soundId, dist)) {
+		func_80014A3C_1563C(source, soundId, dist, pan, pitch);
+	}
+}
+
+/* func_80014A3C_1563C for an effect's looping sound (func_80137368_146318), limited as above. */
+void PlayCappedLoopSound(s32 source, s16 soundId, f32 dist, s16 pan, f32 pitch) {
+	if (AllowLoopSound(source, soundId, dist)) {
+		func_80014A3C_1563C(source, soundId, dist, pan, pitch);
+	}
+}
