@@ -275,6 +275,31 @@ static void sc64Reboot(void) {
 }
 
 /* Read and answer one pending AUX message. Returns the message, or 0 if none. */
+#ifdef SC64_PC_INPUT
+static volatile u32 sc64PadState;
+static volatile u32 sc64PadTime;
+
+s32 sc64ReadPcPad(OSContPad *pad) {
+    u32 state;
+    u32 mask;
+
+    mask = __osDisableInt();
+    state = sc64PadState;
+    if (osGetCount() - sc64PadTime > (u32)OS_USEC_TO_CYCLES(250000)) {
+        sc64PadState = state = 0;
+    }
+    __osRestoreInt(mask);
+    if (state == 0) {
+        return 0;
+    }
+    pad->button = state & 0xFF3F;
+    pad->stick_x = ((state >> 16) & 0xFF) - 80;
+    pad->stick_y = (state >> 24) - 80;
+    pad->errno = 0;
+    return 1;
+}
+#endif
+
 static u32 sc64HandleAux(void) {
     u32 msg;
 
@@ -283,6 +308,14 @@ static u32 sc64HandleAux(void) {
     }
     msg = sc64Read(SC64_AUX);
     sc64Write(SC64_IRQ, SC64_IRQ_AUX_CLEAR);
+#ifdef SC64_PC_INPUT
+    if ((msg & 0xC0) == 0xC0 && (msg >> 24) <= 160 &&
+        ((msg >> 16) & 0xFF) <= 160) {
+        sc64PadState = msg;
+        sc64PadTime = osGetCount();
+        sc64Write(SC64_AUX, msg);
+    }
+#endif
     if (msg == SC64_AUX_PING || msg == SC64_AUX_HALT || msg == SC64_AUX_REBOOT) {
         sc64Write(SC64_AUX, msg); /* acknowledge with the same value */
     }

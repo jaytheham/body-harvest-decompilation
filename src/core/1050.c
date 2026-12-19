@@ -495,9 +495,11 @@ void func_80001424_2024(void) {
 	osSetEventMesg(5, &motorMesgQueue, D_800433A0);
 	osContInit(&motorMesgQueue, &bitpattern, contStatus);
 	D_80047584 = 1;
+#if !defined(SC64_PROFILE) || !defined(SC64_PC_INPUT)
 	if (contStatus[0].errno == 8) {
 		D_80047584 = 0;
 	}
+#endif
 	D_80047608 = osEepromProbe(&motorMesgQueue);
 	D_800476A0 = 0;
 	osContSetCh(2);
@@ -1293,7 +1295,16 @@ void guess_restoreSavedData(void) {
 	}
 }
 
+#if defined(SC64_PROFILE) && defined(SC64_PC_INPUT)
+extern s32 sc64ReadPcPad(OSContPad *pad);
+
+void func_80002ED4_3AD4(void) {
+	osContGetReadData(&D_800475B8);
+	sc64ReadPcPad(&D_800475B8[0]);
+}
+#else
 void func_80002ED4_3AD4(void) { osContGetReadData(&D_800475B8); }
+#endif
 
 #define CONTROLLER_READ_TICKS ((u32)OS_USEC_TO_CYCLES(5000))
 #define CONTROLLER_RUMBLE_TICKS ((u32)OS_USEC_TO_CYCLES(1300))
