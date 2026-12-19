@@ -66,9 +66,10 @@ Each was measured against the build before it, in the stress window.
 - Integer anchor arithmetic and shared trig in `func_800F2980_101930` (exact): alien stage −0.15 ms, whole frame −0.04 ms.
 - Skipping the scenery height lookup until an object is in range in `func_800836D0_92680` (exact), together with the above: no change.
 - Memoising listener terms in the sound pan calculation: not built; the pan and distance calculations measured only 0.36 ms in total.
+- Drawing aliens in one-cycle mode when they are nearer than where fog starts (no visible change; their display lists were copied each frame with one-cycle combine modes). In the stress window 7-15 aliens a frame qualified, almost all of those drawn, but the RDP pipeline time did not fall (55.3 → 55.7 ms), the frame period rose from 65.3 to 65.9 ms and CPU time rose 1.4 ms. Alien drawing is limited by RDRAM traffic (Z and colour reads and writes) and triangle setup, not by two-cycle fill rate.
 - Frustum culling aliens on the CPU or with F3DEX3's `G_CULLDL`: in ares, with a conservative bounding sphere, only 1 of 74 aliens that passed the existing camera-cone test was wholly off screen, so it was not built.
 
 ## Suggested next steps
 
-- RDP fill is the limit with many aliens. Alien models (about 6 ms of RDP time per frame), effects such as explosions and fires (about 6 ms) and alien shadows (about 1 ms) are the alien-related costs. Exact savings there are small; one-cycle rendering for aliens where fog is negligible, smaller or fewer effect sprites under load, or lower-detail distant aliens would need visual decisions.
+- RDP fill is the limit with many aliens. Alien models (about 6 ms of RDP time per frame), effects such as explosions and fires (about 6 ms) and alien shadows (about 1 ms) are the alien-related costs. Exact savings there are small, and one-cycle rendering did not help. Smaller or fewer effect sprites under load, or lower-detail distant aliens, would need visual decisions.
 - Re-run `tools/icache-layout` with traces of both windows. An unrelated instrumentation build happened to measure 49.0 ms in the stress window, so layout alone can move it by more than 2 ms.
