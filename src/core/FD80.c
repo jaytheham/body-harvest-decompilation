@@ -403,6 +403,17 @@ void func_8000F368_FF68(void) {
 	currentViewport->vp.vtrans[1] = (s16)(screenHeight * 2);
 }
 
+/*
+ * With an Expansion Pak, F3DEX3 gets a 128 KiB RDP command FIFO in the free range between the third
+ * and second outdoor framebuffers. The retail 16 KiB FIFO filled after about a hundred triangles, so
+ * the graphics task sat on the RSP waiting for the RDP, and the RDP then ran dry while the audio
+ * task had the RSP. A deeper FIFO lets the graphics task finish early and keeps the RDP fed.
+ */
+#define EXPANSION_RDP_FIFO 0x806C0000
+#define EXPANSION_RDP_FIFO_SIZE 0x20000
+typedef char ExpansionRdpFifoFits[(EXPANSION_FRAMEBUFFER_C + 320 * 240 * sizeof(u16) <= EXPANSION_RDP_FIFO &&
+								  EXPANSION_RDP_FIFO + EXPANSION_RDP_FIFO_SIZE <= EXPANSION_FRAMEBUFFER_B) ? 1 : -1];
+
 void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	BhGfxTask *task;
 	BhGfxTask *lineTask;
@@ -421,8 +432,13 @@ void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	task->list.t.ucode_boot = (u64 *)rspbootTextStart;
 	task->list.t.dram_stack = (u64 *)D_80160300;
 	task->list.t.dram_stack_size = 0x400;
-	task->list.t.output_buff = (u64 *)D_80161700;
-	task->list.t.output_buff_size = (u64 *)D_80165700;
+	if (osMemSize >= 0x800000) {
+		task->list.t.output_buff = (u64 *)EXPANSION_RDP_FIFO;
+		task->list.t.output_buff_size = (u64 *)(EXPANSION_RDP_FIFO + EXPANSION_RDP_FIFO_SIZE);
+	} else {
+		task->list.t.output_buff = (u64 *)D_80161700;
+		task->list.t.output_buff_size = (u64 *)D_80165700;
+	}
 	task->list.t.yield_data_ptr = (u64 *)D_80160B00;
 	task->list.t.yield_data_size = 0xC00;
 	task->next = NULL;
