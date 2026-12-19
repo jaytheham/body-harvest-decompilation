@@ -16,6 +16,9 @@ u32 __additional_scanline = 0;
 static OSThread viThread;
 static STACK(viThreadStack, OS_VIM_STACKSIZE) ALIGNED(0x10);
 static OSMesgQueue viEventQueue ALIGNED(0x8);
+#ifdef SC64_PROFILE
+extern void sc64ProfileViRetrace(void);
+#endif
 static OSMesg viEventBuf[5] ALIGNED(0x8);
 static OSIoMesg viRetraceMsg ALIGNED(0x8);
 static OSIoMesg viCounterMsg ALIGNED(0x8);
@@ -97,6 +100,9 @@ static void viMgrMain(void* arg) {
         switch (mb->hdr.type) {
             case OS_MESG_TYPE_VRETRACE:
                 __osViSwapContext();
+#ifdef SC64_PROFILE
+                sc64ProfileViRetrace();
+#endif
                 retrace--;
 
                 if (retrace == 0) {

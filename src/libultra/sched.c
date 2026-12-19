@@ -33,6 +33,11 @@
 #define RDP_DONE_MSG    668
 #define PRE_NMI_MSG     669
 #define TASK_READY_MSG  670
+#ifdef SC64_PROFILE
+static u32 sc64RspStart;
+volatile u32 sc64RspGraphicsTicks;
+volatile u32 sc64RspAudioTicks;
+#endif
 
 /*
  * OSScTask state
@@ -280,6 +285,13 @@ void __scHandleRSP(OSSched *sc)
 
     t = sc->curRSPTask;
     sc->curRSPTask = 0;
+#ifdef SC64_PROFILE
+    if (t->list.t.type == M_GFXTASK) {
+        sc64RspGraphicsTicks += osGetCount() - sc64RspStart;
+    } else {
+        sc64RspAudioTicks += osGetCount() - sc64RspStart;
+    }
+#endif
     
 #ifdef SC_LOGGING    
     osLogEvent(l, 510, 3, t, t->state, t->flags);
@@ -483,6 +495,9 @@ void __scExec(OSSched *sc, OSScTask *sp, OSScTask *dp)
 	sp->startTime = osGetTime();
 #endif
         osSpTaskLoad(&sp->list);
+#ifdef SC64_PROFILE
+        sc64RspStart = osGetCount();
+#endif
         osSpTaskStartGo(&sp->list);    
         sc->curRSPTask = sp;
         if (sp == dp)

@@ -14,6 +14,9 @@
 #include "core/loader.h"
 #include "linker/rom_assets.h"
 
+#ifdef SC64_PROFILE
+#include "core/sc64_profile.h"
+#endif
 extern void osScNotifyTaskReady(OSSched *sc);
 
 static s32 CanUseThirdFramebuffer(void) {
@@ -573,6 +576,9 @@ void func_8000F6B0_102B0(void *arg0) {
 			// Vertical retrace occurred
 			// Try process a new frame if there are less than 2 pending graphics tasks, otherwise count a hang.
 			viRetraceCount++;
+#ifdef SC64_PROFILE
+			sc64PollRetrace();
+#endif
 			retraceCount++;
 			if (pendingTasks >= 2) {
 				hangCount++;
@@ -592,12 +598,22 @@ void func_8000F6B0_102B0(void *arg0) {
 			} else {
 				retraceInterval = 1;
 			}
+#ifdef TEST_OUTDOOR_TWO_FIELDS
+			if (D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
+				retraceInterval = 2;
+			}
+#endif
 			if (gameplayMode == GAMEPLAY_MODE_LEVEL_MAP || gameplayMode == GAMEPLAY_MODE_UNKE || gameplayMode == GAMEPLAY_MODE_LOADING_LEVEL || gameplayMode == GAMEPLAY_MODE_SAVE_BEACON || gameplayMode == GAMEPLAY_MODE_INVENTORY) {
 				retraceInterval = 1;
 			}
 			if (D_80052ACC != 0) {
 				retraceInterval = 2;
 			}
+#if defined(SC64_PROFILE) && defined(BOOT_TO_DEMO) && defined(TEST_OUTDOOR_UNCAPPED)
+			if (showDemoText && D_80052ACA == NORMAL_GAMEPLAY && gameplayMode == GAMEPLAY_MODE_NORMAL) {
+				retraceInterval = 1;
+			}
+#endif
 			if (pendingTasks < 2 && retraceCount >= retraceInterval) {
 				s32 useThirdFramebuffer = CanUseThirdFramebuffer();
 
@@ -637,6 +653,9 @@ void func_8000F6B0_102B0(void *arg0) {
 				}
 				osRecvMesg(&displayListDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 				cpuFramePrepTime = osGetCount() - frameStartCount;
+#ifdef SC64_PROFILE
+				sc64RecordFrame(frameStartCount, cpuFramePrepTime, gfxTaskLatency, D_80052ACA, gameplayMode);
+#endif
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
 				func_8000F478_10078(&D_8006A940[taskIndex], useThirdFramebuffer);
 				taskStartCounts[taskIndex] = osGetCount();
@@ -723,7 +742,11 @@ s32 widescreenEnabled = 0;
 
 // Show FPS counter (outside gameplay), toggled from the pause menu. Not saved: starts off each boot.
 // Lives in core so the setting survives gameplay overlay reloads.
+#ifdef SHOW_FPS
+s32 showFpsEnabled = 1;
+#else
 s32 showFpsEnabled = 0;
+#endif
 
 // Outside terrain distance, applied from the saved display settings.
 s32 terrainDistanceMultiplier = 1;

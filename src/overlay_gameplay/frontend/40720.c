@@ -3770,6 +3770,9 @@ void DoBootToStartMenuSequence(void) {
 
 	setFullResolution();
 
+#ifdef BOOT_TO_DEMO
+	currentFrontendState = FE_STATE_START_DEMO;
+#else
 	if (currentFrontendState != FE_STATE_PRESS_START) {
 #ifdef VERSION_EU
 		if (osTvType != 0)
@@ -3802,6 +3805,7 @@ void DoBootToStartMenuSequence(void) {
 			ShowDmaLogoScreen();
 		}
 	}
+#endif
 
 	fileSelectCycle = 0;
 
@@ -3954,6 +3958,10 @@ void DoBootToStartMenuSequence(void) {
 				break;
 
 			case FE_STATE_START_DEMO:
+#ifdef BOOT_TO_DEMO
+				displaySettings = DISPLAY_SETTING_WIDESCREEN | DISPLAY_SETTING_TERRAIN_2X;
+				ApplyDisplaySettings();
+#endif
 				showDemoText = 1;
 				currentLevel = LEVEL_GREECE;
 				func_80007570_8170();
@@ -3969,7 +3977,11 @@ void DoBootToStartMenuSequence(void) {
 				missionFailSet = 0;
 				setRandomSeed(0x00FACADE);
 				RunGameplay();
+#ifdef BOOT_TO_DEMO
+				currentFrontendState = FE_STATE_START_DEMO;
+#else
 				currentFrontendState = FE_STATE_PRESS_START;
+#endif
 				break;
 
 			case FE_STATE_UNUSED_START_GAMEPLAY_1:

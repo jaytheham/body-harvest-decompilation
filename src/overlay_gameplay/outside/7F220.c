@@ -403,10 +403,29 @@ void ApplyPlayerHurtFlash(void) {
 
 // Draw ground tiles, water, objects, and HUD
 // US func_80071228_801D8
+#ifdef SC64_TRACE_CPU_SPLIT
+extern u32 sc64TerrainCpuTicks;
+extern u32 sc64SceneCpuTicks;
+extern u32 sc64SimulationCpuTicks;
+#endif
+#ifdef SC64_TRACE_SIMULATION
+extern u32 sc64SimulationStages[6];
+#define RECORD_SIMULATION_STAGE(index) do { \
+	const u32 now = osGetCount(); \
+	sc64SimulationStages[index] = now - stageStart; \
+	stageStart = now; \
+} while (0)
+#else
+#define RECORD_SIMULATION_STAGE(index) ((void)0)
+#endif
+
 void DrawScene(void)
 {
 	s32 saved[3];
 	s32 offset;
+#ifdef SC64_TRACE_CPU_SPLIT
+	u32 terrainStart;
+#endif
 	func_800E8890_F7840();
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
@@ -414,7 +433,13 @@ void DrawScene(void)
 	gSPDisplayList(displayListCursor++, D_80031200);
 
 	SetWorldFog();
+#ifdef SC64_TRACE_CPU_SPLIT
+	terrainStart = osGetCount();
+#endif
 	DrawTileBuffer(0);
+#ifdef SC64_TRACE_CPU_SPLIT
+	sc64TerrainCpuTicks = osGetCount() - terrainStart;
+#endif
 	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
 	{
 		
@@ -807,9 +832,23 @@ void func_80071E88_80E38(Unk80052B2C* arg0) {
 // guess_doGamePlay
 void func_80071F28_80ED8(void)
 {
+#ifdef SC64_TRACE_CPU_SPLIT
+	u32 sceneStart = osGetCount();
+	u32 simulationStart;
+#endif
+#ifdef SC64_TRACE_SIMULATION
+	u32 stageStart;
+#endif
 	D_80052B34 = D_80052B2C->vehicle;
 	D_80149440 = D_80052B2C->vehicleIndex;
 	DrawScene();
+#ifdef SC64_TRACE_CPU_SPLIT
+	simulationStart = osGetCount();
+	sc64SceneCpuTicks = simulationStart - sceneStart;
+#endif
+#ifdef SC64_TRACE_SIMULATION
+	stageStart = simulationStart;
+#endif
 	func_801052E8_114298(D_80052B2C, &currentControllerStates[CONTROLLER_ONE]);
 	D_80149406 = -D_80149406;
 	if (D_80149406 > 0)
@@ -821,12 +860,15 @@ void func_80071F28_80ED8(void)
 	{
 		D_80149406 = 0x12C;
 	}
+	RECORD_SIMULATION_STAGE(0);
 	func_800BDDCC_CCD7C();
 	RunQueuedCallbacks();
 	func_800BD8B8_CC868();
 	func_800E72A0_F6250();
 	func_8012B26C_13A21C();
+	RECORD_SIMULATION_STAGE(1);
 	UpdateVehicles();
+	RECORD_SIMULATION_STAGE(2);
 	func_80112F98_121F48();
 	if ((D_8004D148 != 0) && (D_80159260 == 0))
 	{
@@ -835,12 +877,14 @@ void func_80071F28_80ED8(void)
 		func_8007AAEC_89A9C();
 	}
 	func_800FB504_10A4B4();
+	RECORD_SIMULATION_STAGE(3);
 	OpenPauseMenuIfStartPressed();
 	func_800A1A18_B09C8();
 	func_8012E258_13D208();
 	func_8011A604_1295B4();
 	func_800A854C_B74FC();
 	func_800A7C6C_B6C1C();
+	RECORD_SIMULATION_STAGE(4);
 	if (currentLevel == LEVEL_COMET)
 	{
 		RunLevelMissionFunction(0x12, 0);
@@ -851,6 +895,10 @@ void func_80071F28_80ED8(void)
 	func_800BE5C0_CD570();
 	func_800BED30_CDCE0();
 	RunLevelMissionFunction(0x45, 0);
+	RECORD_SIMULATION_STAGE(5);
+#ifdef SC64_TRACE_CPU_SPLIT
+	sc64SimulationCpuTicks = osGetCount() - simulationStart;
+#endif
 }
 
 void func_800720B8_81068(void)

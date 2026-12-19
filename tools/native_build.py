@@ -264,6 +264,7 @@ def build(args):
         libultra_includes = ["-Isrc/libultra/include", "-Isrc/libultra/include/PR", "-Isrc/libultra"]
     # The game draws with F3DEX3, so no build matches the retail ROM.
     cflags.append("-DNON_MATCHING")
+    cflags.extend(f"-D{definition}" for definition in args.define)
     env = compiler_env()
     # A separate fingerprint prevents reuse of Docker objects or objects built
     # with different flags on the first native build.
@@ -443,6 +444,8 @@ def main():
     parser.add_argument("action", choices=("setup", "extract", "build"))
     parser.add_argument("--version", choices=("us", "eu"), default="us")
     parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 4))
+    parser.add_argument("--define", action="append", default=[], metavar="NAME",
+                        help="extra C preprocessor define")
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--fast", action="store_true",
