@@ -792,7 +792,9 @@ void RunAmericaMissionFunction(s32 arg0, s32 arg1) {
 	}
 }
 
-// set the 3 Hughs helicopters (vehicleinstances 80, 81, and 82) at height 1970, above the hospital roof (to ensure clean spawn not getting stuck in building?)
+// mission table offset 0
+// set the 3 Hughs helicopters (vehicleinstances 80, 81, and 82) at height 1970
+// above the hospital roof (to ensure clean spawn not getting stuck in building?)
 void func_802D4DD4_254514(void) {
 	SetVehiclePositionY(&vehicleInstances[80], 1970.0f);
 	SetVehiclePositionY(&vehicleInstances[81], 1970.0f);
@@ -801,7 +803,7 @@ void func_802D4DD4_254514(void) {
 	vehicleInstances[81].flags = (u16)(vehicleInstances[81].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	vehicleInstances[82].flags = (u16)(vehicleInstances[82].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	if (func_8000726C_7E6C(0x26) != 0) {
-		RunAmericaMissionFunction(0x13, 0);
+		RunAmericaMissionFunction(0x13, 0); // func_802D55E4_254D24
 	}
 }
 
@@ -967,9 +969,9 @@ void func_802D52B0_2549F0(void) {
 	AddTrigger(&sp24);
 }
 
-// Doomsday device mission
+// Doomsday device mission callback
 void func_802D536C_254AAC(void) {
-	s16 temp = 0x96 - D_8004D1B2; // timer for 2:30
+	s16 temp = 0x96 - D_8004D1B2; // timer for 2:30 (the byte in ram actually counts up)
 	func_8009BF64_AAF14((u16)temp); // draw timer
 	if (temp == -1) { // if time runs out end mission
 		DequeueCallback(func_802D536C_254AAC);
@@ -1046,6 +1048,7 @@ void func_802D55A0_254CE0(void) {
 	}
 }
 
+// mission table offset 0x13 - called thru mission offset 0x0 - hospital Hughs helicopter spawns
 void func_802D55E4_254D24(void) {
 	(&terrainHeightmap[-0x80])[0x38].cells[0x46].height -= 0x11;
 	(&terrainHeightmap[-0x80])[0x37].cells[0x46].height -= 0x11;
@@ -3777,6 +3780,7 @@ void func_802DDB68_25D2A8(u8 arg0) {
 	AddActiveObject(id);
 }
 
+// boss buzzsaw-maker type 0x1E - behavior/updates specs.unk48 and unk4C both
 void func_802DDC88_25D3C8(u8 arg0) {
 	s32 pad5;
 	s32 pad0;
@@ -4131,6 +4135,7 @@ void func_802DECAC_25E3EC(u8 arg0) {
 	func_802DE990_25E0D0(arg0, 0x80, 0, 0, D_802E0CD0_260410);
 }
 
+// Boss's buzzsaw-maker type 0x1E on-death function
 void func_802DED4C_25E48C(u8 arg0) {
 	AlienInstance *v0;
 	u8 v1;
@@ -4141,7 +4146,7 @@ void func_802DED4C_25E48C(u8 arg0) {
 	v1 = v0->parentIndex;
 	a2 = &alienInstances[alienInstances[v1].parentIndex];
 	if (!(v0->flags & ALIEN_FLAG_DEAD)) {
-		a2->flags |= ALIEN_FLAG_UNKD;
+		a2->flags |= ALIEN_FLAG_UNKD; 
 	}
 	func_80089EB4_98E64(arg0, 0x14, 0, 3, 5);
 }

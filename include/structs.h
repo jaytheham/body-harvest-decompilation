@@ -1229,14 +1229,14 @@ typedef struct {
 	};
 	union {
 		struct {
-			/* 0x24 */ u8 unk24; // Human type/behavior. Harvester humans eaten count. Processor child alien spawned count. Black Adam behavior.
+			/* 0x24 */ u8 unk24; // meaning depends on enemy. Human type/behavior; Harvester humans eaten count; Processor child alien spawned count; Black Adam behavior; America boss buzzsaw-maker counter of some kind; Siberia Snowbeast state/death tracker.
 			/* 0x25 */ u8 parentIndex; // Parent alien instance id (US unk25) (src: GUESS, high)
 		};
 		/* 0x24 */ s16 unk24Signed; // Siberia boss target X
 	};
 	union {
 		struct {
-			/* 0x26 */ u8 unk26; // Harvester unspawned HCU count
+			/* 0x26 */ u8 unk26; // meaning depends on enemy. Harvester unspawned HCU count; siberia Snowbeast state/behaviors; processor minion spawn cooldown timer; shield generator's number of remaining turrets.
 			/* 0x27 */ u8 followerSlot; // (US unk27) (src: GUESS, medium)
 		};
 		/* 0x26 */ s16 unk26Signed; // Siberia boss target Z
@@ -1253,7 +1253,7 @@ typedef struct {
 	/* 0x37 */ u8 hitCounter; // Hit counter? (US unk37) (src: EXE, high)
 	/* 0x38 */ s16 targetIndex; // target building/vehicle instance id. Some code loads 0x39 as a u8 by loading it into a u8 var (US unk38) (src: EXE, high)
 	/* 0x3A */ s16 waitCounter; // Wait counter? (US unk3A) (src: EXE, high)
-	/* 0x3C */ s8 unk3C; // Processor child AlienType id
+	/* 0x3C */ s8 unk3C; // meaning depends on enemy. Processor child AlienType id; siberia boss doodlebug minioncount
 	/* 0x3D */ s8 unk3D; // Processor child alien count to spawn.
 	/* 0x3E */ u8 waveIndex; // (US unk3E) (src: GUESS, high)
 	/* 0x3F */ u8 unk3F;
@@ -1649,7 +1649,7 @@ typedef struct {
 			/* 0x08 */ u8 isDestroyable;
 			/* 0x09 */ u8 unk9;
 			/* 0x0A */ u8 state;
-			/* 0x0B */ union {
+			/* 0x0B */ union { // offset 0xB encodes building rotation (4 cardinal directions) AND which NPC loads inside building; NPC only changes every 4 values. example in america: 0-3 loads daisy; 4-7 loads police chief; and so on
 				u8 rotation;
 				struct {
 					u8 rotationHighFlags : 2;

@@ -149,6 +149,7 @@ void func_8009BDB8_AAD68(u8 arg0, u8 arg1) {
 	gDPPipeSync(displayListCursor++);
 }
 
+// drawTimer in M:SS format - used during missions Pollstura fire, Doomsday devices, Siberia nuke pumphouses, Siberia oil rigs
 void func_8009BF64_AAF14(u16 arg0) {
 	u8 minutes;
 	u8 digit;
@@ -167,14 +168,17 @@ void func_8009BF64_AAF14(u16 arg0) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
-	gDPSetPrimColor(displayListCursor++, 0, 0, 0x32, 0x5A, 0xE6, 0xFF);
+	gDPSetPrimColor(displayListCursor++, 0, 0, 0x32, 0x5A, 0xE6, 0xFF); // timer color- blueish - RGB 50, 90, 230
 	gDPPipeSync(displayListCursor++);
 
-	func_8009BDB8_AAD68(0x1E, minutes);
+	func_8009BDB8_AAD68(0x1E, minutes); // draw minutes
+
+    // repeating 20 frame cycle- the colon between M and SS blinks every half second
 	if ((u32)D_80052A8C % 20U < 0xAU) {
 		func_8009BDB8_AAD68(0x29, 0xAU);
 	}
 
+	// draw first "seconds" digit - if less than 10, add leading 0
 	if (arg0 < 10) {
 		func_8009BDB8_AAD68(0x32, 0);
 		digit = arg0 % 10;
@@ -183,6 +187,7 @@ void func_8009BF64_AAF14(u16 arg0) {
 		func_8009BDB8_AAD68(0x32, (arg0 - digit) / 10);
 	}
 
+	// draw last "seconds" digit
 	func_8009BDB8_AAD68(0x41, digit);
 }
 

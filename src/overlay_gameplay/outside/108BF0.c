@@ -8528,7 +8528,7 @@ void UpdateVehicles(void) {
 		D_80159300 -= 1;
 	}
 
-	// Nitro Fuel speed/visual handler for Miller Jeep - calls func_802D51B8_2548F8
+	// Nitro Fuel speed/visual handler for Miller Jeep - calls func_802D51B8_2548F8 in america overlay
 	if (currentLevel == LEVEL_AMERICA) {
 		RunLevelMissionFunction(5, 0);
 	}
@@ -8586,7 +8586,7 @@ void UpdateVehicles(void) {
 		D_80052B34->incrementZ = 0.0f;
 	}
 
-	// if in Croc Tank, run visual updates for the tank tread animation - calls func_802D6F7C_18FA8C
+	// if in Croc Tank, run visual updates for the tank tread animation - calls func_802D6F7C_18FA8C in greece overlay
 	if ((currentLevel == LEVEL_GREECE) && (D_80052B34->typeIndex == 8)) {
 		RunLevelMissionFunction(0x17, 0);
 	}

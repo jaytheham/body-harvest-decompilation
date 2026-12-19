@@ -1235,6 +1235,7 @@ void func_80002EF8_3AF8(void *arg0)
   }
 }
 
+// demo controller playback system
 void func_80003064_3C64(void)
 {
 	s32 direction;

@@ -1764,7 +1764,7 @@ void func_8011A2A0_129250(void) {
 	}
 }
 
-// building instance updater
+// building instance updater - part of doGameplay loop
 // Keep the X delta live in the optimizer until it assigns registers.
 #define BUILDING_SOUND_DISTANCE_SQ(x, z) \
 	((s32)((u32)((D_80052B34->positionX - (x)) * (D_80052B34->positionX - (x))) + \
@@ -2295,7 +2295,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 		arg0,
 		0
 	);
-	inst->hitPoints = 1; // building HP to 1 but won't explode during the mission
+	inst->hitPoints = 1; // building HP to 1 but won't explode during the mission?
 	inst->statusFlags |= 0x10;
 }
 

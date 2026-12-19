@@ -26,6 +26,7 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
+// demo controller playback data
 s32 D_802DD170[] = {
 	0x00000000,
 	0x00FA0C00,
@@ -534,13 +535,13 @@ void func_802D4ECC_18D9DC(void) {
 	}
 }
 
-// AI - Video start extension
 // event/mission table offset 0x13
+// called from func_80070440_7F3F0 if showdemotext = 1; leads to the demo's controller playback sequence used by func_80003064_3C64
 void func_802D4F50_18DA60(void) {
 	osViExtendVStart((s32) &D_802DD170);
 }
 
-// US func_802D4F74_18DA84
+// US func_802D4F74_18DA84 - airport training per frame callback
 void ExecuteAirportTraining(void) {
 	if (greeceAirportTrainingTimer < 0x3E8) {
 		greeceAirportTrainingTimer += 1;
