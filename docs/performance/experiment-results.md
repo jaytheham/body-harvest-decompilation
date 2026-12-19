@@ -505,3 +505,7 @@ In the 600-frame PAL Greece window, mean CPU preparation fell from 27.05 to 26.7
 ### Applied - Reuse terrain frustum bounds
 Compute square cone bounds once per size during terrain drawing and keep the general rectangle test at the boundaries. (`642984862`)\
 In isolation, PAL Greece CPU preparation fell from 27.05 to 26.85–26.87 ms across two cold boots. With scanner clipping already enabled, adding frustum reuse raised standard-demo CPU preparation from 26.73 to 26.81 ms at 16.6 FPS. In the 8× alien demo it lowered CPU preparation from 50.40 to 48.56 ms and raised presentation from 15.36 to 15.62 FPS.
+
+### Rejected - Fixed-point alien obstacle probes without layout padding
+Replace the double-precision probe coordinate calculation with equivalent Q15 arithmetic. The shorter function shifted downstream code in the outdoor overlay.\
+In ares, the probe's self time fell from 0.247 to 0.153 ms/frame, with identical sampled alien trajectories and framebuffer. On the PAL N64, mean CPU preparation rose from 48.56 to 50.02 ms and presentation fell from 15.62 to 15.39 FPS in the 8× alien demo.
