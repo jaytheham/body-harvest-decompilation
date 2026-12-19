@@ -1,0 +1,487 @@
+# Performance experiment results
+
+When you run a performance experiment, append an entry in this three-line format and update the status if the change is later reverted.
+
+```text
+Applied/Rejected - Name of experiment
+One line describing what changed. Include the implementing commit or the commit that records the trial.
+One line giving the measured CPU or GPU difference, the workload, and units. If timing is unavailable, say so.
+```
+
+Use **Applied** for changes that landed and **Rejected** for changes that were reverted or left out after testing. Include the platform and baseline where they matter. Keep graphics task latency, RSP time, RDP busy time and presentation rate distinct. Report isolated trials separately from combined timings.
+
+## Branch history
+
+Entries follow the history of `super-body-harvest-64` relative to `master`. The commit on each description line is the implementation or the historical report for a rejected trial. Where a change was measured on a different revision, the result line identifies the historical report. Most measurements are from Greece, with different demo windows, platforms and alien counts. The numbers describe their own runs and should not be added together.
+
+### Rejected - Inline sine and cosine as a full-cycle table lookup
+Inline sine and cosine as a full-cycle table lookup. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +1.20 ms/frame and mean graphics task latency by +0.80 ms/frame. Original trial `dc51e8914`.
+
+### Rejected - Inline the last audited audio helper stubs
+Inline the last audited audio helper stubs. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +0.73 ms/frame and mean graphics task latency by +0.55 ms/frame. Original trial `9bf745bff`.
+
+### Rejected - Build only terrain vertex rows that visible patches can read
+Build only terrain vertex rows that visible patches can read. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +1.63 ms/frame and mean graphics task latency by +1.14 ms/frame. Original trial `f1471e930`.
+
+### Rejected - Reuse unchanged ground patch display lists per graphics task
+Reuse unchanged ground patch display lists per graphics task. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +1.33 ms/frame and mean graphics task latency by +1.14 ms/frame. Original trial `2b2e02570`.
+
+### Rejected - Precompute default terrain lighting and simplify Greece water-effect vertices
+Precompute default terrain lighting and simplify Greece water-effect vertices. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +1.00 ms/frame and mean graphics task latency by +1.17 ms/frame. Original trial `f309fe9fc`.
+
+### Rejected - Pad core and libultra objects to reduce instruction-cache conflicts
+Pad core and libultra objects to reduce instruction-cache conflicts. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +0.12 ms/frame and mean graphics task latency by +0.11 ms/frame. Original trial `2a43adbbd`.
+
+### Rejected - Reduce repeated building visibility and ambient sound checks
+Reduce repeated building visibility and ambient sound checks. (`ee5d148d5`)\
+In the ares Greece demo, mean CPU preparation changed by +0.50 ms/frame and mean graphics task latency by +0.08 ms/frame. Original trial `8f9cb9c8e`.
+
+### Rejected - Contiguous audio pull chain
+Link the audio pull chain as one 12.7 KB block. (`45818f21e`)\
+In the ares Greece demo, mean CPU preparation changed by -0.02 ms/frame and mean graphics task latency by +0.11 ms/frame.
+
+### Rejected - Hot outdoor objects grouped together
+Link the eight hottest outdoor files together. (`45818f21e`)\
+In the ares Greece demo, mean CPU preparation changed by +1.42 ms/frame and mean graphics task latency by +0.90 ms/frame.
+
+### Rejected - Polynomial sine and cosine
+Exact polynomial `sins`/`coss`. (`45818f21e`)\
+In the ares Greece demo, mean CPU preparation changed by +0.26 ms/frame and mean graphics task latency by +0.25 ms/frame.
+
+### Rejected - Fixed 20 FPS outdoor pacing
+Lock outdoor gameplay to 20 fps. (`45818f21e`)\
+In the ares Greece demo, mean CPU preparation changed by +0.38 ms/frame and mean graphics task latency by +7.21 ms/frame.
+
+### Rejected - Single precision in libultra audio/gu and the HUD text renderer
+Single precision in libultra audio/gu and the HUD text renderer. (`45818f21e`)\
+In the ares Greece demo, mean CPU preparation changed by +1.20 ms/frame and mean graphics task latency by +1.02 ms/frame.
+
+### Applied - Single reverb delay store
+Remove an audio command that writes samples already written by the final store. (`567c9d0a8`)\
+Mean CPU preparation fell from 40.024 to 39.803 ms in the Greece demo.
+
+### Applied - Terrain vertex axis precomputation
+Share position, edge blend, texture coordinates and wave phase across grid axes. (`0976bab00`)\
+Mean CPU preparation fell from 39.803 to 38.501 ms in the Greece demo.
+
+### Applied - Single-precision table arctangent
+Use single precision for the reciprocal and comparisons while preserving the table index. (`4ad511d56`)\
+Exclusive arctangent time fell from 1.429 to 1.287 ms/frame, while mean CPU preparation rose from 38.501 to 38.548 ms within layout variation.
+
+### Applied - Water axis precomputation
+Share distance and wave phase calculations across grid axes. (`5f5b4f914`)\
+Mean CPU preparation fell from 38.548 to 38.004 ms and graphics task latency fell from 42.902 to 42.460 ms in the Greece demo.
+
+### Applied - Libultra OS optimization level
+Compile Libultra OS routines at -O2 in both build paths. (`2cfbb85b9`)\
+Mean CPU preparation fell from 38.004 to 37.451 ms in the Greece demo.
+
+### Applied - Direct ground quad emission
+Load terrain grid rows into the RSP vertex cache and reuse texture tile state. (`368e8944b`)\
+Mean CPU preparation fell from 37.451 to 36.760 ms and graphics task latency fell from 41.494 to 40.802 ms in the Greece demo.
+
+### Applied - Terrain rectangle visibility reuse
+Cache patch and tile visibility until the camera or vertex grid inputs change. (`d6c2d1820`)\
+Mean CPU preparation fell from 36.760 to 36.290 ms while p95 rose 0.623 ms in the Greece demo.
+
+### Applied - Early collision pair rejection
+Reject distant entity pairs before taking a square root. (`ab57c7ac5`)\
+Mean CPU preparation fell from 69.651 to 67.943 ms in the 80-alien Greece replay.
+
+### Applied - Fused enabled-building lookup
+Combine the enabled check and cell lookup in one hash probe. (`48a34be08`)\
+Mean CPU preparation fell from 67.943 to 66.517 ms in the 80-alien replay.
+
+### Applied - Fixed alien obstacle directions
+Reuse the eight original sine and cosine samples for obstacle probes. (`4f478a924`)\
+Mean CPU preparation fell from 66.517 to 66.032 ms in the 80-alien replay.
+
+### Applied - Terrain radius rejection
+Apply a squared-radius cutoff before angle calculations. (`520fbbf02`)\
+Mean CPU preparation fell from 35.997 to 35.099 ms in the Greece demo.
+
+### Applied - Terrain point camera planes
+Classify points with cached cone edges and fall back near boundaries. (`406bc9190`)\
+Mean CPU preparation fell from 35.099 to 33.855 ms in the Greece demo.
+
+### Applied - Terrain lighting reuse within a rebuild
+Share fade phase, normal and water-plane calculations across grid vertices. (`b53ded254`)\
+Mean CPU preparation fell from 33.855 to 33.084 ms in the Greece demo.
+
+### Applied - Direct water grid heights
+Read terrain height data directly at water grid corners. (`3767e038b`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Direct audio buffer address translation
+Translate directly mapped audio addresses inline. (`927119dfd`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Idle envelope pull skip
+Skip auxiliary envelope pulls when they have no work. (`87c18c90b`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Pitch quantization on change
+Move audio pitch quantization out of the repeated resampling path. (`1f88716cf`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Q15 voice resampling phase
+Accumulate the phase in fixed-point Q15 units. (`5a32df46f`)\
+An earlier ares QoL port lowered mean CPU preparation by 0.23 ms/frame and mean graphics task latency by 0.22 ms/frame (`ee5d148d5`).
+
+### Applied - Dormant auxiliary voice skip
+Leave dormant voices out of the auxiliary pull until the next control event. (`7cc7cd60e`)\
+An earlier ares QoL port lowered mean CPU preparation by 0.14 ms/frame and mean graphics task latency by 0.42 ms/frame (`ee5d148d5`).
+
+### Applied - ADPCM in-range read fast path
+Skip overflow calculations for reads inside the available sample data. (`5d0f554e0`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Combat trail vertex batching
+Submit combat trail vertices in batches. (`ddfc87881`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Constant walker reflection basis
+Reuse a fixed reflection basis in walker rendering. (`d666986a3`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Scanner marker clipping
+Skip drawing scanner markers whose full extent is clipped. (`3026da27a`)\
+Scanner-exclusive data-cache line fills fell from 5.408 to 4.513 KB/frame in the Greece profile.
+
+### Applied - Idle vehicle collision volumes
+Skip callbacks when every vehicle collision volume is idle. (`caa965eb4`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Harmless vehicle terrain surfaces
+Skip the vehicle surface damage pass when terrain cannot cause damage. (`3b2220681`)\
+Mean CPU preparation fell by 0.406 ms/frame and the pass fell from 328 to 79 µs/frame inclusive in Greece.
+
+### Applied - Bulk dynamic lighting clear
+Use bzero to clear outdoor dynamic lighting. (`1284f25b2`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Decoded terrain color reuse
+Cache decoded base colors during palette fades. (`88aa2dde3`)\
+CPU preparation p95 fell from 40.411 to 39.578 ms in the Greece demo.
+
+### Applied - Conditional alien hit-flash writes
+Clear the hit-flash bit only when it is set. (`a05c3e8a4`)\
+CPU preparation p95 fell by 0.558 ms and mean graphics task latency fell by 0.278 ms in Greece.
+
+### Applied - Building cell reuse within obstacle probes
+Reuse the last building index while successive probes remain in its cell. (`2d3c67ea6`)\
+Mean CPU preparation fell from 59.531 to 58.762 ms in the updated 80-alien replay.
+
+### Applied - Visible terrain vertex coverage
+Build terrain vertices only for visible blocks. (`1672b35ea`)\
+Mean CPU preparation fell 3.100 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Extended terrain point camera planes
+Use a camera-plane fast path for 2× terrain point culling. (`60fda4e30`)\
+Mean CPU preparation fell 1.425 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Terrain rectangle short-circuit
+Stop rectangle visibility testing as soon as the result is known. (`5351a40a0`)\
+Mean CPU preparation fell 0.674 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Extended water depth lookup
+Read water depth at the terrain grid corners directly. (`8177bd754`)\
+Mean CPU preparation fell 0.512 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Direct extended terrain material lookup
+Resolve materials directly while building the extended mesh. (`252f53187`)\
+Mean CPU preparation fell 0.503 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Extended water opacity and wave precomputation
+Share opacity and wave inputs across the water grid. (`380e31640`)\
+Mean CPU preparation fell 0.481 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Active terrain light row clear
+Restrict the dynamic light clear to active terrain rows. (`412c1bed8`)\
+Mean CPU preparation fell 0.470 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Extended ground palette reuse
+Keep the palette loaded when adjacent ground blocks share it. (`bd28ff55b`)\
+Mean CPU preparation fell 0.403 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Extended terrain visibility cache
+Reuse valid extended terrain visibility across frames. (`3f8fcb005`)\
+Mean CPU preparation fell 0.093 ms/update in the isolated ares 2× terrain trial with 20 aliens (`0d1d1b243`).
+
+### Applied - Shared rectangle point setup
+Reuse cone and coordinate checks for the center and corners. (`cbe0bf5ba`)\
+Mean CPU preparation fell 1.126 ms/update in the isolated ares 2× terrain trial (`0d1d1b243`).
+
+### Applied - ADPCM predictor book address cache
+Cache the physical predictor address when choosing the wavetable. (`f11f1bdc9`)\
+Mean CPU preparation fell 0.329 ms/update in the isolated ares 2× terrain trial (`0d1d1b243`).
+
+### Applied - Rectangle cone plane extrema
+Resolve fully inside or outside rectangles before testing points. (`6606fe775`)\
+Mean CPU preparation fell 0.453 ms/update in isolation, while adding it to the point-setup and ADPCM pair reduced FPS from 15.472 to 15.307 (`0d1d1b243`).
+
+### Applied - Walker texture and state reuse
+Reuse walker textures and render state across draws. (`98b8692b6`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Object visibility camera planes
+Classify objects against camera planes. (`8a57d24ad`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Zero-angle matrix packing
+Pack zero-angle transforms directly into the RSP matrix format. (`fe4bd49b8`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Outdoor building cell cache
+Cache building-cell lookups for outdoor gameplay. (`bad8f21ab`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Collision wrapper store removal
+Remove redundant stores from the collision wrapper. (`e60a3083a`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Distant walker detail reduction
+Simplify distant walker legs and shadows. (`6a1ed714b`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Original water renderer at 2× distance
+Use the original water renderer with extended terrain enabled. (`520f4166f`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Restore the outdoor frame cap
+Restore the outdoor cap to keep gameplay speed in range. (`849996341`)\
+No isolated CPU or graphics timing was recorded for the committed cadence change.
+
+### Applied - Terrain vertex span batching
+Batch extended-terrain vertex spans by block row. (`d05be3da2`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Terrain draw batching by texture
+Group terrain tiles by texture to reduce state changes. (`87b5429ff`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Debug logging call removal
+Remove debug logging calls from the game. (`f3a26b331`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Extended terrain color and ring cache
+Cache extended terrain colors and ring indices. (`ca6f2158b`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Terrain lighting reuse across ring updates
+Keep reusable lighting across ring updates to reduce alien-arrival spikes. (`f23e646d7`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Building height lookup cache
+Cache the last height map lookup and skip searches outside the footprint. (`1dc0b3b2e`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - F3DEX3 renderer port
+Switch the renderer to F3DEX3 and adapt display lists. (`dda092517`)\
+On US Greece in ares, median graphics task latency fell from 49.78 to 14.44 ms on land and 21.34 to 15.21 ms at the shoreline, while median CPU preparation rose 0.28 and 0.14 ms respectively (`0ebc6dd05`).
+
+### Applied - Inline sample DMA address translation
+Translate KSEG0 sample DMA buffer addresses inline. (`c55847cc0`)\
+Mean CPU preparation fell from 57.82 to 57.10 ms in the 30-alien Greece fight.
+
+### Applied - Walker leg shadow offset reuse
+Compute heading offsets once per half and remove unused trigonometry calls. (`498dfb82e`)\
+Mean CPU preparation fell from 57.10 to 56.60 ms in the 30-alien fight.
+
+### Applied - Local walker limb vertex cursor
+Write through a local vertex cursor and commit it after emitting the limb. (`65211876b`)\
+Mean CPU preparation fell from 56.60 to 55.78 ms in the 30-alien fight.
+
+### Applied - Power-of-two reciprocal multiplication
+Replace constant power-of-two divisions with equivalent multiplications. (`b297655d8`)\
+Mean CPU preparation fell 0.47 ms/frame over six layouts in the 30-alien fight.
+
+### Rejected - One controller read per field
+Replace continuous controller reads with a retrace-paced read and keep rumble on a timer. (`2cba766fc`)\
+Mean CPU preparation fell 4.33 ms/frame in the 30-alien fight. Reverted in `5818b18db`.
+
+### Applied - Terrain camera snapshot
+Capture camera values once for terrain rectangle visibility. (`e92016e57`)\
+Mean CPU preparation fell 0.54 ms/frame averaged over six layouts in the 30-alien fight.
+
+### Applied - Shot-blocking scenery list
+Build the list of scenery slots that can block shots once per outdoor frame. (`cbcfc06d4`)\
+Mean CPU preparation fell 0.56 ms/frame averaged over six layouts in the Greece fight.
+
+### Applied - Audio command cache-line allocation
+Allocate audio command cache lines without fetching their old contents. (`af98722c3`)\
+Mean CPU preparation fell 0.58 ms/frame averaged over six layouts in the Greece fight.
+
+### Applied - Vertex cache-line allocation
+Allocate terrain vertex cache lines without fetching their old contents. (`32336209d`)\
+Mean CPU preparation fell 0.17 ms/frame across six layouts, with individual changes from −2.0 to +1.5 ms/frame.
+
+### Applied - Inline retail terrain surface lookup
+Resolve terrain vertex surface types inline. (`a13f58061`)\
+Mean CPU preparation fell 0.66 ms/frame across six layouts in the Greece fight.
+
+### Applied - Matrix cache-line allocation
+Allocate matrix cache lines without reading them before writing. (`ebd320169`)\
+Mean CPU preparation fell 0.69 ms/frame across six layouts in the Greece fight.
+
+### Applied - Vehicle–alien collision slot filtering
+Use an active-slot bitmap to skip irrelevant alien entries. (`352f89d41`)\
+Collision scan self time fell 155 µs/frame in all six tested layouts.
+
+### Applied - Targeted ROM and scanner cache maintenance
+Invalidate ROM destinations and write back scanner data by range. (`26f6ee990`)\
+Mean CPU time fell 0.38 ms/frame across six layouts and full cache flushes fell from 5.9 to 4.1/frame.
+
+### Applied - Default cache and audio tuning paths
+Remove build guards so targeted ROM cache maintenance and the existing audio tuning run by default. (`308fe62a9`)\
+No separate timing was recorded for making these paths unconditional.
+
+### Applied - US instruction-cache object order
+Reorder code objects using direct-mapped instruction-cache trace replay. (`8ba990a28`)\
+Ares CPU time fell 1.35 ms/frame on average across six layouts in the alien fight.
+
+### Applied - EU F3DEX3 enablement
+Enable the F3DEX3 build for EU while adapting the frontend and scheduler integration. (`0ebc6dd05`)\
+The port report measured US Greece. No isolated EU CPU or graphics timing was recorded.
+
+### Applied - EU F3DEX3 model banks and buffer alignment
+Convert EU model display lists and keep shared buffers aligned to 64 bytes. (`397bcc25e`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Lower-resolution widescreen hi-res mode
+Render widescreen hi-res at 480×270 and use the standard framebuffer swap path. (`bf6909b4c`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Immediate outdoor graphics dispatch
+Wake the scheduler as soon as a complete outdoor graphics submission is queued. (`d23d8bf58`)\
+Presentation rose from 17.90 to 19.50–19.55 FPS in the PAL two-field test. No isolated CPU or GPU time was reported in the commit.
+
+### Applied - Framebuffer RDRAM bank separation
+Separate VI reads, RDP color writes and depth traffic across memory banks. (`4887279da`)\
+Median RDP busy time fell from 40.32 to 38.15–38.22 ms in the PAL demo.
+
+### Applied - Third outdoor framebuffer
+Render into an available third buffer while the VI has a pending swap. (`7e09478e6`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Idle controller read pacing
+Space outdoor controller reads five milliseconds apart when no Rumble Pak is attached. (`2be113f30`)\
+No isolated CPU or graphics timing was found for this commit.
+
+### Applied - Terrain vertex invariant hoisting
+Hoist repeated material and coordinate work out of terrain vertex generation. (`d537b1e07`)\
+Mean CPU preparation fell from 32.40 to 31.30 ms and terrain CPU time from 10.29 to 9.33 ms on PAL hardware.
+
+### Applied - Initial terrain tile descriptor synchronization
+Use the texture load pipe sync for the first render tile descriptor. (`d12d8332d`)\
+Mean RDP busy time fell from 41.61 to 41.26 ms and mean CPU preparation from 31.30 to 30.87 ms on PAL hardware.
+
+### Applied - Terrain rectangle corner projection reuse
+Reuse cone projections across rectangle corners. (`5b021886d`)\
+Mean CPU preparation fell from 33.45 to 32.89 ms in the uncapped PAL demo.
+
+### Applied - Tighter conservative cone margins
+Bound camera-plane error margins using coordinate ranges and lookup-table errors. (`160b50ea7`)\
+Mean CPU preparation fell from 32.93 to 32.50–32.68 ms in two cold boots of the PAL demo.
+
+### Applied - F3DEX3-only build
+Make F3DEX3 unconditional and remove the old renderer selection. (`f3d13fa34`)\
+US and EU ROMs were byte-identical to the preceding F3DEX3 builds.
+
+### Applied - EU instruction-cache object order
+Apply a tuned link order to the EU build. (`02611b8ec`)\
+Mean CPU preparation fell from 34.08–34.11 to 32.11–32.12 ms on PAL hardware.
+
+### Applied - Audio cache helper placement
+Move the audio command cache helper away from the envelope mixer's instruction-cache index. (`4695fb194`)\
+Mean CPU preparation fell from 32.11–32.12 to 31.84–31.85 ms on PAL hardware.
+
+### Applied - Early distant blocker rejection
+Reject distant blocking objects before looking up their terrain tile. (`6f690a494`)\
+Mean CPU preparation fell from 31.84–31.85 to 31.63 ms on PAL hardware.
+
+### Applied - Fully visible terrain block fast path
+Skip tile checks for blocks wholly inside the camera cone. (`b8ab9e6d7`)\
+Mean CPU preparation fell from 31.63 to 29.85–29.86 ms on PAL hardware.
+
+### Applied - Inline extended terrain tile visibility
+Resolve common visibility cases inline. (`b9343944a`)\
+Mean CPU preparation fell from 29.85–29.86 to 29.72–29.73 ms on PAL hardware.
+
+### Applied - Empty stub and dead routine removal
+Remove unused routines and calls to empty stubs. (`793fa1c87`)\
+Mean CPU preparation rose from 29.72 to 30.86–30.87 ms in the PAL demo after the layout shifted (`a1686aaae`).
+
+### Applied - Audio DMA callback placement
+Separate the sample DMA callback and resampler in the instruction cache. (`a1686aaae`)\
+Mean CPU preparation fell from 30.86–30.87 to 30.01–30.03 ms on PAL hardware.
+
+### Applied - Gameplay buffer data-cache placement
+Fix the gameplay buffers at a chosen cache offset from core BSS. (`8cba3d2c1`)\
+Mean CPU preparation fell from 30.01–30.03 to 29.65–29.67 ms at the chosen offset on PAL hardware.
+
+### Applied - Outdoor data-cache placement
+Pad the outdoor overlay so its data starts at a fixed cache offset from core BSS. (`7a9eed7e2`)\
+Mean CPU preparation fell from 29.66 to 29.51 ms in the PAL profiling build.
+
+### Applied - Integer terrain vertex wave offsets
+Generate terrain vertices with integer wave offsets and hoisted invariants. (`d89d69636`)\
+Mean CPU preparation fell from 29.51 to 28.95 ms and vertex generation fell from 3.21 to 2.56–2.63 ms/frame on PAL hardware.
+
+### Applied - Idle terrain lighting fast path
+Skip clearing and sampling the dynamic light buffer while it is already empty. (`fdac211c4`)\
+Mean CPU preparation fell from 28.95 to 28.73 ms on PAL hardware.
+
+### Applied - Function-level outdoor instruction-cache layout
+Tune link order and move three functions within their source files. (`9e14364ee`)\
+Mean CPU preparation fell from 28.74 to 27.15–27.16 ms on PAL hardware. Link order alone measured 27.62 ms.
+
+### Applied - Alien obstacle span reuse
+Compute the alien's vertical span once per obstacle test. (`62aef6903`)\
+Mean CPU preparation fell from 53.79–53.81 to 53.41 ms in the 8× PAL alien demo.
+
+### Applied - Single-precision walker knee placement
+Place walker knees with the sine table and single-precision arithmetic. (`eb5bbd992`)\
+Mean CPU preparation fell from 53.41 to 51.78 ms in the 8× PAL alien demo.
+
+### Applied - Restore tuned outdoor layout
+Restore downstream function and data placement and remove redundant obstacle-test work. (`9607c538c`)\
+Normal PAL demo CPU preparation fell from 27.48 to 27.10 ms, compared with 27.17 ms before the alien changes.
+
+### Applied - Nearest looping alien sound sources
+Limit each looping sound to its three nearest sources with hysteresis for playing sounds. (`ace581ac0`)\
+In the 8× PAL demo, CPU preparation fell from 52.01 to 51.04 ms and RSP audio from 15.91 to 13.89 ms/frame. Normal-demo CPU time was effectively unchanged.
+
+### Rejected - Alien shadow removal
+Disable alien shadows in a diagnostic PAL stress build. (`f35158a67`)\
+CPU preparation fell 1.0 ms/frame and RDP busy time fell 0.9 ms/frame in the 8× demo.
+
+### Rejected - Alien model removal
+Omit most alien models in a diagnostic PAL stress build. (`f35158a67`)\
+CPU preparation fell 2.3 ms/frame and RDP busy time fell 6.2 ms/frame in the 8× demo.
+
+### Rejected - Positional alien sound removal
+Disable positional alien sounds in a diagnostic PAL stress build. (`f35158a67`)\
+CPU preparation fell 3.9 ms/frame and RSP audio time fell 6.3 ms/frame in the 8× demo.
+
+### Rejected - Effects removal
+Disable selected effects passes in a diagnostic PAL stress build. (`f35158a67`)\
+CPU preparation fell 5.2 ms/frame and RDP busy time fell 5.9 ms/frame in the 8× demo.
+
+### Rejected - One-cycle rendering for nearby aliens
+Use one-cycle combine modes for aliens nearer than the start of fog. (`7135bffeb`)\
+In the 8× PAL demo, RDP busy time rose from 55.3 to 55.7 ms and CPU time rose 1.4 ms/frame.
+
+### Rejected - Integer walker foot anchors
+Use exact integer anchor arithmetic and share trigonometry in walker foot placement. (`7135bffeb`)\
+In the 8× PAL demo, alien stage time fell 0.15 ms/frame and whole-frame CPU time fell 0.04 ms/frame.
+
+### Rejected - Deferred scenery height lookup
+Delay scenery height sampling until the object is in range, on top of the walker anchor trial. (`7135bffeb`)\
+The PAL stress report found no additional timing change.

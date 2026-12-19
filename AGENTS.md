@@ -22,6 +22,7 @@ C89 code, compiler IDO 5.3 -O2 -mips2 -32.
 - Compiler debug tools are available, read `DebugCompiler.md`
 - Per-function CPU time and calls per frame (headless ares profiler, runs in the Linux shell): `bash tools/ares-cpu-profiler/run.sh build/bh.us.z64 build/bh.us.elf build/cpuprof/greece 10`, read `docs/performance/emulator-cpu-profiling.md`
 - Frame timings on the real N64 (SummerCart64 over USB, bridge must be running): `tools/sc64-profile.sh -b 60 build.eu/sc64prof/<name>`, read `docs/performance/summercart64.md` first
+- Record performance experiment results in `docs\performance\experiment-results.md`
 
 C files are UTF-8
 Line endings are LF
