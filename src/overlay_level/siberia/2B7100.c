@@ -678,6 +678,7 @@ void RunSiberiaMissionFunction(s32 arg0, s32 arg1) {
 	}
 }
 
+// level's objective state machine/progression?
 void func_802D4DCC_2B71FC(void) {
 	switch (currentObjective) {
 	case 0:
@@ -723,6 +724,7 @@ void func_802D4DCC_2B71FC(void) {
 	}
 }
 
+// called thru the siberia loader/state func (mission table offset 0) - guess sky color helper
 void func_802D4F1C_2B734C(void) {
 	s16 pad;
 	u8 sp35;
@@ -824,7 +826,7 @@ void func_802D5754_2B7B84(void) {
 		D_800313F8_31FF8 = (s32)((f64)(200 - precipitationParticleCount) * 0.2 + 940.0);
 	}
 
-    // when in stage 3, water is temporarily moved much higher than other stages
+    // water is normally height 192, but in stage 3 raises to 1024 so the lake will be full
 	if (currentShieldWallIndex == 2) {
 		waterLevel = 0x400;
 		SetPrecipitationIntensity(0x4B0);
@@ -862,6 +864,7 @@ void func_802D5754_2B7B84(void) {
 	}
 }
 
+// mission table offset 0 - best guess, runs when level loads to set state of level based on flags/missions completed
 void func_802D5980_2B7DB0(void)
 {
 	u8 i;
@@ -907,7 +910,7 @@ void func_802D5980_2B7DB0(void)
 		}
 	}
 
-	// set the four oil rigs to 0 humans inside, then destroy the buildings
+	// if rig mission complete, set the four rigs to 0 humans inside, then destroy the buildings
 	if (func_8000726C_7E6C(0x0D) != 0)
 	{
 		buildingInstances[69].humansInside = 0;
@@ -933,12 +936,16 @@ void func_802D5980_2B7DB0(void)
 }
 
 // US func_802D5B58_2B7F88 (src: GUESS, high)
+// mission table offset 1
+// not sure where this would be called from, but the behavior is odd and not sure it happens in final game
 void MakeTrainVulnerable(void)
 {
 	u8 new_var;
 	s32 i;
-	vehicleInstances[29].flags &= ~VEHICLE_FLAG_SHIELDED;
+	vehicleInstances[29].flags &= ~VEHICLE_FLAG_SHIELDED; // makes the north-south Locomov vulnerable
 	osSyncPrintf("Train vunerable\n");
+
+	// iterate through active alieninstances and kill any zombies?
 	for (i = 0; i < D_8014D507; i++)
 	{
 		AlienInstance *alien;
@@ -951,23 +958,29 @@ void MakeTrainVulnerable(void)
 	}
 }
 
+// stolen train mission callback
 void func_802D5C24_2B8054(void) {
 	VehicleInstance *vehicle;
 	s32 rand1;
 	s16 temp;
 	u16 random[3];
 
-	vehicle = &vehicleInstances[30];
+	vehicle = &vehicleInstances[30]; // the stolen Locomov
+
+	// if train is destroyed, mission ends successful
 	if (vehicleInstances[30].hitPoints <= 0) {
-		func_80124118_1330C8(&vehicleInstances[54], vehicleInstances[54].hitPoints * 2);
+		func_80124118_1330C8(&vehicleInstances[54], vehicleInstances[54].hitPoints * 2); // instance 54 is the poison tank car- it is automatically destroyed
 		DequeueCallback(func_802D5C24_2B8054);
 		SetObjective(2);
 	}
+
 	func_80014508_15108(&vehicleInstances[30], 1, 2);
 	if (((u32)D_80052A8C % 12U) == 0 && D_8014D17C < 5) {
 		D_8014D17C++;
 	}
 	func_80102A0C_1119BC(&vehicleInstances[30], vehicleInstances[30].facing, 0, 2.5f);
+
+	// random fumes from the tank car - RGB values 47, 123, 46 (toxic green)
 	rand1 = func_800038E0_44E0();
 	if (((u32)D_80052A8C % ((rand1 & 7) + 4)) == 0 && vehicleInstances[54].hitPoints > 0) {
 		random[1] = func_800038E0_44E0();
@@ -979,14 +992,20 @@ void func_802D5C24_2B8054(void) {
 			0x50, 8, 0xE, 0x28, 0xF0, 0x2F, 0x7B, 0x2E
 		);
 	}
+
 	temp = vehicleInstances[30].positionX;
-	if (temp < 0x1940) {
-		func_80124118_1330C8(&vehicleInstances[30], vehicleInstances[30].hitPoints * 2);
-		func_800072CC_7ECC(0xC);
-		func_800AE1EC_BD19C();
+
+	// when locomov hits the shield wall
+	if (temp < 0x1940) { 
+		func_80124118_1330C8(&vehicleInstances[30], vehicleInstances[30].hitPoints * 2); // destroy locomov
+		func_800072CC_7ECC(0xC); // update objective/bitflag?
+		func_800AE1EC_BD19C(); // turn any humans into zombies
+		// create debris cloud at tank car position - passes RGB values 47, 123, 46 (toxic green)
 		func_800DEA08_ED9B8( vehicleInstances[54].positionX + D_80047710, vehicleInstances[54].positionY, vehicleInstances[54].positionZ, 0x190, 8, 1, 0xC8, 0xFF, 0x2F, 0x7B, 0x2E );
 		temp = vehicle->positionX;
 	}
+
+	// start cutscene when locomov is very near the shield wall but hasnt hit yet
 	if (temp < 0x1C60) {
 		if (siberiaCutsceneStep == 0) {
 			func_800EFEB4_FEE64(0, 0x1B, 0);
@@ -995,11 +1014,12 @@ void func_802D5C24_2B8054(void) {
 	}
 }
 
+// train stealing cutscene callback
 void func_802D5F28_2B8358(void) {
 	static s32 actorIndex;
 
 	if (D_80157F94 != 0xFF) {
-		if (alienInstances[D_80157F94].typeIndex == ALIEN_NULL) {
+		if (alienInstances[D_80157F94].typeIndex == ALIEN_NULL) { // keep checking until Black Adam despawns
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
@@ -1020,7 +1040,7 @@ void func_802D5F28_2B8358(void) {
 		D_80157F78 = 400.0f;
 		D_80157F7C = -2.0f;
 		D_80157F80 = 100.0f;
-		actorIndex = func_8007956C_8851C(0x12);
+		actorIndex = func_8007956C_8851C(0x12); // spawn Black Adam - below are coords, behavior etc
 		if (actorIndex != 0xFF) {
 			alienInstances[actorIndex].positionX = 0x6700;
 			alienInstances[actorIndex].positionZ = -0x6680;
@@ -1065,7 +1085,7 @@ void func_802D5F28_2B8358(void) {
 		break;
 
 	case 4:
-		RemoveAlien(actorIndex);
+		RemoveAlien(actorIndex); // despawn black adam
 		DequeueCallback(func_802D5F28_2B8358);
 		EnqueueCallback(func_802D5C24_2B8054);
 		siberiaCutsceneStep = 0;
@@ -1079,54 +1099,61 @@ static s16 D_802E30F4;
 static s32 D_802E30F8;
 static s32 D_802E30FC;
 
+// execute stolen train callback
 void func_802D6220_2B8650(void) {
 	D_802E30F4--;
 	if (D_802E30F4 == 0) {
-		vehicleInstances[30].flags &= ~VEHICLE_FLAG_SHIELDED;
+		vehicleInstances[30].flags &= ~VEHICLE_FLAG_SHIELDED; // make Locomov vulnerable
 		D_801493E0 = 0;
 		D_802E3094 = 0;
 		func_8012D808_13C7B8(D_802E3098);
 		siberiaCutsceneStep = 0;
 		D_8014D17C = 0;
-		func_800EFEB4_FEE64(0, 0x1C, 0);
+		func_800EFEB4_FEE64(0, 0x1C, 0); // play cutscene 0x1C - Black Adam stealing train
 		EnqueueCallback(&func_802D5F28_2B8358);
 	}
 }
 
+// mission table offset 2
+// start stolen train mission
 void func_802D62B4_2B86E4(void) {
 	D_802E30F4 = 0x4B;
 	EnqueueCallback(&func_802D6220_2B8650);
 }
 
-// pumphouse mission?
+// execute pumphouse mission callback
 void func_802D62E4_2B8714(void) {
-	s16 temp = 0x28 - D_8004D1B1; // 40 second timer
+	s16 temp = 0x28 - D_8004D1B1; // 40 second timer - the timer byte counts up
 
 	func_8009BF64_AAF14(temp); // draw timer
 
+	// mission ends when timer hits 0, or if the mission complete bitflag was set by destroying all 5 pumps
 	if ((temp < 0) || func_8000726C_7E6C(0x28)) {
 		DequeueCallback(&func_802D62E4_2B8714);
 	}
 }
 
+// start pumphouse mission - mission table offset 0xA
 void func_802D6340_2B8770(void) {
 	EnqueueCallback(&func_802D62E4_2B8714);
 }
 
 // US func_802D6364_2B8794 (src: GUESS, high)
+// spawn the spider creature after research lab is destroyed
 void AddSnowbeast(void) {
 	u8 temp;
 
 	temp = func_8007956C_8851C(0x13);
 	if (temp != 0xFF) {
 		osSyncPrintf("Add snowbeast\n");
-		alienInstances[temp].positionX = buildingInstances[0xA0].xCoord + 0x320;
+		alienInstances[temp].positionX = buildingInstances[0xA0].xCoord + 0x320; // spawn 800 units west of the research lab
 		alienInstances[temp].direction = 0;
 		alienInstances[temp].positionZ = buildingInstances[0xA0].zCoord;
 		func_80080510_8F4C0(temp);
 	}
 }
 
+// called thru research lab destruction callback - random explosions with offsets
 void func_802D63E8_2B8818(s32 arg0, s16 *arg1) {
 	s32 x;
 	s32 y;
@@ -1145,6 +1172,7 @@ void func_802D63E8_2B8818(s32 arg0, s16 *arg1) {
 	func_800DF038_EDFE8(offset[1] + x, arg1[1] + y, offset[0] + z, (randVal[0] % 50) + 200, arg0 & 1, 0);
 }
 
+// called thru research lab destruction and oil rig destruction callbacks - explosions and buildings moving downward
 void func_802D64DC_2B890C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
 	s32 var_s0;
@@ -1185,14 +1213,14 @@ void func_802D64DC_2B890C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 end:
 	if (arg6 < arg1)
 	{
-		buildingInstances[arg0].yCoord -= arg7;
+		buildingInstances[arg0].yCoord -= arg7; // building slowly moves downward
 	}
 }
 
-// AI - Adjusts buildingInstances coordinates; level fields D_8014D17C and D_802E0E48_2C3278.
+// stage 2 Research Lab explosion callback (lab is buildinginstance 160)
 void func_802D6674_2B8AA4(void) {
 	if (D_8014D17C >= 0x15) {
-		func_802D64DC_2B890C(0xA0, D_8014D17C - 0x14, 0xC8, 0x18, &D_802E0E48_2C3278, 6, 0x28, 1);
+		func_802D64DC_2B890C(0xA0, D_8014D17C - 0x14, 0xC8, 0x18, &D_802E0E48_2C3278, 6, 0x28, 1); // explosions and building moved downward
 		if (buildingInstances[160].hitPoints <= 0) {
 			DequeueCallback(func_802D6674_2B8AA4);
 			AddSnowbeast();
@@ -1201,6 +1229,8 @@ void func_802D6674_2B8AA4(void) {
 	D_8014D17C += 1;
 }
 
+// mission table offset 3
+// start research lab explosion sequence
 void func_802D670C_2B8B3C(void) {
 	PlayCutsceneMusic(0xA);
 	func_80135D08_144CB8(1.0f, 0x28, 0x46, 0x32);
@@ -1209,6 +1239,7 @@ void func_802D670C_2B8B3C(void) {
 	EnqueueCallback(&func_802D6674_2B8AA4);
 }
 
+// nuke plant explosion cutscene state machine
 s32 func_802D6768_2B8B98(void) {
 	s16 x, y, z;
 
@@ -1216,20 +1247,25 @@ s32 func_802D6768_2B8B98(void) {
 	case 0:
 		if (D_80157F8E++ >= 2) {
 			D_80157F8E = 0;
-			D_80157F8C++;
+			D_80157F8C++; // move to case 1
 		}
 		break;
+
+	// apply damage to destroy the VTOL, which exists in vehicleinstances but is flagged as unloaded
 	case 1:
 		if (D_80157F8E == 0x3C) {
 			func_80124118_1330C8(&vehicleInstances[3], vehicleInstances[3].hitPoints * 2);
 		}
+
 		func_802D64DC_2B890C(0x71, D_8014D17C, 0xC8, 0x18, &D_802E0E6C_2C329C, 5, 0x28, 1);
 		D_8014D17C++;
 		if (D_80157F8E++ >= 0xC9) {
 			D_80157F8E = 0;
-			D_80157F8C++;
+			D_80157F8C++; // move to case 2
 		}
 		break;
+
+	// nuke effect at the reactor (buildinginstance 113)	
 	case 2:
 		if (D_80157F8E == 5) {
 			x = buildingInstances[113].xCoord;
@@ -1240,21 +1276,23 @@ s32 func_802D6768_2B8B98(void) {
 		D_8013E344_14D2F4 = D_80157F8E * 12;
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;
-			D_80157F8C++;
+			D_80157F8C++; // move to case 3
 		}
 		break;
+
 	case 3:
-		D_8013E344_14D2F4 = 0xFF;
+		D_8013E344_14D2F4 = 0xFF; // seems related to a flash or brightness; used in america vision quest cutscene too
 		if (D_80157F8E++ >= 6) {
 			D_80157F8E = 0;
-			D_80157F8C++;
+			D_80157F8C++; // move to case 4
 		}
 		break;
+
 	case 4:
 		D_8013E344_14D2F4 = 240 + -D_80157F8E * 12;
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;
-			D_80157F8C++;
+			D_80157F8C++; // move to case 5
 		}
 		break;
 	case 5:
@@ -1265,18 +1303,21 @@ s32 func_802D6768_2B8B98(void) {
 	return 0;
 }
 
+// start nuke plant explosion sequence - mission table offset 8
 void func_802D69EC_2B8E1C(void) {
 	PlayCutsceneMusic(0xE);
 	func_80135D08_144CB8(1.0f, 0x28, 0x46, 0x32);
 	D_8014D17C = 0;
-	func_800EFEB4_FEE64(&func_802D6768_2B8B98, 0x18, 0);
+	func_800EFEB4_FEE64(&func_802D6768_2B8B98, 0x18, 0); // play cutscene (func above this)
 	func_800073B8_7FB8(0x18ULL);
 }
 
+// mission table offset 0xB - best guess triggered by failing rig mission
 void func_802D6A4C_2B8E7C(void) {
 	AddToHumanKilledCount(D_801591C4);
 }
 
+// callback within the oil rig mission callback- spawn humans from current rig player is landed on
 void func_802D6A70_2B8EA0(void) {
 	u8 sp3F;
 	s32 sp38;
@@ -1288,7 +1329,7 @@ void func_802D6A70_2B8EA0(void) {
 		temp_s0 = func_800AD3BC_BC36C((u8)D_802E30F8);
 		sp3F = (u8)temp_s0;
 		if (temp_s0 != 0xFF) {
-			func_800AD814_BC7C4((s32)sp3F, 0x1B, D_802E30FC, 0);
+			func_800AD814_BC7C4((s32)sp3F, 0x1B, D_802E30FC, 0); // humans spawned from the rigs are given human behavior case 0x1B (case 27)
 			temp_s0 = (buildingInstances[D_802E30F8].unk8 & 3) << 14;
 			sp26 = coss(temp_s0);
 			sp38 = (s32)(((f64)(f32)sins(temp_s0) / 32768.0) * 415.0 + -130.0 * ((f64)(f32)sp26 / 32768.0));
@@ -1300,14 +1341,15 @@ void func_802D6A70_2B8EA0(void) {
 			osSyncPrintf("Add Person @ posn %d, %d, %d\n", alienInstances[sp3F].positionX, alienInstances[sp3F].positionY, alienInstances[sp3F].positionZ);
 			if (buildingInstances[D_802E30F8].humansInside == 0) {
 				DequeueCallback(func_802D6A70_2B8EA0);
-				D_8014D17E++;
+				D_8014D17E++; // just seems to track how many rigs have had their humans spawned 
 				D_800476A2 = 1;
 			}
 		}
 	}
 }
 
-// oil rig rescue mission
+// execute oil rig rescue mission (per frame callback)
+// refs to buildingType in this func should probably be renamed buildingInstance
 void func_802D6CA0_2B90D0(void) {
 	s32 buildingType;
 	s32 gridX, gridZ;
@@ -1316,9 +1358,9 @@ void func_802D6CA0_2B90D0(void) {
 	s32 angle;
 	s16 temp, sinVal, pad, cosVal;
 
-	temp = 0x69 - D_8004D1B2; // timer 1:45
+	temp = 0x69 - D_8004D1B2; // timer 1:45 - the byte at D_8004D1B2 actually counts up
 	if (temp < 0xC8) {
-		func_8009BF64_AAF14((u16)temp);
+		func_8009BF64_AAF14((u16)temp); // drawTimer
 	}
 	if ((D_80052B34->typeIndex == VEHICLE_SIBERIA_HANGMAN_B) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING)) {
 		if (D_802E309C == -1) {
@@ -1329,6 +1371,9 @@ void func_802D6CA0_2B90D0(void) {
 			gridZ = D_80052B34->positionZ >> 8;
 			buildingType = FindActiveBuildingAtTile((s8)gridX, (s8)gridZ);
 		}
+
+		// check which quadrant of the rig player landed on- only spawn humans if landed in the helipad area
+		// note all 5 humans will spawn even if you take off after first touching rig
 		if (buildingType == 0x45 || buildingType == 0x50 || buildingType == 0x41 || buildingType == 0x56) {
 			if (buildingInstances[buildingType].humansInside != 0) {
 				dx = D_80052B34->positionX - buildingInstances[buildingType].xCoord;
@@ -1348,6 +1393,7 @@ void func_802D6CA0_2B90D0(void) {
 				}
 			}
 		}
+		// if all 20 humans saved, mission success
 		if (D_801591C4 == 0x14) {
 			func_800072CC_7ECC(0x21);
 			DequeueCallback(func_802D6CA0_2B90D0);
@@ -1355,17 +1401,19 @@ void func_802D6CA0_2B90D0(void) {
 	}
 }
 
+// start oil rig mission - mission table offset 5
 void func_802D6F4C_2B937C(void)
 {
 	buildingInstances[0x45].statusFlags |= 0x10000;
 	buildingInstances[0x50].statusFlags |= 0x10000;
 	buildingInstances[0x41].statusFlags |= 0x10000;
 	buildingInstances[0x56].statusFlags |= 0x10000;
-	D_8014D17E = 0;
-	D_801591C4 = 0;
+	D_8014D17E = 0; // how many rigs have had their humans spawned yet - start mission at 0
+	D_801591C4 = 0; // track number of humans saved
 	EnqueueCallback(func_802D6CA0_2B90D0);
 }
 
+// oil rig destruction sequence callback
 void func_802D6FFC_2B942C(void) {
 	s32 i;
 	s32 acc;
@@ -1377,6 +1425,7 @@ void func_802D6FFC_2B942C(void) {
 			}
 		}
 
+		// end callback when all four rigs have been destroyed
 		if ((s8)buildingInstances[0x45].hitPoints <= 0 &&
 			(s8)buildingInstances[0x50].hitPoints <= 0 &&
 			(s8)buildingInstances[0x41].hitPoints <= 0 &&
@@ -1388,6 +1437,8 @@ void func_802D6FFC_2B942C(void) {
 	D_8014D17C += 1;
 }
 
+// mission table offset 4
+// rig explosion failure sequence
 void func_802D7114_2B9544(void) {
 	s32 i;
 	u8 alienId;
@@ -1401,6 +1452,7 @@ void func_802D7114_2B9544(void) {
 	DequeueCallback(func_802D6A70_2B8EA0);
 	func_800EFEB4_FEE64(0, 0x19, 0);
 
+	// kill any humans left on the rigs
 	for (i = 0; i < D_8014D507; i++) {
 		alienId = D_8014D408[i];
 		alien = (AlienInstance *)((u8 *)alienInstances + alienId * sizeof(AlienInstance));
@@ -1419,17 +1471,21 @@ void func_802D7114_2B9544(void) {
 	}
 }
 
+// mission table offset 6... unused/placeholder?
 void func_802D7298_2B96C8(void) {
 }
 
+// wrapper for a call to Core, involved in power station jelly mission, called from func below this
 void func_802D72A0_2B96D0(func_80070420_7F3D0_UnkArg0 *arg0) {
 	func_800072CC_7ECC((u64)arg0->unk9);
 }
 
+// part of the power station jelly mission
 void func_802D72C4_2B96F4(s32 arg0, s32 arg1, s32 arg2) {
 	u8 alienId;
 	Unk80222A78 sp1C;
-
+	
+	// spawn type 0x24 jelly at coords for power stations, args given from func_802D7350_2B9780
 	alienId = func_8007956C_8851C(0x24);
 	if (alienId != 0xFF) {
 		alienInstances[alienId].positionX = arg0;
@@ -1443,11 +1499,14 @@ void func_802D72C4_2B96F4(s32 arg0, s32 arg1, s32 arg2) {
 	}
 }
 
+// mission table offset 9
+// two jellies on power stations (instances 61 and 64)
 void func_802D7350_2B9780(void) {
 	func_802D72C4_2B96F4(buildingInstances[0x40].xCoord, buildingInstances[0x40].zCoord, 0xE);
 	func_802D72C4_2B96F4(buildingInstances[0x3D].xCoord, buildingInstances[0x3D].zCoord, 0xF);
 }
 
+// hoveros alpha-1 attack mission failure cutscene
 s32 func_802D7398_2B97C8(void) {
 
 	PlayCutsceneMusic(0xD);
@@ -1462,7 +1521,7 @@ s32 func_802D7398_2B97C8(void) {
 		break;
 	case 1:
 		if (D_80157F8E == 5) {
-			DestroyBuilding(0x96);
+			DestroyBuilding(0x96); // instance 150 is alpha-1!
 		}
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;
@@ -1470,7 +1529,7 @@ s32 func_802D7398_2B97C8(void) {
 		}
 		break;
 	case 2:
-		D_8013E344_14D2F4 = D_80157F8E * 12;
+		D_8013E344_14D2F4 = D_80157F8E * 12; // flash or brightness parameter? used during nuke planet and vision quest
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;
 			D_80157F8C++;
@@ -1491,13 +1550,15 @@ s32 func_802D7398_2B97C8(void) {
 	return 0;
 }
 
+// run hoveros alpha-1 attack failure
 void func_802D7508_2B9938(void) {
 	func_800072CC_7ECC(0x33);
-	func_800EFEB4_FEE64(func_802D7398_2B97C8, 0x1E, 0);
+	func_800EFEB4_FEE64(func_802D7398_2B97C8, 0x1E, 0); // alpha 1 destroyed cutscene
 }
 
 // US func_802D7540_2B9970 (src: GUESS, medium)
 // EU func_802D7580_2BA4D0
+// launch save beacon after hoveros alpha-1 rescue mission is complete
 void LaunchBeaconAfterWarriorsKilled(void) {
 	D_8014D17C += 1;
 	if (D_8014D17C == 0x64) {
@@ -1509,6 +1570,7 @@ void LaunchBeaconAfterWarriorsKilled(void) {
 
 // US func_802D7598_2B99C8 (src: GUESS, high)
 // EU func_802D75D8_2BA528
+// hoveros attack on alpha-1 mission success
 void OnAllThreeWarriorsKilled(void) {
 	buildingInstances[150].stateAndRotation &= 0xF03F;
 	osSyncPrintf("Killed all three warriors\n");
@@ -1516,12 +1578,13 @@ void OnAllThreeWarriorsKilled(void) {
 	EnqueueCallback(LaunchBeaconAfterWarriorsKilled);
 }
 
+// hoveros attack on alpha-1 callback
 void func_802D75E4_2B9A14(void) {
 	if (siberiaWarriorsRemaining == 0) {
 		DequeueCallback(func_802D75E4_2B9A14);
 		OnAllThreeWarriorsKilled();
 	} else {
-		if (D_8014D17C >= 0xDAC) {
+		if (D_8014D17C >= 0xDAC) { // mission timer 2:55, though this is not drawn on-screen. speedrun must beat boss before this! 
 			DequeueCallback(func_802D75E4_2B9A14);
 			func_802D7508_2B9938();
 		}
@@ -1534,10 +1597,12 @@ void func_802D75E4_2B9A14(void) {
 	D_8014D17C++;
 }
 
+// called by func below this, bookkeeping for the hoveros spawn/trigger
 void func_802D7680_2B9AB0(s32 arg0) {
 	siberiaWarriorsRemaining -= 1;
 }
 
+// hoveros alpha 1 attack - spawn the 3 hoveros at alpha 1 buildinginstance 0x96
 void func_802D769C_2B9ACC(void) {
 	s32 alienId;
 	s32 i;
@@ -1545,7 +1610,7 @@ void func_802D769C_2B9ACC(void) {
 
 	siberiaWarriorsRemaining = 0;
 	for (i = 0; i < 3; i++) {
-		alienId = func_8007956C_8851C(9);
+		alienId = func_8007956C_8851C(9); // alien spawn type 9 is hoveros
 		if (alienId != 0xFF) {
 			siberiaWarriorsRemaining++;
 			alienInstances[alienId].positionX = D_802E0EBC_2C32EC[i][0];
@@ -1561,16 +1626,19 @@ void func_802D769C_2B9ACC(void) {
 	}
 }
 
+// mission table offset 7
+// hoveros attack on alpha-1
 void func_802D77BC_2B9BEC(void) {
 
 	PlayCutsceneMusic(0xC);
-	buildingInstances[150].door1InteriorId = 0x6E;
+	buildingInstances[150].door1InteriorId = 0x6E; // changes alpha 1 interior to the ruined version
 	buildingInstances[150].stateAndRotation = (buildingInstances[150].stateAndRotation & 0xF03F) | 0x400;
 	D_8014D17C = 0;
 	EnqueueCallback(&func_802D75E4_2B9A14);
 	func_802D769C_2B9ACC();
 }
 
+// helper func only one call thru scorpion1's updates func
 s32 func_802D7818_2B9C48(u8 arg0, s16 arg1) {
 	s16 sp40[4];
 	s32 pad1;
@@ -1602,6 +1670,7 @@ s32 func_802D7818_2B9C48(u8 arg0, s16 arg1) {
 	return 0;
 }
 
+// helper func called thru scorpion1's updates func
 void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 sp60[4];
 	u8 sp5F;
@@ -1637,6 +1706,7 @@ void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	}
 }
 
+// helper func only one call thru scorpion1's updates func
 void func_802D7BCC_2B9FFC(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) {
 	s16 sp30[7];
 	u8 sp2F;
@@ -1664,6 +1734,7 @@ void func_802D7BCC_2B9FFC(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	}
 }
 
+// "Scorpion1" enemytype 0xB behavior/updates specs.unk48
 void func_802D7CD4_2BA104(u8 arg0) {
 	s16 sp46;
 	s16 sp44;
@@ -1736,6 +1807,7 @@ void func_802D7CD4_2BA104(u8 arg0) {
 	}
 }
 
+// helper func only one call thru scorpion3's updates func
 void func_802D806C_2BA49C(u8 arg0, s16 arg1, s16 arg2) {
 	s16 sp2C[2];
 	AlienInstance *alien;
@@ -1750,6 +1822,7 @@ void func_802D806C_2BA49C(u8 arg0, s16 arg1, s16 arg2) {
 	}
 }
 
+// helper func only one call thru scorpion3's updates func
 void func_802D8120_2BA550(u8 arg0, s16 arg1, s16 arg2) {
 	s16 sp2C[2];
 	AlienInstance *alien;
@@ -1764,6 +1837,7 @@ void func_802D8120_2BA550(u8 arg0, s16 arg1, s16 arg2) {
 	}
 }
 
+// helper func only one call thru scorpion3's updates func
 void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
 	s16 sp80[4];
 	u8 sp7F;
@@ -1819,6 +1893,7 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	}
 }
 
+// scorpion3 (enemytype 0xC) behavior/updates specs.unk48
 void func_802D84B0_2BA8E0(u8 arg0) {
 	s16 rootJoint;
 	s16 leftJoint;
@@ -1935,6 +2010,7 @@ void func_802D84B0_2BA8E0(u8 arg0) {
 	}
 }
 
+// "Scorpion1" enemytype 0xB on-death function
 void func_802D8930_2BAD60(u8 arg0)
 {
 	s16 joint0;
@@ -2054,6 +2130,7 @@ void func_802D8930_2BAD60(u8 arg0)
 	}
 }
 
+// Scorpion3 (enemytype 0xC) on-death function
 void func_802D923C_2BB66C(u8 arg0) {
 	s16 rootJoint, leftJoint, branchJoint, leftLimb, middleJoint, leftTip, tipChild, rightLimb;
 	s16 rightTip;
@@ -2201,6 +2278,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 	}
 }
 
+// only one call, thru "warrior3"/hoveros' updater func
 void func_802D9B08_2BBF38(u8 arg0, s16 arg1, s16 arg2) {
 	s16 sp2C[2];
 	u8 temp;
@@ -2227,6 +2305,7 @@ void func_802D9B08_2BBF38(u8 arg0, s16 arg1, s16 arg2) {
 	}
 }
 
+//"warrior3"/hoveros enemytypes 0x9 and 0xF - behavior/updates specs.unk48
 void func_802D9BFC_2BC02C(u8 arg0) {
 	s16 pad;
 	s16 sp44;
@@ -2309,11 +2388,13 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 	}
 }
 
+//"warrior3"/hoveros (enemy type 0x9 only) behaviors/updates specs.unk4C
 void func_802D9FB4_2BC3E4(u8 arg0) {
 	func_80137468_146418(arg0, 0x26A);
 	func_8008735C_9630C(arg0);
 }
 
+// "warrior3"/hoveros enemytypes 0x9 and 0xF on-death function
 void func_802D9FE4_2BC414(u8 arg0) {
 	s32 pad6C;
 	s16 limbJoint;
@@ -2389,6 +2470,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 	}
 }
 
+//"CrabThug" behavior/updates specs.unk48
 void func_802DA4CC_2BC8FC(u8 arg0) {
 	AlienInstance *alien;
 	s32 squaredDist;
@@ -2462,6 +2544,7 @@ void func_802DA4CC_2BC8FC(u8 arg0) {
 	}
 }
 
+// "CrabThug" on-death function
 void func_802DA7CC_2BCBFC(u8 arg0) {
 	u8 typeIndex = alienInstances[arg0].typeIndex;
 
@@ -2472,6 +2555,7 @@ void func_802DA7CC_2BCBFC(u8 arg0) {
 	alienInstances[arg0].unk2C = 0;
 }
 
+// only one call thru "shark"/lightning fish's updates func
 void func_802DA854_2BCC84(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 sp28[3];
 	s32 temp;
@@ -2489,6 +2573,7 @@ void func_802DA854_2BCC84(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	}
 }
 
+// only one call thru "shark"/lightning fish's updates func 
 void func_802DA910_2BCD40(u8 arg0) {
 	u8 typeIndex;
 	s32 mult;
@@ -2512,6 +2597,7 @@ void func_802DA910_2BCD40(u8 arg0) {
 	}
 }
 
+// "shark"/lightning fish behavior/updates specs.unk48
 void func_802DAA20_2BCE50(u8 arg0) {
 	s16 a1;
 	s8 a2;
@@ -2587,6 +2673,7 @@ void func_802DAA20_2BCE50(u8 arg0) {
 	}
 }
 
+// "shark"/lightning fish behavior/updates specs.unk4C
 void func_802DACA0_2BD0D0(u8 arg0) {
 	s32 limit;
 
@@ -2596,7 +2683,7 @@ void func_802DACA0_2BD0D0(u8 arg0) {
 	func_800873A8_96358(arg0);
 }
 
-// AI - Moves an alien toward its next waypoint node along the Siberia path graph
+// "shark"/lightning fish on-death function
 void func_802DAD00_2BD130(u8 arg0) {
 	s16 sp4E;
 	s16 pad;
@@ -2638,6 +2725,7 @@ void func_802DAD00_2BD130(u8 arg0) {
 	}
 }
 
+// "Hornet" (helicopter enemy) behavior/updates specs.unk48
 void func_802DAEBC_2BD2EC(u8 arg0) {
 	SavedJointIds jointIds;
 	u8 padding4B;
@@ -2754,6 +2842,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 	}
 }
 
+// "Hornet" (helicopter enemy) behavior/updates specs.unk4C
 void func_802DB390_2BD7C0(u8 arg0) {
 	AlienInstance *alien;
 
@@ -2764,6 +2853,7 @@ void func_802DB390_2BD7C0(u8 arg0) {
 	alien->unk6 = (s16)alien->direction;
 }
 
+// "brainblob" / jelly enemytypes 0x5 and 0x24 behavior/updates specs.unk48
 void func_802DB3F0_2BD820(u8 arg0) {
 	AlienInstance *alien;
 
@@ -2808,6 +2898,7 @@ void func_802DB3F0_2BD820(u8 arg0) {
 	}
 }
 
+// "brainblob"/jelly on-death func - enemytypes 0x5 and 0x24
 void func_802DB620_2BDA50(u8 arg0)
 {
 	s16 padding;
@@ -2846,6 +2937,7 @@ void func_802DB620_2BDA50(u8 arg0)
 	}
 }
 
+// called thru siberia mutant's updates and on-death funcs
 void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, f32 arg8) {
 	s32 verticalSpeed;
 	u8 typeIndex;
@@ -2956,6 +3048,7 @@ void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 	}
 }
 
+// only one call thru siberia mutant's updates func
 void func_802DBE28_2BE258(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 sp2C[1];
 
@@ -3201,6 +3294,7 @@ void func_802DC4D0_2BE900(u8 arg0) {
 	}
 }
 
+// one call only thru end of snowbeast's unk48 behaviors/updates func
 void func_802DCA14_2BEE44(u8 arg0) {
 	s8 rootJoint, joint3, joint1, joint5, joint6, joint8, joint2, joint4;
 	AlienInstance *alien;
@@ -3264,6 +3358,7 @@ void func_802DCA14_2BEE44(u8 arg0) {
 	}
 }
 
+// one call only thru snowbeast's behaviors/updates unk48 func
 s32 func_802DCC50_2BF080(u8 arg0) {
 	s16 rootJoint;
 	s8 joint1;
@@ -3357,6 +3452,7 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 	return result;
 }
 
+// one call thru snowbeast's unk48 behaviors func
 void func_802DD1D0_2BF600(u8 arg0, s16 arg1) {
 	s32 temp;
 
@@ -3366,6 +3462,7 @@ void func_802DD1D0_2BF600(u8 arg0, s16 arg1) {
 	}
 }
 
+// called thru snowbeast's unk48 and unk4C behaviors/updates funcs
 void func_802DD240_2BF670(u8 arg0) {
 	f32 vecX;
 	f32 vecY;
@@ -3420,6 +3517,7 @@ s32 func_802DD408_2BF838(u8 arg0, u16 arg1)
 	return 0;
 }
 
+// helper called thru Snowbeast's behavior/updates func
 void func_802DD514_2BF944(u8 arg0) {
 	u8 newAlienIdx;
 	s32 typeIndex;
@@ -3470,6 +3568,8 @@ void func_802DD668_2BFA98(u8 arg0) {
 	leafJoint = D_8014DD50[childJoint].unkD;
 	playerDistance = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)&alienInstances[arg0]);
 	groundHeight = GetTerrainHeightFixed(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8;
+
+	// first encounter: if health reaches 25% or player travels far down the snowy area, triggers disappearance/transition to 2nd encounter
 	if (alienInstances[arg0].unk24 == 0) {
 		flags = alienInstances[arg0].flags;
 		if (!(flags & 0xC000)) {
@@ -3481,10 +3581,12 @@ void func_802DD668_2BFA98(u8 arg0) {
 			}
 		}
 	}
+
+	// some of this logic may be unused, why would vehicletype matter to the snowbeast?
 	activationRange = 0x190;
 	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_APC) {}
 	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_DOZER) {}
-	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_UNUSED) {}
+	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_UNUSED) {} // glithcy APC
 	alienType = &alienTypes[typeIndex];
 	if (D_80052B34->typeIndex != VEHICLE_ADAM && alienInstances[arg0].speed > 0) {
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKG) {
@@ -3512,6 +3614,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 			} else {
 				alienTypes[typeIndex].defaultSpeed = 0x480;
 			}
+			// if player advances far enough down the final icy canyon, snowbeast will automatically die/disappear
 			if (D_80052B34->positionX >= (s16)-0x2BC && D_80052B34->positionX < 0x12D &&
 				D_80052B34->positionZ >= 0x480F && D_80052B34->positionZ < 0x4BF8) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
@@ -3924,6 +4027,7 @@ void func_802DDFF0_2C0420(u8 arg0)
 	}
 }
 
+// behavior/updates helper called thru Beelzebub's main body behavior func
 void func_802DE584_2C09B4(u8 arg0) {
 	static u8 mode = 0;
 	AlienInstance *alien;
@@ -4039,6 +4143,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 	}
 }
 
+// "Doodlebug" enemytypes 0xA and 0x26 behavior/updates specs.unk48
 void func_802DEB5C_2C0F8C(u8 arg0) {
 	u8 typeIndex;
 	s16 pad4C;
@@ -4115,6 +4220,7 @@ void func_802DEB5C_2C0F8C(u8 arg0) {
 	}
 }
 
+// behavior/update helper called thru Beelzebub's main body - minion doodlebug spawner
 void func_802DEDE4_2C1214(u8 arg0) {
 	s32 pad5C;
 	u8 spawnIndex;
@@ -4122,7 +4228,7 @@ void func_802DEDE4_2C1214(u8 arg0) {
 	s32 worldY;
 	s32 worldZ;
 
-	spawnIndex = func_8007956C_8851C(0x26);
+	spawnIndex = func_8007956C_8851C(0x26); // spawn type 0x26 doodlebugs
 	if (spawnIndex != 0xFF) {
 		AlienInstance *parent;
 		AlienInstance *child;
@@ -4143,7 +4249,7 @@ void func_802DEDE4_2C1214(u8 arg0) {
 		child->speed = alienTypes[10].defaultSpeed * 3;
 		child->flags |= ALIEN_FLAG_X;
 		child->parentIndex = arg0;
-		parent->unk3C++;
+		parent->unk3C++; // update boss's current minioncount
 		child->waitCounter = 0x32;
 
 		child->targetX = (s16)((f32)coss(orientation) / 32768.0 * 1000.0 + parent->positionX);
@@ -4152,6 +4258,7 @@ void func_802DEDE4_2C1214(u8 arg0) {
 	}
 }
 
+// animation helper/updater called thru Beelzebub/boss main body behavior func
 void func_802DEFB4_2C13E4(u8 arg0) {
 	s16 rootJoint;
 	s16 leftJoint;
@@ -4224,6 +4331,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 	}
 }
 
+// Beelzebub/boss 0x1B main body behavior/updates specs.unk48 and unk4C both
 void func_802DF4C8_2C18F8(u8 arg0) {
 	s32 pad2C;
 	s16 sp2A;
@@ -4335,6 +4443,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 	}
 }
 
+// Beelzebub/boss tail 0x1C behavior/updates specs.unk48 and unk4C both
 void func_802DF98C_2C1DBC(u8 arg0) {
 	s16 pad0;
 	s16 childJoint;
@@ -4449,10 +4558,12 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 	}
 }
 
+// unreferenced? - identical args are used in func_802DF98C_2C1DBC for beelzebub's tail attachment
 void func_802E0298_2C26C8(u8 arg0) {
 	func_800A93A4_B8354(arg0, -11, 182, -299);
 }
 
+// behavior/updates for Beelzebub/boss's left and right arms, called thru wrappers below this func
 void func_802E02CC_2C26FC(u8 arg0) {
 	s32 tempValue;
 	s16 sp7A;
@@ -4525,24 +4636,29 @@ void func_802E02CC_2C26FC(u8 arg0) {
 	}
 }
 
+// Beelzebub/boss left arm 0x1D behavior/updates specs.unk48 and unk4C both
 void func_802E07B4_2C2BE4(u8 arg0) {
 	func_800A93A4_B8354(arg0, -289, -26, 324);
 	func_802E02CC_2C26FC(arg0);
 }
 
+// unreferenced? identical args are used in the func above this for beelzebub's left arm attachment
 void func_802E07EC_2C2C1C(u8 arg0) {
 	func_800A93A4_B8354(arg0, -289, -26, 324);
 }
 
+// Beelzebub/boss right arm 0x1E behavior/updates specs.unk48 and unk4C both
 void func_802E0820_2C2C50(u8 arg0) {
 	func_800A93A4_B8354(arg0, 282, -29, 334);
 	func_802E02CC_2C26FC(arg0);
 }
 
+// unreferenced? args used dont seem to appear anywhere else, but would have seemed meant for enemy attachment
 void func_802E0858_2C2C88(u8 arg0) {
 	func_800A93A4_B8354(arg0, 0x11A, -0x1D, 0x14E);
 }
 
+// Beelzebub/boss main body type 0x1B on-death function
 void func_802E088C_2C2CBC(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].flags |= (ALIEN_FLAG_FALL | ALIEN_FLAG_DEAD);
@@ -4557,6 +4673,7 @@ void func_802E088C_2C2CBC(u8 arg0) {
 	}
 }
 
+// Beelzebub/boss tail 0x1C on-death function
 void func_802E0958_2C2D88(u8 arg0) {
 	u8 typeIndex;
 
@@ -4590,6 +4707,7 @@ void func_802E0958_2C2D88(u8 arg0) {
 	}
 }
 
+// on-death handler shared by Beelzebub/boss left and right arms - called thru wrappers below this func
 void func_802E0B08_2C2F38(u8 arg0) {
 	AlienInstance *grandparent;
 	u8 index;
@@ -4611,14 +4729,17 @@ void func_802E0B08_2C2F38(u8 arg0) {
 	}
 }
 
+// Beelzebub/boss left arm 0x1C on-death function (wrapper)
 void func_802E0CF8_2C3128(u8 arg0) {
 	func_802E0B08_2C2F38(arg0);
 }
 
+// Beelzebub/boss right arm 0x1D on-death function (wrapper)
 void func_802E0D20_2C3150(u8 arg0) {
 	func_802E0B08_2C2F38(arg0);
 }
 
+// "Doodlebug" enemytypes 0xA and 0x26 on-death func
 void func_802E0D48_2C3178(u8 arg0) {
 	AlienInstance *alien;
 	AlienInstance *parent;
@@ -4626,7 +4747,7 @@ void func_802E0D48_2C3178(u8 arg0) {
 	alien = &alienInstances[arg0];
 	if (!(alien->flags & ALIEN_FLAG_DEAD)) {
 		parent = &alienInstances[alien->parentIndex];
-		if (parent->typeIndex == ALIEN_SIBERIA_BEELZEBUB) {
+		if (parent->typeIndex == ALIEN_SIBERIA_BEELZEBUB) { // if doodlebug's parent is beelzebub/boss, decrease boss's "minioncount"
 			parent->unk3C--;
 		}
 		if (alien->flags & ALIEN_FLAG_FALL) {

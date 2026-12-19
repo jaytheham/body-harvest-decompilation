@@ -1336,4 +1336,5 @@ void func_8007679C_8574C(s16 arg0) {
 	func_800078CC_84CC(arg0, &D_8004D150);
 }
 
+// placeholder/stub for unused slots in the mission/event tables in the level overlays
 void func_80076820_857D0() {}

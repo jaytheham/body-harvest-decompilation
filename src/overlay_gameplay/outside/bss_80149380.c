@@ -142,11 +142,11 @@ u8 D_8014D2F8[0x8];
 s32 D_8014D300;
 s32 D_8014D304;
 u8 D_8014D308[0x100];
-u8 D_8014D408[0xFF];
-u8 D_8014D507;
-u8 D_8014D508;
-u8 D_8014D509;
-u8 D_8014D50A;
+u8 D_8014D408[0xFF]; // categorized index of AlienInstances entries built by func_8007AF8C_89F3C, see notes there
+u8 D_8014D507; // categorized count of AlienInstances entries built by func_8007AF8C_89F3C, see notes there
+u8 D_8014D508; // same as above
+u8 D_8014D509; // same as above
+u8 D_8014D50A; // same as above
 u8 D_8014D50B;
 u8 D_8014D50C[0x4];
 u8 D_8014D510[0x40];
@@ -156,7 +156,7 @@ u8 D_8014DD60[0x770];
 Unk8014DD50 D_8014E4D0[1];
 u8 D_8014E4E0[0x770];
 s8 D_8014EC50[0x78];
-s32 D_8014ECC8;
+s32 D_8014ECC8; // number of active in AlienInstances
 u32 D_8014ECCC;
 s32 D_8014ECD0;
 s32 D_8014ECD4;

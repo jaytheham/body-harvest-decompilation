@@ -504,6 +504,8 @@ void DisplayBeacons(void) {
 	u32 beaconRingDl;
 	u32 beaconCoreDl;
 
+	// there are no permanent beacons on comet to render (the destructible ones are just Building type 0 in that level)
+	// during bosses, beacons are not visible outside the boss arena, but can still be interacted with- which can freeze the game and lead to an odd beacon duplication glitch
 	if ((currentLevel == LEVEL_COMET) || (D_80052ACA == GAME_PHASE_BOSS)) {
 		return;
 	}
@@ -696,6 +698,7 @@ void func_800A7C6C_B6C1C(void) {
 
 	spA4 = D_8013D8B0_14C860;
 
+	// there are no permanent beacons on comet to update (the destructible ones are just Building type 0 in that level)
 	if (currentLevel == LEVEL_COMET) {
 		return;
 	}

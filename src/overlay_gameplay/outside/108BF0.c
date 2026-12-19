@@ -8528,7 +8528,7 @@ void UpdateVehicles(void) {
 		D_80159300 -= 1;
 	}
 
-	// Nitro Fuel speed/visual handler for Miller Jeep - calls func_802D51B8_2548F8
+	// Nitro Fuel speed/visual handler for Miller Jeep - calls func_802D51B8_2548F8 in america overlay
 	if (currentLevel == LEVEL_AMERICA) {
 		RunLevelMissionFunction(5, 0);
 	}

@@ -9062,11 +9062,13 @@ void func_80077B94_15FC54(void) {
 	}
 }
 
+// processes room-specific effects
 void func_800784B8_160578(void) {
 	s32 interiorId;
 	u16 maxHp;
 	s32 temp;
 
+	// steam sound effects for the 3 rooms in the battleship once fuel lines have been turned on?
 	if ((currentLevel == LEVEL_JAVA) && (func_8000726C_7E6C(0x11) != 0)) {
 		interiorId = buildingInteriorToLoadId;
 		if ((interiorId == 0x7E) || (interiorId == 0x81) || (interiorId == 0x89)) {
@@ -9078,15 +9080,22 @@ void func_800784B8_160578(void) {
 
 	if (currentLevel == LEVEL_AMERICA) {
 		switch (buildingInteriorToLoadId) {
-		case 0x41:
+		
+		// 0x41 = the middle basement hall of the house with old man, govt agent, and weapon crystal
+		// coming up from the basement changes the NPC from old man to govt agent
+		// weird, but buildingstance's 0xB value ("rotationIndex") determines building rotation AND which NPC is loaded inside
+		case 0x41: 
 			buildingInstances[0x35].rotationIndex = 6;
 			break;
 		default:
 			break;
 		}
+
 	} else if (currentLevel == LEVEL_SIBERIA) {
 		interiorId = buildingInteriorToLoadId;
 		switch (interiorId ^ 0) {
+
+		// nuke plant pre-reactor room - check for healing in the radiation shower	
 		case 0x1F:
 			if (func_8000726C_7E6C(0x38) != 0) {
 				D_80052B34->hitPoints += 2;
@@ -9098,6 +9107,7 @@ void func_800784B8_160578(void) {
 			interiorId = buildingInteriorToLoadId;
 			break;
 
+		// nuke plant reactor room - radiation damage to adam if mission not complete
 		case 0x20:
 			if ((func_8000726C_7E6C(2) == 0) && ((D_800E65AC % 10) == 0)) {
 				if (D_80052B34->hitPoints > 0) {
@@ -9113,6 +9123,8 @@ void func_800784B8_160578(void) {
 			interiorId = buildingInteriorToLoadId;
 			break;
 
+		// these are 5 unused rooms- identical small rooms with a switch on the wall
+		// guess: unused part of nuke plant mission that was later changed to the bulldozer mission instead?
 		case 0x24:
 		case 0x25:
 		case 0x2F:
@@ -9123,6 +9135,7 @@ void func_800784B8_160578(void) {
 			}
 			break;
 
+		// ruined alpha-1 interior, guess updates level flag/objective?
 		case 0x6E:
 			if (func_8000726C_7E6C(0x37) == 0) {
 				func_800072CC_7ECC(0x37);
@@ -9138,6 +9151,8 @@ void func_800784B8_160578(void) {
 
 	if (currentLevel == LEVEL_COMET) {
 		interiorId = buildingInteriorToLoadId;
+
+		// Central Command Tower
 		if (interiorId == 1) {
 			if ((D_800E65AC % 100) == 0) {
 				func_80014A3C_1563C((s32)D_80052B34, 0xA0, 0, 0, 0.1f);
@@ -9145,6 +9160,7 @@ void func_800784B8_160578(void) {
 			}
 		}
 
+		// Detention Center
 		if ((interiorId == 2) && (func_8000726C_7E6C(0x1E) == 0)) {
 			func_80014A3C_1563C((s32)D_80052B34, 0x184, 0, 0, 0.2f);
 		}

@@ -782,7 +782,7 @@ void func_802D5FBC_1EECCC(void) {
 	func_800EFEB4_FEE64(0, 0xF, 0);
 }
 
-// unused? appears to spawn Doodlebugs to attack the aircraft carrier in Blackness Naval Base (buildinginstance 34)
+// unused? appears to spawn 8 Doodlebugs to attack the aircraft carrier in Blackness Naval Base (buildinginstance 34)
 void func_802D5FE4_1EECF4(void)
 {
 	s32 i;
@@ -1467,7 +1467,7 @@ void func_802D7FCC_1F0CDC(u8 arg0) {
 	}
 }
 
-/* Alien state machine: compute movement deltas, check height threshold, update flags based on unk20 bit 30 */
+// SwampFlea behavior helper
 s32 func_802D8578_1F1288(u8 arg0, s32 arg1, s32 arg2) {
 	s32 sp24;
 	AlienInstance *alien;
@@ -1532,7 +1532,7 @@ void func_802D872C_1F143C(u8 arg0) {
 	}
 }
 
-// AI - Alien updater: applies the unk48 override, runs func_802D8578_1F1288, then func_80081F18_90EC8 or func_802D872C_1F143C by unk20 bit 30.
+// Flea (enemytype 0xD) behavior/updates specs.unk48
 void func_802D8830_1F1540(u8 arg0) {
 	s16 sp3C[2];
 	AlienInstance *alien;
@@ -1540,7 +1540,6 @@ void func_802D8830_1F1540(u8 arg0) {
 
 	alien = &alienInstances[arg0];
 
-	/* If pending unk2 override: apply and clear */
 	if (alien->unk48 != 0) {
 		alien->positionY = alien->unk48;
 		alien->unk48 = 0;
@@ -2369,6 +2368,7 @@ void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 	}
 }
 
+// SwampFlea (enemytypes 0xC and 0x23) behavior/updates specs.unk48
 void func_802DB14C_1F3E5C(u8 arg0) {
 	s16 firstJoint;
 	s16 secondJoint;

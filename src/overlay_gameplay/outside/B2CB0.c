@@ -154,7 +154,7 @@ void func_800A4150_B3100(u8 arg0) {
 	}
 }
 
-// Processor behavior with minion spawning - enemyspecs.unk4C
+// Processor behavior with minion spawning - enemyspecs.unk4C - used all levels 1-4
 void func_800A41B0_B3160(u8 arg0) {
 	s16 node2;
 	s16 node3;
@@ -182,7 +182,7 @@ void func_800A41B0_B3160(u8 arg0) {
 	if (rootNode != -1) {
 
 		chain = D_8014DD50[rootNode].unkC;
-		if (currentLevel < LEVEL_SIBERIA) {
+		if (currentLevel < LEVEL_SIBERIA) { // build for Greece, Java, America
 
 			node1 = D_8014DD50[chain].unkD;
 			node2 = D_8014DD50[node1].unkD;
@@ -194,7 +194,7 @@ void func_800A41B0_B3160(u8 arg0) {
 			} else {
 				armB = D_8014DD50[armA].unkD;
 			}
-		} else {
+		} else { // Siberia proc has two arms that fire rockets
 			armA = D_8014DD50[chain].unkD;
 			armB = D_8014DD50[armA].unkD;
 		}
@@ -392,7 +392,7 @@ void func_800A41B0_B3160(u8 arg0) {
 	}
 }
 
-// Processor behavior - enemyspecs.unk48
+// Processor behavior - enemyspecs.unk48 - used levels 1-4
 void func_800A4C28_B3BD8(u8 arg0) {
 	u8 typeIndex;
 	s8 rootNode;
