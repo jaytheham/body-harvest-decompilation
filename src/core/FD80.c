@@ -761,8 +761,10 @@ void ApplyDisplaySettings(void) {
 	// Hi-res mode (480x270) is always 16:9, so it forces widescreen on; the saved widescreen choice applies again
 	// when hi-res is off. Set before ApplyHiresSetting, which can rebuild the gameplay resolution.
 	widescreenEnabled = ((displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0) || IsHiresSettingActive();
-	terrainDistanceMultiplier =
-		((displaySettings & DISPLAY_SETTING_TERRAIN_2X) && osMemSize >= 0x800000) ? TERRAIN_DISTANCE_MAX : 1;
+	terrainDistanceMultiplier = 1;
+	if ((displaySettings & DISPLAY_SETTING_TERRAIN_2X) && IsHiresAvailable()) {
+		terrainDistanceMultiplier = (displaySettings & DISPLAY_SETTING_TERRAIN_3X) ? 3 : 2;
+	}
 	ApplyHiresSetting();
 }
 

@@ -27,7 +27,7 @@ Boot (`guess_restoreSavedData`): read, check the global block; on failure **wipe
 | EEPROM | Size | Contents | Checksum coverage |
 |---|---|---|---|
 | 0x000 | 1 | Version `0x1C` | — |
-| 0x001 | 1 | **Unused**, always 0 | none |
+| 0x001 | 1 | 3× terrain distance marker `0xA3` in modded builds, 0 otherwise | none |
 | 0x002 | 2 | Global checksum = sum of 0x004-0x1BC (0x1B9 bytes) | — |
 | 0x004 | 1 | High-score block version `0x1C` | global |
 | 0x005 | 1 | Display options (modded builds; vanilla never writes it, so 0 on vanilla saves). See "Display options" | global |
@@ -103,23 +103,23 @@ Bits 42, 50 and 53 are the only ones unreferenced in every level by scripts, the
 * Indices 31 and 63 OR `0xFFFFFFFF80000000`. Every level has a Daisy rule at index 31 (Greece, Java, America, Siberia) or 63 (Comet), so the high word is only ever all-zeros or all-ones.
 * Low-word usage: Greece uses all 32 bits; Java bits 0-1 and 14-31; America 0-4, 9-19 and 23-27 plus 31; Siberia 0-6 and 18-31; Comet 21 and 24-31.
 
-### Display options (global 0x005)
+### Display options (global 0x001 and 0x005)
 
-Modded builds keep the pause-menu display and controller settings here, shared by every save slot: `displaySettings` in `1050.c`, bits `DISPLAY_SETTING_*` in `1050.h`. Zero (every vanilla or wiped save) gives vanilla display and input behaviour.
+Modded builds keep the pause-menu display and controller settings in these bytes, shared by every save slot. Zero in both bytes selects the default display and input behavior.
 
 | Bit | Meaning |
 |---|---|
 | 0 | Anti-aliasing off (VI AA mode 2) |
 | 1 | VI dither filter off |
 | 2 | Widescreen (16:9) on |
-| 3 | 640x480 on (applied only with an Expansion Pak, US build) |
-| 4 | 2× terrain distance (applied only with an Expansion Pak) |
+| 3 | 480×270 hi-res on (applied only with an Expansion Pak) |
+| 4 | Extended terrain distance (applied only with an Expansion Pak). Defaults to 2× when set. Byte 0x001 promotes it to 3× when it contains `0xA3`. |
 | 5-7 | Analog stick curve: 0 is the default straight line, 1-3 bow above linear, 4-6 bow below linear; 7 is reserved |
 
 * Load: `LoadDisplaySettings` in `GameThreadMain`, after the boot restore and `InitTextAndViFeatures`, applies them with `ApplyDisplaySettings` (`FD80.c`).
-* Save: a setting change sets `displaySettingsSavePending`; the controller thread then patches the global checksum by the byte's difference and writes only EEPROM block 0 (bytes 0x000-0x007, which hold both the byte and the checksum). Full-image saves keep it because the buffer copy is up to date.
+* Save: a setting change sets `displaySettingsSavePending`. The controller thread writes both settings bytes in EEPROM block 0 and patches the global checksum by the change to byte 0x005. Full-image saves retain both settings bytes.
 * `guess_deleteSavedData` re-stamps the current value after zeroing, so the options survive an "erase all" (request 4).
-* The vanilla game loads such a save fine: the byte is inside the global checksum, which stays valid.
+* The global checksum stays compatible with the vanilla game. Older modded builds read 3× saves as 2× through bit 4.
 
 ## Free space
 
@@ -137,8 +137,6 @@ Old saves stay valid, and the vanilla game loads and re-saves these bits without
 | Slot header byte +1 (EEPROM 0x050/0x0CA/0x144) | 8 ×3 | per slot | Global checksum only. Vanilla never writes it and a full wipe zeroes it |
 | `warpPointNumber` high nibble (data 0x31) | 4 | per slot | Load masks it off, so read the raw buffer; vanilla re-saves zero it |
 | Stats byte 7 of each entry (data 0x07, 0x0F, … 0x2F) | 8 ×6 | per slot | Load discards it (u16); vanilla re-saves zero it |
-| Global 0x001 | 8 | global | No checksum |
-| Global 0x005 bits 4-7 | 4 | Global | Global checksum only. Bit 4 is terrain distance; bits 5-7 are the analog stick curve |
 | EEPROM 0x1C0-0x1FF | **512** | global | Never touched by vanilla, so it is the place for anything big. Give it its own version byte and checksum. Extend the buffer to 0x200 and the transfer length to 0x200; requests 3, 4 and 5 must reset, wipe and copy your per-slot parts |
 | EEPROM 0x1BD-0x1BF | 24 | global | Already persisted through `D_8004337D/E`, with no checksum; old saves hold garbage. Fold them into the extended block instead of relying on BSS placement |
 

@@ -358,6 +358,10 @@ No isolated CPU or graphics timing was found for this commit.
 Render widescreen hi-res at 480×270 and use the standard framebuffer swap path. (`bf6909b4c`)\
 No isolated CPU or graphics timing was found for this commit.
 
+### Applied - 3× terrain distance with a coarse outer band
+
+The pause menu's 3× option expands the terrain window to 57×57 tiles and reduces eligible 4×4 blocks in the outer quarter of the window radius from 32 to 16 triangles. Blocks that straddle the boundary, contain roads, are clipped by the window, or need per-tile visibility checks retain full detail. Each coarse quad stretches its representative tile's texture over the quad. A mesh check verified consistent winding and all 16 unit-length edges along the block perimeter. The larger terrain allocation fits its Expansion Pak region at compile time. Frame timing and visual quality have yet to be measured.
+
 ### Applied - Immediate outdoor graphics dispatch
 Wake the scheduler as soon as a complete outdoor graphics submission is queued. (`d23d8bf58`)\
 Presentation rose from 17.90 to 19.50–19.55 FPS in the PAL two-field test. No isolated CPU or GPU time was reported in the commit.

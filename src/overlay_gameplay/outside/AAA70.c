@@ -998,6 +998,7 @@ static const char *GetFpsCapLabel(void) {
 static const char *terrainDistanceLabels[TERRAIN_DISTANCE_MAX] = {
 	"Render Distance 1x",
 	"Render Distance 2x",
+	"Render Dist 3x + Coarse",
 };
 
 static void DrawStickInputCurveGraph(void) {
@@ -1389,7 +1390,7 @@ void UpdateAndDrawPauseMenu(void) {
 			stickCurveEditor = 1;
 			SetPauseMenuLabel((u8 *)"Analog Input Curve");
 		} else if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
-			ToggleDisplaySetting(DISPLAY_SETTING_TERRAIN_2X);
+			CycleTerrainDistance();
 			SetPauseMenuLabel((u8 *) terrainDistanceLabels[terrainDistanceMultiplier - 1]);
 		} else if (selectedIndex.word == PAUSE_SLOT_FPS) {
 			if (!showFpsEnabled) {

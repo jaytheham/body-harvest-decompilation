@@ -44,6 +44,7 @@ void getSaveFileName(s32, u8*);
 void guess_deleteSavedData(void);
 void ApplyDisplaySettings(void);
 void ToggleDisplaySetting(s32 bit);
+void CycleTerrainDistance(void);
 void LoadDisplaySettings(void);
 void guess_loadSavedGame(s32 arg0);
 void guess_prepareToSaveGame(s32 arg0);
@@ -139,10 +140,11 @@ extern u8 D_800431C8;
 #define DISPLAY_SETTING_HIRES 0x08 /* Hi-res mode, 480x270; only applied with an Expansion Pak */
 #define DISPLAY_SETTING_TERRAIN_2X 0x10 /* Only applied with an Expansion Pak */
 #define DISPLAY_SETTING_STICK_CURVE_MASK 0xE0
+#define DISPLAY_SETTING_TERRAIN_3X 0x100 /* Modifier for the extended terrain setting */
 #define DISPLAY_SETTINGS_MASK (DISPLAY_SETTING_ANTIALIAS_OFF | DISPLAY_SETTING_DITHER_OFF | \
                                DISPLAY_SETTING_WIDESCREEN | DISPLAY_SETTING_HIRES | DISPLAY_SETTING_TERRAIN_2X | \
                                DISPLAY_SETTING_STICK_CURVE_MASK)
-extern u8 displaySettings;
+extern u16 displaySettings;
 void SetStickInputCurve(s32 adjustment);
 s32 GetStickInputCurve(void);
 s16 ApplyStickInputCurve(s16 value);

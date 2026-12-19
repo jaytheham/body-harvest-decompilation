@@ -35,6 +35,7 @@
 #define TERRAIN_TEXTURES_PER_PALETTE 8
 #define TERRAIN_TILE_TOP_LEFT_FIRST 0x8000
 #define TERRAIN_TILE_STATE_MASK 0x6040
+#define TERRAIN_TILE_COARSE 0x0004
 
 typedef struct {
 	s16 next;
@@ -2094,22 +2095,23 @@ static s32 extendedTileVisible(const TerrainTileCone *cone, u8 *slot, s16 x, s16
 /* Keep the visibility and road-capacity checks in their original traversal order. */
 static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32 firstVertex,
                                      s32 width, s32 height, u16 firstTile, u8 palette, u8 *visibility,
-                                     const TerrainTileCone *cone) {
+                                     const TerrainTileCone *cone, s32 coarse) {
 	s32 x, y, vertex, mapIndex, tilePalette, bucket, index;
 	s32 visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
 	u16 leadingCorner = width == 4 && height == 3 ? TERRAIN_TILE_TOP_LEFT_FIRST : 0;
 	u16 tile, flags;
+	s32 tileStep = coarse ? 2 : 1;
 	Vtx *v;
 	TerrainTextureBatch *batch;
 	TerrainDrawTile *entry;
 
-	for (y = 0; y < height; y++) {
-		for (x = 0; x < width; x++) {
+	for (y = 0; y < height; y += tileStep) {
+		for (x = 0; x < width; x += tileStep) {
 			vertex = firstVertex + y * sTerrainPatchSize + x;
 			v = &vertices[vertex];
 			mapIndex = firstTile + y * 256 + x;
 			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (visibilityMode == 1 && !(cone->valid ?
+			if (!coarse && visibilityMode == 1 && !(cone->valid ?
 				extendedTileVisible(cone, &visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2]) :
 				visibleTerrainRect(&visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2], 256))) {
 				continue;
@@ -2117,6 +2119,9 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 
 			tilePalette = palette;
 			flags = (tile & TERRAIN_TILE_STATE_MASK) | leadingCorner;
+			if (coarse) {
+				flags |= TERRAIN_TILE_COARSE | (y + x / 2);
+			}
 			if ((tile & 0x8000) && queue->roadCount < queue->roadLimit) {
 				tilePalette = (tile >> 10) & 1;
 				flags |= TERRAIN_TILE_TOP_LEFT_FIRST;
@@ -2142,6 +2147,42 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 }
 
 #define TERRAIN_VERTEX_BATCH_LIMIT (G_MAX_VERTS / 2 - 1)
+
+static void DrawCoarseTerrainQuad(Vtx *vertices, s32 quadrant) {
+	/* Fan from the inner corner. Keep both edge midpoints on the block boundary
+	 * so the block can meet either full-detail or coarse neighbors. */
+	static const u8 fan[4][6] = {
+		{ 8, 2, 1, 0, 3, 6 },
+		{ 6, 8, 5, 2, 1, 0 },
+		{ 2, 0, 3, 6, 7, 8 },
+		{ 0, 6, 7, 8, 5, 2 },
+	};
+	const u8 *indices = fan[quadrant];
+	s32 s[3], t[3];
+	s32 i, index;
+
+	gSPVertex(displayListCursor++, vertices, 3, 0);
+	gSPVertex(displayListCursor++, &vertices[sTerrainPatchSize], 3, 3);
+	gSPVertex(displayListCursor++, &vertices[2 * sTerrainPatchSize], 3, 6);
+	/* The fine grid alternates UVs, so the original endpoints two tiles
+	 * apart have equal coordinates. Stretch the first tile's UVs instead. */
+	s[0] = vertices[0].v.tc[0];
+	s[2] = vertices[1].v.tc[0];
+	t[0] = vertices[0].v.tc[1];
+	t[2] = vertices[sTerrainPatchSize].v.tc[1];
+	s[1] = (s[0] + s[2]) / 2;
+	t[1] = (t[0] + t[2]) / 2;
+	for (i = 0; i < 6; i++) {
+		index = indices[i];
+		/* ModifyVertex takes coordinates after the 0x8000 texture scale. */
+		gSPModifyVertex(displayListCursor++, index, G_MWO_POINT_ST,
+		                ((u32)(u16)(s[index % 3] >> 1) << 16) | (u16)(t[index / 3] >> 1));
+	}
+	gSP2Triangles(displayListCursor++, indices[0], indices[1], indices[2], 0,
+	              indices[0], indices[2], indices[3], 0);
+	gSP2Triangles(displayListCursor++, indices[0], indices[3], indices[4], 0,
+	              indices[0], indices[4], indices[5], 0);
+}
 
 static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
@@ -2171,13 +2212,17 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 				next = tiles[index].next;
 				count = 1;
 				/* A strip loads two rows, with one extra vertex at each row's end. */
-				while (count < TERRAIN_VERTEX_BATCH_LIMIT && next && tiles[next].vertex == vertex + count) {
+				while (!(tiles[index].flags & TERRAIN_TILE_COARSE) &&
+				       count < TERRAIN_VERTEX_BATCH_LIMIT && next &&
+				       !(tiles[next].flags & TERRAIN_TILE_COARSE) && tiles[next].vertex == vertex + count) {
 					count++;
 					next = tiles[next].next;
 				}
 				stride = count + 1;
-				gSPVertex(displayListCursor++, &vertices[vertex], stride, 0);
-				gSPVertex(displayListCursor++, &vertices[vertex + sTerrainPatchSize], stride, stride);
+				if (!(tiles[index].flags & TERRAIN_TILE_COARSE)) {
+					gSPVertex(displayListCursor++, &vertices[vertex], stride, 0);
+					gSPVertex(displayListCursor++, &vertices[vertex + sTerrainPatchSize], stride, stride);
+				}
 
 				for (i = 0; i < count; i++) {
 					tile = &tiles[index];
@@ -2188,6 +2233,11 @@ static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 						           G_TX_RENDERTILE, 0, (state >> 13) & 1, 5, G_TX_NOLOD,
 						           (state >> 14) & 1, 5, G_TX_NOLOD);
 						tileState = state;
+					}
+					if (tile->flags & TERRAIN_TILE_COARSE) {
+						DrawCoarseTerrainQuad(&vertices[vertex], tile->flags & 3);
+						index = tile->next;
+						continue;
 					}
 					/* The four triangles of two adjacent tiles fit in one command.
 					 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
@@ -2649,8 +2699,7 @@ s32 func_800B93AC_C835C(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 ar
 	return IsInCameraConeWithin(arg0, arg1, arg2, arg3, arg4, arg5, 4000);
 }
 
-/* How far past each side of the retail 17 tile window buildings and aliens are kept, in world units.
- * The 2x terrain ring starts 10 tiles before the retail origin. */
+/* Distance beyond each side of the retail window for buildings and aliens, in world units. */
 s32 GetObjectExtraDistance(void) {
 	return (terrainDistanceMultiplier - 1) * 0xA00;
 }
@@ -2960,6 +3009,30 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 	D_8014F854 = savedVisibility;
 }
 
+static s32 IsCoarseTerrainBlock(s32 blockX, s32 blockZ) {
+	s32 x = blockX * 4;
+	s32 z = blockZ * 4;
+	s32 row, col;
+	s32 centerX = sTerrainBaseX * 8 + RETAIL_TERRAIN_WIDTH * 4;
+	s32 centerZ = sTerrainBaseZ * 8 + RETAIL_TERRAIN_WIDTH * 4;
+	s32 innerRadius = TERRAIN_MAX_WIDTH * 3;
+
+	/* In eighths of a tile, three quarters of the radius is width * 3.
+	 * Keep blocks touching the inner square at full detail. */
+	if (x * 8 < centerX + innerRadius && (x + 4) * 8 > centerX - innerRadius &&
+	    z * 8 < centerZ + innerRadius && (z + 4) * 8 > centerZ - innerRadius) {
+		return 0;
+	}
+	for (row = 0; row < 4; row++) {
+		for (col = 0; col < 4; col++) {
+			if (D_8014F8A0[z + row][x + col] & 0x8000) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
 // US 800B9DB8_C8D68
 void DrawTileBuffer(u8 arg0) {
 	Gfx *mainList = NULL;
@@ -2979,6 +3052,7 @@ void DrawTileBuffer(u8 arg0) {
 	s32 right;
 	s32 top;
 	s32 bottom;
+	s32 coarse;
 	u8 *textureBlock;
 	u8 palette;
 	u8 *visibility;
@@ -3069,9 +3143,11 @@ void DrawTileBuffer(u8 arg0) {
 			} else if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
 				continue;
 			}
+			coarse = terrainDistanceMultiplier == 3 && left == 0 && top == 0 && right == 4 && bottom == 4 &&
+				(D_8014F854 == 2 || cullDisabled) && IsCoarseTerrainBlock(blockX, blockZ);
 			CollectTerrainTileRegion(&queue, patch,
 				(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX,
-				right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility, &cone);
+				right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility, &cone, coarse);
 			if (D_8014F854 == 2) {
 				/* What the skipped tile tests would have left. */
 				D_8014F854 = 1;

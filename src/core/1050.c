@@ -1144,15 +1144,31 @@ void func_80002D58_3958(void) {
 
 /*
  * Global pause-menu display and controller options, shared by all save slots.
- * Stored in global EEPROM byte 0x005, which vanilla never writes (see docs/save-format.md). 0 = vanilla defaults,
- * so existing saves load unchanged.
+ * The original settings fit in EEPROM byte 0x005. The 3x modifier uses byte
+ * 0x001, which is outside the global checksum (see docs/save-format.md).
  */
-u8 displaySettings = 0;
+#define SAVE_TERRAIN_DISTANCE_OFFSET 0x001
+#define SAVE_TERRAIN_DISTANCE_3X 0xA3
+
+u16 displaySettings = 0;
 s32 displaySettingsSavePending = 0;
 
 // Game thread: flip a DISPLAY_SETTING_* bit, apply it and queue the EEPROM write on the controller thread.
 void ToggleDisplaySetting(s32 bit) {
 	displaySettings ^= bit;
+	ApplyDisplaySettings();
+	displaySettingsSavePending = 1;
+}
+
+void CycleTerrainDistance(void) {
+	static const u16 settings[TERRAIN_DISTANCE_MAX] = {
+		0,
+		DISPLAY_SETTING_TERRAIN_2X,
+		DISPLAY_SETTING_TERRAIN_2X | DISPLAY_SETTING_TERRAIN_3X,
+	};
+
+	displaySettings = (displaySettings & ~(DISPLAY_SETTING_TERRAIN_2X | DISPLAY_SETTING_TERRAIN_3X)) |
+	                  settings[terrainDistanceMultiplier % TERRAIN_DISTANCE_MAX];
 	ApplyDisplaySettings();
 	displaySettingsSavePending = 1;
 }
@@ -1221,17 +1237,21 @@ s16 ApplyStickInputCurve(s16 value) {
 // Game thread, after guess_restoreSavedData has validated (or wiped) the buffer.
 void LoadDisplaySettings(void) {
 	displaySettings = saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] & DISPLAY_SETTINGS_MASK;
+	if ((displaySettings & DISPLAY_SETTING_TERRAIN_2X) &&
+	    saveFileBuffer[SAVE_TERRAIN_DISTANCE_OFFSET] == SAVE_TERRAIN_DISTANCE_3X) {
+		displaySettings |= DISPLAY_SETTING_TERRAIN_3X;
+	}
 	ApplyDisplaySettings();
 }
 
-// Controller thread: byte 0x005 and the global checksum (0x002) are both in EEPROM block 0, so patch the
-// checksum by the difference and write just that block.
+// Controller thread: both settings bytes and the checksum are in EEPROM block 0.
 static void SaveDisplaySettings(void) {
-	u8 settings = displaySettings; /* read once: the game thread may toggle again meanwhile */
+	u16 settings = displaySettings; /* Take one snapshot of both settings bytes. */
 	u16 checksum = saveFileBuffer[2] + (saveFileBuffer[3] << 8);
 
-	checksum += settings - saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET];
-	saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = settings;
+	checksum += (u8)settings - saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET];
+	saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = (u8)settings;
+	saveFileBuffer[SAVE_TERRAIN_DISTANCE_OFFSET] = (settings & DISPLAY_SETTING_TERRAIN_3X) ? SAVE_TERRAIN_DISTANCE_3X : 0;
 	saveFileBuffer[2] = checksum & 0xFF;
 	saveFileBuffer[3] = checksum >> 8;
 	if (D_80047608 != 0) {
@@ -1248,7 +1268,10 @@ void guess_deleteSavedData(void)
 		
 		var_v0 = &saveFileBuffer; new_var = 0; var_v1 = &D_8004337D;
 		do { var_v0++; *(var_v0 - 1) = new_var; } while (((u32) var_v0) < ((u32) var_v1));
-		saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = displaySettings; // display options survive a wipe
+		/* Display options survive a wipe. */
+		saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = (u8)displaySettings;
+		saveFileBuffer[SAVE_TERRAIN_DISTANCE_OFFSET] =
+			(displaySettings & DISPLAY_SETTING_TERRAIN_3X) ? SAVE_TERRAIN_DISTANCE_3X : 0;
 		WriteDefaultHighScoresToSaveBuffer();
 		func_800021CC_2DCC(new_var);
 		func_800021CC_2DCC(1);
