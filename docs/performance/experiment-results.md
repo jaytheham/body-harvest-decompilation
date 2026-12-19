@@ -569,3 +569,23 @@ Against `61d0312d2` in two 600-update PAL Greece stress runs, CPU preparation wa
 ### Rejected - Reuse alien activation distances
 Calculate the radius once per activation or removal check and skip removal distance checks between eligible updates. Linked addresses and boundary decisions were preserved, but sampled alien types or positions diverged in 15 of 61 ares snapshots late in the demo.
 Against `61d0312d2` in two 600-update PAL Greece stress runs, CPU preparation was 51.12 ms/frame versus 51.15–51.18, and presentation was 15.29–15.34 FPS versus 15.31–15.33.
+
+### Control - PAL Greece boss benchmark
+Cold-booted `c1d9d5339` twice with `SC64_PROFILE`, `BOOT_TO_BOSS=1`, `SC64_TRACE_CPU_SPLIT` and `SC64_TRACE_SIMULATION` over boss updates 100 through 700 at 320×240, widescreen and 2× terrain.
+Presentation was 12.94–12.98 FPS (77 ms per frame), CPU preparation 46.5 ms/frame, RDP pipeline busy 60.6 ms/frame, RSP graphics 44.6 ms and RSP audio 18.7 ms/frame. Diagnostic builds that skipped each pass cut RDP busy time by 23.1 ms (terrain), 11.7 ms (aliens and boss), 7.3 ms (depth-tested effects), 3.4 ms (other effects) and 2.3 ms (shadows). Lighting the ring every frame took 10 ms of CPU.
+
+### Applied - Expansion Pak RDP command FIFO
+Give F3DEX3 a 128 KiB output FIFO between the third and second outdoor framebuffers. (`7071c9b41`)\
+In the boss benchmark, presentation rose from 12.94 to 13.61 FPS and RSP graphics time fell from 44.6 to 29.2 ms/frame. 64 KiB and 256 KiB gave 13.61–13.62 FPS; 16 KiB at the same address matched the control. The standard PAL demo stayed at 16.6 FPS with RDP busy 25.97 → 24.91 ms and CPU 27.43 → 27.97 ms (combined with the next two changes).
+
+### Applied - Boss-phase third framebuffer and immediate dispatch
+Treat the boss phase like normal outdoor gameplay for the third framebuffer and scheduler wake-up. (`d818a40db`)\
+Boss benchmark presentation rose from 13.67 to 15.38–15.39 FPS (73.0 to 64.9 ms per frame) over two boots. Immediate dispatch alone measured 13.69 FPS.
+
+### Applied - Unchanged extended terrain ring colors
+Stamp each 2× ring slot and relight only changed tiles during lighting fades; share the slope cache with the scroll edges. (`aed95732f`)\
+Boss benchmark CPU preparation fell from 47.8 to 39.8 ms/frame; presentation moved from 13.61 to 13.67 FPS.
+
+### Rejected - Coarse outer terrain band at 2× distance
+Extend the 3× coarse outer band to 2× terrain distance.\
+Boss benchmark RDP busy time fell only from 54.69 to 54.53 ms/frame (13.67 to 13.69 FPS).
