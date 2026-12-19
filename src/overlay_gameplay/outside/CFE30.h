@@ -35,7 +35,8 @@ void DeleteShieldEntry(u8, u8);
 s32 IsShieldActive(u8, u8);
 void DisplayLasers(void);
 void func_800E1C10_F0BC0(void);
-void func_800E2830_F17E0(void);
+// US func_800E2830_F17E0
+void UpdatePrecipitation(void);
 void func_800E520C_F41BC(void);
 void func_800E5B78_F4B28(void);
 void func_800E64B4_F5464(void);
@@ -75,12 +76,12 @@ void func_800C4CB8_D3C68(void);
 void func_800CD7FC_DC7AC(u8 arg0);
 void func_800E3738_F26E8(u16 arg0, u8 arg1);
 void func_800DB350_EA300(void);
-void func_800DDB18_ECAC8(void);
-u8 func_800DDB60_ECB10(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4);
-void func_800DDE1C_ECDCC(u8 arg0, u8 arg1);
+void ClearGenericFlatEffects(void);
+u8 AllocateGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4);
+void SetGenericFlatEffectAlpha(u8 arg0, u8 arg1);
 /* Word argument view for an already normalized particle ID. */
 void func_800DDE1C_ECDCC_S32(s32 arg0, u8 arg1);
-void func_800DDEE0_ECE90(u8 arg0, u8 arg1);
+void SetGenericFlatEffectDelay(u8 arg0, u8 arg1);
 s32 CreateGroupEffect(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_800D9A8C_E8A3C(s16 arg0, s32 arg1, s16 arg2);
 void func_800D9C60_E8C10(s16 arg0);
@@ -105,7 +106,7 @@ void func_800DE9B8_ED968(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
 void func_800DEA08_ED9B8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10);
 void func_800DA510_E94C0(s16 arg0, s16 arg1);
 void func_800DABBC_E9B6C(void);
-void func_800DE150_ED100(void);
+void UpdateGenericFlatEffects(void);
 s16 func_800DA6F0_E96A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800DA7CC_E977C(s16 arg0, s16 arg1);
 s16 func_800C613C_D50EC(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4);
@@ -143,14 +144,14 @@ void func_800CFD84_DED34(void);
 void func_800E5538_F44E8(void);
 void func_800D9C98_E8C48(s16 arg0, s16 arg1);
 void func_800D9E38_E8DE8(s16 arg0, s16 arg1);
-void func_800DDD90_ECD40(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+void SetGenericFlatEffectColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 u8 func_800DEE5C_EDE0C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s8 arg4);
 void CreateLightningWithImpactBubbleEffect(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_800DA3A8_E9358(s16 arg0, s16 arg1);
-void func_800DDDE4_ECD94(u8 arg0, u8 arg1);
-void func_800DDE54_ECE04(u8 arg0, s8 arg1);
-void func_800DDE90_ECE40(u8 arg0, s8 arg1, s8 arg2);
-void func_800DDD30_ECCE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3);
+void SetGenericFlatEffectSize(u8 arg0, u8 arg1);
+void SetGenericFlatEffectFadeStep(u8 arg0, s8 arg1);
+void SetGenericFlatEffectSteps(u8 arg0, s8 arg1, s8 arg2);
+void SetGenericFlatEffectPosition(u8 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800DDF18_ECEC8(u8 arg0);
 void CreateAlienSpawningBeamEffect(s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800E05B4_EF564(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
@@ -176,7 +177,8 @@ void func_800D36EC_E269C(void);
 void func_800D80B4_E7064(void);
 void func_800D90A4_E8054(void);
 void func_800D9B54_E8B04(void);
-void func_800E2668_F1618(void);
+// US func_800E2668_F1618
+void InitPrecipitation(void);
 s16 func_800CDB40_DCAF0(s16 arg0, s16 arg1, s16 arg2);
 void func_800CDBF4_DCBA4(void);
 void func_800CDD7C_DCD2C(s16 arg0);
@@ -211,7 +213,8 @@ s16 StartFireEffect(s16, s16, s16, u16, u16, u8, u8, u8);
 void MoveFireEffect(s16, s16, s16, s16);
 void func_800E0E9C_EFE4C(s16, s16, u16);
 void CreateExplosion(s16, s16, s16, s32);
-void func_800E2720_F16D0(s32);
+// US func_800E2720_F16D0
+void SetPrecipitationIntensity(s32 intensity);
 u8 CreateSpinnerTrailEffect(s16, s16, s16, u8, u8, u8);
 void func_800D9B14_E8AC4(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800C8814_D77C4(void);
@@ -237,8 +240,10 @@ void DrawTripleSpinnerEffects(void);
 void func_800D7870_E6820(void);
 void func_800D8190_E7140(void);
 void func_800D978C_E873C(void);
-void func_800E2ED4_F1E84(void);
-void func_800E32C4_F2274(void);
+// US func_800E2ED4_F1E84
+void DrawRain(void);
+// US func_800E32C4_F2274
+void DrawSnow(void);
 void func_800C6D80_D5D30(void);
 void func_800D10D0_E0080(void);
 void func_800D5760_E4710(s16 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4);
@@ -255,7 +260,7 @@ extern u8 D_100BD00[];
 extern u8 D_100C700;
 extern u8 D_100D800[];
 extern u16 D_100E280[];
-extern u8 D_100E480[][0x80];
+extern u8 rainStreakTextures[][0x80]; // US D_100E480
 extern u8 D_5039AB0[];
 extern u8 D_5039EB0[];
 extern u8 D_50474F0[];
@@ -289,13 +294,13 @@ extern f32 D_80153BC8;
 extern u8 D_80153BCC;
 extern s8 D_80153BCD;
 extern s8 D_80153BCE;
-extern Unk800311A0 D_80153BD0[];
-extern u8 D_8013E408_14D3B8;
+extern PrecipitationParticle precipitationParticles[]; // US D_80153BD0
+extern u8 precipitationSpawnTimer; // US D_8013E408_14D3B8
 extern VehicleSpawnOffset D_8013DB10_14CAC0[4][23];
-extern s8 D_80154080;
-extern EffectRgb D_80154082;
+extern s8 precipitationSlant; // US D_80154080
+extern EffectRgb precipitationTargetColor; // US D_80154082
 extern EffectSlot D_80154088[]; // Special effects
-extern EffectRgb D_801541F0;
+extern EffectRgb precipitationColor; // US D_801541F0
 extern EffectSlot D_801541F8[];
 extern s16 D_8015420A;
 extern u8 D_80154214;
@@ -323,7 +328,7 @@ extern s16 D_801542E2;
 extern s16 D_801542EE;
 extern s16 D_801542FA;
 extern u8 D_80154304;
-extern s32 D_80154308;
+extern s32 precipitationTargetCount; // US D_80154308
 extern u8 D_8015430C;
 extern s16 D_8015430E;
 extern s16 D_80154310;

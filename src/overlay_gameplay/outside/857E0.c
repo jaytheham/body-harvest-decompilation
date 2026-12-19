@@ -93,8 +93,9 @@ void func_800769A8_85958(s32 arg0) {
 	D_8014D298[arg0] = D_8014D298[D_8014D2EC = D_8014D2EC - 1];
 }
 
+// US func_80076A10_859C0
 // AI - Spawns D_80259D90 entries from trees/treeStructs patterns via func_80076830_857E0 and GetTerrainHeightFixed.
-void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
+void CreateNearbyTreeFromPattern(s16 arg0, s16 arg1, s16 arg2)
 {
 	s32 pattern;
 	s32 outer;
@@ -254,7 +255,8 @@ void func_80076A10_859C0(s16 arg0, s16 arg1, s16 arg2)
 	}
 }
 
-void func_80076FCC_85F7C(s32 arg0, s32 arg1) {
+// US func_80076FCC_85F7C
+void ResetNearbyTreeInstances(s32 arg0, s32 arg1) {
 	s32 i;
 	s32 s3;
 	s32 s4;
@@ -272,7 +274,7 @@ void func_80076FCC_85F7C(s32 arg0, s32 arg1) {
 	s4 = ((arg1 - 0x880) >> 8) >> 2;
 	D_8014D2F4 = s4;
 	for (i = 0; i < 0x19; i++) {
-		func_80076A10_859C0((s16) i, (s16) (D_801416D0_150680[i] + s3), (s16) (D_80141734_1506E4[i] + s4));
+		CreateNearbyTreeFromPattern((s16) i, (s16) (D_801416D0_150680[i] + s3), (s16) (D_80141734_1506E4[i] + s4));
 	}
 }
 
@@ -407,11 +409,11 @@ void DisplayTrees(void) {
 		}
 
 		D_8014D2F0--;
-		func_80076A10_859C0(0, (s16) D_8014D2F0, (s16) D_8014D2F4);
-		func_80076A10_859C0(5, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 1));
-		func_80076A10_859C0(0xA, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 2));
-		func_80076A10_859C0(0xF, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 3));
-		func_80076A10_859C0(0x14, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(0, (s16) D_8014D2F0, (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(5, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 1));
+		CreateNearbyTreeFromPattern(0xA, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 2));
+		CreateNearbyTreeFromPattern(0xF, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 3));
+		CreateNearbyTreeFromPattern(0x14, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 4));
 	}
 
 	while (D_8014D2F0 < cellX) {
@@ -432,11 +434,11 @@ void DisplayTrees(void) {
 		}
 
 		D_8014D2F0++;
-		func_80076A10_859C0(4, (s16) (D_8014D2F0 + 4), (s16) D_8014D2F4);
-		func_80076A10_859C0(9, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 1));
-		func_80076A10_859C0(0xE, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 2));
-		func_80076A10_859C0(0x13, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 3));
-		func_80076A10_859C0(0x18, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(4, (s16) (D_8014D2F0 + 4), (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(9, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 1));
+		CreateNearbyTreeFromPattern(0xE, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 2));
+		CreateNearbyTreeFromPattern(0x13, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 3));
+		CreateNearbyTreeFromPattern(0x18, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 4));
 	}
 
 	while (cellZ < D_8014D2F4) {
@@ -457,11 +459,11 @@ void DisplayTrees(void) {
 		}
 
 		D_8014D2F4--;
-		func_80076A10_859C0(0, (s16) D_8014D2F0, (s16) D_8014D2F4);
-		func_80076A10_859C0(1, (s16) (D_8014D2F0 + 1), (s16) D_8014D2F4);
-		func_80076A10_859C0(2, (s16) (D_8014D2F0 + 2), (s16) D_8014D2F4);
-		func_80076A10_859C0(3, (s16) (D_8014D2F0 + 3), (s16) D_8014D2F4);
-		func_80076A10_859C0(4, (s16) (D_8014D2F0 + 4), (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(0, (s16) D_8014D2F0, (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(1, (s16) (D_8014D2F0 + 1), (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(2, (s16) (D_8014D2F0 + 2), (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(3, (s16) (D_8014D2F0 + 3), (s16) D_8014D2F4);
+		CreateNearbyTreeFromPattern(4, (s16) (D_8014D2F0 + 4), (s16) D_8014D2F4);
 	}
 
 	while (D_8014D2F4 < cellZ) {
@@ -482,11 +484,11 @@ void DisplayTrees(void) {
 		}
 
 		D_8014D2F4++;
-		func_80076A10_859C0(0x14, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 4));
-		func_80076A10_859C0(0x15, (s16) (D_8014D2F0 + 1), (s16) (D_8014D2F4 + 4));
-		func_80076A10_859C0(0x16, (s16) (D_8014D2F0 + 2), (s16) (D_8014D2F4 + 4));
-		func_80076A10_859C0(0x17, (s16) (D_8014D2F0 + 3), (s16) (D_8014D2F4 + 4));
-		func_80076A10_859C0(0x18, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(0x14, (s16) D_8014D2F0, (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(0x15, (s16) (D_8014D2F0 + 1), (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(0x16, (s16) (D_8014D2F0 + 2), (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(0x17, (s16) (D_8014D2F0 + 3), (s16) (D_8014D2F4 + 4));
+		CreateNearbyTreeFromPattern(0x18, (s16) (D_8014D2F0 + 4), (s16) (D_8014D2F4 + 4));
 	}
 
 	phasePacket = displayListCursor++; phasePacket->words.w0 = 0x01020040; phasePacket->words.w1 = K0_TO_PHYS(&D_80031160);
@@ -901,7 +903,7 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
     f64 force;
 
 	type = func_800FAFB8_109F68(arg1);
-	if ((currentLevel == LEVEL_AMERICA) && ((arg1->typeIndex == 9) || (arg1->typeIndex == 8))) {
+	if ((currentLevel == LEVEL_AMERICA) && ((arg1->typeIndex == ALIEN_AMERICA_BURROWER_2) || (arg1->typeIndex == ALIEN_AMERICA_BURROWER_1))) {
 		return 1;
 	}
 

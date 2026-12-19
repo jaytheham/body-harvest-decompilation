@@ -18,7 +18,7 @@ Tags are upper-cased and tiers lower-cased before counting. Only EXE, TRACE and 
 
 Versions: collect(root, version) counts the US (NTSC, default) or EU (PAL) build. The C files and the branch
 reading come from tools/progress.py through versions.py: the US view reads every `src/**/*.c`, the EU view the PAL
-source set (src/core and shared_overlay_files.txt). `#if`/`#ifdef`/`#ifndef`/`#else`/`#elif` branches on VERSION_US
+source set (src/core, src/libultra and shared_overlay_files.txt). `#if`/`#ifdef`/`#ifndef`/`#else`/`#elif` branches on VERSION_US
 and VERSION_EU are evaluated with the view's macro defined, so a PAL-only body under `#ifdef VERSION_EU` is an EU
 function and not a US one. Conditions on any other macro (NON_MATCHING, _DEBUG, BUILD_VERSION comparisons, compound
 expressions) keep every branch as written. Because of that, a name defined twice in the same file is counted once

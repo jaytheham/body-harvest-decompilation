@@ -178,7 +178,7 @@ void func_800EA2B0_F9260(s32 arg0) { D_801575DC = arg0; }
 // EU func_800EA2EC_F9DCC
 void PlayScottishDanceAnimation(void)
 {
-	if (D_80052B34->typeIndex == 0)
+	if (D_80052B34->typeIndex == VEHICLE_ADAM)
 	{
 		func_800EB534_FA4E4(&D_80157600, ANIM_SCOTTISH, 0, 0);
 	}
@@ -1067,7 +1067,7 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 	s8 var_a0;
 	s8 var_v0;
 
-	func_800056D0_62D0(arg0->positionX, arg0->positionZ);
+	GetTerrainSurfaceType(arg0->positionX, arg0->positionZ);
 	func_800FA690_109640(arg0->positionX, arg0->positionZ, arg0->direction);
 	D_80157600.unk410 = 1.0f;
 

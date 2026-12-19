@@ -1288,13 +1288,13 @@ void func_80013818_14418(void)
 		if (D_80033C94_34894 == 0)
 		{
 			D_80033C94_34894 = -1;
-			pitch = D_800323BC_32FBC[func_800056D0_62D0(D_80052B34->positionX, D_80052B34->positionZ)];
+			pitch = D_800323BC_32FBC[GetTerrainSurfaceType(D_80052B34->positionX, D_80052B34->positionZ)];
 			dx = (f32)D_80052B34->positionX / 4 - D_80047954;
 			dy = (f32)D_80052B34->positionY / 4 - D_80047958;
 			dz = (f32)D_80052B34->positionZ / 4 - D_8004795C;
 			func_80014A3C_1563C((s32)D_80052B34, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && D_80052B34->typeIndex == 3 && (currentControllerStates[0].button & BUTTON_Z))
+		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && D_80052B34->typeIndex == VEHICLE_AMERICA_MR_LOLLY && (currentControllerStates[0].button & BUTTON_Z))
 		{
 			func_80014A3C_1563C((s32)D_80052B34, 0x35, 0.0f, 0, -1.0f);
 		}
@@ -1735,7 +1735,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		{
 			if (gameplayMode != GAMEPLAY_MODE_INSIDE)
 			{
-				func_800056D0_62D0(D_80052B34->positionX, D_80052B34->positionZ);
+				GetTerrainSurfaceType(D_80052B34->positionX, D_80052B34->positionZ);
 			}
 			arg1 = 0x96;
 			if (((f64)D_80052B34->speed) < 26.0)
@@ -1743,7 +1743,7 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (D_80052B34->speed * 0x4E20);
 			}
 		}
-		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (D_80052B34->typeIndex == 3)) && (currentLevel == LEVEL_AMERICA)) && (arg1 == 0x5E))
+		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (D_80052B34->typeIndex == VEHICLE_AMERICA_MR_LOLLY)) && (currentLevel == LEVEL_AMERICA)) && (arg1 == 0x5E))
 		{
 			return;
 		}

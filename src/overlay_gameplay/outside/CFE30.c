@@ -23,7 +23,7 @@
  * (common_symbols.txt), as the original link had them. */
 Vec3f D_80153BB8;
 
-#pragma weak func_800DDE1C_ECDCC_S32 = func_800DDE1C_ECDCC
+#pragma weak func_800DDE1C_ECDCC_S32 = SetGenericFlatEffectAlpha
 
 VehicleSpawnOffset D_8013DB10_14CAC0[4][23] = {
 	/* Greece */
@@ -1516,7 +1516,7 @@ void func_800C3E2C_D2DDC(void) {
 				temp = func_800038E0_44E0();
 				sizeQuarter = effectUnits[idx].unk2 / 4;
 
-				color = func_800DDB60_ECB10(
+				color = AllocateGenericFlatEffect(
 					(s16)(((randA % effectUnits[idx].unk2) / 2) + entrySub->visual.position[0] - sizeQuarter),
 					(s16)(entrySub->visual.position[1] + (randB % (effectUnits[idx].unk2 / 2))),
 					(s16)(((temp % effectUnits[idx].unk2) / 2) + entrySub->visual.position[2] - sizeQuarter),
@@ -1526,7 +1526,7 @@ void func_800C3E2C_D2DDC(void) {
 				randA = func_800038E0_44E0() & 0xFFFF;
 				randB = func_800038E0_44E0() & 0xFFFF;
 				temp = func_800038E0_44E0();
-				func_800DDD90_ECD40(
+				SetGenericFlatEffectColor(
 					color,
 					(u8)((randA % 50) + 0x46),
 					(u8)((randB % 50) + 0x46),
@@ -4352,7 +4352,7 @@ void CreateTntBurningWickAndExplosionEffect(s16 arg0, s16 arg1, s16 arg2, s16 ar
 		entry->unkC = arg2;
 		*((u8 *)&entry->unk10 + 1) = 0;
 		*(s16*)&entry->unkE = arg3;
-		*(u8 *)&entry->unk10 = func_800DDB60_ECB10(arg0, (s16)(arg1 + 0x12), arg2, 8, 0x19);
+		*(u8 *)&entry->unk10 = AllocateGenericFlatEffect(arg0, (s16)(arg1 + 0x12), arg2, 8, 0x19);
 	}
 }
 
@@ -4368,7 +4368,7 @@ s16 func_800CDB40_DCAF0(s16 arg0, s16 arg1, s16 arg2) {
 		entry->unkC = arg2;
 		*(s16*)&entry->unkE = 0;
 		*((u8 *)&entry->unk10 + 1) = 1;
-		*(u8 *)&entry->unk10 = func_800DDB60_ECB10(arg0, (s16)(arg1 - 0x1E), arg2, 8, 0x19);
+		*(u8 *)&entry->unk10 = AllocateGenericFlatEffect(arg0, (s16)(arg1 - 0x1E), arg2, 8, 0x19);
 	}
 
 	return index;
@@ -4561,7 +4561,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 			particle->position.x += particle->velocity.x;
 			particle->position.y += particle->velocity.y;
 			particle->position.z += particle->velocity.z;
-			buildingIndex = func_8011D260_12C210((particle->position.x >> 8), (particle->position.z >> 8));
+			buildingIndex = FindActiveBuildingAtTile((particle->position.x >> 8), (particle->position.z >> 8));
 			GetSurfaceHeightsAt(particle->position.x, particle->position.z, &heights[0], &heights[2], &heights[1]);
 			value = particle->position.y;
 			if ((value >= heights[2]) && (heights[1] >= value)) {
@@ -4586,7 +4586,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 					randomY = func_800038E0_44E0();
 					randomZ = func_800038E0_44E0();
 					value = 0x32;
-					func_800DDB60_ECB10(
+					AllocateGenericFlatEffect(
 						((scratch % value) + savedParticle->position.x) - 0x19,
 						((randomY % value) + savedParticle->position.y) - 0x19,
 						((randomZ % value) + savedParticle->position.z) - 0x19,
@@ -5194,8 +5194,8 @@ s16 func_800D0614_DF5C4(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 			((SmokePuffState *)(s32)effectUnits[effectId].payload)->color[2] = arg6;
 			((SmokePuffState *)(s32)effectUnits[effectId].payload)->kind = 0;
 			((SmokePuffState *)(s32)effectUnits[effectId].payload)->opacity = 0xFF;
-			((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect = func_800DDB60_ECB10(arg0, arg1, arg2, 9, arg3 / 6);
-			func_800DDE90_ECE40(((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect, (s8)(arg3 / 30), 0);
+			((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect = AllocateGenericFlatEffect(arg0, arg1, arg2, 9, arg3 / 6);
+			SetGenericFlatEffectSteps(((SmokePuffState *)(s32)effectUnits[effectId].payload)->childEffect, (s8)(arg3 / 30), 0);
 
 			if (D_80156ED8 == 1) {
 				burstCount = 2;
@@ -5277,7 +5277,7 @@ void func_800D0C00_DFBB0(void) {
 
 		checkedAge = age;
 		if (soundAge == checkedAge) {
-			func_800DDE54_ECE04(puff->childEffect, 0x28);
+			SetGenericFlatEffectFadeStep(puff->childEffect, 0x28);
 			age = puff->kind;
 			checkedAge = age;
 		}
@@ -5340,9 +5340,9 @@ s16 func_800D0DE4_DFD94(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5
 			effectUnits[sp2E].unkF = arg5;
 			effectUnits[sp2E].unk10 = arg6;
 			sp24 = (u8 *)&effectUnits[sp2E].unk8;
-			sp24[0xB] = func_800DDB60_ECB10(arg0, arg1, arg2, 9, (s32)arg3 / 2);
-			func_800DDE90_ECE40(sp24[0xB], 0, 0);
-			func_800DDE54_ECE04(sp24[0xB], 0);
+			sp24[0xB] = AllocateGenericFlatEffect(arg0, arg1, arg2, 9, (s32)arg3 / 2);
+			SetGenericFlatEffectSteps(sp24[0xB], 0, 0);
+			SetGenericFlatEffectFadeStep(sp24[0xB], 0);
 		}
 		return sp2E;
 	}
@@ -5355,14 +5355,14 @@ void func_800D0F5C_DFF0C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		entry->unk8 = arg1;
 		entry->unkA = arg2;
 		entry->unkC = arg3;
-		func_800DDD30_ECCE0(*(u8 *)((u8 *)entry + 0x13), arg1, arg2, arg3);
+		SetGenericFlatEffectPosition(*(u8 *)((u8 *)entry + 0x13), arg1, arg2, arg3);
 	}
 }
 
 void func_800D0FE0_DFF90(s16 arg0, u16 arg1) {
 	if (arg0 != -3) {
 		effectUnits[arg0].unk2 = arg1;
-		func_800DDDE4_ECD94(*(u8 *)((u8 *)&effectUnits[arg0] + 0x13), (arg1 / 2));
+		SetGenericFlatEffectSize(*(u8 *)((u8 *)&effectUnits[arg0] + 0x13), (arg1 / 2));
 	}
 }
 
@@ -5370,8 +5370,8 @@ void func_800D1054_E0004(s16 arg0) {
 	Unk80154318Entry *entry;
 	if (arg0 != -3) {
 		entry = &effectUnits[arg0];
-		func_800DDE90_ECE40(*(u8 *)((u8 *)entry + 0x13), -0x1E, 0);
-		func_800DDE54_ECE04(*(u8 *)((u8 *)entry + 0x13), 0x28);
+		SetGenericFlatEffectSteps(*(u8 *)((u8 *)entry + 0x13), -0x1E, 0);
+		SetGenericFlatEffectFadeStep(*(u8 *)((u8 *)entry + 0x13), 0x28);
 		FreeEffectUnit(arg0, 7, 1);
 	}
 }
@@ -5936,7 +5936,7 @@ void func_800D25D0_E1580(void) {
 			randomLife = func_800038E0_44E0();
 			width = ring->width;
 			height = ring->height;
-			func_800DDB60_ECB10(((randomX % (width * 2)) + visual->positionVector.x) - width,
+			AllocateGenericFlatEffect(((randomX % (width * 2)) + visual->positionVector.x) - width,
 				((linkedEntry->unk2 / 2) + visual->positionVector.y),
 				((randomZ % (height * 2)) + visual->positionVector.z) - height,
 				0xB,
@@ -6135,7 +6135,7 @@ void func_800D36EC_E269C(void) {
 						lastRandom = func_800038E0_44E0();
 						position = (Unk80052B40 *)(s32)effectUnits[var_v0].payload;
 						temp_v1 = temp_s3 / 2;
-						temp_v0 = func_800DDB60_ECB10((((temp_s2 % temp_s3) + position->unk0) - temp_v1), (position->unk2 + 0xA),
+						temp_v0 = AllocateGenericFlatEffect((((temp_s2 % temp_s3) + position->unk0) - temp_v1), (position->unk2 + 0xA),
 							(((temp_s1 % temp_s3) + position->unk4) - temp_v1), 3,
 							((lastRandom % temp_s3) / 4) + 0x28);
 						if (temp_v0 != 0xFF) {
@@ -6187,7 +6187,7 @@ s16 CreateColoredLightningWithContactSparkEffect(s16 arg0, s16 arg1, s16 arg2, s
 		*(s16*)&effectUnits[slot].unkE = arg3;
 		*(s16*)&effectUnits[slot].unk10 = arg4;
 		effectUnits[slot].unk12 = arg5;
-		func_800DDB60_ECB10(arg0, arg1, arg2, 0xD, 0x19);
+		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xD, 0x19);
 	}
 	return slot;
 }
@@ -6379,7 +6379,7 @@ s16 CreateLargeGlowingSparkEffect(s16 arg0, s16 arg1, s16 arg2) {
 		*(s16 *)&entry->unk10 = arg1;
 		entry->unk12 = arg2;
 		entry->unk14 = 0;
-		func_800DDB60_ECB10(arg0, arg1, arg2, 0xD, 0x1E);
+		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xD, 0x1E);
 	}
 	return slot;
 }
@@ -8035,7 +8035,7 @@ void func_800D9C98_E8C48(s16 arg0, s16 arg1)
 		sp2C = func_800DEE5C_EDE0C(entryData[3], (s16)((s32)(entryData[4] + (300.0 * (((f64)((f32)sins(0x4000 - (entryData[2] << 10)))) / 32768.0)))), entryData[5], 0x46, 0x18 - entryData[2]);
 		rnd = func_800038E0_44E0() % 128;
 		rnd += 0x40;
-		func_800DDD90_ECD40((u8)sp2C, 0xFF, rnd, 0);
+		SetGenericFlatEffectColor((u8)sp2C, 0xFF, rnd, 0);
 		func_80135D44_144CF4(entryData[3], entryData[4], entryData[5], (f32)(entryData[2] >> 1));
 	}
 }
@@ -8061,7 +8061,7 @@ void func_800D9E38_E8DE8(s16 arg0, s16 arg1) {
 		effectId = func_800DEE5C_EDE0C(entryData[3], entryData[4], entryData[5], 0x32, 0x18 - entryData[2]);
 		temp = func_800038E0_44E0() & 0x7F;
 		temp += 0x80;
-		func_800DDD90_ECD40(effectId, (u8)temp, 0, 0xFF);
+		SetGenericFlatEffectColor(effectId, (u8)temp, 0, 0xFF);
 		func_80135D44_144CF4(entryData[3], entryData[4], entryData[5], (f32)(entryData[2] >> 1));
 	}
 }
@@ -8225,8 +8225,8 @@ void func_800DA7CC_E977C(s16 arg0, s16 arg1) {
 
 	entryUnk8Bytes = effectUnits[arg1].payload;
 	if (effectUnits[arg1].unk8 != 0xFB) {
-		func_800DDD30_ECCE0(entryUnk8Bytes[1], D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x50), D_80052B34->positionZ);
-		func_800DDDE4_ECD94(entryUnk8Bytes[1], (u8)(effectUnits[arg0].unkC * 3));
+		SetGenericFlatEffectPosition(entryUnk8Bytes[1], D_80052B34->positionX, (s16)(D_80052B34->positionY + 0x50), D_80052B34->positionZ);
+		SetGenericFlatEffectSize(entryUnk8Bytes[1], (u8)(effectUnits[arg0].unkC * 3));
 	}
 
 	value = effectUnits[arg0].unkC;
@@ -8253,7 +8253,7 @@ void func_800DA994_E9944(void) {
 	vars.sp26 = (s16) vars.temp_v0;
 	if (vars.temp_v0 != -3) {
 		func_800D9A8C_E8A3C(vars.sp26, 0,
-			func_800DDB60_ECB10(D_80052B34->positionX,
+			AllocateGenericFlatEffect(D_80052B34->positionX,
 				(s16)(D_80052B34->positionY + 0x50),
 				D_80052B34->positionZ,
 				9,
@@ -9196,9 +9196,9 @@ void DrawZBufferedEffects(void) {
 	}
 
 	if ((currentLevel == LEVEL_JAVA) && (func_8000726C_7E6C(0x1EULL) == 0)) {
-		func_800E2ED4_F1E84();
+		DrawRain();
 	} else if ((currentLevel == LEVEL_SIBERIA) && (D_80052ACA != GAME_PHASE_BOSS)) {
-		func_800E32C4_F2274();
+		DrawSnow();
 	}
 
 	func_800C6D80_D5D30();
@@ -9217,7 +9217,8 @@ void DrawZBufferedEffects(void) {
 	}
 }
 
-void func_800DDB18_ECAC8(void) {
+// US func_800DDB18_ECAC8 (src: GUESS, high)
+void ClearGenericFlatEffects(void) {
 	u8 i;
 
 	for (i = 0; i < 0x50; i++) {
@@ -9227,7 +9228,8 @@ void func_800DDB18_ECAC8(void) {
 	D_80157531 = 0;
 }
 
-u8 func_800DDB60_ECB10(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
+// US func_800DDB60_ECB10 (src: GUESS, high)
+u8 AllocateGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	u8 slot;
 	u8 i;
 	EffectParticleConfig *params;
@@ -9272,7 +9274,8 @@ u8 func_800DDB60_ECB10(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	return slot;
 }
 
-void func_800DDD30_ECCE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
+// US func_800DDD30_ECCE0 (src: GUESS, high)
+void SetGenericFlatEffectPosition(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	if (arg0 != 0xFF) {
 		UnkFC8E8Entry *entry = &D_80156EF0[arg0];
 		entry->unk0 = arg1;
@@ -9281,7 +9284,8 @@ void func_800DDD30_ECCE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	}
 }
 
-void func_800DDD90_ECD40(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+// US func_800DDD90_ECD40 (src: GUESS, high)
+void SetGenericFlatEffectColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	if (arg0 != 0xFF) {
 		UnkFC8E8Entry *entry = &D_80156EF0[arg0];
 		entry->unk6 = arg1;
@@ -9290,14 +9294,16 @@ void func_800DDD90_ECD40(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 	}
 }
 
-void func_800DDDE4_ECD94(u8 arg0, u8 arg1) {
+// US func_800DDDE4_ECD94 (src: GUESS, high)
+void SetGenericFlatEffectSize(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		UnkFC8E8Entry *entry = &D_80156EF0[arg0];
 		entry->unkA = arg1;
 	}
 }
 
-void func_800DDE1C_ECDCC(u8 arg0, u8 arg1)
+// US func_800DDE1C_ECDCC (src: GUESS, high)
+void SetGenericFlatEffectAlpha(u8 arg0, u8 arg1)
 {
 	if (arg0 != 0xFF)
 	{
@@ -9305,20 +9311,23 @@ void func_800DDE1C_ECDCC(u8 arg0, u8 arg1)
 	}
 }
 
-void func_800DDE54_ECE04(u8 arg0, s8 arg1) {
+// US func_800DDE54_ECE04 (src: GUESS, high)
+void SetGenericFlatEffectFadeStep(u8 arg0, s8 arg1) {
 	if (arg0 != 0xFF) {
 		D_80156EF0[arg0].unk12 = arg1;
 	}
 }
 
-void func_800DDE90_ECE40(u8 arg0, s8 arg1, s8 arg2) {
+// US func_800DDE90_ECE40 (src: GUESS, high)
+void SetGenericFlatEffectSteps(u8 arg0, s8 arg1, s8 arg2) {
 	if (arg0 != 0xFF) {
 		D_80156EF0[arg0].unk10 = arg1;
 		D_80156EF0[arg0].unk11 = arg2;
 	}
 }
 
-void func_800DDEE0_ECE90(u8 arg0, u8 arg1) {
+// US func_800DDEE0_ECE90 (src: GUESS, high)
+void SetGenericFlatEffectDelay(u8 arg0, u8 arg1) {
 	if (arg0 != 0xFF) {
 		D_80156EF0[arg0].unkF = arg1;
 	}
@@ -9358,7 +9367,8 @@ void func_800DDF78_ECF28(s16 arg0)
 	osSyncPrintf("---------------------------\n");
 }
 
-void func_800DE150_ED100(void) {
+// US func_800DE150_ED100 (src: GUESS, high)
+void UpdateGenericFlatEffects(void) {
 	s32 i;
 	s16 activeCount;
 	UnkFC8E8Entry *entry;
@@ -9417,7 +9427,7 @@ void DrawGenericFlatEffects(void) {
 		s32 texOffset;
 
 		entry = &D_80156EF0[i];
-		if ((entry->unkA != 0) && (func_800B9228_C81D8(entry->unk0, entry->unk4, (s16)(s32)(D_80047954 * 4.0f), (s16)(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) && (entry->unkF == 0)) {
+		if ((entry->unkA != 0) && (IsPointInsideCameraCone(entry->unk0, entry->unk4, (s16)(s32)(D_80047954 * 4.0f), (s16)(s32)(D_8004795C * 4.0f), 0x4000 - cameraViewYaw) != 0) && (entry->unkF == 0)) {
 			type = entry->unkC;
 
 			if ((type != 0xFF) || (entry->unkE != 0xFF)) {
@@ -9456,14 +9466,14 @@ void DrawGenericFlatEffects(void) {
 }
 
 void func_800DE9B8_ED968(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
-	func_800DDB60_ECB10(arg0, arg1, arg2, 1, (s32) arg3);
+	AllocateGenericFlatEffect(arg0, arg1, arg2, 1, (s32) arg3);
 }
 
 void func_800DEA08_ED9B8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10) {
 	u8 slot;
 	UnkFC8E8Entry *entry;
 
-	slot = func_800DDB60_ECB10(arg0, arg1, arg2, 3, (s32) arg3);
+	slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 3, (s32) arg3);
 	if (slot != 0xFF) {
 		entry = &D_80156EF0[slot];
 		entry->unkD = arg7;
@@ -9480,7 +9490,7 @@ void func_800DEADC_EDA8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	u32 slot;
 	s16 val;
 
-	slot = func_800DDB60_ECB10(arg0, arg1, arg2, 2, (func_800038E0_44E0() % 15) + 0x19);
+	slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 2, (func_800038E0_44E0() % 15) + 0x19);
 	if (slot != 0xFF) {
 		val = arg3 + 0x78;
 		if (val >= 0x100) {
@@ -9510,7 +9520,7 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 	sp44 = D_80052B34->positionY + sp3C;
 	sp36 = coss(D_80052B34->facing);
 	sp38 = sins(D_80052B34->facing);
-	slot = func_800DDB60_ECB10(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
+	slot = AllocateGenericFlatEffect(sp46, sp44, (s16)(s32)(D_80052B34->positionZ + ((f32)sp38 / 32768.0) * (f64)sp3E - ((f64)(f32)sp36 / 32768.0) * (f64)arg2 + (f64)(func_800038E0_44E0() % 8) - 4.0), 3, sp3B);
 	if (slot != 0xFF) {
 		D_80156EF0[slot].unkD = (s8)(0xDC - arg1 / 2);
 		D_80156EF0[slot].unk6 = arg1;
@@ -9524,14 +9534,14 @@ void func_800DEB7C_EDB2C(u16 arg0, u8 arg1, s16 arg2) {
 u8 func_800DEE5C_EDE0C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s8 arg4) {
 	u8 slot;
 
-	slot = func_800DDB60_ECB10(arg0, arg1, arg2, 6, 0xA);
-	func_800DDE54_ECE04(slot, arg4);
-	func_800DDE90_ECE40(slot, arg3, 0);
+	slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 6, 0xA);
+	SetGenericFlatEffectFadeStep(slot, arg4);
+	SetGenericFlatEffectSteps(slot, arg3, 0);
 	return slot;
 }
 
 void func_800DEED0_EDE80(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
-	func_800DDE1C_ECDCC(func_800DDB60_ECB10(arg0, arg1, arg2, 5, (s32) arg3), arg4);
+	SetGenericFlatEffectAlpha(AllocateGenericFlatEffect(arg0, arg1, arg2, 5, (s32) arg3), arg4);
 }
 
 void func_800DEF2C_EDEDC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
@@ -9542,9 +9552,9 @@ void func_800DEF2C_EDEDC(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4) {
 	var_s0 = 0;
 	var_s1 = 0;
 	for (var_s1 = 0; var_s1 < arg4; var_s1++) {
-			slot = func_800DDB60_ECB10(arg0, arg1, arg2, 4, 2);
-			func_800DDE1C_ECDCC(slot, arg3);
-			func_800DDEE0_ECE90(slot, var_s0);
+			slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 4, 2);
+			SetGenericFlatEffectAlpha(slot, arg3);
+			SetGenericFlatEffectDelay(slot, var_s0);
 			var_s0 += 0xC;
 	}
 }
@@ -9613,11 +9623,11 @@ s16 func_800DF038_EDFE8(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, s8 *arg
 				func_80137234_1461E4(0x15F, arg0, arg1, arg2, (arg3 / 10));
 			}
 
-			slot = func_800DDB60_ECB10(arg0, arg1, arg2, 7, arg3 * 8);
-			func_800DDE1C_ECDCC(slot, 0xB4);
-			slot = func_800DDB60_ECB10(arg0, arg1, arg2, 7, arg3 * 6);
-			func_800DDE1C_ECDCC(slot, 0x6E);
-			func_800DDEE0_ECE90(slot, 1);
+			slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 7, arg3 * 8);
+			SetGenericFlatEffectAlpha(slot, 0xB4);
+			slot = AllocateGenericFlatEffect(arg0, arg1, arg2, 7, arg3 * 6);
+			SetGenericFlatEffectAlpha(slot, 0x6E);
+			SetGenericFlatEffectDelay(slot, 1);
 
 			if (D_80153B87 == 0) {
 				temp = arg3 / 6;
@@ -9797,8 +9807,8 @@ void InitSpecialEffects(void) {
 	*(&D_80153B84 + 2) = tempA0;
 
 	func_800A1764_B0714();
-	func_800E2668_F1618();
-	func_800DDB18_ECAC8();
+	InitPrecipitation();
+	ClearGenericFlatEffects();
 
 	for (i = 0; i < 0x1E; i++) {
 		D_80154088[i].type = 0xFA;
@@ -10005,7 +10015,7 @@ void func_800E0E9C_EFE4C(s16 arg0, s16 arg1, u16 arg2)
 {
 	u16 *new_var;
 	new_var = &arg2;
-	func_800DDB60_ECB10(arg0, (s16)((((s32)arg2) / 2) + waterLevel), arg1, 0, (s32)(*new_var));
+	AllocateGenericFlatEffect(arg0, (s16)((((s32)arg2) / 2) + waterLevel), arg1, 0, (s32)(*new_var));
 	func_800DEF2C_EDEDC(arg0, (s16)(waterLevel + 4), arg1, 0x64, 2);
 	func_801372B4_146264(arg0, (s16)(waterLevel + 4), arg1, 1);
 }
@@ -10032,7 +10042,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if ((arg3 == 2) || (arg3 == 3)) {
 		func_800DFEE4_EEE94(arg0, arg1, arg2);
 	} else if (arg3 == 1) {
-		func_800DDB60_ECB10(arg0, waterLevel + 0xD, arg2, 0, 0x19);
+		AllocateGenericFlatEffect(arg0, waterLevel + 0xD, arg2, 0, 0x19);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 4, arg2, 0x32, 1);
 	} else if (arg3 == 4) {
 		CreateShieldWallRippleEffect(arg0, arg1, arg2, 0, 0x50);
@@ -10046,7 +10056,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
 		func_800DF038_EDFE8(arg0, arg1, arg2, radius, 0, sp5C.bytes);
 	} else if (arg3 == 8) {
-		func_800DDB60_ECB10(arg0, waterLevel + 0x12, arg2, 0, 0x23);
+		AllocateGenericFlatEffect(arg0, waterLevel + 0x12, arg2, 0, 0x23);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 3, arg2, 0x32, 2);
 	} else if ((arg3 == 9) || (arg3 == 0xA)) {
 		radius = (func_800038E0_44E0() % 40) + 0x28;
@@ -10065,7 +10075,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		radius = (func_800038E0_44E0() % 8) + 8;
 		func_800DF9C8_EE978(arg0, arg1, arg2, radius, 0, D_8013E3D0_14D380);
 	} else if (arg3 == 0xF) {
-		func_800DDB60_ECB10(arg0, waterLevel + 0x12, arg2, 0, 0x23);
+		AllocateGenericFlatEffect(arg0, waterLevel + 0x12, arg2, 0, 0x23);
 		func_800DEF2C_EDEDC(arg0, waterLevel + 3, arg2, 0x32, 2);
 	} else if ((arg3 == 0x10) || (arg3 == 0x11)) {
 		radius = (func_800038E0_44E0() % 8) + 8;
@@ -10087,7 +10097,7 @@ void CreateExplosion(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 	} else if (arg3 == 0x1D) {
 		func_800DF038_EDFE8(arg0, arg1, arg2, 0x96, 0, (s8 *)D_8013E3DC_14D38C);
 	} else if (arg3 == 0x1E) {
-		func_800DDB60_ECB10(arg0, arg1, arg2, 0xE, 0x18);
+		AllocateGenericFlatEffect(arg0, arg1, arg2, 0xE, 0x18);
 	} else {
 		if (arg3 != 0x1F) {
 			osSyncPrintf("EFFECTS WARNING : Call to CreateExplosion with an unknown type %d.\n", arg3);
@@ -10110,7 +10120,7 @@ void func_800E1C10_F0BC0(void) {
 	D_80156EE4.unk2 = D_80052B34->positionY - D_80156EDC.unk2;
 	D_80156EE4.unk4 = D_80052B34->positionZ - D_80156EDC.unk4;
 	func_800DABBC_E9B6C();
-	func_800DE150_ED100();
+	UpdateGenericFlatEffects();
 	if (D_8013E3F4_14D3A4 < (s32)D_80154304) {
 		D_8013E3F4_14D3A4 = D_80154304;
 	}
@@ -10123,7 +10133,7 @@ void func_800E1C10_F0BC0(void) {
 }
 
 u32 D_pad14D3AA[3] = { 0 };
-u8 D_8013E408_14D3B8 = 0;
+u8 precipitationSpawnTimer = 0; // US D_8013E408_14D3B8
 EffectRgb D_8013E40C_14D3BC = { 0xFF, 0x80, 0x80 };
 
 void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
@@ -10138,20 +10148,20 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 	if ((func_800038E0_44E0() % 100) < (arg0 + 30)) {
 		switch (currentLevel) {
 			case LEVEL_GREECE:
-				if ((D_80052B34->typeIndex == 4) || (D_80052B34->typeIndex == 7) || (D_80052B34->typeIndex == 8) || (D_80052B34->typeIndex == 0x10)) {
+				if ((D_80052B34->typeIndex == VEHICLE_GREECE_CRUISER) || (D_80052B34->typeIndex == VEHICLE_GREECE_PANZERKAMPFWAGEN) || (D_80052B34->typeIndex == VEHICLE_GREECE_MK_I_CROCODILE) || (D_80052B34->typeIndex == VEHICLE_GREECE_LIFEBOAT)) {
 					shouldClamp = 1;
 				}
 				break;
 
 			case LEVEL_JAVA:
 				switch (D_80052B34->typeIndex) {
-					case 5:
+					case VEHICLE_JAVA_CABLE_CAR:
 						return;
 
-					case 7:
-					case 8:
-					case 0xE:
-					case 0x10:
+					case VEHICLE_JAVA_HOWITZER:
+					case VEHICLE_JAVA_JAGDPANTHER:
+					case VEHICLE_JAVA_TIGER:
+					case VEHICLE_JAVA_LIFEBOAT:
 						shouldClamp = 1;
 						break;
 
@@ -10163,7 +10173,7 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 			case LEVEL_AMERICA: {
 				s32 vehicleType;
 				vehicleType = D_80052B34->typeIndex;
-				if ((vehicleType == 1) || (vehicleType == 5) || (vehicleType == 0xE)) {
+				if ((vehicleType == VEHICLE_AMERICA_SAND_MINX) || (vehicleType == VEHICLE_AMERICA_DUSTY) || (vehicleType == VEHICLE_AMERICA_RGM_PATON)) {
 					shouldClamp = 1;
 				}
 				break;
@@ -10171,11 +10181,11 @@ void func_800E1D48_F0CF8(u16 arg0, u8 arg1) {
 
 			case LEVEL_SIBERIA:
 				switch (D_80052B34->typeIndex) {
-					case 2:
+					case VEHICLE_SIBERIA_DOZER:
 						skipSecondCall = 1;
 						shouldClamp = 1;
 						break;
-					case 0x11:
+					case VEHICLE_SIBERIA_LOCOMOV:
 						shouldClamp = 1;
 						break;
 					default:
@@ -10212,7 +10222,7 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 		speed = -arg0->forwardSpeed;
 	}
 
-	if (arg0->typeIndex == 0) {
+	if (arg0->typeIndex == VEHICLE_ADAM) {
 		if ((func_800038E0_44E0_U16() % 30) < (speed + 10)) {
 			func_800DEED0_EDE80(
 				D_80052B34->positionX + (func_800038E0_44E0_U16() % 28) - 14,
@@ -10251,137 +10261,146 @@ void func_800E24B8_F1468(u8 arg0) {
 	}
 }
 
-void func_800E2668_F1618(void) {
+// US func_800E2668_F1618
+void InitPrecipitation(void) {
 
 	if (currentLevel == LEVEL_JAVA) {
-		D_801541F0.r = 0x96;
-		D_801541F0.g = 0xDC;
-		D_801541F0.b = 0xF0;
-		D_80154082.r = 0x96;
-		D_80154082.g = 0xDC;
-		D_80154082.b = 0xF0;
+		precipitationColor.r = 0x96;
+		precipitationColor.g = 0xDC;
+		precipitationColor.b = 0xF0;
+		precipitationTargetColor.r = 0x96;
+		precipitationTargetColor.g = 0xDC;
+		precipitationTargetColor.b = 0xF0;
 	} else if (currentLevel == LEVEL_SIBERIA) {
-		D_801541F0.r = 0xF0;
-		D_801541F0.g = 0xF0;
-		D_801541F0.b = 0xF0;
-		D_80154082.r = 0xF0;
-		D_80154082.g = 0xF0;
-		D_80154082.b = 0xF0;
+		precipitationColor.r = 0xF0;
+		precipitationColor.g = 0xF0;
+		precipitationColor.b = 0xF0;
+		precipitationTargetColor.r = 0xF0;
+		precipitationTargetColor.g = 0xF0;
+		precipitationTargetColor.b = 0xF0;
 	}
-	D_80154300 = 0;
-	D_80154308 = 0x34;
+	precipitationParticleCount = 0;
+	precipitationTargetCount = 0x34;
 }
 
-void func_800E26FC_F16AC(s8 arg0, s8 arg1, s8 arg2) {
-	D_80154082.r = arg0;
-	D_80154082.g = arg1;
-	D_80154082.b = arg2;
+// US func_800E26FC_F16AC
+void SetPrecipitationTargetColor(
+	s8 red,
+	s8 green,
+	s8 blue
+) {
+	precipitationTargetColor.r = red;
+	precipitationTargetColor.g = green;
+	precipitationTargetColor.b = blue;
 }
 
-void func_800E2720_F16D0(s32 arg0) {
-	D_80154308 = arg0 / 6;
-	if (D_80154308 >= 0xC9) {
-		D_80154308 = 0xC8;
+// US func_800E2720_F16D0
+void SetPrecipitationIntensity(s32 intensity) {
+	precipitationTargetCount = intensity / 6;
+	if (precipitationTargetCount >= 0xC9) {
+		precipitationTargetCount = 0xC8;
 	}
 }
 
-void func_800E2750_F1700(u8 arg0) {
-	D_80153BD0[arg0].unk0 = (s16)((func_800038E0_44E0() % displayWidth) * 0x10);
-	D_80153BD0[arg0].unk2 = 0;
+// US func_800E2750_F1700
+void ResetPrecipitationParticle(u8 particleIndex) {
+	precipitationParticles[particleIndex].x = (s16)((func_800038E0_44E0() % displayWidth) * 0x10);
+	precipitationParticles[particleIndex].y = 0;
 	if (currentLevel == LEVEL_JAVA) {
-		D_80153BD0[arg0].unk4 = (s16)((func_800038E0_44E0() % 125) + 75);
+		precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 125) + 75);
 	} else if (currentLevel == LEVEL_SIBERIA) {
-		D_80153BD0[arg0].unk4 = (s16)((func_800038E0_44E0() % 75) + 25);
+		precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 75) + 25);
 	}
 }
 
-void func_800E2830_F17E0(void) {
-	u8 i;
-	s16 value;
-	s32 velocity;
-	s16 didShrink;
+// US func_800E2830_F17E0
+void UpdatePrecipitation(void) {
+	u8 particleIndex;
+	s16 timerOrSway;
+	s32 fallSpeed;
+	s16 removedParticle;
 	s32 xOffset;
-	u8 *timer;
-	didShrink = 0;
-	timer = &D_8013E408_14D3B8;
-	value = *timer;
-	if (value == 5) {
-		if (D_80154300 < D_80154308) {
-			func_800E2750_F1700(D_80154300);
-			D_80154300++;
+	u8 *spawnTimer;
+	removedParticle = 0;
+	spawnTimer = &precipitationSpawnTimer;
+	timerOrSway = *spawnTimer;
+	if (timerOrSway == 5) {
+		if (precipitationParticleCount < precipitationTargetCount) {
+			ResetPrecipitationParticle(precipitationParticleCount);
+			precipitationParticleCount++;
 		}
-		*timer = 0;
+		*spawnTimer = 0;
 	} else {
-		*timer = value + 1;
+		*spawnTimer = timerOrSway + 1;
 	}
 
-	D_80154080 = (s8)(Atan2s(D_80153B90.z, D_80153B90.x) / 2048);
-	if ((D_80154080 >= 8) && (D_80154080 < 16)) {
-		D_80154080 = 15 - D_80154080;
-	} else if ((D_80154080 < -7) && (D_80154080 >= -15)) {
-		D_80154080 = -15 - D_80154080;
-	} else if ((D_80154080 == 16) || (D_80154080 == -16)) {
-		D_80154080 = 0;
+	precipitationSlant = (s8)(Atan2s(D_80153B90.z, D_80153B90.x) / 2048);
+	if ((precipitationSlant >= 8) && (precipitationSlant < 16)) {
+		precipitationSlant = 15 - precipitationSlant;
+	} else if ((precipitationSlant < -7) && (precipitationSlant >= -15)) {
+		precipitationSlant = -15 - precipitationSlant;
+	} else if ((precipitationSlant == 16) || (precipitationSlant == -16)) {
+		precipitationSlant = 0;
 	}
 
-	if ((D_80154082.r < D_801541F0.r) && (D_801541F0.r >= 3)) {
-		D_801541F0.r -= 3;
-	} else if ((D_801541F0.r < D_80154082.r) && (D_801541F0.r < 0xFD)) {
-		D_801541F0.r += 3;
+	if ((precipitationTargetColor.r < precipitationColor.r) && (precipitationColor.r >= 3)) {
+		precipitationColor.r -= 3;
+	} else if ((precipitationColor.r < precipitationTargetColor.r) && (precipitationColor.r < 0xFD)) {
+		precipitationColor.r += 3;
 	}
 
-	if ((D_80154082.g < D_801541F0.g) && (D_801541F0.g >= 3)) {
-		D_801541F0.g -= 3;
-	} else if ((D_801541F0.g < D_80154082.g) && (D_801541F0.g < 0xFD)) {
-		D_801541F0.g += 3;
+	if ((precipitationTargetColor.g < precipitationColor.g) && (precipitationColor.g >= 3)) {
+		precipitationColor.g -= 3;
+	} else if ((precipitationColor.g < precipitationTargetColor.g) && (precipitationColor.g < 0xFD)) {
+		precipitationColor.g += 3;
 	}
 
-	if ((D_80154082.b < D_801541F0.b) && (D_801541F0.b >= 3)) {
-		D_801541F0.b -= 3;
-	} else if ((D_801541F0.b < D_80154082.b) && (D_801541F0.b < 0xFD)) {
-		D_801541F0.b += 3;
+	if ((precipitationTargetColor.b < precipitationColor.b) && (precipitationColor.b >= 3)) {
+		precipitationColor.b -= 3;
+	} else if ((precipitationColor.b < precipitationTargetColor.b) && (precipitationColor.b < 0xFD)) {
+		precipitationColor.b += 3;
 	}
 
-	for (i = 0; i < D_80154300; i++) {
+	for (particleIndex = 0; particleIndex < precipitationParticleCount; particleIndex++) {
 
 		if (currentLevel == LEVEL_SIBERIA) {
-			value = sins((u16)(i + D_80052A8C) << 11);
-			velocity = (u16)D_80153BD0[i].unk4;
-			xOffset = (s16)((((f32)value / 32768.0) * (D_80154300 / 5 + 0x10)) + ((D_80154080 * velocity * 2) >> 4));
+			timerOrSway = sins((u16)(particleIndex + D_80052A8C) << 11);
+			fallSpeed = (u16)precipitationParticles[particleIndex].fallSpeed;
+			xOffset = (s16)((((f32)timerOrSway / 32768.0) * (precipitationParticleCount / 5 + 0x10)) + ((precipitationSlant * fallSpeed * 2) >> 4));
 		} else {
-			velocity = (u16)D_80153BD0[i].unk4;
-			xOffset = (s16)((s32)((u32)velocity * D_80154080 * 2) >> 4);
+			fallSpeed = (u16)precipitationParticles[particleIndex].fallSpeed;
+			xOffset = (s16)((s32)((u32)fallSpeed * precipitationSlant * 2) >> 4);
 		}
 
 		xOffset &= 0xFFFF;
-		D_80153BD0[i].unk0 += xOffset;
-		D_80153BD0[i].unk2 += velocity;
+		precipitationParticles[particleIndex].x += xOffset;
+		precipitationParticles[particleIndex].y += fallSpeed;
 
-		if (screenHeight * 0x10 < D_80153BD0[i].unk2) {
-			if ((D_80154308 < D_80154300) && (didShrink == 0)) {
-				didShrink = 1;
-				D_80154300--;
-				if (D_80154300 != i) {
-					D_80153BD0[i] = D_80153BD0[D_80154300];
-					i--;
+		if (screenHeight * 0x10 < precipitationParticles[particleIndex].y) {
+			if ((precipitationTargetCount < precipitationParticleCount) && (removedParticle == 0)) {
+				removedParticle = 1;
+				precipitationParticleCount--;
+				if (precipitationParticleCount != particleIndex) {
+					precipitationParticles[particleIndex] = precipitationParticles[precipitationParticleCount];
+					particleIndex--;
 				}
 			} else {
-				func_800E2750_F1700(i);
+				ResetPrecipitationParticle(particleIndex);
 			}
 		} else {
-			if ((displayWidth * 0x10) < D_80153BD0[i].unk0) {
-				D_80153BD0[i].unk0 = 0;
+			if ((displayWidth * 0x10) < precipitationParticles[particleIndex].x) {
+				precipitationParticles[particleIndex].x = 0;
 				if (currentLevel == LEVEL_JAVA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 100) + 0x4B);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 100) + 0x4B);
 				} else if (currentLevel == LEVEL_SIBERIA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 75) + 0x19);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 75) + 0x19);
 				}
-			} else if (D_80153BD0[i].unk0 < 0) {
-				D_80153BD0[i].unk0 = displayWidth * 0x10;
+			} else if (precipitationParticles[particleIndex].x < 0) {
+				precipitationParticles[particleIndex].x = displayWidth * 0x10;
 				if (currentLevel == LEVEL_JAVA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 100) + 0x4B);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 100) + 0x4B);
 				} else if (currentLevel == LEVEL_SIBERIA) {
-					D_80153BD0[i].unk4 = (s16)((func_800038E0_44E0() % 75) + 0x19);
+					precipitationParticles[particleIndex].fallSpeed = (s16)((func_800038E0_44E0() % 75) + 0x19);
 				}
 			}
 		}
@@ -10389,7 +10408,8 @@ void func_800E2830_F17E0(void) {
 	}
 }
 
-void func_800E2DB4_F1D64(void) {
+// US func_800E2DB4_F1D64
+void SetPrecipitationRenderState(void) {
 	gDPPipeSync(displayListCursor++);
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
@@ -10401,31 +10421,31 @@ void func_800E2DB4_F1D64(void) {
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
 }
 
-void func_800E2ED4_F1E84(void) {
-	Unk800311A0 *entry;
-	s32 scroll;
-	u8 i;
+// US func_800E2ED4_F1E84
+void DrawRain(void) {
+	s32 textureS;
+	u8 particleIndex;
 
 	if (D_801493CC == 0) {
-		func_800E2DB4_F1D64();
+		SetPrecipitationRenderState();
 
-		if (D_80154080 < 0) {
-			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E480[0 - D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
-			scroll = 0x200;
+		if (precipitationSlant < 0) {
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(rainStreakTextures[0 - precipitationSlant]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+			textureS = 0x200;
 		} else {
-			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100E480[D_80154080]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
-			scroll = 0;
+			gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(rainStreakTextures[precipitationSlant]), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
+			textureS = 0;
 		}
 
 		gDPPipeSync(displayListCursor++);
 
-		for (i = 0; i < D_80154300; i++) {
+		for (particleIndex = 0; particleIndex < precipitationParticleCount; particleIndex++) {
 
-			gDPSetPrimColor(displayListCursor++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0x23);
+			gDPSetPrimColor(displayListCursor++, 0, 0, precipitationColor.r, precipitationColor.g, precipitationColor.b, 0x23);
 
 			gDPPipeSync(displayListCursor++);
 
-			gSPTextureRectangle(displayListCursor++, ((D_80153BD0[i].unk0 >> 4) * 4), ((D_80153BD0[i].unk2 >> 4) * 4), (((D_80153BD0[i].unk0 >> 4) + 0x10) << 2), (((D_80153BD0[i].unk2 >> 4) + 0x10) << 2), G_TX_RENDERTILE, scroll, 0, 0x0400, 0x0400);
+			gSPTextureRectangle(displayListCursor++, ((precipitationParticles[particleIndex].x >> 4) * 4), ((precipitationParticles[particleIndex].y >> 4) * 4), (((precipitationParticles[particleIndex].x >> 4) + 0x10) << 2), (((precipitationParticles[particleIndex].y >> 4) + 0x10) << 2), G_TX_RENDERTILE, textureS, 0, 0x0400, 0x0400);
 
 			gDPPipeSync(displayListCursor++);
 
@@ -10433,51 +10453,52 @@ void func_800E2ED4_F1E84(void) {
 	}
 }
 
-void func_800E32C4_F2274(void) {
-	Unk800311A0 *entry;
-	u16 tileSize;
-	s32 temp;
+// US func_800E32C4_F2274
+void DrawSnow(void) {
+	PrecipitationParticle *particles;
+	u16 fallSpeed;
+	s32 textureStep;
 	s32 widthShift;
 	s32 heightShift;
-	s32 scale;
-	s32 i;
+	s32 spriteSize;
+	s32 particleIndex;
 
 	if (D_801493CC == 0) {
-		func_800E2DB4_F1D64();
+		SetPrecipitationRenderState();
 
 		gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(D_100AD70), G_IM_FMT_I, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD);
 		gDPPipeSync(displayListCursor++);
 
-		entry = D_80153BD0;
-		for (i = 0; i < D_80154300; i++) {
-			gDPSetPrimColor(displayListCursor++, 0, 0, D_801541F0.r, D_801541F0.g, D_801541F0.b, 0xDC);
+		particles = precipitationParticles;
+		for (particleIndex = 0; particleIndex < precipitationParticleCount; particleIndex++) {
+			gDPSetPrimColor(displayListCursor++, 0, 0, precipitationColor.r, precipitationColor.g, precipitationColor.b, 0xDC);
 			gDPPipeSync(displayListCursor++);
 
-			tileSize = entry[i].unk4;
+			fallSpeed = particles[particleIndex].fallSpeed;
 			widthShift = 4;
-			if (tileSize < 0x28) {
+			if (fallSpeed < 0x28) {
 				heightShift = 0xB;
-				scale = 2;
-			} else if (tileSize < 0x41) {
+				spriteSize = 2;
+			} else if (fallSpeed < 0x41) {
 				widthShift = 3;
 				heightShift = 0xB;
-				scale = 3;
-			} else if (tileSize < 0x50) {
+				spriteSize = 3;
+			} else if (fallSpeed < 0x50) {
 				widthShift = 2;
 				heightShift = 0xB;
-				scale = 4;
-			} else if (tileSize < 0x5F) {
+				spriteSize = 4;
+			} else if (fallSpeed < 0x5F) {
 				widthShift = 3;
 				heightShift = 0xA;
-				scale = 5;
+				spriteSize = 5;
 			} else {
 				widthShift = 1;
 				heightShift = 0xB;
-				scale = 8;
+				spriteSize = 8;
 			}
 
-			temp = widthShift << heightShift;
-			gSPTextureRectangle(displayListCursor++, (entry[i].unk0 >> 4) * 4, (entry[i].unk2 >> 4) * 4, ((entry[i].unk0 >> 4) + scale) * 4, ((entry[i].unk2 >> 4) + scale) * 4, G_TX_RENDERTILE, 0, 0, temp, temp);
+			textureStep = widthShift << heightShift;
+			gSPTextureRectangle(displayListCursor++, (particles[particleIndex].x >> 4) * 4, (particles[particleIndex].y >> 4) * 4, ((particles[particleIndex].x >> 4) + spriteSize) * 4, ((particles[particleIndex].y >> 4) + spriteSize) * 4, G_TX_RENDERTILE, 0, 0, textureStep, textureStep);
 			gDPPipeSync(displayListCursor++);
 
 		}
@@ -11538,11 +11559,11 @@ void func_800E72A0_F6250(void)
 {
 	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x1E) == 0)
 	{
-		func_800E2830_F17E0();
+		UpdatePrecipitation();
 	}
 	else if (currentLevel == LEVEL_SIBERIA)
 	{
-		func_800E2830_F17E0();
+		UpdatePrecipitation();
 	}
 	func_800E1C10_F0BC0();
 	if (D_80052ACB == 0)

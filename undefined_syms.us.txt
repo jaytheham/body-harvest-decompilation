@@ -239,3 +239,6 @@ D_8014ED06 = D_8014ED04 + 0x2;
 /* CFE30.c */
 D_80153300_slotView = D_80153300;
 D_80156EDA_Draw = D_80156EDA;
+
+/* Java rain streak textures in the detailed Adam asset bank. */
+rainStreakTextures = 0x0100E480; /* US D_100E480 */

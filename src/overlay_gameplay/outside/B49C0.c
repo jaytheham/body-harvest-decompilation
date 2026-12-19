@@ -78,7 +78,7 @@ void ActivateBeacon(s32 arg0, s32 arg1) {
 // Check A-button press to activate beacon
 void func_800A5B30_B4AE0(s32 arg0, s16 arg1) {
 	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) != 0) &&
-		(D_80052B34->typeIndex == 0) &&
+		(D_80052B34->typeIndex == VEHICLE_ADAM) &&
 		(D_8004794C == 0) &&
 		(D_80048188 != 1)) {
 		ActivateBeacon((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
@@ -397,7 +397,7 @@ void func_800A68CC_B587C(void) {
 			D_80149398 = 0x6F;
 			D_801493A4 = -0x6F;
 			D_8014939C = 0x6F;
-			func_800B4050_C3000((sp2E >> 8) + 0x77, (sp2C >> 8) + 0x77, postData, 0);
+			ReloadTerrainRingBuffer((sp2E >> 8) + 0x77, (sp2C >> 8) + 0x77, postData, 0);
 
 			D_80052AE8.unk0 = sp2E;
 			D_80052AE8.unk4 = 4000.0f;
@@ -569,7 +569,7 @@ void DisplayBeacons(void) {
 			D_80052B40.unk0 = D_8014F80A >> 2;
 			D_80052B40.unk4 = D_8014F80C >> 2;
 
-			if ((func_800B9228_C81D8(D_8014F80A, D_8014F80C, D_80052B2C->unk0, D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) && (cullDisabled == 0)) {
+			if ((IsPointInsideCameraCone(D_8014F80A, D_8014F80C, D_80052B2C->unk0, D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) && (cullDisabled == 0)) {
 				beaconBaseDl = (u32)D_5046250;
 				beaconCoreDl = (u32)D_50468F0;
 				beaconRingDl = (u32)D_5046470;
@@ -943,7 +943,7 @@ void func_800A854C_B74FC(void)
 			deltaZ = (D_80052B34->positionZ - powerupItems[i].positionZ);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
-			sp78 = (D_80052B34->typeIndex == 0) ? 0x96 : 0x12C;
+			sp78 = (D_80052B34->typeIndex == VEHICLE_ADAM) ? 0x96 : 0x12C;
 
 			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
 			{

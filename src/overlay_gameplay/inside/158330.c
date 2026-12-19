@@ -6447,7 +6447,8 @@ void func_80071304_1593C4(void)
 	ptr[30] = (s8)var_a0_2;
 }
 
-void func_80071510_1595D0(void)
+// US func_80071510_1595D0 (src: GUESS, medium)
+void UpdateInsideLightingMode(void)
 {
 	if (((currentLevel == LEVEL_SIBERIA) && (func_8000726C_7E6C(2) == 0)) && (buildingInteriorToLoadId == 0x1E))
 	{
@@ -6636,7 +6637,7 @@ void func_80071F08_159FC8(void) {
 	s32 i;
 	s32 musicId;
 
-	func_8008B0AC_17316C();
+	InitInsideSpecialEffects();
 	D_800E65AC = 0;
 	D_800E65D4 = buildingInteriorToLoadId;
 	D_800E65F0 = 0;
@@ -6935,7 +6936,7 @@ void func_8007290C_15A9CC(void)
 			func_8007C8FC_1649BC();
 			func_80077B94_15FC54();
 			func_800784B8_160578();
-			func_80071510_1595D0();
+			UpdateInsideLightingMode();
 			func_8008B474_173534();
 		}
 
@@ -6943,7 +6944,7 @@ void func_8007290C_15A9CC(void)
 		func_8007568C_15D74C();
 		DrawPlayerAndShadow();
 		func_80074FF0_15D0B0();
-		func_8008B1A8_173268();
+		DrawInsideEffects();
 		func_80082B50_16AC10();
 		func_8008D900_1759C0();
 		func_8000B044_BC44();
@@ -7121,7 +7122,7 @@ void func_80072FB4_15B074(void) {
 	func_80077B94_15FC54();
 	func_800784B8_160578();
 	func_80073200_15B2C0();
-	func_80071510_1595D0();
+	UpdateInsideLightingMode();
 	func_80079330_1613F0();
 	func_8008B474_173534();
 }
@@ -8775,7 +8776,7 @@ void func_80077A5C_15FB1C(s32 arg0, s32 arg1) {
 		break;
 	case 7:
 	case 8:
-		func_80089794_171854(D_800E66A8[arg0].handleBytes[1]);
+		StopInsideJetStreamEffect(D_800E66A8[arg0].handleBytes[1]);
 		break;
 	case 4:
 	case 5:

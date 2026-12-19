@@ -893,7 +893,7 @@ void func_8008CF2C_174FEC(void) {
 			interiorStateFlags |= 0x80000;
 			return;
 		default:
-			if (((D_80052B34->typeIndex != 0) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
+			if (((D_80052B34->typeIndex != VEHICLE_ADAM) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
 				D_80050AD4 = slots[selectedIndex.word];
 			}
 			interiorStateFlags &= ~2;
@@ -942,7 +942,7 @@ void func_8008D900_1759C0(void) {
 	if (func_80017B78_18778() == 1) {
 		func_8008BAFC_173BBC();
 	} else {
-		if (D_80052B34->typeIndex == 0) {
+		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 			if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 				func_8008BB4C_173C0C();
 			} else {

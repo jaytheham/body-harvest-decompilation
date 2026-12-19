@@ -258,11 +258,10 @@ def build(args):
                                   paths["assets"], paths["src"], f'{paths["src"]}/libultra/audio')]
     libultra_sources = {}
     libultra_includes = []
-    if args.version == "us":
-        sources_file = ROOT / "src/libultra/sources.json"
-        if sources_file.exists():
-            libultra_sources = json.loads(sources_file.read_text(encoding="utf-8"))
-            libultra_includes = ["-Isrc/libultra/include", "-Isrc/libultra/include/PR", "-Isrc/libultra"]
+    sources_file = ROOT / "src/libultra/sources.json"
+    if sources_file.exists():
+        libultra_sources = json.loads(sources_file.read_text(encoding="utf-8"))
+        libultra_includes = ["-Isrc/libultra/include", "-Isrc/libultra/include/PR", "-Isrc/libultra"]
     if args.non_matching:
         cflags.append("-DNON_MATCHING")
     env = compiler_env()
@@ -399,15 +398,14 @@ def build(args):
         quiet=args.quiet)
     ldflags = ["-T", paths["ld"], "-T", paths["undefined"], "-T", undefined_auto,
                "-Map", f'{paths["build"]}/bh.{args.version}.map', "--no-check-sections"]
-    if args.version == "us":
-        # Only bh.ld selects sections from libultra_rom.a; bh.eu.ld links libultra from extracted asm.
-        library = ROOT / "build/lib/libultra_rom.a"
-        library.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / "lib/libultra_rom.a", library)
-        run([sys.executable, "tools/set_o32abi_bit.py", "--quiet", library], quiet=args.quiet)
-        ldflags.append("build/lib/libultra_rom.a")
-        for symbol in ("osViGetCurrentLine", "osAiGetLength", "osPiGetStatus", "__osLeoInterrupt", "guTranslate"):
-            ldflags += ["-u", symbol]
+    # Both linker scripts select the handwritten libultra objects (lib subsegments) from libultra_rom.a in the build folder.
+    library = build_dir / "lib/libultra_rom.a"
+    library.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "lib/libultra_rom.a", library)
+    run([sys.executable, "tools/set_o32abi_bit.py", "--quiet", library], quiet=args.quiet)
+    ldflags.append(f'{paths["build"]}/lib/libultra_rom.a')
+    for symbol in ("osViGetCurrentLine", "osAiGetLength", "osPiGetStatus", "__osLeoInterrupt", "guTranslate"):
+        ldflags += ["-u", symbol]
     ldflags += ["-o", elf]
     print("Linking ROM...", flush=True)
     run([linker, *ldflags], quiet=args.quiet)

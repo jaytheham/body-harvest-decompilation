@@ -780,7 +780,7 @@ void func_802D5058_2B7488(void) {
 
 	if ((f64)blend != -1.0) {
 		Unk80031620 *levelColors;
-		lighting = (s32)((f64)(200 - D_80154300) * 0.3 + 920.0);
+		lighting = (s32)((f64)(200 - precipitationParticleCount) * 0.3 + 920.0);
 		D_800313F8_31FF8 = (s32)((f32)lighting + ((f32)(0x3B6 - lighting)) * blend);
 		levelColors = D_80031620_32220;
 		levelColors = &levelColors[currentLevel - 1];
@@ -821,24 +821,24 @@ void func_802D5754_2B7B84(void) {
 
 	snowThickness = (GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ) >> 8) - waterLevel;
 	snowThickness = (snowThickness >> 2) >= 11 ? (snowThickness >> 2) : 10;
-	func_800E2720_F16D0(snowThickness);
+	SetPrecipitationIntensity(snowThickness);
 	if (currentShieldWallIndex != 0) {
-		D_800313F8_31FF8 = (s32)((f64)(200 - D_80154300) * 0.2 + 940.0);
+		D_800313F8_31FF8 = (s32)((f64)(200 - precipitationParticleCount) * 0.2 + 940.0);
 	}
 
     // water is normally height 192, but in stage 3 raises to 1024 so the lake will be full
 	if (currentShieldWallIndex == 2) {
 		waterLevel = 0x400;
-		func_800E2720_F16D0(0x4B0);
+		SetPrecipitationIntensity(0x4B0);
 	} else {
 		waterLevel = 0xC0;
 	}
 
 	if (func_8000726C_7E6C(0x20ULL) != 0) {
-		func_800E2720_F16D0(0x4B0);
+		SetPrecipitationIntensity(0x4B0);
 	}
 	if (func_8000726C_7E6C(0x1AULL) != 0) {
-		func_800E2720_F16D0(8);
+		SetPrecipitationIntensity(8);
 	}
 	if (func_8000726C_7E6C(0x1BULL) != 0) {
 		func_800073B8_7FB8(0x1BULL);
@@ -849,7 +849,7 @@ void func_802D5754_2B7B84(void) {
     // this is set during the boss fight setup cutscene, removes this func from callback queue
 	if (D_80157FA8 == 1) {
 		DequeueCallback(func_802D5754_2B7B84);
-		func_800E2720_F16D0(0);
+		SetPrecipitationIntensity(0);
 	}
 
 	if (D_802E3094 == 1) {
@@ -878,7 +878,7 @@ void func_802D5980_2B7DB0(void)
 	}
 	else
 	{
-		func_8011C080_12B030(0x67);
+		DestroyBuilding(0x67);
 	}
 	vehicleInstances[30].flags |= VEHICLE_FLAG_SHIELDED; // the locomov Black Adam steals
 	D_80157FA8 = 0;
@@ -906,7 +906,7 @@ void func_802D5980_2B7DB0(void)
 	{
 		if (buildingInstances[j].yCoord >= 0x2711)
 		{
-			func_8011C080_12B030(j);
+			DestroyBuilding(j);
 		}
 	}
 
@@ -917,10 +917,10 @@ void func_802D5980_2B7DB0(void)
 		buildingInstances[80].humansInside = 0;
 		buildingInstances[65].humansInside = 0;
 		buildingInstances[86].humansInside = 0;
-		func_8011C080_12B030(0x45);
-		func_8011C080_12B030(0x50);
-		func_8011C080_12B030(0x41);
-		func_8011C080_12B030(0x56);
+		DestroyBuilding(0x45);
+		DestroyBuilding(0x50);
+		DestroyBuilding(0x41);
+		DestroyBuilding(0x56);
 	}
 
 	if (func_8000726C_7E6C(0x14) != 0)
@@ -951,7 +951,7 @@ void MakeTrainVulnerable(void)
 		AlienInstance *alien;
 		new_var = D_8014D408[i];
 		alien = &alienInstances[new_var];
-		if ((alien->typeIndex == 1) && (alien->unk24 == 1))
+		if ((alien->typeIndex == ALIEN_HUMAN) && (alien->unk24 == 1))
 		{
 			func_80088760_97710(alien);
 		}
@@ -1018,8 +1018,8 @@ void func_802D5C24_2B8054(void) {
 void func_802D5F28_2B8358(void) {
 	static s32 actorIndex;
 
-	if (D_80157F94 != 0xFF) { // keep checking until Black Adam despawns
-		if (alienInstances[D_80157F94].typeIndex == 0) {
+	if (D_80157F94 != 0xFF) {
+		if (alienInstances[D_80157F94].typeIndex == ALIEN_NULL) { // keep checking until Black Adam despawns
 			D_80157F94 = 0xFF;
 		} else {
 			func_800800E4_8F094(D_80157F94);
@@ -1183,7 +1183,7 @@ void func_802D64DC_2B890C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	{
 		if (buildingInstances[arg0].hitPoints > 0)
 		{
-			func_8011C080_12B030(arg0);
+			DestroyBuilding(arg0);
 			goto end;
 		}
 	}
@@ -1362,15 +1362,14 @@ void func_802D6CA0_2B90D0(void) {
 	if (temp < 0xC8) {
 		func_8009BF64_AAF14((u16)temp); // drawTimer
 	}
-	// if player is in type 5 (Hangman B) and lands on rig...
-	if ((D_80052B34->typeIndex == 5) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING)) {
+	if ((D_80052B34->typeIndex == VEHICLE_SIBERIA_HANGMAN_B) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING)) {
 		if (D_802E309C == -1) {
 			D_802E309C = func_800FAE60_109E10(D_80052B34);
 		}
 		{
 			gridX = D_80052B34->positionX >> 8;
 			gridZ = D_80052B34->positionZ >> 8;
-			buildingType = func_8011D260_12C210((s8)gridX, (s8)gridZ);
+			buildingType = FindActiveBuildingAtTile((s8)gridX, (s8)gridZ);
 		}
 
 		// check which quadrant of the rig player landed on- only spawn humans if landed in the helipad area
@@ -1464,7 +1463,7 @@ void func_802D7114_2B9544(void) {
 	}
 
 	v1 = D_802E309C;
-	if ((v1 != -1) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING) && (D_80052B34->typeIndex == 0)) {
+	if ((v1 != -1) && (D_80052B34->flags & VEHICLE_FLAG_ON_BUILDING) && (D_80052B34->typeIndex == VEHICLE_ADAM)) {
 		func_80123AC4_132A74(&vehicleInstances[v1]);
 	} else {
 		D_80052B34->flags |= VEHICLE_FLAG_AIRBORNE;
@@ -1522,7 +1521,7 @@ s32 func_802D7398_2B97C8(void) {
 		break;
 	case 1:
 		if (D_80157F8E == 5) {
-			func_8011C080_12B030(0x96); // destroy alpha 1 building (instance 150)
+			DestroyBuilding(0x96); // instance 150 is alpha-1!
 		}
 		if (D_80157F8E++ >= 0x15) {
 			D_80157F8E = 0;
@@ -1691,7 +1690,7 @@ void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	}
 	if (sp5F == 2) {
 		if (func_800879A4_96954(arg0, 0x3C, 0) != 0) {
-			if (D_80052B34->typeIndex != 0) {
+			if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 				func_80137468_146418(arg0, 0x258);
 				sp58 = (f32)((f32)sins((alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
@@ -1778,7 +1777,7 @@ void func_802D7CD4_2BA104(u8 arg0) {
 	if (!(alienInstances[arg0].flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD))) {
 		dist = (D_80052B34->positionX - alienInstances[arg0].positionX) * (D_80052B34->positionX - alienInstances[arg0].positionX);
 		dist += (D_80052B34->positionZ - alienInstances[arg0].positionZ) * (D_80052B34->positionZ - alienInstances[arg0].positionZ);
-		if ((!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && D_80052B34->typeIndex == 0 && dist < 0x186A0) || (D_80052B34->typeIndex != 0 && dist < 0x493E0)) {
+		if ((!(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && D_80052B34->typeIndex == VEHICLE_ADAM && dist < 0x186A0) || (D_80052B34->typeIndex != VEHICLE_ADAM && dist < 0x493E0)) {
 			if (alienInstances[arg0].desiredDirection < alienInstances[arg0].direction) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 			} else {
@@ -1872,7 +1871,7 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 				negative = -arg1;
 			}
 				if (negative >= 0x9C5 && alien->animCounter == 2 && D_8014DD50[arg5].unkE < 2) {
-					if (D_80052B34->typeIndex != 0) {
+					if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 						func_80137468_146418(arg0, 0x258);
 						sp5C = (f32)((f64)(f32)sins(alien->unk6 - 0x6000) / 32768.0);
 						CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ,
@@ -1942,7 +1941,7 @@ void func_802D84B0_2BA8E0(u8 arg0) {
 		func_80086230_951E0(arg0, rootJoint, 0x2000);
 	}
 
-	if (D_80052B34->typeIndex == 0) {
+	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		func_800877E8_96798(arg0, 0xFA, 0x12C);
 	} else {
 		func_800877E8_96798(arg0, 0x1F4, 0x320);
@@ -2357,7 +2356,7 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 		alien->flags &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 		if (alien->flags & ALIEN_FLAG_PLAYER) {
 				if ((func_80084FE8_93F98(arg0, 0x400) != 0) && (distance < 0xBB8) && (func_800871CC_9617C(arg0, 1, 0x28) != 0)) {
-				if (D_80052B34->typeIndex == 0) {
+				if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 					alien->unk1E = 0x14;
 				} else {
 					alien->unk1E = 0xA;
@@ -2718,7 +2717,7 @@ void func_802DAD00_2BD130(u8 arg0) {
 								alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
 
 			if (sp3A != 0xFF) {
-				if (alienInstances[sp3A].typeIndex == 0x1A) {
+				if (alienInstances[sp3A].typeIndex == ALIEN_PROCESSOR) {
 					alienInstances[sp3A].unk24 -= 1;
 				}
 			}
@@ -3419,7 +3418,7 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 				func_80122524_1314D4((EntityInstance *)D_80052B34, weaponTable[61].unk2 * 4, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 				directionX = (f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
 				directionZ = -((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-				if (D_80052B34->typeIndex == 0) {
+				if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 100.0f);
 					func_80137468_146418(arg0, 0x134);
 					func_80137468_146418(arg0, 2);
@@ -3585,11 +3584,11 @@ void func_802DD668_2BFA98(u8 arg0) {
 
 	// some of this logic may be unused, why would vehicletype matter to the snowbeast?
 	activationRange = 0x190;
-	if (D_80052B34->typeIndex == 1) {} // APC
-	if (D_80052B34->typeIndex == 2) {} // dozer
-	if (D_80052B34->typeIndex == 3) {} // glitchy APC
+	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_APC) {}
+	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_DOZER) {}
+	if (D_80052B34->typeIndex == VEHICLE_SIBERIA_UNUSED) {} // glithcy APC
 	alienType = &alienTypes[typeIndex];
-	if (D_80052B34->typeIndex != 0 && alienInstances[arg0].speed > 0) {
+	if (D_80052B34->typeIndex != VEHICLE_ADAM && alienInstances[arg0].speed > 0) {
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKG) {
 			activationRange = 0x5DC;
 		} else {
@@ -3610,7 +3609,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 			ForceWalker(alienInstances[arg0].flags & 7, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 		} else {
 			alienInstances[arg0].unk48 = 0;
-			if (D_80052B34->typeIndex == 0 && playerDistance < 0x5DC) {
+			if (D_80052B34->typeIndex == VEHICLE_ADAM && playerDistance < 0x5DC) {
 				alienTypes[typeIndex].defaultSpeed = 0x200;
 			} else {
 				alienTypes[typeIndex].defaultSpeed = 0x480;
@@ -3708,7 +3707,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 			}
 		}
 	} else {
-		if (D_80052B34->typeIndex == 0 && playerDistance < 0x5DC) {
+		if (D_80052B34->typeIndex == VEHICLE_ADAM && playerDistance < 0x5DC) {
 			alienType->defaultSpeed = 0x200;
 		} else {
 			alienType->defaultSpeed = 0x300;
@@ -4111,7 +4110,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 		f32 sp60;
 		s32 pad58;
 
-		if (D_80052B34->typeIndex == 0x13) {
+		if (D_80052B34->typeIndex == VEHICLE_ALPHA_I) {
 			func_80102DDC_111D8C(D_80052B34, alien->desiredDirection, 0, 7.0f);
 		} else {
 			func_80102DDC_111D8C(D_80052B34, alien->desiredDirection, 0, 60.0f);
@@ -4478,7 +4477,7 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 		if (alien->flags & ALIEN_FLAG_UNKE) {
 			alien->flags &= ~ALIEN_FLAG_UNKE;
 			func_80122524_1314D4(D_80052B34, 1000, alien->positionX, alien->positionZ);
-			if (D_80052B34->typeIndex == 0x13) {
+			if (D_80052B34->typeIndex == VEHICLE_ALPHA_I) {
 				angle = alien->unk6;
 				func_80102DDC_111D8C(D_80052B34, angle, 0xFA0, 20.0f);
 			} else {
@@ -4748,7 +4747,7 @@ void func_802E0D48_2C3178(u8 arg0) {
 	alien = &alienInstances[arg0];
 	if (!(alien->flags & ALIEN_FLAG_DEAD)) {
 		parent = &alienInstances[alien->parentIndex];
-		if (parent->typeIndex == 0x1B) { // if doodlebug's parent is beelzebub/boss, decrease boss's "minioncount"
+		if (parent->typeIndex == ALIEN_SIBERIA_BEELZEBUB) { // if doodlebug's parent is beelzebub/boss, decrease boss's "minioncount"
 			parent->unk3C--;
 		}
 		if (alien->flags & ALIEN_FLAG_FALL) {

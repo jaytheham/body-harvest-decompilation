@@ -121,7 +121,7 @@ s16 func_80115F20_124ED0(s16 arg0, s16 arg1, s16 *arg2, s16 *arg3) {
 	s16 zStep;
 	s16 buildingType;
 
-	instanceId = func_8011D260_12C210(arg0 >> 8, arg1 >> 8);
+	instanceId = FindActiveBuildingAtTile(arg0 >> 8, arg1 >> 8);
 	if (instanceId == -1) {
 		*arg2 = -1;
 		*arg3 = -1;
@@ -147,7 +147,7 @@ s16 func_80115F20_124ED0(s16 arg0, s16 arg1, s16 *arg2, s16 *arg3) {
 			do {
 				x += xStep;
 				z += zStep;
-				testId = func_8011D260_12C210(x, z);
+				testId = FindActiveBuildingAtTile(x, z);
 				buildingType = buildingInstances[testId].buildingType;
 				if (buildingType != 0x1F) {
 					if (buildingType == D_8015EA28) {
@@ -165,7 +165,7 @@ s16 func_80115F20_124ED0(s16 arg0, s16 arg1, s16 *arg2, s16 *arg3) {
 		while (*arg3 == 0) {
 			x -= xStep;
 			z -= zStep;
-			testId = func_8011D260_12C210(x, z);
+			testId = FindActiveBuildingAtTile(x, z);
 			buildingType = buildingInstances[testId].buildingType;
 			if (buildingType != 0x1F) {
 				if (buildingType == D_8015EA28) {
@@ -222,7 +222,7 @@ void func_8011629C_12524C(BuildingInstance *start, s16 xStep, s16 zStep) {
 	while (TRUE) {
 		x += xStep;
 		z += zStep;
-		index = func_8011D260_12C210(x, z);
+		index = FindActiveBuildingAtTile(x, z);
 		count++;
 		if (index == -1) {
 			continue;
@@ -685,9 +685,9 @@ void func_8011694C_1258FC(void) {
 
 	switch (currentLevel) {
 	case LEVEL_GREECE:
-		D_8015EA54 = func_8011D260_12C210(0x40, -0x1C);
-		D_8015EA55 = func_8011D260_12C210(0x42, -0x1C);
-		D_8015EA56 = func_8011D260_12C210(0x43, -0x1C);
+		D_8015EA54 = FindActiveBuildingAtTile(0x40, -0x1C);
+		D_8015EA55 = FindActiveBuildingAtTile(0x42, -0x1C);
+		D_8015EA56 = FindActiveBuildingAtTile(0x43, -0x1C);
 		break;
 	case LEVEL_JAVA:
 		break;
@@ -862,7 +862,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 
 	for (alienId = 0; alienId != 0xFF; alienId++) {
 		cornerZ1 = alienInstances[alienId].typeIndex;
-		if (cornerZ1 < 3 || cornerZ1 == 0x20) {
+		if (cornerZ1 < ALIEN_FIRST_COMBAT_TYPE || cornerZ1 == ALIEN_MENTAL_HCU) {
 			continue;
 		}
 		radius = alienTypes[cornerZ1].unkC;
@@ -974,7 +974,7 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 	BuildingInstance *building;
 
 	doorData = D_8015FAD0[arg1].unk1E;
-	if (arg0->typeIndex != 0) {
+	if (arg0->typeIndex != VEHICLE_ADAM) {
 		return;
 	}
 
@@ -1205,7 +1205,7 @@ void func_80118774_127724(void) {
 	queueCount = 0;
 
 	if ((currentLevel == LEVEL_JAVA) && (D_80159320 & 0x800000)) {
-		D_80159DDF = func_8011D260_12C210(-0x10, 0x4D);
+		D_80159DDF = FindActiveBuildingAtTile(-0x10, 0x4D);
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
 		D_80159DE4 = 0;
@@ -1258,7 +1258,7 @@ void func_80118774_127724(void) {
 				halfZ = buildingTypes[typeIndex].unk12;
 			}
 
-			visible = (s16)func_800B960C_C85BC(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2);
+			visible = (s16)IsRectangleVisibleFromCamera(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2);
 			if (func_801184F4_1274A4(building)) {
 				visible = 1;
 			}
@@ -1710,7 +1710,7 @@ void func_8011A2A0_129250(void) {
 
 	if ((D_80052B34->positionX >= 0x5701) && (D_80052B34->positionX < 0x6000)) {
 		if ((D_80052B34->positionZ >= 0x5001) && (D_80052B34->positionZ < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
-			index = func_8011D260_12C210(0x5B, 0x5C);
+			index = FindActiveBuildingAtTile(0x5B, 0x5C);
 			if (index != -1) {
 				building = &buildingInstances[index];
 				D_80158E78 = NULL;
@@ -2299,7 +2299,8 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 	inst->statusFlags |= 0x10;
 }
 
-void func_8011C080_12B030(u8 arg0)
+// US func_8011C080_12B030
+void DestroyBuilding(u8 arg0)
 {
 	buildingInstances[arg0].hitPoints = 0;
 	buildingInstances[arg0].unk10 = 0;
@@ -2700,7 +2701,7 @@ void func_8011CDA4_12BD54(void) {
 			} else {
 				for (xCell = (inst->xCoord - xHalfSize) >> 8; xCell <= ((inst->xCoord + xHalfSize - 1) >> 8); xCell++) {
 					for (zCell = (inst->zCoord - zHalfSize) >> 8; zCell <= ((inst->zCoord + zHalfSize - 1) >> 8); zCell++) {
-						if (func_8011D260_12C210((s8)xCell, (s8)zCell) != -1) {
+						if (FindActiveBuildingAtTile((s8)xCell, (s8)zCell) != -1) {
 							inst->hitPoints = 0;
 						}
 						func_8011CC40_12BBF0((u8)xCell, (u8)zCell, (u8)i);
@@ -2774,7 +2775,8 @@ s32 func_8011D19C_12C14C(s8 arg0, s8 arg1) {
 	}
 }
 
-s32 func_8011D260_12C210(s8 arg0, s8 arg1) {
+// US func_8011D260_12C210
+s32 FindActiveBuildingAtTile(s8 arg0, s8 arg1) {
 	s32 temp_v0;
 
 	temp_v0 = func_8011D19C_12C14C(arg0, arg1);
@@ -2794,7 +2796,7 @@ s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
 	s32 index;
 	BuildingInstance *inst;
 	BuildingType *type;
-	index = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
+	index = FindActiveBuildingAtTile((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if (index == (-1))
 	{
 		return -1;
@@ -3127,7 +3129,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 			break;
 		case LEVEL_JAVA:
 			if ((buildingTypes[inst->buildingType].model == D_A014AD8) && (localX > 26.0f) && (localX < 38.0f) && (localZ > 55.0f)) {
-				if ((func_8011D260_12C210(0x45, 0x12) != (s32)(inst - buildingInstances)) || (func_8000726C_7E6C((u64)0xFULL) != 0)) {
+				if ((FindActiveBuildingAtTile(0x45, 0x12) != (s32)(inst - buildingInstances)) || (func_8000726C_7E6C((u64)0xFULL) != 0)) {
 					*arg2 = 0;
 				}
 			} else if ((buildingTypes[inst->buildingType].model == D_A01EC58) && (localX > 21.0f) && (localX < 43.0f) && (localZ > 51.0f)) {
@@ -3191,7 +3193,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 s32 func_8011E6FC_12D6AC(s16 arg0, s16 arg1, s16 *arg2) {
 	s32 temp_v0;
 
-	temp_v0 = func_8011D260_12C210((s8)(arg0 >> 8), (s8)(arg1 >> 8));
+	temp_v0 = FindActiveBuildingAtTile((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if (temp_v0 == -1) {
 		*arg2 = (s16)(GetTerrainHeightFixed(arg0, arg1) >> 8);
 		return -1;
@@ -3397,7 +3399,7 @@ void func_8011EFBC_12DF6C(void *arg0, s16 arg1) {
 }
 
 void func_8011F094_12E044(BuildingInstance *arg0) {
-	if ((arg0 == &buildingInstances[func_8011D260_12C210(-0x21, 0x38)]) && (arg0->unkD != 2)) {
+	if ((arg0 == &buildingInstances[FindActiveBuildingAtTile(-0x21, 0x38)]) && (arg0->unkD != 2)) {
 		arg0->unkD = 1;
 	}
 
@@ -3729,14 +3731,14 @@ void func_801206B0_12F660(void) {
 
 		do {
 			zCell++;
-			idx = func_8011D260_12C210(xCell, zCell);
+			idx = FindActiveBuildingAtTile(xCell, zCell);
 			instA = &buildingInstances[idx];
 		} while (idx == -1 || buildingTypes[instA->buildingType].model != D_A01F868);
 
 		zCell = playerVehicle->positionZ >> 8;
 		do {
 			zCell--;
-			idx = func_8011D260_12C210(xCell, zCell);
+			idx = FindActiveBuildingAtTile(xCell, zCell);
 			instB = &buildingInstances[idx];
 		} while (idx == -1 || buildingTypes[instB->buildingType].model != D_A01F868);
 
@@ -4033,14 +4035,14 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 }
 
 void func_801219A4_130954(VehicleInstance *arg0, s16 arg1) {
-	func_8011D260_12C210(0x45, 0x12);
+	FindActiveBuildingAtTile(0x45, 0x12);
 	func_80102D00_111CB0(arg0, -50.0f, 30.0f, 0.0f);
 	func_8012D808_13C7B8(arg1);
 	D_80048178 = -10;
 }
 
 void func_801219F4_1309A4(void* arg0, s16 arg1) {
-	func_8011D260_12C210(0x45, 0x12);
+	FindActiveBuildingAtTile(0x45, 0x12);
 	if (arg0 == &weaponTable[20]) {
 		D_80048178 = 0x14;
 		func_8012D84C_13C7FC();
@@ -4053,7 +4055,7 @@ void func_80121A64_130A14(BuildingInstance *arg0) {
 	static s16 D_80140AA0_14FA50 = 0;
 	BuildingInstance *building;
 
-	building = &buildingInstances[func_8011D260_12C210(0x45, 0x12)];
+	building = &buildingInstances[FindActiveBuildingAtTile(0x45, 0x12)];
 
 	func_8011FA90_12EA40(arg0, 6, 0, 0x195, 0x11B, 0x32, 0xA, 0x36, 0xF);
 	if (arg0 != building) {
