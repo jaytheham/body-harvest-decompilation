@@ -59,6 +59,8 @@ typedef struct {
 	RingEntry ring[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
 	EffectRgb light[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
 	TerrainDrawTile drawTiles[TERRAIN_MAX_WIDTH * TERRAIN_MAX_WIDTH + 1];
+	/* Map index and slope key behind each ring color that UpdateTerrainRingColors wrote. */
+	u32 colorStamps[TERRAIN_MAX_RING][TERRAIN_MAX_RING];
 } TerrainExpansion;
 
 typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) <= EXPANSION_FRAMEBUFFER_C) ? 1 : -1];
@@ -1020,11 +1022,29 @@ static void terrainLightScale(s32 dx, s32 dz, s32 underwater, f32 scale[3]) {
 	}
 }
 
-void func_800B2CF0_C1CA0(u8 *heights, u8 *color, u8 *result) {
+/* Slope lighting cache shared by full ring refreshes and the ring scroll edges. The light
+ * direction is fixed, and the level selects the tint pair. Level IDs start at one, so a
+ * zero-initialized entry cannot match a valid key. */
+static struct {
+	s32 key;
 	f32 scale[3];
+} terrainLighting[128];
 
-	terrainLightScale(heights[3] - heights[1], heights[4] - heights[0],
-					  heights[2] * 32 < waterLevel, scale);
+static f32 *cachedTerrainLightScale(s32 dx, s32 dz, s32 underwater) {
+	s32 key = (currentLevel << 15) | ((dx + 63) << 8) | ((dz + 63) << 1) | underwater;
+	s32 slot = (dx * 7 + dz * 11 + underwater * 64) & 127;
+
+	if (terrainLighting[slot].key != key) {
+		terrainLightScale(dx, dz, underwater, terrainLighting[slot].scale);
+		terrainLighting[slot].key = key;
+	}
+	return terrainLighting[slot].scale;
+}
+
+void func_800B2CF0_C1CA0(u8 *heights, u8 *color, u8 *result) {
+	f32 *scale = cachedTerrainLightScale(heights[3] - heights[1], heights[4] - heights[0],
+	                                     heights[2] * 32 < waterLevel);
+
 	result[0] = (u32)(scale[0] * color[0]);
 	result[1] = (u32)(scale[1] * color[1]);
 	result[2] = (u32)(scale[2] * color[2]);
@@ -1133,6 +1153,23 @@ typedef struct TerrainBaseColors {
 
 static TerrainBaseColors terrainBaseColors;
 
+/*
+ * Extended-ring colors are only rewritten where their inputs changed: the tile at that ring slot,
+ * its slope and water state (the stamp), or anything shared by every tile (tint table, palette,
+ * water level, level, ring layout). Writers other than UpdateTerrainRingColors clear the stamp.
+ */
+#define TERRAIN_COLOR_STAMP_NONE 0xFFFFFFFF
+static s32 terrainColorsDirty = 1;
+static u8 terrainColorTint[256];
+static s32 terrainColorWaterLevel;
+static s32 terrainColorLevel;
+
+#define CLEAR_TERRAIN_COLOR_STAMP(z, x) do { \
+	if (sTerrainRingSize != RETAIL_TERRAIN_RING_SIZE) { \
+		TERRAIN_EXPANSION->colorStamps[z][x] = TERRAIN_COLOR_STAMP_NONE; \
+	} \
+} while (0)
+
 static s32 terrainBytesEqual(const void *a, const void *b, s32 count) {
 	const u8 *left = a;
 	const u8 *right = b;
@@ -1171,6 +1208,11 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 			return 1;
 		}
 	}
+	/* A changed palette, or changed colors under an unmoved window, recolors the whole ring. */
+	if (!cache->valid || (cache->x == x && cache->z == z && cache->size == size) ||
+	    !terrainBytesEqual(cache->palette, landscapePalette, sizeof(cache->palette))) {
+		terrainColorsDirty = 1;
+	}
 	bcopy(landscapePalette, cache->palette, sizeof(cache->palette));
 	for (row = 0; row < rows; row++) {
 		bcopy(&landscapeColours[top + row][left], cache->indices[row], columns);
@@ -1191,14 +1233,7 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 // US func_800B345C_C240C
 /* The word return value is intentionally unspecified; every caller discards it. */
 s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
-	/* Keep slope lighting across ring refreshes. The light direction is fixed,
-	 * and the level selects the tint pair. Level IDs start at one, so a
-	 * zero-initialized entry cannot match a valid key. */
-	static struct {
-		s32 key;
-		f32 scale[3];
-	} lighting[128];
-	s32 dx, dz, underwater, key, slot;
+	s32 dx, dz, underwater;
 	s32 effectX, effectZ, effectColor;
 	f32 *scale;
 	RingEntry *entry;
@@ -1210,6 +1245,9 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 *color;
 	u8 tint[256];
 	s32 cachedColors;
+	s32 stamped;
+	u32 stampValue;
+	u32 *stamps;
 	u16 mapIndex;
 	u16 ringY;
 	u16 ringColumns[TERRAIN_MAX_RING];
@@ -1253,11 +1291,27 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		tint[i] = D_8013D9C8_14C978 ? 255 : value;
 	}
 
+	stamped = sTerrainRingSize != RETAIL_TERRAIN_RING_SIZE;
+	if (stamped && (terrainColorsDirty || terrainColorWaterLevel != waterLevel || terrainColorLevel != currentLevel ||
+					!terrainBytesEqual(terrainColorTint, tint, sizeof(tint)))) {
+		/* Something every tile depends on changed: rewrite every color and stamp. */
+		bcopy(tint, terrainColorTint, sizeof(tint));
+		terrainColorWaterLevel = waterLevel;
+		terrainColorLevel = currentLevel;
+		terrainColorsDirty = 0;
+		for (row = 0; row < sTerrainRingSize; row++) {
+			for (col = 0; col < sTerrainRingSize; col++) {
+				TERRAIN_EXPANSION->colorStamps[row][col] = TERRAIN_COLOR_STAMP_NONE;
+			}
+		}
+	}
+
 	for (col = 0; col < sTerrainRingSize; col++) {
 		ringColumns[col] = (D_80151DD8.ringX + col) % sTerrainRingSize;
 	}
 	for (row = 0; row < sTerrainRingSize; row++) {
 		ringY = (D_80151DD8.ringY + row) % sTerrainRingSize;
+		stamps = TERRAIN_EXPANSION->colorStamps[ringY];
 		for (col = 0; col < sTerrainRingSize; col++) {
 			mapIndex = (u16)(sp94 + col + ((baseY + row) << 8));
 
@@ -1267,26 +1321,29 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 			spAC[3] = ((u16 *)arg2)[mapIndex + 1] & 0x3F;
 			spAC[4] = ((u16 *)arg2)[mapIndex + 0x100] & 0x3F;
 
+			dx = spAC[3] - spAC[1];
+			dz = spAC[4] - spAC[0];
+			underwater = (spAC[2] * 32 < waterLevel);
+			if (stamped) {
+				stampValue = (mapIndex << 16) | ((dx + 63) << 8) | ((dz + 63) << 1) | underwater;
+				if (stamps[ringColumns[col]] == stampValue) {
+					continue;
+				}
+				stamps[ringColumns[col]] = stampValue;
+			}
 			if (cachedColors) {
 				color = terrainBaseColors.rgb[row][col];
 			} else {
 				func_800B1814_C07C4(baseY + row, sp94 + col, sampled);
 				color = sampled;
 			}
-			dx = spAC[3] - spAC[1];
-			dz = spAC[4] - spAC[0];
-			underwater = (spAC[2] * 32 < waterLevel);
-			key = (currentLevel << 15) | ((dx + 63) << 8) | ((dz + 63) << 1) | underwater;
-			slot = (dx * 7 + dz * 11 + underwater * 64) & 127;
-			scale = lighting[slot].scale;
-			if (lighting[slot].key != key) {
-				terrainLightScale(dx, dz, underwater, scale);
-				lighting[slot].key = key;
-			}
+			scale = cachedTerrainLightScale(dx, dz, underwater);
 			entry = &TERRAIN_TILE(ringY, ringColumns[col]);
-			entry->r = (u32)(tint[color[0]] * scale[0]);
-			entry->g = (u32)(tint[color[1]] * scale[1]);
-			entry->b = (u32)(tint[color[2]] * scale[2]);
+			/* The products are non-negative and below 2^31, so a signed conversion matches the
+			 * unsigned one without switching the FPU rounding mode. */
+			entry->r = (s32)(tint[color[0]] * scale[0]);
+			entry->g = (s32)(tint[color[1]] * scale[1]);
+			entry->b = (s32)(tint[color[2]] * scale[2]);
 		}
 	}
 
@@ -1296,6 +1353,7 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		effectZ = D_8014FD48[2 * i + 1];
 		if ((u32)(effectX - sp94) < sTerrainRingSize && (u32)(effectZ - baseY) < sTerrainRingSize) {
 			entry = &TERRAIN_TILE(effectZ - baseY, effectX - sp94);
+			CLEAR_TERRAIN_COLOR_STAMP(effectZ - baseY, effectX - sp94);
 			effectColor = (effectX * effectZ) % 60;
 			entry->r = effectColor + 20;
 			entry->g = effectColor > 5 ? effectColor - 5 : 0;
@@ -1313,6 +1371,7 @@ static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	D_8014F8A0 = (s16(*)[256])arg2;
 	D_8014F89C = arg0;
 	D_8014F89D = arg1;
+	terrainColorsDirty = 1;
 	D_80151DD8.mapPosX = D_8014F89C;
 	D_80151DD8.mapPosY = D_8014F89D;
 	for (row = 0; row < sTerrainRingSize; row++) {
@@ -1446,6 +1505,7 @@ void func_800B42B0_C3260(s32 arg0) {
 		}
 
 		TERRAIN_TILE(sp59, D_8014F899).tileType = sp5C[temp_t9];
+		CLEAR_TERRAIN_COLOR_STAMP(sp59, D_8014F899);
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
 			TERRAIN_TILE(sp59, D_8014F899).r = (sp68[0] / 4) * 3;
 			TERRAIN_TILE(sp59, D_8014F899).b = (sp68[2] / 4) * 3;
@@ -1525,6 +1585,7 @@ void func_800B4660_C3610(s32 arg0) {
 		}
 
 		TERRAIN_TILE(sp59, D_8014F899).tileType = sp5C[temp_t9];
+		CLEAR_TERRAIN_COLOR_STAMP(sp59, D_8014F899);
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
 			TERRAIN_TILE(sp59, D_8014F899).r = (sp68[0] / 4) * 3;
 			TERRAIN_TILE(sp59, D_8014F899).b = (sp68[2] / 4) * 3;
@@ -1603,6 +1664,7 @@ void func_800B49A4_C3954(s32 arg0) {
 		}
 
 		TERRAIN_TILE(D_8014F898, sp59).tileType = sp5C[temp_t9];
+		CLEAR_TERRAIN_COLOR_STAMP(D_8014F898, sp59);
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
 			TERRAIN_TILE(D_8014F898, sp59).r = (sp68[0] / 4) * 3;
 			TERRAIN_TILE(D_8014F898, sp59).b = (sp68[2] / 4) * 3;
@@ -1682,6 +1744,7 @@ void func_800B4D4C_C3CFC(s32 arg0) {
 		}
 
 		TERRAIN_TILE(D_8014F898, sp59).tileType = sp5C[temp_t9];
+		CLEAR_TERRAIN_COLOR_STAMP(D_8014F898, sp59);
 		if ((&sp5C[(s32)temp_t9])[-1] & 0x800) {
 			TERRAIN_TILE(D_8014F898, sp59).r = (sp68[0] / 4) * 3;
 			TERRAIN_TILE(D_8014F898, sp59).b = (sp68[2] / 4) * 3;
