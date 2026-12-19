@@ -1423,24 +1423,18 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 		gDPLoadMultiBlock(displayListCursor++, D_1014080, 0, 0, 0, G_IM_SIZ_16b, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
 	}
 
-  gSP1Triangle(displayListCursor++, 3, 8, 5, 0);
-  gSP1Triangle(displayListCursor++, 4, 8, 3, 0);
-  gSP1Triangle(displayListCursor++, 8, 9, 5, 0);
-  gSP1Triangle(displayListCursor++, 4, 9, 8, 0);
-  gSP1Triangle(displayListCursor++, 0, 1, 4, 0);
-  gSP1Triangle(displayListCursor++, 0, 4, 3, 0);
-  gSP1Triangle(displayListCursor++, 0, 5, 2, 0);
-  gSP1Triangle(displayListCursor++, 0, 3, 5, 0);
+  gSP2Triangles(displayListCursor++, 3, 8, 5, 0, 4, 8, 3, 0);
+  gSP2Triangles(displayListCursor++, 8, 9, 5, 0, 4, 9, 8, 0);
+  gSP2Triangles(displayListCursor++, 0, 1, 4, 0, 0, 4, 3, 0);
+  gSP2Triangles(displayListCursor++, 0, 5, 2, 0, 0, 3, 5, 0);
   if (activeLimbMaterial != 0) {
 		gDPLoadMultiBlock(displayListCursor++, D_1013E80, 256, 1, 0, G_IM_SIZ_16b, 16, 16, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
 		activeLimbMaterial = 0;
 	}
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 
-  gSP1Triangle(displayListCursor++, 11, 10, 6, 0);
-  gSP1Triangle(displayListCursor++, 11, 6, 12, 0);
-  gSP1Triangle(displayListCursor++, 11, 10, 7, 0);
-  gSP1Triangle(displayListCursor++, 11, 10, 13, 0);
+  gSP2Triangles(displayListCursor++, 11, 10, 6, 0, 11, 6, 12, 0);
+  gSP2Triangles(displayListCursor++, 11, 10, 7, 0, 11, 10, 13, 0);
   vertexCursor = vtx;
 }
 
@@ -1799,10 +1793,8 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	if (activeLimbMaterial != 1) {
 		gDPLoadMultiBlock(displayListCursor++, D_1014880, 0, 0, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
 	}
-	gSP1Triangle(displayListCursor++, 0, 1, 4, 0);
-	gSP1Triangle(displayListCursor++, 0, 4, 3, 0);
-	gSP1Triangle(displayListCursor++, 0, 3, 5, 0);
-	gSP1Triangle(displayListCursor++, 0, 5, 2, 0);
+	gSP2Triangles(displayListCursor++, 0, 1, 4, 0, 0, 4, 3, 0);
+	gSP2Triangles(displayListCursor++, 0, 3, 5, 0, 0, 5, 2, 0);
 	if (activeLimbMaterial != 1) {
 		gDPLoadMultiBlock(displayListCursor++, D_1014080, 256, 1, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16,
 		0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -1810,18 +1802,12 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	}
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 
-	gSP1Triangle(displayListCursor++, 18, 6, 8, 0);
-	gSP1Triangle(displayListCursor++, 18, 8, 7, 0);
-	gSP1Triangle(displayListCursor++, 18, 7, 6, 0);
-	gSP1Triangle(displayListCursor++, 6, 7, 8, 0);
-	gSP1Triangle(displayListCursor++, 11, 14, 12, 0);
-	gSP1Triangle(displayListCursor++, 11, 12, 9, 0);
-	gSP1Triangle(displayListCursor++, 9, 12, 13, 0);
-	gSP1Triangle(displayListCursor++, 9, 13, 10, 0);
-	gSP1Triangle(displayListCursor++, 14, 15, 12, 0);
-	gSP1Triangle(displayListCursor++, 13, 12, 15, 0);
-	gSP1Triangle(displayListCursor++, 14, 17, 15, 0);
-	gSP1Triangle(displayListCursor++, 13, 15, 16, 0);
+	gSP2Triangles(displayListCursor++, 18, 6, 8, 0, 18, 8, 7, 0);
+	gSP2Triangles(displayListCursor++, 18, 7, 6, 0, 6, 7, 8, 0);
+	gSP2Triangles(displayListCursor++, 11, 14, 12, 0, 11, 12, 9, 0);
+	gSP2Triangles(displayListCursor++, 9, 12, 13, 0, 9, 13, 10, 0);
+	gSP2Triangles(displayListCursor++, 14, 15, 12, 0, 13, 12, 15, 0);
+	gSP2Triangles(displayListCursor++, 14, 17, 15, 0, 13, 15, 16, 0);
 	vertexCursor = vtx;
 }
 
@@ -2060,10 +2046,8 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
                       G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	}
   gSPVertex(displayListCursor++, K0_TO_PHYS(&vtx[-10]), 10, 0);
-  gSP1Triangle(displayListCursor++, 0, 1, 3, 0);
-  gSP1Triangle(displayListCursor++, 0, 3, 2, 0);
-  gSP1Triangle(displayListCursor++, 0, 2, 1, 0);
-  gSP1Triangle(displayListCursor++, 1, 2, 3, 0);
+  gSP2Triangles(displayListCursor++, 0, 1, 3, 0, 0, 3, 2, 0);
+  gSP2Triangles(displayListCursor++, 0, 2, 1, 0, 1, 2, 3, 0);
   if (arg2) {}
   if (activeLimbMaterial != 2) {
 		gDPLoadMultiBlock(displayListCursor++, D_1014680, 256, 1, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
@@ -2072,10 +2056,8 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 	}
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 
-  gSP1Triangle(displayListCursor++, 6, 9, 7, 0);
-  gSP1Triangle(displayListCursor++, 6, 7, 4, 0);
-  gSP1Triangle(displayListCursor++, 4, 7, 8, 0);
-  work.packet = displayListCursor++; gSP1Triangle(work.packet, 4, 8, 5, 0);
+  gSP2Triangles(displayListCursor++, 6, 9, 7, 0, 6, 7, 4, 0);
+  gSP2Triangles(displayListCursor++, 4, 7, 8, 0, 4, 8, 5, 0);
   work.packet = displayListCursor++; gDPPipeSync(work.packet);
   work.packet = displayListCursor++; gSPTexture(work.packet, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
   if (arg1) {}
@@ -2509,8 +2491,7 @@ void func_800F9118_1080C8(s32 arg0) {
 								if (terrain.value != count) {
 									gSPVertex(displayListCursor++, K0_TO_PHYS(&vertexCursor[-5]), 5, 0);
 									gSP1Triangle(terrain.gfx = displayListCursor++, 0, 1, 3, 0);
-									gSP1Triangle(displayListCursor++, 1, 4, 3, 0);
-									gSP1Triangle(displayListCursor++, 2, 3, 4, 0);
+									gSP2Triangles(displayListCursor++, 1, 4, 3, 0, 2, 3, 4, 0);
 								}
 							}
 						}

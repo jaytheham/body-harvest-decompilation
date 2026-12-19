@@ -545,3 +545,7 @@ Across two 600-update PAL stress runs, CPU preparation rose to 53.14–53.29 ms/
 ### Applied - Reuse the RDP material across consecutive entity shadows
 Reuse the shadow texture and combiner state until the texture changes, keeping draw order and synchronizing before the next material. Both endpoint screenshots matched pixel for pixel in ares.
 In two 600-update PAL stress runs, RDP pipeline busy time fell to 55.52–55.54 ms/frame from 55.60–55.71 ms/frame in the controls. Graphics task latency was 69.12–69.20 ms, CPU preparation was 51.49 ms/frame, and presentation was 15.24–15.27 FPS.
+
+### Applied - Pair walker limb and shadow triangles
+Emit consecutive walker triangles as F3DEX3 two-triangle commands in the original order. Extend the existing tail padding to keep downstream addresses fixed. The ares start and end frames differed from the control by at most one color value per channel.
+Against `e6a5ff1a9` in two cold-boot 600-update PAL Greece demos with 8× aliens, 2× terrain distance, and widescreen, mean CPU preparation fell from 51.49 to 51.29–51.30 ms/frame and graphics task latency from 69.12–69.20 to 68.74–68.97 ms. Presentation moved from 15.24–15.27 to 15.31–15.34 FPS.
