@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-19T07:20:25Z",
-  "commit": "3b11a1934",
-  "commit_timestamp": "2026-12-18T00:09:26+13:00",
+  "generated": "2026-12-19T19:37:32Z",
+  "commit": "1345e6efa",
+  "commit_timestamp": "2026-12-20T08:35:40+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -111,7 +111,7 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "core/12C80.c",
@@ -2141,7 +2141,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/inside/1648A0.c",
@@ -2211,7 +2211,7 @@
       "asm_stubs": 0,
       "total": 188,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/1312D0.c",
@@ -2301,7 +2301,7 @@
       "asm_stubs": 0,
       "total": 174,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/9BFF0.c",
@@ -2311,7 +2311,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/A40B0.c",
@@ -2341,7 +2341,7 @@
       "asm_stubs": 0,
       "total": 39,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B2CB0.c",
@@ -2351,7 +2351,7 @@
       "asm_stubs": 0,
       "total": 10,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B49C0.c",
@@ -2361,7 +2361,7 @@
       "asm_stubs": 0,
       "total": 20,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B8290.c",
@@ -2381,7 +2381,7 @@
       "asm_stubs": 0,
       "total": 40,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/BF9C0.c",
@@ -2441,7 +2441,7 @@
       "asm_stubs": 0,
       "total": 41,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/FEC70.c",
@@ -2451,7 +2451,7 @@
       "asm_stubs": 0,
       "total": 15,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/bss_80149380.c",
@@ -2461,7 +2461,7 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/bss_8014ED40.c",
@@ -2531,7 +2531,7 @@
       "asm_stubs": 0,
       "total": 106,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/cheats.c",
@@ -2571,7 +2571,7 @@
       "asm_stubs": 0,
       "total": 38,
       "matched_pct": 100.0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/mutableData.c",
@@ -2591,7 +2591,7 @@
       "asm_stubs": 0,
       "total": 58,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/weaponData.c",
@@ -2611,7 +2611,7 @@
       "asm_stubs": 0,
       "total": 74,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/america/alien_types.c",
@@ -2791,7 +2791,7 @@
       "asm_stubs": 0,
       "total": 64,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/greece/alien_types.c",
@@ -2881,7 +2881,7 @@
       "asm_stubs": 0,
       "total": 103,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/java/alien_types.c",
@@ -2971,7 +2971,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_level/siberia/alien_types.c",
@@ -3056,9 +3056,16 @@
   ],
   "contributors": [
     {
+      "name": "goliath2526",
+      "files": 19,
+      "matched": 1292,
+      "non_matching": 0,
+      "asm_stubs": 0
+    },
+    {
       "name": "jaytheham",
-      "files": 98,
-      "matched": 2414,
+      "files": 81,
+      "matched": 1255,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3071,8 +3078,8 @@
     },
     {
       "name": "LunarLaurus",
-      "files": 52,
-      "matched": 316,
+      "files": 50,
+      "matched": 183,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3402,7 +3409,7 @@
     },
     {
       "date": "2026-12-13",
-      "commit": "2edc65a",
+      "commit": "072ce5a",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058
