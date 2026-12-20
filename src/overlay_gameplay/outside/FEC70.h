@@ -12,7 +12,6 @@ void func_800F0234_FF1E4(void);
 void func_800F1004_FFFB4(void);
 
 /* Mod: Start skips the level intro cutscene (Alpha One landing) on every level */
-extern s32 gModLevelIntroCutscene;
 extern u8 gModIntroSkipStartLatch;
 s32 ModShouldSkipLevelIntro(s32 introStep);
 

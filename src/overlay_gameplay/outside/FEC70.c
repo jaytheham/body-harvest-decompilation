@@ -23,30 +23,39 @@
 
 u32 D_8013FCC4_14EC70[1] = {(u32)&vehicleInstances[63]};
 
-// Mod: the running level intro's step function, while it is the cutscene in progress (compare with D_80157F70).
-s32 gModLevelIntroCutscene = 0;
+// Mod: the level intro whose skip state below is current
+static s32 sModLevelIntroCutscene = 0;
 // Mod: set by a skip; holds the pause menu shut until Start is let go, so the press that skipped doesn't also pause.
 u8 gModIntroSkipStartLatch = 0;
 // Mod: Start was pressed during the intro before it could be skipped (its first step sets the scene up).
 static u8 sModIntroSkipRequested = 0;
+// Mod: controller 1's raw buttons last frame, to see a new Start press
+static u16 sModIntroPrevButtons = 0;
 
 // Mod: called every frame by the level intro cutscenes (func_800F1DDC_100D8C for levels 1-4, the Comet's own in its
 // overlay) in place of the original skip check, which needed the never-set debug flag D_80031B50_32750.
+// A cutscene turns game input off (D_800476A2 = 0 blanks currentControllerStates), so this reads the raw pad.
 // Returns 1 when the intro should skip now.
 s32 ModShouldSkipLevelIntro(s32 introStep)
 {
-	if (gModLevelIntroCutscene != introStep)
+	u16 buttons = D_800475B8[CONTROLLER_ONE].button;
+
+	if (sModLevelIntroCutscene != introStep)
 	{
-		gModLevelIntroCutscene = introStep;
+		// First frame of this intro: a Start already held from before it doesn't count
+		sModLevelIntroCutscene = introStep;
 		sModIntroSkipRequested = 0;
+		sModIntroPrevButtons = buttons;
 	}
-	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START))
+	if ((buttons & BUTTON_START) && !(sModIntroPrevButtons & BUTTON_START))
 	{
 		sModIntroSkipRequested = 1;
 	}
+	sModIntroPrevButtons = buttons;
 	if (sModIntroSkipRequested && (D_80157F8C > 0))
 	{
 		sModIntroSkipRequested = 0;
+		sModLevelIntroCutscene = 0; // the next time an intro runs, it starts fresh
 		gModIntroSkipStartLatch = 1;
 		return 1;
 	}
