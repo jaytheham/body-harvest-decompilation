@@ -18,6 +18,7 @@
 #include "overlay_gameplay/outside/1416E0.h"
 #include "core/53F0.h"
 #include "core/1050.h"
+#include "overlay_gameplay/outside/trigger.h"
 #include "884C0.h"
 
 Unk8014DD50 *D_8013C610_14B5C0[] = {&D_8013C5B0_14B560[3], &D_8013C5B0_14B560[0]};
@@ -428,6 +429,32 @@ s32 func_8008D978_9C928(u8 arg0)
 	return 0;
 }
 
+// Mod (Superhero): how far behind a Drone King its Mutant appears (0x100 is one tile), so the Mutant doesn't spawn into
+// the Drone King and kill it
+#define MOD_MUTANT_SPAWN_DISTANCE 0x500
+
+// Mod (Superhero): a Drone King that has eaten its limit spawns a Mutant behind it and starts counting again, instead
+// of leaving with its wave (which is what spawns the Mutant normally). Returns 1 when it handled the limit.
+static s32 ModSuperheroDroneKingMutates(u8 droneKing)
+{
+	AlienInstance *king;
+	u16 behind;
+	s16 x;
+	s16 z;
+
+	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE))
+	{
+		return 0;
+	}
+	king = &alienInstances[droneKing];
+	king->unk24 = 0;
+	behind = king->direction + 0x8000;
+	x = king->positionX + (s16)(((f32)coss(behind) / 32768.0f) * MOD_MUTANT_SPAWN_DISTANCE);
+	z = king->positionZ + (s16)(((f32)sins(behind) / 32768.0f) * MOD_MUTANT_SPAWN_DISTANCE);
+	QueueMutantSpawn(x, z);
+	return 1;
+}
+
 // HCU - captured human/player handling with parent Harvester
 void func_8008DA24_9C9D4(u8 arg0)
 {
@@ -480,7 +507,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 					{
 						alienInstances[idx].flags &= ~ALIEN_FLAG_UNKG;
 						RemoveAlien(humanType);
-						if (alienInstances[idx].unk24 >= ((u8)D_80048168)) // check harvester's eaten count against the MutantSpawn value
+						if ((alienInstances[idx].unk24 >= ((u8)D_80048168)) && !ModSuperheroDroneKingMutates(idx)) // check harvester's eaten count against the MutantSpawn value
 						{
 							target->flags |= ALIEN_FLAG_UNKG;
 							target->flags |= ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE;
@@ -1560,7 +1587,7 @@ void func_8009012C_9F0DC(u32 arg0)
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKG;
 				RemoveAlien(parent->stage);
 				parent->stage = 0xFF;
-				if (alienInstances[arg0].unk24 >= (u8)D_80048168)
+				if ((alienInstances[arg0].unk24 >= (u8)D_80048168) && !ModSuperheroDroneKingMutates(arg0))
 				{
 					parent->flags |= ALIEN_FLAG_UNKG;
 					parent->flags |= (ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE);
