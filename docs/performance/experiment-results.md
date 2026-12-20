@@ -632,3 +632,11 @@ Temporary marker builds on top of `5a49f5724` split the 8× alien demo further o
 ### Rejected - Building tile key bitmap
 Record each tile key entered in the building hash table in an 8 KB bitmap, so `FindActiveBuildingAtTile` returns at once for tiles without an entry instead of probing.\
 `FindActiveBuildingAtTile` executed 16.0k instructions per update in ares, up from 14.6k, because the existing cell cache already answers most calls. One PAL 8× boot measured 50.91 ms/frame of CPU preparation against 50.94–50.97 ms.
+
+### Rejected - Dithering off
+Force color and alpha dithering off in every render state (Kaze's optimization notes cite about 15% less frame time).\
+The frame changed in 81,000 pixels in ares, but on the PAL 8× alien demo RDP pipeline busy time stayed at 51.48 ms/frame against 51.44–51.49 ms, and presentation stayed at 15.86 FPS. The console's RDP does not spend extra cycles on dithering here.
+
+### Applied (opt-in) - Antialiasing off build option
+`BH_NO_AA` maps the antialiased render modes used by the game's code to their plain equivalents (ROM model display lists keep their own modes). It is off by default because polygon edges become visibly stair-stepped.\
+Over two PAL 8× alien cold boots, RDP pipeline busy time fell from 51.44–51.49 to 45.98–46.00 ms/frame, RSP graphics time from 31.0 to 27.7 ms, graphics task latency from 64.4–64.6 to 61.9–62.0 ms and CPU preparation from 50.94–50.97 to 49.80–49.81 ms. Presentation rose from 15.86–15.91 to 16.34–16.35 FPS. The faster frames change the demo replay's timing, so after update 651 the window covers a slightly different fight.
