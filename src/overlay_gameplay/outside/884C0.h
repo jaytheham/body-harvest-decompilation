@@ -192,6 +192,9 @@ extern s32 D_8014ECD4;
 extern s32 D_8014ECD8;
 
 extern u32 alienActivationCount;
+extern u32 alienSlotUsed[8];
+/* Whether alien slot i is allocated; a slot that is not has typeIndex ALIEN_NULL. */
+#define ALIEN_SLOT_USED(i) (alienSlotUsed[(i) >> 5] & (1U << ((i) & 31)))
 
 /* Mod: new alien types (see sModAlienLooks) */
 s32 ModIsNewAlienType(u8 type);

@@ -664,6 +664,7 @@ s32 func_8007956C_8851C(u8 arg0)
 
 	alienInstances[slotIndex] = D_8013C1EC_14B19C;
 	alienInstances[slotIndex].typeIndex = arg0;
+	alienSlotUsed[slotIndex >> 5] |= 1U << (slotIndex & 31);
 	typeFlags = alienTypes[arg0].flags;
 	alienInstances[slotIndex].hitPoints = alienTypes[arg0].healthMeterSize;
 	if (typeFlags & 0x400)
@@ -798,6 +799,7 @@ void RemoveAlien(s32 arg0)
 		}
 	}
 	alien->typeIndex = 0;
+	alienSlotUsed[arg0 >> 5] &= ~(1U << (arg0 & 31));
 	D_8014ECC8--;
 	D_8014D308[D_8014ECC8] = arg0;
 	if ((typeIndex == ALIEN_TYPE_HARVESTER) || (typeIndex == ALIEN_TYPE_BOSS)) // if Harvester or Boss...
@@ -982,6 +984,12 @@ s32 SetActiveObjectYPos(s32 arg0) {
 /* Counts the aliens added to the active-object list D_8014D510, so a scan that only visits the
  * aliens listed at its start can tell when one has been added since. */
 u32 alienActivationCount = 0;
+
+/* One bit per allocated alien slot, set by func_8007956C_8851C and cleared by RemoveAlien. A slot
+ * whose bit is clear is on the free stack, and its typeIndex is ALIEN_NULL. Scans over every slot
+ * use it to skip free slots without loading them: alienInstances is 20 KB, so each slot read is a
+ * data cache miss. */
+u32 alienSlotUsed[8];
 
 // US func_8007A198_89148 (src: GUESS, medium)
 // EU func_8007A1C8_89CA8
@@ -1229,6 +1237,10 @@ void func_8007AA0C_899BC(void)
 	s8 *p;
 	D_8014ECCC = 0;
 	D_8014ECC8 = 0;
+	for (i = 0; i < 8; i++)
+	{
+		alienSlotUsed[i] = 0;
+	}
 	D_8014ECD0 = 0;
 	D_80140AC4_14FA74 = 0;
 	D_80048184 = -1;
@@ -1375,29 +1387,43 @@ void func_8007AAEC_89A9C(void)
 
 void func_8007AF8C_89F3C(void)
 {
+	/* Sorts the slots into D_8014D408: humans (A), HCUs (B), combat aliens (C) and shield
+	 * generators and the like (D). A free slot's typeIndex is ALIEN_NULL, so only its unk24 is
+	 * loaded, and the second pass reuses the classes found by the first. */
+	u8 slotClass[0xFF];
 	s32 countTypeA = 0;
 	s32 countTypeB = 0;
 	s32 countTypeC = 0;
 	s32 countTypeD = 0;
 	s32 idx;
+	u8 typeIndex;
 
 	for (idx = 0; idx < 0xFF; idx++)
 	{
-		if ((alienInstances[idx].typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13))
+		typeIndex = ALIEN_SLOT_USED(idx) ? alienInstances[idx].typeIndex : ALIEN_NULL;
+		if ((typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13))
 		{
+			slotClass[idx] = 1;
 			countTypeA++;
 		}
-		else if ((alienInstances[idx].typeIndex == ALIEN_TYPE_HCU) || (alienInstances[idx].typeIndex == ALIEN_MENTAL_HCU))
+		else if ((typeIndex == ALIEN_TYPE_HCU) || (typeIndex == ALIEN_MENTAL_HCU))
 		{
+			slotClass[idx] = 2;
 			countTypeB++;
 		}
-		else if (((alienInstances[idx].typeIndex >= ALIEN_FIRST_COMBAT_TYPE) && (alienInstances[idx].typeIndex < ALIEN_SHIELD_GENERATOR)) || (alienInstances[idx].typeIndex >= ALIEN_FIRST_EXTENDED_TYPE))
+		else if (((typeIndex >= ALIEN_FIRST_COMBAT_TYPE) && (typeIndex < ALIEN_SHIELD_GENERATOR)) || (typeIndex >= ALIEN_FIRST_EXTENDED_TYPE))
 		{
+			slotClass[idx] = 3;
 			countTypeC++;
 		}
-		else if ((alienInstances[idx].typeIndex >= ALIEN_SHIELD_GENERATOR) && (alienInstances[idx].typeIndex < ALIEN_MENTAL_HCU))
+		else if ((typeIndex >= ALIEN_SHIELD_GENERATOR) && (typeIndex < ALIEN_MENTAL_HCU))
 		{
+			slotClass[idx] = 4;
 			countTypeD++;
+		}
+		else
+		{
+			slotClass[idx] = 0;
 		}
 	}
 
@@ -1407,24 +1433,20 @@ void func_8007AF8C_89F3C(void)
 	D_8014D50A = D_8014D509 + countTypeD;
 	for (idx = 0; idx < 0xFF; idx++)
 	{
-		if ((alienInstances[idx].typeIndex == ALIEN_HUMAN) && (alienInstances[idx].unk24 != 0x13))
+		switch (slotClass[idx])
 		{
+		case 1:
 			D_8014D408[D_8014D507 - countTypeA--] = idx;
-			continue;
-		}
-		if ((alienInstances[idx].typeIndex == ALIEN_HCU) || (alienInstances[idx].typeIndex == ALIEN_MENTAL_HCU))
-		{
+			break;
+		case 2:
 			D_8014D408[D_8014D508 - countTypeB--] = idx;
-			continue;
-		}
-		if (((alienInstances[idx].typeIndex >= ALIEN_FIRST_COMBAT_TYPE) && (alienInstances[idx].typeIndex < ALIEN_SHIELD_GENERATOR)) || (alienInstances[idx].typeIndex >= ALIEN_FIRST_EXTENDED_TYPE))
-		{
+			break;
+		case 3:
 			D_8014D408[D_8014D509 - countTypeC--] = idx;
-			continue;
-		}
-		if ((alienInstances[idx].typeIndex >= ALIEN_SHIELD_GENERATOR) && (alienInstances[idx].typeIndex < ALIEN_MENTAL_HCU))
-		{
+			break;
+		case 4:
 			D_8014D408[D_8014D50A - countTypeD--] = idx;
+			break;
 		}
 	}
 }
@@ -2000,6 +2022,7 @@ void ProcessAliens(void) {
 	inst = &alienInstances[idx];
 	do {
 		do {
+			if (!ALIEN_SLOT_USED(idx)) break;
 			typeIndex = inst->typeIndex;
 			if (typeIndex == ALIEN_NULL) break;
 			flags = inst->flags;
@@ -3117,6 +3140,10 @@ void func_8007FDD8_8ED88(void)
 
 	for (i = 0; i < 0xFF; i++)
 	{
+		if (!ALIEN_SLOT_USED(i))
+		{
+			continue;
+		}
 		typeIdx = alienInstances[i].typeIndex;
 		if ((alienTypes[typeIdx].flags & 0x3E) && (typeIdx != ALIEN_NULL))
 		{

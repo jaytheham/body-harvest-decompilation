@@ -1699,6 +1699,7 @@ void DisplayScanner(void) {
 	Unk80052B40 sp168;
 	s16 tempMatrixColor;
 	Unk80052B40 sp160;
+	u8 typeIndex;
 	AlienInstance *alien;
 	VehicleInstance *vehicle;
 	VehicleInstance *player;
@@ -1727,8 +1728,10 @@ void DisplayScanner(void) {
 		i = 0;
 		while (i < 0xFF) {
 			alien = &alienInstances[i];
+			/* A free slot's typeIndex is ALIEN_NULL, which fails the test, so it is not loaded. */
+			typeIndex = ALIEN_SLOT_USED(i) ? alien->typeIndex : ALIEN_NULL;
 
-			if ((alien->typeIndex >= ALIEN_FIRST_COMBAT_TYPE) || ((alien->typeIndex == ALIEN_HUMAN) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {
+			if ((typeIndex >= ALIEN_FIRST_COMBAT_TYPE) || ((typeIndex == ALIEN_HUMAN) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {
 				firstPlayer = D_80052B34;
 				mapX = alien->positionX;
 				mapZ = alien->positionZ;
