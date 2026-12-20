@@ -3093,6 +3093,10 @@ void func_8007FDD8_8ED88(void)
 
 	for (i = 0;i < 0xFF;i++)
 	{
+		if (!ALIEN_SLOT_USED(i))
+		{
+			continue;
+		}
 		typeIdx = alienInstances[i].typeIndex;
 		if (typeIdx != ALIEN_NULL)
 		{
