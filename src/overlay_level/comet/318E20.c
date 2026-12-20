@@ -1466,8 +1466,9 @@ s32 func_802D67A8_31A8F8(void) {
 	D_80157F96 = idx;
 	D_8015EA2C = 0.0f;
 	
-	// cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
-	if ((currentControllerStates[0].button & (BUTTON_A | BUTTON_START)) && (D_80157F8C > 0) && (D_80031B50_32750 == idx)) {
+	// Original: skippable by holding A or Start only if the debug flag D_80031B50 was 1, which the finished game never sets.
+	// Mod: pressing Start skips it.
+	if (ModShouldSkipLevelIntro((s32)func_802D67A8_31A8F8)) {
 		buildingInstances[D_80159DDF].yCoord = GetTerrainHeightFixed(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
 		StopJetStreamEffect(D_80157F9E);

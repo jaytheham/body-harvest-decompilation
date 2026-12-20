@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/FEC70.h"
 #include "core/linker_symbols.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/linker_symbols.h"
@@ -2043,6 +2044,17 @@ s32 func_800A18CC_B087C(void) {
 // US func_800A1924_B08D4 (src: GUESS, high)
 // EU func_800A1954_B1434
 void OpenPauseMenuIfStartPressed(void) {
+	// Mod: Start skips the level intro instead of pausing it (the Comet's intro runs in normal gameplay mode), and the
+	// Start press that skipped it must be let go before it can pause.
+	if (gModIntroSkipStartLatch) {
+		if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_START) {
+			return;
+		}
+		gModIntroSkipStartLatch = 0;
+	}
+	if ((D_80157F70 != 0) && (D_80157F70 == gModLevelIntroCutscene)) {
+		return;
+	}
 	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_START) &&
 		(gameplayMode != GAMEPLAY_MODE_LEVEL_START_CUTSCENE) &&
 		(gameplayMode != GAMEPLAY_MODE_UNKB) &&

@@ -17,10 +17,41 @@
 #include "overlay_gameplay/outside/1416E0.h"
 #include "core/loader.h"
 #include "core/53F0.h"
+#include "core/1050.h"
 #include "core/12C80.h"
 #include "overlay_gameplay/outside/trigger.h"
 
 u32 D_8013FCC4_14EC70[1] = {(u32)&vehicleInstances[63]};
+
+// Mod: the running level intro's step function, while it is the cutscene in progress (compare with D_80157F70).
+s32 gModLevelIntroCutscene = 0;
+// Mod: set by a skip; holds the pause menu shut until Start is let go, so the press that skipped doesn't also pause.
+u8 gModIntroSkipStartLatch = 0;
+// Mod: Start was pressed during the intro before it could be skipped (its first step sets the scene up).
+static u8 sModIntroSkipRequested = 0;
+
+// Mod: called every frame by the level intro cutscenes (func_800F1DDC_100D8C for levels 1-4, the Comet's own in its
+// overlay) in place of the original skip check, which needed the never-set debug flag D_80031B50_32750.
+// Returns 1 when the intro should skip now.
+s32 ModShouldSkipLevelIntro(s32 introStep)
+{
+	if (gModLevelIntroCutscene != introStep)
+	{
+		gModLevelIntroCutscene = introStep;
+		sModIntroSkipRequested = 0;
+	}
+	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_START))
+	{
+		sModIntroSkipRequested = 1;
+	}
+	if (sModIntroSkipRequested && (D_80157F8C > 0))
+	{
+		sModIntroSkipRequested = 0;
+		gModIntroSkipStartLatch = 1;
+		return 1;
+	}
+	return 0;
+}
 
 void func_800EFE50_FEE00(u8 arg0) {
 	func_800101F0_10DF0((s32)D_80157E90,
@@ -812,8 +843,9 @@ int func_800F1DDC_100D8C(void) {
 
 	flag = 1;
 	D_80157F96 = flag;
-  // cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
-	if ((currentControllerStates[0].button & (BUTTON_A | BUTTON_START)) && (D_80157F8C > 0) && (D_80031B50_32750 == flag)) {
+	// Original: skippable by holding A or Start only if the debug flag D_80031B50 was 1, which the finished game never sets.
+	// Mod: pressing Start skips it.
+	if (ModShouldSkipLevelIntro((s32)func_800F1DDC_100D8C)) {
 		buildingInstances[D_80159DDF].yCoord =
 			GetTerrainHeightFixed(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
 		D_80159DE2 = 0;
