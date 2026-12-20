@@ -1680,7 +1680,8 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x25] */
-	/* Mod: "Flame Scorpion", built from type 0x0C */
+	/* Mod: "Flame Scorpion", built from type 0x0C. Its behaviour fires slot 0 as a projectile, so slot 0 keeps the base
+	 * rocket: fire breath (0x3D, range 1) aims a zero-length shot there and crashes. The huge laser starts fires. */
 	{
 		0xB04A840, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1693,7 +1694,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x3D, /* unk1C */
+		0x2F, /* unk1C */
 		0xAA, /* unk20 */
 		0x7, /* unk22 */
 		0x186, /* unk24 */

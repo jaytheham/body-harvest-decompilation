@@ -2603,6 +2603,11 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		finalY = arg3 - y;
 		finalZ = arg4 - z;
 		len = sqrtf((finalX * finalX) + (finalZ * finalZ) + (finalY * finalY));
+		// Mod: a melee weapon (range 1) fired as a projectile can aim a zero-length shot; 0 / 0 raises the FPU's
+		// invalid operation exception and crashes, so skip the shot
+		if (len == 0.0f) {
+			return NULL;
+		}
 		scale = (f32)entry->unk13 / len;
 		len = finalX * scale;
 		normX = finalY * scale;
