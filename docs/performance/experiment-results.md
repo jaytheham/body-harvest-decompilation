@@ -605,3 +605,23 @@ Over two boss-benchmark boots, presentation rose from 15.38–15.39 to 15.49 FPS
 ### Rejected - LUT-free folded polynomial sine
 Replace the `sins` table lookup with a quadrant fold and a three-term odd polynomial in single precision (maximum error 3.6 LSB against the true sine; `coss` still calls `sins`).\
 In the PAL boss benchmark against `7c0546d2f`, CPU preparation was 38.52 ms/frame against 38.34–38.38 ms and presentation 15.46 FPS against 15.49. The changed values also altered the fight (RDP busy 53.1 against 54.3 ms/frame).
+
+### Control - PAL Greece 8× alien demo, hardware stage split
+Cold-booted `fda41daf9` twice with `SC64_PROFILE`, `BOOT_TO_DEMO`, `DEMO_ALIEN_STRESS=8`, `SC64_TRACE_CPU_SPLIT` and `SC64_TRACE_SIMULATION` at 320×240, widescreen and 2× terrain (updates 651 through 1250).
+Mean CPU preparation was 51.49–51.64 ms/frame, graphics task latency 64.9–65.0 ms, RDP pipeline busy time 51.6–51.7 ms/frame and presentation 15.77–15.81 FPS. Temporary marker builds split the frame further. Scene: terrain 7.6, light clear and shadows 2.8, walker legs 1.5, trees, vehicles and buildings 2.0, alien models 1.3, forces, beacons and water 1.8, Z-buffered effects 2.5, `func_800E6A38_F59E8` 1.0 and the scanner and HUD 4.1. The HUD split into the scanner slot loop 1.08, scanner drawing 0.24, `DrawStatusBars` 1.47 and messages and weapons 1.17. Simulation stage 3: `func_8007AAEC_89A9C` 11.5 (`func_8007D690_8C640` 5.7, `func_8007FDD8_8ED88` 4.7, `ProcessAliens` 0.8), walkers 1.5 and `func_800FB504_10A4B4` 1.7 (all in ms/frame). An execution trace ([tools/ares-trace-profile](../../tools/ares-trace-profile)) counted 1.29 million instructions per update against about 4.8 million CPU cycles, so data-cache misses dominate this workload.
+
+### Rejected - IDO -O3 for the terrain file
+Compile `BF9C0.c` at -O3, which inlines the static terrain helpers.\
+In ares, executed instructions fell only 0.45% and instruction-cache misses rose by 590 per update. On the PAL 8× alien demo, CPU preparation rose from 51.49–51.64 to 52.09 ms/frame.
+
+### Applied - Allocated alien slot bitmap
+Track allocated alien slots in a bitmap and skip free slots, whose `typeIndex` is `ALIEN_NULL`, in the scanner, `ProcessAliens`, the collision flag pass and the slot classifier. The classifier's second pass now reuses the first pass's results. (`16eddfa8d`)\
+Alien and vehicle state matched the control at eight ares checkpoints. On the PAL 8× alien demo, CPU preparation fell from 51.49–51.64 to 51.01–51.02 ms/frame and presentation rose from 15.77–15.81 to 15.87–15.90 FPS over two cold boots.
+
+### Rejected - Free slot skip in `func_800862B4_95264`
+Apply the slot bitmap to the line-of-fire alien search.\
+Over two PAL 8× cold boots, CPU preparation was 51.11–51.15 ms/frame against 51.01–51.02 ms. Simulation fell 0.05 ms, but scene time rose 0.2 ms after the code layout shifted.
+
+### Applied - Free slot skip in the collision bookkeeping pass
+Apply the slot bitmap to the first loop of `func_8007FDD8_8ED88`. (`5a49f5724`)\
+Alien and vehicle state matched at eight ares checkpoints. Over two PAL 8× cold boots, simulation fell from 23.40–23.42 to 23.21–23.27 ms/frame and CPU preparation from 51.01–51.02 to 50.94–50.97 ms/frame.
