@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T19:39:26Z",
+  "generated": "2026-12-20T07:30:23Z",
   "commit": "1345e6efa87dedf7a426c5d3d24fa946fe366d73",
   "version": "us",
   "segments": {
@@ -1886,6 +1886,20 @@
     },
     {
       "date": "2026-12-13",
+      "commit": "02d43c2",
+      "code_reachable": {
+        "defined": 1542418,
+        "data": 2121744,
+        "defined_pct": 72.7
+      },
+      "whole_rom": {
+        "defined": 7966527,
+        "data": 11069168,
+        "defined_pct": 71.97
+      }
+    },
+    {
+      "date": "2026-12-20",
       "commit": "02d43c2",
       "code_reachable": {
         "defined": 1542418,
