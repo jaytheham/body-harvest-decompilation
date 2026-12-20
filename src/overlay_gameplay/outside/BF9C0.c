@@ -1188,7 +1188,7 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 	TerrainBaseColors *cache = &terrainBaseColors;
 	s32 left = x >> 1;
 	s32 top = (z >> 1) - 1;
-	s32 row, col;
+	s32 row, col = 0;
 	s32 size = sTerrainRingSize;
 	s32 columns = ((x + size - 1) >> 1) - left + 2;
 	s32 rows = (((z + size - 1) >> 1) - 1) - top + 2;
@@ -1207,17 +1207,54 @@ static s32 prepareTerrainBaseColors(s32 x, s32 z) {
 		if (row == rows) {
 			return 1;
 		}
+		if (size != RETAIL_TERRAIN_RING_SIZE) {
+			/* A few cells changed under an unmoved window (a scorch mark, say): recompute only the
+			 * colors that read them and clear their slots' stamps (UpdateChangedTerrainBaseColors). */
+			TerrainBaseColorPatch patch;
+
+			patch.indices = cache->indices[0];
+			patch.rgb = cache->rgb[0][0];
+			patch.stamps = TERRAIN_EXPANSION->colorStamps[0];
+			patch.indexStride = sizeof(cache->indices[0]);
+			patch.ringStride = TERRAIN_MAX_RING;
+			patch.first = row;
+			patch.rows = rows;
+			patch.columns = columns;
+			patch.x = x;
+			patch.z = z;
+			patch.top = top;
+			patch.left = left;
+			patch.size = size;
+			UpdateChangedTerrainBaseColors(&patch);
+			return 1;
+		}
 	}
 	/* A changed palette, or changed colors under an unmoved window, recolors the whole ring. */
 	if (!cache->valid || (cache->x == x && cache->z == z && cache->size == size) ||
 	    !terrainBytesEqual(cache->palette, landscapePalette, sizeof(cache->palette))) {
 		terrainColorsDirty = 1;
+	} else if (cache->size == size && size != RETAIL_TERRAIN_RING_SIZE) {
+		/* The window moved over unchanged colors: keep the colors it still covers. */
+		TerrainBaseColorShift shift;
+
+		shift.indices = cache->indices[0];
+		shift.rgb = cache->rgb[0][0];
+		shift.indexStride = sizeof(cache->indices[0]);
+		shift.ringStride = TERRAIN_MAX_RING;
+		shift.oldX = cache->x;
+		shift.oldZ = cache->z;
+		shift.x = x;
+		shift.z = z;
+		shift.size = size;
+		if (ShiftTerrainBaseColors(&shift)) {
+			col = -1;
+		}
 	}
 	bcopy(landscapePalette, cache->palette, sizeof(cache->palette));
 	for (row = 0; row < rows; row++) {
 		bcopy(&landscapeColours[top + row][left], cache->indices[row], columns);
 	}
-	for (row = 0; row < size; row++) {
+	for (row = 0; col != -1 && row < size; row++) {
 		for (col = 0; col < size; col++) {
 			func_800B1814_C07C4(z + row, x + col, cache->rgb[row][col]);
 		}
@@ -1349,8 +1386,11 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		effectX = D_8014FD48[2 * i];
 		effectZ = D_8014FD48[2 * i + 1];
 		if ((u32)(effectX - sp94) < sTerrainRingSize && (u32)(effectZ - baseY) < sTerrainRingSize) {
-			entry = &TERRAIN_TILE(effectZ - baseY, effectX - sp94);
-			CLEAR_TERRAIN_COLOR_STAMP(effectZ - baseY, effectX - sp94);
+			/* Through the ring's scroll offsets, like every other slot here. Retail used the window
+			 * position, which is only the slot right after a reload. */
+			ringY = (D_80151DD8.ringY + effectZ - baseY) % sTerrainRingSize;
+			entry = &TERRAIN_TILE(ringY, ringColumns[effectX - sp94]);
+			CLEAR_TERRAIN_COLOR_STAMP(ringY, ringColumns[effectX - sp94]);
 			effectColor = (effectX * effectZ) % 60;
 			entry->r = effectColor + 20;
 			entry->g = effectColor > 5 ? effectColor - 5 : 0;
@@ -2547,7 +2587,11 @@ void func_800B8D80_C7D30(s16 worldX, s16 worldZ, s16 radius, s32 unused) {
 			x += 1;
 		} while (maxX >= x);
 	}
-	ReloadTerrainRing(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+	/* Relight only what changed: UpdateTerrainRingColors writes the cells registered above and
+	 * clears their stamps. Every alien death and building collapse comes here, and the reload this
+	 * replaces recolored the whole ring, a single-frame spike of about 15 ms at 2x terrain distance.
+	 * None of the callers change the map's heights, which a reload would copy into the ring. */
+	UpdateTerrainRingColors(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
 }
 
 /* Dispatch crater creation and the Greece terrain replacement. */

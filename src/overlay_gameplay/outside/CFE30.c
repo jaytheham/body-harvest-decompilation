@@ -11850,3 +11850,81 @@ void UpdateTerrainFade(void) {
 	SetTerrainFade((D_8013D9B0_14C960 == 0 || D_8013D9C8_14C978) ? 1.0f :
 		(D_8013D9B4_14C964 != 0) ? 0.5f + f0 * 0.5f : 0.25f + f0 * 0.75f);
 }
+
+/* For prepareTerrainBaseColors (BF9C0.c), when a few color indices changed under an unmoved
+ * extended ring (a scorch mark, say): recompute the cached base colors that read a changed index
+ * and clear their slots' stamps so UpdateTerrainRingColors relights only them. It used to recolor
+ * the whole ring. A window color (row, col) reads index rows ((z + row) >> 1) - 1 and the next,
+ * and index columns (x + col) >> 1 and the next. */
+void UpdateChangedTerrainBaseColors(TerrainBaseColorPatch *p) {
+	s32 row, col, indexRow, indexCol, r0, r1, c0, c1;
+	u8 *cached;
+	u8 index;
+
+	for (indexRow = p->first; indexRow < p->rows; indexRow++) {
+		for (indexCol = 0; indexCol < p->columns; indexCol++) {
+			cached = &p->indices[indexRow * p->indexStride + indexCol];
+			index = landscapeColours[p->top + indexRow][p->left + indexCol];
+			if (*cached == index) {
+				continue;
+			}
+			*cached = index;
+			r0 = 2 * (p->top + indexRow) - p->z;
+			r1 = r0 + 3;
+			c0 = 2 * (p->left + indexCol) - 2 - p->x;
+			c1 = c0 + 3;
+			for (row = r0 < 0 ? 0 : r0; row <= r1 && row < p->size; row++) {
+				for (col = c0 < 0 ? 0 : c0; col <= c1 && col < p->size; col++) {
+					func_800B1814_C07C4(p->z + row, p->x + col, &p->rgb[(row * p->ringStride + col) * 3]);
+					p->stamps[((D_80151DD8.ringY + row) % p->size) * p->ringStride + (D_80151DD8.ringX + col) % p->size] = 0xFFFFFFFF;
+				}
+			}
+		}
+	}
+}
+
+/* For prepareTerrainBaseColors (BF9C0.c), when the extended ring's window moved and the palette
+ * did not change: if no color index under the old window changed, move the cached base colors the
+ * new window still covers and compute only the rest, and return 1. Otherwise return 0 and change
+ * nothing. Every scroll used to recompute all of them (about 1,600 calls of func_800B1814_C07C4). */
+s32 ShiftTerrainBaseColors(TerrainBaseColorShift *p) {
+	s32 left = p->oldX >> 1;
+	s32 top = (p->oldZ >> 1) - 1;
+	s32 columns = ((p->oldX + p->size - 1) >> 1) - left + 2;
+	s32 rows = (((p->oldZ + p->size - 1) >> 1) - 1) - top + 2;
+	s32 dx = p->x - p->oldX;
+	s32 dz = p->z - p->oldZ;
+	s32 row, col, i, j, sourceRow, sourceCol;
+	u8 *to;
+	u8 *from;
+
+	if (dx <= -p->size || dx >= p->size || dz <= -p->size || dz >= p->size) {
+		return 0;
+	}
+	for (row = 0; row < rows; row++) {
+		for (col = 0; col < columns; col++) {
+			if (p->indices[row * p->indexStride + col] != landscapeColours[top + row][left + col]) {
+				return 0;
+			}
+		}
+	}
+	/* Walk so that each source is read before it is overwritten. */
+	for (i = 0; i < p->size; i++) {
+		row = (dz >= 0) ? i : p->size - 1 - i;
+		for (j = 0; j < p->size; j++) {
+			col = (dx >= 0) ? j : p->size - 1 - j;
+			to = &p->rgb[(row * p->ringStride + col) * 3];
+			sourceRow = row + dz;
+			sourceCol = col + dx;
+			if ((u32)sourceRow < (u32)p->size && (u32)sourceCol < (u32)p->size) {
+				from = &p->rgb[(sourceRow * p->ringStride + sourceCol) * 3];
+				to[0] = from[0];
+				to[1] = from[1];
+				to[2] = from[2];
+			} else {
+				func_800B1814_C07C4(p->z + row, p->x + col, to);
+			}
+		}
+	}
+	return 1;
+}

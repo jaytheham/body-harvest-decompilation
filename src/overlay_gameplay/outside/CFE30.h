@@ -365,5 +365,20 @@ void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags);
 void SetTerrainFade(f32 scale);
 void SetTerrainCombine(void);
 void UpdateTerrainFade(void);
-
+/* What UpdateChangedTerrainBaseColors needs of BF9C0.c's cached ring colors. */
+typedef struct TerrainBaseColorPatch {
+	u8 *indices;  /* cached color indices, indexStride bytes per row */
+	u8 *rgb;      /* cached base colors, ringStride entries of 3 bytes per row */
+	u32 *stamps;  /* ring color stamps, ringStride per row */
+	s32 indexStride, ringStride;
+	s32 first, rows, columns, x, z, top, left, size;
+} TerrainBaseColorPatch;
+void UpdateChangedTerrainBaseColors(TerrainBaseColorPatch *patch);
+typedef struct TerrainBaseColorShift {
+	u8 *indices;  /* cached color indices of the old window, indexStride bytes per row */
+	u8 *rgb;      /* cached base colors, ringStride entries of 3 bytes per row */
+	s32 indexStride, ringStride;
+	s32 oldX, oldZ, x, z, size;
+} TerrainBaseColorShift;
+s32 ShiftTerrainBaseColors(TerrainBaseColorShift *shift);
 #endif
