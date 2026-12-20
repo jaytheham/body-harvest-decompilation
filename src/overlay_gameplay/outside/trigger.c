@@ -19,6 +19,7 @@
 #include "core/1B100.h"
 #include "core/12C80.h"
 #include "overlay_gameplay/outside/trigger.h"
+#include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
 void func_800AE2C0_BD270(void) {
@@ -385,6 +386,67 @@ static const s16 demoAlienStressOffsets[8][2] = {
 };
 #endif
 
+// Mod (Superhero): how far a wave member's second copy appears from it, in X and in Z (0x100 is one tile)
+#define MOD_DOUBLE_ALIEN_OFFSET 0x60
+
+// Mod (Superhero): whether a wave member of this type may get a second copy. Never for humans and HCUs, Black Adam, the
+// Mutant, the Shield Generator and its gun emplacements, Drone Kings, Processors, bosses and their parts, the Mental
+// HCU, and the level specials: Java's cable car Mantosaur and battery Brain blob, America's Doombomb, Siberia's
+// Snowbeast, and the Comet's ScorpionKing (spawning one kills every other alien) and Tomegatherion arm (0x22).
+static s32 ModCanDoubleAlienType(u8 type)
+{
+	if (type <= ALIEN_HCU) {
+		return 0;
+	}
+	if ((type == ALIEN_BLACK_ADAM) || (type == ALIEN_MUTANT) || (type == ALIEN_GUN_EMPLACEMENT) || (type == ALIEN_MENTAL_HCU)) {
+		return 0;
+	}
+	if ((type >= ALIEN_SHIELD_GENERATOR) && (type <= 0x1F)) { // Shield Generator, Drone King, Processor, bosses and parts
+		return 0;
+	}
+	switch (currentLevel) {
+	case LEVEL_JAVA:
+		return (type != 0x24) && (type != 0x25);
+	case LEVEL_AMERICA:
+		return type != ALIEN_AMERICA_DOOMBOMB;
+	case LEVEL_SIBERIA:
+		return type != 0x13;
+	case LEVEL_COMET:
+		return (type != 0x14) && (type != ALIEN_COMET_TOMEGATHERION_LEFT_ARM_2);
+	}
+	return 1;
+}
+
+// Mod (Superhero): gives a wave member that was just placed a 15 * level % chance of a second copy beside it, in the same
+// wave and following the same leader
+static void ModSuperheroMaybeDoubleWaveMember(u8 type, u8 original, u8 leaderId, u8 waveIndex)
+{
+	u8 extra;
+
+	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) || !ModCanDoubleAlienType(type)) {
+		return;
+	}
+	if ((func_800038E0_44E0() % 100) >= (15 * currentLevel)) {
+		return;
+	}
+	extra = func_8007956C_8851C(type);
+	if (extra == 0xFF) {
+		return;
+	}
+	alienInstances[extra].parentIndex = leaderId;
+	alienInstances[extra].waveIndex = waveIndex;
+	alienInstances[extra].unk3D = alienWaves[waveIndex].unk13;
+	alienWaves[waveIndex].aliveAlienCount++;
+	alienInstances[extra].positionX = alienInstances[original].positionX + MOD_DOUBLE_ALIEN_OFFSET;
+	alienInstances[extra].positionZ = alienInstances[original].positionZ + MOD_DOUBLE_ALIEN_OFFSET;
+	alienInstances[extra].previousX = alienInstances[extra].positionX;
+	alienInstances[extra].previousZ = alienInstances[extra].positionZ;
+	func_8011E6FC_12D6AC(alienInstances[extra].positionX, alienInstances[extra].positionZ, &alienInstances[extra].positionY);
+	alienInstances[extra].stage = func_800B0F20_BFED0(alienInstances[extra].positionX, alienInstances[extra].positionZ);
+	alienInstances[extra].direction = alienInstances[extra].unk6 = alienInstances[original].direction;
+	func_80080510_8F4C0(extra);
+}
+
 // spawn Alien Wave arg3 changes orientation?
 u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 {
@@ -450,6 +512,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
 		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].alienYRotation << 8);
 		func_80080510_8F4C0(followerIdx);
+		ModSuperheroMaybeDoubleWaveMember(D_8003BCC0_3C8C0[waveType][i].alienTypeId, followerIdx, leaderId, arg3); // Mod (Superhero)
 	}
 
 	return leaderId;
