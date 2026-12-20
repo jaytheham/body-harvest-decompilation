@@ -193,4 +193,8 @@ extern s32 D_8014ECD8;
 
 extern u32 alienActivationCount;
 
+/* Mod: new alien types (see sModGreeceAlienLooks) */
+s32 ModIsNewAlienType(u8 type);
+u8 ModAlienBaseType(u8 type);
+
 #endif

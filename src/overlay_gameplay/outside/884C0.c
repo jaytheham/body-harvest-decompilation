@@ -96,6 +96,91 @@ u8 D_8013BD40_14ACF0[0x10] = {
 	0x28, 0x64, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
+/* Mod: the new Greece alien types (in the level's empty alien type slots; their data is in
+ * overlay_level/greece/alien_types.c). Each is built from an existing Greece alien, its base type: its body, rig,
+ * behaviour and death come from it, with other weapons and stats. Here: base type, size in sixteenths (16 = normal)
+ * and the colour it is tinted. baseType 0 = not a new type. */
+typedef struct ModAlienLook {
+	u8 baseType;
+	u8 scale16;
+	u8 r;
+	u8 g;
+	u8 b;
+} ModAlienLook;
+
+static const ModAlienLook sModGreeceAlienLooks[0x30] = {
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x00 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x01 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x02 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x03 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x04 */
+	{ 0x03, 12, 0xFF, 0xDC, 0x00 }, /* 0x05 Hornet */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x06 */
+	{ 0x0E, 16, 0xFF, 0x78, 0x00 }, /* 0x07 Kamikaze */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x08 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x09 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0A */
+	{ 0x04, 26, 0xA0, 0x00, 0xFF }, /* 0x0B Spyder Queen */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0C */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0D */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0E */
+	{ 0x08, 21, 0xFF, 0x00, 0x00 }, /* 0x0F Brute */
+	{ 0x09, 16, 0x78, 0xA0, 0xFF }, /* 0x10 Rocketeer */
+	{ 0x0D,  9, 0x00, 0xFF, 0x00 }, /* 0x11 Mite */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x12 */
+	{ 0x15, 19, 0x00, 0xFF, 0xFF }, /* 0x13 Laser Flea */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x14 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x15 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x16 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x17 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x18 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x19 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x1A */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x1B */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x1C */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x1D */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x1E */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x1F */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x20 */
+	{ 0x06, 20, 0x8C, 0x00, 0x00 }, /* 0x21 Carpet Bomber */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x22 */
+	{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x23 */
+	{ 0x0A, 16, 0xFF, 0xFF, 0xFF }, /* 0x24 Doodle Bomb */
+	{ 0x0E, 22, 0xAA, 0xAA, 0xC8 }, /* 0x25 Steel Drone */
+	{ 0x04, 16, 0x96, 0x5A, 0x1E }, /* 0x26 Grenadier */
+	{ 0x03, 24, 0x00, 0x50, 0xFF }, /* 0x27 Scout Captain */
+	{ 0x0D, 32, 0xFF, 0x8C, 0x00 }, /* 0x28 Giant Flea */
+	{ 0x08, 13, 0xFF, 0x00, 0xA0 }, /* 0x29 Swift Warrior */
+	{ 0x09, 16, 0xFF, 0x3C, 0x00 }, /* 0x2A Pyro Sniper */
+	{ 0x0A, 20, 0x00, 0xC8, 0x64 }, /* 0x2B Gun Doodle */
+	{ 0x06, 16, 0x00, 0x8C, 0x00 }, /* 0x2C Smart Bomber */
+	{ 0x15, 13, 0xFF, 0xC8, 0x78 }, /* 0x2D Twin Flea */
+	{ 0x03, 10, 0xC8, 0xFF, 0x00 }, /* 0x2E Stinger */
+	{ 0x04, 12, 0xFF, 0xFF, 0x00 }, /* 0x2F Spyder Gunner */
+};
+
+static const ModAlienLook *ModGetAlienLook(u8 type)
+{
+	if ((currentLevel != LEVEL_GREECE) || (type >= 0x30) || (sModGreeceAlienLooks[type].baseType == 0)) {
+		return NULL;
+	}
+	return &sModGreeceAlienLooks[type];
+}
+
+/* Mod: whether this type is one of the new alien types on the current level */
+s32 ModIsNewAlienType(u8 type)
+{
+	return ModGetAlienLook(type) != NULL;
+}
+
+/* Mod: the existing type a new alien type is built from, for code that checks a type number; other types unchanged */
+u8 ModAlienBaseType(u8 type)
+{
+	const ModAlienLook *look = ModGetAlienLook(type);
+
+	return (look != NULL) ? look->baseType : type;
+}
+
 u32 D_8013BD50_14AD00[4][65] = {
 	{
 		0x05006FC8, 0x05006880, 0x05006138, 0x050059F0, 0x050052A8, 0x05004B60, 0x05004418, 0x05003CD0,
@@ -639,7 +724,7 @@ s32 SetActiveObjectYPos(s32 arg0) {
 
 	typeIndex = alienInstances[arg0].typeIndex;
 
-	if (((alienInstances[arg0].typeIndex == ALIEN_HEIGHT_OVERRIDE_SLOT) && (alienInstances[arg0].unk48 > 0)) || ((alienInstances[arg0].typeIndex == ALIEN_TYPE_BLACK_ADAM) && (alienInstances[arg0].unk24 == 5))) {
+	if (((ModAlienBaseType(alienInstances[arg0].typeIndex) == ALIEN_HEIGHT_OVERRIDE_SLOT) && (alienInstances[arg0].unk48 > 0)) || ((alienInstances[arg0].typeIndex == ALIEN_TYPE_BLACK_ADAM) && (alienInstances[arg0].unk24 == 5))) {
 		return 0;
 	}
 
@@ -1283,6 +1368,16 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 		}
 	}
 
+	{
+		// Mod: new alien types are drawn at their own size
+		const ModAlienLook *modLook = ModGetAlienLook(typeIndex);
+		if ((modLook != NULL) && (modLook->scale16 != 16)) {
+			sp60.unk0 = (sp60.unk0 * modLook->scale16) >> 4;
+			sp60.unk2 = (sp60.unk2 * modLook->scale16) >> 4;
+			sp60.unk4 = (sp60.unk4 * modLook->scale16) >> 4;
+		}
+	}
+
 	if ((typeIndex != ALIEN_HCU) && (typeIndex != ALIEN_MENTAL_HCU)) {
 		func_800039D0_45D0(&sp70, &sp68, &sp60, matrixCursor);
 	} else {
@@ -1398,6 +1493,7 @@ void DrawComplexObjects(void) {
 
 	for (i = 0; i < D_8014ECCC; i++) {
 		u8 typeIndex;
+		const ModAlienLook *modLook;
 
 		alienId = D_8014D510[i];
 
@@ -1441,8 +1537,13 @@ void DrawComplexObjects(void) {
 				gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 			}
 
+			modLook = ModGetAlienLook(typeIndex);
 			if (alienInstances[alienId].flags & ALIEN_FLAG_HIT_FLASH) {
 				SetObjectFlashFog(0xFF, 0x32, 0);
+			} else if (modLook != NULL) {
+				// Mod: new alien types get a partial colour tint through the fog, like the hit flash but weaker
+				gDPSetFogColor(displayListCursor++, modLook->r, modLook->g, modLook->b, 0xFF);
+				gSPFogPosition(displayListCursor++, 500, 1675);
 			}
 
 			if (typeNumber == 0x12) {
@@ -1451,7 +1552,7 @@ void DrawComplexObjects(void) {
 				func_8007B9CC_8A97C(alienId);
 			}
 
-			if (alienInstances[alienId].flags & ALIEN_FLAG_HIT_FLASH) {
+			if ((alienInstances[alienId].flags & ALIEN_FLAG_HIT_FLASH) || (modLook != NULL)) {
 				SetWorldFog();
 			}
 
@@ -6220,7 +6321,7 @@ void func_8008A3EC_9939C(u8 arg0) {
 s32 func_8008AAFC_99AAC(u8 arg0, s32 arg1, s32 arg2) {
 	AlienInstance *alien = &alienInstances[arg0];
 
-	if (alien->typeIndex == ALIEN_SPECIAL_EXPLOSION_SLOT) {
+	if (ModAlienBaseType(alien->typeIndex) == ALIEN_SPECIAL_EXPLOSION_SLOT) { // Mod: DoodleBug-based types too
 		arg2 = 0;
 	}
 	if ((!(alien->flags & ALIEN_FLAG_FALL) || (alien->collisionFlags & 1) || (alien->positionY < waterLevel)) && alien->unk2C >= 2) {
@@ -6228,7 +6329,7 @@ s32 func_8008AAFC_99AAC(u8 arg0, s32 arg1, s32 arg2) {
 			if (alien->positionY < waterLevel) {
 				func_800DF038_EDFE8(alien->positionX, alien->positionY, alien->positionZ, (u16)(arg1 * 3), arg2, (s32) &D_8013C16C_14B11C);
 				func_800DEF2C_EDEDC(alien->positionX, alien->positionY, alien->positionZ, 0xFF, 2);
-			} else if (alien->typeIndex == ALIEN_SPECIAL_EXPLOSION_SLOT) {
+			} else if (ModAlienBaseType(alien->typeIndex) == ALIEN_SPECIAL_EXPLOSION_SLOT) {
 				func_800DFA34_EE9E4(alien->positionX, alien->positionY, alien->positionZ, (u16) arg1, arg2);
 			} else {
 				CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) arg1, arg2);
