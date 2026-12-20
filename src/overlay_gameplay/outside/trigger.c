@@ -386,14 +386,14 @@ static const s16 demoAlienStressOffsets[8][2] = {
 };
 #endif
 
-// Mod (Superhero): how far a wave member's second copy appears from it, in X and in Z (0x100 is one tile)
-#define MOD_DOUBLE_ALIEN_OFFSET 0x60
+// Mod (Superhero): how far a wave member's extra alien appears from it, in X and in Z (0x100 is one tile)
+#define MOD_WAVE_EXTRA_OFFSET 0x60
 
-// Mod (Superhero): whether a wave member of this type may get a second copy. Never for humans and HCUs, Black Adam, the
+// Mod (Superhero): whether a wave member of this type may get an extra alien. Never for humans and HCUs, Black Adam, the
 // Mutant, the Shield Generator and its gun emplacements, Drone Kings, Processors, bosses and their parts, the Mental
 // HCU, and the level specials: Java's cable car Mantosaur and battery Brain blob, America's Doombomb, Siberia's
 // Snowbeast, and the Comet's ScorpionKing (spawning one kills every other alien) and Tomegatherion arm (0x22).
-static s32 ModCanDoubleAlienType(u8 type)
+static s32 ModCanGetWaveExtra(u8 type)
 {
 	if (type <= ALIEN_HCU) {
 		return 0;
@@ -417,19 +417,48 @@ static s32 ModCanDoubleAlienType(u8 type)
 	return 1;
 }
 
-// Mod (Superhero): gives a wave member that was just placed a 15 * level % chance of a second copy beside it, in the same
-// wave and following the same leader
-static void ModSuperheroMaybeDoubleWaveMember(u8 type, u8 original, u8 leaderId, u8 waveIndex)
+// Mod (Superhero): the type of a wave member's extra alien: a random one of the level's new alien types, or a copy of the
+// wave member on levels that have none
+static u8 ModPickExtraWaveAlienType(u8 type)
+{
+	u8 newType;
+	s32 count;
+	s32 pick;
+
+	count = 0;
+	for (newType = 0; newType < 0x30; newType++) {
+		if (ModIsNewAlienType(newType)) {
+			count++;
+		}
+	}
+	if (count == 0) {
+		return type;
+	}
+	pick = func_800038E0_44E0() % count;
+	for (newType = 0; newType < 0x30; newType++) {
+		if (ModIsNewAlienType(newType)) {
+			if (pick == 0) {
+				break;
+			}
+			pick--;
+		}
+	}
+	return newType;
+}
+
+// Mod (Superhero): gives a wave member that was just placed a 15 * level % chance of an extra alien beside it (see
+// ModPickExtraWaveAlienType), in the same wave and following the same leader
+static void ModSuperheroMaybeAddWaveExtra(u8 type, u8 original, u8 leaderId, u8 waveIndex)
 {
 	u8 extra;
 
-	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) || !ModCanDoubleAlienType(type)) {
+	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) || !ModCanGetWaveExtra(type)) {
 		return;
 	}
 	if ((func_800038E0_44E0() % 100) >= (15 * currentLevel)) {
 		return;
 	}
-	extra = func_8007956C_8851C(type);
+	extra = func_8007956C_8851C(ModPickExtraWaveAlienType(type));
 	if (extra == 0xFF) {
 		return;
 	}
@@ -437,8 +466,8 @@ static void ModSuperheroMaybeDoubleWaveMember(u8 type, u8 original, u8 leaderId,
 	alienInstances[extra].waveIndex = waveIndex;
 	alienInstances[extra].unk3D = alienWaves[waveIndex].unk13;
 	alienWaves[waveIndex].aliveAlienCount++;
-	alienInstances[extra].positionX = alienInstances[original].positionX + MOD_DOUBLE_ALIEN_OFFSET;
-	alienInstances[extra].positionZ = alienInstances[original].positionZ + MOD_DOUBLE_ALIEN_OFFSET;
+	alienInstances[extra].positionX = alienInstances[original].positionX + MOD_WAVE_EXTRA_OFFSET;
+	alienInstances[extra].positionZ = alienInstances[original].positionZ + MOD_WAVE_EXTRA_OFFSET;
 	alienInstances[extra].previousX = alienInstances[extra].positionX;
 	alienInstances[extra].previousZ = alienInstances[extra].positionZ;
 	func_8011E6FC_12D6AC(alienInstances[extra].positionX, alienInstances[extra].positionZ, &alienInstances[extra].positionY);
@@ -512,7 +541,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
 		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].alienYRotation << 8);
 		func_80080510_8F4C0(followerIdx);
-		ModSuperheroMaybeDoubleWaveMember(D_8003BCC0_3C8C0[waveType][i].alienTypeId, followerIdx, leaderId, arg3); // Mod (Superhero)
+		ModSuperheroMaybeAddWaveExtra(D_8003BCC0_3C8C0[waveType][i].alienTypeId, followerIdx, leaderId, arg3); // Mod (Superhero)
 	}
 
 	return leaderId;
