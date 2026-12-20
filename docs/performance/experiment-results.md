@@ -637,8 +637,8 @@ Record each tile key entered in the building hash table in an 8 KB bitmap, so `F
 Force color and alpha dithering off in every render state (Kaze's optimization notes cite about 15% less frame time).\
 The frame changed in 81,000 pixels in ares, but on the PAL 8× alien demo RDP pipeline busy time stayed at 51.48 ms/frame against 51.44–51.49 ms, and presentation stayed at 15.86 FPS. The console's RDP does not spend extra cycles on dithering here.
 
-### Applied (opt-in) - Antialiasing off build option
-`BH_NO_AA` maps the antialiased render modes used by the game's code to their plain equivalents (ROM model display lists keep their own modes). It is off by default because polygon edges become visibly stair-stepped.\
+### Superseded - Antialiasing off build option
+Replaced by the pause menu setting below. `BH_NO_AA` mapped the antialiased render modes used by the game's code to their plain equivalents (ROM model display lists keep their own modes). It is off by default because polygon edges become visibly stair-stepped.\
 Over two PAL 8× alien cold boots, RDP pipeline busy time fell from 51.44–51.49 to 45.98–46.00 ms/frame, RSP graphics time from 31.0 to 27.7 ms, graphics task latency from 64.4–64.6 to 61.9–62.0 ms and CPU preparation from 50.94–50.97 to 49.80–49.81 ms. Presentation rose from 15.86–15.91 to 16.34–16.35 FPS. The faster frames change the demo replay's timing, so after update 651 the window covers a slightly different fight.
 
 ### Control - PAL 8× alien demo, HUD RDP cost
@@ -659,3 +659,7 @@ PAL CPU preparation was 51.03 ms/frame against 50.94–50.97 ms. Uncached stores
 ### Rejected - Display list cache lines created ahead of the cursor
 Before each `DrawScene` pass, create (Create Dirty Exclusive) the next 2 KB of display list lines beyond a per-frame high-water mark.\
 PAL scene time rose from 25.3 to 26.2 ms/frame. Creating 128 lines at a time evicts data the passes still use from the 8 KB data cache.
+
+### Applied - Pause menu antialiasing setting turns off RDP antialiasing
+With the menu's antialiasing off, `SendOutdoorDisplayList` rewrites the frame's antialiased render modes to their plain equivalents before handing the outdoor frame to the scheduler, and keeps the shared static lists in step. Previously the setting switched only the VI filter. The function is last in the outdoor overlay, has no data, and replaces an `osSendMesg` call of the same size, so no symbol moves. `BOOT_TO_DEMO_AA_OFF` starts the demo benchmark with the setting off.\
+On the PAL 8× alien demo with antialiasing on, CPU preparation was 51.00 ms/frame and presentation 15.91 FPS, against 50.94–50.97 ms and 15.86–15.91 FPS. With it off, RDP pipeline busy time fell to 39.32 ms/frame, RSP graphics time to 24.1 ms, graphics task latency to 60.3 ms and CPU preparation to 46.07 ms, and presentation rose to 16.62 FPS. The rewrite scans about 30 KB of display list per frame. A first version selected each render mode at run time through the `G_RM_AA_` macros, which grew code at every call site and raised CPU preparation to 51.9–52.6 ms with antialiasing on.

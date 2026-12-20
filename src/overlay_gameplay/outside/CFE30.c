@@ -11752,3 +11752,60 @@ void PlayCappedLoopSound(s32 source, s16 soundId, f32 dist, s16 pan, f32 pitch) 
 		func_80014A3C_1563C(source, soundId, dist, pan, pitch);
 	}
 }
+
+/* With the pause menu's antialiasing off, the VI filter alone was switched off and the RDP still
+ * drew antialiased. SendOutdoorDisplayList hands a finished outdoor frame to the scheduler like
+ * osSendMesg, first rewriting the antialiased render modes the game's code set in the frame's two
+ * display lists to their plain equivalents, so the RDP skips coverage and edge blending too.
+ * It also keeps the shared static lists' render modes in step with the setting. It is last in the
+ * overlay's code, and the outdoor loop's call replaces an osSendMesg with the same arguments, so
+ * no other code moves and nothing changes with antialiasing on. */
+#define AA_FLAGS(mode) ((mode) & 0xFFFF)
+#define AA_CYCLE1 0xCCCC0000
+#define AA_CYCLE2 0x33330000
+
+/* Replace the flags, and each cycle's blender where it is the antialiased mode's, with the plain
+ * mode's. Written as code rather than a table so the overlay's data does not move. */
+#define AA_PLAIN(aa, plain, aa2, plain2)                                                          \
+	if (AA_FLAGS(mode) == AA_FLAGS(aa)) {                                                         \
+		u32 out = (mode & ~0xFFFF) | AA_FLAGS(plain);                                             \
+		if ((mode & AA_CYCLE1) == ((aa) & AA_CYCLE1)) out = (out & ~AA_CYCLE1) | ((plain) & AA_CYCLE1); \
+		if ((mode & AA_CYCLE2) == ((aa2) & AA_CYCLE2)) out = (out & ~AA_CYCLE2) | ((plain2) & AA_CYCLE2); \
+		return out;                                                                               \
+	}
+
+static u32 PlainRenderMode(u32 mode) {
+	AA_PLAIN(RM_AA_ZB_OPA_SURF(1), RM_ZB_OPA_SURF(1), RM_AA_ZB_OPA_SURF(2), RM_ZB_OPA_SURF(2))
+	AA_PLAIN(RM_AA_ZB_OPA_INTER(1), RM_ZB_OPA_SURF(1), RM_AA_ZB_OPA_INTER(2), RM_ZB_OPA_SURF(2))
+	AA_PLAIN(RM_AA_ZB_XLU_SURF(1), RM_ZB_XLU_SURF(1), RM_AA_ZB_XLU_SURF(2), RM_ZB_XLU_SURF(2))
+	AA_PLAIN(RM_AA_ZB_XLU_INTER(1), RM_ZB_XLU_SURF(1), RM_AA_ZB_XLU_INTER(2), RM_ZB_XLU_SURF(2))
+	AA_PLAIN(RM_AA_OPA_SURF(1), RM_OPA_SURF(1), RM_AA_OPA_SURF(2), RM_OPA_SURF(2))
+	AA_PLAIN(RM_AA_XLU_SURF(1), RM_XLU_SURF(1), RM_AA_XLU_SURF(2), RM_XLU_SURF(2))
+	return mode;
+}
+
+static void PlainRenderModes(Gfx *list, Gfx *end) {
+	const u32 setRenderMode = (G_SETOTHERMODE_L << 24) | ((32 - G_MDSFT_RENDERMODE - 29) << 8) | (29 - 1);
+
+	for (; list < end; list++) {
+		if (list->words.w0 == setRenderMode) {
+			list->words.w1 = PlainRenderMode(list->words.w1);
+		}
+	}
+}
+
+void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags) {
+	s32 plain = (displaySettings & DISPLAY_SETTING_ANTIALIAS_OFF) != 0;
+
+	gDPSetRenderMode(&D_800311D0[2], G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(&D_80031200[4], G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(&D_80031230[4], G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	if (plain) {
+		D_800311D0[2].words.w1 = PlainRenderMode(D_800311D0[2].words.w1);
+		D_80031200[4].words.w1 = PlainRenderMode(D_80031200[4].words.w1);
+		D_80031230[4].words.w1 = PlainRenderMode(D_80031230[4].words.w1);
+		PlainRenderModes((Gfx *)(D_8005BB20 + 0x280), displayListCursor);
+		PlainRenderModes((Gfx *)(D_8005BB20 + 0xE380), D_8005BB30);
+	}
+	osSendMesg(queue, message, flags);
+}

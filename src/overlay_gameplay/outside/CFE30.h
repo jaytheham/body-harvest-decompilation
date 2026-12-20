@@ -361,4 +361,6 @@ extern EffectRgb D_8013E40C_14D3BC;
 extern Gfx D_5033E00[];
 extern RingPaletteTable D_8013E108_14D0B8;
 
+void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags);
+
 #endif

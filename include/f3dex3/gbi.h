@@ -1013,32 +1013,6 @@ it for antialiasing. */
 #define G_RM_ZB_PCL_SURF    RM_ZB_PCL_SURF(1)
 #define G_RM_ZB_PCL_SURF2   RM_ZB_PCL_SURF(2)
 
-#ifdef BH_NO_AA
-/* Build option: draw without RDP coverage antialiasing. The antialiased modes used in the
- * game's code become their plain equivalents (model display lists from the ROM keep theirs).
- * In the PAL 8x alien Greece demo this cut RDP busy time by 5.5 ms and raised presentation
- * from 15.9 to 16.3 FPS, at the cost of stair-stepped polygon edges. */
-#undef G_RM_AA_ZB_OPA_SURF
-#undef G_RM_AA_ZB_OPA_SURF2
-#undef G_RM_AA_ZB_OPA_INTER2
-#undef G_RM_AA_ZB_XLU_SURF
-#undef G_RM_AA_ZB_XLU_SURF2
-#undef G_RM_AA_ZB_XLU_INTER2
-#undef G_RM_AA_OPA_SURF
-#undef G_RM_AA_OPA_SURF2
-#undef G_RM_AA_XLU_SURF
-#undef G_RM_AA_XLU_SURF2
-#define G_RM_AA_ZB_OPA_SURF     RM_ZB_OPA_SURF(1)
-#define G_RM_AA_ZB_OPA_SURF2    RM_ZB_OPA_SURF(2)
-#define G_RM_AA_ZB_OPA_INTER2   RM_ZB_OPA_SURF(2)
-#define G_RM_AA_ZB_XLU_SURF     RM_ZB_XLU_SURF(1)
-#define G_RM_AA_ZB_XLU_SURF2    RM_ZB_XLU_SURF(2)
-#define G_RM_AA_ZB_XLU_INTER2   RM_ZB_XLU_SURF(2)
-#define G_RM_AA_OPA_SURF        RM_OPA_SURF(1)
-#define G_RM_AA_OPA_SURF2       RM_OPA_SURF(2)
-#define G_RM_AA_XLU_SURF        RM_XLU_SURF(1)
-#define G_RM_AA_XLU_SURF2       RM_XLU_SURF(2)
-#endif
 
 #define G_RM_OPA_SURF       RM_OPA_SURF(1)
 #define G_RM_OPA_SURF2      RM_OPA_SURF(2)

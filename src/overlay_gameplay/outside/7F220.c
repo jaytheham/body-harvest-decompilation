@@ -1363,7 +1363,7 @@ void doOutsideGameplayLoop(void)
 				}
 			}
 		}
-		osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
+		SendOutdoorDisplayList(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
 	} while (exitFlag == 0);
 	D_80052ACA = GAME_PHASE_FRONTEND;
 	gameplayMode = GAMEPLAY_MODE_LEVEL_ENDED;
