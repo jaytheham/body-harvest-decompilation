@@ -625,3 +625,10 @@ Over two PAL 8× cold boots, CPU preparation was 51.11–51.15 ms/frame against 
 ### Applied - Free slot skip in the collision bookkeeping pass
 Apply the slot bitmap to the first loop of `func_8007FDD8_8ED88`. (`5a49f5724`)\
 Alien and vehicle state matched at eight ares checkpoints. Over two PAL 8× cold boots, simulation fell from 23.40–23.42 to 23.21–23.27 ms/frame and CPU preparation from 51.01–51.02 to 50.94–50.97 ms/frame.
+
+### Control - PAL Greece 8× alien demo, simulation sub-splits
+Temporary marker builds on top of `5a49f5724` split the 8× alien demo further over 600-update windows on the PAL console. In the collision pass `func_8007FDD8_8ED88`, the bookkeeping loop took 0.34 ms/frame and the active-alien `ResolveAlienCollisions` loop 3.87 ms. Of that loop, `func_800831A4_92154` (eight-direction obstacle probes) took 2.02 ms and `func_800836D0_92680` 0.49 ms. In `func_8007D690_8C640` (6.0 ms with markers), the type update callbacks took 3.5 ms and `func_800800E4_8F094` 0.8 ms. `func_80080510_8F4C0`, `func_8008199C_9094C`, `func_80081390_90340` and alien sound requests each took under 0.35 ms. The shadow block split into the light clear and setup 0.27, alien shadows 0.74, vehicle shadows 0.33, walker shadows 0.62 and non-Z-buffered effects 0.68 (ms/frame). An average of 10 sound effects play during the window, including 3.4 scout buzzes.
+
+### Rejected - Building tile key bitmap
+Record each tile key entered in the building hash table in an 8 KB bitmap, so `FindActiveBuildingAtTile` returns at once for tiles without an entry instead of probing.\
+`FindActiveBuildingAtTile` executed 16.0k instructions per update in ares, up from 14.6k, because the existing cell cache already answers most calls. One PAL 8× boot measured 50.91 ms/frame of CPU preparation against 50.94–50.97 ms.
