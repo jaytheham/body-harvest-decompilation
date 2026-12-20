@@ -640,3 +640,22 @@ The frame changed in 81,000 pixels in ares, but on the PAL 8× alien demo RDP pi
 ### Applied (opt-in) - Antialiasing off build option
 `BH_NO_AA` maps the antialiased render modes used by the game's code to their plain equivalents (ROM model display lists keep their own modes). It is off by default because polygon edges become visibly stair-stepped.\
 Over two PAL 8× alien cold boots, RDP pipeline busy time fell from 51.44–51.49 to 45.98–46.00 ms/frame, RSP graphics time from 31.0 to 27.7 ms, graphics task latency from 64.4–64.6 to 61.9–62.0 ms and CPU preparation from 50.94–50.97 to 49.80–49.81 ms. Presentation rose from 15.86–15.91 to 16.34–16.35 FPS. The faster frames change the demo replay's timing, so after update 651 the window covers a slightly different fight.
+
+### Control - PAL 8× alien demo, HUD RDP cost
+Diagnostic builds on top of `5a49f5724` removed parts of the HUD. Without `DisplayScanner`, RDP pipeline busy time fell from 51.44–51.49 to 48.70 ms/frame (the music also changed, because the scanner triggers it). Without the scanner disc's three 48×48 translucent quads, it fell to 50.03 ms, about 0.25–0.3 ms per quad. Skipping `DrawStatusBars` changed simulation time as well, so that run is not comparable.
+
+### Rejected - Explicit 1-cycle mode for the scanner
+Set `G_CYC_1CYCLE` before the scanner quads in case they inherited 2-cycle mode.\
+ares frames were pixel-identical and RDP busy time was 51.39 ms/frame against 51.44–51.49 ms. The quads were already drawn in 1-cycle mode.
+
+### Rejected - Obstacle probe fast path
+Return "all clear" from `func_800831A4_92154` without probing when no tile within the probe radius has a building and the alien's vertical span covers the tile corner heights there.\
+Alien and vehicle state matched at all eight ares checkpoints, but PAL simulation time rose from 23.21–23.27 to 23.91 ms/frame. The test rarely succeeds in the demo, so the extra building and corner lookups are overhead.
+
+### Rejected - Uncached display list writes
+Write the main and effect display lists through their KSEG1 alias (Kaze: write-only CPU buffers in uncached RAM). The legacy line pass's secondary-list scan needed the same alias, or it looped over 512 MB and hung.\
+PAL CPU preparation was 51.03 ms/frame against 50.94–50.97 ms. Uncached stores cost about as much as the line fills they avoid.
+
+### Rejected - Display list cache lines created ahead of the cursor
+Before each `DrawScene` pass, create (Create Dirty Exclusive) the next 2 KB of display list lines beyond a per-frame high-water mark.\
+PAL scene time rose from 25.3 to 26.2 ms/frame. Creating 128 lines at a time evicts data the passes still use from the 8 KB data cache.
