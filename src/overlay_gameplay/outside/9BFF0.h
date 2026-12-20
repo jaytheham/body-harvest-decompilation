@@ -19,6 +19,8 @@ void func_8008EF1C_9DECC(u8);
 void func_8008F0BC_9E06C(u8, s32);
 void func_8008F818_9E7C8(u8 arg0);
 void func_8008F9E4_9E994(u8 arg0);
+u8 func_8008FC78_9EC28(u8 arg0);
+void func_8008FD0C_9ECBC(u8 arg0);
 void func_8008FF54_9EF04(u8 arg0, s32 *arg1, s32 *arg2, s32 *arg3);
 void func_8009012C_9F0DC(u32);
 void func_800908C4_9F874(u8 arg0);

@@ -27,6 +27,7 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "overlay_gameplay/outside/trigger.h"
+#include "overlay_gameplay/outside/9BFF0.h"
 #include "857E0.h"
 
 s16 D_8013BB70_14AB20[14] = {
@@ -3109,6 +3110,14 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 	u16 randVal;
 
 	alienType = alienInstances[arg0].typeIndex;
+	// Mod (Superhero): a Mental HCU that touches the player's current vehicle detonates now. Type 0x20 shares the human/HCU contact
+	// path, which never sets collision bit 8, so its update function never saw the contact. Mark the contact and kill it
+	// here; the kill runs its death handler at once, which reads bit 8 and damages the vehicle.
+	if ((alienType == ALIEN_MENTAL_HCU) && (target == D_80052B34) && (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE)) {
+		alienInstances[arg0].collisionFlags |= 8;
+		func_80088760_97710(&alienInstances[arg0]);
+		return 0;
+	}
 	if (alienType == ALIEN_HUMAN) {
 		if ((alienInstances[arg0].unk24 == 1) && (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)) {
 			alienInstances[arg0].unk2C++;
@@ -5929,6 +5938,29 @@ void func_80089C40_98BF0(u8 arg0) {
 			func_80124118_1330C8(D_80052B34, weaponTable[66 + alienInstances[arg0].unk26].unk2);
 		}
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x28, 0);
+		// Mod (Superhero): when shot (not when it hits the player), a large or medium Mental HCU splits into two of the next
+		// size down (large -> medium -> wee), using the original but uncalled split function.
+		if ((gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && !(alienInstances[arg0].collisionFlags & 8) && (alienInstances[arg0].unk26 < 2)) {
+			func_8008FD0C_9ECBC(arg0);
+		}
+		// Mod (Superhero): one launched by a Drone King in place of an HCU gives that HCU back when it dies, like the HCU
+		// death handler (func_80089A2C_989DC), so the Drone King can launch again.
+		if ((gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (alienInstances[arg0].parentIndex != 0xFF)
+			&& (alienInstances[alienInstances[arg0].parentIndex].typeIndex == ALIEN_DRONE_KING)) {
+			AlienInstance *droneKing = &alienInstances[alienInstances[arg0].parentIndex];
+			AlienInstance *droneKingTracker;
+
+			droneKing->unk26 += 1;
+			if (!(droneKing->flags & (ALIEN_FLAG_DESPAWNING | ALIEN_FLAG_DEAD | ALIEN_FLAG_UNKG)) && (D_8004DCBC == 0)) {
+				droneKing->unk2C = 0x96;
+			}
+			droneKingTracker = &alienInstances[droneKing->parentIndex];
+			droneKingTracker->hitPoints -= 1;
+			if (droneKingTracker->hitPoints == 0) {
+				droneKingTracker->flags |= ALIEN_FLAG_UNKF;
+				func_80087AAC_96A5C(alienInstances[arg0].parentIndex);
+			}
+		}
 		alienInstances[arg0].unk2C = 1;
 	} else {
 		func_800E0AE0_EFA90(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0);

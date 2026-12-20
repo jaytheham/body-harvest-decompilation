@@ -1226,6 +1226,117 @@ void func_8008F9E4_9E994(u8 arg0)
 	func_8008EF1C_9DECC(arg0);
 }
 
+// AI - Spawn a new alien instance from pool
+// Mod: restored (removed as unused) for the Superhero Mental HCU spawns and splits
+u8 func_8008FC78_9EC28(u8 arg0)
+{
+	u8 result = func_8007956C_8851C(ALIEN_MENTAL_HCU) & 0xFF;
+	if (result != 0xFF)
+	{
+		AlienInstance *newInst = &alienInstances[result];
+		AlienInstance *srcInst = &alienInstances[arg0];
+		newInst->speed = 0xE0;
+		newInst->positionX = srcInst->positionX;
+		newInst->positionZ = srcInst->positionZ;
+		if (currentLevel < LEVEL_AMERICA)
+		{
+			newInst->unk26 = 1;
+		}
+	}
+	return result;
+}
+
+// Mod: how far above its parent (and at least above the ground under it) a split Mental HCU starts, so uneven terrain
+// doesn't leave it underground
+#define MOD_SPLIT_MENTAL_HCU_LIFT 0x80
+
+static void SetSplitMentalHcuHeight(AlienInstance *child, s16 parentY)
+{
+	s16 groundY;
+	s32 y;
+
+	y = parentY + MOD_SPLIT_MENTAL_HCU_LIFT;
+	groundY = y;
+	func_8011E6FC_12D6AC(child->positionX, child->positionZ, &groundY);
+	if (y < groundY + MOD_SPLIT_MENTAL_HCU_LIFT)
+	{
+		y = groundY + MOD_SPLIT_MENTAL_HCU_LIFT;
+	}
+	child->positionY = y;
+}
+
+// AI - Spawn two aliens in opposite directions
+// Mod: restored (removed as unused); splits a shot Mental HCU into two of the next size down
+void func_8008FD0C_9ECBC(u8 arg0)
+{
+	u8 sp1F;
+	u8 temp_v0;
+	AlienInstance *v1;
+
+	sp1F = func_8008FC78_9EC28(arg0);
+	temp_v0 = func_8008FC78_9EC28(arg0);
+
+	if (sp1F != 0xFF)
+	{
+		v1 = &alienInstances[sp1F];
+		v1->speed = 0x380;
+		v1->unk26 = alienInstances[arg0].unk26 + 1;
+		v1->flags |= ALIEN_FLAG_FALL;
+		v1->velocityY = 0x320;
+		v1->unk6 = alienInstances[arg0].unk6;
+		v1->direction = alienInstances[arg0].unk6 + 0x4000;
+		// Mod: start above the parent, not at the spawn template's height 0, which is below the ground/water and blew the
+		// falling child up at once. Not a child of anything, so its death gives nothing back to a Drone King.
+		SetSplitMentalHcuHeight(v1, alienInstances[arg0].positionY);
+		v1->previousX = v1->positionX;
+		v1->previousZ = v1->positionZ;
+		v1->stage = alienInstances[arg0].stage;
+		v1->parentIndex = 0xFF;
+	}
+	if (temp_v0 != 0xFF)
+	{
+		v1 = &alienInstances[temp_v0];
+		v1->speed = 0x380;
+		v1->unk26 = alienInstances[arg0].unk26 + 1;
+		v1->flags |= ALIEN_FLAG_FALL;
+		v1->velocityY = 0x320;
+		v1->unk6 = alienInstances[arg0].unk6;
+		v1->direction = alienInstances[arg0].unk6 - 0x4000;
+		// Mod: start above the parent, not at the spawn template's height 0, which is below the ground/water and blew the
+		// falling child up at once. Not a child of anything, so its death gives nothing back to a Drone King.
+		SetSplitMentalHcuHeight(v1, alienInstances[arg0].positionY);
+		v1->previousX = v1->positionX;
+		v1->previousZ = v1->positionZ;
+		v1->stage = alienInstances[arg0].stage;
+		v1->parentIndex = 0xFF;
+	}
+}
+
+// Mod (Superhero): size of Mental HCU a Drone King launches in place of an HCU: 0 large, 1 medium, or 0xFF for a normal
+// HCU. Large has a 2 * (level - 1) % chance and medium 5 * level %. Greece, Java and America define type 0x20, and the
+// mod adds it to Siberia; the Comet does not have it, so it always launches normal HCUs.
+static u8 RollSuperheroMentalHcuSize(void)
+{
+	s32 roll;
+	s32 largeChance;
+
+	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) || (currentLevel == LEVEL_COMET))
+	{
+		return 0xFF;
+	}
+	roll = func_800038E0_44E0() % 100;
+	largeChance = 2 * (currentLevel - 1);
+	if (roll < largeChance)
+	{
+		return 0;
+	}
+	if (roll < largeChance + (5 * currentLevel))
+	{
+		return 1;
+	}
+	return 0xFF;
+}
+
 // AI - Spawn projectile/child alien
 s32 func_8008FE18_9EDC8(u8 arg0)
 {
@@ -1234,6 +1345,25 @@ s32 func_8008FE18_9EDC8(u8 arg0)
 	s32 sp44;
 	s32 sp40;
 	s32 sp3C;
+	u8 mentalSize;
+
+	// Mod (Superhero): sometimes launch a medium or large Mental HCU instead of an HCU
+	mentalSize = RollSuperheroMentalHcuSize();
+	if (mentalSize != 0xFF)
+	{
+		sp4F = func_8008FC78_9EC28(arg0);
+		if (sp4F != 0xFF)
+		{
+			func_80128428_1373D8(&alienInstances[arg0], 0, 0, -0x32, &sp44, &sp40, &sp3C);
+			alienInstances[sp4F].positionX = sp44;
+			alienInstances[sp4F].positionZ = sp3C;
+			alienInstances[sp4F].parentIndex = arg0;
+			alienInstances[sp4F].direction = alienInstances[arg0].direction;
+			alienInstances[sp4F].unk26 = mentalSize;
+			return 1;
+		}
+		// no free alien slot for it: fall back to a normal HCU
+	}
 
 	sp4F = func_8007956C_8851C(2);
 	if (sp4F != 0xFF)

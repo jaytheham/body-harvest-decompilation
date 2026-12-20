@@ -1450,18 +1450,19 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x20] */
+	/* Mod: Mental HCU, copied from America so Superhero Drone Kings can launch them here */
 	{
-		0x0, /* unk0 */
-		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
+		0x503CE20, /* unk0 */
+		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
+		0x384, /* unk8 */
+		0x1E, /* unkC */
 		{ 0x00, 0x00 }, /* padE */
 		0x0, /* unk10 */
 		0x0, /* unk12 */
-		0x0, /* unk14 */
+		0x19, /* unk14 */
 		0x00, /* unk16 */
 		0x00, /* pad17 */
-		0, /* unk18 */
+		D_80147F54_156F04, /* unk18 */
 		0x0, /* unk1C */
 		0x0, /* unk20 */
 		0x0, /* unk22 */
@@ -1471,27 +1472,27 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */
-		0x0, /* unk32 */
-		0x0, /* unk34 */
-		0x0, /* unk36 */
-		0x0, /* unk38 */
-		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x12C, /* unk32 */
+		0x1E, /* unk34 */
+		0x28, /* unk36 */
+		0x1E, /* unk38 */
+		0xF, /* unk3A */
+		0x800, /* unk3C */
+		0x8, /* unk3E */
 		0x0, /* unk40 */
-		0x0, /* unk42 */
+		0x800, /* unk42 */
 		NULL, /* unk44 */
-		NULL, /* unk48 */
-		NULL, /* unk4C */
-		0x00, /* unk50 */
-		0x00, /* unk51 */
+		func_8008E23C_9D1EC, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0xFF, /* unk50 */
+		0x50, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x0, /* unk54 */
+		0x19443A, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		func_80089C40_98BF0, /* unk5C */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x21] */
