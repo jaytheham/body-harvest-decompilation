@@ -362,5 +362,8 @@ extern Gfx D_5033E00[];
 extern RingPaletteTable D_8013E108_14D0B8;
 
 void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags);
+void SetTerrainFade(f32 scale);
+void SetTerrainCombine(void);
+void UpdateTerrainFade(void);
 
 #endif

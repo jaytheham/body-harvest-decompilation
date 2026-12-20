@@ -11809,3 +11809,44 @@ void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags) {
 	}
 	osSendMesg(queue, message, flags);
 }
+
+/* Primitive color that darkens the terrain during an alien arrival, or 0 when it is not darkened.
+ * UpdateTerrainRingColors used to bake the darkening into the ring's vertex colors, which rewrote
+ * every ring color on each of the fade's 75 frames (about 12 ms per frame on the console). */
+static u8 terrainFadePrim;
+
+void SetTerrainFade(f32 scale) {
+	terrainFadePrim = (scale >= 1.0f) ? 0 : (u8)(scale * 255.0f + 0.5f);
+}
+
+/* The terrain's combine mode: texel times shade, then times the fade in the second cycle. */
+void SetTerrainCombine(void) {
+	if (terrainFadePrim == 0) {
+		gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI, G_CC_PASS2);
+	} else {
+		gDPSetPrimColor(displayListCursor++, 0, 0, terrainFadePrim, terrainFadePrim, terrainFadePrim, 255);
+		gDPSetCombineLERP(displayListCursor++, TEXEL0, 0, SHADE, 0, 0, 0, 0, SHADE,
+			COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED);
+	}
+}
+
+/* The darkening factor UpdateTerrainRingColors would set now, for func_800BED30_CDCE0's fade
+ * steps, which change nothing else in the ring. */
+extern s32 D_8013D9C8_14C978;
+
+void UpdateTerrainFade(void) {
+	f32 f0 = 0.0f;
+	s16 timer;
+
+	if (D_8013D9B0_14C960 != 0) {
+		if (D_8013D9B0_14C960 >= 0x3D) {
+			timer = D_8013D9B0_14C960 - 0x3C;
+			f0 = (f32)((1.0 - ((f32)coss((u16)((u32)(((f32)timer / 15.0f) * 32768.0f))) * (1.0 / 32768.0))) / 2);
+		} else {
+			timer = D_8013D9B0_14C960;
+			f0 = (f32)((((f32)coss((u16)((u32)(((f32)timer / 60.0f) * 32768.0f))) * (1.0 / 32768.0)) + 1.0) / 2);
+		}
+	}
+	SetTerrainFade((D_8013D9B0_14C960 == 0 || D_8013D9C8_14C978) ? 1.0f :
+		(D_8013D9B4_14C964 != 0) ? 0.5f + f0 * 0.5f : 0.25f + f0 * 0.75f);
+}

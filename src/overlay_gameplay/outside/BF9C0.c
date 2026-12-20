@@ -1281,15 +1281,12 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		} else if (D_80151DD0 == 4) {
 			value = 0;
 		}
-		if (D_8013D9B0_14C960 != 0) {
-			if (D_8013D9B4_14C964 != 0) {
-				value = (value >> 1) + (value * f0) / 2;
-			} else {
-				value = (value >> 2) + (value * f0) * 0.75;
-			}
-		}
 		tint[i] = D_8013D9C8_14C978 ? 255 : value;
 	}
+	/* The arrival darkening scales every channel by the same factor, so the terrain draw applies
+	 * it on the RDP (SetTerrainFade) and a fade no longer recolors the whole ring every frame. */
+	SetTerrainFade((D_8013D9B0_14C960 == 0 || D_8013D9C8_14C978) ? 1.0f :
+		(D_8013D9B4_14C964 != 0) ? 0.5f + f0 * 0.5f : 0.25f + f0 * 0.75f);
 
 	stamped = sTerrainRingSize != RETAIL_TERRAIN_RING_SIZE;
 	if (stamped && (terrainColorsDirty || terrainColorWaterLevel != waterLevel || terrainColorLevel != currentLevel ||
@@ -1361,6 +1358,11 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 		}
 	}
 }
+
+/* Never called: keeps the code after UpdateTerrainRingColors at the addresses its instruction
+ * cache layout was tuned for, now that the terrain darkening is applied on the RDP
+ * (SetTerrainCombine) instead of in the ring colors. Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad.s")
 
 /* Copy the active region from the world map and compute its vertex colors. */
 static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
@@ -3218,7 +3220,7 @@ void DrawTileBuffer(u8 arg0) {
 		}
 	}
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
-	gDPSetCombineMode(displayListCursor++, G_CC_MODULATEI, G_CC_PASS2);
+	SetTerrainCombine();
 	DrawTerrainTextureBatches(&queue, patch);
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
@@ -3233,6 +3235,10 @@ void DrawTileBuffer(u8 arg0) {
 /* Compute water opacity based on distance from camera */
 // US func_800BA52C_C94DC (src: GUESS, medium)
 // EU func_800BA55C_CA03C
+/* Never called: makes up for SetTerrainCombine's call being shorter than the combine mode it
+ * replaced in DrawTileBuffer, keeping the code after it in place. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad_draw.s")
+
 s32 GetDistanceFadedAlpha(s16 arg0, s16 arg1, u8 arg2, u8 arg3)
 {
 	s32 var_v1;
@@ -4711,7 +4717,9 @@ void func_800BED30_CDCE0(void) {
 			D_80047744 = (u32)((D_800313EC_31FEC >> 2) + (((f32)(u32)D_800313EC_31FEC * lightFactor) * 0.75));
 			D_80047745 = (u32)((D_800313F0_31FF0 >> 2) + (((f32)(u32)D_800313F0_31FF0 * lightFactor) * 0.75));
 		}
-		UpdateTerrainRingColors(D_8014F89C, D_8014F89D, (u8 *)postData, 0);
+		/* The darkening is applied when the terrain is drawn, so only its factor changes here; the
+		 * ring colors no longer depend on it. */
+		UpdateTerrainFade();
 		if (((u32)D_8013D9B0_14C960 > 0U) && (gameplayMode == GAMEPLAY_MODE_NORMAL) && ((D_8013D9B4_14C964 == 0) || (D_8013D9B0_14C960 >= 0x3D))) {
 			D_8013D9B0_14C960 -= 1;
 			if (D_8013D9B0_14C960 >= 0x24) {
@@ -4720,6 +4728,10 @@ void func_800BED30_CDCE0(void) {
 		}
 	}
 }
+
+/* Never called: makes up for func_800BED30_CDCE0's shorter fade step call, keeping the code after
+ * it in place. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad_fade.s")
 void func_800C0678_CF628(void) {
 	static u8 flashCount = 0;
 	s16 var_a1;
