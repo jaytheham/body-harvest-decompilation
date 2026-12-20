@@ -17,6 +17,7 @@
 #include "overlay_gameplay/frontend/4DC90.h"
 #include "overlay_gameplay/frontend/52690.h"
 #include "overlay_gameplay/frontend/40720.h"
+#include "overlay_gameplay/frontend/mod_super_logo.h"
 #include "core/loader.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
@@ -4194,7 +4195,9 @@ void func_800791A0_49650(s32 arg0) {
 							 AA_EN | CVG_DST_CLAMP | ZMODE_OPA | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL | G_RM_NOOP2);
 			gDPSetAlphaCompare(displayListCursor++, G_AC_THRESHOLD);
 			func_80005C5C_685C(D_40856F0, 2, 1, 8, 0, 0xB0, 0x140, 0x40, one, one, D_408A6F0);
-			func_80005C5C_685C(D_40A9440, 2, 1, 8, 0x18, 0xC, 0x60, 0x40, one, one, D_40AAC40);
+			// Mod: SUPER BODY HARVEST: "SUPER" above the logo, which moves down from y 0xC to make room
+			func_80005C5C_685C((u8 *)sModSuperLogo, 2, 1, 8, 0x18, 4, 0x60, 0x20, one, one, D_40AAC40);
+			func_80005C5C_685C(D_40A9440, 2, 1, 8, 0x18, 29, 0x60, 0x40, one, one, D_40AAC40);
 			gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 		}
 	} else {
