@@ -1306,10 +1306,10 @@ void func_802D5F88_2556C8(u8 arg0) {
 	func_80088E40_97DF0(arg0, sp3A, D_8014DD50[sp3A].unk0, D_8014DD50[sp3A].unk2, D_8014DD50[sp3A].unk4, -sinVal, 8, cosVal);
 	CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (u16)alienTypes[alien->typeIndex].unkC, 0);
 
-	if (alien->parentIndex != 0xFF) {
-		alienInstances[alien->parentIndex].unk24--;
-	}
-	// ^^^ if alien has a parent, decrement parent's unk24 value without checking what parent type it is. this seems to be a dev oversight and leads to two separate glitches:
+	// Mod: removed `if (alien->parentIndex != 0xFF) alienInstances[alien->parentIndex].unk24--;`. Its only caller,
+	// func_802D6138_255878, already takes one off a Processor parent's minion count, so this did it twice; for any other
+	// parent it changed a field that means something else.
+	// ^^^ the removed line: if alien has a parent, decrement parent's unk24 value without checking what parent type it is. this seems to be a dev oversight and leads to two separate glitches:
 	// 1. a Torabug with Harvester parent decrements Harvester's "humans eaten count" - this can underflow to 255, leading to early Mutant spawn
 	// 2. a Torabug with Processor parent decrements twice (here, and again in func_802D6138) - Processor's unk24 can underflow to 255, stopping new minion spawns
     // if an orphaned Torabug adopts a human or Black Adam as its parent, this can modify their unk24 behavior states too
@@ -1342,7 +1342,7 @@ void func_802D6138_255878(u8 arg0)
 	{
 		if (!(alienFlags & ALIEN_FLAG_DEAD))
 		{
-			func_802D5F88_2556C8(arg0); // helper function with no alien parent-type check; see comments on that func for glitch details
+			func_802D5F88_2556C8(arg0); // Mod: no longer touches the parent's unk24; see that function
 			isAlive = alien->flags & ALIEN_FLAG_DEAD;
 		}
 		else
