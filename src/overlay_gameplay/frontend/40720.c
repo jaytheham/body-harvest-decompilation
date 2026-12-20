@@ -2109,6 +2109,9 @@ void DrawInterfaceItems(void)
 				case 0x5A:
 					drawText("%@%s", -1, -1, &D_800AED70[D_800AED74[95]]);
 					break;
+				case 0x5B:
+					drawText("%@Superhero", -1, -1);
+					break;
 				}
 			}
 			temp_v0_16 = var_s4->transitionProgress;
@@ -2888,7 +2891,7 @@ s32 ShowSelectDifficultyScreen(void) {
 
 	while (state == 1) {
 		if (frameCounter < 0x3E8U) {
-			AddInterfaceItemsOverTime(0x58, 3, (s16)frameCounter);
+			AddInterfaceItemsOverTime(0x58, 4, (s16)frameCounter); // title, Hero, Easy, Superhero
 		}
 
 		if (frameCounter >= 0x21U) {
@@ -2897,8 +2900,12 @@ s32 ShowSelectDifficultyScreen(void) {
 
 			if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A|BUTTON_START)) {
 				state = 2;
+				gameInfoFlags &= ~(D_80052ACD_FLAG_EASY_SELECTED | D_80052ACD_FLAG_SUPERHERO_MODE);
 				if (windowSelection == 0x5A) {
-					gameInfoFlags |= 0x80;
+					gameInfoFlags |= D_80052ACD_FLAG_EASY_SELECTED;
+				} else if (windowSelection == 0x5B) {
+					// Superhero builds on Hero: Easy stays clear so every Hero behaviour applies
+					gameInfoFlags |= D_80052ACD_FLAG_SUPERHERO_MODE;
 				}
 			}
 

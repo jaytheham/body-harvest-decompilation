@@ -149,7 +149,9 @@ extern u8 D_80052ACC; // Force 30/25 FPS max (NTSC/PAL)
 typedef enum D_80052ACDFlags {
 	D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL = 0x2,
 	D_80052ACD_FLAG_CHEAT_SNUFFLE = 4,
+	D_80052ACD_FLAG_SUPERHERO_MODE = 0x20, // Superhero difficulty, saved with the slot. Hero mode (EASY_SELECTED clear) is always its base
 	D_80052ACD_FLAG_EASY_MODE = 0x40,
+	D_80052ACD_FLAG_EASY_SELECTED = 0x80, // Easy/Zero chosen on the difficulty screen, saved with the slot; clear = Hero
 } D_80052ACDFlags;
 extern u8 gameInfoFlags; // Bitflags. See D_80052ACDFlags. (US D_80052ACD) (src: EXE, high)
 extern s32 D_80052AD0;
