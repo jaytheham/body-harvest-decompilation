@@ -1041,7 +1041,8 @@ void InitInteriorPlayer(void) {
 	func_8007DAA8_165B68(D_800E6F00, 0x11, 0x7, 0, 0x10);
 	D_800E7328 = 0;
 	if (!(interiorStateFlags & 0x200)) {
-		D_800E6A70 = weaponSelect;
+		// Mod: the flamethrower (MOD_FLAMETHROWER_ANIM) is held with the machine gun's model; the table has no entry for it
+		D_800E6A70 = (weaponSelect == MOD_FLAMETHROWER_ANIM) ? 4 : weaponSelect;
 	}
 }
 

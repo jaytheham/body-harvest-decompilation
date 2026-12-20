@@ -1083,7 +1083,10 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 		break;
 
 	case 2:
-		result = AddInventoryItem(1, -0x8000); // ??
+		result = AddInventoryItem(1, -0x8000); // fuel
+		if ((gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && func_80139150_148100(MOD_FLAMETHROWER_ITEM, MOD_FLAMETHROWER_FUEL_AMMO)) {
+			result = 1; // Mod (Superhero): fuel also refills the flamethrower
+		}
 		break;
 
 	case 3:

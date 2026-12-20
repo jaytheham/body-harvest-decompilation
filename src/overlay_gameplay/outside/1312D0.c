@@ -25,6 +25,17 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
+/* ---- Mod: flamethrower (item MOD_FLAMETHROWER_ITEM, weaponTable entry MOD_FLAMETHROWER_WEAPON) ---- */
+#define FLAME_JET_SPEED 32 // units a frame; a flame particle lives about 25 frames, so this sets the reach
+#define FLAME_JET_KEEPALIVE_FRAMES 4 // stop the stream this many frames after the last shot
+#define BURN_DURATION_MS 5000
+#define BURN_TICK_MS 250
+#define BURN_MAX_TICK_DAMAGE 6 // damage of a tick at full size; scales down to 1 as the fire shrinks
+#define BURN_MIN_FIRE_SIZE 0x10
+
+static void FireFlamethrower(s32 x, s32 y, s32 z, s32 dx, s32 dy, s32 dz, s32 range);
+static u8 flameAmmoFrames; // Mod: flamethrower shots since it last used ammo
+
 /* ====================== .bss ====================== */
 
 Projectile D_8015EB90[64];
@@ -2112,7 +2123,11 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 	if ((arg0 == (EntityInstance *)D_80052B34) && (D_801591A8 == 0)) {
 		if (aAmmunition[weaponSlots[inventorySelect]] > 0) {
-			aAmmunition[weaponSlots[inventorySelect]] -= 1;
+			// Mod: the flamethrower fires every frame, so it uses one ammo every MOD_FLAMETHROWER_FRAMES_PER_AMMO shots
+			if ((weaponSlots[inventorySelect] != MOD_FLAMETHROWER_ITEM) || (++flameAmmoFrames >= MOD_FLAMETHROWER_FRAMES_PER_AMMO)) {
+				flameAmmoFrames = 0;
+				aAmmunition[weaponSlots[inventorySelect]] -= 1;
+			}
 		} else if (aAmmunition[weaponSlots[inventorySelect]] != -0x8000) {
 			return NULL;
 		}
@@ -2316,6 +2331,12 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		arg2 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
 		arg3 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
 		arg4 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
+	}
+
+	// Mod: the player's flamethrower aims the flame stream along the shot instead of firing a bullet.
+	if ((spE6 == MOD_FLAMETHROWER_WEAPON) && (D_801591A8 == 0) && (arg0 == (EntityInstance *)D_80052B34)) {
+		FireFlamethrower(x, y, z, arg2 - x, arg3 - y, arg4 - z, (u16)entry->unk0);
+		return NULL;
 	}
 
 	if ((arg0 == (EntityInstance *)D_80052B34) && (entry == &weaponTable[20])) {
@@ -3873,5 +3894,243 @@ void func_8012E258_13D208(void) {
 				}
 			}
 		} while (activeCount--);
+	}
+}
+
+/* ---- Flamethrower and burning aliens ---- */
+
+static s32 flameJetActive; // flameJetEffect holds a flame stream
+static u8 flameJetEffect;
+static u8 flameJetKeepAlive;
+static u32 flameLastPlayTime;
+static s32 burningAlienCount;
+static u16 alienBurnMs[0xFF]; // time left on fire; 0 = not burning
+static u16 alienBurnTickMs[0xFF]; // time since the last damage tick
+static s16 alienBurnFx[0xFF]; // fire effect unit, or -3
+
+// Clear all flamethrower state; effects are reset with the level.
+void ResetFlamethrower(void) {
+	s32 i;
+
+	flameJetActive = FALSE;
+	flameJetKeepAlive = 0;
+	flameLastPlayTime = D_80052A90;
+	burningAlienCount = 0;
+	for (i = 0; i < 0xFF; i++) {
+		alienBurnMs[i] = 0;
+		alienBurnTickMs[i] = 0;
+		alienBurnFx[i] = -3;
+	}
+}
+
+static s8 FlameVelocityComponent(s32 delta, s32 range) {
+	s32 v;
+
+	v = (delta * FLAME_JET_SPEED) / range;
+	if (v > 0x7F) {
+		v = 0x7F;
+	} else if (v < -0x80) {
+		v = -0x80;
+	}
+	return v;
+}
+
+// Called on each shot of the flamethrower from the muzzle (x, y, z) along (dx, dy, dz), which is range units long.
+static void FireFlamethrower(s32 x, s32 y, s32 z, s32 dx, s32 dy, s32 dz, s32 range) {
+	s8 vx;
+	s8 vy;
+	s8 vz;
+
+	if (range <= 0) {
+		return;
+	}
+	vx = FlameVelocityComponent(dx, range);
+	vy = FlameVelocityComponent(dy, range);
+	vz = FlameVelocityComponent(dz, range);
+
+	if (flameJetActive && IsFlameJetEffect(flameJetEffect)) {
+		UpdateFlameJetEffect(flameJetEffect, x, y, z, vx, vy, vz);
+	} else {
+		flameJetEffect = CreateFlameJetEffect(x, y, z, vx, vy, vz);
+		flameJetActive = (flameJetEffect != 0xFB);
+	}
+	flameJetKeepAlive = FLAME_JET_KEEPALIVE_FRAMES;
+}
+
+static s32 IsOurFireEffect(s16 fx) {
+	return (fx >= 0) && (effectUnits[fx].unk0 & 1) && (effectUnits[fx].unk1 == 0xC);
+}
+
+static void ExtinguishAlien(s32 i) {
+	if (alienBurnMs[i] == 0) {
+		return;
+	}
+	if (IsOurFireEffect(alienBurnFx[i])) {
+		FreeDoubleEffectUnit(alienBurnFx[i], 0xC, 1);
+	}
+	alienBurnFx[i] = -3;
+	alienBurnMs[i] = 0;
+	alienBurnTickMs[i] = 0;
+	burningAlienCount--;
+}
+
+static s32 AlienFireMaxSize(AlienInstance *alien) {
+	s32 size;
+
+	size = (alienTypes[alien->typeIndex].unkC * 3) / 2;
+	if (size < BURN_MIN_FIRE_SIZE * 2) {
+		size = BURN_MIN_FIRE_SIZE * 2;
+	} else if (size > 0x200) {
+		size = 0x200;
+	}
+	return size;
+}
+
+static s16 AlienFireY(AlienInstance *alien) {
+	return alien->positionY + (alienTypes[alien->typeIndex].unk38 / 2);
+}
+
+// Set an alien on fire, or bring its fire back to full size.
+static void IgniteAlien(s32 i) {
+	AlienInstance *alien;
+
+	alien = &alienInstances[i];
+	if (alienBurnMs[i] == 0) {
+		burningAlienCount++;
+		alienBurnTickMs[i] = BURN_TICK_MS; // damage on the next update
+		alienBurnFx[i] = -3;
+	}
+	alienBurnMs[i] = BURN_DURATION_MS;
+	if (!IsOurFireEffect(alienBurnFx[i])) {
+		// Permanent fire (life 0xFFFF); UpdateBurningAlien sizes, moves and frees it.
+		alienBurnFx[i] = StartFireEffect(alien->positionX, AlienFireY(alien), alien->positionZ,
+			AlienFireMaxSize(alien), 0xFFFF, 0xF0, 0x78, 0);
+	}
+}
+
+static s32 CanAlienBurn(AlienInstance *alien) {
+	if (alien->typeIndex == ALIEN_NULL) {
+		return FALSE;
+	}
+	if (!(alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))) {
+		return FALSE;
+	}
+	if (alien->flags & (ALIEN_FLAG_DEAD | ALIEN_FLAG_INVINCIBLE)) {
+		return FALSE;
+	}
+	if ((currentLevel != LEVEL_COMET) && (alien->typeIndex == ALIEN_BLACK_ADAM)) {
+		return FALSE;
+	}
+	if ((alien->stage != 0xFF) && (alien->stage != currentShieldWallIndex)) {
+		return FALSE;
+	}
+	if (alien->positionY < waterLevel) {
+		return FALSE;
+	}
+	return TRUE;
+}
+
+static void UpdateBurningAlien(s32 i, u32 elapsedMs) {
+	AlienInstance *alien;
+	s32 remaining;
+	s32 maxSize;
+	s32 damage;
+
+	alien = &alienInstances[i];
+	if (!CanAlienBurn(alien)) {
+		ExtinguishAlien(i);
+		return;
+	}
+
+	remaining = alienBurnMs[i] - (s32)elapsedMs;
+	if (remaining <= 0) {
+		ExtinguishAlien(i);
+		return;
+	}
+	alienBurnMs[i] = remaining;
+
+	// Shrink the fire with the time left.
+	if (!IsOurFireEffect(alienBurnFx[i])) {
+		alienBurnFx[i] = StartFireEffect(alien->positionX, AlienFireY(alien), alien->positionZ,
+			AlienFireMaxSize(alien), 0xFFFF, 0xF0, 0x78, 0);
+	}
+	if (IsOurFireEffect(alienBurnFx[i])) {
+		maxSize = AlienFireMaxSize(alien);
+		effectUnits[alienBurnFx[i]].unk2 = BURN_MIN_FIRE_SIZE + ((maxSize - BURN_MIN_FIRE_SIZE) * remaining) / BURN_DURATION_MS;
+		MoveFireEffect(alien->positionX, AlienFireY(alien), alien->positionZ, alienBurnFx[i]);
+	}
+
+	// Damage falls with the fire.
+	alienBurnTickMs[i] += elapsedMs;
+	if (alienBurnTickMs[i] >= BURN_TICK_MS) {
+		alienBurnTickMs[i] -= BURN_TICK_MS;
+		damage = ((BURN_MAX_TICK_DAMAGE * remaining) + BURN_DURATION_MS - 1) / BURN_DURATION_MS;
+		func_80124C40_133BF0((EntityInstance *)alien, damage, D_80052B34->positionX, D_80052B34->positionZ);
+		if (!CanAlienBurn(alien)) {
+			ExtinguishAlien(i);
+		}
+	}
+}
+
+// Once a frame in normal gameplay: run the flame stream, set touched aliens alight and burn them.
+void UpdateFlamethrower(void) {
+	u32 now;
+	u32 elapsedMs;
+	u32 activeIndex;
+	s32 i;
+	AlienInstance *alien;
+	s32 radius;
+
+	// Burns run on play time, not frames, so they last 5 seconds at any frame rate (and pause with the game).
+	now = D_80052A90;
+	if (now < flameLastPlayTime) {
+		elapsedMs = 0;
+	} else {
+		elapsedMs = now - flameLastPlayTime;
+		if (elapsedMs > 200) {
+			elapsedMs = 200;
+		}
+	}
+	flameLastPlayTime = now;
+
+	if (flameJetActive) {
+		if (!IsFlameJetEffect(flameJetEffect)) {
+			flameJetActive = FALSE;
+		} else {
+			if (flameJetKeepAlive != 0) {
+				flameJetKeepAlive--;
+			} else if (IsFlameJetEmitting(flameJetEffect)) {
+				// Trigger released: the flames already in the air burn out by themselves.
+				StopJetStreamEffect(flameJetEffect);
+			}
+
+			if (IsFlameJetEffect(flameJetEffect)) {
+				for (activeIndex = 0; activeIndex < D_8014ECCC; activeIndex++) {
+					i = D_8014D510[activeIndex];
+					alien = &alienInstances[i];
+					if (CanAlienBurn(alien)) {
+						radius = alienTypes[alien->typeIndex].unkC;
+						if (radius > 0x200) {
+							radius = 0x200;
+						} else if (radius < 0x20) {
+							radius = 0x20;
+						}
+						if (FlameJetTouchesSphere(flameJetEffect, alien->positionX, AlienFireY(alien), alien->positionZ, radius)) {
+							IgniteAlien(i);
+						}
+					}
+				}
+			} else {
+				flameJetActive = FALSE;
+			}
+		}
+	}
+
+	if (burningAlienCount > 0) {
+		for (i = 0; i < 0xFF; i++) {
+			if (alienBurnMs[i] != 0) {
+				UpdateBurningAlien(i, elapsedMs);
+			}
+		}
 	}
 }

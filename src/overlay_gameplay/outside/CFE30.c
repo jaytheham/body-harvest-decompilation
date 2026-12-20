@@ -4207,6 +4207,7 @@ u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 		entry->unkF = arg4;
 		entry->unk10 = arg5;
 		entry->unk11 = 1;
+		entry->unk12 = 0; // not a flame jet (see CreateFlameJetEffect)
 	}
 	return sp1F;
 }
@@ -4245,6 +4246,181 @@ void StopJetStreamEffect(u8 arg0) {
 	}
 }
 
+// ---- Flame jet: a jet stream effect (type 5) whose emitter is marked as a flamethrower stream ----
+// The emitter unit's spare unk12 halfword holds the marker. Flame particles start small and yellow,
+// travel faster, cool to orange and red, rise a little and expand as they fade.
+
+#define JET_STREAM_FLAME_MARKER 0x464C
+
+static u8 SubtractClampedU8(u8 value, s32 amount) {
+	if (value <= amount) {
+		return 0;
+	}
+	return value - amount;
+}
+
+static s8 ClampS8(s32 value) {
+	if (value > 0x7F) {
+		return 0x7F;
+	}
+	if (value < -0x80) {
+		return -0x80;
+	}
+	return value;
+}
+
+// Create one flame particle at the emitter. halfStep places it half a frame of travel ahead,
+// so two particles a frame leave no gaps near the nozzle.
+static void CreateFlameJetParticle(u8 arg0, s32 halfStep) {
+	s16 emitterId;
+	s16 unitId;
+	s32 i;
+	Unk80154318Entry *emitter;
+	JetStreamParticleState *sub;
+	s8 emitterVelocity[3];
+
+	emitterId = D_80154088[arg0].unk6;
+	unitId = AllocateEffectUnit(arg0, 0);
+	if (unitId == -3) {
+		return;
+	}
+	emitter = &effectUnits[emitterId];
+	sub = &effectUnits[unitId].jetStreamParticle;
+	emitterVelocity[0] = (s8)emitter->unkE;
+	emitterVelocity[1] = (s8)emitter->unkF;
+	emitterVelocity[2] = (s8)emitter->unk10;
+
+	effectUnits[unitId].unk2 = (func_800038E0_44E0() % 10) + 10;
+	sub->color[0] = 0xFF;
+	sub->color[1] = 0xEB;
+	sub->color[2] = 0x8C;
+	sub->opacity = 0xFF;
+	sub->bounced = 0;
+	sub->position[0] = emitter->unk8;
+	sub->position[1] = emitter->unkA;
+	sub->position[2] = emitter->unkC;
+	for (i = 0; i < 3; i++) {
+		sub->velocity[i] = ClampS8(emitterVelocity[i] + (func_800038E0_44E0() % 5) - 2);
+		if (halfStep) {
+			sub->position[i] += sub->velocity[i] / 2;
+		}
+	}
+}
+
+static void UpdateFlameJetParticle(Unk80154318Entry *entry) {
+	JetStreamParticleState *sub;
+	s16 ground;
+
+	sub = &entry->jetStreamParticle;
+	// Opacity falls by at most 12 a frame, so it can't wrap past the < 0xD free test.
+	if (sub->bounced == 0) {
+		sub->opacity -= (func_800038E0_44E0() % 4) + 8;
+		entry->unk2 += (func_800038E0_44E0() % 3) + 4;
+	} else {
+		sub->opacity -= (func_800038E0_44E0() % 3) + 10;
+		entry->unk2 += (func_800038E0_44E0() % 4) + 6;
+	}
+
+	sub->position[0] += sub->velocity[0];
+	sub->position[1] += sub->velocity[1];
+	sub->position[2] += sub->velocity[2];
+
+	// Cool from yellow through orange to a dull red.
+	sub->color[0] = SubtractClampedU8(sub->color[0], 2);
+	sub->color[1] = SubtractClampedU8(sub->color[1], 9);
+	sub->color[2] = SubtractClampedU8(sub->color[2], 12);
+
+	// Hot gas rises.
+	if (((func_800038E0_44E0() % 4) == 0) && (sub->velocity[1] < 0x60)) {
+		sub->velocity[1]++;
+	}
+
+	ground = GetTerrainHeightFixed(sub->position[0], sub->position[2]) >> 8;
+	if (sub->position[1] < ground) {
+		sub->position[1] = ground;
+		if (sub->bounced == 0) {
+			// Splash along the ground.
+			sub->bounced = 1;
+			sub->velocity[1] = 0;
+			sub->velocity[0] = ClampS8(sub->velocity[0] + (func_800038E0_44E0() % 20) - 10);
+			sub->velocity[2] = ClampS8(sub->velocity[2] + (func_800038E0_44E0() % 20) - 10);
+		}
+	}
+}
+
+// Start a flame stream at (x, y, z) moving (vx, vy, vz) units a frame. Returns the effect, or 0xFB.
+u8 CreateFlameJetEffect(s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
+	u8 effect;
+
+	effect = CreateJetStreamEffect(x, y, z, vx, vy, vz);
+	if (effect != 0xFB) {
+		effectUnits[D_80154088[effect].unk6].unk12 = JET_STREAM_FLAME_MARKER;
+	}
+	return effect;
+}
+
+// Whether effect is still a live flame stream (it frees itself once stopped and its particles die).
+s32 IsFlameJetEffect(u8 effect) {
+	Unk80154318Entry *emitter;
+
+	if ((effect >= 0x1E) || (D_80154088[effect].type != 5)) {
+		return FALSE;
+	}
+	emitter = &effectUnits[D_80154088[effect].unk6];
+	return (emitter->unk0 & 1) && (emitter->unk12 == JET_STREAM_FLAME_MARKER);
+}
+
+s32 IsFlameJetEmitting(u8 effect) {
+	return IsFlameJetEffect(effect) && (effectUnits[D_80154088[effect].unk6].unk11 == 1);
+}
+
+// Move the nozzle, aim it and (re)start emitting.
+void UpdateFlameJetEffect(u8 effect, s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
+	Unk80154318Entry *emitter;
+
+	if (!IsFlameJetEffect(effect)) {
+		return;
+	}
+	emitter = &effectUnits[D_80154088[effect].unk6];
+	emitter->unk8 = x;
+	emitter->unkA = y;
+	emitter->unkC = z;
+	emitter->unkE = vx;
+	emitter->unkF = vy;
+	emitter->unk10 = vz;
+	emitter->unk11 = 1;
+}
+
+// Whether any flame particle of effect overlaps the sphere at (x, y, z).
+s32 FlameJetTouchesSphere(u8 effect, s16 x, s16 y, s16 z, s32 radius) {
+	s16 index;
+	s32 dx;
+	s32 dy;
+	s32 dz;
+	s32 reach;
+	JetStreamParticleState *sub;
+
+	if (!IsFlameJetEffect(effect)) {
+		return FALSE;
+	}
+	index = effectUnits[D_80154088[effect].unk6].unk4;
+	while ((index != -5) && (index != -6)) {
+		sub = &effectUnits[index].jetStreamParticle;
+		// The billboard spans +-size, but the puff texture fades out well before its edge.
+		reach = radius + (effectUnits[index].unk2 >> 1);
+		dx = sub->position[0] - x;
+		dy = sub->position[1] - y;
+		dz = sub->position[2] - z;
+		if ((dx < reach) && (dx > -reach) && (dy < reach) && (dy > -reach) && (dz < reach) && (dz > -reach)) {
+			if ((dx * dx) + (dy * dy) + (dz * dz) < (reach * reach)) {
+				return TRUE;
+			}
+		}
+		index = effectUnits[index].unk4;
+	}
+	return FALSE;
+}
+
 // effect type 5
 void func_800CD42C_DC3DC(u8 arg0) {
 	EffectSlot *effect;
@@ -4253,9 +4429,11 @@ void func_800CD42C_DC3DC(u8 arg0) {
 	s16 index;
 	s16 nextIndex;
 	s16 temp;
+	s32 isFlame;
 
 	effect = &D_80154088[arg0];
 	index = effect->unk6;
+	isFlame = (effectUnits[index].unk12 == JET_STREAM_FLAME_MARKER);
 	index = effectUnits[index].unk4;
 
 	if (((index == -5) || (index == -6)) && (effectUnits[effect->unk6].unk11 == 0)) {
@@ -4279,6 +4457,9 @@ void func_800CD42C_DC3DC(u8 arg0) {
 					nextIndex = effectUnits[index].unk4;
 					FreeEffectUnit(index, arg0, 0);
 					index = nextIndex;
+				} else if (isFlame) {
+					UpdateFlameJetParticle(entry);
+					index = effectUnits[index].unk4;
 				} else {
 					if (sub->bounced == 0) {
 						sub->opacity = sub->opacity - (func_800038E0_44E0() % 4) - 4;
@@ -4313,7 +4494,12 @@ void func_800CD42C_DC3DC(u8 arg0) {
 	}
 
 	if (effectUnits[effect->unk6].unk11 == 1) {
-		func_800CD0B0_DC060(arg0);
+		if (isFlame) {
+			CreateFlameJetParticle(arg0, 0);
+			CreateFlameJetParticle(arg0, 1);
+		} else {
+			func_800CD0B0_DC060(arg0);
+		}
 	}
 }
 

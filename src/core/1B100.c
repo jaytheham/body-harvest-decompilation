@@ -251,6 +251,7 @@ MessageEntry D_800344B0_350B0[] = {
 	{0, (u8 *)"Spalter"},
 	{0, (u8 *)"Ce v\351hicule est en panne"},
 	{0, (u8 *)"Dieser Fahrzeug hat eine Panne"},
+	{0, (u8 *)"Flamethrower"}, // Mod: MOD_MESSAGE_FLAMETHROWER (0xF2)
 };
 
 /* French message table. */

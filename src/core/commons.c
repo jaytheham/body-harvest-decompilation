@@ -180,7 +180,7 @@ s32 showDemoText;
 u8 D_80048038[0x100];
 u8 weaponSlots[7];
 u8 D_8004813F;
-s16 aAmmunition[0x12]; // (US D_80048140) (src: EXE, high). [11] was D_80048156, [14..17] the alpha tank ammos (were D_8004815C/5E/60/62)
+s16 aAmmunition[0x14]; // Mod: was [0x12], though InitAmmunition always wrote [18] and [19]; [18] is the flamethrower's. // (US D_80048140) (src: EXE, high). [11] was D_80048156, [14..17] the alpha tank ammos (were D_8004815C/5E/60/62)
 u8 D_80048164[0x4];
 s8 D_80048168;
 u8 D_80048169;

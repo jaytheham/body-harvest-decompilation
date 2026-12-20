@@ -1940,6 +1940,9 @@ void DrawInterfaceItems(void)
 					case 0xC:
 						var_s5 = (s32)D_800947F0_64CA0[languageIndex];
 						break;
+					case MOD_FLAMETHROWER_ITEM: // Mod: past the end of D_800947C0_64C70
+						var_s5 = (s32)"Flamethrower";
+						break;
 					default:
 						weaponType = temp_v0_15;
 						var_s5 = D_800947C0_64C70[weaponType];

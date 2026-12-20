@@ -33,7 +33,7 @@ s32 D_801602FC;
 s16 D_80140D40_14FCF0[] = {
 	0x0000, 0x0000, -0x8000, 0x0064, 0x0032, 0x03E7, 0x0019, 0x0003,
 	-0x8000, 0x0014, 0x0064, -0x8000, -0x8000, -0x8000, 0x0064, 0x00C8,
-	0x0019, 0x0014, 0x0064, 0x0064,
+	0x0019, 0x0014, 0x03E7, 0x0064, // Mod: [0x12] flamethrower ammo cap 999 (was 0x64)
 };
 
 u8 D_80140D68_14FD18[][3] = {
@@ -71,6 +71,13 @@ void func_80139050_148000(void) {
 }
 
 void func_801390F4_1480A4(s16 arg0) {
+	if (arg0 == MOD_FLAMETHROWER_ITEM) { // Mod: not in the item -> weapon tables, which end before it
+		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
+			weaponSelect = MOD_FLAMETHROWER_ANIM;
+		}
+		vehicleTypes[D_80052B34->typeIndex].weapon1 = MOD_FLAMETHROWER_WEAPON;
+		return;
+	}
 	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		weaponSelect = arg0 - 1;
 	}
@@ -188,6 +195,11 @@ void func_80139460_148410(void) {
 			func_801392FC_1482AC(i);
 		}
 	}
+	// Mod: the flamethrower is an on-foot weapon too, put away in vehicles
+	if (func_801393A0_148350(MOD_FLAMETHROWER_ITEM) != 0) {
+		D_801601E8 |= 1 << MOD_FLAMETHROWER_ITEM;
+		func_801392FC_1482AC(MOD_FLAMETHROWER_ITEM);
+	}
 	D_801601D8 = -1;
 }
 
@@ -204,6 +216,11 @@ void func_801394DC_14848C(void)
 			bit = 1 << i;
 			D_801601E8 &= ~bit;
 		}
+	}
+	if (D_801601E8 & (1 << MOD_FLAMETHROWER_ITEM)) // Mod: give the flamethrower back too
+	{
+		AddInventoryItem(MOD_FLAMETHROWER_ITEM, 0);
+		D_801601E8 &= ~(1 << MOD_FLAMETHROWER_ITEM);
 	}
 
 	if (currentLevel == LEVEL_COMET)
@@ -301,6 +318,26 @@ s16 GetHudWeaponAmmo(u8 arg0) {
 	return aAmmunition[weaponSlots[hudWeaponItems[arg0].weaponSlot]];
 }
 
+// Mod (Superhero): a level starting afresh (every way it can: a new game, the next level, a replay) gives Adam the
+// flamethrower with MOD_FLAMETHROWER_START_AMMO. Its item id is the highest, so the first empty slot keeps weaponSlots
+// in order.
+static void ModGiveStartingFlamethrower(void) {
+	s32 i;
+
+	for (i = 0; i < 7; i++) {
+		if (weaponSlots[i] == MOD_FLAMETHROWER_ITEM) {
+			break;
+		}
+		if (weaponSlots[i] == 0) {
+			weaponSlots[i] = MOD_FLAMETHROWER_ITEM;
+			break;
+		}
+	}
+	if (aAmmunition[MOD_FLAMETHROWER_ITEM] < MOD_FLAMETHROWER_START_AMMO) {
+		aAmmunition[MOD_FLAMETHROWER_ITEM] = MOD_FLAMETHROWER_START_AMMO;
+	}
+}
+
 // Initialize ammunition? guess_initInventory ?
 // US func_80139984_148934 (src: GUESS, medium)
 void InitAmmunition(void) {
@@ -325,6 +362,9 @@ void InitAmmunition(void) {
 		aAmmunition[15] = 0;
 		aAmmunition[18] = 0;
 		aAmmunition[19] = 0;
+		if (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) {
+			ModGiveStartingFlamethrower(); // Mod (Superhero)
+		}
 	} else {
 		aAmmunition[2] = -0x8000;
 		aAmmunition[8] = -0x8000;
@@ -605,6 +645,10 @@ void func_8013B054_14A004(void) {
 	} else {
 		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}
+	if (vehicleTypes[D_80052B34->typeIndex].weapon1 == MOD_FLAMETHROWER_WEAPON) {
+		D_801601D8 = MOD_MESSAGE_FLAMETHROWER; // Mod: weapon + 0x18 would be the "Dundee Cheat" message
+		return;
+	}
 
 	if (languageIndex == 0) {
 		return;
@@ -768,11 +812,11 @@ int CanCurrentVehicleUseWeapon(s16 arg0)
 	type = D_80052B34->typeIndex;
 	if (type == VEHICLE_ADAM)
 	{
-		return arg0 < 0xB;
+		return arg0 < 0xB || arg0 == MOD_FLAMETHROWER_ITEM; // Mod: Adam can use the flamethrower
 	}
 	if (type == VEHICLE_ALPHA_I)
 	{
-		return arg0 >= 0xD && arg0 < 0x14;
+		return arg0 >= 0xD && arg0 < 0x14 && arg0 != MOD_FLAMETHROWER_ITEM; // Mod: it isn't an Alpha I weapon
 	}
 	else if (vehicleTypes[type].typeFlags & 0x04000000)
 	{

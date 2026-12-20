@@ -29,7 +29,7 @@ s32 D_8013E450_14D400[3] = {
 };
 
 // Weapon animation?
-Unk8013E45C D_8013E45C_14D40C[10] = {
+Unk8013E45C D_8013E45C_14D40C[11] = {
 	// unk00,    unk04,    unk08,    unkC, pad0E,     unk10,           pad14,              unk18, unk1A, unk1C, unk1E
 	{    -1,      -1,       -1,       1, {0,0}, 2.0f,              {0x01,0x00,0x1B,0x50},   0,     0,     0,    0   },
 	{    61,      63,       60,       1, {0,0}, 1.0f,              {0x01,0x00,0x49,0xF0},  -1,    55,    38,  10400 },
@@ -41,6 +41,9 @@ Unk8013E45C D_8013E45C_14D40C[10] = {
 	{    83,      84,       82,       0, {0,0}, 1.0f,              {0x01,0x00,0x50,0xA0},   1,     54,    20,    0   },
 	{    35,      85,       -1,      11, {0,0}, 1.0f,              {0x01,0x00,0x1B,0x50},  -15,   55,    20,    0   },
 	{    70,      72,       69,       2, {0,0}, 1.0f,              {0x01,0x00,0x62,0x98},  -12,   60,    38,  10400 },
+	// Mod: [MOD_FLAMETHROWER_ANIM] the flamethrower: the machine gun's animation and model (entry 4), which fires on
+	// every frame of the shooting animation (keyframe -1, time -1), so it streams while the trigger is held
+	{    67,      68,       66,      -1, {0,0}, -1.0f,             {0x01,0x00,0x54,0xE0},  -7,    42,    38,    0   },
 };
 
 // death animation ids?
@@ -1709,7 +1712,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 			if ((func_800EB9B4_FA964(&D_80157600) >= 2) && ((s32) func_800EB9BC_FA96C(&D_80157600) == 6)) {
 				
-				if ((weaponSelect >= 0xA) || (weaponSelect < 0)) {
+				if ((weaponSelect > MOD_FLAMETHROWER_ANIM) || (weaponSelect < 0)) { // Mod: was >= 0xA
 					weaponSelect = 1;
 				}
 				if ((weaponSelect == 1) && (func_800EF0B0_FE060(D_8013E45C_14D40C[1].modelDisplayList) == 0)) {

@@ -117,6 +117,7 @@ void func_80070440_7F3F0(void)
 	f32 temp_f0;
 	s16 sp26;
 	func_8001599C_1659C();
+	ResetFlamethrower();
 	new_var = D_8003E000_3EC00;
 	
 	if (beaconsDeployed == 0 || currentLevel == LEVEL_COMET)
@@ -134,6 +135,14 @@ void func_80070440_7F3F0(void)
 		sp26 = (weaponSlots[1] = 0);
 		var_a0 = (weaponSlots[2] = (weaponSlots[3] = (weaponSlots[4] = (weaponSlots[5] = sp26))));
 		weaponSlots[6] = var_a0;
+		if (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE)
+		{
+			weaponSlots[1] = MOD_FLAMETHROWER_ITEM; // Mod (Superhero): the boss replay starts with it too
+			if (aAmmunition[MOD_FLAMETHROWER_ITEM] < MOD_FLAMETHROWER_START_AMMO)
+			{
+				aAmmunition[MOD_FLAMETHROWER_ITEM] = MOD_FLAMETHROWER_START_AMMO;
+			}
+		}
 	}
 
 	spawnX = D_8003E000_3EC00[currentLevel - 1][warpPointNumber].unk0 << 8;
@@ -881,6 +890,7 @@ void func_80071F28_80ED8(void)
 		func_8007AAEC_89A9C();
 	}
 	func_800FB504_10A4B4();
+	UpdateFlamethrower();
 	RECORD_SIMULATION_STAGE(3);
 	OpenPauseMenuIfStartPressed();
 	func_800A1A18_B09C8();

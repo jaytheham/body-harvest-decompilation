@@ -156,6 +156,15 @@ typedef u8 Addr[];
 #define ALIEN_MENTAL_HCU 0x20
 #define ALIEN_FIRST_EXTENDED_TYPE 0x21
 
+/* Mod: the flamethrower, an on-foot weapon Adam starts each level with in Superhero mode */
+#define MOD_FLAMETHROWER_ITEM 0x12 // its inventory item id (weaponSlots); also its aAmmunition index
+#define MOD_FLAMETHROWER_WEAPON 0x71 // its weaponTable entry
+#define MOD_FLAMETHROWER_ANIM 10 // its weaponSelect value: Adam's firing animation (D_8013E45C_14D40C)
+#define MOD_FLAMETHROWER_START_AMMO 100 // ammo at the start of a level
+#define MOD_FLAMETHROWER_FUEL_AMMO 100 // ammo added by each fuel pickup
+#define MOD_MESSAGE_FLAMETHROWER 0xF2 // its name in the message table (D_800344B0_350B0), shown when it's selected
+#define MOD_FLAMETHROWER_FRAMES_PER_AMMO 3 // it fires every frame the trigger is held; one ammo per this many frames
+
 // Shared alien checks use these slots regardless of the active level.
 #define ALIEN_SPECIAL_EXPLOSION_SLOT 0xA
 #define ALIEN_HEIGHT_OVERRIDE_SLOT 0xD
