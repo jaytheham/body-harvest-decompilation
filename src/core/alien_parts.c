@@ -698,3 +698,18 @@ const Unk8014DD50 D_8003BAE0_3C6E0[30] = {
 	{11, -38, -4, {0}, {0}, {0}, 1, -1, 0},
 	{4, -32, 17, {0}, {0}, {0}, -1, -1, 0},
 };
+
+/* Mod: rigs that put another alien's body on the Drone's and Spyder's behaviours. The body's own joints come first,
+ * because its display list takes the joint matrices in this order. The joints after them move nothing: the behaviour
+ * animates a first joint, its child and the child's sibling, so they must exist. */
+const Unk8014DD50 modDroneDoodleBugParts[3] = {
+	{-4, 9, 6, {0}, {0}, {0}, 1, -1, 0},
+	{3, 9, 5, {0}, {0}, {0}, -1, 1, 0},
+	{0, 0, 0, {0}, {0}, {0}, -1, -1, 0},
+};
+
+const Unk8014DD50 modSpyderPiranhaParts[3] = {
+	{0, 12, 25, {0}, {0}, {0}, 1, -1, 0},
+	{0, 11, -40, {0}, {0}, {0}, -1, 1, 0},
+	{0, 0, 0, {0}, {0}, {0}, -1, -1, 0},
+};

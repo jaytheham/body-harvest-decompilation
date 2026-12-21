@@ -1341,9 +1341,10 @@ void func_802D738C_18FE9C(u8 arg0)
 	sp50[1] = sp44[1];
 	sp50[2] = sp44[2];
 	func_800A931C_B82CC(sp5E, sp50, sp44);
-	alienTypes[sp3E].unk20 = sp44[0];
-	alienTypes[sp3E].unk22 = sp44[1];
-	alienTypes[sp3E].unk24 = sp44[2];
+	// Mod: the muzzle moves out with the size of new Sniper types
+	alienTypes[sp3E].unk20 = (sp44[0] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].unk22 = (sp44[1] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].unk24 = (sp44[2] * ModAlienScale16(sp3E)) >> 4;
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
 	if (currentLevel == LEVEL_GREECE)
 	{

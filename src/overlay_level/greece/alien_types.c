@@ -327,12 +327,12 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x07] */
-	/* Mod: "Kamikaze", built from type 0x0E */
+	/* Mod: "Kamikaze", built from type 0x0E with the Sniper's body */
 	{
-		0x9040BF0, /* unk0 */
+		0x9040D98, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C4, /* unk8 */
-		0x32, /* unkC */
+		0xE10, /* unk8 */
+		0x3C, /* unkC */
 		{ 0x00, 0x0A }, /* padE */
 		0xA, /* unk10 */
 		0xA, /* unk12 */
@@ -350,15 +350,15 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0xFFFC, /* unk2E */
 		0x78, /* unk30 */
 		0x1C2, /* unk32 */
-		0x30, /* unk34 */
-		0x6E, /* unk36 */
-		0x1E, /* unk38 */
+		0x69, /* unk34 */
+		0x4B, /* unk36 */
+		0x5E, /* unk38 */
 		0x8, /* unk3A */
 		0x800, /* unk3C */
 		0x10, /* unk3E */
 		0xE0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A5C0_3B1C0, /* unk44 */
+		(void *)D_8003B540_3C140, /* unk44 */
 		func_80093438_A23E8, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x0, /* unk50 */
@@ -366,7 +366,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x10043E, /* unk54 */
-		0x28, /* unk58 */
+		0x32, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_80089FAC_98F5C, /* unk5C */
@@ -702,7 +702,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x01, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x20, /* unk1C */
+		0x65, /* unk1C */
 		0x0, /* unk20 */
 		0x28, /* unk22 */
 		0x81, /* unk24 */
@@ -748,7 +748,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x10, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* unk1C */
+		0x57, /* unk1C */
 		0x14, /* unk20 */
 		0x2F, /* unk22 */
 		0x78, /* unk24 */
@@ -885,7 +885,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x62, /* unk1C */
+		0x15, /* unk1C */
 		0xFFDC, /* unk20 */
 		0x3F, /* unk22 */
 		0x5A, /* unk24 */
@@ -1685,12 +1685,12 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x25] */
-	/* Mod: "Steel Drone", built from type 0x0E */
+	/* Mod: "Steel Drone", built from type 0x0E with the DoodleBug's body */
 	{
-		0x9040BF0, /* unk0 */
+		0x5038538, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1210, /* unk8 */
-		0x44, /* unkC */
+		0x1900, /* unk8 */
+		0x50, /* unkC */
 		{ 0x00, 0x0A }, /* padE */
 		0xA, /* unk10 */
 		0xA, /* unk12 */
@@ -1708,15 +1708,15 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0xFFFC, /* unk2E */
 		0x78, /* unk30 */
 		0x1C2, /* unk32 */
-		0x42, /* unk34 */
-		0x97, /* unk36 */
-		0x1E, /* unk38 */
+		0x22, /* unk34 */
+		0x51, /* unk36 */
+		0x39, /* unk38 */
 		0x28, /* unk3A */
 		0x800, /* unk3C */
 		0x10, /* unk3E */
 		0x80, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A5C0_3B1C0, /* unk44 */
+		(void *)modDroneDoodleBugParts, /* unk44 */
 		func_80093438_A23E8, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x0, /* unk50 */
@@ -1731,9 +1731,9 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x26] */
-	/* Mod: "Grenadier", built from type 0x04 */
+	/* Mod: "Grenadier", built from type 0x04 with the Piranha's body */
 	{
-		0x9040C48, /* unk0 */
+		0x9040A08, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x2710, /* unk8 */
 		0x64, /* unkC */
@@ -1754,15 +1754,15 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0x5DC, /* unk32 */
-		0x50, /* unk34 */
-		0xC3, /* unk36 */
-		0x54, /* unk38 */
+		0x56, /* unk34 */
+		0xC0, /* unk36 */
+		0x35, /* unk38 */
 		0x2D, /* unk3A */
 		0x800, /* unk3C */
 		0xC, /* unk3E */
 		0xC0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A4E0_3B0E0, /* unk44 */
+		(void *)modSpyderPiranhaParts, /* unk44 */
 		func_800920C0_A1070, /* unk48 */
 		(void *)func_80091E70_A0E20, /* unk4C */
 		0x1, /* unk50 */
@@ -1790,7 +1790,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x5D, /* unk1C */
+		0x14, /* unk1C */
 		0x0, /* unk20 */
 		0xFFB5, /* unk22 */
 		0xFFD8, /* unk24 */
@@ -1827,8 +1827,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040A88, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2710, /* unk8 */
-		0x64, /* unkC */
+		0x9C40, /* unk8 */
+		0xC8, /* unkC */
 		{ 0x00, 0x00 }, /* padE */
 		0x0, /* unk10 */
 		0x0, /* unk12 */
@@ -1846,8 +1846,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0xC8, /* unk32 */
-		0x28, /* unk34 */
-		0x2C, /* unk36 */
+		0x50, /* unk34 */
+		0x58, /* unk36 */
 		0x36, /* unk38 */
 		0x3C, /* unk3A */
 		0x0, /* unk3C */
@@ -1862,7 +1862,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x2018443E, /* unk54 */
-		0x14, /* unk58 */
+		0x28, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_802D8150_190C60, /* unk5C */
@@ -1919,8 +1919,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040D98, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1900, /* unk8 */
-		0x50, /* unkC */
+		0x3840, /* unk8 */
+		0x78, /* unkC */
 		{ 0x00, 0x19 }, /* padE */
 		0x0, /* unk10 */
 		0x19, /* unk12 */
@@ -1928,7 +1928,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x10, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x20, /* unk1C */
+		0x2, /* unk1C */
 		0x14, /* unk20 */
 		0x2F, /* unk22 */
 		0x78, /* unk24 */
@@ -1938,8 +1938,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0xBB8, /* unk32 */
-		0x8C, /* unk34 */
-		0x64, /* unk36 */
+		0xD2, /* unk34 */
+		0x96, /* unk36 */
 		0x7E, /* unk38 */
 		0x64, /* unk3A */
 		0x1000, /* unk3C */
@@ -1954,7 +1954,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0x401A460C, /* unk54 */
-		0x46, /* unk58 */
+		0x69, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_802D775C_19026C, /* unk5C */
@@ -2011,8 +2011,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040D28, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3C8C, /* unk8 */
-		0x7C, /* unkC */
+		0xF230, /* unk8 */
+		0xF8, /* unkC */
 		{ 0x00, 0x1E }, /* padE */
 		0xA, /* unk10 */
 		0x0, /* unk12 */
@@ -2030,8 +2030,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0x6A4, /* unk32 */
-		0xA1, /* unk34 */
-		0xF9, /* unk36 */
+		0x142, /* unk34 */
+		0x1F2, /* unk36 */
 		0x32, /* unk38 */
 		0x2D, /* unk3A */
 		0x800, /* unk3C */

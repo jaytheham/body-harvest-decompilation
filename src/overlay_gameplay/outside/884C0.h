@@ -199,5 +199,6 @@ extern u32 alienSlotUsed[8];
 /* Mod: new alien types (see sModAlienLooks) */
 s32 ModIsNewAlienType(u8 type);
 u8 ModAlienBaseType(u8 type);
+s32 ModAlienScale16(u8 type);
 
 #endif
