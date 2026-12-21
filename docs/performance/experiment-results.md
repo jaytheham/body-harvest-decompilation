@@ -705,3 +705,18 @@ Two cold boots per build unless noted. On the PAL 8× alien demo, RDP pipeline b
 ### Rejected - Reduced antialiasing for alpha-edge models
 Also drop the framebuffer read from the `G_RM_AA_ZB_TEX_EDGE` modes in the ROM model display lists. Left out because cut-out edges lose their blend with the background for little gain.\
 On the PAL 8× alien demo (one boot), RDP busy time was 44.67 ms/frame against 45.20 ms and presentation 16.61 FPS against 16.58.
+
+### Rejected - Terrain tiles drawn without the depth read
+Terrain can only be hidden by other terrain past a slope that faces away from the camera, so tiles nearer than the closest such slope can drop `Z_CMP` in any draw order. A pass over the queued tiles found that distance each frame, and each texture batch drew its two groups with separate render modes.\
+On PAL hardware (one boot each, against the reduced antialiasing change), terrain CPU time rose 1.6–1.7 ms/frame. RDP busy time fell from 45.20 to 44.43 ms in the 8× alien demo, where frames over 65 ms rose from 7–10 to 14, and from 47.83 to 46.30 ms in the boss benchmark (16.15 to 16.19 FPS). Dropping the depth read from all terrain, which is not correct, sets the upper bound: 41.63 ms in the demo and 42.64 ms and 16.30 FPS in the boss benchmark.
+
+### Rejected - Alpha compare for particles and smoke
+Drop fully transparent pixels (about half of each sprite) in `DrawZBufferedEffects`' particle and smoke passes with `G_AC_THRESHOLD` and a blend alpha of 1. No existing address moved.\
+Over two boss-benchmark boots, RDP busy time was 47.87–47.88 ms/frame against 47.83–47.84 ms and presentation 16.14–16.15 FPS in both. One of two 8× alien demo boots measured 46.46 ms of CPU preparation, but the repeat gave 50.60 ms against 50.51–50.64 ms: this ROM occasionally boots into a faster replay, so repeat any single demo result that looks this good.
+
+### Control - Effects in the PAL Greece boss benchmark
+With reduced antialiasing, every frame over 65 ms in the window has more than 57 ms of RDP time. The fight repeats closely between boots, so 40-frame averages can be compared until a change alters it.
+- **Removing `DisplayFXOnWater`** (all depth-tested effects) cut RDP busy time from 47.83 to 39.23 ms/frame, and from 50–64 to 33–40 ms in the worst early stretches. Frames over 65 ms fell from 49 to 5 and presentation rose to 16.58 FPS.
+- **By pass:** without the flat particles, 42.89 ms and 26 long frames; without the smoke, 44.32 ms and 30. Skipping the effect loop that draws the spark lines changed the fight, so it is not comparable.
+- **Cycle mode is not the limit.** Forcing the smoke and flare passes to one-cycle mode gave 47.74 ms.
+- **Sprite shape.** The particle textures are 26–66% transparent, but the corners that could be clipped without changing a pixel are only about 7–19% of each quad. Fewer or smaller overlapping particles would help, but would change how the effects look.
