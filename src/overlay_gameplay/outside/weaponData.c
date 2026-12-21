@@ -467,7 +467,11 @@ WeaponType weaponTable[] =	{
 		// Aliens using: none
 		// Range 600, fires every frame, which keeps its looping sound (251) playing. The damage only sizes the controller
 		// rumble: flames hurt by setting aliens on fire.
-		{   600,     4,     0,     0, 0x02004200,   251,     0,     0,   0,   0,   1,   0,   0,   0 }
+		{   600,     4,     0,     0, 0x02004200,   251,     0,     0,   0,   0,   1,   0,   0,   0 },
+		// Name: weak lightning (Mod: MOD_WEAK_LIGHTNING_WEAPON, 0x72; the Brain blob's lightning at a third of its damage)
+		// Vehicles using: none
+		// Aliens using: Lava Scout
+		{  4500,    40,    60,   150, 0x04000400,   111,     0,     0,   0,   0,  20,   0,   0,   0 }
 	};
 
 /* Unknown, always zero. */

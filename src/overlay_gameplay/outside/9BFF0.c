@@ -3258,3 +3258,35 @@ void func_80094BE0_A3B90(u8 arg0)
 }
 
 #pragma weak func_80092A50_A1A00_WordArgs = func_80092A50_A1A00
+
+#define MOD_GUNNER_RANGE 0x7D0
+#define MOD_GUNNER_BURST 3
+#define MOD_GUNNER_BURST_WAIT 8
+#define MOD_GUNNER_RELOAD 0x32
+
+/* Mod: behaviour for new alien types that wear a body with no walking behaviour of its own on a walker's legs. It keeps
+ * its distance from the player and shoots its first weapon at him: beams and lightning one at a time, other shots in
+ * bursts. It animates no joints, so any body will do. */
+void ModWalkingGunnerUpdate(u8 arg0) {
+	AlienInstance *alien = &alienInstances[arg0];
+	s32 burst;
+
+	func_800877E8_96798(arg0, 0x2BC, 0x320);
+
+	if (alien->unk1E != 0) {
+		alien->unk1E--;
+	} else if ((alien->unk4E != 0) && !(alien->collisionFlags & 1) && (func_80084FE8_93F98(arg0, 0x1000) != 0) &&
+		(func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < MOD_GUNNER_RANGE)) {
+		if (func_800871CC_9617C(arg0, 0, 0x14) != 0) {
+			// Weapon flags 2 and 4: it hits at once
+			burst = (weaponTable[alienTypes[alien->typeIndex].unk1C].weaponFlags & 6) ? 1 : MOD_GUNNER_BURST;
+			alien->unk26++;
+			if (alien->unk26 >= burst) {
+				alien->unk26 = 0;
+				alien->unk1E = MOD_GUNNER_RELOAD;
+			} else {
+				alien->unk1E = MOD_GUNNER_BURST_WAIT;
+			}
+		}
+	}
+}

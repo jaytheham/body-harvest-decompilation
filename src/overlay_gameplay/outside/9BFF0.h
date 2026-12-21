@@ -75,4 +75,6 @@ extern EffectRgb D_8013CB48_14BAF8;
 extern s32 D_8014ECE0;
 extern s8 D_8014ECE4;
 
+void ModWalkingGunnerUpdate(u8 arg0); // Mod
+
 #endif

@@ -730,12 +730,12 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x10] */
-	/* Mod: "Lava Scout", built from type 0x03 */
+	/* Mod: "Lava Scout", the Brain blob's body (type 0x24) walking on the Drone King's legs */
 	{
-		0xA04D928, /* unk0 */
+		0xA04D5E8, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2B11, /* unk8 */
-		0x69, /* unkC */
+		0x2710, /* unk8 */
+		0x64, /* unkC */
 		{ 0x00, 0x0A }, /* padE */
 		0x0, /* unk10 */
 		0x0, /* unk12 */
@@ -743,36 +743,36 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x51, /* unk1C */
+		MOD_WEAK_LIGHTNING_WEAPON, /* unk1C */
 		0x0, /* unk20 */
-		0xFFB5, /* unk22 */
-		0xFFD8, /* unk24 */
+		0x41, /* unk22 */
+		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0x578, /* unk32 */
-		0x7D, /* unk34 */
-		0x117, /* unk36 */
-		0x64, /* unk38 */
+		0xFA, /* unk34 */
+		0x91, /* unk36 */
+		0x7D, /* unk38 */
 		0x30, /* unk3A */
-		0x2000, /* unk3C */
-		0x8, /* unk3E */
-		0x400, /* unk40 */
+		0x800, /* unk3C */
+		0x10, /* unk3E */
+		0x100, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A770_3B370, /* unk44 */
-		func_8008F9E4_9E994, /* unk48 */
-		(void *)func_8008F818_9E7C8, /* unk4C */
-		0xFF, /* unk50 */
+		NULL, /* unk44 */
+		ModWalkingGunnerUpdate, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0x2, /* unk50 */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x18803D, /* unk54 */
-		0x1F4, /* unk58 */
+		0x10043E, /* unk54 */
+		0x3C, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		OnDeathHandlerScout, /* unk5C */
+		func_80089FAC_98F5C, /* unk5C */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x11] */
@@ -1774,8 +1774,8 @@ AlienType D_80332000_24AD10[0x30] = {
 	{
 		0xA04D740, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1900, /* unk8 */
-		0x50, /* unkC */
+		0x3840, /* unk8 */
+		0x78, /* unkC */
 		{ 0x00, 0x19 }, /* padE */
 		0x0, /* unk10 */
 		0x19, /* unk12 */
@@ -1783,7 +1783,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x10, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* unk1C */
+		0x4, /* unk1C */
 		0x0, /* unk20 */
 		0x3C, /* unk22 */
 		0x50, /* unk24 */
@@ -1793,8 +1793,8 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0xBB8, /* unk32 */
-		0x8C, /* unk34 */
-		0x64, /* unk36 */
+		0xD2, /* unk34 */
+		0x96, /* unk36 */
 		0x7E, /* unk38 */
 		0x80, /* unk3A */
 		0x1000, /* unk3C */
@@ -1809,7 +1809,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0xC01A460C, /* unk54 */
-		0x46, /* unk58 */
+		0x69, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_802D7FCC_1F0CDC, /* unk5C */
@@ -1954,12 +1954,12 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2B] */
-	/* Mod: "Grenadier", built from type 0x04 */
+	/* Mod: "Grenadier", the Drone Cruiser's body (type 0x0F) walking on Warrior2's legs */
 	{
-		0xA04D438, /* unk0 */
+		0xA04D6D8, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2710, /* unk8 */
-		0x64, /* unkC */
+		0x2284, /* unk8 */
+		0x5E, /* unkC */
 		{ 0x00, 0x14 }, /* padE */
 		0x0, /* unk10 */
 		0x0, /* unk12 */
@@ -1967,33 +1967,33 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2A, /* unk1C */
+		0x56, /* unk1C */
 		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x28, /* unk22 */
+		0x6E, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */
 		0x5DC, /* unk32 */
-		0x50, /* unk34 */
-		0xC3, /* unk36 */
-		0x54, /* unk38 */
+		0x94, /* unk34 */
+		0xCB, /* unk36 */
+		0x49, /* unk38 */
 		0x3B, /* unk3A */
 		0x800, /* unk3C */
 		0xC, /* unk3E */
 		0xC0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A530_3B130, /* unk44 */
-		func_800920C0_A1070, /* unk48 */
-		(void *)func_80091E70_A0E20, /* unk4C */
-		0x1, /* unk50 */
+		(void *)D_8003AF50_3BB50, /* unk44 */
+		ModWalkingGunnerUpdate, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0x4, /* unk50 */
 		0x64, /* unk51 */
 		0x3C, /* unk52 */
 		0x00, /* unk53 */
-		0x30003E, /* unk54 */
-		0x28, /* unk58 */
+		0x10043E, /* unk54 */
+		0x3C, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_8008B190_9A140, /* unk5C */

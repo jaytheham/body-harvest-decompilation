@@ -1263,9 +1263,10 @@ void func_802D7B68_1F0878(u8 arg0) {
 	sp50[1] = sp44[1];
 	sp50[2] = sp44[2];
 	func_800A931C_B82CC(sp5E, sp50, sp44);
-	alienTypes[sp3E].unk20 = sp44[0];
-	alienTypes[sp3E].unk22 = sp44[1];
-	alienTypes[sp3E].unk24 = sp44[2];
+	// Mod: the muzzle moves out with the size of new Sniper types
+	alienTypes[sp3E].unk20 = (sp44[0] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].unk22 = (sp44[1] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].unk24 = (sp44[2] * ModAlienScale16(sp3E)) >> 4;
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
 	if ((func_8000726C_7E6C(0x11) != 0) && (func_8000726C_7E6C(0x2C) == 0) && (func_80084FE8_93F98(arg0, 0x418) != 0)) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_PLAYER;
@@ -1295,7 +1296,7 @@ void func_802D7B68_1F0878(u8 arg0) {
 				alienInstances[arg0].animCounter = 0;
 					alienInstances[arg0].flags |= (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKE);
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
-			alienInstances[arg0].unk1E = 6;
+			alienInstances[arg0].unk1E = (alienTypes[sp3E].unk1C == 4) ? 2 : 6; // Mod: the machine gun fires faster
 			}
 		} else {
 			alienInstances[arg0].unk26 = 0;
