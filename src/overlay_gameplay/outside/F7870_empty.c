@@ -21,3 +21,5 @@ s32 sTerrainPatchSize;
 LoopSoundCap loopSoundCaps[LOOP_SOUND_CAP_IDS];
 /* The boss arena's rim and what it hides (CFE30.c). */
 ArenaMap arenaMap;
+/* The last sky palette fade (CFE30.c). */
+SkyFade skyFade;

@@ -4662,7 +4662,6 @@ void func_800BED30_CDCE0(void) {
 	u8 green;
 	u8 blue;
 	u16 firstColor;
-	s16 paletteIndex;
 	s16 timer;
 	PaletteFadeWork work;
 
@@ -4675,24 +4674,7 @@ void func_800BED30_CDCE0(void) {
 			lightFactor = ((((f32)coss((((work.timer / 60.0f) * 32768.0f))) * (1.0 / 32768.0)) + 1.0) / 2);
 		}
 
-		for (paletteIndex = 0; paletteIndex < 0x100; paletteIndex++) {
-			func_80004A38_5638(paletteIndex, &red, &green, &blue);
-
-			if (D_8013D9B4_14C964 != 0) {
-				red = ((red >> 1) + ((lightFactor * (f32)(u32)red) / 2));
-				green = ((green >> 1) + ((lightFactor * (f32)(u32)green) / 2));
-				blue = ((blue >> 1) + ((lightFactor * (f32)(u32)blue) / 2));
-			} else {
-				red = ((red >> 2) + ((lightFactor * (f32)(u32)red) * 0.75));
-				green = ((green >> 2) + ((lightFactor * (f32)(u32)green) * 0.75));
-				blue = ((blue >> 2) + (((lightFactor * (f32)(u32)blue) * 0.75)));
-			}
-
-
-
-			D_802D4AD0[paletteIndex] = red << 11, D_802D4AD0[paletteIndex] += green << 6;
-			D_802D4AD0[paletteIndex] += blue * 2;
-		}
+		FadeSkyPalette(lightFactor);
 
 		if ((D_8013D9B0_14C960 - 1) >= 0x3D) {
 			work.timer = D_8013D9B0_14C960 - 0x3D;
@@ -4758,7 +4740,7 @@ void func_800BED30_CDCE0(void) {
 	}
 }
 
-/* Never called: makes up for func_800BED30_CDCE0's shorter fade step call, keeping the code after
+/* Never called: makes up for the parts of func_800BED30_CDCE0 now in CFE30.c, keeping the code after
  * it in place. */
 #pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad_fade.s")
 void func_800C0678_CF628(void) {

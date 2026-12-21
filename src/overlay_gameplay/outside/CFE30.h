@@ -365,6 +365,7 @@ extern Gfx D_5033E00[];
 extern RingPaletteTable D_8013E108_14D0B8;
 
 void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags);
+void FadeSkyPalette(f32 lightFactor);
 void SetTerrainFade(f32 scale);
 void SetTerrainCombine(void);
 void UpdateTerrainFade(void);
@@ -415,4 +416,12 @@ typedef struct ArenaMap {
 	u32 hidden[ARENA_MAP_SIZE / 4]; /* 4x4 blocks that cannot be seen over the rim, a bit each */
 } ArenaMap;
 extern ArenaMap arenaMap;
+
+/* What FadeSkyPalette last read and wrote. */
+typedef struct SkyFade {
+	f32 lightFactor;
+	s32 half;
+	u32 source, result;
+} SkyFade;
+extern SkyFade skyFade;
 #endif

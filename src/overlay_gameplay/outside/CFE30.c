@@ -12210,3 +12210,48 @@ void PrepareTerrainVisibilityInArena(void) {
 		}
 	}
 }
+
+static u32 HashPalette(const u16 *colors) {
+	u32 hash = 0;
+	s32 i;
+
+	for (i = 0; i < 0x100; i++) {
+		hash = hash * 33 + colors[i];
+	}
+	return hash;
+}
+
+/* Darken the sky palette for func_800BED30_CDCE0. Its fade is held at one step for the whole of a
+ * boss fight, so do nothing while the step, the source palette and the last result are all
+ * unchanged. */
+void FadeSkyPalette(f32 lightFactor) {
+	u8 red, green, blue;
+	s32 i;
+	u32 source = HashPalette(skyBackDropCMAP);
+
+	/* func_80004A38_5638 returns one fixed color for all of Java until this flag is set. */
+	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x21) == 0) {
+		source = 1;
+	}
+	if (skyFade.lightFactor == lightFactor && skyFade.half == D_8013D9B4_14C964 && skyFade.source == source &&
+	    skyFade.result == HashPalette(D_802D4AD0)) {
+		return;
+	}
+	for (i = 0; i < 0x100; i++) {
+		func_80004A38_5638(i, &red, &green, &blue);
+		if (D_8013D9B4_14C964 != 0) {
+			red = ((red >> 1) + ((lightFactor * (f32)(u32)red) / 2));
+			green = ((green >> 1) + ((lightFactor * (f32)(u32)green) / 2));
+			blue = ((blue >> 1) + ((lightFactor * (f32)(u32)blue) / 2));
+		} else {
+			red = ((red >> 2) + ((lightFactor * (f32)(u32)red) * 0.75));
+			green = ((green >> 2) + ((lightFactor * (f32)(u32)green) * 0.75));
+			blue = ((blue >> 2) + (((lightFactor * (f32)(u32)blue) * 0.75)));
+		}
+		D_802D4AD0[i] = (red << 11) + (green << 6) + blue * 2;
+	}
+	skyFade.lightFactor = lightFactor;
+	skyFade.half = D_8013D9B4_14C964;
+	skyFade.source = source;
+	skyFade.result = HashPalette(D_802D4AD0);
+}

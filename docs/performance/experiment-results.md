@@ -727,3 +727,7 @@ Two PAL Greece boss-benchmark boots each: presentation rose from 16.14–16.15 t
 
 ### Control - What else runs during boss fights
 An ares execution trace of 60 updates of the Greece boss fight counts 1.09 million instructions per update. Trees, buildings (except on the Comet), beacons, shield walls, water and Greece's ambient effect are already skipped in the boss phase. The unguarded leftovers are small: `DisplayDeadVehicles` 2,400 instructions, `DisplaySignposts` 1,300. `DisplayFXOnWater` cannot be skipped, because it draws every depth-tested effect (explosions, smoke, sparks), and `DisplayFXUnderWater` only loads a matrix. `func_800C978C_D873C` also draws ground decals.
+
+### Applied - Reuse the held sky palette fade in boss fights
+`func_800BED30_CDCE0`'s fade is held at step 60 for a whole boss fight, and it recomputed the same 256 darkened sky colors every frame (about 36,000 instructions). `FadeSkyPalette` (`CFE30.c`) skips the loop while the fade step, the source palette and the last result are unchanged; the palettes are hashed because Java, Siberia and the screen flashes also write them. A pad keeps every other code address fixed.\
+Over two PAL Greece boss-benchmark boots, CPU preparation fell from 33.1–33.2 to 32.2 ms/frame. Presentation was 16.25–16.26 FPS against 16.24 and frames over 65 ms 37–38 against 40, since the RDP limits these frames. The 8× alien demo was unchanged (16.58 FPS, 50.54 ms).
