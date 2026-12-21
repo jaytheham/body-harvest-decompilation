@@ -11580,8 +11580,6 @@ void SetZBufferedEffectRenderState(void) {
  * These functions are last in the overlay's code so that adding them moves no other code. */
 #define LOOP_SOUND_NO_LIMIT 0x7FFFFFFF
 
-extern SoundNode *func_800127CC_133CC(s32 arg0, s16 arg1);
-
 static s32 AllowLoopSound(s32 source, s16 soundId, f32 distance) {
 	LoopSoundCap *cap;
 	SoundNode *node;

@@ -27,6 +27,7 @@ void func_80014208_14E08(s32 arg0, s16 arg1, s32 arg2);
 void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4);
 void PlaySound2D(s16);
 void func_80015860_16460(s16 arg0);
+SoundNode *func_800127CC_133CC(s32 arg0, s16 arg1);
 void StopSound(s16);
 void func_800156C8_162C8(u8 arg0);
 void func_8001599C_1659C(void);

@@ -24,6 +24,7 @@
 #include "core/loader.h"
 #include "core/53F0.h"
 #include "core/1050.h"
+#include "core/12C80.h"
 
 /* ---- Mod: flamethrower (item MOD_FLAMETHROWER_ITEM, weaponTable entry MOD_FLAMETHROWER_WEAPON) ---- */
 #define FLAME_JET_SPEED 32 // units a frame; a flame particle lives about 25 frames, so this sets the reach
@@ -3794,6 +3795,16 @@ void ResetFlamethrower(void) {
 	}
 }
 
+// The firing sound stops by itself half a second or so after the last shot; cut it off with the flames instead.
+static void StopFlamethrowerSound(void) {
+	const WeaponType *weapon = &weaponTable[MOD_FLAMETHROWER_WEAPON];
+	SoundNode *sound = func_800127CC_133CC((s32)weapon, weapon->unkC);
+
+	if (sound != NULL) {
+		func_80015860_16460(sound->unk10);
+	}
+}
+
 static s8 FlameVelocityComponent(s32 delta, s32 range) {
 	s32 v;
 
@@ -3973,6 +3984,7 @@ void UpdateFlamethrower(void) {
 			} else if (IsFlameJetEmitting(flameJetEffect)) {
 				// Trigger released: the flames already in the air burn out by themselves.
 				StopJetStreamEffect(flameJetEffect);
+				StopFlamethrowerSound();
 			}
 
 			if (IsFlameJetEffect(flameJetEffect)) {
