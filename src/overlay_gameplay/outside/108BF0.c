@@ -3855,7 +3855,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 				func_80103E54_112E04(arg0->vehicle, arg1);
 			}
 		} else if (!(D_80159320 & 0x200000)) {
-			func_800EC484_FB434(arg0->vehicle, arg1);
+			UpdatePlayerOnFoot(arg0->vehicle, arg1);
 		}
 		if (vehicle->typeIndex == VEHICLE_ADAM && waterLevel >= vehicle->positionY && !(playerStateFlags & 8)) {
 			vehicle->flags |= VEHICLE_FLAG_AIRBORNE;
@@ -8702,7 +8702,7 @@ void UpdateVehicles(void) {
 						D_80159320 &= 0xFFDFFFFF;
 					}
 					if (!(D_80159320 & 0x200000)) {
-						func_800EB0C8_FA078(vehicle);
+						MovePlayerByAnimation(vehicle);
 					}
 				}
 

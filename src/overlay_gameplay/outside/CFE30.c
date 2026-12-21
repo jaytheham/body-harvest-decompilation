@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/animation_channels.h"
 #include "core/linker_symbols.h"
 #include "linker/segmented_assets.h"
 #include "overlay_gameplay/outside/101840.h"
@@ -14,6 +15,7 @@
 #include "overlay_gameplay/outside/7F220.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "overlay_gameplay/outside/1416E0.h"
+#include "overlay_gameplay/outside/F9230.h"
 #include "core/53F0.h"
 #include "core/12C80.h"
 #include "core/1050.h"
@@ -12234,7 +12236,7 @@ void FadeSkyPalette(f32 lightFactor) {
 		source = 1;
 	}
 	if (skyFade.lightFactor == lightFactor && skyFade.half == D_8013D9B4_14C964 && skyFade.source == source &&
-	    skyFade.result == HashPalette(D_802D4AD0)) {
+		skyFade.result == HashPalette(D_802D4AD0)) {
 		return;
 	}
 	for (i = 0; i < 0x100; i++) {
@@ -12254,4 +12256,379 @@ void FadeSkyPalette(f32 lightFactor) {
 	skyFade.half = D_8013D9B4_14C964;
 	skyFade.source = source;
 	skyFade.result = HashPalette(D_802D4AD0);
+}
+
+/* ---- Lock-on aiming on foot ----
+ *
+ * Tapping R locks on to the alien ahead; tapping it again lets go. While locked on, the player runs
+ * in any direction and shoots on the move, always facing the target, and the camera stays behind
+ * them. If the target dies, the lock moves on to the next alien ahead, if there is one. Holding R is
+ * the original aiming mode and lets go of a lock.
+ *
+ * The original game has one direction for the player's movement, body and gun, and shooting is a
+ * whole-body animation that stops them. Here the legs keep the running animation, and
+ * VehicleInstance.direction is where they point. The torso twists from there to the target
+ * (VehicleInstance.facing, which guns already use), and the arms play the weapon's animation. */
+
+#define LOCK_ON_TAP_UPDATES 3       /* the longest press of R that counts as a tap */
+#define LOCK_ON_RANGE 4000          /* as far as the original auto-aim */
+#define LOCK_ON_RELEASE_RANGE 5500
+#define LOCK_ON_CONE 0x2000         /* 45 degrees to either side */
+#define LOCK_ON_FACING_STEP 0x1800
+#define LOCK_ON_TWIST_STEP 0x1000
+#define LOCK_ON_STICK_DEAD_ZONE 10
+#define LOCK_ON_BOMB 6              /* D_8013E45C_14D40C entry: laid on the ground, standing still */
+#define PLAYER_JOINT_TORSO 7        /* the joints from here on are the torso, head and arms */
+
+static s16 ApproachAngle(s16 angle, s16 target, s32 step) {
+	s32 delta = (s16)(target - angle);
+
+	if (delta > step) {
+		delta = step;
+	} else if (delta < -step) {
+		delta = -step;
+	}
+	return angle + delta;
+}
+
+static s32 CanLockOnTo(AlienInstance *alien) {
+	return alien->typeIndex >= ALIEN_HCU && !(alien->flags & (ALIEN_FLAG_DEAD | ALIEN_FLAG_DESPAWNING | ALIEN_FLAG_INVINCIBLE));
+}
+
+static f32 DistanceToAlien(VehicleInstance *player, AlienInstance *alien) {
+	f32 dx = alien->positionX - player->positionX;
+	f32 dz = alien->positionZ - player->positionZ;
+
+	return sqrtf(dx * dx + dz * dz);
+}
+
+static s16 DirectionToAlien(VehicleInstance *player, AlienInstance *alien) {
+	return Atan2s((f32)(alien->positionX - player->positionX), (f32)(alien->positionZ - player->positionZ));
+}
+
+/* The alien nearest to straight ahead, preferring close ones: 45 degrees off counts as much as the
+ * full range. */
+static AlienInstance *FindLockOnTarget(VehicleInstance *player) {
+	AlienInstance *best = NULL;
+	AlienInstance *alien;
+	f32 bestScore = 1.0e9f;
+	f32 distance, score;
+	s32 i, angle;
+
+	for (i = 0; i < 0xFF; i++) {
+		alien = &alienInstances[i];
+		if (!ALIEN_SLOT_USED(i) || !CanLockOnTo(alien)) {
+			continue;
+		}
+		distance = DistanceToAlien(player, alien);
+		if (distance > LOCK_ON_RANGE) {
+			continue;
+		}
+		angle = (s16)(DirectionToAlien(player, alien) - player->facing);
+		if (angle < 0) {
+			angle = -angle;
+		}
+		if (angle > LOCK_ON_CONE) {
+			continue;
+		}
+		score = distance / LOCK_ON_RANGE + (f32)angle / LOCK_ON_CONE;
+		if (score < bestScore) {
+			bestScore = score;
+			best = alien;
+		}
+	}
+	return best;
+}
+
+static void LockOnToAlienAhead(VehicleInstance *player) {
+	lockOn.target = FindLockOnTarget(player);
+	if (lockOn.target != NULL) {
+		lockOn.targetType = lockOn.target->typeIndex;
+	}
+}
+
+/* Whether UpdatePlayerOnFoot ran on this frame or the last one. It does not run in vehicles,
+ * cutscenes or falls. */
+static s32 LockOnIsCurrent(void) {
+	return (u32)(D_80052A8C - lockOn.frame) <= 1 && D_80052B34->typeIndex == VEHICLE_ADAM;
+}
+
+static s32 PlayerLegsAreFree(void) {
+	s32 animation = D_80157600.unk40C;
+
+	return animation == ANIM_WALKING || animation == ANIM_RUNNING || animation == ANIM_DEFAULT || animation == ANIM_TIRED;
+}
+
+static void PlayArmsAnimation(s32 animation, s32 fromStart, f32 pitch) {
+	func_800EB534_FA4E4(&lockOn.arms, animation, fromStart, pitch);
+}
+
+/* Run the weapon's aiming or shooting animation for the arms, and fire on the same keyframes as
+ * the original (func_800ED78C_FC73C). */
+static void UpdateArms(VehicleInstance *player, s32 trigger) {
+	Unk80157600 *arms = &lockOn.arms;
+	Unk8013E45C *weapon = &D_8013E45C_14D40C[D_801575DC];
+	Unk8007F878_404 *frames;
+	Vec3f aimPoint;
+	f32 pitch;
+	s32 aim, shoot, show;
+
+	/* Entries without an aiming pose have the default stance. */
+	aim = (weapon->unk00 >= ANIM_DRAWING_GUN) ? weapon->unk00 : -1;
+	shoot = (D_801575DC == LOCK_ON_BOMB) ? -1 : weapon->unk04;
+	if (lockOn.target == NULL && lockOn.armsWeight <= 0.0f) {
+		arms->unk404 = NULL; /* start afresh next time */
+		return;
+	}
+	if (arms->unk404 == NULL) {
+		/* Start from the pose the player is in. */
+		*arms = D_80157600;
+		arms->unk404 = lockOn.armsFrames[0];
+		arms->unk408 = lockOn.armsFrames[1];
+		arms->unk40C = ANIM_BORED;
+		arms->unk410 = 1.0f;
+		((Unk8007F878_404 *)arms->unk404)->unkE50 = 0;
+		((Unk8007F878_404 *)arms->unk408)->unkE50 = 0;
+	}
+	frames = arms->unk404;
+
+	aimPoint.x = D_80159020->positionX / 4;
+	aimPoint.y = D_80159020->positionY / 4;
+	aimPoint.z = D_80159020->positionZ / 4;
+	pitch = func_800EA604_F95B4(&player->positionX, &aimPoint);
+
+	show = lockOn.target != NULL && PlayerLegsAreFree() && D_801575DC == weaponSelect;
+	trigger = trigger && show && shoot != -1;
+	if (show && arms->unk40C == shoot && (D_8013E5AC_14D55C[shoot].unk4 & 0x80) && func_800EB9C4_FA974(D_801575DC, arms)) {
+		D_80159236 = vehicleTypes[player->typeIndex].weapon1;
+		func_800EABE0_F9B90(player);
+		func_8012B150_13A100((s32)player, 0, (Vec3s *)D_80158FF4,
+			D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
+	}
+	if (trigger) {
+		if (arms->unk40C != shoot) {
+			PlayArmsAnimation(shoot, 0, pitch);
+		} else if (frames->unkE50 == 0) {
+			PlayArmsAnimation(shoot, D_8013E5AC_14D55C[shoot].unk8, pitch);
+		}
+	} else if (arms->unk40C == shoot && frames->unkE50 != 0) {
+		/* let the shot finish */
+	} else if (aim == -1) {
+		show = FALSE;
+	} else if (arms->unk40C != aim || frames->unkE50 == 0) {
+		PlayArmsAnimation(aim, 0, pitch);
+	}
+	if (frames->unkE50 != 0) {
+		if (D_8013E5AC_14D55C[arms->unk40C].unk4 & 4) {
+			func_8000D8DC_E4DC(arms->unk404, arms->unk408, arms->channels, 0x10, pitch, arms->unk410);
+		} else {
+			func_8000CF4C_DB4C(arms->unk404, arms->channels, 0x10, arms->unk410);
+		}
+	}
+
+	lockOn.armsWeight += show ? 0.34f : -0.34f;
+	if (lockOn.armsWeight > 1.0f) {
+		lockOn.armsWeight = 1.0f;
+	} else if (lockOn.armsWeight < 0.0f) {
+		lockOn.armsWeight = 0.0f;
+	}
+}
+
+/* Tell taps of R from holds. A press only reaches the game once it is too long for a tap, so that a
+ * tap does not start the aiming mode. */
+static void UpdateLockOnButton(VehicleInstance *player, OSContPad *pad) {
+	if (pad->button & BUTTON_R) {
+		if (lockOn.heldUpdates < LOCK_ON_TAP_UPDATES) {
+			lockOn.heldUpdates++;
+			pad->button &= ~BUTTON_R;
+		} else {
+			lockOn.heldUpdates = LOCK_ON_TAP_UPDATES + 1;
+			lockOn.target = NULL;
+		}
+		return;
+	}
+	if (lockOn.heldUpdates != 0 && lockOn.heldUpdates <= LOCK_ON_TAP_UPDATES) {
+		if (lockOn.target != NULL) {
+			lockOn.target = NULL;
+		} else {
+			LockOnToAlienAhead(player);
+			if (lockOn.target != NULL) {
+				lockOn.facing = player->facing;
+				lockOn.moveDirection = player->direction;
+				lockOn.backpedal = FALSE;
+			}
+		}
+	}
+	lockOn.heldUpdates = 0;
+}
+
+/* Runs the original on-foot update (func_800EC484_FB434), with lock-on aiming around it. */
+void UpdatePlayerOnFoot(VehicleInstance *player, OSContPad *pad) {
+	OSContPad legs;
+	AlienInstance *target;
+	s32 toTarget, angle;
+	s16 legsDirection, twist, stickAngle;
+	f32 stick;
+
+	if (!LockOnIsCurrent()) {
+		/* Back from somewhere else. A lock may outlast a fall, but not a press of R. */
+		lockOn.heldUpdates = 0;
+		lockOn.facing = player->facing;
+	}
+	lockOn.frame = D_80052A8C;
+	UpdateLockOnButton(player, pad);
+
+	if (lockOn.target != NULL) {
+		if (D_80048188 != 0 || player->hitPoints <= 0 ||
+			(playerStateFlags & (PLAYER_STATE_FLAG_SWIMMING | PLAYER_STATE_FLAG_WARPING))) {
+			lockOn.target = NULL;
+		} else if (!CanLockOnTo(lockOn.target) || lockOn.target->typeIndex != lockOn.targetType) {
+			/* It died: go on to the next one ahead, if any. */
+			LockOnToAlienAhead(player);
+		} else if (DistanceToAlien(player, lockOn.target) > LOCK_ON_RELEASE_RANGE) {
+			lockOn.target = NULL;
+		}
+	}
+	target = lockOn.target;
+	if (target == NULL) {
+		func_800EC484_FB434(player, pad);
+		lockOn.twist = ApproachAngle(lockOn.twist, 0, LOCK_ON_TWIST_STEP);
+		UpdateArms(player, FALSE);
+		return;
+	}
+
+	/* The auto-aim (func_800FB504_10A4B4) keeps D_80158FEC while this is set, and clears it. */
+	D_80158FEC = target;
+	D_80159048 = 1;
+
+	legs = *pad;
+	stick = sqrtf((f32)(pad->stick_x * pad->stick_x + pad->stick_y * pad->stick_y));
+	toTarget = DirectionToAlien(player, target);
+	lockOn.facing = ApproachAngle(lockOn.facing, toTarget, LOCK_ON_FACING_STEP);
+	twist = 0;
+	if (stick > LOCK_ON_STICK_DEAD_ZONE) {
+		lockOn.moveDirection = Atan2s((f32)pad->stick_x, (f32)-pad->stick_y) - D_80157A40;
+		angle = (s16)(lockOn.facing - lockOn.moveDirection);
+		if (angle < 0) {
+			angle = -angle;
+		}
+		/* The overlap stops the legs flipping back and forth when strafing. */
+		if (angle > 0x4800) {
+			lockOn.backpedal = TRUE;
+		} else if (angle < 0x3800) {
+			lockOn.backpedal = FALSE;
+		}
+		twist = lockOn.facing - lockOn.moveDirection - (lockOn.backpedal ? 0x8000 : 0);
+	}
+	/* Never the long way round, as neither angle goes much past a quarter turn. */
+	if (lockOn.twist < twist) {
+		lockOn.twist = (twist - lockOn.twist > LOCK_ON_TWIST_STEP) ? lockOn.twist + LOCK_ON_TWIST_STEP : twist;
+	} else {
+		lockOn.twist = (lockOn.twist - twist > LOCK_ON_TWIST_STEP) ? lockOn.twist - LOCK_ON_TWIST_STEP : twist;
+	}
+	legsDirection = lockOn.facing - lockOn.twist;
+
+	if (PlayerLegsAreFree()) {
+		player->direction = legsDirection;
+	}
+	if (stick > LOCK_ON_STICK_DEAD_ZONE) {
+		/* Turn the stick to where the legs already point, or the original would turn them. */
+		stickAngle = player->direction + D_80157A40;
+		legs.stick_x = (s8)(s32)(stick * ((f32)coss((u16)stickAngle) * (1.0f / 32768.0f)));
+		legs.stick_y = (s8)(s32)(-stick * ((f32)sins((u16)stickAngle) * (1.0f / 32768.0f)));
+	}
+	if (D_801575DC != LOCK_ON_BOMB) {
+		legs.button &= ~BUTTON_Z;
+	}
+	func_800EC484_FB434(player, &legs);
+
+	if (PlayerLegsAreFree()) {
+		player->direction = legsDirection;
+		player->facing = lockOn.facing;
+	} else {
+		/* Hit, rolling or the like: the whole body follows the animation. */
+		lockOn.facing = player->facing;
+		lockOn.twist = 0;
+		lockOn.moveDirection = player->direction;
+	}
+	UpdateArms(player, pad->button & BUTTON_Z);
+}
+
+/* The running animation moves the player along their direction (func_800EB0C8_FA078). When locked on
+ * that is only where the legs point, so use the way the stick is pushed. */
+void MovePlayerByAnimation(VehicleInstance *player) {
+	s16 direction = player->direction;
+
+	if (lockOn.target != NULL && LockOnIsCurrent() && PlayerLegsAreFree()) {
+		player->direction = lockOn.moveDirection;
+		func_800EB0C8_FA078(player);
+		player->direction = direction;
+	} else {
+		func_800EB0C8_FA078(player);
+	}
+}
+
+/* The reticle shows while R is held, or while locked on. */
+void UpdateAimReticle(void) {
+	u16 buttons = currentControllerStates[CONTROLLER_ONE].button;
+
+	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
+		lockOn.target = NULL;
+	}
+	if (lockOn.target != NULL && LockOnIsCurrent()) {
+		currentControllerStates[CONTROLLER_ONE].button |= BUTTON_R;
+	}
+	func_800A1A18_B09C8();
+	currentControllerStates[CONTROLLER_ONE].button = buttons;
+}
+
+/* Keep the camera behind the player's back while locked on. */
+void UpdateOnFootCameraYaw(CameraState *camera) {
+	s32 delta;
+
+	if (lockOn.target == NULL || !LockOnIsCurrent()) {
+		func_80133F28_142ED8(camera);
+		return;
+	}
+	delta = (s16)(D_80052B34->facing - camera->unk5E);
+	camera->unk5E += delta / 5;
+	/* Leave the original with nothing pending. */
+	D_80160146 = camera->unk5E;
+	camera->unk68 = 0;
+	cameraRotationVelocity = 0;
+	D_80160190 = 0;
+	D_8016018C = 0;
+	camera->yawTarget = 0x4000 - camera->unk5E;
+	func_800EA298_F9248(camera->unk5E);
+}
+
+/* Draw the player's joints with the torso twisted and the arms' own animation blended in. */
+void DrawPlayerJoints(AnimChannelState *channels, s32 count) {
+	AnimChannelState pose[16];
+	AnimChannelState *from;
+	AnimChannelState *to;
+	f32 weight = lockOn.armsWeight;
+	s32 i;
+
+	if (!LockOnIsCurrent() || (weight <= 0.0f && lockOn.twist == 0)) {
+		func_8000CC3C_D83C(channels, count);
+		return;
+	}
+	for (i = 0; i < 16; i++) {
+		pose[i] = channels[i];
+	}
+	if (weight > 0.0f) {
+		for (i = PLAYER_JOINT_TORSO; i < 16; i++) {
+			from = &pose[i];
+			to = &lockOn.arms.channels[i];
+			from->unk0 += (s32)((to->unk0 - from->unk0) * weight);
+			from->unk2 += (s32)((to->unk2 - from->unk2) * weight);
+			from->unk4 += (s32)((to->unk4 - from->unk4) * weight);
+		}
+		/* The weapon stances also turn the hips, which the legs do not follow. */
+		pose[PLAYER_JOINT_TORSO].unk2 += (s32)((lockOn.arms.channels[0].unk2 - channels[0].unk2) * weight);
+	}
+	/* Joint angles are in eighths, and run the other way to world directions. */
+	pose[PLAYER_JOINT_TORSO].unk2 -= lockOn.twist / 8;
+	func_8000CC3C_D83C(pose, count);
 }

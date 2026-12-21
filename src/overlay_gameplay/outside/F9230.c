@@ -1910,7 +1910,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
 			gSPSegment(displayListCursor++, 0x06, func_80011FAC_12BAC(D_8013E45C_14D40C[D_801575DC].modelDisplayList));
 
-			func_8000CC3C_D83C(D_80157600.channels, 0x10);
+			DrawPlayerJoints(D_80157600.channels, 0x10);
 		}
 		if (1) {
 			sp9C[2] = 0x100;

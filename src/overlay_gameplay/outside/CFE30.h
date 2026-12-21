@@ -424,4 +424,25 @@ typedef struct SkyFade {
 	u32 source, result;
 } SkyFade;
 extern SkyFade skyFade;
+
+/* Lock-on aiming on foot (CFE30.c): tap R to lock on to the alien ahead, and again to let go. */
+typedef struct LockOn {
+	AlienInstance *target; /* NULL when not locked on */
+	s32 frame;             /* D_80052A8C of the last on-foot update */
+	u8 targetType;         /* the target's typeIndex: another one means its slot was reused */
+	u8 heldUpdates;        /* updates that R has been held for, up to LOCK_ON_TAP_UPDATES + 1 */
+	u8 backpedal;          /* the legs face away from the way the player moves */
+	s16 facing;            /* where the player's upper body and gun point */
+	s16 twist;             /* facing relative to the legs (VehicleInstance.direction) */
+	s16 moveDirection;     /* the way the player moves */
+	f32 armsWeight;        /* how much of the arms' own animation to show, 0 to 1 */
+	Unk80157600 arms;      /* the aiming or shooting animation, shown above the waist */
+	u64 armsFrames[2][0xE58 / 8]; /* its keyframes; the ROM reads need 8-byte alignment */
+} LockOn;
+extern LockOn lockOn;
+void UpdatePlayerOnFoot(VehicleInstance *player, OSContPad *pad);
+void MovePlayerByAnimation(VehicleInstance *player);
+void UpdateAimReticle(void);
+void UpdateOnFootCameraYaw(CameraState *camera);
+void DrawPlayerJoints(AnimChannelState *channels, s32 count);
 #endif

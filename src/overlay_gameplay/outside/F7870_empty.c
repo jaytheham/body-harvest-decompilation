@@ -23,3 +23,5 @@ LoopSoundCap loopSoundCaps[LOOP_SOUND_CAP_IDS];
 ArenaMap arenaMap;
 /* The last sky palette fade (CFE30.c). */
 SkyFade skyFade;
+/* Lock-on aiming (CFE30.c). */
+LockOn lockOn;

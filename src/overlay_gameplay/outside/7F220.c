@@ -751,7 +751,7 @@ void func_80071F28_80ED8(void)
 	UpdateFlamethrower();
 	RECORD_SIMULATION_STAGE(3);
 	OpenPauseMenuIfStartPressed();
-	func_800A1A18_B09C8();
+	UpdateAimReticle();
 	func_8012E258_13D208();
 	func_8011A604_1295B4();
 	func_800A854C_B74FC();

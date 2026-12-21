@@ -341,7 +341,7 @@ void func_80133288_142238(CameraState *arg0) {
 	arg0->unk24 = arg0->unk24 + arg0->unk3C;
 	arg0->unk28 = arg0->unk28 + arg0->unk40;
 	arg0->unk2C = arg0->unk2C + arg0->unk44;
-	func_80133F28_142ED8(arg0);
+	UpdateOnFootCameraYaw(arg0);
 	func_801343D8_143388(arg0);
 }
 
