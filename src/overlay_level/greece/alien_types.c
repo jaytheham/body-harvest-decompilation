@@ -1516,7 +1516,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x47, /* unk1C */
+		0x2C, /* unk1C */
 		0x0, /* unk20 */
 		0xFFDD, /* unk22 */
 		0xF, /* unk24 */

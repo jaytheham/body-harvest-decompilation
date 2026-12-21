@@ -1689,12 +1689,11 @@ void func_802D8150_190C60(u8 arg0)
 
 // Behavior helper used by Bomber (type 0x06)
 void func_802D84A0_190FB0(u8 arg0) {
-	s32 sp18;
 	AlienInstance *alien;
-	sp18 = 0;
 	alien = &alienInstances[arg0];
 	if (alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
-		if ((func_80085448_943F8(arg0) != 0) && (func_80129354_138304((s32) alien, sp18, sp18, sp18, sp18) != 0)) {
+		// Mod: aims below itself, for weapons without the drop flag (0x4000); the original passed (0, 0, 0)
+		if ((func_80085448_943F8(arg0) != 0) && (func_80129354_138304((s32) alien, 0, alien->positionX, alien->positionY - 3000, alien->positionZ) != 0)) {
 			func_80137468_146418(arg0, 0x65);
 			alien->unk1E = 0x1E;
 		}

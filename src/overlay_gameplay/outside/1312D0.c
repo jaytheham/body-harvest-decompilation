@@ -2399,7 +2399,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if ((entry->unk8 >> 8) & 0x80) {
-			if ((spE6 != 0x2B) && (spE6 != 0x4F)) {
+			if ((spE6 != 0x2B) && (spE6 != 0x2C) && (spE6 != 0x4F)) {
 				tx = D_8015F9D0.unk0 - x;
 				tz = D_8015F9D0.unk4 - z;
 				dist2 = (tx * tx) + (tz * tz);
@@ -2443,6 +2443,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 					func_800E52E8_F4298((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 2);
 					break;
 				case 0x2B:
+				case 0x2C: // Mod: the big alien bomb looks like the wee one
 					func_800E5450_F4400((AlienInstance *)arg0, (s16)(entry->unk15 + 1));
 					break;
 				case 0x4F:
@@ -2568,7 +2569,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			spAC = 0x1D;
 		}
 
-		if (entry == &weaponTable[43]) {
+		if ((entry == &weaponTable[43]) || (entry == &weaponTable[44])) {
 			spAC = 0xE;
 		}
 
