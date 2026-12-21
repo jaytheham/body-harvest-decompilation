@@ -178,7 +178,7 @@ void func_80139460_148410(void) {
 			func_801392FC_1482AC(i);
 		}
 	}
-	// Mod: the flamethrower is an on-foot weapon too, put away in vehicles
+	// Mod: the flamethrower is an on-foot weapon too, put away in vehicles with weapons of their own
 	if (func_801393A0_148350(MOD_FLAMETHROWER_ITEM) != 0) {
 		D_801601E8 |= 1 << MOD_FLAMETHROWER_ITEM;
 		func_801392FC_1482AC(MOD_FLAMETHROWER_ITEM);
@@ -233,7 +233,29 @@ void func_8013958C_14853C(void)
 	}
 }
 
+// Mod: selects an item in the HUD's weapon list by its id, or the last of the list's other weapons if it isn't there.
+// The list differs on foot and in vehicles that use Adam's weapons, and the flamethrower is last in both, so its place
+// changes when he gets in or out while carrying a weapon he can only use on foot.
+static void ModSelectHudWeaponItem(u8 item) {
+	s32 i;
+	s32 selected;
+
+	selected = 0;
+	for (i = 0; i < D_801601CC; i++) {
+		if (weaponSlots[hudWeaponItems[i].weaponSlot] == item) {
+			selected = i;
+			break;
+		}
+		if (weaponSlots[hudWeaponItems[i].weaponSlot] != MOD_FLAMETHROWER_ITEM) {
+			selected = i;
+		}
+	}
+	D_801601D0 = selected;
+}
+
 void func_801396A8_148658(s32 arg0) {
+	u8 item = weaponSlots[inventorySelect]; // Mod
+
 	func_801392FC_1482AC(0xB);
 	func_801392FC_1482AC(0xC);
 	func_801392FC_1482AC(0xD);
@@ -246,6 +268,8 @@ void func_801396A8_148658(s32 arg0) {
 	
 	if (!(vehicleTypes[arg0].typeFlags & 0x04000000)) {
 		D_801601D0 = D_801601D4;
+	} else {
+		ModSelectHudWeaponItem(item); // Mod: keep the weapon used in the vehicle
 	}
 	func_8013B004_149FB4();
 	func_800EA2B0_F9260(weaponSelect);
@@ -287,6 +311,10 @@ void GiveVehicleWeapon(void) {
 			}
 			func_8013A1CC_14917C();
 			func_8013958C_14853C();
+		} else {
+			// Mod: keep the weapon Adam had selected
+			func_80139D58_148D08();
+			ModSelectHudWeaponItem(weaponSlots[inventorySelect]);
 		}
 	}
 	func_8013B004_149FB4();
@@ -452,7 +480,8 @@ void func_80139D58_148D08(void)
 	{
 		for (i = 0; i < 7; i++)
 		{
-			if ((weaponSlots[i] >= 2) && (weaponSlots[i] < 6))
+			// Mod: the flamethrower too
+			if (((weaponSlots[i] >= 2) && (weaponSlots[i] < 6)) || (weaponSlots[i] == MOD_FLAMETHROWER_ITEM))
 			{
 				hudWeaponItems[D_801601CC].weaponSlot = i;
 				D_801601CC++;
@@ -801,7 +830,7 @@ int CanCurrentVehicleUseWeapon(s16 arg0)
 	}
 	else if (vehicleTypes[type].typeFlags & 0x04000000)
 	{
-		return arg0 < 6 || arg0 == 0xB;
+		return arg0 < 6 || arg0 == 0xB || arg0 == MOD_FLAMETHROWER_ITEM; // Mod: the flamethrower too
 	}
 	else
 	{

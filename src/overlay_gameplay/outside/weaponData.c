@@ -463,7 +463,7 @@ WeaponType weaponTable[] =	{
 		// Aliens using: Monopede
 		{  2400,    60,     0,     7, 0x00004400,   131,     0,     0,   0, 175,   3,   2,   0,   0 },
 		// Name: Flamethrower (Mod: MOD_FLAMETHROWER_WEAPON, 0x71; fired by FireFlamethrower in 1312D0.c)
-		// Vehicles using: Adam (item MOD_FLAMETHROWER_ITEM)
+		// Vehicles using: Adam (item MOD_FLAMETHROWER_ITEM), and those he can fire his pistol from
 		// Aliens using: none
 		// Range 600, fires every frame, which keeps its looping sound (251) playing. The damage only sizes the controller
 		// rumble: flames hurt by setting aliens on fire.

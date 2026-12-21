@@ -156,7 +156,7 @@ typedef u8 Addr[];
 #define ALIEN_MENTAL_HCU 0x20
 #define ALIEN_FIRST_EXTENDED_TYPE 0x21
 
-/* Mod: the flamethrower, an on-foot weapon Adam starts each level with in Superhero mode */
+/* Mod: the flamethrower, a weapon for use on foot and in vehicles the pistol works in, that Adam starts each level with in Superhero mode */
 #define MOD_FLAMETHROWER_ITEM 0x12 // its inventory item id (weaponSlots); also its aAmmunition index
 #define MOD_FLAMETHROWER_WEAPON 0x71 // its weaponTable entry
 #define MOD_FLAMETHROWER_ANIM 10 // its weaponSelect value: Adam's firing animation (D_8013E45C_14D40C)
