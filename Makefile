@@ -275,7 +275,12 @@ TARGET     = $(BUILD_DIR)/$(BASENAME).$(VERSION)
 
 # splat's auto assignments, minus symbols that an object or undefined_syms defines (tools/filter_undefined_syms.py).
 UNDEFINED_SYMS_AUTO_LINKED = $(BUILD_DIR)/$(notdir $(UNDEFINED_SYMS_AUTO))
-LD_FLAGS   = -T $(LD_SCRIPT) -T undefined_syms.$(VERSION).txt -T $(UNDEFINED_SYMS_AUTO_LINKED)
+# The linker script as linked: code in the version's link order (tools/link_order.py), and VRAM classes at the
+# alignment the RDP needs (tools/class_alignment.py). tools/native_build.py applies the same two steps.
+LINK_ORDER = link_order.$(VERSION).txt
+LD_SCRIPT_ORDERED = $(TARGET).ordered.ld
+LD_SCRIPT_LINKED  = $(TARGET).aligned.ld
+LD_FLAGS   = -T $(LD_SCRIPT_LINKED) -T undefined_syms.$(VERSION).txt -T $(UNDEFINED_SYMS_AUTO_LINKED)
 LD_FLAGS  += -Map $(TARGET).map --no-check-sections
 
 LD_FLAGS_EXTRA  = -L$(BUILD_DIR)/lib -lultra_rom
@@ -356,8 +361,18 @@ $(UNDEFINED_SYMS_AUTO_LINKED): $(UNDEFINED_SYMS_AUTO) undefined_syms.$(VERSION).
 	@$(PYTHON) $(TOOLS_DIR)/common_symbols.py common_symbols.txt $(LD_SCRIPT)
 	@$(PYTHON) $(TOOLS_DIR)/filter_undefined_syms.py $(UNDEFINED_SYMS_AUTO) $(LD_SCRIPT) $@ undefined_syms.$(VERSION).txt
 
-$(TARGET).elf: $(LD_SCRIPT) $(UNDEFINED_SYMS_AUTO_LINKED) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(MODEL_C_O_FILES) $(RNC_O_FILES)
+$(LD_SCRIPT_ORDERED): $(LD_SCRIPT) $(LINK_ORDER) $(TOOLS_DIR)/link_order.py
+	@mkdir -p $(@D)
+	@$(PYTHON) $(TOOLS_DIR)/link_order.py $(LD_SCRIPT) $(LINK_ORDER) $@
+
+$(LD_SCRIPT_LINKED): $(LD_SCRIPT_ORDERED) $(BASENAME).$(VERSION).yaml $(TOOLS_DIR)/class_alignment.py
+	@$(PYTHON) $(TOOLS_DIR)/class_alignment.py $(LD_SCRIPT_ORDERED) $(BASENAME).$(VERSION).yaml $@
+
+# The loader places the model banks at run time, so the linker can't tell when they no longer fit
+# (tools/check_memory_limits.py). Without the ELF, the next make checks again.
+$(TARGET).elf: $(LD_SCRIPT_LINKED) $(UNDEFINED_SYMS_AUTO_LINKED) $(BUILD_DIR)/$(LIBULTRA) $(O_FILES) $(LANG_RNC_O_FILES) $(IMAGE_O_FILES) $(MODEL_IMAGE_O_FILES) $(MODEL_PAL_O_FILES) $(MODEL_C_O_FILES) $(RNC_O_FILES)
 	@$(LD) $(LD_FLAGS) $(LD_FLAGS_EXTRA) -o $@
+	@$(PYTHON) $(TOOLS_DIR)/check_memory_limits.py $@ || { rm -f $@; exit 1; }
 	$(PRINT) "[$(PINK) linker $(NO_COL)]  $<\n"
 
 ifndef PERMUTER

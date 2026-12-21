@@ -425,6 +425,8 @@ def build(args):
     ldflags += ["-o", elf]
     print("Linking ROM...", flush=True)
     run([linker, *ldflags], quiet=args.quiet)
+    # The loader places the model banks at run time, so the linker can't tell when they no longer fit.
+    run([sys.executable, "tools/check_memory_limits.py", elf], quiet=args.quiet)
     run([binutils / "mips-ps2-decompals-objcopy.exe", "-O", "binary", elf, f'{paths["build"]}/bh.{args.version}.bin'], quiet=args.quiet)
     rom = build_dir / f"bh.{args.version}.z64"
     shutil.copyfile(build_dir / f"bh.{args.version}.bin", rom)

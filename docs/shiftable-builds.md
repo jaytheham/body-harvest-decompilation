@@ -21,9 +21,12 @@ These do not depend on where anything is linked:
 - segmented addresses (`0x05001234`), which are offsets into asset banks;
 - the Z-buffer, at the top of 4 MB RDRAM (`D_803DA800 = 0x80400000 - 0x25800`).
 
+The level's model banks are loaded after its code at run time and must end below the Z-buffer. The linker does not see them, so both build paths run `tools/check_memory_limits.py` after linking, which repeats the loader's arithmetic and fails the build when they no longer fit. Run it with `--verbose` to see how much room each level has left.
+
 ## Adding to it
 
 - Name a new BSS gap `gap_bss` with the vram where the preceding BSS ends, and give the segment `bss_size`. A symbol that only C uses must be in `symbol_addrs.<version>.txt` to get a label.
+- The outside overlay's `.data` is reloaded after every building and full-screen menu, while its BSS keeps its values. State that describes something in BSS must be in BSS too, and be set at level start.
 - Don't add a numeric RAM address to `undefined_syms.<version>.txt`. Write it relative to the label, file or segment it lives in.
 - A variable that a file must define for codegen but that lives in another file goes in `common_symbols.txt` (see Common symbols below).
 - In EU, plain `D_` names mean US addresses. Generated EU names use `eu_D_<vram>`.

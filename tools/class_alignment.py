@@ -17,8 +17,11 @@ The outside gameplay overlay's data, rodata and BSS follow its code, so every ch
 code moved all of them to new data cache indexes. Outdoor gameplay reads them together with core's data
 and the gameplay buffers, and a 0x50-byte change in code size alone changed CPU time per frame by 0.3 ms.
 Padding the end of the code keeps the data at DATA_PHASE from core's BSS start modulo the data cache.
+
+Usage: class_alignment.py <in.ld> <bh.<version>.yaml> <out.ld>
 """
 import re
+import sys
 
 ALIGN = 0x40
 DCACHE_SIZE = 0x2000
@@ -62,3 +65,16 @@ def keep_class_alignment(ld_text, yaml_text):
         lines.insert(last + 1, f"{indent}{start} = {expr};")
     keep_data_phase(lines, DATA_PHASE)
     return "\n".join(lines)
+
+
+def main(source, yaml_path, target):
+    with open(source, encoding="utf-8") as script, open(yaml_path, encoding="utf-8") as yaml:
+        text = keep_class_alignment(script.read(), yaml.read())
+    with open(target, "w", encoding="utf-8", newline="\n") as file:
+        file.write(text)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])
