@@ -8,12 +8,29 @@
 #               {"action":"stop"}
 # Paths in args are relative to the repo root. Long-running commands (e.g. "debug")
 # are killed after "timeout" seconds; their output up to then is kept.
+#
+# The cart's USB port can only be open in one program. While a deployer command runs, the Xbox
+# relay (tools\sc64-xbox.ps1) closes the port and then carries on by itself. The two agree through
+# a named mutex, held by whichever is using the port, and an event that asks the relay for it.
+# Windows releases the mutex if either program is closed, so nothing gets stuck.
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $deployer = Join-Path $repo 'tools\windows\sc64\sc64deployer.exe'
 $dir = Join-Path $repo 'tools\windows\sc64\bridge'
 New-Item -ItemType Directory -Force $dir | Out-Null
 $blocked = @('firmware', 'update')
+$portMutex = [Threading.Mutex]::new($false, 'Local\SC64Port')
+$portRequest = [Threading.EventWaitHandle]::new($false, [Threading.EventResetMode]::ManualReset, 'Local\SC64PortRequest')
+
+function Enter-Port {
+    $null = $portRequest.Set()
+    try {
+        try { $owned = $portMutex.WaitOne(10000) }
+        catch [Threading.AbandonedMutexException] { $owned = $true } # the relay was closed while using it
+    } finally { $null = $portRequest.Reset() }
+    if (-not $owned) { throw 'the Xbox relay did not release the cart within 10 seconds' }
+}
+
 Write-Host "SC64 bridge watching $dir (Ctrl+C to stop)"
 
 function Invoke-Logged($exe, [string[]]$argList, $outFile, $timeout) {
@@ -42,7 +59,9 @@ while ($true) {
             switch ($r.action) {
                 'deployer' {
                     if ($blocked -contains $r.args[0]) { throw "subcommand '$($r.args[0])' not allowed via bridge" }
-                    $res = Invoke-Logged $deployer ([string[]]$r.args) $out $timeout
+                    Enter-Port
+                    try { $res = Invoke-Logged $deployer ([string[]]$r.args) $out $timeout }
+                    finally { $portMutex.ReleaseMutex() }
                 }
                 'build' {
                     $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $repo 'tools\make.ps1'), '-Version', $r.version)

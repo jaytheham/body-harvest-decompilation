@@ -26,6 +26,7 @@ tools/sc64req.sh stop                             # close the bridge (it must be
 - `TIMEOUT` = seconds the command may run on Windows. Long-running commands like `debug` are killed at the timeout and their output so far is kept.
 - `WAIT` = seconds the script waits (default 150; the device shell's limit is 180). If it says `still running`, fetch later with `tools/sc64req.sh result <id>`.
 - The bridge refuses `firmware` and `update`. Don't update the cart's firmware.
+- The Xbox controller relay (`tools\sc64-xbox.cmd`) can stay open. It lets go of the port while a `deployer` command runs and then reconnects, so the controller does nothing during a long `debug` capture.
 - After editing `tools/sc64-bridge.ps1`, restart the bridge (`stop`, then double-click again). It loads the script once at startup.
 
 ## Rebooting into a new upload

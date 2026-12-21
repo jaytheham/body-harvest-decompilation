@@ -1,3 +1,6 @@
+# Relays an Xbox controller to the N64 through the SummerCart64's USB port (tools\sc64-xbox.cmd).
+# It can stay open all the time: it closes the port while the bridge (tools\sc64-bridge.ps1) runs a
+# cart command such as an upload, then reconnects. See the bridge script for how they share it.
 param([string]$Port = 'COM5', [ValidateRange(0,3)][int]$Controller = 0)
 
 $ErrorActionPreference = 'Stop'
@@ -36,9 +39,7 @@ $state = [Sc64Xbox+State]::new()
 if ([Sc64Xbox]::XInputGetState($Controller, [ref]$state) -ne 0) {
     throw "Xbox controller $Controller is unavailable to XInput."
 }
-$serial = [IO.Ports.SerialPort]::new($Port, 115200)
-$serial.ReadTimeout = 350
-$serial.WriteTimeout = 350
+$serial = $null
 $mapping = @{
     0x1000 = 0x8000 # A
     0x2000 = 0x4000 # B
@@ -51,14 +52,34 @@ $mapping = @{
     0x0200 = 0x0010 # R
 }
 $command = [byte[]](67, 77, 68, 88, 0, 0, 0, 0, 0, 0, 0, 0)
-$acknowledged = $false
-$reportedInput = $false
-$serial.Open()
-try {
-    while ($true) {
+$portMutex = [Threading.Mutex]::new($false, 'Local\SC64Port')
+$portRequest = [Threading.EventWaitHandle]::new($false, [Threading.EventResetMode]::ManualReset, 'Local\SC64PortRequest')
+
+function Wait-Dsr([bool]$Level) {
+    for ($i = 0; $i -lt 100 -and $serial.DsrHolding -ne $Level; $i++) { Start-Sleep -Milliseconds 10 }
+}
+
+# Open the port and reset the cart's USB link, which drops any half sent packet.
+function Connect-Cart {
+    $script:serial = [IO.Ports.SerialPort]::new($Port, 115200)
+    $serial.ReadTimeout = 350
+    $serial.WriteTimeout = 350
+    $serial.Open()
+    $serial.DtrEnable = $true
+    Wait-Dsr $true
+    $serial.DiscardInBuffer()
+    $serial.DiscardOutBuffer()
+    $serial.DtrEnable = $false
+    Wait-Dsr $false
+}
+
+# Send the controller state until the bridge asks for the port.
+function Send-Input {
+    $acknowledged = $false
+    while (-not $portRequest.WaitOne(0)) {
         $buttons = 0xC0
         $x = $y = 80
-        if ([Sc64Xbox]::XInputGetState($Controller, [ref]$state) -eq 0) {
+        if ([Sc64Xbox]::XInputGetState($Controller, [ref]$script:state) -eq 0) {
             foreach ($button in $mapping.Keys) {
                 if ($state.Buttons -band $button) { $buttons = $buttons -bor $mapping[$button] }
             }
@@ -74,10 +95,11 @@ try {
         $command[5] = $x
         $command[6] = $buttons -shr 8
         $command[7] = $buttons -band 255
-        $serial.Write($command, 0, $command.Length)
 
         # The cart acknowledges the USB command, then the game echoes the pad state.
         try {
+            $serial.Write($command, 0, $command.Length)
+            $deadline = [DateTime]::UtcNow.AddMilliseconds(500)
             do {
                 $header = Read-Bytes 8
                 $kind = [Text.Encoding]::ASCII.GetString($header, 0, 4)
@@ -90,21 +112,40 @@ try {
                 $echo = $kind -eq 'PKTX' -and $length -eq 4 -and
                     $data[0] -eq $y -and $data[1] -eq $x -and
                     $data[2] -eq $command[6] -and $data[3] -eq $command[7]
-            } until ($echo)
-            if (!$acknowledged) {
-                Write-Output 'N64 acknowledged Xbox controller input.'
+            } until ($echo -or [DateTime]::UtcNow -gt $deadline)
+            if ($echo -and !$acknowledged) {
+                Write-Host 'Connected: the N64 is receiving controller input.'
                 $acknowledged = $true
             }
-            if (!$reportedInput -and ($buttons -ne 0xC0 -or $x -ne 80 -or $y -ne 80)) {
-                Write-Output 'N64 acknowledged a button press or stick movement.'
-                $reportedInput = $true
-            }
         } catch [TimeoutException] {
-            # The game may still be booting. Send a fresh state on the next attempt.
+            # The game may still be booting, or the console off. Send a fresh state on the next attempt.
             $serial.DiscardInBuffer()
         }
         Start-Sleep -Milliseconds 8
     }
-} finally {
-    $serial.Dispose()
+}
+
+Write-Host 'Xbox controller relay running. Leave it open: it makes way for uploads by itself.'
+$lastError = ''
+while ($true) {
+    # Let the bridge take the port first when it has asked for it. The limit covers a bridge that
+    # was closed while asking.
+    for ($i = 0; $i -lt 100 -and $portRequest.WaitOne(0); $i++) { Start-Sleep -Milliseconds 100 }
+    if ($i -eq 100) { $null = $portRequest.Reset() }
+    try { while (-not $portMutex.WaitOne(500)) { } } # short waits, so Ctrl+C still works
+    catch [Threading.AbandonedMutexException] { } # the bridge was closed while using it; the port is ours
+    try {
+        Connect-Cart
+        Send-Input
+        Write-Host 'Making way for the bridge...'
+        $lastError = ''
+    } catch {
+        # For example the cart unplugged, or the port open in another program: keep trying.
+        if ("$_" -ne $lastError) { Write-Host "Reconnecting: $_" }
+        $lastError = "$_"
+    } finally {
+        if ($serial) { $serial.Dispose(); $serial = $null }
+        $portMutex.ReleaseMutex()
+    }
+    Start-Sleep -Milliseconds 500
 }
