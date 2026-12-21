@@ -333,7 +333,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	} else if (((s32)arg1->unk8 >> 8) & 0x1000) {
 		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
-		if (entry->bulletType == 0x5C) {
+		if ((entry->bulletType == 0x5C) || (entry->bulletType == MOD_WEAK_DISRUPTOR_WEAPON)) {
 			entry->unk2C = CreateLargeGlowingSparkEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if ((entry->bulletType == 0x5E) || (entry->bulletType == 0x6F)) {
 			entry->unk2C = CreateTripleSpinner((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
@@ -436,6 +436,7 @@ void func_801238DC_13288C(s16 arg0) {
 				KillFireBallEffect(D_8015EB90[arg0].unk2C);
 				break;
 			case 0:
+			case MOD_WEAK_DISRUPTOR_WEAPON - 0x5C:
 				func_800D4A78_E3A28(D_8015EB90[arg0].unk2C);
 				break;
 			case 2:
@@ -840,6 +841,7 @@ void func_80124D60_133D10(void) {
 				} else {
 					switch (bullet->bulletType) {
 						case 0x5C:
+						case MOD_WEAK_DISRUPTOR_WEAPON:
 							UpdateRingWeaponBullet(bullet->unk2C, (s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8);
 							break;
 						case 0x5E:
@@ -3246,6 +3248,8 @@ void func_8012B26C_13A21C(void)
             case 0x5B:
 
             case 0x5C:
+
+            case MOD_WEAK_DISRUPTOR_WEAPON:
 
             case 0x5E:
 

@@ -108,6 +108,8 @@ typedef struct ModAlienLook {
 	u8 b;
 } ModAlienLook;
 
+#define MOD_JAVA_ASH_QUEEN 0x13
+
 static const ModAlienLook sModAlienLooks[5][0x30] = {
 	{ /* Greece */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x00 */
@@ -179,7 +181,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x03,  8, 0xFF, 0x64, 0x00 }, /* 0x10 Lava Scout */
 		{ 0x0E, 28, 0x3C, 0x8C, 0x28 }, /* 0x11 Swamp Giant */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x12 */
-		{ 0x15, 10, 0xC8, 0xFF, 0x50 }, /* 0x13 Locust Swarmer */
+		{ 0x09, 12, 0xFF, 0x64, 0x00 }, /* 0x13 Ash Queen: glows between this and black */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x14 */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x15 */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x16 */
@@ -206,7 +208,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x04, 12, 0x96, 0x5A, 0x1E }, /* 0x2B Grenadier */
 		{ 0x04, 26, 0xA0, 0x00, 0xFF }, /* 0x2C Spyder Queen */
 		{ 0x03, 24, 0x00, 0x50, 0xFF }, /* 0x2D Scout Captain */
-		{ 0x0A, 20, 0x00, 0xC8, 0x64 }, /* 0x2E Gun Doodle */
+		{ 0x24, 16, 0x00, 0xC8, 0x64 }, /* 0x2E Gun Doodle */
 		{ 0x03, 10, 0xC8, 0xFF, 0x00 }, /* 0x2F Stinger */
 	},
 	{ /* America */
@@ -1648,8 +1650,16 @@ void DrawComplexObjects(void) {
 				SetObjectFlashFog(0xFF, 0x32, 0);
 			} else if (modLook != NULL) {
 				// Mod: new alien types get a partial colour tint through the fog, like the hit flash but weaker
-				gDPSetFogColor(displayListCursor++, modLook->r, modLook->g, modLook->b, 0xFF);
-				gSPFogPosition(displayListCursor++, 500, 2850);
+				if ((currentLevel == LEVEL_JAVA) && (typeIndex == MOD_JAVA_ASH_QUEEN)) {
+					// A stronger tint that glows like embers, from black to its colour and back about every 3 seconds
+					s32 glow = (sins((D_80052A8C + alienId * 9) * 0x400) + 0x8000) >> 8;
+
+					gDPSetFogColor(displayListCursor++, (modLook->r * glow) >> 8, (modLook->g * glow) >> 8, (modLook->b * glow) >> 8, 0xFF);
+					gSPFogPosition(displayListCursor++, 0, 1200);
+				} else {
+					gDPSetFogColor(displayListCursor++, modLook->r, modLook->g, modLook->b, 0xFF);
+					gSPFogPosition(displayListCursor++, 500, 2850);
+				}
 			}
 
 			if (typeNumber == 0x12) {

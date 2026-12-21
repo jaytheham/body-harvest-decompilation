@@ -2655,10 +2655,14 @@ void func_802DC230_1F4F40(u8 arg0) {
 		if (func_8011E6FC_12D6AC(alien->positionX, alien->positionZ, &sp56) != -1) {
 			alien->flags |= ALIEN_FLAG_UNKD;
 			alien->positionY = sp56 - 0x1E;
+			if (ModIsNewAlienType(alien->typeIndex)) { // Mod: new Brain blob types keep their own height on buildings too
+				alien->positionY = sp56 + alienTypes[alien->typeIndex].bodyHeight;
+			}
 		}
 	}
 	if (func_80084E54_93E04(D_80052B34, alien) < 0x5DC) {
-		if (alien->positionY < D_80052B34->positionY || (alien->flags & ALIEN_FLAG_UNKD)) {
+		// The Brain blob only shoots from a building or at a player above it. Mod: new types shoot from anywhere
+		if (alien->positionY < D_80052B34->positionY || (alien->flags & ALIEN_FLAG_UNKD) || ModIsNewAlienType(alien->typeIndex)) {
 			func_800871CC_9617C(arg0, 0, 0);
 		}
 	}
@@ -3962,5 +3966,100 @@ void func_802E01A0_1F8EB0(u8 arg0) {
 	}
 	if (self->unk2C == 1) {
 		func_800DF038_EDFE8(self->positionX, self->positionY, self->positionZ, 0x190, 0, 0);
+	}
+}
+
+#define MOD_SLAM_RANGE 0x5DC /* it attacks from closer than this; 0x100 is one tile */
+#define MOD_SLAM_CHARGE 20 /* frames it rears up before the slam */
+#define MOD_SLAM_RELOAD 60
+#define MOD_SLAM_STEPS 13 /* eruptions in the line, MOD_SLAM_STEP_LENGTH apart */
+#define MOD_SLAM_STEP_LENGTH 144
+#define MOD_SLAM_STEP_FRAMES 2 /* frames between eruptions */
+#define MOD_SLAM_DAMAGE 150
+#define MOD_SLAM_RADIUS 180
+
+typedef struct ModSlam {
+	u8 alien;
+	u8 charge;
+	u8 steps;
+	u8 timer;
+	s16 x;
+	s16 z;
+	s16 stepX;
+	s16 stepZ;
+} ModSlam;
+
+/* One for each of the walker leg slots */
+static ModSlam sModSlams[8] = { { 0xFF } };
+
+/* Mod: behaviour for walkers that attack through the ground. It keeps its distance, rears up, then slams down and sends
+ * a line of eruptions along the ground to where the player stood at the slam and beyond: sidestep it. */
+void ModGroundSlammerUpdate(u8 arg0) {
+	AlienInstance *alien = &alienInstances[arg0];
+	ModSlam *slam;
+	s16 angle;
+	s16 y;
+
+	func_800877E8_96798(arg0, 0x258, 0x3E8);
+	if (alien->unk1E != 0) {
+		alien->unk1E--;
+	}
+	if (!(alien->flags & ALIEN_FLAG_WALKER_SLOT)) {
+		alien->unk4C = 0;
+		return;
+	}
+
+	slam = &sModSlams[alien->flags & 7];
+	if (slam->alien != arg0) {
+		slam->alien = arg0;
+		slam->charge = 0;
+		slam->steps = 0;
+		alien->unk4C = 0;
+	}
+
+	if (slam->charge != 0) {
+		alien->speed = 0;
+		slam->charge--;
+		if (slam->charge != 0) {
+			alien->unk4C = MOD_SLAM_CHARGE - slam->charge; /* set outright: a hit flash also changes it */
+			func_800DEA08_ED9B8(alien->positionX, alien->positionY - alienTypes[alien->typeIndex].bodyHeight, alien->positionZ,
+				0x32, 6, 3, 0x14, 0xA0, 0x82, 0x7D, 0x78);
+			return;
+		}
+		alien->unk4C = 0;
+		alien->unk1E = MOD_SLAM_RELOAD;
+		angle = Atan2s((f32)(D_80052B34->positionX - alien->positionX), (f32)(D_80052B34->positionZ - alien->positionZ));
+		slam->stepX = (coss(angle) * MOD_SLAM_STEP_LENGTH) >> 15;
+		slam->stepZ = (sins(angle) * MOD_SLAM_STEP_LENGTH) >> 15;
+		slam->x = alien->positionX;
+		slam->z = alien->positionZ;
+		slam->steps = MOD_SLAM_STEPS;
+		slam->timer = 0;
+		func_80135D44_144CF4(alien->positionX, alien->positionY, alien->positionZ, 2.0f);
+	}
+
+	if (slam->steps != 0) {
+		if (slam->timer != 0) {
+			slam->timer--;
+			return;
+		}
+		slam->timer = MOD_SLAM_STEP_FRAMES - 1;
+		slam->steps--;
+		slam->x += slam->stepX;
+		slam->z += slam->stepZ;
+		y = GetTerrainHeightFixed(slam->x, slam->z) >> 8;
+		if (y < waterLevel) {
+			slam->steps = 0; /* it dies out at water */
+			return;
+		}
+		func_80124170_133120(slam->x, y + 0x14, slam->z, MOD_SLAM_DAMAGE, MOD_SLAM_RADIUS, alien);
+		func_800DEA08_ED9B8(slam->x, y + 0x14, slam->z, 0x78, 8, 6, 0x14, 0xC8, 0x82, 0x7D, 0x78);
+		CreateSpurtEffect(slam->x, y, slam->z, 0, 0x7F, 0, 0x64, 0xC, 0x14, 0xFF, 0x6E, 0x69, 0x64, 0xC8);
+		if (slam->steps & 1) {
+			CreateColoredExplosionEffect(slam->x, y + 0x14, slam->z, 0x50, 0);
+		}
+	} else if ((alien->unk1E == 0) && (alien->unk4E != 0) && !(alien->collisionFlags & 1) && (func_80084FE8_93F98(arg0, 0x1800) != 0) &&
+		(func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < MOD_SLAM_RANGE)) {
+		slam->charge = MOD_SLAM_CHARGE;
 	}
 }

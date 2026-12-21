@@ -476,7 +476,11 @@ WeaponType weaponTable[] =	{
 		// by ModCreatePlasmaBolt in CFE30.c)
 		// Vehicles using: Adam, and those he can fire his shotgun from, in Superhero mode with 2 weapon crystals
 		// Aliens using: none
-		{  1560,    35,     0,    15, 0x00000200,    95,     0,     0,   0,   0,  35,  10,   0,   0 }
+		{  1560,    35,     0,    15, 0x00000200,    95,     0,     0,   0,   0,  35,  10,   0,   0 },
+		// Name: weak disruptor (Mod: MOD_WEAK_DISRUPTOR_WEAPON, 0x74; the Disruptor with 200 damage instead of 800)
+		// Vehicles using: none
+		// Aliens using: Gun Doodle (Java)
+		{ 12000,   200,   350,   150, 0x00003100,   110,   100,     0,   0,  60,  23,   0,   0,   0 }
 	};
 
 /* Unknown, always zero. */

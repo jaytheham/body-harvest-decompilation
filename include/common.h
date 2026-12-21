@@ -161,6 +161,7 @@ typedef u8 Addr[];
 #define MOD_FLAMETHROWER_WEAPON 0x71 // its weaponTable entry
 #define MOD_WEAK_LIGHTNING_WEAPON 0x72 // weaponTable entry after it, for new alien types
 #define MOD_PLASMA_SHOTGUN_WEAPON 0x73 // weaponTable entry after that: the shotgun upgraded by weapon crystals (Superhero)
+#define MOD_WEAK_DISRUPTOR_WEAPON 0x74 // weaponTable entry after that: the Disruptor (0x5C) with 200 damage, for new alien types
 #define MOD_PLASMA_SHOTGUN_PELLETS 20 // rays per shot
 #define MOD_FLAMETHROWER_ANIM 10 // its weaponSelect value: Adam's firing animation (D_8013E45C_14D40C)
 #define MOD_FLAMETHROWER_START_AMMO 100 // ammo at the start of a level

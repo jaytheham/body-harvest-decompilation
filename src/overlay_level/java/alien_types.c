@@ -867,49 +867,49 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x13] */
-	/* Mod: "Locust Swarmer", built from type 0x15 */
+	/* Mod: "Ash Queen", the Lava Queen's body (type 0x09) at half her size, walking on legs. Slams the ground (ModGroundSlammerUpdate) */
 	{
-		0xA04D8E8, /* unk0 */
+		0xA04D878, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x15F9, /* unk8 */
 		0x4B, /* unkC */
 		{ 0x00, 0x14 }, /* padE */
-		0xA, /* unk10 */
+		0x0, /* unk10 */
 		0x0, /* unk12 */
 		0x96, /* unk14 */
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x55, /* unk1C */
+		0, /* unk1C */
 		0x0, /* unk20 */
-		0xFFCE, /* unk22 */
-		0x64, /* unk24 */
+		0x0, /* unk22 */
+		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */
-		0xBB8, /* unk32 */
-		0x32, /* unk34 */
-		0x70, /* unk36 */
+		0x578, /* unk32 */
+		0x70, /* unk34 */
+		0x60, /* unk36 */
 		0x3C, /* unk38 */
 		0x50, /* unk3A */
-		0x2000, /* unk3C */
+		0x800, /* unk3C */
 		0x10, /* unk3E */
-		0x300, /* unk40 */
-		0x1F4, /* unk42 */
-		(void *)D_8003B5E0_3C1E0, /* unk44 */
-		func_802DCA54_1F5764, /* unk48 */
-		(void *)func_802DCDD4_1F5AE4, /* unk4C */
-		0xFF, /* unk50 */
+		0x100, /* unk40 */
+		0x200, /* unk42 */
+		(void *)D_8003B5A0_3C1A0, /* unk44 */
+		ModGroundSlammerUpdate, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0x0, /* unk50 */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x4018843D, /* unk54 */
-		0x1C2, /* unk58 */
+		0x10043E, /* unk54 */
+		0x30, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* unk5C */
+		func_80089FAC_98F5C, /* unk5C */
 		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x14] */
@@ -2092,12 +2092,12 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2E] */
-	/* Mod: "Gun Doodle", built from type 0x0A */
+	/* Mod: "Gun Doodle", the unused model 0x0A04E398 with the Brain blob's behaviour (type 0x24): it stays where it spawned */
 	{
-		0x5038538, /* unk0 */
+		0xA04E398, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2710, /* unk8 */
-		0x64, /* unkC */
+		0x5290, /* unk8 */
+		0x91, /* unkC */
 		{ 0x00, 0x00 }, /* padE */
 		0x0, /* unk10 */
 		0x0, /* unk12 */
@@ -2105,36 +2105,36 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x55, /* unk1C */
+		MOD_WEAK_DISRUPTOR_WEAPON, /* unk1C */
 		0x0, /* unk20 */
-		0x0, /* unk22 */
+		0x8C, /* unk22 */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */
-		0x1F4, /* unk32 */
-		0x2A, /* unk34 */
-		0x65, /* unk36 */
-		0x39, /* unk38 */
-		0x1E, /* unk3A */
+		0x578, /* unk32 */
+		0x10E, /* unk34 */
+		0xD0, /* unk36 */
+		0x10E, /* unk38 */
+		0x5A, /* unk3A */
 		0x800, /* unk3C */
-		0x20, /* unk3E */
-		0x400, /* unk40 */
-		0x800, /* unk42 */
-		(void *)D_8003AEF0_3BAF0, /* unk44 */
-		func_80092EF4_A1EA4, /* unk48 */
-		(void *)func_80092DFC_A1DAC, /* unk4C */
+		0x0, /* unk3E */
+		0x0, /* unk40 */
+		0x0, /* unk42 */
+		NULL, /* unk44 */
+		func_802DC230_1F4F40, /* unk48 */
+		(void *)func_800800DC_8F08C, /* unk4C */
 		0xFF, /* unk50 */
-		0xC8, /* unk51 */
-		0x50, /* unk52 */
+		0x50, /* unk51 */
+		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x18843D, /* unk54 */
-		0x258, /* unk58 */
+		0x184408, /* unk54 */
+		0xFFF2, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		func_8008B108_9A0B8, /* unk5C */
+		func_802DC4A8_1F51B8, /* unk5C */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2F] */
