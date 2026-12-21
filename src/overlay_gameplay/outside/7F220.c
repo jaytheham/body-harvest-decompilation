@@ -186,6 +186,7 @@ void func_80070440_7F3F0(void)
 	}
 	temp_f0 = 32767.0f;
 	D_80052AD8 = 0;
+	nextShadowVehicleType = -5;
 	D_801493D4 = 0;
 	terrainHeightmap = (D_801FEA30_Row *)((u32)postData + ((0x100 << 8) | 0x100));
 	D_80152C90 = 0;
@@ -249,24 +250,22 @@ void func_80070440_7F3F0(void)
 		f32 fx = (f32)spawnX;
 		f32 fz = (f32)spawnY;
 		Unk80052B2C *obj = &D_80052AE8;
-		do
-		{
-			obj->unk0 = fx;
-			obj->unk4 = 4000.0f;
-			obj->unk8 = fz;
-			obj->unkC = fx;
-			obj->unk10 = 1000.0f;
-			obj->unk14 = fz;
-			obj->unk18 = spawnX;
-			obj->unk1A = spawnY;
-			obj->unk3C = spawnX;
-			obj->unk3E = spawnY;
-			obj->unk1C = 0x1770;
-			obj->unk1E = 0x19;
-			obj->vehicleIndex = 0;
-			obj->heading = 0;
-			obj->vehicle = (VehicleInstance *)vehicleInstances;
-		} while ((++obj) != ((&D_80052AE8) + 1));
+
+		obj->unk0 = fx;
+		obj->unk4 = 4000.0f;
+		obj->unk8 = fz;
+		obj->unkC = fx;
+		obj->unk10 = 1000.0f;
+		obj->unk14 = fz;
+		obj->unk18 = spawnX;
+		obj->unk1A = spawnY;
+		obj->unk3C = spawnX;
+		obj->unk3E = spawnY;
+		obj->unk1C = 0x1770;
+		obj->unk1E = 0x19;
+		obj->vehicleIndex = 0;
+		obj->heading = 0;
+		obj->vehicle = (VehicleInstance *)vehicleInstances;
 	}
 	func_800FCA5C_10BA0C();
 	ParseMissionFile();

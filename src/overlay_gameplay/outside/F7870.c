@@ -15,6 +15,9 @@
 
 s32 D_801575A0;
 void *D_801575A4;
+/* Next vehicle type to give a shadow texture. It only advances when GenerateVehicleShadow runs, so
+ * frames spent paused or in dialogue cannot skip a type and leave its texture uninitialized. */
+s32 nextShadowVehicleType;
 
 // StripModelToBones
 // US func_800E88C0_F7870 (src: EXE, high)
@@ -66,11 +69,11 @@ void GenerateVehicleShadow(void) {
 	s32 shadowVehicleType;
 
 	savedVehicleType = D_80052B34->typeIndex;
-	shadowVehicleType = D_80052AD8 - 5;
+	shadowVehicleType = nextShadowVehicleType++;
 	matrixDepth = 0;
 
-	if ((shadowVehicleType < 0x14) && (shadowVehicleType > 0) &&
-		(vehicleTypes[shadowVehicleType].modelDL != 0) && (shadowVehicleType != 0x13)) {
+	if ((shadowVehicleType < 0x13) && (shadowVehicleType > 0) &&
+		(vehicleTypes[shadowVehicleType].modelDL != 0)) {
 		vehicleType = &vehicleTypes[shadowVehicleType];
 		D_801575A4 = &D_802C4080[shadowVehicleType << 10];
 		D_80052B34->unk8 = 0;

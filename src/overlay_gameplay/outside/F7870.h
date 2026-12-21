@@ -20,6 +20,7 @@ extern u8 D_5030FF8[];
 extern u8 D_50310D8[];
 extern s32 D_801575A0;
 extern void *D_801575A4;
+extern s32 nextShadowVehicleType;
 extern u8 D_802C4080[];
 extern Gfx D_802C9480[];
 extern Gfx D_802C9EA8[];
