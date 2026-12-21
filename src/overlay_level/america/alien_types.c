@@ -2112,7 +2112,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFFB5, /* unk22 */
 		0xFFD8, /* unk24 */
 		0x0, /* unk26 */
-		0x54, /* unk28 */
+		0, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */

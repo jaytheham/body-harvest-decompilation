@@ -1607,7 +1607,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x1E, /* unk22 */
 		0x8C, /* unk24 */
 		0x0, /* unk26 */
-		0x2F, /* unk28 */
+		0, /* unk28 */
 		0x33, /* unk2C */
 		0xFFA1, /* unk2E */
 		0x7A, /* unk30 */
@@ -2064,7 +2064,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0xFFB5, /* unk22 */
 		0xFFD8, /* unk24 */
 		0x0, /* unk26 */
-		0x56, /* unk28 */
+		0, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x0, /* unk30 */
