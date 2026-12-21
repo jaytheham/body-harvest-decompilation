@@ -693,3 +693,7 @@ With the RDP counters read for the frame itself (the earlier classifier read the
 ### Applied - EU link order and outdoor data phase on US
 Use the EU object order in `link_order.us.txt` and the same outdoor data cache phase (0xA20, was 0x1680), so both builds share one layout. US code after `53F0.c` and all outdoor code and data sit 0x30 below EU's.\
 In the ares US Greece walk (10 s, 200 frames, one run each), CPU work rose from 25.41 to 26.67 ms/frame: the order alone measured 26.62 ms and the phase alone 25.45 ms. Not measured on hardware. Most of the rise is `func_80000B14_1714` (the sample DMA callback) and the ADPCM loader in `load.c` that calls it now sharing instruction cache indexes (0x17C4-0x19EC). The EU build has the same overlap, because core code has grown since its order was tuned.
+
+### Applied - Sample DMA callback moved away from the ADPCM loader
+Move `func_80000B14_1714` to just before `func_800044D4_50D4` in `1050.c`, a position chosen by replaying US and EU execution traces with the callback in each slot of the file. Only code inside `1050.c` moves.\
+In the ares Greece demo (600 updates, one run each), mean CPU preparation fell from 30.26 to 29.36 ms on EU and from 29.75 to 28.94 ms on US, and instruction cache fills over 100 updates fell 19% and 17%. US is back to about where it was before it took the EU order: 28.85 ms in the demo, and 25.41 then against 25.55 ms/frame now in the Greece walk. Not measured on hardware.
