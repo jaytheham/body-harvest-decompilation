@@ -2138,6 +2138,10 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		z = arg4 - z;
 		distance = (s16)sqrtf((f32)((x * x) + (y * y) + (z * z)));
 		distance /= 5;
+		// Mod: aliens can fire this at point blank, where the spread below would divide by zero
+		if (distance < 2) {
+			distance = 2;
+		}
 
 		if (data.weapon == &D_80145C10_154BC0) {
 			i = 5;
