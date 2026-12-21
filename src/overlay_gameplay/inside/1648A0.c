@@ -1427,7 +1427,7 @@ void func_8007DB98_165C58(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 				func_8007DAA8_165B68(arg0, arg2, NULL, arg3, 0x10);
 			}
 		} else if (((Unk80157600 *)arg0)->unk40C < 0x12) {
-			if ((arg1 == 0x11) && ((s32)vehicleTypes[vehicleInstances[0].typeIndex].hitPoints >> 2) >= (s32)vehicleInstances[0].hitPoints) {
+			if ((arg1 == 0x11) && ModGetIdleHealLimit(vehicleTypes[vehicleInstances[0].typeIndex].hitPoints) >= vehicleInstances[0].hitPoints) {
 				arg1 = 2;
 			}
 			func_8007DAA8_165B68(arg0, arg1, NULL, 0.0f, 0x10);
@@ -1703,7 +1703,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 	anim = D_800E730C;
 	if ((anim == 2) && ((currentLevel != LEVEL_SIBERIA) || (buildingInteriorToLoadId != 0x20) || (func_8000726C_7E6C(2) != 0))) {
-		vehicleInstances[0].hitPoints++;
+		vehicleInstances[0].hitPoints += ModGetIdleHealRate();
 	}
 
 	func_8007DC80_165D40(arg0, (Unk80157600 *)D_800E6F00, speedScale);

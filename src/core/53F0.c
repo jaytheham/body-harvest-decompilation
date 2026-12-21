@@ -1527,3 +1527,39 @@ s32 guess_displayInventory(void) {
 	PlayNextOutsideMusic();
 	return sp1C;
 }
+
+// Mod (Superhero): how many of the current level's 3 alien artifacts have been collected. Counted from the saved
+// alienArtefacts bits each time, so loading a save, dying or changing level needs nothing restored.
+static s32 ModCountLevelArtefacts(void) {
+	s32 artefacts = alienArtefacts >> ((currentLevel - 1) * 3);
+
+	return (artefacts & 1) + ((artefacts >> 1) & 1) + ((artefacts >> 2) & 1);
+}
+
+// Mod: the hit points below which Adam looks tired when standing still, and heals until he reaches them. Normally a
+// quarter of his maximum; in Superhero mode the level's artifacts raise it to 50% (1 artifact) and 80% (2 or more).
+s32 ModGetIdleHealLimit(s32 maxHitPoints) {
+	s32 percent = 25;
+
+	if (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) {
+		switch (ModCountLevelArtefacts()) {
+		case 0:
+			break;
+		case 1:
+			percent = 50;
+			break;
+		default:
+			percent = 80;
+			break;
+		}
+	}
+	return (maxHitPoints * percent) / 100;
+}
+
+// Mod: the hit points healed per frame while standing still: 1, or 2 in Superhero mode with all 3 artifacts
+s32 ModGetIdleHealRate(void) {
+	if ((gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (ModCountLevelArtefacts() == 3)) {
+		return 2;
+	}
+	return 1;
+}

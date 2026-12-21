@@ -976,8 +976,22 @@ u8 pad_18C4C4[0xC] = {
 };
 // trailing padding (2 bytes auto-aligned)
 
+// Mod (Superhero): the alien artifact pickup message, by languageIndex. Each artifact improves the healing Adam gets
+// from standing still (ModGetIdleHealLimit). The message queue holds up to 39 characters.
+#define MOD_ALIEN_ARTIFACT_ITEM 0x14
+static char *sModArtifactHealingMessages[] = {
+	"Alien Artifact - Healing enhanced",
+	"Relique Alien - Soins am\351lior\351s",
+	"Alien-Artefakt - Heilung verbessert",
+};
+
 // AI - Play a sound effect for a given slot index (language-dependent lookup)
 void func_8008DC44_175D04(s32 arg0) {
+	if ((arg0 == MOD_ALIEN_ARTIFACT_ITEM) && (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (languageIndex >= 0)
+		&& (languageIndex < 3)) {
+		func_8001A598_1B198((u8 *)sModArtifactHealingMessages[languageIndex]);
+		return;
+	}
 	switch (languageIndex) {
 	case 0:
 		func_8001A598_1B198(D_800A26B0_18A770 + D_800A2EB0_18AF70[arg0]);

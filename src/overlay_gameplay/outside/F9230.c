@@ -1549,11 +1549,10 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			func_8000CF4C_DB4C(D_80157600.unk404, D_80157600.channels, 0x10, D_80157600.unk410);
 			return;
 		}
-		xDelta = (f32)arg0->hitPoints / (f32)vehicleTypes[arg0->typeIndex].hitPoints;
-		if ((f64)xDelta < 0.25) {
+		if (arg0->hitPoints < ModGetIdleHealLimit(vehicleTypes[arg0->typeIndex].hitPoints)) {
 			playerStateFlags = playerStateFlags | PLAYER_STATE_FLAG_LOW_HEALTH;
-			if (D_80157600.unk40C == 0x24) {
-				arg0->hitPoints = (s16) (arg0->hitPoints + 1);
+			if (D_80157600.unk40C == ANIM_TIRED) {
+				arg0->hitPoints += ModGetIdleHealRate();
 			}
 		} else if ((playerStateFlags & PLAYER_STATE_FLAG_LOW_HEALTH) == PLAYER_STATE_FLAG_LOW_HEALTH) {
 			playerStateFlags = playerStateFlags & ~PLAYER_STATE_FLAG_LOW_HEALTH;
