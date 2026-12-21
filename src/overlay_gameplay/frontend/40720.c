@@ -17,6 +17,7 @@
 #include "overlay_gameplay/frontend/4DC90.h"
 #include "overlay_gameplay/frontend/52690.h"
 #include "overlay_gameplay/frontend/40720.h"
+#include "overlay_gameplay/frontend/mod_publisher_tag.h"
 #include "overlay_gameplay/frontend/mod_super_logo.h"
 #include "core/loader.h"
 #include "core/53F0.h"
@@ -4918,8 +4919,10 @@ void ShowCopyrightScreen(void) {
 // The four values that place the publisher logo; PAL's picture is taller.
 #ifdef VERSION_EU
 #define PUBLISHER_LOGO_RECT 116, 58, 96, 128
+#define PUBLISHER_TAG_RECT 143, 144, 128, 64
 #else
 #define PUBLISHER_LOGO_RECT 24, 80, 288, 96
+#define PUBLISHER_TAG_RECT 186, 112, 128, 64
 #endif
 
 // US func_8007BB0C_4BFBC
@@ -4936,6 +4939,16 @@ void ShowPublisherLogoScreen(void) {
 		func_800791A0_49650(1);
 		gDPSetTextureFilter(displayListCursor++, G_TF_POINT);
 		func_80005C5C_685C(D_040AAE40, 2, 1, 8, PUBLISHER_LOGO_RECT, 1.0f, 1.0f, D_040B1A40);
+
+		// Mod: "JaytheHam" over the bottom right of the logo, drawn as the press start screen draws its logo
+		gDPPipeSync(displayListCursor++);
+		gDPSetRenderMode(displayListCursor++, AA_EN | CVG_DST_CLAMP | ZMODE_OPA | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL | G_RM_PASS,
+						 AA_EN | CVG_DST_CLAMP | ZMODE_OPA | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL | G_RM_NOOP2);
+		gDPSetAlphaCompare(displayListCursor++, G_AC_THRESHOLD);
+		func_80005C5C_685C((u8 *)sModPublisherTag, 2, 1, 8, PUBLISHER_TAG_RECT, 1.0f, 1.0f, D_40AAC40);
+		gDPPipeSync(displayListCursor++);
+		gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
+		gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311D0));
 
 		if (counter == 0) {
 			StartScreenFadeOut(0, 0, 0, 64);
