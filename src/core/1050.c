@@ -53,13 +53,10 @@ Gfx D_800311A8[] = {
 	gsSPEndDisplayList(),
 };
 
-/* Opaque outdoor surfaces, here and in the overlay's code, use the reduced antialiasing (RA) render
- * modes. They write the same coverage for the VI's edge filter as the AA modes, but the RDP does not
- * read the framebuffer back for every pixel. */
 Gfx D_800311D0[] = {
 	gsDPPipeSync(),
 	gsSPSetGeometryMode(G_ZBUFFER),
-	gsDPSetRenderMode(G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2),
+	gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
 	gsDPSetDepthImage(&zBufferPhysical),
 	gsDPPipeSync(),
 	gsSPEndDisplayList(),
@@ -70,7 +67,7 @@ Gfx D_80031200[] = {
 	gsDPSetCombineMode(G_CC_MODULATEI, G_CC_PASS2),
 	gsSPSetGeometryMode(G_FOG),
 	gsDPSetCycleType(G_CYC_2CYCLE),
-	gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2),
+	gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
 	gsSPEndDisplayList(),
 };
 
@@ -79,7 +76,7 @@ Gfx D_80031230[] = {
 	gsDPSetCombineMode(G_CC_SHADE, G_CC_SHADE),
 	gsSPClearGeometryMode(G_FOG),
 	gsDPSetCycleType(G_CYC_1CYCLE),
-	gsDPSetRenderMode(G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2),
+	gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
 	gsSPEndDisplayList(),
 };
 

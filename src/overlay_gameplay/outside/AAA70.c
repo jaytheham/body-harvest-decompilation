@@ -482,7 +482,7 @@ void func_8009C6CC_AB67C(s16 arg0, s16 arg1, f32 arg2, s32 arg3, u8 *arg4, s32 a
 			iconSwap = 1;
 		}
 
-		gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 		gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
@@ -1684,7 +1684,7 @@ void DrawFpsCounter(void) {
 
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 	gDPPipeSync(displayListCursor++);
 }
@@ -1971,7 +1971,7 @@ void func_800A140C_B03BC(void) {
 		gDPPipeSync(displayListCursor++);
 		gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
 		gSPSetGeometryMode(displayListCursor++, G_ZBUFFER);
-		gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 		D_8014F210[0][D_8014F610] = D_8013D764_14C714 - D_8013D760_14C710;
 		D_8014F610++;
 		if (D_8014F610 >= 8U) {
@@ -2568,7 +2568,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 		gDPPipeSync(displayListCursor++);
-		gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 		gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_LIGHTING);
 	}
 }

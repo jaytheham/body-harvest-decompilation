@@ -2760,14 +2760,14 @@ void func_800C8814_D77C4(void) {
 					gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 					gSPDisplayList(displayListCursor++, D_800311D0);
 					gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-					gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+					gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 					gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 					gDPPipeSync(displayListCursor++);
 				} else {
 					gDPPipeSync(displayListCursor++);
 					gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
 					gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
-					gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+					gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 					gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_FOG | G_LIGHTING);
 					gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
 					if (!(entryState->flags & 0x80)) {
@@ -4590,7 +4590,7 @@ void func_800CDDE4_DCD94(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
-	gfx = displayListCursor++; gDPSetRenderMode(gfx++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+	gfx = displayListCursor++; gDPSetRenderMode(gfx++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_LIGHTING);
 
 	if ((index != -6) && (index != -5)) {
@@ -10771,7 +10771,7 @@ void func_800E3928_F28D8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	gfx->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8); gfx->words.w1 = 0;
 		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
-		gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	}
 }
 
@@ -11043,7 +11043,7 @@ void DisplayLasers(void) {
 
 	gDPPipeSync(displayListCursor++);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-	gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE);
 	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH | G_FOG | G_LIGHTING);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
@@ -11729,7 +11729,7 @@ void func_800E6A38_F59E8(void)
   gDPTileSync(displayListCursor++);
   gDPPipeSync(displayListCursor++);
   gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA, G_CC_PASS2);
-  gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+  gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
   gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
   if (((u32)displayListCursor & 64) + ((u32)displayListCursor & 128)) {}
   gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
@@ -11901,11 +11901,11 @@ void PlayCappedLoopSound(s32 source, s16 soundId, f32 dist, s16 pan, f32 pitch) 
 	}
 
 static u32 PlainRenderMode(u32 mode) {
-	AA_PLAIN(RM_RA_ZB_OPA_SURF(1), RM_ZB_OPA_SURF(1), RM_RA_ZB_OPA_SURF(2), RM_ZB_OPA_SURF(2))
-	AA_PLAIN(RM_RA_ZB_OPA_INTER(1), RM_ZB_OPA_SURF(1), RM_RA_ZB_OPA_INTER(2), RM_ZB_OPA_SURF(2))
+	AA_PLAIN(RM_AA_ZB_OPA_SURF(1), RM_ZB_OPA_SURF(1), RM_AA_ZB_OPA_SURF(2), RM_ZB_OPA_SURF(2))
+	AA_PLAIN(RM_AA_ZB_OPA_INTER(1), RM_ZB_OPA_SURF(1), RM_AA_ZB_OPA_INTER(2), RM_ZB_OPA_SURF(2))
 	AA_PLAIN(RM_AA_ZB_XLU_SURF(1), RM_ZB_XLU_SURF(1), RM_AA_ZB_XLU_SURF(2), RM_ZB_XLU_SURF(2))
 	AA_PLAIN(RM_AA_ZB_XLU_INTER(1), RM_ZB_XLU_SURF(1), RM_AA_ZB_XLU_INTER(2), RM_ZB_XLU_SURF(2))
-	AA_PLAIN(RM_RA_OPA_SURF(1), RM_OPA_SURF(1), RM_RA_OPA_SURF(2), RM_OPA_SURF(2))
+	AA_PLAIN(RM_AA_OPA_SURF(1), RM_OPA_SURF(1), RM_AA_OPA_SURF(2), RM_OPA_SURF(2))
 	AA_PLAIN(RM_AA_XLU_SURF(1), RM_XLU_SURF(1), RM_AA_XLU_SURF(2), RM_XLU_SURF(2))
 	return mode;
 }
@@ -11923,9 +11923,9 @@ static void PlainRenderModes(Gfx *list, Gfx *end) {
 void SendOutdoorDisplayList(OSMesgQueue *queue, OSMesg message, s32 flags) {
 	s32 plain = (displaySettings & DISPLAY_SETTING_ANTIALIAS_OFF) != 0;
 
-	gDPSetRenderMode(&D_800311D0[2], G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
-	gDPSetRenderMode(&D_80031200[4], G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
-	gDPSetRenderMode(&D_80031230[4], G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(&D_800311D0[2], G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(&D_80031200[4], G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(&D_80031230[4], G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	if (plain) {
 		D_800311D0[2].words.w1 = PlainRenderMode(D_800311D0[2].words.w1);
 		D_80031200[4].words.w1 = PlainRenderMode(D_80031200[4].words.w1);

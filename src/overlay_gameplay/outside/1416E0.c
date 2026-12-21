@@ -1583,7 +1583,7 @@ void DisplaySignposts(void) {
 	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
 	gSPClearGeometryMode(displayListCursor++, -1);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);

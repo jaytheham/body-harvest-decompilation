@@ -103,7 +103,7 @@ void GenerateVehicleShadow(void) {
 	gDPFillRectangle(displayListCursor++, 0, 0, 31, 31);
 	gDPPipeSync(displayListCursor++);
 	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
-	gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
 	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_FOG | G_LIGHTING);
 	gDPSetPrimColor(displayListCursor++, 0, 0, 9, 9, 9, 0xFF);
@@ -451,7 +451,7 @@ void StopDrawingShadows(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPTileSync(displayListCursor++);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_LIGHTING);
 }
 

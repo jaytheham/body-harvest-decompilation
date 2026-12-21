@@ -2465,7 +2465,7 @@ void DrawLegs(void) {
 	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
 	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPSetColorDither(displayListCursor++, G_CD_BAYER);
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);

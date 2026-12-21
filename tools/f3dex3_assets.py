@@ -13,10 +13,6 @@ import yaml
 GFX = Struct(">II")
 GEOMETRY_MODES = {0x200: 0x200000, 0x1000: 0x200, 0x2000: 0x400}
 UNUSED_GEOMETRY_MODES = 0x2 | 0x100000 | 0x800000
-# Opaque antialiased surfaces become G_RM_RA_ZB_OPA_SURF, as in the outdoor code: same coverage, but
-# the RDP no longer reads the framebuffer back for every pixel.
-AA_ZB_OPA_SURF = 0x2078
-IM_RD = 0x40
 INTERIOR_MODELS = {
     "greece_interior_models": (9, 273),
     "java_interior_models": (10, 265),
@@ -64,8 +60,6 @@ def convert_command(w0, w1):
     if op in (0xB9, 0xBA):
         shift, bits = param >> 8, param & 0xFF
         if bits and shift + bits <= 32:
-            if op == 0xB9 and (shift, bits) == (3, 29) and w1 & 0xFFFF == AA_ZB_OPA_SURF:
-                w1 &= ~IM_RD
             return ((op + 0x29) << 24) | ((32 - shift - bits) << 8) | (bits - 1), w1
     if op == 0xBB and (param & 0xFF) <= 1 and param < 0x4000:
         return 0xD7000000 | (param & ~0xFF) | ((param & 1) << 1), w1

@@ -499,7 +499,7 @@ void DisplayTrees(void) {
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 
 	for (obj = D_80259D90; obj < &D_80259D90[0x96]; obj++) {
 		if (obj->unk0 >= 0xE) {
@@ -633,7 +633,7 @@ void DisplayTrees(void) {
 
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK | G_LIGHTING);
 	gDPPipeSync(displayListCursor++);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPPipeSync(displayListCursor++);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);

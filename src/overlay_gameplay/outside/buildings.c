@@ -2728,7 +2728,7 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	gDPSetColorImage(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, K0_TO_PHYS(D_802C2080));
 	gDPSetDepthImage(displayListCursor++, K0_TO_PHYS(arg1));
 	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
-	gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 	gSPSetGeometryMode(displayListCursor++, G_LIGHTING | G_ZBUFFER);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);

@@ -1305,7 +1305,7 @@ void debug_drawTimingGraphBars(void)
 		gDPPipeSync(displayListCursor++);
 		gDPSetCycleType(displayListCursor++, 0 << 20);
 		gSPSetGeometryMode(displayListCursor++, 0x00000001);
-		gDPSetRenderMode(displayListCursor++, G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
 	}
 }
 

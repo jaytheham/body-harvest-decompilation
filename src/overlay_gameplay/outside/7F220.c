@@ -475,7 +475,7 @@ void DrawScene(void)
 
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 	gSPDisplayList(displayListCursor++, D_800311D0);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_INTER2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
 	gDPPipeSync(displayListCursor++);
 
 	func_80124D60_133D10();
@@ -594,7 +594,7 @@ void DrawScene(void)
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 		gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 		gSPSetGeometryMode(displayListCursor++, G_SHADE | G_FOG | G_SHADING_SMOOTH);
-		gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_INTER2);
+		gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
 		gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
 		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
 		gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
