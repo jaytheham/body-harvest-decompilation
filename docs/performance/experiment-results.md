@@ -689,3 +689,7 @@ With the RDP counters read for the frame itself (the earlier classifier read the
 - **Rejected - `SPAlphaCompareCull` for fully fogged terrain.** Removes about 48 drawn triangles: RDP −0.4 ms, frames over 65 ms 138 → 125. Not exact: the sky backdrop texture, not the fog color, is behind the horizon, so culled triangles would show it.
 - **Control - triangle snakes.** Terrain with `SP2Triangles` instead of `SPTriSnake`: RDP 40.1 → 40.0 ms, no measurable difference.
 - **Not applied - coarse terrain at 2×.** The 3× mode's coarse quads on whole blocks over 10 tiles from the camera (roads at full detail) remove 118 drawn triangles: RDP −0.8 ms, frames over 65 ms 138 → 119. Reaching most of the 4.2 ms needs partial blocks and mixed-texture tiles drawn coarse, which changes how distant terrain looks.
+
+### Applied - EU link order and outdoor data phase on US
+Use the EU object order in `link_order.us.txt` and the same outdoor data cache phase (0xA20, was 0x1680), so both builds share one layout. US code after `53F0.c` and all outdoor code and data sit 0x30 below EU's.\
+In the ares US Greece walk (10 s, 200 frames, one run each), CPU work rose from 25.41 to 26.67 ms/frame: the order alone measured 26.62 ms and the phase alone 25.45 ms. Not measured on hardware. Most of the rise is `func_80000B14_1714` (the sample DMA callback) and the ADPCM loader in `load.c` that calls it now sharing instruction cache indexes (0x17C4-0x19EC). The EU build has the same overlap, because core code has grown since its order was tuned.

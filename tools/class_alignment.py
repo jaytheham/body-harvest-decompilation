@@ -25,9 +25,9 @@ DCACHE_SIZE = 0x2000
 CACHE_PHASE = {"gameplay_buffers": ("_coreSegmentBssStart", 0x670)}
 
 # Offset of the outside gameplay overlay's data from the start of core's BSS, modulo the 8 KiB data
-# cache, by version (yaml file name). EU's was chosen by measuring the Greece demo on hardware; US's is
-# where its data started when this was added.
-DATA_PHASE = {"bh.eu.yaml": 0xA20, "bh.us.yaml": 0x1680}
+# cache. Chosen by measuring the Greece demo of the EU build on hardware; both builds use it, since
+# their code and data have the same layout.
+DATA_PHASE = 0xA20
 
 
 def keep_data_phase(lines, phase):
@@ -41,7 +41,7 @@ def keep_data_phase(lines, phase):
             return
 
 
-def keep_class_alignment(ld_text, yaml_text, yaml_name=None):
+def keep_class_alignment(ld_text, yaml_text):
     classes = re.findall(r"-\s*\{name:\s*(\w+),\s*vram:\s*(0x[0-9A-Fa-f]+),\s*follows_classes:", yaml_text)
     lines = ld_text.split("\n")
     for name, vram in classes:
@@ -60,6 +60,5 @@ def keep_class_alignment(ld_text, yaml_text, yaml_name=None):
             last += 1
         expr = f"ALIGN({start}, {ALIGN:#x})" if offset == 0 else f"ALIGN({start} - {offset:#x}, {ALIGN:#x}) + {offset:#x}"
         lines.insert(last + 1, f"{indent}{start} = {expr};")
-    if yaml_name in DATA_PHASE:
-        keep_data_phase(lines, DATA_PHASE[yaml_name])
+    keep_data_phase(lines, DATA_PHASE)
     return "\n".join(lines)
