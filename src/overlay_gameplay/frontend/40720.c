@@ -4199,9 +4199,12 @@ void func_800791A0_49650(s32 arg0) {
 							 AA_EN | CVG_DST_CLAMP | ZMODE_OPA | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL | G_RM_NOOP2);
 			gDPSetAlphaCompare(displayListCursor++, G_AC_THRESHOLD);
 			func_80005C5C_685C(D_40856F0, 2, 1, 8, 0, 0xB0, 0x140, 0x40, one, one, D_408A6F0);
-			// Mod: SUPER BODY HARVEST: "SUPER" above the logo, which moves down from y 0xC to make room
+			// Mod: SUPER BODY HARVEST: "SUPER" above the logo, which moves down from y 0xC to 25 to make room
 			func_80005C5C_685C((u8 *)sModSuperLogo, 2, 1, 8, 0x18, 4, 0x60, 0x20, one, one, D_40AAC40);
-			func_80005C5C_685C(D_40A9440, 2, 1, 8, 0x18, 29, 0x60, 0x40, one, one, D_40AAC40);
+			func_80005C5C_685C(D_40A9440, 2, 1, 8, 0x18, 25, 0x60, 0x40, one, one, D_40AAC40);
+			// Mod: "V1" directly below the logo, over the transparent rows at the bottom of its image
+			gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+			func_80005C5C_685C((u8 *)sModVersionText, G_IM_FMT_IA, G_IM_SIZ_8b, 8, 55, 83, 0x20, 0x20, one, one, NULL);
 			gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 		}
 	} else {
