@@ -472,6 +472,19 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
             sc64AppendHex(sc64SimulationStages[stage]);
         }
 #endif
+#ifdef SC64_TRACE_F3DEX3
+        /* F3DEX3's default counters, from the footer it writes at the end of the yield buffer when
+         * a graphics task ends: vertices << 16 | triangles drawn, triangles started << 14 | rects,
+         * and RSP cycles stalled on a full RDP FIFO. */
+        {
+            u32 *footer = (u32 *)((u8 *)D_80160B00 + OS_YIELD_DATA_SIZE - 0x18);
+
+            osInvalDCache(footer, 16);
+            sc64AppendHex(footer[0]);
+            sc64AppendHex(footer[1]);
+            sc64AppendHex(footer[2]);
+        }
+#endif
         sc64Append("\n");
     }
     sc64LastFrameStart = frameStart;
