@@ -233,7 +233,7 @@ s32 DrawFramebufferTransition(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPTileSync(displayListCursor++);
 	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_CULL_BOTH | G_LIGHTING);
-	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, 1);
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
 	gDPSetTextureFilter(displayListCursor++, G_TF_POINT);

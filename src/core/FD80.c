@@ -799,7 +799,7 @@ static Vp hiresScreenViewports[2] = {
 static Gfx hiresDepthSetup[] = {
 	gsDPPipeSync(),
 	gsSPSetGeometryMode(G_ZBUFFER),
-	gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
+	gsDPSetRenderMode(G_RM_RA_ZB_OPA_SURF, G_RM_RA_ZB_OPA_SURF2),
 	gsDPSetDepthImage(HIRES_DEPTH_PHYSICAL),
 	gsDPPipeSync(),
 	gsSPEndDisplayList(),

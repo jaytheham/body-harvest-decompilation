@@ -783,7 +783,7 @@ void func_8000B044_BC44(void) {
 	{
 		gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 		gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
-		gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+		gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
 		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
 		gDPPipeSync(displayListCursor++);
 	}

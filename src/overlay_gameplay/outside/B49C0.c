@@ -505,7 +505,7 @@ void DisplayBeacons(void) {
 	gfx = displayListCursor++;
 	gSPClearGeometryMode(gfx, 0xFFFFFFFF);
 	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
 	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 

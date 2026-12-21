@@ -816,7 +816,7 @@ void func_80124D60_133D10(void) {
 
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 
 	ComputeOutsideBillboardAxes();

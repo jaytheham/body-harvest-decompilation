@@ -522,7 +522,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 	gSPVertex(displayListCursor++, K0_TO_PHYS(vtx0), 4, 0);
 	gSP2Triangles(displayListCursor++, 0, 1, 2, 0, 2, 1, 3, 0);
 	gDPPipeSync(displayListCursor++);
-	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
@@ -1675,7 +1675,7 @@ void func_8009811C_A70CC(void)
         gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, var_f12, var_f12, 0xFF);
         gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
         gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-        gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+        gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
         gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
         mapIndex = D_8014D509; temp_a1 = D_8014D50A;
         D_8013D534_14C4E4 = D_8013D534_14C4E4 + 0x800;
@@ -1765,7 +1765,7 @@ void func_8009811C_A70CC(void)
       gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH);
       gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH | G_LIGHTING);
       gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
-      gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+      gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
       gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
       gDPSetFogColor(displayListCursor++, 0, 0, 0, 0xFF);
       gSPFogFactor(displayListCursor++, 0x1900, 0xE800);
@@ -1890,7 +1890,7 @@ void func_8009811C_A70CC(void)
       gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
       gDPSetCombineMode(displayListCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
       gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-      gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+      gDPSetRenderMode(displayListCursor++, G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2);
       if (D_8014ED2C[0] != 3)
       {
         func_800966EC_A569C(activeCamera, D_80052B34->positionX, D_80052B34->positionZ, activeCamera->distance * 0.02, 4);

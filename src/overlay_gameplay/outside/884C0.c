@@ -1595,7 +1595,7 @@ void DrawComplexObjects(void) {
 
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
-	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_RA_ZB_OPA_SURF2);
 	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
 
