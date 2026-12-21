@@ -2816,7 +2816,11 @@ s32 ShowStartScreen(void) {
 			value += 0xA;
 		}
 
-		func_80076FE0_47490(D_8005BB48[D_80031B84_32784 ^ 1], D_800AED88);
+		/* The last two frames are the same picture, one in each framebuffer. The RDP may still be drawing
+		 * the last one, so wait for the next frame to start and copy the other, which is finished by then. */
+		BeginDisplayList();
+		func_80076FE0_47490(D_8005BB48[D_80031B84_32784], D_800AED88);
+		EndAndSubmitDisplayList();
 	}
 
 	ClearTextBuffer();
