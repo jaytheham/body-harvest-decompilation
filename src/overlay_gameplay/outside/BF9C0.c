@@ -25,12 +25,9 @@
 // US func_800B345C_C240C_S16
 #pragma weak UpdateTerrainRingColors_S16 = UpdateTerrainRingColors
 
-#define RETAIL_TERRAIN_RING_SIZE 19
 #define RETAIL_TERRAIN_WIDTH 17
-#define TERRAIN_MAX_WIDTH (RETAIL_TERRAIN_RING_SIZE * TERRAIN_DISTANCE_MAX)
 #define TERRAIN_MAX_PATCH (TERRAIN_MAX_WIDTH + 1)
 #define TERRAIN_MAX_RING (TERRAIN_MAX_PATCH + 1)
-#define TERRAIN_MAX_BLOCKS ((TERRAIN_MAX_WIDTH + 6) / 4)
 #define TERRAIN_PALETTE_COUNT 16
 #define TERRAIN_TEXTURES_PER_PALETTE 8
 #define TERRAIN_TILE_TOP_LEFT_FIRST 0x8000
@@ -1976,16 +1973,7 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	*output = &vertices[patchSize * patchSize];
 }
 
-typedef struct TerrainVisibilityGrid {
-	s16 eyeX, eyeZ, yaw;
-	u16 cone;
-	s16 scrollX, scrollZ, mapX, mapZ;
-	u8 ringSize;
-	/* Each patch has one parent and at most sixteen single-tile tests. */
-	u8 patches[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS][17];
-} TerrainVisibilityGrid;
-
-static TerrainVisibilityGrid terrainVisibilityGrid;
+TerrainVisibilityGrid terrainVisibilityGrid;
 
 /* Grid positions depend only on the two scroll offsets and the map origin.
  * Rectangle visibility depends only on those positions and the camera. */
@@ -2016,7 +2004,7 @@ typedef struct TerrainCamera {
 
 static TerrainCamera terrainCamera;
 
-static void prepareTerrainVisibility(void) {
+void prepareTerrainVisibility(void) {
 	TerrainVisibilityGrid *grid = &terrainVisibilityGrid;
 	s16 eyeX = D_80052B2C->unk0;
 	s16 eyeZ = D_80052B2C->unk8;
@@ -3188,7 +3176,7 @@ void DrawTileBuffer(u8 arg0) {
 	queue.tileCount = 0;
 	queue.roadCount = 0;
 	queue.roadLimit = sDrawingExtendedTerrain ? width * width : 0x90 - 1;
-	prepareTerrainVisibility();
+	PrepareTerrainVisibilityInArena();
 	if (sDrawingExtendedTerrain) {
 		frame = &TERRAIN_EXPANSION->frames[D_80031B84_32784];
 		gSPDisplayList(displayListCursor++, K0_TO_PHYS(frame->list));

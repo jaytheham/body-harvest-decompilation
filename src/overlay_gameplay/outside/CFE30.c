@@ -12052,3 +12052,161 @@ s32 ShiftTerrainBaseColors(TerrainBaseColorShift *p) {
 	}
 	return 1;
 }
+
+/* Boss arenas are craters. Terrain outside the rim was still lit, queued and drawn every frame, up
+ * to half of the 2x window, though the rim hides it. Map the arena once per fight:
+ *
+ * Give every tile corner the lowest height that a path to it from the player's vehicle must climb
+ * to, along the edges of the terrain's triangles. The lowest such height on the map's border is the
+ * lowest way out, the rim. Corners below it are either inside (the path stays below the rim) or
+ * outside. A line from an eye inside and below the rim to a point outside that is also below it must
+ * pass through terrain as high as the rim, so blocks with only outside corners below the rim are
+ * hidden. Where nothing encloses the player, no corner is outside and nothing is hidden. */
+static void MapArena(void) {
+	/* Scratch space: the part of this frame's display list that is not written yet. */
+	u8 *cost = (u8 *)displayListCursor;
+	u8 *p;
+	u8 *cell;
+	s32 x, z, i, j, best, height, changed, pass;
+	s32 rim = 255;
+	s32 playerX = (D_80052B34->positionX + 0x8000) >> 8;
+	s32 playerZ = (D_80052B34->positionZ + 0x8000) >> 8;
+	u16 *heights;
+
+	x = (playerX - ARENA_MAP_SIZE / 2) & ~3;
+	z = (playerZ - ARENA_MAP_SIZE / 2) & ~3;
+	arenaMap.x = x = (x < 0) ? 0 : (x > 256 - ARENA_MAP_SIZE) ? 256 - ARENA_MAP_SIZE : x;
+	arenaMap.z = z = (z < 0) ? 0 : (z > 256 - ARENA_MAP_SIZE) ? 256 - ARENA_MAP_SIZE : z;
+	arenaMap.level = currentLevel;
+	arenaMap.rim = 0;
+	bzero(arenaMap.inside, sizeof(arenaMap.inside));
+	bzero(arenaMap.hidden, sizeof(arenaMap.hidden));
+	heights = &((D_801FEA30_Row *)postData)[z].col[x];
+
+	for (i = 0; i < ARENA_MAP_SIZE * ARENA_MAP_SIZE; i++) {
+		cost[i] = 255;
+	}
+	i = (playerZ - z) * ARENA_MAP_SIZE + playerX - x;
+	cost[i] = heights[(playerZ - z) * 256 + playerX - x] & 63;
+	/* Sweep forwards and backwards until nothing changes. The border corners are only read. */
+	do {
+		changed = 0;
+		for (pass = 0; pass < 2; pass++) {
+			for (i = 1; i < ARENA_MAP_SIZE - 1; i++) {
+				for (j = 1; j < ARENA_MAP_SIZE - 1; j++) {
+					z = pass ? ARENA_MAP_SIZE - 1 - i : i;
+					x = pass ? ARENA_MAP_SIZE - 1 - j : j;
+					p = &cost[z * ARENA_MAP_SIZE + x];
+					height = heights[z * 256 + x] & 63;
+					if (*p <= height) {
+						continue;
+					}
+					/* The six corners that share a triangle edge with this one. */
+					best = p[-1];
+					if (p[1] < best) best = p[1];
+					if (p[-ARENA_MAP_SIZE] < best) best = p[-ARENA_MAP_SIZE];
+					if (p[ARENA_MAP_SIZE] < best) best = p[ARENA_MAP_SIZE];
+					if (p[1 - ARENA_MAP_SIZE] < best) best = p[1 - ARENA_MAP_SIZE];
+					if (p[ARENA_MAP_SIZE - 1] < best) best = p[ARENA_MAP_SIZE - 1];
+					if (best < height) {
+						best = height;
+					}
+					if (best < *p) {
+						*p = best;
+						changed = 1;
+					}
+				}
+			}
+		}
+	} while (changed);
+
+	for (i = 1; i < ARENA_MAP_SIZE - 1; i++) {
+		if (cost[ARENA_MAP_SIZE + i] < rim) rim = cost[ARENA_MAP_SIZE + i];
+		if (cost[(ARENA_MAP_SIZE - 2) * ARENA_MAP_SIZE + i] < rim) rim = cost[(ARENA_MAP_SIZE - 2) * ARENA_MAP_SIZE + i];
+		if (cost[i * ARENA_MAP_SIZE + 1] < rim) rim = cost[i * ARENA_MAP_SIZE + 1];
+		if (cost[i * ARENA_MAP_SIZE + ARENA_MAP_SIZE - 2] < rim) rim = cost[i * ARENA_MAP_SIZE + ARENA_MAP_SIZE - 2];
+	}
+	arenaMap.rim = rim;
+	for (z = 0; z < ARENA_MAP_SIZE; z++) {
+		for (x = 0; x < ARENA_MAP_SIZE; x++) {
+			if (cost[z * ARENA_MAP_SIZE + x] < rim) {
+				arenaMap.inside[z][x >> 5] |= 1U << (x & 31);
+			}
+		}
+	}
+	/* The last row and column of blocks reach past the map. */
+	for (z = 0; z < ARENA_MAP_SIZE / 4 - 1; z++) {
+		for (x = 0; x < ARENA_MAP_SIZE / 4 - 1; x++) {
+			for (i = 0; i < 25; i++) {
+				height = (z * 4 + i / 5) * 256 + x * 4 + i % 5;
+				cell = &cost[(z * 4 + i / 5) * ARENA_MAP_SIZE + x * 4 + i % 5];
+				if (*cell < rim || (heights[height] & 63) >= rim) {
+					break;
+				}
+			}
+			if (i == 25) {
+				arenaMap.hidden[z] |= 1U << x;
+			}
+		}
+	}
+}
+
+static s32 InsideArena(s32 x, s32 z) {
+	return (u32)x < ARENA_MAP_SIZE && (u32)z < ARENA_MAP_SIZE && (arenaMap.inside[z][x >> 5] & (1U << (x & 31)));
+}
+
+/* Whether the camera is somewhere it cannot see over the arena's rim. Maps a new arena. */
+static s32 ArenaRimHidesOutside(void) {
+	s32 eyeX, eyeY, eyeZ;
+
+	if (D_80052ACA != GAME_PHASE_BOSS || D_8014F838 != 0) {
+		arenaMap.level = 0; /* not in an arena, or its crater is still changing the heights */
+		return 0;
+	}
+	/* The Comet's boss is not in a crater: the camera is above the lowest way out. D_801493CC is set
+	 * underwater, where the terrain's vertices are moved. */
+	if (currentLevel == LEVEL_COMET || terrainDistanceMultiplier < 2 || cullDisabled != 0 || D_801493CC != 0) {
+		return 0;
+	}
+	/* A gap in the generations means that the terrain was not drawn for a while, so it may be a
+	 * different fight. */
+	if (arenaMap.level != currentLevel || (u32)(sceneryScanGeneration - arenaMap.generation) > 1) {
+		MapArena();
+	}
+	arenaMap.generation = sceneryScanGeneration;
+
+	/* The eye SetupCameraMatrices gave to guLookAt, against the terrain's vertical offset. */
+	eyeX = (((s32)(viewEyeQuarterUnits * 4.0f) + 0x8000) >> 8) - arenaMap.x;
+	eyeZ = (((s32)(D_8016019C * 4.0f) + 0x8000) >> 8) - arenaMap.z;
+	eyeY = (s32)(D_80160198 * 4.0f) - D_8015273E * 4;
+	return eyeY < arenaMap.rim * 32 - 16 && InsideArena(eyeX, eyeZ) && InsideArena(eyeX + 1, eyeZ) &&
+		InsideArena(eyeX, eyeZ + 1) && InsideArena(eyeX + 1, eyeZ + 1);
+}
+
+/* prepareTerrainVisibility, then mark the blocks a boss arena's rim hides as not visible. */
+void PrepareTerrainVisibilityInArena(void) {
+	s32 x, z, blockX, blockZ;
+	s32 blocks = (sTerrainPatchSize + 5) / 4;
+	s32 hide = ArenaRimHidesOutside();
+
+	if (!hide && arenaMap.marked) {
+		terrainVisibilityGrid.ringSize = 0; /* start again without the marks */
+	}
+	arenaMap.marked = hide;
+	prepareTerrainVisibility();
+	if (!hide) {
+		return;
+	}
+	for (z = 0; z < blocks; z++) {
+		blockZ = D_80151DD8.mapPosY / 4 + z - arenaMap.z / 4;
+		if ((u32)blockZ >= ARENA_MAP_SIZE / 4 || arenaMap.hidden[blockZ] == 0) {
+			continue;
+		}
+		for (x = 0; x < blocks; x++) {
+			blockX = D_80151DD8.mapPosX / 4 + x - arenaMap.x / 4;
+			if ((u32)blockX < ARENA_MAP_SIZE / 4 && (arenaMap.hidden[blockZ] & (1U << blockX))) {
+				terrainVisibilityGrid.patches[z][x][0] = 1;
+			}
+		}
+	}
+}

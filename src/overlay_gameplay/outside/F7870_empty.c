@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "common.h"
 #include "overlay_gameplay/outside/145D70.h"
+#include "overlay_gameplay/outside/CFE30.h"
 
 u8 D_8013E430_14D3E0[8] = {0x06, 0xD6, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 s32 D_8013E438_14D3E8 = 100;
@@ -18,3 +19,5 @@ s32 sTerrainRingSize;
 s32 sTerrainPatchSize;
 /* Looping sound voice limit state (CFE30.c). */
 LoopSoundCap loopSoundCaps[LOOP_SOUND_CAP_IDS];
+/* The boss arena's rim and what it hides (CFE30.c). */
+ArenaMap arenaMap;

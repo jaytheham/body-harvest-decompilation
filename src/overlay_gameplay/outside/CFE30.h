@@ -1,6 +1,8 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_CFE30_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_CFE30_H
 
+#include "core/FD80.h"
+
 u8 CreateChunkTrailEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void CreateAlienKilledScoreEffect(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_800E1D48_F0CF8(u16 arg0, u8 arg1);
@@ -382,4 +384,35 @@ typedef struct TerrainBaseColorShift {
 	s32 oldX, oldZ, x, z, size;
 } TerrainBaseColorShift;
 s32 ShiftTerrainBaseColors(TerrainBaseColorShift *shift);
+
+/* The terrain visibility cache of BF9C0.c. A slot is 0 when not tested yet, otherwise 1 plus the
+ * result, so 1 marks a patch as not visible. */
+#define RETAIL_TERRAIN_RING_SIZE 19
+#define TERRAIN_MAX_WIDTH (RETAIL_TERRAIN_RING_SIZE * TERRAIN_DISTANCE_MAX)
+#define TERRAIN_MAX_BLOCKS ((TERRAIN_MAX_WIDTH + 6) / 4)
+typedef struct TerrainVisibilityGrid {
+	s16 eyeX, eyeZ, yaw;
+	u16 cone;
+	s16 scrollX, scrollZ, mapX, mapZ;
+	u8 ringSize;
+	/* Each patch has one parent and at most sixteen single-tile tests. */
+	u8 patches[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS][17];
+} TerrainVisibilityGrid;
+extern TerrainVisibilityGrid terrainVisibilityGrid;
+extern s32 sTerrainPatchSize;
+void prepareTerrainVisibility(void);
+void PrepareTerrainVisibilityInArena(void);
+
+#define ARENA_MAP_SIZE 96 /* tiles, a multiple of 32 */
+/* What PrepareTerrainVisibilityInArena knows of the boss arena. */
+typedef struct ArenaMap {
+	s32 generation; /* sceneryScanGeneration of the last frame that used the map */
+	u8 level;       /* currentLevel it was made for, or 0 */
+	u8 rim;         /* height of the lowest way out, in map units of 32, or 0 for none */
+	u8 x, z;        /* tile of the map's corner, a multiple of 4 */
+	u8 marked;      /* the visibility cache has blocks marked as hidden */
+	u32 inside[ARENA_MAP_SIZE][ARENA_MAP_SIZE / 32]; /* corners that a flood below the rim reaches */
+	u32 hidden[ARENA_MAP_SIZE / 4]; /* 4x4 blocks that cannot be seen over the rim, a bit each */
+} ArenaMap;
+extern ArenaMap arenaMap;
 #endif
