@@ -713,7 +713,6 @@ void func_8011694C_1258FC(void) {
 				if (buildings.inst->doorInteriorIds[j] != 0xFF) {
 					if (func_801168E8_125898(buildings.inst->buildingType, j) == 0) {
 						count = j + 1;
-						
 					}
 				}
 			} while (j--);
@@ -1013,7 +1012,6 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 		}
 
 		if ((buildingInteriorToLoadId == 0xFF) && (found == 0)) {
-			
 			return;
 		}
 
@@ -1024,7 +1022,6 @@ void func_8011815C_12710C(EntityInstance *arg0, s16 arg1, s32 arg2) {
 				QueueMessage(0);
 			}
 			D_8015EB78 = 0xC8;
-			
 		}
 		return;
 	}
@@ -2536,10 +2533,7 @@ void func_8011CC40_12BBF0(u8 arg0, u8 arg1, u8 arg2) {
 
 		if (*(s32 *) D_80140A00_14F9B0 >= 0x11) {
 			D_8015EA58++;
-			if ((u16) D_8015EA58 < 0x10) {
-				
-			} else {
-				
+			if ((u16) D_8015EA58 >= 0x10) {
 				while (1) {
 				}
 			}
@@ -2716,7 +2710,6 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	value = arg0;
 	type = &buildingTypes[value & 0x7F];
 	if ((value & 0x7F) >= 0x19) {
-		
 		return;
 	}
 

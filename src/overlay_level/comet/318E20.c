@@ -896,7 +896,6 @@ void RunCometMissionFunction(s32 arg0, s32 arg1) {
 		func_802DFE68_323FB8(); // final boss fight setup
 		return;
 	case 0x15:
-		
 		func_800EFEB4_FEE64((void *)&func_802D67A8_31A8F8, 0x24, 0); // level beginning cutscene
 		return;
 	case 0x45:
@@ -906,7 +905,6 @@ void RunCometMissionFunction(s32 arg0, s32 arg1) {
 		IncrementObjective();
 		return;
 	default:
-		
 		return;
 	}
 }
@@ -947,7 +945,6 @@ void func_802D4EE4_319034(s16 arg0) {
 // US func_802D4F4C_31909C (src: GUESS, medium)
 void CreateAlienEffects(void) {
 
-	
 	if (func_8000726C_7E6C(0x2D) == 0) {
 		D_802E7C30 = func_802D4DA8_318EF8(-0x3BF6, (s16) (GetTerrainHeightFixed(-0x3BF6, 0x3900) >> 8), 0x37F5, 0x7D0, 0x1F4);
 	} else {
@@ -1418,7 +1415,6 @@ void func_802D659C_31A6EC(void) {
 
 void func_802D6670_31A7C0(void) {
 	cometFadeStep += 1;
-	
 
 	if ((cometFadeStep > 0) && (cometFadeStep < 6)) {
 		func_800E35E0_F2590((u8)(0xFF - (cometFadeStep * 50)));
@@ -1440,7 +1436,6 @@ void func_802D6670_31A7C0(void) {
 
 void func_802D6770_31A8C0(void) {
 	cometFadeStep = 0;
-	
 	EnqueueCallback(func_802D6670_31A7C0);
 }
 
@@ -1499,7 +1494,6 @@ s32 func_802D67A8_31A8F8(void) {
 		}
 		D_80157FA4 = &buildingInstances[func_80120634_12F5E4()];
 		D_80159DDF = func_80120634_12F5E4();
-		
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
 		D_80159DE4 = 0;
@@ -4192,7 +4186,6 @@ void func_802DF940_323A90(void) {
 			if (spawnResult != 0xFF) {
 				shortX = (s16)x;
 				shortZ = (s16)z;
-				
 				alienInstances[newAlienIndex].positionX = x;
 				alienInstances[newAlienIndex].positionY = y;
 				alienInstances[newAlienIndex].positionZ = z;
@@ -4591,7 +4584,6 @@ int func_802E14F4_325644(u8 arg0) {
 
 	if (alienInstances[arg0].unk26 > 0) {
 		if (func_80084FE8_93F98(savedIdx, 0x800) && !(alienInstances[(u8)parentIdx].collisionFlags & 1) && (D_80052A8C & 1)) {
-			
 			alienInstances[arg0].unk26--;
 			return 1;
 		}
@@ -5486,7 +5478,6 @@ void CreateNewGun(u8 arg0, s32 arg1, s32 arg2)
 	parent = &alienInstances[alienInstances[old_unk25].parentIndex]; // new arm has same parent Tomegatherion main body
 	parent->alienIds[arg1 - 1] = new_idx;
 	D_80140AB0_14FA60[arg1] = new_inst;
-	
 }
 
 // Tomegatherion left arm #1 on-death function

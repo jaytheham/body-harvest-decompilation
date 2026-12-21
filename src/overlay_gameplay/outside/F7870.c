@@ -24,8 +24,6 @@ Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 	s8 opcode;
 	Gfx* result;
 	static Gfx* dst;
-	static Gfx* start;
-	static s32 count;
 
 	src = (Gfx*)func_80012000_12C00(arg0);
 	switch (arg1) {
@@ -33,13 +31,9 @@ Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 		break;
 	case 1:
 		dst = D_802C9480;
-		start = dst;
-		count = 0;
 		break;
 	case 2:
 		dst = D_802C9EA8;
-		start = dst;
-		count = 0;
 		break;
 	default:
 		break;
@@ -52,12 +46,8 @@ Gfx* StripModelToBones(s32 arg0, s32 arg1) {
 		if (opcode == (s8)G_TRI1 || opcode == (s8)G_TRI2 || opcode == (s8)G_ENDDL || opcode == G_VTX) {
 			dst->words = temp.words;
 			dst++;
-			count++;
 		}
 	} while (opcode != (s8)G_ENDDL);
-	if (count >= 0x145) {
-		
-	}
 	return result;
 }
 
@@ -87,7 +77,6 @@ void GenerateVehicleShadow(void) {
 		D_80052B34->unkA = 0;
 		D_80052B34->facing = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
-		
 	} else {
 		D_801575A4 = D_802C4080;
 		if ((D_80052B34->typeIndex == VEHICLE_ADAM) || (D_80052B34->typeIndex == VEHICLE_ALPHA_I)) {
@@ -139,10 +128,6 @@ void GenerateVehicleShadow(void) {
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
-		
-	}
-
 	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		gSPDisplayList(displayListCursor++, StripModelToBones(vehicleType->modelDL, 1));
 	} else {
@@ -151,10 +136,6 @@ void GenerateVehicleShadow(void) {
 		func_800EF14C_FE0FC(D_80052B34);
 
 		gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
-	}
-
-	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
-		
 	}
 
 	remainingParts = vehicleType->unk54;
@@ -221,10 +202,6 @@ void GenerateVehicleShadow(void) {
 	gSPSetGeometryMode(displayListCursor++, G_FOG);
 
 	D_80052B34->typeIndex = savedVehicleType;
-
-	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
-		
-	}
 }
 
 

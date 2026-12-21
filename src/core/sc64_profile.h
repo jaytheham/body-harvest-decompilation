@@ -2,8 +2,7 @@
 #define SC64_PROFILE_H
 /*
  * SummerCart64 hardware profiling support. Included only by src/core/FD80.c, and only
- * compiled with -DSC64_PROFILE (tools/make.ps1 -Define SC64_PROFILE),
- * so matching builds are unchanged.
+ * compiled with -DSC64_PROFILE (tools/make.ps1 -Define SC64_PROFILE).
  *
  * - Frame timings stream to the PC over the SC64 USB link as text lines ("sc64deployer debug").
  * - The game answers the deployer's AUX Ping/Halt/Reboot messages, so
@@ -11,7 +10,7 @@
  *   pressing reset. The reboot reloads IPL3 from the cart like the SC64 bootloader does.
  *
  * Without an SC64 (emulators, other carts) the identifier check fails and everything is a no-op.
- * See docs/sc64-hardware-profiling.md.
+ * See docs/performance/summercart64.md.
  */
 
 #define SC64_PI_REGS        0xBFFF0000 /* KSEG1 of PI 0x1FFF0000 */
@@ -282,7 +281,6 @@ static void sc64Reboot(void) {
     }
 }
 
-/* Read and answer one pending AUX message. Returns the message, or 0 if none. */
 #ifdef SC64_PC_INPUT
 static volatile u32 sc64PadState;
 static volatile u32 sc64PadTime;
@@ -308,6 +306,7 @@ s32 sc64ReadPcPad(OSContPad *pad) {
 }
 #endif
 
+/* Read and answer one pending AUX message. Returns the message, or 0 if none. */
 static u32 sc64HandleAux(void) {
     u32 msg;
 
@@ -333,7 +332,7 @@ static u32 sc64HandleAux(void) {
     return msg;
 }
 
-/* Called on every VI retrace by the scheduler thread. */
+/* Called on every VI retrace by the graphics thread (func_8000F6B0_102B0). */
 static void sc64PollRetrace(void) {
     if (sc64State == 0) {
         sc64Init();

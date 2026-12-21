@@ -496,7 +496,6 @@ void RunGreeceMissionFunction(s32 arg0, s32 arg1) {
 		IncrementObjective();
 		break;
 	default:
-		
 		break;
 	}
 }
@@ -800,7 +799,6 @@ s32 ExecuteAtlantisRaisingCutscene(void) {
 	case 0:
 		v = FindActiveBuildingAtTile(0x46, -0x25); // find the building at this map coordinate (Atlantis)
 		D_80159DDF = v;
-		
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
 		D_80159DE4 = 0;
@@ -1035,7 +1033,6 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 	D_80157FAE = 0xB;
 	D_80157FB0 = -9;
 
-	
 
 	if (D_80157F94 != 0xFF) {
 		if (alienInstances[D_80157F94].typeIndex == ALIEN_NULL) {
@@ -1112,7 +1109,6 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 		break;
 
 	case 6:
-		
 		func_80087AAC_96A5C((u8)D_80157F94);
 		alienInstances[D_80157F94].unk2C = 0x14;
 		D_80157F8C += 1;

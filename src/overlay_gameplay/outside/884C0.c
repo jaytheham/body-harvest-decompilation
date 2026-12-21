@@ -786,7 +786,6 @@ void RemoveAlien(s32 arg0)
 		}
 		else
 		{
-			
 			func_800F3038_101FE8(alien->flags & 7);
 		}
 		alien->flags &= ~ALIEN_FLAG_WALKER_SLOT;
@@ -849,7 +848,6 @@ s32 AddActiveObjectComponent(s32 arg0) {
 	D_8014D300 = 0;
 	if (D_8014ECD0 == 0x78) {
 		alienInstances[arg0].unkC = -1;
-		
 		return 0;
 	}
 
@@ -1028,18 +1026,15 @@ s32 AddActiveObject(s32 arg0)
 	sp34 = alienInstances[arg0].typeIndex;
 	if (D_8014ECCC == 0x40)
 	{
-		
 		return -1;
 	}
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 	{
-		
 		return -1;
 	}
 	D_8014D510[D_8014ECCC] = arg0;
 	if (SetActiveObjectYPos(arg0) != 0)
 	{
-		
 		return -1;
 	}
 	if (alienTypes[alienInstances[arg0].typeIndex].flags & 0x3E)
@@ -1047,13 +1042,11 @@ s32 AddActiveObject(s32 arg0)
 		D_8014D304 = 0;
 		if (ResolveAlienCollisions((u8)arg0, 0, 0) != 0)
 		{
-			
 			return -1;
 		}
 	}
 	if (AddActiveObjectComponent(arg0) == 0)
 	{
-		
 		return -1;
 	}
 	if ((s8)alienTypes[sp34].unk50 != (-1))
@@ -1064,7 +1057,6 @@ s32 AddActiveObject(s32 arg0)
 		slot = (s8)AllocateWalker((u8)arg0, (u8)alienTypes[sp34].unk50);
 		if (slot == (-1))
 		{
-			
 			FreeActiveObjectComponentTree(alienInstances[arg0].unkC);
 			return -1;
 		}
@@ -1092,12 +1084,10 @@ s32 FreeActiveObject(s32 arg0)
 	alienIdx = D_8014D510[arg0];
 	if (((u32)arg0) >= D_8014ECCC)
 	{
-		
 		return 0;
 	}
 	if (!(alienInstances[alienIdx].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)))
 	{
-		
 		return 0;
 	}
 	alienInstances[alienIdx].flags &= ~(ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST);
@@ -1212,7 +1202,6 @@ void MoveAlienToScreenEdge(u8 arg0)
 		{
 			alienInstances[arg0].positionX -= stepX;
 			alienInstances[arg0].positionZ -= stepZ;
-			
 			i++;
 		}
 	}
@@ -1222,7 +1211,6 @@ void MoveAlienToScreenEdge(u8 arg0)
 		{
 			alienInstances[arg0].positionX -= stepX;
 			alienInstances[arg0].positionZ -= stepZ;
-			
 			if (!stepX)
 			{
 			}
@@ -1275,114 +1263,13 @@ void func_8007AA0C_899BC(void)
 	goto loop3;
 }
 
-// R on controller 2 debug prints current vehicle info + target info (if any)
 // Skipping this stops aliens/humans moving
 void func_8007AAEC_89A9C(void)
 {
-	VehicleInstance *vehicle;
-	s32 new_var;
-	AlienInstance *alien;
-	alien = D_80158FEC;
-	vehicle = D_80052B34;
 	func_8007AF8C_89F3C();
 	func_8007D690_8C640();
 	ProcessAliens();
 	func_8007FDD8_8ED88();
-	if (isButtonNewlyPressed(CONTROLLER_TWO, BUTTON_R) != 0)
-	{
-		if (vehicle != NULL)
-		{
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			if (vehicle->flags & VEHICLE_FLAG_AIRBORNE)
-			{
-				
-			}
-			if (vehicle->flags & VEHICLE_FLAG_ON_BUILDING)
-			{
-				
-			}
-			if (vehicle->flags & VEHICLE_FLAG_HALF_ON_BUILDING)
-			{
-				
-			}
-			if (vehicle->flags & VEHICLE_FLAG_UNDER_BUILDING)
-			{
-				
-			}
-			
-		}
-		if (alien != NULL)
-		{
-			
-			
-			if (alien->typeIndex == ALIEN_HUMAN)
-			{
-				
-			}
-			
-			
-			
-			
-			
-			
-			
-			if (alien->flags & ALIEN_FLAG_TARGET_OBJ)
-			{
-				
-			}
-			if (alien->flags & ALIEN_FLAG_TARGET_VEHICLE)
-			{
-				
-			}
-			if (alien->flags & ALIEN_FLAG_TARGET_PT)
-			{
-				
-			}
-			if (alien->flags & ALIEN_FLAG_PLAYER)
-			{
-				
-			}
-			if (alien->flags & ALIEN_FLAG_AWAY)
-			{
-				
-			}
-			if (alien->flags & ALIEN_FLAG_FALL)
-			{
-				
-			}
-			if (alien->flags & ALIEN_FLAG_INVINCIBLE)
-			{
-				
-			}
-			
-			
-			
-			
-			
-			
-			
-			if ((alien->typeIndex == ALIEN_DRONE_KING) || (alien->typeIndex == ALIEN_BOSS))
-			{
-				AlienInstance *parent;
-				parent = &alienInstances[alien->parentIndex];
-				
-				
-				
-				if (alien->typeIndex == ALIEN_DRONE_KING)
-				{
-					
-				}
-			}
-		}
-	}
 }
 
 void func_8007AF8C_89F3C(void)
@@ -1465,23 +1352,9 @@ void func_8007B170_8A120(s32 arg0) {
 	} while (arg0 != -1);
 }
 
-void func_8007B20C_8A1BC(Unk8014DD50 *arg0) {
-	if (arg0 == NULL) {
-		return;
-	}
-	do {
-		func_800039D0_45D0((Unk80052B40 *)arg0, (Unk80052B40 *)&arg0->unk6, NULL, matrixCursor);
-		matrixCursor += 1;
-		if (arg0->unkC != -1) {
-			func_8007B20C_8A1BC(arg0 + arg0->unkC);
-		}
-		if (arg0->unkD != -1) {
-			arg0 += arg0->unkD;
-		} else {
-			arg0 = NULL;
-		}
-	} while (arg0 != NULL);
-}
+/* Never called: takes the place of debug printing and an unused function removed above, keeping the
+ * code after it in place. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad_debug.s")
 
 void func_8007B370_8A320(u8 arg0) {
 	s16 scale;
@@ -1892,7 +1765,6 @@ void DrawComplexObjects(void) {
 							alienInstances[alienId].animCounter = 0x10;
 						}
 						animIndex = (alienInstances[alienId].animCounter / 2) + 0x18;
-						
 						drawId = alienInstances[alienId].unk24;
 					} else if (alienInstances[alienId].speed == 0) {
 						animIndex = 0;
@@ -2103,8 +1975,6 @@ void func_8007D690_8C640(void) {
 			if (typeIndex == ALIEN_NULL) {
 				if (FreeActiveObject(activeIndex) != 0) {
 					activeIndex = (activeIndex - 1) & 0xFF;
-				} else {
-					
 				}
 				workValue = D_8014ECCC;
 				continue;
@@ -2414,8 +2284,6 @@ void func_8007D690_8C640(void) {
 										(deltaZ < -0xA00 - GetObjectExtraDistance()) || (deltaZ >= 0xA01 + GetObjectExtraDistance())) && !(D_80052A8C & 3)) {
 								if (FreeActiveObject(activeIndex) != 0) {
 									activeIndex = (activeIndex - 1) & 0xFF;
-								} else {
-									
 								}
 								alienInstances[alienIndex].positionX = alienInstances[alienIndex].previousX;
 								alienInstances[alienIndex].positionY = alienInstances[alienIndex].previousY;
@@ -2812,9 +2680,7 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 	D_8014D304++;
 	if (D_8014D304 >= 9) {
 		alienInstances[arg0].collisionFlags |= 0x80;
-		
 	}
-
 
 	new_var2 = otherTypeIndex;
 	if ((((alienInstances[arg0].positionX != alienInstances[arg0].previousX) || (alienInstances[arg0].positionY != alienInstances[arg0].previousY)) || (alienInstances[arg0].positionZ != alienInstances[arg0].previousZ)) || (arg2 == ((0x1A == new_var2) * 0))) {
@@ -2903,7 +2769,6 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 							return 1;
 						}
 					} else if (D_8014ECD8 == vehIndex) {
-						
 						alienInstances[arg0].collisionFlags |= 0x80;
 					} else {
 						D_8014ECD8 = vehIndex;
@@ -2981,7 +2846,6 @@ s32 ResolveAlienCollisions(u8 arg0, u8 arg1, u8 arg2) {
 			D_8014ECD4 = -1;
 			if (i) { }
 			if (D_8014ECD4 == i) {
-				
 				alienInstances[arg0].collisionFlags |= 0x80;
 			}
 			}
@@ -3173,10 +3037,6 @@ void func_8007FDD8_8ED88(void)
 			if (FreeActiveObject(i) != 0)
 			{
 				i--;
-			}
-			else
-			{
-				
 			}
 		}
 		if (alienTypes[alienInstances[finalIndex].typeIndex].flags) { }
@@ -3465,7 +3325,6 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 		if (arg1 == alienInstances[arg0].targetIndex) {
 			alienFlags = alienInstances[arg0].flags;
 			if (((alienFlags & ALIEN_FLAG_TARGET_VEHICLE) && !(alienFlags & ALIEN_FLAG_FOLLOWER_SLOT)) || (alienInstances[arg0].unk24 == 0x1B)) {
-				
 				if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
 					PlaySound2D(0xC5);
 				}
@@ -4496,7 +4355,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 }
 
 /* Never called: nops that keep the code linked after this point at the addresses the
- * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * instruction cache layout was tuned for (see tools/icache-layout/README.md).
  * Resize it when the code above changes size. */
 #pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad.s")
 
@@ -6177,7 +6036,6 @@ void OnDeathHandlerHuman(u8 arg0) {
 		temp_v0 = s0->unk24;
 		if ((temp_v0 == 0xF) || (temp_v0 == 0x10)) {
 			D_8014D180--;
-			
 		}
 		s0->unk2C = 0xFA0;
 	} else if ((s0->unk2C == 1) && (temp_v0_2 & 0x600)) {
@@ -6818,11 +6676,9 @@ void OnDeathHandlerProcessor(u8 arg0)
 	route = &D_8014DD50[new_var];
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
-		
 		StartProcessorDeath(arg0);
 		return;
 	}
-	
 	nodes[0] = D_8014DD50[alienInstances[arg0].unkC].unkC;
 	if (nodes[0] != (-1))
 	{
@@ -6877,7 +6733,6 @@ void OnDeathHandlerProcessor(u8 arg0)
 	}
 	if (alienInstances[arg0].unk2C == 0x2A)
 	{
-		
 		new_var = alienInstances[arg0].unkC;
 		route = &D_8014DD50[new_var];
 		FreeActiveObjectComponentTree(route->unkC);
@@ -7235,6 +7090,6 @@ void func_8008CF8C_9BF3C(u8 arg0) {
 }
 
 /* Never called: nops that keep the code linked after this point at the addresses the
- * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * instruction cache layout was tuned for (see tools/icache-layout/README.md).
  * Resize it when the code above changes size. */
 #pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad_tail.s")

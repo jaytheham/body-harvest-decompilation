@@ -20,11 +20,12 @@
 #pragma GLOBAL_ASM("src/core/entry.s")
 /* CacheCreateLines (declared in src/core/1050.h). */
 #pragma GLOBAL_ASM("src/core/cachelines.s")
+#endif
+
 #define AUDIO_CMD_BUFFER_SIZE 0x8000 /* each of audioCmdBuffers, allocated in func_80000450_1050 */
 /* End of the command buffer alAudioFrame is filling, NULL otherwise. Initialised, so it is
  * in .data: core .bss before audioCmdBuffers is not cleared at boot. */
 void *audioCmdLimit = NULL;
-#endif
 
 /* Shared graphics state (ROM 0x31D20 - 0x31EF0) */
 
@@ -337,7 +338,6 @@ void checkForRumblePak(void) {
 		return;
 	}
 
-	
 	D_80047678 = 1;
 	QueueRumbleStop(0);
 	D_800313CC = 0;
@@ -543,7 +543,6 @@ s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1)
 
 	if (saveFileBuffer[arg0] != 0x1C)
 	{
-		
 		return 0;
 	}
 	stored_checksum = saveFileBuffer[arg0 + 2] + (saveFileBuffer[arg0 + 3] << 8);
@@ -556,7 +555,6 @@ s32 validateSaveVersionAndChecksum(s32 arg0, s32 arg1)
 	}
 	if (stored_checksum != computed_checksum)
 	{
-		
 		return 0;
 	}
 	return 1;
@@ -713,43 +711,32 @@ void guess_prepareToSaveGame(s32 arg0) {
 	stride = arg0 * 0x7A;
 	offset = stride + 0x53;
 	for (i = 0; i < 6U; i++) {
-		
 		saveFileBuffer[offset++] = D_80052A98[i].score & 0xFF;
 		saveFileBuffer[offset++] = (D_80052A98[i].score >> 8) & 0xFF;
 		saveFileBuffer[offset++] = (D_80052A98[i].score >> 16) & 0xFF;
 		saveFileBuffer[offset++] = (D_80052A98[i].score >> 24) & 0xFF;
-		
 		offset += 1;
 		saveFileBuffer[offset - 1] = D_80052A98[i].humansKilled;
-		
 		saveFileBuffer[offset++] = D_80052A98[i].secondsElapsed & 0xFF;
 		saveFileBuffer[offset++] = (D_80052A98[i].secondsElapsed >> 8) & 0xFF;
 		saveFileBuffer[offset++] = (D_80052A98[i].secondsElapsed >> 16) & 0xFF;
 	}
-	
 	saveFileBuffer[offset++] = (u8)((levelsCompleted * 0x10) | currentLevel);
-	
 	saveFileBuffer[offset++] = warpPointNumber & 0xFF;
-	
 	saveFileBuffer[offset] = gameState;
 	saveFileBuffer[offset + 1] = ((u32)gameState >> 8) & 0xFF;
 	saveFileBuffer[offset + 2] = ((u32)gameState >> 0x10) & 0xFF;
 	saveFileBuffer[offset + 3] = ((u32)gameState >> 0x18) & 0xFF;
 	offset += 4;
-	
 	for (i = 0; i < 6; i++) {
 		saveFileBuffer[offset++] = D_80047FA8[i];
 	}
-	
 	for (i = 0; (s32)i < 7; i++) {
 		saveFileBuffer[offset++] = weaponSlots[i];
-		
 	}
-	
 	{
 		u64 flags1;
 		flags1 = D_8004DC48.unk0;
-		
 		saveFileBuffer[offset++] = flags1 & 0xFF;
 		saveFileBuffer[offset++] = (flags1 >> 8) & 0xFF;
 		saveFileBuffer[offset++] = (flags1 >> 0x10) & 0xFF;
@@ -758,15 +745,12 @@ void guess_prepareToSaveGame(s32 arg0) {
 		saveFileBuffer[offset++] = (flags1 >> 0x28) & 0xFF;
 		saveFileBuffer[offset++] = (flags1 >> 0x30) & 0xFF;
 		saveFileBuffer[offset++] = (flags1 >> 0x38) & 0xFF;
-		
 	}
 	saveFileBuffer[offset++] = (((D_8004DC5C << 4) & 0xFF) + D_8004DC5E);
 	saveFileBuffer[offset++] = alienArtefacts & 0xFF;
 	saveFileBuffer[offset++] = (alienArtefacts >> 8) & 0xFF;
-	
 	saveFileBuffer[offset++] = D_80048028 & 0xFF;
 	saveFileBuffer[offset++] = (D_80048028 >> 8) & 0xFF;
-	
 	saveFileBuffer[offset++] = D_8004DC50.flags & 0xFF;
 	saveFileBuffer[offset++] = (D_8004DC50.flags >> 8) & 0xFF;
 	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x10) & 0xFF;
@@ -775,7 +759,6 @@ void guess_prepareToSaveGame(s32 arg0) {
 	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x28) & 0xFF;
 	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x30) & 0xFF;
 	saveFileBuffer[offset++] = (D_8004DC50.flags >> 0x38) & 0xFF;
-	
 	if (D_80052A90 == 0) {
 		D_80052A90 = 1;
 	}
@@ -785,37 +768,26 @@ void guess_prepareToSaveGame(s32 arg0) {
 	saveFileBuffer[offset + 3] = (D_80052A90 >> 0x18) & 0xFF;
 	saveFileBuffer[offset + 4] = (s8)beaconsDeployed;
 	offset += 5;
-	
 	offset += 4;
 	saveFileBuffer[offset - 4] = missionCompleteSet & 0xFF;
 	saveFileBuffer[offset - 3] = ((u32)missionCompleteSet >> 8) & 0xFF;
 	saveFileBuffer[offset - 2] = ((u32)missionCompleteSet >> 0x10) & 0xFF;
 	saveFileBuffer[offset - 1] = ((u32)missionCompleteSet >> 0x18) & 0xFF;
-	
 	offset += 4;
 	saveFileBuffer[offset - 4] = missionFailSet & 0xFF;
 	saveFileBuffer[offset - 3] = ((u32)missionFailSet >> 8) & 0xFF;
 	saveFileBuffer[offset - 2] = ((u32)missionFailSet >> 0x10) & 0xFF;
 	saveFileBuffer[offset - 1] = ((u32)missionFailSet >> 0x18) & 0xFF;
-	
-	
-	
 	for (i = 0; (s32)i < 7; i++) {
 		saveFileBuffer[offset++] = (s8)(aAmmunition[weaponSlots[i]] >> D_80031374_31F74[weaponSlots[i]]);
-		
 	}
 	saveFileBuffer[offset++] = currentObjective;
-	
 	saveFileBuffer[offset++] = gameInfoFlags;
-	
 	saveFileBuffer[offset++] = aAmmunition[14];
 	saveFileBuffer[offset++] = aAmmunition[16];
 	saveFileBuffer[offset++] = aAmmunition[17];
 	saveFileBuffer[offset] = aAmmunition[15];
-	
-	
 	func_800015B4_21B4(stride + 0x4F, 0x76);
-	
 }
 
 void func_800020E0_2CE0(s32 arg0, s32 arg1) {
@@ -948,16 +920,12 @@ void guess_loadSavedGame(s32 arg0) {
 			D_80052A98[j].score += saveFileBuffer[src++] << 8;
 			D_80052A98[j].score += saveFileBuffer[src++] << 16;
 			D_80052A98[j].score += saveFileBuffer[src++] << 24;
-			
 			D_80052A98[j].humansKilled = saveFileBuffer[src++];
-			
 			D_80052A98[j].secondsElapsed = saveFileBuffer[src++];
 			D_80052A98[j].secondsElapsed += saveFileBuffer[src++] << 8;
 			D_80052A98[j].secondsElapsed += saveFileBuffer[src++] << 16;
-			
 			j++;
 		} while (&D_80052A98[j] < &D_80052A98[6]);
-		
 		{
 			s32 b;
 
@@ -966,9 +934,7 @@ void guess_loadSavedGame(s32 arg0) {
 			levelsCompleted = (s32)b >> 4;
 			src++;
 		}
-		
 		warpPointNumber = saveFileBuffer[src++] & 0xF;
-		
 		gameState = 0;
 		i = 0;
 		do {
@@ -981,19 +947,14 @@ void guess_loadSavedGame(s32 arg0) {
 		}
 		SetSfxVolumeLevel((s16)(((u32)gameState & 0x60) >> 5));
 		SetMusicVolumeLevel((s16)(((u32)gameState & 0x18) >> 3));
-		
 		for (i = 0; &D_80047FA8[i] < &D_80047FA8[6]; i++) {
 			D_80047FA8[i] = saveFileBuffer[src++];
 		}
 		D_80047FAE = 0;
-		
 		for (weapon = weaponSlots; weapon < &weaponSlots[7]; weapon++) {
 			*weapon = saveFileBuffer[src++];
-			
 		}
-		
 		flags = 0;
-		
 		i = 0;
 		do {
 			flags += (u64)saveFileBuffer[src++] << (s32)i;
@@ -1001,7 +962,6 @@ void guess_loadSavedGame(s32 arg0) {
 		} while ((s32)i < 64);
 		D_8004DC48.unk0 = flags;
 		if ((u32)&D_8004DC48 * 0) {}
-		
 		{
 			s32 b;
 
@@ -1012,16 +972,13 @@ void guess_loadSavedGame(s32 arg0) {
 		alienArtefacts = saveFileBuffer[src + (1)];
 		alienArtefacts += (u16)(saveFileBuffer[src + (2)] << 8);
 		src += 3;
-		
 		D_80048028 = saveFileBuffer[src + (0)];
 		D_80048028 += (u16)(saveFileBuffer[src + (1)] << 8);
 		src += 2;
 		D_8004DC50.flags = 0;
-		
 		for (i = 0; (s32)i < 64; i += 8) {
 			D_8004DC50.flags += (u64)saveFileBuffer[src++] << (s32)i;
 		}
-		
 		D_80052A90 = 0;
 		i = 0;
 		do {
@@ -1029,11 +986,9 @@ void guess_loadSavedGame(s32 arg0) {
 			i += 8;
 		} while ((s32)i < 0x20);
 		beaconsDeployed = saveFileBuffer[src++];
-		
 		if (beaconsDeployed < warpPointNumber) {
 			beaconsDeployed = warpPointNumber;
 		}
-		
 		currentShieldWallIndex = D_8003E000_3EC00[currentLevel-1][beaconsDeployed].unk4;
 		missionCompleteSet = 0;
 		i = 0;
@@ -1041,7 +996,6 @@ void guess_loadSavedGame(s32 arg0) {
 			missionCompleteSet += saveFileBuffer[src++] << (s32)i;
 			i += 8;
 		} while ((s32)i < 0x20);
-		
 		D_8004D150 = 0;
 		missionFailSet = 0;
 		i = 0;
@@ -1050,26 +1004,17 @@ void guess_loadSavedGame(s32 arg0) {
 			i += 8;
 			continue;
 		} while ((s32)i < 0x20);
-		
-		
 		/* Keep this setup on one line for IDO instruction scheduling. */
         weapon = weaponSlots; k = 0; if ((u32)weapon * 0) {} if ((u32)weapon * 0) {} i = 0; j = 0; for (; k != 7; k++, i++, j++) {
 			aAmmunition[weaponSlots[i]] = saveFileBuffer[src++] << D_80031374_31F74[weaponSlots[i]];
-			
 		}
 		currentObjective = saveFileBuffer[src++];
-		
-		
 		gameInfoFlags = saveFileBuffer[src++];
-		
 		aAmmunition[14] = saveFileBuffer[src++];
 		aAmmunition[16] = saveFileBuffer[src++];
 		aAmmunition[17] = saveFileBuffer[src++];
 		aAmmunition[15] = saveFileBuffer[src];
-		
-		
 	} else {
-		
 		func_800021CC_2DCC(arg0);
 		guess_loadSavedGame(arg0);
 		D_80052A90 = 0;
@@ -1295,7 +1240,6 @@ void guess_deleteSavedData(void)
 	short new_var;
 	u8 *var_v1;
 	do {
-		
 		var_v0 = &saveFileBuffer; new_var = 0; var_v1 = &D_8004337D;
 		do { var_v0++; *(var_v0 - 1) = new_var; } while (((u32) var_v0) < ((u32) var_v1));
 		/* Display options survive a wipe. */
@@ -1317,7 +1261,6 @@ void guess_restoreSavedData(void) {
 	if (D_80047608 != 0) {
 		osEepromLongRead(&motorMesgQueue, 0, &saveFileBuffer, 0x1BD);
 	}
-	
 	if (validateSaveVersionAndChecksum(0, 0x1B9) == 0) {
 		guess_deleteSavedData();
 	}

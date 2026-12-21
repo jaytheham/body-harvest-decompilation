@@ -77,9 +77,6 @@ void func_800AE588_BD538(void) {
 		alienWaves[i].unk13 = -1;
 	}
 
-	
-	
-	
 
 	if (currentLevel != LEVEL_COMET) {
 		func_8007562C_845DC();
@@ -193,7 +190,6 @@ void func_800AE6CC_BD67C(void)
 		case 8:
 			if (D_80052540 == triggers[i].unk8)
 			{
-				
 				shouldRun = 1;
 			}
 			break;
@@ -662,7 +658,6 @@ void OnHarvesterWaveKilled(Unk80222A78 *arg0) {
 	AlienInstance *parent;
 	s32 waveIndex;
 
-	
 	if (alienInstances[alienIdx].typeIndex == ALIEN_TYPE_HARVESTER) {
 		parent = alienInstances + alienInstances[alienIdx].parentIndex;
 		waveIndex = alienInstances[alienIdx].waveIndex;
@@ -971,7 +966,6 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 	*((s16 *)&parentAlien->unk24) = arg1;
 	*((s16 *)&parentAlien->unk26) = arg2;
 	D_80140AC4_14FA74 = &alienInstances[temp_v0];
-	
 	D_80140AB0_14FA60[0] = &alienInstances[temp_v0];
 
 	for (i = 1; i < 5; i++)
@@ -997,7 +991,6 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 			sp60.unk8 = followerId;
 			sp60.unkC = func_800B02FC_BF2AC;
 			AddTrigger(&sp60);
-			
 			((u8 *)parentAlien)[i - 1] = followerId;
 			D_80140AB0_14FA60[i] = &alienInstances[followerId];
 		}
@@ -1075,7 +1068,6 @@ void DeleteWaves(s32 arg0)
 			{
 			}
 			a0->triggerType = 0;
-			
 		}
 	}
 }

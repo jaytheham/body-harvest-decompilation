@@ -23,8 +23,6 @@ void func_800B415C_C310C(s16, s16);
 void func_800B41C8_C3178(u8, u8, u8*, u8);
 void func_800B8C2C_C7BDC(s16, s16, s32);
 void GenerateTerrainVertexRing(Vtx **, s32);
-void func_800B2854_C1804(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3);
-void func_800B9954_C8904(u8);
 void AnimateActiveCrater(void);
 void UpdateActiveLandRingEffects(void);
 void ApplyLandRingEffectShade(Unk80152B80 *arg0, u8 *arg1, s16 arg2, s16 arg3);
@@ -122,7 +120,6 @@ extern TileRing D_80151DD8;
 extern u8 D_80152740[];
 extern s16 D_80152B7C;
 extern Unk80152B80 D_80152B80[15]; /* particle/effect array */
-extern u8 D_80255080[];
 extern s16 D_8013DAFC_14CAAC[2];
 extern s32 D_8013DB04_14CAB4;
 extern s32 D_8013DB08_14CAB8;

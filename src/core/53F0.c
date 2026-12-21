@@ -650,13 +650,11 @@ void func_800069FC_75FC(void)
 }
 
 void setFullResolution(void) {
-	gameplayResolutionActive = 0;
 	setVideoInterfaceXSize(0x140);
 	setVideoInterfaceYSize(0xF0);
 }
 
 void setGameplayResolution(void) {
-	gameplayResolutionActive = 1;
 	setVideoInterfaceXSize(0x140);
 	setVideoInterfaceYSize(0xF0);
 }
@@ -876,7 +874,6 @@ void EnqueueCallback(void *arg0) {
 	}
 
 	if (i == -1) {
-		
 		return;
 	}
 	callbackFunctions[i] = (s32)arg0;
@@ -958,13 +955,11 @@ void func_80007570_8170(void)
 // EU func_800076C8_82C8
 void IncrementObjective(void) {
 	currentObjective = currentObjective + 1;
-	
 	QueueMessage(1);
 }
 
 // US func_800076D4_82D4
 void SetObjective(s32 arg0) {
-	
 	if (currentObjective < arg0) {
 		currentObjective = (u8) arg0;
 		QueueMessage(1);
@@ -1181,7 +1176,6 @@ s32 IsCutsceneDue(void) {
 	if ((currentLevel == LEVEL_GREECE) && (func_8000726C_7E6C(0xB) != 0) && (D_80052554 >= 0x401)) {
 		return 1;
 	}
-	
 	if ((currentLevel == LEVEL_AMERICA) && (func_8000726C_7E6C(0x31) != 0) && (func_8000726C_7E6C(0x26) == 0)) {
 		return 1;
 	}
@@ -1225,7 +1219,6 @@ u8 GetCharacterDialogueResponse(s16 arg0) {
 next:
 		entry += 6;
 	}
-	
 	return 1;
 }
 
@@ -1252,7 +1245,6 @@ void guess_checkMissions(void) {
 						if (count == 0) {
 							switch (D_8004DC40) {
 							case -1:
-								
 								pending = 1;
 								count = entry->unk3;
 								item = &D_8004D348[entry->unk2];
@@ -1264,7 +1256,6 @@ void guess_checkMissions(void) {
 								D_8004DC40 = entry->delaySeconds * 0x1E;
 								continue;
 							case 0:
-								
 								PlayDialogue(entry->dialogueIndex);
 								D_8004D348[entry->unk2][8] = 0xB2;
 								D_8004DC40 = -1;
@@ -1281,7 +1272,6 @@ void guess_checkMissions(void) {
 			entry++;
 		}
 		if (D_8004DC40 != -1 && pending == 0) {
-			
 			D_8004DC40 = -1;
 		}
 	}
@@ -1336,7 +1326,6 @@ s32 QueueDelayedPowerUp(s32 arg0) {
 	while (a1--) {
 		if (*v1 == -1) {
 			*v1 = arg0;
-			
 			break;
 		}
 		v1--;

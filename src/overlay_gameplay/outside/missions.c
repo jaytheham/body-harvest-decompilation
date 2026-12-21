@@ -317,7 +317,6 @@ void ParseMissionCommand(void) {
 
 	entry = &D_801497C8[D_80149B30].opcode;
 	if (++D_80149B30 >= 0xFE) {
-		
 		D_80149B4A = 1;
 	}
 	entry[0] = ReadMissionByte();
@@ -339,7 +338,6 @@ void WriteMissionTerminator(void) {
 
 	temp_a1 = &D_801497C8[D_80149B30].opcode;
 	if (++D_80149B30 >= 0xFE) {
-		
 		D_80149B4A = 1;
 	}
 	*temp_a1 = 0xA9;
@@ -367,10 +365,6 @@ void ParseRandomObject(void)
 	{
 		randomValue = ReadMissionByte();
 		sum += randomValue;
-		if (selectedIndex >= 16)
-		{
-			
-		}
 		D_80149B50[selectedIndex] = randomValue;
 		ReadMissionObject(&D_80149AC8[selectedIndex++].opcode);
 	}
@@ -383,7 +377,6 @@ void ParseRandomObject(void)
 	}
 	if (D_80149B38 >= 0x10)
 	{
-		
 		D_80149B4A = 1;
 	}
 	D_8004D180[D_80149B38] = D_80149AC8[selectedIndex];
@@ -448,7 +441,6 @@ void ParseMissionInfo(void) {
 
 		ReadMissionByte();
 		if (D_80149B34 >= 0x3F) {
-			
 			D_80149B4A = 1;
 		}
 
@@ -478,7 +470,6 @@ void ParseGameConditions(void) {
 
 	for (;;) {
 		if (D_80149B2C >= 0xFE) {
-			
 			D_80149B4A = 1;
 		}
 
@@ -494,9 +485,7 @@ void ParseGameConditions(void) {
 
 			if (((*D_801497C4)[8] == 0x89) || ((*D_801497C4)[8] == 0x8A)) {
 				(*D_801497C4)[6] = func_8007452C_834DC();
-				if (ReadMissionByte() != 0x8B) {
-					
-				}
+				ReadMissionByte();
 
 				ReadMissionObject(&(*D_801497C4)[3]);
 			} else if (((*D_801497C4)[8] == 0x91) || ((*D_801497C4)[8] == 0x92)) {
@@ -515,13 +504,9 @@ void ParseGameConditions(void) {
 				} else if (D_801494BC == 0x8A) {
 					(*D_801497C4)[8] = 0xA7;
 					(*D_801497C4)[7] = func_8007452C_834DC();
-				} else {
-					
 				}
 
-				if (ReadMissionByte() != 0x97) {
-					
-				}
+				ReadMissionByte();
 			}
 		}
 
@@ -546,7 +531,6 @@ void ParseMissionConditions(void) {
 	while (1) {
 		count = D_80149B28;
 		if (count >= 0x7F) {
-			
 			D_80149B4A = 1;
 			count = D_80149B28;
 		}
@@ -703,10 +687,6 @@ void ParseDialogueConditions(void)
 					currentMissionEntry->delaySeconds = 3;
 				}
 				ParseGameConditions();
-				if ((currentMissionEntry->unk1 < 0x46) || (currentMissionEntry->unk1 >= 0x48))
-				{
-					
-				}
 			}
 			else
 			{
@@ -775,16 +755,12 @@ void func_8007562C_845DC(void)
 // US func_800756DC_8468C (src: GUESS, high)
 // EU func_8007570C_851EC
 void ParseMissionFile(void) {
-	u8 *missionStart;
-
 	D_801494B8 = &missions;
-	missionStart = D_801494B8;
 
 	func_80074204_831B4();
 
 	if (PeekMissionByte() != 0xA8) {
 		if ((D_801494BC != 0x90) && (D_801494BC != 0xB0)) {
-			
 			goto doneParsing;
 		}
 	}
@@ -841,7 +817,6 @@ void ParseMissionFile(void) {
 
 			D_80149B48 += 1;
 			if (D_80149B48 >= 0x19) {
-				
 				D_80149B4A = 1;
 			}
 		} while (PeekMissionByte() != 0x87);
@@ -851,20 +826,6 @@ void ParseMissionFile(void) {
 	ParseDialogueConditions();
 	ReadMissionByte();
 	ParseFollowUpWaves();
-
-	if (D_80149B4A != 0) {
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	}
 
 doneParsing:
 	switch (currentLevel) {

@@ -881,13 +881,11 @@ void CheckKidsEnteredChurch(void) {
 		func_800072CC_7ECC(0x2E);
 		func_800072CC_7ECC(0x2D);
 		DequeueCallback(CheckKidsEnteredChurch); // end mission
-		
 	}
 
 	if (temp < 7) { // less than 7 kids entered church?
 		func_800072CC_7ECC(0x2D);
 		DequeueCallback(CheckKidsEnteredChurch); // end mission
-		
 	}
 
 	buildingInstances[0x3E].hitPoints = buildingTypes[buildingInstances[0x3E].buildingType].unk19; // restore school to max health? unneeded, school doesnt actually take damage
@@ -1046,8 +1044,6 @@ void func_802D5530_254C70(void) {
 void func_802D55A0_254CE0(void) {
 	if (buildingInstances[191].door1InteriorId == 12) {
 		buildingInstances[191].door1InteriorId = 50;
-	} else {
-		
 	}
 }
 

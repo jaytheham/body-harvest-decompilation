@@ -466,14 +466,12 @@ void func_800EADF8_F9DA8(VehicleInstance *arg0, s16 arg1) {
 // Set player swimming flag
 // US func_800EB05C_FA00C (src: GUESS, high)
 void StartPlayerSwimming(void) {
-	
 	playerStateFlags |= PLAYER_STATE_FLAG_SWIMMING;
 }
 
 // Clear player swimming flag
 // US func_800EB090_FA040 (src: GUESS, high)
 void StopPlayerSwimming(void) {
-	
 	playerStateFlags &= ~PLAYER_STATE_FLAG_SWIMMING;
 }
 
@@ -587,10 +585,6 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 	s32 shouldAnimate = 0;
 	s32 turnOffset = 0;
-
-	if (player == &D_80157A48) {
-		
-	}
 
 	switch (player->unk40C) {
 	case 0x17:
@@ -832,7 +826,6 @@ void func_800EBD9C_FAD4C(s16 arg0, s16 arg1, s16 arg2) {
 		D_80157600.channels[0].posX = 0.0f;
 		D_80157600.channels[0].posZ = 0.0f;
 		D_801575E0.unkA = arg1;
-		
 		D_80157600.channels[0].posY = 145.0f;
 		if ((waterLevel - 0x24) >= arg1) {
 			StartPlayerSwimming();
@@ -942,7 +935,6 @@ void func_800EC0D0_FB080(s32 arg0) {
 					sp28 = 0.0f;
 					break;
 
-
 				case -0xB4:
 				case 0xB4:
 					sp3A = -0x4000;
@@ -951,7 +943,6 @@ void func_800EC0D0_FB080(s32 arg0) {
 					break;
 
 				default:
-					
 					break;
 			}
 			temp_f6 = sp44;
@@ -1274,7 +1265,6 @@ void func_800EC484_FB434(VehicleInstance *arg0, OSContPad *arg1) {
 						StopPlayerSwimming();
 						if (!(arg0->flags & VEHICLE_FLAG_AIRBORNE)) {
 							func_800EB534_FA4E4(&D_80157600, ANIM_SWIMMING_STANDUP, 0, 0.0f);
-							
 						}
 					}
 				}
@@ -1553,7 +1543,6 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 			func_800EB534_FA4E4(&D_80157600, D_8013E59C_14D54C[D_80157A38], 0, 0);
 			playerStateFlags |= PLAYER_STATE_FLAG_DYING;
-			
 			temp_v1 = playerStateFlags & PLAYER_STATE_FLAG_DYING;
 		}
 		if (temp_v1 == PLAYER_STATE_FLAG_DYING) {
@@ -1711,7 +1700,6 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 				func_800EB534_FA4E4(&D_80157600, ANIM_HOLSTER_OBJ, 0, 0);
 			}
 			if ((func_800EB9B4_FA964(&D_80157600) >= 2) && ((s32) func_800EB9BC_FA96C(&D_80157600) == 6)) {
-				
 				if ((weaponSelect > MOD_FLAMETHROWER_ANIM) || (weaponSelect < 0)) { // Mod: was >= 0xA
 					weaponSelect = 1;
 				}
@@ -1980,7 +1968,6 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 
 	if ((arg0->flags & 0x80000000) && (D_80157E78 == 0)) {
 			if (((arg0->flags & 0x40000000) == 0) && (D_80157E70 == 0)) {
-				
 				func_800EB534_FA4E4(&D_80157A48, (D_80157E74 >> 0xE) + 0x14, 0, 0);
 			}
 			D_80157E78 = 0x1E;

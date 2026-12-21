@@ -1093,7 +1093,6 @@ void func_800FCA5C_10BA0C(void) {
 	D_80159048 = 0;
 	D_80159250 = 0;
 	D_8015904C = 0;
-	D_801593E8 = 0;
 	D_801593EA = 0;
 	D_80052B34 = 0;
 	D_80052B2C = &D_80052AE8;
@@ -2270,7 +2269,6 @@ void func_801001B4_10F164(void) {
 		D_801593A8[i] = 0;
 	}
 
-	D_801593E8 = 0;
 }
 
 void func_801005CC_10F57C(s32 arg0, s32 arg1) {
@@ -8740,7 +8738,6 @@ void UpdateVehicles(void) {
 						value = type->typeFlags;
 						if ((value & 0x20000000) && !(value & 0x20000) && (vehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
 							if ((vehicle->positionX == (s32) vehiclePrevX) && (vehicle->positionY == (s32) vehiclePrevY) && (vehicle->positionZ == (s32) vehiclePrevZ)) {
-								
 								if (++D_80159306 > 20) {
 									D_80159306 = 0;
 									func_80123AC4_132A74(vehicle);

@@ -353,13 +353,11 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	}
 
 	if (entry->unk2E == 0xFB) {
-		
 		D_8015F9E4--;
 		return NULL;
 	}
 
 	if (entry->unk2C == -3) {
-		
 		D_8015F9E4--;
 		return NULL;
 	}
@@ -478,7 +476,6 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 			arg0->fuel = 0;
 			D_801591AC = 6;
 			D_801591B8 = 2;
-			
 			return;
 		}
 		if ((arg0->typeIndex == VEHICLE_ADAM) && (gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)) // if Adam isnt already dead
@@ -511,7 +508,6 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
 	if (((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == VEHICLE_SIBERIA_SCUD_LAUNCHER)) && (!(arg0->flags & VEHICLE_FLAG_SCUD_LAUNCHED)))
 	{
-		
 		// Create nuke
 		CreateNukeEffect(arg0->positionX, arg0->positionY, arg0->positionZ, 5);
 		// If player is in a vehicle
@@ -532,7 +528,6 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	// If player is in the destroyed vehicle
 	if ((arg0 == D_80052B34) && (arg0->typeIndex != VEHICLE_ADAM))
 	{
-		
 		// Eject player from vehicle
 		func_800FDEA8_10CE58(D_80052B2C, 1);
 		D_8015F9EC = 0xA;
@@ -1653,7 +1648,6 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 										D_80158FF0 = (s32)entity.alien;
 									}
 									CollisionHitRecord.unk8 = 8;
-									
 								}
 							}
 						}
@@ -2179,7 +2173,6 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		if (data.weapon == &D_801465B8_155568) {
 			func_80001144_1D44((u8)((power * 3) / 4 < 0xC8 ? (power * 3) / 4 : 0xC8), 5, (u8)(0x64 - (power / 16 > 0x50 ? 0x50 : power / 16)));
-			
 		} else {
 			func_80001144_1D44((u8)(power * 3 < 0xC8 ? power * 3 : 0xC8), 5, (u8)(0x64 - (power / 4 > 0x50 ? 0x50 : power / 4)));
 		}
@@ -2921,7 +2914,6 @@ void func_8012B26C_13A21C(void)
           {
             if (D_8015FAD0[hitSlot].unk2C != 0xA)
             {
-              
               func_8012E204_13D1B4(hitSlot, (s32) entry);
             }
             if (D_8015FAD0[hitSlot].unk2C == 0xD)
@@ -3425,134 +3417,9 @@ void func_8012D84C_13C7FC()
 	}
 }
 
-// Debug draw interaction boxes
-// US func_8012D884_13C834
-void DisplayForces(void) {
-	Unk8015FAD0 *entry;
-	s16 halfY;
-	s16 z;
-	s16 halfX;
-	s16 halfZ;
-	s16 y;
-	s16 x;
-	s32 i;
-
-	entry = D_8015FAD0;
-	if (D_80047710 == -0x63) {
-		i = 25;
-		if (i) {} /* Preserve the counter live range across the matrix packet. */
-		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-
-		for (; i--; ) {
-			if (entry->unk2C != 0) {
-				x = entry->unk0 >> 16;
-				y = entry->unk4 >> 16;
-				z = entry->unk8 >> 16;
-				halfX = entry->unk18;
-				halfZ = entry->unk1A;
-				halfY = entry->unk1C;
-				vertexCursor->v.ob[0] = x + halfX;
-				vertexCursor->v.ob[1] = y + halfY;
-				vertexCursor->v.ob[2] = z + halfZ;
-				vertexCursor->v.flag = 0;
-				vertexCursor->v.tc[0] = 0;
-				vertexCursor->v.tc[1] = 0;
-				vertexCursor->v.cn[0] = 0;
-				vertexCursor->v.cn[1] = 0;
-				vertexCursor->v.cn[2] = 0;
-				vertexCursor->v.cn[3] = 0xFF;
-				vertexCursor[1].v.ob[0] = x + halfX;
-				vertexCursor[1].v.ob[1] = y - halfY;
-				vertexCursor[1].v.ob[2] = z + halfZ;
-				vertexCursor[1].v.flag = 0;
-				vertexCursor[1].v.tc[0] = 0;
-				vertexCursor[1].v.tc[1] = 0;
-				vertexCursor[1].v.cn[0] = 0;
-				vertexCursor[1].v.cn[1] = 0;
-				vertexCursor[1].v.cn[2] = 0xFF;
-				vertexCursor[1].v.cn[3] = 0xFF;
-				vertexCursor[2].v.ob[0] = x + halfX;
-				vertexCursor[2].v.ob[1] = y + halfY;
-				vertexCursor[2].v.ob[2] = z - halfZ;
-				vertexCursor[2].v.flag = 0;
-				vertexCursor[2].v.tc[0] = 0;
-				vertexCursor[2].v.tc[1] = 0;
-				vertexCursor[2].v.cn[0] = 0;
-				vertexCursor[2].v.cn[1] = 0xFF;
-				vertexCursor[2].v.cn[2] = 0;
-				vertexCursor[2].v.cn[3] = 0xFF;
-				vertexCursor[3].v.ob[0] = x + halfX;
-				vertexCursor[3].v.ob[1] = y - halfY;
-				vertexCursor[3].v.ob[2] = z - halfZ;
-				vertexCursor[3].v.flag = 0;
-				vertexCursor[3].v.tc[0] = 0;
-				vertexCursor[3].v.tc[1] = 0;
-				vertexCursor[3].v.cn[0] = 0;
-				vertexCursor[3].v.cn[1] = 0xFF;
-				vertexCursor[3].v.cn[2] = 0xFF;
-				vertexCursor[3].v.cn[3] = 0xFF;
-				vertexCursor[4].v.ob[0] = x - halfX;
-				vertexCursor[4].v.ob[1] = y + halfY;
-				vertexCursor[4].v.ob[2] = z + halfZ;
-				vertexCursor[4].v.flag = 0;
-				vertexCursor[4].v.tc[0] = 0;
-				vertexCursor[4].v.tc[1] = 0;
-				vertexCursor[4].v.cn[0] = 0xFF;
-				vertexCursor[4].v.cn[1] = 0;
-				vertexCursor[4].v.cn[2] = 0;
-				vertexCursor[4].v.cn[3] = 0xFF;
-				vertexCursor[5].v.ob[0] = x - halfX;
-				vertexCursor[5].v.ob[1] = y - halfY;
-				vertexCursor[5].v.ob[2] = z + halfZ;
-				vertexCursor[5].v.flag = 0;
-				vertexCursor[5].v.tc[0] = 0;
-				vertexCursor[5].v.tc[1] = 0;
-				vertexCursor[5].v.cn[0] = 0xFF;
-				vertexCursor[5].v.cn[1] = 0;
-				vertexCursor[5].v.cn[2] = 0xFF;
-				vertexCursor[5].v.cn[3] = 0xFF;
-				vertexCursor[6].v.ob[0] = x - halfX;
-				vertexCursor[6].v.ob[1] = y + halfY;
-				vertexCursor[6].v.ob[2] = z - halfZ;
-				vertexCursor[6].v.flag = 0;
-				vertexCursor[6].v.tc[0] = 0;
-				vertexCursor[6].v.tc[1] = 0;
-				vertexCursor[6].v.cn[0] = 0xFF;
-				vertexCursor[6].v.cn[1] = 0xFF;
-				vertexCursor[6].v.cn[2] = 0;
-				vertexCursor[6].v.cn[3] = 0xFF;
-				vertexCursor[7].v.ob[0] = x - halfX;
-				vertexCursor[7].v.ob[1] = y - halfY;
-				vertexCursor[7].v.ob[2] = z - halfZ;
-				vertexCursor[7].v.flag = 0;
-				vertexCursor[7].v.tc[0] = 0;
-				vertexCursor[7].v.tc[1] = 0;
-				vertexCursor[7].v.cn[0] = 0xFF;
-				vertexCursor[7].v.cn[1] = 0xFF;
-				vertexCursor[7].v.cn[2] = 0xFF;
-				vertexCursor[7].v.cn[3] = 0xFF;
-
-				gSPVertex(D_8005BB30++, vertexCursor, 8, 0);
-				gSPLine3D(D_8005BB30++, 0, 1, 0);
-				gSPLine3D(D_8005BB30++, 1, 3, 0);
-				gSPLine3D(D_8005BB30++, 3, 2, 0);
-				gSPLine3D(D_8005BB30++, 2, 0, 0);
-				gSPLine3D(D_8005BB30++, 4, 5, 0);
-				gSPLine3D(D_8005BB30++, 5, 7, 0);
-				gSPLine3D(D_8005BB30++, 7, 6, 0);
-				gSPLine3D(D_8005BB30++, 6, 4, 0);
-				gSPLine3D(D_8005BB30++, 7, 3, 0);
-				gSPLine3D(D_8005BB30++, 6, 2, 0);
-				gSPLine3D(D_8005BB30++, 5, 1, 0);
-				gSPLine3D(D_8005BB30++, 4, 0, 0);
-
-				vertexCursor += 8;
-			}
-
-			entry++;
-		}
-	}
-}
+/* Never called: takes the place of a removed debug drawing function, keeping the code after it in
+ * place. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/1312D0_pad.s")
 
 s32 func_8012DDA8_13CD58(s16 arg0, s16 arg1, s16 arg2, s16 arg3, void *arg4, s32 arg5, s32 *arg6)
 {
@@ -3781,7 +3648,6 @@ void func_8012E258_13D208(void) {
 											side = 4;
 										}
 										if ((side > 0) && (entry->unk2C == 2)) {
-											
 											SetVehiclePositionY(vehicle, (f32)top);
 											vehicle->incrementY = 0.0f;
 											if (entry->unk20 != NULL) {

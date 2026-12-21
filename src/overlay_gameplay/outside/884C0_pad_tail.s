@@ -1,3 +1,2 @@
 glabel icachePad884C0Tail
-    nop
-    nop
+    .space 0x78

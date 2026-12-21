@@ -37,7 +37,6 @@ void func_800EC330_FB2E0(void);
 f32 func_800EA604_F95B4(s16 *arg0, Vec3f *arg1);
 void func_800EC0D0_FB080(s32 arg0);
 
-extern u8 D_5040770[];
 extern u8 D_50408F0[];
 extern Unk8009E8DC D_8013E5AC_14D55C[110];
 extern u8 D_8013E5B0_14D560[];

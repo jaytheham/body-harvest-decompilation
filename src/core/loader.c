@@ -117,12 +117,6 @@ s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	s32 var_s2;
 	s32 temp_v0;
 	OSIoMesg sp58;
-	/* The original TU saw no prototype for osRecvMesg, so the unsigned flag cast keeps
-	   its unsigned type through the call. include/2.0I/PR/os.h declares the
-	   flag `s32`, which coerces it to a signed node and merges it with the
-	   `case 1:` constant (move $a2,$s4 where the ROM materialises $a2 fresh).
-	   Retyping the shared header instead breaks doOutsideGameplayLoop. */
-	extern s32 osRecvMesg();
 
 	if (D_80068078 == 1U) {
 		return 0;
@@ -141,19 +135,7 @@ s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	if (arg3 / 2048 != 0) {
 		do {
 			osPiStartDma(&sp58, 0, 0, var_s2, var_s1, 0x800, arg0);
-			osRecvMesg(arg0, 0, (u32)OS_MESG_BLOCK);
-			temp_v0 = osPiGetStatus();
-			switch (temp_v0) {
-			case 2:
-				
-				break;
-			case 1:
-				
-				break;
-			case 4:
-				
-				break;
-			}
+			osRecvMesg((OSMesgQueue *)arg0, NULL, OS_MESG_BLOCK);
 			var_s2 += 0x800;
 			var_s1 += 0x800;
 		} while (var_s0--);
@@ -161,25 +143,9 @@ s32 ReadRomData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 	temp_v0 = arg3 - ((arg3 / 2048) << 0xB);
 	if (temp_v0 != 0) {
 		osPiStartDma(&sp58, 0, 0, var_s2, var_s1, temp_v0, arg0);
-		osRecvMesg(arg0, 0, (u32)OS_MESG_BLOCK);
-		temp_v0 = osPiGetStatus();
-		switch (temp_v0) {
-		case 2:
-			
-			break;
-		case 1:
-			
-			break;
-		case 4:
-			
-			break;
-		}
+		osRecvMesg((OSMesgQueue *)arg0, NULL, OS_MESG_BLOCK);
 	}
 	arg2 += arg3;
-	if (D_8006AA64 == 0xBABEFACE) {
-		
-	}
-	unpackedSize = arg3;
 	return arg2;
 }
 
@@ -242,13 +208,7 @@ s32 LoadMio0Block(s32 arg0, s32 arg1, s32 arg2) {
 	}
 	ReadMio0Header(arg1, header);
 	if (header[0] != MIO0_MAGIC) {
-		if (D_8006AA64 == 0xBABEFACE) {
-			
-		}
 		return 0;
-	}
-	if (D_8006AA64 == 0xBABEFACE) {
-		
 	}
 	var_a2 = header[1];
 	if (header[1] & 3) {
@@ -256,7 +216,6 @@ s32 LoadMio0Block(s32 arg0, s32 arg1, s32 arg2) {
 	}
 	func_800101F0_10DF0(arg2, arg1, var_a2);
 	func_8001A460_1B060(arg2, arg0);
-	unpackedSize = header[2];
 	return arg1 + var_a2;
 }
 
@@ -369,21 +328,11 @@ s32 destroyThreadIfMessageInQueue(void) {
 }
 
 void loadLevel(s32 arg0) {
-	s32 temp_a1;
-
-	
-	D_8006AA64 = 0xBABEFACE;
 	loadLevelData((u8)currentLevel);
-	D_8006AA64 = 0;
 	LoadOutsideGameplayOverlay();
 	loadLevelCode((u8)currentLevel);
 	func_80011D6C_1296C((u8)currentLevel);
 	func_800118F8_124F8();
-	
-	
-	
-	temp_a1 = _audio_bank_controlSegmentRomStart - _animation_dataSegmentRomStart;
-	
 	osSendMesg(&levelLoadDoneMesgQueue, 0, 0);
 	osSetThreadPri(0, 0);
 	for (;;);
@@ -398,117 +347,54 @@ void loadLevelData(u8 arg0)
 	s32 sp60;
 	u16 new_var;
 	Unk8031C88 sp48 = D_80031C88_32888;
-	char okMessage[] = "OK";
-	char errorMessage[] = "**** ERROR ****";
 	var_s0 = GetLevelDataRomAddress(arg0);
 	osWritebackDCacheAll();
-	
 	var_s0 = func_80010420_11020(&postData, var_s0);
-	
-	
 	var_s0 = func_80010420_11020(&texBlockMap, var_s0);
-	
-	
 	var_s0 = func_80010420_11020(&landscapeColours, var_s0);
-	
-	
 	var_s0 = func_80010420_11020(&landscapePalette, var_s0);
-	
 	osSetThreadPri(0, 4);
-	
 	var_s0 = func_80010420_11020(&treeStructs, var_s0);
-	
-	
 	var_s0 = func_80010420_11020(&trees, var_s0);
-	
 	osWritebackDCacheAll();
-	
 	var_s0 = func_800101F0_10DF0(&treeGfx, var_s0, 0x40);
-	
-	
 	var_s0 = func_800101F0_10DF0(&waterLevel, var_s0, 8);
 	waterLevel <<= 5;
-	
-	
 	var_s0 = func_800101F0_10DF0(&buildingTypes, var_s0, 0x400);
-	
-	
 	var_s0 = func_800101F0_10DF0(&buildingInstances, var_s0, 0x17E8);
-	
 	var_s0 += 4;
-	
 	var_s0 = func_800101F0_10DF0(&triggers, var_s0, 0xC00);
-	
-	
 	var_s0 = func_800101F0_10DF0(&nextTrigger, var_s0, 8);
-	
-	
 	var_s0 = func_800101F0_10DF0(&alienWaves, var_s0, 0xF00);
-	
-	
 	var_s0 = func_800101F0_10DF0(vehicleStartInfos, var_s0, 0x900);
-	
-	
 	var_s0 = func_800101F0_10DF0(&missions, var_s0, 0x800);
-	
-	if (((missions == 0xA8) || (missions == 0x90)) || (missions == 0xB0))
-	{
-		
-	}
-	else
-	{
-		
-	}
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	var_s0 = func_80010420_11020(&terrainTextures, var_s0);
-	
-	
 	var_s0 = func_80010420_11020(&terrainCMAP, var_s0);
-	
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	var_s0 = func_80010420_11020(&skyBackDrop, var_s0);
-	
-	
 	var_s0 = func_80010420_11020(&skyBackDropCMAP, var_s0);
-	
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	var_s0 = func_800101F0_10DF0(&alienTypes, var_s0, 0x1380);
-	
-	
 	var_s0 = func_800101F0_10DF0(&vehicleTypes, var_s0, 0x930);
-	
-	if (vehicleTypes[0].unk14 == 0x3039)
-	{
-		
-	}
-	else
-	{
-		
-	}
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	var_s0 = func_800101F0_10DF0(&signposts, var_s0, 0x60);
-	
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	switch (languageIndex)
 	{
 	default:
@@ -528,8 +414,6 @@ void loadLevelData(u8 arg0)
 		break;
 	}
 
-	
-	
 	switch (languageIndex)
 	{
 	default:
@@ -547,12 +431,10 @@ void loadLevelData(u8 arg0)
 		break;
 	}
 
-	
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	switch (languageIndex)
 	{
 	default:
@@ -572,8 +454,6 @@ void loadLevelData(u8 arg0)
 		break;
 	}
 
-	
-	
 	switch (languageIndex)
 	{
 	default:
@@ -591,24 +471,17 @@ void loadLevelData(u8 arg0)
 		break;
 	}
 
-	
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	var_s0 = func_800101F0_10DF0(commsSentenceInfo, var_s0, 0x40);
-	
 	if (var_s0 & 0xF)
 	{
 		var_s0 = (var_s0 - (var_s0 & 0xF)) + 0x10;
 	}
-	
 	var_s0 = func_800101F0_10DF0(&doors, var_s0, 0x280);
-	
-	
 	func_800101F0_10DF0(&bcPoints, var_s0, 0x528);
-	
 
 	for (row = 0; row != 0xFF; row++)
 	{
@@ -641,14 +514,11 @@ void LoadOutsideGameplayOverlay(void) {
 
 void loadLevelCode(u8 arg0)
 {
-	
 	func_800101F0_10DF0(
 		D_80031C40_32840[(s32)arg0 - 1],
 		D_80031C18_32818[(s32)arg0 - 1],
 		D_80031C2C_3282C[(s32)arg0 - 1] - D_80031C18_32818[(s32)arg0 - 1]);
-	
 	D_8006AA68 = &D_80031C40_32840[(s32)arg0 - 1][D_80031C50_32850[(s32)arg0] - D_80031C40_32840[(s32)arg0 - 1]];
-	
 	__printfunc = (void (*)(s32, s32))D_8006AA68;
 }
 
@@ -665,11 +535,7 @@ void func_80011858_12458(arg0, arg1)
 u8 arg0;
 s32 arg1;
 {
-	if ((u32)(LoadMio0Block(arg1, D_80031C04_32804[arg0 - 1], D_8006AA6C) - D_80031C04_32804[arg0 - 1]) >= 0x30D41U) {
-		
-		
-		
-	}
+	LoadMio0Block(arg1, D_80031C04_32804[arg0 - 1], D_8006AA6C);
 }
 
 void __osInitialize_emu(void) {
@@ -841,3 +707,7 @@ s32 func_80012000_12C00(s32 arg0) {
 		return func_80011F90_12B90((void *)arg0);
 	}
 }
+
+/* Takes the place of two unused debug strings, so the core data and BSS that follow keep their data
+ * cache placement. */
+const u32 rodataPadLoader[8] = { 1 };

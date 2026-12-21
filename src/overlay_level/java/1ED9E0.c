@@ -103,7 +103,6 @@ void RunJavaMissionFunction(s32 arg0, s32 arg1) {
 		IncrementObjective();
 		break;
 	default:
-		
 		break;
 	}
 }
@@ -177,13 +176,11 @@ void CreateBlackAdam(void) {
 		AddTrigger(&callback_struct);
 		return;
 	}
-	
 }
 
 // US func_802D507C_1EDD8C (src: GUESS, high)
 // EU func_802D50BC_1EE8EC
 void OnCableCarAlienDestroyed(s32 arg0) {
-	
 	func_800073B8_7FB8(0xBLL);
 }
 
@@ -208,7 +205,6 @@ void func_802D50B0_1EDDC0(void) {
 
 // US func_802D513C_1EDE4C (src: GUESS, high)
 void OnBatteryBlobDestroyed(s32 arg0) {
-	
 	func_800072CC_7ECC(0xC);
 }
 
@@ -377,7 +373,6 @@ int func_802D57F4_1EE504(void) {
 		buildingInstances[38].statusFlags |= 0x10000;
 		missionFrames = 0;
 		if (D_80157F8E == 1) {
-			
 			func_8011D438_12C3E8(0xC, 0);
 		}
 		if (D_80157F8E++ >= 0x15) {
@@ -389,7 +384,6 @@ int func_802D57F4_1EE504(void) {
 	case 1:
 		alienTypes[1].flags &= ~2;
 		if (D_80157F8E == 5) {
-			
 			buildingInstances[38].statusFlags |= 0x20;
 			buildingInstances[38].unkE = 0x50;
 		}
@@ -415,7 +409,6 @@ int func_802D57F4_1EE504(void) {
 
 	case 3:
 		alienTypes[1].flags |= 2;
-		
 		javaEvacuationTimer = 0;
 		EnqueueCallback(&func_802D5590_1EE2A0);
 		javaEvacuationTimer = -0x32;
@@ -667,7 +660,6 @@ AlienType D_802E0CE4_1F99F4 = {
 };
 
 void func_802D5A78_1EE788(void) {
-	
 	D_801591C4 = 0;
 	D_802E0FB2 = 0;
 	D_802E0FB4 = 0xA;
@@ -685,11 +677,9 @@ void UnloadJavaEvacuees(void) {
 	sp1E = vehicleInstances[80].positionX;
 	sp1C = vehicleInstances[80].positionZ;
 	javaEvacuationTimer += 1;
-	
 	if (javaEvacuationTimer == 3) {
 		javaEvacuationTimer = 0;
 		if (D_801591C4 != 0) {
-			
 			func_800AD554_BC504(sp1E + 0x64, sp1C + 0x64, 0x33);
 			D_801591C4 -= 1;
 			return;
@@ -701,9 +691,7 @@ void UnloadJavaEvacuees(void) {
 // US func_802D5BA0_1EE8B0 (src: GUESS, high)
 // EU func_802D5BE0_1EF410
 void EndJavaEvacuation(void) {
-	
 	javaEvacuationTimer = 0;
-	
 	DequeueCallback(&func_802D5590_1EE2A0);
 	EnqueueCallback(&UnloadJavaEvacuees);
 	SetObjective(9);
@@ -889,7 +877,6 @@ s32 func_802D6338_1EF048(void) {
 		break;
 	case 4:
 		/* Announce state progress; at frame 1 trigger building sequence; every 5 frames update offsets */
-		
 		if (javaBlackAdamId != 0xFF) {
 			func_80087AAC_96A5C(javaBlackAdamId);
 		}
@@ -909,7 +896,6 @@ s32 func_802D6338_1EF048(void) {
 		break;
 	case 5:
 		/* Announce; at frame 1 trigger display callbacks; at frame 0x1E trigger second callback */
-		
 		if (D_80157F8E == 1) {
 			DestroyBuilding(0x32);
 			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
@@ -1044,7 +1030,6 @@ void StartJavaStormCutscene(void) {
 void KillLavaPools(void) {
 	s16 i;
 
-	
 	for (i = 0; i < 0xE; i++) {
 		func_802D4E34_1EDB44(D_802E04F8_1F9208[i].unk0);
 		D_802E04F8_1F9208[i].unk0 = -3;
@@ -1162,7 +1147,6 @@ void UpdateJavaStorm(void) {
 			} else {
 				func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0xFA0), poolIndexOrPlayerZ, (f32) (volumeJitterDouble + 0.325));
 				if ((((u32) D_80052A8C % 100U) == 0) && ((func_800038E0_44E0() % 10) == 0)) {
-					
 					func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 				}
 			}

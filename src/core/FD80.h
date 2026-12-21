@@ -37,7 +37,6 @@ extern s32 terrainDistanceMultiplier;
 
 /* Hi-res mode (480x270) with an Expansion Pak (pause menu option). */
 extern s32 hiresEnabled;
-extern s32 gameplayResolutionActive;
 s32 IsHiresAvailable(void);
 s32 IsHiresSettingActive(void);
 s32 IsHiresFramebuffer(void *framebuffer);

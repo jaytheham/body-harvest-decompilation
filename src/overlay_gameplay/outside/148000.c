@@ -56,20 +56,6 @@ u8 D_80140D74_14FD24[][3] = {
 	{0x00, 0x00, 0x00},
 };
 
-void func_80139050_148000(void) {
-	s32 var_s0;
-	u8* var_s1;
-
-	for (var_s1 = weaponSlots, var_s0 = 0; var_s0 != 7; var_s0 += 1, var_s1 += 1){
-	
-		if (var_s0 == inventorySelect) {
-			
-		}
-		
-	}
-	
-}
-
 void func_801390F4_1480A4(s16 arg0) {
 	if (arg0 == MOD_FLAMETHROWER_ITEM) { // Mod: not in the item -> weapon tables, which end before it
 		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
@@ -123,7 +109,6 @@ s32 AddInventoryItem(s32 arg0, s16 arg1)
 	{
 		if (weaponSlots[0] != 1)
 		{
-			
 			return 0;
 		}
 		for (i = 1; i < 7; i++)
@@ -148,7 +133,6 @@ s32 AddInventoryItem(s32 arg0, s16 arg1)
 	weaponSlots[i] = arg0;
 
 	result = func_80139150_148100(arg0, arg1);
-	func_80139050_148000();
 	return result;
 }
 
@@ -170,7 +154,6 @@ void func_801392FC_1482AC(s32 arg0)
 	weaponSlots[6] = 0;
 	EnsureSelectedWeaponValid(0);
 	func_8013B004_149FB4();
-	func_80139050_148000();
 }
 
 s32 func_801393A0_148350(s32 arg0) {
@@ -291,7 +274,6 @@ void GiveVehicleWeapon(void) {
 	} else {
 		temp_v0 = &vehicleTypes[temp_v1];
 		if (!(temp_v0->typeFlags & 0x04000000)) {
-			
 			func_80139460_148410();
 			if (D_80031424[11]) {
 				AddInventoryItem(0xB, -0x8000);
@@ -400,7 +382,6 @@ void InitAmmunition(void) {
 		D_80031424[6] = 0x29;
 		D_80031424[9] = 0x14;
 	}
-	
 }
 
 void func_80139B34_148AE4(void) {
@@ -842,7 +823,6 @@ s32 IsSelectedWeaponValid(void) {
 			return 1;
 		}
 	}
-	
 	return 0;
 }
 
@@ -858,7 +838,6 @@ s32 EnsureSelectedWeaponValid(s32 arg0) {
 		return 1;
 	}
 
-	
 	if (arg0 == 0) {
 		SelectPreviousWeapon();
 	} else {
@@ -905,7 +884,6 @@ void UpdateWeaponSelection(void) {
 
 		if (isButtonNewlyPressed(0, 0x400) != 0) {
 			if (D_801601DC == 3) {
-				
 				SelectNextWeapon();
 				EnsureSelectedWeaponValid(1);
 				D_801601E0 = 0x23;

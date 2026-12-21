@@ -72,7 +72,6 @@ u8 FindParentHarvester(void) {
 		if (alien->typeIndex == ALIEN_TYPE_HARVESTER) {
 			if (alien->unk3C != 0) {
 				alien->unk3C = (s8) (alien->unk3C - 1);
-				
 				return temp_a2;
 			}
 		}
@@ -93,9 +92,7 @@ s32 SpawnChildAlien(u8 parentIndex)
 
 	parent = &alienInstances[parentIndex];
 	childType = parent->unk3C;
-	
 	childIndex = func_8007956C_8851C((u8)parent->unk3C);
-	
 	if (childIndex == 0xFF)
 	{
 		return 0;

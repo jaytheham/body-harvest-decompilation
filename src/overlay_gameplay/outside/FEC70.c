@@ -129,29 +129,7 @@ void func_800EFEB4_FEE64(void *arg0, s16 arg1, s32 arg2)
 }
 
 void func_800EFFB4_FEF64(void) {
-	s16 temp;
-
-	switch (currentLevel) {
-		case LEVEL_GREECE:
-			if (FindActiveBuildingAtTile(0x46, -0x25) == -1) {
-				
-			}
-
-			if (FindActiveBuildingAtTile(0x4A, -7) == -1) {
-				
-			}
-
-			if (FindActiveBuildingAtTile(-0x13, -0x1F) == -1) {
-				
-			}
-			/* fallthrough */
-		case LEVEL_JAVA:
-		default:
-			temp = -1;
-			break;
-	}
-
-	D_80157F68 = temp;
+	D_80157F68 = -1;
 	D_80157F70 = 0;
 	D_80157F8C = 0;
 	D_80157F8E = 0;

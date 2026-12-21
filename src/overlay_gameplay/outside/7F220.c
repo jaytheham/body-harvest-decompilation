@@ -119,7 +119,6 @@ void func_80070440_7F3F0(void)
 	func_8001599C_1659C();
 	ResetFlamethrower();
 	new_var = D_8003E000_3EC00;
-	
 	if (beaconsDeployed == 0 || currentLevel == LEVEL_COMET)
 	{
 		currentShieldWallIndex = 0;
@@ -169,12 +168,10 @@ void func_80070440_7F3F0(void)
 	}
 	if (gameInfoFlags & 0x80)
 	{
-		
 		gameInfoFlags |= D_80052ACD_FLAG_EASY_MODE;
 	}
 	else
 	{
-		
 		gameInfoFlags &= ~D_80052ACD_FLAG_EASY_MODE;
 	}
 	if (gameInfoFlags & D_80052ACD_FLAG_EASY_MODE)
@@ -449,57 +446,21 @@ void DrawScene(void)
 #ifdef SC64_TRACE_CPU_SPLIT
 	sc64TerrainCpuTicks = osGetCount() - terrainStart;
 #endif
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 	ClearDynamicLightBuffer();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 0)
 	{
 		SetupForShadows();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 
 		DrawComplexObjectShadows();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 
 		DisplayVehicleShadows();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 
 		DrawLegsShadows();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 
 		DrawNonZBufferedEffects();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 
 		StopDrawingShadows();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
-	}
-	else
-	{
-		
 	}
 
 	if (D_80052ACB == 2)
@@ -513,21 +474,12 @@ void DrawScene(void)
 		return;
 	}
 
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
-
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 	gSPDisplayList(displayListCursor++, D_800311D0);
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_INTER2);
 	gDPPipeSync(displayListCursor++);
 
 	func_80124D60_133D10();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -537,10 +489,6 @@ void DrawScene(void)
 	if (D_80052ACA != GAME_PHASE_BOSS)
 	{
 		DisplayTrees();
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 	}
 
 	if (D_80052ACB == 2)
@@ -549,10 +497,6 @@ void DrawScene(void)
 	}
 
 	DisplayVehicles(0);
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -565,19 +509,9 @@ void DrawScene(void)
 		return;
 	}
 
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
-
 	if (cullDisabled != 0)
 	{
 		DisplayVehicles(1);
-	}
-
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
 	}
 
 	if (D_80052ACB == 2)
@@ -608,11 +542,6 @@ void DrawScene(void)
 			D_800311A0.unk2 = saved[1];
 			D_800311A0.unk4 = saved[2];
 		}
-
-		if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-		{
-			
-		}
 	}
 
 	if (D_80052ACB == 2)
@@ -621,21 +550,6 @@ void DrawScene(void)
 	}
 
 	DrawComplexObjects();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
-
-	if (D_80052ACB == 2)
-	{
-		return;
-	}
-
-	DisplayForces();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -657,10 +571,6 @@ void DrawScene(void)
 	}
 
 	DisplayBeacons();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -668,14 +578,6 @@ void DrawScene(void)
 	}
 
 	DisplaySignposts();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -708,10 +610,6 @@ void DrawScene(void)
 		gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
 	}
 
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	gDPPipeSync(displayListCursor++);
@@ -723,10 +621,6 @@ void DrawScene(void)
 	}
 
 	DisplayFXUnderWater();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -738,10 +632,6 @@ void DrawScene(void)
 	{
 		DrawVtxBufferWater(0, 1);
 	}
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -749,10 +639,6 @@ void DrawScene(void)
 	}
 
 	DisplayGates();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -764,11 +650,6 @@ void DrawScene(void)
 		DrawShieldWalls();
 	}
 
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
-
 	if (D_80052ACB == 2)
 	{
 		return;
@@ -777,15 +658,6 @@ void DrawScene(void)
 	if (D_80052ACB != 2)
 	{
 		DisplayFXOnWater();
-	}
-	else
-	{
-		
-	}
-
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
 	}
 
 	if (D_80052ACB == 2)
@@ -796,10 +668,6 @@ void DrawScene(void)
 	gSPDisplayList(displayListCursor++, D_80031230);
 
 	DisplayLasers();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -807,10 +675,6 @@ void DrawScene(void)
 	}
 
 	DrawGhostTarget();
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 
 	if (D_80052ACB == 2)
 	{
@@ -825,11 +689,6 @@ void DrawScene(void)
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(*(&D_8005BB20) + 0x200), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
 
 	DisplayScanner();
-
-	if (currentControllerStates[0].button == (BUTTON_L | BUTTON_R))
-	{
-		
-	}
 }
 
 void func_80071E88_80E38(Unk80052B2C* arg0) {
@@ -973,7 +832,6 @@ void doOutsideGameplayLoop(void)
 	func_80070440_7F3F0();
 	ClearTextBuffer();
 	D_80052AD4 = 60;
-	D_8014ECF0 = 8;
 	func_800E8190_F7140();
 	func_800E7B20_F6AD0(D_80052B34, D_801493D8);
 	D_801493E0 = 1;
@@ -1006,10 +864,6 @@ void doOutsideGameplayLoop(void)
 		}
 		func_80070BFC_7FBAC();
 		func_800BC2F8_CB2A8(D_80052B34->positionX, D_80052B34->positionZ);
-		if (currentControllerStates[0].button & BUTTON_D_LEFT)
-		{
-			
-		}
 		if (D_801493E6 != 0)
 		{
 			if (beaconsDeployed == 0)
@@ -1248,12 +1102,10 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)displayListCursor) - ((u32)D_8005BB20)) - 0x280)) >> 3;
 		if (gfxUsed >= 0x1C21)
 		{
-			
 			D_80052ACB = 2;
 		}
 		else if (gfxUsed >= 0x1AB9)
 		{
-			
 			D_80052ACB = 1;
 		}
 		if (D_80149380 != 0)
@@ -1265,10 +1117,6 @@ void doOutsideGameplayLoop(void)
 			maxGfxDl[3] = gfxUsed;
 		}
 		gfxUsed = ((s32)((((u32)D_8005BB30) - ((u32)D_8005BB20)) + ((s32)0xFFFF1C80))) >> 3;
-		if (gfxUsed >= 0x231)
-		{
-			
-		}
 		if (D_80149380 != 0)
 		{
 			D_80149388 += gfxUsed;
@@ -1280,12 +1128,10 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)vertexCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFF0B00))) >> 4;
 		if (gfxUsed >= 0xED9)
 		{
-			
 			D_80052ACB = 2;
 		}
 		else if (gfxUsed >= 0xE1B)
 		{
-			
 			D_80052ACB = 1;
 		}
 		if (D_80149380 != 0)
@@ -1299,12 +1145,10 @@ void doOutsideGameplayLoop(void)
 		gfxUsed = ((s32)((((u32)matrixCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFE1D80))) >> 6;
 		if (gfxUsed >= 0x123)
 		{
-			
 			D_80052ACB = 2;
 		}
 		else if (gfxUsed >= 0x115)
 		{
-			
 			D_80052ACB = 1;
 		}
 		if (D_80149380 != 0)
@@ -1370,3 +1214,7 @@ void doOutsideGameplayLoop(void)
 	func_800EA5B8_F9568();
 	func_8001599C_1659C();
 }
+
+/* Never called: makes up for the debug checks removed from DrawScene and missions.c, keeping the
+ * code after them in place. Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/7F220_pad.s")

@@ -548,7 +548,6 @@ s32 ClipLineToShieldWalls(s16 arg0, s16 arg1, s16 arg2, s32 *arg3, s32 *arg4, s3
 		}
 		return var_t3;
 	} while (0);
-	
 	*arg3 = arg0;
 	*arg4 = arg1;
 	*arg5 = arg2;
@@ -2230,9 +2229,7 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 			if ((tile & 0x8000) && queue->roadCount < queue->roadLimit) {
 				tilePalette = (tile >> 10) & 1;
 				flags |= TERRAIN_TILE_TOP_LEFT_FIRST;
-				if (++queue->roadCount == queue->roadLimit) {
-					
-				}
+				queue->roadCount++;
 			}
 			bucket = (tile >> 7) & 7;
 			batch = &queue->batches[tilePalette][bucket];
@@ -2606,7 +2603,6 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 	}
 
 	mode = craterType;
-	
 
 	switch (mode) {
 	case 0:
@@ -2725,8 +2721,6 @@ s32 IsPointInsideCameraCone(s16 x, s16 z, s16 eyeX, s16 eyeZ, s16 yaw) {
 }
 
 static s32 IsInCameraConeWithin(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5, s32 maxDistance) {
-	s32 pad0;
-	s32 pad1;
 	s32 dist;
 	s32 angle;
 	s32 diffX;
@@ -2961,7 +2955,6 @@ void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4,
 	u8 i;
 
 	if (D_8013DAE0_14CA90 == 0xF) {
-		
 		return;
 	}
 	D_80152B80[D_8013DAE4_14CA94].unk0 = arg0->x;
@@ -3347,7 +3340,6 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	Unk80052B2C *alphaEye;
 	s16 wave[3][3];
 	s32 xPhase, zPhase, alpha, playerNearSurface;
-	s16 batch;
 	s16 row;
 	union {
 		s32 column;
@@ -4428,12 +4420,10 @@ void openCurrentStageGate(void) {
 	s16 y;
 
 	for (stage = 0; stage < 0x10; stage++) {
-		
 		if (!(D_80147F00_156EB0[currentLevel][currentShieldWallIndex - 6] & (1 << stage))) {
 			continue;
 		}
 
-		
 		gate = &D_8003E0FC_3ECFC[currentLevel][stage];
 		gateState = gate[-8].openness;
 		if (gateState == 0x50) {

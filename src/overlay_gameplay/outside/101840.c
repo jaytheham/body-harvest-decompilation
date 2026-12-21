@@ -294,14 +294,6 @@ void GetWalkerInfo(u8 arg0, s32 *arg1, s32 *arg2, u8 *arg3) {
 	s32 sp1C;
 	UnkF9230ShadowWalker *walker;
 
-	if (arg0 >= 9) {
-		
-	}
-
-	if (D_80157FF0[arg0] != -1) {
-		
-	}
-
 	if (arg0 < 8 && D_80157FF0[arg0] == -1) {
 		walker = &D_80158000[arg0];
 		*arg1 = *(s32*)&walker->limbs[0].unk10;
@@ -377,14 +369,6 @@ void ForceWalker(u8 arg0, s16 arg1, s16 arg2) {
 	s16 i;
 	s16 temp;
 
-	if ((s32)arg0 >= 9) {
-		
-	}
-
-	if (D_80157FF0[arg0] != -1) {
-		
-	}
-
 	walker = &D_80158000[arg0];
 	if (walker->limbs[0].unk22 == 2) {
 		return;
@@ -433,15 +417,7 @@ void ForceWalker(u8 arg0, s16 arg1, s16 arg2) {
 void MoveWalker(u8 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4)
 {
 	UnkF9230ShadowWalker *new_var;
-	if (((s32)arg0) >= 9)
-	{
-		
-	}
 	new_var = &D_80158000[arg0];
-	if (D_80157FF0[arg0] != (-1))
-	{
-		
-	}
 	{
 		s32 negArg1;
 		u8 state;
@@ -479,14 +455,6 @@ void func_800F3038_101FE8(u8 arg0)
 	UnkF9230ShadowWalker *walker;
 	u8 count;
 	u8 i;
-	if (arg0 >= 9)
-	{
-		
-	}
-	if (D_80157FF0[arg0] != (-1))
-	{
-		
-	}
 	walker = &D_80158000[arg0];
 	count = D_801601F0[walker->limbs[0].unk23].unkC;
 	walker->limbs[0].unk22 = 2;
@@ -525,14 +493,6 @@ void func_800F3190_102140(u8 arg0)
 	UnkF9230ShadowWalker *walker;
 	u8 count;
 	u8 i;
-	if (arg0 >= 9)
-	{
-		
-	}
-	if (D_80157FF0[arg0] != (-1))
-	{
-		
-	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 8;
 	count = D_801601F0[walker->limbs[0].unk23].unkC;
@@ -568,14 +528,6 @@ void func_800F32EC_10229C(u8 arg0, u8 arg1)
 	u8 i;
 	u8 count;
 
-	if (arg0 >= 9)
-	{
-		
-	}
-	if (D_80157FF0[arg0] != -1)
-	{
-		
-	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 4;
 	count = D_801601F0[walker->limbs[0].unk23].unkC;
@@ -610,12 +562,6 @@ void func_800F32EC_10229C(u8 arg0, u8 arg1)
 void func_800F34AC_10245C(u8 arg0) {
 	UnkF9230ShadowWalker *walker;
 	
-	if (arg0 >= 9) {
-		
-	}
-	if (D_80157FF0[arg0] != -1) {
-		
-	}
 	walker = &D_80158000[arg0];
 	walker->limbs[0].unk22 = 0x10;
 	walker->limbs[0].words[0] = walker->limbs[0].words[4];
@@ -639,13 +585,10 @@ void func_800F3670_102620(void) {
 // Free walker
 // US func_800F375C_10270C (src: GUESS, high)
 void FreeWalker(s8 arg0) {
-	
 	if (arg0 >= 8 || arg0 < -1) {
-		
 		return;
 	}
 	if (D_80157FF0[arg0] != -1 && arg0 != -1) {
-		
 		return;
 	}
 	if (arg0 == -1) {
@@ -704,7 +647,6 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 	s16 outerRadius;
 	s32 i;
 	s32 index;
-	s32 activeCount;
 	s16 baseAngle;
 	s16 alienX;
 	s32 halfCount;
@@ -719,7 +661,6 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 	alienZ = inst->positionZ;
 	alienY = inst->direction;
 	if (D_80157FF8 >= 8) {
-		
 		return -1;
 	}
 
@@ -745,7 +686,6 @@ s16 AllocateWalker(u8 arg0, u8 arg1) {
 	}
 	if (alienY) {}
 	if (inst) {}
-	activeCount = D_80157FF8; 
 
 	walker = &D_80158000[slot];
 
@@ -1006,7 +946,7 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 }
 
 /* Never called: nops that keep the code linked after this point at the addresses the
- * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * instruction cache layout was tuned for (see tools/icache-layout/README.md).
  * Resize it when the code above changes size. */
 #pragma GLOBAL_ASM("src/overlay_gameplay/outside/101840_pad.s")
 
@@ -1036,7 +976,6 @@ void func_800F4DB0_103D60(void) {
 								FreeWalker(i);
 							}
 						}
-						
 						continue;
 					}
 				}
@@ -2414,7 +2353,6 @@ void func_800F9118_1080C8(s32 arg0) {
 								centerX = GetTerrainHeightFixed(oldX, oldZ) >> 8;
 								terrain.value = 3;
 								
-
 								vertexCursor->v.ob[0] = oldX + (cosOffset / terrain.value);
 								vertexCursor->v.ob[1] = centerX;
 								vertexCursor->v.ob[2] = oldZ + (sinOffset / terrain.value);
@@ -2564,7 +2502,7 @@ const ShadowGeometryConstant D_801449F0_1539A0 = {180};
 const ShadowGeometryConstant D_801449F8_1539A8 = {180};
 
 /* Never called: nops that keep the code linked after this point at the addresses the
- * instruction cache layout was tuned for (docs/performance/icache-function-layout.md).
+ * instruction cache layout was tuned for (see tools/icache-layout/README.md).
  * Resize it when the code above changes size. */
 #pragma GLOBAL_ASM("src/overlay_gameplay/outside/101840_pad_tail.s")
 /* Takes the place of the double-precision constants the knee placement no longer uses, so the

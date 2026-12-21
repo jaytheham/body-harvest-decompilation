@@ -57,7 +57,6 @@ void ActivateBeacon(s32 arg0, s32 arg1) {
 	s32 sp1C;
 
 	D_8014F800 = 1;
-	
 	if (D_80151DD0 == 0) { // beacons disabled starting when human meter is 2 away from game over - set by func_800BDDCC
 		warpPointNumber = arg0 + 1;
 		sp1C = func_80009F18_AB18(arg1);
@@ -115,7 +114,6 @@ void func_800A5D3C_B4CEC(void)
 
 	D_8014F7F0 = 0;
 	D_8014F7F4 = 0;
-	
 	for (i = 0; i < 6; i++)
 	{
 		// America's doomsday stage counts as deployed for its gate, but has no beacon to spawn
@@ -124,13 +122,11 @@ void func_800A5D3C_B4CEC(void)
 			beaconTable[currentLevel - 1][i].timer = 0;
 			beaconTable[currentLevel - 1][i].state = 8;
 			func_800A5BD0_B4B80(i);
-			
 		}
 		else
 		{
 			beaconTable[currentLevel - 1][i].timer = 0;
 			beaconTable[currentLevel - 1][i].state = 0;
-			
 		}
 	}
 	D_8014F804 = -1;
@@ -139,7 +135,6 @@ void func_800A5D3C_B4CEC(void)
 // warpToSaveBeacon
 // US func_800A5EA8_B4E58 (src: GUESS, medium)
 void RequestTeleport(u8 arg0) {
-	
 	D_8013D890_14C840 = 1;
 	D_8013D894_14C844 = arg0;
 }
@@ -157,9 +152,6 @@ void func_800A5F24_B4ED4(s32 arg0)
 {
 	if (D_8013D890_14C840 == 0)
 	{
-		
-		
-		
 
 		arg0 = (beaconTable[currentLevel - 1][arg0 + 1].state >= 4) ? arg0 + 1 : -1;
 
@@ -483,7 +475,6 @@ void LaunchNextBeacon(void)
 {
 	u8 sp1F;
 	sp1F = beaconsDeployed;
-	
 	if (currentLevel != LEVEL_SIBERIA || sp1F != 3)
 	{
 		func_80013314_13F14();
@@ -1220,7 +1211,6 @@ void GiveDelayedPowerUps() {
 	while (powerupTypePtr--, i--) {
 		powerupType = *powerupTypePtr;
 		if (negOne != powerupType) {
-			
 			func_800A8E18_B7DC8(*powerupTypePtr);
 		}
 	}

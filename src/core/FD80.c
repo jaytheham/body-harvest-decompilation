@@ -72,8 +72,7 @@ static LegacyLineFrame legacyLineFrames[2];
 
 /* Completion messages for the first task of a split frame. The scheduler sends them with a
  * blocking send, so they go to their own queue, which the scheduler client drains every loop
- * (at most two graphics tasks are pending, so it never fills). This works with the unmodified
- * libultra scheduler, which the EU build still links from assembly. */
+ * (at most two graphics tasks are pending, so it never fills). */
 static OSMesgQueue partialFrameDoneQueue;
 static OSMesg partialFrameDoneBuffer[4];
 static Gfx *linePassStart;
@@ -562,31 +561,6 @@ void func_8000F6B0_102B0(void *arg0) {
 	D_80068080 = 4;
 
 	for (;;) {
-		if (D_80068328 != 0xCEC) {
-			
-		}
-		if (D_8005BB50 != 0xCEC) {
-			
-		}
-		if (D_8005BF58 != 0xCEC) {
-			
-		}
-		if (D_8005C760 != 0xCEC) {
-			
-		}
-		if (D_8005CF68 != 0xCEC) {
-			
-		}
-		if (D_80064F70 != 0xCEC) {
-			
-		}
-		if (D_80065F78 != 0xCEC) {
-			
-		}
-		if (D_80066780 != 0xCEC) {
-			
-		}
-
 		while (osRecvMesg(&partialFrameDoneQueue, NULL, OS_MESG_NOBLOCK) == 0) {
 		}
 		osRecvMesg(&gfxSchedulerMesgQueue, (OSMesg *)&message, OS_MESG_BLOCK);
@@ -604,7 +578,6 @@ void func_8000F6B0_102B0(void *arg0) {
 				hangCount++;
 			}
 			if (hangCount >= 0xB) {
-				
 				hangCount = 0;
 			}
 			func_80013818_14418();
@@ -645,13 +618,11 @@ void func_8000F6B0_102B0(void *arg0) {
 				}
 				if (D_8006807C != 0) {
 					if (D_80068080 == 0) {
-						
 						osViBlack(0);
 						osViModeTable[16].fldRegs[0].yScale = 0x36D;
 						osViSetYScale(videoInterfaceYScale);
 						D_8006807C = 0;
 					} else {
-						
 						osViModeTable[16].fldRegs[0].yScale = 0x400;
 						osViSetYScale(1.0f);
 						osViBlack(1);
@@ -721,7 +692,6 @@ void GameThreadMain(void *arg0) {
 	osRecvMesg(&controllerInitDoneMesgQueue, &D_80068038, OS_MESG_BLOCK);
 	func_80001984_2584();
 	LoadDisplaySettings();
-	
 	loadFrontendData();
 	func_80070270(1);
 }
@@ -762,8 +732,6 @@ s32 terrainDistanceMultiplier = 1;
 #define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
 #endif
 
-static void ApplyHiresSetting(void);
-
 // Apply displaySettings (1050.c). The VI change takes effect on the next VI
 // context swap, like osViSetSpecialFeatures; mode 0 AA + dither filter on is the game's default.
 void ApplyDisplaySettings(void) {
@@ -779,13 +747,13 @@ void ApplyDisplaySettings(void) {
 	__osViNext->state |= VI_STATE_CTRL_UPDATED;
 	__osRestoreInt(saveMask);
 	// Hi-res mode (480x270) is always 16:9, so it forces widescreen on; the saved widescreen choice applies again
-	// when hi-res is off. Set before ApplyHiresSetting, which can rebuild the gameplay resolution.
+	// when hi-res is off.
 	widescreenEnabled = ((displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0) || IsHiresSettingActive();
 	terrainDistanceMultiplier = 1;
 	if ((displaySettings & DISPLAY_SETTING_TERRAIN_2X) && IsHiresAvailable()) {
 		terrainDistanceMultiplier = (displaySettings & DISPLAY_SETTING_TERRAIN_3X) ? 3 : 2;
 	}
-	ApplyHiresSetting();
+	hiresEnabled = IsHiresSettingActive();
 }
 
 /*
@@ -801,9 +769,9 @@ void ApplyDisplaySettings(void) {
  * keeps its shape and is not interlaced. The VI switches mode when a buffer rendered in the other mode is swapped
  * in, so the toggle takes effect on the next frame.
  *
- * The stock libultra scheduler swaps to each frame's task->framebuffer, so a hi-res frame's task names its large
- * image (HiresDisplayImage), and the scheduler client switches the VI mode when the frame's done message arrives
- * (SyncViToDisplayedImage). No libultra change is needed, so US (C scheduler) and EU (assembly) work the same.
+ * The scheduler swaps to each frame's task->framebuffer, so a hi-res frame's task names its large image
+ * (HiresDisplayImage), and the scheduler client switches the VI mode when the frame's done message arrives
+ * (SyncViToDisplayedImage).
  */
 #define HIRES_WIDTH 480
 #define HIRES_HEIGHT 270
@@ -818,8 +786,7 @@ typedef char HiresBankFits[(0x80400000 + 3 * sizeof(HiresScreen) <= EXPANSION_FR
 #define HIRES_DEPTH_PHYSICAL (0x00400000 + 2 * sizeof(HiresScreen))
 #define HIRES_UNCACHED(screen) ((HiresScreen *)OS_PHYSICAL_TO_K1(OS_K0_TO_PHYSICAL(screen)))
 
-s32 hiresEnabled = 0; // Read when each frame is submitted.
-s32 gameplayResolutionActive = 0; // setGameplayResolution (53F0.c) is in effect, rather than setFullResolution.
+s32 hiresEnabled = 0; // Set by ApplyDisplaySettings (game thread), read when each frame is submitted.
 static u8 framebufferHires[2]; // Mode each retail framebuffer's last submitted frame was rendered in.
 static s32 viHires = 0; // Mode the VI is set to.
 static OSViMode hiresViMode; // The VI mode for hi-res images, built from the retail one (SetViHires).
@@ -860,19 +827,6 @@ s32 IsHiresFramebuffer(void *framebuffer) {
 		return 0;
 	}
 	return framebufferHires[FramebufferIndex(framebuffer)];
-}
-
-// Called from ApplyDisplaySettings (game thread).
-static void ApplyHiresSetting(void) {
-	s32 hires = IsHiresSettingActive();
-
-	if (hires != hiresEnabled) {
-		hiresEnabled = hires;
-		// Outdoor gameplay renders 304x230 and scales it up in the VI; hi-res mode uses the whole screen.
-		if (gameplayResolutionActive) {
-			setGameplayResolution();
-		}
-	}
 }
 
 // Graphics thread (SyncViToDisplayedImage). Switch the VI between the retail and hi-res modes, keeping the game's
@@ -1107,3 +1061,7 @@ void ClearHiresFramebuffers(void) {
 		bzero((void *)OS_PHYSICAL_TO_K1(K0_TO_PHYS(EXPANSION_FRAMEBUFFER_C)), 320 * 240 * sizeof(s16));
 	}
 }
+
+/* Never called: makes up for the debug checks removed from the loader and from this file, keeping
+ * the audio library linked after it in place. Resize it when the code above changes size. */
+#pragma GLOBAL_ASM("src/core/FD80_pad.s")

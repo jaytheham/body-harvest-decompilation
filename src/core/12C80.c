@@ -1104,7 +1104,6 @@ void PlayHouseMusic(void)
 	{
 		index = D_80033C88_34888 % 4;
 		D_80033C88_34888++;
-		
 		index = D_80033C84_34884[index] + SEQ_HOUSE_01;
 		RequestMusic(index, MUSIC_CAT_HOUSE);
 	}
@@ -2295,11 +2294,6 @@ s8 GetFreeSeqPlayer(void)
 			StopSeqPlayer(selectedSlot);
 			return selectedSlot;
 		}
-		
-	}
-	else
-	{
-		
 	}
 }
 

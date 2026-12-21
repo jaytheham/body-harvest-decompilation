@@ -533,7 +533,6 @@ s32 func_800AC2FC_BB2AC(u8 arg0)
 		}
 		else
 		{
-			
 			alienInstances[(s32)arg0].flags &= ~(ALIEN_FLAG_UNKD | ALIEN_FLAG_TARGET_PT);
 			alienInstances[(s32)arg0].unk48 = 0x40;
 			func_800ABE7C_BAE2C(arg0);

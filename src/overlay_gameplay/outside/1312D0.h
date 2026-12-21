@@ -9,7 +9,6 @@ s32 GetSquaredDistanceToLine(s64, s64, s64, s64, s64, s64);
 void func_80126B80_135B30(void *, s32, s32, s32, s32 *, s32 *, s32 *);
 s32 func_80127C08_136BB8(void *, s16, s16, s16, s16, s16, s16, s32 *);
 void func_80124D60_133D10(void);
-void DisplayForces(void);
 void func_801238DC_13288C(s16);
 void func_80124170_133120(s16, s16, s16, s32, s32, void *);
 void func_80124C40_133BF0(EntityInstance *, s32, s16, s16);

@@ -129,10 +129,6 @@ void func_800E7C28_F6BD8(void)
 			D_80157588 = D_80157582 - ((((f32) sins(D_8015758C)) * (1.0 / 32768.0)) * 10000.0);
 			sp32 = coss(D_8015758C);
 			D_8015758A = D_80157584 - ((((f32) sins(D_8015758E)) * (1.0 / 32768.0)) * ((((f32) sp32) * (1.0 / 32768.0)) * 10000.0));
-			if (currentControllerStates[1].button & BUTTON_C_RIGHT)
-			{
-				
-			}
 		}
 	}
 }
@@ -207,7 +203,6 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 		break;
 
 	default:
-		
 		break;
 	}
 
