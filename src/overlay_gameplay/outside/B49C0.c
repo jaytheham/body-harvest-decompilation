@@ -1156,6 +1156,7 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 
 	case 19:
 		D_8004DC5C++;		 // give 1 Weapon Crystal
+		ModWeaponCrystalCollected(); // Mod (Superhero)
 		if (D_8004DC5C == 3) // if now have 3 Weapon Crystals...
 		{
 			result = AddInventoryItem(0xA, 0x32); // ...give 50 Special Weapon ammo and gun

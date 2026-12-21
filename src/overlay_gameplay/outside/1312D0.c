@@ -36,6 +36,7 @@
 
 static void FireFlamethrower(s32 x, s32 y, s32 z, s32 dx, s32 dy, s32 dz, s32 range);
 static u8 flameAmmoFrames; // Mod: flamethrower shots since it last used ammo
+static u8 plasmaPellet; // Mod: which pellet of the plasma shotgun's shot is being fired
 
 /* ====================== .bss ====================== */
 
@@ -2129,7 +2130,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	}
 
 	data.weapon = &weaponTable[weaponType];
-	if (((weaponType == 2) || (weaponType == 0x6A)) && (D_801591A8 == 0)) {
+	if (((weaponType == 2) || (weaponType == 0x6A) || (weaponType == MOD_PLASMA_SHOTGUN_WEAPON)) && (D_801591A8 == 0)) {
 		power = data.weapon->unk2 * 4;
 
 		func_80128504_1374B4((AlienInstance *)arg0, arg1, &x, &y, &z);
@@ -2145,6 +2146,9 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		if (data.weapon == &D_80145C10_154BC0) {
 			i = 5;
+		} else if (weaponType == MOD_PLASMA_SHOTGUN_WEAPON) {
+			i = MOD_PLASMA_SHOTGUN_PELLETS - 1; // and the one straight ahead below
+			plasmaPellet = 0;
 		} else {
 			i = 9;
 		}
@@ -2286,7 +2290,8 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if (func_800703B0_7F360((s16)x, (s16)z) != 0) {
-			if ((entry->unkC != 0) && (entry->unkC < 0x7E)) {
+			// Mod: one firing sound for all of the plasma shotgun's pellets
+			if ((entry->unkC != 0) && (entry->unkC < 0x7E) && ((spE6 != MOD_PLASMA_SHOTGUN_WEAPON) || (plasmaPellet == 0))) {
 				func_80137130_1460E0(0, entry->unkC, (s16)x, (s16)y, (s16)z);
 			}
 		}
@@ -2402,7 +2407,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		if ((entry->unk8 >> 8) & 0x80) {
+		if (spE6 == MOD_PLASMA_SHOTGUN_WEAPON) { // Mod
+			ModCreatePlasmaBolt(x, y, z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, plasmaPellet, D_8015F9D0.unk8 != 0xA);
+			plasmaPellet++;
+		} else if ((entry->unk8 >> 8) & 0x80) {
 			if ((spE6 != 0x2B) && (spE6 != 0x2C) && (spE6 != 0x4F)) {
 				tx = D_8015F9D0.unk0 - x;
 				tz = D_8015F9D0.unk4 - z;
@@ -2584,7 +2592,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->unk2, entry->unk4, NULL);
 		if ((entry->unk8 >> 8) & 0x40000) {
 			CreateLightningWithImpactBubbleEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
-		} else {
+		} else if ((spE6 != MOD_PLASMA_SHOTGUN_WEAPON) || !(plasmaPellet & 3)) { // Mod: for 5 of the 20 pellets
 			CreateExplosion(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
 		}
 		if ((sp9C != 0) && (D_80052AD0 == 0)) {

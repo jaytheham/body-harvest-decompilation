@@ -471,7 +471,12 @@ WeaponType weaponTable[] =	{
 		// Name: weak lightning (Mod: MOD_WEAK_LIGHTNING_WEAPON, 0x72; the Brain blob's lightning at a third of its damage)
 		// Vehicles using: none
 		// Aliens using: Lava Scout
-		{  4500,    40,    60,   150, 0x04000400,   111,     0,     0,   0,   0,  20,   0,   0,   0 }
+		{  4500,    40,    60,   150, 0x04000400,   111,     0,     0,   0,   0,  20,   0,   0,   0 },
+		// Name: plasma shotgun (Mod: MOD_PLASMA_SHOTGUN_WEAPON, 0x73; the shotgun with 1.3x its range and 20 pellets, drawn
+		// by ModCreatePlasmaBolt in CFE30.c)
+		// Vehicles using: Adam, and those he can fire his shotgun from, in Superhero mode with 2 weapon crystals
+		// Aliens using: none
+		{  1560,    35,     0,    15, 0x00000200,    95,     0,     0,   0,   0,  35,  10,   0,   0 }
 	};
 
 /* Unknown, always zero. */

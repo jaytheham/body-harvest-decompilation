@@ -18,6 +18,8 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 
+static void ModClearPlasmaBolts(void);
+
 /* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
  * defined in the same file); bss_8014F820.c holds the variable. Made common symbols before linking
  * (common_symbols.txt), as the original link had them. */
@@ -9888,6 +9890,7 @@ void InitSpecialEffects(void) {
 	for (j = 0; j < 0x40; j++) {
 		entry[j].type = 0;
 	}
+	ModClearPlasmaBolts();
 
 	D_80154310 = 0;
 	D_8015430E = 0;
@@ -10814,6 +10817,224 @@ void func_800E4CEC_F3C9C(AlienInstance *arg0, u8 arg1) {
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 }
 
+/* ---- Mod: plasma shotgun bolts (MOD_PLASMA_SHOTGUN_WEAPON) ----
+ * A shot does its damage at once. These bolts then race along each pellet's path: white-hot at the nose, fading to
+ * a coloured tail, with a puff in the same colour where they hit. */
+#define PLASMA_BOLT_COUNT (MOD_PLASMA_SHOTGUN_PELLETS * 2)
+#define PLASMA_BOLT_TAIL 260.0f // length of a bolt; 0x100 is one tile
+#define PLASMA_BOLT_WIDTH 9.0f
+#define PLASMA_BOLT_VERTICES 6
+#define PLASMA_BOLTS_PER_BATCH 5 // 30 vertices, within one gSPVertex load
+
+typedef struct PlasmaBolt {
+	Vec3f start;
+	Vec3f dir;
+	f32 length;
+	f32 travelled; // of the nose
+	f32 speed; // units a frame
+	u8 active;
+	u8 hit; // show an impact when the nose gets there
+	u8 color;
+	u8 sparks;
+} PlasmaBolt;
+
+static PlasmaBolt sPlasmaBolts[PLASMA_BOLT_COUNT];
+static u8 sPlasmaNextBolt;
+
+static EffectRgb sPlasmaColors[] = {
+	{ 0x20, 0xFF, 0xFF }, { 0x30, 0x90, 0xFF }, { 0x90, 0x50, 0xFF }, { 0xFF, 0x40, 0xE0 }, { 0xFF, 0x50, 0x80 },
+};
+
+static void ModClearPlasmaBolts(void) {
+	s32 i;
+
+	for (i = 0; i < PLASMA_BOLT_COUNT; i++) {
+		sPlasmaBolts[i].active = FALSE;
+	}
+	sPlasmaNextBolt = 0;
+}
+
+// index: which pellet of the shot, from 0. The first also makes the muzzle flash.
+void ModCreatePlasmaBolt(s16 x, s16 y, s16 z, s16 endX, s16 endY, s16 endZ, u8 index, s32 hit) {
+	PlasmaBolt *bolt;
+	Vec2_S16 lightStart;
+	Vec2_S16 lightEnd;
+	f32 length;
+
+	if (index == 0) {
+		func_800DE9B8_ED968(x, y, z, 0x64);
+		func_800DEA08_ED9B8(x, y, z, 0x28, 0xC, 4, 0xC, 0xB4, 0x90, 0x50, 0xFF);
+		lightStart.x = x;
+		lightStart.z = z;
+		lightEnd.x = endX;
+		lightEnd.z = endZ;
+		func_800B1A68_C0A18(&lightStart, &lightEnd, &sPlasmaColors[2]);
+	}
+
+	bolt = &sPlasmaBolts[sPlasmaNextBolt];
+	bolt->active = FALSE;
+	bolt->start.x = x;
+	bolt->start.y = y;
+	bolt->start.z = z;
+	bolt->dir.x = (f32)endX - x;
+	bolt->dir.y = (f32)endY - y;
+	bolt->dir.z = (f32)endZ - z;
+	length = sqrtf((bolt->dir.x * bolt->dir.x) + (bolt->dir.y * bolt->dir.y) + (bolt->dir.z * bolt->dir.z));
+	if (length < 1.0f) {
+		return;
+	}
+	bolt->dir.x /= length;
+	bolt->dir.y /= length;
+	bolt->dir.z /= length;
+	bolt->length = length;
+	bolt->travelled = 0.0f;
+	bolt->speed = 240.0f + ((index * 7) % 5) * 35.0f; // uneven, so the front of the blast is ragged
+	bolt->hit = hit;
+	bolt->color = index % ARRAY_COUNT(sPlasmaColors);
+	bolt->sparks = (index % 5) == 0;
+	bolt->active = TRUE;
+	sPlasmaNextBolt = (sPlasmaNextBolt + 1) % PLASMA_BOLT_COUNT;
+}
+
+static void ModUpdatePlasmaBolts(void) {
+	PlasmaBolt *bolt;
+	EffectRgb *color;
+	s16 x;
+	s16 y;
+	s16 z;
+	s32 i;
+
+	for (i = 0; i < PLASMA_BOLT_COUNT; i++) {
+		bolt = &sPlasmaBolts[i];
+		if (!bolt->active) {
+			continue;
+		}
+		bolt->travelled += bolt->speed;
+		if (bolt->hit && (bolt->travelled >= bolt->length)) {
+			bolt->hit = FALSE;
+			color = &sPlasmaColors[bolt->color];
+			x = bolt->start.x + (bolt->dir.x * bolt->length);
+			y = bolt->start.y + (bolt->dir.y * bolt->length);
+			z = bolt->start.z + (bolt->dir.z * bolt->length);
+			func_800DEA08_ED9B8(x, y, z, 0x18, 7, 2, 0xA, 0xB4, color->r, color->g, color->b);
+			if (bolt->sparks) {
+				CreateDirectionalSparksEffect(x, y, z, (s8)(s32)(bolt->dir.x * -100.0f), 0x7F, (s8)(s32)(bolt->dir.z * -100.0f),
+					0x28, 0xA0, 6, 6, color->r, color->g, color->b);
+			}
+		}
+		if ((bolt->travelled - PLASMA_BOLT_TAIL) >= bolt->length) {
+			bolt->active = FALSE;
+		}
+	}
+}
+
+static void ModAddPlasmaVertex(f32 x, f32 y, f32 z, u8 red, u8 green, u8 blue, u8 alpha) {
+	vertexCursor->v.ob[0] = x;
+	vertexCursor->v.ob[1] = y;
+	vertexCursor->v.ob[2] = z;
+	vertexCursor->v.flag = 0;
+	vertexCursor->v.tc[0] = 0;
+	vertexCursor->v.tc[1] = 0;
+	vertexCursor->v.cn[0] = red;
+	vertexCursor->v.cn[1] = green;
+	vertexCursor->v.cn[2] = blue;
+	vertexCursor->v.cn[3] = alpha;
+	vertexCursor++;
+}
+
+// Two crossed kites from tail to nose, so a bolt shows from any angle. Their centre line is bright and their edges clear.
+static void ModAddPlasmaBoltVertices(PlasmaBolt *bolt) {
+	EffectRgb *color = &sPlasmaColors[bolt->color];
+	Vec3f nose;
+	Vec3f tail;
+	Vec3f middle;
+	Vec3f side;
+	Vec3f up;
+	f32 noseDistance;
+	f32 tailDistance;
+	f32 flat;
+
+	noseDistance = (bolt->travelled < bolt->length) ? bolt->travelled : bolt->length;
+	tailDistance = bolt->travelled - PLASMA_BOLT_TAIL;
+	if (tailDistance < 0.0f) {
+		tailDistance = 0.0f;
+	}
+	nose.x = bolt->start.x + (bolt->dir.x * noseDistance);
+	nose.y = bolt->start.y + (bolt->dir.y * noseDistance);
+	nose.z = bolt->start.z + (bolt->dir.z * noseDistance);
+	tail.x = bolt->start.x + (bolt->dir.x * tailDistance);
+	tail.y = bolt->start.y + (bolt->dir.y * tailDistance);
+	tail.z = bolt->start.z + (bolt->dir.z * tailDistance);
+	middle.x = nose.x + ((tail.x - nose.x) * 0.2f);
+	middle.y = nose.y + ((tail.y - nose.y) * 0.2f);
+	middle.z = nose.z + ((tail.z - nose.z) * 0.2f);
+
+	flat = sqrtf((bolt->dir.x * bolt->dir.x) + (bolt->dir.z * bolt->dir.z));
+	if (flat < 0.01f) {
+		side.x = PLASMA_BOLT_WIDTH;
+		side.z = 0.0f;
+	} else {
+		side.x = (-bolt->dir.z / flat) * PLASMA_BOLT_WIDTH;
+		side.z = (bolt->dir.x / flat) * PLASMA_BOLT_WIDTH;
+	}
+	/* side is level, so its y is 0 */
+	up.x = -side.z * bolt->dir.y;
+	up.y = (side.z * bolt->dir.x) - (side.x * bolt->dir.z);
+	up.z = side.x * bolt->dir.y;
+
+	ModAddPlasmaVertex(tail.x, tail.y, tail.z, color->r, color->g, color->b, 0x30);
+	ModAddPlasmaVertex(nose.x, nose.y, nose.z, 0xFF, 0xFF, 0xFF, 0xFF);
+	ModAddPlasmaVertex(middle.x + side.x, middle.y, middle.z + side.z, color->r, color->g, color->b, 0x20);
+	ModAddPlasmaVertex(middle.x - side.x, middle.y, middle.z - side.z, color->r, color->g, color->b, 0x20);
+	ModAddPlasmaVertex(middle.x + up.x, middle.y + up.y, middle.z + up.z, color->r, color->g, color->b, 0x20);
+	ModAddPlasmaVertex(middle.x - up.x, middle.y - up.y, middle.z - up.z, color->r, color->g, color->b, 0x20);
+}
+
+static void ModFlushPlasmaBatch(Vtx *vertices, s32 count) {
+	s32 i;
+	s32 v;
+
+	gSPVertex(displayListCursor++, K0_TO_PHYS(vertices), count * PLASMA_BOLT_VERTICES, 0);
+	for (i = 0; i < count; i++) {
+		v = i * PLASMA_BOLT_VERTICES;
+		gSP2Triangles(displayListCursor++, v, v + 2, v + 1, 0, v, v + 1, v + 3, 0);
+		gSP2Triangles(displayListCursor++, v, v + 4, v + 1, 0, v, v + 1, v + 5, 0);
+	}
+}
+
+// Called from DisplayLasers, which has turned off texturing, lighting, fog and culling
+static void ModDrawPlasmaBolts(void) {
+	Vtx *batch = vertexCursor;
+	s32 batched = 0;
+	s32 started = FALSE;
+	s32 i;
+
+	for (i = 0; i < PLASMA_BOLT_COUNT; i++) {
+		if (!sPlasmaBolts[i].active || (sPlasmaBolts[i].travelled <= 0.0f)) {
+			continue;
+		}
+		if (!started) {
+			started = TRUE;
+			gDPPipeSync(displayListCursor++);
+			gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
+			gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+			gSPSetGeometryMode(displayListCursor++, G_SHADING_SMOOTH);
+		}
+		ModAddPlasmaBoltVertices(&sPlasmaBolts[i]);
+		if (++batched == PLASMA_BOLTS_PER_BATCH) {
+			ModFlushPlasmaBatch(batch, batched);
+			batch = vertexCursor;
+			batched = 0;
+		}
+	}
+	if (batched > 0) {
+		ModFlushPlasmaBatch(batch, batched);
+	}
+	if (started) {
+		gDPPipeSync(displayListCursor++);
+	}
+}
+
 // US func_800E5044_F3FF4
 void DisplayLasers(void) {
 	s32 i;
@@ -10832,6 +11053,7 @@ void DisplayLasers(void) {
 			func_800E4CEC_F3C9C(D_80152D00[i].alien, D_80152D00[i].timerLow);
 		}
 	}
+	ModDrawPlasmaBolts();
 
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 	gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
@@ -10840,6 +11062,7 @@ void DisplayLasers(void) {
 void func_800E520C_F41BC(void) {
 	s32 i;
 
+	ModUpdatePlasmaBolts();
 	for (i = 0; i < 64; i++) {
 		if (D_80152D00[i].type != 0) {
 			if (D_80152D00[i].type == 1) {

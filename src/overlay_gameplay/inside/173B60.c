@@ -976,10 +976,17 @@ u8 pad_18C4C4[0xC] = {
 };
 // trailing padding (2 bytes auto-aligned)
 
-// Mod (Superhero): the alien artifact pickup message, by languageIndex. Each artifact improves the healing Adam gets
-// from standing still (ModGetIdleHealLimit). The message queue holds up to 39 characters.
+// Mod (Superhero): pickup messages by languageIndex. Each alien artifact improves the healing Adam gets from standing
+// still (ModGetIdleHealLimit), and each weapon crystal his weapons (ModWeaponCrystalCollected). The message queue holds
+// up to 39 characters.
+#define MOD_WEAPON_CRYSTAL_ITEM 0x13
 #define MOD_ALIEN_ARTIFACT_ITEM 0x14
-static char *sModArtifactHealingMessages[] = {
+static char *sModCrystalMessages[] = {
+	"Weapon Crystal - Weapons upgraded",
+	"Cristaux - Armes am\351lior\351es",
+	"Waffenkristall - Waffen verbessert",
+};
+static char *sModArtifactMessages[] = {
 	"Alien Artifact - Healing enhanced",
 	"Relique Alien - Soins am\351lior\351s",
 	"Alien-Artefakt - Heilung verbessert",
@@ -987,10 +994,15 @@ static char *sModArtifactHealingMessages[] = {
 
 // AI - Play a sound effect for a given slot index (language-dependent lookup)
 void func_8008DC44_175D04(s32 arg0) {
-	if ((arg0 == MOD_ALIEN_ARTIFACT_ITEM) && (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (languageIndex >= 0)
-		&& (languageIndex < 3)) {
-		func_8001A598_1B198((u8 *)sModArtifactHealingMessages[languageIndex]);
-		return;
+	if ((gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (languageIndex >= 0) && (languageIndex < 3)) {
+		if (arg0 == MOD_WEAPON_CRYSTAL_ITEM) {
+			func_8001A598_1B198((u8 *)sModCrystalMessages[languageIndex]);
+			return;
+		}
+		if (arg0 == MOD_ALIEN_ARTIFACT_ITEM) {
+			func_8001A598_1B198((u8 *)sModArtifactMessages[languageIndex]);
+			return;
+		}
 	}
 	switch (languageIndex) {
 	case 0:

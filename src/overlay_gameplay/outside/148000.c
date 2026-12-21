@@ -56,6 +56,71 @@ u8 D_80140D74_14FD24[][3] = {
 	{0x00, 0x00, 0x00},
 };
 
+// Mod (Superhero): the weapon crystals collected in the current level upgrade the weapons Adam carries, by changing the
+// weaponTable entry that an item fires (D_80031424). The crystal count (D_8004DC5C) is saved with the slot.
+#define MOD_FIRST_UPGRADED_ITEM 2 // pistol
+#define MOD_LAST_UPGRADED_ITEM 6 // rocket launcher
+#define MOD_SHOTGUN_ITEM 3
+#define MOD_MACHINE_GUN_ITEM 5
+#define MOD_INFINITE_AMMO_CRYSTALS 3
+#define MOD_INFINITE_AMMO -0x8000
+
+typedef struct ModWeaponUpgrade {
+	u8 baseWeapon; // the weaponTable entry it normally fires
+	u8 crystals; // crystals needed for the upgrade
+	u8 upgradedWeapon;
+} ModWeaponUpgrade;
+
+// Indexed by item - MOD_FIRST_UPGRADED_ITEM
+static ModWeaponUpgrade sModWeaponUpgrades[] = {
+	{ 1, 1, 13 }, // pistol: wee laser
+	{ 2, 2, MOD_PLASMA_SHOTGUN_WEAPON }, // shotgun: plasma shotgun
+	{ 3, 2, 16 }, // rifle: huge laser
+	{ 4, 1, 112 }, // machine gun: the Monopede's gun
+	{ 0x29, 3, 109 }, // rocket launcher: the Alpha I's laser missiles
+};
+
+static s32 ModGetWeaponCrystals(void) {
+	return (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) ? D_8004DC5C : 0;
+}
+
+static void ModApplyCrystalWeapons(void) {
+	s32 crystals = ModGetWeaponCrystals();
+	s32 i;
+
+	for (i = 0; i < ARRAY_COUNT(sModWeaponUpgrades); i++) {
+		D_80031424[MOD_FIRST_UPGRADED_ITEM + i] = (crystals >= sModWeaponUpgrades[i].crystals)
+			? sModWeaponUpgrades[i].upgradedWeapon : sModWeaponUpgrades[i].baseWeapon;
+	}
+}
+
+// Infinite ammo is saved as 0, so this gives it back after a load. It also takes away infinite ammo left in memory by
+// another save slot: loading only sets the ammo of the weapons that the slot has.
+static void ModApplyCrystalAmmo(void) {
+	if (ModGetWeaponCrystals() >= MOD_INFINITE_AMMO_CRYSTALS) {
+		aAmmunition[MOD_SHOTGUN_ITEM] = MOD_INFINITE_AMMO;
+		aAmmunition[MOD_MACHINE_GUN_ITEM] = MOD_INFINITE_AMMO;
+		return;
+	}
+	if (aAmmunition[MOD_SHOTGUN_ITEM] == MOD_INFINITE_AMMO) {
+		aAmmunition[MOD_SHOTGUN_ITEM] = 0;
+	}
+	if (aAmmunition[MOD_MACHINE_GUN_ITEM] == MOD_INFINITE_AMMO) {
+		aAmmunition[MOD_MACHINE_GUN_ITEM] = 0;
+	}
+}
+
+// Mod (Superhero): call when the crystal count goes up. The Snuffle cheat's weapons stay in place of the upgrades.
+void ModWeaponCrystalCollected(void) {
+	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE)) {
+		return;
+	}
+	if (!(gameInfoFlags & D_80052ACD_FLAG_CHEAT_SNUFFLE)) {
+		ModApplyCrystalWeapons();
+	}
+	ModApplyCrystalAmmo();
+}
+
 void func_801390F4_1480A4(s16 arg0) {
 	if (arg0 == MOD_FLAMETHROWER_ITEM) { // Mod: not in the item -> weapon tables, which end before it
 		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
@@ -217,16 +282,19 @@ void func_801394DC_14848C(void)
 void func_8013958C_14853C(void)
 {
 	s32 i;
+	s32 weapon;
 
 	D_80031474[11] = 0;
 	D_80031474[12] = 1;
 	for (i = 2; i < 11; i++)
 	{
-		if (D_80031424[11] == D_80031424[i])
+		// Mod: match a vehicle's weapon with what Adam's normally fires, whatever crystals have changed it to
+		weapon = (i <= MOD_LAST_UPGRADED_ITEM) ? sModWeaponUpgrades[i - MOD_FIRST_UPGRADED_ITEM].baseWeapon : D_80031424[i];
+		if (D_80031424[11] == weapon)
 		{
 			D_80031474[11] = D_80031474[i];
 		}
-		if (D_80031424[12] == D_80031424[i])
+		if (D_80031424[12] == weapon)
 		{
 			D_80031474[12] = D_80031474[i];
 		}
@@ -382,6 +450,7 @@ void InitAmmunition(void) {
 		aAmmunition[12] = -0x8000;
 		aAmmunition[13] = -0x8000;
 	}
+	ModApplyCrystalAmmo(); // Mod (Superhero)
 	if (currentLevel == LEVEL_COMET) { // if reloading a save in comet, give tons of ammo...
 		AddInventoryItem(3, 0xA); // 10 shotgun ammo
 		AddInventoryItem(5, 0x64); // 100 machine gun
@@ -403,11 +472,7 @@ void InitAmmunition(void) {
 		D_80031424[6] = 0x66;
 		D_80031424[9] = 0x1D;
 	} else {
-		D_80031424[2] = 1;
-		D_80031424[3] = 2;
-		D_80031424[4] = 3;
-		D_80031424[5] = 4;
-		D_80031424[6] = 0x29;
+		ModApplyCrystalWeapons(); // Mod: items 2-6, the normal weapons unless Superhero weapon crystals upgrade them
 		D_80031424[9] = 0x14;
 	}
 }
@@ -646,6 +711,8 @@ void func_8013B004_149FB4(void) {
 }
 
 void func_8013B054_14A004(void) {
+	u8 item;
+
 	if (D_80048188 != 0) {
 		return;
 	}
@@ -654,6 +721,11 @@ void func_8013B054_14A004(void) {
 		D_801601D8 = ((u8 *)D_80140D10_14FCC0.values)[vehicleTypes[D_80052B34->typeIndex].weapon1 + 7];
 	} else {
 		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
+	}
+	// Mod (Superhero): weapons upgraded by crystals keep their own names
+	item = weaponSlots[inventorySelect];
+	if ((ModGetWeaponCrystals() > 0) && (item >= MOD_FIRST_UPGRADED_ITEM) && (item <= MOD_LAST_UPGRADED_ITEM)) {
+		D_801601D8 = sModWeaponUpgrades[item - MOD_FIRST_UPGRADED_ITEM].baseWeapon + 0x18;
 	}
 	if (vehicleTypes[D_80052B34->typeIndex].weapon1 == MOD_FLAMETHROWER_WEAPON) {
 		D_801601D8 = MOD_MESSAGE_FLAMETHROWER; // Mod: weapon + 0x18 would be the "Dundee Cheat" message
