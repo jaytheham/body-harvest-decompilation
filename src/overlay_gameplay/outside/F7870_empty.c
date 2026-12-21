@@ -13,5 +13,8 @@ u8 D_8013E43C_14D3EC[0x14] = {
 };
 /* Whether the terrain light buffer is all zero (BF9C0.c). Last in the overlay's BSS. */
 s32 terrainLightsClear;
+/* Terrain ring and patch size (BF9C0.c); they must outlive reloads of the overlay. */
+s32 sTerrainRingSize;
+s32 sTerrainPatchSize;
 /* Looping sound voice limit state (CFE30.c). */
 LoopSoundCap loopSoundCaps[LOOP_SOUND_CAP_IDS];

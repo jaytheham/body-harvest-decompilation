@@ -71,8 +71,12 @@ typedef char TerrainExpansionFits[(EXPANSION_GFX_END + sizeof(TerrainExpansion) 
 #define TERRAIN_LIGHT(z, x) (*(sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE ? \
 	&((EffectRgb (*)[RETAIL_TERRAIN_RING_SIZE])D_80152740)[z][x] : &TERRAIN_EXPANSION->light[z][x]))
 
-static s32 sTerrainRingSize = RETAIL_TERRAIN_RING_SIZE;
-static s32 sTerrainPatchSize = RETAIL_TERRAIN_WIDTH + 1;
+/* Size of the ring that D_80151DD8's scroll offsets index. Kept in BSS with those offsets and set at
+ * level start (func_800B41C8_C3178): .data is reloaded after every building and full-screen
+ * menu, which put the size back to retail while the offsets could be past its end.
+ * (In F7870_empty.c with terrainLightsClear, so that they move no other data.) */
+extern s32 sTerrainRingSize;
+extern s32 sTerrainPatchSize;
 static TerrainDrawTile retailDrawTiles[RETAIL_TERRAIN_WIDTH * RETAIL_TERRAIN_WIDTH + 1];
 /* Track the original window origin so changes in draw distance do not move the camera. */
 static u8 sTerrainBaseX;
@@ -1464,6 +1468,9 @@ void func_800B415C_C310C(s16 arg0, s16 arg1) {
 void func_800B41C8_C3178(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	s16 i;
 
+	/* DrawTileBuffer switches to the current terrain distance on the first frame. */
+	sTerrainRingSize = RETAIL_TERRAIN_RING_SIZE;
+	sTerrainPatchSize = RETAIL_TERRAIN_WIDTH + 1;
 	SetCurrentShieldWallBounds();
 	UpdateUnderwaterTileFlags(arg2);
 	ReloadTerrainRingBuffer(arg0, arg1, arg2, arg3);
