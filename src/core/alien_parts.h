@@ -85,5 +85,6 @@ extern const Unk8014DD50 D_8003BAE0_3C6E0[30];
 /* Mod: other bodies on the Drone's and Spyder's behaviours */
 extern const Unk8014DD50 modDroneDoodleBugParts[3];
 extern const Unk8014DD50 modSpyderPiranhaParts[3];
+extern const Unk8014DD50 modDroneTorabugParts[3];
 
 #endif

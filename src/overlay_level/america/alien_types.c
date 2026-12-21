@@ -743,7 +743,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x20, /* unk1C */
+		0x21, /* unk1C */
 		0x0, /* unk20 */
 		0xFFB5, /* unk22 */
 		0xFFD8, /* unk24 */
@@ -776,12 +776,12 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x11] */
-	/* Mod: "Kamikaze", built from type 0x0E */
+	/* Mod: "Kamikaze", built from type 0x0E with the Torabug's body */
 	{
-		0xB04AAA0, /* unk0 */
+		0xB04A9C8, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C4, /* unk8 */
-		0x32, /* unkC */
+		0xE10, /* unk8 */
+		0x3C, /* unkC */
 		{ 0x00, 0x0A }, /* padE */
 		0xA, /* unk10 */
 		0xA, /* unk12 */
@@ -799,15 +799,15 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFFFC, /* unk2E */
 		0x7A, /* unk30 */
 		0x1C2, /* unk32 */
-		0x30, /* unk34 */
-		0x6E, /* unk36 */
-		0x1E, /* unk38 */
+		0x45, /* unk34 */
+		0x2A, /* unk36 */
+		0x3C, /* unk38 */
 		0x8, /* unk3A */
 		0x800, /* unk3C */
 		0x10, /* unk3E */
 		0xE0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A5F0_3B1F0, /* unk44 */
+		(void *)modDroneTorabugParts, /* unk44 */
 		func_80093438_A23E8, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x00, /* unk50 */
@@ -815,7 +815,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x10043E, /* unk54 */
-		0x28, /* unk58 */
+		0x32, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_80089FAC_98F5C, /* unk5C */
@@ -1502,8 +1502,8 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 	{
 		0xB04A728, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x5F10, /* unk8 */
-		0x9C, /* unkC */
+		0xF42, /* unk8 */
+		0x3E, /* unkC */
 		{ 0x00, 0x32 }, /* padE */
 		0x0, /* unk10 */
 		0xA, /* unk12 */
@@ -1513,17 +1513,17 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		NULL, /* unk18 */
 		0x3D, /* unk1C */
 		0x0, /* unk20 */
-		0xFF83, /* unk22 */
-		0xF5, /* unk24 */
+		0xFFC2, /* unk22 */
+		0x7A, /* unk24 */
 		0x0, /* unk26 */
-		0x10, /* unk28 */
+		0xD, /* unk28 */
 		0x0, /* unk2C */
-		0x55, /* unk2E */
-		0xD2, /* unk30 */
+		0x2A, /* unk2E */
+		0x69, /* unk30 */
 		0x7D00, /* unk32 */
-		0x97, /* unk34 */
-		0x97, /* unk36 */
-		0x102, /* unk38 */
+		0x3C, /* unk34 */
+		0x3C, /* unk36 */
+		0x81, /* unk38 */
 		0x190, /* unk3A */
 		0xC00, /* unk3C */
 		0x12, /* unk3E */
@@ -1532,12 +1532,12 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		(void *)D_8003AD80_3B980, /* unk44 */
 		func_802D803C_25777C, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0x06, /* unk50 */
+		0x1, /* unk50 */
 		0xC8, /* unk51 */
 		0x96, /* unk52 */
 		0x00, /* unk53 */
 		0x2A043E, /* unk54 */
-		0x96, /* unk58 */
+		0x3C, /* unk58 */
 		0x01, /* unk5A */
 		0x00, /* pad5B */
 		func_802D86D8_257E18, /* unk5C */
@@ -2048,9 +2048,9 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2D] */
-	/* Mod: "Bomb Spyder", built from type 0x04 */
+	/* Mod: "Bomb Spyder", built from type 0x04 with the burrowing Burrower's body (type 0x08), which has no joints */
 	{
-		0xB04A6D0, /* unk0 */
+		0xB04AD60, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x2710, /* unk8 */
 		0x64, /* unkC */
@@ -2072,7 +2072,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk30 */
 		0x5DC, /* unk32 */
 		0x50, /* unk34 */
-		0xC3, /* unk36 */
+		0x104, /* unk36 */
 		0x54, /* unk38 */
 		0x4A, /* unk3A */
 		0x800, /* unk3C */
@@ -2082,12 +2082,12 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		(void *)D_8003A560_3B160, /* unk44 */
 		func_800920C0_A1070, /* unk48 */
 		(void *)func_80091E70_A0E20, /* unk4C */
-		0x01, /* unk50 */
+		0x2, /* unk50 */
 		0x64, /* unk51 */
 		0x46, /* unk52 */
 		0x00, /* unk53 */
-		0x30003E, /* unk54 */
-		0x28, /* unk58 */
+		0x10003E, /* unk54 */
+		0x50, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
 		func_8008B190_9A140, /* unk5C */

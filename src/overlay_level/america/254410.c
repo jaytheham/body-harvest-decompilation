@@ -2221,12 +2221,14 @@ void func_802D86D8_257E18(u8 arg0)
 			return;
 		case 5:
 		{
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x64;
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0x8C;
+			s32 modScale = ModAlienScale16(alienInstances[arg0].typeIndex); // Mod: the size of new Scorpion types
+
+			alienTypes[alienInstances[arg0].typeIndex].unk2E = (0x64 * modScale) >> 4;
+			alienTypes[alienInstances[arg0].typeIndex].unk30 = (0x8C * modScale) >> 4;
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0xA), (s16)(D_8014DD50[joint0].unk4 + 0x28), &effectX, &effectY, &effectZ);
 			func_800865F4_955A4(arg0, 1, effectX, GetTerrainHeightFixed((s16)effectX, (s16)effectZ) >> 8, effectZ);
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x55;
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0xD2;
+			alienTypes[alienInstances[arg0].typeIndex].unk2E = (0x55 * modScale) >> 4;
+			alienTypes[alienInstances[arg0].typeIndex].unk30 = (0xD2 * modScale) >> 4;
 			angle = alienInstances[arg0].unk6 + 0x4000;
 			velocityX = (f32)(((f32)sins(angle) / 32768.0) * 5.0);
 			func_80088E40_97DF0(arg0, joint0, D_8014DD50[joint0].unk0, D_8014DD50[joint0].unk2, D_8014DD50[joint0].unk4, (s32)velocityX, 5, (s32)(f32)(((f32)coss(angle) / 32768.0) * -5.0));
