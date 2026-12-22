@@ -83,8 +83,8 @@ void GenerateVehicleShadow(void) {
 		(vehicleTypes[shadowVehicleType].modelDL != 0) && (shadowVehicleType != 0x13)) {
 		vehicleType = &vehicleTypes[shadowVehicleType];
 		D_801575A4 = &D_802C4080[shadowVehicleType << 10];
-		D_80052B34->unk8 = 0;
-		D_80052B34->unkA = 0;
+		D_80052B34->roll = 0;
+		D_80052B34->pitch = 0;
 		D_80052B34->facing = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
 		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
@@ -121,12 +121,12 @@ void GenerateVehicleShadow(void) {
 	D_80052B40.unk2 = 0;
 	D_80052B40.unk4 = -0x2BC;
 
-	D_80052B48.unk0 = -D_80052B34->unk8;
+	D_80052B48.unk0 = -D_80052B34->roll;
 	D_80052B48.unk2 = 0;
-	D_80052B48.unk4 = D_80052B34->unkA + 0x4000;
+	D_80052B48.unk4 = D_80052B34->pitch + 0x4000;
 
-	D_80052B50.unk0 = (32768.0 / ((f32) (vehicleType->shadowWidth * 2) + (f32)(u32)vehicleType->pad65));
-	D_80052B50.unk4 = (32768.0 / ((f32) (vehicleType->shadowDepth * 2) + (f32)(u32)vehicleType->pad65));
+	D_80052B50.unk0 = (32768.0 / ((f32) (vehicleType->shadowWidth * 2) + (f32)(u32)vehicleType->shadowSize));
+	D_80052B50.unk4 = (32768.0 / ((f32) (vehicleType->shadowDepth * 2) + (f32)(u32)vehicleType->shadowSize));
 	D_80052B50.unk2 = -((D_80052B50.unk4 + D_80052B50.unk0) >> 1);
 
 	func_800039D0_45D0(&D_80052B40, (Unk80052B40 *)&D_80052B48, &D_80052B50, matrixCursor);
@@ -157,7 +157,7 @@ void GenerateVehicleShadow(void) {
 		osSyncPrintf(".");
 	}
 
-	remainingParts = vehicleType->unk54;
+	remainingParts = vehicleType->detailPropCount;
 	partIndex = vehicleType->detailProp;
 	value = remainingParts--;
 	if (value) {
@@ -173,7 +173,7 @@ void GenerateVehicleShadow(void) {
 				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 			}
 
-			if ((partIndex != vehicleType->unk63) && (partIndex != vehicleType->unk64)) {
+			if ((partIndex != vehicleType->gun1PropIndex) && (partIndex != vehicleType->gun2PropIndex)) {
 				if (D_8013FDA8_14ED58[partIndex].flags & 0x20) {
 					gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH);
 
@@ -333,21 +333,21 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	s16 widthCosine;
 	u8 color;
 
-	sine = (f32)sins(arg0->unk6) / 32768.0;
-	cosine = (f32)coss(arg0->unk6) / 32768.0;
+	sine = (f32)sins(arg0->facing) / 32768.0;
+	cosine = (f32)coss(arg0->facing) / 32768.0;
 	if (((void*)arg0 == D_80052B34) && (D_801493E0 == 0)) {
 		return;
 	}
 
-	if ((arg0->unkC == -2) && (arg0->flagsHigh & 0x800)) {
+	if ((arg0->rootJointIndex == -2) && (arg0->flagsHigh & 0x800)) {
 		return;
 	}
 
-	if ((arg0->unkC != -2) && (arg0->typeIndex == ALIEN_HCU)) {
+	if ((arg0->rootJointIndex != -2) && (arg0->typeIndex == ALIEN_HCU)) {
 		return;
 	}
 
-	if (arg0->unkC == -2) {
+	if (arg0->rootJointIndex == -2) {
 		width = vehicleTypes[arg0->typeIndex].shadowWidth << 1;
 		depth = vehicleTypes[arg0->typeIndex].shadowDepth << 1;
 	} else {
@@ -389,7 +389,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		} else {
 			data.texture = D_802C4080;
 		}
-	} else if (arg0->unkC == -2) {
+	} else if (arg0->rootJointIndex == -2) {
 		typeIndex = arg0->typeIndex;
 
 		if (typeIndex == VEHICLE_ALPHA_I) {

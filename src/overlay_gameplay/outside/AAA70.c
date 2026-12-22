@@ -662,7 +662,7 @@ void DrawStatusBars(void)
 				{
 
 					value = D_80158FE8->hitPoints;
-					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].unk19;
+					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].maxHitPoints;
 					if (currentLevel == LEVEL_COMET)
 					{
 						value = (s16)(value / 3);
@@ -2115,7 +2115,7 @@ s32 func_800A2A88_B1A38(void) {
 	if (temp_v0 == 0) {
 		return 0;
 	}
-	if (((s32)weaponTable[temp_v0].unk8 >> 8) & 0x200000) {
+	if (((s32)weaponTable[temp_v0].packedFlags >> 8) & 0x200000) {
 		return 0;
 	}
 	if (D_80159320 & 0x10000) {
@@ -2347,7 +2347,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 
 			func_800A2D98_B1D48(D_8013D5D0_14C580.halves.low, D_8013D5D4_14C584.halves.low, D_8013D5D8_14C588.halves.low, alpha);
 
-			if (type->weaponIndex != 0) {
+			if (type->flightSpecIndex != 0) {
 				marker--;
 			} else {
 				marker = 1;

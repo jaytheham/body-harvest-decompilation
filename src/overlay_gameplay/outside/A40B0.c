@@ -31,10 +31,10 @@ u8 D_8013CBBC_14BB6C = 0;
 DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Max Speed", (s32)vehicleTypes, (s32)&vehicleTypes[0].maxSpeed, 0, 32767, 4, 0, 0x00000002},
 	{"Min Speed", (s32)vehicleTypes, (s32)&vehicleTypes[0].minSpeed, -32768, 0, 4, 0, 0x00000002},
-	{"Acceleration", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk3E, 0, 255, 3, 0, 0x00000000},
+	{"Acceleration", (s32)vehicleTypes, (s32)&vehicleTypes[0].acceleration, 0, 255, 3, 0, 0x00000000},
 	{"Max Steer", (s32)vehicleTypes, (s32)&vehicleTypes[0].maxSteer, 0, 32767, 3, 0, 0x00000002},
-	{"Steer Change", (s32)vehicleTypes, (s32)&vehicleTypes[0].pad5A[0], 0, 255, 4, 0, 0x00000000},
-	{"Steer Point", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk66, -32768, 32767, 3, 0, 0x00000002},
+	{"Steer Change", (s32)vehicleTypes, (s32)&vehicleTypes[0].steerChange, 0, 255, 4, 0, 0x00000000},
+	{"Steer Point", (s32)vehicleTypes, (s32)&vehicleTypes[0].steerPoint, -32768, 32767, 3, 0, 0x00000002},
 	{"Pivot Point", (s32)vehicleTypes, (s32)&vehicleTypes[0].pivotPoint, 0, 255, 3, 0, 0x00000000},
 	{"Hill Climb", (s32)vehicleTypes, (s32)&vehicleTypes[0].hillClimb, 0, 255, 4, 0, 0x00000000},
 	{"Water Drag", (s32)vehicleTypes, (s32)&vehicleTypes[0].waterDrag, 0, 255, 4, 0, 0x00000000},
@@ -45,22 +45,22 @@ DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Gun 1 Xpos", (s32)vehicleTypes, (s32)&vehicleTypes[0].gun1X, -32768, 32767, 3, 0, 0x00000002},
 	{"Gun 1 Ypos", (s32)vehicleTypes, (s32)&vehicleTypes[0].gun1Y, -32768, 32767, 3, 0, 0x00000002},
 	{"Gun 1 Zpos", (s32)vehicleTypes, (s32)&vehicleTypes[0].gun1Z, -32768, 32767, 3, 0, 0x00000002},
-	{"Mass", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk32, 0, 32767, 3, 0, 0x00000002},
+	{"Mass", (s32)vehicleTypes, (s32)&vehicleTypes[0].mass, 0, 32767, 3, 0, 0x00000002},
 	{"Hits", (s32)vehicleTypes, (s32)&vehicleTypes[0].hitPoints, 0, 32767, 3, 0, 0x00000002},
 	{"Grip", (s32)vehicleTypes, (s32)&vehicleTypes[0].grip, 0, 255, 3, 0, 0x00000000},
 	{"Side Grip", (s32)vehicleTypes, (s32)&vehicleTypes[0].sideGrip, 0, 255, 3, 0, 0x00000000},
 	{"Frontal Armour", (s32)vehicleTypes, (s32)&vehicleTypes[0].frontalArmour, 0, 32767, 3, 0, 0x00000002},
 	{"Side Armour", (s32)vehicleTypes, (s32)&vehicleTypes[0].sideArmour, 0, 32767, 3, 0, 0x00000002},
 	{"Rear Armour", (s32)vehicleTypes, (s32)&vehicleTypes[0].rearArmour, 0, 32767, 3, 0, 0x00000002},
-	{"Camera Min", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk5C, 0, 255, 3, 0, 0x00000000},
-	{"Camera Max", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk5D, 0, 255, 3, 0, 0x00000000},
+	{"Camera Min", (s32)vehicleTypes, (s32)&vehicleTypes[0].minCameraDistance, 0, 255, 3, 0, 0x00000000},
+	{"Camera Max", (s32)vehicleTypes, (s32)&vehicleTypes[0].maxCameraDistance, 0, 255, 3, 0, 0x00000000},
 	{"Tension", (s32)vehicleTypes, (s32)&vehicleTypes[0].tension, 0, 255, 3, 0, 0x00000000},
 	{"Damping", (s32)vehicleTypes, (s32)&vehicleTypes[0].damping, 0, 255, 3, 0, 0x00000000},
-	{"Penalty", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk14, -32768, 32767, 3, 0, 0x00000002},
-	{"Shadow Size", (s32)vehicleTypes, (s32)&vehicleTypes[0].pad65, 0, 255, 3, 0, 0x00000000},
+	{"Penalty", (s32)vehicleTypes, (s32)&vehicleTypes[0].penalty, -32768, 32767, 3, 0, 0x00000002},
+	{"Shadow Size", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowSize, 0, 255, 3, 0, 0x00000000},
 	{"Shadow X", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowWidth, 0, 1000, 3, 0, 0x00000000},
 	{"Shadow Z", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowDepth, 0, 255, 3, 0, 0x00000000},
-	{"Collision type", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk16, 0, 3, 3, 0, 0x00000000},
+	{"Collision type", (s32)vehicleTypes, (s32)&vehicleTypes[0].collisionType, 0, 3, 3, 0, 0x00000000},
 	{"Red", (s32)&D_80047743, 0x00000000, 0, 255, 4, 0, 0x00000000},
 	{"Green", (s32)&D_80047744, 0x00000000, 0, 255, 4, 0, 0x00000000},
 	{"Blue", (s32)&D_80047745, 0x00000000, 0, 255, 4, 0, 0x00000000},
@@ -105,7 +105,7 @@ void func_80095100_A40B0(s16 arg0, s16 arg1)
 	}
 	else if (arg0 < 0x40)
 	{
-	propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].unk50])[entry->unk8 - entry->unk4];
+	propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].walkerTypeIndex])[entry->unk8 - entry->unk4];
 	}
 	else if (arg0 < 0x51)
 	{
@@ -121,7 +121,7 @@ void func_80095100_A40B0(s16 arg0, s16 arg1)
 	}
 	else
 	{
-	propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[D_80052B34->typeIndex].weaponIndex])[entry->unk8 - entry->unk4];
+	propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[D_80052B34->typeIndex].flightSpecIndex])[entry->unk8 - entry->unk4];
 	}
 	drawText("%@%s%@", 3, arg1, entry->unk0, 0x1C, arg1);
 	switch (entry->type)
@@ -202,7 +202,7 @@ void func_80095530_A44E0(s16 arg0) {
 	} else if (arg0 < 0x35) {
 		propPtr = (DebugPropertyValue *) entry->unk4;
 	} else if (arg0 < 0x40) {
-		propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].unk50])[entry->unk8 - entry->unk4];
+		propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].walkerTypeIndex])[entry->unk8 - entry->unk4];
 	} else if (arg0 < 0x51) {
 		propPtr = (DebugPropertyValue *)&((u8 *)&alienTypes[D_8013CBA4_14BB54])[(u32)(entry->unk8 - entry->unk4)];
 	} else if (arg0 < 0x60) {
@@ -210,7 +210,7 @@ void func_80095530_A44E0(s16 arg0) {
 	} else if (arg0 < 0x64) {
 		propPtr = (DebugPropertyValue *)&((u8 *)&D_8003E290_3EE90[D_8013CBBC_14BB6C])[(u32)(entry->unk8 - entry->unk4)];
 	} else {
-		propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[D_80052B34->typeIndex].weaponIndex])[entry->unk8 - entry->unk4];
+		propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[D_80052B34->typeIndex].flightSpecIndex])[entry->unk8 - entry->unk4];
 	}
 
 	switch (entry->type) {

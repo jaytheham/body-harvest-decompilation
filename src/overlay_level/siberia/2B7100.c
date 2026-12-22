@@ -1024,7 +1024,7 @@ void func_802D5F28_2B8358(void) {
 		} else {
 			func_800800E4_8F094(D_80157F94);
 			func_80080510_8F4C0((u8)D_80157F94);
-			alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
+			alienInstances[D_80157F94].facing = alienInstances[D_80157F94].direction;
 			alienTypes[alienInstances[D_80157F94].typeIndex].updateCallback(D_80157F94);
 			}
 	}
@@ -1166,7 +1166,7 @@ void func_802D63E8_2B8818(s32 arg0, s16 *arg1) {
 	z = buildingInstances[arg0].zCoord;
 	offset[1] = arg1[0];
 	offset[0] = arg1[2];
-	func_80116554_125504(buildingInstances[arg0].unk8 & 3, &offset[1], &offset[0]);
+	func_80116554_125504(buildingInstances[arg0].packedFlags & 3, &offset[1], &offset[0]);
 	randVal[0] = func_800038E0_44E0();
 	arg0 = func_800038E0_44E0();
 	func_800DF038_EDFE8(offset[1] + x, arg1[1] + y, offset[0] + z, (randVal[0] % 50) + 200, arg0 & 1, 0);
@@ -1330,7 +1330,7 @@ void func_802D6A70_2B8EA0(void) {
 		sp3F = (u8)temp_s0;
 		if (temp_s0 != 0xFF) {
 			func_800AD814_BC7C4((s32)sp3F, 0x1B, D_802E30FC, 0); // humans spawned from the rigs are given human behavior case 0x1B (case 27)
-			temp_s0 = (buildingInstances[D_802E30F8].unk8 & 3) << 14;
+			temp_s0 = (buildingInstances[D_802E30F8].packedFlags & 3) << 14;
 			sp26 = coss(temp_s0);
 			sp38 = (s32)(((f64)(f32)sins(temp_s0) / 32768.0) * 415.0 + -130.0 * ((f64)(f32)sp26 / 32768.0));
 			sp26 = sins(temp_s0);
@@ -1378,7 +1378,7 @@ void func_802D6CA0_2B90D0(void) {
 			if (buildingInstances[buildingType].humansInside != 0) {
 				dx = D_80052B34->positionX - buildingInstances[buildingType].xCoord;
 				dz = D_80052B34->positionZ - buildingInstances[buildingType].zCoord;
-				angle = (buildingInstances[buildingType].unk8 & 3) << 14;
+				angle = (buildingInstances[buildingType].packedFlags & 3) << 14;
 				cosVal = coss(angle);
 				sinVal = sins(angle);
 				rotatedX = (s32)((f64)dx * ((f64)(f32)cosVal / 32768.0) - ((f64)(f32)sinVal / 32768.0) * (f64)dz);
@@ -1652,7 +1652,7 @@ s32 func_802D7818_2B9C48(u8 arg0, s16 arg1) {
 		temp_v0 = D_8014DD50[sp40[0]].unkC;
 		sp40[1] = temp_v0;
 		sp40[2] = D_8014DD50[temp_v0].unkC;
-		sp40[3] = alien->unkC;
+		sp40[3] = alien->rootJointIndex;
 		temp_v0 = func_80081F18_90EC8(arg0, 4, 3, sp40, &D_802E13E0_2C3810);
 		if (temp_v0 == 2) {
 			if (func_80084FE8_93F98(arg0, 0x800)) {
@@ -1692,11 +1692,11 @@ void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 		if (func_800879A4_96954(arg0, 0x3C, 0) != 0) {
 			if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 				func_80137468_146418(arg0, 0x258);
-				sp58 = (f32)((f32)sins((alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].unk6 + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+				sp58 = (f32)((f32)sins((alienInstances[arg0].facing + 0x4000)) / 32768.0);
+				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].facing + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 			}
-			func_80122524_1314D4(D_80052B34, weaponTable[61].unk2, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
-			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 200.0f);
+			func_80122524_1314D4(D_80052B34, weaponTable[61].baseDamage, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].facing, 0, 200.0f);
 		}
 		func_80137468_146418(arg0, 0x134);
 		func_80137468_146418(arg0, 0x131);
@@ -1747,7 +1747,7 @@ void func_802D7CD4_2BA104(u8 arg0) {
 	s16 sp36;
 	s32 dist;
 
-	sp46 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	sp46 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp44 = D_8014DD50[sp46].unkC;
 	sp40 = D_8014DD50[sp46].unkD;
 	sp3E = D_8014DD50[sp40].unkC;
@@ -1789,7 +1789,7 @@ void func_802D7CD4_2BA104(u8 arg0) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 				func_80137468_146418(arg0, 0x10);
 				alienInstances[arg0].animCounter = 0;
-			} else if (func_80084FE8_93F98(arg0, 0x800) != 0 && alienInstances[arg0].unk4E != 0 && D_80052B34->positionY >= waterLevel && alienInstances[arg0].unk1E == 0) {
+			} else if (func_80084FE8_93F98(arg0, 0x800) != 0 && alienInstances[arg0].hasClearShot != 0 && D_80052B34->positionY >= waterLevel && alienInstances[arg0].unk1E == 0) {
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
 			}
@@ -1873,14 +1873,14 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 				if (negative >= 0x9C5 && alien->animCounter == 2 && D_8014DD50[arg5].unkE < 2) {
 					if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 						func_80137468_146418(arg0, 0x258);
-						sp5C = (f32)((f64)(f32)sins(alien->unk6 - 0x6000) / 32768.0);
+						sp5C = (f32)((f64)(f32)sins(alien->facing - 0x6000) / 32768.0);
 						CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ,
 							(s8)(s32)(sp5C * 127.0f), -0x50,
-							(s32)((f32)-((f64)(f32)coss(alien->unk6 - 0x6000) / 32768.0) * 127.0f),
+							(s32)((f32)-((f64)(f32)coss(alien->facing - 0x6000) / 32768.0) * 127.0f),
 							0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					}
-					func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].unk2 * 2), alien->positionX, alien->positionZ);
-					func_80102DDC_111D8C(D_80052B34, (s16)(alien->unk6 - 0x6000), 0, 200.0f);
+					func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].baseDamage * 2), alien->positionX, alien->positionZ);
+					func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, 200.0f);
 				}
 			}
 		}
@@ -1912,7 +1912,7 @@ void func_802D84B0_2BA8E0(u8 arg0) {
 	s32 pad44;
 	s32 pad40;
 	s32 pad[2];
-	rootJoint = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	rootJoint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	leftJoint = D_8014DD50[rootJoint].unkC;
 	branchJoint = D_8014DD50[rootJoint].unkD;
 	branchChild = D_8014DD50[branchJoint].unkC;
@@ -2041,14 +2041,14 @@ void func_802D8930_2BAD60(u8 arg0)
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B = 0;
+		alienInstances[arg0].secondaryAnimCounter = 0;
 		alienInstances[arg0].unk2C = 0x7D00;
 		func_80137468_146418(arg0, 0x10);
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
 		return;
 	}
 
-	joint0 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	joint0 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	joint2 = D_8014DD50[joint0].unkD;
 	joint1 = D_8014DD50[joint0].unkC;
 	joint3 = D_8014DD50[joint2].unkC;
@@ -2077,30 +2077,30 @@ void func_802D8930_2BAD60(u8 arg0)
 		switch (effectValue)
 		{
 		case 2:
-			angle = alienInstances[arg0].unk6 + 0x6000;
+			angle = alienInstances[arg0].facing + 0x6000;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, joint7, (s16)(D_8014DD50[joint6].unk0 + (D_8014DD50[joint5].unk0 + D_8014DD50[joint7].unk0)), (s16)(D_8014DD50[joint6].unk2 + (D_8014DD50[joint5].unk2 + D_8014DD50[joint7].unk2)), D_8014DD50[joint6].unk4 + (D_8014DD50[joint5].unk4 + D_8014DD50[joint7].unk4), (s32)velocityX, 0xF, (s32)(((f32)coss(angle) / 32768.0) * -15.0));
-			angle = alienInstances[arg0].unk6 + 0x8000;
+			angle = alienInstances[arg0].facing + 0x8000;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, joint6, (s16)(D_8014DD50[joint5].unk0 + D_8014DD50[joint6].unk0), (s16)(D_8014DD50[joint5].unk2 + D_8014DD50[joint6].unk2), D_8014DD50[joint5].unk4 + D_8014DD50[joint6].unk4, (s32)velocityX, 0xF, (s32)(((f32)coss(angle) / 32768.0) * -15.0));
 			return;
 		case 3:
-			angle = alienInstances[arg0].unk6 + 0x2000;
+			angle = alienInstances[arg0].facing + 0x2000;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, joint4, (s16)(D_8014DD50[joint3].unk0 + (D_8014DD50[joint2].unk0 + D_8014DD50[joint4].unk0)), (s16)(D_8014DD50[joint3].unk2 + (D_8014DD50[joint2].unk2 + D_8014DD50[joint4].unk2)), D_8014DD50[joint3].unk4 + (D_8014DD50[joint2].unk4 + D_8014DD50[joint4].unk4), (s32)velocityX, 0xF, (s32)(((f32)coss(angle) / 32768.0) * -15.0));
-			angle = alienInstances[arg0].unk6;
+			angle = alienInstances[arg0].facing;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, joint3, (s16)(D_8014DD50[joint2].unk0 + D_8014DD50[joint3].unk0), (s16)(D_8014DD50[joint2].unk2 + D_8014DD50[joint3].unk2), D_8014DD50[joint2].unk4 + D_8014DD50[joint3].unk4, (s32)velocityX, 0xF, (s32)(((f32)coss(angle) / 32768.0) * -15.0));
 			return;
 		case 5:
 		{
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x64;
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0x8C;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x64;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Z = 0x8C;
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0xA), (s16)(D_8014DD50[joint0].unk4 + 0x28), &effectX, &effectY, &effectZ);
 			func_800865F4_955A4(arg0, 1, effectX, GetTerrainHeightFixed((s16)effectX, (s16)effectZ) >> 8, effectZ);
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x55;
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0xD2;
-			angle = alienInstances[arg0].unk6 + 0x4000;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x55;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Z = 0xD2;
+			angle = alienInstances[arg0].facing + 0x4000;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 5.0);
 			func_80088E40_97DF0(arg0, joint0, D_8014DD50[joint0].unk0, D_8014DD50[joint0].unk2, D_8014DD50[joint0].unk4, (s32)velocityX, 5, (s32)(((f32)coss(angle) / 32768.0) * -5.0));
 			return;
@@ -2112,20 +2112,20 @@ void func_802D8930_2BAD60(u8 arg0)
 	}
 	else
 	{
-		alienInstances[arg0].unkA += 0x4B;
+		alienInstances[arg0].pitch += 0x4B;
 		D_8014DD50[joints[10]].unkA = D_8014DD50[joints[10]].unkAUnsigned + 0x78;
 		alienInstances[arg0].speed = 0;
 		if ((alienInstances[arg0].unk2C >= 0xB) && ((alienInstances[arg0].unk2C % 6) == 0) && (gameState & 3))
 		{
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0x8000), D_8014DD50[joint0].unk4, &effectX, &effectY, &effectZ);
-			velocityX = (s16)((f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-			velocityZ = (s16) - ((f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+			velocityX = (s16)((f32)sins((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
+			velocityZ = (s16) - ((f32)coss((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 			effectValue = 0xB4 - (func_800038E0_44E0() % 80);
 			CreateSpurtEffect((s16)effectX, (s16)effectY, (s16)effectZ, (s8)(s32)(velocityX * 128), 0, (s32)(velocityZ * 128), 0x28, 0xA, 0x14, 0x32, effectValue, 0, 0x32, 0xFF);
 		}
 		if (alienInstances[arg0].unk2C == 1)
 		{
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 6);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 6);
 		}
 	}
 }
@@ -2152,16 +2152,16 @@ void func_802D923C_2BB66C(u8 arg0) {
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B = 0;
+		alienInstances[arg0].secondaryAnimCounter = 0;
 		alienInstances[arg0].unk2C = 0x64;
 		ResetAlienWaitCounter(arg0);
 		func_80137468_146418(arg0, 0x10);
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ,
-			alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+			alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
 		return;
 	}
 
-	rootJoint = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	rootJoint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	leftJoint = D_8014DD50[rootJoint].unkC;
 	branchJoint = D_8014DD50[rootJoint].unkD;
 	middleJoint = D_8014DD50[branchJoint].unkD;
@@ -2181,21 +2181,21 @@ void func_802D923C_2BB66C(u8 arg0) {
 	joints[3] = rightTip;
 
 	if (alienInstances[arg0].animCounter < 4) {
-		alienInstances[arg0].unkA -= 0xFA;
+		alienInstances[arg0].pitch -= 0xFA;
 	} else {
-		result = alienInstances[arg0].unkA + 0x96;
+		result = alienInstances[arg0].pitch + 0x96;
 		if (result > 0) {
-			alienInstances[arg0].unkA = 0;
+			alienInstances[arg0].pitch = 0;
 		} else {
-			alienInstances[arg0].unkA = result;
+			alienInstances[arg0].pitch = result;
 		}
 	}
 
 	jointLength = D_8014DD50[branchJoint].unk4;
-	horizontalOffset = (f32)(((f64)(f32)coss(alienInstances[arg0].unkA) / 32768.0) * (f64)jointLength);
+	horizontalOffset = (f32)(((f64)(f32)coss(alienInstances[arg0].pitch) / 32768.0) * (f64)jointLength);
 	verticalOffset = sqrtf((f32)(jointLength * jointLength) - (horizontalOffset * horizontalOffset));
 
-	if (alienInstances[arg0].unk4B == 0) {
+	if (alienInstances[arg0].secondaryAnimCounter == 0) {
 		result = func_80081F18_90EC8(arg0, 9, 6, joints, &D_802E1D00_2C4130);
 	} else {
 		result = func_80081F18_90EC8(arg0, 4, 6, joints, &D_802E1D24_2C4154);
@@ -2205,7 +2205,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 	default:
 		break;
 	case 0:
-		if (alienInstances[arg0].unk4B == 1) {
+		if (alienInstances[arg0].secondaryAnimCounter == 1) {
 			func_80088E40_97DF0(arg0, rightTip,
 				(s16)(D_8014DD50[rightLimb].unk0 + D_8014DD50[rightTip].unk0),
 				(s16)(D_8014DD50[rightLimb].unk2 + D_8014DD50[rightTip].unk2),
@@ -2214,8 +2214,8 @@ void func_802D923C_2BB66C(u8 arg0) {
 		}
 		break;
 	case 3:
-		if (alienInstances[arg0].unk4B == 0) {
-			heading = alienInstances[arg0].unk6 + 0x2000;
+		if (alienInstances[arg0].secondaryAnimCounter == 0) {
+			heading = alienInstances[arg0].facing + 0x2000;
 			velocityX = (f32)(((f64)(f32)sins(heading) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, leftLimb,
 				(s16)(D_8014DD50[branchJoint].unk0 + D_8014DD50[leftLimb].unk0),
@@ -2224,7 +2224,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 				(s32)velocityX, 0xF,
 				(s32)(f32)(((f64)(f32)coss(heading) / 32768.0) * -15.0));
 
-			heading = alienInstances[arg0].unk6 + 0x6000;
+			heading = alienInstances[arg0].facing + 0x6000;
 			velocityX = (f32)(((f64)(f32)sins(heading) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, tipChild,
 				(s16)(D_8014DD50[leftTip].unk0 + (D_8014DD50[middleJoint].unk0 + D_8014DD50[tipChild].unk0)),
@@ -2236,12 +2236,12 @@ void func_802D923C_2BB66C(u8 arg0) {
 		break;
 	case 6:
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B++;
+		alienInstances[arg0].secondaryAnimCounter++;
 		break;
 	}
 
-	if (((alienInstances[arg0].unk4B != 0) || (alienInstances[arg0].animCounter >= 5)) && !(D_80052A8C & 3)) {
-		alienInstances[arg0].unk6 = alienInstances[arg0].direction;
+	if (((alienInstances[arg0].secondaryAnimCounter != 0) || (alienInstances[arg0].animCounter >= 5)) && !(D_80052A8C & 3)) {
+		alienInstances[arg0].facing = alienInstances[arg0].direction;
 		func_80087C74_96C24(arg0);
 		if (gameState & 3) {
 			func_80128428_1373D8(&alienInstances[arg0],
@@ -2250,8 +2250,8 @@ void func_802D923C_2BB66C(u8 arg0) {
 				(s16)(s32)((f32)D_8014DD50[leftLimb].unk4 + horizontalOffset),
 				&worldX, &worldY, &worldZ);
 
-			velocityX = (f32)((f64)(f32)sins(alienInstances[arg0].unk6) / 32768.0);
-			velocityZ = (f32)-((f64)(f32)coss(alienInstances[arg0].unk6) / 32768.0);
+			velocityX = (f32)((f64)(f32)sins(alienInstances[arg0].facing) / 32768.0);
+			velocityZ = (f32)-((f64)(f32)coss(alienInstances[arg0].facing) / 32768.0);
 			CreateSpurtEffect((s16)worldX, (s16)(worldY - 0x28), (s16)worldZ,
 				(s8)(s32)(velocityX * 128.0f), 0, (s32)(velocityZ * 128.0f),
 				0x28, 0xA, 3, 0x32,
@@ -2263,8 +2263,8 @@ void func_802D923C_2BB66C(u8 arg0) {
 				(s16)(s32)((f32)D_8014DD50[leftTip].unk4 + horizontalOffset),
 				&worldX, &worldY, &worldZ);
 
-			velocityX = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x8000)) / 32768.0);
-			velocityZ = (f32)-((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x8000)) / 32768.0);
+			velocityX = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].facing + 0x8000)) / 32768.0);
+			velocityZ = (f32)-((f64)(f32)coss((u16)(alienInstances[arg0].facing + 0x8000)) / 32768.0);
 			CreateSpurtEffect((s16)worldX, (s16)(worldY - 0x28), (s16)worldZ,
 				(s8)(s32)(velocityX * 128.0f), 0, (s32)(velocityZ * 128.0f),
 				0x28, 0xA, 3, 0x32,
@@ -2274,7 +2274,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 
 	if (alienInstances[arg0].unk2C == 0) {
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ,
-			alienTypes[alienInstances[arg0].typeIndex].unkC, 6);
+			alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 6);
 	}
 }
 
@@ -2321,7 +2321,7 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 
 	func_80137468_146418(arg0, 0x26A);
 	alien = &alienInstances[arg0];
-	chain = D_8014DD50[alien->unkC].unkC;
+	chain = D_8014DD50[alien->rootJointIndex].unkC;
 	sp44 = D_8014DD50[chain].unkD;
 	sp42 = D_8014DD50[sp44].unkC;
 	if (alien->flags & ALIEN_FLAG_PLAYER) {
@@ -2331,7 +2331,7 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 		temp_v1 = alien->positionX - alien->targetX;
 		var_a0 = alien->positionZ - alien->targetZ;
 	}
-	alien->unk6 = Atan2s((f32)temp_v1, (f32)var_a0) + 0x8000;
+	alien->facing = Atan2s((f32)temp_v1, (f32)var_a0) + 0x8000;
 	if (alien->collisionFlags & 1) {
 		func_8008064C_8F5FC(arg0);
 	} else {
@@ -2349,9 +2349,9 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 	if (distance < 0x7D0) {
 		func_8008554C_944FC(arg0);
 	} else {
-		alien->unk4E = 1;
+		alien->hasClearShot = 1;
 	}
-	if ((distance >= 0x321) && (alien->unk4E != 0)) {
+	if ((distance >= 0x321) && (alien->hasClearShot != 0)) {
 		alien->flags |= ALIEN_FLAG_TARGET_PT;
 		alien->flags &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 		if (alien->flags & ALIEN_FLAG_PLAYER) {
@@ -2367,10 +2367,10 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 				func_80087188_96138(arg0, 1, 0x14);
 			}
 		}
-	} else if ((distance >= 0x191) || (alien->unk4E == 0)) {
+	} else if ((distance >= 0x191) || (alien->hasClearShot == 0)) {
 		alien->flags |= ALIEN_FLAG_CIRCLING;
 		alien->flags &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY);
-		if (!(alien->flags & ALIEN_FLAG_UNKD) && (distance < 0x3E8) && (alien->unk4E != 0)) {
+		if (!(alien->flags & ALIEN_FLAG_UNKD) && (distance < 0x3E8) && (alien->hasClearShot != 0)) {
 			alien->flags |= ALIEN_FLAG_UNKD;
 			alien->animCounter = 0;
 		}
@@ -2415,7 +2415,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		savedIndex = arg0;
 		func_80137468_146418(arg0, 0x193);
 		typeIndex = alienInstances[arg0].typeIndex;
-		rootJoint = D_8014DD50[alienInstances[arg0].unkC].unkC;
+		rootJoint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 		branchJoint = D_8014DD50[rootJoint].unkD;
 		branch = &D_8014DD50[branchJoint];
 		limbJoint = branch->unkC;
@@ -2429,7 +2429,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 			alienInstances[arg0].unk2C = 100;
 			ResetAlienWaitCounter(arg0);
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, type->unkC, 6);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, type->collisionRadius, 6);
 			func_80137468_146418(savedIndex, 0x10);
 			return;
 		}
@@ -2440,9 +2440,9 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		} else {
 			func_8008076C_8F71C(arg0);
 		}
-		alienInstances[arg0].unk6 = alienInstances[arg0].unk6 - alienInstances[arg0].unk2C * 150 + 0x3A98;
+		alienInstances[arg0].facing = alienInstances[arg0].facing - alienInstances[arg0].unk2C * 150 + 0x3A98;
 		if (alienInstances[arg0].unk2C == 50) {
-			heading = alienInstances[arg0].unk6;
+			heading = alienInstances[arg0].facing;
 			velocityX = (f32)(((f64)(f32)sins((u16)heading) / 32768.0) * 15.0);
 			velocityZ = (f32)(((f64)(f32)coss((u16)heading) / 32768.0) * -15.0);
 			func_80088E40_97DF0(arg0, limbJoint,
@@ -2453,19 +2453,19 @@ void func_802D9FE4_2BC414(u8 arg0) {
 				(s32)velocityZ);
 			alienInstances[arg0].targetIndex = StartFireEffect(alienInstances[arg0].positionX,
 				alienInstances[arg0].positionY + 0x46, alienInstances[arg0].positionZ,
-				type->unkC, alienInstances[arg0].unk2C, 0xF0, 0x78, 0);
+				type->collisionRadius, alienInstances[arg0].unk2C, 0xF0, 0x78, 0);
 		}
 		if (alienInstances[arg0].unk2C < 50) {
 			if (alienInstances[arg0].targetIndex != -3) {
-				MoveFireEffect(alien->positionX, (s16)(type->unk38 / 2 + alien->positionY), alien->positionZ, alien->targetIndex);
+				MoveFireEffect(alien->positionX, (s16)(type->collisionHeight / 2 + alien->positionY), alien->positionZ, alien->targetIndex);
 			}
 			if (func_800038E0_44E0() % 10 == 0) {
 				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY,
-					alienInstances[arg0].positionZ, type->unkC / 2, 6);
+					alienInstances[arg0].positionZ, type->collisionRadius / 2, 6);
 			}
 		}
 		if (alienInstances[arg0].unk2C == 1) {
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)((f64)(s16)type->unkC * 1.5), 6);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)((f64)(s16)type->collisionRadius * 1.5), 6);
 		}
 	}
 }
@@ -2484,7 +2484,7 @@ void func_802DA4CC_2BC8FC(u8 arg0) {
 
 	alien = &alienInstances[arg0];
 
-	index1 = D_8014DD50[alien->unkC].unkC;
+	index1 = D_8014DD50[alien->rootJointIndex].unkC;
 	index2 = D_8014DD50[index1].unkD;
 	sp26 = D_8014DD50[index2].unkC;
 	index3 = D_8014DD50[index2].unkD;
@@ -2523,7 +2523,7 @@ void func_802DA4CC_2BC8FC(u8 arg0) {
 	if (!(alien->flags & ALIEN_FLAG_UNKG)) {
 		if (func_80084FE8_93F98(arg0, 0x1000) && (squaredDist < 0xAFC80)) {
 			if (func_800871CC_9617C(arg0, 0, 0x14)) {
-				alien->unk4B = 0;
+				alien->secondaryAnimCounter = 0;
 				alien->flags |= ALIEN_FLAG_UNKG;
 				alien->unk1E = 0x14;
 			}
@@ -2551,7 +2551,7 @@ void func_802DA7CC_2BCBFC(u8 arg0) {
 	if (alienInstances[arg0].flags & ALIEN_FLAG_DEAD) {
 		return;
 	}
-	CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC, 0);
+	CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].collisionRadius, 0);
 	alienInstances[arg0].unk2C = 0;
 }
 
@@ -2563,7 +2563,7 @@ void func_802DA854_2BCC84(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	sp28[0] = arg1;
 	sp28[1] = arg2;
 	sp28[2] = arg3;
-	if (alienInstances[arg0].unk4B == 0) {
+	if (alienInstances[arg0].secondaryAnimCounter == 0) {
 		temp = func_80081F18_90EC8(arg0, 3, 5, sp28, &D_802E2040_2C4470);
 	} else {
 		temp = func_80081F18_90EC8(arg0, 3, 5, sp28, &D_802E2190_2C45C0);
@@ -2585,15 +2585,15 @@ void func_802DA910_2BCD40(u8 arg0) {
 		mult = 4;
 	}
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
-	if (alienInstances[arg0].unk4B == 0) {
+	if (alienInstances[arg0].secondaryAnimCounter == 0) {
 		speedLimit = alienTypes[typeIndex].defaultSpeed >> 1;
 	} else {
 		speedLimit = alienTypes[typeIndex].defaultSpeed;
 	}
 	if (alienInstances[arg0].speed < speedLimit) {
-		alienInstances[arg0].speed += alienTypes[typeIndex].unk3E * mult;
+		alienInstances[arg0].speed += alienTypes[typeIndex].acceleration * mult;
 	} else {
-		alienInstances[arg0].speed -= alienTypes[typeIndex].unk3E * mult;
+		alienInstances[arg0].speed -= alienTypes[typeIndex].acceleration * mult;
 	}
 }
 
@@ -2611,7 +2611,7 @@ void func_802DAA20_2BCE50(u8 arg0) {
 	s32 ret;
 	s32 distSq;
 
-	a1 = alienInstances[arg0].unkC;
+	a1 = alienInstances[arg0].rootJointIndex;
 	a2 = D_8014DD50[a1].unkC;
 	a3 = D_8014DD50[a2].unkC;
 
@@ -2647,16 +2647,16 @@ void func_802DAA20_2BCE50(u8 arg0) {
 		}
 
 		if (alienInstances[arg0].collisionCounter > 0 && alienInstances[arg0].collisionCounter < 70) {
-			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].unk4B == 1) {
-				alienInstances[arg0].unk4B = 1;
+			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].secondaryAnimCounter == 1) {
+				alienInstances[arg0].secondaryAnimCounter = 1;
 			} else {
-				alienInstances[arg0].unk4B = 0;
+				alienInstances[arg0].secondaryAnimCounter = 0;
 			}
 		} else {
-			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].unk4B == 0) {
-				alienInstances[arg0].unk4B = 0;
+			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].secondaryAnimCounter == 0) {
+				alienInstances[arg0].secondaryAnimCounter = 0;
 			} else {
-				alienInstances[arg0].unk4B = 1;
+				alienInstances[arg0].secondaryAnimCounter = 1;
 			}
 		}
 
@@ -2693,7 +2693,7 @@ void func_802DAD00_2BD130(u8 arg0) {
 	s16 rootJoint;
 
 	sp3A = alienInstances[arg0].parentIndex;
-	rootJoint = alienInstances[arg0].unkC;
+	rootJoint = alienInstances[arg0].rootJointIndex;
 	sp4A = D_8014DD50[rootJoint].unkC;
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
@@ -2703,18 +2703,18 @@ void func_802DAD00_2BD130(u8 arg0) {
 							 D_8014DD50[sp4A].unk4, &sp44.word, &sp40.word, &sp3C.word);
 
 		CreateColoredExplosionEffect(sp44.halves.low, sp40.halves.low, sp3C.halves.low,
-							alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+							alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
 		func_80088E10_97DC0(sp4A);
 		alienInstances[arg0].speed >>= 3;
 	} else {
 		func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &sp4E);
 		alienInstances[arg0].positionY -= 2;
-		alienInstances[arg0].unkA += 0xDC;
-		alienInstances[arg0].unk8 += 0x8C;
+		alienInstances[arg0].pitch += 0xDC;
+		alienInstances[arg0].roll += 0x8C;
 
 		if (alienInstances[arg0].unk2C == 1) {
 			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ,
-								alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+								alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
 
 			if (sp3A != 0xFF) {
 				if (alienInstances[sp3A].typeIndex == ALIEN_PROCESSOR) {
@@ -2742,7 +2742,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 
 	clearance = 0x190;
 	typeIndex = alienInstances[arg0].typeIndex;
-	jointIds.root = alienInstances[arg0].unkC;
+	jointIds.root = alienInstances[arg0].rootJointIndex;
 	jointIds.child.signedValue = D_8014DD50[jointIds.root].unkC;
 	childD1 = D_8014DD50[jointIds.child.signedValue & 0xFF].unkD;
 	jointIds.middle = D_8014DD50[childD1].unkC;
@@ -2813,7 +2813,7 @@ void func_802DAEBC_2BD2EC(u8 arg0) {
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF) {
 		func_80086164_95114(arg0, jointIds.root);
 		distSq = alienInstances[arg0].speed - 0xA0;
-		alienInstances[arg0].unkA = D_8014DD50[jointIds.root].unkAUnsigned;
+		alienInstances[arg0].pitch = D_8014DD50[jointIds.root].unkAUnsigned;
 		if (distSq < 0) {
 			alienInstances[arg0].speed = 0;
 		} else {
@@ -2850,7 +2850,7 @@ void func_802DB390_2BD7C0(u8 arg0) {
 	func_8008735C_9630C(arg0);
 	alien = &alienInstances[arg0];
 	alien->flags = (s32)(alien->flags & ~ALIEN_FLAG_UNK5);
-	alien->unk6 = (s16)alien->direction;
+	alien->facing = (s16)alien->direction;
 }
 
 // "brainblob" / jelly enemytypes 0x5 and 0x24 behavior/updates specs.unk48
@@ -2877,7 +2877,7 @@ void func_802DB3F0_2BD820(u8 arg0) {
 		alien->unk2C = func_800038E0_44E0() % 8;
 		temp = func_800038E0_44E0();
 		CreateWaterDropletsEffect(0x50,
-			alienTypes[alien->typeIndex].unkC,
+			alienTypes[alien->typeIndex].collisionRadius,
 			(u8)((temp % 6) + 6),
 			alien->positionX,
 			alien->positionY + 0x28,
@@ -2976,10 +2976,10 @@ void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 	value = (s32) (((f64) (f32) value / 32768.0) * ((f64) verticalSpeed * ((f64) (f32) sine / 32768.0)));
 
 	if (forwardOffset != 0) {
-		func_801022F4_1112A4((VehicleInstance *) alien, alien->unk6, (s16) forwardOffset);
+		func_801022F4_1112A4((VehicleInstance *) alien, alien->facing, (s16) forwardOffset);
 	}
 	if (value != 0) {
-		func_801022F4_1112A4((VehicleInstance *) alien, (s16) (alien->unk6 + 0x4000), (s16) value);
+		func_801022F4_1112A4((VehicleInstance *) alien, (s16) (alien->facing + 0x4000), (s16) value);
 	}
 
 	alien->unk48 *= 0.9;
@@ -2987,9 +2987,9 @@ void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 	value = GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8;
 	arg1 += value < waterLevel ? waterLevel : value;
 	if ((alien->velocityY + alien->positionY) < arg1) {
-		alien->unk48 += alienTypes[typeIndex].unk3E;
+		alien->unk48 += alienTypes[typeIndex].acceleration;
 	} else {
-		alien->unk48 -= alienTypes[typeIndex].unk3E;
+		alien->unk48 -= alienTypes[typeIndex].acceleration;
 	}
 
 	switch (arg2) {
@@ -3090,7 +3090,7 @@ void func_802DBF54_2BE384(u8 arg0) {
 
 	alien = &alienInstances[arg0];
 	typeIndex = alien->typeIndex;
-	skeletonRoot = alien->unkC;
+	skeletonRoot = alien->rootJointIndex;
 	rootJoint = D_8014DD50[skeletonRoot].unkC;
 	joint1 = D_8014DD50[rootJoint].unkD;
 	joint2 = D_8014DD50[joint1].unkC;
@@ -3124,13 +3124,13 @@ void func_802DBF54_2BE384(u8 arg0) {
 			offset[2] = 0xB9;
 			func_800A931C_B82CC((s8)joint3, offset, localPosition);
 			if (alien->flags & ALIEN_FLAG_Z) {
-				alienTypes[typeIndex].unk20 = localPosition[0] + 0xD;
-				alienTypes[typeIndex].unk22 = localPosition[1] + 0x37;
-				alienTypes[typeIndex].unk24 = localPosition[2] + 1;
+				alienTypes[typeIndex].gun1X = localPosition[0] + 0xD;
+				alienTypes[typeIndex].gun1Y = localPosition[1] + 0x37;
+				alienTypes[typeIndex].gun1Z = localPosition[2] + 1;
 			} else {
-				alienTypes[typeIndex].unk20 = localPosition[0] - 0xD;
-				alienTypes[typeIndex].unk22 = localPosition[1] + 0x35;
-				alienTypes[typeIndex].unk24 = localPosition[2] + 1;
+				alienTypes[typeIndex].gun1X = localPosition[0] - 0xD;
+				alienTypes[typeIndex].gun1Y = localPosition[1] + 0x35;
+				alienTypes[typeIndex].gun1Z = localPosition[2] + 1;
 			}
 
 			if (func_800871CC_9617C(arg0, 0, 0x64)) {
@@ -3180,7 +3180,7 @@ void func_802DBF54_2BE384(u8 arg0) {
 	func_8008554C_944FC(arg0);
 
 	if (func_80084FE8_93F98(arg0, 0x2000)) {
-		if (alien->unk4E == 0) {
+		if (alien->hasClearShot == 0) {
 			animationMode = 3;
 		} else if (distance < 0x320) {
 			animationMode = 2;
@@ -3226,7 +3226,7 @@ void func_802DC4D0_2BE900(u8 arg0) {
 	s16 effectIndex;
 
 	alien = &alienInstances[arg0];
-	rootJoint = alien->unkC;
+	rootJoint = alien->rootJointIndex;
 	chestJoint = D_8014DD50[rootJoint].unkC;
 	shoulderJoint = D_8014DD50[chestJoint].unkD;
 	shoulderNode = &D_8014DD50[shoulderJoint];
@@ -3246,14 +3246,14 @@ void func_802DC4D0_2BE900(u8 arg0) {
 			(s16)(limbNode->unk4 + shoulderNode->unk4), &worldX, &worldY, &worldZ);
 		CreateColoredExplosionEffect((s16)worldX, (s16)worldY, (s16)worldZ, 0x50, 0);
 
-		heading = alien->unk6 + 0x8000;
+		heading = alien->facing + 0x8000;
 		velocityX = (f32)(((f32)sins((u16)heading) / 32768.0) * 15.0);
 		velocityZ = (f32)(((f32)coss((u16)heading) / 32768.0) * -15.0);
 		limbFlags = func_8008916C_9811C(arg0, leftLimb);
 		effectIndex = CreateExplosionChunk((s16)worldX, (s16)worldY, (s16)worldZ, 0x40, -8,
-			alienTypes[alien->typeIndex].unkC,
+			alienTypes[alien->typeIndex].collisionRadius,
 			limbFlags, 1);
-		func_800C80F0_D70A0((u16)(0x4000 - alien->unk6), 0, 0, effectIndex);
+		func_800C80F0_D70A0((u16)(0x4000 - alien->facing), 0, 0, effectIndex);
 		func_800C8184_D7134((s16)velocityX, 0xF, (s16)velocityZ, effectIndex);
 		func_80088E10_97DC0(leftLimb);
 
@@ -3263,14 +3263,14 @@ void func_802DC4D0_2BE900(u8 arg0) {
 			(s16)(limbNode->unk4 + hipNode->unk4), &worldX, &worldY, &worldZ);
 		CreateColoredExplosionEffect((s16)worldX, (s16)worldY, (s16)worldZ, 0x50, 0);
 
-		heading = alien->unk6;
+		heading = alien->facing;
 		velocityX = (f32)(((f32)sins((u16)heading) / 32768.0) * 15.0);
 		velocityZ = (f32)(((f32)coss((u16)heading) / 32768.0) * -15.0);
 		limbFlags = func_8008916C_9811C(arg0, rightLimb);
 		effectIndex = CreateExplosionChunk((s16)worldX, (s16)worldY, (s16)worldZ, 0x40, -8,
-			alienTypes[alien->typeIndex].unkC,
+			alienTypes[alien->typeIndex].collisionRadius,
 			limbFlags, 1);
-		func_800C80F0_D70A0((u16)(0x4000 - alien->unk6), 0, 0, effectIndex);
+		func_800C80F0_D70A0((u16)(0x4000 - alien->facing), 0, 0, effectIndex);
 		func_800C8184_D7134((s16)velocityX, 0xF, (s16)velocityZ, effectIndex);
 		func_80088E10_97DC0(rightLimb);
 		alien->unk2C = 0x28;
@@ -3290,7 +3290,7 @@ void func_802DC4D0_2BE900(u8 arg0) {
 			}
 		}
 		CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ,
-			alienTypes[alien->typeIndex].unkC, 6);
+			alienTypes[alien->typeIndex].collisionRadius, 6);
 	}
 }
 
@@ -3312,7 +3312,7 @@ void func_802DCA14_2BEE44(u8 arg0) {
 
 	alien = &alienInstances[arg0];
 	if (alien->flags & ALIEN_FLAG_UNKD) {
-		rootJoint = D_8014DD50[alien->unkC].unkC;
+		rootJoint = D_8014DD50[alien->rootJointIndex].unkC;
 		joint1 = D_8014DD50[rootJoint].unkC;
 		joint3 = D_8014DD50[rootJoint].unkD;
 		joint2 = D_8014DD50[joint1].unkC;
@@ -3385,7 +3385,7 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 
 	result = 0;
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKE) {
-		rootJoint = alienInstances[arg0].unkC;
+		rootJoint = alienInstances[arg0].rootJointIndex;
 		rootNode = &D_8014DD50[rootJoint];
 		joint1 = rootNode->unkC;
 		joint2 = D_8014DD50[joint1].unkC;
@@ -3415,18 +3415,18 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 		if ((alienInstances[arg0].animCounter == 2) && (rootNode->unkE == 2)) {
 			D_8014ED42 = func_800879A4_96954(arg0, 100, 0);
 			if (D_8014ED42 != 0) {
-				func_80122524_1314D4((EntityInstance *)D_80052B34, weaponTable[61].unk2 * 4, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
-				directionX = (f64)(f32)sins((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
-				directionZ = -((f64)(f32)coss((u16)(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+				func_80122524_1314D4((EntityInstance *)D_80052B34, weaponTable[61].baseDamage * 4, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+				directionX = (f64)(f32)sins((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0;
+				directionZ = -((f64)(f32)coss((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 				if (D_80052B34->typeIndex == VEHICLE_ADAM) {
-					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 100.0f);
+					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].facing, 0, 100.0f);
 					func_80137468_146418(arg0, 0x134);
 					func_80137468_146418(arg0, 2);
 					if ((gameState & 3) == 3) {
 						CreateSpurtEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, directionX * 127.0f, -0x50, directionZ * 127.0f, 0xB4, 5, 0x10, 0x80, 0xFF, 0, 0, 0xFF);
 					}
 				} else {
-					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].unk6, 0, 60.0f);
+					func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].facing, 0, 60.0f);
 					func_80137468_146418(arg0, 0x135);
 					CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, directionX * 127.0f, -0x50, directionZ * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 				}
@@ -3507,9 +3507,9 @@ s32 func_802DD408_2BF838(u8 arg0, u16 arg1)
 	diffX = D_80052B34->positionX - alien->positionX;
 	diffZ = D_80052B34->positionZ - alien->positionZ;
 	firstHeading = Atan2s((f32)diffX, (f32)diffZ);
-	heading = (-(Atan2s((f32)diffX, (f32)diffZ) - alien->unk6 + 0x8000)) < (firstHeading - alien->unk6 + 0x8000)
-				  ? Atan2s((f32)diffX, (f32)diffZ) - alien->unk6 + 0x8000
-				  : -(Atan2s((f32)diffX, (f32)diffZ) - alien->unk6 + 0x8000);
+	heading = (-(Atan2s((f32)diffX, (f32)diffZ) - alien->facing + 0x8000)) < (firstHeading - alien->facing + 0x8000)
+				  ? Atan2s((f32)diffX, (f32)diffZ) - alien->facing + 0x8000
+				  : -(Atan2s((f32)diffX, (f32)diffZ) - alien->facing + 0x8000);
 	if (heading < arg1)
 	{
 		return 1;
@@ -3563,7 +3563,7 @@ void func_802DD668_2BFA98(u8 arg0) {
 	AlienType *alienType;
 
 	typeIndex = alienInstances[arg0].typeIndex;
-	rootJoint = alienInstances[arg0].unkC;
+	rootJoint = alienInstances[arg0].rootJointIndex;
 	childJoint = D_8014DD50[rootJoint].unkC;
 	leafJoint = D_8014DD50[childJoint].unkD;
 	playerDistance = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)&alienInstances[arg0]);
@@ -3650,8 +3650,8 @@ void func_802DD668_2BFA98(u8 arg0) {
 					} else if (func_80080840_8F7F0(arg0, 0xC8) != 0) {
 						alienInstances[arg0].speed = 0;
 						func_80080A54_8FA04(arg0, -0x129C, 0x4A03);
-						alienInstances[arg0].desiredDirection = alienInstances[arg0].unk6;
-						alienInstances[arg0].direction = alienInstances[arg0].unk6;
+						alienInstances[arg0].desiredDirection = alienInstances[arg0].facing;
+						alienInstances[arg0].direction = alienInstances[arg0].facing;
 					} else {
 						func_8008064C_8F5FC(arg0);
 					}
@@ -3951,7 +3951,7 @@ void func_802DDFF0_2C0420(u8 arg0)
 		alienInstances[arg0].animCounter = 0;
 		return;
 	}
-	scratch = alienInstances[arg0].unkC;
+	scratch = alienInstances[arg0].rootJointIndex;
 	rootJoint = D_8014DD50[scratch].unkC;
 	joint2 = D_8014DD50[rootJoint].unkC;
 	result = D_8014DD50[joint2].unkC;
@@ -3990,13 +3990,13 @@ void func_802DDFF0_2C0420(u8 arg0)
 	{
 		func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[rootJoint].unk0, D_8014DD50[rootJoint].unk2, D_8014DD50[rootJoint].unk4, &worldX, &worldY, &worldZ);
 		CreateColoredExplosionEffect(worldX, worldY, worldZ, 0x64, 0);
-		scratch = alienInstances[arg0].unk6;
+		scratch = alienInstances[arg0].facing;
 		scratch += 0x4000;
 		velocityX = (f32)((f32)sins(scratch) / 32768.0 * 15.0);
 		velocityZ = (f32)((f32)coss(scratch) / 32768.0 * -15.0);
 		scratch = func_8008916C_9811C(arg0, rootJoint);
-		effectIndex = CreateExplosionChunk(worldX, worldY, worldZ, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, scratch, 1);
-		scratch = 0x4000 - alienInstances[arg0].unk6;
+		effectIndex = CreateExplosionChunk(worldX, worldY, worldZ, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, scratch, 1);
+		scratch = 0x4000 - alienInstances[arg0].facing;
 		func_800C80F0_D70A0(scratch & 0xFFFF, 0, 0, effectIndex);
 		func_800C820C_D71BC(0, 0, 0, effectIndex);
 		func_800C8184_D7134((s16)velocityX, 5, (s16)velocityZ, effectIndex);
@@ -4007,8 +4007,8 @@ void func_802DDFF0_2C0420(u8 arg0)
 		if (((alienInstances[arg0].unk2C % 6) == 0) && (gameState & 3))
 		{
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[rootJoint].unk0, (s16) (D_8014DD50[rootJoint].unk2 - 0x8000), D_8014DD50[rootJoint].unk4, &worldX, &worldY, &worldZ);
-			velocityX = (f32)((f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
-			velocityZ = (f32)(-((f32)coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0));
+			velocityX = (f32)((f32)sins(alienInstances[arg0].facing + 0x4000) / 32768.0);
+			velocityZ = (f32)(-((f32)coss(alienInstances[arg0].facing + 0x4000) / 32768.0));
 			scratch = func_800038E0_44E0() % 80;
 			CreateSpurtEffect(worldX, worldY, worldZ, (s8) ((s32) (velocityX * 128.0f)), 0, (s32) (velocityZ * 128.0f), 0x28, 0xA, 0x14, 0x32, 0, 0xB4 - scratch, 0x32, 0xFF);
 		}
@@ -4023,7 +4023,7 @@ void func_802DDFF0_2C0420(u8 arg0)
 	if (result == 8)
 	{
 		alienInstances[arg0].unk2C = 0;
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16) (alienTypes[alienInstances[arg0].typeIndex].unkC >> 1), 0);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16) (alienTypes[alienInstances[arg0].typeIndex].collisionRadius >> 1), 0);
 	}
 }
 
@@ -4044,11 +4044,11 @@ void func_802DE584_2C09B4(u8 arg0) {
 	alien = &alienInstances[arg0];
 	parentAlien = &alienInstances[alien->parentIndex];
 	typeIndex = alien->typeIndex;
-	rootJoint = D_8014DD50[alien->unkC].unkC;
+	rootJoint = D_8014DD50[alien->rootJointIndex].unkC;
 	sp82 = D_8014DD50[rootJoint].unkC;
 	sp80 = D_8014DD50[sp82].unkD;
 	alienTypes[0x1B].turnRate = 0x400;
-	alienTypes[0x1B].unk3E = 0x400;
+	alienTypes[0x1B].acceleration = 0x400;
 
 	if (alienTypes[typeIndex].bodyHeight >= 0xC9) {
 		alienTypes[typeIndex].bodyHeight -= 10;
@@ -4070,16 +4070,16 @@ void func_802DE584_2C09B4(u8 arg0) {
 		s32 halfX;
 
 		alienTypes[0x1B].defaultSpeed = 0xA00;
-		alien->targetX = parentAlien->unk24Signed;
-		alien->targetZ = parentAlien->unk26Signed;
+		alien->targetX = parentAlien->bossTargetX;
+		alien->targetZ = parentAlien->bossTargetZ;
 		alien->flags &= ~ALIEN_FLAG_PLAYER;
 
-		xDiff = alien->positionX - parentAlien->unk24Signed;
+		xDiff = alien->positionX - parentAlien->bossTargetX;
 		if (-xDiff < xDiff) { rootJoint = xDiff; } else { rootJoint = -xDiff; }
 		halfX = rootJoint;
 		if (!halfX) {}
 		halfX >>= 1;
-		zDiff = alien->positionZ - parentAlien->unk26Signed;
+		zDiff = alien->positionZ - parentAlien->bossTargetZ;
 		if (-zDiff < zDiff) { absZ = zDiff; } else { absZ = -zDiff; }
 		zDiff = absZ >> 1;
 		xDiff = (s32)sqrtf((f32)(halfX * halfX + zDiff * zDiff)) * 2;
@@ -4105,7 +4105,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 	func_8008076C_8F71C(arg0);
 
 	if (alienTypes[typeIndex].bodyHeight < 0xDC &&
-		func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < vehicleTypes[D_80052B34->typeIndex].unkC + 500 &&
+		func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < vehicleTypes[D_80052B34->typeIndex].collisionRadius + 500 &&
 		func_80084FE8_93F98(arg0, 0x7D0) != 0) {
 		f32 sp60;
 		s32 pad58;
@@ -4117,8 +4117,8 @@ void func_802DE584_2C09B4(u8 arg0) {
 		}
 		func_80122524_1314D4(D_80052B34, 0xC8, alien->positionX, alien->positionZ);
 		func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 0x64, 0, 0);
-		sp64 = (f32)((f64)(f32)sins(alien->unk6 + 0x4000) / 32768.0);
-		sp60 = (f32)(-((f32)coss(alien->unk6 + 0x4000) / 32768.0));
+		sp64 = (f32)((f64)(f32)sins(alien->facing + 0x4000) / 32768.0);
+		sp60 = (f32)(-((f32)coss(alien->facing + 0x4000) / 32768.0));
 		CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ,
 			(s8)(s32)(sp64 * 127.0f), 0x50,
 			(s32)(sp60 * 127.0f),
@@ -4174,8 +4174,8 @@ void func_802DEB5C_2C0F8C(u8 arg0) {
 
 		func_80137468_146418(arg0, 0x25);
 
-		alienInstances[arg0].unk6 = alienInstances[arg0].direction;
-		rootJoint = D_8014DD50[alienInstances[arg0].unkC].unkC;
+		alienInstances[arg0].facing = alienInstances[arg0].direction;
+		rootJoint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 		childJoint = D_8014DD50[rootJoint].unkD;
 		if (D_8014DD50[rootJoint].unk8Unsigned >= 0x7D1) {
 			D_8014DD50[rootJoint].unk8Unsigned -= 0x7D0;
@@ -4184,9 +4184,9 @@ void func_802DEB5C_2C0F8C(u8 arg0) {
 
 		func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &groundHeight);
 
-		if ((alienInstances[arg0].collisionFlags & 0xE) || ((alienInstances[arg0].positionY - alienTypes[typeIndex].unkC) < groundHeight)) {
-			if (alienInstances[arg0].unk3F != 0xFF) {
-				func_800765C4_85574(alienInstances[arg0].unk3F);
+		if ((alienInstances[arg0].collisionFlags & 0xE) || ((alienInstances[arg0].positionY - alienTypes[typeIndex].collisionRadius) < groundHeight)) {
+			if (alienInstances[arg0].missionSubjectId != 0xFF) {
+				func_800765C4_85574(alienInstances[arg0].missionSubjectId);
 			}
 			func_80088760_97710(&alienInstances[arg0]);
 			func_80124B5C_133B0C(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x3E8, 0x100);
@@ -4242,10 +4242,10 @@ void func_802DEDE4_2C1214(u8 arg0) {
 		child->positionY = worldY;
 		child->positionZ = worldZ;
 
-		orientation = parent->unk6;
-		child->unkA = 0xFA0;
+		orientation = parent->facing;
+		child->pitch = 0xFA0;
 		child->direction = orientation;
-		child->unk6 = orientation;
+		child->facing = orientation;
 		child->speed = alienTypes[10].defaultSpeed * 3;
 		child->flags |= ALIEN_FLAG_X;
 		child->parentIndex = arg0;
@@ -4272,14 +4272,14 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 	f32 cosComponent;
 
 	parent = &alienInstances[alienInstances[arg0].parentIndex];
-	rootJoint = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	rootJoint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	leftJoint = D_8014DD50[rootJoint].unkC;
 	leftChildJoint = D_8014DD50[leftJoint].unkD;
 	if (parent->flags & ALIEN_FLAG_UNKG) {
 		if (alienInstances[arg0].unk48 != 0) {
 			if (alienInstances[arg0].unk48 >= 0xA1) {
 				phase = 0xC8 - alienInstances[arg0].unk48;
-				alienInstances[arg0].unk4C = (s16)((f32)sins((phase << 14) / 0x28) / 32768.0 * 10.0);
+				alienInstances[arg0].modelYOffset = (s16)((f32)sins((phase << 14) / 0x28) / 32768.0 * 10.0);
 				if (D_8014DD50[rootJoint].unk6Unsigned != 0) {
 					if (D_8014DD50[rootJoint].unk6Unsigned < 0x8000) {
 						D_8014DD50[rootJoint].unk6Unsigned -= 0x1F4;
@@ -4294,13 +4294,13 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 					func_80081C84_90C34(leftChildJoint, &D_802E2E68_2C5298);
 				}
 			} else if (alienInstances[arg0].unk48 < 0x29) {
-				alienInstances[arg0].unk4C = (s16)(-((f32)sins((alienInstances[arg0].unk48 << 14) / 0x28) / 32768.0) * 10.0);
+				alienInstances[arg0].modelYOffset = (s16)(-((f32)sins((alienInstances[arg0].unk48 << 14) / 0x28) / 32768.0) * 10.0);
 			} else {
 				phase = 0xA0 - alienInstances[arg0].unk48;
 				phase %= 20;
 				func_80128428_1373D8(&alienInstances[arg0], -15, -110, -30, &worldX, &worldY, &worldZ);
-				sinComponent = (f32)((f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
-				cosComponent = (f32)(-((f32)coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0));
+				sinComponent = (f32)((f32)sins(alienInstances[arg0].facing + 0x4000) / 32768.0);
+				cosComponent = (f32)(-((f32)coss(alienInstances[arg0].facing + 0x4000) / 32768.0));
 				if ((u32)(phase % 8) < 1U) {
 					func_800DEA08_ED9B8((s16)((f32)worldX + sinComponent * 500.0f), (s16)worldY, (s16)((f32)worldZ + cosComponent * 500.0f), 0x50, 0xC, 0xC, 0x1E, 0x3C, 0xF0, 0xC8, 0x14);
 				}
@@ -4308,7 +4308,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 					func_80081C84_90C34(leftJoint, &D_802E2E38_2C5268);
 					func_80081C84_90C34(leftChildJoint, &D_802E2E38_2C5268);
 					func_802DEDE4_2C1214(arg0);
-					alienInstances[arg0].unk4C -= 3;
+					alienInstances[arg0].modelYOffset -= 3;
 					CreateSpurtEffect((s16)((f32)worldX + sinComponent * 400.0f), (s16)worldY, (s16)((f32)worldZ + cosComponent * 400.0f), (s8)(s32)(127.0f * sinComponent), -30, (s32)(127.0f * cosComponent), 0xFF, 6, 0x10, 0x28, 0xF0, 0xC8, 0x14, 0xFF);
 					func_80137468_146418(arg0, 1);
 				}
@@ -4320,7 +4320,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 			alienInstances[arg0].unk48--;
 		} else {
 			parent->flags &= ~ALIEN_FLAG_UNKG;
-			alienInstances[arg0].unk4C = 0;
+			alienInstances[arg0].modelYOffset = 0;
 		}
 	} else {
 		func_80081C84_90C34(leftJoint, &D_802E2E38_2C5268);
@@ -4364,10 +4364,10 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_FACING_LOCKED;
 		alienInstances[arg0].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY);
 		D_8013D8C0_14C870[0] = 5;
-		alienInstances[arg0].direction = alienInstances[arg0].unk6;
+		alienInstances[arg0].direction = alienInstances[arg0].facing;
 	}
 
-	rootJoint = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	rootJoint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp2A = D_8014DD50[rootJoint].unkC;
 	rightJoint1 = D_8014DD50[rootJoint].unkD;
 	sp28 = D_8014DD50[sp2A].unkD;
@@ -4393,7 +4393,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 
 		if (parent->flags & ALIEN_FLAG_UNKF) {
 			alienTypes[27].defaultSpeed = 0xA00;
-			alienTypes[27].unk3E = 0x400;
+			alienTypes[27].acceleration = 0x400;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNK5;
 			func_8008064C_8F5FC(arg0);
 
@@ -4402,7 +4402,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 			} else if (func_80084FE8_93F98(arg0, 0x800) == 0) {
 				parent->flags &= ~ALIEN_FLAG_UNKF;
 				alienTypes[27].defaultSpeed = 0x1C0;
-				alienTypes[27].unk3E = 0x10;
+				alienTypes[27].acceleration = 0x10;
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNK5;
 				alienInstances[arg0].unk2C = (func_800038E0_44E0() % 100) + 50;
 			}
@@ -4439,7 +4439,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_UNK5;
 		parent->flags &= ~ALIEN_FLAG_UNKF;
 		alienTypes[27].defaultSpeed = 0x1C0;
-		alienTypes[27].unk3E = 0x10;
+		alienTypes[27].acceleration = 0x10;
 	}
 }
 
@@ -4478,28 +4478,28 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 			alien->flags &= ~ALIEN_FLAG_UNKE;
 			func_80122524_1314D4(D_80052B34, 1000, alien->positionX, alien->positionZ);
 			if (D_80052B34->typeIndex == VEHICLE_ALPHA_I) {
-				angle = alien->unk6;
+				angle = alien->facing;
 				func_80102DDC_111D8C(D_80052B34, angle, 0xFA0, 20.0f);
 			} else {
-				angle = alien->unk6;
+				angle = alien->facing;
 				func_80102DDC_111D8C(D_80052B34, angle, 0xFA0, 20.0f);
 			}
 			func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 100, 0, 0);
 
-			particleX = (f32)((f64)(f32)sins(alien->unk6 + 0x4000) / 32768.0);
+			particleX = (f32)((f64)(f32)sins(alien->facing + 0x4000) / 32768.0);
 			CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ,
 				(s8)(s32)(particleX * 127.0f), 0x50,
-				(s32)((f32)(-((f64)(f32)coss(alien->unk6 + 0x4000) / 32768.0)) * 127.0f),
+				(s32)((f32)(-((f64)(f32)coss(alien->facing + 0x4000) / 32768.0)) * 127.0f),
 				0x96, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 
 			func_80137468_146418(arg0, 0x258);
 
 			D_80052B34->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
-			D_80052B34->unk24 = 1000 - (func_800038E0_44E0() % 2000);
-			D_80052B34->unk26 = 1000 - (func_800038E0_44E0() % 2000);
+			D_80052B34->rollVelocity = 1000 - (func_800038E0_44E0() % 2000);
+			D_80052B34->pitchVelocity = 1000 - (func_800038E0_44E0() % 2000);
 		}
 
-		parentJoint = alien->unkC;
+		parentJoint = alien->rootJointIndex;
 		childJoint = D_8014DD50[parentJoint].unkC;
 		joints[1] = parentJoint;
 		joints[0] = childJoint;
@@ -4514,17 +4514,17 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 
 		if (func_80084FE8_93F98(arg0, 0x200)) {
 			if (alien->animCounter == 2 || animationResult == 2 || (grandparent->flags & ALIEN_FLAG_UNKF)) {
-				angle = D_8014DD50[alien->unkC].unkA;
+				angle = D_8014DD50[alien->rootJointIndex].unkA;
 				index = alien->typeIndex;
 				y = D_8014DD50[childJoint].unk2;
 				z = D_8014DD50[childJoint].unk4;
-				alienTypes[index].unk2C = D_8014DD50[childJoint].unk0;
+				alienTypes[index].gun2X = D_8014DD50[childJoint].unk0;
 				x = D_8014DD50[childJoint].unk0;
-				alienTypes[index].unk2E = (s32)(((f64)y * ((f64)(f32)coss(angle) / 32768.0)) - (((f64)(f32)sins(angle) / 32768.0) * (f64)z));
-				alienTypes[index].unk30 = (s32)(((f64)y * ((f64)(f32)sins(angle) / 32768.0)) + (((f64)(f32)coss(angle) / 32768.0) * (f64)z));
+				alienTypes[index].gun2Y = (s32)(((f64)y * ((f64)(f32)coss(angle) / 32768.0)) - (((f64)(f32)sins(angle) / 32768.0) * (f64)z));
+				alienTypes[index].gun2Z = (s32)(((f64)y * ((f64)(f32)sins(angle) / 32768.0)) + (((f64)(f32)coss(angle) / 32768.0) * (f64)z));
 				angle += (u16)D_8014DD50[childJoint].unkA;
-				alienTypes[index].unk2E = (s32)((-150.0 * ((f64)(f32)coss(angle) / 32768.0) - 1000.0 * ((f64)(f32)sins(angle) / 32768.0)) + (f64)alienTypes[index].unk2E);
-				alienTypes[index].unk30 = (s32)((-150.0 * ((f64)(f32)sins(angle) / 32768.0) + 1000.0 * ((f64)(f32)coss(angle) / 32768.0)) + (f64)alienTypes[index].unk30);
+				alienTypes[index].gun2Y = (s32)((-150.0 * ((f64)(f32)coss(angle) / 32768.0) - 1000.0 * ((f64)(f32)sins(angle) / 32768.0)) + (f64)alienTypes[index].gun2Y);
+				alienTypes[index].gun2Z = (s32)((-150.0 * ((f64)(f32)sins(angle) / 32768.0) + 1000.0 * ((f64)(f32)coss(angle) / 32768.0)) + (f64)alienTypes[index].gun2Z);
 				if (func_800879A4_96954(arg0, 0x3C, 1)) {
 					alien->flags |= ALIEN_FLAG_UNKE;
 				}
@@ -4539,13 +4539,13 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 				alien->flags |= ALIEN_FLAG_UNKD;
 				alien->animCounter = 0;
 				index = alien->typeIndex;
-				childJoint = D_8014DD50[alien->unkC].unkC;
+				childJoint = D_8014DD50[alien->rootJointIndex].unkC;
 				y = D_8014DD50[childJoint].unk2;
 				z = D_8014DD50[childJoint].unk4;
-				alienTypes[index].unk20 = D_8014DD50[childJoint].unk0;
+				alienTypes[index].gun1X = D_8014DD50[childJoint].unk0;
 				x = D_8014DD50[childJoint].unk0;
-				alienTypes[index].unk22 = (s32)(((f64)y * ((f64)(f32)coss(0xD000) / 32768.0)) - (((f64)(f32)sins(0xD000) / 32768.0) * (f64)z));
-				alienTypes[index].unk24 = (s32)(((f64)y * ((f64)(f32)sins(0xD000) / 32768.0)) + (((f64)(f32)coss(0xD000) / 32768.0) * (f64)z));
+				alienTypes[index].gun1Y = (s32)(((f64)y * ((f64)(f32)coss(0xD000) / 32768.0)) - (((f64)(f32)sins(0xD000) / 32768.0) * (f64)z));
+				alienTypes[index].gun1Z = (s32)(((f64)y * ((f64)(f32)sins(0xD000) / 32768.0)) + (((f64)(f32)coss(0xD000) / 32768.0) * (f64)z));
 				func_80128504_1374B4(alien, 0, &x, &y, &z);
 				D_802E2E10_2C5240.unkA = 0x3000 - func_80003680_4280((f32)(D_80052B34->positionY - y + 200) / 1000.0f);
 			}
@@ -4576,7 +4576,7 @@ void func_802E02CC_2C26FC(u8 arg0) {
 	s16 pad[4];
 	SignedWord randomValue;
 
-	sp7A = alienInstances[arg0].unkC;
+	sp7A = alienInstances[arg0].rootJointIndex;
 	sp78 = alienInstances[arg0].typeIndex;
 
 	tempValue = func_800860CC_9507C(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ);
@@ -4585,9 +4585,9 @@ void func_802E02CC_2C26FC(u8 arg0) {
 	func_80085F68_94F18(arg0, sp7A, 0xFA0);
 
 	if (alienInstances[arg0].unk3C != 0 && alienInstances[arg0].unk1E == 0) {
-		alienInstances[arg0].unkA = (alienInstances[arg0].unk3C % 2) * 1000;
+		alienInstances[arg0].pitch = (alienInstances[arg0].unk3C % 2) * 1000;
 
-		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].unk20, alienTypes[sp78].unk22 + 0x14, alienTypes[sp78].unk24 - 0x64, &sp74, &sp70.word, &sp6C);
+		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].gun1X, alienTypes[sp78].gun1Y + 0x14, alienTypes[sp78].gun1Z - 0x64, &sp74, &sp70.word, &sp6C);
 
 		tempValue = GetTerrainHeightFixed(sp74, sp6C) >> 8;
 		CreateLightningEffect(sp74, sp70.halves.low, sp6C, sp74, tempValue, sp6C, 1);
@@ -4605,21 +4605,21 @@ void func_802E02CC_2C26FC(u8 arg0) {
 	}
 
 	if (alienInstances[arg0].unk26 != 0) {
-		alienInstances[arg0].unkA = 0;
+		alienInstances[arg0].pitch = 0;
 
 		if (alienInstances[arg0].unk1E != 0) {
 			alienInstances[arg0].unk1E = alienInstances[arg0].unk1E - 1;
-			if (alienInstances[arg0].unkA != 0) {
-				alienInstances[arg0].unkA = alienInstances[arg0].unkA + 0xC8;
+			if (alienInstances[arg0].pitch != 0) {
+				alienInstances[arg0].pitch = alienInstances[arg0].pitch + 0xC8;
 			}
 		} else {
 			func_800868A4_95854(arg0, 0, -(u16)D_8014DD50[sp7A].unk6, D_8014DD50[sp7A].unkA);
 			func_80135D44_144CF4(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 3.0f);
 
-			sp68 = (f32)((f64)(f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
-			sp64 = (f32)-((f64)(f32)coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
+			sp68 = (f32)((f64)(f32)sins(alienInstances[arg0].facing + 0x4000) / 32768.0);
+			sp64 = (f32)-((f64)(f32)coss(alienInstances[arg0].facing + 0x4000) / 32768.0);
 
-			func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].unk20, alienTypes[sp78].unk22, alienTypes[sp78].unk24, &sp74, &sp70.word, &sp6C);
+			func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].gun1X, alienTypes[sp78].gun1Y, alienTypes[sp78].gun1Z, &sp74, &sp70.word, &sp6C);
 
 			CreateDirectionalSparksEffect(sp74, sp70.halves.low, sp6C, (s8)(s32)(sp68 * 127.0f), 0x28, (s32)(sp64 * 127.0f), 0x64, 0x4B, 0xA, 6, 0xFF, 0xFF, 0xFF);
 
@@ -4627,7 +4627,7 @@ void func_802E02CC_2C26FC(u8 arg0) {
 
 			alienInstances[arg0].unk26--;
 			alienInstances[arg0].unk1E = 0xA;
-			alienInstances[arg0].unkA = -0xFA0;
+			alienInstances[arg0].pitch = -0xFA0;
 		}
 	} else {
 		alienInstances[arg0].unk3C = 0x28;
@@ -4682,7 +4682,7 @@ void func_802E0958_2C2D88(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
 		alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC, 2);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].collisionRadius, 2);
 		alienInstances[arg0].unk2C = 0x64;
 		func_80137468_146418(arg0, 0x11);
 	}
@@ -4700,7 +4700,7 @@ void func_802E0958_2C2D88(u8 arg0) {
 	}
 
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF) {
-		if (func_8008AAFC_99AAC(arg0, (s32)((f64)alienTypes[typeIndex].unkC * 1.5), 5)) {
+		if (func_8008AAFC_99AAC(arg0, (s32)((f64)alienTypes[typeIndex].collisionRadius * 1.5), 5)) {
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKF;
 			alienInstances[arg0].unk2C = 0x10;
 		}
@@ -4717,11 +4717,11 @@ void func_802E0B08_2C2F38(u8 arg0) {
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].unkC * 1.5), 2);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].collisionRadius * 1.5), 2);
 		func_80137468_146418(arg0, 0x11);
 	}
 
-	func_8008AAFC_99AAC(arg0, (s32)(alienTypes[alienInstances[arg0].typeIndex].unkC * 1.5), 5);
+	func_8008AAFC_99AAC(arg0, (s32)(alienTypes[alienInstances[arg0].typeIndex].collisionRadius * 1.5), 5);
 
 	if (alienInstances[arg0].unk2C == 1) {
 		grandparent->flags |= ALIEN_FLAG_UNKF;
