@@ -1038,7 +1038,7 @@ typedef struct {
 	/* 0x3C */ s16 fuel; // fuel (US unk3C) (src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
 	/* 0x40 */ s16 roadTargetX;
-	/* 0x42 */ s16 unk42;
+	/* 0x42 */ s16 roadTargetZ;
 	/* 0x44 */ u8 unk44; // direction bitmask (1=N, 2=S, 4=W, 8=E) ?
 	/* 0x45 */ u8 unk45;
 	union {
