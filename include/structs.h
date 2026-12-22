@@ -1577,7 +1577,7 @@ typedef struct {
 	/* 0x38 */ s16 height; // (US unk38) (src: GUESS, medium)
 	/* 0x3A */ u16 hitPoints;
 	/* 0x3C */ s16 arcOfFire;
-	/* 0x3E */ u8 unk3E;
+	/* 0x3E */ u8 acceleration;
 	/* 0x3F */ u8 pad3F;
 	/* 0x40 */ s16 maxSpeed; // (US unk40) (src: GUESS, high)
 	/* 0x42 */ s16 minSpeed; // (US unk42) (src: GUESS, high)

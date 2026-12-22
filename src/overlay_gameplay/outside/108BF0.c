@@ -3813,7 +3813,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 
 			if (typeFlags != 0 && !(currentControllerStates[0].button & BUTTON_R)) {
 				trig = sins((u16)arg0->pitch);
-				sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->unk3E * D_801591F0)) * 0.0833333333);
+				sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->acceleration * D_801591F0)) * 0.0833333333);
 
 				trig = coss((u16)arg0->facing);
 				func_801027E8_111798(arg0,
@@ -3822,7 +3822,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 					(f32)(((f64)(f32)sins((u16)arg0->facing) / 32768.0) * (f64)sp2C));
 
 				trig = sins((u16)arg0->roll);
-				sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->unk3E * D_801591F0)) * 0.0833333333);
+				sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->acceleration * D_801591F0)) * 0.0833333333);
 
 				trig = sins((u16)arg0->facing);
 				func_801027E8_111798(arg0,
@@ -3908,14 +3908,14 @@ void func_80104E00_113DB0(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 
 		trig = sins((u16)arg0->pitch);
-		sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->unk3E * D_801591F0)) / 12.0);
+		sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->acceleration * D_801591F0)) / 12.0);
 
 		trig = coss((u16)arg0->facing);
 		func_80102D00_111CB0(arg0, (f32)(((f64)(f32)trig / 32768.0) * (f64)sp2C), 0.0f,
 							(f32)(((f64)(f32)sins((u16)arg0->facing) / 32768.0) * (f64)sp2C));
 
 		trig = sins((u16)arg0->roll);
-		sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->unk3E * D_801591F0)) / 12.0);
+		sp2C = (f32)((((f64)(f32)trig / 32768.0) * (f64)((f32)(u32)type->acceleration * D_801591F0)) / 12.0);
 
 		trig = sins((u16)arg0->facing);
 		func_80102D00_111CB0(arg0, (f32)(((f64)(f32)trig / 32768.0) * (f64)sp2C), 0.0f,
@@ -4125,7 +4125,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			}
 		}
 	}
-	steering = ((D_801591EC * D_80158E58 * ((f32)(u32)type->unk3E * D_801591F0)) * (f32)((u32)type->unk3E + 40.0)) / ((vehicle->speed >= 0 ? vehicle->speed : -vehicle->speed) + 30.0);
+	steering = ((D_801591EC * D_80158E58 * ((f32)(u32)type->acceleration * D_801591F0)) * (f32)((u32)type->acceleration + 40.0)) / ((vehicle->speed >= 0 ? vehicle->speed : -vehicle->speed) + 30.0);
 	if (!(type->typeFlags & 0x400000)) {
 		if (D_80159320 & 0x4000000) func_80102DDC_111D8C(vehicle, vehicle->facing, 0, steering);
 		else AddVehicleForwardSpeed(vehicle, steering);
@@ -5681,13 +5681,13 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	case -1:
 		if (((f64)sp60) != 0.0) {
 			func_801371B8_146168(arg0, 0x32, arg0->positionX, arg0->positionY, arg0->positionZ, 0.3f);
-			arg0->forwardSpeed = (f32) ((f64) arg0->forwardSpeed - ((f64)(u32)arg1->unk3E * 0.001));
+			arg0->forwardSpeed = (f32) ((f64) arg0->forwardSpeed - ((f64)(u32)arg1->acceleration * 0.001));
 		}
 		break;
 	case 1:
 		if (((f64)sp60) != 1.0) {
 			func_801371B8_146168(arg0, 0x32, arg0->positionX, arg0->positionY, arg0->positionZ, 0.3f);
-			arg0->forwardSpeed = (f32) ((f64) arg0->forwardSpeed + ((f64)(u32)arg1->unk3E * 0.001));
+			arg0->forwardSpeed = (f32) ((f64) arg0->forwardSpeed + ((f64)(u32)arg1->acceleration * 0.001));
 		}
 		break;
 	}

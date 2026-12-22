@@ -922,13 +922,13 @@ void func_802D51B8_2548F8(void) {
 	// if nitro fuel has been collected, update jeep's vehiclespecs table for higher max speed + explosion visuals
 	if (func_8000726C_7E6C(4) != 0) { 
 		if (45.0 <= D_80052B34->forwardSpeed) {
-			vehicleTypes[0xA].unk3E = 0x42;
+			vehicleTypes[0xA].acceleration = 0x42;
 			vehicleTypes[0xA].maxSpeed = 0x82;
 			if ((u32)D_80052A8C % 12U == 0) {
 				func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 0x32, 0, 0);
 			}
 		} else {
-			vehicleTypes[0xA].unk3E = 0x21;
+			vehicleTypes[0xA].acceleration = 0x21;
 			vehicleTypes[0xA].maxSpeed = 0x44;
 		}
 	}
