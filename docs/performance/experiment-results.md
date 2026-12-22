@@ -732,3 +732,40 @@ An ares execution trace of 60 updates of the Greece boss fight counts 1.09 milli
 ### Applied - Reuse the held sky palette fade in boss fights
 `func_800BED30_CDCE0`'s fade is held at step 60 for a whole boss fight, and it recomputed the same 256 darkened sky colors every frame (about 36,000 instructions). `FadeSkyPalette` (`CFE30.c`) skips the loop while the fade step, the source palette and the last result are unchanged; the palettes are hashed because Java, Siberia and the screen flashes also write them. A pad keeps every other code address fixed.\
 Over two PAL Greece boss-benchmark boots, CPU preparation fell from 33.1–33.2 to 32.2 ms/frame. Presentation was 16.25–16.26 FPS against 16.24 and frames over 65 ms 37–38 against 40, since the RDP limits these frames. The 8× alien demo was unchanged (16.58 FPS, 50.54 ms).
+
+### Control - Building cost at 1×, 2× and 3× terrain distance
+A temporary PAL hardware benchmark pinned the player at ten viewpoints in America stage 1 (the spawn point, five chosen for dense buildings, four random), at 320×240 widescreen with antialiasing on. Each was measured at every distance with the simulation frozen, with and without the `func_80118774_127724` call; the RSP and RDP costs are the difference. One boot per camera mode and about 14 frames per condition. Averaged over both cameras: 5.7, 15.7 and 23.1 buildings drawn at 1×, 2× and 3×, 5.9, 10.8 and 14.2 ms of RDP pipeline busy time (22%, 29% and 32% of it), 4.5, 8.4 and 11.7 ms of RSP graphics time, and 1.0, 2.4 and 4.0 ms of CPU time in the function.\
+The worst view cost 19.9, 26.7 and 33.7 ms of RDP time. The near camera cost more than the far one at 3× (18.4 against 10.0 ms). Total CPU preparation rose by 1.3, 5.5 and 9.1 ms with buildings on, more than the function takes; memory contention with the longer graphics task is the likely cause, but was not isolated. With the simulation running, presentation averaged 16.6, 16.4 and 15.8 FPS, and the slowest view 16.6, 14.3 and 11.3 FPS. The busiest frame used 235 matrices at 3×, against the 277 at which the game starts to cut drawing short.
+
+### Control - What makes buildings expensive
+The same America stage 1 benchmark at 3×, with each variant applied to frozen frames on PAL hardware. Over the eight busier views with the near camera, buildings cost 22.9 ms of RDP pipeline busy time and 18.9 ms of RSP graphics time (one boot).\
+- **Textures.** Every building texture load and palette load removed: RDP −1.1 ms (5%). This is the ceiling for batching by type, atlases and intensity textures. Each model already uses 2–9 textures, nearly all 32×32 CI4. Drawing in type order, with the loads kept, was 1.0 ms slower.
+- **Render modes.** No antialiasing −0.6 ms, one-cycle without fog −0.4, no Z-buffer −1.4, `SURF` instead of `INTER` −0.2.
+- **Order.** Nearest first ±0 (the test repeated the setup commands per building), farthest first +3.0, buildings before the terrain −1.2.
+- **Geometry.** With almost no triangles filled, 10.1 ms of RDP and 11.4 ms of RSP time remain. The models have little to remove: 300 vertices are loaded for 284 distinct ones per building (weighted by the types in the stage), and no coplanar neighbors with the same material and continuous texture coordinates were found to merge. Ambient light only: −0.3 ms of RSP time.
+- **Hidden buildings.** Flat-color ID frames in ares (20 views, near and far camera) show that 81% to 84% of the buildings drawn at 3×, and 76% to 77% at 2×, have no visible pixel. Of 464 drawn at 3×, 220 are outside the screen, which `IsRectangleVisibleFromCamera`'s wide cone lets through. Terrain alone hides few.
+
+Ten views per camera, one boot each, using lists of buildings to skip made offline (milliseconds per frame for buildings, near / far camera):
+
+| | Drawn | RDP | RSP | CPU preparation |
+|---|---|---|---|---|
+| All, as now | 21.4 / 25.1 | 17.6 / 9.9 | 15.0 / 8.1 | 9.0 / 8.9 |
+| Skip off-screen | 17.4 / 7.0 | 17.1 / 8.1 | 14.4 / 5.4 | 8.5 / 6.2 |
+| Also skip those behind buildings | 9.5 / 6.6 | 11.5 / 7.9 | 7.7 / 5.2 | 6.9 / 6.1 |
+| Only visible (ideal) | 4.0 / 4.1 | 6.9 / 6.6 | 4.2 / 3.8 | 5.5 / 5.3 |
+
+The occluders were each building's bounding box at 75% size. No visible building was skipped in the 20 views. An offline 64-column skyline (nearest first, highest occluder slope per column) finds 72 of the 78 that the ray test finds, in at most about 350 column steps per frame. The cost of the test on the console is not included or measured. Bounding boxes at 90% hid two visible buildings in the ray test, so occluder boxes should come from the models.
+
+### Applied - Skip buildings that cannot be seen
+`FindDrawnBuildings` (`CFE30.c`) decides which buildings `func_80118774_127724` draws. It drops the ones off the screen, then goes from near to far with a 64-column skyline of the solid boxes of nearer buildings and drops the ones wholly below it. `tools/building_bounds.py` makes the table of bounds and solid boxes from the models. Buildings with an action, bridges and the ones at the player's position are never dropped, and dropped ones in the original window still register their doors and ask for their heightmap. It is off in cutscenes and earthquakes. No code or data phase moved.\
+Ten America stage 1 views per camera on PAL hardware, one boot each. Building cost on frozen frames, in ms per frame, before → after:
+
+| Camera, distance | Drawn | RDP | RSP | CPU preparation | In the building draw |
+|---|---|---|---|---|---|
+| Near, 2× | 14.3 → 8.9 | 12.9 → 10.0 | 10.5 → 7.4 | 5.3 → 3.5 | 2.2 → 2.2 |
+| Near, 3× | 21.4 → 12.5 | 17.8 → 13.6 | 15.5 → 10.0 | 9.0 → 7.5 | 3.7 → 3.3 |
+| Far, 2× | 17.2 → 9.0 | 7.8 → 7.1 | 6.4 → 5.0 | 5.7 → 4.4 | 2.5 → 2.1 |
+| Far, 3× | 25.1 → 10.8 | 10.1 → 8.7 | 8.0 → 6.0 | 8.9 → 6.9 | 4.2 → 3.2 |
+
+With the simulation running, the near camera went from 16.10 to 16.64 FPS at 2× (no view below the cap, from three) and from 15.43 to 15.70 at 3×; the far camera from 16.41 to 16.65 and from 16.37 to 16.36. The Greece demo has few buildings to drop: CPU preparation rose from 28.29 to 28.80 ms, with the same 16.63 FPS and RDP time.\
+In ares, flat-color ID frames of 110 random views over all five levels at 3× showed no visible building dropped (236 of 841 dropped), and the door triggers were the same in 16 states with it on and off. The first version tested every corner of every building in the window and interleaved the cone test, which cost 1 ms more at 3×.

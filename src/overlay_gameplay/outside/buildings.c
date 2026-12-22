@@ -1161,8 +1161,6 @@ void func_80118774_127724(void) {
 	s16 queueCount;
 	s32 revisiting;
 	s32 i;
-	s16 halfX;
-	s16 halfZ;
 	s32 visitedSlot;
 	s32 visible;
 	s32 doorFlags;
@@ -1207,6 +1205,7 @@ void func_80118774_127724(void) {
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 
+	FindDrawnBuildings(building, minX, minZ, extra, firstBuilding, neighborA, neighborB);
 	revisiting = 0;
 	while (func_801185F8_1275A8(building, minZ, extra)) {
 		if (!(building->statusFlags & 1)) {
@@ -1225,19 +1224,7 @@ void func_80118774_127724(void) {
 		currentIndex = building - buildingInstances;
 		if (func_8011853C_1274EC(building, minX, extra)) {
 			typeIndex = building->buildingType;
-			if (building->quarterTurn & 1) {
-				halfX = buildingTypes[typeIndex].unk12;
-				halfZ = buildingTypes[typeIndex].unk10;
-			} else {
-				halfX = buildingTypes[typeIndex].unk10;
-				halfZ = buildingTypes[typeIndex].unk12;
-			}
-
-			visible = (s16)IsRectangleVisibleFromCameraWithin(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2,
-				4500 + extra * 2);
-			if (func_801184F4_1274A4(building)) {
-				visible = 1;
-			}
+			visible = (hiddenBuildings.drawn[currentIndex >> 5] >> (currentIndex & 31)) & 1;
 			if (typeIndex == D_8015EA28 || visible) {
 				if ((D_80159DDF != 0xFF) && (currentIndex == D_80159DDF)) {
 					specialBuildingSeen = 1;
@@ -1673,6 +1660,9 @@ revisitBuildings:
 	gDPTileSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 }
+
+/* The space the building draw gave up, so that no other code moves. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/buildings_pad.s")
 
 /* Burst counter and fire period of the two AA guns. */
 s8 D_8015EB86[2];

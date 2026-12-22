@@ -2,6 +2,8 @@
 #include <stdarg.h>
 #include "common.h"
 #include "overlay_gameplay/outside/weaponData.h"
+#include "overlay_gameplay/outside/145D70.h"
+#include "overlay_gameplay/outside/CFE30.h"
 
 /* IDO always puts an initialised table that holds an address in .data, even when it is const. The original ROM has
  * mapFocusPoints in the overlay .rodata, so this file's .data is linked at that place (linker_section_order: .rodata in
@@ -654,3 +656,10 @@ Unk80146688 mapFocusPoints[159] = {
 };
 
 u8 D_80147078_156028[8] = { 0 };
+
+/* Here, as the last read-only data of the overlay, so that no other data moves. The padding brings the
+ * two to 0x2000 bytes, the size of the data cache, so the BSS after them keeps its place in it. */
+const BuildingBounds buildingBounds[BUILDING_BOUNDS_COUNT] = {
+#include "overlay_gameplay/outside/building_bounds.inc.h"
+};
+const u8 buildingBoundsPadding[0x2000 - ((sizeof(buildingBounds) + 15) & ~15)] = { 0 };

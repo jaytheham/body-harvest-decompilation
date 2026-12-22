@@ -445,4 +445,36 @@ void MovePlayerByAnimation(VehicleInstance *player);
 void UpdateAimReticle(void);
 void UpdateOnFootCameraYaw(CameraState *camera);
 void DrawPlayerJoints(AnimChannelState *channels, s32 count);
+/* The size of each building model and of the solid box inside it (tools/building_bounds.py). */
+typedef struct BuildingBounds {
+	u32 model;
+	s16 minX, maxX, minZ, maxZ, minY, maxY; /* of the model and the damaged model */
+	s16 solidMinX, solidMaxX, solidMinZ, solidMaxZ, solidTop; /* all 0 without a solid box */
+} BuildingBounds;
+#define BUILDING_BOUNDS_COUNT 110
+extern const BuildingBounds buildingBounds[BUILDING_BOUNDS_COUNT];
+
+/* FindDrawnBuildings (CFE30.c): the buildings in view that are not wholly behind others. */
+typedef struct HiddenBuilding {
+	f32 nearest;          /* depth of its nearest corner */
+	f32 left, right, top; /* of its bounds, on a screen at a depth of 1 */
+	s16 index;            /* in buildingInstances */
+	s16 state;            /* HIDDEN_FIXED, HIDDEN_PLACED or HIDDEN_OFF_SCREEN */
+} HiddenBuilding;
+/* The upright rectangle that stands for the solid part of a building. */
+typedef struct HiddenSolid {
+	f32 farthest; /* depth of its farther side */
+	f32 left, leftTop, right, rightTop;
+} HiddenSolid;
+typedef struct HiddenBuildings {
+	u32 drawn[8];         /* a bit for each building to draw */
+	u8 boundsOfType[32];  /* the row of buildingBounds last found for each building type */
+	u8 byNearest[64], byFarthest[64]; /* indexes into the arrays below, in order of depth */
+	HiddenBuilding buildings[64];
+	HiddenSolid solids[64];
+	f32 skyline[64];
+} HiddenBuildings;
+extern HiddenBuildings hiddenBuildings;
+void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extra, s32 near1, s32 near2, s32 near3);
+
 #endif

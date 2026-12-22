@@ -10,6 +10,7 @@
 #include "overlay_gameplay/outside/884C0.h"
 #include "overlay_gameplay/outside/AE0E0.h"
 #include "overlay_gameplay/outside/BF9C0.h"
+#include "overlay_gameplay/outside/buildingPropertyData.h"
 #include "overlay_gameplay/outside/buildings.h"
 #include "overlay_gameplay/outside/CFE30.h"
 #include "overlay_gameplay/outside/7F220.h"
@@ -12631,4 +12632,462 @@ void DrawPlayerJoints(AnimChannelState *channels, s32 count) {
 	/* Joint angles are in eighths, and run the other way to world directions. */
 	pose[PLAYER_JOINT_TORSO].unk2 -= lockOn.twist / 8;
 	func_8000CC3C_D83C(pose, count);
+}
+
+/* ---- Hidden buildings ----
+ *
+ * The original draws every building in a wide cone in front of the camera, and a large one even
+ * behind it. In a town, most of them are off the screen or wholly behind nearer buildings.
+ * FindDrawnBuildings goes through the buildings from near to far and leaves those out. It keeps a
+ * skyline: for each column of the screen, how high the buildings passed so far reach. A building that
+ * is below it across its whole width cannot be seen.
+ *
+ * Only the solid box in the middle of a building raises the skyline (tools/building_bounds.py finds
+ * it), and the whole of a building, with a margin, has to be below. Heights are slopes from the eye
+ * and columns are at a depth of 1 along the way the camera faces, so straight edges stay straight. */
+
+#define HIDDEN_MAX_BUILDINGS 64
+#define HIDDEN_COLUMNS 64
+#define HIDDEN_MARGIN 64          /* around a building's bounds, for its doors */
+#define HIDDEN_SCREEN_MARGIN 1.03125f
+#define HIDDEN_LOWEST (-1073741824.0f) /* below everything */
+#define HIDDEN_NEAREST_SOLID 256.0f /* nearer ones could be cut open by the near clipping plane */
+
+/* The view the test works in: depth along the way the camera faces, level with the ground, and
+ * distance to its right. */
+typedef struct HiddenView {
+	f32 eyeX, eyeY, eyeZ;
+	f32 forwardX, forwardZ;
+	f32 pitchCos, pitchSin;
+	f32 screenX, screenY; /* the edges of the screen at a depth of 1 along the line of sight */
+	f32 width;            /* the outermost columns, at a depth of 1 level with the ground */
+} HiddenView;
+
+/* Set up the view, or return FALSE if the camera is not a plain level one. */
+static s32 GetHiddenView(HiddenView *view) {
+	f32 x, y, z, level, length, halfHeight, steepest;
+	s32 halfFieldOfView;
+
+	/* cullDisabled is for cutscenes; the flag is an earthquake, which moves the buildings. */
+	if (cullDisabled != 0 || (D_80159320 & 0x80) || D_80160080.unk18 != 0.0f || D_80160080.unk20 != 0.0f) {
+		return FALSE;
+	}
+	/* What SetupCameraMatrices gave to guLookAt and guPerspective. */
+	view->eyeX = viewEyeQuarterUnits * 4.0f;
+	view->eyeY = D_80160198 * 4.0f;
+	view->eyeZ = D_8016019C * 4.0f;
+	x = viewTargetQuarterUnits * 4.0f - view->eyeX;
+	y = D_801601A4 * 4.0f - view->eyeY;
+	z = D_801601A8 * 4.0f - view->eyeZ;
+	level = sqrtf(x * x + z * z);
+	length = sqrtf(level * level + y * y);
+	if (level < 1.0f) {
+		return FALSE;
+	}
+	view->forwardX = x / level;
+	view->forwardZ = z / level;
+	view->pitchCos = level / length;
+	view->pitchSin = y / length;
+	halfFieldOfView = D_80149404 * 0x8000 / 360;
+	halfHeight = (f32)sins((u16)halfFieldOfView) / (f32)coss((u16)halfFieldOfView);
+	view->screenX = halfHeight * GAMEPLAY_ASPECT_RATIO * HIDDEN_SCREEN_MARGIN;
+	view->screenY = halfHeight * HIDDEN_SCREEN_MARGIN;
+	steepest = view->pitchCos - view->screenY * ((view->pitchSin < 0.0f) ? -view->pitchSin : view->pitchSin);
+	if (steepest < 0.125f) {
+		return FALSE;
+	}
+	view->width = view->screenX / steepest;
+	return TRUE;
+}
+
+/* The row of buildingBounds for a building type of this level, or NULL. */
+static const BuildingBounds *GetBuildingBounds(s32 type) {
+	u32 model = (u32)buildingTypes[type].model;
+	s32 i = hiddenBuildings.boundsOfType[type];
+
+	if (i < BUILDING_BOUNDS_COUNT && buildingBounds[i].model == model) {
+		return &buildingBounds[i];
+	}
+	for (i = 0; i < BUILDING_BOUNDS_COUNT; i++) {
+		if (buildingBounds[i].model == model) {
+			hiddenBuildings.boundsOfType[type] = i;
+			return &buildingBounds[i];
+		}
+	}
+	return NULL;
+}
+
+/* A quick test with a circle around the building's bounds: whether it is behind the camera or far to
+ * the side, like most buildings of the window. */
+static s32 IsRoughlyOffScreen(HiddenView *view, BuildingInstance *building, const BuildingBounds *bounds) {
+	f32 x = (f32)building->xCoord - view->eyeX;
+	f32 z = (f32)building->zCoord - view->eyeZ;
+	f32 radius = ((-bounds->minX > bounds->maxX) ? -bounds->minX : bounds->maxX) +
+		((-bounds->minZ > bounds->maxZ) ? -bounds->minZ : bounds->maxZ) + HIDDEN_MARGIN * 2;
+	f32 farthest = x * view->forwardX + z * view->forwardZ + radius;
+	f32 side = z * view->forwardX - x * view->forwardZ;
+
+	if (side < 0.0f) {
+		side = -side;
+	}
+	return farthest < 0.0f || side - radius > farthest * view->width;
+}
+
+/* The four corners, in depth and distance to the right, of a box turned like the building. */
+static void GetCornersInView(HiddenView *view, BuildingInstance *building, s32 minX, s32 maxX, s32 minZ, s32 maxZ,
+							 f32 *depth, f32 *right) {
+	s32 swap;
+	f32 x, z, x0, x1, z0, z1;
+
+	switch (building->quarterTurn) {
+	case 1:
+		swap = minX; minX = minZ; minZ = -maxX; maxX = maxZ; maxZ = -swap;
+		break;
+	case 2:
+		swap = minX; minX = -maxX; maxX = -swap;
+		swap = minZ; minZ = -maxZ; maxZ = -swap;
+		break;
+	case 3:
+		swap = minX; minX = -maxZ; maxZ = maxX; maxX = -minZ; minZ = swap;
+		break;
+	}
+	/* Each corner is one of two sums along x plus one of two along z. */
+	x = (f32)(building->xCoord + minX) - view->eyeX;
+	z = (f32)(building->zCoord + minZ) - view->eyeZ;
+	x0 = x * view->forwardX;
+	z0 = z * view->forwardZ;
+	x1 = x0 + (f32)(maxX - minX) * view->forwardX;
+	z1 = z0 + (f32)(maxZ - minZ) * view->forwardZ;
+	depth[0] = x0 + z0;
+	depth[1] = x1 + z0;
+	depth[2] = x0 + z1;
+	depth[3] = x1 + z1;
+	x0 = x * view->forwardZ;
+	z0 = z * view->forwardX;
+	x1 = x0 + (f32)(maxX - minX) * view->forwardZ;
+	z1 = z0 + (f32)(maxZ - minZ) * view->forwardX;
+	right[0] = z0 - x0;
+	right[1] = z0 - x1;
+	right[2] = z1 - x0;
+	right[3] = z1 - x1;
+}
+
+/* Whether all of a box is behind the camera or past the same edge of the screen. */
+static s32 IsBoxOffScreen(HiddenView *view, f32 *depth, f32 *right, f32 bottom, f32 top) {
+	s32 i;
+	s32 outside = 0x1F;
+
+	for (i = 0; i < 8 && outside != 0; i++) {
+		f32 height = (i & 1) ? top : bottom;
+		f32 distance = depth[i >> 1] * view->pitchCos + height * view->pitchSin;
+		f32 up = height * view->pitchCos - depth[i >> 1] * view->pitchSin;
+		f32 side = right[i >> 1];
+		f32 edgeX = distance * view->screenX;
+		f32 edgeY = distance * view->screenY;
+
+		if (distance >= 0.0f) outside &= ~1;
+		if (side <= edgeX) outside &= ~2;
+		if (side >= -edgeX) outside &= ~4;
+		if (up <= edgeY) outside &= ~8;
+		if (up >= -edgeY) outside &= ~0x10;
+	}
+	return outside != 0;
+}
+
+/* Raise the skyline to the top of a solid box, in the columns it covers from side to side. The box is
+ * taken as the upright rectangle between its leftmost and rightmost corners. */
+static void RaiseSkyline(HiddenSolid *solid, f32 width) {
+	f32 perColumn = 2.0f * width / HIDDEN_COLUMNS;
+	f32 slope, top;
+	s32 first, last;
+
+	if (solid->right <= -width || solid->left >= width || solid->right - solid->left < perColumn) {
+		return;
+	}
+	/* Leave out the columns it starts and ends in. */
+	first = (solid->left < -width) ? 0 : (s32)((solid->left + width) / perColumn) + 1;
+	last = (solid->right > width) ? HIDDEN_COLUMNS - 1 : (s32)((solid->right + width) / perColumn) - 1;
+	slope = (solid->rightTop - solid->leftTop) / (solid->right - solid->left);
+	/* The lower of the two sides of each column. */
+	top = solid->leftTop + ((f32)first * perColumn - width - solid->left) * slope;
+	slope *= perColumn;
+	if (slope < 0.0f) {
+		top += slope;
+	}
+	for (; first <= last; first++) {
+		if (hiddenBuildings.skyline[first] < top) {
+			hiddenBuildings.skyline[first] = top;
+		}
+		top += slope;
+	}
+}
+
+static s32 IsBelowSkyline(HiddenBuilding *building, f32 width) {
+	f32 columnsPerUnit = HIDDEN_COLUMNS / (2.0f * width);
+	s32 first, last;
+
+	if (building->right <= -width || building->left >= width) {
+		return TRUE; /* past the edge of the screen */
+	}
+	first = (building->left <= -width) ? 0 : (s32)((building->left + width) * columnsPerUnit);
+	last = (building->right >= width) ? HIDDEN_COLUMNS - 1 : (s32)((building->right + width) * columnsPerUnit);
+	for (; first <= last; first++) {
+		if (hiddenBuildings.skyline[first] < building->top) {
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
+/* Whether a building is in the window that the original draws. x and z are where it starts. */
+static s32 IsInOriginalWindow(BuildingInstance *building, s32 x, s32 z) {
+	return func_801185F8_1275A8(building, z, 0) && (building->zCoord >= z || func_801184F4_1274A4(building)) &&
+		func_8011853C_1274EC(building, x, 0);
+}
+
+static s32 IsBuildingInCone(BuildingInstance *building, s32 maxDistance) {
+	BuildingType *type = &buildingTypes[building->buildingType];
+	s32 halfX = type->unk10;
+	s32 halfZ = type->unk12;
+
+	if (building->quarterTurn & 1) {
+		halfX = type->unk12;
+		halfZ = type->unk10;
+	}
+	return (s16)IsRectangleVisibleFromCameraWithin(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2,
+		maxDistance);
+}
+
+/* What the building draw does besides drawing: it asks for the heightmap of the building's type, and
+ * registers its doors. Only for buildings in the original window. */
+static void KeepHiddenBuildingActive(BuildingInstance *building) {
+	s32 index = building - buildingInstances;
+	s32 door = -1;
+	s32 flags, i;
+	s16 x, y, z, radiusX, radiusZ;
+	Unk800522C0 *ref;
+	UnkBuildingProp_80118774 *prop;
+
+	func_8011D438_12C3E8(building->buildingType, building->statusFlags & 4);
+	if (building->statusFlags & 4) {
+		return;
+	}
+	for (i = ARRAY_COUNT(doors); i--;) {
+		ref = &doors[i];
+		if (ref->unkC != building->buildingType) {
+			continue;
+		}
+		prop = &D_80148390_157340[ref->propIndex];
+		door++;
+		if (building->doorInteriorIds[door] == 0xF0 ||
+			(building->doorInteriorIds[door] == 0xFF && (!func_80118114_1270C4(index) || door != 0))) {
+			continue;
+		}
+		flags = prop->unk16;
+		x = ref->unk0;
+		y = ref->unk2 + (prop->unk10 >> 1);
+		z = ref->unk4;
+		func_80116554_125504(building->quarterTurn, &x, &z);
+		radiusX = prop->unkC >> ((flags & 2) == 0);
+		radiusZ = prop->unkE;
+		func_80116554_125504(ref->unk6, &radiusX, &radiusZ);
+		func_80116554_125504(building->quarterTurn, &radiusX, &radiusZ);
+		func_8012D700_13C6B0((flags & 0x80) ? 0xB : 0xA, index * 0x10 + door, building->xCoord + x, building->yCoord + y,
+			building->zCoord + z, 0, 0, 0, radiusX, radiusZ, prop->unk10 >> 1,
+			(flags & 0x20) ? func_801183EC_12739C : func_80118418_1273C8, 0);
+	}
+}
+
+/* Buildings with an action take part in missions, the bridges are drawn whatever the visibility test
+ * says, and func_80118774_127724 itself sees to the ones at the player's position. */
+static s32 CanBeHidden(BuildingInstance *building, s32 near1, s32 near2, s32 near3) {
+	s32 index = building - buildingInstances;
+
+	return buildingTypes[building->buildingType].unk1A[1] == 0xFF && building->buildingType != D_8015EA28 &&
+		index != near1 && index != near2 && index != near3;
+}
+
+/* Work out where a building's bounds are on the screen, or return FALSE if they are off it. */
+static s32 PlaceBuilding(HiddenView *view, BuildingInstance *building, const BuildingBounds *bounds, HiddenBuilding *entry) {
+	f32 depth[4], right[4];
+	f32 bottom, top, slope, inverse;
+	s32 i;
+
+	GetCornersInView(view, building, bounds->minX - HIDDEN_MARGIN, bounds->maxX + HIDDEN_MARGIN,
+		bounds->minZ - HIDDEN_MARGIN, bounds->maxZ + HIDDEN_MARGIN, depth, right);
+	bottom = (f32)(building->yCoord + bounds->minY - HIDDEN_MARGIN / 2) - view->eyeY;
+	top = (f32)(building->yCoord + bounds->maxY + HIDDEN_MARGIN) - view->eyeY;
+	if (IsBoxOffScreen(view, depth, right, bottom, top)) {
+		return FALSE;
+	}
+	entry->nearest = depth[0];
+	for (i = 1; i < 4; i++) {
+		if (depth[i] < entry->nearest) {
+			entry->nearest = depth[i];
+		}
+	}
+	if (entry->nearest < 1.0f) {
+		return TRUE; /* around or beside the camera */
+	}
+	entry->left = view->width * 2.0f;
+	entry->right = -entry->left;
+	entry->top = HIDDEN_LOWEST;
+	for (i = 0; i < 4; i++) {
+		inverse = 1.0f / depth[i];
+		slope = right[i] * inverse;
+		if (slope < entry->left) entry->left = slope;
+		if (slope > entry->right) entry->right = slope;
+		slope = top * inverse;
+		if (slope > entry->top) entry->top = slope;
+	}
+	return TRUE;
+}
+
+/* Work out the rectangle that stands for a building's solid box, or return FALSE if it has none. */
+static s32 PlaceSolid(HiddenView *view, BuildingInstance *building, const BuildingBounds *bounds, HiddenSolid *solid) {
+	f32 depth[4], right[4];
+	f32 top, slope, leftDepth, inverse;
+	s32 i;
+
+	if (bounds->solidTop == 0 || (building->statusFlags & 4)) {
+		return FALSE;
+	}
+	GetCornersInView(view, building, bounds->solidMinX, bounds->solidMaxX, bounds->solidMinZ, bounds->solidMaxZ, depth, right);
+	solid->left = -HIDDEN_LOWEST;
+	solid->right = HIDDEN_LOWEST;
+	top = (f32)(building->yCoord + bounds->solidTop) - view->eyeY;
+	for (i = 0; i < 4; i++) {
+		if (depth[i] < HIDDEN_NEAREST_SOLID) {
+			return FALSE;
+		}
+		inverse = 1.0f / depth[i];
+		slope = right[i] * inverse;
+		if (slope < solid->left) {
+			solid->left = slope;
+			solid->leftTop = top * inverse;
+			leftDepth = depth[i];
+		}
+		if (slope > solid->right) {
+			solid->right = slope;
+			solid->rightTop = top * inverse;
+			solid->farthest = depth[i];
+		}
+	}
+	if (solid->farthest < leftDepth) {
+		solid->farthest = leftDepth;
+	}
+	return TRUE;
+}
+
+#define HIDDEN_FIXED 0      /* to be drawn if it is in the cone */
+#define HIDDEN_PLACED 1     /* on the screen */
+#define HIDDEN_OFF_SCREEN 2 /* only its doors may matter */
+
+/* Mark in hiddenBuildings.drawn the buildings that func_80118774_127724 is to draw, starting from the
+ * first one it looks at. It draws the ones at the player's position by itself, given here as near1 to
+ * near3. The work is split into passes to keep the code of each in the instruction cache. */
+void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extra, s32 near1, s32 near2, s32 near3) {
+	HiddenView view;
+	HiddenBuilding *entry;
+	HiddenSolid *solid;
+	const BuildingBounds *bounds;
+	s32 count = 0, placed = 0, solids = 0;
+	s32 i, j, index, state;
+	s32 testable = GetHiddenView(&view);
+
+	bzero(hiddenBuildings.drawn, sizeof(hiddenBuildings.drawn));
+
+	/* The buildings in the window, and where they are on the screen. */
+	for (; func_801185F8_1275A8(building, minZ, extra); building++) {
+		if (!(building->statusFlags & 1) || building->buildingType == 0x1F) {
+			continue;
+		}
+		if ((building->zCoord < minZ && !func_801184F4_1274A4(building)) || !func_8011853C_1274EC(building, minX, extra)) {
+			continue;
+		}
+		index = building - buildingInstances;
+		if (!testable || count == HIDDEN_MAX_BUILDINGS) {
+			if (func_801184F4_1274A4(building) || IsBuildingInCone(building, 4500 + extra * 2)) {
+				hiddenBuildings.drawn[index >> 5] |= 1U << (index & 31);
+			}
+			continue;
+		}
+		entry = &hiddenBuildings.buildings[count];
+		entry->index = index;
+		entry->state = HIDDEN_FIXED;
+		bounds = GetBuildingBounds(building->buildingType);
+		if (bounds != NULL && index != D_80159DDF) {
+			state = CanBeHidden(building, near1, near2, near3);
+			if (state && IsRoughlyOffScreen(&view, building, bounds)) {
+				entry->state = HIDDEN_OFF_SCREEN;
+			} else if (PlaceBuilding(&view, building, bounds, entry)) {
+				entry->state = HIDDEN_PLACED;
+			} else if (state) {
+				entry->state = HIDDEN_OFF_SCREEN;
+			}
+			if (entry->state == HIDDEN_OFF_SCREEN && !IsInOriginalWindow(building, minX + extra, minZ + extra)) {
+				continue;
+			}
+		}
+		count++;
+	}
+
+	/* The original test, with its limit on the distance. */
+	for (i = 0; i < count; i++) {
+		entry = &hiddenBuildings.buildings[i];
+		building = &buildingInstances[entry->index];
+		if (!func_801184F4_1274A4(building) && !IsBuildingInCone(building, 4500 + extra * 2)) {
+			continue;
+		}
+		if (entry->state == HIDDEN_OFF_SCREEN) {
+			KeepHiddenBuildingActive(building);
+			continue;
+		}
+		hiddenBuildings.drawn[entry->index >> 5] |= 1U << (entry->index & 31);
+		if (entry->state == HIDDEN_PLACED && entry->nearest >= 1.0f) {
+			hiddenBuildings.byNearest[placed++] = i;
+		}
+	}
+
+	/* Sort them, and their solid boxes, from near to far. */
+	for (i = 0; i < placed; i++) {
+		index = hiddenBuildings.byNearest[i];
+		entry = &hiddenBuildings.buildings[index];
+		for (j = i; j > 0 && hiddenBuildings.buildings[hiddenBuildings.byNearest[j - 1]].nearest > entry->nearest; j--) {
+			hiddenBuildings.byNearest[j] = hiddenBuildings.byNearest[j - 1];
+		}
+		hiddenBuildings.byNearest[j] = index;
+
+		building = &buildingInstances[entry->index];
+		solid = &hiddenBuildings.solids[solids];
+		if (!PlaceSolid(&view, building, GetBuildingBounds(building->buildingType), solid)) {
+			continue;
+		}
+		for (j = solids; j > 0 && hiddenBuildings.solids[hiddenBuildings.byFarthest[j - 1]].farthest > solid->farthest; j--) {
+			hiddenBuildings.byFarthest[j] = hiddenBuildings.byFarthest[j - 1];
+		}
+		hiddenBuildings.byFarthest[j] = solids++;
+	}
+	if (solids == 0) {
+		return;
+	}
+
+	for (i = 0; i < HIDDEN_COLUMNS; i++) {
+		hiddenBuildings.skyline[i] = HIDDEN_LOWEST;
+	}
+	for (i = 0, j = 0; i < placed; i++) {
+		entry = &hiddenBuildings.buildings[hiddenBuildings.byNearest[i]];
+		/* Only solids that are wholly nearer than the building can hide it. */
+		while (j < solids && hiddenBuildings.solids[hiddenBuildings.byFarthest[j]].farthest <= entry->nearest) {
+			RaiseSkyline(&hiddenBuildings.solids[hiddenBuildings.byFarthest[j++]], view.width);
+		}
+		building = &buildingInstances[entry->index];
+		if (j == 0 || !IsBelowSkyline(entry, view.width) || !CanBeHidden(building, near1, near2, near3)) {
+			continue;
+		}
+		hiddenBuildings.drawn[entry->index >> 5] &= ~(1U << (entry->index & 31));
+		if (IsInOriginalWindow(building, minX + extra, minZ + extra)) {
+			KeepHiddenBuildingActive(building);
+		}
+	}
 }

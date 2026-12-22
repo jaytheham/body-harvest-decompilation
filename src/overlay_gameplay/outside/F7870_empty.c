@@ -25,3 +25,5 @@ ArenaMap arenaMap;
 SkyFade skyFade;
 /* Lock-on aiming (CFE30.c). */
 LockOn lockOn;
+/* Which buildings to draw (CFE30.c). */
+HiddenBuildings hiddenBuildings;
