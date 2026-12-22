@@ -1143,7 +1143,7 @@ void func_800FCA5C_10BA0C(void) {
 				if (typeWalker->unk16 != 1) {
 					squaredRadius += (f32)SQ(typeWalker->height >> 1);
 				}
-				typeWalker->unk8 = (s32)squaredRadius;
+				typeWalker->collisionRadiusSquared = (s32)squaredRadius;
 				typeWalker->unkC = sqrtf(squaredRadius);
 			}
 		}

@@ -1468,7 +1468,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 						} else { continue; }
 					} else {
 					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->positionX, entity.vehicle->positionZ);
-					if (lineDist < data.vehicle->unk8) {
+					if (lineDist < data.vehicle->collisionRadiusSquared) {
 						switch (data.vehicle->unk16 & 0xF) {
 						case 0: {
 							ax = x - *arg4;
@@ -1479,10 +1479,10 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 							dy = (-scratch < scratch) ? scratch : -scratch;
 							if (dy < absX) {
 								scratch = GetSquaredDistanceToLine(arg1, arg2, *arg4, *arg5, entity.vehicle->positionX, entity.vehicle->positionY);
-								if (data.vehicle->unk8 < scratch) continue;
+								if (data.vehicle->collisionRadiusSquared < scratch) continue;
 							} else {
 								scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.vehicle->positionZ, entity.vehicle->positionY);
-								if (data.vehicle->unk8 < scratch) continue;
+								if (data.vehicle->collisionRadiusSquared < scratch) continue;
 							}
 							if (1) {}
 							CollisionHitRecord.unk8 = 0;
@@ -1530,7 +1530,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 				if (objDist < bestDistF) {
 					lineDistBest = lineDist;
 					if (D_801591A8 != 0) D_80158FE4 = entity.vehicle;
-					objThreshold = data.vehicle->unk8;
+					objThreshold = data.vehicle->collisionRadiusSquared;
 					distSqBest = objDist;
 
 					if (CollisionHitRecord.unk8 == 0) {
@@ -1773,7 +1773,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 
 		vehicle = &vehicleInstances[*activeList];
 		type = &vehicleTypes[vehicle->typeIndex];
-		if ((SquareS16(vehicle->positionX - arg0) + SquareS16(vehicle->positionZ - arg1)) < type->unk8)
+		if ((SquareS16(vehicle->positionX - arg0) + SquareS16(vehicle->positionZ - arg1)) < type->collisionRadiusSquared)
 		{
 			func_80124C40_133BF0(vehicle, weaponTable[arg2].unk2, arg0, arg1);
 		}
@@ -1785,7 +1785,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 		if (func_8012235C_13130C((Unk8004D0F8 *)alien) != 0)
 		{
 			type = &alienTypes[alien->typeIndex];
-			if ((SquareS16(alien->positionX - arg0) + SquareS16(alien->positionZ - arg1)) < type->unk8)
+			if ((SquareS16(alien->positionX - arg0) + SquareS16(alien->positionZ - arg1)) < type->collisionRadiusSquared)
 			{
 				func_80124C40_133BF0((EntityInstance *)alien, weaponTable[arg2].unk2, arg0, arg1);
 			}
@@ -1958,7 +1958,7 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 				vehicle = &vehicleInstances[*activeList];
 				absY = SquareS16((s16)(s32)((f32)vehicle->positionY - arg0->unk4));
 				absX = SquareS16((s16)(s32)((f32)vehicle->positionX - arg0->unk0));
-				if ((SquareS16((s16)(s32)((f32)vehicle->positionZ - arg0->unk8)) + absX + absY) < vehicleTypes[vehicle->typeIndex].unk8) {
+				if ((SquareS16((s16)(s32)((f32)vehicle->positionZ - arg0->unk8)) + absX + absY) < vehicleTypes[vehicle->typeIndex].collisionRadiusSquared) {
 					if ((s32)vehicle != arg0->unk24) {
 						D_8015F9D0.unk8 = 5;
 						D_80158FE4 = vehicle;
@@ -2927,7 +2927,7 @@ void func_8012B26C_13A21C(void)
             {
               distance += SquareS16((s16) (entity.vehicle->positionY - projectile->unk4));
             }
-            if (((distance < data.vehicle->unk8) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((UpdateVehicleCornerOffsets(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
+            if (((distance < data.vehicle->collisionRadiusSquared) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((UpdateVehicleCornerOffsets(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
             {
               hitAngleOrTop = (s16) (Atan2s(current, (f32) deltaZ) + 0x8000);
               alive = 0;
