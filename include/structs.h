@@ -1411,7 +1411,10 @@ typedef struct {
 		void (*onDeath)(u8);
 		void (*deathCallback)(u8, s32, s32);
 	};
-	/* 0x60 */ u8 pad60[0x8]; // 0x60 xxxxyyyy xxxx Drops modifier?
+	union {
+		/* 0x60 */ u8 pad60[0x8];
+		/* 0x60 */ u8 dropTableIndex;
+	};
 } AlienType; /* size = 0x68 */
 
 typedef struct {

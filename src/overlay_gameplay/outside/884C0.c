@@ -505,7 +505,7 @@ void RemoveAlien(s32 arg0)
 	{
 		if (!(alien->flags & ALIEN_FLAG_DESPAWNING))
 		{
-			func_800797A4_88754(arg0, alienTypes[typeIndex].pad60[0]); // check enemyspec pad60 for item drop generation
+			func_800797A4_88754(arg0, alienTypes[typeIndex].dropTableIndex);
 		}
 	}
 	alien->typeIndex = 0;
