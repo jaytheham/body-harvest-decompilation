@@ -125,8 +125,8 @@ void GenerateVehicleShadow(void) {
 	D_80052B48.unk2 = 0;
 	D_80052B48.unk4 = D_80052B34->pitch + 0x4000;
 
-	D_80052B50.unk0 = (32768.0 / ((f32) (vehicleType->shadowWidth * 2) + (f32)(u32)vehicleType->pad65));
-	D_80052B50.unk4 = (32768.0 / ((f32) (vehicleType->shadowDepth * 2) + (f32)(u32)vehicleType->pad65));
+	D_80052B50.unk0 = (32768.0 / ((f32) (vehicleType->shadowWidth * 2) + (f32)(u32)vehicleType->shadowSize));
+	D_80052B50.unk4 = (32768.0 / ((f32) (vehicleType->shadowDepth * 2) + (f32)(u32)vehicleType->shadowSize));
 	D_80052B50.unk2 = -((D_80052B50.unk4 + D_80052B50.unk0) >> 1);
 
 	func_800039D0_45D0(&D_80052B40, (Unk80052B40 *)&D_80052B48, &D_80052B50, matrixCursor);
