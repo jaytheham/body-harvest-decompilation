@@ -4865,7 +4865,7 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 				arg0->targetPitch = 0x4000;
 			}
 
-			temp = tableEntry->unk2 - BH_ABS(arg0->speed);
+			temp = tableEntry->minFlightSpeed - BH_ABS(arg0->speed);
 			if (temp > 0) {
 				arg0->targetPitch = (s16) (arg0->targetPitch + (temp * 0x32));
 			}
@@ -6973,7 +6973,7 @@ void func_8010F5D8_11E588(VehicleInstance *arg0) {
 	s32 val;
 
 	temp_v0 = vehicleTypes[arg0->typeIndex].weaponIndex;
-	if (temp_v0 != 0 && D_80140768_14F718[temp_v0].unk2 > 0) {
+	if (temp_v0 != 0 && D_80140768_14F718[temp_v0].minFlightSpeed > 0) {
 		speed = arg0->speed;
 		neg = -speed;
 		if (neg < speed) {
@@ -8322,7 +8322,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 				if (!(type->typeFlags & 0x100)) {
 					func_80107890_116840(arg0);
 					func_80107970_116920(arg0, waterLevel);
-				} else if ((f32)tableEntry->unk2 < arg0->forwardSpeed) {
+				} else if ((f32)tableEntry->minFlightSpeed < arg0->forwardSpeed) {
 					if (type->typeFlags & 0x20000) {
 						arg0->positionY = (type->height >> 1) + waterLevel + 1;
 					} else {
