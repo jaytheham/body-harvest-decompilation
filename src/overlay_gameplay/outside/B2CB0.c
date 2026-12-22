@@ -424,7 +424,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 		nextNextNode = D_8014DD50[siblingNode].unkD;
 		nextNextNextNode = D_8014DD50[nextNextNode].unkD;
 	} else {
-		rootNode = alienInstances[arg0].rootComponentIndexLowByte;
+		rootNode = alienInstances[arg0].rootJointIndexLowByte;
 		nextNode = D_8014DD50[rootNode].unkC;
 		siblingNode = D_8014DD50[nextNode].unkD;
 		siblingNext = D_8014DD50[siblingNode].unkD;

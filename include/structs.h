@@ -1192,7 +1192,7 @@ typedef struct {
 		/* 0x0C */ s16 rootJointIndex; // Index of the root joint in D_8014DD50
 		struct {
 			/* 0x0C */ u8 unkC0;
-			/* 0x0D */ s8 rootComponentIndexLowByte;
+			/* 0x0D */ s8 rootJointIndexLowByte;
 		};
 	};
 	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
