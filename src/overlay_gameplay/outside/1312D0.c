@@ -457,7 +457,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	}
 	if (arg0->typeIndex != VEHICLE_ADAM)
 	{
-		sp44 = func_800DF038_EDFE8(arg0->positionX, arg0->positionY, arg0->positionZ, vehicleTypes[arg0->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
+		sp44 = func_800DF038_EDFE8(arg0->positionX, arg0->positionY, arg0->positionZ, vehicleTypes[arg0->typeIndex].length * 2, (func_800038E0_44E0() % 3) + 3, 0);
 	}
 	arg0->hitPoints = 0;
 	if (arg0 == D_80052B34)
@@ -494,7 +494,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		for (i = 0; i < 2; i++)
 		{
 			func_801371B8_146168(0, 0x185, arg0->positionX, arg0->positionY, arg0->positionZ, x + ((f32)(func_800038E0_44E0() % 100) / div)); // Play scream sound effect?
-			CreateExplosionChunk(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].unk36 * 2, slot, 1);
+			CreateExplosionChunk(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].length * 2, slot, 1);
 		}
 	}
 	// If Siberia, and target vehicle is SCUD launcher, and has not launched missile
@@ -506,7 +506,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		if (D_80052B34->typeIndex != VEHICLE_ADAM)
 		{
 			// Create explosion at vehicle position
-			func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].unk36 * 2, (func_800038E0_44E0() % 3) + 3, 0);
+			func_800DF038_EDFE8(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].length * 2, (func_800038E0_44E0() % 3) + 3, 0);
 			D_80052B34->hitPoints = 0;
 			// Mark player vehicle as destroyed
 			func_800FDD8C_10CD3C(D_80052B34);

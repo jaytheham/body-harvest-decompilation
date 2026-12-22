@@ -1573,7 +1573,7 @@ typedef struct {
 	/* 0x30 */ s16 gun2Z;
 	/* 0x32 */ u16 mass;
 	/* 0x34 */ s16 width;
-	/* 0x36 */ s16 unk36;
+	/* 0x36 */ s16 length;
 	/* 0x38 */ s16 height; // (US unk38) (src: GUESS, medium)
 	/* 0x3A */ u16 hitPoints;
 	/* 0x3C */ s16 arcOfFire;

@@ -833,7 +833,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 	s32 halfX;
 	s32 halfZ;
 
-	halfZ = vehicleTypes[vehicleInstances[arg2].typeIndex].unk36 + 0xC8;
+	halfZ = vehicleTypes[vehicleInstances[arg2].typeIndex].length + 0xC8;
 	halfX = (vehicleTypes[vehicleInstances[arg2].typeIndex].width + 0xC8) / 2;
 
 	func_801165FC_1255AC(arg0, arg1, &centerX, &centerY, &centerZ, &orientation);
@@ -889,9 +889,9 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_800FAE84_109E34(vehicle);
 	vehicle->flags |= 0x8049;
 	func_801165FC_1255AC((u8)D_80052540, 0, &x, &y, &z, &yaw);
-	SetVehiclePositionX(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + x);
+	SetVehiclePositionX(vehicle, ((f32)coss(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].length + x);
 	SetVehiclePositionY(vehicle, y);
-	SetVehiclePositionZ(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].unk36 + z);
+	SetVehiclePositionZ(vehicle, ((f32)sins(-0x4000 - yaw) / 32768.0) * vehicleTypes[vehicle->typeIndex].length + z);
 	vehicle->facing = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);

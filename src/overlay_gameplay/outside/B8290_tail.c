@@ -626,7 +626,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 	if ((D_80052B34->typeIndex != VEHICLE_ADAM) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && (D_80052B34->speed != 0))
 	{
 		speedAbs = (-D_80052B34->forwardSpeed < D_80052B34->forwardSpeed) ? D_80052B34->forwardSpeed : -D_80052B34->forwardSpeed;
-		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->typeIndex])->unk36 >> 1);
+		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->typeIndex])->length >> 1);
 		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
 		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
 		temp = (-dx < dx) ? dx : -dx;
@@ -1048,7 +1048,7 @@ void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
 	s16 sp3E;
 	s16 sp3C;
 	s16 angle;
-	sp3E = vehicleTypes[arg0->typeIndex].unk36;
+	sp3E = vehicleTypes[arg0->typeIndex].length;
 	sp3C = vehicleTypes[arg0->typeIndex].width;
 	sp3E >>= 1;
 	sp3C >>= 1;

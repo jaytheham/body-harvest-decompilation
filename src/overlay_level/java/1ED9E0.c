@@ -355,7 +355,7 @@ void func_802D5590_1EE2A0(void) {
 				if (var_s1 < 4) {
 					func_801371B8_146168(0, 0x185, vehicleInstances[80].positionX, vehicleInstances[80].positionY, (s32) vehicleInstances[80].positionZ, (f32) (((f64) (f32) (func_800038E0_44E0() % 100) / temp_f20) + 0.25));
 				}
-				CreateExplosionChunk(vehicleInstances[80].positionX, (s16) (vehicleInstances[80].positionY + 0xA), vehicleInstances[80].positionZ, 0x10, temp_s6, vehicleTypes[vehicleInstances[80].typeIndex].unk36 * 2, &D_502D390, 1);
+				CreateExplosionChunk(vehicleInstances[80].positionX, (s16) (vehicleInstances[80].positionY + 0xA), vehicleInstances[80].positionZ, 0x10, temp_s6, vehicleTypes[vehicleInstances[80].typeIndex].length * 2, &D_502D390, 1);
 				var_s1 += 1;
 				if (D_801591C4 >= 9) {
 					var_v0_2 = 8;
