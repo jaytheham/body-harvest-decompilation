@@ -1597,7 +1597,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					D_8015F9D0.unk4 = entity.alien->positionZ;
 					D_8015F9D0.unkC = (s32)entity.alien;
 					CollisionHitRecord.unk8 = 7;
-					if ((scratch = data.alien->unk5A) != -1) {
+					if ((scratch = data.alien->armourIndex) != -1) {
 						Unk80147090Entry_8012B26C *entry;
 						entry = &armourTable[scratch];
 						func_80128428_1373D8(entity.alien, entry->x, entry->y, entry->z, &shadowX, &shadowY, &shadowZ);
@@ -2522,7 +2522,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				}
 				break;
 			case 6:
-				impactDamage *= armourTable[alienTypes[D_8015F9D0.alien->typeIndex].unk5A].damageScale;
+				impactDamage *= armourTable[alienTypes[D_8015F9D0.alien->typeIndex].armourIndex].damageScale;
 				impactDamage >>= 8;
 				D_8015F9D0.alien->flags |= ALIEN_FLAG_W;
 				/* fall through */
@@ -3029,9 +3029,9 @@ void func_8012B26C_13A21C(void)
             }
             alive = 0;
             deferredAlien = -1;
-            if (data.alien->unk5A != (-1))
+            if (data.alien->armourIndex != (-1))
             {
-              height = data.alien->unk5A;
+              height = data.alien->armourIndex;
               hitEntry = &armourTable[height];
               func_80128428_1373D8(entity.alien, armourTable[height].x, armourTable[height].y, armourTable[height].z, &weakX, &weakY, &weakZ);
               currentX = projectile->unk0;
@@ -3068,7 +3068,7 @@ void func_8012B26C_13A21C(void)
                 }
                 if (lineDist < threshold2)
                 {
-                  impactDamage *= armourTable[alienTypes[entity.alien->typeIndex].unk5A].damageScale;
+                  impactDamage *= armourTable[alienTypes[entity.alien->typeIndex].armourIndex].damageScale;
                   impactDamage >>= 8;
                   entity.alien->flags |= ALIEN_FLAG_W;
                 }

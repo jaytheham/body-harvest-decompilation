@@ -1405,7 +1405,7 @@ typedef struct {
 	/* 0x53 */ u8 unk53;
 	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high)
 	/* 0x58 */ s16 bodyHeight; // Height of body off the ground (US unk58) (src: GUESS, high)
-	/* 0x5A */ s8 unk5A;
+	/* 0x5A */ s8 armourIndex;
 	/* 0x5B */ u8 pad5B;
 	/* 0x5C */ union {
 		void (*unk5C)(u8); // On-death handler function pointer?
