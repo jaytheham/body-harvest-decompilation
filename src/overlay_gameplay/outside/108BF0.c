@@ -403,7 +403,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->unk18 = 0;
 	arg0->targetRoll = 0;
 	arg0->targetPitch = 0;
-	arg0->unk2E = 0xFA;
+	arg0->targetSurfaceClearance = 0xFA;
 	arg0->weaponCooldownOrWreckAge = 0;
 	arg0->incrementX = 0.0f;
 	arg0->incrementY = 0.0f;
@@ -1346,7 +1346,7 @@ void func_800FD390_10C340(void) {
 		D_80159310 = 0;
 		D_80052B34->flags |= VEHICLE_FLAG_AIRBORNE;
 		MoveVehicleY(D_80052B34, 1.0f);
-		D_80052B34->unk2E++;
+		D_80052B34->targetSurfaceClearance++;
 	}
 }
 
@@ -1410,7 +1410,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 	}
 
 	D_801591EA = 0;
-	D_80052B34->unk2E = 0xFA;
+	D_80052B34->targetSurfaceClearance = 0xFA;
 	D_801493DC = 0;
 	D_80159230 = 0;
 	D_8015F9EC = 0;
@@ -3971,7 +3971,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 	if ((type->typeFlags & 0x100000) && !(vehicle->flags & VEHICLE_FLAG_AIRBORNE) &&
 		((&arg1)[0]->button & 0x8000) && !(D_80159320 & 0x40000)) {
 		vehicle->flags |= VEHICLE_FLAG_AIRBORNE;
-		vehicle->unk2E++;
+		vehicle->targetSurfaceClearance++;
 		MoveVehicleY(vehicle, 1.0f);
 	}
 	if (type->weapon1 != 0x41 &&
@@ -3994,11 +3994,11 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		}
 		if (vehicle->typeIndex == VEHICLE_ADAM && waterLevel >= vehicle->positionY && !(playerStateFlags & 8)) {
 			vehicle->flags |= VEHICLE_FLAG_AIRBORNE;
-			if (currentControllerStates[0].button & BUTTON_B) vehicle->unk2E += 10;
-			if (currentControllerStates[0].button & BUTTON_A) vehicle->unk2E -= 10;
+			if (currentControllerStates[0].button & BUTTON_B) vehicle->targetSurfaceClearance += 10;
+			if (currentControllerStates[0].button & BUTTON_A) vehicle->targetSurfaceClearance -= 10;
 		}
-		if ((type->typeFlags & 0x20000000) && D_8015926C < vehicle->unk2E) {
-			vehicle->unk2E = D_8015926C;
+		if ((type->typeFlags & 0x20000000) && D_8015926C < vehicle->targetSurfaceClearance) {
+			vehicle->targetSurfaceClearance = D_8015926C;
 		}
 	}
 	if ((type->typeFlags & 0x08000000) && vehicle->weaponCooldownOrWreckAge == 0) {
@@ -4629,7 +4629,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 
 	if ((arg0->positionY < waterLevel) && (arg0->positionY >= arg1)) {
 		func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, 0x64);
-		arg0->unk2E = arg0->positionY - arg1;
+		arg0->targetSurfaceClearance = arg0->positionY - arg1;
 		arg0->incrementY = arg0->incrementY / 2;
 
 		if (vehicleTypes[arg0->typeIndex].typeFlags & 0x100) {
@@ -4640,7 +4640,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 
 	if (arg1 >= arg0->positionY) {
 		arg0->positionY = arg1;
-		arg0->unk2E = 0;
+		arg0->targetSurfaceClearance = 0;
 		arg0->flags &= ~VEHICLE_FLAG_AIRBORNE;
 		arg0->incrementY = 0.0f;
 		if (arg0->typeIndex == VEHICLE_ADAM) {
@@ -5097,7 +5097,7 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 	sinHeading = sins((u16)arg0->direction);
 	MoveVehicleY(arg0, (f32)((func_800F9EC4_108E74(
 		(s16)(s32)((((f64)(f32)cosHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->positionX),
-		(s16)(s32)((((f64)(f32)sinHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->positionZ)) + arg0->unk2E - arg0->positionY) / 5));
+		(s16)(s32)((((f64)(f32)sinHeading / 32768.0) * (f64)arg0->speed) + (f64)arg0->positionZ)) + arg0->targetSurfaceClearance - arg0->positionY) / 5));
 
 	if ((waterLevel < arg0->positionY) || ((arg0->positionY < waterLevel) && !(arg1->typeFlags & 0x100))) {
 		SetVehiclePositionY(arg0, (f32)waterLevel);
@@ -5105,20 +5105,20 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 		arg0->incrementY = 0.0f;
 	}
 
-	if (arg0->unk2E < 0x14) {
-		arg0->unk2E = 0x14;
+	if (arg0->targetSurfaceClearance < 0x14) {
+		arg0->targetSurfaceClearance = 0x14;
 	}
 
 	terrainHeight = func_800F9EC4_108E74(arg0->positionX, arg0->positionZ);
 
 	if ((arg0->typeIndex == VEHICLE_ADAM) && (arg0->positionY < waterLevel)) {
-		arg0->unk2E = (s16)(arg0->unk2E + 4);
+		arg0->targetSurfaceClearance = (s16)(arg0->targetSurfaceClearance + 4);
 	}
 
 	if ((arg0->typeIndex == VEHICLE_ADAM) && ((waterLevel - 0x24) < terrainHeight) &&
 		(GetTerrainCellSteepness((s16)(s32)arg0->realXPosition, (s16)(s32)arg0->realZPosition) < 0xA)) {
 		arg0->flags &= ~VEHICLE_FLAG_AIRBORNE;
-		arg0->unk2E = 1;
+		arg0->targetSurfaceClearance = 1;
 	} else {
 		arg0->flags = (u16)(arg0->flags | VEHICLE_FLAG_AIRBORNE);
 	}
@@ -5130,7 +5130,7 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 			weaponSpec = &weaponSpec[weaponIndex];
 			if ((f32)weaponSpec->unk4 <= GetVehicleGroundSpeed(arg0)) {
 				arg0->flags = (u16)(arg0->flags | VEHICLE_FLAG_AIRBORNE);
-				arg0->unk2E = (s16)(arg0->unk2E + 1);
+				arg0->targetSurfaceClearance = (s16)(arg0->targetSurfaceClearance + 1);
 				MoveVehicleY(arg0, 1.0f);
 				if (arg1->unk62 == 5) {
 					func_801371B8_146168(arg0, 4, arg0->positionX, arg0->positionY, arg0->positionZ, -1.0f);
@@ -5592,7 +5592,7 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->yawVeloci
 			speedFactor = GetVehicleGroundSpeed(vehicle);
 			if ((f32) weaponSpec->unk4 <= speedFactor) {
 				vehicle->flags = (u16) (vehicle->flags | VEHICLE_FLAG_AIRBORNE);
-				vehicle->unk2E = (s16) ((vehicle->positionY - func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ)) + 2);
+				vehicle->targetSurfaceClearance = (s16) ((vehicle->positionY - func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ)) + 2);
 				if (type->unk62 == 5) {
 					func_800156C8_162C8(0x10);
 					func_801371B8_146168(vehicle, 4, vehicle->positionX, vehicle->positionY, vehicle->positionZ, -1.0f);
@@ -6954,10 +6954,10 @@ void func_8010F218_11E1C8(void) {
 
 			if (vehicle->hitPoints <= 0) {
 				D_80157A38 = 3;
-				vehicle->unk2E -= 5;
+				vehicle->targetSurfaceClearance -= 5;
 				vehicle = D_80052B34;
-				if (vehicle->unk2E < 0x32) {
-					vehicle->unk2E = 0x32;
+				if (vehicle->targetSurfaceClearance < 0x32) {
+					vehicle->targetSurfaceClearance = 0x32;
 				}
 			}
 

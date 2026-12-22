@@ -1031,7 +1031,7 @@ typedef struct {
 	/* 0x28 */ s16 targetRoll; // roll springs towards (ground slope or helicopter stick)
 	/* 0x2A */ s16 targetPitch; // pitch springs towards (ground slope or helicopter stick)
 	/* 0x2C */ u8 pad2C[2];
-	/* 0x2E */ s16 unk2E;
+	/* 0x2E */ s16 targetSurfaceClearance;
 	/* 0x30 */ f32 incrementX; // "Inc" X (US unk30) (src: EXE, high)
 	/* 0x34 */ f32 incrementY; // "Inc" Y (US unk34) (src: EXE, high)
 	/* 0x38 */ f32 incrementZ; // "Inc" Z (US unk38) (src: EXE, high)
