@@ -1433,7 +1433,7 @@ void func_802D775C_19026C(u8 arg0) {
 		return;
 	}
 
-	rootId = alienInstances[arg0].unkD;
+	rootId = alienInstances[arg0].rootComponentIndexLowByte;
 	bodyId = D_8014DD50[rootId].unkC;
 	limbId = D_8014DD50[bodyId].unkC;
 	tipId = D_8014DD50[limbId].unkD;

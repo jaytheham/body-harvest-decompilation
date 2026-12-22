@@ -4791,7 +4791,7 @@ void func_802E1CC0_325E10(u8 arg0) {
 	typeIndex = alienInstances[arg0].typeIndex;
 	sp78 = D_802E7198_32B2E8;
 	alienInstances[arg0].unk1E = 0;
-	func_800A931C_B82CC(alienInstances[arg0].unkD, sp78.coordinates, sp6C);
+	func_800A931C_B82CC(alienInstances[arg0].rootComponentIndexLowByte, sp78.coordinates, sp6C);
 	alienTypes[typeIndex].gun1X = sp6C[0];
 	alienTypes[typeIndex].gun1Y = sp6C[1];
 	alienTypes[typeIndex].gun1Z = sp6C[2];
