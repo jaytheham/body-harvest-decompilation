@@ -37,9 +37,9 @@
 
 #define SC64_FLUSH_FRAMES   16
 #ifdef SC64_TRACE_SIMULATION
-#define SC64_PROFILE_VERSION "5"
-#define SC64_TEXT_SIZE      3840
-#define SC64_FRAME_LINE_SIZE 229
+#define SC64_PROFILE_VERSION "6"
+#define SC64_TEXT_SIZE      3968
+#define SC64_FRAME_LINE_SIZE 238
 u32 sc64SimulationStages[6];
 #elif defined(SC64_TRACE_CPU_SPLIT)
 #define SC64_PROFILE_VERSION "4"
@@ -60,6 +60,7 @@ extern OSIntMask __osDisableInt(void);
 extern void __osRestoreInt(OSIntMask);
 extern volatile u32 sc64RspGraphicsTicks;
 extern volatile u32 sc64RspAudioTicks;
+extern volatile u32 sc64GpuTicks;
 
 static s32 sc64State; /* 0 = not probed, 1 = present, -1 = absent */
 static OSMesgQueue sc64DmaQueue;
@@ -470,6 +471,7 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
         for (stage = 0; stage < 6; stage++) {
             sc64AppendHex(sc64SimulationStages[stage]);
         }
+        sc64AppendHex(sc64GpuTicks);
 #endif
 #ifdef SC64_TRACE_F3DEX3
         /* F3DEX3's default counters, from the footer it writes at the end of the yield buffer when

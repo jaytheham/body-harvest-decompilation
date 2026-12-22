@@ -769,3 +769,18 @@ Ten America stage 1 views per camera on PAL hardware, one boot each. Building co
 
 With the simulation running, the near camera went from 16.10 to 16.64 FPS at 2× (no view below the cap, from three) and from 15.43 to 15.70 at 3×; the far camera from 16.41 to 16.65 and from 16.37 to 16.36. The Greece demo has few buildings to drop: CPU preparation rose from 28.29 to 28.80 ms, with the same 16.63 FPS and RDP time.\
 In ares, flat-color ID frames of 110 random views over all five levels at 3× showed no visible building dropped (236 of 841 dropped), and the door triggers were the same in 16 states with it on and off. The first version tested every corner of every building in the window and interleaved the cone test, which cost 1 ms more at 3×.
+
+### Control - GPU time per frame, and what it is made of
+Builds now count the time from a graphics task's first RSP start to its RDP completion (see [summercart64.md](summercart64.md)). On `aa188e9df` it equals RDP pipeline busy time within 0.4 ms in every benchmark, so the RSP and the scheduler leave no gaps to recover. The logged graphics task latency is 11 to 17 ms longer only because its end is read late.
+
+| PAL N64, 2× terrain, widescreen, AA on | CPU | GPU | FPS |
+|---|---|---|---|
+| Greece demo | 28.2 ms | 25.0 ms | 16.63 (cap) |
+| 8× alien demo | 48.0 ms | 48.7 ms | 16.14 |
+| Greece boss | 32.6 ms | 52.2 ms | 15.70 |
+
+A temporary build then froze real frames (10 boss, 12 demo) and replayed their RDP commands with one change each, which repeats within about 0.5 ms. Mean change in RDP time, boss / demo:
+- **Whole classes:** no terrain −8.8 / −8.2 ms, no antialiased opaque models −12.7 / −7.6, no depth-tested translucency −9.8 / −3.3, no other translucency −2.3 / −1.6, no rectangles −0.7 / −0.9.
+- **Terrain:** without the depth compare −3.4 / −2.5, without the depth write −1.0 / −0.3, one-cycle −0.3 / −0.3. It covers almost exactly one screen of pixels, so it has next to no overdraw.
+- **Not limits:** Z-buffer in its own RDRAM bank −0.2 / 0.0, every material one-cycle −0.5 / −0.5, and in one boss frame no dithering −0.1 and point sampling −0.2.
+- **State:** leaving out every repeated render mode, tile, sync and texture load −0.7 (demo), the most that better batching can give. All texture loads together are −0.9 / −1.4. The color clear is 0.9 and a full-screen fill 0.87 whatever the image's shape or pixel size.

@@ -36,7 +36,7 @@ def main():
             boots += 1
             if len(parts) >= 3:
                 field_ms = 1000 / (49.92 if int(parts[2], 16) == 0 else 59.83)
-        if len(parts) not in (8, 12, 15, 17, 20, 26) or parts[0] != "F":
+        if len(parts) not in (8, 12, 15, 17, 20, 26, 27) or parts[0] != "F":
             continue
         rows.append({"boot": boots, **dict(zip(FIELDS, (int(x, 16) for x in parts[1:])))})
     has_rdp = all("rdp_pipe" in r for r in rows)
