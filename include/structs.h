@@ -3617,7 +3617,7 @@ typedef struct {
 	/* 0x12 */ u8 verticalHomingStep;
 	/* 0x13 */ u8 projectileSpeed;
 	/* 0x14 */ u8 fireCooldown;
-	u8 unk15;//sound timing threshold
+	/* 0x15 */ u8 soundCooldownThreshold;
 	u8 unk16;//photon size and color
 	u8 unk17;//padding
 } WeaponType;

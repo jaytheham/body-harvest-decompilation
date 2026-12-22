@@ -2454,7 +2454,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 					func_800E52E8_F4298((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 2);
 					break;
 				case 0x2B:
-					func_800E5450_F4400((AlienInstance *)arg0, (s16)(entry->unk15 + 1));
+					func_800E5450_F4400((AlienInstance *)arg0, (s16)(entry->soundCooldownThreshold + 1));
 					break;
 				case 0x4F:
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x1E, 0xA, 0, 0xF, 0x3C, 0xFF, 0xFF, 0);

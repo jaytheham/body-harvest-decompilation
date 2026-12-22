@@ -8751,7 +8751,7 @@ void UpdateVehicles(void) {
 				ResolveVehicleCollision(vehicle);
 			} else {
 				if (vehicle->weaponCooldownOrWreckAge != 0) {
-					if (vehicle->weaponCooldownOrWreckAge-- == weaponTable[D_80159236].unk15) {
+					if (vehicle->weaponCooldownOrWreckAge-- == weaponTable[D_80159236].soundCooldownThreshold) {
 						func_80015674_16274(weaponTable[D_80159236].fireSoundId);
 					}
 				}
