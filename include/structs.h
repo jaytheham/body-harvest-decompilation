@@ -1712,7 +1712,12 @@ typedef struct {
 	/* 0x16 */ u8 pad16[2];
 	/* 0x18 */ u8 humanCapacity;
 	/* 0x19 */ s8 maxHitPoints;
-	/* 0x1A */ u8 unk1A[0x6];
+	union {
+		/* 0x1A */ u8 unk1A[0x6];
+		struct {
+			/* 0x1A */ u8 flags;
+		};
+	};
 } BuildingType; /* size = 0x20 */
 
 typedef struct {

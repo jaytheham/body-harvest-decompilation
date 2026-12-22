@@ -518,18 +518,18 @@ void func_8011694C_1258FC(void) {
 		type = &buildingTypes[i];
 		if (currentLevel == LEVEL_GREECE) {
 			if ((((i == (*buildings.targetTypeRead)) || (i == scan.siberiaTypeId)) || (i == 6)) || (i == 0x14)) {
-				type->unk1A[0] |= 8;
+				type->flags |= 8;
 			}
 		} else if (currentLevel == LEVEL_JAVA) {
 			if ((i == D_8015EA28) || (i == 6) || (i == 0xD) || (i == 0xE) || (i == 0x10) || (i == 0x16)) {
-				type->unk1A[0] = type->unk1A[0] | 8;
+				type->flags = type->flags | 8;
 			}
 		} else if (currentLevel == LEVEL_AMERICA) {
 			if ((i == 7) || (i == 0x12) || (i == 0xC) || (i == 0x15)) {
-				type->unk1A[0] |= 8;
+				type->flags |= 8;
 			}
 		} else if ((scan.siberiaTypeId == currentLevel) && ((i == scan.siberiaTypeId) || (i == 5) || (i == 0x10) || (i == 0x14))) {
-			type->unk1A[0] |= 8;
+			type->flags |= 8;
 		}
 	} while (i--);
 
@@ -596,7 +596,7 @@ void func_8011694C_1258FC(void) {
 	buildingTypes[0x1F].height = 0x80;
 	buildingTypes[0x1F].humanCapacity = 0;
 	buildingTypes[0x1F].maxHitPoints = 0x1F;
-	buildingTypes[0x1F].unk1A[0] |= 8;
+	buildingTypes[0x1F].flags |= 8;
 	D_8015EB6A = D_80048172;
 	D_8015EB6C = D_8015EB6A;
 	D_8015EB68 = D_8015EB6C;
@@ -616,7 +616,7 @@ void func_8011694C_1258FC(void) {
 		buildings.inst = &buildingInstances[i];
 		type = &buildingTypes[buildings.inst->buildingType];
 
-		if ((4 & type->unk1A[0]) || (buildings.inst->rotationIndexWord != 0xF) || (func_80118114_1270C4(i) != 0)) {
+		if ((4 & type->flags) || (buildings.inst->rotationIndexWord != 0xF) || (func_80118114_1270C4(i) != 0)) {
 			buildings.inst->statusFlags |= 0x1000;
 		}
 
@@ -1682,7 +1682,7 @@ revisitBuildings:
 	type = &buildingTypes[lastTypeIndex];
 	i = lastTypeIndex;
 	do {
-		type->unk1A[0] &= ~0x10;
+		type->flags &= ~0x10;
 		type--;
 	} while (i--);
 
@@ -2979,7 +2979,7 @@ void func_8011DBA0_12CB50(void) {
 		index = startIndex;
 
 		do {
-			if ((D_8015EB60[index] == 0xFF) || !(buildingTypes[D_8015EB60[index]].unk1A[0] & 0x10)) { break; }
+			if ((D_8015EB60[index] == 0xFF) || !(buildingTypes[D_8015EB60[index]].flags & 0x10)) { break; }
 			index++;
 			if (index >= 8) {
 				index = 0;
@@ -3043,7 +3043,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	}
 
 	type = &buildingTypes[buildingType];
-	type->unk1A[0] |= 0x10;
+	type->flags |= 0x10;
 
 	if (inst->buildingType == 0x1F) {
 		if ((inst->lowFlags & 1) != 0) {
@@ -3179,7 +3179,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 			return -1;
 		}
 
-		if (((type->unk1A[0] & 8) == 0) && (D_8015EB80 == 0) && (*arg2 != 0)) {
+		if (((type->flags & 8) == 0) && (D_8015EB80 == 0) && (*arg2 != 0)) {
 			*arg2 = type->height + inst->yCoord;
 		}
 
