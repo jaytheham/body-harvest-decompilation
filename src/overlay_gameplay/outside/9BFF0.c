@@ -556,7 +556,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 			{
 				alienInstances[idx].flags &= ~ALIEN_FLAG_UNKG;
 			}
-			target->unk1EByte = 0xFF;
+			target->childAlienIndex = 0xFF;
 			target->flags &= ~ALIEN_FLAG_UNKD;
 			alienInstances[idx].unk2C = 0x32;
 			RemoveAlien(arg0);
@@ -1565,7 +1565,7 @@ void func_8009012C_9F0DC(u32 arg0)
 				}
 			}
 		}
-		else if (parent->unk1EByte == 0xFF)
+		else if (parent->childAlienIndex == 0xFF)
 		{
 			if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 			{

@@ -1218,7 +1218,7 @@ typedef struct {
 	union {
 		/* 0x1E */ s16 unk1E; // Weapons? 0x1F used as HCU count for harvester?
 		struct {
-			/* 0x1E */ u8 unk1EByte;
+			/* 0x1E */ u8 childAlienIndex;
 			/* 0x1F */ u8 pad1F;
 		};
 	};
