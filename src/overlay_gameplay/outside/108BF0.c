@@ -7780,7 +7780,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 						arg0->incrementX = arg0->incrementX / 2;
 						arg0->incrementZ = arg0->incrementZ / 2;
 						if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == VEHICLE_SIBERIA_DOZER) && (arg0->speed >= 0xB) && !(((u32) building->packedFlags >> 0xC) & 0x1000) &&
-							((buildingType->halfDepth * buildingType->unk12) < 0x10000)) {
+							((buildingType->halfDepth * buildingType->halfWidth) < 0x10000)) {
 							DestroyBuilding((u8)(building - buildingInstances));
 						}
 					}
@@ -8000,7 +8000,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 							building = &buildingInstances[FindActiveBuildingAtTile(bestX >> 8, sp7C >> 8)];
 							buildingType = &buildingTypes[building->buildingType];
 
-							if (!(((u32) building->packedFlags >> 0xC) & 0x1000) && (((buildingType->halfDepth * buildingType->unk12) < 0x10000) || (buildingType->model == &D_C0067F0))) {
+							if (!(((u32) building->packedFlags >> 0xC) & 0x1000) && (((buildingType->halfDepth * buildingType->halfWidth) < 0x10000) || (buildingType->model == &D_C0067F0))) {
 								DestroyBuilding((u8)(building - buildingInstances));
 							}
 						}

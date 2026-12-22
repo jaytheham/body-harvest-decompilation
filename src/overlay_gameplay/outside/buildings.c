@@ -587,12 +587,12 @@ void func_8011694C_1258FC(void) {
 
 	D_80048172 = 0;
 	buildingTypes[D_8015EA28].halfDepth = 0x80;
-	buildingTypes[D_8015EA28].unk12 = 0x80;
+	buildingTypes[D_8015EA28].halfWidth = 0x80;
 	buildingTypes[D_8015EA28].unk14 = 0x80;
 	buildingTypes[D_8015EA28].pad16[2] = 0;
 	buildingTypes[D_8015EA28].unk19 = 0x1F;
 	buildingTypes[0x1F].halfDepth = 0x80;
-	buildingTypes[0x1F].unk12 = 0x1000;
+	buildingTypes[0x1F].halfWidth = 0x1000;
 	buildingTypes[0x1F].unk14 = 0x80;
 	buildingTypes[0x1F].pad16[2] = 0;
 	buildingTypes[0x1F].unk19 = 0x1F;
@@ -1070,7 +1070,7 @@ void func_801184E4_127494(s8 arg0) {
 s32 func_801184F4_1274A4(BuildingInstance *building) {
 	BuildingType *type = &buildingTypes[building->buildingType];
 
-	if ((type->halfDepth >= 0x321) || (type->unk12 >= 0x321)) {
+	if ((type->halfDepth >= 0x321) || (type->halfWidth >= 0x321)) {
 		return 1;
 	}
 
@@ -1251,11 +1251,11 @@ void func_80118774_127724(void) {
 		if (func_8011853C_1274EC(building, minX)) {
 			typeIndex = building->buildingType;
 			if (building->quarterTurn & 1) {
-				halfX = buildingTypes[typeIndex].unk12;
+				halfX = buildingTypes[typeIndex].halfWidth;
 				halfZ = buildingTypes[typeIndex].halfDepth;
 			} else {
 				halfX = buildingTypes[typeIndex].halfDepth;
-				halfZ = buildingTypes[typeIndex].unk12;
+				halfZ = buildingTypes[typeIndex].halfWidth;
 			}
 
 			visible = (s16)IsRectangleVisibleFromCamera(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2);
@@ -1854,10 +1854,10 @@ void func_8011A604_1295B4(void) {
 				xPos = x;
 				zPos = z;
 				yTerrain = GetTerrainHeightFixed(xPos, zPos) >> 8;
-				if (type->unk12 < type->halfDepth) {
+				if (type->halfWidth < type->halfDepth) {
 					maxSize = type->halfDepth;
 				} else {
-					maxSize = type->unk12;
+					maxSize = type->halfWidth;
 				}
 
 				inst->yCoord += ((inst->yCoord - yTerrain) - type->unk14) / inst->damageEffectTimer;
@@ -2191,7 +2191,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 
 	building = &buildingInstances[arg0];
 	temp = building->buildingType;
-	radius = buildingTypes[temp].halfDepth * buildingTypes[temp].halfDepth + buildingTypes[temp].unk12 * buildingTypes[temp].unk12;
+	radius = buildingTypes[temp].halfDepth * buildingTypes[temp].halfDepth + buildingTypes[temp].halfWidth * buildingTypes[temp].halfWidth;
 	radius = sqrtf(radius);
 	x = building->xCoord;
 	z = building->zCoord;
@@ -2321,11 +2321,11 @@ s32 func_8011C0CC_12B07C(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 	if (buildingInstances[arg0].buildingType) {}
 	if ((buildingInstances[arg0].packedFlags & 0xFFFF) & 1) {
-		halfX = buildingTypes[buildingInstances[arg0].buildingType].unk12;
+		halfX = buildingTypes[buildingInstances[arg0].buildingType].halfWidth;
 		halfZ = buildingTypes[buildingInstances[arg0].buildingType].halfDepth;
 	} else {
 		halfX = buildingTypes[buildingInstances[arg0].buildingType].halfDepth;
-		halfZ = buildingTypes[buildingInstances[arg0].buildingType].unk12;
+		halfZ = buildingTypes[buildingInstances[arg0].buildingType].halfWidth;
 	}
 
 	x = buildingInstances[arg0].xCoord;
@@ -2687,11 +2687,11 @@ void func_8011CDA4_12BD54(void) {
 	i = 254; inst = &buildingInstances[i]; do {
 		if (inst->statusFlags & 1) {
 			if (inst->lowFlags & 1) {
-				xHalfSize = buildingTypes[inst->buildingType].unk12;
+				xHalfSize = buildingTypes[inst->buildingType].halfWidth;
 				zHalfSize = buildingTypes[inst->buildingType].halfDepth;
 			} else {
 				xHalfSize = buildingTypes[inst->buildingType].halfDepth;
-				zHalfSize = buildingTypes[inst->buildingType].unk12;
+				zHalfSize = buildingTypes[inst->buildingType].halfWidth;
 			}
 			if (inst->buildingType == 0x1F) {
 				func_8011CC40_12BBF0((u8)(inst->xCoord >> 8), (u8)(inst->zCoord >> 8), (u8)i);
@@ -2727,11 +2727,11 @@ void func_8011D030_12BFE0(u8 arg0) {
 	buildingType = inst->buildingType;
 
 	if ((inst->packedFlags & 0xFFFF) & 1) {
-		xHalfSize = buildingTypes[buildingType].unk12;
+		xHalfSize = buildingTypes[buildingType].halfWidth;
 		zHalfSize = buildingTypes[buildingType].halfDepth;
 	} else {
 		xHalfSize = buildingTypes[buildingType].halfDepth;
-		zHalfSize = buildingTypes[buildingType].unk12;
+		zHalfSize = buildingTypes[buildingType].halfWidth;
 	}
 
 	xCell = (inst->xCoord - xHalfSize) >> 8; xMax = ((inst->xCoord + xHalfSize) - 1) >> 8;
@@ -2809,12 +2809,12 @@ s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
 	type = &buildingTypes[inst->buildingType];
 	if ((inst->packedFlags & 0xFFFF) & 1)
 	{
-		if ((((arg0 >= (inst->xCoord - type->unk12)) && ((inst->xCoord + type->unk12) >= arg0)) && (arg1 >= (inst->zCoord - type->halfDepth))) && ((inst->zCoord + type->halfDepth) >= arg1))
+		if ((((arg0 >= (inst->xCoord - type->halfWidth)) && ((inst->xCoord + type->halfWidth) >= arg0)) && (arg1 >= (inst->zCoord - type->halfDepth))) && ((inst->zCoord + type->halfDepth) >= arg1))
 		{
 			return index;
 		}
 	}
-	else if ((((arg0 >= (inst->xCoord - type->halfDepth)) && ((inst->xCoord + type->halfDepth) >= arg0)) && (arg1 >= (inst->zCoord - type->unk12))) && ((inst->zCoord + type->unk12) >= arg1))
+	else if ((((arg0 >= (inst->xCoord - type->halfDepth)) && ((inst->xCoord + type->halfDepth) >= arg0)) && (arg1 >= (inst->zCoord - type->halfWidth))) && ((inst->zCoord + type->halfWidth) >= arg1))
 	{
 		return index;
 	}
@@ -2889,7 +2889,7 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	D_80052B48.unk4 = 0x4000;
 	D_80052B50.unk0 = (s16) (s32) (((256 / (f64) (type->halfDepth * 2)) * 128));
 	D_80052B50.unk2 = 0x100;
-	D_80052B50.unk4 = (s16) (s32) (((256 / (f64) (type->unk12 * 2)) * 128));
+	D_80052B50.unk4 = (s16) (s32) (((256 / (f64) (type->halfWidth * 2)) * 128));
 	func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
 
 	gfx = displayListCursor++;
@@ -3079,13 +3079,13 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		}
 
 		if ((f32)type->halfDepth < (localX >= 0.0f ? localX : -localX) ||
-			(f32)type->unk12 < (localZ >= 0.0f ? localZ : -localZ)) {
+			(f32)type->halfWidth < (localZ >= 0.0f ? localZ : -localZ)) {
 			*arg2 = cellY;
 			return -1;
 		}
 
 		localX = (f32)((localX * (32.0 / (f32)type->halfDepth)) + 32);
-		localZ = (f32)((localZ * (32.0 / (f32)type->unk12)) + 32);
+		localZ = (f32)((localZ * (32.0 / (f32)type->halfWidth)) + 32);
 		needSeamFix = 0;
 		if (inst->buildingType == D_8015EA28) {
 			if (((inst->packedFlags & 3) % 2) != 0) {
@@ -3233,11 +3233,11 @@ s32 func_8011E788_12D738(s16 arg0, s16 arg1, s16 *arg2, s16 *outX, s16 *outZ) {
 		if (inst->lowFlags & 1) {
 			zMin = inst->zCoord - type->halfDepth;
 			zMax = inst->zCoord + type->halfDepth;
-			xMax = inst->xCoord + type->unk12;
-			xMin = inst->xCoord - type->unk12;
+			xMax = inst->xCoord + type->halfWidth;
+			xMin = inst->xCoord - type->halfWidth;
 		} else {
-			zMin = inst->zCoord - type->unk12;
-			zMax = inst->zCoord + type->unk12;
+			zMin = inst->zCoord - type->halfWidth;
+			zMax = inst->zCoord + type->halfWidth;
 			xMax = inst->xCoord + type->halfDepth;
 			xMin = inst->xCoord - type->halfDepth;
 		}
