@@ -209,7 +209,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	} else {
 		sp74 = 0;
 	}
-	if ((arg0->unkC == -2) && ((launchType = &vehicleTypes[arg0->typeIndex])->launchAngle != 0xFF)) {
+	if ((arg0->entityKind == -2) && ((launchType = &vehicleTypes[arg0->typeIndex])->launchAngle != 0xFF)) {
 		sp72 = (s8)launchType->launchAngle << 8;
 		
 		negArg7 = sqrtf((arg5 * arg5) + (arg7 * arg7));
@@ -1744,7 +1744,7 @@ void func_80127D88_136D38(BuildingInstance *arg0, VehicleInstance *arg1, s16 arg
 		varT0 = 0;
 	}
 
-	func_80126268_135218(arg2, arg3, arg4, &arg5, &arg6, &arg7, varT0, arg1->unkC == -2 ? 5 : 7);
+	func_80126268_135218(arg2, arg3, arg4, &arg5, &arg6, &arg7, varT0, arg1->entityKind == -2 ? 5 : 7);
 
 	D_8015F9D0.unk0 = arg5;
 	D_8015F9D0.unk2 = arg6;

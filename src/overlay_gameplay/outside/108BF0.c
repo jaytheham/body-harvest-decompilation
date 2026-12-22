@@ -392,7 +392,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->facing = 0;
 	arg0->roll = 0;
 	arg0->pitch = 0;
-	arg0->unkC = -2;
+	arg0->entityKind = -2;
 	arg0->yawVelocity = 0;
 	arg0->unk24 = 0;
 	arg0->unk26 = 0;
@@ -426,7 +426,7 @@ f32 func_800FAF74_109F24(VehicleInstance *arg0, VehicleInstance *arg1) {
 }
 
 void *func_800FAFB8_109F68(VehicleInstance *arg0) {
-	if (arg0->unkC == -2) {
+	if (arg0->entityKind == -2) {
 		return &vehicleTypes[arg0->typeIndex];
 	}
 	return &alienTypes[arg0->typeIndex];
@@ -1579,7 +1579,7 @@ void func_800FDD8C_10CD3C(VehicleInstance *arg0)
 void func_800FDE00_10CDB0(void) {
 	extern VehicleInstance *D_80158F8C;
 
-	if ((D_80159320 & 2) && (D_80158F8C->unkC == -2)) {
+	if ((D_80159320 & 2) && (D_80158F8C->entityKind == -2)) {
 		D_80158F8C->incrementX = D_80159188.x;
 		D_80158F8C->incrementY = D_80159188.y;
 		D_80158F8C->incrementZ = D_80159188.z;
@@ -2967,7 +2967,7 @@ void func_801022F4_1112A4(VehicleInstance *arg0, s16 arg1, s16 arg2) {
 	s32 diff;
 	s32 pad1;
 	
-	if (arg0->unkC == -2) {
+	if (arg0->entityKind == -2) {
 		temp_s0 = coss((u16)arg0->direction);
 		temp_f20 = (f32)((((f32)coss(arg1) / 32768.0) * arg2) + (((f32)temp_s0 / 32768.0) * arg0->forwardSpeed));
 		
@@ -3394,7 +3394,7 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 	type0 = &vehicleTypes[arg0->typeIndex];
 	type1 = func_800FAFB8_109F68(arg1);
 
-	if (arg1->unkC == -2) {
+	if (arg1->entityKind == -2) {
 		if (arg1->typeIndex == VEHICLE_SIBERIA_LOCOMOV) {
 			if ((arg1->facing + 0x2000) & 0x4000) {
 				D_80159188.z = arg1->incrementZ;
@@ -3512,7 +3512,7 @@ void func_80103D18_112CC8(VehicleInstance *arg0, VehicleInstance *arg1)
   func_80103760_112710(arg0, D_80158F8C);
   arg1->speed = 0;
   arg0->flags |= VEHICLE_FLAG_NEEDS_COLLISION;
-  if ((arg1->unkC == -2) && (arg1->flags & VEHICLE_FLAG_AIRBORNE))
+  if ((arg1->entityKind == -2) && (arg1->flags & VEHICLE_FLAG_AIRBORNE))
   {
 	arg1->targetPitch = 0;
 	arg1->targetRoll = 0;
