@@ -2235,7 +2235,7 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 	}
 
 	if (typePtr->weaponIndex != 0) {
-		D_80052B40.unk2 += D_80140768_14F718[typePtr->weaponIndex].unk0;
+		D_80052B40.unk2 += D_80140768_14F718[typePtr->weaponIndex].modelYOffset;
 	}
 
 	if ((arg0->typeIndex == VEHICLE_AMERICA_MONSTER_BUG) && (currentLevel == LEVEL_AMERICA)) {
