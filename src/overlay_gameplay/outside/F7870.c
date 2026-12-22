@@ -173,7 +173,7 @@ void GenerateVehicleShadow(void) {
 				gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 			}
 
-			if ((partIndex != vehicleType->gun1PropIndex) && (partIndex != vehicleType->unk64)) {
+			if ((partIndex != vehicleType->gun1PropIndex) && (partIndex != vehicleType->gun2PropIndex)) {
 				if (D_8013FDA8_14ED58[partIndex].flags & 0x20) {
 					gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH);
 

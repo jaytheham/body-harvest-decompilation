@@ -1610,7 +1610,7 @@ typedef struct {
 	/* 0x61 */ u8 maxFuel; // Max fuel (/ 0x100) ? (US unk61) (src: GUESS, high)
 	/* 0x62 */ u8 drivetrainType;
 	/* 0x63 */ u8 gun1PropIndex;
-	/* 0x64 */ u8 unk64;
+	/* 0x64 */ u8 gun2PropIndex;
 	/* 0x65 */ u8 pad65;
 	/* 0x66 */ s16 unk66;
 	/* 0x68 */ s16 unk68;

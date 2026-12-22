@@ -2708,7 +2708,7 @@ void DisplayVehicles(s32 arg0) {
 							(((u8 *)shadowPart->displayList == D_50312E8) &&
 							(((listIndex == type->gun1PropIndex) &&
 							((D_80050AD4 == 0) || (vehicle == D_8013FD78_14ED28))) ||
-							((listIndex == type->unk64) &&
+							((listIndex == type->gun2PropIndex) &&
 							((D_80050AD4 == 1) || (vehicle == D_8013FD78_14ED28)))) &&
 							!(D_80159320 & 0x10000) && (D_80031414 == 0) && (vehicle == D_80052B34) &&
 							(D_8015930E == 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) &&
@@ -4010,7 +4010,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			}
 		} else {
 			type->gun2X = -type->gun2X;
-			weaponIndex = type->unk64;
+			weaponIndex = type->gun2PropIndex;
 			if (weaponIndex != 0) {
 				D_8013FDA8_14ED58[weaponIndex].unk8.unk0 = -D_8013FDA8_14ED58[weaponIndex].unk8.unk0;
 			}
