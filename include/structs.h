@@ -1383,7 +1383,7 @@ typedef struct {
 	/* 0x22 */ s16 gun1Y;
 	/* 0x24 */ s16 gun1Z;
 	/* 0x26 */ s16 unk26;
-	/* 0x28 */ s32 unk28; // Second weapon?
+	/* 0x28 */ s32 weapon2;
 	/* 0x2C */ s16 unk2C;
 	/* 0x2E */ s16 unk2E;
 	/* 0x30 */ s16 unk30;
