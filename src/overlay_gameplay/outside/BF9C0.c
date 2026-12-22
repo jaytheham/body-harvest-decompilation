@@ -2170,55 +2170,106 @@ static s32 extendedTileVisible(const TerrainTileCone *cone, u8 *slot, s16 x, s16
 	return visible;
 }
 
-/* Keep the visibility and road-capacity checks in their original traversal order. */
+/* Queue the visible tiles of a block, in the original traversal order. */
 static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32 firstVertex,
                                      s32 width, s32 height, u16 firstTile, u8 palette, u8 *visibility,
                                      const TerrainTileCone *cone, s32 coarse) {
-	s32 x, y, vertex, mapIndex, tilePalette, bucket, index;
+	s32 x, y, vertex, index, left, right, isPlain, dx, dz;
+	s32 visible = -1;
+	s32 patchSize = sTerrainPatchSize;
 	s32 visibilityMode = width == 4 && height == 4 ? (u8)D_8014F854 : D_8014F854;
+	s32 testTiles = !coarse && visibilityMode == 1;
 	u16 leadingCorner = width == 4 && height == 3 ? TERRAIN_TILE_TOP_LEFT_FIRST : 0;
-	u16 tile, flags;
+	s32 tile, flags;
 	s32 tileStep = coarse ? 2 : 1;
-	Vtx *v;
-	TerrainTextureBatch *batch;
+	const u16 *map = (const u16 *)D_8014F8A0 + firstTile;
+	Vtx *v = &vertices[firstVertex];
+	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *entry;
+	TerrainTextureBatch *batches = queue->batches[palette];
+	TerrainTextureBatch *batch;
+	u8 *slot;
 
+	index = queue->tileCount;
+	entry = &tiles[index];
+	isPlain = 0;
+	if (testTiles && cone->valid) {
+		/* extendedTileVisible's checks for the whole block: nowhere near the camera's tile or the limits
+		 * of its arithmetic. */
+		dx = v->v.ob[0] - cone->eyeX;
+		dz = v->v.ob[2] - cone->eyeZ;
+		isPlain = (dx >= 128 || dx + (width - 1) * 256 <= -384 || dz >= 128 || dz + (height - 1) * 256 <= -384) &&
+			v->v.ob[0] + width * 256 <= 32767 && v->v.ob[2] + height * 256 <= 32767 &&
+			dx >= -32767 && dz >= -32767 && dx + width * 256 <= 32767 && dz + height * 256 <= 32767;
+	}
 	for (y = 0; y < height; y += tileStep) {
-		for (x = 0; x < width; x += tileStep) {
-			vertex = firstVertex + y * sTerrainPatchSize + x;
-			v = &vertices[vertex];
-			mapIndex = firstTile + y * 256 + x;
-			tile = D_8014F8A0[mapIndex >> 8][mapIndex & 255];
-			if (!coarse && visibilityMode == 1 && !(cone->valid ?
-				extendedTileVisible(cone, &visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2]) :
-				visibleTerrainRect(&visibility[1 + y * 4 + x], v->v.ob[0], v->v.ob[2], 256))) {
-				continue;
+		vertex = firstVertex;
+		slot = &visibility[1 + y * 4];
+		if (isPlain) {
+			left = cone->leftX * dx + cone->leftZ * dz;
+			right = cone->rightX * dx + cone->rightZ * dz;
+		}
+		for (x = 0; x < width; x += tileStep, vertex += tileStep) {
+			if (testTiles) {
+				if (isPlain) {
+					if (*slot) {
+						visible = *slot - 1;
+					} else if (left + cone->leftMax < -TERRAIN_WIDE_CONE_MARGIN ||
+						right + cone->rightMax < -TERRAIN_WIDE_CONE_MARGIN) {
+						visible = 0;
+						*slot = 1;
+					} else if (left + cone->leftMin > TERRAIN_WIDE_CONE_MARGIN &&
+						right + cone->rightMin > TERRAIN_WIDE_CONE_MARGIN) {
+						visible = 1;
+						*slot = 2;
+					} else {
+						visible = IsRectangleVisibleFromCamera(v[x].v.ob[0], v[x].v.ob[2], 256, 256);
+						*slot = visible + 1;
+					}
+					left += cone->leftX << 8;
+					right += cone->rightX << 8;
+				} else if (cone->valid) {
+					visible = extendedTileVisible(cone, slot, v[x].v.ob[0], v[x].v.ob[2]);
+				} else {
+					visible = visibleTerrainRect(slot, v[x].v.ob[0], v[x].v.ob[2], 256);
+				}
+				slot++;
+				if (!visible) {
+					continue;
+				}
 			}
 
-			tilePalette = palette;
+			tile = map[x];
 			flags = (tile & TERRAIN_TILE_STATE_MASK) | leadingCorner;
 			if (coarse) {
 				flags |= TERRAIN_TILE_COARSE | (y + x / 2);
 			}
+			batch = &batches[(tile >> 7) & 7];
 			if ((tile & 0x8000) && queue->roadCount < queue->roadLimit) {
-				tilePalette = (tile >> 10) & 1;
+				batch = &queue->batches[(tile >> 10) & 1][(tile >> 7) & 7];
 				flags |= TERRAIN_TILE_TOP_LEFT_FIRST;
 				queue->roadCount++;
 			}
-			bucket = (tile >> 7) & 7;
-			batch = &queue->batches[tilePalette][bucket];
-			index = ++queue->tileCount;
-			entry = &queue->tiles[index];
+			index++;
+			entry++;
 			entry->vertex = vertex;
 			entry->flags = flags;
 			entry->next = 0;
 			if (batch->first) {
-				queue->tiles[batch->last].next = index;
+				tiles[batch->last].next = index;
 			} else {
 				batch->first = index;
 			}
 			batch->last = index;
 		}
+		map += tileStep * 256;
+		v += tileStep * patchSize;
+		firstVertex += tileStep * patchSize;
+		dz += 256;
+	}
+	queue->tileCount = index;
+	if (visible >= 0) {
+		D_8014F854 = visible;
 	}
 }
 
@@ -2260,86 +2311,109 @@ static void DrawCoarseTerrainQuad(Vtx *vertices, s32 quadrant) {
 	              indices[0], indices[4], indices[5], 0);
 }
 
+/* The indices of vertices i, i, i of one triangle in a display list command. */
+#define TERRAIN_TRIANGLE_STEP 0x020202
+
 void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *tile;
-	s32 palette, bucket, texture, index, next;
-	s32 vertex, count, i, stride;
+	TerrainDrawTile *strip[TERRAIN_VERTEX_BATCH_LIMIT];
+	TerrainTextureBatch *batch = &queue->batches[0][0];
+	s32 texture, index;
+	s32 vertex, count, i, stride, triangles;
 	s32 tileState, state;
 	s32 loadedPalette = -1;
+	s32 patchSize = sTerrainPatchSize;
+	/* Commands that only a few bits change in are made once, here. */
+	Gfx setTile, topRightFirst, topLeftFirst;
+	Gfx *gfx = displayListCursor;
 
-	for (palette = 0; palette < TERRAIN_PALETTE_COUNT; palette++) {
-		for (bucket = 0; bucket < TERRAIN_TEXTURES_PER_PALETTE; bucket++) {
-			index = queue->batches[palette][bucket].first;
-			if (index == 0) {
+	gDPSetTile(&setTile, G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, G_TX_RENDERTILE, 0, 0, 5, G_TX_NOLOD, 0, 5, G_TX_NOLOD);
+	for (texture = 0; texture < TERRAIN_PALETTE_COUNT * TERRAIN_TEXTURES_PER_PALETTE; texture++, batch++) {
+		index = batch->first;
+		if (index == 0) {
+			continue;
+		}
+		if (loadedPalette != texture / TERRAIN_TEXTURES_PER_PALETTE) {
+			loadedPalette = texture / TERRAIN_TEXTURES_PER_PALETTE;
+			gDPLoadTLUT_pal256(gfx++, K0_TO_PHYS(&terrainCMAP[loadedPalette * 512]));
+		}
+		gDPLoadTextureBlock(gfx++, K0_TO_PHYS(&terrainTextures[texture * 2048]),
+		                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
+		                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+		tileState = -1;
+		do {
+			tile = &tiles[index];
+			vertex = tile->vertex;
+			if (tile->flags & TERRAIN_TILE_COARSE) {
+				state = tile->flags & TERRAIN_TILE_STATE_MASK;
+				if (state != tileState) {
+					gDPTileSync(gfx++);
+					gfx->words.w0 = setTile.words.w0 | (state & 0x40) << 1;
+					gfx->words.w1 = setTile.words.w1 | (state & 0x2000) << 5 | (state & 0x4000) >> 6;
+					gfx++;
+					tileState = state;
+				}
+				displayListCursor = gfx;
+				DrawCoarseTerrainQuad(&vertices[vertex], tile->flags & 3);
+				gfx = displayListCursor;
+				index = tile->next;
 				continue;
 			}
-			if (loadedPalette != palette) {
-				gDPLoadTLUT_pal256(displayListCursor++, K0_TO_PHYS(&terrainCMAP[palette * 512]));
-				loadedPalette = palette;
-			}
-			texture = palette * TERRAIN_TEXTURES_PER_PALETTE + bucket;
-			gDPLoadTextureBlock(displayListCursor++, K0_TO_PHYS(&terrainTextures[texture * 2048]),
-			                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
-			                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-			tileState = -1;
-			while (index) {
-				vertex = tiles[index].vertex;
-				next = tiles[index].next;
-				count = 1;
-				/* A strip loads two rows, with one extra vertex at each row's end. */
-				while (!(tiles[index].flags & TERRAIN_TILE_COARSE) &&
-				       count < TERRAIN_VERTEX_BATCH_LIMIT && next &&
-				       !(tiles[next].flags & TERRAIN_TILE_COARSE) && tiles[next].vertex == vertex + count) {
-					count++;
-					next = tiles[next].next;
-				}
-				stride = count + 1;
-				if (!(tiles[index].flags & TERRAIN_TILE_COARSE)) {
-					gSPVertex(displayListCursor++, &vertices[vertex], stride, 0);
-					gSPVertex(displayListCursor++, &vertices[vertex + sTerrainPatchSize], stride, stride);
-				}
+			/* A strip loads two rows, with one extra vertex at each row's end. */
+			count = 0;
+			do {
+				strip[count++] = tile;
+				index = tile->next;
+				tile = &tiles[index];
+			} while (index && count < TERRAIN_VERTEX_BATCH_LIMIT && tile->vertex == vertex + count &&
+				!(tile->flags & TERRAIN_TILE_COARSE));
+			stride = count + 1;
+			gSPVertex(gfx++, &vertices[vertex], stride, 0);
+			gSPVertex(gfx++, &vertices[vertex + patchSize], stride, stride);
+			gSP2Triangles(&topRightFirst, 1, 0, stride, 0, 1, stride, stride + 1, 0);
+			gSP2Triangles(&topLeftFirst, 0, stride, 1, 0, 1, stride, stride + 1, 0);
 
-				for (i = 0; i < count; i++) {
-					tile = &tiles[index];
-					state = tile->flags & TERRAIN_TILE_STATE_MASK;
-					if (state != tileState) {
-						gDPTileSync(displayListCursor++);
-						gDPSetTile(displayListCursor++, G_IM_FMT_CI, G_IM_SIZ_8b, 4, ((state >> 6) & 1) * 128,
-						           G_TX_RENDERTILE, 0, (state >> 13) & 1, 5, G_TX_NOLOD,
-						           (state >> 14) & 1, 5, G_TX_NOLOD);
-						tileState = state;
-					}
-					if (tile->flags & TERRAIN_TILE_COARSE) {
-						DrawCoarseTerrainQuad(&vertices[vertex], tile->flags & 3);
-						index = tile->next;
-						continue;
-					}
-					/* The four triangles of two adjacent tiles fit in one command.
-					 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
-					 */
-					if (i + 1 < count && (tiles[tile->next].flags & TERRAIN_TILE_STATE_MASK) == state) {
-						gSPTriSnake(displayListCursor++, i, i + stride, i + 1,
-						            i + stride + 1, G_SNAKE_RIGHT,
-						            i + 2, G_SNAKE_LEFT,
-						            (i + stride + 2) | G_SNAKE_LAST, G_SNAKE_RIGHT,
-						            0, 0);
-						index = tiles[tile->next].next;
-						i++;
-						continue;
-					}
-					if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
-						gSP2Triangles(displayListCursor++, i, i + stride, i + 1, 0,
-						              i + 1, i + stride, i + stride + 1, 0);
-					} else {
-						gSP2Triangles(displayListCursor++, i + 1, i, i + stride, 0,
-						              i + 1, i + stride, i + stride + 1, 0);
-					}
-					index = tile->next;
+			i = 0;
+			triangles = 0;
+			do {
+				tile = strip[i];
+				state = tile->flags & TERRAIN_TILE_STATE_MASK;
+				if (state != tileState) {
+					gDPTileSync(gfx++);
+					/* The upper half of the texture, and mirroring in t and s. */
+					gfx->words.w0 = setTile.words.w0 | (state & 0x40) << 1;
+					gfx->words.w1 = setTile.words.w1 | (state & 0x2000) << 5 | (state & 0x4000) >> 6;
+					gfx++;
+					tileState = state;
 				}
-			}
-		}
+				/* The four triangles of two adjacent tiles fit in one command.
+				 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
+				 */
+				if (i + 1 < count && (strip[i + 1]->flags & TERRAIN_TILE_STATE_MASK) == state) {
+					gSPTriSnake(gfx++, i, i + stride, i + 1,
+					            i + stride + 1, G_SNAKE_RIGHT,
+					            i + 2, G_SNAKE_LEFT,
+					            (i + stride + 2) | G_SNAKE_LAST, G_SNAKE_RIGHT,
+					            0, 0);
+					i += 2;
+					triangles += 2 * TERRAIN_TRIANGLE_STEP;
+					continue;
+				}
+				if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
+					gfx->words.w0 = topLeftFirst.words.w0 + triangles;
+					gfx->words.w1 = topLeftFirst.words.w1 + triangles;
+				} else {
+					gfx->words.w0 = topRightFirst.words.w0 + triangles;
+					gfx->words.w1 = topRightFirst.words.w1 + triangles;
+				}
+				gfx++;
+				i++;
+				triangles += TERRAIN_TRIANGLE_STEP;
+			} while (i < count);
+		} while (index);
 	}
+	displayListCursor = gfx;
 }
 
 // Get height of terrain at given position

@@ -805,3 +805,18 @@ In ares, 64 frames over the four arenas matched the control: 107 pixels of one d
 
 ### Rejected - Cheaper tests for unhidden arena terrain
 Three versions of the above that need less CPU time, measured by the share of spans they free in ares. Sixteen fixed sectors instead of view columns: 48%. The view columns with whole runs of tiles tested at once: 70%. A convex bowl of tiles found once per fight, used while the eye is over the floor: 24%, because most spans are on the walls. Keeping a result for as long as the eye stays within half a tile and 6.6 degrees freed 83%, but the camera left that range on most of 40 traced updates.
+
+### Applied - Leaner terrain queueing and draw loops
+`CollectTerrainTileRegion` and `DrawTerrainTextureBatches` (`BF9C0.c`) took about 72 and 110 instructions per tile, much of it reloading globals, recomputing map addresses and building nearly constant commands. Keep the cursor and the list pointers in locals, step the camera cone's two plane values along each row, and add the few bits that change to commands made once.\
+In ares, the terrain display lists are identical in 150 demo updates at 2×, 90 at 3× and 90 of the Greece boss fight, frames match at 1×, 2× and 3×, and the demo executes 27,000 fewer instructions per update for them (121,000 to 94,000). One PAL boot each: CPU preparation fell from 27.90 to 27.09 ms/frame in the standard demo, from 47.93 to 47.32 ms in the 8× alien demo and from 35.29 to 34.55 ms in the Greece boss benchmark. The code after them moved by 0x290 bytes. Keeping it in place, with the draw loop at the end of the overlay, measured the same (27.06, 47.26 and 34.81 ms).
+
+### Control - Where these changes leave the 30 FPS target
+Mean milliseconds per frame on a PAL N64 at 2× terrain, widescreen and antialiasing on. 30 FPS needs both under 33.3.
+
+| | CPU before → after | GPU before → after |
+|---|---|---|
+| Greece demo | 28.2 → 27.1 | 25.0 → 25.0 |
+| 8× alien demo | 48.0 → 47.3 | 48.7 → 48.3 |
+| Greece boss | 32.6 → 34.6 | 52.2 → 48.0 |
+
+Only the standard demo is there, with both under 33.3 ms in 97% of its frames. The game's speed follows its frame rate, so the three-field cap stays and presentation is still at most 16.67 FPS on PAL. What is left of the exact savings found on the RDP is small: about 0.7 ms of repeated state, and part of the 0.9 ms color clear.
