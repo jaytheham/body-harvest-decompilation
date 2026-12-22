@@ -438,7 +438,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 		alienInstances[followerIdx].previousZ = alienInstances[followerIdx].positionZ;
 		func_8011E6FC_12D6AC(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ, &alienInstances[followerIdx].positionY);
 		alienInstances[followerIdx].stage = func_800B0F20_BFED0(alienInstances[followerIdx].positionX, alienInstances[followerIdx].positionZ);
-		alienInstances[followerIdx].direction = alienInstances[followerIdx].unk6 = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].alienYRotation << 8);
+		alienInstances[followerIdx].direction = alienInstances[followerIdx].facing = D_8003BCC0_3C8C0[waveType][i].unk4 + (alienWaves[arg3].alienYRotation << 8);
 		func_80080510_8F4C0(followerIdx);
 	}
 
@@ -944,12 +944,12 @@ u8 AddBossComponent(u8 arg0, s16 arg1, s16 arg2)
 	if (currentLevel == LEVEL_COMET)
 	{
 		alienInstances[temp_v0].direction = 0;
-		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].direction;
+		alienInstances[temp_v0].facing = alienInstances[temp_v0].direction;
 	}
 	else
 	{
 		alienInstances[temp_v0].direction = 0x4000;
-		alienInstances[temp_v0].unk6 = alienInstances[temp_v0].direction;
+		alienInstances[temp_v0].facing = alienInstances[temp_v0].direction;
 	}
 	parentAlien = &alienInstances[alienInstances[temp_v0].parentIndex];
 	*((s16 *)&parentAlien->unk24) = arg1;

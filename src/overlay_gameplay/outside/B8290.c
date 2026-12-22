@@ -67,7 +67,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		func_80088760_97710(&alienInstances[arg0]);
 	}
 
-	rotX = parent->unk6;
+	rotX = parent->facing;
 	temp = parent->unkA;
 	rotY = parent->unk8;
 
@@ -75,7 +75,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	alienInstances[arg0].positionY = parent->positionY;
 	alienInstances[arg0].positionZ = parent->positionZ;
 	alienInstances[arg0].direction = parent->direction;
-	alienInstances[arg0].unk6 = rotX;
+	alienInstances[arg0].facing = rotX;
 	alienInstances[arg0].unkA = temp;
 	alienInstances[arg0].unk8 = rotY;
 
@@ -165,13 +165,13 @@ void func_800A99B8_B8968(u8 arg0)
 	new_var = D_80052B34->positionX - alienInstances[arg0].positionX;
 	new_var2 = D_80052B34->positionZ - alienInstances[arg0].positionZ;
 	new_var = Atan2s(new_var, new_var2);
-	if (-step >= (s16)(new_var - alienInstances[arg0].unk6))
+	if (-step >= (s16)(new_var - alienInstances[arg0].facing))
 	{
-		alienInstances[arg0].unk6 -= step;
+		alienInstances[arg0].facing -= step;
 	}
-	else if (step < (s16)(new_var - alienInstances[arg0].unk6))
+	else if (step < (s16)(new_var - alienInstances[arg0].facing))
 	{
-		alienInstances[arg0].unk6 += step;
+		alienInstances[arg0].facing += step;
 	}
 }
 
@@ -285,11 +285,11 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 		sqrtf((f32)((absDx * absDx) + (lateral * lateral)));
 
 		if (alien->speed >= 0) {
-			absDx = (s32)(((f32)sins((u16)(alien->unk6 - 0x4000)) / 32768.0) * 256.0);
-			lateral = (s32)(((f32)coss((u16)(alien->unk6 - 0x4000)) / 32768.0) * -256.0);
+			absDx = (s32)(((f32)sins((u16)(alien->facing - 0x4000)) / 32768.0) * 256.0);
+			lateral = (s32)(((f32)coss((u16)(alien->facing - 0x4000)) / 32768.0) * -256.0);
 		} else {
-			absDx = (s32)(((f32)sins((u16)(alien->unk6 + 0x4000)) / 32768.0) * 256.0);
-			lateral = (s32)(((f32)coss((u16)(alien->unk6 + 0x4000)) / 32768.0) * -256.0);
+			absDx = (s32)(((f32)sins((u16)(alien->facing + 0x4000)) / 32768.0) * 256.0);
+			lateral = (s32)(((f32)coss((u16)(alien->facing + 0x4000)) / 32768.0) * -256.0);
 		}
 
 		terrainHeight = GetTerrainHeightFixed(alien->positionX - absDx, alien->positionZ - lateral) >> 8;
@@ -425,12 +425,12 @@ void func_800AA340_B92F0(u8 arg0) {
 
 					case 2:
 						phaseOffset = (u16) (D_80052A8C * 12800);
-						angle = ((alien->unk6 + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
+						angle = ((alien->facing + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
 						break;
 
 					case 4:
 						phaseOffset = (u16) (D_80052A8C * 6400);
-						angle = ((alien->unk6 + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
+						angle = ((alien->facing + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
 						break;
 
 				}

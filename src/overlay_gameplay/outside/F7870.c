@@ -333,8 +333,8 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 	s16 widthCosine;
 	u8 color;
 
-	sine = (f32)sins(arg0->unk6) / 32768.0;
-	cosine = (f32)coss(arg0->unk6) / 32768.0;
+	sine = (f32)sins(arg0->facing) / 32768.0;
+	cosine = (f32)coss(arg0->facing) / 32768.0;
 	if (((void*)arg0 == D_80052B34) && (D_801493E0 == 0)) {
 		return;
 	}

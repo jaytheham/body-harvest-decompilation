@@ -2060,7 +2060,7 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	sp5C.unk0 = alien->positionX;
 	sp5C.unk2 = alien->positionY;
 	sp5C.unk4 = alien->positionZ;
-	sp48.unk0 = 0x4000 - alien->unk6;
+	sp48.unk0 = 0x4000 - alien->facing;
 	sp48.unk2 = 0;
 	sp48.unk4 = 0;
 	func_800039D0_45D0(&sp5C, &sp48, &D_800311A0, matrixCursor);

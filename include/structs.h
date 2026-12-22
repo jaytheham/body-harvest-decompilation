@@ -1182,7 +1182,7 @@ typedef struct {
 	/* 0x00 */ s16 positionX; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units) (US unk0) (src: EXE, high)
 	/* 0x02 */ s16 positionY; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120) (US unk2) (src: EXE, high)
 	/* 0x04 */ s16 positionZ; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416) (US unk4) (src: EXE, high)
-	/* 0x06 */ s16 unk6; // X orientation
+	/* 0x06 */ s16 facing;
 		};
 	u8 alienIds[8];
   };

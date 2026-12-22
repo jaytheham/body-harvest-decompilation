@@ -1137,7 +1137,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 		case 0x19:
 			alienInstances[arg0].unk48 = 0xA0;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
-			alienInstances[arg0].unk6 = 0x4000;
+			alienInstances[arg0].facing = 0x4000;
 			alienInstances[arg0].direction = -0x4000;
 			alienInstances[arg0].unk2C = 0;
 			break;

@@ -107,17 +107,17 @@ s32 SpawnChildAlien(u8 parentIndex)
 	}
 	if (childType == 0xD)
 	{
-		dir = (func_800038E0_44E0() % 0xFA0) + parent->unk6;
+		dir = (func_800038E0_44E0() % 0xFA0) + parent->facing;
 		dir -= 0x7D0;
 	}
 	else
 	{
-		dir = parent->unk6;
+		dir = parent->facing;
 	}
 	alienInstances[childIndex].direction = dir;
-	alienInstances[childIndex].unk6 = dir;
-	alienInstances[childIndex].positionX = ((((f32)coss(parent->unk6)) / 32768.0) * 100.0) + parent->positionX;
-	alienInstances[childIndex].positionZ = ((((f32)sins(parent->unk6)) / 32768.0) * 100.0) + parent->positionZ;
+	alienInstances[childIndex].facing = dir;
+	alienInstances[childIndex].positionX = ((((f32)coss(parent->facing)) / 32768.0) * 100.0) + parent->positionX;
+	alienInstances[childIndex].positionZ = ((((f32)sins(parent->facing)) / 32768.0) * 100.0) + parent->positionZ;
 	alienInstances[childIndex].parentIndex = parentIndex;
 	alienInstances[childIndex].unk26 = FindParentHarvester();
 	alienInstances[childIndex].speed = 0x460;
@@ -235,8 +235,8 @@ void func_800A41B0_B3160(u8 arg0) {
 			if ((timer >= 0x10) && (alienTypes[typeIndex].healthMeterSize / 10 < alienInstances[arg0].hitPoints) && ((timer % levelStep) == 0) && (alienInstances[arg0].unk3D != 0)) {
 
 				func_80137468_146418(arg0, 0x19);
-				cosDir = (f32) ((f32) coss((u16) alienInstances[arg0].unk6) / 32768.0);
-				sinDir = (f32) ((f32) sins((u16) alienInstances[arg0].unk6) / 32768.0);
+				cosDir = (f32) ((f32) coss((u16) alienInstances[arg0].facing) / 32768.0);
+				sinDir = (f32) ((f32) sins((u16) alienInstances[arg0].facing) / 32768.0);
 				randA = func_800038E0_44E0();
 
 				CreateSpurtEffect(
@@ -343,8 +343,8 @@ void func_800A41B0_B3160(u8 arg0) {
 
 				if (alienInstances[arg0].pad46 == 0) {
 
-					side = (f32) ((f32) sins((u16) (alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
-					forward = (f32) -((f32) coss((u16) (alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+					side = (f32) ((f32) sins((u16) (alienInstances[arg0].facing + 0x4000)) / 32768.0);
+					forward = (f32) -((f32) coss((u16) (alienInstances[arg0].facing + 0x4000)) / 32768.0);
 
 					switch (currentLevel) {
 					case LEVEL_GREECE:
