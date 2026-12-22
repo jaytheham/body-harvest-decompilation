@@ -2581,7 +2581,7 @@ void DisplayVehicles(s32 arg0) {
 
 				if ((type->typeFlags & 0x01000000) && (vehicle == D_80052B34)) {
 					D_80052B40.unk0 = type->driverOffsetX * 2;
-					D_80052B40.unk2 = type->unk5F * 2;
+					D_80052B40.unk2 = type->driverOffsetY * 2;
 					D_80052B40.unk4 = type->unk60 * 2;
 					D_80052B50.unk0 = 0x37;
 					D_80052B50.unk2 = 0x37;

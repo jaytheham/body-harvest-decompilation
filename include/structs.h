@@ -1605,7 +1605,7 @@ typedef struct {
 	/* 0x5C */ u8 minCameraDistance;
 	/* 0x5D */ u8 maxCameraDistance;
 	/* 0x5E */ s8 driverOffsetX;
-	/* 0x5F */ s8 unk5F;
+	/* 0x5F */ s8 driverOffsetY;
 	/* 0x60 */ s8 unk60;
 	/* 0x61 */ u8 maxFuel; // Max fuel (/ 0x100) ? (US unk61) (src: GUESS, high)
 	/* 0x62 */ u8 unk62;
