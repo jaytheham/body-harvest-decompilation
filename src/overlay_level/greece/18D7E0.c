@@ -2555,7 +2555,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 		{
 			alienTypes[27].defaultSpeed = 0x280;
 			alienTypes[27].sideArmour = 0;
-			alienTypes[27].unk12 = 0;
+			alienTypes[27].rearArmour = 0;
 		}
 		{
 			if ((((highAlert != 0) && (alienInstances[arg0].hitPoints < (alienTypes[27].healthMeterSize >> 1))) && (!(D_80052A8C & 1))) && (gameState & 3))

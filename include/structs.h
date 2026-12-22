@@ -1373,7 +1373,7 @@ typedef struct {
 		/* 0x0E */ s16 frontalArmour;
 	};
 	/* 0x10 */ s16 sideArmour;
-	/* 0x12 */ s16 unk12;
+	/* 0x12 */ s16 rearArmour;
 	/* 0x14 */ s16 pointsOnDeath; // Points given on death (US unk14) (src: GUESS, high)
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
