@@ -569,31 +569,31 @@ void func_800A53C0_B4370(u8 arg0, s16 arg1, s16 arg2) {
 		} else {
 			abs_arg1 = -arg1;
 		}
-		sign = (alienInstances[arg0].unk8 > 0) ? 1 : (alienInstances[arg0].unk8 < 0) ? -1 : 0;
-		alienInstances[arg0].unk8 = alienInstances[arg0].unk8 - sign * abs_arg1;
+		sign = (alienInstances[arg0].roll > 0) ? 1 : (alienInstances[arg0].roll < 0) ? -1 : 0;
+		alienInstances[arg0].roll = alienInstances[arg0].roll - sign * abs_arg1;
 	} else {
 		s16 lookup = alienTypes[sp_idx].turnRate;
 		s16 diff = alienInstances[arg0].desiredDirection - alienInstances[arg0].direction;
 		if (-lookup >= diff) {
-			alienInstances[arg0].unk8 = alienInstances[arg0].unk8 - arg1;
+			alienInstances[arg0].roll = alienInstances[arg0].roll - arg1;
 		} else if (lookup < diff) {
-			alienInstances[arg0].unk8 = alienInstances[arg0].unk8 + arg1;
+			alienInstances[arg0].roll = alienInstances[arg0].roll + arg1;
 		} else {
 			if (-arg1 < arg1) {
 				abs_arg1 = arg1;
 			} else {
 				abs_arg1 = -arg1;
 			}
-			sign = (alienInstances[arg0].unk8 > 0) ? 1 : (alienInstances[arg0].unk8 < 0) ? -1 : 0;
-			alienInstances[arg0].unk8 = alienInstances[arg0].unk8 - sign * abs_arg1;
+			sign = (alienInstances[arg0].roll > 0) ? 1 : (alienInstances[arg0].roll < 0) ? -1 : 0;
+			alienInstances[arg0].roll = alienInstances[arg0].roll - sign * abs_arg1;
 		}
 	}
-	if (arg2 < alienInstances[arg0].unk8) {
-		alienInstances[arg0].unk8 = arg2;
+	if (arg2 < alienInstances[arg0].roll) {
+		alienInstances[arg0].roll = arg2;
 		return;
 	}
-	if (alienInstances[arg0].unk8 < -arg2) {
-		alienInstances[arg0].unk8 = -arg2;
+	if (alienInstances[arg0].roll < -arg2) {
+		alienInstances[arg0].roll = -arg2;
 	}
 }
 

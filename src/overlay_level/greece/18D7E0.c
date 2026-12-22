@@ -1518,7 +1518,7 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	sp24 = 0;
 
 	alien->unkA = func_8009395C_A290C(arg0, alien->facing);
-	alien->unk8 = func_8009395C_A290C(arg0, alien->facing + 0x4000);
+	alien->roll = func_8009395C_A290C(arg0, alien->facing + 0x4000);
 
 	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
 		func_80088760_97710(alien);
@@ -1683,7 +1683,7 @@ void func_802D8150_190C60(u8 arg0)
 		alien->unk2C = 1;
 		return;
 	}
-	alien->unk8 = (s16)(alien->unk8 + alien->targetZ);
+	alien->roll = (s16)(alien->roll + alien->targetZ);
 	alien->unkA = (s16)(alien->unkA + alien->targetX);
 	if (alien->unk26 == 0)
 	{
@@ -1830,7 +1830,7 @@ void func_802D8898_1913A8(u8 arg0)
 					alienInstances[arg0].velocityY = alienInstances[arg0].velocityY + 0x60;
 					alienInstances[arg0].speed = alienInstances[arg0].speed + 0x10;
 				}
-				alienInstances[arg0].unk8 = (s16)(alienInstances[arg0].targetIndex << 8);
+				alienInstances[arg0].roll = (s16)(alienInstances[arg0].targetIndex << 8);
 				alienInstances[arg0].unkA = (s16)((-alienInstances[arg0].velocityY) * 4);
 				if (!(alienInstances[arg0].unk2C & 3))
 				{

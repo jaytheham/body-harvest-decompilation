@@ -1293,9 +1293,9 @@ void func_8008F9E4_9E994(u8 arg0)
 		}
 	}
 
-	func_800808F0_8F8A0(arg0, &alienInstances[arg0].unk8);
-	alienInstances[arg0].unk8 = alienInstances[arg0].unk8 * 0.9;
-	alienInstances[arg0].direction += alienInstances[arg0].unk8 / 8;
+	func_800808F0_8F8A0(arg0, &alienInstances[arg0].roll);
+	alienInstances[arg0].roll = alienInstances[arg0].roll * 0.9;
+	alienInstances[arg0].direction += alienInstances[arg0].roll / 8;
 	tmpB = func_8008E524_9D4D4(arg0, sp24, 2);
 	func_8008E978_9D928(arg0, tmpB);
 	func_8008EF1C_9DECC(arg0);
@@ -3259,7 +3259,7 @@ s32 func_800946CC_A367C(u8 arg0, s32 arg1, s32 arg2)
 
 	result = 0;
 	alienInstances[arg0].unkA = func_8009395C_A290C(arg0, alienInstances[arg0].facing);
-	alienInstances[arg0].unk8 = func_8009395C_A290C(arg0, (s16)(alienInstances[arg0].facing + 0x4000));
+	alienInstances[arg0].roll = func_8009395C_A290C(arg0, (s16)(alienInstances[arg0].facing + 0x4000));
 	if (alienInstances[arg0].flags & ALIEN_FLAG_FALL)
 	{
 		alienInstances[arg0].facing = alienInstances[arg0].direction;

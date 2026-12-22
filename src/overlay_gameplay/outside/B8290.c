@@ -69,7 +69,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 	rotX = parent->facing;
 	temp = parent->unkA;
-	rotY = parent->unk8;
+	rotY = parent->roll;
 
 	alienInstances[arg0].positionX = parent->positionX;
 	alienInstances[arg0].positionY = parent->positionY;
@@ -77,7 +77,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	alienInstances[arg0].direction = parent->direction;
 	alienInstances[arg0].facing = rotX;
 	alienInstances[arg0].unkA = temp;
-	alienInstances[arg0].unk8 = rotY;
+	alienInstances[arg0].roll = rotY;
 
 	trig0 = coss(temp);
 	trig1 = sins(temp);

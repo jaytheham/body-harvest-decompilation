@@ -330,7 +330,7 @@ Unk8014DD50 D_8013C5B0_14B560[] = {
 void func_80079510_884C0(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[alienInstances[arg0].parentIndex];
-	*((s32 *)&inst->unk8) = 0;
+	*((s32 *)&inst->roll) = 0;
 	*((s32 *)&inst->unkC) = 0;
 	*((s32 *)&inst->velocityY) = 0;
 	*((s32 *)&inst->targetX) = 0;
@@ -1021,7 +1021,7 @@ void func_8007AAEC_89A9C(void)
 				osSyncPrintf("Human type %d\n", (s32)alien->unk24);
 			}
 			osSyncPrintf("Posn %d,%d,%d\n", (s32)alien->positionX, alien->positionY, alien->positionZ);
-			osSyncPrintf("Orien %d,%d,%d\n", (s32)alien->facing, alien->unkA, alien->unk8);
+			osSyncPrintf("Orien %d,%d,%d\n", (s32)alien->facing, alien->unkA, alien->roll);
 			osSyncPrintf("Direction %d\n", (s32)alien->direction);
 			osSyncPrintf("Desired Direction %d\n", (s32)alien->desiredDirection);
 			osSyncPrintf("Speed %d\n", (s32)alien->speed);
@@ -1265,7 +1265,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	sp70.unk2 = alienInstances[arg0].positionY >> 2;
 	sp70.unk4 = alienInstances[arg0].positionZ >> 2;
 	sp68.unk0 = 0x4000 - alienInstances[arg0].facing;
-	sp68.unk2 = alienInstances[arg0].unk8 + alienInstances[arg0].unk44;
+	sp68.unk2 = alienInstances[arg0].roll + alienInstances[arg0].unk44;
 	sp68.unk4 = alienInstances[arg0].unkA + alienInstances[arg0].unk42;
 
 	if (!(alienInstances[arg0].flags & 0x40000000) && (alienTypes[typeIndex].flags & 0x80)) {
@@ -1296,7 +1296,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	setRandomSeed(D_80052A8C);
 	if ((alienInstances[arg0].flags & ALIEN_FLAG_DEAD) && (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU)) {
 		inst = &alienInstances[arg0];
-		sp68.unk2 = (func_800038E0_44E0() / 64) + inst->unk8 + inst->unk44;
+		sp68.unk2 = (func_800038E0_44E0() / 64) + inst->roll + inst->unk44;
 		sp68.unk4 = (func_800038E0_44E0() / 64) + inst->unkA + inst->unk42;
 	}
 
@@ -1870,7 +1870,7 @@ void func_8007D690_8C640(void) {
 									}
 									workValue = (spinDirection = spinDirection) * 0 + spinDirection;
 								}
-								alienInstances[alienIndex].unk8 = (workValue * alienInstances[alienIndex].unkA) >> 3;
+								alienInstances[alienIndex].roll = (workValue * alienInstances[alienIndex].unkA) >> 3;
 							}
 
 							if ((alienInstances[alienIndex].flags & ALIEN_FLAG_Y) || (D_80052ACA == GAME_PHASE_BOSS)) {

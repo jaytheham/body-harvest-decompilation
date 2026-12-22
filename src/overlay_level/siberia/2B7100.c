@@ -2623,7 +2623,7 @@ void func_802DAD00_2BD130(u8 arg0) {
 		func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &sp4E);
 		alienInstances[arg0].positionY -= 2;
 		alienInstances[arg0].unkA += 0xDC;
-		alienInstances[arg0].unk8 += 0x8C;
+		alienInstances[arg0].roll += 0x8C;
 
 		if (alienInstances[arg0].unk2C == 1) {
 			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ,
