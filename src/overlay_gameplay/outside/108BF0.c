@@ -1353,7 +1353,7 @@ void func_800FD390_10C340(void) {
 // called as part of vehicle activation when player enters a new vehicle
 // check vehicle's 0x58 value in vehicletypes table; seem to all be flying vehicles; many vehicles have 0 so no case happens
 void func_800FD410_10C3C0(VehicleType *type) {
-	switch (type->unk58) {
+	switch (type->engineMode) {
 	case 1: // greece green plane, training plane, red plane; java b25 eagle, p48 gryphon, zero plane
 		func_800FD2AC_10C25C();
 		break;

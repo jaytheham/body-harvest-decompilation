@@ -1596,7 +1596,7 @@ typedef struct {
 	/* 0x55 */ u8 weaponIndex; // (US unk55) (src: GUESS, medium)
 	/* 0x56 */ u8 sideGrip;
 	/* 0x57 */ u8 grip;
-	/* 0x58 */ u8 unk58;
+	/* 0x58 */ u8 engineMode;
 	/* 0x59 */ u8 unk59;
 	/* 0x5A */ u8 pad5A[0x2];
 	/* 0x5C */ u8 unk5C;
