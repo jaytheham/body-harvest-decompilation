@@ -1800,7 +1800,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 		}
 	}
 	y = func_800F9F00_108EB0(arg0, arg1);
-	func_80124170_133120(arg0, y, arg1, weaponTable[arg2].baseDamage, weaponTable[arg2].unk4, NULL);
+	func_80124170_133120(arg0, y, arg1, weaponTable[arg2].baseDamage, weaponTable[arg2].blastRadius, NULL);
 }
 
 void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
@@ -2355,7 +2355,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if ((spE6 == 0x6B) || (spE6 == 0x6E)) {
-			func_80124170_133120(arg0->posX, arg0->posY, arg0->posZ, entry->baseDamage, entry->unk4, ((AlienInstance *)arg0));
+			func_80124170_133120(arg0->posX, arg0->posY, arg0->posZ, entry->baseDamage, entry->blastRadius, ((AlienInstance *)arg0));
 			if (spE6 == 0x6B) {
 				CreateResonatorEffect(arg0->posX, arg0->posY, arg0->posZ);
 				return NULL;
@@ -2587,7 +2587,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			spAC = 0x1E;
 		}
 
-		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->baseDamage, entry->unk4, NULL);
+		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->baseDamage, entry->blastRadius, NULL);
 		if ((entry->unk8 >> 8) & 0x40000) {
 			CreateLightningWithImpactBubbleEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
@@ -3087,7 +3087,7 @@ void func_8012B26C_13A21C(void)
       }
       if (alive == 0)
       {
-        func_80124170_133120((s16) projectile->unk0, groundY, (s16) projectile->unk8, entry->baseDamage, entry->unk4, NULL);
+        func_80124170_133120((s16) projectile->unk0, groundY, (s16) projectile->unk8, entry->baseDamage, entry->blastRadius, NULL);
         if (((((s32) entry->unk8) >> 8) & 0x400) == 0)
         {
           switch (projectile->bulletType)
