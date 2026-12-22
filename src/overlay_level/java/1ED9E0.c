@@ -3410,7 +3410,7 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 
 				D_80052B34->yawVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
 				D_80052B34->rollVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
-				D_80052B34->unk26 = 0x3E8 - (func_800038E0_44E0() % 2000);
+				D_80052B34->pitchVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
 			}
 		} else if (result == 3) {
 			parentAlien->flags &= ~ALIEN_FLAG_UNKD;

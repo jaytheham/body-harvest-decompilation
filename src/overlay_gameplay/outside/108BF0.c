@@ -395,7 +395,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->entityKind = -2;
 	arg0->yawVelocity = 0;
 	arg0->rollVelocity = 0;
-	arg0->unk26 = 0;
+	arg0->pitchVelocity = 0;
 	arg0->flags = type->typeFlags;
 	arg0->hitPoints = type->hitPoints;
 	arg0->unk14 = 0;
@@ -3516,7 +3516,7 @@ void func_80103D18_112CC8(VehicleInstance *arg0, VehicleInstance *arg1)
   {
 	arg1->targetPitch = 0;
 	arg1->targetRoll = 0;
-	arg1->unk26 = (-arg1->pitch) >> 1;
+	arg1->pitchVelocity = (-arg1->pitch) >> 1;
 	arg1->rollVelocity = (-arg1->roll) >> 1;
 	arg1->yawVelocity *= 0.9;
   }
@@ -4072,7 +4072,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 						D_80159236 = type->weapon2;
 						recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
-						vehicle->unk26 += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
+						vehicle->pitchVelocity += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 						vehicle->rollVelocity += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
 						func_8012B150_13A100((s32)vehicle, 1, (Vec3s *)D_80158FF4, D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
 					}
@@ -4083,7 +4083,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 				else D_80159236 = type->weapon2;
 				recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
 				func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
-				vehicle->unk26 += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
+				vehicle->pitchVelocity += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 				vehicle->rollVelocity += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
 				func_8012B150_13A100((s32)vehicle, (D_80050AD4 == 0 ? 0 : 1), (Vec3s *)D_80158FF4, D_80158FEC != NULL ? (s32)D_80158FEC : (s32)D_80158FF4);
 			}
@@ -4879,13 +4879,13 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 	}
 
 	temp_v0 = func_800F9C50_108C00(arg0->targetPitch, arg0->pitch);
-	arg0->unk26 += temp_v0 / arg1->tension;
+	arg0->pitchVelocity += temp_v0 / arg1->tension;
 	temp_v0 = func_800F9C50_108C00(arg0->targetRoll, arg0->roll);
 	arg0->rollVelocity += temp_v0 / arg1->tension;
-	arg0->pitch = arg0->pitch + arg0->unk26;
+	arg0->pitch = arg0->pitch + arg0->pitchVelocity;
 	arg0->roll = arg0->roll + arg0->rollVelocity;
 	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity;
-	arg0->unk26 = arg0->unk26 * damping;
+	arg0->pitchVelocity = arg0->pitchVelocity * damping;
 	arg0->rollVelocity = arg0->rollVelocity * damping;
 	velocityDamping = 0.9;
 	arg0->yawVelocity = arg0->yawVelocity * damping;
@@ -4921,7 +4921,7 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 	temp_a2 = waterLevel < arg0->positionY;
 	if (vehicleTypes[arg0->typeIndex].typeFlags & 0x200000)
 	{
-		arg0->unk26 = ((0.7 * (((func_800F9C50_108C00(-0x1333, arg0->pitch) / 20) + arg0->unk26))));
+		arg0->pitchVelocity = ((0.7 * (((func_800F9C50_108C00(-0x1333, arg0->pitch) / 20) + arg0->pitchVelocity))));
 		arg0->incrementY = arg0->incrementY - 1.9500000000000001;
 	}
 	else
@@ -4929,7 +4929,7 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 		arg0->roll = (s16)(arg0->roll + arg0->rollVelocity);
 		arg0->incrementY = (f32)(arg0->incrementY - 3.0f);
 	}
-	arg0->pitch = (s16)(arg0->pitch + arg0->unk26);
+	arg0->pitch = (s16)(arg0->pitch + arg0->pitchVelocity);
 	arg0->facing = (s16)((arg0->facing + arg0->yawVelocity) + arg0->bankYawVelocity);
 	arg0->bankYawVelocity = arg0->bankYawVelocity >> 1;
 	if (arg0->yawVelocity >= 0x7D1)
@@ -4948,13 +4948,13 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 	{
 		arg0->rollVelocity = -0x7D0;
 	}
-	if (arg0->unk26 >= 0x7D1)
+	if (arg0->pitchVelocity >= 0x7D1)
 	{
-		arg0->unk26 = 0x7D0;
+		arg0->pitchVelocity = 0x7D0;
 	}
-	if (arg0->unk26 < (-0x7D0))
+	if (arg0->pitchVelocity < (-0x7D0))
 	{
-		arg0->unk26 = -0x7D0;
+		arg0->pitchVelocity = -0x7D0;
 	}
 	if ((arg0->positionY < waterLevel) && temp_a2)
 	{
@@ -4974,9 +4974,9 @@ void func_80108B48_117AF8(VehicleInstance *arg0) {
 	} else {
 		temp_v0 = 0x32;
 	}
-	arg0->unk26 = arg0->unk26 + temp_v0;
+	arg0->pitchVelocity = arg0->pitchVelocity + temp_v0;
 	temp_a1 = arg0->roll;
-	arg0->unk26 = arg0->unk26 - (arg0->unk26 >> 4);
+	arg0->pitchVelocity = arg0->pitchVelocity - (arg0->pitchVelocity >> 4);
 	if (temp_a1 > 0) {
 		temp_v0 = -0x32;
 	} else {
@@ -4985,7 +4985,7 @@ void func_80108B48_117AF8(VehicleInstance *arg0) {
 	arg0->rollVelocity = arg0->rollVelocity + temp_v0;
 	arg0->rollVelocity = arg0->rollVelocity - (arg0->rollVelocity >> 4);
 	arg0->roll = temp_a1 + arg0->rollVelocity;
-	arg0->pitch = arg0->pitch + arg0->unk26;
+	arg0->pitch = arg0->pitch + arg0->pitchVelocity;
 	arg0->yawVelocity += 0x28;
 	temp = arg0->yawVelocity;
 	yawStep = arg0->bankYawVelocity;
@@ -5008,18 +5008,18 @@ void func_80108B48_117AF8(VehicleInstance *arg0) {
 	if (arg0->rollVelocity < -0x7D0) {
 		arg0->rollVelocity = -0x7D0;
 	}
-	if (arg0->unk26 >= 0x7D1) {
-		arg0->unk26 = 0x7D0;
+	if (arg0->pitchVelocity >= 0x7D1) {
+		arg0->pitchVelocity = 0x7D0;
 	}
-	if (arg0->unk26 < -0x7D0) {
-		arg0->unk26 = -0x7D0;
+	if (arg0->pitchVelocity < -0x7D0) {
+		arg0->pitchVelocity = -0x7D0;
 	}
 }
 
 // airborne destroyed vehicle physics handler for most vehicles; separate spiraling crash for helicopter types is in func_80108B48_117AF8
 void func_80108CA8_117C58(VehicleInstance *arg0) {
 	arg0->roll = arg0->roll + arg0->rollVelocity;
-	arg0->pitch = arg0->pitch + arg0->unk26;
+	arg0->pitch = arg0->pitch + arg0->pitchVelocity;
 	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity;
 	arg0->bankYawVelocity = arg0->bankYawVelocity >> 1;
 	arg0->incrementY = arg0->incrementY - 1.0f;
@@ -5035,11 +5035,11 @@ void func_80108CA8_117C58(VehicleInstance *arg0) {
 	if (arg0->rollVelocity < -0x7D0) {
 		arg0->rollVelocity = -0x7D0;
 	}
-	if (arg0->unk26 >= 0x7D1) {
-		arg0->unk26 = 0x7D0;
+	if (arg0->pitchVelocity >= 0x7D1) {
+		arg0->pitchVelocity = 0x7D0;
 	}
-	if (arg0->unk26 < -0x7D0) {
-		arg0->unk26 = -0x7D0;
+	if (arg0->pitchVelocity < -0x7D0) {
+		arg0->pitchVelocity = -0x7D0;
 	}
 }
 
@@ -5064,15 +5064,15 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 		D_80159320 &= ~0x800;
 	}
 
-	arg0->unk26 += func_800F9C50_108C00(arg0->targetPitch, arg0->pitch) / arg1->tension;
+	arg0->pitchVelocity += func_800F9C50_108C00(arg0->targetPitch, arg0->pitch) / arg1->tension;
 	arg0->rollVelocity += func_800F9C50_108C00(arg0->targetRoll, arg0->roll) / arg1->tension;
 
-	angularStep = arg0->unk26;
+	angularStep = arg0->pitchVelocity;
 	arg0->pitch = (s16)(arg0->pitch + angularStep);
 	arg0->roll = (s16)(arg0->roll + arg0->rollVelocity);
 	arg0->facing = (s16)(arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity);
 
-	arg0->unk26 = (s16)(s32)((f32)angularStep * angularDamping);
+	arg0->pitchVelocity = (s16)(s32)((f32)angularStep * angularDamping);
 	arg0->rollVelocity = (s16)(s32)((f32)arg0->rollVelocity * angularDamping);
 	arg0->yawVelocity = (s16)(s32)((f32)arg0->yawVelocity * angularDamping);
 	arg0->bankYawVelocity = (s16)(s32)((f32)arg0->bankYawVelocity * angularDamping);
@@ -5166,7 +5166,7 @@ void func_80109370_118320(VehicleInstance *arg0, VehicleType *arg1) {
 	} else {
 		temp_v1 = 0x3E8;
 	}
-	arg0->unk26 = arg0->unk26 + temp_v1;
+	arg0->pitchVelocity = arg0->pitchVelocity + temp_v1;
 	if (arg0->roll > 0) {
 		temp_v1 = -0x3E8;
 	} else {
@@ -5178,7 +5178,7 @@ void func_80109370_118320(VehicleInstance *arg0, VehicleType *arg1) {
 	arg0->incrementY = arg0->incrementY - 5.0f;
 	arg0->incrementZ = arg0->incrementZ / temp_f0;
 	temp_v0 = arg0->bankYawVelocity;
-	arg0->pitch = arg0->pitch + arg0->unk26;
+	arg0->pitch = arg0->pitch + arg0->pitchVelocity;
 	arg0->facing = arg0->facing + arg0->yawVelocity + temp_v0;
 	arg0->bankYawVelocity = temp_v0 >> 1;
 	SetVehicleForwardSpeed(arg0, (f32)(arg0->speed >> 1));
@@ -5397,13 +5397,13 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 	}
 
 	angleValue = func_800F9C50_108C00(vehicle->targetPitch, vehicle->pitch);
-	vehicle->unk26 += angleValue / type->tension;
+	vehicle->pitchVelocity += angleValue / type->tension;
 	angleValue = func_800F9C50_108C00(vehicle->targetRoll, vehicle->roll);
 	vehicle->rollVelocity += angleValue / type->tension;
-	vehicle->pitch = vehicle->pitch + vehicle->unk26;
+	vehicle->pitch = vehicle->pitch + vehicle->pitchVelocity;
 	vehicle->roll = vehicle->roll + vehicle->rollVelocity;
 	vehicle->facing = vehicle->facing + vehicle->yawVelocity + vehicle->bankYawVelocity;
-	vehicle->unk26 = vehicle->unk26 * motionValue;
+	vehicle->pitchVelocity = vehicle->pitchVelocity * motionValue;
 	vehicle->rollVelocity = vehicle->rollVelocity * motionValue;
 	vehicle->yawVelocity = vehicle->yawVelocity * motionValue;
 	func_801095BC_11856C(vehicle);
@@ -5700,7 +5700,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	}
 
 	sp60 += arg0->forwardSpeed;
-	arg0->unk26 = (s16) ((f64) arg0->unk26 + ((f64) (arg0->forwardSpeed - sp50) * 10000.0));
+	arg0->pitchVelocity = (s16) ((f64) arg0->pitchVelocity + ((f64) (arg0->forwardSpeed - sp50) * 10000.0));
 
 	if (sp60 < 0.0) {
 		func_80137130_1460E0(0, 0xD1, arg0->positionX, arg0->positionY, arg0->positionZ);
@@ -5726,7 +5726,7 @@ void func_8010ADA4_119D54(VehicleInstance *arg0, VehicleType *arg1) {
 	SetVehiclePositionZ(arg0, (f32)sp72 - (sp60 * (f32)(sp72 - temp_a2)));
 
 	D_80159246 = (s16) (((f64) (f32) coss(temp_t8) / 32768.0) * -1400.0);
-	arg0->unk26 = 0;
+	arg0->pitchVelocity = 0;
 	arg0->pitch = 0;
 	arg0->rollVelocity = 0;
 	arg0->roll = 0;
@@ -5751,13 +5751,13 @@ void func_8010B60C_11A5BC(VehicleInstance *arg0, VehicleType *arg1)
 {
 	f32 temp_f0;
 	temp_f0 = arg1->damping * 0.00390625;
-	arg0->unk26 += (func_800F9C50_108C00(arg0->targetPitch, arg0->pitch) / arg1->tension);
+	arg0->pitchVelocity += (func_800F9C50_108C00(arg0->targetPitch, arg0->pitch) / arg1->tension);
 	arg0->rollVelocity += (func_800F9C50_108C00(arg0->targetRoll, arg0->roll) / arg1->tension);
 
-	arg0->pitch = arg0->pitch + arg0->unk26;
+	arg0->pitch = arg0->pitch + arg0->pitchVelocity;
 	arg0->roll = arg0->roll + arg0->rollVelocity;
 	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity;
-	arg0->unk26 = arg0->unk26 * temp_f0;
+	arg0->pitchVelocity = arg0->pitchVelocity * temp_f0;
 	arg0->rollVelocity = arg0->rollVelocity * temp_f0;
 	arg0->yawVelocity = arg0->yawVelocity * temp_f0;
 	arg0->bankYawVelocity = arg0->bankYawVelocity * temp_f0;
@@ -5871,7 +5871,7 @@ void func_8010BA04_11A9B4(void) {
 			temp = func_800038E0_44E0();
 			D_80052B34->yawVelocity = D_80052B34->yawVelocity + (temp & 0x3FF) - 0x1FF;
 			temp = func_800038E0_44E0();
-			D_80052B34->unk26 = D_80052B34->unk26 + (temp & 0x3FF) - 0x1FF;
+			D_80052B34->pitchVelocity = D_80052B34->pitchVelocity + (temp & 0x3FF) - 0x1FF;
 		}
 	}
 
@@ -6993,7 +6993,7 @@ void func_8010F5D8_11E588(VehicleInstance *arg0) {
 		func_80123E90_132E40(arg0, (s16)(s32)(sqrtf((f32)(val + 1)) * 25.0f));
 	}
 	arg0->yawVelocity += func_800038E0_44E0() & 0x400;
-	arg0->unk26 += func_800038E0_44E0() & 0x400;
+	arg0->pitchVelocity += func_800038E0_44E0() & 0x400;
 	arg0->rollVelocity += func_800038E0_44E0() & 0x400;
 }
 
@@ -8817,11 +8817,11 @@ void UpdateVehicles(void) {
 						vehicle->elevation = angle;
 						if (result < -4) {
 							vehicle->flags = (vehicle->flags | VEHICLE_FLAG_AIRBORNE);
-							if (vehicle->unk26 >= 0x191) {
-								vehicle->unk26 = 0x190;
+							if (vehicle->pitchVelocity >= 0x191) {
+								vehicle->pitchVelocity = 0x190;
 							}
-							if (vehicle->unk26 < -0x190) {
-								vehicle->unk26 = -0x190;
+							if (vehicle->pitchVelocity < -0x190) {
+								vehicle->pitchVelocity = -0x190;
 							}
 							if (vehicle->yawVelocity >= 0x191) {
 								vehicle->yawVelocity = 0x190;
@@ -8932,7 +8932,7 @@ void UpdateVehicles(void) {
 						vehicle->yawVelocity = 0;
 					}
 					flags = vehicle->flags;
-					if (!(flags & VEHICLE_FLAG_AIRBORNE) && (flags & VEHICLE_FLAG_NEEDS_COLLISION) && (vehicle->speed == 0) && (vehicle->unk26 == 0) && (vehicle->rollVelocity == 0) && (vehicle->yawVelocity == 0) && (vehicle->incrementX == 0.0f) && (vehicle->incrementY == 0.0f) && (vehicle->incrementZ == 0.0f)) {
+					if (!(flags & VEHICLE_FLAG_AIRBORNE) && (flags & VEHICLE_FLAG_NEEDS_COLLISION) && (vehicle->speed == 0) && (vehicle->pitchVelocity == 0) && (vehicle->rollVelocity == 0) && (vehicle->yawVelocity == 0) && (vehicle->incrementX == 0.0f) && (vehicle->incrementY == 0.0f) && (vehicle->incrementZ == 0.0f)) {
 						vehicle->flags = (flags & ~VEHICLE_FLAG_NEEDS_COLLISION);
 					}
 					D_80158C58[vehicleIndex] = vehicle->forwardSpeed;

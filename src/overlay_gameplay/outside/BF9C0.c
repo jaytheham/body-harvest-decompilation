@@ -3689,7 +3689,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	}
 
 	D_80159320 |= 0x800;
-	D_80052B34->unk26 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	D_80052B34->pitchVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->rollVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 

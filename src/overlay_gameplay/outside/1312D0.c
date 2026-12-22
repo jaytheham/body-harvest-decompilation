@@ -663,7 +663,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 								D_80052B34->pitch = 0x7FFF;
 								D_80052B34->roll = 0;
 								D_80052B34->yawVelocity = 0;
-								D_80052B34->unk26 = 0;
+								D_80052B34->pitchVelocity = 0;
 								D_80052B34->rollVelocity = 0;
 								SetVehicleForwardSpeed(D_80052B34, 0);
 								D_80159320 |= 0x800;
@@ -1817,7 +1817,7 @@ void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
 	}
 	func_80102DDC_111D8C(arg0, arg1, arg2, value);
 
-	arg0->unk26 = -(((f32)coss((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
+	arg0->pitchVelocity = -(((f32)coss((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
 	arg0->rollVelocity = -(((f32)sins((s16)((arg0->facing - arg1) + 0x7FFF))) / 32768.0) * (value << 8);
 	arg0->flags |= 1;
 }

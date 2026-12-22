@@ -4387,7 +4387,7 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 
 			D_80052B34->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
 			D_80052B34->rollVelocity = 1000 - (func_800038E0_44E0() % 2000);
-			D_80052B34->unk26 = 1000 - (func_800038E0_44E0() % 2000);
+			D_80052B34->pitchVelocity = 1000 - (func_800038E0_44E0() % 2000);
 		}
 
 		parentJoint = alien->unkC;
