@@ -3290,7 +3290,7 @@ void func_802DC244_25B984(u8 arg0) {
 					(s16)(((f32)sp7C / 976.5625f) + 8192.0f),
 					(f32)(sp7C * 0x32) / 4000000.0f);
 				D_80052B34->yawVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
-				D_80052B34->unk24 = 0x3E8 - (func_800038E0_44E0() % 2000);
+				D_80052B34->rollVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
 				D_80052B34->unk26 = 0x3E8 - (func_800038E0_44E0() % 2000);
 			}
 			parent->flags &= ~ALIEN_FLAG_UNKG;

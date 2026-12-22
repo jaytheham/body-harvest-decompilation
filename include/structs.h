@@ -1026,7 +1026,7 @@ typedef struct {
 	/* 0x1E */ s16 weaponCooldownOrWreckAge;
 	/* 0x20 */ u16 flags; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured) (US unk20) (src: TRACE, high)
 	/* 0x22 */ s16 yawVelocity;
-	/* 0x24 */ s16 unk24;
+	/* 0x24 */ s16 rollVelocity;
 	/* 0x26 */ s16 unk26;
 	/* 0x28 */ s16 targetRoll; // roll springs towards (ground slope or helicopter stick)
 	/* 0x2A */ s16 targetPitch; // pitch springs towards (ground slope or helicopter stick)

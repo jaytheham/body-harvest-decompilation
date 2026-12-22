@@ -3691,7 +3691,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	D_80159320 |= 0x800;
 	D_80052B34->unk26 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	D_80052B34->unk24 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	D_80052B34->rollVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 
 	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		func_80124170_133120(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);

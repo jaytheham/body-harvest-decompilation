@@ -2646,7 +2646,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 							(sp8C / 295.41015625f) + 8192.0f,
 							(sp8C * 0x32) / 1210000.0f);
 						D_80052B34->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
-						D_80052B34->unk24 = 1000 - (func_800038E0_44E0() % 2000);
+						D_80052B34->rollVelocity = 1000 - (func_800038E0_44E0() % 2000);
 						D_80052B34->unk26 = 1000 - (func_800038E0_44E0() % 2000);
 					}
 				}
@@ -2690,7 +2690,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				randomBase = -(((f32)coss(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 				D_80052B34->yawVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
-				D_80052B34->unk24 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				D_80052B34->rollVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				D_80052B34->unk26 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKD;
