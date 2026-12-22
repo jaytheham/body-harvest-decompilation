@@ -1044,7 +1044,7 @@ typedef struct {
 	union {
 		struct {
 			/* 0x46 */ u8 spawnIndexAndPathState;
-			/* 0x47 */ u8 unk47;
+			/* 0x47 */ u8 roadTileX;
 		};
 		/* 0x46 */ u16 pathFlags;
 	};
