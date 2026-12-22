@@ -458,23 +458,23 @@ void func_800A4C28_B3BD8(u8 arg0) {
 				cosDirection = coss(direction);
 				func_80128428_1373D8(
 					&alienInstances[arg0],
-					(s16)(((f32)sinDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->unk24),
+					(s16)(((f32)sinDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->gun1Z),
 					alienTypes[typeIndex].gun1Y,
-					(s16)(((f32)cosDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->unk24 + ((Unk8014DD50 *)&D_8014DD50[nextNode])->unk4),
+					(s16)(((f32)cosDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->gun1Z + ((Unk8014DD50 *)&D_8014DD50[nextNode])->unk4),
 					&x, &y, &z);
 				CreateRadialSparksEffect((s16)x, (s16)y, (s16)z, 0x8C, 0xF, 3, 0x28);
 			}
 			if (result == 4) {
-				originalTypeValue = alienTypes[typeIndex].unk24;
+				originalTypeValue = alienTypes[typeIndex].gun1Z;
 				alienInstances[arg0].unk1E = 0;
 				alienTypes[typeIndex].gun1X = (s16)(((f32)sins(direction) / 32768.0) * originalTypeValue);
-				alienTypes[typeIndex].unk24 = (s16)((f64)D_8014DD50[nextNode].unk4 + ((f32)coss(direction) / 32768.0) * originalTypeValue);
+				alienTypes[typeIndex].gun1Z = (s16)((f64)D_8014DD50[nextNode].unk4 + ((f32)coss(direction) / 32768.0) * originalTypeValue);
 				if (func_80084FE8_93F98(arg0, 0x3FFF) == 0) {
 					func_80086D70_95D20(arg0, 0, (s16)-(u32)direction);
 				} else {
 					func_800871CC_9617C(arg0, 0, 0);
 				}
-				alienTypes[typeIndex].unk24 = (s16)originalTypeValue;
+				alienTypes[typeIndex].gun1Z = (s16)originalTypeValue;
 				if (alienInstances[arg0].waitCounter != 0) {
 					alienInstances[arg0].animCounter = 2;
 				}
@@ -500,7 +500,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			func_800A931C_B82CC(rootNode, coords, point);
 			alienTypes[typeIndex].gun1X = (s16)point[0];
 			alienTypes[typeIndex].gun1Y = (s16)point[1];
-			alienTypes[typeIndex].unk24 = (s16)point[2];
+			alienTypes[typeIndex].gun1Z = (s16)point[2];
 			if (currentShieldWallIndex == 2) {
 				alienTypes[typeIndex].weapon1 = 0x33;
 			} else {
