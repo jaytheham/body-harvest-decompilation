@@ -2839,7 +2839,7 @@ void func_8012B26C_13A21C(void)
           {
             desired = (((f32) groundY) - projectile->unk4) / travel;
             current = (f32) projectile->unk12S16;
-            step = (f32) ((u32) entry->unk12);
+            step = (f32) ((u32) entry->verticalHomingStep);
             if ((current + step) <= desired)
             {
               projectile->unk12S16 = ((f32) projectile->unk12S16) + step;

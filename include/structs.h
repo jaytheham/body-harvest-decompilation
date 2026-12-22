@@ -3614,7 +3614,7 @@ typedef struct {
 	/* 0x0C */ s16 fireSoundId;
 	/* 0x0E */ s16 homingTurnRate;
 	/* 0x10 */ s16 spread;
-	u8 unk12;//max vertical velocity change
+	/* 0x12 */ u8 verticalHomingStep;
 	u8 unk13;//projectile speed
 	u8 unk14;//cooldown
 	u8 unk15;//sound timing threshold
