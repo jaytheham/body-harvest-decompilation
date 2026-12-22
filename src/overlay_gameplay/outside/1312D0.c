@@ -2299,13 +2299,13 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if (func_800703B0_7F360((s16)x, (s16)z) != 0) {
-			if ((entry->unkC != 0) && (entry->unkC < 0x7E)) {
-				func_80137130_1460E0(0, entry->unkC, (s16)x, (s16)y, (s16)z);
+			if ((entry->fireSoundId != 0) && (entry->fireSoundId < 0x7E)) {
+				func_80137130_1460E0(0, entry->fireSoundId, (s16)x, (s16)y, (s16)z);
 			}
 		}
 
-		if (entry->unkC >= 0x7E) {
-			func_80137130_1460E0((s32)entry, entry->unkC, (s16)x, (s16)y, (s16)z);
+		if (entry->fireSoundId >= 0x7E) {
+			func_80137130_1460E0((s32)entry, entry->fireSoundId, (s16)x, (s16)y, (s16)z);
 		}
 	}
 

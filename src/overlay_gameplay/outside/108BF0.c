@@ -8752,7 +8752,7 @@ void UpdateVehicles(void) {
 			} else {
 				if (vehicle->weaponCooldownOrWreckAge != 0) {
 					if (vehicle->weaponCooldownOrWreckAge-- == weaponTable[D_80159236].unk15) {
-						func_80015674_16274(weaponTable[D_80159236].unkC);
+						func_80015674_16274(weaponTable[D_80159236].fireSoundId);
 					}
 				}
 				// Greece vehicletype 0xC Ambulance takes 32767 damage from touching water; failsafe for the bridge mission?

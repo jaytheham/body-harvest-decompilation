@@ -3611,7 +3611,7 @@ typedef struct {
 			s32 lightFlags : 8;
 		};
 	};
-	s16 unkC; // Sound effect
+	/* 0x0C */ s16 fireSoundId;
 	s16 unkE; // homing turn rate
 	s16 unk10;// spread
 	u8 unk12;//max vertical velocity change
