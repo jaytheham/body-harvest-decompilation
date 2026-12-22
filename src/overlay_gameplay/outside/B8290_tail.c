@@ -656,7 +656,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 					{
 						temp = -lateral;
 					}
-					if (temp < (vehicleTypes[D_80052B34->typeIndex].unk34 >> 1))
+					if (temp < (vehicleTypes[D_80052B34->typeIndex].width >> 1))
 					{
 						triggered = 1;
 					}
@@ -1049,7 +1049,7 @@ void func_800AD698_BC648(VehicleInstance *arg0, s32 *arg1, s32 *arg2)
 	s16 sp3C;
 	s16 angle;
 	sp3E = vehicleTypes[arg0->typeIndex].unk36;
-	sp3C = vehicleTypes[arg0->typeIndex].unk34;
+	sp3C = vehicleTypes[arg0->typeIndex].width;
 	sp3E >>= 1;
 	sp3C >>= 1;
 	sp3E += 0x24;

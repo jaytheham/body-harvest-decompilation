@@ -1254,7 +1254,7 @@ void func_802D6F7C_18FA8C(void)
 	Unk8013FDA8Entry *sp30;
 	Unk8013FDA8Entry *sp2C;
 	s16 temp_v0;
-	sp5C = vehicleTypes[8].unk34 >> 1;
+	sp5C = vehicleTypes[8].width >> 1;
 	sp30 = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052A00);
 	sp2C = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052AC0);
 

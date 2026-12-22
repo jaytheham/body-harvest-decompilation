@@ -834,7 +834,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 	s32 halfZ;
 
 	halfZ = vehicleTypes[vehicleInstances[arg2].typeIndex].unk36 + 0xC8;
-	halfX = (vehicleTypes[vehicleInstances[arg2].typeIndex].unk34 + 0xC8) / 2;
+	halfX = (vehicleTypes[vehicleInstances[arg2].typeIndex].width + 0xC8) / 2;
 
 	func_801165FC_1255AC(arg0, arg1, &centerX, &centerY, &centerZ, &orientation);
 

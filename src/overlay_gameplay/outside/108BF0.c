@@ -1139,7 +1139,7 @@ void func_800FCA5C_10BA0C(void) {
 		VehicleType *typeWalker;
 		for (typeWalker = &vehicleTypes[0x14]; typeWalker-- >= &vehicleTypes[1];){
 			if ((currentLevel != LEVEL_AMERICA) || (typeWalker != &vehicleTypes[0xD])) {
-				squaredRadius = (f32)(SQ(typeWalker->unk34 >> 1) + SQ(typeWalker->unk36 >> 1));
+				squaredRadius = (f32)(SQ(typeWalker->width >> 1) + SQ(typeWalker->unk36 >> 1));
 				if (typeWalker->collisionType != 1) {
 					squaredRadius += (f32)SQ(typeWalker->height >> 1);
 				}
@@ -1636,7 +1636,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 	type = (VehicleType *)(s32)&vehicleTypes[hitAdjusted];
 	changedAudio = 0;
 	halfTypeUnk36 = vehicleTypes[hitAdjusted].unk36 >> 1;
-	halfTypeUnk34 = vehicleTypes[hitAdjusted].unk34 >> 1;
+	halfTypeUnk34 = vehicleTypes[hitAdjusted].width >> 1;
 	hitAdjusted = 0; foundSpot = 0;
 	stepCount = 0;
 	if (vehicle->typeIndex != VEHICLE_ADAM)
@@ -1910,7 +1910,7 @@ void func_800FEB5C_10DB0C(s32 arg0) {
 		return;
 	}
 	D_80052B48.unk0 = 0;
-	D_80052B48.unk2 = GetTerrainSlopeAngle(D_80052B34, (s16)(D_80052B34->facing + 0x4000), vehicleTypes[D_80052B34->typeIndex].unk34) + D_80052B34->roll;
+	D_80052B48.unk2 = GetTerrainSlopeAngle(D_80052B34, (s16)(D_80052B34->facing + 0x4000), vehicleTypes[D_80052B34->typeIndex].width) + D_80052B34->roll;
 	D_80052B48.unk4 = GetTerrainSlopeAngle(D_80052B34, D_80052B34->facing, vehicleTypes[D_80052B34->typeIndex].unk36) - D_80052B34->pitch;
 	func_800039D0_45D0(&D_8013FDA8_14ED58[arg0].unk8, &D_80052B48, 0, matrixCursor);
 }
@@ -4509,7 +4509,7 @@ void func_80107184_116134(VehicleInstance *arg0, s32 arg1, s32 arg2, f32 arg3)
 	wrappedAngle = (u16)relativeAngle;
 	trigValue = sins(wrappedAngle);
 	slope = (((f32) trigValue / 32768.0) / ((f32) coss(wrappedAngle) / 32768.0));
-	aspectRatio = ((f32) vehicleTypes[arg0->typeIndex].unk36) / ((f32) vehicleTypes[arg0->typeIndex].unk34);
+	aspectRatio = ((f32) vehicleTypes[arg0->typeIndex].unk36) / ((f32) vehicleTypes[arg0->typeIndex].width);
 	trigValue = coss(arg0->direction);
 	velocityX = (((((f32) coss(arg0->elevation) / 32768.0) * ((f32) trigValue / 32768.0)) * arg0->speed) + arg0->incrementX);
 	trigValue = sins(arg0->direction);
@@ -4655,7 +4655,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 	}
 
 	sp66 = GetSurfaceSlopeAngle(arg0, arg0->facing, vehicleTypes[arg0->typeIndex].unk36);
-	sp64 = GetSurfaceSlopeAngle(arg0, arg0->facing + 0x4000, vehicleTypes[arg0->typeIndex].unk34);
+	sp64 = GetSurfaceSlopeAngle(arg0, arg0->facing + 0x4000, vehicleTypes[arg0->typeIndex].width);
 
 	if ((arg0->typeIndex == VEHICLE_ADAM) || ((s32)(vehicleTypes[arg0->typeIndex].typeFlags << 2) < 0)) {
 		func_8011DE60_12CE10(0);
@@ -5526,19 +5526,19 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->yawVeloci
 			if (!(vehicle->flags & 0x800) && !(vehicle->flags & 4)) {
 
 				angleScratch = coss(vehicle->facing);
-				firstX = (s32) ((((f64) (f32) sins(vehicle->facing) / 32768.0) * (f64) ((s16) type->unk34 >> 1)) +
+				firstX = (s32) ((((f64) (f32) sins(vehicle->facing) / 32768.0) * (f64) ((s16) type->width >> 1)) +
 					((f64) vehicle->positionX - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))));
 
 				angleScratch = sins(vehicle->facing);
 				firstZ = (s32) (((f64) vehicle->positionZ - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))) -
-					(((f64) (f32) coss(vehicle->facing) / 32768.0) * (f64) ((s16) type->unk34 >> 1)));
+					(((f64) (f32) coss(vehicle->facing) / 32768.0) * (f64) ((s16) type->width >> 1)));
 
 				angleScratch = coss(vehicle->facing);
 				secondX = (s32) (((f64) vehicle->positionX - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))) -
-					(((f64) (f32) sins(vehicle->facing) / 32768.0) * (f64) ((s16) type->unk34 >> 1)));
+					(((f64) (f32) sins(vehicle->facing) / 32768.0) * (f64) ((s16) type->width >> 1)));
 
 				angleScratch = sins(vehicle->facing);
-				integerScratch = (s32) ((((f64) (f32) coss(vehicle->facing) / 32768.0) * (f64) ((s16) type->unk34 >> 1)) +
+				integerScratch = (s32) ((((f64) (f32) coss(vehicle->facing) / 32768.0) * (f64) ((s16) type->width >> 1)) +
 					((f64) vehicle->positionZ - (((f64) (f32) angleScratch / 32768.0) * (f64) ((s16) type->unk36 >> 1))));
 
 				if (pitchCorrection > 0) {
@@ -6063,12 +6063,12 @@ void UpdateVehicleCornerOffsets(VehicleInstance *arg0) {
 			D_80159D34 = (f32)(D_80159D64->unk36 >> 1);
 			D_80159D38 = 0.0f;
 			D_80159D3C = 0.0f;
-			D_80159D40 = (f32)(-D_80159D64->unk34 >> 1);
+			D_80159D40 = (f32)(-D_80159D64->width >> 1);
 		} else {
 			D_80159D34 = (f32)(((f32)coss(cornerOffsetsVehicle->facing) / 32768.0) * (D_80159D64->unk36 >> 1));
 			D_80159D38 = (f32)(((f32)sins(cornerOffsetsVehicle->facing) / 32768.0) * (D_80159D64->unk36 >> 1));
-			D_80159D3C = (f32)(((f32)sins(cornerOffsetsVehicle->facing) / 32768.0) * (D_80159D64->unk34 >> 1));
-			D_80159D40 = (f32)(-((f32)coss(cornerOffsetsVehicle->facing) / 32768.0) * (D_80159D64->unk34 >> 1));
+			D_80159D3C = (f32)(((f32)sins(cornerOffsetsVehicle->facing) / 32768.0) * (D_80159D64->width >> 1));
+			D_80159D40 = (f32)(-((f32)coss(cornerOffsetsVehicle->facing) / 32768.0) * (D_80159D64->width >> 1));
 		}
 
 		vehicleCornerOffsetX[0] = D_80159D34 + D_80159D3C;
@@ -6113,7 +6113,7 @@ void UpdateVehicleCornerOffsets(VehicleInstance *arg0) {
 		D_80159D18 = D_80159D38 / D_80159D34;
 		sp24 = (f32)(D_80159D64->unk36 >> 1);
 		D_80159D1C = sp24 / (f32)((f32)sins(cornerOffsetsVehicle->facing) / 32768.0);
-		sp24 = (f32)(D_80159D64->unk34 >> 1);
+		sp24 = (f32)(D_80159D64->width >> 1);
 		D_80159D20 = sp24 / (f32)((f32)coss(cornerOffsetsVehicle->facing) / 32768.0);
 		D_80159D6C = 3;
 	}
@@ -6139,12 +6139,12 @@ void func_8010CA38_11B9E8(VehicleInstance *arg0) {
 		D_80159D44 = (f32)(D_80159D68->unk36 >> 1);
 		D_80159D48 = 0.0f;
 		D_80159D4C = 0.0f;
-		D_80159D50 = (f32)(-D_80159D68->unk34 >> 1);
+		D_80159D50 = (f32)(-D_80159D68->width >> 1);
 	} else {
 		D_80159D44 = (f32)(((f32)coss(D_80159D60->facing) / 32768.0) * (D_80159D68->unk36 >> 1));
 		D_80159D48 = (f32)(((f32)sins(D_80159D60->facing) / 32768.0) * (D_80159D68->unk36 >> 1));
-		D_80159D4C = (f32)(((f32)sins(D_80159D60->facing) / 32768.0) * (D_80159D68->unk34 >> 1));
-		D_80159D50 = (f32)(-((f32)coss(D_80159D60->facing) / 32768.0) * (D_80159D68->unk34 >> 1));
+		D_80159D4C = (f32)(((f32)sins(D_80159D60->facing) / 32768.0) * (D_80159D68->width >> 1));
+		D_80159D50 = (f32)(-((f32)coss(D_80159D60->facing) / 32768.0) * (D_80159D68->width >> 1));
 	}
 
 	vehicleCornerOffsetX[4] = D_80159D44 + D_80159D4C;
@@ -6189,7 +6189,7 @@ void func_8010CA38_11B9E8(VehicleInstance *arg0) {
 	D_80159D28 = D_80159D48 / D_80159D44;
 	sp24 = (f32)(D_80159D68->unk36 >> 1);
 	D_80159D2C = sp24 / (f32)((f32)sins(D_80159D60->facing) / 32768.0);
-	sp24 = (f32)(D_80159D68->unk34 >> 1);
+	sp24 = (f32)(D_80159D68->width >> 1);
 	D_80159D30 = sp24 / (f32)((f32)coss(D_80159D60->facing) / 32768.0);
 	D_80159D70 = 3;
 }
@@ -6223,7 +6223,7 @@ s32 func_8010CF7C_11BF2C(s16 arg0, s16 arg1) {
 		case 0:
 			absX = -dx < dx ? dx : -dx;
 			type = D_80159D64;
-			if (absX <= (type->unk34 >> 1)) {
+			if (absX <= (type->width >> 1)) {
 				temp = -dz < dz ? dz : -dz;
 				if (temp <= (type->unk36 >> 1)) {
 					count = 2;
@@ -6236,7 +6236,7 @@ s32 func_8010CF7C_11BF2C(s16 arg0, s16 arg1) {
 			type = D_80159D64;
 			if (absX <= (type->unk36 >> 1)) {
 				temp = -dz < dz ? dz : -dz;
-				if (temp <= (type->unk34 >> 1)) {
+				if (temp <= (type->width >> 1)) {
 					count = 2;
 				}
 			}
@@ -6282,7 +6282,7 @@ s32 func_8010D234_11C1E4(s16 arg0, s16 arg1) {
 		case 0:
 			absX = -dx < dx ? dx : -dx;
 			type = D_80159D68;
-			if (absX <= (type->unk34 >> 1)) {
+			if (absX <= (type->width >> 1)) {
 				temp = -dz < dz ? dz : -dz;
 				if (temp <= (type->unk36 >> 1)) {
 					count = 2;
@@ -6295,7 +6295,7 @@ s32 func_8010D234_11C1E4(s16 arg0, s16 arg1) {
 			type = D_80159D68;
 			if (absX <= (type->unk36 >> 1)) {
 				temp = -dz < dz ? dz : -dz;
-				if (temp <= (type->unk34 >> 1)) {
+				if (temp <= (type->width >> 1)) {
 					count = 2;
 				}
 			}
@@ -8089,11 +8089,11 @@ s16 UpdateVehicleGroundTilt(VehicleInstance *arg0) {
 
 	if ((!(arg0->flags & VEHICLE_FLAG_ON_BUILDING) && !(arg0->flags & VEHICLE_FLAG_HALF_ON_BUILDING)) || (arg0->flags & VEHICLE_FLAG_UNDER_BUILDING)) {
 		arg0->targetPitch = GetTerrainSlopeAngle(arg0, arg0->facing, type->unk36);
-		arg0->targetRoll = GetTerrainSlopeAngle(arg0, (s16)(arg0->facing - 0x4000), type->unk34);
+		arg0->targetRoll = GetTerrainSlopeAngle(arg0, (s16)(arg0->facing - 0x4000), type->width);
 		var_v1 = GetTerrainSlopeAngleAhead(arg0, arg0->direction, type->unk36 + arg0->speed);
 	} else {
 		arg0->targetPitch = GetSurfaceSlopeAngle(arg0, arg0->facing, type->unk36);
-		arg0->targetRoll = GetSurfaceSlopeAngle(arg0, (s16)(arg0->facing - 0x4000), type->unk34);
+		arg0->targetRoll = GetSurfaceSlopeAngle(arg0, (s16)(arg0->facing - 0x4000), type->width);
 		var_v1 = GetSurfaceSlopeAngle(arg0, arg0->direction, type->unk36);
 	}
 
