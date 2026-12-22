@@ -3600,7 +3600,7 @@ typedef struct {
 } Unk8008B264NodeSub; /* size = 0x0E */
 
 typedef struct {
-	s16 unk0; // range
+	/* 0x00 */ s16 range;
 	s16 unk2; // base damage
 	s16 unk4; // area of effect radius
 	s16 unk6; // recoil and knockback

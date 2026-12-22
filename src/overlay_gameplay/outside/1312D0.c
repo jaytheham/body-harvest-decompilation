@@ -261,7 +261,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 
 	entry->bulletType = ((u32)arg1 - (u32)&weaponTable[0]) / sizeof(weaponTable[0]);
 	entry->unk24 = (s32)arg0;
-	entry->unk28 = (s16)((u16)arg1->unk0 / (s32)arg1->unk13);
+	entry->unk28 = (s16)((u16)arg1->range / (s32)arg1->unk13);
 	if ((weaponTable[entry->bulletType].unk8 >> 8) & 0x100) {
 		entry->unk2A = func_801225C4_131574(entry);
 	}
@@ -2323,10 +2323,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		len = sqrtf(len);
-		if ((u16)entry->unk0 >= 0xBB9) {
+		if ((u16)entry->range >= 0xBB9) {
 			scale = 3000.0f / len;
 		} else {
-			scale = (f32)(u16)entry->unk0 / len;
+			scale = (f32)(u16)entry->range / len;
 		}
 
 		dx *= scale;

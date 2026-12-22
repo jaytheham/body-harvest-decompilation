@@ -896,10 +896,10 @@ void func_800FB504_10A4B4(void)
 	}
 
 	animBase = (WeaponType *)&weaponTable[selectedInput];
-	animFrame = (u16)animBase->unk0;
+	animFrame = (u16)animBase->range;
 	if (animFrame >= 0x1195)
 	{
-		((WeaponType *)weaponTable)[selectedInput].unk0 = 0x1194;
+		((WeaponType *)weaponTable)[selectedInput].range = 0x1194;
 	}
 
 	D_801591A8 = 1;
@@ -907,7 +907,7 @@ void func_800FB504_10A4B4(void)
 	func_8012B150_13A100((s32)D_80052B34, nextX, (Vec3s *)D_80158FF4, work.value);
 
 	D_801591B4 = D_801591F8.unk8;
-	((WeaponType *)weaponTable)[selectedInput].unk0 = animFrame;
+	((WeaponType *)weaponTable)[selectedInput].range = animFrame;
 	D_80159028.x = D_801591F8.unk0;
 	D_80159028.y = D_801591F8.unk2;
 	D_80159028.z = D_801591F8.unk4;
