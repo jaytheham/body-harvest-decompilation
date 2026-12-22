@@ -1966,7 +1966,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 				if (((!ALIEN_FLAG_UNKD) && (!ALIEN_FLAG_UNKD)) && (!ALIEN_FLAG_UNKD))
 				{
 				}
-				sp54->unk2C = (s16) ((s32) ((D_8014DD50[joints[0]].unk0 + (sp9C * (((f32) sp72) / 32768.0))) + ((((f32) sins((u16) sp92)) / 32768.0) * sp94)));
+				sp54->gun2X = (s16) ((s32) ((D_8014DD50[joints[0]].unk0 + (sp9C * (((f32) sp72) / 32768.0))) + ((((f32) sins((u16) sp92)) / 32768.0) * sp94)));
 				sp72 = sins((u16)sp92);
 				sp54->unk30 = (s16)((s32)((D_8014DD50[joints[0]].unk4 + ((-sp9C) * (((f32)sp72) / 32768.0))) + ((((f32)(tempV1 = coss((u16)sp92), root = &D_8014DD50[joints[0]], tempV1)) / 32768.0) * sp94)));
 				sp54->unk2E = root->unk2;
@@ -2146,9 +2146,9 @@ void func_802DA210_1F2F20(u8 arg0, s16 arg1, s16 arg2)
 				if (arg2 == alienInst->unk26)
 				{
 					type = &alienTypes[typeIndex];
-					type->unk2C = (-type->unk2C);
+					type->gun2X = (-type->gun2X);
 					hit = func_800879A4_96954(arg0, 0x96, 1);
-					type->unk2C = (-type->unk2C);
+					type->gun2X = (-type->gun2X);
 				}
 				type = &alienTypes[typeIndex];
 				if (hit != 0)
@@ -2157,11 +2157,11 @@ void func_802DA210_1F2F20(u8 arg0, s16 arg1, s16 arg2)
 				}
 				if (arg2 == alienInst->unk26)
 				{
-					turnSpeed = -type->unk2C;
+					turnSpeed = -type->gun2X;
 				}
 				else
 				{
-					turnSpeed = type->unk2C;
+					turnSpeed = type->gun2X;
 				}
 				func_80128428_1373D8(alienInst, turnSpeed, type->unk2E, type->unk30, &sp5C, &sp58, &sp54);
 				func_800DEE5C_EDE0C(sp5C, (sp58 + 5), sp54, 0x50, 0x14);
@@ -3561,7 +3561,7 @@ void func_802DE9B8_1F76C8(u8 arg0) {
 		alienTypes[typeIndex].gun1X = sp7C.x;
 		alienTypes[typeIndex].gun1Y = sp7C.y;
 		alienTypes[typeIndex].gun1Z = sp7C.z;
-		alienTypes[typeIndex].unk2C = sp70.x;
+		alienTypes[typeIndex].gun2X = sp70.x;
 		alienTypes[typeIndex].unk2E = sp70.y;
 		alienTypes[typeIndex].unk30 = sp70.z;
 
@@ -3743,7 +3743,7 @@ void func_802DF3C0_1F80D0(u8 arg0, s16 *arg1, s16 *arg2) {
 			alienTypes[typeIndex].gun1X = sp64[0];
 			alienTypes[typeIndex].gun1Y = sp64[1];
 			alienTypes[typeIndex].gun1Z = sp64[2];
-			alienTypes[typeIndex].unk2C = sp58[0];
+			alienTypes[typeIndex].gun2X = sp58[0];
 			alienTypes[typeIndex].unk2E = sp58[1];
 			alienTypes[typeIndex].unk30 = sp58[2];
 

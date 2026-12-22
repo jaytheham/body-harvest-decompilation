@@ -2138,9 +2138,9 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				if (arg2 == alienInst->unk26)
 				{
 					type = &alienTypes[typeIndex];
-					type->unk2C = (-type->unk2C);
+					type->gun2X = (-type->gun2X);
 					hit = func_800879A4_96954(arg0, 0x96, 1);
-					type->unk2C = (-type->unk2C);
+					type->gun2X = (-type->gun2X);
 				}
 				type = &alienTypes[typeIndex];
 				if (hit != 0)
@@ -2149,11 +2149,11 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				}
 				if (arg2 == alienInst->unk26)
 				{
-					turnSpeed = -type->unk2C;
+					turnSpeed = -type->gun2X;
 				}
 				else
 				{
-					turnSpeed = type->unk2C;
+					turnSpeed = type->gun2X;
 				}
 				func_80128428_1373D8(alienInst, turnSpeed, type->unk2E, type->unk30, &sp5C, &sp58, &sp54);
 				func_800DEE5C_EDE0C(sp5C, (sp58 + 5), sp54, 0x50, 0x14);

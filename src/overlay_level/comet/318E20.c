@@ -2734,7 +2734,7 @@ s32 func_802DA9C0_31EB10(u8 arg0, s16 arg1) {
 					alienInstances[arg0].unk1E = 0xA;
 				}
 			}
-			func_80128428_1373D8(&alienInstances[arg0], alienTypes[alienInstances[arg0].typeIndex].unk2C, alienTypes[alienInstances[arg0].typeIndex].unk2E, alienTypes[alienInstances[arg0].typeIndex].unk30, &sp6C, &sp68, &sp64);
+			func_80128428_1373D8(&alienInstances[arg0], alienTypes[alienInstances[arg0].typeIndex].gun2X, alienTypes[alienInstances[arg0].typeIndex].unk2E, alienTypes[alienInstances[arg0].typeIndex].unk30, &sp6C, &sp68, &sp64);
 			func_800DEA08_ED9B8((s16)sp6C, (s16)sp68, (s16)sp64, 0x64, 9, 0, 0x14, 0x96, 0xA6, 0x85, 0x2F);
 			return 1;
 		}
@@ -4861,7 +4861,7 @@ void func_802E205C_3261AC(u8 arg0) {
 	second.coordinates[1] = output[1];
 	second.coordinates[2] = output[2];
 	func_800A931C_B82CC(root, second.coordinates, output);
-	alienTypes[typeIndex].unk2C = output[0];
+	alienTypes[typeIndex].gun2X = output[0];
 	alienTypes[typeIndex].unk2E = output[1];
 	alienTypes[typeIndex].unk30 = output[2];
 }

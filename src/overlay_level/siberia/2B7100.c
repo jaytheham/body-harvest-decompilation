@@ -4409,7 +4409,7 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 				index = alien->typeIndex;
 				y = D_8014DD50[childJoint].unk2;
 				z = D_8014DD50[childJoint].unk4;
-				alienTypes[index].unk2C = D_8014DD50[childJoint].unk0;
+				alienTypes[index].gun2X = D_8014DD50[childJoint].unk0;
 				x = D_8014DD50[childJoint].unk0;
 				alienTypes[index].unk2E = (s32)(((f64)y * ((f64)(f32)coss(angle) / 32768.0)) - (((f64)(f32)sins(angle) / 32768.0) * (f64)z));
 				alienTypes[index].unk30 = (s32)(((f64)y * ((f64)(f32)sins(angle) / 32768.0)) + (((f64)(f32)coss(angle) / 32768.0) * (f64)z));

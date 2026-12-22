@@ -5246,7 +5246,7 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 	if ((alienTypes[typeIndex].flags & 0x200) && (alienInstances[arg0].flags & ALIEN_FLAG_Z)) {
 		alienTypes[typeIndex].gun1X = -alienTypes[typeIndex].gun1X;
-		alienTypes[typeIndex].unk2C = -alienTypes[typeIndex].unk2C;
+		alienTypes[typeIndex].gun2X = -alienTypes[typeIndex].gun2X;
 	}
 
 	func_80128504_1374B4(&alienInstances[arg0], arg1, &originX, &originY, &originZ);
@@ -5268,7 +5268,7 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	if (alienTypes[typeIndex].flags & 0x200) {
 		if (alienInstances[arg0].flags & ALIEN_FLAG_Z) {
 			alienTypes[typeIndex].gun1X = -alienTypes[typeIndex].gun1X;
-			alienTypes[typeIndex].unk2C = -alienTypes[typeIndex].unk2C;
+			alienTypes[typeIndex].gun2X = -alienTypes[typeIndex].gun2X;
 		}
 		alienInstances[arg0].flags = alienInstances[arg0].flags ^ ALIEN_FLAG_Z;
 	}
@@ -5283,10 +5283,10 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 	if ((arg1 == 1) && (alienTypes[typeIndex].flags & 0x01000000)) {
 		alienInstances[arg0].unk1E = 0;
-		alienTypes[typeIndex].unk2C = -alienTypes[typeIndex].unk2C;
+		alienTypes[typeIndex].gun2X = -alienTypes[typeIndex].gun2X;
 		projectile = func_80129354_138304((EntityInstance *)&alienInstances[arg0], arg1, arg2, arg3, arg4);
 		func_80086270_95220(projectile);
-		alienTypes[typeIndex].unk2C = -alienTypes[typeIndex].unk2C;
+		alienTypes[typeIndex].gun2X = -alienTypes[typeIndex].gun2X;
 	}
 
 	return 1;
