@@ -7755,7 +7755,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 		if ((building->statusFlags & 1) && !(building->statusFlags & 0x20000)) {
 			buildingType = &buildingTypes[building->buildingType];
 			spawn = bcPoints;
-			spawn = &spawn[buildingType->unk1A[2]];
+			spawn = &spawn[buildingType->collisionVolumeIndex];
 
 			j = buildingType->unk1A[3];
 			if (j--) {

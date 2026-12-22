@@ -449,7 +449,7 @@ void func_8011694C_1258FC(void) {
 	count = 0x20;
 	while (count--) {
 		buildingTypes[count].unk1A[3] = 0;
-		buildingTypes[count].unk1A[2] = 0xFF;
+		buildingTypes[count].collisionVolumeIndex = 0xFF;
 	}
 
 	count = 0x6E;
@@ -461,8 +461,8 @@ void func_8011694C_1258FC(void) {
 				if (!(((UnkBuildDoorMap *)bcPoints)[count].unk0 != (s32)type->model)) {
 					((UnkBuildDoorMap *)bcPoints)[count].unk0 = scanValue;
 					type->unk1A[3]++;
-					if (type->unk1A[2] == 0xFF) {
-						type->unk1A[2] = count;
+					if (type->collisionVolumeIndex == 0xFF) {
+						type->collisionVolumeIndex = count;
 					}
 				}
 			} while (scanValue--);
