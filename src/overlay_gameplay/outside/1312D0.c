@@ -693,7 +693,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 				dist = (u32)sqrtf((f32)distSq);
 				damage = (s32)(((f32)(arg4 - dist) * scale) * (f32)(arg4 - dist));
 				if (damage != 0) {
-					result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.alien->positionX, alienTypes[entity.alien->typeIndex].unk38 + entity.alien->positionY, entity.alien->positionZ, &hitObj);
+					result = func_80127C08_136BB8(arg5, arg0, arg1, arg2, entity.alien->positionX, alienTypes[entity.alien->typeIndex].collisionHeight + entity.alien->positionY, entity.alien->positionZ, &hitObj);
 					if (result == 3) {
 						damage >>= 2;
 					} else if ((AlienInstance *)hitObj != entity.alien) {
@@ -1577,9 +1577,9 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 						* sqrtf((f32)((dx * dx) + (y * y) + (dz * dz)) / pathDistSq)) + (f32)arg2);
 					hitCoordinate = entity.alien->positionY;
 					if ((data.alien->collisionFlags & 0x10) != 0) {
-						hitCoordinate -= data.alien->unk38;
+						hitCoordinate -= data.alien->collisionHeight;
 					}
-					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->positionY + data.alien->unk38 + 0x14))) {
+					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->positionY + data.alien->collisionHeight + 0x14))) {
 						continue;
 					}
 				}
@@ -1986,7 +1986,7 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 				absY = SquareS16((s16)(s32)((f32)alien->positionY - arg0->unk4));
 				absX = SquareS16((s16)(s32)((f32)alien->positionX - arg0->unk0));
 				if ((SquareS16((s16)(s32)((f32)alien->positionZ - arg0->unk8)) + absX + absY) < alienType->collisionRadiusSquared) {
-					if (((s32)alien != arg0->unk24) && ((f32)alien->positionY < arg0->unk4) && (arg0->unk4 < (f32)(alien->positionY + alienType->unk38))) {
+					if (((s32)alien != arg0->unk24) && ((f32)alien->positionY < arg0->unk4) && (arg0->unk4 < (f32)(alien->positionY + alienType->collisionHeight))) {
 						D_8015F9D0.unk8 = 7;
 						D_80158FEC = alien;
 						goto end_simulation;
@@ -3017,9 +3017,9 @@ void func_8012B26C_13A21C(void)
           testY = entity.alien->positionY;
           if ((data.alien->collisionFlags & 0x10) != 0)
           {
-            testY -= data.alien->unk38;
+            testY -= data.alien->collisionHeight;
           }
-          if (((distance < data.alien->collisionRadiusSquared) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->positionY + data.alien->unk38))))
+          if (((distance < data.alien->collisionRadiusSquared) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->positionY + data.alien->collisionHeight))))
           {
             type = entity.alien->typeIndex;
             if (((type >= ALIEN_BOSS) && (type < ALIEN_MENTAL_HCU)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))

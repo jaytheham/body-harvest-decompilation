@@ -2376,7 +2376,7 @@ void func_802D9FE4_2BC414(u8 arg0) {
 		}
 		if (alienInstances[arg0].unk2C < 50) {
 			if (alienInstances[arg0].targetIndex != -3) {
-				MoveFireEffect(alien->positionX, (s16)(type->unk38 / 2 + alien->positionY), alien->positionZ, alien->targetIndex);
+				MoveFireEffect(alien->positionX, (s16)(type->collisionHeight / 2 + alien->positionY), alien->positionZ, alien->targetIndex);
 			}
 			if (func_800038E0_44E0() % 10 == 0) {
 				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY,

@@ -3953,7 +3953,7 @@ s32 func_80082E38_91DE8(u8 arg0, s16 arg1) {
 	s32 new_var2;
 	s16 unk2 = alienInstances[arg0].positionY;
 	new_var = unk2;
-	unk2 = alienTypes[typeIndex].unk38 + new_var;
+	unk2 = alienTypes[typeIndex].collisionHeight + new_var;
 	new_var2 = unk2;
 	if (new_var2 < arg1)
 	{
@@ -3971,13 +3971,13 @@ s32 func_80082EB4_91E64(u8 arg0, s16 arg1)
 	u8 typeIndex;
 	u8 temp;
 	typeIndex = alienInstances[arg0].typeIndex;
-	if ((alienTypes[typeIndex].bodyHeight + alienTypes[typeIndex].unk38) < alienTypes[typeIndex].collisionRadius)
+	if ((alienTypes[typeIndex].bodyHeight + alienTypes[typeIndex].collisionHeight) < alienTypes[typeIndex].collisionRadius)
 	{
 		var_t1 = alienTypes[typeIndex].collisionRadius;
 	}
 	else
 	{
-		var_t1 = alienTypes[typeIndex].bodyHeight + alienTypes[typeIndex].unk38;
+		var_t1 = alienTypes[typeIndex].bodyHeight + alienTypes[typeIndex].collisionHeight;
 	}
 	if (((alienInstances[arg0].flags & (ALIEN_FLAG_FALL | ALIEN_FLAG_NO_TERRAIN_SNAP | ALIEN_FLAG_DEAD)) || (alienTypes[typeIndex].flags & 0xC1)) && (((var_v0 = -1, currentLevel != LEVEL_AMERICA)) || ((typeIndex != ALIEN_AMERICA_BURROWER_2) && (typeIndex != ALIEN_AMERICA_BURROWER_1))))
 	{
@@ -5671,7 +5671,7 @@ void func_80087AFC_96AAC(u8 arg0)
 					alienInstances[arg0].positionX,
 					alienInstances[arg0].positionY,
 					alienInstances[arg0].positionZ,
-					alienTypes[type_idx].unk38, 0xC8, 0xC8, 0xDC, 1);
+					alienTypes[type_idx].collisionHeight, 0xC8, 0xC8, 0xDC, 1);
 			}
 			else
 			{

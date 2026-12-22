@@ -390,7 +390,7 @@ void func_800AA340_B92F0(u8 arg0) {
 		{
 			width = alienTypes[27].shadowWidth - 200;
 			depth = (s16) (alienTypes[27].shadowDepth - 200);
-			height = (s16) (alienTypes[27].unk38 - 200);
+			height = (s16) (alienTypes[27].collisionHeight - 200);
 			sampleX = (u16) func_800038E0_44E0();
 			sampleY = (u16) func_800038E0_44E0();
 			sampleZ = (u16) func_800038E0_44E0();

@@ -3274,7 +3274,7 @@ void func_802DC2D4_320424(u8 arg0) {
 	if (alienInstances[arg0].unk2C < 50) {
 		if (alienInstances[arg0].targetIndex != -3) {
 			MoveFireEffect(alienInstances[arg0].positionX,
-				(s16)(alienInstances[arg0].positionY + (alienTypes[typeIndex].unk38 / 2)),
+				(s16)(alienInstances[arg0].positionY + (alienTypes[typeIndex].collisionHeight / 2)),
 				alienInstances[arg0].positionZ, alienInstances[arg0].targetIndex);
 		}
 		if ((func_800038E0_44E0() % 10) == 0) {
@@ -4095,7 +4095,7 @@ void func_802DF188_3232D8(void) {
 	alienTypes[27].collisionRadiusSquared = (s32)(62500.0f * D_802E6814_32A964 * D_802E6814_32A964);
 	alienTypes[27].shadowWidth = (s16)(320.0f * D_802E6814_32A964);
 	alienTypes[27].shadowDepth = (s16)(500.0f * D_802E6814_32A964);
-	alienTypes[27].unk38 = (s16)(300.0f * D_802E6814_32A964);
+	alienTypes[27].collisionHeight = (s16)(300.0f * D_802E6814_32A964);
 	alienTypes[27].bodyHeight = (s16)(190.0f * D_802E6814_32A964);
 	func_80004214_4E14(D_802E7C58, func_80012000_12C00((s32)D_D040ED0));
 }

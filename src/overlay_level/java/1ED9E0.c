@@ -2934,7 +2934,7 @@ void func_802DCE34_1F5B44(u8 arg0) {
 			u16 randomX;
 			width = alienTypes[typeIndex].shadowWidth;
 			depth = alienTypes[typeIndex].shadowDepth;
-			height = alienTypes[typeIndex].unk38;
+			height = alienTypes[typeIndex].collisionHeight;
 			randomX = func_800038E0_44E0();
 			randomY = func_800038E0_44E0();
 			randomZ = func_800038E0_44E0();

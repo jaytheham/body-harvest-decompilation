@@ -34,7 +34,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -79,7 +79,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x96, /* mass */
 		0x1E, /* unk34 */
 		0x1E, /* unk36 */
-		0x32, /* unk38 */
+		0x32, /* collisionHeight */
 		0x1E, /* unk3A */
 		0x800, /* unk3C */
 		0x8, /* unk3E */
@@ -124,7 +124,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x12C, /* mass */
 		0x1E, /* unk34 */
 		0x28, /* unk36 */
-		0x1E, /* unk38 */
+		0x1E, /* collisionHeight */
 		0xF, /* unk3A */
 		0x800, /* unk3C */
 		0x8, /* unk3E */
@@ -169,7 +169,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x578, /* mass */
 		0x8F, /* unk34 */
 		0x13F, /* unk36 */
-		0x64, /* unk38 */
+		0x64, /* collisionHeight */
 		0x31, /* unk3A */
 		0x2000, /* unk3C */
 		0x8, /* unk3E */
@@ -214,7 +214,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x5DC, /* mass */
 		0x50, /* unk34 */
 		0xC3, /* unk36 */
-		0x54, /* unk38 */
+		0x54, /* collisionHeight */
 		0x4A, /* unk3A */
 		0x800, /* unk3C */
 		0xC, /* unk3E */
@@ -259,7 +259,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -304,7 +304,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xBB8, /* mass */
 		0x50, /* unk34 */
 		0xB4, /* unk36 */
-		0x3C, /* unk38 */
+		0x3C, /* collisionHeight */
 		0xA0, /* unk3A */
 		0x2000, /* unk3C */
 		0x10, /* unk3E */
@@ -349,7 +349,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x898, /* mass */
 		0xC8, /* unk34 */
 		0x118, /* unk36 */
-		0x112, /* unk38 */
+		0x112, /* collisionHeight */
 		0xC8, /* unk3A */
 		0x17E8, /* unk3C */
 		0x0, /* unk3E */
@@ -394,7 +394,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7D00, /* mass */
 		0x64, /* unk34 */
 		0x64, /* unk36 */
-		0x32, /* unk38 */
+		0x32, /* collisionHeight */
 		0x96, /* unk3A */
 		0x800, /* unk3C */
 		0x20, /* unk3E */
@@ -439,7 +439,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7D00, /* mass */
 		0xC8, /* unk34 */
 		0xC8, /* unk36 */
-		0x12C, /* unk38 */
+		0x12C, /* collisionHeight */
 		0x96, /* unk3A */
 		0x800, /* unk3C */
 		0x20, /* unk3E */
@@ -484,7 +484,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x1F4, /* mass */
 		0x5C, /* unk34 */
 		0x38, /* unk36 */
-		0x78, /* unk38 */
+		0x78, /* collisionHeight */
 		0x23, /* unk3A */
 		0x800, /* unk3C */
 		0x20, /* unk3E */
@@ -529,7 +529,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7D00, /* mass */
 		0x79, /* unk34 */
 		0x79, /* unk36 */
-		0x102, /* unk38 */
+		0x102, /* collisionHeight */
 		0xC8, /* unk3A */
 		0xC00, /* unk3C */
 		0x12, /* unk3E */
@@ -574,7 +574,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7D00, /* mass */
 		0x93, /* unk34 */
 		0x93, /* unk36 */
-		0x161, /* unk38 */
+		0x161, /* collisionHeight */
 		0xFA, /* unk3A */
 		0x800, /* unk3C */
 		0x12, /* unk3E */
@@ -619,7 +619,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -664,7 +664,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x1C2, /* mass */
 		0x30, /* unk34 */
 		0x6E, /* unk36 */
-		0x1E, /* unk38 */
+		0x1E, /* collisionHeight */
 		0x10, /* unk3A */
 		0x800, /* unk3C */
 		0x10, /* unk3E */
@@ -709,7 +709,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -754,7 +754,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -799,7 +799,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -844,7 +844,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xC8, /* mass */
 		0x28, /* unk34 */
 		0x28, /* unk36 */
-		0x46, /* unk38 */
+		0x46, /* collisionHeight */
 		0x64, /* unk3A */
 		0x17E8, /* unk3C */
 		0x10, /* unk3E */
@@ -889,7 +889,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -934,7 +934,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -979,7 +979,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFA0, /* mass */
 		0xA0, /* unk34 */
 		0x122, /* unk36 */
-		0x64, /* unk38 */
+		0x64, /* collisionHeight */
 		0xC8, /* unk3A */
 		0x2000, /* unk3C */
 		0x10, /* unk3E */
@@ -1024,7 +1024,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7D00, /* mass */
 		0x50, /* unk34 */
 		0x8C, /* unk36 */
-		0x4E, /* unk38 */
+		0x4E, /* collisionHeight */
 		0x1F4, /* unk3A */
 		0xC00, /* unk3C */
 		0x40, /* unk3E */
@@ -1069,7 +1069,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7D0, /* mass */
 		0x50, /* unk34 */
 		0x50, /* unk36 */
-		0x64, /* unk38 */
+		0x64, /* collisionHeight */
 		0x14C, /* unk3A */
 		0x800, /* unk3C */
 		0x40, /* unk3E */
@@ -1114,7 +1114,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7FFF, /* mass */
 		0x2BB, /* unk34 */
 		0x2BB, /* unk36 */
-		0x2ED, /* unk38 */
+		0x2ED, /* collisionHeight */
 		0x298, /* unk3A */
 		0x800, /* unk3C */
 		0x0, /* unk3E */
@@ -1159,7 +1159,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xA8C, /* mass */
 		0x78, /* unk34 */
 		0x11E, /* unk36 */
-		0x7D, /* unk38 */
+		0x7D, /* collisionHeight */
 		0xCF, /* unk3A */
 		0x800, /* unk3C */
 		0xC, /* unk3E */
@@ -1204,7 +1204,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x7FFF, /* mass */
 		0x1A0, /* unk34 */
 		0x29A, /* unk36 */
-		0x196, /* unk38 */
+		0x196, /* collisionHeight */
 		0x960, /* unk3A */
 		0x3000, /* unk3C */
 		0x0, /* unk3E */
@@ -1249,7 +1249,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x4E20, /* mass */
 		0xFA, /* unk34 */
 		0x96, /* unk36 */
-		0xF0, /* unk38 */
+		0xF0, /* collisionHeight */
 		0x4E20, /* unk3A */
 		0x800, /* unk3C */
 		0x3C, /* unk3E */
@@ -1294,7 +1294,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x4E20, /* mass */
 		0x190, /* unk34 */
 		0x1F4, /* unk36 */
-		0x78, /* unk38 */
+		0x78, /* collisionHeight */
 		0x7530, /* unk3A */
 		0x7D0, /* unk3C */
 		0x20, /* unk3E */
@@ -1339,7 +1339,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x4E20, /* mass */
 		0x190, /* unk34 */
 		0x1F4, /* unk36 */
-		0x78, /* unk38 */
+		0x78, /* collisionHeight */
 		0x7530, /* unk3A */
 		0x7D0, /* unk3C */
 		0x20, /* unk3E */
@@ -1384,7 +1384,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x3E8, /* mass */
 		0x50, /* unk34 */
 		0xFA, /* unk36 */
-		0x82, /* unk38 */
+		0x82, /* collisionHeight */
 		0x7530, /* unk3A */
 		0x0, /* unk3C */
 		0x20, /* unk3E */
@@ -1429,7 +1429,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x64, /* mass */
 		0x50, /* unk34 */
 		0xFA, /* unk36 */
-		0x82, /* unk38 */
+		0x82, /* collisionHeight */
 		0x1F4, /* unk3A */
 		0x0, /* unk3C */
 		0x20, /* unk3E */
@@ -1474,7 +1474,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x12C, /* mass */
 		0x1E, /* unk34 */
 		0x28, /* unk36 */
-		0x1E, /* unk38 */
+		0x1E, /* collisionHeight */
 		0xF, /* unk3A */
 		0x800, /* unk3C */
 		0x8, /* unk3E */
@@ -1519,7 +1519,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1564,7 +1564,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1609,7 +1609,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1654,7 +1654,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xC8, /* mass */
 		0xA0, /* unk34 */
 		0x3C, /* unk36 */
-		0x7E, /* unk38 */
+		0x7E, /* collisionHeight */
 		0x898, /* unk3A */
 		0x800, /* unk3C */
 		0x0, /* unk3E */
@@ -1699,7 +1699,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1744,7 +1744,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1789,7 +1789,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1834,7 +1834,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1879,7 +1879,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1924,7 +1924,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -1969,7 +1969,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -2014,7 +2014,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -2059,7 +2059,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -2104,7 +2104,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */
@@ -2149,7 +2149,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
 		0x0, /* unk3C */
 		0x0, /* unk3E */

@@ -1390,7 +1390,7 @@ typedef struct {
 	/* 0x32 */ u16 mass;
 	/* 0x34 */ s16 shadowWidth; // Width of main shadow (US unk34)
 	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
-	/* 0x38 */ s16 unk38;
+	/* 0x38 */ s16 collisionHeight;
 	/* 0x3A */ u16 healthMeterSize; // Health meter size (US unk3A)
 	/* 0x3C */ s16 unk3C;
 	/* 0x3E */ s16 unk3E;
