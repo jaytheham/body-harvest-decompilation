@@ -1378,7 +1378,7 @@ typedef struct {
 	/* 0x16 */ u8 collisionFlags;
 	/* 0x17 */ u8 pad17;
 	/* 0x18 */ char * name; // Ptr to name (US unk18) (src: EXE, high)
-	/* 0x1C */ s32 unk1C; // First weapon?
+	/* 0x1C */ s32 weapon1;
 	/* 0x20 */ s16 unk20;
 	/* 0x22 */ s16 unk22;
 	/* 0x24 */ s16 unk24;

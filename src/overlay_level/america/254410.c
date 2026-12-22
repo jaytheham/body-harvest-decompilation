@@ -949,7 +949,7 @@ void func_802D52B0_2549F0(void) {
 		return;
 	}
 
-	alienTypes[0x12].unk1C = 0x5D;
+	alienTypes[0x12].weapon1 = 0x5D;
 	D_80157E7C = 2;
 
 	func_8011E6FC_12D6AC(-0xF28, -0x6300, &temp);
@@ -3212,8 +3212,8 @@ void func_802DBD84_25B4C4(u8 arg0) {
 			} else {
 				alienInstances[parentUnk0].flags &= ~ALIEN_FLAG_INVINCIBLE;
 				alienInstances[parentUnk1].flags &= ~ALIEN_FLAG_INVINCIBLE;
-				alienTypes[alienInstances[parentUnk0].typeIndex].unk1C = 0x63;
-				alienTypes[alienInstances[parentUnk1].typeIndex].unk1C = 0x63;
+				alienTypes[alienInstances[parentUnk0].typeIndex].weapon1 = 0x63;
+				alienTypes[alienInstances[parentUnk1].typeIndex].weapon1 = 0x63;
 				parentAlien->flags &= ~ALIEN_FLAG_UNKD;
 				func_80137468_146418(arg0, 0x13E);
 			}
@@ -3686,11 +3686,11 @@ void func_802DD104_25C844(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 				{
 					func_80128428_1373D8(&alienInstances[arg0], sp7C[0], sp7C[1], sp7C[2], &sp78, &sp74, &sp70);
 					func_80135D44_144CF4(sp78, sp74, sp70, 2.0f);
-					alienTypes[typeIndex].unk1C = 0x60;
+					alienTypes[typeIndex].weapon1 = 0x60;
 				}
 				else
 				{
-					alienTypes[typeIndex].unk1C = 0x22;
+					alienTypes[typeIndex].weapon1 = 0x22;
 				}
 				if (func_800868A4_95854(arg0, 0, -D_8014DD50[child].unk6Unsigned, D_8014DD50[root].unkA))
 				{

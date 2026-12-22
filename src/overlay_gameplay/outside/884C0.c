@@ -4914,7 +4914,7 @@ void func_80085690_94640(u8 arg0, s16 arg1)
 	{
 		alien = &alienInstances[arg0];
 		func_80122524_1314D4(D_80052B34,
-			weaponTable[alienTypes[(alien->typeIndex & 0xFF & 0xFF)].unk1C].unk2,
+			weaponTable[alienTypes[(alien->typeIndex & 0xFF & 0xFF)].weapon1].unk2,
 			alien->positionX, alien->positionZ);
 		alien->unk1E = 0x1C;
 	}

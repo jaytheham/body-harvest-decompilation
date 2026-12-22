@@ -3453,9 +3453,9 @@ void func_802DC8F4_320A44(u8 arg0) {
 			temp_s0->flags |= ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY; temp_s0->flags &= ~ALIEN_FLAG_CIRCLING;
 		}
 		switch (func_800038E0_44E0() % 3) {
-		case 0: sp58->unk1C = 0x20; break;
-		case 1: sp58->unk1C = 0x22; break;
-		case 2: sp58->unk1C = 0x23; break;
+		case 0: sp58->weapon1 = 0x20; break;
+		case 1: sp58->weapon1 = 0x22; break;
+		case 2: sp58->weapon1 = 0x23; break;
 		}
 		if (temp_s0->unk4E != 0 && func_800871CC_9617C(arg0, 0, 100)) { temp_s0->unk1E = (func_800038E0_44E0() % 20) + 0xF; }
 		if (temp_s0->unk26 == 0) {

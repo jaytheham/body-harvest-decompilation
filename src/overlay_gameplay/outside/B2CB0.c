@@ -502,9 +502,9 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			alienTypes[typeIndex].unk22 = (s16)point[1];
 			alienTypes[typeIndex].unk24 = (s16)point[2];
 			if (currentShieldWallIndex == 2) {
-				alienTypes[typeIndex].unk1C = 0x33;
+				alienTypes[typeIndex].weapon1 = 0x33;
 			} else {
-				alienTypes[typeIndex].unk1C = 0x2F;
+				alienTypes[typeIndex].weapon1 = 0x2F;
 			}
 			if (!(alienInstances[arg0].flags & (ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKD)) && (func_80084FE8_93F98(arg0, 0x27D0) != 0) && (func_800871CC_9617C(arg0, 0, 0) != 0)) {
 				alienInstances[arg0].unk1E = 0x28;
