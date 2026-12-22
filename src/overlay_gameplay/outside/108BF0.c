@@ -1102,16 +1102,16 @@ void func_800FC90C_10B8BC(VehicleInstance *arg0, s16 *arg1) {
 	arg0->flags |= VEHICLE_FLAG_PATH_GUIDED;
 	switch (arg1[4]) {
 	case 0:
-		arg0->unk44 = 8;
+		arg0->roadDirectionMask = 8;
 		break;
 	case 0x4000:
-		arg0->unk44 = 1;
+		arg0->roadDirectionMask = 1;
 		break;
 	case 0x8000:
-		arg0->unk44 = 4;
+		arg0->roadDirectionMask = 4;
 		break;
 	default:
-		arg0->unk44 = 2;
+		arg0->roadDirectionMask = 2;
 	}
 }
 
@@ -4270,21 +4270,21 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 		}
 
 		nextMoveMask = moveMask;
-		if (nextMoveMask & arg0->unk44) {
+		if (nextMoveMask & arg0->roadDirectionMask) {
 			if ((func_800038E0_44E0() >= 0xC351) &&
 				((tileType == 0xF) || (tileType == 0x12) || (tileType == 0x13))) {
-				if (arg0->unk44 & 3) {
+				if (arg0->roadDirectionMask & 3) {
 					nextMoveMask = moveMask & 0xC;
 				}
-				if (arg0->unk44 & 0xC) {
+				if (arg0->roadDirectionMask & 0xC) {
 					nextMoveMask &= 3;
 				}
 			} else {
 				if (moveMask) {}
-				nextMoveMask = arg0->unk44;
+				nextMoveMask = arg0->roadDirectionMask;
 			}
 		} else {
-			if (arg0->unk44 & 3) {
+			if (arg0->roadDirectionMask & 3) {
 				nextMoveMask = moveMask & 0xC;
 			} else {
 				nextMoveMask = moveMask & 3;
@@ -4292,10 +4292,10 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 		}
 
 		if (nextMoveMask == 0) {
-			if (arg0->unk44 & 3) {
-				nextMoveMask = (~arg0->unk44) & 3;
+			if (arg0->roadDirectionMask & 3) {
+				nextMoveMask = (~arg0->roadDirectionMask) & 3;
 			} else {
-				nextMoveMask = (~arg0->unk44) & 0xC;
+				nextMoveMask = (~arg0->roadDirectionMask) & 0xC;
 			}
 		}
 
@@ -4358,7 +4358,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 				}
 			}
 		} else if (tileType == 0xE) {
-			switch (arg0->unk44) {
+			switch (arg0->roadDirectionMask) {
 			case 1:
 				stepX = -1;
 				stepY = (tileFlipX != 0) ? -1 : 1;
@@ -4417,20 +4417,20 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 			mapY -= 0x10;
 		}
 
-		if (arg0->unk44 == 1U) {
+		if (arg0->roadDirectionMask == 1U) {
 			mapX += 0x10;
 		}
-		if (arg0->unk44 == 2) {
+		if (arg0->roadDirectionMask == 2) {
 			mapX -= 0x10;
 		}
-		if (arg0->unk44 == 8) {
+		if (arg0->roadDirectionMask == 8) {
 			mapY += 0x10;
 		}
-		if (arg0->unk44 == 4) {
+		if (arg0->roadDirectionMask == 4) {
 			mapY -= 0x10;
 		}
 
-		arg0->unk44 = nextMoveMask;
+		arg0->roadDirectionMask = nextMoveMask;
 		arg0->unk47 = gridX;
 		arg0->unk48 = gridY;
 		arg0->roadTargetX = (gridX << 8) + mapX;
