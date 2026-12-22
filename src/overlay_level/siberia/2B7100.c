@@ -1965,7 +1965,7 @@ void func_802D8930_2BAD60(u8 arg0)
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B = 0;
+		alienInstances[arg0].secondaryAnimCounter = 0;
 		alienInstances[arg0].unk2C = 0x7D00;
 		func_80137468_146418(arg0, 0x10);
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
@@ -2075,7 +2075,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B = 0;
+		alienInstances[arg0].secondaryAnimCounter = 0;
 		alienInstances[arg0].unk2C = 0x64;
 		ResetAlienWaitCounter(arg0);
 		func_80137468_146418(arg0, 0x10);
@@ -2118,7 +2118,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 	horizontalOffset = (f32)(((f64)(f32)coss(alienInstances[arg0].pitch) / 32768.0) * (f64)jointLength);
 	verticalOffset = sqrtf((f32)(jointLength * jointLength) - (horizontalOffset * horizontalOffset));
 
-	if (alienInstances[arg0].unk4B == 0) {
+	if (alienInstances[arg0].secondaryAnimCounter == 0) {
 		result = func_80081F18_90EC8(arg0, 9, 6, joints, &D_802E1D00_2C4130);
 	} else {
 		result = func_80081F18_90EC8(arg0, 4, 6, joints, &D_802E1D24_2C4154);
@@ -2128,7 +2128,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 	default:
 		break;
 	case 0:
-		if (alienInstances[arg0].unk4B == 1) {
+		if (alienInstances[arg0].secondaryAnimCounter == 1) {
 			func_80088E40_97DF0(arg0, rightTip,
 				(s16)(D_8014DD50[rightLimb].unk0 + D_8014DD50[rightTip].unk0),
 				(s16)(D_8014DD50[rightLimb].unk2 + D_8014DD50[rightTip].unk2),
@@ -2137,7 +2137,7 @@ void func_802D923C_2BB66C(u8 arg0) {
 		}
 		break;
 	case 3:
-		if (alienInstances[arg0].unk4B == 0) {
+		if (alienInstances[arg0].secondaryAnimCounter == 0) {
 			heading = alienInstances[arg0].facing + 0x2000;
 			velocityX = (f32)(((f64)(f32)sins(heading) / 32768.0) * 15.0);
 			func_80088E40_97DF0(arg0, leftLimb,
@@ -2159,11 +2159,11 @@ void func_802D923C_2BB66C(u8 arg0) {
 		break;
 	case 6:
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B++;
+		alienInstances[arg0].secondaryAnimCounter++;
 		break;
 	}
 
-	if (((alienInstances[arg0].unk4B != 0) || (alienInstances[arg0].animCounter >= 5)) && !(D_80052A8C & 3)) {
+	if (((alienInstances[arg0].secondaryAnimCounter != 0) || (alienInstances[arg0].animCounter >= 5)) && !(D_80052A8C & 3)) {
 		alienInstances[arg0].facing = alienInstances[arg0].direction;
 		func_80087C74_96C24(arg0);
 		if (gameState & 3) {
@@ -2441,7 +2441,7 @@ void func_802DA4CC_2BC8FC(u8 arg0) {
 	if (!(alien->flags & ALIEN_FLAG_UNKG)) {
 		if (func_80084FE8_93F98(arg0, 0x1000) && (squaredDist < 0xAFC80)) {
 			if (func_800871CC_9617C(arg0, 0, 0x14)) {
-				alien->unk4B = 0;
+				alien->secondaryAnimCounter = 0;
 				alien->flags |= ALIEN_FLAG_UNKG;
 				alien->unk1E = 0x14;
 			}
@@ -2479,7 +2479,7 @@ void func_802DA854_2BCC84(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	sp28[0] = arg1;
 	sp28[1] = arg2;
 	sp28[2] = arg3;
-	if (alienInstances[arg0].unk4B == 0) {
+	if (alienInstances[arg0].secondaryAnimCounter == 0) {
 		temp = func_80081F18_90EC8(arg0, 3, 5, sp28, &D_802E2040_2C4470);
 	} else {
 		temp = func_80081F18_90EC8(arg0, 3, 5, sp28, &D_802E2190_2C45C0);
@@ -2500,7 +2500,7 @@ void func_802DA910_2BCD40(u8 arg0) {
 		mult = 4;
 	}
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
-	if (alienInstances[arg0].unk4B == 0) {
+	if (alienInstances[arg0].secondaryAnimCounter == 0) {
 		speedLimit = alienTypes[typeIndex].defaultSpeed >> 1;
 	} else {
 		speedLimit = alienTypes[typeIndex].defaultSpeed;
@@ -2561,16 +2561,16 @@ void func_802DAA20_2BCE50(u8 arg0) {
 		}
 
 		if (alienInstances[arg0].collisionCounter > 0 && alienInstances[arg0].collisionCounter < 70) {
-			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].unk4B == 1) {
-				alienInstances[arg0].unk4B = 1;
+			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].secondaryAnimCounter == 1) {
+				alienInstances[arg0].secondaryAnimCounter = 1;
 			} else {
-				alienInstances[arg0].unk4B = 0;
+				alienInstances[arg0].secondaryAnimCounter = 0;
 			}
 		} else {
-			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].unk4B == 0) {
-				alienInstances[arg0].unk4B = 0;
+			if (alienInstances[arg0].animCounter == 0 || alienInstances[arg0].secondaryAnimCounter == 0) {
+				alienInstances[arg0].secondaryAnimCounter = 0;
 			} else {
-				alienInstances[arg0].unk4B = 1;
+				alienInstances[arg0].secondaryAnimCounter = 1;
 			}
 		}
 

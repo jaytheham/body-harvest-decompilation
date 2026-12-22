@@ -950,10 +950,10 @@ void func_8008EE5C_9DE0C(u8 arg0, s16 arg1, s16 arg2)
 	func_80081E5C_90E0C(arg2);
 	if (D_8014DD50[arg1].unkE == 0)
 	{
-		func_80081C84_90C34(arg1, &D_8013C618_14B5C8[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34(arg2, &D_8013C638_14B5E8[alienInstances[arg0].unk4B]);
-		alienInstances[arg0].unk4B++;
-		alienInstances[arg0].unk4B &= 1;
+		func_80081C84_90C34(arg1, &D_8013C618_14B5C8[alienInstances[arg0].secondaryAnimCounter]);
+		func_80081C84_90C34(arg2, &D_8013C638_14B5E8[alienInstances[arg0].secondaryAnimCounter]);
+		alienInstances[arg0].secondaryAnimCounter++;
+		alienInstances[arg0].secondaryAnimCounter &= 1;
 	}
 }
 
@@ -982,12 +982,12 @@ void func_8008EF7C_9DF2C(u8 arg0)
 	func_80081E5C_90E0C(sp28);
 	if (D_8014DD50[sp2E].unkE == 0)
 	{
-		func_80081C84_90C34((u8)sp2E, &D_8013C658_14B608[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34((u8)sp2C, &D_8013C678_14B628[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34((u8)sp2A, &D_8013C698_14B648[alienInstances[arg0].unk4B]);
-		func_80081C84_90C34((u8)sp28, &D_8013C6B8_14B668[alienInstances[arg0].unk4B]);
-		alienInstances[arg0].unk4B++;
-		alienInstances[arg0].unk4B &= 1;
+		func_80081C84_90C34((u8)sp2E, &D_8013C658_14B608[alienInstances[arg0].secondaryAnimCounter]);
+		func_80081C84_90C34((u8)sp2C, &D_8013C678_14B628[alienInstances[arg0].secondaryAnimCounter]);
+		func_80081C84_90C34((u8)sp2A, &D_8013C698_14B648[alienInstances[arg0].secondaryAnimCounter]);
+		func_80081C84_90C34((u8)sp28, &D_8013C6B8_14B668[alienInstances[arg0].secondaryAnimCounter]);
+		alienInstances[arg0].secondaryAnimCounter++;
+		alienInstances[arg0].secondaryAnimCounter &= 1;
 	}
 }
 
@@ -2871,7 +2871,7 @@ void func_8009377C_A272C(u8 arg0)
 		{
 			if (func_800871CC_9617C(arg0, 0, 0x28) != 0)
 			{
-				alienInstances[arg0].unk4B = 0;
+				alienInstances[arg0].secondaryAnimCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 				if (1)
 				{

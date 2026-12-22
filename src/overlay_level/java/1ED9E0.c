@@ -2349,7 +2349,7 @@ void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 
 	temp_s0 = &alienInstances[arg0];
 
-	if (temp_s0->unk4B == 2 || temp_s0->unk4B == 5 || temp_s0->unk4B == 8) {
+	if (temp_s0->secondaryAnimCounter == 2 || temp_s0->secondaryAnimCounter == 5 || temp_s0->secondaryAnimCounter == 8) {
 		typeIndex = temp_s0->typeIndex;
 		temp_v0_3 = &alienTypes[typeIndex];
 		temp_v0_3->gun1X = 0;
@@ -2365,7 +2365,7 @@ void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 		temp_s0->flags &= ~(ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF);
 		temp_s0->collisionFlags |= 1;
 		temp_s0->collisionCounter = (func_800038E0_44E0() >> 0xB) + 0x20;
-		temp_s0->unk4B = 0xFF;
+		temp_s0->secondaryAnimCounter = 0xFF;
 	}
 }
 
@@ -2396,7 +2396,7 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 		if (collision && !(alien->collisionFlags & 1)) {
 			alien->speed = alienTypes[alien->typeIndex].defaultSpeed;
 		}
-		if ((alien->flags & ALIEN_FLAG_UNKG) && alien->unk4B == 10) {
+		if ((alien->flags & ALIEN_FLAG_UNKG) && alien->secondaryAnimCounter == 10) {
 			func_8008751C_964CC(arg0, 1000, 1000);
 		} else {
 			func_8008751C_964CC(arg0, range, range + 20);
@@ -2424,7 +2424,7 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 	distance = MAX(MAX(dx, negativeX), MAX(dz, negativeZ));
 	if (distance < 100 && !(alien->flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF))) {
 		if (func_80084FE8_93F98(arg0, 0x800)) {
-			alien->unk4B = 0;
+			alien->secondaryAnimCounter = 0;
 			alien->flags |= ALIEN_FLAG_UNKG;
 		}
 	}

@@ -2112,7 +2112,7 @@ void func_802D83D0_257B10(u8 arg0) {
 			alien->flags |= ALIEN_FLAG_UNKE;
 		} else if (func_80084FE8_93F98(arg0, 0x1000) && (alien->unk4E != 0) && func_80087188_96138(arg0, 0, 0x20)) {
 			alien->unk1E = 0x14;
-			alien->unk4B = 0;
+			alien->secondaryAnimCounter = 0;
 			alien->flags |= ALIEN_FLAG_UNKG;
 		}
 	}
@@ -2167,7 +2167,7 @@ void func_802D86D8_257E18(u8 arg0)
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk4B = 0;
+		alienInstances[arg0].secondaryAnimCounter = 0;
 		alienInstances[arg0].unk2C = 0x7D00;
 		func_80137468_146418(arg0, 0x10);
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
@@ -2283,7 +2283,7 @@ void func_802D9038_258778(u8 arg0) {
 		if (!(alienInstances[idx].flags & ALIEN_FLAG_DEAD)) {
 
 			alienInstances[idx].animCounter = 0;
-			alienInstances[idx].unk4B = 0;
+			alienInstances[idx].secondaryAnimCounter = 0;
 			alienInstances[idx].unk2C = 0x50;
 			ResetAlienWaitCounter(arg0);
 
@@ -3172,7 +3172,7 @@ void func_802DBD84_25B4C4(u8 arg0) {
 			if (!(D_80052A8C & 1)) {
 				func_80014A3C_1563C((s32)D_80052B34, 0xB3, 0, 0, -1.0f);
 			}
-			value = alienInstances[arg0].unk4B;
+			value = alienInstances[arg0].secondaryAnimCounter;
 			if (value < 0x40) {
 				temp = D_80052A8C & 3;
 				if (temp == 0) {
@@ -3183,7 +3183,7 @@ void func_802DBD84_25B4C4(u8 arg0) {
 					alienInstances[parentUnk1].flags |= ALIEN_FLAG_HIT_FLASH;
 				}
 
-				value = alienInstances[arg0].unk4B;
+				value = alienInstances[arg0].secondaryAnimCounter;
 				temp = value;
 				D_802E0E30 += 4;
 				D_802E0E32 += 4;
@@ -3192,7 +3192,7 @@ void func_802DBD84_25B4C4(u8 arg0) {
 				sp4E = sp48; D_802E0E32 += 20.0 * ((f32)sins(sp48) / 32768.0);
 				D_802E0E30 += 40.0 * ((f32)sins(sp48) / 32768.0);
 
-				alienInstances[arg0].unk4B++;
+				alienInstances[arg0].secondaryAnimCounter++;
 
 				sp48 = alienInstances[arg0].positionX;
 				sp44 = alienInstances[arg0].positionY;
@@ -3226,7 +3226,7 @@ void func_802DBD84_25B4C4(u8 arg0) {
 		D_802DF3A4_25EAE4 = 1.0f;
 		D_802E0E32 = 0x100;
 		D_802DF3A8_25EAE8 = 1.0f;
-		alienInstances[arg0].unk4B = 0;
+		alienInstances[arg0].secondaryAnimCounter = 0;
 	}
 
 	value = func_80011F90_12B90(&D_E020FB0); if (value) {} func_80004214_4E14(D_802E0E30, value);

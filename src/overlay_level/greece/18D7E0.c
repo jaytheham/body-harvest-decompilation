@@ -1879,7 +1879,7 @@ void func_802D8BAC_1916BC(u8 arg0)
 		{
 			if (func_800871CC_9617C(arg0, 0, 0x28) != 0)
 			{
-				alienInstances[arg0].unk4B = 0;
+				alienInstances[arg0].secondaryAnimCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 				alienInstances[arg0].unk1E = 0x14;
 			}
@@ -1926,7 +1926,7 @@ void func_802D8D84_191894(u8 arg0)
 		}
 		if (((func_80084FE8_93F98(arg0, 0x800) == 0) && (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))) && (func_80087188_96138(arg0, 0, 0x28) != 0))
 		{
-			alienInstances[arg0].unk4B = 0;
+			alienInstances[arg0].secondaryAnimCounter = 0;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 			alienInstances[arg0].unk1E = (func_800038E0_44E0() % 0xA) + 8;
 		}

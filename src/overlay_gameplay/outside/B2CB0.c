@@ -49,13 +49,13 @@ void func_800A3D00_B2CB0(u8 arg0, s16 arg1, s16 arg2, s32 arg3) {
 
 	func_80081E5C_90E0C(arg1);
 	if (D_8014DD50[arg1].unkE == 0) {
-		if (arg2 == alienInstances[arg0].unk4B) {
+		if (arg2 == alienInstances[arg0].secondaryAnimCounter) {
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKG;
 			return;
 		}
 
-		func_80081C84_90C34(arg1, (Unk8014DD50 *)((alienInstances[arg0].unk4B * 0x10) + arg3));
-		alienInstances[arg0].unk4B++;
+		func_80081C84_90C34(arg1, (Unk8014DD50 *)((alienInstances[arg0].secondaryAnimCounter * 0x10) + arg3));
+		alienInstances[arg0].secondaryAnimCounter++;
 	}
 }
 
@@ -508,7 +508,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			}
 			if (!(alienInstances[arg0].flags & (ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKD)) && (func_80084FE8_93F98(arg0, 0x27D0) != 0) && (func_800871CC_9617C(arg0, 0, 0) != 0)) {
 				alienInstances[arg0].unk1E = 0x28;
-				alienInstances[arg0].unk4B = 0;
+				alienInstances[arg0].secondaryAnimCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 				D_8013D888_14C838 = (D_8013D888_14C838 == 0);
 			}

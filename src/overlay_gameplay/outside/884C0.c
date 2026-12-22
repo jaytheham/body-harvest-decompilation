@@ -3631,16 +3631,16 @@ s8 func_80082084_91034(u8 arg0, u8 arg1, u8 arg2, s16 *arg3, Unk8014DD50 **arg4)
 
 	result = -1;
 	if (D_8014DD50[*arg3].unkE == 0) {
-		if (alienInstances[arg0].unk4B == arg2) {
+		if (alienInstances[arg0].secondaryAnimCounter == arg2) {
 			return (s8)arg2;
 		}
 		for (i = 0; i < arg1; i++) {
 			if (arg3[i] != -1) {
-				func_80081C84_90C34((u8)arg3[i], arg4[i] + alienInstances[arg0].unk4B);
+				func_80081C84_90C34((u8)arg3[i], arg4[i] + alienInstances[arg0].secondaryAnimCounter);
 			}
 		}
-		result = (s8)alienInstances[arg0].unk4B;
-		alienInstances[arg0].unk4B++;
+		result = (s8)alienInstances[arg0].secondaryAnimCounter;
+		alienInstances[arg0].secondaryAnimCounter++;
 	}
 	for (i = 0; i < arg1; i++) {
 		if (arg3[i] != -1) {
