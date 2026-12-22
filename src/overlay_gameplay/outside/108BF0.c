@@ -2597,7 +2597,7 @@ void DisplayVehicles(s32 arg0) {
 				}
 
 				matrixCount = 0;
-				count = type->unk54;
+				count = type->detailPropCount;
 				listIndex = type->detailProp;
 				if (count--) {
 					shadowPart = &D_8013FDA8_14ED58[listIndex];
@@ -2873,7 +2873,7 @@ void func_80101EF4_110EA4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 	matrixCursor = sp40 + 1;
 
 	scale = 256.0 / ((f32)type->collisionRadius * 0.125);
-	loops = type->unk54;
+	loops = type->detailPropCount;
 	count = 0;
 
 	D_80052B40.unk0 = arg1 >> 2;

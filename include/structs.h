@@ -1592,7 +1592,7 @@ typedef struct {
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 pivotPoint;
 	/* 0x53 */ u8 detailProp;
-	/* 0x54 */ u8 unk54;
+	/* 0x54 */ u8 detailPropCount;
 	/* 0x55 */ u8 weaponIndex; // (US unk55) (src: GUESS, medium)
 	/* 0x56 */ u8 sideGrip;
 	/* 0x57 */ u8 grip;

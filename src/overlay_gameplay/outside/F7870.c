@@ -157,7 +157,7 @@ void GenerateVehicleShadow(void) {
 		osSyncPrintf(".");
 	}
 
-	remainingParts = vehicleType->unk54;
+	remainingParts = vehicleType->detailPropCount;
 	partIndex = vehicleType->detailProp;
 	value = remainingParts--;
 	if (value) {
