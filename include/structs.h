@@ -1598,7 +1598,10 @@ typedef struct {
 	/* 0x57 */ u8 grip;
 	/* 0x58 */ u8 engineMode;
 	/* 0x59 */ u8 unk59;
-	/* 0x5A */ u8 pad5A[0x2];
+	union {
+		/* 0x5A */ u8 pad5A[0x2];
+		/* 0x5A */ u8 steerChange;
+	};
 	/* 0x5C */ u8 unk5C;
 	/* 0x5D */ u8 unk5D;
 	/* 0x5E */ s8 unk5E;
