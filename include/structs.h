@@ -1048,7 +1048,7 @@ typedef struct {
 		};
 		/* 0x46 */ u16 pathFlags;
 	};
-	/* 0x48 */ u8 unk48;
+	/* 0x48 */ u8 roadTileZ;
 	/* 0x49 */ u8 pad49[3];
 	union {
 		struct {

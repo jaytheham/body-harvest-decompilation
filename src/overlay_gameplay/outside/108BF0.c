@@ -1097,7 +1097,7 @@ void func_800FC90C_10B8BC(VehicleInstance *arg0, s16 *arg1) {
 	arg0->roadTargetX = (v0 << 8) + sp36;
 	arg0->roadTargetZ = (v1 << 8) + sp34;
 	arg0->roadTileX = v0;
-	arg0->unk48 = v1;
+	arg0->roadTileZ = v1;
 	arg0->roadSpeedPercent = 10;
 	arg0->flags |= VEHICLE_FLAG_PATH_GUIDED;
 	switch (arg1[4]) {
@@ -4237,7 +4237,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 
 	if ((gridAngleX < 0x61) && (gridAngleY < 0x61)) {
 		gridX = arg0->roadTileX;
-		gridY = arg0->unk48;
+		gridY = arg0->roadTileZ;
 
 		tileWord = func_800B325C_C220C(gridX, gridY, 0xFFFF);
 		tileType = (tileWord & 0x7C0) >> 6;
@@ -4343,7 +4343,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 					} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xA);
 				}
 				arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
-				if ((gridY + 2) < (s8)arg0->unk48) {
+				if ((gridY + 2) < (s8)arg0->roadTileZ) {
 					gridY++;
 				}
 			} else {
@@ -4353,7 +4353,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 					} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xA);
 				}
 				arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
-				if ((s8)arg0->unk48 < (gridY - 2)) {
+				if ((s8)arg0->roadTileZ < (gridY - 2)) {
 					gridY--;
 				}
 			}
@@ -4432,7 +4432,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 
 		arg0->roadDirectionMask = nextMoveMask;
 		arg0->roadTileX = gridX;
-		arg0->unk48 = gridY;
+		arg0->roadTileZ = gridY;
 		arg0->roadTargetX = (gridX << 8) + mapX;
 		arg0->roadTargetZ = (gridY << 8) + mapY;
 	}
