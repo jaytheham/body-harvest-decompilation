@@ -34,7 +34,7 @@ DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Acceleration", (s32)vehicleTypes, (s32)&vehicleTypes[0].acceleration, 0, 255, 3, 0, 0x00000000},
 	{"Max Steer", (s32)vehicleTypes, (s32)&vehicleTypes[0].maxSteer, 0, 32767, 3, 0, 0x00000002},
 	{"Steer Change", (s32)vehicleTypes, (s32)&vehicleTypes[0].steerChange, 0, 255, 4, 0, 0x00000000},
-	{"Steer Point", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk66, -32768, 32767, 3, 0, 0x00000002},
+	{"Steer Point", (s32)vehicleTypes, (s32)&vehicleTypes[0].steerPoint, -32768, 32767, 3, 0, 0x00000002},
 	{"Pivot Point", (s32)vehicleTypes, (s32)&vehicleTypes[0].pivotPoint, 0, 255, 3, 0, 0x00000000},
 	{"Hill Climb", (s32)vehicleTypes, (s32)&vehicleTypes[0].hillClimb, 0, 255, 4, 0, 0x00000000},
 	{"Water Drag", (s32)vehicleTypes, (s32)&vehicleTypes[0].waterDrag, 0, 255, 4, 0, 0x00000000},

@@ -3603,7 +3603,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 
 			D_80159320 |= 0x04000000;
 			D_80158C58[arg0 - vehicleInstances] = arg0->forwardSpeed;
-			if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->positionY) && (type->unk66 != 0) && (GetVehicleGroundSpeed(arg0) > 5.0f)) {
+			if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->positionY) && (type->steerPoint != 0) && (GetVehicleGroundSpeed(arg0) > 5.0f)) {
 				if (D_80159272 == 0) {
 					D_80159272 = 1;
 					func_80001144_1D44(((u8 *)&volume)[1], 0x14, 5);
@@ -3675,7 +3675,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 					}
 
 					(*acceleration) = (f32)((f64)(*acceleration) - 1.0);
-					if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->positionY) && (type->unk66 != 0) && ((f64)arg0->forwardSpeed > 10.0)) {
+					if ((arg0 == D_80052B34) && !(arg0->flags & VEHICLE_FLAG_AIRBORNE) && (waterLevel != arg0->positionY) && (type->steerPoint != 0) && ((f64)arg0->forwardSpeed > 10.0)) {
 						if (D_80159272 == 0) {
 							D_80159272 = 1;
 						}
@@ -3712,7 +3712,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 
 		if (arg0->fuel <= 0) {
-			controlState = !type->unk66;
+			controlState = !type->steerPoint;
 			(*acceleration) = 0.0f;
 			if (controlState) {
 				D_80158E5C = 0.0f;
@@ -3842,7 +3842,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 
 			if (arg0->fuel <= 0) {
-				if (vehicleTypes[D_80052B34->typeIndex].unk66 == 0) {
+				if (vehicleTypes[D_80052B34->typeIndex].steerPoint == 0) {
 					D_80158E5C = 0.0f;
 				}
 
@@ -3932,7 +3932,7 @@ void func_80104E00_113DB0(VehicleInstance *arg0, OSContPad *arg1) {
 		}
 
 		if (arg0->fuel <= 0) {
-			if (vehicleTypes[D_80052B34->typeIndex].unk66 == 0) {
+			if (vehicleTypes[D_80052B34->typeIndex].steerPoint == 0) {
 				D_80158E5C = 0.0f;
 			}
 
@@ -4095,9 +4095,9 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 		vehicle->yawVelocity = D_80158E5C * 1.5;
 		speed = GetVehicleGroundSpeed(vehicle);
 		if (speed < 16.0f) vehicle->yawVelocity *= speed * 0.0625;
-	} else if (type->unk66 != 0) {
+	} else if (type->steerPoint != 0) {
 		speed = D_80158E5C * 0.1666666667;
-		vehicle->yawVelocity = Atan2s(type->unk66 + ((f64)vehicle->forwardSpeed + (f64)vehicle->forwardSpeed), speed);
+		vehicle->yawVelocity = Atan2s(type->steerPoint + ((f64)vehicle->forwardSpeed + (f64)vehicle->forwardSpeed), speed);
 		if (vehicle->forwardSpeed >= 0.0f) speed = vehicle->forwardSpeed;
 		else speed = -vehicle->forwardSpeed;
 		if (speed < 16.0f) vehicle->yawVelocity *= speed * 0.0625;
