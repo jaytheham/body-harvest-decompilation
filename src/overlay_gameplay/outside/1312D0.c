@@ -233,7 +233,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		} else {
 			entry->unkC = 0.0f;
 		}
-		entry->unk10S16 = sp74; entry->unk12S16 = (s16)(s32)arg6; entry->unk14S16 = arg1->unk13; entry->unk18 = 0;
+		entry->unk10S16 = sp74; entry->unk12S16 = (s16)(s32)arg6; entry->unk14S16 = arg1->projectileSpeed; entry->unk18 = 0;
 	} else {
 		if ((((s32)arg1->packedFlags >> 8) & 0x2000) != 0) {
 			entry->unkC = 1.0f;
@@ -247,7 +247,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		entry->unk1C = (s8)((s32)(0x4000 - sp74) >> 8);
 		entry->unk1D = (s8)((s32)(0x4000 - sp72) >> 8);
 
-		if ((arg0 == D_80052B34) && (arg1->unk13 < 0x32)) {
+		if ((arg0 == D_80052B34) && (arg1->projectileSpeed < 0x32)) {
 			sp5C = coss(D_80052B34->elevation);
 			sinPitch = coss(D_80052B34->direction);
 			entry->unk10 = (f32)(entry->unk10 + ((((f32)sinPitch / 32768.0) * ((f32)sp5C / 32768.0) * D_80052B34->forwardSpeed) + (f64)D_80052B34->incrementX));
@@ -261,7 +261,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 
 	entry->bulletType = ((u32)arg1 - (u32)&weaponTable[0]) / sizeof(weaponTable[0]);
 	entry->unk24 = (s32)arg0;
-	entry->unk28 = (s16)((u16)arg1->range / (s32)arg1->unk13);
+	entry->unk28 = (s16)((u16)arg1->range / (s32)arg1->projectileSpeed);
 	if ((weaponTable[entry->bulletType].packedFlags >> 8) & 0x100) {
 		entry->unk2A = func_801225C4_131574(entry);
 	}
@@ -2608,7 +2608,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		finalY = arg3 - y;
 		finalZ = arg4 - z;
 		len = sqrtf((finalX * finalX) + (finalZ * finalZ) + (finalY * finalY));
-		scale = (f32)entry->unk13 / len;
+		scale = (f32)entry->projectileSpeed / len;
 		len = finalX * scale;
 		normX = finalY * scale;
 		normZ = finalZ * scale;
@@ -2628,10 +2628,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				s16 c;
 
 				c = coss((u16)(D_80052B34->facing - D_80052B2C->heading));
-				spawned->unk10 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->unk13);
-				spawned->unk14 = (f32)((f64)(f32)sins((u16)(D_80159318 + 0x1770)) / 32768.0 * (f64)entry->unk13);
+				spawned->unk10 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->projectileSpeed);
+				spawned->unk14 = (f32)((f64)(f32)sins((u16)(D_80159318 + 0x1770)) / 32768.0 * (f64)entry->projectileSpeed);
 				c = sins((u16)(D_80052B34->facing - D_80052B2C->heading));
-				spawned->unk18F32 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->unk13);
+				spawned->unk18F32 = (f32)((((f64)(f32)coss((u16)(D_80159318 + 0xFA0)) / 32768.0) * ((f64)(f32)c / 32768.0)) * (f64)entry->projectileSpeed);
 			} else {
 				spawned->unk10 = len;
 				spawned->unk18F32 = normZ;

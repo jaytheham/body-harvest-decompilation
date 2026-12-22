@@ -3615,7 +3615,7 @@ typedef struct {
 	/* 0x0E */ s16 homingTurnRate;
 	/* 0x10 */ s16 spread;
 	/* 0x12 */ u8 verticalHomingStep;
-	u8 unk13;//projectile speed
+	/* 0x13 */ u8 projectileSpeed;
 	u8 unk14;//cooldown
 	u8 unk15;//sound timing threshold
 	u8 unk16;//photon size and color
