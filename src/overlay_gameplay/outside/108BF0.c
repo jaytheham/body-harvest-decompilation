@@ -4595,8 +4595,8 @@ void func_80107890_116840(VehicleInstance *arg0) {
 
 	if (typePtr->typeFlags & 0x20000000) {
 		retVal = GetSurfaceSlopeAngle(arg0, arg0->facing, typePtr->length);
-		if (tableEntry->unk8 < arg0->pitch - retVal) {
-			func_80123E90_132E40(arg0, (s16)((arg0->pitch - retVal - tableEntry->unk8) >> 2));
+		if (tableEntry->maxLandingPitch < arg0->pitch - retVal) {
+			func_80123E90_132E40(arg0, (s16)((arg0->pitch - retVal - tableEntry->maxLandingPitch) >> 2));
 		}
 		// If SCUD missile?
 		if (currentLevel == LEVEL_SIBERIA && arg0->typeIndex == VEHICLE_SIBERIA_SCUD_MISSILE) {
@@ -8318,7 +8318,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 			func_80107970_116920(arg0, varA2);
 			SetVehiclePositionY(arg0, (f32)varA2);
 		} else if ((type->typeFlags & 0x20000000) && (arg0->positionY < waterLevel) && ((arg0 != D_80052B34) || (D_801591AC != 6))) {
-			if (arg0->pitch < tableEntry->unk8) {
+			if (arg0->pitch < tableEntry->maxLandingPitch) {
 				if (!(type->typeFlags & 0x100)) {
 					func_80107890_116840(arg0);
 					func_80107970_116920(arg0, waterLevel);
@@ -8340,7 +8340,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 					}
 				}
 			} else {
-				func_80123E90_132E40(arg0, (arg0->pitch - tableEntry->unk8) >> 3);
+				func_80123E90_132E40(arg0, (arg0->pitch - tableEntry->maxLandingPitch) >> 3);
 			}
 		} else if ((type->typeFlags & 0x20000000) && (D_8015926C < (arg0->positionY - func_800F9F00_108EB0(arg0->positionX, arg0->positionZ)))) {
 			if (arg0->incrementY > 0.0f) {
