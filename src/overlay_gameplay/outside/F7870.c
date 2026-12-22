@@ -84,7 +84,7 @@ void GenerateVehicleShadow(void) {
 		vehicleType = &vehicleTypes[shadowVehicleType];
 		D_801575A4 = &D_802C4080[shadowVehicleType << 10];
 		D_80052B34->roll = 0;
-		D_80052B34->unkA = 0;
+		D_80052B34->pitch = 0;
 		D_80052B34->facing = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
 		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
@@ -123,7 +123,7 @@ void GenerateVehicleShadow(void) {
 
 	D_80052B48.unk0 = -D_80052B34->roll;
 	D_80052B48.unk2 = 0;
-	D_80052B48.unk4 = D_80052B34->unkA + 0x4000;
+	D_80052B48.unk4 = D_80052B34->pitch + 0x4000;
 
 	D_80052B50.unk0 = (32768.0 / ((f32) (vehicleType->shadowWidth * 2) + (f32)(u32)vehicleType->pad65));
 	D_80052B50.unk4 = (32768.0 / ((f32) (vehicleType->shadowDepth * 2) + (f32)(u32)vehicleType->pad65));

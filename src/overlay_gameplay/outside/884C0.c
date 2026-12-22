@@ -988,7 +988,7 @@ void func_8007AAEC_89A9C(void)
 			osSyncPrintf("Object %d\n", vehicle - vehicleInstances);
 			osSyncPrintf("Type %s\n", D_800344B0_350B0[vehicleTypes[vehicle->typeIndex].nameIndex].name);
 			osSyncPrintf("Posn %d,%d,%d\n", (s32)vehicle->positionX, vehicle->positionY, vehicle->positionZ);
-			osSyncPrintf("Orien %d,%d,%d\n", (s32)vehicle->facing, vehicle->unkA, vehicle->roll);
+			osSyncPrintf("Orien %d,%d,%d\n", (s32)vehicle->facing, vehicle->pitch, vehicle->roll);
 			osSyncPrintf("Direction %d\n", (s32)vehicle->direction);
 			osSyncPrintf("Elevation %d\n", (s32)vehicle->elevation);
 			osSyncPrintf("Speed %d\n", (s32)vehicle->speed);

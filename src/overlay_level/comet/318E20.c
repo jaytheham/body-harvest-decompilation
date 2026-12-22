@@ -1609,7 +1609,7 @@ s32 func_802D67A8_31A8F8(void) {
 		if (D_80157F8E == 0) {
 			func_8011592C_1248DC(x, z);
 			func_800FD510_10C4C0(0, 0x72);
-			D_8013FD78_14ED28->unkA = 0;
+			D_8013FD78_14ED28->pitch = 0;
 			D_80052B34->facing = -0x41E3;
 			func_800DEE5C_EDE0C(0x6280, 0x27E, 0x6966, 0xD, 0x2);
 			func_800DEE5C_EDE0C(0x6280, 0x27E, 0x6966, 0xF, 0x1);

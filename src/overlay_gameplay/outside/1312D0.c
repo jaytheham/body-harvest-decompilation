@@ -660,7 +660,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 							pushScale = -(((f32)(damage << 5) / (f32)(dist + 1)) * 2) / (f32)vehicleTypes[entity.vehicle->typeIndex].unk32;
 							if (entity.vehicle->typeIndex == VEHICLE_ADAM) {
 								func_80102D00_111CB0(entity.vehicle, (f32)(((f32)dx * pushScale) / 100.0), (f32)(-pushScale / 10.0), (f32)(((f32)dz * pushScale) / 100.0));
-								D_80052B34->unkA = 0x7FFF;
+								D_80052B34->pitch = 0x7FFF;
 								D_80052B34->roll = 0;
 								D_80052B34->yawVelocity = 0;
 								D_80052B34->unk26 = 0;

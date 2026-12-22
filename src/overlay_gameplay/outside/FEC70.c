@@ -757,7 +757,7 @@ s32 func_800F1134_1000E4(void) {
 				}
 			}
 
-			D_8013FD78_14ED28->unkA = 0;
+			D_8013FD78_14ED28->pitch = 0;
 			func_800FAD10_109CC0();
 			D_80052B34->facing = -0x41E3;
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xD, 2);
