@@ -700,9 +700,9 @@ s32 ForceAddActiveObject(s32 arg0)
 	sp2D = alienInstances[arg0].typeIndex;
 	SetActiveObjectYPos(arg0);
 	func_80080510_8F4C0(arg0);
-	if (alienTypes[sp2D].unk50 != -1)
+	if (alienTypes[sp2D].walkerTypeIndex != -1)
 	{
-		s8 slot = AllocateWalker(arg0, alienTypes[sp2D].unk50);
+		s8 slot = AllocateWalker(arg0, alienTypes[sp2D].walkerTypeIndex);
 		alienInstances[arg0].flags &= ~7;
 		alienInstances[arg0].flags |= (u32)(slot | 0x80000);
 	}
@@ -754,12 +754,12 @@ s32 AddActiveObject(s32 arg0)
 		osSyncPrintf("Can't add active obj: AddActiveObjectComponent set\n");
 		return -1;
 	}
-	if ((s8)alienTypes[sp34].unk50 != (-1))
+	if ((s8)alienTypes[sp34].walkerTypeIndex != (-1))
 	{
 		s8 slot;
 		s32 new_var;
 
-		slot = (s8)AllocateWalker((u8)arg0, (u8)alienTypes[sp34].unk50);
+		slot = (s8)AllocateWalker((u8)arg0, (u8)alienTypes[sp34].walkerTypeIndex);
 		if (slot == (-1))
 		{
 			osSyncPrintf("Too many walkers on screen\n");
@@ -2947,7 +2947,7 @@ void func_800800E4_8F094(u8 arg0)
 		{
 			FreeWalker((s8)(alienInstances[arg0].flags & 7));
 			alienInstances[arg0].flags = (s32)(alienInstances[arg0].flags & (~7));
-			alienInstances[arg0].flags = (s32)(AllocateWalker(arg0, (u8)alienTypes[alienInstances[arg0].typeIndex].unk50) | alienInstances[arg0].flags);
+			alienInstances[arg0].flags = (s32)(AllocateWalker(arg0, (u8)alienTypes[alienInstances[arg0].typeIndex].walkerTypeIndex) | alienInstances[arg0].flags);
 		}
 	}
 	if ((alienTypes[alienInstances[arg0].typeIndex].flags & 0x841) || (alienInstances[arg0].flags & (ALIEN_FLAG_FALL | ALIEN_FLAG_NO_TERRAIN_SNAP)))

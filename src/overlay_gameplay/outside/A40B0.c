@@ -105,7 +105,7 @@ void func_80095100_A40B0(s16 arg0, s16 arg1)
 	}
 	else if (arg0 < 0x40)
 	{
-	propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].unk50])[entry->unk8 - entry->unk4];
+	propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].walkerTypeIndex])[entry->unk8 - entry->unk4];
 	}
 	else if (arg0 < 0x51)
 	{
@@ -202,7 +202,7 @@ void func_80095530_A44E0(s16 arg0) {
 	} else if (arg0 < 0x35) {
 		propPtr = (DebugPropertyValue *) entry->unk4;
 	} else if (arg0 < 0x40) {
-		propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].unk50])[entry->unk8 - entry->unk4];
+		propPtr = (DebugPropertyValue *)&((u8 *)&D_801601F0[alienTypes[D_8013CBA4_14BB54].walkerTypeIndex])[entry->unk8 - entry->unk4];
 	} else if (arg0 < 0x51) {
 		propPtr = (DebugPropertyValue *)&((u8 *)&alienTypes[D_8013CBA4_14BB54])[(u32)(entry->unk8 - entry->unk4)];
 	} else if (arg0 < 0x60) {
