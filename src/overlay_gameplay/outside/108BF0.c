@@ -1856,7 +1856,7 @@ void func_800FDEA8_10CE58(Unk80052B2C *arg0, s32 arg1)
 			D_80052B2C->vehicle = vehicleInstances;
 		}
 		func_800FD4D4_10C484(type);
-		func_801371B8_146168(D_80052B34, type->unk6A, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -1.0f);
+		func_801371B8_146168(D_80052B34, type->exitSoundId, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -1.0f);
 		if (D_8004816A >= ((u8)D_800314C4))
 		{
 			func_80123AC4_132A74(D_80052B34);
