@@ -1709,7 +1709,8 @@ typedef struct {
 	/* 0x10 */ s16 halfDepth;
 	/* 0x12 */ s16 halfWidth;
 	/* 0x14 */ s16 height;
-	/* 0x16 */ u8 pad16[0x3];
+	/* 0x16 */ u8 pad16[2];
+	/* 0x18 */ u8 humanCapacity;
 	/* 0x19 */ s8 unk19;
 	/* 0x1A */ u8 unk1A[0x6];
 } BuildingType; /* size = 0x20 */

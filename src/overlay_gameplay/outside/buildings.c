@@ -589,12 +589,12 @@ void func_8011694C_1258FC(void) {
 	buildingTypes[D_8015EA28].halfDepth = 0x80;
 	buildingTypes[D_8015EA28].halfWidth = 0x80;
 	buildingTypes[D_8015EA28].height = 0x80;
-	buildingTypes[D_8015EA28].pad16[2] = 0;
+	buildingTypes[D_8015EA28].humanCapacity = 0;
 	buildingTypes[D_8015EA28].unk19 = 0x1F;
 	buildingTypes[0x1F].halfDepth = 0x80;
 	buildingTypes[0x1F].halfWidth = 0x1000;
 	buildingTypes[0x1F].height = 0x80;
-	buildingTypes[0x1F].pad16[2] = 0;
+	buildingTypes[0x1F].humanCapacity = 0;
 	buildingTypes[0x1F].unk19 = 0x1F;
 	buildingTypes[0x1F].unk1A[0] |= 8;
 	D_8015EB6A = D_80048172;
@@ -620,7 +620,7 @@ void func_8011694C_1258FC(void) {
 			buildings.inst->statusFlags |= 0x1000;
 		}
 
-		if (type->pad16[2] == 0) {
+		if (type->humanCapacity == 0) {
 			buildings.inst->statusFlags |= 8;
 		} else {
 			buildings.inst->statusFlags |= 0x8000;
@@ -2064,7 +2064,7 @@ s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 		RemoveAlien(arg1);
 		return 0;
 	}
-	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
+	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].humanCapacity) {
 		RemoveAlien(arg1);
 		buildingInstances[arg0].humansInside++;
 		if (buildingInstances[arg0].civilianZoneIndex == -1) {
