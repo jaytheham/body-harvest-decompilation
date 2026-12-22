@@ -1730,7 +1730,7 @@ void func_8011A2A0_129250(void) {
 					oldTimer = (s8)D_80140A90_14FA40[timerIndex - 115];
 					vehicleInstances[vehicleId].direction = -0x4000;
 					vehicleInstances[vehicleId].facing = vehicleInstances[vehicleId].direction;
-					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
+					vehicleInstances[vehicleId].spawnIndexAndPathState = (vehicleInstances[vehicleId].spawnIndexAndPathState & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].flags |= 0x8000;
 					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
 					D_80140A90_14FA40[timerIndex - 115] = oldTimer - 1;

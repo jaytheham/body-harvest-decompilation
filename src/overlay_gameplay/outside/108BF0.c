@@ -411,7 +411,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->fuel = (s16)(type->maxFuel << 8);
 	arg0->roadTargetX = 0;
 	arg0->roadTargetZ = 0;
-	arg0->unk46 = arg0->unk46 & 0xFFC0;
+	arg0->spawnIndexAndPathState = arg0->spawnIndexAndPathState & 0xFFC0;
 	arg0->realXPosition = 0.0f;
 	arg0->realYPosition = 0.0f;
 	arg0->realZPosition = 0.0f;
@@ -1233,7 +1233,7 @@ void func_800FCA5C_10BA0C(void) {
 		}
 		vehicle->direction = 0x4000U - spawn->unk8;
 		vehicle->facing = 0x4000 - spawn->unk8;
-		vehicle->unk46 = ((u8)i & 0x3F) | (vehicle->unk46 & 0xFFC0);
+		vehicle->spawnIndexAndPathState = ((u8)i & 0x3F) | (vehicle->spawnIndexAndPathState & 0xFFC0);
 		vehicleLockCategory[i] = spawn->unkE;
 		if ((spawn->unk6 != 0) || (i == 0)) {
 			vehicle->flags |= 0x8000 | VEHICLE_FLAG_NEEDS_COLLISION;
@@ -4320,7 +4320,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 						gridX--;
 					} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xB);
 				}
-				arg0->unk46 = (arg0->unk46 & 0xFF3F) | 0x40;
+				arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
 				if ((gridX + 2) < (s8)arg0->unk47) {
 					gridX++;
 				}
@@ -4330,7 +4330,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 						gridX++;
 					} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xB);
 				}
-				arg0->unk46 = (arg0->unk46 & 0xFF3F) | 0x40;
+				arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
 				if ((s8)arg0->unk47 < (gridX - 2)) {
 					gridX--;
 				}
@@ -4342,7 +4342,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 						gridY--;
 					} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xA);
 				}
-				arg0->unk46 = (arg0->unk46 & 0xFF3F) | 0x40;
+				arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
 				if ((gridY + 2) < (s8)arg0->unk48) {
 					gridY++;
 				}
@@ -4352,7 +4352,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 						gridY++;
 					} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xA);
 				}
-				arg0->unk46 = (arg0->unk46 & 0xFF3F) | 0x40;
+				arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
 				if ((s8)arg0->unk48 < (gridY - 2)) {
 					gridY--;
 				}
@@ -4384,7 +4384,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 				} while ((func_800B325C_C220C(gridX, gridY, 0x3C0) >> 6) == 0xE);
 			}
 
-			arg0->unk46 = (arg0->unk46 & 0xFF3F) | 0x40;
+			arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x40;
 		} else {
 			if (nextMoveMask == 1) {
 				gridY--;
@@ -4399,7 +4399,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 				gridX--;
 			}
 
-			arg0->unk46 = (arg0->unk46 & 0xFF3F) | 0x80;
+			arg0->spawnIndexAndPathState = (arg0->spawnIndexAndPathState & 0xFF3F) | 0x80;
 		}
 
 		func_800FC7E0_10B790(gridX, gridY, &mapX, &mapY);
@@ -8168,7 +8168,7 @@ void func_80112A98_121A48(s32 centerX, s32 centerZ, s32 radius) {
 					quarterRange = radius >> 2;
 
 					if (func_80112A64_121A14(centerX, centerZ, vehicle->positionX, vehicle->positionZ) < (quarterRange * quarterRange)) {
-						spawnData = &vehicleStartInfos[vehicle->unk46 & 0x3F];
+						spawnData = &vehicleStartInfos[vehicle->spawnIndexAndPathState & 0x3F];
 						spawnX = ((spawnData->unk0 << 8) + 0x80);
 						spawnZ = ((spawnData->unk2 << 8) + 0x80);
 
@@ -9068,7 +9068,7 @@ void func_80115A74_124A24(void) {
 			do {} while (0);
 			vehicle->direction = value;
 			vehicle->facing = value;
-			vehicle->unk46 |= 0x3F;
+			vehicle->spawnIndexAndPathState |= 0x3F;
 			vehicleLockCategory[i] = 2;
 			vehicle->flags = vehicle->flags | (0x8000 | VEHICLE_FLAG_INSIDE_PLAY_BOUNDS);
 			vehicle->flags = vehicle->flags & -2;

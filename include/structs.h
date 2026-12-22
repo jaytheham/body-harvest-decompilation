@@ -1043,7 +1043,7 @@ typedef struct {
 	/* 0x45 */ u8 roadSpeedPercent;
 	union {
 		struct {
-			/* 0x46 */ u8 unk46;
+			/* 0x46 */ u8 spawnIndexAndPathState;
 			/* 0x47 */ u8 unk47;
 		};
 		/* 0x46 */ u16 pathFlags;
