@@ -227,7 +227,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	entry->unk4 = (f32)sp78;
 	entry->unk8 = (f32)sp76;
 
-	if (arg1->unkE != 0) {
+	if (arg1->homingTurnRate != 0) {
 		if ((((s32)arg1->packedFlags >> 8) & 8) != 0) {
 			entry->unkC = 1.0f;
 		} else {
@@ -943,7 +943,7 @@ void func_80124D60_133D10(void) {
 						D_80052B40.unk2 = (s16)bullet->unk4 >> 2;
 						D_80052B40.unk4 = (s16)bullet->unk8 >> 2;
 
-						if (weaponTable[bullet->bulletType].unkE != 0) {
+						if (weaponTable[bullet->bulletType].homingTurnRate != 0) {
 							D_80052B48.unk0 = 0x4000 - bullet->unk10S16;
 							D_80052B48.unk4 = -Atan2s(bullet->unk14S16, bullet->unk12S16);
 							D_80052B48.unk2 = 0;
@@ -2651,7 +2651,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			D_801591F8 = D_8015F9D0;
 		}
 
-		if (entry->unkE != 0) {
+		if (entry->homingTurnRate != 0) {
 			value.result = spawned;
 		} else {
 			value.result = NULL;
@@ -2808,7 +2808,7 @@ void func_8012B26C_13A21C(void)
           func_800D8FA0_E7F50(projectile->unk0, projectile->unk4, projectile->unk8);
         }
       }
-      if ((turnSpeed = entry->unkE) != 0)
+      if ((turnSpeed = entry->homingTurnRate) != 0)
       {
         if ((f64) projectile->unkC < 1.0f)
         {
