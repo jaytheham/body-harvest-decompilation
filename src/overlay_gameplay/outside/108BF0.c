@@ -409,7 +409,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->incrementY = 0.0f;
 	arg0->incrementZ = 0.0f;
 	arg0->fuel = (s16)(type->maxFuel << 8);
-	arg0->unk40 = 0;
+	arg0->roadTargetX = 0;
 	arg0->unk42 = 0;
 	arg0->unk46 = arg0->unk46 & 0xFFC0;
 	arg0->realXPosition = 0.0f;
@@ -1094,7 +1094,7 @@ void func_800FC90C_10B8BC(VehicleInstance *arg0, s16 *arg1) {
 	func_800FC7E0_10B790((s8)v0, (s8)v1, &sp36, &sp34);
 	SetVehiclePositionX(arg0, (f32)((v0 << 8) + sp36));
 	SetVehiclePositionZ(arg0, (f32)((v1 << 8) + sp34));
-	arg0->unk40 = (v0 << 8) + sp36;
+	arg0->roadTargetX = (v0 << 8) + sp36;
 	arg0->unk42 = (v1 << 8) + sp34;
 	arg0->unk47 = v0;
 	arg0->unk48 = v1;
@@ -4223,10 +4223,10 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 	arg0->flags |= VEHICLE_FLAG_NEEDS_COLLISION;
 	func_80014508_15108(arg0, 1, 1);
 
-	if (-(arg0->positionX - arg0->unk40) < (arg0->positionX - arg0->unk40)) {
-		gridAngleX = (arg0->positionX - arg0->unk40);
+	if (-(arg0->positionX - arg0->roadTargetX) < (arg0->positionX - arg0->roadTargetX)) {
+		gridAngleX = (arg0->positionX - arg0->roadTargetX);
 	} else {
-		gridAngleX = -(arg0->positionX - arg0->unk40);
+		gridAngleX = -(arg0->positionX - arg0->roadTargetX);
 	}
 
 	if (-(arg0->positionZ - arg0->unk42) < (arg0->positionZ - arg0->unk42)) {
@@ -4433,11 +4433,11 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 		arg0->unk44 = nextMoveMask;
 		arg0->unk47 = gridX;
 		arg0->unk48 = gridY;
-		arg0->unk40 = (gridX << 8) + mapX;
+		arg0->roadTargetX = (gridX << 8) + mapX;
 		arg0->unk42 = (gridY << 8) + mapY;
 	}
 
-	gridAngleX = arg0->unk40 - arg0->positionX;
+	gridAngleX = arg0->roadTargetX - arg0->positionX;
 	gridAngleY = arg0->unk42 - arg0->positionZ;
 	tempS16 = Atan2s((f32)gridAngleX, (f32)gridAngleY);
 	if ((steerDelta = func_800F9C50_108C00(tempS16, arg0->facing), -func_800F9C50_108C00(tempS16, arg0->facing) < steerDelta)) {
