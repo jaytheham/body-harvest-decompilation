@@ -407,15 +407,18 @@ void func_8000F368_FF68(void) {
 }
 
 /*
- * With an Expansion Pak, F3DEX3 gets a 128 KiB RDP command FIFO in the free range between the third
- * and second outdoor framebuffers. The retail 16 KiB FIFO filled after about a hundred triangles, so
- * the graphics task sat on the RSP waiting for the RDP, and the RDP then ran dry while the audio
- * task had the RSP. A deeper FIFO lets the graphics task finish early and keeps the RDP fed.
+ * With an Expansion Pak, F3DEX3 gets a 128 KiB RDP command FIFO in the free range between the first
+ * outdoor framebuffer and the expanded terrain. The retail 16 KiB FIFO filled after about a hundred
+ * triangles, so the graphics task sat on the RSP waiting for the RDP, and the RDP then ran dry while
+ * the audio task had the RSP. A deeper FIFO lets the graphics task finish early and keeps the RDP fed.
+ *
+ * It is in a 1 MiB RDRAM bank without a framebuffer or the Z-buffer, so that the RDP's command reads
+ * do not close the rows that it is drawing to.
  */
-#define EXPANSION_RDP_FIFO 0x806C0000
+#define EXPANSION_RDP_FIFO 0x80500000
 #define EXPANSION_RDP_FIFO_SIZE 0x20000
-typedef char ExpansionRdpFifoFits[(EXPANSION_FRAMEBUFFER_C + 320 * 240 * sizeof(u16) <= EXPANSION_RDP_FIFO &&
-								  EXPANSION_RDP_FIFO + EXPANSION_RDP_FIFO_SIZE <= EXPANSION_FRAMEBUFFER_B) ? 1 : -1];
+typedef char ExpansionRdpFifoFits[(EXPANSION_FRAMEBUFFER_A + 320 * 240 * sizeof(u16) <= EXPANSION_RDP_FIFO &&
+								  EXPANSION_RDP_FIFO + EXPANSION_RDP_FIFO_SIZE <= EXPANSION_GFX_END) ? 1 : -1];
 
 void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	BhGfxTask *task;

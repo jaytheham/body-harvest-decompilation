@@ -784,3 +784,7 @@ A temporary build then froze real frames (10 boss, 12 demo) and replayed their R
 - **Terrain:** without the depth compare −3.4 / −2.5, without the depth write −1.0 / −0.3, one-cycle −0.3 / −0.3. It covers almost exactly one screen of pixels, so it has next to no overdraw.
 - **Not limits:** Z-buffer in its own RDRAM bank −0.2 / 0.0, every material one-cycle −0.5 / −0.5, and in one boss frame no dithering −0.1 and point sampling −0.2.
 - **State:** leaving out every repeated render mode, tile, sync and texture load −0.7 (demo), the most that better batching can give. All texture loads together are −0.9 / −1.4. The color clear is 0.9 and a full-screen fill 0.87 whatever the image's shape or pixel size.
+
+### Applied - RDP command FIFO in its own RDRAM bank
+Move the 128 KiB FIFO from 0x806C0000, which shares a 1 MiB bank with the third framebuffer and the expanded terrain's vertices, to 0x80500000, where nothing else that the RDP uses is.\
+One PAL boot each. RDP busy time fell from 48.39 to 48.03 ms/frame in the 8× alien demo and from 52.04 to 51.70 ms in the Greece boss benchmark (48.07 to 47.86 ms with the next change), and stayed at 24.8 ms in the standard demo. Moving the Z-buffer to a bank of its own as well, away from the level's models, gained nothing.
