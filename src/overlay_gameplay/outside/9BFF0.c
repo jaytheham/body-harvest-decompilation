@@ -1610,14 +1610,14 @@ void func_8009012C_9F0DC(u32 arg0)
 void func_800908C4_9F874(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[alienInstances[arg0].parentIndex];
-	s32 unk10 = inst->unk10_word;
+	s32 unk10 = inst->harvesterHitTimer;
 	if (unk10 <= 0)
 	{
 		func_8009012C_9F0DC(arg0);
 		return;
 	}
 	inst->flags &= ~(ALIEN_FLAG_UNKH | ALIEN_FLAG_FOLLOWER_SLOT);
-	inst->unk10_word = unk10 - 1;
+	inst->harvesterHitTimer = unk10 - 1;
 }
 
 // AI - Spawn spark/particle at a path node
@@ -1715,13 +1715,13 @@ void func_80090D0C_9FCBC(u8 arg0)
 
 	parent = &alienInstances[inst->parentIndex];
 	inst->flags |= ALIEN_FLAG_TARGET_PT | (ALIEN_FLAG_PLAYER | ALIEN_FLAG_UNKG);
-	parent->unk10_word--;
+	parent->harvesterHitTimer--;
 
 	if ((parent->flags << 15) < 0)
 	{
-		if (parent->unk10_word == 0)
+		if (parent->harvesterHitTimer == 0)
 		{
-			parent->unk10_word = 1;
+			parent->harvesterHitTimer = 1;
 		}
 		tmp = inst->rootComponentIndex;
 		pathNodes[1] = D_8014DD5C[tmp].unk0;
@@ -1745,9 +1745,9 @@ void func_80090D0C_9FCBC(u8 arg0)
 
 	else if ((parent->flags << 0xE) < 0)
 	{
-		if (parent->unk10_word == 0)
+		if (parent->harvesterHitTimer == 0)
 		{
-			parent->unk10_word = 1;
+			parent->harvesterHitTimer = 1;
 		}
 		if ((&alienInstances[arg0])->unk1E > 0)
 		{
@@ -1782,10 +1782,10 @@ void func_80090D0C_9FCBC(u8 arg0)
 		(&alienInstances[arg0])->flags |= ALIEN_FLAG_AWAY;
 	}
 
-	if ((parent->unk10_word <= 0) || ((&alienInstances[arg0])->collisionFlags & 1))
+	if ((parent->harvesterHitTimer <= 0) || ((&alienInstances[arg0])->collisionFlags & 1))
 	{
 		(&alienInstances[arg0])->flags &= ~(((ALIEN_FLAG_PLAYER | ALIEN_FLAG_UNKG) | ALIEN_FLAG_TARGET_PT) | ALIEN_FLAG_AWAY);
-		parent->unk10_word = 0;
+		parent->harvesterHitTimer = 0;
 	node0 = D_8014DD50[typeSlot].unkC;
 		node1 = D_8014DD50[node0].unkD;
 		node2 = D_8014DD50[node1].unkD;
@@ -1837,7 +1837,7 @@ void func_80091220_A01D0(u8 arg0)
 	SignedWord z;
 	node = instance->rootComponentIndex;
 	parent = &alienInstances[instance->parentIndex];
-	if (parent->unk10_word != 0)
+	if (parent->harvesterHitTimer != 0)
 	{
 		func_80090D0C_9FCBC(arg0);
 	}
@@ -1848,7 +1848,7 @@ void func_80091220_A01D0(u8 arg0)
 		{
 			if ((instance->flags & ALIEN_FLAG_UNKG) == 0)
 			{
-				parent->unk10_word = 0x190;
+				parent->harvesterHitTimer = 0x190;
 				instance->flags |= ALIEN_FLAG_UNKG;
 				instance->collisionCounter = 1;
 				child = D_8014DD50[D_8014DD50[instance->rootComponentIndex].unkC].unkC;

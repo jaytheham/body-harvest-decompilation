@@ -1201,7 +1201,7 @@ typedef struct {
 			/* 0x10 */ s16 velocityY; // Y Velocity, are this and Speed actually a single s32? (US unk10) (src: EXE, high)
 			/* 0x12 */ s16 speed; // Speed (US unk12) (src: EXE, high)
 		};
-		/* 0x10 */ s32 unk10_word;
+		/* 0x10 */ s32 harvesterHitTimer;
 	};
 	/* 0x14 */ s16 targetX; // target x coord (US unk14) (src: EXE, high)
 	/* 0x16 */ s16 targetY; // target y coord (US unk16) (src: EXE, high)
