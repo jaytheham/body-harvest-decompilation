@@ -1559,7 +1559,7 @@ typedef struct {
 		/* 0x18 */ s32 nameIndex; // string table index for vehicle name (US unk18) (src: EXE, high)
 		struct {
 			/* 0x18 */ s16 unk18High;
-			/* 0x1A */ s16 unk1A;
+			/* 0x1A */ s16 entryMessageId;
 		};
 	};
 	/* 0x1C */ s32 weapon1;

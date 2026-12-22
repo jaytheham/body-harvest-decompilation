@@ -1423,7 +1423,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 		D_8015930C = D_80159234;
 		D_8013FD88_14ED38 = 1;
 		func_80001144_1D44(0x10, 0, 0);
-		QueueMessage(vehicleTypes[D_80052B34->typeIndex].unk1A);
+		QueueMessage(vehicleTypes[D_80052B34->typeIndex].entryMessageId);
 		GiveVehicleWeapon();
 	}
 
