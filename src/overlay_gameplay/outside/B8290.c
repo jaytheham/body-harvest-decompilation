@@ -272,7 +272,7 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 		x = alien->positionX;
 		z = alien->positionZ;
 		rndX = alienInstances[parentIndex].bossTargetX + (func_800038E0_44E0() % 1000) - 1000;
-		rndZ = alienInstances[parentIndex].unk26Signed + (func_800038E0_44E0() % 1000) - 1000;
+		rndZ = alienInstances[parentIndex].bossTargetZ + (func_800038E0_44E0() % 1000) - 1000;
 
 		dx = x - rndX;
 		angle = -dx;

@@ -1241,7 +1241,7 @@ typedef struct {
 			/* 0x26 */ u8 unk26; // Harvester unspawned HCU count
 			/* 0x27 */ u8 followerSlot; // (US unk27) (src: GUESS, medium)
 		};
-		/* 0x26 */ s16 unk26Signed; // Siberia boss target Z
+		/* 0x26 */ s16 bossTargetZ;
 	};
 	/* 0x28 */ s8 lastCollisionTileX; // Last collision tile X (US unk28) (src: EXE, high)
 	/* 0x29 */ s8 lastCollisionTileZ; // Last collision tile Z (US unk29) (src: EXE, high)

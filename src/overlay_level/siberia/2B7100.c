@@ -3967,7 +3967,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 
 		alienTypes[0x1B].defaultSpeed = 0xA00;
 		alien->targetX = parentAlien->bossTargetX;
-		alien->targetZ = parentAlien->unk26Signed;
+		alien->targetZ = parentAlien->bossTargetZ;
 		alien->flags &= ~ALIEN_FLAG_PLAYER;
 
 		xDiff = alien->positionX - parentAlien->bossTargetX;
@@ -3975,7 +3975,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 		halfX = rootJoint;
 		if (!halfX) {}
 		halfX >>= 1;
-		zDiff = alien->positionZ - parentAlien->unk26Signed;
+		zDiff = alien->positionZ - parentAlien->bossTargetZ;
 		if (-zDiff < zDiff) { absZ = zDiff; } else { absZ = -zDiff; }
 		zDiff = absZ >> 1;
 		xDiff = (s32)sqrtf((f32)(halfX * halfX + zDiff * zDiff)) * 2;
