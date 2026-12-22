@@ -3966,11 +3966,11 @@ void func_802DE584_2C09B4(u8 arg0) {
 		s32 halfX;
 
 		alienTypes[0x1B].defaultSpeed = 0xA00;
-		alien->targetX = parentAlien->unk24Signed;
+		alien->targetX = parentAlien->bossTargetX;
 		alien->targetZ = parentAlien->unk26Signed;
 		alien->flags &= ~ALIEN_FLAG_PLAYER;
 
-		xDiff = alien->positionX - parentAlien->unk24Signed;
+		xDiff = alien->positionX - parentAlien->bossTargetX;
 		if (-xDiff < xDiff) { rootJoint = xDiff; } else { rootJoint = -xDiff; }
 		halfX = rootJoint;
 		if (!halfX) {}

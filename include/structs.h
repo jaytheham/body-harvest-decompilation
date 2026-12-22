@@ -1234,7 +1234,7 @@ typedef struct {
 			/* 0x24 */ u8 unk24; // Human type/behavior. Harvester humans eaten count. Processor child alien spawned count. Black Adam behavior.
 			/* 0x25 */ u8 parentIndex; // Parent alien instance id (US unk25) (src: GUESS, high)
 		};
-		/* 0x24 */ s16 unk24Signed; // Siberia boss target X
+		/* 0x24 */ s16 bossTargetX;
 	};
 	union {
 		struct {
