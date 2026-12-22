@@ -24,7 +24,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F40_156EF0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -69,7 +69,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F48_156EF8, /* unk18 */
 		0x46, /* weapon1 */
 		0x0, /* gun1X */
-		0x28, /* unk22 */
+		0x28, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0x1, /* unk28 */
@@ -114,7 +114,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F50_156F00, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -159,7 +159,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F6C_156F1C, /* unk18 */
 		0x54, /* weapon1 */
 		0x0, /* gun1X */
-		0xFFB5, /* unk22 */
+		0xFFB5, /* gun1Y */
 		0xFFD8, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -204,7 +204,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147FC8_156F78, /* unk18 */
 		0x3B, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -249,7 +249,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -294,7 +294,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147FE4_156F94, /* unk18 */
 		0x2B, /* weapon1 */
 		0x0, /* gun1X */
-		0xFFDD, /* unk22 */
+		0xFFDD, /* gun1Y */
 		0xF, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -339,7 +339,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -384,7 +384,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147FF8_156FA8, /* unk18 */
 		0x62, /* weapon1 */
 		0x0, /* gun1X */
-		0x28, /* unk22 */
+		0x28, /* gun1Y */
 		0x81, /* unk24 */
 		0x0, /* unk26 */
 		0x3C, /* unk28 */
@@ -429,7 +429,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147FC0_156F70, /* unk18 */
 		0x54, /* weapon1 */
 		0x14, /* gun1X */
-		0x2F, /* unk22 */
+		0x2F, /* gun1Y */
 		0x78, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -474,7 +474,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148038_156FE8, /* unk18 */
 		0x62, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -519,7 +519,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -564,7 +564,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147FF8_156FA8, /* unk18 */
 		0x62, /* weapon1 */
 		0x0, /* gun1X */
-		0x28, /* unk22 */
+		0x28, /* gun1Y */
 		0x81, /* unk24 */
 		0x0, /* unk26 */
 		0x3C, /* unk28 */
@@ -609,7 +609,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F7C_156F2C, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -654,7 +654,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147FD0_156F80, /* unk18 */
 		0x3A, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0x54, /* unk28 */
@@ -699,7 +699,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -744,7 +744,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -789,7 +789,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -834,7 +834,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148180_157130, /* unk18 */
 		0x5, /* weapon1 */
 		0x0, /* gun1X */
-		0x46, /* unk22 */
+		0x46, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0x1, /* unk28 */
@@ -879,7 +879,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -924,7 +924,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_801480E0_157090, /* unk18 */
 		0x2A, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -969,7 +969,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F9C_156F4C, /* unk18 */
 		0x55, /* weapon1 */
 		0xFFDC, /* gun1X */
-		0x3F, /* unk22 */
+		0x3F, /* gun1Y */
 		0x5A, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1014,7 +1014,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148138_1570E8, /* unk18 */
 		0x55, /* weapon1 */
 		0x3E, /* gun1X */
-		0x25, /* unk22 */
+		0x25, /* gun1Y */
 		0x1E, /* unk24 */
 		0x0, /* unk26 */
 		0x20, /* unk28 */
@@ -1059,7 +1059,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148090_157040, /* unk18 */
 		0x2F, /* weapon1 */
 		0x0, /* gun1X */
-		0x78, /* unk22 */
+		0x78, /* gun1Y */
 		0x32, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1104,7 +1104,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_8014807C_15702C, /* unk18 */
 		0x48, /* weapon1 */
 		0x0, /* gun1X */
-		0x241, /* unk22 */
+		0x241, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1149,7 +1149,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148010_156FC0, /* unk18 */
 		0x47, /* weapon1 */
 		0x0, /* gun1X */
-		0x3C, /* unk22 */
+		0x3C, /* gun1Y */
 		0x87, /* unk24 */
 		0x0, /* unk26 */
 		0x59, /* unk28 */
@@ -1194,7 +1194,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_8014801C_156FCC, /* unk18 */
 		0x5D, /* weapon1 */
 		0x0, /* gun1X */
-		0xF6, /* unk22 */
+		0xF6, /* gun1Y */
 		0x55, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1239,7 +1239,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148244_1571F4, /* unk18 */
 		0x30, /* weapon1 */
 		0x19, /* gun1X */
-		0xC3, /* unk22 */
+		0xC3, /* gun1Y */
 		0x19, /* unk24 */
 		0x0, /* unk26 */
 		0x53, /* unk28 */
@@ -1284,7 +1284,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148250_157200, /* unk18 */
 		0, /* weapon1 */
 		0xC5, /* gun1X */
-		0xFFAE, /* unk22 */
+		0xFFAE, /* gun1Y */
 		0x109, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1329,7 +1329,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148264_157214, /* unk18 */
 		0, /* weapon1 */
 		0x99, /* gun1X */
-		0xFFA3, /* unk22 */
+		0xFFA3, /* gun1Y */
 		0x181, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1374,7 +1374,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148278_157228, /* unk18 */
 		0, /* weapon1 */
 		0xFF30, /* gun1X */
-		0xFFAF, /* unk22 */
+		0xFFAF, /* gun1Y */
 		0x10C, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1419,7 +1419,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80148290_157240, /* unk18 */
 		0, /* weapon1 */
 		0xFF66, /* gun1X */
-		0xFFA3, /* unk22 */
+		0xFFA3, /* gun1Y */
 		0x183, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1464,7 +1464,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F54_156F04, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1509,7 +1509,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1554,7 +1554,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_80147F9C_156F4C, /* unk18 */
 		0x55, /* weapon1 */
 		0xFFDC, /* gun1X */
-		0x3F, /* unk22 */
+		0x3F, /* gun1Y */
 		0x5A, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1599,7 +1599,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		D_8014818C_15713C, /* unk18 */
 		0x4, /* weapon1 */
 		0x0, /* gun1X */
-		0x1E, /* unk22 */
+		0x1E, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0x1, /* unk28 */
@@ -1644,7 +1644,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1689,7 +1689,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1734,7 +1734,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1779,7 +1779,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1824,7 +1824,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1869,7 +1869,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1914,7 +1914,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -1959,7 +1959,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -2004,7 +2004,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -2049,7 +2049,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -2094,7 +2094,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */
@@ -2139,7 +2139,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0, /* unk18 */
 		0, /* weapon1 */
 		0x0, /* gun1X */
-		0x0, /* unk22 */
+		0x0, /* gun1Y */
 		0x0, /* unk24 */
 		0x0, /* unk26 */
 		0, /* unk28 */

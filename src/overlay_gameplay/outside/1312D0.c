@@ -1860,7 +1860,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 		} else {
 			x = (f32)type->gun1X;
 		}
-		y = (f32)type->unk22;
+		y = (f32)type->gun1Y;
 		z = (f32)type->unk24;
 	} else {
 		x = (f32)type->unk2C;

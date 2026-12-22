@@ -459,7 +459,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 				func_80128428_1373D8(
 					&alienInstances[arg0],
 					(s16)(((f32)sinDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->unk24),
-					alienTypes[typeIndex].unk22,
+					alienTypes[typeIndex].gun1Y,
 					(s16)(((f32)cosDirection / 32768.0) * ((AlienType *)&alienTypes[typeIndex])->unk24 + ((Unk8014DD50 *)&D_8014DD50[nextNode])->unk4),
 					&x, &y, &z);
 				CreateRadialSparksEffect((s16)x, (s16)y, (s16)z, 0x8C, 0xF, 3, 0x28);
@@ -499,7 +499,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			coords[2] = (s16)point[2];
 			func_800A931C_B82CC(rootNode, coords, point);
 			alienTypes[typeIndex].gun1X = (s16)point[0];
-			alienTypes[typeIndex].unk22 = (s16)point[1];
+			alienTypes[typeIndex].gun1Y = (s16)point[1];
 			alienTypes[typeIndex].unk24 = (s16)point[2];
 			if (currentShieldWallIndex == 2) {
 				alienTypes[typeIndex].weapon1 = 0x33;

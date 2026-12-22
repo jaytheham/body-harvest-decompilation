@@ -5255,7 +5255,7 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	}
 
 	if (alienTypes[typeIndex].flags & 0x100) {
-		func_80128428_1373D8(&alienInstances[arg0], -alienTypes[typeIndex].gun1X, alienTypes[typeIndex].unk22, alienTypes[typeIndex].unk24, &otherX, &otherY, &otherZ);
+		func_80128428_1373D8(&alienInstances[arg0], -alienTypes[typeIndex].gun1X, alienTypes[typeIndex].gun1Y, alienTypes[typeIndex].unk24, &otherX, &otherY, &otherZ);
 		if (func_800862B4_95264(arg0, otherX, otherY, otherZ, arg2, arg3, arg4) != 0) {
 			return 0;
 		}
