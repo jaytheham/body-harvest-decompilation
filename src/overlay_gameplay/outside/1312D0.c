@@ -318,7 +318,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 			}
 		}
 	} else if (((s32)arg1->packedFlags >> 8) & 0x1000) {
-		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
+		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->projectileEffectType * 0xC) + 0x1E), arg1->projectileEffectType, 0);
 	} else {
 		if (entry->bulletType == 0x5C) {
 			entry->unk2C = CreateLargeGlowingSparkEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
@@ -821,7 +821,7 @@ void func_80124D60_133D10(void) {
 		while (i--) {
 			bullet = &D_8015EB90[i];
 			weaponEntry = &weaponTable[bullet->bulletType];
-			sparkType = weaponEntry->unk16;
+			sparkType = weaponEntry->projectileEffectType;
 
 			if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
 				if ((weaponTable[bullet->bulletType].weaponFlags & 0x1000) || (bullet->bulletType == 0x5D)) {
