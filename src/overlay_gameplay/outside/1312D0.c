@@ -657,7 +657,7 @@ void func_80124170_133120(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, void
 								}
 								func_80122524_1314D4(entity.vehicle, (s16)damage, arg0, arg2);
 							}
-							pushScale = -(((f32)(damage << 5) / (f32)(dist + 1)) * 2) / (f32)vehicleTypes[entity.vehicle->typeIndex].unk32;
+							pushScale = -(((f32)(damage << 5) / (f32)(dist + 1)) * 2) / (f32)vehicleTypes[entity.vehicle->typeIndex].mass;
 							if (entity.vehicle->typeIndex == VEHICLE_ADAM) {
 								func_80102D00_111CB0(entity.vehicle, (f32)(((f32)dx * pushScale) / 100.0), (f32)(-pushScale / 10.0), (f32)(((f32)dz * pushScale) / 100.0));
 								D_80052B34->pitch = 0x7FFF;
@@ -1806,7 +1806,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
 {
 	s16 value;
-	value = arg3 / ((vehicleTypes[arg0->typeIndex].unk32 >> 6) + 1);
+	value = arg3 / ((vehicleTypes[arg0->typeIndex].mass >> 6) + 1);
 	if (arg0->typeIndex == VEHICLE_ADAM)
 	{
 		value = value >> 2;

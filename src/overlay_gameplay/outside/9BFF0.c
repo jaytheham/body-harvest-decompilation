@@ -2300,7 +2300,7 @@ void func_800920C0_A1070(u8 arg0)
 			{
 				func_80137468_146418(arg0, 0x135);
 
-				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->typeIndex].unk32);
+				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->typeIndex].mass);
 				scale = ((f32)alienInstances[arg0].speed / (f32)0x200) * (f32)(1.0 - ((f32)cappedValue / (0, 12000.0f)));
 				fx = (s16)((f32)weaponTable[alienTypes[alienInstances[arg0].typeIndex].unk1C].unk2 * scale);
 				func_80122524_1314D4(D_80052B34, fx, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);

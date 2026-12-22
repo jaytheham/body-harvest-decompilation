@@ -917,7 +917,7 @@ s32 func_80078FE0_87F90(u8 *arg0, VehicleInstance *arg1, s32 *arg2) {
 		}
 	}
 
-	scaled = (s32)((f32)type->unk32 * speedFactor);
+	scaled = (s32)((f32)type->mass * speedFactor);
 
 	ctx10 = ((Unk857E0Obj*)arg0)->unk10;
 	ctx14 = ((Unk857E0Obj*)arg0)->unk14;

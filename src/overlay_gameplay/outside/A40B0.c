@@ -45,7 +45,7 @@ DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Gun 1 Xpos", (s32)vehicleTypes, (s32)&vehicleTypes[0].gun1X, -32768, 32767, 3, 0, 0x00000002},
 	{"Gun 1 Ypos", (s32)vehicleTypes, (s32)&vehicleTypes[0].gun1Y, -32768, 32767, 3, 0, 0x00000002},
 	{"Gun 1 Zpos", (s32)vehicleTypes, (s32)&vehicleTypes[0].gun1Z, -32768, 32767, 3, 0, 0x00000002},
-	{"Mass", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk32, 0, 32767, 3, 0, 0x00000002},
+	{"Mass", (s32)vehicleTypes, (s32)&vehicleTypes[0].mass, 0, 32767, 3, 0, 0x00000002},
 	{"Hits", (s32)vehicleTypes, (s32)&vehicleTypes[0].hitPoints, 0, 32767, 3, 0, 0x00000002},
 	{"Grip", (s32)vehicleTypes, (s32)&vehicleTypes[0].grip, 0, 255, 3, 0, 0x00000000},
 	{"Side Grip", (s32)vehicleTypes, (s32)&vehicleTypes[0].sideGrip, 0, 255, 3, 0, 0x00000000},

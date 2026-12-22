@@ -3421,8 +3421,8 @@ void func_80103760_112710(VehicleInstance *arg0, VehicleInstance *arg1) {
 	dist = (f32)(s32)sqrtf((f32)((dx * dx) + (dy * dy) + (dz * dz)));
 	if (D_80158E60) { }
 	invDist = D_80158E60 / dist;
-	mass0 = type0->unk32;
-	oneMinus = type0->unk32 + type1->unk32;
+	mass0 = type0->mass;
+	oneMinus = type0->mass + type1->mass;
 	ratio = (f32)mass0 / oneMinus;
 	oneMinus = 1.0f - ratio;
 
@@ -4070,7 +4070,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 					D_80159320 |= 0x80000;
 					if (vehicle->weaponCooldownOrWreckAge == 0 && (currentControllerStates[0].button & BUTTON_Z)) {
 						D_80159236 = type->weapon2;
-						recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
+						recoil = weaponTable[D_80159236].unk6 / ((type->mass >> 7) + 1);
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
 						vehicle->pitchVelocity += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 						vehicle->rollVelocity += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
@@ -4081,7 +4081,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			if (!(D_80159320 & 0x10000) && (arg1->button & 0x2000) && D_80050AD4 < 2 && D_80031414 == 0 && vehicle->weaponCooldownOrWreckAge == 0 && vehicle->typeIndex != VEHICLE_ADAM) {
 				if (D_80050AD4 == 0) D_80159236 = type->weapon1;
 				else D_80159236 = type->weapon2;
-				recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
+				recoil = weaponTable[D_80159236].unk6 / ((type->mass >> 7) + 1);
 				func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
 				vehicle->pitchVelocity += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 				vehicle->rollVelocity += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
@@ -4569,7 +4569,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 	sp50 = (f32)((((f32)sins((u32)sp66) / 32768.0) * sp60) - (((f32)sins((u32)sp64) / 32768.0) * sp5C));
 	sp4C = sqrtf((sp54 * sp54) + (sp50 * sp50));
 	if (sp50) {}
-	sp40 = (f32)sp6C->unk32 / (f32)(sp6C->unk32 + sp68->unk32);
+	sp40 = (f32)sp6C->mass / (f32)(sp6C->mass + sp68->mass);
 	if ((sp6C->collisionType == 1) || (sp68->collisionType == 1)) {
 		sp4A = Atan2s((f32)(arg1->positionX - arg0->positionX), (f32)(arg1->positionZ - arg0->positionZ));
 		func_80102DDC_111D8C(arg0, sp4A, 0, -((f64)((1.0f - sp40) * sp4C) * 1.5));
@@ -5777,7 +5777,7 @@ s32 func_8010B804_11A7B4(s32 arg0, VehicleInstance *arg1, s16 arg2, s16 arg3) {
 	s16 limit;
 	type = &vehicleTypes[arg1->typeIndex];
 	speed = GetVehicleGroundSpeed(arg1);
-	damage = type->unk32 * speed;
+	damage = type->mass * speed;
 	arg2 &= 0xFFF0;
 	arg3 &= 0xFFF0;
 	if (arg1->typeIndex != VEHICLE_ADAM) {
@@ -7202,14 +7202,14 @@ s32 ProcessVehicleCollisionEvents(VehicleInstance *arg0) {
 					f32 speedF;
 
 					speedF = GetVehicleGroundSpeed(arg0);
-					speed = (s32)((f64)((f32)(vtype[arg0->typeIndex].unk32 >= 0x1771 ? vtype[arg0->typeIndex].unk32 : 0x1770) * speedF) / scale);
+					speed = (s32)((f64)((f32)(vtype[arg0->typeIndex].mass >= 0x1771 ? vtype[arg0->typeIndex].mass : 0x1770) * speedF) / scale);
 					other = (AlienInstance *)entry->unk4;
 
 					if ((twenty < (f64)GetVehicleGroundSpeed(arg0)) && (atype[other->typeIndex].unk32 < 0x7D1)) {
 						func_80088154_97104((EntityInstance *)entry->unk4, speed, func_800FB160_10A110(arg0));
 					}
 
-					func_80083EF4_92EA4(other, arg0, (s16)(vtype[arg0->typeIndex].unk32 * arg0->speed), arg0->direction);
+					func_80083EF4_92EA4(other, arg0, (s16)(vtype[arg0->typeIndex].mass * arg0->speed), arg0->direction);
 					if (D_800475F0 >= 0x33) {
 						func_80083EF4_92EA4((AlienInstance *)entry->unk4, arg0, -0x63C0, (s16)-((AlienInstance *)entry->unk4)->direction);
 					}
