@@ -40,7 +40,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -85,7 +85,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x8, /* acceleration */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_800ACE40_BBDF0, /* unk48 */
 		(void *)func_800ACC5C_BBC0C, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -130,7 +130,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x8, /* acceleration */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_8008E16C_9D11C, /* unk48 */
 		(void *)func_8008E0D8_9D088, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -175,7 +175,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x8, /* acceleration */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A7E0_3B3E0, /* componentTemplate */
+		(void *)D_8003A7E0_3B3E0, /* skeletonTemplate */
 		func_8008F9E4_9E994, /* unk48 */
 		(void *)func_8008F818_9E7C8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -220,7 +220,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xC, /* acceleration */
 		0xC0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A560_3B160, /* componentTemplate */
+		(void *)D_8003A560_3B160, /* skeletonTemplate */
 		func_800920C0_A1070, /* unk48 */
 		(void *)func_80091E70_A0E20, /* unk4C */
 		0x01, /* walkerTypeIndex */
@@ -265,7 +265,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -310,7 +310,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x10, /* acceleration */
 		0x200, /* unk40 */
 		0x1F4, /* unk42 */
-		(void *)D_8003B5E0_3C1E0, /* componentTemplate */
+		(void *)D_8003B5E0_3C1E0, /* skeletonTemplate */
 		func_802D6684_255DC4, /* unk48 */
 		(void *)func_802D6824_255F64, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -355,7 +355,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003AAA0_3B6A0, /* componentTemplate */
+		(void *)D_8003AAA0_3B6A0, /* skeletonTemplate */
 		func_802D6890_255FD0, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -400,7 +400,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x300, /* unk40 */
 		0x400, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_802DA878_259FB8, /* unk48 */
 		(void *)func_802DA878_259FB8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -445,7 +445,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x300, /* unk40 */
 		0x400, /* unk42 */
-		(void *)D_8003B0A0_3BCA0, /* componentTemplate */
+		(void *)D_8003B0A0_3BCA0, /* skeletonTemplate */
 		func_802DA878_259FB8, /* unk48 */
 		(void *)func_802DA878_259FB8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -490,7 +490,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x320, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003B6A0_3C2A0, /* componentTemplate */
+		(void *)D_8003B6A0_3C2A0, /* skeletonTemplate */
 		func_802D5D08_255448, /* unk48 */
 		(void *)func_802D5CA8_2553E8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -535,7 +535,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x12, /* acceleration */
 		0x100, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003AD80_3B980, /* componentTemplate */
+		(void *)D_8003AD80_3B980, /* skeletonTemplate */
 		func_802D803C_25777C, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
 		0x06, /* walkerTypeIndex */
@@ -580,7 +580,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x12, /* acceleration */
 		0x100, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003AE30_3BA30, /* componentTemplate */
+		(void *)D_8003AE30_3BA30, /* skeletonTemplate */
 		func_802D83D0_257B10, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
 		0x07, /* walkerTypeIndex */
@@ -625,7 +625,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -670,7 +670,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x10, /* acceleration */
 		0xA0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A5F0_3B1F0, /* componentTemplate */
+		(void *)D_8003A5F0_3B1F0, /* skeletonTemplate */
 		func_80093438_A23E8, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -715,7 +715,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -760,7 +760,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -805,7 +805,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -850,7 +850,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x10, /* acceleration */
 		0x180, /* unk40 */
 		0x200, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_800ADB4C_BCAFC, /* unk48 */
 		(void *)func_800ADAF8_BCAA8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -895,7 +895,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -940,7 +940,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -985,7 +985,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x10, /* acceleration */
 		0x300, /* unk40 */
 		0x2BC, /* unk42 */
-		(void *)D_8003B600_3C200, /* componentTemplate */
+		(void *)D_8003B600_3C200, /* skeletonTemplate */
 		func_802D9510_258C50, /* unk48 */
 		(void *)func_802D998C_2590CC, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1030,7 +1030,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x40, /* acceleration */
 		0x800, /* unk40 */
 		0x3E8, /* unk42 */
-		(void *)D_8003B220_3BE20, /* componentTemplate */
+		(void *)D_8003B220_3BE20, /* skeletonTemplate */
 		func_80093C7C_A2C2C, /* unk48 */
 		(void *)func_8008735C_9630C, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1075,7 +1075,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x40, /* acceleration */
 		0x0, /* unk40 */
 		0x100, /* unk42 */
-		(void *)D_8003B460_3C060, /* componentTemplate */
+		(void *)D_8003B460_3C060, /* skeletonTemplate */
 		func_80094BE0_A3B90, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1120,7 +1120,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_80094B4C_A3AFC, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1165,7 +1165,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xC, /* acceleration */
 		0x80, /* unk40 */
 		0x100, /* unk42 */
-		(void *)D_8003A690_3B290, /* componentTemplate */
+		(void *)D_8003A690_3B290, /* skeletonTemplate */
 		func_80091220_A01D0, /* unk48 */
 		(void *)func_800908C4_9F874, /* unk4C */
 		0x02, /* walkerTypeIndex */
@@ -1210,7 +1210,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x80, /* unk42 */
-		(void *)D_8003A9F0_3B5F0, /* componentTemplate */
+		(void *)D_8003A9F0_3B5F0, /* skeletonTemplate */
 		func_800A4C28_B3BD8, /* unk48 */
 		(void *)func_800A41B0_B3160, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1255,7 +1255,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x3C, /* acceleration */
 		0x480, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A1F0_3ADF0, /* componentTemplate */
+		(void *)D_8003A1F0_3ADF0, /* skeletonTemplate */
 		func_802DC880_25BFC0, /* unk48 */
 		(void *)func_802DC880_25BFC0, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1300,7 +1300,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A270_3AE70, /* componentTemplate */
+		(void *)D_8003A270_3AE70, /* skeletonTemplate */
 		func_802DD9C8_25D108, /* unk48 */
 		(void *)func_802DD9C8_25D108, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1345,7 +1345,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A2D0_3AED0, /* componentTemplate */
+		(void *)D_8003A2D0_3AED0, /* skeletonTemplate */
 		func_802DDA98_25D1D8, /* unk48 */
 		(void *)func_802DDA98_25D1D8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1390,7 +1390,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x400, /* unk40 */
 		0x40, /* unk42 */
-		(void *)D_8003A330_3AF30, /* componentTemplate */
+		(void *)D_8003A330_3AF30, /* skeletonTemplate */
 		func_802DDC88_25D3C8, /* unk48 */
 		(void *)func_802DDC88_25D3C8, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1435,7 +1435,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x20, /* acceleration */
 		0x600, /* unk40 */
 		0x400, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_802DDF50_25D690, /* unk48 */
 		(void *)func_802DDF50_25D690, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1480,7 +1480,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x8, /* acceleration */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		func_8008E23C_9D1EC, /* unk48 */
 		(void *)func_800873A8_96358, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1525,7 +1525,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1570,7 +1570,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1615,7 +1615,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1660,7 +1660,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		(void *)D_8003AEA0_3BAA0, /* componentTemplate */
+		(void *)D_8003AEA0_3BAA0, /* skeletonTemplate */
 		func_802DAEDC_25A61C, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
 		0xFF, /* walkerTypeIndex */
@@ -1705,7 +1705,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1750,7 +1750,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1795,7 +1795,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1840,7 +1840,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1885,7 +1885,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1930,7 +1930,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -1975,7 +1975,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -2020,7 +2020,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -2065,7 +2065,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -2110,7 +2110,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
@@ -2155,7 +2155,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* componentTemplate */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
 		0x00, /* walkerTypeIndex */
