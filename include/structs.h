@@ -1716,6 +1716,7 @@ typedef struct {
 		/* 0x1A */ u8 unk1A[0x6];
 		struct {
 			/* 0x1A */ u8 flags;
+			/* 0x1B */ u8 renderActionIndex;
 		};
 	};
 } BuildingType; /* size = 0x20 */

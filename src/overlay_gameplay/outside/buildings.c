@@ -638,7 +638,7 @@ void func_8011694C_1258FC(void) {
 
 	j = 0x1F;
 	do {
-		buildingTypes[j].unk1A[1] = 0xFF;
+		buildingTypes[j].renderActionIndex = 0xFF;
 	} while (j--);
 
 	i = 0x1C;
@@ -646,7 +646,7 @@ void func_8011694C_1258FC(void) {
 		j = 0x20;
 		while (j--) {
 			if ((u32)D_801486A0_157650[i].unk0 == (u32)buildingTypes[j].model) {
-				buildingTypes[j].unk1A[1] = i;
+				buildingTypes[j].renderActionIndex = i;
 			}
 		}
 	} while (i--);
@@ -1541,8 +1541,8 @@ renderBuilding:
 				}
 
 				if (!(building->statusFlags & 4) && (building->statusFlags & 1)) {
-					if (buildingTypes[building->buildingType].unk1A[1] != 0xFF) {
-						action = &D_801486A0_157650[buildingTypes[building->buildingType].unk1A[1]];
+					if (buildingTypes[building->buildingType].renderActionIndex != 0xFF) {
+						action = &D_801486A0_157650[buildingTypes[building->buildingType].renderActionIndex];
 						D_80159DD0 = building;
 						D_80159DC0 = action->unkF;
 						D_80159DC4 = action->unk10;
@@ -1550,7 +1550,7 @@ renderBuilding:
 						D_80159DCA = action->unkA;
 						D_80159DCC = action->unkC;
 						func_80116554_125504(building->quarterTurn, &D_80159DC8, &D_80159DCC);
-						if (buildingTypes[building->buildingType].unk1A[1] == 0xA) {
+						if (buildingTypes[building->buildingType].renderActionIndex == 0xA) {
 							D_80159DCA = 0x11;
 							switch (building->quarterTurn) {
 							case 0:
