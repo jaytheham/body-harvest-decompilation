@@ -5128,7 +5128,7 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 		weaponIndex = arg1->weaponIndex;
 		if (weaponIndex != 0) {
 			weaponSpec = &weaponSpec[weaponIndex];
-			if ((f32)weaponSpec->unk4 <= GetVehicleGroundSpeed(arg0)) {
+			if ((f32)weaponSpec->takeoffSpeed <= GetVehicleGroundSpeed(arg0)) {
 				arg0->flags = (u16)(arg0->flags | VEHICLE_FLAG_AIRBORNE);
 				arg0->targetSurfaceClearance = (s16)(arg0->targetSurfaceClearance + 1);
 				MoveVehicleY(arg0, 1.0f);
@@ -5590,7 +5590,7 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->yawVeloci
 		if (weaponIndex != 0) {
 			weaponSpec = &weaponSpec[weaponIndex];
 			speedFactor = GetVehicleGroundSpeed(vehicle);
-			if ((f32) weaponSpec->unk4 <= speedFactor) {
+			if ((f32) weaponSpec->takeoffSpeed <= speedFactor) {
 				vehicle->flags = (u16) (vehicle->flags | VEHICLE_FLAG_AIRBORNE);
 				vehicle->targetSurfaceClearance = (s16) ((vehicle->positionY - func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ)) + 2);
 				if (type->drivetrainType == 5) {
