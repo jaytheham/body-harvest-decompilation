@@ -1130,7 +1130,7 @@ void func_800FCA5C_10BA0C(void) {
 
 	D_80159300 = 0;
 	D_8013FD88_14ED38 = 0;
-	if (vehicleTypes[0].unk14 != 0x3039) {
+	if (vehicleTypes[0].penalty != 0x3039) {
 		func_80006DAC_79AC(0, 1);
 		return;
 	}
@@ -1222,7 +1222,7 @@ void func_800FCA5C_10BA0C(void) {
 		spawn = &vehicleStartInfos[i];
 		spawnValue = spawn->unk6;
 		type = &vehicleTypes[(u8)spawnValue & 0xFF];
-		vehicle->typeIndex = (u8)(spawnValue + type->unk14 * 0);
+		vehicle->typeIndex = (u8)(spawnValue + type->penalty * 0);
 		func_800FAE84_109E34(vehicle);
 		SetVehiclePositionX(vehicle, (spawn->unk0 << 8) + 0x80);
 		SetVehiclePositionZ(vehicle, (spawn->unk2 << 8) + 0x80);

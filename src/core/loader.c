@@ -492,7 +492,7 @@ void loadLevelData(u8 arg0)
 	osSyncPrintf("     LandVehicles:                                ");
 	var_s0 = func_800101F0_10DF0(&vehicleTypes, var_s0, 0x930);
 	osSyncPrintf("should be %6d, %s, ", 0x930, (unpackedSize == 0x930) ? okMessage : errorMessage);
-	if (vehicleTypes[0].unk14 == 0x3039)
+	if (vehicleTypes[0].penalty == 0x3039)
 	{
 		osSyncPrintf("data verified\n");
 	}

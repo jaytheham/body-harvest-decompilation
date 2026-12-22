@@ -56,7 +56,7 @@ DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Camera Max", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk5D, 0, 255, 3, 0, 0x00000000},
 	{"Tension", (s32)vehicleTypes, (s32)&vehicleTypes[0].tension, 0, 255, 3, 0, 0x00000000},
 	{"Damping", (s32)vehicleTypes, (s32)&vehicleTypes[0].damping, 0, 255, 3, 0, 0x00000000},
-	{"Penalty", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk14, -32768, 32767, 3, 0, 0x00000002},
+	{"Penalty", (s32)vehicleTypes, (s32)&vehicleTypes[0].penalty, -32768, 32767, 3, 0, 0x00000002},
 	{"Shadow Size", (s32)vehicleTypes, (s32)&vehicleTypes[0].pad65, 0, 255, 3, 0, 0x00000000},
 	{"Shadow X", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowWidth, 0, 1000, 3, 0, 0x00000000},
 	{"Shadow Z", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowDepth, 0, 255, 3, 0, 0x00000000},

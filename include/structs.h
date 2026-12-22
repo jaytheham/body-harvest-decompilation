@@ -1552,7 +1552,7 @@ typedef struct {
 	/* 0x0E */ s16 frontalArmour;
 	/* 0x10 */ s16 sideArmour;
 	/* 0x12 */ s16 rearArmour;
-	/* 0x14 */ u16 unk14;
+	/* 0x14 */ u16 penalty;
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
 	union {
