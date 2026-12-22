@@ -19,7 +19,6 @@
 #include "core/53F0.h"
 #include "core/1050.h"
 
-// no apparent callers anywhere?
 s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 	AlienInstance *ptr;
 	s32 dx;
@@ -40,22 +39,22 @@ s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 	return 0;
 }
 
-// human behavior case 28
+// human behavior case 28 - failsafe for humans on oil rig- if they fall into the water, they die immediately 
 void func_800AB32C_BA2DC(u8 arg0) {
 	if (waterLevel >= alienInstances[arg0].positionY) { // if human is in water
 		func_80088760_97710(&alienInstances[arg0]); // human dies
-		alienInstances[arg0].unk2C = 0xA;
+		alienInstances[arg0].unk2C = 0xA; // 10 frames until corpse disappears; humans normally lay around much longer
 	}
 }
 
-// human behavior case 27
+// human behavior case 27 - humans spawned from the oil rigs in siberia 3; includes distance check whether they are running to waypoint or into the hangman b?
 void func_800AB390_BA340(u8 arg0) {
 	if (func_80080840_8F7F0(arg0, 0x19)) {
 		alienInstances[arg0].flags |= ALIEN_FLAG_TARGET_VEHICLE;
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 		alienInstances[arg0].unk24 = 0x1C;
 	}
-	func_800AB32C_BA2DC(arg0); // human behavior case 28
+	func_800AB32C_BA2DC(arg0); // always run case 28 (right above this func) - failsafe to kill humans if they fall in the water
 }
 
 // human behavior case 20 used for America 1 school/church mission- distance check to follow target vehicleinstance13 (Mr Lolly!)
@@ -66,11 +65,11 @@ void func_800AB408_BA3B8(u8 arg0) {
 
 	temp_v0 = &alienInstances[arg0];
 	temp_v0->unk48 = 0xC0;
-	if (*(s16*) ((u8*) temp_v0 + 0x38) != 0x64) { // only follow Mr Lolly if not within range of the church
+	if (*(s16*) ((u8*) temp_v0 + 0x38) != 0x64) { // only follow Mr Lolly if not within range of the church (buildinginstance 0x64)
 		temp_v1 = vehicleInstances[13].positionX - temp_v0->positionX;
 		temp_a0 = vehicleInstances[13].positionZ - temp_v0->positionZ;
-		if (((temp_v1 * temp_v1) + (temp_a0 * temp_a0)) < 0x40000) {
-			func_800AD814_BC7C4(arg0, 0xB, 0xD, *((u8*) temp_v0 + 0x3F)); // if within 512 units of Mr Lolly, change behavior
+		if (((temp_v1 * temp_v1) + (temp_a0 * temp_a0)) < 0x40000) { //  if within 512 units of Mr Lolly (effectively a square root distance check)...
+			func_800AD814_BC7C4(arg0, 0xB, 0xD, *((u8*) temp_v0 + 0x3F)); // ... change behavior to case 11
 		}
 	}
 }
@@ -115,10 +114,10 @@ void func_800AB570_BA520(u8 arg0)
 	{
 		alienInstances[arg0].unk48 = 0;
 		alienInstances[arg0].animCounter = 0;
-		alienInstances[arg0].unk24++;
+		alienInstances[arg0].unk24++; // moves the human into behavior case 12
 		return;
 	}
-  // if within range of the church (building 0x64) set building as the target
+  // if within range of the church (buildinginstance 0x64) set building as the target
 	func_8011B3F0_12A3A0(0x64, &targetX, &targetY, &targetZ);
 	dx = alienInstances[arg0].positionX - targetX;
 	dz = alienInstances[arg0].positionZ - targetZ;
@@ -131,7 +130,7 @@ void func_800AB570_BA520(u8 arg0)
 					: -dz;
 	if (dx < 0x4B0) // if within 1200 units of the church (about 4-5 tiles)
 	{
-		alienInstances[arg0].unk24 = 0x14;
+		alienInstances[arg0].unk24 = 0x14; // change behavior to case 20
 		pad = 0x64;
 		alienInstances[arg0].targetIndex = pad;
 		alienInstances[arg0].targetY = targetY;
@@ -208,6 +207,7 @@ void func_800AB80C_BA7BC(u8 arg0) {
 	}
 }
 
+// human behavior cases 3, 4, 29 - human or zombie carried by HCU
 void func_800AB8CC_BA87C(u8 arg0)
 {
 	AlienInstance *inst;
@@ -306,7 +306,7 @@ s32 func_800ABCC8_BAC78(u8 arg0) {
 			case 3:
 			case 4:
 			case 29:
-				func_800AB8CC_BA87C(arg0); // laying down - used when human carried by HCU
+				func_800AB8CC_BA87C(arg0); // 3 is carried by HCU; 29 is zombie carried by HCU
 				return 1;
 
 			case 5:
@@ -336,11 +336,11 @@ s32 func_800ABCC8_BAC78(u8 arg0) {
 				break;
 
 			case 27:
-				func_800AB390_BA340(arg0);
+				func_800AB390_BA340(arg0); // humans spawned from oil rigs in siberia 3
 				break;
 
 			case 28:
-				func_800AB32C_BA2DC(arg0);
+				func_800AB32C_BA2DC(arg0); // failsafe to kill humans if they fall off oil rigs in siberia 3
 				break;
 		}
 	} else {
@@ -694,7 +694,6 @@ void func_800AC5BC_BB56C(u8 arg0)
 	alienInstances[arg0].unk48 = 0xA0;
 }
 
-// AI - Manage stamina timer
 // human behavior - called only thru the two human specs funcs at unk48 and unk4C
 s32 func_800ACA3C_BB9EC(u8 arg0) {
 	AlienInstance *ptr = &alienInstances[arg0];
@@ -1002,11 +1001,11 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 		if (currentLevel == LEVEL_AMERICA && arg0 == 0x3E) // if spawned from America 1 school building
 		{
 			D_8004816C++; // increase human tracker value for the school/church mission
-			func_800AD814_BC7C4(alienIdx, 0x14, 0, 0); // human behavior = case 20 (follow Mr Lolly etc)
+			func_800AD814_BC7C4(alienIdx, 0x14, 0, 0); // set human behavior = case 20 (follow Mr Lolly etc)
 		}
 		if ((currentLevel == LEVEL_SIBERIA && func_8000726C_7E6C(0xB) == 0) && func_8000726C_7E6C(0xC) == 0) // if Siberia something something
 		{
-			func_800AD814_BC7C4(alienIdx, 1, 0, 0); // case 1 - make this human a zombie
+			func_800AD814_BC7C4(alienIdx, 1, 0, 0); // human behavior case 1 - make this human a zombie
 		}
 	}
 	return alienIdx;
@@ -1185,7 +1184,7 @@ void func_800ADAF8_BCAA8(u8 arg0) {
 	}
 }
 
-// Black Adam's behaviors - func is named at unk48 on his enemyspecs table (entry 0x12 in all levels)
+// Black Adam's behaviors - this func is named at unk48 on his enemyspecs table (entry 0x12 in all levels)
 // unk24 on his enemyinstance determines case - running, shooting at you, kneeling on death, etc
 void func_800ADB4C_BCAFC(u8 arg0)
 {
@@ -1207,8 +1206,11 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		alienInstances[arg0].speed = 0;
 	}
 
-	switch (alienInstances[arg0].unk24 - 1) // subtract 1 from actual unk24 value to determine case...
+	 // subtract 1 from his actual unk24 value to determine case...
+	switch (alienInstances[arg0].unk24 - 1)
 	{
+	
+	// case 1 - run towards player, start shooting if close enough; not used in final game, but works	
 	case 0:
 		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
 		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
@@ -1229,6 +1231,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		alienInstances[arg0].flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
 		break;
 
+	// unk 24 = 2 - running towards target- frequently used during cutscenes	
 	case 1:
 		if (alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT)
 		{
@@ -1243,7 +1246,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	case 2:
 		break;
 
-	// unk 24 = 4 - stand and shoot at player, warp away if HP gets low - used in Java/America encounters
+	// unk 24 = 4 - stand and shoot at player, warp away if HP gets low - used in Java 4, America 3 and 4 encounters
 	case 3:
 		if ((alienInstances[arg0].flags << 0xA) >= 0)
 		{
@@ -1277,7 +1280,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		}
 		break;
 
-	// unk 24 = 6 - standing in place bleeding until timer runs out or otherwise killed
+	// unk 24 = 6 - standing in place bleeding until timer runs out or otherwise killed; used during final comet standoff
 	case 5:
 		if (((D_80052A8C & 3) == 0) && ((gameState & 3) != 0))
 		{
@@ -1346,17 +1349,18 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	}
 }
 
-// AI - Cleanup wrapper
+// behavior unk4C on enemy specs for entry 0x23 in Greece - enemytype has string name "Daisy"
 void func_800ADFC0_BCF70(u8 arg0) {
 	func_800873A8_96358(arg0);
 }
 
-// AI - Cleanup wrapper
+// behavior unk48 on enemy specs for entry 0x23 in Greece - enemytype has string name "Daisy"
 void func_800ADFE8_BCF98(u8 arg0) {
 	func_800873A8_96358(arg0);
 }
 
 // AI - Escalate player proximity
+// unreferenced?
 void func_800AE010_BCFC0(u8 arg0) {
 	s16 dx;
 	s16 dz;
@@ -1416,19 +1420,23 @@ void AddToHumanKilledCount(s16 arg0) {
 }
 
 // US func_800AE1C0_BD170
+// only runs if a living human (not a dead one) is eaten by harvester
 void IncrementHumanHarvestedCount(void) {
 	D_8004816A += 1; // increase human meter
 	D_8004816E += 1; // increase "humans harvested" count
 }
 
-// AI - Switch all idle aliens
+// called if Siberia 1 stolen train mission is failed - turns any active humans into zombies by modifying unk24
 void func_800AE1EC_BD19C(void) {
 	s16 i;
-
+	// iterate through active alieninstances only for humans
 	for (i = 0; i < D_8014D507; i++) {
 		s32 idx = D_8014D408[i];
-		if (alienInstances[idx].unk24 == 0) {
-			func_800AD814_BC7C4(idx, 1, 0, 0);
+
+		if (alienInstances[idx].unk24 == 0) { // if a normal human in behavior case 0..
+			func_800AD814_BC7C4(idx, 1, 0, 0); // .. set its unk24 value to 1 = turns it into a zombie
+
+		// if case 3 (human carried by HCU), turn it to case 29- zombie being carried by HCU	
 		} else if (alienInstances[idx].unk24 == 3) {
 			alienInstances[idx].unk24 = 0x1D;
 		}

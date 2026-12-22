@@ -347,6 +347,7 @@ s32 func_8007956C_8851C(u8 arg0)
 	s32 typeFlags;
 	u32 activeCount;
 
+	// if alieninstances is full, or at 254 and trying to spawn Harvester or level boss, return unable to spawn them as multiple slots needed
 	activeCount = D_8014ECC8;
 	if ((activeCount == 0xFF) || ((activeCount >= 0xFE) && ((arg0 == 0x19) || (arg0 == 0x1B))))
 	{
@@ -354,7 +355,7 @@ s32 func_8007956C_8851C(u8 arg0)
 	}
 	if (currentLevel == LEVEL_COMET)
 	{
-		if (arg0 == 0x14)
+		if (arg0 == 0x14) // Scorpio miniboss
 		{
 			func_80088000_96FB0(-1);
 		}
@@ -511,9 +512,9 @@ void RemoveAlien(s32 arg0)
 	alien->typeIndex = 0;
 	D_8014ECC8--;
 	D_8014D308[D_8014ECC8] = arg0;
-	if ((typeIndex == ALIEN_TYPE_HARVESTER) || (typeIndex == ALIEN_TYPE_BOSS)) // if Harvester or Boss...
+	if ((typeIndex == ALIEN_TYPE_HARVESTER) || (typeIndex == ALIEN_TYPE_BOSS))
 	{
-		RemoveAlien(alien->parentIndex); // recursive call of this func?
+		RemoveAlien(alien->parentIndex);
 	}
 	if (currentLevel == LEVEL_AMERICA)
 	{
@@ -970,6 +971,7 @@ void func_8007AA0C_899BC(void)
 
 // R on controller 2 debug prints current vehicle info + target info (if any)
 // Skipping this stops aliens/humans moving
+// part of main doGameplay loop - updateAliens?
 void func_8007AAEC_89A9C(void)
 {
 	VehicleInstance *vehicle;
@@ -1078,17 +1080,23 @@ void func_8007AAEC_89A9C(void)
 	}
 }
 
+// called thru updateAliens? (func not named yet) as part of main doGameplay loop
+// iterates through alieninstances to store counts of different alien groupings
+// D_8014D408 is an ordered index of where each active alien is in AlienInstances- all humans appear consecutively at the beginning, then hcus, and so on
+// each byte at D_8014D507/8/9/A store a cumulative count by category (s32 declaration seems wrong) 
+// example use of these counts: failed Siberia 1 train mission iterates through the D_8014D507 instances only, to turn humans into zombies
+
 void func_8007AF8C_89F3C(void)
 {
-	s32 countTypeA = 0;
-	s32 countTypeB = 0;
-	s32 countTypeC = 0;
-	s32 countTypeD = 0;
+	s32 countTypeA = 0; // humans/zombies
+	s32 countTypeB = 0; // HCUs and Mental HCUs
+	s32 countTypeC = 0; // all other alien types between 3 and 23, and 33+
+	s32 countTypeD = 0; // types 24-31
 	s32 idx;
 
 	for (idx = 0; idx < 0xFF; idx++)
 	{
-		if ((alienInstances[idx].typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13))
+		if ((alienInstances[idx].typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13)) // note there is actually no case 0x13 in the human behavior func anyway
 		{
 			countTypeA++;
 		}
@@ -3252,6 +3260,8 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 
 		if (arg1 == alienInstances[arg0].targetIndex) {
 			alienFlags = alienInstances[arg0].flags;
+
+			// for siberia oil rig mission, track humans entering hangman b and play sound effect
 			if (((alienFlags & ALIEN_FLAG_TARGET_VEHICLE) && !(alienFlags & ALIEN_FLAG_FOLLOWER_SLOT)) || (alienInstances[arg0].unk24 == 0x1B)) {
 				osSyncPrintf("Human enters\n");
 				if ((currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2)) {
@@ -6391,19 +6401,21 @@ void func_80089D04_98CB4(u8 arg0)
 			alienInstances[arg0].unk2C = 1; // ... death timer 1, return, no endgame/level win triggered
 			return;
 		}
+
+		// else on comet - scripted endgame seqeuence
 		alienInstances[arg0].unk2C = 0x7D00; // set death timer 32000 - unnecessarily high, would last over 20 minutes if not for credits etc
-		s0->unk24 = 7;						 // falls to his knees
+		s0->unk24 = 7;						 // change his behavior case- falls to his knees
 		if ((alienInstances[arg0].unk26 == 0) && (gameState & 3))
 		{
 			CreateSpurtEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x28, alienInstances[arg0].positionZ, 0, 0x7F, 0, 0x32, 3, 0x14, 0xFF, 0, 0xFF, 0, 0xFF);
 		}
 		func_80137468_146418(arg0, 0x26C);
-		func_800B034C_BF2FC(); // starts end of level handling?
+		func_800B034C_BF2FC(); // end of level callback scheduled- eventually leads to credits etc
 		return;
 	}
 	if (alienInstances[arg0].unk2C == 0x7CCE) // at death timer 31950 - about 2.5 seconds later
 	{
-		func_800BDDB4_CCD64(); // triggers visual effects - lightning, explosions, rings on ground
+		func_800BDDB4_CCD64(); // leads to visual effects - lightning, explosions, rings on ground
 	}
 	if ((!(D_80052A8C & 7)) && (gameState & 3))
 	{
@@ -6603,7 +6615,8 @@ void func_8008A3EC_9939C(u8 arg0) {
 			alienInstances[arg0].positionY--;
 		}
 	}
-
+	// explode humans in random directions based on how many harvester has eaten (unk24 value), with no apparent cap on number to spawn
+	// but in practice the chunk effect pool has a limited size, and seems a max of 12ish humans can be rendered at once for this
 	if ((alienInstances[arg0].unk2C == 0x10) && (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))) {
 		effectId = CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(alienTypes[alienInstances[arg0].typeIndex].collisionRadius / 2), 0);
 		for (i = 0; i < alienInstances[arg0].unk24; i++) {
@@ -7072,6 +7085,7 @@ void func_8008BF8C_9AF3C(u8 arg0)
 	}
 }
 
+// on-death func for helicopter enemies - "Hornet" and "Locust" in Java, America, Siberia
 void func_8008C0F8_9B0A8(u8 arg0)
 {
 	u8 typeEntry;
@@ -7135,6 +7149,7 @@ void func_8008C0F8_9B0A8(u8 arg0)
 	CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 4);
 }
 
+// one call only, thru Mutant on-death func
 void func_8008C428_9B3D8(u8 arg0)
 {
 	s16 sp56;
@@ -7183,6 +7198,8 @@ void func_8008C428_9B3D8(u8 arg0)
 	inst->animCounter = 0;
 }
 
+// only one call, thru a branch in Mutant on-death func after this
+// construct node sequence for animation used in java and america, but not greece?
 s8 func_8008C7B0_9B760(u8 arg0) {
 	s16 sp28[12];
 
@@ -7301,19 +7318,24 @@ void func_8008C8B8_9B868(u8 arg0) {
 	}
 }
 
+// next 4 funcs are wrappers for the same widely-used generic death func
+
 // on-death function called by Piranha in Greece and Java
 void func_8008CF50_9BF00(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x1C, 1, 2, 2);
 }
 
+// on-death function called by enemytype 0x23 in Greece - enemy has string name "Daisy"
 void func_8008CF8C_9BF3C(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x28, 2, 4, 3);
 }
 
+// unreferenced?
 void func_8008CFC8_9BF78(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x3C, 4, 7, 5);
 }
 
+// unreferenced?
 void func_8008D004_9BFB4(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x50, 6, 0xA, 8);
 }

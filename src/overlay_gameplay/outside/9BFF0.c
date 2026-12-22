@@ -211,6 +211,7 @@ Unk8014DD50 D_8013CB4C_14BAFC[] = {
 u32 D_8013CB6C_14BB1C = 0x00000034;
 
 // AI - Busy-state handler for parent-child flag handshake
+// unreferenced - guess this was HCU/harvester related based on nearby funcs
 void func_8008D040_9BFF0(u8 arg0)
 {
 	u8 new_var;
@@ -284,7 +285,7 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	return 0;
 }
 
-// HCU behavior - set target back to parent Harvester
+// HCU behavior - set target back to parent Harvester?
 void func_8008D3B0_9C360(u8 arg0)
 {
 	alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_OBJ;
@@ -293,6 +294,7 @@ void func_8008D3B0_9C360(u8 arg0)
 }
 
 // AI - Re-acquire target after cooldown
+// HCU behavior helper
 void func_8008D3F4_9C3A4(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[arg0];
@@ -307,6 +309,7 @@ void func_8008D3F4_9C3A4(u8 arg0)
 }
 
 // AI - Target selection logic (buildings, aliens, zones)
+// HCU behavior/targeting helper
 void func_8008D4A0_9C450(unsigned int arg0)
 {
 	s32 dummy;
@@ -362,6 +365,7 @@ void func_8008D634_9C5E4(u8 arg0)
 }
 
 // AI - Human capture/processing logic
+// HCU behavior helper
 void func_8008D71C_9C6CC(u32 arg0)
 {
 	s16 target;
@@ -433,7 +437,8 @@ void func_8008D71C_9C6CC(u32 arg0)
 	}
 }
 
-// Goliath/"Spyder" behavior - set unk25 parent to FF if parent harvester died?
+// Goliath/"Spyder" behavior - if parent (harvester) dies, set Goliath's parent to FF
+// changes Goliath's behavior to attack player instead of buildings etc
 s32 func_8008D978_9C928(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[arg0];
@@ -566,7 +571,7 @@ void func_8008DA24_9C9D4(u8 arg0)
 	alienInstances[arg0].positionZ = z;
 }
 
-// AI - General update tick with cooldown and collision
+// HCU behavior check
 void func_8008DEF4_9CEA4(u8 arg0)
 {
 	s32 var_t0;
@@ -633,9 +638,10 @@ void func_8008E0D8_9D088(u8 arg0)
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 }
 
-// HCU behavior/update specs.unk48 - used in all levels incl Comet
+// HCU behavior/update specs.unk48 - used in all levels, incl Comet though no HCUs are normally encounterd on Comet
 void func_8008E16C_9D11C(u8 arg0)
 {
+
 	s32 result;
 	func_8008DEF4_9CEA4(arg0);
 	func_80137468_146418(arg0, 0xB);
@@ -671,7 +677,7 @@ void func_8008E23C_9D1EC(u8 arg0)
 	}
 }
 
-// AI - Pathfinding movement via 2 nodes
+// Drone/ant behavior helper
 s32 func_8008E2B4_9D264(u8 arg0, s16 arg1, s16 arg2)
 {
 	s16 arr[2];
@@ -681,6 +687,7 @@ s32 func_8008E2B4_9D264(u8 arg0, s16 arg1, s16 arg2)
 }
 
 // AI - Check parent flag for player targeting
+// behavior/target helper called thru a few different flying enemies
 s32 func_8008E30C_9D2BC(u8 arg0, s32 arg1)
 {
 	u8 unk25 = alienInstances[arg0].parentIndex;
@@ -705,6 +712,7 @@ s32 func_8008E30C_9D2BC(u8 arg0, s32 arg1)
 }
 
 // AI - Check own UNKP flag for player targeting
+// only one call, thru unreferenced func_80093164_A2114
 s32 func_8008E3E8_9D398(u8 arg0)
 {
 	AlienInstance *inst = &alienInstances[arg0];
@@ -728,6 +736,7 @@ s32 func_8008E3E8_9D398(u8 arg0)
 }
 
 // AI - Detach from non-harvester parent and re-target
+// targeting helper called thru a few different enemies
 s32 func_8008E478_9D428(u8 arg0)
 {
 	u8 new_var;
@@ -744,6 +753,7 @@ s32 func_8008E478_9D428(u8 arg0)
 }
 
 // AI - Height-adjustment calculation for slopes
+// helper called thru several different enemies
 s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 {
 	s16 sp8E;
@@ -835,6 +845,7 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 }
 
 // AI - Vertical velocity/gravity update
+// helper called thru several different flying enemies
 void func_8008E978_9D928(u8 arg0, s32 arg1)
 {
 	s32 sp2C;
@@ -879,6 +890,7 @@ void func_8008E978_9D928(u8 arg0, s32 arg1)
 }
 
 // AI - Gravity with type-driven height offset
+// helper called thru several different enemies
 void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 {
 	s32 temp2;
@@ -938,12 +950,14 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 }
 
 // AI - Apply gravity using type height offset
+// helper called thru several different flying enemies
 void func_8008EDFC_9DDAC(u8 arg0)
 {
 	func_8008E978_9D928(arg0, alienTypes[alienInstances[arg0].typeIndex].bodyHeight);
 }
 
 // AI - Attach decals to alien path nodes
+// build body with nodes (wings?) called by several different flying enemies incl Siberia boss
 void func_8008EE5C_9DE0C(u8 arg0, s16 arg1, s16 arg2)
 {
 	func_80081E5C_90E0C(arg1);
@@ -958,6 +972,7 @@ void func_8008EE5C_9DE0C(u8 arg0, s16 arg1, s16 arg2)
 }
 
 // AI - Create single decal at first path node
+// called by several different flying type enemies
 void func_8008EF1C_9DECC(u8 arg0)
 {
 	s8 tmp = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
@@ -965,6 +980,7 @@ void func_8008EF1C_9DECC(u8 arg0)
 }
 
 // AI - Create chain of 4 decals on path nodes
+// unreferenced - extremely similar to the func two above this one - may have helped build a flying enemy?
 void func_8008EF7C_9DF2C(u8 arg0)
 {
 	s16 sp2E;
@@ -1142,7 +1158,7 @@ void func_8008F0BC_9E06C(u8 arg0, s32 arg1)
 	}
 }
 
-// Scout (flying mosquito bug type 0x03, also 0x0D and 0x22 in Siberia) behavior/targeting
+// Scout (flying mosquito bug type 0x03, also 0x0D and 0x22 in Siberia) behavior/targeting helper
 void func_8008F6C0_9E670(u8 arg0)
 {
 	u8 temp_a0;
@@ -1189,7 +1205,7 @@ void func_8008F818_9E7C8(u8 arg0)
 	}
 }
 
-// AI - Pathfinding to parent/owner
+// helper called thru Scout behavior
 void func_8008F8D4_9E884(u8 arg0, s16 arg1)
 {
 	s16 sp2C[2];
@@ -1301,10 +1317,10 @@ void func_8008F9E4_9E994(u8 arg0)
 	func_8008EF1C_9DECC(arg0);
 }
 
-// AI - Spawn a new alien instance from pool
+// only call is from unreferenced func_8008FD0C_9ECBC below this; unused Mental HCU enemy splitting itself in two
 u8 func_8008FC78_9EC28(u8 arg0)
 {
-	u8 result = func_8007956C_8851C(0x20) & 0xFF;
+	u8 result = func_8007956C_8851C(0x20) & 0xFF; // spawn type 0x20 - unused Mental HCU
 	if (result != 0xFF)
 	{
 		AlienInstance *newInst = &alienInstances[result];
@@ -1321,6 +1337,7 @@ u8 func_8008FC78_9EC28(u8 arg0)
 }
 
 // AI - Spawn two aliens in opposite directions
+// unreferenced - seems to be unused Mental HCU enemy splitting into two
 void func_8008FD0C_9ECBC(u8 arg0)
 {
 	u8 sp1F;
@@ -1352,7 +1369,7 @@ void func_8008FD0C_9ECBC(u8 arg0)
 	}
 }
 
-// AI - Spawn projectile/child alien
+// Harvester behavior helper
 s32 func_8008FE18_9EDC8(u8 arg0)
 {
 	u8 sp4F;
@@ -1388,7 +1405,7 @@ s32 func_8008FE18_9EDC8(u8 arg0)
 	return 0;
 }
 
-// AI - Calculate spawn offset from path node
+// called thru human behaviors case 3 when human is carried by HCU - animation/position helper?
 void func_8008FF54_9EF04(u8 arg0, s32 *arg1, s32 *arg2, s32 *arg3)
 {
 	s16 root;
@@ -1412,7 +1429,7 @@ void func_8008FF54_9EF04(u8 arg0, s32 *arg1, s32 *arg2, s32 *arg3)
 	func_80128428_1373D8(&alienInstances[arg0], (s16)x, (s16)y, (s16)z, arg1, arg2, arg3);
 }
 
-// AI - AI state machine for carried humans/companions
+// Harvester behavior helper
 void func_8009012C_9F0DC(u32 arg0)
 {
 	s32 radius;
@@ -1621,6 +1638,7 @@ void func_800908C4_9F874(u8 arg0)
 }
 
 // AI - Spawn spark/particle at a path node
+// not sure if AI description is accurate but called from about 10 other places
 void func_80090948_9F8F8(s16 arg0, u16 arg1)
 {
 	Unk8014DD50 sp20 = D_8013C9DC_14B98C;
@@ -1635,6 +1653,7 @@ void func_80090948_9F8F8(s16 arg0, u16 arg1)
 }
 
 // AI - Conditional spark effect based on speed
+// not sure if AI description is accurate, but this is called from 30ish different enemy behavior funcs
 void func_80090A6C_9FA1C(u8 arg0, s16 arg1, u16 arg2)
 {
 	Unk8014DD50 sp28;
@@ -1664,7 +1683,7 @@ void func_80090A6C_9FA1C(u8 arg0, s16 arg1, u16 arg2)
 	}
 }
 
-// AI - Face toward the player
+// Harvester behavior helper
 void func_80090C14_9FBC4(u8 arg0)
 {
 	s16 playerAngle;
@@ -1889,8 +1908,8 @@ void func_80091220_A01D0(u8 arg0)
 	}
 }
 
-// AI - Building targeting / Drone Hunter AI
 // US func_80091470_A0420 (src: GUESS, medium)
+// helper called by a few different enemies
 void DroneHunterStopTargetingBuilding(u8 arg0)
 {
 	u8 parentIdx;
@@ -1950,6 +1969,7 @@ void DroneHunterStopTargetingBuilding(u8 arg0)
 }
 
 // AI - Parent targeting helper
+// helper called by a few different enemies
 void func_8009170C_A06BC(u8 arg0)
 {
 	u8 unk25;
@@ -1966,6 +1986,7 @@ void func_8009170C_A06BC(u8 arg0)
 }
 
 // AI - Player proximity check
+// helper called thru Goliath behaviors
 s32 func_8009179C_A074C(u8 arg0, s32 arg1)
 {
 	if (((-(alienInstances[arg0].positionX - D_80052B34->positionX) <
@@ -2000,6 +2021,7 @@ s32 func_8009179C_A074C(u8 arg0, s32 arg1)
 }
 
 // AI - Set target-distance flag
+// helper called thru Goliath behaviors
 void func_800918E0_A0890(u8 arg0)
 {
 	AlienInstance *alien;
@@ -2097,6 +2119,7 @@ s32 func_800919C0_A0970(u8 arg0, u8 arg1)
 }
 
 // AI - Stun/reset alien
+// Goliath behavior helper
 void func_80091A78_A0A28(u8 arg0)
 {
 	alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKD;
@@ -2105,7 +2128,7 @@ void func_80091A78_A0A28(u8 arg0)
 	alienInstances[arg0].unk2C = 0x64;
 }
 
-// AI - Building attack/destruction
+// Goliath behavior helper
 s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 {
 	AlienInstance *temp_s0;
@@ -2174,7 +2197,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 	return 1;
 }
 
-// Goliath/"Spyder" behavior specs.unk4C
+// Goliath/"Spyder" behavior specs.unk4C - reused levels 1-4
 void func_80091E70_A0E20(u8 arg0)
 {
 	u8 specIndex = alienInstances[arg0].typeIndex;
@@ -2230,7 +2253,7 @@ void func_80091E70_A0E20(u8 arg0)
 	}
 }
 
-// Goliath/"Spyder" behavior specs.unk48
+// Goliath/"Spyder" behavior specs.unk48 - reused levels 1-4
 void func_800920C0_A1070(u8 arg0)
 {
 	u8 specIndex;
@@ -2456,7 +2479,7 @@ s32 func_80092A50_A1A00(s16 arg0, s16 arg1, s32 arg2)
 {
 	u8 result;
 	AlienInstance *ptr;
-	result = func_8007956C_8851C(0xA); // spawn 0xA = Doodlebug/Torabug depending on level
+	result = func_8007956C_8851C(0xA); // spawn 0xA = Doodlebug/Torabug depending on call from Greece or Java
 	if (result != 0xFF)
 	{
 		ptr = &alienInstances[result];
@@ -2489,7 +2512,7 @@ void SpawnBridgeDoodlebugs(void)
 	}
 }
 
-// set target for Doodlebug bridge attack in Greece?
+// Doodlebug targeting helper?
 void func_80092BBC_A1B6C(u8 arg0)
 {
 	s8 x = 0;
@@ -2602,7 +2625,7 @@ void func_80092DFC_A1DAC(u8 arg0)
 	}
 }
 
-// AI - Patrol alien update with rotation sync
+// Doodlebug behavior/updates specs.unk48 for Greece and Java types 
 void func_80092EF4_A1EA4(u8 arg0)
 {
 	u8 typeIndex;
@@ -2672,6 +2695,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 }
 
 // AI - Support alien update
+// only one call, thru unreferenced func immediately after this one
 void func_80093164_A2114(u8 arg0)
 {
 	func_8008076C_8F71C(arg0);
@@ -2694,6 +2718,7 @@ void func_80093164_A2114(u8 arg0)
 }
 
 // AI - Support + patrol hybrid update
+// unreferenced - not an obvious duplicate of another func from a level overlay
 void func_800932A8_A2258(u8 arg0)
 {
 	func_8008EDFC_9DDAC(arg0);
@@ -2837,7 +2862,7 @@ void func_80093438_A23E8(u8 arg0)
 	}
 }
 
-// AI - Turret/sentry AI
+// unreferenced - seems identical to func_802D8BAC_1916BC for Greece GunFlea behavior/updates
 void func_8009377C_A272C(u8 arg0)
 {
 	s16 dx;
@@ -2890,6 +2915,7 @@ void func_8009377C_A272C(u8 arg0)
 }
 
 // AI - Calculate heading from terrain samples
+// Flea behavior helper
 s16 func_8009395C_A290C(u8 arg0, s16 arg1)
 {
 	f32 sp24;
@@ -2908,7 +2934,7 @@ s16 func_8009395C_A290C(u8 arg0, s16 arg1)
 	return Atan2s(100.0f, (sp1E - sp1F));
 }
 
-// AI - Speed control from distance parameter
+// helper called thru Mutant behavior func
 void func_80093AE4_A2A94(u8 arg0, s32 arg1)
 {
 	u8 typeIdx;
@@ -3246,13 +3272,13 @@ void func_80093C7C_A2C2C(u8 arg0)
 	}
 }
 
-// AI - Simple collision update
+// Mutant behavior/updates specs.unk4C in Greece overlay - just wraps a different generic behavior func
 void func_800946A4_A3654(u8 arg0)
 {
 	func_8008735C_9630C(arg0);
 }
 
-// AI - Fall/jump state control
+// only one call thru func_8009490C_A38BC, an unreferenced duplicate Flea behavior handler
 s32 func_800946CC_A367C(u8 arg0, s32 arg1, s32 arg2)
 {
 	s32 result;
@@ -3295,7 +3321,7 @@ s32 func_800946CC_A367C(u8 arg0, s32 arg1, s32 arg2)
 	return result;
 }
 
-// AI - Vehicle collision check
+// only one call, thru the unreferenced func immediately below this one
 void func_80094808_A37B8(u8 arg0)
 {
 	s32 sp24;
@@ -3316,7 +3342,7 @@ void func_80094808_A37B8(u8 arg0)
 	}
 }
 
-// AI - Fall/vehicle eject handling
+// unreferenced - seems identical to func_802D7FC0_190AD0 and func_802D8830_1F1540 in Java, which both handle Flea enemy updates
 void func_8009490C_A38BC(u8 arg0)
 {
 	s16 sp3C[2];
@@ -3435,7 +3461,7 @@ void func_80094BE0_A3B90(u8 arg0)
 	}
 }
 
-// AI - Boss/mech animation sync
+// unreferenced - identical to func_802D738C_18FE9C in Greece overlay that handles behavior for turret enemy
 void func_80094DE0_A3D90(u8 arg0)
 {
 	s16 sp5E;
@@ -3527,13 +3553,13 @@ void func_80094DE0_A3D90(u8 arg0)
 	}
 }
 
-// AI - Standard update wrapper
+// unreferenced - wraps HCU behavior
 void func_800950A8_A4058(u8 arg0)
 {
 	func_8008E0D8_9D088(arg0);
 }
 
-// AI - Interaction update wrapper
+// unreferenced - wraps HCU behavior
 void func_800950D0_A4080(u8 arg0)
 {
 	func_8008E16C_9D11C(arg0);
