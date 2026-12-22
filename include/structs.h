@@ -1614,7 +1614,7 @@ typedef struct {
 	/* 0x5F */ s8 driverOffsetY;
 	/* 0x60 */ s8 driverOffsetZ;
 	/* 0x61 */ u8 maxFuel; // Max fuel (/ 0x100) ? (US unk61) (src: GUESS, high)
-	/* 0x62 */ u8 drivetrainType;
+	/* 0x62 */ u8 engineAudioProfile;
 	/* 0x63 */ u8 gun1PropIndex;
 	/* 0x64 */ u8 gun2PropIndex;
 	/* 0x65 */ u8 shadowSize;

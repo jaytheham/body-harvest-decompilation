@@ -4136,11 +4136,11 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 	delay = D_801409F0_Read;
 	vehicle->flags |= 1;
 	if (delay != 0) delay--;
-	gears = D_801408B4_14F864[type->drivetrainType];
+	gears = D_801408B4_14F864[type->engineAudioProfile];
 	D_8004DCC4 = vehicle->forwardSpeed * 16.0f;
 	D_8004DCC8 = maxSpeed;
 	D_801409F0_Begin = delay;
-	switch (type->drivetrainType) {
+	switch (type->engineAudioProfile) {
 	case 0: case 1: case 2:
 		gear = D_801409EC_Read;
 		D_8004DCC0 = D_8004DCC4 / gears[gear];
@@ -5132,7 +5132,7 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 				arg0->flags = (u16)(arg0->flags | VEHICLE_FLAG_AIRBORNE);
 				arg0->targetSurfaceClearance = (s16)(arg0->targetSurfaceClearance + 1);
 				MoveVehicleY(arg0, 1.0f);
-				if (arg1->drivetrainType == 5) {
+				if (arg1->engineAudioProfile == 5) {
 					func_801371B8_146168(arg0, 4, arg0->positionX, arg0->positionY, arg0->positionZ, -1.0f);
 				}
 			}
@@ -5593,7 +5593,7 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->yawVeloci
 			if ((f32) flightSpec->takeoffSpeed <= speedFactor) {
 				vehicle->flags = (u16) (vehicle->flags | VEHICLE_FLAG_AIRBORNE);
 				vehicle->targetSurfaceClearance = (s16) ((vehicle->positionY - func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ)) + 2);
-				if (type->drivetrainType == 5) {
+				if (type->engineAudioProfile == 5) {
 					func_800156C8_162C8(0x10);
 					func_801371B8_146168(vehicle, 4, vehicle->positionX, vehicle->positionY, vehicle->positionZ, -1.0f);
 				}
