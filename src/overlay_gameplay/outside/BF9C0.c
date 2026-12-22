@@ -26,24 +26,10 @@
 #pragma weak UpdateTerrainRingColors_S16 = UpdateTerrainRingColors
 
 #define RETAIL_TERRAIN_WIDTH 17
-#define TERRAIN_MAX_PATCH (TERRAIN_MAX_WIDTH + 1)
 #define TERRAIN_MAX_RING (TERRAIN_MAX_PATCH + 1)
-#define TERRAIN_PALETTE_COUNT 16
-#define TERRAIN_TEXTURES_PER_PALETTE 8
 #define TERRAIN_TILE_TOP_LEFT_FIRST 0x8000
 #define TERRAIN_TILE_STATE_MASK 0x6040
 #define TERRAIN_TILE_COARSE 0x0004
-
-typedef struct {
-	s16 next;
-	u16 vertex;
-	u16 flags;
-} TerrainDrawTile;
-
-typedef struct {
-	s16 first;
-	s16 last;
-} TerrainTextureBatch;
 
 /* Each tile needs at most two vertex loads, two tile setup commands and a triangle pair. */
 typedef struct {
@@ -2111,13 +2097,6 @@ static s32 visibleTerrainRect(u8 *slot, s16 x, s16 z, u16 size) {
 	return visible;
 }
 
-typedef struct {
-	TerrainTextureBatch batches[TERRAIN_PALETTE_COUNT][TERRAIN_TEXTURES_PER_PALETTE];
-	TerrainDrawTile *tiles;
-	s32 tileCount;
-	s32 roadCount;
-	s32 roadLimit;
-} TerrainDrawQueue;
 
 /* Shared plane bounds for squares of one size during an extended terrain draw. */
 typedef struct TerrainTileCone {
@@ -2281,7 +2260,7 @@ static void DrawCoarseTerrainQuad(Vtx *vertices, s32 quadrant) {
 	              indices[0], indices[4], indices[5], 0);
 }
 
-static void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
+void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *tile;
 	s32 palette, bucket, texture, index, next;
@@ -3253,6 +3232,7 @@ void DrawTileBuffer(u8 arg0) {
 	}
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	SetTerrainCombine();
+	DrawUnhiddenArenaTerrain(&queue, patch);
 	DrawTerrainTextureBatches(&queue, patch);
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);

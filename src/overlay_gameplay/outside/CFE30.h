@@ -390,6 +390,7 @@ s32 ShiftTerrainBaseColors(TerrainBaseColorShift *shift);
  * result, so 1 marks a patch as not visible. */
 #define RETAIL_TERRAIN_RING_SIZE 19
 #define TERRAIN_MAX_WIDTH (RETAIL_TERRAIN_RING_SIZE * TERRAIN_DISTANCE_MAX)
+#define TERRAIN_MAX_PATCH (TERRAIN_MAX_WIDTH + 1)
 #define TERRAIN_MAX_BLOCKS ((TERRAIN_MAX_WIDTH + 6) / 4)
 typedef struct TerrainVisibilityGrid {
 	s16 eyeX, eyeZ, yaw;
@@ -403,6 +404,30 @@ extern TerrainVisibilityGrid terrainVisibilityGrid;
 extern s32 sTerrainPatchSize;
 void prepareTerrainVisibility(void);
 void PrepareTerrainVisibilityInArena(void);
+
+/* The terrain tiles to draw, in a list per texture (BF9C0.c). */
+#define TERRAIN_PALETTE_COUNT 16
+#define TERRAIN_TEXTURES_PER_PALETTE 8
+typedef struct {
+	s16 next;
+	u16 vertex;
+	u16 flags;
+} TerrainDrawTile;
+
+typedef struct {
+	s16 first;
+	s16 last;
+} TerrainTextureBatch;
+
+typedef struct {
+	TerrainTextureBatch batches[TERRAIN_PALETTE_COUNT][TERRAIN_TEXTURES_PER_PALETTE];
+	TerrainDrawTile *tiles;
+	s32 tileCount;
+	s32 roadCount;
+	s32 roadLimit;
+} TerrainDrawQueue;
+void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices);
+void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices);
 
 #define ARENA_MAP_SIZE 96 /* tiles, a multiple of 32 */
 /* What PrepareTerrainVisibilityInArena knows of the boss arena. */

@@ -788,3 +788,20 @@ A temporary build then froze real frames (10 boss, 12 demo) and replayed their R
 ### Applied - RDP command FIFO in its own RDRAM bank
 Move the 128 KiB FIFO from 0x806C0000, which shares a 1 MiB bank with the third framebuffer and the expanded terrain's vertices, to 0x80500000, where nothing else that the RDP uses is.\
 One PAL boot each. RDP busy time fell from 48.39 to 48.03 ms/frame in the 8× alien demo and from 52.04 to 51.70 ms in the Greece boss benchmark (48.07 to 47.86 ms with the next change), and stayed at 24.8 ms in the standard demo. Moving the Z-buffer to a bank of its own as well, away from the level's models, gained nothing.
+
+### Applied - Boss arena terrain without depth reads
+Terrain can only be hidden by other terrain if a line of sight comes up through the back of a triangle on the way. `DrawUnhiddenArenaTerrain` (`CFE30.c`) finds the tiles with a triangle that faces away, notes how near the nearest one is in each of 64 columns of the view, and draws the tiles that none of them can hide first, writing depth but not comparing it. The rest are drawn as before. In an arena that leaves 89% of the terrain's scanline spans and 97% of its pixels without a depth read. It needs 2× terrain distance and is only used in boss fights: a simulation on the standard demo's hills would free 32% of the spans, for about as much CPU time as RDP time. No code address moved.\
+One PAL boot per build and arena:
+
+| Boss benchmark | RDP | CPU preparation | FPS |
+|---|---|---|---|
+| Greece | 52.04 → 48.07 ms | 32.6 → 35.3 ms | 15.70 → 15.98 |
+| Java | 49.31 → 45.17 ms | 36.5 → 39.3 ms | 16.47 → 16.54 |
+| America | 45.55 → 40.36 ms | 36.6 → 39.2 ms | 16.57 → 16.59 |
+| Siberia | 40.56 → 36.67 ms | 35.4 → 38.5 ms | 16.33 → 16.39 |
+
+These builds do not have the FIFO move. The RDP limits these fights, so the frame rate rises although the CPU does more.\
+In ares, 64 frames over the four arenas matched the control: 107 pixels of one differed by 2/31 or less, and 5 of another by up to 12/31.
+
+### Rejected - Cheaper tests for unhidden arena terrain
+Three versions of the above that need less CPU time, measured by the share of spans they free in ares. Sixteen fixed sectors instead of view columns: 48%. The view columns with whole runs of tiles tested at once: 70%. A convex bowl of tiles found once per fight, used while the eye is over the floor: 24%, because most spans are on the walls. Keeping a result for as long as the eye stays within half a tile and 6.6 degrees freed 83%, but the camera left that range on most of 40 traced updates.

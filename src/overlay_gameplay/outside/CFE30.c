@@ -13099,3 +13099,263 @@ const ModAlienLook *ModGetAlienTint(u8 type)
 
 	return ((look != NULL) && ((look->r | look->g | look->b) != 0)) ? look : NULL;
 }
+
+#define TERRAIN_VIEW_COLUMNS 64
+#define TERRAIN_ARENA_WIDTH (RETAIL_TERRAIN_RING_SIZE * 2)
+/* How far the eye must be above a triangle's plane for it to count as facing the camera, in heights
+ * (32 world units) with 8 fraction bits. */
+#define TERRAIN_FACING_MARGIN 64
+#define G_RM_OPA_SURF_Z_WRITE2 ((G_RM_ZB_OPA_SURF2) & ~Z_CMP)
+
+/* DrawUnhiddenArenaTerrain's view. Positions are in tiles of its window. */
+typedef struct ArenaView {
+	f32 eyeX, eyeZ, aheadX, aheadZ;
+	s32 eyeTileX, eyeTileZ;
+} ArenaView;
+
+/* The column of the view for the direction from the eye to a tile corner. Behind the eye, -1 on the
+ * left and TERRAIN_VIEW_COLUMNS on the right. */
+static s32 GetArenaViewColumn(const ArenaView *view, s32 cornerX, s32 cornerZ) {
+	f32 x = cornerX - view->eyeX;
+	f32 z = cornerZ - view->eyeZ;
+	f32 depth = x * view->aheadX + z * view->aheadZ;
+	f32 side = z * view->aheadX - x * view->aheadZ;
+
+	if (depth <= 0.0f) {
+		return (side < 0.0f) ? -1 : TERRAIN_VIEW_COLUMNS;
+	}
+	if (side >= depth) {
+		return TERRAIN_VIEW_COLUMNS - 1;
+	}
+	if (side <= -depth) {
+		return 0;
+	}
+	return side / depth * (TERRAIN_VIEW_COLUMNS / 2 - 1) + TERRAIN_VIEW_COLUMNS / 2;
+}
+
+/* The first and last columns of the view that a tile covers. */
+static void GetArenaTileColumns(const ArenaView *view, s32 x, s32 z, s32 *first, s32 *last) {
+	s32 stepX = x - view->eyeTileX;
+	s32 stepZ = z - view->eyeTileZ;
+	s32 a, b, swap;
+
+	*first = 0;
+	*last = TERRAIN_VIEW_COLUMNS - 1;
+	if (stepX == 0 && stepZ == 0) {
+		return;
+	}
+	/* The two corners at the edges of the tile as seen from the eye. */
+	if (stepX == 0) {
+		z += (stepZ < 0);
+		a = GetArenaViewColumn(view, x, z);
+		b = GetArenaViewColumn(view, x + 1, z);
+	} else if (stepZ == 0) {
+		x += (stepX < 0);
+		a = GetArenaViewColumn(view, x, z);
+		b = GetArenaViewColumn(view, x, z + 1);
+	} else if ((stepX ^ stepZ) >= 0) {
+		a = GetArenaViewColumn(view, x + 1, z);
+		b = GetArenaViewColumn(view, x, z + 1);
+	} else {
+		a = GetArenaViewColumn(view, x, z);
+		b = GetArenaViewColumn(view, x + 1, z + 1);
+	}
+	if (a > b) {
+		swap = a;
+		a = b;
+		b = swap;
+	}
+	if (a >= 0 && b < TERRAIN_VIEW_COLUMNS) {
+		*first = a;
+		*last = b;
+	} else if (a >= TERRAIN_VIEW_COLUMNS / 2 && a < TERRAIN_VIEW_COLUMNS) {
+		*first = a; /* reaches behind the eye on the right */
+	} else if (b >= 0 && b < TERRAIN_VIEW_COLUMNS / 2) {
+		*last = b; /* reaches behind the eye on the left */
+	}
+}
+
+/* In a boss arena, draw the terrain that no other terrain can hide without comparing depths, and
+ * leave the rest in the queue. Reading the depth buffer is about a third of the RDP's time for the
+ * terrain, and most of an arena is a bowl that faces the camera.
+ *
+ * A line from the eye that reaches the front of a triangle after going through other terrain must
+ * have come up through the back of one in between. Every tile it crosses is one more step away from
+ * the eye's tile, in x or in z. So a tile that faces the camera is hidden by nothing if no column of
+ * the view that it covers has a tile fewer steps away with a triangle that faces away. */
+void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices) {
+	TerrainDrawQueue unhidden;
+	TerrainTextureBatch *from, *to, *list, rest;
+	TerrainDrawTile *tile;
+	ArenaView view;
+	u8 begins[TERRAIN_ARENA_WIDTH], ends[TERRAIN_ARENA_WIDTH];
+	u8 nearestSlope[TERRAIN_VIEW_COLUMNS];
+	/* A bit per vertex number: tiles that face the camera, less those that may be hidden, and tiles
+	 * that do not face it. */
+	u32 isUnhidden[((TERRAIN_ARENA_WIDTH + 1) * (TERRAIN_ARENA_WIDTH + 1) + 31) / 32];
+	u32 isSlope[((TERRAIN_ARENA_WIDTH + 1) * (TERRAIN_ARENA_WIDTH + 1) + 31) / 32];
+	u32 hiddenBlocks;
+	const u32 *set;
+	const u16 *heights, *below;
+	f32 low, high, bound, a, b;
+	s32 eyeHeight, x, z, u, w, h00, h10, h01, h11, i, first, last, column, index, next, vertex, steps;
+	s32 fewestSteps = 255;
+	s32 patchSize = sTerrainPatchSize;
+	s32 end, near, reach;
+
+	/* The columns span 45 degrees to each side, so the view must not be wider than that. The heights
+	 * move while D_8014F838 is set, and GenerateTerrainVertexRing moves the vertices on the other
+	 * side of the water's surface, which is under the arenas. */
+	if (D_80052ACA != GAME_PHASE_BOSS || terrainDistanceMultiplier != 2 || cullDisabled != 0 ||
+		D_80149404 > 58 || D_8014F838 != 0 || D_801493CC != 0 || waterLevel > 70) {
+		return;
+	}
+	/* The eye SetupCameraMatrices gave to guLookAt. */
+	view.eyeX = (viewEyeQuarterUnits * 4.0f + 32768.0f) * (1.0f / 256.0f) - D_80151DD8.mapPosX;
+	view.eyeZ = (D_8016019C * 4.0f + 32768.0f) * (1.0f / 256.0f) - D_80151DD8.mapPosY;
+	eyeHeight = (s32)(D_80160198 * 32.0f) - D_8015273E * 32 - TERRAIN_FACING_MARGIN;
+	view.eyeTileX = (view.eyeX < 0.0f) ? -1 : (s32)view.eyeX;
+	view.eyeTileZ = (view.eyeZ < 0.0f) ? -1 : (s32)view.eyeZ;
+	if ((u32)view.eyeTileX >= patchSize - 1 || (u32)view.eyeTileZ >= patchSize - 1) {
+		return;
+	}
+	view.aheadX = coss(0x4000 - cameraViewYaw) * (1.0f / 32768.0f);
+	view.aheadZ = sins(0x4000 - cameraViewYaw) * (1.0f / 32768.0f);
+	bzero(isUnhidden, sizeof(isUnhidden));
+	bzero(isSlope, sizeof(isSlope));
+
+	/* Find the tiles that face the camera, and the fewest steps to one that does not. */
+	for (z = 0; z < patchSize - 1; z++) {
+		/* Skip tiles outside the columns: they are out of sight, and nothing in sight is behind them.
+		 * With a tile to spare, those are the ones whose middles are left of one 45 degree line, or
+		 * right of the other. */
+		low = 0.0f;
+		high = patchSize - 2;
+		for (i = 0; i < 2; i++) {
+			a = (i == 0) ? view.aheadX + view.aheadZ : view.aheadX - view.aheadZ;
+			b = (i == 0) ? view.aheadZ - view.aheadX : view.aheadX + view.aheadZ;
+			b = -1.5f - (z + 0.5f - view.eyeZ) * b;
+			if (a > 0.01f) {
+				bound = b / a + view.eyeX - 0.5f;
+				if (bound > low) {
+					low = bound;
+				}
+			} else if (a < -0.01f) {
+				bound = b / a + view.eyeX - 0.5f;
+				if (bound < high) {
+					high = bound;
+				}
+			}
+		}
+		begins[z] = x = low;
+		ends[z] = (high < low) ? x : (s32)high + 1;
+
+		/* The rim hides these 4x4 blocks, which are not in the queue. They are below its lowest point,
+		 * and a line of sight out of the arena is above that, so they hide nothing either. */
+		hiddenBlocks = 0;
+		i = (D_80151DD8.mapPosY + z - arenaMap.z) >> 2;
+		if (arenaMap.marked && (u32)i < ARENA_MAP_SIZE / 4) {
+			hiddenBlocks = arenaMap.hidden[i];
+		}
+		w = (s32)(view.eyeZ * 256.0f) - z * 256;
+		while (x < ends[z]) {
+			i = (D_80151DD8.mapPosX + x - arenaMap.x) >> 2;
+			end = MIN(x + 4 - ((D_80151DD8.mapPosX + x) & 3), ends[z]);
+			if ((u32)i < ARENA_MAP_SIZE / 4 && (hiddenBlocks & (1U << i))) {
+				x = end;
+				continue;
+			}
+			heights = (const u16 *)&D_8014F8A0[D_80151DD8.mapPosY + z][D_80151DD8.mapPosX + x];
+			below = heights + 256;
+			h10 = *heights & 63;
+			h11 = *below & 63;
+			u = (s32)(view.eyeX * 256.0f) - x * 256;
+			vertex = z * patchSize + x;
+			for (; x < end; x++, vertex++, u -= 256) {
+				h00 = h10;
+				h01 = h11;
+				h10 = *++heights & 63;
+				h11 = *++below & 63;
+				if ((h00 == h10 && h00 == h01 && h00 == h11) ? eyeHeight > h00 << 8 :
+					(eyeHeight > (h00 << 8) + (h10 - h00) * u + (h01 - h00) * w &&
+					eyeHeight > (h11 << 8) + (h01 - h11) * (256 - u) + (h10 - h11) * (256 - w))) {
+					isUnhidden[vertex >> 5] |= 1U << (vertex & 31);
+				} else {
+					isSlope[vertex >> 5] |= 1U << (vertex & 31);
+					steps = ABS(x - view.eyeTileX) + ABS(z - view.eyeTileZ);
+					if (steps < fewestSteps) {
+						fewestSteps = steps;
+					}
+				}
+			}
+		}
+	}
+
+	/* Only tiles farther than that can be hidden: compare them column by column. */
+	for (column = 0; column < TERRAIN_VIEW_COLUMNS; column++) {
+		nearestSlope[column] = 255;
+	}
+	for (i = 0; i < 2 && fewestSteps != 255; i++) {
+		set = (i == 0) ? isSlope : isUnhidden;
+		for (z = 0; z < patchSize - 1; z++) {
+			/* Tiles nearer than that are in the middle of the row. */
+			reach = fewestSteps - ABS(z - view.eyeTileZ);
+			near = view.eyeTileX - reach;
+			for (x = begins[z]; x < ends[z]; x++) {
+				if (x > near && x < view.eyeTileX + reach) {
+					x = view.eyeTileX + reach - 1;
+					continue;
+				}
+				vertex = z * patchSize + x;
+				if (!(set[vertex >> 5] & (1U << (vertex & 31)))) {
+					continue;
+				}
+				steps = ABS(x - view.eyeTileX) + ABS(z - view.eyeTileZ);
+				GetArenaTileColumns(&view, x, z, &first, &last);
+				for (column = first; column <= last; column++) {
+					if (steps > nearestSlope[column]) {
+						if (i == 1) {
+							isUnhidden[vertex >> 5] &= ~(1U << (vertex & 31));
+							break;
+						}
+					} else if (i == 0) {
+						nearestSlope[column] = steps;
+					}
+				}
+			}
+		}
+	}
+
+	/* Tiles outside the columns stay in the queue. */
+	unhidden = *queue;
+	from = &queue->batches[0][0];
+	to = &unhidden.batches[0][0];
+	for (i = 0; i < TERRAIN_PALETTE_COUNT * TERRAIN_TEXTURES_PER_PALETTE; i++, from++, to++) {
+		index = from->first;
+		if (index == 0) {
+			continue;
+		}
+		to->first = rest.first = 0;
+		do {
+			tile = &queue->tiles[index];
+			next = tile->next;
+			vertex = tile->vertex;
+			tile->next = 0;
+			list = (isUnhidden[vertex >> 5] & (1U << (vertex & 31))) ? to : &rest;
+			if (list->first) {
+				queue->tiles[list->last].next = index;
+			} else {
+				list->first = index;
+			}
+			list->last = index;
+			index = next;
+		} while (index);
+		from->first = rest.first;
+		from->last = rest.last;
+	}
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_OPA_SURF_Z_WRITE2);
+	DrawTerrainTextureBatches(&unhidden, vertices);
+	gDPPipeSync(displayListCursor++);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_ZB_OPA_SURF2);
+}
