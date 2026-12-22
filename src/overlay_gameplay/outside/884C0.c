@@ -1279,7 +1279,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	}
 
 	if ((typeIndex != ALIEN_HCU) && (typeIndex != ALIEN_MENTAL_HCU)) {
-		yOffset = alienInstances[arg0].unk4C;
+		yOffset = alienInstances[arg0].modelYOffset;
 		sp60.unk2 += yOffset;
 		if (!(type->flags & 0x4000)) {
 			sp60.unk0 -= yOffset;
@@ -1827,9 +1827,9 @@ void func_8007D690_8C640(void) {
 							}
 
 							D_8014DD50[alienInstances[alienIndex].rootComponentIndex].unk2 = ((f64) D_8014DD50[alienInstances[alienIndex].rootComponentIndex].unk2 -
-								((f64) (alienInstances[alienIndex].unk4C * bobScale) * 0.25));
-							alienInstances[alienIndex].unk4C = (((f64) (f32) sins(((alienIndex * 9) + D_80052A8C) << 10) / 32768.0) * 4.0);
-							D_8014DD50[alienInstances[alienIndex].rootComponentIndex].unk2 = (((f64) (alienInstances[alienIndex].unk4C * bobScale) * 0.25) +
+								((f64) (alienInstances[alienIndex].modelYOffset * bobScale) * 0.25));
+							alienInstances[alienIndex].modelYOffset = (((f64) (f32) sins(((alienIndex * 9) + D_80052A8C) << 10) / 32768.0) * 4.0);
+							D_8014DD50[alienInstances[alienIndex].rootComponentIndex].unk2 = (((f64) (alienInstances[alienIndex].modelYOffset * bobScale) * 0.25) +
 								(f64) D_8014DD50[alienInstances[alienIndex].rootComponentIndex].unk2);
 						}
 					}

@@ -4172,7 +4172,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 		if (alienInstances[arg0].unk48 != 0) {
 			if (alienInstances[arg0].unk48 >= 0xA1) {
 				phase = 0xC8 - alienInstances[arg0].unk48;
-				alienInstances[arg0].unk4C = (s16)((f32)sins((phase << 14) / 0x28) / 32768.0 * 10.0);
+				alienInstances[arg0].modelYOffset = (s16)((f32)sins((phase << 14) / 0x28) / 32768.0 * 10.0);
 				if (D_8014DD50[rootJoint].unk6Unsigned != 0) {
 					if (D_8014DD50[rootJoint].unk6Unsigned < 0x8000) {
 						D_8014DD50[rootJoint].unk6Unsigned -= 0x1F4;
@@ -4187,7 +4187,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 					func_80081C84_90C34(leftChildJoint, &D_802E2E68_2C5298);
 				}
 			} else if (alienInstances[arg0].unk48 < 0x29) {
-				alienInstances[arg0].unk4C = (s16)(-((f32)sins((alienInstances[arg0].unk48 << 14) / 0x28) / 32768.0) * 10.0);
+				alienInstances[arg0].modelYOffset = (s16)(-((f32)sins((alienInstances[arg0].unk48 << 14) / 0x28) / 32768.0) * 10.0);
 			} else {
 				phase = 0xA0 - alienInstances[arg0].unk48;
 				phase %= 20;
@@ -4201,7 +4201,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 					func_80081C84_90C34(leftJoint, &D_802E2E38_2C5268);
 					func_80081C84_90C34(leftChildJoint, &D_802E2E38_2C5268);
 					func_802DEDE4_2C1214(arg0);
-					alienInstances[arg0].unk4C -= 3;
+					alienInstances[arg0].modelYOffset -= 3;
 					CreateSpurtEffect((s16)((f32)worldX + sinComponent * 400.0f), (s16)worldY, (s16)((f32)worldZ + cosComponent * 400.0f), (s8)(s32)(127.0f * sinComponent), -30, (s32)(127.0f * cosComponent), 0xFF, 6, 0x10, 0x28, 0xF0, 0xC8, 0x14, 0xFF);
 					func_80137468_146418(arg0, 1);
 				}
@@ -4213,7 +4213,7 @@ void func_802DEFB4_2C13E4(u8 arg0) {
 			alienInstances[arg0].unk48--;
 		} else {
 			parent->flags &= ~ALIEN_FLAG_UNKG;
-			alienInstances[arg0].unk4C = 0;
+			alienInstances[arg0].modelYOffset = 0;
 		}
 	} else {
 		func_80081C84_90C34(leftJoint, &D_802E2E38_2C5268);

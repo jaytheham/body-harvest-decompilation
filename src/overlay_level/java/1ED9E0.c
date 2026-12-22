@@ -2469,7 +2469,7 @@ void func_802DB468_1F4178(u8 arg0) {
 				alien->unk2C--;
 			}
 			if ((alien->unk2C >= 9) && (alien->unk2C & 1)) {
-				alien->unk4C++;
+				alien->modelYOffset++;
 			}
 			if (alien->unk2C == 2) {
 				func_80128504_1374B4(alien, 0, &sp64.word, &sp60.word, &sp5C.word);
@@ -2482,10 +2482,10 @@ void func_802DB468_1F4178(u8 arg0) {
 				}
 			}
 			if (alien->unk2C < 3) {
-				alien->unk4C /= 2;
+				alien->modelYOffset /= 2;
 			}
 			if (alien->unk2C == 0) {
-				alien->unk4C = 0;
+				alien->modelYOffset = 0;
 				alien->flags &= ~ALIEN_FLAG_UNKE;
 			}
 		} else {
