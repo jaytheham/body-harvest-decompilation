@@ -1267,7 +1267,7 @@ void func_80118774_127724(void) {
 					specialBuildingSeen = 1;
 				}
 prepareBuilding:
-				if (building->hitPoints < (s8)building->unk10) {
+				if (building->hitPoints < (s8)building->previousHitPoints) {
 					SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 				}
 
@@ -1588,9 +1588,9 @@ renderBuilding:
 		if (revisiting) {
 			goto revisitBuildings;
 		}
-		if (building->hitPoints < (s8)building->unk10) {
+		if (building->hitPoints < (s8)building->previousHitPoints) {
 			SetWorldFog();
-			building->unk10 = building->hitPoints;
+			building->previousHitPoints = building->hitPoints;
 		}
 		building++;
 	}
@@ -2196,7 +2196,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 	x = building->xCoord;
 	z = building->zCoord;
 	y = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
-	if ((s8)building->unk10 >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
+	if ((s8)building->previousHitPoints >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
 		building->damageEffectTimer = 0xA;
 		if (func_80117464_126414(arg0)) {
 			if (radius < 0x82) {
@@ -2249,7 +2249,7 @@ s32 func_8011BEA0_12AE50(u8 arg0, s32 arg1) {
 		return 0;
 	}
 
-	building->unk10 = building->hitPoints;
+	building->previousHitPoints = building->hitPoints;
 	if (building->hitPoints > 0) {
 		if (arg1 < building->hitPoints) {
 			building->hitPoints = building->hitPoints - arg1;
@@ -2303,7 +2303,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 void DestroyBuilding(u8 arg0)
 {
 	buildingInstances[arg0].hitPoints = 0;
-	buildingInstances[arg0].unk10 = 0;
+	buildingInstances[arg0].previousHitPoints = 0;
 	func_8011BB94_12AB44(arg0, 1);
 }
 
