@@ -1647,7 +1647,7 @@ typedef struct {
 	/* 0x04 */ s16 takeoffSpeed;
 	/* 0x06 */ s16 verticalThrust;
 	/* 0x08 */ s16 maxLandingPitch;
-} WeaponSpecEntry; /* size = 0xA */
+} VehicleFlightSpec; /* size = 0xA */
 
 typedef struct {
 	/* 0x00 */ s16 xCoord;

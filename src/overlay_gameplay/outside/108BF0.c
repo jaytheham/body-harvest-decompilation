@@ -3727,7 +3727,7 @@ void func_80103E54_112E04(VehicleInstance *arg0, OSContPad *arg1) {
 // Helicopter (and plane?) controls.
 void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 	VehicleType *type;
-	WeaponSpecEntry *tableEntry;
+	VehicleFlightSpec *tableEntry;
 	f32 maxSteer;
 	s32 pad0;
 	f32 sp2C;
@@ -4587,7 +4587,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 
 void func_80107890_116840(VehicleInstance *arg0) {
 	VehicleType *typePtr;
-	WeaponSpecEntry *tableEntry;
+	VehicleFlightSpec *tableEntry;
 	s16 retVal;
 
 	typePtr = &vehicleTypes[arg0->typeIndex];
@@ -4758,7 +4758,7 @@ s16 func_801081AC_11715C(s16 arg0, s16 arg1) {
 
 void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 	f32 damping;
-	WeaponSpecEntry *tableEntry;
+	VehicleFlightSpec *tableEntry;
 	u8 pad0[8];
 	s16 counter;
 	s16 sp44;
@@ -5050,7 +5050,7 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 	s16 angularStep;
 	s16 headingCorrection;
 	f32 drag;
-	WeaponSpecEntry *flightSpec;
+	VehicleFlightSpec *flightSpec;
 	s32 vehicleIndex;
 	s16 flightSpecIndex;
 	s16 sinHeading;
@@ -5352,7 +5352,7 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 	f32 speedFactor;
 	f32 traction;
 	f32 motionValue;
-	WeaponSpecEntry *flightSpec;
+	VehicleFlightSpec *flightSpec;
 	f32 velocityX;
 	f32 velocityZ;
 	f32 speedMagnitude;
@@ -8271,7 +8271,7 @@ void func_80113248_1221F8(VehicleInstance *arg0) {
 // AI - Updates vehicle physics flags (airborne, bridge, water) based on terrain and height checks
 void func_80113310_1222C0(VehicleInstance *arg0) {
 	VehicleType *type;
-	WeaponSpecEntry *tableEntry;
+	VehicleFlightSpec *tableEntry;
 	s16 sp4E;
 	s16 sp4C;
 	s16 sp4A;
