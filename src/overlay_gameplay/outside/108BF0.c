@@ -7757,7 +7757,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 			spawn = bcPoints;
 			spawn = &spawn[buildingType->collisionVolumeIndex];
 
-			j = buildingType->unk1A[3];
+			j = buildingType->collisionVolumeCount;
 			if (j--) {
 				height = topHeight.signedValue;
 			do {
