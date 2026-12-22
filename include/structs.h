@@ -1396,7 +1396,7 @@ typedef struct {
 	/* 0x3E */ s16 acceleration;
 	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)
 	/* 0x42 */ s16 turnRate; // Turning speed? (US unk42) (src: GUESS, medium)
-	/* 0x44 */ void *unk44; // Pointer to head model/arrangment?
+	/* 0x44 */ void *componentTemplate;
 	/* 0x48 */ void (*updateCallback)(u8); // (US unk48) (src: GUESS, medium)
 	/* 0x4C */ void *tickCallback; // (US unk4C) (src: GUESS, medium)
 	/* 0x50 */ s8 unk50; // Legs modifier?

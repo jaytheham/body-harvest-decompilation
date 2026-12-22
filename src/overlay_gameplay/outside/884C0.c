@@ -573,8 +573,8 @@ s32 AddActiveObjectComponent(s32 arg0) {
 	D_8014DD50[idx].unkA = 0;
 	D_8014DD50[idx].unkD = -1;
 
-	if (alienTypes[type].unk44 != 0) {
-		D_8014DD50[idx].unkC = AllocateActiveObjectComponentTree((Unk8014DD50 *)alienTypes[type].unk44);
+	if (alienTypes[type].componentTemplate != 0) {
+		D_8014DD50[idx].unkC = AllocateActiveObjectComponentTree((Unk8014DD50 *)alienTypes[type].componentTemplate);
 	} else {
 		D_8014DD50[idx].unkC = -1;
 	}
@@ -1169,10 +1169,10 @@ void func_8007B20C_8A1BC(Unk8014DD50 *arg0) {
 void func_8007B2A0_8A250(u8 arg0)
 {
 	u8 typeIndex = alienInstances[arg0].typeIndex;
-	if (alienTypes[typeIndex].unk44 != NULL)
+	if (alienTypes[typeIndex].componentTemplate != NULL)
 	{
 		gSPSegment(displayListCursor++, 0x07, osVirtualToPhysical((void *)matrixCursor));
-		func_8007B20C_8A1BC((Unk8014DD50 *)alienTypes[typeIndex].unk44);
+		func_8007B20C_8A1BC((Unk8014DD50 *)alienTypes[typeIndex].componentTemplate);
 	}
 	gSPDisplayList(displayListCursor++, (Gfx *)alienTypes[typeIndex].modelDL);
 }
