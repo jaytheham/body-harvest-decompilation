@@ -1613,7 +1613,7 @@ typedef struct {
 	/* 0x64 */ u8 gun2PropIndex;
 	/* 0x65 */ u8 shadowSize;
 	/* 0x66 */ s16 steerPoint;
-	/* 0x68 */ s16 unk68;
+	/* 0x68 */ s16 enterSoundId;
 	/* 0x6A */ s16 unk6A;
 	union {
 		/* 0x6C */ u8 pad6C[0x4];

@@ -1451,7 +1451,7 @@ void func_800FD510_10C4C0(s32 arg0, s16 arg1) {
 	if ((D_80052B34->typeIndex != VEHICLE_ADAM) && (D_80052B34->fuel == 0) && ((currentLevel != LEVEL_JAVA) || (D_80052B34->typeIndex != VEHICLE_JAVA_ACK_ACK))) {
 		func_801371B8_146168(0, 0x37, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -1.0f);
 	} else {
-		func_801371B8_146168(0, type->unk68, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -1.0f);
+		func_801371B8_146168(0, type->enterSoundId, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -1.0f);
 	}
 
 	D_801591D8 = 0;
