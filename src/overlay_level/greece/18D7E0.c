@@ -2554,7 +2554,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 		else
 		{
 			alienTypes[27].defaultSpeed = 0x280;
-			alienTypes[27].unk10 = 0;
+			alienTypes[27].sideArmour = 0;
 			alienTypes[27].unk12 = 0;
 		}
 		{
