@@ -3605,7 +3605,7 @@ typedef struct {
 	/* 0x04 */ s16 blastRadius;
 	/* 0x06 */ s16 impulseStrength;
 	union {
-		/* 0x08 */ s32 unk8;
+		/* 0x08 */ s32 packedFlags;
 		struct {
 			s32 weaponFlags : 24;
 			s32 lightFlags : 8;

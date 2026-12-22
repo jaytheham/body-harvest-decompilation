@@ -155,7 +155,7 @@ s16 func_801225C4_131574(Projectile *arg0)
 	s32 index;
 	Unk8015F790 *trail;
 
-	if ((D_8015F9E8 >= 0x10) || (!((weaponTable[arg0->bulletType].unk8 >> 8) & 0x10))) {
+	if ((D_8015F9E8 >= 0x10) || (!((weaponTable[arg0->bulletType].packedFlags >> 8) & 0x10))) {
 		return -1;
 	}
 	D_8015F9E8++;
@@ -228,14 +228,14 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	entry->unk8 = (f32)sp76;
 
 	if (arg1->unkE != 0) {
-		if ((((s32)arg1->unk8 >> 8) & 8) != 0) {
+		if ((((s32)arg1->packedFlags >> 8) & 8) != 0) {
 			entry->unkC = 1.0f;
 		} else {
 			entry->unkC = 0.0f;
 		}
 		entry->unk10S16 = sp74; entry->unk12S16 = (s16)(s32)arg6; entry->unk14S16 = arg1->unk13; entry->unk18 = 0;
 	} else {
-		if ((((s32)arg1->unk8 >> 8) & 0x2000) != 0) {
+		if ((((s32)arg1->packedFlags >> 8) & 0x2000) != 0) {
 			entry->unkC = 1.0f;
 		} else {
 			entry->unkC = 0.0f;
@@ -262,14 +262,14 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	entry->bulletType = ((u32)arg1 - (u32)&weaponTable[0]) / sizeof(weaponTable[0]);
 	entry->unk24 = (s32)arg0;
 	entry->unk28 = (s16)((u16)arg1->range / (s32)arg1->unk13);
-	if ((weaponTable[entry->bulletType].unk8 >> 8) & 0x100) {
+	if ((weaponTable[entry->bulletType].packedFlags >> 8) & 0x100) {
 		entry->unk2A = func_801225C4_131574(entry);
 	}
 
 	entry->unk2E = 0;
 	entry->unk2C = 0;
 
-	if (((s32)arg1->unk8 >> 8) & 0x10000) {
+	if (((s32)arg1->packedFlags >> 8) & 0x10000) {
 		if (entry->bulletType == 0xC) {
 			entry->unk2E = (u8)func_800C21F0_D11A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 2);
 			func_800DEA08_ED9B8(sp7A, sp78, sp76, 0xF, 3, 1, 0x1E, 0xFF, 0xE1, 0xDC, 0xA0);
@@ -280,7 +280,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 		} else {
 			entry->unk2E = (u8)func_800C21F0_D11A0((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0);
 		}
-	} else if (((s32)arg1->unk8 >> 8) & 0x400000) {
+	} else if (((s32)arg1->packedFlags >> 8) & 0x400000) {
 		if (entry->bulletType == 0x6D) {
 			entry->unk2C = func_800DA450_E9400((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 5);
 		} else {
@@ -317,7 +317,7 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 			} else if (entry->bulletType == 0x28) {
 			}
 		}
-	} else if (((s32)arg1->unk8 >> 8) & 0x1000) {
+	} else if (((s32)arg1->packedFlags >> 8) & 0x1000) {
 		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->unk16 * 0xC) + 0x1E), arg1->unk16, 0);
 	} else {
 		if (entry->bulletType == 0x5C) {
@@ -408,11 +408,11 @@ void func_801238DC_13288C(s16 arg0) {
 	if (D_801591A8 == 0) {
 		building = &weaponTable[buildingIndex];
 
-		if (((building->unk8 >> 8) & 0x1000) || (buildingIndex == 0x5D)) {
+		if (((building->packedFlags >> 8) & 0x1000) || (buildingIndex == 0x5D)) {
 			KillPhotonEffect(D_8015EB90[arg0].unk2E);
 		}
 
-		if (((building->unk8 >> 8) << 9) < 0) {
+		if (((building->packedFlags >> 8) << 9) < 0) {
 			func_800D9C60_E8C10(D_8015EB90[arg0].unk2C);
 		}
 
@@ -1923,13 +1923,13 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 			break;
 		}
 
-		if (!(((building->unk8) >> 8) & 1) && (arg0->unk4 < waterLevel)) {
+		if (!(((building->packedFlags) >> 8) & 1) && (arg0->unk4 < waterLevel)) {
 			arg0->unk4 = waterLevel;
 			D_8015F9D0.unk8 = 2;
 			break;
 		}
 
-		if ((((building->unk8) >> 8) & 0x200) && ((f32)waterLevel < arg0->unk4)) {
+		if ((((building->packedFlags) >> 8) & 0x200) && ((f32)waterLevel < arg0->unk4)) {
 			arg0->unk4 = waterLevel;
 			D_8015F9D0.unk8 = 0xC;
 			break;
@@ -2270,7 +2270,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	hitZ = z - arg0->posZ;
 
 	if (arg0 == (EntityInstance *)D_80052B34) {
-		if ((y < waterLevel) && ((((s32)entry->unk8 >> 8) & 1) == 0)) {
+		if ((y < waterLevel) && ((((s32)entry->packedFlags >> 8) & 1) == 0)) {
 			D_80159320 |= 0x10000;
 			return NULL;
 		}
@@ -2309,7 +2309,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 	}
 
-	if ((entry->unk8 >> 8) & 0x4000) {
+	if ((entry->packedFlags >> 8) & 0x4000) {
 		arg2 = x;
 		arg3 = 0;
 		arg4 = z;
@@ -2338,7 +2338,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 	}
 
-	if (((entry->unk8 >> 8) & 6) && (entry->unk10 != 0) && (D_801591A8 == 0)) {
+	if (((entry->packedFlags >> 8) & 6) && (entry->unk10 != 0) && (D_801591A8 == 0)) {
 		arg2 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
 		arg3 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
 		arg4 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
@@ -2364,7 +2364,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		if ((entry->unk8 >> 8) & 0x100000) {
+		if ((entry->packedFlags >> 8) & 0x100000) {
 			CreateColoredLightningWithContactSparkEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 			func_801372B4_146264((s16)x, (s16)y, (s16)z, 7);
 
@@ -2391,17 +2391,17 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		}
 
-		if ((entry->unk8 >> 8) & 0x8000) {
+		if ((entry->packedFlags >> 8) & 0x8000) {
 			func_80125C48_134BF8((s16)x, (s16)y, (s16)z);
 
 		}
 
-		if (((entry->unk8 >> 8) & 0x20000) && (D_80052B34->typeIndex == VEHICLE_ADAM)) {
+		if (((entry->packedFlags >> 8) & 0x20000) && (D_80052B34->typeIndex == VEHICLE_ADAM)) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0x32);
 		}
 	}
 
-	if (((entry->unk8 >> 8) & 6) || ((D_801591A8 != 0) && !((entry->unk8 >> 8) & 8))) {
+	if (((entry->packedFlags >> 8) & 6) || ((D_801591A8 != 0) && !((entry->packedFlags >> 8) & 8))) {
 
 		func_80127D88_136D38((BuildingInstance *)entry, (VehicleInstance *)arg0, (s16)x, (s16)y, (s16)z, arg2, arg3, arg4);
 		if (D_801591A8 != 0) {
@@ -2409,7 +2409,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		if ((entry->unk8 >> 8) & 0x80) {
+		if ((entry->packedFlags >> 8) & 0x80) {
 			if ((spE6 != 0x2B) && (spE6 != 0x4F)) {
 				tx = D_8015F9D0.unk0 - x;
 				tz = D_8015F9D0.unk4 - z;
@@ -2462,9 +2462,9 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 					break;
 
 			}
-		} else if ((entry->unk8 >> 8) & 0x40000) {
+		} else if ((entry->packedFlags >> 8) & 0x40000) {
 			CreateLightningEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 3);
-		} else if (((entry->unk8 >> 8) & 6) && (spE6 != 0x67) && (func_800038E0_44E0() % 4)) {
+		} else if (((entry->packedFlags >> 8) & 6) && (spE6 != 0x67) && (func_800038E0_44E0() % 4)) {
 			func_80128E48_137DF8(x, y, z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 		}
 
@@ -2472,10 +2472,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 		spAC = 0;
-		if (((entry->unk8 >> 8) & 4) != 0) {
+		if (((entry->packedFlags >> 8) & 4) != 0) {
 			spAC = 7;
 		}
-		if (((entry->unk8 >> 8) & 0x80) != 0) {
+		if (((entry->packedFlags >> 8) & 0x80) != 0) {
 			spAC = 0xE;
 		}
 		angleX = x - D_8015F9D0.unk0;
@@ -2486,7 +2486,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		switch (D_8015F9D0.unk8 - 2) {
 			case 0:
 				spAC++;
-				if (((entry->unk8 >> 8) & 0x40) != 0) {
+				if (((entry->packedFlags >> 8) & 0x40) != 0) {
 					func_80137130_1460E0(0, 0xD4, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 				}
 				break;
@@ -2506,7 +2506,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				break;
 			case 11:
 				spAC += 2;
-				if (((entry->unk8 >> 8) & 0x40) != 0) {
+				if (((entry->packedFlags >> 8) & 0x40) != 0) {
 					func_80137130_1460E0(0, 0xD3, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 				}
 				func_800794F8_884A8(D_8015F9D0.unkC, (s16)(s32)entry->baseDamage);
@@ -2517,7 +2517,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 					func_80128288_137238(D_8015F9D0.vehicle, yaw, pitch, entry->impulseStrength);
 					func_80124C40_133BF0(D_8015F9D0.entity, impactDamage, D_8015F9D0.unk0, D_8015F9D0.unk4);
 				}
-				if (((entry->unk8 >> 8) & 0x40) != 0) {
+				if (((entry->packedFlags >> 8) & 0x40) != 0) {
 					func_80137130_1460E0(0, 0xD3, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 				}
 				break;
@@ -2588,7 +2588,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->baseDamage, entry->blastRadius, NULL);
-		if ((entry->unk8 >> 8) & 0x40000) {
+		if ((entry->packedFlags >> 8) & 0x40000) {
 			CreateLightningWithImpactBubbleEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
 			CreateExplosion(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, spAC);
@@ -2602,7 +2602,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		return NULL;
 	}
 
-	if ((((entry->unk8 >> 8) & 6) == 0) || ((D_801591A8 != 0) && (((entry->unk8 >> 8) & 8) != 0))) {
+	if ((((entry->packedFlags >> 8) & 6) == 0) || ((D_801591A8 != 0) && (((entry->packedFlags >> 8) & 8) != 0))) {
 
 		finalX = arg2 - x;
 		finalY = arg3 - y;
@@ -2623,7 +2623,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		if ((((s32)entry->unk8 >> 8) & 0x800) != 0) {
+		if ((((s32)entry->packedFlags >> 8) & 0x800) != 0) {
 			if (arg0 == (EntityInstance *)D_80052B34) {
 				s16 c;
 
@@ -2881,7 +2881,7 @@ void func_8012B26C_13A21C(void)
       {
         alive = 0;
       }
-      if (((weaponTable[projectile->bulletType].unk8 >> 8) & 8) != 0)
+      if (((weaponTable[projectile->bulletType].packedFlags >> 8) & 8) != 0)
       {
         projectile->unk14 -= 3.0f;
       }
@@ -2901,11 +2901,11 @@ void func_8012B26C_13A21C(void)
           func_800DFBA8_EEB58((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0xB4, 6);
         }
       }
-      if (((alive != 0) && (((((s32) entry->unk8) >> 8) & 1) == 0)) && (projectile->unk4 < ((f32) waterLevel)))
+      if (((alive != 0) && (((((s32) entry->packedFlags) >> 8) & 1) == 0)) && (projectile->unk4 < ((f32) waterLevel)))
       {
         alive = 0;
       }
-      if (((alive != 0) && (((((s32) entry->unk8) >> 8) & 0x200) != 0)) && (((f32) waterLevel) < projectile->unk4))
+      if (((alive != 0) && (((((s32) entry->packedFlags) >> 8) & 0x200) != 0)) && (((f32) waterLevel) < projectile->unk4))
       {
         projectile->unk4 = (f32) waterLevel;
       }
@@ -3088,7 +3088,7 @@ void func_8012B26C_13A21C(void)
       if (alive == 0)
       {
         func_80124170_133120((s16) projectile->unk0, groundY, (s16) projectile->unk8, entry->baseDamage, entry->blastRadius, NULL);
-        if (((((s32) entry->unk8) >> 8) & 0x400) == 0)
+        if (((((s32) entry->packedFlags) >> 8) & 0x400) == 0)
         {
           switch (projectile->bulletType)
           {
