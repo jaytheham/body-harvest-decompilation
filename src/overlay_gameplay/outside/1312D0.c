@@ -2338,10 +2338,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 	}
 
-	if (((entry->packedFlags >> 8) & 6) && (entry->unk10 != 0) && (D_801591A8 == 0)) {
-		arg2 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
-		arg3 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
-		arg4 += (func_800038E0_44E0() % entry->unk10) - (entry->unk10 >> 1);
+	if (((entry->packedFlags >> 8) & 6) && (entry->spread != 0) && (D_801591A8 == 0)) {
+		arg2 += (func_800038E0_44E0() % entry->spread) - (entry->spread >> 1);
+		arg3 += (func_800038E0_44E0() % entry->spread) - (entry->spread >> 1);
+		arg4 += (func_800038E0_44E0() % entry->spread) - (entry->spread >> 1);
 	}
 
 	if ((arg0 == (EntityInstance *)D_80052B34) && (entry == &weaponTable[20])) {
