@@ -2238,7 +2238,7 @@ void func_802D86D8_257E18(u8 arg0)
 	}
 	else
 	{
-		alienInstances[arg0].unkA += 0x4B;
+		alienInstances[arg0].pitch += 0x4B;
 		D_8014DD50[joints[10]].unkA = D_8014DD50[joints[10]].unkAUnsigned + 0x78;
 		alienInstances[arg0].speed = 0;
 		func_80137468_146418(arg0, 0x12);
@@ -2403,7 +2403,7 @@ void func_802D9510_258C50(u8 arg0) {
 	}
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF) {
 		func_80086164_95114(arg0, sp47);
-		alienInstances[arg0].unkA = D_8014DD50[sp47].unkAUnsigned;
+		alienInstances[arg0].pitch = D_8014DD50[sp47].unkAUnsigned;
 		alienInstances[arg0].speed = alienInstances[arg0].speed - 0xA0 < 0 ? 0 : alienInstances[arg0].speed - 0xA0;
 		if (alienInstances[arg0].unk3C == 0 ||
 			dx * dx + dz * dz < 0x57E40 ||
@@ -2443,15 +2443,15 @@ void func_802D99E4_259124(u8 arg0) {
 	sp6C = GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8;
 
 	alien->positionY = alien->unk48 + sp6C + 0x2D;
-	alien->unkA = 0;
+	alien->pitch = 0;
 	{
 		s32 sinVal;
 
 		sinVal = sins((u16)(((f32)alien->unk48 / -500.0f) * 32768.0f));
 		if (alien->unk26 == 0) {
-			alien->unkA = (s32)(-(f32)((f32)sinVal / 32768.0) * 6000.0f);
+			alien->pitch = (s32)(-(f32)((f32)sinVal / 32768.0) * 6000.0f);
 		} else {
-			alien->unkA = (s32)((f32)((f32)sinVal / 32768.0) * 6000.0f);
+			alien->pitch = (s32)((f32)((f32)sinVal / 32768.0) * 6000.0f);
 		}
 	}
 
@@ -2642,7 +2642,7 @@ void func_802DA520_259C60(u8 arg0) {
 	sp50 = func_80084E54_93E04(&alienInstances[arg0], D_80052B34);
 
 	alienInstances[arg0].positionY = alienInstances[arg0].unk48 + sp54 + 0x82;
-	alienInstances[arg0].unkA = -0x7D0;
+	alienInstances[arg0].pitch = -0x7D0;
 
 	func_80080A54_8FA04(arg0, D_80052B34->positionX, D_80052B34->positionZ);
 
@@ -3255,12 +3255,12 @@ void func_802DC244_25B984(u8 arg0) {
 		alienTypes[0x1B].defaultSpeed = 0x600;
 		alienTypes[0x1B].turnRate = 0x400;
 		func_8008064C_8F5FC(arg0);
-		if (((sp80 + 0x546) < alienInstances[arg0].positionY) || (alienInstances[arg0].unkA > 0)) {
-			if (alienInstances[arg0].unkA < 0x7830) {
-				alienInstances[arg0].unkA += 0x7D0;
+		if (((sp80 + 0x546) < alienInstances[arg0].positionY) || (alienInstances[arg0].pitch > 0)) {
+			if (alienInstances[arg0].pitch < 0x7830) {
+				alienInstances[arg0].pitch += 0x7D0;
 			}
 		}
-		if (alienInstances[arg0].unkA >= 0x7830) {
+		if (alienInstances[arg0].pitch >= 0x7830) {
 			parent->flags &= ~ALIEN_FLAG_UNKF;
 			parent->flags |= ALIEN_FLAG_UNKG;
 			alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
@@ -3297,8 +3297,8 @@ void func_802DC244_25B984(u8 arg0) {
 			alienInstances[arg0].unk1E = 0x32;
 		}
 	} else {
-		if (alienInstances[arg0].unkA > 0) {
-			alienInstances[arg0].unkA -= 0x7D0;
+		if (alienInstances[arg0].pitch > 0) {
+			alienInstances[arg0].pitch -= 0x7D0;
 		}
 		if ((alienInstances[arg0].unk1E < 0x28) && ((-1 != D_802E099C_2600DC) || (-1 != D_802E09A0_2600E0))) {
 			sp7C = (alienInstances[arg0].unk1E % 5) * 0x3333;
@@ -3870,7 +3870,7 @@ void func_802DDF50_25D690(u8 arg0) {
 		alien->speed = 0x600;
 	}
 
-	alien->unkA += 0xFA0;
+	alien->pitch += 0xFA0;
 	func_80137468_146418(arg0, 0x265);
 
 	callResult = GetTerrainHeightFixed(alien->positionX, alien->positionZ);

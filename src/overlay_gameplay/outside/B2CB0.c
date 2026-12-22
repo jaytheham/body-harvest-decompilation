@@ -619,22 +619,22 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 	{
 		amount = (s32)(((f32)delta / (f32)alienTypes[typeIndex].defaultSpeed) * 8000.0f * 2);
 		if (amount == 0 || alienInstances[arg0].speed >= (alienTypes[typeIndex].defaultSpeed - alienTypes[typeIndex].acceleration * 2)) {
-			if (alienInstances[arg0].unkA >= 0xFA1) {
-				alienInstances[arg0].unkA = alienInstances[arg0].unkA - 0xC8;
+			if (alienInstances[arg0].pitch >= 0xFA1) {
+				alienInstances[arg0].pitch = alienInstances[arg0].pitch - 0xC8;
 			}
 		} else {
-			alienInstances[arg0].unkA = alienInstances[arg0].unkA + amount;
+			alienInstances[arg0].pitch = alienInstances[arg0].pitch + amount;
 		}
 	}
-	if (alienInstances[arg0].unkA >= 0xFA1) {
-		alienInstances[arg0].unkA = alienInstances[arg0].unkA;
+	if (alienInstances[arg0].pitch >= 0xFA1) {
+		alienInstances[arg0].pitch = alienInstances[arg0].pitch;
 	} else {
-		alienInstances[arg0].unkA = 0xFA0;
+		alienInstances[arg0].pitch = 0xFA0;
 	}
-	if (alienInstances[arg0].unkA < 0x1F40) {
-		alienInstances[arg0].unkA = alienInstances[arg0].unkA;
+	if (alienInstances[arg0].pitch < 0x1F40) {
+		alienInstances[arg0].pitch = alienInstances[arg0].pitch;
 	} else {
-		alienInstances[arg0].unkA = 0x1F40;
+		alienInstances[arg0].pitch = 0x1F40;
 	}
 	{
 		terrainHeight = GetTerrainHeightFixed(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8;

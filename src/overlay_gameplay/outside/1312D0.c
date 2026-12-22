@@ -1833,7 +1833,7 @@ void func_80128428_1373D8(AlienInstance *arg0, s16 arg1, s16 arg2, s16 arg3, s32
 
 	sp30[0] = 0x4000 - arg0->facing;
 	sp30[1] = -arg0->roll;
-	sp30[2] = arg0->unkA;
+	sp30[2] = arg0->pitch;
 
 	if (((s8*)&arg0->unkC)[1] != -2) {
 		sp30[1] += arg0->unk44;

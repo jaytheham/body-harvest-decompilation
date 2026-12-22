@@ -1517,7 +1517,7 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	alien = &alienInstances[arg0];
 	sp24 = 0;
 
-	alien->unkA = func_8009395C_A290C(arg0, alien->facing);
+	alien->pitch = func_8009395C_A290C(arg0, alien->facing);
 	alien->roll = func_8009395C_A290C(arg0, alien->facing + 0x4000);
 
 	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
@@ -1684,7 +1684,7 @@ void func_802D8150_190C60(u8 arg0)
 		return;
 	}
 	alien->roll = (s16)(alien->roll + alien->targetZ);
-	alien->unkA = (s16)(alien->unkA + alien->targetX);
+	alien->pitch = (s16)(alien->pitch + alien->targetX);
 	if (alien->unk26 == 0)
 	{
 		CreateSmokePuffEffect(alien->positionX, alien->positionY, alien->positionZ, alien->unk24, 2);
@@ -1831,7 +1831,7 @@ void func_802D8898_1913A8(u8 arg0)
 					alienInstances[arg0].speed = alienInstances[arg0].speed + 0x10;
 				}
 				alienInstances[arg0].roll = (s16)(alienInstances[arg0].targetIndex << 8);
-				alienInstances[arg0].unkA = (s16)((-alienInstances[arg0].velocityY) * 4);
+				alienInstances[arg0].pitch = (s16)((-alienInstances[arg0].velocityY) * 4);
 				if (!(alienInstances[arg0].unk2C & 3))
 				{
 					func_800DEA08_ED9B8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xFA, 2, 2, 0x1E, 0xC8, 0x82, 0x82, 0x82);
@@ -2066,9 +2066,9 @@ void func_802D911C_191C2C(u8 arg0)
 	}
 	temp_v0 = D_8014DD50[alienInstances[arg0].unkC].unkC;
 	temp_v1 = D_8014DD50[temp_v0].unkD;
-	alienInstances[arg0].unkA = -alienInstances[arg0].velocityY * 8;
+	alienInstances[arg0].pitch = -alienInstances[arg0].velocityY * 8;
 
-	D_8014DD50[temp_v1].unkA = alienInstances[arg0].unkA;
+	D_8014DD50[temp_v1].unkA = alienInstances[arg0].pitch;
 	D_8014DD50[temp_v0].unk6 = (4000.0 * ((((f32)sins((arg0 + D_80052A8C) * 0x7D0))) / 32768.0));
 	D_8014DD50[temp_v1].unk6 = D_8014DD50[temp_v0].unk6Unsigned;
 	if (alienInstances[arg0].unk1E != 0)
@@ -2424,7 +2424,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 			if (((alienInstances[arg0].unk26 == 0) && (alienInstances[arg0].unk1E == 0)) && (!(parent->flags & ALIEN_FLAG_UNKG)))
 			{
 				alienInstances[arg0].unk26 = 0x19;
-				alienInstances[arg0].unkA = 0;
+				alienInstances[arg0].pitch = 0;
 				D_8014DD50[pathNode1].unk6 = 0;
 				D_8014DD50[pathNode2].unk6 = 0;
 			}
@@ -2448,13 +2448,13 @@ void func_802DA3EC_192EFC(u8 arg0)
 			if (phase >= 4)
 			{
 				inv = 9 - phase;
-				alienInstances[arg0].unkA = (-inv) * 500;
+				alienInstances[arg0].pitch = (-inv) * 500;
 				D_8014DD50[pathNode1].unk6 = (-inv) * 1000;
 				D_8014DD50[pathNode2].unk6 = inv * 1000;
 			}
 			else
 			{
-				alienInstances[arg0].unkA = (-phase) * 1000;
+				alienInstances[arg0].pitch = (-phase) * 1000;
 			}
 			if (phase == 1)
 			{
@@ -2471,7 +2471,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 		}
 		else
 		{
-			alienInstances[arg0].unkA = 500.0 * ((((f32)coss(65535.0f * (((f32)(alienInstances[arg0].unk26 % 4)) / 4))) / 32768.0) + 1.0);
+			alienInstances[arg0].pitch = 500.0 * ((((f32)coss(65535.0f * (((f32)(alienInstances[arg0].unk26 % 4)) / 4))) / 32768.0) + 1.0);
 			D_8014DD50[pathNode1].unk6 = (-alienInstances[arg0].unk26) * 0x177;
 			D_8014DD50[pathNode2].unk6 = alienInstances[arg0].unk26 * 0x177;
 		}
@@ -2536,7 +2536,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 	{
 		if (alienInstances[arg0].unk26 == 0)
 		{
-			alienInstances[arg0].unkA = 300.0 * (((f32)coss(D_80052A8C * 0x5CC60)) / 32768.0);
+			alienInstances[arg0].pitch = 300.0 * (((f32)coss(D_80052A8C * 0x5CC60)) / 32768.0);
 			D_8014DD50[pathNode1].unk6 = (u16)(65535.0 - (2000.0 * ((((f32)coss(D_80052A8C * 0x3A98)) / 32768.0) + 1.0)));
 			D_8014DD50[pathNode2].unk6 = (u16)(2000.0 * ((((f32)coss(D_80052A8C * 0x3A98)) / 32768.0) + 1.0));
 		}
@@ -3121,13 +3121,13 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 
 			if (alienInstances[arg0].unk2C >= 0xFA)
 			{
-				alienInstances[arg0].unkA -= 0xC8;
+				alienInstances[arg0].pitch -= 0xC8;
 				return;
 			}
 
 			if (alienInstances[arg0].unk2C < 0xBF)
 			{
-				alienInstances[arg0].unkA += 0xC8;
+				alienInstances[arg0].pitch += 0xC8;
 				return;
 			}
 

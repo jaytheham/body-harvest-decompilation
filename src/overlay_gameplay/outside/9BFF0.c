@@ -863,19 +863,19 @@ void func_8008E978_9D928(u8 arg0, s32 arg1)
 	}
 	if (alienInstances[arg0].positionY < arg1)
 	{
-		alienInstances[arg0].unkA -= 0x1F4;
+		alienInstances[arg0].pitch -= 0x1F4;
 	}
 	if (arg1 < alienInstances[arg0].positionY)
 	{
-		alienInstances[arg0].unkA += 0x1F4;
+		alienInstances[arg0].pitch += 0x1F4;
 	}
-	alienInstances[arg0].unkA *= 0.9;
+	alienInstances[arg0].pitch *= 0.9;
 	sp2C = -alienInstances[arg0].speed < alienInstances[arg0].speed ? alienInstances[arg0].speed : -alienInstances[arg0].speed;
 	if (sp2C < 0x301)
 	{
 		sp2C = 0x300;
 	}
-	alienInstances[arg0].velocityY = -((s16)(((f32)sins(alienInstances[arg0].unkA) / 32768.0) * sp2C));
+	alienInstances[arg0].velocityY = -((s16)(((f32)sins(alienInstances[arg0].pitch) / 32768.0) * sp2C));
 }
 
 // AI - Gravity with type-driven height offset
@@ -921,20 +921,20 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 	if (alienInstances[arg0].positionY < arg1)
 	{
 		factor = (((arg1 - alienInstances[arg0].positionY) / 160) > 1.0) ? (1.0) : ((arg1 - alienInstances[arg0].positionY) / 160);
-		alienInstances[arg0].unkA = alienInstances[arg0].unkA - (arg2 * factor);
+		alienInstances[arg0].pitch = alienInstances[arg0].pitch - (arg2 * factor);
 	}
 	if (arg1 < alienInstances[arg0].positionY)
 	{
 		factor = (((alienInstances[arg0].positionY - arg1) / 160) > 1.0) ? (1.0) : ((alienInstances[arg0].positionY - arg1) / 160);
-		alienInstances[arg0].unkA = alienInstances[arg0].unkA + (arg2 * factor);
+		alienInstances[arg0].pitch = alienInstances[arg0].pitch + (arg2 * factor);
 	}
-	alienInstances[arg0].unkA *= 0.9;
+	alienInstances[arg0].pitch *= 0.9;
 	temp2 = -alienInstances[arg0].speed < alienInstances[arg0].speed ? alienInstances[arg0].speed : -alienInstances[arg0].speed;
 	if (temp2 < 0x101)
 	{
 		temp2 = 0x100;
 	}
-	alienInstances[arg0].velocityY = -((s16)((((f32)sins(alienInstances[arg0].unkA)) / 32768.0) * temp2));
+	alienInstances[arg0].velocityY = -((s16)((((f32)sins(alienInstances[arg0].pitch)) / 32768.0) * temp2));
 }
 
 // AI - Apply gravity using type height offset
@@ -1249,7 +1249,7 @@ void func_8008F9E4_9E994(u8 arg0)
 		node3 = D_8014DD50[node2].unkD;
 		node4 = D_8014DD50[node3].unkD;
 		sp36 = D_8014DD50[node4].unkD;
-		tmpA = alienInstances[arg0].unkA;
+		tmpA = alienInstances[arg0].pitch;
 		tmpB = tmpA;
 
 		if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
@@ -1261,7 +1261,7 @@ void func_8008F9E4_9E994(u8 arg0)
 			sp24 = alienTypes[alienInstances[arg0].typeIndex].bodyHeight;
 		}
 
-		if ((tmpB >= alienInstances[arg0].unkA) || (alienInstances[arg0].collisionFlags & 1))
+		if ((tmpB >= alienInstances[arg0].pitch) || (alienInstances[arg0].collisionFlags & 1))
 		{
 			if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
 			{
@@ -3258,7 +3258,7 @@ s32 func_800946CC_A367C(u8 arg0, s32 arg1, s32 arg2)
 	s32 result;
 
 	result = 0;
-	alienInstances[arg0].unkA = func_8009395C_A290C(arg0, alienInstances[arg0].facing);
+	alienInstances[arg0].pitch = func_8009395C_A290C(arg0, alienInstances[arg0].facing);
 	alienInstances[arg0].roll = func_8009395C_A290C(arg0, (s16)(alienInstances[arg0].facing + 0x4000));
 	if (alienInstances[arg0].flags & ALIEN_FLAG_FALL)
 	{

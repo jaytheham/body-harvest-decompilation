@@ -1187,7 +1187,7 @@ typedef struct {
 	u8 alienIds[8];
   };
 	/* 0x08 */ s16 roll;
-	/* 0x0A */ s16 unkA; // Z orientation
+	/* 0x0A */ s16 pitch;
 	union {
 		/* 0x0C */ s16 unkC;
 		struct {

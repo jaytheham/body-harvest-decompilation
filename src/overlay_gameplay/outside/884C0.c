@@ -1021,7 +1021,7 @@ void func_8007AAEC_89A9C(void)
 				osSyncPrintf("Human type %d\n", (s32)alien->unk24);
 			}
 			osSyncPrintf("Posn %d,%d,%d\n", (s32)alien->positionX, alien->positionY, alien->positionZ);
-			osSyncPrintf("Orien %d,%d,%d\n", (s32)alien->facing, alien->unkA, alien->roll);
+			osSyncPrintf("Orien %d,%d,%d\n", (s32)alien->facing, alien->pitch, alien->roll);
 			osSyncPrintf("Direction %d\n", (s32)alien->direction);
 			osSyncPrintf("Desired Direction %d\n", (s32)alien->desiredDirection);
 			osSyncPrintf("Speed %d\n", (s32)alien->speed);
@@ -1266,7 +1266,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	sp70.unk4 = alienInstances[arg0].positionZ >> 2;
 	sp68.unk0 = 0x4000 - alienInstances[arg0].facing;
 	sp68.unk2 = alienInstances[arg0].roll + alienInstances[arg0].unk44;
-	sp68.unk4 = alienInstances[arg0].unkA + alienInstances[arg0].unk42;
+	sp68.unk4 = alienInstances[arg0].pitch + alienInstances[arg0].unk42;
 
 	if (!(alienInstances[arg0].flags & 0x40000000) && (alienTypes[typeIndex].flags & 0x80)) {
 		sp68.unk2 = (s16)(((f32)sins((D_80052A8C & 31) << 11) / 32768.0) * 512.0) + sp68.unk2;
@@ -1297,7 +1297,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	if ((alienInstances[arg0].flags & ALIEN_FLAG_DEAD) && (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU)) {
 		inst = &alienInstances[arg0];
 		sp68.unk2 = (func_800038E0_44E0() / 64) + inst->roll + inst->unk44;
-		sp68.unk4 = (func_800038E0_44E0() / 64) + inst->unkA + inst->unk42;
+		sp68.unk4 = (func_800038E0_44E0() / 64) + inst->pitch + inst->unk42;
 	}
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
@@ -1856,8 +1856,8 @@ void func_8007D690_8C640(void) {
 
 							if (alienTypes[typeIndex].flags & 0x8000) {
 
-								if (alienInstances[alienIndex].unkA < 0x3E80) {
-									alienInstances[alienIndex].unkA += 0x3E8;
+								if (alienInstances[alienIndex].pitch < 0x3E80) {
+									alienInstances[alienIndex].pitch += 0x3E8;
 								}
 
 								if (alienIndex > 0) {
@@ -1870,7 +1870,7 @@ void func_8007D690_8C640(void) {
 									}
 									workValue = (spinDirection = spinDirection) * 0 + spinDirection;
 								}
-								alienInstances[alienIndex].roll = (workValue * alienInstances[alienIndex].unkA) >> 3;
+								alienInstances[alienIndex].roll = (workValue * alienInstances[alienIndex].pitch) >> 3;
 							}
 
 							if ((alienInstances[alienIndex].flags & ALIEN_FLAG_Y) || (D_80052ACA == GAME_PHASE_BOSS)) {
@@ -1891,7 +1891,7 @@ void func_8007D690_8C640(void) {
 								alienInstances[alienIndex].flags &= ~ALIEN_FLAG_FALL;
 								alienInstances[alienIndex].positionY = groundHeight;
 								if (!(alienTypes[typeIndex].flags & 0x04000000)) {
-									alienInstances[alienIndex].unkA = 0;
+									alienInstances[alienIndex].pitch = 0;
 									alienInstances[alienIndex].speed = 0;
 									alienInstances[alienIndex].velocityY = 0;
 									alienInstances[alienIndex].direction = alienInstances[alienIndex].facing;
@@ -6597,8 +6597,8 @@ void func_8008A3EC_9939C(u8 arg0) {
 		scratch = &D_502D390;
 	}
 
-	if (alienInstances[arg0].unkA < 0xFA0) {
-		alienInstances[arg0].unkA += 0x64;
+	if (alienInstances[arg0].pitch < 0xFA0) {
+		alienInstances[arg0].pitch += 0x64;
 		if (alienInstances[arg0].unk2C >= 0x1F) {
 			alienInstances[arg0].positionY--;
 		}
@@ -7098,7 +7098,7 @@ void func_8008C0F8_9B0A8(u8 arg0)
 		return;
 	}
 	func_800A5554_B4504(arg0, 0x190, 0.02f, (s16)typeEntry);
-	alienInstances[arg0].unkA += 0x96;
+	alienInstances[arg0].pitch += 0x96;
 	alienInstances[arg0].velocityY += 0x20;
 	if (alienInstances[arg0].targetIndex != 0)
 	{

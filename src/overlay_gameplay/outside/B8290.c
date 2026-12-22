@@ -68,7 +68,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	}
 
 	rotX = parent->facing;
-	temp = parent->unkA;
+	temp = parent->pitch;
 	rotY = parent->roll;
 
 	alienInstances[arg0].positionX = parent->positionX;
@@ -76,7 +76,7 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	alienInstances[arg0].positionZ = parent->positionZ;
 	alienInstances[arg0].direction = parent->direction;
 	alienInstances[arg0].facing = rotX;
-	alienInstances[arg0].unkA = temp;
+	alienInstances[arg0].pitch = temp;
 	alienInstances[arg0].roll = rotY;
 
 	trig0 = coss(temp);
@@ -360,7 +360,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 1;
 			segmentCount = 6;
 			beamHeight = ((-phase) * 4) + 680;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 200.0);
+			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 200.0);
 			if ((func_800038E0_44E0() % (-4)) == 0)
 			{
 				emitDebris = 1;
@@ -372,7 +372,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 2;
 			segmentCount = 4;
 			beamHeight = ((-phase) * 4) + 680;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 400.0);
+			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 400.0);
 			if ((func_800038E0_44E0() % (-2)) == 0)
 			{
 				emitDebris = 1;
@@ -383,7 +383,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 4;
 			segmentCount = 3;
 			beamHeight = 320;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 800.0);
+			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 800.0);
 			emitDebris = 1;
 		}
 		if (emitDebris)
@@ -508,10 +508,10 @@ void func_800AA340_B92F0(u8 arg0) {
 			}
 			func_800E35E0_F2590(255);
 		}
-		phase = alien->unkA;
+		phase = alien->pitch;
 		if (phase < 3000)
 		{
-			alien->unkA = phase + 50;
+			alien->pitch = phase + 50;
 		}
 	}
 }
