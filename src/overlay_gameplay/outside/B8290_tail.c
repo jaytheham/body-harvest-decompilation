@@ -993,7 +993,7 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 		alienInstances[alienIdx].flags |= ALIEN_FLAG_UNKD;
 		alienInstances[alienIdx].stage = func_800B0F20_BFED0(xPos, zPos);
 		func_8011C680_12B630(alienIdx, buildingInstances[arg0].unk11);
-		targetBuilding = buildingInstances[arg0].unkE;
+		targetBuilding = buildingInstances[arg0].evacuationVehicleIndex;
 		if (targetBuilding != 0xFF)
 		{
 			alienInstances[alienIdx].targetIndex = targetBuilding;

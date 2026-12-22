@@ -632,7 +632,7 @@ void func_8011694C_1258FC(void) {
 			D_80048172++;
 		}
 
-		buildings.inst->unkE = 0xFF;
+		buildings.inst->evacuationVehicleIndex = 0xFF;
 		buildings.inst->unk11 = func_8011C594_12B544((u8) i);
 	}
 
@@ -2549,7 +2549,7 @@ void func_8011C770_12B720(s32 arg0, s32 arg1) {
 		if (entityIndex != -1) {
 			do {
 				building = &buildingInstances[entityIndex];
-				building->unkE = arg1;
+				building->evacuationVehicleIndex = arg1;
 				building->statusFlags |= 0x20;
 				count++;
 			} while ((entityIndex = func_8011C25C_12B20C((s8 *) zone, count)) != -1);

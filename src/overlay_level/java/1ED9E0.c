@@ -391,7 +391,7 @@ int func_802D57F4_1EE504(void) {
 		if (D_80157F8E == 5) {
 			osSyncPrintf("JAVA: Start humans exiting\n");
 			buildingInstances[38].statusFlags |= 0x20;
-			buildingInstances[38].unkE = 0x50;
+			buildingInstances[38].evacuationVehicleIndex = 0x50;
 		}
 		D_80157F8E++;
 		if (buildingInstances[38].humansInside == 0) {
