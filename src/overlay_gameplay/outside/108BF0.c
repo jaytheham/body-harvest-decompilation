@@ -2234,8 +2234,8 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 		D_80052B48.unk4 = (s16)(s32)(((f32)coss(((s16)D_80052A8C & 0x1F) << 11) / 32768.0) * 512.0) + D_80052B48.unk4;
 	}
 
-	if (typePtr->weaponIndex != 0) {
-		D_80052B40.unk2 += D_80140768_14F718[typePtr->weaponIndex].modelYOffset;
+	if (typePtr->flightSpecIndex != 0) {
+		D_80052B40.unk2 += D_80140768_14F718[typePtr->flightSpecIndex].modelYOffset;
 	}
 
 	if ((arg0->typeIndex == VEHICLE_AMERICA_MONSTER_BUG) && (currentLevel == LEVEL_AMERICA)) {
@@ -3740,7 +3740,7 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 	s32 absStickX;
 
 	type = &vehicleTypes[arg0->typeIndex];
-	tableEntry = &D_80140768_14F718[type->weaponIndex];
+	tableEntry = &D_80140768_14F718[type->flightSpecIndex];
 	maxSteer = vehicleTypes[arg0->typeIndex].maxSteer;
 
 	D_80158E5C = 0.0f;
@@ -4591,7 +4591,7 @@ void func_80107890_116840(VehicleInstance *arg0) {
 	s16 retVal;
 
 	typePtr = &vehicleTypes[arg0->typeIndex];
-	tableEntry = &D_80140768_14F718[typePtr->weaponIndex];
+	tableEntry = &D_80140768_14F718[typePtr->flightSpecIndex];
 
 	if (typePtr->typeFlags & 0x20000000) {
 		retVal = GetSurfaceSlopeAngle(arg0, arg0->facing, typePtr->length);
@@ -4774,7 +4774,7 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 	f64 velocityDamping;
 
 	damping = (f32) ((f64) arg1->damping * (1.0 / 256.0));
-	tableEntry = &D_80140768_14F718[arg1->weaponIndex];
+	tableEntry = &D_80140768_14F718[arg1->flightSpecIndex];
 	tableIndex = func_800FAE60_109E10(arg0);
 
 	if (IsShieldActive(2, (u8) (sp44 = func_800FAE60_109E10(arg0))) != 0) {
@@ -5050,9 +5050,9 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 	s16 angularStep;
 	s16 headingCorrection;
 	f32 drag;
-	WeaponSpecEntry *weaponSpec;
+	WeaponSpecEntry *flightSpec;
 	s32 vehicleIndex;
-	s16 weaponIndex;
+	s16 flightSpecIndex;
 	s16 sinHeading;
 	s16 cosHeading;
 
@@ -5124,11 +5124,11 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 	}
 
 	if (arg0 == D_80052B34) {
-		weaponSpec = D_80140768_14F718;
-		weaponIndex = arg1->weaponIndex;
-		if (weaponIndex != 0) {
-			weaponSpec = &weaponSpec[weaponIndex];
-			if ((f32)weaponSpec->takeoffSpeed <= GetVehicleGroundSpeed(arg0)) {
+		flightSpec = D_80140768_14F718;
+		flightSpecIndex = arg1->flightSpecIndex;
+		if (flightSpecIndex != 0) {
+			flightSpec = &flightSpec[flightSpecIndex];
+			if ((f32)flightSpec->takeoffSpeed <= GetVehicleGroundSpeed(arg0)) {
 				arg0->flags = (u16)(arg0->flags | VEHICLE_FLAG_AIRBORNE);
 				arg0->targetSurfaceClearance = (s16)(arg0->targetSurfaceClearance + 1);
 				MoveVehicleY(arg0, 1.0f);
@@ -5347,12 +5347,12 @@ void func_80109B74_118B24(VehicleInstance *arg0) {
 
 void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 	s16 angleValue;
-	u8 weaponIndex;
+	u8 flightSpecIndex;
 	s16 bridgeHeight;
 	f32 speedFactor;
 	f32 traction;
 	f32 motionValue;
-	WeaponSpecEntry *weaponSpec;
+	WeaponSpecEntry *flightSpec;
 	f32 velocityX;
 	f32 velocityZ;
 	f32 speedMagnitude;
@@ -5585,12 +5585,12 @@ pitchCorrection = (s32) ((((f64) (sqrtf(floatScratch) * (f32) vehicle->yawVeloci
 	}
 
 	if (vehicle == D_80052B34) {
-		weaponSpec = D_80140768_14F718;
-		weaponIndex = type->weaponIndex;
-		if (weaponIndex != 0) {
-			weaponSpec = &weaponSpec[weaponIndex];
+		flightSpec = D_80140768_14F718;
+		flightSpecIndex = type->flightSpecIndex;
+		if (flightSpecIndex != 0) {
+			flightSpec = &flightSpec[flightSpecIndex];
 			speedFactor = GetVehicleGroundSpeed(vehicle);
-			if ((f32) weaponSpec->takeoffSpeed <= speedFactor) {
+			if ((f32) flightSpec->takeoffSpeed <= speedFactor) {
 				vehicle->flags = (u16) (vehicle->flags | VEHICLE_FLAG_AIRBORNE);
 				vehicle->targetSurfaceClearance = (s16) ((vehicle->positionY - func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ)) + 2);
 				if (type->drivetrainType == 5) {
@@ -6972,7 +6972,7 @@ void func_8010F5D8_11E588(VehicleInstance *arg0) {
 	s32 neg;
 	s32 val;
 
-	temp_v0 = vehicleTypes[arg0->typeIndex].weaponIndex;
+	temp_v0 = vehicleTypes[arg0->typeIndex].flightSpecIndex;
 	if (temp_v0 != 0 && D_80140768_14F718[temp_v0].minFlightSpeed > 0) {
 		speed = arg0->speed;
 		neg = -speed;
@@ -8280,7 +8280,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 	s32 wasAboveWater;
 
 	type = &vehicleTypes[arg0->typeIndex];
-	tableEntry = &D_80140768_14F718[type->weaponIndex];
+	tableEntry = &D_80140768_14F718[type->flightSpecIndex];
 	wasAboveWater = waterLevel < arg0->positionY;
 
 	if ((arg0->typeIndex == VEHICLE_ADAM) || (type->typeFlags & 0x20000000)) {
@@ -8873,7 +8873,7 @@ void UpdateVehicles(void) {
 							if (scratch != 0) {
 								if (vehicle->typeIndex == VEHICLE_ADAM) {
 									func_80108D80_117D30(vehicle, type);
-								} else if ((type->typeFlags & 0x10000000) && (type->weaponIndex != 0)) {
+								} else if ((type->typeFlags & 0x10000000) && (type->flightSpecIndex != 0)) {
 									func_801081F0_1171A0(vehicle, type);
 								} else {
 									func_80109370_118320(vehicle, type);

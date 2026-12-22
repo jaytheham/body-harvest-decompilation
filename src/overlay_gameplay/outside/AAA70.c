@@ -2342,7 +2342,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 
 			func_800A2D98_B1D48(D_8013D5D0_14C580.halves.low, D_8013D5D4_14C584.halves.low, D_8013D5D8_14C588.halves.low, alpha);
 
-			if (type->weaponIndex != 0) {
+			if (type->flightSpecIndex != 0) {
 				marker--;
 			} else {
 				marker = 1;
