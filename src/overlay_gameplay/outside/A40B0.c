@@ -60,7 +60,7 @@ DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Shadow Size", (s32)vehicleTypes, (s32)&vehicleTypes[0].pad65, 0, 255, 3, 0, 0x00000000},
 	{"Shadow X", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowWidth, 0, 1000, 3, 0, 0x00000000},
 	{"Shadow Z", (s32)vehicleTypes, (s32)&vehicleTypes[0].shadowDepth, 0, 255, 3, 0, 0x00000000},
-	{"Collision type", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk16, 0, 3, 3, 0, 0x00000000},
+	{"Collision type", (s32)vehicleTypes, (s32)&vehicleTypes[0].collisionType, 0, 3, 3, 0, 0x00000000},
 	{"Red", (s32)&D_80047743, 0x00000000, 0, 255, 4, 0, 0x00000000},
 	{"Green", (s32)&D_80047744, 0x00000000, 0, 255, 4, 0, 0x00000000},
 	{"Blue", (s32)&D_80047745, 0x00000000, 0, 255, 4, 0, 0x00000000},

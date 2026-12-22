@@ -1553,7 +1553,7 @@ typedef struct {
 	/* 0x10 */ s16 sideArmour;
 	/* 0x12 */ s16 rearArmour;
 	/* 0x14 */ u16 penalty;
-	/* 0x16 */ u8 unk16;
+	/* 0x16 */ u8 collisionType;
 	/* 0x17 */ u8 pad17;
 	union {
 		/* 0x18 */ s32 nameIndex; // string table index for vehicle name (US unk18) (src: EXE, high)

@@ -1140,7 +1140,7 @@ void func_800FCA5C_10BA0C(void) {
 		for (typeWalker = &vehicleTypes[0x14]; typeWalker-- >= &vehicleTypes[1];){
 			if ((currentLevel != LEVEL_AMERICA) || (typeWalker != &vehicleTypes[0xD])) {
 				squaredRadius = (f32)(SQ(typeWalker->unk34 >> 1) + SQ(typeWalker->unk36 >> 1));
-				if (typeWalker->unk16 != 1) {
+				if (typeWalker->collisionType != 1) {
 					squaredRadius += (f32)SQ(typeWalker->height >> 1);
 				}
 				typeWalker->collisionRadiusSquared = (s32)squaredRadius;
@@ -4570,7 +4570,7 @@ s32 func_801073FC_1163AC(VehicleInstance *arg0, VehicleInstance *arg1, s32 arg2,
 	sp4C = sqrtf((sp54 * sp54) + (sp50 * sp50));
 	if (sp50) {}
 	sp40 = (f32)sp6C->unk32 / (f32)(sp6C->unk32 + sp68->unk32);
-	if ((sp6C->unk16 == 1) || (sp68->unk16 == 1)) {
+	if ((sp6C->collisionType == 1) || (sp68->collisionType == 1)) {
 		sp4A = Atan2s((f32)(arg1->positionX - arg0->positionX), (f32)(arg1->positionZ - arg0->positionZ));
 		func_80102DDC_111D8C(arg0, sp4A, 0, -((f64)((1.0f - sp40) * sp4C) * 1.5));
 		func_80102DDC_111D8C(arg1, sp4A, 0, ((f64)(sp4C * sp40) * 1.5));
@@ -6059,7 +6059,7 @@ void UpdateVehicleCornerOffsets(VehicleInstance *arg0) {
 	if (arg0 != cornerOffsetsVehicle) {
 		D_80159D64 = &vehicleTypes[arg0->typeIndex];
 		cornerOffsetsVehicle = arg0;
-		if (D_80159D64->unk16 == 1) {
+		if (D_80159D64->collisionType == 1) {
 			D_80159D34 = (f32)(D_80159D64->unk36 >> 1);
 			D_80159D38 = 0.0f;
 			D_80159D3C = 0.0f;
@@ -6083,12 +6083,12 @@ void UpdateVehicleCornerOffsets(VehicleInstance *arg0) {
 		vehicleCornerOffsetZ[3] = neg38 + D_80159D40;
 		D_80159D14 = D_80159D18 = D_80159D1C = D_80159D20 = 0.0f;
 
-		if ((IsShieldActive(2, (u8)sp1E) != 0) || (D_80159D64->unk16 == 1)) {
+		if ((IsShieldActive(2, (u8)sp1E) != 0) || (D_80159D64->collisionType == 1)) {
 			D_80159D6C = 2;
 			temp_v0 = arg0->typeIndex;
 			if (temp_v0 == 0) {
 				D_80159D54 = 14.0f;
-			} else if (D_80159D64->unk16 == 1) {
+			} else if (D_80159D64->collisionType == 1) {
 				D_80159D54 = vehicleTypes[temp_v0].collisionRadius;
 			} else {
 				D_80159D54 = (f32)(vehicleTypes[temp_v0].collisionRadius * 1.2);
@@ -6159,12 +6159,12 @@ void func_8010CA38_11B9E8(VehicleInstance *arg0) {
 	vehicleCornerOffsetZ[7] = neg38 + D_80159D50;
 	D_80159D24 = D_80159D28 = D_80159D2C = D_80159D30 = 0.0f;
 
-	if ((IsShieldActive(2, (u8)sp1E) != 0) || (D_80159D68->unk16 == 1)) {
+	if ((IsShieldActive(2, (u8)sp1E) != 0) || (D_80159D68->collisionType == 1)) {
 		D_80159D70 = 2;
 		temp_v0 = arg0->typeIndex;
 		if (temp_v0 == 0) {
 			D_80159D58 = 14.0f;
-		} else if (D_80159D68->unk16 == 1) {
+		} else if (D_80159D68->collisionType == 1) {
 			D_80159D58 = vehicleTypes[temp_v0].collisionRadius;
 		} else {
 			D_80159D58 = (f32)(vehicleTypes[temp_v0].collisionRadius * 1.2);

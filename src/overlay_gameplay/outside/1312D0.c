@@ -1469,7 +1469,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					} else {
 					lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.vehicle->positionX, entity.vehicle->positionZ);
 					if (lineDist < data.vehicle->collisionRadiusSquared) {
-						switch (data.vehicle->unk16 & 0xF) {
+						switch (data.vehicle->collisionType & 0xF) {
 						case 0: {
 							ax = x - *arg4;
 							absZ = -ax;
@@ -2923,11 +2923,11 @@ void func_8012B26C_13A21C(void)
           {
             data.vehicle = &vehicleTypes[entity.vehicle->typeIndex];
             distance = SquareS16((s16) (entity.vehicle->positionX - projectile->unk0)) + SquareS16((s16) (entity.vehicle->positionZ - projectile->unk8));
-            if ((data.vehicle->unk16 & 0xF) == 0)
+            if ((data.vehicle->collisionType & 0xF) == 0)
             {
               distance += SquareS16((s16) (entity.vehicle->positionY - projectile->unk4));
             }
-            if (((distance < data.vehicle->collisionRadiusSquared) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->unk16 & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((UpdateVehicleCornerOffsets(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
+            if (((distance < data.vehicle->collisionRadiusSquared) && (entity.vehicle != ((VehicleInstance *) projectile->unk24))) && (((data.vehicle->collisionType & 0xF) != 2) || ((((!(projectile->unk4 < ((f32) entity.vehicle->positionY))) && (!(((f32) (entity.vehicle->positionY + data.vehicle->height)) < projectile->unk4))) && (((UpdateVehicleCornerOffsets(entity.vehicle), 1)) != 0)) && (func_8010CF7C_11BF2C((s16) projectile->unk0, (s16) projectile->unk8) != 0))))
             {
               hitAngleOrTop = (s16) (Atan2s(current, (f32) deltaZ) + 0x8000);
               alive = 0;
