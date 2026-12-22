@@ -399,7 +399,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->flags = type->typeFlags;
 	arg0->hitPoints = type->hitPoints;
 	arg0->unk14 = 0;
-	arg0->unk16 = 0;
+	arg0->bankYawVelocity = 0;
 	arg0->unk18 = 0;
 	arg0->targetRoll = 0;
 	arg0->targetPitch = 0;
@@ -4884,12 +4884,12 @@ void func_801081F0_1171A0(VehicleInstance *arg0, VehicleType *arg1) {
 	arg0->unk24 += temp_v0 / arg1->tension;
 	arg0->pitch = arg0->pitch + arg0->unk26;
 	arg0->roll = arg0->roll + arg0->unk24;
-	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->unk16;
+	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity;
 	arg0->unk26 = arg0->unk26 * damping;
 	arg0->unk24 = arg0->unk24 * damping;
 	velocityDamping = 0.9;
 	arg0->yawVelocity = arg0->yawVelocity * damping;
-	arg0->unk16 = arg0->unk16 * damping;
+	arg0->bankYawVelocity = arg0->bankYawVelocity * damping;
 	arg0->incrementX = (f32) ((f64) arg0->incrementX * velocityDamping);
 	arg0->incrementY = (f32) ((f64) arg0->incrementY * velocityDamping);
 	arg0->incrementZ = (f32) ((f64) arg0->incrementZ * velocityDamping);
@@ -4930,8 +4930,8 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 		arg0->incrementY = (f32)(arg0->incrementY - 3.0f);
 	}
 	arg0->pitch = (s16)(arg0->pitch + arg0->unk26);
-	arg0->facing = (s16)((arg0->facing + arg0->yawVelocity) + arg0->unk16);
-	arg0->unk16 = arg0->unk16 >> 1;
+	arg0->facing = (s16)((arg0->facing + arg0->yawVelocity) + arg0->bankYawVelocity);
+	arg0->bankYawVelocity = arg0->bankYawVelocity >> 1;
 	if (arg0->yawVelocity >= 0x7D1)
 	{
 		arg0->yawVelocity = 0x7D0;
@@ -4988,9 +4988,9 @@ void func_80108B48_117AF8(VehicleInstance *arg0) {
 	arg0->pitch = arg0->pitch + arg0->unk26;
 	arg0->yawVelocity += 0x28;
 	temp = arg0->yawVelocity;
-	yawStep = arg0->unk16;
+	yawStep = arg0->bankYawVelocity;
 	arg0->facing = arg0->facing + temp + yawStep;
-	arg0->unk16 = yawStep >> 1;
+	arg0->bankYawVelocity = yawStep >> 1;
 	if (D_80052A8C & 1) {
 		arg0->incrementY = arg0->incrementY - 1.0f;
 		temp = arg0->yawVelocity;
@@ -5020,8 +5020,8 @@ void func_80108B48_117AF8(VehicleInstance *arg0) {
 void func_80108CA8_117C58(VehicleInstance *arg0) {
 	arg0->roll = arg0->roll + arg0->unk24;
 	arg0->pitch = arg0->pitch + arg0->unk26;
-	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->unk16;
-	arg0->unk16 = arg0->unk16 >> 1;
+	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity;
+	arg0->bankYawVelocity = arg0->bankYawVelocity >> 1;
 	arg0->incrementY = arg0->incrementY - 1.0f;
 	if (arg0->yawVelocity >= 0x7D1) {
 		arg0->yawVelocity = 0x7D0;
@@ -5070,12 +5070,12 @@ void func_80108D80_117D30(VehicleInstance *arg0, VehicleType *arg1) {
 	angularStep = arg0->unk26;
 	arg0->pitch = (s16)(arg0->pitch + angularStep);
 	arg0->roll = (s16)(arg0->roll + arg0->unk24);
-	arg0->facing = (s16)(arg0->facing + arg0->yawVelocity + arg0->unk16);
+	arg0->facing = (s16)(arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity);
 
 	arg0->unk26 = (s16)(s32)((f32)angularStep * angularDamping);
 	arg0->unk24 = (s16)(s32)((f32)arg0->unk24 * angularDamping);
 	arg0->yawVelocity = (s16)(s32)((f32)arg0->yawVelocity * angularDamping);
-	arg0->unk16 = (s16)(s32)((f32)arg0->unk16 * angularDamping);
+	arg0->bankYawVelocity = (s16)(s32)((f32)arg0->bankYawVelocity * angularDamping);
 
 	arg0->incrementX = arg0->incrementX * drag;
 	arg0->incrementY = arg0->incrementY * drag;
@@ -5177,10 +5177,10 @@ void func_80109370_118320(VehicleInstance *arg0, VehicleType *arg1) {
 	arg0->roll = arg0->roll + arg0->unk24;
 	arg0->incrementY = arg0->incrementY - 5.0f;
 	arg0->incrementZ = arg0->incrementZ / temp_f0;
-	temp_v0 = arg0->unk16;
+	temp_v0 = arg0->bankYawVelocity;
 	arg0->pitch = arg0->pitch + arg0->unk26;
 	arg0->facing = arg0->facing + arg0->yawVelocity + temp_v0;
-	arg0->unk16 = temp_v0 >> 1;
+	arg0->bankYawVelocity = temp_v0 >> 1;
 	SetVehicleForwardSpeed(arg0, (f32)(arg0->speed >> 1));
 	if (arg0->incrementY < -20.0f) {
 		arg0->incrementY = -20.0f;
@@ -5255,9 +5255,9 @@ void func_801095BC_11856C(VehicleInstance *vehicle) {
 			}
 
 			if (vehicle->speed >= 0) {
-				vehicle->unk16 = -value;
+				vehicle->bankYawVelocity = -value;
 			} else {
-				vehicle->unk16 = value;
+				vehicle->bankYawVelocity = value;
 			}
 		}
 	}
@@ -5402,7 +5402,7 @@ void func_80109C84_118C34(VehicleInstance *vehicle, VehicleType *type) {
 	vehicle->unk24 += angleValue / type->tension;
 	vehicle->pitch = vehicle->pitch + vehicle->unk26;
 	vehicle->roll = vehicle->roll + vehicle->unk24;
-	vehicle->facing = vehicle->facing + vehicle->yawVelocity + vehicle->unk16;
+	vehicle->facing = vehicle->facing + vehicle->yawVelocity + vehicle->bankYawVelocity;
 	vehicle->unk26 = vehicle->unk26 * motionValue;
 	vehicle->unk24 = vehicle->unk24 * motionValue;
 	vehicle->yawVelocity = vehicle->yawVelocity * motionValue;
@@ -5756,11 +5756,11 @@ void func_8010B60C_11A5BC(VehicleInstance *arg0, VehicleType *arg1)
 
 	arg0->pitch = arg0->pitch + arg0->unk26;
 	arg0->roll = arg0->roll + arg0->unk24;
-	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->unk16;
+	arg0->facing = arg0->facing + arg0->yawVelocity + arg0->bankYawVelocity;
 	arg0->unk26 = arg0->unk26 * temp_f0;
 	arg0->unk24 = arg0->unk24 * temp_f0;
 	arg0->yawVelocity = arg0->yawVelocity * temp_f0;
-	arg0->unk16 = arg0->unk16 * temp_f0;
+	arg0->bankYawVelocity = arg0->bankYawVelocity * temp_f0;
 	SetVehicleForwardSpeed(arg0, arg0->forwardSpeed / 4);
 	arg0->incrementX = arg0->incrementX / 4;
 	arg0->incrementY = arg0->incrementY / 4;

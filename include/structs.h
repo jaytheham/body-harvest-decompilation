@@ -1018,7 +1018,7 @@ typedef struct {
 	/* 0x10 */ s16 elevation; // Elevation (US unk10) (src: EXE, high)
 	/* 0x12 */ s16 speed; // Speed (US unk12) (src: GUESS, high)
 	/* 0x14 */ s16 unk14;
-	/* 0x16 */ s16 unk16;
+	/* 0x16 */ s16 bankYawVelocity;
 	/* 0x18 */ s16 unk18;
 	/* 0x1A */ u8 typeIndex; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured) (US unk1A) (src: TRACE, high)
 	/* 0x1B */ u8 unk1B;
