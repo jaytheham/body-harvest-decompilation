@@ -1837,7 +1837,7 @@ void func_80128428_1373D8(AlienInstance *arg0, s16 arg1, s16 arg2, s16 arg3, s32
 
 	if (((s8*)&arg0->rootComponentIndex)[1] != -2) {
 		sp30[1] += arg0->unk44;
-		sp30[2] += arg0->unk42;
+		sp30[2] += arg0->pitchOffset;
 	}
 
 	func_800044D4_50D4(sp38, sp24, sp30);

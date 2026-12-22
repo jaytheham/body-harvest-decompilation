@@ -2208,7 +2208,7 @@ void func_802D8B18_31CC68(u8 arg0) {
 			if (func_800871CC_9617C(arg0, 0, 0) != 0) {
 				func_80137468_146418(actor, 0x25B);
 				alienInstances[arg0].unk1E = 0x28;
-				alienInstances[arg0].unk42 = -0x3000;
+				alienInstances[arg0].pitchOffset = -0x3000;
 			}
 		} else {
 			func_80137468_146418(actor, 0x1FA);
