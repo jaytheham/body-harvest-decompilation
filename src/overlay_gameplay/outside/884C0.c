@@ -5665,7 +5665,7 @@ void func_80087AFC_96AAC(u8 arg0)
 		if ((alienInstances[arg0].unk2C == 8) ||
 			(((alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) == 0) && ((alienInstances[arg0].unk2C & (~3)) == 0x20)))
 		{
-			if ((alienTypes[type_idx].unk16 & 0xF) == 1)
+			if ((alienTypes[type_idx].collisionFlags & 0xF) == 1)
 			{
 				CreateAlienSpawningBeamEffect(
 					alienInstances[arg0].positionX,

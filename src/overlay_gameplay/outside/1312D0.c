@@ -1555,7 +1555,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 			data.alien = &alienTypes[entity.alien->typeIndex];
 			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->positionX, entity.alien->positionZ);
 			if (lineDist < data.alien->collisionRadiusSquared) {
-				if ((data.alien->unk16 & 0xF) == 0) {
+				if ((data.alien->collisionFlags & 0xF) == 0) {
 					ax = x - *arg4;
 					dy = (-ax < ax) ? ax : -ax;
 					scratch = z - *arg6;
@@ -1572,11 +1572,11 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 				dx = (x - entity.alien->positionX) >> 2;
 					y = (arg2 - entity.alien->positionY) >> 2;
 				dz = (z - entity.alien->positionZ) >> 2;
-				if ((data.alien->unk16 & 0xF) == 1) {
+				if ((data.alien->collisionFlags & 0xF) == 1) {
 					ax = (s32)(((f32)(*arg5 - arg2)
 						* sqrtf((f32)((dx * dx) + (y * y) + (dz * dz)) / pathDistSq)) + (f32)arg2);
 					hitCoordinate = entity.alien->positionY;
-					if ((data.alien->unk16 & 0x10) != 0) {
+					if ((data.alien->collisionFlags & 0x10) != 0) {
 						hitCoordinate -= data.alien->unk38;
 					}
 					if ((ax < (hitCoordinate - 0x14)) || (ax > (entity.alien->positionY + data.alien->unk38 + 0x14))) {
@@ -3010,12 +3010,12 @@ void func_8012B26C_13A21C(void)
           }
           data.alien = &alienTypes[entity.alien->typeIndex];
           distance = SquareS16((s16) (entity.alien->positionX - projectile->unk0)) + SquareS16((s16) (entity.alien->positionZ - projectile->unk8));
-          if ((data.alien->unk16 & 0xF) == 0)
+          if ((data.alien->collisionFlags & 0xF) == 0)
           {
             distance += SquareS16((s16) (entity.alien->positionY - projectile->unk4));
           }
           testY = entity.alien->positionY;
-          if ((data.alien->unk16 & 0x10) != 0)
+          if ((data.alien->collisionFlags & 0x10) != 0)
           {
             testY -= data.alien->unk38;
           }
