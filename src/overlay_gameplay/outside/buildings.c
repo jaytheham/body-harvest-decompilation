@@ -1845,8 +1845,8 @@ void func_8011A604_1295B4(void) {
 			}
 		}
 
-		if (inst->unkC >= 2) {
-			inst->unkC--;
+		if (inst->damageEffectTimer >= 2) {
+			inst->damageEffectTimer--;
 			if (inst->hitPoints <= 0) {
 
 				x = inst->xCoord;
@@ -1860,7 +1860,7 @@ void func_8011A604_1295B4(void) {
 					maxSize = type->unk12;
 				}
 
-				inst->yCoord += ((inst->yCoord - yTerrain) - type->unk14) / inst->unkC;
+				inst->yCoord += ((inst->yCoord - yTerrain) - type->unk14) / inst->damageEffectTimer;
 
 				vecX = (f32) (x / 4) - D_80047954;
 				vecY = 0.0f;
@@ -1972,7 +1972,7 @@ void func_8011A604_1295B4(void) {
 					}
 
 					if (((inst->statusFlags) & 0x200) && (((u32) (entryId + D_80052A8C) % 80U) == 0)) {
-						inst->unkC = 0;
+						inst->damageEffectTimer = 0;
 						func_8011BEA0_12AE50((u8)entryId, 1);
 					}
 				} else if (inst->hitPoints < (type->unk19 >> 1)) {
@@ -1984,8 +1984,8 @@ void func_8011A604_1295B4(void) {
 			}
 		}
 
-		if (inst->unkC == 1) {
-			inst->unkC = 0;
+		if (inst->damageEffectTimer == 1) {
+			inst->damageEffectTimer = 0;
 		}
 
 		// spawn humans from building
@@ -2197,7 +2197,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 	z = building->zCoord;
 	y = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
 	if ((s8)building->unk10 >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
-		building->unkC = 0xA;
+		building->damageEffectTimer = 0xA;
 		if (func_80117464_126414(arg0)) {
 			if (radius < 0x82) {
 				radius = 0x82;
@@ -2215,7 +2215,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 		if (building->statusFlags & 0x10) {
 			func_800D3614_E25C4(arg0);
 		}
-		building->unkC = 0x23;
+		building->damageEffectTimer = 0x23;
 		if (func_80117464_126414(arg0)) {
 			if (radius < 0xA0) {
 				radius = 0xA0;
@@ -2237,7 +2237,7 @@ s32 func_8011BEA0_12AE50(u8 arg0, s32 arg1) {
 	BuildingInstance *building;
 
 	building = &buildingInstances[arg0];
-	if (building->unkC != 0) {
+	if (building->damageEffectTimer != 0) {
 		return 0;
 	}
 

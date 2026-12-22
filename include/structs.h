@@ -1666,7 +1666,7 @@ typedef struct {
 		struct { u32 padKeyStatus : 20; u32 keyId : 6; u32 padKeyLow : 6; };
 		struct { u32 padRotationHigh : 26; u32 rotationIndexWord : 4; u32 quarterTurn : 2; };
 	};
-	/* 0x0C */ u8 unkC;
+	/* 0x0C */ u8 damageEffectTimer;
 	/* 0x0D */ u8 unkD;
 	/* 0x0E */ u8 unkE;
 	/* 0x0F */ s8 hitPoints;
