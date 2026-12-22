@@ -3603,7 +3603,7 @@ typedef struct {
 	/* 0x00 */ s16 range;
 	/* 0x02 */ s16 baseDamage;
 	/* 0x04 */ s16 blastRadius;
-	s16 unk6; // recoil and knockback
+	/* 0x06 */ s16 impulseStrength;
 	union {
 		/* 0x08 */ s32 unk8;
 		struct {

@@ -4070,7 +4070,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 					D_80159320 |= 0x80000;
 					if (vehicle->weaponCooldownOrWreckAge == 0 && (currentControllerStates[0].button & BUTTON_Z)) {
 						D_80159236 = type->weapon2;
-						recoil = weaponTable[D_80159236].unk6 / ((type->mass >> 7) + 1);
+						recoil = weaponTable[D_80159236].impulseStrength / ((type->mass >> 7) + 1);
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
 						vehicle->pitchVelocity += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 						vehicle->rollVelocity += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);
@@ -4081,7 +4081,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			if (!(D_80159320 & 0x10000) && (arg1->button & 0x2000) && D_80050AD4 < 2 && D_80031414 == 0 && vehicle->weaponCooldownOrWreckAge == 0 && vehicle->typeIndex != VEHICLE_ADAM) {
 				if (D_80050AD4 == 0) D_80159236 = type->weapon1;
 				else D_80159236 = type->weapon2;
-				recoil = weaponTable[D_80159236].unk6 / ((type->mass >> 7) + 1);
+				recoil = weaponTable[D_80159236].impulseStrength / ((type->mass >> 7) + 1);
 				func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
 				vehicle->pitchVelocity += -((f32)coss(D_80052B2C->heading) / 32768.0) * (recoil << 4);
 				vehicle->rollVelocity += ((f32)sins(-D_80052B2C->heading) / 32768.0) * (recoil << 4);

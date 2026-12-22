@@ -2514,7 +2514,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			case 3:
 				spAC += 3;
 				if ((entry != &weaponTable[70]) || (D_80052B34 != ((volatile Unk8015F9D0 *)&D_8015F9D0)->vehicle)) {
-					func_80128288_137238(D_8015F9D0.vehicle, yaw, pitch, entry->unk6);
+					func_80128288_137238(D_8015F9D0.vehicle, yaw, pitch, entry->impulseStrength);
 					func_80124C40_133BF0(D_8015F9D0.entity, impactDamage, D_8015F9D0.unk0, D_8015F9D0.unk4);
 				}
 				if (((entry->unk8 >> 8) & 0x40) != 0) {
@@ -2931,7 +2931,7 @@ void func_8012B26C_13A21C(void)
             {
               hitAngleOrTop = (s16) (Atan2s(current, (f32) deltaZ) + 0x8000);
               alive = 0;
-              func_80128288_137238(entity.vehicle, hitAngleOrTop, (s16) (Atan2s(travel, sqrtf((f32) ((deltaX * deltaX) + (deltaZ * deltaZ)))) + 0x4000), entry->unk6);
+              func_80128288_137238(entity.vehicle, hitAngleOrTop, (s16) (Atan2s(travel, sqrtf((f32) ((deltaX * deltaX) + (deltaZ * deltaZ)))) + 0x4000), entry->impulseStrength);
               func_80124C40_133BF0((EntityInstance *) entity.vehicle, impactDamage, (s16) projectile->unk0, (s16) projectile->unk8);
               break;
             }
