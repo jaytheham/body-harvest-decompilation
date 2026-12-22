@@ -1261,7 +1261,7 @@ typedef struct {
 	/* 0x3F */ u8 missionSubjectId;
 	/* 0x40 */ s16 waterCounter; // Water counter? (US unk40) (src: EXE, high)
 	/* 0x42 */ s16 pitchOffset;
-	/* 0x44 */ s16 unk44;
+	/* 0x44 */ s16 rollOffset;
 	/* 0x46 */ u8 pad46;
 	/* 0x47 */ u8 collisionFlags; // Collision flags (US unk47) (src: EXE, high)
 	/* 0x48 */ s16 unk48;

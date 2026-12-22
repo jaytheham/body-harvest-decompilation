@@ -1265,7 +1265,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	sp70.unk2 = alienInstances[arg0].positionY >> 2;
 	sp70.unk4 = alienInstances[arg0].positionZ >> 2;
 	sp68.unk0 = 0x4000 - alienInstances[arg0].facing;
-	sp68.unk2 = alienInstances[arg0].roll + alienInstances[arg0].unk44;
+	sp68.unk2 = alienInstances[arg0].roll + alienInstances[arg0].rollOffset;
 	sp68.unk4 = alienInstances[arg0].pitch + alienInstances[arg0].pitchOffset;
 
 	if (!(alienInstances[arg0].flags & 0x40000000) && (alienTypes[typeIndex].flags & 0x80)) {
@@ -1296,7 +1296,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 	setRandomSeed(D_80052A8C);
 	if ((alienInstances[arg0].flags & ALIEN_FLAG_DEAD) && (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU)) {
 		inst = &alienInstances[arg0];
-		sp68.unk2 = (func_800038E0_44E0() / 64) + inst->roll + inst->unk44;
+		sp68.unk2 = (func_800038E0_44E0() / 64) + inst->roll + inst->rollOffset;
 		sp68.unk4 = (func_800038E0_44E0() / 64) + inst->pitch + inst->pitchOffset;
 	}
 
@@ -1805,8 +1805,8 @@ void func_8007D690_8C640(void) {
 					if (alienInstances[alienIndex].pitchOffset) {
 						alienInstances[alienIndex].pitchOffset = ((f64) alienInstances[alienIndex].pitchOffset * 0.95);
 					}
-					if (alienInstances[alienIndex].unk44) {
-						alienInstances[alienIndex].unk44 = ((f64) alienInstances[alienIndex].unk44 * 0.95);
+					if (alienInstances[alienIndex].rollOffset) {
+						alienInstances[alienIndex].rollOffset = ((f64) alienInstances[alienIndex].rollOffset * 0.95);
 					}
 
 					if (!(alienInstances[alienIndex].flags & ALIEN_FLAG_DEAD)) {
@@ -5872,18 +5872,18 @@ s32 func_80088154_97104(AlienInstance *arg0, s16 arg1, s16 arg2) {
 		knockbackScale = (s32)(arg1 << 0xF) / flagsOrDivisor;
 		arg0->pitchOffset = (s16)((f64)arg0->pitchOffset + ((f64)knockbackScale * ((f64)(f32)scratch / 32768.0)));
 		scratch = sins((u16)(arg2 - arg0->facing));
-		arg0->unk44 = (s16)((f64)arg0->unk44 + ((f64)knockbackScale * ((f64)(f32)scratch / 32768.0)));
+		arg0->rollOffset = (s16)((f64)arg0->rollOffset + ((f64)knockbackScale * ((f64)(f32)scratch / 32768.0)));
 		if (arg0->pitchOffset >= 0x1001) {
 			arg0->pitchOffset = 0x1000;
 		}
 		if (arg0->pitchOffset < -0x1000) {
 			arg0->pitchOffset = -0x1000;
 		}
-		if (arg0->unk44 >= 0x1001) {
-			arg0->unk44 = 0x1000;
+		if (arg0->rollOffset >= 0x1001) {
+			arg0->rollOffset = 0x1000;
 		}
-		if (arg0->unk44 < -0x1000) {
-			arg0->unk44 = -0x1000;
+		if (arg0->rollOffset < -0x1000) {
+			arg0->rollOffset = -0x1000;
 		}
 	}
 
