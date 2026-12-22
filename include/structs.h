@@ -1706,7 +1706,7 @@ typedef struct {
 		u8 pad0[0x10];
 		struct { void *model; void *damagedModel; u8 padModel[0x8]; };
 	};
-	/* 0x10 */ s16 unk10;
+	/* 0x10 */ s16 halfDepth;
 	/* 0x12 */ s16 unk12;
 	/* 0x14 */ s16 unk14;
 	/* 0x16 */ u8 pad16[0x3];
