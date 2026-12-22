@@ -1963,7 +1963,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 	}
 }
 
-// Black Adam animations controller? called by his behavior function
+// Black Adam animations controller? called by his behavior and on-death functions
 s32 func_800EF650_FE600(AlienInstance *arg0) {
 	s32 pad3[2];
 	s32 sp34;
@@ -2045,6 +2045,7 @@ s32 func_800EF650_FE600(AlienInstance *arg0) {
 }
 
 // AI - Builds the model-view matrix stack for an alien and draws its animated model
+// one call, thru func DrawComplexObjects
 void func_800EF9F0_FE9A0(s16 arg0)
 {
 	s32 modelDisplayList;

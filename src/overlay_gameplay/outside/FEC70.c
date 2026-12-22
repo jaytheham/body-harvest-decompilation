@@ -60,7 +60,8 @@ void func_800EFE50_FEE00(u8 arg0) {
 /// 5 = Raising Atlantis
 /// 6 = Dark Adam blowing up bridge
 /// 7 = Dark Adam blowing up planes
-/// 	
+/// 0x1B = siberia 1 train crashing into shield wall
+/// 0x1C = Black Adam stealing train in Siberia 1?	
 /// a2 = bool, pause gameplay while cutscene active?
 void func_800EFEB4_FEE64(void *arg0, s16 arg1, s32 arg2)
 {
