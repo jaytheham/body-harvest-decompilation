@@ -865,7 +865,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 		if (cornerZ1 < ALIEN_FIRST_COMBAT_TYPE || cornerZ1 == ALIEN_MENTAL_HCU) {
 			continue;
 		}
-		radius = alienTypes[cornerZ1].unkC;
+		radius = alienTypes[cornerZ1].collisionRadius;
 		if (alienInstances[alienId].positionX < maxX + radius &&
 			minX - radius < alienInstances[alienId].positionX &&
 			alienInstances[alienId].positionZ < maxZ + radius &&

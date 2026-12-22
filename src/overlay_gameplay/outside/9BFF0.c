@@ -2632,7 +2632,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 		}
 
 		func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &height);
-		if ((alienInstances[arg0].collisionFlags & 0xE) || ((alienInstances[arg0].positionY - alienTypes[typeIndex].unkC) < height))
+		if ((alienInstances[arg0].collisionFlags & 0xE) || ((alienInstances[arg0].positionY - alienTypes[typeIndex].collisionRadius) < height))
 		{
 			if (alienInstances[arg0].unk3F != 0xFF)
 			{
@@ -2647,7 +2647,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 			else
 			{
 				func_80124B5C_133B0C(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x320, 0x100);
-				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].unkC * 4, 0);
+				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[typeIndex].collisionRadius * 4, 0);
 			}
 		}
 	}
@@ -3308,7 +3308,7 @@ void func_80094808_A37B8(u8 arg0)
 	}
 	if (alien->unk2C == 0xE)
 	{
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].collisionRadius - alienTypes[alien->typeIndex].unkC;
+		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C))
 		{
 			alien->flags |= ALIEN_FLAG_UNKE;

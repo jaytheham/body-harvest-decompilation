@@ -464,9 +464,9 @@ void func_800AA340_B92F0(u8 arg0) {
 	{
 		if (phase == 80)
 		{
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].collisionRadius, 0);
 			func_800E35E0_F2590(255);
-			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
+			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].collisionRadius * 1.5), 80, 240, 120, 0);
 			phase = alien->unk2C;
 		}
 		if ((phase >= 41) && (phase < 70))
@@ -498,13 +498,13 @@ void func_800AA340_B92F0(u8 arg0) {
 			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
-				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].collisionRadius * 2), 8);
 				func_800B8D80_C7D30(depth, height, 1, 2);
 				func_800BED24_CDCD4();
 			}
 			else
 			{
-				CreateColoredExplosionEffect(depth, halfWidth, height, alienTypes[27].unkC, 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, alienTypes[27].collisionRadius, 8);
 			}
 			func_800E35E0_F2590(255);
 		}

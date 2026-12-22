@@ -10256,7 +10256,7 @@ void func_800E24B8_F1468(u8 arg0) {
 			alienInstances[arg0].positionX + (func_800038E0_44E0_U16() % 30) - 15,
 			waterLevel + 5,
 			alienInstances[arg0].positionZ + (func_800038E0_44E0_U16() % 30) - 15,
-			alienTypes[alienInstances[arg0].typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
+			alienTypes[alienInstances[arg0].typeIndex].collisionRadius / 2 + (func_800038E0_44E0_U16() % 20),
 			(func_800038E0_44E0_U16() % 10) + 50);
 	}
 }

@@ -1088,7 +1088,7 @@ void func_800F4DB0_103D60(void) {
 						if (alienInstances[walker->alienIdx].typeIndex != ALIEN_NULL) {
 							if (alienInstances[walker->alienIdx].flags & 0x600) {
 								FreeActiveObject(walker->alienIdx);
-								CreateColoredExplosionEffect(alienInstances[walker->alienIdx].positionX, alienInstances[walker->alienIdx].positionY, alienInstances[walker->alienIdx].positionZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].unkC, 0);
+								CreateColoredExplosionEffect(alienInstances[walker->alienIdx].positionX, alienInstances[walker->alienIdx].positionY, alienInstances[walker->alienIdx].positionZ, alienTypes[alienInstances[walker->alienIdx].typeIndex].collisionRadius, 0);
 								func_800F3038_101FE8(i);
 							} else {
 								RemoveAlien(walker->alienIdx);

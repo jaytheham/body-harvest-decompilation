@@ -6713,21 +6713,21 @@ s32 func_8010E684_11D634(VehicleInstance *arg0, AlienInstance *arg1) {
 	}
 
 	vehicleCornerOffsetX[4] =
-		(((f32)coss(arg0->facing) / 32768.0) * type->unkC) + arg1->positionX;
+		(((f32)coss(arg0->facing) / 32768.0) * type->collisionRadius) + arg1->positionX;
 	vehicleCornerOffsetZ[4] =
-		(((f32)sins(arg0->facing) / 32768.0) * type->unkC) + arg1->positionZ;
+		(((f32)sins(arg0->facing) / 32768.0) * type->collisionRadius) + arg1->positionZ;
 	vehicleCornerOffsetX[5] =
-		(arg1->positionX - (((f32)coss(arg0->facing) / 32768.0) * type->unkC));
+		(arg1->positionX - (((f32)coss(arg0->facing) / 32768.0) * type->collisionRadius));
 	vehicleCornerOffsetZ[5] =
-		(arg1->positionZ - (((f32)sins(arg0->facing) / 32768.0) * type->unkC));
+		(arg1->positionZ - (((f32)sins(arg0->facing) / 32768.0) * type->collisionRadius));
 	vehicleCornerOffsetX[6] =
-		(arg1->positionX - (((f32)sins(arg0->facing) / 32768.0) * type->unkC));
+		(arg1->positionX - (((f32)sins(arg0->facing) / 32768.0) * type->collisionRadius));
 	vehicleCornerOffsetZ[6] =
-		(((f32)coss(arg0->facing) / 32768.0) * type->unkC) + arg1->positionZ;
+		(((f32)coss(arg0->facing) / 32768.0) * type->collisionRadius) + arg1->positionZ;
 	vehicleCornerOffsetX[7] =
-		(((f32)sins(arg0->facing) / 32768.0) * type->unkC) + arg1->positionX;
+		(((f32)sins(arg0->facing) / 32768.0) * type->collisionRadius) + arg1->positionX;
 	vehicleCornerOffsetZ[7] =
-		(arg1->positionZ - (((f32)coss(arg0->facing) / 32768.0) * type->unkC));
+		(arg1->positionZ - (((f32)coss(arg0->facing) / 32768.0) * type->collisionRadius));
 
 	for (i = 4; i < 8; i++) {
 		if (func_8010CF7C_11BF2C((s16)(s32)vehicleCornerOffsetX[i], (s16)(s32)vehicleCornerOffsetZ[i]) != 0) {

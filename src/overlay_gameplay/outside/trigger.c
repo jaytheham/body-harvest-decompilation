@@ -460,7 +460,7 @@ void func_800AF0C0_BE070(s16 arg0, s16 arg1, u8 arg2)
 		var_a1 = waterLevel;
 	}
 	var_a1 += alienTypes[arg2].bodyHeight;
-	CreateAlienSpawningBeamEffect(arg0, var_a1, arg1, alienTypes[arg2].unkC * 1.5, 0xA0, 0xFF, 0, 0);
+	CreateAlienSpawningBeamEffect(arg0, var_a1, arg1, alienTypes[arg2].collisionRadius * 1.5, 0xA0, 0xFF, 0, 0);
 }
 
 void func_800AF1F8_BE1A8(s16 arg0, s16 arg1, u8 arg2)
