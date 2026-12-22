@@ -1139,7 +1139,7 @@ void func_802D63E8_2B8818(s32 arg0, s16 *arg1) {
 	z = buildingInstances[arg0].zCoord;
 	offset[1] = arg1[0];
 	offset[0] = arg1[2];
-	func_80116554_125504(buildingInstances[arg0].unk8 & 3, &offset[1], &offset[0]);
+	func_80116554_125504(buildingInstances[arg0].packedFlags & 3, &offset[1], &offset[0]);
 	randVal[0] = func_800038E0_44E0();
 	arg0 = func_800038E0_44E0();
 	func_800DF038_EDFE8(offset[1] + x, arg1[1] + y, offset[0] + z, (randVal[0] % 50) + 200, arg0 & 1, 0);
@@ -1289,7 +1289,7 @@ void func_802D6A70_2B8EA0(void) {
 		sp3F = (u8)temp_s0;
 		if (temp_s0 != 0xFF) {
 			func_800AD814_BC7C4((s32)sp3F, 0x1B, D_802E30FC, 0);
-			temp_s0 = (buildingInstances[D_802E30F8].unk8 & 3) << 14;
+			temp_s0 = (buildingInstances[D_802E30F8].packedFlags & 3) << 14;
 			sp26 = coss(temp_s0);
 			sp38 = (s32)(((f64)(f32)sins(temp_s0) / 32768.0) * 415.0 + -130.0 * ((f64)(f32)sp26 / 32768.0));
 			sp26 = sins(temp_s0);
@@ -1333,7 +1333,7 @@ void func_802D6CA0_2B90D0(void) {
 			if (buildingInstances[buildingType].humansInside != 0) {
 				dx = D_80052B34->positionX - buildingInstances[buildingType].xCoord;
 				dz = D_80052B34->positionZ - buildingInstances[buildingType].zCoord;
-				angle = (buildingInstances[buildingType].unk8 & 3) << 14;
+				angle = (buildingInstances[buildingType].packedFlags & 3) << 14;
 				cosVal = coss(angle);
 				sinVal = sins(angle);
 				rotatedX = (s32)((f64)dx * ((f64)(f32)cosVal / 32768.0) - ((f64)(f32)sinVal / 32768.0) * (f64)dz);

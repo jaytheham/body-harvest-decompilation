@@ -614,7 +614,7 @@ void func_8008DEF4_9CEA4(u8 arg0)
 		if ((alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT) && (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKD)))
 		{
 			temp_v0 = FindActiveBuildingAtTile((s8)(alienInstances[arg0].positionX >> 8), (s8)(alienInstances[arg0].positionZ >> 8));
-			if ((temp_v0 != 0xFF) && (!((buildingInstances[temp_v0].unk8 >> 12) & 1)))
+			if ((temp_v0 != 0xFF) && (!((buildingInstances[temp_v0].packedFlags >> 12) & 1)))
 			{
 				func_8008D3F4_9C3A4(arg0);
 			}
@@ -1599,8 +1599,8 @@ void func_8009012C_9F0DC(u32 arg0)
 	{
 		alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD);
 	}
-	if (((parentFlags & 0x2000) && ((buildingInstances[alienInstances[arg0].targetIndex].unk8 >> 12) & 4)) ||
-	!((buildingInstances[alienInstances[arg0].targetIndex].unk8 >> 12) & 1))
+	if (((parentFlags & 0x2000) && ((buildingInstances[alienInstances[arg0].targetIndex].packedFlags >> 12) & 4)) ||
+	!((buildingInstances[alienInstances[arg0].targetIndex].packedFlags >> 12) & 1))
 	{
 		alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE);
 	}
@@ -2163,7 +2163,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 	temp_s0->flags &= ~ALIEN_FLAG_UNKD;
 	if (((&alienInstances[arg0])->flags << 4) >= 0)
 	{
-		if (!((buildingInstances[sp7B].unk8 >> 12) & 0x100C))
+		if (!((buildingInstances[sp7B].packedFlags >> 12) & 0x100C))
 		{
 			alienInstances[(&alienInstances[arg0])->parentIndex].targetIndex = (s16)sp7B;
 		}

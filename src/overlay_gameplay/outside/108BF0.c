@@ -7016,7 +7016,7 @@ int func_8010F72C_11E6DC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		return 0;
 	}
 
-	if ((u8)(building->unk8 & 1)) {
+	if ((u8)(building->packedFlags & 1)) {
 		selected = arg0;
 	} else {
 		selected = arg2;
@@ -7765,7 +7765,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 				spD6 = building->yCoord + spawn->unkA;
 				spCA = spawn->unk4;
 				spC8 = spawn->unk6;
-				func_80116554_125504((s16) (building->unk8 & 3), &spCA, &spC8);
+				func_80116554_125504((s16) (building->packedFlags & 3), &spCA, &spC8);
 				spCA += building->xCoord;
 				spC8 += building->zCoord;
 
@@ -7779,7 +7779,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 						SetVehicleForwardSpeed(arg0, (f32) (arg0->speed >> 1));
 						arg0->incrementX = arg0->incrementX / 2;
 						arg0->incrementZ = arg0->incrementZ / 2;
-						if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == VEHICLE_SIBERIA_DOZER) && (arg0->speed >= 0xB) && !(((u32) building->unk8 >> 0xC) & 0x1000) &&
+						if ((currentLevel == LEVEL_SIBERIA) && (arg0->typeIndex == VEHICLE_SIBERIA_DOZER) && (arg0->speed >= 0xB) && !(((u32) building->packedFlags >> 0xC) & 0x1000) &&
 							((buildingType->unk10 * buildingType->unk12) < 0x10000)) {
 							DestroyBuilding((u8)(building - buildingInstances));
 						}
@@ -8000,7 +8000,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 							building = &buildingInstances[FindActiveBuildingAtTile(bestX >> 8, sp7C >> 8)];
 							buildingType = &buildingTypes[building->buildingType];
 
-							if (!(((u32) building->unk8 >> 0xC) & 0x1000) && (((buildingType->unk10 * buildingType->unk12) < 0x10000) || (buildingType->model == &D_C0067F0))) {
+							if (!(((u32) building->packedFlags >> 0xC) & 0x1000) && (((buildingType->unk10 * buildingType->unk12) < 0x10000) || (buildingType->model == &D_C0067F0))) {
 								DestroyBuilding((u8)(building - buildingInstances));
 							}
 						}

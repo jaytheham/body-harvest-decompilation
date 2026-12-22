@@ -4581,7 +4581,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 				scratch = effectUnits[index].unk4;
 				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
-				if (((buildingInstances[buildingIndex].unk8 >> 0xC) & 0x10) && ((func_800038E0_44E0() % 3) == 0)) {
+				if (((buildingInstances[buildingIndex].packedFlags >> 0xC) & 0x10) && ((func_800038E0_44E0() % 3) == 0)) {
 					scratch = func_800038E0_44E0() & 0xFFFF;
 					randomY = func_800038E0_44E0();
 					randomZ = func_800038E0_44E0();
@@ -6088,9 +6088,9 @@ void func_800D3614_E25C4(u8 arg0) {
 			u32 value;
 
 			FreeDoubleEffectUnit(index, 0xB, 1);
-			value = inst->unk8;
+			value = inst->packedFlags;
 			shifted = value >> 0xC;
-			inst->unk8 = (((shifted & ~0x10) ^ shifted) << 0xC) ^ value;
+			inst->packedFlags = (((shifted & ~0x10) ^ shifted) << 0xC) ^ value;
 			return;
 		}
 
@@ -11087,7 +11087,7 @@ void AddShield(u8 arg0, u8 arg1) {
 	if (arg0 == 2 && (vehicleInstances[arg1].flags & VEHICLE_FLAG_SHIELDED)) {
 		return;
 	}
-	if (arg0 == 1 && ((buildingInstances[arg1].unk8 >> 12) & 0x1000)) {
+	if (arg0 == 1 && ((buildingInstances[arg1].packedFlags >> 12) & 0x1000)) {
 		return;
 	}
 
@@ -11109,9 +11109,9 @@ void AddShield(u8 arg0, u8 arg1) {
 		return;
 	}
 	if (arg0 == 1) {
-		u32 val = buildingInstances[arg1].unk8;
+		u32 val = buildingInstances[arg1].packedFlags;
 		u32 shifted = val >> 12;
-		buildingInstances[arg1].unk8 = ((((shifted | 0x1000) ^ shifted) << 12) ^ val);
+		buildingInstances[arg1].packedFlags = ((((shifted | 0x1000) ^ shifted) << 12) ^ val);
 	}
 }
 

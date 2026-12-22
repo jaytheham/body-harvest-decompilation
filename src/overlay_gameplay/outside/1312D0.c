@@ -1738,7 +1738,7 @@ void func_80127D88_136D38(BuildingInstance *arg0, VehicleInstance *arg1, s16 arg
 		return;
 	}
 
-	if ((((s32) arg0->unk8 >> 8) & 1) == 0) {
+	if ((((s32) arg0->packedFlags >> 8) & 1) == 0) {
 		varT0 = 1;
 	} else {
 		varT0 = 0;

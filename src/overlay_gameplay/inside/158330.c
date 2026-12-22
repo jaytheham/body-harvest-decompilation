@@ -6185,7 +6185,7 @@ void func_800705E0_1586A0(InteriorRoomData *arg0) {
 				break;
 
 			case 31:
-				D_800E6630 = (buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C;
+				D_800E6630 = (buildingInstances[D_80052540].packedFlags << 0x1A) >> 0x1C;
 				D_800E66A8[i].positionX = (roomX * 8) + 0x60;
 				D_800E66A8[i].unk4 = (s8)D_800E65BC[objectType].pad1C[0];
 				D_800E66A8[i].positionZ = (roomY * 8) + 0x60;
@@ -7076,7 +7076,7 @@ s32 func_80072E88_15AF48(void)
 			break;
 		}
 
-		if ((buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C != 5)
+		if ((buildingInstances[D_80052540].packedFlags << 0x1A) >> 0x1C != 5)
 		{
 			break;
 		}
@@ -7085,7 +7085,7 @@ s32 func_80072E88_15AF48(void)
 	case LEVEL_SIBERIA:
 		if (D_800E66A4 == 1)
 		{
-			if ((buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C == 8)
+			if ((buildingInstances[D_80052540].packedFlags << 0x1A) >> 0x1C == 8)
 			{
 				return 1;
 			}
@@ -7095,7 +7095,7 @@ s32 func_80072E88_15AF48(void)
 			break;
 		}
 
-		if (((buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C != 0xA) && ((buildingInstances[D_80052540].unk8 << 0x1A) >> 0x1C != 6))
+		if (((buildingInstances[D_80052540].packedFlags << 0x1A) >> 0x1C != 0xA) && ((buildingInstances[D_80052540].packedFlags << 0x1A) >> 0x1C != 6))
 		{
 			break;
 		}
@@ -9276,10 +9276,10 @@ void func_80078AD4_160B94(s32 arg0) {
 			break;
 
 		case LEVEL_JAVA:
-			if ((D_800E66A4 == 0) && ((((buildingInstances[D_80052540].unk8 << 26) >> 28)) == 9)) {
+			if ((D_800E66A4 == 0) && ((((buildingInstances[D_80052540].packedFlags << 26) >> 28)) == 9)) {
 				shouldSet = 1;
 			}
-			if ((D_800E66A4 == 1) && ((((buildingInstances[D_80052540].unk8 << 26) >> 28)) == 5)) {
+			if ((D_800E66A4 == 1) && ((((buildingInstances[D_80052540].packedFlags << 26) >> 28)) == 5)) {
 				shouldSet = 1;
 			}
 			if (D_800E66A4 == 5) {
@@ -9294,16 +9294,16 @@ void func_80078AD4_160B94(s32 arg0) {
 			break;
 
 		case LEVEL_SIBERIA:
-			if ((D_800E66A4 == 0) && ((((buildingInstances[D_80052540].unk8 << 26) >> 28)) == 2)) {
+			if ((D_800E66A4 == 0) && ((((buildingInstances[D_80052540].packedFlags << 26) >> 28)) == 2)) {
 				shouldSet = 1;
 			}
-			if ((D_800E66A4 == 1) && ((((buildingInstances[D_80052540].unk8 << 26) >> 28)) == 8)) {
+			if ((D_800E66A4 == 1) && ((((buildingInstances[D_80052540].packedFlags << 26) >> 28)) == 8)) {
 				shouldSet = 1;
 			}
 			if (D_800E66A4 == 2) {
 				s32 attrBits;
 
-				attrBits = (buildingInstances[D_80052540].unk8 << 26) >> 28;
+				attrBits = (buildingInstances[D_80052540].packedFlags << 26) >> 28;
 				if ((attrBits == 10) || (attrBits == 6)) {
 					shouldSet = 1;
 				}

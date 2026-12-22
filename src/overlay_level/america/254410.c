@@ -1432,7 +1432,7 @@ void func_802D65BC_255CFC(u8 arg0)
 		if ((arg0 & 0x3F) == (D_80052A8C & 0x3F))
 		{
 			flags = alienInstances[arg0].targetIndex;
-			if ((!((buildingInstances[flags].unk8 >> 12) & 1)) || ((buildingInstances[flags].unk8 >> 12) & 0x10))
+			if ((!((buildingInstances[flags].packedFlags >> 12) & 1)) || ((buildingInstances[flags].packedFlags >> 12) & 0x10))
 			{
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 			}

@@ -1465,7 +1465,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			if (arg0->flags & 0x1000) {
 				D_80048188 = 0;
 			}
-			if ((buildingInstances[D_80052540].unk8 >> 0xC) & 4) {
+			if ((buildingInstances[D_80052540].packedFlags >> 0xC) & 4) {
 				D_80048188 = 0;
 			}
 			if (D_80048188 == 0 && 0 >= arg0->hitPoints) {

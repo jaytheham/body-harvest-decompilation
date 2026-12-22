@@ -1299,7 +1299,7 @@ int func_8000807C_8C7C(u8 *arg0, u8 *arg1)
 			switch (arg1[0])
 			{
 			case 0x99:
-				return arg0[1] == ((buildingInstances[arg1[1]].unk8 << 26) >> 28);
+				return arg0[1] == ((buildingInstances[arg1[1]].packedFlags << 26) >> 28);
 			case 0xAF:
 				arg1 = &D_8004D180[arg1[1]].opcode;
 				continue;

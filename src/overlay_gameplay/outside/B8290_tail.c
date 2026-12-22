@@ -781,9 +781,9 @@ void func_800ACC5C_BBC0C(u8 arg0)
 				alienInstances[arg0].targetIndex = alienInstances[arg0].pad46;
 				func_8011B584_12A534(alienInstances[arg0].pad46, arg0);
 				{
-					buildingInstances[alienInstances[arg0].pad46].unk8 =
-						buildingInstances[alienInstances[arg0].pad46].unk8 ^
-						(((buildingInstances[alienInstances[arg0].pad46].unk8 >> 12) ^ ((buildingInstances[alienInstances[arg0].pad46].unk8 >> 12) | 0x8000)) << 12);
+					buildingInstances[alienInstances[arg0].pad46].packedFlags =
+						buildingInstances[alienInstances[arg0].pad46].packedFlags ^
+						(((buildingInstances[alienInstances[arg0].pad46].packedFlags >> 12) ^ ((buildingInstances[alienInstances[arg0].pad46].packedFlags >> 12) | 0x8000)) << 12);
 				}
 			}
 		}

@@ -249,7 +249,7 @@ void func_8011629C_12524C(BuildingInstance *start, s16 xStep, s16 zStep) {
 	start->unkD = count;
 	endpoint->unkD = count;
 	previous->buildingType = 0x1F;
-	previous->rotationLowFlags = start->unk8;
+	previous->rotationLowFlags = start->packedFlags;
 
 	x = start->xCoord >> 8;
 	z = start->zCoord >> 8;
@@ -317,11 +317,11 @@ s32 func_801165FC_1255AC(u8 arg0, u8 arg1, s16 *arg2, s16 *arg3, s16 *arg4, s16 
 	zOffset = door->unk4;
 	building = &buildingInstances[arg0];
 	if (1) {} /* Keep the offset stores before argument setup. */
-	func_80116554_125504(building->unk8 & 3, &xOffset, &zOffset);
+	func_80116554_125504(building->packedFlags & 3, &xOffset, &zOffset);
 	*arg2 = building->xCoord + xOffset;
 	*arg3 = building->yCoord + door->unk2;
 	*arg4 = building->zCoord + zOffset;
-	*arg5 = ((s16)((building->unk8 & 3) + door->unk6) & 3) << 14;
+	*arg5 = ((s16)((building->packedFlags & 3) + door->unk6) & 3) << 14;
 
 	if (D_8015EB7C != 0) {
 		D_8015EB7C = 0;
@@ -546,7 +546,7 @@ void func_8011694C_1258FC(void) {
 	while (i--) {
 		buildings.inst = &buildingInstances[i];
 		if (buildings.inst->buildingType == D_8015EA28) {
-			switch (buildings.inst->unk8 & 3) {
+			switch (buildings.inst->packedFlags & 3) {
 			case 0:
 				scan.nearestDelta = -0x10000;
 				result.neighborIndex = 0xFF;
@@ -626,7 +626,7 @@ void func_8011694C_1258FC(void) {
 			buildings.inst->statusFlags |= 0x8000;
 		}
 
-		if ((((u32) buildings.inst->unk8 >> 12) & 1) == 0) {
+		if ((((u32) buildings.inst->packedFlags >> 12) & 1) == 0) {
 			buildings.inst->zCoord = 0x7FFF;
 		} else {
 			D_80048172++;
@@ -672,7 +672,7 @@ void func_8011694C_1258FC(void) {
 	do {
 		buildings.inst = &buildingInstances[i];
 		if (buildings.inst->buildingType == D_8015EA28) {
-			switch (3 & buildings.inst->unk8) {
+			switch (3 & buildings.inst->packedFlags) {
 				case 0:
 					func_8011629C_12524C(buildings.inst, 1, 0);
 					break;
@@ -703,7 +703,7 @@ void func_8011694C_1258FC(void) {
 	i = 0xff;
 	while (i--) {
 		buildings.inst = &buildingInstances[i];
-		if ((1 & ((u32) buildings.inst->unk8 >> 12)) != 0) {
+		if ((1 & ((u32) buildings.inst->packedFlags >> 12)) != 0) {
 			j = 2;
 			do {
 				if (buildings.inst->doorInteriorIds[j] != 0xFF) {
@@ -1841,7 +1841,7 @@ void func_8011A604_1295B4(void) {
 			if (!(flags & 0x10000) && (func_80117464_126414((u8)entryId) != 0)) {
 				func_800AD240_BC1F0((u8)entryId);
 				flags = inst->statusFlags;
-				inst->unk8 = (((flags & 0xFFFF7FFF) ^ flags) << 12) ^ inst->unk8;
+				inst->packedFlags = (((flags & 0xFFFF7FFF) ^ flags) << 12) ^ inst->packedFlags;
 			}
 		}
 
@@ -1905,7 +1905,7 @@ void func_8011A604_1295B4(void) {
 
 				flags = inst->statusFlags;
 				inst->humansInside = 0;
-				inst->unk8 = (((flags & ~1) ^ flags) << 12) ^ inst->unk8;
+				inst->packedFlags = (((flags & ~1) ^ flags) << 12) ^ inst->packedFlags;
 				i--;
 				inst->yCoord = (s16) (GetTerrainHeightFixed(inst->xCoord, inst->zCoord) >> 8);
 
@@ -1945,7 +1945,7 @@ void func_8011A604_1295B4(void) {
 				flags = inst->statusFlags;
 				if (flags & 4) {
 					if (!(flags & 0x10) && (inst->hitPoints < (type->unk19 >> 2))) {
-						inst->unk8 = (((flags | 0x210) ^ flags) << 12) ^ inst->unk8;
+						inst->packedFlags = (((flags | 0x210) ^ flags) << 12) ^ inst->packedFlags;
 						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
 							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
 							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
@@ -1976,7 +1976,7 @@ void func_8011A604_1295B4(void) {
 						func_8011BEA0_12AE50((u8)entryId, 1);
 					}
 				} else if (inst->hitPoints < (type->unk19 >> 1)) {
-					inst->unk8 = (((flags | 0x24) ^ flags) << 12) ^ inst->unk8;
+					inst->packedFlags = (((flags | 0x24) ^ flags) << 12) ^ inst->packedFlags;
 					if (D_80052ACA != GAME_PHASE_BOSS) {
 						D_80048174 = D_80048174 + 1;
 					}
@@ -2056,7 +2056,7 @@ s32 func_8011B454_12A404(s32 arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
 }
 
 s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
-	if (!((buildingInstances[arg0].unk8 >> 12) & 1) || alienInstances[arg1].targetIndex == 0xFF) {
+	if (!((buildingInstances[arg0].packedFlags >> 12) & 1) || alienInstances[arg1].targetIndex == 0xFF) {
 		return 0;
 	}
 	if (alienInstances[arg1].unk24 == 1) {
@@ -2320,7 +2320,7 @@ s32 func_8011C0CC_12B07C(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 
 	if (buildingInstances[arg0].buildingType) {}
-	if ((buildingInstances[arg0].unk8 & 0xFFFF) & 1) {
+	if ((buildingInstances[arg0].packedFlags & 0xFFFF) & 1) {
 		halfX = buildingTypes[buildingInstances[arg0].buildingType].unk12;
 		halfZ = buildingTypes[buildingInstances[arg0].buildingType].unk10;
 	} else {
@@ -2726,7 +2726,7 @@ void func_8011D030_12BFE0(u8 arg0) {
 	inst = &buildingInstances[arg0];
 	buildingType = inst->buildingType;
 
-	if ((inst->unk8 & 0xFFFF) & 1) {
+	if ((inst->packedFlags & 0xFFFF) & 1) {
 		xHalfSize = buildingTypes[buildingType].unk12;
 		zHalfSize = buildingTypes[buildingType].unk10;
 	} else {
@@ -2784,7 +2784,7 @@ s32 FindActiveBuildingAtTile(s8 arg0, s8 arg1) {
 		return -1;
 	}
 
-	if (((buildingInstances[temp_v0].unk8 >> 12) & 1) == 0) {
+	if (((buildingInstances[temp_v0].packedFlags >> 12) & 1) == 0) {
 		return -1;
 	}
 
@@ -2807,7 +2807,7 @@ s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
 		return index;
 	}
 	type = &buildingTypes[inst->buildingType];
-	if ((inst->unk8 & 0xFFFF) & 1)
+	if ((inst->packedFlags & 0xFFFF) & 1)
 	{
 		if ((((arg0 >= (inst->xCoord - type->unk12)) && ((inst->xCoord + type->unk12) >= arg0)) && (arg1 >= (inst->zCoord - type->unk10))) && ((inst->zCoord + type->unk10) >= arg1))
 		{
@@ -3057,7 +3057,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		localX = (f32)(arg0 - inst->xCoord);
 		localZ = (f32)(arg1 - inst->zCoord);
 
-		switch (inst->unk8 & 3) {
+		switch (inst->packedFlags & 3) {
 		case 0:
 			localX = -localX;
 			break;
@@ -3088,7 +3088,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		localZ = (f32)((localZ * (32.0 / (f32)type->unk12)) + 32);
 		needSeamFix = 0;
 		if (inst->buildingType == D_8015EA28) {
-			if (((inst->unk8 & 3) % 2) != 0) {
+			if (((inst->packedFlags & 3) % 2) != 0) {
 				if (((arg1 & 0xFF) >> 2) < 7) {
 					needSeamFix = 1;
 				}
@@ -3594,8 +3594,8 @@ void func_8011F9A0_12E950(s32 arg0)
 }
 
 void func_8011FA90_12EA40(BuildingInstance *arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8) {
-	func_80116554_125504((s16)(arg0->unk8 & 3), &arg2, &arg4);
-	func_80116554_125504((s16)(arg0->unk8 & 3), &arg5, &arg7);
+	func_80116554_125504((s16)(arg0->packedFlags & 3), &arg2, &arg4);
+	func_80116554_125504((s16)(arg0->packedFlags & 3), &arg5, &arg7);
 	func_8012D700_13C6B0(arg1, ((arg0 - buildingInstances) * 0x10 + arg8), (s16)(arg0->xCoord + arg2), (s16)(arg0->yCoord + arg3), arg0->zCoord + arg4, 0, 0, 0, (s32)arg5, (s32)arg7, (s32)arg6, func_8011E9F4_12D9A4, 0);
 }
 
@@ -3822,7 +3822,7 @@ void func_801206B0_12F660(void) {
 void func_80120BC4_12FB74(BuildingInstance *arg0) {
 	s32 angle;
 
-	if ((arg0->unk8 & 3) == 1) {
+	if ((arg0->packedFlags & 3) == 1) {
 		D_80159DC8 = -0xE0;
 		D_80159DCC = 0x19;
 	} else {
@@ -3837,7 +3837,7 @@ void func_80120BC4_12FB74(BuildingInstance *arg0) {
 	D_80052B40.unk4 = D_80159DCC;
 	D_80052B48.unk0 = 0;
 
-	if ((arg0->unk8 & 3) == 1) {
+	if ((arg0->packedFlags & 3) == 1) {
 		angle = D_8015EA3C;
 	} else {
 		angle = -D_8015EA3C;

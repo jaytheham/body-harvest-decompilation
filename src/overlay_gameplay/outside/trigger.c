@@ -198,7 +198,7 @@ void func_800AE6CC_BD67C(void)
 			break;
 
 		case 6:
-			if (((buildingInstances[triggers[i].unk8].unk8 >> 0xC) & 1) == 0)
+			if (((buildingInstances[triggers[i].unk8].packedFlags >> 0xC) & 1) == 0)
 			{
 				shouldRun = 1;
 			}

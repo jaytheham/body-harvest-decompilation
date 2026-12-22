@@ -2591,7 +2591,7 @@ void func_802DBCB0_1F49C0(u8 arg0) {
 		if ((arg0 & 0x3C) == (D_80052A8C & 0x3C)) {
 			if (alienInstances[arg0].flags & 0x100) {
 				new_var = alienInstances[arg0].targetIndex;
-				if (((((u32) buildingInstances[new_var].unk8 >> 0xC) & 1) == 0) || (((u32) buildingInstances[new_var].unk8 >> 0xC) & 4)) {
+				if (((((u32) buildingInstances[new_var].packedFlags >> 0xC) & 1) == 0) || (((u32) buildingInstances[new_var].packedFlags >> 0xC) & 4)) {
 					alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 				}
 			}
@@ -2622,8 +2622,8 @@ void func_802DBDDC_1F4AEC(u8 arg0)
 		if ((alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT) && ((arg0 & 0x3F) == (D_80052A8C & 0x3F)))
 		{
 			new_var = alienInstances[arg0].targetIndex;
-			if ((((buildingInstances[new_var].unk8 >> 0xC) & 1) == 0) ||
-				((buildingInstances[new_var].unk8 >> 0xC) & 0x10))
+			if ((((buildingInstances[new_var].packedFlags >> 0xC) & 1) == 0) ||
+				((buildingInstances[new_var].packedFlags >> 0xC) & 0x10))
 			{
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 			}

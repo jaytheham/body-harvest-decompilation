@@ -704,19 +704,19 @@ void StartPollsturaHouseFires(void) {
 // called thru event/mission table offset 3
 // US func_802D54AC_18DFBC
 void FailPollsturaHouseFires(void) {
-	if ((buildingInstances[55].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[55].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x37);
 		AddToHumanKilledCount(3);
 	}
-	if ((buildingInstances[63].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[63].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x3F);
 		AddToHumanKilledCount(3);
 	}
-	if ((buildingInstances[57].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[57].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x39);
 		AddToHumanKilledCount(3);
 	}
-	if ((buildingInstances[62].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[62].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x3E);
 		AddToHumanKilledCount(3);
 	}
@@ -1736,7 +1736,7 @@ void func_802D85F8_191108(u8 arg0)
 			if (alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT)
 			{
 				new_var = alienInstances[arg0].targetIndex;
-				if ((((buildingInstances[new_var].unk8 >> 0xC) & 1) == 0) || ((buildingInstances[new_var].unk8 >> 0xc) & 4))
+				if ((((buildingInstances[new_var].packedFlags >> 0xC) & 1) == 0) || ((buildingInstances[new_var].packedFlags >> 0xc) & 4))
 				{
 					alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 				}
@@ -1771,8 +1771,8 @@ void func_802D8724_191234(u8 arg0)
 		if ((alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT) && ((arg0 & 0x3F) == (D_80052A8C & 0x3F)))
 		{
 			new_var = alienInstances[arg0].targetIndex;
-			if ((((buildingInstances[new_var].unk8 >> 0xC) & 1) == 0) ||
-				((buildingInstances[new_var].unk8 >> 0xC) & 0x10))
+			if ((((buildingInstances[new_var].packedFlags >> 0xC) & 1) == 0) ||
+				((buildingInstances[new_var].packedFlags >> 0xC) & 0x10))
 			{
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 			}
