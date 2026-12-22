@@ -3060,11 +3060,11 @@ void func_802DB7B8_25AEF8(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 
 	if ((alien->velocityY + alien->positionY) < arg1)
 	{
-		alien->unk48 += alienTypes[sp63].unk3E;
+		alien->unk48 += alienTypes[sp63].acceleration;
 	}
 	else
 	{
-		alien->unk48 -= alienTypes[sp63].unk3E;
+		alien->unk48 -= alienTypes[sp63].acceleration;
 	}
 
 	switch (arg2)

@@ -1889,7 +1889,7 @@ void func_802D7F10_31C060(u8 arg0) {
 	}
 	speedDifference = inst->speed - inst->unk2C;
 	temp_f6 = (s32)(((f32)speedDifference / (f32)alienTypes[typeIndex].defaultSpeed) * 5000.0f * 2);
-	if ((temp_f6 == 0) || (inst->speed >= (alienTypes[typeIndex].defaultSpeed - (alienTypes[typeIndex].unk3E * 2)))) {
+	if ((temp_f6 == 0) || (inst->speed >= (alienTypes[typeIndex].defaultSpeed - (alienTypes[typeIndex].acceleration * 2)))) {
 		if (inst->unkA > 0) {
 			if ((inst->unkA - 0x200) < 0) {
 				inst->unkA = 0;
@@ -1963,7 +1963,7 @@ void func_802D7F10_31C060(u8 arg0) {
 			inst->flags &= ~ALIEN_FLAG_UNKD;
 			inst->unk26 = 100;
 		} else {
-			inst->speed -= alienTypes[typeIndex].unk3E * 2;
+			inst->speed -= alienTypes[typeIndex].acceleration * 2;
 			if (inst->speed < 0) {
 				inst->speed = 0;
 			}
@@ -1989,7 +1989,7 @@ void func_802D7F10_31C060(u8 arg0) {
 		}
 	} else {
 		func_800808F0_8F8A0(arg0, &inst->direction);
-		inst->speed -= alienTypes[typeIndex].unk3E;
+		inst->speed -= alienTypes[typeIndex].acceleration;
 		if (inst->speed < -alienTypes[typeIndex].defaultSpeed) {
 			inst->speed = -alienTypes[typeIndex].defaultSpeed;
 		}
@@ -2282,9 +2282,9 @@ void func_802D92A8_31D3F8(u8 arg0) {
 		speedLimit = alienTypes[typeIndex].defaultSpeed;
 	}
 	if (alienInstances[arg0].speed < speedLimit) {
-		alienInstances[arg0].speed += alienTypes[typeIndex].unk3E * mult;
+		alienInstances[arg0].speed += alienTypes[typeIndex].acceleration * mult;
 	} else {
-		alienInstances[arg0].speed -= alienTypes[typeIndex].unk3E * mult;
+		alienInstances[arg0].speed -= alienTypes[typeIndex].acceleration * mult;
 	}
 }
 
@@ -2438,9 +2438,9 @@ void func_802D997C_31DACC(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 
 	arg1 += groundRaw < waterLevel ? waterLevel : groundRaw;
 	if (alienInstances[arg0].positionY + alienInstances[arg0].velocityY < arg1) {
-		alienInstances[arg0].unk48 += alienTypes[sp63].unk3E;
+		alienInstances[arg0].unk48 += alienTypes[sp63].acceleration;
 	} else {
-		alienInstances[arg0].unk48 -= alienTypes[sp63].unk3E;
+		alienInstances[arg0].unk48 -= alienTypes[sp63].acceleration;
 	}
 
 	switch (arg2) {
@@ -3361,7 +3361,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 	currentSpeed = temp_s0->speed;
 	speedDifference = currentSpeed - temp_s0->unk2C;
 	temp_f10 = (s32)((f32)speedDifference / (f32)sp58->defaultSpeed * 6500.0f * 2);
-	if (temp_f10 == 0 || currentSpeed >= sp58->defaultSpeed - sp58->unk3E * 2) {
+	if (temp_f10 == 0 || currentSpeed >= sp58->defaultSpeed - sp58->acceleration * 2) {
 		if (temp_s0->unkA > 0) {
 			rollDamping = temp_s0->unkA - 0x100;
 			if (rollDamping < 0) { temp_s0->unkA = 0; } else { temp_s0->unkA = rollDamping; }
@@ -3408,7 +3408,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 	if (waterLevel >= spA8) { spA8 = waterLevel; }
 	temp_s0->positionY = (s16)(s32)((f64)(spA8 + alienTypes[temp_s0->typeIndex].bodyHeight) + (f64)(f32)sins(D_80052A8C * 1500) / 32768.0 * 20);
 	if (temp_s0->flags & ALIEN_FLAG_UNKD) {
-		temp_s0->speed -= sp58->unk3E / 2;
+		temp_s0->speed -= sp58->acceleration / 2;
 		if (temp_s0->speed < 0) { temp_s0->speed = 0; }
 		offset[0] = -0x14; offset[1] = 0x78; offset[2] = -0x28;
 		func_800A931C_B82CC((s8)spDC, offset, rotated);
@@ -3463,7 +3463,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 				temp_s0->unk3C = (func_800038E0_44E0() % 0x46) + 0x1E;
 				sp58->defaultSpeed = ((func_800038E0_44E0() % 20) + 0x1E) << 5;
 			} else {
-				temp_s0->speed -= sp58->unk3E / 2;
+				temp_s0->speed -= sp58->acceleration / 2;
 				if (temp_s0->speed < 0) { temp_s0->speed = 0; }
 				temp_s0->unk3C--;
 				if (temp_s0->unk3C == 0) {
@@ -3512,7 +3512,7 @@ void func_802DD554_3216A4(u8 arg0) {
 		return;
 	}
 	if (alienInstances[arg0].flags & 0x1000) {
-		alienInstances[arg0].speed -= alienTypes[typeIndex].unk3E / 2;
+		alienInstances[arg0].speed -= alienTypes[typeIndex].acceleration / 2;
 		if (alienInstances[arg0].speed < 0) {
 			alienInstances[arg0].speed = 0;
 		}

@@ -2432,13 +2432,13 @@ void func_802DA3EC_192EFC(u8 arg0)
 	}
 	if (alienInstances[arg0].unk26 != 0)
 	{
-		if ((alienInstances[arg0].speed - alienTypes[27].unk3E) < 0)
+		if ((alienInstances[arg0].speed - alienTypes[27].acceleration) < 0)
 		{
 			alienInstances[arg0].speed = 0;
 		}
 		else
 		{
-			alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].unk3E;
+			alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].acceleration;
 		}
 		D_8014DD50[pathNode3].unk2 = 0;
 		D_8014DD50[path4].unk2 = 0;
@@ -2485,13 +2485,13 @@ void func_802DA3EC_192EFC(u8 arg0)
 		}
 		if (alienInstances[arg0].unk3C != 0)
 		{
-			if ((alienInstances[arg0].speed - alienTypes[27].unk3E) < 0)
+			if ((alienInstances[arg0].speed - alienTypes[27].acceleration) < 0)
 			{
 				alienInstances[arg0].speed = 0;
 			}
 			else
 			{
-				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].unk3E;
+				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].acceleration;
 			}
 			func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 		}
@@ -2542,13 +2542,13 @@ void func_802DA3EC_192EFC(u8 arg0)
 		}
 		if (parent->flags & ALIEN_FLAG_UNKG)
 		{
-			if ((alienInstances[arg0].speed - alienTypes[27].unk3E) < 0)
+			if ((alienInstances[arg0].speed - alienTypes[27].acceleration) < 0)
 			{
 				alienInstances[arg0].speed = 0;
 			}
 			else
 			{
-				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].unk3E;
+				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].acceleration;
 			}
 		}
 		else

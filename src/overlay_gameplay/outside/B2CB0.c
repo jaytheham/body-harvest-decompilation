@@ -618,7 +618,7 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 	delta = alienInstances[arg0].speed - alienInstances[arg0].unk2C;
 	{
 		amount = (s32)(((f32)delta / (f32)alienTypes[typeIndex].defaultSpeed) * 8000.0f * 2);
-		if (amount == 0 || alienInstances[arg0].speed >= (alienTypes[typeIndex].defaultSpeed - alienTypes[typeIndex].unk3E * 2)) {
+		if (amount == 0 || alienInstances[arg0].speed >= (alienTypes[typeIndex].defaultSpeed - alienTypes[typeIndex].acceleration * 2)) {
 			if (alienInstances[arg0].unkA >= 0xFA1) {
 				alienInstances[arg0].unkA = alienInstances[arg0].unkA - 0xC8;
 			}

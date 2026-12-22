@@ -3000,7 +3000,7 @@ void func_802DD294_1F5FA4(u8 arg0) {
 	var_a0 = type->defaultSpeed;
 	temp_f10 = (s32)(((f32)var_a2 / (f32)var_a0) * 5000.0f * 2);
 
-	if ((temp_f10 == 0) || (alien->speed >= (var_a0 - (type->unk3E * 2)))) {
+	if ((temp_f10 == 0) || (alien->speed >= (var_a0 - (type->acceleration * 2)))) {
 		var_a0 = alien->unkA - 0x80;
 		if (alien->unkA > 0) {
 			if (var_a0 < 0) {

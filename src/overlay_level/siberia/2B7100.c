@@ -2506,9 +2506,9 @@ void func_802DA910_2BCD40(u8 arg0) {
 		speedLimit = alienTypes[typeIndex].defaultSpeed;
 	}
 	if (alienInstances[arg0].speed < speedLimit) {
-		alienInstances[arg0].speed += alienTypes[typeIndex].unk3E * mult;
+		alienInstances[arg0].speed += alienTypes[typeIndex].acceleration * mult;
 	} else {
-		alienInstances[arg0].speed -= alienTypes[typeIndex].unk3E * mult;
+		alienInstances[arg0].speed -= alienTypes[typeIndex].acceleration * mult;
 	}
 }
 
@@ -2895,9 +2895,9 @@ void func_802DB8D8_2BDD08(u8 arg0, s32 arg1, u8 arg2, s16 arg3, s16 arg4, s16 ar
 	value = GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8;
 	arg1 += value < waterLevel ? waterLevel : value;
 	if ((alien->velocityY + alien->positionY) < arg1) {
-		alien->unk48 += alienTypes[typeIndex].unk3E;
+		alien->unk48 += alienTypes[typeIndex].acceleration;
 	} else {
-		alien->unk48 -= alienTypes[typeIndex].unk3E;
+		alien->unk48 -= alienTypes[typeIndex].acceleration;
 	}
 
 	switch (arg2) {
@@ -3944,7 +3944,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 	sp82 = D_8014DD50[rootJoint].unkC;
 	sp80 = D_8014DD50[sp82].unkD;
 	alienTypes[0x1B].turnRate = 0x400;
-	alienTypes[0x1B].unk3E = 0x400;
+	alienTypes[0x1B].acceleration = 0x400;
 
 	if (alienTypes[typeIndex].bodyHeight >= 0xC9) {
 		alienTypes[typeIndex].bodyHeight -= 10;
@@ -4285,7 +4285,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 
 		if (parent->flags & ALIEN_FLAG_UNKF) {
 			alienTypes[27].defaultSpeed = 0xA00;
-			alienTypes[27].unk3E = 0x400;
+			alienTypes[27].acceleration = 0x400;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNK5;
 			func_8008064C_8F5FC(arg0);
 
@@ -4294,7 +4294,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 			} else if (func_80084FE8_93F98(arg0, 0x800) == 0) {
 				parent->flags &= ~ALIEN_FLAG_UNKF;
 				alienTypes[27].defaultSpeed = 0x1C0;
-				alienTypes[27].unk3E = 0x10;
+				alienTypes[27].acceleration = 0x10;
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNK5;
 				alienInstances[arg0].unk2C = (func_800038E0_44E0() % 100) + 50;
 			}
@@ -4331,7 +4331,7 @@ void func_802DF4C8_2C18F8(u8 arg0) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_UNK5;
 		parent->flags &= ~ALIEN_FLAG_UNKF;
 		alienTypes[27].defaultSpeed = 0x1C0;
-		alienTypes[27].unk3E = 0x10;
+		alienTypes[27].acceleration = 0x10;
 	}
 }
 

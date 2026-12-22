@@ -1133,12 +1133,12 @@ void func_8008F0BC_9E06C(u8 arg0, s32 arg1)
 
 	if (targetSpeed >= alienInstances[arg0].speed)
 	{
-		alienInstances[arg0].speed += alienTypes[alienType].unk3E * step;
+		alienInstances[arg0].speed += alienTypes[alienType].acceleration * step;
 	}
 
 	if (targetSpeed < alienInstances[arg0].speed)
 	{
-		alienInstances[arg0].speed -= alienTypes[alienType].unk3E * step;
+		alienInstances[arg0].speed -= alienTypes[alienType].acceleration * step;
 	}
 }
 
@@ -1514,11 +1514,11 @@ void func_8009012C_9F0DC(u32 arg0)
 	{
 		if (alienInstances[arg0].speed < targetSpeed)
 		{
-			alienInstances[arg0].speed += alienTypes[typeIdx].unk3E * step;
+			alienInstances[arg0].speed += alienTypes[typeIdx].acceleration * step;
 		}
 		else if (targetSpeed < alienInstances[arg0].speed)
 		{
-			alienInstances[arg0].speed -= alienTypes[typeIdx].unk3E * step;
+			alienInstances[arg0].speed -= alienTypes[typeIdx].acceleration * step;
 		}
 	}
 
@@ -2222,11 +2222,11 @@ void func_80091E70_A0E20(u8 arg0)
 	}
 	if (alienInstances[arg0].speed < targetSpeed)
 	{
-		alienInstances[arg0].speed += alienTypes[specIndex].unk3E * 4;
+		alienInstances[arg0].speed += alienTypes[specIndex].acceleration * 4;
 	}
 	else if (alienInstances[arg0].speed > targetSpeed)
 	{
-		alienInstances[arg0].speed -= alienTypes[specIndex].unk3E * 4;
+		alienInstances[arg0].speed -= alienTypes[specIndex].acceleration * 4;
 	}
 }
 
@@ -2430,7 +2430,7 @@ void func_800920C0_A1070(u8 arg0)
 
 	if (alienInstances[arg0].speed < targetSpeed)
 	{
-		alienInstances[arg0].speed += alienTypes[specIndex].unk3E;
+		alienInstances[arg0].speed += alienTypes[specIndex].acceleration;
 		if (targetSpeed < alienInstances[arg0].speed)
 		{
 			alienInstances[arg0].speed = targetSpeed;
@@ -2438,7 +2438,7 @@ void func_800920C0_A1070(u8 arg0)
 	}
 	else if (targetSpeed < alienInstances[arg0].speed)
 	{
-		alienInstances[arg0].speed -= alienTypes[specIndex].unk3E;
+		alienInstances[arg0].speed -= alienTypes[specIndex].acceleration;
 		if (alienInstances[arg0].speed < targetSpeed)
 		{
 			alienInstances[arg0].speed = targetSpeed;
