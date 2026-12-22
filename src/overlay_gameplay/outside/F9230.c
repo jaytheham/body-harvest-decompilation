@@ -886,7 +886,7 @@ void func_800EBE74_FAE24(s16 arg0, s16 arg1, s16 arg2, VehicleInstance *arg3) {
 
 	xOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetX;
 	yOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetY;
-	zOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk60;
+	zOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetZ;
 
 	trigValue = cosf((f32) (( (f32) vehicleInstances[arg1].facing * 3.141592654) / 32768.0));
 
