@@ -404,7 +404,7 @@ void func_800FAE84_109E34(VehicleInstance *arg0) {
 	arg0->targetRoll = 0;
 	arg0->targetPitch = 0;
 	arg0->unk2E = 0xFA;
-	arg0->unk1E = 0;
+	arg0->weaponCooldownOrWreckAge = 0;
 	arg0->incrementX = 0.0f;
 	arg0->incrementY = 0.0f;
 	arg0->incrementZ = 0.0f;
@@ -2712,7 +2712,7 @@ void DisplayVehicles(s32 arg0) {
 							((D_80050AD4 == 1) || (vehicle == D_8013FD78_14ED28)))) &&
 							!(D_80159320 & 0x10000) && (D_80031414 == 0) && (vehicle == D_80052B34) &&
 							(D_8015930E == 0) && (gameplayMode == GAMEPLAY_MODE_NORMAL) &&
-							(vehicle->unk1E == 0) && (currentControllerStates[0].button & BUTTON_Z))) &&
+							(vehicle->weaponCooldownOrWreckAge == 0) && (currentControllerStates[0].button & BUTTON_Z))) &&
 							((vehicle == D_80052B34) || ((model != D_50445A0) && (model != D_9043D50)))) {
 							switch (listIndex) {
 								case 14:
@@ -2830,18 +2830,18 @@ void DisplayDeadVehicles(void) {
 		if (func_800B93AC_C835C(vehicle->positionX, vehicle->positionZ, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0) {
 			continue;
 		}
-		if (vehicle->unk1E >= 0x81) {
+		if (vehicle->weaponCooldownOrWreckAge >= 0x81) {
 			continue;
 		}
 
 		if (type->unkC == D_80052B50.unk0 + (matrixCursor != 0)) {}
 		func_800FFD28_10ECD8(vehicle);
 
-		D_80052B50.unk0 = 0x100 - (vehicle->unk1E << 1);
-		D_80052B50.unk2 = 0x100 - (vehicle->unk1E << 1);
+		D_80052B50.unk0 = 0x100 - (vehicle->weaponCooldownOrWreckAge << 1);
+		D_80052B50.unk2 = 0x100 - (vehicle->weaponCooldownOrWreckAge << 1);
 		D_80052B50.unk4 = 0x100;
 
-		if (vehicle->unk1E == 0x100) {}
+		if (vehicle->weaponCooldownOrWreckAge == 0x100) {}
 		func_800039D0_45D0(0, 0, &D_80052B50, matrixCursor);
 
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
@@ -4001,7 +4001,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			vehicle->unk2E = D_8015926C;
 		}
 	}
-	if ((type->typeFlags & 0x08000000) && vehicle->unk1E == 0) {
+	if ((type->typeFlags & 0x08000000) && vehicle->weaponCooldownOrWreckAge == 0) {
 		if (D_80050AD4 == 0) {
 			type->gun1X = -type->gun1X;
 			weaponIndex = type->unk63;
@@ -4057,9 +4057,9 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 				vehicle->fuel = 0;
 				D_80258062 = 0;
 				continue;
-			} else if (vehicle->typeIndex == VEHICLE_SIBERIA_HANGMAN_B && isButtonNewlyPressed(0, 0x2000) && vehicle->unk1E == 0) {
+			} else if (vehicle->typeIndex == VEHICLE_SIBERIA_HANGMAN_B && isButtonNewlyPressed(0, 0x2000) && vehicle->weaponCooldownOrWreckAge == 0) {
 				if (D_80158F8C != 0) { func_800FDE00_10CDB0(); continue; }
-				if (func_800FC1CC_10B17C()) vehicle->unk1E = 20;
+				if (func_800FC1CC_10B17C()) vehicle->weaponCooldownOrWreckAge = 20;
 				continue;
 			}
 			break;
@@ -4068,7 +4068,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 			if (!(D_80159320 & 0x10000)) {
 				if ((type->typeFlags & 0x800000) && (currentControllerStates[0].button & BUTTON_R)) {
 					D_80159320 |= 0x80000;
-					if (vehicle->unk1E == 0 && (currentControllerStates[0].button & BUTTON_Z)) {
+					if (vehicle->weaponCooldownOrWreckAge == 0 && (currentControllerStates[0].button & BUTTON_Z)) {
 						D_80159236 = type->weapon2;
 						recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
 						func_80102DDC_111D8C(vehicle, (s16)(vehicle->facing - D_80052B2C->heading - 0x8000), 0, recoil);
@@ -4078,7 +4078,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 					}
 				} else D_80159320 &= ~0x80000;
 			} else D_80159320 &= ~0x80000;
-			if (!(D_80159320 & 0x10000) && (arg1->button & 0x2000) && D_80050AD4 < 2 && D_80031414 == 0 && vehicle->unk1E == 0 && vehicle->typeIndex != VEHICLE_ADAM) {
+			if (!(D_80159320 & 0x10000) && (arg1->button & 0x2000) && D_80050AD4 < 2 && D_80031414 == 0 && vehicle->weaponCooldownOrWreckAge == 0 && vehicle->typeIndex != VEHICLE_ADAM) {
 				if (D_80050AD4 == 0) D_80159236 = type->weapon1;
 				else D_80159236 = type->weapon2;
 				recoil = weaponTable[D_80159236].unk6 / ((type->unk32 >> 7) + 1);
@@ -8218,13 +8218,13 @@ void func_80112F98_121F48(void)
 
 		if ((vehicle->typeIndex == VEHICLE_GREECE_TRAINING_TARGET) && (!(vehicle->flags & 0x8000)))
 		{
-			if (vehicle->unk1E >= 0x100)
+			if (vehicle->weaponCooldownOrWreckAge >= 0x100)
 			{
 				continue;
 			}
-			vehicle->unk1E++;
+			vehicle->weaponCooldownOrWreckAge++;
 			vehicle->direction += 0x3AF;
-			SetVehicleForwardSpeed(vehicle, (f32)((vehicle->unk1E) * scale));
+			SetVehicleForwardSpeed(vehicle, (f32)((vehicle->weaponCooldownOrWreckAge) * scale));
 			vehicle->elevation += 0x66;
 			vehicle->facing = vehicle->direction;
 			vehicle->pitch = vehicle->elevation * 5;
@@ -8750,8 +8750,8 @@ void UpdateVehicles(void) {
 			if ((vehicle == D_80052B34) && ((gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (D_801493E2 == 0))) {
 				ResolveVehicleCollision(vehicle);
 			} else {
-				if (vehicle->unk1E != 0) {
-					if (vehicle->unk1E-- == weaponTable[D_80159236].unk15) {
+				if (vehicle->weaponCooldownOrWreckAge != 0) {
+					if (vehicle->weaponCooldownOrWreckAge-- == weaponTable[D_80159236].unk15) {
 						func_80015674_16274(weaponTable[D_80159236].unkC);
 					}
 				}

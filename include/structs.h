@@ -1023,7 +1023,7 @@ typedef struct {
 	/* 0x1A */ u8 typeIndex; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured) (US unk1A) (src: TRACE, high)
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured) (US unk1C) (src: TRACE, high)
-	/* 0x1E */ s16 unk1E;
+	/* 0x1E */ s16 weaponCooldownOrWreckAge;
 	/* 0x20 */ u16 flags; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured) (US unk20) (src: TRACE, high)
 	/* 0x22 */ s16 yawVelocity;
 	/* 0x24 */ s16 unk24;
