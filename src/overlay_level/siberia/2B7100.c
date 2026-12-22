@@ -1882,7 +1882,8 @@ void func_802D84B0_2BA8E0(u8 arg0) {
 					alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
 					if (D_8014DD50[branchJoint].unkAUnsigned == 0) {
 						if (func_800871CC_9617C(arg0, 1, 0x50) != 0) {
-							alienInstances[arg0].unk1E = 3;
+							// Mod: the alien rocket hits much harder than the Scorpion's own shots, so it fires more slowly
+							alienInstances[arg0].unk1E = (alienTypes[alienInstances[arg0].typeIndex].unk28 == 0x2E) ? 5 : 3;
 							alienInstances[arg0].animCounter = 0;
 						}
 					}

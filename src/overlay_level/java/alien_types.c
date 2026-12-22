@@ -1602,7 +1602,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x01, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x20, /* unk1C */
+		0x2E, /* unk1C */
 		0x0, /* unk20 */
 		0x1E, /* unk22 */
 		0x8C, /* unk24 */
