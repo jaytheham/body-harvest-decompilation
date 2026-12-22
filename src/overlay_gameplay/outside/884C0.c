@@ -1928,8 +1928,8 @@ void func_8007D690_8C640(void) {
 								continue;
 							} else {
 
-								if (alienTypes[typeIndex].unk5C != NULL) {
-									alienTypes[typeIndex].unk5C(normalizedIndex);
+								if (alienTypes[typeIndex].onDeath != NULL) {
+									alienTypes[typeIndex].onDeath(normalizedIndex);
 								} else {
 									func_80089EB4_98E64(normalizedIndex, 0x28, 0, 2, 0);
 								}
@@ -6070,9 +6070,9 @@ void func_80088760_97710(AlienInstance *alien) {
 		CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, alienTypes[typeIndex].collisionRadius, 0);
 		alien->unk2C = 1;
 	} else {
-		if (alienTypes[typeIndex].unk5C) {
+		if (alienTypes[typeIndex].onDeath) {
 			// This is what calls func_80089D04_98CB4 when blackadam is killed
-			alienTypes[typeIndex].unk5C(alien - alienInstances);
+			alienTypes[typeIndex].onDeath(alien - alienInstances);
 		} else {
 			func_80089EB4_98E64(alien - alienInstances, 0x28, 0, 2, 0);
 		}

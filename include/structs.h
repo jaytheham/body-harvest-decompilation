@@ -1408,7 +1408,7 @@ typedef struct {
 	/* 0x5A */ s8 armourIndex;
 	/* 0x5B */ u8 pad5B;
 	/* 0x5C */ union {
-		void (*unk5C)(u8); // On-death handler function pointer?
+		void (*onDeath)(u8);
 		void (*deathCallback)(u8, s32, s32);
 	};
 	/* 0x60 */ u8 pad60[0x8]; // 0x60 xxxxyyyy xxxx Drops modifier?

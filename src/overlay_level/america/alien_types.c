@@ -51,7 +51,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x01] */
@@ -96,7 +96,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerHuman, /* unk5C */
+		OnDeathHandlerHuman, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x02] */
@@ -141,7 +141,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089A2C_989DC, /* unk5C */
+		func_80089A2C_989DC, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x03] */
@@ -186,7 +186,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x1F4, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerScout, /* unk5C */
+		OnDeathHandlerScout, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x04] */
@@ -231,7 +231,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x28, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008B190_9A140, /* unk5C */
+		func_8008B190_9A140, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x05] */
@@ -276,7 +276,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x06] */
@@ -321,7 +321,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x1C2, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* unk5C */
+		func_8008C0F8_9B0A8, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x07] */
@@ -366,7 +366,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D736C_256AAC, /* unk5C */
+		func_802D736C_256AAC, /* onDeath */
 		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x08] */
@@ -411,7 +411,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DAAF0_25A230, /* unk5C */
+		func_802DAAF0_25A230, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x09] */
@@ -456,7 +456,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DAAF0_25A230, /* unk5C */
+		func_802DAAF0_25A230, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x0A] */
@@ -501,7 +501,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x258, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D6138_255878, /* unk5C */
+		func_802D6138_255878, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x0B] */
@@ -546,7 +546,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x78, /* unk58 */
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D86D8_257E18, /* unk5C */
+		func_802D86D8_257E18, /* onDeath */
 		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x0C] */
@@ -591,7 +591,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xA0, /* unk58 */
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D9038_258778, /* unk5C */
+		func_802D9038_258778, /* onDeath */
 		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x0D] */
@@ -636,7 +636,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x0E] */
@@ -681,7 +681,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x28, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089FAC_98F5C, /* unk5C */
+		func_80089FAC_98F5C, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x0F] */
@@ -726,7 +726,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x10] */
@@ -771,7 +771,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x11] */
@@ -816,7 +816,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x12] */
@@ -861,7 +861,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089D04_98CB4, /* unk5C */
+		func_80089D04_98CB4, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x13] */
@@ -906,7 +906,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x14] */
@@ -951,7 +951,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x15] */
@@ -996,7 +996,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x190, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* unk5C */
+		func_8008C0F8_9B0A8, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x16] */
@@ -1041,7 +1041,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x23, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C8B8_9B868, /* unk5C */
+		func_8008C8B8_9B868, /* onDeath */
 		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x17] */
@@ -1086,7 +1086,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008BF8C_9AF3C, /* unk5C */
+		func_8008BF8C_9AF3C, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x18] */
@@ -1131,7 +1131,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008BC58_9AC08, /* unk5C */
+		func_8008BC58_9AC08, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x19] */
@@ -1176,7 +1176,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x50, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008A3EC_9939C, /* unk5C */
+		func_8008A3EC_9939C, /* onDeath */
 		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1A] */
@@ -1221,7 +1221,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerProcessor, /* unk5C */
+		OnDeathHandlerProcessor, /* onDeath */
 		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1B] */
@@ -1266,7 +1266,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x12C, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DE5E8_25DD28, /* unk5C */
+		func_802DE5E8_25DD28, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1C] */
@@ -1311,7 +1311,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DEC0C_25E34C, /* unk5C */
+		func_802DEC0C_25E34C, /* onDeath */
 		{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1D] */
@@ -1356,7 +1356,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DECAC_25E3EC, /* unk5C */
+		func_802DECAC_25E3EC, /* onDeath */
 		{ 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1E] */
@@ -1401,7 +1401,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DED4C_25E48C, /* unk5C */
+		func_802DED4C_25E48C, /* onDeath */
 		{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x1F] */
@@ -1446,7 +1446,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x33, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DEE40_25E580, /* unk5C */
+		func_802DEE40_25E580, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x20] */
@@ -1491,7 +1491,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089C40_98BF0, /* unk5C */
+		func_80089C40_98BF0, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x21] */
@@ -1536,7 +1536,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x22] */
@@ -1581,7 +1581,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x23] */
@@ -1626,7 +1626,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x24] */
@@ -1671,7 +1671,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DB6B0_25ADF0, /* unk5C */
+		func_802DB6B0_25ADF0, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x25] */
@@ -1716,7 +1716,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x26] */
@@ -1761,7 +1761,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x27] */
@@ -1806,7 +1806,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x28] */
@@ -1851,7 +1851,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x29] */
@@ -1896,7 +1896,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2A] */
@@ -1941,7 +1941,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2B] */
@@ -1986,7 +1986,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2C] */
@@ -2031,7 +2031,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2D] */
@@ -2076,7 +2076,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2E] */
@@ -2121,7 +2121,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2F] */
@@ -2166,7 +2166,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* unk58 */
 		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 };
