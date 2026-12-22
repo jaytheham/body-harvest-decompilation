@@ -1038,7 +1038,7 @@ void func_8008F0BC_9E06C(u8 arg0, s32 arg1)
 					}
 
 					func_80080B44_8FAF4(arg0, buildingId);
-					alienInstances[arg0].targetY += buildingTypes[buildingInstances[buildingId].buildingType].unk14 + 0x64;
+					alienInstances[arg0].targetY += buildingTypes[buildingInstances[buildingId].buildingType].height + 0x64;
 					alienInstances[arg0].flags &= ~(ALIEN_FLAG_UNKH | ALIEN_FLAG_CIRCLING);
 
 					func_80080B44_8FAF4(parentId, buildingId);
@@ -1169,7 +1169,7 @@ void func_8008F6C0_9E670(u8 arg0)
 	}
 	temp_a1 = (u8)alienInstances[alienInstances[arg0].parentIndex].targetIndex;
 	func_80080B44_8FAF4(arg0, temp_a1);
-	alienInstances[arg0].targetY = buildingTypes[buildingInstances[temp_a1].buildingType].unk14 + alienInstances[arg0].targetY + 0x64;
+	alienInstances[arg0].targetY = buildingTypes[buildingInstances[temp_a1].buildingType].height + alienInstances[arg0].targetY + 0x64;
 }
 
 // Scout (flying mosquito bug type 0x03, also 0x0D and 0x22 in Siberia) behavior specs.unk4C
@@ -1925,7 +1925,7 @@ void DroneHunterStopTargetingBuilding(u8 arg0)
 			if (found != 0xFF)
 			{
 				func_80080B44_8FAF4(arg0, (s32)found);
-				alienInstances[arg0].targetY += buildingTypes[buildingInstances[found].buildingType].unk14 + 0xC8;
+				alienInstances[arg0].targetY += buildingTypes[buildingInstances[found].buildingType].height + 0xC8;
 				return;
 			}
 			alienInstances[parentIdx].flags |= ALIEN_FLAG_UNKD;
@@ -1939,7 +1939,7 @@ void DroneHunterStopTargetingBuilding(u8 arg0)
 		else
 		{
 			func_80080B44_8FAF4(arg0, buildingIdx);
-			alienInstances[arg0].targetY += buildingTypes[buildingInstances[buildingIdx].buildingType].unk14 + 0xC8;
+			alienInstances[arg0].targetY += buildingTypes[buildingInstances[buildingIdx].buildingType].height + 0xC8;
 		}
 	}
 	else

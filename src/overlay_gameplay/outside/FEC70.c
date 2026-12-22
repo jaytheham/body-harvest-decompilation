@@ -245,7 +245,7 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 	case 2:
 		D_80157586 = (buildingInstances[entry->targetIndex].xCoord >> 2) + (u16) D_80159DE0;
 		D_80157588 = (buildingInstances[entry->targetIndex].yCoord >> 2) + D_80159DE2;
-		D_80157588 += buildingTypes[buildingInstances[entry->targetIndex].buildingType].unk14 >> 3;
+		D_80157588 += buildingTypes[buildingInstances[entry->targetIndex].buildingType].height >> 3;
 		D_8015758A = (u16) D_80159DE4 + (buildingInstances[entry->targetIndex].zCoord >> 2);
 		break;
 
@@ -325,7 +325,7 @@ s32 func_800F066C_FF61C(void) {
 		savedTarget.x.stored = (u32)(shiftedX + (u16)D_80159DE0) & 0xFFFF;
 		shiftedY = (s32)(s64)(building->yCoord >> 2);
 		targetY = (s16)shiftedY + D_80159DE2;
-		targetY += buildingTypes[(s32)(s64)building->buildingType].unk14 >> 3;
+		targetY += buildingTypes[(s32)(s64)building->buildingType].height >> 3;
 		rawZ = (building->zCoord >> 2) + (u16)D_80159DE4;
 		savedTarget.z.stored = rawZ;
 		targetZ = rawZ;

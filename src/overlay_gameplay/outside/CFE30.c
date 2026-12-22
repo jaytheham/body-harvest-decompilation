@@ -11000,7 +11000,7 @@ void func_800E5538_F44E8(void) {
 				var_t0 = buildingInstances[entry->unk0].xCoord;
 				var_t1 = buildingInstances[entry->unk0].yCoord;
 				var_t2 = buildingInstances[entry->unk0].zCoord;
-				var_a2 = buildingTypes[buildingInstances[entry->unk0].buildingType].unk14 * 15;
+				var_a2 = buildingTypes[buildingInstances[entry->unk0].buildingType].height * 15;
 			}
 
 							timer = entry->unk2;

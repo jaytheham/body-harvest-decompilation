@@ -588,12 +588,12 @@ void func_8011694C_1258FC(void) {
 	D_80048172 = 0;
 	buildingTypes[D_8015EA28].halfDepth = 0x80;
 	buildingTypes[D_8015EA28].halfWidth = 0x80;
-	buildingTypes[D_8015EA28].unk14 = 0x80;
+	buildingTypes[D_8015EA28].height = 0x80;
 	buildingTypes[D_8015EA28].pad16[2] = 0;
 	buildingTypes[D_8015EA28].unk19 = 0x1F;
 	buildingTypes[0x1F].halfDepth = 0x80;
 	buildingTypes[0x1F].halfWidth = 0x1000;
-	buildingTypes[0x1F].unk14 = 0x80;
+	buildingTypes[0x1F].height = 0x80;
 	buildingTypes[0x1F].pad16[2] = 0;
 	buildingTypes[0x1F].unk19 = 0x1F;
 	buildingTypes[0x1F].unk1A[0] |= 8;
@@ -1860,7 +1860,7 @@ void func_8011A604_1295B4(void) {
 					maxSize = type->halfWidth;
 				}
 
-				inst->yCoord += ((inst->yCoord - yTerrain) - type->unk14) / inst->damageEffectTimer;
+				inst->yCoord += ((inst->yCoord - yTerrain) - type->height) / inst->damageEffectTimer;
 
 				vecX = (f32) (x / 4) - D_80047954;
 				vecY = 0.0f;
@@ -1948,7 +1948,7 @@ void func_8011A604_1295B4(void) {
 						inst->packedFlags = (((flags | 0x210) ^ flags) << 12) ^ inst->packedFlags;
 						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
 							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
-							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
+							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->height * 0.4)),
 												 inst->zCoord, 0xC8, 0x55, 0x55, (s32) entryId, 0);
 						}
 					}
@@ -1959,7 +1959,7 @@ void func_8011A604_1295B4(void) {
 						y = func_800038E0_44E0() & 0xFFFF;
 						randomZ = func_800038E0_44E0() & 0xFFFF;
 						func_800DEA08_ED9B8((s16) (((yTerrain >> 9) + inst->xCoord) - 0x40),
-											 (s16) ((inst->yCoord + type->unk14) - (y >> 9)),
+											 (s16) ((inst->yCoord + type->height) - (y >> 9)),
 											 (s16) (((randomZ >> 9) + inst->zCoord) - 0x40),
 											 (s16) ((s32) (func_800038E0_44E0() + 0xFA) >> 9),
 											 8,
@@ -2287,7 +2287,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 	// fire/smoke effect on top of building?
 	CreateBuildingFireAndSmokeRingEffect(
 		inst->xCoord,
-		inst->yCoord + type->unk14 * 0.4,
+		inst->yCoord + type->height * 0.4,
 		inst->zCoord,
 		0xC8,
 		0x55,
@@ -2883,7 +2883,7 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 
 	D_80052B40.unk0 = 0;
 	D_80052B40.unk2 = 0;
-	D_80052B40.unk4 = -type->unk14;
+	D_80052B40.unk4 = -type->height;
 	D_80052B48.unk0 = 0;
 	D_80052B48.unk2Unsigned = 0x8000;
 	D_80052B48.unk4 = 0x4000;
@@ -2895,7 +2895,7 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 	gfx = displayListCursor++;
 	gfx->words.w0 = (_SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW, 16, 8) | _SHIFTL(sizeof(Mtx), 0, 16)); gfx->words.w1 = K0_TO_PHYS(matrixCursor++);
 
-	guOrtho(matrixCursor, -64.0f, 64.0f, 64.0f, -64.0f, 0.0f, (f32) type->unk14, 1.0f);
+	guOrtho(matrixCursor, -64.0f, 64.0f, 64.0f, -64.0f, 0.0f, (f32) type->height, 1.0f);
 
 	gfx = displayListCursor++;
 	gfx->words.w0 = (_SHIFTL(G_MTX, 24, 8) | _SHIFTL(G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION, 16, 8) | _SHIFTL(sizeof(Mtx), 0, 16)); gfx->words.w1 = K0_TO_PHYS(matrixCursor++);
@@ -2959,7 +2959,7 @@ void func_8011DBA0_12CB50(void) {
 				value = *unkPtr;
 				if (unkPtr && value) {}
 				entry = unkTable[value >> 0xD];
-				*unkPtr = (u32)((1.0 - ((f64)((entry->bias + ((((s32)value >> 2) & 0x7FF) << entry->shift)) >> 3) / 32767.0)) * type->unk14);
+				*unkPtr = (u32)((1.0 - ((f64)((entry->bias + ((((s32)value >> 2) & 0x7FF) << entry->shift)) >> 3) / 32767.0)) * type->height);
 				++unkPtr;
 			} }
 
@@ -3106,7 +3106,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	}
 
 	if (searchIndex == -1) {
-		*arg2 = inst->yCoord + type->unk14;
+		*arg2 = inst->yCoord + type->height;
 		if (*arg2 < cellY) {
 			*arg2 = (s16)cellY;
 			return -1;
@@ -3180,7 +3180,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		}
 
 		if (((type->unk1A[0] & 8) == 0) && (D_8015EB80 == 0) && (*arg2 != 0)) {
-			*arg2 = type->unk14 + inst->yCoord;
+			*arg2 = type->height + inst->yCoord;
 		}
 
 		return arg3;
