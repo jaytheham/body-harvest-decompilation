@@ -633,7 +633,7 @@ void func_8011694C_1258FC(void) {
 		}
 
 		buildings.inst->evacuationVehicleIndex = 0xFF;
-		buildings.inst->unk11 = func_8011C594_12B544((u8) i);
+		buildings.inst->civilianZoneIndex = func_8011C594_12B544((u8) i);
 	}
 
 	j = 0x1F;
@@ -1899,8 +1899,8 @@ void func_8011A604_1295B4(void) {
 					D_8015EA60[compactIndex] = D_8015EA60[compactIndex + 1];
 				}
 
-				if (inst->unk11 != -1) {
-					D_80146688_155638[currentLevel - 1][inst->unk11].unk0A -= inst->humansInside;
+				if (inst->civilianZoneIndex != -1) {
+					D_80146688_155638[currentLevel - 1][inst->civilianZoneIndex].unk0A -= inst->humansInside;
 				}
 
 				flags = inst->statusFlags;
@@ -2067,10 +2067,10 @@ s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
 		RemoveAlien(arg1);
 		buildingInstances[arg0].humansInside++;
-		if (buildingInstances[arg0].unk11 == -1) {
+		if (buildingInstances[arg0].civilianZoneIndex == -1) {
 			D_8015EA18++;
 		} else {
-			D_80146688_155638[currentLevel - 1][buildingInstances[arg0].unk11].unk0A++;
+			D_80146688_155638[currentLevel - 1][buildingInstances[arg0].civilianZoneIndex].unk0A++;
 		}
 		return 1;
 	}
@@ -2467,7 +2467,7 @@ s32 func_8011C4D4_12B484(void) {
 
 	count = 0;
 	for (i = 0; i < 0xFF; i++) {
-		if (buildingInstances[i].unk11 == -1) {
+		if (buildingInstances[i].civilianZoneIndex == -1) {
 			count += buildingInstances[i].humansInside;
 		}
 	}

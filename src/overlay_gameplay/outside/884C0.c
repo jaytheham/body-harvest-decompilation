@@ -3156,7 +3156,7 @@ void func_80080B44_8FAF4(u8 alienInstanceIndex, u8 buildingInstanceIndex) {
 	AlienInstance *alien = &alienInstances[alienInstanceIndex];
 	BuildingInstance *building = &buildingInstances[buildingInstanceIndex];
 	alien->targetIndex = buildingInstanceIndex;
-	alien->unk3D = building->unk11;
+	alien->unk3D = building->civilianZoneIndex;
 	alien->targetX = building->xCoord + 0x80;
 	alien->targetY = building->yCoord;
 	alien->targetZ = building->zCoord + 0x80;

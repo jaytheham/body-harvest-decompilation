@@ -1671,7 +1671,7 @@ typedef struct {
 	/* 0x0E */ u8 evacuationVehicleIndex;
 	/* 0x0F */ s8 hitPoints;
 	/* 0x10 */ u8 previousHitPoints;
-	/* 0x11 */ s8 unk11;
+	/* 0x11 */ s8 civilianZoneIndex;
 	union {
 		struct {
 			/* 0x12 */ u8 door1InteriorId;

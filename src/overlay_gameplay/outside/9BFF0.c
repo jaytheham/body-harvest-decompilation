@@ -1030,7 +1030,7 @@ void func_8008F0BC_9E06C(u8 arg0, s32 arg1)
 			{
 				parentId = alienInstances[arg0].parentIndex;
 				otherType = alienInstances[parentId].unk3D;
-				if ((otherType == -1) || (otherType == (s8)buildingInstances[buildingId].unk11))
+				if ((otherType == -1) || (otherType == (s8)buildingInstances[buildingId].civilianZoneIndex))
 				{
 					if (alienInstances[arg0].targetIndex != buildingId)
 					{
@@ -1908,7 +1908,7 @@ void DroneHunterStopTargetingBuilding(u8 arg0)
 		u8 target;
 
 		buildingIdx = (u8)alienInstances[arg0].targetIndex;
-		buildingType = buildingInstances[buildingIdx].unk11;
+		buildingType = buildingInstances[buildingIdx].civilianZoneIndex;
 		target = func_8011C338_12B2E8((s8 *)(&D_80146688_155638[currentLevel - 1][buildingType]), buildingIdx);
 		func_80080B44_8FAF4(arg0, target);
 		return;
