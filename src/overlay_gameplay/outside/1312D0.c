@@ -1554,7 +1554,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 			&& (entity.alien->positionX >= minX) && (entity.alien->positionX <= maxX) && (entity.alien->positionZ >= minZ) && (entity.alien->positionZ <= maxZ)) {
 			data.alien = &alienTypes[entity.alien->typeIndex];
 			lineDist = GetSquaredDistanceToLine(arg1, arg3, *arg4, *arg6, entity.alien->positionX, entity.alien->positionZ);
-			if (lineDist < data.alien->unk8) {
+			if (lineDist < data.alien->collisionRadiusSquared) {
 				if ((data.alien->unk16 & 0xF) == 0) {
 					ax = x - *arg4;
 					dy = (-ax < ax) ? ax : -ax;
@@ -1565,7 +1565,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 					} else {
 						scratch = GetSquaredDistanceToLine(arg3, arg2, *arg6, *arg5, entity.alien->positionZ, entity.alien->positionY);
 					}
-					if (data.alien->unk8 < scratch) {
+					if (data.alien->collisionRadiusSquared < scratch) {
 						continue;
 					}
 				}
@@ -1589,7 +1589,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 						D_80158FEC = entity.alien;
 						D_80158FE4 = NULL;
 					}
-					objThreshold = data.alien->unk8;
+					objThreshold = data.alien->collisionRadiusSquared;
 					lineDistBest = lineDist;
 					distSqBest = objDist;
 					D_8015F9D0.unk0 = entity.alien->positionX; if (1) {}
@@ -1985,7 +1985,7 @@ building = &weaponTable[arg0->bulletType]; iteration = 0;
 				alienType = &alienTypes[alien->typeIndex];
 				absY = SquareS16((s16)(s32)((f32)alien->positionY - arg0->unk4));
 				absX = SquareS16((s16)(s32)((f32)alien->positionX - arg0->unk0));
-				if ((SquareS16((s16)(s32)((f32)alien->positionZ - arg0->unk8)) + absX + absY) < alienType->unk8) {
+				if ((SquareS16((s16)(s32)((f32)alien->positionZ - arg0->unk8)) + absX + absY) < alienType->collisionRadiusSquared) {
 					if (((s32)alien != arg0->unk24) && ((f32)alien->positionY < arg0->unk4) && (arg0->unk4 < (f32)(alien->positionY + alienType->unk38))) {
 						D_8015F9D0.unk8 = 7;
 						D_80158FEC = alien;
@@ -3019,7 +3019,7 @@ void func_8012B26C_13A21C(void)
           {
             testY -= data.alien->unk38;
           }
-          if (((distance < data.alien->unk8) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->positionY + data.alien->unk38))))
+          if (((distance < data.alien->collisionRadiusSquared) && (((f32) testY) < projectile->unk4)) && (projectile->unk4 < ((f32) (entity.alien->positionY + data.alien->unk38))))
           {
             type = entity.alien->typeIndex;
             if (((type >= ALIEN_BOSS) && (type < ALIEN_MENTAL_HCU)) && (((entity.alien->flags & ALIEN_FLAG_INVINCIBLE) != 0) || (D_80140AC4_14FA74 == &alienInstances[index])))

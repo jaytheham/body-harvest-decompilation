@@ -4092,7 +4092,7 @@ void func_802DE7C4_322914(u8 arg0) {
 void func_802DF188_3232D8(void) {
 	D_802E6814_32A964 = (f32)((f64)D_802E7C58 / 256.0);
 	alienTypes[27].unkC = (s16)(250.0f * D_802E6814_32A964);
-	alienTypes[27].unk8 = (s32)(62500.0f * D_802E6814_32A964 * D_802E6814_32A964);
+	alienTypes[27].collisionRadiusSquared = (s32)(62500.0f * D_802E6814_32A964 * D_802E6814_32A964);
 	alienTypes[27].shadowWidth = (s16)(320.0f * D_802E6814_32A964);
 	alienTypes[27].shadowDepth = (s16)(500.0f * D_802E6814_32A964);
 	alienTypes[27].unk38 = (s16)(300.0f * D_802E6814_32A964);

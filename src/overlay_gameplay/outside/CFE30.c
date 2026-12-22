@@ -5085,7 +5085,7 @@ void func_800CF948_DE8F8(void) {
 				distanceY = flare->position[1] - alien->positionY;
 				distanceZ = flare->position[2] - alien->positionZ;
 
-				if ((distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ) < (s32)(alienTypes[alien->typeIndex].unk8 + (radius * radius))) {
+				if ((distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ) < (s32)(alienTypes[alien->typeIndex].collisionRadiusSquared + (radius * radius))) {
 					func_80088760_97710(alien);
 				}
 			}

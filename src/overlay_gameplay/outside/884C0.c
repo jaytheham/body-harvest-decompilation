@@ -2172,7 +2172,7 @@ s32 func_8007E608_8D5B8(AlienInstance *arg0, EntityInstance *arg1) {
 	} else {
 		type1 = (EntityType *)&alienTypes[arg1->typeIndex];
 	}
-	saved0 = type0->unk8;
+	saved0 = type0->collisionRadiusSquared;
 	saved1 = type1->unk8;
 	if (vehicleState != state) {
 		state = currentLevel;
@@ -2189,7 +2189,7 @@ s32 func_8007E608_8D5B8(AlienInstance *arg0, EntityInstance *arg1) {
 		}
 	}
 	result = func_8007E500_8D4B0((EntityInstance *)arg0, (EntityType *)type0, arg1, type1);
-	type0->unk8 = (u64) saved0;
+	type0->collisionRadiusSquared = (u64) saved0;
 	type1->unk8 = saved1;
 	return result;
 }
@@ -3753,7 +3753,7 @@ s32 func_800826E4_91694(u8 arg0, u16 arg1, u16 arg2) {
 	s32 mask;
 	s32 result;
 
-	threshold = alienTypes[alienInstances[arg0].typeIndex].unk8;
+	threshold = alienTypes[alienInstances[arg0].typeIndex].collisionRadiusSquared;
 
 	baseX = (alienInstances[arg0].positionX >> 8) - 1;
 	baseZ = (alienInstances[arg0].positionZ >> 8) - 1;
@@ -5204,7 +5204,7 @@ s32 func_800862B4_95264(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 
 		dist = GetSquaredDistanceToLine(arg1, arg3, arg4, arg6, inst->positionX, inst->positionZ);
 
-		if (dist >= alienTypes[inst->typeIndex].unk8) {
+		if (dist >= alienTypes[inst->typeIndex].collisionRadiusSquared) {
 			continue;
 		}
 
@@ -5221,7 +5221,7 @@ s32 func_800862B4_95264(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 			dist = GetSquaredDistanceToLine(arg3, arg2, arg6, arg5, inst->positionZ, inst->positionY);
 		}
 
-		if (dist < alienTypes[inst->typeIndex].unk8) {
+		if (dist < alienTypes[inst->typeIndex].collisionRadiusSquared) {
 			return 1;
 		}
 	}

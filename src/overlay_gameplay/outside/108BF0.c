@@ -6707,7 +6707,7 @@ s32 func_8010E684_11D634(VehicleInstance *arg0, AlienInstance *arg1) {
 		deltaX = (s32)((vehicleCornerOffsetX[i] + playerX) - alienX);
 		deltaZ = (s32)((vehicleCornerOffsetZ[i] + playerZ) - alienZ);
 
-		if (((deltaX * deltaX) + (deltaZ * deltaZ)) < type->unk8) {
+		if (((deltaX * deltaX) + (deltaZ * deltaZ)) < type->collisionRadiusSquared) {
 			return 1;
 		}
 	}

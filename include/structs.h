@@ -1366,7 +1366,7 @@ typedef struct {
 		/* 0x04 */ u8 pad4[0x4];
 		/* 0x04 */ void *shadowTexture;
 	};
-	/* 0x08 */ s32 unk8; // Collision model size? Maybe only be second h/word
+	/* 0x08 */ s32 collisionRadiusSquared;
 	/* 0x0C */ s16 unkC; // xxxxyyyy Variables xxxx (Drone King Shield size)(Spyder warp beam size) yyyy (Spyder Health goes up to this value from normal then begins to decrease)
 	/* 0x0E */ u8 padE[0x2];
 	/* 0x10 */ s16 unk10;
