@@ -1040,7 +1040,7 @@ typedef struct {
 	/* 0x40 */ s16 roadTargetX;
 	/* 0x42 */ s16 roadTargetZ;
 	/* 0x44 */ u8 roadDirectionMask;
-	/* 0x45 */ u8 unk45;
+	/* 0x45 */ u8 roadSpeedPercent;
 	union {
 		struct {
 			/* 0x46 */ u8 unk46;

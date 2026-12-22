@@ -1098,7 +1098,7 @@ void func_800FC90C_10B8BC(VehicleInstance *arg0, s16 *arg1) {
 	arg0->roadTargetZ = (v1 << 8) + sp34;
 	arg0->unk47 = v0;
 	arg0->unk48 = v1;
-	arg0->unk45 = 10;
+	arg0->roadSpeedPercent = 10;
 	arg0->flags |= VEHICLE_FLAG_PATH_GUIDED;
 	switch (arg1[4]) {
 	case 0:
@@ -4447,22 +4447,22 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 	}
 
 	if (((u32)arg0->pathFlags >> 14) == 1) {
-		arg0->unk45 = 0x28;
+		arg0->roadSpeedPercent = 0x28;
 	} else {
-		arg0->unk45 = 0x1E;
+		arg0->roadSpeedPercent = 0x1E;
 	}
 
 	if (absSteerDelta >= 0x3556) {
 		steerStep = 0x5B0;
-		arg0->unk45 = 5;
+		arg0->roadSpeedPercent = 5;
 	} else if (absSteerDelta < 0x11C8) {
 		steerStep = 0x16C;
 	} else if (absSteerDelta < 0x238F) {
 		steerStep = 0x2D8;
-		arg0->unk45 = 0x14;
+		arg0->roadSpeedPercent = 0x14;
 	} else {
 		steerStep = 0x444;
-		arg0->unk45 = 0xA;
+		arg0->roadSpeedPercent = 0xA;
 	}
 
 	if (absSteerDelta < 0x222) {
@@ -4477,7 +4477,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 		arg0->facing -= steerStep;
 	}
 
-	steerDelta = (type->maxSpeed * arg0->unk45) / 100;
+	steerDelta = (type->maxSpeed * arg0->roadSpeedPercent) / 100;
 	if (arg0->flags & VEHICLE_FLAG_ON_BUILDING) {
 		steerDelta = (f64)steerDelta * 0.5;
 	}
@@ -4488,7 +4488,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 
 	if (arg0->speed < steerDelta) {
 		AddVehicleForwardSpeed(arg0, 2.0f);
-		if (arg0->unk45 >= 0x3D) {
+		if (arg0->roadSpeedPercent >= 0x3D) {
 			AddVehicleForwardSpeed(arg0, 1.0f);
 		}
 	}
