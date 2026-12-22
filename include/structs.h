@@ -3601,7 +3601,7 @@ typedef struct {
 
 typedef struct {
 	/* 0x00 */ s16 range;
-	s16 unk2; // base damage
+	/* 0x02 */ s16 baseDamage;
 	s16 unk4; // area of effect radius
 	s16 unk6; // recoil and knockback
 	union {

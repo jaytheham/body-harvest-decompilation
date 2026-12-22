@@ -4914,7 +4914,7 @@ void func_80085690_94640(u8 arg0, s16 arg1)
 	{
 		alien = &alienInstances[arg0];
 		func_80122524_1314D4(D_80052B34,
-			weaponTable[alienTypes[(alien->typeIndex & 0xFF & 0xFF)].weapon1].unk2,
+			weaponTable[alienTypes[(alien->typeIndex & 0xFF & 0xFF)].weapon1].baseDamage,
 			alien->positionX, alien->positionZ);
 		alien->unk1E = 0x1C;
 	}
@@ -6369,7 +6369,7 @@ void func_80089A2C_989DC(u8 arg0) {
 void func_80089C40_98BF0(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		if (alienInstances[arg0].collisionFlags & 8) {
-			func_80124118_1330C8(D_80052B34, weaponTable[66 + alienInstances[arg0].unk26].unk2);
+			func_80124118_1330C8(D_80052B34, weaponTable[66 + alienInstances[arg0].unk26].baseDamage);
 		}
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x28, 0);
 		alienInstances[arg0].unk2C = 1;

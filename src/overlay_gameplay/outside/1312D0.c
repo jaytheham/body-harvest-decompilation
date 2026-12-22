@@ -1775,7 +1775,7 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 		type = &vehicleTypes[vehicle->typeIndex];
 		if ((SquareS16(vehicle->positionX - arg0) + SquareS16(vehicle->positionZ - arg1)) < type->collisionRadiusSquared)
 		{
-			func_80124C40_133BF0(vehicle, weaponTable[arg2].unk2, arg0, arg1);
+			func_80124C40_133BF0(vehicle, weaponTable[arg2].baseDamage, arg0, arg1);
 		}
 	}
 
@@ -1787,20 +1787,20 @@ void func_80127F9C_136F4C(s16 arg0, s16 arg1, s16 arg2)
 			type = &alienTypes[alien->typeIndex];
 			if ((SquareS16(alien->positionX - arg0) + SquareS16(alien->positionZ - arg1)) < type->collisionRadiusSquared)
 			{
-				func_80124C40_133BF0((EntityInstance *)alien, weaponTable[arg2].unk2, arg0, arg1);
+				func_80124C40_133BF0((EntityInstance *)alien, weaponTable[arg2].baseDamage, arg0, arg1);
 			}
 		}
 	}
 	bldg = FindActiveBuildingAtTile((s8)(arg0 >> 8), (s8)(arg1 >> 8));
 	if ((bldg != (-1)) && (D_80158FE8 == (&buildingInstances[bldg])))
 	{
-		if (func_8011BEA0_12AE50(bldg, weaponTable[arg2].unk2 >> 7) != 0)
+		if (func_8011BEA0_12AE50(bldg, weaponTable[arg2].baseDamage >> 7) != 0)
 		{
 			D_8014ED48 = 8;
 		}
 	}
 	y = func_800F9F00_108EB0(arg0, arg1);
-	func_80124170_133120(arg0, y, arg1, weaponTable[arg2].unk2, weaponTable[arg2].unk4, NULL);
+	func_80124170_133120(arg0, y, arg1, weaponTable[arg2].baseDamage, weaponTable[arg2].unk4, NULL);
 }
 
 void func_80128288_137238(VehicleInstance *arg0, s16 arg1, s16 arg2, s16 arg3)
@@ -2146,7 +2146,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 	data.weapon = &weaponTable[weaponType];
 	if (((weaponType == 2) || (weaponType == 0x6A)) && (D_801591A8 == 0)) {
-		power = data.weapon->unk2 * 4;
+		power = data.weapon->baseDamage * 4;
 
 		func_80128504_1374B4((AlienInstance *)arg0, arg1, &x, &y, &z);
 		x = arg2 - x;
@@ -2179,7 +2179,7 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		((WeaponType *)weaponTable)[2].weaponFlags |= 0x20000;
 		value.projectile = func_80129864_138814(arg0, arg1, arg2, arg3, arg4);
 	} else {
-		power = data.weapon->unk2;
+		power = data.weapon->baseDamage;
 		value.projectile = func_80129864_138814(arg0, arg1, arg2, arg3, arg4);
 	}
 
@@ -2355,7 +2355,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		}
 
 		if ((spE6 == 0x6B) || (spE6 == 0x6E)) {
-			func_80124170_133120(arg0->posX, arg0->posY, arg0->posZ, entry->unk2, entry->unk4, ((AlienInstance *)arg0));
+			func_80124170_133120(arg0->posX, arg0->posY, arg0->posZ, entry->baseDamage, entry->unk4, ((AlienInstance *)arg0));
 			if (spE6 == 0x6B) {
 				CreateResonatorEffect(arg0->posX, arg0->posY, arg0->posZ);
 				return NULL;
@@ -2482,7 +2482,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		angleZ = z - D_8015F9D0.unk4;
 		yaw = Atan2s((f32)angleX, (f32)angleZ) + 0x8000;
 		pitch = Atan2s((f32)(y - D_8015F9D0.unk2), sqrtf((f32)(angleX * angleX + angleZ * angleZ))) - 0x4000;
-		impactDamage = entry->unk2;
+		impactDamage = entry->baseDamage;
 		switch (D_8015F9D0.unk8 - 2) {
 			case 0:
 				spAC++;
@@ -2509,7 +2509,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 				if (((entry->unk8 >> 8) & 0x40) != 0) {
 					func_80137130_1460E0(0, 0xD3, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 				}
-				func_800794F8_884A8(D_8015F9D0.unkC, (s16)(s32)entry->unk2);
+				func_800794F8_884A8(D_8015F9D0.unkC, (s16)(s32)entry->baseDamage);
 				break;
 			case 3:
 				spAC += 3;
@@ -2587,7 +2587,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			spAC = 0x1E;
 		}
 
-		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->unk2, entry->unk4, NULL);
+		func_80124170_133120(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, entry->baseDamage, entry->unk4, NULL);
 		if ((entry->unk8 >> 8) & 0x40000) {
 			CreateLightningWithImpactBubbleEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0xC8, 0x8C, 0x8C, 0xC8);
 		} else {
@@ -2909,7 +2909,7 @@ void func_8012B26C_13A21C(void)
       {
         projectile->unk4 = (f32) waterLevel;
       }
-      impactDamage = entry->unk2;
+      impactDamage = entry->baseDamage;
       if (IsPositionOutsideCurrentStageShieldWall((s32) projectile->unk0, (s32) projectile->unk8, 0) != 0)
       {
         alive = 0;
@@ -3087,7 +3087,7 @@ void func_8012B26C_13A21C(void)
       }
       if (alive == 0)
       {
-        func_80124170_133120((s16) projectile->unk0, groundY, (s16) projectile->unk8, entry->unk2, entry->unk4, NULL);
+        func_80124170_133120((s16) projectile->unk0, groundY, (s16) projectile->unk8, entry->baseDamage, entry->unk4, NULL);
         if (((((s32) entry->unk8) >> 8) & 0x400) == 0)
         {
           switch (projectile->bulletType)

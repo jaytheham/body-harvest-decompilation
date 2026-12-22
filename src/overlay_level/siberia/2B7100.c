@@ -1626,7 +1626,7 @@ void func_802D7934_2B9D64(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 				sp58 = (f32)((f32)sins((alienInstances[arg0].facing + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].facing + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 			}
-			func_80122524_1314D4(D_80052B34, weaponTable[61].unk2, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+			func_80122524_1314D4(D_80052B34, weaponTable[61].baseDamage, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].facing, 0, 200.0f);
 		}
 		func_80137468_146418(arg0, 0x134);
@@ -1805,7 +1805,7 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 							(s32)((f32)-((f64)(f32)coss(alien->facing - 0x6000) / 32768.0) * 127.0f),
 							0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					}
-					func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].unk2 * 2), alien->positionX, alien->positionZ);
+					func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].baseDamage * 2), alien->positionX, alien->positionZ);
 					func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, 200.0f);
 				}
 			}
@@ -3320,7 +3320,7 @@ s32 func_802DCC50_2BF080(u8 arg0) {
 		if ((alienInstances[arg0].animCounter == 2) && (rootNode->unkE == 2)) {
 			D_8014ED42 = func_800879A4_96954(arg0, 100, 0);
 			if (D_8014ED42 != 0) {
-				func_80122524_1314D4((EntityInstance *)D_80052B34, weaponTable[61].unk2 * 4, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+				func_80122524_1314D4((EntityInstance *)D_80052B34, weaponTable[61].baseDamage * 4, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 				directionX = (f64)(f32)sins((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0;
 				directionZ = -((f64)(f32)coss((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 				if (D_80052B34->typeIndex == VEHICLE_ADAM) {
