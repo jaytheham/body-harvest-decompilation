@@ -2706,7 +2706,7 @@ void DisplayVehicles(s32 arg0) {
 
 						if ((((u8 *)shadowPart->displayList != D_50312E8) || (vehicle == D_80158E78) ||
 							(((u8 *)shadowPart->displayList == D_50312E8) &&
-							(((listIndex == type->unk63) &&
+							(((listIndex == type->gun1PropIndex) &&
 							((D_80050AD4 == 0) || (vehicle == D_8013FD78_14ED28))) ||
 							((listIndex == type->unk64) &&
 							((D_80050AD4 == 1) || (vehicle == D_8013FD78_14ED28)))) &&
@@ -4004,7 +4004,7 @@ void func_801052E8_114298(Unk80052B2C *arg0, OSContPad *arg1) {
 	if ((type->typeFlags & 0x08000000) && vehicle->weaponCooldownOrWreckAge == 0) {
 		if (D_80050AD4 == 0) {
 			type->gun1X = -type->gun1X;
-			weaponIndex = type->unk63;
+			weaponIndex = type->gun1PropIndex;
 			if (weaponIndex != 0) {
 				D_8013FDA8_14ED58[weaponIndex].unk8.unk0 = -D_8013FDA8_14ED58[weaponIndex].unk8.unk0;
 			}
