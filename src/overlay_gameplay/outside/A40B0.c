@@ -53,7 +53,7 @@ DebugPropEntry D_8013CBC0_14BB70[] = {
 	{"Side Armour", (s32)vehicleTypes, (s32)&vehicleTypes[0].sideArmour, 0, 32767, 3, 0, 0x00000002},
 	{"Rear Armour", (s32)vehicleTypes, (s32)&vehicleTypes[0].rearArmour, 0, 32767, 3, 0, 0x00000002},
 	{"Camera Min", (s32)vehicleTypes, (s32)&vehicleTypes[0].minCameraDistance, 0, 255, 3, 0, 0x00000000},
-	{"Camera Max", (s32)vehicleTypes, (s32)&vehicleTypes[0].unk5D, 0, 255, 3, 0, 0x00000000},
+	{"Camera Max", (s32)vehicleTypes, (s32)&vehicleTypes[0].maxCameraDistance, 0, 255, 3, 0, 0x00000000},
 	{"Tension", (s32)vehicleTypes, (s32)&vehicleTypes[0].tension, 0, 255, 3, 0, 0x00000000},
 	{"Damping", (s32)vehicleTypes, (s32)&vehicleTypes[0].damping, 0, 255, 3, 0, 0x00000000},
 	{"Penalty", (s32)vehicleTypes, (s32)&vehicleTypes[0].penalty, -32768, 32767, 3, 0, 0x00000002},
