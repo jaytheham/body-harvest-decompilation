@@ -1392,7 +1392,7 @@ typedef struct {
 	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
 	/* 0x38 */ s16 collisionHeight;
 	/* 0x3A */ u16 healthMeterSize; // Health meter size (US unk3A)
-	/* 0x3C */ s16 unk3C;
+	/* 0x3C */ s16 maxAimPitch;
 	/* 0x3E */ s16 unk3E;
 	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)
 	/* 0x42 */ s16 turnRate; // Turning speed? (US unk42) (src: GUESS, medium)

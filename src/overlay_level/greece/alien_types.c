@@ -36,7 +36,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -81,7 +81,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x1E, /* unk36 */
 		0x32, /* collisionHeight */
 		0x1E, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x8, /* unk3E */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
@@ -126,7 +126,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x28, /* unk36 */
 		0x1E, /* collisionHeight */
 		0xF, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x8, /* unk3E */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
@@ -171,7 +171,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x13F, /* unk36 */
 		0x64, /* collisionHeight */
 		0x1E, /* unk3A */
-		0x2000, /* unk3C */
+		0x2000, /* maxAimPitch */
 		0x8, /* unk3E */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
@@ -216,7 +216,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0xC3, /* unk36 */
 		0x54, /* collisionHeight */
 		0x2D, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0xC, /* unk3E */
 		0xC0, /* unk40 */
 		0x200, /* unk42 */
@@ -261,7 +261,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -306,7 +306,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0xF9, /* unk36 */
 		0x32, /* collisionHeight */
 		0x2D, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x8, /* unk3E */
 		0x100, /* unk40 */
 		0x258, /* unk42 */
@@ -351,7 +351,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -396,7 +396,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x100, /* unk36 */
 		0xD7, /* collisionHeight */
 		0xC8, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x100, /* unk40 */
 		0x100, /* unk42 */
@@ -441,7 +441,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x64, /* unk36 */
 		0x7E, /* collisionHeight */
 		0x4B, /* unk3A */
-		0x1000, /* unk3C */
+		0x1000, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x200, /* unk42 */
@@ -486,7 +486,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x51, /* unk36 */
 		0x39, /* collisionHeight */
 		0xA, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x400, /* unk40 */
 		0x800, /* unk42 */
@@ -531,7 +531,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -576,7 +576,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x100, /* unk36 */
 		0xD7, /* collisionHeight */
 		0xC8, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x100, /* unk40 */
 		0x100, /* unk42 */
@@ -621,7 +621,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x16, /* unk36 */
 		0x36, /* collisionHeight */
 		0xF, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x80, /* unk3E */
 		0x180, /* unk40 */
 		0x200, /* unk42 */
@@ -666,7 +666,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x6E, /* unk36 */
 		0x1E, /* collisionHeight */
 		0xA, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x10, /* unk3E */
 		0xA0, /* unk40 */
 		0x200, /* unk42 */
@@ -711,7 +711,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -756,7 +756,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -801,7 +801,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -846,7 +846,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x28, /* unk36 */
 		0x46, /* collisionHeight */
 		0x64, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x10, /* unk3E */
 		0x180, /* unk40 */
 		0x200, /* unk42 */
@@ -891,7 +891,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -936,7 +936,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0xC0, /* unk36 */
 		0x35, /* collisionHeight */
 		0x28, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x10, /* unk3E */
 		0xC0, /* unk40 */
 		0x200, /* unk42 */
@@ -981,7 +981,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x16, /* unk36 */
 		0x36, /* collisionHeight */
 		0x50, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x10, /* unk3E */
 		0x80, /* unk40 */
 		0x200, /* unk42 */
@@ -1026,7 +1026,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x6B, /* unk36 */
 		0x9C, /* collisionHeight */
 		0xC8, /* unk3A */
-		0xC00, /* unk3C */
+		0xC00, /* maxAimPitch */
 		0x40, /* unk3E */
 		0x500, /* unk40 */
 		0x1F4, /* unk42 */
@@ -1071,7 +1071,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x50, /* unk36 */
 		0x64, /* collisionHeight */
 		0xC8, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x200, /* unk42 */
@@ -1116,7 +1116,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x2BB, /* unk36 */
 		0x2ED, /* collisionHeight */
 		0x190, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1161,7 +1161,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x11E, /* unk36 */
 		0x7D, /* collisionHeight */
 		0x7D, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0xC, /* unk3E */
 		0x80, /* unk40 */
 		0x100, /* unk42 */
@@ -1206,7 +1206,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x29A, /* unk36 */
 		0x196, /* collisionHeight */
 		0x4B0, /* unk3A */
-		0x3000, /* unk3C */
+		0x3000, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x80, /* unk42 */
@@ -1251,7 +1251,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x2BC, /* unk36 */
 		0x78, /* collisionHeight */
 		0x2710, /* unk3A */
-		0x3E8, /* unk3C */
+		0x3E8, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x200, /* unk40 */
 		0x200, /* unk42 */
@@ -1296,7 +1296,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x44C, /* unk36 */
 		0xC8, /* collisionHeight */
 		0x3A98, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x200, /* unk40 */
 		0x200, /* unk42 */
@@ -1341,7 +1341,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x3E8, /* unk36 */
 		0x12C, /* collisionHeight */
 		0x3A98, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x200, /* unk40 */
 		0x80, /* unk42 */
@@ -1386,7 +1386,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x44C, /* unk36 */
 		0xC8, /* collisionHeight */
 		0x3A98, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x200, /* unk40 */
 		0x80, /* unk42 */
@@ -1431,7 +1431,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x3E8, /* unk36 */
 		0x12C, /* collisionHeight */
 		0x3A98, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x20, /* unk3E */
 		0x200, /* unk40 */
 		0x80, /* unk42 */
@@ -1476,7 +1476,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x28, /* unk36 */
 		0x1E, /* collisionHeight */
 		0xF, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x8, /* unk3E */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
@@ -1521,7 +1521,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1566,7 +1566,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x16, /* unk36 */
 		0x36, /* collisionHeight */
 		0x50, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x10, /* unk3E */
 		0x80, /* unk40 */
 		0x200, /* unk42 */
@@ -1611,7 +1611,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x28, /* unk36 */
 		0x46, /* collisionHeight */
 		0x64, /* unk3A */
-		0x800, /* unk3C */
+		0x800, /* maxAimPitch */
 		0x10, /* unk3E */
 		0x180, /* unk40 */
 		0x200, /* unk42 */
@@ -1656,7 +1656,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1701,7 +1701,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1746,7 +1746,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1791,7 +1791,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1836,7 +1836,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1881,7 +1881,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1926,7 +1926,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -1971,7 +1971,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -2016,7 +2016,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -2061,7 +2061,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -2106,7 +2106,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
@@ -2151,7 +2151,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* unk36 */
 		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
+		0x0, /* maxAimPitch */
 		0x0, /* unk3E */
 		0x0, /* unk40 */
 		0x0, /* unk42 */

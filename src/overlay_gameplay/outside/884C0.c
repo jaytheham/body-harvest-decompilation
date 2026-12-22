@@ -5342,8 +5342,8 @@ s32 func_80086A34_959E4(u8 arg0, s32 arg1, s16 arg2)
 
 	sp46 = (alienInstances[arg0].positionX - var_s1->positionX) >> 2;
 	sp44 = (alienInstances[arg0].positionZ - var_s1->positionZ) >> 2;
-	sp3C = sinf(((3.141592654 * (f64)(f32)alienTypes[temp_v1].unk3C) / 32768.0));
-	sp48 = sp3C / cosf(((3.141592654 * (f64)(f32)alienTypes[temp_v1].unk3C) / (32768.0 * 1.0)));
+	sp3C = sinf(((3.141592654 * (f64)(f32)alienTypes[temp_v1].maxAimPitch) / 32768.0));
+	sp48 = sp3C / cosf(((3.141592654 * (f64)(f32)alienTypes[temp_v1].maxAimPitch) / (32768.0 * 1.0)));
 	sp4E = (s32)sqrtf(sp46 * sp46 + sp44 * sp44) * 4;
 	angle = alienInstances[arg0].unk6 + arg2;
 	sp3C = coss(angle & 0xFFFF);
@@ -5397,8 +5397,8 @@ s32 func_80086D70_95D20(u8 arg0, s32 arg1, s16 arg2)
 	func_80128504_1374B4(&alienInstances[arg0], arg1, &originX, &originY, &originZ);
 	dx = ((originX - target->positionX) >> 2);
 	dz = ((originZ - target->positionZ) >> 2);
-	sine = sinf((f32)((3.141592654 * (f32)alienTypes[typeIndex].unk3C) / 32768.0));
-	slope = sine / cosf((f32)((3.141592654 * (f64)(f32)alienTypes[typeIndex].unk3C) / (32768.0 * 1.0)));
+	sine = sinf((f32)((3.141592654 * (f32)alienTypes[typeIndex].maxAimPitch) / 32768.0));
+	slope = sine / cosf((f32)((3.141592654 * (f64)(f32)alienTypes[typeIndex].maxAimPitch) / (32768.0 * 1.0)));
 	distance = ((s32)sqrtf((f32)((dx * dx) + (dz * dz))) * 4);
 	targetX = (((f32)coss((u16)(alienInstances[arg0].unk6 + arg2)) / 32768.0 * distance) + originX);
 	targetZ = (((f32)sins((u16)(alienInstances[arg0].unk6 + arg2)) / 32768.0 * distance) + originZ);
