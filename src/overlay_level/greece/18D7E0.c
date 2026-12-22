@@ -26,6 +26,7 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
+// demo controller playback data
 s32 D_802DD170[] = {
 	0x00000000,
 	0x00FA0C00,
@@ -533,13 +534,13 @@ void func_802D4ECC_18D9DC(void) {
 	}
 }
 
-// AI - Video start extension
 // event/mission table offset 0x13
+// called from func_80070440_7F3F0 if showdemotext = 1; leads to the demo's controller playback sequence used by func_80003064_3C64
 void func_802D4F50_18DA60(void) {
 	osViExtendVStart((s32) &D_802DD170);
 }
 
-// US func_802D4F74_18DA84
+// US func_802D4F74_18DA84 - airport training per frame callback
 void ExecuteAirportTraining(void) {
 	if (greeceAirportTrainingTimer < 0x3E8) {
 		greeceAirportTrainingTimer += 1;
@@ -703,19 +704,19 @@ void StartPollsturaHouseFires(void) {
 // called thru event/mission table offset 3
 // US func_802D54AC_18DFBC
 void FailPollsturaHouseFires(void) {
-	if ((buildingInstances[55].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[55].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x37);
 		AddToHumanKilledCount(3);
 	}
-	if ((buildingInstances[63].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[63].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x3F);
 		AddToHumanKilledCount(3);
 	}
-	if ((buildingInstances[57].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[57].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x39);
 		AddToHumanKilledCount(3);
 	}
-	if ((buildingInstances[62].unk8 >> 0xC) & 0x10) {
+	if ((buildingInstances[62].packedFlags >> 0xC) & 0x10) {
 		DestroyBuilding(0x3E);
 		AddToHumanKilledCount(3);
 	}
@@ -921,7 +922,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		typeIndex = alienInstances[D_80157F94].typeIndex;
 		func_800800E4_8F094(D_80157F94);
 		func_80080510_8F4C0((u8)D_80157F94);
-		alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
+		alienInstances[D_80157F94].facing = alienInstances[D_80157F94].direction;
 		alienTypes[typeIndex].updateCallback(D_80157F94); // Black Adam's unk48 behavior/update function
 	}
 
@@ -1041,7 +1042,7 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 			func_800800E4_8F094(D_80157F94);
 			func_80080510_8F4C0((u8)D_80157F94);
 			
-			alienInstances[D_80157F94].unk6 = alienInstances[D_80157F94].direction;
+			alienInstances[D_80157F94].facing = alienInstances[D_80157F94].direction;
 			alienTypes[alienInstances[D_80157F94].typeIndex].updateCallback(D_80157F94);
 		}
 	}
@@ -1250,7 +1251,7 @@ void func_802D6F7C_18FA8C(void)
 	Unk8013FDA8Entry *sp30;
 	Unk8013FDA8Entry *sp2C;
 	s16 temp_v0;
-	sp5C = vehicleTypes[8].unk34 >> 1;
+	sp5C = vehicleTypes[8].width >> 1;
 	sp30 = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052A00);
 	sp2C = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052AC0);
 
@@ -1323,14 +1324,14 @@ void func_802D738C_18FE9C(u8 arg0)
 	s16 sp36;
 	s16 sp34;
 	sp3E = alienInstances[arg0].typeIndex;
-	sp5E = alienInstances[arg0].unkC;
+	sp5E = alienInstances[arg0].rootJointIndex;
 	sp5C = D_8014DD50[sp5E].unkC;
 	sp58 = D_8014DD50[sp5C].unkC;
 	sp5A = D_8014DD50[sp58].unkD;
 	sp56 = D_8014DD50[sp5A].unkD;
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 
-	D_8014DD50[sp5E].unk6Unsigned = alienInstances[arg0].unk6;
+	D_8014DD50[sp5E].unk6Unsigned = alienInstances[arg0].facing;
 	D_8014DD50[sp5C].unk6 = -D_8014DD50[sp5E].unk6Unsigned;
 	func_80086164_95114(arg0, sp5C);
 	sp50[0] = 0x3C;
@@ -1342,9 +1343,9 @@ void func_802D738C_18FE9C(u8 arg0)
 	sp50[2] = sp44[2];
 	func_800A931C_B82CC(sp5E, sp50, sp44);
 	// Mod: the muzzle moves out with the size of new Sniper types
-	alienTypes[sp3E].unk20 = (sp44[0] * ModAlienScale16(sp3E)) >> 4;
-	alienTypes[sp3E].unk22 = (sp44[1] * ModAlienScale16(sp3E)) >> 4;
-	alienTypes[sp3E].unk24 = (sp44[2] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].gun1X = (sp44[0] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].gun1Y = (sp44[1] * ModAlienScale16(sp3E)) >> 4;
+	alienTypes[sp3E].gun1Z = (sp44[2] * ModAlienScale16(sp3E)) >> 4;
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
 	if (currentLevel == LEVEL_GREECE)
 	{
@@ -1401,11 +1402,11 @@ void func_802D738C_18FE9C(u8 arg0)
 // "Sniper" / turret behavior helper func
 void func_802D763C_19014C(u8 arg0) {
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x14, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x14, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
 		alienInstances[arg0].unk24 = func_800C2274_D1224(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x64, alienInstances[arg0].positionZ, 2);
 		alienInstances[arg0].unk2C = 0x5A;
 		alienInstances[arg0].unk3D = 0;
-		StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC + 0x32, 0x5A, 0xF0, 0x78, 0);
+		StartFireEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].collisionRadius + 0x32, 0x5A, 0xF0, 0x78, 0);
 	}
 }
 
@@ -1430,7 +1431,7 @@ void func_802D775C_19026C(u8 arg0) {
 		return;
 	}
 
-	rootId = alienInstances[arg0].unkD;
+	rootId = alienInstances[arg0].rootJointIndexLowByte;
 	bodyId = D_8014DD50[rootId].unkC;
 	limbId = D_8014DD50[bodyId].unkC;
 	tipId = D_8014DD50[limbId].unkD;
@@ -1458,8 +1459,8 @@ void func_802D775C_19026C(u8 arg0) {
 			childValue = alienInstances[childId].unk48;
 			alienInstances[childId].previousY = childValue;
 			alienInstances[childId].positionY = childValue;
-			childValue = alienInstances[arg0].unk6;
-			alienInstances[childId].unk6 = childValue;
+			childValue = alienInstances[arg0].facing;
+			alienInstances[childId].facing = childValue;
 			alienInstances[childId].direction = childValue;
 			alienInstances[childId].flags |= ALIEN_FLAG_FALL;
 			alienInstances[childId].speed = 0x200;
@@ -1502,7 +1503,7 @@ void func_802D775C_19026C(u8 arg0) {
 	}
 
 	if (alienInstances[arg0].unk2C == 1) {
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC * 1.5, 6);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].collisionRadius * 1.5, 6);
 	}
 }
 
@@ -1514,15 +1515,15 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	alien = &alienInstances[arg0];
 	sp24 = 0;
 
-	alien->unkA = func_8009395C_A290C(arg0, alien->unk6);
-	alien->unk8 = func_8009395C_A290C(arg0, alien->unk6 + 0x4000);
+	alien->pitch = func_8009395C_A290C(arg0, alien->facing);
+	alien->roll = func_8009395C_A290C(arg0, alien->facing + 0x4000);
 
 	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
 		func_80088760_97710(alien);
 	}
 
 	if (alien->flags & ALIEN_FLAG_FALL) {
-		alien->unk6 = alien->direction;
+		alien->facing = alien->direction;
 		if (waterLevel < alien->positionY) {
 			alien->velocityY = alien->velocityY + 0x30;
 		}
@@ -1565,7 +1566,7 @@ void func_802D7EBC_1909CC(u8 arg0) {
 		func_80088760_97710(alien);
 	}
 	if (alien->unk2C == 0xE) {
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].unkC - alienTypes[alien->typeIndex].unkC;
+		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C)) {
 			alien->flags = alien->flags | ALIEN_FLAG_UNKE;
 		}
@@ -1597,7 +1598,7 @@ void func_802D7FC0_190AD0(u8 arg0) {
 		func_800808F0_8F8A0(arg0, &alien->direction);
 
 		if (alien->flags & ALIEN_FLAG_UNKD) {
-			s16 tempc = D_8014DD50[alien->unkC].unkC;
+			s16 tempc = D_8014DD50[alien->rootJointIndex].unkC;
 			sp3C[0] = tempc;
 			sp3C[1] = D_8014DD50[tempc].unkD;
 			if (func_80081F18_90EC8(arg0, 2, 2, sp3C, D_802DDCD0_1967E0) == 2) {
@@ -1645,11 +1646,11 @@ void func_802D8150_190C60(u8 arg0)
 			{
 				alien->flags = (s32)(alien->flags | ALIEN_FLAG_DEAD);
 				func_80124B5C_133B0C(alien->positionX, alien->positionY, alien->positionZ, 0x12C, 0xC8);
-				CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].unkC * 3), 4);
+				CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].collisionRadius * 3), 4);
 				alien->unk2C = 1;
 				return;
 			}
-			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].unkC * 2), 0);
+			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].collisionRadius * 2), 0);
 			newv = (func_800038E0_44E0() >> 7);
 			alien->velocityY = ((alien->velocityY + newv) + 0x300);
 			alien->flags = (alien->flags | ALIEN_FLAG_FALL);
@@ -1667,7 +1668,7 @@ void func_802D8150_190C60(u8 arg0)
 		alien->unk26 = 0U;
 		if (alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 		{
-			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].unkC * 2), 0);
+			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].collisionRadius * 2), 0);
 		}
 		alien->unk24 = func_800C2274_D1224(alien->positionX, alien->positionY, alien->positionZ, 2);
 	}
@@ -1675,13 +1676,13 @@ void func_802D8150_190C60(u8 arg0)
 	{
 		if (alien->flags & 0x600)
 		{
-			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].unkC * 2), 2);
+			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].collisionRadius * 2), 2);
 		}
 		alien->unk2C = 1;
 		return;
 	}
-	alien->unk8 = (s16)(alien->unk8 + alien->targetZ);
-	alien->unkA = (s16)(alien->unkA + alien->targetX);
+	alien->roll = (s16)(alien->roll + alien->targetZ);
+	alien->pitch = (s16)(alien->pitch + alien->targetX);
 	if (alien->unk26 == 0)
 	{
 		CreateSmokePuffEffect(alien->positionX, alien->positionY, alien->positionZ, alien->unk24, 2);
@@ -1732,7 +1733,7 @@ void func_802D85F8_191108(u8 arg0)
 			if (alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT)
 			{
 				new_var = alienInstances[arg0].targetIndex;
-				if ((((buildingInstances[new_var].unk8 >> 0xC) & 1) == 0) || ((buildingInstances[new_var].unk8 >> 0xc) & 4))
+				if ((((buildingInstances[new_var].packedFlags >> 0xC) & 1) == 0) || ((buildingInstances[new_var].packedFlags >> 0xc) & 4))
 				{
 					alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 				}
@@ -1767,8 +1768,8 @@ void func_802D8724_191234(u8 arg0)
 		if ((alienInstances[arg0].flags & ALIEN_FLAG_TARGET_PT) && ((arg0 & 0x3F) == (D_80052A8C & 0x3F)))
 		{
 			new_var = alienInstances[arg0].targetIndex;
-			if ((((buildingInstances[new_var].unk8 >> 0xC) & 1) == 0) ||
-				((buildingInstances[new_var].unk8 >> 0xC) & 0x10))
+			if ((((buildingInstances[new_var].packedFlags >> 0xC) & 1) == 0) ||
+				((buildingInstances[new_var].packedFlags >> 0xC) & 0x10))
 			{
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_TARGET_PT;
 			}
@@ -1800,7 +1801,7 @@ void func_802D8898_1913A8(u8 arg0)
 			alienInstances[arg0].targetX = arg0 & 1;
 			if (alienInstances[arg0].flags & 0x600)
 			{
-				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[alienInstances[arg0].typeIndex].unkC) * 0.75), 0);
+				CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[alienInstances[arg0].typeIndex].collisionRadius) * 0.75), 0);
 				return;
 			}
 		}
@@ -1822,12 +1823,12 @@ void func_802D8898_1913A8(u8 arg0)
 						}
 					}
 					alienInstances[arg0].direction += alienInstances[arg0].targetIndex * 0xC8;
-					alienInstances[arg0].unk6 += alienInstances[arg0].targetIndex * 0xC8;
+					alienInstances[arg0].facing += alienInstances[arg0].targetIndex * 0xC8;
 					alienInstances[arg0].velocityY = alienInstances[arg0].velocityY + 0x60;
 					alienInstances[arg0].speed = alienInstances[arg0].speed + 0x10;
 				}
-				alienInstances[arg0].unk8 = (s16)(alienInstances[arg0].targetIndex << 8);
-				alienInstances[arg0].unkA = (s16)((-alienInstances[arg0].velocityY) * 4);
+				alienInstances[arg0].roll = (s16)(alienInstances[arg0].targetIndex << 8);
+				alienInstances[arg0].pitch = (s16)((-alienInstances[arg0].velocityY) * 4);
 				if (!(alienInstances[arg0].unk2C & 3))
 				{
 					func_800DEA08_ED9B8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0xFA, 2, 2, 0x1E, 0xC8, 0x82, 0x82, 0x82);
@@ -1843,7 +1844,7 @@ void func_802D8898_1913A8(u8 arg0)
 					func_80137468_146418(arg0, 0x66);
 				}
 			}
-			func_8008AAFC_99AAC(arg0, alienTypes[alienInstances[arg0].typeIndex].unkC, 3);
+			func_8008AAFC_99AAC(arg0, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 3);
 		}
 	}
 }
@@ -1859,7 +1860,7 @@ void func_802D8BAC_1916BC(u8 arg0)
 	s16 temp_a0;
 	s32 var_t1;
 	s32 temp_v0;
-	temp_a1 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	temp_a1 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp3C = D_8014DD50[temp_a1].unkD;
 	func_80086230_951E0(arg0, temp_a1, 0x4000);
 	temp_v0 = func_800877E8_96798(arg0, 0x12C, 0x190);
@@ -1875,7 +1876,7 @@ void func_802D8BAC_1916BC(u8 arg0)
 		{
 			if (func_800871CC_9617C(arg0, 0, 0x28) != 0)
 			{
-				alienInstances[arg0].unk4B = 0;
+				alienInstances[arg0].secondaryAnimCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 				alienInstances[arg0].unk1E = 0x14;
 			}
@@ -1897,7 +1898,7 @@ void func_802D8D84_191894(u8 arg0)
 	s32 sp5C;
 	s32 sp58;
 
-	nodeId = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	nodeId = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	nextNode = D_8014DD50[nodeId].unkD;
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
@@ -1922,14 +1923,14 @@ void func_802D8D84_191894(u8 arg0)
 		}
 		if (((func_80084FE8_93F98(arg0, 0x800) == 0) && (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))) && (func_80087188_96138(arg0, 0, 0x28) != 0))
 		{
-			alienInstances[arg0].unk4B = 0;
+			alienInstances[arg0].secondaryAnimCounter = 0;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 			alienInstances[arg0].unk1E = (func_800038E0_44E0() % 0xA) + 8;
 		}
 		func_800A3D00_B2CB0(arg0, nextNode, 2, &D_802DDCD8_1967E8);
 		if (alienInstances[arg0].unk2C == 1)
 		{
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[alienInstances[arg0].typeIndex].unkC) * 1.5), 4);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)(((f64)alienTypes[alienInstances[arg0].typeIndex].collisionRadius) * 1.5), 4);
 		}
 	}
 	if (alienInstances[arg0].unk1E != 0)
@@ -2060,11 +2061,11 @@ void func_802D911C_191C2C(u8 arg0)
 	{
 		func_800E24B8_F1468(arg0);
 	}
-	temp_v0 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	temp_v0 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	temp_v1 = D_8014DD50[temp_v0].unkD;
-	alienInstances[arg0].unkA = -alienInstances[arg0].velocityY * 8;
+	alienInstances[arg0].pitch = -alienInstances[arg0].velocityY * 8;
 
-	D_8014DD50[temp_v1].unkA = alienInstances[arg0].unkA;
+	D_8014DD50[temp_v1].unkA = alienInstances[arg0].pitch;
 	D_8014DD50[temp_v0].unk6 = (4000.0 * ((((f32)sins((arg0 + D_80052A8C) * 0x7D0))) / 32768.0));
 	D_8014DD50[temp_v1].unk6 = D_8014DD50[temp_v0].unk6Unsigned;
 	if (alienInstances[arg0].unk1E != 0)
@@ -2134,9 +2135,9 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				if (arg2 == alienInst->unk26)
 				{
 					type = &alienTypes[typeIndex];
-					type->unk2C = (-type->unk2C);
+					type->gun2X = (-type->gun2X);
 					hit = func_800879A4_96954(arg0, 0x96, 1);
-					type->unk2C = (-type->unk2C);
+					type->gun2X = (-type->gun2X);
 				}
 				type = &alienTypes[typeIndex];
 				if (hit != 0)
@@ -2145,13 +2146,13 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				}
 				if (arg2 == alienInst->unk26)
 				{
-					turnSpeed = -type->unk2C;
+					turnSpeed = -type->gun2X;
 				}
 				else
 				{
-					turnSpeed = type->unk2C;
+					turnSpeed = type->gun2X;
 				}
-				func_80128428_1373D8(alienInst, turnSpeed, type->unk2E, type->unk30, &sp5C, &sp58, &sp54);
+				func_80128428_1373D8(alienInst, turnSpeed, type->gun2Y, type->gun2Z, &sp5C, &sp58, &sp54);
 				func_800DEE5C_EDE0C(sp5C, (sp58 + 5), sp54, 0x50, 0x14);
 				CreateDirectionalSparksEffect(sp5C, sp58, sp54, 0, -1, 0, 0x64, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0x80);
 				func_800DEA08_ED9B8(sp5C, sp58, sp54, 0x96, 8, 6, 0x28, 0xC8, 0xA6, 0x85, 0x2F);
@@ -2185,7 +2186,7 @@ void func_802D9964_192474(u8 arg0)
 	s32 pad4;
 
 	alien = &alienInstances[arg0];
-	sp4E = D_8014DD50[alien->unkC].unkC;
+	sp4E = D_8014DD50[alien->rootJointIndex].unkC;
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802D962C_19213C(arg0, sp4A, sp4C);
@@ -2207,7 +2208,7 @@ void func_802D9964_192474(u8 arg0)
 			var_v0 = BH_ABS(sp44);
 			var_v1 = (var_v0 < var_v1) ? BH_ABS(sp46) : BH_ABS(sp44);
 
-			if ((var_v1 >= 0x79) && (alien->unk4E != 0) && (func_80087188_96138(arg0, 0, 0x20) != 0))
+			if ((var_v1 >= 0x79) && (alien->hasClearShot != 0) && (func_80087188_96138(arg0, 0, 0x20) != 0))
 			{
 				alien->unk1E = 8;
 			}
@@ -2252,53 +2253,53 @@ void func_802D9C60_192770(u8 arg0) {
 	s16 jointId;
 
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
-				sp5A = D_8014DD50[alienInstances[arg0].unkC].unkC;
+				sp5A = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 				sp58 = D_8014DD50[sp5A].unkD;
 				sp56 = D_8014DD50[sp58].unkD;
 				sp54 = D_8014DD50[sp58].unkC;
 				sp52 = D_8014DD50[sp56].unkC;
 				s0 = func_8008916C_9811C(arg0, sp5A);
 				func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp5A].unk0, D_8014DD50[sp5A].unk2, D_8014DD50[sp5A].unk4, &sp6C, &sp68, &sp64);
-				func_800C80F0_D70A0((-(u16) D_8014DD50[sp5A].unk6 - alienInstances[arg0].unk6) + 0x4000, 0, 0,
-						CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, s0, 1));
+				func_800C80F0_D70A0((-(u16) D_8014DD50[sp5A].unk6 - alienInstances[arg0].facing) + 0x4000, 0, 0,
+						CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, s0, 1));
 		func_800E093C_EF8EC(sp6C, sp68, sp64, 0);
 		func_800E093C_EF8EC(sp6C, sp68, sp64, 0x1E);
 				alienInstances[arg0].targetX = sp6C;
 				alienInstances[arg0].targetY = sp68;
 				alienInstances[arg0].targetZ = sp64;
-				sp5C = alienInstances[arg0].unk6;
+				sp5C = alienInstances[arg0].facing;
 				sp60 = (((f32) coss(sp5C) / 32768.0) * 6.0);
 				sp5C = (((f32) sins(sp5C) / 32768.0) * 6.0);
 				s0 = func_8008916C_9811C(arg0, sp58);
 				func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp58].unk0, D_8014DD50[sp58].unk2, D_8014DD50[sp58].unk4, &sp6C, &sp68, &sp64);
-				jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, s0, 1);
+				jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, s0, 1);
 
-		func_800C80F0_D70A0(0x4000 - alienInstances[arg0].unk6, 0, 0, jointId);
+		func_800C80F0_D70A0(0x4000 - alienInstances[arg0].facing, 0, 0, jointId);
 				func_800C820C_D71BC(0, 0, 0, jointId);
 				func_800C8184_D7134((s8)sp5C, 3, -sp60, jointId);
 				if (sp54 != -1) {
 			s0 = func_8008916C_9811C(arg0, sp54);
 						func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp58].unk0 + D_8014DD50[sp54].unk0, D_8014DD50[sp58].unk2 + D_8014DD50[sp54].unk2, D_8014DD50[sp58].unk4 + D_8014DD50[sp54].unk4, &sp6C, &sp68, &sp64);
-						jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, s0, 1);
+						jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, s0, 1);
 
-			func_800C80F0_D70A0(0x4000 - alienInstances[arg0].unk6, 0, 0, jointId);
+			func_800C80F0_D70A0(0x4000 - alienInstances[arg0].facing, 0, 0, jointId);
 			func_800C820C_D71BC(0, 0, 0, jointId);
 			
 						func_800C8184_D7134((s8)sp5C, 3, (s8)(-sp60), jointId);
 		}
 		s0 = func_8008916C_9811C(arg0, sp56);
 				func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp56].unk0, D_8014DD50[sp56].unk2, D_8014DD50[sp56].unk4, &sp6C, &sp68, &sp64);
-				jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, s0, 1);
+				jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, s0, 1);
 
-		func_800C80F0_D70A0(0x4000 - alienInstances[arg0].unk6, 0, 0, jointId);
+		func_800C80F0_D70A0(0x4000 - alienInstances[arg0].facing, 0, 0, jointId);
 		func_800C820C_D71BC(0, 0, 0, jointId);
 
 				func_800C8184_D7134((s8)(-sp5C), 3, (s8)sp60, jointId);
 				if (sp52 != -1) {
 			s0 = func_8008916C_9811C(arg0, sp52);
 						func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[sp56].unk0 + D_8014DD50[sp52].unk0, D_8014DD50[sp56].unk2 + D_8014DD50[sp52].unk2, D_8014DD50[sp56].unk4 + D_8014DD50[sp52].unk4, &sp6C, &sp68, &sp64);
-						jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].unkC, s0, 1);
-			func_800C80F0_D70A0(0x4000 - alienInstances[arg0].unk6, 0, 0, jointId);
+						jointId = CreateExplosionChunk(sp6C, sp68, sp64, 0x40, -8, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, s0, 1);
+			func_800C80F0_D70A0(0x4000 - alienInstances[arg0].facing, 0, 0, jointId);
 						func_800C820C_D71BC(0, 0, 0, jointId);
 						func_800C8184_D7134((s8)(-sp5C), 3, (s8)sp60, jointId);
 		}
@@ -2375,7 +2376,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 			alienInstances[arg0].desiredDirection += 0x400;
 		}
 	}
-	pathA = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	pathA = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	func_80090948_9F8F8(pathA, 0x7D0);
 	pathB = D_8014DD50[pathA].unkD;
 	func_80090948_9F8F8(pathB, 0x7D0);
@@ -2420,7 +2421,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 			if (((alienInstances[arg0].unk26 == 0) && (alienInstances[arg0].unk1E == 0)) && (!(parent->flags & ALIEN_FLAG_UNKG)))
 			{
 				alienInstances[arg0].unk26 = 0x19;
-				alienInstances[arg0].unkA = 0;
+				alienInstances[arg0].pitch = 0;
 				D_8014DD50[pathNode1].unk6 = 0;
 				D_8014DD50[pathNode2].unk6 = 0;
 			}
@@ -2428,13 +2429,13 @@ void func_802DA3EC_192EFC(u8 arg0)
 	}
 	if (alienInstances[arg0].unk26 != 0)
 	{
-		if ((alienInstances[arg0].speed - alienTypes[27].unk3E) < 0)
+		if ((alienInstances[arg0].speed - alienTypes[27].acceleration) < 0)
 		{
 			alienInstances[arg0].speed = 0;
 		}
 		else
 		{
-			alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].unk3E;
+			alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].acceleration;
 		}
 		D_8014DD50[pathNode3].unk2 = 0;
 		D_8014DD50[path4].unk2 = 0;
@@ -2444,18 +2445,18 @@ void func_802DA3EC_192EFC(u8 arg0)
 			if (phase >= 4)
 			{
 				inv = 9 - phase;
-				alienInstances[arg0].unkA = (-inv) * 500;
+				alienInstances[arg0].pitch = (-inv) * 500;
 				D_8014DD50[pathNode1].unk6 = (-inv) * 1000;
 				D_8014DD50[pathNode2].unk6 = inv * 1000;
 			}
 			else
 			{
-				alienInstances[arg0].unkA = (-phase) * 1000;
+				alienInstances[arg0].pitch = (-phase) * 1000;
 			}
 			if (phase == 1)
 			{
 				func_80128504_1374B4(&alienInstances[arg0], 1, &out[2], &out[1], &out[0]);
-				yaw = alienInstances[arg0].unk6;
+				yaw = alienInstances[arg0].facing;
 				if (func_800868A4_95854(arg0, 1, 0, 0) != 0)
 				{
 					func_80137468_146418(arg0, 0x273);
@@ -2467,7 +2468,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 		}
 		else
 		{
-			alienInstances[arg0].unkA = 500.0 * ((((f32)coss(65535.0f * (((f32)(alienInstances[arg0].unk26 % 4)) / 4))) / 32768.0) + 1.0);
+			alienInstances[arg0].pitch = 500.0 * ((((f32)coss(65535.0f * (((f32)(alienInstances[arg0].unk26 % 4)) / 4))) / 32768.0) + 1.0);
 			D_8014DD50[pathNode1].unk6 = (-alienInstances[arg0].unk26) * 0x177;
 			D_8014DD50[pathNode2].unk6 = alienInstances[arg0].unk26 * 0x177;
 		}
@@ -2481,13 +2482,13 @@ void func_802DA3EC_192EFC(u8 arg0)
 		}
 		if (alienInstances[arg0].unk3C != 0)
 		{
-			if ((alienInstances[arg0].speed - alienTypes[27].unk3E) < 0)
+			if ((alienInstances[arg0].speed - alienTypes[27].acceleration) < 0)
 			{
 				alienInstances[arg0].speed = 0;
 			}
 			else
 			{
-				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].unk3E;
+				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].acceleration;
 			}
 			func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 		}
@@ -2532,26 +2533,26 @@ void func_802DA3EC_192EFC(u8 arg0)
 	{
 		if (alienInstances[arg0].unk26 == 0)
 		{
-			alienInstances[arg0].unkA = 300.0 * (((f32)coss(D_80052A8C * 0x5CC60)) / 32768.0);
+			alienInstances[arg0].pitch = 300.0 * (((f32)coss(D_80052A8C * 0x5CC60)) / 32768.0);
 			D_8014DD50[pathNode1].unk6 = (u16)(65535.0 - (2000.0 * ((((f32)coss(D_80052A8C * 0x3A98)) / 32768.0) + 1.0)));
 			D_8014DD50[pathNode2].unk6 = (u16)(2000.0 * ((((f32)coss(D_80052A8C * 0x3A98)) / 32768.0) + 1.0));
 		}
 		if (parent->flags & ALIEN_FLAG_UNKG)
 		{
-			if ((alienInstances[arg0].speed - alienTypes[27].unk3E) < 0)
+			if ((alienInstances[arg0].speed - alienTypes[27].acceleration) < 0)
 			{
 				alienInstances[arg0].speed = 0;
 			}
 			else
 			{
-				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].unk3E;
+				alienInstances[arg0].speed = alienInstances[arg0].speed - alienTypes[27].acceleration;
 			}
 		}
 		else
 		{
 			alienTypes[27].defaultSpeed = 0x280;
-			alienTypes[27].unk10 = 0;
-			alienTypes[27].unk12 = 0;
+			alienTypes[27].sideArmour = 0;
+			alienTypes[27].rearArmour = 0;
 		}
 		{
 			if ((((highAlert != 0) && (alienInstances[arg0].hitPoints < (alienTypes[27].healthMeterSize >> 1))) && (!(D_80052A8C & 1))) && (gameState & 3))
@@ -2591,7 +2592,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 	s32 new_var;
 	s16 pad0;
 	sp9F = alienInstances[arg0].typeIndex;
-	nodeIndex = alienInstances[arg0].unkC;
+	nodeIndex = alienInstances[arg0].rootJointIndex;
 	sp8C = nodeIndex;
 	nodes[2] = nodeIndex;
 	nodes[0] = D_8014DD50[sp8C].unkC;
@@ -2617,8 +2618,8 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				if (D_80052B34->typeIndex)
 				{
 					func_80137468_146418(arg0, 0x258);
-					sp70 = ((f32)sins(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
-					randomBase = -(((f32)coss(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+					sp70 = ((f32)sins(alienInstances[arg0].facing + 0x4000)) / 32768.0;
+					randomBase = -(((f32)coss(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 					CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					return 1;
 				}
@@ -2642,8 +2643,8 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 							(sp8C / 295.41015625f) + 8192.0f,
 							(sp8C * 0x32) / 1210000.0f);
 						D_80052B34->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
-						D_80052B34->unk24 = 1000 - (func_800038E0_44E0() % 2000);
-						D_80052B34->unk26 = 1000 - (func_800038E0_44E0() % 2000);
+						D_80052B34->rollVelocity = 1000 - (func_800038E0_44E0() % 2000);
+						D_80052B34->pitchVelocity = 1000 - (func_800038E0_44E0() % 2000);
 					}
 				}
 			}
@@ -2682,12 +2683,12 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				}
 				func_80137468_146418(arg0, 0x258);
 				func_80102D00_111CB0(D_80052B34, sp94 / 20.0f, sp98, sp90 / 20.0f);
-				sp70 = ((f32)sins(alienInstances[arg0].unk6 + 0x4000)) / 32768.0;
-				randomBase = -(((f32)coss(alienInstances[arg0].unk6 + 0x4000)) / 32768.0);
+				sp70 = ((f32)sins(alienInstances[arg0].facing + 0x4000)) / 32768.0;
+				randomBase = -(((f32)coss(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 				D_80052B34->yawVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
-				D_80052B34->unk24 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
-				D_80052B34->unk26 = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				D_80052B34->rollVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				D_80052B34->pitchVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKD;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
@@ -2718,7 +2719,7 @@ void func_802DBA00_194510(u8 arg0) {
 
 	otherIndex = alienInstances[arg0].parentIndex;
 	func_800A93A4_B8354(arg0, -0xBB, 0x22, 0x147);
-	D_8014DD50[alienInstances[arg0].unkC].unk4 = -0x96;
+	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if (func_802DB16C_193C7C(arg0, &D_802DDE18_196928, &D_802DDE24_196934) == 0) {
 		if ((func_800038E0_44E0() % 100) == 0) {
 			if (((BH_ABS(D_80052B34->positionX - alienInstances[arg0].positionX) >
@@ -2745,7 +2746,7 @@ void func_802DBBBC_1946CC(u8 arg0) {
 	otherIndex = alienInstances[arg0].parentIndex;
 	pad1 = otherIndex;
 	func_800A93A4_B8354(arg0, -0x88, 0x32, 0xD4);
-	D_8014DD50[alienInstances[arg0].unkC].unk4 = -0x96;
+	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if ((alienInstances[otherIndex].flags & ALIEN_FLAG_UNKD) != ALIEN_FLAG_UNKD) {
 		var_v0 = func_802DB16C_193C7C(arg0, &D_802DE0A8_196BB8, &D_802DE0B4_196BC4);
 		flagValue = 0x1000;
@@ -2780,7 +2781,7 @@ void func_802DBDDC_1948EC(u8 arg0) {
 	alien = &alienInstances[arg0];
 	otherIndex = alien->parentIndex;
 	func_800A93A4_B8354(arg0, 0xBB, 0x24, 0x145);
-	D_8014DD50[alien->unkC].unk4 = -0x96;
+	D_8014DD50[alien->rootJointIndex].unk4 = -0x96;
 	if (func_802DB16C_193C7C(arg0, &D_802DDF00_196A10, &D_802DDF0C_196A1C) == 0) {
 		if ((func_800038E0_44E0() % 100) == 0) {
 			if (((BH_ABS(D_80052B34->positionX - alien->positionX)) >
@@ -2808,7 +2809,7 @@ void func_802DBF98_194AA8(u8 arg0)
 	otherIndex = alienInstances[arg0].parentIndex;
 	pad1 = otherIndex;
 	func_800A93A4_B8354(arg0, 0x99, 0x32, 0xD4);
-	D_8014DD50[alienInstances[arg0].unkC].unk4 = -0x96;
+	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if ((alienInstances[otherIndex].flags & ALIEN_FLAG_UNKF) != ALIEN_FLAG_UNKF)
 	{
 		var_v0 = func_802DB16C_193C7C(arg0, &D_802DE25C_196D6C, &D_802DE268_196D78);
@@ -2850,17 +2851,17 @@ void func_802DC2E4_194DF4(u8 arg0)
 	s32 sp40;
 	s32 temp;
 
-	unkC = alienInstances[arg0].unkC;
+	unkC = alienInstances[arg0].rootJointIndex;
 	sp5C = D_8014DD50[unkC].unkC;
 	sp40 = func_8008916C_9811C(arg0, sp5C);
-	sp48[0] = (((u16)D_8014DD50[unkC].unk6) - alienInstances[arg0].unk6) + 0x4000;
+	sp48[0] = (((u16)D_8014DD50[unkC].unk6) - alienInstances[arg0].facing) + 0x4000;
 	sp48[1] = 0;
 	sp48[2] = *(u16 *)&D_8014DD50[unkC].unkA;
 	func_800044D4_50D4(&D_8014DD50[sp5C], sp50, sp48);
 	sp50[0] += alienInstances[arg0].positionX;
 	sp50[1] += alienInstances[arg0].positionY;
 	sp50[2] += alienInstances[arg0].positionZ;
-	temp = func_800DF038_EDFE8((s16)sp50[0], (s16)sp50[1], (s16)sp50[2], alienTypes[alienInstances[arg0].typeIndex].unkC, 0, 0);
+	temp = func_800DF038_EDFE8((s16)sp50[0], (s16)sp50[1], (s16)sp50[2], alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0, 0);
 	CreateExplosionChunk((s16)sp50[0], (s16)sp50[1], (s16)sp50[2], 0x40, temp, 0xC8, sp40, 1);
 
 	func_80088E10_97DC0(sp5C);
@@ -2893,14 +2894,14 @@ void func_802DC500_195010(u8 arg0)
 	u16 rnd1;
 
 	sp78 = D_802DE2C0_196DD0;
-	sp9E = alienInstances[arg0].unkC;
+	sp9E = alienInstances[arg0].rootJointIndex;
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
 		func_802DC2E4_194DF4(arg0);
 	}
 	if (((arg0 + D_80052A8C) % 12U) == 0)
 	{
-		sp70[0] = (((u16)D_8014DD50[sp9E].unk6) - alienInstances[arg0].unk6) + 0x4000;
+		sp70[0] = (((u16)D_8014DD50[sp9E].unk6) - alienInstances[arg0].facing) + 0x4000;
 		sp70[1] = 0;
 		sp70[2] = *((u16 *)(&D_8014DD50[sp9E].unkA));
 		func_800044D4_50D4(&alienInstances[arg0].targetX, sp8C, sp70);
@@ -2938,7 +2939,7 @@ void func_802DC500_195010(u8 arg0)
 	if (alienInstances[arg0].unk2C == 2)
 	{
 		func_80128428_1373D8(&alienInstances[arg0], alienInstances[arg0].targetX / new_var, alienInstances[arg0].targetY / new_var, alienInstances[arg0].targetZ / 2, &sp6C, &sp68, &sp64);
-		func_800DF038_EDFE8(sp6C, sp68, sp64, alienTypes[alienInstances[arg0].typeIndex].unkC, 6, 0);
+		func_800DF038_EDFE8(sp6C, sp68, sp64, alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 6, 0);
 		D_8014F828 -= 1;
 	}
 }
@@ -2991,7 +2992,7 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 	s8 obj4;
 	s8 obj5;
 
-	tmpB = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	tmpB = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	tmpA = D_8014DD50[tmpB].unkD;
 	obj2 = D_8014DD50[tmpA].unkD;
 	obj3 = D_8014DD50[obj2].unkD;
@@ -3037,7 +3038,7 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 			func_8012B21C_13A1CC();
 			func_800A92B0_B8260();
 			alienInstances[arg0].unk2C = 0x10E;
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[27].unkC, 8);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[27].collisionRadius, 8);
 			func_80137468_146418(arg0, 0x11);
 			return;
 		}
@@ -3049,7 +3050,7 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 			if ((alienInstances[arg0].unk2C < 0x51) && (alienInstances[arg0].unk2C >= 0x29) && !(D_80052A8C & 7))
 			{
 				func_80128504_1374B4(&alienInstances[arg0], 1, &sp6C, &sp68, &sp64);
-				angle = alienInstances[arg0].unk6;
+				angle = alienInstances[arg0].facing;
 
 				if (gameState & 3)
 				{
@@ -3077,20 +3078,20 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 
 			if (alienInstances[arg0].unk2C >= 0xFA)
 			{
-				alienInstances[arg0].unkA -= 0xC8;
+				alienInstances[arg0].pitch -= 0xC8;
 				return;
 			}
 
 			if (alienInstances[arg0].unk2C < 0xBF)
 			{
-				alienInstances[arg0].unkA += 0xC8;
+				alienInstances[arg0].pitch += 0xC8;
 				return;
 			}
 
 			if (((alienInstances[arg0].unk2C + 1) % 10) == 0)
 			{
 				func_80128504_1374B4(&alienInstances[arg0], 1, &sp6C, &sp68, &sp64);
-				angle = alienInstances[arg0].unk6;
+				angle = alienInstances[arg0].facing;
 
 				func_800DEA08_ED9B8((s16)sp6C, (s16)(sp68 + 0x32), (s16)sp64, 0xB4, 0xA, 0, 0x1E, 0xB4, 0xA0, 0x96, 0);
 				CreateSpurtEffect(

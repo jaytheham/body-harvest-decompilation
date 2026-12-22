@@ -88,7 +88,8 @@ void func_800EFE50_FEE00(u8 arg0) {
 /// 5 = Raising Atlantis
 /// 6 = Dark Adam blowing up bridge
 /// 7 = Dark Adam blowing up planes
-/// 	
+/// 0x1B = siberia 1 train crashing into shield wall
+/// 0x1C = Black Adam stealing train in Siberia 1?	
 /// a2 = bool, pause gameplay while cutscene active?
 void func_800EFEB4_FEE64(void *arg0, s16 arg1, s32 arg2)
 {
@@ -238,7 +239,7 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 	case 2:
 		D_80157586 = (buildingInstances[entry->targetIndex].xCoord >> 2) + (u16) D_80159DE0;
 		D_80157588 = (buildingInstances[entry->targetIndex].yCoord >> 2) + D_80159DE2;
-		D_80157588 += buildingTypes[buildingInstances[entry->targetIndex].buildingType].unk14 >> 3;
+		D_80157588 += buildingTypes[buildingInstances[entry->targetIndex].buildingType].height >> 3;
 		D_8015758A = (u16) D_80159DE4 + (buildingInstances[entry->targetIndex].zCoord >> 2);
 		break;
 
@@ -318,7 +319,7 @@ s32 func_800F066C_FF61C(void) {
 		savedTarget.x.stored = (u32)(shiftedX + (u16)D_80159DE0) & 0xFFFF;
 		shiftedY = (s32)(s64)(building->yCoord >> 2);
 		targetY = (s16)shiftedY + D_80159DE2;
-		targetY += buildingTypes[(s32)(s64)building->buildingType].unk14 >> 3;
+		targetY += buildingTypes[(s32)(s64)building->buildingType].height >> 3;
 		rawZ = (building->zCoord >> 2) + (u16)D_80159DE4;
 		savedTarget.z.stored = rawZ;
 		targetZ = rawZ;
@@ -750,7 +751,7 @@ s32 func_800F1134_1000E4(void) {
 				}
 			}
 
-			D_8013FD78_14ED28->unkA = 0;
+			D_8013FD78_14ED28->pitch = 0;
 			func_800FAD10_109CC0();
 			D_80052B34->facing = -0x41E3;
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xD, 2);

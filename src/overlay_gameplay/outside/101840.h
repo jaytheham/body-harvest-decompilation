@@ -40,7 +40,7 @@ extern s32 D_8013FD5C_14ED0C[5];
 extern VehicleInstance *D_8013FD78_14ED28;
 extern s32 D_8013FD7C_14ED2C;
 extern Unk8013FDA8Entry D_8013FDA8_14ED58[];
-extern WeaponSpecEntry D_80140768_14F718[];
+extern VehicleFlightSpec D_80140768_14F718[];
 extern RoadTileInfo D_801407F4_14F7A4[];
 extern s8 D_80157FF0[8];
 extern u8 D_80157FF8;

@@ -1489,7 +1489,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	}
 	if (arg1 != 0)
 	{
-		switch (type->unk58)
+		switch (type->engineMode)
 		{
 		case 0:
 			temp_f14 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].pitchFactor * (((f32)arg2) / ((f32)1));
@@ -1534,7 +1534,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 	{
 		if (((s32)(type->typeFlags << 9)) >= 0)
 		{
-			if ((type->unk58 == 3) || (type->unk58 == 7))
+			if ((type->engineMode == 3) || (type->engineMode == 7))
 			{
 				temp_f2 = D_800330B0_33CB0[currentLevel - 1][arg0->typeIndex].maxPitch;
 				temp_f14 = temp_f2;

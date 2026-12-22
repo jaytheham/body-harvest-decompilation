@@ -247,12 +247,12 @@ void func_8011629C_12524C(BuildingInstance *start, s16 xStep, s16 zStep) {
 	previous->yCoord = height;
 	start->yCoord = endpoint->yCoord = previous->yCoord;
 
-	start->hitPoints = endpoint->hitPoints = previous->hitPoints = buildingTypes[D_8015EA28].unk19;
+	start->hitPoints = endpoint->hitPoints = previous->hitPoints = buildingTypes[D_8015EA28].maxHitPoints;
 
 	start->unkD = count;
 	endpoint->unkD = count;
 	previous->buildingType = 0x1F;
-	previous->rotationLowFlags = start->unk8;
+	previous->rotationLowFlags = start->packedFlags;
 
 	x = start->xCoord >> 8;
 	z = start->zCoord >> 8;
@@ -320,11 +320,11 @@ s32 func_801165FC_1255AC(u8 arg0, u8 arg1, s16 *arg2, s16 *arg3, s16 *arg4, s16 
 	zOffset = door->unk4;
 	building = &buildingInstances[arg0];
 	if (1) {} /* Keep the offset stores before argument setup. */
-	func_80116554_125504(building->unk8 & 3, &xOffset, &zOffset);
+	func_80116554_125504(building->packedFlags & 3, &xOffset, &zOffset);
 	*arg2 = building->xCoord + xOffset;
 	*arg3 = building->yCoord + door->unk2;
 	*arg4 = building->zCoord + zOffset;
-	*arg5 = ((s16)((building->unk8 & 3) + door->unk6) & 3) << 14;
+	*arg5 = ((s16)((building->packedFlags & 3) + door->unk6) & 3) << 14;
 
 	if (D_8015EB7C != 0) {
 		D_8015EB7C = 0;
@@ -451,8 +451,8 @@ void func_8011694C_1258FC(void) {
 
 	count = 0x20;
 	while (count--) {
-		buildingTypes[count].unk1A[3] = 0;
-		buildingTypes[count].unk1A[2] = 0xFF;
+		buildingTypes[count].collisionVolumeCount = 0;
+		buildingTypes[count].collisionVolumeIndex = 0xFF;
 	}
 
 	count = 0x6E;
@@ -463,9 +463,9 @@ void func_8011694C_1258FC(void) {
 				type = &buildingTypes[scanValue];
 				if (!(((UnkBuildDoorMap *)bcPoints)[count].unk0 != (s32)type->model)) {
 					((UnkBuildDoorMap *)bcPoints)[count].unk0 = scanValue;
-					type->unk1A[3]++;
-					if (type->unk1A[2] == 0xFF) {
-						type->unk1A[2] = count;
+					type->collisionVolumeCount++;
+					if (type->collisionVolumeIndex == 0xFF) {
+						type->collisionVolumeIndex = count;
 					}
 				}
 			} while (scanValue--);
@@ -521,18 +521,18 @@ void func_8011694C_1258FC(void) {
 		type = &buildingTypes[i];
 		if (currentLevel == LEVEL_GREECE) {
 			if ((((i == (*buildings.targetTypeRead)) || (i == scan.siberiaTypeId)) || (i == 6)) || (i == 0x14)) {
-				type->unk1A[0] |= 8;
+				type->flags |= 8;
 			}
 		} else if (currentLevel == LEVEL_JAVA) {
 			if ((i == D_8015EA28) || (i == 6) || (i == 0xD) || (i == 0xE) || (i == 0x10) || (i == 0x16)) {
-				type->unk1A[0] = type->unk1A[0] | 8;
+				type->flags = type->flags | 8;
 			}
 		} else if (currentLevel == LEVEL_AMERICA) {
 			if ((i == 7) || (i == 0x12) || (i == 0xC) || (i == 0x15)) {
-				type->unk1A[0] |= 8;
+				type->flags |= 8;
 			}
 		} else if ((scan.siberiaTypeId == currentLevel) && ((i == scan.siberiaTypeId) || (i == 5) || (i == 0x10) || (i == 0x14))) {
-			type->unk1A[0] |= 8;
+			type->flags |= 8;
 		}
 	} while (i--);
 
@@ -549,7 +549,7 @@ void func_8011694C_1258FC(void) {
 	while (i--) {
 		buildings.inst = &buildingInstances[i];
 		if (buildings.inst->buildingType == D_8015EA28) {
-			switch (buildings.inst->unk8 & 3) {
+			switch (buildings.inst->packedFlags & 3) {
 			case 0:
 				scan.nearestDelta = -0x10000;
 				result.neighborIndex = 0xFF;
@@ -589,17 +589,17 @@ void func_8011694C_1258FC(void) {
 	}
 
 	D_80048172 = 0;
-	buildingTypes[D_8015EA28].unk10 = 0x80;
-	buildingTypes[D_8015EA28].unk12 = 0x80;
-	buildingTypes[D_8015EA28].unk14 = 0x80;
-	buildingTypes[D_8015EA28].pad16[2] = 0;
-	buildingTypes[D_8015EA28].unk19 = 0x1F;
-	buildingTypes[0x1F].unk10 = 0x80;
-	buildingTypes[0x1F].unk12 = 0x1000;
-	buildingTypes[0x1F].unk14 = 0x80;
-	buildingTypes[0x1F].pad16[2] = 0;
-	buildingTypes[0x1F].unk19 = 0x1F;
-	buildingTypes[0x1F].unk1A[0] |= 8;
+	buildingTypes[D_8015EA28].halfDepth = 0x80;
+	buildingTypes[D_8015EA28].halfWidth = 0x80;
+	buildingTypes[D_8015EA28].height = 0x80;
+	buildingTypes[D_8015EA28].humanCapacity = 0;
+	buildingTypes[D_8015EA28].maxHitPoints = 0x1F;
+	buildingTypes[0x1F].halfDepth = 0x80;
+	buildingTypes[0x1F].halfWidth = 0x1000;
+	buildingTypes[0x1F].height = 0x80;
+	buildingTypes[0x1F].humanCapacity = 0;
+	buildingTypes[0x1F].maxHitPoints = 0x1F;
+	buildingTypes[0x1F].flags |= 8;
 	D_8015EB6A = D_80048172;
 	D_8015EB6C = D_8015EB6A;
 	D_8015EB68 = D_8015EB6C;
@@ -620,29 +620,29 @@ void func_8011694C_1258FC(void) {
 		buildings.inst = &buildingInstances[i];
 		type = &buildingTypes[buildings.inst->buildingType];
 
-		if ((4 & type->unk1A[0]) || (buildings.inst->rotationIndexWord != 0xF) || (func_80118114_1270C4(i) != 0)) {
+		if ((4 & type->flags) || (buildings.inst->rotationIndexWord != 0xF) || (func_80118114_1270C4(i) != 0)) {
 			buildings.inst->statusFlags |= 0x1000;
 		}
 
-		if (type->pad16[2] == 0) {
+		if (type->humanCapacity == 0) {
 			buildings.inst->statusFlags |= 8;
 		} else {
 			buildings.inst->statusFlags |= 0x8000;
 		}
 
-		if ((((u32) buildings.inst->unk8 >> 12) & 1) == 0) {
+		if ((((u32) buildings.inst->packedFlags >> 12) & 1) == 0) {
 			buildings.inst->zCoord = 0x7FFF;
 		} else {
 			D_80048172++;
 		}
 
-		buildings.inst->unkE = 0xFF;
-		buildings.inst->unk11 = func_8011C594_12B544((u8) i);
+		buildings.inst->evacuationVehicleIndex = 0xFF;
+		buildings.inst->civilianZoneIndex = func_8011C594_12B544((u8) i);
 	}
 
 	j = 0x1F;
 	do {
-		buildingTypes[j].unk1A[1] = 0xFF;
+		buildingTypes[j].renderActionIndex = 0xFF;
 	} while (j--);
 
 	i = 0x1C;
@@ -650,7 +650,7 @@ void func_8011694C_1258FC(void) {
 		j = 0x20;
 		while (j--) {
 			if ((u32)D_801486A0_157650[i].unk0 == (u32)buildingTypes[j].model) {
-				buildingTypes[j].unk1A[1] = i;
+				buildingTypes[j].renderActionIndex = i;
 			}
 		}
 	} while (i--);
@@ -676,7 +676,7 @@ void func_8011694C_1258FC(void) {
 	do {
 		buildings.inst = &buildingInstances[i];
 		if (buildings.inst->buildingType == D_8015EA28) {
-			switch (3 & buildings.inst->unk8) {
+			switch (3 & buildings.inst->packedFlags) {
 				case 0:
 					func_8011629C_12524C(buildings.inst, 1, 0);
 					break;
@@ -707,7 +707,7 @@ void func_8011694C_1258FC(void) {
 	i = 0xff;
 	while (i--) {
 		buildings.inst = &buildingInstances[i];
-		if ((1 & ((u32) buildings.inst->unk8 >> 12)) != 0) {
+		if ((1 & ((u32) buildings.inst->packedFlags >> 12)) != 0) {
 			j = 2;
 			do {
 				if (buildings.inst->doorInteriorIds[j] != 0xFF) {
@@ -836,8 +836,8 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 	s32 halfX;
 	s32 halfZ;
 
-	halfZ = vehicleTypes[vehicleInstances[arg2].typeIndex].unk36 + 0xC8;
-	halfX = (vehicleTypes[vehicleInstances[arg2].typeIndex].unk34 + 0xC8) / 2;
+	halfZ = vehicleTypes[vehicleInstances[arg2].typeIndex].length + 0xC8;
+	halfX = (vehicleTypes[vehicleInstances[arg2].typeIndex].width + 0xC8) / 2;
 
 	func_801165FC_1255AC(arg0, arg1, &centerX, &centerY, &centerZ, &orientation);
 
@@ -868,7 +868,7 @@ void func_801176F4_1266A4(u8 arg0, u8 arg1, s32 arg2) {
 		if (cornerZ1 < ALIEN_FIRST_COMBAT_TYPE || cornerZ1 == ALIEN_MENTAL_HCU) {
 			continue;
 		}
-		radius = alienTypes[cornerZ1].unkC;
+		radius = alienTypes[cornerZ1].collisionRadius;
 		if (alienInstances[alienId].positionX < maxX + radius &&
 			minX - radius < alienInstances[alienId].positionX &&
 			alienInstances[alienId].positionZ < maxZ + radius &&
@@ -892,9 +892,9 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 	func_800FAE84_109E34(vehicle);
 	vehicle->flags |= 0x8049;
 	func_801165FC_1255AC((u8)D_80052540, 0, &x, &y, &z, &yaw);
-	SetVehiclePositionX(vehicle, ((f32)coss(-0x4000 - yaw) * (1.0 / 32768.0)) * vehicleTypes[vehicle->typeIndex].unk36 + x);
+	SetVehiclePositionX(vehicle, ((f32)coss(-0x4000 - yaw) * (1.0 / 32768.0)) * vehicleTypes[vehicle->typeIndex].length + x);
 	SetVehiclePositionY(vehicle, y);
-	SetVehiclePositionZ(vehicle, ((f32)sins(-0x4000 - yaw) * (1.0 / 32768.0)) * vehicleTypes[vehicle->typeIndex].unk36 + z);
+	SetVehiclePositionZ(vehicle, ((f32)sins(-0x4000 - yaw) * (1.0 / 32768.0)) * vehicleTypes[vehicle->typeIndex].length + z);
 	vehicle->facing = 0x4000 - yaw;
 	func_800FD510_10C4C0(0, entry->vehicleIndex);
 	func_800FDD48_10CCF8(0);
@@ -1064,7 +1064,7 @@ void func_801184E4_127494(s8 arg0) {
 s32 func_801184F4_1274A4(BuildingInstance *building) {
 	BuildingType *type = &buildingTypes[building->buildingType];
 
-	if ((type->unk10 >= 0x321) || (type->unk12 >= 0x321)) {
+	if ((type->halfDepth >= 0x321) || (type->halfWidth >= 0x321)) {
 		return 1;
 	}
 
@@ -1230,7 +1230,7 @@ void func_80118774_127724(void) {
 					specialBuildingSeen = 1;
 				}
 prepareBuilding:
-				if (building->hitPoints < (s8)building->unk10) {
+				if (building->hitPoints < (s8)building->previousHitPoints) {
 					SetObjectFlashFog(0xFF, 0xFF, 0xFF);
 				}
 
@@ -1510,8 +1510,8 @@ renderBuilding:
 				}
 
 				if (!(building->statusFlags & 4) && (building->statusFlags & 1)) {
-					if (buildingTypes[building->buildingType].unk1A[1] != 0xFF) {
-						action = &D_801486A0_157650[buildingTypes[building->buildingType].unk1A[1]];
+					if (buildingTypes[building->buildingType].renderActionIndex != 0xFF) {
+						action = &D_801486A0_157650[buildingTypes[building->buildingType].renderActionIndex];
 						D_80159DD0 = building;
 						D_80159DC0 = action->unkF;
 						D_80159DC4 = action->unk10;
@@ -1519,7 +1519,7 @@ renderBuilding:
 						D_80159DCA = action->unkA;
 						D_80159DCC = action->unkC;
 						func_80116554_125504(building->quarterTurn, &D_80159DC8, &D_80159DCC);
-						if (buildingTypes[building->buildingType].unk1A[1] == 0xA) {
+						if (buildingTypes[building->buildingType].renderActionIndex == 0xA) {
 							D_80159DCA = 0x11;
 							switch (building->quarterTurn) {
 							case 0:
@@ -1557,9 +1557,9 @@ renderBuilding:
 		if (revisiting) {
 			goto revisitBuildings;
 		}
-		if (building->hitPoints < (s8)building->unk10) {
+		if (building->hitPoints < (s8)building->previousHitPoints) {
 			SetWorldFog();
-			building->unk10 = building->hitPoints;
+			building->previousHitPoints = building->hitPoints;
 		}
 		building++;
 	}
@@ -1651,7 +1651,7 @@ revisitBuildings:
 	type = &buildingTypes[lastTypeIndex];
 	i = lastTypeIndex;
 	do {
-		type->unk1A[0] &= ~0x10;
+		type->flags &= ~0x10;
 		type--;
 	} while (i--);
 
@@ -1703,7 +1703,7 @@ void func_8011A2A0_129250(void) {
 					oldTimer = (s8)D_80140A90_14FA40[timerIndex - 115];
 					vehicleInstances[vehicleId].direction = -0x4000;
 					vehicleInstances[vehicleId].facing = vehicleInstances[vehicleId].direction;
-					vehicleInstances[vehicleId].unk46 = (vehicleInstances[vehicleId].unk46 & 0xFFC0) | 0x3F;
+					vehicleInstances[vehicleId].spawnIndexAndPathState = (vehicleInstances[vehicleId].spawnIndexAndPathState & 0xFFC0) | 0x3F;
 					vehicleInstances[vehicleId].flags |= 0x8000;
 					vehicleInstances[vehicleId].flags &= ~VEHICLE_FLAG_NEEDS_COLLISION;
 					D_80140A90_14FA40[timerIndex - 115] = oldTimer - 1;
@@ -1737,7 +1737,7 @@ void func_8011A2A0_129250(void) {
 	}
 }
 
-// building instance updater
+// building instance updater - part of doGameplay loop
 // Keep the X delta live in the optimizer until it assigns registers.
 #define BUILDING_SOUND_DISTANCE_SQ(x, z) \
 	((s32)((u32)((D_80052B34->positionX - (x)) * (D_80052B34->positionX - (x))) + \
@@ -1814,12 +1814,12 @@ void func_8011A604_1295B4(void) {
 			if (!(flags & 0x10000) && (func_80117464_126414((u8)entryId) != 0)) {
 				func_800AD240_BC1F0((u8)entryId);
 				flags = inst->statusFlags;
-				inst->unk8 = (((flags & 0xFFFF7FFF) ^ flags) << 12) ^ inst->unk8;
+				inst->packedFlags = (((flags & 0xFFFF7FFF) ^ flags) << 12) ^ inst->packedFlags;
 			}
 		}
 
-		if (inst->unkC >= 2) {
-			inst->unkC--;
+		if (inst->damageEffectTimer >= 2) {
+			inst->damageEffectTimer--;
 			if (inst->hitPoints <= 0) {
 
 				x = inst->xCoord;
@@ -1827,13 +1827,13 @@ void func_8011A604_1295B4(void) {
 				xPos = x;
 				zPos = z;
 				yTerrain = GetTerrainHeightFixed(xPos, zPos) >> 8;
-				if (type->unk12 < type->unk10) {
-					maxSize = type->unk10;
+				if (type->halfWidth < type->halfDepth) {
+					maxSize = type->halfDepth;
 				} else {
-					maxSize = type->unk12;
+					maxSize = type->halfWidth;
 				}
 
-				inst->yCoord += ((inst->yCoord - yTerrain) - type->unk14) / inst->unkC;
+				inst->yCoord += ((inst->yCoord - yTerrain) - type->height) / inst->damageEffectTimer;
 
 				vecX = (f32) (x / 4) - D_80047954;
 				vecY = 0.0f;
@@ -1872,13 +1872,13 @@ void func_8011A604_1295B4(void) {
 					D_8015EA60[compactIndex] = D_8015EA60[compactIndex + 1];
 				}
 
-				if (inst->unk11 != -1) {
-					D_80146688_155638[currentLevel - 1][inst->unk11].unk0A -= inst->humansInside;
+				if (inst->civilianZoneIndex != -1) {
+					D_80146688_155638[currentLevel - 1][inst->civilianZoneIndex].unk0A -= inst->humansInside;
 				}
 
 				flags = inst->statusFlags;
 				inst->humansInside = 0;
-				inst->unk8 = (((flags & ~1) ^ flags) << 12) ^ inst->unk8;
+				inst->packedFlags = (((flags & ~1) ^ flags) << 12) ^ inst->packedFlags;
 				i--;
 				inst->yCoord = (s16) (GetTerrainHeightFixed(inst->xCoord, inst->zCoord) >> 8);
 
@@ -1917,11 +1917,11 @@ void func_8011A604_1295B4(void) {
 			} else {
 				flags = inst->statusFlags;
 				if (flags & 4) {
-					if (!(flags & 0x10) && (inst->hitPoints < (type->unk19 >> 2))) {
-						inst->unk8 = (((flags | 0x210) ^ flags) << 12) ^ inst->unk8;
+					if (!(flags & 0x10) && (inst->hitPoints < (type->maxHitPoints >> 2))) {
+						inst->packedFlags = (((flags | 0x210) ^ flags) << 12) ^ inst->packedFlags;
 						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
 							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
-							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->unk14 * 0.4)),
+							CreateBuildingFireAndSmokeRingEffect(inst->xCoord, (s16) (s32) ((f64) inst->yCoord + ((f64) type->height * 0.4)),
 												 inst->zCoord, 0xC8, 0x55, 0x55, (s32) entryId, 0);
 						}
 					}
@@ -1932,7 +1932,7 @@ void func_8011A604_1295B4(void) {
 						y = func_800038E0_44E0() & 0xFFFF;
 						randomZ = func_800038E0_44E0() & 0xFFFF;
 						func_800DEA08_ED9B8((s16) (((yTerrain >> 9) + inst->xCoord) - 0x40),
-											 (s16) ((inst->yCoord + type->unk14) - (y >> 9)),
+											 (s16) ((inst->yCoord + type->height) - (y >> 9)),
 											 (s16) (((randomZ >> 9) + inst->zCoord) - 0x40),
 											 (s16) ((s32) (func_800038E0_44E0() + 0xFA) >> 9),
 											 8,
@@ -1945,11 +1945,11 @@ void func_8011A604_1295B4(void) {
 					}
 
 					if (((inst->statusFlags) & 0x200) && (((u32) (entryId + D_80052A8C) % 80U) == 0)) {
-						inst->unkC = 0;
+						inst->damageEffectTimer = 0;
 						func_8011BEA0_12AE50((u8)entryId, 1);
 					}
-				} else if (inst->hitPoints < (type->unk19 >> 1)) {
-					inst->unk8 = (((flags | 0x24) ^ flags) << 12) ^ inst->unk8;
+				} else if (inst->hitPoints < (type->maxHitPoints >> 1)) {
+					inst->packedFlags = (((flags | 0x24) ^ flags) << 12) ^ inst->packedFlags;
 					if (D_80052ACA != GAME_PHASE_BOSS) {
 						D_80048174 = D_80048174 + 1;
 					}
@@ -1957,8 +1957,8 @@ void func_8011A604_1295B4(void) {
 			}
 		}
 
-		if (inst->unkC == 1) {
-			inst->unkC = 0;
+		if (inst->damageEffectTimer == 1) {
+			inst->damageEffectTimer = 0;
 		}
 
 		// spawn humans from building
@@ -2064,21 +2064,21 @@ s32 func_80118670_127620(s32 arg0, s32 arg1) {
 // DisplayBuildings
 
 s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
-	if (!((buildingInstances[arg0].unk8 >> 12) & 1) || alienInstances[arg1].targetIndex == 0xFF) {
+	if (!((buildingInstances[arg0].packedFlags >> 12) & 1) || alienInstances[arg1].targetIndex == 0xFF) {
 		return 0;
 	}
 	if (alienInstances[arg1].unk24 == 1) {
-		func_800765C4_85574(alienInstances[arg1].unk3F);
+		func_800765C4_85574(alienInstances[arg1].missionSubjectId);
 		RemoveAlien(arg1);
 		return 0;
 	}
-	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].pad16[2]) {
+	if (buildingInstances[arg0].humansInside < buildingTypes[buildingInstances[arg0].buildingType].humanCapacity) {
 		RemoveAlien(arg1);
 		buildingInstances[arg0].humansInside++;
-		if (buildingInstances[arg0].unk11 == -1) {
+		if (buildingInstances[arg0].civilianZoneIndex == -1) {
 			D_8015EA18++;
 		} else {
-			D_80146688_155638[currentLevel - 1][buildingInstances[arg0].unk11].unk0A++;
+			D_80146688_155638[currentLevel - 1][buildingInstances[arg0].civilianZoneIndex].unk0A++;
 		}
 		return 1;
 	}
@@ -2199,13 +2199,13 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 
 	building = &buildingInstances[arg0];
 	temp = building->buildingType;
-	radius = buildingTypes[temp].unk10 * buildingTypes[temp].unk10 + buildingTypes[temp].unk12 * buildingTypes[temp].unk12;
+	radius = buildingTypes[temp].halfDepth * buildingTypes[temp].halfDepth + buildingTypes[temp].halfWidth * buildingTypes[temp].halfWidth;
 	radius = sqrtf(radius);
 	x = building->xCoord;
 	z = building->zCoord;
 	y = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
-	if ((s8)building->unk10 >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
-		building->unkC = 0xA;
+	if ((s8)building->previousHitPoints >= buildingTypes[temp].maxHitPoints / 2 && building->hitPoints < buildingTypes[temp].maxHitPoints / 2) {
+		building->damageEffectTimer = 0xA;
 		if (func_80117464_126414(arg0)) {
 			if (radius < 0x82) {
 				radius = 0x82;
@@ -2223,7 +2223,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 		if (building->statusFlags & 0x10) {
 			func_800D3614_E25C4(arg0);
 		}
-		building->unkC = 0x23;
+		building->damageEffectTimer = 0x23;
 		if (func_80117464_126414(arg0)) {
 			if (radius < 0xA0) {
 				radius = 0xA0;
@@ -2245,7 +2245,7 @@ s32 func_8011BEA0_12AE50(u8 arg0, s32 arg1) {
 	BuildingInstance *building;
 
 	building = &buildingInstances[arg0];
-	if (building->unkC != 0) {
+	if (building->damageEffectTimer != 0) {
 		return 0;
 	}
 
@@ -2257,7 +2257,7 @@ s32 func_8011BEA0_12AE50(u8 arg0, s32 arg1) {
 		return 0;
 	}
 
-	building->unk10 = building->hitPoints;
+	building->previousHitPoints = building->hitPoints;
 	if (building->hitPoints > 0) {
 		if (arg1 < building->hitPoints) {
 			building->hitPoints = building->hitPoints - arg1;
@@ -2295,7 +2295,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 	// fire/smoke effect on top of building?
 	CreateBuildingFireAndSmokeRingEffect(
 		inst->xCoord,
-		inst->yCoord + type->unk14 * 0.4,
+		inst->yCoord + type->height * 0.4,
 		inst->zCoord,
 		0xC8,
 		0x55,
@@ -2303,7 +2303,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 		arg0,
 		0
 	);
-	inst->hitPoints = 1; // building HP to 1 but won't explode during the mission
+	inst->hitPoints = 1; // building HP to 1 but won't explode during the mission?
 	inst->statusFlags |= 0x10;
 }
 
@@ -2311,7 +2311,7 @@ void func_8011BF7C_12AF2C(u8 arg0) {
 void DestroyBuilding(u8 arg0)
 {
 	buildingInstances[arg0].hitPoints = 0;
-	buildingInstances[arg0].unk10 = 0;
+	buildingInstances[arg0].previousHitPoints = 0;
 	func_8011BB94_12AB44(arg0, 1);
 }
 
@@ -2413,7 +2413,7 @@ s32 func_8011C4D4_12B484(void) {
 
 	count = 0;
 	for (i = 0; i < 0xFF; i++) {
-		if (buildingInstances[i].unk11 == -1) {
+		if (buildingInstances[i].civilianZoneIndex == -1) {
 			count += buildingInstances[i].humansInside;
 		}
 	}
@@ -2548,11 +2548,11 @@ void func_8011CDA4_12BD54(void) {
 	i = 254; inst = &buildingInstances[i]; do {
 		if (inst->statusFlags & 1) {
 			if (inst->lowFlags & 1) {
-				xHalfSize = buildingTypes[inst->buildingType].unk12;
-				zHalfSize = buildingTypes[inst->buildingType].unk10;
+				xHalfSize = buildingTypes[inst->buildingType].halfWidth;
+				zHalfSize = buildingTypes[inst->buildingType].halfDepth;
 			} else {
-				xHalfSize = buildingTypes[inst->buildingType].unk10;
-				zHalfSize = buildingTypes[inst->buildingType].unk12;
+				xHalfSize = buildingTypes[inst->buildingType].halfDepth;
+				zHalfSize = buildingTypes[inst->buildingType].halfWidth;
 			}
 			if (inst->buildingType == 0x1F) {
 				func_8011CC40_12BBF0((u8)(inst->xCoord >> 8), (u8)(inst->zCoord >> 8), (u8)i);
@@ -2587,12 +2587,12 @@ void func_8011D030_12BFE0(u8 arg0) {
 	inst = &buildingInstances[arg0];
 	buildingType = inst->buildingType;
 
-	if ((inst->unk8 & 0xFFFF) & 1) {
-		xHalfSize = buildingTypes[buildingType].unk12;
-		zHalfSize = buildingTypes[buildingType].unk10;
+	if ((inst->packedFlags & 0xFFFF) & 1) {
+		xHalfSize = buildingTypes[buildingType].halfWidth;
+		zHalfSize = buildingTypes[buildingType].halfDepth;
 	} else {
-		xHalfSize = buildingTypes[buildingType].unk10;
-		zHalfSize = buildingTypes[buildingType].unk12;
+		xHalfSize = buildingTypes[buildingType].halfDepth;
+		zHalfSize = buildingTypes[buildingType].halfWidth;
 	}
 
 	xCell = (inst->xCoord - xHalfSize) >> 8; xMax = ((inst->xCoord + xHalfSize) - 1) >> 8;
@@ -2631,7 +2631,7 @@ s32 FindActiveBuildingAtTile(s8 x, s8 z) {
 		entry->index = id;
 		entry->valid = 1;
 	}
-	return id != 0xFF && (buildingInstances[id].unk8 & 0x1000) ? id : -1;
+	return id != 0xFF && (buildingInstances[id].packedFlags & 0x1000) ? id : -1;
 }
 
 s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
@@ -2650,14 +2650,14 @@ s32 func_8011D2DC_12C28C(s16 arg0, s16 arg1)
 		return index;
 	}
 	type = &buildingTypes[inst->buildingType];
-	if ((inst->unk8 & 0xFFFF) & 1)
+	if ((inst->packedFlags & 0xFFFF) & 1)
 	{
-		if ((((arg0 >= (inst->xCoord - type->unk12)) && ((inst->xCoord + type->unk12) >= arg0)) && (arg1 >= (inst->zCoord - type->unk10))) && ((inst->zCoord + type->unk10) >= arg1))
+		if ((((arg0 >= (inst->xCoord - type->halfWidth)) && ((inst->xCoord + type->halfWidth) >= arg0)) && (arg1 >= (inst->zCoord - type->halfDepth))) && ((inst->zCoord + type->halfDepth) >= arg1))
 		{
 			return index;
 		}
 	}
-	else if ((((arg0 >= (inst->xCoord - type->unk10)) && ((inst->xCoord + type->unk10) >= arg0)) && (arg1 >= (inst->zCoord - type->unk12))) && ((inst->zCoord + type->unk12) >= arg1))
+	else if ((((arg0 >= (inst->xCoord - type->halfDepth)) && ((inst->xCoord + type->halfDepth) >= arg0)) && (arg1 >= (inst->zCoord - type->halfWidth))) && ((inst->zCoord + type->halfWidth) >= arg1))
 	{
 		return index;
 	}
@@ -2725,19 +2725,19 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 
 	D_80052B40.unk0 = 0;
 	D_80052B40.unk2 = 0;
-	D_80052B40.unk4 = -type->unk14;
+	D_80052B40.unk4 = -type->height;
 	D_80052B48.unk0 = 0;
 	D_80052B48.unk2Unsigned = 0x8000;
 	D_80052B48.unk4 = 0x4000;
-	D_80052B50.unk0 = (s16) (s32) (((256 / (f64) (type->unk10 * 2)) * 128));
+	D_80052B50.unk0 = (s16) (s32) (((256 / (f64) (type->halfDepth * 2)) * 128));
 	D_80052B50.unk2 = 0x100;
-	D_80052B50.unk4 = (s16) (s32) (((256 / (f64) (type->unk12 * 2)) * 128));
+	D_80052B50.unk4 = (s16) (s32) (((256 / (f64) (type->halfWidth * 2)) * 128));
 	func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_80052B50, matrixCursor);
 
 	gfx = displayListCursor++;
 	gSPMatrix(gfx, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-	guOrtho(matrixCursor, -64.0f, 64.0f, 64.0f, -64.0f, 0.0f, (f32) type->unk14, 1.0f);
+	guOrtho(matrixCursor, -64.0f, 64.0f, 64.0f, -64.0f, 0.0f, (f32) type->height, 1.0f);
 
 	gfx = displayListCursor++;
 	gSPMatrix(gfx, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
@@ -2801,7 +2801,7 @@ void func_8011DBA0_12CB50(void) {
 				value = *unkPtr;
 				if (unkPtr && value) {}
 				entry = unkTable[value >> 0xD];
-				*unkPtr = (u32)((1.0 - ((f64)((entry->bias + ((((s32)value >> 2) & 0x7FF) << entry->shift)) >> 3) / 32767.0)) * type->unk14);
+				*unkPtr = (u32)((1.0 - ((f64)((entry->bias + ((((s32)value >> 2) & 0x7FF) << entry->shift)) >> 3) / 32767.0)) * type->height);
 				++unkPtr;
 			} }
 
@@ -2822,7 +2822,7 @@ void func_8011DBA0_12CB50(void) {
 		index = startIndex;
 
 		do {
-			if ((D_8015EB60[index] == 0xFF) || !(buildingTypes[D_8015EB60[index]].unk1A[0] & 0x10)) { break; }
+			if ((D_8015EB60[index] == 0xFF) || !(buildingTypes[D_8015EB60[index]].flags & 0x10)) { break; }
 			index++;
 			if (index >= 8) {
 				index = 0;
@@ -2881,7 +2881,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 	}
 
 	type = &buildingTypes[buildingType];
-	type->unk1A[0] |= 0x10;
+	type->flags |= 0x10;
 
 	if (inst->buildingType == 0x1F) {
 		if ((inst->lowFlags & 1) != 0) {
@@ -2895,7 +2895,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		localX = (f32)(arg0 - inst->xCoord);
 		localZ = (f32)(arg1 - inst->zCoord);
 
-		switch (inst->unk8 & 3) {
+		switch (inst->packedFlags & 3) {
 		case 0:
 			localX = -localX;
 			break;
@@ -2916,17 +2916,17 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		}
 		}
 
-		if ((f32)type->unk10 < (localX >= 0.0f ? localX : -localX) ||
-			(f32)type->unk12 < (localZ >= 0.0f ? localZ : -localZ)) {
+		if ((f32)type->halfDepth < (localX >= 0.0f ? localX : -localX) ||
+			(f32)type->halfWidth < (localZ >= 0.0f ? localZ : -localZ)) {
 			*arg2 = cellY;
 			return -1;
 		}
 
-		localX = (f32)((localX * (32.0 / (f32)type->unk10)) + 32);
-		localZ = (f32)((localZ * (32.0 / (f32)type->unk12)) + 32);
+		localX = (f32)((localX * (32.0 / (f32)type->halfDepth)) + 32);
+		localZ = (f32)((localZ * (32.0 / (f32)type->halfWidth)) + 32);
 		needSeamFix = 0;
 		if (inst->buildingType == D_8015EA28) {
-			if (((inst->unk8 & 3) % 2) != 0) {
+			if (((inst->packedFlags & 3) % 2) != 0) {
 				if (((arg1 & 0xFF) >> 2) < 7) {
 					needSeamFix = 1;
 				}
@@ -2956,7 +2956,7 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 		lastHeightMapSlot = searchIndex;
 	}
 	if (searchIndex == -1) {
-		*arg2 = inst->yCoord + type->unk14;
+		*arg2 = inst->yCoord + type->height;
 		if (*arg2 < cellY) {
 			*arg2 = (s16)cellY;
 			return -1;
@@ -3029,8 +3029,8 @@ s32 func_8011DE6C_12CE1C(s16 arg0, s16 arg1, s16 *arg2, s16 arg3) {
 			return -1;
 		}
 
-		if (((type->unk1A[0] & 8) == 0) && (D_8015EB80 == 0) && (*arg2 != 0)) {
-			*arg2 = type->unk14 + inst->yCoord;
+		if (((type->flags & 8) == 0) && (D_8015EB80 == 0) && (*arg2 != 0)) {
+			*arg2 = type->height + inst->yCoord;
 		}
 
 		return arg3;
@@ -3380,8 +3380,8 @@ void func_8011F9A0_12E950(s32 arg0)
 }
 
 void func_8011FA90_12EA40(BuildingInstance *arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8) {
-	func_80116554_125504((s16)(arg0->unk8 & 3), &arg2, &arg4);
-	func_80116554_125504((s16)(arg0->unk8 & 3), &arg5, &arg7);
+	func_80116554_125504((s16)(arg0->packedFlags & 3), &arg2, &arg4);
+	func_80116554_125504((s16)(arg0->packedFlags & 3), &arg5, &arg7);
 	RegisterBuildingTrigger(arg1, ((arg0 - buildingInstances) * 0x10 + arg8), (s16)(arg0->xCoord + arg2), (s16)(arg0->yCoord + arg3), arg0->zCoord + arg4, 0, 0, 0, (s32)arg5, (s32)arg7, (s32)arg6, func_8011E9F4_12D9A4, 0);
 }
 
@@ -3608,7 +3608,7 @@ void func_801206B0_12F660(void) {
 void func_80120BC4_12FB74(BuildingInstance *arg0) {
 	s32 angle;
 
-	if ((arg0->unk8 & 3) == 1) {
+	if ((arg0->packedFlags & 3) == 1) {
 		D_80159DC8 = -0xE0;
 		D_80159DCC = 0x19;
 	} else {
@@ -3623,7 +3623,7 @@ void func_80120BC4_12FB74(BuildingInstance *arg0) {
 	D_80052B40.unk4 = D_80159DCC;
 	D_80052B48.unk0 = 0;
 
-	if ((arg0->unk8 & 3) == 1) {
+	if ((arg0->packedFlags & 3) == 1) {
 		angle = D_8015EA3C;
 	} else {
 		angle = -D_8015EA3C;
@@ -3714,7 +3714,7 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 		D_80052B48.unk4 = 0;
 		func_800039D0_45D0(0, &D_80052B48, 0, matrixCursor);
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-		doorOffset = arg0->unk15;
+		doorOffset = arg0->doorSlideOffset;
 		doorMask = ~(arg0->unkD & 0xF);
 	} else {
 		doorOffset = 0;
@@ -3773,10 +3773,10 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 
 	if (func_8000726C_7E6C(0xD) != 0) {
 		if (arg0->zCoord >= 0x5300) {
-			if (arg0->unk15 < 0xBE) {
-				arg0->unk15 += 5;
+			if (arg0->doorSlideOffset < 0xBE) {
+				arg0->doorSlideOffset += 5;
 				func_801371B8_146168((void *)0x64, 0x138, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
-				if (arg0->unk15 == 0xBE) {
+				if (arg0->doorSlideOffset == 0xBE) {
 					func_801371B8_146168(0, 0xE9, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
 				}
 			}
@@ -3785,10 +3785,10 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 
 	if (func_8000726C_7E6C(0xD) == 0) {
 		if (arg0->zCoord >= 0x5300) {
-			if (arg0->unk15 > 0) {
-				arg0->unk15 -= 5;
+			if (arg0->doorSlideOffset > 0) {
+				arg0->doorSlideOffset -= 5;
 				func_801371B8_146168((void *)0x64, 0x138, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
-				if (arg0->unk15 == 0) {
+				if (arg0->doorSlideOffset == 0) {
 					func_801371B8_146168(0, 0xE9, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
 				}
 			}

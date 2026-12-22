@@ -4017,9 +4017,9 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	}
 
 	D_80159320 |= 0x800;
-	D_80052B34->unk26 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	D_80052B34->pitchVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 	D_80052B34->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	D_80052B34->unk24 = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	D_80052B34->rollVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 
 	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		func_80124170_133120(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
@@ -4045,7 +4045,7 @@ s32 func_800BC5DC_CB58C(s16 arg0) {
 		((texBlockMap[(a1 / 4) * 0x40 + (a3 / 4)] & 0xF) == 7) && (((u32)*tilePtr >> 0xF) != 1)) {
 		*tilePtr = (*tilePtr & 0xFC3F) | 0x380;
 		func_800DF038_EDFE8(sp36, (GetTerrainHeightFixed(sp36, sp34) >> 8) + 0xA, sp34, 0x78, 0, 0);
-		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
+		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, (u16)alienTypes[alienInstances[arg0].typeIndex].collisionRadius, 0);
 		RemoveAlien(arg0);
 		return 1;
 	}

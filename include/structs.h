@@ -1005,50 +1005,50 @@ typedef struct {
 	/* 0x02 */ s16 positionY; // Y position (US unk2) (src: EXE, high)
 	/* 0x04 */ s16 positionZ; // Z position (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 facing; // yaw the vehicle faces (direction is the travel heading)
-	/* 0x08 */ s16 unk8; // roll
-	/* 0x0A */ s16 unkA; // pitch
+	/* 0x08 */ s16 roll;
+	/* 0x0A */ s16 pitch;
 	union {
-		/* 0x0C */ s16 unkC;
+		/* 0x0C */ s16 entityKind; // Set to -2 for vehicles
 		struct {
 			/* 0x0C */ u8 unkC0;
-			/* 0x0D */ s8 unkD;
+			/* 0x0D */ s8 entityKindLowByte;
 		};
 	};
 	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
 	/* 0x10 */ s16 elevation; // Elevation (US unk10) (src: EXE, high)
 	/* 0x12 */ s16 speed; // Speed (US unk12) (src: GUESS, high)
 	/* 0x14 */ s16 unk14;
-	/* 0x16 */ s16 unk16;
+	/* 0x16 */ s16 bankYawVelocity;
 	/* 0x18 */ s16 unk18;
 	/* 0x1A */ u8 typeIndex; // AI - typeIndex: the index into vehicleTypes, 0 for Adam on foot (measured) (US unk1A) (src: TRACE, high)
 	/* 0x1B */ u8 unk1B;
 	/* 0x1C */ s16 hitPoints; // AI - hitPoints: 600 (0x258) for Adam at full health; GAMEPLAY_MODE_LEVEL_ENDING began a few frames after it reached 0, seen when drowning (measured) (US unk1C) (src: TRACE, high)
-	/* 0x1E */ s16 unk1E;
+	/* 0x1E */ s16 weaponCooldownOrWreckAge;
 	/* 0x20 */ u16 flags; // AI - bit flags: 0x8000 active, 0x0002 airborne, 0x2000 damage flash, 0x0001 moved this frame (measured) (US unk20) (src: TRACE, high)
 	/* 0x22 */ s16 yawVelocity;
-	/* 0x24 */ s16 unk24;
-	/* 0x26 */ s16 unk26;
+	/* 0x24 */ s16 rollVelocity;
+	/* 0x26 */ s16 pitchVelocity;
 	/* 0x28 */ s16 targetRoll; // roll springs towards (ground slope or helicopter stick)
 	/* 0x2A */ s16 targetPitch; // pitch springs towards (ground slope or helicopter stick)
 	/* 0x2C */ u8 pad2C[2];
-	/* 0x2E */ s16 unk2E;
+	/* 0x2E */ s16 targetSurfaceClearance;
 	/* 0x30 */ f32 incrementX; // "Inc" X (US unk30) (src: EXE, high)
 	/* 0x34 */ f32 incrementY; // "Inc" Y (US unk34) (src: EXE, high)
 	/* 0x38 */ f32 incrementZ; // "Inc" Z (US unk38) (src: EXE, high)
 	/* 0x3C */ s16 fuel; // fuel (US unk3C) (src: GUESS, high)
 	/* 0x3E */ u8 pad3E[2];
-	/* 0x40 */ s16 unk40;
-	/* 0x42 */ s16 unk42;
-	/* 0x44 */ u8 unk44; // direction bitmask (1=N, 2=S, 4=W, 8=E) ?
-	/* 0x45 */ u8 unk45;
+	/* 0x40 */ s16 roadTargetX;
+	/* 0x42 */ s16 roadTargetZ;
+	/* 0x44 */ u8 roadDirectionMask;
+	/* 0x45 */ u8 roadSpeedPercent;
 	union {
 		struct {
-			/* 0x46 */ u8 unk46;
-			/* 0x47 */ u8 unk47;
+			/* 0x46 */ u8 spawnIndexAndPathState;
+			/* 0x47 */ u8 roadTileX;
 		};
 		/* 0x46 */ u16 pathFlags;
 	};
-	/* 0x48 */ u8 unk48;
+	/* 0x48 */ u8 roadTileZ;
 	/* 0x49 */ u8 pad49[3];
 	union {
 		struct {
@@ -1182,17 +1182,17 @@ typedef struct {
 	/* 0x00 */ s16 positionX; // AI - X position in quarter units, world X times 4 (measured: raw -24704 for a world X of -6176; a vehicle's s16 position is in world units) (US unk0) (src: EXE, high)
 	/* 0x02 */ s16 positionY; // AI - Y position; not simply the world Y times 4 (measured: a Processor on ground at world Y about 608 reads raw 1120) (US unk2) (src: EXE, high)
 	/* 0x04 */ s16 positionZ; // AI - Z position in quarter units (measured: raw -1664 for a world Z of -416) (US unk4) (src: EXE, high)
-	/* 0x06 */ s16 unk6; // X orientation
+	/* 0x06 */ s16 facing;
 		};
 	u8 alienIds[8];
   };
-	/* 0x08 */ s16 unk8; // Y orientation
-	/* 0x0A */ s16 unkA; // Z orientation
+	/* 0x08 */ s16 roll;
+	/* 0x0A */ s16 pitch;
 	union {
-		/* 0x0C */ s16 unkC;
+		/* 0x0C */ s16 rootJointIndex; // Index of the root joint in D_8014DD50
 		struct {
 			/* 0x0C */ u8 unkC0;
-			/* 0x0D */ s8 unkD;
+			/* 0x0D */ s8 rootJointIndexLowByte;
 		};
 	};
 	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
@@ -1201,7 +1201,7 @@ typedef struct {
 			/* 0x10 */ s16 velocityY; // Y Velocity, are this and Speed actually a single s32? (US unk10) (src: EXE, high)
 			/* 0x12 */ s16 speed; // Speed (US unk12) (src: EXE, high)
 		};
-		/* 0x10 */ s32 unk10_word;
+		/* 0x10 */ s32 harvesterHitTimer; // Hit-response countdown stored on the Harvester's parent
 	};
 	/* 0x14 */ s16 targetX; // target x coord (US unk14) (src: EXE, high)
 	/* 0x16 */ s16 targetY; // target y coord (US unk16) (src: EXE, high)
@@ -1218,7 +1218,7 @@ typedef struct {
 	union {
 		/* 0x1E */ s16 unk1E; // Weapons? 0x1F used as HCU count for harvester?
 		struct {
-			/* 0x1E */ u8 unk1EByte;
+			/* 0x1E */ u8 childAlienIndex;
 			/* 0x1F */ u8 pad1F;
 		};
 	};
@@ -1231,17 +1231,17 @@ typedef struct {
 	};
 	union {
 		struct {
-			/* 0x24 */ u8 unk24; // Human type/behavior. Harvester humans eaten count. Processor child alien spawned count. Black Adam behavior.
+			/* 0x24 */ u8 unk24; // meaning depends on enemy. Human type/behavior; Harvester humans eaten count; Processor child alien spawned count; Black Adam behavior; America boss buzzsaw-maker counter of some kind; Siberia Snowbeast state/death tracker.
 			/* 0x25 */ u8 parentIndex; // Parent alien instance id (US unk25) (src: GUESS, high)
 		};
-		/* 0x24 */ s16 unk24Signed; // Siberia boss target X
+		/* 0x24 */ s16 bossTargetX;
 	};
 	union {
 		struct {
-			/* 0x26 */ u8 unk26; // Harvester unspawned HCU count
+			/* 0x26 */ u8 unk26; // meaning depends on enemy. Harvester unspawned HCU count; siberia Snowbeast state/behaviors; processor minion spawn cooldown timer; shield generator's number of remaining turrets.
 			/* 0x27 */ u8 followerSlot; // (US unk27) (src: GUESS, medium)
 		};
-		/* 0x26 */ s16 unk26Signed; // Siberia boss target Z
+		/* 0x26 */ s16 bossTargetZ;
 	};
 	/* 0x28 */ s8 lastCollisionTileX; // Last collision tile X (US unk28) (src: EXE, high)
 	/* 0x29 */ s8 lastCollisionTileZ; // Last collision tile Z (US unk29) (src: EXE, high)
@@ -1255,20 +1255,20 @@ typedef struct {
 	/* 0x37 */ u8 hitCounter; // Hit counter? (US unk37) (src: EXE, high)
 	/* 0x38 */ s16 targetIndex; // target building/vehicle instance id. Some code loads 0x39 as a u8 by loading it into a u8 var (US unk38) (src: EXE, high)
 	/* 0x3A */ s16 waitCounter; // Wait counter? (US unk3A) (src: EXE, high)
-	/* 0x3C */ s8 unk3C; // Processor child AlienType id
+	/* 0x3C */ s8 unk3C; // meaning depends on enemy. Processor child AlienType id; siberia boss doodlebug minioncount
 	/* 0x3D */ s8 unk3D; // Processor child alien count to spawn.
 	/* 0x3E */ u8 waveIndex; // (US unk3E) (src: GUESS, high)
-	/* 0x3F */ u8 unk3F;
+	/* 0x3F */ u8 missionSubjectId; // ID used to match mission conditions for this actor
 	/* 0x40 */ s16 waterCounter; // Water counter? (US unk40) (src: EXE, high)
-	/* 0x42 */ s16 unk42;
-	/* 0x44 */ s16 unk44;
+	/* 0x42 */ s16 pitchOffset;
+	/* 0x44 */ s16 rollOffset;
 	/* 0x46 */ u8 pad46;
 	/* 0x47 */ u8 collisionFlags; // Collision flags (US unk47) (src: EXE, high)
 	/* 0x48 */ s16 unk48;
 	/* 0x4A */ u8 pad4A;
-	/* 0x4B */ u8 unk4B;
-	/* 0x4C */ s16 unk4C;
-	/* 0x4E */ s8 unk4E;
+	/* 0x4B */ u8 secondaryAnimCounter;
+	/* 0x4C */ s16 modelYOffset;
+	/* 0x4E */ s8 hasClearShot; // Cached line of sight to the player, with overrides by some behaviors
 	/* 0x4F */ u8 pad4F;
 } AlienInstance; /* size = 0x50 */
 
@@ -1361,54 +1361,61 @@ typedef struct {
 } EntityDamageType;
 
 typedef struct {
-	/* 0x00 */ s32 unk0; // Body modifier
+	/* 0x00 */ s32 modelDL;
 	union {
 		/* 0x04 */ u8 pad4[0x4];
 		/* 0x04 */ void *shadowTexture;
 	};
-	/* 0x08 */ s32 unk8; // Collision model size? Maybe only be second h/word
-	/* 0x0C */ s16 unkC; // xxxxyyyy Variables xxxx (Drone King Shield size)(Spyder warp beam size) yyyy (Spyder Health goes up to this value from normal then begins to decrease)
-	/* 0x0E */ u8 padE[0x2];
-	/* 0x10 */ s16 unk10;
-	/* 0x12 */ s16 unk12;
+	/* 0x08 */ s32 collisionRadiusSquared;
+	/* 0x0C */ s16 collisionRadius;
+	union {
+		/* 0x0E */ u8 padE[0x2];
+		/* 0x0E */ s16 frontalArmour;
+	};
+	/* 0x10 */ s16 sideArmour;
+	/* 0x12 */ s16 rearArmour;
 	/* 0x14 */ s16 pointsOnDeath; // Points given on death (US unk14) (src: GUESS, high)
-	/* 0x16 */ u8 unk16;
+	/* 0x16 */ u8 collisionFlags;
 	/* 0x17 */ u8 pad17;
 	/* 0x18 */ char * name; // Ptr to name (US unk18) (src: EXE, high)
-	/* 0x1C */ s32 unk1C; // First weapon?
-	/* 0x20 */ s16 unk20;
-	/* 0x22 */ s16 unk22;
-	/* 0x24 */ s16 unk24;
+	/* 0x1C */ s32 weapon1;
+	/* 0x20 */ s16 gun1X;
+	/* 0x22 */ s16 gun1Y;
+	/* 0x24 */ s16 gun1Z;
 	/* 0x26 */ s16 unk26;
-	/* 0x28 */ s32 unk28; // Second weapon?
-	/* 0x2C */ s16 unk2C;
-	/* 0x2E */ s16 unk2E;
-	/* 0x30 */ s16 unk30;
-	/* 0x32 */ u16 unk32;
+	/* 0x28 */ s32 weapon2;
+	/* 0x2C */ s16 gun2X;
+	/* 0x2E */ s16 gun2Y;
+	/* 0x30 */ s16 gun2Z;
+	/* 0x32 */ u16 mass;
 	/* 0x34 */ s16 shadowWidth; // Width of main shadow (US unk34)
 	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
-	/* 0x38 */ s16 unk38;
+	/* 0x38 */ s16 collisionHeight;
 	/* 0x3A */ u16 healthMeterSize; // Health meter size (US unk3A)
-	/* 0x3C */ s16 unk3C;
-	/* 0x3E */ s16 unk3E;
+	/* 0x3C */ s16 maxAimPitch;
+	/* 0x3E */ s16 acceleration;
 	/* 0x40 */ s16 defaultSpeed; // Max speed? (US unk40) (src: GUESS, medium)
 	/* 0x42 */ s16 turnRate; // Turning speed? (US unk42) (src: GUESS, medium)
-	/* 0x44 */ void *unk44; // Pointer to head model/arrangment?
+	/* 0x44 */ void *skeletonTemplate; // Shared template for the alien's joint hierarchy, or NULL
 	/* 0x48 */ void (*updateCallback)(u8); // (US unk48) (src: GUESS, medium)
 	/* 0x4C */ void *tickCallback; // (US unk4C) (src: GUESS, medium)
-	/* 0x50 */ s8 unk50; // Legs modifier?
+	/* 0x50 */ s8 walkerTypeIndex; // Controls leg count, stance width, leg thickness, angular spacing, movement, and which leg renderer to use
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 rushDamage; // Damage done by rush attack(Spyder) (US unk52) (src: GUESS, medium)
 	/* 0x53 */ u8 unk53;
 	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high)
 	/* 0x58 */ s16 bodyHeight; // Height of body off the ground (US unk58) (src: GUESS, high)
-	/* 0x5A */ s8 unk5A;
+	/* 0x5A */ s8 armourIndex;
 	/* 0x5B */ u8 pad5B;
 	/* 0x5C */ union {
-		void (*unk5C)(u8); // On-death handler function pointer?
+		void (*onDeath)(u8);
 		void (*deathCallback)(u8, s32, s32);
 	};
-	/* 0x60 */ u8 pad60[0x8]; // 0x60 xxxxyyyy xxxx Drops modifier?
+	union {
+		/* 0x60 */ u8 pad60[0x8];
+		// func_800797A4_88754 decodes the preset. func_800A8E18_B7DC8 applies the resulting pickups.
+		/* 0x60 */ u8 dropTableIndex;
+	};
 } AlienType; /* size = 0x68 */
 
 typedef struct {
@@ -1547,19 +1554,19 @@ typedef struct {
 typedef struct {
 	/* 0x00 */ u32 modelDL; // Model display list pointer
 	/* 0x04 */ u8 pad4[0x4];
-	/* 0x08 */ s32 unk8;
-	/* 0x0C */ s16 unkC;
+	/* 0x08 */ s32 collisionRadiusSquared;
+	/* 0x0C */ s16 collisionRadius;
 	/* 0x0E */ s16 frontalArmour;
 	/* 0x10 */ s16 sideArmour;
 	/* 0x12 */ s16 rearArmour;
-	/* 0x14 */ u16 unk14;
-	/* 0x16 */ u8 unk16;
+	/* 0x14 */ u16 penalty;
+	/* 0x16 */ u8 collisionType;
 	/* 0x17 */ u8 pad17;
 	union {
 		/* 0x18 */ s32 nameIndex; // string table index for vehicle name (US unk18) (src: EXE, high)
 		struct {
 			/* 0x18 */ s16 unk18High;
-			/* 0x1A */ s16 unk1A;
+			/* 0x1A */ s16 entryMessageId;
 		};
 	};
 	/* 0x1C */ s32 weapon1;
@@ -1571,13 +1578,13 @@ typedef struct {
 	/* 0x2C */ s16 gun2X;
 	/* 0x2E */ s16 gun2Y;
 	/* 0x30 */ s16 gun2Z;
-	/* 0x32 */ u16 unk32;
-	/* 0x34 */ s16 unk34;
-	/* 0x36 */ s16 unk36;
+	/* 0x32 */ u16 mass;
+	/* 0x34 */ s16 width;
+	/* 0x36 */ s16 length;
 	/* 0x38 */ s16 height; // (US unk38) (src: GUESS, medium)
 	/* 0x3A */ u16 hitPoints;
 	/* 0x3C */ s16 arcOfFire;
-	/* 0x3E */ u8 unk3E;
+	/* 0x3E */ u8 acceleration;
 	/* 0x3F */ u8 pad3F;
 	/* 0x40 */ s16 maxSpeed; // (US unk40) (src: GUESS, high)
 	/* 0x42 */ s16 minSpeed; // (US unk42) (src: GUESS, high)
@@ -1592,26 +1599,29 @@ typedef struct {
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 pivotPoint;
 	/* 0x53 */ u8 detailProp;
-	/* 0x54 */ u8 unk54;
-	/* 0x55 */ u8 weaponIndex; // (US unk55) (src: GUESS, medium)
+	/* 0x54 */ u8 detailPropCount;
+	/* 0x55 */ u8 flightSpecIndex;
 	/* 0x56 */ u8 sideGrip;
 	/* 0x57 */ u8 grip;
-	/* 0x58 */ u8 unk58;
+	/* 0x58 */ u8 engineMode;
 	/* 0x59 */ u8 unk59;
-	/* 0x5A */ u8 pad5A[0x2];
-	/* 0x5C */ u8 unk5C;
-	/* 0x5D */ u8 unk5D;
-	/* 0x5E */ s8 unk5E;
-	/* 0x5F */ s8 unk5F;
-	/* 0x60 */ s8 unk60;
+	union {
+		/* 0x5A */ u8 pad5A[0x2];
+		/* 0x5A */ u8 steerChange;
+	};
+	/* 0x5C */ u8 minCameraDistance;
+	/* 0x5D */ u8 maxCameraDistance;
+	/* 0x5E */ s8 driverOffsetX;
+	/* 0x5F */ s8 driverOffsetY;
+	/* 0x60 */ s8 driverOffsetZ;
 	/* 0x61 */ u8 maxFuel; // Max fuel (/ 0x100) ? (US unk61) (src: GUESS, high)
-	/* 0x62 */ u8 unk62;
-	/* 0x63 */ u8 unk63;
-	/* 0x64 */ u8 unk64;
-	/* 0x65 */ u8 pad65;
-	/* 0x66 */ s16 unk66;
-	/* 0x68 */ s16 unk68;
-	/* 0x6A */ s16 unk6A;
+	/* 0x62 */ u8 engineAudioProfile;
+	/* 0x63 */ u8 gun1PropIndex;
+	/* 0x64 */ u8 gun2PropIndex;
+	/* 0x65 */ u8 shadowSize;
+	/* 0x66 */ s16 steerPoint;
+	/* 0x68 */ s16 enterSoundId;
+	/* 0x6A */ s16 exitSoundId;
 	union {
 		/* 0x6C */ u8 pad6C[0x4];
 		struct {
@@ -1633,12 +1643,12 @@ typedef struct {
 } VehicleAudioSpec; /* size = 0x18 */
 
 typedef struct {
-	/* 0x00 */ s16 unk0;
-	/* 0x02 */ s16 unk2;
-	/* 0x04 */ s16 unk4;
-	/* 0x06 */ s16 unk6;
-	/* 0x08 */ s16 unk8;
-} WeaponSpecEntry; /* size = 0xA */
+	/* 0x00 */ s16 modelYOffset;
+	/* 0x02 */ s16 minFlightSpeed;
+	/* 0x04 */ s16 takeoffSpeed;
+	/* 0x06 */ s16 verticalThrust;
+	/* 0x08 */ s16 maxLandingPitch;
+} VehicleFlightSpec; /* size = 0xA */
 
 typedef struct {
 	/* 0x00 */ s16 xCoord;
@@ -1651,7 +1661,7 @@ typedef struct {
 			/* 0x08 */ u8 isDestroyable;
 			/* 0x09 */ u8 unk9;
 			/* 0x0A */ u8 state;
-			/* 0x0B */ union {
+			/* 0x0B */ union { // offset 0xB encodes building rotation (4 cardinal directions) AND which NPC loads inside building; NPC only changes every 4 values. example in america: 0-3 loads daisy; 4-7 loads police chief; and so on
 				u8 rotation;
 				struct {
 					u8 rotationHighFlags : 2;
@@ -1660,18 +1670,18 @@ typedef struct {
 				};
 			};
 		};
-		/* 0x08 */ u32 unk8;
+		/* 0x08 */ u32 packedFlags;
 		struct { u8 padState[2]; u16 stateAndRotation; };
 		struct { u32 statusFlags : 20; u32 lowFlags : 12; };
 		struct { u32 padKeyStatus : 20; u32 keyId : 6; u32 padKeyLow : 6; };
 		struct { u32 padRotationHigh : 26; u32 rotationIndexWord : 4; u32 quarterTurn : 2; };
 	};
-	/* 0x0C */ u8 unkC;
+	/* 0x0C */ u8 damageEffectTimer;
 	/* 0x0D */ u8 unkD;
-	/* 0x0E */ u8 unkE;
+	/* 0x0E */ u8 evacuationVehicleIndex;
 	/* 0x0F */ s8 hitPoints;
-	/* 0x10 */ u8 unk10;
-	/* 0x11 */ s8 unk11;
+	/* 0x10 */ u8 previousHitPoints;
+	/* 0x11 */ s8 civilianZoneIndex; // Index into the level's civilian zones in D_80146688_155638, or -1
 	union {
 		struct {
 			/* 0x12 */ u8 door1InteriorId;
@@ -1680,7 +1690,7 @@ typedef struct {
 		};
 		/* 0x12 */ u8 doorInteriorIds[3];
 	};
-	/* 0x15 */ u8 unk15;
+	/* 0x15 */ u8 doorSlideOffset;
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 unk17;
 } BuildingInstance; /* size = 0x18 */
@@ -1706,12 +1716,21 @@ typedef struct {
 		u8 pad0[0x10];
 		struct { void *model; void *damagedModel; u8 padModel[0x8]; };
 	};
-	/* 0x10 */ s16 unk10;
-	/* 0x12 */ s16 unk12;
-	/* 0x14 */ s16 unk14;
-	/* 0x16 */ u8 pad16[0x3];
-	/* 0x19 */ s8 unk19;
-	/* 0x1A */ u8 unk1A[0x6];
+	/* 0x10 */ s16 halfDepth;
+	/* 0x12 */ s16 halfWidth;
+	/* 0x14 */ s16 height;
+	/* 0x16 */ u8 pad16[2];
+	/* 0x18 */ u8 humanCapacity;
+	/* 0x19 */ s8 maxHitPoints;
+	union {
+		/* 0x1A */ u8 unk1A[0x6];
+		struct {
+			/* 0x1A */ u8 flags;
+			/* 0x1B */ u8 renderActionIndex;
+			/* 0x1C */ u8 collisionVolumeIndex;
+			/* 0x1D */ u8 collisionVolumeCount;
+		};
+	};
 } BuildingType; /* size = 0x20 */
 
 typedef struct {
@@ -3582,25 +3601,25 @@ typedef struct {
 } Unk8008B264NodeSub; /* size = 0x0E */
 
 typedef struct {
-	s16 unk0; // range
-	s16 unk2; // base damage
-	s16 unk4; // area of effect radius
-	s16 unk6; // recoil and knockback
+	/* 0x00 */ s16 range;
+	/* 0x02 */ s16 baseDamage;
+	/* 0x04 */ s16 blastRadius;
+	/* 0x06 */ s16 impulseStrength;
 	union {
-		/* 0x08 */ s32 unk8;
+		/* 0x08 */ s32 packedFlags;
 		struct {
 			s32 weaponFlags : 24;
 			s32 lightFlags : 8;
 		};
 	};
-	s16 unkC; // Sound effect
-	s16 unkE; // homing turn rate
-	s16 unk10;// spread
-	u8 unk12;//max vertical velocity change
-	u8 unk13;//projectile speed
-	u8 unk14;//cooldown
-	u8 unk15;//sound timing threshold
-	u8 unk16;//photon size and color
+	/* 0x0C */ s16 fireSoundId;
+	/* 0x0E */ s16 homingTurnRate;
+	/* 0x10 */ s16 spread;
+	/* 0x12 */ u8 verticalHomingStep;
+	/* 0x13 */ u8 projectileSpeed;
+	/* 0x14 */ u8 fireCooldown;
+	/* 0x15 */ u8 soundCooldownThreshold;
+	/* 0x16 */ u8 projectileEffectType;
 	u8 unk17;//padding
 } WeaponType;
 

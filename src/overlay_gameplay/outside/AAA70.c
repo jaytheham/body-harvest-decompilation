@@ -155,6 +155,7 @@ void func_8009BDB8_AAD68(u8 arg0, u8 arg1) {
 	gDPPipeSync(displayListCursor++);
 }
 
+// drawTimer in M:SS format - used during missions Pollstura fire, Doomsday devices, Siberia nuke pumphouses, Siberia oil rigs
 void func_8009BF64_AAF14(u16 arg0) {
 	u8 minutes;
 	u8 digit;
@@ -173,14 +174,17 @@ void func_8009BF64_AAF14(u16 arg0) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
-	gDPSetPrimColor(displayListCursor++, 0, 0, 0x32, 0x5A, 0xE6, 0xFF);
+	gDPSetPrimColor(displayListCursor++, 0, 0, 0x32, 0x5A, 0xE6, 0xFF); // timer color- blueish - RGB 50, 90, 230
 	gDPPipeSync(displayListCursor++);
 
-	func_8009BDB8_AAD68(0x1E, minutes);
+	func_8009BDB8_AAD68(0x1E, minutes); // draw minutes
+
+    // repeating 20 frame cycle- the colon between M and SS blinks every half second
 	if ((u32)D_80052A8C % 20U < 0xAU) {
 		func_8009BDB8_AAD68(0x29, 0xAU);
 	}
 
+	// draw first "seconds" digit - if less than 10, add leading 0
 	if (arg0 < 10) {
 		func_8009BDB8_AAD68(0x32, 0);
 		digit = arg0 % 10;
@@ -189,6 +193,7 @@ void func_8009BF64_AAF14(u16 arg0) {
 		func_8009BDB8_AAD68(0x32, (arg0 - digit) / 10);
 	}
 
+	// draw last "seconds" digit
 	func_8009BDB8_AAD68(0x41, digit);
 }
 
@@ -639,7 +644,7 @@ void DrawStatusBars(void)
 				{
 
 					value = D_80158FE8->hitPoints;
-					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].unk19;
+					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].maxHitPoints;
 					if (currentLevel == LEVEL_COMET)
 					{
 						value = (s16)(value / 3);
@@ -2317,7 +2322,7 @@ s32 func_800A2A88_B1A38(void) {
 	if (temp_v0 == 0) {
 		return 0;
 	}
-	if (((s32)weaponTable[temp_v0].unk8 >> 8) & 0x200000) {
+	if (((s32)weaponTable[temp_v0].packedFlags >> 8) & 0x200000) {
 		return 0;
 	}
 	if (D_80159320 & 0x10000) {
@@ -2549,7 +2554,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 
 			func_800A2D98_B1D48(D_8013D5D0_14C580.halves.low, D_8013D5D4_14C584.halves.low, D_8013D5D8_14C588.halves.low, alpha);
 
-			if (type->weaponIndex != 0) {
+			if (type->flightSpecIndex != 0) {
 				marker--;
 			} else {
 				marker = 1;

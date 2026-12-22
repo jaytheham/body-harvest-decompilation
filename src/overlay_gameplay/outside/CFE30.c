@@ -4732,7 +4732,7 @@ void UpdateWaterJetEffect(u8 groupIndex) {
 				scratch = effectUnits[index].unk4;
 				FreeEffectUnit(index, groupId, 0);
 				index = scratch;
-				if (((buildingInstances[buildingIndex].unk8 >> 0xC) & 0x10) && ((func_800038E0_44E0() % 3) == 0)) {
+				if (((buildingInstances[buildingIndex].packedFlags >> 0xC) & 0x10) && ((func_800038E0_44E0() % 3) == 0)) {
 					scratch = func_800038E0_44E0() & 0xFFFF;
 					randomY = func_800038E0_44E0();
 					randomZ = func_800038E0_44E0();
@@ -5197,7 +5197,7 @@ void func_800CF948_DE8F8(void) {
 
 				absRadius = BH_ABS(radius);
 
-				maxDist = vehicleTypes[vehicle->typeIndex].unkC + absRadius + 0x64;
+				maxDist = vehicleTypes[vehicle->typeIndex].collisionRadius + absRadius + 0x64;
 
 				dx = flare->position[0] - vehicle->positionX;
 				if (-dx < dx) {
@@ -5236,7 +5236,7 @@ void func_800CF948_DE8F8(void) {
 				distanceY = flare->position[1] - alien->positionY;
 				distanceZ = flare->position[2] - alien->positionZ;
 
-				if ((distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ) < (s32)(alienTypes[alien->typeIndex].unk8 + (radius * radius))) {
+				if ((distanceX * distanceX) + (distanceY * distanceY) + (distanceZ * distanceZ) < (s32)(alienTypes[alien->typeIndex].collisionRadiusSquared + (radius * radius))) {
 					func_80088760_97710(alien);
 				}
 			}
@@ -6224,9 +6224,9 @@ void func_800D3614_E25C4(u8 arg0) {
 			u32 value;
 
 			FreeDoubleEffectUnit(index, 0xB, 1);
-			value = inst->unk8;
+			value = inst->packedFlags;
 			shifted = value >> 0xC;
-			inst->unk8 = (((shifted & ~0x10) ^ shifted) << 0xC) ^ value;
+			inst->packedFlags = (((shifted & ~0x10) ^ shifted) << 0xC) ^ value;
 			return;
 		}
 
@@ -8392,7 +8392,7 @@ void func_800DAA1C_E99CC(u8 arg0) {
 	EffectBuildingRecoveryState *state;
 
 	building = &buildingInstances[arg0];
-	hpLimit = buildingTypes[building->buildingType].unk19 >> 2;
+	hpLimit = buildingTypes[building->buildingType].maxHitPoints >> 2;
 	effectId = D_80154282;
 
 	if ((building->statusFlags & 0x10) != 0) {
@@ -10281,14 +10281,14 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 				arg0->positionX + (func_800038E0_44E0_U16() % 40) - 20,
 				waterLevel + 3,
 				arg0->positionZ + (func_800038E0_44E0_U16() % 40) - 20,
-				vehicleTypes[arg0->typeIndex].unkC + (func_800038E0_44E0_U16() % 40),
+				vehicleTypes[arg0->typeIndex].collisionRadius + (func_800038E0_44E0_U16() % 40),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		} else {
 			func_800DEED0_EDE80(
 				arg0->positionX + (func_800038E0_44E0_U16() % 40) - 20,
 				waterLevel + 3,
 				arg0->positionZ + (func_800038E0_44E0_U16() % 40) - 20,
-				vehicleTypes[arg0->typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
+				vehicleTypes[arg0->typeIndex].collisionRadius / 2 + (func_800038E0_44E0_U16() % 20),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		}
 	}
@@ -10300,7 +10300,7 @@ void func_800E24B8_F1468(u8 arg0) {
 			alienInstances[arg0].positionX + (func_800038E0_44E0_U16() % 30) - 15,
 			waterLevel + 5,
 			alienInstances[arg0].positionZ + (func_800038E0_44E0_U16() % 30) - 15,
-			alienTypes[alienInstances[arg0].typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
+			alienTypes[alienInstances[arg0].typeIndex].collisionRadius / 2 + (func_800038E0_44E0_U16() % 20),
 			(func_800038E0_44E0_U16() % 10) + 50);
 	}
 }
@@ -11207,12 +11207,12 @@ void func_800E5538_F44E8(void) {
 				var_t0 = vehicleInstances[entry->unk0].positionX;
 				var_t1 = vehicleInstances[entry->unk0].positionY;
 				var_t2 = vehicleInstances[entry->unk0].positionZ;
-				var_a2 = vehicleTypes[vehicleInstances[entry->unk0].typeIndex].unkC * 28;
+				var_a2 = vehicleTypes[vehicleInstances[entry->unk0].typeIndex].collisionRadius * 28;
 			} else {
 				var_t0 = buildingInstances[entry->unk0].xCoord;
 				var_t1 = buildingInstances[entry->unk0].yCoord;
 				var_t2 = buildingInstances[entry->unk0].zCoord;
-				var_a2 = buildingTypes[buildingInstances[entry->unk0].buildingType].unk14 * 15;
+				var_a2 = buildingTypes[buildingInstances[entry->unk0].buildingType].height * 15;
 			}
 
 							timer = entry->unk2;
@@ -11299,7 +11299,7 @@ void AddShield(u8 arg0, u8 arg1) {
 	if (arg0 == 2 && (vehicleInstances[arg1].flags & VEHICLE_FLAG_SHIELDED)) {
 		return;
 	}
-	if (arg0 == 1 && ((buildingInstances[arg1].unk8 >> 12) & 0x1000)) {
+	if (arg0 == 1 && ((buildingInstances[arg1].packedFlags >> 12) & 0x1000)) {
 		return;
 	}
 
@@ -11320,9 +11320,9 @@ void AddShield(u8 arg0, u8 arg1) {
 		return;
 	}
 	if (arg0 == 1) {
-		u32 val = buildingInstances[arg1].unk8;
+		u32 val = buildingInstances[arg1].packedFlags;
 		u32 shifted = val >> 12;
-		buildingInstances[arg1].unk8 = ((((shifted | 0x1000) ^ shifted) << 12) ^ val);
+		buildingInstances[arg1].packedFlags = ((((shifted | 0x1000) ^ shifted) << 12) ^ val);
 	}
 }
 
@@ -12847,12 +12847,12 @@ static s32 IsInOriginalWindow(BuildingInstance *building, s32 x, s32 z) {
 
 static s32 IsBuildingInCone(BuildingInstance *building, s32 maxDistance) {
 	BuildingType *type = &buildingTypes[building->buildingType];
-	s32 halfX = type->unk10;
-	s32 halfZ = type->unk12;
+	s32 halfX = type->halfDepth;
+	s32 halfZ = type->halfWidth;
 
 	if (building->quarterTurn & 1) {
-		halfX = type->unk12;
-		halfZ = type->unk10;
+		halfX = type->halfWidth;
+		halfZ = type->halfDepth;
 	}
 	return (s16)IsRectangleVisibleFromCameraWithin(building->xCoord - halfX, building->zCoord - halfZ, halfX * 2, halfZ * 2,
 		maxDistance);
