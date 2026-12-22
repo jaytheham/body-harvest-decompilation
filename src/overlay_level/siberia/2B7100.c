@@ -4080,8 +4080,8 @@ void func_802DEB5C_2C0F8C(u8 arg0) {
 		func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &groundHeight);
 
 		if ((alienInstances[arg0].collisionFlags & 0xE) || ((alienInstances[arg0].positionY - alienTypes[typeIndex].collisionRadius) < groundHeight)) {
-			if (alienInstances[arg0].unk3F != 0xFF) {
-				func_800765C4_85574(alienInstances[arg0].unk3F);
+			if (alienInstances[arg0].missionSubjectId != 0xFF) {
+				func_800765C4_85574(alienInstances[arg0].missionSubjectId);
 			}
 			func_80088760_97710(&alienInstances[arg0]);
 			func_80124B5C_133B0C(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x3E8, 0x100);

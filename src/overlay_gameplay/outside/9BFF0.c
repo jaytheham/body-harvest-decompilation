@@ -2464,7 +2464,7 @@ s32 func_80092A50_A1A00(s16 arg0, s16 arg1, s32 arg2)
 		ptr->positionZ = arg1;
 		ptr->flags &= ~ALIEN_FLAG_PLAYER;
 		ptr->flags |= ALIEN_FLAG_UNKE;
-		ptr->unk3F = arg2;
+		ptr->missionSubjectId = arg2;
 	}
 	return result;
 }
@@ -2589,9 +2589,9 @@ void func_80092DFC_A1DAC(u8 arg0)
 				alien->unk2C -= 4;
 				return;
 			}
-			if (alien->unk3F != 0xFF)
+			if (alien->missionSubjectId != 0xFF)
 			{
-				func_800765C4_85574(alien->unk3F);
+				func_800765C4_85574(alien->missionSubjectId);
 			}
 			func_80129354_138304((s32)alien, 0, 0, 0, 0);
 			func_80088760_97710(alien);
@@ -2634,9 +2634,9 @@ void func_80092EF4_A1EA4(u8 arg0)
 		func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &height);
 		if ((alienInstances[arg0].collisionFlags & 0xE) || ((alienInstances[arg0].positionY - alienTypes[typeIndex].collisionRadius) < height))
 		{
-			if (alienInstances[arg0].unk3F != 0xFF)
+			if (alienInstances[arg0].missionSubjectId != 0xFF)
 			{
-				func_800765C4_85574(alienInstances[arg0].unk3F);
+				func_800765C4_85574(alienInstances[arg0].missionSubjectId);
 			}
 			alienInstances[arg0].flags &= ~0x40000000;
 			func_80088760_97710(&alienInstances[arg0]);

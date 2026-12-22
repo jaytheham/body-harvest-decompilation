@@ -1258,7 +1258,7 @@ typedef struct {
 	/* 0x3C */ s8 unk3C; // Processor child AlienType id
 	/* 0x3D */ s8 unk3D; // Processor child alien count to spawn.
 	/* 0x3E */ u8 waveIndex; // (US unk3E) (src: GUESS, high)
-	/* 0x3F */ u8 unk3F;
+	/* 0x3F */ u8 missionSubjectId;
 	/* 0x40 */ s16 waterCounter; // Water counter? (US unk40) (src: EXE, high)
 	/* 0x42 */ s16 unk42;
 	/* 0x44 */ s16 unk44;

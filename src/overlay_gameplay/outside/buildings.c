@@ -2060,7 +2060,7 @@ s32 func_8011B584_12A534(s32 arg0, s32 arg1) {
 		return 0;
 	}
 	if (alienInstances[arg1].unk24 == 1) {
-		func_800765C4_85574(alienInstances[arg1].unk3F);
+		func_800765C4_85574(alienInstances[arg1].missionSubjectId);
 		RemoveAlien(arg1);
 		return 0;
 	}

@@ -6053,7 +6053,7 @@ void func_80088760_97710(AlienInstance *alien) {
 	if ((typeIndex == ALIEN_SPECIAL_EXPLOSION_SLOT) && (alien->flags & ALIEN_FLAG_UNKE)) {
 		D_8004817C--;
 		if (D_8004817C == 0) {
-			func_8007643C_853EC(alien->unk3F);
+			func_8007643C_853EC(alien->missionSubjectId);
 		}
 	}
 

@@ -1066,7 +1066,7 @@ void func_800AD814_BC7C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 	ptr = &alienInstances[arg0];
 	alienInstances[arg0].unk48 = 0x40;
-	alienInstances[arg0].unk3F = arg3;
+	alienInstances[arg0].missionSubjectId = arg3;
 	alienInstances[arg0].unk24 = arg1;
 
 	if ((arg1 != 0x14) && (arg1 != 0xB) && (arg1 != 0xC) && (arg1 != 4)) {
