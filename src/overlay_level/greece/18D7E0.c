@@ -2155,7 +2155,7 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				{
 					turnSpeed = type->gun2X;
 				}
-				func_80128428_1373D8(alienInst, turnSpeed, type->gun2Y, type->unk30, &sp5C, &sp58, &sp54);
+				func_80128428_1373D8(alienInst, turnSpeed, type->gun2Y, type->gun2Z, &sp5C, &sp58, &sp54);
 				func_800DEE5C_EDE0C(sp5C, (sp58 + 5), sp54, 0x50, 0x14);
 				CreateDirectionalSparksEffect(sp5C, sp58, sp54, 0, -1, 0, 0x64, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0x80);
 				func_800DEA08_ED9B8(sp5C, sp58, sp54, 0x96, 8, 6, 0x28, 0xC8, 0xA6, 0x85, 0x2F);

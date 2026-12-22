@@ -2734,7 +2734,7 @@ s32 func_802DA9C0_31EB10(u8 arg0, s16 arg1) {
 					alienInstances[arg0].unk1E = 0xA;
 				}
 			}
-			func_80128428_1373D8(&alienInstances[arg0], alienTypes[alienInstances[arg0].typeIndex].gun2X, alienTypes[alienInstances[arg0].typeIndex].gun2Y, alienTypes[alienInstances[arg0].typeIndex].unk30, &sp6C, &sp68, &sp64);
+			func_80128428_1373D8(&alienInstances[arg0], alienTypes[alienInstances[arg0].typeIndex].gun2X, alienTypes[alienInstances[arg0].typeIndex].gun2Y, alienTypes[alienInstances[arg0].typeIndex].gun2Z, &sp6C, &sp68, &sp64);
 			func_800DEA08_ED9B8((s16)sp6C, (s16)sp68, (s16)sp64, 0x64, 9, 0, 0x14, 0x96, 0xA6, 0x85, 0x2F);
 			return 1;
 		}
@@ -2959,7 +2959,7 @@ void func_802DB1D4_31F324(u8 arg0) {
 		case 5:
 			alienTypes[alienInstances[arg0].typeIndex].gun1Z = 0x96;
 			func_800865F4_955A4(arg0, 1, effectX, effectY, effectZ);
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0xD2;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Z = 0xD2;
 			sp4C = alienInstances[arg0].unk6 + 0x4000;
 			sp78 = (f32)(((f64)(f32)sins((u16)sp4C) / 32768.0) * 5.0);
 			value = coss((u16)sp4C);
@@ -4863,7 +4863,7 @@ void func_802E205C_3261AC(u8 arg0) {
 	func_800A931C_B82CC(root, second.coordinates, output);
 	alienTypes[typeIndex].gun2X = output[0];
 	alienTypes[typeIndex].gun2Y = output[1];
-	alienTypes[typeIndex].unk30 = output[2];
+	alienTypes[typeIndex].gun2Z = output[2];
 }
 
 // only one call from func_802E22A4 below this

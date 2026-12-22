@@ -1968,7 +1968,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 				}
 				sp54->gun2X = (s16) ((s32) ((D_8014DD50[joints[0]].unk0 + (sp9C * (((f32) sp72) / 32768.0))) + ((((f32) sins((u16) sp92)) / 32768.0) * sp94)));
 				sp72 = sins((u16)sp92);
-				sp54->unk30 = (s16)((s32)((D_8014DD50[joints[0]].unk4 + ((-sp9C) * (((f32)sp72) / 32768.0))) + ((((f32)(tempV1 = coss((u16)sp92), root = &D_8014DD50[joints[0]], tempV1)) / 32768.0) * sp94)));
+				sp54->gun2Z = (s16)((s32)((D_8014DD50[joints[0]].unk4 + ((-sp9C) * (((f32)sp72) / 32768.0))) + ((((f32)(tempV1 = coss((u16)sp92), root = &D_8014DD50[joints[0]], tempV1)) / 32768.0) * sp94)));
 				sp54->gun2Y = root->unk2;
 				sp92 += D_8014DD50[joints[1]].unk6Unsigned;
 				if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
@@ -2163,7 +2163,7 @@ void func_802DA210_1F2F20(u8 arg0, s16 arg1, s16 arg2)
 				{
 					turnSpeed = type->gun2X;
 				}
-				func_80128428_1373D8(alienInst, turnSpeed, type->gun2Y, type->unk30, &sp5C, &sp58, &sp54);
+				func_80128428_1373D8(alienInst, turnSpeed, type->gun2Y, type->gun2Z, &sp5C, &sp58, &sp54);
 				func_800DEE5C_EDE0C(sp5C, (sp58 + 5), sp54, 0x50, 0x14);
 				CreateDirectionalSparksEffect(sp5C, sp58, sp54, 0, -1, 0, 0x64, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0x80);
 				func_800DEA08_ED9B8(sp5C, sp58, sp54, 0x96, 8, 6, 0x28, 0xC8, 0xA6, 0x85, 0x2F);
@@ -3563,7 +3563,7 @@ void func_802DE9B8_1F76C8(u8 arg0) {
 		alienTypes[typeIndex].gun1Z = sp7C.z;
 		alienTypes[typeIndex].gun2X = sp70.x;
 		alienTypes[typeIndex].gun2Y = sp70.y;
-		alienTypes[typeIndex].unk30 = sp70.z;
+		alienTypes[typeIndex].gun2Z = sp70.z;
 
 		func_80086D70_95D20(arg0, 0, func_800870D8_96088(0x200, 0x10) - entry2->unk6Unsigned);
 		alien->unk1E = 0;
@@ -3745,7 +3745,7 @@ void func_802DF3C0_1F80D0(u8 arg0, s16 *arg1, s16 *arg2) {
 			alienTypes[typeIndex].gun1Z = sp64[2];
 			alienTypes[typeIndex].gun2X = sp58[0];
 			alienTypes[typeIndex].gun2Y = sp58[1];
-			alienTypes[typeIndex].unk30 = sp58[2];
+			alienTypes[typeIndex].gun2Z = sp58[2];
 
 			func_80086D70_95D20(arg0, 0, func_800870D8_96088(0x80, 0x10) - D_8014DD50[type_idx2].unk6Unsigned - D_8014DD50[type_idx].unk6Unsigned);
 			alienInstances[arg0].unk1E = 0;

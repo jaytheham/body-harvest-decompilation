@@ -2019,11 +2019,11 @@ void func_802D8930_2BAD60(u8 arg0)
 		case 5:
 		{
 			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x64;
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0x8C;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Z = 0x8C;
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0xA), (s16)(D_8014DD50[joint0].unk4 + 0x28), &effectX, &effectY, &effectZ);
 			func_800865F4_955A4(arg0, 1, effectX, GetTerrainHeightFixed((s16)effectX, (s16)effectZ) >> 8, effectZ);
 			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x55;
-			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0xD2;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Z = 0xD2;
 			angle = alienInstances[arg0].unk6 + 0x4000;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 5.0);
 			func_80088E40_97DF0(arg0, joint0, D_8014DD50[joint0].unk0, D_8014DD50[joint0].unk2, D_8014DD50[joint0].unk4, (s32)velocityX, 5, (s32)(((f32)coss(angle) / 32768.0) * -5.0));
@@ -4412,10 +4412,10 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 				alienTypes[index].gun2X = D_8014DD50[childJoint].unk0;
 				x = D_8014DD50[childJoint].unk0;
 				alienTypes[index].gun2Y = (s32)(((f64)y * ((f64)(f32)coss(angle) / 32768.0)) - (((f64)(f32)sins(angle) / 32768.0) * (f64)z));
-				alienTypes[index].unk30 = (s32)(((f64)y * ((f64)(f32)sins(angle) / 32768.0)) + (((f64)(f32)coss(angle) / 32768.0) * (f64)z));
+				alienTypes[index].gun2Z = (s32)(((f64)y * ((f64)(f32)sins(angle) / 32768.0)) + (((f64)(f32)coss(angle) / 32768.0) * (f64)z));
 				angle += (u16)D_8014DD50[childJoint].unkA;
 				alienTypes[index].gun2Y = (s32)((-150.0 * ((f64)(f32)coss(angle) / 32768.0) - 1000.0 * ((f64)(f32)sins(angle) / 32768.0)) + (f64)alienTypes[index].gun2Y);
-				alienTypes[index].unk30 = (s32)((-150.0 * ((f64)(f32)sins(angle) / 32768.0) + 1000.0 * ((f64)(f32)coss(angle) / 32768.0)) + (f64)alienTypes[index].unk30);
+				alienTypes[index].gun2Z = (s32)((-150.0 * ((f64)(f32)sins(angle) / 32768.0) + 1000.0 * ((f64)(f32)coss(angle) / 32768.0)) + (f64)alienTypes[index].gun2Z);
 				if (func_800879A4_96954(arg0, 0x3C, 1)) {
 					alien->flags |= ALIEN_FLAG_UNKE;
 				}
