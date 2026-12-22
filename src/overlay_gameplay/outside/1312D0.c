@@ -2289,10 +2289,10 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		arg0->unk1E = entry->unk14;
+		arg0->unk1E = entry->fireCooldown;
 		if (arg0 == (EntityInstance *)D_80052B34) {
-			if (entry->unk14 < 0x1E) {
-				D_801591C0 = entry->unk14;
+			if (entry->fireCooldown < 0x1E) {
+				D_801591C0 = entry->fireCooldown;
 			} else {
 				D_801591C0 = 0x1E;
 			}
