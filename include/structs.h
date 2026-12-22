@@ -1602,7 +1602,7 @@ typedef struct {
 		/* 0x5A */ u8 pad5A[0x2];
 		/* 0x5A */ u8 steerChange;
 	};
-	/* 0x5C */ u8 unk5C;
+	/* 0x5C */ u8 minCameraDistance;
 	/* 0x5D */ u8 unk5D;
 	/* 0x5E */ s8 unk5E;
 	/* 0x5F */ s8 unk5F;

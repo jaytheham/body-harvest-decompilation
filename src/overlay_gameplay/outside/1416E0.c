@@ -213,7 +213,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 				D_80160146 = D_80052B34->direction;
 			} else {
 				if (arg0->nearFarMode == 1) {
-					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5C * 0x10);
+					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].minCameraDistance * 0x10);
 				} else {
 					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].unk5D * 0x10);
 				}
@@ -487,7 +487,7 @@ void func_80133934_1428E4(CameraState *arg0) {
 	if (D_801600F0 != 0) {
 		if (arg0->nearFarMode == 1) {
 			arg0->pitchTarget = 0x71C;
-			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].minCameraDistance * 0x10);
 		} else {
 			arg0->pitchTarget = 0x1555;
 			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
@@ -1213,7 +1213,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 // vehicleCameraControls?
 void func_801356F4_1446A4(CameraState *arg0) {
 	VehicleType *temp = &vehicleTypes[D_80052B34->typeIndex];
-	func_801358E8_144898(arg0, (s16)(temp->unk5C * 0x10), (s16)(temp->unk5D * 0x10));
+	func_801358E8_144898(arg0, (s16)(temp->minCameraDistance * 0x10), (s16)(temp->unk5D * 0x10));
 	func_8000345C_405C(3);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_RIGHT) {
 		vehicleCameraViewIndex -= 1;
@@ -1240,7 +1240,7 @@ void func_801357EC_14479C(CameraState *arg0) {
 		D_80160124 = 0.0f;
 		D_80160134.value = 0.1f;
 		if (arg0->nearFarMode == 1) {
-			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5C * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].minCameraDistance * 0x10);
 		} else {
 			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].unk5D * 0x10);
 		}
