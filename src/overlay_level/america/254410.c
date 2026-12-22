@@ -1558,7 +1558,7 @@ void func_802D6890_255FD0(u8 arg0)
 		func_80085E2C_94DDC(arg0, spC4, 0x2000);
 		func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 		func_8008554C_944FC(arg0);
-		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].unk4E != 0))
+		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].hasClearShot != 0))
 		{
 			alienInstances[arg0].unk48 = 1;
 		}
@@ -2035,7 +2035,7 @@ void func_802D803C_25777C(u8 arg0) {
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 				func_80137468_146418(arg0, 0x10);
 				alienInstances[arg0].animCounter = 0;
-			} else if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].unk4E != 0) && (alienInstances[arg0].unk1E == 0)) {
+			} else if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].hasClearShot != 0) && (alienInstances[arg0].unk1E == 0)) {
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
 			}
@@ -2107,10 +2107,10 @@ void func_802D83D0_257B10(u8 arg0) {
 		if (sp4C < 0x2EE) {
 			alien->animCounter = 0;
 			alien->flags |= ALIEN_FLAG_UNKD;
-		} else if (func_80084FE8_93F98(arg0, 0x400) && (alien->unk4E != 0) && (func_800038E0_44E0() < 0x2EE0)) {
+		} else if (func_80084FE8_93F98(arg0, 0x400) && (alien->hasClearShot != 0) && (func_800038E0_44E0() < 0x2EE0)) {
 			alien->animCounter = 0;
 			alien->flags |= ALIEN_FLAG_UNKE;
-		} else if (func_80084FE8_93F98(arg0, 0x1000) && (alien->unk4E != 0) && func_80087188_96138(arg0, 0, 0x20)) {
+		} else if (func_80084FE8_93F98(arg0, 0x1000) && (alien->hasClearShot != 0) && func_80087188_96138(arg0, 0, 0x20)) {
 			alien->unk1E = 0x14;
 			alien->secondaryAnimCounter = 0;
 			alien->flags |= ALIEN_FLAG_UNKG;

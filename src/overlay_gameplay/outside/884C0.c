@@ -4895,11 +4895,11 @@ void func_8008554C_944FC(u8 arg0)
 		if ((func_800862B4_95264(arg0, sp4C, sp48, sp44, sp40, sp3C, sp38) != 0) ||
 			(func_80126268_135218((s16) sp4C, (s16) sp48, (s16) sp44, &sp40, &sp3C, &sp38, 0, 6) != 0))
 		{
-			alienInstances[arg0].unk4E = 0;
+			alienInstances[arg0].hasClearShot = 0;
 		}
 		else
 		{
-			alienInstances[arg0].unk4E = 1;
+			alienInstances[arg0].hasClearShot = 1;
 		}
 	}
 }
@@ -5559,9 +5559,9 @@ void func_80087720_966D0(u8 arg0, s32 arg1)
 {
 	AlienInstance *inst;
 	if (arg1 < 0xFA0) { func_8008554C_944FC(arg0); inst = &alienInstances[arg0]; }
-	else { inst = &alienInstances[arg0]; inst->unk4E = 1; }
+	else { inst = &alienInstances[arg0]; inst->hasClearShot = 1; }
 
-	if ((inst->unk4E == 0) && (arg1 < 0x7D0))
+	if ((inst->hasClearShot == 0) && (arg1 < 0x7D0))
 	{
 		inst->flags |= ALIEN_FLAG_CIRCLING;
 		inst += 0;
@@ -5579,7 +5579,7 @@ s32 func_800877E8_96798(u8 arg0, s16 arg1, s16 arg2) {
 
 	func_80087720_966D0(arg0, sp24);
 
-	if (alienInstances[arg0].unk4E == 0) {
+	if (alienInstances[arg0].hasClearShot == 0) {
 		func_8008064C_8F5FC(arg0);
 		return 0;
 	}

@@ -1248,7 +1248,7 @@ void func_800ADB4C_BCAFC(u8 arg0)
 		if ((alienInstances[arg0].flags << 0xA) >= 0)
 		{
 			func_8008554C_944FC(arg0);
-			if ((func_80084FE8_93F98(arg0, 0x1000) != 0) && (alienInstances[arg0].unk4E != 0))
+			if ((func_80084FE8_93F98(arg0, 0x1000) != 0) && (alienInstances[arg0].hasClearShot != 0))
 			{
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
 			}

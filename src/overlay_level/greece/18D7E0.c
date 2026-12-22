@@ -2211,7 +2211,7 @@ void func_802D9964_192474(u8 arg0)
 			var_v0 = BH_ABS(sp44);
 			var_v1 = (var_v0 < var_v1) ? BH_ABS(sp46) : BH_ABS(sp44);
 
-			if ((var_v1 >= 0x79) && (alien->unk4E != 0) && (func_80087188_96138(arg0, 0, 0x20) != 0))
+			if ((var_v1 >= 0x79) && (alien->hasClearShot != 0) && (func_80087188_96138(arg0, 0, 0x20) != 0))
 			{
 				alien->unk1E = 8;
 			}

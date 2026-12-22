@@ -2865,7 +2865,7 @@ void func_8009377C_A272C(u8 arg0)
 					? dz
 					: -dz);
 
-	if (alienInstances[arg0].unk4E != 0)
+	if (alienInstances[arg0].hasClearShot != 0)
 	{
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (dist < 0x3E8) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
 		{
@@ -3018,7 +3018,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 	else if (func_800B325C_C220C((s8)(alienInstances[arg0].positionX >> 8), (s8)(alienInstances[arg0].positionZ >> 8), 0x1000) != 0)
 	{
 		func_8008735C_9630C(arg0);
-		alienInstances[arg0].unk4E = 1;
+		alienInstances[arg0].hasClearShot = 1;
 	}
 	else
 	{
@@ -3174,7 +3174,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 
 	D_8014DD50[path2Index].unk6 = D_8014DD50[pathNode].unk6Unsigned;
 
-	if ((func_80086230_951E0(arg0, pathNode, 0x8000) == 0) && (dist < 0x5DC) && (dist >= 0xC9) && (alienInstances[arg0].unk4E != 0) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKE))
+	if ((func_80086230_951E0(arg0, pathNode, 0x8000) == 0) && (dist < 0x5DC) && (dist >= 0xC9) && (alienInstances[arg0].hasClearShot != 0) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKE))
 	{
 		alienInstances[arg0].facing = (s16)(alienInstances[arg0].facing - D_8014DD50[path2Index].unk6Unsigned);
 		if (func_800871CC_9617C(arg0, 0, 0x14) != 0)

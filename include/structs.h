@@ -1268,7 +1268,7 @@ typedef struct {
 	/* 0x4A */ u8 pad4A;
 	/* 0x4B */ u8 secondaryAnimCounter;
 	/* 0x4C */ s16 modelYOffset;
-	/* 0x4E */ s8 unk4E;
+	/* 0x4E */ s8 hasClearShot;
 	/* 0x4F */ u8 pad4F;
 } AlienInstance; /* size = 0x50 */
 

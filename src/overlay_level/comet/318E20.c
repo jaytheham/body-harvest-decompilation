@@ -2203,7 +2203,7 @@ void func_802D8B18_31CC68(u8 arg0) {
 	sp60 = func_80084E54_93E04((EntityInstance *)&alienInstances[arg0], (EntityInstance *)D_80052B34);
 	func_80128504_1374B4(&alienInstances[arg0], 0, &sp58, &sp54, &sp50);
 
-	if ((sp60 < 0x3E8) && (D_80052B34->positionY < alienInstances[arg0].positionY) && (func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].unk4E != 0)) {
+	if ((sp60 < 0x3E8) && (D_80052B34->positionY < alienInstances[arg0].positionY) && (func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].hasClearShot != 0)) {
 		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 			if (func_800871CC_9617C(arg0, 0, 0) != 0) {
 				func_80137468_146418(actor, 0x25B);
@@ -2544,7 +2544,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 	sp74 = sqrtf((f32)(dx * dx + dz * dz));
 	if (func_80084FE8_93F98(arg0, 0x1000)) {
 		if (sp74 < 0xFA0) {
-			if (alienInstances[arg0].unk4E) {
+			if (alienInstances[arg0].hasClearShot) {
 				if (!(alienInstances[arg0].flags & ALIEN_FLAG_UNKE)) {
 					if (alienInstances[arg0].pitch == 0) {
 						if (func_80087188_96138(arg0, 0, 0)) {
@@ -2590,7 +2590,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 		if (func_80084FE8_93F98(arg0, 0x1000) &&
 			alienInstances[arg0].positionY >= D_80052B34->positionY + 0x64 &&
 			alienInstances[arg0].positionY <= D_80052B34->positionY + 0x12C &&
-			alienInstances[arg0].unk4E && !(alienInstances[arg0].collisionFlags & 0xE)) {
+			alienInstances[arg0].hasClearShot && !(alienInstances[arg0].collisionFlags & 0xE)) {
 			if (alienInstances[arg0].pitch) {}
 			if (alienInstances[arg0].pitch < 0x1388) {
 				alienInstances[arg0].pitch += 0x190;
@@ -2624,7 +2624,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 			D_8014DD50[sp84].unkAUnsigned += 0x320;
 		}
 		if (func_80084FE8_93F98(arg0, 0x2000)) {
-			if (alienInstances[arg0].unk4E == 0 && (0x2BC - alienInstances[arg0].speed) < sp74) {
+			if (alienInstances[arg0].hasClearShot == 0 && (0x2BC - alienInstances[arg0].speed) < sp74) {
 				sp5F = 3;
 			} else if (sp74 < (0x2BC - alienInstances[arg0].speed)) {
 				sp5F = 2;
@@ -3036,7 +3036,7 @@ void func_802DB9FC_31FB4C(u8 arg0) {
 		sp44 = 1;
 	}
 	func_8008554C_944FC(arg0);
-	if ((sp70 >= 0x12D) && (sp44 != 0) && (inst->unk4E != 0)) {
+	if ((sp70 >= 0x12D) && (sp44 != 0) && (inst->hasClearShot != 0)) {
 		offset[0] = -0x50;
 		offset[1] = 0x1E;
 		offset[2] = 0xCC;
@@ -3167,21 +3167,21 @@ void func_802DBF88_3200D8(u8 arg0) {
 	if (sp3C < 2000) {
 		func_8008554C_944FC(arg0);
 	} else {
-		inst->unk4E = 1;
+		inst->hasClearShot = 1;
 	}
-	if (sp3C >= 901 && inst->unk4E != 0) {
+	if (sp3C >= 901 && inst->hasClearShot != 0) {
 		inst->flags |= ALIEN_FLAG_TARGET_PT;
 		inst->flags &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 		if (func_80084FE8_93F98(arg0, 0x800) != 0) {
-			if (inst->unk1E == 0 && inst->unk4E != 0 && sp3C < 2000) {
+			if (inst->unk1E == 0 && inst->hasClearShot != 0 && sp3C < 2000) {
 				func_800871CC_9617C(arg0, 1, 10);
 				inst->unk1E = 8;
 			}
 		}
-	} else if (sp3C >= 551 || inst->unk4E == 0) {
+	} else if (sp3C >= 551 || inst->hasClearShot == 0) {
 		inst->flags |= ALIEN_FLAG_CIRCLING;
 		inst->flags &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY);
-		if (!(inst->flags & ALIEN_FLAG_UNKD) && sp3C < 1000 && inst->unk4E != 0) {
+		if (!(inst->flags & ALIEN_FLAG_UNKD) && sp3C < 1000 && inst->hasClearShot != 0) {
 			inst->flags |= ALIEN_FLAG_UNKD;
 			inst->animCounter = 0;
 		}
@@ -3445,9 +3445,9 @@ void func_802DC8F4_320A44(u8 arg0) {
 		if (lower > 0) { D_8014DD50[spDA].unk8 = 0; } else { D_8014DD50[spDA].unk8 = lower; }
 		if ((u16)sp64->unk8 - 0x64 < 0) { sp64->unk8 = 0; } else { sp64->unk8 = (u16)sp64->unk8 - 0x64; }
 		func_8008554C_944FC(arg0);
-		if (sp74 == 0 || ((spCC >= 0x385 || (temp_s0->collisionFlags & 1)) && temp_s0->unk4E != 0)) {
+		if (sp74 == 0 || ((spCC >= 0x385 || (temp_s0->collisionFlags & 1)) && temp_s0->hasClearShot != 0)) {
 			temp_s0->flags |= ALIEN_FLAG_TARGET_PT; temp_s0->flags &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
-		} else if (spCC >= 0x28B || temp_s0->unk4E == 0) {
+		} else if (spCC >= 0x28B || temp_s0->hasClearShot == 0) {
 			temp_s0->flags |= ALIEN_FLAG_CIRCLING; temp_s0->flags &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY);
 		} else {
 			temp_s0->flags |= ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_AWAY; temp_s0->flags &= ~ALIEN_FLAG_CIRCLING;
@@ -3457,7 +3457,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 		case 1: sp58->weapon1 = 0x22; break;
 		case 2: sp58->weapon1 = 0x23; break;
 		}
-		if (temp_s0->unk4E != 0 && func_800871CC_9617C(arg0, 0, 100)) { temp_s0->unk1E = (func_800038E0_44E0() % 20) + 0xF; }
+		if (temp_s0->hasClearShot != 0 && func_800871CC_9617C(arg0, 0, 100)) { temp_s0->unk1E = (func_800038E0_44E0() % 20) + 0xF; }
 		if (temp_s0->unk26 == 0) {
 			if (temp_s0->unk3C == 0) {
 				temp_s0->unk3C = (func_800038E0_44E0() % 0x46) + 0x1E;
@@ -3853,7 +3853,7 @@ void func_802DE0F4_322244(u8 arg0) {
 	}
 
 	func_8008554C_944FC(arg0);
-	if (!(temp_s0->flags & (ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) && func_80084FE8_93F98(arg0, 0x1000) && temp_s0->unk4E != 0) {
+	if (!(temp_s0->flags & (ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) && func_80084FE8_93F98(arg0, 0x1000) && temp_s0->hasClearShot != 0) {
 		temp_v0 = temp_s0->flags & ALIEN_FLAG_UNKG;
 		if ((temp_v0 == 0 && sp74 < 0x1F4) || (temp_v0 != 0 && sp74 < 0x3E8)) {
 			temp_s0->flags |= ALIEN_FLAG_UNKE;
@@ -3879,7 +3879,7 @@ void func_802DE0F4_322244(u8 arg0) {
 	func_802DDFFC_32214C(arg0, lowerJoints.link, lowerJoints.third);
 
 	if (temp_s0->flags & ALIEN_FLAG_UNKG) {
-		if (func_80084FE8_93F98(arg0, 0x1000) && alienInstances[arg0].positionY >= D_80052B34->positionY + 100 && alienInstances[arg0].positionY <= D_80052B34->positionY + 300 && temp_s0->unk4E != 0 && !(temp_s0->collisionFlags & 0xE)) {
+		if (func_80084FE8_93F98(arg0, 0x1000) && alienInstances[arg0].positionY >= D_80052B34->positionY + 100 && alienInstances[arg0].positionY <= D_80052B34->positionY + 300 && temp_s0->hasClearShot != 0 && !(temp_s0->collisionFlags & 0xE)) {
 			sp4F = 1;
 		} else {
 			sp4F = 0;
@@ -3894,7 +3894,7 @@ void func_802DE0F4_322244(u8 arg0) {
 		func_802D997C_31DACC(arg0, 0x10E, sp4F, sp9E, (s32)spA0, 0x36B0, -0x1388, 0x9C4, 0.1f);
 	} else {
 		if (func_80084FE8_93F98(arg0, 0x2000) != 0) {
-			if (temp_s0->unk4E == 0) {
+			if (temp_s0->hasClearShot == 0) {
 				sp4F = 3;
 			} else {
 				temp = temp_s0->speed;
