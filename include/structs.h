@@ -1680,7 +1680,7 @@ typedef struct {
 		};
 		/* 0x12 */ u8 doorInteriorIds[3];
 	};
-	/* 0x15 */ u8 unk15;
+	/* 0x15 */ u8 doorSlideOffset;
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 unk17;
 } BuildingInstance; /* size = 0x18 */

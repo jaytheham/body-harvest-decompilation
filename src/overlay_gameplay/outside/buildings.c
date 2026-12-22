@@ -3928,7 +3928,7 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 		D_80052B48.unk4 = 0;
 		func_800039D0_45D0(0, &D_80052B48, 0, matrixCursor);
 		gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-		doorOffset = arg0->unk15;
+		doorOffset = arg0->doorSlideOffset;
 		doorMask = ~(arg0->unkD & 0xF);
 	} else {
 		doorOffset = 0;
@@ -3987,10 +3987,10 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 
 	if (func_8000726C_7E6C(0xD) != 0) {
 		if (arg0->zCoord >= 0x5300) {
-			if (arg0->unk15 < 0xBE) {
-				arg0->unk15 += 5;
+			if (arg0->doorSlideOffset < 0xBE) {
+				arg0->doorSlideOffset += 5;
 				func_801371B8_146168((void *)0x64, 0x138, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
-				if (arg0->unk15 == 0xBE) {
+				if (arg0->doorSlideOffset == 0xBE) {
 					func_801371B8_146168(0, 0xE9, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
 				}
 			}
@@ -3999,10 +3999,10 @@ void func_80121128_1300D8(BuildingInstance *arg0) {
 
 	if (func_8000726C_7E6C(0xD) == 0) {
 		if (arg0->zCoord >= 0x5300) {
-			if (arg0->unk15 > 0) {
-				arg0->unk15 -= 5;
+			if (arg0->doorSlideOffset > 0) {
+				arg0->doorSlideOffset -= 5;
 				func_801371B8_146168((void *)0x64, 0x138, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
-				if (arg0->unk15 == 0) {
+				if (arg0->doorSlideOffset == 0) {
 					func_801371B8_146168(0, 0xE9, arg0->xCoord, arg0->yCoord, arg0->zCoord, 0.333f);
 				}
 			}
