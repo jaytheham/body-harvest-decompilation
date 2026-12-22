@@ -247,7 +247,7 @@ void func_800AB8CC_BA87C(u8 arg0)
 		inst->positionZ = helper2;
 		if (parent->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
 		{
-			inst->positionY += D_8014DD50[parent->unkC].unk2;
+			inst->positionY += D_8014DD50[parent->rootComponentIndex].unk2;
 		}
 		inst->unk2C++;
 		if ((inst->unk2C % 0xC) == 0)

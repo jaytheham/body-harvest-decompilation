@@ -960,7 +960,7 @@ void func_8008EE5C_9DE0C(u8 arg0, s16 arg1, s16 arg2)
 // AI - Create single decal at first path node
 void func_8008EF1C_9DECC(u8 arg0)
 {
-	s8 tmp = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	s8 tmp = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 	func_8008EE5C_9DE0C(arg0, tmp, D_8014DD50[tmp].unkD);
 }
 
@@ -972,7 +972,7 @@ void func_8008EF7C_9DF2C(u8 arg0)
 	s16 sp2A;
 	s16 sp28;
 
-	sp2E = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	sp2E = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 	sp2C = D_8014DD50[sp2E].unkD;
 	sp2A = D_8014DD50[sp2C].unkD;
 	sp28 = D_8014DD50[sp2A].unkD;
@@ -1244,7 +1244,7 @@ void func_8008F9E4_9E994(u8 arg0)
 
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKD)
 	{
-		node1 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+		node1 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 		node2 = D_8014DD50[node1].unkD;
 		node3 = D_8014DD50[node2].unkD;
 		node4 = D_8014DD50[node3].unkD;
@@ -1398,7 +1398,7 @@ void func_8008FF54_9EF04(u8 arg0, s32 *arg1, s32 *arg2, s32 *arg3)
 	s32 y;
 	s32 z;
 
-	root = alienInstances[arg0].unkC;
+	root = alienInstances[arg0].rootComponentIndex;
 	child = D_8014DD50[root].unkC;
 	x = D_8014DD50[root].unk0 + D_8014DD50[child].unk0;
 	y = D_8014DD50[root].unk2 + D_8014DD50[child].unk2;
@@ -1429,7 +1429,7 @@ void func_8009012C_9F0DC(u32 arg0)
 	AlienInstance *parent;
 	s16 target;
 	parentFlags = alienInstances[arg0].flags;
-	parentNode = alienInstances[arg0].unkC;
+	parentNode = alienInstances[arg0].rootComponentIndex;
 	typeIdx = alienInstances[arg0].typeIndex;
 	step = 1;
 	targetSpeed = 0;
@@ -1710,7 +1710,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 
 	inst = &alienInstances[arg0];
 	typeIdx = inst->typeIndex;
-	typeSlot = D_8014DD5C[inst->unkC].unk0;
+	typeSlot = D_8014DD5C[inst->rootComponentIndex].unk0;
 	func_80086230_951E0(arg0, typeSlot, 0x17E8);
 
 	parent = &alienInstances[inst->parentIndex];
@@ -1723,7 +1723,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 		{
 			parent->unk10_word = 1;
 		}
-		tmp = inst->unkC;
+		tmp = inst->rootComponentIndex;
 		pathNodes[1] = D_8014DD5C[tmp].unk0;
 		pathNodes[0] = tmp;
 		pathResult = func_80081F18_90EC8(arg0, 2, 5, pathNodes, D_8013C848_14B7F8);
@@ -1835,7 +1835,7 @@ void func_80091220_A01D0(u8 arg0)
 	SignedWord x;
 	SignedWord y;
 	SignedWord z;
-	node = instance->unkC;
+	node = instance->rootComponentIndex;
 	parent = &alienInstances[instance->parentIndex];
 	if (parent->unk10_word != 0)
 	{
@@ -1851,7 +1851,7 @@ void func_80091220_A01D0(u8 arg0)
 				parent->unk10_word = 0x190;
 				instance->flags |= ALIEN_FLAG_UNKG;
 				instance->collisionCounter = 1;
-				child = D_8014DD50[D_8014DD50[instance->unkC].unkC].unkC;
+				child = D_8014DD50[D_8014DD50[instance->rootComponentIndex].unkC].unkC;
 				next = D_8014DD50[child].unkD;
 				end = D_8014DD50[next].unkD;
 				D_8014DD50[end].unk2 = -0x7D00;
@@ -2121,7 +2121,7 @@ s32 func_80091AC0_A0A70(u8 arg0, s8 arg1, s8 arg2)
 	s16 sp5A;
 
 	temp_s0 = &alienInstances[arg0];
-	sp5A = D_8014DD50[temp_s0->unkC].unkC;
+	sp5A = D_8014DD50[temp_s0->rootComponentIndex].unkC;
 	sp7B = FindActiveBuildingAtTile(arg1, arg2);
 	if (sp7B == 0xFF)
 	{
@@ -2260,7 +2260,7 @@ void func_800920C0_A1070(u8 arg0)
 
 	specIndex = alienInstances[arg0].typeIndex;
 	targetSpeed = alienTypes[specIndex].defaultSpeed;
-	sp86 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	sp86 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 	useAttack = 0;
 	entryIdx = D_8014DD50[sp86].unkC;
 	arm = D_8014DD50[entryIdx].unkD;
@@ -2623,7 +2623,7 @@ void func_80092EF4_A1EA4(u8 arg0)
 	{
 		func_80137468_146418(arg0, 0x25);
 		alienInstances[arg0].facing = alienInstances[arg0].direction;
-		jointIndex = D_8014DD50[alienInstances[arg0].unkC].unkC;
+		jointIndex = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 		nextJointIndex = D_8014DD50[jointIndex].unkD;
 		if (D_8014DD50[jointIndex].unk8Unsigned >= 0x7D1)
 		{
@@ -2754,7 +2754,7 @@ void func_80093438_A23E8(u8 arg0)
 	s32 absDx;
 	s32 absDz;
 
-	nodeLocal.node = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	nodeLocal.node = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 	func_80090948_9F8F8(nodeLocal.node, 0x7D0);
 
 	dz = alienInstances[arg0].positionX - D_80052B34->positionX;
@@ -2848,7 +2848,7 @@ void func_8009377C_A272C(u8 arg0)
 	s32 abs_dz;
 	s8 temp_a1;
 
-	temp_a1 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	temp_a1 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 	nextNode = D_8014DD50[temp_a1].unkD;
 	func_80086230_951E0(arg0, temp_a1, 0x4000);
 	func_800877E8_96798(arg0, 0x12C, 0x190);
@@ -3000,7 +3000,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 
 	typeIndex = alienInstances[arg0].typeIndex;
 	sp84 = D_8013CAFC_14BAAC;
-	absVal = alienInstances[arg0].unkC;
+	absVal = alienInstances[arg0].rootComponentIndex;
 	pathNode = D_8014DD50[absVal].unkC;
 	path2Index = D_8014DD50[pathNode].unkD;
 	pathNext = (s16)D_8014DD50[path2Index].unkD;
@@ -3344,7 +3344,7 @@ void func_8009490C_A38BC(u8 arg0)
 		func_800808F0_8F8A0(arg0, &alien->direction);
 		if (alien->flags & ALIEN_FLAG_UNKD)
 		{
-			tempc = D_8014DD50[alien->unkC].unkC;
+			tempc = D_8014DD50[alien->rootComponentIndex].unkC;
 			sp3C[0] = tempc;
 			sp3C[1] = D_8014DD50[tempc].unkD;
 			if (func_80081F18_90EC8(arg0, 2, 2, sp3C, &D_8013CB40_14BAF0) == 2)
@@ -3409,7 +3409,7 @@ void func_80094BE0_A3B90(u8 arg0)
 {
 	u8 sp37;
 	u8 typeIndex;
-	sp37 = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	sp37 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
 	func_80094B80_A3B30(arg0);
 	alienInstances[arg0].positionY = alienInstances[alienInstances[arg0].parentIndex].positionY;
 	if ((func_80085E2C_94DDC(arg0, sp37, 0x4000) == 0) && (alienInstances[arg0].unk1E == 0))
@@ -3451,7 +3451,7 @@ void func_80094DE0_A3D90(u8 arg0)
 	s16 sp36;
 	s16 sp34;
 	sp3E = alienInstances[arg0].typeIndex;
-	sp5E = alienInstances[arg0].unkC;
+	sp5E = alienInstances[arg0].rootComponentIndex;
 	sp5C = D_8014DD50[sp5E].unkC;
 	sp58 = D_8014DD50[sp5C].unkC;
 	sp5A = D_8014DD50[sp58].unkD;
