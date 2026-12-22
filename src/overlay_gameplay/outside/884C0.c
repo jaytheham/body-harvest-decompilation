@@ -4188,7 +4188,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 	startZ = (alienInstances[arg0].positionZ >> 8) - 1;
 	visibleMask = 1;
 	speed = alienInstances[arg0].speed;
-	maxDistSq = BH_ABS(speed) * alienTypes[ownTypeIndex].unk32;
+	maxDistSq = BH_ABS(speed) * alienTypes[ownTypeIndex].mass;
 	foundAny = 0;
 	list = func_800826E4_91694(arg0, 0, 0);
 
@@ -4217,7 +4217,7 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 						terrainHeight = (GetTerrainHeightFixed(x, z) >> 8) + ((s16 (*)[16])D_8013BB8C_14AB3C)[currentLevel - 1][kind];
 						dy = range + kindRange;
 						if (((dx * dx) + (dz * dz) < dy * dy) && (alienInstances[arg0].positionY < terrainHeight)) {
-							if (((maxDistSq >= 0x7A121) || (alienTypes[ownTypeIndex].unk32 >= 0x4001)) &&
+							if (((maxDistSq >= 0x7A121) || (alienTypes[ownTypeIndex].mass >= 0x4001)) &&
 								(((terrainHeight = Atan2s((f32)dx, (f32)dz)), func_80078828_877D8(x, z, (u16)terrainHeight, 0)) != 0)) {
 								alienInstances[arg0].speed = 0;
 							} else {
@@ -4327,11 +4327,11 @@ void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 		ForceWalker((u8)(arg0->flags & 7), arg0->positionX, arg0->positionZ);
 	}
 	arg2 /= 2;
-	if ((alienTypes[typeIndex].unk32 * 4) <= arg2)
+	if ((alienTypes[typeIndex].mass * 4) <= arg2)
 	{
 		arg0->flags |= ALIEN_FLAG_FACING_LOCKED;
 		arg0->desiredDirection = arg0->unk6;
-		strength = arg2 / (f32)(u32)alienTypes[typeIndex].unk32;
+		strength = arg2 / (f32)(u32)alienTypes[typeIndex].mass;
 		if (strength > 10.0f)
 		{
 			strength = 10.0f;

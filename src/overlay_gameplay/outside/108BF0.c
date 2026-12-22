@@ -7205,7 +7205,7 @@ s32 ProcessVehicleCollisionEvents(VehicleInstance *arg0) {
 					speed = (s32)((f64)((f32)(vtype[arg0->typeIndex].mass >= 0x1771 ? vtype[arg0->typeIndex].mass : 0x1770) * speedF) / scale);
 					other = (AlienInstance *)entry->unk4;
 
-					if ((twenty < (f64)GetVehicleGroundSpeed(arg0)) && (atype[other->typeIndex].unk32 < 0x7D1)) {
+					if ((twenty < (f64)GetVehicleGroundSpeed(arg0)) && (atype[other->typeIndex].mass < 0x7D1)) {
 						func_80088154_97104((EntityInstance *)entry->unk4, speed, func_800FB160_10A110(arg0));
 					}
 
@@ -7217,7 +7217,7 @@ s32 ProcessVehicleCollisionEvents(VehicleInstance *arg0) {
 					if (((AlienInstance *)entry->unk4)->typeIndex >= ALIEN_FIRST_COMBAT_TYPE) {
 						SetVehicleForwardSpeed(arg0, (f32)((f64)arg0->forwardSpeed * half));
 						GetVehicleGroundSpeed(arg0);
-						weight = atype[other->typeIndex].unk32;
+						weight = atype[other->typeIndex].mass;
 						if (weight >= 0x1771) {
 							break;
 						}

@@ -1387,7 +1387,7 @@ typedef struct {
 	/* 0x2C */ s16 gun2X;
 	/* 0x2E */ s16 gun2Y;
 	/* 0x30 */ s16 gun2Z;
-	/* 0x32 */ u16 unk32;
+	/* 0x32 */ u16 mass;
 	/* 0x34 */ s16 shadowWidth; // Width of main shadow (US unk34)
 	/* 0x36 */ s16 shadowDepth; // Depth of main shadow (US unk36)
 	/* 0x38 */ s16 unk38;
