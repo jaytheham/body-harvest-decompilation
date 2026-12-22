@@ -198,6 +198,16 @@ extern u32 alienSlotUsed[8];
 
 /* Mod: new alien types (see sModAlienLooks) */
 s32 ModIsNewAlienType(u8 type);
+/* Mod: how a new alien type looks (sModAlienLooks) */
+typedef struct ModAlienLook {
+	u8 baseType;
+	u8 scale16;
+	u8 r;
+	u8 g;
+	u8 b;
+} ModAlienLook;
+const ModAlienLook *ModGetAlienLook(u8 type);
+const ModAlienLook *ModGetAlienTint(u8 type);
 u8 ModAlienBaseType(u8 type);
 s32 ModAlienScale16(u8 type);
 

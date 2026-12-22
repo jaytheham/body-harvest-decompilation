@@ -13091,3 +13091,11 @@ void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extr
 		}
 	}
 }
+
+/* Mod: the look of a new alien type if it is tinted (its colour is not black), or NULL */
+const ModAlienLook *ModGetAlienTint(u8 type)
+{
+	const ModAlienLook *look = ModGetAlienLook(type);
+
+	return ((look != NULL) && ((look->r | look->g | look->b) != 0)) ? look : NULL;
+}

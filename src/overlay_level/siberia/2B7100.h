@@ -146,5 +146,8 @@ extern const f64 D_802E3078_2C54A8[];
 extern const f64 D_802E3080_2C54B0[];
 extern const f64 D_802E3088_2C54B8[];
 extern s32 siberiaWarriorsRemaining; // (US D_802E3100) (src: GUESS, medium)
+extern Unk8014DD50 modFlierParts[7]; // Mod
+void ModFlyingGunnerUpdate(u8 arg0); // Mod
+void ModFlierDeath(u8 arg0); // Mod
 
 #endif

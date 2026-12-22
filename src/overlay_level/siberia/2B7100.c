@@ -2266,11 +2266,14 @@ void func_802D9BFC_2BC02C(u8 arg0) {
 		alien->flags |= ALIEN_FLAG_TARGET_PT;
 		alien->flags &= ~(ALIEN_FLAG_CIRCLING | ALIEN_FLAG_AWAY);
 		if (alien->flags & ALIEN_FLAG_PLAYER) {
-				if ((func_80084FE8_93F98(arg0, 0x400) != 0) && (distance < 0xBB8) && (func_800871CC_9617C(arg0, 1, 0x28) != 0)) {
+				if ((func_80084FE8_93F98(arg0, 0x400) != 0) && (distance < ((alienTypes[alien->typeIndex].unk28 == 0x58) ? 0x708 : 0xBB8)) && (func_800871CC_9617C(arg0, 1, 0x28) != 0)) {
 				if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 					alien->unk1E = 0x14;
 				} else {
 					alien->unk1E = 0xA;
+				}
+				if (alienTypes[alien->typeIndex].unk28 == 0x58) { // Mod: the light laser repeater (its range is 0x708) fires faster
+					alien->unk1E = 4;
 				}
 			}
 		} else {
@@ -4612,4 +4615,115 @@ void func_802E0D48_2C3178(u8 arg0) {
 		}
 	}
 	func_8008B108_9A0B8(arg0);
+}
+
+/* Mod: the joints of the unused flier model 0x0C043BE8: two gull wings of three pieces each, and the tail fin. The offsets
+ * are where the edges of the pieces meet. */
+Unk8014DD50 modFlierParts[7] = {
+	{-42, -2, 64, {0}, {0}, {0}, 1, 3, 0},
+	{-59, 36, -95, {0}, {0}, {0}, 1, -1, 0},
+	{-25, 40, -49, {0}, {0}, {0}, -1, -1, 0},
+	{31, 10, 62, {0}, {0}, {0}, 1, 3, 0},
+	{71, 24, -93, {0}, {0}, {0}, 1, -1, 0},
+	{24, 41, -51, {0}, {0}, {0}, -1, -1, 0},
+	{1, 4, -86, {0}, {0}, {0}, -1, -1, 0},
+};
+
+#define MOD_FLIER_HEIGHT 0xFA
+#define MOD_FLIER_ATTACK_HEIGHT 0xA0 /* it comes down to this while it has the player in front of it */
+#define MOD_FLIER_CLIMB 12
+#define MOD_FLIER_RANGE 0x898
+#define MOD_FLIER_PASS_RANGE 0x258 /* it flies straight on past the player when closer than this... */
+#define MOD_FLIER_PASS_FRAMES 0x18 /* ...for this long before it turns back */
+#define MOD_FLIER_RELOAD 0x28
+#define MOD_FLIER_BURST 3
+#define MOD_FLIER_BURST_WAIT 6
+
+/* Mod: behaviour for new alien types with the unused flier model (modFlierParts). It flies at the player shooting bursts
+ * from the gun below its body, passes over him and comes round again. unk26 times the pass, unk3C counts the shots. */
+void ModFlyingGunnerUpdate(u8 arg0) {
+	AlienInstance *alien = &alienInstances[arg0];
+	AlienType *type = &alienTypes[alien->typeIndex];
+	s32 distance;
+	s32 inSight;
+	s32 height;
+	s32 ground;
+	s32 pitch;
+	s16 flap;
+	s16 tipFlap;
+	s8 left;
+	s8 right;
+
+	distance = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien);
+	inSight = (distance < MOD_FLIER_RANGE) && (func_80084FE8_93F98(arg0, 0x800) != 0) &&
+		(D_80052B34->positionY >= waterLevel);
+
+	if (alien->unk26 != 0) {
+		alien->unk26--;
+	} else {
+		alien->flags &= ~ALIEN_FLAG_UNK5;
+		if ((distance < MOD_FLIER_PASS_RANGE) && (alien->speed > 0)) {
+			alien->flags |= ALIEN_FLAG_UNK5;
+			alien->unk26 = MOD_FLIER_PASS_FRAMES;
+		}
+	}
+
+	if (alien->unk1E != 0) {
+		alien->unk1E--;
+	} else if (inSight && (func_80086A34_959E4(arg0, 0, func_800870D8_96088(0x80, 0x14)) != 0)) {
+		alien->unk3C++;
+		if (alien->unk3C >= MOD_FLIER_BURST) {
+			alien->unk3C = 0;
+			alien->unk1E = MOD_FLIER_RELOAD;
+		} else {
+			alien->unk1E = MOD_FLIER_BURST_WAIT;
+		}
+	}
+
+	func_80137468_146418(arg0, 0x1C);
+	func_8008076C_8F71C(arg0);
+	func_800A53C0_B4370(arg0, 0x1F4, 0x1388);
+
+	/* Nose down with speed */
+	pitch = (type->defaultSpeed != 0) ? (alien->speed * 0xA00) / type->defaultSpeed : 0;
+	alien->unkA += (pitch - alien->unkA) / 8;
+
+	height = func_8008E524_9D4D4(arg0, inSight ? MOD_FLIER_ATTACK_HEIGHT : MOD_FLIER_HEIGHT, 4);
+	ground = GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8;
+	if (ground < waterLevel) {
+		ground = waterLevel;
+	}
+	if (alien->targetY >= ground) {
+		ground = alien->targetY;
+	}
+	height += ground - alien->positionY;
+	if (height > MOD_FLIER_CLIMB) {
+		height = MOD_FLIER_CLIMB;
+	} else if (height < -MOD_FLIER_CLIMB) {
+		height = -MOD_FLIER_CLIMB;
+	}
+	alien->positionY += height;
+
+	/* Beat the wings, the tips a little behind */
+	left = D_8014DD50[alien->unkC].unkC;
+	right = D_8014DD50[left].unkD;
+	flap = sins((u16)((D_80052A8C + arg0 * 3) * 0x2000)) >> 4;
+	tipFlap = sins((u16)((D_80052A8C + arg0 * 3) * 0x2000 - 0x2800)) >> 4;
+	D_8014DD50[left].unk8 = -flap;
+	D_8014DD50[right].unk8 = flap;
+	left = D_8014DD50[left].unkC;
+	right = D_8014DD50[right].unkC;
+	D_8014DD50[left].unk8 = -tipFlap;
+	D_8014DD50[right].unk8 = tipFlap;
+	D_8014DD50[D_8014DD50[left].unkC].unk8 = -tipFlap;
+	D_8014DD50[D_8014DD50[right].unkC].unk8 = tipFlap;
+}
+
+/* Mod: the Hornet's death, which also spins its rotor: here the first joint is a wing, so that is undone */
+void ModFlierDeath(u8 arg0) {
+	Unk8014DD50 *wing = &D_8014DD50[D_8014DD50[alienInstances[arg0].unkC].unkC];
+	s16 yaw = wing->unk6;
+
+	func_8008C0F8_9B0A8(arg0);
+	wing->unk6 = yaw;
 }

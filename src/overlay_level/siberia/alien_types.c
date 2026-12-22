@@ -1589,7 +1589,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x23] */
-	/* Mod: "Swift Warrior", built from type 0x09 */
+	/* Mod: "Swift Warrior", built from type 0x09. Fires a light laser repeater, a shot every 4 frames */
 	{
 		0xC043998, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1602,12 +1602,12 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x55, /* unk1C */
+		0x58, /* unk1C */
 		0xFFD5, /* unk20 */
 		0x37, /* unk22 */
 		0x69, /* unk24 */
 		0x0, /* unk26 */
-		0x38, /* unk28 */
+		0x58, /* unk28 */
 		0x0, /* unk2C */
 		0x0, /* unk2E */
 		0x64, /* unk30 */
@@ -1771,53 +1771,53 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x27] */
-	/* Mod: "Fire Scorpion", built from type 0x0B */
+	/* Mod: "Fire Wasp" (it was the Fire Scorpion), the unused flier model 0x0C043BE8 at 0.6x the Wasp's size */
 	{
-		0xC0436E0, /* unk0 */
+		0xC043BE8, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3D09, /* unk8 */
-		0x7D, /* unkC */
-		{ 0x00, 0x1E }, /* padE */
-		0x32, /* unk10 */
-		0x32, /* unk12 */
+		0xC40, /* unk8 */
+		0x38, /* unkC */
+		{ 0x00, 0x14 }, /* padE */
+		0xA, /* unk10 */
+		0x0, /* unk12 */
 		0x2BC, /* unk14 */
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x3D, /* unk1C */
+		0x56, /* unk1C */
 		0x0, /* unk20 */
-		0xFF83, /* unk22 */
-		0xF5, /* unk24 */
+		0xFFE7, /* unk22 */
+		0x1E, /* unk24 */
 		0x0, /* unk26 */
-		0xF, /* unk28 */
+		0, /* unk28 */
 		0x0, /* unk2C */
-		0x55, /* unk2E */
-		0xD2, /* unk30 */
-		0x7D00, /* unk32 */
-		0x79, /* unk34 */
-		0x79, /* unk36 */
-		0x102, /* unk38 */
-		0xC8, /* unk3A */
-		0xC00, /* unk3C */
-		0x12, /* unk3E */
-		0x100, /* unk40 */
-		0x200, /* unk42 */
-		(void *)D_8003ABD0_3B7D0, /* unk44 */
-		func_802D7CD4_2BA104, /* unk48 */
-		(void *)func_800873A8_96358, /* unk4C */
-		0x06, /* unk50 */
+		0x0, /* unk2E */
+		0x0, /* unk30 */
+		0xFA0, /* unk32 */
+		0x38, /* unk34 */
+		0x35, /* unk36 */
+		0x29, /* unk38 */
+		0x50, /* unk3A */
+		0x2000, /* unk3C */
+		0x10, /* unk3E */
+		0x300, /* unk40 */
+		0x2BC, /* unk42 */
+		(void *)modFlierParts, /* unk44 */
+		ModFlyingGunnerUpdate, /* unk48 */
+		(void *)func_802DB390_2BD7C0, /* unk4C */
+		0xFF, /* unk50 */
 		0x64, /* unk51 */
-		0x96, /* unk52 */
+		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x32043E, /* unk54 */
-		0x78, /* unk58 */
-		0x01, /* unk5A */
+		0x401A843D, /* unk54 */
+		0x190, /* unk58 */
+		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		func_802D8930_2BAD60, /* unk5C */
+		ModFlierDeath, /* unk5C */
 		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x28] */
-	/* Mod: "Rocket Scorpion", built from type 0x0C */
+	/* Mod: "Rocket Scorpion", built from type 0x0C. Fires small rockets close up and big ones from further away */
 	{
 		0xC0437F8, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1835,7 +1835,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xB4, /* unk22 */
 		0xA0, /* unk24 */
 		0x0, /* unk26 */
-		0x48, /* unk28 */
+		0x2E, /* unk28 */
 		0x8B, /* unk2C */
 		0x2, /* unk2E */
 		0x158, /* unk30 */
@@ -2047,9 +2047,9 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2D] */
-	/* Mod: "Wasp", built from type 0x15 */
+	/* Mod: "Wasp", the unused flier model 0x0C043BE8 with a behaviour of its own (ModFlyingGunnerUpdate) */
 	{
-		0xC043B30, /* unk0 */
+		0xC043BE8, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x21C9, /* unk8 */
 		0x5D, /* unkC */
@@ -2060,36 +2060,36 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x00, /* unk16 */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x62, /* unk1C */
-		0x46, /* unk20 */
-		0x0, /* unk22 */
-		0xB4, /* unk24 */
+		0xD, /* unk1C */
+		0x0, /* unk20 */
+		0xFFD7, /* unk22 */
+		0x32, /* unk24 */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x3C, /* unk2C */
-		0xFFE0, /* unk2E */
-		0x82, /* unk30 */
+		0, /* unk28 */
+		0x0, /* unk2C */
+		0x0, /* unk2E */
+		0x0, /* unk30 */
 		0xFA0, /* unk32 */
 		0x3E, /* unk34 */
 		0x57, /* unk36 */
 		0x15E, /* unk38 */
-		0x50, /* unk3A */
+		0xC8, /* unk3A */
 		0x2000, /* unk3C */
 		0x10, /* unk3E */
 		0x500, /* unk40 */
 		0x2BC, /* unk42 */
-		(void *)D_8003B630_3C230, /* unk44 */
-		func_802DAEBC_2BD2EC, /* unk48 */
+		(void *)modFlierParts, /* unk44 */
+		ModFlyingGunnerUpdate, /* unk48 */
 		(void *)func_802DB390_2BD7C0, /* unk4C */
 		0xFF, /* unk50 */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x411A853D, /* unk54 */
+		0x401A843D, /* unk54 */
 		0x190, /* unk58 */
 		0xFF, /* unk5A */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* unk5C */
+		ModFlierDeath, /* unk5C */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2E] */
@@ -2139,12 +2139,12 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 	},
 	/* [0x2F] */
-	/* Mod: "Steel Drone", built from type 0x0E */
+	/* Mod: "Steel Drone", built from type 0x0E with the DoodleBug's body */
 	{
-		0xC043CA0, /* unk0 */
+		0x5038538, /* unk0 */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1210, /* unk8 */
-		0x44, /* unkC */
+		0x1900, /* unk8 */
+		0x50, /* unkC */
 		{ 0x00, 0x0A }, /* padE */
 		0xA, /* unk10 */
 		0xA, /* unk12 */
@@ -2160,17 +2160,17 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x54, /* unk28 */
 		0x0, /* unk2C */
 		0xFFFC, /* unk2E */
-		0x7B, /* unk30 */
+		0x78, /* unk30 */
 		0x1C2, /* unk32 */
-		0x42, /* unk34 */
-		0x97, /* unk36 */
-		0x1E, /* unk38 */
+		0x22, /* unk34 */
+		0x51, /* unk36 */
+		0x39, /* unk38 */
 		0x30, /* unk3A */
 		0x800, /* unk3C */
 		0x10, /* unk3E */
 		0x80, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A5F0_3B1F0, /* unk44 */
+		(void *)modDroneDoodleBugParts, /* unk44 */
 		func_80093438_A23E8, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x00, /* unk50 */

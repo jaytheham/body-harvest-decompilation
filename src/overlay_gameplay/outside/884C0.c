@@ -96,20 +96,12 @@ u8 D_8013BD40_14ACF0[0x10] = {
 	0x28, 0x64, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
+#define MOD_JAVA_ASH_QUEEN 0x13
+
 /* Mod: the new alien types, in each level's empty alien type slots (their data is in overlay_level/<level>/alien_types.c).
  * Each is built from an existing alien of the same level, its base type: its body, rig, behaviour and death come from
  * it, with other weapons and stats. Here, per level and type: base type, size in sixteenths (16 = normal) and the colour
- * it is tinted. baseType 0 = not a new type. */
-typedef struct ModAlienLook {
-	u8 baseType;
-	u8 scale16;
-	u8 r;
-	u8 g;
-	u8 b;
-} ModAlienLook;
-
-#define MOD_JAVA_ASH_QUEEN 0x13
-
+ * it is tinted (black = not tinted). baseType 0 = not a new type. */
 static const ModAlienLook sModAlienLooks[5][0x30] = {
 	{ /* Greece */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x00 */
@@ -301,15 +293,15 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x24 */
 		{ 0x0A, 16, 0xFF, 0xFF, 0xFF }, /* 0x25 Doodle Bomb */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x26 */
-		{ 0x0B, 16, 0xFF, 0x78, 0x00 }, /* 0x27 Fire Scorpion */
+		{ 0x15,  6, 0xFF, 0x30, 0x00 }, /* 0x27 Fire Wasp */
 		{ 0x0C, 16, 0xFF, 0x00, 0x00 }, /* 0x28 Rocket Scorpion */
 		{ 0x0C,  9, 0xFF, 0xFF, 0x00 }, /* 0x29 Baby Scorpion */
 		{ 0x14, 24, 0x78, 0x3C, 0x00 }, /* 0x2A Crab Brute */
 		{ 0x14, 12, 0x00, 0xFF, 0xFF }, /* 0x2B Crab Gunner */
 		{ 0x15, 24, 0xC8, 0x00, 0x64 }, /* 0x2C Hornet Queen */
-		{ 0x15, 10, 0xC8, 0xFF, 0x00 }, /* 0x2D Wasp */
+		{ 0x15, 10, 0x00, 0x00, 0x00 }, /* 0x2D Wasp: not tinted */
 		{ 0x04, 26, 0xA0, 0x00, 0xFF }, /* 0x2E Spyder Queen */
-		{ 0x0E, 22, 0xAA, 0xAA, 0xC8 }, /* 0x2F Steel Drone */
+		{ 0x0E, 16, 0xAA, 0xAA, 0xC8 }, /* 0x2F Steel Drone */
 	},
 	{ /* Comet */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x00 */
@@ -363,7 +355,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 	},
 };
 
-static const ModAlienLook *ModGetAlienLook(u8 type)
+const ModAlienLook *ModGetAlienLook(u8 type)
 {
 	if ((currentLevel < LEVEL_GREECE) || (currentLevel > LEVEL_COMET) || (type >= 0x30) ||
 		(sModAlienLooks[currentLevel - LEVEL_GREECE][type].baseType == 0)) {
@@ -1645,7 +1637,7 @@ void DrawComplexObjects(void) {
 				gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 			}
 
-			modLook = ModGetAlienLook(typeIndex);
+			modLook = ModGetAlienTint(typeIndex);
 			if (alienInstances[alienId].flags & ALIEN_FLAG_HIT_FLASH) {
 				SetObjectFlashFog(0xFF, 0x32, 0);
 			} else if (modLook != NULL) {
