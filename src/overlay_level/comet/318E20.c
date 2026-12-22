@@ -4361,7 +4361,7 @@ s32 func_802E00D0_324220(s32 arg0, s32 arg1) {
 }
 
 void func_802E0104_324254(VehicleInstance *vehicle) {
-	s32 idx = *(u8 *)&vehicle->unk8;
+	s32 idx = *(u8 *)&vehicle->roll;
 	AlienInstance *parent = &alienInstances[alienInstances[idx].parentIndex];
 	AlienInstance *alien = &alienInstances[idx];
 

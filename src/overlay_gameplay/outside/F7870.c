@@ -83,7 +83,7 @@ void GenerateVehicleShadow(void) {
 		(vehicleTypes[shadowVehicleType].modelDL != 0) && (shadowVehicleType != 0x13)) {
 		vehicleType = &vehicleTypes[shadowVehicleType];
 		D_801575A4 = &D_802C4080[shadowVehicleType << 10];
-		D_80052B34->unk8 = 0;
+		D_80052B34->roll = 0;
 		D_80052B34->unkA = 0;
 		D_80052B34->facing = 0;
 		D_80052B34->typeIndex = shadowVehicleType;
@@ -121,7 +121,7 @@ void GenerateVehicleShadow(void) {
 	D_80052B40.unk2 = 0;
 	D_80052B40.unk4 = -0x2BC;
 
-	D_80052B48.unk0 = -D_80052B34->unk8;
+	D_80052B48.unk0 = -D_80052B34->roll;
 	D_80052B48.unk2 = 0;
 	D_80052B48.unk4 = D_80052B34->unkA + 0x4000;
 

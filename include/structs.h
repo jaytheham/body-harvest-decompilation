@@ -1005,7 +1005,7 @@ typedef struct {
 	/* 0x02 */ s16 positionY; // Y position (US unk2) (src: EXE, high)
 	/* 0x04 */ s16 positionZ; // Z position (US unk4) (src: EXE, high)
 	/* 0x06 */ s16 facing; // yaw the vehicle faces (direction is the travel heading)
-	/* 0x08 */ s16 unk8; // roll
+	/* 0x08 */ s16 roll;
 	/* 0x0A */ s16 unkA; // pitch
 	union {
 		/* 0x0C */ s16 unkC;
