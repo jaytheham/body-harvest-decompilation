@@ -1189,7 +1189,7 @@ typedef struct {
 	/* 0x08 */ s16 roll;
 	/* 0x0A */ s16 pitch;
 	union {
-		/* 0x0C */ s16 rootComponentIndex;
+		/* 0x0C */ s16 rootJointIndex; // Index of the root joint in D_8014DD50
 		struct {
 			/* 0x0C */ u8 unkC0;
 			/* 0x0D */ s8 rootComponentIndexLowByte;

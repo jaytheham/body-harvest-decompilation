@@ -1328,7 +1328,7 @@ void func_802D738C_18FE9C(u8 arg0)
 	s16 sp36;
 	s16 sp34;
 	sp3E = alienInstances[arg0].typeIndex;
-	sp5E = alienInstances[arg0].rootComponentIndex;
+	sp5E = alienInstances[arg0].rootJointIndex;
 	sp5C = D_8014DD50[sp5E].unkC;
 	sp58 = D_8014DD50[sp5C].unkC;
 	sp5A = D_8014DD50[sp58].unkD;
@@ -1601,7 +1601,7 @@ void func_802D7FC0_190AD0(u8 arg0) {
 		func_800808F0_8F8A0(arg0, &alien->direction);
 
 		if (alien->flags & ALIEN_FLAG_UNKD) {
-			s16 tempc = D_8014DD50[alien->rootComponentIndex].unkC;
+			s16 tempc = D_8014DD50[alien->rootJointIndex].unkC;
 			sp3C[0] = tempc;
 			sp3C[1] = D_8014DD50[tempc].unkD;
 			if (func_80081F18_90EC8(arg0, 2, 2, sp3C, D_802DDCD0_1967E0) == 2) {
@@ -1864,7 +1864,7 @@ void func_802D8BAC_1916BC(u8 arg0)
 	s16 temp_a0;
 	s32 var_t1;
 	s32 temp_v0;
-	temp_a1 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	temp_a1 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp3C = D_8014DD50[temp_a1].unkD;
 	func_80086230_951E0(arg0, temp_a1, 0x4000);
 	temp_v0 = func_800877E8_96798(arg0, 0x12C, 0x190);
@@ -1902,7 +1902,7 @@ void func_802D8D84_191894(u8 arg0)
 	s32 sp5C;
 	s32 sp58;
 
-	nodeId = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	nodeId = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	nextNode = D_8014DD50[nodeId].unkD;
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
@@ -2065,7 +2065,7 @@ void func_802D911C_191C2C(u8 arg0)
 	{
 		func_800E24B8_F1468(arg0);
 	}
-	temp_v0 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	temp_v0 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	temp_v1 = D_8014DD50[temp_v0].unkD;
 	alienInstances[arg0].pitch = -alienInstances[arg0].velocityY * 8;
 
@@ -2190,7 +2190,7 @@ void func_802D9964_192474(u8 arg0)
 	s32 pad4;
 
 	alien = &alienInstances[arg0];
-	sp4E = D_8014DD50[alien->rootComponentIndex].unkC;
+	sp4E = D_8014DD50[alien->rootJointIndex].unkC;
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802D962C_19213C(arg0, sp4A, sp4C);
@@ -2257,7 +2257,7 @@ void func_802D9C60_192770(u8 arg0) {
 	s16 jointId;
 
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
-				sp5A = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+				sp5A = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 				sp58 = D_8014DD50[sp5A].unkD;
 				sp56 = D_8014DD50[sp58].unkD;
 				sp54 = D_8014DD50[sp58].unkC;
@@ -2380,7 +2380,7 @@ void func_802DA3EC_192EFC(u8 arg0)
 			alienInstances[arg0].desiredDirection += 0x400;
 		}
 	}
-	pathA = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	pathA = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	func_80090948_9F8F8(pathA, 0x7D0);
 	pathB = D_8014DD50[pathA].unkD;
 	func_80090948_9F8F8(pathB, 0x7D0);
@@ -2596,7 +2596,7 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 	s32 new_var;
 	s16 pad0;
 	sp9F = alienInstances[arg0].typeIndex;
-	nodeIndex = alienInstances[arg0].rootComponentIndex;
+	nodeIndex = alienInstances[arg0].rootJointIndex;
 	sp8C = nodeIndex;
 	nodes[2] = nodeIndex;
 	nodes[0] = D_8014DD50[sp8C].unkC;
@@ -2723,7 +2723,7 @@ void func_802DBA00_194510(u8 arg0) {
 
 	otherIndex = alienInstances[arg0].parentIndex;
 	func_800A93A4_B8354(arg0, -0xBB, 0x22, 0x147);
-	D_8014DD50[alienInstances[arg0].rootComponentIndex].unk4 = -0x96;
+	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if (func_802DB16C_193C7C(arg0, &D_802DDE18_196928, &D_802DDE24_196934) == 0) {
 		if ((func_800038E0_44E0() % 100) == 0) {
 			if (((BH_ABS(D_80052B34->positionX - alienInstances[arg0].positionX) >
@@ -2755,7 +2755,7 @@ void func_802DBBBC_1946CC(u8 arg0) {
 	otherIndex = alienInstances[arg0].parentIndex;
 	pad1 = otherIndex;
 	func_800A93A4_B8354(arg0, -0x88, 0x32, 0xD4);
-	D_8014DD50[alienInstances[arg0].rootComponentIndex].unk4 = -0x96;
+	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if ((alienInstances[otherIndex].flags & ALIEN_FLAG_UNKD) != ALIEN_FLAG_UNKD) {
 		var_v0 = func_802DB16C_193C7C(arg0, &D_802DE0A8_196BB8, &D_802DE0B4_196BC4);
 		flagValue = 0x1000;
@@ -2795,7 +2795,7 @@ void func_802DBDDC_1948EC(u8 arg0) {
 	alien = &alienInstances[arg0];
 	otherIndex = alien->parentIndex;
 	func_800A93A4_B8354(arg0, 0xBB, 0x24, 0x145);
-	D_8014DD50[alien->rootComponentIndex].unk4 = -0x96;
+	D_8014DD50[alien->rootJointIndex].unk4 = -0x96;
 	if (func_802DB16C_193C7C(arg0, &D_802DDF00_196A10, &D_802DDF0C_196A1C) == 0) {
 		if ((func_800038E0_44E0() % 100) == 0) {
 			if (((BH_ABS(D_80052B34->positionX - alien->positionX)) >
@@ -2828,7 +2828,7 @@ void func_802DBF98_194AA8(u8 arg0)
 	otherIndex = alienInstances[arg0].parentIndex;
 	pad1 = otherIndex;
 	func_800A93A4_B8354(arg0, 0x99, 0x32, 0xD4);
-	D_8014DD50[alienInstances[arg0].rootComponentIndex].unk4 = -0x96;
+	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if ((alienInstances[otherIndex].flags & ALIEN_FLAG_UNKF) != ALIEN_FLAG_UNKF)
 	{
 		var_v0 = func_802DB16C_193C7C(arg0, &D_802DE25C_196D6C, &D_802DE268_196D78);
@@ -2873,7 +2873,7 @@ void func_802DC1B8_194CC8(u8 arg0, s32 arg1) {
 	s32 sp38;
 
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
-		nodeId = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+		nodeId = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 		func_80128428_1373D8(&alienInstances[arg0],
 			D_8014DD50[nodeId].unk0 / 2,
 			D_8014DD50[nodeId].unk2 / 2,
@@ -2895,7 +2895,7 @@ void func_802DC2E4_194DF4(u8 arg0)
 	s32 sp40;
 	s32 temp;
 
-	unkC = alienInstances[arg0].rootComponentIndex;
+	unkC = alienInstances[arg0].rootJointIndex;
 	sp5C = D_8014DD50[unkC].unkC;
 	sp40 = func_8008916C_9811C(arg0, sp5C);
 	sp48[0] = (((u16)D_8014DD50[unkC].unk6) - alienInstances[arg0].facing) + 0x4000;
@@ -2938,7 +2938,7 @@ void func_802DC500_195010(u8 arg0)
 	u16 rnd1;
 
 	sp78 = D_802DE2C0_196DD0;
-	sp9E = alienInstances[arg0].rootComponentIndex;
+	sp9E = alienInstances[arg0].rootJointIndex;
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD))
 	{
 		func_802DC2E4_194DF4(arg0);
@@ -3036,7 +3036,7 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 	s8 obj4;
 	s8 obj5;
 
-	tmpB = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	tmpB = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	tmpA = D_8014DD50[tmpB].unkD;
 	obj2 = D_8014DD50[tmpA].unkD;
 	obj3 = D_8014DD50[obj2].unkD;

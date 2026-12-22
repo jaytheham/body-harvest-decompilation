@@ -146,7 +146,7 @@ void func_800A9908_B88B8(u8 arg0, s32 arg1) {
 	s32 sp34;
 	s32 sp3C;
 
-	sp38[0] = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	sp38[0] = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp38[1] = D_8014DD50[sp38[0]].unkC;
 	sp38[2] = D_8014DD50[sp38[0]].unkD;
 	sp38[3] = D_8014DD50[sp38[2]].unkC;

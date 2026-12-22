@@ -339,15 +339,15 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		return;
 	}
 
-	if ((arg0->rootComponentIndex == -2) && (arg0->flagsHigh & 0x800)) {
+	if ((arg0->rootJointIndex == -2) && (arg0->flagsHigh & 0x800)) {
 		return;
 	}
 
-	if ((arg0->rootComponentIndex != -2) && (arg0->typeIndex == ALIEN_HCU)) {
+	if ((arg0->rootJointIndex != -2) && (arg0->typeIndex == ALIEN_HCU)) {
 		return;
 	}
 
-	if (arg0->rootComponentIndex == -2) {
+	if (arg0->rootJointIndex == -2) {
 		width = vehicleTypes[arg0->typeIndex].shadowWidth << 1;
 		depth = vehicleTypes[arg0->typeIndex].shadowDepth << 1;
 	} else {
@@ -389,7 +389,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		} else {
 			data.texture = D_802C4080;
 		}
-	} else if (arg0->rootComponentIndex == -2) {
+	} else if (arg0->rootJointIndex == -2) {
 		typeIndex = arg0->typeIndex;
 
 		if (typeIndex == VEHICLE_ALPHA_I) {

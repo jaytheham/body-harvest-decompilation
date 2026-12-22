@@ -1713,7 +1713,7 @@ void func_802D76B0_31B800(u8 arg0) {
 	s16 firstAngle;
 
 	inst = &alienInstances[arg0];
-	jointIndex = D_8014DD50[inst->rootComponentIndex].unkC;
+	jointIndex = D_8014DD50[inst->rootJointIndex].unkC;
 	inArc = 0;
 	func_80086230_951E0(arg0, jointIndex, 0x4000);
 
@@ -1816,7 +1816,7 @@ void func_802D7C1C_31BD6C(u8 arg0) {
 	Unk8014DD50 *entry;
 	s32 temp_v0;
 
-	entryIndex = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	entryIndex = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].unk2C = 0x2D;
@@ -1873,7 +1873,7 @@ void func_802D7F10_31C060(u8 arg0) {
 	inst = &alienInstances[arg0];
 	typeIndex = inst->typeIndex;
 	sp68 = (alienTypes[typeIndex].defaultSpeed >> 5) * 75;
-	joint = D_8014DD50[inst->rootComponentIndex].unkC;
+	joint = D_8014DD50[inst->rootJointIndex].unkC;
 	sp80 = D_8014DD50[joint].unkD;
 	func_800A53C0_B4370(arg0, 0x1F4, 0x1388);
 	sp84 = func_80084E54_93E04(inst, D_80052B34);
@@ -2081,7 +2081,7 @@ void func_802D8B18_31CC68(u8 arg0) {
 
 	actor = arg0;
 	func_80137468_146418(actor, 0x1F9);
-	cur = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	cur = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	chain[0] = cur;
 	cur = D_8014DD50[cur].unkD;
 	chain[1] = cur;
@@ -2531,7 +2531,7 @@ void func_802D9F60_31E0B0(u8 arg0) {
 	f32 sp60;
 	u8 sp5F;
 	func_8008554C_944FC(arg0);
-	rootIndex = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	rootIndex = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp8C = D_8014DD50[rootIndex].unkD;
 	sp88 = D_8014DD50[sp8C].unkD;
 	sp86 = D_8014DD50[sp88].unkD;
@@ -2664,7 +2664,7 @@ void func_802DA6D4_31E824(u8 arg0) {
 	u16 sp3E;
 	s16 tip;
 
-	root = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	root = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	joint[0] = D_8014DD50[root].unkD;
 	temp_t0 = D_8014DD50[joint[0]].unkD;
 	tip = D_8014DD50[temp_t0].unkD;
@@ -2718,7 +2718,7 @@ s32 func_802DA9C0_31EB10(u8 arg0, s16 arg1) {
 	if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF) {
 		buf[0] = arg1;
 		buf[1] = D_8014DD50[arg1].unkC;
-		buf[3] = alienInstances[arg0].rootComponentIndex;
+		buf[3] = alienInstances[arg0].rootJointIndex;
 		buf[2] = D_8014DD50[buf[1]].unkC;
 		buf[4] = D_8014DD50[buf[3]].unkC;
 		temp_v0 = func_80081F18_90EC8(arg0, 5, 3, buf, &D_802E5234_329384);
@@ -2798,7 +2798,7 @@ void func_802DAD78_31EEC8(u8 arg0) {
 	s32 sp40;
 	s32 sp3C;
 
-	rootJoint = alienInstances[arg0].rootComponentIndex;
+	rootJoint = alienInstances[arg0].rootJointIndex;
 	sp5C = D_8014DD50[rootJoint].unkC;
 	sp54 = D_8014DD50[sp5C].unkD;
 	sp58 = D_8014DD50[sp54].unkD;
@@ -2908,7 +2908,7 @@ void func_802DB1D4_31F324(u8 arg0) {
 	if (1) {
 		parent = sp4C;
 	}
-	rootJoint = alienInstances[arg0].rootComponentIndex;
+	rootJoint = alienInstances[arg0].rootJointIndex;
 	chain0 = D_8014DD50[rootJoint].unkC;
 	childC = D_8014DD50[chain0].unkC;
 	chain1_d = D_8014DD50[chain0].unkD;
@@ -3014,7 +3014,7 @@ void func_802DB9FC_31FB4C(u8 arg0) {
 	s16 sp3E;
 
 	inst = &alienInstances[arg0];
-	sp8E = D_8014DD50[inst->rootComponentIndex].unkC;
+	sp8E = D_8014DD50[inst->rootJointIndex].unkC;
 	sp44 = 0;
 	sp8D = inst->typeIndex;
 	func_80085E2C_94DDC(arg0, sp8E, 0x4000);
@@ -3146,7 +3146,7 @@ void func_802DBF88_3200D8(u8 arg0) {
 	AlienInstance *inst;
 
 	inst = &alienInstances[arg0];
-	joint = D_8014DD50[inst->rootComponentIndex].unkC;
+	joint = D_8014DD50[inst->rootJointIndex].unkC;
 	sp44 = D_8014DD50[joint].unkD;
 	sp42 = D_8014DD50[sp44].unkC;
 	dx = inst->positionX - D_80052B34->positionX;
@@ -3229,7 +3229,7 @@ void func_802DC2D4_320424(u8 arg0) {
 		return;
 	}
 	typeIndex = alienInstances[arg0].typeIndex;
-	val = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	val = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp38_val = D_8014DD50[val].unkD;
 	sp72 = D_8014DD50[sp38_val].unkC;
 	sp44 = (s16)(GetTerrainHeightFixed(alienInstances[arg0].positionX, alienInstances[arg0].positionZ) >> 8);
@@ -3348,7 +3348,7 @@ void func_802DC8F4_320A44(u8 arg0) {
 
 	temp_s0 = &alienInstances[arg0];
 	spDF = alienInstances[arg0].typeIndex;
-	spDC = D_8014DD50[temp_s0->rootComponentIndex].unkC;
+	spDC = D_8014DD50[temp_s0->rootJointIndex].unkC;
 	sp64 = &D_8014DD50[spDC];
 	sp60 = arg0;
 	spDA = sp64->unkD;
@@ -3503,7 +3503,7 @@ void func_802DD554_3216A4(u8 arg0) {
 	s16 joint;
 	s16 lower;
 
-	joint = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	joint = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	typeIndex = alienInstances[arg0].typeIndex;
 	child = D_8014DD50[joint].unkD;
 
@@ -3769,7 +3769,7 @@ void func_802DE0F4_322244(u8 arg0) {
 	u8 sp4F;
 
 	temp_s0 = &alienInstances[arg0];
-	spA4 = D_8014DD50[(firstCoordinate = temp_s0->rootComponentIndex)].unkC;
+	spA4 = D_8014DD50[(firstCoordinate = temp_s0->rootJointIndex)].unkC;
 	spA2 = D_8014DD50[spA4].unkC;
 	spA0 = D_8014DD50[spA4].unkD;
 	sp9E = D_8014DD50[spA0].unkD;
@@ -3957,7 +3957,7 @@ void func_802DE7C4_322914(u8 arg0) {
 		return;
 	}
 
-	rootLink = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	rootLink = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	/* Zero products keep IDO's joint-address allocations in target order. */
 	childIndex = D_8014DD50[(s16)rootLink].unkD + D_8014DD50[(s16)rootLink].unk2 * 0;
 	rootIndex = (s16)rootLink;
@@ -4299,7 +4299,7 @@ void func_802DFE68_323FB8() {
 s16 func_802DFF04_324054(u8 arg0) {
 	s8 chain;
 
-	chain = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	chain = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	chain = D_8014DD50[chain].unkD;
 	chain = D_8014DD50[chain].unkD;
 	chain = D_8014DD50[chain].unkD;
@@ -4473,7 +4473,7 @@ void func_802E0588_3246D8(u8 arg0) {
 	union { f32 value; volatile f32 reload; } offset0;
 
 	speed = alienInstances[arg0].speed / 32;
-	joint0 = D_8014DD50[alienInstances[arg0].rootComponentIndex].unkC;
+	joint0 = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	joint1 = D_8014DD50[joint0].unkD;
 	joint2 = D_8014DD50[joint1].unkD;
 	joint3 = D_8014DD50[joint2].unkD;
@@ -4615,7 +4615,7 @@ s32 func_802E13D4_325524(u8 arg0, u8 arg1) {
 	s16 sp28[2];
 	s8 sp27;
 
-	sp2E = (s16)((s8 *)D_8014DD5C)[alienInstances[arg1].rootComponentIndex * 0x10];
+	sp2E = (s16)((s8 *)D_8014DD5C)[alienInstances[arg1].rootJointIndex * 0x10];
 	sp28[0] = func_802DFF84_3240D4(arg0);
 	sp28[1] = (s16)((s8 *)D_8014DD5C)[sp28[0] * 0x10];
 	sp27 = func_80081F18_90EC8(arg0, 2, 0xC, sp28, D_802E703C_32B18C);
@@ -4723,7 +4723,7 @@ void func_802E19EC_325B3C(u8 arg0) {
 	alienTypes[typeIndex].gun1X = (s16)sp1C[0];
 	alienTypes[typeIndex].gun1Y = (s16)sp1C[1];
 	alienTypes[typeIndex].gun1Z = (s16)sp1C[2];
-	func_800868A4_95854(arg0, 0, (s16)(-(s32)(u16)D_8014DD50[alienInstances[arg0].rootComponentIndex].unk6), (s16)(alienInstances[arg0].pitch + (u16)D_8014DD50[alienInstances[arg0].rootComponentIndex].unkA + 0xFA0));
+	func_800868A4_95854(arg0, 0, (s16)(-(s32)(u16)D_8014DD50[alienInstances[arg0].rootJointIndex].unk6), (s16)(alienInstances[arg0].pitch + (u16)D_8014DD50[alienInstances[arg0].rootJointIndex].unkA + 0xFA0));
 }
 
 int func_802E1AE4_325C34(u8 arg0, u8 arg1) {
@@ -4738,7 +4738,7 @@ int func_802E1AE4_325C34(u8 arg0, u8 arg1) {
 
 	sp40[0] = func_802DFF84_3240D4(arg0);
 	sp40[1] = D_8014DD50[sp40[0]].unkC;
-	sp40[2] = alienInstances[arg1].rootComponentIndex;
+	sp40[2] = alienInstances[arg1].rootJointIndex;
 
 	temp_v0_2 = func_800860CC_9507C(alienInstances[arg1].positionX, alienInstances[arg1].positionY, alienInstances[arg1].positionZ);
 
@@ -4795,7 +4795,7 @@ void func_802E1CC0_325E10(u8 arg0) {
 	alienTypes[typeIndex].gun1X = sp6C[0];
 	alienTypes[typeIndex].gun1Y = sp6C[1];
 	alienTypes[typeIndex].gun1Z = sp6C[2];
-	func_800868A4_95854(arg0, 0, -D_8014DD50[alienInstances[arg0].rootComponentIndex].unk6Unsigned, alienInstances[arg0].pitch + D_8014DD50[alienInstances[arg0].rootComponentIndex].unkAUnsigned);
+	func_800868A4_95854(arg0, 0, -D_8014DD50[alienInstances[arg0].rootJointIndex].unk6Unsigned, alienInstances[arg0].pitch + D_8014DD50[alienInstances[arg0].rootJointIndex].unkAUnsigned);
 	func_80135D44_144CF4(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 3.0f);
 	sp5C = (f32)((f64)(f32)sins((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 	sp58 = (f32)-((f64)(f32)coss((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
@@ -4810,7 +4810,7 @@ int func_802E1EFC_32604C(u8 arg0, u8 arg1) {
 
 	params[0] = func_802DFFC8_324118(arg0);
 	params[1] = D_8014DD50[params[0]].unkC;
-	params[2] = alienInstances[arg1].rootComponentIndex;
+	params[2] = alienInstances[arg1].rootJointIndex;
 	result = func_80082084_91034(arg0, 3, 4, params, D_802E6E20_32AF70);
 	if (result == 2) {
 		func_802E1CC0_325E10(arg1);
@@ -4894,7 +4894,7 @@ s32 func_802E22A4_3263F4(u8 arg0) {
 	}
 
 	if (parentAlien->alienIds[0] != 0xFF) {
-		val = alienInstances[parentAlien->alienIds[0]].rootComponentIndex;
+		val = alienInstances[parentAlien->alienIds[0]].rootJointIndex;
 		if ((result = func_80081F18_90EC8(arg0, 1, 3, &val, &D_802E7180_32B2D0)) == 2) {
 			alienInstances[arg0].unk1E = 100;
 		}
@@ -5436,7 +5436,7 @@ void func_802E3E64_327FB4(u8 arg0) {
 	}
 
 	if (inst->flags & ALIEN_FLAG_UNKD) {
-		temp_v0 = inst->rootComponentIndex;
+		temp_v0 = inst->rootJointIndex;
 		temp_v0 = D_8014DD50[temp_v0].unkC;
 		temp_v0 = D_8014DD50[temp_v0].unkD;
 		sp84[0] = temp_v0;
