@@ -5245,7 +5245,7 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	}
 
 	if ((alienTypes[typeIndex].flags & 0x200) && (alienInstances[arg0].flags & ALIEN_FLAG_Z)) {
-		alienTypes[typeIndex].unk20 = -alienTypes[typeIndex].unk20;
+		alienTypes[typeIndex].gun1X = -alienTypes[typeIndex].gun1X;
 		alienTypes[typeIndex].unk2C = -alienTypes[typeIndex].unk2C;
 	}
 
@@ -5255,7 +5255,7 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 	}
 
 	if (alienTypes[typeIndex].flags & 0x100) {
-		func_80128428_1373D8(&alienInstances[arg0], -alienTypes[typeIndex].unk20, alienTypes[typeIndex].unk22, alienTypes[typeIndex].unk24, &otherX, &otherY, &otherZ);
+		func_80128428_1373D8(&alienInstances[arg0], -alienTypes[typeIndex].gun1X, alienTypes[typeIndex].unk22, alienTypes[typeIndex].unk24, &otherX, &otherY, &otherZ);
 		if (func_800862B4_95264(arg0, otherX, otherY, otherZ, arg2, arg3, arg4) != 0) {
 			return 0;
 		}
@@ -5267,7 +5267,7 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 	if (alienTypes[typeIndex].flags & 0x200) {
 		if (alienInstances[arg0].flags & ALIEN_FLAG_Z) {
-			alienTypes[typeIndex].unk20 = -alienTypes[typeIndex].unk20;
+			alienTypes[typeIndex].gun1X = -alienTypes[typeIndex].gun1X;
 			alienTypes[typeIndex].unk2C = -alienTypes[typeIndex].unk2C;
 		}
 		alienInstances[arg0].flags = alienInstances[arg0].flags ^ ALIEN_FLAG_Z;
@@ -5275,10 +5275,10 @@ s32 func_800865F4_955A4(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 	if ((arg1 == 0) && (alienTypes[typeIndex].flags & 0x100)) {
 		alienInstances[arg0].unk1E = 0;
-		alienTypes[typeIndex].unk20 = -alienTypes[typeIndex].unk20;
+		alienTypes[typeIndex].gun1X = -alienTypes[typeIndex].gun1X;
 		projectile = func_80129354_138304((EntityInstance *)&alienInstances[arg0], arg1, arg2, arg3, arg4);
 		func_80086270_95220(projectile);
-		alienTypes[typeIndex].unk20 = -alienTypes[typeIndex].unk20;
+		alienTypes[typeIndex].gun1X = -alienTypes[typeIndex].gun1X;
 	}
 
 	if ((arg1 == 1) && (alienTypes[typeIndex].flags & 0x01000000)) {

@@ -1305,7 +1305,7 @@ void func_802D7B68_1F0878(u8 arg0) {
 	sp50[1] = sp44[1];
 	sp50[2] = sp44[2];
 	func_800A931C_B82CC(sp5E, sp50, sp44);
-	alienTypes[sp3E].unk20 = sp44[0];
+	alienTypes[sp3E].gun1X = sp44[0];
 	alienTypes[sp3E].unk22 = sp44[1];
 	alienTypes[sp3E].unk24 = sp44[2];
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
@@ -1863,10 +1863,10 @@ void func_802D91F8_1F1F08(u8 arg0) {
 			D_8014DD50[joint2].unk4 = (s16)(((s32)(D_80052A8C & 1) * -16) - 0x1C);
 
 			root->unkA = (u16)(root->unkAUnsigned - 0xC8);
-			func_80128428_1373D8(&alienInstances[arg0], alienTypes[alienInstances[arg0].typeIndex].unk20, alienTypes[alienInstances[arg0].typeIndex].unk22, alienTypes[alienInstances[arg0].typeIndex].unk24, &sp9C, &sp98, &sp94);
+			func_80128428_1373D8(&alienInstances[arg0], alienTypes[alienInstances[arg0].typeIndex].gun1X, alienTypes[alienInstances[arg0].typeIndex].unk22, alienTypes[alienInstances[arg0].typeIndex].unk24, &sp9C, &sp98, &sp94);
 			CreateRadialSparksEffect((s16)sp9C, (s16)sp98, (s16)sp94, 0xC8, 3, 0xF, 0xA);
 
-			func_80128428_1373D8(&alienInstances[arg0], -alienTypes[alienInstances[arg0].typeIndex].unk20, alienTypes[alienInstances[arg0].typeIndex].unk22, alienTypes[alienInstances[arg0].typeIndex].unk24, &sp9C, &sp98, &sp94);
+			func_80128428_1373D8(&alienInstances[arg0], -alienTypes[alienInstances[arg0].typeIndex].gun1X, alienTypes[alienInstances[arg0].typeIndex].unk22, alienTypes[alienInstances[arg0].typeIndex].unk24, &sp9C, &sp98, &sp94);
 			CreateRadialSparksEffect((s16)sp9C, (s16)sp98, (s16)sp94, 0xC8, 3, 0xF, 0xA);
 		}
 
@@ -2352,7 +2352,7 @@ void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 	if (temp_s0->unk4B == 2 || temp_s0->unk4B == 5 || temp_s0->unk4B == 8) {
 		typeIndex = temp_s0->typeIndex;
 		temp_v0_3 = &alienTypes[typeIndex];
-		temp_v0_3->unk20 = 0;
+		temp_v0_3->gun1X = 0;
 		temp_v0_3->unk22 = -0x14;
 		temp_v0_3->unk24 = 0x3C;
 
@@ -2798,7 +2798,7 @@ void func_802DC738_1F5448(u8 arg0) {
 	if (D_8014DD50[jointId].unkE == 0) {
 		if (animation == 3) {
 			typeIndex = alien->typeIndex;
-			alienTypes[typeIndex].unk20 = 0;
+			alienTypes[typeIndex].gun1X = 0;
 			alien->unk1E = 0;
 			alienTypes[typeIndex].unk22 = y;
 			alienTypes[typeIndex].unk24 = z;
@@ -3133,7 +3133,7 @@ void func_802DD5CC_1F62DC(u8 arg0) {
 		coords[2] = output[2];
 		func_800A931C_B82CC(rootNode, coords, output);
 
-		alienTypes[typeIndex].unk20 = output[0];
+		alienTypes[typeIndex].gun1X = output[0];
 		alienTypes[typeIndex].unk22 = output[1];
 		alienTypes[typeIndex].unk24 = output[2];
 
@@ -3558,7 +3558,7 @@ void func_802DE9B8_1F76C8(u8 arg0) {
 		func_800A931C_B82CC(entryIdx, &sp90.x, &sp7C.x);
 		func_800A931C_B82CC(entryIdx, &sp88.x, &sp70.x);
 
-		alienTypes[typeIndex].unk20 = sp7C.x;
+		alienTypes[typeIndex].gun1X = sp7C.x;
 		alienTypes[typeIndex].unk22 = sp7C.y;
 		alienTypes[typeIndex].unk24 = sp7C.z;
 		alienTypes[typeIndex].unk2C = sp70.x;
@@ -3740,7 +3740,7 @@ void func_802DF3C0_1F80D0(u8 arg0, s16 *arg1, s16 *arg2) {
 
 			func_800A931C_B82CC(type_idx, arg2, sp58);
 
-			alienTypes[typeIndex].unk20 = sp64[0];
+			alienTypes[typeIndex].gun1X = sp64[0];
 			alienTypes[typeIndex].unk22 = sp64[1];
 			alienTypes[typeIndex].unk24 = sp64[2];
 			alienTypes[typeIndex].unk2C = sp58[0];

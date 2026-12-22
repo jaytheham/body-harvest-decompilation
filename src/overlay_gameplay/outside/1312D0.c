@@ -1858,7 +1858,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 		if (D_801591A8 == 0 && currentLevel == LEVEL_SIBERIA && arg0->typeIndex == VEHICLE_SIBERIA_SKORPION_RAV) {
 			x = (f32)((func_800038E0_44E0() % 8) * 5 - 0x14);
 		} else {
-			x = (f32)type->unk20;
+			x = (f32)type->gun1X;
 		}
 		y = (f32)type->unk22;
 		z = (f32)type->unk24;

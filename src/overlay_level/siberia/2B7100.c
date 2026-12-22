@@ -3031,11 +3031,11 @@ void func_802DBF54_2BE384(u8 arg0) {
 			offset[2] = 0xB9;
 			func_800A931C_B82CC((s8)joint3, offset, localPosition);
 			if (alien->flags & ALIEN_FLAG_Z) {
-				alienTypes[typeIndex].unk20 = localPosition[0] + 0xD;
+				alienTypes[typeIndex].gun1X = localPosition[0] + 0xD;
 				alienTypes[typeIndex].unk22 = localPosition[1] + 0x37;
 				alienTypes[typeIndex].unk24 = localPosition[2] + 1;
 			} else {
-				alienTypes[typeIndex].unk20 = localPosition[0] - 0xD;
+				alienTypes[typeIndex].gun1X = localPosition[0] - 0xD;
 				alienTypes[typeIndex].unk22 = localPosition[1] + 0x35;
 				alienTypes[typeIndex].unk24 = localPosition[2] + 1;
 			}
@@ -4433,7 +4433,7 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 				childJoint = D_8014DD50[alien->unkC].unkC;
 				y = D_8014DD50[childJoint].unk2;
 				z = D_8014DD50[childJoint].unk4;
-				alienTypes[index].unk20 = D_8014DD50[childJoint].unk0;
+				alienTypes[index].gun1X = D_8014DD50[childJoint].unk0;
 				x = D_8014DD50[childJoint].unk0;
 				alienTypes[index].unk22 = (s32)(((f64)y * ((f64)(f32)coss(0xD000) / 32768.0)) - (((f64)(f32)sins(0xD000) / 32768.0) * (f64)z));
 				alienTypes[index].unk24 = (s32)(((f64)y * ((f64)(f32)sins(0xD000) / 32768.0)) + (((f64)(f32)coss(0xD000) / 32768.0) * (f64)z));
@@ -4476,7 +4476,7 @@ void func_802E02CC_2C26FC(u8 arg0) {
 	if (alienInstances[arg0].unk3C != 0 && alienInstances[arg0].unk1E == 0) {
 		alienInstances[arg0].unkA = (alienInstances[arg0].unk3C % 2) * 1000;
 
-		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].unk20, alienTypes[sp78].unk22 + 0x14, alienTypes[sp78].unk24 - 0x64, &sp74, &sp70.word, &sp6C);
+		func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].gun1X, alienTypes[sp78].unk22 + 0x14, alienTypes[sp78].unk24 - 0x64, &sp74, &sp70.word, &sp6C);
 
 		tempValue = GetTerrainHeightFixed(sp74, sp6C) >> 8;
 		CreateLightningEffect(sp74, sp70.halves.low, sp6C, sp74, tempValue, sp6C, 1);
@@ -4508,7 +4508,7 @@ void func_802E02CC_2C26FC(u8 arg0) {
 			sp68 = (f32)((f64)(f32)sins(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
 			sp64 = (f32)-((f64)(f32)coss(alienInstances[arg0].unk6 + 0x4000) / 32768.0);
 
-			func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].unk20, alienTypes[sp78].unk22, alienTypes[sp78].unk24, &sp74, &sp70.word, &sp6C);
+			func_80128428_1373D8(&alienInstances[arg0], alienTypes[sp78].gun1X, alienTypes[sp78].unk22, alienTypes[sp78].unk24, &sp74, &sp70.word, &sp6C);
 
 			CreateDirectionalSparksEffect(sp74, sp70.halves.low, sp6C, (s8)(s32)(sp68 * 127.0f), 0x28, (s32)(sp64 * 127.0f), 0x64, 0x4B, 0xA, 6, 0xFF, 0xFF, 0xFF);
 

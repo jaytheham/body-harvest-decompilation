@@ -3415,7 +3415,7 @@ void func_80094BE0_A3B90(u8 arg0)
 	if ((func_80085E2C_94DDC(arg0, sp37, 0x4000) == 0) && (alienInstances[arg0].unk1E == 0))
 	{
 		typeIndex = alienInstances[arg0].typeIndex;
-		alienTypes[typeIndex].unk20 = ((((f32)sins(D_8014DD50[sp37].unk6))) / 32768.0) * 50.0;
+		alienTypes[typeIndex].gun1X = ((((f32)sins(D_8014DD50[sp37].unk6))) / 32768.0) * 50.0;
 		alienTypes[typeIndex].unk24 = ((((f32)coss(D_8014DD50[sp37].unk6))) / 32768.0) * 50.0;
 		func_80086A34_959E4(arg0, 0, (func_800870D8_96088(0x80, 0x18) - (u16)D_8014DD50[sp37].unk6));
 		alienInstances[arg0].unk24++;
@@ -3468,7 +3468,7 @@ void func_80094DE0_A3D90(u8 arg0)
 	sp50[1] = sp44[1];
 	sp50[2] = sp44[2];
 	func_800A931C_B82CC(sp5E, sp50, sp44);
-	alienTypes[sp3E].unk20 = sp44[0];
+	alienTypes[sp3E].gun1X = sp44[0];
 	alienTypes[sp3E].unk22 = sp44[1];
 	alienTypes[sp3E].unk24 = sp44[2];
 	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);

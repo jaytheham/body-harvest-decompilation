@@ -467,7 +467,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			if (result == 4) {
 				originalTypeValue = alienTypes[typeIndex].unk24;
 				alienInstances[arg0].unk1E = 0;
-				alienTypes[typeIndex].unk20 = (s16)(((f32)sins(direction) / 32768.0) * originalTypeValue);
+				alienTypes[typeIndex].gun1X = (s16)(((f32)sins(direction) / 32768.0) * originalTypeValue);
 				alienTypes[typeIndex].unk24 = (s16)((f64)D_8014DD50[nextNode].unk4 + ((f32)coss(direction) / 32768.0) * originalTypeValue);
 				if (func_80084FE8_93F98(arg0, 0x3FFF) == 0) {
 					func_80086D70_95D20(arg0, 0, (s16)-(u32)direction);
@@ -498,7 +498,7 @@ void func_800A4C28_B3BD8(u8 arg0) {
 			coords[1] = (s16)point[1];
 			coords[2] = (s16)point[2];
 			func_800A931C_B82CC(rootNode, coords, point);
-			alienTypes[typeIndex].unk20 = (s16)point[0];
+			alienTypes[typeIndex].gun1X = (s16)point[0];
 			alienTypes[typeIndex].unk22 = (s16)point[1];
 			alienTypes[typeIndex].unk24 = (s16)point[2];
 			if (currentShieldWallIndex == 2) {
