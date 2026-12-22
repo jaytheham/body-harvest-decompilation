@@ -3767,14 +3767,14 @@ void func_801047C8_113778(VehicleInstance *arg0, OSContPad *arg1) {
 				u32 buttons = currentControllerStates[0].button;
 				if (buttons & BUTTON_A) {
 					func_80001144_1D44(0x1E, 5, 3);
-					arg0->incrementY += (f32)tableEntry->unk6;
+					arg0->incrementY += (f32)tableEntry->verticalThrust;
 					arg0->flags |= VEHICLE_FLAG_AIRBORNE;
 					buttons = currentControllerStates[0].button;
 				}
 
 				if (buttons & BUTTON_B) {
 					func_80001144_1D44(0x14, 5, 3);
-					arg0->incrementY -= (f32)tableEntry->unk6;
+					arg0->incrementY -= (f32)tableEntry->verticalThrust;
 				}
 			}
 
