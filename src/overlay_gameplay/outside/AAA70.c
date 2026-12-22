@@ -657,7 +657,7 @@ void DrawStatusBars(void)
 				{
 
 					value = D_80158FE8->hitPoints;
-					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].unk19;
+					buildingMaxHealth = buildingTypes[D_80158FE8->buildingType].maxHitPoints;
 					if (currentLevel == LEVEL_COMET)
 					{
 						value = (s16)(value / 3);

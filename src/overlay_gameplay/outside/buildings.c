@@ -244,7 +244,7 @@ void func_8011629C_12524C(BuildingInstance *start, s16 xStep, s16 zStep) {
 	previous->yCoord = height;
 	start->yCoord = endpoint->yCoord = previous->yCoord;
 
-	start->hitPoints = endpoint->hitPoints = previous->hitPoints = buildingTypes[D_8015EA28].unk19;
+	start->hitPoints = endpoint->hitPoints = previous->hitPoints = buildingTypes[D_8015EA28].maxHitPoints;
 
 	start->unkD = count;
 	endpoint->unkD = count;
@@ -590,12 +590,12 @@ void func_8011694C_1258FC(void) {
 	buildingTypes[D_8015EA28].halfWidth = 0x80;
 	buildingTypes[D_8015EA28].height = 0x80;
 	buildingTypes[D_8015EA28].humanCapacity = 0;
-	buildingTypes[D_8015EA28].unk19 = 0x1F;
+	buildingTypes[D_8015EA28].maxHitPoints = 0x1F;
 	buildingTypes[0x1F].halfDepth = 0x80;
 	buildingTypes[0x1F].halfWidth = 0x1000;
 	buildingTypes[0x1F].height = 0x80;
 	buildingTypes[0x1F].humanCapacity = 0;
-	buildingTypes[0x1F].unk19 = 0x1F;
+	buildingTypes[0x1F].maxHitPoints = 0x1F;
 	buildingTypes[0x1F].unk1A[0] |= 8;
 	D_8015EB6A = D_80048172;
 	D_8015EB6C = D_8015EB6A;
@@ -1944,7 +1944,7 @@ void func_8011A604_1295B4(void) {
 			} else {
 				flags = inst->statusFlags;
 				if (flags & 4) {
-					if (!(flags & 0x10) && (inst->hitPoints < (type->unk19 >> 2))) {
+					if (!(flags & 0x10) && (inst->hitPoints < (type->maxHitPoints >> 2))) {
 						inst->packedFlags = (((flags | 0x210) ^ flags) << 12) ^ inst->packedFlags;
 						if ((currentLevel < LEVEL_COMET) && ((currentLevel != LEVEL_SIBERIA) || (inst->buildingType != 4)) &&
 							((currentLevel != LEVEL_AMERICA) || (inst->buildingType != 2))) {
@@ -1975,7 +1975,7 @@ void func_8011A604_1295B4(void) {
 						inst->damageEffectTimer = 0;
 						func_8011BEA0_12AE50((u8)entryId, 1);
 					}
-				} else if (inst->hitPoints < (type->unk19 >> 1)) {
+				} else if (inst->hitPoints < (type->maxHitPoints >> 1)) {
 					inst->packedFlags = (((flags | 0x24) ^ flags) << 12) ^ inst->packedFlags;
 					if (D_80052ACA != GAME_PHASE_BOSS) {
 						D_80048174 = D_80048174 + 1;
@@ -2196,7 +2196,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 	x = building->xCoord;
 	z = building->zCoord;
 	y = (GetTerrainHeightFixed(x, z) >> 8) + 0x32;
-	if ((s8)building->previousHitPoints >= buildingTypes[temp].unk19 / 2 && building->hitPoints < buildingTypes[temp].unk19 / 2) {
+	if ((s8)building->previousHitPoints >= buildingTypes[temp].maxHitPoints / 2 && building->hitPoints < buildingTypes[temp].maxHitPoints / 2) {
 		building->damageEffectTimer = 0xA;
 		if (func_80117464_126414(arg0)) {
 			if (radius < 0x82) {

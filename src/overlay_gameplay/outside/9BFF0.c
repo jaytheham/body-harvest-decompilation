@@ -1918,7 +1918,7 @@ void DroneHunterStopTargetingBuilding(u8 arg0)
 	{
 		func_80081BB0_90B60(arg0);
 		buildingIdx = (u8)alienInstances[parentIdx].targetIndex;
-		if (buildingInstances[buildingIdx].hitPoints < (buildingTypes[buildingInstances[buildingIdx].buildingType].unk19 / 2))
+		if (buildingInstances[buildingIdx].hitPoints < (buildingTypes[buildingInstances[buildingIdx].buildingType].maxHitPoints / 2))
 		{
 			osSyncPrintf("Drone Hunter stops targeting building %d\n", buildingIdx);
 			found = (u8)func_8011B6C0_12A670(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unk51 / 20, 1, 0x100C);

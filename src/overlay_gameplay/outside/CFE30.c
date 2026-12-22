@@ -8269,7 +8269,7 @@ void func_800DAA1C_E99CC(u8 arg0) {
 	EffectBuildingRecoveryState *state;
 
 	building = &buildingInstances[arg0];
-	hpLimit = buildingTypes[building->buildingType].unk19 >> 2;
+	hpLimit = buildingTypes[building->buildingType].maxHitPoints >> 2;
 	effectId = D_80154282;
 
 	if ((building->statusFlags & 0x10) != 0) {

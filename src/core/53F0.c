@@ -1237,7 +1237,7 @@ s32 func_80007DE0_89E0(u8 *arg0) {
 		}
 		case 0x99: {
 			BuildingInstance *bi = &buildingInstances[arg0[1]];
-			return bi->hitPoints < buildingTypes[bi->buildingType].unk19;
+			return bi->hitPoints < buildingTypes[bi->buildingType].maxHitPoints;
 		}
 		case 0x9B: {
 			AlienInstance *alien = &alienInstances[D_8004D161[arg0[1] * 2]];

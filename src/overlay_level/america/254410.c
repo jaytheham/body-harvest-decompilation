@@ -890,7 +890,7 @@ void CheckKidsEnteredChurch(void) {
 		osSyncPrintf("Kids failed to enter church\n");
 	}
 
-	buildingInstances[0x3E].hitPoints = buildingTypes[buildingInstances[0x3E].buildingType].unk19; // restore school to max health? unneeded, school doesnt actually take damage
+	buildingInstances[0x3E].hitPoints = buildingTypes[buildingInstances[0x3E].buildingType].maxHitPoints; // restore school to max health? unneeded, school doesnt actually take damage
 }
 
 // mission- get kids to church- called thru mission dispatcher case 0x1C
