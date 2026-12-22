@@ -1011,7 +1011,7 @@ typedef struct {
 		/* 0x0C */ s16 entityKind;
 		struct {
 			/* 0x0C */ u8 unkC0;
-			/* 0x0D */ s8 unkD;
+			/* 0x0D */ s8 entityKindLowByte;
 		};
 	};
 	/* 0x0E */ s16 direction; // "Direction" (US unkE) (src: EXE, high)
