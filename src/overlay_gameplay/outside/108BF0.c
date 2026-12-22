@@ -499,7 +499,7 @@ void func_800FB238_10A1E8(VehicleInstance *arg0, s32 arg1, s32 arg2, s32 arg3) {
 	}
 
 	if (((now - D_8015925C) >= 7) && ((f64)arg0->forwardSpeed > 20.0)) {
-		func_800E0E9C_EFE4C(arg0->positionX, arg0->positionZ, (u16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+		func_800E0E9C_EFE4C(arg0->positionX, arg0->positionZ, (u16)(vehicleTypes[arg0->typeIndex].collisionRadius + arg0->speed));
 		D_8015925C = D_80052A8C;
 	}
 }
@@ -1144,7 +1144,7 @@ void func_800FCA5C_10BA0C(void) {
 					squaredRadius += (f32)SQ(typeWalker->height >> 1);
 				}
 				typeWalker->collisionRadiusSquared = (s32)squaredRadius;
-				typeWalker->unkC = sqrtf(squaredRadius);
+				typeWalker->collisionRadius = sqrtf(squaredRadius);
 			}
 		}
 	}
@@ -2534,7 +2534,7 @@ void DisplayVehicles(s32 arg0) {
 
 			if (arg0) {}
 
-			if ((func_800B93AC_C835C(vehicle->positionX, vehicle->positionZ, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0,
+			if ((func_800B93AC_C835C(vehicle->positionX, vehicle->positionZ, (u16)vehicleTypes[vehicle->typeIndex].collisionRadius, (s16)D_80052B2C->unk0,
 				D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0)) {
 				continue;
 			}
@@ -2827,14 +2827,14 @@ void DisplayDeadVehicles(void) {
 		if ((D_801493B4 + 0x200) < vehicle->positionZ) {
 			continue;
 		}
-		if (func_800B93AC_C835C(vehicle->positionX, vehicle->positionZ, (u16)vehicleTypes[vehicle->typeIndex].unkC, (s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0) {
+		if (func_800B93AC_C835C(vehicle->positionX, vehicle->positionZ, (u16)vehicleTypes[vehicle->typeIndex].collisionRadius, (s16)D_80052B2C->unk0, (s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) == 0) {
 			continue;
 		}
 		if (vehicle->weaponCooldownOrWreckAge >= 0x81) {
 			continue;
 		}
 
-		if (type->unkC == D_80052B50.unk0 + (matrixCursor != 0)) {}
+		if (type->collisionRadius == D_80052B50.unk0 + (matrixCursor != 0)) {}
 		func_800FFD28_10ECD8(vehicle);
 
 		D_80052B50.unk0 = 0x100 - (vehicle->weaponCooldownOrWreckAge << 1);
@@ -2872,7 +2872,7 @@ void func_80101EF4_110EA4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 	sp40 = matrixCursor;
 	matrixCursor = sp40 + 1;
 
-	scale = 256.0 / ((f32)type->unkC * 0.125);
+	scale = 256.0 / ((f32)type->collisionRadius * 0.125);
 	loops = type->unk54;
 	count = 0;
 
@@ -4618,7 +4618,7 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 	u16 sp4A;
 	u16 sp48;
 
-	sp5E = vehicleTypes[arg0->typeIndex].unkC;
+	sp5E = vehicleTypes[arg0->typeIndex].collisionRadius;
 
 	if (waterLevel < arg1) {
 		if (((s32)(vehicleTypes[arg0->typeIndex].typeFlags << 2) < 0) && (arg0->speed >= 0x15)) {
@@ -4958,7 +4958,7 @@ void func_8010895C_11790C(VehicleInstance *arg0)
 	}
 	if ((arg0->positionY < waterLevel) && temp_a2)
 	{
-		func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+		func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, (s16)(vehicleTypes[arg0->typeIndex].collisionRadius + arg0->speed));
 	}
 }
 
@@ -6089,9 +6089,9 @@ void UpdateVehicleCornerOffsets(VehicleInstance *arg0) {
 			if (temp_v0 == 0) {
 				D_80159D54 = 14.0f;
 			} else if (D_80159D64->unk16 == 1) {
-				D_80159D54 = vehicleTypes[temp_v0].unkC;
+				D_80159D54 = vehicleTypes[temp_v0].collisionRadius;
 			} else {
-				D_80159D54 = (f32)(vehicleTypes[temp_v0].unkC * 1.2);
+				D_80159D54 = (f32)(vehicleTypes[temp_v0].collisionRadius * 1.2);
 			}
 			D_80159D54 *= D_80159D54;
 			return;
@@ -6165,9 +6165,9 @@ void func_8010CA38_11B9E8(VehicleInstance *arg0) {
 		if (temp_v0 == 0) {
 			D_80159D58 = 14.0f;
 		} else if (D_80159D68->unk16 == 1) {
-			D_80159D58 = vehicleTypes[temp_v0].unkC;
+			D_80159D58 = vehicleTypes[temp_v0].collisionRadius;
 		} else {
-			D_80159D58 = (f32)(vehicleTypes[temp_v0].unkC * 1.2);
+			D_80159D58 = (f32)(vehicleTypes[temp_v0].collisionRadius * 1.2);
 		}
 		D_80159D58 *= D_80159D58;
 		return;
@@ -6525,7 +6525,7 @@ s32 func_8010DC00_11CBB0(s32 arg0, s32 arg1, s32 arg2) {
 		vehicle = cornerOffsetsVehicle;
 		dx = (f32)(vehicle->positionX - arg0);
 		dz = (f32)(vehicle->positionZ - arg1);
-		return sqrtf((dx * dx) + (dz * dz)) <= (f32)(D_80159D64->unkC + arg2);
+		return sqrtf((dx * dx) + (dz * dz)) <= (f32)(D_80159D64->collisionRadius + arg2);
 	}
 
 	i = 4;
@@ -6590,7 +6590,7 @@ s32 func_8010E040_11CFF0(s32 arg0, s32 arg1, s32 arg2) {
 		vehicle = D_80159D60;
 		dx = (f32)(vehicle->positionX - arg0);
 		dz = (f32)(vehicle->positionZ - arg1);
-		return sqrtf((dx * dx) + (dz * dz)) <= (f32)(D_80159D68->unkC + arg2);
+		return sqrtf((dx * dx) + (dz * dz)) <= (f32)(D_80159D68->collisionRadius + arg2);
 	}
 
 	i = 8;
@@ -6666,7 +6666,7 @@ s32 func_8010E480_11D430(void) {
 			case 2:
 				x = vehicle->positionX;
 				z = vehicle->positionZ;
-				radius = vehicleTypes[vehicle->typeIndex].unkC / 12;
+				radius = vehicleTypes[vehicle->typeIndex].collisionRadius / 12;
 				vehicle = &vehicle[1];
 				vehicle = &vehicle[-1];
 				if (func_8010DC00_11CBB0(x, z, radius)) {
@@ -6765,7 +6765,7 @@ s32 func_8010EA54_11DA04(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 *arg4) {
 	} else {
 		absY = -temp;
 	}
-	if ((absY + absX) >= ((D_80159D64->unkC * 2) + 0x200)) {
+	if ((absY + absX) >= ((D_80159D64->collisionRadius * 2) + 0x200)) {
 		return 0;
 	}
 
@@ -6789,7 +6789,7 @@ void func_8010ED84_11DD34(f32 *arg0, f32 *arg1, s32 arg2) {
 	f32 mag;
 	f32 scale;
 
-	dist = D_80159D68->unkC;
+	dist = D_80159D68->collisionRadius;
 	if (arg2 != 0) {
 		mag = sqrtf((D_80159D34 * D_80159D34) + (D_80159D38 * D_80159D38));
 		if (mag < 1.0) {
@@ -7470,7 +7470,7 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 				if ((var_s2->typeIndex != VEHICLE_ADAM) || (arg0->typeIndex != VEHICLE_JAVA_CABLE_CAR)) {
 					s32 deltaX = arg0->positionX - var_s2->positionX;
 					s32 deltaZ = arg0->positionZ - var_s2->positionZ;
-					s32 bound = vehicleTypes[var_s2->typeIndex].unkC + arg1->unkC;
+					s32 bound = vehicleTypes[var_s2->typeIndex].collisionRadius + arg1->collisionRadius;
 					s32 absX = deltaX >= 0 ? deltaX : -deltaX;
 					
 					if (absX < bound) {
@@ -7486,11 +7486,11 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 										} else {
 											if (((vehicleTypes[var_s2->typeIndex].height + var_s2->positionY) >= arg0->positionY) && ((vehicleTypes[arg0->typeIndex].height + arg0->positionY) >= var_s2->positionY)) {
 									if (D_80159D6C == 2) {
-									if ((func_8010E040_11CFF0(arg0->positionX, arg0->positionZ, arg1->unkC) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
+									if ((func_8010E040_11CFF0(arg0->positionX, arg0->positionZ, arg1->collisionRadius) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
 											var_s4 = 1;
 										}
 										} else if (D_80159D70 == 2) {
-										if ((func_8010DC00_11CBB0(var_s2->positionX, var_s2->positionZ, vehicleTypes[var_s2->typeIndex].unkC) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
+										if ((func_8010DC00_11CBB0(var_s2->positionX, var_s2->positionZ, vehicleTypes[var_s2->typeIndex].collisionRadius) != 0) && (func_801073FC_1163AC(arg0, var_s2, 0, 0) != 0)) {
 											var_s4 = 1;
 										}
 										} else {
@@ -8362,7 +8362,7 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 
 	if ((waterLevel >= arg0->positionY) && (arg0->typeIndex != VEHICLE_ADAM) && (arg0 == D_80052B34) && !(type->typeFlags & 0x10000000)) {
 		if (wasAboveWater) {
-			func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, (s16)(vehicleTypes[arg0->typeIndex].unkC + arg0->speed));
+			func_800FB238_10A1E8(arg0, arg0->positionX, arg0->positionZ, (s16)(vehicleTypes[arg0->typeIndex].collisionRadius + arg0->speed));
 		} else if (((f64)arg0->forwardSpeed > 5.0) && (D_80052A8C & 1)) {
 			func_800E1F70_F0F20(arg0);
 			func_801372B4_146264(arg0->positionX, arg0->positionY, arg0->positionZ, 1);
@@ -8609,7 +8609,7 @@ void UpdateVehicles(void) {
 				drowningCounter = 0;
 				if (D_8013FD84_14ED34 != 0) {
 					if (D_8013FD84_14ED34 == 0x1E) {
-						func_800E0E9C_EFE4C(D_80052B34->positionX, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].unkC);
+						func_800E0E9C_EFE4C(D_80052B34->positionX, D_80052B34->positionZ, vehicleTypes[D_80052B34->typeIndex].collisionRadius);
 					}
 					CreateWaterDropletsEffect(5, 0x28, 5, D_80052B34->positionX, (s32) D_80052B34->positionY, (s32) D_80052B34->positionZ);
 					D_8013FD84_14ED34 -= 1;
@@ -8850,7 +8850,7 @@ void UpdateVehicles(void) {
 								s32 particlePadding;
 								u16 randomY;
 								u16 randomX;
-								radius = (s16) type->unkC / 2;
+								radius = (s16) type->collisionRadius / 2;
 								result = radius >> 1;
 								randomX = func_800038E0_44E0();
 								randomY = func_800038E0_44E0();

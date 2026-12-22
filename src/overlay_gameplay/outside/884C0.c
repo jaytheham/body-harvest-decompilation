@@ -1973,7 +1973,7 @@ void func_8007D690_8C640(void) {
 									radius = (s32) ((f64) radius * 1.5);
 								}
 
-								if (distance < (vehicleTypes[D_80052B34->typeIndex].unkC + radius)) {
+								if (distance < (vehicleTypes[D_80052B34->typeIndex].collisionRadius + radius)) {
 									if (deltaX > 0) {
 										signX = 1;
 									} else {
@@ -5631,7 +5631,7 @@ s32 func_800879A4_96954(u8 arg0, s16 arg1, u8 arg2)
 	temp_a0 = D_80052B34->positionY - sp3C;
 	temp_a1 = D_80052B34->positionZ - sp38;
 	if ((s32)sqrtf((temp_v1 * temp_v1) + (temp_a0 * temp_a0) + (temp_a1 * temp_a1)) <
-		(vehicleTypes[sp47].unkC + arg1))
+		(vehicleTypes[sp47].collisionRadius + arg1))
 	{
 		return 1;
 	}

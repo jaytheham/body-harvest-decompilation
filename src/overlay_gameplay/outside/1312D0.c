@@ -3774,7 +3774,7 @@ void func_8012E258_13D208(void) {
 						halfY = entry->unk1C;
 						if (halfZ) {
 						}
-						minY = vehicleTypes[vehicle->typeIndex].unkC + ((halfZ < halfX) ? halfX : halfZ) + 0x64;
+						minY = vehicleTypes[vehicle->typeIndex].collisionRadius + ((halfZ < halfX) ? halfX : halfZ) + 0x64;
 						if (((vehicle->positionX - x >= 0) ? vehicle->positionX - x : -(vehicle->positionX - x)) < minY) {
 							top = (vehicle->positionZ - z >= 0) ? vehicle->positionZ - z : -(vehicle->positionZ - z);
 							if (top < minY) {

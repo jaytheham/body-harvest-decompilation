@@ -1525,7 +1525,7 @@ void func_802D872C_1F143C(u8 arg0) {
 		func_80088760_97710(alien);
 	}
 	if (alien->unk2C == 0xE) {
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].unkC - alienTypes[alien->typeIndex].unkC;
+		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].collisionRadius - alienTypes[alien->typeIndex].unkC;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C)) {
 			alien->flags = alien->flags | ALIEN_FLAG_UNKE;
 		}
@@ -2392,7 +2392,7 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 	func_80086230_951E0(arg0, secondJoint, 0x2000);
 	collision = func_802D8578_1F1288(arg0, 0x14, 0x180);
 	if (alien->flags & ALIEN_FLAG_FALL) {
-		range = vehicleTypes[D_80052B34->typeIndex].unkC + 35;
+		range = vehicleTypes[D_80052B34->typeIndex].collisionRadius + 35;
 		if (collision && !(alien->collisionFlags & 1)) {
 			alien->speed = alienTypes[alien->typeIndex].defaultSpeed;
 		}

@@ -540,7 +540,7 @@ void func_80133A54_142A04(CameraState *arg0) {
 	}
 
 	arg0->radiusTarget = 0x73;
-	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].unkC * 2);
+	sp40 = (f32)(vehicleTypes[D_80052B34->typeIndex].collisionRadius * 2);
 	sp44.x = (f32)(vehicle->positionX - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
 	sp44.y = (f32)(vehicleTypes[D_80052B34->typeIndex].height + vehicle->positionY + 0x32);
 	sp44.z = (f32)(vehicle->positionZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));

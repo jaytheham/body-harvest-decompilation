@@ -5046,7 +5046,7 @@ void func_800CF948_DE8F8(void) {
 
 				absRadius = BH_ABS(radius);
 
-				maxDist = vehicleTypes[vehicle->typeIndex].unkC + absRadius + 0x64;
+				maxDist = vehicleTypes[vehicle->typeIndex].collisionRadius + absRadius + 0x64;
 
 				dx = flare->position[0] - vehicle->positionX;
 				if (-dx < dx) {
@@ -10237,14 +10237,14 @@ void func_800E1F70_F0F20(VehicleInstance *arg0) {
 				arg0->positionX + (func_800038E0_44E0_U16() % 40) - 20,
 				waterLevel + 3,
 				arg0->positionZ + (func_800038E0_44E0_U16() % 40) - 20,
-				vehicleTypes[arg0->typeIndex].unkC + (func_800038E0_44E0_U16() % 40),
+				vehicleTypes[arg0->typeIndex].collisionRadius + (func_800038E0_44E0_U16() % 40),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		} else {
 			func_800DEED0_EDE80(
 				arg0->positionX + (func_800038E0_44E0_U16() % 40) - 20,
 				waterLevel + 3,
 				arg0->positionZ + (func_800038E0_44E0_U16() % 40) - 20,
-				vehicleTypes[arg0->typeIndex].unkC / 2 + (func_800038E0_44E0_U16() % 20),
+				vehicleTypes[arg0->typeIndex].collisionRadius / 2 + (func_800038E0_44E0_U16() % 20),
 				(func_800038E0_44E0_U16() % 10) + (speed / 2) + 60);
 		}
 	}
@@ -10995,7 +10995,7 @@ void func_800E5538_F44E8(void) {
 				var_t0 = vehicleInstances[entry->unk0].positionX;
 				var_t1 = vehicleInstances[entry->unk0].positionY;
 				var_t2 = vehicleInstances[entry->unk0].positionZ;
-				var_a2 = vehicleTypes[vehicleInstances[entry->unk0].typeIndex].unkC * 28;
+				var_a2 = vehicleTypes[vehicleInstances[entry->unk0].typeIndex].collisionRadius * 28;
 			} else {
 				var_t0 = buildingInstances[entry->unk0].xCoord;
 				var_t1 = buildingInstances[entry->unk0].yCoord;

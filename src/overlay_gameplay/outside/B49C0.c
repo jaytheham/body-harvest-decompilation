@@ -760,7 +760,7 @@ void func_800A7C6C_B6C1C(void) {
 
 					vehicle = &vehicleInstances[D_80158E80[j]];
 
-					range = vehicleTypes[vehicle->typeIndex].unkC + 0x50;
+					range = vehicleTypes[vehicle->typeIndex].collisionRadius + 0x50;
 					absX = BH_ABS((beaconTable[currentLevel - 1][i].x << 8) - vehicle->positionX);
 					absZ = BH_ABS((beaconTable[currentLevel - 1][i].z << 8) - vehicle->positionZ);
 
@@ -942,12 +942,12 @@ void func_800A854C_B74FC(void)
 			distCopy = dist;
 			sp78 = (D_80052B34->typeIndex == VEHICLE_ADAM) ? 0x96 : 0x12C;
 
-			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].unkC + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
+			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].collisionRadius + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
 			{
 
 				if (D_80052B34->positionY == (GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ) >> 8))
 				{
-					accel = (((vehicleTypes[D_80052B34->typeIndex].unkC + sp78) - (s16)distCopy) >> 2);
+					accel = (((vehicleTypes[D_80052B34->typeIndex].collisionRadius + sp78) - (s16)distCopy) >> 2);
 					powerupItems[i].velocityX = (((f32)accel) * deltaX) / distCopy;
 					powerupItems[i].velocityZ = (((f32)accel) * deltaZ) / distCopy;
 				}

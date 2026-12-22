@@ -4001,7 +4001,7 @@ void func_802DE584_2C09B4(u8 arg0) {
 	func_8008076C_8F71C(arg0);
 
 	if (alienTypes[typeIndex].bodyHeight < 0xDC &&
-		func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < vehicleTypes[D_80052B34->typeIndex].unkC + 500 &&
+		func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < vehicleTypes[D_80052B34->typeIndex].collisionRadius + 500 &&
 		func_80084FE8_93F98(arg0, 0x7D0) != 0) {
 		f32 sp60;
 		s32 pad58;

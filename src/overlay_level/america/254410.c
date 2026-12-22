@@ -3279,7 +3279,7 @@ void func_802DC244_25B984(u8 arg0) {
 			D_802E099C_2600DC = alienInstances[arg0].positionX;
 			D_802E09A0_2600E0 = alienInstances[arg0].positionZ;
 			sp7C = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)&alienInstances[arg0]);
-			if (sp7C < (vehicleTypes[D_80052B34->typeIndex].unkC + 0x64)) {
+			if (sp7C < (vehicleTypes[D_80052B34->typeIndex].collisionRadius + 0x64)) {
 				func_80123AC4_132A74(D_80052B34);
 			} else if ((sp7C < 0x3D0900) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE)) {
 				sp7C = 0x3D0900 - sp7C;
