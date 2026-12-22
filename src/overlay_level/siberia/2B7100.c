@@ -2018,11 +2018,11 @@ void func_802D8930_2BAD60(u8 arg0)
 			return;
 		case 5:
 		{
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x64;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x64;
 			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0x8C;
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0xA), (s16)(D_8014DD50[joint0].unk4 + 0x28), &effectX, &effectY, &effectZ);
 			func_800865F4_955A4(arg0, 1, effectX, GetTerrainHeightFixed((s16)effectX, (s16)effectZ) >> 8, effectZ);
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x55;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x55;
 			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0xD2;
 			angle = alienInstances[arg0].unk6 + 0x4000;
 			velocityX = (s16)(((f32)sins(angle) / 32768.0) * 5.0);
@@ -4411,10 +4411,10 @@ void func_802DF98C_2C1DBC(u8 arg0) {
 				z = D_8014DD50[childJoint].unk4;
 				alienTypes[index].gun2X = D_8014DD50[childJoint].unk0;
 				x = D_8014DD50[childJoint].unk0;
-				alienTypes[index].unk2E = (s32)(((f64)y * ((f64)(f32)coss(angle) / 32768.0)) - (((f64)(f32)sins(angle) / 32768.0) * (f64)z));
+				alienTypes[index].gun2Y = (s32)(((f64)y * ((f64)(f32)coss(angle) / 32768.0)) - (((f64)(f32)sins(angle) / 32768.0) * (f64)z));
 				alienTypes[index].unk30 = (s32)(((f64)y * ((f64)(f32)sins(angle) / 32768.0)) + (((f64)(f32)coss(angle) / 32768.0) * (f64)z));
 				angle += (u16)D_8014DD50[childJoint].unkA;
-				alienTypes[index].unk2E = (s32)((-150.0 * ((f64)(f32)coss(angle) / 32768.0) - 1000.0 * ((f64)(f32)sins(angle) / 32768.0)) + (f64)alienTypes[index].unk2E);
+				alienTypes[index].gun2Y = (s32)((-150.0 * ((f64)(f32)coss(angle) / 32768.0) - 1000.0 * ((f64)(f32)sins(angle) / 32768.0)) + (f64)alienTypes[index].gun2Y);
 				alienTypes[index].unk30 = (s32)((-150.0 * ((f64)(f32)sins(angle) / 32768.0) + 1000.0 * ((f64)(f32)coss(angle) / 32768.0)) + (f64)alienTypes[index].unk30);
 				if (func_800879A4_96954(arg0, 0x3C, 1)) {
 					alien->flags |= ALIEN_FLAG_UNKE;

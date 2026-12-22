@@ -1724,7 +1724,7 @@ void func_802D6890_255FD0(u8 arg0)
 				sp54->gun2X = (s16)((s32)((D_8014DD50[joints[0]].unk0 + (sp9C * (((f32)sp72) / 32768.0))) + ((((f32)sins((u16)sp92)) / 32768.0) * sp94)));
 				sp72 = sins((u16)sp92);
 				sp54->unk30 = (s16)((s32)((D_8014DD50[joints[0]].unk4 + ((-sp9C) * (((f32)sp72) / 32768.0))) + ((((f32)(tempV1 = coss((u16)sp92), root = &D_8014DD50[joints[0]], tempV1)) / 32768.0) * sp94)));
-				sp54->unk2E = root->unk2;
+				sp54->gun2Y = root->unk2;
 				sp92 += D_8014DD50[joints[1]].unk6Unsigned;
 				if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 				{
@@ -2220,11 +2220,11 @@ void func_802D86D8_257E18(u8 arg0)
 			return;
 		case 5:
 		{
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x64;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x64;
 			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0x8C;
 			func_80128428_1373D8(&alienInstances[arg0], D_8014DD50[joint0].unk0, (s16)(D_8014DD50[joint0].unk2 - 0xA), (s16)(D_8014DD50[joint0].unk4 + 0x28), &effectX, &effectY, &effectZ);
 			func_800865F4_955A4(arg0, 1, effectX, GetTerrainHeightFixed((s16)effectX, (s16)effectZ) >> 8, effectZ);
-			alienTypes[alienInstances[arg0].typeIndex].unk2E = 0x55;
+			alienTypes[alienInstances[arg0].typeIndex].gun2Y = 0x55;
 			alienTypes[alienInstances[arg0].typeIndex].unk30 = 0xD2;
 			angle = alienInstances[arg0].unk6 + 0x4000;
 			velocityX = (f32)(((f32)sins(angle) / 32768.0) * 5.0);
@@ -3491,7 +3491,7 @@ s32 func_802DCCD8_25C418(u8 arg0)
 	sp58[2] = sp4C.z;
 	func_800A931C_B82CC(alienIndex, sp58, &sp4C.x);
 	alienTypes[sp41].gun2X = (s16)(((f32)sp4C.x) * D_802DF3A8_25EAE8);
-	alienTypes[sp41].unk2E = (s16)(((f32)sp4C.y) * D_802DF3A8_25EAE8);
+	alienTypes[sp41].gun2Y = (s16)(((f32)sp4C.y) * D_802DF3A8_25EAE8);
 	alienTypes[sp41].unk30 = (s16)(((f32)sp4C.z) * D_802DF3A8_25EAE8);
 	if (func_800879A4_96954(arg0, 100, 1))
 	{
@@ -3507,7 +3507,7 @@ s32 func_802DCCD8_25C418(u8 arg0)
 	sp58[2] = sp4C.z;
 	func_800A931C_B82CC(alienIndex, sp58, &sp4C.x);
 	alienTypes[sp41].gun2X = (s16)(((f32)sp4C.x) * D_802DF3A8_25EAE8);
-	alienTypes[sp41].unk2E = (s16)(((f32)sp4C.y) * D_802DF3A8_25EAE8);
+	alienTypes[sp41].gun2Y = (s16)(((f32)sp4C.y) * D_802DF3A8_25EAE8);
 	alienTypes[sp41].unk30 = (s16)(((f32)sp4C.z) * D_802DF3A8_25EAE8);
 	if (func_800879A4_96954(arg0, 100, 1) != 0)
 	{
@@ -3523,7 +3523,7 @@ s32 func_802DCCD8_25C418(u8 arg0)
 	sp58[2] = sp4C.z;
 	func_800A931C_B82CC(alienIndex, sp58, &sp4C.x);
 	alienTypes[sp41].gun2X = (s16)(((f32)sp4C.x) * D_802DF3A8_25EAE8);
-	alienTypes[sp41].unk2E = (s16)(((f32)sp4C.y) * D_802DF3A8_25EAE8);
+	alienTypes[sp41].gun2Y = (s16)(((f32)sp4C.y) * D_802DF3A8_25EAE8);
 	alienTypes[sp41].unk30 = (s16)(((f32)sp4C.z) * D_802DF3A8_25EAE8);
 	if (func_800879A4_96954(arg0, 100, 1))
 	{
