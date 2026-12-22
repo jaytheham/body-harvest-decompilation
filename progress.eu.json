@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-22T08:21:57Z",
-  "commit": "1345e6efa",
-  "commit_timestamp": "2026-12-20T08:35:40+13:00",
+  "generated": "2026-12-22T19:08:34Z",
+  "commit": "3722f868f",
+  "commit_timestamp": "2026-12-23T08:06:17+13:00",
   "version": "eu",
   "note": "This page counts the PAL (EU) build. Counted: the core and every gameplay and level overlay file in shared_overlay_files.txt, which are the same C as on the US page, so the two pages count the same functions and must not be summed; and libultra, which PAL compiles from the same C as NTSC.\nWhere PAL differs, a shared function has a PAL body under `#ifdef VERSION_EU` beside the NTSC one, and each page counts the body its build compiles; a PAL body still written as a GLOBAL_ASM pragma is an ASM stub here only.",
   "overall": {
@@ -3110,7 +3110,7 @@
     },
     {
       "date": "2026-12-20",
-      "commit": "072ce5a",
+      "commit": "f22a2d0",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

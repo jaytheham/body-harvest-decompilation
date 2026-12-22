@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T08:22:07Z",
-  "commit": "1345e6efa87dedf7a426c5d3d24fa946fe366d73",
+  "generated": "2026-12-22T19:08:45Z",
+  "commit": "3722f868f270efd400d19f206d938be0de65825c",
   "version": "eu",
   "kinds": {
     "functions": {
@@ -208,21 +208,21 @@
     },
     "fields": {
       "kind": "fields",
-      "total": 4221,
-      "named": 2709,
-      "unnamed": 1512,
+      "total": 4229,
+      "named": 2821,
+      "unnamed": 1408,
       "segment_address": 0,
       "by_source": {
         "EXE": 60,
         "TRACE": 6,
-        "GUESS": 56,
-        "untagged": 2587
+        "GUESS": 55,
+        "untagged": 2700
       },
       "by_tier": {
         "high": 82,
-        "medium": 40,
+        "medium": 39,
         "low": 0,
-        "none": 2587
+        "none": 2700
       },
       "groups": {
         "IMAGE": {
@@ -1835,8 +1835,8 @@
         },
         "VehicleInstance": {
           "total": 46,
-          "named": 23,
-          "unnamed": 23,
+          "named": 39,
+          "unnamed": 7,
           "segment_address": 0
         },
         "Unk8007CAA8_6A40": {
@@ -1865,8 +1865,8 @@
         },
         "AlienInstance": {
           "total": 61,
-          "named": 32,
-          "unnamed": 29,
+          "named": 47,
+          "unnamed": 14,
           "segment_address": 0
         },
         "EntityInstance": {
@@ -1888,9 +1888,9 @@
           "segment_address": 0
         },
         "AlienType": {
-          "total": 44,
-          "named": 14,
-          "unnamed": 30,
+          "total": 46,
+          "named": 38,
+          "unnamed": 8,
           "segment_address": 0
         },
         "UnkF9230TypeView": {
@@ -1936,9 +1936,9 @@
           "segment_address": 0
         },
         "VehicleType": {
-          "total": 67,
-          "named": 33,
-          "unnamed": 34,
+          "total": 68,
+          "named": 57,
+          "unnamed": 11,
           "segment_address": 0
         },
         "VehicleAudioSpec": {
@@ -1947,16 +1947,16 @@
           "unnamed": 3,
           "segment_address": 0
         },
-        "WeaponSpecEntry": {
+        "VehicleFlightSpec": {
           "total": 5,
-          "named": 0,
-          "unnamed": 5,
+          "named": 5,
+          "unnamed": 0,
           "segment_address": 0
         },
         "BuildingInstance": {
           "total": 36,
-          "named": 26,
-          "unnamed": 10,
+          "named": 32,
+          "unnamed": 4,
           "segment_address": 0
         },
         "BuildingCollisionVolume": {
@@ -1972,9 +1972,9 @@
           "segment_address": 0
         },
         "BuildingType": {
-          "total": 10,
-          "named": 3,
-          "unnamed": 7,
+          "total": 15,
+          "named": 12,
+          "unnamed": 3,
           "segment_address": 0
         },
         "Unk800522C0": {
@@ -2951,8 +2951,8 @@
         },
         "WeaponType": {
           "total": 16,
-          "named": 2,
-          "unnamed": 14,
+          "named": 15,
+          "unnamed": 1,
           "segment_address": 0
         },
         "FrontendItemRenderData": {
@@ -4079,9 +4079,9 @@
         }
       },
       "excluding_libultra": {
-        "total": 2572,
-        "named": 1107,
-        "unnamed": 1465,
+        "total": 2580,
+        "named": 1219,
+        "unnamed": 1361,
         "segment_address": 0
       }
     },
