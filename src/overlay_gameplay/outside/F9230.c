@@ -2054,7 +2054,7 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	Unk80052B40 sp48;
 	s32 spBot;
 	alien = &alienInstances[arg0];
-	modelDisplayList = alienTypes[alien->typeIndex].unk0;
+	modelDisplayList = alienTypes[alien->typeIndex].modelDL;
 	func_800039D0_45D0(NULL, NULL, &D_800311A0, matrixCursor);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
 	sp5C.unk0 = alien->positionX;
@@ -2086,7 +2086,7 @@ void func_800EFC28_FEBD8(u8 arg0) {
 	alien->positionX = D_80052B34->positionX;
 	alien->positionZ = D_80052B34->positionZ + 0x50;
 	if (arg0 == 0) {
-		alienTypes[arg0].unk0 = (s32)&D_5040770;
+		alienTypes[arg0].modelDL = (s32)&D_5040770;
 		alien->unk24 = 0x10;
 	}
 }

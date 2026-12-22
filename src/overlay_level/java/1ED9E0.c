@@ -3815,7 +3815,7 @@ void func_802DF8DC_1F85EC(u8 arg0, s32 arg1) {
 	*type = D_802E0CE4_1F99F4;
 	inst->flags = 0x8004500;
 	inst->hitPoints = type->healthMeterSize;
-	type->unk0 = arg1;
+	type->modelDL = arg1;
 	alienInstances[inst->parentIndex].unk26++;
 }
 

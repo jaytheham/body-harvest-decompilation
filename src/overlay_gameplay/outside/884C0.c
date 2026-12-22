@@ -1174,7 +1174,7 @@ void func_8007B2A0_8A250(u8 arg0)
 		gSPSegment(displayListCursor++, 0x07, osVirtualToPhysical((void *)matrixCursor));
 		func_8007B20C_8A1BC((Unk8014DD50 *)alienTypes[typeIndex].unk44);
 	}
-	gSPDisplayList(displayListCursor++, (Gfx *)alienTypes[typeIndex].unk0);
+	gSPDisplayList(displayListCursor++, (Gfx *)alienTypes[typeIndex].modelDL);
 }
 
 void func_8007B370_8A320(u8 arg0) {
@@ -1310,7 +1310,7 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 
 	func_8007B170_8A120(sp5C);
 
-	model = type->unk0;
+	model = type->modelDL;
 	if ((typeIndex == ALIEN_PROCESSOR) && (alienInstances[arg0].flags & ALIEN_FLAG_DEAD) && (alienInstances[arg0].flags & ALIEN_FLAG_UNKG)) {
 		model = D_50509D8;
 	}
@@ -6110,7 +6110,7 @@ void func_80088E40_97DF0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s8 arg
 }
 
 s32 func_80088F78_97F28(u8 arg0) {
-	s32 unk0 = alienTypes[alienInstances[arg0].typeIndex].unk0;
+	s32 unk0 = alienTypes[alienInstances[arg0].typeIndex].modelDL;
 	if (((u32)unk0 >> 0x18) == 1) {
 		unk0 = func_80011FAC_12BAC((void *)unk0);
 	} else {
@@ -6162,7 +6162,7 @@ s32 func_8008916C_9811C(u8 arg0, s16 arg1) {
 	s32 sp20;
 	padX = alienInstances[arg0].unkC;
 	sp24 = D_8014DD50[padX].unkC;
-	sp20 = alienTypes[alienInstances[arg0].typeIndex].unk0;
+	sp20 = alienTypes[alienInstances[arg0].typeIndex].modelDL;
 	sp20 = func_80012000_12C00(sp20);
 	return func_80088FFC_97FAC(&sp20, arg1, sp24);
 }

@@ -1361,7 +1361,7 @@ typedef struct {
 } EntityDamageType;
 
 typedef struct {
-	/* 0x00 */ s32 unk0; // Body modifier
+	/* 0x00 */ s32 modelDL;
 	union {
 		/* 0x04 */ u8 pad4[0x4];
 		/* 0x04 */ void *shadowTexture;

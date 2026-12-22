@@ -5476,7 +5476,7 @@ void func_802E4214_328364(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[arg0].unk2C = 2;
 		func_800DF038_EDFE8(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC, 3, 0);
-		sp3C = CreateExplosionChunk(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x40, -8, 0x64, alienTypes[alienInstances[arg0].typeIndex].unk0, 1);
+		sp3C = CreateExplosionChunk(alienInstances[arg0].positionX, alienInstances[arg0].positionY, alienInstances[arg0].positionZ, 0x40, -8, 0x64, alienTypes[alienInstances[arg0].typeIndex].modelDL, 1);
 
 		angle = 0x4000 - alienInstances[arg0].unk6;
 		func_800C80F0_D70A0(0x4000 - alienInstances[arg0].unk6, 0, 0, sp3C);
