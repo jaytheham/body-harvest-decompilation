@@ -1008,7 +1008,7 @@ typedef struct {
 	/* 0x08 */ s16 roll;
 	/* 0x0A */ s16 pitch;
 	union {
-		/* 0x0C */ s16 entityKind;
+		/* 0x0C */ s16 entityKind; // Set to -2 for vehicles
 		struct {
 			/* 0x0C */ u8 unkC0;
 			/* 0x0D */ s8 entityKindLowByte;
@@ -1201,7 +1201,7 @@ typedef struct {
 			/* 0x10 */ s16 velocityY; // Y Velocity, are this and Speed actually a single s32? (US unk10) (src: EXE, high)
 			/* 0x12 */ s16 speed; // Speed (US unk12) (src: EXE, high)
 		};
-		/* 0x10 */ s32 harvesterHitTimer;
+		/* 0x10 */ s32 harvesterHitTimer; // Hit-response countdown stored on the Harvester's parent
 	};
 	/* 0x14 */ s16 targetX; // target x coord (US unk14) (src: EXE, high)
 	/* 0x16 */ s16 targetY; // target y coord (US unk16) (src: EXE, high)
@@ -1258,7 +1258,7 @@ typedef struct {
 	/* 0x3C */ s8 unk3C; // meaning depends on enemy. Processor child AlienType id; siberia boss doodlebug minioncount
 	/* 0x3D */ s8 unk3D; // Processor child alien count to spawn.
 	/* 0x3E */ u8 waveIndex; // (US unk3E) (src: GUESS, high)
-	/* 0x3F */ u8 missionSubjectId;
+	/* 0x3F */ u8 missionSubjectId; // ID used to match mission conditions for this actor
 	/* 0x40 */ s16 waterCounter; // Water counter? (US unk40) (src: EXE, high)
 	/* 0x42 */ s16 pitchOffset;
 	/* 0x44 */ s16 rollOffset;
@@ -1268,7 +1268,7 @@ typedef struct {
 	/* 0x4A */ u8 pad4A;
 	/* 0x4B */ u8 secondaryAnimCounter;
 	/* 0x4C */ s16 modelYOffset;
-	/* 0x4E */ s8 hasClearShot;
+	/* 0x4E */ s8 hasClearShot; // Cached line of sight to the player, with overrides by some behaviors
 	/* 0x4F */ u8 pad4F;
 } AlienInstance; /* size = 0x50 */
 
@@ -1399,7 +1399,7 @@ typedef struct {
 	/* 0x44 */ void *skeletonTemplate; // Shared template for the alien's joint hierarchy, or NULL
 	/* 0x48 */ void (*updateCallback)(u8); // (US unk48) (src: GUESS, medium)
 	/* 0x4C */ void *tickCallback; // (US unk4C) (src: GUESS, medium)
-	/* 0x50 */ s8 walkerTypeIndex;
+	/* 0x50 */ s8 walkerTypeIndex; // Controls leg count, stance width, leg thickness, angular spacing, movement, and which leg renderer to use
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 rushDamage; // Damage done by rush attack(Spyder) (US unk52) (src: GUESS, medium)
 	/* 0x53 */ u8 unk53;
@@ -1413,6 +1413,7 @@ typedef struct {
 	};
 	union {
 		/* 0x60 */ u8 pad60[0x8];
+		// func_800797A4_88754 decodes the preset. func_800A8E18_B7DC8 applies the resulting pickups.
 		/* 0x60 */ u8 dropTableIndex;
 	};
 } AlienType; /* size = 0x68 */
@@ -1680,7 +1681,7 @@ typedef struct {
 	/* 0x0E */ u8 evacuationVehicleIndex;
 	/* 0x0F */ s8 hitPoints;
 	/* 0x10 */ u8 previousHitPoints;
-	/* 0x11 */ s8 civilianZoneIndex;
+	/* 0x11 */ s8 civilianZoneIndex; // Index into the level's civilian zones in D_80146688_155638, or -1
 	union {
 		struct {
 			/* 0x12 */ u8 door1InteriorId;
