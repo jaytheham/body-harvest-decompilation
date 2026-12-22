@@ -884,7 +884,7 @@ void func_800EBE74_FAE24(s16 arg0, s16 arg1, s16 arg2, VehicleInstance *arg3) {
 	D_801575E0.unk0 = 0;
 	D_801575E0.unk4 = 0;
 
-	xOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk5E;
+	xOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetX;
 	yOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk5F;
 	zOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk60;
 
