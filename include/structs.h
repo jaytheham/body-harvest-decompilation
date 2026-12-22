@@ -1368,7 +1368,10 @@ typedef struct {
 	};
 	/* 0x08 */ s32 collisionRadiusSquared;
 	/* 0x0C */ s16 collisionRadius;
-	/* 0x0E */ u8 padE[0x2];
+	union {
+		/* 0x0E */ u8 padE[0x2];
+		/* 0x0E */ s16 frontalArmour;
+	};
 	/* 0x10 */ s16 unk10;
 	/* 0x12 */ s16 unk12;
 	/* 0x14 */ s16 pointsOnDeath; // Points given on death (US unk14) (src: GUESS, high)
