@@ -3120,3 +3120,8 @@ void OnDeathHandlerCrabBoss(u8 arg0)
 		}
 	}
 }
+
+/* Mod: Spyder Queens burst into Mites */
+#define MOD_QUEEN_DEATH ModGreeceQueenDeath
+#define MOD_QUEEN_MITE_TYPE 0x11
+#include "overlay_level/queen_death.inc.h"

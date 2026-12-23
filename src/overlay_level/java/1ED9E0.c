@@ -4063,3 +4063,8 @@ void ModGroundSlammerUpdate(u8 arg0) {
 		slam->charge = MOD_SLAM_CHARGE;
 	}
 }
+
+/* Mod: Spyder Queens burst into Mites */
+#define MOD_QUEEN_DEATH ModJavaQueenDeath
+#define MOD_QUEEN_MITE_TYPE 0x28
+#include "overlay_level/queen_death.inc.h"

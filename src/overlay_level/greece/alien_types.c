@@ -508,7 +508,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0B] */
-	/* Mod: "Spyder Queen", built from type 0x04 */
+	/* Mod: "Spyder Queen", built from type 0x04. Swells up and bursts into Mites when killed (ModGreeceQueenDeath) */
 	{
 		0x9040C48, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -550,7 +550,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x41, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008B190_9A140, /* onDeath */
+		ModGreeceQueenDeath, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0C] */

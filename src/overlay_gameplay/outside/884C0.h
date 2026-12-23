@@ -206,7 +206,9 @@ typedef struct ModAlienLook {
 	u8 g;
 	u8 b;
 	u8 raise; /* how far the body is drawn above its legs' joints; 0 for most types */
+	u8 swell; /* added to scale16 by the end of its death (MOD_QUEEN_SWELL_FRAMES); 0 for most types */
 } ModAlienLook;
+#define MOD_QUEEN_SWELL_FRAMES 45 // how long a Spyder Queen swells before she bursts
 const ModAlienLook *ModGetAlienLook(u8 type);
 const ModAlienLook *ModGetAlienTint(u8 type);
 u8 ModAlienBaseType(u8 type);

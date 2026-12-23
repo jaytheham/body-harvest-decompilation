@@ -101,8 +101,8 @@ u8 D_8013BD40_14ACF0[0x10] = {
 /* Mod: the new alien types, in each level's empty alien type slots (their data is in overlay_level/<level>/alien_types.c).
  * Each is built from an existing alien of the same level, its base type: its body, rig, behaviour and death come from
  * it, with other weapons and stats. Here, per level and type: base type, size in sixteenths (16 = normal) and the colour
- * it is tinted (black = not tinted), then optionally how far the body is raised above its legs. baseType 0 = not a new
- * type. */
+ * it is tinted (black = not tinted), then optionally how far the body is raised above its legs, and how much it swells up
+ * when killed. baseType 0 = not a new type. */
 static const ModAlienLook sModAlienLooks[5][0x30] = {
 	{ /* Greece */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x00 */
@@ -116,7 +116,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x08 */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x09 */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0A */
-		{ 0x04, 26, 0xA0, 0x00, 0xFF }, /* 0x0B Spyder Queen */
+		{ 0x04, 26, 0xA0, 0x00, 0xFF, 0, 14 }, /* 0x0B Spyder Queen */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0C */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0D */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0E */
@@ -199,7 +199,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x09, 24, 0xFF, 0x00, 0x50 }, /* 0x29 Lava Queen */
 		{ 0x0A, 16, 0xFF, 0xFF, 0xFF }, /* 0x2A Doodle Bomb */
 		{ 0x04, 12, 0x96, 0x5A, 0x1E }, /* 0x2B Grenadier */
-		{ 0x04, 26, 0xA0, 0x00, 0xFF }, /* 0x2C Spyder Queen */
+		{ 0x04, 26, 0xA0, 0x00, 0xFF, 0, 14 }, /* 0x2C Spyder Queen */
 		{ 0x03, 24, 0x00, 0x50, 0xFF }, /* 0x2D Scout Captain */
 		{ 0x24, 16, 0x00, 0xC8, 0x64 }, /* 0x2E Gun Doodle */
 		{ 0x03, 10, 0xC8, 0xFF, 0x00 }, /* 0x2F Stinger */
@@ -1481,9 +1481,14 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 		// Mod: new alien types are drawn at their own size
 		const ModAlienLook *modLook = ModGetAlienLook(typeIndex);
 		if ((modLook != NULL) && (modLook->scale16 != 16)) {
-			sp60.unk0 = (sp60.unk0 * modLook->scale16) >> 4;
-			sp60.unk2 = (sp60.unk2 * modLook->scale16) >> 4;
-			sp60.unk4 = (sp60.unk4 * modLook->scale16) >> 4;
+			s32 scale16 = modLook->scale16;
+
+			if ((modLook->swell != 0) && (alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
+				scale16 += ((MOD_QUEEN_SWELL_FRAMES - alienInstances[arg0].unk2C) * modLook->swell) / MOD_QUEEN_SWELL_FRAMES;
+			}
+			sp60.unk0 = (sp60.unk0 * scale16) >> 4;
+			sp60.unk2 = (sp60.unk2 * scale16) >> 4;
+			sp60.unk4 = (sp60.unk4 * scale16) >> 4;
 		}
 		if (modLook != NULL) {
 			sp70.unk2 += modLook->raise >> 2;

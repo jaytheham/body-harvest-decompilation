@@ -106,4 +106,6 @@ extern u8 D_9052AC0[];
 extern Gfx D_9052C10[];
 extern Gfx D_9052C70[];
 
+void ModGreeceQueenDeath(u8 arg0); // Mod
+
 #endif

@@ -2000,7 +2000,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */
-	/* Mod: "Spyder Queen", built from type 0x04 */
+	/* Mod: "Spyder Queen", built from type 0x04. Swells up and bursts into Mites when killed (ModJavaQueenDeath) */
 	{
 		0xA04D438, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -2042,7 +2042,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x41, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008B190_9A140, /* onDeath */
+		ModJavaQueenDeath, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */

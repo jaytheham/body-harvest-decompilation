@@ -160,4 +160,6 @@ extern Vec3s D_802E0CCC_1F99DC;
 extern Vec3s D_802E0CD4_1F99E4;
 extern Vec3s D_802E0CDC_1F99EC;
 
+void ModJavaQueenDeath(u8 arg0); // Mod
+
 #endif
