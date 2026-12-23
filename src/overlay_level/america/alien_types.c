@@ -1589,7 +1589,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x23] */
-	/* Mod: "Rocket Scorpion", built from type 0x0B */
+	/* Mod: "Lightning Scorpion", built from type 0x0B */
 	{
 		0xB04A728, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1680,7 +1680,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x25] */
-	/* Mod: "Flame Scorpion", built from type 0x0C. Its behaviour fires slot 0 as a projectile, so slot 0 keeps the base
+	/* Mod: "Laser Scorpion", built from type 0x0C. Its behaviour fires slot 0 as a projectile, so slot 0 keeps the base
 	 * rocket: fire breath (0x3D, range 1) aims a zero-length shot there and crashes. The huge laser starts fires. */
 	{
 		0xB04A840, /* modelDL */
@@ -2049,7 +2049,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
-	/* Mod: "Bomb Spyder", built from type 0x04 with the burrowing Burrower's body (type 0x08), which has no joints */
+	/* Mod: "Burrower Spyder", built from type 0x04 with the burrowing Burrower's body (type 0x08), which has no joints */
 	{
 		0xB04AD60, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */

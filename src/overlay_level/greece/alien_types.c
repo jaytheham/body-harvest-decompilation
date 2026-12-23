@@ -735,7 +735,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x10] */
-	/* Mod: "Rocketeer", built from type 0x09 */
+	/* Mod: "Laser Sniper", built from type 0x09 */
 	{
 		0x9040D98, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -872,7 +872,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x13] */
-	/* Mod: "Laser Flea", built from type 0x15 */
+	/* Mod: "Rocket Flea", built from type 0x15 */
 	{
 		0x9040A48, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1915,7 +1915,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2A] */
-	/* Mod: "Pyro Sniper", built from type 0x09 */
+	/* Mod: "Shotgun Sniper", built from type 0x09 */
 	{
 		0x9040D98, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */

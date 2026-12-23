@@ -1680,7 +1680,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x25] */
-	/* Mod: "Doodle Bomb", built from type 0x0A. Fires light laser bolts */
+	/* Mod: "Gun Doodle", built from type 0x0A. Fires light laser bolts */
 	{
 		0x5038538, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */

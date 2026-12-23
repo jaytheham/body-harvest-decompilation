@@ -1498,7 +1498,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x21] */
-	/* Mod: "Napalm Bomber", built from type 0x06 */
+	/* Mod: "Lightning Bomber", built from type 0x06 */
 	{
 		0xA04D5F8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1770,7 +1770,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x27] */
-	/* Mod: "Rocket Sniper", built from type 0x26 */
+	/* Mod: "Machine Gun Sniper", built from type 0x26 */
 	{
 		0xA04D740, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1954,7 +1954,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
-	/* Mod: "Grenadier", the Drone Cruiser's body (type 0x0F) walking on Warrior2's legs */
+	/* Mod: "Cruiser Walker", the Drone Cruiser's body (type 0x0F) walking on Warrior2's legs */
 	{
 		0xA04D6D8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
