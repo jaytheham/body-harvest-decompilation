@@ -327,12 +327,12 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x07] */
-	/* Mod: "Kamikaze", built from type 0x0E with the Sniper's body */
+	/* Mod: "Kamikaze", built from type 0x0E with the Sniper's body. Fires the wee laser as it closes in (ModKamikazeUpdate) */
 	{
 		0x9040D98, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0xE10, /* collisionRadiusSquared */
-		0x3C, /* collisionRadius */
+		0x384, /* collisionRadiusSquared */
+		0x1E, /* collisionRadius */
 		{ 0x00, 0x0A }, /* frontalArmour */
 		0xA, /* sideArmour */
 		0xA, /* rearArmour */
@@ -345,21 +345,21 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* gun1Y */
 		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* weapon2 */
+		0xD, /* weapon2 */
 		0x0, /* gun2X */
-		0xFFFC, /* gun2Y */
-		0x78, /* gun2Z */
+		0x15, /* gun2Y */
+		0x2A, /* gun2Z */
 		0x1C2, /* mass */
-		0x69, /* unk34 */
-		0x4B, /* unk36 */
-		0x5E, /* collisionHeight */
-		0x8, /* unk3A */
+		0x35, /* unk34 */
+		0x26, /* unk36 */
+		0x47, /* collisionHeight */
+		0x10, /* unk3A */
 		0x800, /* maxAimPitch */
 		0x10, /* acceleration */
 		0xE0, /* unk40 */
 		0x200, /* unk42 */
 		(void *)D_8003B540_3C140, /* skeletonTemplate */
-		func_80093438_A23E8, /* unk48 */
+		ModKamikazeUpdate, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x0, /* walkerTypeIndex */
 		0x64, /* unk51 */
@@ -1823,7 +1823,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
-	/* Mod: "Giant Flea", built from type 0x0D */
+	/* Mod: "Giant Flea", built from type 0x0D. Jumps 3 times as far (MOD_GIANT_FLEA_JUMP in 18D7E0.c) */
 	{
 		0x9040A88, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1852,7 +1852,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x3C, /* unk3A */
 		0x0, /* maxAimPitch */
 		0x80, /* acceleration */
-		0x140, /* unk40 */
+		0x240, /* unk40 */
 		0x200, /* unk42 */
 		(void *)D_8003B470_3C070, /* skeletonTemplate */
 		func_802D7FC0_190AD0, /* unk48 */
@@ -2053,12 +2053,12 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
-	/* Mod: "Twin Flea", built from type 0x15 */
+	/* Mod: "Twin Flea", built from type 0x15 on legs of its own, the Gun Flea's at 2/3 size (walker type 9) */
 	{
 		0x9040A48, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x19A1, /* collisionRadiusSquared */
-		0x51, /* collisionRadius */
+		0xC40, /* collisionRadiusSquared */
+		0x38, /* collisionRadius */
 		{ 0x00, 0x19 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x19, /* rearArmour */
@@ -2067,18 +2067,18 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x00, /* pad17 */
 		NULL, /* unk18 */
 		0x56, /* weapon1 */
-		0xFFDC, /* gun1X */
-		0x3F, /* gun1Y */
-		0x5A, /* gun1Z */
+		0xFFEC, /* gun1X */
+		0x23, /* gun1Y */
+		0x33, /* gun1Z */
 		0x0, /* unk26 */
 		0, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0xC8, /* mass */
-		0x10, /* unk34 */
-		0x11, /* unk36 */
-		0x36, /* collisionHeight */
+		0xB, /* unk34 */
+		0xB, /* unk36 */
+		0x24, /* collisionHeight */
 		0x50, /* unk3A */
 		0x0, /* maxAimPitch */
 		0x10, /* acceleration */
@@ -2087,12 +2087,12 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		(void *)D_8003B520_3C120, /* skeletonTemplate */
 		func_802D8BAC_1916BC, /* unk48 */
 		(void *)func_800873A8_96358, /* unk4C */
-		0x3, /* walkerTypeIndex */
+		0x9, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x8043E, /* unk54 */
-		0x2F, /* unk58 */
+		0x1F, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D8D84_191894, /* onDeath */

@@ -101,7 +101,8 @@ u8 D_8013BD40_14ACF0[0x10] = {
 /* Mod: the new alien types, in each level's empty alien type slots (their data is in overlay_level/<level>/alien_types.c).
  * Each is built from an existing alien of the same level, its base type: its body, rig, behaviour and death come from
  * it, with other weapons and stats. Here, per level and type: base type, size in sixteenths (16 = normal) and the colour
- * it is tinted (black = not tinted). baseType 0 = not a new type. */
+ * it is tinted (black = not tinted), then optionally how far the body is raised above its legs. baseType 0 = not a new
+ * type. */
 static const ModAlienLook sModAlienLooks[5][0x30] = {
 	{ /* Greece */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x00 */
@@ -111,7 +112,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x04 */
 		{ 0x03, 12, 0xFF, 0xDC, 0x00 }, /* 0x05 Hornet */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x06 */
-		{ 0x0E, 12, 0xFF, 0x78, 0x00 }, /* 0x07 Kamikaze */
+		{ 0x0E,  6, 0xFF, 0x78, 0x00, 24 }, /* 0x07 Kamikaze: raised so that its legs come out of the bottom */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x08 */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x09 */
 		{ 0x00,  0, 0x00, 0x00, 0x00 }, /* 0x0A */
@@ -149,7 +150,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x09, 24, 0xFF, 0x3C, 0x00 }, /* 0x2A Pyro Sniper */
 		{ 0x0A, 20, 0x00, 0xC8, 0x64 }, /* 0x2B Gun Doodle */
 		{ 0x06, 32, 0x00, 0x8C, 0x00 }, /* 0x2C Smart Bomber */
-		{ 0x15, 13, 0xFF, 0xC8, 0x78 }, /* 0x2D Twin Flea */
+		{ 0x15,  9, 0xFF, 0xC8, 0x78 }, /* 0x2D Twin Flea */
 		{ 0x03, 10, 0xC8, 0xFF, 0x00 }, /* 0x2E Stinger */
 		{ 0x04, 12, 0xFF, 0xFF, 0x00 }, /* 0x2F Spyder Gunner */
 	},
@@ -1483,6 +1484,9 @@ s32 func_8007B9CC_8A97C(u8 arg0) {
 			sp60.unk0 = (sp60.unk0 * modLook->scale16) >> 4;
 			sp60.unk2 = (sp60.unk2 * modLook->scale16) >> 4;
 			sp60.unk4 = (sp60.unk4 * modLook->scale16) >> 4;
+		}
+		if (modLook != NULL) {
+			sp70.unk2 += modLook->raise >> 2;
 		}
 	}
 

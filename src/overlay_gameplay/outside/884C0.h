@@ -205,6 +205,7 @@ typedef struct ModAlienLook {
 	u8 r;
 	u8 g;
 	u8 b;
+	u8 raise; /* how far the body is drawn above its legs' joints; 0 for most types */
 } ModAlienLook;
 const ModAlienLook *ModGetAlienLook(u8 type);
 const ModAlienLook *ModGetAlienTint(u8 type);

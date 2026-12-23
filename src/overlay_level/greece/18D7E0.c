@@ -1507,6 +1507,12 @@ void func_802D775C_19026C(u8 arg0) {
 	}
 }
 
+/* Mod: the Giant Flea jumps 3 times as far as it did (about 360 units, not 120): higher here, and faster by its
+ * defaultSpeed. It may also be 3 times as far above the ground before it is destroyed. */
+#define MOD_GIANT_FLEA 0x28
+#define MOD_GIANT_FLEA_JUMP 0x280
+#define MOD_GIANT_FLEA_MAX_HEIGHT 0x384
+
 // Flea behavior helper
 s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	s32 sp24;
@@ -1518,7 +1524,8 @@ s32 func_802D7D08_190818(u8 arg0, s32 arg1, s32 arg2) {
 	alien->pitch = func_8009395C_A290C(arg0, alien->facing);
 	alien->roll = func_8009395C_A290C(arg0, alien->facing + 0x4000);
 
-	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) + 0x12C) < alien->positionY) {
+	if (((GetTerrainHeightFixed(alien->positionX, alien->positionZ) >> 8) +
+		((alien->typeIndex == MOD_GIANT_FLEA) ? MOD_GIANT_FLEA_MAX_HEIGHT : 0x12C)) < alien->positionY) {
 		func_80088760_97710(alien);
 	}
 
@@ -1584,7 +1591,7 @@ void func_802D7FC0_190AD0(u8 arg0) {
 		alien->positionY = alien->unk48;
 		alien->unk48 = 0;
 	} else {
-		sp34 = func_802D7D08_190818(arg0, 0x14, 0x180);
+		sp34 = func_802D7D08_190818(arg0, 0x14, (alien->typeIndex == MOD_GIANT_FLEA) ? MOD_GIANT_FLEA_JUMP : 0x180);
 	}
 
 	if (alien->collisionFlags & 8) {

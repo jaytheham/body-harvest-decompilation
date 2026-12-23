@@ -3279,6 +3279,37 @@ void func_80094BE0_A3B90(u8 arg0)
 
 #pragma weak func_80092A50_A1A00_WordArgs = func_80092A50_A1A00
 
+#define MOD_KAMIKAZE_RANGE 0x7D0
+#define MOD_KAMIKAZE_RELOAD 0x28
+#define MOD_KAMIKAZE_BASE_RANGE 0x1F4
+
+/* Mod: Greece's Kamikaze. It behaves like the alien it is built from, and also fires its second weapon as it runs at the
+ * player. The base behaviour only fires that weapon close to a vehicle, and never at Adam, so those shots are left to
+ * it. The shots are timed by unk26, to leave the base behaviour's attack timer (unk1E) alone. */
+void ModKamikazeUpdate(u8 arg0) {
+	AlienInstance *alien = &alienInstances[arg0];
+	s32 distance;
+	s16 attackTimer;
+
+	if (alien->unk26 != 0) {
+		alien->unk26--;
+	} else {
+		distance = func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien);
+		if ((distance < MOD_KAMIKAZE_RANGE) &&
+			((D_80052B34->typeIndex == VEHICLE_ADAM) || (distance >= MOD_KAMIKAZE_BASE_RANGE)) &&
+			(func_80084FE8_93F98(arg0, 0x800) != 0)) {
+			attackTimer = alien->unk1E;
+			alien->unk1E = 0;
+			if (func_800871CC_9617C(arg0, 1, 0x14) != 0) {
+				alien->unk26 = MOD_KAMIKAZE_RELOAD;
+			}
+			alien->unk1E = attackTimer;
+		}
+	}
+
+	func_80093438_A23E8(arg0);
+}
+
 #define MOD_GUNNER_RANGE 0x7D0
 #define MOD_GUNNER_BURST 3
 #define MOD_GUNNER_BURST_WAIT 8
