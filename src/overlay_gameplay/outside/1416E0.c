@@ -1381,7 +1381,7 @@ void func_80135D44_144CF4(s32 arg0, s32 arg1, s32 arg2, f32 arg3)
 	s32 x;
 	s32 y;
 	s32 z;
-	if (arg3 != 0.0f)
+	if (arg3 != 0.0f && sceneTicks != 0)
 	{
 		x = BH_ABS((arg0 / 4) - D_80047954);
 		y = BH_ABS((arg1 / 4) - D_80047958);

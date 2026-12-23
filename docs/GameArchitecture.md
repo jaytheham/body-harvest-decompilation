@@ -75,11 +75,36 @@ On each received retrace,
 - Determines whether to produce another game frame. It requires fewer than two
   pending graphics tasks and enough retraces since the previous produced frame.
 
-The interval is 3 retraces when `D_80052ACA` is 0, 2, 4, or 5, except gameplay
-mode 6 uses 2; otherwise it is 1. Gameplay modes 0, 4, 7, 14, and 16 override
+The interval is `outdoorFrameInterval` (3 or 2 retraces, the pause menu's FPS cap)
+when `D_80052ACA` is 0, 2, 4, or 5, except gameplay mode 6 uses 2; otherwise it is 1. Gameplay modes 0, 4, 7, 14, and 16 override
 this to 1. Finally, nonzero `D_80052ACC` overrides it to 2. Thus refresh rate and
 game-frame rate are not necessarily the same: a three-retrace interval is about
 20 frames/second on NTSC, before any additional stalls.
+
+### Ticks and frames outdoors
+
+Outdoor game logic does not follow the frame rate. It runs in ticks of 1/20 s on
+NTSC and PAL, counted in retraces by `CountDueTicks` (end of
+[CFE30.c](src/overlay_gameplay/outside/CFE30.c)). Each frame of
+[doOutsideGameplayLoop](src/overlay_gameplay/outside/7F220.c) runs the ticks that
+are due:
+
+- One tick: `RunOutsideTick`, which is a whole retail frame. Its scene is drawn
+  between the previous tick's camera and object poses and this one's.
+- Two or three (a slow frame): the earlier ones skip the scene, and their display
+  lists are dropped. Past three, the game slows down.
+- None: the last tick's scene is drawn again and its HUD display list is replayed.
+
+Code reached from `DrawScene` that changes state must use `sceneTicks`, the number
+of ticks that the draw stands for, and change nothing when it is 0. The loop samples
+the controllers itself, once per tick. The map, inventory, interiors and save beacons
+run their own frames inside one tick, at their own rate.
+
+Anything that moves needs to be in `PoseScene`, or it steps at 20 Hz while the camera
+moves smoothly. That covers the camera, aliens, vehicles, projectiles, the player, and
+the one building that cutscenes or Java's missions move. Things that keep a velocity
+are drawn back along it with `GetPoseLagStep` instead: jet streams, debris, spurts, rain,
+snow, beacons and Greece's birds. Other effects still step.
 
 ### One produced frame
 

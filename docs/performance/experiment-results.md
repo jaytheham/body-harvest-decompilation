@@ -820,3 +820,7 @@ Mean milliseconds per frame on a PAL N64 at 2× terrain, widescreen and antialia
 | Greece boss | 32.6 → 34.6 | 52.2 → 48.0 |
 
 Only the standard demo is there, with both under 33.3 ms in 97% of its frames. The game's speed follows its frame rate, so the three-field cap stays and presentation is still at most 16.67 FPS on PAL. What is left of the exact savings found on the RDP is small: about 0.7 ms of repeated state, and part of the 0.9 ms color clear.
+
+### Applied - 20 Hz outdoor logic at any frame rate
+Run outdoor logic in 1/20 s ticks on NTSC and PAL, blend the scene between ticks, and replace the 1 VI cap with a 2 VI one (30/25 FPS).\
+In the NTSC Greece demo in ares (ticks 230 to 780), mean CPU preparation rose from 29.01 to 30.06 ms/frame at 3 VI. At 2 VI it was 28.20 ms for frames with a tick and 27.96 ms for frames that only redraw. With at most one tick per frame, alien and vehicle state matched the previous build byte for byte at ticks 245, 280, 400, 600 and 800. Not measured on hardware. US builds with `SC64_PROFILE` no longer pass the memory check: the larger outdoor code crosses an 8 KiB data cache padding step, and the Comet's menu models then end 0x2500 bytes past the start of the Z-buffer. EU profiling builds still fit.

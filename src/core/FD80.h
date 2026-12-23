@@ -24,6 +24,8 @@ extern s32 widescreenEnabled;
 /* FPS counter in the top left of outside gameplay (pause menu option, not saved). */
 extern s32 showFpsEnabled;
 extern s16 outdoorFrameInterval;
+extern s32 outdoorSamplesInput;
+extern s32 frameInputSampled;
 
 /* Outdoor terrain distance, saved globally and limited by available RDRAM. */
 extern s32 terrainDistanceMultiplier;

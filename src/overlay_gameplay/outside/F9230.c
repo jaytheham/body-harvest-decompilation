@@ -1916,7 +1916,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			sp9C[2] = 0x100;
 			sp9C[0] = sp9C[1] = sp9C[2];
 			if ((D_80157600.unk40C == 0x38) && (func_800EB9B4_FA964(&D_80157600) == 3)) {
-				if (powerupTimer == 0) {
+				if (powerupTimer == 0 && sceneTicks != 0) {
 					func_800D0614_DF5C4(D_80052B34->positionX, D_80052B34->positionY + 0x36, D_80052B34->positionZ, 0x55, 0xFA, 0xA0, 0x50,
 						0);
 					func_80001144_1D44(0x14, 0, 5);
@@ -1933,7 +1933,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			if (powerupTimer > 0) {
 				powerupTimer = powerupTimer;
 				if (gameplayMode == GAMEPLAY_MODE_NORMAL) {
-					powerupTimer--;
+					powerupTimer -= MIN(powerupTimer, sceneTicks);
 				}
 			}
 			if (powerupTimer >= 6) {

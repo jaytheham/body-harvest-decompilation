@@ -227,6 +227,22 @@ void func_800E82AC_F725C(Unk80052B2C *arg0)
 	D_801493B4 = D_801493C4 << 8;
 }
 
+/*
+ * Writes the view and projection of the scripted and debug cameras for the frame again. The frame's lists already load
+ * them, unless func_800E82AC_F725C has not run for it.
+ */
+void WriteScriptedCameraMatrices(s32 load) {
+	guLookAt((Mtx *)(D_8005BB20 + 0x200), D_80157580, D_80157582, D_80157584, D_80157586, D_80157588, D_8015758A,
+		0.0f, 1.0f, 0.0f);
+	if (load) {
+		guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, GAMEPLAY_ASPECT_RATIO,
+			D_80157574, (f32)D_80157576 * terrainDistanceMultiplier, 1.0f);
+		gSPPerspNormalize(displayListCursor++, D_801493D6);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+	}
+}
+
 // updateCamera?
 void func_800E87C8_F7778(void) {
 	func_800B33BC_C236C((s16)(-D_8004794E));

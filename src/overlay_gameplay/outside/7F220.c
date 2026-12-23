@@ -320,7 +320,7 @@ void func_80070CC0_7FC70(void) {
 	func_800069FC_75FC();
 
 	if (cullDisabled != 3 && D_8004DC60 != 0) {
-		D_8004DC60 -= 1;
+		D_8004DC60 = MAX(D_8004DC60 - sceneTicks, 0);
 	}
 
 	if (D_8004DC60 != 0) {
@@ -388,15 +388,22 @@ void func_80071148_800F8(u8 arg0, u8 arg1) {
 // US func_80071178_80128 (src: GUESS, medium)
 // EU func_800711A8_80C88
 void ApplyPlayerHurtFlash(void) {
-	if ((s32) D_80149449 > 0) {
+	s32 ticks = sceneTicks;
+
+	if (ticks == 0) {
+		if ((D_80149449 > 0) && (D_8014944A > 0) && (D_80149448 == 1)) {
+			SetObjectFlashFog(0xBE, 0xBE, 0xFF);
+		}
+		return;
+	}
+
+	while (ticks-- && ((s32) D_80149449 > 0)) {
 		if ((s32) D_8014944A > 0) {
-			if (D_80149448 == 1) {
+			if ((D_80149448 == 1) && (ticks == 0)) {
 				SetObjectFlashFog(0xBE, 0xBE, 0xFF);
-				D_8014944A -= 1;
-				return;
 			}
 			D_8014944A -= 1;
-			return;
+			continue;
 		}
 		if (D_80149448 == 1) {
 			D_80149449 -= 1;
@@ -424,7 +431,8 @@ extern u32 sc64SimulationStages[6];
 #define RECORD_SIMULATION_STAGE(index) ((void)0)
 #endif
 
-void DrawScene(void)
+/* Draws everything up to the HUD. Returns 0 if it ran out of graphics memory; the frame then has no HUD either. */
+static s32 DrawSceneWorld(void)
 {
 	s32 saved[3];
 	s32 offset;
@@ -464,13 +472,13 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DrawLegs();
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
@@ -482,7 +490,7 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if (D_80052ACA != GAME_PHASE_BOSS)
@@ -492,20 +500,20 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DisplayVehicles(0);
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DisplayDeadVehicles();
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if (cullDisabled != 0)
@@ -515,7 +523,7 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if ((D_80052ACA != GAME_PHASE_BOSS) || (currentLevel == LEVEL_COMET))
@@ -545,14 +553,14 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DrawComplexObjects();
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if (currentLevel == LEVEL_COMET)
@@ -566,21 +574,21 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DisplayBeacons();
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DisplaySignposts();
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if (cullDisabled == 0)
@@ -616,14 +624,14 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DisplayFXUnderWater();
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	/* No boss arena shows the water surface. */
@@ -634,14 +642,14 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DisplayGates();
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if (D_80052ACA != GAME_PHASE_BOSS)
@@ -651,7 +659,7 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	if (D_80052ACB != 2)
@@ -661,7 +669,7 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	gSPDisplayList(displayListCursor++, D_80031230);
@@ -670,15 +678,45 @@ void DrawScene(void)
 
 	if (D_80052ACB == 2)
 	{
-		return;
+		return 0;
 	}
 
 	DrawGhostTarget();
 
 	if (D_80052ACB == 2)
 	{
+		return 0;
+	}
+
+	return 1;
+}
+
+void DrawScene(void)
+{
+	s32 complete = 1;
+
+	if (!sceneSkipped)
+	{
+		complete = DrawSceneWorld();
+	}
+	else if (D_80052B34->typeIndex == VEHICLE_ADAM && D_801493E0 != 0)
+	{
+		/* Drawing the player has this effect, which the simulation relies on (RoundPlayerPosition). */
+		MoveVehicleY(D_80052B34, 0.0f);
+		MoveVehicleZ(D_80052B34, 0.0f);
+	}
+	EndScenePoses();
+	hudReplay.start = NULL;
+	if (!complete)
+	{
 		return;
 	}
+	if (sceneTicks == 0)
+	{
+		ReplayHud();
+		return;
+	}
+	MarkHudStart();
 
 	gSPViewport(displayListCursor++, K0_TO_PHYS(currentViewport));
 	guPerspective((void *)(D_8005BB20 + 0x140), &D_801493D6, (f32)D_80149404, GAMEPLAY_ASPECT_RATIO, 10.0f, 10000.0f, 1.0f);
@@ -809,16 +847,481 @@ static void BossBenchmarkInput(void) {
 }
 #endif
 
+/* The sky counts the letterbox bars down by sceneTicks, so a skipped scene can leave it out. */
+static void DrawTickSky(void)
+{
+	if (!sceneSkipped)
+	{
+		func_80070CC0_7FC70();
+	}
+}
+
+/* One tick of the game: input, camera, scene, simulation and HUD, as a retail frame did it. Returns 1 to leave the level. */
+static s32 RunOutsideTick(void)
+{
+	s32 exitFlag = 0;
+	s32 frames = submittedFrameCount;
+	s32 xxx;
+
+	hudReplay.start = NULL;
+#ifdef BOOT_TO_BOSS
+	BossBenchmarkInput();
+#endif
+	sceneryScanGeneration++;
+	if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
+	{
+		currentControllerStates[0].button = 0;
+		currentControllerStates[0].stick_x = 0;
+		currentControllerStates[0].stick_y = 0;
+	}
+	ClearHeldButtons(0x1000, 0);
+	if (cullDisabled == 2)
+	{
+		ClearHeldButtons(0xDF03, 1);
+	}
+	else
+	{
+		ClearHeldButtons(0xDF3F, 1);
+	}
+	func_80070BFC_7FBAC();
+	func_800BC2F8_CB2A8(D_80052B34->positionX, D_80052B34->positionZ);
+	if (D_801493E6 != 0)
+	{
+		if (beaconsDeployed == 0)
+		{
+			RunLevelMissionFunction(0x15, 0);
+			D_801493E6 = 0;
+		}
+	}
+	if (showDemoText == 1)
+	{
+		SetRainbowTextColor();
+		drawText("%Y", -12);
+		drawText("%@Demo", 15, 0);
+	}
+	if (isButtonNewlyPressed(CONTROLLER_TWO, BUTTON_R))
+	{
+		openCurrentStageGate();
+	}
+	tickRanScene = IsTickedMode();
+	switch (gameplayMode)
+	{
+	case GAMEPLAY_MODE_PAUSE_MENU:
+
+	case GAMEPLAY_MODE_DIALOGUE:
+		setRandomSeed(0xFACADE);
+		func_800E87C8_F7778();
+		BeginScenePoses();
+		DrawTickSky();
+		func_800720B8_81068();
+		func_800A140C_B03BC();
+		DrawTickText();
+		break;
+
+	case GAMEPLAY_MODE_UNKB:
+		func_800F0094_FF044();
+		DrawTickSky();
+		func_800E87C8_F7778();
+		BeginScenePoses();
+		func_80071F28_80ED8();
+		func_800A140C_B03BC();
+		DrawTickText();
+		if (!sceneSkipped)
+		{
+			GenerateVehicleShadow();
+		}
+		D_80052A8C++;
+		break;
+
+	case GAMEPLAY_MODE_NORMAL:
+		func_800E87C8_F7778();
+		BeginScenePoses();
+		DrawTickSky();
+		func_80071F28_80ED8();
+		func_800A140C_B03BC();
+		DrawTickText();
+		if (!sceneSkipped)
+		{
+			GenerateVehicleShadow();
+		}
+		D_80052A8C++;
+		break;
+
+	case GAMEPLAY_MODE_LEVEL_START_CUTSCENE:
+		RunQueuedCallbacks();
+		func_800F0094_FF044();
+		func_800E72A0_F6250();
+		func_800BD8B8_CC868();
+		OpenPauseMenuIfStartPressed();
+		DrawTickSky();
+		func_800E87C8_F7778();
+		BeginScenePoses();
+		D_80052B34 = D_80052B2C->vehicle;
+		D_80149440 = D_80052B2C->vehicleIndex;
+		DrawScene();
+		func_800A140C_B03BC();
+		DrawTickText();
+		if (!sceneSkipped)
+		{
+			GenerateVehicleShadow();
+		}
+		D_80052A8C++;
+		break;
+
+	case GAMEPLAY_MODE_END_OF_LEVEL:
+		setRandomSeed(0xFACADE);
+		func_800E87C8_F7778();
+		BeginScenePoses();
+		DrawTickSky();
+		func_800720B8_81068();
+		func_800A140C_B03BC();
+		DrawTickText();
+		if (D_8013D580_14C530 != 0)
+		{
+			gameplayMode = GAMEPLAY_MODE_NORMAL;
+			D_8013D580_14C530 = 0;
+			D_80048170 = 0;
+			D_8004816E = D_80048170;
+			D_80048176 = 0;
+		}
+		break;
+
+	case GAMEPLAY_MODE_LEVEL_MAP:
+		PlayMapMusic();
+		func_8009811C_A70CC();
+		UpdateLevelTimer((s16)1);
+		if (D_80052550 != 0)
+		{
+			gameplayMode = GAMEPLAY_MODE_INSIDE;
+			D_80052550 = 0;
+		}
+		else
+		{
+			if (D_80052B34->typeIndex == VEHICLE_ADAM)
+			{
+				if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)
+				{
+					if (D_80159300 == 0)
+					{
+						func_800EA5B8_F9568();
+						func_800EA434_F93E4();
+					}
+				}
+			}
+		}
+		pauseMenuAlpha = 0;
+		break;
+
+	case GAMEPLAY_MODE_INVENTORY:
+		PlayInventoryMusic();
+		guess_displayInventory();
+		if (D_80052550 != 0)
+		{
+			gameplayMode = GAMEPLAY_MODE_INSIDE;
+			D_80052550 = 0;
+		}
+		else
+		{
+			func_80116784_125734();
+		}
+		pauseMenuAlpha = 0;
+		break;
+
+	case GAMEPLAY_MODE_INSIDE:
+		func_80008C18_9818();
+		func_800EA5B8_F9568();
+		RunInsideGameplay();
+		func_800BED0C_CDCBC();
+		func_800EA434_F93E4();
+		func_80116784_125734();
+		FindBuildingDoorForInterior();
+		func_80117F34_126EE4();
+		func_800EC330_FB2E0();
+		if (D_80047968 != 0)
+		{
+			cullDisabled = 0;
+			D_8004DC60 = 0;
+		}
+		currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->positionX, D_80052B34->positionZ);
+		SetCurrentShieldWallBounds();
+		GiveDelayedPowerUps();
+		func_80115A74_124A24();
+		UpdateLevelTimer((s16)1);
+		if (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING)
+		{
+			exitFlag = 1;
+		}
+		break;
+
+	case GAMEPLAY_MODE_LEVEL_ENDING:
+		D_800476A2 = 1;
+		func_800E87C8_F7778();
+		BeginScenePoses();
+		DrawTickSky();
+		func_80071F28_80ED8();
+		func_800A140C_B03BC();
+		DrawTickText();
+		if (!sceneSkipped)
+		{
+			GenerateVehicleShadow();
+		}
+		D_80052A8C++;
+		if (D_80052AD4-- <= 0)
+		{
+			exitFlag = 1;
+		}
+		if (D_80052AD4 == 30)
+		{
+			HideHudPanels();
+		}
+		if (transitionRequest == 2)
+		{
+			if (D_80052AD4 < 20)
+			{
+				xxx = ((-D_80052AD4) * 13) + 260;
+				func_800E35E0_F2590((u8)((xxx >= 256) ? 0xFF : xxx));
+			}
+		}
+		if ((D_80159320 << 4) < 0)
+		{
+			drawText("%C%@UNLUCKY ANDREW!", 0xFF, 0, 0, 0x80, 5);
+		}
+		break;
+
+	case GAMEPLAY_MODE_SAVE_BEACON:
+
+	case GAMEPLAY_MODE_UNK5:
+
+	case GAMEPLAY_MODE_LOADING_LEVEL:
+
+	case GAMEPLAY_MODE_UNK8:
+
+	case GAMEPLAY_MODE_FRONTEND:
+
+	case GAMEPLAY_MODE_UNKE:
+
+	case GAMEPLAY_MODE_LEVEL_ENDED:
+		break;
+	}
+
+	D_80052AD8++;
+	if ((gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL) && (D_80052AD0 == 0))
+	{
+		gameplayMode = GAMEPLAY_MODE_LEVEL_ENDING;
+	}
+	if (submittedFrameCount != frames)
+	{
+		/* The map, an interior or a save beacon ran frames of its own: the display lists are now for a new frame. */
+		tickRanScene = 0;
+	}
+	return exitFlag;
+}
+
+/* The rest of a tick, which retail did after finishing the frame's display lists. */
+static void FinishOutsideTick(void)
+{
+	s32 gfxUsed;
+	s32 dx;
+	s32 dz;
+	s16 angle;
+
+	func_80073B78_82B28();
+	if (gameplayMode != GAMEPLAY_MODE_LEVEL_MAP)
+	{
+		if ((D_801493D8 == 1) || (D_801493D8 == 2))
+		{
+			func_800E7B20_F6AD0(D_80052B34, D_801493D8);
+		}
+		if (gameplayMode == GAMEPLAY_MODE_NORMAL)
+		{
+			if (((D_80159320 << 13) < 0) && D_80158FF4 != 0)
+			{
+				dx = ((D_80052B2C->unk0 - D_80052B2C->unkC) / 4);
+				dz = ((D_80052B2C->unk8 - D_80052B2C->unk14) / 4);
+				gfxUsed = sqrtf((dx * dx) + (dz * dz));
+				dx = ((D_80052B2C->unk0 - D_80158FF4[0]) / 4);
+				dz = ((D_80052B2C->unk8 - D_80158FF4[2]) / 4);
+				dz = (s32)sqrtf((f32)((dx * dx) + (dz * dz)));
+				angle = Atan2s(dz, D_80052B2C->unk4 - ((f32)D_80158FF4[1]));
+				D_801493DA = -((gfxUsed * ((f64)(f32)sins((u16)angle) / 32768)) / ((f64)(f32)sins((u16)(0x4000 - angle)) / 32768));
+				D_801493D0 = 1;
+			}
+			else
+			{
+				D_801493DA = D_801493DA - (D_801493DA >> 2);
+				D_801493D0 = 0;
+			}
+		}
+	}
+}
+
+/* Draws the last tick's scene again, exactly on that tick. Nothing that the simulation uses may change here. */
+static void RedrawOutsideScene(void)
+{
+	u32 seed = D_800476C0;
+
+	func_80070BFC_7FBAC();
+	if (gameplayMode == GAMEPLAY_MODE_PAUSE_MENU || gameplayMode == GAMEPLAY_MODE_DIALOGUE ||
+		gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL)
+	{
+		setRandomSeed(0xFACADE);
+	}
+	sceneTicks = 0;
+	BeginScenePoses();
+	func_80070CC0_7FC70();
+	if (cullDisabled != 0)
+	{
+		WriteScriptedCameraMatrices(1);
+	}
+	DrawScene();
+	D_800476C0 = seed;
+}
+
+/* Runs a tick without drawing the scene, and drops the display lists that the rest of it makes. */
+static void RunSkippedTick(void)
+{
+	Gfx *list = displayListCursor;
+	Gfx *lines = D_8005BB30;
+	Vtx *vertices = vertexCursor;
+	Mtx *matrices = matrixCursor;
+
+	sceneSkipped = 1;
+	RunOutsideTick();
+	FinishOutsideTick();
+	sceneSkipped = 0;
+
+	if (tickRanScene)
+	{
+		displayListCursor = list;
+		D_8005BB30 = lines;
+		vertexCursor = vertices;
+		matrixCursor = matrices;
+	}
+}
+
+/* Finishes the frame's display lists. */
+static void FinishOutsideFrame(s32 *maxGfxDl)
+{
+	s32 gfxUsed;
+
+	func_8011DBA0_12CB50();
+	BeginLegacyLinePass();
+	func_80070BFC_7FBAC();
+	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
+	gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
+	gDPPipeSync(displayListCursor++);
+	if (D_8004DC60 != 0)
+	{
+		gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, D_8004DC60, displayWidth, screenHeight - D_8004DC60);
+	}
+	else
+	{
+		gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, displayWidth, screenHeight);
+	}
+	gDPSetColorImage(displayListCursor++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(D_8005BB48[D_80031B84_32784]));
+	gSPDisplayList(displayListCursor++, D_800311D0);
+	gSPDisplayList(displayListCursor++, D_80031200);
+	SetWorldFog();
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_LINE2);
+	guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, GAMEPLAY_ASPECT_RATIO,
+		D_80157574, D_80157576 * terrainDistanceMultiplier, 1.0f);
+	gSPPerspNormalize(displayListCursor++, D_801493D6);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
+	gSPBranchList(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0xE380));
+	gDPFullSync(D_8005BB30++);
+	gSPEndDisplayList(D_8005BB30++);
+	D_80052ACB = 0;
+	gfxUsed = ((s32)((((u32)displayListCursor) - ((u32)D_8005BB20)) - 0x280)) >> 3;
+	if (gfxUsed >= 0x1C21)
+	{
+		D_80052ACB = 2;
+	}
+	else if (gfxUsed >= 0x1AB9)
+	{
+		D_80052ACB = 1;
+	}
+	if (D_80149380 != 0)
+	{
+		D_80149384 += gfxUsed;
+	}
+	if (maxGfxDl[3] < gfxUsed)
+	{
+		maxGfxDl[3] = gfxUsed;
+	}
+	gfxUsed = ((s32)((((u32)D_8005BB30) - ((u32)D_8005BB20)) + ((s32)0xFFFF1C80))) >> 3;
+	if (D_80149380 != 0)
+	{
+		D_80149388 += gfxUsed;
+	}
+	if (maxGfxDl[2] < gfxUsed)
+	{
+		maxGfxDl[2] = gfxUsed;
+	}
+	gfxUsed = ((s32)((((u32)vertexCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFF0B00))) >> 4;
+	if (gfxUsed >= 0xED9)
+	{
+		D_80052ACB = 2;
+	}
+	else if (gfxUsed >= 0xE1B)
+	{
+		D_80052ACB = 1;
+	}
+	if (D_80149380 != 0)
+	{
+		D_8014938C += gfxUsed;
+	}
+	if (maxGfxDl[1] < gfxUsed)
+	{
+		maxGfxDl[1] = gfxUsed;
+	}
+	gfxUsed = ((s32)((((u32)matrixCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFE1D80))) >> 6;
+	if (gfxUsed >= 0x123)
+	{
+		D_80052ACB = 2;
+	}
+	else if (gfxUsed >= 0x115)
+	{
+		D_80052ACB = 1;
+	}
+	if (D_80149380 != 0)
+	{
+		D_80149390 += gfxUsed;
+	}
+	if (maxGfxDl[0] < gfxUsed)
+	{
+		maxGfxDl[0] = gfxUsed;
+	}
+	if (D_80149380 != 0)
+	{
+		D_80149380--;
+		if (D_80149380 == 0)
+		{
+			D_80149394 = 300;
+		}
+	}
+	if (currentControllerStates[CONTROLLER_TWO].button & BUTTON_Z)
+	{
+		if (D_80149380 == 0)
+		{
+			D_80149380 = 100; // For the next 100 frames, add the per-frame usage to:
+			D_80149394 = 0;
+			D_80149384 = 0; // graphics display-list commands
+			D_80149388 = 0; // line-list commands
+			D_8014938C = 0; // vertices
+			D_80149390 = 0; // matrices
+		}
+	}
+}
+
 // US 800720F4_810A4
 void doOutsideGameplayLoop(void)
 {
-	s32 gfxUsed;
 	s32 exitFlag;
-	s32 dx;
-	s32 dz;
-	s32 xxx;
-	s16 angle;
-	s32 brightness;
+	s32 ticks;
+	s32 units;
 	s32 maxGfxDl[5];
 
 	exitFlag = 0;
@@ -838,375 +1341,66 @@ void doOutsideGameplayLoop(void)
 	D_801493E6 = 1;
 	func_800EFFB4_FEF64();
 	func_800BED0C_CDCBC();
+	tickClockReset = 1;
+	posesValid = 0;
+	hudReplay.copy = NULL;
+	units = TickUnits();
 	do
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
-#ifdef BOOT_TO_BOSS
-		BossBenchmarkInput();
-#endif
-		sceneryScanGeneration++;
-		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
+		outdoorSamplesInput = 0;
+
+		ticks = CountDueTicks();
+		if (ticks == 0 && !CanRedrawScene())
 		{
-			currentControllerStates[0].button = 0;
-			currentControllerStates[0].stick_x = 0;
-			currentControllerStates[0].stick_y = 0;
+			/* Run the next tick early. */
+			ticks = 1;
+			tickLead = MIN(tickLead + units, units);
 		}
-		ClearHeldButtons(0x1000, 0);
-		if (cullDisabled == 2)
+		poseWeight = (units - tickLead) * 256 / units;
+
+		if (ticks == 0)
 		{
-			ClearHeldButtons(0xDF03, 1);
+			RedrawOutsideScene();
+			FinishOutsideFrame(maxGfxDl);
 		}
 		else
 		{
-			ClearHeldButtons(0xDF3F, 1);
-		}
-		func_80070BFC_7FBAC();
-		func_800BC2F8_CB2A8(D_80052B34->positionX, D_80052B34->positionZ);
-		if (D_801493E6 != 0)
-		{
-			if (beaconsDeployed == 0)
+			sceneTicks = 1;
+			if (!frameInputSampled)
 			{
-				RunLevelMissionFunction(0x15, 0);
-				D_801493E6 = 0;
+				SampleTickInput();
 			}
-		}
-		if (showDemoText == 1)
-		{
-			SetRainbowTextColor();
-			drawText("%Y", -12);
-			drawText("%@Demo", 15, 0);
-		}
-		if (isButtonNewlyPressed(CONTROLLER_TWO, BUTTON_R))
-		{
-			openCurrentStageGate();
-		}
-		switch (gameplayMode)
-		{
-		case GAMEPLAY_MODE_PAUSE_MENU:
-
-		case GAMEPLAY_MODE_DIALOGUE:
-			setRandomSeed(0xFACADE);
-			func_800E87C8_F7778();
-			func_80070CC0_7FC70();
-			func_800720B8_81068();
-			func_800A140C_B03BC();
-			func_8000B044_BC44();
-			break;
-
-		case GAMEPLAY_MODE_UNKB:
-			func_800F0094_FF044();
-			func_80070CC0_7FC70();
-			func_800E87C8_F7778();
-			func_80071F28_80ED8();
-			func_800A140C_B03BC();
-			func_8000B044_BC44();
-			GenerateVehicleShadow();
-			D_80052A8C++;
-			break;
-
-		case GAMEPLAY_MODE_NORMAL:
-			func_800E87C8_F7778();
-			func_80070CC0_7FC70();
-			func_80071F28_80ED8();
-			func_800A140C_B03BC();
-			func_8000B044_BC44();
-			GenerateVehicleShadow();
-			D_80052A8C++;
-			break;
-
-		case GAMEPLAY_MODE_LEVEL_START_CUTSCENE:
-			RunQueuedCallbacks();
-			func_800F0094_FF044();
-			func_800E72A0_F6250();
-			func_800BD8B8_CC868();
-			OpenPauseMenuIfStartPressed();
-			func_80070CC0_7FC70();
-			func_800E87C8_F7778();
-			D_80052B34 = D_80052B2C->vehicle;
-			D_80149440 = D_80052B2C->vehicleIndex;
-			DrawScene();
-			func_800A140C_B03BC();
-			func_8000B044_BC44();
-			GenerateVehicleShadow();
-			D_80052A8C++;
-			break;
-
-		case GAMEPLAY_MODE_END_OF_LEVEL:
-			setRandomSeed(0xFACADE);
-			func_800E87C8_F7778();
-			func_80070CC0_7FC70();
-			func_800720B8_81068();
-			func_800A140C_B03BC();
-			func_8000B044_BC44();
-			if (D_8013D580_14C530 != 0)
+			/* The last frames of a level fade out one tick at a time. */
+			while (--ticks > 0 && IsTickedMode() && gameplayMode != GAMEPLAY_MODE_LEVEL_ENDING)
 			{
-				gameplayMode = GAMEPLAY_MODE_NORMAL;
-				D_8013D580_14C530 = 0;
-				D_80048170 = 0;
-				D_8004816E = D_80048170;
-				D_80048176 = 0;
-			}
-			break;
-
-		case GAMEPLAY_MODE_LEVEL_MAP:
-			PlayMapMusic();
-			func_8009811C_A70CC();
-			UpdateLevelTimer((s16)1);
-			if (D_80052550 != 0)
-			{
-				gameplayMode = GAMEPLAY_MODE_INSIDE;
-				D_80052550 = 0;
-			}
-			else
-			{
-				if (D_80052B34->typeIndex == VEHICLE_ADAM)
+				RunSkippedTick();
+				if (tickRanScene)
 				{
-					if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)
-					{
-						if (D_80159300 == 0)
-						{
-							func_800EA5B8_F9568();
-							func_800EA434_F93E4();
-						}
-					}
-				}
-			}
-			pauseMenuAlpha = 0;
-			break;
-
-		case GAMEPLAY_MODE_INVENTORY:
-			PlayInventoryMusic();
-			guess_displayInventory();
-			if (D_80052550 != 0)
-			{
-				gameplayMode = GAMEPLAY_MODE_INSIDE;
-				D_80052550 = 0;
-			}
-			else
-			{
-				func_80116784_125734();
-			}
-			pauseMenuAlpha = 0;
-			break;
-
-		case GAMEPLAY_MODE_INSIDE:
-			func_80008C18_9818();
-			func_800EA5B8_F9568();
-			RunInsideGameplay();
-			func_800BED0C_CDCBC();
-			func_800EA434_F93E4();
-			func_80116784_125734();
-			FindBuildingDoorForInterior();
-			func_80117F34_126EE4();
-			func_800EC330_FB2E0();
-			if (D_80047968 != 0)
-			{
-				cullDisabled = 0;
-				D_8004DC60 = 0;
-			}
-			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->positionX, D_80052B34->positionZ);
-			SetCurrentShieldWallBounds();
-			GiveDelayedPowerUps();
-			func_80115A74_124A24();
-			UpdateLevelTimer((s16)1);
-			if (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING)
-			{
-				exitFlag = 1;
-			}
-			break;
-
-		case GAMEPLAY_MODE_LEVEL_ENDING:
-			D_800476A2 = 1;
-			func_800E87C8_F7778();
-			func_80070CC0_7FC70();
-			func_80071F28_80ED8();
-			func_800A140C_B03BC();
-			func_8000B044_BC44();
-			GenerateVehicleShadow();
-			D_80052A8C++;
-			if (D_80052AD4-- <= 0)
-			{
-				exitFlag = 1;
-			}
-			if (D_80052AD4 == 30)
-			{
-				HideHudPanels();
-			}
-			if (transitionRequest == 2)
-			{
-				if (D_80052AD4 < 20)
-				{
-					xxx = ((-D_80052AD4) * 13) + 260;
-					func_800E35E0_F2590((u8)((xxx >= 256) ? 0xFF : xxx));
-				}
-			}
-			if ((D_80159320 << 4) < 0)
-			{
-				drawText("%C%@UNLUCKY ANDREW!", 0xFF, 0, 0, 0x80, 5);
-			}
-			break;
-
-		case GAMEPLAY_MODE_SAVE_BEACON:
-
-		case GAMEPLAY_MODE_UNK5:
-
-		case GAMEPLAY_MODE_LOADING_LEVEL:
-
-		case GAMEPLAY_MODE_UNK8:
-
-		case GAMEPLAY_MODE_FRONTEND:
-
-		case GAMEPLAY_MODE_UNKE:
-
-		case GAMEPLAY_MODE_LEVEL_ENDED:
-			break;
-		}
-
-		D_80052AD8++;
-		if ((gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL) && (D_80052AD0 == 0))
-		{
-			gameplayMode = GAMEPLAY_MODE_LEVEL_ENDING;
-		}
-		func_8011DBA0_12CB50();
-		BeginLegacyLinePass();
-		func_80070BFC_7FBAC();
-		gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
-		gSPSetGeometryMode(displayListCursor++, G_SHADE | G_SHADING_SMOOTH);
-		gDPPipeSync(displayListCursor++);
-		if (D_8004DC60 != 0)
-		{
-			gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, D_8004DC60, displayWidth, screenHeight - D_8004DC60);
-		}
-		else
-		{
-			gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, displayWidth, screenHeight);
-		}
-		gDPSetColorImage(displayListCursor++, 0, G_IM_SIZ_16b, 320, K0_TO_PHYS(D_8005BB48[D_80031B84_32784]));
-		gSPDisplayList(displayListCursor++, D_800311D0);
-		gSPDisplayList(displayListCursor++, D_80031200);
-		SetWorldFog();
-		gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
-		gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_LINE2);
-		guPerspective((Mtx *)(D_8005BB20 + 0x180), &D_801493D6, D_80149404, GAMEPLAY_ASPECT_RATIO,
-			D_80157574, D_80157576 * terrainDistanceMultiplier, 1.0f);
-		gSPPerspNormalize(displayListCursor++, D_801493D6);
-		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x180), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_PROJECTION);
-		gSPMatrix(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0x200), (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-		gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
-		gSPBranchList(displayListCursor++, K0_TO_PHYS(D_8005BB20 + 0xE380));
-		gDPFullSync(D_8005BB30++);
-		gSPEndDisplayList(D_8005BB30++);
-		D_80052ACB = 0;
-		gfxUsed = ((s32)((((u32)displayListCursor) - ((u32)D_8005BB20)) - 0x280)) >> 3;
-		if (gfxUsed >= 0x1C21)
-		{
-			D_80052ACB = 2;
-		}
-		else if (gfxUsed >= 0x1AB9)
-		{
-			D_80052ACB = 1;
-		}
-		if (D_80149380 != 0)
-		{
-			D_80149384 += gfxUsed;
-		}
-		if (maxGfxDl[3] < gfxUsed)
-		{
-			maxGfxDl[3] = gfxUsed;
-		}
-		gfxUsed = ((s32)((((u32)D_8005BB30) - ((u32)D_8005BB20)) + ((s32)0xFFFF1C80))) >> 3;
-		if (D_80149380 != 0)
-		{
-			D_80149388 += gfxUsed;
-		}
-		if (maxGfxDl[2] < gfxUsed)
-		{
-			maxGfxDl[2] = gfxUsed;
-		}
-		gfxUsed = ((s32)((((u32)vertexCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFF0B00))) >> 4;
-		if (gfxUsed >= 0xED9)
-		{
-			D_80052ACB = 2;
-		}
-		else if (gfxUsed >= 0xE1B)
-		{
-			D_80052ACB = 1;
-		}
-		if (D_80149380 != 0)
-		{
-			D_8014938C += gfxUsed;
-		}
-		if (maxGfxDl[1] < gfxUsed)
-		{
-			maxGfxDl[1] = gfxUsed;
-		}
-		gfxUsed = ((s32)((((u32)matrixCursor) - ((u32)D_8005BB20)) + ((s32)0xFFFE1D80))) >> 6;
-		if (gfxUsed >= 0x123)
-		{
-			D_80052ACB = 2;
-		}
-		else if (gfxUsed >= 0x115)
-		{
-			D_80052ACB = 1;
-		}
-		if (D_80149380 != 0)
-		{
-			D_80149390 += gfxUsed;
-		}
-		if (maxGfxDl[0] < gfxUsed)
-		{
-			maxGfxDl[0] = gfxUsed;
-		}
-		if (D_80149380 != 0)
-		{
-			D_80149380--;
-			if (D_80149380 == 0)
-			{
-				D_80149394 = 300;
-			}
-		}
-		if (currentControllerStates[CONTROLLER_TWO].button & BUTTON_Z)
-		{
-			if (D_80149380 == 0)
-			{
-				D_80149380 = 100; // For the next 100 frames, add the per-frame usage to:
-				D_80149394 = 0;
-				D_80149384 = 0; // graphics display-list commands
-				D_80149388 = 0; // line-list commands
-				D_8014938C = 0; // vertices
-				D_80149390 = 0; // matrices
-			}
-		}
-		func_80073B78_82B28();
-		if (gameplayMode != GAMEPLAY_MODE_LEVEL_MAP)
-		{
-			if ((D_801493D8 == 1) || (D_801493D8 == 2))
-			{
-				func_800E7B20_F6AD0(D_80052B34, D_801493D8);
-			}
-			if (gameplayMode == GAMEPLAY_MODE_NORMAL)
-			{
-				if (((D_80159320 << 13) < 0) && D_80158FF4 != 0)
-				{
-					dx = ((D_80052B2C->unk0 - D_80052B2C->unkC) / 4);
-					dz = ((D_80052B2C->unk8 - D_80052B2C->unk14) / 4);
-					gfxUsed = sqrtf((dx * dx) + (dz * dz));
-					dx = ((D_80052B2C->unk0 - D_80158FF4[0]) / 4);
-					dz = ((D_80052B2C->unk8 - D_80158FF4[2]) / 4);
-					dz = (s32)sqrtf((f32)((dx * dx) + (dz * dz)));
-					angle = Atan2s(dz, D_80052B2C->unk4 - ((f32)D_80158FF4[1]));
-					D_801493DA = -((gfxUsed * ((f64)(f32)sins((u16)angle) / 32768)) / ((f64)(f32)sins((u16)(0x4000 - angle)) / 32768));
-					D_801493D0 = 1;
+					SampleTickInput();
 				}
 				else
 				{
-					D_801493DA = D_801493DA - (D_801493DA >> 2);
-					D_801493D0 = 0;
+					ticks = 1;
+					tickClockReset = 1;
 				}
+				sceneTicks++;
+			}
+			exitFlag = RunOutsideTick();
+			FinishOutsideFrame(maxGfxDl);
+			FinishOutsideTick();
+			if (!tickRanScene)
+			{
+				/* Those frames took an unknown time. */
+				tickClockReset = 1;
+				posesValid = 0;
 			}
 		}
+		KeepHudForRedraw();
+		outdoorSamplesInput = !exitFlag;
 		SendOutdoorDisplayList(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);
+		submittedFrameCount++;
 	} while (exitFlag == 0);
 	D_80052ACA = GAME_PHASE_FRONTEND;
 	gameplayMode = GAMEPLAY_MODE_LEVEL_ENDED;

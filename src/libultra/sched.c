@@ -221,6 +221,18 @@ static void __scMain(void *arg)
 static int dp_busy = 0;
 static int dpCount = 0;
 static OSScTask *deferredSwapTask;
+/*
+ * Fewest retraces between the swaps of tasks with OS_SC_FREE_FRAMEBUFFER, or 0. Outdoor frames that only redraw the
+ * scene finish sooner than those that also run the game, which would show them for unequal times.
+ */
+s32 osScSwapInterval = 0;
+static s32 lastSwapFrame = 0;
+
+static s32 __scSwapTooSoon(OSSched *sc)
+{
+    return osViGetCurrentFramebuffer() != osViGetNextFramebuffer() ||
+        sc->frameCount - lastSwapFrame < osScSwapInterval;
+}
 
 void __scHandleRetrace(OSSched *sc)
 {
@@ -232,7 +244,7 @@ void __scHandleRetrace(OSSched *sc)
     OSScTask    *dp = 0;
     
     sc->frameCount++;
-    if (deferredSwapTask && osViGetCurrentFramebuffer() == osViGetNextFramebuffer()) {
+    if (deferredSwapTask && !__scSwapTooSoon(sc)) {
         OSScTask *task = deferredSwapTask;
         deferredSwapTask = NULL;
         __scTaskComplete(sc, task);
@@ -408,7 +420,7 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
         /* Keep the older pending presentation ahead of a completed third buffer. */
         if ((t->flags & (OS_SC_FREE_FRAMEBUFFER | OS_SC_SWAPBUFFER | OS_SC_LAST_TASK)) ==
             (OS_SC_FREE_FRAMEBUFFER | OS_SC_SWAPBUFFER | OS_SC_LAST_TASK) &&
-            osViGetCurrentFramebuffer() != osViGetNextFramebuffer()) {
+            __scSwapTooSoon(sc)) {
             deferredSwapTask = t;
             return 0;
         }
@@ -431,6 +443,7 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
 		    firsttime = 0;
 		}
                 osViSwapBuffer(t->framebuffer);
+                lastSwapFrame = sc->frameCount;
 #ifdef SC_LOGGING
             osLogEvent(l, 525, 1, t->framebuffer);
 #endif

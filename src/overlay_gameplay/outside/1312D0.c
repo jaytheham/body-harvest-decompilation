@@ -865,7 +865,7 @@ void func_80124D60_133D10(void) {
 							break;
 					}
 				}
-				if ((weaponEntry->weaponFlags << 15) < 0) {
+				if (((weaponEntry->weaponFlags << 15) < 0) && (sceneTicks != 0)) {
 					if ((bullet->bulletType == 0x1D) || (bullet->bulletType == 0x2A) || (bullet->bulletType == 0x0C)) {
 						if (((u32)D_80052A8C % 3) == 0) {
 							CreateSmokePuffEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E, 2);

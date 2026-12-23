@@ -1777,10 +1777,10 @@ void DrawComplexObjects(void) {
 						animIndex = (((u32)alienId + D_80052A8C) / 3U) & 7;
 					} else if (((alienInstances[alienId].flags & 0x8000) && (alienInstances[alienId].flags & 0x20)) || ((drawId | 0) == 0x10)) {
 						if (gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) {
-							alienInstances[alienId].animCounter++;
+							alienInstances[alienId].animCounter += sceneTicks;
 						}
-						if (alienInstances[alienId].animCounter == 0x20) {
-							alienInstances[alienId].animCounter = 0x10;
+						if (alienInstances[alienId].animCounter >= 0x20) {
+							alienInstances[alienId].animCounter -= 0x10;
 						}
 						animIndex = (alienInstances[alienId].animCounter / 2) + 0x18;
 						drawId = alienInstances[alienId].unk24;
@@ -1887,7 +1887,8 @@ void DrawComplexObjects(void) {
 		gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	}
 
-	for (i = 0xFF; i--; ) {
+	/* Hits since the tick being drawn again still have to flash on the next one. */
+	for (i = sceneTicks != 0 ? 0xFF : 0; i--; ) {
 		if (alienInstances[i].flags & ALIEN_FLAG_HIT_FLASH) {
 			alienInstances[i].flags &= ~ALIEN_FLAG_HIT_FLASH;
 		}

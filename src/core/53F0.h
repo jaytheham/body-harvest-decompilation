@@ -80,6 +80,7 @@ extern u8 D_1011C80[];
 extern u8 D_1012C80[];
 extern u8 D_1013080[];
 extern s16 languageIndex; // Language
+extern s32 submittedFrameCount;
 extern s32 viRetraceCount; // (US D_800313D4_31FD4) (src: TRACE, high)
 extern s16 D_800313D8;
 extern s16 D_800313DC;

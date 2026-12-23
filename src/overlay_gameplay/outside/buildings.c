@@ -1136,6 +1136,41 @@ s32 func_801185F8_1275A8(BuildingInstance *arg0, s32 arg1, s32 extra) {
 
 s32 func_80118670_127620(s32 arg0, s32 arg1);
 
+/*
+ * Draws a building's moving part. These functions also move it, so they run once for each tick that the scene stands
+ * for, and only the last run's display list is kept. To draw a tick again, they run as if paused.
+ */
+static void RunBuildingAction(UnkBuildingAction_80118774 *action, BuildingInstance *building) {
+	Gfx *list = displayListCursor;
+	Gfx *lines = D_8005BB30;
+	Vtx *vertices = vertexCursor;
+	Mtx *matrices = matrixCursor;
+	Unk80052B40 position = D_80052B40;
+	BuildingInstance savedBuilding;
+	s32 savedMode;
+	s32 ticks;
+
+	if (sceneTicks == 0) {
+		savedBuilding = *building;
+		savedMode = gameplayMode;
+		gameplayMode = GAMEPLAY_MODE_PAUSE_MENU;
+		action->unk4(building);
+		gameplayMode = savedMode;
+		*building = savedBuilding;
+		return;
+	}
+
+	action->unk4(building);
+	for (ticks = sceneTicks; ticks > 1; ticks--) {
+		displayListCursor = list;
+		D_8005BB30 = lines;
+		vertexCursor = vertices;
+		matrixCursor = matrices;
+		D_80052B40 = position;
+		action->unk4(building);
+	}
+}
+
 void func_80118774_127724(void) {
 	s32 minX;
 	s32 minZ;
@@ -1540,7 +1575,7 @@ renderBuilding:
 								break;
 							}
 						}
-						action->unk4(building);
+						RunBuildingAction(action, building);
 					}
 				}
 
@@ -1559,7 +1594,9 @@ renderBuilding:
 		}
 		if (building->hitPoints < (s8)building->previousHitPoints) {
 			SetWorldFog();
-			building->previousHitPoints = building->hitPoints;
+			if (sceneTicks != 0) {
+				building->previousHitPoints = building->hitPoints;
+			}
 		}
 		building++;
 	}
@@ -3853,7 +3890,7 @@ void func_80121A64_130A14(BuildingInstance *arg0) {
 		D_8015EA42 = 0x144;
 	}
 
-	if (D_80052558 & 1) {
+	if ((D_80052558 & 1) && (sceneTicks != 0)) {
 		D_80048178--;
 		if ((D_80048178 < -10) && (D_80140AA0_14FA50 >= 0x4001)) {
 			func_8012D84C_13C7FC();

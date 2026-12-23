@@ -1,2 +1,2 @@
 glabel icachePadBF9C0
-    .space 0x2C
+    .space 0x10

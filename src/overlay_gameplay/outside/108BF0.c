@@ -2151,7 +2151,9 @@ void func_800FFD28_10ECD8(VehicleInstance *arg0) {
 
 	if (arg0 == D_80052B34) {
 		D_80052B40.unk2 += D_801591C6;
-		D_801591C6 = 0;
+		if (sceneTicks != 0) {
+			D_801591C6 = 0;
+		}
 	}
 
 	func_800039D0_45D0(&D_80052B40, &D_80052B48, NULL, matrixCursor);
@@ -2262,7 +2264,7 @@ void func_801001B4_10F164(void) {
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPPipeSync(displayListCursor++);
 
-	i = 32;
+	i = sceneTicks != 0 ? 32 : 0;
 	while (i--) {
 		D_80159328[i] = 0;
 		D_80159368[i] = 0;
@@ -2299,6 +2301,7 @@ void DisplayVehicles(s32 arg0) {
 	VehicleInstance *vehicle;
 	Unk8013FDA8Entry *shadowPart;
 	u8 *model;
+	s16 *tickPosition;
 
 	D_801592C0 = D_80031120_31D20;
 
@@ -2345,20 +2348,22 @@ void DisplayVehicles(s32 arg0) {
 
 	if ((currentLevel == LEVEL_JAVA) && (arg0 == 0)) {
 		vehicle = func_80109960_118910();
+		/* The car is drawn between ticks, but the simulation collides with it where the tick left it. */
+		tickPosition = GetTickPosition(vehicle);
 
-		func_8012D700_13C6B0(2, 0x7FFF, vehicle->positionX + 0xB, vehicle->positionY + 0x39, vehicle->positionZ, 0, 0, 0, 0x5D,
+		func_8012D700_13C6B0(2, 0x7FFF, tickPosition[0] + 0xB, tickPosition[1] + 0x39, tickPosition[2], 0, 0, 0, 0x5D,
 			D_8013FD74_14ED24, 0x19, &func_80100638_10F5E8, &func_8012E1F8_13D1A8);
-		func_8012D700_13C6B0(7, 0x7FFE, vehicle->positionX + 0x67, vehicle->positionY + 0x69, vehicle->positionZ, 0, 0, 0, 0x15,
+		func_8012D700_13C6B0(7, 0x7FFE, tickPosition[0] + 0x67, tickPosition[1] + 0x69, tickPosition[2], 0, 0, 0, 0x15,
 			0x89, 0x3F, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFD, vehicle->positionX - 0x4F, vehicle->positionY + 0x69, vehicle->positionZ, 0, 0, 0, 0x15,
+		func_8012D700_13C6B0(7, 0x7FFD, tickPosition[0] - 0x4F, tickPosition[1] + 0x69, tickPosition[2], 0, 0, 0, 0x15,
 			0x89, 0x3F, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFC, vehicle->positionX + 0x47, vehicle->positionY + 0x69, vehicle->positionZ + 0x95, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FFC, tickPosition[0] + 0x47, tickPosition[1] + 0x69, tickPosition[2] + 0x95, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFB, vehicle->positionX - 0x32, vehicle->positionY + 0x69, vehicle->positionZ + 0x95, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FFB, tickPosition[0] - 0x32, tickPosition[1] + 0x69, tickPosition[2] + 0x95, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FFA, vehicle->positionX + 0x47, vehicle->positionY + 0x69, vehicle->positionZ - 0x98, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FFA, tickPosition[0] + 0x47, tickPosition[1] + 0x69, tickPosition[2] - 0x98, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
-		func_8012D700_13C6B0(7, 0x7FF9, vehicle->positionX - 0x32, vehicle->positionY + 0x69, vehicle->positionZ - 0x98, 0, 0, 0,
+		func_8012D700_13C6B0(7, 0x7FF9, tickPosition[0] - 0x32, tickPosition[1] + 0x69, tickPosition[2] - 0x98, 0, 0, 0,
 			D_8013FD70_14ED20, 0x14, 0x40, &func_801005CC_10F57C, NULL);
 	}
 
@@ -2381,10 +2386,11 @@ void DisplayVehicles(s32 arg0) {
 			}
 
 			if ((currentLevel == LEVEL_GREECE) && (vehicle->typeIndex == VEHICLE_GREECE_TRAINING_TARGET)) {
-				D_80158B90[D_801593EA].unk0 = vehicle->positionX;
-				D_80158B90[D_801593EA].unk4 = vehicle->positionZ;
-				D_80158B90[D_801593EA].unk2 = func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ);
-				D_80158B90[D_801593EA].unk6 = vehicle->positionY;
+				tickPosition = GetTickPosition(vehicle);
+				D_80158B90[D_801593EA].unk0 = tickPosition[0];
+				D_80158B90[D_801593EA].unk4 = tickPosition[2];
+				D_80158B90[D_801593EA].unk2 = func_800F9D24_108CD4(tickPosition[0], tickPosition[2]);
+				D_80158B90[D_801593EA].unk6 = tickPosition[1];
 
 				vertexCursor->v.ob[0] = vehicle->positionX;
 				vertexCursor->v.ob[1] = D_80158B90[D_801593EA].unk2;
@@ -2460,6 +2466,7 @@ void DisplayVehicles(s32 arg0) {
 				func_800EF14C_FE0FC(D_80052B34);
 				MoveVehicleY(D_80052B34, -D_80159238);
 				MoveVehicleZ(D_80052B34, -D_8015923C);
+				RoundPlayerPosition(D_80052B34);
 				gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 			} else {
 				func_800FFD28_10ECD8(vehicle);
@@ -2677,7 +2684,9 @@ void DisplayVehicles(s32 arg0) {
 			}
 			if (vehicle->flags & 0x2000) {
 				SetWorldFog();
-				vehicle->flags &= ~0x2000;
+				if (sceneTicks != 0) {
+					vehicle->flags &= ~0x2000;
+				}
 			}
 		} while (index--);
 	}

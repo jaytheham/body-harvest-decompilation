@@ -26,6 +26,9 @@ u8 weaponSlots[7];
 
 s16 languageIndex = 0;    // Language (US D_800313D0_31FD0) (src: GUESS, high)
 s32 viRetraceCount = 0;
+/* Frames submitted. The outdoor loop adds its own after sending them, so a change during a tick means that another loop
+ * ran frames inside it. */
+s32 submittedFrameCount = 0;
 s16 D_800313D8 = 0;
 s16 D_800313DC = 0;
 s16 D_800313E0 = 0;
@@ -222,6 +225,7 @@ void func_80004F64_5B64(void) {
 // US func_8000505C_5C5C (src: GUESS, medium)
 // EU func_8000505C_5C5C
 void EndAndSubmitDisplayList(void) {
+	submittedFrameCount++;
 	gDPFullSync(displayListCursor++);
 	gSPEndDisplayList(displayListCursor++);
 	osSendMesg(&displayListDoneMesgQueue, &D_800314CC_320CC, 1);

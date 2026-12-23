@@ -12,13 +12,17 @@ linked ELF, reading the tables the loader itself uses, for each set of banks it 
 - in buildings (func_80011DBC_129BC): detailed Adam, misc interior, the level's interior, items;
 - menus over the level (LoadFrontendModels): detailed Adam, items, intro models.
 
-Fails if any set ends past the Z-buffer.
+Outdoors, the last SCENE_POSES_SIZE bytes below the Z-buffer hold the poses that scenes are blended from
+(src/overlay_gameplay/outside/7F220.c), so the outdoor sets have to end below those.
+
+Fails if any set ends past its limit.
 """
 import struct
 import sys
 
 LEVELS = ("greece", "java", "america", "siberia", "comet")
 BOSS = 6
+SCENE_POSES_SIZE = 0x2000  # also in 7F220.c
 
 
 class Elf:
@@ -53,7 +57,7 @@ class Elf:
 
 
 def loaded_sets(elf):
-    """Yield (description, end address) for every set of model banks the loader places."""
+    """Yield (description, end address, bytes reserved below the Z-buffer) for every set of model banks the loader places."""
     def size(first, after):
         return elf.address(f"_{after}SegmentRomStart") - elf.address(f"_{first}SegmentRomStart")
 
@@ -68,25 +72,27 @@ def loaded_sets(elf):
     bases = elf.words("D_80031C50_32850", 6)
     for number, level in enumerate(LEVELS, 1):
         base = bases[number] + adam
-        yield f"{level}, outdoors", base + general + models[number]
+        yield f"{level}, outdoors", base + general + models[number], SCENE_POSES_SIZE
         # The Comet's boss uses the level's own bank.
         if level != "comet":
-            yield f"{level}, boss", base + general + models[BOSS]
-        yield f"{level}, in buildings", base + misc_interior + interiors[number - 1] + items
-        yield f"{level}, menus", base + items + intro
+            yield f"{level}, boss", base + general + models[BOSS], SCENE_POSES_SIZE
+        yield f"{level}, in buildings", base + misc_interior + interiors[number - 1] + items, 0
+        yield f"{level}, menus", base + items + intro, 0
 
 
 def check(path, verbose=False):
     """Return the sets that end past the Z-buffer, as messages."""
     elf = Elf(path)
-    limit = elf.address("zBuffer")
+    z_buffer = elf.address("zBuffer")
     errors = []
-    for description, end in loaded_sets(elf):
+    for description, end, reserved in loaded_sets(elf):
+        limit = z_buffer - reserved
+        name = "scene poses" if reserved else "Z-buffer"
         if verbose:
-            print(f"{description:22} ends 0x{end:08x}, {limit - end:#8x} bytes below the Z-buffer")
+            print(f"{description:22} ends 0x{end:08x}, {limit - end:#8x} bytes below the {name}")
         if end > limit:
             errors.append(f"{description}: the models end at 0x{end:08x}, {end - limit:#x} bytes past the start of "
-                          f"the Z-buffer (0x{limit:08x})")
+                          f"the {name} (0x{limit:08x})")
     return errors
 
 

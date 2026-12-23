@@ -13,6 +13,11 @@
 #include "overlay_gameplay/outside/buildingPropertyData.h"
 #include "overlay_gameplay/outside/buildings.h"
 #include "overlay_gameplay/outside/CFE30.h"
+#include "core/FD80.h"
+#include "core/AD60.h"
+#include "overlay_gameplay/outside/F6A50.h"
+#include "overlay_gameplay/outside/weaponData.h"
+#include "overlay_level/linker_symbols.h"
 #include "overlay_gameplay/outside/7F220.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "overlay_gameplay/outside/1416E0.h"
@@ -544,7 +549,8 @@ u8 AllocateDynamicEffect(u8 arg0) {
 		return 0xFB;
 	}
 
-	if (D_80154304 >= 0x1E) {
+	/* Drawing a tick's scene again must not add effects: they were added the first time. */
+	if (D_80154304 >= 0x1E || sceneTicks == 0) {
 		temp_slot = 0xFB;
 	} else {
 		temp_slot = D_8015430C;
@@ -619,7 +625,7 @@ void CreateEffectUnit(u8 arg0, s32 arg1, s16 arg2, s32 arg3) {
 s16 AllocateEffectUnit(u8 arg0, s32 arg1) {
 	s16 var_a2;
 
-	if (D_8015430E >= 0x190) {
+	if (D_8015430E >= 0x190 || sceneTicks == 0) {
 		if (arg1 != 0) {
 			var_a2 = -3;
 		} else {
@@ -2746,14 +2752,14 @@ void func_800C8814_D77C4(void) {
 
 				gDPSetPrimColor(displayListCursor++, 0, 0, (u8)((EffectParticlePayload *)entryState)->unk6, (u8)((EffectParticlePayload *)entryState)->unk7, (u8)((EffectParticlePayload *)entryState)->unk8, 0xFF);
 
-				position.unk0 = entryState->position[0];
-				position.unk2 = entryState->position[1];
-				position.unk4 = entryState->position[2];
+				motion = &effectUnits[nextIdx].chunkMotion;
+				position.unk0 = entryState->position[0] - GetPoseLagStep(motion->velocity[0]);
+				position.unk2 = entryState->position[1] - GetPoseLagStep(motion->velocity[1]);
+				position.unk4 = entryState->position[2] - GetPoseLagStep(motion->velocity[2]);
 
-				motion = (ChunkMotionState *)(s32)effectUnits[nextIdx].payload;
-				rotation.unk0 = motion->rotation[0] << 8;
-				rotation.unk2 = motion->rotation[1] << 8;
-				rotation.unk4 = motion->rotation[2] << 8;
+				rotation.unk0 = (motion->rotation[0] << 8) - GetPoseLagStep(motion->angularVelocity[0] << 8);
+				rotation.unk2 = (motion->rotation[1] << 8) - GetPoseLagStep(motion->angularVelocity[1] << 8);
+				rotation.unk4 = (motion->rotation[2] << 8) - GetPoseLagStep(motion->angularVelocity[2] << 8);
 
 				if (!(entryState->flags & 8)) {
 					gDPPipeSync(displayListCursor++);
@@ -3523,9 +3529,9 @@ void func_800CABC8_D9B78(u8 arg0) {
 				gDPSetEnvColor(displayListCursor++, colors->environment.r, colors->environment.g, colors->environment.b, child->unk11);
 				gDPPipeSync(displayListCursor++);
 
-				x = effectUnits[index].unk8;
-				y = effectUnits[index].unkA;
-				z = effectUnits[index].unkC;
+				x = child->jetStreamParticle.position[0] - child->jetStreamParticle.velocity[0] * poseLag;
+				y = child->jetStreamParticle.position[1] - child->jetStreamParticle.velocity[1] * poseLag;
+				z = child->jetStreamParticle.position[2] - child->jetStreamParticle.velocity[2] * poseLag;
 				leftX = effectUnits[index].unk2 * D_80153AB8.up.x;
 				leftY = effectUnits[index].unk2 * D_80153AB8.up.y;
 				leftZ = effectUnits[index].unk2 * D_80153AB8.up.z;
@@ -4467,6 +4473,7 @@ void func_800CD42C_DC3DC(u8 arg0) {
 
 void func_800CD7FC_DC7AC(u8 arg0) {
 	s16 index;
+	JetStreamParticleState *particle;
 
 	index = D_80154088[arg0].unk6;
 	index = effectUnits[index].unk4;
@@ -4479,9 +4486,13 @@ void func_800CD7FC_DC7AC(u8 arg0) {
 	D_80153BCE = 0x20;
 
 	while ((index != -5) && (index != -6)) {
-		D_80153BB8.x = (f32)effectUnits[index].unk8;
-		D_80153BB8.y = (f32)effectUnits[index].unkA;
-		D_80153BB8.z = (f32)effectUnits[index].unkC;
+		particle = &effectUnits[index].jetStreamParticle;
+		D_80153BB8.x = particle->position[0] - particle->velocity[0] * poseLag;
+		D_80153BB8.y = particle->position[1];
+		if (!particle->bounced) {
+			D_80153BB8.y -= particle->velocity[1] * poseLag;
+		}
+		D_80153BB8.z = particle->position[2] - particle->velocity[2] * poseLag;
 		D_80153BC4 = &effectUnits[index].unkE;
 		D_80153BC8 = (f32)effectUnits[index].unk2;
 		D_80153BCC = effectUnits[index].unk11;
@@ -9143,6 +9154,8 @@ void DrawNonZBufferedEffects(void) { D_80156EDA = 0; func_800C978C_D873C(); }
 // US func_800DD604_EC5B4 (src: GUESS, high)
 // EU func_800DD634_ED114
 void DrawZBufferedEffects(void) {
+	static u8 shownFlash = 0; /* the last tick's screen flash, which drawing it used up */
+	u8 nextFlash = D_8013E344_14D2F4;
 	u8 i;
 	u8 effect;
 	s32 type;
@@ -9292,8 +9305,16 @@ void DrawZBufferedEffects(void) {
 	func_800C6D80_D5D30();
 	func_800D10D0_E0080();
 
+	if (sceneTicks == 0) {
+		D_8013E344_14D2F4 = shownFlash;
+	} else {
+		shownFlash = D_8013E344_14D2F4;
+	}
 	if (D_8013E344_14D2F4 >= 6) {
 		DrawScreenFlash();
+	}
+	if (sceneTicks == 0) {
+		D_8013E344_14D2F4 = nextFlash;
 	}
 
 	if (D_80156EDA >= 0x28B) {
@@ -9323,7 +9344,7 @@ u8 AllocateGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 arg4) {
 	EffectParticleConfig *params;
 	EffectParticleColor *colorParams;
 
-	if ((D_80157530 >= 0x50) || (arg4 == 0)) {
+	if ((D_80157530 >= 0x50) || (arg4 == 0) || (sceneTicks == 0)) {
 		return 0xFF;
 	}
 
@@ -10454,9 +10475,13 @@ void SetPrecipitationRenderState(void) {
 	gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
 }
 
+static void GetPrecipitationPosition(PrecipitationParticle *particle, s32 sway, s32 *x, s32 *y);
+
 // US func_800E2ED4_F1E84
 void DrawRain(void) {
 	s32 textureS;
+	s32 x;
+	s32 y;
 	u8 particleIndex;
 
 	if (D_801493CC == 0) {
@@ -10478,7 +10503,8 @@ void DrawRain(void) {
 
 			gDPPipeSync(displayListCursor++);
 
-			gSPTextureRectangle(displayListCursor++, ((precipitationParticles[particleIndex].x >> 4) * 4), ((precipitationParticles[particleIndex].y >> 4) * 4), (((precipitationParticles[particleIndex].x >> 4) + 0x10) << 2), (((precipitationParticles[particleIndex].y >> 4) + 0x10) << 2), G_TX_RENDERTILE, textureS, 0, 0x0400, 0x0400);
+			GetPrecipitationPosition(&precipitationParticles[particleIndex], 0, &x, &y);
+			gSPTextureRectangle(displayListCursor++, x << 2, y << 2, (x + 0x10) << 2, (y + 0x10) << 2, G_TX_RENDERTILE, textureS, 0, 0x0400, 0x0400);
 
 			gDPPipeSync(displayListCursor++);
 
@@ -10495,6 +10521,8 @@ void DrawSnow(void) {
 	s32 heightShift;
 	s32 spriteSize;
 	s32 particleIndex;
+	s32 x;
+	s32 y;
 
 	if (D_801493CC == 0) {
 		SetPrecipitationRenderState();
@@ -10531,7 +10559,10 @@ void DrawSnow(void) {
 			}
 
 			textureStep = widthShift << heightShift;
-			gSPTextureRectangle(displayListCursor++, (particles[particleIndex].x >> 4) * 4, (particles[particleIndex].y >> 4) * 4, ((particles[particleIndex].x >> 4) + spriteSize) * 4, ((particles[particleIndex].y >> 4) + spriteSize) * 4, G_TX_RENDERTILE, 0, 0, textureStep, textureStep);
+			/* The sway of UpdatePrecipitation, which last ran on the tick before. */
+			GetPrecipitationPosition(&particles[particleIndex],
+				(sins((u16)(particleIndex + D_80052A8C - 1) << 11) * (precipitationParticleCount / 5 + 0x10)) >> 15, &x, &y);
+			gSPTextureRectangle(displayListCursor++, x * 4, y * 4, (x + spriteSize) * 4, (y + spriteSize) * 4, G_TX_RENDERTILE, 0, 0, textureStep, textureStep);
 			gDPPipeSync(displayListCursor++);
 
 		}
@@ -11588,6 +11619,7 @@ void func_800E6A38_F59E8(void)
   Vtx *vtx3;
   Vtx *vtx4;
   Vtx *vtx5;
+  s32 flap; /* height of the wing beat, whose phase counts down */
   if ((currentLevel != LEVEL_GREECE) || (D_80052ACA == GAME_PHASE_BOSS))
   {
 	return;
@@ -11618,9 +11650,11 @@ void func_800E6A38_F59E8(void)
 	  while (remain--)
 	  {
 		entry = &slot->entries[remain];
-		baseX = entry->unk0 >> 8;
-		baseY = (D_8013DF00_14CEB0[entry->unk18] + entry->unk4) >> 8;
-		baseZ = entry->unk8 >> 8;
+		flap = D_8013DF00_14CEB0[entry->unk18];
+		flap += GetPoseLagStep(D_8013DF00_14CEB0[(entry->unk18 + 1) & 0x1F] - flap);
+		baseX = (entry->unk0 - GetPoseLagStep(entry->unkC)) >> 8;
+		baseY = (flap + entry->unk4 - GetPoseLagStep(entry->unk10)) >> 8;
+		baseZ = (entry->unk8 - GetPoseLagStep(entry->unk14)) >> 8;
 		angle = Atan2s((f32) entry->unk14, (f32) entry->unkC);
 		if ((entry->unk18 >= 0x1B) || (entry->unk18 < 0xB))
 		{
@@ -11754,6 +11788,7 @@ void DisplayFXOnWater(void) {
 
 void func_800E72A0_F6250(void)
 {
+	effectUpdates++;
 	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x1E) == 0)
 	{
 		UpdatePrecipitation();
@@ -12171,9 +12206,10 @@ static s32 ArenaRimHidesOutside(void) {
 	if (currentLevel == LEVEL_COMET || terrainDistanceMultiplier < 2 || cullDisabled != 0 || D_801493CC != 0) {
 		return 0;
 	}
-	/* A gap in the generations means that the terrain was not drawn for a while, so it may be a
-	 * different fight. */
-	if (arenaMap.level != currentLevel || (u32)(sceneryScanGeneration - arenaMap.generation) > 1) {
+	/* A gap in the generations, beyond the ticks of one frame, means that the terrain was not drawn for
+	 * a while, so it may be a different fight. */
+	if (arenaMap.level != currentLevel ||
+		(u32)(sceneryScanGeneration - arenaMap.generation) > MAX_TICKS_PER_FRAME) {
 		MapArena();
 	}
 	arenaMap.generation = sceneryScanGeneration;
@@ -13358,4 +13394,785 @@ void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices) {
 	DrawTerrainTextureBatches(&unhidden, vertices);
 	gDPPipeSync(displayListCursor++);
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_ZB_OPA_SURF2);
+}
+
+/*
+ * Frame-rate independent outdoor gameplay.
+ *
+ * Game logic runs in ticks of 1/20 s, the rate it was written for (three NTSC fields per frame), however fast
+ * frames are drawn. One tick is one pass through RunOutsideTick (7F220.c), which is one retail frame: input, camera, scene,
+ * simulation, HUD. Each frame runs the ticks that have come due:
+ *
+ * - One: the retail order, but the scene is drawn between the previous tick's camera and object poses and this one's.
+ * - Several (a slow frame): all but the last run without drawing the scene, and their display lists are dropped.
+ * - None: the scene is drawn again with the last tick's poses, and the last tick's HUD display list is replayed.
+ *   Frames take at least two fields, which leaves no tick only when the frame falls on the last tick itself, so
+ *   this never needs blending.
+ *
+ * A few functions reached from DrawScene also advance state. They use sceneTicks, the number of ticks that the draw
+ * stands for: 0 means draw without changing anything.
+ */
+#define STEADY_FRAMES 8
+#define POSE_FULL_WEIGHT 256
+#define POSE_ENTITY_COUNT 64
+#define POSE_JOINT_COUNT 120
+#define POSE_WALKER_COUNT 8
+#define POSE_WALKER_LEGS 8
+#define POSE_PROJECTILE_COUNT 64
+#define POSE_CAMERA_FLOATS 19
+#define POSE_CAMERA_HALVES 12
+#define POSE_MAX_STEP 0x300     /* moving further than this in a tick is a teleport */
+#define POSE_MAX_CAMERA_STEP 200 /* the same for the camera, in quarter units */
+#define POSE_MAX_DOOR_STEP 10 /* percent */
+
+typedef enum PoseMode {
+	POSE_RECORD,  /* saved = live */
+	POSE_BLEND,   /* live = between saved and live, saved = live as it was */
+	POSE_RESTORE, /* live = saved, which undoes POSE_BLEND */
+	POSE_SWAP     /* exchange them; twice undoes it */
+} PoseMode;
+
+typedef struct {
+	/* 0x00 */ s16 values[7]; /* position, facing, roll, pitch, direction */
+	/* 0x0E */ u8 id;
+	/* 0x0F */ u8 typeIndex;
+	/* 0x10 */ u16 tick;      /* poseTick when last recorded */
+} EntityPose; /* size = 0x12 */
+
+typedef struct {
+	s16 x;
+	s16 z;
+	s16 headings[2];
+	s16 height;
+	s16 legs[POSE_WALKER_LEGS][9];
+	s16 alienId; /* -1: nothing recorded */
+	s16 kind;
+} WalkerPose;
+
+typedef struct {
+	f32 position[3];
+	s16 bulletType;
+	s16 posed; /* its live position has been replaced for the scene being drawn */
+} ProjectilePose;
+
+/*
+ * The last tick's poses. They are in the memory below the Z-buffer, which the outdoor models leave free
+ * (tools/check_memory_limits.py keeps it so). Interiors and menus load over them, which posesValid covers.
+ */
+typedef struct {
+	EntityPose alienPoses[POSE_ENTITY_COUNT];
+	EntityPose vehiclePoses[POSE_ENTITY_COUNT];
+	u8 alienPoseSlots[256];
+	u8 vehiclePoseSlots[128];
+	f32 vehicleRealPositions[POSE_ENTITY_COUNT][3];
+	s16 jointPoses[POSE_JOINT_COUNT][6];
+	WalkerPose walkerPoses[POSE_WALKER_COUNT];
+	ProjectilePose projectilePoses[POSE_PROJECTILE_COUNT];
+	s32 buildingId;
+	s16 buildingPose[4]; /* position, D_80159DE2 */
+	f32 doorAngle;
+	s16 playerJointPoses[16][3];
+	f32 playerRootHeight;
+	s16 aimPoses[3];
+	f32 cameraFloats[POSE_CAMERA_FLOATS];
+	s16 cameraHalves[POSE_CAMERA_HALVES];
+} ScenePoses;
+
+#define SCENE_POSES_SIZE 0x2000 /* also in tools/check_memory_limits.py */
+#define scenePoses ((ScenePoses *)((u32)&zBuffer - SCENE_POSES_SIZE))
+typedef char ScenePosesFit[sizeof(ScenePoses) <= SCENE_POSES_SIZE ? 1 : -1];
+
+s32 sceneTicks = 1;
+
+s32 sceneSkipped = 0;
+s32 tickRanScene = 0; /* the last tick was in a mode that draws the scene, and ran no frames of its own */
+
+s32 tickLead = 0;       /* time from this frame to the last tick, in half fields */
+static s32 tickRetrace = 0;    /* viRetraceCount at the last frame */
+s32 tickClockReset = 1; /* the next frame runs one tick, whatever time has passed */
+static s32 tickSteadyFrames = 0;
+
+static PoseMode poseMode;
+s32 poseWeight;
+f32 poseLag = 0.0f;
+s32 effectUpdates = 0; /* counts ticks that moved the effects, which don't while paused */
+s32 posesValid = 0;
+static u16 poseTick = 1;
+static s32 poseCullDisabled;
+
+HudReplay hudReplay;
+static s32 redrawGameplayMode;
+static VehicleInstance *redrawVehicle;
+
+s32 TickUnits(void) {
+	/* Half fields in 1/20 s: 3 of 60 Hz or 2.5 of 50 Hz. */
+	return osTvType == OS_TV_PAL ? 5 : 6;
+}
+
+/*
+ * Whether gameplayMode runs in the outdoor loop itself. The others (map, inventory, interiors) have loops of their
+ * own that run for many frames inside one tick, at their own rate.
+ */
+s32 IsTickedMode(void) {
+	switch (gameplayMode) {
+	case GAMEPLAY_MODE_NORMAL:
+	case GAMEPLAY_MODE_PAUSE_MENU:
+	case GAMEPLAY_MODE_DIALOGUE:
+	case GAMEPLAY_MODE_UNKB:
+	case GAMEPLAY_MODE_LEVEL_START_CUTSCENE:
+	case GAMEPLAY_MODE_END_OF_LEVEL:
+	case GAMEPLAY_MODE_LEVEL_ENDING:
+		return 1;
+	}
+	return 0;
+}
+
+/* Ticks due by this frame; sets tickLead. */
+s32 CountDueTicks(void) {
+	s32 now = viRetraceCount;
+	s32 elapsed = (now - tickRetrace) * 2;
+	s32 units = TickUnits();
+	s32 ticks = 0;
+
+	tickRetrace = now;
+	if (tickClockReset || elapsed <= 0) {
+		tickClockReset = 0;
+		tickSteadyFrames = 0;
+		tickLead = 0;
+		return 1;
+	}
+
+	/* When frames settle at one per tick, move them onto the ticks, so that nothing has to be blended. */
+	if (elapsed == units) {
+		if (++tickSteadyFrames > STEADY_FRAMES && tickLead > 0) {
+			tickLead--;
+		}
+	} else {
+		tickSteadyFrames = 0;
+	}
+
+	tickLead -= elapsed;
+	while (tickLead < 0) {
+		tickLead += units;
+		ticks++;
+	}
+	if (ticks > MAX_TICKS_PER_FRAME) {
+		/* Slower than this, the game slows down. */
+		ticks = MAX_TICKS_PER_FRAME;
+		tickLead = 0;
+	}
+	return ticks;
+}
+
+/* Thread 6 did this while it was above the controller thread, so keep that thread from changing the pads halfway. */
+void SampleTickInput(void) {
+	OSPri priority = osGetThreadPri(NULL);
+
+	osSetThreadPri(NULL, 8);
+	func_80003064_3C64();
+	osSetThreadPri(NULL, priority);
+}
+
+/* Moves values between the game and the saved poses. */
+static void PoseHalves(s16 *live, s16 *saved, s32 count) {
+	s32 value;
+
+	switch (poseMode) {
+	case POSE_RECORD:
+		while (count--) {
+			*saved++ = *live++;
+		}
+		break;
+	case POSE_BLEND:
+		while (count--) {
+			/* The difference wraps, so angles turn the short way. */
+			value = *live;
+			*live++ = *saved + (((s16)(value - *saved) * poseWeight) >> 8);
+			*saved++ = value;
+		}
+		break;
+	case POSE_RESTORE:
+		while (count--) {
+			*live++ = *saved++;
+		}
+		break;
+	case POSE_SWAP:
+		while (count--) {
+			value = *live;
+			*live++ = *saved;
+			*saved++ = value;
+		}
+		break;
+	}
+}
+
+static void PoseWord(s32 *live, s16 *saved) {
+	s16 value = *live;
+
+	PoseHalves(&value, saved, 1);
+	*live = value;
+}
+
+static void PoseFloat(f32 *live, f32 *saved) {
+	f32 value = *live;
+
+	switch (poseMode) {
+	case POSE_RECORD:
+		*saved = value;
+		break;
+	case POSE_BLEND:
+		*live = *saved + (value - *saved) * (poseWeight * (1.0f / POSE_FULL_WEIGHT));
+		*saved = value;
+		break;
+	case POSE_RESTORE:
+		*live = *saved;
+		break;
+	case POSE_SWAP:
+		*live = *saved;
+		*saved = value;
+		break;
+	}
+}
+
+static s32 IsFurtherThan(s32 a, s32 b, s32 limit) {
+	s32 difference = a - b;
+
+	return difference > limit || difference < -limit;
+}
+
+/* real is a vehicle's unrounded position, or NULL. The rounded one is not always the same place. */
+static void PoseEntity(s16 *values, s16 *direction, EntityPose *pose, f32 *real, f32 *savedReal) {
+	PoseMode mode = poseMode;
+	s32 axis;
+
+	if (mode == POSE_BLEND && (IsFurtherThan(values[0], pose->values[0], POSE_MAX_STEP) ||
+							   IsFurtherThan(values[1], pose->values[1], POSE_MAX_STEP) ||
+							   IsFurtherThan(values[2], pose->values[2], POSE_MAX_STEP))) {
+		poseMode = POSE_RECORD;
+	}
+	PoseHalves(values, pose->values, 6);
+	PoseHalves(direction, &pose->values[6], 1);
+	for (axis = 0; real != NULL && axis < 3; axis++) {
+		PoseFloat(&real[axis], &savedReal[axis]);
+	}
+	poseMode = mode;
+}
+
+static EntityPose *FindEntityPose(EntityPose *poses, u8 *slots, s32 id, s32 typeIndex, u16 tick) {
+	EntityPose *pose = &poses[slots[id] % POSE_ENTITY_COUNT];
+
+	return (pose->tick == tick && pose->id == id && pose->typeIndex == typeIndex) ? pose : NULL;
+}
+
+/* A slot for an entity that had none on the last tick, or NULL if they are all in use. */
+static EntityPose *AddEntityPose(EntityPose *poses, u8 *slots, s32 id, s32 typeIndex) {
+	s32 slot = 0;
+
+	while (poses[slot].tick == poseTick) {
+		if (++slot == POSE_ENTITY_COUNT) {
+			return NULL;
+		}
+	}
+	slots[id] = slot;
+	poses[slot].id = id;
+	poses[slot].typeIndex = typeIndex;
+	poses[slot].tick = poseTick;
+	return &poses[slot];
+}
+
+/* A new alien's joints may last have belonged to another alien. */
+static void RecordJoints(s32 index) {
+	PoseMode mode = poseMode;
+
+	poseMode = POSE_RECORD;
+	while (index >= 0 && index < POSE_JOINT_COUNT) {
+		PoseHalves(&D_8014DD50[index].unk0, scenePoses->jointPoses[index], 6);
+		RecordJoints(D_8014DD50[index].unkC);
+		index = D_8014DD50[index].unkD;
+	}
+	poseMode = mode;
+}
+
+/*
+ * Levels have up to 128 vehicles, more than there are poses, but only these can be in view. The margin is wider than
+ * the one of DisplayVehicles, so that a vehicle has a pose by the time it is drawn.
+ */
+static s32 IsVehicleNearView(VehicleInstance *vehicle) {
+	return vehicle->positionX >= D_801493B0 - 0x400 && vehicle->positionX <= D_801493AC + 0x400 &&
+		vehicle->positionZ >= D_801493B8 - 0x400 && vehicle->positionZ <= D_801493B4 + 0x400;
+}
+
+static void PoseEntities(void) {
+	u16 lastTick = poseTick - 1;
+	s32 newTick = poseMode == POSE_RECORD || poseMode == POSE_BLEND;
+	s32 pass;
+	s32 i;
+	s32 id;
+	AlienInstance *alien;
+	VehicleInstance *vehicle;
+	EntityPose *pose;
+	PoseMode mode = poseMode;
+
+	if (!newTick) {
+		lastTick = poseTick;
+	}
+
+	/* On a new tick, entities that keep their slots go first, so that new ones only take free slots. */
+	for (pass = 0; pass <= newTick; pass++) {
+		for (i = 0; i < (s32)D_8014ECCC; i++) {
+			id = D_8014D510[i];
+			alien = &alienInstances[id];
+			if (pass == 0) {
+				pose = FindEntityPose(scenePoses->alienPoses, scenePoses->alienPoseSlots, id, alien->typeIndex, lastTick);
+				if (pose != NULL) {
+					pose->tick = poseTick;
+					PoseEntity(&alien->positionX, &alien->direction, pose, NULL, NULL);
+				} else if (mode == POSE_SWAP) {
+					RecordJoints(alien->rootJointIndex);
+				}
+			} else if (FindEntityPose(scenePoses->alienPoses, scenePoses->alienPoseSlots, id, alien->typeIndex, poseTick) == NULL) {
+				poseMode = POSE_RECORD;
+				PoseEntity(&alien->positionX, &alien->direction,
+					AddEntityPose(scenePoses->alienPoses, scenePoses->alienPoseSlots, id, alien->typeIndex), NULL, NULL);
+				RecordJoints(alien->rootJointIndex);
+				poseMode = mode;
+			}
+		}
+
+		for (i = D_80158FD8; i--;) {
+			id = D_80158E80[i];
+			vehicle = &vehicleInstances[id];
+			if (newTick && !IsVehicleNearView(vehicle)) {
+				continue;
+			}
+			if (pass == 0) {
+				pose = FindEntityPose(scenePoses->vehiclePoses, scenePoses->vehiclePoseSlots, id, vehicle->typeIndex, lastTick);
+				if (pose != NULL) {
+					pose->tick = poseTick;
+					PoseEntity(&vehicle->positionX, &vehicle->direction, pose, &vehicle->realXPosition,
+						scenePoses->vehicleRealPositions[pose - scenePoses->vehiclePoses]);
+				}
+			} else if (FindEntityPose(scenePoses->vehiclePoses, scenePoses->vehiclePoseSlots, id, vehicle->typeIndex, poseTick) == NULL) {
+				pose = AddEntityPose(scenePoses->vehiclePoses, scenePoses->vehiclePoseSlots, id, vehicle->typeIndex);
+				if (pose != NULL) {
+					poseMode = POSE_RECORD;
+					PoseEntity(&vehicle->positionX, &vehicle->direction, pose, &vehicle->realXPosition,
+						scenePoses->vehicleRealPositions[pose - scenePoses->vehiclePoses]);
+					poseMode = mode;
+				}
+			}
+		}
+	}
+
+	for (i = 0; i < POSE_JOINT_COUNT; i++) {
+		PoseHalves(&D_8014DD50[i].unk0, scenePoses->jointPoses[i], 6);
+	}
+}
+
+static void PoseWalkers(void) {
+	UnkF9230ShadowWalker *walker;
+	UnkF9230ShadowLimb *limb;
+	WalkerPose *pose;
+	PoseMode mode = poseMode;
+	s32 i;
+	s32 leg;
+	s32 known;
+
+	for (i = 0; i < POSE_WALKER_COUNT; i++) {
+		walker = &D_80158000[i];
+		pose = &scenePoses->walkerPoses[i];
+		if (D_80157FF0[i] != -1) {
+			if (mode == POSE_RECORD || mode == POSE_BLEND) {
+				pose->alienId = -1;
+			}
+			continue;
+		}
+		known = pose->alienId == walker->alienIdx && pose->kind == walker->limbs[0].unk23;
+		if (!known) {
+			if (mode == POSE_RESTORE || mode == POSE_SWAP) {
+				continue;
+			}
+			pose->alienId = walker->alienIdx;
+			pose->kind = walker->limbs[0].unk23;
+			poseMode = POSE_RECORD;
+		} else if (mode == POSE_BLEND && (IsFurtherThan(walker->limbs[0].words[4], pose->x, POSE_MAX_STEP) ||
+										  IsFurtherThan(walker->limbs[0].words[5], pose->z, POSE_MAX_STEP))) {
+			poseMode = POSE_RECORD;
+		}
+		PoseWord(&walker->limbs[0].words[4], &pose->x);
+		PoseWord(&walker->limbs[0].words[5], &pose->z);
+		PoseHalves(&walker->limbs[0].unk18, pose->headings, 2);
+		PoseHalves(&walker->unk16A, &pose->height, 1);
+		for (leg = 0; leg < POSE_WALKER_LEGS; leg++) {
+			limb = &walker->limbs[leg + 1];
+			PoseHalves(&limb->unk2, &pose->legs[leg][0], 1);
+			PoseHalves(&limb->unkA, &pose->legs[leg][1], 2);
+			PoseHalves(&limb->unkE, &pose->legs[leg][3], 3);
+			PoseHalves(&limb->unk16, &pose->legs[leg][6], 1);
+			PoseHalves(&limb->unk1E, &pose->legs[leg][7], 2);
+		}
+		poseMode = mode;
+	}
+}
+
+/*
+ * Removing a projectile moves the last one into its place, so check that this one could have come from the position
+ * recorded in the same place.
+ */
+static s32 IsSameProjectile(Projectile *projectile, ProjectilePose *pose) {
+	f32 *position = &projectile->unk0;
+	f32 step[3];
+	f32 distance;
+	s32 axis;
+
+	if (weaponTable[projectile->bulletType].homingTurnRate != 0) {
+		step[0] = step[2] = projectile->unk14S16;
+		step[1] = projectile->unk12S16;
+	} else {
+		step[0] = projectile->unk10;
+		step[1] = projectile->unk14;
+		step[2] = projectile->unk18F32;
+	}
+	for (axis = 0; axis < 3; axis++) {
+		distance = position[axis] - pose->position[axis];
+		if (distance * distance > step[axis] * step[axis] * 1.6f + 64.0f) {
+			return 0;
+		}
+	}
+	return projectile->bulletType == pose->bulletType;
+}
+
+static void PoseProjectiles(void) {
+	Projectile *projectile;
+	ProjectilePose *pose;
+	PoseMode mode = poseMode;
+	s32 i;
+
+	for (i = 0; i < POSE_PROJECTILE_COUNT; i++) {
+		projectile = &D_8015EB90[i];
+		pose = &scenePoses->projectilePoses[i];
+		if (i >= D_8015F9E4) {
+			if (mode == POSE_RECORD || mode == POSE_BLEND) {
+				pose->bulletType = -1;
+			}
+			continue;
+		}
+		switch (mode) {
+		case POSE_RECORD:
+		case POSE_BLEND:
+			if (!IsSameProjectile(projectile, pose)) {
+				poseMode = POSE_RECORD;
+			}
+			pose->bulletType = projectile->bulletType;
+			pose->posed = 0;
+			break;
+		case POSE_SWAP:
+			if (!pose->posed && !IsSameProjectile(projectile, pose)) {
+				continue;
+			}
+			pose->posed = !pose->posed;
+			break;
+		case POSE_RESTORE:
+			break;
+		}
+		PoseFloat(&projectile->unk0, &pose->position[0]);
+		PoseFloat(&projectile->unk4, &pose->position[1]);
+		PoseFloat(&projectile->unk8, &pose->position[2]);
+		poseMode = mode;
+	}
+}
+
+static void PosePlayer(void) {
+	AnimChannelState *channel;
+	s16 *live;
+	s32 i;
+	s32 axis;
+	s32 value;
+
+	for (i = 0; i < 16; i++) {
+		channel = &D_80157600.channels[i];
+		live = &channel->unk0;
+		if (poseMode == POSE_BLEND) {
+			for (axis = 0; axis < 3; axis++) {
+				/* Joint angles are in eighths, so a turn is 0x2000. */
+				value = live[axis];
+				live[axis] = scenePoses->playerJointPoses[i][axis] +
+					((((s16)((value - scenePoses->playerJointPoses[i][axis]) << 3) >> 3) * poseWeight) >> 8);
+				scenePoses->playerJointPoses[i][axis] = value;
+			}
+		} else {
+			PoseHalves(live, scenePoses->playerJointPoses[i], 3);
+		}
+	}
+	PoseFloat(&D_80157600.channels[0].posY, &scenePoses->playerRootHeight);
+	PoseHalves(&D_8015930A, &scenePoses->aimPoses[0], 1);
+	PoseHalves(&D_80159232, &scenePoses->aimPoses[1], 1);
+	PoseHalves(&lockOn.twist, &scenePoses->aimPoses[2], 1);
+}
+
+static void PoseCamera(void) {
+	static f32 *const floats[POSE_CAMERA_FLOATS] = {
+		&viewEyeQuarterUnits, &D_80160198, &D_8016019C,
+		&viewTargetQuarterUnits, &D_801601A4, &D_801601A8,
+		&D_80047954, &D_80047958, &D_8004795C, &D_80047960,
+		&D_80153BA0.x, &D_80153BA0.y, &D_80153BA0.z,
+		&D_80052AE8.unk0, &D_80052AE8.unk4, &D_80052AE8.unk8,
+		&D_80052AE8.unkC, &D_80052AE8.unk10, &D_80052AE8.unk14,
+	};
+	static s16 *const halves[POSE_CAMERA_HALVES] = {
+		&D_80157580, &D_80157582, &D_80157584, &D_80157586, &D_80157588, &D_8015758A,
+		&D_80153BAC, &D_80153BAE, &D_80153BB0,
+		&cameraViewYaw, &D_80047964, &D_8004794E,
+	};
+	PoseMode mode = poseMode;
+	s32 i;
+
+	if (mode == POSE_BLEND) {
+		if (cullDisabled != poseCullDisabled) {
+			poseMode = POSE_RECORD;
+		}
+		/* The eye of the gameplay camera and of the scripted one. */
+		for (i = 0; i < 3; i++) {
+			if (IsFurtherThan(*floats[i], scenePoses->cameraFloats[i], POSE_MAX_CAMERA_STEP) ||
+				IsFurtherThan(*halves[i], scenePoses->cameraHalves[i], POSE_MAX_CAMERA_STEP)) {
+				poseMode = POSE_RECORD;
+			}
+		}
+	}
+	if (mode == POSE_RECORD || mode == POSE_BLEND) {
+		poseCullDisabled = cullDisabled;
+	}
+	for (i = 0; i < POSE_CAMERA_FLOATS; i++) {
+		PoseFloat(floats[i], &scenePoses->cameraFloats[i]);
+	}
+	for (i = 0; i < POSE_CAMERA_HALVES; i++) {
+		PoseHalves(halves[i], &scenePoses->cameraHalves[i], 1);
+	}
+	poseMode = mode;
+	if (mode == POSE_RECORD) {
+		return;
+	}
+	D_80031404 = (f32)sins(cameraViewYaw + 0x4000) * (1.0 / 32768.0);
+	D_8003140C = (f32)coss(cameraViewYaw + 0x4000) * (1.0 / 32768.0);
+}
+
+/* The building that cutscenes move (Alpha One, Atlantis), or the one that Java's missions do. */
+static void PoseBuilding(void) {
+	PoseMode mode = poseMode;
+	s16 *saved = scenePoses->buildingPose;
+	BuildingInstance *building;
+	s32 id;
+
+	if (mode == POSE_RECORD || mode == POSE_BLEND) {
+		id = (D_80159DDF != 0xFF) ? D_80159DDF : (currentLevel == LEVEL_JAVA) ? 50 : 0;
+		building = &buildingInstances[id];
+		if (id != scenePoses->buildingId || IsFurtherThan(building->xCoord, saved[0], POSE_MAX_STEP) ||
+			IsFurtherThan(building->yCoord, saved[1], POSE_MAX_STEP) ||
+			IsFurtherThan(D_80159DE2, (u16)saved[3], POSE_MAX_CAMERA_STEP)) {
+			poseMode = POSE_RECORD;
+		}
+		scenePoses->buildingId = id;
+	}
+	PoseHalves(&buildingInstances[scenePoses->buildingId].xCoord, saved, 3);
+	PoseHalves((s16 *)&D_80159DE2, &saved[3], 1);
+	poseMode = mode;
+	if (mode == POSE_BLEND && IsFurtherThan(D_8015EA2C * 100.0f, scenePoses->doorAngle * 100.0f, POSE_MAX_DOOR_STEP)) {
+		poseMode = POSE_RECORD;
+	}
+	PoseFloat(&D_8015EA2C, &scenePoses->doorAngle);
+	poseMode = mode;
+}
+
+static void PoseScene(void) {
+	PoseCamera();
+	PoseBuilding();
+	PoseEntities();
+	PoseWalkers();
+	PoseProjectiles();
+	PosePlayer();
+}
+
+/* Call after the camera update and before drawing: moves the camera and everything that moves to where this frame shows them. */
+void BeginScenePoses(void) {
+	static s32 drawnEffectUpdates = 0; /* effectUpdates when the last tick's scene was drawn */
+	s32 moved = effectUpdates != drawnEffectUpdates;
+
+	if (sceneTicks == 0) {
+		poseMode = POSE_SWAP;
+		/* Effects usually move after the scene is drawn, so they are at the next tick by now. */
+		poseLag = moved ? 1.0f : 0.0f;
+	} else {
+		poseMode = (posesValid && !sceneSkipped && poseWeight < POSE_FULL_WEIGHT) ? POSE_BLEND : POSE_RECORD;
+		posesValid = 1;
+		poseTick++;
+		poseLag = (moved && poseMode == POSE_BLEND) ? 1.0f - poseWeight * (1.0f / POSE_FULL_WEIGHT) : 0.0f;
+		drawnEffectUpdates = effectUpdates;
+	}
+	PoseScene();
+	if (cullDisabled != 0 && poseMode == POSE_BLEND) {
+		WriteScriptedCameraMatrices(0);
+	}
+}
+
+void EndScenePoses(void) {
+	if (poseMode == POSE_BLEND) {
+		poseMode = POSE_RESTORE;
+		PoseScene();
+	} else if (poseMode == POSE_SWAP) {
+		PoseScene();
+	}
+	poseMode = POSE_RECORD;
+	poseLag = 0.0f;
+}
+
+/* The part of a tick's movement that the scene is drawn before. */
+s32 GetPoseLagStep(s32 step) {
+	return step * poseLag;
+}
+
+/* On screen, in pixels. Texture rectangles can't start above or left of it. */
+static void GetPrecipitationPosition(PrecipitationParticle *particle, s32 sway, s32 *x, s32 *y) {
+	*x = MAX(particle->x - GetPoseLagStep(sway + ((precipitationSlant * particle->fallSpeed * 2) >> 4)), 0) >> 4;
+	*y = MAX(particle->y - GetPoseLagStep(particle->fallSpeed), 0) >> 4;
+}
+
+/* A vehicle's position as the last tick left it, while the scene is drawn with it moved. */
+s16 *GetTickPosition(VehicleInstance *vehicle) {
+	EntityPose *pose;
+
+	if (poseMode == POSE_BLEND) {
+		pose = FindEntityPose(scenePoses->vehiclePoses, scenePoses->vehiclePoseSlots, vehicle - vehicleInstances, vehicle->typeIndex, poseTick);
+		if (pose != NULL) {
+			return pose->values;
+		}
+	}
+	return &vehicle->positionX;
+}
+
+/*
+ * Drawing the player on foot leaves its Y and Z at the rounded real position, which the simulation then uses. While it
+ * warps those are not the same, so give the pose that EndScenePoses restores the same change.
+ */
+void RoundPlayerPosition(VehicleInstance *vehicle) {
+	s32 slot;
+
+	if (poseMode == POSE_BLEND &&
+		FindEntityPose(scenePoses->vehiclePoses, scenePoses->vehiclePoseSlots, vehicle - vehicleInstances,
+			vehicle->typeIndex, poseTick) != NULL) {
+		slot = scenePoses->vehiclePoseSlots[vehicle - vehicleInstances];
+		scenePoses->vehiclePoses[slot].values[1] = (s16)(s32)scenePoses->vehicleRealPositions[slot][1];
+		scenePoses->vehiclePoses[slot].values[2] = (s16)(s32)scenePoses->vehicleRealPositions[slot][2];
+	}
+}
+
+void MarkHudStart(void) {
+	redrawGameplayMode = gameplayMode;
+	redrawVehicle = D_80052B34;
+	hudReplay.start = displayListCursor;
+	hudReplay.lineStart = D_8005BB30;
+	hudReplay.vertexStart = vertexCursor;
+	hudReplay.matrixStart = matrixCursor;
+}
+
+/* Prints the text queued by this tick, which ends the HUD. */
+void DrawTickText(void) {
+	func_8000B044_BC44();
+	hudReplay.end = displayListCursor;
+	hudReplay.lineEnd = D_8005BB30;
+	hudReplay.vertexEnd = vertexCursor;
+	hudReplay.matrixEnd = matrixCursor;
+}
+
+/* Keep a copy of the HUD's lists before SendOutdoorDisplayList and thread 6 rewrite them for the display settings. */
+void KeepHudForRedraw(void) {
+	s32 count;
+	s32 lineCount;
+	Gfx *copy;
+
+	hudReplay.copy = NULL;
+	if (hudReplay.start == NULL || !tickRanScene || outdoorFrameInterval * 2 >= TickUnits()) {
+		return; /* nothing to keep, or every frame has a tick */
+	}
+	count = hudReplay.end - hudReplay.start;
+	lineCount = hudReplay.lineEnd - hudReplay.lineStart;
+	/* Thread 6 writes an end command into the last slot. */
+	copy = (Gfx *)(D_8005BB20 + 0xE380) - 1 - (count + lineCount);
+	if (copy < displayListCursor + 1) {
+		return;
+	}
+	bcopy(hudReplay.start, copy, count * sizeof(Gfx));
+	bcopy(hudReplay.lineStart, &copy[count], lineCount * sizeof(Gfx));
+	hudReplay.copy = copy;
+	hudReplay.count = count;
+	hudReplay.lineCount = lineCount;
+	hudReplay.frame = D_8005BB20;
+	hudReplay.frameIndex = D_80031B84_32784;
+}
+
+/* Moves an address in the last frame's graphics memory to its copy in this frame's. */
+static u32 RelocateHudAddress(u32 address, u32 vertices, u32 matrices) {
+	u32 physical = (address & 0x80000000) ? K0_TO_PHYS(address) : address;
+	u32 start;
+
+	start = K0_TO_PHYS(hudReplay.vertexStart);
+	if (physical >= start && physical < K0_TO_PHYS(hudReplay.vertexEnd)) {
+		return physical - start + vertices;
+	}
+	start = K0_TO_PHYS(hudReplay.matrixStart);
+	if (physical >= start && physical < K0_TO_PHYS(hudReplay.matrixEnd)) {
+		return physical - start + matrices;
+	}
+	start = K0_TO_PHYS(hudReplay.frame);
+	if (physical >= start && physical < start + 0x280) {
+		return physical - start + K0_TO_PHYS(D_8005BB20);
+	}
+	if (physical == K0_TO_PHYS(&D_80031B60_32760[hudReplay.frameIndex])) {
+		return K0_TO_PHYS(currentViewport);
+	}
+	if (physical == K0_TO_PHYS(D_8005BB48[hudReplay.frameIndex])) {
+		return K0_TO_PHYS(D_8005BB48[D_80031B84_32784]);
+	}
+	return address;
+}
+
+static Gfx *ReplayHudList(Gfx *source, s32 count, Gfx *list, u32 vertices, u32 matrices) {
+	for (; count--; source++, list++) {
+		list->words.w0 = source->words.w0;
+		list->words.w1 = source->words.w1;
+		switch (source->words.w0 >> 24) {
+		case (u8)G_VTX:
+		case (u8)G_MTX:
+		case (u8)G_DL:
+		case (u8)G_MOVEMEM:
+		case (u8)G_SETTIMG:
+		case (u8)G_SETCIMG:
+		case (u8)G_SETZIMG:
+			list->words.w1 = RelocateHudAddress(source->words.w1, vertices, matrices);
+			break;
+		}
+	}
+	return list;
+}
+
+void ReplayHud(void) {
+	s32 vertexCount = hudReplay.vertexEnd - hudReplay.vertexStart;
+	s32 matrixCount = hudReplay.matrixEnd - hudReplay.matrixStart;
+	u32 vertices = K0_TO_PHYS(vertexCursor);
+	u32 matrices = K0_TO_PHYS(matrixCursor);
+
+	bcopy(hudReplay.vertexStart, vertexCursor, vertexCount * sizeof(Vtx));
+	bcopy(hudReplay.matrixStart, matrixCursor, matrixCount * sizeof(Mtx));
+	vertexCursor += vertexCount;
+	matrixCursor += matrixCount;
+	/* The HUD's own projection (DrawScene). */
+	bcopy(&hudReplay.frame[0x140], &D_8005BB20[0x140], sizeof(Mtx));
+
+	displayListCursor = ReplayHudList(hudReplay.copy, hudReplay.count, displayListCursor, vertices, matrices);
+	D_8005BB30 = ReplayHudList(&hudReplay.copy[hudReplay.count], hudReplay.lineCount, D_8005BB30,
+		vertices, matrices);
+}
+
+s32 CanRedrawScene(void) {
+	return hudReplay.copy != NULL && posesValid && gameplayMode == redrawGameplayMode && IsTickedMode() &&
+		cullDisabled == poseCullDisabled && D_80052B34 == redrawVehicle;
 }

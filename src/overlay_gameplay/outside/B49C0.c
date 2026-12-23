@@ -491,6 +491,7 @@ void LaunchNextBeacon(void)
 void DisplayBeacons(void) {
 	s16 i;
 	s16 j;
+	s32 height;
 	Gfx *gfx;
 	u32 beaconBaseDl;
 	u32 beaconRingDl;
@@ -527,7 +528,8 @@ void DisplayBeacons(void) {
 			D_8014F810 /= 10;
 			D_8014F810 += 0x5A;
 			D_8014F810 = j + D_8014F810;
-			D_80052B40.unk2 = D_8014F810 >> 2;
+			/* The height grows with the square of the time, by about 1.2 times the time in a tick. */
+			D_80052B40.unk2 = (D_8014F810 - GetPoseLagStep((0x5E - beaconTable[currentLevel - 1][i].timer) * 6 / 5)) >> 2;
 			D_80052B48.unk0 = D_80052B48.unk4Unsigned = 0;
 			D_80052B48.unk2Unsigned = 0x8000;
 			D_80052B50.unk4 = 0x14;
@@ -572,9 +574,12 @@ void DisplayBeacons(void) {
 
 				if (beaconTable[currentLevel - 1][i].state == 4) {
 					D_8014F810 += beaconTable[currentLevel - 1][i].timer * 0x50;
+					height = D_8014F810 + GetPoseLagStep(0x50);
+				} else {
+					height = D_8014F810;
 				}
 
-				D_80052B40.unk2 = D_8014F810 >> 2;
+				D_80052B40.unk2 = height >> 2;
 				D_80052B50.unk4 = 0x18;
 				D_80052B50.unk2 = D_80052B50.unk4;
 				D_80052B50.unk0 = D_80052B50.unk4;

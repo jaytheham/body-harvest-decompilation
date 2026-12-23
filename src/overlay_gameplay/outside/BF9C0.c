@@ -3002,7 +3002,7 @@ void DeactivateLandRingEffect(u8 arg0) {
 void CreateLandRingEffect(Vec2_S16 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4, s16 arg5, s16 arg6, u16 arg7) {
 	u8 i;
 
-	if (D_8013DAE0_14CA90 == 0xF) {
+	if (sceneTicks == 0 || D_8013DAE0_14CA90 == 0xF) {
 		return;
 	}
 	D_80152B80[D_8013DAE4_14CA94].unk0 = arg0->x;
@@ -3037,21 +3037,24 @@ void UpdateActiveLandRingEffects(void) {
 		for (i = 0; i < 0xF; i = (i + 1) & 0xFF) {
 			brightness = D_80152B80[i].unk8;
 			if (brightness > 0) {
+				/* A scene that stands for several ticks shows the ring as it is on the first. */
 				if (D_80152B80[i].unk10 > 0) {
-					D_80152B80[i].unk10 = D_80152B80[i].unk10 - 1;
+					D_80152B80[i].unk10 = MAX(D_80152B80[i].unk10 - sceneTicks, 0);
 				} else {
 					color[0] = (s8) ((s32) (D_80152B80[i].unk9 * D_80152B80[i].unk8) >> 8);
 					color[1] = (s8) ((s32) (D_80152B80[i].unkA * D_80152B80[i].unk8) >> 8);
 					color[2] = (s8) ((s32) (D_80152B80[i].unkB * D_80152B80[i].unk8) >> 8);
 					ApplyLandRingEffectShade(&D_80152B80[i], color, D_80152B80[i].unk4, D_80152B80[i].unk6);
-					if ((s16) (D_80152B80[i].unk8 - D_80152B80[i].unkE) <= 0) {
-						DeactivateLandRingEffect((u8) i);
-					} else if ((s16) (D_80152B80[i].unk8 - D_80152B80[i].unkE) >= 0x100) {
+					if (sceneTicks == 0) {
+						continue;
+					}
+					brightness -= D_80152B80[i].unkE * sceneTicks;
+					if ((brightness <= 0) || (brightness >= 0x100)) {
 						DeactivateLandRingEffect((u8) i);
 					} else {
-						D_80152B80[i].unk8 = (u8) (s16) (D_80152B80[i].unk8 - D_80152B80[i].unkE);
+						D_80152B80[i].unk8 = brightness;
 					}
-					D_80152B80[i].unk4 += D_80152B80[i].unkC;
+					D_80152B80[i].unk4 += D_80152B80[i].unkC * sceneTicks;
 					if (D_80152B80[i].unk4 <= 0) {
 						D_80152B80[i].unk4 = 1;
 					}
@@ -3208,6 +3211,7 @@ void DrawTileBuffer(u8 arg0) {
 	u8 *visibility;
 	u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
 	TerrainTileCone cone;
+	s32 ticks;
 
 	if (sTerrainPatchSize != width + 1) {
 		sTerrainPatchSize = width + 1;
@@ -3219,7 +3223,7 @@ void DrawTileBuffer(u8 arg0) {
 		ClearDynamicLightBuffer();
 	}
 	UpdateActiveLandRingEffects();
-	if (D_8014F838 != 0) {
+	for (ticks = sceneTicks; ticks > 0 && D_8014F838 != 0; ticks--) {
 		AnimateActiveCrater();
 	}
 
@@ -3274,7 +3278,7 @@ void DrawTileBuffer(u8 arg0) {
 			/* The upper nibble tracks explored blocks for the map and overview camera. */
 			if (blockZ >= sTerrainBaseZ / 4 && blockZ <= (sTerrainBaseZ + RETAIL_TERRAIN_WIDTH - 1) / 4 &&
 				blockX >= sTerrainBaseX / 4 && blockX <= (sTerrainBaseX + RETAIL_TERRAIN_WIDTH - 1) / 4 &&
-				(*textureBlock & 0xF0) != 0xF0) {
+				(*textureBlock & 0xF0) != 0xF0 && sceneTicks != 0) {
 				*textureBlock += 0x10;
 			}
 			visibility = terrainVisibilityGrid.patches[blockZ - mapZ / 4][blockX - mapX / 4];

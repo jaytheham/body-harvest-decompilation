@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/CFE30.h"
 #include "overlay_gameplay/outside/FEC70.h"
 #include "core/linker_symbols.h"
 #include "linker/segmented_assets.h"
@@ -997,8 +998,12 @@ static const char *GetShowFpsLabel(void) {
 	return D_80047720 ? "Show FPS + Graph" : "Show FPS: On";
 }
 
+/* The frame rate that the VI interval allows, rounded up (3 PAL VIs are 16.7 fps). */
 static const char *GetFpsCapLabel(void) {
-	return outdoorFrameInterval == 3 ? "FPS cap: 3 VI" : "FPS cap: 1 VI";
+	if (osTvType == OS_TV_PAL) {
+		return outdoorFrameInterval == 3 ? "17 FPS cap" : "25 FPS cap";
+	}
+	return outdoorFrameInterval == 3 ? "20 FPS cap" : "30 FPS cap";
 }
 
 static const char *terrainDistanceLabels[TERRAIN_DISTANCE_MAX] = {
@@ -1410,7 +1415,7 @@ void UpdateAndDrawPauseMenu(void) {
 			}
 			SetPauseMenuLabel((u8 *)GetShowFpsLabel());
 		} else if (selectedIndex.word == PAUSE_SLOT_FPS_CAP) {
-			outdoorFrameInterval = outdoorFrameInterval == 3 ? 1 : 3;
+			outdoorFrameInterval = outdoorFrameInterval == 3 ? 2 : 3;
 			SetPauseMenuLabel((u8 *)GetFpsCapLabel());
 		} else if (selectedIndex.word == PAUSE_SLOT_HIRES) {
 			ToggleDisplaySetting(DISPLAY_SETTING_HIRES);
@@ -1604,7 +1609,8 @@ void func_8009FB58_AEB08(void) {
 
 /*
  * Show FPS pause menu option: frames drawn per second, measured on the CPU counter over roughly one second windows,
- * drawn in the top left with the dialogue font.
+ * drawn in the top left with the dialogue font. The HUD runs once per tick, so this counts submitted frames instead of
+ * its own calls.
  */
 #define FPS_COUNTER_HZ 46875000U /* OS_CPU_COUNTER, as u32 */
 #define FPS_X 24
@@ -1629,6 +1635,7 @@ static s32 DrawFpsGlyph(s32 x, s32 c) {
 
 void DrawFpsCounter(void) {
 	static u32 windowStart;
+	static s32 windowStartFrame;
 	static s32 windowFrames = -1;
 	static s32 fps;
 	u32 now = osGetCount();
@@ -1648,15 +1655,16 @@ void DrawFpsCounter(void) {
 	if ((windowFrames < 0) || (elapsed >= FPS_COUNTER_HZ * 2)) {
 		// Just switched on, or this HUD wasn't drawn for a while: start a fresh window.
 		windowStart = now;
+		windowStartFrame = submittedFrameCount;
 		windowFrames = 0;
 	} else {
-		windowFrames++;
+		windowFrames = submittedFrameCount - windowStartFrame;
 		if (elapsed >= FPS_COUNTER_HZ) {
 			u32 hundredths = elapsed / (FPS_COUNTER_HZ / 100);
 
 			fps = (windowFrames * 100 + hundredths / 2) / hundredths;
 			windowStart = now;
-			windowFrames = 0;
+			windowStartFrame = submittedFrameCount;
 		}
 	}
 
@@ -2400,19 +2408,22 @@ void func_800A2D98_B1D48(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
   gDPPipeSync(displayListCursor++);
   if (D_8014F618.unk70 == 1)
   {
-	D_8014F618.unk6F += 0xF;
+	D_8014F618.unk6F = MIN(D_8014F618.unk6F + 0xF * sceneTicks, 0x87);
 	pulse = D_8014F618.unk6F;
   }
   else
 	if (D_8014F618.unk70 == 2)
   {
-	D_8014F618.unk6F -= 0xF;
+	D_8014F618.unk6F = MAX(D_8014F618.unk6F - 0xF * sceneTicks, 0);
 	pulse = D_8014F618.unk6F;
   }
   else
   {
 	pulse = D_8014F618.unk6F;
-	if (pulse < 0xA)
+	if (sceneTicks == 0)
+	{
+	}
+	else if (pulse < 0xA)
 	{
 	  D_8014F618.unk6F = pulse + 0xA;
 	  pulse = D_8014F618.unk6F;
@@ -2510,9 +2521,7 @@ void func_800A3490_B2440(VehicleInstance *arg0) {
 		if (D_8013D770_14C720 > 30) {
 			D_8013D770_14C720 = 30;
 		}
-		if (D_8013D76C_14C71C > 0) {
-			D_8013D76C_14C71C--;
-		}
+		D_8013D76C_14C71C = MAX(D_8013D76C_14C71C - sceneTicks, 0);
 		D_8013D5D0_14C580.word = arg0->positionX;
 		D_8013D5D4_14C584.word = arg0->positionY;
 		D_8013D5D8_14C588.word = arg0->positionZ;

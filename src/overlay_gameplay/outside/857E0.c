@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "overlay_gameplay/outside/CFE30.h"
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/outside/1312D0.h"
 #include "overlay_gameplay/outside/884C0.h"
@@ -385,7 +386,7 @@ void DisplayTrees(void) {
 			func_800772EC_8629C(i);
 		}
 
-		D_8014D298[i].unk2++;
+		D_8014D298[i].unk2 += sceneTicks;
 		if ((u16) D_8014D298[i].unk2 >= 0x65) {
 			func_800769A8_85958(i);
 			i--;

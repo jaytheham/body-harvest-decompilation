@@ -502,4 +502,47 @@ typedef struct HiddenBuildings {
 extern HiddenBuildings hiddenBuildings;
 void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extra, s32 near1, s32 near2, s32 near3);
 
+/* Running the game's logic at 20 Hz whatever the frame rate (end of CFE30.c), for the frame loop in 7F220.c. */
+/* The HUD part of the last tick's display lists: from after the scene to the end of the text. */
+typedef struct {
+	Gfx *start;
+	Gfx *end;
+	Gfx *lineStart;
+	Gfx *lineEnd;
+	Vtx *vertexStart;
+	Vtx *vertexEnd;
+	Mtx *matrixStart;
+	Mtx *matrixEnd;
+	s32 count;     /* commands from start and lineStart */
+	s32 lineCount;
+	Gfx *copy; /* both lists, unmodified, at the end of the same frame's display list memory; NULL if not kept */
+	u8 *frame;
+	s32 frameIndex;
+} HudReplay;
+#define MAX_TICKS_PER_FRAME 3 /* slower than this, the game slows down */
+extern HudReplay hudReplay;
+extern s32 sceneTicks;   /* ticks that the scene being drawn stands for: 0 when the last tick's is drawn again */
+extern s32 sceneSkipped; /* this tick's scene is not drawn */
+extern s32 tickRanScene; /* the last tick was in a mode that draws the scene, and ran no frames of its own */
+extern s32 tickLead;
+extern s32 tickClockReset;
+extern s32 effectUpdates;
+extern f32 poseLag;      /* ticks of movement that effects are ahead of the scene being drawn: they go back by their velocity */
+s32 GetPoseLagStep(s32 step);
+extern s32 poseWeight;
+extern s32 posesValid;
+s32 TickUnits(void);
+s32 IsTickedMode(void);
+s32 CountDueTicks(void);
+void SampleTickInput(void);
+void BeginScenePoses(void);
+void EndScenePoses(void);
+s16 *GetTickPosition(VehicleInstance *vehicle);
+void RoundPlayerPosition(VehicleInstance *vehicle);
+void MarkHudStart(void);
+void DrawTickText(void);
+void KeepHudForRedraw(void);
+void ReplayHud(void);
+s32 CanRedrawScene(void);
+
 #endif

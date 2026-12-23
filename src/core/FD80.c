@@ -18,6 +18,7 @@
 #include "core/sc64_profile.h"
 #endif
 extern void osScNotifyTaskReady(OSSched *sc);
+extern s32 osScSwapInterval;
 
 /* Outdoor gameplay with control, including boss fights, which run the same outdoor loop. */
 static s32 IsOutdoorGameplayFrame(void) {
@@ -611,9 +612,15 @@ void func_8000F6B0_102B0(void *arg0) {
 					D_8006A940[taskIndex].unk88 = buffer;
 					D_8005BB48[taskIndex] = (s32)buffer;
 				}
+				/* At three VIs every frame runs the game, so they take about as long as each other. */
+				osScSwapInterval = (useThirdFramebuffer && outdoorFrameInterval == 2) ? 2 : 0;
 				retraceCount = 0;
 				func_8000F368_FF68();
-				func_80003064_3C64();
+				/* The outdoor loop samples the controllers itself, once for each logic tick (7F220.c). */
+				frameInputSampled = !outdoorSamplesInput;
+				if (frameInputSampled) {
+					func_80003064_3C64();
+				}
 				frameStartCount = osGetCount();
 				if (D_80068080 != 0) {
 					D_8006807C = 1;
@@ -726,7 +733,13 @@ s32 widescreenEnabled = 0;
 // Show FPS counter (outside gameplay), toggled from the pause menu. Not saved: starts off each boot.
 // Lives in core so the setting survives gameplay overlay reloads.
 s32 showFpsEnabled = 0;
+// Fewest VIs per outdoor frame, 3 or 2 (pause menu). Game logic runs at 20 Hz with either (7F220.c).
 s16 outdoorFrameInterval = 3;
+
+// Set by the outdoor loop while the next frame is its own: it then samples the controllers instead of thread 6.
+s32 outdoorSamplesInput = 0;
+// Whether thread 6 sampled the controllers for the current frame.
+s32 frameInputSampled = 1;
 
 // Outside terrain distance, applied from the saved display settings.
 s32 terrainDistanceMultiplier = 1;

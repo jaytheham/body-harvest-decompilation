@@ -4121,7 +4121,7 @@ void func_802DEE40_25E580(u8 arg0) {
 	alien->unk2C = 0;
 }
 
-void func_802DEED4_25E614(void) {
+static void MoveAmericaGate(void) {
 	if (D_802E0CE8_260428[0] >= 0xF0) {
 		if (D_802E0CE4_260424[0] == 1) {
 			D_802E0CE4_260424[0] = 0;
@@ -4157,6 +4157,14 @@ void func_802DEED4_25E614(void) {
 	if (D_802E0CE4_260424[0] == 3) {
 		D_802E0CE8_260428[0] = D_802E0CE8_260428[0] - 0xC;
 		func_801371B8_146168(0x64, 0x138, 0x47FE, 0x320, 0x1644, 0.333f);
+	}
+}
+
+void func_802DEED4_25E614(void) {
+	s32 ticks;
+
+	for (ticks = sceneTicks; ticks--;) {
+		MoveAmericaGate();
 	}
 	D_80052B40.unk0 = (0x47FE - D_802E0CE8_260428[0]) / 4;
 	D_80052B40.unk4 = 0x591;

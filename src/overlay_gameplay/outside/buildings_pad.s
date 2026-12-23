@@ -1,2 +1,2 @@
 glabel icachePadBuildings
-    .space 0x68
+    .space 0x10

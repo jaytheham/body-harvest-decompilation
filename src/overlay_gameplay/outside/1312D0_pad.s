@@ -1,2 +1,2 @@
 glabel icachePad1312D0
-    .space 0x4E4
+    .space 0x10
