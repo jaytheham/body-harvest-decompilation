@@ -2,9 +2,9 @@
 #define MOD_QUEEN_BURST_DAMAGE 0x64
 #define MOD_QUEEN_BURST_RADIUS 0x12C
 
-/* Mod: death of Greece's, Java's and Siberia's Spyder Queens. She stays on her legs and swells up, leaking blood
- * (884C0.c draws her bigger: ModAlienLook.swell), then bursts, throwing out Mites, or in Siberia Mental HCUs of all
- * three sizes. They are not part of her wave.
+/* Mod: death of the Spyder Queens. She stays on her legs and swells up, leaking blood (884C0.c draws her bigger:
+ * ModAlienLook.swell), then bursts, throwing out Mites in Greece and Java, or Mental HCUs of all three sizes in America
+ * and Siberia. They are not part of her wave.
  *
  * Those levels' code each include this, as memory for code that every level loads is short. They define:
  * MOD_QUEEN_DEATH, the function's name there, and MOD_QUEEN_MITE_TYPE, the level's Mite, if it throws out Mites. */

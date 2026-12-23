@@ -2002,7 +2002,8 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */
-	/* Mod: "Spyder Queen", built from type 0x04 */
+	/* Mod: "Spyder Queen", built from type 0x04. Swells up and bursts into Mental HCUs when killed
+	 * (ModAmericaQueenDeath) */
 	{
 		0xB04A6D0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -2044,7 +2045,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x41, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008B190_9A140, /* onDeath */
+		ModAmericaQueenDeath, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */

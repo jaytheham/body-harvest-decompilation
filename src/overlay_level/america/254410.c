@@ -4339,3 +4339,7 @@ void ModUpdateBloodPools(void)
 		func_80124118_1330C8(player, BLOOD_POOL_DAMAGE);
 	}
 }
+
+/* Mod: Spyder Queens burst into Mental HCUs */
+#define MOD_QUEEN_DEATH ModAmericaQueenDeath
+#include "overlay_level/queen_death.inc.h"
