@@ -16,6 +16,7 @@
 #include "overlay_gameplay/outside/BF9C0.h"
 #include "overlay_gameplay/outside/buildings.h"
 #include "overlay_gameplay/outside/CFE30.h"
+#include "overlay_level/america/254410.h"
 #include "overlay_gameplay/outside/F9230.h"
 #include "overlay_gameplay/outside/B8290_tail.h"
 #include "overlay_gameplay/outside/7F220.h"
@@ -2688,7 +2689,6 @@ void func_8012B21C_13A1CC(void) {
 	}
 }
 
-
 void func_8012B26C_13A21C(void)
 {
   s16 spawnPos[3];
@@ -2765,6 +2765,10 @@ void func_8012B26C_13A21C(void)
     D_8015F9EC--;
   }
   func_8011DE60_12CE10(1);
+  if (currentLevel == LEVEL_AMERICA)
+  {
+    ModUpdateBloodPools();
+  }
   i = D_8015F9E4;
   if (i--)
   {
@@ -2859,6 +2863,10 @@ void func_8012B26C_13A21C(void)
       projectile->unk0 += current;
       projectile->unk4 += travel;
       projectile->unk8 += desired;
+      if (projectile->bulletType == MOD_BLOOD_WEAPON)
+      {
+        ModUpdateBloodGob(projectile, previousX, previousY, previousZ);
+      }
       projectile->unk28--;
       if (projectile->unk28 == 0)
       {
@@ -3184,6 +3192,10 @@ void func_8012B26C_13A21C(void)
 
             case 0x5D:
               CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x96, 0xFF, 0x96, 0xFF);
+              break;
+
+            case MOD_BLOOD_WEAPON:
+              ModSplatBloodGob(projectile, groundY);
               break;
 
             case 0x0B:

@@ -148,4 +148,10 @@ extern char D_E020FF0[];
 extern char D_E021030[];
 extern char D_E021070[];
 
+/* Mod: the Bloodbug's blood hose (MOD_BLOOD_WEAPON) */
+s32 ModSprayBlood(AlienInstance *alien, s32 gob);
+void ModUpdateBloodGob(Projectile *gob, s16 previousX, s16 previousY, s16 previousZ);
+void ModSplatBloodGob(Projectile *gob, s16 groundY);
+void ModUpdateBloodPools(void);
+
 #endif

@@ -1956,9 +1956,9 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
-	/* Mod: "Locust Brute", built from type 0x06 */
+	/* Mod: "Bloodbug", the Torabug's body (type 0x0A) walking on the smallest legs there are. Sprays blood */
 	{
-		0xB04AA60, /* modelDL */
+		0xB04A9C8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x57E4, /* collisionRadiusSquared */
 		0x96, /* collisionRadius */
@@ -1969,36 +1969,36 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x22, /* weapon1 */
+		MOD_BLOOD_WEAPON, /* weapon1 */
 		0x0, /* gun1X */
-		0xFFCE, /* gun1Y */
-		0x64, /* gun1Z */
+		0x8, /* gun1Y */
+		0xA0, /* gun1Z */
 		0x0, /* unk26 */
 		0x0, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
-		0xBB8, /* mass */
-		0x64, /* unk34 */
-		0xE1, /* unk36 */
-		0x3C, /* collisionHeight */
+		0x5DC, /* mass */
+		0xAC, /* unk34 */
+		0x69, /* unk36 */
+		0x82, /* collisionHeight */
 		0x140, /* unk3A */
-		0x2000, /* maxAimPitch */
-		0x10, /* acceleration */
-		0x200, /* unk40 */
-		0x1F4, /* unk42 */
-		(void *)D_8003B5E0_3C1E0, /* skeletonTemplate */
-		func_802D6684_255DC4, /* unk48 */
-		(void *)func_802D6824_255F64, /* unk4C */
-		0xFF, /* walkerTypeIndex */
+		0x800, /* maxAimPitch */
+		0xC, /* acceleration */
+		0xC0, /* unk40 */
+		0x200, /* unk42 */
+		(void *)D_8003B6A0_3C2A0, /* skeletonTemplate */
+		ModWalkingGunnerUpdate, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0x00, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x4018843D, /* unk54 */
-		0x1C2, /* unk58 */
+		0x10043E, /* unk54 */
+		0x32, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* onDeath */
+		func_80089FAC_98F5C, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */

@@ -4184,3 +4184,158 @@ void func_802DEED4_25E614(void) {
 	func_8012D700_13C6B0(1, 0x64, (s16)(0x4727 - D_802E0CE8_260428[0]), 0x320, 0x1644, 0, 0, 0, 0xD8, 0x16, 0x16C, NULL, &func_8012E1F8_13D1A8);
 	func_8012D700_13C6B0(1, 0x65, (s16)(D_802E0CE8_260428[0] + 0x48D5), 0x320, 0x1644, 0, 0, 0, 0xD8, 0x16, 0x16C, NULL, &func_8012E1F8_13D1A8);
 }
+
+/* ---- Mod: the Bloodbug's blood hose (MOD_BLOOD_WEAPON) ----
+ * It sweeps a spray of blood gobs across the player. Gobs arc through the air trailing droplets, and leave pools of
+ * boiling blood that hurt the player, or what he is driving, while he is in them. This is here, not with the other
+ * projectiles, as memory for code that every level loads is short; 1312D0.c calls it for this weapon only. */
+#define BLOOD_GOBS 6 // in a spray
+#define BLOOD_SWEEP 0x300 // turn between two gobs
+#define BLOOD_POOL_COUNT 8
+#define BLOOD_POOL_FRAMES 160
+#define BLOOD_POOL_RADIUS 110
+#define BLOOD_POOL_STAIN_SIZE 28 // spreads to about the radius
+#define BLOOD_POOL_DAMAGE 12
+#define BLOOD_POOL_DAMAGE_FRAMES 10
+
+typedef struct BloodPool {
+	s16 x;
+	s16 y;
+	s16 z;
+	s16 timer; // frames left; 0 = free
+} BloodPool;
+
+static BloodPool sBloodPools[BLOOD_POOL_COUNT] = { { 0 } };
+static u8 sNextBloodPool = 0;
+
+/* Red like Adam's, or brown slime when blood is turned off in the options */
+static u8 CreateBloodSpurt(s16 x, s16 y, s16 z, s8 dirX, s8 dirZ, u8 speed, u16 size, u8 count)
+{
+	if (gameState & 3) {
+		return CreateSpurtEffect(x, y, z, dirX, 0x50, dirZ, speed, size, count, 0x80, 0xC8, 0, 0x14, 0xFF);
+	}
+	return CreateSpurtEffect(x, y, z, dirX, 0x50, dirZ, speed, size, count, 0x80, 0x64, 0x50, 0x1E, 0xFF);
+}
+
+static void CreateBloodStain(s16 x, s16 z, u16 size)
+{
+	if (gameState & 3) {
+		CreateWaterSplashEffect(x, z, size, 0xC8, 0, 0x14, 0xFF);
+	} else {
+		CreateWaterSplashEffect(x, z, size, 0x64, 0x50, 0x1E, 0xFF);
+	}
+}
+
+/* Throws one gob of a spray at the player, gob counting from 0. Returns whether that was the spray's last. */
+s32 ModSprayBlood(AlienInstance *alien, s32 gob)
+{
+	VehicleInstance *player = D_80052B34;
+	const WeaponType *weapon = &weaponTable[MOD_BLOOD_WEAPON];
+	Projectile *projectile;
+	s32 x;
+	s32 y;
+	s32 z;
+	f32 dx;
+	f32 dz;
+	f32 frames;
+	s16 angle;
+
+	func_80128504_1374B4(alien, 0, &x, &y, &z);
+	dx = player->positionX - x;
+	dz = player->positionZ - z;
+	frames = sqrtf((dx * dx) + (dz * dz)) / (f32) weapon->projectileSpeed;
+	if (frames < 4.0f) {
+		frames = 4.0f;
+	}
+	angle = Atan2s(dx, dz) + ((gob * 2) - (BLOOD_GOBS - 1)) * (BLOOD_SWEEP / 2);
+	/* Gobs fall 3 units per frame faster each frame, so this much upward speed lands them at the player's height */
+	projectile = func_801226F8_1316A8((VehicleInstance *) alien, (WeaponType *) weapon, x - alien->positionX, y - alien->positionY,
+		z - alien->positionZ, (coss((u16) angle) / 32768.0f) * weapon->projectileSpeed,
+		((player->positionY - y) / frames) + (1.5f * frames), (sins((u16) angle) / 32768.0f) * weapon->projectileSpeed);
+	if (projectile != NULL) {
+		projectile->unk2C = CreateBloodSpurt(x, y, z, 0, 0, 0x14, 9, 2);
+	}
+	func_80137130_1460E0(0, 0xAB, x, y, z);
+	return gob >= (BLOOD_GOBS - 1);
+}
+
+/* The spurt effect a gob trails its droplets from, or NULL if it has none or its slot has been taken by another effect */
+static Unk80154318Entry *GetBloodTrail(Projectile *gob, s16 x, s16 y, s16 z)
+{
+	Unk80154318Entry *root;
+
+	if ((gob->unk2C < 0) || (gob->unk2C >= 0x1E) || (D_80154088[gob->unk2C].type != 4) || (D_80154088[gob->unk2C].unk6 < 0)) {
+		return NULL;
+	}
+	root = &effectUnits[D_80154088[gob->unk2C].unk6];
+	return ((root->unk8 == x) && (root->unkA == y) && (root->unkC == z)) ? root : NULL;
+}
+
+/* Moves a gob's trail on from where the gob was last frame, and has it drip two more droplets */
+void ModUpdateBloodGob(Projectile *gob, s16 previousX, s16 previousY, s16 previousZ)
+{
+	Unk80154318Entry *root = GetBloodTrail(gob, previousX, previousY, previousZ);
+
+	if ((root != NULL) && (root->unk4 >= 0)) {
+		root->unk8 = gob->unk0;
+		root->unkA = gob->unk4;
+		root->unkC = gob->unk8;
+		effectUnits[root->unk4].spurtEmitter.intensity = 2;
+	}
+}
+
+void ModSplatBloodGob(Projectile *gob, s16 groundY)
+{
+	s16 x = gob->unk0;
+	s16 y = gob->unk4;
+	s16 z = gob->unk8;
+	BloodPool *pool;
+
+	CreateBloodSpurt(x, y + 0xA, z, (func_800038E0_44E0() % 100) - 50, (func_800038E0_44E0() % 100) - 50, 0x28, 8, 8);
+	func_80137130_1460E0(0, 0xF4, x, y, z);
+	if ((groundY > waterLevel) && (y < (groundY + 100))) {
+		pool = &sBloodPools[sNextBloodPool];
+		sNextBloodPool = (sNextBloodPool + 1) % BLOOD_POOL_COUNT;
+		pool->x = x;
+		pool->y = groundY;
+		pool->z = z;
+		pool->timer = BLOOD_POOL_FRAMES;
+	}
+}
+
+void ModUpdateBloodPools(void)
+{
+	VehicleInstance *player = D_80052B34;
+	BloodPool *pool;
+	s32 i;
+	s32 dx;
+	s32 dz;
+	s32 dy;
+	s32 inPool = FALSE;
+
+	for (i = 0; i < BLOOD_POOL_COUNT; i++) {
+		pool = &sBloodPools[i];
+		if (pool->timer == 0) {
+			continue;
+		}
+		if ((pool->timer % 32) == 0) {
+			CreateBloodStain(pool->x, pool->z, BLOOD_POOL_STAIN_SIZE);
+		}
+		if ((pool->timer % 12) == 0) {
+			CreateBloodSpurt(pool->x + (func_800038E0_44E0() % 120) - 60, pool->y + 4, pool->z + (func_800038E0_44E0() % 120) - 60,
+				0, 0, 0x1C, 5, 3);
+		}
+		pool->timer--;
+		dx = player->positionX - pool->x;
+		dy = player->positionY - pool->y;
+		dz = player->positionZ - pool->z;
+		if ((dx > -BLOOD_POOL_RADIUS) && (dx < BLOOD_POOL_RADIUS) && (dz > -BLOOD_POOL_RADIUS) && (dz < BLOOD_POOL_RADIUS) &&
+			(dy > -100) && (dy < 100) && (((dx * dx) + (dz * dz)) < (BLOOD_POOL_RADIUS * BLOOD_POOL_RADIUS))) {
+			inPool = TRUE;
+		}
+	}
+	/* Once however many pools he is in */
+	if (inPool && ((D_80052A8C % BLOOD_POOL_DAMAGE_FRAMES) == 0)) {
+		func_80124118_1330C8(player, BLOOD_POOL_DAMAGE);
+	}
+}

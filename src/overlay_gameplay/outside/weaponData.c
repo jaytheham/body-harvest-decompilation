@@ -482,7 +482,12 @@ WeaponType weaponTable[] =	{
 		// Name: weak disruptor (Mod: MOD_WEAK_DISRUPTOR_WEAPON, 0x74; the Disruptor with 200 damage instead of 800)
 		// Vehicles using: none
 		// Aliens using: Gun Doodle (Java)
-		{ 12000,   200,   350,   150, 0x00003100,   110,   100,     0,   0,  60,  23,   0,   0,   0 }
+		{ 12000,   200,   350,   150, 0x00003100,   110,   100,     0,   0,  60,  23,   0,   0,   0 },
+		// Name: blood hose (Mod: MOD_BLOOD_WEAPON, 0x75; one gob of boiling blood. ModSprayBlood in 1312D0.c throws them in an
+		// arc, and each leaves a pool where it lands)
+		// Vehicles using: none
+		// Aliens using: Bloodbug (America)
+		{  1350,    60,     0,   120, 0x00200800,    -1,     0,     0,   0,  30,   3,   0,   0,   0 }
 	};
 
 /* Unknown, always zero. */

@@ -14,6 +14,7 @@
 #include "overlay_gameplay/outside/B8290.h"
 #include "overlay_gameplay/outside/B2CB0.h"
 #include "overlay_gameplay/outside/9BFF0.h"
+#include "overlay_level/america/254410.h"
 #include "overlay_gameplay/outside/145D70.h"
 #include "overlay_gameplay/outside/1416E0.h"
 #include "core/53F0.h"
@@ -3314,10 +3315,12 @@ void ModKamikazeUpdate(u8 arg0) {
 #define MOD_GUNNER_BURST 3
 #define MOD_GUNNER_BURST_WAIT 8
 #define MOD_GUNNER_RELOAD 0x32
+#define MOD_GUNNER_BLOOD_WAIT 3
+#define MOD_GUNNER_BLOOD_RELOAD 0x50
 
 /* Mod: behaviour for new alien types that wear a body with no walking behaviour of its own on a walker's legs. It keeps
- * its distance from the player and shoots its first weapon at him: beams and lightning one at a time, other shots in
- * bursts. It animates no joints, so any body will do. */
+ * its distance from the player and shoots its first weapon at him: beams and lightning one at a time, blood in a spray,
+ * other shots in bursts. It animates no joints, so any body will do. */
 void ModWalkingGunnerUpdate(u8 arg0) {
 	AlienInstance *alien = &alienInstances[arg0];
 	s32 burst;
@@ -3328,7 +3331,15 @@ void ModWalkingGunnerUpdate(u8 arg0) {
 		alien->unk1E--;
 	} else if ((alien->hasClearShot != 0) && !(alien->collisionFlags & 1) && (func_80084FE8_93F98(arg0, 0x1000) != 0) &&
 		(func_80084E54_93E04((EntityInstance *)D_80052B34, (EntityInstance *)alien) < MOD_GUNNER_RANGE)) {
-		if (func_800871CC_9617C(arg0, 0, 0x14) != 0) {
+		if (alienTypes[alien->typeIndex].weapon1 == MOD_BLOOD_WEAPON) {
+			if (ModSprayBlood(alien, alien->unk26)) {
+				alien->unk26 = 0;
+				alien->unk1E = MOD_GUNNER_BLOOD_RELOAD;
+			} else {
+				alien->unk26++;
+				alien->unk1E = MOD_GUNNER_BLOOD_WAIT;
+			}
+		} else if (func_800871CC_9617C(arg0, 0, 0x14) != 0) {
 			// Weapon flags 2 and 4: it hits at once
 			burst = (weaponTable[alienTypes[alien->typeIndex].weapon1].weaponFlags & 6) ? 1 : MOD_GUNNER_BURST;
 			alien->unk26++;
