@@ -21,6 +21,7 @@
 #include "overlay_gameplay/outside/145D70.h"
 #include "overlay_gameplay/outside/1416E0.h"
 #include "core/53F0.h"
+#include "core/loader.h"
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "overlay_gameplay/outside/trigger.h"
@@ -4845,4 +4846,192 @@ void ModFlierDeath(u8 arg0) {
 
 	func_8008C0F8_9B0A8(arg0);
 	wing->unk6 = yaw;
+}
+
+/* Mod: Spyder Queens burst into Mental HCUs */
+#define MOD_QUEEN_DEATH ModSiberiaQueenDeath
+#include "overlay_level/queen_death.inc.h"
+
+/* ---- Mod: the Vampire ----
+ * Its model is the right arm of Siberia's boss, 0x0E01DF90. The boss models are not loaded outdoors, but this one needs
+ * only two small parts of them: its textures, and its vertices with the display list after them. */
+#define VAMPIRE_TEXTURES 0x17330
+#define VAMPIRE_TEXTURES_SIZE 0x2C0
+#define VAMPIRE_VERTICES 0x1CA18
+#define VAMPIRE_LIST 0x1D178
+#define VAMPIRE_LIST_END 0x1D450
+#define VAMPIRE_VERTICES_SIZE (VAMPIRE_LIST_END - VAMPIRE_VERTICES)
+
+#define VAMPIRE_HEIGHT 0x78
+#define VAMPIRE_CLIMB 6
+#define VAMPIRE_DARKEN 3 /* its colours are divided by this */
+#define VAMPIRE_NEAR 0x15E /* it comes no closer than this */
+#define VAMPIRE_DRAIN_RANGE 0x384
+#define VAMPIRE_DRAIN_FRAMES 12
+#define VAMPIRE_DRAIN 20 /* damage each time */
+#define VAMPIRE_HEAL 10
+#define VAMPIRE_BLOOD_FRAMES 4
+#define VAMPIRE_BLOOD_SPEED 40.0f
+
+Gfx modVampireNoModel[] = { gsSPEndDisplayList() }; /* until its model is loaded */
+
+static u8 sVampireModel[VAMPIRE_TEXTURES_SIZE + VAMPIRE_VERTICES_SIZE + 16] = { 0 };
+static u8 *sVampireList = NULL;
+
+static u16 DarkenVampireColour(u16 colour)
+{
+	return (((colour >> 11) / VAMPIRE_DARKEN) << 11) | ((((colour >> 6) & 0x1F) / VAMPIRE_DARKEN) << 6) | ((((colour >> 1) & 0x1F) / VAMPIRE_DARKEN) << 1) | (colour & 1);
+}
+
+static void LoadVampireModel(void)
+{
+	u8 *textures;
+	u8 *vertices;
+	u16 *palette;
+	u32 *command;
+	Vtx *vertex;
+	u32 offset;
+	s32 i;
+
+	if (sVampireList == NULL) {
+		textures = (u8 *)(((u32)sVampireModel + 15) & ~15);
+		vertices = textures + VAMPIRE_TEXTURES_SIZE;
+		func_800101F0_10DF0((s32)textures, (s32)_boss_modelsSegmentRomStart + VAMPIRE_TEXTURES, VAMPIRE_TEXTURES_SIZE);
+		func_800101F0_10DF0((s32)vertices, (s32)_boss_modelsSegmentRomStart + VAMPIRE_VERTICES, VAMPIRE_VERTICES_SIZE);
+
+		/* Blacken it: its two 16 colour palettes, and the vertex colours */
+		palette = (u16 *)(textures + (0x17530 - VAMPIRE_TEXTURES));
+		for (i = 0; i < 16; i++) {
+			palette[i] = DarkenVampireColour(palette[i]);
+		}
+		palette = (u16 *)(textures + (0x175D0 - VAMPIRE_TEXTURES));
+		for (i = 0; i < 16; i++) {
+			palette[i] = DarkenVampireColour(palette[i]);
+		}
+		vertex = (Vtx *)vertices;
+		for (i = 0; i < (VAMPIRE_LIST - VAMPIRE_VERTICES) / (s32)sizeof(Vtx); i++) {
+			vertex[i].v.cn[0] /= VAMPIRE_DARKEN;
+			vertex[i].v.cn[1] /= VAMPIRE_DARKEN;
+			vertex[i].v.cn[2] /= VAMPIRE_DARKEN;
+		}
+
+		/* Point its display list at where the parts are now */
+		command = (u32 *)(vertices + (VAMPIRE_LIST - VAMPIRE_VERTICES));
+		for (i = 0; i < (VAMPIRE_LIST_END - VAMPIRE_LIST) / 4; i += 2) {
+			if ((command[i + 1] >> 24) == 0xE) {
+				offset = command[i + 1] & 0xFFFFFF;
+				command[i + 1] = K0_TO_PHYS((offset >= VAMPIRE_VERTICES) ? vertices + (offset - VAMPIRE_VERTICES) :
+					textures + (offset - VAMPIRE_TEXTURES));
+			}
+		}
+		osWritebackDCache(textures, VAMPIRE_TEXTURES_SIZE + VAMPIRE_VERTICES_SIZE);
+		sVampireList = (u8 *)command;
+	}
+	alienTypes[MOD_SIBERIA_VAMPIRE].modelDL = (s32)sVampireList;
+}
+
+/* Blood flies from the player to the Vampire: pale mist if blood is turned off in the options */
+static void CreateVampireBlood(AlienInstance *vampire, s16 x, s16 y, s16 z)
+{
+	f32 dx = vampire->positionX - x;
+	f32 dy = vampire->positionY - y;
+	f32 dz = vampire->positionZ - z;
+	f32 frames = sqrtf((dx * dx) + (dy * dy) + (dz * dz)) / VAMPIRE_BLOOD_SPEED;
+	f32 speed;
+	f32 scale;
+
+	if (frames < 6.0f) {
+		frames = 6.0f;
+	}
+	/* Droplets fall 1 unit per frame faster each frame */
+	dx /= frames;
+	dy = (dy / frames) + (frames * 0.5f);
+	dz /= frames;
+	speed = sqrtf((dx * dx) + (dy * dy) + (dz * dz));
+	if (speed > 63.0f) {
+		speed = 63.0f;
+	}
+	if (speed < 1.0f) {
+		return;
+	}
+	scale = 100.0f / speed;
+	if (gameState & 3) {
+		CreateSpurtEffect(x, y, z, (s32)(dx * scale), (s32)(dy * scale), (s32)(dz * scale), (s32)(speed * 4.0f), 5, 4, 0x14,
+			0xC8, 0, 0x14, 0xFF);
+	} else {
+		CreateSpurtEffect(x, y, z, (s32)(dx * scale), (s32)(dy * scale), (s32)(dz * scale), (s32)(speed * 4.0f), 5, 4, 0x14,
+			0xB4, 0xC8, 0xFF, 0x80);
+	}
+}
+
+/* Mod: behaviour of the Vampire. It floats slowly at the player. While he is near and nothing is between them, it drains
+ * his blood (or his vehicle's health) and heals itself with it. */
+void ModVampireUpdate(u8 arg0)
+{
+	AlienInstance *vampire = &alienInstances[arg0];
+	AlienType *type = &alienTypes[vampire->typeIndex];
+	VehicleInstance *player = D_80052B34;
+	s32 distance;
+	s32 height;
+	s32 ground;
+	s32 hitObject;
+	s32 blocker;
+	s16 playerY;
+
+	LoadVampireModel();
+
+	distance = func_80084E54_93E04((EntityInstance *)player, (EntityInstance *)vampire);
+	if (distance > VAMPIRE_NEAR) {
+		func_8008076C_8F71C(arg0);
+	} else {
+		func_800808F0_8F8A0(arg0, &vampire->direction);
+		vampire->speed = 0;
+	}
+	vampire->facing = vampire->direction;
+
+	/* Bob and sway */
+	ground = GetTerrainHeightFixed(vampire->positionX, vampire->positionZ) >> 8;
+	if (ground < waterLevel) {
+		ground = waterLevel;
+	}
+	height = ground + func_8008E524_9D4D4(arg0, VAMPIRE_HEIGHT, 4) + ((sins((u16)((D_80052A8C + arg0 * 7) * 0x380)) * 30) >> 15) -
+		vampire->positionY;
+	if (height > VAMPIRE_CLIMB) {
+		height = VAMPIRE_CLIMB;
+	} else if (height < -VAMPIRE_CLIMB) {
+		height = -VAMPIRE_CLIMB;
+	}
+	vampire->positionY += height;
+	vampire->roll = sins((u16)((D_80052A8C + arg0 * 7) * 0x200)) >> 5;
+
+	if ((distance >= VAMPIRE_DRAIN_RANGE) || (player->hitPoints <= 0) ||
+		(((D_80052A8C + arg0) % VAMPIRE_BLOOD_FRAMES) != 0)) {
+		return;
+	}
+	playerY = player->positionY + (vehicleTypes[player->typeIndex].height / 2);
+	blocker = func_80127C08_136BB8(vampire, vampire->positionX, vampire->positionY, vampire->positionZ, player->positionX, playerY,
+		player->positionZ, &hitObject);
+	if ((blocker == 2) || (blocker == 3) || (blocker == 8)) { /* terrain, a building or a shield wall */
+		return;
+	}
+	CreateVampireBlood(vampire, player->positionX, playerY, player->positionZ);
+	if (((D_80052A8C + arg0) % VAMPIRE_DRAIN_FRAMES) == 0) {
+		func_80137130_1460E0(0, 0xAB, player->positionX, playerY, player->positionZ);
+		func_80124118_1330C8(player, VAMPIRE_DRAIN);
+		vampire->hitPoints += VAMPIRE_HEAL;
+		if (vampire->hitPoints > type->healthMeterSize) {
+			vampire->hitPoints = type->healthMeterSize;
+		}
+	}
+}
+
+/* All that blood comes out again */
+void ModVampireDeath(u8 arg0)
+{
+	AlienInstance *vampire = &alienInstances[arg0];
+
+	if (!(vampire->flags & ALIEN_FLAG_DEAD) && (gameState & 3)) {
+		CreateSpurtEffect(vampire->positionX, vampire->positionY, vampire->positionZ, 0, 0x7F, 0, 0x40, 9, 40, 0xFF, 0xC8, 0, 0x14, 0xFF);
+	}
+	func_80089FAC_98F5C(arg0);
 }

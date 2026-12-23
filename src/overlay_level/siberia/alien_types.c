@@ -1498,7 +1498,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x21] */
-	/* Mod: "Frost Warrior", built from type 0x09 */
+	/* Mod: "Frost Warrior", built from type 0x09. Its main shot is the triple spinner only Black Adam has */
 	{
 		0xC043998, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1516,7 +1516,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x37, /* gun1Y */
 		0x69, /* gun1Z */
 		0x0, /* unk26 */
-		0x2F, /* weapon2 */
+		0x6F, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x64, /* gun2Z */
@@ -1680,7 +1680,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x25] */
-	/* Mod: "Doodle Bomb", built from type 0x0A */
+	/* Mod: "Doodle Bomb", built from type 0x0A. Fires light laser bolts */
 	{
 		0x5038538, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1693,7 +1693,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x47, /* weapon1 */
+		0x58, /* weapon1 */
 		0x0, /* gun1X */
 		0x0, /* gun1Y */
 		0x0, /* gun1Z */
@@ -2001,49 +2001,50 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */
-	/* Mod: "Hornet Queen", built from type 0x15 */
+	/* Mod: "Vampire", the right arm of the level's boss (type 0x1D), blackened. Floats slowly at the player and drains his blood
+	 * (ModVampireUpdate) */
 	{
-		0xC043B30, /* modelDL */
+		(s32)modVampireNoModel, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0xC5C1, /* collisionRadiusSquared */
-		0xE1, /* collisionRadius */
+		0x3840, /* collisionRadiusSquared */
+		0x78, /* collisionRadius */
 		{ 0x00, 0x14 }, /* frontalArmour */
 		0xA, /* sideArmour */
 		0x0, /* rearArmour */
-		0x3E8, /* unk14 */
-		0x00, /* collisionFlags */
+		0x1F4, /* unk14 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* weapon1 */
-		0x46, /* gun1X */
+		0, /* weapon1 */
+		0x0, /* gun1X */
 		0x0, /* gun1Y */
-		0xB4, /* gun1Z */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x21, /* weapon2 */
-		0x3C, /* gun2X */
-		0xFFE0, /* gun2Y */
-		0x82, /* gun2Z */
-		0xFA0, /* mass */
-		0x96, /* unk34 */
-		0xD2, /* unk36 */
-		0x15E, /* collisionHeight */
-		0x190, /* unk3A */
-		0x2000, /* maxAimPitch */
-		0x10, /* acceleration */
-		0x200, /* unk40 */
-		0x2BC, /* unk42 */
-		(void *)D_8003B630_3C230, /* skeletonTemplate */
-		func_802DAEBC_2BD2EC, /* unk48 */
+		0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7D0, /* mass */
+		0x46, /* unk34 */
+		0x78, /* unk36 */
+		0x64, /* collisionHeight */
+		0xFA, /* unk3A */
+		0x800, /* maxAimPitch */
+		0x6, /* acceleration */
+		0x90, /* unk40 */
+		0x200, /* unk42 */
+		NULL, /* skeletonTemplate */
+		ModVampireUpdate, /* unk48 */
 		(void *)func_802DB390_2BD7C0, /* unk4C */
 		0xFF, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x411A853D, /* unk54 */
-		0x190, /* unk58 */
+		0x1A043D, /* unk54 */
+		0x78, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* onDeath */
+		ModVampireDeath, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
@@ -2093,7 +2094,8 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2E] */
-	/* Mod: "Spyder Queen", built from type 0x04 */
+	/* Mod: "Spyder Queen", built from type 0x04. Swells up and bursts into Mental HCUs when killed
+	 * (ModSiberiaQueenDeath) */
 	{
 		0xC043688, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -2135,7 +2137,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x41, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008B190_9A140, /* onDeath */
+		ModSiberiaQueenDeath, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */

@@ -299,9 +299,9 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x0C,  9, 0xFF, 0xFF, 0x00 }, /* 0x29 Baby Scorpion */
 		{ 0x14, 24, 0x78, 0x3C, 0x00 }, /* 0x2A Crab Brute */
 		{ 0x14, 12, 0x00, 0xFF, 0xFF }, /* 0x2B Crab Gunner */
-		{ 0x15, 24, 0xC8, 0x00, 0x64 }, /* 0x2C Hornet Queen */
+		{ 0x15, 16, 0x00, 0x00, 0x00, 48 }, /* 0x2C Vampire: its model is darkened, not tinted (LoadVampireModel) */
 		{ 0x15, 10, 0x00, 0x00, 0x00 }, /* 0x2D Wasp: not tinted */
-		{ 0x04, 26, 0xA0, 0x00, 0xFF }, /* 0x2E Spyder Queen */
+		{ 0x04, 26, 0xA0, 0x00, 0xFF, 0, 14 }, /* 0x2E Spyder Queen */
 		{ 0x0E, 16, 0xAA, 0xAA, 0xC8 }, /* 0x2F Steel Drone */
 	},
 	{ /* Comet */
@@ -3332,10 +3332,10 @@ s32 func_80080D98_8FD48(u8 arg0, u8 arg1) {
 	u16 randVal;
 
 	alienType = alienInstances[arg0].typeIndex;
-	// Mod (Superhero): a Mental HCU that touches the player's current vehicle detonates now. Type 0x20 shares the human/HCU contact
+	// Mod: a Mental HCU that touches the player's current vehicle detonates now. Type 0x20 shares the human/HCU contact
 	// path, which never sets collision bit 8, so its update function never saw the contact. Mark the contact and kill it
 	// here; the kill runs its death handler at once, which reads bit 8 and damages the vehicle.
-	if ((alienType == ALIEN_MENTAL_HCU) && (target == D_80052B34) && (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE)) {
+	if ((alienType == ALIEN_MENTAL_HCU) && (target == D_80052B34)) {
 		alienInstances[arg0].collisionFlags |= 8;
 		func_80088760_97710(&alienInstances[arg0]);
 		return 0;
