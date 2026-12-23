@@ -4929,6 +4929,7 @@ void ShowCopyrightScreen(void) {
 void ShowPublisherLogoScreen(void) {
 	s32 counter;
 
+	LoadPublisherLogo(); // Mod: LoadFrontendModels leaves it out
 	counter = 100;
 	func_800791A0_49650(1);
 	gDPFullSync(displayListCursor++);

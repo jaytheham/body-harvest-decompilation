@@ -608,8 +608,17 @@ s32 func_80011B60_12760(u8 arg0, s32 arg1) {
 
 s32 func_80011BE8_127E8(s32 arg0) {
 	D_8006AA70 = arg0;
-	func_800101F0_10DF0(D_8006AA70, _intro_modelsSegmentRomStart, _detailed_adam_modelSegmentRomStart - _intro_modelsSegmentRomStart);
-	return (_detailed_adam_modelSegmentRomStart - _intro_modelsSegmentRomStart) + arg0;
+	/* Mod: without the publisher's logo at its end, which only LoadPublisherLogo needs. The menus over a level load this
+	 * too, and are what leaves the least memory for its code. */
+	func_800101F0_10DF0(D_8006AA70, _intro_modelsSegmentRomStart, INTRO_MODELS_LOGO_OFFSET);
+	return INTRO_MODELS_LOGO_OFFSET + arg0;
+}
+
+/* Mod: loads the rest of the intro models: the publisher's logo and its palette. Only for when no level's code is loaded,
+ * as with a level there may be no room for it. */
+void LoadPublisherLogo(void) {
+	func_800101F0_10DF0(D_8006AA70 + INTRO_MODELS_LOGO_OFFSET, _intro_modelsSegmentRomStart + INTRO_MODELS_LOGO_OFFSET,
+		_detailed_adam_modelSegmentRomStart - _intro_modelsSegmentRomStart - INTRO_MODELS_LOGO_OFFSET);
 }
 
 // US func_80011D24_12924 (src: GUESS, medium)

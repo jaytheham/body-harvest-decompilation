@@ -10,7 +10,7 @@ linked ELF, reading the tables the loader itself uses, for each set of banks it 
 
 - outdoors (func_80011D6C_1296C): detailed Adam, general gameplay models, then the level's or the boss's;
 - in buildings (func_80011DBC_129BC): detailed Adam, misc interior, the level's interior, items;
-- menus over the level (LoadFrontendModels): detailed Adam, items, intro models.
+- menus over the level (LoadFrontendModels): detailed Adam, items, intro models without the publisher's logo.
 
 Fails if any set ends past the Z-buffer.
 """
@@ -60,7 +60,8 @@ def loaded_sets(elf):
     adam = size("detailed_adam_model", "general_gameplay_models")
     general = size("general_gameplay_models", "item_models")
     items = size("item_models", "greece_models")
-    intro = size("intro_models", "detailed_adam_model")
+    # Up to the publisher's logo (INTRO_MODELS_LOGO_OFFSET), which is only loaded at boot (LoadPublisherLogo).
+    intro = elf.address("D_040AAE40") & 0xFFFFFF
     misc_interior = size("misc_interior_models", "greece_interior_models")
     # Indexed by level (1 to 5); entry 6 of the model tables is the boss bank.
     models = [end - start for start, end in zip(elf.words("D_80031B90_32790", 7), elf.words("D_80031BAC_327AC", 7))]

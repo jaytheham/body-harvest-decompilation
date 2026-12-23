@@ -21,6 +21,9 @@ s32 func_80011B14_12714();
 s32 func_80011B60_12760(u8 arg0, s32 arg1);
 s32 func_80011BE8_127E8();
 void LoadFrontendModels(void);
+/* Mod: where the publisher's logo (D_040AAE40) is in the intro models. tools/check_memory_limits.py relies on it too. */
+#define INTRO_MODELS_LOGO_OFFSET 0xAAE40
+void LoadPublisherLogo(void);
 s32 func_80011D6C_1296C(s32 arg0);
 s32 func_80011DBC_129BC();
 void func_80011E14_12A14(u8 arg0);
