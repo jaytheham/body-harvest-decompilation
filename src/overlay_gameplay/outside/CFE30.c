@@ -173,12 +173,29 @@ static u64 modShieldPickupIcon[32 * 4] = {
 	0xFFFFFFFFFFFFFFFFULL, 0xFFFFFFFFFFFFBBBBULL, 0xBBBBFFFFFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL,
 };
 
+/* Mod: ammo icons from the chests in buildings, whose own copies are in the inside overlay. The s64 has them aligned to 8
+ * bytes, as textures must be. */
+static struct {
+	u8 icons[3][0x400];
+	s64 align;
+} modAmmoPickupIcons = { {
+	{
+#include "overlay_gameplay/pickup_icons/shotgun_shells.inc.h"
+	},
+	{
+#include "overlay_gameplay/pickup_icons/machine_gun_ammo.inc.h"
+	},
+	{
+#include "overlay_gameplay/pickup_icons/rifle_ammo.inc.h"
+	},
+}, 0 };
+
 u32 D_8013DC80_14CC30[28] = {
 	0x00000000, 0x0100F080, 0x00000000, 0x00000000,
 	0x00000000, 0x00000000, 0x00000000, 0x00000000,
-	0x00000000, 0x00000000, (u32)modShieldPickupIcon, 0x00000000,
-	0x00000000, 0x00000000, 0x00000000, 0x00000000,
-	0x0100EC80, 0x00000000, 0x00000000, 0x00000000,
+	0x00000000, 0x00000000, (u32)modShieldPickupIcon, 0x01010480,
+	(u32)modAmmoPickupIcons.icons[0], 0x00000000, 0x00000000, 0x00000000,
+	0x0100EC80, (u32)modAmmoPickupIcons.icons[1], (u32)modAmmoPickupIcons.icons[2], 0x00000000,
 	0x00000000, 0x0100F480, 0x0100F480, 0x01010080,
 	0x0100FC80, 0x0100F880, 0x0100F880, 0x01010480,
 };

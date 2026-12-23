@@ -1724,7 +1724,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D9038_258778, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x26] */
 	{
@@ -1815,7 +1815,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D9038_258778, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
 	/* Mod: "Hornet Queen", built from type 0x15 */
@@ -1861,7 +1861,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_8008C0F8_9B0A8, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x29] */
 	/* Mod: "Wasp", built from type 0x15 */
@@ -1907,7 +1907,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_8008C0F8_9B0A8, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2A] */
 	/* Mod: "Locust Swarmer", built from type 0x06 */
@@ -1953,7 +1953,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_8008C0F8_9B0A8, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
 	/* Mod: "Bloodbug", the Torabug's body (type 0x0A) walking on the smallest legs there are. Sprays blood */
@@ -1999,7 +1999,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_80089FAC_98F5C, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */
 	/* Mod: "Spyder Queen", built from type 0x04. Swells up and bursts into Mental HCUs when killed
@@ -2046,7 +2046,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		ModAmericaQueenDeath, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
 	/* Mod: "Burrower Spyder", built from type 0x04 with the burrowing Burrower's body (type 0x08), which has no joints */
@@ -2138,7 +2138,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		OnDeathHandlerScout, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */
 	/* Mod: "Stinger", built from type 0x03 */
