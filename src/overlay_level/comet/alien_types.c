@@ -775,50 +775,49 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x11] */
-	/* Mod: "Raptor King", built from type 0x06 */
 	{
-		0xD030EB8, /* modelDL */
-		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0xBD10, /* collisionRadiusSquared */
-		0xDC, /* collisionRadius */
+		0x0, /* modelDL */
+		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
-		0x12C, /* unk14 */
+		0x0, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
-		NULL, /* unk18 */
-		0xF, /* weapon1 */
-		0x64, /* gun1X */
-		0xFFF4, /* gun1Y */
-		0xB4, /* gun1Z */
+		0, /* unk18 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0, /* weapon2 */
+		0x0, /* weapon2 */
 		0x0, /* gun2X */
-		0xFFE7, /* gun2Y */
-		0x6E, /* gun2Z */
-		0x3E8, /* mass */
-		0x82, /* unk34 */
-		0x82, /* unk36 */
-		0x13C, /* collisionHeight */
-		0x5DC, /* unk3A */
-		0x800, /* maxAimPitch */
-		0x3E8, /* acceleration */
-		0x400, /* unk40 */
-		0x1F4, /* unk42 */
-		(void *)D_8003AFD0_3BBD0, /* skeletonTemplate */
-		func_802D93D8_31D528, /* unk48 */
-		(void *)func_802D95F8_31D748, /* unk4C */
-		0xFF, /* walkerTypeIndex */
-		0x03, /* unk51 */
-		0x14, /* unk52 */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
+		0x0, /* unk34 */
+		0x0, /* unk36 */
+		0x0, /* collisionHeight */
+		0x0, /* unk3A */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
+		0x0, /* unk40 */
+		0x0, /* unk42 */
+		NULL, /* skeletonTemplate */
+		NULL, /* unk48 */
+		NULL, /* unk4C */
+		0x00, /* walkerTypeIndex */
+		0x00, /* unk51 */
+		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x401AC53D, /* unk54 */
-		0x190, /* unk58 */
-		0xFF, /* armourIndex */
+		0x00000000, /* unk54 */
+		0x0, /* unk58 */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D9658_31D7A8, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x12] */
 	{
@@ -866,20 +865,19 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x13] */
-	/* Mod: "Sentinel Prime", built from type 0x08 */
 	{
-		0xD031378, /* modelDL */
-		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9000, /* collisionRadiusSquared */
-		0xC0, /* collisionRadius */
-		{ 0x00, 0x32 }, /* frontalArmour */
+		0x0, /* modelDL */
+		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
-		0xFA, /* unk14 */
-		0x10, /* collisionFlags */
+		0x0, /* unk14 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
-		NULL, /* unk18 */
-		0x22, /* weapon1 */
+		0, /* unk18 */
+		0x0, /* weapon1 */
 		0x0, /* gun1X */
 		0x0, /* gun1Y */
 		0x0, /* gun1Z */
@@ -888,27 +886,27 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
-		0xBB8, /* mass */
-		0x171, /* unk34 */
-		0x127, /* unk36 */
-		0x12C, /* collisionHeight */
-		0x9C4, /* unk3A */
-		0xC00, /* maxAimPitch */
+		0x0, /* mass */
+		0x0, /* unk34 */
+		0x0, /* unk36 */
+		0x0, /* collisionHeight */
+		0x0, /* unk3A */
+		0x0, /* maxAimPitch */
 		0x0, /* acceleration */
 		0x0, /* unk40 */
-		0x320, /* unk42 */
-		(void *)D_8003B070_3BC70, /* skeletonTemplate */
-		func_802DB9FC_31FB4C, /* unk48 */
-		(void *)func_802DBD18_31FE68, /* unk4C */
-		0xFF, /* walkerTypeIndex */
-		0x02, /* unk51 */
+		0x0, /* unk42 */
+		NULL, /* skeletonTemplate */
+		NULL, /* unk48 */
+		NULL, /* unk4C */
+		0x00, /* walkerTypeIndex */
+		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x401A400C, /* unk54 */
-		0x74, /* unk58 */
-		0xFF, /* armourIndex */
+		0x00000000, /* unk54 */
+		0x0, /* unk58 */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DBDD0_31FF20, /* onDeath */
+		NULL, /* onDeath */
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x14] */
@@ -1540,7 +1538,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DBDD0_31FF20, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x22] */
 	{
@@ -1588,9 +1586,9 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		{ 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x23] */
-	/* Mod: "Hover Brute", built from type 0x09 */
+	/* Mod: "Hover Brute", built from type 0x09, with part of the Tomegatherion as its body */
 	{
-		0xD0313A0, /* modelDL */
+		(s32)modHoverBruteModel, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x70E4, /* collisionRadiusSquared */
 		0xAA, /* collisionRadius */
@@ -1627,11 +1625,11 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0x603A243F, /* unk54 */
-		0x83, /* unk58 */
+		0xE6, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DC2D4_320424, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x12, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x24] */
 	{
@@ -1722,7 +1720,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DC2D4_320424, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x26] */
 	{
@@ -1813,12 +1811,12 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DA6D4_31E824, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
-	/* Mod: "Rhino Rocket", built from type 0x0B */
+	/* Mod: "Rocket Brain", built from type 0x0B, with only the brain of type 0x05 as its body. Fires Starburst */
 	{
-		0xD031018, /* modelDL */
+		(s32)modRocketBrainModel, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x4C90, /* collisionRadiusSquared */
 		0x8C, /* collisionRadius */
@@ -1829,9 +1827,9 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x22, /* weapon1 */
-		0x98, /* gun1X */
-		0x55, /* gun1Y */
+		0x5B, /* weapon1 */
+		0x0, /* gun1X */
+		0x28, /* gun1Y */
 		0xBE, /* gun1Z */
 		0x0, /* unk26 */
 		0x0, /* weapon2 */
@@ -1859,7 +1857,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DA6D4_31E824, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x29] */
 	/* Mod: "Manticore Pup", built from type 0x0C */
@@ -1905,53 +1903,53 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DB1D4_31F324, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2A] */
-	/* Mod: "Manticore Alpha", built from type 0x0C */
+	/* Mod: "White Leech", built from type 0x0A. Lobs alien grenades (ModWhiteLeechUpdate) */
 	{
-		0xD0310D0, /* modelDL */
+		0xD030F60, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x5F10, /* collisionRadiusSquared */
-		0x9C, /* collisionRadius */
+		0x3D09, /* collisionRadiusSquared */
+		0x7D, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
 		0x3E8, /* unk14 */
-		0x00, /* collisionFlags */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x10, /* weapon1 */
-		0xAC, /* gun1X */
-		0x3C, /* gun1Y */
-		0x186, /* gun1Z */
+		0x2A, /* weapon1 */
+		0x0, /* gun1X */
+		0xFFD8, /* gun1Y */
+		0x50, /* gun1Z */
 		0x0, /* unk26 */
-		0x64, /* weapon2 */
+		0x0, /* weapon2 */
 		0x0, /* gun2X */
-		0x140, /* gun2Y */
-		0x8C, /* gun2Z */
-		0x7D00, /* mass */
-		0x97, /* unk34 */
-		0x97, /* unk36 */
-		0x102, /* collisionHeight */
-		0x2710, /* unk3A */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x1F4, /* mass */
+		0xC8, /* unk34 */
+		0x64, /* unk36 */
+		0xBC, /* collisionHeight */
+		0x9C4, /* unk3A */
 		0xC00, /* maxAimPitch */
-		0x12, /* acceleration */
-		0x100, /* unk40 */
-		0x200, /* unk42 */
-		(void *)D_8003B930_3C530, /* skeletonTemplate */
-		func_802DAD78_31EEC8, /* unk48 */
-		(void *)func_800873A8_96358, /* unk4C */
-		0x06, /* walkerTypeIndex */
+		0x50, /* acceleration */
+		0x500, /* unk40 */
+		0x3E8, /* unk42 */
+		(void *)D_8003B000_3BC00, /* skeletonTemplate */
+		ModWhiteLeechUpdate, /* unk48 */
+		(void *)func_802D9100_31D250, /* unk4C */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
-		0x04, /* unk52 */
+		0x02, /* unk52 */
 		0x00, /* unk53 */
-		0x003A063E, /* unk54 */
-		0x96, /* unk58 */
+		0x001A147C, /* unk54 */
+		0x12C, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DB1D4_31F324, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		func_802D9128_31D278, /* onDeath */
+		{ 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
 	/* Mod: "Laser Manticore", built from type 0x0C */
@@ -1997,7 +1995,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DB1D4_31F324, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */
 	/* Mod: "Monopede Giant", built from type 0x0F */
@@ -2043,7 +2041,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D89F0_31CB40, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
 	/* Mod: "Monopede Gunner", built from type 0x0F */
@@ -2089,7 +2087,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D89F0_31CB40, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2E] */
 	/* Mod: "Sentinel Mine", built from type 0x08 */
@@ -2135,7 +2133,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DBDD0_31FF20, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */
 	/* Mod: "Raptor Bomber", built from type 0x06 */

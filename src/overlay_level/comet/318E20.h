@@ -221,5 +221,11 @@ extern Unk8014DD50 D_802E6D60_32AEB0[12];
 extern Unk8014DD50 *D_802E6E20_32AF70[3];
 extern Unk8014DD50 D_802E6E2C_32AF7C[33];
 
+extern Gfx modHoverBruteModel[]; // Mod
+extern Gfx modRocketBrainModel[]; // Mod
+
+#define MOD_COMET_WHITE_LEECH 0x2A // Mod: its alien type
+void ModWhiteLeechUpdate(u8 arg0); // Mod
+
 #endif
 

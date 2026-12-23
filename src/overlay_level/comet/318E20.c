@@ -24,6 +24,7 @@
 #include "core/12C80.h"
 #include "core/1050.h"
 #include "overlay_gameplay/outside/trigger.h"
+#include "overlay_gameplay/outside/weaponData.h"
 
 /* ====================== .data ====================== */
 
@@ -2198,7 +2199,8 @@ void func_802D8B18_31CC68(u8 arg0) {
 	sp60 = func_80084E54_93E04((EntityInstance *)&alienInstances[arg0], (EntityInstance *)D_80052B34);
 	func_80128504_1374B4(&alienInstances[arg0], 0, &sp58, &sp54, &sp50);
 
-	if ((sp60 < 0x3E8) && (D_80052B34->positionY < alienInstances[arg0].positionY) && (func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].hasClearShot != 0)) {
+	if ((alienInstances[arg0].typeIndex != MOD_COMET_WHITE_LEECH) && /* Mod: it has its own attack */
+		(sp60 < 0x3E8) && (D_80052B34->positionY < alienInstances[arg0].positionY) && (func_80084FE8_93F98(arg0, 0x800) != 0) && (alienInstances[arg0].hasClearShot != 0)) {
 		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 			if (func_800871CC_9617C(arg0, 0, 0) != 0) {
 				func_80137468_146418(actor, 0x25B);
@@ -5641,5 +5643,94 @@ void func_802E4CB4_328E04(u8 arg0)
 		}
 
 		func_802E43FC_32854C(arg0, var_a2);
+	}
+}
+
+/* ---- Mod: aliens with one solid model ----
+ * The Hover Brute and the Rocket Brain keep the behaviour, and so the joints, of the aliens they are built from, but
+ * have only one part. Their other joints draw nothing: they are here as the code that throws off a dying alien's parts
+ * looks for each joint's display list by walking through the matrices. */
+#define MOD_JOINT(joint) \
+	gsSPMatrix(0x07000000 + ((joint) * sizeof(Mtx)), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW), \
+	gsSPDisplayList(modNoPart)
+#define MOD_JOINT_END gsSPPopMatrix(G_MTX_MODELVIEW)
+
+static Gfx modNoPart[] = { gsSPEndDisplayList() };
+
+/* Part of the Tomegatherion, 0x0D03E5C8, without the boss's matrix. Joints of type 0x09 */
+Gfx modHoverBruteModel[] = {
+	gsSPDisplayList(0x0D03A518),
+	MOD_JOINT(0), MOD_JOINT_END,
+	MOD_JOINT(1), MOD_JOINT(2), MOD_JOINT_END, MOD_JOINT_END,
+	gsSPEndDisplayList(),
+};
+
+/* The brain of type 0x05, 0x0D030EF8, without what it sits on. Joints of type 0x0B */
+Gfx modRocketBrainModel[] = {
+	gsSPDisplayList(0x0D024310),
+	MOD_JOINT(0), MOD_JOINT_END,
+	MOD_JOINT(1), MOD_JOINT(2), MOD_JOINT_END, MOD_JOINT_END,
+	MOD_JOINT(3), MOD_JOINT_END,
+	MOD_JOINT(4), MOD_JOINT_END,
+	MOD_JOINT(5), MOD_JOINT(6), MOD_JOINT_END, MOD_JOINT_END,
+	gsSPEndDisplayList(),
+};
+
+/* ---- Mod: the White Leech ----
+ * It flies like the Leech, but lobs volleys of alien grenades instead of shooting Adam or draining vehicles. */
+#define WHITE_LEECH_RANGE 0x4B0
+#define WHITE_LEECH_GRENADES 3 // in a volley
+#define WHITE_LEECH_SPREAD 0x500 // angle between two of them
+#define WHITE_LEECH_THROW_FRAMES 7 // between two of them
+#define WHITE_LEECH_RELOAD_FRAMES 45
+
+static void ThrowGrenade(AlienInstance *alien, s32 grenade)
+{
+	VehicleInstance *player = D_80052B34;
+	WeaponType *weapon = &weaponTable[alienTypes[alien->typeIndex].weapon1];
+	s32 x;
+	s32 y;
+	s32 z;
+	f32 dx;
+	f32 dz;
+	f32 frames;
+	u16 angle;
+
+	func_80128504_1374B4(alien, 0, &x, &y, &z);
+	dx = player->positionX - x;
+	dz = player->positionZ - z;
+	frames = sqrtf((dx * dx) + (dz * dz)) / (f32)weapon->projectileSpeed;
+	if (frames < 6.0f) {
+		frames = 6.0f;
+	}
+	angle = Atan2s(dx, dz) + ((grenade - (WHITE_LEECH_GRENADES / 2)) * WHITE_LEECH_SPREAD);
+	/* Grenades fall 3 units per frame faster each frame, so this much upward speed lands them at the player's height */
+	func_801226F8_1316A8((VehicleInstance *)alien, weapon, x - alien->positionX, y - alien->positionY, z - alien->positionZ,
+		(coss(angle) / 32768.0f) * weapon->projectileSpeed, ((player->positionY - y) / frames) + (1.5f * frames),
+		(sins(angle) / 32768.0f) * weapon->projectileSpeed);
+	func_80137130_1460E0(0, weapon->fireSoundId, x, y, z);
+	alien->pitchOffset = -0x2000; /* it jerks back with the throw */
+}
+
+void ModWhiteLeechUpdate(u8 arg0)
+{
+	AlienInstance *alien = &alienInstances[arg0];
+
+	func_802D8B18_31CC68(arg0);
+
+	if (alien->unk1E != 0) { /* counted down by the Leech's behaviour */
+		return;
+	}
+	/* unk3C: grenades thrown of this volley, which it finishes once begun */
+	if ((alien->unk3C == 0) && ((alien->hasClearShot == 0) || (func_80084FE8_93F98(arg0, 0x1800) == 0) ||
+		(func_80084E54_93E04((EntityInstance *)alien, (EntityInstance *)D_80052B34) >= WHITE_LEECH_RANGE))) {
+		return;
+	}
+	ThrowGrenade(alien, alien->unk3C);
+	alien->unk3C++;
+	alien->unk1E = WHITE_LEECH_THROW_FRAMES;
+	if (alien->unk3C >= WHITE_LEECH_GRENADES) {
+		alien->unk3C = 0;
+		alien->unk1E = WHITE_LEECH_RELOAD_FRAMES;
 	}
 }

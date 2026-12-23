@@ -703,6 +703,8 @@ s32 func_80012000_12C00(s32 arg0) {
 		return func_80011FC8_12BC8((void *)arg0);
 	case 0xF:
 		return func_80011FE4_12BE4((void *)arg0);
+	case 0x80: /* Mod: already an address, as of the models made for new aliens */
+		return arg0;
 	default:
 		return func_80011F90_12B90((void *)arg0);
 	}
