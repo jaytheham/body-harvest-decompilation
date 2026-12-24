@@ -820,3 +820,49 @@ Mean milliseconds per frame on a PAL N64 at 2× terrain, widescreen and antialia
 | Greece boss | 32.6 → 34.6 | 52.2 → 48.0 |
 
 Only the standard demo is there, with both under 33.3 ms in 97% of its frames. The game's speed follows its frame rate, so the three-field cap stays and presentation is still at most 16.67 FPS on PAL. What is left of the exact savings found on the RDP is small: about 0.7 ms of repeated state, and part of the 0.9 ms color clear.
+
+### Control - Resolution against render distance (PAL, six outdoor scenarios)
+Temporary builds of `4cc8d2421` made the hi-res size a run-time value and cycled 320×240, 400×225, 480×270, 560×315 and 640×360 through 1×, 2× and 3× terrain distance, replaying the same scripted input for each. The ROMs played no sound, which leaves out 3 to 5 ms of CPU time per frame. Widescreen and antialiasing on, frame cap at 1 VI. Except in the "old layout" rows, hi-res used three framebuffers, with each color image and the Z-buffer in different RDRAM banks. CPU includes the hi-res display list rewrite, which `cpuFramePrepTime` leaves out (0.8 to 2.4 ms). Mean of the six scenarios, as FPS, CPU ms / GPU ms:
+
+| | 1× | 2× | 3× |
+|---|---|---|---|
+| 320×240 | 30.4, 23.3 / 28.6 | 27.2, 28.3 / 33.0 | 24.4, 32.5 / 36.1 |
+| 400×225 | 28.1, 25.7 / 32.6 | 24.9, 30.6 / 37.2 | 22.4, 34.8 / 40.6 |
+| 480×270 | 23.5, 26.8 / 43.3 | 20.7, 31.8 / 48.5 | 19.1, 36.2 / 53.1 |
+| 560×315 | 18.8, 27.7 / 56.8 | 16.6, 32.9 / 63.5 | 15.4, 37.6 / 68.9 |
+| 640×360 | 14.9, 29.5 / 72.8 | 13.2, 34.8 / 80.7 | 12.2, 39.8 / 87.4 |
+| 480×270 old layout | 18.2, 27.9 / 48.9 | 17.0, 32.5 / 48.3 (no boss) | 15.0, 37.4 / 58.9 |
+
+GPU ms at 2× for 320×240 → 480×270 → 560×315 → 640×360: Greece field 25.5 → 37.4 → 48.8 → 61.8, Java 24.9 → 38.6 → 51.0 → 65.7, Siberia 22.9 → 34.8 → 47.0 → 60.7, America town 31.6 → 46.7 → 61.0 → 77.9, 8× alien demo 40.9 → 58.0 → 74.6 → 92.2, Greece boss 52.0 → 75.6 → 98.5 → 125.8. With the default 3 VI cap (16.7 FPS), America town ran at 15.8 FPS in 480×270 at 2×, 14.0 in 560×315 and 11.4 in 640×360.
+- **Hi-res buffer layout.** The old mode kept both color images and the Z-buffer in bank 4 and had no third framebuffer. Over the five scenarios measured both ways at 2×, spreading them and adding the third buffer cut GPU time from 48.3 to 43.1 ms and raised uncapped presentation from 17.0 to 22.2 FPS.
+- **Check that the VI is alive.** The first version of this table was wrong: in many runs the VI had stopped (next entry), which frees its RDRAM bandwidth and made the GPU look 7 to 34% faster. These runs time uncached reads in the middle of the picture against reads in vertical blanking before each scene change. The ratio is 1.16 or more with the VI running and 1.0 when it has stopped (2 of 189 readings came out at 1.0 with the next one normal, so those were misreadings); the registers read the same in both states.
+- **First run after power-on.** In the Greece demo it took 3 to 5 ms less GPU time than later runs of the same frames, so it is left out. The other scenarios did not show this.
+
+Patches, ROMs and raw captures: `build.eu/hiresbench` (not tracked).
+
+### Applied - Blank the screen with a black line instead of a zero picture width
+libultra blanks the screen by writing 0 to `VI_H_START_REG`. When `VI_WIDTH_REG` and the scales changed while that was in force, as when a scene started in another resolution, the VI could stop reading RDRAM. The TV then stayed black until a power cycle, while the game ran on. `__osViSwapContext` now keeps the picture's size and repeats one line of a small black picture (`GetBlackPictureOrigin`).\
+The old code stopped the VI within 1 to 6 scene starts in each capture. With the change, 189 checked runs across all resolutions, each with a scene start and most with a mode change, left it running. Changing resolution without blanking, as the pause menu does, never stopped it in 29 switches. Writing each VI register on its own did not reproduce the fault, so the exact hardware condition is not known.
+
+### Applied - Hi-res sizes with three framebuffers in separate RDRAM banks
+The pause menu's hi-res option steps through 320 (retail), 480 and 640 pixels wide. The height gives one image row per TV line, the most a picture that isn't interlaced can show: 280 on PAL (271 lines shown) and 240 on NTSC (237 shown). 640 matches the VI's 640 dots, so at 640×280 and 640×240 `VI_X_SCALE_REG` and `VI_Y_SCALE_REG` are both exactly 0x400. This replaced 480×270, 560×315 and 640×360, whose rows the VI had to blend.\
+Every hi-res size uses three framebuffers outdoors, with each color image and the Z-buffer in a different RDRAM bank. The VI mode changes in the same step as the framebuffer swap (`SwapToRenderedImage`), which removes one garbled field at a resolution change.\
+PAL N64, same six scenarios as the control above, frame cap at 1 VI, VI checked alive. FPS, CPU ms / GPU ms:
+
+| | 1× | 2× | 3× |
+|---|---|---|---|
+| 320×240 | 27.8, 26.4 / 29.9 | 24.6, 32.6 / 34.4 | 21.8, 37.6 / 38.0 |
+| 480×280 | 22.9, 28.7 / 43.1 | 20.1, 34.5 / 48.4 | 18.5, 39.4 / 53.0 |
+| 640×280 | 18.7, 31.0 / 56.1 | 16.6, 36.3 / 62.5 | 15.3, 41.7 / 67.9 |
+
+CPU time is 3 to 5 ms higher than in the control, at 320×240 too, because these ROMs play sound and the control's did not (RSP audio time 0 there, 8 to 12 ms per frame here). In one harness, the previous sizes' code and this one took 47.2 and 47.0 ms of CPU time in America town at 320×240 and 3×. With the 3 VI cap, America town ran at 16.6, 16.6 and 15.9 FPS in 480×280 at 1×, 2× and 3×, and 16.5, 14.8 and 14.3 in 640×280.
+
+### Open - RDP hang in the vehicle shadow texture
+On a real N64 the RDP sometimes hangs 6 or 7 frames into a scene, while drawing the 32×32 8-bit texture of `GenerateVehicleShadow`. The VI and the scheduler keep running. Seen in two benchmark ROMs, at the same frame each time in a given ROM, and never in ares:
+
+| ROM | Unchanged | Without `IM_RD` in that function |
+|---|---|---|
+| Greece demo, 560×315 at 3×, scene 13 | 7 of 11 boots | 0 of 5 |
+| Siberia, 480×280 at 2×, scene 6 | 2 of 6 | 1 of 5 |
+
+So `G_RM_RA_OPA_SURF` there is not a fix. In the first ROM, skipping the bench's VI check also gave 0 in 4, and drawing the shadows six times per frame for 5 minutes did not hang, so it depends on timing. Cause unknown.

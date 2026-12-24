@@ -103,6 +103,12 @@ void GenerateVehicleShadow(void) {
 	gDPFillRectangle(displayListCursor++, 0, 0, 31, 31);
 	gDPPipeSync(displayListCursor++);
 	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
+	/*
+	 * Known issue: on a real N64 the RDP sometimes hangs while drawing this texture, 6 or 7 frames into a scene. Seen
+	 * only in benchmark ROMs at hi-res so far. G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2 (no IM_RD, so the 8-bit image
+	 * isn't read back) stopped it in one ROM, 0 of 5 boots against 7 of 11, but another ROM still hung with it, so it
+	 * is not a fix. See "RDP hang in the vehicle shadow texture" in docs/performance/experiment-results.md.
+	 */
 	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
 	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_FOG | G_LIGHTING);

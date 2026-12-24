@@ -27,7 +27,7 @@ Boot (`guess_restoreSavedData`): read, check the global block; on failure **wipe
 | EEPROM | Size | Contents | Checksum coverage |
 |---|---|---|---|
 | 0x000 | 1 | Version `0x1C` | — |
-| 0x001 | 1 | 3× terrain distance marker `0xA3` in modded builds, 0 otherwise | none |
+| 0x001 | 1 | 3× terrain distance and hi-res size in modded builds, 0 otherwise. See "Display options" | none |
 | 0x002 | 2 | Global checksum = sum of 0x004-0x1BC (0x1B9 bytes) | — |
 | 0x004 | 1 | High-score block version `0x1C` | global |
 | 0x005 | 1 | Display options (modded builds; vanilla never writes it, so 0 on vanilla saves). See "Display options" | global |
@@ -112,14 +112,21 @@ Modded builds keep the pause-menu display and controller settings in these bytes
 | 0 | Anti-aliasing off (VI AA mode 2) |
 | 1 | VI dither filter off |
 | 2 | Widescreen (16:9) on |
-| 3 | 480×270 hi-res on (applied only with an Expansion Pak) |
-| 4 | Extended terrain distance (applied only with an Expansion Pak). Defaults to 2× when set. Byte 0x001 promotes it to 3× when it contains `0xA3`. |
+| 3 | Hi-res on (applied only with an Expansion Pak): 480 pixels wide, or the width in byte 0x001 |
+| 4 | Extended terrain distance (applied only with an Expansion Pak). Defaults to 2× when set. Byte 0x001 can promote it to 3×. |
 | 5-7 | Analog stick curve: 0 is the default straight line, 1-3 bow above linear, 4-6 bow below linear; 7 is reserved |
+
+Byte 0x001 is 0, or `0xA` in the high nibble with these low bits (`PackExtraDisplaySettings`, `FD80.c`):
+
+| Bit | Meaning |
+|---|---|
+| 0-1 | 3 for 3× terrain distance, otherwise 0 |
+| 2-3 | Hi-res width: 0 is 480, 1 is 640. The height isn't saved: it is 280 on PAL and 240 on NTSC |
 
 * Load: `LoadDisplaySettings` in `GameThreadMain`, after the boot restore and `InitTextAndViFeatures`, applies them with `ApplyDisplaySettings` (`FD80.c`).
 * Save: a setting change sets `displaySettingsSavePending`. The controller thread writes both settings bytes in EEPROM block 0 and patches the global checksum by the change to byte 0x005. Full-image saves retain both settings bytes.
 * `guess_deleteSavedData` re-stamps the current value after zeroing, so the options survive an "erase all" (request 4).
-* The global checksum stays compatible with the vanilla game. Older modded builds read 3× saves as 2× through bit 4.
+* The global checksum stays compatible with the vanilla game. Older modded builds read 3× saves as 2× through bit 4 (or as 3× while byte 0x001 is `0xA3`, that is, at 480 or 320 pixels wide) and every hi-res size as 480×270.
 
 ## Free space
 

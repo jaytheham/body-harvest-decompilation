@@ -1294,7 +1294,7 @@ void UpdateAndDrawPauseMenu(void) {
 							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Analog Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? GetShowFpsLabel() :
 							  (selected == PAUSE_ITEM_FPS_CAP) ? GetFpsCapLabel() :
-									  (selected == PAUSE_ITEM_HIRES) ? "Hi-res mode" :
+									  (selected == PAUSE_ITEM_HIRES) ? GetResolutionLabel() :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
 									  (selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
 			alpha = pauseMenuAlpha;
@@ -1413,10 +1413,11 @@ void UpdateAndDrawPauseMenu(void) {
 			outdoorFrameInterval = outdoorFrameInterval == 3 ? 1 : 3;
 			SetPauseMenuLabel((u8 *)GetFpsCapLabel());
 		} else if (selectedIndex.word == PAUSE_SLOT_HIRES) {
-			ToggleDisplaySetting(DISPLAY_SETTING_HIRES);
+			CycleResolution();
+			SetPauseMenuLabel((u8 *)GetResolutionLabel());
 		} else if (selectedIndex.word == PAUSE_SLOT_WIDESCREEN) {
 			// Hi-res mode forces widescreen on; the saved choice is kept for when hi-res is off.
-			if (!IsHiresSettingActive()) {
+			if (!GetHiresSetting()) {
 				ToggleDisplaySetting(DISPLAY_SETTING_WIDESCREEN);
 			}
 		} else if (selectedIndex.word == PAUSE_SLOT_DITHER) {

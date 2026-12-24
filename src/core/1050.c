@@ -1029,11 +1029,10 @@ void func_80002D58_3958(void) {
 
 /*
  * Global pause-menu display and controller options, shared by all save slots.
- * The original settings fit in EEPROM byte 0x005. The 3x modifier uses byte
- * 0x001, which is outside the global checksum (see docs/save-format.md).
+ * The original settings fit in EEPROM byte 0x005. The 3x modifier and the hi-res
+ * size use byte 0x001, which is outside the global checksum (see docs/save-format.md).
  */
-#define SAVE_TERRAIN_DISTANCE_OFFSET 0x001
-#define SAVE_TERRAIN_DISTANCE_3X 0xA3
+#define SAVE_EXTRA_DISPLAY_SETTINGS_OFFSET 0x001
 
 u16 displaySettings = 0;
 s32 displaySettingsSavePending = 0;
@@ -1150,10 +1149,7 @@ void ApplyStickInputCurveToPad(OSContPad *pad) {
 // Game thread, after guess_restoreSavedData has validated (or wiped) the buffer.
 void LoadDisplaySettings(void) {
 	displaySettings = saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] & DISPLAY_SETTINGS_MASK;
-	if ((displaySettings & DISPLAY_SETTING_TERRAIN_2X) &&
-	    saveFileBuffer[SAVE_TERRAIN_DISTANCE_OFFSET] == SAVE_TERRAIN_DISTANCE_3X) {
-		displaySettings |= DISPLAY_SETTING_TERRAIN_3X;
-	}
+	displaySettings |= UnpackExtraDisplaySettings(saveFileBuffer[SAVE_EXTRA_DISPLAY_SETTINGS_OFFSET]);
 	ApplyDisplaySettings();
 }
 
@@ -1164,7 +1160,7 @@ static void SaveDisplaySettings(void) {
 
 	checksum += (u8)settings - saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET];
 	saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = (u8)settings;
-	saveFileBuffer[SAVE_TERRAIN_DISTANCE_OFFSET] = (settings & DISPLAY_SETTING_TERRAIN_3X) ? SAVE_TERRAIN_DISTANCE_3X : 0;
+	saveFileBuffer[SAVE_EXTRA_DISPLAY_SETTINGS_OFFSET] = PackExtraDisplaySettings(settings);
 	saveFileBuffer[2] = checksum & 0xFF;
 	saveFileBuffer[3] = checksum >> 8;
 	if (D_80047608 != 0) {
@@ -1182,8 +1178,7 @@ void guess_deleteSavedData(void)
 		do { var_v0++; *(var_v0 - 1) = new_var; } while (((u32) var_v0) < ((u32) var_v1));
 		/* Display options survive a wipe. */
 		saveFileBuffer[SAVE_DISPLAY_SETTINGS_OFFSET] = (u8)displaySettings;
-		saveFileBuffer[SAVE_TERRAIN_DISTANCE_OFFSET] =
-			(displaySettings & DISPLAY_SETTING_TERRAIN_3X) ? SAVE_TERRAIN_DISTANCE_3X : 0;
+		saveFileBuffer[SAVE_EXTRA_DISPLAY_SETTINGS_OFFSET] = PackExtraDisplaySettings(displaySettings);
 		WriteDefaultHighScoresToSaveBuffer();
 		func_800021CC_2DCC(new_var);
 		func_800021CC_2DCC(1);

@@ -35,17 +35,20 @@ extern s32 terrainDistanceMultiplier;
 #define EXPANSION_FRAMEBUFFER_B 0x80700000
 #define EXPANSION_FRAMEBUFFER_C 0x80680000
 
-/* Hi-res mode (480x270) with an Expansion Pak (pause menu option). */
-extern s32 hiresEnabled;
+/* Hi-res modes with an Expansion Pak (pause menu option): 480x280 and 640x280 on PAL, 480x240 and 640x240 on NTSC. */
 s32 IsHiresAvailable(void);
-s32 IsHiresSettingActive(void);
-s32 IsHiresFramebuffer(void *framebuffer);
+s32 GetHiresSetting(void);
+void CycleResolution(void);
+const char *GetResolutionLabel(void);
+u8 PackExtraDisplaySettings(u16 settings);
+u16 UnpackExtraDisplaySettings(u8 packed);
 void *HiresDisplayImage(void *framebuffer);
-void SyncViToDisplayedImage(void *image);
+void SwapToRenderedImage(void *image);
 void PrepareFrameForSubmit(void *framebuffer);
 void BeginLegacyLinePass(void);
 s32 CopyHiresFramebuffer(void *from, void *to);
 s32 TileHiresFramebuffer(void *from, u16 (*tiles)[32][32], s32 rows);
+void InitHiresSizes(void);
 void ClearHiresFramebuffers(void);
 
 extern s16 D_80031B50_32750; // if this is set to 1, cutscenes at start of levels are skippable by holding A or Start; but this is never set in final game

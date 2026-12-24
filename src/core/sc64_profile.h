@@ -411,7 +411,7 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
         sc64AppendHex(sc64FrameCount);
         sc64AppendHex(widescreenEnabled);
         sc64AppendHex(terrainDistanceMultiplier);
-        sc64AppendHex(IsHiresSettingActive());
+        sc64AppendHex(GetHiresSetting());
         sc64AppendHex(showDemoText);
         sc64AppendHex(D_800313C8 & 8);
         sc64Append("\n");
@@ -421,7 +421,7 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
         sc64Append("DEMO ");
         sc64AppendHex(widescreenEnabled);
         sc64AppendHex(terrainDistanceMultiplier);
-        sc64AppendHex(IsHiresSettingActive());
+        sc64AppendHex(GetHiresSetting());
         sc64Append("\n");
         sc64DemoSettingsRecorded = 1;
     }
@@ -436,7 +436,7 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
             sc64AppendHex(sc64FrameCount);
             sc64AppendHex(widescreenEnabled);
             sc64AppendHex(terrainDistanceMultiplier);
-            sc64AppendHex(IsHiresSettingActive());
+            sc64AppendHex(GetHiresSetting());
             sc64AppendHex(currentLevel);
             sc64Append("\n");
         }

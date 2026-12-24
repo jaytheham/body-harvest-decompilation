@@ -25,6 +25,8 @@
 // TODO: this comes from a header
 #ident "$Revision: 1.17 $"
 
+extern void SwapToRenderedImage(void *image); /* src/core/FD80.c */
+
 /*
  * private typedefs and defines
  */
@@ -430,7 +432,7 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
     		    osViBlack(FALSE);
 		    firsttime = 0;
 		}
-                osViSwapBuffer(t->framebuffer);
+                SwapToRenderedImage(t->framebuffer);
 #ifdef SC_LOGGING
             osLogEvent(l, 525, 1, t->framebuffer);
 #endif

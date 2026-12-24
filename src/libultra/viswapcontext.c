@@ -9,6 +9,8 @@
 // TODO: this comes from a header
 #ident "$Revision: 1.17 $"
 
+extern u32 GetBlackPictureOrigin(u32 width); /* src/core/FD80.c */
+
 void __osViSwapContext(void) {
     register OSViMode* vm;
     register __OSViContext* vc;
@@ -46,10 +48,6 @@ void __osViSwapContext(void) {
 #endif
     hStart = vm->comRegs.hStart;
 
-    if (vc->state & VI_STATE_BLACK) {
-        hStart = 0;
-    }
-
     if (vc->state & VI_STATE_REPEATLINE) {
         vc->y.scale = 0;
         origin = osVirtualToPhysical(vc->framep);
@@ -58,6 +56,16 @@ void __osViSwapContext(void) {
     if (vc->state & VI_STATE_FADE) {
         vc->y.scale = (vc->y.offset << VI_SUBPIXEL_SH) & (VI_2_10_FPART_MASK << VI_SUBPIXEL_SH);
         origin = osVirtualToPhysical(vc->framep);
+    }
+
+    /*
+     * libultra blanks the screen by writing 0 to VI_H_START_REG. If the width and scale then change before the screen
+     * comes back, as when a scene starts in another resolution, the VI of a real console can stop reading memory: the
+     * TV stays black until the power is cycled. Leave the picture's size alone and repeat a black line instead.
+     */
+    if (vc->state & VI_STATE_BLACK) {
+        vc->y.scale = 0;
+        origin = GetBlackPictureOrigin(vm->comRegs.width);
     }
 
     IO_WRITE(VI_ORIGIN_REG, origin);
