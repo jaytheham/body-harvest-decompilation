@@ -4916,13 +4916,15 @@ void ShowCopyrightScreen(void) {
 	} while (UpdateScreenFadeOut() == 0);
 }
 
-// The four values that place the publisher logo; PAL's picture is taller.
+// The values that place the publisher logo and the tag over it; PAL's picture is taller.
 #ifdef VERSION_EU
 #define PUBLISHER_LOGO_RECT 116, 58, 96, 128
-#define PUBLISHER_TAG_RECT 143, 144, 128, 64
+#define PUBLISHER_TAG_X 156
+#define PUBLISHER_TAG_Y 166
 #else
 #define PUBLISHER_LOGO_RECT 24, 80, 288, 96
-#define PUBLISHER_TAG_RECT 186, 112, 128, 64
+#define PUBLISHER_TAG_X 199
+#define PUBLISHER_TAG_Y 134
 #endif
 
 // US func_8007BB0C_4BFBC
@@ -4941,14 +4943,22 @@ void ShowPublisherLogoScreen(void) {
 		gDPSetTextureFilter(displayListCursor++, G_TF_POINT);
 		func_80005C5C_685C(D_040AAE40, 2, 1, 8, PUBLISHER_LOGO_RECT, 1.0f, 1.0f, D_040B1A40);
 
-		// Mod: "JaytheHam" over the bottom right of the logo, drawn as the press start screen draws its logo
+		// Mod: "JaytheHam" over the bottom right of the logo
 		gDPPipeSync(displayListCursor++);
-		gDPSetRenderMode(displayListCursor++, AA_EN | CVG_DST_CLAMP | ZMODE_OPA | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL | G_RM_PASS,
-						 AA_EN | CVG_DST_CLAMP | ZMODE_OPA | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL | G_RM_NOOP2);
-		gDPSetAlphaCompare(displayListCursor++, G_AC_THRESHOLD);
-		func_80005C5C_685C((u8 *)sModPublisherTag, 2, 1, 8, PUBLISHER_TAG_RECT, 1.0f, 1.0f, D_40AAC40);
+		gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+		gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
+		gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+		gDPSetPrimColor(displayListCursor++, 0, 0, 138, 250, 1, 0xFF);
+		gDPSetEnvColor(displayListCursor++, 0, 160, 8, 0xFF);
+		gDPSetCombineLERP(displayListCursor++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, TEXEL0,
+						  PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, TEXEL0);
+		gDPLoadTextureBlock(displayListCursor++, sModPublisherTag, G_IM_FMT_IA, G_IM_SIZ_16b, PUBLISHER_TAG_WIDTH,
+							PUBLISHER_TAG_HEIGHT, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
+							G_TX_NOLOD);
+		gSPTextureRectangle(displayListCursor++, PUBLISHER_TAG_X << 2, PUBLISHER_TAG_Y << 2,
+							(PUBLISHER_TAG_X + PUBLISHER_TAG_WIDTH) << 2, (PUBLISHER_TAG_Y + PUBLISHER_TAG_HEIGHT) << 2,
+							G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
 		gDPPipeSync(displayListCursor++);
-		gDPSetAlphaCompare(displayListCursor++, G_AC_NONE);
 		gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311D0));
 
 		if (counter == 0) {
