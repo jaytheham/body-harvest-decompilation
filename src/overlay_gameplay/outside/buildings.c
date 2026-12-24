@@ -2744,16 +2744,16 @@ void GenerateBuildingHeightmap(u8 arg0, u16 *arg1) {
 
 	if (value & 0x80) {
 		if ((s32) type->model == (s32) D_5002D40) {
-			gSPDisplayList(displayListCursor++, StripModelToBones((s32) D_5002D40, 2));
+			AppendModelGeometry(D_5002D40);
 		} else if (type->damagedModel != 0) {
-			gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->damagedModel, 2));
+			AppendModelGeometry(type->damagedModel);
 		} else {
-			gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->model, 2));
+			AppendModelGeometry(type->model);
 		}
 	} else if ((s32) type->model == (s32) D_5002D40) {
-		gSPDisplayList(displayListCursor++, StripModelToBones((s32) D_5002D40, 2));
+		AppendModelGeometry(D_5002D40);
 	} else {
-		gSPDisplayList(displayListCursor++, StripModelToBones((s32) type->model, 2));
+		AppendModelGeometry(type->model);
 	}
 
 	value = D_8015EA28 - value;

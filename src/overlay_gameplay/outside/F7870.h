@@ -1,7 +1,7 @@
 #ifndef OVERLAY_GAMEPLAY_OUTSIDE_F7870_H
 #define OVERLAY_GAMEPLAY_OUTSIDE_F7870_H
 
-Gfx* StripModelToBones(s32 arg0, s32 arg1);
+void AppendModelGeometry(Gfx *model);
 void GenerateVehicleShadow(void);
 void SetupForShadows(void);
 s32 func_800E95BC_F856C(s32 arg0, s32 arg1, s32 arg2);
@@ -22,7 +22,5 @@ extern s32 D_801575A0;
 extern void *D_801575A4;
 extern s32 nextShadowVehicleType;
 extern u8 D_802C4080[];
-extern Gfx D_802C9480[];
-extern Gfx D_802C9EA8[];
 
 #endif

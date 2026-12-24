@@ -19,39 +19,23 @@ void *D_801575A4;
  * frames spent paused or in dialogue cannot skip a type and leave its texture uninitialized. */
 s32 nextShadowVehicleType;
 
-// StripModelToBones
+/*
+ * Append a model's vertex and triangle commands, without its materials, to the frame's display list.
+ *
+ * The retail game built these lists in fixed buffers (D_802C9480 and D_802C9EA8) and branched to them. The next frame
+ * overwrote them while the RSP could still be reading, and the garbled triangles could hang the RDP.
+ */
 // US func_800E88C0_F7870 (src: EXE, high)
-Gfx* StripModelToBones(s32 arg0, s32 arg1) {
-	ShadowModelCommand temp;
-	Gfx* src;
-	s8 opcode;
-	Gfx* result;
-	static Gfx* dst;
+void AppendModelGeometry(Gfx *model) {
+	Gfx *src = (Gfx *)func_80012000_12C00((s32)model);
+	u32 opcode;
 
-	src = (Gfx*)func_80012000_12C00(arg0);
-	switch (arg1) {
-	case 0:
-		break;
-	case 1:
-		dst = D_802C9480;
-		break;
-	case 2:
-		dst = D_802C9EA8;
-		break;
-	default:
-		break;
-	}
-	result = dst;
-	do {
-		temp.words = src->words;
-		src++;
-		opcode = temp.bytes[0];
-		if (opcode == (s8)G_TRI1 || opcode == (s8)G_TRI2 || opcode == (s8)G_ENDDL || opcode == G_VTX) {
-			dst->words = temp.words;
-			dst++;
+	for (opcode = src->words.w0 >> 24; opcode != (u8)G_ENDDL; opcode = src->words.w0 >> 24) {
+		if (opcode == (u8)G_TRI1 || opcode == (u8)G_TRI2 || opcode == G_VTX) {
+			*displayListCursor++ = *src;
 		}
-	} while (opcode != (s8)G_ENDDL);
-	return result;
+		src++;
+	}
 }
 
 // Render cached vehicle shadow textures.
@@ -103,12 +87,6 @@ void GenerateVehicleShadow(void) {
 	gDPFillRectangle(displayListCursor++, 0, 0, 31, 31);
 	gDPPipeSync(displayListCursor++);
 	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
-	/*
-	 * Known issue: on a real N64 the RDP sometimes hangs while drawing this texture, 6 or 7 frames into a scene. Seen
-	 * only in benchmark ROMs at hi-res so far. G_RM_RA_OPA_SURF, G_RM_RA_OPA_SURF2 (no IM_RD, so the 8-bit image
-	 * isn't read back) stopped it in one ROM, 0 of 5 boots against 7 of 11, but another ROM still hung with it, so it
-	 * is not a fix. See "RDP hang in the vehicle shadow texture" in docs/performance/experiment-results.md.
-	 */
 	gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 	gDPSetCombineMode(displayListCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
 	gSPClearGeometryMode(displayListCursor++, G_ZBUFFER | G_FOG | G_LIGHTING);
@@ -138,7 +116,7 @@ void GenerateVehicleShadow(void) {
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
 	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
-		gSPDisplayList(displayListCursor++, StripModelToBones(vehicleType->modelDL, 1));
+		AppendModelGeometry((Gfx *)vehicleType->modelDL);
 	} else {
 		gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 
@@ -183,7 +161,7 @@ void GenerateVehicleShadow(void) {
 					(model != D_5032038) && (model != D_5030BA0) && (model != D_5030CE8) &&
 					(model != D_5030E30) && (model != D_5030F18) && (model != D_5030FF8) &&
 					(model != D_50310D8) && (model != D_9043D50) && (model != D_50445A0)) {
-					gSPDisplayList(displayListCursor++, StripModelToBones((s32)model, 0));
+					AppendModelGeometry(model);
 				}
 			}
 

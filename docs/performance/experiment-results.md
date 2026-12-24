@@ -857,12 +857,17 @@ PAL N64, same six scenarios as the control above, frame cap at 1 VI, VI checked 
 
 CPU time is 3 to 5 ms higher than in the control, at 320×240 too, because these ROMs play sound and the control's did not (RSP audio time 0 there, 8 to 12 ms per frame here). In one harness, the previous sizes' code and this one took 47.2 and 47.0 ms of CPU time in America town at 320×240 and 3×. With the 3 VI cap, America town ran at 16.6, 16.6 and 15.9 FPS in 480×280 at 1×, 2× and 3×, and 16.5, 14.8 and 14.3 in 640×280.
 
-### Open - RDP hang in the vehicle shadow texture
-On a real N64 the RDP sometimes hangs 6 or 7 frames into a scene, while drawing the 32×32 8-bit texture of `GenerateVehicleShadow`. The VI and the scheduler keep running. Seen in two benchmark ROMs, at the same frame each time in a given ROM, and never in ares:
+### Applied - Build shadow models in the frame's own display list, fixing an RDP hang
+On a real N64 the RDP sometimes hung 2 to 7 frames into a scene, while drawing the 32×32 texture of `GenerateVehicleShadow`. It hung in 7 of 11 boots of one benchmark ROM, 2 of 6 of another, and never in ares.\
+`StripModelToBones` copied each model's vertex and triangle commands into a fixed buffer, and the next frame overwrote it. When the GPU is more than a frame's CPU work behind, the RSP is still reading the previous frame's copy. For the first 19 frames of a scene each frame draws another vehicle type, so the RSP read parts of two models. That drew garbled shadow textures and could hang the RDP. In a register dump of a hang, the first four shadow triangles matched ares and the rest matched nothing the game draws. The buildings' height maps used the same function with another fixed buffer.\
+`AppendModelGeometry` now writes the commands straight into the frame's display list, which has 7200 entries. Frames used about 1600, and this adds at most about 325.\
+Benchmark ROMs restarted a scene every 40 drawn frames at 480×280 and 640×280 and summed the 18 finished shadow textures, which should give the same value every time:
 
-| ROM | Unchanged | Without `IM_RD` in that function |
+| | Scene starts with wrong textures | Hangs |
 |---|---|---|
-| Greece demo, 560×315 at 3×, scene 13 | 7 of 11 boots | 0 of 5 |
-| Siberia, 480×280 at 2×, scene 6 | 2 of 6 | 1 of 5 |
+| Before, Siberia | 20 of 24 | 2 runs, at the 2nd and 24th start |
+| Before, Greece demo | 25 of 58 | none in 127 starts |
+| After, Siberia | 0 of 55 | none in 171 starts |
+| After, Greece demo | 0 of 58 | none in 179 starts |
 
-So `G_RM_RA_OPA_SURF` there is not a fix. In the first ROM, skipping the bench's VI check also gave 0 in 4, and drawing the shadows six times per frame for 5 minutes did not hang, so it depends on timing. Cause unknown.
+In ares the textures are the same, bit for bit, before and after.
