@@ -643,7 +643,7 @@ void ClearDynamicLightBuffer(void) {
 	if (sTerrainRingSize == RETAIL_TERRAIN_RING_SIZE) {
 		bzero(D_80152740, RETAIL_TERRAIN_RING_SIZE * RETAIL_TERRAIN_RING_SIZE * sizeof(EffectRgb));
 	} else {
-		bzero(TERRAIN_EXPANSION->light, sTerrainRingSize * sizeof(TERRAIN_EXPANSION->light[0]));
+		ZeroLargeBuffer(TERRAIN_EXPANSION->light, sTerrainRingSize * sizeof(TERRAIN_EXPANSION->light[0]));
 	}
 }
 
@@ -1952,7 +1952,7 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	s32 waveStart;
 	s32 x, z, amplitude, distance, weight, rowWeight;
 	s32 red, green, blue;
-	u16 phase;
+	s32 pair;
 	u8 material;
 	s32 terrainGroup;
 	u16 tileType;
@@ -1983,9 +1983,9 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	prepareVertexAxis(rows, D_8014F89D, D_8014F898, loadWindowCenterZ, D_8013DAD0_14CA80[0], D_8013DAD8_14CA88[0]);
 	waveStart = sDrawingExtendedTerrain ? D_8014F89C - 0x77 : loadWindowCenterX >> 8;
 	for (x = 0; x < patchSize; x++) {
-		phase = D_80052A8C * 900U + (waveStart + x) * 0x58AC;
-		waveSin[x] = sins(phase);
-		waveCos[x] = coss(phase);
+		pair = sinsCoss(D_80052A8C * 900U + (waveStart + x) * 0x58AC);
+		waveSin[x] = SINCOS_SIN(pair);
+		waveCos[x] = SINCOS_COS(pair);
 	}
 	*output = &vertices[patchSize * patchSize];
 	if (sDrawingExtendedTerrain) {
@@ -2097,7 +2097,7 @@ void prepareTerrainVisibility(void) {
 	    grid->scrollZ != loadWindowCenterZ || grid->mapX != D_80151DD8.mapPosX ||
 	    grid->mapZ != D_80151DD8.mapPosY || grid->ringSize != sTerrainRingSize) {
 		if (sDrawingExtendedTerrain) {
-			bzero(grid->patches, ((sTerrainPatchSize + 5) / 4) * sizeof(grid->patches[0]));
+			ZeroLargeBuffer(grid->patches, ((sTerrainPatchSize + 5) / 4) * sizeof(grid->patches[0]));
 		} else {
 			bzero(grid->patches, 5 * sizeof(grid->patches[0]));
 		}
@@ -2261,6 +2261,10 @@ static s32 extendedTileVisible(const TerrainTileCone *cone, u8 *slot, s16 x, s16
 			*slot = 2;
 			return 1;
 		}
+		/* On the edge, as in CollectTerrainTileRegion. */
+		D_8014F854 = 1;
+		*slot = 2;
+		return 1;
 	}
 	visible = IsRectangleVisibleFromCamera(x, z, 256, 256);
 	*slot = visible + 1;
@@ -2280,6 +2284,7 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 	s32 tile, flags;
 	s32 tileStep = coarse ? 2 : 1;
 	const u16 *map = (const u16 *)D_8014F8A0 + firstTile;
+	const u16 *mapEnd;
 	Vtx *v = &vertices[firstVertex];
 	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *entry;
@@ -2289,6 +2294,39 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 
 	index = queue->tileCount;
 	entry = &tiles[index];
+	if (!testTiles && !coarse) {
+		/* Most blocks are wholly visible, so queue their tiles without the tests. */
+		for (y = 0; y < height; y++) {
+			vertex = firstVertex;
+			mapEnd = &map[width];
+			do {
+				tile = *map++;
+				flags = (tile & TERRAIN_TILE_STATE_MASK) | leadingCorner;
+				if ((tile & 0x8000) && queue->roadCount < queue->roadLimit) {
+					batch = &queue->batches[(tile >> 10) & 1][(tile >> 7) & 7];
+					flags |= TERRAIN_TILE_TOP_LEFT_FIRST;
+					queue->roadCount++;
+				} else {
+					batch = &batches[(tile >> 7) & 7];
+				}
+				index++;
+				entry++;
+				entry->vertex = vertex++;
+				entry->flags = flags;
+				entry->next = 0;
+				if (batch->first) {
+					tiles[batch->last].next = index;
+				} else {
+					batch->first = index;
+				}
+				batch->last = index;
+			} while (map != mapEnd);
+			map += 256 - width;
+			firstVertex += patchSize;
+		}
+		queue->tileCount = index;
+		return;
+	}
 	isPlain = 0;
 	if (testTiles && cone->valid) {
 		/* extendedTileVisible's checks for the whole block: nowhere near the camera's tile or the limits
@@ -2320,8 +2358,10 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 						visible = 1;
 						*slot = 2;
 					} else {
-						visible = IsRectangleVisibleFromCamera(v[x].v.ob[0], v[x].v.ob[2], 256, 256);
-						*slot = visible + 1;
+						/* On the edge of the cone, which is wider than the screen. Drawing the tile is cheaper
+						 * than finding out whether it has a corner inside. */
+						visible = 1;
+						*slot = 2;
 					}
 					left += cone->leftX << 8;
 					right += cone->rightX << 8;
@@ -2410,22 +2450,53 @@ static void DrawCoarseTerrainQuad(Vtx *vertices, s32 quadrant) {
 
 /* The indices of vertices i, i, i of one triangle in a display list command. */
 #define TERRAIN_TRIANGLE_STEP 0x020202
+/* A strip's second row of vertices goes to a fixed place in the vertex cache, so that its triangles don't depend on
+ * how long the strip is. */
+#define TERRAIN_SECOND_ROW (G_MAX_VERTS / 2)
+
+/* A texture holds two tile images, and each can be mirrored in s and t. All terrain textures have the same layout, so
+ * the eight ways to use one stay set in the eight tile descriptors and the triangles only have to select one. */
+#define TERRAIN_TILE_DESCRIPTOR(state) ((state) >> 6 & 1 | (state) >> 12 & 6)
+
+static Gfx *SetTerrainTileDescriptor(Gfx *gfx, s32 tile) {
+	gDPSetTile(gfx, G_IM_FMT_CI, G_IM_SIZ_8b, 4, (tile & 1) * 128, tile, 0,
+	           (tile & 2) ? G_TX_MIRROR : 0, 5, G_TX_NOLOD, (tile & 4) ? G_TX_MIRROR : 0, 5, G_TX_NOLOD);
+	gfx++;
+	gDPSetTileSize(gfx, tile, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 63 << G_TEXTURE_IMAGE_FRAC);
+	return gfx + 1;
+}
 
 void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
-	TerrainDrawTile *tile;
-	TerrainDrawTile *strip[TERRAIN_VERTEX_BATCH_LIMIT];
+	TerrainDrawTile *tile, *nextTile;
 	TerrainTextureBatch *batch = &queue->batches[0][0];
 	s32 texture, index;
-	s32 vertex, count, i, stride, triangles;
-	s32 tileState, state;
+	s32 vertex, count, triangles, state, more;
+	s32 tileState = -1;
+	s32 loadTileSet = 0;
 	s32 loadedPalette = -1;
+	s32 i;
 	s32 patchSize = sTerrainPatchSize;
 	/* Commands that only a few bits change in are made once, here. */
-	Gfx setTile, topRightFirst, topLeftFirst;
+	Gfx selectTile, topRightFirst, topLeftFirst, snake;
 	Gfx *gfx = displayListCursor;
+	Gfx *load;
 
-	gDPSetTile(&setTile, G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, G_TX_RENDERTILE, 0, 0, 5, G_TX_NOLOD, 0, 5, G_TX_NOLOD);
+	gDPTileSync(gfx++);
+	for (i = 0; i < G_TX_LOADTILE; i++) {
+		gfx = SetTerrainTileDescriptor(gfx, i);
+	}
+	gSPTexture(&selectTile, 0x8000, 0x8000, 0, 0, G_ON);
+	gSP2Triangles(&topRightFirst, 1, 0, TERRAIN_SECOND_ROW, 0, 1, TERRAIN_SECOND_ROW, TERRAIN_SECOND_ROW + 1, 0);
+	gSP2Triangles(&topLeftFirst, 0, TERRAIN_SECOND_ROW, 1, 0, 1, TERRAIN_SECOND_ROW, TERRAIN_SECOND_ROW + 1, 0);
+	/* The four triangles of two adjacent tiles fit in one command.
+	 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
+	 */
+	gSPTriSnake(&snake, 0, TERRAIN_SECOND_ROW, 1,
+	            TERRAIN_SECOND_ROW + 1, G_SNAKE_RIGHT,
+	            2, G_SNAKE_LEFT,
+	            (TERRAIN_SECOND_ROW + 2) | G_SNAKE_LAST, G_SNAKE_RIGHT,
+	            0, 0);
 	for (texture = 0; texture < TERRAIN_PALETTE_COUNT * TERRAIN_TEXTURES_PER_PALETTE; texture++, batch++) {
 		index = batch->first;
 		if (index == 0) {
@@ -2435,19 +2506,33 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 			loadedPalette = texture / TERRAIN_TEXTURES_PER_PALETTE;
 			gDPLoadTLUT_pal256(gfx++, K0_TO_PHYS(&terrainCMAP[loadedPalette * 512]));
 		}
-		gDPLoadTextureBlock(gfx++, K0_TO_PHYS(&terrainTextures[texture * 2048]),
-		                    G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_WRAP, G_TX_WRAP,
-		                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-		tileState = -1;
+		/* gDPLoadTextureBlock without its render tile. Loading uses the last descriptor. */
+		if (loadTileSet) {
+			gDPTileSync(gfx++);
+			loadTileSet = 0;
+			if (tileState == TERRAIN_TILE_STATE_MASK) {
+				tileState = -1;
+			}
+		}
+		gDPSetTextureImage(gfx++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, K0_TO_PHYS(&terrainTextures[texture * 2048]));
+		gDPSetTile(gfx++, G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, G_TX_LOADTILE, 0, G_TX_WRAP, G_TX_NOMASK,
+		           G_TX_NOLOD, G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(gfx++);
+		gDPLoadBlock(gfx++, G_TX_LOADTILE, 0, 0, ((32 * 64 + G_IM_SIZ_8b_INCR) >> G_IM_SIZ_8b_SHIFT) - 1,
+		             CALC_DXT(32, G_IM_SIZ_8b_BYTES));
+		gDPPipeSync(gfx++);
+		tile = &tiles[index];
 		do {
-			tile = &tiles[index];
 			vertex = tile->vertex;
 			if (tile->flags & TERRAIN_TILE_COARSE) {
 				state = tile->flags & TERRAIN_TILE_STATE_MASK;
 				if (state != tileState) {
-					gDPTileSync(gfx++);
-					gfx->words.w0 = setTile.words.w0 | (state & 0x40) << 1;
-					gfx->words.w1 = setTile.words.w1 | (state & 0x2000) << 5 | (state & 0x4000) >> 6;
+					if (state == TERRAIN_TILE_STATE_MASK && !loadTileSet) {
+						gfx = SetTerrainTileDescriptor(gfx, G_TX_LOADTILE);
+						loadTileSet = 1;
+					}
+					gfx->words.w0 = selectTile.words.w0 | TERRAIN_TILE_DESCRIPTOR(state) << 8;
+					gfx->words.w1 = selectTile.words.w1;
 					gfx++;
 					tileState = state;
 				}
@@ -2455,61 +2540,58 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 				DrawCoarseTerrainQuad(&vertices[vertex], tile->flags & 3);
 				gfx = displayListCursor;
 				index = tile->next;
+				tile = &tiles[index];
 				continue;
 			}
-			/* A strip loads two rows, with one extra vertex at each row's end. */
+			/* A strip loads two rows, with one extra vertex at each row's end. How many is known at its end. */
+			load = gfx;
+			gfx += 2;
 			count = 0;
-			do {
-				strip[count++] = tile;
-				index = tile->next;
-				tile = &tiles[index];
-			} while (index && count < TERRAIN_VERTEX_BATCH_LIMIT && tile->vertex == vertex + count &&
-				!(tile->flags & TERRAIN_TILE_COARSE));
-			stride = count + 1;
-			gSPVertex(gfx++, &vertices[vertex], stride, 0);
-			gSPVertex(gfx++, &vertices[vertex + patchSize], stride, stride);
-			gSP2Triangles(&topRightFirst, 1, 0, stride, 0, 1, stride, stride + 1, 0);
-			gSP2Triangles(&topLeftFirst, 0, stride, 1, 0, 1, stride, stride + 1, 0);
-
-			i = 0;
 			triangles = 0;
 			do {
-				tile = strip[i];
 				state = tile->flags & TERRAIN_TILE_STATE_MASK;
 				if (state != tileState) {
-					gDPTileSync(gfx++);
-					/* The upper half of the texture, and mirroring in t and s. */
-					gfx->words.w0 = setTile.words.w0 | (state & 0x40) << 1;
-					gfx->words.w1 = setTile.words.w1 | (state & 0x2000) << 5 | (state & 0x4000) >> 6;
+					if (state == TERRAIN_TILE_STATE_MASK && !loadTileSet) {
+						gfx = SetTerrainTileDescriptor(gfx, G_TX_LOADTILE);
+						loadTileSet = 1;
+					}
+					gfx->words.w0 = selectTile.words.w0 | TERRAIN_TILE_DESCRIPTOR(state) << 8;
+					gfx->words.w1 = selectTile.words.w1;
 					gfx++;
 					tileState = state;
 				}
-				/* The four triangles of two adjacent tiles fit in one command.
-				 * Terrain uses smooth shading, so cyclic vertex rotations preserve interpolation.
-				 */
-				if (i + 1 < count && (strip[i + 1]->flags & TERRAIN_TILE_STATE_MASK) == state) {
-					gSPTriSnake(gfx++, i, i + stride, i + 1,
-					            i + stride + 1, G_SNAKE_RIGHT,
-					            i + 2, G_SNAKE_LEFT,
-					            (i + stride + 2) | G_SNAKE_LAST, G_SNAKE_RIGHT,
-					            0, 0);
-					i += 2;
+				count++;
+				index = tile->next;
+				nextTile = &tiles[index];
+				more = index && nextTile->vertex == vertex + count && count < TERRAIN_VERTEX_BATCH_LIMIT &&
+					!(nextTile->flags & TERRAIN_TILE_COARSE);
+				if (more && (nextTile->flags & TERRAIN_TILE_STATE_MASK) == state) {
+					gfx->words.w0 = snake.words.w0 + triangles;
+					gfx->words.w1 = snake.words.w1 + (triangles << 8);
 					triangles += 2 * TERRAIN_TRIANGLE_STEP;
-					continue;
-				}
-				if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
-					gfx->words.w0 = topLeftFirst.words.w0 + triangles;
-					gfx->words.w1 = topLeftFirst.words.w1 + triangles;
+					count++;
+					index = nextTile->next;
+					nextTile = &tiles[index];
+					more = index && nextTile->vertex == vertex + count && count < TERRAIN_VERTEX_BATCH_LIMIT &&
+						!(nextTile->flags & TERRAIN_TILE_COARSE);
 				} else {
-					gfx->words.w0 = topRightFirst.words.w0 + triangles;
-					gfx->words.w1 = topRightFirst.words.w1 + triangles;
+					if (tile->flags & TERRAIN_TILE_TOP_LEFT_FIRST) {
+						gfx->words.w0 = topLeftFirst.words.w0 + triangles;
+						gfx->words.w1 = topLeftFirst.words.w1 + triangles;
+					} else {
+						gfx->words.w0 = topRightFirst.words.w0 + triangles;
+						gfx->words.w1 = topRightFirst.words.w1 + triangles;
+					}
+					triangles += TERRAIN_TRIANGLE_STEP;
 				}
 				gfx++;
-				i++;
-				triangles += TERRAIN_TRIANGLE_STEP;
-			} while (i < count);
+				tile = nextTile;
+			} while (more);
+			gSPVertex(load, &vertices[vertex], count + 1, 0);
+			gSPVertex(load + 1, &vertices[vertex + patchSize], count + 1, TERRAIN_SECOND_ROW);
 		} while (index);
 	}
+	gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
 	displayListCursor = gfx;
 }
 
@@ -3213,11 +3295,17 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 	s32 lastZ = (mapZ + width - 1) / 4;
 	s32 savedVisibility = D_8014F854;
 	s32 visible;
+	s32 isPlain, x, z, dx, left, right;
 	TerrainVertexSpan *span;
 	u8 *visibility;
 	TerrainTileCone cone;
 
 	prepareTerrainTileCone(&cone, 1024);
+	/* classifyTerrainBlock's checks for all blocks at once: nowhere near the limits of its arithmetic. */
+	x = firstX * 1024 - 0x8000 - cone.eyeX;
+	z = firstZ * 1024 - 0x8000 - cone.eyeZ;
+	isPlain = cone.valid && lastX < 63 && lastZ < 63 && x >= -32767 && z >= -32767 &&
+		x + (lastX - firstX + 1) * 1024 <= 32767 && z + (lastZ - firstZ + 1) * 1024 <= 32767;
 	for (row = 0; row <= width; row++) {
 		extendedVertexSpans[row].begin = width + 1;
 		extendedVertexSpans[row].end = 0;
@@ -3227,11 +3315,39 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 		s32 bandEnd = 0;
 		s32 firstRow = blockZ * 4 - mapZ;
 		s32 lastRow = firstRow + 4;
+		u8 *rowVisibility = blockVisibility[blockZ - firstZ];
 
-		for (blockX = firstX; blockX <= lastX; blockX++) {
-			visibility = terrainVisibilityGrid.patches[blockZ - firstZ][blockX - firstX];
-			visible = classifyTerrainBlock(&cone, visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000);
-			blockVisibility[blockZ - firstZ][blockX - firstX] = visible;
+		visibility = terrainVisibilityGrid.patches[blockZ - firstZ][0];
+		dx = x;
+		if (isPlain) {
+			left = cone.leftX * dx + cone.leftZ * z;
+			right = cone.rightX * dx + cone.rightZ * z;
+		}
+		for (blockX = firstX; blockX <= lastX; blockX++, visibility += sizeof(terrainVisibilityGrid.patches[0][0])) {
+			if (!isPlain) {
+				visible = classifyTerrainBlock(&cone, visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000);
+			} else {
+				if (*visibility) {
+					visible = *visibility - 1;
+				} else {
+					/* On the edge of the cone, which is wider than the screen, leave it to the tiles' tests. */
+					visible = 1;
+					if ((u32)(dx + 1535) >= 2047 || (u32)(z + 1535) >= 2047) {
+						if (left + cone.leftMax < -TERRAIN_WIDE_CONE_MARGIN ||
+							right + cone.rightMax < -TERRAIN_WIDE_CONE_MARGIN) {
+							visible = 0;
+						} else if (left + cone.leftMin > TERRAIN_WIDE_CONE_MARGIN &&
+							right + cone.rightMin > TERRAIN_WIDE_CONE_MARGIN) {
+							visible = 2;
+						}
+					}
+					*visibility = visible + 1;
+				}
+				dx += 1024;
+				left += cone.leftX << 10;
+				right += cone.rightX << 10;
+			}
+			*rowVisibility++ = visible;
 			if (!visible) {
 				continue;
 			}
@@ -3243,6 +3359,7 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 			bandEnd = endX > width + 1 ? width + 1 : endX;
 		}
 
+		z += 1024;
 		for (row = firstRow < 0 ? 0 : firstRow; row <= lastRow && row <= width; row++) {
 			span = &extendedVertexSpans[row];
 			if (bandBegin < span->begin) {
@@ -3300,6 +3417,7 @@ void DrawTileBuffer(u8 arg0) {
 	s32 top;
 	s32 bottom;
 	s32 coarse;
+	s32 exploredX, exploredZ, exploredEndX, exploredEndZ;
 	u8 *textureBlock;
 	u8 palette;
 	u8 *visibility;
@@ -3359,18 +3477,17 @@ void DrawTileBuffer(u8 arg0) {
 	mapZ = D_80151DD8.mapPosY;
 	endX = mapX + width;
 	endZ = mapZ + width;
+	exploredX = sTerrainBaseX / 4;
+	exploredZ = sTerrainBaseZ / 4;
+	exploredEndX = (sTerrainBaseX + RETAIL_TERRAIN_WIDTH - 1) / 4;
+	exploredEndZ = (sTerrainBaseZ + RETAIL_TERRAIN_WIDTH - 1) / 4;
 	for (blockZ = mapZ / 4; blockZ * 4 < endZ; blockZ++) {
 		top = (blockZ == mapZ / 4) ? mapZ % 4 : 0;
 		bottom = (endZ - blockZ * 4 < 4) ? endZ - blockZ * 4 : 4;
 		for (blockX = mapX / 4; blockX * 4 < endX; blockX++) {
-			left = (blockX == mapX / 4) ? mapX % 4 : 0;
-			right = (endX - blockX * 4 < 4) ? endX - blockX * 4 : 4;
 			textureBlock = &texBlockMap[blockZ * 64 + blockX];
-			palette = *textureBlock & 0xF;
-
 			/* The upper nibble tracks explored blocks for the map and overview camera. */
-			if (blockZ >= sTerrainBaseZ / 4 && blockZ <= (sTerrainBaseZ + RETAIL_TERRAIN_WIDTH - 1) / 4 &&
-				blockX >= sTerrainBaseX / 4 && blockX <= (sTerrainBaseX + RETAIL_TERRAIN_WIDTH - 1) / 4 &&
+			if (blockX >= exploredX && blockX <= exploredEndX && blockZ >= exploredZ && blockZ <= exploredEndZ &&
 				(*textureBlock & 0xF0) != 0xF0) {
 				*textureBlock += 0x10;
 			}
@@ -3390,6 +3507,9 @@ void DrawTileBuffer(u8 arg0) {
 			} else if (!visibleTerrainRect(visibility, blockX * 1024 - 0x8000, blockZ * 1024 - 0x8000, 0x400)) {
 				continue;
 			}
+			palette = *textureBlock & 0xF;
+			left = (blockX == mapX / 4) ? mapX % 4 : 0;
+			right = (endX - blockX * 4 < 4) ? endX - blockX * 4 : 4;
 			coarse = terrainDistanceMultiplier == 3 && left == 0 && top == 0 && right == 4 && bottom == 4 &&
 				(D_8014F854 == 2 || cullDisabled) && IsCoarseTerrainBlock(blockX, blockZ);
 			CollectTerrainTileRegion(&queue, patch,
@@ -3456,6 +3576,33 @@ static void prepareWaterAxis(WaterAxisSample *axis, s32 origin, s32 step, s32 ph
 		axis[i].nearEye = eyeDelta > -128.0f && eyeDelta < 128.0f;
 		axis[i].nearPlayer = delta > -256 && delta < 256;
 	}
+}
+
+/* IsPointInsideCameraCone from the camera. The terrain has just been drawn with the same cone planes, which decide
+ * most points; the rest go to the original. */
+static s32 IsWaterVisible(s16 x, s16 z) {
+	s16 eyeX = (s32)D_80052B2C->unk0;
+	s16 eyeZ = (s32)D_80052B2C->unk8;
+	s16 yaw = 0x4000 - cameraViewYaw;
+	s32 dx = x - eyeX;
+	s32 dz = z - eyeZ;
+	s32 left, right;
+
+	if (cullDisabled == 0 && cullConeAngle > 0 && cullConeAngle <= 0x8000 && terrainConePlanes.yaw == yaw &&
+		terrainConePlanes.cone == cullConeAngle && (u32)(dx + 4500) <= 9000 && (u32)(dz + 4500) <= 9000) {
+		if (dx * dx + dz * dz >= 4500 * 4500) {
+			return 0;
+		}
+		left = terrainConePlanes.leftX * dz - terrainConePlanes.leftZ * dx;
+		right = terrainConePlanes.rightZ * dx - terrainConePlanes.rightX * dz;
+		if (left < -(1 << 20) || right < -(1 << 20)) {
+			return 0;
+		}
+		if (left > (1 << 20) && right > (1 << 20)) {
+			return 1;
+		}
+	}
+	return IsPointInsideCameraCone(x, z, eyeX, eyeZ, yaw);
 }
 
 /* Draw water surfaces: textured quads with scrolling UV animation */
@@ -3644,7 +3791,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 			if ((waterLevel + 0x20) < terrainHeight) {
 				*flag |= 2;
 			}
-			if (IsPointInsideCameraCone(worldX, rowZ, (s16)(s32)D_80052B2C->unk0, (s16)(s32)D_80052B2C->unk8, 0x4000 - cameraViewYaw) != 0) {
+			if (IsWaterVisible(worldX, rowZ)) {
 				*flag &= ~4;
 				*flag |= 1;
 			}

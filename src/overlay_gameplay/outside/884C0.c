@@ -1284,68 +1284,65 @@ void func_8007AAEC_89A9C(void)
 
 void func_8007AF8C_89F3C(void)
 {
-	/* Sorts the slots into D_8014D408: humans (A), HCUs (B), combat aliens (C) and shield
-	 * generators and the like (D). A free slot's typeIndex is ALIEN_NULL, so only its unk24 is
-	 * loaded, and the second pass reuses the classes found by the first. */
-	u8 slotClass[0xFF];
-	s32 countTypeA = 0; // humans/zombies
-	s32 countTypeB = 0; // HCUs and Mental HCUs
-	s32 countTypeC = 0; // all other alien types between 3 and 23, and 33+
-	s32 countTypeD = 0; // types 24-31
+	/* Sorts the used slots into D_8014D408: humans (A), HCUs and Mental HCUs (B), combat aliens (C) and shield
+	 * generators and the like (D), each in slot order. */
+	u8 slots[4][0xFF];
+	s32 counts[4];
 	s32 idx;
+	s32 word;
+	s32 listed;
+	s32 class;
+	u32 used;
 	u8 typeIndex;
 
-	for (idx = 0; idx < 0xFF; idx++)
+	counts[0] = counts[1] = counts[2] = counts[3] = 0;
+	for (word = 0; word < 8; word++)
 	{
-		typeIndex = ALIEN_SLOT_USED(idx) ? alienInstances[idx].typeIndex : ALIEN_NULL;
-		if ((typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13)) // note there is actually no case 0x13 in the human behavior func anyway
+		idx = word * 32;
+		for (used = alienSlotUsed[word]; used != 0; used >>= 1, idx++)
 		{
-			slotClass[idx] = 1;
-			countTypeA++;
-		}
-		else if ((typeIndex == ALIEN_TYPE_HCU) || (typeIndex == ALIEN_MENTAL_HCU))
-		{
-			slotClass[idx] = 2;
-			countTypeB++;
-		}
-		else if (((typeIndex >= ALIEN_FIRST_COMBAT_TYPE) && (typeIndex < ALIEN_SHIELD_GENERATOR)) || (typeIndex >= ALIEN_FIRST_EXTENDED_TYPE))
-		{
-			slotClass[idx] = 3;
-			countTypeC++;
-		}
-		else if ((typeIndex >= ALIEN_SHIELD_GENERATOR) && (typeIndex < ALIEN_MENTAL_HCU))
-		{
-			slotClass[idx] = 4;
-			countTypeD++;
-		}
-		else
-		{
-			slotClass[idx] = 0;
+			if (!(used & 1))
+			{
+				continue;
+			}
+			typeIndex = alienInstances[idx].typeIndex;
+			if ((typeIndex == ALIEN_TYPE_HUMAN) && (alienInstances[idx].unk24 != 0x13)) // note there is actually no case 0x13 in the human behavior func anyway
+			{
+				class = 0;
+			}
+			else if ((typeIndex == ALIEN_TYPE_HCU) || (typeIndex == ALIEN_MENTAL_HCU))
+			{
+				class = 1;
+			}
+			else if (((typeIndex >= ALIEN_FIRST_COMBAT_TYPE) && (typeIndex < ALIEN_SHIELD_GENERATOR)) || (typeIndex >= ALIEN_FIRST_EXTENDED_TYPE))
+			{
+				class = 2;
+			}
+			else if ((typeIndex >= ALIEN_SHIELD_GENERATOR) && (typeIndex < ALIEN_MENTAL_HCU))
+			{
+				class = 3;
+			}
+			else
+			{
+				continue;
+			}
+			slots[class][counts[class]++] = idx;
 		}
 	}
 
-	D_8014D507 = countTypeA;
-	D_8014D508 = D_8014D507 + countTypeB;
-	D_8014D509 = D_8014D508 + countTypeC;
-	D_8014D50A = D_8014D509 + countTypeD;
-	for (idx = 0; idx < 0xFF; idx++)
+	listed = 0;
+	for (class = 0; class < 4; class++)
 	{
-		switch (slotClass[idx])
+		for (idx = 0; idx < counts[class]; idx++)
 		{
-		case 1:
-			D_8014D408[D_8014D507 - countTypeA--] = idx;
-			break;
-		case 2:
-			D_8014D408[D_8014D508 - countTypeB--] = idx;
-			break;
-		case 3:
-			D_8014D408[D_8014D509 - countTypeC--] = idx;
-			break;
-		case 4:
-			D_8014D408[D_8014D50A - countTypeD--] = idx;
-			break;
+			D_8014D408[listed++] = slots[class][idx];
 		}
+		counts[class] = listed;
 	}
+	D_8014D507 = counts[0];
+	D_8014D508 = counts[1];
+	D_8014D509 = counts[2];
+	D_8014D50A = counts[3];
 }
 
 void func_8007B170_8A120(s32 arg0) {
