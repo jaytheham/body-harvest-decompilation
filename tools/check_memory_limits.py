@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check that the model banks each level loads end below the Z-buffer.
 
-Usage: check_memory_limits.py [--verbose] <elf>
+Usage: check_memory_limits.py [--verbose] [--greece] <elf>
+
+--greece leaves out the other levels, for benchmark builds that only play the Greece demo.
 
 The loader (src/core/loader.c) places a level's model banks one after another at run time, starting right
 after the level's code. The linker does not see them, so code or models that grow could push them into the
@@ -77,12 +79,14 @@ def loaded_sets(elf):
         yield f"{level}, menus", base + items + intro
 
 
-def check(path, verbose=False):
-    """Return the sets that end past the Z-buffer, as messages."""
+def check(path, verbose=False, level=""):
+    """Return the sets of the levels whose name starts with level that end past the Z-buffer, as messages."""
     elf = Elf(path)
     limit = elf.address("zBuffer")
     errors = []
     for description, end in loaded_sets(elf):
+        if not description.startswith(level):
+            continue
         if verbose:
             print(f"{description:22} ends 0x{end:08x}, {limit - end:#8x} bytes below the Z-buffer")
         if end > limit:
@@ -93,11 +97,12 @@ def check(path, verbose=False):
 
 def main(arguments):
     verbose = "--verbose" in arguments
-    paths = [argument for argument in arguments if argument != "--verbose"]
+    level = "greece" if "--greece" in arguments else ""
+    paths = [argument for argument in arguments if argument not in ("--verbose", "--greece")]
     if len(paths) != 1:
         print(__doc__, file=sys.stderr)
         return 2
-    errors = check(paths[0], verbose)
+    errors = check(paths[0], verbose, level)
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     return 1 if errors else 0
