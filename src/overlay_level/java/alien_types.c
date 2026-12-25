@@ -893,7 +893,7 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x70, /* unk34 */
 		0x60, /* unk36 */
 		0x3C, /* collisionHeight */
-		0x50, /* unk3A */
+		0x96, /* unk3A */
 		0x800, /* maxAimPitch */
 		0x10, /* acceleration */
 		0x100, /* unk40 */
