@@ -1046,6 +1046,31 @@ static void DrawStickInputCurveGraph(void) {
 	gDPPipeSync(displayListCursor++);
 }
 
+/*
+ * Each new D-pad press moves the pause menu's selection like a push of the analog stick, which is replaced for this frame.
+ * It doesn't need the stick to have been centered first. The controllers are copied again at the start of the next frame.
+ */
+static void ApplyPauseMenuDpad(void) {
+	u16 pressed = currentControllerStates[0].button & ~previousControllerButtonStates[0];
+	s32 x = 0;
+	s32 y = 0;
+
+	if (pressed & BUTTON_D_UP) {
+		y = 80;
+	} else if (pressed & BUTTON_D_DOWN) {
+		y = -80;
+	} else if (pressed & BUTTON_D_LEFT) {
+		x = -80;
+	} else if (pressed & BUTTON_D_RIGHT) {
+		x = 80;
+	} else {
+		return;
+	}
+	currentControllerStates[0].stick_x = x;
+	D_8004758B = y; /* currentControllerStates[0].stick_y, by the name that the menu reads it with */
+	D_8014F1E0 = 1;
+}
+
 /* Blank menu label, also used by AE0E0.c. */
 const char D_801426B8_151668[] = " ";
 
@@ -1157,6 +1182,7 @@ void UpdateAndDrawPauseMenu(void) {
 		return;
 	}
 
+	ApplyPauseMenuDpad();
 	stickX = currentControllerStates[0].stick_x;
 	{
 		s32 x;
