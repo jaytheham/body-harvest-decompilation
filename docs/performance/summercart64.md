@@ -88,6 +88,8 @@ On a PAL console with an Expansion Pak, build with `SC64_PROFILE` and `BOOT_TO_D
 tools/sc64-profile.sh -b -P -d -D SC64_TRACE_CPU_SPLIT -D SC64_TRACE_SIMULATION 85 build.eu/sc64prof/greece-demo
 ```
 
+Add `-D BOOT_TO_DEMO_3X` for 3× terrain distance and `-D DEMO_ALIEN_STRESS=8` for eight times the aliens.
+
 Each `DEMO_WINDOW` marker gives the normal-gameplay update, capture frame index, widescreen state, terrain distance multiplier, hi-res state, demo state and playback bit in hexadecimal. Verify `1 2 0 1 8` on both markers. Compare CPU preparation from the first marker up to the second and graphics latency and RDP counters over the following rows, since they include work from the preceding frame.
 
 ### Boss fight benchmark

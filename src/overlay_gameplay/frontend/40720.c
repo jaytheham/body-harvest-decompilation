@@ -3982,6 +3982,9 @@ void DoBootToStartMenuSequence(void) {
 			case FE_STATE_START_DEMO:
 #ifdef BOOT_TO_DEMO
 				displaySettings = DISPLAY_SETTING_WIDESCREEN | DISPLAY_SETTING_TERRAIN_2X;
+#ifdef BOOT_TO_DEMO_3X
+				displaySettings |= DISPLAY_SETTING_TERRAIN_3X;
+#endif
 #ifdef BOOT_TO_DEMO_AA_OFF
 				/* Benchmark the pause menu's antialiasing-off setting. */
 				displaySettings |= DISPLAY_SETTING_ANTIALIAS_OFF;
