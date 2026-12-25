@@ -13167,43 +13167,51 @@ static s32 GetLowestTerrainHeight(s32 x, s32 z) {
 	return height;
 }
 
+/* Whether the terrain is as the map has it and has no holes as seen from the camera. */
+static s32 GetViewOfWholeTerrain(HiddenView *view) {
+	s32 width = sTerrainPatchSize - 1;
+	s32 eyeX, eyeZ, x, z, height, highest;
+
+	if (terrainDistanceMultiplier < 2 || width != RETAIL_TERRAIN_RING_SIZE * terrainDistanceMultiplier ||
+		(gameplayMode != GAMEPLAY_MODE_NORMAL && gameplayMode != GAMEPLAY_MODE_PAUSE_MENU &&
+		 gameplayMode != GAMEPLAY_MODE_DIALOGUE) ||
+		D_80157F68 > 0 || D_8004DC60 != 0 || D_801493CC != 0 || D_8015273E != 0 || D_8014F838 != 0 ||
+		!GetHiddenView(view)) {
+		return FALSE;
+	}
+	/* The eye has to be over the window, and too high for the near clipping plane to cut the terrain open. */
+	eyeX = (((s32)view->eyeX + 0x8000) >> 8) - D_80151DD8.mapPosX;
+	eyeZ = (((s32)view->eyeZ + 0x8000) >> 8) - D_80151DD8.mapPosY;
+	if (eyeX < 2 || eyeZ < 2 || eyeX > width - 3 || eyeZ > width - 3) {
+		return FALSE;
+	}
+	highest = 0;
+	for (z = eyeZ - 1; z <= eyeZ + 2; z++) {
+		for (x = eyeX - 1; x <= eyeX + 2; x++) {
+			height = (D_8014F8A0[D_80151DD8.mapPosY + z][D_80151DD8.mapPosX + x] & 63) * 32;
+			if (height > highest) {
+				highest = height;
+			}
+		}
+	}
+	return view->eyeY - highest >=
+		SKY_NEAR_PLANE * (view->pitchCos * view->screenY / HIDDEN_SCREEN_MARGIN - view->pitchSin);
+}
+
 /* The row of the screen that the sky has to be drawn down to. */
 s32 GetSkyBottom(void) {
 	HiddenView view;
 	s32 mapX = D_80151DD8.mapPosX;
 	s32 mapZ = D_80151DD8.mapPosY;
 	s32 width = sTerrainPatchSize - 1;
-	s32 eyeX, eyeZ, x, z, i, edge, highest;
+	s32 x, z, i, edge;
 	f32 forward, right, forwardStep, rightStep, height, halfHeight, rise, row;
 	f32 lowest, lowestForward; /* the height below the eye and the distance of the lowest point so far */
 
-	if (terrainDistanceMultiplier < 2 || width != RETAIL_TERRAIN_RING_SIZE * terrainDistanceMultiplier ||
-		(gameplayMode != GAMEPLAY_MODE_NORMAL && gameplayMode != GAMEPLAY_MODE_PAUSE_MENU &&
-		 gameplayMode != GAMEPLAY_MODE_DIALOGUE) ||
-		D_80157F68 > 0 || D_8004DC60 != 0 || D_801493CC != 0 || D_8015273E != 0 || D_8014F838 != 0 ||
-		!GetHiddenView(&view)) {
+	if (!GetViewOfWholeTerrain(&view)) {
 		return screenHeight;
-	}
-	/* The eye has to be over the window, and too high for the near clipping plane to cut the terrain open. */
-	eyeX = (((s32)view.eyeX + 0x8000) >> 8) - mapX;
-	eyeZ = (((s32)view.eyeZ + 0x8000) >> 8) - mapZ;
-	if (eyeX < 2 || eyeZ < 2 || eyeX > width - 3 || eyeZ > width - 3) {
-		return screenHeight;
-	}
-	highest = 0;
-	for (z = eyeZ - 1; z <= eyeZ + 2; z++) {
-		for (x = eyeX - 1; x <= eyeX + 2; x++) {
-			i = (D_8014F8A0[mapZ + z][mapX + x] & 63) * 32;
-			if (i > highest) {
-				highest = i;
-			}
-		}
 	}
 	halfHeight = view.screenY / HIDDEN_SCREEN_MARGIN;
-	if (view.eyeY - highest < SKY_NEAR_PLANE * (view.pitchCos * halfHeight - view.pitchSin)) {
-		return screenHeight;
-	}
-
 	lowest = 0.0f;
 	lowestForward = 0.0f;
 	for (edge = 0; edge < 4; edge++) {
@@ -13249,6 +13257,349 @@ s32 GetSkyBottom(void) {
 		row = 0.0f; /* Two rows are left, because drawing the sky also selects the color image. */
 	}
 	return (row > screenHeight - 2) ? screenHeight : (s32)row + 2;
+}
+
+/* ---- Terrain behind hills ----
+ *
+ * The corners of the map around the eye form square rings, and the terrain has a line of edges along each. Going
+ * outwards, those lines give a skyline like the one for buildings above. A piece of terrain that starts at a ring and
+ * is below the skyline of the rings up to there cannot be seen.
+ *
+ * Columns are counted from the middle of the screen, and distances to the right are scaled to them. */
+
+#define SKYLINE_COLUMNS 32
+#define SKYLINE_MIDDLE (SKYLINE_COLUMNS / 2)
+#define SKYLINE_FIRST_RING 3 /* nearer and further ones hide little more */
+#define SKYLINE_LAST_RING 12
+#define SKYLINE_NEAREST 256.0f
+#define QUARTER_TILES 2 /* the size of a quarter of a block */
+#define QUARTERS_PER_ROW 32
+
+/* The view of this frame's FindHiddenTerrain, and the skyline up to each ring. */
+static struct {
+	s32 isValid;
+	s32 eyeTileX, eyeTileZ;
+	f32 eyeX, eyeY, eyeZ;
+	f32 forwardX, forwardZ, rightX, rightZ;
+	f32 columnsPerUnit;
+	f32 skylines[SKYLINE_LAST_RING + 1][SKYLINE_COLUMNS];
+} terrainView;
+
+/* Add the ring that is this many tiles from the tile that the eye is over. */
+static void RaiseTerrainSkyline(s32 distance) {
+	f32 margin = 512.0f * terrainView.columnsPerUnit;
+	f32 begin = SKYLINE_COLUMNS, end = 0.0f; /* the columns that the ring passes */
+	f32 forward, right, forwardStep, rightStep, fromX, fromZ, inverse, limit;
+	f32 column, slope, lastColumn, lastSlope, from, to, fromSlope, toSlope, step, next;
+	f32 ring[SKYLINE_COLUMNS];
+	s32 side, i, x, z, first, last, isInside, height;
+	const s16 *map;
+	s32 mapStep;
+
+	for (i = 0; i < SKYLINE_COLUMNS; i += 4) {
+		ring[i] = ring[i + 1] = ring[i + 2] = ring[i + 3] = -HIDDEN_LOWEST;
+	}
+	for (side = 0; side < 4; side++) {
+		/* The sides are at the far and near ends of x and z, as seen from the eye's tile. */
+		x = terrainView.eyeTileX - distance + 1;
+		z = terrainView.eyeTileZ - distance + 1;
+		if (side & 1) {
+			if (side == 1) {
+				z = terrainView.eyeTileZ + distance;
+			}
+			forwardStep = terrainView.forwardX * 256.0f;
+			rightStep = terrainView.rightX * 256.0f;
+			mapStep = 1;
+		} else {
+			if (side == 0) {
+				x = terrainView.eyeTileX + distance;
+			}
+			forwardStep = terrainView.forwardZ * 256.0f;
+			rightStep = terrainView.rightZ * 256.0f;
+			mapStep = 256;
+		}
+		map = &D_8014F8A0[z][x];
+		fromX = (x - 128) * 256 - terrainView.eyeX;
+		fromZ = (z - 128) * 256 - terrainView.eyeZ;
+		forward = fromX * terrainView.forwardX + fromZ * terrainView.forwardZ;
+		right = fromX * terrainView.rightX + fromZ * terrainView.rightZ;
+		isInside = FALSE;
+		for (i = 2 * distance; i > 0; i--, map += mapStep, forward += forwardStep, right += rightStep) {
+			limit = forward * SKYLINE_MIDDLE + margin;
+			if (forward < SKYLINE_NEAREST || right > limit || right < -limit) {
+				if (isInside) {
+					break;
+				}
+				continue;
+			}
+			inverse = 1.0f / forward;
+			column = right * inverse + SKYLINE_MIDDLE;
+			height = (*map & 63) * 32;
+			if (height < waterLevel - 70) {
+				height -= (waterLevel - height - 70) / 10 + 1; /* the waves (GetLowestTerrainHeight) */
+			}
+			slope = (height - terrainView.eyeY) * inverse;
+			if (isInside) {
+				if (lastColumn < column) {
+					from = lastColumn;
+					fromSlope = lastSlope;
+					to = column;
+					toSlope = slope;
+				} else {
+					from = column;
+					fromSlope = slope;
+					to = lastColumn;
+					toSlope = lastSlope;
+				}
+				if (to > 0.0f && from < SKYLINE_COLUMNS) {
+					if (from < begin) {
+						begin = from;
+					}
+					if (to > end) {
+						end = to;
+					}
+					first = (from < 0.0f) ? 0 : (s32)from;
+					last = (to >= SKYLINE_COLUMNS) ? SKYLINE_COLUMNS - 1 : (s32)to;
+					/* Each column gets the lowest point of the edges that cross it. */
+					if (first != last) {
+						step = (toSlope - fromSlope) / (to - from);
+						next = fromSlope + ((f32)(first + 1) - from) * step;
+						do {
+							if (next < fromSlope) {
+								fromSlope = next;
+							}
+							if (ring[first] > fromSlope) {
+								ring[first] = fromSlope;
+							}
+							fromSlope = next;
+							next += step;
+							first++;
+						} while (first != last);
+					}
+					if (toSlope < fromSlope) {
+						fromSlope = toSlope;
+					}
+					if (ring[last] > fromSlope) {
+						ring[last] = fromSlope;
+					}
+				}
+			}
+			isInside = TRUE;
+			lastColumn = column;
+			lastSlope = slope;
+		}
+	}
+	for (i = 0; i < SKYLINE_COLUMNS; i++) {
+		terrainView.skylines[distance][i] = terrainView.skylines[distance - 1][i];
+	}
+	/* Leave out the columns it starts and ends in. */
+	first = (begin <= 0.0f) ? 0 : (s32)begin + 1;
+	last = (end >= SKYLINE_COLUMNS) ? SKYLINE_COLUMNS : (s32)end;
+	for (; first < last; first++) {
+		if (terrainView.skylines[distance][first] < ring[first]) {
+			terrainView.skylines[distance][first] = ring[first];
+		}
+	}
+}
+
+/* Find the quarters of the visible blocks of terrain that cannot be seen, because they are below the skyline or beside
+ * the screen. A block's bits 0 to 3 are its quarters, in x and then z. The blocks start at firstX and firstZ, in blocks
+ * of the map. */
+void FindHiddenTerrain(u8 visible[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS], u8 hidden[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS],
+					   s32 firstX, s32 firstZ, s32 columns, s32 rows) {
+	HiddenView camera;
+	s16 firstOfRing[TERRAIN_MAX_WIDTH + 1]; /* the first quarter that starts at each ring, or 0 */
+	s16 nextOfRing[TERRAIN_MAX_BLOCKS * 2 * QUARTERS_PER_ROW];
+	s32 distances[2][QUARTERS_PER_ROW];
+	/* How far forward and right the nearest corner of a quarter is: the sums of what x and z add. */
+	f32 forwardOfX[QUARTERS_PER_ROW], rightOfX[QUARTERS_PER_ROW], forwardOfZ[QUARTERS_PER_ROW], rightOfZ[QUARTERS_PER_ROW];
+	s32 eyeX, eyeZ, x, z, distance, quarter, ring, i, last, limit;
+	f32 forward, right, left, near, far, extent, rightExtent, scale, lowest;
+	const f32 *skyline;
+	const s16 *map;
+
+	terrainView.isValid = FALSE;
+	bzero(hidden, TERRAIN_MAX_BLOCKS * TERRAIN_MAX_BLOCKS);
+	if (!GetViewOfWholeTerrain(&camera) || firstX + columns > 63 || firstZ + rows > 63) {
+		return;
+	}
+	eyeX = ((s32)camera.eyeX + 0x8000) >> 8;
+	eyeZ = ((s32)camera.eyeZ + 0x8000) >> 8;
+	/* The rings have to be in the terrain window, where they are drawn. */
+	last = sTerrainPatchSize - 1 - SKYLINE_LAST_RING;
+	if (eyeX - D_80151DD8.mapPosX < SKYLINE_LAST_RING || eyeX - D_80151DD8.mapPosX >= last ||
+		eyeZ - D_80151DD8.mapPosY < SKYLINE_LAST_RING || eyeZ - D_80151DD8.mapPosY >= last) {
+		return;
+	}
+
+	terrainView.isValid = TRUE;
+	terrainView.eyeTileX = eyeX;
+	terrainView.eyeTileZ = eyeZ;
+	terrainView.columnsPerUnit = scale = SKYLINE_MIDDLE / camera.width;
+	terrainView.eyeX = camera.eyeX;
+	terrainView.eyeY = camera.eyeY;
+	terrainView.eyeZ = camera.eyeZ;
+	terrainView.forwardX = camera.forwardX;
+	terrainView.forwardZ = camera.forwardZ;
+	terrainView.rightX = -camera.forwardZ * scale;
+	terrainView.rightZ = camera.forwardX * scale;
+	for (i = 0; i < SKYLINE_COLUMNS; i++) {
+		terrainView.skylines[SKYLINE_FIRST_RING - 1][i] = HIDDEN_LOWEST;
+	}
+	/* A quarter reaches this far from its center, forward and back, and to both sides. */
+	extent = ((terrainView.forwardX < 0.0f ? -terrainView.forwardX : terrainView.forwardX) +
+		(terrainView.forwardZ < 0.0f ? -terrainView.forwardZ : terrainView.forwardZ)) * (QUARTER_TILES * 128.0f);
+	rightExtent = extent * scale;
+
+	firstX *= 4;
+	firstZ *= 4;
+	for (i = 0; i < columns * 2; i++) {
+		distance = firstX + i * QUARTER_TILES - eyeX;
+		distances[0][i] = (distance > 0) ? distance : 1 - QUARTER_TILES - distance;
+		left = (firstX + i * QUARTER_TILES + QUARTER_TILES / 2 - 128) * 256 - terrainView.eyeX;
+		forwardOfX[i] = left * terrainView.forwardX - extent;
+		rightOfX[i] = left * terrainView.rightX - rightExtent;
+	}
+	for (i = 0; i < rows * 2; i++) {
+		distance = firstZ + i * QUARTER_TILES - eyeZ;
+		distances[1][i] = (distance > 0) ? distance : 1 - QUARTER_TILES - distance;
+		left = (firstZ + i * QUARTER_TILES + QUARTER_TILES / 2 - 128) * 256 - terrainView.eyeZ;
+		forwardOfZ[i] = left * terrainView.forwardZ;
+		rightOfZ[i] = left * terrainView.rightZ;
+	}
+	extent *= 2.0f;
+	rightExtent *= 2.0f;
+
+	/* Sort the quarters by the ring that they start at. */
+	bzero(firstOfRing, sizeof(firstOfRing));
+	for (z = 0; z < rows; z++) {
+		for (x = 0; x < columns; x++) {
+			if (!visible[z][x]) {
+				continue;
+			}
+			for (i = 0; i < 4; i++) {
+				distance = distances[0][x * 2 + (i & 1)];
+				ring = distances[1][z * 2 + (i >> 1)];
+				if (ring < distance) {
+					ring = distance;
+				}
+				if (ring >= SKYLINE_FIRST_RING) {
+					quarter = (z * 2 + (i >> 1)) * QUARTERS_PER_ROW + x * 2 + (i & 1) + 1;
+					nextOfRing[quarter] = firstOfRing[ring];
+					firstOfRing[ring] = quarter;
+				}
+			}
+		}
+	}
+
+	for (ring = SKYLINE_FIRST_RING; ring <= TERRAIN_MAX_WIDTH; ring++) {
+		if (ring <= SKYLINE_LAST_RING) {
+			RaiseTerrainSkyline(ring);
+			skyline = terrainView.skylines[ring];
+		}
+		for (quarter = firstOfRing[ring]; quarter != 0; quarter = nextOfRing[quarter]) {
+			x = (quarter - 1) & (QUARTERS_PER_ROW - 1);
+			z = (u32)(quarter - 1) / QUARTERS_PER_ROW;
+			forward = forwardOfX[x] + forwardOfZ[z];
+			if (forward < SKYLINE_NEAREST) {
+				continue;
+			}
+			near = 1.0f / forward;
+			left = rightOfX[x] + rightOfZ[z];
+			right = left + rightExtent;
+			far = 1.0f / (forward + extent);
+			left = left * ((left < 0.0f) ? near : far) + SKYLINE_MIDDLE;
+			right = right * ((right > 0.0f) ? near : far) + SKYLINE_MIDDLE;
+			if (right > 0.0f && left < SKYLINE_COLUMNS) {
+				i = (left <= 0.0f) ? 0 : (s32)left;
+				last = (right >= SKYLINE_COLUMNS) ? SKYLINE_COLUMNS - 1 : (s32)right;
+				lowest = skyline[i];
+				while (++i <= last) {
+					if (skyline[i] < lowest) {
+						lowest = skyline[i];
+					}
+				}
+				/* How high it may reach at the end where the skyline is lower. */
+				lowest = lowest * ((lowest > 0.0f) ? forward : forward + extent) + terrainView.eyeY;
+				if (lowest <= 0.0f) {
+					continue;
+				}
+				limit = (s32)lowest - 1;
+				if (limit < waterLevel - 69) {
+					limit -= (waterLevel - 70 - limit) / 9 + 2; /* the waves (GetLowestTerrainHeight) */
+				}
+				limit >>= 5;
+				map = &D_8014F8A0[firstZ + z * QUARTER_TILES][firstX + x * QUARTER_TILES];
+				if ((map[0] & 63) > limit || (map[2] & 63) > limit || (map[2 * 256] & 63) > limit ||
+					(map[2 * 256 + 2] & 63) > limit || (map[256 + 1] & 63) > limit || (map[1] & 63) > limit ||
+					(map[256] & 63) > limit || (map[256 + 2] & 63) > limit || (map[2 * 256 + 1] & 63) > limit) {
+					continue;
+				}
+			}
+			hidden[z >> 1][x >> 1] |= 1 << ((z & 1) * 2 + (x & 1));
+		}
+	}
+}
+
+/* Whether a square of the map, everything in it below a height, is behind terrain or beside the screen. Only for frames
+ * that FindHiddenTerrain has been called for. x and z are its center. */
+s32 IsSquareBehindTerrain(s32 x, s32 z, s32 halfSize, s32 top) {
+	f32 forward, right, left, near, far, extent, back, lowest;
+	const f32 *skyline;
+	s32 distance, i, last;
+
+	if (!terrainView.isValid) {
+		return FALSE;
+	}
+	/* The last ring that is wholly nearer. */
+	distance = ((x - halfSize + 0x8000) >> 8) - terrainView.eyeTileX;
+	i = terrainView.eyeTileX - ((x + halfSize + 0x8000) >> 8);
+	if (i > distance) {
+		distance = i;
+	}
+	i = ((z - halfSize + 0x8000) >> 8) - terrainView.eyeTileZ;
+	if (i > distance) {
+		distance = i;
+	}
+	i = terrainView.eyeTileZ - ((z + halfSize + 0x8000) >> 8);
+	if (i > distance) {
+		distance = i;
+	}
+	if (distance < SKYLINE_FIRST_RING) {
+		return FALSE;
+	}
+	skyline = terrainView.skylines[(distance > SKYLINE_LAST_RING) ? SKYLINE_LAST_RING : distance];
+
+	left = x - terrainView.eyeX;
+	right = z - terrainView.eyeZ;
+	forward = left * terrainView.forwardX + right * terrainView.forwardZ;
+	right = left * terrainView.rightX + right * terrainView.rightZ;
+	extent = ((terrainView.forwardX < 0.0f ? -terrainView.forwardX : terrainView.forwardX) +
+		(terrainView.forwardZ < 0.0f ? -terrainView.forwardZ : terrainView.forwardZ)) * halfSize;
+	back = forward + extent;
+	forward -= extent;
+	if (forward < SKYLINE_NEAREST) {
+		return FALSE;
+	}
+	near = 1.0f / forward;
+	far = 1.0f / back;
+	extent *= terrainView.columnsPerUnit;
+	left = right - extent;
+	right += extent;
+	left = left * ((left < 0.0f) ? near : far) + SKYLINE_MIDDLE;
+	right = right * ((right > 0.0f) ? near : far) + SKYLINE_MIDDLE;
+	if (right <= 0.0f || left >= SKYLINE_COLUMNS) {
+		return TRUE;
+	}
+	i = (left <= 0.0f) ? 0 : (s32)left;
+	last = (right >= SKYLINE_COLUMNS) ? SKYLINE_COLUMNS - 1 : (s32)right;
+	lowest = skyline[i];
+	while (++i <= last) {
+		if (skyline[i] < lowest) {
+			lowest = skyline[i];
+		}
+	}
+	return lowest * ((lowest > 0.0f) ? forward : back) + terrainView.eyeY > top;
 }
 
 #define TERRAIN_VIEW_COLUMNS 64

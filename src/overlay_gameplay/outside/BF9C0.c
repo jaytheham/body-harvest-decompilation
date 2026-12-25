@@ -2283,6 +2283,7 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 	u16 leadingCorner = width == 4 && height == 3 ? TERRAIN_TILE_TOP_LEFT_FIRST : 0;
 	s32 tile, flags;
 	s32 tileStep = coarse ? 2 : 1;
+	s32 firstQuarter = (firstTile >> 8 & 2) + (firstTile >> 1 & 1); /* of a coarse block */
 	const u16 *map = (const u16 *)D_8014F8A0 + firstTile;
 	const u16 *mapEnd;
 	Vtx *v = &vertices[firstVertex];
@@ -2379,7 +2380,7 @@ static void CollectTerrainTileRegion(TerrainDrawQueue *queue, Vtx *vertices, s32
 			tile = map[x];
 			flags = (tile & TERRAIN_TILE_STATE_MASK) | leadingCorner;
 			if (coarse) {
-				flags |= TERRAIN_TILE_COARSE | (y + x / 2);
+				flags |= TERRAIN_TILE_COARSE | (firstQuarter + y + x / 2);
 			}
 			batch = &batches[(tile >> 7) & 7];
 			if ((tile & 0x8000) && queue->roadCount < queue->roadLimit) {
@@ -2466,11 +2467,49 @@ static Gfx *SetTerrainTileDescriptor(Gfx *gfx, s32 tile) {
 	return gfx + 1;
 }
 
+#define TERRAIN_BATCHES (TERRAIN_PALETTE_COUNT * TERRAIN_TEXTURES_PER_PALETTE)
+
+/* List the batches that have tiles, by their first tile but with each palette's together. Tiles are queued from near to
+ * far, so this draws what is in front first and the RDP does not write the pixels behind it. */
+static s32 SortTerrainTextureBatches(const TerrainTextureBatch *batches, u8 order[TERRAIN_BATCHES]) {
+	s32 keys[TERRAIN_BATCHES];
+	s32 count = 0;
+	s32 palette, texture, first, key, i;
+
+	for (palette = 0; palette < TERRAIN_BATCHES; palette += TERRAIN_TEXTURES_PER_PALETTE) {
+		first = 0x7FFF;
+		for (texture = palette; texture < palette + TERRAIN_TEXTURES_PER_PALETTE; texture++) {
+			key = batches[texture].first;
+			if (key != 0 && key < first) {
+				first = key;
+			}
+		}
+		if (first == 0x7FFF) {
+			continue;
+		}
+		for (texture = palette; texture < palette + TERRAIN_TEXTURES_PER_PALETTE; texture++) {
+			key = batches[texture].first;
+			if (key == 0) {
+				continue;
+			}
+			key += first << 16;
+			for (i = count++; i > 0 && keys[i - 1] > key; i--) {
+				keys[i] = keys[i - 1];
+				order[i] = order[i - 1];
+			}
+			keys[i] = key;
+			order[i] = texture;
+		}
+	}
+	return count;
+}
+
 void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *tile, *nextTile;
-	TerrainTextureBatch *batch = &queue->batches[0][0];
-	s32 texture, index;
+	TerrainTextureBatch *batches = &queue->batches[0][0];
+	u8 order[TERRAIN_BATCHES];
+	s32 texture, index, batchCount;
 	s32 vertex, count, triangles, state, more;
 	s32 tileState = -1;
 	s32 loadTileSet = 0;
@@ -2497,11 +2536,10 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	            2, G_SNAKE_LEFT,
 	            (TERRAIN_SECOND_ROW + 2) | G_SNAKE_LAST, G_SNAKE_RIGHT,
 	            0, 0);
-	for (texture = 0; texture < TERRAIN_PALETTE_COUNT * TERRAIN_TEXTURES_PER_PALETTE; texture++, batch++) {
-		index = batch->first;
-		if (index == 0) {
-			continue;
-		}
+	batchCount = SortTerrainTextureBatches(batches, order);
+	for (i = 0; i < batchCount; i++) {
+		texture = order[i];
+		index = batches[texture].first;
 		if (loadedPalette != texture / TERRAIN_TEXTURES_PER_PALETTE) {
 			loadedPalette = texture / TERRAIN_TEXTURES_PER_PALETTE;
 			gDPLoadTLUT_pal256(gfx++, K0_TO_PHYS(&terrainCMAP[loadedPalette * 512]));
@@ -3285,10 +3323,10 @@ static s32 classifyTerrainBlock(const TerrainTileCone *cone, u8 *slot, s16 x, s1
 
 /* Each block shares its edge vertices with the next block. Include both edges. */
 static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS],
-									   s32 mapX, s32 mapZ, s32 width)
+									   u8 hiddenQuarters[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS], s32 mapX, s32 mapZ, s32 width)
 {
 	s32 blockX, blockZ;
-	s32 startX, endX, row;
+	s32 startX, endX, row, half, hidden;
 	s32 firstX = mapX / 4;
 	s32 firstZ = mapZ / 4;
 	s32 lastX = (mapX + width - 1) / 4;
@@ -3311,10 +3349,6 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 		extendedVertexSpans[row].end = 0;
 	}
 	for (blockZ = firstZ; blockZ <= lastZ; blockZ++) {
-		s32 bandBegin = width + 1;
-		s32 bandEnd = 0;
-		s32 firstRow = blockZ * 4 - mapZ;
-		s32 lastRow = firstRow + 4;
 		u8 *rowVisibility = blockVisibility[blockZ - firstZ];
 
 		visibility = terrainVisibilityGrid.patches[blockZ - firstZ][0];
@@ -3348,29 +3382,42 @@ static void PrepareExtendedVertexSpans(u8 blockVisibility[TERRAIN_MAX_BLOCKS][TE
 				right += cone.rightX << 10;
 			}
 			*rowVisibility++ = visible;
-			if (!visible) {
-				continue;
-			}
-			startX = blockX * 4 - mapX;
-			endX = startX + 5;
-			if (startX < bandBegin) {
-				bandBegin = startX < 0 ? 0 : startX;
-			}
-			bandEnd = endX > width + 1 ? width + 1 : endX;
 		}
-
 		z += 1024;
-		for (row = firstRow < 0 ? 0 : firstRow; row <= lastRow && row <= width; row++) {
-			span = &extendedVertexSpans[row];
-			if (bandBegin < span->begin) {
-				span->begin = bandBegin;
+	}
+	D_8014F854 = savedVisibility;
+
+	FindHiddenTerrain(blockVisibility, hiddenQuarters, firstX, firstZ, lastX - firstX + 1, lastZ - firstZ + 1);
+	for (blockZ = firstZ; blockZ <= lastZ; blockZ++) {
+		for (half = 0; half < 2; half++) {
+			s32 bandBegin = width + 1;
+			s32 bandEnd = 0;
+			s32 firstRow = blockZ * 4 + half * 2 - mapZ;
+			s32 lastRow = firstRow + 2;
+
+			for (blockX = firstX; blockX <= lastX; blockX++) {
+				hidden = hiddenQuarters[blockZ - firstZ][blockX - firstX] >> (half * 2) & 3;
+				if (!blockVisibility[blockZ - firstZ][blockX - firstX] || hidden == 3) {
+					continue;
+				}
+				startX = blockX * 4 - mapX + ((hidden & 1) ? 2 : 0);
+				endX = blockX * 4 - mapX + ((hidden & 2) ? 3 : 5);
+				if (startX < bandBegin) {
+					bandBegin = startX < 0 ? 0 : startX;
+				}
+				bandEnd = endX > width + 1 ? width + 1 : endX;
 			}
-			if (bandEnd > span->end) {
-				span->end = bandEnd;
+			for (row = firstRow < 0 ? 0 : firstRow; row <= lastRow && row <= width; row++) {
+				span = &extendedVertexSpans[row];
+				if (bandBegin < span->begin) {
+					span->begin = bandBegin;
+				}
+				if (bandEnd > span->end) {
+					span->end = bandEnd;
+				}
 			}
 		}
 	}
-	D_8014F854 = savedVisibility;
 }
 
 static s32 IsCoarseTerrainBlock(s32 blockX, s32 blockZ) {
@@ -3422,6 +3469,8 @@ void DrawTileBuffer(u8 arg0) {
 	u8 palette;
 	u8 *visibility;
 	u8 blockVisibility[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
+	u8 hiddenQuarters[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS];
+	s32 hidden, half, stepX, stepZ;
 	TerrainTileCone cone;
 
 	if (sTerrainPatchSize != width + 1) {
@@ -3451,7 +3500,7 @@ void DrawTileBuffer(u8 arg0) {
 		mainList = displayListCursor;
 		displayListCursor = frame->list;
 		vertexCursor = frame->vertices;
-		PrepareExtendedVertexSpans(blockVisibility, D_80151DD8.mapPosX, D_80151DD8.mapPosY, width);
+		PrepareExtendedVertexSpans(blockVisibility, hiddenQuarters, D_80151DD8.mapPosX, D_80151DD8.mapPosY, width);
 	}
 	patch = vertexCursor;
 	GenerateTerrainVertexRing(&vertexCursor, arg0);
@@ -3481,10 +3530,13 @@ void DrawTileBuffer(u8 arg0) {
 	exploredZ = sTerrainBaseZ / 4;
 	exploredEndX = (sTerrainBaseX + RETAIL_TERRAIN_WIDTH - 1) / 4;
 	exploredEndZ = (sTerrainBaseZ + RETAIL_TERRAIN_WIDTH - 1) / 4;
-	for (blockZ = mapZ / 4; blockZ * 4 < endZ; blockZ++) {
+	/* From near to far (SortTerrainTextureBatches). */
+	stepX = (coss((u16)(0x4000 - cameraViewYaw)) >= 0) ? 1 : -1;
+	stepZ = (sins((u16)(0x4000 - cameraViewYaw)) >= 0) ? 1 : -1;
+	for (blockZ = (stepZ > 0) ? mapZ / 4 : (endZ - 1) / 4; blockZ >= mapZ / 4 && blockZ * 4 < endZ; blockZ += stepZ) {
 		top = (blockZ == mapZ / 4) ? mapZ % 4 : 0;
 		bottom = (endZ - blockZ * 4 < 4) ? endZ - blockZ * 4 : 4;
-		for (blockX = mapX / 4; blockX * 4 < endX; blockX++) {
+		for (blockX = (stepX > 0) ? mapX / 4 : (endX - 1) / 4; blockX >= mapX / 4 && blockX * 4 < endX; blockX += stepX) {
 			textureBlock = &texBlockMap[blockZ * 64 + blockX];
 			/* The upper nibble tracks explored blocks for the map and overview camera. */
 			if (blockX >= exploredX && blockX <= exploredEndX && blockZ >= exploredZ && blockZ <= exploredEndZ &&
@@ -3512,9 +3564,31 @@ void DrawTileBuffer(u8 arg0) {
 			right = (endX - blockX * 4 < 4) ? endX - blockX * 4 : 4;
 			coarse = terrainDistanceMultiplier == 3 && left == 0 && top == 0 && right == 4 && bottom == 4 &&
 				(D_8014F854 == 2 || cullDisabled) && IsCoarseTerrainBlock(blockX, blockZ);
-			CollectTerrainTileRegion(&queue, patch,
-				(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX,
-				right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility, &cone, coarse);
+			hidden = sDrawingExtendedTerrain ? hiddenQuarters[blockZ - mapZ / 4][blockX - mapX / 4] : 0;
+			if (hidden == 0) {
+				CollectTerrainTileRegion(&queue, patch,
+					(blockZ * 4 + top - mapZ) * sTerrainPatchSize + blockX * 4 + left - mapX,
+					right - left, bottom - top, ((blockZ * 4 + top) << 8) + blockX * 4 + left, palette, visibility, &cone, coarse);
+			} else if (hidden != 0xF) {
+				/* Queue what can be seen of each half. */
+				s32 blockState = D_8014F854;
+
+				for (half = 0; half < 4; half += 2, hidden >>= 2) {
+					s32 halfTop = (top > half) ? top : half;
+					s32 halfBottom = (bottom < half + 2) ? bottom : half + 2;
+					s32 halfLeft = ((hidden & 1) && left < 2) ? 2 : left;
+					s32 halfRight = ((hidden & 2) && right > 2) ? 2 : right;
+
+					if (halfTop < halfBottom && halfLeft < halfRight) {
+						D_8014F854 = blockState;
+						CollectTerrainTileRegion(&queue, patch,
+							(blockZ * 4 + halfTop - mapZ) * sTerrainPatchSize + blockX * 4 + halfLeft - mapX,
+							halfRight - halfLeft, halfBottom - halfTop,
+							((blockZ * 4 + halfTop) << 8) + blockX * 4 + halfLeft, palette,
+							visibility + (halfTop - top) * 4 + halfLeft - left, &cone, coarse);
+					}
+				}
+			}
 			if (D_8014F854 == 2) {
 				/* What the skipped tile tests would have left. */
 				D_8014F854 = 1;
@@ -3812,6 +3886,12 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				for (column = 0; column < 8; column++) {
 					if ((flags[row][column] & flags[row][column + 1] &
 					     flags[row + 1][column] & flags[row + 1][column + 1]) & (2 | 4)) {
+						continue;
+					}
+					/* The highest waves are a tenth of the greatest depth. */
+					if (terrainDistanceMultiplier > 1 &&
+						IsSquareBehindTerrain(columns[column].position + 256, rows[row].position - 256, 256,
+							waterLevel + waterLevel / 10)) {
 						continue;
 					}
 					tileBase = (row - startRow) * 9 + column;

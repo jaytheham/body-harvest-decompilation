@@ -429,6 +429,9 @@ typedef struct {
 	s32 roadLimit;
 } TerrainDrawQueue;
 void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices);
+void FindHiddenTerrain(u8 visible[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS], u8 hidden[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS],
+					   s32 firstX, s32 firstZ, s32 columns, s32 rows);
+s32 IsSquareBehindTerrain(s32 x, s32 z, s32 halfSize, s32 top);
 void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices);
 
 #define ARENA_MAP_SIZE 96 /* tiles, a multiple of 32 */
