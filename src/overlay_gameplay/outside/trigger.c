@@ -442,8 +442,8 @@ static u8 ModPickExtraWaveAlienType(u8 type)
 	return newType;
 }
 
-// Mod (Superhero): gives a wave member that was just placed a 15 * level % chance of an extra alien beside it (see
-// ModPickExtraWaveAlienType), in the same wave and following the same leader
+// Mod (Superhero): gives a wave member that was just placed a 12.5 * (level + 1) % chance (25% in Greece to 75% on the
+// Comet) of an extra alien beside it (see ModPickExtraWaveAlienType), in the same wave and following the same leader
 static void ModSuperheroMaybeAddWaveExtra(u8 type, u8 original, u8 leaderId, u8 waveIndex)
 {
 	u8 extra;
@@ -451,7 +451,7 @@ static void ModSuperheroMaybeAddWaveExtra(u8 type, u8 original, u8 leaderId, u8 
 	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) || !ModCanGetWaveExtra(type)) {
 		return;
 	}
-	if ((func_800038E0_44E0() % 100) >= (15 * currentLevel)) {
+	if ((func_800038E0_44E0() % 200) >= (25 * (currentLevel + 1))) { // out of 200, for the half percents
 		return;
 	}
 	extra = func_8007956C_8851C(ModPickExtraWaveAlienType(type));
