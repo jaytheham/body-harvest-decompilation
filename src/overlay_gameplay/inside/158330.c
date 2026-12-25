@@ -7584,7 +7584,7 @@ void DrawOrCullRoomTile(s32 arg0, s32 arg1) {
 				(s32)D_8008DDF8_175EB8,
 				(s32)D_8008DDFC_175EBC,
 				(s16)(s32)(((f64)(D_8008DDF0_175EB0 * 32768.0f)) / 180.0),
-				0x238E)) {
+				INSIDE_CULL_CONE)) {
 			return;
 		}
 
@@ -7906,7 +7906,7 @@ void func_80074FF0_15D0B0(void) {
 					D_8008DDF8_175EB8,
 					D_8008DDFC_175EBC,
 					(u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16),
-					0x238E)) {
+					INSIDE_CULL_CONE)) {
 				if (D_800E65BC[objectIndex].unk40 & 0x100) {
 					rotation[0] = entry->unk8 << 0xE;
 					rotation[1] = 0;
@@ -8020,7 +8020,7 @@ void func_8007568C_15D74C(void) {
 				halfDim = (dimZ < dimX) ? (s32)(dimX / halfDivisor) : (s32)(dimZ / halfDivisor);
 				if (func_8007C428_1644E8(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60,
 					halfDim * radiusScale, D_8008DDF4_175EB4, D_8008DDF8_175EB8,
-					D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), 0x238E)) {
+					D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), INSIDE_CULL_CONE)) {
 					DrawNpc(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60, entry->unk8 << 0xE);
 				}
 			} else {
@@ -8037,7 +8037,7 @@ void func_8007568C_15D74C(void) {
 
 					if (func_8007C428_1644E8(entry->positionX - 0x60, entry->unk4, entry->positionZ - 0x60,
 						halfDim * radiusScale, D_8008DDF4_175EB4, D_8008DDF8_175EB8,
-						D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), 0x238E)) {
+						D_8008DDFC_175EBC, (u16)((s32)((u32)(s32)((D_8008DDF0_175EB0 * angleScale) / angleDivisor) << 16) >> 16), INSIDE_CULL_CONE)) {
 						if (objIdx == 0x1E) {
 							gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 							paletteIndex = (entry->unk2C & 0xFC) >> 2;

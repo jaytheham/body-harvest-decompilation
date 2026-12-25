@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/FD80.h"
 #include "core/linker_symbols.h"
 #include "overlay_gameplay/inside/1648A0.h"
 #include "overlay_gameplay/inside/linker_symbols.h"
@@ -110,7 +111,7 @@ void func_8007FC74_167D34(void) {
 	D_800E6A74 = 0x4000 - D_800E73E0;
 	func_80073A50_15BB10();
 
-	guPerspective(matrixCursor, &sp56, 40.0f, 1.3333334f, D_800A097C_188A3C, D_800A0978_188A38, 1.0f);
+	guPerspective(matrixCursor, &sp56, 40.0f, GAMEPLAY_ASPECT_RATIO, D_800A097C_188A3C, D_800A0978_188A38, 1.0f);
 	gSPPerspNormalize(displayListCursor++, &sp56);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 

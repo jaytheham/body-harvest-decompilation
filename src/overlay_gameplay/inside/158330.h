@@ -22,6 +22,12 @@ s32 func_800703D0_158490(void);
 s32 func_80079304_1613C4(void);
 u8 func_800703EC_1584AC(void);
 void func_80073A50_15BB10(void);
+
+/*
+ * How wide the cone is that rooms' tiles and objects are drawn in (func_8007C428_1644E8). The 4:3 value is the original's
+ * 50 degrees. The camera's 40 degree vertical view is 52 degrees wide in 4:3 and 66 in 16:9.
+ */
+#define INSIDE_CULL_CONE (widescreenEnabled ? 0x2EEF : 0x238E)
 void func_80074FF0_15D0B0(void);
 void func_80076538_15E5F8(s32 arg0);
 void func_80076678_15E738(s32 arg0);

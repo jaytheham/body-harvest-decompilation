@@ -1283,7 +1283,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_UP) {
 		if (arg0->nearFarMode != CAMERA_MODE_DEATH) {
 			if (arg0->nearFarMode == CAMERA_MODE_NEAR) {
-				func_800B33BC_C236C(0x44); /* The middle camera needs a wider view cone than the near one too. */
+				func_800B33BC_C236C(0x44); /* as the original did when it left the near camera */
 				arg0->nearFarMode = CAMERA_MODE_MIDDLE;
 			} else if (arg0->nearFarMode == CAMERA_MODE_MIDDLE) {
 				arg0->nearFarMode = CAMERA_MODE_FAR;
