@@ -887,3 +887,31 @@ Simulated instruction cache misses fell 21%. On the NTSC 8× alien demo at 3×, 
 ### Applied - Separate vertex loop for the extended terrain
 `GenerateTerrainVertexRing` divided by 10 for every vertex below the water to find how much the waves move it, though that depends only on the tile's height, of which there are 64. In the demo that was 1,460 of about 1,600 vertices. The extended terrain now has its own loop with those depths and the animated surface types in tables, without the retail window's edge blending, with the surface type from the terrain ring instead of the map, and with word-sized vertex writes.\
 In ares, all 982 vertex buffers of the demo that were compared match bit for bit. On the NTSC 8× alien demo at 3× (both builds without the new layout above), CPU preparation fell from 55.73 to 54.60 ms/frame, terrain from 12.20 to 11.07 ms, and presentation rose from 16.91 to 17.10 FPS.
+
+### Applied - Sine and cosine in one call, and matrices built in registers
+`sinsCoss` reads both values from one place in the sine table, for the matrix builders, walker legs and terrain waves. The two builders of rotation matrices (`func_800039D0_45D0`, `func_8000C81C_D41C`) no longer go through a matrix in memory.\
+Measured with the terrain changes below, NTSC 8× alien demo at 3×, layout not searched again: CPU preparation went from 50.55 to 52.05 ms/frame, because the code moved in the instruction cache. In ares, the vertex and matrix buffers match those from before. "Instruction cache layout searched again" below has the result with a layout for this code.
+
+### Applied - Whole audio chunks
+The synthesizer works in chunks of up to 160 samples, and a short chunk costs the CPU as much as a full one. A field needs 534 samples on NTSC, which made three full chunks and a short one. Each field now makes 480 or 640 samples, and never less than what keeps the sound that is ready as long as before.\
+On the NTSC 8× alien demo at 3×, RSP audio time fell from 12.76 to 11.83 ms/frame. In ares, at least 129 samples were left when the next buffer was queued, against 131 before.
+
+### Applied - Leaner extended terrain queueing, visibility and drawing
+Wholly visible blocks queue their tiles in a loop without tests, block visibility steps the cone planes instead of multiplying them out, and tiles and blocks on the edge of the cone count as visible. Strips are drawn in one pass with their second row of vertices at a fixed place, whole cache lines are zeroed without reading them, water points use the terrain's cone planes, and the alien slot lists walk the slot bitmap.\
+In ares, no triangle is missing in 84 frames and about 3% more are drawn, off the screen. With the sine and audio changes above, instructions per update fell from about 1.35 to 1.23 million. NTSC 8× alien demo at 3×, layout not searched again: CPU preparation 51.11 ms/frame against 50.55 ms, terrain 10.09 ms.
+
+### Applied - Sky only down to the terrain's edge
+The sky covered the whole screen before the terrain was drawn over it. The terrain has no holes, so with 2× and 3× distance the sky now stops two rows below the lowest place where the edge of the terrain window can be on the screen (`GetSkyBottom`). The whole sky is still drawn in cutscenes, during screen effects and when the camera is near the ground or the edge of the window.\
+On the NTSC 8× alien demo at 3×, GPU time fell from 53.69 to 53.26 ms/frame. In ares, no pixel of a magenta sky showed below the horizon in 36 pictures of the demo. The sky routine also selects the color image, so it must always run: a trial that skipped it reached 18.41 FPS only because it drew to the wrong place. All of the sky costs about 0.7 ms.
+
+### Applied - Terrain texture states in the eight tile descriptors
+Each terrain texture is used in eight ways (two images, mirrored in s and t). All eight descriptors are now set once and a triangle strip selects one with `gSPTexture`, instead of waiting for the RDP to rewrite the active one. The last one also loads textures, so it is set again only for the textures that need it. This is the rejected "Persistent terrain tile descriptors" with eight states instead of six.\
+On the NTSC 8× alien demo at 3×, GPU time fell from 53.62 to 53.30–53.35 ms/frame. In ares, all 88 terrain display lists that were compared draw the same triangles with the same texture state.
+
+### Applied - Instruction cache layout searched again for the code above
+Same method as the last search, on traces of the new code.\
+NTSC 8× alien demo at 3×, with everything above, against the last layout (two boots each): presentation rose from 17.82–17.85 to 18.20–18.21 FPS, CPU preparation fell from 50.53–50.56 to 48.90–49.02 ms/frame and GPU time from 53.65–53.69 to 52.90–52.94 ms. 4–8 of 600 frames took over 69 ms. A layout with 3.9 KB of padding had 2.6% fewer simulated misses, but the profiling build did not fit in memory with it.
+
+### Rejected - Coarse terrain from half the radius at 3× distance
+The coarse outer band began at half of the terrain's radius instead of three quarters.\
+On the NTSC 8× alien demo at 3×, GPU time fell from 53.69 to 52.99 ms/frame and presentation rose from 17.85 to 17.98 FPS, with CPU preparation unchanged. Left out because nearer hills visibly lose detail.
