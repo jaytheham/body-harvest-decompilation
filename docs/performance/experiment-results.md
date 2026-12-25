@@ -871,3 +871,11 @@ Benchmark ROMs restarted a scene every 40 drawn frames at 480×280 and 640×280 
 | After, Greece demo | 0 of 58 | none in 179 starts |
 
 In ares the textures are the same, bit for bit, before and after.
+
+### Control - NTSC Greece 8× alien demo at 3× terrain distance
+The console is an NTSC one from here on: the cap is three fields of 16.7 ms, or 19.94 FPS, so a frame has 50.05 ms. `BOOT_TO_DEMO_3X` runs the demo benchmarks at 3×. US build with `SC64_PROFILE`, `BOOT_TO_DEMO`, `BOOT_TO_DEMO_3X`, `DEMO_ALIEN_STRESS=8`, `SC64_TRACE_CPU_SPLIT` and `SC64_TRACE_SIMULATION` at 320×240, widescreen, antialiasing on (updates 651 through 1250).\
+Two cold boots: 15.82–15.86 FPS, CPU preparation 56.19–56.21 ms/frame, GPU time 53.4 ms, 119–123 of 600 frames over 69 ms. The CPU spent 6.9 ms/frame waiting to start the next frame.
+
+### Applied - Start late outdoor frames without waiting for a retrace or a framebuffer
+Once the CPU takes more than three fields, the next frame often could not start: all three framebuffers were on screen, waiting to be shown and being drawn, or the previous graphics task was still running, and after that the graphics thread only looked again at the next retrace. A retail framebuffer that nothing else uses with an Expansion Pak (`FrameBufferB`) now serves as a fourth in 320×240, and a finished graphics task also starts a frame that is due. The three-field cap is unchanged.\
+On the NTSC 8× alien demo at 3×, presentation rose from 16.07 to 17.06–17.07 FPS (two boots), frames over 69 ms fell from 95 to 10–14 of 600 and the CPU's wait from 7.4 to 3.7 ms/frame. CPU preparation (54.8 → 54.9 ms) and GPU time (53.1 → 54.0 ms) did not improve. Each half alone gained nothing: 16.12 FPS with only the earlier start and 16.11 with only the fourth buffer. The buffer's RDRAM bank did not matter (0x80400000 17.01 FPS, 0x80730000 17.05). In ares, a build that always took the fourth buffer when it could looked the same as before through pausing, resuming and the warp into the map.

@@ -29,8 +29,20 @@ static void *const expansionFramebuffers[] = {
 	(void *)EXPANSION_FRAMEBUFFER_A, (void *)EXPANSION_FRAMEBUFFER_B, (void *)EXPANSION_FRAMEBUFFER_C,
 };
 
+static s32 hiresMode; /* Defined with the hi-res modes below. */
+
 static s32 CanUseThirdFramebuffer(void) {
 	return IsHiresAvailable() && IsOutdoorGameplayFrame();
+}
+
+/*
+ * A fourth framebuffer for 320x240 outdoor frames, so that the CPU can start one while the others are on screen,
+ * waiting to be shown and being drawn. It is a retail framebuffer that nothing else uses with an Expansion Pak.
+ */
+#define SPARE_FRAMEBUFFER ((void *)FrameBufferB)
+
+static s32 CanUseSpareFramebuffer(void) {
+	return CanUseThirdFramebuffer() && hiresMode == 0;
 }
 
 static void *FindFreeFramebuffer(s32 taskIndex) {
@@ -47,6 +59,9 @@ static void *FindFreeFramebuffer(s32 taskIndex) {
 		if (image != current && image != next && expansionFramebuffers[slot] != other) {
 			return expansionFramebuffers[slot];
 		}
+	}
+	if (CanUseSpareFramebuffer() && SPARE_FRAMEBUFFER != current && SPARE_FRAMEBUFFER != next && SPARE_FRAMEBUFFER != other) {
+		return SPARE_FRAMEBUFFER;
 	}
 	return NULL;
 }
@@ -620,13 +635,20 @@ void func_8000F6B0_102B0(void *arg0) {
 			if (D_80052ACC != 0) {
 				retraceInterval = 2;
 			}
+		startFrame:
 			if (pendingTasks < 2 && retraceCount >= retraceInterval) {
 				s32 useThirdFramebuffer = CanUseThirdFramebuffer();
 
-				if (useThirdFramebuffer) {
+				if (useThirdFramebuffer || (D_8006A940[taskIndex].unk88 == SPARE_FRAMEBUFFER && IsHiresAvailable())) {
 					void *buffer = FindFreeFramebuffer(taskIndex);
 					if (buffer == NULL) {
 						break;
+					}
+					if (!useThirdFramebuffer) {
+						/* Leaving outdoor gameplay, where menus and transitions copy the last frames. */
+						osInvalDCache(SPARE_FRAMEBUFFER, 320 * 240 * sizeof(u16));
+						bcopy(SPARE_FRAMEBUFFER, buffer, 320 * 240 * sizeof(u16));
+						osWritebackDCacheAll();
 					}
 					D_8006A940[taskIndex].unk88 = buffer;
 					D_8005BB48[taskIndex] = (s32)buffer;
@@ -678,6 +700,11 @@ void func_8000F6B0_102B0(void *arg0) {
 				osViSetXScale(videoInterfaceXScale);
 				osViSetYScale(videoInterfaceYScale);
 				D_8006809C--;
+			}
+			/* An outdoor frame that is due may have been waiting for this task. Start it now rather than at the
+			 * next retrace. */
+			if (CanUseThirdFramebuffer()) {
+				goto startFrame;
 			}
 			break;
 
