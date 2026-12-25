@@ -949,7 +949,6 @@ u8 pauseMenuItemIcons[] = {
 	0x14, // PAUSE_ITEM_FPS
 	0x14, // PAUSE_ITEM_TERRAIN_DISTANCE
 	0x14, // PAUSE_ITEM_INPUT_CURVE
-	0x14, // PAUSE_ITEM_FPS_CAP
 };
 // English menu strings
 u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
@@ -977,7 +976,7 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_SLOT_HIRES 12
 #define PAUSE_SLOT_FPS 13
 #define PAUSE_SLOT_TERRAIN_DISTANCE 14
-#define PAUSE_SLOT_COUNT 17
+#define PAUSE_SLOT_COUNT 16
 #define PAUSE_ITEM_ANTIALIAS 0x10
 #define PAUSE_ITEM_DITHER 0x11
 #define PAUSE_ITEM_WIDESCREEN 0x12
@@ -986,8 +985,6 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_ITEM_TERRAIN_DISTANCE 0x15
 #define PAUSE_SLOT_INPUT_CURVE 15
 #define PAUSE_ITEM_INPUT_CURVE 0x16
-#define PAUSE_SLOT_FPS_CAP 16
-#define PAUSE_ITEM_FPS_CAP 0x17
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
 
 static const char *GetShowFpsLabel(void) {
@@ -995,10 +992,6 @@ static const char *GetShowFpsLabel(void) {
 		return "Show FPS: Off";
 	}
 	return D_80047720 ? "Show FPS + Graph" : "Show FPS: On";
-}
-
-static const char *GetFpsCapLabel(void) {
-	return outdoorFrameInterval == 3 ? "FPS cap: 3 VI" : "FPS cap: 1 VI";
 }
 
 static const char *terrainDistanceLabels[TERRAIN_DISTANCE_SETTING_COUNT] = {
@@ -1105,7 +1098,6 @@ void UpdateAndDrawPauseMenu(void) {
 			menuVals[PAUSE_SLOT_DITHER] = PAUSE_ITEM_DITHER;
 			menuVals[PAUSE_SLOT_WIDESCREEN] = PAUSE_ITEM_WIDESCREEN;
 			menuVals[PAUSE_SLOT_FPS] = PAUSE_ITEM_FPS;
-			menuVals[PAUSE_SLOT_FPS_CAP] = PAUSE_ITEM_FPS_CAP;
 			if (IsHiresAvailable()) {
 				menuVals[PAUSE_SLOT_HIRES] = PAUSE_ITEM_HIRES;
 			}
@@ -1190,14 +1182,7 @@ void UpdateAndDrawPauseMenu(void) {
 	}
 
 	if (D_8014F1E0 == 1) {
-		if ((stickX < -0x1E && selectedIndex.word == PAUSE_SLOT_FPS_CAP) ||
-		    (stickX >= 0x1F && selectedIndex.word == PAUSE_SLOT_FPS &&
-		     D_8013D738_14C6E8[0] == 0 && menuVals[PAUSE_SLOT_FPS_CAP] != 0xF)) {
-			selectedIndex.word = selectedIndex.word == PAUSE_SLOT_FPS ? PAUSE_SLOT_FPS_CAP : PAUSE_SLOT_FPS;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-			stickX = 0;
-		} else if ((stickX < -0x1E) &&
+		if ((stickX < -0x1E) &&
 			((selectedIndex.word >= PAUSE_SLOT_ANTIALIAS && selectedIndex.word <= PAUSE_SLOT_TERRAIN_DISTANCE) ||
 			 (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE))) {
 			selectedIndex.word = (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE) ? PAUSE_SLOT_DITHER : PAUSE_SLOT_MAP;
@@ -1245,10 +1230,6 @@ void UpdateAndDrawPauseMenu(void) {
 				selectedIndex.word = PAUSE_SLOT_FPS;
 			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_FPS)) {
 				selectedIndex.word = PAUSE_SLOT_ANTIALIAS;
-			} else if (stickY >= 0x1F && selectedIndex.word == PAUSE_SLOT_INPUT_CURVE) {
-				selectedIndex.word = PAUSE_SLOT_FPS_CAP;
-			} else if (stickY < -0x1E && selectedIndex.word == PAUSE_SLOT_FPS_CAP) {
-				selectedIndex.word = PAUSE_SLOT_INPUT_CURVE;
 			} else if ((stickY >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_DITHER)) {
 				selectedIndex.word = PAUSE_SLOT_ANTIALIAS;
 			} else if ((stickY < -0x1E) && (selectedIndex.word == PAUSE_SLOT_ANTIALIAS)) {
@@ -1294,7 +1275,6 @@ void UpdateAndDrawPauseMenu(void) {
 							  terrainDistanceLabels[GetTerrainDistanceSetting()] :
 							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Analog Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? GetShowFpsLabel() :
-							  (selected == PAUSE_ITEM_FPS_CAP) ? GetFpsCapLabel() :
 									  (selected == PAUSE_ITEM_HIRES) ? GetResolutionLabel() :
 									  (selected == PAUSE_ITEM_WIDESCREEN) ? "Widescreen" :
 									  (selected == PAUSE_ITEM_DITHER) ? "Dithering" : "Anti-aliasing"));
@@ -1333,7 +1313,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 		if (item != 0xF) {
 			if (i >= PAUSE_SLOT_ANTIALIAS) {
-				x = (s16) ((((i == PAUSE_SLOT_INPUT_CURVE || i == PAUSE_SLOT_FPS_CAP) ? 4 : 3) << 5) +
+				x = (s16) ((((i == PAUSE_SLOT_INPUT_CURVE) ? 4 : 3) << 5) +
 				           (displayWidth / 2) - 0x2C);
 			} else {
 				x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
@@ -1365,7 +1345,6 @@ void UpdateAndDrawPauseMenu(void) {
 			if (i >= PAUSE_SLOT_ANTIALIAS) {
 				switch (item) {
 				case PAUSE_ITEM_FPS:
-				case PAUSE_ITEM_FPS_CAP:
 					y = 34;
 					break;
 				case PAUSE_ITEM_ANTIALIAS:
@@ -1410,9 +1389,6 @@ void UpdateAndDrawPauseMenu(void) {
 				D_80047720 = 0;
 			}
 			SetPauseMenuLabel((u8 *)GetShowFpsLabel());
-		} else if (selectedIndex.word == PAUSE_SLOT_FPS_CAP) {
-			outdoorFrameInterval = outdoorFrameInterval == 3 ? 1 : 3;
-			SetPauseMenuLabel((u8 *)GetFpsCapLabel());
 		} else if (selectedIndex.word == PAUSE_SLOT_HIRES) {
 			CycleResolution();
 			SetPauseMenuLabel((u8 *)GetResolutionLabel());

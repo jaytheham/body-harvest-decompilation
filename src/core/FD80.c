@@ -609,7 +609,7 @@ void func_8000F6B0_102B0(void *arg0) {
 				if (gameplayMode == GAMEPLAY_MODE_INSIDE) {
 					retraceInterval = 2;
 				} else {
-					retraceInterval = outdoorFrameInterval;
+					retraceInterval = OUTDOOR_FRAME_INTERVAL;
 				}
 			} else {
 				retraceInterval = 1;
@@ -745,7 +745,6 @@ s32 widescreenEnabled = 0;
 // Show FPS counter (outside gameplay), toggled from the pause menu. Not saved: starts off each boot.
 // Lives in core so the setting survives gameplay overlay reloads.
 s32 showFpsEnabled = 0;
-s16 outdoorFrameInterval = 3;
 
 // Outside terrain distance, applied from the saved display settings. With the adaptive setting it starts at the furthest
 // and UpdateAdaptiveRenderDistance (CFE30.c) changes it.

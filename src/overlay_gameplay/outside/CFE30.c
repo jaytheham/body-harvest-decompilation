@@ -13423,7 +13423,7 @@ void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices) {
 
 /*
  * The pause menu's adaptive render distance: draw at 3x, and step down to 2x and then 1x when the frame rate falls more than
- * 20% below the cap (outdoorFrameInterval). Called at the start of a frame, before anything uses the distance.
+ * 20% below the cap (OUTDOOR_FRAME_INTERVAL). Called at the start of a frame, before anything uses the distance.
  *
  * At the cap the frame rate doesn't show how much time is left, so going back up depends on the measured CPU and graphics
  * times: both need ADAPTIVE_RAISE_ROOM to spare, about what a step costs. gfxTaskLatency won't do for the graphics time,
@@ -13444,7 +13444,7 @@ void UpdateAdaptiveRenderDistance(void) {
 	static s32 framesSinceChange, raisedLast, waitDoublings;
 	u32 now = osGetCount();
 	s32 frameTime = now - lastFrameStart;
-	s32 cap = ((osTvType == OS_TV_PAL) ? OS_USEC_TO_CYCLES(20000) : OS_USEC_TO_CYCLES(16683)) * outdoorFrameInterval;
+	s32 cap = ((osTvType == OS_TV_PAL) ? OS_USEC_TO_CYCLES(20000) : OS_USEC_TO_CYCLES(16683)) * OUTDOOR_FRAME_INTERVAL;
 	s32 graphicsTime;
 	s32 change = 0;
 

@@ -23,7 +23,7 @@ extern s32 widescreenEnabled;
 
 /* FPS counter in the top left of outside gameplay (pause menu option, not saved). */
 extern s32 showFpsEnabled;
-extern s16 outdoorFrameInterval;
+#define OUTDOOR_FRAME_INTERVAL 3 /* TV fields per outdoor frame: 20 FPS on NTSC and 16.7 on PAL */
 
 /* Outdoor terrain distance, saved globally and limited by available RDRAM. */
 extern s32 terrainDistanceMultiplier;
