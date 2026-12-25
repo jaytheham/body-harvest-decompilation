@@ -107,11 +107,14 @@ void __osSetTimerIntr(OSTime tim) {
     OSTime NewTime;
     u32 savedMask;
 
-#if BUILD_VERSION >= VERSION_K
+    /*
+     * Mod: libultra 2.0K's fix, which 2.0I lacks. Without it the count can pass a very short time before the compare
+     * register is set, and the timer's interrupt only comes when the count wraps, about 92 seconds later. The controller
+     * thread sleeps on a timer between reads (func_80002EF8_3AF8 in 1050.c), so the last input stayed held until then.
+     */
     if (tim < 468) {
         tim = 468;
     }
-#endif
 
     savedMask = __osDisableInt();
     __osTimerCounter = osGetCount();
