@@ -81,6 +81,54 @@ s16 D_8013E410_14D3C0[] = {
 	0x0190, 0x0000, 0x0DAC, 0x0000,
 };
 
+// Mod: nearFarMode's values. C-up goes from near to middle, to far and back to near.
+#define CAMERA_MODE_DEATH 0
+#define CAMERA_MODE_NEAR 1
+#define CAMERA_MODE_FAR 2
+#define CAMERA_MODE_MIDDLE 3 /* halfway between the others in distance and angle */
+#define CAMERA_NEAR_PITCH 0x71C /* 10 degrees */
+#define CAMERA_FAR_PITCH 0x1555 /* 30 degrees */
+
+static s16 GetCameraModeRadius(CameraState *camera, s32 near, s32 far) {
+	if (camera->nearFarMode == CAMERA_MODE_NEAR) {
+		return near;
+	}
+	return (camera->nearFarMode == CAMERA_MODE_MIDDLE) ? (near + far) / 2 : far;
+}
+
+static s16 GetVehicleCameraRadius(CameraState *camera) {
+	VehicleType *type = &vehicleTypes[D_80052B34->typeIndex];
+
+	return GetCameraModeRadius(camera, type->minCameraDistance * 0x10, type->maxCameraDistance * 0x10);
+}
+
+static s16 GetCameraModePitch(CameraState *camera) {
+	if (camera->nearFarMode == CAMERA_MODE_FAR) {
+		return CAMERA_FAR_PITCH;
+	}
+	return (camera->nearFarMode == CAMERA_MODE_MIDDLE) ? (CAMERA_NEAR_PITCH + CAMERA_FAR_PITCH) / 2 : CAMERA_NEAR_PITCH;
+}
+
+// The zoom sound rises towards the far camera. progress goes from 0 to 1 over the move.
+static void UpdateCameraZoomSound(CameraState *camera, f32 progress) {
+	f32 pitch;
+
+	switch (camera->nearFarMode) {
+	case CAMERA_MODE_NEAR:
+		pitch = (1.0f - progress) * 500.0f;
+		break;
+	case CAMERA_MODE_MIDDLE:
+		pitch = progress * 250.0f;
+		break;
+	case CAMERA_MODE_FAR:
+		pitch = 250.0f + progress * 250.0f;
+		break;
+	default:
+		return;
+	}
+	func_80014208_14E08(D_8016015C, pitch, 0x40);
+}
+
 // AI - Angle difference utility
 s16 func_80132730_1416E0(s32 arg0, s32 arg1) { return (s16)(arg1 - arg0); }
 
@@ -126,7 +174,7 @@ void InitGameCamera(CameraState *arg0) {
 		D_80160134.value = lodColor;
 		D_80160138.value = lodColor;
 	}
-	arg0->nearFarMode = 1;
+	arg0->nearFarMode = CAMERA_MODE_NEAR;
 	arg0->unk30 = (f32) sp1C->positionX;
 	{
 		s16 temp_v0 = vehicleTypes[D_80052B34->typeIndex].height;
@@ -167,11 +215,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	if ((gameplayMode != GAMEPLAY_MODE_PAUSE_MENU) && (gameplayMode != GAMEPLAY_MODE_DIALOGUE) && (gameplayMode != GAMEPLAY_MODE_END_OF_LEVEL)) {
 		if ((D_80160158 != 0) && (D_8016015E == 0)) {
 			D_8016015E = 1;
-			if (arg0->nearFarMode == 1) {
-				func_80014208_14E08(D_8016015C, (s16)((1.0 - D_80160128) * 500.0), 0x40);
-			} else if (arg0->nearFarMode == 2) {
-				func_80014208_14E08(D_8016015C, (s16)(D_80160128 * 500.0), 0x40);
-			}
+			UpdateCameraZoomSound(arg0, D_80160128);
 		}
 
 		if ((D_80157F96 != 0) && (cullDisabled != 3)) {
@@ -202,21 +246,15 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 		vehicleType = D_80052B34->typeIndex;
 		if (((vehicleType == VEHICLE_ADAM) && (D_80160104 != 0)) || ((vehicleType != VEHICLE_ADAM) && (D_80160104 == 0))) {
 			if (vehicleType == VEHICLE_ADAM) {
-				if (arg0->nearFarMode == 1) {
-					arg0->radiusTarget = 0x12C;
-				} else if (arg0->nearFarMode == 2) {
-					arg0->radiusTarget = 0x4E2;
-				} else if (arg0->nearFarMode == 0) {
+				if (arg0->nearFarMode == CAMERA_MODE_DEATH) {
 					arg0->radiusTarget = 0x96;
+				} else {
+					arg0->radiusTarget = GetCameraModeRadius(arg0, 0x12C, 0x4E2);
 				}
 				arg0->unk5E = D_80052B34->direction;
 				D_80160146 = D_80052B34->direction;
 			} else {
-				if (arg0->nearFarMode == 1) {
-					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].minCameraDistance * 0x10);
-				} else {
-					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].maxCameraDistance * 0x10);
-				}
+				arg0->radiusTarget = GetVehicleCameraRadius(arg0);
 				arg0->unk60 = D_80052B34->facing;
 			}
 			sp3C = 0.1f;
@@ -306,7 +344,7 @@ void SetupCameraMatrices(CameraState *arg0) {
 void func_80133260_142210(CameraState *arg0) {
 	D_801493D0 = 0;
 	D_801600F0 = 0;
-	arg0->nearFarMode = 0;
+	arg0->nearFarMode = CAMERA_MODE_DEATH;
 	arg0->pitchTarget = 0x71C;
 	arg0->radiusTarget = 0x96;
 }
@@ -320,12 +358,9 @@ void func_80133288_142238(CameraState *arg0) {
 	if (D_801600F0 != 0) {
 		arg0->unk5E = (s16) D_80052B34->direction;
 		D_80160146 = D_80052B34->direction;
-		if (arg0->nearFarMode == 1) {
-			arg0->pitchTarget = 0x71C;
-			arg0->radiusTarget = 0x12C;
-		} else if (arg0->nearFarMode == 2) {
-			arg0->pitchTarget = 0x1555;
-			arg0->radiusTarget = 0x4E2;
+		if (arg0->nearFarMode != CAMERA_MODE_DEATH) {
+			arg0->pitchTarget = GetCameraModePitch(arg0);
+			arg0->radiusTarget = GetCameraModeRadius(arg0, 0x12C, 0x4E2);
 		}
 		D_8016011C = 0.0f;
 		D_80160120 = 0.0f;
@@ -485,13 +520,8 @@ void func_80133934_1428E4(CameraState *arg0) {
 		return;
 	}
 	if (D_801600F0 != 0) {
-		if (arg0->nearFarMode == 1) {
-			arg0->pitchTarget = 0x71C;
-			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].minCameraDistance * 0x10);
-		} else {
-			arg0->pitchTarget = 0x1555;
-			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].maxCameraDistance * 0x10);
-		}
+		arg0->pitchTarget = GetCameraModePitch(arg0);
+		arg0->radiusTarget = GetVehicleCameraRadius(arg0);
 		D_8016011C = 0.0f;
 		D_80160120 = 0.0f;
 		D_80160124 = 0.0f;
@@ -804,16 +834,10 @@ void func_801343D8_143388(CameraState *arg0) {
 		D_80160144 -= 1;
 	} else {
 		var_s1 = arg0->pitchTarget;
-		if ((arg0->nearFarMode == 1) || (arg0->nearFarMode == 0)) {
-			temp_v0 = var_s1 - 0x71C;
-			if (temp_v0 >= 0x71D) {
-				var_s1 = temp_v0;
-			} else {
-				var_s1 = 0x71C;
-			}
-		} else {
-			temp_v0 = var_s1 - 0x71C;
-			var_s1 = temp_v0 >= 0x1556 ? temp_v0 : 0x1555;
+		temp_v0 = var_s1 - 0x71C;
+		var_s1 = GetCameraModePitch(arg0);
+		if (temp_v0 > var_s1) {
+			var_s1 = temp_v0;
 		}
 
 		func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
@@ -1183,7 +1207,7 @@ void func_801354C0_144470(CameraState *arg0) {
 	arg0->unk30 = (f32)v1->positionX;
 	arg0->unk34 = (f32)(vehicleTypes[D_80052B34->typeIndex].height - (vehicleTypes[D_80052B34->typeIndex].height >> 2)) + (f32)v1->positionY;
 	arg0->unk38 = (f32)v1->positionZ;
-	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
+	var_f2 = (arg0->nearFarMode == CAMERA_MODE_FAR) ? 400.0f : (arg0->nearFarMode == CAMERA_MODE_MIDDLE) ? 250.0f : 100.0f;
 	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->facing) * (1.0 / 32768.0)) * (f64)var_f2 + (f64)arg0->unk30);
 	arg0->unk28 = arg0->unk34;
 	arg0->unk2C = (f32)(((f64)(f32)sins((u16)v1->facing) * (1.0 / 32768.0)) * (f64)var_f2 + (f64)arg0->unk38);
@@ -1239,11 +1263,7 @@ void func_801357EC_14479C(CameraState *arg0) {
 	if (D_80160154 != 0 && D_801591BC == 0) {
 		D_80160124 = 0.0f;
 		D_80160134.value = 0.1f;
-		if (arg0->nearFarMode == 1) {
-			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].minCameraDistance * 0x10);
-		} else {
-			arg0->radiusTarget = (s16)(vehicleTypes[D_80052B34->typeIndex].maxCameraDistance * 0x10);
-		}
+		arg0->radiusTarget = GetVehicleCameraRadius(arg0);
 	}
 	if (D_801591BC != 0) {
 		arg0->pitchTarget = 0x2260;
@@ -1252,12 +1272,8 @@ void func_801357EC_14479C(CameraState *arg0) {
 
 // toggleCameraNearFarMode?
 void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
-	f32 var_f14;
-	f32 temp_f0;
-	s16 temp_s0;
-
 	if ((currentLevel == LEVEL_SIBERIA) && (D_80052B34->typeIndex == VEHICLE_SIBERIA_PROTO_RNV)) {
-		arg0->nearFarMode = 1;
+		arg0->nearFarMode = CAMERA_MODE_NEAR;
 		arg0->pitchTarget = 0x71C;
 		arg0->radiusTarget = arg1;
 		return;
@@ -1265,68 +1281,34 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 
 	ClearHeldButtons(8, 0);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_UP) {
-		if (arg0->nearFarMode != 0) {
-			if (arg0->nearFarMode == 1) {
-				func_800B33BC_C236C(0x44);
-				arg0->nearFarMode = 2;
+		if (arg0->nearFarMode != CAMERA_MODE_DEATH) {
+			if (arg0->nearFarMode == CAMERA_MODE_NEAR) {
+				func_800B33BC_C236C(0x44); /* The middle camera needs a wider view cone than the near one too. */
+				arg0->nearFarMode = CAMERA_MODE_MIDDLE;
+			} else if (arg0->nearFarMode == CAMERA_MODE_MIDDLE) {
+				arg0->nearFarMode = CAMERA_MODE_FAR;
 			} else {
-				arg0->nearFarMode = 1;
+				arg0->nearFarMode = CAMERA_MODE_NEAR;
 			}
 
-			temp_f0 = D_80160128;
-			if (temp_f0 >= 1.0) {
+			if (D_80160128 >= 1.0) {
 				if (D_8016015E == 0) {
 					PlaySound2D(0xC3);
 				}
-				var_f14 = 0.1f;
 				D_8016015E = 1;
 				D_80160158 = 1;
-				D_80160138.value = var_f14;
-				D_80160128 = 0.0f;
 				D_8016013C = 1;
-			} else {
-
-				D_80160128 = 0.0f;
-				temp_s0 = (s16)(s32)(temp_f0 / D_80160138.value);
-				D_80160138.value = (f32)(1.0 / temp_s0);
-				var_f14 = 0.1f;
 			}
-
-			{
-				temp_f0 = D_80160124;
-
-				if (temp_f0 == 1.0) {
-					D_80160124 = 0.0f;
-					D_80160134.reload = var_f14;
-					D_80160140 = 1;
-				} else {
-
-					D_80160124 = 0.0f;
-					temp_s0 = (s16)(s32)(temp_f0 / D_80160134.value);
-					D_80160134.value = (f32)(1.0 / temp_s0);
-				}
+			if (D_80160124 == 1.0) {
+				D_80160140 = 1;
 			}
+			/* Mod: always a move of full length. The original went back in the time that an interrupted one had taken, but
+			 * a second press now goes on to another camera. */
+			D_80160128 = D_80160124 = D_8016011C = 0.0f;
+			D_80160138.value = D_80160134.value = D_8016012C.value = 0.1f;
 
-			{
-				temp_f0 = D_8016011C;
-
-				if (temp_f0 == 1.0) {
-					D_8016011C = 0.0f;
-					D_8016012C.reload = var_f14;
-				} else {
-					D_8016011C = 0.0f;
-					temp_s0 = (s16)(s32)(temp_f0 / D_8016012C.value);
-					D_8016012C.value = (f32)(1.0 / temp_s0);
-				}
-			}
-
-			if (arg0->nearFarMode == 1) {
-				arg0->pitchTarget = 0x71C;
-				arg0->radiusTarget = arg1;
-			} else {
-				arg0->pitchTarget = 0x1555;
-				arg0->radiusTarget = arg2;
-			}
+			arg0->pitchTarget = GetCameraModePitch(arg0);
+			arg0->radiusTarget = GetCameraModeRadius(arg0, arg1, arg2);
 		}
 	}
 
@@ -1338,18 +1320,18 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 			func_80015860_16460(D_8016015C);
 			D_8016015E = 0;
 			D_80160158 = 0;
-			if (arg0->nearFarMode == 1) {
+			if (arg0->nearFarMode == CAMERA_MODE_NEAR) {
 				func_800B33BC_C236C(0x38);
 			}
 		} else {
-			if (arg0->nearFarMode == 1) {
-				func_80014208_14E08(D_8016015C, (s16)(s32)((1.0 - temp_f0_2) * 500.0), 0x40);
-			} else if (arg0->nearFarMode == 2) {
-				func_80014208_14E08(D_8016015C, (s16)(s32)(temp_f0_2 * 500.0), 0x40);
-			}
+			UpdateCameraZoomSound(arg0, temp_f0_2);
 		}
 	}
 }
+
+/* Never called: makes up for the camera code above getting smaller, keeping the code after it in place. Resize it when the
+ * code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/1416E0_pad.s")
 
 // AI - Initialize camera shake parameters
 void func_80135CB8_144C68(void) {

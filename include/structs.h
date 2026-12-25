@@ -2532,7 +2532,7 @@ typedef struct {
 	/* 0x64 */ s16 unk64;
 	/* 0x66 */ union { s16 unk66; u8 pad66[0x2]; };
 	/* 0x68 */ s32 unk68;
-	/* 0x6C */ u8 nearFarMode; // AI - nearFarMode: 1 or 2, flipped by C-UP in func_801358E8_144898 (read) (US unk6C) (src: GUESS, medium)
+	/* 0x6C */ u8 nearFarMode; // AI - nearFarMode: 1 near, 2 far or (mod) 3 between them, stepped by C-UP in func_801358E8_144898 (read) (US unk6C) (src: GUESS, medium)
 } CameraState; /* size = 0x70 */ // (US Unk80160080) (src: GUESS, high)
 
 typedef struct {
