@@ -63,3 +63,26 @@ sins( unsigned short x )
 		return val;
 	}
 }
+
+/* sins(x) in the high half and coss(x) in the low half (SINCOS_SIN and SINCOS_COS in src/core/1050.h). Both come from
+ * the same position in the table, counted from opposite ends. */
+int
+sinsCoss( unsigned short x )
+{
+	int index = x >> 4;
+	int i = index & 0x3ff;
+	int sine, cosine;
+
+	if (index & 0x400) {
+		sine = sintable[0x3ff - i];
+		cosine = -sintable[i];
+	} else {
+		sine = sintable[i];
+		cosine = sintable[0x3ff - i];
+	}
+	if (index & 0x800) {
+		sine = -sine;
+		cosine = -cosine;
+	}
+	return (sine << 16) | (cosine & 0xffff);
+}

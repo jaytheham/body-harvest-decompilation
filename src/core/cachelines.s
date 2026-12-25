@@ -14,3 +14,16 @@ glabel CacheCreateLines
   .LCacheCreateLinesDone:
     jr         $ra
      nop
+
+glabel CacheZeroLines
+    addu       $a1, $a0, $a1
+  .LCacheZeroLinesNext:
+    cache      0x0D, 0x0($a0)
+    sw         $zero, 0x0($a0)
+    sw         $zero, 0x4($a0)
+    sw         $zero, 0x8($a0)
+    addiu      $a0, $a0, 0x10
+    bne        $a0, $a1, .LCacheZeroLinesNext
+     sw        $zero, -0x4($a0)
+    jr         $ra
+     nop

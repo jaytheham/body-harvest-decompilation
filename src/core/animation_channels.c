@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/1050.h"
 #include "core/linker_symbols.h"
 #include "linker/rom_assets.h"
 #include "core/animation_channels.h"
@@ -32,92 +33,78 @@ void func_8000C790_D390(AnimChannelState *channels, s16 *arg1, s32 count) {
 }
 
 void func_8000C81C_D41C(s32 *arg0, s16 *arg1, s16 *arg2, Mtx *arg3) {
-	union { s32 value; s32 words[1]; } cosX;
-	union { s32 value; s32 words[1]; } sinX;
-	s32 cosZ;
-	s32 sinZ;
-	s32 cosY;
-	s32 sinY;
-	u32 mask;
-	s32 *src;
-
-	D_80059C90[0].unkC = 0;
-	D_80059C90[0].unk1C = 0;
-	D_80059C90[1].unkC = 0;
-	D_80059C90[1].unk1C = 0x10000;
+	s32 cosX, sinX, cosY, sinY, cosZ, sinZ;
+	s32 sinXSinZ, sinXCosZ;
+	s32 xx, xy, xz, yx, yy, yz, zx, zy, zz;
+	s32 pair, scale;
+	s32 translateX = 0, translateY = 0, translateZ = 0;
 
 	if (arg0 != NULL) {
-		D_80059C90[1].unk10 = arg0[0];
-		D_80059C90[1].unk14 = arg0[1];
-		D_80059C90[1].unk18 = arg0[2];
-	} else {
-		D_80059C90[1].unk10 = 0;
-		D_80059C90[1].unk14 = 0;
-		D_80059C90[1].unk18 = 0;
+		translateX = arg0[0];
+		translateY = arg0[1];
+		translateZ = arg0[2];
 	}
 
 	if (arg1 != NULL) {
-		cosX.words[0] = coss(arg1[0]);
-		sinX.words[0] = sins(arg1[0]);
-		cosZ = coss(arg1[2]);
-		sinZ = sins(arg1[2]);
-		cosY = coss(arg1[1]);
-		sinY = sins(arg1[1]);
+		pair = sinsCoss(arg1[0]);
+		sinX = SINCOS_SIN(pair);
+		cosX = SINCOS_COS(pair);
+		pair = sinsCoss(arg1[2]);
+		sinZ = SINCOS_SIN(pair);
+		cosZ = SINCOS_COS(pair);
+		pair = sinsCoss(arg1[1]);
+		sinY = SINCOS_SIN(pair);
+		cosY = SINCOS_COS(pair);
 
-		D_80059C90[0].unk0 = ((cosX.value * cosY) >> 0xF) * 2;
-		D_80059C90[0].unk4 = ((cosX.value * sinY) >> 0xF) * 2;
-		D_80059C90[0].unk8 = -sinX.value * 2;
-
-		D_80059C90[0].unk10 = (((-cosZ * sinY) >> 0xF) + ((((sinX.value * sinZ) >> 0xF) * cosY) >> 0xF)) * 2;
-		D_80059C90[0].unk14 = (((cosZ * cosY) >> 0xF) + ((((sinX.value * sinZ) >> 0xF) * sinY) >> 0xF)) * 2;
-		D_80059C90[0].unk18 = ((sinZ * cosX.value) >> 0xF) * 2;
-
-		D_80059C90[1].unk0 = (((sinZ * sinY) >> 0xF) + ((((sinX.value * cosZ) >> 0xF) * cosY) >> 0xF)) * 2;
-		D_80059C90[1].unk4 = (((-sinZ * cosY) >> 0xF) + ((((sinX.value * cosZ) >> 0xF) * sinY) >> 0xF)) * 2;
-		D_80059C90[1].unk8 = ((cosX.value * cosZ) >> 0xF) * 2;
+		sinXSinZ = (sinX * sinZ) >> 15;
+		sinXCosZ = (sinX * cosZ) >> 15;
+		xx = ((cosX * cosY) >> 15) * 2;
+		xy = ((cosX * sinY) >> 15) * 2;
+		xz = -sinX * 2;
+		yx = (((-cosZ * sinY) >> 15) + ((sinXSinZ * cosY) >> 15)) * 2;
+		yy = (((cosZ * cosY) >> 15) + ((sinXSinZ * sinY) >> 15)) * 2;
+		yz = ((sinZ * cosX) >> 15) * 2;
+		zx = (((sinZ * sinY) >> 15) + ((sinXCosZ * cosY) >> 15)) * 2;
+		zy = (((-sinZ * cosY) >> 15) + ((sinXCosZ * sinY) >> 15)) * 2;
+		zz = ((cosX * cosZ) >> 15) * 2;
 	} else {
-		D_80059C90[0].unk0 = 0x10000;
-		D_80059C90[0].unk10 = 0;
-		D_80059C90[1].unk0 = 0;
-		D_80059C90[0].unk4 = 0;
-		D_80059C90[0].unk14 = 0x10000;
-		D_80059C90[1].unk4 = 0;
-		D_80059C90[0].unk8 = 0;
-		D_80059C90[0].unk18 = 0;
-		D_80059C90[1].unk8 = 0x10000;
+		xx = yy = zz = 0x10000;
+		xy = xz = yx = yz = zx = zy = 0;
 	}
 
 	if (arg2 != NULL) {
-		D_80059C90[0].unk0 *= arg2[0];
-		D_80059C90[0].unk4 *= arg2[0];
-		D_80059C90[0].unk8 *= arg2[0];
-		D_80059C90[0].unk0 >>= 8;
-		D_80059C90[0].unk4 >>= 8;
-		D_80059C90[0].unk8 >>= 8;
-		D_80059C90[0].unk10 *= arg2[1];
-		D_80059C90[0].unk14 *= arg2[1];
-		D_80059C90[0].unk18 *= arg2[1];
-		D_80059C90[0].unk10 >>= 8;
-		D_80059C90[0].unk14 >>= 8;
-		D_80059C90[0].unk18 >>= 8;
-		D_80059C90[1].unk0 *= arg2[2];
-		D_80059C90[1].unk4 *= arg2[2];
-		D_80059C90[1].unk8 *= arg2[2];
-		D_80059C90[1].unk0 >>= 8;
-		D_80059C90[1].unk4 >>= 8;
-		D_80059C90[1].unk8 >>= 8;
+		scale = arg2[0];
+		xx = (xx * scale) >> 8;
+		xy = (xy * scale) >> 8;
+		xz = (xz * scale) >> 8;
+		scale = arg2[1];
+		yx = (yx * scale) >> 8;
+		yy = (yy * scale) >> 8;
+		yz = (yz * scale) >> 8;
+		scale = arg2[2];
+		zx = (zx * scale) >> 8;
+		zy = (zy * scale) >> 8;
+		zz = (zz * scale) >> 8;
 	}
-	mask = 0xFFFF0000; arg0 = arg3->m[0]; src = D_80059C90_words; do { arg0[0] = (src[0] & mask) + ((src[1] & mask) >> 16);
-		arg0 = &arg0[4];
-		arg0[4] = (src[0] << 8 << 8) + (src[1] & 0xFFFFU);
-		arg0[-3] = (src[2] & mask) + ((src[3] & mask) >> 16);
-		arg0[5] = (src[2] << 8 << 8) + (src[3] & 0xFFFFU);
-		arg0[-2] = (src[4] & mask) + ((src[5] & mask) >> 16);
-		arg0[6] = (src[4] << 8 << 8) + (src[5] & 0xFFFFU);
-		arg0[-1] = (src[6] & mask) + ((src[7] & mask) >> 16);
-		arg0[7] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
-		src = &src[8];
-	} while ((void *)src != &D_80059CD0);
+
+	/* All 64 bytes of the matrix are written below; the inputs have been read. Whole parts first, then fractions. */
+	CacheCreateLines(arg3, sizeof(Mtx));
+	arg3->m[0][0] = (xx & 0xFFFF0000) | ((u32)xy >> 16);
+	arg3->m[0][1] = xz & 0xFFFF0000;
+	arg3->m[0][2] = (yx & 0xFFFF0000) | ((u32)yy >> 16);
+	arg3->m[0][3] = yz & 0xFFFF0000;
+	arg3->m[1][0] = (zx & 0xFFFF0000) | ((u32)zy >> 16);
+	arg3->m[1][1] = zz & 0xFFFF0000;
+	arg3->m[1][2] = (translateX & 0xFFFF0000) | ((u32)translateY >> 16);
+	arg3->m[1][3] = (translateZ & 0xFFFF0000) | 1;
+	arg3->m[2][0] = (xx << 16) | (xy & 0xFFFF);
+	arg3->m[2][1] = xz << 16;
+	arg3->m[2][2] = (yx << 16) | (yy & 0xFFFF);
+	arg3->m[2][3] = yz << 16;
+	arg3->m[3][0] = (zx << 16) | (zy & 0xFFFF);
+	arg3->m[3][1] = zz << 16;
+	arg3->m[3][2] = (translateX << 16) | (translateY & 0xFFFF);
+	arg3->m[3][3] = translateZ << 16;
 }
 
 void func_8000CC3C_D83C(AnimChannelState *arg0, s32 arg1)

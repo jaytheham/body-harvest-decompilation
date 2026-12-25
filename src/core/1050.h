@@ -164,5 +164,12 @@ extern s32 __osActiveQueue2;
  * caller then overwrites completely, such as a run of Vtx (one line each): a store miss would
  * otherwise read each line first. src/core/cachelines.s */
 void CacheCreateLines(void *start, s32 bytes);
+/* Zero whole cache lines (16 bytes, aligned) without reading them first, and at least one. For large buffers. */
+void CacheZeroLines(void *start, s32 bytes);
+void ZeroLargeBuffer(void *start, s32 bytes);
+/* Sine and cosine of one angle in one call (src/libultra/sins.c). */
+s32 sinsCoss(u16 angle);
+#define SINCOS_SIN(pair) ((pair) >> 16)
+#define SINCOS_COS(pair) ((s16)(pair))
 
 #endif

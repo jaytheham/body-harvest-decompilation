@@ -1570,6 +1570,22 @@ s32 func_800038E0_44E0(void)
 /* The RNG always returns 0..0xFFFF. This view keeps sample temporaries halfword-sized. */
 #pragma weak func_800038E0_44E0_U16 = func_800038E0_44E0
 
+void ZeroLargeBuffer(void *start, s32 bytes) {
+	s32 head = -(s32)start & 15;
+	s32 tail;
+
+	if (head != 0) {
+		bzero(start, head);
+	}
+	bytes -= head;
+	tail = bytes & 15;
+	start = (u8 *)start + head;
+	CacheZeroLines(start, bytes - tail);
+	if (tail != 0) {
+		bzero((u8 *)start + bytes - tail, tail);
+	}
+}
+
 void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2, Mtx *arg3) {
 	s32 cosX;
 	s32 sinX;
@@ -1581,8 +1597,8 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 	s32 cosXCosZ;
 	s32 sinXCosZ;
 	s32 cosXSinZ;
-	u32 mask;
-	s32 *src;
+	s32 xx, xy, xz, yx, yy, yz, zx, zy, zz;
+	s32 pair, scale, translateXY, translateZ;
 
 	/* A zero angle uses the sine table's rounded cosine. NULL rotation
 	 * uses exact identity, so it has a different fixed-point diagonal. */
@@ -1624,91 +1640,69 @@ void func_800039D0_45D0(Unk80052B40 *arg0, Unk80052B40 *arg1, Unk80052B40 *arg2,
 		return;
 	}
 
-	D_800476C8[0].unkC = 0;
-	D_800476C8[0].unk1C = 0;
-	D_800476C8[1].unkC = 0;
-	D_800476C8[1].unk1C = 0x10000;
+	pair = sinsCoss(arg1->unk0);
+	sinX = SINCOS_SIN(pair);
+	cosX = SINCOS_COS(pair);
+	pair = sinsCoss(arg1->unk4);
+	sinZ = SINCOS_SIN(pair);
+	cosZ = SINCOS_COS(pair);
+	pair = sinsCoss(arg1->unk2);
+	sinY = SINCOS_SIN(pair);
+	cosY = SINCOS_COS(pair);
 
-	if (arg0 != NULL) {
-		D_800476C8[1].unk10 = (s32)arg0->unk0 << 16;
-		D_800476C8[1].unk14 = (s32)arg0->unk2 << 16;
-		D_800476C8[1].unk18 = (s32)arg0->unk4 << 16;
-	} else {
-		D_800476C8[1].unk10 = 0;
-		D_800476C8[1].unk14 = 0;
-		D_800476C8[1].unk18 = 0;
-	}
-
-	if (arg1 != NULL) {
-		cosX = coss(arg1->unk0);
-		sinX = sins(arg1->unk0);
-		cosZ = coss(arg1->unk4);
-		sinZ = sins(arg1->unk4);
-		cosY = coss(arg1->unk2);
-		sinY = sins(arg1->unk2);
-
-		D_800476C8[0].unk0 = ((cosX * cosY) >> 0xF) * 2;
-
-		sinZSinX = (sinZ * sinX) >> 15;
-		cosXCosZ = (cosX * cosZ) >> 15;
-		D_800476C8[0].unk10 = (sinZSinX - ((cosXCosZ * sinY) >> 15)) * 2;
-		sinXCosZ = (sinX * cosZ) >> 15;
-		cosXSinZ = (cosX * sinZ) >> 15;
-		D_800476C8[1].unk0 = ((sinXCosZ + 0) + ((cosXSinZ * sinY) >> 15)) * 2;
-		D_800476C8[0].unk4 = sinY * 2;
-		D_800476C8[0].unk14 = ((cosZ * cosY) >> 15) * 2;
-		D_800476C8[1].unk4 = ((-sinZ * cosY) >> 15) * 2;
-		D_800476C8[0].unk8 = ((-sinX * cosY) >> 15) * 2;
-		D_800476C8[0].unk18 = ((cosXSinZ + 0) + ((sinXCosZ * sinY) >> 15)) * 2;
-		if (sinXCosZ * cosXSinZ * 0) {}
-		D_800476F0 = (cosXCosZ - (((sinZSinX + 0) * sinY) >> 15)) * 2;
-	} else {
-		D_800476C8[0].unk0 = 0x10000;
-		D_800476C8[0].unk10 = 0;
-		D_800476C8[1].unk0 = 0;
-		D_800476C8[0].unk4 = 0;
-		D_800476C8[0].unk14 = 0x10000;
-		D_800476C8[1].unk4 = 0;
-		D_800476C8[0].unk8 = 0;
-		D_800476C8[0].unk18 = 0;
-		D_800476C8[1].unk8 = 0x10000;
-	}
+	sinZSinX = (sinZ * sinX) >> 15;
+	cosXCosZ = (cosX * cosZ) >> 15;
+	sinXCosZ = (sinX * cosZ) >> 15;
+	cosXSinZ = (cosX * sinZ) >> 15;
+	xx = ((cosX * cosY) >> 15) * 2;
+	xy = sinY * 2;
+	xz = ((-sinX * cosY) >> 15) * 2;
+	yx = (sinZSinX - ((cosXCosZ * sinY) >> 15)) * 2;
+	yy = ((cosZ * cosY) >> 15) * 2;
+	yz = (cosXSinZ + ((sinXCosZ * sinY) >> 15)) * 2;
+	zx = (sinXCosZ + ((cosXSinZ * sinY) >> 15)) * 2;
+	zy = ((-sinZ * cosY) >> 15) * 2;
+	zz = (cosXCosZ - ((sinZSinX * sinY) >> 15)) * 2;
 
 	if (arg2 != NULL) {
-		D_800476C8[0].unk0 *= arg2->unk0;
-		D_800476C8[0].unk4 *= arg2->unk0;
-		D_800476C8[0].unk8 *= arg2->unk0;
-		D_800476C8[0].unk0 >>= 8;
-		D_800476C8[0].unk4 >>= 8;
-		D_800476C8[0].unk8 >>= 8;
-		D_800476C8[0].unk10 *= arg2->unk2;
-		D_800476C8[0].unk14 *= arg2->unk2;
-		D_800476C8[0].unk18 *= arg2->unk2;
-		D_800476C8[0].unk10 >>= 8;
-		D_800476C8[0].unk14 >>= 8;
-		D_800476C8[0].unk18 >>= 8;
-		D_800476C8[1].unk0 *= arg2->unk4;
-		D_800476C8[1].unk4 *= arg2->unk4;
-		D_800476C8[1].unk8 *= arg2->unk4;
-		D_800476C8[1].unk0 >>= 8;
-		D_800476C8[1].unk4 >>= 8;
-		D_800476C8[1].unk8 >>= 8;
+		scale = arg2->unk0;
+		xx = (xx * scale) >> 8;
+		xy = (xy * scale) >> 8;
+		xz = (xz * scale) >> 8;
+		scale = arg2->unk2;
+		yx = (yx * scale) >> 8;
+		yy = (yy * scale) >> 8;
+		yz = (yz * scale) >> 8;
+		scale = arg2->unk4;
+		zx = (zx * scale) >> 8;
+		zy = (zy * scale) >> 8;
+		zz = (zz * scale) >> 8;
+	}
+	translateXY = 0;
+	translateZ = 0;
+	if (arg0 != NULL) {
+		translateXY = (arg0->unk0 << 16) | (u16)arg0->unk2;
+		translateZ = arg0->unk4 << 16;
 	}
 
-	/* The loop below writes all 64 bytes of the matrix. */
+	/* All 64 bytes of the matrix are written below; the inputs have been read. Whole parts first, then fractions. */
 	CacheCreateLines(arg3, sizeof(Mtx));
-	/* Keep this setup together to preserve the address scheduling. */
-	mask = 0xFFFF0000; arg0 = (Unk80052B40 *)arg3; src = D_800476C8_words; do { ((s32 *)arg0)[0] = (src[0] & mask) + ((src[1] & mask) >> 0x10);
-		arg0 = (Unk80052B40 *)&((s32 *)arg0)[4];
-		((s32 *)arg0)[4] = (src[0] << 8 << 8) + (src[1] & 0xFFFFU);
-		((s32 *)arg0)[-3] = (src[2] & mask) + ((src[3] & mask) >> 0x10);
-		((s32 *)arg0)[5] = (src[2] << 8 << 8) + (src[3] & 0xFFFFU);
-		((s32 *)arg0)[-2] = (src[4] & mask) + ((src[5] & mask) >> 0x10);
-		((s32 *)arg0)[6] = (src[4] << 8 << 8) + (src[5] & 0xFFFFU);
-		((s32 *)arg0)[-1] = (src[6] & mask) + ((src[7] & mask) >> 0x10);
-		((s32 *)arg0)[7] = (src[6] << 8 << 8) + (src[7] & 0xFFFFU);
-		src = &src[8];
-	} while (src != (s32 *)&D_80047708);
+	arg3->m[0][0] = (xx & 0xFFFF0000) | ((u32)xy >> 16);
+	arg3->m[0][1] = xz & 0xFFFF0000;
+	arg3->m[0][2] = (yx & 0xFFFF0000) | ((u32)yy >> 16);
+	arg3->m[0][3] = yz & 0xFFFF0000;
+	arg3->m[1][0] = (zx & 0xFFFF0000) | ((u32)zy >> 16);
+	arg3->m[1][1] = zz & 0xFFFF0000;
+	arg3->m[1][2] = translateXY;
+	arg3->m[1][3] = translateZ | 1;
+	arg3->m[2][0] = (xx << 16) | (xy & 0xFFFF);
+	arg3->m[2][1] = xz << 16;
+	arg3->m[2][2] = (yx << 16) | (yy & 0xFFFF);
+	arg3->m[2][3] = yz << 16;
+	arg3->m[3][0] = (zx << 16) | (zy & 0xFFFF);
+	arg3->m[3][1] = zz << 16;
+	arg3->m[3][2] = 0;
+	arg3->m[3][3] = 0;
 }
 
 void func_80004214_4E14(s16 arg0, s32 arg1) {

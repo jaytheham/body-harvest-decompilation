@@ -318,6 +318,10 @@ void func_800F2980_101930(UnkF9230ShadowWalker *walker) {
 	s32 var_s3;
 	u8 temp_s0;
 	Unk801601F0 *temp_v0;
+	UnkF9230ShadowLimb *limb;
+	s32 pair;
+	f64 cosine;
+	f64 sine;
 
 	var_s4 = walker->limbs[0].unk23;
 	temp_v0 = &D_801601F0[(u8)var_s4];
@@ -346,15 +350,22 @@ void func_800F2980_101930(UnkF9230ShadowWalker *walker) {
 			s32 pre_angle = sp68 - var_s4;
 			if (walker->limbs[var_s3 + 1].unk23 == 0) {
 				var_v0 = pre_angle - 0x4000;
-				walker->limbs[var_s3 + 1].unk6 = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6C) + sp7C);
-				walker->limbs[var_s3 + 1].unk8 = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6C) + sp78);
-				walker->limbs[var_s3 + 1].unk1A = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6A) + sp7C);
-				walker->limbs[var_s3 + 1].unk1C = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6A) + sp78);
-				var_v0 = sp68 + var_s4 + 0x4000;
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk6 = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6C) + sp7C);
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk8 = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6C) + sp78);
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk1A = (s32) ((((f32) coss(var_v0) * (1.0 / 32768.0)) * sp6A) + sp7C);
-				walker->limbs[var_s3 + (temp_s0 / 2) + 1].unk1C = (s32) ((((f32) sins(var_v0) * (1.0 / 32768.0)) * sp6A) + sp78);
+				pair = sinsCoss(var_v0);
+				cosine = (f32) SINCOS_COS(pair) * (1.0 / 32768.0);
+				sine = (f32) SINCOS_SIN(pair) * (1.0 / 32768.0);
+				limb = &walker->limbs[var_s3 + 1];
+				limb->unk6 = (s32) ((cosine * sp6C) + sp7C);
+				limb->unk8 = (s32) ((sine * sp6C) + sp78);
+				limb->unk1A = (s32) ((cosine * sp6A) + sp7C);
+				limb->unk1C = (s32) ((sine * sp6A) + sp78);
+				pair = sinsCoss(sp68 + var_s4 + 0x4000);
+				cosine = (f32) SINCOS_COS(pair) * (1.0 / 32768.0);
+				sine = (f32) SINCOS_SIN(pair) * (1.0 / 32768.0);
+				limb = &walker->limbs[var_s3 + (temp_s0 / 2) + 1];
+				limb->unk6 = (s32) ((cosine * sp6C) + sp7C);
+				limb->unk8 = (s32) ((sine * sp6C) + sp78);
+				limb->unk1A = (s32) ((cosine * sp6A) + sp7C);
+				limb->unk1C = (s32) ((sine * sp6A) + sp78);
 				var_s4 += sp6E;
 			}
 			var_s3 += 1;
@@ -795,6 +806,7 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 	s16 baseX;
 	s16 baseR;
 	s32 angleDeg;
+	s32 pair;
 	u16 angle;
 
 	dx = arg3 - arg1;
@@ -818,8 +830,9 @@ void func_800F4258_103208(UnkF9230ShadowWalker *arg0, s16 arg1, s16 arg2, s16 ar
 	angleOffset = (f32)(s16)(0x4000 - func_80003680_4280(distSq)) * (180.0f / 32768.0f);
 	angleDeg = (s32)((f32)Atan2s(dx, dz) * (180.0f / 32768.0f));
 	angle = (s32)(((f32)(s16)angleDeg + angleOffset) * WALKER_LEG_DEGREES_TO_BINARY);
-	*arg5 = (f32)coss(angle) * (1.0f / 32768.0f) * baseX + arg1;
-	*arg6 = (f32)sins(angle) * (1.0f / 32768.0f) * baseX + arg2;
+	pair = sinsCoss(angle);
+	*arg5 = (f32)SINCOS_COS(pair) * (1.0f / 32768.0f) * baseX + arg1;
+	*arg6 = (f32)SINCOS_SIN(pair) * (1.0f / 32768.0f) * baseX + arg2;
 }
 
 void func_800F4748_1036F8(UnkF9230ShadowWalker *arg0, u8 arg1, u8 arg2)
@@ -882,6 +895,7 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 	s16 legRadius;
 	u8 parentAlien;
 	s32 i;
+	s32 pair;
 
 	parentAlien = walker->alienIdx;
 	posX = (s16)walker->limbs[0].words[4];
@@ -936,8 +950,9 @@ void func_800F49A4_103954(UnkF9230ShadowWalker *walker) {
 		func_800F4258_103208(walker, distB, spB2, distA, rootY, &spA8, &spA6);
 
 		/* Whole degrees to binary angle units, for the sine table. */
-		legRadius = (s16)((f32)sins((u16)(s32)(yawDeg * (65536.0f / 360.0f))) * (1.0f / 32768.0f) * (f32)spA8);
-		spA8 = (s16)((f32)coss((u16)(s32)(yawDeg * (65536.0f / 360.0f))) * (1.0f / 32768.0f) * (f32)spA8);
+		pair = sinsCoss((s32)(yawDeg * (65536.0f / 360.0f)));
+		legRadius = (s16)((f32)SINCOS_SIN(pair) * (1.0f / 32768.0f) * (f32)spA8);
+		spA8 = (s16)((f32)SINCOS_COS(pair) * (1.0f / 32768.0f) * (f32)spA8);
 
 		entry->unkE = posX + spA8;
 		entry->unk10 = spA6;
@@ -1139,10 +1154,12 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
     radius *= 2;
   }
   angleA = Atan2s(arg0[2] - arg2[2], arg0[0] - arg2[0]);
-  sinA = ((f32) sins(angleA + 0x4000)) * (1.0 / 32768.0);
-  cosA = ((f32) coss(angleA + 0x4000)) * (1.0 / 32768.0);
-  sinB = ((f32) sins(angleA)) * (1.0 / 32768.0);
-  rawCosine = (f32) coss(angleA);
+  /* A quarter turn on, the sine is this cosine and the cosine minus this sine. */
+  angleA = sinsCoss(angleA);
+  rawCosine = SINCOS_COS(angleA);
+  sinA = rawCosine * (1.0 / 32768.0);
+  cosA = (f32) -SINCOS_SIN(angleA) * (1.0 / 32768.0);
+  sinB = (f32) SINCOS_SIN(angleA) * (1.0 / 32768.0);
   colorA = D_8013FCD4_14EC84[1][currentLevel - 1][0].r;
   colorB = D_8013FCD4_14EC84[1][currentLevel - 1][0].g;
   colorC = D_8013FCD4_14EC84[1][currentLevel - 1][0].b;
@@ -2012,7 +2029,9 @@ void func_800F842C_1073DC(s32 arg0) {
 	s32 heading;
 	s32 reach;
 	s32 phase;
-	f32 trig;
+	s32 pair;
+	f64 cosine;
+	f64 sine;
 	s32 i;
 	UnkF9230ShadowLimb *nextEntry;
 	Unk80052B40 sp8C;
@@ -2051,12 +2070,14 @@ void func_800F842C_1073DC(s32 arg0) {
 			/* IDO assigns temporary registers before folding the repeated masks. */
 			heading = phase & 0xFFFF & 0xFFFF & 0xFFFF & 0xFFFF & 0xFFFF &
 					  0xFFFF & 0xFFFF & 0xFFFF & 0xFFFF;
-			trig = coss(heading & 0xFFFF);
+			pair = sinsCoss(heading);
+			cosine = (f32)SINCOS_COS(pair) * (1.0 / 32768.0);
+			sine = (f32)SINCOS_SIN(pair) * (1.0 / 32768.0);
 			reach = (i % 3) * sp82;
-			sp8C.unk0 = (s16)(s32)((f64)walker->limbs[0].words[4] - (((f64)trig) * (1.0 / 32768.0)) * (f64)(walker->unk168 * (reach + 10)));
+			sp8C.unk0 = (s16)(s32)((f64)walker->limbs[0].words[4] - cosine * (f64)(walker->unk168 * (reach + 10)));
 			func_8011E6FC_12D6AC(walker->limbs[0].unk12, walker->limbs[0].unk16, &sp80);
 			sp8C.unk2 = sp80 + walker->unk16A;
-			sp8C.unk4 = (s16)(s32)((f64)walker->limbs[0].words[5] - (((f64)(f32)sins(heading & 0xFFFF)) * (1.0 / 32768.0)) * (f64)(walker->unk168 * (reach + 10)));
+			sp8C.unk4 = (s16)(s32)((f64)walker->limbs[0].words[5] - sine * (f64)(walker->unk168 * (reach + 10)));
 
 			if (walker->limbs[0].unk22 == 8) {
 
@@ -2069,15 +2090,15 @@ void func_800F842C_1073DC(s32 arg0) {
 			func_800039D0_45D0(&sp8C, &sp84, NULL, matrixCursor);
 			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-			spAC[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * (((f64) ((f32) coss(heading & 0xFFFF))) * (1.0 / 32768.0)));
-			spAC[2] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * (((f64) ((f32) sins(heading & 0xFFFF))) * (1.0 / 32768.0)));
+			spAC[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * cosine);
+			spAC[2] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk4) * sine);
 			spAC[1] = D_801601F0[walker->limbs[0].unk23].unkA;
-			spB8.coordinates[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk6) * (((f64) ((f32) coss(heading & 0xFFFF))) * (1.0 / 32768.0)));
-			spB8.coordinates[2] = (s32)((f64)D_801601F0[walker->limbs[0].unk23].unk6 * (((f64)(f32)sins(heading & 0xFFFF)) * (1.0 / 32768.0)));
+			spB8.coordinates[0] = (s32) (((f64) D_801601F0[walker->limbs[0].unk23].unk6) * cosine);
+			spB8.coordinates[2] = (s32)((f64)D_801601F0[walker->limbs[0].unk23].unk6 * sine);
 			spB8.coordinates[1] = 0;
 			func_800F4258_103208(walker, D_801601F0[walker->limbs[0].unk23].unk4, spAC[1], D_801601F0[walker->limbs[0].unk23].unk6, 0, &spD2, &spD0);
-			spC4[2] = (s32)((((f64)(f32)sins(heading & 0xFFFF)) * (1.0 / 32768.0)) * (f64)spD2);
-			spC4[0] = (s32)((((f64)(f32)coss(heading & 0xFFFF)) * (1.0 / 32768.0)) * (f64)spD2);
+			spC4[2] = (s32)(sine * (f64)spD2);
+			spC4[0] = (s32)(cosine * (f64)spD2);
 			spC4[1] = spD0;
 
 			switch (D_801601F0[walker->limbs[0].unk23].unk14) {
