@@ -1385,11 +1385,6 @@ s32 UpdateTerrainRingColors(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	}
 }
 
-/* Never called: keeps the code after UpdateTerrainRingColors at the addresses its instruction
- * cache layout was tuned for, now that the terrain darkening is applied on the RDP
- * (SetTerrainCombine) instead of in the ring colors. Resize it when the code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad.s")
-
 /* Copy the active region from the world map and compute its vertex colors. */
 static void ReloadTerrainRing(u8 arg0, u8 arg1, u8 *arg2, u8 arg3) {
 	u8 row;
@@ -3321,10 +3316,6 @@ void DrawTileBuffer(u8 arg0) {
 /* Compute water opacity based on distance from camera */
 // US func_800BA52C_C94DC (src: GUESS, medium)
 // EU func_800BA55C_CA03C
-/* Never called: makes up for SetTerrainCombine's call being shorter than the combine mode it
- * replaced in DrawTileBuffer, keeping the code after it in place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad_draw.s")
-
 s32 GetDistanceFadedAlpha(s16 arg0, s16 arg1, u8 arg2, u8 arg3)
 {
 	s32 var_v1;
@@ -4794,9 +4785,6 @@ void func_800BED30_CDCE0(void) {
 	}
 }
 
-/* Never called: makes up for the parts of func_800BED30_CDCE0 now in CFE30.c, keeping the code after
- * it in place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/BF9C0_pad_fade.s")
 void func_800C0678_CF628(void) {
 	static u8 flashCount = 0;
 	s16 var_a1;

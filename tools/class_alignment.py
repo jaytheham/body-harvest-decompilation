@@ -18,6 +18,10 @@ code moved all of them to new data cache indexes. Outdoor gameplay reads them to
 and the gameplay buffers, and a 0x50-byte change in code size alone changed CPU time per frame by 0.3 ms.
 Padding the end of the code keeps the data at DATA_PHASE from core's BSS start modulo the data cache.
 
+The outside overlay's code also starts at a fixed instruction cache index (CODE_PHASE), like the objects with one
+in link_order.<version>.txt, so that both versions and the profiling builds, whose core is larger, share the layout
+that the order was searched for. The other gameplay overlays move with it: core calls all three at one address.
+
 Usage: class_alignment.py <in.ld> <bh.<version>.yaml> <out.ld>
 """
 import re
@@ -26,6 +30,12 @@ import sys
 ALIGN = 0x40
 DCACHE_SIZE = 0x2000
 CACHE_PHASE = {"gameplay_buffers": ("_coreSegmentBssStart", 0x670)}
+
+# Where a class starts in the 16 KiB instruction cache, a little after where its code would start by itself. When core
+# outgrows that, the padding would be most of a cache, so the class just follows on (see tools/link_order.py).
+ICACHE_SIZE = 0x4000
+MAX_CODE_PAD = 0x2800
+CODE_PHASE = dict.fromkeys(("gameplay_frontend", "gameplay_outside", "gameplay_inside"), 0x3BF0) # one entry address
 
 # Offset of the outside gameplay overlay's data from the start of core's BSS, modulo the 8 KiB data
 # cache. Chosen by measuring the Greece demo of the EU build on hardware; both builds use it, since
@@ -63,6 +73,10 @@ def keep_class_alignment(ld_text, yaml_text):
             last += 1
         expr = f"ALIGN({start}, {ALIGN:#x})" if offset == 0 else f"ALIGN({start} - {offset:#x}, {ALIGN:#x}) + {offset:#x}"
         lines.insert(last + 1, f"{indent}{start} = {expr};")
+        if name in CODE_PHASE:
+            pad = f"(({CODE_PHASE[name]:#x} - {start}) & {ICACHE_SIZE - 1:#x})"
+            lines.insert(last + 2, f"{indent}{start} = {start} == {vram} || {pad} >= {MAX_CODE_PAD:#x} ? {start} : "
+                                   f"{start} + {pad};")
     keep_data_phase(lines, DATA_PHASE)
     return "\n".join(lines)
 

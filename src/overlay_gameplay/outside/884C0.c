@@ -1362,10 +1362,6 @@ void func_8007B170_8A120(s32 arg0) {
 	} while (arg0 != -1);
 }
 
-/* Never called: takes the place of debug printing and an unused function removed above, keeping the
- * code after it in place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad_debug.s")
-
 void func_8007B370_8A320(u8 arg0) {
 	s16 scale;
 	s16 scaling[3];
@@ -1887,9 +1883,6 @@ void DrawComplexObjects(void) {
 		}
 	}
 }
-
-/* Never called: takes the place of removed drawing code, keeping the code after it in place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad_draw.s")
 
 // Disable and aliens don't spawn visibly (show on radar tho)
 // US func_8007D424_8C3D4 (src: GUESS, high)
@@ -4370,11 +4363,6 @@ s32 func_800836D0_92680(u8 arg0, s16 *arg1, s16 *arg2) {
 	}
 	return 0;
 }
-
-/* Never called: nops that keep the code linked after this point at the addresses the
- * instruction cache layout was tuned for (see tools/icache-layout/README.md).
- * Resize it when the code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad.s")
 
 void func_80083EF4_92EA4(AlienInstance *arg0, void *arg1, s16 arg2, s16 arg3)
 {
@@ -7116,7 +7104,3 @@ void func_8008CF8C_9BF3C(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x28, 2, 4, 3);
 }
 
-/* Never called: nops that keep the code linked after this point at the addresses the
- * instruction cache layout was tuned for (see tools/icache-layout/README.md).
- * Resize it when the code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/884C0_pad_tail.s")

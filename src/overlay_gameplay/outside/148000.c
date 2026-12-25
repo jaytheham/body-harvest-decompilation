@@ -556,9 +556,6 @@ void func_80139D58_148D08(void)
 	}
 }
 
-/* Never called: makes up for the weapon slot loops above being shorter, keeping the code after them in place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/148000_pad.s")
-
 void func_8013A1CC_14917C(void) {
 	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
 		func_80139BF8_148BA8();

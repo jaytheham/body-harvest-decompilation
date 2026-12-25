@@ -1661,9 +1661,6 @@ revisitBuildings:
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 }
 
-/* The space the building draw gave up, so that no other code moves. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/buildings_pad.s")
-
 /* Burst counter and fire period of the two AA guns. */
 s8 D_8015EB86[2];
 s8 D_8015EB88[2];

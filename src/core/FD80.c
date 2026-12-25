@@ -15,7 +15,9 @@
 #include "linker/rom_assets.h"
 
 #ifdef SC64_PROFILE
-#include "core/sc64_profile.h"
+/* In sc64_profile.h, included at the end of this file so that this file's own code stays in place. */
+static void sc64PollRetrace(void);
+static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mode);
 #endif
 extern void osScNotifyTaskReady(OSSched *sc);
 
@@ -1311,6 +1313,6 @@ void ClearHiresFramebuffers(void) {
 	}
 }
 
-/* Never called: makes up for the debug checks removed from the loader and from this file, keeping
- * the audio library linked after it in place. Resize it when the code above or sched.c changes size. */
-#pragma GLOBAL_ASM("src/core/FD80_pad.s")
+#ifdef SC64_PROFILE
+#include "core/sc64_profile.h"
+#endif

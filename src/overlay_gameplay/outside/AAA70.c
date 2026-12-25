@@ -1478,10 +1478,6 @@ void UpdateAndDrawPauseMenu(void) {
 	gDPPipeSync(displayListCursor++);
 }
 
-/* Never called: makes up for UpdateAndDrawPauseMenu getting smaller, keeping the code after it in place. Resize it when the
- * code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/AAA70_pad.s")
-
 s32 pauseMenuShownItem = 0;
 s16 D_8013D738_14C6E8[6] = { 0, 0, 0, 0, 0, 0 };
 Unk80052B40 D_8013D744_14C6F4 = { 0, 0, 0 };

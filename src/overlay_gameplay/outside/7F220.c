@@ -1216,6 +1216,3 @@ void doOutsideGameplayLoop(void)
 	func_8001599C_1659C();
 }
 
-/* Never called: makes up for the debug checks removed from DrawScene and missions.c, keeping the
- * code after them in place. Resize it when the code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/7F220_pad.s")

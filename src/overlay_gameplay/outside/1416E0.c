@@ -1329,10 +1329,6 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	}
 }
 
-/* Never called: makes up for the camera code above getting smaller, keeping the code after it in place. Resize it when the
- * code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/1416E0_pad.s")
-
 // AI - Initialize camera shake parameters
 void func_80135CB8_144C68(void) {
 	D_80160160 = 0;

@@ -3451,10 +3451,6 @@ void func_8012D84C_13C7FC()
 	}
 }
 
-/* Never called: takes the place of a removed debug drawing function, keeping the code after it in
- * place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/1312D0_pad.s")
-
 s32 func_8012DDA8_13CD58(s16 arg0, s16 arg1, s16 arg2, s16 arg3, void *arg4, s32 arg5, s32 *arg6)
 {
 	Unk8015FAD0 *entry;

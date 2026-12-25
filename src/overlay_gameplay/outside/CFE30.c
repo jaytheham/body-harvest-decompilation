@@ -806,10 +806,6 @@ void FreeEffectUnit(s16 arg0, u8 arg1, s32 arg2) {
 	}
 }
 
-/* Never called: makes up for the debug checks removed above and in 148000.c, keeping the code after
- * it in place. Resize it when the code above changes size. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/CFE30_pad.s")
-
 // US func_800C1D40_D0CF0 (src: GUESS, high)
 // EU func_800C1D70_D1850
 void FreeTripleEffectUnit(s16 arg0, u8 arg1, s32 arg2)
@@ -13152,9 +13148,6 @@ void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extr
 		}
 	}
 }
-
-/* Never called: takes the place of a removed function, keeping the terrain code after it in place. */
-#pragma GLOBAL_ASM("src/overlay_gameplay/outside/CFE30_pad_terrain.s")
 
 #define TERRAIN_VIEW_COLUMNS 64
 #define TERRAIN_ARENA_WIDTH (RETAIL_TERRAIN_RING_SIZE * 2)
