@@ -39,10 +39,11 @@ extern void SwapToRenderedImage(void *image); /* src/core/FD80.c */
 static u32 sc64RspStart;
 volatile u32 sc64RspGraphicsTicks;
 volatile u32 sc64RspAudioTicks;
-/* Wall time from a graphics task's first RSP start to its RDP completion, audio preemption included. */
+#endif
+/* Wall time from a graphics task's first RSP start to its RDP completion, audio preemption included. Not only for
+ * profiling: the adaptive render distance uses it (UpdateAdaptiveRenderDistance). */
 volatile u32 sc64GpuTicks;
 static u32 sc64GpuStart;
-#endif
 
 /*
  * OSScTask state
@@ -343,9 +344,7 @@ void __scHandleRDP(OSSched *sc)
     
     t = sc->curRDPTask;
     sc->curRDPTask = 0;
-#ifdef SC64_PROFILE
     sc64GpuTicks += osGetCount() - sc64GpuStart;
-#endif
     
 #ifdef SC_LOGGING    
     osLogEvent(l, 515, 3, t, t->state, t->flags);
@@ -498,11 +497,9 @@ void __scExec(OSSched *sc, OSScTask *sp, OSScTask *dp)
             osWritebackDCacheAll();  /* flush the cache */
         }
     
-#ifdef SC64_PROFILE
         if (sp->list.t.type == M_GFXTASK && !(sp->state & OS_SC_YIELDED)) {
             sc64GpuStart = osGetCount();
         }
-#endif
         sp->state &= ~(OS_SC_YIELD | OS_SC_YIELDED);
 #ifndef _FINALROM
 	sp->startTime = osGetTime();

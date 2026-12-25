@@ -1286,5 +1286,5 @@ void ClearHiresFramebuffers(void) {
 }
 
 /* Never called: makes up for the debug checks removed from the loader and from this file, keeping
- * the audio library linked after it in place. Resize it when the code above changes size. */
+ * the audio library linked after it in place. Resize it when the code above or sched.c changes size. */
 #pragma GLOBAL_ASM("src/core/FD80_pad.s")

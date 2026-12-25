@@ -13422,30 +13422,30 @@ void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices) {
 }
 
 /*
- * The pause menu's adaptive render distance: draw at 3x while the frame rate holds at the cap (outdoorFrameInterval), and
- * step down to 2x and then 1x when it doesn't. Called at the start of a frame, before anything uses the distance.
+ * The pause menu's adaptive render distance: draw at 3x, and step down to 2x and then 1x when the frame rate falls more than
+ * 20% below the cap (outdoorFrameInterval). Called at the start of a frame, before anything uses the distance.
  *
- * Down as soon as ADAPTIVE_LATE_FRAMES frames in a window are late, so one slow frame is let through. At the cap the frame
- * rate doesn't show how much time is left, so going back up depends on the measured CPU and graphics times instead: both
- * need ADAPTIVE_RAISE_ROOM to spare, as a step costs up to about 6 ms of each. If a raised distance soon has to drop
- * again, the wait before the next try doubles, so that it doesn't keep switching.
+ * At the cap the frame rate doesn't show how much time is left, so going back up depends on the measured CPU and graphics
+ * times: both need ADAPTIVE_RAISE_ROOM to spare, about what a step costs. gfxTaskLatency won't do for the graphics time,
+ * because it includes waiting for the graphics thread, which is busy while the CPU prepares the next frame. If a raised
+ * distance soon has to drop again, the wait before the next try doubles, so that it doesn't keep switching.
  */
-#define ADAPTIVE_WINDOW_FRAMES 20
-#define ADAPTIVE_LATE_FRAMES 3
+#define ADAPTIVE_WINDOW_FRAMES 12
 #define ADAPTIVE_SETTLE_FRAMES 4 /* not counted after a change, which reloads the terrain, or after another mode */
 #define ADAPTIVE_RAISE_WAIT 60 /* fewest frames between a change and the next raise */
-#define ADAPTIVE_MAX_WAIT_DOUBLINGS 4
+#define ADAPTIVE_MAX_WAIT_DOUBLINGS 3
 #define ADAPTIVE_FAILED_RAISE_FRAMES 200 /* a drop this soon after a raise means that the raise didn't work out */
-#define ADAPTIVE_RAISE_ROOM ((s32)OS_USEC_TO_CYCLES(11000))
+#define ADAPTIVE_RAISE_ROOM ((s32)OS_USEC_TO_CYCLES(7000))
 
 void UpdateAdaptiveRenderDistance(void) {
-	static u32 lastFrameStart;
-	static s32 settleFrames, frames, lateFrames;
-	static s32 cpuTime, graphicsTime; /* summed over the window */
+	static u32 lastFrameStart, windowGpuTicks;
+	static s32 settleFrames, frames;
+	static s32 totalTime, cpuTime; /* summed over the window */
 	static s32 framesSinceChange, raisedLast, waitDoublings;
 	u32 now = osGetCount();
 	s32 frameTime = now - lastFrameStart;
-	s32 field, cap;
+	s32 cap = ((osTvType == OS_TV_PAL) ? OS_USEC_TO_CYCLES(20000) : OS_USEC_TO_CYCLES(16683)) * outdoorFrameInterval;
+	s32 graphicsTime;
 	s32 change = 0;
 
 	lastFrameStart = now;
@@ -13454,46 +13454,40 @@ void UpdateAdaptiveRenderDistance(void) {
 	}
 	if (settleFrames > 0) {
 		settleFrames--;
-		frames = lateFrames = cpuTime = graphicsTime = 0;
-		return;
-	}
-
-	field = (osTvType == OS_TV_PAL) ? OS_USEC_TO_CYCLES(20000) : OS_USEC_TO_CYCLES(16683);
-	cap = field * outdoorFrameInterval;
-	frames++;
-	framesSinceChange++;
-	cpuTime += cpuFramePrepTime;
-	graphicsTime += gfxTaskLatency;
-	if (frameTime > cap + field / 2) {
-		lateFrames++;
-	}
-
-	if (lateFrames >= ADAPTIVE_LATE_FRAMES) {
-		if (terrainDistanceMultiplier > 1) {
-			change = -1;
+	} else {
+		frames++;
+		framesSinceChange++;
+		cpuTime += cpuFramePrepTime;
+		/* Limited, so that a single long frame can't cause a drop. */
+		totalTime += ((u32)frameTime > (u32)cap * 2) ? cap * 2 : frameTime;
+		if (frames < ADAPTIVE_WINDOW_FRAMES) {
+			return;
 		}
-	} else if (frames < ADAPTIVE_WINDOW_FRAMES) {
-		return;
-	} else if (terrainDistanceMultiplier < TERRAIN_DISTANCE_MAX &&
-			   framesSinceChange >= (ADAPTIVE_RAISE_WAIT << waitDoublings) &&
-			   cpuTime / frames + ADAPTIVE_RAISE_ROOM <= cap && graphicsTime / frames + ADAPTIVE_RAISE_ROOM <= cap) {
-		change = 1;
-	}
 
-	if (change != 0) {
-		if (change < 0) {
-			if (raisedLast && framesSinceChange < ADAPTIVE_FAILED_RAISE_FRAMES) {
-				if (waitDoublings < ADAPTIVE_MAX_WAIT_DOUBLINGS) {
+		graphicsTime = (sc64GpuTicks - windowGpuTicks) / ADAPTIVE_WINDOW_FRAMES;
+		cpuTime /= ADAPTIVE_WINDOW_FRAMES;
+		totalTime /= ADAPTIVE_WINDOW_FRAMES;
+		if (totalTime > cap + cap / 4) { /* under 80% of the cap's frame rate */
+			if (terrainDistanceMultiplier > 1) {
+				change = -1;
+				if (!raisedLast || framesSinceChange >= ADAPTIVE_FAILED_RAISE_FRAMES) {
+					waitDoublings = 0;
+				} else if (waitDoublings < ADAPTIVE_MAX_WAIT_DOUBLINGS) {
 					waitDoublings++;
 				}
-			} else {
-				waitDoublings = 0;
 			}
+		} else if (terrainDistanceMultiplier < TERRAIN_DISTANCE_MAX &&
+				   framesSinceChange >= (ADAPTIVE_RAISE_WAIT << waitDoublings) &&
+				   cpuTime + ADAPTIVE_RAISE_ROOM <= cap && graphicsTime + ADAPTIVE_RAISE_ROOM <= cap) {
+			change = 1;
 		}
-		raisedLast = change > 0;
-		framesSinceChange = 0;
-		terrainDistanceMultiplier += change;
-		settleFrames = ADAPTIVE_SETTLE_FRAMES;
+		if (change != 0) {
+			raisedLast = change > 0;
+			framesSinceChange = 0;
+			terrainDistanceMultiplier += change;
+			settleFrames = ADAPTIVE_SETTLE_FRAMES;
+		}
 	}
-	frames = lateFrames = cpuTime = graphicsTime = 0;
+	frames = totalTime = cpuTime = 0;
+	windowGpuTicks = sc64GpuTicks;
 }

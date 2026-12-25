@@ -27,6 +27,7 @@ extern s16 outdoorFrameInterval;
 
 /* Outdoor terrain distance, saved globally and limited by available RDRAM. */
 extern s32 terrainDistanceMultiplier;
+extern volatile u32 sc64GpuTicks; /* sched.c: total time that graphics tasks have taken */
 #define TERRAIN_DISTANCE_MAX 3
 #define TERRAIN_DISTANCE_ADAPTIVE TERRAIN_DISTANCE_MAX /* GetTerrainDistanceSetting's value after 1x to 3x */
 #define TERRAIN_DISTANCE_SETTING_COUNT (TERRAIN_DISTANCE_MAX + 1)
