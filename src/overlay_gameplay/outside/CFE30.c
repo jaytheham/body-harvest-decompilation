@@ -13149,6 +13149,108 @@ void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extr
 	}
 }
 
+/* ---- Sky behind the terrain ----
+ *
+ * The terrain has no holes, so a line of sight that starts above it and is below it at the edge of the terrain window
+ * goes through it on the way. Everything on the screen below the edge of the window is terrain, and the sky does not
+ * have to be drawn there. */
+
+#define SKY_NEAR_PLANE (15 * 4 * 1.1f) /* SetupCameraMatrices' near plane, with a margin */
+
+/* The height of a map corner's terrain, no higher than the waves under water move it. */
+static s32 GetLowestTerrainHeight(s32 x, s32 z) {
+	s32 height = (D_8014F8A0[z][x] & 63) * 32;
+
+	if (height < waterLevel - 70) {
+		height -= (waterLevel - height - 70) / 10 + 1;
+	}
+	return height;
+}
+
+/* The row of the screen that the sky has to be drawn down to. */
+s32 GetSkyBottom(void) {
+	HiddenView view;
+	s32 mapX = D_80151DD8.mapPosX;
+	s32 mapZ = D_80151DD8.mapPosY;
+	s32 width = sTerrainPatchSize - 1;
+	s32 eyeX, eyeZ, x, z, i, edge, highest;
+	f32 forward, right, forwardStep, rightStep, height, halfHeight, rise, row;
+	f32 lowest, lowestForward; /* the height below the eye and the distance of the lowest point so far */
+
+	if (terrainDistanceMultiplier < 2 || width != RETAIL_TERRAIN_RING_SIZE * terrainDistanceMultiplier ||
+		(gameplayMode != GAMEPLAY_MODE_NORMAL && gameplayMode != GAMEPLAY_MODE_PAUSE_MENU &&
+		 gameplayMode != GAMEPLAY_MODE_DIALOGUE) ||
+		D_80157F68 > 0 || D_8004DC60 != 0 || D_801493CC != 0 || D_8015273E != 0 || D_8014F838 != 0 ||
+		!GetHiddenView(&view)) {
+		return screenHeight;
+	}
+	/* The eye has to be over the window, and too high for the near clipping plane to cut the terrain open. */
+	eyeX = (((s32)view.eyeX + 0x8000) >> 8) - mapX;
+	eyeZ = (((s32)view.eyeZ + 0x8000) >> 8) - mapZ;
+	if (eyeX < 2 || eyeZ < 2 || eyeX > width - 3 || eyeZ > width - 3) {
+		return screenHeight;
+	}
+	highest = 0;
+	for (z = eyeZ - 1; z <= eyeZ + 2; z++) {
+		for (x = eyeX - 1; x <= eyeX + 2; x++) {
+			i = (D_8014F8A0[mapZ + z][mapX + x] & 63) * 32;
+			if (i > highest) {
+				highest = i;
+			}
+		}
+	}
+	halfHeight = view.screenY / HIDDEN_SCREEN_MARGIN;
+	if (view.eyeY - highest < SKY_NEAR_PLANE * (view.pitchCos * halfHeight - view.pitchSin)) {
+		return screenHeight;
+	}
+
+	lowest = 0.0f;
+	lowestForward = 0.0f;
+	for (edge = 0; edge < 4; edge++) {
+		/* Along x at both ends of z, then the other way around. */
+		x = (edge == 3) ? width : 0;
+		z = (edge == 1) ? width : 0;
+		height = (mapX + x - 128) * 256 - view.eyeX;
+		right = (mapZ + z - 128) * 256 - view.eyeZ;
+		forward = height * view.forwardX + right * view.forwardZ;
+		right = right * view.forwardX - height * view.forwardZ;
+		if (edge < 2) {
+			forwardStep = view.forwardX * 256.0f;
+			rightStep = view.forwardZ * -256.0f;
+		} else {
+			forwardStep = view.forwardZ * 256.0f;
+			rightStep = view.forwardX * 256.0f;
+		}
+		for (i = 0; i <= width; i++, forward += forwardStep, right += rightStep) {
+			/* With a margin that takes in the first corner beyond each side of the screen. */
+			if (forward <= -512.0f || ((right < 0.0f) ? -right : right) > forward * view.width + 512.0f) {
+				continue;
+			}
+			if (forward < 512.0f) {
+				return screenHeight;
+			}
+			height = GetLowestTerrainHeight(mapX + ((edge < 2) ? i : x), mapZ + ((edge < 2) ? z : i)) - view.eyeY;
+			if (lowestForward == 0.0f || height * lowestForward < lowest * forward) {
+				lowest = height;
+				lowestForward = forward;
+			}
+		}
+	}
+	if (lowestForward == 0.0f) {
+		return screenHeight;
+	}
+	rise = lowest / lowestForward;
+	height = view.pitchCos + rise * view.pitchSin;
+	if (height < 0.01f) {
+		return screenHeight;
+	}
+	row = (screenHeight / 2) * (1.0f - (rise * view.pitchCos - view.pitchSin) / (height * halfHeight));
+	if (row < 0.0f) {
+		row = 0.0f; /* Two rows are left, because drawing the sky also selects the color image. */
+	}
+	return (row > screenHeight - 2) ? screenHeight : (s32)row + 2;
+}
+
 #define TERRAIN_VIEW_COLUMNS 64
 #define TERRAIN_ARENA_WIDTH (RETAIL_TERRAIN_RING_SIZE * 2)
 /* How far the eye must be above a triangle's plane for it to count as facing the camera, in heights

@@ -316,8 +316,12 @@ void func_80070BFC_7FBAC(void) {
 
 // drawSky?
 void func_80070CC0_7FC70(void) {
+	s32 skyBottom = GetSkyBottom();
+
 	gSPDisplayList(displayListCursor++, K0_TO_PHYS(D_800311A8));
 	func_80004F64_5B64();
+	/* Terrain covers the rest. The scissor is set again below. */
+	gDPSetScissor(displayListCursor++, G_SC_NON_INTERLACE, 0, 0, displayWidth, skyBottom);
 	func_800069FC_75FC();
 
 	if (cullDisabled != 3 && D_8004DC60 != 0) {
