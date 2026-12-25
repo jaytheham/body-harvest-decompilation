@@ -28,6 +28,9 @@ extern s16 outdoorFrameInterval;
 /* Outdoor terrain distance, saved globally and limited by available RDRAM. */
 extern s32 terrainDistanceMultiplier;
 #define TERRAIN_DISTANCE_MAX 3
+#define TERRAIN_DISTANCE_ADAPTIVE TERRAIN_DISTANCE_MAX /* GetTerrainDistanceSetting's value after 1x to 3x */
+#define TERRAIN_DISTANCE_SETTING_COUNT (TERRAIN_DISTANCE_MAX + 1)
+s32 GetTerrainDistanceSetting(void);
 
 /* Keep the expanded terrain buffers below the normal framebuffers in banks 6 and 7. */
 #define EXPANSION_GFX_END 0x805C2000

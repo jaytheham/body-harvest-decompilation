@@ -1029,8 +1029,8 @@ void func_80002D58_3958(void) {
 
 /*
  * Global pause-menu display and controller options, shared by all save slots.
- * The original settings fit in EEPROM byte 0x005. The 3x modifier and the hi-res
- * size use byte 0x001, which is outside the global checksum (see docs/save-format.md).
+ * The original settings fit in EEPROM byte 0x005. The 3x and adaptive modifiers
+ * and the hi-res size use byte 0x001, which is outside the global checksum (see docs/save-format.md).
  */
 #define SAVE_EXTRA_DISPLAY_SETTINGS_OFFSET 0x001
 
@@ -1044,15 +1044,18 @@ void ToggleDisplaySetting(s32 bit) {
 	displaySettingsSavePending = 1;
 }
 
+// 1x, 2x, 3x, then adaptive, which starts from the 3x that was set before it.
 void CycleTerrainDistance(void) {
-	static const u16 settings[TERRAIN_DISTANCE_MAX] = {
+	static const u16 settings[TERRAIN_DISTANCE_SETTING_COUNT] = {
 		0,
 		DISPLAY_SETTING_TERRAIN_2X,
 		DISPLAY_SETTING_TERRAIN_2X | DISPLAY_SETTING_TERRAIN_3X,
+		DISPLAY_SETTING_TERRAIN_2X | DISPLAY_SETTING_TERRAIN_ADAPTIVE,
 	};
 
-	displaySettings = (displaySettings & ~(DISPLAY_SETTING_TERRAIN_2X | DISPLAY_SETTING_TERRAIN_3X)) |
-	                  settings[terrainDistanceMultiplier % TERRAIN_DISTANCE_MAX];
+	displaySettings = (displaySettings & ~(DISPLAY_SETTING_TERRAIN_2X | DISPLAY_SETTING_TERRAIN_3X |
+	                                       DISPLAY_SETTING_TERRAIN_ADAPTIVE)) |
+	                  settings[(GetTerrainDistanceSetting() + 1) % TERRAIN_DISTANCE_SETTING_COUNT];
 	ApplyDisplaySettings();
 	displaySettingsSavePending = 1;
 }

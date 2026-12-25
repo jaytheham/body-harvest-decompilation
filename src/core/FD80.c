@@ -747,8 +747,20 @@ s32 widescreenEnabled = 0;
 s32 showFpsEnabled = 0;
 s16 outdoorFrameInterval = 3;
 
-// Outside terrain distance, applied from the saved display settings.
-s32 terrainDistanceMultiplier = 1;
+// Outside terrain distance, applied from the saved display settings. With the adaptive setting it starts at the furthest
+// and UpdateAdaptiveRenderDistance (CFE30.c) changes it.
+s32 terrainDistanceMultiplier = TERRAIN_DISTANCE_MAX;
+
+// The pause menu's choice: 0 to 2 for 1x to 3x, or TERRAIN_DISTANCE_ADAPTIVE.
+s32 GetTerrainDistanceSetting(void) {
+	if (!(displaySettings & DISPLAY_SETTING_TERRAIN_2X) || osMemSize < 0x800000) {
+		return 0;
+	}
+	if (displaySettings & DISPLAY_SETTING_TERRAIN_ADAPTIVE) {
+		return TERRAIN_DISTANCE_ADAPTIVE;
+	}
+	return (displaySettings & DISPLAY_SETTING_TERRAIN_3X) ? 2 : 1;
+}
 
 /* The resolution that frames are submitted in: 0 is the retail 320x240, and mode n is hiresSizes[n - 1].
  * Set by ApplyDisplaySettings (game thread), read by the graphics thread. */
@@ -775,9 +787,8 @@ void ApplyDisplaySettings(void) {
 	// The hi-res modes are always 16:9, so they force widescreen on; the saved widescreen choice applies again
 	// when hi-res is off.
 	widescreenEnabled = ((displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0) || GetHiresSetting();
-	terrainDistanceMultiplier = 1;
-	if ((displaySettings & DISPLAY_SETTING_TERRAIN_2X) && IsHiresAvailable()) {
-		terrainDistanceMultiplier = (displaySettings & DISPLAY_SETTING_TERRAIN_3X) ? 3 : 2;
+	if (GetTerrainDistanceSetting() != TERRAIN_DISTANCE_ADAPTIVE) {
+		terrainDistanceMultiplier = GetTerrainDistanceSetting() + 1;
 	}
 	hiresMode = GetHiresSetting();
 }
@@ -922,16 +933,21 @@ const char *GetResolutionLabel(void) {
 
 /*
  * The settings that don't fit in the first EEPROM byte: 0xA in the high nibble, the hi-res size in bits 2-3, and
- * both low bits set for 3x terrain distance. 0xA3 is what older builds write for 3x, and 0 means neither.
+ * the terrain distance in bits 0-1: 3 for 3x, 2 for adaptive. 0xA3 is what older builds write for 3x, and 0 means none
+ * of these. Older builds read adaptive as 2x.
  */
 #define EXTRA_SETTINGS_MARKER 0xA0
 #define EXTRA_SETTINGS_TERRAIN_3X 0x03
+#define EXTRA_SETTINGS_TERRAIN_ADAPTIVE 0x02
+#define EXTRA_SETTINGS_TERRAIN_MASK 0x03
 
 u8 PackExtraDisplaySettings(u16 settings) {
 	u8 packed = ((settings & DISPLAY_SETTING_HIRES_SIZE_MASK) >> DISPLAY_SETTING_HIRES_SIZE_SHIFT) << 2;
 
 	if (settings & DISPLAY_SETTING_TERRAIN_3X) {
 		packed |= EXTRA_SETTINGS_TERRAIN_3X;
+	} else if (settings & DISPLAY_SETTING_TERRAIN_ADAPTIVE) {
+		packed |= EXTRA_SETTINGS_TERRAIN_ADAPTIVE;
 	}
 	return packed != 0 ? (packed | EXTRA_SETTINGS_MARKER) : 0;
 }
@@ -943,9 +959,12 @@ u16 UnpackExtraDisplaySettings(u8 packed) {
 	if ((packed & 0xF0) != EXTRA_SETTINGS_MARKER) {
 		return 0;
 	}
-	if ((displaySettings & DISPLAY_SETTING_TERRAIN_2X) &&
-		(packed & EXTRA_SETTINGS_TERRAIN_3X) == EXTRA_SETTINGS_TERRAIN_3X) {
-		settings = DISPLAY_SETTING_TERRAIN_3X;
+	if (displaySettings & DISPLAY_SETTING_TERRAIN_2X) {
+		if ((packed & EXTRA_SETTINGS_TERRAIN_MASK) == EXTRA_SETTINGS_TERRAIN_3X) {
+			settings = DISPLAY_SETTING_TERRAIN_3X;
+		} else if ((packed & EXTRA_SETTINGS_TERRAIN_MASK) == EXTRA_SETTINGS_TERRAIN_ADAPTIVE) {
+			settings = DISPLAY_SETTING_TERRAIN_ADAPTIVE;
+		}
 	}
 	if ((displaySettings & DISPLAY_SETTING_HIRES) && size < HIRES_SIZE_COUNT) {
 		settings |= size << DISPLAY_SETTING_HIRES_SIZE_SHIFT;

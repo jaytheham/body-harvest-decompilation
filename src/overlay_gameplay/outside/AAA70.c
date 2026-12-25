@@ -1001,10 +1001,11 @@ static const char *GetFpsCapLabel(void) {
 	return outdoorFrameInterval == 3 ? "FPS cap: 3 VI" : "FPS cap: 1 VI";
 }
 
-static const char *terrainDistanceLabels[TERRAIN_DISTANCE_MAX] = {
+static const char *terrainDistanceLabels[TERRAIN_DISTANCE_SETTING_COUNT] = {
 	"Render Distance 1x",
 	"Render Distance 2x",
-	"Render Dist 3x + Coarse",
+	"Render Distance 3x",
+	"Adaptive Render Distance",
 };
 
 static void DrawStickInputCurveGraph(void) {
@@ -1290,7 +1291,7 @@ void UpdateAndDrawPauseMenu(void) {
 		if ((pauseMenuShownItem != (selected | 0)) && (selected >= PAUSE_ITEM_ANTIALIAS)) {
 			pauseMenuShownItem = selected;
 			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_TERRAIN_DISTANCE) ?
-							  terrainDistanceLabels[terrainDistanceMultiplier - 1] :
+							  terrainDistanceLabels[GetTerrainDistanceSetting()] :
 							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Analog Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? GetShowFpsLabel() :
 							  (selected == PAUSE_ITEM_FPS_CAP) ? GetFpsCapLabel() :
@@ -1344,7 +1345,7 @@ void UpdateAndDrawPauseMenu(void) {
 				((item == PAUSE_ITEM_DITHER) && (displaySettings & DISPLAY_SETTING_DITHER_OFF)) ||
 				((item == PAUSE_ITEM_WIDESCREEN) && !widescreenEnabled) || /* lit while hi-res forces it on */
 				((item == PAUSE_ITEM_HIRES) && !(displaySettings & DISPLAY_SETTING_HIRES)) ||
-				((item == PAUSE_ITEM_TERRAIN_DISTANCE) && terrainDistanceMultiplier == 1) ||
+				((item == PAUSE_ITEM_TERRAIN_DISTANCE) && GetTerrainDistanceSetting() == 0) ||
 				((item == PAUSE_ITEM_FPS) && !showFpsEnabled)) {
 				iconAlpha = (iconAlpha * PAUSE_TOGGLE_OFF_ALPHA) / 0xFF;
 			}
@@ -1397,7 +1398,7 @@ void UpdateAndDrawPauseMenu(void) {
 			SetPauseMenuLabel((u8 *)"Analog Input Curve");
 		} else if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
 			CycleTerrainDistance();
-			SetPauseMenuLabel((u8 *) terrainDistanceLabels[terrainDistanceMultiplier - 1]);
+			SetPauseMenuLabel((u8 *) terrainDistanceLabels[GetTerrainDistanceSetting()]);
 		} else if (selectedIndex.word == PAUSE_SLOT_FPS) {
 			if (!showFpsEnabled) {
 				showFpsEnabled = 1;
@@ -1474,6 +1475,10 @@ void UpdateAndDrawPauseMenu(void) {
 
 	gDPPipeSync(displayListCursor++);
 }
+
+/* Never called: makes up for UpdateAndDrawPauseMenu getting smaller, keeping the code after it in place. Resize it when the
+ * code above changes size. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/AAA70_pad.s")
 
 s32 pauseMenuShownItem = 0;
 s16 D_8013D738_14C6E8[6] = { 0, 0, 0, 0, 0, 0 };
