@@ -29,6 +29,7 @@ s32 EnsureSelectedWeaponValid(s32 arg0);
 void UpdateWeaponSelection(void);
 s32 func_8013B8C8_14A878(void);
 void ModWeaponCrystalCollected(void);
+s32 ModIsFlamethrowerUpgraded(void);
 
 extern u8 D_100ADF0[];
 extern s16 D_80140D40_14FCF0[];

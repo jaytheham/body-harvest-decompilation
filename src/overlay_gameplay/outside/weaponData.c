@@ -487,7 +487,21 @@ WeaponType weaponTable[] =	{
 		// arc, and each leaves a pool where it lands)
 		// Vehicles using: none
 		// Aliens using: Bloodbug (America)
-		{  1350,    60,     0,   120, 0x00200800,    -1,     0,     0,   0,  30,   3,   0,   0,   0 }
+		{  1350,    60,     0,   120, 0x00200800,    -1,     0,     0,   0,  30,   3,   0,   0,   0 },
+		// The next three have twice the damage of the weapon they upgrade and its rate of fire and impulse. They have no blast,
+		// which would damage what they hit a second time.
+		// Name: pistol laser (Mod: MOD_PISTOL_LASER_WEAPON, 0x76; looks like the wee laser)
+		// Vehicles using: Adam, and those he can fire his pistol from, in Superhero mode with 1 weapon crystal
+		// Aliens using: none
+		{  3600,    30,     0,    10, 0x00808400,   116,     0,     0,   0,   0,   7,   0,   0,   0 },
+		// Name: rifle laser (Mod: MOD_RIFLE_LASER_WEAPON, 0x77; looks like the huge laser)
+		// Vehicles using: Adam, and those he can fire his rifle from, in Superhero mode with 3 weapon crystals
+		// Aliens using: none
+		{  3600,   180,     0,    20, 0x00808400,   119,     0,     0,   0,   0,  30,   0,   0,   0 },
+		// Name: Monopede machine gun (Mod: MOD_MONOPEDE_MACHINE_GUN_WEAPON, 0x78; looks like the Monopede's gun)
+		// Vehicles using: Adam, and those he can fire his machine gun from, in Superhero mode with 2 weapon crystals
+		// Aliens using: none
+		{  2400,    28,     0,     5, 0x00004400,   131,     0,     0,   0, 175,   2,   0,   0,   0 }
 	};
 
 /* Unknown, always zero. */

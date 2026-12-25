@@ -21,6 +21,7 @@
 #include "overlay_gameplay/outside/B8290_tail.h"
 #include "overlay_gameplay/outside/7F220.h"
 #include "overlay_gameplay/outside/145D70.h"
+#include "overlay_gameplay/outside/148000.h"
 #include "overlay_gameplay/outside/1416E0.h"
 #include "core/loader.h"
 #include "core/53F0.h"
@@ -32,7 +33,8 @@
 #define FLAME_JET_KEEPALIVE_FRAMES 4 // stop the stream this many frames after the last shot
 #define BURN_DURATION_MS 5000
 #define BURN_TICK_MS 250
-#define BURN_MAX_TICK_DAMAGE 6 // damage of a tick at full size; scales down to 1 as the fire shrinks
+#define BURN_MAX_TICK_DAMAGE 4 // damage of a tick at full size; scales down to 1 as the fire shrinks
+#define BURN_UPGRADED_MAX_TICK_DAMAGE 6 // the same with the weapon crystal upgrade (ModIsFlamethrowerUpgraded)
 #define BURN_MIN_FIRE_SIZE 0x10
 
 static void FireFlamethrower(s32 x, s32 y, s32 z, s32 dx, s32 dy, s32 dz, s32 range);
@@ -2369,7 +2371,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			CreateColoredLightningWithContactSparkEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 			func_801372B4_146264((s16)x, (s16)y, (s16)z, 7);
 
-		} else if ((entry == &weaponTable[56]) || (entry == &weaponTable[112])) {
+		} else if ((entry == &weaponTable[56]) || (entry == &weaponTable[112]) || (spE6 == MOD_MONOPEDE_MACHINE_GUN_WEAPON)) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0x64);
 
 		} else if ((entry == &weaponTable[93]) || (entry == &weaponTable[32]) ||
@@ -2432,13 +2434,13 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 					}
 				}
 
-				if ((spE6 == 0xD) || (spE6 == 0xE)) {
+				if ((spE6 == 0xD) || (spE6 == 0xE) || (spE6 == MOD_PISTOL_LASER_WEAPON)) {
 					CreateDirectionalSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0x73, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xC8, 0x50, 0x64);
 				}
 
-				if ((spE6 == 0xF) || (spE6 == 0x10)) {
+				if ((spE6 == 0xF) || (spE6 == 0x10) || (spE6 == MOD_RIFLE_LASER_WEAPON)) {
 					CreateDirectionalSparksEffect((s16)x, (s16)y, (s16)z, (s8)(s32)(normX * 127.0f), 0x7F,
 										(s8)(s32)(normZ * 127.0f), 0x28, 0xA0, 0xA, 6, 0xFF, 0xFF, 0x96);
 					func_800DEA08_ED9B8((s16)x, (s16)y, (s16)z, 0x28, 0xA, 8, 0x1E, 0x64, 0xFF, 0xFF, 0x96);
@@ -2451,10 +2453,12 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 					break;
 				case 0xD:
 				case 0xE:
+				case MOD_PISTOL_LASER_WEAPON:
 					func_800E52E8_F4298((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 1);
 					break;
 				case 0xF:
 				case 0x10:
+				case MOD_RIFLE_LASER_WEAPON:
 					func_800E52E8_F4298((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 2);
 					break;
 				case 0x2B:
@@ -2570,7 +2574,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			return NULL;
 		}
 
-		if (entry == &weaponTable[16]) {
+		if ((entry == &weaponTable[16]) || (spE6 == MOD_RIFLE_LASER_WEAPON)) {
 			StartFireEffect(D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 0x64, 0x28, 0xFF, 0xEE, 0);
 			spAC = 0x17;
 		}
@@ -2588,7 +2592,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			spAC = 0xE;
 		}
 
-		if ((entry == &weaponTable[56]) || (entry == &weaponTable[112])) {
+		if ((entry == &weaponTable[56]) || (entry == &weaponTable[112]) || (spE6 == MOD_MONOPEDE_MACHINE_GUN_WEAPON)) {
 			spAC = 0x1E;
 		}
 
@@ -3975,7 +3979,8 @@ static void UpdateBurningAlien(s32 i, u32 elapsedMs) {
 	alienBurnTickMs[i] += elapsedMs;
 	if (alienBurnTickMs[i] >= BURN_TICK_MS) {
 		alienBurnTickMs[i] -= BURN_TICK_MS;
-		damage = ((BURN_MAX_TICK_DAMAGE * remaining) + BURN_DURATION_MS - 1) / BURN_DURATION_MS;
+		damage = ModIsFlamethrowerUpgraded() ? BURN_UPGRADED_MAX_TICK_DAMAGE : BURN_MAX_TICK_DAMAGE;
+		damage = ((damage * remaining) + BURN_DURATION_MS - 1) / BURN_DURATION_MS;
 		func_80124C40_133BF0((EntityInstance *)alien, damage, D_80052B34->positionX, D_80052B34->positionZ);
 		if (!CanAlienBurn(alien)) {
 			ExtinguishAlien(i);

@@ -60,10 +60,7 @@ u8 D_80140D74_14FD24[][3] = {
 // weaponTable entry that an item fires (D_80031424). The crystal count (D_8004DC5C) is saved with the slot.
 #define MOD_FIRST_UPGRADED_ITEM 2 // pistol
 #define MOD_LAST_UPGRADED_ITEM 6 // rocket launcher
-#define MOD_SHOTGUN_ITEM 3
-#define MOD_MACHINE_GUN_ITEM 5
-#define MOD_INFINITE_AMMO_CRYSTALS 3
-#define MOD_INFINITE_AMMO -0x8000
+#define MOD_FLAMETHROWER_UPGRADE_CRYSTALS 1
 
 typedef struct ModWeaponUpgrade {
 	u8 baseWeapon; // the weaponTable entry it normally fires
@@ -73,15 +70,20 @@ typedef struct ModWeaponUpgrade {
 
 // Indexed by item - MOD_FIRST_UPGRADED_ITEM
 static ModWeaponUpgrade sModWeaponUpgrades[] = {
-	{ 1, 1, 13 }, // pistol: wee laser
+	{ 1, 1, MOD_PISTOL_LASER_WEAPON }, // pistol: wee laser with twice the pistol's damage
 	{ 2, 2, MOD_PLASMA_SHOTGUN_WEAPON }, // shotgun: plasma shotgun
-	{ 3, 2, 16 }, // rifle: huge laser
-	{ 4, 1, 112 }, // machine gun: the Monopede's gun
+	{ 3, 3, MOD_RIFLE_LASER_WEAPON }, // rifle: huge laser with twice the rifle's damage
+	{ 4, 2, MOD_MONOPEDE_MACHINE_GUN_WEAPON }, // machine gun: the Monopede's gun with twice the machine gun's damage
 	{ 0x29, 3, 109 }, // rocket launcher: the Alpha I's laser missiles
 };
 
 static s32 ModGetWeaponCrystals(void) {
 	return (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) ? D_8004DC5C : 0;
+}
+
+// Mod (Superhero): the flamethrower's crystal upgrade does more burn damage (1312D0.c) and shoots red flames (CFE30.c)
+s32 ModIsFlamethrowerUpgraded(void) {
+	return ModGetWeaponCrystals() >= MOD_FLAMETHROWER_UPGRADE_CRYSTALS;
 }
 
 static void ModApplyCrystalWeapons(void) {
@@ -94,22 +96,6 @@ static void ModApplyCrystalWeapons(void) {
 	}
 }
 
-// Infinite ammo is saved as 0, so this gives it back after a load. It also takes away infinite ammo left in memory by
-// another save slot: loading only sets the ammo of the weapons that the slot has.
-static void ModApplyCrystalAmmo(void) {
-	if (ModGetWeaponCrystals() >= MOD_INFINITE_AMMO_CRYSTALS) {
-		aAmmunition[MOD_SHOTGUN_ITEM] = MOD_INFINITE_AMMO;
-		aAmmunition[MOD_MACHINE_GUN_ITEM] = MOD_INFINITE_AMMO;
-		return;
-	}
-	if (aAmmunition[MOD_SHOTGUN_ITEM] == MOD_INFINITE_AMMO) {
-		aAmmunition[MOD_SHOTGUN_ITEM] = 0;
-	}
-	if (aAmmunition[MOD_MACHINE_GUN_ITEM] == MOD_INFINITE_AMMO) {
-		aAmmunition[MOD_MACHINE_GUN_ITEM] = 0;
-	}
-}
-
 // Mod (Superhero): call when the crystal count goes up. The Snuffle cheat's weapons stay in place of the upgrades.
 void ModWeaponCrystalCollected(void) {
 	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE)) {
@@ -118,7 +104,6 @@ void ModWeaponCrystalCollected(void) {
 	if (!(gameInfoFlags & D_80052ACD_FLAG_CHEAT_SNUFFLE)) {
 		ModApplyCrystalWeapons();
 	}
-	ModApplyCrystalAmmo();
 }
 
 void func_801390F4_1480A4(s16 arg0) {
@@ -450,7 +435,6 @@ void InitAmmunition(void) {
 		aAmmunition[12] = -0x8000;
 		aAmmunition[13] = -0x8000;
 	}
-	ModApplyCrystalAmmo(); // Mod (Superhero)
 	if (currentLevel == LEVEL_COMET) { // if reloading a save in comet, give tons of ammo...
 		AddInventoryItem(3, 0xA); // 10 shotgun ammo
 		AddInventoryItem(5, 0x64); // 100 machine gun
