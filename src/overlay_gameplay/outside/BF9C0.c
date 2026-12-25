@@ -1838,6 +1838,111 @@ static TerrainVertexSpan extendedVertexSpans[TERRAIN_MAX_PATCH];
 
 static u8 terrainWaveAmplitudes[256];
 
+typedef union TerrainVertex {
+	Vtx vtx;
+	u32 words[4]; /* x and y, z and flag, s and t, rgba */
+} TerrainVertex;
+
+/* The visible vertices of the extended terrain, whose edges do not blend like the retail window's. Heights are whole
+ * tile heights, so how deep below the water each of the 64 is only has to be worked out once, and the ring's copy of
+ * the map gives the surface type. */
+static void GenerateExtendedTerrainVertices(TerrainVertex *vertices, const TerrainVertexAxis *cols,
+                                            const TerrainVertexAxis *rows, const s16 *waveSin, const s16 *waveCos) {
+	s16 waveDepths[64];
+	u8 typeAmplitudes[256];
+	const TerrainVertexAxis *col;
+	const RingEntry *center, *ringEnd;
+	const EffectRgb *light;
+	const u8 *groups;
+	const u8 *materials = &D_8003E460_3F060[(currentLevel - 1) * 12 * 16];
+	TerrainVertex *v, *vEnd;
+	s32 patchSize = sTerrainPatchSize;
+	s32 level = waterLevel;
+	s32 heightOffset = D_8015273E * 4;
+	s32 i, z, tile, height, depth, amplitude, group, texT, rowWord, begin, end;
+	u32 red, green, blue;
+
+	for (i = 0; i < 64; i++) {
+		height = i << 5;
+		waveDepths[i] = 0;
+		if (D_801493CC == 0) {
+			if (height < level - 70) {
+				waveDepths[i] = (level - height - 70) / 10;
+			}
+		} else if (height > level + 60) {
+			waveDepths[i] = (level - height - 60) / 20;
+		}
+	}
+	for (i = 0; i < 12 * 16; i++) {
+		typeAmplitudes[i] = terrainWaveAmplitudes[materials[i]];
+	}
+	for (z = 0; z < patchSize; z++, rows++) {
+		begin = extendedVertexSpans[z].begin;
+		end = extendedVertexSpans[z].end;
+		if (end <= begin) {
+			continue;
+		}
+		v = &vertices[z * patchSize + begin];
+		vEnd = &v[end - begin];
+		/* Every vertex of the row is written in full below. */
+		CacheCreateLines(v, (end - begin) * sizeof(Vtx));
+		col = &cols[begin];
+		center = &TERRAIN_EXPANSION->ring[rows->ring][col->ring];
+		ringEnd = &TERRAIN_EXPANSION->ring[rows->ring][sTerrainRingSize];
+		light = terrainLightsClear ? NULL : &TERRAIN_EXPANSION->light[rows->ring][col->ring];
+		groups = &D_8021F250[rows->materialTile * 64];
+		group = (groups[col->materialTile] & 15) * 16;
+		texT = rows->texture;
+		rowWord = rows->position << 16;
+		i = begin;
+		do {
+			tile = center->tileType;
+			height = (tile & 63) << 5;
+			depth = waveDepths[tile & 63];
+			if (depth) {
+				height = (height * 32768 - depth * waveCos[i]) / 32768;
+			}
+			v->words[0] = (col->position << 16) | ((height + heightOffset) & 0xFFFF);
+			v->words[1] = rowWord;
+			if ((col->tile & 3) == 0) {
+				group = (groups[col->materialTile] & 15) * 16;
+			}
+			amplitude = tile & 0x8000 ? 0 : typeAmplitudes[((tile >> 6) & 15) | group];
+			if (amplitude) {
+				v->vtx.v.tc[0] = (s16)((col->texture * 32768 - amplitude * waveCos[i]) / 32768);
+				v->vtx.v.tc[1] = (s16)((texT * 32768 - amplitude * waveSin[i]) / 32768);
+			} else {
+				v->words[2] = (col->texture << 16) | (texT & 0xFFFF);
+			}
+			red = center->r;
+			green = center->g;
+			blue = center->b;
+			if (light != NULL) {
+				if (light->r) {
+					red += light->r;
+					green += light->g;
+					blue += light->b;
+					if (red > 255) red = 255;
+					if (green > 255) green = 255;
+					if (blue > 255) blue = 255;
+				}
+				light++;
+			}
+			v->words[3] = (red << 24) | (green << 16) | (blue << 8) | 255;
+			i++;
+			col++;
+			v++;
+			center++;
+			if (center == ringEnd) {
+				center = TERRAIN_EXPANSION->ring[rows->ring];
+				if (light != NULL) {
+					light = TERRAIN_EXPANSION->light[rows->ring];
+				}
+			}
+		} while (v != vEnd);
+	}
+}
+
 /* Build the terrain vertex patch from the active tile ring. */
 void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	TerrainVertexAxis cols[TERRAIN_MAX_PATCH], rows[TERRAIN_MAX_PATCH];
@@ -1860,8 +1965,6 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 	TerrainVertexAxis *col, *row;
 	Vtx *vertices = *output;
 	Vtx *v;
-	s32 begin;
-	s32 end;
 	/* Loop invariants the vertex stores would otherwise make the compiler reload. */
 	s32 patchSize = sTerrainPatchSize;
 	s32 level = waterLevel;
@@ -1884,6 +1987,11 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 		waveSin[x] = sins(phase);
 		waveCos[x] = coss(phase);
 	}
+	*output = &vertices[patchSize * patchSize];
+	if (sDrawingExtendedTerrain) {
+		GenerateExtendedTerrainVertices((TerrainVertex *)vertices, cols, rows, waveSin, waveCos);
+		return;
+	}
 	for (z = 0, row = rows; z < patchSize; z++, row++) {
 		ringRow = &TERRAIN_TILE(row->ring, 0);
 		lights = terrainLightsClear ? NULL : &TERRAIN_LIGHT(row->ring, 0);
@@ -1892,15 +2000,10 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 		rowWeight = row->neighborWeight;
 		rowNeighbor = &TERRAIN_TILE(row->neighbor, 0);
 		texT = row->texture;
-		begin = sDrawingExtendedTerrain ? extendedVertexSpans[z].begin : 0;
-		end = sDrawingExtendedTerrain ? extendedVertexSpans[z].end : patchSize;
-		if (end <= begin) {
-			continue;
-		}
-		v = &vertices[z * patchSize + begin];
+		v = &vertices[z * patchSize];
 		/* Every vertex of the row is written in full below. */
-		CacheCreateLines(v, (end - begin) * sizeof(Vtx));
-		for (x = begin, col = &cols[begin]; x < end; x++, col++, v++) {
+		CacheCreateLines(v, patchSize * sizeof(Vtx));
+		for (x = 0, col = cols; x < patchSize; x++, col++, v++) {
 			center = &ringRow[col->ring];
 			height = (center->tileType & 63) << 5;
 			weight = col->neighborWeight;
@@ -1951,7 +2054,6 @@ void GenerateTerrainVertexRing(Vtx **output, s32 scratch) {
 			v->v.cn[3] = 255;
 		}
 	}
-	*output = &vertices[patchSize * patchSize];
 }
 
 TerrainVisibilityGrid terrainVisibilityGrid;
