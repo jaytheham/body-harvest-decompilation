@@ -92,6 +92,16 @@ Add `-D BOOT_TO_DEMO_3X` for 3× terrain distance and `-D DEMO_ALIEN_STRESS=8` f
 
 Each `DEMO_WINDOW` marker gives the normal-gameplay update, capture frame index, widescreen state, terrain distance multiplier, hi-res state, demo state and playback bit in hexadecimal. Verify `1 2 0 1 8` on both markers. Compare CPU preparation from the first marker up to the second and graphics latency and RDP counters over the following rows, since they include work from the preceding frame.
 
+### CPU time by function
+
+Add `-D SC64_TRACE_PC` to sample the CPU on the console during the demo window. A timer interrupts the game about 2000 times per second and counts the address it was at, and the counts follow the second `DEMO_WINDOW` marker. Capture about 15 s longer, then:
+
+```sh
+python3 tools/sc64_pc_report.py build/<name>.log build/bh.us.map 60
+```
+
+The sampling itself slows the game by about 25%, so use the shares, not the times, and don't compare such a build's frame times with others.
+
 ### Boss fight benchmark
 
 Build with `SC64_PROFILE` and `BOOT_TO_BOSS=<level>` (1 Greece … 5 Comet) to boot straight into that level's boss replay at 320×240 with widescreen and 2× terrain distance. The outdoor loop scripts the input once per game frame (hold fire, steer in a slow circle, page through dialogue with A) and keeps the player at full hit points, so every boot replays the same fight. No controller is needed.

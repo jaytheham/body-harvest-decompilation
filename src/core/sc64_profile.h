@@ -366,6 +366,83 @@ void sc64ProfileViRetrace(void) {
     }
 }
 
+#ifdef SC64_TRACE_PC
+/*
+ * Statistical profile of the CPU on the console (tools/sc64_pc_report.py). A timer wakes the highest-priority thread
+ * of the game about 2000 times per second during the benchmark window, and it counts the address that the thread it
+ * interrupted was at, in 16-byte steps. The counts are then sent as "P <address> <count>" lines, "I <count>" for the
+ * idle thread. They need the Expansion Pak memory of the hi-res modes.
+ */
+#define SC64_PC_COUNTS ((volatile u16 *)0xA0730000) /* HIRES_COLOR_B, uncached */
+#define SC64_PC_START 0x80000000
+#define SC64_PC_BUCKETS (0x150000 / 16)
+#define SC64_PC_INTERVAL 23431 /* osGetCount ticks: 0.5 ms, and not in step with the frames */
+
+extern OSThread *__osRunQueue;
+static OSThread sc64PcThread;
+static u64 sc64PcStack[64];
+static OSMesgQueue sc64PcQueue;
+static OSMesg sc64PcMesg;
+static OSTimer sc64PcTimer;
+static u32 sc64PcOther, sc64PcIdle, sc64PcSent;
+static s32 sc64PcState; /* 0 = not started, 1 = counting, 2 = sending */
+
+static void sc64PcMain(void *arg) {
+    u32 bucket;
+
+    for (;;) {
+        osSetTimer(&sc64PcTimer, SC64_PC_INTERVAL, 0, &sc64PcQueue, NULL);
+        osRecvMesg(&sc64PcQueue, NULL, OS_MESG_BLOCK);
+        if (sc64PcState != 1) {
+            osStopThread(NULL);
+        }
+        /* This thread preempted the one that is now first in line. */
+        if (osGetThreadPri(__osRunQueue) == 0) {
+            sc64PcIdle++;
+            continue;
+        }
+        bucket = (__osRunQueue->context.pc - SC64_PC_START) / 16;
+        if (bucket < SC64_PC_BUCKETS) {
+            SC64_PC_COUNTS[bucket]++;
+        } else {
+            sc64PcOther++;
+        }
+    }
+}
+
+static void sc64StartPcTrace(void) {
+    u32 i;
+
+    for (i = 0; i < SC64_PC_BUCKETS; i++) {
+        SC64_PC_COUNTS[i] = 0;
+    }
+    osCreateMesgQueue(&sc64PcQueue, &sc64PcMesg, 1);
+    osCreateThread(&sc64PcThread, 20, sc64PcMain, NULL, &sc64PcStack[ARRAY_COUNT(sc64PcStack)], 140);
+    sc64PcState = 1;
+    osStartThread(&sc64PcThread);
+}
+
+static void sc64SendPcTrace(void) {
+    if (sc64PcState == 1) {
+        sc64PcState = 2;
+        sc64Append("I ");
+        sc64AppendHex(sc64PcIdle);
+        sc64AppendHex(sc64PcOther);
+        sc64Append("\n");
+    }
+    while (sc64PcSent < SC64_PC_BUCKETS && sc64TextLen < SC64_TEXT_SIZE - 24) {
+        if (SC64_PC_COUNTS[sc64PcSent] != 0) {
+            sc64Append("P ");
+            sc64AppendHex(SC64_PC_START + sc64PcSent * 16);
+            sc64AppendHex(SC64_PC_COUNTS[sc64PcSent]);
+            sc64Append("\n");
+        }
+        sc64PcSent++;
+    }
+    sc64Flush();
+}
+#endif
+
 /* Called once per game frame, after the CPU frame preparation time is known.
  * CPU timings are in osGetCount ticks. RDP counters are 62.5 MHz cycles since
  * the previous sample, taken before the next graphics task is submitted. */
@@ -415,6 +492,11 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
         sc64AppendHex(showDemoText);
         sc64AppendHex(D_800313C8 & 8);
         sc64Append("\n");
+#ifdef SC64_TRACE_PC
+        if (sc64DemoGameplayFrame == SC64_DEMO_WINDOW_START) {
+            sc64StartPcTrace();
+        }
+#endif
     }
     if (!sc64DemoSettingsRecorded && showDemoText && phase == NORMAL_GAMEPLAY &&
         mode == GAMEPLAY_MODE_NORMAL && sc64TextLen <= SC64_TEXT_SIZE - 40) {
@@ -440,6 +522,12 @@ static void sc64RecordFrame(u32 frameStart, u32 cpu, u32 gfx, u32 phase, u32 mod
             sc64AppendHex(currentLevel);
             sc64Append("\n");
         }
+    }
+#endif
+#if defined(SC64_TRACE_PC) && defined(BOOT_TO_DEMO)
+    if (sc64PcState != 0 && sc64DemoGameplayFrame >= SC64_DEMO_WINDOW_START + 600) {
+        sc64SendPcTrace();
+        return;
     }
 #endif
     if (sc64TextLen > SC64_TEXT_SIZE - SC64_FRAME_LINE_SIZE) {
