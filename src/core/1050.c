@@ -724,7 +724,10 @@ void guess_prepareToSaveGame(s32 arg0) {
 	saveFileBuffer[offset++] = aAmmunition[14];
 	saveFileBuffer[offset++] = aAmmunition[16];
 	saveFileBuffer[offset++] = aAmmunition[17];
-	saveFileBuffer[offset] = aAmmunition[15];
+	saveFileBuffer[offset++] = aAmmunition[15];
+	// Mod: the last weapon slot and its ammo, in bytes that the original leaves unused
+	saveFileBuffer[offset++] = weaponSlots[SAVED_WEAPON_SLOT_COUNT];
+	saveFileBuffer[offset] = aAmmunition[weaponSlots[SAVED_WEAPON_SLOT_COUNT]] >> D_80031374_31F74[weaponSlots[SAVED_WEAPON_SLOT_COUNT]];
 	func_800015B4_21B4(stride + 0x4F, 0x76);
 }
 
@@ -835,6 +838,8 @@ void func_800021CC_2DCC(s32 arg0)
 	saveFileBuffer[offset + 11] = 0;
 	offset += 0xC;
 	saveFileBuffer[offset] = 0;
+	saveFileBuffer[offset + 1] = 0; // Mod: the last weapon slot and its ammo
+	saveFileBuffer[offset + 2] = 0;
 	i = stride;
 	func_800015B4_21B4(i + 0x4F, 0x76);
 }
@@ -951,7 +956,13 @@ void guess_loadSavedGame(s32 arg0) {
 		aAmmunition[14] = saveFileBuffer[src++];
 		aAmmunition[16] = saveFileBuffer[src++];
 		aAmmunition[17] = saveFileBuffer[src++];
-		aAmmunition[15] = saveFileBuffer[src];
+		aAmmunition[15] = saveFileBuffer[src++];
+		// Mod: the last weapon slot and its ammo; an empty slot in saves made before it was added
+		weaponSlots[SAVED_WEAPON_SLOT_COUNT] = saveFileBuffer[src++];
+		if (weaponSlots[SAVED_WEAPON_SLOT_COUNT] > MOD_FLAMETHROWER_ITEM) {
+			weaponSlots[SAVED_WEAPON_SLOT_COUNT] = 0;
+		}
+		aAmmunition[weaponSlots[SAVED_WEAPON_SLOT_COUNT]] = saveFileBuffer[src] << D_80031374_31F74[weaponSlots[SAVED_WEAPON_SLOT_COUNT]];
 	} else {
 		func_800021CC_2DCC(arg0);
 		guess_loadSavedGame(arg0);

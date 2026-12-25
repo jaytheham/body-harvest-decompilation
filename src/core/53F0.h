@@ -132,7 +132,7 @@ extern Unk8004773C D_8004773C;
 extern Unk8004773C D_80047740;
 extern u16 D_80047748;
 extern s16 D_80047F60[];
-extern u8 weaponSlots[7]; // 80048138
+extern u8 weaponSlots[WEAPON_SLOT_COUNT]; // 80048138
 extern u8 D_8004D161[]; // AI - Overlaps D_8004D160, character spawned instance indices
 extern BitFlags64 D_8004DC48; // AI - missionFlags: bit n is set once the mission it names is done (measured)
 extern Flags2x32 D_8004DC50;

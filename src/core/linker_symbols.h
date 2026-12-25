@@ -71,7 +71,6 @@ extern s32 D_8004802C;
 extern u8 currentObjective; // Current objective
 extern s32 showDemoText; // 0x80048034
 extern u8 D_80048038[];
-extern u8 D_8004813F;
 extern s16 aAmmunition[]; // current ammo counts array
 extern s8 D_80048168; // numHumansEatenToSpawnMutant
 extern s16 D_8004816A; // numHumansKilled - Human Meter total

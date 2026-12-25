@@ -22,7 +22,7 @@
  * (common_symbols.txt), as the original link had them. */
 BitFlags64 D_8004DC48;
 Flags2x32 D_8004DC50;
-u8 weaponSlots[7];
+u8 weaponSlots[WEAPON_SLOT_COUNT];
 
 s16 languageIndex = 0;    // Language (US D_800313D0_31FD0) (src: GUESS, high)
 s32 viRetraceCount = 0;
@@ -919,7 +919,7 @@ void func_80007570_8170(void)
 	warpPointNumber = 0;
 	currentShieldWallIndex = 0;
 	weaponSlots[0] = 2;
-	for (i = 1; i < 7; i++)
+	for (i = 1; i < WEAPON_SLOT_COUNT; i++)
 	{
 		weaponSlots[i] = 0;
 	}

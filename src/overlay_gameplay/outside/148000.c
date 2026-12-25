@@ -14,7 +14,7 @@
 
 /* ====================== .bss ====================== */
 
-HudWeaponItem hudWeaponItems[7]; // 0x801601B0
+HudWeaponItem hudWeaponItems[WEAPON_SLOT_COUNT]; // 0x801601B0
 s32 D_801601CC;
 s32 D_801601D0; // Current weapon index?
 s32 D_801601D4;
@@ -155,20 +155,20 @@ s32 AddInventoryItem(s32 arg0, s16 arg1)
 		return (s16)func_80139150_148100(arg0, arg1);
 	}
 	p = weaponSlots;
-	if (weaponSlots[6] != 0)
+	if (weaponSlots[WEAPON_SLOT_COUNT - 1] != 0)
 	{
 		if (weaponSlots[0] != 1)
 		{
 			return 0;
 		}
-		for (i = 1; i < 7; i++)
+		for (i = 1; i < WEAPON_SLOT_COUNT; i++)
 		{
 			weaponSlots[i - 1] = weaponSlots[i];
 		}
 
-		weaponSlots[6] = 0;
+		weaponSlots[WEAPON_SLOT_COUNT - 1] = 0;
 	}
-	for (i = 6; i > 0; i--)
+	for (i = WEAPON_SLOT_COUNT - 1; i > 0; i--)
 	{
 		if (arg0 < weaponSlots[i - 1])
 		{
@@ -189,19 +189,19 @@ s32 AddInventoryItem(s32 arg0, s16 arg1)
 void func_801392FC_1482AC(s32 arg0)
 {
 	s32 i;
-	for (i = 0; (i < 7) && (arg0 != weaponSlots[i]); i++)
+	for (i = 0; (i < WEAPON_SLOT_COUNT) && (arg0 != weaponSlots[i]); i++)
 	{
 	}
 
-	if (i == 7)
+	if (i == WEAPON_SLOT_COUNT)
 	{
 		return;
 	}
-	while (i++ < 7)
+	while (++i < WEAPON_SLOT_COUNT)
 	{
 		weaponSlots[i - 1] = weaponSlots[i];
 	}
-	weaponSlots[6] = 0;
+	weaponSlots[WEAPON_SLOT_COUNT - 1] = 0;
 	EnsureSelectedWeaponValid(0);
 	func_8013B004_149FB4();
 }
@@ -211,7 +211,7 @@ s32 func_801393A0_148350(s32 arg0) {
 	if (arg0 == 1) {
 		return 0;
 	}
-	for (i = 0; i < 7; i++) {
+	for (i = 0; i < WEAPON_SLOT_COUNT; i++) {
 		if (arg0 == weaponSlots[i]) {
 			return i + 1;
 		}
@@ -387,7 +387,7 @@ s16 GetHudWeaponAmmo(u8 arg0) {
 static void ModGiveStartingFlamethrower(void) {
 	s32 i;
 
-	for (i = 0; i < 7; i++) {
+	for (i = 0; i < WEAPON_SLOT_COUNT; i++) {
 		if (weaponSlots[i] == MOD_FLAMETHROWER_ITEM) {
 			break;
 		}
@@ -448,6 +448,12 @@ void InitAmmunition(void) {
 			func_800A8E18_B7DC8(0x18);
 		}
 	}
+	// Mod (Superhero): give the special weapon to saves made when there was no slot left for it
+	if ((gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (currentLevel != LEVEL_COMET) && (D_8004DC5C >= 3) &&
+		(weaponSlots[SAVED_WEAPON_SLOT_COUNT - 1] != 0) && (weaponSlots[SAVED_WEAPON_SLOT_COUNT] == 0) &&
+		(func_801393A0_148350(ITEM_SPECIAL_WEAPON) == 0)) {
+		AddInventoryItem(ITEM_SPECIAL_WEAPON, 0x32);
+	}
 	if (gameInfoFlags & D_80052ACD_FLAG_CHEAT_SNUFFLE) {
 		D_80031424[2] = 0xD;
 		D_80031424[3] = 0xF;
@@ -498,7 +504,7 @@ void func_80139BF8_148BA8(void)
 	s32 i;
 
 	D_801601CC = 0;
-	for (i = 0; i < 7; i++)
+	for (i = 0; i < WEAPON_SLOT_COUNT; i++)
 	{
 		if (weaponSlots[i] >= 2)
 		{
@@ -516,7 +522,7 @@ void func_80139D58_148D08(void)
 	D_801601CC = 0;
 	if (D_80052B34->typeIndex == VEHICLE_ALPHA_I)
 	{
-		for (i = 0; i < 7; i++)
+		for (i = 0; i < WEAPON_SLOT_COUNT; i++)
 		{
 			if (weaponSlots[i] >= 0xD)
 			{
@@ -527,7 +533,7 @@ void func_80139D58_148D08(void)
 	}
 	if (vehicleTypes[D_80052B34->typeIndex].typeFlags & 0x04000000)
 	{
-		for (i = 0; i < 7; i++)
+		for (i = 0; i < WEAPON_SLOT_COUNT; i++)
 		{
 			// Mod: the flamethrower too
 			if (((weaponSlots[i] >= 2) && (weaponSlots[i] < 6)) || (weaponSlots[i] == MOD_FLAMETHROWER_ITEM))
@@ -539,7 +545,7 @@ void func_80139D58_148D08(void)
 	}
 	else
 	{
-		for (i = 0; i < 7; i++)
+		for (i = 0; i < WEAPON_SLOT_COUNT; i++)
 		{
 			if ((weaponSlots[i] == 0xB) || (weaponSlots[i] == 0xC))
 			{
@@ -549,6 +555,9 @@ void func_80139D58_148D08(void)
 		}
 	}
 }
+
+/* Never called: makes up for the weapon slot loops above being shorter, keeping the code after them in place. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/148000_pad.s")
 
 void func_8013A1CC_14917C(void) {
 	if (D_80052B34->typeIndex == VEHICLE_ADAM) {

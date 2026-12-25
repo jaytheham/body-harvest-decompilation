@@ -134,6 +134,7 @@ void func_80070440_7F3F0(void)
 		sp26 = (weaponSlots[1] = 0);
 		var_a0 = (weaponSlots[2] = (weaponSlots[3] = (weaponSlots[4] = (weaponSlots[5] = sp26))));
 		weaponSlots[6] = var_a0;
+		weaponSlots[7] = 0; // Mod: the added slot
 		if (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE)
 		{
 			weaponSlots[1] = MOD_FLAMETHROWER_ITEM; // Mod (Superhero): the boss replay starts with it too

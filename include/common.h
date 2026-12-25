@@ -156,6 +156,11 @@ typedef u8 Addr[];
 #define ALIEN_MENTAL_HCU 0x20
 #define ALIEN_FIRST_EXTENDED_TYPE 0x21
 
+/* Mod: was 7; the flamethrower takes one, and with 7 a full set of weapons left no room for the special weapon.
+ * The save format has 7 of them together and the last on its own (see docs/save-format.md). */
+#define WEAPON_SLOT_COUNT 8
+#define SAVED_WEAPON_SLOT_COUNT 7
+
 /* Mod: the flamethrower, a weapon for use on foot and in vehicles the pistol works in, that Adam starts each level with in Superhero mode */
 #define MOD_FLAMETHROWER_ITEM 0x12 // its inventory item id (weaponSlots); also its aAmmunition index
 #define MOD_FLAMETHROWER_WEAPON 0x71 // its weaponTable entry

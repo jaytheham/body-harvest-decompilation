@@ -204,7 +204,8 @@ typedef enum ItemId {
 	ITEM_ROCKETS = 6, // new (src: GUESS, high)
 	ITEM_TNT = 7, // new (src: GUESS, high)
 	ITEM_SUNSHIELD = 8, // new (src: GUESS, high)
-	ITEM_GRENADES = 9 // new (src: GUESS, high)
+	ITEM_GRENADES = 9, // new (src: GUESS, high)
+	ITEM_SPECIAL_WEAPON = 0xA // Mod: named for InitAmmunition
 } ItemId; // new (src: GUESS, high)
 
 /* Power-up id: the switch in func_800A8E18_B7DC8 and the delayed power-up queue entries D_80047F7E. */
@@ -1866,7 +1867,9 @@ typedef struct {
 	/* 0x6C */ u8 objective;             // currentObjective
 	/* 0x6D */ u8 gamestateBitflags;     // D_80052ACD
 	/* 0x6E */ u8 unkValues[4];          // D_8004815C/E/60/62
-	/* 0x72 */ u8 pad[4];                // padding to 0x76 bytes
+	/* 0x72 */ u8 lastWeaponSlot;        // Mod: weaponSlots[7]
+	/* 0x73 */ u8 lastWeaponAmmo;        // Mod: its ammo, shifted
+	/* 0x74 */ u8 pad[2];                // padding to 0x76 bytes
 } SaveSlotData; /* size = 0x76 */
 
 /* Wrapper struct to access save slot data from base + arg0 * 0x7A pointer.

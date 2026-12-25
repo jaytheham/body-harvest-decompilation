@@ -35,7 +35,7 @@ extern u8 D_100ADF0[];
 extern s16 D_80140D40_14FCF0[];
 extern u8 D_80140D68_14FD18[][3];
 extern u8 D_80140D74_14FD24[][3];
-extern HudWeaponItem hudWeaponItems[7]; // 0x801601B0
+extern HudWeaponItem hudWeaponItems[WEAPON_SLOT_COUNT]; // 0x801601B0
 extern s32 D_801601CC;
 extern s32 D_801601D0; // Current weapon index?
 extern s32 D_801601D4;

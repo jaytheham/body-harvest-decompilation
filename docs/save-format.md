@@ -67,11 +67,13 @@ Slot n starts at `0x4F + n*0x7A`: `[+0]` version `0x1C`, `[+1]` **unused** (0, c
 | 0x6C | 1 | `currentObjective` | whole byte | 0 | level |
 | 0x6D | 1 | `gameInfoFlags` | bit 0 set on level complete but **never read**; bit 1 Black Adam cheat; bit 2 Snuffle cheat; **bit 3 unused**; bit 4 boss-replay mode (skip dialogue, return to menu); **bit 5 unused**; bit 6 easy mode (re-derived from bit 7 at level start); bit 7 easy mode chosen | 0 | save (cleared by new game) |
 | 0x6E | 4 | `aAmmunition[14]`, `[16]`, `[17]`, `[15]` | Alpha-1 ammo, 1 byte each | 0 | level |
-| 0x72 | 4 | **Unused** | never written by `guess_prepareToSaveGame`, never read | 0 only after a full wipe | — |
+| 0x72 | 1 | `weaponSlots[7]` (mod) | the added weapon slot: weapon ID as at 0x3C. Unused in vanilla | 0 | level |
+| 0x73 | 1 | its ammo (mod) | shifted as at 0x65. Unused in vanilla | 0 | level |
+| 0x74 | 2 | **Unused** | never written by `guess_prepareToSaveGame`, never read | 0 only after a full wipe | — |
 
 Notes:
 
-* `func_800021CC_2DCC` (reset slot) clears data 0x00-0x71 only. **0x72-0x75 keep their old contents** until a full wipe; `guess_prepareToSaveGame` also leaves them alone, so they survive saves, and request 5 copies them.
+* `func_800021CC_2DCC` (reset slot) clears data 0x00-0x73 only (0x00-0x71 in vanilla). **0x74-0x75 keep their old contents** until a full wipe; `guess_prepareToSaveGame` also leaves them alone, so they survive saves, and request 5 copies them.
 * Stats entry 5 (data 0x28-0x2F) belongs to no level (levels 1-5 use entries 0-4) and is always 0, but the 6-iteration loops in `GetSaveFileTotalScore` and in `src/overlay_gameplay/frontend/40720.c` add it to total score and time.
 * The frontend reads the slot buffer directly: `GetSaveFileLevel` (data 0x30), `getSaveFileName` (0x36), `GetSaveFileTotalScore` (0x00-0x2F, score words). `func_80002C58_3858` has no callers and reads data 0x49-0x4C, a stale offset for the play-time word, which is now at 0x58.
 
@@ -137,7 +139,7 @@ Old saves stay valid, and the vanilla game loads and re-saves these bits without
 | Where | Bits | Scope | Caveats |
 |---|---|---|---|
 | `gameState` bits 7-31 (data 0x32-0x35) | **25** | per slot, persistent | The best option. Fully round-tripped by load and save; only the options menu writes bits 0-6. Empty slots default to 0 |
-| Slot data 0x72-0x75 | **32** | per slot, persistent | Round-tripped and checksummed. Clear them yourself in `func_800021CC_2DCC`, because reset leaves stale data |
+| Slot data 0x74-0x75 | **16** | per slot, persistent | Round-tripped and checksummed. Clear them yourself in `func_800021CC_2DCC`, because reset leaves stale data |
 | `gameInfoFlags` bits 3 and 5 (data 0x6D) | 2 | per slot, persistent | Round-tripped. Bit 0 is also free if you drop its write in `func_800072CC_7ECC` (nothing reads it) |
 | `alienArtefacts` bit 15, `D_80048028` bit 15 | 2 | per slot, persistent | — |
 | `missionCompleteSet`/`missionFailSet` bits 24-31 | 16 | per slot, cleared each level | Mission IDs stop at 23 |
@@ -162,4 +164,4 @@ Not free: weapon slot IDs and ammo bytes, `currentObjective`, `beaconsDeployed`,
 * `D_8004DC50` aliasing and sign extension (above).
 * EEPROM transfers move 3 bytes past `saveFileBuffer`.
 * `func_80002C58_3858` is dead code with a stale offset.
-* `include/structs.h` `SaveSlotData` is partly mislabelled: `levelAndArea` high nibble is `levelsCompleted`, `saveData[6]` is the save name, `pad[4]` is the free 0x72-0x75, and `secondsElapsed[2]` of each `SaveAreaStat` is always 0.
+* `include/structs.h` `SaveSlotData` is partly mislabelled: `levelAndArea` high nibble is `levelsCompleted`, `saveData[6]` is the save name, `pad[2]` is the free 0x74-0x75, and `secondsElapsed[2]` of each `SaveAreaStat` is always 0.
