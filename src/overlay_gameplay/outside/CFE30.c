@@ -13153,13 +13153,8 @@ void FindDrawnBuildings(BuildingInstance *building, s32 minX, s32 minZ, s32 extr
 	}
 }
 
-/* Mod: the look of a new alien type if it is tinted (its colour is not black), or NULL */
-const ModAlienLook *ModGetAlienTint(u8 type)
-{
-	const ModAlienLook *look = ModGetAlienLook(type);
-
-	return ((look != NULL) && ((look->r | look->g | look->b) != 0)) ? look : NULL;
-}
+/* Never called: takes the place of a removed function, keeping the terrain code after it in place. */
+#pragma GLOBAL_ASM("src/overlay_gameplay/outside/CFE30_pad_terrain.s")
 
 #define TERRAIN_VIEW_COLUMNS 64
 #define TERRAIN_ARENA_WIDTH (RETAIL_TERRAIN_RING_SIZE * 2)

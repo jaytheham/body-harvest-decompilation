@@ -1912,8 +1912,8 @@ AlienType D_80332000_24AD10[0x30] = {
 	{
 		0x5038538, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1900, /* collisionRadiusSquared */
-		0x50, /* collisionRadius */
+		0xE10, /* collisionRadiusSquared */
+		0x3C, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -1931,8 +1931,8 @@ AlienType D_80332000_24AD10[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0x1F4, /* mass */
-		0x22, /* unk34 */
-		0x51, /* unk36 */
+		0x19, /* unk34 */
+		0x3C, /* unk36 */
 		0x39, /* collisionHeight */
 		0x14, /* unk3A */
 		0x800, /* maxAimPitch */

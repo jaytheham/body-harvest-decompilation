@@ -739,8 +739,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040D98, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1900, /* collisionRadiusSquared */
-		0x50, /* collisionRadius */
+		0xE10, /* collisionRadiusSquared */
+		0x3C, /* collisionRadius */
 		{ 0x00, 0x19 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x19, /* rearArmour */
@@ -758,8 +758,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0xBB8, /* mass */
-		0x8C, /* unk34 */
-		0x64, /* unk36 */
+		0x69, /* unk34 */
+		0x4B, /* unk36 */
 		0x7E, /* collisionHeight */
 		0x64, /* unk3A */
 		0x1000, /* maxAimPitch */
@@ -774,7 +774,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0x401A460C, /* unk54 */
-		0x46, /* unk58 */
+		0x34, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D775C_19026C, /* onDeath */
@@ -876,8 +876,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040A48, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3664, /* collisionRadiusSquared */
-		0x76, /* collisionRadius */
+		0x3D09, /* collisionRadiusSquared */
+		0x7D, /* collisionRadius */
 		{ 0x00, 0x19 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x19, /* rearArmour */
@@ -895,8 +895,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0xC8, /* mass */
-		0x17, /* unk34 */
-		0x1A, /* unk36 */
+		0x19, /* unk34 */
+		0x1B, /* unk36 */
 		0x36, /* collisionHeight */
 		0x64, /* unk3A */
 		0x0, /* maxAimPitch */
@@ -1643,8 +1643,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x5038538, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1900, /* collisionRadiusSquared */
-		0x50, /* collisionRadius */
+		0xE10, /* collisionRadiusSquared */
+		0x3C, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -1662,8 +1662,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0x1F4, /* mass */
-		0x22, /* unk34 */
-		0x51, /* unk36 */
+		0x19, /* unk34 */
+		0x3C, /* unk36 */
 		0x39, /* collisionHeight */
 		0x14, /* unk3A */
 		0x800, /* maxAimPitch */
@@ -1873,8 +1873,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040CD0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x19A1, /* collisionRadiusSquared */
-		0x51, /* collisionRadius */
+		0x15F9, /* collisionRadiusSquared */
+		0x4B, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x1E, /* sideArmour */
 		0x3C, /* rearArmour */
@@ -1892,8 +1892,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0xFFA1, /* gun2Y */
 		0x7A, /* gun2Z */
 		0x898, /* mass */
-		0x75, /* unk34 */
-		0xD0, /* unk36 */
+		0x6C, /* unk34 */
+		0xC0, /* unk36 */
 		0xD7, /* collisionHeight */
 		0x64, /* unk3A */
 		0x800, /* maxAimPitch */
@@ -1908,7 +1908,7 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0x18043E, /* unk54 */
-		0x51, /* unk58 */
+		0x4B, /* unk58 */
 		0x3, /* armourIndex */
 		0x00, /* pad5B */
 		OnDeathHandlerWarrior2, /* onDeath */
@@ -2103,8 +2103,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 	{
 		0x9040E08, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x15F9, /* collisionRadiusSquared */
-		0x4B, /* collisionRadius */
+		0xE10, /* collisionRadiusSquared */
+		0x3C, /* collisionRadius */
 		{ 0x00, 0x0A }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -2122,8 +2122,8 @@ AlienType D_8032B7D0_1E42E0[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0x578, /* mass */
-		0x59, /* unk34 */
-		0xC7, /* unk36 */
+		0x47, /* unk34 */
+		0x9F, /* unk36 */
 		0x64, /* collisionHeight */
 		0xF, /* unk3A */
 		0x2000, /* maxAimPitch */

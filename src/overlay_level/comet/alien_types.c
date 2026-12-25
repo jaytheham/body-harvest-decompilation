@@ -1499,8 +1499,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 	{
 		0xD031378, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x4C90, /* collisionRadiusSquared */
-		0x8C, /* collisionRadius */
+		0x77A1, /* collisionRadiusSquared */
+		0xAF, /* collisionRadius */
 		{ 0x00, 0x32 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -1518,8 +1518,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0xBB8, /* mass */
-		0x10D, /* unk34 */
-		0xD7, /* unk36 */
+		0x150, /* unk34 */
+		0x10C, /* unk36 */
 		0x12C, /* collisionHeight */
 		0x4B0, /* unk3A */
 		0xC00, /* maxAimPitch */
@@ -1534,7 +1534,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x401A400C, /* unk54 */
-		0x55, /* unk58 */
+		0x6A, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DBDD0_31FF20, /* onDeath */
@@ -1681,8 +1681,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 	{
 		0xD0313A0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2B11, /* collisionRadiusSquared */
-		0x69, /* collisionRadius */
+		0x24C1, /* collisionRadiusSquared */
+		0x61, /* collisionRadius */
 		{ 0x00, 0x50 }, /* frontalArmour */
 		0x50, /* sideArmour */
 		0x50, /* rearArmour */
@@ -1700,8 +1700,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x0, /* gun2Y */
 		0x64, /* gun2Z */
 		0x9C4, /* mass */
-		0x9F, /* unk34 */
-		0xD2, /* unk36 */
+		0x93, /* unk34 */
+		0xC2, /* unk36 */
 		0x8A, /* collisionHeight */
 		0x2EE, /* unk3A */
 		0x800, /* maxAimPitch */
@@ -1716,7 +1716,7 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0x603A243F, /* unk54 */
-		0x51, /* unk58 */
+		0x4B, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DC2D4_320424, /* onDeath */
@@ -1956,8 +1956,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 	{
 		0xD0310D0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3D09, /* collisionRadiusSquared */
-		0x7D, /* collisionRadius */
+		0x5F10, /* collisionRadiusSquared */
+		0x9C, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -1966,17 +1966,17 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x00, /* pad17 */
 		NULL, /* unk18 */
 		0xE, /* weapon1 */
-		0xAC, /* gun1X */
-		0x3C, /* gun1Y */
-		0x186, /* gun1Z */
+		0xD7, /* gun1X */
+		0x4B, /* gun1Y */
+		0x1E7, /* gun1Z */
 		0x0, /* unk26 */
 		0xE, /* weapon2 */
 		0x0, /* gun2X */
-		0x140, /* gun2Y */
-		0x8C, /* gun2Z */
+		0x190, /* gun2Y */
+		0xAF, /* gun2Z */
 		0x7D00, /* mass */
-		0x79, /* unk34 */
-		0x79, /* unk36 */
+		0x97, /* unk34 */
+		0x97, /* unk36 */
 		0x102, /* collisionHeight */
 		0x1388, /* unk3A */
 		0xC00, /* maxAimPitch */
@@ -2048,8 +2048,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 	{
 		0xD030F20, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2710, /* collisionRadiusSquared */
-		0x64, /* collisionRadius */
+		0x15F9, /* collisionRadiusSquared */
+		0x4B, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x32, /* sideArmour */
 		0x32, /* rearArmour */
@@ -2058,17 +2058,17 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x00, /* pad17 */
 		NULL, /* unk18 */
 		0x20, /* weapon1 */
-		0x46, /* gun1X */
-		0x5A, /* gun1Y */
-		0x9B, /* gun1Z */
+		0x34, /* gun1X */
+		0x43, /* gun1Y */
+		0x74, /* gun1Z */
 		0x0, /* unk26 */
 		0x0, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0x7D0, /* mass */
-		0x8C, /* unk34 */
-		0xA7, /* unk36 */
+		0x69, /* unk34 */
+		0x7D, /* unk36 */
 		0xD4, /* collisionHeight */
 		0x4B0, /* unk3A */
 		0xC00, /* maxAimPitch */
@@ -2140,8 +2140,8 @@ AlienType D_80328F70_36D0C0[0x30] = {
 	{
 		0xD030EB8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x6400, /* collisionRadiusSquared */
-		0xA0, /* collisionRadius */
+		0x9C40, /* collisionRadiusSquared */
+		0xC8, /* collisionRadius */
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -2150,17 +2150,17 @@ AlienType D_80328F70_36D0C0[0x30] = {
 		0x00, /* pad17 */
 		NULL, /* unk18 */
 		0x5F, /* weapon1 */
-		0x64, /* gun1X */
-		0xFFF4, /* gun1Y */
-		0xB4, /* gun1Z */
+		0x7D, /* gun1X */
+		0xFFF1, /* gun1Y */
+		0xE1, /* gun1Z */
 		0x0, /* unk26 */
 		0, /* weapon2 */
 		0x0, /* gun2X */
-		0xFFE7, /* gun2Y */
-		0x6E, /* gun2Z */
+		0xFFE1, /* gun2Y */
+		0x89, /* gun2Z */
 		0x3E8, /* mass */
-		0x5F, /* unk34 */
-		0x5F, /* unk36 */
+		0x76, /* unk34 */
+		0x76, /* unk36 */
 		0x13C, /* collisionHeight */
 		0x2EE, /* unk3A */
 		0x800, /* maxAimPitch */
