@@ -121,6 +121,9 @@ s32 D_800313C4_31FC4 = 0;
 s16 D_800313C8 = 0;
 s32 D_800313CC = 0;
 
+#define AUDIO_CHUNK_SAMPLES 160
+#define AUDIO_LEAD_SAMPLES 0xE0 /* 7 ms */
+
 void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 {
 	s32 s2;
@@ -140,12 +143,9 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 	{
 		audioBufferCursor++;
 	}
-	if (audioBufferCursor & 0xF)
-	{
-		audioBufferCursor = (audioBufferCursor & (~0xF)) + 0x10;
-	}
-	D_800431A4 = audioBufferCursor - 0x10;
-	D_800431AC = audioBufferCursor + 0xB0;
+	/* The shortest and longest buffers (see GetAudioBufferLength): the whole chunks on either side of a field. */
+	D_800431A4 = audioBufferCursor / AUDIO_CHUNK_SAMPLES * AUDIO_CHUNK_SAMPLES;
+	D_800431AC = D_800431A4 + AUDIO_CHUNK_SAMPLES;
 	alInit(&D_8003FD58, arg0);
 	D_80042DB8[0].unk4 = 0;
 	D_80042DB8[0].unk0 = 0;
@@ -219,6 +219,18 @@ void func_80000730_1330(s32 arg0) {
 	alClose(&D_8003FD58);
 }
 
+/*
+ * How many samples to make this field. The synthesizer works in chunks of up to 160 samples (AL_MAX_RSP_SAMPLES), and
+ * a chunk of any length costs the CPU about the same. A field is 534 samples on NTSC and 641 on PAL, which left a
+ * short chunk at the end of each. Make whole chunks only, and one more whenever the sound that is ready would
+ * otherwise come to less than AUDIO_LEAD_SAMPLES by the time that this buffer starts to play.
+ */
+static s32 GetAudioBufferLength(s32 queued) {
+	s32 samples = AUDIO_LEAD_SAMPLES + 2 * audioBufferCursor - (osAiGetLength() >> 2) - queued;
+
+	return samples > D_800431A4 ? D_800431AC : D_800431A4;
+}
+
 s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	s32 sp3C;
 	s32 sp38;
@@ -230,10 +242,7 @@ s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	if (arg1 != NULL) {
 		osAiSetNextBuffer(arg1->buf, arg1->numFrames * 4);
 	}
-	arg0->outLen = (s16)(((audioBufferCursor - (osAiGetLength() >> 2)) + 0xB0) & 0xFFF0);
-	if (arg0->outLen < D_800431A4) {
-		arg0->outLen = (s16)D_800431A4;
-	}
+	arg0->outLen = GetAudioBufferLength(arg1 != NULL ? arg1->numFrames : 0);
 	audioCmdLimit = (u8 *)audioCmdBuffers[D_800312F4_31EF4] + AUDIO_CMD_BUFFER_SIZE;
 	temp_v1 = alAudioFrame(audioCmdBuffers[D_800312F4_31EF4], &sp34, (s16 *)sp3C, arg0->outLen);
 	audioCmdLimit = NULL;
