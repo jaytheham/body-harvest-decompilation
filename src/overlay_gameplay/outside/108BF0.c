@@ -7387,6 +7387,19 @@ s32 func_80110818_11F7C8(VehicleInstance *arg0, VehicleType *arg1, s32 arg2) {
 	 (value) + (value) + (value) + (value) + (value) + (value) + (value) + \
 	 (value) + (value) + (value) + (value) + (value) + (value) + (value))
 
+// Mod: whether a corner of the vehicle the player is driving is at the end it's moving away from. Steep ground under these
+// corners doesn't block it: the other end is already past the slope, as when it drives off a bridge over a steep bank, or
+// turns at the bottom of a hill and its back swings up the slope. Before, it got stuck there.
+static s32 IsTrailingPlayerVehicleCorner(VehicleInstance *arg0, s32 corner) {
+	f32 ahead;
+
+	if ((arg0 != D_80052B34) || (arg0->typeIndex == VEHICLE_ADAM)) {
+		return 0;
+	}
+	ahead = (vehicleCornerOffsetX[corner] * coss(arg0->facing)) + (vehicleCornerOffsetZ[corner] * sins(arg0->facing));
+	return (ahead * arg0->forwardSpeed) < 0.0f;
+}
+
 // US func_80110FB4_11FF64
 s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 	f64 var_f0;
@@ -7888,7 +7901,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 		do {
 			if ((GetTerrainCellSteepness((s16) (s32) (*xPoint + arg0->realXPosition), (s16) (s32) (*zPoint + arg0->realZPosition)) >= 0xA) &&
 				((GetTerrainHeightFixed((s16) (s32) (*xPoint + arg0->realXPosition), (s16) (s32) (*zPoint + arg0->realZPosition)) >> 8) >= waterLevel) &&
-				(HasVehicleCornerGroundRisen(arg0, gridX) != 0)) {
+				(HasVehicleCornerGroundRisen(arg0, gridX) != 0) && !IsTrailingPlayerVehicleCorner(arg0, gridX)) {
 				return VEHICLE_COLLISION_BLOCKED;
 			}
 		
@@ -8138,6 +8151,7 @@ void func_80113248_1221F8(VehicleInstance *arg0) {
 
 static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ);
 static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ);
+static s32 TryMinorAxisNudge(VehicleInstance *arg0, f32 moveX, f32 moveZ);
 static s32 TryTurnInPlace(VehicleInstance *arg0);
 
 s32 ResolveVehicleCollision(VehicleInstance *arg0) {
@@ -8203,6 +8217,8 @@ s32 ResolveVehicleCollision(VehicleInstance *arg0) {
 							SetVehicleForwardSpeed(arg0, savedSpeed * (0.5f + (slideKept * 0.5f)));
 							arg0->incrementX = savedIncrementX;
 							arg0->incrementZ = savedIncrementZ;
+						} else if (TryMinorAxisNudge(arg0, temp_f2, sp28)) {
+							var_a2 = 0;
 						} else if (TryTurnInPlace(arg0)) {
 							var_a2 = 0;
 							turnedInPlace = 1;
@@ -8907,8 +8923,8 @@ void func_80113310_1222C0(VehicleInstance *arg0) {
 	}
 }
 
-// Sum the uphill terrain gradient at each of the vehicle's corners that sits on steep ground.
-// Returns 0 if none of the corners are on steep ground.
+// Sum the uphill terrain gradient at each of the vehicle's corners that sits on steep ground and can be blocked by it.
+// Returns 0 if there are none.
 static s32 GetSteepCornerGradient(VehicleInstance *arg0, f32 *gradX, f32 *gradZ) {
 	s32 i;
 	s32 found;
@@ -8921,7 +8937,7 @@ static s32 GetSteepCornerGradient(VehicleInstance *arg0, f32 *gradX, f32 *gradZ)
 	for (i = 0; i < 4; i++) {
 		cornerX = (s16)(s32)(vehicleCornerOffsetX[i] + arg0->realXPosition);
 		cornerZ = (s16)(s32)(vehicleCornerOffsetZ[i] + arg0->realZPosition);
-		if (GetTerrainCellSteepness(cornerX, cornerZ) >= 0xA) {
+		if ((GetTerrainCellSteepness(cornerX, cornerZ) >= 0xA) && !IsTrailingPlayerVehicleCorner(arg0, i)) {
 			*gradX += (f32)((GetTerrainHeightFixed(cornerX + 0x80, cornerZ) >> 8) - (GetTerrainHeightFixed(cornerX - 0x80, cornerZ) >> 8));
 			*gradZ += (f32)((GetTerrainHeightFixed(cornerX, cornerZ + 0x80) >> 8) - (GetTerrainHeightFixed(cornerX, cornerZ - 0x80) >> 8));
 			found = 1;
@@ -8932,7 +8948,7 @@ static s32 GetSteepCornerGradient(VehicleInstance *arg0, f32 *gradX, f32 *gradZ)
 
 // When a grounded vehicle is blocked by terrain too steep to climb, remove the uphill part of
 // its movement so it slides along the edge of the slope instead of stopping dead.
-// Head-on hits are left to the normal stop.
+// Head-on hits are left to TryMinorAxisNudge.
 // Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
 static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
 	f32 gradX;
@@ -8963,7 +8979,7 @@ static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ) 
 	slideX = moveX - (gradX * into);
 	slideZ = moveZ - (gradZ * into);
 	ratio = sqrtf((slideX * slideX) + (slideZ * slideZ)) / sqrtf((moveX * moveX) + (moveZ * moveZ));
-	// Nearly head-on: just stop like before.
+	// Nearly head-on: not a slide.
 	if (ratio < 0.17f) {
 		return 0;
 	}
@@ -8985,7 +9001,7 @@ static f32 TrySlideAlongSteepSlope(VehicleInstance *arg0, f32 moveX, f32 moveZ) 
 // When a grounded vehicle is blocked by a building (or anything else), keep only the X or Z part
 // of its movement so it slides along the wall. Building footprints are aligned to the map grid,
 // so their walls run along X or Z. The axis with the most movement is tried first, at full and
-// then half distance. Head-on hits are left to the normal stop.
+// then half distance. Head-on hits are left to TryMinorAxisNudge.
 // Returns the fraction of the movement that was kept (0 if the vehicle wasn't moved).
 static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
 	f32 absX;
@@ -9009,7 +9025,7 @@ static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
 		for (axis = 0; axis < 2; axis++) {
 			useX = ((axis == 0) == (absX >= absZ));
 			kept = ((useX ? absX : absZ) * scale) / moveLen;
-			// Nearly head-on: just stop like before.
+			// Nearly head-on: not a slide.
 			if (kept < 0.17f) {
 				continue;
 			}
@@ -9026,6 +9042,20 @@ static f32 TrySlideAlongAxis(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
 		}
 	}
 	return 0.0f;
+}
+
+// The original game's last resort for a blocked vehicle: half of its movement on the axis it moves least along. In a nearly
+// head-on hit that is almost no movement, but as it isn't stopped dead it keeps its speed, and can push past small snags.
+// Returns 1 if that worked.
+static s32 TryMinorAxisNudge(VehicleInstance *arg0, f32 moveX, f32 moveZ) {
+	if (((moveX < 0.0f) ? -moveX : moveX) >= ((moveZ < 0.0f) ? -moveZ : moveZ)) {
+		moveX = 0.0f;
+	} else {
+		moveZ = 0.0f;
+	}
+	SetVehiclePositionX(arg0, vehiclePrevX + (moveX * 0.5f));
+	SetVehiclePositionZ(arg0, vehiclePrevZ + (moveZ * 0.5f));
+	return CheckVehicleCollision(arg0, 1) == 0;
 }
 
 // When a grounded vehicle is blocked, keep this frame's turning (at the previous position) so the
