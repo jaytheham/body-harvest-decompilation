@@ -915,3 +915,22 @@ NTSC 8× alien demo at 3×, with everything above, against the last layout (two 
 ### Rejected - Coarse terrain from half the radius at 3× distance
 The coarse outer band began at half of the terrain's radius instead of three quarters.\
 On the NTSC 8× alien demo at 3×, GPU time fell from 53.69 to 52.99 ms/frame and presentation rose from 17.85 to 17.98 FPS, with CPU preparation unchanged. Left out because nearer hills visibly lose detail.
+
+### Control - GPU time by class at 3× terrain distance (NTSC 8× alien demo)
+One ROM for each class, which prepares everything but leaves the class's commands out of the display list. GPU time was 52.92 ms/frame with everything. Without the class it fell by: terrain 15.1 ms, walkers 7.3, other aliens 5.6, buildings 3.9, depth-tested effects 3.9, scanner 2.5, vehicles 2.4, water 1.5, shadows 1.1, trees 1.1, other effects 0.4.\
+- **The RDP always has work.** A timer sampled the RDP 2,000 times per second. It had read all of its commands in about 1% of the samples during a graphics task, so starting the next task's RSP part early would gain nothing.
+- **Hidden terrain.** In 40 dumped frames, 820 of the 1,089 terrain triangles drawn per frame had no visible pixel, with 53% of the scanline spans and 20% of the pixels.
+- **Nothing else is hidden by terrain here.** None of the aliens, walkers or buildings that were drawn was behind a hill.
+
+### Applied - Skip terrain and water behind hills
+`FindHiddenTerrain` (`CFE30.c`) goes outwards from the camera's tile over square rings of map corners, 3 to 12 tiles away, and keeps a 32-column skyline of the terrain along them. Quarters of blocks (2×2 tiles) that start at a ring and are wholly below its skyline, or beside the screen, are not drawn, and rows of vertices that only they use are not made. Squares of the water surface are tested the same way (`IsSquareBehindTerrain`). It needs 2× distance or more and is off in cutscenes, during earthquakes and terrain effects, and near the edge of the window.\
+On the NTSC 8× alien demo at 3×, GPU time fell from 52.92 to 49.05–49.06 ms/frame for the terrain (two boots) and by another 0.5 ms for the water. CPU time for terrain stayed the same (9.9 → 10.1 ms): the test costs about as much as the vertices and tiles it saves. Testing whole blocks finds about 60% as many triangles, single tiles about 15% more, and further rings little more.\
+The compiled test was run on a PC for 17,000 random views over the Greece map and four artificial ones: no visible terrain or water was hidden.
+
+### Applied - Draw terrain from near to far
+Blocks are queued from the camera's side outwards and texture batches are drawn in the order of their first tile, with each palette's together, so hidden pixels are mostly rejected instead of drawn over.\
+On the NTSC 8× alien demo at 3×, GPU time fell from 49.06 to 48.83 ms/frame with the block order and to 48.36–48.47 ms with the batch order as well. CPU time did not change.
+
+### Applied - Instruction cache layout searched for the hidden terrain test
+Same method as before, on traces of the new code.\
+NTSC 8× alien demo at 3×, with the two changes above, against the last layout (two boots each): presentation rose from 18.20–18.21 to 18.89–18.94 FPS, GPU time fell from 52.90–52.94 to 47.79 ms/frame, CPU preparation stayed at 48.95–48.99 ms (50.9 ms before the search), and no frame took over 69 ms. Normal builds have 9.7 KB of memory left in the menus on the Comet, down from about 18 KB.
