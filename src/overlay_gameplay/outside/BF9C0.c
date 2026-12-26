@@ -3679,6 +3679,23 @@ static s32 IsWaterVisible(s16 x, s16 z) {
 	return IsPointInsideCameraCone(x, z, eyeX, eyeZ, yaw);
 }
 
+/* Whether all of the terrain in a square of the water grid, from its corner with the lowest x and z, is above the
+ * water. No water can be seen there, and it has no waves. */
+static s32 IsWaterUnderground(s32 x, s32 z) {
+	s32 row, column;
+
+	x >>= 8;
+	z >>= 8;
+	for (row = z; row <= z + 2; row++) {
+		for (column = x; column <= x + 2; column++) {
+			if ((terrainHeightmap[row].col[column] & 0x3F) * 32 <= waterLevel) {
+				return FALSE;
+			}
+		}
+	}
+	return TRUE;
+}
+
 /* Draw water surfaces: textured quads with scrolling UV animation */
 // US func_800BA5B0_C9560
 void DrawVtxBufferWater(u8 arg0, s32 unused) {
@@ -3816,6 +3833,7 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 	tileScratch = waterZ % 0x1000;
 	texZBase = tileScratch * 4;
 
+	CacheCreateLines(vertexCursor, 81 * sizeof(Vtx)); /* the 9x9 grid, written in full */
 	for (row = 0; row < 9; row++) {
 		rowFlags = flags[row];
 
@@ -3886,6 +3904,10 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				for (column = 0; column < 8; column++) {
 					if ((flags[row][column] & flags[row][column + 1] &
 					     flags[row + 1][column] & flags[row + 1][column + 1]) & (2 | 4)) {
+						continue;
+					}
+					/* The squares around the eye and the player get here even if they are all land. */
+					if (IsWaterUnderground(columns[column].position, rows[row + 1].position)) {
 						continue;
 					}
 					/* The highest waves are a tenth of the greatest depth. */

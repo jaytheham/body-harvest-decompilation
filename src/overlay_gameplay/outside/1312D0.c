@@ -1582,7 +1582,7 @@ void func_80126B80_135B30(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s
 
 	vehicleCount = 0xFE + (x * 0); if (vehicleCount) {} /* Preserve the countdown register. */ entity.alien = &alienInstances[0xFE];
 	do {
-		if ((arg0 != entity.alien) && (func_8012235C_13130C((Unk8004D0F8 *)entity.alien) != 0)
+		if (ALIEN_SLOT_USED(vehicleCount) && (arg0 != entity.alien) && (func_8012235C_13130C((Unk8004D0F8 *)entity.alien) != 0)
 			&& ((func_80122320_1312D0((s32)entity.alien) == 0) || (func_80122320_1312D0((s32)arg0) == 0))
 			&& (entity.alien->positionX >= minX) && (entity.alien->positionX <= maxX) && (entity.alien->positionZ >= minZ) && (entity.alien->positionZ <= maxZ)) {
 			data.alien = &alienTypes[entity.alien->typeIndex];
@@ -2993,6 +2993,10 @@ void func_8012B26C_13A21C(void)
         index = 0xFF;
         while (alive && (index--))
         {
+          if (!ALIEN_SLOT_USED(index))
+          {
+            continue;
+          }
           entity.alien = &alienInstances[index];
           if ((((void *) projectile->unk24) == ((void *) entity.alien)) || (func_8012235C_13130C((Unk8004D0F8 *) entity.alien) == 0))
           {

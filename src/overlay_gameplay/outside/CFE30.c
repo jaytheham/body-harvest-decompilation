@@ -3186,6 +3186,7 @@ void func_800C978C_D873C(void) {
 						height4 = (GetTerrainHeightFixed(corner4.unk0, corner4.unk4) >> 8) + 1;
 					}
 
+					CacheCreateLines(vertexCursor, 5 * sizeof(Vtx)); /* all five written in full */
 					vertexCursor->v.ob[0] = (f32)corner1.unk0;
 					vertexCursor->v.ob[1] = (f32)corner1.unk2;
 					vertexCursor->v.ob[2] = (f32)corner1.unk4;
@@ -8715,6 +8716,7 @@ void func_800DB350_EA300(void) {
 	sp4 = D_80153BC8;
 	sp4 *= D_80153AB8.right.z;
 
+	CacheCreateLines(vertexCursor, 4 * sizeof(Vtx)); /* all four written in full */
 	vertexCursor->v.ob[0] = (s16)(s32)(D_80153BB8.x + temp_f0);
 	vertexCursor->v.ob[1] = (s16)(s32)(D_80153BB8.y + temp_f12);
 	vertexCursor->v.ob[2] = (s16)(s32)(D_80153BB8.z + temp_f14);
@@ -11698,6 +11700,7 @@ void func_800E6A38_F59E8(void)
 		zOff = (((f32) angle) * (1.0 / 32768.0)) * (radius + 20);
 
 		/* Store the first coordinate before advancing the vertex cursor. */
+		CacheCreateLines(vertexCursor, 6 * sizeof(Vtx)); /* all six written, but for the unused flag */
 		vtx0 = vertexCursor;
 		vtx0->v.ob[0] = (u16)baseX;
 		vertexCursor++;
@@ -13408,7 +13411,7 @@ static void RaiseTerrainSkyline(s32 distance) {
 void FindHiddenTerrain(u8 visible[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS], u8 hidden[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS],
 					   s32 firstX, s32 firstZ, s32 columns, s32 rows) {
 	HiddenView camera;
-	s16 firstOfRing[TERRAIN_MAX_WIDTH + 1]; /* the first quarter that starts at each ring, or 0 */
+	s16 firstOfRing[SKYLINE_LAST_RING + 2]; /* the first quarter that starts at each ring, or 0 */
 	s16 nextOfRing[TERRAIN_MAX_BLOCKS * 2 * QUARTERS_PER_ROW];
 	s32 distances[2][QUARTERS_PER_ROW];
 	/* How far forward and right the nearest corner of a quarter is: the sums of what x and z add. */
@@ -13483,6 +13486,9 @@ void FindHiddenTerrain(u8 visible[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS], u8 hi
 				if (ring < distance) {
 					ring = distance;
 				}
+				if (ring > SKYLINE_LAST_RING) {
+					ring = SKYLINE_LAST_RING + 1; /* keeps those that share a skyline in the map's order */
+				}
 				if (ring >= SKYLINE_FIRST_RING) {
 					quarter = (z * 2 + (i >> 1)) * QUARTERS_PER_ROW + x * 2 + (i & 1) + 1;
 					nextOfRing[quarter] = firstOfRing[ring];
@@ -13492,7 +13498,7 @@ void FindHiddenTerrain(u8 visible[TERRAIN_MAX_BLOCKS][TERRAIN_MAX_BLOCKS], u8 hi
 		}
 	}
 
-	for (ring = SKYLINE_FIRST_RING; ring <= TERRAIN_MAX_WIDTH; ring++) {
+	for (ring = SKYLINE_FIRST_RING; ring <= SKYLINE_LAST_RING + 1; ring++) {
 		if (ring <= SKYLINE_LAST_RING) {
 			RaiseTerrainSkyline(ring);
 			skyline = terrainView.skylines[ring];

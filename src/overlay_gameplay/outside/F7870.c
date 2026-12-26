@@ -364,6 +364,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1, const s16 *ground
 	depthSine = (f32)depth * sine;
 	widthCosine = (f32)width * cosine;
 
+	CacheCreateLines(vertexCursor, 5 * sizeof(Vtx)); /* all five written, but for the unused flag */
 	vertexCursor->v.ob[0] = (arg0->positionX + depthCosine + widthNegativeSine);
 	vertexCursor->v.ob[2] = (arg0->positionZ + depthSine + widthCosine);
 	vertexCursor->v.ob[1] = sampleHeight(vertexCursor->v.ob[0], vertexCursor->v.ob[2]);
