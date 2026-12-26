@@ -1003,9 +1003,11 @@ const char *GetResolutionLabel(void) {
 /*
  * The settings that don't fit in the first EEPROM byte: 0xA in the high nibble, the hi-res size in bits 2-3, and
  * the terrain distance in bits 0-1: 3 for 3x, 2 for adaptive. 0xA3 is what older builds write for 3x, and 0 means none
- * of these. Older builds read adaptive as 2x.
+ * of these. Older builds read adaptive as 2x. A high nibble of 0xB is for playing as Daisy; older builds ignore the byte.
  */
 #define EXTRA_SETTINGS_MARKER 0xA0
+#define EXTRA_SETTINGS_MARKER_MASK 0xE0
+#define EXTRA_SETTINGS_DAISY 0x10
 #define EXTRA_SETTINGS_TERRAIN_3X 0x03
 #define EXTRA_SETTINGS_TERRAIN_ADAPTIVE 0x02
 #define EXTRA_SETTINGS_TERRAIN_MASK 0x03
@@ -1018,6 +1020,9 @@ u8 PackExtraDisplaySettings(u16 settings) {
 	} else if (settings & DISPLAY_SETTING_TERRAIN_ADAPTIVE) {
 		packed |= EXTRA_SETTINGS_TERRAIN_ADAPTIVE;
 	}
+	if (settings & DISPLAY_SETTING_DAISY) {
+		packed |= EXTRA_SETTINGS_DAISY;
+	}
 	return packed != 0 ? (packed | EXTRA_SETTINGS_MARKER) : 0;
 }
 
@@ -1025,7 +1030,7 @@ u16 UnpackExtraDisplaySettings(u8 packed) {
 	u16 settings = 0;
 	s32 size = (packed >> 2) & 3;
 
-	if ((packed & 0xF0) != EXTRA_SETTINGS_MARKER) {
+	if ((packed & EXTRA_SETTINGS_MARKER_MASK) != EXTRA_SETTINGS_MARKER) {
 		return 0;
 	}
 	if (displaySettings & DISPLAY_SETTING_TERRAIN_2X) {
@@ -1037,6 +1042,9 @@ u16 UnpackExtraDisplaySettings(u8 packed) {
 	}
 	if ((displaySettings & DISPLAY_SETTING_HIRES) && size < HIRES_SIZE_COUNT) {
 		settings |= size << DISPLAY_SETTING_HIRES_SIZE_SHIFT;
+	}
+	if (packed & EXTRA_SETTINGS_DAISY) {
+		settings |= DISPLAY_SETTING_DAISY;
 	}
 	return settings;
 }

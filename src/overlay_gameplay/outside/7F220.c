@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "common.h"
+#include "core/animation_channels.h"
 #include "core/FD80.h"
 #include "core/linker_symbols.h"
 #include "core/world_tables.h"
@@ -875,6 +876,7 @@ void doOutsideGameplayLoop(void)
 		BossBenchmarkInput();
 #endif
 		sceneryScanGeneration++;
+		UpdatePlayerModel();
 		if ((gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) && (talkyIndex == (-1)))
 		{
 			currentControllerStates[0].button = 0;

@@ -5,6 +5,8 @@
 #include "linker/rom_assets.h"
 #include "core/animation_channels.h"
 #include "core/loader.h"
+#include "core/FD80.h"
+#include "linker/segmented_assets.h"
 
 void func_8000C790_D390(AnimChannelState *channels, s16 *arg1, s32 count) {
 	s32 index;
@@ -126,6 +128,126 @@ void func_8000CC3C_D83C(AnimChannelState *arg0, s32 arg1)
 		matrixCursor += 1;
 		func_8000C81C_D41C(sp3C, sp48, 0, val);
 	}
+}
+
+/*
+ * Daisy's model is the one that stands in the Alpha I on the Comet. Its 15 joints below the root are not quite Adam's:
+ * the hair has one, and the right hand has none. The matrices after them are for the weapon in that hand.
+ */
+#define DAISY_JOINTS 15
+#define DAISY_TORSO 6 /* matrix indices */
+#define DAISY_UPPER_ARM 13
+#define DAISY_LOWER_ARM 14
+#define DAISY_HAND 15
+#define DAISY_WEAPON 16
+#define DAISY_MODEL_LIST SEGMENT_ADDR(DAISY_MODEL_SEGMENT, 0xF650)
+#define DAISY_LEG_LENGTH 124.0f
+#define ADAM_LEG_LENGTH 132.0f
+#define ADAM_BARE_HAND 0x01001B50 /* the "weapon" for none */
+#define JOINT_MATRIX(index) SEGMENT_ADDR(7, (index) * sizeof(Mtx))
+#define G_CC_PLAYER_PLAIN PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0 /* untextured parts of the player models */
+
+typedef struct DaisyJoint {
+	s8 source; /* Adam's joint that turns it, or 0 for none */
+	s8 x, y, z;
+	s8 seated; /* how far it is bent forward when driving, in 1/256 turns */
+} DaisyJoint;
+
+static const DaisyJoint daisyJoints[DAISY_JOINTS + 1] = {
+	{ 1, -13, -6, -4, 42 }, { 2, -3, -52, -1, -26 }, { 3, -5, -66, -2, 0 }, /* legs */
+	{ 4, 11, -2, -5, 42 }, { 5, 5, -55, 0, -26 }, { 6, 5, -68, -2, 0 },
+	{ 7, 0, 14, 0, 0 }, { 8, 0, 46, -4, 0 }, { 9, 1, 23, 1, 0 }, { 0, 0, 0, -14, 0 }, /* torso, neck, head, hair */
+	{ 13, 17, 39, -7, 14 }, { 14, 6, -28, 3, 44 }, { 15, 7, -28, 21, 0 }, /* left arm */
+	{ 10, -17, 41, -5, 14 }, { 11, -5, -31, 0, 44 }, { 12, -7, -28, 21, 0 }, /* right arm */
+};
+
+f32 GetPlayerHipHeight(f32 adamHeight) {
+	return (loadedPlayerModel == PLAYER_MODEL_DAISY) ? adamHeight * (DAISY_LEG_LENGTH / ADAM_LEG_LENGTH) : adamHeight;
+}
+
+/* With no channels, seated. */
+static void PoseDaisy(AnimChannelState *channels) {
+	const DaisyJoint *joint;
+	s32 offset[3];
+	s16 rotation[3];
+
+	for (joint = daisyJoints; joint < &daisyJoints[DAISY_JOINTS + 1]; joint++) {
+		offset[0] = joint->x << 16;
+		offset[1] = joint->y << 16;
+		offset[2] = joint->z << 16;
+		rotation[0] = rotation[1] = rotation[2] = 0;
+		if (channels == NULL) {
+			rotation[2] = -joint->seated << 8;
+		} else if (joint->source != 0) {
+			rotation[0] = channels[joint->source].unk2 * 8;
+			rotation[1] = channels[joint->source].unk4 * 8;
+			rotation[2] = channels[joint->source].unk0 * 8;
+		}
+		func_8000C81C_D41C(offset, rotation, NULL, matrixCursor++);
+	}
+}
+
+static void DrawDaisy(void) {
+	gSPSegment(displayListCursor++, DAISY_MODEL_SEGMENT, K0_TO_PHYS(GetDaisyModelBase()));
+	gDPPipeSync(displayListCursor++);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
+	gDPSetCombineMode(displayListCursor++, G_CC_PLAYER_PLAIN, G_CC_PASS2);
+	gSPDisplayList(displayListCursor++, DAISY_MODEL_LIST);
+	gDPPipeSync(displayListCursor++);
+}
+
+/* The Comet's own models use the same segment. */
+static void RestoreDaisySegment(void) {
+	if (currentLevel == LEVEL_COMET) {
+		gSPSegment(displayListCursor++, DAISY_MODEL_SEGMENT, K0_TO_PHYS(D_8006AA70));
+	}
+}
+
+void PosePlayerModel(AnimChannelState *channels, s32 count) {
+	if (loadedPlayerModel == PLAYER_MODEL_DAISY) {
+		PoseDaisy(channels);
+	} else {
+		func_8000CC3C_D83C(channels, count);
+	}
+}
+
+void DrawPlayerModel(u32 weapon) {
+	if (loadedPlayerModel == PLAYER_MODEL_ADAM) {
+		gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_10031E0));
+	}
+	if (loadedPlayerModel != PLAYER_MODEL_DAISY) {
+		return;
+	}
+	DrawDaisy();
+	if (weapon != ADAM_BARE_HAND) {
+		gSPMatrix(displayListCursor++, JOINT_MATRIX(DAISY_TORSO), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+		gSPMatrix(displayListCursor++, JOINT_MATRIX(DAISY_UPPER_ARM), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+		gSPMatrix(displayListCursor++, JOINT_MATRIX(DAISY_LOWER_ARM), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+		gSPMatrix(displayListCursor++, JOINT_MATRIX(DAISY_HAND), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+		gSPMatrix(displayListCursor++, JOINT_MATRIX(DAISY_WEAPON), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+		gSPDisplayList(displayListCursor++, SEGMENT_ADDR(6, 0));
+		gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+	}
+	RestoreDaisySegment();
+}
+
+void DrawPlayerDriver(u8 *adam) {
+	s32 seat[3];
+
+	if (loadedPlayerModel != PLAYER_MODEL_DAISY) {
+		gSPDisplayList(displayListCursor++, adam);
+		return;
+	}
+	/* One of Adam's models starts at his hips and the other one at his feet. */
+	seat[0] = seat[2] = 0;
+	seat[1] = ((adam == D_9043D50) ? 148 : -3) << 16;
+	func_8000C81C_D41C(seat, NULL, NULL, matrixCursor);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
+	PoseDaisy(NULL);
+	DrawDaisy();
+	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
+	RestoreDaisySegment();
 }
 
 void func_8000CD54_D954(Unk8007F878_404 *arg0, AnimChannelState *arg1, u8 arg2) {

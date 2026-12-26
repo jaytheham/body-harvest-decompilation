@@ -1857,7 +1857,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	translation.x = 0;
 	translation.z = 0;
-	translation.y = (s32) (((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].posY * 65536.0f);
+	translation.y = (s32) (GetPlayerHipHeight(((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].posY) * 65536.0f);
 	rotation.unk0 = ((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk2 * 8;
 	rotation.unk2 = ((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk4 * 8;
 	rotation.unk4 = ((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].unk0 * 8;
@@ -1865,7 +1865,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
 	gSPSegment(displayListCursor++, 0x06, func_80012000_12C00(D_8009D260_185320[D_800E6A70]));
-	func_8000CC3C_D83C(D_800E6F00, 0x10);
+	PosePlayerModel((AnimChannelState *)D_800E6F00, 0x10);
 	switch (((Unk8007F878_D6AD8 *)D_800E6F00)->unk40C) {
 	case 4:
 		if ((((Unk8007F878_D6AD8 *)D_800E6F00)->channels[0].keyframeIndex >= 7) && (renderScaleIndex < 6)) {
@@ -1909,7 +1909,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 		}
 		break;
 	}
-	gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_10031E0));
+	DrawPlayerModel(D_8009D260_185320[D_800E6A70]);
 	gSPDisplayList(displayListCursor++, &D_80031230);
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);

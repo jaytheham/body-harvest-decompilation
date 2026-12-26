@@ -1899,7 +1899,7 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 
 			spAC.x = 0;
 			spAC.z = 0;
-			spAC.y = D_80157600.channels[0].posY * 65536.0f;
+			spAC.y = GetPlayerHipHeight(D_80157600.channels[0].posY) * 65536.0f;
 			spA4.unk0 = D_80157600.channels[0].unk2 * 8;
 			spA4.unk2 = D_80157600.channels[0].unk4 * 8;
 			spA4.unk4 = D_80157600.channels[0].unk0 * 8;
@@ -1940,12 +1940,12 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 				powerupTimer = 5;
 			}
 		}
-		if (gameInfoFlags & D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL) {
+		if ((gameInfoFlags & D_80052ACD_FLAG_USE_BLACK_ADAM_MODEL) && (loadedPlayerModel == PLAYER_MODEL_ADAM)) {
 			gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_50408F0));
 			return;
 		}
 
-		gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_10031E0));
+		DrawPlayerModel(D_8013E45C_14D40C[D_801575DC].modelDisplayList);
 	}
 }
 

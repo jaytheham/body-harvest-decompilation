@@ -832,7 +832,7 @@ void func_80097994_A6944(void) {
 	gSPSegment(displayListCursor++, 0x06, func_80011FAC_12BAC(&D_1001B50));
 	gSPSegment(displayListCursor++, 0x07, K0_TO_PHYS(matrixCursor));
 
-	func_8000CC3C_D83C(D_80157600.channels, 0x10);
+	PosePlayerModel(D_80157600.channels, 0x10);
 
 	{
 		Mtx *matrix;
@@ -845,7 +845,7 @@ void func_80097994_A6944(void) {
 		func_800039D0_45D0(NULL, NULL, (Unk80052B40 *)scale, (s32)matrix);
 	}
 
-	gSPDisplayList(displayListCursor++, K0_TO_PHYS(&D_10031E0));
+	DrawPlayerModel((u32)D_1001B50);
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 }

@@ -56,4 +56,13 @@ extern s32 D_8006AA64;
 extern u8 *D_8006AA68;
 extern s32 D_8006AA74;
 
+/* The player's model in memory (loader.c). */
+#define PLAYER_MODEL_ADAM 0
+#define PLAYER_MODEL_DAISY 1
+#define PLAYER_MODEL_NONE 2 /* about to be replaced */
+#define DAISY_MODEL_SEGMENT 13
+extern s32 loadedPlayerModel;
+void UpdatePlayerModel(void);
+s32 GetDaisyModelBase(void);
+
 #endif
