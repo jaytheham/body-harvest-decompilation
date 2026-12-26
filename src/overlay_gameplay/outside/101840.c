@@ -1109,10 +1109,38 @@ void func_800F54AC_10445C(Vec3f *arg0, Vec3f *arg1) {
 /* A single DrawLegs pass owns these two TMEM slots. Each material's
  * first texture starts at word 0 and its second starts at word 256. */
 static s32 activeLimbMaterial;
+/* Whether the limbs that are being drawn are in the camera's space, so that its place can be compared with theirs. */
+static s32 limbsInWorldSpace;
+
+/* The upper and lower parts of a walker's limb are ridges that are open underneath. Their insides can only be seen by an
+ * eye that is lower than the two bottom edges. near and far are the ends of one of those, and x and z the level
+ * direction that the limb lies in. */
+static s32 IsLimbInsideHidden(const Vtx *near, const Vtx *far, f32 x, f32 z) {
+	f32 length, eye, side;
+
+	if (!limbsInWorldSpace) {
+		return FALSE;
+	}
+	length = (far->v.ob[0] - near->v.ob[0]) * x + (far->v.ob[2] - near->v.ob[2]) * z;
+	eye = (viewEyeQuarterUnits * 4.0f - near->v.ob[0]) * x + (D_8016019C * 4.0f - near->v.ob[2]) * z;
+	side = length * (D_80160198 * 4.0f - near->v.ob[1]) - (far->v.ob[1] - near->v.ob[1]) * eye;
+	return (length < 0.0f) ? side < 0.0f : side > 0.0f;
+}
+
+/* DrawLegs leaves back-face culling on. Turn it off for a part whose inside may be seen, and on again after it. */
+static void SetLimbCulling(s32 on) {
+	if (on) {
+		gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
+	} else {
+		gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
+	}
+}
 
 void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 {
 	Vtx *vtx;
+	Vtx *corners;
+	s32 hidden;
   f32 sinA;
   f32 cosA;
   f32 sinB;
@@ -1376,16 +1404,32 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 
   gSP2Triangles(displayListCursor++, 3, 8, 5, 0, 4, 8, 3, 0);
   gSP2Triangles(displayListCursor++, 8, 9, 5, 0, 4, 9, 8, 0);
+  corners = &vtx[-14];
+  hidden = IsLimbInsideHidden(&corners[1], &corners[4], sinB, rawCosine * (1.0 / 32768.0));
+  if (!hidden) {
+    SetLimbCulling(FALSE);
+  }
   gSP2Triangles(displayListCursor++, 0, 1, 4, 0, 0, 4, 3, 0);
   gSP2Triangles(displayListCursor++, 0, 5, 2, 0, 0, 3, 5, 0);
+  if (!hidden) {
+    SetLimbCulling(TRUE);
+  }
   if (activeLimbMaterial != 0) {
 		gDPLoadMultiBlock(displayListCursor++, D_1013E80, 256, 1, 0, G_IM_SIZ_16b, 16, 16, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
 		activeLimbMaterial = 0;
 	}
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 
+  hidden = IsLimbInsideHidden(&corners[6], &corners[12], sinB, rawCosine * (1.0 / 32768.0));
+  if (!hidden) {
+    SetLimbCulling(FALSE);
+  }
   gSP2Triangles(displayListCursor++, 11, 10, 6, 0, 11, 6, 12, 0);
-  gSP2Triangles(displayListCursor++, 11, 10, 7, 0, 11, 10, 13, 0);
+  /* Facing outwards, unlike the original's. */
+  gSP2Triangles(displayListCursor++, 11, 7, 10, 0, 11, 13, 10, 0);
+  if (!hidden) {
+    SetLimbCulling(TRUE);
+  }
   vertexCursor = vtx;
 }
 
@@ -1396,6 +1440,9 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
  */
 void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	Vtx *vtx;
+	Vtx *corners;
+	s32 hidden;
+	f32 levelX, levelZ;
 	Vec3fComponents direction;
 	f32 sinAngle;
 	s32 x;
@@ -1744,8 +1791,18 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 	if (activeLimbMaterial != 1) {
 		gDPLoadMultiBlock(displayListCursor++, D_1014880, 0, 0, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
 	}
+	corners = &vtx[-19];
+	levelX = -rawCosine * (1.0 / 32768.0);
+	levelZ = sinAngle;
+	hidden = IsLimbInsideHidden(&corners[1], &corners[4], levelX, levelZ);
+	if (!hidden) {
+		SetLimbCulling(FALSE);
+	}
 	gSP2Triangles(displayListCursor++, 0, 1, 4, 0, 0, 4, 3, 0);
 	gSP2Triangles(displayListCursor++, 0, 3, 5, 0, 0, 5, 2, 0);
+	if (!hidden) {
+		SetLimbCulling(TRUE);
+	}
 	if (activeLimbMaterial != 1) {
 		gDPLoadMultiBlock(displayListCursor++, D_1014080, 256, 1, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16,
 		0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -1755,16 +1812,26 @@ void func_800F63D0_105380(s32 *start, s32 *joint, s32 *end, u8 effectType) {
 
 	gSP2Triangles(displayListCursor++, 18, 6, 8, 0, 18, 8, 7, 0);
 	gSP2Triangles(displayListCursor++, 18, 7, 6, 0, 6, 7, 8, 0);
-	gSP2Triangles(displayListCursor++, 11, 14, 12, 0, 11, 12, 9, 0);
-	gSP2Triangles(displayListCursor++, 9, 12, 13, 0, 9, 13, 10, 0);
-	gSP2Triangles(displayListCursor++, 14, 15, 12, 0, 13, 12, 15, 0);
-	gSP2Triangles(displayListCursor++, 14, 17, 15, 0, 13, 15, 16, 0);
+	hidden = IsLimbInsideHidden(&corners[11], &corners[14], levelX, levelZ) &&
+		IsLimbInsideHidden(&corners[14], &corners[17], levelX, levelZ);
+	if (!hidden) {
+		SetLimbCulling(FALSE);
+	}
+	/* Facing outwards, unlike the original's. */
+	gSP2Triangles(displayListCursor++, 11, 12, 14, 0, 11, 9, 12, 0);
+	gSP2Triangles(displayListCursor++, 9, 13, 12, 0, 9, 10, 13, 0);
+	gSP2Triangles(displayListCursor++, 14, 12, 15, 0, 13, 15, 12, 0);
+	gSP2Triangles(displayListCursor++, 14, 15, 17, 0, 13, 16, 15, 0);
+	if (!hidden) {
+		SetLimbCulling(TRUE);
+	}
 	vertexCursor = vtx;
 }
 
 void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 {
 	Vtx *vtx;
+  s32 hidden;
   Vec3fComponents direction;
   f32 scaledDirection[3];
   f32 sinAngle;
@@ -2007,8 +2074,16 @@ void func_800F7790_106740(s32 *arg0, u32 arg1, s32 *arg2, u8 arg3)
 	}
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, 1, G_ON);
 
-  gSP2Triangles(displayListCursor++, 6, 9, 7, 0, 6, 7, 4, 0);
-  gSP2Triangles(displayListCursor++, 4, 7, 8, 0, 4, 8, 5, 0);
+  hidden = IsLimbInsideHidden(&vtx[-4], &vtx[-1], -rawCosine * (1.0 / 32768.0), sinAngle);
+  if (!hidden) {
+    SetLimbCulling(FALSE);
+  }
+  /* Facing outwards, unlike the original's. */
+  gSP2Triangles(displayListCursor++, 6, 7, 9, 0, 6, 4, 7, 0);
+  gSP2Triangles(displayListCursor++, 4, 8, 7, 0, 4, 5, 8, 0);
+  if (!hidden) {
+    SetLimbCulling(TRUE);
+  }
   work.packet = displayListCursor++; gDPPipeSync(work.packet);
   work.packet = displayListCursor++; gSPTexture(work.packet, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF);
   if (arg1) {}
@@ -2199,8 +2274,11 @@ void func_800F8B24_107AD4(s32 arg0) {
 	gSPLightColor(displayListCursor++, LIGHT_2, 0x808080FF);
 
 	if (((walker->limbs[0].unk22 == 2) || (walker->limbs[0].unk22 == 4) || (walker->limbs[0].unk22 == 8)) ? 1 : 0) {
+		limbsInWorldSpace = FALSE;
 		func_800F842C_1073DC(arg0);
 	}
+	/* The camera's place is not kept up in cutscenes. */
+	limbsInWorldSpace = walker->limbs[0].unk22 != 0x10 && cullDisabled == 0;
 
 	if (walker->limbs[0].unk22 == 0x10) {
 		AlienInstance *alien;
@@ -2480,7 +2558,7 @@ void DrawLegs(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
 	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH);
-	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH | G_CULL_BACK);
 	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
 	gDPSetColorDither(displayListCursor++, G_CD_BAYER);
 	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
