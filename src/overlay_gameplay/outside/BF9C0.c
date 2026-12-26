@@ -2504,6 +2504,18 @@ static s32 SortTerrainTextureBatches(const TerrainTextureBatch *batches, u8 orde
 	return count;
 }
 
+/* The display list is written in full, so its cache lines are created just ahead of the cursor instead of being
+ * read from memory. Less than TERRAIN_LIST_MARGIN bytes of commands may be written between two uses, whose
+ * lines are then all created. The last ones reach at most TERRAIN_LIST_MARGIN + TERRAIN_LIST_STEP bytes past
+ * the end, into the unused part of the list. */
+#define TERRAIN_LIST_MARGIN 136
+#define TERRAIN_LIST_STEP 256
+#define CREATE_TERRAIN_LIST_LINES(gfx, created) \
+	if ((s32)(created) - (s32)(gfx) < TERRAIN_LIST_MARGIN) { \
+		CacheCreateLines((void *)(created), TERRAIN_LIST_STEP); \
+		(created) += TERRAIN_LIST_STEP; \
+	}
+
 void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	TerrainDrawTile *tiles = queue->tiles;
 	TerrainDrawTile *tile, *nextTile;
@@ -2520,7 +2532,9 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	Gfx selectTile, topRightFirst, topLeftFirst, snake;
 	Gfx *gfx = displayListCursor;
 	Gfx *load;
+	u32 created = ((u32)gfx + 15) & ~15; /* end of the list's created cache lines */
 
+	CREATE_TERRAIN_LIST_LINES(gfx, created);
 	gDPTileSync(gfx++);
 	for (i = 0; i < G_TX_LOADTILE; i++) {
 		gfx = SetTerrainTileDescriptor(gfx, i);
@@ -2540,6 +2554,7 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 	for (i = 0; i < batchCount; i++) {
 		texture = order[i];
 		index = batches[texture].first;
+		CREATE_TERRAIN_LIST_LINES(gfx, created);
 		if (loadedPalette != texture / TERRAIN_TEXTURES_PER_PALETTE) {
 			loadedPalette = texture / TERRAIN_TEXTURES_PER_PALETTE;
 			gDPLoadTLUT_pal256(gfx++, K0_TO_PHYS(&terrainCMAP[loadedPalette * 512]));
@@ -2563,6 +2578,7 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 		do {
 			vertex = tile->vertex;
 			if (tile->flags & TERRAIN_TILE_COARSE) {
+				CREATE_TERRAIN_LIST_LINES(gfx, created);
 				state = tile->flags & TERRAIN_TILE_STATE_MASK;
 				if (state != tileState) {
 					if (state == TERRAIN_TILE_STATE_MASK && !loadTileSet) {
@@ -2587,6 +2603,7 @@ void DrawTerrainTextureBatches(TerrainDrawQueue *queue, Vtx *vertices) {
 			count = 0;
 			triangles = 0;
 			do {
+				CREATE_TERRAIN_LIST_LINES(gfx, created);
 				state = tile->flags & TERRAIN_TILE_STATE_MASK;
 				if (state != tileState) {
 					if (state == TERRAIN_TILE_STATE_MASK && !loadTileSet) {
