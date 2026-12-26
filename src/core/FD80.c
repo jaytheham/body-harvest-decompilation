@@ -68,6 +68,8 @@ static void *FindFreeFramebuffer(s32 taskIndex) {
 	return NULL;
 }
 
+#define GAME_STACK_OFFSET 0xB50 /* see osCreateThread for gameThread */
+
 /* Defined here for codegen (IDO shares a %hi across a variable's offsets only when it is
  * defined in the same file); commons_2.c holds the variable. Made common symbols before linking
  * (common_symbols.txt), as the original link had them. */
@@ -377,7 +379,9 @@ void InitVideoAndStartThreads(void *arg0) {
 	osCreateThread(&graphicsThread, 6, func_8000F6B0_102B0, arg0, &D_8005CF68, 8);
 	gameThread.next = NULL;
 	gameThread.queue = NULL;
-	osCreateThread(&gameThread, 3, GameThreadMain, arg0, &D_80064F70, 4);
+	/* The stack starts below its end, at a data cache offset where the frames of the outdoor code share the fewest lines
+	 * with the variables it uses. The deepest call found uses 6 KB of the 32 KB. */
+	osCreateThread(&gameThread, 3, GameThreadMain, arg0, &D_8005CF70[sizeof(D_8005CF70) - GAME_STACK_OFFSET], 4);
 	controllerThread.next = NULL;
 	controllerThread.queue = NULL;
 	osCreateThread(&controllerThread, 7, func_80002EF8_3AF8, arg0, &D_80066780, 5);
