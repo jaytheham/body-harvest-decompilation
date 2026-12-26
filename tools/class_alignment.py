@@ -35,7 +35,7 @@ CACHE_PHASE = {"gameplay_buffers": ("_coreSegmentBssStart", 0x670)}
 # outgrows that, the padding would be most of a cache, so the class just follows on (see tools/link_order.py).
 ICACHE_SIZE = 0x4000
 MAX_CODE_PAD = 0x2800
-CODE_PHASE = dict.fromkeys(("gameplay_frontend", "gameplay_outside", "gameplay_inside"), 0x3BF0) # one entry address
+CODE_PHASE = dict.fromkeys(("gameplay_frontend", "gameplay_outside", "gameplay_inside"), 0x3F30) # one entry address
 
 # Offset of the outside gameplay overlay's data from the start of core's BSS, modulo the 8 KiB data
 # cache. Chosen by measuring the Greece demo of the EU build on hardware; both builds use it, since

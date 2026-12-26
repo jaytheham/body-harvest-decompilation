@@ -934,3 +934,51 @@ On the NTSC 8× alien demo at 3×, GPU time fell from 49.06 to 48.83 ms/frame wi
 ### Applied - Instruction cache layout searched for the hidden terrain test
 Same method as before, on traces of the new code.\
 NTSC 8× alien demo at 3×, with the two changes above, against the last layout (two boots each): presentation rose from 18.20–18.21 to 18.89–18.94 FPS, GPU time fell from 52.90–52.94 to 47.79 ms/frame, CPU preparation stayed at 48.95–48.99 ms (50.9 ms before the search), and no frame took over 69 ms. Normal builds have 9.7 KB of memory left in the menus on the Comet, down from about 18 KB.
+
+### Control - What outdoor frames wait for at 3× (NTSC 8× alien demo)
+With CPU preparation at 49.0 ms/frame and GPU time at 47.8 ms, the demo still ran at 18.9 FPS instead of 19.94. Every wait of the CPU was for a graphics task, and in 15 to 25% of the frames the GPU had finished a frame 4 to 8 ms before the next one was ready, so the two took turns waiting. About 1 ms of GPU time per frame was lost this way.
+
+### Applied - Send the scene to the GPU before the simulation runs
+`DrawScene` hands the scene's display list to the scheduler as its own graphics task (`SubmitSceneTask`), and the rest of the frame (scanner, HUD and text) follows as a second task when the simulation is done. It needs a free framebuffer and 320×240.\
+NTSC 8× alien demo at 3×, with the next change in both builds: presentation rose from 19.14 to 19.28–19.31 FPS, and CPU preparation from 49.7 to 50.1 ms/frame, because the RDP now shares RDRAM with the terrain code.\
+A build that paused around the simulation compared all of the memory that the scene's list refers to (4,000–8,400 pieces) in 74 frames of the demo: nothing in it changes while the simulation runs. The state of the RDP and RSP at each command of the second task matches the old single list.
+
+### Applied - Carry a late start over to the next frame
+A frame that starts a retrace late now makes the next one due one retrace earlier, instead of both waiting for three fields from their own start. The average stays at or below the cap.\
+NTSC 8× alien demo at 3×: 18.92 → 18.99 FPS alone, and 19.10 → 19.14 with the savings below.
+
+### Applied - Do not draw the driver of a closed vehicle from behind
+The vehicle that the player drives drew a driver of 302 triangles, even in the trucks that hide him from most sides. `tools/driver_visibility.py` finds the directions from which a vehicle's body covers him (`driver_visibility.inc.h`): two Greek trucks and one American vehicle have some.\
+NTSC 8× alien demo at 3×: GPU time 47.79 → 47.25 ms/frame.
+
+### Applied - Skip water squares under land
+The squares of the water surface around the camera and the player were always drawn. Those whose nine corners are all above the water are now left out.\
+NTSC 8× alien demo at 3×: GPU time 47.25 → 47.15 ms/frame.
+
+### Applied - Back-face culling for walker limbs
+Walker limbs were drawn from both sides. The closed knee parts now always cull their back faces, and the upper and lower parts, which are open underneath, do when the camera is above their bottom edges.\
+NTSC 8× alien demo at 3×: GPU time 47.15 → 45.53 ms/frame. The change can be seen in at most a few pixels: about 250 of 153,600 in two crowded frames, mostly at the open ends of the feet.
+
+### Applied - Game thread stack moved in the data cache
+The game thread's stack starts 0xB50 bytes lower, where the outdoor code's stack frames share fewer data cache lines with the variables it uses. The offset comes from replaying traces through a model of the data cache.\
+NTSC 8× alien demo at 3×: CPU preparation 51.48 → 50.17 ms/frame.
+
+### Applied - Create cache lines for more vertices, skip free alien slots
+`CacheCreateLines` before the vertices of ground splashes, flat effects, entity shadows and the water, and `ALIEN_SLOT_USED` in two loops over all 255 slots for shots.\
+NTSC 8× alien demo at 3×: CPU preparation 50.17 → 49.68 ms/frame.
+
+### Rejected - Smoke sprites without their empty border
+Crop the empty outer texels of the smoke texture and skip sprites that are too faint to see.\
+NTSC 8× alien demo at 3×: GPU time 47.15 ms/frame before and after.
+
+### Rejected - Hints for the audio sample buffer lookup
+Remember which buffer each 1 KB of sample ROM was last found in.\
+NTSC 8× alien demo at 3×: CPU preparation 49.68 → 49.95 ms/frame.
+
+### Rejected - Other data cache phases for the overlay's data and the gameplay buffers
+`DATA_PHASE` 0xE40, `CACHE_PHASE` 0x1B20 and a stack offset of 0xBD0, the best set in the data cache model.\
+NTSC 8× alien demo at 3×: CPU preparation 50.00–50.12 ms/frame against 50.09 ms.
+
+### Applied - Instruction cache layout searched for the split frame and its savings
+Same method as before. The gameplay overlays' code now starts at index 0x3F30 (`CODE_PHASE`), because core outgrew the old start in normal builds.\
+NTSC 8× alien demo at 3×, with everything above, against the last layout (two boots each): presentation rose from 18.89–18.94 to 19.52–19.54 FPS, CPU preparation fell from 48.95–48.99 to 47.14–47.18 ms/frame and GPU time from 47.79 to 44.57–44.62 ms. Frames over 52 ms fell from 244–282 to 149–153 of 600. The Greece boss benchmark at 2× did not change (17.59 → 17.63 FPS, GPU time 52.9 ms), measured before the last search.
