@@ -2287,6 +2287,48 @@ void func_80100638_10F5E8(u8 arg0, u8 arg1) {
 	D_80159320 |= 0x800000;
 }
 
+/* The directions from which a vehicle's body hides its driver (tools/driver_visibility.py). Bit n of hiddenFrom is for
+ * cameras that are n to n + 1 sectors of 11.25 degrees from the model's x axis towards its z axis. */
+typedef struct {
+	u32 model;
+	u32 hiddenFrom;
+} DriverVisibility;
+
+static const DriverVisibility driverVisibility[] = {
+#include "overlay_gameplay/outside/driver_visibility.inc.h"
+};
+
+#define DRIVER_NEAREST_CAMERA 200 /* the distances that the table was made for */
+
+/* body is the vehicle's matrix. */
+static s32 IsDriverHidden(const VehicleInstance *vehicle, u32 model, const Mtx *body) {
+	f32 x, y, z, sideways, ahead;
+	s32 i;
+
+	for (i = 0; driverVisibility[i].model != model; i++) {
+		if (i == ARRAY_COUNT(driverVisibility) - 1) {
+			return FALSE;
+		}
+	}
+	if (cullDisabled != 0) {
+		return FALSE; /* the camera's place is not kept up in cutscenes */
+	}
+	x = viewEyeQuarterUnits * 4.0f - vehicle->positionX;
+	y = D_80160198 * 4.0f - vehicle->positionY;
+	z = D_8016019C * 4.0f - vehicle->positionZ;
+	if (x * x + y * y + z * z < (f32)(DRIVER_NEAREST_CAMERA * DRIVER_NEAREST_CAMERA)) {
+		return FALSE;
+	}
+	/* The matrix's first and third rows, from its whole parts and fractions. */
+	sideways = (s32)((body->m[0][0] & 0xFFFF0000) | ((u32)body->m[2][0] >> 16)) * x +
+		(s32)((body->m[0][0] << 16) | (body->m[2][0] & 0xFFFF)) * y +
+		(s32)((body->m[0][1] & 0xFFFF0000) | ((u32)body->m[2][1] >> 16)) * z;
+	ahead = (s32)((body->m[1][0] & 0xFFFF0000) | ((u32)body->m[3][0] >> 16)) * x +
+		(s32)((body->m[1][0] << 16) | (body->m[3][0] & 0xFFFF)) * y +
+		(s32)((body->m[1][1] & 0xFFFF0000) | ((u32)body->m[3][1] >> 16)) * z;
+	return driverVisibility[i].hiddenFrom >> ((u16)(0x4000 - Atan2s(ahead, sideways)) >> 11) & 1;
+}
+
 // US func_8010065C_10F60C
 void DisplayVehicles(s32 arg0) {
 	s32 index;
@@ -2298,6 +2340,7 @@ void DisplayVehicles(s32 arg0) {
 	void (*updateMtx)(s32);
 	VehicleInstance *vehicle;
 	Unk8013FDA8Entry *shadowPart;
+	Mtx *bodyMatrix;
 	u8 *model;
 
 	D_801592C0 = D_80031120_31D20;
@@ -2463,6 +2506,7 @@ void DisplayVehicles(s32 arg0) {
 				gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 			} else {
 				func_800FFD28_10ECD8(vehicle);
+				bodyMatrix = matrixCursor - 1;
 
 				if (((currentLevel == LEVEL_SIBERIA) && ((vehicle->typeIndex == VEHICLE_SIBERIA_COMBINE) || (vehicle->typeIndex == VEHICLE_SIBERIA_SCUD_LAUNCHER))) ||
 					(vehicle->typeIndex == VEHICLE_ALPHA_I)) {
@@ -2474,7 +2518,8 @@ void DisplayVehicles(s32 arg0) {
 					gSPDisplayList(displayListCursor++, type->modelDL);
 				}
 
-				if ((type->typeFlags & 0x01000000) && (vehicle == D_80052B34)) {
+				if ((type->typeFlags & 0x01000000) && (vehicle == D_80052B34) &&
+					!IsDriverHidden(vehicle, type->modelDL, bodyMatrix)) {
 					D_80052B40.unk0 = type->driverOffsetX * 2;
 					D_80052B40.unk2 = type->driverOffsetY * 2;
 					D_80052B40.unk4 = type->driverOffsetZ * 2;
