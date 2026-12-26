@@ -20,7 +20,9 @@ s32 func_8007FB08_8EAB8(u8 arg0, u8 arg1);
 s32 func_80080D98_8FD48(u8 arg0, u8 arg1);
 s32 func_8007B9CC_8A97C(u8 arg0);
 void DrawComplexObjectShadows(void);
-void DrawComplexObjects(void);
+#define ALIENS_NOT_DRAWN (-1) /* for DrawComplexObjects, without a call of DrawPlainAliens before it */
+s32 DrawPlainAliens(void);
+void DrawComplexObjects(s32 left);
 s32 func_80082A98_91A48(u8 arg0);
 s32 func_800828F0_918A0(u8 arg0, u16 arg1, u16 arg2);
 s32 func_80082B30_91AE0(u8 arg0);

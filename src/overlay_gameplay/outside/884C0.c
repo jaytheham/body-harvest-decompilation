@@ -1568,31 +1568,39 @@ void DrawComplexObjectShadows(void)
 	}
 }
 
-// US func_8007C044_8AFF4
-void DrawComplexObjects(void) {
+/* Lit and reflective types take the lights from what is drawn before them, and types with a shield have
+ * translucent parts, which have to come after the opaque scenery behind them. */
+#define ALIEN_TYPE_NOT_PLAIN (0x10000 | 0x40000 | 0x200000)
+
+/* The types whose models are not plain although their flags do not say so, one bit for each type. */
+static const u32 notPlainTypes[LEVEL_COMET][2] = {
+	{ 0, 0 }, /* Greece */
+	{ 1 << 0x10, (1 << (0x24 - 32)) | (1 << (0x2E - 32)) }, /* Java: translucent parts */
+	{ 0, 1 << (0x2D - 32) }, /* America: a reflective part */
+	{ (1 << 0x05) | (1 << 0x15) | (1 << 0x16), 1 << (0x24 - 32) }, /* Siberia: 0x15 and 0x16 reflective, the others translucent */
+	{ 1 << 0x08, (1 << (0x21 - 32)) | (1 << (0x2E - 32)) }, /* Comet: a reflective part */
+};
+
+static s32 IsPlainAlienType(s32 type) {
+	return !(alienTypes[type].flags & ALIEN_TYPE_NOT_PLAIN) &&
+		!((notPlainTypes[currentLevel - LEVEL_GREECE][type >> 5] >> (type & 31)) & 1);
+}
+
+#define PLAIN_ALIENS 0
+#define OTHER_ALIENS 1
+#define ALL_ALIENS 2
+
+/* What is still to be drawn after a call of DrawListedAliens. */
+#define ALIENS_LEFT 1
+#define HUMANS_LEFT 2
+#define HCUS_LEFT 4
+
+static s32 DrawListedAliens(s32 which) {
 	s32 i;
-	s16 animIndex;
-	s16 drewType1 = 0;
-	s16 drewType2Or20 = 0;
-	Unk80052B40 rotation;
-	AlienRenderScales scales;
-	Unk80052B40 smallScale;
-	Unk80052B40 fullScale;
-	Unk80052B40 position;
+	s32 left = 0;
+	s32 typeNumber;
 	u8 alienId;
 	f32 four = 4.0f;
-	s32 swappedTexture;
-	s32 lod;
-	f32 distance;
-	s16 colorOffset;
-	s32 typeNumber;
-	s32 drawId; /* Current human state, then the final model ID. */
-
-	rotation = D_8013C244_14B1F4;
-	scales = D_8013C24C_14B1FC;
-	smallScale = D_8013C260_14B210;
-	fullScale = D_8013C268_14B218;
-	swappedTexture = 0;
 
 	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
@@ -1622,13 +1630,20 @@ void DrawComplexObjects(void) {
 
 			alienInstances[alienId].flags |= ALIEN_FLAG_IN_VIEW;
 			if (typeNumber == 1) {
-				drewType1 = 1;
+				left |= HUMANS_LEFT;
 				continue;
 			}
 
 			if ((typeNumber == 2) || (typeNumber == 0x20)) {
-				drewType2Or20 = 1;
+				left |= HCUS_LEFT;
 				continue;
+			}
+
+			if (which != ALL_ALIENS) {
+				if (IsPlainAlienType(typeIndex) != (which == PLAIN_ALIENS)) {
+					left |= ALIENS_LEFT;
+					continue;
+				}
 			}
 
 			if (alienTypes[typeIndex].flags & 0x200000) {
@@ -1639,8 +1654,6 @@ void DrawComplexObjects(void) {
 				gSPLightColor(displayListCursor++, LIGHT_2, 0x808080FF);
 			}
 
-			if (rotation.unk0) { }
-			if (rotation.unk2) { }
 			if (alienTypes[typeIndex].flags & 0x10000) {
 				gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 			}
@@ -1670,8 +1683,74 @@ void DrawComplexObjects(void) {
 	}
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	return left;
+}
 
-	if (drewType1 != 0) {
+/* Draw the opaque aliens ahead of the walker legs and the scenery. The nearest models are usually aliens, and
+ * the pixels of whatever is behind them are then rejected instead of drawn and covered. Returns what
+ * DrawComplexObjects has to draw. */
+s32 DrawPlainAliens(void) {
+	s32 left;
+
+	gDPPipeSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, G_CULL_BOTH | G_TEXTURE_GEN);
+	gSPSetGeometryMode(displayListCursor++, G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH | G_CULL_BACK);
+	gDPSetCycleType(displayListCursor++, G_CYC_2CYCLE);
+	gDPSetColorDither(displayListCursor++, G_CD_BAYER);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetTextureLOD(displayListCursor++, G_TL_TILE);
+	gDPSetTextureFilter(displayListCursor++, G_TF_BILERP);
+
+	left = DrawListedAliens(PLAIN_ALIENS);
+
+	/* The legs' texture has no palette. */
+	gDPPipeSync(displayListCursor++);
+	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
+	return left;
+}
+
+// US func_8007C044_8AFF4
+/* Draw the aliens that DrawPlainAliens left, or all of them if it was not called, and the humans. */
+void DrawComplexObjects(s32 left) {
+	s32 i;
+	s16 animIndex;
+	Unk80052B40 rotation;
+	AlienRenderScales scales;
+	Unk80052B40 smallScale;
+	Unk80052B40 fullScale;
+	Unk80052B40 position;
+	u8 alienId;
+	f32 four = 4.0f;
+	s32 swappedTexture;
+	s32 lod;
+	f32 distance;
+	s16 colorOffset;
+	s32 typeNumber;
+	s32 drawId; /* Current human state, then the final model ID. */
+
+	rotation = D_8013C244_14B1F4;
+	scales = D_8013C24C_14B1FC;
+	smallScale = D_8013C260_14B210;
+	fullScale = D_8013C268_14B218;
+	swappedTexture = 0;
+
+	if (left == ALIENS_NOT_DRAWN) {
+		left = DrawListedAliens(ALL_ALIENS);
+	} else if (left & ALIENS_LEFT) {
+		DrawListedAliens(OTHER_ALIENS);
+	}
+
+	/* The buildings may have changed all of this. */
+	gDPPipeSync(displayListCursor++);
+	gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
+	gDPSetTextureLUT(displayListCursor++, G_TT_RGBA16);
+	gDPSetRenderMode(displayListCursor++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
+	gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_PASS2);
+	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+
+	if (left & HUMANS_LEFT) {
 		gDPPipeSync(displayListCursor++);
 		gSPClearGeometryMode(displayListCursor++, G_CULL_BACK);
 		gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
@@ -1809,7 +1888,7 @@ void DrawComplexObjects(void) {
 	gDPPipeSync(displayListCursor++);
 	gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
 
-	if (drewType2Or20 != 0) {
+	if (left & HCUS_LEFT) {
 		gSPDisplayList(displayListCursor++, (Gfx *)D_80031230);
 		gDPSetTextureImage(displayListCursor++, G_IM_FMT_IA, G_IM_SIZ_16b, 16, K0_TO_PHYS(&D_503CF60[(((u32)D_80052A8C % 7) << 1) << 8]));
 		gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);

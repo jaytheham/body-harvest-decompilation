@@ -445,6 +445,7 @@ void DrawScene(void)
 {
 	s32 saved[3];
 	s32 offset;
+	s32 aliensLeft = ALIENS_NOT_DRAWN;
 #ifdef SC64_TRACE_CPU_SPLIT
 	u32 terrainStart;
 #endif
@@ -482,6 +483,12 @@ void DrawScene(void)
 	if (D_80052ACB == 2)
 	{
 		return;
+	}
+
+	/* A boss may be translucent, and has no scenery behind it. */
+	if (D_80052ACA != GAME_PHASE_BOSS)
+	{
+		aliensLeft = DrawPlainAliens();
 	}
 
 	DrawLegs();
@@ -565,7 +572,7 @@ void DrawScene(void)
 		return;
 	}
 
-	DrawComplexObjects();
+	DrawComplexObjects(aliensLeft);
 
 	if (D_80052ACB == 2)
 	{
