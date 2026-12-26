@@ -6,7 +6,7 @@ void InitVideoAndStartThreads(void *);
 void StartLoadingThread(void (*arg0)(void *));
 void StopLoadingThread(void);
 void CreateMessageQueues(void);
-void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer);
+void func_8000F478_10078(BhGfxTask *arg0);
 void ReadAudioRomData(s32 arg0, void *arg1, s32 arg2);
 void InitTextAndViFeatures(void);
 void func_8000F6B0_102B0(void *);
@@ -27,6 +27,7 @@ extern s32 showFpsEnabled;
 
 /* Outdoor terrain distance, saved globally and limited by available RDRAM. */
 extern s32 terrainDistanceMultiplier;
+s32 SubmitSceneTask(void);
 extern volatile u32 sc64GpuTicks; /* sched.c: total time that graphics tasks have taken */
 #define TERRAIN_DISTANCE_MAX 3
 #define TERRAIN_DISTANCE_ADAPTIVE TERRAIN_DISTANCE_MAX /* GetTerrainDistanceSetting's value after 1x to 3x */
@@ -66,6 +67,7 @@ extern u64 D_8005BB50;
 extern u64 D_8005BF58;
 extern u64 D_8005C760;
 extern u64 D_8005CF68;
+extern u8 D_8005CF70[0x8000]; /* the game thread's stack */
 extern u64 D_80064F70;
 extern u64 D_80065F78;
 extern u64 D_80066780;

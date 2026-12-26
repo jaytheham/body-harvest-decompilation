@@ -457,15 +457,16 @@ void func_8000F368_FF68(void) {
 typedef char ExpansionRdpFifoFits[(EXPANSION_FRAMEBUFFER_A + 320 * 240 * sizeof(u16) <= EXPANSION_RDP_FIFO &&
 								  EXPANSION_RDP_FIFO + EXPANSION_RDP_FIFO_SIZE <= EXPANSION_GFX_END) ? 1 : -1];
 
-void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
-	BhGfxTask *task;
-	BhGfxTask *lineTask;
+/* The part of a frame that goes to the scheduler before the rest is ready (SubmitSceneTask). */
+static BhGfxTask sceneTasks[2];
+static Gfx *restOfFrame; /* where the rest starts, or NULL if the frame is still whole */
+static s32 frameHasFreeFramebuffer;
 
-	PrepareFrameForSubmit(arg0->unk88);
-	arg0->list.t.data_ptr = (u64 *)&D_8005BB20[0x280];
-	task = arg0;
-	task->list.t.data_size = (u32)(((s32)displayListCursor - (s32)D_8005BB20 - 0x280) >> 3) * 8;
-	task->list.t.type = 1;
+/* Fill in a graphics task for the display list from start to displayListCursor. */
+static void SetUpGraphicsTask(BhGfxTask *task, Gfx *start) {
+	task->list.t.data_ptr = (u64 *)start;
+	task->list.t.data_size = (displayListCursor - start) * sizeof(Gfx);
+	task->list.t.type = M_GFXTASK;
 	task->list.t.flags = OS_TASK_DP_WAIT;
 	task->list.t.ucode_boot_size = (u32)((u8 *)rspbootTextEnd - (u8 *)rspbootTextStart);
 	task->list.t.ucode = (u64 *)f3dex3Text;
@@ -485,16 +486,49 @@ void func_8000F478_10078(BhGfxTask *arg0, s32 hasFreeFramebuffer) {
 	task->list.t.yield_data_ptr = (u64 *)D_80160B00;
 	task->list.t.yield_data_size = 0xC00;
 	task->next = NULL;
-	task->flags = 0x63;
-	task->msgQ = &gfxSchedulerMesgQueue;
-	task->msg = &task->unk68;
-	task->framebuffer = HiresDisplayImage(task->unk88);
-	if (hasFreeFramebuffer) {
+	if (frameHasFreeFramebuffer) {
 		task->flags |= OS_SC_FREE_FRAMEBUFFER;
 	}
-	lineTask = PrepareLegacyLineTask(task);
+}
+
+/*
+ * Let the graphics task of an outdoor frame start with what has been drawn so far, while the CPU goes on with the
+ * simulation. Otherwise the RSP and RDP are idle when they finish a frame before the next one is ready. The caller
+ * sets up all RSP state again, because the rest of the frame is a new task. Returns whether the frame was split.
+ */
+s32 SubmitSceneTask(void) {
+	BhGfxTask *task = &sceneTasks[D_80031B84_32784];
+
+	if (!frameHasFreeFramebuffer || hiresMode != 0 || restOfFrame != NULL) {
+		return FALSE;
+	}
+	gDPFullSync(displayListCursor++);
+	gSPEndDisplayList(displayListCursor++);
+	task->flags = OS_SC_NEEDS_RSP | OS_SC_NEEDS_RDP;
+	SetUpGraphicsTask(task, (Gfx *)&D_8005BB20[0x280]);
+	task->msgQ = &partialFrameDoneQueue;
+	task->msg = &task->unk68;
+	task->framebuffer = (void *)D_8005BB48[D_80031B84_32784];
+	restOfFrame = displayListCursor;
 	osWritebackDCacheAll();
-	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, 1);
+	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)task, OS_MESG_BLOCK);
+	osScNotifyTaskReady(&scheduler);
+	return TRUE;
+}
+
+void func_8000F478_10078(BhGfxTask *arg0) {
+	BhGfxTask *lineTask;
+
+	PrepareFrameForSubmit(arg0->unk88);
+	arg0->flags = 0x63;
+	SetUpGraphicsTask(arg0, (restOfFrame != NULL) ? restOfFrame : (Gfx *)&D_8005BB20[0x280]);
+	restOfFrame = NULL;
+	arg0->msgQ = &gfxSchedulerMesgQueue;
+	arg0->msg = &arg0->unk68;
+	arg0->framebuffer = HiresDisplayImage(arg0->unk88);
+	lineTask = PrepareLegacyLineTask(arg0);
+	osWritebackDCacheAll();
+	osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)arg0, 1);
 	if (lineTask != NULL) {
 		osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)lineTask, 1);
 	}
@@ -655,7 +689,10 @@ void func_8000F6B0_102B0(void *arg0) {
 					D_8006A940[taskIndex].unk88 = buffer;
 					D_8005BB48[taskIndex] = (s32)buffer;
 				}
-				retraceCount = 0;
+				frameHasFreeFramebuffer = useThirdFramebuffer;
+				/* An outdoor frame that starts a retrace late makes the next one due that much earlier, so that the
+				 * average stays at the cap when long and short frames take turns. */
+				retraceCount = (useThirdFramebuffer && retraceCount > retraceInterval) ? 1 : 0;
 				func_8000F368_FF68();
 				func_80003064_3C64();
 				frameStartCount = osGetCount();
@@ -685,7 +722,7 @@ void func_8000F6B0_102B0(void *arg0) {
 				sc64RecordFrame(frameStartCount, cpuFramePrepTime, gfxTaskLatency, D_80052ACA, gameplayMode);
 #endif
 				gSPEndDisplayList(&((BhGfxBuffer *)D_8005BB20)->displayList[0x1C1F]);
-				func_8000F478_10078(&D_8006A940[taskIndex], useThirdFramebuffer);
+				func_8000F478_10078(&D_8006A940[taskIndex]);
 				taskStartCounts[taskIndex] = osGetCount();
 				D_80031B84_32784 = 1U - D_80031B84_32784;
 				taskIndex ^= 1;

@@ -429,6 +429,18 @@ extern u32 sc64SimulationStages[6];
 #define RECORD_SIMULATION_STAGE(index) ((void)0)
 #endif
 
+/* What the HUD takes over from the scene, for the new task that draws the rest of the frame. */
+static void StartRestOfFrame(void)
+{
+	func_80070BFC_7FBAC();
+	gDPSetColorImage(displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, K0_TO_PHYS(D_8005BB48[D_80031B84_32784]));
+	gSPDisplayList(displayListCursor++, D_80031230);
+	gDPSetTexturePersp(displayListCursor++, G_TP_PERSP);
+	gDPSetColorDither(displayListCursor++, G_CD_MAGICSQ);
+	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+	SetWorldFog();
+}
+
 void DrawScene(void)
 {
 	s32 saved[3];
@@ -685,6 +697,10 @@ void DrawScene(void)
 		return;
 	}
 
+	if (gameplayMode == GAMEPLAY_MODE_NORMAL && SubmitSceneTask())
+	{
+		StartRestOfFrame();
+	}
 	gSPViewport(displayListCursor++, K0_TO_PHYS(currentViewport));
 	guPerspective((void *)(D_8005BB20 + 0x140), &D_801493D6, (f32)D_80149404, GAMEPLAY_ASPECT_RATIO, 10.0f, 10000.0f, 1.0f);
 	gSPPerspNormalize(displayListCursor++, D_801493D6);
