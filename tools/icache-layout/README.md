@@ -24,6 +24,6 @@ The padding is used up when the code before an object grows by more than it (`te
 | `search.c`, `search.sh` | `search.sh <units> <state in or -> <out> <seconds> <trace>...` runs two searches over object order and padding and writes `<out>_1.st` and `<out>_2.st`. `gcc -O3 -march=native -o search search.c -lm` first. 20 minutes is enough; start from the last state with a low `TEMP` for small changes |
 | `write_order.py` | `write_order.py <units> <state>` writes the layout to both order files |
 
-Keep the total padding (`PADMAX`) at 4 KB or below. Normal builds have about 9 KB of memory left in the menus on the Comet (`tools/check_memory_limits.py --verbose`), and the data after the code moves in steps of 8 KB. Builds with `BOOT_TO_DEMO` are only checked for Greece, because their CPU traces make them too large for the other levels.
+Keep the total padding (`PADMAX`) at 4 KB or below. Normal builds have about 9 KB of memory left in the menus on the Comet (`tools/check_memory_limits.py --verbose`), and the data after the code moves in steps of 8 KB. Builds with `BOOT_TO_DEMO` or `BOOT_TO_BOSS` are only checked for the level that they play, because their CPU traces make them too large for the others.
 
 Build: `gcc -O3 -o icx icx.c` and `gcc -O3 -o lay lay.c -lm`. Run ares-test from `build/alien20/ares-test-edges` or `tools/ares-cpu-profiler/prebuilt/ares-test` with `Firmware/` beside it. Keep traces in `/tmp`: a 600-frame trace is about 860 MB.

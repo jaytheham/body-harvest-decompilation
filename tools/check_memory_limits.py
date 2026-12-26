@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check that the model banks each level loads end below the Z-buffer.
 
-Usage: check_memory_limits.py [--verbose] [--greece] <elf>
+Usage: check_memory_limits.py [--verbose] [--level=<name>] <elf>
 
---greece leaves out the other levels, for benchmark builds that only play the Greece demo.
+--level leaves out the other levels, for benchmark builds that only play one.
 
 The loader (src/core/loader.c) places a level's model banks one after another at run time, starting right
 after the level's code. The linker does not see them, so code or models that grow could push them into the
@@ -97,8 +97,9 @@ def check(path, verbose=False, level=""):
 
 def main(arguments):
     verbose = "--verbose" in arguments
-    level = "greece" if "--greece" in arguments else ""
-    paths = [argument for argument in arguments if argument not in ("--verbose", "--greece")]
+    levels = [argument[len("--level="):] for argument in arguments if argument.startswith("--level=")]
+    level = levels[0] if levels else ""
+    paths = [argument for argument in arguments if not argument.startswith("--")]
     if len(paths) != 1:
         print(__doc__, file=sys.stderr)
         return 2
