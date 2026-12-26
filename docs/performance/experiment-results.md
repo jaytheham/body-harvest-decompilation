@@ -982,3 +982,22 @@ NTSC 8× alien demo at 3×: CPU preparation 50.00–50.12 ms/frame against 50.09
 ### Applied - Instruction cache layout searched for the split frame and its savings
 Same method as before. The gameplay overlays' code now starts at index 0x3F30 (`CODE_PHASE`), because core outgrew the old start in normal builds.\
 NTSC 8× alien demo at 3×, with everything above, against the last layout (two boots each): presentation rose from 18.89–18.94 to 19.52–19.54 FPS, CPU preparation fell from 48.95–48.99 to 47.14–47.18 ms/frame and GPU time from 47.79 to 44.57–44.62 ms. Frames over 52 ms fell from 244–282 to 149–153 of 600. The Greece boss benchmark at 2× did not change (17.59 → 17.63 FPS, GPU time 52.9 ms), measured before the last search.
+
+### Rejected - RDP command FIFO away from the terrain's RDRAM bank
+Move the FIFO from 0x80500000 to 0x80400000, because the first extended terrain list shares its bank.\
+NTSC 8× alien demo at 3×: GPU time 44.84 ms/frame against 44.57–44.62 ms.
+
+### Applied - Create the terrain list's cache lines ahead of the cursor
+`DrawTerrainTextureBatches` creates the lines of its display list 256 bytes at a time just ahead of the cursor. An earlier trial that created 2 KB before every scene pass evicted data that the passes used.\
+NTSC 8× alien demo at 3×: CPU time for terrain 10.06 → 9.42 ms/frame.
+
+### Applied - Visit only the scenery and aliens there are
+`CheckVehicleCollision` walks the list of the scenery it can hit instead of 150 slots, and automatic aiming and the scanner's search for a Harvester only visit allocated alien slots.\
+NTSC 8× alien demo at 3×: CPU preparation 47.09 → 46.53 ms/frame.
+
+### Applied - Draw opaque aliens before walker legs and scenery
+The nearest models are usually aliens, so what is behind them is now mostly rejected by the depth test instead of drawn and covered (`DrawPlainAliens`). Types with lit, reflective or translucent parts, humans and bosses are drawn where they were. Ten types of the other levels have such parts although their flags do not say so (`notPlainTypes`, found by reading all of the models' display lists).\
+NTSC 8× alien demo at 3×: GPU time 44.29 → 43.86 ms/frame, and 52.6 → 51.6 ms in the most crowded 40 updates. 30 to 60 pixels on antialiased edges change in two crowded frames.
+
+### Applied - Instruction cache layout searched again
+NTSC 8× alien demo at 3×, with everything above, against the last layout (two boots each): presentation rose from 19.52–19.54 to 19.66 FPS, CPU preparation fell from 47.14–47.18 to 46.08–46.12 ms/frame and GPU time from 44.57–44.62 to 43.56–43.58 ms.
