@@ -518,6 +518,8 @@ void func_800FB504_10A4B4(void)
 	s32 aimMask;
 	s16 trigValue;
 	s32 controllerCurve;
+	s32 word;
+	u32 used;
 
 	bestIndex = -1;
 	yaw = D_80159318;
@@ -617,42 +619,49 @@ void func_800FB504_10A4B4(void)
 	if (!D_80159048)
 	{
 		bestScore = 0x17E8;
-		scanIndex = 0xFF;
-		while ((work.value = scanIndex--), work.value)
+		/* Only allocated slots hold a target. Visit them from the highest. */
+		for (word = ARRAY_COUNT(alienSlotUsed) - 1; word >= 0; word--)
 		{
-			scanAlien = &alienInstances[scanIndex];
-
-			if (scanAlien->typeIndex >= ALIEN_HCU)
+			used = alienSlotUsed[word];
+			for (scanIndex = word * 32 + 31; used != 0; used <<= 1, scanIndex--)
 			{
-
-				if (!(scanAlien->flags & 0x00100000) && !(scanAlien->flags & 0x00400000) &&
-					(scanAlien->typeIndex != ALIEN_NULL) && (scanAlien->typeIndex != ALIEN_HUMAN))
+				if ((s32)used >= 0)
 				{
-					nextX = (worldX - scanAlien->positionX) >> 1;
-					nextZ = (worldZ - scanAlien->positionZ) >> 1;
-					if ((u32)((nextX * nextX) + (nextZ * nextZ)) < 0x3C8000)
+					continue;
+				}
+				scanAlien = &alienInstances[scanIndex];
+
+				if (scanAlien->typeIndex >= ALIEN_HCU)
+				{
+
+					if (!(scanAlien->flags & 0x00100000) && !(scanAlien->flags & 0x00400000) &&
+						(scanAlien->typeIndex != ALIEN_NULL) && (scanAlien->typeIndex != ALIEN_HUMAN))
 					{
-						cosVal = Atan2s((f32)nextX, (f32)nextZ);
-						diff = func_800F9C50_108C00(D_80052B34->facing - D_80052B2C->heading, cosVal) - 0x8000;
-						if (diff < -0x8000)
+						nextX = (worldX - scanAlien->positionX) >> 1;
+						nextZ = (worldZ - scanAlien->positionZ) >> 1;
+						if ((u32)((nextX * nextX) + (nextZ * nextZ)) < 0x3C8000)
 						{
-							diff += 0x10000;
-						}
-						if (diff < 0)
-						{
-							diff = -diff;
-						}
-						if (diff < bestScore)
-						{
-							bestScore = diff;
-							bestIndex = scanIndex;
+							cosVal = Atan2s((f32)nextX, (f32)nextZ);
+							diff = func_800F9C50_108C00(D_80052B34->facing - D_80052B2C->heading, cosVal) - 0x8000;
+							if (diff < -0x8000)
+							{
+								diff += 0x10000;
+							}
+							if (diff < 0)
+							{
+								diff = -diff;
+							}
+							if (diff < bestScore)
+							{
+								bestScore = diff;
+								bestIndex = scanIndex;
+							}
 						}
 					}
 				}
 			}
 		}
 
-	if (work.value) {}
 		if (bestIndex == -1)
 		{
 			D_80158FEC = NULL;
@@ -7587,15 +7596,12 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 		s16 cornerZ = cornerOffsetsVehicle->positionZ;
 		s32 reach = (D_80159D64->collisionRadius * 2) + 0x200;
 
-		gridX = 0x95;
-		entry = &D_80259D90[0x95];
-		do {
+		RefreshSceneryList();
+		for (gridX = 0; gridX < sceneryListCount; gridX++) {
 			s32 dx;
 			s32 dz;
 
-			if (entry->unk0 < 0xE) {
-				goto nextEntry;
-			}
+			entry = &D_80259D90[sceneryList[gridX]];
 			/* func_8010EA54_11DA04's distance rejection, tested before the tile lookup. Both are
 			 * free of side effects, and a rejected entry would fail that call anyway. */
 			dx = (s16)(((entry->unk20 - entry->unk40) >> 1) + entry->unk20) - cornerX;
@@ -7607,7 +7613,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 				dz = -dz;
 			}
 			if ((dz + dx) >= reach) {
-				goto nextEntry;
+				continue;
 			}
 			if ((func_80078B58_87B08(entry->unk4, entry->unk6) != 0) &&
 				(func_8010EA54_11DA04(entry->unk20, entry->unk24, entry->unk40, entry->unk44, &spD6) != 0) &&
@@ -7620,9 +7626,7 @@ s32 CheckVehicleCollision(VehicleInstance *arg0, s32 isRetest) {
 				}
 				return VEHICLE_COLLISION_BLOCKED;
 			}
-		nextEntry:
-			entry--;
-		} while (gridX--);
+		}
 	}
 
 	if (!(vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000)) {

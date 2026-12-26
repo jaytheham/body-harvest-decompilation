@@ -73,5 +73,9 @@ extern const f64 D_801451B8_154168[1];
 /* Changes whenever the D_80259D90 slots func_80125D70_134D20 looks for may have changed:
  * at the start of each outdoor frame and on each write of a slot's unk0. */
 extern s32 sceneryScanGeneration;
+/* The slots found, highest first. Call RefreshSceneryList before reading them. */
+extern s32 sceneryListCount;
+extern u8 sceneryList[0x96];
+void RefreshSceneryList(void);
 
 #endif

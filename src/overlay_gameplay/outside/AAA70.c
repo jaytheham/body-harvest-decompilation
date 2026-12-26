@@ -1579,28 +1579,23 @@ void func_8009FB58_AEB08(void) {
 	gDPLoadTextureBlock_4b(displayListCursor++, mapTexture, G_IM_FMT_CI, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 	gDPLoadTLUT_pal16(displayListCursor++, 0, (u32)D_5032390);
 
-	alien = &alienInstances[0xFE];
 	{
-		s32 i;
-		i = 0xFE;
-		for (;;) {
-		if ((alien->typeIndex == ALIEN_DRONE_KING) && ((alien->flags & ALIEN_FLAG_DEAD) == 0)) {
-			if ((void *)alien == &D_80052B34) {}
-			if ((void *)alien == &D_80052A8C) {}
-			if ((void *)alien == &D_80052B34) {}
-			if ((void *)alien == &D_80052A8C) {}
+		s32 word;
+		u32 used;
 
-			value = func_800F9C40_108BF0((D_80052B34->positionX - alien->positionX) >> 2);
-			if (func_800F9C40_108BF0((D_80052B34->positionZ - alien->positionZ) >> 2) + value >= 0xC351) {
-				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, ((D_80052A8C & 0xFFFF) * 0x10) & 0xFF & 0xFF & 0xFF & 0xFF);
+		/* Only allocated slots hold an alien. Visit them from the highest. */
+		for (word = ARRAY_COUNT(alienSlotUsed) - 1; word >= 0; word--) {
+			used = alienSlotUsed[word];
+			for (alien = &alienInstances[word * 32 + 31]; used != 0; used <<= 1, alien--) {
+				if ((s32)used >= 0 || alien->typeIndex != ALIEN_DRONE_KING || (alien->flags & ALIEN_FLAG_DEAD)) {
+					continue;
+				}
+				value = func_800F9C40_108BF0((D_80052B34->positionX - alien->positionX) >> 2);
+				if (func_800F9C40_108BF0((D_80052B34->positionZ - alien->positionZ) >> 2) + value >= 0xC351) {
+					gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, ((D_80052A8C & 0xFFFF) * 0x10) & 0xFF & 0xFF & 0xFF & 0xFF);
 
-				func_8009C1D8_AB188(alien->positionX, alien->positionZ, 1);
-			}
-		}
-		alien--;
-			value = i--;
-			if (value == 0) {
-				break;
+					func_8009C1D8_AB188(alien->positionX, alien->positionZ, 1);
+				}
 			}
 		}
 	}
