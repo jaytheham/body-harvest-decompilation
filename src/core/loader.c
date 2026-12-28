@@ -339,57 +339,6 @@ void loadLevel(s32 arg0) {
 	for (;;);
 }
 
-/*
- * Mod: a ramp out of the reservoir in the first stage of America, which had walls too steep to climb all around it. It
- * goes up beside the road across the reservoir, through the wall on the north shore. Map corners are 256 units apart and
- * heights are in steps of 32; the water is at 10.
- */
-#define RESERVOIR_RAMP_X 69
-#define RESERVOIR_RAMP_Z 168
-#define RESERVOIR_RAMP_WIDTH 3 /* tiles */
-#define RESERVOIR_RAMP_PALETTE 6 /* the one of the streets, whose tile 0 is asphalt */
-#define RESERVOIR_RAMP_COLOR 0xA2 /* gray, in landscapePalette */
-
-static const u8 reservoirRampHeights[] = { 40, 40, 37, 33, 29, 25, 21, 17, 13, 9, 5 };
-
-static void AddReservoirRamp(void) {
-	TerrainObjectCell *cell;
-	s32 row;
-	s32 column;
-	u8 *block;
-
-	for (row = 0; row < ARRAY_COUNT(reservoirRampHeights); row++) {
-		for (column = 0; column <= RESERVOIR_RAMP_WIDTH; column++) {
-			cell = (TerrainObjectCell *)&postData[RESERVOIR_RAMP_Z + row][RESERVOIR_RAMP_X + column];
-			cell->height = reservoirRampHeights[row];
-			cell->terrainType = 0;
-		}
-	}
-	/* A building stands at the top. Open the wall beside it too, for the way to the street. */
-	column = RESERVOIR_RAMP_X + RESERVOIR_RAMP_WIDTH + 1;
-	cell = (TerrainObjectCell *)&postData[RESERVOIR_RAMP_Z][column];
-	cell->terrainType = 0;
-	cell = (TerrainObjectCell *)&postData[RESERVOIR_RAMP_Z + 1][column];
-	cell->height = reservoirRampHeights[0];
-	/* A palette is for 4x4 tiles. Give the lake bed beside the ramp the tile that it has elsewhere in this one. */
-	for (row = RESERVOIR_RAMP_Z & ~3; row < RESERVOIR_RAMP_Z + ARRAY_COUNT(reservoirRampHeights) + 1; row++) {
-		for (column = RESERVOIR_RAMP_X & ~3; column < RESERVOIR_RAMP_X + RESERVOIR_RAMP_WIDTH; column++) {
-			block = &texBlockMap[(row >> 2) * 64 + (column >> 2)];
-			*block = (*block & 0xF0) | RESERVOIR_RAMP_PALETTE;
-			cell = (TerrainObjectCell *)&postData[row][column];
-			if (row > RESERVOIR_RAMP_Z + 1 && column < RESERVOIR_RAMP_X) {
-				cell->terrainType = 0;
-			}
-		}
-	}
-	/* There is a color for every other corner, and for the rows it is one entry back (func_800B1814_C07C4). */
-	for (row = RESERVOIR_RAMP_Z / 2 - 1; row < (RESERVOIR_RAMP_Z + ARRAY_COUNT(reservoirRampHeights)) / 2; row++) {
-		for (column = RESERVOIR_RAMP_X / 2; column <= (RESERVOIR_RAMP_X + RESERVOIR_RAMP_WIDTH) / 2; column++) {
-			landscapeColours[row][column] = RESERVOIR_RAMP_COLOR;
-		}
-	}
-}
-
 void loadLevelData(u8 arg0)
 {
 	s32 j;
@@ -534,11 +483,6 @@ void loadLevelData(u8 arg0)
 	}
 	var_s0 = func_800101F0_10DF0(&doors, var_s0, 0x280);
 	func_800101F0_10DF0(&bcPoints, var_s0, 0x528);
-
-	if (arg0 == LEVEL_AMERICA)
-	{
-		AddReservoirRamp();
-	}
 
 	for (row = 0; row != 0xFF; row++)
 	{
