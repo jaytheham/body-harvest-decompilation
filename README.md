@@ -97,6 +97,10 @@ From here you can run the `make extract` and `make --jobs` commands.
 
 Place `baserom.eu.z64` in the root of the repository, and suffix each `make` command with `VERSION=eu` (`make extract VERSION=eu`, then `make --jobs VERSION=eu`). The EU build uses its own `asm.eu`, `assets.eu` and `build.eu` directories, so both versions can be extracted side by side; the ROM is built at `build.eu/bh.eu.z64`. The EU build also compiles the C files in `src/core` and the files listed in `shared_overlay_files.txt` (with `-DVERSION_EU`), so that code is shared by both versions.
 
+# Releasing
+
+Players get a web page that patches their own ROM, never a built ROM. See [tools/patcher](tools/patcher/README.md) for how to make it.
+
 # ROM Versions
 
 There are 2 known ROMs of the game:

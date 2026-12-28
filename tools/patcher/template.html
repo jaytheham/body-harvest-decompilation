@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Body Harvest Patcher</title>
+<style>
+:root {
+	--ground: #17120f;
+	--panel: #221a15;
+	--line: #4a3a2e;
+	--text: #f1e6d6;
+	--muted: #b7a48f;
+	--accent: #ff8a1f;
+	--good: #a8d84e;
+	--bad: #ff7a66;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 32px 16px;
+	background: var(--ground);
+	color: var(--text);
+	font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+main { width: 100%; max-width: 560px; }
+h1 {
+	margin: 0;
+	font: 800 clamp(34px, 9vw, 54px)/0.95 Impact, "Haettenschweiler", "Arial Narrow", sans-serif;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+}
+h1 span { color: var(--accent); }
+p { margin: 14px 0 0; }
+.drop {
+	display: block;
+	margin-top: 26px;
+	padding: 36px 20px;
+	border: 2px dashed var(--line);
+	border-radius: 6px;
+	background: var(--panel);
+	text-align: center;
+	cursor: pointer;
+}
+.drop:hover, .drop.over { border-color: var(--accent); }
+.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop.busy { cursor: progress; opacity: 0.6; }
+.drop strong { display: block; font-size: 19px; }
+.drop small, footer { color: var(--muted); font-size: 14px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#status { min-height: 84px; margin: 20px 0; overflow-wrap: anywhere; }
+#status p { margin: 0 0 12px; }
+#status.good p:first-child { color: var(--good); }
+#status.bad p:first-child { color: var(--bad); }
+.button {
+	display: inline-block;
+	padding: 11px 18px;
+	border-radius: 4px;
+	background: var(--accent);
+	color: #1b0f02;
+	font-weight: 700;
+	text-decoration: none;
+}
+.button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+	<h1><span>Super</span> Body Harvest</h1>
+	<p>Choose your own copy of the original Nintendo 64 game and get the patched game back.</p>
+	<label class="drop" id="drop">
+		<input type="file" id="file">
+		<strong>Choose your Body Harvest ROM</strong>
+		<small>or drop it here. US or EU version: .z64, .v64 or .n64</small>
+	</label>
+	<div id="status" role="status" aria-live="polite"></div>
+	<footer><p>Your ROM never leaves this computer. This page contains no original game data, so it can't work without it.</p></footer>
+</main>
+<script>
+"use strict";
+const RELEASE = "/*RELEASE*/";
+const REGIONS = /*REGIONS*/[];
+
+class PatchError extends Error {}
+
+// Returns the ROM in big-endian (.z64) order, or null if it isn't an N64 ROM.
+function toBigEndian(rom) {
+	const magic = rom.length >= 4 && rom.length % 4 === 0
+		? ((rom[0] << 24) | (rom[1] << 16) | (rom[2] << 8) | rom[3]) >>> 0 : 0;
+	if (magic === 0x80371240) {
+		return rom;
+	}
+	const out = new Uint8Array(rom.length);
+	if (magic === 0x37804012) { // .v64: each pair of bytes swapped
+		for (let i = 0; i < rom.length; i += 2) {
+			out[i] = rom[i + 1];
+			out[i + 1] = rom[i];
+		}
+		return out;
+	}
+	if (magic === 0x40123780) { // .n64: little-endian words
+		for (let i = 0; i < rom.length; i += 4) {
+			out[i] = rom[i + 3];
+			out[i + 1] = rom[i + 2];
+			out[i + 2] = rom[i + 1];
+			out[i + 3] = rom[i];
+		}
+		return out;
+	}
+	return null;
+}
+
+// Browsers don't offer crypto.subtle to pages opened from disk, so SHA-1 is done here.
+function sha1(data) {
+	const h = [0x67452301, 0xEFCDAB89 | 0, 0x98BADCFE | 0, 0x10325476, 0xC3D2E1F0 | 0];
+	const w = new Int32Array(80);
+	const tailStart = data.length - data.length % 64;
+	const tail = new Uint8Array(data.length % 64 < 56 ? 64 : 128);
+	tail.set(data.subarray(tailStart));
+	tail[data.length - tailStart] = 0x80;
+	new DataView(tail.buffer).setUint32(tail.length - 8, Math.floor(data.length / 0x20000000));
+	new DataView(tail.buffer).setUint32(tail.length - 4, (data.length * 8) >>> 0);
+	const run = (bytes, end) => {
+		for (let p = 0; p < end; p += 64) {
+			for (let i = 0, q = p; i < 16; i++, q += 4) {
+				w[i] = (bytes[q] << 24) | (bytes[q + 1] << 16) | (bytes[q + 2] << 8) | bytes[q + 3];
+			}
+			for (let i = 16; i < 80; i++) {
+				const x = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+				w[i] = (x << 1) | (x >>> 31);
+			}
+			let [a, b, c, d, e] = h;
+			for (let i = 0; i < 80; i++) {
+				const f = i < 20 ? ((b & c) | (~b & d)) + 0x5A827999
+					: i < 40 ? (b ^ c ^ d) + 0x6ED9EBA1
+					: i < 60 ? ((b & c) | (b & d) | (c & d)) + 0x8F1BBCDC
+					: (b ^ c ^ d) + 0xCA62C1D6;
+				const t = (((a << 5) | (a >>> 27)) + f + e + w[i]) | 0;
+				e = d;
+				d = c;
+				c = (b << 30) | (b >>> 2);
+				b = a;
+				a = t;
+			}
+			h[0] = (h[0] + a) | 0;
+			h[1] = (h[1] + b) | 0;
+			h[2] = (h[2] + c) | 0;
+			h[3] = (h[3] + d) | 0;
+			h[4] = (h[4] + e) | 0;
+		}
+	};
+	run(data, tailStart);
+	run(tail, tail.length);
+	return h.map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+function geometryMode(flags) {
+	return ((flags & ~(0x2 | 0x100000 | 0x800000 | 0x200 | 0x1000 | 0x2000))
+		| (flags & 0x200 ? 0x200000 : 0) | (flags & 0x1000 ? 0x200 : 0) | (flags & 0x2000 ? 0x400 : 0)) >>> 0;
+}
+
+// Translates one display list command from F3DEX to F3DEX3, as tools/f3dex3_assets.py does.
+// The generator has already checked that every command in the listed ranges is one of these.
+function translateCommand(w0, w1) {
+	const op = w0 >>> 24;
+	const param = w0 & 0xFFFFFF;
+	const index = param & 0xFF;
+	const offset = param >>> 8;
+	switch (op) {
+	case 0x01: {
+		const flags = param >>> 16;
+		return [0xDA380000 | ((flags & 1) << 2) | ((flags & 2) ^ 2) | ((flags >> 2) ^ 1), w1];
+	}
+	case 0x03:
+		return [0xDC08000A | ((2 + ((param >>> 16) - 0x86)) << 8), w1];
+	case 0x04: {
+		const count = (param >>> 10) & 0x3F;
+		return [0x01000000 | (count << 12) | (((param >>> 17) + count) << 1), w1];
+	}
+	case 0x06:
+		return [0xDE000000 | param, w1];
+	case 0xB1:
+		return [0x06000000 | param, w1];
+	case 0xB6:
+		return [0xD9000000 | (0xFFFFFF ^ geometryMode(w1)), 0];
+	case 0xB7:
+		return [0xD9FFFFFF, geometryMode(w1)];
+	case 0xB8:
+		return [0xDF000000, 0];
+	case 0xB9:
+	case 0xBA:
+		return [((op + 0x29) << 24) | ((32 - offset - index) << 8) | (index - 1), w1];
+	case 0xBB:
+		return [0xD7000000 | (param & ~0xFF) | ((param & 1) << 1), w1];
+	case 0xBC:
+		if (index === 2) {
+			return [0xDB020000, (w1 - 0x80000020) >>> 1];
+		}
+		if (index === 0x0A) {
+			return [0xDB0A0000 | ((offset >> 5) * 16 + offset % 32), w1 & ~0xFF];
+		}
+		if (index === 4) {
+			return [0xE0000000, 0];
+		}
+		if (index === 14) {
+			return [0xDB008006, w1 & 0xFFFF];
+		}
+		return [0xDB000000 | (index << 16) | offset, w1];
+	case 0xBD:
+		return [0xD8380000, 64];
+	case 0xBE:
+		return [0x03000000 | param, w1];
+	case 0xBF:
+		return [0x05000000 | w1, 0];
+	}
+	return [w0, w1];
+}
+
+// Reads what pack in tools/patcher/make_patcher.py writes.
+function applyPatch(rom, patch) {
+	let at = 0;
+	const number = () => {
+		let value = 0;
+		let scale = 1;
+		let byte;
+		do {
+			byte = patch[at++];
+			value += (byte & 0x7F) * scale;
+			scale *= 128;
+		} while (byte & 0x80);
+		return value;
+	};
+	const size = number();
+	const rangeCount = number();
+	const opCount = number();
+	const diffLength = number();
+	number(); // length of the new bytes, which run to the end
+
+	const source = rom.slice();
+	const view = new DataView(source.buffer);
+	let end = 0;
+	for (let i = 0; i < rangeCount; i++) {
+		const first = end + number();
+		end = first + number();
+		for (let p = first; p < end; p += 8) {
+			const [w0, w1] = translateCommand(view.getUint32(p), view.getUint32(p + 4));
+			view.setUint32(p, w0);
+			view.setUint32(p + 4, w1);
+		}
+	}
+
+	const ops = [];
+	for (let i = 0; i < opCount * 3; i++) {
+		ops.push(number());
+	}
+	const out = new Uint8Array(size);
+	let from = 0;
+	let to = 0;
+	let diff = at;
+	let extra = at + diffLength;
+	for (let i = 0; i < ops.length; i += 3) {
+		from += ops[i] % 2 ? -(ops[i] + 1) / 2 : ops[i] / 2;
+		for (let n = ops[i + 1]; n > 0; n--) {
+			out[to++] = source[from++] + patch[diff++];
+		}
+		out.set(patch.subarray(extra, extra + ops[i + 2]), to);
+		to += ops[i + 2];
+		extra += ops[i + 2];
+	}
+	return out;
+}
+
+async function unpack(text) {
+	const packed = Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+	const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate"));
+	return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function identify(data) {
+	if (data[0] === 0x50 && data[1] === 0x4B || data[0] === 0x37 && data[1] === 0x7A || data[0] === 0x52 && data[1] === 0x61) {
+		throw new PatchError("This is a compressed archive. Extract the ROM from it first, then choose the ROM.");
+	}
+	const rom = toBigEndian(data);
+	if (!rom) {
+		throw new PatchError("This isn't a Nintendo 64 ROM.");
+	}
+	const hash = sha1(rom);
+	const region = REGIONS.find((r) => r.sha1 === hash);
+	if (region) {
+		return { rom, region };
+	}
+	if (REGIONS.some((r) => r.patchedSha1 === hash)) {
+		throw new PatchError("This ROM is already patched: it is Super Body Harvest (" + RELEASE + ").");
+	}
+	const code = String.fromCharCode(...rom.subarray(0x3B, 0x3F));
+	if (code === "NBHE" || code === "NBHP") {
+		throw new PatchError("This is Body Harvest, but not an exact copy of the original: it has been modified or is a bad dump. Try another copy.");
+	}
+	throw new PatchError("This is a Nintendo 64 ROM, but not the US or EU version of Body Harvest.");
+}
+
+async function makeRom(data) {
+	const { rom, region } = identify(data);
+	if (typeof DecompressionStream === "undefined") {
+		throw new PatchError("This browser is too old to apply the patch. Update it, or use a current Chrome, Edge, Firefox or Safari.");
+	}
+	const patched = applyPatch(rom, await unpack(region.patch));
+	if (sha1(patched) !== region.patchedSha1) {
+		throw new PatchError("The patched ROM came out wrong, so it wasn't saved. Reload the page and try again.");
+	}
+	return { patched, region, fileName: `Super Body Harvest (${region.label}) (${RELEASE}).z64` };
+}
+
+if (typeof document !== "undefined") {
+	const drop = document.getElementById("drop");
+	const input = document.getElementById("file");
+	const status = document.getElementById("status");
+	let busy = false;
+	let url = null;
+
+	const show = (kind, text, ...more) => {
+		const line = document.createElement("p");
+		line.textContent = text;
+		status.className = kind;
+		status.replaceChildren(line, ...more);
+	};
+
+	const patchFile = async (file) => {
+		if (!file || busy) {
+			return;
+		}
+		busy = true;
+		input.disabled = true;
+		drop.classList.add("busy");
+		show("", `Checking and patching ${file.name}…`);
+		// Let the message appear before the work blocks the page.
+		await new Promise((done) => setTimeout(done, 50));
+		try {
+			if (file.size > 0x4000000) {
+				throw new PatchError("This file is too big to be a Nintendo 64 ROM.");
+			}
+			const { patched, region, fileName } = await makeRom(new Uint8Array(await file.arrayBuffer()));
+			if (url) {
+				URL.revokeObjectURL(url);
+			}
+			url = URL.createObjectURL(new Blob([patched], { type: "application/octet-stream" }));
+			const link = document.createElement("a");
+			link.className = "button";
+			link.href = url;
+			link.download = fileName;
+			link.textContent = "Download again";
+			show("good", `Done. Your ${region.name} ROM was patched and saved as ${fileName}.`, link);
+			link.click();
+		} catch (error) {
+			show("bad", error instanceof PatchError ? error.message : `Something went wrong: ${error.message}`);
+		}
+		busy = false;
+		input.disabled = false;
+		input.value = "";
+		drop.classList.remove("busy");
+	};
+
+	input.addEventListener("change", () => patchFile(input.files[0]));
+	// Dropping a file beside the box would otherwise make the browser open it.
+	for (const type of ["dragover", "dragleave", "drop"]) {
+		window.addEventListener(type, (event) => {
+			event.preventDefault();
+			drop.classList.toggle("over", type === "dragover");
+			if (type === "drop") {
+				patchFile(event.dataTransfer.files[0]);
+			}
+		});
+	}
+}
+</script>
+</body>
+</html>
