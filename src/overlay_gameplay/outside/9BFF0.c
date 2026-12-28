@@ -3315,15 +3315,19 @@ void ModKamikazeUpdate(u8 arg0) {
 #define MOD_GUNNER_BURST 3
 #define MOD_GUNNER_BURST_WAIT 8
 #define MOD_GUNNER_RELOAD 0x32
+#define MOD_GUNNER_MACHINE_GUN 4 /* weaponTable entry: longer and faster bursts */
+#define MOD_GUNNER_MACHINE_GUN_BURST 8
+#define MOD_GUNNER_MACHINE_GUN_WAIT 3
 #define MOD_GUNNER_BLOOD_WAIT 3
 #define MOD_GUNNER_BLOOD_RELOAD 0x50
 
 /* Mod: behaviour for new alien types that wear a body with no walking behaviour of its own on a walker's legs. It keeps
  * its distance from the player and shoots its first weapon at him: beams and lightning one at a time, blood in a spray,
- * other shots in bursts. It animates no joints, so any body will do. */
+ * other shots in bursts, long ones from a machine gun. It animates no joints, so any body will do. */
 void ModWalkingGunnerUpdate(u8 arg0) {
 	AlienInstance *alien = &alienInstances[arg0];
 	s32 burst;
+	s32 wait;
 
 	func_800877E8_96798(arg0, 0x2BC, 0x320);
 
@@ -3340,14 +3344,20 @@ void ModWalkingGunnerUpdate(u8 arg0) {
 				alien->unk1E = MOD_GUNNER_BLOOD_WAIT;
 			}
 		} else if (func_800871CC_9617C(arg0, 0, 0x14) != 0) {
-			// Weapon flags 2 and 4: it hits at once
-			burst = (weaponTable[alienTypes[alien->typeIndex].weapon1].weaponFlags & 6) ? 1 : MOD_GUNNER_BURST;
+			wait = MOD_GUNNER_BURST_WAIT;
+			if (alienTypes[alien->typeIndex].weapon1 == MOD_GUNNER_MACHINE_GUN) {
+				burst = MOD_GUNNER_MACHINE_GUN_BURST;
+				wait = MOD_GUNNER_MACHINE_GUN_WAIT;
+			} else {
+				// Weapon flags 2 and 4: it hits at once
+				burst = (weaponTable[alienTypes[alien->typeIndex].weapon1].weaponFlags & 6) ? 1 : MOD_GUNNER_BURST;
+			}
 			alien->unk26++;
 			if (alien->unk26 >= burst) {
 				alien->unk26 = 0;
 				alien->unk1E = MOD_GUNNER_RELOAD;
 			} else {
-				alien->unk1E = MOD_GUNNER_BURST_WAIT;
+				alien->unk1E = wait;
 			}
 		}
 	}

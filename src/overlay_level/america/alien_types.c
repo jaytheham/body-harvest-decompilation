@@ -734,8 +734,8 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 	{
 		0xB04A618, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1FA4, /* collisionRadiusSquared */
-		0x5A, /* collisionRadius */
+		0x7E90, /* collisionRadiusSquared */
+		0xB4, /* collisionRadius */
 		{ 0x00, 0x0A }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
@@ -753,8 +753,8 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
 		0x578, /* mass */
-		0x6B, /* unk34 */
-		0xEF, /* unk36 */
+		0xD6, /* unk34 */
+		0x1DE, /* unk36 */
 		0x64, /* collisionHeight */
 		0x40, /* unk3A */
 		0x2000, /* maxAimPitch */
@@ -2095,49 +2095,50 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2E] */
-	/* Mod: "Scout Captain", built from type 0x03 */
+	/* Mod: "Warrior Gunner", Warrior1's body (type 0x07) at about a third of its size, walking on the smallest legs there
+	 * are. Fires a machine gun from its two cannons in turn (type flag 0x200) */
 	{
-		0xB04A618, /* modelDL */
+		0xB04A8F8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x7E90, /* collisionRadiusSquared */
-		0xB4, /* collisionRadius */
-		{ 0x00, 0x0A }, /* frontalArmour */
+		0xB64, /* collisionRadiusSquared */
+		0x36, /* collisionRadius */
+		{ 0x00, 0x05 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
 		0x258, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x5D, /* weapon1 */
-		0x0, /* gun1X */
-		0xFFB5, /* gun1Y */
-		0xFFD8, /* gun1Z */
+		0x4, /* weapon1 */
+		0x21, /* gun1X */
+		0x29, /* gun1Y */
+		0x38, /* gun1Z */
 		0x0, /* unk26 */
 		0, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x0, /* gun2Z */
-		0x578, /* mass */
-		0xD6, /* unk34 */
-		0x1DE, /* unk36 */
-		0x64, /* collisionHeight */
-		0x70, /* unk3A */
-		0x2000, /* maxAimPitch */
-		0x8, /* acceleration */
-		0x280, /* unk40 */
+		0x2BC, /* mass */
+		0x3E, /* unk34 */
+		0x57, /* unk36 */
+		0x56, /* collisionHeight */
+		0x38, /* unk3A */
+		0x17E8, /* maxAimPitch */
+		0xC, /* acceleration */
+		0xC0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A7E0_3B3E0, /* skeletonTemplate */
-		func_8008F9E4_9E994, /* unk48 */
-		(void *)func_8008F818_9E7C8, /* unk4C */
-		0xFF, /* walkerTypeIndex */
+		(void *)D_8003AAA0_3B6A0, /* skeletonTemplate */
+		ModWalkingGunnerUpdate, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0x00, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x18803D, /* unk54 */
-		0x1F4, /* unk58 */
+		0x30063E, /* unk54 */
+		0x28, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerScout, /* onDeath */
+		func_80089FAC_98F5C, /* onDeath */
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */

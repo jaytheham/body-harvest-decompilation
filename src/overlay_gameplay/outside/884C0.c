@@ -220,7 +220,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x00,  0 }, /* 0x0D */
 		{ 0x00,  0 }, /* 0x0E */
 		{ 0x00,  0 }, /* 0x0F */
-		{ 0x03, 12 }, /* 0x10 Photon Scout */
+		{ 0x03, 24 }, /* 0x10 Photon Scout */
 		{ 0x0E, 12 }, /* 0x11 Kamikaze */
 		{ 0x00,  0 }, /* 0x12 */
 		{ 0x0E, 22 }, /* 0x13 Steel Drone */
@@ -250,7 +250,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x04, 30 }, /* 0x2B Bloodbug */
 		{ 0x04, 26, 0, 14 }, /* 0x2C Spyder Queen */
 		{ 0x04,  6 }, /* 0x2D Burrower Spyder */
-		{ 0x03, 24 }, /* 0x2E Scout Captain */
+		{ 0x07,  5 }, /* 0x2E Warrior Gunner */
 		{ 0x03,  8 }, /* 0x2F Stinger */
 	},
 	{ /* Siberia */
