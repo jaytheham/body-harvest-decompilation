@@ -6,7 +6,8 @@ and is the only file to give to players. **Never distribute the built ROMs**: th
 | File | Purpose |
 | :--- | :--- |
 | `make_patcher.py` | Compares the built ROMs with the originals and writes the page |
-| `template.html` | The page itself: layout, messages and the code that applies the patch. Edit this, not the finished page |
+| `template.html` | The page itself: layout, messages and the code that applies the patch. Edit this, not the finished page. It opens in a browser for a preview |
+| `images/`, `fonts/` | The pictures and typefaces, which the generator puts into the page. The fonts are under the SIL Open Font License |
 | `test_patcher.js` | Checks a finished page |
 
 ## Making a release
@@ -44,6 +45,16 @@ up to build both versions (see "Building" in the [main README](../../README.md))
 On Linux, build with `make`, then run the same two scripts with `python3` (with PyYAML and bsdiff4 installed) and `node`.
 `--us`, `--eu` and `--output` choose other paths.
 
+## Updating the feature list
+
+The feature list, the render distance pictures and the Superhero spread are plain HTML in `template.html`. When the mod
+changes, check these in particular: the number of new aliens (76 in v1, the entries of `sModAlienLooks` in `884C0.c`), the
+pause menu options, which of them need an Expansion Pak, and what each weapon crystal upgrades.
+
+To add a picture, put a `.webp` in `images/` and link to it as `images/name.webp`. Names may use letters, digits, `-` and `_`.
+Use each file once: the page gets a copy for every link. The cover, `processor.webp`, is a drawing. The rest are captures of
+the mod in an emulator, with the aliens and Adam posed, cut out and outlined.
+
 ## How it works
 
 Player's side, in `template.html`:
@@ -62,7 +73,7 @@ If that changes, change the copy too. The generator doesn't run the JavaScript, 
 
 ## Original game data
 
-The page must not carry data from the original game. The generator turns any new bytes that match 12 or more in a row in the
+Apart from the screenshots, the page must not carry data from the original game. The generator turns any new bytes that match 12 or more in a row in the
 original into copies from the player's ROM, and stops if any are left. In v1 about 232 KB per region was new, all in the
 program code segments: this is the mod's compiled code, including changed versions of the game's own functions.
 

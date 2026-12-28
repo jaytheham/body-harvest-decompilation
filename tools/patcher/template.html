@@ -4,83 +4,439 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Super Body Harvest Patcher</title>
+<!-- make_patcher.py puts the files from images/ and fonts/ into the page. Open this file directly to preview changes. -->
 <style>
+@font-face { font-family: "Sarpanch"; font-weight: 900; src: url(fonts/sarpanch-900.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; src: url(fonts/barlow-semi-condensed-500.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url(fonts/barlow-semi-condensed-700.woff2) format("woff2"); }
+@font-face { font-family: "Bangers"; font-weight: 400; src: url(fonts/bangers-400.woff2) format("woff2"); }
 :root {
-	--ground: #17120f;
-	--panel: #221a15;
-	--line: #4a3a2e;
-	--text: #f1e6d6;
-	--muted: #b7a48f;
-	--accent: #ff8a1f;
-	--good: #a8d84e;
-	--bad: #ff7a66;
+	--ink: #100814;
+	--night: #26102f;
+	--paper: #f7efe0;
+	--sky: #f29628;
+	--blood: #d1101e;
+	--volt: #ffd91f;
+	--neon: #28d7e6;
+	--violet: #7a2bd0;
+	--dots: radial-gradient(circle, rgb(16 8 20 / 0.34) 28%, transparent 30%);
+	--line: 5px solid var(--ink);
 }
 * { box-sizing: border-box; }
+html { overflow-x: clip; background: var(--ink); -webkit-text-size-adjust: 100%; }
 body {
 	margin: 0;
-	min-height: 100vh;
-	display: grid;
-	place-items: center;
-	padding: 32px 16px;
-	background: var(--ground);
-	color: var(--text);
-	font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+	overflow-x: clip;
+	color: var(--ink);
+	font: 500 19px/1.45 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
 }
-main { width: 100%; max-width: 560px; }
+img { display: block; max-width: 100%; height: auto; }
+p, ul, dl, figure, h1, h2, h3 { margin: 0; }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+h2, h3 { font-family: "Sarpanch", Impact, sans-serif; font-weight: 900; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(38px, 6.4vw, 76px); letter-spacing: -0.02em; }
+h3 { font-size: 27px; }
+.sfx {
+	position: absolute;
+	font: 400 80px/0.9 "Bangers", Impact, sans-serif;
+	color: var(--volt);
+	-webkit-text-stroke: 10px var(--ink);
+	paint-order: stroke fill;
+	pointer-events: none;
+}
+
+/* Cover */
+.cover { position: relative; overflow: clip; background: #f9590a; border-bottom: 8px solid var(--ink); }
+.cover::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle, #d53f08 34%, transparent 37%) 0 0 / 10px 10px;
+	-webkit-mask: linear-gradient(transparent 30%, #000 82%);
+	mask: linear-gradient(transparent 30%, #000 82%);
+}
+.city { position: absolute; inset: auto 0 0; width: 100%; height: 72%; }
+.cover .wrap { position: relative; height: clamp(500px, 58vw, 690px); }
 h1 {
-	margin: 0;
-	font: 800 clamp(34px, 9vw, 54px)/0.95 Impact, "Haettenschweiler", "Arial Narrow", sans-serif;
-	letter-spacing: 0.01em;
+	position: absolute;
+	z-index: 3;
+	top: 26px;
+	left: 0;
+	font: 900 min(9.9vw, 122px)/0.86 "Sarpanch", Impact, sans-serif;
+	letter-spacing: -0.03em;
 	text-transform: uppercase;
+	transform: skew(-7deg) rotate(-2.5deg);
+	transform-origin: 0 0;
 }
-h1 span { color: var(--accent); }
-p { margin: 14px 0 0; }
+h1 span { position: relative; display: block; width: max-content; }
+h1 .super { font-size: 1.5em; }
+h1 b { position: relative; font-weight: inherit; color: transparent; background: linear-gradient(#fff6b8 12%, var(--volt) 34%, #ff7a12 56%, var(--blood) 88%); -webkit-background-clip: text; background-clip: text; }
+h1 span::before {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	color: var(--ink);
+	-webkit-text-stroke: 14px var(--ink);
+	text-shadow: 2px 3px var(--ink), 4px 6px var(--ink), 6px 9px var(--ink), 8px 12px var(--ink), 10px 15px var(--ink), 12px 18px var(--ink);
+}
+.cover .processor { position: absolute; z-index: 1; left: 372px; top: -8px; width: 1060px; height: calc(100% + 8px); background: var(--ink); clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%); }
+.cover .processor img { width: 100%; height: 100%; max-width: none; object-fit: cover; clip-path: polygon(calc(9% + 9px) 0, calc(100% - 8px) 0, calc(100% - 8px) 100%, 9px 100%); }
+.cover .sfx { z-index: 3; left: -8px; bottom: 84px; font-size: 132px; -webkit-text-stroke-width: 15px; transform: rotate(-9deg); }
+
+/* The patcher itself */
+.patcher {
+	position: relative;
+	z-index: 5;
+	display: grid;
+	grid-template-columns: 1fr 1.25fr;
+	gap: 28px 36px;
+	margin-top: -58px;
+	padding: 28px 32px;
+	background: var(--volt);
+	border: 6px solid var(--ink);
+	box-shadow: 10px 10px 0 var(--ink), 10px 10px 0 4px var(--neon);
+}
+.patcher h2 { font-size: clamp(31px, 3.6vw, 44px); }
+.patcher p { margin-top: 12px; }
 .drop {
-	display: block;
-	margin-top: 26px;
-	padding: 36px 20px;
-	border: 2px dashed var(--line);
-	border-radius: 6px;
-	background: var(--panel);
+	display: grid;
+	place-content: center;
+	min-height: 148px;
+	padding: 22px;
+	border: 4px dashed var(--ink);
+	background: var(--paper);
 	text-align: center;
 	cursor: pointer;
 }
-.drop:hover, .drop.over { border-color: var(--accent); }
-.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop:hover, .drop.over { background: #fff; border-style: solid; }
+.drop:focus-within { outline: 5px solid var(--violet); outline-offset: 3px; }
 .drop.busy { cursor: progress; opacity: 0.6; }
-.drop strong { display: block; font-size: 19px; }
-.drop small, footer { color: var(--muted); font-size: 14px; }
+.drop strong { font-size: 26px; line-height: 1.15; }
+.drop small { margin-top: 6px; font-size: 17px; }
 .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-#status { min-height: 84px; margin: 20px 0; overflow-wrap: anywhere; }
-#status p { margin: 0 0 12px; }
-#status.good p:first-child { color: var(--good); }
-#status.bad p:first-child { color: var(--bad); }
-.button {
-	display: inline-block;
-	padding: 11px 18px;
-	border-radius: 4px;
-	background: var(--accent);
-	color: #1b0f02;
-	font-weight: 700;
-	text-decoration: none;
+#status { grid-column: 1 / -1; overflow-wrap: anywhere; }
+#status:empty { display: none; }
+#status p { margin: 0; padding: 14px 18px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 21px; }
+#status.good p { background: #0d5b2a; }
+#status.bad p { background: var(--blood); }
+.button { display: inline-block; margin-top: 14px; padding: 12px 22px; background: var(--ink); color: var(--volt); font-weight: 700; font-size: 21px; text-decoration: none; }
+.button:hover { background: var(--violet); color: #fff; }
+.button:focus-visible { outline: 4px solid var(--violet); outline-offset: 3px; }
+
+/* Pages of the comic */
+.page { padding-block: 104px 0; color: var(--paper); }
+.page > .wrap > h2 + p { max-width: 62ch; margin-top: 16px; font-size: 21px; }
+.pak { display: inline-block; padding: 1px 9px 2px; background: var(--blood); color: #fff; font-weight: 700; font-size: 16px; line-height: 1.4; white-space: nowrap; vertical-align: 1px; }
+
+.strips { display: grid; margin-top: 34px; }
+.strips figure { position: relative; border: 6px solid var(--ink); outline: 3px solid var(--paper); }
+.strips figure + figure { margin-top: 14px; }
+.strips img { width: 100%; aspect-ratio: 1244 / 354; object-fit: cover; }
+.strips figcaption { position: absolute; left: -10px; top: 16px; padding: 8px 16px; background: var(--volt); color: var(--ink); border: 4px solid var(--ink); font-weight: 700; font-size: 20px; line-height: 1.25; }
+
+.sheet { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 34px; }
+.panel { position: relative; padding: 26px 28px 30px; background: var(--paper); color: var(--ink); border: var(--line); }
+.panel h3 + * { margin-top: 14px; }
+.pakbox ul { margin-top: 16px; }
+.panel ul { padding: 0; list-style: none; }
+.panel li + li { margin-top: 11px; padding-top: 11px; border-top: 2px solid rgb(16 8 20 / 0.22); }
+.menu { display: flex; flex-direction: column; grid-column: 1 / 8; padding: 0; background: var(--ink); overflow: hidden; }
+.menu img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: 30% 50%; }
+.menu figcaption { padding: 10px 18px; background: var(--ink); color: var(--paper); }
+.options { grid-column: 8 / 13; background: var(--neon); }
+.speed { grid-column: 1 / 6; background: var(--sky) var(--dots) 0 0 / 8px 8px; }
+.speed > * { position: relative; }
+.speed p { font-size: 23px; padding: 14px 16px; background: var(--paper); border: 4px solid var(--ink); }
+.controls { grid-column: 6 / 13; }
+.fixes { grid-column: 1 / 8; }
+.pakbox { grid-column: 8 / 13; background: var(--blood); color: #fff; font-size: 21px; }
+.panel.pakbox li + li { border-color: rgb(255 255 255 / 0.4); }
+
+/* Superhero mode */
+.hero {
+	position: relative;
+	margin-top: 120px;
+	padding-block: 76px 110px;
+	border-block: 8px solid var(--ink);
+	outline: 4px solid var(--volt);
+	color: #fff;
+	background: var(--dots) 0 0 / 10px 10px, repeating-conic-gradient(from 3deg at 62% 560px, #b10a18 0 6deg, #de1c22 6deg 12deg);
 }
-.button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-footer { border-top: 1px solid var(--line); padding-top: 14px; }
-footer p { margin: 0; }
+.hero h2 { font-size: clamp(46px, 10.6vw, 132px); color: var(--volt); -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; transform: skew(-7deg) rotate(-2deg); transform-origin: 0 100%; }
+.lead { position: relative; z-index: 4; max-width: 46ch; margin-top: 22px; padding: 16px 20px; background: var(--paper); color: var(--ink); border: var(--line); font-size: 22px; }
+.splash { position: relative; height: 1476px; margin-top: 20px; }
+.splash figure { position: absolute; }
+.splash figure::before { content: ""; position: absolute; inset: 0; background: var(--bg); border: 6px solid var(--ink); clip-path: var(--cut); }
+.splash figure::after { content: ""; position: absolute; inset: 0; background: var(--dots) 0 0 / 11px 11px; clip-path: var(--cut); }
+.splash img { position: absolute; z-index: 1; max-width: none; }
+.splash figcaption { position: absolute; z-index: 3; width: 268px; padding: 10px 14px 12px; background: var(--volt); color: var(--ink); border: 4px solid var(--ink); font-size: 18px; line-height: 1.3; }
+.splash figcaption b { display: block; font: 900 24px/1.05 "Sarpanch", Impact, sans-serif; margin-bottom: 4px; }
+.brain { --bg: linear-gradient(#ffb02e, #ff5a1f); --cut: polygon(0 3%, 100% 0, 92% 100%, 3% 94%); left: 0; top: 40px; width: 720px; height: 560px; z-index: 3; }
+.brain img { width: 880px; left: -110px; top: -20px; }
+.brain figcaption { left: 24px; top: 24px; }
+.manta { --bg: linear-gradient(#8ff0f5, #18a9c4); --cut: polygon(8% 0, 100% 4%, 100% 96%, 0 100%); right: 0; top: -70px; width: 520px; height: 480px; z-index: 2; }
+.manta img { z-index: 4; width: 660px; right: -84px; top: -62px; }
+.manta figcaption { left: 84px; bottom: 26px; width: 250px; }
+.reso { --bg: linear-gradient(#1a0b3d, #6a1fb5); --cut: polygon(6% 0, 100% 4%, 100% 100%, 0 95%); right: 0; top: 470px; width: 440px; height: 420px; z-index: 4; }
+.reso img { width: 372px; left: 10px; top: -150px; }
+.reso figcaption { right: 18px; bottom: 18px; }
+.kamikaze { --bg: linear-gradient(#ffe45c, #f29628); --cut: polygon(1% 4%, 98% 0, 100% 95%, 0 100%); left: 0; top: 628px; width: 730px; height: 390px; z-index: 5; }
+.kamikaze img { width: 800px; left: -34px; top: -40px; }
+.kamikaze figcaption { left: 22px; bottom: 34px; }
+.queen { --bg: linear-gradient(#d7f04a, #55a822); --cut: polygon(2% 5%, 100% 0, 98% 100%, 0 96%); right: 0; top: 996px; width: 1010px; height: 440px; z-index: 6; }
+.queen img { width: 440px; right: -16px; top: -96px; }
+.queen .eruption { width: 720px; right: auto; left: -26px; top: -22px; }
+.queen figcaption { left: 24px; bottom: -30px; }
+.splash .sfx { z-index: 6; left: 30px; top: 520px; transform: rotate(-9deg); color: #e04bff; }
+
+.splash .reso .sfx { left: -36px; right: auto; top: 28px; font-size: 74px; transform: rotate(-10deg); color: #5df2ff; }
+.flamer .sfx { left: 34px; top: 54px; font-size: 92px; transform: rotate(-8deg); }
+
+.kit { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 74px; }
+.kit .panel { color: var(--ink); }
+.kit .flamer { grid-column: 1 / 13; display: grid; grid-template-columns: 1.35fr 1fr; padding: 0; background: linear-gradient(#2b0a2c, #7b133f 60%, #f2701f); }
+.flamer figure { position: relative; min-height: 460px; overflow: hidden; }
+.flamer figure::before { content: ""; position: absolute; inset: 0; background: var(--dots) 0 0 / 9px 9px; }
+.flamer img { position: absolute; right: 0; bottom: 14px; width: 100%; }
+.flamer .words { padding: 28px 30px; background: var(--paper); border-left: var(--line); }
+.flamer .words p { font-size: 23px; }
+.flamer .words p + p { margin-top: 16px; }
+.crystals { grid-column: 1 / 8; }
+.crystals dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; align-items: center; }
+.crystals dt { display: grid; place-content: center; width: 64px; height: 60px; background: var(--violet); color: #fff; clip-path: polygon(50% 0, 100% 32%, 82% 100%, 18% 100%, 0 32%); font: 900 27px/1 "Sarpanch", Impact, sans-serif; }
+.crystals dd { margin: 0; }
+.heal { grid-column: 8 / 13; background: var(--neon); }
+.heal p { font-size: 24px; }
+.waves { grid-column: 1 / 13; background: var(--volt); }
+.waves ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.waves li:nth-child(2) { margin-top: 0; padding-top: 0; border-top: 0; }
+
+footer { padding: 34px 0 46px; color: var(--paper); font-size: 17px; }
+footer p { max-width: 78ch; }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 1240px) {
+	h1 { left: 14px; }
+	.cover .processor { width: 74vw; left: 30vw; }
+	.cover .sfx { left: 0; bottom: 82px; font-size: 10vw; }
+	.splash { display: grid; grid-template-columns: 1fr 1fr; gap: 90px 30px; height: auto; margin-top: 70px; }
+	.splash figure { position: relative; inset: auto; width: auto; height: 460px; }
+	.splash .brain, .splash .queen, .splash .kamikaze { grid-column: 1 / -1; }
+	.splash .brain { height: 560px; }
+	.splash .queen { height: 480px; }
+	.queen img:not(.eruption) { left: auto; right: -10px; transform: none; }
+	.queen .eruption { left: -20px; transform: none; }
+	.splash img { left: 50%; right: auto; transform: translateX(-50%); }
+	.splash figcaption { inset: auto auto -26px 16px; }
+	.splash > .sfx { left: auto; right: 20px; top: 40px; }
+	.splash .reso .sfx { left: -8px; top: 22px; font-size: 62px; }
+	.flamer .sfx { font-size: 8vw; }
+}
+@media (max-width: 860px) {
+	body { font-size: 18px; }
+	.page { padding-top: 76px; }
+	h1 { left: 0; font-size: 11.4vw; }
+	h1 span { display: inline-block; }
+	h1 .super { display: block; }
+	h1 span::before { -webkit-text-stroke-width: 8px; text-shadow: 2px 3px var(--ink), 4px 6px var(--ink), 6px 9px var(--ink); }
+	.cover .wrap { height: 134vw; min-height: 0; max-height: none; }
+	.cover .processor { inset: 21vw -24px auto; width: auto; height: 104vw; clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%); }
+	.cover .processor img { object-position: 42% 50%; clip-path: polygon(0 calc(5% + 7px), 100% 7px, 100% 100%, 0 100%); }
+	.cover .sfx { left: 24vw; bottom: 62px; font-size: 15vw; -webkit-text-stroke-width: 11px; }
+	.patcher { grid-template-columns: 1fr; padding: 22px 18px; gap: 20px; box-shadow: 6px 6px 0 var(--ink), 6px 6px 0 3px var(--neon); }
+	.strips img { aspect-ratio: 5 / 3; object-position: 30% 50%; }
+	.strips figcaption { left: -6px; top: 10px; font-size: 18px; }
+	.sheet > *, .kit > * { grid-column: 1 / -1; }
+	.menu img { height: auto; }
+	.panel:not(.menu, .flamer) { padding: 22px 20px 24px; }
+	.splash { grid-template-columns: 1fr; gap: 76px; }
+	.splash figure { height: 400px; }
+	.splash .brain { height: 420px; }
+	.brain img { width: 600px; left: 40%; }
+	.splash > .sfx { right: 0; top: 12px; font-size: 52px; }
+	.flamer .sfx { left: 18px; top: 26px; font-size: 14vw; }
+	.splash .queen { height: 420px; }
+	.queen img:not(.eruption) { width: 290px; right: -14px; top: -40px; }
+	.queen .eruption { width: 370px; left: -50px; top: 70px; }
+	.manta img { width: 480px; top: -20px; }
+	.splash .manta { height: 450px; }
+	.reso img { width: 330px; top: -84px; }
+	.splash .kamikaze { height: 360px; }
+	.kamikaze img { width: 540px; left: 44%; top: 0; }
+	.hero h2 { -webkit-text-stroke-width: 9px; }
+	.kit .flamer { grid-column: 1 / -1; grid-template-columns: 1fr; }
+	.flamer figure { min-height: 0; aspect-ratio: 4 / 3; }
+	.flamer .words { border-left: 0; border-top: var(--line); }
+	.waves ul { grid-template-columns: 1fr; }
+	.panel.waves li:nth-child(2) { margin-top: 11px; padding-top: 11px; border-top: 2px solid rgb(16 8 20 / 0.22); }
+}
 </style>
 </head>
 <body>
+<header class="cover">
+	<svg class="city" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#c23a0c" d="M-20 420V122h74V420zM15 122v-49h4v60zM62 420V115h26v-19h26v19H140V420zM142 420L156 104H220L234 420zM225 420V177L251 151L277 177V420zM265 420L279 88H347L361 420zM358 420L372 150H431L445 420zM442 420L456 225H531L545 420zM547 420V250h16v-12h16v12H597V420zM598 420V258h84V420zM638 258v-40h4v60zM690 420V256L731 215L773 256V420zM787 420V138h21v-16h21v16H851V420zM847 420V98h25v-18h25v18H922V420zM933 420V84h17v-12h17v12H984V420zM985 420V192h26v-19h26v19H1063V420zM1075 420V163h17v-13h17v13H1127V420zM1130 420V248h70V420zM1163 248v-20h4v60zM1200 420V281L1229 252L1259 281V420z"/><path fill="#4b1d4f" d="M-28 420L-14 302H54L68 420zM63 420V302h26v-19h26v19H141V420zM150 420V187h24v-18h24v18H222V420zM218 420V189h29v-21h29v21H305V420zM315 420V323L358 280L401 323V420zM399 420V282h84V420zM439 282v-53h4v60zM481 420V209h75V420zM516 209v-50h4v60zM570 420V284L621 233L672 284V420zM684 420V184h21v-16h21v16H749V420zM753 420V219h33v-25h33v25H854V420zM859 420V237h21v-15h21v15H922V420zM919 420L933 227H976L990 420zM977 420V231h80V420zM1015 231v-44h4v60zM1058 420V200h54V420zM1083 200v-48h4v60zM1122 420V280h85V420zM1162 280v-39h4v60z"/><path fill="#ffb52e" d="M-12 324h6v7h-6zM36 324h6v7h-6zM0 340h6v7h-6zM24 340h6v7h-6zM0 356h6v7h-6zM24 372h6v7h-6zM12 388h6v7h-6zM24 388h6v7h-6zM0 404h6v7h-6zM12 404h6v7h-6zM36 404h6v7h-6zM95 324h6v7h-6zM71 340h6v7h-6zM107 340h6v7h-6zM71 372h6v7h-6zM83 388h6v7h-6zM95 388h6v7h-6zM107 388h6v7h-6zM170 209h6v7h-6zM206 225h6v7h-6zM182 241h6v7h-6zM194 241h6v7h-6zM170 257h6v7h-6zM194 273h6v7h-6zM206 273h6v7h-6zM158 289h6v7h-6zM206 289h6v7h-6zM158 321h6v7h-6zM158 385h6v7h-6zM250 227h6v7h-6zM226 243h6v7h-6zM238 259h6v7h-6zM262 275h6v7h-6zM274 291h6v7h-6zM262 323h6v7h-6zM274 323h6v7h-6zM226 339h6v7h-6zM286 339h6v7h-6zM226 355h6v7h-6zM250 355h6v7h-6zM286 355h6v7h-6zM226 371h6v7h-6zM250 387h6v7h-6zM274 387h6v7h-6zM286 387h6v7h-6zM250 403h6v7h-6zM347 302h6v7h-6zM383 302h6v7h-6zM335 382h6v7h-6zM323 398h6v7h-6zM347 398h6v7h-6zM371 398h6v7h-6zM467 304h6v7h-6zM443 368h6v7h-6zM467 384h6v7h-6zM501 231h6v7h-6zM525 231h6v7h-6zM513 247h6v7h-6zM525 247h6v7h-6zM537 247h6v7h-6zM501 295h6v7h-6zM513 327h6v7h-6zM501 343h6v7h-6zM537 343h6v7h-6zM501 359h6v7h-6zM513 359h6v7h-6zM537 359h6v7h-6zM489 375h6v7h-6zM537 391h6v7h-6zM590 255h6v7h-6zM602 255h6v7h-6zM614 255h6v7h-6zM626 255h6v7h-6zM590 271h6v7h-6zM602 271h6v7h-6zM578 287h6v7h-6zM590 287h6v7h-6zM614 303h6v7h-6zM650 303h6v7h-6zM614 319h6v7h-6zM626 319h6v7h-6zM650 319h6v7h-6zM602 383h6v7h-6zM638 383h6v7h-6zM728 206h6v7h-6zM716 222h6v7h-6zM728 222h6v7h-6zM704 254h6v7h-6zM704 286h6v7h-6zM704 382h6v7h-6zM728 398h6v7h-6zM785 241h6v7h-6zM773 273h6v7h-6zM821 273h6v7h-6zM761 289h6v7h-6zM833 305h6v7h-6zM797 337h6v7h-6zM773 353h6v7h-6zM785 353h6v7h-6zM833 353h6v7h-6zM773 369h6v7h-6zM785 369h6v7h-6zM821 385h6v7h-6zM833 385h6v7h-6zM891 259h6v7h-6zM879 307h6v7h-6zM903 403h6v7h-6zM947 265h6v7h-6zM971 265h6v7h-6zM935 281h6v7h-6zM947 297h6v7h-6zM959 297h6v7h-6zM935 313h6v7h-6zM935 345h6v7h-6zM959 345h6v7h-6zM935 361h6v7h-6zM971 393h6v7h-6zM959 409h6v7h-6zM1021 269h6v7h-6zM997 285h6v7h-6zM985 301h6v7h-6zM1009 301h6v7h-6zM1045 301h6v7h-6zM985 317h6v7h-6zM1033 317h6v7h-6zM1045 317h6v7h-6zM985 333h6v7h-6zM985 349h6v7h-6zM1009 349h6v7h-6zM1033 381h6v7h-6zM1066 238h6v7h-6zM1078 238h6v7h-6zM1078 286h6v7h-6zM1066 302h6v7h-6zM1078 318h6v7h-6zM1078 334h6v7h-6zM1090 382h6v7h-6zM1190 302h6v7h-6zM1130 318h6v7h-6zM1142 318h6v7h-6zM1130 334h6v7h-6zM1130 350h6v7h-6zM1130 366h6v7h-6zM1142 382h6v7h-6zM1154 382h6v7h-6zM1178 382h6v7h-6zM1190 398h6v7h-6z"/><path fill="#150a18" d="M-28 420L-14 358H46L60 420zM48 420V320h103V420zM97 320v-28h4v60zM144 420L158 321H267L281 420zM275 420V332h30v-22h30v22H366V420zM372 420V335h101V420zM420 335v-24h4v60zM476 420V336h30v-22h30v22H567V420zM554 420L568 335H629L643 420zM647 420V345h126V420zM708 345v-31h4v60zM782 420V351h22v-16h22v16H849V420zM857 420V342h130V420zM920 342v-35h4v60zM991 420L1005 363H1116L1130 420zM1117 420V374L1147 344L1177 374V420zM1178 420V315h37v-28h37v28H1291V420z"/><path fill="#f3d9a0" d="M0 380h6v7h-6zM-12 396h6v7h-6zM12 396h6v7h-6zM24 396h6v7h-6zM128 342h6v7h-6zM116 358h6v7h-6zM68 374h6v7h-6zM140 374h6v7h-6zM116 390h6v7h-6zM92 406h6v7h-6zM128 406h6v7h-6zM140 406h6v7h-6zM208 343h6v7h-6zM232 343h6v7h-6zM244 359h6v7h-6zM220 375h6v7h-6zM244 375h6v7h-6zM256 375h6v7h-6zM160 391h6v7h-6zM172 407h6v7h-6zM184 407h6v7h-6zM208 407h6v7h-6zM244 407h6v7h-6zM343 354h6v7h-6zM319 386h6v7h-6zM331 386h6v7h-6zM307 402h6v7h-6zM452 357h6v7h-6zM428 389h6v7h-6zM380 405h6v7h-6zM392 405h6v7h-6zM416 405h6v7h-6zM484 358h6v7h-6zM532 358h6v7h-6zM532 374h6v7h-6zM532 390h6v7h-6zM496 406h6v7h-6zM618 357h6v7h-6zM606 373h6v7h-6zM594 389h6v7h-6zM606 389h6v7h-6zM691 367h6v7h-6zM751 367h6v7h-6zM703 383h6v7h-6zM667 399h6v7h-6zM703 399h6v7h-6zM838 373h6v7h-6zM826 405h6v7h-6zM949 364h6v7h-6zM949 380h6v7h-6zM961 380h6v7h-6zM973 380h6v7h-6zM913 396h6v7h-6zM1043 401h6v7h-6zM1079 401h6v7h-6zM1137 366h6v7h-6zM1161 398h6v7h-6zM1246 337h6v7h-6zM1246 353h6v7h-6zM1210 369h6v7h-6zM1258 385h6v7h-6zM1210 401h6v7h-6z"/></svg>
+	<div class="wrap">
+		<h1><span class="super" data-text="Super"><b>Super</b></span> <span data-text="Body"><b>Body</b></span> <span data-text="Harvest"><b>Harvest</b></span></h1>
+		<div class="processor"><img src="images/processor.webp" alt="Comic panel of the Processor, a horned purple alien, screaming with its fanged mouth wide open as a blast tears through the top of its head"></div>
+		<span class="sfx" aria-hidden="true">Skreeeee!</span>
+	</div>
+</header>
 <main>
-	<h1><span>Super</span> Body Harvest</h1>
-	<p>Choose your own copy of the original Nintendo 64 game and get the patched game back.</p>
-	<label class="drop" id="drop">
-		<input type="file" id="file">
-		<strong>Choose your Body Harvest ROM</strong>
-		<small>or drop it here. US or EU version: .z64, .v64 or .n64</small>
-	</label>
-	<div id="status" role="status" aria-live="polite"></div>
-	<footer><p>Your ROM never leaves this computer. This page contains no original game data, so it can't work without it.</p></footer>
+	<section class="wrap patcher">
+		<div>
+			<h2>Patch your copy</h2>
+			<p>Choose your own copy of the original Nintendo 64 game, US or EU, and get Super Body Harvest back.</p>
+			<p>Your ROM never leaves this computer. The original ROM isn’t in this page, so it can’t work without yours.</p>
+		</div>
+		<label class="drop" id="drop">
+			<input type="file" id="file">
+			<strong>Choose your Body Harvest ROM</strong>
+			<small>or drop it here (.z64, .v64 or .n64)</small>
+		</label>
+		<div id="status" role="status" aria-live="polite"></div>
+	</section>
+
+	<section class="page">
+		<div class="wrap">
+			<h2>See what’s coming</h2>
+			<p>Look out over Greece from the same spot at each render distance. Pick one in the pause menu, or choose adaptive, which starts at 3x and pulls in when the frame rate drops. <span class="pak">Needs an Expansion Pak</span></p>
+			<div class="strips">
+				<figure><img src="images/distance-1x.webp" alt="At 1x, a hill and some trees with empty sky behind them"><figcaption>1x, the original</figcaption></figure>
+				<figure><img src="images/distance-2x.webp" alt="At 2x, a farmhouse, a raised bridge and cliffs appear behind the hill"><figcaption>2x</figcaption></figure>
+				<figure><img src="images/distance-3x.webp" alt="At 3x, the bridge is clear and there is more land beyond the cliffs"><figcaption>3x</figcaption></figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="page">
+		<div class="wrap">
+			<h2>What’s new in every mode</h2>
+			<div class="sheet">
+				<figure class="panel menu">
+					<img src="images/pause-menu.webp" alt="The pause menu with a new column of display options, showing Render Distance 3x">
+					<figcaption>The new options sit beside the usual ones. Your display and stick settings are saved.</figcaption>
+				</figure>
+				<div class="panel options">
+					<h3>Pause menu options</h3>
+					<ul>
+						<li><b>Render distance:</b> 1x, 2x, 3x or adaptive <span class="pak">Expansion Pak</span></li>
+						<li><b>Resolution:</b> 320, 480 or 640 pixels wide <span class="pak">Expansion Pak</span></li>
+						<li><b>Widescreen:</b> true 16:9, outdoors and indoors</li>
+						<li><b>Anti-aliasing:</b> turn it off for more speed</li>
+						<li><b>Dithering:</b> on or off</li>
+						<li><b>Analog input curve:</b> tune how the stick responds, on a live graph</li>
+						<li><b>Show FPS:</b> a counter, or a counter with a graph</li>
+					</ul>
+				</div>
+				<div class="panel speed">
+					<h3>Faster</h3>
+					<p>The drawing, sound and game code have had a long list of performance improvements, and the graphics now run on the modern F3DEX3 microcode. The game holds its frame rate better, and longer views become possible.</p>
+				</div>
+				<div class="panel controls">
+					<h3>Controls and camera</h3>
+					<ul>
+						<li><b>Lock on:</b> on foot, tap R to lock on to the alien ahead, then run in any direction while you shoot it. Hold R to aim as before.</li>
+						<li><b>Middle camera:</b> C-up now steps through near, middle and far.</li>
+						<li><b>Faster indoors:</b> Adam walks about 60% faster inside buildings.</li>
+						<li><b>Skip the intros:</b> press Start during a level’s opening scene.</li>
+						<li><b>Quick start:</b> hold Z while the game starts to load save slot 1.</li>
+						<li><b>D-pad:</b> works in the pause menu.</li>
+					</ul>
+				</div>
+				<div class="panel fixes">
+					<h3>Fixes</h3>
+					<ul>
+						<li>Vehicles no longer get stuck so easily on buildings, on slopes and at the ends of bridges.</li>
+						<li>In America, loading a save no longer leaves the gate to the shield generator shut.</li>
+						<li>Killing Torabugs no longer upsets the counts kept by the Processor or Drone King they came from.</li>
+						<li>A swarm no longer drowns out other sounds: only the nearest three copies of each looping alien noise play.</li>
+						<li>Mental HCUs now blow up when they touch you.</li>
+					</ul>
+				</div>
+				<div class="panel pakbox">
+					<h3>Do I need an Expansion Pak?</h3>
+					<p>No, the game runs without one. With one you also get:</p>
+					<ul>
+						<li>2x, 3x and adaptive render distance</li>
+						<li>480 and 640 pixel wide resolutions</li>
+						<li>Smoother drawing outdoors and in boss fights, from extra graphics memory</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="hero">
+		<div class="wrap">
+			<h2>Superhero mode</h2>
+			<p class="lead">A third difficulty, below Hero and Easy when you start a game. It has everything Hero has, plus 76 new types of alien and the weapons to deal with them.</p>
+			<div class="splash">
+				<figure class="brain">
+					<img src="images/blood-brain.webp" alt="The Blood Brain, a long purple brain on six tall legs, pouring purple blood from its mouth">
+					<figcaption><b>Blood Brain</b>The Processor’s head on legs. It runs right up to you and pours out a torrent of purple blood.</figcaption>
+				</figure>
+				<figure class="manta">
+					<img src="images/manta-ray-gliding.webp" alt="The Manta Ray, a purple winged alien, gliding in and firing red lasers">
+					<figcaption><b>Manta Ray</b>This flyer was left unused on the original cartridge. Now it hunts you across Siberia, firing lasers.</figcaption>
+				</figure>
+				<figure class="reso">
+					<img src="images/resonator-brain.webp" alt="The Resonator Brain, a floating rainbow brain letting off a blast">
+					<figcaption><b>Resonator Brain</b>The Doombomb’s brain. It hovers in wait, flashes, then blasts everything around it.</figcaption>
+					<span class="sfx" aria-hidden="true">Vwooommm!</span>
+				</figure>
+				<figure class="queen">
+					<img class="eruption" src="images/ash-eruption.webp" alt="">
+					<img src="images/ash-queen.webp" alt="The Ash Queen, a glowing red insect, sending a line of explosions, ash and rocks along the ground">
+					<figcaption><b>Ash Queen</b>A half-size Lava Queen on legs. She slams the ground and sends a line of eruptions and ash your way.</figcaption>
+				</figure>
+				<figure class="kamikaze">
+					<img src="images/kamikaze.webp" alt="The Kamikaze, a small armoured Sniper with two cannons, on long green spider legs, firing red lasers">
+					<figcaption><b>Kamikaze</b>Greece’s Sniper, shrunk and given legs. It runs straight at you, firing lasers.</figcaption>
+				</figure>
+				<span class="sfx" aria-hidden="true">Splorrrt!</span>
+			</div>
+
+			<div class="kit">
+				<div class="panel flamer">
+					<figure><img src="images/burning-bomb.webp" alt="Adam sets fire to a Doodle Bomb with the flamethrower"><span class="sfx" aria-hidden="true">Skorrrch!</span></figure>
+					<div class="words">
+						<h3>The flamethrower</h3>
+						<p>You start every level with one, and 100 units of fuel. Every fuel can you find adds 100 more, up to 999.</p>
+						<p>Aliens it touches catch fire and keep burning after you let go. Keep the flames on them and they burn twice as fast.</p>
+						<p>It also fires from any vehicle that lets you use your pistol.</p>
+					</div>
+				</div>
+				<div class="panel crystals">
+					<h3>Weapon crystals upgrade your guns</h3>
+					<dl>
+						<dt>1</dt><dd>The <b>pistol</b> fires lasers with twice the damage. The <b>flamethrower</b> burns hotter.</dd>
+						<dt>2</dt><dd>The <b>shotgun</b> fires plasma. The <b>machine gun</b> does twice the damage.</dd>
+						<dt>3</dt><dd>The <b>rifle</b> fires a huge laser with twice the damage. The <b>rocket launcher</b> fires laser missiles.</dd>
+					</dl>
+				</div>
+				<div class="panel heal">
+					<h3>Artifacts heal you</h3>
+					<p>Standing still heals Adam up to a quarter of his health. One alien artifact raises that to half, two to 80%, and all three make it twice as fast.</p>
+				</div>
+				<div class="panel waves">
+					<h3>What you’re up against</h3>
+					<ul>
+						<li><b>Bigger waves:</b> each alien in a wave has a 50% chance of bringing one of the level’s new types, rising to 75% on the Comet.</li>
+						<li><b>Greedy Drone Kings:</b> one that has eaten its fill doesn’t leave. It spawns a Mutant and starts eating again.</li>
+						<li><b>Mental HCUs:</b> Drone Kings sometimes launch them, and the bigger ones split in two when you shoot them.</li>
+						<li><b>Bursting Spyder Queens:</b> kill one and it swells up, then explodes into Mites or Mental HCUs.</li>
+						<li><b>The Vampire:</b> it floats after you through Siberia and drains your blood to heal itself.</li>
+						<li><b>Better drops:</b> the toughest new aliens leave ammo and hearts.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
 </main>
+<footer class="wrap">
+	<p>Pictures were captured from Super Body Harvest in an emulator. On the inside pages, the aliens and Adam were posed, cut out and inked, and the flamethrower is shown with its first crystal upgrade.</p>
+	<p>An unofficial fan project. You need your own copy of Body Harvest.</p>
+</footer>
 <script>
 "use strict";
 const RELEASE = "/*RELEASE*/";

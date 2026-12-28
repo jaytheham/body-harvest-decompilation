@@ -23,6 +23,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import struct
 import sys
 import tempfile
@@ -193,6 +194,17 @@ def make_region(version, built):
             "patchedSha1": hashlib.sha1(target).hexdigest(), "patch": base64.b64encode(data).decode()}
 
 
+def embed_files(page):
+    """Put the pictures and fonts that the template links to into the page itself."""
+    types = {"webp": "image/webp", "woff2": "font/woff2"}
+
+    def data_url(match):
+        data = Path(__file__).with_name(match[1]).joinpath(match[2]).read_bytes()
+        return f"data:{types[match[3]]};base64,{base64.b64encode(data).decode()}"
+
+    return re.sub(r"\b(images|fonts)/([\w-]+\.(webp|woff2))", data_url, page)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--us", type=Path, default=ROOT / REGIONS["us"]["built"], help="built US ROM")
@@ -209,6 +221,7 @@ def main():
             sys.exit(f"{built} is older than the source code: build the {version} version again first.")
         regions.append(make_region(version, built))
     page = (Path(__file__).with_name("template.html")).read_text(encoding="utf-8")
+    page = embed_files(page)
     page = page.replace("/*REGIONS*/[]", json.dumps(regions)).replace("/*RELEASE*/", args.release)
     output = args.output or ROOT / f"Super Body Harvest Patcher ({args.release}).html"
     output.write_text(page, encoding="utf-8", newline="\n")
