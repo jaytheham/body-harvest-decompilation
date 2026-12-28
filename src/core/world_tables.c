@@ -51,6 +51,8 @@ const s16 D_8003E0F0_3ECF0[6] = {4, 5, 5, 5, 1, 0};
 
 /* Gate state lives in writable N64 RAM; the alias preserves runtime access. */
 const GateEntry D_8003E0FC_3ECFC_initial[5][8] = {
+
+	// greece
 	{
 		{-97, 781, 0, 0, 0, 1, 1},
 		{-2, 800, 86, 0, 1, 2, 0},
@@ -61,6 +63,8 @@ const GateEntry D_8003E0FC_3ECFC_initial[5][8] = {
 		{0, 0, 0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0, 0, 0},
 	},
+
+	// java
 	{
 		{42, 360, 97, 0, 0, 1, 0},
 		{107, 570, -8, 0, 2, 1, 1},
@@ -71,6 +75,8 @@ const GateEntry D_8003E0FC_3ECFC_initial[5][8] = {
 		{0, 0, 0, 0, 0, 0, 2},
 		{0, 0, 0, 0, 0, 0, 0},
 	},
+
+	// america
 	{
 		{-54, 960, -48, 0, 1, 0, 1},
 		{87, 1895, -48, 0, 1, 2, 1},
@@ -81,6 +87,8 @@ const GateEntry D_8003E0FC_3ECFC_initial[5][8] = {
 		{0, 0, 0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0, 0, 0},
 	},
+
+	// siberia
 	{
 		{32, 170, 42, 0, 1, 0, 0},
 		{-89, 1500, 28, 0, 2, 1, 1},
@@ -91,6 +99,8 @@ const GateEntry D_8003E0FC_3ECFC_initial[5][8] = {
 		{0, 0, 0, 0, 0, 0, 2},
 		{0, 0, 0, 0, 0, 0, 0},
 	},
+
+	// comet
 	{
 		{-97, 781, 0, 0, 0, 1, 1},
 		{-2, 800, 86, 0, 1, 2, 0},

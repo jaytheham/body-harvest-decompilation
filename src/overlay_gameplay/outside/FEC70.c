@@ -60,6 +60,7 @@ void func_800EFE50_FEE00(u8 arg0) {
 /// 5 = Raising Atlantis
 /// 6 = Dark Adam blowing up bridge
 /// 7 = Dark Adam blowing up planes
+/// 0xF = something in java
 /// 0x1B = siberia 1 train crashing into shield wall
 /// 0x1C = Black Adam stealing train in Siberia 1?	
 /// a2 = bool, pause gameplay while cutscene active?
@@ -524,7 +525,7 @@ u8 D_80157FE2[2];
 f32 D_80157FE4;
 u8 D_80157FE8[8];
 
-// Spawn boss after delay and dialogue
+// Spawn boss after delay and dialogue, per frame callback
 void func_800F1004_FFFB4(void) {
 	AlienInstance *alien;
 	s16 z;
@@ -838,7 +839,8 @@ int func_800F1DDC_100D8C(void) {
 
 	flag = 1;
 	D_80157F96 = flag;
-  // cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
+
+  	// cutscene would be skippable, but D_80031B50 is never set to 1 in finished game
 	if ((currentControllerStates[0].button & (BUTTON_A | BUTTON_START)) && (D_80157F8C > 0) && (D_80031B50_32750 == flag)) {
 		buildingInstances[D_80159DDF].yCoord =
 			GetTerrainHeightFixed(buildingInstances[D_80159DDF].xCoord, buildingInstances[D_80159DDF].zCoord) >> 8;
@@ -848,6 +850,7 @@ int func_800F1DDC_100D8C(void) {
 		StopJetStreamEffect(D_80157F9F);
 		StopJetStreamEffect(D_80157FA0);
 
+		// level-specific coords for where adam appears- hardcoded, not tied to where the alpha-1 buildinstance is?
 		if (currentLevel == LEVEL_GREECE) {
 			SetVehiclePositionX(D_80052B34, -5296.0f);
 			SetVehiclePositionZ(D_80052B34, -7936.0f);
@@ -910,10 +913,11 @@ int func_800F1DDC_100D8C(void) {
 		f12 = 0.0f;
 		D_8015EA2C = f12;
 
+		// direction adam faces coming out of alpha-1
 		if (currentLevel == LEVEL_AMERICA) {
-			D_80052B34->direction = 0x4000;
+			D_80052B34->direction = 0x4000; // south
 		} else {
-			D_80052B34->direction = -0x8000;
+			D_80052B34->direction = -0x8000; // west
 		}
 
 		SetVehiclePositionX(D_80052B34, (f32)buildingInstances[D_80159DDF].xCoord);
@@ -1030,6 +1034,6 @@ int func_800F1DDC_100D8C(void) {
 	return 0;
 }
 
-
+// unreferenced/placeholder?
 static void func_800F2888_101838(void) {
 }

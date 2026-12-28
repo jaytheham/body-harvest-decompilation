@@ -1765,7 +1765,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			}
 			if (((Unk8007F878_404 *) D_80157600.unk404)->unkE50 == 0) {
 				func_800EB534_FA4E4(&D_80157600, ANIM_DEFAULT, 0, 0);
-				func_8001A068_1AC68();
+				func_8001A068_1AC68(); // leads to comms comms msgs being called
 				playerStateFlags &= ~PLAYER_STATE_FLAG_COMM_LINK;
 			}
 		} else if (D_801575DC != weaponSelect) {

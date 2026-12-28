@@ -30,11 +30,26 @@
 s32 D_802E4E80_328FD0 = 0;
 
 void (*D_802E4E84_328FD4[21])(void) = {
-	CreateAlienEffects, func_80076820_857D0, func_802D5F24_31A074, func_802D60B8_31A208,
-	func_802D624C_31A39C, func_802D63E0_31A530, func_802D6428_31A578, func_802D6458_31A5A8,
-	func_802D6558_31A6A8, func_80076820_857D0, func_802D5C40_319D90, func_802D5C98_319DE8,
-	func_802D5CF0_319E40, func_802D5D48_319E98, func_802D5DA0_319EF0, func_802D657C_31A6CC,
-	func_802D6770_31A8C0, func_802D58BC_319A0C, func_802D59BC_319B0C, func_802D659C_31A6EC,
+	CreateAlienEffects,
+	func_80076820_857D0,
+	func_802D5F24_31A074,
+	func_802D60B8_31A208,
+	func_802D624C_31A39C,
+	func_802D63E0_31A530,
+	func_802D6428_31A578,
+	func_802D6458_31A5A8,
+	func_802D6558_31A6A8,
+	func_80076820_857D0,
+	func_802D5C40_319D90,
+	func_802D5C98_319DE8,
+	func_802D5CF0_319E40,
+	func_802D5D48_319E98,
+	func_802D5DA0_319EF0,
+	func_802D657C_31A6CC,
+	func_802D6770_31A8C0,
+	func_802D58BC_319A0C,
+	func_802D59BC_319B0C,
+	func_802D659C_31A6EC,
 	(void (*)(void))0x00000000
 };
 
@@ -945,6 +960,7 @@ void func_802D4EE4_319034(s16 arg0) {
 }
 
 // US func_802D4F4C_31909C (src: GUESS, medium)
+// mission table offset 0 - called thru func ParseMissionFile - set level state when level/file loads
 void CreateAlienEffects(void) {
 
 	osSyncPrintf("create alien effects\n");
@@ -1102,7 +1118,7 @@ void func_802D522C_31937C(s16 arg0) {
 	}
 }
 
-// AI - Iterates the nine D_802E4ED8_329028 entries, calling func_802D522C_31937C for active ones in range per func_800B960C_C85BC.
+// mission table offset 0x11 - called thru func DrawScene
 void func_802D58BC_319A0C(void) {
 	s16 i;
 
@@ -1118,6 +1134,7 @@ void func_802D58BC_319A0C(void) {
 	gSPSetGeometryMode(displayListCursor++, G_CULL_BACK);
 }
 
+// mission table offset 0x12 - called thru func_80071F28_80ED8 (doGameplay?)
 void func_802D59BC_319B0C(void) {
 	s16 i;
 	s16 temp_s1;
@@ -1163,6 +1180,7 @@ void func_802D5BFC_319D4C(void) {
 	DequeueCallback(func_802D5BFC_319D4C);
 }
 
+// mission table offset 0xA
 void func_802D5C40_319D90(void) {
 	if (func_8000726C_7E6C(0x29) == 0) {
 		warpPointNumber = 1;
@@ -1172,6 +1190,7 @@ void func_802D5C40_319D90(void) {
 	}
 }
 
+// mission table offset 0xB
 void func_802D5C98_319DE8(void) {
 	if (func_8000726C_7E6C(0x2A) == 0) {
 		warpPointNumber = 2;
@@ -1181,6 +1200,7 @@ void func_802D5C98_319DE8(void) {
 	}
 }
 
+// mission table offset 0xC
 void func_802D5CF0_319E40(void) {
 	if (func_8000726C_7E6C(0x2B) == 0) {
 		warpPointNumber = 3;
@@ -1190,6 +1210,7 @@ void func_802D5CF0_319E40(void) {
 	}
 }
 
+// mission table offset 0xD
 void func_802D5D48_319E98(void) {
 	if (func_8000726C_7E6C(0x2C) != 0) {
 		return;
@@ -1200,6 +1221,7 @@ void func_802D5D48_319E98(void) {
 	EnqueueCallback(&func_802D5BFC_319D4C);
 }
 
+// mission table offset 0xE
 void func_802D5DA0_319EF0(void) {
 	warpPointNumber = 5;
 	D_802E7C3C = 0;
@@ -1237,6 +1259,7 @@ s32 func_802D5DD8_319F28(void) {
 	return 0;
 }
 
+// mission table offset 2
 void func_802D5F24_31A074(void) {
 	if (func_8000726C_7E6C(0x30) == 0) {
 		func_800EFEB4_FEE64((void *)&func_802D5DD8_319F28, 0x1F, 1);
@@ -1275,6 +1298,7 @@ s32 func_802D5F6C_31A0BC(void) {
 	return 0;
 }
 
+// mission table offset 3
 void func_802D60B8_31A208(void) {
 	if (func_8000726C_7E6C(0x2E) == 0) {
 		func_800EFEB4_FEE64((void*)&func_802D5F6C_31A0BC, 0x20, 1);
@@ -1313,6 +1337,7 @@ s32 func_802D6100_31A250(void) {
 	return 0;
 }
 
+// mission table offset 4
 void func_802D624C_31A39C(void) {
 	if (func_8000726C_7E6C(0x2D) == 0) {
 		func_800EFEB4_FEE64(&func_802D6100_31A250, 0x21, 1);
@@ -1351,6 +1376,7 @@ s32 func_802D6294_31A3E4(void) {
 	return 0;
 }
 
+// mission table offset 5
 void func_802D63E0_31A530(void) {
 	if (func_8000726C_7E6C(0x2F) == 0) {
 		func_800EFEB4_FEE64(&func_802D6294_31A3E4, 0x22, 1);
@@ -1358,11 +1384,13 @@ void func_802D63E0_31A530(void) {
 	func_800072CC_7ECC(0x2F);
 }
 
+// mission table offset 6
 void func_802D6428_31A578(void) {
 	func_800073B8_7FB8(0xA);
 	func_800073B8_7FB8(0xB);
 }
 
+// mission table offset 7
 void func_802D6458_31A5A8(void) {
 	if (D_8013FD78_14ED28->flags & 0x8000) {
 		SetVehiclePositionX(D_8013FD78_14ED28, -17050.0f);
@@ -1389,15 +1417,17 @@ void func_802D6458_31A5A8(void) {
 	}
 }
 
+// mission table offset 8
 void func_802D6558_31A6A8(void) {
 	func_800073B8_7FB8(0xD);
 }
 
+// missio table offset 0xF
 void func_802D657C_31A6CC(void) {
-	DestroyBuilding(0x86);
+	DestroyBuilding(0x86); // Central Command Tower
 }
 
-// mission/event table offset 19 - final boss fight setup
+// mission/event table offset 0x13 - final boss fight setup
 void func_802D659C_31A6EC(void) {
 	SetVehicleForwardSpeed(D_80052B34, 0.0f); // freeze active player vehicle.. but what if player wasnt in alpha 1? hmm
 	D_80052B34->incrementX = 0.0f;
@@ -1438,6 +1468,7 @@ void func_802D6670_31A7C0(void) {
 	}
 }
 
+// mission table offset 0x10
 void func_802D6770_31A8C0(void) {
 	cometFadeStep = 0;
 	osSyncPrintf("***********************************\n");
@@ -1664,6 +1695,7 @@ s32 func_802D67A8_31A8F8(void) {
 	return 0;
 }
 
+// level's objectives/progression
 void func_802D7548_31B698(void) {
 	if (D_80052ACA != GAME_PHASE_BOSS) {
 		if ((IsPlayerWithinXTilesOf(0x5C, 0x1F, 0x0E) != 0) && (currentObjective < 1)) {
@@ -3793,6 +3825,7 @@ void func_802DE0F4_322244(u8 arg0) {
 		((D_8014DD50[sp9E].unk0 ^ D_8014DD50[sp9E].unk2 ^
 		  D_8014DD50[sp9E].unk4 ^ D_8014DD50[sp9E].unkAUnsigned) == 0x50)) {}
 
+	// destroy the four tall buildings in the boss arena	  
 	if (D_802E4E80_328FD0 == 0) {
 		DestroyBuilding(0x71);
 		DestroyBuilding(0x7A);
@@ -5044,9 +5077,12 @@ void func_802E2B78_326CC8(u8 arg0) {
 	s16 jointIndex;
 
 	sp3A = func_802DFF04_324054(arg0);
+	
 	if (D_802571B2 < alienInstances[arg0].hitPoints) {
 		alienInstances[arg0].hitPoints = D_802571B2;
 	}
+
+	// destroy the four tall buildings in the boss arena
 	if (D_802E4E80_328FD0 == 0) {
 		DestroyBuilding(0x71);
 		DestroyBuilding(0x7A);
@@ -5055,9 +5091,11 @@ void func_802E2B78_326CC8(u8 arg0) {
 		D_802E4E80_328FD0 = 1;
 		func_80137468_146418(arg0, 0x11);
 	}
+
 	if (D_802E7C58 != 0x100) {
 		return;
 	}
+
 	parent = &alienInstances[alienInstances[arg0].parentIndex];
 	func_800A92E0_B8290(arg0, 0x1000);
 	if (alienInstances[arg0].speed == 0) {

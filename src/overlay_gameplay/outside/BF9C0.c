@@ -213,14 +213,20 @@ s32 IsPositionOutsideCurrentStageShieldWall(s32 xPosition, s32 zPosition, s32 bu
 	s32 minZ;
 	s32 maxZ;
 	s32 index;
+
+	// shield wall boundary calculation not enforced during boss - completely separate mechanic than the visual blue shield walls
 	if (D_80052ACA == GAME_PHASE_BOSS)
 	{
 		return 0;
 	}
+
+	// check square player is allowed to be in
 	if (minX = xPosition - bufferRadius, (((minX < currentShieldWall.main.minX) || ((maxX = xPosition + bufferRadius, currentShieldWall.main.maxX < maxX))) || ((minZ = zPosition - bufferRadius, minZ < currentShieldWall.main.minZ))) || ((maxZ = zPosition + bufferRadius, currentShieldWall.main.maxZ < maxZ)))
 	{
 		return 1;
 	}
+
+	// check sub-regions player is NOT allowed to be in ("cutaway" from the stage's shape...)
 	for (index = 0; index != 2; index++)
 	{
 		if (currentShieldWall.sub[index].minX == currentShieldWall.sub[index].maxX)
@@ -3404,7 +3410,7 @@ void DrawShieldWalls(void) {
 	gDPSetRenderMode(displayListCursor++, G_RM_AA_ZB_XLU_SURF, G_RM_NOOP2);
 	gSPSetGeometryMode(displayListCursor++, G_LIGHTING | G_SHADING_SMOOTH);
 	gDPSetEnvColor(displayListCursor++, 0x47, 0xA, 0xD4, 0x64);
-	gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, 0x62, 0xEF, 0xFF, 0xC8);
+	gDPSetPrimColor(displayListCursor++, 0xFF, 0xFF, 0x62, 0xEF, 0xFF, 0xC8); // RGB for the walls colors bluish.. can be modified for different colors
 	gfx = displayListCursor++;
 	gfx->words.w0 = _SHIFTL(G_SETOTHERMODE_H, 24, 8) | _SHIFTL(G_MDSFT_TEXTFILT, 8, 8) | 2; \
 	gfx->words.w1 = G_TF_BILERP;
@@ -3510,7 +3516,7 @@ void DrawShieldWalls(void) {
 					vertexCursor[0].v.cn[3] = alphaStart;
 
 					vertexCursor[1].v.ob[0] = segStartX;
-					vertexCursor[1].v.ob[1] = 0xBB8;
+					vertexCursor[1].v.ob[1] = 0xBB8; // height 3000 - upper limit of solid shield wall
 					vertexCursor[1].v.ob[2] = segStartZ;
 					vertexCursor[1].v.flag = 0;
 					vertexCursor[1].v.tc[0] = texStartS;
@@ -3555,7 +3561,7 @@ void DrawShieldWalls(void) {
 					vertexCursor[4].v.cn[3] = alphaStart;
 
 					vertexCursor[5].v.ob[0] = segStartX;
-					vertexCursor[5].v.ob[1] = 0xFA0;
+					vertexCursor[5].v.ob[1] = 0xFA0; // height 4000 - top of shield wall visual fade out effect
 					vertexCursor[5].v.ob[2] = segStartZ;
 					vertexCursor[5].v.flag = 0;
 					vertexCursor[5].v.tc[0] = texStartS;
@@ -3886,6 +3892,7 @@ void func_800BC760_CB710(s16 arg0, s16 arg1, s16 arg2, u8 arg3, s16 arg4) {
 
 // US func_800BD20C_CC1BC (src: GUESS, medium)
 // EU func_800BD23C_CCD1C
+// called during level init - gates are spawned closed, then opened by this based on stages completed
 void OpenLaunchedBeaconGates(void)
 {
 	u8 beaconIndex;
@@ -3908,6 +3915,7 @@ void OpenLaunchedBeaconGates(void)
 }
 
 // US func_800BD2F4_CC2A4
+// called during level init - gates all closed, then opened based on stages beaten
 void CloseCurrentLevelGates(void)
 {
   u8 i;
@@ -3925,6 +3933,8 @@ void DisplayGates(void)
 	u8 i;
 	s16 sp88[2];
 
+	// skip comet... but there are Comet entries in the table at D_8003E0FC_3ECFC
+	// suggests level was originally planned to be broken up into stages?
 	if (currentLevel == LEVEL_COMET)
 	{
 		return;
@@ -4131,6 +4141,7 @@ void func_800BD8B8_CC868(void) {
 }
 
 // US func_800BDAF4_CCAA4
+// called from end-of-stage trigger, the controller 2 R debug exploit, and the America Vision Quest cutscene
 void openCurrentStageGate(void) {
 	u8 stage;
 	GateEntry *gate;

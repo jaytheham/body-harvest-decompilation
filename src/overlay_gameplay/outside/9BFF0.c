@@ -663,7 +663,7 @@ void func_8008E16C_9D11C(u8 arg0)
 	}
 }
 
-// Mental HCU behavior func - specs unk48
+// Mental HCU behavior func reused levels 1-3 - specs.unk48
 void func_8008E23C_9D1EC(u8 arg0)
 {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_FALL))

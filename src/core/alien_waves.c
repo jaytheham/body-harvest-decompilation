@@ -2,8 +2,19 @@
 #include "common.h"
 #include "core/alien_waves.h"
 
-/* Shared wave layouts and boss part spawn offsets. */
+// enemy wave types ; these seem to be processed entirely thru various funcs in trigger.c
+// normal waves D_8003BCC0_3C8C0
+// bosses D_8003CEC0_3DAC0
+
+// normal waves have 48 different variations. a wave can spawn up to 12 enemies 
+// arg0 and arg1 x/z offsets from trigger location
+// arg2 changes facing angle
+// arg3 enemytype
+// arg4 always 0 - seems to be just pad to keep entries word-aligned
+
 const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
+
+	// wavetype 0 ; 3 Ants
 	{
 		{-250, -200, -16384, 14, 0},
 		{250, 200, -16384, 14, 0},
@@ -18,6 +29,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 1 ; 3 Fleas and 2 Ants ; example- after first bridge in Greece
 	{
 		{0, 250, -16384, 13, 0},
 		{-350, 0, -16384, 13, 0},
@@ -32,6 +45,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 2; goliath and 2 ants
 	{
 		{-250, 0, -16384, 14, 0},
 		{250, 0, -16384, 14, 0},
@@ -46,6 +61,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 3; goliath, 2 ants, 3 fleas
 	{
 		{0, 0, -16384, 4, 0},
 		{-250, -200, -16384, 14, 0},
@@ -60,6 +77,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 4; turret and 2 ants
 	{
 		{0, -150, -16384, 9, 0},
 		{-200, 0, -16384, 14, 0},
@@ -74,6 +93,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 5 - goliath and 2 turrets
 	{
 		{-250, 250, -16384, 9, 0},
 		{-250, -250, -16384, 9, 0},
@@ -88,6 +109,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 6
 	{
 		{0, 0, -16384, 34, 0},
 		{-150, 150, -16384, 34, 0},
@@ -102,6 +125,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 7
 	{
 		{200, 0, -16384, 6, 0},
 		{-200, 0, -16384, 6, 0},
@@ -116,6 +141,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 8
 	{
 		{-300, 200, -16384, 4, 0},
 		{300, 200, -16384, 4, 0},
@@ -130,6 +157,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 9 ; 2 scouts
 	{
 		{150, 0, -16384, 3, 0},
 		{-150, 0, -16384, 3, 0},
@@ -144,6 +173,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0xA ; 2 goliaths, scout, flea
 	{
 		{250, 0, -16384, 4, 0},
 		{-250, 0, -16384, 4, 0},
@@ -158,6 +189,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0xB ; 3 doodlebugs
 	{
 		{0, 0, -16384, 10, 0},
 		{-150, -150, -16384, 10, 0},
@@ -172,6 +205,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0xC ; 5 doodlebugs
 	{
 		{0, 0, -16384, 10, 0},
 		{-150, -150, -16384, 10, 0},
@@ -186,6 +221,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0xD
 	{
 		{0, 0, -16384, 20, 0},
 		{0, 0, 0, 0, 0},
@@ -200,6 +237,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0xE ; 3 piranhas
 	{
 		{0, 0, -16384, 20, 0},
 		{-250, -250, -16384, 20, 0},
@@ -214,6 +253,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0xF
 	{
 		{0, 0, -16384, 15, 0},
 		{0, 0, 0, 0, 0},
@@ -228,6 +269,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x10
 	{
 		{0, 0, -16384, 15, 0},
 		{-300, -300, -16384, 15, 0},
@@ -242,6 +285,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x11
 	{
 		{300, 0, -16384, 21, 0},
 		{-300, 0, -16384, 21, 0},
@@ -256,6 +301,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x12
 	{
 		{0, 150, -16384, 4, 0},
 		{0, 0, -16384, 21, 0},
@@ -270,6 +317,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x13 ; Harvester, mosquito, and goliath ; example first wave in Parenthos Village
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -284,6 +333,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x14 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -298,6 +349,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x15 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -312,6 +365,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x16 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -326,6 +381,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x17 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -340,6 +397,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x18 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -354,6 +413,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x19 ; harvester wave (only wavetype that uses all 12 entries)
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -368,6 +429,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{-250, 250, -16384, 34, 0},
 		{-250, -250, -16384, 8, 0},
 	},
+
+	// wavetype 0x1A ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -382,6 +445,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x1B ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -396,6 +461,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x1C ; Shield Generator (24) with 4 Turrets (23)
 	{
 		{0, 0, -16384, 24, 0},
 		{305, 0, 0, 23, 0},
@@ -410,6 +477,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x1D ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -424,6 +493,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x1E ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -438,6 +509,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x1F ; 1 Processor
 	{
 		{0, 0, -16384, 26, 0},
 		{0, 0, 0, 0, 0},
@@ -452,6 +525,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x20 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -466,6 +541,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x21 ; harvester wave
 	{
 		{0, 0, -16384, 25, 0},
 		{0, 0, -16384, 3, 0},
@@ -480,6 +557,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x22 ; type 7 is roach gunner in java and america, shark in siberia; null greece and comet
 	{
 		{0, 0, -16384, 7, 0},
 		{0, 0, 0, 0, 0},
@@ -494,6 +573,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x23 ; 3 sharks or 3 roach gunners
 	{
 		{0, 0, -16384, 7, 0},
 		{500, 0, -16384, 7, 0},
@@ -508,6 +589,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x24
 	{
 		{0, 0, -16384, 8, 0},
 		{0, 0, 0, 0, 0},
@@ -522,6 +605,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x25
 	{
 		{500, 0, -16384, 8, 0},
 		{-500, 0, -16384, 8, 0},
@@ -536,6 +621,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x26
 	{
 		{1000, 1000, -16384, 8, 0},
 		{1000, -1000, -16384, 8, 0},
@@ -550,6 +637,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x27
 	{
 		{0, 0, -16384, 9, 0},
 		{0, 0, 0, 0, 0},
@@ -564,6 +653,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x28
 	{
 		{500, 0, -16384, 9, 0},
 		{-500, 0, -16384, 9, 0},
@@ -578,6 +669,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x29
 	{
 		{0, 0, -16384, 11, 0},
 		{0, 0, 0, 0, 0},
@@ -592,6 +685,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x2A
 	{
 		{500, 0, -16384, 11, 0},
 		{-500, 0, -16384, 11, 0},
@@ -606,6 +701,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x2B
 	{
 		{0, 0, -16384, 12, 0},
 		{0, 0, 0, 0, 0},
@@ -620,6 +717,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x2C
 	{
 		{500, 0, -16384, 12, 0},
 		{-500, 0, -16384, 12, 0},
@@ -634,6 +733,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x2D
 	{
 		{0, 0, -16384, 5, 0},
 		{0, 0, 0, 0, 0},
@@ -648,6 +749,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x2E
 	{
 		{0, 0, -16384, 38, 0},
 		{0, 0, 0, 0, 0},
@@ -662,6 +765,8 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},
 	},
+
+	// wavetype 0x2F
 	{
 		{0, 0, -16384, 36, 0},
 		{0, 0, 0, 0, 0},
@@ -678,7 +783,10 @@ const AlienWaveEntry D_8003BCC0_3C8C0[48][12] = {
 	},
 };
 
+// args used for boss spawning - accessed by funcs AddBossComponent and func_800B0710_BF6C0
 const AlienSpawnEntry D_8003CEC0_3DAC0[8] = {
+
+	// greece-  types 27-31 - crab with 4 arms
 	{{
 		{-25800, 0, 26150, 27, 0},
 		{-187, 34, 327, 28, 0},
@@ -686,6 +794,8 @@ const AlienSpawnEntry D_8003CEC0_3DAC0[8] = {
 		{187, 36, 325, 30, 0},
 		{153, 50, 212, 31, 0},
 	}},
+
+	// java - types 27-31 - cerberus with front body, two heads, and blue sphere
 	{{
 		{0, 0, 0, 27, 0},
 		{0, -1, 198, 28, 0},
@@ -693,6 +803,8 @@ const AlienSpawnEntry D_8003CEC0_3DAC0[8] = {
 		{174, 126, 387, 30, 0},
 		{0, -69, 691, 31, 0},
 	}},
+
+	// america - types 27-30 - moloch with two arms and buzzsaw spawner
 	{{
 		{0, 0, 0, 27, 0},
 		{-124, 18, 21, 28, 0},
@@ -700,6 +812,8 @@ const AlienSpawnEntry D_8003CEC0_3DAC0[8] = {
 		{-6, -115, 19, 30, 0},
 		{0, 0, 0, 0, 0},
 	}},
+
+	// siberia - types 27-30 - beelzebub, two arms, and stinger
 	{{
 		{0, 0, 0, 27, 0},
 		{-11, 182, -299, 28, 0},
@@ -707,6 +821,8 @@ const AlienSpawnEntry D_8003CEC0_3DAC0[8] = {
 		{282, -29, 334, 30, 0},
 		{0, 0, 0, 0, 0},
 	}},
+
+	// comet - types 27-30 - tomegatherion, two arms, and visor
 	{{
 		{0, 0, 0, 27, 0},
 		{-59, 279, 169, 28, 0},
@@ -714,6 +830,8 @@ const AlienSpawnEntry D_8003CEC0_3DAC0[8] = {
 		{-150, -37, 212, 30, 0},
 		{0, 0, 0, 0, 0},
 	}},
+
+	// unused but game could support 3 more levels
 	{{
 		{0, 0, 0, 0, 0},
 		{0, 0, 0, 0, 0},

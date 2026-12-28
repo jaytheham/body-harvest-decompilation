@@ -646,6 +646,7 @@ void func_800F35AC_10255C(u8 arg0, s16 arg1) {
 	}
 }
 
+// called during level initialization; uses some likely shield-wall related data
 void func_800F3670_102620(void) {
 	u8 i;
 	s32 j;

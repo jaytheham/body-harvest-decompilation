@@ -1375,12 +1375,12 @@ typedef struct {
 	/* 0x16 */ u8 unk16;
 	/* 0x17 */ u8 pad17;
 	/* 0x18 */ char * name; // Ptr to name (US unk18) (src: EXE, high)
-	/* 0x1C */ s32 unk1C; // First weapon?
+	/* 0x1C */ s32 unk1C; // First weapon - index into WeaponData entry
 	/* 0x20 */ s16 unk20;
 	/* 0x22 */ s16 unk22;
 	/* 0x24 */ s16 unk24;
 	/* 0x26 */ s16 unk26;
-	/* 0x28 */ s32 unk28; // Second weapon?
+	/* 0x28 */ s32 unk28; // Second weapon? - index into WeaponData entry
 	/* 0x2C */ s16 unk2C;
 	/* 0x2E */ s16 unk2E;
 	/* 0x30 */ s16 unk30;
@@ -1400,7 +1400,7 @@ typedef struct {
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 rushDamage; // Damage done by rush attack(Spyder) (US unk52) (src: GUESS, medium)
 	/* 0x53 */ u8 unk53;
-	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high)
+	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high); humans spawned for Java old freighter cutscene are given flag 2?
 	/* 0x58 */ s16 bodyHeight; // Height of body off the ground (US unk58) (src: GUESS, high)
 	/* 0x5A */ s8 unk5A;
 	/* 0x5B */ u8 pad5B;
@@ -1592,7 +1592,7 @@ typedef struct {
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 pivotPoint;
 	/* 0x53 */ u8 detailProp;
-	/* 0x54 */ u8 unk54;
+	/* 0x54 */ u8 unk54; // number of detail props to draw?
 	/* 0x55 */ u8 weaponIndex; // (US unk55) (src: GUESS, medium)
 	/* 0x56 */ u8 sideGrip;
 	/* 0x57 */ u8 grip;
@@ -2014,7 +2014,7 @@ typedef struct {
 	/* 0x03 */ u8  pad3; // size in tiles?
 	/* 0x04 */ s32 unk4;               /* spawn counter */
 	/* 0x08 */ u8  unk8;               /* alien entity index */
-	/* 0x09 */ u8  unk9;
+	/* 0x09 */ u8  unk9; // index into AlienWaves?
 	/* 0x09 */ u8  padA[2];
 	/* 0x0C */ void (*unkC)(void *);  /* state callback */
 } Unk80222A78; /* size = 0x10 Are these notes correct? */

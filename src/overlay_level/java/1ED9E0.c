@@ -57,6 +57,8 @@ void (*javaMissionFuncTable[])(void) = {
 	NULL,
 };
 
+// stage 3 lava pools - processed through func UpdateJavaStorm, deactivated through func KillLavaPools
+// AI's guesses- unk0 effect id?; unk2 x coord; unk4 z coord; pool effect/parameter?
 Unk802E04F8Entry D_802E04F8_1F9208[] = {
 	{ 0xFFFD, 0x2854, 0xCECC, 0x00C8 },
 	{ 0xFFFD, 0x24A4, 0xE8E4, 0x0096 },
@@ -78,7 +80,7 @@ s32 D_802E0568_1F9278 = 0x45284827;
 
 void KillLavaPools(void);
 
-// AI - Mission id dispatcher: calls D_802E04A4_1F91B4[arg0] for ids < 0x14, else the 0x14/0x15 cutscene and 0x44/0x45 cases.
+// level mission dispatcher
 // US func_802D4CD0_1ED9E0 (src: GUESS, high)
 void RunJavaMissionFunction(s32 arg0, s32 arg1) {
 	arg1 = arg0;
@@ -108,6 +110,7 @@ void RunJavaMissionFunction(s32 arg0, s32 arg1) {
 	}
 }
 
+// allocate lava pool effect
 s16 func_802D4DB0_1EDAC0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 temp_v0;
 	Unk80154318Entry *temp_v1;
@@ -123,38 +126,50 @@ s16 func_802D4DB0_1EDAC0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	return temp_v0;
 }
 
+// called through func KillLavaPools - FreeLavaPoolEffect?
 void func_802D4E34_1EDB44(s16 arg0) {
 	if (arg0 != -3) {
 		FreeEffectUnit(arg0, 0xD, 1);
 	}
 }
 
+// mission table offset 0x13 - called thru ParseMissionFile when file/level loads - level/state setup
 void func_802D4E6C_1EDB7C(void) {
 	s16 var_v1;
 
-	SetVehiclePositionY(&vehicleInstances[8], 675.0f); // Gryphon plane on aircraft carrier spawns at height 675 - is later moved higher so it falls cleanly onto roof/not clipped into building
+	 // Gryphon plane on aircraft carrier spawns at height 675 - is later moved higher so it falls cleanly onto roof/not clipped into building	
+	SetVehiclePositionY(&vehicleInstances[8], 675.0f);
 	vehicleInstances[8].flags = (u16) (vehicleInstances[8].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
+	
+	// if kris knife mission complete, clear skies
 	if (func_8000726C_7E6C((u64) 0x1E) != 0) {
 		SetPrecipitationIntensity(0);
 		for (var_v1 = 0; var_v1 < 0x100; var_v1++) {
 			D_802D4AD0[var_v1] = skyBackDropCMAP[var_v1];
 		}
 	} else {
-		RunJavaMissionFunction(0xC, 0);
+		RunJavaMissionFunction(0xC, 0); // func EnableJavaStorm
 	}
-	buildingInstances[38].statusFlags |= 0x10000;
+
+	// stage 2 destroyed bunker beneath the Ack Ack (where speedrun "kubelwagen skip" is done)
+	buildingInstances[38].statusFlags |= 0x10000; // flag invincible? it's already destroyed
+
+	// destroy alien barrier and Pequod battleship if mission has been completed
 	if (func_8000726C_7E6C((u64) 0x11) != 0) {
-		DestroyBuilding(0x31);
-		DestroyBuilding(0x32);
+		DestroyBuilding(0x31); // alien barrier
+		DestroyBuilding(0x32); // battleship
 	}
+
+	// stage 2 Ack-Ack on the hill is made invincible- so it cant be destroyed before radio tower mission
 	vehicleInstances[58].flags = (u16) (vehicleInstances[58].flags | VEHICLE_FLAG_SHIELDED);
 }
 
+// called thru func below this one- update objective/progression from blackness harbor bladam encounter?
 void func_802D4F70_1EDC80(s32 arg0) {
 	func_800072CC_7ECC((u64)0x2C);
 }
 
-// Blackness Harbor Black Adam encounter
+// mission table offset 0x10 - Blackness Harbor Black Adam encounter
 // US func_802D4F98_1EDCA8 (src: GUESS, high)
 // EU func_802D4FD8_1EE808
 void CreateBlackAdam(void) {
@@ -165,11 +180,11 @@ void CreateBlackAdam(void) {
 	if (javaBlackAdamId != 0xFF) {
 		D_80256DEC = 0x6F;
 		D_80157E7C = 2;
-		func_8011E6FC_12D6AC(-0x5954, -0x2258, &position);
+		func_8011E6FC_12D6AC(-0x5954, -0x2258, &position); // find alien barrier's coords
 		(&alienInstances[javaBlackAdamId])->positionX = -0x5954; // spawn coords; height +10 to avoid clipping into alien barrier?
 		(&alienInstances[javaBlackAdamId])->positionZ = -0x2258;
 		(&alienInstances[javaBlackAdamId])->positionY = (s16) (position + 0xA);
-		(&alienInstances[javaBlackAdamId])->unk24 = 4; // behavior case 4 standing and shooting
+		(&alienInstances[javaBlackAdamId])->unk24 = 4; // behavior - standing and shooting
 		(&alienInstances[javaBlackAdamId])->stage = 3;
 		callback_struct.triggerType = 3;
 		callback_struct.unk8 = javaBlackAdamId;
@@ -187,7 +202,7 @@ void OnCableCarAlienDestroyed(s32 arg0) {
 	func_800073B8_7FB8(0xBLL);
 }
 
-// func called thru mission/cutscene table start of level overlay offset 0 - handles stage 1 Mantosaur inside the cable car building
+// mission table offset 0 - handles stage 1 Mantosaur inside the cable car building
 void func_802D50B0_1EDDC0(void) {
 	u8 alien_id;
 	Unk80222A78 callback_struct;
@@ -212,14 +227,14 @@ void OnBatteryBlobDestroyed(s32 arg0) {
 	func_800072CC_7ECC(0xC);
 }
 
-// func called thru mission/cutscene table start of level overlay offset 1 - handles stage 1 power station Jelly
+// mission table offset 1 - handles stage 1 power station Jelly
 void func_802D5170_1EDE80(void) {
 	u8 alien_id;
 	Unk80222A78 callback_struct;
 
 	alien_id = func_8007956C_8851C(0x24); // spawn enemytype 0x24 Jelly ("Brain blob")
 	if (alien_id != 0xFF) {
-		alienInstances[alien_id].positionX = -0x14D8; // spawn coords -5336, 10496
+		alienInstances[alien_id].positionX = -0x14D8; // spawn coords on the power station -5336, 10496
 		alienInstances[alien_id].positionZ = 0x2900;
 		alienInstances[alien_id].stage = 0;
 		callback_struct.triggerType = 3; // ties Jelly into event/trigger system
@@ -230,6 +245,7 @@ void func_802D5170_1EDE80(void) {
 	func_800073B8_7FB8(0xCLL);
 }
 
+// radio tower cutscene per frame callback
 s32 func_802D51F8_1EDF08(void) {
 	s16 i;
 	s16 pad;
@@ -238,6 +254,8 @@ s32 func_802D51F8_1EDF08(void) {
 
 	switch (D_80157F8C) {
 	case 0:
+
+		// rotate the Ack-Ack turret (vehicleinstance58)
 		if (D_80157F8E >= 0x10) {
 			vehicleInstances[58].facing += 0x28A;
 		}
@@ -246,7 +264,7 @@ s32 func_802D51F8_1EDF08(void) {
 			D_80157F8C++;
 		}
 		break;
-
+		
 	case 1:
 		if (D_80157F8E == 0xF) {
 			func_800DF038_EDFE8(0x3950, 0x640, 0x3C9C, 0x50, 0, 0);
@@ -278,6 +296,8 @@ s32 func_802D51F8_1EDF08(void) {
 			if (result != NULL) {
 				result->unk28 = 100;
 			}
+
+			// kill the 4 roach gunners
 			for (i = 0; i < 0xFF; i++) {
 				if (alienInstances[i].typeIndex == ALIEN_JAVA_WARRIOR1 &&
 					alienInstances[i].positionX < 0x4ADC &&
@@ -310,6 +330,7 @@ s32 func_802D51F8_1EDF08(void) {
 	return 0;
 }
 
+// start radio tower cutscene callback
 void func_802D5508_1EE218(void) {
 	if (javaEvacuationTimer-- <= 0) {
 		PlayCutsceneMusic(6);
@@ -318,11 +339,14 @@ void func_802D5508_1EE218(void) {
 	}
 }
 
+// mission table offset 2 = start radio tower cutscene
 void func_802D5560_1EE270(void) {
 	javaEvacuationTimer = 0x1E;
 	EnqueueCallback(&func_802D5508_1EE218);
 }
 
+// freighter rescue mission per frame callback
+// vehicleinstance80 is the old freighter
 void func_802D5590_1EE2A0(void) {
 	f64 temp_f20;
 	s16 temp_s6;
@@ -332,16 +356,22 @@ void func_802D5590_1EE2A0(void) {
 
 	if (javaEvacuationTimer == -1) {
 		SetObjective(8);
-		PlayDialogue(0xDC);
+		PlayDialogue(0xDC); // "Old freighter wasnt built to work near lava..."
 	}
+
+	// 2 damage to the freighter every half second; freighter has 800 health so player has several minutes
+	// happens if freighter is moved anywhere on the map; there is nothing special about the water in this area
 	javaEvacuationTimer++;
 	if (javaEvacuationTimer == 0xA) {
 		func_80123E90_132E40(&vehicleInstances[80], 2);
 		javaEvacuationTimer = 0;
 	}
+
+	// if freighter is destroyed, mission ends and # of humans on boat (D_801591C4) added to human meter
 	if (vehicleInstances[80].hitPoints <= 0) {
 		DequeueCallback(func_802D5590_1EE2A0);
 		AddToHumanKilledCount(D_801591C4);
+
 		temp_s6 = (s16) func_800DF9C8_EE978(vehicleInstances[80].positionX, (s16) (vehicleInstances[80].positionY + 0xA), vehicleInstances[80].positionZ, 0xC8, 0, 0);
 		var_s1 = 0;
 		if (D_801591C4 >= 9) {
@@ -355,6 +385,8 @@ void func_802D5590_1EE2A0(void) {
 				if (var_s1 < 4) {
 					func_801371B8_146168(0, 0x185, vehicleInstances[80].positionX, vehicleInstances[80].positionY, (s32) vehicleInstances[80].positionZ, (f32) (((f64) (f32) (func_800038E0_44E0() % 100) / temp_f20) + 0.25));
 				}
+
+				// explode humans out of destroyed freighter- happens VERY fast, hard to see them
 				CreateExplosionChunk(vehicleInstances[80].positionX, (s16) (vehicleInstances[80].positionY + 0xA), vehicleInstances[80].positionZ, 0x10, temp_s6, vehicleTypes[vehicleInstances[80].typeIndex].unk36 * 2, &D_502D390, 1);
 				var_s1 += 1;
 				if (D_801591C4 >= 9) {
@@ -369,6 +401,8 @@ void func_802D5590_1EE2A0(void) {
 	}
 }
 
+// old freighter mission cutscene
+// buildinginstance38 is the hut in Rua Rua West
 int func_802D57F4_1EE504(void) {
 	static s16 missionFrames = 0;
 
@@ -428,6 +462,8 @@ int func_802D57F4_1EE504(void) {
 }
 
 /* Remaining .data follows missionFrames in declaration order. */
+
+// used by (unreferenced?) func_802D5FE4_1EECF4
 s8 D_802E0570_1F9280[] = {
 	0x06, 0x0C, 0x0D, 0x18, 0x14, 0x0B, 0x1F, 0x02,
 	0x1C, 0xFB, 0x0E, 0xF1, 0x1D, 0xF1, 0x09, 0xE8,
@@ -443,6 +479,7 @@ Unk8014DD50 D_802E05A0_1F92B0[2] = {
 	{ 0x0000, 0x0030, 0x0000, 0x0000, 0x0000, 0x0000, 0x01, 0x00, 0x0003 }
 };
 
+// used by func_802D7B68_1F0878 - the two tables above this
 Unk8014DD50 *D_802E05C0_1F92D0[2] = {
 	D_802E0580_1F9290, D_802E05A0_1F92B0
 };
@@ -621,6 +658,8 @@ Vec3s D_802E0CCC_1F99DC = { 30, 36, 12 };
 Vec3s D_802E0CD4_1F99E4 = { -30, 36, 12 };
 Vec3s D_802E0CDC_1F99EC = { 30, 36, 12 };
 
+
+// enemy specs for the boss's blue sphere; why does this live here instead of enemyspecs?
 AlienType D_802E0CE4_1F99F4 = {
 	0,                              /* unk0 */
 	{ 0, 0, 0, 0 },                 /* pad4 */
@@ -632,7 +671,7 @@ AlienType D_802E0CE4_1F99F4 = {
 	0x01F4,                         /* unk14 */
 	0x00,                           /* unk16 */
 	0x00,                           /* pad17 */
-	D_801481F8_1571A8,                     /* unk18 */
+	D_801481F8_1571A8,              /* unk18 */
 	0x00000056,                     /* unk1C */
 	0xFFE2,                         /* unk20 */
 	0x0024,                         /* unk22 */
@@ -666,6 +705,8 @@ AlienType D_802E0CE4_1F99F4 = {
 	{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
 };
 
+// mission table offset 4
+// start old freighter mission
 void func_802D5A78_1EE788(void) {
 	osSyncPrintf("Init\n");
 	D_801591C4 = 0;
@@ -700,6 +741,7 @@ void UnloadJavaEvacuees(void) {
 
 // US func_802D5BA0_1EE8B0 (src: GUESS, high)
 // EU func_802D5BE0_1EF410
+// mission table offset 5 - guess call comes from func RunLevelMissionFunction with a variable arg
 void EndJavaEvacuation(void) {
 	osSyncPrintf("end evac\n");
 	javaEvacuationTimer = 0;
@@ -709,8 +751,10 @@ void EndJavaEvacuation(void) {
 	SetObjective(9);
 }
 
-// AI - Level 2 placement: func_802D4DB0_1EDAC0 and func_800DF038_EDFE8 at fixed coords, then schedules func_800072CC_7ECC(0x15).
+// mission table offset 3 = initialize java environmental effects?
 void func_802D5BF8_1EE908(void) {
+
+	// this block will always be true since this is the java overlay?
 	if (currentLevel == LEVEL_JAVA) {
 		func_802D4DB0_1EDAC0(0x2CB7, (s16) (GetTerrainHeightFixed(0x2CB7, -0x42FA) >> 8), -0x42FA, 0x8C);
 		func_802D4DB0_1EDAC0(0x25C3, (s16) (GetTerrainHeightFixed(0x25C3, -0x40E6) >> 8), -0x40E6, 0x64);
@@ -726,6 +770,7 @@ void func_802D5BF8_1EE908(void) {
 	func_800072CC_7ECC((u64)0x15);
 }
 
+// mission table offset 6 - unused/stub
 static void func_802D5DDC_stub(void) {
 }
 
@@ -736,7 +781,7 @@ void ReleaseJavaVehicle79FromPath(void) {
 	vehicleInstances[79].flags = (u16) (vehicleInstances[79].flags & ~VEHICLE_FLAG_PATH_GUIDED);
 }
 
-// AI - Maps arg0 tile coords to world space, samples the floor via GetTerrainHeightFixed, then func_80124B5C_133B0C and func_800DF038_EDFE8.
+// unreferenced
 void func_802D5DFC_1EEB0C(Unk8004773C *arg0) {
 	s32 sp24;
 	s32 sp30;
@@ -751,7 +796,8 @@ void func_802D5DFC_1EEB0C(Unk8004773C *arg0) {
 	func_800DF038_EDFE8((s16)sp28, (s16)sp30, (s16)sp24, 200, 0, 0);
 }
 
-// AI - Proximity test of vehicleInstances[49] and the player against buildingInstances[147], gating func_800072CC_7ECC(0xD); self-reschedules.
+// execute stage 2 military base entrance per frame callback
+// vehicleinstance 49 is NPC grimly truck; buildinginstance 147 is military base entrance gate entrance
 void func_802D5E98_1EEBA8(void) {
 	s32 v0;
 	s32 v0_2;
@@ -764,20 +810,26 @@ void func_802D5E98_1EEBA8(void) {
 
 	v0 = vehicleInstances[49].positionX - buildingInstances[147].xCoord;
 	v1 = (v0 >= 0) ? v0 : -v0;
+
+	// proximity check for bitflags - gate and turret behavior must happen somewhere else?
 	if ((v1 < 0x500 && (v0_2 = vehicleInstances[49].positionZ - buildingInstances[147].zCoord, v1_2 = (v0_2 >= 0) ? v0_2 : -v0_2, v1_2 < 0x500)) || ((v0_3 = D_80052B34->positionX - buildingInstances[147].xCoord, a0 = (v0_3 >= 0) ? v0_3 : -v0_3, a0 < 0xC8) && (v0_4 = D_80052B34->positionZ - buildingInstances[147].zCoord, v1_3 = (v0_4 >= 0) ? v0_4 : -v0_4, v1_3 < 0x15E))) {
 		func_800072CC_7ECC(0xDu);
 	} else {
 		func_800073B8_7FB8(0xDu);
 	}
+
+	// if the NPC grimly is destroyed, callback ends
 	if (vehicleInstances[49].hitPoints <= 0) {
 		DequeueCallback(func_802D5E98_1EEBA8);
 	}
 }
 
+// mission table offset 0xE - start mission for stage 2 military base entry
 void func_802D5F98_1EECA8(void) {
 	EnqueueCallback(&func_802D5E98_1EEBA8);
 }
 
+// mission table offset 0xF - cutscene unknown
 void func_802D5FBC_1EECCC(void) {
 	func_800EFEB4_FEE64(0, 0xF, 0);
 }
@@ -806,11 +858,12 @@ void func_802D5FE4_1EECF4(void)
 	}
 }
 
-// called through mission data table in java overlay D_802E04A4 entry 10
+// mission table offset 9 - calls func right above this one
 void func_802D60DC_1EEDEC(void) {
 	func_802D5FE4_1EECF4();
 }
 
+// next three funcs are unused/placeholder; just registers/unregisters a stub/empty func. 
 static void func_802D60FC_stub(void) {
 }
 
@@ -822,6 +875,7 @@ void func_802D6128_1EEE38(void) {
 	DequeueCallback((void *)func_802D60FC_stub);
 }
 
+// per frame callback - alien barrier/pequod destruction sequence
 void func_802D614C_1EEE5C(void)
 {
 	s16 temp_v0;
@@ -833,8 +887,8 @@ void func_802D614C_1EEE5C(void)
 	}
 	if (temp_v0 == 0)
 	{
-		DestroyBuilding(0x32);
-		DestroyBuilding(0x31);
+		DestroyBuilding(0x32); // Pequod battleship
+		DestroyBuilding(0x31); // alien barrier 
 		CreateExplosion(buildingInstances[49].xCoord, (s16)(waterLevel + 0x64), buildingInstances[49].zCoord, 0x19);
 		DequeueCallback((void *)func_802D614C_1EEE5C);
 		func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16)(waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
@@ -847,7 +901,7 @@ void func_802D614C_1EEE5C(void)
 	}
 }
 
-// AI - Positions an effect from buildingInstances and calls CreateExplosion; uses the D_80157F8C / D_80157F8E pair.
+// callback for alien barrier destruction sequence
 void func_802D62A0_1EEFB0(void)
 {
 	s16 v0;
@@ -866,16 +920,13 @@ void func_802D62A0_1EEFB0(void)
 	}
 }
 
-/* State machine for java zone building display sequence
- * D_80157F8C: current state (0-6)
- * D_80157F8E: frame counter within state
- * After cases 0-5, calls building position display funcs if state < 4 */
+// alien barrier/pequod destruction cutscene per frame
 s32 func_802D6338_1EF048(void) {
 	s16 temp_s1;
 
 	switch (D_80157F8C) {
+
 	case 0:
-		/* Increment building fall speed every 5 frames; apply to building offset */
 		if (((u32) D_80052A8C % 5U) == 0) {
 			D_802E0FB6 += 2;
 		}
@@ -885,8 +936,8 @@ s32 func_802D6338_1EF048(void) {
 			D_80157F8E = 0;
 		}
 		break;
+
 	case 1:
-		/* Continue building descent for longer phase */
 		buildingInstances[50].xCoord = (s16) (buildingInstances[50].xCoord - D_802E0FB6);
 		if (D_80157F8E++ >= 0x97) {
 			D_80157F8C += 1;
@@ -894,15 +945,15 @@ s32 func_802D6338_1EF048(void) {
 		}
 		break;
 	case 2:
-		/* Snap building to fixed position */
+		
 		buildingInstances[50].xCoord = (s16) -0x4B00;
 		if (D_80157F8E++ >= 2) {
 			D_80157F8C += 1;
 			D_80157F8E = 0;
 		}
 		break;
+
 	case 3:
-		/* Continue descent; at frame 0x62 trigger display callback */
 		buildingInstances[50].xCoord = (s16) (buildingInstances[50].xCoord - D_802E0FB6);
 		if (D_80157F8E == 0x62) {
 			func_800DF038_EDFE8((s16) (buildingInstances[49].xCoord + 0x64), (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
@@ -912,8 +963,8 @@ s32 func_802D6338_1EF048(void) {
 			D_80157F8E = 0;
 		}
 		break;
+
 	case 4:
-		/* Announce state progress; at frame 1 trigger building sequence; every 5 frames update offsets */
 		osSyncPrintf("4:%d\n", D_80157F8E);
 		if (javaBlackAdamId != 0xFF) {
 			func_80087AAC_96A5C(javaBlackAdamId);
@@ -932,27 +983,27 @@ s32 func_802D6338_1EF048(void) {
 			D_80157F8C += 1;
 		}
 		break;
+
 	case 5:
-		/* Announce; at frame 1 trigger display callbacks; at frame 0x1E trigger second callback */
 		osSyncPrintf("5:%d\n", D_80157F8E);
 		if (D_80157F8E == 1) {
-			DestroyBuilding(0x32);
+			DestroyBuilding(0x32); // Pequod battleship
 			func_800DF038_EDFE8(buildingInstances[49].xCoord, (s16) (waterLevel + 0x96), buildingInstances[49].zCoord, 0x12C, 8, 0);
 			func_800DF038_EDFE8(buildingInstances[50].xCoord, (s16) (waterLevel + 0x96), buildingInstances[50].zCoord, 0x12C, 0x10, 0);
 		}
 		if (D_80157F8E == 0x1E) {
-			DestroyBuilding(0x31);
+			DestroyBuilding(0x31); // alien barrier
 		}
 		if (D_80157F8E++ >= 0x29) {
 			D_80157F8E = 0;
 			D_80157F8C += 1;
 		}
 		break;
+
 	case 6:
 		return 1;
 	}
 
-	/* Tail: display building position while in early states */
 	if (D_80157F8C < 4) {
 		temp_s1 = func_80136ECC_145E7C(buildingInstances[50].xCoord, buildingInstances[50].yCoord, buildingInstances[50].zCoord);
 		func_80014A3C_1563C(0, 0xB3, (f32) ((s16) func_80136DC0_145D70(buildingInstances[50].xCoord, buildingInstances[50].yCoord, buildingInstances[50].zCoord) / 5), temp_s1, -1.0f);
@@ -960,6 +1011,7 @@ s32 func_802D6338_1EF048(void) {
 	return 0;
 }
 
+// mission table offset 0xA - start alien barrier destruction cutscene
 void func_802D6840_1EF550(void) {
 	D_802E0FB6 = 0;
 	PlayCutsceneMusic(7);
@@ -1059,6 +1111,7 @@ int UpdateJavaStormCutscene(void) {
 }
 
 // US func_802D6DBC_1EFACC
+// mission table offset 0xB
 void StartJavaStormCutscene(void) {
 	D_802E0FB8 = 0;
 	PlayCutsceneMusic(5);
@@ -1077,6 +1130,7 @@ void KillLavaPools(void) {
 }
 
 // US func_802D6E70_1EFB80
+// per frame callback - stays in callback queue entire level until storm mission is complete
 void UpdateJavaStorm(void) {
 	s16 boltStartX;
 	s16 boltStartY;
@@ -1087,7 +1141,7 @@ void UpdateJavaStorm(void) {
 	s16 randomX;
 	s16 defaultFogDistance;
 	s16 targetFogDistance;
-	s16 zoneZ; /* Preserves the stack slot for poolIndexOrPlayerZ with IDO. */
+	s16 zoneZ;
 	s16 poolIndexOrPlayerZ;
 	s16 randomZ;
 	f64 volumeJitterDouble;
@@ -1104,6 +1158,8 @@ void UpdateJavaStorm(void) {
 	} else if (targetFogDistance < D_800313F8_31FF8) {
 		D_800313F8_31FF8 -= 1;
 	}
+
+	// stage 3 lava pools
 	if (D_802E04F8_1F9208[0].unk0 == -3) {
 		poolIndexOrPlayerZ = 0;
 		if (currentShieldWallIndex == 2) {
@@ -1115,6 +1171,7 @@ void UpdateJavaStorm(void) {
 			} while (poolIndexOrPlayerZ < 0xE);
 		}
 	}
+
 	SetPrecipitationIntensity(0x1F4);
 	volumeJitter = (f32) (func_800038E0_44E0() % 100) / 2000.0f;
 	if (currentShieldWallIndex != 3) {
@@ -1123,8 +1180,12 @@ void UpdateJavaStorm(void) {
 			func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 		}
 	}
+
+	// stage 4 lightning - different intensity/randomness based on how far north/south player is
 	if (currentShieldWallIndex == 3) {
 		poolIndexOrPlayerZ = D_80052B34->positionZ;
+
+		// south of coord 15361 (pretty close to processor), lightning directly attacks player
 		if (poolIndexOrPlayerZ >= 0x3C01) {
 			osSyncPrintf("Damage\n");
 			func_801371B8_146168(D_802E0FBA, 0x18C, D_80052B34->positionX, (s16) (D_80052B34->positionY - 0x5DC), D_80052B34->positionZ, 0.4f);
@@ -1143,12 +1204,16 @@ void UpdateJavaStorm(void) {
 				func_800DEA08_ED9B8(strikeX, strikeY, strikeZ, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 				func_800E35E0_F2590(0xFF);
 				func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
+
+				// different damage if adam or vehicle
 				if (D_80052B34->typeIndex != VEHICLE_ADAM) {
-					func_80123E90_132E40(D_80052B34, 0xC8);
+					func_80123E90_132E40(D_80052B34, 0xC8); // on easy, vehicles observed to take 60 damage per strike
 					return;
 				}
-				func_80123E90_132E40(D_80052B34, 0x4B);
+				func_80123E90_132E40(D_80052B34, 0x4B); // on easy, adam observed to take 22 damage per strike
 			}
+
+		// farther north, lightning is more random with offsets; if player stands still, lightning never actually hits	
 		} else {
 			volumeJitterDouble = (f64) volumeJitter;
 			if (poolIndexOrPlayerZ >= 0x2301) {
@@ -1196,18 +1261,19 @@ void UpdateJavaStorm(void) {
 	}
 }
 
-// 0xC cutscene/mission called thru level overlay table
+// mission table offset 0xC - called through mission table offset 0x13 when level loads, if kris knife not complete
 // US func_802D7938_1F0648
 void EnableJavaStorm(void) {
-	EnqueueCallback(&UpdateJavaStorm); // add lightning to callback list
+	EnqueueCallback(&UpdateJavaStorm);
 }
 
-// 0xD cutscene/mission called thru level overlay table
+// mission table offset 0xD
 // US func_802D795C_1F066C
 void DisableJavaStorm(void) {
-	DequeueCallback(&UpdateJavaStorm); // remove lightning from callback list
+	DequeueCallback(&UpdateJavaStorm);
 }
 
+// level's objectives/progression
 void func_802D7980_1F0690(void) {
 	switch (currentObjective) {
 	case 0:
@@ -1273,6 +1339,7 @@ void func_802D7980_1F0690(void) {
 	}
 }
 
+// Sniper behavior/updates specs.unk48
 void func_802D7B68_1F0878(u8 arg0) {
 	s16 sp5E;
 	s16 sp5C;
@@ -1360,6 +1427,7 @@ void func_802D7B68_1F0878(u8 arg0) {
 	}
 }
 
+// called thru Sentry on-death function below this
 void func_802D7EAC_1F0BBC(u8 arg0) {
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 		CreateColoredExplosionEffect(alienInstances[arg0].positionX, alienInstances[arg0].positionY + 0x14, alienInstances[arg0].positionZ, alienTypes[alienInstances[arg0].typeIndex].unkC, 0);
@@ -1370,7 +1438,7 @@ void func_802D7EAC_1F0BBC(u8 arg0) {
 	}
 }
 
-// AI - Alien limb/tip chain walk over D_8014DD50; spawns child alien 0xD and emits func_800DFA34_EE9E4/CreateSmokePuffEffect.
+// Sentry on-death function with child Flea spawn 
 void func_802D7FCC_1F0CDC(u8 arg0) {
 	u8 rootId;
 	u8 bodyId;
@@ -1407,7 +1475,7 @@ void func_802D7FCC_1F0CDC(u8 arg0) {
 			}
 		} else if (alienInstances[arg0].unk2C == 0x4A) {
 			D_8014DD50[sp73].unk2 += 0xA;
-			childId = func_8007956C_8851C(0xD);
+			childId = func_8007956C_8851C(0xD); // spawn type 0xD Flea
 			alienInstances[arg0].unk3C = childId;
 			alienInstances[arg0].unk26 = 0;
 			alienInstances[childId].unk48 = sp64 + 0xA;
@@ -1517,6 +1585,7 @@ s32 func_802D8578_1F1288(u8 arg0, s32 arg1, s32 arg2) {
 	return sp24;
 }
 
+// Flea enemy behavior helper
 void func_802D872C_1F143C(u8 arg0) {
 	s32 sp24;
 	AlienInstance *alien;
@@ -1579,7 +1648,7 @@ void func_802D8830_1F1540(u8 arg0) {
 	}
 }
 
-// AI - Alien type lookup through typeIndex and alienTypes, then a func_800038E0_44E0 call.
+// on-death function shared by Flea and SwampFlea
 void func_802D89C4_1F16D4(u8 arg0)
 {
 	u8 alienTypeIndex;
@@ -1593,8 +1662,7 @@ void func_802D89C4_1F16D4(u8 arg0)
 	if (!(alien->flags & ALIEN_FLAG_DEAD))
 	{
 		// bookkeep against flea parent's "minion" counter unk24 ONLY if parent is a Processor
-		// possible bug: only decrements if flea self-exploded, not if killed by player or enemy friendly fire
-		// this leads to processor reaching Max minion count (and stopping new flea spawns
+		// Greece's processor spawns Fleas, not Java's, so assume this func was just copied over from Greece
 		if (parentAlienIndex != 0xFF)
 		{
 			parentAlien = &alienInstances[parentAlienIndex];
@@ -1654,12 +1722,13 @@ void func_802D89C4_1F16D4(u8 arg0)
 	}
 }
 
+// Piranha behavior/updates specs.unk4C
 void func_802D8D14_1F1A24(u8 arg0) {
 	alienInstances[arg0].flags = alienInstances[arg0].flags & 0xBFFFEFFF;
 	func_800873A8_96358(arg0);
 }
 
-// AI - Alien targeting/fall driver: distance-squared selects TARGET_PT/UNKC/AWAY flags over D_80222A70, then func_800E24B8_F1468.
+// Piranha behavior/updates specs.unk48
 void func_802D8D68_1F1A78(u8 arg0)
 {
 	s32 temp_v0;
@@ -1789,6 +1858,7 @@ void func_802D8D68_1F1A78(u8 arg0)
 	}
 }
 
+// "Warrior1" / Roach Gunner behavior/updates specs.unk48
 void func_802D91F8_1F1F08(u8 arg0) {
 	u16 sp6A;
 	s16 spC4;
@@ -2017,6 +2087,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 	}
 }
 
+// "Warrior1" (Roach Gunner) on-death function
 void func_802D9CB8_1F29C8(u8 alienIdx) {
 	s16 sp9E;
 	s16 sp9C;
@@ -2083,6 +2154,7 @@ void func_802D9CB8_1F29C8(u8 alienIdx) {
 	}
 }
 
+// helper called thru Mantosaur behavior
 void func_802DA18C_1F2E9C(u8 arg0, s16 arg1, s16 arg2) {
 	alienInstances[arg0].flags = alienInstances[arg0].flags | ALIEN_FLAG_UNKD;
 	if ((func_800038E0_44E0() & 1) && (arg2 != -1)) {
@@ -2093,7 +2165,7 @@ void func_802DA18C_1F2E9C(u8 arg0, s16 arg1, s16 arg2) {
 	alienInstances[arg0].animCounter = 0;
 }
 
-// AI - Walks the alien bone chain from alienInstances through D_8014DD50 and writes the resulting transform into D_802E06E0.
+// animation helper called thru Mantosaur
 void func_802DA210_1F2F20(u8 arg0, s16 arg1, s16 arg2)
 {
 	u8 currentNode;
@@ -2177,7 +2249,7 @@ void func_802DA210_1F2F20(u8 arg0, s16 arg1, s16 arg2)
 	}
 }
 
-// AI - Uses vehicle D_80052B34->unk1A to pick func_800877E8_96798 ranges, then func_802DA18C_1F2E9C/func_80090A6C_9FA1C on player distance.
+// "Warrior2" (Mantosaur) behavior/updates specs.unk48
 void func_802DA548_1F3258(u8 arg0)
 {
 	s16 sp4E;
@@ -2247,7 +2319,7 @@ void func_802DA548_1F3258(u8 arg0)
 	}
 }
 
-// AI - The longer alien bone and type path; calls func_8008916C_9811C.
+// helper called thru Mantosaur on-death func
 void func_802DA844_1F3554(u8 arg0) {
 	s32 sp6C;
 	s32 sp68;
@@ -2319,6 +2391,7 @@ void func_802DA844_1F3554(u8 arg0) {
 	}
 }
 
+// Warrior2/Mantosaur on-death function
 void func_802DAF5C_1F3C6C(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		func_80137468_146418(arg0, 0xF);
@@ -2327,6 +2400,7 @@ void func_802DAF5C_1F3C6C(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x3C, 0, 6, 3);
 }
 
+// helper called thru SwampFlea behavior
 void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 	s32 pad;
 	s16 sp48[2];
@@ -2433,11 +2507,13 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 	}
 }
 
+// LavaTick enemytype 0x9 behavior/updates specs.unk4C
 void func_802DB428_1F4138(u8 arg0) {
 	func_80137468_146418(arg0, 0x25);
 	alienInstances[arg0].speed = 0;
 }
 
+// LavaTick enemytype 0x9 behavior/updates specs.unk48
 void func_802DB468_1F4178(u8 arg0) {
 	s32 sp6C;
 	AlienInstance *alien;
@@ -2503,6 +2579,7 @@ void func_802DB468_1F4178(u8 arg0) {
 	}
 }
 
+// LavaTick enemytype 0x9 on-death function
 void func_802DB7A4_1F44B4(u8 arg0) {
 	s16 storedType[2];
 	u8 typeIndex;
@@ -2553,6 +2630,7 @@ void func_802DB7A4_1F44B4(u8 arg0) {
 	}
 }
 
+// helper called thru Bomber behavior
 void func_802DBB58_1F4868(u8 arg0) {
 	s32 sp18;
 	AlienInstance *alien;
@@ -2566,6 +2644,7 @@ void func_802DBB58_1F4868(u8 arg0) {
 	}
 }
 
+// helper called thru Bomber behavior
 void func_802DBBE4_1F48F4(u8 arg0) {
 	AlienInstance *alien;
 	DroneHunterStopTargetingBuilding(arg0);
@@ -2579,7 +2658,7 @@ void func_802DBBE4_1F48F4(u8 arg0) {
 	}
 }
 
-// Locust (Greece green glider enemy) behavior specs.unk4C
+// Bomber (green glider enemy) behavior specs.unk4C
 void func_802DBCB0_1F49C0(u8 arg0) {
 	u8 new_var;
 	s16 temp_v0;
@@ -2606,7 +2685,7 @@ void func_802DBCB0_1F49C0(u8 arg0) {
 	}
 }
 
-// AI - Locust variant: func_80085900_948B0(0x3E8) with func_800A53C0_B4370, func_8008EDFC_9DDAC, func_8008EF1C_9DECC and func_80137468_146418(7).
+// "Bomber" enemy type 0x6 behavior/updates specs.unk48
 void func_802DBDDC_1F4AEC(u8 arg0)
 {
 	u8 new_var;
@@ -2640,7 +2719,7 @@ void func_802DBDDC_1F4AEC(u8 arg0)
 	func_80137468_146418(arg0, 7);
 }
 
-// AI - Alien death/spin handler: unk20 0x600 sets unk2C=0x7FFF, ramps unk38/unk10 fall, emits func_800DEA08_ED9B8 dust and func_8008AAFC_99AAC.
+// Bomber enemy type 0x6 on-death function
 void func_802DBF34_1F4C44(u8 arg0) {
 	if (alienInstances[arg0].flags & 0x600) {
 		if (!(alienInstances[arg0].flags & 0x100000)) {
@@ -2684,7 +2763,7 @@ void func_802DBF34_1F4C44(u8 arg0) {
 	}
 }
 
-// AI - Human NPC wander/flee AI: checks for nearby threats, retreats, and periodically yelps
+// Brain Blob behavior/updates specs.unk48
 void func_802DC230_1F4F40(u8 arg0) {
 	AlienInstance *alien;
 	s32 temp;
@@ -2726,6 +2805,7 @@ void func_802DC230_1F4F40(u8 arg0) {
 	func_80137468_146418(arg0, 0xCB);
 }
 
+// Brain Blob on-death function
 void func_802DC4A8_1F51B8(u8 idx) {
 	u16 size;
 	s16 colorIndex;
@@ -2762,6 +2842,7 @@ void func_802DC4A8_1F51B8(u8 idx) {
 	}
 }
 
+// helper called thru Locust behavior
 void func_802DC738_1F5448(u8 arg0) {
 	u8 animation;
 	u8 child;
@@ -2814,6 +2895,7 @@ void func_802DC738_1F5448(u8 arg0) {
 	func_80081E5C_90E0C(jointId);
 }
 
+// Locust behavior/updates specs.unk48
 void func_802DCA54_1F5764(u8 arg0) {
 	u8 needsLift;
 	u8 child;
@@ -2891,6 +2973,7 @@ void func_802DCA54_1F5764(u8 arg0) {
 	}
 }
 
+// Locust behavior/updates specs.unk4C
 void func_802DCDD4_1F5AE4(u8 arg0) {
 	AlienInstance *alien;
 
@@ -2901,6 +2984,7 @@ void func_802DCDD4_1F5AE4(u8 arg0) {
 	alien->unk6 = (s16) alien->direction;
 }
 
+// helper called thru Cruiser and Drone Cruiser death helper (the func below this one)
 void func_802DCE34_1F5B44(u8 arg0) {
 	s16 x;
 	s16 z;
@@ -2950,7 +3034,7 @@ void func_802DCE34_1F5B44(u8 arg0) {
 	}
 }
 
-// AI - Alien death FX: on ALIEN_FLAG_UNKA/UNKB spawns CreateColoredExplosionEffect, sets unk2C=0x50, calls func_802DCE34_1F5B44, re-emits at unk2C==1.
+// death helper called thru Cruiser and Drone Cruiser on-death funcs
 void func_802DD140_1F5E50(u8 arg0, u8 arg1) {
 	if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST)) {
 		alienInstances[arg0].flags |= ALIEN_FLAG_FALL;
@@ -2968,11 +3052,13 @@ void func_802DD140_1F5E50(u8 arg0, u8 arg1) {
 	}
 }
 
+// "Drone Cruiser" updates/behaviors specs.unk4C
 void func_802DD244_1F5F54(u8 arg0) {
 	alienInstances[arg0].flags |= ALIEN_FLAG_PLAYER;
 	func_800873A8_96358(arg0);
 }
 
+// "Drone Cruiser" updates/behaviors specs.unk48
 void func_802DD294_1F5FA4(u8 arg0) {
 	AlienInstance *alien;
 	AlienType *type;
@@ -3062,10 +3148,12 @@ void func_802DD294_1F5FA4(u8 arg0) {
 	func_800A53C0_B4370(arg0, -0xFA, 0xBB8);
 }
 
+// "Drone Cruiser" on-death function
 void func_802DD5A0_1F62B0(u8 arg0) {
 	func_802DD140_1F5E50(arg0, 4);
 }
 
+// "Cruiser" enemytype 0xB behavior/updates specs.unk48
 void func_802DD5CC_1F62DC(u8 arg0) {
 	s16 rootNode;
 	s16 firstNode;
@@ -3173,6 +3261,7 @@ void func_802DD5CC_1F62DC(u8 arg0) {
 	}
 }
 
+// "Cruiser" enemytype 0xB on-death function
 void func_802DD8E8_1F65F8(u8 arg0) {
 	s32 flags;
 	u8 firstChild;
@@ -3197,6 +3286,7 @@ void func_802DD8E8_1F65F8(u8 arg0) {
 	}
 }
 
+// helper called thru Cerberus main body behavior/updater
 void func_802DDA64_1F6774(u8 arg0, u8 arg1, u8 arg2) {
 	AlienInstance *parentAlien;
 	s32 x;
@@ -3273,6 +3363,7 @@ void func_802DDA64_1F6774(u8 arg0, u8 arg1, u8 arg2) {
 	}
 }
 
+// helper called thru Cerberus main body behavior/updates
 void func_802DDE04_1F6B14(u8 arg0) {
 	s32 parentId;
 	s16 joints[5];
@@ -3337,6 +3428,7 @@ void func_802DDE04_1F6B14(u8 arg0) {
 	}
 }
 
+// helper called thru Cerberus main body behavior/updates
 void func_802DE0C8_1F6DD8(u8 arg0) {
 	AlienInstance *parentAlien;
 	s16 joints[6];
@@ -3421,6 +3513,7 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 
 }
 
+// Cerberus boss main body behavior/updates specs.unk48 and unk4C both
 void func_802DE594_1F72A4(u8 arg0) {
 	AlienInstance *parentAlien;
 	s32 flags;
@@ -3501,6 +3594,7 @@ void func_802DE594_1F72A4(u8 arg0) {
 	}
 }
 
+// Cerberus front body 0x1C behavior/updates specs.unk48 and unk4C both
 void func_802DE9B8_1F76C8(u8 arg0) {
 	Vec3s sp90;
 	Vec3s sp88;
@@ -3576,6 +3670,7 @@ void func_802DEE18_1F7B28(u8 arg0) {
 	func_800A93A4_B8354(arg0, 0, -1, 0xC6);
 }
 
+// Cerberus sphere (blue orb) behavior/updates specs.unk48 and unk4C both
 void func_802DEE4C_1F7B5C(u8 arg0) {
 	AlienInstance *alien;
 	s32 var_a3;
@@ -3607,11 +3702,13 @@ void func_802DEE4C_1F7B5C(u8 arg0) {
 	}
 }
 
+// unreferenced? same args appear in Cerberus Sphere behavior
 void func_802DEF70_1F7C80(u8 arg0) {
 	alienInstances[arg0].waitCounter = 0x7D0;
 	func_800A93A4_B8354(arg0, 0, -0x45, 0x2B3);
 }
 
+// called thru Cerberus heads- position helper/attacher?
 void func_802DEFC0_1F7CD0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	s16 sum;
 	s32 pad1;
@@ -3672,7 +3769,7 @@ void func_802DEFC0_1F7CD0(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 	}
 }
 
-// AI - Process an alien attack against the vehicle
+// helper called thru Cerberus head behaviors (the func below this one)
 void func_802DF1F8_1F7F08(u8 arg0) {
 	AlienInstance *alien;
 	s16 type_idx;
@@ -3705,6 +3802,7 @@ void func_802DF1F8_1F7F08(u8 arg0) {
 	func_802DEFC0_1F7CD0(arg0, yaw, pitch, 0);
 }
 
+// helper called thru Cerberus left/right heads behaviors
 void func_802DF3C0_1F80D0(u8 arg0, s16 *arg1, s16 *arg2) {
 	s32 sp64[3];
 	s32 sp58[3];
@@ -3763,6 +3861,7 @@ void func_802DF3C0_1F80D0(u8 arg0, s16 *arg1, s16 *arg2) {
 	}
 }
 
+// Cerberus left head 0x1D behavior/updates specs.unk48 and unk4C both
 void func_802DF69C_1F83AC(u8 arg0) {
 	Vec3s sp28;
 	Vec3s sp20;
@@ -3779,10 +3878,12 @@ void func_802DF69C_1F83AC(u8 arg0) {
 	func_802DF3C0_1F80D0(arg0, &sp28.x, &sp20.x);
 }
 
+// unreferenced? same args appear in cerberus left head updater (func above this one)
 void func_802DF788_1F8498(u8 arg0) {
 	func_800A93A4_B8354(arg0, -0xAE, 0x7E, 0x183);
 }
 
+// Cerberus right head behavior/updates specs unk48 and unk4C both
 void func_802DF7BC_1F84CC(u8 arg0) {
 	Vec3s sp28;
 	Vec3s sp20;
@@ -3799,11 +3900,13 @@ void func_802DF7BC_1F84CC(u8 arg0) {
 	func_802DF3C0_1F80D0(arg0, &sp28.x, &sp20.x);
 }
 
+// unreferenced? same args appear in Cerberus right head behavior (func above this one)
 void func_802DF8A8_1F85B8(u8 arg0) {
 	func_800A93A4_B8354(arg0, 0xAE, 0x7E, 0x183);
 }
 
 // AI - Copies template type data into an alien's type entry and initializes its instance fields
+// alientype here is Cerberus Sphere - its specs table live here in java overlay, not in separate enemyspecs file
 void func_802DF8DC_1F85EC(u8 arg0, s32 arg1) {
 	u8 typeIndex;
 	AlienInstance *inst;
@@ -3819,6 +3922,7 @@ void func_802DF8DC_1F85EC(u8 arg0, s32 arg1) {
 	alienInstances[inst->parentIndex].unk26++;
 }
 
+// "Cereberus Sphere" (boss's blue orb) updates/behavior unk48 and unk4C
 void func_802DF99C_1F86AC(u8 arg0) {
 	AlienInstance *inst = &alienInstances[arg0];
 	s32 flags = inst->flags;
@@ -3874,6 +3978,7 @@ void func_802DF99C_1F86AC(u8 arg0) {
 	}
 }
 
+// Cerberus main body 0x1B on-death function
 void func_802DFB94_1F88A4(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		func_8012B21C_13A1CC();
@@ -3885,6 +3990,7 @@ void func_802DFB94_1F88A4(u8 arg0) {
 	}
 }
 
+// "Cerberus Sphere" (boss blue orb) on-death function
 void func_802DFC28_1F8938(u8 arg0) {
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
 		alienInstances[alienInstances[arg0].parentIndex].unk26--;
@@ -3893,6 +3999,7 @@ void func_802DFC28_1F8938(u8 arg0) {
 	func_8008B02C_99FDC(arg0);
 }
 
+// Cerberus front body 0x1C on-death function
 void func_802DFCA8_1F89B8(u8 arg0) {
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_DEAD)) {
@@ -3908,6 +4015,7 @@ void func_802DFCA8_1F89B8(u8 arg0) {
 	func_80089EB4_98E64(arg0, 0x14, 3, 7, 1);
 }
 
+// Cerberus left head on-death function
 void func_802DFD80_1F8A90(u8 arg0) {
 	AlienInstance *self;
 	s16 pad;
@@ -3942,6 +4050,7 @@ void func_802DFD80_1F8A90(u8 arg0) {
 	}
 }
 
+// Cerberus right head on-death function
 void func_802DFF90_1F8CA0(u8 arg0) {
 	AlienInstance *self;
 	s16 pad;
@@ -3976,7 +4085,7 @@ void func_802DFF90_1F8CA0(u8 arg0) {
 	}
 }
 
-/* Randomized patrol behavior with angle/distance adjustments for alien instance */
+// Cerberus Sphere (blue orb) on-death function
 void func_802E01A0_1F8EB0(u8 arg0) {
 	s32 sp74;
 	s32 sp70;

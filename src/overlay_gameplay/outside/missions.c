@@ -869,14 +869,14 @@ void ParseMissionFile(void) {
 doneParsing:
 	switch (currentLevel) {
 		case LEVEL_GREECE:
-			RunLevelMissionFunction(0x12, 0);
+			RunLevelMissionFunction(0x12, 0); // func_802D4E28_18D938
 			break;
 		case LEVEL_JAVA:
-			RunLevelMissionFunction(0x13, 0);
+			RunLevelMissionFunction(0x13, 0); // func_802D4E6C_1EDB7C
 			break;
-		case LEVEL_AMERICA:
-		case LEVEL_SIBERIA:
-		case LEVEL_COMET:
+		case LEVEL_AMERICA: // func_802D4DD4_254514
+		case LEVEL_SIBERIA: // func_802D5980_2B7DB0
+		case LEVEL_COMET: // func_802D4F4C_31909C
 			RunLevelMissionFunction(0, 0);
 			break;
 	}

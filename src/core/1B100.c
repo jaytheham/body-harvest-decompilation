@@ -450,6 +450,7 @@ s32 func_8001A7A0_1B3A0(s16 arg0) {
 
 // US func_8001A828_1B428 (src: GUESS, high)
 // EU func_8001A858_1B458
+// called by Outside and Inside gameplay loop updates
 void DrawMessages(void)
 {
 	if (currentLevel == LEVEL_GREECE)

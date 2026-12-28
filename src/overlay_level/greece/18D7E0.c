@@ -26,7 +26,7 @@
 #include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
-// demo controller playback data
+// demo's controller playback data
 s32 D_802DD170[] = {
 	0x00000000,
 	0x00FA0C00,
@@ -503,6 +503,7 @@ void RunGreeceMissionFunction(s32 arg0, s32 arg1) {
 }
 
 // event/mission table offset 0x12
+// called thru func "ParseMissionFile" - update level state when level/file loads
 void func_802D4E28_18D938(void) {
 	if (func_8000726C_7E6C(0x17) != 0) {
 		func_800073B8_7FB8(0x17);
@@ -514,22 +515,27 @@ void func_802D4E28_18D938(void) {
 		func_800073B8_7FB8(0x1A);
 	}
 	if (func_8000726C_7E6C(0xF) != 0) {
-		buildingInstances[12].door2InteriorId = 0x77; // Greece 3 northern airfield - door interior changes to different room where trainer is gone
+		buildingInstances[12].door2InteriorId = 0x77; // if airport training complete, the airport interior is a different empty room without Trainer
 	}
 	if (func_8000726C_7E6C(0xB) == 0) {
 		EnqueueCallback(func_802D4ECC_18D9DC);
 	}
 }
 
-// AI - Polling callback checking mission conditions
+// called by func above this one 
+// per frame callback, loaded as soon as greece starts
 void func_802D4ECC_18D9DC(void) {
 	if (func_8000726C_7E6C(0xB) != 0) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
+
+	// within 2 tiles of the first Nico truck, play daisy dialogue ("press C-down...") and dequeue this func
 	if (IsPlayerWithinXTilesOf(-0x1A, -0x26, 2) != 0) {
 		PlayDialogue(0x100);
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
+
+	// if player gets in any other vehicle (like Grimly truck) dequeue this func; daisy dialogue will never play
 	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
@@ -667,14 +673,17 @@ void StartParenthosBridgeLoweringCutscene(void) {
 }
 
 // US func_802D536C_18DE7C
+// mission per frame callback
 void ExecutePollsturaHouseFires(void) {
 	s16 temp_diff;
 	s16 status;
 
-	temp_diff = 0xBD - D_8004D1B9;
+	temp_diff = 0xBD - D_8004D1B9; // mission timer 3:09
 	status = temp_diff;
+
+	// timer only starts getting drawn at 3:00, technically several seconds after the mission starts
 	if ((temp_diff < 0xB5) && (greecePollsturaFireTimer >= 0xA)) {
-		func_8009BF64_AAF14((u16) temp_diff); // draw timer
+		func_8009BF64_AAF14((u16) temp_diff);
 		status = temp_diff;
 	}
 	if (greecePollsturaFireTimer < 0xA) {
@@ -685,7 +694,7 @@ void ExecutePollsturaHouseFires(void) {
 	}
 }
 
-// Pollstura building fire event/mission -called thru table D_802DDBF4 offset 8
+// mission table offset 8 - end pollstura fire mission and update objective
 void func_802D5434_18DF44(void) {
 	DequeueCallback(ExecutePollsturaHouseFires);
 	SetObjective(5);
@@ -694,7 +703,7 @@ void func_802D5434_18DF44(void) {
 // called thru event/mission table offset 1
 // US func_802D5460_18DF70
 void StartPollsturaHouseFires(void) {
-	func_8011BF7C_12AF2C(0x37); // 4 building instances in Pollstura
+	func_8011BF7C_12AF2C(0x37); // 4 house instances in Pollstura
 	func_8011BF7C_12AF2C(0x3F);
 	func_8011BF7C_12AF2C(0x39);
 	func_8011BF7C_12AF2C(0x3E);
@@ -743,7 +752,7 @@ void ExecuteAmbulanceOnBridge(void) {
 	}
 }
 
-// Start Ambulance/bridge attack event -called thru table D_802DDBF4 offset 2
+// Mission table offset 2 - Start Ambulance/bridge attack event
 // US func_802D562C_18E13C
 void StartAmbulanceOnBridge(void) {
 	SpawnBridgeDoodlebugs(); // spawns the 5 Doodlebugs that target the bridge
@@ -930,7 +939,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 
 	switch (D_80157F8C) {
 	case 0:
-		D_80159DDF = FindActiveBuildingAtTile(0x4A, -7);
+		D_80159DDF = FindActiveBuildingAtTile(0x4A, -7); // the bridge
 		D_80159DE0 = 0;
 		D_80159DE2 = 0;
 		D_80159DE4 = 0;
@@ -982,18 +991,18 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		break;
 
 	case 5:
-		func_800CDD7C_DCD2C(greeceTntExplosionA); // explosions at the TNT coords
+		// remove the two tnt graphics, make explosions
+		func_800CDD7C_DCD2C(greeceTntExplosionA); 
 		func_800CDD7C_DCD2C(greeceTntExplosionB);
 		func_800DFBA8_EEB58(0x4AFC, 0x3A2, -0x680, 0xB4, 6);
 		CreateBridgeExplosionChunks();
 
-		// the bridge pieces falling symmetrically down into the water?
 		CreateSpurtEffect(0x4AFC, 0x3A2, -0x680, 0x28, 0x32, 0x28, 0x32, 0xA, 0x19, 0xB4, 0x5A, 0x50, 0x2D, 0xFF);
 		CreateSpurtEffect(0x4AFC, 0x3A2, -0x680, -0x28, 0x32, -0x28, 0x32, 0xA, 0x19, 0xB4, 0x5A, 0x50, 0x2D, 0xFF);
 
 		func_800E35E0_F2590(0x50);
 		D_80157F8C += 1;
-		/* Fall through to the timer phase. */
+		
 	case 6:
 		D_80052554 -= D_80157F8E * 8;
 		if (D_80157F8E++ >= 0x33) {
@@ -1010,6 +1019,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 		break;
 
 	case 8:
+		// update objectives and remove black adam
 		func_800072CC_7ECC(0x28);
 		func_800073B8_7FB8(0x2A);
 		D_80159DDF = 0xFF;
@@ -1024,6 +1034,7 @@ s32 ExecuteBlackAdamDestroysBridgeCutscene(void) {
 }
 
 // US func_802D6904_18F414
+// per frame callback
 s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 	s32 pad[2];
 	s32 alienId;
@@ -1142,7 +1153,6 @@ s32 ExecuteBlackAdamDestroysAirplanesCutscene(void) {
 	return 0;
 }
 
-// AI - Mission progression state machine
 // case 0x45 through mission dispatcher.. level objectives ?
 void func_802D6D20_18F830(void) {
 	switch (currentObjective) {
@@ -1303,11 +1313,13 @@ void func_802D6F7C_18FA8C(void)
 }
 
 // case 0x18 from Greece mission/event dispatcher
+// render croc tank vehicle prop type 0xF (left track) thru func_80101EF4_110EA4
 void func_802D7334_18FE44(void) {
 	gSPDisplayList(displayListCursor++, D_9052C10);
 }
 
 // case 0x19 from Greece mission/event dispatcher
+// render croc tank vehicle prop type 0xE (right track) thru func_80101EF4_110EA4
 void func_802D7360_18FE70(void) {
 	gSPDisplayList(displayListCursor++, D_9052C70);
 }
@@ -2865,7 +2877,7 @@ void func_802DC184_194C94(u8 arg0) {
 }
 
 // AI - Alien death explosion effect
-// no callers?
+// unreferenced?
 void func_802DC1B8_194CC8(u8 arg0, s32 arg1) {
 	s32 nodeId;
 	s32 sp40;
