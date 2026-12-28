@@ -49,6 +49,8 @@ s32 SquareS16(s16 arg0) {
 }
 
 // US func_80004818_5418
+// in this func "tiles" should be understood as dividing the level into a 256x256 2d grid. height is not a factor.
+// other funcs may use a different convention- example TerrainObjects divide the level into 64x64 "cells"
 s32 IsPlayerWithinXTilesOf(s8 arg0, s8 arg1, u8 arg2) {
 	s8 x = (s8)(D_80052B34->positionX >> 8);
 	s8 z = (s8)(D_80052B34->positionZ >> 8);
@@ -959,6 +961,7 @@ void RunQueuedCallbacks(void) {
 	}
 }
 
+// ClearCallbackQueue - called during level initialization
 void func_80007548_8148(void)
 {
 	s32 i = 4;

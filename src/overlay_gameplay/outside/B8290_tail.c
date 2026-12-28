@@ -1012,6 +1012,7 @@ s32 func_800AD3BC_BC36C(u8 arg0)
 }
 
 // AI - Spawn at coordinates
+// only call is thru UnloadJavaEvacuees when humans exit the old freighter
 u8 func_800AD554_BC504(s32 arg0, s32 arg1, s32 arg2) {
 	u8 idx;
 	AlienInstance *ptr;

@@ -864,7 +864,7 @@ void func_802D5754_2B7B84(void) {
 	}
 }
 
-// mission table offset 0 - best guess, runs when level loads to set state of level based on flags/missions completed
+// mission table offset 0 - called thru func ParseMissionFile - set state of level when file/level loads
 void func_802D5980_2B7DB0(void)
 {
 	u8 i;
@@ -878,7 +878,7 @@ void func_802D5980_2B7DB0(void)
 	}
 	else
 	{
-		DestroyBuilding(0x67);
+		DestroyBuilding(0x67); // the avalanche/iceberg on the train track
 	}
 	vehicleInstances[30].flags |= VEHICLE_FLAG_SHIELDED; // the locomov Black Adam steals
 	D_80157FA8 = 0;
@@ -910,7 +910,7 @@ void func_802D5980_2B7DB0(void)
 		}
 	}
 
-	// if rig mission complete, set the four rigs to 0 humans inside, then destroy the buildings
+	// if rig mission already complete, set the four rigs to 0 humans inside, then destroy the buildings
 	if (func_8000726C_7E6C(0x0D) != 0)
 	{
 		buildingInstances[69].humansInside = 0;

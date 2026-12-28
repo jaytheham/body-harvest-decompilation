@@ -98,7 +98,7 @@ void func_800AE588_BD538(void) {
 	if (currentLevel != LEVEL_COMET) {
 		func_8007562C_845DC();
 		func_800B0830_BF7E0(beaconsDeployed);
-		DeleteWaves(beaconsDeployed);
+		DeleteWaves(beaconsDeployed); // dont load enemy waves in stages that have already been completed
 	}
 }
 
@@ -267,11 +267,14 @@ void func_800AEBC4_BDB74(s32 arg0) {
 	LaunchNextBeacon();
 }
 
+// if enemy wavetype was a Processor, triggers stage win + portal opening
 void func_800AEC34_BDBE4(void *arg0)
 {
 	Unk80222A78 sp28;
 	s16 i;
 	s16 tmp;
+
+	// remove alien wave triggers from the completed stage
 	for (i = 0; i < 0xD0; i++)
 	{
 		if (currentShieldWallIndex == alienWaves[triggers[i].unk9].stage)
@@ -298,6 +301,7 @@ void func_800AEC34_BDBE4(void *arg0)
 		AddTrigger(&sp28);
 		openCurrentStageGate();
 	}
+	
 	tmp = ((currentLevel * 10) + currentShieldWallIndex) - 10;
 	switch (tmp)
 	{
@@ -398,7 +402,7 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 	AlienInstance *leaderGroup;
 
 	leaderId = 0xFF;
-	osSyncPrintf("Wave type %d\n", waveType); // Wave type %d
+	osSyncPrintf("Wave type %d\n", waveType);
 	alienWaves[arg3].unk11 = 0;
 	for (i = 0; i < 0xC; i++) {
 		if (D_8003BCC0_3C8C0[waveType][i].alienTypeId == 0) {
@@ -417,15 +421,20 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 				return 0;
 			}
 			leaderGroup = &alienInstances[alienInstances[leaderId].parentIndex];
+
+			// Processor spawn sets the stage-win trigger with portal opening
 			if (waveType == ALIEN_WAVE_TYPE_PROCESSOR) {
 				sp68.triggerType = 3;
 				sp68.unk8 = leaderId;
 				sp68.unkC = func_800AEC34_BDBE4;
 				AddTrigger(&sp68);
 			}
+
+			// Harvester's 4 spawnable HCUs counter
 			if (alienInstances[leaderId].typeIndex == ALIEN_TYPE_HARVESTER) {
 				alienInstances[leaderId].unk26 = 4;
 			}
+
 			followerIdx = leaderId;
 		}
 
@@ -445,10 +454,12 @@ u8 func_800AEE5C_BDE0C(s16 arg0, s16 arg1, u8 waveType, u8 arg3)
 	return leaderId;
 }
 
+
 void func_800AF0C0_BE070(s16 arg0, s16 arg1, u8 arg2)
 {
 	s16 var_a1;
 
+	// Burrowers (enemytype 8 aboveground, 9 underground) do not get a beam spawn effect
 	if (currentLevel == LEVEL_AMERICA && (arg2 == 9 || arg2 == 8))
 	{
 		return;
@@ -551,7 +562,7 @@ void QueueWaveRegeneration(s32 arg0, s32 arg1, s32 arg2) {
 // US func_800AF52C_BE4DC (src: GUESS, high)
 void SetWaveFailed(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
-		osSyncPrintf("Wave failed %d\n", arg0); // Wave failed %d
+		osSyncPrintf("Wave failed %d\n", arg0);
 		D_80048038[arg0] = 3;
 		if (D_8014CFF0[arg0 * 2] != 0x93) {
 			func_800AF764_BE714((s16)D_8014CFF0[arg0 * 2]);
@@ -562,7 +573,7 @@ void SetWaveFailed(s32 arg0) {
 // US func_800AF5B0_BE560 (src: GUESS, high)
 void SetWaveSuccessful(s32 arg0) {
 	if ((D_80048038[arg0] == 1) || (D_80048038[arg0] == 0)) {
-		osSyncPrintf("Wave successful %d\n", arg0); // Wave successful %d
+		osSyncPrintf("Wave successful %d\n", arg0);
 		D_80048038[arg0] = 2;
 		if (D_8014CFF1[arg0 * 2] != 0x93) {
 			func_800AF764_BE714((s16)D_8014CFF1[arg0 * 2]);
@@ -705,7 +716,7 @@ void func_800AFB38_BEAE8(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
 // EU func_800AFBD4_BF6B4
 void QueueMutantSpawn(s16 arg0, s16 arg1) {
 	func_800AFB38_BEAE8(arg0, arg1, 0x16, 0xFF, 0x96);
-	QueueMessage(0x18);
+	QueueMessage(0x18); // Mutant Detected?
 	D_80031410 = 1;
 }
 
@@ -1044,6 +1055,7 @@ void func_800B0830_BF7E0(s32 arg0)
 }
 
 // US func_800B08DC_BF88C (src: GUESS, medium)
+// called during level init to remove spawn triggers in stages that have already been completed
 void DeleteWaves(s32 arg0)
 {
 	s32 v0 = nextTrigger;

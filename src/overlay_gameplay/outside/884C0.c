@@ -6734,6 +6734,7 @@ void OnDeathHandlerScout(u8 arg0)
 	}
 }
 
+// enemy death helper called thru doodlebugs and java boss's blue orb
 void func_8008B02C_99FDC(u8 arg0)
 {
   if (alienInstances[arg0].flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
@@ -6756,6 +6757,8 @@ void func_8008B02C_99FDC(u8 arg0)
 void func_8008B108_9A0B8(u8 arg0) {
 	AlienInstance *inst = &alienInstances[arg0];
 	s32 unk25 = inst->parentIndex;
+
+	// if parent is a processor (siberia's proc spawns doodlebugs), decrement his minioncount
 	if (!(inst->flags & ALIEN_FLAG_DEAD)) {
 		if (unk25 != 0xFF) {
 			if (alienInstances[unk25].typeIndex == ALIEN_TYPE_PROCESSOR) {

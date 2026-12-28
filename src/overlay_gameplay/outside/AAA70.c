@@ -1407,6 +1407,7 @@ void func_8009FB58_AEB08(void) {
 }
 
 // US func_800A03FC_AF3AC
+// draws radar and calls funcs that draw health/status bars and text
 void DisplayScanner(void) {
 	static u16 D_8013D754_14C704 = 0;
 	u32 *clearWords;
@@ -1450,6 +1451,7 @@ void DisplayScanner(void) {
 			} while (count--);
 		}
 
+		// scan alieninstances to display most aliens, but not humans etc
 		i = 0;
 		while (i < 0xFF) {
 			alien = &alienInstances[i];
@@ -1487,12 +1489,14 @@ void DisplayScanner(void) {
 			i = i + 1;
 		}
 
+		// scan vehicleinstances to display vehicles on radar
 		i = 0;
 		while (i < D_80158FD8) {
 			player = D_80052B34;
 			vehicle = &vehicleInstances[D_80158E80[i]];
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &displayWidth)) && (player == vehicle)) {}
 
+			// do not display greece type 0x12 - the boulder that blocks Red Mountain area in stage 1 is secretly a vehicle
 			if ((player != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC))) {
 				mapX = vehicle->positionX;
 				mapZ = vehicle->positionZ;
@@ -1507,7 +1511,7 @@ void DisplayScanner(void) {
 				SetScannerPixel(mapX + 1, mapZ, 3);
 				SetScannerPixel(mapX, mapZ + 1, 3);
 			}
-
+			
 			i = i + 1;
 		}
 
@@ -1591,6 +1595,7 @@ void DisplayScanner(void) {
 		DrawStatusBars();
 		func_8001A130_1AD30(0x4A - D_8014F1FA, screenHeight - 0x50);
 
+		// if L is pressed on controller 1, call last comm msg?; adam excluded but msg must be called from somewhere else if adam, due to his headset animation?
 		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->typeIndex != VEHICLE_ADAM)) {
 			func_8001A068_1AC68();
 		}

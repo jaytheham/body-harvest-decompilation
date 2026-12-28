@@ -1403,7 +1403,7 @@ typedef struct {
 	/* 0x51 */ u8 unk51;
 	/* 0x52 */ u8 rushDamage; // Damage done by rush attack(Spyder) (US unk52) (src: GUESS, medium)
 	/* 0x53 */ u8 unk53;
-	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high)
+	/* 0x54 */ s32 flags; // xxxxyyyy xxxx Material type etc(Flesh, metal) Can use to give other enemies shields(000C) (US unk54) (src: GUESS, high); humans spawned for Java old freighter cutscene are given flag 2?
 	/* 0x58 */ s16 bodyHeight; // Height of body off the ground (US unk58) (src: GUESS, high)
 	/* 0x5A */ s8 armourIndex;
 	/* 0x5B */ u8 pad5B;
@@ -2033,7 +2033,7 @@ typedef struct {
 	/* 0x03 */ u8  pad3; // size in tiles?
 	/* 0x04 */ s32 unk4;               /* spawn counter */
 	/* 0x08 */ u8  unk8;               /* alien entity index */
-	/* 0x09 */ u8  unk9;
+	/* 0x09 */ u8  unk9; // index into AlienWaves?
 	/* 0x09 */ u8  padA[2];
 	/* 0x0C */ void (*unkC)(void *);  /* state callback */
 } Unk80222A78; /* size = 0x10 Are these notes correct? */

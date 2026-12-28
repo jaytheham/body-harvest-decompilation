@@ -758,6 +758,7 @@ Unk8014DD50 *D_802E0CD0_260410[] = {
 
 Vec3s D_802E0CDC_26041C = { 0x00000000, 0x0000, 0x0000 };
 
+// next two tables used by func_802DEED4_25E614 for stage 3 nitro gates opening/closing
 s16 D_802E0CE4_260424[2] = { 0x00F0, 0x0000 };
 
 s16 D_802E0CE8_260428[4] = { 0x0000, 0x0000, 0x0000, 0x0000 };
@@ -792,21 +793,24 @@ void RunAmericaMissionFunction(s32 arg0, s32 arg1) {
 	}
 }
 
-// mission table offset 0
-// set the 3 Hughs helicopters (vehicleinstances 80, 81, and 82) at height 1970
-// above the hospital roof (to ensure clean spawn not getting stuck in building?)
+// mission table offset 0 - called thru func ParseMissionFile - level setup when file/level loads
 void func_802D4DD4_254514(void) {
+
+	// set the 3 Hughs helicopters (vehicleinstances 80, 81, and 82) at height 1970, high above the hospital roof
 	SetVehiclePositionY(&vehicleInstances[80], 1970.0f);
 	SetVehiclePositionY(&vehicleInstances[81], 1970.0f);
 	SetVehiclePositionY(&vehicleInstances[82], 1970.0f);
 	vehicleInstances[80].flags = (u16)(vehicleInstances[80].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	vehicleInstances[81].flags = (u16)(vehicleInstances[81].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
 	vehicleInstances[82].flags = (u16)(vehicleInstances[82].flags | (VEHICLE_FLAG_NEEDS_COLLISION | VEHICLE_FLAG_AIRBORNE));
+	
+	// blow up the stage 2 hillside if vision quest complete
 	if (func_8000726C_7E6C(0x26) != 0) {
 		RunAmericaMissionFunction(0x13, 0); // func_802D55E4_254D24
 	}
 }
 
+// level objectives/progression
 void func_802D4E70_2545B0(void) {
 	switch (currentObjective) {
 	case 1:
@@ -866,7 +870,7 @@ void func_802D4FBC_2546FC(void) {
 	DequeueCallback(func_802D4FBC_2546FC);
 }
 
-// kids/church mission
+// kids/church mission callback
 // US func_802D5044_254784 (src: GUESS, high)
 // EU func_802D5084_2552E4
 void CheckKidsEnteredChurch(void) {
@@ -895,24 +899,26 @@ void CheckKidsEnteredChurch(void) {
 	buildingInstances[0x3E].hitPoints = buildingTypes[buildingInstances[0x3E].buildingType].maxHitPoints; // restore school to max health? unneeded, school doesnt actually take damage
 }
 
-// mission- get kids to church- called thru mission dispatcher case 0x1C
+// mission dispatcher case 0x1C - start kids school/church mission
 void func_802D5110_254850(void) {
 	americaSchoolCutsceneTimer = 0; // delay timer for school cutscene - starts at 0 and counts up to 0x96 (7.5ish seconds)
 	EnqueueCallback(func_802D4FBC_2546FC);
 	EnqueueCallback(CheckKidsEnteredChurch);
 }
 
+// mission table offset 1
 void func_802D5148_254888(void) {
 	func_800073B8_7FB8((u64)0x36);
 }
 
+// mission table offset 2
 void func_802D516C_2548AC(void) {
 	func_800073B8_7FB8((u64)0x36);
 }
 
-// called thru mission dispatch table offset 0x03
+// mission table offset 3
 void func_802D5190_2548D0(void) {
-	buildingInstances[0x3E].statusFlags |= 0x20;
+	buildingInstances[0x3E].statusFlags |= 0x20; // school building- invincible flag?
 }
 
 // america mission table offset 5 - runs every frame thru func_80113CEC_122C9C - Nitro Fuel handler for Miller Jeep
@@ -936,11 +942,12 @@ void func_802D51B8_2548F8(void) {
 	}
 }
 
+// trigger created during black adam blackfoot gulch fight
 void func_802D5288_2549C8(s32 arg0) {
 	func_800072CC_7ECC((u64)0x2C);
 }
 
-// Blackfoot Gulch Black Adam encounter
+// mission table offset 4 - Blackfoot Gulch Black Adam encounter
 void func_802D52B0_2549F0(void) {
 	u8 id;
 	Unk80222A78 sp24;
@@ -956,7 +963,7 @@ void func_802D52B0_2549F0(void) {
 
 	func_8011E6FC_12D6AC(-0xF28, -0x6300, &temp);
 
-	// coords and behavior case 4 (standing and shooting)
+	// coords and behavior (standing and shooting)
 	alienInstances[id].positionX = -0xF28;
 	alienInstances[id].positionZ = -0x6300;
 	alienInstances[id].positionY = temp + 10;
@@ -969,7 +976,7 @@ void func_802D52B0_2549F0(void) {
 	AddTrigger(&sp24);
 }
 
-// Doomsday device mission callback
+// Doomsday device mission per frame callback
 void func_802D536C_254AAC(void) {
 	s16 temp = 0x96 - D_8004D1B2; // timer for 2:30 (the byte in ram actually counts up)
 	func_8009BF64_AAF14((u16)temp); // draw timer
@@ -995,12 +1002,13 @@ void func_802D53BC_254AFC(void) {
 	alienInstances[id].unk24 = 4; // behavior - stand in place and shoot at player until low health
 }
 
-// Doomsday device mission/event offset 0xA in level overlay table
+// mission table offset 0xA - start Doomsday device mission
 void func_802D5440_254B80(void) {
 	func_802D53BC_254AFC(); // Black Adam spawn
 	EnqueueCallback(func_802D536C_254AAC);
 }
 
+// mission table offset 0xB - failed? doomsday mission
 void func_802D546C_254BAC(void) {
 	s16 i;
 	u8 id;
@@ -1016,6 +1024,7 @@ void func_802D546C_254BAC(void) {
 
 	DequeueCallback(func_802D536C_254AAC);
 
+	// remove black adam if he hasnt already warped away
 	id = americaBlackAdamId;
 	if (id != 0xFF) {
 		if (alienInstances[id].typeIndex == ALIEN_TYPE_BLACK_ADAM) {
@@ -1024,14 +1033,15 @@ void func_802D546C_254BAC(void) {
 	}
 }
 
+// mission table offset 0xC - doomsday mission complete
 void func_802D5530_254C70(void) {
 	u8 id;
 
 	SetObjective(9);
-	openCurrentStageGate();
-	DequeueCallback(func_802D536C_254AAC); // remove from callback
+	openCurrentStageGate(); // opens portal to the Shield Generator
+	DequeueCallback(func_802D536C_254AAC);
 
-	// despawn Black Adam
+	// despawn Black Adam if he didnt already warp away
 	id = americaBlackAdamId;
 	if (id != 0xFF) {
 		if (alienInstances[id].typeIndex == ALIEN_TYPE_BLACK_ADAM) {
@@ -1040,15 +1050,17 @@ void func_802D5530_254C70(void) {
 	}
 }
 
+// mission table offset 0xD
 void func_802D55A0_254CE0(void) {
-	if (buildingInstances[191].door1InteriorId == 12) {
-		buildingInstances[191].door1InteriorId = 50;
+	if (buildingInstances[191].door1InteriorId == 12) { // stage 3 military base- room w guard that sounds alarm
+		buildingInstances[191].door1InteriorId = 50; // set to room version with guard moved away from the door
 	} else {
 		osSyncPrintf("Error - problem attempting to swap rooms\n");
 	}
 }
 
-// mission table offset 0x13 - called thru mission offset 0x0 - hospital Hughs helicopter spawns
+// mission table offset 0x13 - conditionally called thru mission offset 0x0, when level loads
+// lower the terrain for exploded hill if Vision Quest is complete
 void func_802D55E4_254D24(void) {
 	(&terrainHeightmap[-0x80])[0x38].cells[0x46].height -= 0x11;
 	(&terrainHeightmap[-0x80])[0x37].cells[0x46].height -= 0x11;
@@ -1070,6 +1082,8 @@ s32 func_802D563C_254D7C(void) {
 			D_80157F8C++;
 		}
 		break;
+
+	// screen flash?	
 	case 1:
 		if (D_80157F8E >= 6) {
 			D_8013E344_14D2F4 = 0xFF;
@@ -1081,6 +1095,8 @@ s32 func_802D563C_254D7C(void) {
 			D_80157F8C++;
 		}
 		break;
+
+	// explosions and hillside opening (ground tiles lowered)
 	case 2: {
 		if (D_80157F8E == 0x14) {
 			func_800DF038_EDFE8(0x4600, (GetTerrainHeightFixed(0x4600, -0x4880) >> 8) - 0xC8, -0x4880, 0x1F4, 0, 0);
@@ -1102,6 +1118,8 @@ s32 func_802D563C_254D7C(void) {
 		}
 		break;
 	}
+
+	// screen flash?
 	case 3:
 		if (D_80157F8E >= 6) {
 			D_8013E344_14D2F4 = 0xFF;
@@ -1113,6 +1131,8 @@ s32 func_802D563C_254D7C(void) {
 			D_80157F8C++;
 		}
 		break;
+
+	// black adam running thru shield portal
 	case 4: {
 		if (D_80157F8E == 0) {
 			actorIndex = func_8007956C_8851C(0x12); // spawn Black Adam
@@ -1148,10 +1168,12 @@ s32 func_802D563C_254D7C(void) {
 		}
 		break;
 	}
+
+	// screen flash/remove black adam
 	case 5:
 		if (D_80157F8E >= 6) {
 			D_8013E344_14D2F4 = 0xFF;
-			RemoveAlien(actorIndex); // despawn Black Adam
+			RemoveAlien(actorIndex);
 		} else {
 			D_8013E344_14D2F4 = D_80157F8E * 40;
 		}
@@ -1160,6 +1182,8 @@ s32 func_802D563C_254D7C(void) {
 			D_80157F8C++;
 		}
 		break;
+
+	// close shield portal
 	case 6:
 		D_8003E0FC_3ECFC[2][1].openness = 0;
 		if (D_80157F8E++ >= 0x29) {
@@ -4160,6 +4184,7 @@ void func_802DEE40_25E580(u8 arg0) {
 	alien->unk2C = 0;
 }
 
+// mission table offset 0xE - called thru func DrawScene - controls the movement/animation of the stage 3 nitro gates
 void func_802DEED4_25E614(void) {
 	if (D_802E0CE8_260428[0] >= 0xF0) {
 		if (D_802E0CE4_260424[0] == 1) {

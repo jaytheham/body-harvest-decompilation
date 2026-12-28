@@ -2584,6 +2584,7 @@ s16 CreateExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u16 a
 
 // US func_800C7E18_D6DC8 (src: GUESS, medium)
 // EU func_800C7E48_D7928
+// only one call, thru greece 3 bridge tnt cutscene
 void CreateBridgeExplosionChunks(void) {
 	s16 effectIdx;
 	s32 randomValue2;
@@ -10314,6 +10315,7 @@ void ResetPrecipitationParticle(u8 particleIndex) {
 }
 
 // US func_800E2830_F17E0
+// called thru func_800E72A0_F6250 which is part of main doGameplay loop
 void UpdatePrecipitation(void) {
 	u8 particleIndex;
 	s16 timerOrSway;
@@ -11557,7 +11559,7 @@ void DisplayFXOnWater(void) {
 
 void func_800E72A0_F6250(void)
 {
-	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x1E) == 0)
+	if (currentLevel == LEVEL_JAVA && func_8000726C_7E6C(0x1E) == 0) // only rain if kris knife mission not complete
 	{
 		UpdatePrecipitation();
 	}
@@ -11565,6 +11567,7 @@ void func_800E72A0_F6250(void)
 	{
 		UpdatePrecipitation();
 	}
+
 	func_800E1C10_F0BC0();
 	if (D_80052ACB == 0)
 	{

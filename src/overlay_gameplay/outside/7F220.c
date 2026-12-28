@@ -107,7 +107,7 @@ void func_80070420_7F3D0(func_80070420_7F3D0_UnkArg0* arg0) {
 	func_8007679C_8574C(arg0->unk9);
 }
 
-/// Inits data after save file started; suggest "initializeLevelRuntime"
+// Inits data after save file started; suggest "initializeLevelRuntime"
 void func_80070440_7F3F0(void)
 {
 	s16 spawnX;
@@ -592,11 +592,11 @@ void DrawScene(void)
 
 	if (currentLevel == LEVEL_COMET)
 	{
-		RunLevelMissionFunction(0x11, 0);
+		RunLevelMissionFunction(0x11, 0); // func_802D58BC_319A0C
 	}
 	if (currentLevel == LEVEL_AMERICA)
 	{
-		RunLevelMissionFunction(0xE, 0);
+		RunLevelMissionFunction(0xE, 0); // func_802DEED4_25E614
 	}
 
 	if (D_80052ACB == 2)
@@ -825,7 +825,7 @@ void func_80071F28_80ED8(void)
 	func_800A7C6C_B6C1C();
 	if (currentLevel == LEVEL_COMET)
 	{
-		RunLevelMissionFunction(0x12, 0);
+		RunLevelMissionFunction(0x12, 0); // func_802D59BC_319B0C
 	}
 	func_80075AA4_84A54();
 	func_800A68CC_B587C();
@@ -901,7 +901,7 @@ void doOutsideGameplayLoop(void)
 		{
 			if (beaconsDeployed == 0)
 			{
-				RunLevelMissionFunction(0x15, 0);
+				RunLevelMissionFunction(0x15, 0); // level start cutscene
 				D_801493E6 = 0;
 			}
 		}

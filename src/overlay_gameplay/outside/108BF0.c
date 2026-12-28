@@ -2716,10 +2716,10 @@ void DisplayVehicles(s32 arg0) {
 							((vehicle == D_80052B34) || ((model != D_50445A0) && (model != D_9043D50)))) {
 							switch (listIndex) {
 								case 14:
-									RunLevelMissionFunction(0x18, 0);
+									RunLevelMissionFunction(0x18, 0); // greece croc tank animation
 									break;
 								case 15:
-									RunLevelMissionFunction(0x19, 0);
+									RunLevelMissionFunction(0x19, 0); // greece croc tank animation
 									break;
 								default:
 									if (shadowPart->flags & 0x20) {
@@ -2912,10 +2912,10 @@ void func_80101EF4_110EA4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 			if ((u8 *)entry->displayList != D_50312E8) {
 				switch (i) {
 				case 0xF:
-					RunLevelMissionFunction(0x18, 0);
+					RunLevelMissionFunction(0x18, 0); // greece croc tank tread rendering special handler
 					break;
 				case 0xE:
-					RunLevelMissionFunction(0x19, 0);
+					RunLevelMissionFunction(0x19, 0); // greece croc tank tread rendering special handler
 					break;
 				default:
 					if (entry->flags & 0x20) {
@@ -9040,6 +9040,7 @@ void func_8011592C_1248DC(s16 arg0, s16 arg1) {
 	D_801591C8 = D_801591CA;
 }
 
+// spawn the targets for greece 3 airfield training
 void func_80115A74_124A24(void) {
 	s32 i;
 	s16 value;

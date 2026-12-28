@@ -1683,7 +1683,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 		if (((Unk8007F878_404 *)D_800E7304)->unkE50 == 0) {
 			func_8007DAA8_165B68(D_800E6F00, 0x11, NULL, 0.0f, 0x10);
-			func_8001A068_1AC68();
+			func_8001A068_1AC68(); // calls comms msgs?
 			interiorStateFlags |= 0x1000;
 			interiorStateFlags &= ~0x40000;
 		}
