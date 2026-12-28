@@ -949,7 +949,6 @@ u8 pauseMenuItemIcons[] = {
 	0x14, // PAUSE_ITEM_FPS
 	0x14, // PAUSE_ITEM_TERRAIN_DISTANCE
 	0x14, // PAUSE_ITEM_INPUT_CURVE
-	0x13, // PAUSE_ITEM_PLAYER_MODEL
 };
 // English menu strings
 u32 pauseMenuLabelsEn[15] = { (u32)"Change Weapon",
@@ -969,7 +968,6 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 
 /*
  * The display settings form a vertical column to the right of Map, with Analog Input Curve beside Dithering.
- * The player model is on the other side of the menu, to the left of Play and Use Fuel.
  */
 #define PAUSE_SLOT_MAP 5
 #define PAUSE_SLOT_ANTIALIAS 9
@@ -978,7 +976,7 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_SLOT_HIRES 12
 #define PAUSE_SLOT_FPS 13
 #define PAUSE_SLOT_TERRAIN_DISTANCE 14
-#define PAUSE_SLOT_COUNT 17
+#define PAUSE_SLOT_COUNT 16
 #define PAUSE_ITEM_ANTIALIAS 0x10
 #define PAUSE_ITEM_DITHER 0x11
 #define PAUSE_ITEM_WIDESCREEN 0x12
@@ -987,10 +985,6 @@ u32 pauseMenuLabelsDe[15] = { (u32)"Change Weapon",
 #define PAUSE_ITEM_TERRAIN_DISTANCE 0x15
 #define PAUSE_SLOT_INPUT_CURVE 15
 #define PAUSE_ITEM_INPUT_CURVE 0x16
-#define PAUSE_SLOT_PLAYER_MODEL 16
-#define PAUSE_ITEM_PLAYER_MODEL 0x17
-#define PAUSE_SLOT_USE_FUEL 3
-#define PAUSE_SLOT_PLAY 4
 #define PAUSE_TOGGLE_OFF_ALPHA 0x60
 
 static const char *GetShowFpsLabel(void) {
@@ -1050,10 +1044,6 @@ static void DrawStickInputCurveGraph(void) {
 	gDPSetCycleType(displayListCursor++, G_CYC_1CYCLE);
 	gDPSetRenderMode(displayListCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
 	gDPPipeSync(displayListCursor++);
-}
-
-static const char *GetPlayerModelLabel(void) {
-	return (displaySettings & DISPLAY_SETTING_DAISY) ? "Player Model Daisy" : "Player Model Adam";
 }
 
 /*
@@ -1140,7 +1130,6 @@ void UpdateAndDrawPauseMenu(void) {
 				menuVals[PAUSE_SLOT_TERRAIN_DISTANCE] = PAUSE_ITEM_TERRAIN_DISTANCE;
 			}
 			menuVals[PAUSE_SLOT_INPUT_CURVE] = PAUSE_ITEM_INPUT_CURVE;
-			menuVals[PAUSE_SLOT_PLAYER_MODEL] = PAUSE_ITEM_PLAYER_MODEL;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
 				if ((D_80052B34->typeIndex != VEHICLE_ADAM) && (weaponSlots[0] == 1)) {
@@ -1233,18 +1222,6 @@ void UpdateAndDrawPauseMenu(void) {
 			D_8014F1E0 = 0;
 			PlaySound2D(0xC7);
 			stickX = 0;
-		} else if ((stickX < -0x1E) && (menuVals[PAUSE_SLOT_PLAYER_MODEL] != 0xF) &&
-				   ((selectedIndex.word == PAUSE_SLOT_USE_FUEL) ||
-					((selectedIndex.word == PAUSE_SLOT_PLAY) && (menuVals[PAUSE_SLOT_USE_FUEL] == 0xF)))) {
-			selectedIndex.word = PAUSE_SLOT_PLAYER_MODEL;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-			stickX = 0;
-		} else if ((stickX >= 0x1F) && (selectedIndex.word == PAUSE_SLOT_PLAYER_MODEL)) {
-			selectedIndex.word = (menuVals[PAUSE_SLOT_USE_FUEL] != 0xF) ? PAUSE_SLOT_USE_FUEL : PAUSE_SLOT_PLAY;
-			D_8014F1E0 = 0;
-			PlaySound2D(0xC7);
-			stickX = 0;
 		}
 
 		if ((stickX < -0x1E) && (selectedIndex.word >= 4) && (selectedIndex.word < PAUSE_SLOT_ANTIALIAS) && (menuVals[selectedIndex.word - 1] != 0xF)) {
@@ -1322,7 +1299,6 @@ void UpdateAndDrawPauseMenu(void) {
 			pauseMenuShownItem = selected;
 			SetPauseMenuLabel((u8 *) ((selected == PAUSE_ITEM_TERRAIN_DISTANCE) ?
 							  terrainDistanceLabels[GetTerrainDistanceSetting()] :
-							  (selected == PAUSE_ITEM_PLAYER_MODEL) ? GetPlayerModelLabel() :
 							  (selected == PAUSE_ITEM_INPUT_CURVE) ? "Analog Input Curve" :
 							  (selected == PAUSE_ITEM_FPS) ? GetShowFpsLabel() :
 									  (selected == PAUSE_ITEM_HIRES) ? GetResolutionLabel() :
@@ -1363,7 +1339,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 		if (item != 0xF) {
 			if (i >= PAUSE_SLOT_ANTIALIAS) {
-				x = (s16) ((((i == PAUSE_SLOT_PLAYER_MODEL) ? -1 : (i == PAUSE_SLOT_INPUT_CURVE) ? 4 : 3) * 32) +
+				x = (s16) ((((i == PAUSE_SLOT_INPUT_CURVE) ? 4 : 3) << 5) +
 				           (displayWidth / 2) - 0x2C);
 			} else {
 				x = (s16) ((((i % 3) << 5) + (displayWidth / 2)) - 0x2C);
@@ -1402,7 +1378,6 @@ void UpdateAndDrawPauseMenu(void) {
 					break;
 				case PAUSE_ITEM_DITHER:
 				case PAUSE_ITEM_INPUT_CURVE:
-				case PAUSE_ITEM_PLAYER_MODEL:
 					y = 86;
 					break;
 				case PAUSE_ITEM_WIDESCREEN:
@@ -1426,9 +1401,6 @@ void UpdateAndDrawPauseMenu(void) {
 		if (selectedIndex.word == PAUSE_SLOT_INPUT_CURVE) {
 			stickCurveEditor = 1;
 			SetPauseMenuLabel((u8 *)"Analog Input Curve");
-		} else if (selectedIndex.word == PAUSE_SLOT_PLAYER_MODEL) {
-			ToggleDisplaySetting(DISPLAY_SETTING_DAISY);
-			SetPauseMenuLabel((u8 *)GetPlayerModelLabel());
 		} else if (selectedIndex.word == PAUSE_SLOT_TERRAIN_DISTANCE) {
 			CycleTerrainDistance();
 			SetPauseMenuLabel((u8 *) terrainDistanceLabels[GetTerrainDistanceSetting()]);

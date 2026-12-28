@@ -11,7 +11,6 @@
 #include "core/loader.h"
 #include "core/FD80.h"
 #include "core/53F0.h"
-#include "core/1050.h"
 #include "overlay_level/greece/18D7E0.h"
 
 /* ROM offsets and RAM destinations resolved by the linker for each version. */
@@ -568,71 +567,11 @@ void func_800118F8_124F8(void) {
 	func_80010420_11020((s32)D_80265880, ptr);
 }
 
-/*
- * The player's model. Daisy takes the place of Adam's body at the start of his models, so she needs no memory of her own;
- * nothing else uses that part, and the weapons after it are for both. She is in the interior models of the Comet.
- */
-#define ADAM_BODY_SIZE 0x3370
-#define DAISY_MODEL_START 0xDA00 /* in the Comet's interior models, segment 13 */
-#define DAISY_MODEL_SIZE 0x1DC0
-#define PLAYER_MODEL_SWITCH_FRAMES 3 /* until no frame that draws the old one is left */
-
-s32 loadedPlayerModel = PLAYER_MODEL_ADAM;
-static s32 playerModelSwitchFrames;
-
-/* Where segment 13 has to start for the model's own addresses. */
-s32 GetDaisyModelBase(void) {
-	return (s32)__printfunc - DAISY_MODEL_START;
-}
-
-static void LoadDaisyModel(void) {
-	Gfx *gfx = (Gfx *)__printfunc;
-	s32 i;
-
-	func_800101F0_10DF0((s32)gfx, (s32)_comet_interior_modelsSegmentRomStart + DAISY_MODEL_START, DAISY_MODEL_SIZE);
-	/* Its combine modes are for one-cycle rendering. With fog, the second cycle has to keep the color of the first. */
-	for (i = 0; i < DAISY_MODEL_SIZE / sizeof(Gfx); i++) {
-		if (gfx[i].words.w0 == 0xFC127E24 && gfx[i].words.w1 == 0xFFFFF9FC) {
-			gDPSetCombineMode(&gfx[i], G_CC_MODULATEIDECALA, G_CC_PASS2);
-		} else if (gfx[i].words.w0 == 0xFC323864 && gfx[i].words.w1 == 0xFF73FFFF) {
-			gDPSetCombineLERP(&gfx[i], PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0,
-				0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
-		}
-	}
-	osWritebackDCache(gfx, DAISY_MODEL_SIZE);
-	loadedPlayerModel = PLAYER_MODEL_DAISY;
-}
-
-/* Once a frame outdoors: after the pause menu's setting has changed, wait for the frames that are still being drawn,
- * then replace the model. */
-void UpdatePlayerModel(void) {
-	s32 wanted = (displaySettings & DISPLAY_SETTING_DAISY) ? PLAYER_MODEL_DAISY : PLAYER_MODEL_ADAM;
-
-	if (loadedPlayerModel == wanted) {
-		return;
-	}
-	if (loadedPlayerModel != PLAYER_MODEL_NONE) {
-		loadedPlayerModel = PLAYER_MODEL_NONE;
-		playerModelSwitchFrames = PLAYER_MODEL_SWITCH_FRAMES;
-	} else if (--playerModelSwitchFrames <= 0) {
-		if (wanted == PLAYER_MODEL_DAISY) {
-			LoadDaisyModel();
-		} else {
-			func_800101F0_10DF0((s32)__printfunc, (s32)_detailed_adam_modelSegmentRomStart, ADAM_BODY_SIZE);
-			loadedPlayerModel = PLAYER_MODEL_ADAM;
-		}
-	}
-}
-
 s32 func_800119A8_125A8(s32 arg0)
 {
 	void (*new_var2)(s32, s32);
 	new_var2 = (__printfunc = (void (*)(s32, s32))arg0);
 	func_800101F0_10DF0(new_var2, _detailed_adam_modelSegmentRomStart, _general_gameplay_modelsSegmentRomStart - _detailed_adam_modelSegmentRomStart);
-	loadedPlayerModel = PLAYER_MODEL_ADAM;
-	if (displaySettings & DISPLAY_SETTING_DAISY) {
-		LoadDaisyModel();
-	}
 	return _general_gameplay_modelsSegmentRomStart - _detailed_adam_modelSegmentRomStart + arg0;
 }
 

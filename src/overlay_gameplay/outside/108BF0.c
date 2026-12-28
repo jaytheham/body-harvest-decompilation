@@ -1,7 +1,5 @@
 #include <ultra64.h>
 #include "common.h"
-#include "core/loader.h"
-#include "core/animation_channels.h"
 #include "core/linker_symbols.h"
 #include "core/terrain_lookup.h"
 #include "core/surface_properties.h"
@@ -2542,7 +2540,7 @@ void DisplayVehicles(s32 arg0) {
 					gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 					matrixCursor++;
 					gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
-					DrawPlayerDriver(D_50445A0);
+					gSPDisplayList(displayListCursor++, D_50445A0);
 					gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 					gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 				}
@@ -2688,10 +2686,10 @@ void DisplayVehicles(s32 arg0) {
 
 									if ((model == D_50445A0) || (model == D_9043D50)) {
 										gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
-										DrawPlayerDriver(model);
+									}
+									gSPDisplayList(displayListCursor++, model);
+									if ((model == D_50445A0) || (model == D_9043D50)) {
 										gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
-									} else {
-										gSPDisplayList(displayListCursor++, model);
 									}
 									break;
 							}

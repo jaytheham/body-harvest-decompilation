@@ -1,6 +1,5 @@
 #include <ultra64.h>
 #include "common.h"
-#include "core/loader.h"
 #include "core/animation_channels.h"
 #include "core/linker_symbols.h"
 #include "linker/segmented_assets.h"
@@ -12673,7 +12672,7 @@ void DrawPlayerJoints(AnimChannelState *channels, s32 count) {
 	s32 i;
 
 	if (!LockOnIsCurrent() || (weight <= 0.0f && lockOn.twist == 0)) {
-		PosePlayerModel(channels, count);
+		func_8000CC3C_D83C(channels, count);
 		return;
 	}
 	for (i = 0; i < 16; i++) {
@@ -12692,7 +12691,7 @@ void DrawPlayerJoints(AnimChannelState *channels, s32 count) {
 	}
 	/* Joint angles are in eighths, and run the other way to world directions. */
 	pose[PLAYER_JOINT_TORSO].unk2 -= lockOn.twist / 8;
-	PosePlayerModel(pose, count);
+	func_8000CC3C_D83C(pose, count);
 }
 
 /* ---- Hidden buildings ----
