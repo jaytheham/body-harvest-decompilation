@@ -1863,6 +1863,12 @@ s32 func_802D7840_256F80(u8 arg0, s16 arg1) {
 	return 0;
 }
 
+/* Mod: new Scorpion types that thump instead of using the base's claw swipe or ground slam */
+#define MOD_DESERT_QUEEN 0x21
+#define MOD_BABY_SCORPION 0x27
+#define MOD_THUMP_WEAPON 0x3C /* weaponTable entry */
+#define MOD_BABY_THUMP_DISTANCE 320 /* how close the player must be for the Baby Scorpion to thump */
+
 void func_802D7968_2570A8(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 	s16 sp60[4];
 	u8 sp5F;
@@ -1887,7 +1893,7 @@ void func_802D7968_2570A8(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 				sp58 = (f32)((f32)sins((alienInstances[arg0].facing + 0x4000)) / 32768.0);
 				CreateDirectionalSparksEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, (s8)(s32)(sp58 * 127.0f), -0x50, (s8)(s32)((f32)-((f32)coss((alienInstances[arg0].facing + 0x4000)) / 32768.0) * 127.0f), 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 			}
-			func_80122524_1314D4(D_80052B34, weaponTable[61].baseDamage, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+			func_80122524_1314D4(D_80052B34, weaponTable[(alienInstances[arg0].typeIndex == MOD_DESERT_QUEEN) ? MOD_THUMP_WEAPON : 61].baseDamage, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 			func_80102DDC_111D8C(D_80052B34, alienInstances[arg0].facing, 0, 100.0f);
 		}
 		func_80137468_146418(arg0, 0x134);
@@ -1925,6 +1931,32 @@ void func_802D7C00_257340(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 	}
 }
 
+/* Mod: one of the Baby Scorpion's claws comes down. It only hurts the player if it lands near them. */
+static void ModBabyScorpionThump(u8 arg0, s32 side) {
+	AlienInstance *alien = &alienInstances[arg0];
+	AlienType *type = &alienTypes[alien->typeIndex];
+	s32 scale = ModAlienScale16(alien->typeIndex); /* the gun position is that of the full-size Scorpion's claw */
+	s32 reach = vehicleTypes[D_80052B34->typeIndex].collisionRadius + 100;
+	s32 clawX;
+	s32 clawY;
+	s32 clawZ;
+	s32 dx;
+	s32 dy;
+	s32 dz;
+
+	func_80128428_1373D8(alien, (side * type->gun1X * scale) >> 4, -type->bodyHeight, (type->gun1Z * scale) >> 4, &clawX, &clawY, &clawZ);
+	func_80137468_146418(arg0, 0x134);
+	func_80137468_146418(arg0, 0x131);
+	dx = D_80052B34->positionX - clawX;
+	dy = D_80052B34->positionY - clawY;
+	dz = D_80052B34->positionZ - clawZ;
+	if ((dx < reach) && (dx > -reach) && (dy < reach) && (dy > -reach) && (dz < reach) && (dz > -reach) &&
+		((dx * dx) + (dy * dy) + (dz * dz) < (reach * reach))) {
+		func_80122524_1314D4(D_80052B34, weaponTable[MOD_THUMP_WEAPON].baseDamage, alien->positionX, alien->positionZ);
+		func_80102DDC_111D8C(D_80052B34, alien->facing, 0, 60.0f);
+	}
+}
+
 s32 func_802D7D08_257448(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
 	s32 pad_top;
 	s16 sp6C[4];
@@ -1945,7 +1977,9 @@ s32 func_802D7D08_257448(u8 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 ar
 
 		sp6B = func_80081F18_90EC8(arg0, 4, 5, sp6C, &D_802DFA38_25F178);
 		typeIdx = alien->typeIndex;
-		if ((sp6B == 2) || (sp6B == 4)) {
+		if ((typeIdx == MOD_BABY_SCORPION) && ((sp6B == 2) || (sp6B == 4))) {
+			ModBabyScorpionThump(arg0, (sp6B == 2) ? -1 : 1);
+		} else if ((sp6B == 2) || (sp6B == 4)) {
 			if (sp6B == 2) {
 				func_80128428_1373D8(alien, -alienTypes[typeIdx].gun1X, -alienTypes[typeIdx].bodyHeight, alienTypes[typeIdx].gun1Z, &sp60, &sp5C, &sp58);
 			} else {
@@ -2085,7 +2119,11 @@ void func_802D83D0_257B10(u8 arg0) {
 	sp54 = D_8014DD50[sp56].unkC;
 	sp5C = D_8014DD50[sp56].unkD;
 	
-	func_800877E8_96798(arg0, 0x1F4, 0x320);
+	if (alien->typeIndex == MOD_BABY_SCORPION) {
+		func_800877E8_96798(arg0, 280, 450); /* Mod: the distances below at its size */
+	} else {
+		func_800877E8_96798(arg0, 0x1F4, 0x320);
+	}
 	
 	if (!(alien->flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKD))) {
 		func_80090A6C_9FA1C(arg0, sp5A, 0x7D0);
@@ -2108,7 +2146,7 @@ void func_802D83D0_257B10(u8 arg0) {
 	
 	if (!(alien->flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) && (alien->unk1E == 0)) {
 		sp4C = func_80084E54_93E04(D_80052B34, alien);
-		if (sp4C < 0x2EE) {
+		if (sp4C < ((alien->typeIndex == MOD_BABY_SCORPION) ? MOD_BABY_THUMP_DISTANCE : 0x2EE)) {
 			alien->animCounter = 0;
 			alien->flags |= ALIEN_FLAG_UNKD;
 		} else if (func_80084FE8_93F98(arg0, 0x400) && (alien->hasClearShot != 0) && (func_800038E0_44E0() < 0x2EE0)) {

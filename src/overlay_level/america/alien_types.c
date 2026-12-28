@@ -1504,9 +1504,9 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0xF42, /* collisionRadiusSquared */
 		0x3E, /* collisionRadius */
-		{ 0x00, 0x32 }, /* frontalArmour */
+		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
-		0xA, /* rearArmour */
+		0x0, /* rearArmour */
 		0x3E8, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
@@ -1524,7 +1524,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x3C, /* unk34 */
 		0x3C, /* unk36 */
 		0x81, /* collisionHeight */
-		0x190, /* unk3A */
+		0x78, /* unk3A */
 		0xC00, /* maxAimPitch */
 		0x12, /* acceleration */
 		0xC0, /* unk40 */
@@ -1595,9 +1595,9 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x5F10, /* collisionRadiusSquared */
 		0x9C, /* collisionRadius */
-		{ 0x00, 0x32 }, /* frontalArmour */
+		{ 0x00, 0x19 }, /* frontalArmour */
 		0x0, /* sideArmour */
-		0xA, /* rearArmour */
+		0x5, /* rearArmour */
 		0x2BC, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
@@ -1680,21 +1680,21 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x25] */
-	/* Mod: "Laser Scorpion", built from type 0x0C. Its behaviour fires slot 0 as a projectile, so slot 0 keeps the base
-	 * rocket: fire breath (0x3D, range 1) aims a zero-length shot there and crashes. The huge laser starts fires. */
+	/* Mod: "Laser Scorpion", built from type 0x0C. Its behaviour fires slot 0 as a projectile, here the wee laser
+	 * (0xD): fire breath (0x3D, range 1) aims a zero-length shot there and crashes. The huge laser starts fires. */
 	{
 		0xB04A840, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0xB9A4, /* collisionRadiusSquared */
 		0xDA, /* collisionRadius */
-		{ 0x00, 0x32 }, /* frontalArmour */
-		0x1E, /* sideArmour */
-		0xA, /* rearArmour */
+		{ 0x00, 0x19 }, /* frontalArmour */
+		0xF, /* sideArmour */
+		0x5, /* rearArmour */
 		0x2BC, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* weapon1 */
+		0xD, /* weapon1 */
 		0xD4, /* gun1X */
 		0x8, /* gun1Y */
 		0x1E7, /* gun1Z */
@@ -1772,25 +1772,25 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x27] */
-	/* Mod: "Baby Scorpion", built from type 0x0C */
+	/* Mod: "Baby Scorpion", built from type 0x0C. Its laser bolts do about a third of the damage of the base's weapons */
 	{
 		0xB04A840, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x2584, /* collisionRadiusSquared */
 		0x62, /* collisionRadius */
-		{ 0x00, 0x32 }, /* frontalArmour */
-		0x1E, /* sideArmour */
-		0xA, /* rearArmour */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x96, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* weapon1 */
+		0x55, /* weapon1 */
 		0xAA, /* gun1X */
 		0x7, /* gun1Y */
 		0x186, /* gun1Z */
 		0x0, /* unk26 */
-		0x48, /* weapon2 */
+		0x54, /* weapon2 */
 		0x0, /* gun2X */
 		0x12C, /* gun2Y */
 		0xFF9C, /* gun2Z */
