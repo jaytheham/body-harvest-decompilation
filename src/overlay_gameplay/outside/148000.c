@@ -86,6 +86,17 @@ s32 ModIsFlamethrowerUpgraded(void) {
 	return ModGetWeaponCrystals() >= MOD_FLAMETHROWER_UPGRADE_CRYSTALS;
 }
 
+// Mod (Superhero): whether weapon crystals have upgraded the weapon this item fires. Not when the Snuffle cheat replaced it.
+static s32 ModIsItemUpgraded(u8 item) {
+	if (item == MOD_FLAMETHROWER_ITEM) {
+		return ModIsFlamethrowerUpgraded();
+	}
+	if ((item < MOD_FIRST_UPGRADED_ITEM) || (item > MOD_LAST_UPGRADED_ITEM)) {
+		return FALSE;
+	}
+	return D_80031424[item] == sModWeaponUpgrades[item - MOD_FIRST_UPGRADED_ITEM].upgradedWeapon;
+}
+
 static void ModApplyCrystalWeapons(void) {
 	s32 crystals = ModGetWeaponCrystals();
 	s32 i;
@@ -644,7 +655,14 @@ void func_8013A764_149714(u8 arg0)
 	{
 		state = 2;
 	}
-	gDPSetPrimColor(displayListCursor++, 0, 0, D_80140D68_14FD18[state][0], D_80140D68_14FD18[state][1], D_80140D68_14FD18[state][2], hudWeaponItems[arg0].opacity);
+	if ((state == 1) && ModIsItemUpgraded(weaponSlots[hudWeaponItems[arg0].weaponSlot]))
+	{
+		gDPSetPrimColor(displayListCursor++, 0, 0, 0x00, 0xFF, 0x00, hudWeaponItems[arg0].opacity); // Mod (Superhero): bright green
+	}
+	else
+	{
+		gDPSetPrimColor(displayListCursor++, 0, 0, D_80140D68_14FD18[state][0], D_80140D68_14FD18[state][1], D_80140D68_14FD18[state][2], hudWeaponItems[arg0].opacity);
+	}
 	gDPLoadTLUT_pal256(displayListCursor++, D_80260500);
 	gDPPipeSync(displayListCursor++);
 	gDPSetCombineLERP(displayListCursor++, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE);
