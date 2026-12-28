@@ -239,7 +239,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x00,  0 }, /* 0x20 */
 		{ 0x0B,  8 }, /* 0x21 Desert Queen */
 		{ 0x00,  0 }, /* 0x22 */
-		{ 0x0B, 20 }, /* 0x23 Lightning Scorpion */
+		{ 0x24, 32 }, /* 0x23 Resonator Brain */
 		{ 0x00,  0 }, /* 0x24 */
 		{ 0x1A, 12 }, /* 0x25 Blood Brain */
 		{ 0x00,  0 }, /* 0x26 */

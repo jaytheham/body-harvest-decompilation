@@ -4499,3 +4499,99 @@ void ModBloodBrainUpdate(u8 arg0)
 		brain->unk26 = BRAIN_BLOOD_DAMAGE_FRAMES;
 	}
 }
+
+/* ---- Mod: the Resonator Brain ----
+ * It hovers in one place, turning slowly. When the player comes near it flashes and spins for a moment, then lets off a
+ * blast like the Resonator's: a stack of rings that spread out and hurt the player once, as the first of them reaches him. */
+#define RESONATOR_HEIGHT 130 // of its middle above the ground
+#define RESONATOR_BOB 12
+#define RESONATOR_CLIMB 6 // most it moves up or down in a frame
+#define RESONATOR_TRIGGER_RANGE 650
+#define RESONATOR_CHARGE_FRAMES 24
+#define RESONATOR_RELOAD_FRAMES 60 // from a blast to the next charge
+#define RESONATOR_RING_SPEED 45
+#define RESONATOR_RING_FADE 12 // of 255 a frame, so a ring is gone at about the end of the range
+#define RESONATOR_RING_FRAMES 16 // a ring starts every other one of these
+#define RESONATOR_STACK_HEIGHT 300 // of the last ring above the first
+#define RESONATOR_BLAST_FRAMES 20
+#define RESONATOR_BLAST_RANGE (RESONATOR_RING_SPEED * RESONATOR_BLAST_FRAMES)
+#define RESONATOR_BLAST_HEIGHT 400 // most above or below it that the player is hurt
+#define RESONATOR_MIN_DAMAGE 100 // at the end of the range
+#define RESONATOR_MAX_DAMAGE 300 // right next to it
+#define RESONATOR_PUSH 60.0f
+
+/* unk1E: frames until it can charge again. unk26: frames left of the charge. unk3C: frames left of the blast.
+ * UNKG: the blast has not reached the player yet. */
+void ModResonatorBrainUpdate(u8 arg0)
+{
+	AlienInstance *brain = &alienInstances[arg0];
+	VehicleInstance *player = D_80052B34;
+	s32 dx = player->positionX - brain->positionX;
+	s32 dy = player->positionY - brain->positionY;
+	s32 dz = player->positionZ - brain->positionZ;
+	s32 distance = (s32)sqrtf(((f32)dx * dx) + ((f32)dz * dz));
+	s32 height;
+	s32 age;
+
+	brain->speed = 0;
+	height = GetTerrainHeightFixed(brain->positionX, brain->positionZ) >> 8;
+	if (height < waterLevel) {
+		height = waterLevel;
+	}
+	height += RESONATOR_HEIGHT + ((sins((u16)((D_80052A8C + arg0 * 7) * 0x380)) * RESONATOR_BOB) >> 15) - brain->positionY;
+	if (height > RESONATOR_CLIMB) {
+		height = RESONATOR_CLIMB;
+	} else if (height < -RESONATOR_CLIMB) {
+		height = -RESONATOR_CLIMB;
+	}
+	brain->positionY += height;
+	brain->facing += (brain->unk26 != 0) ? 0x1000 : 0x100;
+	brain->direction = brain->facing;
+	func_8008554C_944FC(arg0);
+
+	if (brain->unk3C > 0) {
+		age = RESONATOR_BLAST_FRAMES - brain->unk3C;
+		if ((age < RESONATOR_RING_FRAMES) && !(age & 1)) {
+			SetGenericFlatEffectColor(
+				func_800DEE5C_EDE0C(brain->positionX, brain->positionY + ((age * RESONATOR_STACK_HEIGHT) / RESONATOR_RING_FRAMES),
+					brain->positionZ, RESONATOR_RING_SPEED, RESONATOR_RING_FADE),
+				0xFF, (func_800038E0_44E0() % 0x80) + 0x40, 0);
+			func_80135D44_144CF4(brain->positionX, brain->positionY, brain->positionZ, (f32)((RESONATOR_RING_FRAMES - age) / 2));
+		}
+		if ((brain->flags & ALIEN_FLAG_UNKG) && (distance <= ((age + 1) * RESONATOR_RING_SPEED))) {
+			brain->flags &= ~ALIEN_FLAG_UNKG;
+			if ((dy < RESONATOR_BLAST_HEIGHT) && (dy > -RESONATOR_BLAST_HEIGHT)) {
+				func_80122524_1314D4((EntityInstance *)player, RESONATOR_MAX_DAMAGE -
+					((distance * (RESONATOR_MAX_DAMAGE - RESONATOR_MIN_DAMAGE)) / RESONATOR_BLAST_RANGE),
+					brain->positionX, brain->positionZ);
+				func_80102DDC_111D8C(player, Atan2s((f32)dx, (f32)dz), 0x1000, RESONATOR_PUSH);
+			}
+		}
+		brain->unk3C--;
+		if (brain->unk3C <= 0) {
+			brain->flags &= ~ALIEN_FLAG_UNKG;
+		}
+	}
+
+	if (brain->unk26 != 0) {
+		brain->unk26--;
+		if (brain->unk26 & 1) {
+			brain->flags |= ALIEN_FLAG_HIT_FLASH;
+		}
+		if ((brain->unk26 & 3) == 0) {
+			func_800DEA08_ED9B8(brain->positionX, brain->positionY, brain->positionZ, 0x50, 0xA, 8, 0x14, 0xFF, 0xFF, 0xA0, 0);
+		}
+		if (brain->unk26 == 0) {
+			PlaySound2D(0x183); /* the Resonator's */
+			brain->unk3C = RESONATOR_BLAST_FRAMES;
+			brain->unk1E = RESONATOR_RELOAD_FRAMES;
+			brain->flags |= ALIEN_FLAG_UNKG;
+		}
+	} else if (brain->unk1E > 0) {
+		brain->unk1E--;
+	} else if ((distance < RESONATOR_TRIGGER_RANGE) && (dy < RESONATOR_BLAST_HEIGHT) && (dy > -RESONATOR_BLAST_HEIGHT) &&
+		(brain->hasClearShot != 0)) {
+		brain->unk26 = RESONATOR_CHARGE_FRAMES;
+		func_80137468_146418(arg0, 0x13F);
+	}
+}

@@ -1589,50 +1589,51 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x23] */
-	/* Mod: "Lightning Scorpion", built from type 0x0B */
+	/* Mod: "Resonator Brain", the brain of the Doombomb (type 0x24), which is a display list of its own, at twice its size.
+	 * Hovers in one place and lets off blasts like the Resonator's when the player is near (ModResonatorBrainUpdate) */
 	{
-		0xB04A728, /* modelDL */
+		0xB046388, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x5F10, /* collisionRadiusSquared */
-		0x9C, /* collisionRadius */
-		{ 0x00, 0x19 }, /* frontalArmour */
+		0x1440, /* collisionRadiusSquared */
+		0x48, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
-		0x5, /* rearArmour */
-		0x2BC, /* unk14 */
-		0x00, /* collisionFlags */
+		0x0, /* rearArmour */
+		0x12C, /* unk14 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* weapon1 */
+		0x0, /* weapon1 */
 		0x0, /* gun1X */
-		0xFF64, /* gun1Y */
-		0x132, /* gun1Z */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x48, /* weapon2 */
+		0x0, /* weapon2 */
 		0x0, /* gun2X */
-		0x6A, /* gun2Y */
-		0x106, /* gun2Z */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
 		0x7D00, /* mass */
-		0x97, /* unk34 */
-		0x97, /* unk36 */
-		0x102, /* collisionHeight */
+		0x90, /* unk34 */
+		0x90, /* unk36 */
+		0x40, /* collisionHeight */
 		0xC8, /* unk3A */
-		0xC00, /* maxAimPitch */
-		0x12, /* acceleration */
-		0x100, /* unk40 */
-		0x200, /* unk42 */
-		(void *)D_8003AD80_3B980, /* skeletonTemplate */
-		func_802D803C_25777C, /* unk48 */
+		0x800, /* maxAimPitch */
+		0x0, /* acceleration */
+		0x0, /* unk40 */
+		0x0, /* unk42 */
+		NULL, /* skeletonTemplate */
+		ModResonatorBrainUpdate, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0x06, /* walkerTypeIndex */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
-		0x96, /* unk52 */
+		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x2A043E, /* unk54 */
-		0x78, /* unk58 */
-		0x01, /* armourIndex */
+		0x1A043D, /* unk54 */
+		0x82, /* unk58 */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D86D8_257E18, /* onDeath */
-		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		func_80089FAC_98F5C, /* onDeath */
+		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x24] */
 	{
@@ -1725,7 +1726,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_80089FAC_98F5C, /* onDeath */
-		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x26] */
 	{

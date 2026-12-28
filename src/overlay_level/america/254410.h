@@ -156,5 +156,6 @@ void ModUpdateBloodPools(void);
 
 void ModAmericaQueenDeath(u8 arg0); // Mod
 void ModBloodBrainUpdate(u8 arg0); // Mod
+void ModResonatorBrainUpdate(u8 arg0); // Mod
 
 #endif
