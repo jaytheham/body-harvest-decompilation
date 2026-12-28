@@ -773,7 +773,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		OnDeathHandlerScout, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x11] */
 	/* Mod: "Kamikaze", built from type 0x0E with the Torabug's body */
@@ -1507,7 +1507,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
-		0x3E8, /* unk14 */
+		0x190, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
@@ -1632,7 +1632,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D86D8_257E18, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x24] */
 	{
@@ -1724,7 +1724,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D9038_258778, /* onDeath */
-		{ 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x26] */
 	{
@@ -1818,50 +1818,51 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
-	/* Mod: "Hornet Queen", built from type 0x15 */
+	/* Mod: "Shotgun Walker", the gun emplacement's model (type 0x17) at 7/16 of its size, walking on the smallest legs there
+	 * are. Fires the shotgun, one shot at a time */
 	{
-		0xB04AAF8, /* modelDL */
+		0x5037D10, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0xC5C1, /* collisionRadiusSquared */
-		0xE1, /* collisionRadius */
-		{ 0x00, 0x14 }, /* frontalArmour */
-		0xA, /* sideArmour */
+		0xE89, /* collisionRadiusSquared */
+		0x3D, /* collisionRadius */
+		{ 0x00, 0x0F }, /* frontalArmour */
+		0x0, /* sideArmour */
 		0x0, /* rearArmour */
-		0x3E8, /* unk14 */
+		0x12C, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x54, /* weapon1 */
-		0x41, /* gun1X */
-		0xFFDD, /* gun1Y */
-		0x8C, /* gun1Z */
+		0x2, /* weapon1 */
+		0x2, /* gun1X */
+		0x3B, /* gun1Y */
+		0x15, /* gun1Z */
 		0x0, /* unk26 */
-		0x5D, /* weapon2 */
+		0x0, /* weapon2 */
 		0x0, /* gun2X */
-		0xFF8E, /* gun2Y */
-		0x64, /* gun2Z */
-		0xFA0, /* mass */
-		0xF0, /* unk34 */
-		0x1B3, /* unk36 */
-		0x64, /* collisionHeight */
-		0x190, /* unk3A */
-		0x2000, /* maxAimPitch */
-		0x10, /* acceleration */
-		0x200, /* unk40 */
-		0x2BC, /* unk42 */
-		(void *)D_8003B600_3C200, /* skeletonTemplate */
-		func_802D9510_258C50, /* unk48 */
-		(void *)func_802D998C_2590CC, /* unk4C */
-		0xFF, /* walkerTypeIndex */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x3E8, /* mass */
+		0x58, /* unk34 */
+		0x33, /* unk36 */
+		0x47, /* collisionHeight */
+		0x50, /* unk3A */
+		0x1000, /* maxAimPitch */
+		0xC, /* acceleration */
+		0xA0, /* unk40 */
+		0x200, /* unk42 */
+		(void *)D_8003B460_3C060, /* skeletonTemplate */
+		ModWalkingGunnerUpdate, /* unk48 */
+		(void *)func_800873A8_96358, /* unk4C */
+		0x00, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x401A853D, /* unk54 */
-		0x190, /* unk58 */
+		0x4010043E, /* unk54 */
+		0x28, /* unk58 */
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* onDeath */
-		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		func_80089FAC_98F5C, /* onDeath */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x29] */
 	/* Mod: "Wasp", built from type 0x15 */
@@ -1953,7 +1954,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_8008C0F8_9B0A8, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
 	/* Mod: "Bloodbug", the Torabug's body (type 0x0A) walking on the smallest legs there are. Sprays blood */
@@ -2046,7 +2047,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		ModAmericaQueenDeath, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
 	/* Mod: "Burrower Spyder", built from type 0x04 with the burrowing Burrower's body (type 0x08), which has no joints */
@@ -2105,7 +2106,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x05 }, /* frontalArmour */
 		0x0, /* sideArmour */
 		0x0, /* rearArmour */
-		0x258, /* unk14 */
+		0xC8, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
@@ -2139,7 +2140,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_80089FAC_98F5C, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */
 	/* Mod: "Stinger", built from type 0x03 */

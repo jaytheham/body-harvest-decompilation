@@ -244,7 +244,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x0C, 20 }, /* 0x25 Laser Scorpion */
 		{ 0x00,  0 }, /* 0x26 */
 		{ 0x0C,  9 }, /* 0x27 Baby Scorpion */
-		{ 0x15, 24 }, /* 0x28 Hornet Queen */
+		{ 0x17,  7 }, /* 0x28 Shotgun Walker */
 		{ 0x15, 10 }, /* 0x29 Wasp */
 		{ 0x06, 10 }, /* 0x2A Locust Swarmer */
 		{ 0x04, 30 }, /* 0x2B Bloodbug */
