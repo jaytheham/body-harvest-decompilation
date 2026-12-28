@@ -4381,3 +4381,121 @@ void ModUpdateBloodPools(void)
 /* Mod: Spyder Queens burst into Mental HCUs */
 #define MOD_QUEEN_DEATH ModAmericaQueenDeath
 #include "overlay_level/queen_death.inc.h"
+
+/* ---- Mod: the Blood Brain ----
+ * It runs right up to the player like the Drone, then pours a torrent of bright purple blood out of its mouth. That hurts
+ * the player, or what he is driving, only while it touches him. */
+#define BRAIN_SPRAY_REACH 110 // it starts when the player is this far beyond where it touches him
+#define BRAIN_SPRAY_FRAMES 30
+#define BRAIN_SPRAY_RELOAD 30 // frames from the end of one torrent to the next
+#define BRAIN_SPRAY_SPEED 26 // blood lives about 15 frames, so this sets how far it goes
+#define BRAIN_SPRAY_SOUND_FRAMES 6
+#define BRAIN_SPRAY_NOD 0x500 // its mouth points down this much more meanwhile
+#define BRAIN_BLOOD_DAMAGE 30
+#define BRAIN_BLOOD_DAMAGE_FRAMES 5 // frames between damage while it touches the player
+#define BRAIN_BLOOD_AIR_FRAMES 15 // how long the last blood is in the air
+
+/* Aims the torrent the way it faces, and up or down at the player */
+static void SprayBrainBlood(AlienInstance *brain, s16 targetY)
+{
+	VehicleInstance *player = D_80052B34;
+	s32 x;
+	s32 y;
+	s32 z;
+	s32 dx;
+	s32 dz;
+	s32 frames;
+	s32 rise;
+	s8 velocityX;
+	s8 velocityZ;
+
+	brain->pitchOffset = BRAIN_SPRAY_NOD;
+	func_80128504_1374B4(brain, 0, &x, &y, &z);
+	dx = player->positionX - x;
+	dz = player->positionZ - z;
+	frames = (s32)sqrtf((f32)((dx * dx) + (dz * dz))) / BRAIN_SPRAY_SPEED;
+	if (frames < 1) {
+		frames = 1;
+	} else if (frames > BRAIN_BLOOD_AIR_FRAMES) {
+		frames = BRAIN_BLOOD_AIR_FRAMES;
+	}
+	/* Blood falls 1 unit per frame faster each frame */
+	rise = ((targetY - y) / frames) + (frames / 2);
+	if (rise > BRAIN_SPRAY_SPEED) {
+		rise = BRAIN_SPRAY_SPEED;
+	} else if (rise < -BRAIN_SPRAY_SPEED) {
+		rise = -BRAIN_SPRAY_SPEED;
+	}
+	velocityX = (coss((u16)brain->facing) * BRAIN_SPRAY_SPEED) / 32768;
+	velocityZ = (sins((u16)brain->facing) * BRAIN_SPRAY_SPEED) / 32768;
+
+	if (brain->unk1E == BRAIN_SPRAY_FRAMES) {
+		brain->unk3C = CreateBloodJetEffect(x, y, z, velocityX, rise, velocityZ);
+	} else {
+		UpdateFlameJetEffect((u8)brain->unk3C, x, y, z, velocityX, rise, velocityZ);
+	}
+	if ((brain->unk1E % BRAIN_SPRAY_SOUND_FRAMES) == 0) {
+		func_80137130_1460E0(0, 0xAB, x, y, z);
+	}
+}
+
+/* unk1E: frames left of the torrent. unk2C: frames until the next one. unk26: frames until its blood can hurt again.
+ * unk3C: the torrent's effect. UNKF: stopped against the player, until nothing touches it. UNKG: its blood is out. */
+void ModBloodBrainUpdate(u8 arg0)
+{
+	AlienInstance *brain = &alienInstances[arg0];
+	VehicleInstance *player = D_80052B34;
+	VehicleType *playerType = &vehicleTypes[player->typeIndex];
+	s32 dx;
+	s32 dz;
+	s32 reach;
+	s16 targetY;
+
+	if (brain->flags & ALIEN_FLAG_UNKF) {
+		brain->speed = 0;
+		if (brain->collisionFlags == 0) {
+			brain->flags &= ~ALIEN_FLAG_UNKF;
+		}
+	} else {
+		func_8008735C_9630C(arg0);
+	}
+	if (brain->collisionFlags & 8) {
+		brain->speed = 0;
+		brain->flags |= ALIEN_FLAG_UNKF;
+	}
+	func_8008554C_944FC(arg0);
+
+	targetY = player->positionY + (playerType->height / 2);
+	if (brain->unk2C > 0) {
+		brain->unk2C--;
+	}
+	if (brain->unk26 != 0) {
+		brain->unk26--;
+	}
+
+	if (brain->unk1E > 0) {
+		SprayBrainBlood(brain, targetY);
+		brain->unk1E--;
+	} else if (brain->unk2C <= 0) {
+		dx = player->positionX - brain->positionX;
+		dz = player->positionZ - brain->positionZ;
+		reach = alienTypes[brain->typeIndex].collisionRadius + playerType->collisionRadius + BRAIN_SPRAY_REACH;
+		if ((dx < reach) && (dx > -reach) && (dz < reach) && (dz > -reach) && (((dx * dx) + (dz * dz)) < (reach * reach)) &&
+			(brain->hasClearShot != 0) && (func_80084FE8_93F98(arg0, 0x1000) != 0)) {
+			brain->unk1E = BRAIN_SPRAY_FRAMES;
+			brain->unk2C = BRAIN_SPRAY_FRAMES + BRAIN_SPRAY_RELOAD;
+			brain->flags |= ALIEN_FLAG_UNKG;
+		}
+	}
+
+	/* The last blood is still in the air for a while after the torrent */
+	if ((brain->unk1E <= 0) && (brain->unk2C <= (BRAIN_SPRAY_RELOAD - BRAIN_BLOOD_AIR_FRAMES))) {
+		brain->flags &= ~ALIEN_FLAG_UNKG;
+	}
+	if ((brain->flags & ALIEN_FLAG_UNKG) && (brain->unk1E < BRAIN_SPRAY_FRAMES) && (brain->unk26 == 0) &&
+		IsBloodJetEffect((u8)brain->unk3C) &&
+		FlameJetTouchesSphere((u8)brain->unk3C, player->positionX, targetY, player->positionZ, playerType->collisionRadius)) {
+		func_80122524_1314D4((EntityInstance *)player, BRAIN_BLOOD_DAMAGE, brain->positionX, brain->positionZ);
+		brain->unk26 = BRAIN_BLOOD_DAMAGE_FRAMES;
+	}
+}

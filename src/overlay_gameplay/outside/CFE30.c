@@ -4266,6 +4266,7 @@ void StopJetStreamEffect(u8 arg0) {
 // (ModIsFlamethrowerUpgraded) they start orange and cool to red.
 
 #define JET_STREAM_FLAME_MARKER 0x464C
+#define JET_STREAM_BLOOD_MARKER 0x424C // a blood jet (see CreateBloodJetEffect)
 
 static u8 SubtractClampedU8(u8 value, s32 amount) {
 	if (value <= amount) {
@@ -4368,6 +4369,67 @@ static void UpdateFlameJetParticle(Unk80154318Entry *entry) {
 	}
 }
 
+// ---- Blood jet: the Blood Brain's stream of bright purple blood, which works like a flame jet ----
+// Blood falls, splashes on the ground and only lives about 15 frames. It stops by itself: UpdateFlameJetEffect has to be
+// called every frame to keep it going, so nothing is left running if the alien dies.
+static void CreateBloodJetParticle(u8 arg0, s32 halfStep) {
+	s16 unitId;
+	s32 i;
+	Unk80154318Entry *emitter;
+	JetStreamParticleState *sub;
+	s8 emitterVelocity[3];
+
+	unitId = AllocateEffectUnit(arg0, 0);
+	if (unitId == -3) {
+		return;
+	}
+	emitter = &effectUnits[D_80154088[arg0].unk6];
+	sub = &effectUnits[unitId].jetStreamParticle;
+	emitterVelocity[0] = (s8)emitter->unkE;
+	emitterVelocity[1] = (s8)emitter->unkF;
+	emitterVelocity[2] = (s8)emitter->unk10;
+
+	effectUnits[unitId].unk2 = (func_800038E0_44E0() % 14) + 16;
+	sub->color[0] = 0xB0 + (func_800038E0_44E0() % 0x40);
+	sub->color[1] = 0x20;
+	sub->color[2] = 0xFF;
+	sub->opacity = 0xFF;
+	sub->bounced = 0;
+	sub->position[0] = emitter->unk8;
+	sub->position[1] = emitter->unkA;
+	sub->position[2] = emitter->unkC;
+	for (i = 0; i < 3; i++) {
+		sub->velocity[i] = ClampS8(emitterVelocity[i] + (func_800038E0_44E0() % 7) - 3);
+		if (halfStep) {
+			sub->position[i] += sub->velocity[i] / 2;
+		}
+	}
+}
+
+static void UpdateBloodJetParticle(Unk80154318Entry *entry) {
+	JetStreamParticleState *sub;
+	s16 ground;
+
+	sub = &entry->jetStreamParticle;
+	sub->opacity = SubtractClampedU8(sub->opacity, 16);
+	entry->unk2 += 1;
+	sub->position[0] += sub->velocity[0];
+	sub->position[1] += sub->velocity[1];
+	sub->position[2] += sub->velocity[2];
+	sub->velocity[1] = ClampS8(sub->velocity[1] - 1);
+
+	ground = GetTerrainHeightFixed(sub->position[0], sub->position[2]) >> 8;
+	if (ground < waterLevel) {
+		ground = waterLevel;
+	}
+	if (sub->position[1] < ground) {
+		if ((func_800038E0_44E0() % 4) == 0) {
+			CreateWaterSplashEffect(sub->position[0], sub->position[2], 14, sub->color[0], sub->color[1], sub->color[2], 0xFF);
+		}
+		sub->opacity = 0; // freed on the next update
+	}
+}
+
 // Start a flame stream at (x, y, z) moving (vx, vy, vz) units a frame. Returns the effect, or 0xFB.
 u8 CreateFlameJetEffect(s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
 	u8 effect;
@@ -4379,26 +4441,45 @@ u8 CreateFlameJetEffect(s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
 	return effect;
 }
 
-// Whether effect is still a live flame stream (it frees itself once stopped and its particles die).
-s32 IsFlameJetEffect(u8 effect) {
+// The same for a blood jet
+u8 CreateBloodJetEffect(s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
+	u8 effect;
+
+	effect = CreateJetStreamEffect(x, y, z, vx, vy, vz);
+	if (effect != 0xFB) {
+		effectUnits[D_80154088[effect].unk6].unk12 = JET_STREAM_BLOOD_MARKER;
+	}
+	return effect;
+}
+
+static s32 IsJetEffectOfKind(u8 effect, s16 marker) {
 	Unk80154318Entry *emitter;
 
 	if ((effect >= 0x1E) || (D_80154088[effect].type != 5)) {
 		return FALSE;
 	}
 	emitter = &effectUnits[D_80154088[effect].unk6];
-	return (emitter->unk0 & 1) && (emitter->unk12 == JET_STREAM_FLAME_MARKER);
+	return (emitter->unk0 & 1) && (emitter->unk12 == marker);
+}
+
+// Whether effect is still a live flame stream (it frees itself once stopped and its particles die).
+s32 IsFlameJetEffect(u8 effect) {
+	return IsJetEffectOfKind(effect, JET_STREAM_FLAME_MARKER);
+}
+
+s32 IsBloodJetEffect(u8 effect) {
+	return IsJetEffectOfKind(effect, JET_STREAM_BLOOD_MARKER);
 }
 
 s32 IsFlameJetEmitting(u8 effect) {
 	return IsFlameJetEffect(effect) && (effectUnits[D_80154088[effect].unk6].unk11 == 1);
 }
 
-// Move the nozzle, aim it and (re)start emitting.
+// Move the nozzle of a flame or blood jet, aim it and (re)start emitting.
 void UpdateFlameJetEffect(u8 effect, s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
 	Unk80154318Entry *emitter;
 
-	if (!IsFlameJetEffect(effect)) {
+	if (!IsFlameJetEffect(effect) && !IsBloodJetEffect(effect)) {
 		return;
 	}
 	emitter = &effectUnits[D_80154088[effect].unk6];
@@ -4411,7 +4492,7 @@ void UpdateFlameJetEffect(u8 effect, s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz) {
 	emitter->unk11 = 1;
 }
 
-// Whether any flame particle of effect overlaps the sphere at (x, y, z).
+// Whether any particle of a flame or blood jet overlaps the sphere at (x, y, z).
 s32 FlameJetTouchesSphere(u8 effect, s16 x, s16 y, s16 z, s32 radius) {
 	s16 index;
 	s32 dx;
@@ -4420,7 +4501,7 @@ s32 FlameJetTouchesSphere(u8 effect, s16 x, s16 y, s16 z, s32 radius) {
 	s32 reach;
 	JetStreamParticleState *sub;
 
-	if (!IsFlameJetEffect(effect)) {
+	if (!IsFlameJetEffect(effect) && !IsBloodJetEffect(effect)) {
 		return FALSE;
 	}
 	index = effectUnits[D_80154088[effect].unk6].unk4;
@@ -4450,10 +4531,12 @@ void func_800CD42C_DC3DC(u8 arg0) {
 	s16 nextIndex;
 	s16 temp;
 	s32 isFlame;
+	s32 isBlood;
 
 	effect = &D_80154088[arg0];
 	index = effect->unk6;
 	isFlame = (effectUnits[index].unk12 == JET_STREAM_FLAME_MARKER);
+	isBlood = (effectUnits[index].unk12 == JET_STREAM_BLOOD_MARKER);
 	index = effectUnits[index].unk4;
 
 	if (((index == -5) || (index == -6)) && (effectUnits[effect->unk6].unk11 == 0)) {
@@ -4479,6 +4562,9 @@ void func_800CD42C_DC3DC(u8 arg0) {
 					index = nextIndex;
 				} else if (isFlame) {
 					UpdateFlameJetParticle(entry);
+					index = effectUnits[index].unk4;
+				} else if (isBlood) {
+					UpdateBloodJetParticle(entry);
 					index = effectUnits[index].unk4;
 				} else {
 					if (sub->bounced == 0) {
@@ -4517,6 +4603,10 @@ void func_800CD42C_DC3DC(u8 arg0) {
 		if (isFlame) {
 			CreateFlameJetParticle(arg0, 0);
 			CreateFlameJetParticle(arg0, 1);
+		} else if (isBlood) {
+			CreateBloodJetParticle(arg0, 0);
+			CreateBloodJetParticle(arg0, 1);
+			effectUnits[effect->unk6].unk11 = 0; // until the next UpdateFlameJetEffect
 		} else {
 			func_800CD0B0_DC060(arg0);
 		}

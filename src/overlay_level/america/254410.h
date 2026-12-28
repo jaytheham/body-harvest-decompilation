@@ -155,5 +155,6 @@ void ModSplatBloodGob(Projectile *gob, s16 groundY);
 void ModUpdateBloodPools(void);
 
 void ModAmericaQueenDeath(u8 arg0); // Mod
+void ModBloodBrainUpdate(u8 arg0); // Mod
 
 #endif

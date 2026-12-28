@@ -12,7 +12,9 @@ u8 CreateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, s8 arg3, s8 arg4, s8 arg5
 void UpdateJetStreamEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3);
 void StopJetStreamEffect(u8 arg0);
 u8 CreateFlameJetEffect(s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz);
+u8 CreateBloodJetEffect(s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz);
 s32 IsFlameJetEffect(u8 effect);
+s32 IsBloodJetEffect(u8 effect);
 s32 IsFlameJetEmitting(u8 effect);
 void UpdateFlameJetEffect(u8 effect, s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz);
 void UpdateAdaptiveRenderDistance(void);

@@ -1680,51 +1680,52 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x25] */
-	/* Mod: "Laser Scorpion", built from type 0x0C. Its behaviour fires slot 0 as a projectile, here the wee laser
-	 * (0xD): fire breath (0x3D, range 1) aims a zero-length shot there and crashes. The huge laser starts fires. */
+	/* Mod: "Blood Brain", the head of the Processor (type 0x1A) with its long brain, which is a display list of its own, at 3/4
+	 * of its size on Warrior2's legs. Runs up to the player and pours blood over him from its mouth (ModBloodBrainUpdate).
+	 * It hangs below its legs' joints, so collision flag 0x10 has its height count downwards too */
 	{
-		0xB04A840, /* modelDL */
+		0xB040408, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0xB9A4, /* collisionRadiusSquared */
-		0xDA, /* collisionRadius */
-		{ 0x00, 0x19 }, /* frontalArmour */
-		0xF, /* sideArmour */
-		0x5, /* rearArmour */
-		0x2BC, /* unk14 */
-		0x00, /* collisionFlags */
+		0x4204, /* collisionRadiusSquared */
+		0x82, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
+		0x15E, /* unk14 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0xD, /* weapon1 */
-		0xD4, /* gun1X */
-		0x8, /* gun1Y */
-		0x1E7, /* gun1Z */
+		0x0, /* weapon1 */
+		0x3, /* gun1X */
+		0xFFC8, /* gun1Y */
+		0x83, /* gun1Z */
 		0x0, /* unk26 */
-		0x10, /* weapon2 */
+		0x0, /* weapon2 */
 		0x0, /* gun2X */
-		0x177, /* gun2Y */
-		0xFF83, /* gun2Z */
-		0x7D00, /* mass */
-		0xB7, /* unk34 */
-		0xB7, /* unk36 */
-		0x161, /* collisionHeight */
-		0xFA, /* unk3A */
-		0x800, /* maxAimPitch */
-		0x12, /* acceleration */
-		0x100, /* unk40 */
-		0x200, /* unk42 */
-		(void *)D_8003AE30_3BA30, /* skeletonTemplate */
-		func_802D83D0_257B10, /* unk48 */
-		(void *)func_800800DC_8F08C, /* unk4C */
-		0x07, /* walkerTypeIndex */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0xA8C, /* mass */
+		0x6F, /* unk34 */
+		0x142, /* unk36 */
+		0x50, /* collisionHeight */
+		0x7D, /* unk3A */
+		0x1000, /* maxAimPitch */
+		0x20, /* acceleration */
+		0x200, /* unk40 */
+		0x300, /* unk42 */
+		NULL, /* skeletonTemplate */
+		ModBloodBrainUpdate, /* unk48 */
+		(void *)func_8009335C_A230C, /* unk4C */
+		0x04, /* walkerTypeIndex */
 		0x64, /* unk51 */
-		0xFF, /* unk52 */
+		0x00, /* unk52 */
 		0x00, /* unk53 */
-		0x32063E, /* unk54 */
-		0xA0, /* unk58 */
-		0x01, /* armourIndex */
+		0x18043E, /* unk54 */
+		0x8C, /* unk58 */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D9038_258778, /* onDeath */
-		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		func_80089FAC_98F5C, /* onDeath */
+		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x26] */
 	{
@@ -2047,7 +2048,7 @@ AlienType D_8032B7D0_2ADA00[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		ModAmericaQueenDeath, /* onDeath */
-		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
 	/* Mod: "Burrower Spyder", built from type 0x04 with the burrowing Burrower's body (type 0x08), which has no joints */
