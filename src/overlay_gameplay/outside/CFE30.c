@@ -4264,7 +4264,7 @@ void StopJetStreamEffect(u8 arg0) {
 // ---- Flame jet: a jet stream effect (type 5) whose emitter is marked as a flamethrower stream ----
 // The emitter unit's spare unk12 halfword holds the marker. Flame particles start small and yellow,
 // travel faster, cool to orange and red, rise a little and expand as they fade. With the weapon crystal upgrade
-// (ModIsFlamethrowerUpgraded) they start red instead.
+// (ModIsFlamethrowerUpgraded) they start orange and cool to red.
 
 #define JET_STREAM_FLAME_MARKER 0x464C
 
@@ -4309,7 +4309,7 @@ static void CreateFlameJetParticle(u8 arg0, s32 halfStep) {
 	effectUnits[unitId].unk2 = (func_800038E0_44E0() % 10) + 10;
 	sub->color[0] = 0xFF;
 	if (ModIsFlamethrowerUpgraded()) {
-		sub->color[1] = 0x30;
+		sub->color[1] = 0x88;
 		sub->color[2] = 0x18;
 	} else {
 		sub->color[1] = 0xEB;
@@ -4346,7 +4346,7 @@ static void UpdateFlameJetParticle(Unk80154318Entry *entry) {
 	sub->position[1] += sub->velocity[1];
 	sub->position[2] += sub->velocity[2];
 
-	// Cool from yellow through orange to a dull red (or from red to a dark red, when upgraded).
+	// Cool from yellow through orange to a dull red (or from orange to red, when upgraded).
 	sub->color[0] = SubtractClampedU8(sub->color[0], 2);
 	sub->color[1] = SubtractClampedU8(sub->color[1], 9);
 	sub->color[2] = SubtractClampedU8(sub->color[2], 12);

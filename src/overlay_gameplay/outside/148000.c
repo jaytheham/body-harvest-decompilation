@@ -81,7 +81,7 @@ static s32 ModGetWeaponCrystals(void) {
 	return (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) ? D_8004DC5C : 0;
 }
 
-// Mod (Superhero): the flamethrower's crystal upgrade does more burn damage (1312D0.c) and shoots red flames (CFE30.c)
+// Mod (Superhero): the flamethrower's crystal upgrade does more burn damage (1312D0.c) and shoots orange to red flames (CFE30.c)
 s32 ModIsFlamethrowerUpgraded(void) {
 	return ModGetWeaponCrystals() >= MOD_FLAMETHROWER_UPGRADE_CRYSTALS;
 }
