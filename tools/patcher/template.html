@@ -285,8 +285,7 @@ footer p + p { margin-top: 8px; }
 	<section class="wrap patcher">
 		<div>
 			<h2>Patch your copy</h2>
-			<p>Choose your own copy of the original Nintendo 64 game, US or EU, and get Super Body Harvest back.</p>
-			<p>Your ROM never leaves this computer. The original ROM isn’t in this page, so it can’t work without yours.</p>
+			<p>Select your copy of the original game, US or EU, and get Super Body Harvest back.</p>
 		</div>
 		<label class="drop" id="drop">
 			<input type="file" id="file">
@@ -298,45 +297,35 @@ footer p + p { margin-top: 8px; }
 
 	<section class="page">
 		<div class="wrap">
-			<h2>See what’s coming</h2>
-			<p>Look out over Greece from the same spot at each render distance. Pick one in the pause menu, or choose adaptive, which starts at 3x and pulls in when the frame rate drops. <span class="pak">Needs an Expansion Pak</span></p>
-			<div class="strips">
-				<figure><img src="images/distance-1x.webp" alt="At 1x, a hill and some trees with empty sky behind them"><figcaption>1x, the original</figcaption></figure>
-				<figure><img src="images/distance-2x.webp" alt="At 2x, a farmhouse, a raised bridge and cliffs appear behind the hill"><figcaption>2x</figcaption></figure>
-				<figure><img src="images/distance-3x.webp" alt="At 3x, the bridge is clear and there is more land beyond the cliffs"><figcaption>3x</figcaption></figure>
-			</div>
-		</div>
-	</section>
-
-	<section class="page">
-		<div class="wrap">
-			<h2>What’s new in every mode</h2>
+			<h2>What’s new?</h2>
 			<div class="sheet">
 				<figure class="panel menu">
 					<img src="images/pause-menu.webp" alt="The pause menu with a new column of display options, showing Render Distance 3x">
-					<figcaption>The new options sit beside the usual ones. Your display and stick settings are saved.</figcaption>
+					<figcaption>The new options are available from the outside pause menu.</figcaption>
 				</figure>
 				<div class="panel options">
 					<h3>Pause menu options</h3>
 					<ul>
 						<li><b>Render distance:</b> 1x, 2x, 3x or adaptive <span class="pak">Expansion Pak</span></li>
 						<li><b>Resolution:</b> 320, 480 or 640 pixels wide <span class="pak">Expansion Pak</span></li>
-						<li><b>Widescreen:</b> true 16:9, outdoors and indoors</li>
+						<li><b>Widescreen:</b> 16:9, outdoors and indoors</li>
 						<li><b>Anti-aliasing:</b> turn it off for more speed</li>
 						<li><b>Dithering:</b> on or off</li>
-						<li><b>Analog input curve:</b> tune how the stick responds, on a live graph</li>
-						<li><b>Show FPS:</b> a counter, or a counter with a graph</li>
+						<li><b>Analog input curve:</b> tune how the analog stick responds</li>
+						<li><b>Show FPS</b></li>
 					</ul>
 				</div>
 				<div class="panel speed">
 					<h3>Faster</h3>
-					<p>The drawing, sound and game code have had a long list of performance improvements, and the graphics now run on the modern F3DEX3 microcode. The game holds its frame rate better, and longer views become possible.</p>
+					<p>The drawing, sound, and game code have had a long list of performance improvements, and the graphics now run on the modern F3DEX3 Microcode - Sauraen.</p>
+					<h3>Sharper</h3>
+					<p>Outside gameplay now renders at true 320x240, reducing blur.</p>
 				</div>
 				<div class="panel controls">
 					<h3>Controls and camera</h3>
 					<ul>
 						<li><b>Lock on:</b> on foot, tap R to lock on to the alien ahead, then run in any direction while you shoot it. Hold R to aim as before.</li>
-						<li><b>Middle camera:</b> C-up now steps through near, middle and far.</li>
+						<li><b>Middle camera:</b> C-up now steps through near, middle, and far camera positions.</li>
 						<li><b>Faster indoors:</b> Adam walks about 60% faster inside buildings.</li>
 						<li><b>Skip the intros:</b> press Start during a level’s opening scene.</li>
 						<li><b>Quick start:</b> hold Z while the game starts to load save slot 1.</li>
@@ -350,7 +339,6 @@ footer p + p { margin-top: 8px; }
 						<li>In America, loading a save no longer leaves the gate to the shield generator shut.</li>
 						<li>Killing Torabugs no longer upsets the counts kept by the Processor or Drone King they came from.</li>
 						<li>A swarm no longer drowns out other sounds: only the nearest three copies of each looping alien noise play.</li>
-						<li>Mental HCUs now blow up when they touch you.</li>
 					</ul>
 				</div>
 				<div class="panel pakbox">
@@ -359,9 +347,21 @@ footer p + p { margin-top: 8px; }
 					<ul>
 						<li>2x, 3x and adaptive render distance</li>
 						<li>480 and 640 pixel wide resolutions</li>
-						<li>Smoother drawing outdoors and in boss fights, from extra graphics memory</li>
+						<li>More stable framerate outdoors and in boss fights, from extra graphics memory</li>
 					</ul>
 				</div>
+			</div>
+		</div>
+	</section>
+
+		<section class="page">
+		<div class="wrap">
+			<h2>Take a look</h2>
+			<p>Increased render distance. <span class="pak">Needs an Expansion Pak</span></p>
+			<div class="strips">
+				<figure><img src="images/distance-1x.webp" alt="At 1x, a hill and some trees with empty sky behind them"><figcaption>1x, the original</figcaption></figure>
+				<figure><img src="images/distance-2x.webp" alt="At 2x, a farmhouse, a raised bridge and cliffs appear behind the hill"><figcaption>2x</figcaption></figure>
+				<figure><img src="images/distance-3x.webp" alt="At 3x, the bridge is clear and there is more land beyond the cliffs"><figcaption>3x</figcaption></figure>
 			</div>
 		</div>
 	</section>
@@ -369,29 +369,29 @@ footer p + p { margin-top: 8px; }
 	<section class="hero">
 		<div class="wrap">
 			<h2>Superhero mode</h2>
-			<p class="lead">A third difficulty, below Hero and Easy when you start a game. It has everything Hero has, plus 76 new types of alien and the weapons to deal with them.</p>
+			<p class="lead">A new difficulty level, the aliens are back, and in greater numbers than before. Are you ready to save the world, or die trying?</p>
 			<div class="splash">
 				<figure class="brain">
 					<img src="images/blood-brain.webp" alt="The Blood Brain, a long purple brain on six tall legs, pouring purple blood from its mouth">
-					<figcaption><b>Blood Brain</b>The Processor’s head on legs. It runs right up to you and pours out a torrent of purple blood.</figcaption>
+					<figcaption><b>Blood Brain</b>This vomit-spewing brain on legs can't wait to make your acquaintance.</figcaption>
 				</figure>
 				<figure class="manta">
 					<img src="images/manta-ray-gliding.webp" alt="The Manta Ray, a purple winged alien, gliding in and firing red lasers">
-					<figcaption><b>Manta Ray</b>This flyer was left unused on the original cartridge. Now it hunts you across Siberia, firing lasers.</figcaption>
+					<figcaption><b>Manta Ray</b>Left unused in the original game. Now it hunts you across Siberia.</figcaption>
 				</figure>
 				<figure class="reso">
 					<img src="images/resonator-brain.webp" alt="The Resonator Brain, a floating rainbow brain letting off a blast">
-					<figcaption><b>Resonator Brain</b>The Doombomb’s brain. It hovers in wait, flashes, then blasts everything around it.</figcaption>
+					<figcaption><b>Resonator Brain</b>A brain this big will F*** you up, keep your distance!</figcaption>
 					<span class="sfx" aria-hidden="true">Vwooommm!</span>
 				</figure>
 				<figure class="queen">
 					<img class="eruption" src="images/ash-eruption.webp" alt="">
 					<img src="images/ash-queen.webp" alt="The Ash Queen, a glowing red insect, sending a line of explosions, ash and rocks along the ground">
-					<figcaption><b>Ash Queen</b>A half-size Lava Queen on legs. She slams the ground and sends a line of eruptions and ash your way.</figcaption>
+					<figcaption><b>Ash Queen</b>Get close and you'll suffer the wrath of this ground-pounding blob of fiery fury.</figcaption>
 				</figure>
 				<figure class="kamikaze">
 					<img src="images/kamikaze.webp" alt="The Kamikaze, a small armoured Sniper with two cannons, on long green spider legs, firing red lasers">
-					<figcaption><b>Kamikaze</b>Greece’s Sniper, shrunk and given legs. It runs straight at you, firing lasers.</figcaption>
+					<figcaption><b>Kamikaze</b>A hideous amalgamation of machine and monster.</figcaption>
 				</figure>
 				<span class="sfx" aria-hidden="true">Splorrrt!</span>
 			</div>
@@ -401,9 +401,9 @@ footer p + p { margin-top: 8px; }
 					<figure><img src="images/burning-bomb.webp" alt="Adam sets fire to a Doodle Bomb with the flamethrower"><span class="sfx" aria-hidden="true">Skorrrch!</span></figure>
 					<div class="words">
 						<h3>The flamethrower</h3>
-						<p>You start every level with one, and 100 units of fuel. Every fuel can you find adds 100 more, up to 999.</p>
-						<p>Aliens it touches catch fire and keep burning after you let go. Keep the flames on them and they burn twice as fast.</p>
-						<p>It also fires from any vehicle that lets you use your pistol.</p>
+						<p>You start every level with this new weapon. Every fuel can you find adds more ammo.</p>
+						<p>Aliens it torches catch fire and keep burning after you let go. Keep the flames on them and they burn twice as fast.</p>
+						<p>Burn you creepy alien freaks!</p>
 					</div>
 				</div>
 				<div class="panel crystals">
@@ -419,13 +419,12 @@ footer p + p { margin-top: 8px; }
 					<p>Standing still heals Adam up to a quarter of his health. One alien artifact raises that to half, two to 80%, and all three make it twice as fast.</p>
 				</div>
 				<div class="panel waves">
-					<h3>What you’re up against</h3>
+					<h3>What you’re up against, superhero</h3>
 					<ul>
-						<li><b>Bigger waves:</b> each alien in a wave has a 50% chance of bringing one of the level’s new types, rising to 75% on the Comet.</li>
+						<li><b>Bigger waves:</b> each alien in a wave has a chance of spawning one of the new aliens.</li>
 						<li><b>Greedy Drone Kings:</b> one that has eaten its fill doesn’t leave. It spawns a Mutant and starts eating again.</li>
-						<li><b>Mental HCUs:</b> Drone Kings sometimes launch them, and the bigger ones split in two when you shoot them.</li>
-						<li><b>Bursting Spyder Queens:</b> kill one and it swells up, then explodes into Mites or Mental HCUs.</li>
-						<li><b>The Vampire:</b> it floats after you through Siberia and drains your blood to heal itself.</li>
+						<li><b>Mental HCUs:</b> This unused enemy is back in action, the only human it hunts is you, and it's got an explosive temper.</li>
+						<li><b>More new aliens:</b> dozens of new alien types.</li>
 						<li><b>Better drops:</b> the toughest new aliens leave ammo and hearts.</li>
 					</ul>
 				</div>
@@ -434,7 +433,6 @@ footer p + p { margin-top: 8px; }
 	</section>
 </main>
 <footer class="wrap">
-	<p>Pictures were captured from Super Body Harvest in an emulator. On the inside pages, the aliens and Adam were posed, cut out and inked, and the flamethrower is shown with its first crystal upgrade.</p>
 	<p>An unofficial fan project. You need your own copy of Body Harvest.</p>
 </footer>
 <script>
