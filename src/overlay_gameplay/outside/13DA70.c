@@ -1216,7 +1216,7 @@ s32 func_80131858_140808(u8 *text, s32 charWidth, s32 charHeight, s32 yPos, s32 
 			guRotate(matrixCursor, 90.0f, 0.0f, 1.0f, 0.0f);
 			gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 			gDPPipeSync(displayListCursor++);
-			gSPDisplayList(displayListCursor++, alienTypes[2].unk0);
+			gSPDisplayList(displayListCursor++, alienTypes[2].modelDL);
 
 			D_800311A0.unk0 = result.unk0;
 			D_800311A0.unk2 = result.unk2;

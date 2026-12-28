@@ -884,9 +884,9 @@ void func_800EBE74_FAE24(s16 arg0, s16 arg1, s16 arg2, VehicleInstance *arg3) {
 	D_801575E0.unk0 = 0;
 	D_801575E0.unk4 = 0;
 
-	xOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk5E;
-	yOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk5F;
-	zOff = vehicleTypes[vehicleInstances[arg1].typeIndex].unk60;
+	xOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetX;
+	yOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetY;
+	zOff = vehicleTypes[vehicleInstances[arg1].typeIndex].driverOffsetZ;
 
 	trigValue = cosf((f32) (( (f32) vehicleInstances[arg1].facing * 3.141592654) / 32768.0));
 
@@ -1465,7 +1465,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 			if (arg0->flags & 0x1000) {
 				D_80048188 = 0;
 			}
-			if ((buildingInstances[D_80052540].unk8 >> 0xC) & 4) {
+			if ((buildingInstances[D_80052540].packedFlags >> 0xC) & 4) {
 				D_80048188 = 0;
 			}
 			if (D_80048188 == 0 && 0 >= arg0->hitPoints) {
@@ -2055,13 +2055,13 @@ void func_800EF9F0_FE9A0(s16 arg0)
 	Unk80052B40 sp48;
 	s32 spBot;
 	alien = &alienInstances[arg0];
-	modelDisplayList = alienTypes[alien->typeIndex].unk0;
+	modelDisplayList = alienTypes[alien->typeIndex].modelDL;
 	func_800039D0_45D0(NULL, NULL, &D_800311A0, matrixCursor);
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor++), (G_MTX_NOPUSH | G_MTX_LOAD) | G_MTX_MODELVIEW);
 	sp5C.unk0 = alien->positionX;
 	sp5C.unk2 = alien->positionY;
 	sp5C.unk4 = alien->positionZ;
-	sp48.unk0 = 0x4000 - alien->unk6;
+	sp48.unk0 = 0x4000 - alien->facing;
 	sp48.unk2 = 0;
 	sp48.unk4 = 0;
 	func_800039D0_45D0(&sp5C, &sp48, &D_800311A0, matrixCursor);
@@ -2087,7 +2087,7 @@ void func_800EFC28_FEBD8(u8 arg0) {
 	alien->positionX = D_80052B34->positionX;
 	alien->positionZ = D_80052B34->positionZ + 0x50;
 	if (arg0 == 0) {
-		alienTypes[arg0].unk0 = (s32)&D_5040770;
+		alienTypes[arg0].modelDL = (s32)&D_5040770;
 		alien->unk24 = 0x10;
 	}
 }

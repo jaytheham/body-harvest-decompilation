@@ -67,17 +67,17 @@ void func_800A93A4_B8354(u8 arg0, s16 arg1, s16 arg2, s16 arg3) {
 		func_80088760_97710(&alienInstances[arg0]);
 	}
 
-	rotX = parent->unk6;
-	temp = parent->unkA;
-	rotY = parent->unk8;
+	rotX = parent->facing;
+	temp = parent->pitch;
+	rotY = parent->roll;
 
 	alienInstances[arg0].positionX = parent->positionX;
 	alienInstances[arg0].positionY = parent->positionY;
 	alienInstances[arg0].positionZ = parent->positionZ;
 	alienInstances[arg0].direction = parent->direction;
-	alienInstances[arg0].unk6 = rotX;
-	alienInstances[arg0].unkA = temp;
-	alienInstances[arg0].unk8 = rotY;
+	alienInstances[arg0].facing = rotX;
+	alienInstances[arg0].pitch = temp;
+	alienInstances[arg0].roll = rotY;
 
 	trig0 = coss(temp);
 	trig1 = sins(temp);
@@ -146,7 +146,7 @@ void func_800A9908_B88B8(u8 arg0, s32 arg1) {
 	s32 sp34;
 	s32 sp3C;
 
-	sp38[0] = D_8014DD50[alienInstances[arg0].unkC].unkC;
+	sp38[0] = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	sp38[1] = D_8014DD50[sp38[0]].unkC;
 	sp38[2] = D_8014DD50[sp38[0]].unkD;
 	sp38[3] = D_8014DD50[sp38[2]].unkC;
@@ -165,13 +165,13 @@ void func_800A99B8_B8968(u8 arg0)
 	new_var = D_80052B34->positionX - alienInstances[arg0].positionX;
 	new_var2 = D_80052B34->positionZ - alienInstances[arg0].positionZ;
 	new_var = Atan2s(new_var, new_var2);
-	if (-step >= (s16)(new_var - alienInstances[arg0].unk6))
+	if (-step >= (s16)(new_var - alienInstances[arg0].facing))
 	{
-		alienInstances[arg0].unk6 -= step;
+		alienInstances[arg0].facing -= step;
 	}
-	else if (step < (s16)(new_var - alienInstances[arg0].unk6))
+	else if (step < (s16)(new_var - alienInstances[arg0].facing))
 	{
-		alienInstances[arg0].unk6 += step;
+		alienInstances[arg0].facing += step;
 	}
 }
 
@@ -271,8 +271,8 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 
 		x = alien->positionX;
 		z = alien->positionZ;
-		rndX = alienInstances[parentIndex].unk24Signed + (func_800038E0_44E0() % 1000) - 1000;
-		rndZ = alienInstances[parentIndex].unk26Signed + (func_800038E0_44E0() % 1000) - 1000;
+		rndX = alienInstances[parentIndex].bossTargetX + (func_800038E0_44E0() % 1000) - 1000;
+		rndZ = alienInstances[parentIndex].bossTargetZ + (func_800038E0_44E0() % 1000) - 1000;
 
 		dx = x - rndX;
 		angle = -dx;
@@ -285,11 +285,11 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 		sqrtf((f32)((absDx * absDx) + (lateral * lateral)));
 
 		if (alien->speed >= 0) {
-			absDx = (s32)(((f32)sins((u16)(alien->unk6 - 0x4000)) / 32768.0) * 256.0);
-			lateral = (s32)(((f32)coss((u16)(alien->unk6 - 0x4000)) / 32768.0) * -256.0);
+			absDx = (s32)(((f32)sins((u16)(alien->facing - 0x4000)) / 32768.0) * 256.0);
+			lateral = (s32)(((f32)coss((u16)(alien->facing - 0x4000)) / 32768.0) * -256.0);
 		} else {
-			absDx = (s32)(((f32)sins((u16)(alien->unk6 + 0x4000)) / 32768.0) * 256.0);
-			lateral = (s32)(((f32)coss((u16)(alien->unk6 + 0x4000)) / 32768.0) * -256.0);
+			absDx = (s32)(((f32)sins((u16)(alien->facing + 0x4000)) / 32768.0) * 256.0);
+			lateral = (s32)(((f32)coss((u16)(alien->facing + 0x4000)) / 32768.0) * -256.0);
 		}
 
 		terrainHeight = GetTerrainHeightFixed(alien->positionX - absDx, alien->positionZ - lateral) >> 8;
@@ -360,7 +360,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 1;
 			segmentCount = 6;
 			beamHeight = ((-phase) * 4) + 680;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 200.0);
+			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 200.0);
 			if ((func_800038E0_44E0() % (-4)) == 0)
 			{
 				emitDebris = 1;
@@ -372,7 +372,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 2;
 			segmentCount = 4;
 			beamHeight = ((-phase) * 4) + 680;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 400.0);
+			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 400.0);
 			if ((func_800038E0_44E0() % (-2)) == 0)
 			{
 				emitDebris = 1;
@@ -383,14 +383,14 @@ void func_800AA340_B92F0(u8 arg0) {
 			beamCount = 4;
 			segmentCount = 3;
 			beamHeight = 320;
-			alien->unkA = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 800.0);
+			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 800.0);
 			emitDebris = 1;
 		}
 		if (emitDebris)
 		{
 			width = alienTypes[27].shadowWidth - 200;
 			depth = (s16) (alienTypes[27].shadowDepth - 200);
-			height = (s16) (alienTypes[27].unk38 - 200);
+			height = (s16) (alienTypes[27].collisionHeight - 200);
 			sampleX = (u16) func_800038E0_44E0();
 			sampleY = (u16) func_800038E0_44E0();
 			sampleZ = (u16) func_800038E0_44E0();
@@ -425,12 +425,12 @@ void func_800AA340_B92F0(u8 arg0) {
 
 					case 2:
 						phaseOffset = (u16) (D_80052A8C * 12800);
-						angle = ((alien->unk6 + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
+						angle = ((alien->facing + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
 						break;
 
 					case 4:
 						phaseOffset = (u16) (D_80052A8C * 6400);
-						angle = ((alien->unk6 + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
+						angle = ((alien->facing + (outer * ((s16) (65536 / beamCount)))) + phaseOffset) + 0x4000;
 						break;
 
 				}
@@ -464,9 +464,9 @@ void func_800AA340_B92F0(u8 arg0) {
 	{
 		if (phase == 80)
 		{
-			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].unkC, 0);
+			CreateColoredExplosionEffect(alienInstances[arg0].positionX, alien->positionY, alien->positionZ, alienTypes[27].collisionRadius, 0);
 			func_800E35E0_F2590(255);
-			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].unkC * 1.5), 80, 240, 120, 0);
+			StartFireEffect(alien->positionX, alien->positionY, alien->positionZ, (u16) (alienTypes[27].collisionRadius * 1.5), 80, 240, 120, 0);
 			phase = alien->unk2C;
 		}
 		if ((phase >= 41) && (phase < 70))
@@ -498,20 +498,20 @@ void func_800AA340_B92F0(u8 arg0) {
 			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
-				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].unkC * 2), 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].collisionRadius * 2), 8);
 				func_800B8D80_C7D30(depth, height, 1, 2);
 				func_800BED24_CDCD4();
 			}
 			else
 			{
-				CreateColoredExplosionEffect(depth, halfWidth, height, alienTypes[27].unkC, 8);
+				CreateColoredExplosionEffect(depth, halfWidth, height, alienTypes[27].collisionRadius, 8);
 			}
 			func_800E35E0_F2590(255);
 		}
-		phase = alien->unkA;
+		phase = alien->pitch;
 		if (phase < 3000)
 		{
-			alien->unkA = phase + 50;
+			alien->pitch = phase + 50;
 		}
 	}
 }

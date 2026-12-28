@@ -11,2162 +11,2162 @@
 AlienType D_8032B7D0_2ADA00[0x30] = {
 	/* [0x00] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147F40_156EF0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x01] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0xE1, /* unk8 */
-		0xF, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0xE1, /* collisionRadiusSquared */
+		0xF, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x01, /* unk16 */
+		0x01, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147F48_156EF8, /* unk18 */
-		0x46, /* unk1C */
-		0x0, /* unk20 */
-		0x28, /* unk22 */
-		0x0, /* unk24 */
+		0x46, /* weapon1 */
+		0x0, /* gun1X */
+		0x28, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x1, /* unk28 */
-		0x0, /* unk2C */
-		0x28, /* unk2E */
-		0x0, /* unk30 */
-		0x96, /* unk32 */
+		0x1, /* weapon2 */
+		0x0, /* gun2X */
+		0x28, /* gun2Y */
+		0x0, /* gun2Z */
+		0x96, /* mass */
 		0x1E, /* unk34 */
 		0x1E, /* unk36 */
-		0x32, /* unk38 */
+		0x32, /* collisionHeight */
 		0x1E, /* unk3A */
-		0x800, /* unk3C */
-		0x8, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x8, /* acceleration */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_800ACE40_BBDF0, /* unk48 */
 		(void *)func_800ACC5C_BBC0C, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x8011403A, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerHuman, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		OnDeathHandlerHuman, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x02] */
 	{
-		0x503CE20, /* unk0 */
+		0x503CE20, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x384, /* unk8 */
-		0x1E, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x384, /* collisionRadiusSquared */
+		0x1E, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x19, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147F50_156F00, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x12C, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x12C, /* mass */
 		0x1E, /* unk34 */
 		0x28, /* unk36 */
-		0x1E, /* unk38 */
+		0x1E, /* collisionHeight */
 		0xF, /* unk3A */
-		0x800, /* unk3C */
-		0x8, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x8, /* acceleration */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_8008E16C_9D11C, /* unk48 */
 		(void *)func_8008E0D8_9D088, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x78, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x19403A, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089A2C_989DC, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_80089A2C_989DC, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x03] */
 	{
-		0xB04A618, /* unk0 */
+		0xB04A618, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3840, /* unk8 */
-		0x78, /* unkC */
-		{ 0x00, 0x0A }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x3840, /* collisionRadiusSquared */
+		0x78, /* collisionRadius */
+		{ 0x00, 0x0A }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0xC8, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147F6C_156F1C, /* unk18 */
-		0x56, /* unk1C */
-		0x0, /* unk20 */
-		0xFFB5, /* unk22 */
-		0xFFD8, /* unk24 */
+		0x56, /* weapon1 */
+		0x0, /* gun1X */
+		0xFFB5, /* gun1Y */
+		0xFFD8, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x578, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x578, /* mass */
 		0x8F, /* unk34 */
 		0x13F, /* unk36 */
-		0x64, /* unk38 */
+		0x64, /* collisionHeight */
 		0x31, /* unk3A */
-		0x2000, /* unk3C */
-		0x8, /* unk3E */
+		0x2000, /* maxAimPitch */
+		0x8, /* acceleration */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A7E0_3B3E0, /* unk44 */
+		(void *)D_8003A7E0_3B3E0, /* skeletonTemplate */
 		func_8008F9E4_9E994, /* unk48 */
 		(void *)func_8008F818_9E7C8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x18803D, /* unk54 */
 		0x1F4, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerScout, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		OnDeathHandlerScout, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x04] */
 	{
-		0xB04A6D0, /* unk0 */
+		0xB04A6D0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x2710, /* unk8 */
-		0x64, /* unkC */
-		{ 0x00, 0x14 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x2710, /* collisionRadiusSquared */
+		0x64, /* collisionRadius */
+		{ 0x00, 0x14 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x96, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147FC8_156F78, /* unk18 */
-		0x3B, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x3B, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x5DC, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x5DC, /* mass */
 		0x50, /* unk34 */
 		0xC3, /* unk36 */
-		0x54, /* unk38 */
+		0x54, /* collisionHeight */
 		0x4A, /* unk3A */
-		0x800, /* unk3C */
-		0xC, /* unk3E */
+		0x800, /* maxAimPitch */
+		0xC, /* acceleration */
 		0xC0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A560_3B160, /* unk44 */
+		(void *)D_8003A560_3B160, /* skeletonTemplate */
 		func_800920C0_A1070, /* unk48 */
 		(void *)func_80091E70_A0E20, /* unk4C */
-		0x01, /* unk50 */
+		0x01, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x46, /* unk52 */
 		0x00, /* unk53 */
 		0x30003E, /* unk54 */
 		0x28, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008B190_9A140, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008B190_9A140, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x05] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x06] */
 	{
-		0xB04AA60, /* unk0 */
+		0xB04AA60, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3840, /* unk8 */
-		0x78, /* unkC */
-		{ 0x00, 0x14 }, /* padE */
-		0xA, /* unk10 */
-		0x0, /* unk12 */
+		0x3840, /* collisionRadiusSquared */
+		0x78, /* collisionRadius */
+		{ 0x00, 0x14 }, /* frontalArmour */
+		0xA, /* sideArmour */
+		0x0, /* rearArmour */
 		0x96, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801480F0_1570A0, /* unk18 */
-		0x5D, /* unk1C */
-		0x0, /* unk20 */
-		0xFFCE, /* unk22 */
-		0x64, /* unk24 */
+		0x5D, /* weapon1 */
+		0x0, /* gun1X */
+		0xFFCE, /* gun1Y */
+		0x64, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0xBB8, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0xBB8, /* mass */
 		0x50, /* unk34 */
 		0xB4, /* unk36 */
-		0x3C, /* unk38 */
+		0x3C, /* collisionHeight */
 		0xA0, /* unk3A */
-		0x2000, /* unk3C */
-		0x10, /* unk3E */
+		0x2000, /* maxAimPitch */
+		0x10, /* acceleration */
 		0x200, /* unk40 */
 		0x1F4, /* unk42 */
-		(void *)D_8003B5E0_3C1E0, /* unk44 */
+		(void *)D_8003B5E0_3C1E0, /* skeletonTemplate */
 		func_802D6684_255DC4, /* unk48 */
 		(void *)func_802D6824_255F64, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x4018843D, /* unk54 */
 		0x1C2, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* unk5C */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008C0F8_9B0A8, /* onDeath */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x07] */
 	{
-		0xB04A8F8, /* unk0 */
+		0xB04A8F8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x7390, /* unk8 */
-		0xAC, /* unkC */
-		{ 0x00, 0x19 }, /* padE */
-		0x19, /* unk10 */
-		0x0, /* unk12 */
+		0x7390, /* collisionRadiusSquared */
+		0xAC, /* collisionRadius */
+		{ 0x00, 0x19 }, /* frontalArmour */
+		0x19, /* sideArmour */
+		0x0, /* rearArmour */
 		0x1F4, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147FEC_156F9C, /* unk18 */
-		0xD, /* unk1C */
-		0x69, /* unk20 */
-		0x84, /* unk22 */
-		0xB4, /* unk24 */
+		0xD, /* weapon1 */
+		0x69, /* gun1X */
+		0x84, /* gun1Y */
+		0xB4, /* gun1Z */
 		0x0, /* unk26 */
-		0x38, /* unk28 */
-		0x82, /* unk2C */
-		0x46, /* unk2E */
-		0xB3, /* unk30 */
-		0x898, /* unk32 */
+		0x38, /* weapon2 */
+		0x82, /* gun2X */
+		0x46, /* gun2Y */
+		0xB3, /* gun2Z */
+		0x898, /* mass */
 		0xC8, /* unk34 */
 		0x118, /* unk36 */
-		0x112, /* unk38 */
+		0x112, /* collisionHeight */
 		0xC8, /* unk3A */
-		0x17E8, /* unk3C */
-		0x0, /* unk3E */
+		0x17E8, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003AAA0_3B6A0, /* unk44 */
+		(void *)D_8003AAA0_3B6A0, /* skeletonTemplate */
 		func_802D6890_255FD0, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x78, /* unk51 */
 		0x14, /* unk52 */
 		0x00, /* unk53 */
 		0xC038423E, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D736C_256AAC, /* unk5C */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802D736C_256AAC, /* onDeath */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x08] */
 	{
-		0xB04AD60, /* unk0 */
+		0xB04AD60, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C4, /* unk8 */
-		0x32, /* unkC */
-		{ 0x00, 0x32 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x9C4, /* collisionRadiusSquared */
+		0x32, /* collisionRadius */
+		{ 0x00, 0x32 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x2EE, /* unk14 */
-		0x10, /* unk16 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801481DC_15718C, /* unk18 */
-		0x65, /* unk1C */
-		0xC, /* unk20 */
-		0x3A, /* unk22 */
-		0xAA, /* unk24 */
+		0x65, /* weapon1 */
+		0xC, /* gun1X */
+		0x3A, /* gun1Y */
+		0xAA, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x7D00, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7D00, /* mass */
 		0x64, /* unk34 */
 		0x64, /* unk36 */
-		0x32, /* unk38 */
+		0x32, /* collisionHeight */
 		0x96, /* unk3A */
-		0x800, /* unk3C */
-		0x20, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x300, /* unk40 */
 		0x400, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_802DA878_259FB8, /* unk48 */
 		(void *)func_802DA878_259FB8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0xFF, /* unk52 */
 		0x00, /* unk53 */
 		0x420047E, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DAAF0_25A230, /* unk5C */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DAAF0_25A230, /* onDeath */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x09] */
 	{
-		0xB04ACA8, /* unk0 */
+		0xB04ACA8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x57E4, /* unk8 */
-		0x96, /* unkC */
-		{ 0x00, 0x32 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x57E4, /* collisionRadiusSquared */
+		0x96, /* collisionRadius */
+		{ 0x00, 0x32 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x2EE, /* unk14 */
-		0x10, /* unk16 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801481DC_15718C, /* unk18 */
-		0x65, /* unk1C */
-		0xC, /* unk20 */
-		0x3A, /* unk22 */
-		0xAA, /* unk24 */
+		0x65, /* weapon1 */
+		0xC, /* gun1X */
+		0x3A, /* gun1Y */
+		0xAA, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x7D00, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7D00, /* mass */
 		0xC8, /* unk34 */
 		0xC8, /* unk36 */
-		0x12C, /* unk38 */
+		0x12C, /* collisionHeight */
 		0x96, /* unk3A */
-		0x800, /* unk3C */
-		0x20, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x300, /* unk40 */
 		0x400, /* unk42 */
-		(void *)D_8003B0A0_3BCA0, /* unk44 */
+		(void *)D_8003B0A0_3BCA0, /* skeletonTemplate */
 		func_802DA878_259FB8, /* unk48 */
 		(void *)func_802DA878_259FB8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0xFF, /* unk52 */
 		0x00, /* unk53 */
 		0x420047E, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DAAF0_25A230, /* unk5C */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DAAF0_25A230, /* onDeath */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0A] */
 	{
-		0xB04A9C8, /* unk0 */
+		0xB04A9C8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1900, /* unk8 */
-		0x50, /* unkC */
-		{ 0x00, 0x0F }, /* padE */
-		0xF, /* unk10 */
-		0xF, /* unk12 */
+		0x1900, /* collisionRadiusSquared */
+		0x50, /* collisionRadius */
+		{ 0x00, 0x0F }, /* frontalArmour */
+		0xF, /* sideArmour */
+		0xF, /* rearArmour */
 		0xFA, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148100_1570B0, /* unk18 */
-		0x38, /* unk1C */
-		0x28, /* unk20 */
-		0xA, /* unk22 */
-		0x0, /* unk24 */
+		0x38, /* weapon1 */
+		0x28, /* gun1X */
+		0xA, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x1F4, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x1F4, /* mass */
 		0x5C, /* unk34 */
 		0x38, /* unk36 */
-		0x78, /* unk38 */
+		0x78, /* collisionHeight */
 		0x23, /* unk3A */
-		0x800, /* unk3C */
-		0x20, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x320, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003B6A0_3C2A0, /* unk44 */
+		(void *)D_8003B6A0_3C2A0, /* skeletonTemplate */
 		func_802D5D08_255448, /* unk48 */
 		(void *)func_802D5CA8_2553E8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0x50, /* unk52 */
 		0x00, /* unk53 */
 		0x401AC53F, /* unk54 */
 		0x258, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D6138_255878, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802D6138_255878, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0B] */
 	{
-		0xB04A728, /* unk0 */
+		0xB04A728, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x3D09, /* unk8 */
-		0x7D, /* unkC */
-		{ 0x00, 0x32 }, /* padE */
-		0x0, /* unk10 */
-		0xA, /* unk12 */
+		0x3D09, /* collisionRadiusSquared */
+		0x7D, /* collisionRadius */
+		{ 0x00, 0x32 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0xA, /* rearArmour */
 		0x2EE, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148044_156FF4, /* unk18 */
-		0x3D, /* unk1C */
-		0x0, /* unk20 */
-		0xFF83, /* unk22 */
-		0xF5, /* unk24 */
+		0x3D, /* weapon1 */
+		0x0, /* gun1X */
+		0xFF83, /* gun1Y */
+		0xF5, /* gun1Z */
 		0x0, /* unk26 */
-		0x10, /* unk28 */
-		0x0, /* unk2C */
-		0x55, /* unk2E */
-		0xD2, /* unk30 */
-		0x7D00, /* unk32 */
+		0x10, /* weapon2 */
+		0x0, /* gun2X */
+		0x55, /* gun2Y */
+		0xD2, /* gun2Z */
+		0x7D00, /* mass */
 		0x79, /* unk34 */
 		0x79, /* unk36 */
-		0x102, /* unk38 */
+		0x102, /* collisionHeight */
 		0xC8, /* unk3A */
-		0xC00, /* unk3C */
-		0x12, /* unk3E */
+		0xC00, /* maxAimPitch */
+		0x12, /* acceleration */
 		0x100, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003AD80_3B980, /* unk44 */
+		(void *)D_8003AD80_3B980, /* skeletonTemplate */
 		func_802D803C_25777C, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0x06, /* unk50 */
+		0x06, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0x96, /* unk52 */
 		0x00, /* unk53 */
 		0x2A043E, /* unk54 */
 		0x78, /* unk58 */
-		0x01, /* unk5A */
+		0x01, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D86D8_257E18, /* unk5C */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802D86D8_257E18, /* onDeath */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0C] */
 	{
-		0xB04A840, /* unk0 */
+		0xB04A840, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x77A1, /* unk8 */
-		0xAF, /* unkC */
-		{ 0x00, 0x32 }, /* padE */
-		0x1E, /* unk10 */
-		0xA, /* unk12 */
+		0x77A1, /* collisionRadiusSquared */
+		0xAF, /* collisionRadius */
+		{ 0x00, 0x32 }, /* frontalArmour */
+		0x1E, /* sideArmour */
+		0xA, /* rearArmour */
 		0x3E8, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148050_157000, /* unk18 */
-		0x2F, /* unk1C */
-		0xAA, /* unk20 */
-		0x7, /* unk22 */
-		0x186, /* unk24 */
+		0x2F, /* weapon1 */
+		0xAA, /* gun1X */
+		0x7, /* gun1Y */
+		0x186, /* gun1Z */
 		0x0, /* unk26 */
-		0x48, /* unk28 */
-		0x0, /* unk2C */
-		0x12C, /* unk2E */
-		0xFF9C, /* unk30 */
-		0x7D00, /* unk32 */
+		0x48, /* weapon2 */
+		0x0, /* gun2X */
+		0x12C, /* gun2Y */
+		0xFF9C, /* gun2Z */
+		0x7D00, /* mass */
 		0x93, /* unk34 */
 		0x93, /* unk36 */
-		0x161, /* unk38 */
+		0x161, /* collisionHeight */
 		0xFA, /* unk3A */
-		0x800, /* unk3C */
-		0x12, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x12, /* acceleration */
 		0x100, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003AE30_3BA30, /* unk44 */
+		(void *)D_8003AE30_3BA30, /* skeletonTemplate */
 		func_802D83D0_257B10, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0x07, /* unk50 */
+		0x07, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0xFF, /* unk52 */
 		0x00, /* unk53 */
 		0x32063E, /* unk54 */
 		0xA0, /* unk58 */
-		0x01, /* unk5A */
+		0x01, /* armourIndex */
 		0x00, /* pad5B */
-		func_802D9038_258778, /* unk5C */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802D9038_258778, /* onDeath */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0D] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0E] */
 	{
-		0xB04AAA0, /* unk0 */
+		0xB04AAA0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C4, /* unk8 */
-		0x32, /* unkC */
-		{ 0x00, 0x0A }, /* padE */
-		0xA, /* unk10 */
-		0xA, /* unk12 */
+		0x9C4, /* collisionRadiusSquared */
+		0x32, /* collisionRadius */
+		{ 0x00, 0x0A }, /* frontalArmour */
+		0xA, /* sideArmour */
+		0xA, /* rearArmour */
 		0x64, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147FD0_156F80, /* unk18 */
-		0x3A, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x3A, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x54, /* unk28 */
-		0x0, /* unk2C */
-		0xFFFC, /* unk2E */
-		0x7A, /* unk30 */
-		0x1C2, /* unk32 */
+		0x54, /* weapon2 */
+		0x0, /* gun2X */
+		0xFFFC, /* gun2Y */
+		0x7A, /* gun2Z */
+		0x1C2, /* mass */
 		0x30, /* unk34 */
 		0x6E, /* unk36 */
-		0x1E, /* unk38 */
+		0x1E, /* collisionHeight */
 		0x10, /* unk3A */
-		0x800, /* unk3C */
-		0x10, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x10, /* acceleration */
 		0xA0, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A5F0_3B1F0, /* unk44 */
+		(void *)D_8003A5F0_3B1F0, /* skeletonTemplate */
 		func_80093438_A23E8, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x10043E, /* unk54 */
 		0x28, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089FAC_98F5C, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_80089FAC_98F5C, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x0F] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x10] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x11] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x12] */
 	{
-		0x5040770, /* unk0 */
+		0x5040770, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x144, /* unk8 */
-		0x12, /* unkC */
-		{ 0x00, 0x50 }, /* padE */
-		0x50, /* unk10 */
-		0x50, /* unk12 */
+		0x144, /* collisionRadiusSquared */
+		0x12, /* collisionRadius */
+		{ 0x00, 0x50 }, /* frontalArmour */
+		0x50, /* sideArmour */
+		0x50, /* rearArmour */
 		0x7D0, /* unk14 */
-		0x01, /* unk16 */
+		0x01, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148180_157130, /* unk18 */
-		0x5, /* unk1C */
-		0x0, /* unk20 */
-		0x46, /* unk22 */
-		0x0, /* unk24 */
+		0x5, /* weapon1 */
+		0x0, /* gun1X */
+		0x46, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x1, /* unk28 */
-		0x0, /* unk2C */
-		0x46, /* unk2E */
-		0x0, /* unk30 */
-		0xC8, /* unk32 */
+		0x1, /* weapon2 */
+		0x0, /* gun2X */
+		0x46, /* gun2Y */
+		0x0, /* gun2Z */
+		0xC8, /* mass */
 		0x28, /* unk34 */
 		0x28, /* unk36 */
-		0x46, /* unk38 */
+		0x46, /* collisionHeight */
 		0x64, /* unk3A */
-		0x17E8, /* unk3C */
-		0x10, /* unk3E */
+		0x17E8, /* maxAimPitch */
+		0x10, /* acceleration */
 		0x180, /* unk40 */
 		0x200, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_800ADB4C_BCAFC, /* unk48 */
 		(void *)func_800ADAF8_BCAA8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x8019003C, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089D04_98CB4, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_80089D04_98CB4, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x13] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x14] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x15] */
 	{
-		0xB04AAF8, /* unk0 */
+		0xB04AAF8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x57E4, /* unk8 */
-		0x96, /* unkC */
-		{ 0x00, 0x14 }, /* padE */
-		0xA, /* unk10 */
-		0x0, /* unk12 */
+		0x57E4, /* collisionRadiusSquared */
+		0x96, /* collisionRadius */
+		{ 0x00, 0x14 }, /* frontalArmour */
+		0xA, /* sideArmour */
+		0x0, /* rearArmour */
 		0x12C, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801480F8_1570A8, /* unk18 */
-		0x54, /* unk1C */
-		0x41, /* unk20 */
-		0xFFDD, /* unk22 */
-		0x8C, /* unk24 */
+		0x54, /* weapon1 */
+		0x41, /* gun1X */
+		0xFFDD, /* gun1Y */
+		0x8C, /* gun1Z */
 		0x0, /* unk26 */
-		0x5D, /* unk28 */
-		0x0, /* unk2C */
-		0xFF8E, /* unk2E */
-		0x64, /* unk30 */
-		0xFA0, /* unk32 */
+		0x5D, /* weapon2 */
+		0x0, /* gun2X */
+		0xFF8E, /* gun2Y */
+		0x64, /* gun2Z */
+		0xFA0, /* mass */
 		0xA0, /* unk34 */
 		0x122, /* unk36 */
-		0x64, /* unk38 */
+		0x64, /* collisionHeight */
 		0xC8, /* unk3A */
-		0x2000, /* unk3C */
-		0x10, /* unk3E */
+		0x2000, /* maxAimPitch */
+		0x10, /* acceleration */
 		0x300, /* unk40 */
 		0x2BC, /* unk42 */
-		(void *)D_8003B600_3C200, /* unk44 */
+		(void *)D_8003B600_3C200, /* skeletonTemplate */
 		func_802D9510_258C50, /* unk48 */
 		(void *)func_802D998C_2590CC, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x401A853D, /* unk54 */
 		0x190, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C0F8_9B0A8, /* unk5C */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008C0F8_9B0A8, /* onDeath */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x16] */
 	{
-		0xB04AB50, /* unk0 */
+		0xB04AB50, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1324, /* unk8 */
-		0x46, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x32, /* unk10 */
-		0x32, /* unk12 */
+		0x1324, /* collisionRadiusSquared */
+		0x46, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x32, /* sideArmour */
+		0x32, /* rearArmour */
 		0xBB8, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148138_1570E8, /* unk18 */
-		0xD, /* unk1C */
-		0x46, /* unk20 */
-		0x41, /* unk22 */
-		0x32, /* unk24 */
+		0xD, /* weapon1 */
+		0x46, /* gun1X */
+		0x41, /* gun1Y */
+		0x32, /* gun1Z */
 		0x0, /* unk26 */
-		0x20, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x7D00, /* unk32 */
+		0x20, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7D00, /* mass */
 		0x50, /* unk34 */
 		0x8C, /* unk36 */
-		0x4E, /* unk38 */
+		0x4E, /* collisionHeight */
 		0x1F4, /* unk3A */
-		0xC00, /* unk3C */
-		0x40, /* unk3E */
+		0xC00, /* maxAimPitch */
+		0x40, /* acceleration */
 		0x800, /* unk40 */
 		0x3E8, /* unk42 */
-		(void *)D_8003B220_3BE20, /* unk44 */
+		(void *)D_8003B220_3BE20, /* skeletonTemplate */
 		func_80093C7C_A2C2C, /* unk48 */
 		(void *)func_8008735C_9630C, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0xFF, /* unk52 */
 		0x00, /* unk53 */
 		0x6018463C, /* unk54 */
 		0x23, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008C8B8_9B868, /* unk5C */
-		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008C8B8_9B868, /* onDeath */
+		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x17] */
 	{
-		0x5037D10, /* unk0 */
+		0x5037D10, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x4C90, /* unk8 */
-		0x8C, /* unkC */
-		{ 0x00, 0x14 }, /* padE */
-		0x14, /* unk10 */
-		0x14, /* unk12 */
+		0x4C90, /* collisionRadiusSquared */
+		0x8C, /* collisionRadius */
+		{ 0x00, 0x14 }, /* frontalArmour */
+		0x14, /* sideArmour */
+		0x14, /* rearArmour */
 		0xFA, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148090_157040, /* unk18 */
-		0x2F, /* unk1C */
-		0x0, /* unk20 */
-		0x78, /* unk22 */
-		0x32, /* unk24 */
+		0x2F, /* weapon1 */
+		0x0, /* gun1X */
+		0x78, /* gun1Y */
+		0x32, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x7D0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7D0, /* mass */
 		0x50, /* unk34 */
 		0x50, /* unk36 */
-		0x64, /* unk38 */
+		0x64, /* collisionHeight */
 		0x14C, /* unk3A */
-		0x800, /* unk3C */
-		0x40, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x40, /* acceleration */
 		0x0, /* unk40 */
 		0x100, /* unk42 */
-		(void *)D_8003B460_3C060, /* unk44 */
+		(void *)D_8003B460_3C060, /* skeletonTemplate */
 		func_80094BE0_A3B90, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x78, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x481A4409, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008BF8C_9AF3C, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008BF8C_9AF3C, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x18] */
 	{
-		0x5037250, /* unk0 */
+		0x5037250, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x11251, /* unk8 */
-		0x109, /* unkC */
-		{ 0x00, 0x32 }, /* padE */
-		0x32, /* unk10 */
-		0x32, /* unk12 */
+		0x11251, /* collisionRadiusSquared */
+		0x109, /* collisionRadius */
+		{ 0x00, 0x32 }, /* frontalArmour */
+		0x32, /* sideArmour */
+		0x32, /* rearArmour */
 		0x7D0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_8014807C_15702C, /* unk18 */
-		0x48, /* unk1C */
-		0x0, /* unk20 */
-		0x241, /* unk22 */
-		0x0, /* unk24 */
+		0x48, /* weapon1 */
+		0x0, /* gun1X */
+		0x241, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x7FFF, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7FFF, /* mass */
 		0x2BB, /* unk34 */
 		0x2BB, /* unk36 */
-		0x2ED, /* unk38 */
+		0x2ED, /* collisionHeight */
 		0x298, /* unk3A */
-		0x800, /* unk3C */
-		0x0, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_80094B4C_A3AFC, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x78, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x481A403C, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008BC58_9AC08, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008BC58_9AC08, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x19] */
 	{
-		0xB04A5C0, /* unk0 */
+		0xB04A5C0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x57E4, /* unk8 */
-		0x96, /* unkC */
-		{ 0x00, 0x0A }, /* padE */
-		0x3C, /* unk10 */
-		0x3C, /* unk12 */
+		0x57E4, /* collisionRadiusSquared */
+		0x96, /* collisionRadius */
+		{ 0x00, 0x0A }, /* frontalArmour */
+		0x3C, /* sideArmour */
+		0x3C, /* rearArmour */
 		0x320, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148010_156FC0, /* unk18 */
-		0x47, /* unk1C */
-		0x0, /* unk20 */
-		0x3C, /* unk22 */
-		0x87, /* unk24 */
+		0x47, /* weapon1 */
+		0x0, /* gun1X */
+		0x3C, /* gun1Y */
+		0x87, /* gun1Z */
 		0x0, /* unk26 */
-		0x59, /* unk28 */
-		0x0, /* unk2C */
-		0x32, /* unk2E */
-		0xFFCE, /* unk30 */
-		0xA8C, /* unk32 */
+		0x59, /* weapon2 */
+		0x0, /* gun2X */
+		0x32, /* gun2Y */
+		0xFFCE, /* gun2Z */
+		0xA8C, /* mass */
 		0x78, /* unk34 */
 		0x11E, /* unk36 */
-		0x7D, /* unk38 */
+		0x7D, /* collisionHeight */
 		0xCF, /* unk3A */
-		0x800, /* unk3C */
-		0xC, /* unk3E */
+		0x800, /* maxAimPitch */
+		0xC, /* acceleration */
 		0x80, /* unk40 */
 		0x100, /* unk42 */
-		(void *)D_8003A690_3B290, /* unk44 */
+		(void *)D_8003A690_3B290, /* skeletonTemplate */
 		func_80091220_A01D0, /* unk48 */
 		(void *)func_800908C4_9F874, /* unk4C */
-		0x02, /* unk50 */
+		0x02, /* walkerTypeIndex */
 		0x78, /* unk51 */
 		0x1E, /* unk52 */
 		0x00, /* unk53 */
 		0x2C003E, /* unk54 */
 		0x50, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_8008A3EC_9939C, /* unk5C */
-		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_8008A3EC_9939C, /* onDeath */
+		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x1A] */
 	{
-		0xB04A9F0, /* unk0 */
+		0xB04A9F0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x15F90, /* unk8 */
-		0x12C, /* unkC */
-		{ 0x00, 0x32 }, /* padE */
-		0x64, /* unk10 */
-		0x64, /* unk12 */
+		0x15F90, /* collisionRadiusSquared */
+		0x12C, /* collisionRadius */
+		{ 0x00, 0x32 }, /* frontalArmour */
+		0x64, /* sideArmour */
+		0x64, /* rearArmour */
 		0xBB8, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_8014801C_156FCC, /* unk18 */
-		0x22, /* unk1C */
-		0x0, /* unk20 */
-		0xDC, /* unk22 */
-		0xAA, /* unk24 */
+		0x22, /* weapon1 */
+		0x0, /* gun1X */
+		0xDC, /* gun1Y */
+		0xAA, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x7FFF, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x7FFF, /* mass */
 		0x1A0, /* unk34 */
 		0x29A, /* unk36 */
-		0x196, /* unk38 */
+		0x196, /* collisionHeight */
 		0x960, /* unk3A */
-		0x3000, /* unk3C */
-		0x0, /* unk3E */
+		0x3000, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x80, /* unk42 */
-		(void *)D_8003A9F0_3B5F0, /* unk44 */
+		(void *)D_8003A9F0_3B5F0, /* skeletonTemplate */
 		func_800A4C28_B3BD8, /* unk48 */
 		(void *)func_800A41B0_B3160, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x78, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x807C403C, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		OnDeathHandlerProcessor, /* unk5C */
-		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		OnDeathHandlerProcessor, /* onDeath */
+		{ 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x1B] */
 	{
-		0xE016C70, /* unk0 */
+		0xE016C70, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C40, /* unk8 */
-		0xC8, /* unkC */
-		{ 0x00, 0x1E }, /* padE */
-		0x32, /* unk10 */
-		0x32, /* unk12 */
+		0x9C40, /* collisionRadiusSquared */
+		0xC8, /* collisionRadius */
+		{ 0x00, 0x1E }, /* frontalArmour */
+		0x32, /* sideArmour */
+		0x32, /* rearArmour */
 		0x1F40, /* unk14 */
-		0x11, /* unk16 */
+		0x11, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801482A8_157258, /* unk18 */
-		0xD, /* unk1C */
-		0x0, /* unk20 */
-		0xFFAB, /* unk22 */
-		0x154, /* unk24 */
+		0xD, /* weapon1 */
+		0x0, /* gun1X */
+		0xFFAB, /* gun1Y */
+		0x154, /* gun1Z */
 		0x0, /* unk26 */
-		0x1F, /* unk28 */
-		0x0, /* unk2C */
-		0xE9, /* unk2E */
-		0xDD, /* unk30 */
-		0x4E20, /* unk32 */
+		0x1F, /* weapon2 */
+		0x0, /* gun2X */
+		0xE9, /* gun2Y */
+		0xDD, /* gun2Z */
+		0x4E20, /* mass */
 		0xFA, /* unk34 */
 		0x96, /* unk36 */
-		0xF0, /* unk38 */
+		0xF0, /* collisionHeight */
 		0x4E20, /* unk3A */
-		0x800, /* unk3C */
-		0x3C, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x3C, /* acceleration */
 		0x480, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A1F0_3ADF0, /* unk44 */
+		(void *)D_8003A1F0_3ADF0, /* skeletonTemplate */
 		func_802DC880_25BFC0, /* unk48 */
 		(void *)func_802DC880_25BFC0, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x447A2C08, /* unk54 */
 		0x12C, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DE5E8_25DD28, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DE5E8_25DD28, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x1C] */
 	{
-		0xE016D60, /* unk0 */
+		0xE016D60, /* modelDL */
 		{ 0x0E, 0x01, 0xFF, 0xB0 }, /* pad4 */
-		0x15F90, /* unk8 */
-		0x12C, /* unkC */
-		{ 0x00, 0x14 }, /* padE */
-		0x14, /* unk10 */
-		0x14, /* unk12 */
+		0x15F90, /* collisionRadiusSquared */
+		0x12C, /* collisionRadius */
+		{ 0x00, 0x14 }, /* frontalArmour */
+		0x14, /* sideArmour */
+		0x14, /* rearArmour */
 		0x1388, /* unk14 */
-		0x10, /* unk16 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801482B0_157260, /* unk18 */
-		0x60, /* unk1C */
-		0x0, /* unk20 */
-		0x64, /* unk22 */
-		0x78, /* unk24 */
+		0x60, /* weapon1 */
+		0x0, /* gun1X */
+		0x64, /* gun1Y */
+		0x78, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x4E20, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x4E20, /* mass */
 		0x190, /* unk34 */
 		0x1F4, /* unk36 */
-		0x78, /* unk38 */
+		0x78, /* collisionHeight */
 		0x7530, /* unk3A */
-		0x7D0, /* unk3C */
-		0x20, /* unk3E */
+		0x7D0, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A270_3AE70, /* unk44 */
+		(void *)D_8003A270_3AE70, /* skeletonTemplate */
 		func_802DD9C8_25D108, /* unk48 */
 		(void *)func_802DD9C8_25D108, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x40DA0001, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DEC0C_25E34C, /* unk5C */
-		{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DEC0C_25E34C, /* onDeath */
+		{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x1D] */
 	{
-		0xE016E10, /* unk0 */
+		0xE016E10, /* modelDL */
 		{ 0x0E, 0x02, 0x03, 0xB0 }, /* pad4 */
-		0x15F90, /* unk8 */
-		0x12C, /* unkC */
-		{ 0x00, 0x14 }, /* padE */
-		0x14, /* unk10 */
-		0x14, /* unk12 */
+		0x15F90, /* collisionRadiusSquared */
+		0x12C, /* collisionRadius */
+		{ 0x00, 0x14 }, /* frontalArmour */
+		0x14, /* sideArmour */
+		0x14, /* rearArmour */
 		0x1388, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801482C0_157270, /* unk18 */
-		0x60, /* unk1C */
-		0xC8, /* unk20 */
-		0xC8, /* unk22 */
-		0x78, /* unk24 */
+		0x60, /* weapon1 */
+		0xC8, /* gun1X */
+		0xC8, /* gun1Y */
+		0x78, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x4E20, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x4E20, /* mass */
 		0x190, /* unk34 */
 		0x1F4, /* unk36 */
-		0x78, /* unk38 */
+		0x78, /* collisionHeight */
 		0x7530, /* unk3A */
-		0x7D0, /* unk3C */
-		0x20, /* unk3E */
+		0x7D0, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x400, /* unk40 */
 		0x200, /* unk42 */
-		(void *)D_8003A2D0_3AED0, /* unk44 */
+		(void *)D_8003A2D0_3AED0, /* skeletonTemplate */
 		func_802DDA98_25D1D8, /* unk48 */
 		(void *)func_802DDA98_25D1D8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x40DA0001, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DECAC_25E3EC, /* unk5C */
-		{ 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DECAC_25E3EC, /* onDeath */
+		{ 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x1E] */
 	{
-		0xE016EC0, /* unk0 */
+		0xE016EC0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C40, /* unk8 */
-		0xC8, /* unkC */
-		{ 0x00, 0x0A }, /* padE */
-		0xA, /* unk10 */
-		0xA, /* unk12 */
+		0x9C40, /* collisionRadiusSquared */
+		0xC8, /* collisionRadius */
+		{ 0x00, 0x0A }, /* frontalArmour */
+		0xA, /* sideArmour */
+		0xA, /* rearArmour */
 		0x3E8, /* unk14 */
-		0x10, /* unk16 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801482D0_157280, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x3E8, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x3E8, /* mass */
 		0x50, /* unk34 */
 		0xFA, /* unk36 */
-		0x82, /* unk38 */
+		0x82, /* collisionHeight */
 		0x7530, /* unk3A */
-		0x0, /* unk3C */
-		0x20, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x400, /* unk40 */
 		0x40, /* unk42 */
-		(void *)D_8003A330_3AF30, /* unk44 */
+		(void *)D_8003A330_3AF30, /* skeletonTemplate */
 		func_802DDC88_25D3C8, /* unk48 */
 		(void *)func_802DDC88_25D3C8, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0xC8, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x409A0001, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DED4C_25E48C, /* unk5C */
-		{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DED4C_25E48C, /* onDeath */
+		{ 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x1F] */
 	{
-		0xE015F00, /* unk0 */
+		0xE015F00, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x1081, /* unk8 */
-		0x41, /* unkC */
-		{ 0x00, 0x0A }, /* padE */
-		0xA, /* unk10 */
-		0xA, /* unk12 */
+		0x1081, /* collisionRadiusSquared */
+		0x41, /* collisionRadius */
+		{ 0x00, 0x0A }, /* frontalArmour */
+		0xA, /* sideArmour */
+		0xA, /* rearArmour */
 		0xC8, /* unk14 */
-		0x10, /* unk16 */
+		0x10, /* collisionFlags */
 		0x00, /* pad17 */
 		D_801482D0_157280, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x64, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x64, /* mass */
 		0x50, /* unk34 */
 		0xFA, /* unk36 */
-		0x82, /* unk38 */
+		0x82, /* collisionHeight */
 		0x1F4, /* unk3A */
-		0x0, /* unk3C */
-		0x20, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x20, /* acceleration */
 		0x600, /* unk40 */
 		0x400, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_802DDF50_25D690, /* unk48 */
 		(void *)func_802DDF50_25D690, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x02, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x441A0000, /* unk54 */
 		0x33, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DEE40_25E580, /* unk5C */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DEE40_25E580, /* onDeath */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x20] */
 	{
-		0x503CE20, /* unk0 */
+		0x503CE20, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x384, /* unk8 */
-		0x1E, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x384, /* collisionRadiusSquared */
+		0x1E, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x19, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80147F54_156F04, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x12C, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x12C, /* mass */
 		0x1E, /* unk34 */
 		0x28, /* unk36 */
-		0x1E, /* unk38 */
+		0x1E, /* collisionHeight */
 		0xF, /* unk3A */
-		0x800, /* unk3C */
-		0x8, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x8, /* acceleration */
 		0x0, /* unk40 */
 		0x800, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		func_8008E23C_9D1EC, /* unk48 */
 		(void *)func_800873A8_96358, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x50, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x19443A, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_80089C40_98BF0, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_80089C40_98BF0, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x21] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x22] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x23] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x24] */
 	{
-		0xB04AC80, /* unk0 */
+		0xB04AC80, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x57E4, /* unk8 */
-		0x96, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x57E4, /* collisionRadiusSquared */
+		0x96, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0xC8, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		D_80148194_157144, /* unk18 */
-		0x47, /* unk1C */
-		0x0, /* unk20 */
-		0x66, /* unk22 */
-		0x0, /* unk24 */
+		0x47, /* weapon1 */
+		0x0, /* gun1X */
+		0x66, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0xC8, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0xC8, /* mass */
 		0xA0, /* unk34 */
 		0x3C, /* unk36 */
-		0x7E, /* unk38 */
+		0x7E, /* collisionHeight */
 		0x898, /* unk3A */
-		0x800, /* unk3C */
-		0x0, /* unk3E */
+		0x800, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		(void *)D_8003AEA0_3BAA0, /* unk44 */
+		(void *)D_8003AEA0_3BAA0, /* skeletonTemplate */
 		func_802DAEDC_25A61C, /* unk48 */
 		(void *)func_800800DC_8F08C, /* unk4C */
-		0xFF, /* unk50 */
+		0xFF, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x1A400C, /* unk54 */
 		0x0, /* unk58 */
-		0xFF, /* unk5A */
+		0xFF, /* armourIndex */
 		0x00, /* pad5B */
-		func_802DB6B0_25ADF0, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		func_802DB6B0_25ADF0, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x25] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x26] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x27] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x29] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2A] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2C] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2E] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */
 	{
-		0x0, /* unk0 */
+		0x0, /* modelDL */
 		{ 0x00, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x0, /* unk8 */
-		0x0, /* unkC */
-		{ 0x00, 0x00 }, /* padE */
-		0x0, /* unk10 */
-		0x0, /* unk12 */
+		0x0, /* collisionRadiusSquared */
+		0x0, /* collisionRadius */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x0, /* unk14 */
-		0x00, /* unk16 */
+		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		0, /* unk18 */
-		0x0, /* unk1C */
-		0x0, /* unk20 */
-		0x0, /* unk22 */
-		0x0, /* unk24 */
+		0x0, /* weapon1 */
+		0x0, /* gun1X */
+		0x0, /* gun1Y */
+		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* unk28 */
-		0x0, /* unk2C */
-		0x0, /* unk2E */
-		0x0, /* unk30 */
-		0x0, /* unk32 */
+		0x0, /* weapon2 */
+		0x0, /* gun2X */
+		0x0, /* gun2Y */
+		0x0, /* gun2Z */
+		0x0, /* mass */
 		0x0, /* unk34 */
 		0x0, /* unk36 */
-		0x0, /* unk38 */
+		0x0, /* collisionHeight */
 		0x0, /* unk3A */
-		0x0, /* unk3C */
-		0x0, /* unk3E */
+		0x0, /* maxAimPitch */
+		0x0, /* acceleration */
 		0x0, /* unk40 */
 		0x0, /* unk42 */
-		NULL, /* unk44 */
+		NULL, /* skeletonTemplate */
 		NULL, /* unk48 */
 		NULL, /* unk4C */
-		0x00, /* unk50 */
+		0x00, /* walkerTypeIndex */
 		0x00, /* unk51 */
 		0x00, /* unk52 */
 		0x00, /* unk53 */
 		0x0, /* unk54 */
 		0x0, /* unk58 */
-		0x00, /* unk5A */
+		0x00, /* armourIndex */
 		0x00, /* pad5B */
-		NULL, /* unk5C */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* pad60 */
+		NULL, /* onDeath */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 };
