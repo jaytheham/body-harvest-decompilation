@@ -44,6 +44,8 @@ volatile u32 sc64RspAudioTicks;
  * profiling: the adaptive render distance uses it (UpdateAdaptiveRenderDistance). */
 volatile u32 sc64GpuTicks;
 static u32 sc64GpuStart;
+/* osGetCount at the last retrace, for the length of the audio buffers (GetAudioBufferLength in 1050.c). */
+volatile u32 lastRetraceCount;
 
 /*
  * OSScTask state
@@ -234,6 +236,7 @@ void __scHandleRetrace(OSSched *sc)
     OSScTask    *sp = 0;
     OSScTask    *dp = 0;
     
+    lastRetraceCount = osGetCount();
     sc->frameCount++;
     if (deferredSwapTask && osViGetCurrentFramebuffer() == osViGetNextFramebuffer()) {
         OSScTask *task = deferredSwapTask;

@@ -1001,3 +1001,15 @@ NTSC 8× alien demo at 3×: GPU time 44.29 → 43.86 ms/frame, and 52.6 → 51.6
 
 ### Applied - Instruction cache layout searched again
 NTSC 8× alien demo at 3×, with everything above, against the last layout (two boots each): presentation rose from 19.52–19.54 to 19.66 FPS, CPU preparation fell from 47.14–47.18 to 46.08–46.12 ms/frame and GPU time from 44.57–44.62 to 43.56–43.58 ms.
+
+### Applied - Whole audio chunks counted from the retrace, fixing dropped audio buffers
+"Whole audio chunks" above caused random chirps. The audio thread queues a buffer from 0 to 6 ms after the retrace, depending on when the RSP got to the last audio task, and the length did not allow for that. A late call made too much sound, so at an early one after it both AI slots could still be full. `osAiSetNextBuffer` then dropped the new buffer, and the sound ran out. The check that at least 129 samples were left missed this, because the problem is too much sound, not too little.\
+The length now counts from the retrace (`lastRetraceCount`), with a lead of 9 ms. PAL can also make 480 samples: its shortest buffer was as long as a field, so the sound that was ready could slowly pile up.\
+Buffers dropped in ares, with 0.5 ms added to each audio task to be nearer to the console, and the most samples ready when a buffer is queued (the shortest NTSC buffer is 480, or 528 with the old lengths):
+
+| NTSC | Before whole chunks | Whole chunks | Counted from the retrace |
+|---|---|---|---|
+| 8x alien demo at 3x, 30 s | 0 (386) | 1 (522) | 0 (444) |
+| Greece boss, 28 s | 0 (381) | 2 (562) | 0 (444) |
+
+With 2 ms added there are still none in either. RSP audio time stays at 3.18 ms per field in the demo, against 3.37 ms before whole chunks. Not measured on the console, and the instruction cache layout was not searched again.

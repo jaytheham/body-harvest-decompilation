@@ -122,7 +122,10 @@ s16 D_800313C8 = 0;
 s32 D_800313CC = 0;
 
 #define AUDIO_CHUNK_SAMPLES 160
-#define AUDIO_LEAD_SAMPLES 0xE0 /* 7 ms */
+#define AUDIO_LEAD_SAMPLES 0x120 /* 9 ms */
+#define COUNTS_PER_AUDIO_SAMPLE (46875000 / 32000)
+
+extern volatile u32 lastRetraceCount; /* sched.c */
 
 void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 {
@@ -143,9 +146,10 @@ void func_80000450_1050(ALSynConfig *arg0, s32 arg1)
 	{
 		audioBufferCursor++;
 	}
-	/* The shortest and longest buffers (see GetAudioBufferLength): the whole chunks on either side of a field. */
-	D_800431A4 = audioBufferCursor / AUDIO_CHUNK_SAMPLES * AUDIO_CHUNK_SAMPLES;
-	D_800431AC = D_800431A4 + AUDIO_CHUNK_SAMPLES;
+	/* The shortest and longest buffers (see GetAudioBufferLength). They must be clearly shorter and longer than a field:
+	 * on PAL four chunks are as long as one, give or take a sample, and the sound that is ready would slowly pile up. */
+	D_800431A4 = 3 * AUDIO_CHUNK_SAMPLES;
+	D_800431AC = audioBufferCursor / AUDIO_CHUNK_SAMPLES * AUDIO_CHUNK_SAMPLES + AUDIO_CHUNK_SAMPLES;
 	alInit(&D_8003FD58, arg0);
 	D_80042DB8[0].unk4 = 0;
 	D_80042DB8[0].unk0 = 0;
@@ -222,27 +226,42 @@ void func_80000730_1330(s32 arg0) {
 /*
  * How many samples to make this field. The synthesizer works in chunks of up to 160 samples (AL_MAX_RSP_SAMPLES), and
  * a chunk of any length costs the CPU about the same. A field is 534 samples on NTSC and 641 on PAL, which left a
- * short chunk at the end of each. Make whole chunks only, and one more whenever the sound that is ready would
- * otherwise come to less than AUDIO_LEAD_SAMPLES by the time that this buffer starts to play.
+ * short chunk at the end of each. Make whole chunks only, as few as keep at least AUDIO_LEAD_SAMPLES ready at the
+ * retrace after next, when this buffer is due.
+ *
+ * ready is the sound left to play, the last field's buffer included. This runs from 0 to several ms after the retrace,
+ * depending on when the RSP got to the last audio task, so count from the retrace. Otherwise a late call makes too
+ * much sound, and when the next call is early the buffer before is still waiting to play. The AI only holds two, so
+ * osAiSetNextBuffer then drops the new one, which sounds like a chirp. Counted from the retrace, 288 to 448 samples
+ * are ready, always less than the shortest buffer.
  */
-static s32 GetAudioBufferLength(s32 queued) {
-	s32 samples = AUDIO_LEAD_SAMPLES + 2 * audioBufferCursor - (osAiGetLength() >> 2) - queued;
+static s32 GetAudioBufferLength(s32 ready) {
+	s32 late = (osGetCount() - lastRetraceCount) / COUNTS_PER_AUDIO_SAMPLE;
+	s32 samples = AUDIO_LEAD_SAMPLES + 2 * audioBufferCursor - ready - late;
 
-	return samples > D_800431A4 ? D_800431AC : D_800431A4;
+	samples = (samples + AUDIO_CHUNK_SAMPLES - 1) / AUDIO_CHUNK_SAMPLES * AUDIO_CHUNK_SAMPLES;
+	if (samples < D_800431A4) {
+		return D_800431A4;
+	}
+	return samples > D_800431AC ? D_800431AC : samples;
 }
 
 s32 func_8000091C_151C(BhAudioTask *arg0, BhAudioBuf *arg1) {
 	s32 sp3C;
 	s32 sp38;
 	s32 sp34;
+	s32 ready;
 	Acmd *temp_v1;
 
 	func_80000D0C_190C();
 	sp3C = osVirtualToPhysical(arg0->outBuf);
+	/* Read this first: if nothing is playing, the new buffer starts at once and would count twice. */
+	ready = osAiGetLength() >> 2;
 	if (arg1 != NULL) {
 		osAiSetNextBuffer(arg1->buf, arg1->numFrames * 4);
+		ready += arg1->numFrames;
 	}
-	arg0->outLen = GetAudioBufferLength(arg1 != NULL ? arg1->numFrames : 0);
+	arg0->outLen = GetAudioBufferLength(ready);
 	audioCmdLimit = (u8 *)audioCmdBuffers[D_800312F4_31EF4] + AUDIO_CMD_BUFFER_SIZE;
 	temp_v1 = alAudioFrame(audioCmdBuffers[D_800312F4_31EF4], &sp34, (s16 *)sp3C, arg0->outLen);
 	audioCmdLimit = NULL;
