@@ -1828,6 +1828,10 @@ void func_802D8120_2BA550(u8 arg0, s16 arg1, s16 arg2) {
 	}
 }
 
+/* Mod: the Baby Scorpion thumps instead of using the Scorpion's claw */
+#define MOD_BABY_SCORPION 0x29
+#define MOD_THUMP_WEAPON 0x3C /* weaponTable entry */
+
 // helper func only one call thru scorpion3's updates func
 void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
 	s16 sp80[4];
@@ -1870,8 +1874,13 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 							(s32)((f32)-((f64)(f32)coss(alien->facing - 0x6000) / 32768.0) * 127.0f),
 							0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					}
-					func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].baseDamage * 2), alien->positionX, alien->positionZ);
-					func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, 200.0f);
+					if (alien->typeIndex == MOD_BABY_SCORPION) {
+						func_80122524_1314D4(D_80052B34, weaponTable[MOD_THUMP_WEAPON].baseDamage, alien->positionX, alien->positionZ);
+						func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, 60.0f);
+					} else {
+						func_80122524_1314D4(D_80052B34, (s16)(weaponTable[61].baseDamage * 2), alien->positionX, alien->positionZ);
+						func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, 200.0f);
+					}
 				}
 			}
 		}

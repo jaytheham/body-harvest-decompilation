@@ -1863,20 +1863,20 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x29] */
-	/* Mod: "Baby Scorpion", built from type 0x0C */
+	/* Mod: "Baby Scorpion", built from type 0x0C. A laser bolt replaces the big projectile, and it thumps up close */
 	{
 		0xC0437F8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x1FA4, /* collisionRadiusSquared */
 		0x5A, /* collisionRadius */
-		{ 0x00, 0x28 }, /* frontalArmour */
-		0x32, /* sideArmour */
-		0x32, /* rearArmour */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
+		0x0, /* rearArmour */
 		0x96, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x35, /* weapon1 */
+		0x55, /* weapon1 */
 		0x0, /* gun1X */
 		0xB4, /* gun1Y */
 		0xA0, /* gun1Z */
