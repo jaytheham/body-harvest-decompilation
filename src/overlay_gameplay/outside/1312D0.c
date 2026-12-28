@@ -35,6 +35,7 @@
 #define BURN_TICK_MS 250
 #define BURN_MAX_TICK_DAMAGE 4 // damage of a tick at full size; scales down to 1 as the fire shrinks
 #define BURN_UPGRADED_MAX_TICK_DAMAGE 6 // the same with the weapon crystal upgrade (ModIsFlamethrowerUpgraded)
+#define BURN_HELD_DAMAGE_SCALE 2 // a tick does this many times the damage if flames touched the alien since the last one
 #define BURN_MIN_FIRE_SIZE 0x10
 
 static void FireFlamethrower(s32 x, s32 y, s32 z, s32 dx, s32 dy, s32 dz, s32 range);
@@ -3988,6 +3989,10 @@ static void UpdateBurningAlien(s32 i, u32 elapsedMs) {
 		alienBurnTickMs[i] -= BURN_TICK_MS;
 		damage = ModIsFlamethrowerUpgraded() ? BURN_UPGRADED_MAX_TICK_DAMAGE : BURN_MAX_TICK_DAMAGE;
 		damage = ((damage * remaining) + BURN_DURATION_MS - 1) / BURN_DURATION_MS;
+		// IgniteAlien sets the time left back to the full duration on every touch.
+		if (remaining > BURN_DURATION_MS - BURN_TICK_MS) {
+			damage *= BURN_HELD_DAMAGE_SCALE;
+		}
 		func_80124C40_133BF0((EntityInstance *)alien, damage, D_80052B34->positionX, D_80052B34->positionZ);
 		if (!CanAlienBurn(alien)) {
 			ExtinguishAlien(i);
