@@ -8,6 +8,7 @@ s32 AddTrigger(Unk80222A78 *);
 void func_800AE588_BD538(void);
 void func_800AE6CC_BD67C(void);
 void func_800AEC34_BDBE4(void *arg0);
+s32 ModCanGetWaveExtra(u8 type); // Mod
 u8 func_800AEE5C_BDE0C(s16, s16, u8, u8);
 void func_800AF0C0_BE070(s16, s16, u8);
 void func_800AF1F8_BE1A8(s16, s16, u8);

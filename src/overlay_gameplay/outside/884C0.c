@@ -1018,6 +1018,14 @@ s32 ForceAddActiveObject(s32 arg0)
 	return D_8014ECCC - 1;
 }
 
+// Mod (Superhero): Drone Kings stay where their wave put them. An alien that can't be activated is moved to the edge of the
+// loaded area, and with all the extra aliens that often happened to them: something overlapped them, or the others had
+// taken all 8 walkers, the active list or the joints. The other aliens are moved out of their way instead.
+static s32 ModStaysAtSpawn(s32 index)
+{
+	return (gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) && (alienInstances[index].typeIndex == ALIEN_DRONE_KING);
+}
+
 // guess_addActiveObject Skipping seems to result in aliens with no physical presence
 // US func_8007A2A0_89250 (src: GUESS, high)
 // EU func_8007A2D0_89DB0
@@ -1036,11 +1044,11 @@ s32 AddActiveObject(s32 arg0)
 		return -1;
 	}
 	D_8014D510[D_8014ECCC] = arg0;
-	if (SetActiveObjectYPos(arg0) != 0)
+	if ((SetActiveObjectYPos(arg0) != 0) && !ModStaysAtSpawn(arg0))
 	{
 		return -1;
 	}
-	if (alienTypes[alienInstances[arg0].typeIndex].flags & 0x3E)
+	if ((alienTypes[alienInstances[arg0].typeIndex].flags & 0x3E) && !ModStaysAtSpawn(arg0))
 	{
 		D_8014D304 = 0;
 		if (ResolveAlienCollisions((u8)arg0, 0, 0) != 0)
@@ -1219,6 +1227,69 @@ void MoveAlienToScreenEdge(u8 arg0)
 			}
 			i++;
 		}
+	}
+}
+
+// Mod (Superhero): moves the active alien furthest from the player, of those that may be moved, to the edge of the loaded
+// area. With overlapping set, only one that overlaps this Drone King. Otherwise, if there are no walkers left, only one
+// that has a walker. Returns whether there was one.
+static s32 ModEvictForDroneKing(s32 droneKing, s32 overlapping)
+{
+	AlienInstance *alien;
+	s32 furthest = -1;
+	s32 slot = 0;
+	s32 distance;
+	s32 dx;
+	s32 dz;
+	s32 i;
+
+	for (i = 0; i < (s32)D_8014ECCC; i++)
+	{
+		alien = &alienInstances[D_8014D510[i]];
+		if ((alien->flags & ALIEN_FLAG_DEAD) || (D_80048184 == D_8014D510[i]) || !ModCanGetWaveExtra(alien->typeIndex))
+		{
+			continue;
+		}
+		if (overlapping)
+		{
+			if (!(alienTypes[alien->typeIndex].flags & 4) ||
+				!func_8007E608_8D5B8(&alienInstances[droneKing], (EntityInstance *)alien))
+			{
+				continue;
+			}
+		}
+		else if ((D_80157FF8 >= 8) && !(alien->flags & ALIEN_FLAG_WALKER_SLOT))
+		{
+			continue;
+		}
+		// quartered, so that the sum of the squares fits
+		dx = (alien->positionX - D_80052B34->positionX) >> 2;
+		dz = (alien->positionZ - D_80052B34->positionZ) >> 2;
+		distance = (dx * dx) + (dz * dz);
+		if (distance > furthest)
+		{
+			furthest = distance;
+			slot = i;
+		}
+	}
+	if (furthest < 0)
+	{
+		return FALSE;
+	}
+	MoveAlienToScreenEdge(D_8014D510[slot]);
+	return FreeActiveObject(slot);
+}
+
+// Mod (Superhero): activates a Drone King where he is, moving other aliens until there is room for him. If that isn't
+// enough he stays there, not active, and it is tried again 4 frames later.
+static void ModAddDroneKing(s32 droneKing)
+{
+	SetActiveObjectYPos(droneKing); // the overlap test looks at the height too
+	while (ModEvictForDroneKing(droneKing, TRUE))
+	{
+	}
+	while ((AddActiveObject(droneKing) == -1) && ModEvictForDroneKing(droneKing, FALSE))
+	{
 	}
 }
 
@@ -2015,6 +2086,10 @@ void ProcessAliens(void) {
 				if ((D_80052ACA != GAME_PHASE_BOSS) || (typeIndex < ALIEN_BOSS)) {
 					if (!(alienTypes[typeIndex].flags & 0x08000000)) break;
 				}
+			}
+			if (ModStaysAtSpawn(idx)) {
+				ModAddDroneKing(idx);
+				break;
 			}
 			if (AddActiveObject(idx) == -1) MoveAlienToScreenEdge(idx);
 		} while (0);
@@ -3114,6 +3189,17 @@ void func_8007FDD8_8ED88(void)
 	for (i = 0; (u32)i < D_8014ECCC; i++) {
 		finalIndex = D_8014D510[i];
 
+		// Mod (Superhero): a Drone King that is stuck in other aliens stays, and they are moved instead. That changes the
+		// order of the list, so go through it again.
+		if ((alienInstances[finalIndex].collisionFlags & 0x80) && ModStaysAtSpawn(finalIndex))
+		{
+			alienInstances[finalIndex].collisionFlags &= 0xFF7F;
+			while (ModEvictForDroneKing(finalIndex, TRUE))
+			{
+				i = -1;
+			}
+			continue;
+		}
 		if (alienInstances[finalIndex].collisionFlags & 0x80)
 		{
 			MoveAlienToScreenEdge(finalIndex);

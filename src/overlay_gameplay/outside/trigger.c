@@ -389,7 +389,8 @@ static const s16 demoAlienStressOffsets[8][2] = {
 // Mutant, the Shield Generator and its gun emplacements, Drone Kings, Processors, bosses and their parts, the Mental
 // HCU, and the level specials: Java's cable car Mantosaur and battery Brain blob, America's Doombomb, Siberia's
 // Snowbeast, and the Comet's ScorpionKing (spawning one kills every other alien) and Tomegatherion arm (0x22).
-static s32 ModCanGetWaveExtra(u8 type)
+// These are also the aliens that may be moved to make room for a Drone King (ModEvictForDroneKing).
+s32 ModCanGetWaveExtra(u8 type)
 {
 	if (type <= ALIEN_HCU) {
 		return 0;
