@@ -294,7 +294,7 @@ static const ModAlienLook sModAlienLooks[5][0x30] = {
 		{ 0x0A, 20 }, /* 0x25 Gun Doodle */
 		{ 0x00,  0 }, /* 0x26 */
 		{ 0x15,  6 }, /* 0x27 Fire Wasp */
-		{ 0x0C, 20 }, /* 0x28 Rocket Scorpion */
+		{ 0x0C,  5 }, /* 0x28 Rocket Scorpion */
 		{ 0x0C,  9 }, /* 0x29 Baby Scorpion */
 		{ 0x14, 24 }, /* 0x2A Crab Brute */
 		{ 0x14, 12 }, /* 0x2B Crab Gunner */

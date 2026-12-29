@@ -502,14 +502,27 @@ WeaponType weaponTable[] =	{
 		// Vehicles using: Adam, and those he can fire his machine gun from, in Superhero mode with 2 weapon crystals
 		// Aliens using: none
 		{  2400,    28,     0,     5, 0x00004400,   131,     0,     0,   0, 175,   2,   0,   0,   0 },
-		// Name: weak alien rocket (Mod: MOD_WEAK_ROCKET_WEAPON, 0x79; the alien rocket with a third less damage)
+		// The next five are for Siberia's new aliens. 1312D0.c mixes their looks from the effects of other weapons.
+		// Name: firework (Mod: MOD_FIREWORK_WEAPON, 0x79)
 		// Vehicles using: none
 		// Aliens using: Rocket Scorpion (Siberia)
-		{ 12000,   113,   150,   740, 0x01213000,    98,     1,     0,   0,  65,  17,   0,  14,   0 },
-		// Name: weak big alien rocket (Mod: MOD_WEAK_BIG_ROCKET_WEAPON, 0x7A; the big alien rocket with a third less damage)
+		{ 12000,    28,    38,   185, 0x00213062,    98,     1,     0,   0,  65,  17,   0,  14,   0 },
+		// Name: plasma rocket (Mod: MOD_PLASMA_ROCKET_WEAPON, 0x7A)
 		// Vehicles using: none
 		// Aliens using: Rocket Scorpion (Siberia)
-		{ 12000,   160,   200,   550, 0x01213038,    97,     1,     0,   0,  60,  29,   0,  13,   0 }
+		{ 12000,    40,    50,   138, 0x00213062,    97,     1,     0,   0,  60,  29,   0,  13,   0 },
+		// Name: frost spinner (Mod: MOD_FROST_SPINNER_WEAPON, 0x7B)
+		// Vehicles using: none
+		// Aliens using: Frost Warrior (Siberia)
+		{  7500,   133,   100,   250, 0x00203065,   110,     0,     0,   0,  50,  29,   0,   0,   0 },
+		// Name: ice comet (Mod: MOD_ICE_COMET_WEAPON, 0x7C)
+		// Vehicles using: none
+		// Aliens using: Frost Warrior (Siberia)
+		{  3600,    53,     0,    10, 0x0020313D,   117,     0,     0,   0,  35,   4,   0, 128,   0 },
+		// Name: magma ball (Mod: MOD_MAGMA_BALL_WEAPON, 0x7D)
+		// Vehicles using: none
+		// Aliens using: Crab Brute (Siberia)
+		{  6000,   200,   300,   860, 0x00003061,    97,    40,   100,  20,  70,  18,   0,   0,   0 }
 	};
 
 /* Unknown, always zero. */

@@ -1498,8 +1498,8 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x21] */
-	/* Mod: "Frost Warrior", built from type 0x09. No armour. Fires laser bolts from far away and the
-	 * Warrior's green torpedoes up close */
+	/* Mod: "Frost Warrior", built from type 0x09. No armour. Fires ice comets from far away and frost
+	 * spinners up close */
 	{
 		0xC043998, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1512,12 +1512,12 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x21, /* weapon1 */
+		MOD_FROST_SPINNER_WEAPON, /* weapon1 */
 		0xFFD5, /* gun1X */
 		0x37, /* gun1Y */
 		0x69, /* gun1Z */
 		0x0, /* unk26 */
-		0x54, /* weapon2 */
+		MOD_ICE_COMET_WEAPON, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x64, /* gun2Z */
@@ -1542,7 +1542,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D9FE4_2BC414, /* onDeath */
-		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x22] */
 	{
@@ -1633,7 +1633,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D9FE4_2BC414, /* onDeath */
-		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x24] */
 	{
@@ -1815,37 +1815,37 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		ModFlierDeath, /* onDeath */
-		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
-	/* Mod: "Rocket Scorpion", built from type 0x0C. Fires small rockets close up and big ones from further away,
-	 * both with a third less damage than the usual alien rockets, as has its claw */
+	/* Mod: "Rocket Scorpion", built from type 0x0C. A tiny one, 5/16 of its size, on legs of its own. Fires
+	 * fireworks close up and plasma rockets from further away */
 	{
 		0xC0437F8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
-		0x9C40, /* collisionRadiusSquared */
-		0xC8, /* collisionRadius */
+		0x9C4, /* collisionRadiusSquared */
+		0x32, /* collisionRadius */
 		{ 0x00, 0x28 }, /* frontalArmour */
 		0x32, /* sideArmour */
 		0x32, /* rearArmour */
-		0x2BC, /* unk14 */
+		0xAF, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		MOD_WEAK_BIG_ROCKET_WEAPON, /* weapon1 */
+		MOD_PLASMA_ROCKET_WEAPON, /* weapon1 */
 		0x0, /* gun1X */
-		0xE1, /* gun1Y */
-		0xC8, /* gun1Z */
+		0x38, /* gun1Y */
+		0x32, /* gun1Z */
 		0x0, /* unk26 */
-		MOD_WEAK_ROCKET_WEAPON, /* weapon2 */
-		0xAD, /* gun2X */
-		0x2, /* gun2Y */
-		0x1AE, /* gun2Z */
+		MOD_FIREWORK_WEAPON, /* weapon2 */
+		0x2B, /* gun2X */
+		0x1, /* gun2Y */
+		0x6B, /* gun2Z */
 		0x7D00, /* mass */
-		0x98, /* unk34 */
-		0x98, /* unk36 */
+		0x26, /* unk34 */
+		0x26, /* unk36 */
 		0x146, /* collisionHeight */
-		0x12C, /* unk3A */
+		0x4B, /* unk3A */
 		0x800, /* maxAimPitch */
 		0xA, /* acceleration */
 		0x80, /* unk40 */
@@ -1853,16 +1853,16 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		(void *)D_8003ACF0_3B8F0, /* skeletonTemplate */
 		func_802D84B0_2BA8E0, /* unk48 */
 		(void *)func_800873A8_96358, /* unk4C */
-		0x07, /* walkerTypeIndex */
+		0x0B, /* walkerTypeIndex */
 		0x64, /* unk51 */
 		0xFF, /* unk52 */
 		0x00, /* unk53 */
 		0x3A043E, /* unk54 */
-		0x64, /* unk58 */
+		0x1F, /* unk58 */
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D923C_2BB66C, /* onDeath */
-		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x29] */
 	/* Mod: "Baby Scorpion", built from type 0x0C. A laser bolt replaces the big projectile, and it thumps up close */
@@ -1908,10 +1908,10 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x01, /* armourIndex */
 		0x00, /* pad5B */
 		func_802D923C_2BB66C, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2A] */
-	/* Mod: "Crab Brute", built from type 0x14 */
+	/* Mod: "Crab Brute", built from type 0x14. Fires magma balls */
 	{
 		0xC043AA8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1924,7 +1924,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x35, /* weapon1 */
+		MOD_MAGMA_BALL_WEAPON, /* weapon1 */
 		0x37, /* gun1X */
 		0x0, /* gun1Y */
 		0x5A, /* gun1Z */
@@ -1954,7 +1954,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		func_802DA7CC_2BCBFC, /* onDeath */
-		{ 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2B] */
 	/* Mod: "Crab Gunner", built from type 0x14 */
@@ -2047,7 +2047,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		ModVampireDeath, /* onDeath */
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2D] */
 	/* Mod: "Wasp", the unused flier model 0x0C043BE8 with a behaviour of its own (ModFlyingGunnerUpdate) */
@@ -2140,7 +2140,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xFF, /* armourIndex */
 		0x00, /* pad5B */
 		ModSiberiaQueenDeath, /* onDeath */
-		{ 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
+		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x2F] */
 	/* Mod: "Steel Drone", built from type 0x0E with the DoodleBug's body */

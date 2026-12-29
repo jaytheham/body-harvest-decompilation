@@ -172,9 +172,12 @@ typedef u8 Addr[];
 #define MOD_PISTOL_LASER_WEAPON 0x76 // looks like the wee laser (0xD)
 #define MOD_RIFLE_LASER_WEAPON 0x77 // looks like the huge laser (0x10)
 #define MOD_MONOPEDE_MACHINE_GUN_WEAPON 0x78 // looks like the Monopede's gun (0x70)
-// weaponTable entries after that: the alien rockets with a third less damage, for Siberia's Rocket Scorpion
-#define MOD_WEAK_ROCKET_WEAPON 0x79 // looks like the alien rocket (0x2E)
-#define MOD_WEAK_BIG_ROCKET_WEAPON 0x7A // looks like the big alien rocket (0x2F)
+// weaponTable entries after that: weapons for Siberia's new aliens, each its own mix of effects that other weapons have (1312D0.c)
+#define MOD_FIREWORK_WEAPON 0x79 // Rocket Scorpion: a small rocket that sheds sparks and bursts like a firework
+#define MOD_PLASMA_ROCKET_WEAPON 0x7A // Rocket Scorpion: a small rocket inside a green photon glow
+#define MOD_FROST_SPINNER_WEAPON 0x7B // Frost Warrior: the triple spinner in the colours of ice
+#define MOD_ICE_COMET_WEAPON 0x7C // Frost Warrior: a pale laser bolt with a white photon glow at its head
+#define MOD_MAGMA_BALL_WEAPON 0x7D // Crab Brute: a ball of fire that bends towards the player and sets the ground alight
 #define MOD_PLASMA_SHOTGUN_PELLETS 20 // rays per shot
 #define MOD_FLAMETHROWER_ANIM 10 // its weaponSelect value: Adam's firing animation (D_8013E45C_14D40C)
 #define MOD_FLAMETHROWER_START_AMMO 100 // ammo at the start of a level

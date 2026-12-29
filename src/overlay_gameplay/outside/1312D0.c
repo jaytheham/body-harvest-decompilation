@@ -337,7 +337,15 @@ Projectile *func_801226F8_1316A8(VehicleInstance *arg0, WeaponType *arg1, s16 ar
 	} else if (((s32)arg1->packedFlags >> 8) & 0x1000) {
 		entry->unk2E = CreatePhotonEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, (u8)((arg1->projectileEffectType * 0xC) + 0x1E), arg1->projectileEffectType, 0);
 	} else {
-		if ((entry->bulletType == 0x5C) || (entry->bulletType == MOD_WEAK_DISRUPTOR_WEAPON)) {
+		if (entry->bulletType == MOD_PLASMA_ROCKET_WEAPON) {
+			entry->unk2E = CreatePhotonEffect((s16)entry->unk0, (s16)entry->unk4, (s16)entry->unk8, 0x10, 1, 0);
+		} else if (entry->bulletType == MOD_ICE_COMET_WEAPON) {
+			entry->unk2E = CreatePhotonEffect((s16)entry->unk0, (s16)entry->unk4, (s16)entry->unk8, 0x14, 4, 0);
+		} else if (entry->bulletType == MOD_FROST_SPINNER_WEAPON) {
+			entry->unk2C = CreateTripleSpinner((s16)entry->unk0, (s16)entry->unk4, (s16)entry->unk8, 0x96, 0xE6, 0xFF);
+		} else if (entry->bulletType == MOD_MAGMA_BALL_WEAPON) {
+			entry->unk2C = CreateJetEngineExhaustEffect((s16)entry->unk0, (s16)entry->unk4, (s16)entry->unk8, 0x5A);
+		} else if ((entry->bulletType == 0x5C) || (entry->bulletType == MOD_WEAK_DISRUPTOR_WEAPON)) {
 			entry->unk2C = CreateLargeGlowingSparkEffect((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8);
 		} else if ((entry->bulletType == 0x5E) || (entry->bulletType == 0x6F)) {
 			entry->unk2C = CreateTripleSpinner((s16)(s32)entry->unk0, (s16)(s32)entry->unk4, (s16)(s32)entry->unk8, 0x78, 0xFA, 0xB4);
@@ -423,7 +431,8 @@ void func_801238DC_13288C(s16 arg0) {
 	if (D_801591A8 == 0) {
 		building = &weaponTable[buildingIndex];
 
-		if (((building->packedFlags >> 8) & 0x1000) || (buildingIndex == 0x5D)) {
+		if (((building->packedFlags >> 8) & 0x1000) || (buildingIndex == 0x5D) || (buildingIndex == MOD_PLASMA_ROCKET_WEAPON) ||
+			(buildingIndex == MOD_ICE_COMET_WEAPON)) {
 			KillPhotonEffect(D_8015EB90[arg0].unk2E);
 		}
 
@@ -437,6 +446,7 @@ void func_801238DC_13288C(s16 arg0) {
 				break;
 			case 4:
 			case 7:
+			case MOD_MAGMA_BALL_WEAPON - 0x5C:
 				KillFireBallEffect(D_8015EB90[arg0].unk2C);
 				break;
 			case 0:
@@ -445,6 +455,7 @@ void func_801238DC_13288C(s16 arg0) {
 				break;
 			case 2:
 			case 0x13:
+			case MOD_FROST_SPINNER_WEAPON - 0x5C:
 				KillTripleSpinner(D_8015EB90[arg0].unk2C);
 				break;
 			case 3:
@@ -794,6 +805,12 @@ void func_80124C40_133BF0(EntityInstance *arg0, s32 arg1, s16 arg2, s16 arg3)
   }
 }
 
+// Mod: the size of the small rockets, half of D_800311A0
+static Unk800311A0 smallRocketScale = { 0x20, 0x20, 0x20 };
+
+// Mod: the ice comet's trail
+static const ProjectileTrailColors iceTrailColors = { { 0x78, 0xDC, 0xFF }, { 0xFF, 0xFF, 0xFF }, { 0x64, 0xBE, 0xFF }, 0x5A, 0x28 };
+
 // DisplayBullets
 void func_80124D60_133D10(void) {
 	u8 framePadding[8];
@@ -838,7 +855,8 @@ void func_80124D60_133D10(void) {
 			sparkType = weaponEntry->projectileEffectType;
 
 			if ((gameplayMode == GAMEPLAY_MODE_NORMAL) || (gameplayMode == GAMEPLAY_MODE_LEVEL_ENDING) || (gameplayMode == GAMEPLAY_MODE_LEVEL_START_CUTSCENE) || (gameplayMode == GAMEPLAY_MODE_UNKB)) {
-				if ((weaponTable[bullet->bulletType].weaponFlags & 0x1000) || (bullet->bulletType == 0x5D)) {
+				if ((weaponTable[bullet->bulletType].weaponFlags & 0x1000) || (bullet->bulletType == 0x5D) || (bullet->bulletType == MOD_PLASMA_ROCKET_WEAPON) ||
+					(bullet->bulletType == MOD_ICE_COMET_WEAPON)) {
 					UpdatePhotonEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2E);
 				} else if ((weaponTable[bullet->bulletType].weaponFlags << 9) < 0) {
 					func_800D9B14_E8AC4((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
@@ -850,6 +868,7 @@ void func_80124D60_133D10(void) {
 							break;
 						case 0x5E:
 						case 0x6F:
+						case MOD_FROST_SPINNER_WEAPON:
 							UpdateTripleSpinner(bullet->unk2C, (s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8);
 							break;
 						case 0x61:
@@ -857,6 +876,7 @@ void func_80124D60_133D10(void) {
 							break;
 						case 0x60:
 						case 0x63:
+						case MOD_MAGMA_BALL_WEAPON:
 							UpdateFireBallEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
 							break;
 						case 0x5F:
@@ -864,6 +884,11 @@ void func_80124D60_133D10(void) {
 						case 0x68:
 						case 0x6C:
 							func_800D9B14_E8AC4((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, bullet->unk2C);
+							break;
+						case MOD_FIREWORK_WEAPON:
+							if (((D_80052A8C + i) % 3) == 0) {
+								CreateDirectionalSparksEffect((s16)bullet->unk0, (s16)bullet->unk4, (s16)bullet->unk8, 0, 0x7F, 0, 0x1E, 0xFF, 4, 8, 0xFF, 0xD2, 0x50);
+							}
 							break;
 						default:
 							break;
@@ -882,14 +907,16 @@ void func_80124D60_133D10(void) {
 				}
 
 				if (sparkType == 0x80) {
-					red = D_80140B44_14FAF4[bullet->bulletType - 0x54].bright.r;
-					green = D_80140B44_14FAF4[bullet->bulletType - 0x54].bright.g;
-					blue = D_80140B44_14FAF4[bullet->bulletType - 0x54].bright.b;
-					trailRed = D_80140B44_14FAF4[bullet->bulletType - 0x54].trail.r;
-					trailGreen = D_80140B44_14FAF4[bullet->bulletType - 0x54].trail.g;
-					trailBlue = D_80140B44_14FAF4[bullet->bulletType - 0x54].trail.b;
-					trailAlpha = D_80140B44_14FAF4[bullet->bulletType - 0x54].trailAlpha;
-					endAlpha = D_80140B44_14FAF4[bullet->bulletType - 0x54].endAlpha;
+					const ProjectileTrailColors *trail = (bullet->bulletType == MOD_ICE_COMET_WEAPON) ? &iceTrailColors : &D_80140B44_14FAF4[bullet->bulletType - 0x54]; // Mod
+
+					red = trail->bright.r;
+					green = trail->bright.g;
+					blue = trail->bright.b;
+					trailRed = trail->trail.r;
+					trailGreen = trail->trail.g;
+					trailBlue = trail->trail.b;
+					trailAlpha = trail->trailAlpha;
+					endAlpha = trail->endAlpha;
 
 					if ((D_80052A8C & 1) == 0) {
 						red = (red + 0x96 > 0xFF) ? 0xFF : red + 0x96;
@@ -968,7 +995,9 @@ void func_80124D60_133D10(void) {
 							D_80052B48.unk4 = 0;
 						}
 
-						func_800039D0_45D0(&D_80052B40, &D_80052B48, &D_800311A0, matrixCursor);
+						func_800039D0_45D0(&D_80052B40, &D_80052B48,
+							((bullet->bulletType == MOD_FIREWORK_WEAPON) || (bullet->bulletType == MOD_PLASMA_ROCKET_WEAPON)) ? &smallRocketScale : &D_800311A0,
+							matrixCursor);
 						gSPMatrix(displayListCursor++, K0_TO_PHYS(matrixCursor), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
 						matrixCursor++;
 						gSPDisplayList(displayListCursor++, D_80140AD8_14FA88[sparkType]);
@@ -2384,7 +2413,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 
 		} else if ((entry == &weaponTable[93]) || (entry == &weaponTable[32]) ||
 				   (entry == &weaponTable[33]) || (entry == &weaponTable[34]) ||
-				   (entry == &weaponTable[35])) {
+				   (entry == &weaponTable[35]) || (spE6 == MOD_FROST_SPINNER_WEAPON)) {
 			func_800DE9B8_ED968((s16)x, (s16)y, (s16)z, 0xC8);
 
 		} else if ((entry == &weaponTable[104]) || (entry == &weaponTable[102])) {
@@ -2394,8 +2423,8 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		} else if (spE6 == 0x67) {
 			func_80125CA0_134C50(x, y, z, arg2, arg3, arg4);
 
-		} else if ((spE6 == 0x2F) || (spE6 == 0x30) || (spE6 == 0x33) || (spE6 == MOD_WEAK_BIG_ROCKET_WEAPON)) {
-			func_800DF9C8_EE978((s16)x, (s16)y, (s16)z, 0x3C, 0, 0);
+		} else if ((spE6 == 0x2F) || (spE6 == 0x30) || (spE6 == 0x33) || (spE6 == MOD_PLASMA_ROCKET_WEAPON)) {
+			func_800DF9C8_EE978((s16)x, (s16)y, (s16)z, (spE6 == MOD_PLASMA_ROCKET_WEAPON) ? 0x13 : 0x3C, 0, 0);
 
 		} else if (spE6 == 0x24) {
 			func_800DF9C8_EE978((s16)x, (s16)y, (s16)z, 4, 0, 0);
@@ -2698,6 +2727,46 @@ void func_8012B21C_13A1CC(void) {
 	i = D_8015F9E4;
 	while (i--) {
 		func_801238DC_13288C((s16)i);
+	}
+}
+
+/* Mod: where the shots of Siberia's new aliens land. Explosions have 4 colours each. */
+static void ModSiberiaWeaponImpact(s32 weapon, s16 x, s16 y, s16 z, s16 groundY)
+{
+	static u8 fireworkColors[3][4][3] = {
+		{ { 0xFF, 0xFF, 0xC8 }, { 0xFF, 0x50, 0x50 }, { 0xC8, 0x1E, 0x32 }, { 0x64, 0x00, 0x14 } },
+		{ { 0xFF, 0xFF, 0xC8 }, { 0x50, 0xFF, 0x78 }, { 0x1E, 0xC8, 0x50 }, { 0x00, 0x64, 0x28 } },
+		{ { 0xFF, 0xFF, 0xC8 }, { 0xFF, 0xC8, 0x3C }, { 0xF0, 0x8C, 0x14 }, { 0x78, 0x3C, 0x00 } },
+	};
+	static u8 iceColors[4][3] = { { 0xFF, 0xFF, 0xFF }, { 0xC8, 0xF0, 0xFF }, { 0x82, 0xC8, 0xFF }, { 0x3C, 0x78, 0xC8 } };
+	static u8 magmaColors[4][3] = { { 0xFF, 0xF0, 0x78 }, { 0xFF, 0x8C, 0x14 }, { 0xD2, 0x32, 0x00 }, { 0x50, 0x0A, 0x00 } };
+	u8 *color;
+	s32 row;
+
+	switch (weapon) {
+	case MOD_FIREWORK_WEAPON:
+		row = func_800038E0_44E0() % 3;
+		color = fireworkColors[row][1];
+		func_800DF038_EDFE8(x, y + 5, z, 0x28, 0, (s8 *)fireworkColors[row]);
+		CreateDirectionalSparksEffect(x, y + 10, z, 0, 0x7F, 0, 0x64, 0xFF, 0x18, 0x14, color[0], color[1], color[2]);
+		break;
+	case MOD_PLASMA_ROCKET_WEAPON:
+		CreateLightningWithImpactBubbleEffect(x, y + 10, z, 0x50, 0x64, 0xFF, 0x64);
+		CreateDirectionalSparksEffect(x, y + 10, z, 0, 0x7F, 0, 0x50, 0xFF, 0xC, 0xC, 0x8C, 0xFF, 0x8C);
+		break;
+	case MOD_FROST_SPINNER_WEAPON:
+		CreateLightningWithImpactBubbleEffect(x, y + 10, z, 0xC8, 0xB4, 0xEB, 0xFF);
+		CreateDirectionalSparksEffect(x, y + 10, z, 0, 0x7F, 0, 0x78, 0xFF, 0x20, 0x16, 0xDC, 0xF5, 0xFF);
+		break;
+	case MOD_ICE_COMET_WEAPON:
+		func_800DF038_EDFE8(x, y + 5, z, 0x32, 0, (s8 *)iceColors);
+		CreateDirectionalSparksEffect(x, y + 10, z, 0, 0x7F, 0, 0x5A, 0xFF, 0x14, 0x12, 0xDC, 0xF5, 0xFF);
+		break;
+	case MOD_MAGMA_BALL_WEAPON:
+		func_800DF9C8_EE978(x, y + 5, z, 0xC8, 0, magmaColors);
+		CreateDirectionalSparksEffect(x, y + 10, z, 0, 0x7F, 0, 0x78, 0xFF, 0x18, 0x18, 0xFF, 0x96, 0x1E);
+		StartFireEffect(x, groundY, z, 0x78, 0x3C, 0xFF, 0x78, 0);
+		break;
 	}
 }
 
@@ -3158,8 +3227,6 @@ void func_8012B26C_13A21C(void)
 
             case 0x2E:
 
-            case MOD_WEAK_ROCKET_WEAPON:
-
             case 0x31:
 
             case 0x34:
@@ -3177,8 +3244,6 @@ void func_8012B26C_13A21C(void)
             case 0x29:
 
             case 0x2F:
-
-            case MOD_WEAK_BIG_ROCKET_WEAPON:
 
             case 0x30:
 
@@ -3212,6 +3277,18 @@ void func_8012B26C_13A21C(void)
 
             case 0x5D:
               CreateLightningWithImpactBubbleEffect((s16) projectile->unk0, (s16) (projectile->unk4 + 10.0f), (s16) projectile->unk8, 0x96, 0xFF, 0x96, 0xFF);
+              break;
+
+            case MOD_FIREWORK_WEAPON:
+
+            case MOD_PLASMA_ROCKET_WEAPON:
+
+            case MOD_FROST_SPINNER_WEAPON:
+
+            case MOD_ICE_COMET_WEAPON:
+
+            case MOD_MAGMA_BALL_WEAPON:
+              ModSiberiaWeaponImpact(projectile->bulletType, (s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, groundY);
               break;
 
             case MOD_BLOOD_WEAPON:

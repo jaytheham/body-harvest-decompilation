@@ -1832,9 +1832,9 @@ void func_802D8120_2BA550(u8 arg0, s16 arg1, s16 arg2) {
 #define MOD_BABY_SCORPION 0x29
 #define MOD_THUMP_WEAPON 0x3C /* weaponTable entry */
 
-/* Mod: the Rocket Scorpion's claw does a third less damage than the Scorpion's (250) */
+/* Mod: the Rocket Scorpion is small, so its claw does much less damage than the Scorpion's (250) and barely pushes */
 #define MOD_ROCKET_SCORPION 0x28
-#define MOD_ROCKET_SCORPION_CLAW_DAMAGE 167
+#define MOD_ROCKET_SCORPION_CLAW_DAMAGE 42
 
 // helper func only one call thru scorpion3's updates func
 void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
@@ -1884,7 +1884,7 @@ void func_802D81C0_2BA5F0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 a
 					} else {
 						func_80122524_1314D4(D_80052B34, (alien->typeIndex == MOD_ROCKET_SCORPION) ? MOD_ROCKET_SCORPION_CLAW_DAMAGE : weaponTable[61].baseDamage * 2,
 							alien->positionX, alien->positionZ);
-						func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, 200.0f);
+						func_80102DDC_111D8C(D_80052B34, (s16)(alien->facing - 0x6000), 0, (alien->typeIndex == MOD_ROCKET_SCORPION) ? 50.0f : 200.0f);
 					}
 				}
 			}
@@ -1974,7 +1974,7 @@ void func_802D84B0_2BA8E0(u8 arg0) {
 						if (func_800871CC_9617C(arg0, 1, 0x50) != 0) {
 							// Mod: the alien rocket hits much harder than the Scorpion's own shots, so it fires more slowly:
 							// with the tail lowering and rising again between shots, 11 frames here is about 1.3 rockets a second
-							alienInstances[arg0].unk1E = (alienTypes[alienInstances[arg0].typeIndex].weapon2 == MOD_WEAK_ROCKET_WEAPON) ? 11 : 3;
+							alienInstances[arg0].unk1E = (alienTypes[alienInstances[arg0].typeIndex].weapon2 == MOD_FIREWORK_WEAPON) ? 11 : 3;
 							alienInstances[arg0].animCounter = 0;
 						}
 					}
