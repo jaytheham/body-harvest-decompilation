@@ -26,13 +26,15 @@ static s32 IsOutdoorGameplayFrame(void) {
 	return (D_80052ACA == NORMAL_GAMEPLAY || D_80052ACA == GAME_PHASE_BOSS) && gameplayMode == GAMEPLAY_MODE_NORMAL;
 }
 
-/* The outdoor framebuffers with an Expansion Pak. Menus and indoor scenes use two of them. */
+/* Menus and standard-resolution interiors use two of the three Expansion Pak framebuffers. */
 static void *const expansionFramebuffers[] = {
 	(void *)EXPANSION_FRAMEBUFFER_A, (void *)EXPANSION_FRAMEBUFFER_B, (void *)EXPANSION_FRAMEBUFFER_C,
 };
 
 static s32 CanUseThirdFramebuffer(void) {
-	return IsHiresAvailable() && IsOutdoorGameplayFrame();
+	/* A hi-res interior can miss its two-field deadline if the next draw has to wait for a pending swap. */
+	return IsHiresAvailable() &&
+		   (IsOutdoorGameplayFrame() || (gameplayMode == GAMEPLAY_MODE_INSIDE && hiresMode != 0));
 }
 
 /*
@@ -533,7 +535,7 @@ void func_8000F478_10078(BhGfxTask *arg0) {
 	if (lineTask != NULL) {
 		osSendMesg(osScGetCmdQ(&scheduler), (OSMesg)lineTask, 1);
 	}
-	if (IsOutdoorGameplayFrame()) {
+	if (frameHasFreeFramebuffer || IsOutdoorGameplayFrame()) {
 		osScNotifyTaskReady(&scheduler);
 	}
 }
@@ -691,7 +693,7 @@ void func_8000F6B0_102B0(void *arg0) {
 					D_8005BB48[taskIndex] = (s32)buffer;
 				}
 				frameHasFreeFramebuffer = useThirdFramebuffer;
-				/* An outdoor frame that starts a retrace late makes the next one due that much earlier, so that the
+				/* A buffered frame that starts a retrace late makes the next one due that much earlier, so that the
 				 * average stays at the cap when long and short frames take turns. */
 				retraceCount = (useThirdFramebuffer && retraceCount > retraceInterval) ? 1 : 0;
 				func_8000F368_FF68();
@@ -741,7 +743,7 @@ void func_8000F6B0_102B0(void *arg0) {
 				osViSetYScale(videoInterfaceYScale);
 				D_8006809C--;
 			}
-			/* An outdoor frame that is due may have been waiting for this task. Start it now rather than at the
+			/* A buffered frame that is due may have been waiting for this task. Start it now rather than at the
 			 * next retrace. */
 			if (CanUseThirdFramebuffer()) {
 				goto startFrame;

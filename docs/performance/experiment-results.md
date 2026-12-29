@@ -1026,3 +1026,31 @@ Reversing the CPU and graphics times took width down to 320. Terrain can reduce 
 work, so it can still step down under graphics load when width is fixed or at minimum.
 The 3 ms CPU margin and proportional graphics cost for an extra 80 pixels are estimates.
 These checks measure controller decisions only. Console frame rates and visual stability remain untested.
+
+### Control - How many decorations fit (ares, NTSC, Greece)
+A temporary build gave every 4x4-tile chunk the same number of decoration models, in Greece's own mix, and raised the 150 live slots to 25 times that number. The slots and the decorations' display list were in spare Expansion Pak memory. 320x240, 1x terrain, 155 updates of walking; no code landed.\
+Each live decoration adds about 0.060 ms of graphics task time and 0.009 ms of CPU preparation. ares does not time the RDP, so the console's cost will be higher.
+
+| Live decorations | FPS | CPU ms/frame | Graphics ms/frame |
+|---|---|---|---|
+| 0 | 20.0 | 23.0 | 5.8 |
+| 150 | 20.0 | 23.0 | 13.2 |
+| 300 | 20.0 | 23.8 | 23.3 |
+| 600 | 20.0 | 25.7 | 41.4 |
+| 700 | 20.0 | 26.3 | 46.1 |
+| 800 | 18.4 | 26.7 | 54.4 |
+| 1000 | 15.3 | 29.3 | 65.7 |
+| 1600 | 10.0 | 36.9 | 100.8 |
+
+Skipping tiles outside the view (`IsRectangleVisibleFromCamera`) at 800 cut graphics time to 42.0 ms and held 20 FPS, for 3.2 ms more CPU. With 1400 or more, `QueueVehicleCollisionEvent` overflowed its 8 entries (`D_80158F98`) and the game thread crashed; the figures for those counts are with the queue capped.
+
+### Hi-res indoor frame scheduling (host checks)
+
+Hi-res interiors now use the existing third framebuffer and wake the scheduler on submission.
+With two buffers a pending swap blocks the next draw until retrace. The new path can draw into
+a free image during that wait. The indoor interval remains two fields.
+
+A temporary host harness exercised FindFreeFramebuffer and __scTaskReady with all 27 combinations
+of current image, queued image and other task slot at each of the five widths. All 135 checks passed,
+including waiting when no image was free. US and EU builds passed. The effect on indoor frame pacing
+has not been measured on the console.
