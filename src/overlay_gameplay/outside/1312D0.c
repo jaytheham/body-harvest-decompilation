@@ -31,7 +31,7 @@
 /* ---- Mod: flamethrower (item MOD_FLAMETHROWER_ITEM, weaponTable entry MOD_FLAMETHROWER_WEAPON) ---- */
 #define FLAME_JET_SPEED 32 // units a frame; a flame particle lives about 25 frames, so this sets the reach
 #define FLAME_JET_KEEPALIVE_FRAMES 4 // stop the stream this many frames after the last shot
-#define BURN_DURATION_MS 5000
+#define BURN_DURATION_MS 6500
 #define BURN_TICK_MS 250
 #define BURN_MAX_TICK_DAMAGE 4 // damage of a tick at full size; scales down to 1 as the fire shrinks
 #define BURN_UPGRADED_MAX_TICK_DAMAGE 6 // the same with the weapon crystal upgrade (ModIsFlamethrowerUpgraded)
@@ -4009,7 +4009,7 @@ void UpdateFlamethrower(void) {
 	AlienInstance *alien;
 	s32 radius;
 
-	// Burns run on play time, not frames, so they last 5 seconds at any frame rate (and pause with the game).
+	// Burns run on play time, not frames, so they last BURN_DURATION_MS at any frame rate (and pause with the game).
 	now = D_80052A90;
 	if (now < flameLastPlayTime) {
 		elapsedMs = 0;
