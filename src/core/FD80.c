@@ -1151,10 +1151,13 @@ void SwapToRenderedImage(void *image) {
 	__osRestoreInt(saveMask);
 }
 
-// Rectangle coordinates are two 12-bit fields in quarter pixels, x then y. Scale each separately.
+/* Rectangle coordinates are unsigned 12-bit fields in quarter pixels. HUD panels sliding off the left
+ * edge encode negative positions near 0xFFF. Saturate after scaling so they can't wrap back on screen. */
 static u32 ScaleRectWord(u32 word, const HiresSize *size) {
-	return (word & 0xFF000000) | ((HIRES_X((word >> 12) & 0xFFF, size->width) & 0xFFF) << 12) |
-		   (HIRES_Y(word & 0xFFF, size->height) & 0xFFF);
+	u32 x = HIRES_X((word >> 12) & 0xFFF, size->width);
+	u32 y = HIRES_Y(word & 0xFFF, size->height);
+
+	return (word & 0xFF000000) | (MIN(x, 0xFFF) << 12) | MIN(y, 0xFFF);
 }
 
 // Fill mode includes the far corner's pixel: keep the far edge after the last covered pixel.
@@ -1162,8 +1165,9 @@ static u32 ScaleFillCornerWord(u32 word, const HiresSize *size) {
 	u32 x = ((word >> 12) & 0xFFF) >> 2;
 	u32 y = (word & 0xFFF) >> 2;
 
-	return (word & 0xFF000000) | (((HIRES_X(x + 1, size->width) - 1) & 0x3FF) << 14) |
-		   (((HIRES_Y(y + 1, size->height) - 1) & 0x3FF) << 2);
+	x = HIRES_X(x + 1, size->width) - 1;
+	y = HIRES_Y(y + 1, size->height) - 1;
+	return (word & 0xFF000000) | (MIN(x, 0x3FF) << 14) | (MIN(y, 0x3FF) << 2);
 }
 
 static void ScaleDisplayListToHires(Gfx *gfx, Gfx *end, s32 mode, u32 depthImage) {
