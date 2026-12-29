@@ -920,6 +920,12 @@ void InitActiveHuman(s32 arg0) {
 	}
 }
 
+// Mod: whether the player is under the water of the lake in Siberia's stage 3. The Vampire dives after him there.
+s32 ModPlayerIsInSiberiaLake(void)
+{
+	return (currentLevel == LEVEL_SIBERIA) && (currentShieldWallIndex == 2) && (D_80052B34->positionY < waterLevel);
+}
+
 // US func_80079F08_88EB8 (src: EXE, high)
 // EU func_80079F38_89A18
 s32 SetActiveObjectYPos(s32 arg0) {
@@ -955,7 +961,8 @@ s32 SetActiveObjectYPos(s32 arg0) {
 		}
 
 		if (alienTypes[typeIndex].flags & 0x81) {
-			if ((currentLevel != LEVEL_SIBERIA) || (typeIndex != ALIEN_SIBERIA_SHARK)) {
+			if ((currentLevel != LEVEL_SIBERIA) ||
+				((typeIndex != ALIEN_SIBERIA_SHARK) && ((typeIndex != ALIEN_SIBERIA_VAMPIRE) || !ModPlayerIsInSiberiaLake()))) {
 				if (floorY < waterLevel) {
 					floorY = (s16) waterLevel;
 				}

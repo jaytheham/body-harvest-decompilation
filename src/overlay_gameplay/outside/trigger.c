@@ -414,9 +414,20 @@ s32 ModCanGetWaveExtra(u8 type)
 	return 1;
 }
 
-// Mod (Superhero): the type of a wave member's extra alien: a random one of the level's new alien types, or a copy of the
+// Mod (Superhero): whether extra aliens in this stage (counted from 0) of the level may be of this type: any of the level's
+// new alien types, but in Siberia's stage 3, the one under water, only the Crab Gunner and the Vampire. (The Crab Brute's
+// magma balls go out in water.)
+static s32 ModCanBeWaveExtra(u8 type, u8 stage)
+{
+	if ((currentLevel == LEVEL_SIBERIA) && (stage == 2)) {
+		return (type == ALIEN_SIBERIA_CRAB_GUNNER) || (type == ALIEN_SIBERIA_VAMPIRE);
+	}
+	return ModIsNewAlienType(type);
+}
+
+// Mod (Superhero): the type of a wave member's extra alien: a random one of those allowed in its stage, or a copy of the
 // wave member on levels that have none
-static u8 ModPickExtraWaveAlienType(u8 type)
+static u8 ModPickExtraWaveAlienType(u8 type, u8 stage)
 {
 	u8 newType;
 	s32 count;
@@ -424,7 +435,7 @@ static u8 ModPickExtraWaveAlienType(u8 type)
 
 	count = 0;
 	for (newType = 0; newType < 0x30; newType++) {
-		if (ModIsNewAlienType(newType)) {
+		if (ModCanBeWaveExtra(newType, stage)) {
 			count++;
 		}
 	}
@@ -433,7 +444,7 @@ static u8 ModPickExtraWaveAlienType(u8 type)
 	}
 	pick = func_800038E0_44E0() % count;
 	for (newType = 0; newType < 0x30; newType++) {
-		if (ModIsNewAlienType(newType)) {
+		if (ModCanBeWaveExtra(newType, stage)) {
 			if (pick == 0) {
 				break;
 			}
@@ -456,7 +467,7 @@ static void ModSuperheroMaybeAddWaveExtra(u8 type, u8 original, u8 leaderId, u8 
 	if ((func_800038E0_44E0() % 400) >= (95 + 25 * currentLevel + 40 * beaconsDeployed)) { // out of 400, for the quarter percents
 		return;
 	}
-	extra = func_8007956C_8851C(ModPickExtraWaveAlienType(type));
+	extra = func_8007956C_8851C(ModPickExtraWaveAlienType(type, alienInstances[original].stage));
 	if (extra == 0xFF) {
 		return;
 	}

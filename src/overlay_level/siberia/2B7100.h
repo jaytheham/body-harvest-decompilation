@@ -153,7 +153,6 @@ void ModFlierDeath(u8 arg0); // Mod
 void ModSiberiaQueenDeath(u8 arg0); // Mod
 
 /* Mod: the Vampire */
-#define MOD_SIBERIA_VAMPIRE 0x2C // its alien type
 extern Gfx modVampireNoModel[];
 void ModVampireUpdate(u8 arg0);
 void ModVampireDeath(u8 arg0);

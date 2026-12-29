@@ -212,6 +212,8 @@ typedef u8 Addr[];
 #define ALIEN_SIBERIA_SHARK 7
 #define ALIEN_SIBERIA_BEELZEBUB 0x1B
 #define ALIEN_SIBERIA_BEELZEBUB_TAIL 0x1C
+#define ALIEN_SIBERIA_CRAB_GUNNER 0x2B // Mod: built from the CrabThug
+#define ALIEN_SIBERIA_VAMPIRE 0x2C // Mod: built from Beelzebub's right arm
 
 #define ALIEN_COMET_TOMEGATHERION 0x1B
 #define ALIEN_COMET_TOMEGATHERION_RIGHT_ARM_1 0x1D

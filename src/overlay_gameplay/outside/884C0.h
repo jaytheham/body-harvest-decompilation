@@ -41,6 +41,7 @@ void FreeActiveObjectComponentTree(s32 arg0);
 s32 AddActiveObject(s32 arg0);
 void func_800797A4_88754(s32 arg0, u8 arg1);
 s32 SetActiveObjectYPos(s32 arg0);
+s32 ModPlayerIsInSiberiaLake(void);
 void func_8007E980_8D930(AlienInstance *arg0, s16 arg1, s16 arg2);
 s32 ResolveAlienCollisions(u8, u8, u8);
 s32 func_8007EB74_8DB24(AlienInstance *, AlienInstance *);

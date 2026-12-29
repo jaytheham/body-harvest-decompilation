@@ -4879,6 +4879,7 @@ void ModFlierDeath(u8 arg0) {
 
 #define VAMPIRE_HEIGHT 0x78
 #define VAMPIRE_CLIMB 6
+#define VAMPIRE_DEPTH 0x50 /* under water it stays at least this far below the surface */
 #define VAMPIRE_DARKEN 3 /* its colours are divided by this */
 #define VAMPIRE_NEAR 0x15E /* it comes no closer than this */
 #define VAMPIRE_DRAIN_RANGE 0x384
@@ -4942,7 +4943,7 @@ static void LoadVampireModel(void)
 		osWritebackDCache(textures, VAMPIRE_TEXTURES_SIZE + VAMPIRE_VERTICES_SIZE);
 		sVampireList = (u8 *)command;
 	}
-	alienTypes[MOD_SIBERIA_VAMPIRE].modelDL = (s32)sVampireList;
+	alienTypes[ALIEN_SIBERIA_VAMPIRE].modelDL = (s32)sVampireList;
 }
 
 /* Blood flies from the player to the Vampire: pale mist if blood is turned off in the options */
@@ -4979,8 +4980,27 @@ static void CreateVampireBlood(AlienInstance *vampire, s16 x, s16 y, s16 z)
 	}
 }
 
-/* Mod: behaviour of the Vampire. It floats slowly at the player. While he is near and nothing is between them, it drains
- * his blood (or his vehicle's health) and heals itself with it. */
+/* The height the Vampire floats at under water: above the lake bed here and up to a tile ahead, and no lower than above
+ * the player, as over land */
+static s32 GetVampireSwimHeight(AlienInstance *vampire, s32 playerY)
+{
+	s32 highest = playerY;
+	s32 ground;
+	s32 i;
+
+	for (i = 0; i <= 4; i++) {
+		ground = GetTerrainHeightFixed(vampire->positionX + ((coss((u16)vampire->direction) * (i * 64)) >> 15),
+			vampire->positionZ + ((sins((u16)vampire->direction) * (i * 64)) >> 15)) >> 8;
+		if (ground > highest) {
+			highest = ground;
+		}
+	}
+	highest += VAMPIRE_HEIGHT;
+	return (highest > waterLevel - VAMPIRE_DEPTH) ? waterLevel - VAMPIRE_DEPTH : highest;
+}
+
+/* Mod: behaviour of the Vampire. It floats slowly at the player, and dives after him in the lake of stage 3. While he
+ * is near and nothing is between them, it drains his blood (or his vehicle's health) and heals itself with it. */
 void ModVampireUpdate(u8 arg0)
 {
 	AlienInstance *vampire = &alienInstances[arg0];
@@ -5009,8 +5029,9 @@ void ModVampireUpdate(u8 arg0)
 	if (ground < waterLevel) {
 		ground = waterLevel;
 	}
-	height = ground + func_8008E524_9D4D4(arg0, VAMPIRE_HEIGHT, 4) + ((sins((u16)((D_80052A8C + arg0 * 7) * 0x380)) * 30) >> 15) -
-		vampire->positionY;
+	height = ModPlayerIsInSiberiaLake() ? GetVampireSwimHeight(vampire, player->positionY) :
+		ground + func_8008E524_9D4D4(arg0, VAMPIRE_HEIGHT, 4);
+	height += ((sins((u16)((D_80052A8C + arg0 * 7) * 0x380)) * 30) >> 15) - vampire->positionY;
 	if (height > VAMPIRE_CLIMB) {
 		height = VAMPIRE_CLIMB;
 	} else if (height < -VAMPIRE_CLIMB) {
