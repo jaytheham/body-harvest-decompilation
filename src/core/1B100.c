@@ -252,6 +252,12 @@ MessageEntry D_800344B0_350B0[] = {
 	{0, (u8 *)"Ce v\351hicule est en panne"},
 	{0, (u8 *)"Dieser Fahrzeug hat eine Panne"},
 	{0, (u8 *)"Flamethrower"}, // Mod: MOD_MESSAGE_FLAMETHROWER (0xF2)
+	{0, (u8 *)"Laser Pistol"}, // Mod: MOD_MESSAGE_LASER_PISTOL (0xF3)
+	{0, (u8 *)"Plasma Shotgun"}, // Mod: MOD_MESSAGE_PLASMA_SHOTGUN (0xF4)
+	{0, (u8 *)"Laser Rifle"}, // Mod: MOD_MESSAGE_LASER_RIFLE (0xF5)
+	{0, (u8 *)"Gatling Gun"}, // Mod: MOD_MESSAGE_GATLING_GUN (0xF6)
+	{0, (u8 *)"Homing Missiles"}, // Mod: MOD_MESSAGE_HOMING_MISSILES (0xF7)
+	{0, (u8 *)"Incinerator"}, // Mod: MOD_MESSAGE_INCINERATOR (0xF8)
 };
 
 /* French message table. */

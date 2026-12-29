@@ -177,6 +177,13 @@ typedef u8 Addr[];
 #define MOD_FLAMETHROWER_START_AMMO 100 // ammo at the start of a level
 #define MOD_FLAMETHROWER_FUEL_AMMO 100 // ammo added by each fuel pickup
 #define MOD_MESSAGE_FLAMETHROWER 0xF2 // its name in the message table (D_800344B0_350B0), shown when it's selected
+// names of the weapons that weapon crystals have upgraded (Superhero), after it in the message table
+#define MOD_MESSAGE_LASER_PISTOL 0xF3
+#define MOD_MESSAGE_PLASMA_SHOTGUN 0xF4
+#define MOD_MESSAGE_LASER_RIFLE 0xF5
+#define MOD_MESSAGE_GATLING_GUN 0xF6
+#define MOD_MESSAGE_HOMING_MISSILES 0xF7
+#define MOD_MESSAGE_INCINERATOR 0xF8
 #define MOD_FLAMETHROWER_FRAMES_PER_AMMO 3 // it fires every frame the trigger is held; one ammo per this many frames
 
 // Shared alien checks use these slots regardless of the active level.

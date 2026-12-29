@@ -66,15 +66,16 @@ typedef struct ModWeaponUpgrade {
 	u8 baseWeapon; // the weaponTable entry it normally fires
 	u8 crystals; // crystals needed for the upgrade
 	u8 upgradedWeapon;
+	u8 message; // the upgraded weapon's name in the message table (D_800344B0_350B0)
 } ModWeaponUpgrade;
 
 // Indexed by item - MOD_FIRST_UPGRADED_ITEM
 static ModWeaponUpgrade sModWeaponUpgrades[] = {
-	{ 1, 1, MOD_PISTOL_LASER_WEAPON }, // pistol: wee laser with twice the pistol's damage
-	{ 2, 2, MOD_PLASMA_SHOTGUN_WEAPON }, // shotgun: plasma shotgun
-	{ 3, 3, MOD_RIFLE_LASER_WEAPON }, // rifle: huge laser with twice the rifle's damage
-	{ 4, 2, MOD_MONOPEDE_MACHINE_GUN_WEAPON }, // machine gun: the Monopede's gun with twice the machine gun's damage
-	{ 0x29, 3, 109 }, // rocket launcher: the Alpha I's laser missiles
+	{ 1, 1, MOD_PISTOL_LASER_WEAPON, MOD_MESSAGE_LASER_PISTOL }, // pistol: wee laser with twice the pistol's damage
+	{ 2, 2, MOD_PLASMA_SHOTGUN_WEAPON, MOD_MESSAGE_PLASMA_SHOTGUN }, // shotgun: plasma shotgun
+	{ 3, 3, MOD_RIFLE_LASER_WEAPON, MOD_MESSAGE_LASER_RIFLE }, // rifle: huge laser with twice the rifle's damage
+	{ 4, 2, MOD_MONOPEDE_MACHINE_GUN_WEAPON, MOD_MESSAGE_GATLING_GUN }, // machine gun: the Monopede's gun with twice the machine gun's damage
+	{ 0x29, 3, 109, MOD_MESSAGE_HOMING_MISSILES }, // rocket launcher: the Alpha I's laser missiles
 };
 
 static s32 ModGetWeaponCrystals(void) {
@@ -730,8 +731,14 @@ void func_8013B054_14A004(void) {
 	} else {
 		D_801601D8 = vehicleTypes[D_80052B34->typeIndex].weapon1 + 0x18;
 	}
-	// Mod (Superhero): weapons upgraded by crystals keep their own names
 	item = weaponSlots[inventorySelect];
+	// Mod (Superhero): weapons upgraded by crystals have names of their own, in English only
+	if (ModIsItemUpgraded(item)) {
+		D_801601D8 = (item == MOD_FLAMETHROWER_ITEM) ? MOD_MESSAGE_INCINERATOR
+			: sModWeaponUpgrades[item - MOD_FIRST_UPGRADED_ITEM].message;
+		return;
+	}
+	// The Snuffle cheat's weapons go by the names of the ones they replaced
 	if ((ModGetWeaponCrystals() > 0) && (item >= MOD_FIRST_UPGRADED_ITEM) && (item <= MOD_LAST_UPGRADED_ITEM)) {
 		D_801601D8 = sModWeaponUpgrades[item - MOD_FIRST_UPGRADED_ITEM].baseWeapon + 0x18;
 	}
