@@ -142,8 +142,8 @@ extern u8 D_800431C8;
 #define DISPLAY_SETTING_STICK_CURVE_MASK 0xE0
 #define DISPLAY_SETTING_TERRAIN_3X 0x100 /* Modifier for the extended terrain setting */
 #define DISPLAY_SETTING_HIRES_SIZE_SHIFT 9
-#define DISPLAY_SETTING_HIRES_SIZE_MASK 0x600 /* Hi-res width: 0 = 480, 1 = 640 */
-#define DISPLAY_SETTING_TERRAIN_ADAPTIVE 0x800 /* With TERRAIN_2X: UpdateAdaptiveRenderDistance picks 1x to 3x */
+#define DISPLAY_SETTING_HIRES_SIZE_MASK 0x600 /* Hi-res width: 0 = 480, 1 = 640, 2 = adaptive */
+#define DISPLAY_SETTING_TERRAIN_ADAPTIVE 0x800 /* With TERRAIN_2X: UpdateAdaptiveDisplaySettings picks 1x to 3x */
 #define DISPLAY_SETTINGS_MASK (DISPLAY_SETTING_ANTIALIAS_OFF | DISPLAY_SETTING_DITHER_OFF | \
                                DISPLAY_SETTING_WIDESCREEN | DISPLAY_SETTING_HIRES | DISPLAY_SETTING_TERRAIN_2X | \
                                DISPLAY_SETTING_STICK_CURVE_MASK)

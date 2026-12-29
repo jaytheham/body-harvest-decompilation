@@ -40,7 +40,10 @@ s32 GetTerrainDistanceSetting(void);
 #define EXPANSION_FRAMEBUFFER_B 0x80700000
 #define EXPANSION_FRAMEBUFFER_C 0x80680000
 
-/* Hi-res modes with an Expansion Pak (pause menu option): 480x280 and 640x280 on PAL, 480x240 and 640x240 on NTSC. */
+/* The saved menu choice is independent of the width being rendered. */
+#define RESOLUTION_ADAPTIVE 3
+#define HIRES_SIZE_COUNT 5
+extern s32 hiresMode; /* 0 for retail, 1 through HIRES_SIZE_COUNT for 320 to 640 in steps of 80 */
 s32 IsHiresAvailable(void);
 s32 GetHiresSetting(void);
 void CycleResolution(void);

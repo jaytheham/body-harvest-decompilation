@@ -870,7 +870,7 @@ void doOutsideGameplayLoop(void)
 	{
 		UpdateLevelTimer(0);
 		osRecvMesg(&frameStartMesgQueue, &D_80068038, OS_MESG_BLOCK);
-		UpdateAdaptiveRenderDistance();
+		UpdateAdaptiveDisplaySettings();
 #ifdef BOOT_TO_BOSS
 		BossBenchmarkInput();
 #endif

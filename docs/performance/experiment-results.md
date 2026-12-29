@@ -1013,3 +1013,16 @@ Buffers dropped in ares, with 0.5 ms added to each audio task to be nearer to th
 | Greece boss, 28 s | 0 (381) | 2 (562) | 0 (444) |
 
 With 2 ms added there are still none in either. RSP audio time stays at 3.18 ms per field in the demo, against 3.37 ms before whole chunks. Not measured on the console, and the instruction cache layout was not searched again.
+
+### Adaptive resolution and terrain distance (simulated timings)
+
+A temporary host harness ran the controller from CFE30.c with synthetic CPU, graphics and frame times.
+Eight cases passed at each of the NTSC and PAL frame budgets. The checks covered all four fixed/adaptive
+combinations, pause, recovery after overload, independent retry delays in both directions, and 240,000
+randomized frames per region checking bounds, fixed settings and at most one step per frame.
+
+With 95 ms frames, 90 ms CPU and 25 ms graphics, adaptive width stayed at 640 with fixed terrain.
+Reversing the CPU and graphics times took width down to 320. Terrain can reduce both CPU and graphics
+work, so it can still step down under graphics load when width is fixed or at minimum.
+The 3 ms CPU margin and proportional graphics cost for an extra 80 pixels are estimates.
+These checks measure controller decisions only. Console frame rates and visual stability remain untested.

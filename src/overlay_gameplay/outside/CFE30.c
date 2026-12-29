@@ -13959,69 +13959,101 @@ void DrawUnhiddenArenaTerrain(TerrainDrawQueue *queue, Vtx *vertices) {
 }
 
 /*
- * The pause menu's adaptive render distance: draw at 3x, and step down to 2x and then 1x when the frame rate falls more than
- * 20% below the cap (OUTDOOR_FRAME_INTERVAL). Called at the start of a frame, before anything uses the distance.
- *
- * At the cap the frame rate doesn't show how much time is left, so going back up depends on the measured CPU and graphics
- * times: both need ADAPTIVE_RAISE_ROOM to spare, about what a step costs. gfxTaskLatency won't do for the graphics time,
- * because it includes waiting for the graphics thread, which is busy while the CPU prepares the next frame. If a raised
- * distance soon has to drop again, the wait before the next try doubles, so that it doesn't keep switching.
+ * Measure both settings over the same outdoor frames. Change only one per window so the next measurement
+ * reflects that step. Each setting backs off independently if a raise has to be undone soon afterwards.
  */
 #define ADAPTIVE_WINDOW_FRAMES 12
-#define ADAPTIVE_SETTLE_FRAMES 4 /* not counted after a change, which reloads the terrain, or after another mode */
-#define ADAPTIVE_RAISE_WAIT 60 /* fewest frames between a change and the next raise */
+#define ADAPTIVE_SETTLE_FRAMES 4
+#define ADAPTIVE_RAISE_WAIT 60
 #define ADAPTIVE_MAX_WAIT_DOUBLINGS 3
-#define ADAPTIVE_FAILED_RAISE_FRAMES 200 /* a drop this soon after a raise means that the raise didn't work out */
-#define ADAPTIVE_RAISE_ROOM ((s32)OS_USEC_TO_CYCLES(7000))
+#define ADAPTIVE_FAILED_RAISE_FRAMES 200
+#define DISTANCE_RAISE_ROOM ((s32)OS_USEC_TO_CYCLES(7000))
+#define WIDTH_CPU_ROOM ((s32)OS_USEC_TO_CYCLES(3000))
 
-void UpdateAdaptiveRenderDistance(void) {
+typedef struct AdaptiveRecovery {
+	s32 framesSinceChange;
+	s32 raisedLast;
+	s32 waitDoublings;
+} AdaptiveRecovery;
+
+static s32 CanRaiseSetting(AdaptiveRecovery *recovery) {
+	return recovery->framesSinceChange >= (ADAPTIVE_RAISE_WAIT << recovery->waitDoublings);
+}
+
+static void StepAdaptiveSetting(AdaptiveRecovery *recovery, s32 *setting, s32 step) {
+	if (step < 0) {
+		if (!recovery->raisedLast || recovery->framesSinceChange >= ADAPTIVE_FAILED_RAISE_FRAMES) {
+			recovery->waitDoublings = 0;
+		} else if (recovery->waitDoublings < ADAPTIVE_MAX_WAIT_DOUBLINGS) {
+			recovery->waitDoublings++;
+		}
+	}
+	recovery->raisedLast = step > 0;
+	recovery->framesSinceChange = 0;
+	*setting += step;
+}
+
+void UpdateAdaptiveDisplaySettings(void) {
+	static AdaptiveRecovery distance, width;
 	static u32 lastFrameStart, windowGpuTicks;
 	static s32 settleFrames, frames;
-	static s32 totalTime, cpuTime; /* summed over the window */
-	static s32 framesSinceChange, raisedLast, waitDoublings;
+	static s32 totalTime, cpuTime;
 	u32 now = osGetCount();
-	s32 frameTime = now - lastFrameStart;
+	u32 frameTime = now - lastFrameStart;
 	s32 cap = ((osTvType == OS_TV_PAL) ? OS_USEC_TO_CYCLES(20000) : OS_USEC_TO_CYCLES(16683)) * OUTDOOR_FRAME_INTERVAL;
 	s32 graphicsTime;
-	s32 change = 0;
+	s32 adaptiveDistance = GetTerrainDistanceSetting() == TERRAIN_DISTANCE_ADAPTIVE;
+	s32 adaptiveWidth = GetHiresSetting() == RESOLUTION_ADAPTIVE;
 
 	lastFrameStart = now;
-	if (GetTerrainDistanceSetting() != TERRAIN_DISTANCE_ADAPTIVE || gameplayMode != GAMEPLAY_MODE_NORMAL) {
-		settleFrames = ADAPTIVE_SETTLE_FRAMES;
+	if (!adaptiveDistance) {
+		distance.framesSinceChange = distance.raisedLast = distance.waitDoublings = 0;
 	}
-	if (settleFrames > 0) {
+	if (!adaptiveWidth) {
+		width.framesSinceChange = width.raisedLast = width.waitDoublings = 0;
+	}
+	if ((!adaptiveDistance && !adaptiveWidth) || gameplayMode != GAMEPLAY_MODE_NORMAL) {
+		settleFrames = ADAPTIVE_SETTLE_FRAMES;
+	} else if (settleFrames > 0) {
 		settleFrames--;
 	} else {
 		frames++;
-		framesSinceChange++;
 		cpuTime += cpuFramePrepTime;
-		/* Limited, so that a single long frame can't cause a drop. */
-		totalTime += ((u32)frameTime > (u32)cap * 2) ? cap * 2 : frameTime;
+		/* Limit the effect of a single long frame. */
+		totalTime += frameTime > (u32)cap * 2 ? cap * 2 : frameTime;
 		if (frames < ADAPTIVE_WINDOW_FRAMES) {
 			return;
 		}
 
+		/* gfxTaskLatency includes queueing. Use the scheduler's graphics execution time instead. */
 		graphicsTime = (sc64GpuTicks - windowGpuTicks) / ADAPTIVE_WINDOW_FRAMES;
 		cpuTime /= ADAPTIVE_WINDOW_FRAMES;
 		totalTime /= ADAPTIVE_WINDOW_FRAMES;
-		if (totalTime > cap + cap / 4) { /* under 80% of the cap's frame rate */
-			if (terrainDistanceMultiplier > 1) {
-				change = -1;
-				if (!raisedLast || framesSinceChange >= ADAPTIVE_FAILED_RAISE_FRAMES) {
-					waitDoublings = 0;
-				} else if (waitDoublings < ADAPTIVE_MAX_WAIT_DOUBLINGS) {
-					waitDoublings++;
-				}
-			}
-		} else if (terrainDistanceMultiplier < TERRAIN_DISTANCE_MAX &&
-				   framesSinceChange >= (ADAPTIVE_RAISE_WAIT << waitDoublings) &&
-				   cpuTime + ADAPTIVE_RAISE_ROOM <= cap && graphicsTime + ADAPTIVE_RAISE_ROOM <= cap) {
-			change = 1;
+		if (adaptiveDistance) {
+			distance.framesSinceChange += ADAPTIVE_WINDOW_FRAMES;
 		}
-		if (change != 0) {
-			raisedLast = change > 0;
-			framesSinceChange = 0;
-			terrainDistanceMultiplier += change;
+		if (adaptiveWidth) {
+			width.framesSinceChange += ADAPTIVE_WINDOW_FRAMES;
+		}
+
+		if (totalTime > cap + cap / 4) { /* under 80% of the cap's frame rate */
+			/* Width only helps graphics. Terrain costs both CPU and graphics time, even at fixed width. */
+			if (adaptiveWidth && hiresMode > 1 && graphicsTime > cap && graphicsTime >= cpuTime) {
+				StepAdaptiveSetting(&width, &hiresMode, -1);
+				settleFrames = ADAPTIVE_SETTLE_FRAMES;
+			} else if (adaptiveDistance && terrainDistanceMultiplier > 1 && (cpuTime > cap || graphicsTime > cap)) {
+				StepAdaptiveSetting(&distance, &terrainDistanceMultiplier, -1);
+				settleFrames = ADAPTIVE_SETTLE_FRAMES;
+			}
+		} else if (adaptiveDistance && terrainDistanceMultiplier < TERRAIN_DISTANCE_MAX && CanRaiseSetting(&distance) &&
+				   cpuTime + DISTANCE_RAISE_ROOM <= cap && graphicsTime + DISTANCE_RAISE_ROOM <= cap) {
+			StepAdaptiveSetting(&distance, &terrainDistanceMultiplier, 1);
+			settleFrames = ADAPTIVE_SETTLE_FRAMES;
+		} else if (adaptiveWidth && hiresMode < HIRES_SIZE_COUNT && CanRaiseSetting(&width) &&
+				   cpuTime + WIDTH_CPU_ROOM <= cap && graphicsTime + graphicsTime / (hiresMode + 3) <= cap) {
+			/* Width is (hiresMode + 3) * 80. Budget one more 80-pixel strip at the current cost per pixel.
+			 * CPU preparation excludes the hi-res list rewrite, so leave a small margin for it. */
+			StepAdaptiveSetting(&width, &hiresMode, 1);
 			settleFrames = ADAPTIVE_SETTLE_FRAMES;
 		}
 	}

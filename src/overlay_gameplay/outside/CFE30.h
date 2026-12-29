@@ -17,7 +17,7 @@ s32 IsFlameJetEffect(u8 effect);
 s32 IsBloodJetEffect(u8 effect);
 s32 IsFlameJetEmitting(u8 effect);
 void UpdateFlameJetEffect(u8 effect, s16 x, s16 y, s16 z, s8 vx, s8 vy, s8 vz);
-void UpdateAdaptiveRenderDistance(void);
+void UpdateAdaptiveDisplaySettings(void);
 s32 GetSkyBottom(void);
 s32 FlameJetTouchesSphere(u8 effect, s16 x, s16 y, s16 z, s32 radius);
 void func_800E24B8_F1468(u8);

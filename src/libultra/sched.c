@@ -41,7 +41,7 @@ volatile u32 sc64RspGraphicsTicks;
 volatile u32 sc64RspAudioTicks;
 #endif
 /* Wall time from a graphics task's first RSP start to its RDP completion, audio preemption included. Not only for
- * profiling: the adaptive render distance uses it (UpdateAdaptiveRenderDistance). */
+ * profiling: adaptive resolution and render distance use it (UpdateAdaptiveDisplaySettings). */
 volatile u32 sc64GpuTicks;
 static u32 sc64GpuStart;
 /* osGetCount at the last retrace, for the length of the audio buffers (GetAudioBufferLength in 1050.c). */

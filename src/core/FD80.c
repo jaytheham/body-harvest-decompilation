@@ -31,8 +31,6 @@ static void *const expansionFramebuffers[] = {
 	(void *)EXPANSION_FRAMEBUFFER_A, (void *)EXPANSION_FRAMEBUFFER_B, (void *)EXPANSION_FRAMEBUFFER_C,
 };
 
-static s32 hiresMode; /* Defined with the hi-res modes below. */
-
 static s32 CanUseThirdFramebuffer(void) {
 	return IsHiresAvailable() && IsOutdoorGameplayFrame();
 }
@@ -99,7 +97,6 @@ static LegacyLineFrame legacyLineFrames[2];
 static OSMesgQueue partialFrameDoneQueue;
 static OSMesg partialFrameDoneBuffer[4];
 static Gfx *linePassStart;
-#define HIRES_SIZE_COUNT 2
 static Gfx hiresDepthSetup[2][6];
 static Vp hiresScreenViewports[HIRES_SIZE_COUNT][2];
 
@@ -817,7 +814,7 @@ s32 widescreenEnabled = 0;
 s32 showFpsEnabled = 0;
 
 // Outside terrain distance, applied from the saved display settings. With the adaptive setting it starts at the furthest
-// and UpdateAdaptiveRenderDistance (CFE30.c) changes it.
+// and UpdateAdaptiveDisplaySettings (CFE30.c) changes it.
 s32 terrainDistanceMultiplier = TERRAIN_DISTANCE_MAX;
 
 // The pause menu's choice: 0 to 2 for 1x to 3x, or TERRAIN_DISTANCE_ADAPTIVE.
@@ -833,7 +830,7 @@ s32 GetTerrainDistanceSetting(void) {
 
 /* The resolution that frames are submitted in: 0 is the retail 320x240, and mode n is hiresSizes[n - 1].
  * Set by ApplyDisplaySettings (game thread), read by the graphics thread. */
-static s32 hiresMode = 0;
+s32 hiresMode = 0;
 
 #ifndef VI_CTRL_ANTIALIAS_MODE_2
 #define VI_CTRL_ANTIALIAS_MODE_2 0x00200 /* AA disabled, resampling enabled */
@@ -842,6 +839,8 @@ static s32 hiresMode = 0;
 // Apply displaySettings (1050.c). The VI change takes effect on the next VI
 // context swap, like osViSetSpecialFeatures; mode 0 AA + dither filter on is the game's default.
 void ApplyDisplaySettings(void) {
+	static s32 previousResolution;
+	s32 resolution = GetHiresSetting();
 	u32 saveMask = __osDisableInt();
 
 	__osViNext->control &= ~(VI_CTRL_ANTIALIAS_MASK | VI_CTRL_DITHER_FILTER_ON);
@@ -855,15 +854,21 @@ void ApplyDisplaySettings(void) {
 	__osRestoreInt(saveMask);
 	// The hi-res modes are always 16:9, so they force widescreen on; the saved widescreen choice applies again
 	// when hi-res is off.
-	widescreenEnabled = ((displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0) || GetHiresSetting();
+	widescreenEnabled = ((displaySettings & DISPLAY_SETTING_WIDESCREEN) != 0) || resolution;
 	if (GetTerrainDistanceSetting() != TERRAIN_DISTANCE_ADAPTIVE) {
 		terrainDistanceMultiplier = GetTerrainDistanceSetting() + 1;
 	}
-	hiresMode = GetHiresSetting();
+	if (resolution != previousResolution) {
+		/* Enter adaptive at full width. Keep its current width when other options change. */
+		static const s32 modes[] = { 0, 3, 5, HIRES_SIZE_COUNT };
+
+		hiresMode = modes[resolution];
+		previousResolution = resolution;
+	}
 }
 
 /*
- * Hi-res modes: 480 or 640 pixels wide (Expansion Pak only), chosen in the pause menu and saved with the other
+ * Hi-res modes: 480, 640 or adaptive width (Expansion Pak only), chosen in the pause menu and saved with the other
  * display options (DISPLAY_SETTING_HIRES and DISPLAY_SETTING_HIRES_SIZE_MASK).
  *
  * The VI shows 640 dots across, so 640 is the sharpest width. The height gives one image row for each TV line, which
@@ -887,7 +892,10 @@ typedef struct HiresSize {
 	s32 height;
 } HiresSize;
 
-static HiresSize hiresSizes[HIRES_SIZE_COUNT] = { { 480, 240 }, { 640, 240 } }; // InitHiresSizes changes PAL's.
+/* Even at 320, adaptive keeps the same framebuffer layout and PAL height across width changes. */
+static HiresSize hiresSizes[HIRES_SIZE_COUNT] = {
+	{ 320, 240 }, { 400, 240 }, { 480, 240 }, { 560, 240 }, { 640, 240 },
+};
 #define PAL_HIRES_HEIGHT 280
 
 #define HIRES_X(value, width) ((value) * (width) / 320) /* retail screen x (any unit) to hi-res */
@@ -971,15 +979,18 @@ s32 IsHiresAvailable(void) {
 
 // The selected mode, or 0 when hi-res can't be used.
 s32 GetHiresSetting(void) {
+	s32 mode;
+
 	if (!(displaySettings & DISPLAY_SETTING_HIRES) || !IsHiresAvailable()) {
 		return 0;
 	}
-	return ((displaySettings & DISPLAY_SETTING_HIRES_SIZE_MASK) >> DISPLAY_SETTING_HIRES_SIZE_SHIFT) + 1;
+	mode = ((displaySettings & DISPLAY_SETTING_HIRES_SIZE_MASK) >> DISPLAY_SETTING_HIRES_SIZE_SHIFT) + 1;
+	return mode <= RESOLUTION_ADAPTIVE ? mode : 1;
 }
 
-// Game thread, from the pause menu: 320x240, then each hi-res size.
+// Game thread, from the pause menu: 320x240, 480, 640, adaptive.
 void CycleResolution(void) {
-	s32 mode = (GetHiresSetting() + 1) % (HIRES_SIZE_COUNT + 1);
+	s32 mode = (GetHiresSetting() + 1) % (RESOLUTION_ADAPTIVE + 1);
 
 	displaySettings &= ~(DISPLAY_SETTING_HIRES | DISPLAY_SETTING_HIRES_SIZE_MASK);
 	if (mode != 0) {
@@ -995,6 +1006,8 @@ const char *GetResolutionLabel(void) {
 		return osTvType == OS_TV_PAL ? "Resolution 480x280" : "Resolution 480x240";
 	case 2:
 		return osTvType == OS_TV_PAL ? "Resolution 640x280" : "Resolution 640x240";
+	case RESOLUTION_ADAPTIVE:
+		return "Adaptive Resolution";
 	default:
 		return "Resolution 320x240";
 	}
@@ -1035,7 +1048,7 @@ u16 UnpackExtraDisplaySettings(u8 packed) {
 			settings = DISPLAY_SETTING_TERRAIN_ADAPTIVE;
 		}
 	}
-	if ((displaySettings & DISPLAY_SETTING_HIRES) && size < HIRES_SIZE_COUNT) {
+	if ((displaySettings & DISPLAY_SETTING_HIRES) && size < RESOLUTION_ADAPTIVE) {
 		settings |= size << DISPLAY_SETTING_HIRES_SIZE_SHIFT;
 	}
 	return settings;
