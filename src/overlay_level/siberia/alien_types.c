@@ -1498,25 +1498,26 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x21] */
-	/* Mod: "Frost Warrior", built from type 0x09. Its main shot is the triple spinner only Black Adam has */
+	/* Mod: "Frost Warrior", built from type 0x09. No armour. Fires laser bolts from far away and the
+	 * Warrior's green torpedoes up close */
 	{
 		0xC043998, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
 		0x70E4, /* collisionRadiusSquared */
 		0xAA, /* collisionRadius */
-		{ 0x00, 0x32 }, /* frontalArmour */
-		0x1E, /* sideArmour */
+		{ 0x00, 0x00 }, /* frontalArmour */
+		0x0, /* sideArmour */
 		0x0, /* rearArmour */
 		0x3E8, /* unk14 */
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x22, /* weapon1 */
+		0x21, /* weapon1 */
 		0xFFD5, /* gun1X */
 		0x37, /* gun1Y */
 		0x69, /* gun1Z */
 		0x0, /* unk26 */
-		0x6F, /* weapon2 */
+		0x54, /* weapon2 */
 		0x0, /* gun2X */
 		0x0, /* gun2Y */
 		0x64, /* gun2Z */
@@ -1524,7 +1525,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x101, /* unk34 */
 		0x153, /* unk36 */
 		0x8A, /* collisionHeight */
-		0x190, /* unk3A */
+		0xFA, /* unk3A */
 		0x800, /* maxAimPitch */
 		0x18, /* acceleration */
 		0x200, /* unk40 */
