@@ -2394,7 +2394,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		} else if (spE6 == 0x67) {
 			func_80125CA0_134C50(x, y, z, arg2, arg3, arg4);
 
-		} else if ((spE6 == 0x2F) || (spE6 == 0x30) || (spE6 == 0x33)) {
+		} else if ((spE6 == 0x2F) || (spE6 == 0x30) || (spE6 == 0x33) || (spE6 == MOD_WEAK_BIG_ROCKET_WEAPON)) {
 			func_800DF9C8_EE978((s16)x, (s16)y, (s16)z, 0x3C, 0, 0);
 
 		} else if (spE6 == 0x24) {
@@ -3158,6 +3158,8 @@ void func_8012B26C_13A21C(void)
 
             case 0x2E:
 
+            case MOD_WEAK_ROCKET_WEAPON:
+
             case 0x31:
 
             case 0x34:
@@ -3175,6 +3177,8 @@ void func_8012B26C_13A21C(void)
             case 0x29:
 
             case 0x2F:
+
+            case MOD_WEAK_BIG_ROCKET_WEAPON:
 
             case 0x30:
 

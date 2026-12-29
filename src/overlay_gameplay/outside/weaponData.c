@@ -501,7 +501,15 @@ WeaponType weaponTable[] =	{
 		// Name: Monopede machine gun (Mod: MOD_MONOPEDE_MACHINE_GUN_WEAPON, 0x78; looks like the Monopede's gun)
 		// Vehicles using: Adam, and those he can fire his machine gun from, in Superhero mode with 2 weapon crystals
 		// Aliens using: none
-		{  2400,    28,     0,     5, 0x00004400,   131,     0,     0,   0, 175,   2,   0,   0,   0 }
+		{  2400,    28,     0,     5, 0x00004400,   131,     0,     0,   0, 175,   2,   0,   0,   0 },
+		// Name: weak alien rocket (Mod: MOD_WEAK_ROCKET_WEAPON, 0x79; the alien rocket with a third less damage)
+		// Vehicles using: none
+		// Aliens using: Rocket Scorpion (Siberia)
+		{ 12000,   113,   150,   740, 0x01213000,    98,     1,     0,   0,  65,  17,   0,  14,   0 },
+		// Name: weak big alien rocket (Mod: MOD_WEAK_BIG_ROCKET_WEAPON, 0x7A; the big alien rocket with a third less damage)
+		// Vehicles using: none
+		// Aliens using: Rocket Scorpion (Siberia)
+		{ 12000,   160,   200,   550, 0x01213038,    97,     1,     0,   0,  60,  29,   0,  13,   0 }
 	};
 
 /* Unknown, always zero. */

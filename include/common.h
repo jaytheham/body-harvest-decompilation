@@ -172,6 +172,9 @@ typedef u8 Addr[];
 #define MOD_PISTOL_LASER_WEAPON 0x76 // looks like the wee laser (0xD)
 #define MOD_RIFLE_LASER_WEAPON 0x77 // looks like the huge laser (0x10)
 #define MOD_MONOPEDE_MACHINE_GUN_WEAPON 0x78 // looks like the Monopede's gun (0x70)
+// weaponTable entries after that: the alien rockets with a third less damage, for Siberia's Rocket Scorpion
+#define MOD_WEAK_ROCKET_WEAPON 0x79 // looks like the alien rocket (0x2E)
+#define MOD_WEAK_BIG_ROCKET_WEAPON 0x7A // looks like the big alien rocket (0x2F)
 #define MOD_PLASMA_SHOTGUN_PELLETS 20 // rays per shot
 #define MOD_FLAMETHROWER_ANIM 10 // its weaponSelect value: Adam's firing animation (D_8013E45C_14D40C)
 #define MOD_FLAMETHROWER_START_AMMO 100 // ammo at the start of a level

@@ -3284,7 +3284,7 @@ void func_80094BE0_A3B90(u8 arg0)
 #define MOD_KAMIKAZE_RELOAD 0x28
 #define MOD_KAMIKAZE_BASE_RANGE 0x1F4
 
-/* Mod: Greece's Kamikaze. It behaves like the alien it is built from, and also fires its second weapon as it runs at the
+/* Mod: the Kamikaze of Greece and Siberia. It behaves like the alien it is built from, and also fires its second weapon as it runs at the
  * player. The base behaviour only fires that weapon close to a vehicle, and never at Adam, so those shots are left to
  * it. The shots are timed by unk26, to leave the base behaviour's attack timer (unk1E) alone. */
 void ModKamikazeUpdate(u8 arg0) {

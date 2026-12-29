@@ -776,7 +776,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x11] */
-	/* Mod: "Kamikaze", built from type 0x0E */
+	/* Mod: "Kamikaze", built from type 0x0E. Fires the wee laser as it closes in (ModKamikazeUpdate) */
 	{
 		0xC043CA0, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -794,10 +794,10 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x0, /* gun1Y */
 		0x0, /* gun1Z */
 		0x0, /* unk26 */
-		0x0, /* weapon2 */
+		0xD, /* weapon2 */
 		0x0, /* gun2X */
-		0xFFFC, /* gun2Y */
-		0x7B, /* gun2Z */
+		0xFFFD, /* gun2Y */
+		0x5C, /* gun2Z */
 		0x1C2, /* mass */
 		0x24, /* unk34 */
 		0x52, /* unk36 */
@@ -808,7 +808,7 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0xE0, /* unk40 */
 		0x200, /* unk42 */
 		(void *)D_8003A5F0_3B1F0, /* skeletonTemplate */
-		func_80093438_A23E8, /* unk48 */
+		ModKamikazeUpdate, /* unk48 */
 		(void *)func_8009335C_A230C, /* unk4C */
 		0x00, /* walkerTypeIndex */
 		0x64, /* unk51 */
@@ -1818,7 +1818,8 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		{ 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* dropTableIndex and reserved bytes */
 	},
 	/* [0x28] */
-	/* Mod: "Rocket Scorpion", built from type 0x0C. Fires small rockets close up and big ones from further away */
+	/* Mod: "Rocket Scorpion", built from type 0x0C. Fires small rockets close up and big ones from further away,
+	 * both with a third less damage than the usual alien rockets, as has its claw */
 	{
 		0xC0437F8, /* modelDL */
 		{ 0x05, 0x00, 0x00, 0x00 }, /* pad4 */
@@ -1831,12 +1832,12 @@ AlienType D_8032B7D0_30F720[0x30] = {
 		0x00, /* collisionFlags */
 		0x00, /* pad17 */
 		NULL, /* unk18 */
-		0x2F, /* weapon1 */
+		MOD_WEAK_BIG_ROCKET_WEAPON, /* weapon1 */
 		0x0, /* gun1X */
 		0xE1, /* gun1Y */
 		0xC8, /* gun1Z */
 		0x0, /* unk26 */
-		0x2E, /* weapon2 */
+		MOD_WEAK_ROCKET_WEAPON, /* weapon2 */
 		0xAD, /* gun2X */
 		0x2, /* gun2Y */
 		0x1AE, /* gun2Z */
