@@ -4516,8 +4516,8 @@ void ModBloodBrainUpdate(u8 arg0)
 #define RESONATOR_BLAST_FRAMES 20
 #define RESONATOR_BLAST_RANGE (RESONATOR_RING_SPEED * RESONATOR_BLAST_FRAMES)
 #define RESONATOR_BLAST_HEIGHT 400 // most above or below it that the player is hurt
-#define RESONATOR_MIN_DAMAGE 100 // at the end of the range
-#define RESONATOR_MAX_DAMAGE 300 // right next to it
+#define RESONATOR_MIN_DAMAGE 140 // at the end of the range
+#define RESONATOR_MAX_DAMAGE 420 // right next to it
 #define RESONATOR_PUSH 60.0f
 
 /* unk1E: frames until it can charge again. unk26: frames left of the charge. unk3C: frames left of the blast.
