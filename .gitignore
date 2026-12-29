@@ -56,3 +56,4 @@ sizes/
 
 # Local n64-decomp-workbench checkout (compiler diagnostics used by DebugCompiler.md), not part of the repo
 /.decomp-workbench-tool/
+.worktrees/
