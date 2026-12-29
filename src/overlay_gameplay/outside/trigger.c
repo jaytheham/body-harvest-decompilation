@@ -443,8 +443,8 @@ static u8 ModPickExtraWaveAlienType(u8 type)
 	return newType;
 }
 
-// Mod (Superhero): gives a wave member that was just placed a 6.25 * (level + 7) % chance (50% in Greece to 75% on the
-// Comet), plus 5% for each stage of the level completed (counted by the beacons launched), of an extra alien beside it
+// Mod (Superhero): gives a wave member that was just placed a 23.75 + 6.25 * level % chance (30% in Greece to 55% on the
+// Comet), plus 10% for each stage of the level completed (counted by the beacons launched), of an extra alien beside it
 // (see ModPickExtraWaveAlienType), in the same wave and following the same leader
 static void ModSuperheroMaybeAddWaveExtra(u8 type, u8 original, u8 leaderId, u8 waveIndex)
 {
@@ -453,7 +453,7 @@ static void ModSuperheroMaybeAddWaveExtra(u8 type, u8 original, u8 leaderId, u8 
 	if (!(gameInfoFlags & D_80052ACD_FLAG_SUPERHERO_MODE) || !ModCanGetWaveExtra(type)) {
 		return;
 	}
-	if ((func_800038E0_44E0() % 400) >= (25 * (currentLevel + 7) + 20 * beaconsDeployed)) { // out of 400, for the quarter percents
+	if ((func_800038E0_44E0() % 400) >= (95 + 25 * currentLevel + 40 * beaconsDeployed)) { // out of 400, for the quarter percents
 		return;
 	}
 	extra = func_8007956C_8851C(ModPickExtraWaveAlienType(type));
