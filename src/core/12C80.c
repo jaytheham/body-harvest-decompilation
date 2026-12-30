@@ -1288,15 +1288,15 @@ void func_80013818_14418(void)
 		if (D_80033C94_34894 == 0)
 		{
 			D_80033C94_34894 = -1;
-			pitch = D_800323BC_32FBC[GetTerrainSurfaceType(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ)];
-			dx = (f32)CurrentPlayerVehicle->positionX / 4 - D_80047954;
-			dy = (f32)CurrentPlayerVehicle->positionY / 4 - D_80047958;
-			dz = (f32)CurrentPlayerVehicle->positionZ / 4 - D_8004795C;
-			func_80014A3C_1563C((s32)CurrentPlayerVehicle, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
+			pitch = D_800323BC_32FBC[GetTerrainSurfaceType(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ)];
+			dx = (f32)currentPlayerVehicle->positionX / 4 - D_80047954;
+			dy = (f32)currentPlayerVehicle->positionY / 4 - D_80047958;
+			dz = (f32)currentPlayerVehicle->positionZ / 4 - D_8004795C;
+			func_80014A3C_1563C((s32)currentPlayerVehicle, 0x97, sqrtf(dx * dx + dy * dy + dz * dz), 0, pitch);
 		}
-		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && CurrentPlayerVehicle->typeIndex == VEHICLE_AMERICA_MR_LOLLY && (currentControllerStates[0].button & BUTTON_Z))
+		if (currentLevel == LEVEL_AMERICA && gameplayMode == GAMEPLAY_MODE_NORMAL && D_80052ACA != GAME_PHASE_FRONTEND && currentPlayerVehicle->typeIndex == VEHICLE_AMERICA_MR_LOLLY && (currentControllerStates[0].button & BUTTON_Z))
 		{
-			func_80014A3C_1563C((s32)CurrentPlayerVehicle, 0x35, 0.0f, 0, -1.0f);
+			func_80014A3C_1563C((s32)currentPlayerVehicle, 0x35, 0.0f, 0, -1.0f);
 		}
 	}
 	if (D_80031CD4_328D4 != -1U)
@@ -1547,7 +1547,7 @@ s32 func_80014278_14E78(void)
 	{
 		return -1;
 	}
-	soundId = D_800330B0_33CB0[currentLevel - 1][CurrentPlayerVehicle->typeIndex].unk2;
+	soundId = D_800330B0_33CB0[currentLevel - 1][currentPlayerVehicle->typeIndex].unk2;
 	if (soundId == -1)
 	{
 		return -1;
@@ -1629,7 +1629,7 @@ void func_80014508_15108(VehicleInstance *arg0, s16 arg1, s16 arg2)
 			{
 				temp_v1 = -temp_v0;
 			}
-			func_80014A3C_1563C((s32)CurrentPlayerVehicle, 0x170, ((f32)(temp_v1 * 100)) + dist, 0, -1.0f);
+			func_80014A3C_1563C((s32)currentPlayerVehicle, 0x170, ((f32)(temp_v1 * 100)) + dist, 0, -1.0f);
 			if (arg0->speed == 0)
 			{
 				return;
@@ -1735,15 +1735,15 @@ void func_80014A3C_1563C(s32 arg0, s16 arg1, f32 arg2, s16 arg3, f32 arg4)
 		{
 			if (gameplayMode != GAMEPLAY_MODE_INSIDE)
 			{
-				GetTerrainSurfaceType(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ);
+				GetTerrainSurfaceType(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ);
 			}
 			arg1 = 0x96;
-			if (((f64)CurrentPlayerVehicle->speed) < 26.0)
+			if (((f64)currentPlayerVehicle->speed) < 26.0)
 			{
-				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (CurrentPlayerVehicle->speed * 0x4E20);
+				D_8006AB8C->instArray[0x96]->soundArray[0]->envelope->decayTime = 0x81A57 - (currentPlayerVehicle->speed * 0x4E20);
 			}
 		}
-		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (CurrentPlayerVehicle->typeIndex == VEHICLE_AMERICA_MR_LOLLY)) && (currentLevel == LEVEL_AMERICA)) && (arg1 == 0x5E))
+		if ((((gameplayMode == GAMEPLAY_MODE_NORMAL) && (currentPlayerVehicle->typeIndex == VEHICLE_AMERICA_MR_LOLLY)) && (currentLevel == LEVEL_AMERICA)) && (arg1 == 0x5E))
 		{
 			return;
 		}

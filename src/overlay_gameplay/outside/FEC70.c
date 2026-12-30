@@ -239,10 +239,10 @@ void func_800F0340_FF2F0(u8 *arg0, s16 arg1, s16 arg2) {
 		break;
 
 	case 1:
-		D_80157586 = CurrentPlayerVehicle->positionX >> 2;
-		D_80157588 = CurrentPlayerVehicle->positionY >> 2;
-		D_80157588 += vehicleTypes[CurrentPlayerVehicle->typeIndex].height >> 3;
-		D_8015758A = CurrentPlayerVehicle->positionZ >> 2;
+		D_80157586 = currentPlayerVehicle->positionX >> 2;
+		D_80157588 = currentPlayerVehicle->positionY >> 2;
+		D_80157588 += vehicleTypes[currentPlayerVehicle->typeIndex].height >> 3;
+		D_8015758A = currentPlayerVehicle->positionZ >> 2;
 		break;
 
 	case 2:
@@ -310,12 +310,12 @@ s32 func_800F066C_FF61C(void) {
 		targetZ = savedTarget.z.stored;
 		break;
 	case 1:
-		savedTarget.x.stored = CurrentPlayerVehicle->positionX >> 2;
-		targetY = CurrentPlayerVehicle->positionY;
+		savedTarget.x.stored = currentPlayerVehicle->positionX >> 2;
+		targetY = currentPlayerVehicle->positionY;
 		targetX = savedTarget.x.stored;
 		targetY >>= 2;
-		targetY += vehicleTypes[CurrentPlayerVehicle->typeIndex].height >> 3;
-		savedTarget.z.stored = CurrentPlayerVehicle->positionZ >> 2;
+		targetY += vehicleTypes[currentPlayerVehicle->typeIndex].height >> 3;
+		savedTarget.z.stored = currentPlayerVehicle->positionZ >> 2;
 		targetZ = savedTarget.z.stored;
 		break;
 	case 2: {
@@ -749,7 +749,7 @@ s32 BossCutsceneSetup(void) {
 		func_8012D84C_13C7FC();
 		if (D_80157F8E == 0) {
 			D_801493E0 = 1;
-			if (CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
+			if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
 				func_800FDEA8_10CE58(D_80052B2C, 1);
 			}
 			func_8011592C_1248DC(focusX, focusZ);
@@ -763,7 +763,7 @@ s32 BossCutsceneSetup(void) {
 
 			D_8013FD78_14ED28->pitch = 0;
 			func_800FAD10_109CC0();
-			CurrentPlayerVehicle->facing = -0x41E3;
+			currentPlayerVehicle->facing = -0x41E3;
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xD, 2);
 			func_800DEE5C_EDE0C(focusX, y + 0x1E, focusZ, 0xF, 1);
 			func_800E35E0_F2590(0xFF);
@@ -855,21 +855,21 @@ int Alpha1LandingCutscene(void) {
 
 		// level-specific coords for where adam appears- hardcoded, not tied to where the alpha-1 buildinstance is?
 		if (currentLevel == LEVEL_GREECE) {
-			SetVehiclePositionX(CurrentPlayerVehicle, -5296.0f);
-			SetVehiclePositionZ(CurrentPlayerVehicle, -7936.0f);
-			SetVehiclePositionY(CurrentPlayerVehicle, (f32)func_800F9F00_108EB0(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ));
+			SetVehiclePositionX(currentPlayerVehicle, -5296.0f);
+			SetVehiclePositionZ(currentPlayerVehicle, -7936.0f);
+			SetVehiclePositionY(currentPlayerVehicle, (f32)func_800F9F00_108EB0(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ));
 		} else if (currentLevel == LEVEL_JAVA) {
-			SetVehiclePositionX(CurrentPlayerVehicle, -256.0f);
-			SetVehiclePositionZ(CurrentPlayerVehicle, 26624.0f);
-			SetVehiclePositionY(CurrentPlayerVehicle, (f32)func_800F9F00_108EB0(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ));
+			SetVehiclePositionX(currentPlayerVehicle, -256.0f);
+			SetVehiclePositionZ(currentPlayerVehicle, 26624.0f);
+			SetVehiclePositionY(currentPlayerVehicle, (f32)func_800F9F00_108EB0(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ));
 		} else if (currentLevel == LEVEL_AMERICA) {
-			SetVehiclePositionX(CurrentPlayerVehicle, -19712.0f);
-			SetVehiclePositionZ(CurrentPlayerVehicle, 13312.0f);
-			SetVehiclePositionY(CurrentPlayerVehicle, (f32)func_800F9F00_108EB0(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ));
+			SetVehiclePositionX(currentPlayerVehicle, -19712.0f);
+			SetVehiclePositionZ(currentPlayerVehicle, 13312.0f);
+			SetVehiclePositionY(currentPlayerVehicle, (f32)func_800F9F00_108EB0(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ));
 		} else {
-			SetVehiclePositionX(CurrentPlayerVehicle, 14336.0f);
-			SetVehiclePositionZ(CurrentPlayerVehicle, 24576.0f);
-			SetVehiclePositionY(CurrentPlayerVehicle, (f32)func_800F9F00_108EB0(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ));
+			SetVehiclePositionX(currentPlayerVehicle, 14336.0f);
+			SetVehiclePositionZ(currentPlayerVehicle, 24576.0f);
+			SetVehiclePositionY(currentPlayerVehicle, (f32)func_800F9F00_108EB0(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ));
 		}
 
 		f12 = 0.0f;
@@ -918,14 +918,14 @@ int Alpha1LandingCutscene(void) {
 
 		// direction adam faces coming out of alpha-1
 		if (currentLevel == LEVEL_AMERICA) {
-			CurrentPlayerVehicle->direction = 0x4000; // south
+			currentPlayerVehicle->direction = 0x4000; // south
 		} else {
-			CurrentPlayerVehicle->direction = -0x8000; // west
+			currentPlayerVehicle->direction = -0x8000; // west
 		}
 
-		SetVehiclePositionX(CurrentPlayerVehicle, (f32)buildingInstances[D_80159DDF].xCoord);
-		SetVehiclePositionY(CurrentPlayerVehicle, f12);
-		SetVehiclePositionZ(CurrentPlayerVehicle, (f32)buildingInstances[D_80159DDF].zCoord);
+		SetVehiclePositionX(currentPlayerVehicle, (f32)buildingInstances[D_80159DDF].xCoord);
+		SetVehiclePositionY(currentPlayerVehicle, f12);
+		SetVehiclePositionZ(currentPlayerVehicle, (f32)buildingInstances[D_80159DDF].zCoord);
 
 		D_80157F8E = 0;
 		D_80157F9E = D_80157F9F = D_80157FA0 = 0xFF;
@@ -1005,12 +1005,12 @@ int Alpha1LandingCutscene(void) {
 		break;
 
 	case 4:
-		func_800EC484_FB434(CurrentPlayerVehicle, currentControllerStates);
-		func_800EB0C8_FA078(CurrentPlayerVehicle);
+		func_800EC484_FB434(currentPlayerVehicle, currentControllerStates);
+		func_800EB0C8_FA078(currentPlayerVehicle);
 
-		temp = GetTerrainHeightFixed(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ) >> 8;
+		temp = GetTerrainHeightFixed(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ) >> 8;
 		if (D_80157F8E < 0x17) {
-			SetVehiclePositionY(CurrentPlayerVehicle, ((f32)temp + 44.0f) - ((f32)(D_80157F8E * 2)));
+			SetVehiclePositionY(currentPlayerVehicle, ((f32)temp + 44.0f) - ((f32)(D_80157F8E * 2)));
 		} else {
 			if (D_8015EA2C >= 0.0) {
 				D_8015EA2C -= 0.022;
@@ -1018,7 +1018,7 @@ int Alpha1LandingCutscene(void) {
 				D_8015EA2C = 0.0f;
 				D_8005254C = -1;
 			}
-			SetVehiclePositionY(CurrentPlayerVehicle, (f32)temp);
+			SetVehiclePositionY(currentPlayerVehicle, (f32)temp);
 		}
 
 		if (D_80157F8E++ >= 0xB5) {

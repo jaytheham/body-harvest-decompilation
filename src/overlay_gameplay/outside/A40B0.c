@@ -97,7 +97,7 @@ void func_80095100_A40B0(s16 arg0, s16 arg1)
 	entry = &D_8013CBC0_14BB70[arg0];
 	if (arg0 < 0x20)
 	{
-	propPtr = (DebugPropertyValue *)&((u8 *)&vehicleTypes[CurrentPlayerVehicle->typeIndex])[(u32)(entry->unk8 - entry->unk4)];
+	propPtr = (DebugPropertyValue *)&((u8 *)&vehicleTypes[currentPlayerVehicle->typeIndex])[(u32)(entry->unk8 - entry->unk4)];
 	}
 	else if (arg0 < 0x35)
 	{
@@ -121,7 +121,7 @@ void func_80095100_A40B0(s16 arg0, s16 arg1)
 	}
 	else
 	{
-	propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[CurrentPlayerVehicle->typeIndex].flightSpecIndex])[entry->unk8 - entry->unk4];
+	propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[currentPlayerVehicle->typeIndex].flightSpecIndex])[entry->unk8 - entry->unk4];
 	}
 	drawText("%@%s%@", 3, arg1, entry->unk0, 0x1C, arg1);
 	switch (entry->type)
@@ -210,7 +210,7 @@ void func_80095530_A44E0(s16 arg0) {
 	} else if (arg0 < 0x64) {
 		propPtr = (DebugPropertyValue *)&((u8 *)&D_8003E290_3EE90[D_8013CBBC_14BB6C])[(u32)(entry->unk8 - entry->unk4)];
 	} else {
-		propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[CurrentPlayerVehicle->typeIndex].flightSpecIndex])[entry->unk8 - entry->unk4];
+		propPtr = (DebugPropertyValue *)&((u8 *)&D_80140768_14F718[vehicleTypes[currentPlayerVehicle->typeIndex].flightSpecIndex])[entry->unk8 - entry->unk4];
 	}
 
 	switch (entry->type) {

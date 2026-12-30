@@ -178,7 +178,7 @@ void func_800EA2B0_F9260(s32 arg0) { D_801575DC = arg0; }
 // EU func_800EA2EC_F9DCC
 void PlayScottishDanceAnimation(void)
 {
-	if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM)
+	if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM)
 	{
 		func_800EB534_FA4E4(&D_80157600, ANIM_SCOTTISH, 0, 0);
 	}
@@ -534,7 +534,7 @@ void func_800EB0C8_FA078(VehicleInstance *arg0) {
 		slopeDeg = (f32)(((f32)func_800FA690_109640(arg0->positionX, arg0->positionZ, arg0->direction) * 180.0) /
 				 32768.0);
 		if (slopeDeg < -10.0f) {
-			u16 flags = CurrentPlayerVehicle->flags;
+			u16 flags = currentPlayerVehicle->flags;
 
 			if (!(flags & VEHICLE_FLAG_ON_BUILDING) && !(flags & VEHICLE_FLAG_HALF_ON_BUILDING) && !(playerStateFlags & PLAYER_STATE_FLAG_SWIMMING)) {
 				if (slopeDeg < -10.0f) {
@@ -644,7 +644,7 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 	}
 
 	if (turnOffset != 0) {
-		CurrentPlayerVehicle->direction += turnOffset;
+		currentPlayerVehicle->direction += turnOffset;
 		D_80157600.channels[0].unk2 = 0;
 		shouldAnimate = 1;
 	}
@@ -659,10 +659,10 @@ void func_800EB534_FA4E4(Unk80157600 *player, s32 arg1, s32 arg2, f32 arg3) {
 		D_80157600.channels[0].unk2 = 0;
 		D_80157600.channels[0].unk4 = 0;
 	} else if (player->unk40C == 0x18) {
-		CurrentPlayerVehicle->direction += 0x8000;
+		currentPlayerVehicle->direction += 0x8000;
 		D_80157600.channels[0].unk2 = 0;
 	} else if (player->unk40C == 0x10) {
-		CurrentPlayerVehicle->direction = D_8013E5AC_14D55C[player->unk40C].unk10;
+		currentPlayerVehicle->direction = D_8013E5AC_14D55C[player->unk40C].unk10;
 		D_80157600.channels[0].unk2 = 0;
 	}
 
@@ -793,26 +793,26 @@ void func_800EBA54_FAA04(Unk80052B40 *arg0, s32 arg1, AnimChannelState *arg2)
 	{
 		if ((arg2->keyframeIndex == 1) && (arg2->elapsedTime == 1.0f))
 		{
-			func_801371B8_146168(CurrentPlayerVehicle, 0x8D, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -1.0f);
+			func_801371B8_146168(currentPlayerVehicle, 0x8D, currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, -1.0f);
 		}
 	}
 	else if (arg1 == 0x2A)
 	{
 		if ((arg2->keyframeIndex == 2) && (arg2->elapsedTime == 1.0f))
 		{
-			func_801371B8_146168(CurrentPlayerVehicle, 0x8D, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -1.0f);
+			func_801371B8_146168(currentPlayerVehicle, 0x8D, currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, -1.0f);
 		}
 	}
 	else if (arg1 == 0 && (arg2->keyframeIndex == 3 || arg2->keyframeIndex == 8) && arg2->elapsedTime == 1.0f)
 	{
-		if (CurrentPlayerVehicle->positionY < waterLevel)
+		if (currentPlayerVehicle->positionY < waterLevel)
 		{
-			func_801371B8_146168(CurrentPlayerVehicle, (func_800038E0_44E0() & 1) + 0xA0, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -1.0f);
-			func_800DEF2C_EDEDC(CurrentPlayerVehicle->positionX, waterLevel + 3, CurrentPlayerVehicle->positionZ, 0x3C, 1);
+			func_801371B8_146168(currentPlayerVehicle, (func_800038E0_44E0() & 1) + 0xA0, currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, -1.0f);
+			func_800DEF2C_EDEDC(currentPlayerVehicle->positionX, waterLevel + 3, currentPlayerVehicle->positionZ, 0x3C, 1);
 		}
 		else
 		{
-			func_801371B8_146168(CurrentPlayerVehicle, 0x3E7, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -1.0f);
+			func_801371B8_146168(currentPlayerVehicle, 0x3E7, currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, -1.0f);
 		}
 	}
 }
@@ -1609,7 +1609,7 @@ void func_800ED78C_FC73C(VehicleInstance *arg0, OSContPad *arg1) {
 	if (D_80048188 == 0) {
 		func_80136198_145148(0);
 		temp_v1 = playerStateFlags & PLAYER_STATE_FLAG_DYING;
-		if ((temp_v1 != PLAYER_STATE_FLAG_DYING) && (CurrentPlayerVehicle->hitPoints <= 0)) {
+		if ((temp_v1 != PLAYER_STATE_FLAG_DYING) && (currentPlayerVehicle->hitPoints <= 0)) {
 			if (playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) {
 				D_80157A38 = 3;
 			}
@@ -1931,10 +1931,10 @@ void func_800EF14C_FE0FC(VehicleInstance *arg0) {
 			sp9C[0] = sp9C[1] = sp9C[2];
 			if ((D_80157600.unk40C == 0x38) && (func_800EB9B4_FA964(&D_80157600) == 3)) {
 				if (powerupTimer == 0) {
-					func_800D0614_DF5C4(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY + 0x36, CurrentPlayerVehicle->positionZ, 0x55, 0xFA, 0xA0, 0x50,
+					func_800D0614_DF5C4(currentPlayerVehicle->positionX, currentPlayerVehicle->positionY + 0x36, currentPlayerVehicle->positionZ, 0x55, 0xFA, 0xA0, 0x50,
 						0);
 					func_80001144_1D44(0x14, 0, 5);
-					func_801371B8_146168(0, 0x16A, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, 1.0f);
+					func_801371B8_146168(0, 0x16A, currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, 1.0f);
 					powerupTimer = 5;
 				}
 
@@ -2084,8 +2084,8 @@ void func_800EFC28_FEBD8(u8 arg0) {
 
 	idx = func_8007956C_8851C(0x12);
 	alien = &alienInstances[idx];
-	alien->positionX = CurrentPlayerVehicle->positionX;
-	alien->positionZ = CurrentPlayerVehicle->positionZ + 0x50;
+	alien->positionX = currentPlayerVehicle->positionX;
+	alien->positionZ = currentPlayerVehicle->positionZ + 0x50;
 	if (arg0 == 0) {
 		alienTypes[arg0].modelDL = (s32)&D_5040770;
 		alien->unk24 = 0x10;

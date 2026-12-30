@@ -610,8 +610,8 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 	func_8008076C_8F71C(arg0);
 	func_800A53C0_B4370(arg0, 0x1F4, 0x1388);
 	if ((s32)(alienInstances[arg0].flags << 4) < 0) {
-		airborne = CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE;
-		if (airborne != 0 && waterLevel >= CurrentPlayerVehicle->positionY) {
+		airborne = currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE;
+		if (airborne != 0 && waterLevel >= currentPlayerVehicle->positionY) {
 			airborne = 0;
 		}
 	}
@@ -645,7 +645,7 @@ void func_800A5554_B4504(u8 arg0, s32 arg1, f32 arg2, s16 arg3) {
 			terrainHeight = alienInstances[arg0].targetY;
 		}
 		{
-			arg1 = airborne != 0 ? CurrentPlayerVehicle->positionY + 0x12C : arg1 + terrainHeight;
+			arg1 = airborne != 0 ? currentPlayerVehicle->positionY + 0x12C : arg1 + terrainHeight;
 			if (arg1 < alienInstances[arg0].positionY) {
 				if (arg1 > (alienInstances[arg0].positionY - 7)) {
 					alienInstances[arg0].positionY = arg1;
@@ -671,16 +671,16 @@ void func_800A57E4_B4794(u8 arg0) {
 	s16 angleDifference;
 	s16 angle;
 
-	dx = alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX;
-	dz = alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ;
-	angleDifference = Atan2s(dx, dz) - CurrentPlayerVehicle->facing;
+	dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+	dz = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
+	angleDifference = Atan2s(dx, dz) - currentPlayerVehicle->facing;
 	if (!(alienInstances[arg0].collisionFlags & 1)) {
 		if ((-angleDifference < angleDifference ? angleDifference : -angleDifference) < 0x4000) {
 			alienInstances[arg0].flags &= 0xF7FF7FFF;
-			angle = (s16)(angleDifference > 0 ? CurrentPlayerVehicle->facing + 0x6000 : CurrentPlayerVehicle->facing - 0x6000);
-			alienInstances[arg0].targetX = (s16)(s32)(((f32)coss(angle) / 32768.0) * 600.0 + CurrentPlayerVehicle->positionX);
-			alienInstances[arg0].targetZ = (s16)(s32)(((f32)sins(angle) / 32768.0) * 600.0 + CurrentPlayerVehicle->positionZ);
-			alienInstances[arg0].targetY = CurrentPlayerVehicle->positionY;
+			angle = (s16)(angleDifference > 0 ? currentPlayerVehicle->facing + 0x6000 : currentPlayerVehicle->facing - 0x6000);
+			alienInstances[arg0].targetX = (s16)(s32)(((f32)coss(angle) / 32768.0) * 600.0 + currentPlayerVehicle->positionX);
+			alienInstances[arg0].targetZ = (s16)(s32)(((f32)sins(angle) / 32768.0) * 600.0 + currentPlayerVehicle->positionZ);
+			alienInstances[arg0].targetY = currentPlayerVehicle->positionY;
 		}
 	}
 	if ((-angleDifference < angleDifference ? angleDifference : -angleDifference) >= 0x6001) {

@@ -162,8 +162,8 @@ void func_800A99B8_B8968(u8 arg0)
 	int new_var2;
 	s16 step;
 	step = alienTypes[alienInstances[arg0].typeIndex].turnRate;
-	new_var = CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX;
-	new_var2 = CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ;
+	new_var = currentPlayerVehicle->positionX - alienInstances[arg0].positionX;
+	new_var2 = currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ;
 	new_var = Atan2s(new_var, new_var2);
 	if (-step >= (s16)(new_var - alienInstances[arg0].facing))
 	{
@@ -243,8 +243,8 @@ void func_800A9E1C_B8DCC(Unk80222A78 *arg0)
 	arg0->unk4 += 9;
 	arg0->unkC = func_800A9DC0_B8D70;
 	AddTrigger(arg0);
-	a1 = CurrentPlayerVehicle->positionX - alien->positionX;
-	a2 = CurrentPlayerVehicle->positionZ - alien->positionZ;
+	a1 = currentPlayerVehicle->positionX - alien->positionX;
+	a2 = currentPlayerVehicle->positionZ - alien->positionZ;
 	alien->direction = Atan2s(a1, a2);
 }
 

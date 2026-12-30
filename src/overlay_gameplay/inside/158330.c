@@ -6956,10 +6956,10 @@ void func_8007290C_15A9CC(void)
 		}
 
 		if ((interiorStateFlags == 1) && (D_800E66A4 == 5)) {
-			CurrentPlayerVehicle->hitPoints += 2;
-			maxHitPoints = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
-			if (maxHitPoints < CurrentPlayerVehicle->hitPoints) {
-				CurrentPlayerVehicle->hitPoints = maxHitPoints;
+			currentPlayerVehicle->hitPoints += 2;
+			maxHitPoints = vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints;
+			if (maxHitPoints < currentPlayerVehicle->hitPoints) {
+				currentPlayerVehicle->hitPoints = maxHitPoints;
 			}
 		}
 
@@ -9098,10 +9098,10 @@ void func_800784B8_160578(void) {
 		// nuke plant pre-reactor room - check for healing in the radiation shower	
 		case 0x1F:
 			if (func_8000726C_7E6C(0x38) != 0) {
-				CurrentPlayerVehicle->hitPoints += 2;
-				maxHp = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
-				if (maxHp < CurrentPlayerVehicle->hitPoints) {
-					CurrentPlayerVehicle->hitPoints = maxHp;
+				currentPlayerVehicle->hitPoints += 2;
+				maxHp = vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints;
+				if (maxHp < currentPlayerVehicle->hitPoints) {
+					currentPlayerVehicle->hitPoints = maxHp;
 				}
 			}
 			interiorId = buildingInteriorToLoadId;
@@ -9110,13 +9110,13 @@ void func_800784B8_160578(void) {
 		// nuke plant reactor room - radiation damage to adam if mission not complete
 		case 0x20:
 			if ((func_8000726C_7E6C(2) == 0) && ((D_800E65AC % 10) == 0)) {
-				if (CurrentPlayerVehicle->hitPoints > 0) {
-					CurrentPlayerVehicle->flags |= 0x2000;
-					temp = CurrentPlayerVehicle->hitPoints - 2;
+				if (currentPlayerVehicle->hitPoints > 0) {
+					currentPlayerVehicle->flags |= 0x2000;
+					temp = currentPlayerVehicle->hitPoints - 2;
 					if (temp < 0) {
-						CurrentPlayerVehicle->hitPoints = 0;
+						currentPlayerVehicle->hitPoints = 0;
 					} else {
-						CurrentPlayerVehicle->hitPoints = temp;
+						currentPlayerVehicle->hitPoints = temp;
 					}
 				}
 			}
@@ -9155,14 +9155,14 @@ void func_800784B8_160578(void) {
 		// Central Command Tower
 		if (interiorId == 1) {
 			if ((D_800E65AC % 100) == 0) {
-				func_80014A3C_1563C((s32)CurrentPlayerVehicle, 0xA0, 0, 0, 0.1f);
+				func_80014A3C_1563C((s32)currentPlayerVehicle, 0xA0, 0, 0, 0.1f);
 				interiorId = buildingInteriorToLoadId;
 			}
 		}
 
 		// Detention Center
 		if ((interiorId == 2) && (func_8000726C_7E6C(0x1E) == 0)) {
-			func_80014A3C_1563C((s32)CurrentPlayerVehicle, 0x184, 0, 0, 0.2f);
+			func_80014A3C_1563C((s32)currentPlayerVehicle, 0x184, 0, 0, 0.2f);
 		}
 	}
 
@@ -10153,14 +10153,14 @@ void func_8007A8AC_16296C(s32 arg0) {
 
 						changed = 1;
 						if (eventId == 1) {
-							CurrentPlayerVehicle->hitPoints += vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints / 4;
-							if (vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints < CurrentPlayerVehicle->hitPoints) {
-								CurrentPlayerVehicle->hitPoints = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
+							currentPlayerVehicle->hitPoints += vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints / 4;
+							if (vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints < currentPlayerVehicle->hitPoints) {
+								currentPlayerVehicle->hitPoints = vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints;
 							}
 						} else if (eventId == 0x10) {
-							CurrentPlayerVehicle->hitPoints = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
-							if (vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints < CurrentPlayerVehicle->hitPoints) {
-								CurrentPlayerVehicle->hitPoints = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
+							currentPlayerVehicle->hitPoints = vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints;
+							if (vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints < currentPlayerVehicle->hitPoints) {
+								currentPlayerVehicle->hitPoints = vehicleTypes[currentPlayerVehicle->typeIndex].hitPoints;
 							}
 						} else {
 							QueueDelayedPowerUp(eventId);

@@ -536,7 +536,7 @@ void func_802D4ECC_18D9DC(void) {
 	}
 
 	// if player gets in any other vehicle (like Grimly truck) dequeue this func; daisy dialogue will never play
-	if (CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
+	if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
 		DequeueCallback(func_802D4ECC_18D9DC);
 	}
 }
@@ -554,10 +554,10 @@ void ExecuteAirportTraining(void) {
 	}
 
 	if ((D_8004DC58 != 7) && (D_8004DC58 != 6) && (D_8004DC58 != 5)) {
-		if (CurrentPlayerVehicle->typeIndex == VEHICLE_GREECE_SAPWORTH_CAMEL) { // if player is in green plane, switch to case 7 - ends training missions immediately
+		if (currentPlayerVehicle->typeIndex == VEHICLE_GREECE_SAPWORTH_CAMEL) { // if player is in green plane, switch to case 7 - ends training missions immediately
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
-		} else if ((CurrentPlayerVehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) && (greeceAirportTrainingTimer >= 0x1F5)) { // if player exits training plane, switch to case 7 (ends mission)
+		} else if ((currentPlayerVehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) && (greeceAirportTrainingTimer >= 0x1F5)) { // if player exits training plane, switch to case 7 (ends mission)
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
 			vehicleLockCategory[greeceTrainingVehicleIndex] = 2; // lock the training plane
@@ -567,13 +567,13 @@ void ExecuteAirportTraining(void) {
 	switch (D_8004DC58) {
 	case 0:
 		if (greeceAirportTrainingTimer == 1) {
-			greeceTrainingVehicleIndex = CurrentPlayerVehicle - vehicleInstances;
+			greeceTrainingVehicleIndex = currentPlayerVehicle - vehicleInstances;
 		}
 		if (greeceAirportTrainingTimer == 0x48) {
 			PlayDialogue(0xE8); // "First, the takeoff..."
 			buildingInstances[12].door2InteriorId = 0x77; // change hangar building to empty room without trainer
 		}
-		if (CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) { // advance mission to case 1 when plane lifts off
+		if (currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) { // advance mission to case 1 when plane lifts off
 			D_8004DC58 = 1;
 			greeceAirportTrainingTimer = 0;
 		}
@@ -588,13 +588,13 @@ void ExecuteAirportTraining(void) {
 
 	case 2:
 		greeceAirportTrainingTimer = 0;
-		if (!(CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
+		if (!(currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
 			D_8004DC58 = 8;
 		}
 		break;
 
 	case 8:
-		if (CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) {
+		if (currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) {
 			D_8004DC58 = 2;
 		}
 		break;
@@ -618,14 +618,14 @@ void ExecuteAirportTraining(void) {
 		if (greeceAirportTrainingTimer == 0x14) {
 			PlayDialogue(0xEB);
 		}
-		if (!(CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) { // after landing, move to case 6
+		if (!(currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) { // after landing, move to case 6
 			D_8004DC58 = 6;
 			greeceAirportTrainingTimer = 0;
 		}
 		break;
 
 	case 6: // move to case 7 (ending mission) after player exits training plane
-		if (CurrentPlayerVehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) {
+		if (currentPlayerVehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_TRAINER) {
 			D_8004DC58 = 7;
 			greeceAirportTrainingTimer = 0;
 		}
@@ -1181,7 +1181,7 @@ void func_802D6D20_18F830(void) {
 		break;
 
 	case 0x5:
-		if (CurrentPlayerVehicle->typeIndex == VEHICLE_GREECE_PANZERKAMPFWAGEN) {
+		if (currentPlayerVehicle->typeIndex == VEHICLE_GREECE_PANZERKAMPFWAGEN) {
 			SetObjective(6);
 		}
 		break;
@@ -1269,10 +1269,10 @@ void func_802D6F7C_18FA8C(void)
 	sp30 = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052A00);
 	sp2C = (Unk8013FDA8Entry *)func_80011F90_12B90(D_9052AC0);
 
-	sp58 = CurrentPlayerVehicle->realXPosition + ((((f32)sins(CurrentPlayerVehicle->facing)) / 32768.0) * sp5C);
-	sp54 = CurrentPlayerVehicle->realZPosition - ((((f32)coss(CurrentPlayerVehicle->facing)) / 32768.0) * sp5C);
+	sp58 = currentPlayerVehicle->realXPosition + ((((f32)sins(currentPlayerVehicle->facing)) / 32768.0) * sp5C);
+	sp54 = currentPlayerVehicle->realZPosition - ((((f32)coss(currentPlayerVehicle->facing)) / 32768.0) * sp5C);
 	sp48 = sqrtf(((D_8004DCAC - sp58) * (D_8004DCAC - sp58)) + ((sp54 - D_8004DCB0) * (sp54 - D_8004DCB0)));
-	temp_v0 = Atan2s(sp58 - D_8004DCAC, sp54 - D_8004DCB0) - CurrentPlayerVehicle->facing;
+	temp_v0 = Atan2s(sp58 - D_8004DCAC, sp54 - D_8004DCB0) - currentPlayerVehicle->facing;
 	temp_a1 =
 		((f32)(-(
 				   (f32)coss((u16)temp_v0) / 32768.0) *
@@ -1290,10 +1290,10 @@ void func_802D6F7C_18FA8C(void)
 		sp30[i].unk8.unk0 -= temp_a1;
 	}
 
-	sp50 = CurrentPlayerVehicle->realXPosition - ((((f32)sins(CurrentPlayerVehicle->facing)) / 32768.0) * sp5C);
-	sp4C = CurrentPlayerVehicle->realZPosition + ((((f32)coss(CurrentPlayerVehicle->facing)) / 32768.0) * sp5C);
+	sp50 = currentPlayerVehicle->realXPosition - ((((f32)sins(currentPlayerVehicle->facing)) / 32768.0) * sp5C);
+	sp4C = currentPlayerVehicle->realZPosition + ((((f32)coss(currentPlayerVehicle->facing)) / 32768.0) * sp5C);
 	sp48 = sqrtf(((D_8004DCB4 - sp50) * (D_8004DCB4 - sp50)) + ((sp4C - D_8004DCB8) * (sp4C - D_8004DCB8)));
-	temp_v0 = Atan2s(sp50 - D_8004DCB4, sp4C - D_8004DCB8) - CurrentPlayerVehicle->facing;
+	temp_v0 = Atan2s(sp50 - D_8004DCB4, sp4C - D_8004DCB8) - currentPlayerVehicle->facing;
 	temp_a1 = (((f32)(-((((f32)
 							  coss((u16)temp_v0))) /
 						32768.0) *
@@ -1361,7 +1361,7 @@ void func_802D738C_18FE9C(u8 arg0)
 	alienTypes[sp3E].gun1X = sp44[0];
 	alienTypes[sp3E].gun1Y = sp44[1];
 	alienTypes[sp3E].gun1Z = sp44[2];
-	sp40 = func_80084E54_93E04(CurrentPlayerVehicle, &alienInstances[arg0]);
+	sp40 = func_80084E54_93E04(currentPlayerVehicle, &alienInstances[arg0]);
 	if (currentLevel == LEVEL_GREECE)
 	{
 		sp34 = 0x3C;
@@ -1581,7 +1581,7 @@ void func_802D7EBC_1909CC(u8 arg0) {
 		func_80088760_97710(alien);
 	}
 	if (alien->unk2C == 0xE) {
-		sp24 = func_80084F00_93EB0((EntityInstance *)CurrentPlayerVehicle, (EntityInstance *)alien) - vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
+		sp24 = func_80084F00_93EB0((EntityInstance *)currentPlayerVehicle, (EntityInstance *)alien) - vehicleTypes[currentPlayerVehicle->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C)) {
 			alien->flags = alien->flags | ALIEN_FLAG_UNKE;
 		}
@@ -2158,7 +2158,7 @@ void func_802D962C_19213C(u8 arg0, s16 arg1, s16 arg2)
 				type = &alienTypes[typeIndex];
 				if (hit != 0)
 				{
-					func_80122524_1314D4(CurrentPlayerVehicle, 0x190, alienInst->positionX, alienInst->positionZ);
+					func_80122524_1314D4(currentPlayerVehicle, 0x190, alienInst->positionX, alienInst->positionZ);
 				}
 				if (arg2 == alienInst->unk26)
 				{
@@ -2206,7 +2206,7 @@ void func_802D9964_192474(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802D962C_19213C(arg0, sp4A, sp4C);
-	if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) // if player is not in a vehicle
+	if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM) // if player is not in a vehicle
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}
@@ -2216,8 +2216,8 @@ void func_802D9964_192474(u8 arg0)
 	}
 	if (!(alien->flags & ALIEN_FLAG_UNKD) && !(alien->collisionFlags & 1))
 	{
-		sp46 = alien->positionX - CurrentPlayerVehicle->positionX;
-		sp44 = alien->positionZ - CurrentPlayerVehicle->positionZ;
+		sp46 = alien->positionX - currentPlayerVehicle->positionX;
+		sp44 = alien->positionZ - currentPlayerVehicle->positionZ;
 		if (func_80086230_951E0(arg0, sp4E, 0x2000) == 0)
 		{
 			var_v1 = BH_ABS(sp46);
@@ -2370,8 +2370,8 @@ void func_802DA3EC_192EFC(u8 arg0)
 	{
 		func_80137468_146418(arg0, 0x25D);
 	}
-	dx = alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX;
-	inv = alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ;
+	dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+	inv = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
 	dist = sqrtf((dx * dx) + (inv * inv));
 	neigh0 = parent->alienIds[0];
 	neigh1 = parent->alienIds[1];
@@ -2630,37 +2630,37 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 			func_80135D44_144CF4(sp88, sp84, sp80, 5.0f);
 			if (func_800879A4_96954(arg0, 0x50, 1))
 			{
-				func_80122524_1314D4(CurrentPlayerVehicle, 0x7D0, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
-				if (CurrentPlayerVehicle->typeIndex)
+				func_80122524_1314D4(currentPlayerVehicle, 0x7D0, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+				if (currentPlayerVehicle->typeIndex)
 				{
 					func_80137468_146418(arg0, 0x258);
 					sp70 = ((f32)sins(alienInstances[arg0].facing + 0x4000)) / 32768.0;
 					randomBase = -(((f32)coss(alienInstances[arg0].facing + 0x4000)) / 32768.0);
-					CreateDirectionalSparksEffect(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+					CreateDirectionalSparksEffect(currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					return 1;
 				}
 			}
 			else
 			{
-				sp94 = CurrentPlayerVehicle->positionX - sp88;
-				sp90 = CurrentPlayerVehicle->positionZ - sp80;
+				sp94 = currentPlayerVehicle->positionX - sp88;
+				sp90 = currentPlayerVehicle->positionZ - sp80;
 				sp8C = 0x127690;
 				nodeIndex = SQ(sp94) + SQ(sp90);
 				if (sp8C > nodeIndex)
 				{
 					sp8C -= nodeIndex;
-					if (!(CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE))
+					if (!(currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE))
 					{
-						sp94 = alienInstances[alienInstances[arg0].parentIndex].positionX - CurrentPlayerVehicle->positionX;
-						sp90 = alienInstances[alienInstances[arg0].parentIndex].positionZ - CurrentPlayerVehicle->positionZ;
+						sp94 = alienInstances[alienInstances[arg0].parentIndex].positionX - currentPlayerVehicle->positionX;
+						sp90 = alienInstances[alienInstances[arg0].parentIndex].positionZ - currentPlayerVehicle->positionZ;
 						func_80102DDC_111D8C(
-							CurrentPlayerVehicle,
+							currentPlayerVehicle,
 							Atan2s(-sp94, -sp90),
 							(sp8C / 295.41015625f) + 8192.0f,
 							(sp8C * 0x32) / 1210000.0f);
-						CurrentPlayerVehicle->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
-						CurrentPlayerVehicle->rollVelocity = 1000 - (func_800038E0_44E0() % 2000);
-						CurrentPlayerVehicle->pitchVelocity = 1000 - (func_800038E0_44E0() % 2000);
+						currentPlayerVehicle->yawVelocity = 1000 - (func_800038E0_44E0() % 2000);
+						currentPlayerVehicle->rollVelocity = 1000 - (func_800038E0_44E0() % 2000);
+						currentPlayerVehicle->pitchVelocity = 1000 - (func_800038E0_44E0() % 2000);
 					}
 				}
 			}
@@ -2677,10 +2677,10 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 		if (result == 2)
 		{
 			func_80137468_146418(arg0, 0x131);
-			if ((!(CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) && func_800879A4_96954(arg0, 0x50, 0))
+			if ((!(currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) && func_800879A4_96954(arg0, 0x50, 0))
 			{
-				sp94 = CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX;
-				sp90 = CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ;
+				sp94 = currentPlayerVehicle->positionX - alienInstances[arg0].positionX;
+				sp90 = currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ;
 				if ((sp9F == ALIEN_GREECE_CRAB_UPPER_LEFT_ARM) || (sp9F == ALIEN_GREECE_CRAB_UPPER_RIGHT_ARM))
 				{
 					sp98 = 0x3C;
@@ -2689,22 +2689,22 @@ s32 func_802DB16C_193C7C(u8 arg0, Unk8014DD50 **arg1, Unk8014DD50 **arg2)
 				{
 					sp98 = 0x2A;
 				}
-				if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM)
+				if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM)
 				{
-					func_80123AC4_132A74(CurrentPlayerVehicle);
+					func_80123AC4_132A74(currentPlayerVehicle);
 				}
 				else
 				{
-					func_80122524_1314D4(CurrentPlayerVehicle, 0x3E8, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+					func_80122524_1314D4(currentPlayerVehicle, 0x3E8, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 				}
 				func_80137468_146418(arg0, 0x258);
-				func_80102D00_111CB0(CurrentPlayerVehicle, sp94 / 20.0f, sp98, sp90 / 20.0f);
+				func_80102D00_111CB0(currentPlayerVehicle, sp94 / 20.0f, sp98, sp90 / 20.0f);
 				sp70 = ((f32)sins(alienInstances[arg0].facing + 0x4000)) / 32768.0;
 				randomBase = -(((f32)coss(alienInstances[arg0].facing + 0x4000)) / 32768.0);
-				CreateDirectionalSparksEffect(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
-				CurrentPlayerVehicle->yawVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
-				CurrentPlayerVehicle->rollVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
-				CurrentPlayerVehicle->pitchVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				CreateDirectionalSparksEffect(currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, sp70 * 127.0f, -0x50, randomBase * 127.0f, 0xB4, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+				currentPlayerVehicle->yawVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				currentPlayerVehicle->rollVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
+				currentPlayerVehicle->pitchVelocity = 1000 - ((func_800038E0_44E0() * 2000) / 0x10000);
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags &= ~ALIEN_FLAG_UNKD;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
@@ -2738,10 +2738,10 @@ void func_802DBA00_194510(u8 arg0) {
 	D_8014DD50[alienInstances[arg0].rootJointIndex].unk4 = -0x96;
 	if (func_802DB16C_193C7C(arg0, &D_802DDE18_196928, &D_802DDE24_196934) == 0) {
 		if ((func_800038E0_44E0() % 100) == 0) {
-			if (((BH_ABS(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX) >
-				 BH_ABS(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))
-				? BH_ABS(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX)
-				: BH_ABS(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ)) < 0x320 &&
+			if (((BH_ABS(currentPlayerVehicle->positionX - alienInstances[arg0].positionX) >
+				 BH_ABS(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))
+				? BH_ABS(currentPlayerVehicle->positionX - alienInstances[arg0].positionX)
+				: BH_ABS(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ)) < 0x320 &&
 				!(*(s32 *) ((u8 *) &alienInstances[otherIndex] + 0x45) & 0x8000)) {
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKD;
@@ -2783,10 +2783,10 @@ void func_802DBBBC_1946CC(u8 arg0) {
 	}
 
 	if ((func_800038E0_44E0() % 100) == 0) {
-		if (((BH_ABS(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX)) >
-				(BH_ABS(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))
-				? (BH_ABS(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX))
-				: (BH_ABS(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))) < distanceThreshold &&
+		if (((BH_ABS(currentPlayerVehicle->positionX - alienInstances[arg0].positionX)) >
+				(BH_ABS(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))
+				? (BH_ABS(currentPlayerVehicle->positionX - alienInstances[arg0].positionX))
+				: (BH_ABS(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))) < distanceThreshold &&
 			!(*(s32 *) ((u8 *) &alienInstances[pad1] + 0x45) & 0x8000)) {
 			alienInstances[arg0].animCounter = 0;
 			alienInstances[arg0].flags |= flagValue;
@@ -2810,10 +2810,10 @@ void func_802DBDDC_1948EC(u8 arg0) {
 	D_8014DD50[alien->rootJointIndex].unk4 = -0x96;
 	if (func_802DB16C_193C7C(arg0, &D_802DDF00_196A10, &D_802DDF0C_196A1C) == 0) {
 		if ((func_800038E0_44E0() % 100) == 0) {
-			if (((BH_ABS(CurrentPlayerVehicle->positionX - alien->positionX)) >
-				 (BH_ABS(CurrentPlayerVehicle->positionZ - alien->positionZ))
-				 ? (BH_ABS(CurrentPlayerVehicle->positionX - alien->positionX))
-				 : (BH_ABS(CurrentPlayerVehicle->positionZ - alien->positionZ))) < 0x320 &&
+			if (((BH_ABS(currentPlayerVehicle->positionX - alien->positionX)) >
+				 (BH_ABS(currentPlayerVehicle->positionZ - alien->positionZ))
+				 ? (BH_ABS(currentPlayerVehicle->positionX - alien->positionX))
+				 : (BH_ABS(currentPlayerVehicle->positionZ - alien->positionZ))) < 0x320 &&
 				!(*(s32 *) ((u8 *) &alienInstances[otherIndex] + 0x45) & 0x8000)) {
 				alien->animCounter = 0;
 				alien->flags |= ALIEN_FLAG_UNKD;
@@ -2858,10 +2858,10 @@ void func_802DBF98_194AA8(u8 arg0)
 	{
 		if ((func_800038E0_44E0() % 100) == 0)
 		{
-			if (((BH_ABS(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX)) >
-						 (BH_ABS(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))
-					 ? (BH_ABS(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX))
-					 : (BH_ABS(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))) < distanceThreshold &&
+			if (((BH_ABS(currentPlayerVehicle->positionX - alienInstances[arg0].positionX)) >
+						 (BH_ABS(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))
+					 ? (BH_ABS(currentPlayerVehicle->positionX - alienInstances[arg0].positionX))
+					 : (BH_ABS(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ))) < distanceThreshold &&
 				!(*(s32 *)((u8 *)&alienInstances[pad1] + 0x45) & 0x8000))
 			{
 				alienInstances[arg0].animCounter = 0;

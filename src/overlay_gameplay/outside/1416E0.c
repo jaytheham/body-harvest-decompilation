@@ -90,7 +90,7 @@ void InitGameCamera(CameraState *arg0) {
 	 f32 zero;
 
 	zero = 0.0f;
-	sp1C = CurrentPlayerVehicle;
+	sp1C = currentPlayerVehicle;
 	osSyncPrintf("-------- GAME CAMERA INITIALISED --------\n", arg0);
 	arg0->unkC = zero;
 	arg0->unk10 = zero;
@@ -110,7 +110,7 @@ void InitGameCamera(CameraState *arg0) {
 	arg0->unk20 = zero;
 	arg0->unk1C = 1.0f;
 	arg0->desiredLookAt = arg0->lookAt;
-	arg0->unk5E = (s16) CurrentPlayerVehicle->direction;
+	arg0->unk5E = (s16) currentPlayerVehicle->direction;
 	{
 		f32 lodColor;
 		if (zero) {} 
@@ -129,7 +129,7 @@ void InitGameCamera(CameraState *arg0) {
 	arg0->nearFarMode = 1;
 	arg0->unk30 = (f32) sp1C->positionX;
 	{
-		s16 temp_v0 = vehicleTypes[CurrentPlayerVehicle->typeIndex].height;
+		s16 temp_v0 = vehicleTypes[currentPlayerVehicle->typeIndex].height;
 		arg0->unk34 = (f32) (temp_v0 - (temp_v0 >> 2)) + (f32) sp1C->positionY;
 	}
 	arg0->unk38 = (f32) sp1C->positionZ;
@@ -141,7 +141,7 @@ void InitGameCamera(CameraState *arg0) {
 	arg0->unk3C = zero;
 	arg0->unk40 = zero;
 	arg0->unk44 = zero;
-	D_80160146 = CurrentPlayerVehicle->direction;
+	D_80160146 = currentPlayerVehicle->direction;
 	vehicleCameraViewIndex = 0;
 	D_80160158 = 0;
 	D_8016015E = 0;
@@ -199,7 +199,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			D_8016012C.value = sp3C;
 		}
 
-		vehicleType = CurrentPlayerVehicle->typeIndex;
+		vehicleType = currentPlayerVehicle->typeIndex;
 		if (((vehicleType == VEHICLE_ADAM) && (D_80160104 != 0)) || ((vehicleType != VEHICLE_ADAM) && (D_80160104 == 0))) {
 			if (vehicleType == VEHICLE_ADAM) {
 				if (arg0->nearFarMode == 1) {
@@ -209,15 +209,15 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 				} else if (arg0->nearFarMode == 0) {
 					arg0->radiusTarget = 0x96;
 				}
-				arg0->unk5E = CurrentPlayerVehicle->direction;
-				D_80160146 = CurrentPlayerVehicle->direction;
+				arg0->unk5E = currentPlayerVehicle->direction;
+				D_80160146 = currentPlayerVehicle->direction;
 			} else {
 				if (arg0->nearFarMode == 1) {
 					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].minCameraDistance * 0x10);
 				} else {
 					arg0->radiusTarget = (s16)(vehicleTypes[vehicleType].maxCameraDistance * 0x10);
 				}
-				arg0->unk60 = CurrentPlayerVehicle->facing;
+				arg0->unk60 = currentPlayerVehicle->facing;
 			}
 			sp3C = 0.1f;
 			D_8016011C = 0.0f;
@@ -230,7 +230,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 			D_80160138.value = sp3C;
 			cameraRotationVelocity = 0;
 			vehicleCameraViewIndex = 0;
-			vehicleType = CurrentPlayerVehicle->typeIndex;
+			vehicleType = currentPlayerVehicle->typeIndex;
 		}
 
 		if (vehicleType == VEHICLE_ADAM) {
@@ -275,7 +275,7 @@ void func_80132980_141930(CameraState *arg0, Unk80052B2C *arg1) {
 	D_8016014C = currentControllerStates[0].button & BUTTON_Z;
 	D_801600F0 = D_801493D0;
 	D_801600F8 = arg0->vehiclePosition;
-	D_80160104 = (s16)CurrentPlayerVehicle->typeIndex;
+	D_80160104 = (s16)currentPlayerVehicle->typeIndex;
 	D_80160154 = D_801591BC;
 	D_80160180 = D_8016017C;
 }
@@ -318,8 +318,8 @@ void func_80133288_142238(CameraState *arg0) {
 		return;
 	}
 	if (D_801600F0 != 0) {
-		arg0->unk5E = (s16) CurrentPlayerVehicle->direction;
-		D_80160146 = CurrentPlayerVehicle->direction;
+		arg0->unk5E = (s16) currentPlayerVehicle->direction;
+		D_80160146 = currentPlayerVehicle->direction;
 		if (arg0->nearFarMode == 1) {
 			arg0->pitchTarget = 0x71C;
 			arg0->radiusTarget = 0x12C;
@@ -352,7 +352,7 @@ void func_801333D0_142380(CameraState *arg0) {
 	VehicleInstance *vehicle;
 	f32 temp_f20;
 
-	vehicle = CurrentPlayerVehicle;
+	vehicle = currentPlayerVehicle;
 	if (D_801600F0 == 0) {
 
 		D_8016011C = 0.0f;
@@ -363,7 +363,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		D_80160130 = 0.1f;
 		D_80160134.value = 0.1f;
 		D_80160138.value = 0.1f;
-		arg0->unk58 = CurrentPlayerVehicle->direction;
+		arg0->unk58 = currentPlayerVehicle->direction;
 	}
 
 	if (currentControllerStates[0].button & BUTTON_C_DOWN) {
@@ -372,7 +372,7 @@ void func_801333D0_142380(CameraState *arg0) {
 	}
 
 	if (D_80160190 == 1) {
-		temp_v0 = func_80132730_1416E0(CurrentPlayerVehicle->direction, arg0->unk58);
+		temp_v0 = func_80132730_1416E0(currentPlayerVehicle->direction, arg0->unk58);
 		temp_v0 = (s16)temp_v0;
 		if (temp_v0 < 0) {
 			arg0->unk58 = (s16)(arg0->unk58 - (temp_v0 / 8));
@@ -385,7 +385,7 @@ void func_801333D0_142380(CameraState *arg0) {
 		}
 
 		if ((((-temp_v0 < temp_v0) ? temp_v0 : -temp_v0) < 200) && (D_80140CF8_14FCA8 == 1)) {
-			arg0->unk58 = CurrentPlayerVehicle->direction;
+			arg0->unk58 = currentPlayerVehicle->direction;
 			D_80160190 = 0;
 			D_80140CF8_Reset = 0;
 		}
@@ -393,7 +393,7 @@ void func_801333D0_142380(CameraState *arg0) {
 
 	if (D_80157570 != 0) {
 		if (D_801575CC == 0) {
-			temp_v0 = func_80132730_1416E0(CurrentPlayerVehicle->direction, arg0->unk58);
+			temp_v0 = func_80132730_1416E0(currentPlayerVehicle->direction, arg0->unk58);
 			temp_v0 = (s16)temp_v0;
 			if (temp_v0 < 0) {
 				arg0->unk58 = (s16)(arg0->unk58 + 0x16C);
@@ -487,10 +487,10 @@ void func_80133934_1428E4(CameraState *arg0) {
 	if (D_801600F0 != 0) {
 		if (arg0->nearFarMode == 1) {
 			arg0->pitchTarget = 0x71C;
-			arg0->radiusTarget = (s16)(vehicleTypes[CurrentPlayerVehicle->typeIndex].minCameraDistance * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[currentPlayerVehicle->typeIndex].minCameraDistance * 0x10);
 		} else {
 			arg0->pitchTarget = 0x1555;
-			arg0->radiusTarget = (s16)(vehicleTypes[CurrentPlayerVehicle->typeIndex].maxCameraDistance * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[currentPlayerVehicle->typeIndex].maxCameraDistance * 0x10);
 		}
 		D_8016011C = 0.0f;
 		D_80160120 = 0.0f;
@@ -515,7 +515,7 @@ void func_80133A54_142A04(CameraState *arg0) {
 	s32 step;
 	VehicleInstance *vehicle;
 
-	vehicle = CurrentPlayerVehicle;
+	vehicle = currentPlayerVehicle;
 
 	if (D_801600F0 == 0) {
 		D_8016011C = 0.0f;
@@ -526,10 +526,10 @@ void func_80133A54_142A04(CameraState *arg0) {
 		D_80160130 = 0.1f;
 		D_80160134.value = 0.1f;
 		D_80160138.value = 0.1f;
-		arg0->unk58 = CurrentPlayerVehicle->facing;
+		arg0->unk58 = currentPlayerVehicle->facing;
 	}
 
-	temp_v0 = func_80132730_1416E0(CurrentPlayerVehicle->facing - D_80052B2C->heading, arg0->unk58);
+	temp_v0 = func_80132730_1416E0(currentPlayerVehicle->facing - D_80052B2C->heading, arg0->unk58);
 	if (temp_v0 >= 0xE39) {
 		step = ((temp_v0 - 0xE38 < D_8015929C) ? temp_v0 - 0xE38 : D_8015929C);
 		arg0->unk58 -= step;
@@ -540,9 +540,9 @@ void func_80133A54_142A04(CameraState *arg0) {
 	}
 
 	arg0->radiusTarget = 0x73;
-	sp40 = (f32)(vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius * 2);
+	sp40 = (f32)(vehicleTypes[currentPlayerVehicle->typeIndex].collisionRadius * 2);
 	sp44.x = (f32)(vehicle->positionX - (((f32)coss(arg0->unk58) / 32768.0) * sp40));
-	sp44.y = (f32)(vehicleTypes[CurrentPlayerVehicle->typeIndex].height + vehicle->positionY + 0x32);
+	sp44.y = (f32)(vehicleTypes[currentPlayerVehicle->typeIndex].height + vehicle->positionY + 0x32);
 	sp44.z = (f32)(vehicle->positionZ - (((f32)sins((u16)arg0->unk58) / 32768.0) * sp40));
 
 	func_801336CC_14267C(arg0, &sp44);
@@ -600,7 +600,7 @@ void func_80133E94_142E44(s32 arg0) {
 
 // AI - Update camera target to vehicle position
 void func_80133EBC_142E6C(CameraState *arg0) {
-	VehicleInstance *veh = CurrentPlayerVehicle;
+	VehicleInstance *veh = currentPlayerVehicle;
 	arg0->unk30 = (f32) veh->positionX;
 	arg0->unk34 = (f32) veh->positionY + (f32) D_80160188;
 	arg0->unk38 = (f32) veh->positionZ;
@@ -777,7 +777,7 @@ void func_801343D8_143388(CameraState *arg0) {
 	sp4C = (s32)arg0->unk38;
 	func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
 	temp_v0 = GetTerrainHeightFixed((s32)sp6C.x, (s32)sp6C.z);
-	temp_s0 = vehicleTypes[CurrentPlayerVehicle->typeIndex].height;
+	temp_s0 = vehicleTypes[currentPlayerVehicle->typeIndex].height;
 	temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 	if (((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 		 ((sp6C.y - temp_v0) < 50.0f)) &&
@@ -794,7 +794,7 @@ void func_801343D8_143388(CameraState *arg0) {
 			sp4C = (s32)arg0->unk38;
 			func_80133C9C_142C4C(&sp6C, &arg0->lookAt, &sp60, arg0->yaw, var_s1, arg0->unk4C, arg0->radius);
 			temp_v0 = GetTerrainHeightFixed((s32)sp6C.x, (s32)sp6C.z);
-			temp_s0 = vehicleTypes[CurrentPlayerVehicle->typeIndex].height;
+			temp_s0 = vehicleTypes[currentPlayerVehicle->typeIndex].height;
 			temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 		} while (((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 			((sp6C.y - temp_v0) < 50.0f)) && (var_s1 != 0x3C71));
@@ -821,7 +821,7 @@ void func_801343D8_143388(CameraState *arg0) {
 		sp50 = (s32)arg0->unk34;
 		sp4C = (s32)arg0->unk38;
 		temp_v0 = GetTerrainHeightFixed((s32)sp6C.x, (s32)sp6C.z);
-		temp_s0 = vehicleTypes[CurrentPlayerVehicle->typeIndex].height;
+		temp_s0 = vehicleTypes[currentPlayerVehicle->typeIndex].height;
 		temp_v0 = (temp_s0 - (temp_s0 >> 2)) + (temp_v0 >> 8);
 		if ((func_80126268_135218((s32)sp6C.x, (s32)sp6C.y, (s32)sp6C.z, &sp54, &sp50, &sp4C, 0, 6) == 1) ||
 			((sp6C.y - temp_v0) < 50.0f)) {
@@ -1178,10 +1178,10 @@ void func_80135380_144330(CameraState *arg0)
 // AI - Vehicle camera target update
 void func_801354C0_144470(CameraState *arg0) {
 	f32 var_f2;
-	VehicleInstance *v1 = CurrentPlayerVehicle;
+	VehicleInstance *v1 = currentPlayerVehicle;
 
 	arg0->unk30 = (f32)v1->positionX;
-	arg0->unk34 = (f32)(vehicleTypes[CurrentPlayerVehicle->typeIndex].height - (vehicleTypes[CurrentPlayerVehicle->typeIndex].height >> 2)) + (f32)v1->positionY;
+	arg0->unk34 = (f32)(vehicleTypes[currentPlayerVehicle->typeIndex].height - (vehicleTypes[currentPlayerVehicle->typeIndex].height >> 2)) + (f32)v1->positionY;
 	arg0->unk38 = (f32)v1->positionZ;
 	var_f2 = (f32)((arg0->nearFarMode == 2) ? 400.0 : 100.0);
 	arg0->unk24 = (f32)(((f64)(f32)coss((u16)v1->facing) / 32768.0) * (f64)var_f2 + (f64)arg0->unk30);
@@ -1195,7 +1195,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 	s32 temp_v0;
 	s32 var_v1;
 
-	sp1E = CurrentPlayerVehicle->facing + cameraRotationVelocity;
+	sp1E = currentPlayerVehicle->facing + cameraRotationVelocity;
 	temp_v0 = func_80132730_1416E0(sp1E, arg0->unk60);
 	if (temp_v0 >= 0) {
 		var_v1 = temp_v0;
@@ -1212,7 +1212,7 @@ void func_80135630_1445E0(CameraState *arg0) {
 
 // vehicleCameraControls?
 void func_801356F4_1446A4(CameraState *arg0) {
-	VehicleType *temp = &vehicleTypes[CurrentPlayerVehicle->typeIndex];
+	VehicleType *temp = &vehicleTypes[currentPlayerVehicle->typeIndex];
 	func_801358E8_144898(arg0, (s16)(temp->minCameraDistance * 0x10), (s16)(temp->maxCameraDistance * 0x10));
 	func_8000345C_405C(3);
 	if (currentControllerStates[CONTROLLER_ONE].button & BUTTON_C_RIGHT) {
@@ -1240,9 +1240,9 @@ void func_801357EC_14479C(CameraState *arg0) {
 		D_80160124 = 0.0f;
 		D_80160134.value = 0.1f;
 		if (arg0->nearFarMode == 1) {
-			arg0->radiusTarget = (s16)(vehicleTypes[CurrentPlayerVehicle->typeIndex].minCameraDistance * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[currentPlayerVehicle->typeIndex].minCameraDistance * 0x10);
 		} else {
-			arg0->radiusTarget = (s16)(vehicleTypes[CurrentPlayerVehicle->typeIndex].maxCameraDistance * 0x10);
+			arg0->radiusTarget = (s16)(vehicleTypes[currentPlayerVehicle->typeIndex].maxCameraDistance * 0x10);
 		}
 	}
 	if (D_801591BC != 0) {
@@ -1256,7 +1256,7 @@ void func_801358E8_144898(CameraState *arg0, s16 arg1, s16 arg2) {
 	f32 temp_f0;
 	s16 temp_s0;
 
-	if ((currentLevel == LEVEL_SIBERIA) && (CurrentPlayerVehicle->typeIndex == VEHICLE_SIBERIA_PROTO_RNV)) {
+	if ((currentLevel == LEVEL_SIBERIA) && (currentPlayerVehicle->typeIndex == VEHICLE_SIBERIA_PROTO_RNV)) {
 		arg0->nearFarMode = 1;
 		arg0->pitchTarget = 0x71C;
 		arg0->radiusTarget = arg1;
@@ -1469,7 +1469,7 @@ s16 func_801361A4_145154(CameraState *arg0)
 	s16 ret;
 	if (D_8016017C && (D_80160180 == 0))
 	{
-		D_80160184 = CurrentPlayerVehicle->direction + 0x8000;
+		D_80160184 = currentPlayerVehicle->direction + 0x8000;
 	}
 
 	if (D_8016017C)
@@ -1479,7 +1479,7 @@ s16 func_801361A4_145154(CameraState *arg0)
 	}
 	else
 	{
-		ret = CurrentPlayerVehicle->direction;
+		ret = currentPlayerVehicle->direction;
 	}
 	return ret;
 }
@@ -1680,7 +1680,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	{
 		return;
 	}
-	player = CurrentPlayerVehicle;
+	player = currentPlayerVehicle;
 	if (player->typeIndex != VEHICLE_ADAM)
 	{
 		return;
@@ -1736,7 +1736,7 @@ void func_80136B50_145B00(s32 arg0, s16 arg1)
 	}
 
 	if (isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) &&
-		CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM &&
+		currentPlayerVehicle->typeIndex == VEHICLE_ADAM &&
 		func_800A3CD0_B2C80() != 0)
 	{
 		func_80136570_145520();

@@ -160,7 +160,7 @@ extern s32 D_80052AE0;
 extern Unk80052B2C D_80052AE8;
 extern Unk80052B2C* D_80052B2C;
 extern VehicleInstance *D_80052B34_Read;
-extern VehicleInstance* CurrentPlayerVehicle; // Ptr to active vehicle instance D_80052B34
+extern VehicleInstance* currentPlayerVehicle; // Ptr to active vehicle instance D_80052B34
 extern s32 cpuFramePrepTime; // CPU frame preparation time: elapsed time from the scheduler starting a frame until the gameplay thread signals that its work is complete, before graphics-task submission. (US D_80052B38) (src: GUESS, medium)
 extern s32 gfxTaskLatency; // Graphics-task completion latency: elapsed time from just after graphics-task submission until the scheduler receives its completion message. (US D_80052B3C) (src: GUESS, medium)
 extern Unk80052B40 D_80052B40;

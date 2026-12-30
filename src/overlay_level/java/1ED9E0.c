@@ -812,7 +812,7 @@ void func_802D5E98_1EEBA8(void) {
 	v1 = (v0 >= 0) ? v0 : -v0;
 
 	// proximity check for bitflags - gate and turret behavior must happen somewhere else?
-	if ((v1 < 0x500 && (v0_2 = vehicleInstances[49].positionZ - buildingInstances[147].zCoord, v1_2 = (v0_2 >= 0) ? v0_2 : -v0_2, v1_2 < 0x500)) || ((v0_3 = CurrentPlayerVehicle->positionX - buildingInstances[147].xCoord, a0 = (v0_3 >= 0) ? v0_3 : -v0_3, a0 < 0xC8) && (v0_4 = CurrentPlayerVehicle->positionZ - buildingInstances[147].zCoord, v1_3 = (v0_4 >= 0) ? v0_4 : -v0_4, v1_3 < 0x15E))) {
+	if ((v1 < 0x500 && (v0_2 = vehicleInstances[49].positionZ - buildingInstances[147].zCoord, v1_2 = (v0_2 >= 0) ? v0_2 : -v0_2, v1_2 < 0x500)) || ((v0_3 = currentPlayerVehicle->positionX - buildingInstances[147].xCoord, a0 = (v0_3 >= 0) ? v0_3 : -v0_3, a0 < 0xC8) && (v0_4 = currentPlayerVehicle->positionZ - buildingInstances[147].zCoord, v1_3 = (v0_4 >= 0) ? v0_4 : -v0_4, v1_3 < 0x15E))) {
 		func_800072CC_7ECC(0xDu);
 	} else {
 		func_800073B8_7FB8(0xDu);
@@ -1149,7 +1149,7 @@ void UpdateJavaStorm(void) {
 
 	defaultFogDistance = D_80031634_32234[(currentLevel - 1) << 1];
 	if ((currentShieldWallIndex == 2) && (beaconTable[currentLevel - 1][2].state == 0)) {
-		targetFogDistance = (s16) (s32) ((f32) defaultFogDistance - ((f32) (CurrentPlayerVehicle->positionY - waterLevel) / 15.0f));
+		targetFogDistance = (s16) (s32) ((f32) defaultFogDistance - ((f32) (currentPlayerVehicle->positionY - waterLevel) / 15.0f));
 	} else {
 		targetFogDistance = defaultFogDistance;
 	}
@@ -1175,7 +1175,7 @@ void UpdateJavaStorm(void) {
 	SetPrecipitationIntensity(0x1F4);
 	volumeJitter = (f32) (func_800038E0_44E0() % 100) / 2000.0f;
 	if (currentShieldWallIndex != 3) {
-		func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - 0xFA0), CurrentPlayerVehicle->positionZ, (f32) (0.325 + (f64) volumeJitter));
+		func_801371B8_146168(D_802E0FBA, 0x18C, currentPlayerVehicle->positionX, (s16) (currentPlayerVehicle->positionY - 0xFA0), currentPlayerVehicle->positionZ, (f32) (0.325 + (f64) volumeJitter));
 		if ((((u32) D_80052A8C % 400U) == 0) && (((u32) D_80052A8C == 400U) || (((u32) D_80052A8C >= 0x191U) && ((func_800038E0_44E0() % 10) == 0)))) {
 			func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 		}
@@ -1183,21 +1183,21 @@ void UpdateJavaStorm(void) {
 
 	// stage 4 lightning - different intensity/randomness based on how far north/south player is
 	if (currentShieldWallIndex == 3) {
-		poolIndexOrPlayerZ = CurrentPlayerVehicle->positionZ;
+		poolIndexOrPlayerZ = currentPlayerVehicle->positionZ;
 
 		// south of coord 15361 (pretty close to processor), lightning directly attacks player
 		if (poolIndexOrPlayerZ >= 0x3C01) {
 			osSyncPrintf("Damage\n");
-			func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - 0x5DC), CurrentPlayerVehicle->positionZ, 0.4f);
+			func_801371B8_146168(D_802E0FBA, 0x18C, currentPlayerVehicle->positionX, (s16) (currentPlayerVehicle->positionY - 0x5DC), currentPlayerVehicle->positionZ, 0.4f);
 			if ((((u32) D_80052A8C % 10U) == 0) && !(func_800038E0_44E0() % 4) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
 				randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 				randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
-				boltStartX = CurrentPlayerVehicle->positionX + randomX;
-				boltStartY = CurrentPlayerVehicle->positionY + 0x5DC;
-				boltStartZ = CurrentPlayerVehicle->positionZ + randomZ;
-				strikeX = CurrentPlayerVehicle->positionX;
-				strikeY = CurrentPlayerVehicle->positionY;
-				strikeZ = CurrentPlayerVehicle->positionZ;
+				boltStartX = currentPlayerVehicle->positionX + randomX;
+				boltStartY = currentPlayerVehicle->positionY + 0x5DC;
+				boltStartZ = currentPlayerVehicle->positionZ + randomZ;
+				strikeX = currentPlayerVehicle->positionX;
+				strikeY = currentPlayerVehicle->positionY;
+				strikeZ = currentPlayerVehicle->positionZ;
 				CreateLightningEffect(boltStartX, boltStartY, boltStartZ, strikeX, strikeY, strikeZ, 6);
 				CreateDirectionalSparksEffect(strikeX, strikeY, strikeZ, 0, 0x7F, 0, 0x64, 0xFF, 0x18, 2, 0xD2, 0xD2, 0xFA);
 				CreateLightningWithImpactBubbleEffect(strikeX, strikeY, strikeZ, 0xC8, 0xC8, 0xC8, 0xFF);
@@ -1206,43 +1206,43 @@ void UpdateJavaStorm(void) {
 				func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
 
 				// different damage if adam or vehicle
-				if (CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
-					func_80123E90_132E40(CurrentPlayerVehicle, 0xC8); // on easy, vehicles observed to take 60 damage per strike
+				if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
+					func_80123E90_132E40(currentPlayerVehicle, 0xC8); // on easy, vehicles observed to take 60 damage per strike
 					return;
 				}
-				func_80123E90_132E40(CurrentPlayerVehicle, 0x4B); // on easy, adam observed to take 22 damage per strike
+				func_80123E90_132E40(currentPlayerVehicle, 0x4B); // on easy, adam observed to take 22 damage per strike
 			}
 
 		// farther north, lightning is more random with offsets; if player stands still, lightning never actually hits	
 		} else {
 			volumeJitterDouble = (f64) volumeJitter;
 			if (poolIndexOrPlayerZ >= 0x2301) {
-				func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
+				func_801371B8_146168(D_802E0FBA, 0x18C, currentPlayerVehicle->positionX, (s16) (currentPlayerVehicle->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
 				if ((((u32) D_80052A8C % 10U) == 0) && !(func_800038E0_44E0() % 8) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
 					randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
-					boltStartX = CurrentPlayerVehicle->positionX + randomX;
-					boltStartY = CurrentPlayerVehicle->positionY + 0x5DC;
-					boltStartZ = CurrentPlayerVehicle->positionZ + randomZ;
-					strikeX = CurrentPlayerVehicle->positionX + (randomX / 2);
-					strikeZ = CurrentPlayerVehicle->positionZ + (randomZ / 2);
+					boltStartX = currentPlayerVehicle->positionX + randomX;
+					boltStartY = currentPlayerVehicle->positionY + 0x5DC;
+					boltStartZ = currentPlayerVehicle->positionZ + randomZ;
+					strikeX = currentPlayerVehicle->positionX + (randomX / 2);
+					strikeZ = currentPlayerVehicle->positionZ + (randomZ / 2);
 
-					strikeY = GetTerrainHeightFixed_4Args(strikeX, strikeZ, boltStartZ, CurrentPlayerVehicle->positionX) >> 8;
+					strikeY = GetTerrainHeightFixed_4Args(strikeX, strikeZ, boltStartZ, currentPlayerVehicle->positionX) >> 8;
 					CreateLightningEffect(boltStartX, boltStartY, boltStartZ, strikeX, strikeY, strikeZ, 5);
 					func_800DEA08_ED9B8(strikeX, strikeY, strikeZ, 0xC8, 0xA, 8, 0x28, 0xDC, 0x50, 0x50, 0x50);
 					CreateDirectionalSparksEffect(strikeX, strikeY, strikeZ, 0, 0x7F, 0, 0x64, 0xFF, 0x10, 2, 0xD2, 0xD2, 0xFA);
 					func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
 				}
 			} else if (poolIndexOrPlayerZ >= 0xA01) {
-				func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
+				func_801371B8_146168(D_802E0FBA, 0x18C, currentPlayerVehicle->positionX, (s16) (currentPlayerVehicle->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
 				if ((((u32) D_80052A8C % 10U) == 0) && ((func_800038E0_44E0() % 12) == 0) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
 					randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
-					boltStartX = CurrentPlayerVehicle->positionX + randomX;
-					boltStartY = CurrentPlayerVehicle->positionY + 0x5DC;
-					boltStartZ = CurrentPlayerVehicle->positionZ + randomZ;
-					strikeX = CurrentPlayerVehicle->positionX + (randomX * 2);
-					strikeZ = CurrentPlayerVehicle->positionZ + (randomZ * 2);
+					boltStartX = currentPlayerVehicle->positionX + randomX;
+					boltStartY = currentPlayerVehicle->positionY + 0x5DC;
+					boltStartZ = currentPlayerVehicle->positionZ + randomZ;
+					strikeX = currentPlayerVehicle->positionX + (randomX * 2);
+					strikeZ = currentPlayerVehicle->positionZ + (randomZ * 2);
 
 					strikeY = GetTerrainHeightFixed(strikeX, strikeZ) >> 8;
 					CreateLightningEffect(boltStartX, boltStartY, boltStartZ, strikeX, strikeY, strikeZ, 4);
@@ -1251,7 +1251,7 @@ void UpdateJavaStorm(void) {
 					func_80135D44_144CF4(strikeX, strikeY, strikeZ, 3.0f);
 				}
 			} else {
-				func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - 0xFA0), poolIndexOrPlayerZ, (f32) (volumeJitterDouble + 0.325));
+				func_801371B8_146168(D_802E0FBA, 0x18C, currentPlayerVehicle->positionX, (s16) (currentPlayerVehicle->positionY - 0xFA0), poolIndexOrPlayerZ, (f32) (volumeJitterDouble + 0.325));
 				if ((((u32) D_80052A8C % 100U) == 0) && ((func_800038E0_44E0() % 10) == 0)) {
 					osSyncPrintf("CREATE LIGHTNING!\n");
 					func_800C0D1C_CFCCC(-0x50, 0x50, 0);
@@ -1375,7 +1375,7 @@ void func_802D7B68_1F0878(u8 arg0) {
 	alienTypes[sp3E].gun1X = sp44[0];
 	alienTypes[sp3E].gun1Y = sp44[1];
 	alienTypes[sp3E].gun1Z = sp44[2];
-	sp40 = func_80084E54_93E04(CurrentPlayerVehicle, &alienInstances[arg0]);
+	sp40 = func_80084E54_93E04(currentPlayerVehicle, &alienInstances[arg0]);
 	if ((func_8000726C_7E6C(0x11) != 0) && (func_8000726C_7E6C(0x2C) == 0) && (func_80084FE8_93F98(arg0, 0x418) != 0)) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_PLAYER;
 		alienInstances[arg0].targetX = buildingInstances[50].xCoord;
@@ -1594,7 +1594,7 @@ void func_802D872C_1F143C(u8 arg0) {
 		func_80088760_97710(alien);
 	}
 	if (alien->unk2C == 0xE) {
-		sp24 = func_80084F00_93EB0((EntityInstance *)CurrentPlayerVehicle, (EntityInstance *)alien) - vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
+		sp24 = func_80084F00_93EB0((EntityInstance *)currentPlayerVehicle, (EntityInstance *)alien) - vehicleTypes[currentPlayerVehicle->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C)) {
 			alien->flags = alien->flags | ALIEN_FLAG_UNKE;
 		}
@@ -2051,19 +2051,19 @@ void func_802D91F8_1F1F08(u8 arg0) {
 
 				if (func_800879A4_96954(arg0, 0x87, 1) != 0)
 				{
-					func_80102DDC_111D8C(CurrentPlayerVehicle, sp92, 0, 30.0f);
-					if (CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM)
+					func_80102DDC_111D8C(currentPlayerVehicle, sp92, 0, 30.0f);
+					if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM)
 					{
 						func_80137468_146418(arg0, 0x258);
 						sp7C = (f32)(((f32)sins((u16)(alienInstances[arg0].facing + 0x4000))) / 32768.0);
 						new_var = coss((u16) (alienInstances[arg0].facing + 0x4000));
-						CreateDirectionalSparksEffect(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, (s8) ((s32) (sp7C * 127.0f)), -0x50, (s8) ((s32) (((f32) (-(((f32) new_var) / 32768.0))) * 127.0f)), 0x5A, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
+						CreateDirectionalSparksEffect(currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, (s8) ((s32) (sp7C * 127.0f)), -0x50, (s8) ((s32) (((f32) (-(((f32) new_var) / 32768.0))) * 127.0f)), 0x5A, 0xFF, 0x28, 0x14, 0xFF, 0xFF, 0xC8);
 					}
 					else
 					{
 						func_80137468_146418(arg0, 0x134);
 					}
-					func_80122524_1314D4(CurrentPlayerVehicle, 0xC8, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+					func_80122524_1314D4(currentPlayerVehicle, 0xC8, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 				}
 			}
 			if (spAF == 3)
@@ -2072,7 +2072,7 @@ void func_802D91F8_1F1F08(u8 arg0) {
 			}
 		}
 		else
-			if ((((alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ) * (alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ)) + ((alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX) * (alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX))) < 0x1D4C0)
+			if ((((alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ) * (alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ)) + ((alienInstances[arg0].positionX - currentPlayerVehicle->positionX) * (alienInstances[arg0].positionX - currentPlayerVehicle->positionX))) < 0x1D4C0)
 			{
 				if (alienInstances[arg0].desiredDirection < alienInstances[arg0].direction)
 				{
@@ -2224,7 +2224,7 @@ void func_802DA210_1F2F20(u8 arg0, s16 arg1, s16 arg2)
 				type = &alienTypes[typeIndex];
 				if (hit != 0)
 				{
-					func_80122524_1314D4(CurrentPlayerVehicle, 0x190, alienInst->positionX, alienInst->positionZ);
+					func_80122524_1314D4(currentPlayerVehicle, 0x190, alienInst->positionX, alienInst->positionZ);
 				}
 				if (arg2 == alienInst->unk26)
 				{
@@ -2272,7 +2272,7 @@ void func_802DA548_1F3258(u8 arg0)
 	sp4A = D_8014DD50[sp4E].unkD;
 	sp4C = D_8014DD50[sp4A].unkD;
 	func_802DA210_1F2F20(arg0, sp4A, sp4C);
-	if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM)
+	if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM)
 	{
 		func_800877E8_96798(arg0, 0x73, 0x78);
 	}
@@ -2282,8 +2282,8 @@ void func_802DA548_1F3258(u8 arg0)
 	}
 	if (!(alien->flags & ALIEN_FLAG_UNKD) && !(alien->collisionFlags & 1))
 	{
-		sp46 = alien->positionX - CurrentPlayerVehicle->positionX;
-		sp44 = alien->positionZ - CurrentPlayerVehicle->positionZ;
+		sp46 = alien->positionX - currentPlayerVehicle->positionX;
+		sp44 = alien->positionZ - currentPlayerVehicle->positionZ;
 		if (func_80086230_951E0(arg0, sp4E, 0x2000) == 0)
 		{
 			var_v1 = BH_ABS(sp46);
@@ -2430,7 +2430,7 @@ void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 		temp_v0_3->gun1Z = 0x3C;
 
 		if (func_800879A4_96954(arg0, 0x1E, 0) != 0) {
-			func_80122524_1314D4(CurrentPlayerVehicle, 0x28, temp_s0->positionX, temp_s0->positionZ);
+			func_80122524_1314D4(currentPlayerVehicle, 0x28, temp_s0->positionX, temp_s0->positionZ);
 		}
 	}
 
@@ -2466,7 +2466,7 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 	func_80086230_951E0(arg0, secondJoint, 0x2000);
 	collision = func_802D8578_1F1288(arg0, 0x14, 0x180);
 	if (alien->flags & ALIEN_FLAG_FALL) {
-		range = vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius + 35;
+		range = vehicleTypes[currentPlayerVehicle->typeIndex].collisionRadius + 35;
 		if (collision && !(alien->collisionFlags & 1)) {
 			alien->speed = alienTypes[alien->typeIndex].defaultSpeed;
 		}
@@ -2491,8 +2491,8 @@ void func_802DB14C_1F3E5C(u8 arg0) {
 	} else {
 		joint->unkA = 0;
 	}
-	dx = alien->positionX - CurrentPlayerVehicle->positionX;
-	dz = alien->positionZ - CurrentPlayerVehicle->positionZ;
+	dx = alien->positionX - currentPlayerVehicle->positionX;
+	dz = alien->positionZ - currentPlayerVehicle->positionZ;
 	negativeX = -dx;
 	negativeZ = -dz;
 	distance = MAX(MAX(dx, negativeX), MAX(dz, negativeZ));
@@ -2534,7 +2534,7 @@ void func_802DB468_1F4178(u8 arg0) {
 			alien->flags &= ~ALIEN_FLAG_FALL;
 		}
 	} else {
-		sp6C = func_80084E54_93E04(alien, CurrentPlayerVehicle);
+		sp6C = func_80084E54_93E04(alien, currentPlayerVehicle);
 		if (sp6C < 0x258) {
 			func_8008E978_9D928(arg0, 0xC8);
 		} else {
@@ -2778,8 +2778,8 @@ void func_802DC230_1F4F40(u8 arg0) {
 			alien->positionY = sp56 - 0x1E;
 		}
 	}
-	if (func_80084E54_93E04(CurrentPlayerVehicle, alien) < 0x5DC) {
-		if (alien->positionY < CurrentPlayerVehicle->positionY || (alien->flags & ALIEN_FLAG_UNKD)) {
+	if (func_80084E54_93E04(currentPlayerVehicle, alien) < 0x5DC) {
+		if (alien->positionY < currentPlayerVehicle->positionY || (alien->flags & ALIEN_FLAG_UNKD)) {
 			func_800871CC_9617C(arg0, 0, 0);
 		}
 	}
@@ -2946,8 +2946,8 @@ void func_802DCA54_1F5764(u8 arg0) {
 		if (groundY < waterLevel) {
 			groundY = (s16) waterLevel;
 		}
-		if (groundY < CurrentPlayerVehicle->positionY) {
-			sampleHeight = CurrentPlayerVehicle->positionY;
+		if (groundY < currentPlayerVehicle->positionY) {
+			sampleHeight = currentPlayerVehicle->positionY;
 		} else {
 			sampleHeight = groundY;
 		}
@@ -3134,7 +3134,7 @@ void func_802DD294_1F5FA4(u8 arg0) {
 		}
 	} else {
 		if ((func_80084FE8_93F98(arg0, 0x400) != 0) && !(alien->collisionFlags & 1) &&
-			(waterLevel >= CurrentPlayerVehicle->positionY)) {
+			(waterLevel >= currentPlayerVehicle->positionY)) {
 			alien->unk2C = 0;
 			alien->flags = alien->flags | ALIEN_FLAG_UNKD;
 		}
@@ -3446,8 +3446,8 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 
 	if (!(parentAlien->flags & (ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKF)) && ((alienInstances[arg0].flags & (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) != (ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD)) && (alienInstances[arg0].unk1E == 0)) {
 		angle = Atan2s(
-			(f32)(CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX),
-			(f32)(CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ)
+			(f32)(currentPlayerVehicle->positionX - alienInstances[arg0].positionX),
+			(f32)(currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ)
 		);
 
 		maxAngle = BH_ABS((s16)(angle - alienInstances[arg0].direction));
@@ -3481,17 +3481,17 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 			func_80124B5C_133B0C(x, y, z, 0x2710, 0x1F4);
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_INVINCIBLE;
 
-			dx = CurrentPlayerVehicle->positionX - x;
-			dz = CurrentPlayerVehicle->positionZ - z;
+			dx = currentPlayerVehicle->positionX - x;
+			dz = currentPlayerVehicle->positionZ - z;
 			distanceScale = (dx * dx) + (dz * dz);
 
-			if ((distanceScale < radiusSquared) && !(CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
+			if ((distanceScale < radiusSquared) && !(currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE)) {
 				distanceScale = radiusSquared - distanceScale;
 
-				dx = alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX;
-				dz = alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ;
+				dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+				dz = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
 				func_80102DDC_111D8C(
-					CurrentPlayerVehicle,
+					currentPlayerVehicle,
 					Atan2s(
 						-dx,
 						-dz
@@ -3500,9 +3500,9 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 					(f32)(distanceScale * 0x32) / 2250000.0f
 				);
 
-				CurrentPlayerVehicle->yawVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
-				CurrentPlayerVehicle->rollVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
-				CurrentPlayerVehicle->pitchVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
+				currentPlayerVehicle->yawVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
+				currentPlayerVehicle->rollVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
+				currentPlayerVehicle->pitchVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
 			}
 		} else if (result == 3) {
 			parentAlien->flags &= ~ALIEN_FLAG_UNKD;
@@ -3535,8 +3535,8 @@ void func_802DE594_1F72A4(u8 arg0) {
 			func_80137468_146418(arg0, 0x25D);
 		}
 		if (!(parentAlien->flags & ALIEN_FLAG_UNKD)) {
-			distance = func_80084E54_93E04((EntityInstance *)CurrentPlayerVehicle, (EntityInstance *)&alienInstances[arg0]);
-			angle = Atan2s((f32) (CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX), (f32) (CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ));
+			distance = func_80084E54_93E04((EntityInstance *)currentPlayerVehicle, (EntityInstance *)&alienInstances[arg0]);
+			angle = Atan2s((f32) (currentPlayerVehicle->positionX - alienInstances[arg0].positionX), (f32) (currentPlayerVehicle->positionZ - alienInstances[arg0].positionZ));
 			if (((alienInstances[arg0].flags & 0xF000) != 0xF000) && (alienInstances[arg0].flags & 0x8000) && (distance < 0x7D0) &&
 				(MAX((s16)(angle - alienInstances[arg0].direction), -(s16)(angle - alienInstances[arg0].direction)) >= 0x4001)) {
 				func_8008751C_964CC(arg0, 0x1F4, 0x258);
@@ -3790,10 +3790,10 @@ void func_802DF1F8_1F7F08(u8 arg0) {
 	type_idx2 = D_8014DD50[type_idx].unkC;
 	func_800A931C_B82CC(type_idx, &D_8014DD50[type_idx2].unk0, &position.x);
 	func_80128428_1373D8(alien, position.x, position.y, position.z, &x, &y, &z);
-	dx = CurrentPlayerVehicle->positionX - x;
-	dz = CurrentPlayerVehicle->positionZ - z;
+	dx = currentPlayerVehicle->positionX - x;
+	dz = currentPlayerVehicle->positionZ - z;
 	yaw = Atan2s(dx, dz) - alien->facing;
-	pitch = (s16)(Atan2s(sqrtf(dx * dx + dz * dz), (alien->positionY + position.y) - CurrentPlayerVehicle->positionY) - D_80047710 - 0x2000) / 2;
+	pitch = (s16)(Atan2s(sqrtf(dx * dx + dz * dz), (alien->positionY + position.y) - currentPlayerVehicle->positionY) - D_80047710 - 0x2000) / 2;
 	if (pitch < -0x2000) {
 		pitch = -0x2000;
 	} else if (pitch >= 0x801) {

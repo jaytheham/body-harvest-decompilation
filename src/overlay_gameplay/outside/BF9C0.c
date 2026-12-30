@@ -2582,7 +2582,7 @@ void CreateCrater(s16 tileX, s16 tileZ, u8 craterType) {
 		break;
 
 	case 2:
-		height = GetTerrainHeightFixed(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ);
+		height = GetTerrainHeightFixed(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ);
 		func_800B8C2C_C7BDC(tileX, tileZ, (s16)(height >> 8));
 		D_8014F832 = 2;
 		D_8014F850 = 1.0f;
@@ -2851,8 +2851,8 @@ void func_800B9C28_C8BD8(void) {
 
 	color4 = D_8013DAF8_14CAA8;
 
-	pos.x = CurrentPlayerVehicle->positionX;
-	pos.z = CurrentPlayerVehicle->positionZ;
+	pos.x = currentPlayerVehicle->positionX;
+	pos.z = currentPlayerVehicle->positionZ;
 
 	CreateLandRingEffect(&pos, 200, 500, 255, &color0.r, 65, 7, 0);
 	CreateLandRingEffect(&pos, 200, 500, 255, &color1.r, 65, 7, 15);
@@ -3202,20 +3202,20 @@ void DrawVtxBufferWater(u8 arg0, s32 unused) {
 				}
 			}
 
-			tileScratch = CurrentPlayerVehicle->positionX - worldX;
+			tileScratch = currentPlayerVehicle->positionX - worldX;
 			if (tileScratch >= 0) {
 				tileBase = tileScratch;
 			} else {
 				tileBase = -tileScratch;
 			}
 			if (tileBase < 0x100) {
-				heightDiff = CurrentPlayerVehicle->positionZ - rowZ;
+				heightDiff = currentPlayerVehicle->positionZ - rowZ;
 				if (heightDiff >= 0) {
 					magnitude = heightDiff;
 				} else {
 					magnitude = -heightDiff;
 				}
-				if ((magnitude < 0x100) && (CurrentPlayerVehicle->positionY < (waterLevel + 0x10))) {
+				if ((magnitude < 0x100) && (currentPlayerVehicle->positionY < (waterLevel + 0x10))) {
 					*flag = 1;
 					continue;
 				}
@@ -3674,7 +3674,7 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 		return;
 	}
 
-	if (CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) {
+	if (currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) {
 		return;
 	}
 
@@ -3686,22 +3686,22 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	playerZCopy = playerZ;
 	func_800DF9C8_EE978(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x78, 0, 0);
 
-	if ((CurrentPlayerVehicle->typeIndex != VEHICLE_DEBUG_BUMP_TYPE_SLOT_7) || !(CurrentPlayerVehicle->forwardSpeed < 0.0f)) {
+	if ((currentPlayerVehicle->typeIndex != VEHICLE_DEBUG_BUMP_TYPE_SLOT_7) || !(currentPlayerVehicle->forwardSpeed < 0.0f)) {
 		randVal = func_800038E0_44E0();
-		func_80102D00_111CB0(CurrentPlayerVehicle,
+		func_80102D00_111CB0(currentPlayerVehicle,
 			(f32)(0x10 - ((randVal & 0xFF) / 8)),
 			40.0f,
 			(f32)(0x10 - ((func_800038E0_44E0() & 0xFF) / 8)));
 	}
 
 	D_80159320 |= 0x800;
-	CurrentPlayerVehicle->pitchVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	CurrentPlayerVehicle->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	CurrentPlayerVehicle->rollVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	currentPlayerVehicle->pitchVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	currentPlayerVehicle->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	currentPlayerVehicle->rollVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
 
-	if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
+	if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
 		func_80124170_133120(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
-		func_80124118_1330C8(CurrentPlayerVehicle, 0x96);
+		func_80124118_1330C8(currentPlayerVehicle, 0x96);
 	}
 }
 
@@ -4031,7 +4031,7 @@ s32 func_800BD688_CC638(s16 targetX, s16 targetY, s16 targetZ, VehicleInstance *
 	{
 		height = waterLevel;
 	}
-	if (vehicle != CurrentPlayerVehicle)
+	if (vehicle != currentPlayerVehicle)
 	{
 		return 1; // Target is not player
 	}
@@ -4081,7 +4081,7 @@ void func_800BD8B8_CC868(void) {
 	}
 
 	if (D_801591AC == 5) {
-		currentShieldWallIndex = func_800B0F20_BFED0(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ);
+		currentShieldWallIndex = func_800B0F20_BFED0(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ);
 		SetCurrentShieldWallBounds();
 		func_800FAC90_109C40();
 	}
@@ -4101,7 +4101,7 @@ void func_800BD8B8_CC868(void) {
 
 		if (state >= 0x50) {
 			gateX = D_8003E0FC_3ECFC[currentLevel - 1][i].xPosition << 8;
-			diff = CurrentPlayerVehicle->positionX - gateX;
+			diff = currentPlayerVehicle->positionX - gateX;
 			if (diff >= 0) {
 				absX = diff;
 			} else {
@@ -4109,7 +4109,7 @@ void func_800BD8B8_CC868(void) {
 			}
 			if (absX < 0xFA) {
 				gateZ = D_8003E0FC_3ECFC[currentLevel - 1][i].zPosition << 8;
-				diff = CurrentPlayerVehicle->positionZ - gateZ;
+				diff = currentPlayerVehicle->positionZ - gateZ;
 				if (diff >= 0) {
 					absZ = diff;
 				} else {
@@ -4117,12 +4117,12 @@ void func_800BD8B8_CC868(void) {
 				}
 				if (absZ < 0xFA) {
 					if (D_8003E0FC_3ECFC[currentLevel - 1][i].unk9 == 1) {
-						if (gateZ < CurrentPlayerVehicle->positionZ) {
+						if (gateZ < currentPlayerVehicle->positionZ) {
 							currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk8;
 						} else {
 							currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk7;
 						}
-					} else if (gateX < CurrentPlayerVehicle->positionX) {
+					} else if (gateX < currentPlayerVehicle->positionX) {
 						currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk8;
 					} else {
 						currentShieldWallIndex = D_8003E0FC_3ECFC[currentLevel - 1][i].unk7;
@@ -4236,9 +4236,9 @@ void func_800BDDCC_CCD7C(void) {
 			}
 		} else if ((D_80151DD0 == 3) && (D_8013D9AC_14C95C == 0) && (currentLevel != LEVEL_COMET)) { // Game Over effects only if not on comet (Black Adam death jumps to state 3 for visual effects only)
 			func_80006DAC_79AC(0x64, 0); // start frontend/game over screen countdown ~5 seconds
-			func_80123AC4_132A74(CurrentPlayerVehicle); // kill active player vehicle
-			func_80123AC4_132A74(CurrentPlayerVehicle); // kill active player vehicle again ensuring Adam dies
-			func_800DFBA8_EEB58(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, 0xFA, 6); // player-centered explosion effects
+			func_80123AC4_132A74(currentPlayerVehicle); // kill active player vehicle
+			func_80123AC4_132A74(currentPlayerVehicle); // kill active player vehicle again ensuring Adam dies
+			func_800DFBA8_EEB58(currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ, 0xFA, 6); // player-centered explosion effects
 			D_80151DD0 = 4;
 		}
 	}
@@ -4253,8 +4253,8 @@ void func_800BDDCC_CCD7C(void) {
 
 	// 2 away from max human count - random white splash visual effects on ground only
 	if ((D_80151DD0 == 1) && ((D_80052A8C % 5U) == 0)) {
-		x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-		z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+		x = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionX) - 0x404;
+		z = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionZ) - 0x404;
 		value = GetTerrainHeightFixed(x, z);
 		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
@@ -4264,8 +4264,8 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random white splash effects on the ground
 		if (((u32)value % 3U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionZ) - 0x404;
 			value = GetTerrainHeightFixed(x, z);
 			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
@@ -4274,8 +4274,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 9U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionZ) - 0x404;
 			func_800DF9C8_EE978(x, (s16)(GetTerrainHeightFixed(x, z) >> 8), z, 0x32, 0, 0);
 		}
 	}
@@ -4283,8 +4283,8 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random expanding light ring visual effects on the ground
 		if ((value & 7) == 0) {
-			position.x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			position.z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			position.x = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionX) - 0x404;
+			position.z = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionZ) - 0x404;
 			color.r = (func_800038E0_44E0() / 512) + 0x7F;
 			color.g = (func_800038E0_44E0() / 512) + 0x7F;
 			color.b = (func_800038E0_44E0() / 512) + 0x7F;
@@ -4294,8 +4294,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 5U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionZ) - 0x404;
 			value = GetTerrainHeightFixed(x, z);
 			func_800DF9C8_EE978(x, (s16)(value >> 8), z, (func_800038E0_44E0() % 0x32) + 0x3C, 0, 0);
 			value = D_80052A8C;
@@ -4303,8 +4303,8 @@ void func_800BDDCC_CCD7C(void) {
 
 		// random lightning visual effects
 		if (((u32)value % 10U) == 3) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionX) - 0x404;
+			z = ((func_800038E0_44E0() / 32) + currentPlayerVehicle->positionZ) - 0x404;
 			value = GetTerrainHeightFixed(x, z);
 			
 			CreateLightningEffect(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
@@ -4642,8 +4642,8 @@ s32 func_800C0D1C_CFCCC(s16 arg0, s16 arg1, s32 arg2) {
 
 	if ((D_8013D9C0_14C970[0] == 0) && ((u8)D_8013D9B0_14C960 == 0) && (D_8013D9AC_14C95C == 0)) {
 		D_8013D9CC_14C97C = arg2;
-		dx = BH_ABS((CurrentPlayerVehicle->positionX >> 7) - arg0);
-		dz = BH_ABS((CurrentPlayerVehicle->positionZ >> 7) - arg1);
+		dx = BH_ABS((currentPlayerVehicle->positionX >> 7) - arg0);
+		dz = BH_ABS((currentPlayerVehicle->positionZ >> 7) - arg1);
 		D_8013D9C4_14C974[0] = (s32)sqrtf(dx * dx + dz * dz);
 		if (arg2 != 0) {
 			D_8013D9C0_14C970[0] = 0;

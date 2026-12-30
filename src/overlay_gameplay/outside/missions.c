@@ -77,7 +77,7 @@ void func_80073DC0_82D70(s32 arg0) {
 				rand = func_800038E0_44E0();
 				r1 = func_800038E0_44E0();
 
-				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)CurrentPlayerVehicle->positionX + (D_8003140C * 500.0f))) - 511.0f), CurrentPlayerVehicle->positionY + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)CurrentPlayerVehicle->positionZ + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
+				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)currentPlayerVehicle->positionX + (D_8003140C * 500.0f))) - 511.0f), currentPlayerVehicle->positionY + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)currentPlayerVehicle->positionZ + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
 				break;
 			}
 
