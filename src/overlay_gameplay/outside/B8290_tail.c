@@ -254,10 +254,10 @@ void func_800AB8CC_BA87C(u8 arg0)
 		{
 			if ((inst->unk24 == 1) || (inst->unk24 == 0x1D))
 			{
-				parentIndex = GetRandomNumber();
-				rand1 = GetRandomNumber();
-				rand2[0] = GetRandomNumber();
-				parentHeight = GetRandomNumber();
+				parentIndex = func_800038E0_44E0();
+				rand1 = func_800038E0_44E0();
+				rand2[0] = func_800038E0_44E0();
+				parentHeight = func_800038E0_44E0();
 				CreateSpurtEffect(inst->positionX, inst->positionY, inst->positionZ, (parentIndex % 50) - 0x19, 0x50, (rand1 % 50) - 0x19, 0x19, 5, (rand2[0] % 8) + 0xC, (parentHeight % 0x23) + 0x69, 0, 0xFF, 0, 0xFF);
 			}
 			else
@@ -406,7 +406,7 @@ void func_800ABE7C_BAE2C(u8 arg0)
 	Vec2_S16 *offsets;
 	s32 baseX;
 	s32 baseZ;
-	rnd = GetRandomNumber() >> 0xD;
+	rnd = func_800038E0_44E0() >> 0xD;
 	i = 0;
 	baseX = x * 256; baseZ = z * 256; do {
 		i++;
@@ -449,7 +449,7 @@ void func_800AC064_BB014(u8 arg0) {
 		alienInstances[arg0].waitCounter = alienInstances[arg0].waitCounter - 1;
 		return;
 	}
-	alienInstances[arg0].waitCounter = (s16) ((GetRandomNumber() >> 6) + 0x80);
+	alienInstances[arg0].waitCounter = (s16) ((func_800038E0_44E0() >> 6) + 0x80);
 	if (++alienInstances[arg0].unk26 >= 2) {
 		alienInstances[arg0].unk26 = 0;
 	}
@@ -571,7 +571,7 @@ s32 func_800AC2FC_BB2AC(u8 arg0)
 
 		alienInstances[(s32)arg0].unk48 = 0x40;
 		alienInstances[(s32)arg0].flags &= ~(ALIEN_FLAG_TARGET_PT | ALIEN_FLAG_TARGET_VEHICLE | ALIEN_FLAG_TARGET_OBJ);
-		temp = (GetRandomNumber() << 11) / 65535;
+		temp = (func_800038E0_44E0() << 11) / 65535;
 		alienInstances[(s32)arg0].direction = alienInstances[(s32)arg0].direction + temp - 0x400;
 		func_800AC198_BB148(arg0);
 		return 0;
@@ -824,7 +824,7 @@ void func_800ACE40_BBDF0(u8 arg0) {
 	if (!(inst->flags & ALIEN_FLAG_FALL)) {
 		inst->speed = inst->unk48;
 		if (func_800ACA3C_BB9EC(arg0) != 0) {
-			randomValue = GetRandomNumber() >> 8;
+			randomValue = func_800038E0_44E0() >> 8;
 			inst->direction = (s16) ((inst->direction + randomValue) - 0x80);
 			if (inst->unk24 != 0) {
 				if (func_800ABCC8_BAC78(arg0) != 0) {

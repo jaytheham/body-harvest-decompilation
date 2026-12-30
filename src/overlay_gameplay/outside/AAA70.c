@@ -1467,7 +1467,7 @@ void DisplayScanner(void) {
 
 				if (func_8009BC48_AABF8(mapX, mapZ, 1) != 0) {
 					if ((alien->typeIndex & 0xFF & 0xFF & 0xFF & 0xFF) == ALIEN_HUMAN) {
-						if (GetRandomNumber() < 0x64) {
+						if (func_800038E0_44E0() < 0x64) {
 							PlaySound2D(0xF3);
 						}
 					} else {

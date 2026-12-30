@@ -383,7 +383,7 @@ void func_802D5590_1EE2A0(void) {
 			temp_f20 = 1000.0;
 			do {
 				if (var_s1 < 4) {
-					func_801371B8_146168(0, 0x185, vehicleInstances[80].positionX, vehicleInstances[80].positionY, (s32) vehicleInstances[80].positionZ, (f32) (((f64) (f32) (GetRandomNumber() % 100) / temp_f20) + 0.25));
+					func_801371B8_146168(0, 0x185, vehicleInstances[80].positionX, vehicleInstances[80].positionY, (s32) vehicleInstances[80].positionZ, (f32) (((f64) (f32) (func_800038E0_44E0() % 100) / temp_f20) + 0.25));
 				}
 
 				// explode humans out of destroyed freighter- happens VERY fast, hard to see them
@@ -1046,16 +1046,16 @@ int UpdateJavaStormCutscene(void) {
 		}
 		break;
 	case 1:
-		randomX = GetRandomNumber() >> 5;
-		randomZ = GetRandomNumber() >> 5;
+		randomX = func_800038E0_44E0() >> 5;
+		randomZ = func_800038E0_44E0() >> 5;
 		if (D_80157F8E % 7 == 0) {
 			CreateLightningEffect(0x3980, 0xB3B, 0x1400, randomX + 0x3778, 0x1194, randomZ + 0x13EC, 10);
 		}
 		if (D_80157F8E++ >= 161) { D_80157F8E = 0; D_80157F8C += 1; }
 		break;
 	case 2:
-		randomX = GetRandomNumber() >> 5;
-		randomZ = GetRandomNumber() >> 5;
+		randomX = func_800038E0_44E0() >> 5;
+		randomZ = func_800038E0_44E0() >> 5;
 		if (D_80157F8E < 60 && D_80157F8E % 12 == 0) {
 			CreateLightningEffect(0x3980, 0xB3B, 0x1400, randomX + 0x3778, 0x1194, randomZ + 0x13EC, 10);
 		}
@@ -1173,10 +1173,10 @@ void UpdateJavaStorm(void) {
 	}
 
 	SetPrecipitationIntensity(0x1F4);
-	volumeJitter = (f32) (GetRandomNumber() % 100) / 2000.0f;
+	volumeJitter = (f32) (func_800038E0_44E0() % 100) / 2000.0f;
 	if (currentShieldWallIndex != 3) {
 		func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - 0xFA0), CurrentPlayerVehicle->positionZ, (f32) (0.325 + (f64) volumeJitter));
-		if ((((u32) D_80052A8C % 400U) == 0) && (((u32) D_80052A8C == 400U) || (((u32) D_80052A8C >= 0x191U) && ((GetRandomNumber() % 10) == 0)))) {
+		if ((((u32) D_80052A8C % 400U) == 0) && (((u32) D_80052A8C == 400U) || (((u32) D_80052A8C >= 0x191U) && ((func_800038E0_44E0() % 10) == 0)))) {
 			func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 		}
 	}
@@ -1189,7 +1189,7 @@ void UpdateJavaStorm(void) {
 		if (poolIndexOrPlayerZ >= 0x3C01) {
 			osSyncPrintf("Damage\n");
 			func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - 0x5DC), CurrentPlayerVehicle->positionZ, 0.4f);
-			if ((((u32) D_80052A8C % 10U) == 0) && !(GetRandomNumber() % 4) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
+			if ((((u32) D_80052A8C % 10U) == 0) && !(func_800038E0_44E0() % 4) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
 				randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 				randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
 				boltStartX = CurrentPlayerVehicle->positionX + randomX;
@@ -1218,7 +1218,7 @@ void UpdateJavaStorm(void) {
 			volumeJitterDouble = (f64) volumeJitter;
 			if (poolIndexOrPlayerZ >= 0x2301) {
 				func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
-				if ((((u32) D_80052A8C % 10U) == 0) && !(GetRandomNumber() % 8) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
+				if ((((u32) D_80052A8C % 10U) == 0) && !(func_800038E0_44E0() % 8) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
 					randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					boltStartX = CurrentPlayerVehicle->positionX + randomX;
@@ -1235,7 +1235,7 @@ void UpdateJavaStorm(void) {
 				}
 			} else if (poolIndexOrPlayerZ >= 0xA01) {
 				func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - (s16) (s32) ((2500.0f * ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) + 1500.0f)), poolIndexOrPlayerZ, (f32) (((f64) (1.0f - ((f32) (0x3C00 - poolIndexOrPlayerZ) / 12800.0f)) * 0.075) + 0.325 + volumeJitterDouble));
-				if ((((u32) D_80052A8C % 10U) == 0) && ((GetRandomNumber() % 12) == 0) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
+				if ((((u32) D_80052A8C % 10U) == 0) && ((func_800038E0_44E0() % 12) == 0) && (func_800C0D1C_CFCCC(-0x50, 0x50, 1) != 0)) {
 					randomX = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					randomZ = 0x400 - (func_800038E0_44E0_U16() >> 5);
 					boltStartX = CurrentPlayerVehicle->positionX + randomX;
@@ -1252,7 +1252,7 @@ void UpdateJavaStorm(void) {
 				}
 			} else {
 				func_801371B8_146168(D_802E0FBA, 0x18C, CurrentPlayerVehicle->positionX, (s16) (CurrentPlayerVehicle->positionY - 0xFA0), poolIndexOrPlayerZ, (f32) (volumeJitterDouble + 0.325));
-				if ((((u32) D_80052A8C % 100U) == 0) && ((GetRandomNumber() % 10) == 0)) {
+				if ((((u32) D_80052A8C % 100U) == 0) && ((func_800038E0_44E0() % 10) == 0)) {
 					osSyncPrintf("CREATE LIGHTNING!\n");
 					func_800C0D1C_CFCCC(-0x50, 0x50, 0);
 				}
@@ -1516,11 +1516,11 @@ void func_802D7FCC_1F0CDC(u8 arg0) {
 
 	if (alienInstances[arg0].unk2C < 0x4A) {
 		D_8014DD50[bodyId].unk6Unsigned += 0x96;
-		if ((alienInstances[arg0].unk2C % ((GetRandomNumber() % 7) + 1)) == 0) {
-			randomOffset[0] = GetRandomNumber();
-			randomOffset[1] = GetRandomNumber();
-			randomOffset[2] = GetRandomNumber();
-			randomSize = GetRandomNumber();
+		if ((alienInstances[arg0].unk2C % ((func_800038E0_44E0() % 7) + 1)) == 0) {
+			randomOffset[0] = func_800038E0_44E0();
+			randomOffset[1] = func_800038E0_44E0();
+			randomOffset[2] = func_800038E0_44E0();
+			randomSize = func_800038E0_44E0();
 			func_800DFA34_EE9E4(
 					alienInstances[arg0].positionX + randomOffset[0] % 100 - 0x32,
 					alienInstances[arg0].positionY + randomOffset[1] % 100 - 0x32,
@@ -1684,11 +1684,11 @@ void func_802D89C4_1F16D4(u8 arg0)
 				return;
 			}
 			CreateColoredExplosionEffect(alien->positionX, alien->positionY, alien->positionZ, (alienTypes[alienTypeIndex].collisionRadius * 2), 0);
-			newv = (GetRandomNumber() >> 7);
+			newv = (func_800038E0_44E0() >> 7);
 			alien->velocityY = ((alien->velocityY + newv) + 0x300);
 			alien->flags = (alien->flags | ALIEN_FLAG_FALL);
-			alien->targetX = (0x1000 - (GetRandomNumber() >> 5));
-			alien->targetZ = (0x1000 - (GetRandomNumber() >> 5));
+			alien->targetX = (0x1000 - (func_800038E0_44E0() >> 5));
+			alien->targetZ = (0x1000 - (func_800038E0_44E0() >> 5));
 			alien->unk26 = 1U;
 			alien->unk2C = 0x50;
 			alien->speed = 0x300;
@@ -1696,7 +1696,7 @@ void func_802D89C4_1F16D4(u8 arg0)
 	}
 	if ((alien->velocityY <= 0) && (alien->unk26 != 0))
 	{
-		newv = (GetRandomNumber() >> 7);
+		newv = (func_800038E0_44E0() >> 7);
 		alien->velocityY = ((alien->velocityY + newv) + 0x300);
 		alien->unk26 = 0U;
 		if (alien->flags & (ALIEN_FLAG_ACTIVATION_PENDING | ALIEN_FLAG_IN_ACTIVE_LIST))
@@ -1810,7 +1810,7 @@ void func_802D8D68_1F1A78(u8 arg0)
 			alienInstances[arg0].flags &= ~ALIEN_FLAG_FALL;
 		}
 	}
-	else if ((GetRandomNumber() < 1000) && (alienInstances[arg0].unk1E == 0) &&
+	else if ((func_800038E0_44E0() < 1000) && (alienInstances[arg0].unk1E == 0) &&
 			 (alienInstances[arg0].speed >= 0x81))
 	{
 		sp43 = alienInstances[arg0].positionX >> 8;
@@ -2157,7 +2157,7 @@ void func_802D9CB8_1F29C8(u8 alienIdx) {
 // helper called thru Mantosaur behavior
 void func_802DA18C_1F2E9C(u8 arg0, s16 arg1, s16 arg2) {
 	alienInstances[arg0].flags = alienInstances[arg0].flags | ALIEN_FLAG_UNKD;
-	if ((GetRandomNumber() & 1) && (arg2 != -1)) {
+	if ((func_800038E0_44E0() & 1) && (arg2 != -1)) {
 		alienInstances[arg0].unk26 = (u8)arg2;
 	} else {
 		alienInstances[arg0].unk26 = (u8)arg1;
@@ -2437,7 +2437,7 @@ void func_802DAFD0_1F3CE0(u8 arg0, s16 arg1) {
 	if (sp47 == 0xA) {
 		temp_s0->flags &= ~(ALIEN_FLAG_UNKG | ALIEN_FLAG_UNKF);
 		temp_s0->collisionFlags |= 1;
-		temp_s0->collisionCounter = (GetRandomNumber() >> 0xB) + 0x20;
+		temp_s0->collisionCounter = (func_800038E0_44E0() >> 0xB) + 0x20;
 		temp_s0->secondaryAnimCounter = 0xFF;
 	}
 }
@@ -2789,16 +2789,16 @@ void func_802DC230_1F4F40(u8 arg0) {
 	if (alien->unk2C != 0) {
 		alien->unk2C--;
 	} else {
-		alien->unk2C = GetRandomNumber() % 8;
-		temp = GetRandomNumber();
+		alien->unk2C = func_800038E0_44E0() % 8;
+		temp = func_800038E0_44E0();
 		CreateWaterDropletsEffect(0x3C, alienTypes[alien->typeIndex].collisionRadius, (u8)((temp % 6) + 6), alien->positionX, alien->positionY + 0x28, alien->positionZ);
-		temp = GetRandomNumber();
+		temp = func_800038E0_44E0();
 		if (temp % 10 != 0) {
 			func_801371B8_146168((s32)alien, 0x13F, alien->positionX, alien->positionY, alien->positionZ, -1.0f);
 		}
 	}
 	if (alien->flags & ALIEN_FLAG_HIT_FLASH) {
-		temp = GetRandomNumber();
+		temp = func_800038E0_44E0();
 		temp = temp % 4;
 		CreateSpurtEffect(alien->positionX, (s16)(alien->positionY + 0x80), alien->positionZ, 0, 0x7F, 0, 0x5A, 0xC, 0xA, 0xFF, D_802E0884_1F9594[temp].r, D_802E0884_1F9594[temp].g, D_802E0884_1F9594[temp].b, 0x96);
 	}
@@ -2818,16 +2818,16 @@ void func_802DC4A8_1F51B8(u8 idx) {
 		CreateLightningWithImpactBubbleEffect(alienInstances[idx].positionX, alienInstances[idx].positionY, alienInstances[idx].positionZ, 0x7D0, D_802E0884_1F9594[0].r, D_802E0884_1F9594[0].g, D_802E0884_1F9594[0].b);
 		return;
 	}
-	if ((alienInstances[idx].unk2C % ((GetRandomNumber() % 10) + 4)) == 0) {
+	if ((alienInstances[idx].unk2C % ((func_800038E0_44E0() % 10) + 4)) == 0) {
 
-		colorIndex = GetRandomNumber() % 4;
+		colorIndex = func_800038E0_44E0() % 4;
 
-		x = ((GetRandomNumber() % 90) + ((const AlienInstance *)&alienInstances[idx])->positionX) - 0x2D;
+		x = ((func_800038E0_44E0() % 90) + ((const AlienInstance *)&alienInstances[idx])->positionX) - 0x2D;
 
-		y = (GetRandomNumber() % 160) + ((const AlienInstance *)&alienInstances[idx])->positionY;
+		y = (func_800038E0_44E0() % 160) + ((const AlienInstance *)&alienInstances[idx])->positionY;
 
-		z = ((GetRandomNumber() % 90) + ((const AlienInstance *)&alienInstances[idx])->positionZ) - 0x2D;
-		size = (GetRandomNumber() % 400) + 0x64;
+		z = ((func_800038E0_44E0() % 90) + ((const AlienInstance *)&alienInstances[idx])->positionZ) - 0x2D;
+		size = (func_800038E0_44E0() % 400) + 0x64;
 
 		CreateLightningWithImpactBubbleEffect(x, y, z, size, D_802E0884_1F9594[colorIndex].r, D_802E0884_1F9594[colorIndex].g, D_802E0884_1F9594[colorIndex].b);
 
@@ -3019,10 +3019,10 @@ void func_802DCE34_1F5B44(u8 arg0) {
 			width = alienTypes[typeIndex].shadowWidth;
 			depth = alienTypes[typeIndex].shadowDepth;
 			height = alienTypes[typeIndex].collisionHeight;
-			randomX = GetRandomNumber();
-			randomY = GetRandomNumber();
-			randomZ = GetRandomNumber();
-			result = GetRandomNumber(),
+			randomX = func_800038E0_44E0();
+			randomY = func_800038E0_44E0();
+			randomZ = func_800038E0_44E0();
+			result = func_800038E0_44E0(),
 			CreateColoredExplosionEffect(
 				(randomX % width) + ((const AlienInstance *)&alienInstances[arg0])->positionX - (width >> 1),
 				(randomY % (height >> 1)) + ((const AlienInstance *)&alienInstances[arg0])->positionY - (height >> 1),
@@ -3416,10 +3416,10 @@ void func_802DDE04_1F6B14(u8 arg0) {
 
 				if ((alienInstances[arg0].flags & 0xF000) != 0xF000) {
 					if (alienInstances[arg0].flags & 0x6000) {
-						alienInstances[arg0].unk1E = (GetRandomNumber() % 70) + 0x1E;
+						alienInstances[arg0].unk1E = (func_800038E0_44E0() % 70) + 0x1E;
 						return;
 					}
-					alienInstances[arg0].unk1E = (GetRandomNumber() % 100) + 0x32;
+					alienInstances[arg0].unk1E = (func_800038E0_44E0() % 100) + 0x32;
 				}
 			} else if (animationResult == 4) {
 				parentAlien->flags = (parentAlien->flags & ~(ALIEN_FLAG_UNKE | ALIEN_FLAG_UNKD));
@@ -3500,9 +3500,9 @@ void func_802DE0C8_1F6DD8(u8 arg0) {
 					(f32)(distanceScale * 0x32) / 2250000.0f
 				);
 
-				CurrentPlayerVehicle->yawVelocity = 0x3E8 - (GetRandomNumber() % 2000);
-				CurrentPlayerVehicle->rollVelocity = 0x3E8 - (GetRandomNumber() % 2000);
-				CurrentPlayerVehicle->pitchVelocity = 0x3E8 - (GetRandomNumber() % 2000);
+				CurrentPlayerVehicle->yawVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
+				CurrentPlayerVehicle->rollVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
+				CurrentPlayerVehicle->pitchVelocity = 0x3E8 - (func_800038E0_44E0() % 2000);
 			}
 		} else if (result == 3) {
 			parentAlien->flags &= ~ALIEN_FLAG_UNKD;
@@ -3569,8 +3569,8 @@ void func_802DE594_1F72A4(u8 arg0) {
 				parentAlien->flags = flags | (ALIEN_FLAG_UNKF | ALIEN_FLAG_UNKD);
 				alienInstances[arg0].animCounter = 0;
 				alienInstances[arg0].flags = (alienInstances[arg0].flags & ~ALIEN_FLAG_PLAYER);
-				alienInstances[arg0].targetX = ((alienInstances[arg0].positionX - (GetRandomNumber() >> 3)) + 0x1000);
-				alienInstances[arg0].targetZ = ((alienInstances[arg0].positionZ - (GetRandomNumber() >> 3)) + 0x1000);
+				alienInstances[arg0].targetX = ((alienInstances[arg0].positionX - (func_800038E0_44E0() >> 3)) + 0x1000);
+				alienInstances[arg0].targetZ = ((alienInstances[arg0].positionZ - (func_800038E0_44E0() >> 3)) + 0x1000);
 				break;
 			}
 		}
@@ -4102,7 +4102,7 @@ void func_802E01A0_1F8EB0(u8 arg0) {
 	self = &alienInstances[arg0];
 	if (!(self->flags & ALIEN_FLAG_DEAD)) {
 		CreateLightningWithImpactBubbleEffect(self->positionX, self->positionY, self->positionZ, 0x12C, 0x8C, 0x8C, 0xC8);
-		self->unk2C = (GetRandomNumber() % 200) + 0x3C;
+		self->unk2C = (func_800038E0_44E0() % 200) + 0x3C;
 		parentId = self->parentIndex;
 		parent = &alienInstances[parentId];
 		parent->flags = parent->flags & ~ALIEN_FLAG_UNKD;
@@ -4121,11 +4121,11 @@ void func_802E01A0_1F8EB0(u8 arg0) {
 			self->positionY = groundHeight;
 			CreateWaterDropletsEffect(0x32, 0x19, 0x5F, (s16)sp74, sp70, (s16)sp6C);
 		}
-	} else if ((GetRandomNumber() % 3) == 0) {
-		sp68 = (GetRandomNumber() % 150) + 0x32;
-		trigResult = sins(GetRandomNumber() % 0xFFFF);
+	} else if ((func_800038E0_44E0() % 3) == 0) {
+		sp68 = (func_800038E0_44E0() % 150) + 0x32;
+		trigResult = sins(func_800038E0_44E0() % 0xFFFF);
 		sp64 = ((f32)trigResult / 32768.0) * (f64)sp68;
-		trigResult = coss(GetRandomNumber() % 0xFFFF);
+		trigResult = coss(func_800038E0_44E0() % 0xFFFF);
 		CreateLightningEffect((s16)sp74, sp70, (s16)sp6C, sp74 + sp64, sp70, (u32)sp6C + (s32)(-((f32)trigResult / 32768.0) * (f64)sp68), 2);
 	}
 	if (self->unk2C == 1) {

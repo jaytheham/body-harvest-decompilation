@@ -1736,20 +1736,20 @@ void func_8011A2A0_129250(void) {
 					D_80140A90_14FA40[timerIndex - 115] = oldTimer - 1;
 					if (oldTimer <= 0) {
 						period = &D_8015EB88[index];
-						D_80140A90_14FA40[index] = (GetRandomNumber() & 0x3F) + 0x3C;
-						D_8015EB86[firingIndex] = (GetRandomNumber() & 0x1F) + 0x10;
-						*period = (GetRandomNumber() & 3) + 9;
+						D_80140A90_14FA40[index] = (func_800038E0_44E0() & 0x3F) + 0x3C;
+						D_8015EB86[firingIndex] = (func_800038E0_44E0() & 0x1F) + 0x10;
+						*period = (func_800038E0_44E0() & 3) + 9;
 					}
 					if (D_8015EB86[firingIndex]-- > 0) {
 						phaseLength = D_8015EB88[index];
 						if ((u32)D_80052A8C % phaseLength < (phaseLength >> 1)) {
-							randomX = GetRandomNumber();
+							randomX = func_800038E0_44E0();
 							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + CurrentPlayerVehicle->positionX + (randomX & 0x7F)) - 0x3F;
 							targetZ = CurrentPlayerVehicle->positionZ;
 							if (targetZ < 0x51A4) {
 								targetZ = 0x51A4;
 							}
-							targetZ += (GetRandomNumber() & 0x7F) - 0x3F;
+							targetZ += (func_800038E0_44E0() & 0x7F) - 0x3F;
 							if (index == 0) {
 								D_80158E78 = &vehicleInstances[126];
 							} else {
@@ -1955,13 +1955,13 @@ void func_8011A604_1295B4(void) {
 
 					if ((func_80117464_126414((u8)entryId) != 0) && !(((i * 7) + D_80052A8C) & 0x1F)) {
 
-						yTerrain = GetRandomNumber() & 0xFFFF;
-						y = GetRandomNumber() & 0xFFFF;
-						randomZ = GetRandomNumber() & 0xFFFF;
+						yTerrain = func_800038E0_44E0() & 0xFFFF;
+						y = func_800038E0_44E0() & 0xFFFF;
+						randomZ = func_800038E0_44E0() & 0xFFFF;
 						func_800DEA08_ED9B8((s16) (((yTerrain >> 9) + inst->xCoord) - 0x40),
 											 (s16) ((inst->yCoord + type->height) - (y >> 9)),
 											 (s16) (((randomZ >> 9) + inst->zCoord) - 0x40),
-											 (s16) ((s32) (GetRandomNumber() + 0xFA) >> 9),
+											 (s16) ((s32) (func_800038E0_44E0() + 0xFA) >> 9),
 											 8,
 											 8,
 											 0x32,
@@ -2202,7 +2202,7 @@ void func_8011BB94_12AB44(s32 arg0, s32 arg1) {
 			if (radius < 0x82) {
 				radius = 0x82;
 			}
-			temp = GetRandomNumber() % 4;
+			temp = func_800038E0_44E0() % 4;
 			func_800DF038_EDFE8(x, y, z, radius, temp + 4, 0);
 			func_80135D44_144CF4(x, y, z, 3.0f);
 		}

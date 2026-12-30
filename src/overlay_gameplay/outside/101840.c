@@ -966,8 +966,8 @@ void func_800F4748_1036F8(UnkF9230ShadowWalker *arg0, u8 arg1, u8 arg2)
 	{
 		if (arg0->limbs[0].unk22 == 0x10)
 		{
-			next->unkA = (GetRandomNumber() % 10) + next->unk0;
-			next->unkC = (GetRandomNumber() % 10) + next->unk4;
+			next->unkA = (func_800038E0_44E0() % 10) + next->unk0;
+			next->unkC = (func_800038E0_44E0() % 10) + next->unk4;
 			return;
 		}
 		tempA = func_800F41E0_103190(next->unk0, next->unk6, arg1, animLerp);
@@ -2326,8 +2326,8 @@ void func_800F8B24_107AD4(s32 arg0) {
 				spE8[2] = z2;
 
 				if (walker->limbs[0].unk22 == 4) {
-					spE8[0] += GetRandomNumber() % 16 - 8;
-					spE8[2] += GetRandomNumber() % 16 - 8;
+					spE8[0] += func_800038E0_44E0() % 16 - 8;
+					spE8[2] += func_800038E0_44E0() % 16 - 8;
 				}
 
 				renderType = walker->limbs[0].unk23;

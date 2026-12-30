@@ -1267,7 +1267,7 @@ void DrawInterfaceItems(void)
 	s32 sp5C;
 
 	var_s4 = interfaceItems;
-	GetRandomNumber();
+	func_800038E0_44E0();
 	D_800946E0_64B90[0] += 0x320;
 	gDPSetTexturePersp(displayListCursor++, G_TP_NONE);
 	gSPTexture(displayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);

@@ -1742,7 +1742,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 		flags = animState->unk18;
 		if (((flags == 3) || (flags == 8)) && (animState->unk1C == 1.0f)) {
 			PlaySound2D(0x96);
-			randomFrame = ((GetRandomNumber() & 1) * 0.1) + 0.2;
+			randomFrame = ((func_800038E0_44E0() & 1) * 0.1) + 0.2;
 			func_80014A3C_1563C(D_800E6F00, 0x97, 0, 0, randomFrame);
 		}
 	}
