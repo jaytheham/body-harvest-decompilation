@@ -1112,7 +1112,7 @@ void func_8007CAA8_164B68(VehicleInstance *arg0, OSContPad *arg1)
 	s32 *heading;
 	f32 trig;
 
-	if (((s16)D_80052B34->hitPoints <= 0) && (D_80052AD0 != 0))
+	if (((s16)CurrentPlayerVehicle->hitPoints <= 0) && (D_80052AD0 != 0))
 	{
 		interiorStateFlags |= 0x4000;
 		func_80006DAC_79AC(0x96, 0);
@@ -1515,7 +1515,7 @@ void func_8007DDA0_165E60(VehicleInstance *arg0, OSContPad *arg1) {
 
 	if (flags & 0x4000) {
 		hasSearchAnim = D_800E6A68 & 0x10;
-		if ((hasSearchAnim != 0x10) && (D_80052B34->hitPoints <= 0)) {
+		if ((hasSearchAnim != 0x10) && (CurrentPlayerVehicle->hitPoints <= 0)) {
 			func_8007DAA8_165B68(D_800E6F00, D_800A06DC_18879C[D_800E6A6C], NULL, 0.0f, 0x10);
 			D_800E6A68 |= 0x10;
 			hasSearchAnim = D_800E6A68 & 0x10;
@@ -1862,7 +1862,7 @@ void DrawPlayer(VehicleInstance *arg0) {
 
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031160), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 	gSPDisplayList(displayListCursor++, &D_80031200);
-	if (D_80052B34->flags & 0x2000) {
+	if (CurrentPlayerVehicle->flags & 0x2000) {
 		gDPSetFogColor(displayListCursor++, 0xFF, 0xFF, 0xFF, 0xFF);
 		gSPFogPosition(displayListCursor++, 0, 100);
 		osSyncPrintf("ouch\n");
@@ -1938,8 +1938,8 @@ void DrawPlayer(VehicleInstance *arg0) {
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
 	gSPPopMatrix(displayListCursor++, G_MTX_MODELVIEW);
-	if (D_80052B34->flags & 0x2000) {
-		D_80052B34->flags &= 0xDFFF;
+	if (CurrentPlayerVehicle->flags & 0x2000) {
+		CurrentPlayerVehicle->flags &= 0xDFFF;
 	}
 	gSPMatrix(displayListCursor++, K0_TO_PHYS(&D_80031120_31D20), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }

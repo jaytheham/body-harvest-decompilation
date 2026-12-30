@@ -78,7 +78,7 @@ void ActivateBeacon(s32 arg0, s32 arg1) {
 // Check A-button press to activate beacon
 void func_800A5B30_B4AE0(s32 arg0, s16 arg1) {
 	if ((isButtonNewlyPressed(CONTROLLER_ONE, BUTTON_A) != 0) &&
-		(D_80052B34->typeIndex == VEHICLE_ADAM) &&
+		(CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) &&
 		(D_8004794C == 0) &&
 		(D_80048188 != 1)) {
 		ActivateBeacon((s32) (D_8015FAD0[arg1].unk1E - 0x1000) / 2, 1);
@@ -214,10 +214,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
-			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionX);
+			vertexCursor->v.ob[1] = CurrentPlayerVehicle->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -229,10 +229,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
-			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionX);
+			vertexCursor->v.ob[1] = CurrentPlayerVehicle->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -248,10 +248,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			trig = coss(angle);
 
 			height = i * verticalSpacing - 0x96;
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
-			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionX);
+			vertexCursor->v.ob[1] = CurrentPlayerVehicle->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -263,10 +263,10 @@ void func_800A6020_B4FD0(s16 phase) {
 			angle += 0xFA0;
 			height += heightStep;
 			trig = coss(angle);
-			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionX);
-			vertexCursor->v.ob[1] = D_80052B34->positionY + height;
+			vertexCursor->v.ob[0] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionX);
+			vertexCursor->v.ob[1] = CurrentPlayerVehicle->positionY + height;
 			trig = sins(angle);
-			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + D_80052B34->positionZ);
+			vertexCursor->v.ob[2] = (s16)((((f32)trig / 32768.0) * radius) + CurrentPlayerVehicle->positionZ);
 			vertexCursor->v.flag = 0;
 			vertexCursor->v.tc[0] = 0;
 			vertexCursor->v.tc[1] = 0;
@@ -338,7 +338,7 @@ void func_800A68CC_B587C(void) {
 
 	case 2:
 		D_80157A3C -= 4;
-		D_80052B34->positionY = (D_80052B34->positionY - (D_80157A3C << 1)) + 0x80;
+		CurrentPlayerVehicle->positionY = (CurrentPlayerVehicle->positionY - (D_80157A3C << 1)) + 0x80;
 
 		if (D_80157A3C == 8) {
 			func_800E35E0_F2590(0x50);
@@ -352,7 +352,7 @@ void func_800A68CC_B587C(void) {
 			func_800E35E0_F2590(0xFF);
 			D_80157A3C = 0;
 			D_8013D890_14C840 = 3;
-			func_80135D44_144CF4(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 2.0f);
+			func_80135D44_144CF4(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, 2.0f);
 		}
 
 		func_800A6020_B4FD0(D_80157A3C / 4);
@@ -360,7 +360,7 @@ void func_800A68CC_B587C(void) {
 		break;
 
 	case 3:
-		D_80052B34->positionY = (D_80052B34->positionY - (D_80157A3C << 1)) + 0x80;
+		CurrentPlayerVehicle->positionY = (CurrentPlayerVehicle->positionY - (D_80157A3C << 1)) + 0x80;
 		++warpTimer;
 
 		if (warpTimer < 0xB) {
@@ -383,15 +383,15 @@ void func_800A68CC_B587C(void) {
 
 			SetCurrentShieldWallBounds();
 
-			SetVehiclePositionX(D_80052B34, sp2E);
-			SetVehiclePositionZ(D_80052B34, sp2C);
+			SetVehiclePositionX(CurrentPlayerVehicle, sp2E);
+			SetVehiclePositionZ(CurrentPlayerVehicle, sp2C);
 
 			temp = GetTerrainHeightFixed(sp2E, sp2C) >> 8;
 			if ((currentLevel == LEVEL_AMERICA) && (D_8013D894_14C844 == 1)) {
 				temp = 0x7D0;
 			}
-			SetVehiclePositionY(D_80052B34, temp);
-			D_80052B34->direction = sp28;
+			SetVehiclePositionY(CurrentPlayerVehicle, temp);
+			CurrentPlayerVehicle->direction = sp28;
 
 			D_801493A0 = -0x6F;
 			D_80149398 = 0x6F;
@@ -409,11 +409,11 @@ void func_800A68CC_B587C(void) {
 			D_80052AE8.unk1A = sp2C;
 			D_80052AE8.unk3C = sp2E;
 			D_80052AE8.unk3E = sp2C;
-			D_80052B34->facing = sp28;
+			CurrentPlayerVehicle->facing = sp28;
 
 			sp26 = coss(D_80052B2C->unk1E);
 			D_80052B2C->unk0 = (((f32)coss(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unkC;
-			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) / 32768.0) * D_80052B2C->unk1C) + D_80052B34->positionY;
+			D_80052B2C->unk4 = (((f32)sins(D_80052B2C->unk1E) / 32768.0) * D_80052B2C->unk1C) + CurrentPlayerVehicle->positionY;
 			sp26 = coss(D_80052B2C->unk1E);
 			D_80052B2C->unk8 = (((f32)sins(0xFA0) / 32768.0) * D_80052B2C->unk1C * ((f32)sp26 / 32768.0)) + D_80052B2C->unk14;
 			PlaySound2D(0xD7);
@@ -430,13 +430,13 @@ void func_800A68CC_B587C(void) {
 		if (warpTimer >= 0x14) {
 			func_800E35E0_F2590(0xFF);
 			D_8013D890_14C840 = 4;
-			func_80135D44_144CF4(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 5.0f);
+			func_80135D44_144CF4(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, 5.0f);
 		}
 		break;
 
 	case 4:
 		D_80157A3C += 4;
-		D_80052B34->positionY = (D_80052B34->positionY - (D_80157A3C << 1)) + 0x80;
+		CurrentPlayerVehicle->positionY = (CurrentPlayerVehicle->positionY - (D_80157A3C << 1)) + 0x80;
 
 		temp = D_80157A3C;
 		if (temp >= 0x40) {
@@ -728,7 +728,7 @@ void func_800A7C6C_B6C1C(void) {
 				}
 
 				if (beaconTable[currentLevel - 1][i].timer == 0xA) {
-					func_800EFEB4_FEE64(NULL, D_8013D898_14C848.ids[currentLevel - 1], 0);
+					PlayCutscene(NULL, D_8013D898_14C848.ids[currentLevel - 1], 0);
 				}
 				break;
 
@@ -939,18 +939,18 @@ void func_800A854C_B74FC(void)
 			}
 
 			// attract the pickup to player if close enough
-			deltaX = (D_80052B34->positionX - powerupItems[i].positionX);
-			deltaZ = (D_80052B34->positionZ - powerupItems[i].positionZ);
+			deltaX = (CurrentPlayerVehicle->positionX - powerupItems[i].positionX);
+			deltaZ = (CurrentPlayerVehicle->positionZ - powerupItems[i].positionZ);
 			dist = sqrtf((deltaX * deltaX) + (deltaZ * deltaZ));
 			distCopy = dist;
-			sp78 = (D_80052B34->typeIndex == VEHICLE_ADAM) ? 0x96 : 0x12C;
+			sp78 = (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) ? 0x96 : 0x12C;
 
-			if (((dist < (f32)(vehicleTypes[D_80052B34->typeIndex].collisionRadius + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
+			if (((dist < (f32)(vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius + sp78)) && (0.0f < dist)) && (yLimit == powerupItems[i].positionY))
 			{
 
-				if (D_80052B34->positionY == (GetTerrainHeightFixed(D_80052B34->positionX, D_80052B34->positionZ) >> 8))
+				if (CurrentPlayerVehicle->positionY == (GetTerrainHeightFixed(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ) >> 8))
 				{
-					accel = (((vehicleTypes[D_80052B34->typeIndex].collisionRadius + sp78) - (s16)distCopy) >> 2);
+					accel = (((vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius + sp78) - (s16)distCopy) >> 2);
 					powerupItems[i].velocityX = (((f32)accel) * deltaX) / distCopy;
 					powerupItems[i].velocityZ = (((f32)accel) * deltaZ) / distCopy;
 				}
@@ -1112,20 +1112,20 @@ s32 func_800A8E18_B7DC8(u32 arg0)
 	case 16: // large heart
 		if (vehicleInstances[0].hitPoints != 0)
 		{
-			if (D_80052B34->hitPoints < vehicleTypes[D_80052B34->typeIndex].hitPoints)
+			if (CurrentPlayerVehicle->hitPoints < vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints)
 			{
 				if (arg0 == 1)
 				{
-					D_80052B34->hitPoints += vehicleTypes[D_80052B34->typeIndex].hitPoints / 4;
+					CurrentPlayerVehicle->hitPoints += vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints / 4;
 
-					if (vehicleTypes[D_80052B34->typeIndex].hitPoints < D_80052B34->hitPoints)
+					if (vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints < CurrentPlayerVehicle->hitPoints)
 					{
-						D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+						CurrentPlayerVehicle->hitPoints = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
 					}
 				}
 				else
 				{
-					D_80052B34->hitPoints = vehicleTypes[D_80052B34->typeIndex].hitPoints;
+					CurrentPlayerVehicle->hitPoints = vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
 				}
 				result = 1;
 			}

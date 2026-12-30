@@ -656,7 +656,7 @@ void func_8008C8A4_174964(void) {
 	if (D_800FCF26 != 0x80) {
 		yOffset = (currentLevel == LEVEL_COMET) ? 0 : -0x14;
 
-		if (D_80052B34->hitPoints > 0) {
+		if (CurrentPlayerVehicle->hitPoints > 0) {
 			func_8008BD18_173DD8(0x50, (screenHeight + yOffset) - 0x1E, (f32) vehicleInstances->hitPoints / (f32)(u32)vehicleTypes[vehicleInstances->typeIndex].hitPoints, 0, &D_8025F540, 1, 0, D_800FCF44, 0x30);
 		} else {
 			func_8008BD18_173DD8(0x50, (screenHeight + yOffset) - 0x1E, 0.0f, 0, &D_8025F540, 0, 0, 0, 0x30);
@@ -893,7 +893,7 @@ void func_8008CF2C_174FEC(void) {
 			interiorStateFlags |= 0x80000;
 			return;
 		default:
-			if (((D_80052B34->typeIndex != VEHICLE_ADAM) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
+			if (((CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM) || (selectedIndex.word != 3)) && (slots[selectedIndex.word] != 0xF) && (slots[selectedIndex.word] != 8)) {
 				D_80050AD4 = slots[selectedIndex.word];
 			}
 			interiorStateFlags &= ~2;
@@ -942,7 +942,7 @@ void func_8008D900_1759C0(void) {
 	if (func_80017B78_18778() == 1) {
 		func_8008BAFC_173BBC();
 	} else {
-		if (D_80052B34->typeIndex == VEHICLE_ADAM) {
+		if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
 			if (gameplayMode == GAMEPLAY_MODE_END_OF_LEVEL) {
 				func_8008BB4C_173C0C();
 			} else {

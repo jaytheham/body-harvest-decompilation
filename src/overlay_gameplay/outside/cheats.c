@@ -65,10 +65,10 @@ void CheatKillNearbyAliens(void)
 	{
 		if (((alien->typeIndex >= ALIEN_TYPE_HCU) || ((alien->typeIndex == ALIEN_TYPE_HUMAN) && (alien->unk24 == 1))) && (!(alien->flags & ALIEN_FLAG_DEAD)))
 		{
-			temp = alien->positionX - D_80052B34->positionX;
+			temp = alien->positionX - CurrentPlayerVehicle->positionX;
 			if (((temp >= 0) ? (temp) : (-temp)) < 0xA00)
 			{
-				new_var = alien->positionZ - D_80052B34->positionZ;
+				new_var = alien->positionZ - CurrentPlayerVehicle->positionZ;
 				temp = new_var;
 				adist = (temp >= 0) ? (temp) : (-temp);
 				if (adist < 0xA00)
@@ -131,15 +131,15 @@ void CheatGiveWeapons() {
 // US func_80073428_823D8 (src: GUESS, high)
 // EU func_80073458_82F38
 void CheatRestorePlayerVehicle() {   
-	D_80052B34->hitPoints = (u16) vehicleTypes[D_80052B34->typeIndex].hitPoints;
-	D_80052B34->fuel = (s16) (vehicleTypes[D_80052B34->typeIndex].maxFuel << 8);
-	func_800FD410_10C3C0(&(vehicleTypes[D_80052B34->typeIndex]));
+	CurrentPlayerVehicle->hitPoints = (u16) vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
+	CurrentPlayerVehicle->fuel = (s16) (vehicleTypes[CurrentPlayerVehicle->typeIndex].maxFuel << 8);
+	func_800FD410_10C3C0(&(vehicleTypes[CurrentPlayerVehicle->typeIndex]));
 }
 
 // doWanderingCheatEffect
 void func_800734AC_8245C() {
-	s32 var_v0 = D_80052B34->positionX;
-	s32 var_v1 = D_80052B34->positionZ;
+	s32 var_v0 = CurrentPlayerVehicle->positionX;
+	s32 var_v1 = CurrentPlayerVehicle->positionZ;
 
 	D_801591AC = 5;
 	var_v0 += currentControllerStates[0].stick_x * 4;
@@ -158,19 +158,19 @@ void func_800734AC_8245C() {
 		var_v1 = 0x6C00;
 	}
 
-	SetVehiclePositionX(D_80052B34, (f32) var_v0);
-	SetVehiclePositionY(D_80052B34, (f32) (GetSurfaceHeightAboveWater((s16) var_v0, (s16) var_v1) + 0xC8));
-	SetVehiclePositionZ(D_80052B34, (f32) var_v1);
-	D_80052B34->facing = -0x4000;
-	D_80052B34->yawVelocity = 0;
-	D_80052B34->incrementX = 0.0f;
-	D_80052B34->incrementY = 0.0f;
-	D_80052B34->incrementZ = 0.0f;
-	D_80052B34->direction = -0x4000;
-	SetVehicleForwardSpeed(D_80052B34, 0.0f);
-	D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_AIRBORNE);
+	SetVehiclePositionX(CurrentPlayerVehicle, (f32) var_v0);
+	SetVehiclePositionY(CurrentPlayerVehicle, (f32) (GetSurfaceHeightAboveWater((s16) var_v0, (s16) var_v1) + 0xC8));
+	SetVehiclePositionZ(CurrentPlayerVehicle, (f32) var_v1);
+	CurrentPlayerVehicle->facing = -0x4000;
+	CurrentPlayerVehicle->yawVelocity = 0;
+	CurrentPlayerVehicle->incrementX = 0.0f;
+	CurrentPlayerVehicle->incrementY = 0.0f;
+	CurrentPlayerVehicle->incrementZ = 0.0f;
+	CurrentPlayerVehicle->direction = -0x4000;
+	SetVehicleForwardSpeed(CurrentPlayerVehicle, 0.0f);
+	CurrentPlayerVehicle->flags = (u16) (CurrentPlayerVehicle->flags | VEHICLE_FLAG_AIRBORNE);
 	if (currentControllerStates[0].button & BUTTON_Z) {
-		D_80052B34->flags = (u16) (D_80052B34->flags | VEHICLE_FLAG_NEEDS_COLLISION);
+		CurrentPlayerVehicle->flags = (u16) (CurrentPlayerVehicle->flags | VEHICLE_FLAG_NEEDS_COLLISION);
 		func_800762A8_85258(func_800734AC_8245C);
 		D_801591AC = 0;
 	}
@@ -202,10 +202,10 @@ void CheatUnfreezeAliens() {
 // US func_8007368C_8263C (src: GUESS, high)
 // EU func_800736BC_8319C
 void CheatSpawnAlphaWeaponPowerUps(void) {
-	func_800A8A68_B7A18((s16) (D_80052B34->positionX + 0x64), (s16) (D_80052B34->positionY - 0xFA), D_80052B34->positionZ, 0x15); // 20 fragcannon
-	func_800A8A68_B7A18((s16) (D_80052B34->positionX + 0x64), (s16) (D_80052B34->positionY + 0xFA), D_80052B34->positionZ, 0x17); // 3 resonators
-	func_800A8A68_B7A18((s16) (D_80052B34->positionX - 0xC8), (s16) (D_80052B34->positionY - 0xC8), D_80052B34->positionZ, 0x18); // 5 plasma bombs
-	func_800A8A68_B7A18((s16) (D_80052B34->positionX - 0xC8), (s16) (D_80052B34->positionY + 0xC8), D_80052B34->positionZ, 0x19); // 30 laser missiles
+	func_800A8A68_B7A18((s16) (CurrentPlayerVehicle->positionX + 0x64), (s16) (CurrentPlayerVehicle->positionY - 0xFA), CurrentPlayerVehicle->positionZ, 0x15); // 20 fragcannon
+	func_800A8A68_B7A18((s16) (CurrentPlayerVehicle->positionX + 0x64), (s16) (CurrentPlayerVehicle->positionY + 0xFA), CurrentPlayerVehicle->positionZ, 0x17); // 3 resonators
+	func_800A8A68_B7A18((s16) (CurrentPlayerVehicle->positionX - 0xC8), (s16) (CurrentPlayerVehicle->positionY - 0xC8), CurrentPlayerVehicle->positionZ, 0x18); // 5 plasma bombs
+	func_800A8A68_B7A18((s16) (CurrentPlayerVehicle->positionX - 0xC8), (s16) (CurrentPlayerVehicle->positionY + 0xC8), CurrentPlayerVehicle->positionZ, 0x19); // 30 laser missiles
 }
 
 // Cheat Snuffle - Increase weapon power?
@@ -233,7 +233,7 @@ void CheatToggleWobblingBuildings() {
 // US func_800737BC_8276C (src: GUESS, high)
 // EU func_800737EC_832CC
 void CheatToggleShield(void) {
-	if (!(D_80052B34->flags & VEHICLE_FLAG_SHIELDED)) {
+	if (!(CurrentPlayerVehicle->flags & VEHICLE_FLAG_SHIELDED)) {
 		AddShield(2, (u8)D_80149440);
 		return;
 	}
@@ -244,7 +244,7 @@ void CheatToggleShield(void) {
 // US func_80073814_827C4 (src: GUESS, high)
 // EU func_80073844_83324
 void CheatDamagePlayerVehicle() {
-	func_80124118_1330C8(D_80052B34, 0x7FFF);
+	func_80124118_1330C8(CurrentPlayerVehicle, 0x7FFF);
 }
 
 // Cheat Suffer - Turn Harvesters into Mutants

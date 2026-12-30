@@ -119,7 +119,7 @@ void func_800AE6CC_BD67C(void)
 
 		case 1:
 
-			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].stage && ((-(triggers[i].unk1 - (D_80052B34->positionX >> 8))) < (triggers[i].unk1 - (D_80052B34->positionX >> 8)) ? (triggers[i].unk1 - (D_80052B34->positionX >> 8)) : (-(triggers[i].unk1 - (D_80052B34->positionX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (D_80052B34->positionZ >> 8))) < (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) ? (triggers[i].unk2 - (D_80052B34->positionZ >> 8)) : (-(triggers[i].unk2 - (D_80052B34->positionZ >> 8)))) < triggers[i].pad3)
+			if (currentShieldWallIndex == alienWaves[triggers[i].unk9].stage && ((-(triggers[i].unk1 - (CurrentPlayerVehicle->positionX >> 8))) < (triggers[i].unk1 - (CurrentPlayerVehicle->positionX >> 8)) ? (triggers[i].unk1 - (CurrentPlayerVehicle->positionX >> 8)) : (-(triggers[i].unk1 - (CurrentPlayerVehicle->positionX >> 8)))) < triggers[i].pad3 && ((-(triggers[i].unk2 - (CurrentPlayerVehicle->positionZ >> 8))) < (triggers[i].unk2 - (CurrentPlayerVehicle->positionZ >> 8)) ? (triggers[i].unk2 - (CurrentPlayerVehicle->positionZ >> 8)) : (-(triggers[i].unk2 - (CurrentPlayerVehicle->positionZ >> 8)))) < triggers[i].pad3)
 			{
 				waveId0 = alienWaves[triggers[i].unk9].unkD;
 				waveId1 = alienWaves[triggers[i].unk9].unkC;
@@ -845,8 +845,8 @@ void func_800B0068_BF018(void *arg0) {
 	tmp.unkC = func_800AFFF0_BEFA0;
 	func_800FDEA8_10CE58(D_80052B2C, 1);
 	D_801493E2 = 0;
-	CreateAlienSpawningBeamEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
-	SetVehicleForwardSpeed(D_80052B34, 0);
+	CreateAlienSpawningBeamEffect(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -0x64, 0xA0, 0xFF, 0, 1);
+	SetVehicleForwardSpeed(CurrentPlayerVehicle, 0);
 	AddTrigger(&tmp);
 }
 
@@ -855,7 +855,7 @@ void func_800B0110_BF0C0(s32 arg0) {
 	tmp.triggerType = 2;
 	tmp.unk4 = D_8014F820 + 0x23;
 	tmp.unkC = func_800B0000_BEFB0;
-	CreateAlienSpawningBeamEffect(D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
+	CreateAlienSpawningBeamEffect(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -0x64, 0xA0, 0xFF, 0, 0);
 	AddTrigger(&tmp);
 }
 

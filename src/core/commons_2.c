@@ -74,7 +74,7 @@ u8 D_80052AE4[0x4];
 Unk80052B2C D_80052AE8;
 Unk80052B2C *D_80052B2C;
 u8 D_80052B30[0x4];
-VehicleInstance *D_80052B34;
+VehicleInstance *CurrentPlayerVehicle;
 s32 cpuFramePrepTime;
 s32 gfxTaskLatency;
 Unk80052B40 D_80052B40;

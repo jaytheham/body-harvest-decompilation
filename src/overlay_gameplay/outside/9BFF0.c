@@ -245,10 +245,10 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	AlienInstance *inst;
 
 	inst = &alienInstances[arg0];
-	SetVehiclePositionX(D_80052B34, inst->positionX);
-	SetVehiclePositionY(D_80052B34, inst->positionY + 0xA);
-	SetVehiclePositionZ(D_80052B34, inst->positionZ);
-	SetVehicleForwardSpeed(D_80052B34, 0.0f);
+	SetVehiclePositionX(CurrentPlayerVehicle, inst->positionX);
+	SetVehiclePositionY(CurrentPlayerVehicle, inst->positionY + 0xA);
+	SetVehiclePositionZ(CurrentPlayerVehicle, inst->positionZ);
+	SetVehicleForwardSpeed(CurrentPlayerVehicle, 0.0f);
 	tempPtr = &D_8014ECE4;
 	if ((((*tempPtr) < 0) && (currentControllerStates[0].stick_x > 0)) || (((*tempPtr) > 0) && (currentControllerStates[0].stick_x < 0)))
 	{
@@ -271,8 +271,8 @@ s32 func_8008D0E0_9C090(u8 arg0)
 	}
 	if (D_80052A8C & 1)
 	{
-		D_80052B34->hitPoints--;
-		if (D_80052B34->hitPoints <= 0)
+		CurrentPlayerVehicle->hitPoints--;
+		if (CurrentPlayerVehicle->hitPoints <= 0)
 		{
 			func_80006DAC_79AC(0x3C, 0);
 		}
@@ -347,7 +347,7 @@ void func_8008D4A0_9C450(unsigned int arg0)
 // HCU - player capture
 void func_8008D634_9C5E4(u8 arg0)
 {
-	if (!(D_8004DCA8 & 2) && !(D_80052B34->flags & VEHICLE_FLAG_SHIELDED) && (D_80052B34->typeIndex == VEHICLE_ADAM) && (D_80159300 == 0))
+	if (!(D_8004DCA8 & 2) && !(CurrentPlayerVehicle->flags & VEHICLE_FLAG_SHIELDED) && (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) && (D_80159300 == 0))
 	{
 		if (D_80048180 == 1)
 		{
@@ -357,7 +357,7 @@ void func_8008D634_9C5E4(u8 arg0)
 		D_80048180 = 1;
 		D_80048184 = arg0;
 		D_8014ECE0 = 0;
-		D_80052B34->flags |= 0x1000;
+		CurrentPlayerVehicle->flags |= 0x1000;
 		func_8008D3B0_9C360(arg0);
 		alienInstances[arg0].flags |= ALIEN_FLAG_UNKE;
 		alienInstances[arg0].unk48 = 0x60;
@@ -824,9 +824,9 @@ s32 func_8008E524_9D4D4(u8 arg0, s32 arg1, u8 arg2)
 			sp8E = sp8C;
 		}
 
-		if (sp8C < D_80052B34->positionY)
+		if (sp8C < CurrentPlayerVehicle->positionY)
 		{
-			sp8C = D_80052B34->positionY;
+			sp8C = CurrentPlayerVehicle->positionY;
 		}
 
 		if (alienInstances[arg0].positionY < (sp8C + arg1))
@@ -862,15 +862,15 @@ void func_8008E978_9D928(u8 arg0, s32 arg1)
 	arg1 += sp2A;
 	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
 	{
-		sp24 = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
-		if (sp24 && (waterLevel >= D_80052B34->positionY))
+		sp24 = CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE;
+		if (sp24 && (waterLevel >= CurrentPlayerVehicle->positionY))
 		{
 			sp24 = 0;
 		}
 	}
 	if (sp24)
 	{
-		arg1 = D_80052B34->positionY;
+		arg1 = CurrentPlayerVehicle->positionY;
 	}
 	if (alienInstances[arg0].positionY < arg1)
 	{
@@ -905,8 +905,8 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 	func_8011E6FC_12D6AC(alienInstances[arg0].positionX, alienInstances[arg0].positionZ, &sp46);
 	if (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER)
 	{
-		sp24 = D_80052B34->flags & VEHICLE_FLAG_AIRBORNE;
-		if (sp24 && (waterLevel >= D_80052B34->positionY))
+		sp24 = CurrentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE;
+		if (sp24 && (waterLevel >= CurrentPlayerVehicle->positionY))
 		{
 			sp24 = 0;
 		}
@@ -924,7 +924,7 @@ void func_8008EB20_9DAD0(u8 arg0, s32 arg1, s32 arg2)
 	}
 	if (sp24)
 	{
-		arg1 = D_80052B34->positionY + 0xC8;
+		arg1 = CurrentPlayerVehicle->positionY + 0xC8;
 	}
 	else
 	{
@@ -1694,8 +1694,8 @@ void func_80090C14_9FBC4(u8 arg0)
 	diffX = alienInstances[arg0].targetX - alienInstances[arg0].positionX;
 	diffZ = alienInstances[arg0].targetZ - alienInstances[arg0].positionZ;
 	targetAngle = Atan2s(-diffZ, diffX);
-	diffX = D_80052B34->positionX - alienInstances[arg0].positionX;
-	diffZ = D_80052B34->positionZ - alienInstances[arg0].positionZ;
+	diffX = CurrentPlayerVehicle->positionX - alienInstances[arg0].positionX;
+	diffZ = CurrentPlayerVehicle->positionZ - alienInstances[arg0].positionZ;
 	playerAngle = Atan2s(diffX, diffZ);
 	if (BH_ABS(targetAngle - playerAngle) < 0x4000)
 	{
@@ -1813,7 +1813,7 @@ void func_80090D0C_9FCBC(u8 arg0)
 	}
 
 	//if player is close enough, choose lightning attack or green poop attack based on orientation?
-	if (func_80084E54_93E04(inst, D_80052B34) < 0x2EE)
+	if (func_80084E54_93E04(inst, CurrentPlayerVehicle) < 0x2EE)
 	{
 		tmp = inst->direction - inst->desiredDirection;
 		if (tmp >= 0)
@@ -1989,21 +1989,21 @@ void func_8009170C_A06BC(u8 arg0)
 // helper called thru Goliath behaviors
 s32 func_8009179C_A074C(u8 arg0, s32 arg1)
 {
-	if (((-(alienInstances[arg0].positionX - D_80052B34->positionX) <
-				  (alienInstances[arg0].positionX - D_80052B34->positionX)
-			  ? (alienInstances[arg0].positionX - D_80052B34->positionX)
-			  : -(alienInstances[arg0].positionX - D_80052B34->positionX)) > (-(alienInstances[arg0].positionZ - D_80052B34->positionZ) <
-																			(alienInstances[arg0].positionZ - D_80052B34->positionZ)
-																		? (alienInstances[arg0].positionZ - D_80052B34->positionZ)
-																		: -(alienInstances[arg0].positionZ - D_80052B34->positionZ))
-			 ? (-(alienInstances[arg0].positionX - D_80052B34->positionX) <
-						(alienInstances[arg0].positionX - D_80052B34->positionX)
-					? (alienInstances[arg0].positionX - D_80052B34->positionX)
-					: -(alienInstances[arg0].positionX - D_80052B34->positionX))
-			 : (-(alienInstances[arg0].positionZ - D_80052B34->positionZ) <
-						(alienInstances[arg0].positionZ - D_80052B34->positionZ)
-					? (alienInstances[arg0].positionZ - D_80052B34->positionZ)
-					: -(alienInstances[arg0].positionZ - D_80052B34->positionZ))) < (arg1 << 8))
+	if (((-(alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX) <
+				  (alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX)
+			  ? (alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX)
+			  : -(alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX)) > (-(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ) <
+																			(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ)
+																		? (alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ)
+																		: -(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ))
+			 ? (-(alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX) <
+						(alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX)
+					? (alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX)
+					: -(alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX))
+			 : (-(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ) <
+						(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ)
+					? (alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ)
+					: -(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ))) < (arg1 << 8))
 	{
 		if (!(alienInstances[arg0].flags & ALIEN_FLAG_PLAYER))
 		{
@@ -2319,23 +2319,23 @@ void func_800920C0_A1070(u8 arg0)
 			alienInstances[arg0].collisionFlags &= 0xFFF6;
 			targetSpeed = 0;
 
-			if ((D_80052B34->typeIndex != VEHICLE_ADAM) && (alienInstances[arg0].speed > 0))
+			if ((CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM) && (alienInstances[arg0].speed > 0))
 			{
 				func_80137468_146418(arg0, 0x135);
 
-				cappedValue = MIN(0x2710, vehicleTypes[D_80052B34->typeIndex].mass);
+				cappedValue = MIN(0x2710, vehicleTypes[CurrentPlayerVehicle->typeIndex].mass);
 				scale = ((f32)alienInstances[arg0].speed / (f32)0x200) * (f32)(1.0 - ((f32)cappedValue / (0, 12000.0f)));
 				fx = (s16)((f32)weaponTable[alienTypes[alienInstances[arg0].typeIndex].weapon1].baseDamage * scale);
-				func_80122524_1314D4(D_80052B34, fx, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+				func_80122524_1314D4(CurrentPlayerVehicle, fx, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 
-				func_80128288_137238(D_80052B34, alienInstances[arg0].facing, (s16)(scale * 1000.0), (s16)(scale * 1500.0));
+				func_80128288_137238(CurrentPlayerVehicle, alienInstances[arg0].facing, (s16)(scale * 1000.0), (s16)(scale * 1500.0));
 
 				sp6C = (f32)((f32)sins((u16)(alienInstances[arg0].facing + 0x4000)) / 32768.0);
 				fx = coss((u16)(alienInstances[arg0].facing + 0x4000));
 				CreateDirectionalSparksEffect(
-				D_80052B34->positionX,
-				D_80052B34->positionY,
-				D_80052B34->positionZ,
+				CurrentPlayerVehicle->positionX,
+				CurrentPlayerVehicle->positionY,
+				CurrentPlayerVehicle->positionZ,
 				(s8)(sp6C * 127.0f),
 				0x50,
 				(s8)((f32)-((f64)(f32)fx / 32768.0) * 127.0f),
@@ -2394,7 +2394,7 @@ void func_800920C0_A1070(u8 arg0)
 		else
 		{
 			targetSpeed = 0;
-			if ((D_80052B34->typeIndex == VEHICLE_ADAM) && (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER))
+			if ((CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) && (alienInstances[arg0].flags & ALIEN_FLAG_PLAYER))
 			{
 				swing = (f32)(alienInstances[arg0].unk2C * 0x32) * sinf((f32)((9.424777962 * (f64)(alienInstances[arg0].unk2C - 0x46)) / 30.0));
 				if (-swing >= swing)
@@ -2409,10 +2409,10 @@ void func_800920C0_A1070(u8 arg0)
 				{
 					savedArg0 = arg0;
 					func_80137468_146418(arg0, 0x22);
-					if (((s16)func_80084F00_93EB0(D_80052B34, &alienInstances[arg0]) < 0xC8) && (func_80084FE8_93F98(arg0, 0x400) != 0))
+					if (((s16)func_80084F00_93EB0(CurrentPlayerVehicle, &alienInstances[arg0]) < 0xC8) && (func_80084FE8_93F98(arg0, 0x400) != 0))
 					{
 						alienInstances[arg0].unk1E = 0;
-						func_80122524_1314D4(D_80052B34, 0x64, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
+						func_80122524_1314D4(CurrentPlayerVehicle, 0x64, alienInstances[arg0].positionX, alienInstances[arg0].positionZ);
 						func_80137468_146418(savedArg0, 2);
 					}
 				}
@@ -2748,8 +2748,8 @@ void func_8009335C_A230C(u8 arg0)
 	s32 abs_dx;
 	s32 abs_dz;
 	func_800873A8_96358(arg0);
-	dz = alienInstances[arg0].positionX - D_80052B34->positionX;
-	dx = alienInstances[arg0].positionZ - D_80052B34->positionZ;
+	dz = alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX;
+	dx = alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ;
 
 	abs_dz = -dz < dz ? dz : -dz;
 	abs_dx = -dx < dx ? dx : -dx;
@@ -2782,15 +2782,15 @@ void func_80093438_A23E8(u8 arg0)
 	nodeLocal.node = D_8014DD50[alienInstances[arg0].rootJointIndex].unkC;
 	func_80090948_9F8F8(nodeLocal.node, 0x7D0);
 
-	dz = alienInstances[arg0].positionX - D_80052B34->positionX;
-	dx = alienInstances[arg0].positionZ - D_80052B34->positionZ;
+	dz = alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX;
+	dx = alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ;
 	absDz = (-dz < dz) ? dz : -dz;
 	absDx = (-dx < dx) ? dx : -dx;
 	dist = absDx < absDz
 			   ? ((-dz < dz) ? dz : -dz)
 			   : ((-dx < dx) ? dx : -dx);
 
-	if (D_80052B34->typeIndex == VEHICLE_ADAM) // if player not in a vehicle
+	if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) // if player not in a vehicle
 	{
 		if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 		{
@@ -2809,7 +2809,7 @@ void func_80093438_A23E8(u8 arg0)
 		{
 			alienInstances[arg0].speed = 0;
 			alienInstances[arg0].flags |= ALIEN_FLAG_UNKF;
-			if ((D_80052B34->typeIndex == VEHICLE_ADAM) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
+			if ((CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) && !(alienInstances[arg0].flags & ALIEN_FLAG_UNKG))
 			{
 				alienInstances[arg0].flags |= ALIEN_FLAG_UNKG;
 				alienInstances[arg0].animCounter = 0;
@@ -2836,7 +2836,7 @@ void func_80093438_A23E8(u8 arg0)
 	{
 		if ((nodeLocal.path = func_8008E2B4_9D264(arg0, D_8014DD50[nodeLocal.node].unkC, D_8014DD50[D_8014DD50[nodeLocal.node].unkC].unkD)) == 2)
 		{
-			if ((D_80052B34->typeIndex == VEHICLE_ADAM) && (dist < 0x64) && (func_80084FE8_93F98(arg0, 0x400) != 0))
+			if ((CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) && (dist < 0x64) && (func_80084FE8_93F98(arg0, 0x400) != 0))
 			{
 				alienInstances[arg0].unk1E = 0;
 				func_80085690_94640(arg0, 0x400);
@@ -3036,7 +3036,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 		func_80089200_981B0(arg0, 4, 0x5A);
 	}
 
-	vehicle = D_80052B34;
+	vehicle = CurrentPlayerVehicle;
 	if ((vehicle->typeIndex == VEHICLE_ADAM) && (waterLevel >= vehicle->positionY))
 	{
 		func_800877E8_96798(arg0, 0x1F4, 0x320);
@@ -3051,8 +3051,8 @@ void func_80093C7C_A2C2C(u8 arg0)
 		func_80087720_966D0(arg0, dist);
 	}
 
-	x = (s32)(alienInstances[arg0].positionX - D_80052B34->positionX) >> 2;
-	z = (s32)(alienInstances[arg0].positionZ - D_80052B34->positionZ) >> 2;
+	x = (s32)(alienInstances[arg0].positionX - CurrentPlayerVehicle->positionX) >> 2;
+	z = (s32)(alienInstances[arg0].positionZ - CurrentPlayerVehicle->positionZ) >> 2;
 	dist = (s32)sqrtf((f32)((x * x) + (z * z))) * 4;
 
 	if (!(alienInstances[arg0].flags & ALIEN_FLAG_FALL))
@@ -3163,11 +3163,11 @@ void func_80093C7C_A2C2C(u8 arg0)
 		{
 			if (alienInstances[arg0].flags & ALIEN_FLAG_UNKF)
 			{
-				func_80123AC4_132A74(D_80052B34);
+				func_80123AC4_132A74(CurrentPlayerVehicle);
 			}
 			else
 			{
-				func_80123E90_132E40(D_80052B34, 0x1F4);
+				func_80123E90_132E40(CurrentPlayerVehicle, 0x1F4);
 			}
 
 			if (D_80052AD0 == 0)
@@ -3175,7 +3175,7 @@ void func_80093C7C_A2C2C(u8 arg0)
 				D_80157A38 = 0;
 			}
 
-			vehicle = D_80052B34;
+			vehicle = CurrentPlayerVehicle;
 			func_80137130_1460E0(vehicle, 2, vehicle->positionX, vehicle->positionY, vehicle->positionZ);
 		}
 
@@ -3334,7 +3334,7 @@ void func_80094808_A37B8(u8 arg0)
 	}
 	if (alien->unk2C == 0xE)
 	{
-		sp24 = func_80084F00_93EB0((EntityInstance *)D_80052B34, (EntityInstance *)alien) - vehicleTypes[D_80052B34->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
+		sp24 = func_80084F00_93EB0((EntityInstance *)CurrentPlayerVehicle, (EntityInstance *)alien) - vehicleTypes[CurrentPlayerVehicle->typeIndex].collisionRadius - alienTypes[alien->typeIndex].collisionRadius;
 		if ((func_80084FE8_93F98(arg0, 0x800) != 0) && (sp24 < 0x8C))
 		{
 			alien->flags |= ALIEN_FLAG_UNKE;
@@ -3497,7 +3497,7 @@ void func_80094DE0_A3D90(u8 arg0)
 	alienTypes[sp3E].gun1X = sp44[0];
 	alienTypes[sp3E].gun1Y = sp44[1];
 	alienTypes[sp3E].gun1Z = sp44[2];
-	sp40 = func_80084E54_93E04(D_80052B34, &alienInstances[arg0]);
+	sp40 = func_80084E54_93E04(CurrentPlayerVehicle, &alienInstances[arg0]);
 	if (currentLevel == LEVEL_GREECE)
 	{
 		sp34 = 0x3C;

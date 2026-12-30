@@ -915,7 +915,7 @@ void func_80117A4C_1269FC(Unk80148620 *entry) {
 		SetVehiclePositionX(vehicle, x - 157.0 * ((f32)coss(-0x4000 - yaw) / 32768.0));
 		SetVehiclePositionZ(vehicle, z - 157.0 * ((f32)sins(-0x4000 - yaw) / 32768.0));
 	}
-	func_800EFEB4_FEE64(0, 3, 0);
+	PlayCutscene(0, 3, 0);
 }
 
 void func_80117F10_126EC0(void) {
@@ -940,10 +940,10 @@ void func_80117F34_126EE4(void) {
 	}
 
 	sp3A = D_80148390_157340[((u8 *)sp34)[8]].unk14 + 0x32;
-	D_80052B34->direction = D_80052B34->facing = -0x4000 - sp40;
-	SetVehiclePositionX(D_80052B34, (f32)((((f64)(f32)coss(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
-	SetVehiclePositionY(D_80052B34, (f32)sp44);
-	SetVehiclePositionZ(D_80052B34, (f32)((((f64)(f32)sins(D_80052B34->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
+	CurrentPlayerVehicle->direction = CurrentPlayerVehicle->facing = -0x4000 - sp40;
+	SetVehiclePositionX(CurrentPlayerVehicle, (f32)((((f64)(f32)coss(CurrentPlayerVehicle->direction) / 32768.0) * (f64)sp3A) + (f64)sp46));
+	SetVehiclePositionY(CurrentPlayerVehicle, (f32)sp44);
+	SetVehiclePositionZ(CurrentPlayerVehicle, (f32)((((f64)(f32)sins(CurrentPlayerVehicle->direction) / 32768.0) * (f64)sp3A) + (f64)sp42));
 
 	if (D_80052544 == 0) {
 		sp38 = func_801176B0_126660();
@@ -1201,7 +1201,7 @@ void func_80118774_127724(void) {
 	firstIndex = func_80117508_1264B8(searchZ < -0x8000 ? -0x8000 : searchZ);
 	building = &buildingInstances[firstIndex];
 	specialBuildingSeen = 0;
-	firstBuilding = func_80115F20_124ED0(D_80052B34->positionX, D_80052B34->positionZ, &neighborA, &neighborB);
+	firstBuilding = func_80115F20_124ED0(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionZ, &neighborA, &neighborB);
 	queueCount = 0;
 
 	if ((currentLevel == LEVEL_JAVA) && (D_80159320 & 0x800000)) {
@@ -1708,8 +1708,8 @@ void func_8011A2A0_129250(void) {
 	s32 oldTimer;
 	s8 phaseLength;
 
-	if ((D_80052B34->positionX >= 0x5701) && (D_80052B34->positionX < 0x6000)) {
-		if ((D_80052B34->positionZ >= 0x5001) && (D_80052B34->positionZ < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
+	if ((CurrentPlayerVehicle->positionX >= 0x5701) && (CurrentPlayerVehicle->positionX < 0x6000)) {
+		if ((CurrentPlayerVehicle->positionZ >= 0x5001) && (CurrentPlayerVehicle->positionZ < 0x5B00) && (func_8000726C_7E6C(2) == 0)) {
 			index = FindActiveBuildingAtTile(0x5B, 0x5C);
 			if (index != -1) {
 				building = &buildingInstances[index];
@@ -1744,8 +1744,8 @@ void func_8011A2A0_129250(void) {
 						phaseLength = D_8015EB88[index];
 						if ((u32)D_80052A8C % phaseLength < (phaseLength >> 1)) {
 							randomX = func_800038E0_44E0();
-							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + D_80052B34->positionX + (randomX & 0x7F)) - 0x3F;
-							targetZ = D_80052B34->positionZ;
+							targetX = ((firingIndex == 0 ? 0x32 : -0x32) + CurrentPlayerVehicle->positionX + (randomX & 0x7F)) - 0x3F;
+							targetZ = CurrentPlayerVehicle->positionZ;
 							if (targetZ < 0x51A4) {
 								targetZ = 0x51A4;
 							}
@@ -1767,9 +1767,9 @@ void func_8011A2A0_129250(void) {
 // building instance updater - part of doGameplay loop
 // Keep the X delta live in the optimizer until it assigns registers.
 #define BUILDING_SOUND_DISTANCE_SQ(x, z) \
-	((s32)((u32)((D_80052B34->positionX - (x)) * (D_80052B34->positionX - (x))) + \
-		   (u32)((D_80052B34->positionZ - (z)) * (D_80052B34->positionZ - (z))) + \
-		   ((u32)(D_80052B34->positionX - (x)) * 0U)))
+	((s32)((u32)((CurrentPlayerVehicle->positionX - (x)) * (CurrentPlayerVehicle->positionX - (x))) + \
+		   (u32)((CurrentPlayerVehicle->positionZ - (z)) * (CurrentPlayerVehicle->positionZ - (z))) + \
+		   ((u32)(CurrentPlayerVehicle->positionX - (x)) * 0U)))
 
 void func_8011A604_1295B4(void) {
 	s32 randomZ;
@@ -3391,7 +3391,7 @@ void func_8011EFBC_12DF6C(void *arg0, s16 arg1) {
 		}
 
 		if (func_8000726C_7E6C(0x12) == 0) {
-			func_801371B8_146168(0, 0x177, D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ, 0.83333f);
+			func_801371B8_146168(0, 0x177, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, 0.83333f);
 		}
 
 		func_800072CC_7ECC(0x12);
@@ -3472,7 +3472,7 @@ void func_8011F244_12E1F4(BuildingInstance *arg0) {
 		}
 
 		if (func_8000726C_7E6C(0x14) != 0) {
-			if ((D_8015EA52 != 0) || ((distanceX = func_800F9C40_108BF0(D_80052B34->positionX - arg0->xCoord), (u32)(func_800F9C40_108BF0(D_80052B34->positionZ - arg0->zCoord) + distanceX) < 0x258U))) {
+			if ((D_8015EA52 != 0) || ((distanceX = func_800F9C40_108BF0(CurrentPlayerVehicle->positionX - arg0->xCoord), (u32)(func_800F9C40_108BF0(CurrentPlayerVehicle->positionZ - arg0->zCoord) + distanceX) < 0x258U))) {
 				if ((s32)arg0->unkD < 0x78) {
 					arg0->unkD = (u8)(arg0->unkD + 4);
 					gateVelocity = 0x40000;

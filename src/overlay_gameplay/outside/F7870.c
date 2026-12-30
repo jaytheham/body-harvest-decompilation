@@ -75,7 +75,7 @@ void GenerateVehicleShadow(void) {
 	s32 partIndex;
 	s32 shadowVehicleType;
 
-	savedVehicleType = D_80052B34->typeIndex;
+	savedVehicleType = CurrentPlayerVehicle->typeIndex;
 	shadowVehicleType = D_80052AD8 - 5;
 	matrixDepth = 0;
 
@@ -83,18 +83,18 @@ void GenerateVehicleShadow(void) {
 		(vehicleTypes[shadowVehicleType].modelDL != 0) && (shadowVehicleType != 0x13)) {
 		vehicleType = &vehicleTypes[shadowVehicleType];
 		D_801575A4 = &D_802C4080[shadowVehicleType << 10];
-		D_80052B34->roll = 0;
-		D_80052B34->pitch = 0;
-		D_80052B34->facing = 0;
-		D_80052B34->typeIndex = shadowVehicleType;
+		CurrentPlayerVehicle->roll = 0;
+		CurrentPlayerVehicle->pitch = 0;
+		CurrentPlayerVehicle->facing = 0;
+		CurrentPlayerVehicle->typeIndex = shadowVehicleType;
 		osSyncPrintf("Generating shadow for (%d), %s", vehicleType->nameIndex, D_800344B0_350B0[vehicleType->nameIndex].name);
 	} else {
 		D_801575A4 = D_802C4080;
-		if ((D_80052B34->typeIndex == VEHICLE_ADAM) || (D_80052B34->typeIndex == VEHICLE_ALPHA_I)) {
+		if ((CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) || (CurrentPlayerVehicle->typeIndex == VEHICLE_ALPHA_I)) {
 			return;
 		}
 	}
-	vehicleType = &vehicleTypes[D_80052B34->typeIndex];
+	vehicleType = &vehicleTypes[CurrentPlayerVehicle->typeIndex];
 
 	gSPViewport(displayListCursor++, outsideViewportPhysical);
 	gSPClearGeometryMode(displayListCursor++, 0xFFFFFFFF);
@@ -121,9 +121,9 @@ void GenerateVehicleShadow(void) {
 	D_80052B40.unk2 = 0;
 	D_80052B40.unk4 = -0x2BC;
 
-	D_80052B48.unk0 = -D_80052B34->roll;
+	D_80052B48.unk0 = -CurrentPlayerVehicle->roll;
 	D_80052B48.unk2 = 0;
-	D_80052B48.unk4 = D_80052B34->pitch + 0x4000;
+	D_80052B48.unk4 = CurrentPlayerVehicle->pitch + 0x4000;
 
 	D_80052B50.unk0 = (32768.0 / ((f32) (vehicleType->shadowWidth * 2) + (f32)(u32)vehicleType->shadowSize));
 	D_80052B50.unk4 = (32768.0 / ((f32) (vehicleType->shadowDepth * 2) + (f32)(u32)vehicleType->shadowSize));
@@ -143,12 +143,12 @@ void GenerateVehicleShadow(void) {
 		osSyncPrintf(".");
 	}
 
-	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
+	if (CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
 		gSPDisplayList(displayListCursor++, StripModelToBones(vehicleType->modelDL, 1));
 	} else {
 		gSPSetGeometryMode(displayListCursor++, G_LIGHTING);
 
-		func_800EF14C_FE0FC(D_80052B34);
+		func_800EF14C_FE0FC(CurrentPlayerVehicle);
 
 		gSPClearGeometryMode(displayListCursor++, G_LIGHTING);
 	}
@@ -220,7 +220,7 @@ void GenerateVehicleShadow(void) {
 	gSPClipRatio(displayListCursor++, FRUSTRATIO_4);
 	gSPSetGeometryMode(displayListCursor++, G_FOG);
 
-	D_80052B34->typeIndex = savedVehicleType;
+	CurrentPlayerVehicle->typeIndex = savedVehicleType;
 
 	if ((shadowVehicleType < 0x15) && (shadowVehicleType > 0) && (vehicleTypes[shadowVehicleType].modelDL != 0)) {
 		osSyncPrintf(".OK\n");
@@ -335,7 +335,7 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 
 	sine = (f32)sins(arg0->facing) / 32768.0;
 	cosine = (f32)coss(arg0->facing) / 32768.0;
-	if (((void*)arg0 == D_80052B34) && (D_801493E0 == 0)) {
+	if (((void*)arg0 == CurrentPlayerVehicle) && (D_801493E0 == 0)) {
 		return;
 	}
 
@@ -372,13 +372,13 @@ void func_800E988C_F883C(AlienInstance *arg0, AlienType *arg1) {
 		}
 	}
 
-	if ((sampleHeight == data.height) && ((void*)arg0 == D_80052B34) && (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000)) {
+	if ((sampleHeight == data.height) && ((void*)arg0 == CurrentPlayerVehicle) && (vehicleTypes[arg0->typeIndex].typeFlags & 0x20000000)) {
 		sampleHeight = func_800F9F00_108EB0;
 	}
 
 	data.texture = arg1->shadowTexture;
-	if ((void*)arg0 == D_80052B34) {
-		typeIndex = D_80052B34->typeIndex;
+	if ((void*)arg0 == CurrentPlayerVehicle) {
+		typeIndex = CurrentPlayerVehicle->typeIndex;
 
 		if ((typeIndex == VEHICLE_ADAM) || (typeIndex == VEHICLE_ALPHA_I)) {
 			data.texture = D_5000000;

@@ -52,8 +52,8 @@ s32 SquareS16(s16 arg0) {
 // in this func "tiles" should be understood as dividing the level into a 256x256 2d grid. height is not a factor.
 // other funcs may use a different convention- example TerrainObjects divide the level into 64x64 "cells"
 s32 IsPlayerWithinXTilesOf(s8 arg0, s8 arg1, u8 arg2) {
-	s8 x = (s8)(D_80052B34->positionX >> 8);
-	s8 z = (s8)(D_80052B34->positionZ >> 8);
+	s8 x = (s8)(CurrentPlayerVehicle->positionX >> 8);
+	s8 z = (s8)(CurrentPlayerVehicle->positionZ >> 8);
 	s32 dx, dz, abs_dx, abs_dz;
 
 	dx = x - arg0;
@@ -670,9 +670,9 @@ void func_800069FC_75FC(void)
 		return;
 	}
 	sp44 = ((s32)((((s32)((D_80047964 * 2) & 0xFFFF)) >> 2) * 0x140)) / 8192;
-	if (D_80052B34 != NULL)
+	if (CurrentPlayerVehicle != NULL)
 	{
-		var_f0 = (f32)D_80052B34->positionY;
+		var_f0 = (f32)CurrentPlayerVehicle->positionY;
 	}
 	else
 	{
@@ -1033,8 +1033,8 @@ void func_80007728_8328(u8 *arg0, s16 *arg1, s16 *arg2) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			*arg1 = D_80052B34->positionX;
-			*arg2 = D_80052B34->positionZ;
+			*arg1 = CurrentPlayerVehicle->positionX;
+			*arg2 = CurrentPlayerVehicle->positionZ;
 			return;
 		case 0x9A:
 			*arg1 = vehicleInstances[arg0[1]].positionX;
@@ -1233,7 +1233,7 @@ s32 func_80007DE0_89E0(u8 *arg0) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			return D_80052B34->hitPoints < vehicleTypes[D_80052B34->typeIndex].hitPoints;
+			return CurrentPlayerVehicle->hitPoints < vehicleTypes[CurrentPlayerVehicle->typeIndex].hitPoints;
 		case 0x9A: {
 			VehicleInstance *vi = &vehicleInstances[arg0[1]];
 			return vi->hitPoints < vehicleTypes[vi->typeIndex].hitPoints;
@@ -1261,7 +1261,7 @@ s32 func_80007F60_8B60(u8 *arg0) {
 	while (1) {
 		switch (arg0[0]) {
 		case 0x98:
-			return D_80052B34->hitPoints < 1;
+			return CurrentPlayerVehicle->hitPoints < 1;
 		case 0x9A:
 			return vehicleInstances[arg0[1]].hitPoints < 1;
 		case 0x9B:
@@ -1291,7 +1291,7 @@ int func_8000807C_8C7C(u8 *arg0, u8 *arg1)
 			switch (arg1[0])
 			{
 			case 0x9A:
-				return D_80052B34 == &vehicleInstances[arg1[1]];
+				return CurrentPlayerVehicle == &vehicleInstances[arg1[1]];
 			case 0xAF:
 				arg1 = &D_8004D180[arg1[1]].opcode;
 				continue;
