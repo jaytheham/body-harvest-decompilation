@@ -385,9 +385,9 @@ void func_801236F0_1326A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 
 		building = &weaponTable[arg5];
 		do
 		{
-			randX = func_800038E0_44E0();
-			randZ = func_800038E0_44E0();
-			func_801226F8_1316A8((VehicleInstance *)sp64, building, 0, 0, 0, (f32)((randX % arg3) - halfSpan), (f32)(((randZ % arg3) + arg3) >> 2), (f32)((func_800038E0_44E0() % arg3) - halfSpan));
+			randX = GetRandomNumber();
+			randZ = GetRandomNumber();
+			func_801226F8_1316A8((VehicleInstance *)sp64, building, 0, 0, 0, (f32)((randX % arg3) - halfSpan), (f32)(((randZ % arg3) + arg3) >> 2), (f32)((GetRandomNumber() % arg3) - halfSpan));
 		} while (count--);
 	}
 }
@@ -457,7 +457,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 	}
 	if (arg0->typeIndex != VEHICLE_ADAM)
 	{
-		sp44 = func_800DF038_EDFE8(arg0->positionX, arg0->positionY, arg0->positionZ, vehicleTypes[arg0->typeIndex].length * 2, (func_800038E0_44E0() % 3) + 3, 0);
+		sp44 = func_800DF038_EDFE8(arg0->positionX, arg0->positionY, arg0->positionZ, vehicleTypes[arg0->typeIndex].length * 2, (GetRandomNumber() % 3) + 3, 0);
 	}
 	arg0->hitPoints = 0;
 	if (arg0 == CurrentPlayerVehicle)
@@ -493,7 +493,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		div = 1000.0;
 		for (i = 0; i < 2; i++)
 		{
-			func_801371B8_146168(0, 0x185, arg0->positionX, arg0->positionY, arg0->positionZ, x + ((f32)(func_800038E0_44E0() % 100) / div)); // Play scream sound effect?
+			func_801371B8_146168(0, 0x185, arg0->positionX, arg0->positionY, arg0->positionZ, x + ((f32)(GetRandomNumber() % 100) / div)); // Play scream sound effect?
 			CreateExplosionChunk(arg0->positionX, arg0->positionY, arg0->positionZ, 0x10, sp44, vehicleTypes[arg0->typeIndex].length * 2, slot, 1);
 		}
 	}
@@ -506,7 +506,7 @@ void func_80123AC4_132A74(VehicleInstance *arg0)
 		if (CurrentPlayerVehicle->typeIndex != VEHICLE_ADAM)
 		{
 			// Create explosion at vehicle position
-			func_800DF038_EDFE8(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, vehicleTypes[CurrentPlayerVehicle->typeIndex].length * 2, (func_800038E0_44E0() % 3) + 3, 0);
+			func_800DF038_EDFE8(CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, vehicleTypes[CurrentPlayerVehicle->typeIndex].length * 2, (GetRandomNumber() % 3) + 3, 0);
 			CurrentPlayerVehicle->hitPoints = 0;
 			// Mark player vehicle as destroyed
 			func_800FDD8C_10CD3C(CurrentPlayerVehicle);
@@ -1856,7 +1856,7 @@ void func_80128504_1374B4(AlienInstance *arg0, s32 arg1, s32 *arg2, s32 *arg3, s
 	type = func_800FAFB8_109F68((VehicleInstance *)arg0);
 	if (arg1 == 0) {
 		if (D_801591A8 == 0 && currentLevel == LEVEL_SIBERIA && arg0->typeIndex == VEHICLE_SIBERIA_SKORPION_RAV) {
-			x = (f32)((func_800038E0_44E0() % 8) * 5 - 0x14);
+			x = (f32)((GetRandomNumber() % 8) * 5 - 0x14);
 		} else {
 			x = (f32)type->gun1X;
 		}
@@ -2038,13 +2038,13 @@ void func_80128E48_137DF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 	dirY = ((arg4 - arg1) >> 1) / length;
 	dirZ = ((arg5 - arg2) >> 1) / length;
 
-	startStep = ((func_800038E0_44E0() % 30) * length) / 100.0f;
+	startStep = ((GetRandomNumber() % 30) * length) / 100.0f;
 
 	arg0 += dirX * startStep;
 	arg1 += dirY * startStep;
 	arg2 += dirZ * startStep;
 
-	endStep = func_800038E0_44E0() % 30;
+	endStep = GetRandomNumber() % 30;
 	endStep = (endStep * length) / 100.0f;
 
 	/* Store the adjusted endpoint coordinates in their argument slots. */
@@ -2166,9 +2166,9 @@ Projectile *func_80129354_138304(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 		while (i--) {
 			halfDistance = distance / 2;
 
-			dx = (func_800038E0_44E0() % distance) - halfDistance;
-			dy = (func_800038E0_44E0() % halfDistance) - (distance / 4);
-			value.spreadZ = (func_800038E0_44E0() % distance) - halfDistance;
+			dx = (GetRandomNumber() % distance) - halfDistance;
+			dy = (GetRandomNumber() % halfDistance) - (distance / 4);
+			value.spreadZ = (GetRandomNumber() % distance) - halfDistance;
 
 			arg0->unk1E = 0;
 			func_80129864_138814(arg0, arg1, arg2 + dx, arg3 + dy, arg4 + value.spreadZ);
@@ -2339,9 +2339,9 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 	}
 
 	if (((entry->packedFlags >> 8) & 6) && (entry->spread != 0) && (D_801591A8 == 0)) {
-		arg2 += (func_800038E0_44E0() % entry->spread) - (entry->spread >> 1);
-		arg3 += (func_800038E0_44E0() % entry->spread) - (entry->spread >> 1);
-		arg4 += (func_800038E0_44E0() % entry->spread) - (entry->spread >> 1);
+		arg2 += (GetRandomNumber() % entry->spread) - (entry->spread >> 1);
+		arg3 += (GetRandomNumber() % entry->spread) - (entry->spread >> 1);
+		arg4 += (GetRandomNumber() % entry->spread) - (entry->spread >> 1);
 	}
 
 	if ((arg0 == (EntityInstance *)CurrentPlayerVehicle) && (entry == &weaponTable[20])) {
@@ -2464,7 +2464,7 @@ Projectile *func_80129864_138814(EntityInstance *arg0, s32 arg1, s32 arg2, s32 a
 			}
 		} else if ((entry->packedFlags >> 8) & 0x40000) {
 			CreateLightningEffect((s16)x, (s16)y, (s16)z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4, 3);
-		} else if (((entry->packedFlags >> 8) & 6) && (spE6 != 0x67) && (func_800038E0_44E0() % 4)) {
+		} else if (((entry->packedFlags >> 8) & 6) && (spE6 != 0x67) && (GetRandomNumber() % 4)) {
 			func_80128E48_137DF8(x, y, z, D_8015F9D0.unk0, D_8015F9D0.unk2, D_8015F9D0.unk4);
 		}
 
@@ -3126,13 +3126,13 @@ void func_8012B26C_13A21C(void)
 
             case 0x59:
             {
-              threshold2 = func_800038E0_44E0() & 0xFFFF;
-              randB = func_800038E0_44E0() & 0xFFFF;
-              currentY = func_800038E0_44E0() & 0xFFFF;
-              randD.s = func_800038E0_44E0() & 0xFFFF;
-              height = func_800038E0_44E0() & 0xFFFF;
-              data.random = func_800038E0_44E0() & 0xFFFF;
-              randG = func_800038E0_44E0();
+              threshold2 = GetRandomNumber() & 0xFFFF;
+              randB = GetRandomNumber() & 0xFFFF;
+              currentY = GetRandomNumber() & 0xFFFF;
+              randD.s = GetRandomNumber() & 0xFFFF;
+              height = GetRandomNumber() & 0xFFFF;
+              data.random = GetRandomNumber() & 0xFFFF;
+              randG = GetRandomNumber();
               CreateSpurtEffect((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0, (u8) ((height % 0x10) + 0xB6), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
             }
               func_800DEA08_ED9B8((s16) projectile->unk0, (s16) projectile->unk4, (s16) projectile->unk8, 0x12C, -8, 1, 0x10, 0xC0, 0, 0xBE, 0x1E);
@@ -3250,7 +3250,7 @@ void func_8012B26C_13A21C(void)
               spawnPos[2] = (s16) D_8015EB90[i].unk8;
               for (burstCount = 0; burstCount < 8; burstCount++)
               {
-                spawnAngle = (s16) (func_800038E0_44E0() & 0xFFFF);
+                spawnAngle = (s16) (GetRandomNumber() & 0xFFFF);
                 cosValue = coss((u16) spawnAngle);
                 height = sins((u16) spawnAngle);
                 spawned = func_801226F8_1316A8((VehicleInstance *) spawnPos, &weaponTable[95], 0, 0, 0, (f32) ((((f64) ((f32) cosValue)) / 32768.0) * 100.0), 0.0f, (f32) ((((f64) ((f32) height)) / 32768.0) * 100.0));
@@ -3282,13 +3282,13 @@ void func_8012B26C_13A21C(void)
 
             case 0x65:
             {
-              threshold2 = func_800038E0_44E0() & 0xFFFF;
-              randB = func_800038E0_44E0() & 0xFFFF;
-              currentY = func_800038E0_44E0() & 0xFFFF;
-              randD.s = func_800038E0_44E0() & 0xFFFF;
-              height = func_800038E0_44E0() & 0xFFFF;
-              data.random = func_800038E0_44E0() & 0xFFFF;
-              randG = func_800038E0_44E0();
+              threshold2 = GetRandomNumber() & 0xFFFF;
+              randB = GetRandomNumber() & 0xFFFF;
+              currentY = GetRandomNumber() & 0xFFFF;
+              randD.s = GetRandomNumber() & 0xFFFF;
+              height = GetRandomNumber() & 0xFFFF;
+              data.random = GetRandomNumber() & 0xFFFF;
+              randG = GetRandomNumber();
               CreateSpurtEffect((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, (s8) ((threshold2 % 0x32) - 0x19), 0x3C, (s8) ((randB % 0x32) - 0x19), 0x32, 8, (u8) ((currentY % 8) + 0x14), (u8) ((randD.s % 0x23) + 0x9B), 0xA0, (u8) ((height % 0x10) + 0xA0), (u8) ((data.random % 0x10) + 0x16), (u8) ((randG % 0x10) + 0xC0));
               func_800DEA08_ED9B8((s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8, 0x12C, -8, 1, 0x10, 0xC0, 0xA0, 0xA0, 0x1E);
               func_80137130_1460E0(0, 0xF4, (s16) D_8015EB90[i].unk0, (s16) D_8015EB90[i].unk4, (s16) D_8015EB90[i].unk8);

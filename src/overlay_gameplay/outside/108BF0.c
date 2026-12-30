@@ -1892,7 +1892,7 @@ void func_800FEA2C_10D9DC(s32 arg0) {
 
 void func_800FEAA0_10DA50(s32 arg0) {
 	D_80052B48.unk0 = 0;
-	D_80052B48.unk2 = (s16)func_800038E0_44E0();
+	D_80052B48.unk2 = (s16)GetRandomNumber();
 	D_80052B48.unk4 = 0;
 	func_800039D0_45D0(&D_8013FDA8_14ED58[arg0].unk8, &D_80052B48, 0, matrixCursor);
 }
@@ -2004,14 +2004,14 @@ void func_800FF1C4_10E174(s32 arg0) {
 
 void func_800FF258_10E208(s32 arg0) {
 	D_80052B48.unk0 = 0;
-	D_80052B48.unk2 = (s16)func_800038E0_44E0();
+	D_80052B48.unk2 = (s16)GetRandomNumber();
 	D_80052B48.unk4 = 0;
 	func_800039D0_45D0(&D_8013FDA8_14ED58[arg0].unk8, &D_80052B48, 0, matrixCursor);
 }
 
 void func_800FF2BC_10E26C(s32 arg0) {
 	D_80052B48.unk0 = 0;
-	D_80052B48.unk2 = (s16)func_800038E0_44E0();
+	D_80052B48.unk2 = (s16)GetRandomNumber();
 	D_80052B48.unk4 = 0;
 	D_80052B50.unk0 = 0x3A1;
 	D_80052B50.unk2 = 0x3A1;
@@ -4271,7 +4271,7 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 
 		nextMoveMask = moveMask;
 		if (nextMoveMask & arg0->roadDirectionMask) {
-			if ((func_800038E0_44E0() >= 0xC351) &&
+			if ((GetRandomNumber() >= 0xC351) &&
 				((tileType == 0xF) || (tileType == 0x12) || (tileType == 0x13))) {
 				if (arg0->roadDirectionMask & 3) {
 					nextMoveMask = moveMask & 0xC;
@@ -4300,13 +4300,13 @@ void func_80106628_1155D8(VehicleInstance *arg0) {
 		}
 
 		if ((nextMoveMask & 3) == 3) {
-			if (func_800038E0_44E0() >= 0x8000) {
+			if (GetRandomNumber() >= 0x8000) {
 				nextMoveMask = 1;
 			} else {
 				nextMoveMask = 2;
 			}
 		} else if ((nextMoveMask & 0xC) == 0xC) {
-			if (func_800038E0_44E0() >= 0x8000) {
+			if (GetRandomNumber() >= 0x8000) {
 				nextMoveMask = 8;
 			} else {
 				nextMoveMask = 4;
@@ -4694,8 +4694,8 @@ void func_80107970_116920(VehicleInstance *arg0, s32 arg1) {
 			func_80123E90_132E40(arg0, (s16)(sp62 / 240));
 			func_80123E90_132E40(arg0, (s16)(sp60 / 240));
 
-			sp48 = func_800038E0_44E0();
-			sp4A = func_800038E0_44E0();
+			sp48 = GetRandomNumber();
+			sp4A = GetRandomNumber();
 			sp4C = GetVehicleVelocityX(arg0);
 			sp50 = GetVehicleVelocityZ(arg0);
 
@@ -5866,11 +5866,11 @@ void func_8010BA04_11A9B4(void) {
 			CurrentPlayerVehicle->incrementY = -(CurrentPlayerVehicle->speed >> 1);
 			CurrentPlayerVehicle->speed >>= 1;
 			CurrentPlayerVehicle->flags |= 2;
-			temp = func_800038E0_44E0();
+			temp = GetRandomNumber();
 			CurrentPlayerVehicle->rollVelocity = CurrentPlayerVehicle->rollVelocity + (temp & 0x3FF) - 0x1FF;
-			temp = func_800038E0_44E0();
+			temp = GetRandomNumber();
 			CurrentPlayerVehicle->yawVelocity = CurrentPlayerVehicle->yawVelocity + (temp & 0x3FF) - 0x1FF;
-			temp = func_800038E0_44E0();
+			temp = GetRandomNumber();
 			CurrentPlayerVehicle->pitchVelocity = CurrentPlayerVehicle->pitchVelocity + (temp & 0x3FF) - 0x1FF;
 		}
 	}
@@ -6992,9 +6992,9 @@ void func_8010F5D8_11E588(VehicleInstance *arg0) {
 		}
 		func_80123E90_132E40(arg0, (s16)(s32)(sqrtf((f32)(val + 1)) * 25.0f));
 	}
-	arg0->yawVelocity += func_800038E0_44E0() & 0x400;
-	arg0->pitchVelocity += func_800038E0_44E0() & 0x400;
-	arg0->rollVelocity += func_800038E0_44E0() & 0x400;
+	arg0->yawVelocity += GetRandomNumber() & 0x400;
+	arg0->pitchVelocity += GetRandomNumber() & 0x400;
+	arg0->rollVelocity += GetRandomNumber() & 0x400;
 }
 
 int func_8010F72C_11E6DC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -8852,11 +8852,11 @@ void UpdateVehicles(void) {
 								u16 randomX;
 								radius = (s16) type->collisionRadius / 2;
 								result = radius >> 1;
-								randomX = func_800038E0_44E0();
-								randomY = func_800038E0_44E0();
-								value = func_800038E0_44E0();
+								randomX = GetRandomNumber();
+								randomY = GetRandomNumber();
+								value = GetRandomNumber();
 								CreateExplosion((s16) (((randomX % radius) + vehicle->positionX) - result), (s16) (((randomY % radius) + vehicle->positionY) - result), (s16) (((value % radius) + vehicle->positionZ) - result), 0x16);
-								D_801591B8 = func_800038E0_44E0() & 0xB;
+								D_801591B8 = GetRandomNumber() & 0xB;
 							}
 						} else {
 							func_8010895C_11790C(vehicle);
@@ -9060,12 +9060,12 @@ void func_80115A74_124A24(void) {
 			vehicle->typeIndex = 0x11; // type 0x11 = training target balloons
 			func_800FAE84_109E34(vehicle);
 			do {
-				SetVehiclePositionX(vehicle, (f32)(((func_800038E0_44E0() % xRange) + 0x4B) << 8));
-				SetVehiclePositionZ(vehicle, (f32)(((func_800038E0_44E0() % zRange) - 0x66) << 8));
+				SetVehiclePositionX(vehicle, (f32)(((GetRandomNumber() % xRange) + 0x4B) << 8));
+				SetVehiclePositionZ(vehicle, (f32)(((GetRandomNumber() % zRange) - 0x66) << 8));
 				SetVehiclePositionY(vehicle, (f32)(func_800F9D24_108CD4(vehicle->positionX, vehicle->positionZ) + 0x190));
 				value = vehicle->positionX;
 			} while ((value >= 0x4E00) && (value < 0x5501) && (vehicle->positionZ >= -0x6400) && (vehicle->positionZ < 0x5E01));
-			value = func_800038E0_44E0();
+			value = GetRandomNumber();
 			do {} while (0);
 			vehicle->direction = value;
 			vehicle->facing = value;

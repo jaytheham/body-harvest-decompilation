@@ -807,7 +807,7 @@ void func_800EBA54_FAA04(Unk80052B40 *arg0, s32 arg1, AnimChannelState *arg2)
 	{
 		if (CurrentPlayerVehicle->positionY < waterLevel)
 		{
-			func_801371B8_146168(CurrentPlayerVehicle, (func_800038E0_44E0() & 1) + 0xA0, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -1.0f);
+			func_801371B8_146168(CurrentPlayerVehicle, (GetRandomNumber() & 1) + 0xA0, CurrentPlayerVehicle->positionX, CurrentPlayerVehicle->positionY, CurrentPlayerVehicle->positionZ, -1.0f);
 			func_800DEF2C_EDEDC(CurrentPlayerVehicle->positionX, waterLevel + 3, CurrentPlayerVehicle->positionZ, 0x3C, 1);
 		}
 		else

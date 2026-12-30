@@ -1370,18 +1370,18 @@ s16 func_80013B48_14748(SoundNode *arg0, s16 arg1)
 			var_f2 = arg0->unk24;
 			if (arg0->soundId == 0xD3)
 			{
-				var_f2 += ((f32)func_800038E0_44E0()) / 171000.0f;
+				var_f2 += ((f32)GetRandomNumber()) / 171000.0f;
 			}
 			if (arg0->soundId == 0x97)
 			{
-				temp_rand = func_800038E0_44E0();
+				temp_rand = GetRandomNumber();
 				sp22 = temp_rand / ((f32)D_80031D14_32914);
 				var_f2 += ((f32)temp_rand) / ((f32)D_80031D10_32910);
 				sp22 = temp_rand / ((f32)D_80031D14_32914);
 			}
 			if (arg0->soundId == 0x96)
 			{
-				sp22 = (s16)((s32)(((f32)func_800038E0_44E0()) / ((f32)D_80031D18_32918)));
+				sp22 = (s16)((s32)(((f32)GetRandomNumber()) / ((f32)D_80031D18_32918)));
 			}
 			if (arg0->soundId == 0xEB)
 			{

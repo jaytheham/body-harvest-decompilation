@@ -1266,7 +1266,7 @@ void func_800B42B0_C3260(s32 arg0) {
 		var_s0 = 0;
 		while (var_s0 < 0x40) {
 			if (((D_8014F89C + 0x12) == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + sp6F) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
-				temp_t8 = func_800038E0_44E0() % 60;
+				temp_t8 = GetRandomNumber() % 60;
 				if ((temp_t8 + 0x14) < 0) {
 					sp68[0] = 0;
 				} else {
@@ -1340,7 +1340,7 @@ void func_800B4660_C3610(s32 arg0) {
 		var_s0 = 0;
 		while (var_s0 < 0x40) {
 			if ((D_8014F89C == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + sp6F) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
-				temp_t8 = func_800038E0_44E0() % 60;
+				temp_t8 = GetRandomNumber() % 60;
 				if ((temp_t8 + 0x14) < 0) {
 					sp68[0] = 0;
 				} else {
@@ -1413,7 +1413,7 @@ void func_800B49A4_C3954(s32 arg0) {
 		var_s0 = 0;
 		while (var_s0 < 0x40) {
 			if (((D_8014F89C + sp6F) == D_8014FD48[(u32)var_s0 * 2]) && ((D_8014F89D + 0x12) == D_8014FD48[(u32)var_s0 * 2 + 1])) {
-				temp_t8 = func_800038E0_44E0() % 60;
+				temp_t8 = GetRandomNumber() % 60;
 				if ((temp_t8 + 0x14) < 0) {
 					sp68[0] = 0;
 				} else {
@@ -1487,7 +1487,7 @@ void func_800B4D4C_C3CFC(s32 arg0) {
 		var_s0 = 0;
 		while (var_s0 < 0x40) {
 			if ((D_8014FD48[(u32)var_s0 * 2] == D_8014F89C + sp6F) && (D_8014FD48[(u32)var_s0 * 2 + 1] == D_8014F89D)) {
-				temp_t8 = func_800038E0_44E0() % 60;
+				temp_t8 = GetRandomNumber() % 60;
 				if ((temp_t8 + 0x14) < 0) {
 					sp68[0] = 0;
 				} else {
@@ -3687,17 +3687,17 @@ void func_800BC2F8_CB2A8(s16 playerX, s16 playerZ) {
 	func_800DF9C8_EE978(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x78, 0, 0);
 
 	if ((CurrentPlayerVehicle->typeIndex != VEHICLE_DEBUG_BUMP_TYPE_SLOT_7) || !(CurrentPlayerVehicle->forwardSpeed < 0.0f)) {
-		randVal = func_800038E0_44E0();
+		randVal = GetRandomNumber();
 		func_80102D00_111CB0(CurrentPlayerVehicle,
 			(f32)(0x10 - ((randVal & 0xFF) / 8)),
 			40.0f,
-			(f32)(0x10 - ((func_800038E0_44E0() & 0xFF) / 8)));
+			(f32)(0x10 - ((GetRandomNumber() & 0xFF) / 8)));
 	}
 
 	D_80159320 |= 0x800;
-	CurrentPlayerVehicle->pitchVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	CurrentPlayerVehicle->yawVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
-	CurrentPlayerVehicle->rollVelocity = 0x7FF - (func_800038E0_44E0() & 0xFFF);
+	CurrentPlayerVehicle->pitchVelocity = 0x7FF - (GetRandomNumber() & 0xFFF);
+	CurrentPlayerVehicle->yawVelocity = 0x7FF - (GetRandomNumber() & 0xFFF);
+	CurrentPlayerVehicle->rollVelocity = 0x7FF - (GetRandomNumber() & 0xFFF);
 
 	if (CurrentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
 		func_80124170_133120(playerX, (GetTerrainHeightFixed(playerX, playerZCopy) >> 8) + 0xA, playerZCopy, 0x64, 0x64, 0);
@@ -4253,10 +4253,10 @@ void func_800BDDCC_CCD7C(void) {
 
 	// 2 away from max human count - random white splash visual effects on ground only
 	if ((D_80151DD0 == 1) && ((D_80052A8C % 5U) == 0)) {
-		x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-		z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+		x = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
+		z = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
 		value = GetTerrainHeightFixed(x, z);
-		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (func_800038E0_44E0() % 5) + 5,
+		CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x32, 0xA0, (GetRandomNumber() % 5) + 5,
 						  0xA, 0xFF, 0xFF, 0xFF);
 	}
 
@@ -4264,18 +4264,18 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random white splash effects on the ground
 		if (((u32)value % 3U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
+			z = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
 			value = GetTerrainHeightFixed(x, z);
-			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (func_800038E0_44E0() % 10) + 5,
+			CreateDirectionalSparksEffect(x, (s16)(value >> 8), z, 0, 0x7F, 0, 0x50, 0xA0, (GetRandomNumber() % 10) + 5,
 							  0xA, 0xFF, 0xFF, 0xFF);
 			value = D_80052A8C;
 		}
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 9U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
+			z = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
 			func_800DF9C8_EE978(x, (s16)(GetTerrainHeightFixed(x, z) >> 8), z, 0x32, 0, 0);
 		}
 	}
@@ -4283,28 +4283,28 @@ void func_800BDDCC_CCD7C(void) {
 		value = D_80052A8C;
 		// random expanding light ring visual effects on the ground
 		if ((value & 7) == 0) {
-			position.x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			position.z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
-			color.r = (func_800038E0_44E0() / 512) + 0x7F;
-			color.g = (func_800038E0_44E0() / 512) + 0x7F;
-			color.b = (func_800038E0_44E0() / 512) + 0x7F;
+			position.x = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
+			position.z = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			color.r = (GetRandomNumber() / 512) + 0x7F;
+			color.g = (GetRandomNumber() / 512) + 0x7F;
+			color.b = (GetRandomNumber() / 512) + 0x7F;
 			CreateLandRingEffect(&position, 0x1E, 0x1F4, 0xFF, &color.r, 0x50, 0xA, 0);
 			value = D_80052A8C;
 		}
 
 		// random explosion visual effects on the ground
 		if (((u32)value % 5U) == 0) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
+			z = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
 			value = GetTerrainHeightFixed(x, z);
-			func_800DF9C8_EE978(x, (s16)(value >> 8), z, (func_800038E0_44E0() % 0x32) + 0x3C, 0, 0);
+			func_800DF9C8_EE978(x, (s16)(value >> 8), z, (GetRandomNumber() % 0x32) + 0x3C, 0, 0);
 			value = D_80052A8C;
 		}
 
 		// random lightning visual effects
 		if (((u32)value % 10U) == 3) {
-			x = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
-			z = ((func_800038E0_44E0() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
+			x = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionX) - 0x404;
+			z = ((GetRandomNumber() / 32) + CurrentPlayerVehicle->positionZ) - 0x404;
 			value = GetTerrainHeightFixed(x, z);
 			
 			CreateLightningEffect(x, (s16)(value >> 8), z, x, (s16)(value >> 8) + 0xBB8, z, 0xD);
@@ -4519,7 +4519,7 @@ void func_800C0678_CF628(void) {
 		if (D_8013D9CC_14C97C != 0) {
 			flashCount = 2;
 		} else {
-			flashCount = (func_800038E0_44E0() % 2) + 2;
+			flashCount = (GetRandomNumber() % 2) + 2;
 		}
 		D_8013D9C0_14C970[0] += 8;
 		var_a1 = D_8013D9C0_14C970[0];
@@ -4574,7 +4574,7 @@ void func_800C0678_CF628(void) {
 				D_8013DAFC_14CAAC[0] = var_a1;
 			}
 		} else if (*(u8 *)&flashCount != 0) { // a separate read of flashCount, not reused from the decrement above
-			if ((u32)(func_800038E0_44E0() % 8) < 1U) {
+			if ((u32)(GetRandomNumber() % 8) < 1U) {
 				D_8013D9C0_14C970[0] += 8;
 				var_a1 = D_8013D9C0_14C970[0];
 				var_a1--;

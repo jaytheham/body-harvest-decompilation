@@ -107,7 +107,7 @@ s32 SpawnChildAlien(u8 parentIndex)
 	}
 	if (childType == 0xD)
 	{
-		dir = (func_800038E0_44E0() % 0xFA0) + parent->facing;
+		dir = (GetRandomNumber() % 0xFA0) + parent->facing;
 		dir -= 0x7D0;
 	}
 	else
@@ -237,7 +237,7 @@ void func_800A41B0_B3160(u8 arg0) {
 				func_80137468_146418(arg0, 0x19);
 				cosDir = (f32) ((f32) coss((u16) alienInstances[arg0].facing) / 32768.0);
 				sinDir = (f32) ((f32) sins((u16) alienInstances[arg0].facing) / 32768.0);
-				randA = func_800038E0_44E0();
+				randA = GetRandomNumber();
 
 				CreateSpurtEffect(
 					(s16) (s32) ((f32) alienInstances[arg0].positionX + (180.0f * cosDir)),
@@ -249,13 +249,13 @@ void func_800A41B0_B3160(u8 arg0) {
 					0x3C,
 					4,
 					(randA % 5) + 4,
-					(func_800038E0_44E0() % 90) + 0x28,
+					(GetRandomNumber() % 90) + 0x28,
 					0xF0,
 					0xC8,
 					0x14,
 					0xFF);
 
-				randA = func_800038E0_44E0();
+				randA = GetRandomNumber();
 				CreateSpurtEffect(
 					(s16) (s32) ((f32) alienInstances[arg0].positionX + (180.0f * cosDir)),
 					(s16) (alienInstances[arg0].positionY + 0x1E),
@@ -266,13 +266,13 @@ void func_800A41B0_B3160(u8 arg0) {
 					0x46,
 					4,
 					(randA % 5) + 4,
-					(func_800038E0_44E0() % 90) + 0x28,
+					(GetRandomNumber() % 90) + 0x28,
 					0xF0,
 					0xC8,
 					0x14,
 					0xFF);
 
-				randA = func_800038E0_44E0();
+				randA = GetRandomNumber();
 				CreateSpurtEffect(
 					(s16) (s32) ((f32) alienInstances[arg0].positionX + (180.0f * cosDir)),
 					(s16) (alienInstances[arg0].positionY + 0x32),
@@ -283,7 +283,7 @@ void func_800A41B0_B3160(u8 arg0) {
 					0x46,
 					4,
 					(randA % 5) + 4,
-					(func_800038E0_44E0() % 90) + 0x28,
+					(GetRandomNumber() % 90) + 0x28,
 					0xF0,
 					0xC8,
 					0x14,
@@ -311,7 +311,7 @@ void func_800A41B0_B3160(u8 arg0) {
 					alienInstances[arg0].flags |= 0x1000;
 					alienInstances[arg0].flags &= ~0x4000;
 					alienInstances[arg0].unk2C = 0;
-					alienInstances[arg0].unk26 = (u8) ((func_800038E0_44E0() % 0x32) + 0x14);
+					alienInstances[arg0].unk26 = (u8) ((GetRandomNumber() % 0x32) + 0x14);
 
 					// minion spawn type and amount
 					switch (currentLevel) {
@@ -379,7 +379,7 @@ void func_800A41B0_B3160(u8 arg0) {
 								0xFF);
 						}
 
-						func_800DEA08_ED9B8((s16) x, (s16) y, (s16) z, (s16) ((func_800038E0_44E0() + 0x1C2) >> 9), 0xC, 6, 0x28, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b);
+						func_800DEA08_ED9B8((s16) x, (s16) y, (s16) z, (s16) ((GetRandomNumber() + 0x1C2) >> 9), 0xC, 6, 0x28, 0xFF, D_8013E3C0_14D370[currentLevel - 1].r, D_8013E3C0_14D370[currentLevel - 1].g, D_8013E3C0_14D370[currentLevel - 1].b);
 						alienInstances[arg0].pad46 = 0xA;
 					}
 				}

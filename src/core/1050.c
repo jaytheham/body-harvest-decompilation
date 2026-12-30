@@ -1469,8 +1469,8 @@ void setRandomSeed(s32 arg0) {
 	D_800476C0 = arg0;
 }
 
-// getRandomNumber
-s32 func_800038E0_44E0(void)
+// getRandomNumber- US func_800038E0_44E0
+s32 GetRandomNumber(void)
 {
 	s64 new_var;
 	D_800476C0 = (D_800476C0 * 0x41C64E6D) + 0x3039;

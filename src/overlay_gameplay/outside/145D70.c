@@ -176,7 +176,7 @@ void func_80137468_146418(s32 arg0, s32 arg1) {
 	f32 pitch;
 
 	if (D_8006AB88 != 0) {
-		random = func_800038E0_44E0();
+		random = GetRandomNumber();
 		D_80140D2C_14FCDC = D_80140D2C_14FCDC + 1;
 		if (arg1 < 0x64) {
 			switch (arg1) {

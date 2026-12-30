@@ -750,23 +750,23 @@ void func_8008412C_545DC(u8 arg0, u8 arg1) {
 
 	if ((arg0 != 0xFB) && ((index = AllocateFrontendEffectUnit(arg0)) != -3)) {
 		temp_s0 = (u8 *)&linkedEffectPool[index].unk8;
-		temp_s0[1] = (func_800038E0_44E0() % 4);
-		temp_s0[2] = (func_800038E0_44E0() % 10) + 1;
-		temp_s0[3] = (func_800038E0_44E0() % 8) + 8;
-		if ((func_800038E0_44E0() % 2) == 1) {
+		temp_s0[1] = (GetRandomNumber() % 4);
+		temp_s0[2] = (GetRandomNumber() % 10) + 1;
+		temp_s0[3] = (GetRandomNumber() % 8) + 8;
+		if ((GetRandomNumber() % 2) == 1) {
 			temp_s0[3] = -(s8)temp_s0[3];
 		}
-		temp_s0[4] = (func_800038E0_44E0() % 15) + 10;
-		if ((arg1 >= 0x1A) && ((func_800038E0_44E0() % 2) == 1)) {
+		temp_s0[4] = (GetRandomNumber() % 15) + 10;
+		if ((arg1 >= 0x1A) && ((GetRandomNumber() % 2) == 1)) {
 			temp_s0[4] = -(s8)temp_s0[4];
 		}
 		temp_s0[0] = arg1;
 		if ((D_800DE0B7 == 1) || (D_800DE0B9 == 1)) {
-			*(s16 *)&temp_s0[6] = (func_800038E0_44E0() % 1000) + 0x19;
+			*(s16 *)&temp_s0[6] = (GetRandomNumber() % 1000) + 0x19;
 		} else {
-			*(s16 *)&temp_s0[6] = (func_800038E0_44E0() % 200) + 0x19;
+			*(s16 *)&temp_s0[6] = (GetRandomNumber() % 200) + 0x19;
 		}
-		temp_s0[8] = (func_800038E0_44E0() % 20) - 10;
+		temp_s0[8] = (GetRandomNumber() % 20) - 10;
 		if ((s8)temp_s0[8] < 0) {
 			temp_s0[8] = (s8)temp_s0[8] - 5;
 			return;
@@ -807,7 +807,7 @@ u8 func_80084324_547D4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
 			temp_v1->position[1] = arg1;
 			temp_v1->position[2] = arg2;
 			for (var_s0 = 0; var_s0 < 8; var_s0++) {
-				temp_a1 = func_800038E0_44E0() % colorCount;
+				temp_a1 = GetRandomNumber() % colorCount;
 				func_8008412C_545DC(temp_s2, temp_a1);
 			}
 		}
@@ -1206,20 +1206,20 @@ void SpawnFrontendSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 		spawn->unk2 = template->unk2;
 		spawn->unk4 = template->unk4;
 
-		random.x = (f32)((f64)(f32)(func_800038E0_44E0() % arg3) / 255.0);
-		if ((func_800038E0_44E0() % 21) < 10) {
+		random.x = (f32)((f64)(f32)(GetRandomNumber() % arg3) / 255.0);
+		if ((GetRandomNumber() % 21) < 10) {
 			random.x = 0.0f - random.x;
 		}
 		random.x += arg1->x;
 
-		random.y = (f32)((f64)(f32)(func_800038E0_44E0() % arg3) / 255.0);
-		if ((func_800038E0_44E0() % 21) < 10) {
+		random.y = (f32)((f64)(f32)(GetRandomNumber() % arg3) / 255.0);
+		if ((GetRandomNumber() % 21) < 10) {
 			random.y = 0.0f - random.y;
 		}
 		random.y += arg1->y;
 
-		random.z = (f32)((f64)(f32)(func_800038E0_44E0() % arg3) / 255.0);
-		if ((func_800038E0_44E0() % 21) < 10) {
+		random.z = (f32)((f64)(f32)(GetRandomNumber() % arg3) / 255.0);
+		if ((GetRandomNumber() % 21) < 10) {
 			random.z = 0.0f - random.z;
 		}
 		random.z += arg1->z;
@@ -1233,9 +1233,9 @@ void SpawnFrontendSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 		return;
 	}
 
-	spreadX = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
-	spreadY = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
-	spreadZ = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
+	spreadX = (GetRandomNumber() % (template->unkC * 2)) - template->unkC;
+	spreadY = (GetRandomNumber() % (template->unkC * 2)) - template->unkC;
+	spreadZ = (GetRandomNumber() % (template->unkC * 2)) - template->unkC;
 
 	spawn = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[spawnIdx].unk8;
 	spawn->unk0 = template->unk0 + spreadX;
@@ -1454,9 +1454,9 @@ void UpdateFrontendSparksEffect(u8 arg0) {
 	if (startUnk8->unkA == 2) {
 		value = 0x37;
 		startUnk8->unk9--;
-		startUnk8->unk6 = (s8)((func_800038E0_44E0() % value) + 0xC8);
-		startUnk8->unk7 = (s8)((func_800038E0_44E0() % value) + 0xC8);
-		startUnk8->unk8 = (s8)((func_800038E0_44E0() % value) + 0xC8);
+		startUnk8->unk6 = (s8)((GetRandomNumber() % value) + 0xC8);
+		startUnk8->unk7 = (s8)((GetRandomNumber() % value) + 0xC8);
+		startUnk8->unk8 = (s8)((GetRandomNumber() % value) + 0xC8);
 	}
 }
 
@@ -1606,9 +1606,9 @@ s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg
 		particle->position[1] = arg1;
 		particle->position[2] = arg2;
 		particle->age = 0;
-		work.motion->textureFrame = func_800038E0_44E0() % 16;
+		work.motion->textureFrame = GetRandomNumber() % 16;
 		work.motion->pad7 = 0;
-		work.motion->rotation = func_800038E0_44E0() % 256;
+		work.motion->rotation = GetRandomNumber() % 256;
 		work.motion->alpha = 0xFF;
 		work.motion->environmentAlpha = 0xFF;
 		if (strength < 0x4B) {
@@ -1621,33 +1621,33 @@ s16 func_80086C58_57108(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 *arg4, u8 arg
 
 		parent.address = (u32)&linkedEffectPool[linkIdx].unk8;
 		parent.shape->size = 0;
-		if ((func_800038E0_44E0() % 3) == 1) {
-			parent.shape->scale[0] = func_800038E0_44E0() % 40;
+		if ((GetRandomNumber() % 3) == 1) {
+			parent.shape->scale[0] = GetRandomNumber() % 40;
 		} else {
 			parent.shape->scale[0] = 0;
 		}
-		if ((func_800038E0_44E0() % 3) == 1) {
-			parent.shape->scale[1] = func_800038E0_44E0() % 40;
+		if ((GetRandomNumber() % 3) == 1) {
+			parent.shape->scale[1] = GetRandomNumber() % 40;
 		} else {
 			parent.shape->scale[1] = 0;
 		}
-		if ((func_800038E0_44E0() % 3) == 1) {
-			parent.shape->scale[2] = func_800038E0_44E0() % 40;
+		if ((GetRandomNumber() % 3) == 1) {
+			parent.shape->scale[2] = GetRandomNumber() % 40;
 		} else {
 			parent.shape->scale[2] = 0;
 		}
-		if ((func_800038E0_44E0() % 2) == 1) {
-			parent.shape->velocity[0] = func_800038E0_44E0() % 7;
+		if ((GetRandomNumber() % 2) == 1) {
+			parent.shape->velocity[0] = GetRandomNumber() % 7;
 		} else {
 			parent.shape->velocity[0] = 0;
 		}
-		if ((func_800038E0_44E0() % 2) == 1) {
-			parent.shape->velocity[1] = func_800038E0_44E0() % 7;
+		if ((GetRandomNumber() % 2) == 1) {
+			parent.shape->velocity[1] = GetRandomNumber() % 7;
 		} else {
 			parent.shape->velocity[1] = 0;
 		}
-		if ((func_800038E0_44E0() % 2) == 1) {
-			parent.shape->velocity[2] = func_800038E0_44E0() % 7;
+		if ((GetRandomNumber() % 2) == 1) {
+			parent.shape->velocity[2] = GetRandomNumber() % 7;
 		} else {
 			parent.shape->velocity[2] = 0;
 		}
@@ -1697,33 +1697,33 @@ void func_800870AC_5755C(void) {
 		nextBytes = (EffectInterpolationState *)&linkedEffectPool[linkedIdx].unk8;
 
 		if (age == 0) {
-			nextBytes->size = (func_800038E0_44E0() % 11) + 0x3C;
+			nextBytes->size = (GetRandomNumber() % 11) + 0x3C;
 		} else if (age == 1) {
-			nextBytes->size += (func_800038E0_44E0() % 11) + 0xF;
+			nextBytes->size += (GetRandomNumber() % 11) + 0xF;
 		} else if (age < (7 / linkedBytes->bytes[0xB])) {
-			nextBytes->size += ((func_800038E0_44E0() % 5) + 5) * linkedBytes->bytes[0xB];
+			nextBytes->size += ((GetRandomNumber() % 5) + 5) * linkedBytes->bytes[0xB];
 		} else if (age < (0xF / linkedBytes->bytes[0xB])) {
-			nextBytes->size += ((func_800038E0_44E0() % 4) + 4) * linkedBytes->bytes[0xB];
-			linkedBytes->bytes[0xA] -= ((func_800038E0_44E0() % 7) + 7) * linkedBytes->bytes[0xB];
+			nextBytes->size += ((GetRandomNumber() % 4) + 4) * linkedBytes->bytes[0xB];
+			linkedBytes->bytes[0xA] -= ((GetRandomNumber() % 7) + 7) * linkedBytes->bytes[0xB];
 		} else if (age < (0x18 / linkedBytes->bytes[0xB])) {
-			nextBytes->size += ((func_800038E0_44E0() % 4) + 3) * linkedBytes->bytes[0xB];
-			linkedBytes->bytes[9] -= ((func_800038E0_44E0() % 5) + 3) * linkedBytes->bytes[0xB];
+			nextBytes->size += ((GetRandomNumber() % 4) + 3) * linkedBytes->bytes[0xB];
+			linkedBytes->bytes[9] -= ((GetRandomNumber() % 5) + 3) * linkedBytes->bytes[0xB];
 			if ((linkedBytes->bytes[0xB] * 0xF) < linkedBytes->bytes[0xA]) {
-				linkedBytes->bytes[0xA] -= ((func_800038E0_44E0() % 7) + 7) * linkedBytes->bytes[0xB];
+				linkedBytes->bytes[0xA] -= ((GetRandomNumber() % 7) + 7) * linkedBytes->bytes[0xB];
 			}
 		} else if (age < (0x1C / linkedBytes->bytes[0xB])) {
-			nextBytes->size += ((func_800038E0_44E0() % 3) + 2) * linkedBytes->bytes[0xB];
-			linkedBytes->bytes[9] -= ((func_800038E0_44E0() % 5) + 3) * linkedBytes->bytes[0xB];
+			nextBytes->size += ((GetRandomNumber() % 3) + 2) * linkedBytes->bytes[0xB];
+			linkedBytes->bytes[9] -= ((GetRandomNumber() % 5) + 3) * linkedBytes->bytes[0xB];
 			if ((linkedBytes->bytes[0xB] * 0x19) < linkedBytes->bytes[0xA]) {
-				linkedBytes->bytes[0xA] -= ((func_800038E0_44E0() % 14) + 0xC) * linkedBytes->bytes[0xB];
+				linkedBytes->bytes[0xA] -= ((GetRandomNumber() % 14) + 0xC) * linkedBytes->bytes[0xB];
 			}
 		} else {
-			nextBytes->size += ((func_800038E0_44E0() % 2) + 2) * linkedBytes->bytes[0xB];
+			nextBytes->size += ((GetRandomNumber() % 2) + 2) * linkedBytes->bytes[0xB];
 			if ((linkedBytes->bytes[0xB] * 0x19) < linkedBytes->bytes[0xA]) {
-				linkedBytes->bytes[0xA] -= ((func_800038E0_44E0() % 14) + 0xC) * linkedBytes->bytes[0xB];
+				linkedBytes->bytes[0xA] -= ((GetRandomNumber() % 14) + 0xC) * linkedBytes->bytes[0xB];
 			}
 			if ((linkedBytes->bytes[0xB] * 0x25) < linkedBytes->bytes[9]) {
-				linkedBytes->bytes[9] -= ((func_800038E0_44E0() % 15) + 0x16) * linkedBytes->bytes[0xB];
+				linkedBytes->bytes[9] -= ((GetRandomNumber() % 15) + 0x16) * linkedBytes->bytes[0xB];
 			}
 		}
 
@@ -1939,22 +1939,22 @@ s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg
 		linkedEffectPool[ret].unkC = arg2;
 
 		particle = (FrontendSolidParticleState *)&linkedEffectPool[ret].unk8;
-		particle->color[0] = (u8)((func_800038E0_44E0() % 80) + 20);
-		particle->color[1] = (u8)((func_800038E0_44E0() % 80) + 20);
-		particle->color[2] = (u8)((func_800038E0_44E0() % 80) + 20);
+		particle->color[0] = (u8)((GetRandomNumber() % 80) + 20);
+		particle->color[1] = (u8)((GetRandomNumber() % 80) + 20);
+		particle->color[2] = (u8)((GetRandomNumber() % 80) + 20);
 		((FrontendSolidParticleModel *)&linkedEffectPool[parentIndex].unk8)->displayList = arg6;
 
-		arg5 = ((func_800038E0_44E0() % 6) + (arg5 / 7)) - 3;
-		direction.x = (f32)((func_800038E0_44E0() % 20) - 10);
+		arg5 = ((GetRandomNumber() % 6) + (arg5 / 7)) - 3;
+		direction.x = (f32)((GetRandomNumber() % 20) - 10);
 
-		parentIndex = (func_800038E0_44E0() % 6) + 6;
+		parentIndex = (GetRandomNumber() % 6) + 6;
 		if (parentIndex >= 0) {
-			direction.y = (f32)((func_800038E0_44E0() % 6) + 6);
+			direction.y = (f32)((GetRandomNumber() % 6) + 6);
 		} else {
-			direction.y = (f32)(-6 - (func_800038E0_44E0() % 6));
+			direction.y = (f32)(-6 - (GetRandomNumber() % 6));
 		}
 
-		direction.z = (f32)((func_800038E0_44E0() % 20) - 10);
+		direction.z = (f32)((GetRandomNumber() % 20) - 10);
 		NormalizeVec3f(&direction, &direction);
 
 		motion = (FrontendSolidParticleMotion *)(s32)&linkedEffectPool[linkIdx].unk8;
@@ -1963,12 +1963,12 @@ s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg
 		motion->velocity[1] = (s16)((f32)(u32)arg5 * direction.y) >= 0 ? (s16)((f32)(u32)arg5 * direction.y) : -(s16)((f32)(u32)arg5 * direction.y);
 
 		motion->velocity[2] = (u8)((s8)((f32)(u32)arg5 * direction.z));
-		motion->rotation[0] = (u8)(func_800038E0_44E0() % 255);
-		motion->rotation[1] = (u8)(func_800038E0_44E0() % 255);
-		motion->rotation[2] = (u8)(func_800038E0_44E0() % 255);
-		motion->angularVelocity[0] = (u8)((func_800038E0_44E0() % 20) - 10);
-		motion->angularVelocity[1] = (u8)((func_800038E0_44E0() % 20) - 10);
-		motion->angularVelocity[2] = (u8)((func_800038E0_44E0() % 20) - 10);
+		motion->rotation[0] = (u8)(GetRandomNumber() % 255);
+		motion->rotation[1] = (u8)(GetRandomNumber() % 255);
+		motion->rotation[2] = (u8)(GetRandomNumber() % 255);
+		motion->angularVelocity[0] = (u8)((GetRandomNumber() % 20) - 10);
+		motion->angularVelocity[1] = (u8)((GetRandomNumber() % 20) - 10);
+		motion->angularVelocity[2] = (u8)((GetRandomNumber() % 20) - 10);
 
 		if (arg7 == 0) {
 			particle->flags = 0;
@@ -1976,7 +1976,7 @@ s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg
 			particle->flags = 8;
 		}
 
-		if (((u8)(func_800038E0_44E0() % 100) < 40) || (arg7 != 0)) {
+		if (((u8)(GetRandomNumber() % 100) < 40) || (arg7 != 0)) {
 			particle->flags |= 1;
 		}
 
@@ -1988,7 +1988,7 @@ s16 CreateFrontendExplosionChunk(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg
 				}
 				particle->frame = 0;
 			}
-		} else if ((func_800038E0_44E0() % 100) >= 41) {
+		} else if ((GetRandomNumber() % 100) >= 41) {
 			particle->childEffect = CreateFrontendChunkTrailEffect(arg0, arg1, arg2, ret, arg4);
 			if (particle->childEffect != 0xFC) {
 				particle->flags |= 4;
@@ -2263,7 +2263,7 @@ void SpawnFrontendChunkTrailParticle(s16 arg0, s16 arg1, s16 arg2, u8 arg3) {
 	linkedEffectPool[idx].unk8 = arg0;
 	linkedEffectPool[idx].unkA = arg1;
 	linkedEffectPool[idx].unkC = arg2;
-	linkedEffectPool[idx].unk2 = (func_800038E0_44E0() % 0xF) + 0x1E;
+	linkedEffectPool[idx].unk2 = (GetRandomNumber() % 0xF) + 0x1E;
 	linkedEffectPool[idx].unk11 = 0xFA;
 	linkedEffectPool[idx].unkE = linkedEffectPool[D_800DE130[arg3].unk6].unkE;
 	linkedEffectPool[idx].unkF = linkedEffectPool[D_800DE130[arg3].unk6].unkF;
@@ -2322,8 +2322,8 @@ void UpdateFrontendChunkTrailEffect(u8 arg0) {
 				pos->color[2] = pos->color[2] - ((pos->color[2] - headBytes[2]) / steps);
 			}
 
-			pos->position[1] += (func_800038E0_44E0() % 2) + 1;
-			linkedEffectPool[idx].unk2 += (func_800038E0_44E0() % 3) + 2;
+			pos->position[1] += (GetRandomNumber() % 2) + 1;
+			linkedEffectPool[idx].unk2 += (GetRandomNumber() % 3) + 2;
 			pos->age++;
 			pos->alpha -= 9;
 
@@ -2532,27 +2532,27 @@ void func_8008A094_5A544(u8 arg0) {
 
 	emitter = (FrontendSpurtEmitterState *)&linkedEffectPool[(&templateIndex)[0]].unk8;
 	linkedEffectPool[index].unk11 = emitter->alpha;
-	linkedEffectPool[index].unk2 = head[0]->unk2 + (func_800038E0_44E0() % (head[0]->unk2 * 2));
+	linkedEffectPool[index].unk2 = head[0]->unk2 + (GetRandomNumber() % (head[0]->unk2 * 2));
 
 	base.x = emitter->velocity[0];
 	base.y = emitter->velocity[1];
 	base.z = emitter->velocity[2];
 	NormalizeVec3f(&base, &base);
 
-	random.x = (f32)((f64)(f32)(func_800038E0_44E0() % emitter->spread) / 255.0);
-	if ((func_800038E0_44E0() % 21) < 10) {
+	random.x = (f32)((f64)(f32)(GetRandomNumber() % emitter->spread) / 255.0);
+	if ((GetRandomNumber() % 21) < 10) {
 		random.x = 0.0f - random.x;
 	}
 	random.x += base.x;
 
-	random.y = (f32)((f64)(f32)(func_800038E0_44E0() % emitter->spread) / 255.0);
-	if ((func_800038E0_44E0() % 21) < 10) {
+	random.y = (f32)((f64)(f32)(GetRandomNumber() % emitter->spread) / 255.0);
+	if ((GetRandomNumber() % 21) < 10) {
 		random.y = 0.0f - random.y;
 	}
 	random.y += base.y;
 
-	random.z = (f32)((f64)(f32)(func_800038E0_44E0() % emitter->spread) / 255.0);
-	if ((func_800038E0_44E0() % 21) < 10) {
+	random.z = (f32)((f64)(f32)(GetRandomNumber() % emitter->spread) / 255.0);
+	if ((GetRandomNumber() % 21) < 10) {
 		random.z = 0.0f - random.z;
 	}
 	random.z += base.z;
@@ -2701,7 +2701,7 @@ void UpdateFrontendSpurtEffect(u8 arg0) {
 
 	emitter = (FrontendSpurtEmitterState *)&linkedEffectPool[templateIdx].unk8;
 	if (D_800DE0B6 == 1) {
-		if ((func_800038E0_44E0() % 8) == 1) {
+		if ((GetRandomNumber() % 8) == 1) {
 			func_8008A094_5A544(effectId);
 		}
 	} else {
@@ -2710,7 +2710,7 @@ void UpdateFrontendSpurtEffect(u8 arg0) {
 			return;
 		}
 
-		count = (func_800038E0_44E0() % 3) + 2;
+		count = (GetRandomNumber() % 3) + 2;
 		for (i = 0; i < count; i++) {
 			if (emitter->remaining > 0) {
 				func_8008A094_5A544(effectId);
@@ -2842,7 +2842,7 @@ void func_8008AEC8_5B378(u8 arg0) {
 	dstIdx = AllocateFrontendEffectUnit(arg0);
 	if (dstIdx != -3) {
 		destination = (Unk8008B264NodeSub *)(s32)&linkedEffectPool[dstIdx].unk8;
-		linkedEffectPool[dstIdx].unk2 = (func_800038E0_44E0() % 0x1C) + 0x1C;
+		linkedEffectPool[dstIdx].unk2 = (GetRandomNumber() % 0x1C) + 0x1C;
 		source = (Frontend52690Unk8Motion *)(s32)&linkedEffectPool[srcIdx].unk8;
 		destination->unk6 = D_800AA640_7AAF0[source->unkA][0];
 		destination->unk7 = D_800AA640_7AAF0[source->unkA][1];
@@ -2851,9 +2851,9 @@ void func_8008AEC8_5B378(u8 arg0) {
 		destination->unk0 = source->unk0;
 		destination->unk2 = source->unk2;
 		destination->unk4 = source->unk4;
-		destination->unkA = (func_800038E0_44E0() % 4) + source->unk6 - 2;
-		destination->unkB = (func_800038E0_44E0() % 4) + source->unk7 - 2;
-		destination->unkC = (func_800038E0_44E0() % 4) + source->unk8 - 2;
+		destination->unkA = (GetRandomNumber() % 4) + source->unk6 - 2;
+		destination->unkB = (GetRandomNumber() % 4) + source->unk7 - 2;
+		destination->unkC = (GetRandomNumber() % 4) + source->unk8 - 2;
 		destination->unkD = 0;
 	}
 }
@@ -2944,11 +2944,11 @@ void func_8008B264_5B714(u8 arg0) {
 			idx = nextIdx;
 		} else {
 			if (nodeSub->unkD == 0) {
-				nodeSub->unk9 = (nodeSub->unk9 - (func_800038E0_44E0() % 5)) - 5;
-				node->unk2 += (func_800038E0_44E0() % 3) + 3;
+				nodeSub->unk9 = (nodeSub->unk9 - (GetRandomNumber() % 5)) - 5;
+				node->unk2 += (GetRandomNumber() % 3) + 3;
 			} else {
-				nodeSub->unk9 = (nodeSub->unk9 - (func_800038E0_44E0() % 5)) - 5;
-				node->unk2 += (func_800038E0_44E0() % 5) + 5;
+				nodeSub->unk9 = (nodeSub->unk9 - (GetRandomNumber() % 5)) - 5;
+				node->unk2 += (GetRandomNumber() % 5) + 5;
 			}
 
 			nodeSub->unk0 += nodeSub->unkA;
@@ -3117,7 +3117,7 @@ void DrawFrontendLightningEffect(u8 arg0) {
 	gDPSetCombineLERP(displayListCursor++, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0);
 	gDPPipeSync(displayListCursor++);
 
-	texFrame = func_800038E0_44E0() % 6;
+	texFrame = GetRandomNumber() % 6;
 	if (texFrame == 1) {
 		colR = 0xC8;
 		colG = 0xFF;
@@ -3135,32 +3135,32 @@ void DrawFrontendLightningEffect(u8 arg0) {
 	if ((idx != -5) && (idx != -6)) {
 		entry = (Unk8008C7E4Sub *)&linkedEffectPool[idx].unk8;
 		if (D_800DE0B6 == 1) {
-			spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
+			spread = (((GetRandomNumber() % 4) * 2) + 0x14);
 			curX = entry->unk0 + spread; curX2 = entry->unk0 - spread;
 
-			spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
+			spread = (((GetRandomNumber() % 4) * 2) + 0x14);
 			curY = entry->unk2 + spread;
 			curY2 = entry->unk2 - spread;
 
-			spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
+			spread = (((GetRandomNumber() % 4) * 2) + 0x14);
 			curZ = entry->unk4 + spread;
 			curZ2 = entry->unk4 - spread;
 		} else {
-			spread = (((func_800038E0_44E0() % 5) * 4) + 0x14);
-			if ((func_800038E0_44E0() % 0xB) < 6) {
+			spread = (((GetRandomNumber() % 5) * 4) + 0x14);
+			if ((GetRandomNumber() % 0xB) < 6) {
 				spread = 0.0f - spread;
 			}
 			curX = entry->unk0 + spread; curX2 = entry->unk0 - spread;
 
-			spread = (((func_800038E0_44E0() % 5) * 4) + 0x14);
-			if ((func_800038E0_44E0() % 0xB) < 6) {
+			spread = (((GetRandomNumber() % 5) * 4) + 0x14);
+			if ((GetRandomNumber() % 0xB) < 6) {
 				spread = 0.0f - spread;
 			}
 			curY = entry->unk2 + spread;
 			curY2 = entry->unk2 - spread;
 
-			spread = (((func_800038E0_44E0() % 5) * 4) + 0x14);
-			if ((func_800038E0_44E0() % 0xB) < 6) {
+			spread = (((GetRandomNumber() % 5) * 4) + 0x14);
+			if ((GetRandomNumber() % 0xB) < 6) {
 				spread = 0.0f - spread;
 			}
 			curZ = entry->unk4 + spread;
@@ -3177,7 +3177,7 @@ void DrawFrontendLightningEffect(u8 arg0) {
 				if (D_800DE0B6 == 1) {
 					texFrame = 0;
 				} else {
-					texFrame = func_800038E0_44E0() % 4;
+					texFrame = GetRandomNumber() % 4;
 				}
 
 				gDPLoadTextureBlock_4b(displayListCursor++, K0_TO_PHYS(&D_100B4F0[texFrame << 9]), G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -3211,35 +3211,35 @@ void DrawFrontendLightningEffect(u8 arg0) {
 
 				entry = (Unk8008C7E4Sub *)&linkedEffectPool[nextIdx].unk8;
 				if (D_800DE0B6 == 1) {
-					spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
+					spread = (((GetRandomNumber() % 4) * 2) + 0x14);
 					nextX = entry->unk0 + spread;
 					nextX2 = entry->unk0 - spread;
 
-					spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
+					spread = (((GetRandomNumber() % 4) * 2) + 0x14);
 					nextY = entry->unk2 + spread;
 					nextY2 = entry->unk2 - spread;
 
-					spread = (((func_800038E0_44E0() % 4) * 2) + 0x14);
+					spread = (((GetRandomNumber() % 4) * 2) + 0x14);
 					nextZ = entry->unk4 + spread;
 					nextZ2 = entry->unk4 - spread;
 				} else {
 
-					spread = (((func_800038E0_44E0() % 5) * 4) + 0x14);
-					if ((func_800038E0_44E0() % 0xB) < 6) {
+					spread = (((GetRandomNumber() % 5) * 4) + 0x14);
+					if ((GetRandomNumber() % 0xB) < 6) {
 						spread = 0.0f - spread;
 					}
 					nextX = entry->unk0 + spread;
 					nextX2 = entry->unk0 - spread;
 
-					spread = (((func_800038E0_44E0() % 5) * 4) + 0x14);
-					if ((func_800038E0_44E0() % 0xB) < 6) {
+					spread = (((GetRandomNumber() % 5) * 4) + 0x14);
+					if ((GetRandomNumber() % 0xB) < 6) {
 						spread = 0.0f - spread;
 					}
 					nextY = entry->unk2 + spread;
 					nextY2 = entry->unk2 - spread;
 
-					spread = (((func_800038E0_44E0() % 5) * 4) + 0x14);
-					if ((func_800038E0_44E0() % 0xB) < 6) {
+					spread = (((GetRandomNumber() % 5) * 4) + 0x14);
+					if ((GetRandomNumber() % 0xB) < 6) {
 						spread = 0.0f - spread;
 					}
 					nextZ = entry->unk4 + spread;
@@ -3799,7 +3799,7 @@ u8 AllocateFrontendGenericFlatEffect(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u16 
 	D_800E1980[D_800E1D69].unk11 = ((EffectParticleConfig *)&D_800AA694[arg3])->heightStep;
 	D_800E1980[D_800E1D69].unk12 = ((EffectParticleConfig *)&D_800AA694[arg3])->fadeStep;
 
-	D_800E1980[D_800E1D69].unkE = func_800038E0_44E0() % ((EffectParticleConfig *)&D_800AA694[arg3])->phaseCount;
+	D_800E1980[D_800E1D69].unkE = GetRandomNumber() % ((EffectParticleConfig *)&D_800AA694[arg3])->phaseCount;
 	slot = D_800E1D69;
 	index = D_800E1D69;
 	D_800E1980[D_800E1D69].unkD = D_800AA724[arg3][3];
@@ -4050,7 +4050,7 @@ s16 func_8008EB20_5EFD0(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, u8 *arg
 	s32 pad0;
 	s16 ret;
 
-	func_800038E0_44E0();
+	GetRandomNumber();
 	if (arg3 < 0x1E)
 	{
 		arg3 = 0x1E;
@@ -4109,7 +4109,7 @@ void func_8008EDB4_5F264(u8 arg0[][3]) {
 
 	for (i = 0; i < 4; i = (i + 1) & 0xFF) {
 		for (j = 0; j < 3; j = (j + 1) & 0xFF) {
-			temp = D_800AA688_7AB38[(i * 3) + j] + (func_800038E0_44E0() % 120) - 0x3C;
+			temp = D_800AA688_7AB38[(i * 3) + j] + (GetRandomNumber() % 120) - 0x3C;
 			if (temp < 0) {
 				temp = 0;
 			} else if (temp >= 0x100) {
@@ -4128,9 +4128,9 @@ void func_8008EEC4_5F374(void) {
 	if (D_800DE0B6 == 1) {
 		var_s1 = 0;
 		do {
-			sp60.x = (f32) ((func_800038E0_44E0() % 1000) - 1000);
-			sp60.y = (f32) ((func_800038E0_44E0() % 1000) - 500);
-			sp60.z = (f32) ((func_800038E0_44E0() % 1000) - 1000);
+			sp60.x = (f32) ((GetRandomNumber() % 1000) - 1000);
+			sp60.y = (f32) ((GetRandomNumber() % 1000) - 500);
+			sp60.z = (f32) ((GetRandomNumber() % 1000) - 1000);
 			NormalizeVec3f(&sp60, &sp60);
 			MultiplyVec3fByScalar(80.0f, &sp60, &sp60);
 			CreateFrontendDirectionalSparksEffect((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, -1, 0, 0, 0x46, 0x19, 3,
@@ -4138,13 +4138,13 @@ void func_8008EEC4_5F374(void) {
 			var_s1 = (var_s1 + 1) & 0xFF;
 		} while (var_s1 < 3);
 
-		sp60.x = (f32) ((func_800038E0_44E0() % 1000) - 500);
-		sp60.y = (f32) ((func_800038E0_44E0() % 1000) - 500);
-		sp60.z = (f32) ((func_800038E0_44E0() % 1000) - 500);
+		sp60.x = (f32) ((GetRandomNumber() % 1000) - 500);
+		sp60.y = (f32) ((GetRandomNumber() % 1000) - 500);
+		sp60.z = (f32) ((GetRandomNumber() % 1000) - 500);
 		NormalizeVec3f(&sp60, &sp60);
 		MultiplyVec3fByScalar(340.0f, &sp60, &sp60);
 		AllocateFrontendGenericFlatEffect((s16) (s32) sp60.x, (s16) (s32) sp60.y, (s16) (s32) sp60.z, 0xD,
-						  (func_800038E0_44E0() % 0xF) + 0xF);
+						  (GetRandomNumber() % 0xF) + 0xF);
 	}
 }
 
@@ -4166,7 +4166,7 @@ void func_8008F1E0_5F690(void)
 		do
 		{
 			sp90.z = 0.0f;
-			temp_a0 = func_800038E0_44E0() % 0x168;
+			temp_a0 = GetRandomNumber() % 0x168;
 			if (temp_a0 == 0)
 			{
 				sp90.y = 500.0f;

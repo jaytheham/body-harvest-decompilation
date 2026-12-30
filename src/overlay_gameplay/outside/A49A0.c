@@ -356,7 +356,7 @@ void func_80095F08_A4EB8(void) {
 				if (height < levelLimit) {
 					u32 dist; f32 ratio; f32 ySquare;
 					ySquare = (f32)(y * y);
-					r1 = func_800038E0_44E0();
+					r1 = GetRandomNumber();
 					r0 = r1 & 0xFF;
 					r1 = (r1 & 0xFF00) >> 8;
 					ratio = (f32) ((r0 + f22) / (r1 + f22));
@@ -387,7 +387,7 @@ void func_80095F08_A4EB8(void) {
 						u32 ax; f32 ratio; f32 ySquare;
 						u32 ay;
 						ySquare = (f32)(y * y);
-						r1 = func_800038E0_44E0();
+						r1 = GetRandomNumber();
 						r0 = r1 & 0xFF;
 						r1 = (r1 & 0xFF00) >> 8;
 						ratio = (f32) ((r0 + f24) / (r1 + f24));

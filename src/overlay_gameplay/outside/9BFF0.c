@@ -255,8 +255,8 @@ s32 func_8008D0E0_9C090(u8 arg0)
 		D_8014ECE0++;
 		if (gameState & 3)
 		{
-			randVal = func_800038E0_44E0();
-			CreateSpurtEffect(inst->positionX, inst->positionY, inst->positionZ, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((func_800038E0_44E0() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
+			randVal = GetRandomNumber();
+			CreateSpurtEffect(inst->positionX, inst->positionY, inst->positionZ, (s8)((randVal % 120) - 0x3C), 0x7F, (s8)((GetRandomNumber() % 120) - 0x3C), 0x32, 4, 3, 0x28, 0, 0xDC, 0x1E, 0xFF);
 		}
 		if (D_8014ECE0 >= 3)
 		{
@@ -520,9 +520,9 @@ void func_8008DA24_9C9D4(u8 arg0)
 						if ((other->unk24 == 1) || (other->unk24 == 0x1D))
 						{
 							u16 random[2];
-							random[0] = func_800038E0_44E0();
-							random[1] = func_800038E0_44E0();
-							CreateSpurtEffect(other->positionX, other->positionY, other->positionZ, (s8)((random[0] % 120) - 0x3C), 0x7F, (s8)((random[1] % 120) - 0x3C), 0x1E, 4, 0x14, (func_800038E0_44E0() % 90) + 0x28, 0, 0xFF, 0, 0xFF);
+							random[0] = GetRandomNumber();
+							random[1] = GetRandomNumber();
+							CreateSpurtEffect(other->positionX, other->positionY, other->positionZ, (s8)((random[0] % 120) - 0x3C), 0x7F, (s8)((random[1] % 120) - 0x3C), 0x1E, 4, 0x14, (GetRandomNumber() % 90) + 0x28, 0, 0xFF, 0, 0xFF);
 						}
 						else
 						{
@@ -1645,9 +1645,9 @@ void func_80090948_9F8F8(s16 arg0, u16 arg1)
 	func_80081E5C_90E0C(arg0);
 	if (D_8014DD50[arg0].unkE == 0)
 	{
-		sp20.unk6 = (s16)((func_800038E0_44E0() * arg1) / 0x10000) - (arg1 / 2);
-		sp20.unk8 = (s16)((func_800038E0_44E0() * arg1) / 0x10000) - (arg1 / 2);
-		sp20.unkA = (s16)((func_800038E0_44E0() * arg1) / 0x10000) - (arg1 / 2);
+		sp20.unk6 = (s16)((GetRandomNumber() * arg1) / 0x10000) - (arg1 / 2);
+		sp20.unk8 = (s16)((GetRandomNumber() * arg1) / 0x10000) - (arg1 / 2);
+		sp20.unkA = (s16)((GetRandomNumber() * arg1) / 0x10000) - (arg1 / 2);
 		func_80081C84_90C34(arg0, &sp20);
 	}
 }
@@ -1675,9 +1675,9 @@ void func_80090A6C_9FA1C(u8 arg0, s16 arg1, u16 arg2)
 		func_80081E5C_90E0C(arg1);
 		if (D_8014DD50[arg1].unkE == 0)
 		{
-			sp28.unk6 = (s16)((func_800038E0_44E0() * arg2) / 0x10000) - (arg2 / 2);
-			sp28.unk8 = (s16)((func_800038E0_44E0() * arg2) / 0x10000) - (arg2 / 2);
-			sp28.unkA = (s16)((func_800038E0_44E0() * arg2) / 0x10000) - (arg2 / 2);
+			sp28.unk6 = (s16)((GetRandomNumber() * arg2) / 0x10000) - (arg2 / 2);
+			sp28.unk8 = (s16)((GetRandomNumber() * arg2) / 0x10000) - (arg2 / 2);
+			sp28.unkA = (s16)((GetRandomNumber() * arg2) / 0x10000) - (arg2 / 2);
 			func_80081C84_90C34((u8)arg1, &sp28);
 		}
 	}
@@ -1788,11 +1788,11 @@ void func_80090D0C_9FCBC(u8 arg0)
 	if (func_80084FE8_93F98(arg0, 0x4000))
 	{
 		(&alienInstances[arg0])->flags &= ~ALIEN_FLAG_AWAY;
-		if (((u32)D_80052A8C % ((func_800038E0_44E0() % 5) + 4)) == 0)
+		if (((u32)D_80052A8C % ((GetRandomNumber() % 5) + 4)) == 0)
 		{
 			route = &D_8014DD50[typeSlot];
 			func_80128428_1373D8(&alienInstances[arg0], route->unk0, route->unk2 + 0xA, route->unk4 + 0x14, &pos2, &pos1, &pos0);
-			CreateWaterDropletsEffect(0x28, 0x32, (u8)((func_800038E0_44E0() % 6) + 6), (s16)pos2, pos1, pos0);
+			CreateWaterDropletsEffect(0x28, 0x32, (u8)((GetRandomNumber() % 6) + 6), (s16)pos2, pos1, pos0);
 			func_801371B8_146168((s32)(&alienInstances[arg0]), 0x13F, (&alienInstances[arg0])->positionX, (&alienInstances[arg0])->positionY, (s32)(&alienInstances[arg0])->positionZ, -1.0f);
 		}
 	}
@@ -1885,7 +1885,7 @@ void func_80091220_A01D0(u8 arg0)
 	mask = 3;
 	if ((instance->unk24 != 0) && ((gameState & mask) == mask))
 	{
-		if (((u32)D_80052A8C % ((func_800038E0_44E0() % 0x28) + 0x14)) == 0)
+		if (((u32)D_80052A8C % ((GetRandomNumber() % 0x28) + 0x14)) == 0)
 		{
 			func_80128428_1373D8(
 				instance,
@@ -2441,7 +2441,7 @@ void func_800920C0_A1070(u8 arg0)
 		}
 	}
 
-	if (((u32)D_80052A8C % ((func_800038E0_44E0() % 20) + 0xA)) == 0)
+	if (((u32)D_80052A8C % ((GetRandomNumber() % 20) + 0xA)) == 0)
 	{
 		CreateSpurtEffect((s16)sp78, (s16)sp74, (s16)sp70, 0, 0, 0, 0xA, 3, 6, 0xFF, 0xAA, 0xFF, 0, 0x8C);
 	}

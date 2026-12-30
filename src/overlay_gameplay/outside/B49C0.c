@@ -899,8 +899,8 @@ void func_800A854C_B74FC(void)
 				{
 					if (sp8C < sp88)
 					{
-						powerupItems[i].velocityX += (func_800038E0_44E0() & 0xF) - 8;
-						powerupItems[i].velocityZ += (func_800038E0_44E0() & 0xF) - 8;
+						powerupItems[i].velocityX += (GetRandomNumber() & 0xF) - 8;
+						powerupItems[i].velocityZ += (GetRandomNumber() & 0xF) - 8;
 					}
 					else
 					{
@@ -1017,15 +1017,15 @@ void func_800A8A68_B7A18(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 		entry->positionY = arg1;
 		entry->velocityY = -2;
 	} else {
-		entry->positionY = (s16)((arg1 - (func_800038E0_44E0() % 128)) + 0x40);
-		entry->velocityY = (s16)((func_800038E0_44E0() % 16) + 0x14);
+		entry->positionY = (s16)((arg1 - (GetRandomNumber() % 128)) + 0x40);
+		entry->velocityY = (s16)((GetRandomNumber() % 16) + 0x14);
 	}
-	entry->positionX = (s16)((arg0 - (func_800038E0_44E0() % 128)) + 0x40);
-	entry->positionZ = (s16)((arg2 - (func_800038E0_44E0() % 128)) + 0x40);
-	entry->velocityX = (s16)(0x20 - (func_800038E0_44E0() % 64));
-	entry->velocityZ = (s16)(0x20 - (func_800038E0_44E0() % 64));
+	entry->positionX = (s16)((arg0 - (GetRandomNumber() % 128)) + 0x40);
+	entry->positionZ = (s16)((arg2 - (GetRandomNumber() % 128)) + 0x40);
+	entry->velocityX = (s16)(0x20 - (GetRandomNumber() % 64));
+	entry->velocityZ = (s16)(0x20 - (GetRandomNumber() % 64));
 	entry->powerupType = (s16)arg3;
-	entry->remainingLifetime = (s16)((func_800038E0_44E0() & 0x7F) + 0x1F4);
+	entry->remainingLifetime = (s16)((GetRandomNumber() & 0x7F) + 0x1F4);
 }
 
 // AI - Spawn random PowerupItem item - func is not called anywhere in finished game
@@ -1037,8 +1037,8 @@ void func_800A8C44_B7BF4(s16 arg0, s16 arg1, s16 arg2)
 	u8 slot;
 
 	u8 offset;
-	rand1 = func_800038E0_44E0() % 100;
-	rand2 = func_800038E0_44E0();
+	rand1 = GetRandomNumber() % 100;
+	rand2 = GetRandomNumber();
 
 	slot = 0;
 	offset = rand2 % 7;

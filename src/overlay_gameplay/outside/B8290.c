@@ -271,8 +271,8 @@ s32 func_800A9F34_B8EE4(u8 arg0) {
 
 		x = alien->positionX;
 		z = alien->positionZ;
-		rndX = alienInstances[parentIndex].bossTargetX + (func_800038E0_44E0() % 1000) - 1000;
-		rndZ = alienInstances[parentIndex].bossTargetZ + (func_800038E0_44E0() % 1000) - 1000;
+		rndX = alienInstances[parentIndex].bossTargetX + (GetRandomNumber() % 1000) - 1000;
+		rndZ = alienInstances[parentIndex].bossTargetZ + (GetRandomNumber() % 1000) - 1000;
 
 		dx = x - rndX;
 		angle = -dx;
@@ -361,7 +361,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			segmentCount = 6;
 			beamHeight = ((-phase) * 4) + 680;
 			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 200.0);
-			if ((func_800038E0_44E0() % (-4)) == 0)
+			if ((GetRandomNumber() % (-4)) == 0)
 			{
 				emitDebris = 1;
 			}
@@ -373,7 +373,7 @@ void func_800AA340_B92F0(u8 arg0) {
 			segmentCount = 4;
 			beamHeight = ((-phase) * 4) + 680;
 			alien->pitch = (s32) ((((f32) coss(D_80052A8C * 20000)) / 32768.0) * 400.0);
-			if ((func_800038E0_44E0() % (-2)) == 0)
+			if ((GetRandomNumber() % (-2)) == 0)
 			{
 				emitDebris = 1;
 			}
@@ -391,20 +391,20 @@ void func_800AA340_B92F0(u8 arg0) {
 			width = alienTypes[27].shadowWidth - 200;
 			depth = (s16) (alienTypes[27].shadowDepth - 200);
 			height = (s16) (alienTypes[27].collisionHeight - 200);
-			sampleX = (u16) func_800038E0_44E0();
-			sampleY = (u16) func_800038E0_44E0();
-			sampleZ = (u16) func_800038E0_44E0();
+			sampleX = (u16) GetRandomNumber();
+			sampleY = (u16) GetRandomNumber();
+			sampleZ = (u16) GetRandomNumber();
 			halfWidth = width >> 1;
 			halfHeight = height >> 1;
 			halfDepth = depth >> 1;
-			emitDebris = AllocateGenericFlatEffect(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, 7, (func_800038E0_44E0() % 300) + 200);
+			emitDebris = AllocateGenericFlatEffect(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, 7, (GetRandomNumber() % 300) + 200);
 			func_800DDE1C_ECDCC_S32(emitDebris, 255);
 			SetGenericFlatEffectDelay(emitDebris, 1);
-			func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, (f32) ((((f32) (func_800038E0_44E0() % 100)) / 500.0f) + 0.9));
-			sampleX = (u16) func_800038E0_44E0();
-			sampleY = (u16) func_800038E0_44E0();
-			sampleZ = (u16) func_800038E0_44E0();
-			func_800DFA34_EE9E4(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, (u16) ((func_800038E0_44E0() % 50) + 30), 0);
+			func_801371B8_146168(0, 232, alien->positionX, alien->positionY, alien->positionZ, (f32) ((((f32) (GetRandomNumber() % 100)) / 500.0f) + 0.9));
+			sampleX = (u16) GetRandomNumber();
+			sampleY = (u16) GetRandomNumber();
+			sampleZ = (u16) GetRandomNumber();
+			func_800DFA34_EE9E4(((sampleX % width) + alien->positionX) - halfWidth, ((sampleY % height) + alien->positionY) - halfHeight, ((sampleZ % depth) + alien->positionZ) - halfDepth, (u16) ((GetRandomNumber() % 50) + 30), 0);
 			func_800E35E0_F2590(120);
 		}
 		outer = 0;
@@ -416,11 +416,11 @@ void func_800AA340_B92F0(u8 arg0) {
 				halfDepth = alien->positionX;
 				previousY = alien->positionY + 100;
 				previousZ = alien->positionZ;
-				beamLength = (s16) (((s16) ((func_800038E0_44E0() % 500) + 500)) / segmentCount);
+				beamLength = (s16) (((s16) ((GetRandomNumber() % 500) + 500)) / segmentCount);
 				switch (beamCount)
 				{
 					case 1:
-						angle = func_800038E0_44E0() % 65536;
+						angle = GetRandomNumber() % 65536;
 						break;
 
 					case 2:
@@ -489,13 +489,13 @@ void func_800AA340_B92F0(u8 arg0) {
 		}
 		if ((phase < 40) && (((phase % 10) == 0) || (phase == 1)))
 		{
-			depth = func_800038E0_44E0() % 400;
+			depth = GetRandomNumber() % 400;
 			depth += alien->positionX;
 			depth -= 200;
 			halfWidth = alien->positionY;
-			height = ((func_800038E0_44E0() % 400) + alien->positionZ) - 200;
-			sampleZ = (u16) func_800038E0_44E0();
-			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((func_800038E0_44E0() % 2000) + height) - 1000, 5);
+			height = ((GetRandomNumber() % 400) + alien->positionZ) - 200;
+			sampleZ = (u16) GetRandomNumber();
+			CreateLightningEffect(depth, halfWidth, height, ((sampleZ % 2000) + depth) - 1000, 3000, ((GetRandomNumber() % 2000) + height) - 1000, 5);
 			if (alien->unk2C == 1)
 			{
 				CreateColoredExplosionEffect(depth, halfWidth, height, (u16) (alienTypes[27].collisionRadius * 2), 8);

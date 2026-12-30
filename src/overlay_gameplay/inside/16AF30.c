@@ -414,20 +414,20 @@ void SpawnInsideSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 		spawn->unk2 = template->unk2;
 		spawn->unk4 = template->unk4;
 
-		random.x = (f32)((f64)(f32)(func_800038E0_44E0() % arg3) / 255.0);
-		if ((func_800038E0_44E0() % 21) < 10) {
+		random.x = (f32)((f64)(f32)(GetRandomNumber() % arg3) / 255.0);
+		if ((GetRandomNumber() % 21) < 10) {
 			random.x = 0.0f - random.x;
 		}
 		random.x += arg1->x;
 
-		random.y = (f32)((f64)(f32)(func_800038E0_44E0() % arg3) / 255.0);
-		if ((func_800038E0_44E0() % 21) < 10) {
+		random.y = (f32)((f64)(f32)(GetRandomNumber() % arg3) / 255.0);
+		if ((GetRandomNumber() % 21) < 10) {
 			random.y = 0.0f - random.y;
 		}
 		random.y += arg1->y;
 
-		random.z = (f32)((f64)(f32)(func_800038E0_44E0() % arg3) / 255.0);
-		if ((func_800038E0_44E0() % 21) < 10) {
+		random.z = (f32)((f64)(f32)(GetRandomNumber() % arg3) / 255.0);
+		if ((GetRandomNumber() % 21) < 10) {
 			random.z = 0.0f - random.z;
 		}
 		random.z += arg1->z;
@@ -441,9 +441,9 @@ void SpawnInsideSparkParticle(u8 arg0, Vec3f *arg1, u8 arg2, u8 arg3) {
 		return;
 	}
 
-	spreadX = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
-	spreadY = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
-	spreadZ = (func_800038E0_44E0() % (template->unkC * 2)) - template->unkC;
+	spreadX = (GetRandomNumber() % (template->unkC * 2)) - template->unkC;
+	spreadY = (GetRandomNumber() % (template->unkC * 2)) - template->unkC;
+	spreadZ = (GetRandomNumber() % (template->unkC * 2)) - template->unkC;
 
 	spawn = (Frontend52690Unk8Motion *)(s32)&D_800FB7B0[spawnIdx].unk8;
 	spawn->unk0 = template->unk0 + spreadX;
@@ -634,9 +634,9 @@ void UpdateInsideSparksEffect(u8 arg0) {
 
 	if (s2->unkA == 2) {
 		s2->unk9 -= 1;
-		s2->unk6 = (s8)((func_800038E0_44E0() % 55) + 0xC8);
-		s2->unk7 = (s8)((func_800038E0_44E0() % 55) + 0xC8);
-		s2->unk8 = (s8)((func_800038E0_44E0() % 55) + 0xC8);
+		s2->unk6 = (s8)((GetRandomNumber() % 55) + 0xC8);
+		s2->unk7 = (s8)((GetRandomNumber() % 55) + 0xC8);
+		s2->unk8 = (s8)((GetRandomNumber() % 55) + 0xC8);
 	}
 }
 
@@ -661,24 +661,24 @@ void func_80084628_16C6E8(u8 arg0) {
 
 	quarter = spread / 4;
 	effectRecord = &D_800FB7B0[effect];
-	effectRecord->unk2 = (func_800038E0_44E0() % quarter) + quarter;
+	effectRecord->unk2 = (GetRandomNumber() % quarter) + quarter;
 	positionIndex = effect;
 	effectPos = (EffectParticlePayload *)(u32)&D_800FB7B0[(s32)positionIndex].unk8;
 	effectPos->unk6 = (basePos->unk9 + basePos->unk6.bytes.high) / 2;
 	effectPos->unk7 = (basePos->unkA + basePos->unk6.bytes.low) / 2;
 	effectPos->unk8 = (basePos->unkB + basePos->unk8) / 2;
-	effectPos->unk9 = (func_800038E0_44E0() % 0x32) + 0x5A;
+	effectPos->unk9 = (GetRandomNumber() % 0x32) + 0x5A;
 
 	half = quarter / 2;
 	third = quarter / 3;
-	effectPos->unkA = (func_800038E0_44E0() % half) + third;
-	effectPos->unkC = (func_800038E0_44E0() % half) + third;
-	effectPos->unkB = (func_800038E0_44E0() % half) + third;
-	effectPos->unkD = (func_800038E0_44E0() % half) + third;
+	effectPos->unkA = (GetRandomNumber() % half) + third;
+	effectPos->unkC = (GetRandomNumber() % half) + third;
+	effectPos->unkB = (GetRandomNumber() % half) + third;
+	effectPos->unkD = (GetRandomNumber() % half) + third;
 
-	effectPos->unk0 = ((func_800038E0_44E0() % spread) / 2) + basePos->unk0 - quarter;
+	effectPos->unk0 = ((GetRandomNumber() % spread) / 2) + basePos->unk0 - quarter;
 	effectPos->unk2 = basePos->unk2;
-	effectPos->unk4 = ((func_800038E0_44E0() % spread) / 2) + basePos->unk4 - quarter;
+	effectPos->unk4 = ((GetRandomNumber() % spread) / 2) + basePos->unk4 - quarter;
 }
 
 // AI - Create a child effect based on a parent effect's position
@@ -703,22 +703,22 @@ void func_80084980_16CA40(u8 arg0, u8 arg1)
 	}
 
 	quarter = spread / 4;
-	D_800FB7B0[effect].unk2 = (func_800038E0_44E0() % 5) + quarter;
+	D_800FB7B0[effect].unk2 = (GetRandomNumber() % 5) + quarter;
 	effectPos = (Unk84EECEffectPositionView *)&D_800FB7B0[effect].unk8;
 
-	effectPos->unk0 = (basePos->unk0 + ((func_800038E0_44E0() % spread) / 2)) - quarter;
+	effectPos->unk0 = (basePos->unk0 + ((GetRandomNumber() % spread) / 2)) - quarter;
 
-	effectPos->unk2 = ((func_800038E0_44E0() % 10) + basePos->unk2) + quarter;
+	effectPos->unk2 = ((GetRandomNumber() % 10) + basePos->unk2) + quarter;
 
-	effectPos->unk4 = (basePos->unk4 + ((func_800038E0_44E0() % spread) / 2)) - quarter;
+	effectPos->unk4 = (basePos->unk4 + ((GetRandomNumber() % spread) / 2)) - quarter;
 	effectPos->unk9 = 0x3C;
 	effectPos->unkA = 0;
 
-	effectPos->unk6.bytes.high = (func_800038E0_44E0() % 30) + 0xB4;
+	effectPos->unk6.bytes.high = (GetRandomNumber() % 30) + 0xB4;
 
-	effectPos->unk6.bytes.low = (func_800038E0_44E0() % 30) + 0xA0;
+	effectPos->unk6.bytes.low = (GetRandomNumber() % 30) + 0xA0;
 
-	effectPos->unk8 = (func_800038E0_44E0() % 30) + 0xA0;
+	effectPos->unk8 = (GetRandomNumber() % 30) + 0xA0;
 }
 
 // AI - Allocate an effect slot and store a value
@@ -876,10 +876,10 @@ s16 func_8008506C_16D12C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 		D_800FB7B0[effect].unkA = arg1 * 4;
 		D_800FB7B0[effect].unkC = arg2 * 4;
 
-		temp_s0->unk9 = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
-		temp_s0->unkB = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
-		temp_s0->unkA = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
-		temp_s0->unkC = (func_800038E0_44E0() % (arg3 / 2)) + arg3 / 3;
+		temp_s0->unk9 = (GetRandomNumber() % (arg3 / 2)) + arg3 / 3;
+		temp_s0->unkB = (GetRandomNumber() % (arg3 / 2)) + arg3 / 3;
+		temp_s0->unkA = (GetRandomNumber() % (arg3 / 2)) + arg3 / 3;
+		temp_s0->unkC = (GetRandomNumber() % (arg3 / 2)) + arg3 / 3;
 		temp_s0->unk6.word = func_80084EEC_16CFAC(arg0, arg1 + (arg3 / 8), arg2, arg3 * 2, 0xF0, 0xC8, 0x64, 0xFF, 0xB4, 0x46, 0x32, 1);
 	}
 	return effect;
@@ -912,27 +912,27 @@ void func_800852B8_16D378(u8 arg0) {
 
 	emitter = (Unk84EECEffectTemplateData *)&D_800FB7B0[(&templateIndex)[0]].unk8;
 	D_800FB7B0[index].unk11 = emitter->unk10;
-	D_800FB7B0[index].unk2 = head[0]->unk2 + (func_800038E0_44E0() % (head[0]->unk2 * 2));
+	D_800FB7B0[index].unk2 = head[0]->unk2 + (GetRandomNumber() % (head[0]->unk2 * 2));
 
 	base.x = emitter->offsetX;
 	base.y = emitter->offsetY;
 	base.z = emitter->offsetZ;
 	ieNormVecF3(&base, &base);
 
-	random.x = (f32)((f64)(f32)(func_800038E0_44E0() % emitter->radius) / 255.0);
-	if ((func_800038E0_44E0() % 21) < 10) {
+	random.x = (f32)((f64)(f32)(GetRandomNumber() % emitter->radius) / 255.0);
+	if ((GetRandomNumber() % 21) < 10) {
 		random.x = 0.0f - random.x;
 	}
 	random.x += base.x;
 
-	random.y = (f32)((f64)(f32)(func_800038E0_44E0() % emitter->radius) / 255.0);
-	if ((func_800038E0_44E0() % 21) < 10) {
+	random.y = (f32)((f64)(f32)(GetRandomNumber() % emitter->radius) / 255.0);
+	if ((GetRandomNumber() % 21) < 10) {
 		random.y = 0.0f - random.y;
 	}
 	random.y += base.y;
 
-	random.z = (f32)((f64)(f32)(func_800038E0_44E0() % emitter->radius) / 255.0);
-	if ((func_800038E0_44E0() % 21) < 10) {
+	random.z = (f32)((f64)(f32)(GetRandomNumber() % emitter->radius) / 255.0);
+	if ((GetRandomNumber() % 21) < 10) {
 		random.z = 0.0f - random.z;
 	}
 	random.z += base.z;
@@ -1069,29 +1069,29 @@ s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg
 	if (ret != -3) {
 		D_800FB7B0[ret].unk2 = arg0;
 		scratch.data = (UnkScatterEffectTail *)&D_800FB7B0[ret].unk8;
-		scratch.data->unk0 = (func_800038E0_44E0() % arg1) + arg3 * 4 - arg1 / 2;
-		scratch.data->unk2 = (func_800038E0_44E0() % arg1) + arg4 * 4 - arg1 / 2;
-		scratch.data->unk4 = (func_800038E0_44E0() % arg1) + arg5 * 4 - arg1 / 2;
+		scratch.data->unk0 = (GetRandomNumber() % arg1) + arg3 * 4 - arg1 / 2;
+		scratch.data->unk2 = (GetRandomNumber() % arg1) + arg4 * 4 - arg1 / 2;
+		scratch.data->unk4 = (GetRandomNumber() % arg1) + arg5 * 4 - arg1 / 2;
 		scratch.data->unk6 = -1;
 		scratch.data->unk7 = -1;
 		scratch.data->unk8 = -1;
 		scratch.data->unk9 = arg1;
-		scratch.data->unkA = func_800038E0_44E0() % 8;
+		scratch.data->unkA = GetRandomNumber() % 8;
 		scratch.data->unkB = arg2;
 		scratch.data->unkC = 0;
 
-		dirX = (func_800038E0_44E0() % 70) + 0x37;
-		dirY = (func_800038E0_44E0() % 70) + 0x37;
-		if ((func_800038E0_44E0() % 20) < 0xA) {
+		dirX = (GetRandomNumber() % 70) + 0x37;
+		dirY = (GetRandomNumber() % 70) + 0x37;
+		if ((GetRandomNumber() % 20) < 0xA) {
 			dirX = -dirX;
 		}
-		if ((func_800038E0_44E0() % 20) < 0xA) {
+		if ((GetRandomNumber() % 20) < 0xA) {
 			dirY = -dirY;
 		}
 
-		random.values.first = func_800038E0_44E0();
-		random.values.second = func_800038E0_44E0();
-		scratch.randomValue = func_800038E0_44E0();
+		random.values.first = GetRandomNumber();
+		random.values.second = GetRandomNumber();
+		scratch.randomValue = GetRandomNumber();
 		CreateInsideSparksSystem(arg3, arg4, arg5, dirX, (random.values.first % 60) + 0x41, dirY, 0x1E, (random.values.second % 60) + 0x46, (scratch.randomValue % 3) + 3, 0xA, 0xC8, 0xC8, 0xFF);
 	}
 
@@ -1102,7 +1102,7 @@ s16 func_80085984_16DA44(s16 arg0, u8 arg1, u8 arg2, s16 arg3, s16 arg4, s16 arg
 void func_80085CB4_16DD74(s16 arg0, s16 arg1, s16 arg2) {
 	s32 temp_v0;
 
-	temp_v0 = func_80085984_16DA44(0x28, 0x50, (func_800038E0_44E0() % 5) + 5, arg0, arg1, arg2);
+	temp_v0 = func_80085984_16DA44(0x28, 0x50, (GetRandomNumber() % 5) + 5, arg0, arg1, arg2);
 	if (temp_v0 != -3) {
 		D_800FB7B0[temp_v0].unk14 = 1;
 	}
@@ -1145,9 +1145,9 @@ void func_80085D40_16DE00(u8 arg0) {
 				temp_s0->unk9 -= 0x19;
 			}
 
-			rand2 = func_800038E0_44E0() % 2;
+			rand2 = GetRandomNumber() % 2;
 			temp_s0->pad2 = (temp_s0->pad2 + rand2) + 2;
-			rand2 = func_800038E0_44E0() % 2;
+			rand2 = GetRandomNumber() % 2;
 			D_800FB7B0[var_s3].unk2 = (D_800FB7B0[var_s3].unk2 + rand2) + 2;
 			temp_s0->unk6.bytes.high -= 3;
 			temp_s0->unk6.bytes.low -= 3;
@@ -1198,20 +1198,20 @@ void UpdateInsideFireEffect(u8 arg0) {
 
 	jitterDivisor = 6;
 	randomMatch = 1;
-	if ((func_800038E0_44E0() % jitterDivisor) == randomMatch) {
-		emitterData->unk5 = (func_800038E0_44E0() % (*effectSize / 4)) - (*effectSize / 8);
+	if ((GetRandomNumber() % jitterDivisor) == randomMatch) {
+		emitterData->unk5 = (GetRandomNumber() % (*effectSize / 4)) - (*effectSize / 8);
 	}
-	if ((func_800038E0_44E0() % jitterDivisor) == randomMatch) {
-		emitterData->unk6.bytes.low = (func_800038E0_44E0() % (*effectSize / 4)) - (*effectSize / 8);
+	if ((GetRandomNumber() % jitterDivisor) == randomMatch) {
+		emitterData->unk6.bytes.low = (GetRandomNumber() % (*effectSize / 4)) - (*effectSize / 8);
 	}
-	if ((func_800038E0_44E0() % jitterDivisor) == randomMatch) {
-		emitterData->unk6.bytes.high = (func_800038E0_44E0() % (*effectSize / 4)) - (*effectSize / 8);
+	if ((GetRandomNumber() % jitterDivisor) == randomMatch) {
+		emitterData->unk6.bytes.high = (GetRandomNumber() % (*effectSize / 4)) - (*effectSize / 8);
 	}
-	if ((func_800038E0_44E0() % jitterDivisor) == randomMatch) {
-		emitterData->pad8 = (func_800038E0_44E0() % (*effectSize / 4)) - (*effectSize / 8);
+	if ((GetRandomNumber() % jitterDivisor) == randomMatch) {
+		emitterData->pad8 = (GetRandomNumber() % (*effectSize / 4)) - (*effectSize / 8);
 	}
 
-	if ((func_800038E0_44E0() % 4) == randomMatch) {
+	if ((GetRandomNumber() % 4) == randomMatch) {
 		s16 slotIndex;
 
 		slotIndex = savedSlot[0]->unk2;
@@ -1220,7 +1220,7 @@ void UpdateInsideFireEffect(u8 arg0) {
 		}
 	}
 
-	if (((func_800038E0_44E0() % 2) == randomMatch) && (savedSlot[0]->numUints < 0x14)) {
+	if (((GetRandomNumber() % 2) == randomMatch) && (savedSlot[0]->numUints < 0x14)) {
 		func_80084628_16C6E8(arg0);
 	}
 
@@ -1261,12 +1261,12 @@ void UpdateInsideFireEffect(u8 arg0) {
 			FreeInsideEffectUnit(particleIndex, arg0);
 			particleIndex = nextEffect;
 		} else {
-			data->unkA = (func_800038E0_44E0() % 8) + 5;
-			data->unkC = (func_800038E0_44E0() % 8) + 5;
-			data->unkB = (func_800038E0_44E0() % 0xA) + 7;
-			data->unkD = (func_800038E0_44E0() % 0xA) + 7;
-			data->unk9 = (data->unk9 - (func_800038E0_44E0() % 4)) - 6;
-			data->pad2 += (func_800038E0_44E0() % 4) + 5;
+			data->unkA = (GetRandomNumber() % 8) + 5;
+			data->unkC = (GetRandomNumber() % 8) + 5;
+			data->unkB = (GetRandomNumber() % 0xA) + 7;
+			data->unkD = (GetRandomNumber() % 0xA) + 7;
+			data->unk9 = (data->unk9 - (GetRandomNumber() % 4)) - 6;
+			data->pad2 += (GetRandomNumber() % 4) + 5;
 			data->unk6.bytes.low = data->unk6.bytes.low - 2;
 			data->pad8 = data->pad8 - 3;
 			particleIndex = D_800FB7B0[particleIndex].unk4;
@@ -1305,8 +1305,8 @@ void func_80086550_16E610(void)
 				tail->unk4 += D_800FB6F0.z * 4;
 			}
 
-			entry8[6] = (func_800038E0_44E0() % 0x55) + 0xAA;
-			entry8[7] = (func_800038E0_44E0() % 0x55) + 0xAA;
+			entry8[6] = (GetRandomNumber() % 0x55) + 0xAA;
+			entry8[7] = (GetRandomNumber() % 0x55) + 0xAA;
 			tail->unk8 = alpha;
 			tail->unkA++;
 			if (tail->unkA >= 8)
@@ -1330,7 +1330,7 @@ void func_80086728_16E7E8(void) {
 			entry = &D_800FB7B0[effect];
 					entry8 = (s8 *) entry + 8;
 			if ((u8)entry8[0xC] == 0) {
-				value = (s16)((func_800038E0_44E0() % 2) + 2);
+				value = (s16)((GetRandomNumber() % 2) + 2);
 				value += entry8[0xA];
 				if (entry8[0xB] < value) {
 					entry8[0xC] = 1;
@@ -1338,7 +1338,7 @@ void func_80086728_16E7E8(void) {
 					entry8[0xA] = value;
 				}
 			} else {
-				value = (s16)(-5 - (func_800038E0_44E0() % 5));
+				value = (s16)(-5 - (GetRandomNumber() % 5));
 				value += entry8[0xA];
 				if (value < -entry8[0xB]) {
 					entry8[0xC] = 0;
@@ -1363,10 +1363,10 @@ void func_8008688C_16E94C(void) {
 		spread = D_800FB7B0[effect].unk2 / 4;
 		spread = (s16) spread;
 
-		tail->unk9 = (func_800038E0_44E0() % spread) + spread;
-		tail->unkB = (func_800038E0_44E0() % spread) + spread;
-		tail->unkA = (func_800038E0_44E0() % spread) + spread;
-		tailCopy->unkC = (func_800038E0_44E0() % spread) + spread;
+		tail->unk9 = (GetRandomNumber() % spread) + spread;
+		tail->unkB = (GetRandomNumber() % spread) + spread;
+		tail->unkA = (GetRandomNumber() % spread) + spread;
+		tailCopy->unkC = (GetRandomNumber() % spread) + spread;
 	}
 }
 
@@ -1466,7 +1466,7 @@ void UpdateInsideSpurtEffect(u8 arg0) {
 		return;
 	}
 
-	count = (func_800038E0_44E0() % 3) + 2;
+	count = (GetRandomNumber() % 3) + 2;
 	for (i = 0; i < count; i = (i + 1) & 0xFF) {
 		if (emitter->unk5 > 0) {
 			func_800852B8_16D378(slotIdx);
@@ -2082,21 +2082,21 @@ void func_80089408_1714C8(u8 arg0) {
 
 		if (temp == 1) {
 			dstPos = (Unk84EECEffectPositionView *)(s32)&D_800FB7B0[dstIndex].unk8;
-			D_800FB7B0[dstIndex].unk2 = (func_800038E0_44E0() % 0x23) + 0x23;
+			D_800FB7B0[dstIndex].unk2 = (GetRandomNumber() % 0x23) + 0x23;
 			dstPos->unk9 = 0x82;
 			dstPos->unk6.bytes.high = 0xAA;
 			dstPos->unk6.bytes.low = 0xAA;
 			dstPos->unk8 = 0xAA;
 		} else if (temp == 0) {
 			dstPos = (Unk84EECEffectPositionView *)(s32)&D_800FB7B0[dstIndex].unk8;
-			D_800FB7B0[dstIndex].unk2 = (func_800038E0_44E0() % 0xA) + 0xA;
+			D_800FB7B0[dstIndex].unk2 = (GetRandomNumber() % 0xA) + 0xA;
 			dstPos->unk9 = 0xFF;
 			dstPos->unk6.bytes.high = 0xFF;
 			dstPos->unk6.bytes.low = 0xFF;
 			dstPos->unk8 = 0xFF;
 		} else {
 			dstPos = (Unk84EECEffectPositionView *)(s32)&D_800FB7B0[dstIndex].unk8;
-			D_800FB7B0[dstIndex].unk2 = (func_800038E0_44E0() % 0xA) + 0xA;
+			D_800FB7B0[dstIndex].unk2 = (GetRandomNumber() % 0xA) + 0xA;
 			dstPos->unk9 = 0xFF;
 			dstPos->unk6.bytes.high = 0x32;
 			dstPos->unk6.bytes.low = 0xFF;
@@ -2106,9 +2106,9 @@ void func_80089408_1714C8(u8 arg0) {
 		dstPos->unk0 = srcPos->unk0;
 		dstPos->unk2 = srcPos->unk2;
 		dstPos->unk4 = srcPos->unk4;
-		dstPos->unkA = (func_800038E0_44E0() % 6) + srcPos->unk6 - 3;
-		dstPos->unkB = (func_800038E0_44E0() % 6) + srcPos->unk7 - 3;
-		dstPos->unkC = (func_800038E0_44E0() % 6) + srcPos->unk8 - 3;
+		dstPos->unkA = (GetRandomNumber() % 6) + srcPos->unk6 - 3;
+		dstPos->unkB = (GetRandomNumber() % 6) + srcPos->unk7 - 3;
+		dstPos->unkC = (GetRandomNumber() % 6) + srcPos->unk8 - 3;
 		dstPos->unkD = 0;
 	}
 }
@@ -2208,11 +2208,11 @@ void func_80089834_1718F4(u8 arg0) {
 				var_s0 = temp_s2;
 			} else {
 				if (temp_s0->unkD == 0) {
-					temp_s0->unk9 = (temp_s0->unk9 - (func_800038E0_44E0() % 6)) - 6;
-					D_800FB7B0[var_s0].unk2 = (func_800038E0_44E0() % 3) + D_800FB7B0[var_s0].unk2 + 3;
+					temp_s0->unk9 = (temp_s0->unk9 - (GetRandomNumber() % 6)) - 6;
+					D_800FB7B0[var_s0].unk2 = (GetRandomNumber() % 3) + D_800FB7B0[var_s0].unk2 + 3;
 				} else {
-					temp_s0->unk9 = (temp_s0->unk9 - (func_800038E0_44E0() % 7)) - 7;
-					D_800FB7B0[var_s0].unk2 = (func_800038E0_44E0() % 6) + D_800FB7B0[var_s0].unk2 + 6;
+					temp_s0->unk9 = (temp_s0->unk9 - (GetRandomNumber() % 7)) - 7;
+					D_800FB7B0[var_s0].unk2 = (GetRandomNumber() % 6) + D_800FB7B0[var_s0].unk2 + 6;
 				}
 				temp_s0->unk0 += temp_s0->unkA;
 				temp_s0->unk2 += temp_s0->unkB;
@@ -2230,8 +2230,8 @@ void func_80089834_1718F4(u8 arg0) {
 					temp_s0->unk2 = 0;
 					if (temp_s0->unkD == 0) {
 						temp_s0->unkD = 1;
-						temp_s0->unkA += (func_800038E0_44E0() % 20) - 0xA;
-						temp_s0->unkC += (func_800038E0_44E0() % 20) - 0xA;
+						temp_s0->unkA += (GetRandomNumber() % 20) - 0xA;
+						temp_s0->unkC += (GetRandomNumber() % 20) - 0xA;
 					}
 				}
 				var_s0 = D_800FB7B0[var_s0].unk4;
@@ -2745,11 +2745,11 @@ void func_8008B594_173654(void) {
 		D_800FB6D0.y = D_800FCA7C;
 		D_800FB6D0.z = D_800FCA7E;
 
-		spA4[0] = (func_800038E0_44E0() % 0x3C) + 0xC3;
+		spA4[0] = (GetRandomNumber() % 0x3C) + 0xC3;
 
-		spA4[1] = (func_800038E0_44E0() % 0x3C) + 0xC3;
+		spA4[1] = (GetRandomNumber() % 0x3C) + 0xC3;
 
-		spA4[2] = (func_800038E0_44E0() % 0x3C) + 0xC3;
+		spA4[2] = (GetRandomNumber() % 0x3C) + 0xC3;
 
 		D_800FB6DC = &spA4[0];
 		D_800FB6E0 = (f32)D_800FB6A0 * 1.2;

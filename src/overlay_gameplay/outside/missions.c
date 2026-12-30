@@ -74,8 +74,8 @@ void func_80073DC0_82D70(s32 arg0) {
 				break;
 
 			case 4: {
-				rand = func_800038E0_44E0();
-				r1 = func_800038E0_44E0();
+				rand = GetRandomNumber();
+				r1 = GetRandomNumber();
 
 				func_800A8A68_B7A18((s16)(((f32)(rand & 0x3FF) + ((f32)CurrentPlayerVehicle->positionX + (D_8003140C * 500.0f))) - 511.0f), CurrentPlayerVehicle->positionY + 0x100, (s16)(((f32)(r1 & 0x3FF) + ((f32)CurrentPlayerVehicle->positionZ + (D_80031404 * 500.0f))) - 511.0f), entry->args[0]);
 				break;
@@ -375,7 +375,7 @@ void ParseRandomObject(void)
 		ReadMissionObject(&D_80149AC8[selectedIndex++].opcode);
 	}
 
-	randomValue = func_800038E0_44E0() % sum;
+	randomValue = GetRandomNumber() % sum;
 	selectedIndex = -1;
 	while (randomValue >= 0)
 	{
