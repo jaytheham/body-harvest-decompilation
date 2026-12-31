@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-31T08:53:48Z",
-  "commit": "e6497809c",
-  "commit_timestamp": "2026-12-29T09:31:16+13:00",
+  "generated": "2026-12-31T21:49:13Z",
+  "commit": "0b021909a",
+  "commit_timestamp": "2027-01-01T10:47:30+13:00",
   "overall": {
     "total_functions": 3058,
     "matched": 3058,
@@ -121,7 +121,7 @@
       "asm_stubs": 0,
       "total": 92,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "core/17EE0.c",
@@ -251,7 +251,7 @@
       "asm_stubs": 0,
       "total": 0,
       "matched_pct": 0,
-      "contributor": "LunarLaurus"
+      "contributor": "goliath2526"
     },
     {
       "path": "core/cutscene_camera_records.c",
@@ -2141,7 +2141,7 @@
       "asm_stubs": 0,
       "total": 95,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/inside/1648A0.c",
@@ -2181,7 +2181,7 @@
       "asm_stubs": 0,
       "total": 15,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/inside/bss_800A5860.c",
@@ -2221,7 +2221,7 @@
       "asm_stubs": 0,
       "total": 53,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/1312D0_rodata.c",
@@ -2251,7 +2251,7 @@
       "asm_stubs": 0,
       "total": 35,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/145D70.c",
@@ -2271,7 +2271,7 @@
       "asm_stubs": 0,
       "total": 32,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/7F220.c",
@@ -2321,7 +2321,7 @@
       "asm_stubs": 0,
       "total": 4,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/A49A0.c",
@@ -2331,7 +2331,7 @@
       "asm_stubs": 0,
       "total": 14,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/AAA70.c",
@@ -2351,7 +2351,7 @@
       "asm_stubs": 0,
       "total": 10,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B49C0.c",
@@ -2361,7 +2361,7 @@
       "asm_stubs": 0,
       "total": 20,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B8290.c",
@@ -2371,7 +2371,7 @@
       "asm_stubs": 0,
       "total": 12,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/B8290_tail.c",
@@ -2411,7 +2411,7 @@
       "asm_stubs": 0,
       "total": 8,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/F7870.c",
@@ -2421,7 +2421,7 @@
       "asm_stubs": 0,
       "total": 8,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/F7870_empty.c",
@@ -2541,7 +2541,7 @@
       "asm_stubs": 0,
       "total": 26,
       "matched_pct": 100.0,
-      "contributor": "jaytheham"
+      "contributor": "goliath2526"
     },
     {
       "path": "overlay_gameplay/outside/constData.c",
@@ -3057,15 +3057,15 @@
   "contributors": [
     {
       "name": "goliath2526",
-      "files": 28,
-      "matched": 1796,
+      "files": 43,
+      "matched": 2220,
       "non_matching": 0,
       "asm_stubs": 0
     },
     {
       "name": "jaytheham",
-      "files": 78,
-      "matched": 794,
+      "files": 64,
+      "matched": 370,
       "non_matching": 0,
       "asm_stubs": 0
     },
@@ -3078,7 +3078,7 @@
     },
     {
       "name": "LunarLaurus",
-      "files": 44,
+      "files": 43,
       "matched": 140,
       "non_matching": 0,
       "asm_stubs": 0
@@ -3423,7 +3423,7 @@
     },
     {
       "date": "2026-12-27",
-      "commit": "fe4dd2c",
+      "commit": "2525b56",
       "matched": 3058,
       "non_matching": 0,
       "total": 3058

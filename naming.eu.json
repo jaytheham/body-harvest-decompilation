@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-31T08:54:28Z",
-  "commit": "e6497809c371c4cebefe7eaf9aa3ff38bd402b96",
+  "generated": "2026-12-31T21:49:47Z",
+  "commit": "0b021909ae77cdbe5ea509ea6a9e2b67182f4a71",
   "version": "eu",
   "kinds": {
     "functions": {
       "kind": "functions",
       "total": 3047,
-      "named": 1032,
-      "unnamed": 2015,
+      "named": 1036,
+      "unnamed": 2011,
       "segment_address": 0,
       "by_source": {
         "EXE": 12,
         "TRACE": 0,
         "GUESS": 436,
-        "untagged": 584
+        "untagged": 588
       },
       "by_tier": {
         "high": 342,
         "medium": 106,
         "low": 0,
-        "none": 584
+        "none": 588
       },
       "groups": {
         "core": {
@@ -36,8 +36,8 @@
         },
         "overlay_gameplay": {
           "total": 1905,
-          "named": 516,
-          "unnamed": 1389,
+          "named": 520,
+          "unnamed": 1385,
           "segment_address": 0
         },
         "overlay_level": {
@@ -49,8 +49,8 @@
       },
       "excluding_libultra": {
         "total": 2715,
-        "named": 700,
-        "unnamed": 2015,
+        "named": 704,
+        "unnamed": 2011,
         "segment_address": 0
       },
       "eu_marker_lines": 267,
@@ -59,26 +59,26 @@
     "globals": {
       "kind": "globals",
       "total": 5134,
-      "named": 785,
-      "unnamed": 4190,
+      "named": 786,
+      "unnamed": 4189,
       "segment_address": 159,
       "by_source": {
         "EXE": 128,
         "TRACE": 15,
         "GUESS": 109,
-        "untagged": 533
+        "untagged": 534
       },
       "by_tier": {
         "high": 210,
         "medium": 42,
         "low": 0,
-        "none": 533
+        "none": 534
       },
       "groups": {
         "core": {
           "total": 861,
-          "named": 133,
-          "unnamed": 724,
+          "named": 134,
+          "unnamed": 723,
           "segment_address": 4
         },
         "libultra": {
@@ -114,8 +114,8 @@
       },
       "excluding_libultra": {
         "total": 4754,
-        "named": 411,
-        "unnamed": 4184,
+        "named": 412,
+        "unnamed": 4183,
         "segment_address": 159
       },
       "symbol_file_only": {
