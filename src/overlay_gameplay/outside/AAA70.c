@@ -198,7 +198,7 @@ void func_8009C1D8_AB188(s16 arg0, s16 arg1, s32 arg2)
 	s16 sp34;
 	s16 var_v1;
 
-	sp36 = Atan2s((f32)(D_80052B34->positionZ - arg1), (f32)(D_80052B34->positionX - arg0)) - cameraViewYaw;
+	sp36 = Atan2s((f32)(currentPlayerVehicle->positionZ - arg1), (f32)(currentPlayerVehicle->positionX - arg0)) - cameraViewYaw;
 	sp34 = ((150.0 * ((f32)sins(sp36) / 32768.0)) + (displayWidth >> 1));
 	var_v1 = ((150.0 * ((f32)coss(sp36) / 32768.0)) + (screenHeight >> 1));
 	if (sp34 > 0x117)
@@ -244,7 +244,7 @@ void HideHudPanels(void) {
 // US func_8009C470_AB420 (src: GUESS, medium)
 // EU func_8009C4A0_ABF80
 void ShowHudPanels(void) {
-	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
+	if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
 		D_8014F1F6 = -0x10;
 	}
 	D_8014F1F8 = -0x10;
@@ -259,7 +259,7 @@ void HideVehicleHudPanel(void) {
 // US func_8009C4B0_AB460 (src: GUESS, medium)
 // EU func_8009C4E0_ABFC0
 void ShowVehicleHudPanel(void) {
-	if (D_80052B34->typeIndex != VEHICLE_ADAM) {
+	if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
 		D_8014F1F6 = -0x10;
 	}
 }
@@ -701,7 +701,7 @@ void DrawStatusBars(void)
 		{
 			verticalOffset = -0x14;
 		}
-		if ((D_80052B34->hitPoints > 0) && (blinkPeriod != 0))
+		if ((currentPlayerVehicle->hitPoints > 0) && (blinkPeriod != 0))
 		{
 			blinkFrame = 7 - ((D_80052A8C / ((u32) blinkPeriod)) & 7);
 			if (blinkFrame >= 5)
@@ -756,17 +756,17 @@ void DrawStatusBars(void)
 	if (D_8014F1F4 != 0x80)
 	{
 
-		if ((vehicleType = D_80052B34->typeIndex) != VEHICLE_ADAM)
+		if ((vehicleType = currentPlayerVehicle->typeIndex) != VEHICLE_ADAM)
 		{
 			if (transitionRequest != 2)
 			{
 				ShowVehicleHudPanel();
-				vehicleType = D_80052B34->typeIndex;
+				vehicleType = currentPlayerVehicle->typeIndex;
 
 			}
-			fuel = D_80052B34->fuel;
+			fuel = currentPlayerVehicle->fuel;
 			D_8014F69C = fuel;
-			health = D_80052B34->hitPoints;
+			health = currentPlayerVehicle->hitPoints;
 
 			maxHealth = (s16) vehicleTypes[vehicleType].hitPoints;
 			D_8014F69E = health;
@@ -787,7 +787,7 @@ void DrawStatusBars(void)
 			D_8014ED4E = D_8014ED46;
 		}
 		func_8009C6CC_AB67C((s16) (displayWidth - 0x20), (s16) (screenHeight - 0x1E), ((f32) health) / ((f32) maxHealth), 1, &D_8025EE80, 1, 0, D_8014ED4E, barWidth);
-		if (D_80052B34->typeIndex != VEHICLE_ALPHA_I)
+		if (currentPlayerVehicle->typeIndex != VEHICLE_ALPHA_I)
 		{
 			func_8009C6CC_AB67C((s16) (displayWidth - 0x20), (s16) (screenHeight - 0x32), (f32) (((f64) ((f32) fuel)) / 20224.0), 1, &D_8025D800, 1, 0, D_8014ED50, 0x30);
 		}
@@ -1020,7 +1020,7 @@ void func_8009EE30_ADDE0(void)
 	s32 var_v1;
 	s16 var_s4;
 
-	var_s4 = vehicleTypes[D_80052B34->typeIndex].arcOfFire;
+	var_s4 = vehicleTypes[currentPlayerVehicle->typeIndex].arcOfFire;
 	if (var_s4 == 0) {
 		return;
 	}
@@ -1108,7 +1108,7 @@ void UpdateAndDrawPauseMenu(void) {
 			menuVals[5] = 3;
 			if (currentLevel != LEVEL_COMET) {
 				menuVals[7] = 0xD;
-				if ((D_80052B34->typeIndex != VEHICLE_ADAM) && (weaponSlots[0] == 1)) {
+				if ((currentPlayerVehicle->typeIndex != VEHICLE_ADAM) && (weaponSlots[0] == 1)) {
 					menuVals[3] = 1;
 				}
 			}
@@ -1242,8 +1242,8 @@ void UpdateAndDrawPauseMenu(void) {
 		}
 
 		if (selectedIndex.word == 3) {
-			D_80052B34->fuel = (s16) (vehicleTypes[D_80052B34->typeIndex].maxFuel << 8);
-			func_800FD410_10C3C0(&vehicleTypes[D_80052B34->typeIndex]);
+			currentPlayerVehicle->fuel = (s16) (vehicleTypes[currentPlayerVehicle->typeIndex].maxFuel << 8);
+			func_800FD410_10C3C0(&vehicleTypes[currentPlayerVehicle->typeIndex]);
 			func_801392FC_1482AC(1);
 		}
 
@@ -1256,7 +1256,7 @@ void UpdateAndDrawPauseMenu(void) {
 
 		D_801591AC = D_801591B0;
 		gameplayMode = D_80052AE0;
-		D_80052B34->facing = D_801591D4;
+		currentPlayerVehicle->facing = D_801591D4;
 		pauseMenuAlpha_Write = pauseMenuAlpha - 1;
 		pendingSelection = selectedIndex.word;
 	}
@@ -1313,7 +1313,7 @@ void func_8009FB58_AEB08(void) {
 		s32 centerZ;
 
 		centerX = (wayPointX << 8) + 0x80;
-		player = D_80052B34;
+		player = currentPlayerVehicle;
 		centerZ = (wayPointZ << 8) + 0x80;
 		if ((player->positionX >= centerX - 0x200) && (player->positionX <= centerX + 0x200) &&
 			(player->positionZ >= centerZ - 0x200) && (player->positionZ <= centerZ + 0x200)) {
@@ -1347,8 +1347,8 @@ void func_8009FB58_AEB08(void) {
 
 		func_8009C1D8_AB188(((SignedWord *)&D_8014ED04)->halves.low, ((SignedWord *)&D_8014ED08)->halves.low, 1);
 
-		value = func_800F9C40_108BF0(D_80052B34->positionX - D_8014ED04);
-		if ((u32)(func_800F9C40_108BF0(D_80052B34->positionZ - D_8014ED08) + value) < 0x190000U) {
+		value = func_800F9C40_108BF0(currentPlayerVehicle->positionX - D_8014ED04);
+		if ((u32)(func_800F9C40_108BF0(currentPlayerVehicle->positionZ - D_8014ED08) + value) < 0x190000U) {
 			D_8014ED04 = 0x186A0;
 		}
 	}
@@ -1385,13 +1385,13 @@ void func_8009FB58_AEB08(void) {
 		i = 0xFE;
 		for (;;) {
 		if ((alien->typeIndex == ALIEN_DRONE_KING) && ((alien->flags & ALIEN_FLAG_DEAD) == 0)) {
-			if ((void *)alien == &D_80052B34) {}
+			if ((void *)alien == &currentPlayerVehicle) {}
 			if ((void *)alien == &D_80052A8C) {}
-			if ((void *)alien == &D_80052B34) {}
+			if ((void *)alien == &currentPlayerVehicle) {}
 			if ((void *)alien == &D_80052A8C) {}
 
-			value = func_800F9C40_108BF0((D_80052B34->positionX - alien->positionX) >> 2);
-			if (func_800F9C40_108BF0((D_80052B34->positionZ - alien->positionZ) >> 2) + value >= 0xC351) {
+			value = func_800F9C40_108BF0((currentPlayerVehicle->positionX - alien->positionX) >> 2);
+			if (func_800F9C40_108BF0((currentPlayerVehicle->positionZ - alien->positionZ) >> 2) + value >= 0xC351) {
 				gDPSetPrimColor(displayListCursor++, 0, 0, 0xFF, 0, 0, ((D_80052A8C & 0xFFFF) * 0x10) & 0xFF & 0xFF & 0xFF & 0xFF);
 
 				func_8009C1D8_AB188(alien->positionX, alien->positionZ, 1);
@@ -1457,7 +1457,7 @@ void DisplayScanner(void) {
 			alien = &alienInstances[i];
 
 			if ((alien->typeIndex >= ALIEN_FIRST_COMBAT_TYPE) || ((alien->typeIndex == ALIEN_HUMAN) && ((alien->unk24 == 1) || (alien->unk24 == 0xF) || (alien->unk24 == 0x10)))) {
-				firstPlayer = D_80052B34;
+				firstPlayer = currentPlayerVehicle;
 				mapX = alien->positionX;
 				mapZ = alien->positionZ;
 				mapX -= firstPlayer->positionX;
@@ -1492,7 +1492,7 @@ void DisplayScanner(void) {
 		// scan vehicleinstances to display vehicles on radar
 		i = 0;
 		while (i < D_80158FD8) {
-			player = D_80052B34;
+			player = currentPlayerVehicle;
 			vehicle = &vehicleInstances[D_80158E80[i]];
 			if (((player == NULL) + ((void *)player == &D_80052A8C) + ((void *)player == &displayWidth)) && (player == vehicle)) {}
 
@@ -1596,7 +1596,7 @@ void DisplayScanner(void) {
 		func_8001A130_1AD30(0x4A - D_8014F1FA, screenHeight - 0x50);
 
 		// if L is pressed on controller 1, call last comm msg?; adam excluded but msg must be called from somewhere else if adam, due to his headset animation?
-		if ((isButtonNewlyPressed(0, 0x20) != 0) && (D_80052B34->typeIndex != VEHICLE_ADAM)) {
+		if ((isButtonNewlyPressed(0, 0x20) != 0) && (currentPlayerVehicle->typeIndex != VEHICLE_ADAM)) {
 			func_8001A068_1AC68();
 		}
 
@@ -1797,7 +1797,7 @@ void OpenPauseMenuIfStartPressed(void) {
 		pauseMenuAlpha = 0xFF;
 		pauseMenuQuitConfirm = 0;
 		D_80050AD0 = D_80050AD4;
-		D_801591D4 = D_80052B34->facing;
+		D_801591D4 = currentPlayerVehicle->facing;
 		D_8014ED40 = inventorySelect;
 		PlaySound2D(0xC6);
 	}
@@ -1807,7 +1807,7 @@ void func_800A1A18_B09C8(void) {
 	s16 var_v0;
 	s16 var_v1;
 
-	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_R) || (D_80052B34->typeIndex != VEHICLE_ADAM)) {
+	if ((currentControllerStates[CONTROLLER_ONE].button & BUTTON_R) || (currentPlayerVehicle->typeIndex != VEHICLE_ADAM)) {
 		var_v0 = D_8013D5B4_14C564;
 		if (var_v0 != 3) {
 			D_8013D5B4_14C564 = 1;
@@ -2116,7 +2116,7 @@ s32 func_800A2A88_B1A38(void) {
 	if (D_8013D5B4_14C564 == 0) {
 		return 0;
 	}
-	temp_v0 = vehicleTypes[D_80052B34->typeIndex].weapon1;
+	temp_v0 = vehicleTypes[currentPlayerVehicle->typeIndex].weapon1;
 	if (temp_v0 == 0) {
 		return 0;
 	}
@@ -2233,9 +2233,9 @@ void func_800A2D98_B1D48(s16 arg0, s16 arg1, s16 arg2, s32 arg3)
   gDPPipeSync(displayListCursor++);
   gDPSetCombineLERP(displayListCursor++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, TEXEL0, 0);
   gDPSetPrimColor(displayListCursor++, 0, 0, D_8014F618.unk77, D_8014F618.unk78, ((0, D_8014F618)).unk79, D_8014F618.unk69);
-  dx = D_80052B34->positionX - arg0;
-  dy = D_80052B34->positionY - pointY;
-  dz = D_80052B34->positionZ - arg2;
+  dx = currentPlayerVehicle->positionX - arg0;
+  dy = currentPlayerVehicle->positionY - pointY;
+  dz = currentPlayerVehicle->positionZ - arg2;
   sqrtf((((dx) * (dx)) + ((dy) * (dy))) + ((dz) * dz));
   dx = ((D_80047954 * 4.0f) - arg0);
   dy = ((D_80047958 * 4.0f) - pointY);

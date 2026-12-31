@@ -270,12 +270,12 @@ void func_80070440_7F3F0(void)
 	ParseMissionFile();
 	func_80075E50_84E00();
 	func_800BDDA0_CCD50();
-	D_80052B34->facing = sp26;
+	currentPlayerVehicle->facing = sp26;
 	D_80052B2C->unk1C = 0x12C;
 	D_80052B2C->unk1E = 0x71C;
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk0 = ((((((f32)coss(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unkC);
-	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (D_80052B34->positionY));
+	D_80052B2C->unk4 = (((((f32)sins(D_80052B2C->unk1E)) / 32768.0) * (D_80052B2C->unk1C)) + (currentPlayerVehicle->positionY));
 	c0 = coss(D_80052B2C->unk1E);
 	D_80052B2C->unk8 = ((((((f32)sins(0xFA0)) / 32768.0) * (D_80052B2C->unk1C)) * (((f32)c0) / 32768.0)) + D_80052B2C->unk14);
 	cullDisabled = 0;
@@ -789,7 +789,7 @@ void func_80071E88_80E38(Unk80052B2C* arg0) {
 // guess_doGamePlay
 void func_80071F28_80ED8(void)
 {
-	D_80052B34 = D_80052B2C->vehicle;
+	currentPlayerVehicle = D_80052B2C->vehicle;
 	D_80149440 = D_80052B2C->vehicleIndex;
 	DrawScene();
 	func_801052E8_114298(D_80052B2C, &currentControllerStates[CONTROLLER_ONE]);
@@ -837,7 +837,7 @@ void func_80071F28_80ED8(void)
 
 void func_800720B8_81068(void)
 {
-	D_80052B34 = D_80052B2C->vehicle;
+	currentPlayerVehicle = D_80052B2C->vehicle;
 	D_80149440 = D_80052B2C->vehicleIndex;
 	DrawScene();
 }
@@ -866,7 +866,7 @@ void doOutsideGameplayLoop(void)
 	D_80052AD4 = 60;
 	D_8014ECF0 = 8;
 	func_800E8190_F7140();
-	func_800E7B20_F6AD0(D_80052B34, D_801493D8);
+	func_800E7B20_F6AD0(currentPlayerVehicle, D_801493D8);
 	D_801493E0 = 1;
 	gameplayMode = GAMEPLAY_MODE_NORMAL;
 	D_801493E6 = 1;
@@ -892,10 +892,10 @@ void doOutsideGameplayLoop(void)
 			ClearHeldButtons(0xDF3F, 1);
 		}
 		func_80070BFC_7FBAC();
-		func_800BC2F8_CB2A8(D_80052B34->positionX, D_80052B34->positionZ);
+		func_800BC2F8_CB2A8(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ);
 		if (currentControllerStates[0].button & BUTTON_D_LEFT)
 		{
-			osSyncPrintf("Position %d, %d, %d\n", D_80052B34->positionX, D_80052B34->positionY, D_80052B34->positionZ);
+			osSyncPrintf("Position %d, %d, %d\n", currentPlayerVehicle->positionX, currentPlayerVehicle->positionY, currentPlayerVehicle->positionZ);
 		}
 		if (D_801493E6 != 0)
 		{
@@ -957,7 +957,7 @@ void doOutsideGameplayLoop(void)
 			OpenPauseMenuIfStartPressed();
 			func_80070CC0_7FC70();
 			func_800E87C8_F7778();
-			D_80052B34 = D_80052B2C->vehicle;
+			currentPlayerVehicle = D_80052B2C->vehicle;
 			D_80149440 = D_80052B2C->vehicleIndex;
 			DrawScene();
 			func_800A140C_B03BC();
@@ -994,7 +994,7 @@ void doOutsideGameplayLoop(void)
 			}
 			else
 			{
-				if (D_80052B34->typeIndex == VEHICLE_ADAM)
+				if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM)
 				{
 					if ((playerStateFlags & PLAYER_STATE_FLAG_SWIMMING) == 0)
 					{
@@ -1039,7 +1039,7 @@ void doOutsideGameplayLoop(void)
 				cullDisabled = 0;
 				D_8004DC60 = 0;
 			}
-			currentShieldWallIndex = func_800B0F20_BFED0(D_80052B34->positionX, D_80052B34->positionZ);
+			currentShieldWallIndex = func_800B0F20_BFED0(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ);
 			SetCurrentShieldWallBounds();
 			GiveDelayedPowerUps();
 			func_80115A74_124A24();
@@ -1226,7 +1226,7 @@ void doOutsideGameplayLoop(void)
 		{
 			if ((D_801493D8 == 1) || (D_801493D8 == 2))
 			{
-				func_800E7B20_F6AD0(D_80052B34, D_801493D8);
+				func_800E7B20_F6AD0(currentPlayerVehicle, D_801493D8);
 			}
 			if (gameplayMode == GAMEPLAY_MODE_NORMAL)
 			{

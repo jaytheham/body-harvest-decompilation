@@ -29,8 +29,8 @@ s32 func_800AB250_BA200(u8 arg0, s32 arg1) {
 		return 1;
 	}
 	ptr = &alienInstances[arg0];
-	dx = D_80052B34->positionX - ptr->positionX;
-	dz = D_80052B34->positionZ - ptr->positionZ;
+	dx = currentPlayerVehicle->positionX - ptr->positionX;
+	dz = currentPlayerVehicle->positionZ - ptr->positionZ;
 	if (((s32) sqrtf((f32) ((dx * dx) + (dz * dz)))) < arg1)
 	{
 		ptr->flags |= (ALIEN_FLAG_PLAYER | ALIEN_FLAG_TARGET_PT);
@@ -163,8 +163,8 @@ void func_800AB730_BA6E0(u8 arg0) {
 	s32 neg_dz;
 	s32 abs_dx, abs_dz;
 
-	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
-	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
+	dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+	dz = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
 	neg_dx = -dx;
 	if (neg_dx < dx) {
 		abs_dx = dx;
@@ -179,7 +179,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 			abs_dz = neg_dz;
 		}
 		if (abs_dz < 0xC9) {
-			if (alienInstances[arg0].unk24 != 0xE || D_80052B34->typeIndex == VEHICLE_ADAM) {
+			if (alienInstances[arg0].unk24 != 0xE || currentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
 				return;
 			}
 		}
@@ -194,7 +194,7 @@ void func_800AB730_BA6E0(u8 arg0) {
 void func_800AB80C_BA7BC(u8 arg0) {
 	s32 dummy1, dummy2, dummy3, dummy4;
 	alienInstances[arg0].unk48 = 0xC0;
-	if (alienInstances[arg0].unk24 == 0xD && D_80052B34->typeIndex != VEHICLE_ADAM) {
+	if (alienInstances[arg0].unk24 == 0xD && currentPlayerVehicle->typeIndex != VEHICLE_ADAM) {
 		alienInstances[arg0].flags &= ~ALIEN_FLAG_FOLLOWER_SLOT;
 		alienInstances[arg0].unk24 = 0x15;
 		return;
@@ -623,12 +623,12 @@ void func_800AC5BC_BB56C(u8 arg0)
 	s16 trig;
 
 	triggered = 0;
-	if ((D_80052B34->typeIndex != VEHICLE_ADAM) && !(D_80052B34->flags & VEHICLE_FLAG_AIRBORNE) && (D_80052B34->speed != 0))
+	if ((currentPlayerVehicle->typeIndex != VEHICLE_ADAM) && !(currentPlayerVehicle->flags & VEHICLE_FLAG_AIRBORNE) && (currentPlayerVehicle->speed != 0))
 	{
-		speedAbs = (-D_80052B34->forwardSpeed < D_80052B34->forwardSpeed) ? D_80052B34->forwardSpeed : -D_80052B34->forwardSpeed;
-		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[D_80052B34->typeIndex])->length >> 1);
-		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
-		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
+		speedAbs = (-currentPlayerVehicle->forwardSpeed < currentPlayerVehicle->forwardSpeed) ? currentPlayerVehicle->forwardSpeed : -currentPlayerVehicle->forwardSpeed;
+		limit = speedAbs * 30.0f + (((VehicleType *)(s32)&vehicleTypes[currentPlayerVehicle->typeIndex])->length >> 1);
+		dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+		dz = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
 		temp = (-dx < dx) ? dx : -dx;
 		if (temp < limit)
 		{
@@ -642,11 +642,11 @@ void func_800AC5BC_BB56C(u8 arg0)
 			}
 			if (lateral < limit)
 			{
-				trig = coss(D_80052B34->facing);
-				forward = (((f32)sins(D_80052B34->facing) / 32768.0) * dz) + (dx * ((f32)trig / 32768.0));
-				trig = sins(D_80052B34->facing);
-				lateral = (((f32)coss(D_80052B34->facing) / 32768.0) * dz) + (-dx * ((f32)trig / 32768.0));
-				if ((forward < limit && D_80052B34->forwardSpeed > 0.0f) || (-limit < forward && D_80052B34->forwardSpeed < 0.0f))
+				trig = coss(currentPlayerVehicle->facing);
+				forward = (((f32)sins(currentPlayerVehicle->facing) / 32768.0) * dz) + (dx * ((f32)trig / 32768.0));
+				trig = sins(currentPlayerVehicle->facing);
+				lateral = (((f32)coss(currentPlayerVehicle->facing) / 32768.0) * dz) + (-dx * ((f32)trig / 32768.0));
+				if ((forward < limit && currentPlayerVehicle->forwardSpeed > 0.0f) || (-limit < forward && currentPlayerVehicle->forwardSpeed < 0.0f))
 				{
 					if (-lateral < lateral)
 					{
@@ -656,7 +656,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 					{
 						temp = -lateral;
 					}
-					if (temp < (vehicleTypes[D_80052B34->typeIndex].width >> 1))
+					if (temp < (vehicleTypes[currentPlayerVehicle->typeIndex].width >> 1))
 					{
 						triggered = 1;
 					}
@@ -668,7 +668,7 @@ void func_800AC5BC_BB56C(u8 arg0)
 	{
 		return;
 	}
-	yaw = D_80052B34->facing - D_80052B2C->heading + 0x4000;
+	yaw = currentPlayerVehicle->facing - D_80052B2C->heading + 0x4000;
 	delta = alienInstances[arg0].direction - yaw;
 	if (-delta < delta)
 	{
@@ -1213,8 +1213,8 @@ void func_800ADB4C_BCAFC(u8 arg0)
 	
 	// case 1 - run towards player, start shooting if close enough; not used in final game, but works	
 	case 0:
-		dx = alienInstances[arg0].positionX - D_80052B34->positionX;
-		dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
+		dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+		dz = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
 
 		absDx = -dx < dx ? dx : -dx;
 		lateral = -dz < dz ? dz : -dz;
@@ -1301,14 +1301,14 @@ void func_800ADB4C_BCAFC(u8 arg0)
 
 		if (alienInstances[arg0].unk2C == 0x1CC)
 		{
-			if (D_80052B34->typeIndex != VEHICLE_ADAM)
+			if (currentPlayerVehicle->typeIndex != VEHICLE_ADAM)
 			{
 				func_800FDEA8_10CE58(D_80052B2C, 0);
 			}
 			D_80158C42 = 2;
 		}
 
-		state = func_80084E54_93E04((EntityInstance *)alien, (EntityInstance *)D_80052B34);
+		state = func_80084E54_93E04((EntityInstance *)alien, (EntityInstance *)currentPlayerVehicle);
 		if (alienInstances[arg0].unk2C < 0x191)
 		{
 			if ((D_80158FEC == &alienInstances[arg0]) || (state < 0x190))
@@ -1369,8 +1369,8 @@ void func_800AE010_BCFC0(u8 arg0) {
 	s32 lateral;
 	s32 absDx;
 
-	dx = alienInstances[arg0].positionX - D_80052B34->positionX;
-	dz = alienInstances[arg0].positionZ - D_80052B34->positionZ;
+	dx = alienInstances[arg0].positionX - currentPlayerVehicle->positionX;
+	dz = alienInstances[arg0].positionZ - currentPlayerVehicle->positionZ;
 	neg_dx = -dx;
 
 	if (neg_dx < dx) {
@@ -1388,8 +1388,8 @@ void func_800AE010_BCFC0(u8 arg0) {
 	func_800808F0_8F8A0(arg0, &alienInstances[arg0].direction);
 
 	if ((s16)(lateral + absDx) < 0x190) {
-		alienInstances[arg0].targetX = D_80052B34->positionX;
-		alienInstances[arg0].targetZ = D_80052B34->positionZ;
+		alienInstances[arg0].targetX = currentPlayerVehicle->positionX;
+		alienInstances[arg0].targetZ = currentPlayerVehicle->positionZ;
 		if (alienInstances[arg0].speed < 0x140) {
 			alienInstances[arg0].speed += 0x20;
 		}
@@ -1397,7 +1397,7 @@ void func_800AE010_BCFC0(u8 arg0) {
 		if ((s16)(lateral + absDx) < 0x96) {
 			alienInstances[arg0].speed = 0x1C0;
 			if ((s16)(lateral + absDx) < 0x28) {
-				if (!(D_80052B34->positionX & 1)) {
+				if (!(currentPlayerVehicle->positionX & 1)) {
 					alienInstances[arg0].direction += 0x222;
 				} else {
 					alienInstances[arg0].direction -= 0x222;

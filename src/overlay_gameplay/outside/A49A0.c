@@ -481,7 +481,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 	switch (arg4) {
 	case 4:
 		wave = (((((f32) arg0->distance / 850.0f) * ((f32)sins(D_8013D50C_14C4BC) / 32768.0)) * 200.0));
-		trig = coss(-D_80052B34->facing);
+		trig = coss(-currentPlayerVehicle->facing);
 		if (wave >= 0) {
 			absWave = wave;
 		} else {
@@ -489,7 +489,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 		}
 		D_80052B40.unk0 = (arg1 - (((f32) absWave + arg3) * ((f32)trig / 32768.0)));
 
-		trig = sins(-D_80052B34->facing);
+		trig = sins(-currentPlayerVehicle->facing);
 		if (wave >= 0) {
 			absWave = wave;
 		} else {
@@ -499,7 +499,7 @@ void func_800966EC_A569C(OrbitCam *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4)
 		D_80052B40.unk4 = 0;
 		D_80052B48.unk0 = 0;
 		D_80052B40.unk2 = (-arg2 - (((f32) absWave + arg3) * ((f32)trig / 32768.0)));
-		D_80052B48.unk2 = (-0x4000 - D_80052B34->facing);
+		D_80052B48.unk2 = (-0x4000 - currentPlayerVehicle->facing);
 		D_80052B48.unk4 = 0;
 		func_800039D0_45D0(&D_80052B40, (Unk80052B40 *)&D_80052B48, NULL, matrixCursor);
 		D_8013D50C = (s16)D_8013D50C_14C4BC + 0x300;
@@ -1026,14 +1026,14 @@ void func_8009811C_A70CC(void)
     if (cameraExtent > 0)
     {
       boundsX = mapRecord.bounds->unk0;
-      sp2A0 = (D_80052B34->positionX >> 7) - boundsX;
+      sp2A0 = (currentPlayerVehicle->positionX >> 7) - boundsX;
       temp_t3 = MIN(sp2A0, cameraExtent);
       overviewCamera.targetX = ((temp_t3 < 0) ? (0) : ((mapDelta = MIN(sp2A0, cameraExtent)), mapDelta)) + boundsX;
       overviewCamera.targetY = mapRecord.bounds->unk2;
     }
     else
     {
-      sp2A0 = ((-D_80052B34->positionZ) >> 7) - mapRecord.bounds->unk2;
+      sp2A0 = ((-currentPlayerVehicle->positionZ) >> 7) - mapRecord.bounds->unk2;
       overviewCamera.targetX = mapRecord.bounds->unk0;
       cameraExtent = mapRecord.bounds->unk6;
       temp_t3 = MIN(sp2A0, cameraExtent);
@@ -1046,11 +1046,11 @@ void func_8009811C_A70CC(void)
     overviewCamera.targetY = mapRecord.bounds->unk2;
   }
   playerCamera.distance = 0x50;
-  playerCamera.yaw = 0x8000 - D_80052B34->facing;
+  playerCamera.yaw = 0x8000 - currentPlayerVehicle->facing;
   playerCamera.pitch = 0x2710;
   activeCamera = &playerCamera;
-  playerCamera.targetX = D_80052B34->positionX >> 7;
-  playerCamera.targetY = (-D_80052B34->positionZ) >> 7;
+  playerCamera.targetX = currentPlayerVehicle->positionX >> 7;
+  playerCamera.targetY = (-currentPlayerVehicle->positionZ) >> 7;
   playerCamera.targetZ = 0.0f;
   stageMarkerCamera = overviewCamera;
   stageMarkerCamera.distance = 0x154;
@@ -1441,7 +1441,7 @@ void func_8009811C_A70CC(void)
           mapRecord.zone = ((activeCamera ? 0 : 0) || 0) ? NULL : scan.zone;
           sp2A0 = !activeCamera->distance;
           sp2A0 = !activeCamera->yaw;
-          sp2A0 = !D_80052B34->positionX;
+          sp2A0 = !currentPlayerVehicle->positionX;
           sp2A0 = !currentLevel;
           temp_a1 = mapRecord.zone->unk0 - activeCamera->targetX / 2;
           mapDelta = mapRecord.zone->unk1 + activeCamera->targetY / 2;
@@ -1661,7 +1661,7 @@ void func_8009811C_A70CC(void)
           temp_a1 = D_80158E80[var_a1];
           temp_a1 &= 0xFF;
           mapObject.vehicle = &vehicleInstances[temp_a1];
-          if ((D_80052B34 != mapObject.vehicle) && ((currentLevel != LEVEL_GREECE) || (mapObject.vehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC)))
+          if ((currentPlayerVehicle != mapObject.vehicle) && ((currentLevel != LEVEL_GREECE) || (mapObject.vehicle->typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC)))
           {
             func_80095D4C_A4CFC(mapObject.vehicle->positionX, mapObject.vehicle->positionZ, 0xF, 0xE6, 0xF);
           }
@@ -1715,7 +1715,7 @@ void func_8009811C_A70CC(void)
       }
       gDPSetCombineMode(displayListCursor++, G_CC_SHADE, G_CC_SHADE);
       markerBrightness = markerPulse / 40;
-      func_80095D4C_A4CFC(D_80052B34->positionX, D_80052B34->positionZ, markerBrightness, markerBrightness, markerBrightness);
+      func_80095D4C_A4CFC(currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ, markerBrightness, markerBrightness, markerBrightness);
       if (mapFlags & 0x20)
       {
         func_80095D4C_A4CFC(D_8014ED06, (s16)D_8014ED08, markerBrightness, 0, markerBrightness);
@@ -1737,7 +1737,7 @@ void func_8009811C_A70CC(void)
           if (texBlockMap[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((mapDelta >> 8) + 0x80) >> 2)] & 0xF0)
           {
             var_a2 = SQ((temp_a1 >> 7) + activeCamera->targetY) + SQ((mapDelta >> 7) - activeCamera->targetX);
-            if (((D_80052B34 != (&vehicleInstances[index])) && (var_a2 < boundsX)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[index].typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC)))
+            if (((currentPlayerVehicle != (&vehicleInstances[index])) && (var_a2 < boundsX)) && ((currentLevel != LEVEL_GREECE) || (vehicleInstances[index].typeIndex != VEHICLE_GREECE_SAPWORTH_CAMEL_STATIC)))
             {
               boundsX = var_a2;
               var_t0 = index;
@@ -1842,13 +1842,13 @@ void func_8009811C_A70CC(void)
             blend = 0.0f;
           }
         }
-        if (D_80052B34->typeIndex == VEHICLE_ADAM)
+        if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM)
         {
-          vec2D4.unk0 = D_80052B34->positionX >> 7;
-          vec2D4.unk2 = (-D_80052B34->positionZ) >> 7;
+          vec2D4.unk0 = currentPlayerVehicle->positionX >> 7;
+          vec2D4.unk2 = (-currentPlayerVehicle->positionZ) >> 7;
           mapCursor = (s32) (12.0f * blend);
           vec2D4.unk4 = (s32) (7.0f * blend);
-          vec2CC.unk0 = 0x4000 - D_80052B34->facing;
+          vec2CC.unk0 = 0x4000 - currentPlayerVehicle->facing;
           vec2CC.unk2 = 0;
           vec2CC.unk4 = 0;
           vec2DC.unk4 = mapCursor;
@@ -1874,7 +1874,7 @@ void func_8009811C_A70CC(void)
           gSPMatrix(displayListCursor++, ((u32) (matrixCursor++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
           if (blend > 0.0f)
           {
-            func_80097B74_A6B24(D_80052B34 - vehicleInstances, (s32) ((D_80052B34->positionX >> 5) / blend), (s32) (((-D_80052B34->positionZ) >> 5) / blend), 0, 0x4000 - D_80052B34->facing);
+            func_80097B74_A6B24(currentPlayerVehicle - vehicleInstances, (s32) ((currentPlayerVehicle->positionX >> 5) / blend), (s32) (((-currentPlayerVehicle->positionZ) >> 5) / blend), 0, 0x4000 - currentPlayerVehicle->facing);
           }
         }
       }
@@ -1892,7 +1892,7 @@ void func_8009811C_A70CC(void)
       gDPSetRenderMode(displayListCursor++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
       if (D_8014ED2C[0] != 3)
       {
-        func_800966EC_A569C(activeCamera, D_80052B34->positionX, D_80052B34->positionZ, activeCamera->distance * 0.02, 4);
+        func_800966EC_A569C(activeCamera, currentPlayerVehicle->positionX, currentPlayerVehicle->positionZ, activeCamera->distance * 0.02, 4);
       }
       gDPSetTextureLUT(displayListCursor++, G_TT_NONE);
     }

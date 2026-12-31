@@ -35,14 +35,14 @@ void func_800E7AA0_F6A50(VehicleInstance *arg0) {
 	s32 dz;
 	s16 angle;
 
-	dx = arg0->positionX - D_80052B34->positionX;
-	dz = arg0->positionZ - D_80052B34->positionZ;
+	dx = arg0->positionX - currentPlayerVehicle->positionX;
+	dz = arg0->positionZ - currentPlayerVehicle->positionZ;
 	angle = Atan2s((f32)dx, (f32)dz);
-	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
-		D_80052B34->facing = angle;
+	if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
+		currentPlayerVehicle->facing = angle;
 		return;
 	}
-	D_801493DC = (angle - D_80052B34->facing + 0x1000) >> 13;
+	D_801493DC = (angle - currentPlayerVehicle->facing + 0x1000) >> 13;
 }
 
 void func_800E7B20_F6AD0(s32 arg0, s32 arg1) {
@@ -63,9 +63,9 @@ void func_800E7B20_F6AD0(s32 arg0, s32 arg1) {
 }
 
 void func_800E7BC4_F6B74(void) {
-	D_80157580 = D_80052B34->positionX >> 2;
-	D_80157582 = (D_80052B34->positionY >> 2) + 0x64;
-	D_80157584 = (D_80052B34->positionZ >> 2) - 0xC8;
+	D_80157580 = currentPlayerVehicle->positionX >> 2;
+	D_80157582 = (currentPlayerVehicle->positionY >> 2) + 0x64;
+	D_80157584 = (currentPlayerVehicle->positionZ >> 2) - 0xC8;
 	D_8015758C = D_80047710;
 	D_8015758E = D_80047712;
 }
@@ -158,8 +158,8 @@ void func_800E8190_F7140(void) {
 	D_8013B910_14A8C0[5] = 0x3E8;
 	D_801493DC = 0;
 	D_8014940E = 0;
-	if (D_80052B34->typeIndex == VEHICLE_ADAM) {
-		D_80052B34->facing = D_80052B34->direction;
+	if (currentPlayerVehicle->typeIndex == VEHICLE_ADAM) {
+		currentPlayerVehicle->facing = currentPlayerVehicle->direction;
 	}
 	D_80157574 = 0xF;
 	D_80157576 = 0x500;
