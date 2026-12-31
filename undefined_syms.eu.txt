@@ -240,7 +240,7 @@ D_80140CFC_Reset = D_80140CFC_14FCAC;
 D_80157FE4_Write = D_80157FE4;
 D_801575CC_Turn = D_801575CC; /* F9230.c: used before it is defined, see there */
 D_801593EC_Write = D_801593EC;
-D_80052B34_Read = D_80052B34;
+D_80052B34_Read = currentPlayerVehicle;
 
 D_80153300_slotView = D_80153300;
 
